@@ -361,3 +361,5 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 - func_00143020 and func_00105E30 matched. mwcc emits the compare chain of a `switch` in the reverse of the source order of its cases, so the cases have to be listed in the opposite order to the one in the assembly. Declaring the object as a small struct (instead of byte-offset macros) avoids a saved-register copy of `a0+3`.
 - A callee that takes the same first argument as its caller needs the argument written out: `func_0011ED50(a0)` with a prototype `(void *)` is what puts `a0` back from `s1`. With an empty prototype the call has no argument and the register move is missing.
 - func_00121280 is now only a register difference (temp lands in `v1`, original `a1`).
+
+- func_00106130 matched (same shape as func_00105E30). Its siblings func_00106010 and func_00121280 are byte-identical except that the `a1 - const` temporary lands in `v1` where the original uses `a1`; tried a local, a typed struct array and a pointer; none changed it. A loaded value pinned in a local (`int t = a0->f310; f(t, ...)`) fixed the argument load order in func_00106010.
