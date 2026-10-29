@@ -306,3 +306,8 @@ WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int ad
 
 gen_call also handles the 0x20 frame with $s0 (parameter or call result kept across calls, assigned to a local) and lui $at; lw $aN argument loads: 26 more matches, 2 parked. 719 / 5448 functions, link byte-identical.
 
+
+## Hand-written branch functions (2026-10-29)
+
+9 small if/else functions matched by hand (global compare/return, clamp, (x+3)/4, conditional call). func_001D0BF0 (range check 0x50..0xB0) parked: the compiler's branch layout differs from both if forms tried.
+
