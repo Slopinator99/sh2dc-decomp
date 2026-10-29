@@ -1,0 +1,6 @@
+void func_00120270(int, void *);
+void func_00105C10();
+
+void func_00105CE0(int a0) {
+    func_00120270(a0, func_00105C10);
+}
