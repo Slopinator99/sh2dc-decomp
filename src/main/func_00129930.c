@@ -1,0 +1,6 @@
+extern char D_004515D0[];
+extern void func_002BDE38(int, void *);
+
+void func_00129930(int p0) {
+    func_002BDE38(p0, (void *)D_004515D0);
+}

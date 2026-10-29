@@ -1,0 +1,5 @@
+extern void func_00298670(int, int, int);
+
+void func_00253420(int p0) {
+    func_00298670(p0 + 0x6C0, 0, 0x7B4);
+}

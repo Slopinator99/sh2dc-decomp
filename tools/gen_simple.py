@@ -39,7 +39,163 @@ def split_function(lines):
                 body.append(ins)
 
 
+ARGREGS = ["a0", "a1", "a2", "a3"]
+LOADS_G = {"lw": "int", "lbu": "unsigned char", "lb": "signed char", "lhu": "unsigned short", "lh": "short"}
+
+
+def gen_call(name, b):
+    """Frame 0x10 function made of argument setup, `jal F; nop` calls and an optional returned value.
+
+    A tiny symbolic evaluator: every register holds a C expression (or None when clobbered); argument
+    registers that are never written before a call are passed through from the function's own parameters.
+    """
+    if not (len(b) >= 8 and b[0] == "addiu $sp, $sp, -0x10" and b[1] == "sq $ra, 0x0($sp)"
+            and b[-4:] == ["lq $ra, 0x0($sp)", "addiu $sp, $sp, 0x10", "jr $ra", "nop"]):
+        return None
+    mid = b[2:-4]
+    regs = {r: f"p{i}" for i, r in enumerate(ARGREGS)}  # initial parameters
+    fregs = {}
+    written, used_params = set(), set()
+    externs, protos, stmts = {}, {}, []
+    hi = {}  # register -> symbol of a pending %hi
+    calls = 0
+    v0_call = None  # index into stmts of a call whose result is still in $v0
+
+    def read(r):
+        if r == "zero":
+            return "0"
+        v = regs.get(r)
+        if v is None or isinstance(v, tuple):
+            raise ValueError
+        if r in ARGREGS and r not in written:
+            used_params.add(int(r[1]))
+        return v
+
+    def put(r, expr):
+        nonlocal v0_call
+        regs[r] = expr
+        written.add(r)
+        if r == "v0":
+            v0_call = None
+
+    try:
+        i = 0
+        while i < len(mid):
+            ins = mid[i]
+            m = re.fullmatch(r"jal (func_\w+)", ins)
+            if m:
+                if i + 1 >= len(mid) or mid[i + 1] != "nop":
+                    return None
+                f = m.group(1)
+                top = max([ARGREGS.index(r) for r in ARGREGS if r in written] + [-1])
+                args = []
+                for k in range(top + 1):
+                    args.append(read(ARGREGS[k]))
+                ptypes = ["int"] * len(args)
+                for k, a in enumerate(args):
+                    if a.startswith("(void *)"):
+                        ptypes[k] = "void *"
+                if "f12" in fregs:
+                    ptypes.insert(0, "float")
+                    args.insert(0, fregs["f12"])
+                proto = ptypes
+                if f in protos and protos[f][0] != proto:
+                    return None
+                stmts.append(["call", f, args, proto])
+                protos[f] = (proto, False)
+                for r in ARGREGS + ["v1", "at"]:
+                    regs[r] = None
+                    written.discard(r)
+                fregs = {}
+                regs["v0"] = ("call", len(stmts) - 1)
+                written.add("v0")
+                v0_call = len(stmts) - 1
+                i += 2
+                continue
+            m = re.fullmatch(r"addiu \$(\w+), \$zero, (-?0x[0-9A-F]+|-?\d+)", ins)
+            if m:
+                put(m.group(1), m.group(2)); i += 1; continue
+            m = re.fullmatch(r"paddub \$(\w+), \$(\w+), \$zero", ins)
+            if m:
+                put(m.group(1), read(m.group(2))); i += 1; continue
+            m = re.fullmatch(r"addiu \$(\w+), \$(\w+), (-?0x[0-9A-F]+|-?\d+)", ins)
+            if m:
+                src = regs.get(m.group(2))
+                if isinstance(src, tuple):  # result of an earlier call plus a constant
+                    stmts[src[1]].append("used")
+                    put(m.group(1), f"@{src[1]}+{m.group(3)}")
+                else:
+                    put(m.group(1), f"{read(m.group(2))} + {m.group(3)}")
+                i += 1; continue
+            m = re.fullmatch(r"lui \$(\w+), %hi\(((?:D|func)_\w+)\)", ins)
+            if m:
+                hi[m.group(1)] = m.group(2); i += 1; continue
+            m = re.fullmatch(r"addiu \$(\w+), \$(\w+), %lo\(((?:D|func)_\w+)\)", ins)
+            if m and hi.get(m.group(2)) == m.group(3):
+                sym = m.group(3)
+                if sym.startswith("D_"):
+                    externs[sym] = f"extern char {sym}[];\n"
+                    put(m.group(1), f"(void *){sym}")
+                else:
+                    externs[sym] = f"extern void {sym}();\n"
+                    put(m.group(1), f"(void *){sym}")
+                i += 1; continue
+            m = re.fullmatch(r"lui \$at, %hi\((D_\w+)\)", ins)
+            if m and i + 1 < len(mid):
+                m2 = re.fullmatch(rf"(l\w+) \$(\w+), %lo\({m.group(1)}\)\(\$at\)", mid[i + 1])
+                if m2 and m2.group(1) in LOADS_G and m2.group(2) not in ("at",):
+                    t = LOADS_G[m2.group(1)]
+                    externs[m.group(1)] = f"extern {t} {m.group(1)};\n"
+                    put(m2.group(2), m.group(1)); i += 2; continue
+            m = re.fullmatch(r"lui \$(\w+), \((0x[0-9A-F]+) >> 16\)", ins)
+            if m and i + 1 < len(mid):
+                m2 = re.fullmatch(rf"mtc1 \${m.group(1)}, \$f12", mid[i + 1])
+                if m2:
+                    import struct
+                    v = struct.unpack("<f", struct.pack("<I", int(m.group(2), 16)))[0]
+                    fregs["f12"] = repr(v) + "f"
+                    i += 2; continue
+            return None
+        # returned value
+        ret = None
+        if "v0" in written:
+            v = regs["v0"]
+            if isinstance(v, tuple):
+                ret = None
+            elif v is None:
+                return None
+            else:
+                ret = v
+        if not stmts and ret is None:
+            return None
+        out = "".join(externs.values())
+        for f, (pt, _) in protos.items():
+            rt = "int" if (ret is not None and "@" in ret) else "void"
+            for s in stmts:
+                if s[0] == "call" and s[1] == f and "used" in s:
+                    rt = "int"
+            out += f"extern {rt} {f}({', '.join(pt)});\n"
+        nparams = max(used_params) + 1 if used_params else 0
+        sig = ", ".join(f"int p{k}" for k in range(nparams)) or "void"
+        rtype = "void" if ret is None else "void *" if ret.startswith("(void *)") else "int"
+        body = ""
+        for idx, s in enumerate(stmts):
+            call = f"{s[1]}({', '.join(s[2])})"
+            if ret is not None and f"@{idx}" in ret:
+                ret = ret.replace(f"@{idx}", call)
+            else:
+                body += f"    {call};\n"
+        if ret is not None:
+            body += f"    return {ret};\n"
+        return out + f"\n{rtype} {name}({sig}) {{\n" + body + "}\n"
+    except ValueError:
+        return None
+
+
 def generate(name, b):
+    g = gen_call(name, b)
+    if g:
+        return g
     # call chain with no arguments: addiu sp; sq ra; (jal X; nop)+; lq ra; addiu sp; jr ra; nop
     if len(b) >= 8 and b[0] == "addiu $sp, $sp, -0x10" and b[1] == "sq $ra, 0x0($sp)" \
             and b[-4:] == ["lq $ra, 0x0($sp)", "addiu $sp, $sp, 0x10", "jr $ra", "nop"]:

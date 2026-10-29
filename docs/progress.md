@@ -296,3 +296,8 @@ WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int ad
   `func_00114100..` family that call `func_00203740..` and the `func_001183F0..` family that call the same targets, which
   looks like two copies of a table of per-type handlers.
 - The 13 SDK-style candidates that cannot match are now parked in `src/nonmatching/` so the generator stops proposing them.
+
+## Calls with arguments (2026-10-29)
+
+`tools/gen_simple.py` now has a small symbolic evaluator (`gen_call`) for 0x10-frame functions made of argument setup (constants, copies, address-of, global loads, float in f12) plus `jal F; nop` calls and an optional returned value. 144 candidates, 140 matched, 4 parked in `src/nonmatching/`. Total 693 / 5448 functions (12.7%), 1.1% of code bytes; `make link` byte-identical.
+
