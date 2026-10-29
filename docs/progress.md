@@ -251,3 +251,13 @@ WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int ad
     loads in the original's order. Folding it into one expression did not match.
   - `func_00127A80`: indexing through an `int *` (`p + q[4 + i]`) matched; byte-offset macros folded the 0x10 into the
     pointer first.
+
+## Batch of 37 more functions (2026-10-29)
+
+- 254 matched (`make link` byte-identical). New: float setters (`func_00145510/00145540/00145560`), flag-pair updaters on the
+  object at `+0x20`, small global writers, byte-packing, a `(a ? 2 : 1)` select (`movz`), and the byte-triple initialisers.
+- `(a * 60) / 60` (`func_00146B90`) is *not* folded by this compiler and matches as written.
+- Parked in `src/nonmatching/`: `func_00175770` (LCG; the original masks with `dsll32`/`dsrl32` and is 0x30 bytes, every form
+  tried is longer) and `func_00185CC0` (only the operand order of the element address differs, `index*8 + base`).
+- Struct field access can change operand order where byte-offset macros cannot: `p->data[i + 0x10]` matched
+  `func_00185810` where `U8(i + (char *)PTR(p, 0x24), 0x10)` did not.

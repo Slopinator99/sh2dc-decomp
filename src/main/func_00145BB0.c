@@ -1,0 +1,5 @@
+#include "common.h"
+
+float func_00145BB0(void *p) {
+    return F32(PTR(PTR(p, 0x20), 0x160), 0x34);
+}
