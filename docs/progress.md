@@ -350,3 +350,8 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 - func_001C77B0 matched. In `f(1, D_xxx)` the compiler emits the address constant (`lui/addiu a1`) before the constant argument `a0 = 1`, but the original has `a0` first. Copying the address into a local pointer right before the call (`char *s = D_003C3DF0; f(1, s);`) restores the original order.
 - A string literal in the same position also gives the original order, which suggests the original passes a string here. A literal cannot be used in the matching build yet: the linker would place it in the object's own `.rodata`, and `check_match.py` does not check literal contents.
 - The trick does not help when the first argument is a register copy (func_00128490, func_00188D20): there the original still moves `a0` before the address constants.
+
+## Two table-search functions (894 total)
+
+- func_001B7F50: a table with a 16-byte stride that the original addresses as four separate symbols (`D_002E3180/84/88/8C`) matches when each field is its own `extern int[]` and the byte offset is `i << 4` shared in a local, with the result kept in `r` and a `break`.
+- func_00131C70: the `bne` operand order only came out right after loading the table entry into a local (`int v = D[i*4]; if (v == a0)`); writing the comparison the other way round changed nothing. A float test returned as `x > 0.0f` gives the original `c.le` / `bc1f` pair, while `!(x <= 0.0f)` gives `bc1t` plus `xori`.
