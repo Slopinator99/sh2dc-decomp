@@ -1,0 +1,83 @@
+# Run inside WSL/Linux (Ubuntu 24.04 recommended: the downloaded binutils need glibc >= 2.38).
+#
+#   make setup    download wibo, mwccps2 and binutils into tools/ (no root needed)
+#   make split    run splat on the NTSC-U executable (writes asm/ntsc-u, build/ntsc-u)
+#   make overlays split every overlay in config/ntsc-u/overlays (needs rom/ntsc-u/disc, see tools/extract_disc_files.py)
+#   make test-cc  compile a tiny C file with the project flags to prove the compiler works
+#   make clean
+#
+#   make build    compile every src/main/*.c with the project flags
+#   make link     link matched C and the remaining asm into the full segment, compare with the original
+#   make report   write docs/progress-report.md (matched vs total functions and bytes)
+#   make diff     compare each compiled function with the original bytes (address is in
+#                 the function name: func_00109020 -> vram 0x109020)
+
+SERIAL    := SLUS_202.28
+ROM       := rom/ntsc-u/$(SERIAL)
+VENV      ?= .venv-linux
+PYTHON    ?= $(VENV)/bin/python3
+TOOLS     := tools
+WIBO      := $(TOOLS)/wibo-x86_64
+MWCC      := $(TOOLS)/mwcps2/mwccps2.exe
+BINUTILS  := $(TOOLS)/binutils-mips-ps2-decompals/mips-ps2-decompals
+
+# Flags from the existing PS2 Silent Hill 2 decomp's public Makefile (see docs/progress.md)
+CC_FLAGS  := -O2,p -sym=on,elf -sdatathreshold 0 -str readonly -enum min -d DEBUG -cwd source
+AS_FLAGS  := -EL -march=r5900 -mabi=eabi -G=0
+
+.PHONY: all setup venv split overlays gen-overlays test-cc build diff link report clean
+
+all: split
+
+$(ROM):
+	@echo "Missing $(ROM): put your own NTSC-U executable there (see START-HERE.md)"; exit 1
+
+setup:
+	sh $(TOOLS)/setup-toolchain.sh
+
+venv: $(VENV)/bin/python3
+
+$(VENV)/bin/python3:
+	python3 -m venv $(VENV)
+	$(VENV)/bin/python3 -m pip install -r requirements.txt
+
+split: $(ROM) venv
+	$(PYTHON) -m splat split config/ntsc-u.yaml
+
+gen-overlays: venv
+	$(PYTHON) $(TOOLS)/gen_overlay_configs.py ntsc-u
+
+overlays: venv
+	for c in config/ntsc-u/overlays/*.yaml; do $(PYTHON) -m splat split $$c || exit 1; done
+
+test-cc:
+	@mkdir -p build
+	@printf 'int add(int a, int b) { return a + b; }\n' > build/test.c
+	MWCIncludes=build $(WIBO) $(MWCC) $(CC_FLAGS) -c build/test.c -o build/test.o
+	$(BINUTILS)-objdump -d build/test.o
+
+SRCS := $(wildcard src/main/*.c)
+OBJS := $(SRCS:src/%.c=build/ntsc-u/src/%.o)
+
+build: $(OBJS)
+
+build/ntsc-u/src/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	MWCIncludes=include $(WIBO) $(MWCC) $(CC_FLAGS) -c $< -o $@
+
+diff: build
+	@rc=0; for o in $(OBJS); do \
+	  n=$$(basename $$o .o); a=$${n#func_}; \
+	  printf '%s: ' $$n; python3 $(TOOLS)/check_match.py $$o 0x$$a || rc=1; \
+	done; exit $$rc
+
+# Link the whole main executable (matched C + remaining asm) and compare it with the original.
+link: build
+	python3 $(TOOLS)/link.py
+
+# Progress numbers from the splat asm and src/main (run `make link` first: it proves the matched set is correct).
+report:
+	python3 $(TOOLS)/progress.py --write docs/progress-report.md
+
+clean:
+	rm -rf build asm/ntsc-u

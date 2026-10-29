@@ -1,0 +1,3 @@
+# Tooling is a starting point; pin versions once the toolchain is confirmed.
+splat64[mips]
+pyyaml

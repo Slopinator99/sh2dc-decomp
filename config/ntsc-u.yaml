@@ -1,0 +1,71 @@
+# splat config for the NTSC-U main executable (SLUS_202.28).
+# THIRD PASS: sections were located by analysis (the ELF has no usable section
+# names or symbols):
+#   text   vram 0x100000..0x2c1e30  valid R5900 decode + `jr ra` density
+#   data   0x2c1e30..0x3bd800
+#   rodata 0x3bd800..0x3ff4f0       jump tables then strings
+#   sdata  0x3ff4f0..0x3ff600       hypothesis from gp
+#   bss    0x3ff600..0x1f25480      not in the file
+#   text2  0x3b09f8..0x3b1f40      small code island inside .data (found 2026-10-26)
+# TODO: verify boundaries against code references.
+#
+# Facts, all from the ELF program/section headers of the user's disc:
+#   main LOAD: file offset 0x800, vram 0x100000, filesz 0x2ff600
+#   58 zero-size sections at vram 0x1f25480 (bss/overlay placeholders)
+#   data/overlays: the executable references data/*.bin paths; overlays are
+#   expected in GX/GY/GZ (not handled here yet).
+sha1: 3a27deddfa81cf30f46f0742c3523230cac75d9a
+
+options:
+  basename: SLUS_202.28
+  target_path: rom/ntsc-u/SLUS_202.28
+  base_path: ..
+  platform: ps2
+  compiler: MWCCPS2
+
+  asm_path: asm/ntsc-u
+  src_path: src
+  build_path: build/ntsc-u
+  create_asm_dependencies: no
+
+  ld_script_path: build/ntsc-u/SLUS_202.28.ld
+  symbol_addrs_path:
+    - config/ntsc-u/symbol_addrs.txt
+  undefined_funcs_auto_path: config/ntsc-u/undefined_funcs_auto.txt
+  undefined_syms_auto_path: config/ntsc-u/undefined_syms_auto.txt
+  reloc_addrs_path: []
+
+  # ASCII only: with the default decoding, binary data that looked like Shift-JIS was emitted as UTF-8 text
+  # and the assembler then produced different byte counts (found while linking, 2026-10-29).
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+
+  find_file_boundaries: yes
+  use_legacy_include_asm: no
+  asm_inc_header: ""
+  section_order: [".text", ".data", ".rodata", ".bss"]
+
+segments:
+  - name: elf_header
+    type: bin
+    start: 0x0
+  - name: main
+    type: code
+    bss_size: 0x1B25E80  # 0x1f25480 - 0x3ff600
+    start: 0x800
+    vram: 0x100000
+    subsegments:
+      - [0x800, asm, text]
+      # vram 0x2c1e30; last jr ra at 0x2c1e28
+      - [0x1C2630, data, data]
+      # second, small code island inside the data: vram 0x3b09f8..0x3b1f40 (rom 0x2B11F8..0x2B2740),
+      # 30 `jr ra`, real prologues (addiu sp,sp,-N / sd s*); followed by zero padding
+      - [0x2B11F8, asm, text2]
+      - [0x2B2740, data, data2]
+      # jump tables start cleanly at vram 0x3bd800 (after a run of zeros) and strings follow from ~0x3c1f00
+      - [0x2BE000, rodata, rodata]
+      # HYPOTHESIS: ELF .reginfo gp = 0x4074f0, so sdata would start at gp-0x8000 = 0x3ff4f0
+      - [0x2FFCF0, sdata, sdata]
+      # not stored in the file: vram 0x3ff600 .. 0x1f25480 (first overlay load address)
+      - { start: 0x2FFE00, type: bss, name: bss, vram: 0x3ff600 }
+  - [0x2FFE00]

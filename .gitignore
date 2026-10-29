@@ -1,0 +1,26 @@
+# Game data and build outputs: never commit these
+rom/
+build/
+*.iso
+*.bin
+*.cue
+*.elf
+*.img
+
+# Python
+.venv/
+.venv-linux/
+__pycache__/
+*.pyc
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+asm/ntsc-u/
+*.zip
+
+# Downloaded toolchain (proprietary compiler and third-party binaries): fetched by `make setup`
+tools/wibo-x86_64
+tools/mwcps2/
+tools/binutils-mips-ps2-decompals/

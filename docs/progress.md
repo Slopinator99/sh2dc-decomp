@@ -1,0 +1,231 @@
+# Progress
+
+Target: NTSC-U (`SLUS_202.28`). Reference: PAL Director's Cut.
+
+## Status
+
+- [x] Confirm toolchain against the existing PS2 Silent Hill decomp (read-only; see below)
+- [x] Extract NTSC-U executable, record SHA1 in `config/versions.yaml`
+- [x] Extract PAL DC executable, record serial and SHA1
+- [x] Generate splat config and asm (second pass: code/data split; 5434 function labels in `asm/ntsc-u/text.s`)
+- [ ] First matched function
+- [x] (user confirms both versions contain it; not yet verified in the data) Check whether NTSC-U contains the *Born From a Wish* scenario
+
+## Version differences
+
+*(Record findings here: functions, data and assets that differ between NTSC-U and PAL DC.)*
+
+- Both executables are static MIPS (EE) ELFs, type EXEC, entry 0x100008, one main LOAD segment at 0x100000 plus ~58 zero-filesz (BSS-like) segments. No overlay loading seen in the headers.
+- File sizes: NTSC-U 3147928, PAL DC 3150616. Main segment filesz 0x2ff600 vs 0x300080; memsz 0x1e25480 vs 0x1e25f80.
+- Neither executable contains the strings Born/Wish/Maria/BFAW. The executable alone does not answer the Born From a Wish question; check the disc file tables (IOP, DATA, GX, GY, GZ).
+
+## Matched functions
+
+0
+
+## Disc file table scan (both discs)
+
+- Identical file sets: SYSTEM.CNF, the executable, `IOP/` (MODULES, SOUND), `GX/` (23 files), `GY/` (17), `GZ/` (20) and `DATA/` (SOUND, PIC, MENU, ETC, MOVIE, MOVIE2, CHR, CHR2, BG, BG2, DEMO, DEMO2 as `.MGF`, plus a 256 MiB `DUMMY.DMY` padding file).
+- No file name mentions Born From a Wish. Content lives inside the `.MGF` archives, which have not been opened.
+- Size differences, NTSC-U vs PAL: only PIC.MGF (+0 .. 152358912 vs 152627200), MOVIE.MGF (1675075584 vs 1617174528), GX/TWW.BIN, GX/XMY.BIN, GZ/EMR, ERC, ESU, and the executable. All other files have equal sizes.
+- Both discs have the `*2.MGF` archives (BG2, CHR2, DEMO2, MOVIE2) with identical sizes, so they are not what distinguishes the versions.
+- Next: parse the MGF archive headers to list their entries and look for the BFAW (Maria) scenario data.
+
+## MGF / executable string inspection
+
+- The `DATA/*.MGF` files have no self-describing header (no magic or file table in the first bytes). They look like raw concatenations indexed from tables in the executable, which stores asset paths like `data/chr/mar/hhh_mar.mdl`.
+- First MiB of each MGF is byte-identical between the two discs, except `PIC.MGF` and `ETC.MGF` (which differ). `MENU`, `SOUND`, `MOVIE`, `MOVIE2`, `CHR`, `CHR2`, `BG`, `BG2`, `DEMO`, `DEMO2` match in the head.
+- The two executables share about 43% of aligned 64-byte blocks (offsets shift, so this undercounts similarity). String counts for `stage`, `map`, `maria`, `scenario`, `ending` are identical in both.
+- The asset-path strings matching `scen|mar_|bfw|wish|ep_|extra` are the same 138 in both executables. They cover Maria's model, animations and ending cutscenes (`end_maria`, `mar_dead`, `bp_mar*`), which belong to the main game, not specifically to Born From a Wish.
+- Conclusion so far: no evidence either way. Nothing distinguishes the two versions on this point. Resolving it needs either the executable's asset index tables parsed against the MGF files, or checking the game running in an emulator (the Born From a Wish option appears in the extra menu after finishing the game).
+
+## Toolchain (confirmed from upstream's public SH2 Makefile, 2026-10-24)
+
+- Compiler/linker: Metrowerks `mwccps2` / `mwldps2` 2.4 build 001213 (`mwcps2-2.4-001213.tar.gz` from decompme/compilers), run on Linux through `wibo` 1.0.1.
+- Compiler flags: `-O2,p -sym=on,elf -sdatathreshold 0 -str readonly -d DEBUG -enum min -cwd source`.
+- Assembler: `binutils-mips-ps2-decompals` v0.10; flags `-EL -march=r5900 -mabi=eabi -G=0`.
+- Linker overlay group: `-overlaygroup main,0x1F01E00`; upstream lists overlays aee aew aex aey aot ast awx awy fst obs toi twe xxx, which are the `GX/*.BIN` files on the disc (so the answer to "does the ELF load overlays" is yes; the overlay BINs are not yet extracted or split here).
+- BSS alignment 8.
+- `tools/setup-toolchain.sh` downloads wibo, the compiler and binutils (downloaded OK; **not yet executed/tested**, see status).
+
+## Splat first pass
+
+- `config/ntsc-u.yaml`, run with `.venv/Scripts/python -m splat split config/ntsc-u.yaml` (Windows venv, splat64 0.50.1, spimdisasm 1.42.4).
+- Output: `asm/ntsc-u/text_all.s` (46 MB; git-ignored, as it is a full dump of original code) and a linker script in `build/ntsc-u/`.
+- Limitations: the whole main segment (0x100000..0x3FF600) is disassembled as code, so data/rodata appear as garbage instructions. Next: find the .text/.data boundary, then function boundaries (symbols are stripped).
+
+## Toolchain test (2026-10-24, WSL Ubuntu 22.04)
+
+- `wibo` + `mwccps2.exe -help`: works (Version 2.4 Engineering Build 0017). Trivial C file compiles to an object with the project flags (needs `MWCIncludes` set for real builds, as upstream does).
+- **Problem:** the downloaded `binutils-mips-ps2-decompals` v0.10 binaries need glibc 2.38 (`GLIBC_2.38 not found`); Ubuntu 22.04 has 2.35. So `as`, `objcopy`, `objdump` do not run yet. Fix options: use an Ubuntu 24.04 WSL distro, or find an older binutils build.
+- Note: tools are in `tools/mwcps2/` here (upstream uses `tools/mwcps2/2.4/`).
+- SHA1: wibo 7c1ef714..., mwccps2.exe 834ed647..., mwldps2.exe 6e0f6132..., asm_r5900_elf.exe 53ffec76...
+
+## Build environment fixed (2026-10-24)
+
+- Added WSL distro `Ubuntu-24.04` (glibc 2.39). Use it for builds: `wsl -d Ubuntu-24.04 -u root`. Installed there: make 4.3, Python 3.12, python3-venv, pip, git, wget.
+- Verified in that distro: the binutils (objdump 2.40-based, `as` for `-EL -march=r5900 -mabi=eabi`) assemble and disassemble correctly; `mwccps2` compiled `int add(int,int)` to `addu v0,a0,a1; jr ra; nop`.
+- Ubuntu-22.04 stays as is; its glibc is too old for the downloaded binutils.
+- Docker is not used; WSL (Ubuntu 24.04) is the build environment.
+
+## Born From a Wish
+
+- 2026-10-25: user states that both versions (NTSC-U v2.01 and PAL Director's Cut) contain Born From a Wish. Taken as given; I have not verified it from the files.
+
+## Code/data split (2026-10-25)
+
+- Code: vram `0x100000`..`0x2c1e30` (rom `0x800`..`0x1c2630`); last `jr ra` at `0x2c1e28`. Found by scanning for valid R5900 instructions and `jr ra` density; 100% of words decode as valid up to ~`0x2b0000`, then it falls off.
+- Everything after is `data` for now (`asm/ntsc-u/data/data.data.s`). Splat hints a jump table at vram `0x3bd800` (rom `0x2be000`), so rodata may start near there; strings are mostly at vram >= `0x3e0000`. Not split yet.
+- Open: a code-like cluster near vram `0x3b0a14` (30 `jr ra` words in ~64 KB); could be a second code island or table data. Needs a look.
+- Output dirs `asm/ntsc-u/` and `build/` are git-ignored (full original-code dump).
+
+## Overlays (in progress)
+
+- `tools/extract_disc_files.py` extracts directories like `GX GY GZ` from a disc zip/iso. Intended output: `rom/<version>/disc/{GX,GY,GZ}/*.BIN`.
+- Done 2026-10-25: extracted `GX`, `GY`, `GZ` (60 files each, ~639 KB) from both discs into `rom/ntsc-u/disc/` and `rom/pal-dc/disc/` (git-ignored). The disc zips now live in the folder above the project (`..\*.zip`, also git-ignored).
+- All 60 files start with magic `MWo3` (Metrowerks overlay format). Header word 2 is the load address (`0x1f25480` for GX/aee, right after the main executable's bss), word 0x20 holds the name (`gx_aee`). Between NTSC-U and PAL only 3 of 60 are byte-identical, but sizes match for the first files checked; the rest differ in content.
+- Next: parse the MWo3 header fully, then write splat configs per overlay.
+
+## Makefile (2026-10-25)
+
+- `Makefile` now has `setup` (download tools), `split` (run splat in a Linux venv `.venv-linux`), `test-cc`, `clean`. **Not tested:** WSL failed to start (`HCS/ERROR_NO_SYSTEM_RESOURCES`) with ~16 GB RAM free; the Makefile has not been run.
+- Load addresses across all 60: 57 overlays at `0x1f25480`, 3 at `0x1e08700` (probably the small `xxx`/`yyy`/`zzz` sentinel files; not checked).
+
+## Overlay format and splat configs (2026-10-25)
+
+MWo3 overlay layout (all 60 NTSC-U files satisfy the size checks in `tools/gen_overlay_configs.py`):
+
+| offset | meaning |
+|---|---|
+| 0x00 | magic `MWo3` |
+| 0x04 | id (unknown meaning; e.g. 8, 7, 6, 0x1f, 0xd) |
+| 0x08 | load address; the whole file, header included, is loaded here |
+| 0x0c / 0x10 / 0x14 | text size / data size / bss size (bss is not stored in the file) |
+| 0x18, 0x1c | end address = load address + file size |
+| 0x20 | name, e.g. `gx_aee` |
+| 0x40 | text, then data. File size = 0x40 + text + data |
+
+- Text vram = load address + 0x40. Evidence: 208 `jal` targets in the overlays land on function prologues (`addiu sp,sp,-N`) with that offset, 0 with text at the load address.
+- 57 overlays load at `0x1f25480`, so they replace each other in one overlay slot (a single overlay group). The three `*xxx/yyy/zzz` files load at `0x1e08700` (0xc0 text, 0x100 data each).
+- `tools/gen_overlay_configs.py` writes `config/ntsc-u/overlays/<name>.yaml` for each; `make overlays` splits them all. First run: 60/60 split with no errors, 718 function labels total in `asm/ntsc-u/overlays/` (git-ignored).
+- Limits: only `text` and `data` are split (no rodata/bss carve-out); calls into the main executable show up as undefined symbols until main symbols are named. PAL overlays (`rom/pal-dc/disc`) have no configs yet.
+
+## Main executable section map (2026-10-26)
+
+`config/ntsc-u.yaml` now splits the main segment (vram, from analysis; the ELF has no section names or symbols):
+
+| range (vram) | type | evidence |
+|---|---|---|
+| 0x100000..0x2c1e30 | text | valid R5900 decode, `jr ra` density; last `jr ra` at 0x2c1e28. 5434 function labels |
+| 0x2c1e30..0x3b09f8 | data | |
+| 0x3b09f8..0x3b1f40 | text2 | small code island inside the data: real prologues, 30 `jr ra`; 14 function labels |
+| 0x3b1f40..0x3bd800 | data2 | |
+| 0x3bd800..0x3ff4f0 | rodata | jump tables begin at 0x3bd800 after zeros; splat reports func_001002D0 uses jtbl_003BD800. Strings from ~0x3c1f00 (12,633 recognised, e.g. "ClusterAnimeSet: illegal data") |
+| 0x3ff4f0..0x3ff600 | sdata | **hypothesis**: ELF .reginfo gp = 0x4074f0, gp-0x8000 = 0x3ff4f0 |
+| 0x3ff600..0x1f25480 | bss | not in file; 0x1b25e80 bytes, ends where the overlay slot begins |
+
+- Still unverified: exact data/rodata edges beyond the evidence above, and whether sdata/sdata2/sbss exist as separate sections.
+- Generated asm is in `asm/ntsc-u/` (git-ignored). Strings and jump tables give good anchors for naming functions.
+
+## Makefile verified on Linux (2026-10-29)
+
+WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int add` through wibo/mwccps2, disassembles with the PS2 binutils), `make split` (creates `.venv-linux`, installs requirements, regenerates the main asm: 5434 + 14 function labels) and `make overlays` (60/60) all work. `.venv-linux/` is now git-ignored.
+
+## First matched function (2026-10-29)
+
+- `func_00109020` (vram 0x109020, 8 bytes, an empty `void f(void)` stub: `jr ra; nop`) builds byte-identical
+  with the project flags. Source: `src/main/func_00109020.c`.
+- New Makefile targets: `make build` (compile `src/main/*.c` through wibo + mwccps2) and `make diff`
+  (`tools/check_match.py` compares each object's `.text` against the bytes of `rom/ntsc-u/SLUS_202.28`;
+  the vram comes from the `func_<addr>` name). Run in Ubuntu 24.04 WSL.
+- Limits: `check_match.py` compares `.text` only (no relocations, data or symbols yet), and assumes one function
+  per file. Several other empty stubs exist (func_00115A40, 00115A50, 00115BD0, 00115BE0, ...).
+- Next: a function with arguments/branches, which will need `include/` headers and `asm` handling for the
+  rest of the code (`INCLUDE_ASM` or a link step).
+
+## Two real functions matched (2026-10-29)
+
+- `func_001075C0` (`*flags |= mask`, 20 bytes) and `func_001075E0` (`*flags &= ~mask`, 24 bytes) match byte-identical
+  via `make diff`. Parameter names and the `unsigned int` type are guesses; the bytes don't distinguish them from `int`.
+- Found by scanning `asm/ntsc-u/text.s` for branchless, call-free functions of 3-6 instructions (335 candidates).
+- `paddub $v0,$zero,$zero` in the asm is how this compiler/assembler writes `return 0`/move-zero; a 3-instruction
+  function with it is a candidate for `int f(void) { return 0; }` (not tried yet).
+
+## Batch of 26 small functions (2026-10-29)
+
+- 26 more tiny leaf functions in `src/main/` match byte-identical (29 total with the earlier three, all `MATCH` under `make diff`):
+  field getters/setters, return-0/return-1 stubs, and a family at 0x145ED0-0x146110 that sets/clears/tests bits in
+  a flags word reached through a pointer at offset 0x20 of the argument (flags at +0x170, and +0x4).
+- `include/common.h` has raw offset-access macros (`S32(p, off)`, `U16`, `PTR`, ...) because the struct layouts are
+  unknown. Replace them with real structs as layouts become clear.
+- Docker is dropped; WSL (Ubuntu 24.04) is the build environment.
+- Not tried yet: functions with float/VU0 ops (0x145540, 0x1340A0), 128-bit `lq`/`sq` ones (0x12A1E0), and
+  everything with calls or branches, which need a way to link against the remaining asm.
+
+## Calls and relocations (2026-10-29)
+
+- `tools/check_match.py` now masks relocated fields (jal/HI16/LO16/GPREL16) in the byte compare AND verifies each
+  relocation separately: the symbol name `func_XXXXXXXX`/`D_XXXXXXXX` must equal the address the original instruction
+  encodes. Negative test: pointing a call at `func_00112480` instead of `func_00112470` reports DIFF.
+- 23 more functions match (52 total): call wrappers (`func_0011FF80(a0, 1); return 0;`), "register callback" wrappers
+  (`func_00120270(a0, func_XXXXXXXX)`, 15 of them), a global-arg call (`func_00109030(D_003FF780)`) and call chains.
+- Callee signatures are guesses (`int`/`void *` args); only the call targets and register setup are verified.
+
+## Branches, loops, linked lists (2026-10-29)
+
+- 12 more match (64 total): bit set/clear by flag (`func_0011FF80` and four siblings), a head-insert/remove/pop
+  doubly linked list on `D_00406594`/`D_00406590` (`func_0011E690`, `func_0011E6D0`, `func_0011E570`), a 41-element
+  clear loop at stride 0xF0 (`func_00104A60`), two list walks (`func_00104AA0/AF0`) and `func_00113180`.
+- Lessons about the compiler:
+  - Raw offset macros (`S32(p, off)`) can produce different code from struct field access: address CSE (`addiu a1,a0,0x1d8`)
+    and operand order (`addu v1,a0,v1` vs `addu v1,v1,a0`). Real struct typedefs matched where macros didn't.
+  - An odd register choice (value in `$v0`) was a hint the function returns that value: `func_0011E570` pops the list
+    head and returns it.
+  - `func_00113180` needed `int v = o->a;` with the compare cast to `(unsigned char)` to get the explicit `andi 0xFF`.
+- The structs (`Node` with prev at +0x1D8 and next at +0x1DC, `Link`, `Entry` of size 0xF0 with a flag at +0xE4) are local to
+  each file for now; unify them in `include/` once more users show what the real type is.
+
+## Global-variable functions (2026-10-29)
+
+- 71 functions match (`make diff`, all `MATCH`). New this round: array push/toggle on `D_004C1000..1008`, `D_004C1490` stack,
+  `D_004C128E` flag store, a zeroing loop (`func_0013D2E0`), an 11-global reset (`func_00134BE0`) and two small getters.
+- `func_001453B0` (`t == 8 || t == 9`) only matched written as if/else assigning `r`; `return t == 8 || t == 9;` compiles
+  to a range check.
+- Near-misses, kept in `src/nonmatching/` (outside the build): `func_00135880` and `func_001358D0` (push onto a
+  per-index queue; original reuses one byte offset in `$a2` for two separate globals, `D_004C59B0` count and
+  `D_004C59B4` items; every form tried differs only in register allocation).
+
+## Link step (2026-10-29)
+
+- `make link` (`tools/link.py`) now builds the whole main LOAD segment from splat's asm plus every matched C function and
+  compares it with `SLUS_202.28`: **byte-identical with 71 functions from C** (0x2ff600 bytes). A deliberately wrong function
+  gives `MISMATCH ... first difference at vram 0x1075c4`.
+- How it works: each matched function is cut out of `asm/ntsc-u/text.s`, the remaining asm is assembled in chunks, and a
+  generated linker script places every chunk and C object at its exact vram. `ld/ntsc-u.ld` is hand-written (data at
+  0x2c1e30, text2 at 0x3b09f8, data2 0x3b1f40, rodata 0x3bd800, sdata 0x3ff4f0, bss 0x3ff600) because splat's own
+  script puts all text first and cannot express the code island inside .data. The `undefined_*_auto.txt` files supply
+  hardware/out-of-range addresses.
+- Two bugs found on the way:
+  - splat decoded some binary data as Shift-JIS strings and wrote them as UTF-8, so the assembler emitted extra bytes
+    (rodata 0x41f44 instead of 0x41cf0). Fixed with `string_encoding: ASCII` and `data_string_encoding: ASCII` in
+    `config/ntsc-u.yaml`. With these, `asm/ntsc-u` must be regenerated (`make split`).
+  - `.word D_xxxxxxxx` entries in rodata are real pointers into bss/rodata, so bss and sdata must sit at their true
+    addresses for the link to match.
+- Limits: only functions without jump-table or alternate-entry labels can be swapped in; data/rodata still come from asm,
+  so C-defined data is not supported yet; overlays have no link step; PAL has no config.
+
+## Progress report (2026-10-29)
+
+- `make report` (`tools/progress.py`) writes `docs/progress-report.md`: matched vs total functions and bytes, a size-class
+  table, a 64 KB address-range table and the smallest unmatched functions. "Matched" means `src/main/func_*.c` exists;
+  `make link` is what proves that set is byte-identical, so run it first.
+- First numbers: 71 / 5,448 functions (1.3%) but only 0xa28 of 0x1bbb00 code bytes (0.1%). All matches are
+  under 256 bytes; 1,740 functions are over 256 bytes and none are matched. Counting functions flatters the progress; bytes
+  are the honest measure.
+
+## Gauges (2026-10-29)
+
+- `make report` also writes percentage gauges as SVG to `docs/progress/` (main functions, main code bytes, overlay
+  functions) plus a shields.io endpoint JSON next to each. The README and `docs/progress-report.md` embed them.
+- Current values: main functions 1.30%, main code bytes 0.14%, overlays 0.00%. The percentages are of the whole
+  executable's code, so they only reach 100% when every function matches; data is not measured yet.

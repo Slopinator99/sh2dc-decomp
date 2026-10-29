@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Link the main executable from splat's asm plus every matched C function, and compare it with the original.
+
+  tools/link.py            (run from the repo root, after `make split` and `make build`)
+
+Matched functions are the objects built from src/main/func_XXXXXXXX.c. For each one the function body is cut out of
+asm/ntsc-u/text.s; the remaining asm is assembled in chunks, and a generated linker script places every chunk and C
+object at its exact vram. The rest of the layout (data, text2, rodata, sdata, bss) comes from ld/ntsc-u.ld.
+
+Exit status 0 only if the linked segment is byte-identical to rom/ntsc-u/SLUS_202.28.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BIN = ROOT / "tools/binutils-mips-ps2-decompals/mips-ps2-decompals"
+OUT = ROOT / "build/ntsc-u/link"
+ASM = ROOT / "asm/ntsc-u"
+ROM = ROOT / "rom/ntsc-u/SLUS_202.28"
+LOAD_VRAM, LOAD_OFF, LOAD_SIZE = 0x100000, 0x800, 0x2FF600
+AS_FLAGS = ["-EL", "-march=r5900", "-mabi=eabi", "-G=0", f"-I{ROOT / 'include'}"]
+
+
+def run(cmd):
+    r = subprocess.run([str(c) for c in cmd], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"{' '.join(str(c) for c in cmd[:3])} failed:\n{r.stdout}{r.stderr}")
+
+
+def assemble(src, obj):
+    run([f"{BIN}-as", *AS_FLAGS, src, "-o", obj])
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    (ROOT / "build/ntsc-u/asmobj").mkdir(parents=True, exist_ok=True)
+    # everything except text.s (which is chunked below) is assembled as it is
+    for src in [ASM / "text2.s", *sorted((ASM / "data").glob("*.s"))]:
+        assemble(src, ROOT / "build/ntsc-u/asmobj" / (src.stem + ".o"))
+    matched = {}
+    for c in sorted((ROOT / "src/main").glob("func_*.c")):
+        obj = ROOT / "build/ntsc-u/src/main" / (c.stem + ".o")
+        if not obj.exists():
+            sys.exit(f"{obj} missing: run `make build` first")
+        matched[int(c.stem[5:], 16)] = (c.stem, obj)
+
+    lines = (ASM / "text.s").read_text().split("\n")
+    first = next(i for i, l in enumerate(lines) if l.startswith("nonmatching"))
+    header = lines[:first]
+
+    # cut each matched function out of the asm
+    cut = {}  # start line index -> end line index (inclusive)
+    for addr, (name, _) in matched.items():
+        s = next((i for i, l in enumerate(lines) if re.match(rf"nonmatching {name}\b", l)), None)
+        e = next((i for i, l in enumerate(lines) if l == f"endlabel {name}"), None)
+        if s is None or e is None:
+            sys.exit(f"{name} not found in asm/ntsc-u/text.s")
+        if any(l.startswith("jlabel") or l.startswith("alabel") for l in lines[s:e]):
+            sys.exit(f"{name} has jump-table or alternate-entry labels; not replaceable yet")
+        cut[s] = (e, name)
+
+    # build chunks of the remaining asm
+    chunks, cur, i = [], list(header), first
+    plan = []  # (vram, object path) for the linker script
+    vram_re = re.compile(r"/\*\s*[0-9A-F]+\s+([0-9A-F]{8})\s")
+
+    def flush(cur_lines):
+        body = cur_lines[len(header):]
+        addr = next((int(m.group(1), 16) for l in body if (m := vram_re.match(l.strip()))), None)
+        if addr is None:
+            return
+        n = len(chunks)
+        src = OUT / f"chunk_{n:04d}.s"
+        src.write_text("\n".join(cur_lines) + "\n")
+        obj = OUT / f"chunk_{n:04d}.o"
+        assemble(src, obj)
+        chunks.append(obj)
+        plan.append((addr, obj))
+
+    while i < len(lines):
+        if i in cut:
+            end, name = cut[i]
+            flush(cur)
+            cur = list(header)
+            addr = int(name[5:], 16)
+            plan.append((addr, matched[addr][1]))
+            i = end + 1
+            continue
+        cur.append(lines[i])
+        i += 1
+    flush(cur)
+
+    # linker script: text sections generated, everything else from the hand-written layout
+    base = (ROOT / "ld/ntsc-u.ld").read_text()
+    sections = "".join(
+        f"    .t_{n:04d} {addr:#x} : {{ {obj.relative_to(ROOT).as_posix()}(.text) }}\n"
+        for n, (addr, obj) in enumerate(plan)
+    )
+    pat = re.compile(r"    \. = 0x100000;\n    \.text_main\s*:[^\n]*\n")
+    if not pat.search(base):
+        sys.exit("ld/ntsc-u.ld: .text_main block not found")
+    script = pat.sub(lambda m: sections, base)
+    script = script.replace("/DISCARD/ : {", "/DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel.dyn) *(.rel.text) *(.symtab)", 1) \
+        if "*(.debug*)" not in script else script
+    (OUT / "link.ld").write_text(script)
+
+    elf, binf = OUT / "main.elf", OUT / "main.bin"
+    run([f"{BIN}-ld", "-EL", "-T", OUT / "link.ld",
+         "-T", ROOT / "config/ntsc-u/undefined_syms_auto.txt",
+         "-T", ROOT / "config/ntsc-u/undefined_funcs_auto.txt", "-o", elf])
+    run([f"{BIN}-objcopy", "-O", "binary", "--gap-fill", "0", "-R", ".bss_all", elf, binf])
+
+    built = binf.read_bytes()
+    orig = ROM.read_bytes()[LOAD_OFF:LOAD_OFF + LOAD_SIZE]
+    n = len(matched)
+    if built == orig:
+        print(f"OK: linked segment is byte-identical to the original ({n} functions from C, rest from asm)")
+        return 0
+    d = next((i for i in range(min(len(built), len(orig))) if built[i] != orig[i]), min(len(built), len(orig)))
+    print(f"MISMATCH: sizes {len(built):#x}/{len(orig):#x}, first difference at vram {LOAD_VRAM + d:#x}")
+    return 1
+
+
+sys.exit(main())

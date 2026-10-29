@@ -1,0 +1,38 @@
+#!/bin/sh
+# Downloads the PS2 build tools into tools/. Needs wget and tar, no root.
+# Run from the project root inside WSL / Linux:  sh tools/setup-toolchain.sh
+#
+# Versions are the ones the existing PS2 Silent Hill 2 decomp builds with
+# (Metrowerks mwccps2 2.4 build 001213, run through wibo). Confirmed from that
+# project's Makefile; re-check there if flags ever look wrong.
+set -eu
+
+WIBO_HOST=https://github.com/decompals/wibo/releases/download/1.0.1
+COMPILERS_HOST=https://github.com/decompme/compilers/releases/download/compilers
+BINUTILS_HOST=https://github.com/decompals/binutils-mips-ps2-decompals/releases/download/v0.10
+MWCC_TAR=mwcps2-2.4-001213.tar.gz
+BINUTILS_FLAVOR=mips-ps2-decompals
+
+ARCH=$(uname -m)
+[ "$ARCH" = x86_64 ] || { echo "only x86_64 Linux is handled here (got $ARCH)"; exit 1; }
+
+mkdir -p tools
+
+if [ ! -x tools/wibo-x86_64 ]; then
+	wget -O tools/wibo-x86_64 "$WIBO_HOST/wibo-x86_64"
+	chmod +x tools/wibo-x86_64
+fi
+
+if [ ! -f tools/mwcps2/2.4/mwccps2.exe ]; then
+	mkdir -p tools/mwcps2
+	wget -O- "$COMPILERS_HOST/$MWCC_TAR" | tar xzv -C tools/mwcps2
+fi
+
+if [ ! -d tools/binutils-$BINUTILS_FLAVOR ]; then
+	mkdir -p tools/binutils-$BINUTILS_FLAVOR
+	wget -O- "$BINUTILS_HOST/binutils-$BINUTILS_FLAVOR-linux-x86-64.tar.gz" \
+		| tar xzv -C tools/binutils-$BINUTILS_FLAVOR
+	chmod +x tools/binutils-$BINUTILS_FLAVOR/*
+fi
+
+echo "done. test: tools/wibo-x86_64 tools/mwcps2/2.4/mwccps2.exe -help"

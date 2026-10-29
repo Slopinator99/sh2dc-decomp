@@ -1,0 +1,23 @@
+# Version definitions. Fill in TODO values from your own discs; do not guess.
+
+target: ntsc-u
+
+versions:
+  ntsc-u:
+    role: target
+    platform: ps2
+    region: NTSC-U
+    serial: SLUS_202.28
+    executable: SLUS_202.28   # file name inside rom/ntsc-u/
+    sha1: 3a27deddfa81cf30f46f0742c3523230cac75d9a   # size 3147928; disc VER 2.01, VMODE NTSC
+    disc_sha1: TODO           # SHA1 of the full disc image (optional)
+
+  pal-dc:
+    role: reference
+    platform: ps2
+    region: PAL
+    edition: Director's Cut
+    serial: SLES_511.56       # from SYSTEM.CNF on the disc (VER 1.02, VMODE PAL)
+    executable: SLES_511.56   # file name inside rom/pal-dc/
+    sha1: 2c5a7afba3a5b4507ccb828811c8add9e5d0e961   # size 3150616
+    disc_sha1: TODO
