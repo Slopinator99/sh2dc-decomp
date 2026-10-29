@@ -229,3 +229,12 @@ WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int ad
   functions) plus a shields.io endpoint JSON next to each. The README and `docs/progress-report.md` embed them.
 - Current values: main functions 1.30%, main code bytes 0.14%, overlays 0.00%. The percentages are of the whole
   executable's code, so they only reach 100% when every function matches; data is not measured yet.
+
+## Stubs (2026-10-29)
+
+- 104 more functions generated from the asm by pattern, all matching: 80 empty (`void f(void) {}`), 17 `return 0`,
+  7 `return 1`. 175 matched in total; `make link` is byte-identical with them.
+- Link fix: mwcc objects carry 16-byte `.text` alignment, so a function at an 8-aligned address (e.g. 0x298738) was padded
+  to 0x298740 and overlapped the next piece. `tools/link.py` now emits `SUBALIGN(1)` for every placed object.
+- These stubs only prove that the bytes match; many are probably callbacks, debug hooks or removed features and
+  will get real names and prototypes once their callers are decompiled.

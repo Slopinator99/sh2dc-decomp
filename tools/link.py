@@ -95,7 +95,7 @@ def main():
     # linker script: text sections generated, everything else from the hand-written layout
     base = (ROOT / "ld/ntsc-u.ld").read_text()
     sections = "".join(
-        f"    .t_{n:04d} {addr:#x} : {{ {obj.relative_to(ROOT).as_posix()}(.text) }}\n"
+        f"    .t_{n:04d} {addr:#x} : SUBALIGN(1) {{ {obj.relative_to(ROOT).as_posix()}(.text) }}\n"
         for n, (addr, obj) in enumerate(plan)
     )
     pat = re.compile(r"    \. = 0x100000;\n    \.text_main\s*:[^\n]*\n")
