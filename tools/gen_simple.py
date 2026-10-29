@@ -94,10 +94,14 @@ def gen_call(name, b):
         while i < len(mid):
             ins = mid[i]
             m = re.fullmatch(r"jal (func_\w+)", ins)
+            ind = False
+            if ins == "jalr $v0" and isinstance(regs.get("v0"), str) and regs["v0"].startswith("(void *)func_"):
+                m = re.fullmatch(r"(func_\w+)", regs["v0"][8:])
+                ind = True
             if m:
                 if i + 1 >= len(mid) or mid[i + 1] != "nop":
                     return None
-                f = m.group(1)
+                f = ("*" if ind else "") + m.group(1)
                 top = max([ARGREGS.index(r) for r in ARGREGS if r in written] + [-1])
                 args = []
                 for k in range(top + 1):
@@ -193,6 +197,8 @@ def gen_call(name, b):
             return None
         out = "".join(externs.values())
         for f, (pt, _) in protos.items():
+            if f.startswith("*"):
+                continue
             rt = "int" if (ret is not None and "@" in ret) else "void"
             for s in stmts:
                 if s[0] == "call" and s[1] == f and "used" in s:
@@ -206,9 +212,22 @@ def gen_call(name, b):
             x = s[-1]
             return x if isinstance(x, str) and x[0] == "t" and x[1:].isdigit() else None
         temps = [_t(s) for s in stmts if _t(s)]
-        body = "".join(f"    int {t};\n" for t in temps)
+        pre = []
+        body = ""
         for idx, s in enumerate(stmts):
-            call = f"{s[1]}({', '.join(s[2])})"
+            if s[1].startswith("*"):
+                # indirect call through an address constant: pin the order of global loads with locals
+                args = []
+                for a in s[2]:
+                    if re.fullmatch(r"D_\w+", a) and "[]" not in externs.get(a, ""):
+                        pre.append(f"    int v{idx}_{len(args)} = {a};\n")
+                        a = f"v{idx}_{len(args)}"
+                    args.append(a)
+                pts = ", ".join(s[3])
+                crt = "int" if (_t(s) or "used" in s or (ret is not None and f"@{idx}" in ret)) else "void"
+                call = f"(({crt} (*)({pts}))" + s[1][1:] + f")({', '.join(args)})"
+            else:
+                call = f"{s[1]}({', '.join(s[2])})"
             if _t(s):
                 body += f"    {s[-1]} = {call};\n"
             elif ret is not None and f"@{idx}" in ret:
@@ -217,7 +236,8 @@ def gen_call(name, b):
                 body += f"    {call};\n"
         if ret is not None:
             body += f"    return {ret};\n"
-        return out + f"\n{rtype} {name}({sig}) {{\n" + body + "}\n"
+        decls = "".join(f"    int {t};\n" for t in temps) + "".join(pre)
+        return out + f"\n{rtype} {name}({sig}) {{\n" + decls + body + "}\n"
     except ValueError:
         return None
 
