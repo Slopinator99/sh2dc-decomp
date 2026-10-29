@@ -319,3 +319,8 @@ Generator accepts the 0x20 frame with ra at 0x10 and s0 at 0; 12 more branch/loo
 
 Added tools/diff_func.py (side-by-side original vs compiled disassembly for one function). Generator now passes t0..t3 as arguments 5-8. 805 / 5448.
 
+
+## Hand batch 2 (2026-10-29)
+
+Lessons: a 64-bit store to a global that the original does via lui/addiu/sd needs `*(long *)D` with D an extern char array; pointer-to-pointer field accesses (p->0x20 used before and after a call) only avoid the CSE'd address register when written with real structs; `D ? 2 : 0` needs the `D == 0 ? 0 : 2` form for movn. Parked: func_001CAB40/ABB0 (slti register), func_00126F40, func_001BAB10 (original avoids mula/msub).
+
