@@ -49,11 +49,18 @@ def gen_call(name, b):
     A tiny symbolic evaluator: every register holds a C expression (or None when clobbered); argument
     registers that are never written before a call are passed through from the function's own parameters.
     """
-    if not (len(b) >= 8 and b[0] == "addiu $sp, $sp, -0x10" and b[1] == "sq $ra, 0x0($sp)"
-            and b[-4:] == ["lq $ra, 0x0($sp)", "addiu $sp, $sp, 0x10", "jr $ra", "nop"]):
+    saved = False
+    if len(b) >= 8 and b[0] == "addiu $sp, $sp, -0x10" and b[1] == "sq $ra, 0x0($sp)" \
+            and b[-4:] == ["lq $ra, 0x0($sp)", "addiu $sp, $sp, 0x10", "jr $ra", "nop"]:
+        mid = b[2:-4]
+    elif len(b) >= 10 and b[:3] == ["addiu $sp, $sp, -0x20", "sq $ra, 0x0($sp)", "sq $s0, 0x10($sp)"] \
+            and b[-5:] == ["lq $ra, 0x0($sp)", "lq $s0, 0x10($sp)", "addiu $sp, $sp, 0x20", "jr $ra", "nop"]:
+        mid = b[3:-5]
+        saved = True
+    else:
         return None
-    mid = b[2:-4]
     regs = {r: f"p{i}" for i, r in enumerate(ARGREGS)}  # initial parameters
+    ntemps = 0
     fregs = {}
     written, used_params = set(), set()
     externs, protos, stmts = {}, {}, []
@@ -117,7 +124,17 @@ def gen_call(name, b):
                 put(m.group(1), m.group(2)); i += 1; continue
             m = re.fullmatch(r"paddub \$(\w+), \$(\w+), \$zero", ins)
             if m:
-                put(m.group(1), read(m.group(2))); i += 1; continue
+                src = regs.get(m.group(2))
+                if saved and m.group(1) == "s0" and isinstance(src, tuple):
+                    # call result kept across later calls: assign it to a local
+                    st = stmts[src[1]]
+                    st.append("used")
+                    st.append(f"t{ntemps}")
+                    put("s0", f"t{ntemps}")
+                    ntemps += 1
+                else:
+                    put(m.group(1), read(m.group(2)))
+                i += 1; continue
             m = re.fullmatch(r"addiu \$(\w+), \$(\w+), (-?0x[0-9A-F]+|-?\d+)", ins)
             if m:
                 src = regs.get(m.group(2))
@@ -127,7 +144,7 @@ def gen_call(name, b):
                 else:
                     put(m.group(1), f"{read(m.group(2))} + {m.group(3)}")
                 i += 1; continue
-            m = re.fullmatch(r"lui \$(\w+), %hi\(((?:D|func)_\w+)\)", ins)
+            m = re.fullmatch(r"lui \$((?!at)\w+), %hi\(((?:D|func)_\w+)\)", ins)
             if m:
                 hi[m.group(1)] = m.group(2); i += 1; continue
             m = re.fullmatch(r"addiu \$(\w+), \$(\w+), %lo\(((?:D|func)_\w+)\)", ins)
@@ -179,9 +196,16 @@ def gen_call(name, b):
         sig = ", ".join(f"int p{k}" for k in range(nparams)) or "void"
         rtype = "void" if ret is None else "void *" if ret.startswith("(void *)") else "int"
         body = ""
+        def _t(s):
+            x = s[-1]
+            return x if isinstance(x, str) and x[0] == "t" and x[1:].isdigit() else None
+        temps = [_t(s) for s in stmts if _t(s)]
+        body = "".join(f"    int {t};\n" for t in temps)
         for idx, s in enumerate(stmts):
             call = f"{s[1]}({', '.join(s[2])})"
-            if ret is not None and f"@{idx}" in ret:
+            if _t(s):
+                body += f"    {s[-1]} = {call};\n"
+            elif ret is not None and f"@{idx}" in ret:
                 ret = ret.replace(f"@{idx}", call)
             else:
                 body += f"    {call};\n"
