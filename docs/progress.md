@@ -333,7 +333,7 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 - func_00191760: a loop that rewrites `\` to `/` only matches when `i` is declared as the second parameter (the original reuses `a1`) and the char is read into a `char c` inside the loop condition (gives the `dsll32/dsra32` sign-extend).
 - Parked: func_0013FD10 (original sets `a0` before loading `a1`, same ordering problem as func_00188D20), func_001CAF60 (`slti` result lands in `$v1` instead of `$at`, same as func_001CAB40).
 
-## Batch: mid-size by hand (889 total)
+## Batch: mid-size by hand (890 total)
 
 - func_00186EC0: a table lookup with `(b >> 1) * 4` only matches with `b` unsigned and the table as a `char` array read through `*(short *)`; with a `short` array the compiler folds the shift into an `and -2`.
 - func_001CEBA0: float compares written as `!(*p < lim)` and `*p <= lim` match.
