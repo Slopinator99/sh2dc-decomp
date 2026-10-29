@@ -2,5 +2,7 @@ extern float D_0064DD60[];
 extern float D_0064DD70[];
 
 float func_0017B770(void) {
-    return D_0064DD60[0] * D_0064DD70[0] + D_0064DD60[1] * D_0064DD70[1] + D_0064DD60[2] * D_0064DD70[2];
+    float *a = D_0064DD60;
+    float *b = D_0064DD70;
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }

@@ -39,7 +39,7 @@ def split_function(lines):
                 body.append(ins)
 
 
-ARGREGS = ["a0", "a1", "a2", "a3"]
+ARGREGS = ["a0", "a1", "a2", "a3", "t0", "t1", "t2", "t3"]
 LOADS_G = {"lw": "int", "lbu": "unsigned char", "lb": "signed char", "lhu": "unsigned short", "lh": "short"}
 
 
@@ -79,7 +79,7 @@ def gen_call(name, b):
         if v is None or isinstance(v, tuple):
             raise ValueError
         if r in ARGREGS and r not in written:
-            used_params.add(int(r[1]))
+            used_params.add(ARGREGS.index(r))
         return v
 
     def put(r, expr):

@@ -6,5 +6,5 @@ int func_001C42C0(void) {
     if (D_01169084 == 5) {
         return D_01169A0E;
     }
-    return D_011699EC ? -1 : -2;
+    return D_011699EC == 0 ? -2 : -1;
 }

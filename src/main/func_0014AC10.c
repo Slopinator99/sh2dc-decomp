@@ -5,9 +5,10 @@ extern char D_00588F10[];
 
 void func_0014AC10(int a, int b, float c, float d) {
     int i = D_0058B2D8;
+    char *e;
     if (i < 8) {
-        char *e = D_00588F10 + i * 16;
         D_0058B2D8 = i + 1;
+        e = D_00588F10 + (i << 4);
         S32(e, 0x2340) = a;
         S32(e, 0x2344) = b;
         F32(e, 0x2348) = c;

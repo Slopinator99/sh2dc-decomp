@@ -316,3 +316,6 @@ gen_call also handles the 0x20 frame with $s0 (parameter or call result kept acr
 
 Generator accepts the 0x20 frame with ra at 0x10 and s0 at 0; 12 more branch/loop functions written by hand. 8 near-misses parked in src/nonmatching/ (float dot/distance, loops, a compare chain).
 
+
+Added tools/diff_func.py (side-by-side original vs compiled disassembly for one function). Generator now passes t0..t3 as arguments 5-8. 805 / 5448.
+
