@@ -1,0 +1,16 @@
+void func_001E9E00(void);
+asm void func_0018F6E0(void) {
+    addiu $sp, $sp, -0x10
+    sq $ra, 0x0($sp)
+    .word 0x3C01002E /* lui $at, %hi(D_002DF778) */
+    .word 0x8C24F778 /* lw $a0, %lo(D_002DF778)($at) */
+    jal func_001E9E00
+    nop
+    sync
+    ei
+    addiu $v0, $zero, 0x1
+    lq $ra, 0x0($sp)
+    addiu $sp, $sp, 0x10
+    jr $ra
+    nop
+}

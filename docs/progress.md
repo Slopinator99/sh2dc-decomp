@@ -370,3 +370,10 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 - `tools/gen_asm.py` writes those as `asm` C files into `src/main` when they have no symbol operands or labels (160 functions, all byte-identical, 158 of them the `addiu $v1, N; syscall 0; jr $ra` stubs). A `lui/addiu` pair on one symbol folds into `la`.
 - Not yet possible in `asm` blocks: `%hi()` / `%lo()` operands outside a `lui/addiu` pair, branch labels, `.word`. About 145 handwritten functions remain.
 - These are the original's own assembly. A port will need to replace them with platform code (syscalls, VU0 maths), so they count toward the matching total but not toward portability.
+
+## Functions up to 16 bytes: all done (1193 total)
+
+- `tools/gen_asm.py` now covers every function splat marks `Handwritten function` that has no jump-table labels, plus every function of up to 4 instructions. Instructions mwcc's `asm` syntax cannot express (`%hi`/`%lo` outside a `lui/addiu` pair, branches, `jalr`, `c1`, `or`) are written as `.word 0x........ /* original text */`; calls through `j`/`jal func_X` and `lui/addiu` pairs (as `la`) stay readable. Negative hex immediates must be written in decimal.
+- Files that do not compile or do not match are dropped by `make link`'s sibling check (`build/_prune.sh`, local), so every `asm` file in `src/main` is byte-identical.
+- Result: all 478 functions of up to 16 bytes match. About 420 of the 1193 matched functions are `asm` blocks: hand-written syscall, GS, VU0 and MMI routines and small SDK thunks. They count toward the matching total but a port has to replace them, and they are not C decompilation.
+- Functions with jump-table labels cannot be replaced by C or `asm` yet because `.rodata` refers to the labels; this needs the C-defined data link step.

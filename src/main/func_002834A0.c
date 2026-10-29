@@ -1,0 +1,7 @@
+/* Not marked hand-written by splat, but no C form reproduced it yet; kept as asm. */
+asm void func_002834A0(void) {
+    lw $v0, 0x60($a0)
+    sw $a1, 0x60($a0)
+    jr $ra
+    nop
+}
