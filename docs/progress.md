@@ -339,3 +339,8 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 - func_001CEBA0: float compares written as `!(*p < lim)` and `*p <= lim` match.
 - Parked: func_001AC4A0 (original loads the array element before the address constants), func_0017C200 (original copies `a1` to `a2` first for no visible reason), func_00181510 (mul operand register swap), func_00117F10 (branch layout of a two-case compare).
 - WSL can fail to start with `ERROR_NO_SYSTEM_RESOURCES` when the host is short of memory; retrying after a short wait fixed it.
+
+## Batch: 52-60 instruction functions (891 total)
+
+- func_0011EBE0 matched once the object was a typed struct: with byte-offset macros the compiler keeps `a0+0x280` in a saved register.
+- Parked (all compile to the right instructions, only register choice or argument order differs): func_00128490 and func_001C77B0 (original loads the integer argument before the address constant), func_00121280 (original reuses `a1` for a temporary), func_001912C0 (original puts the output pointer in `s5`, the object in `s0`).
