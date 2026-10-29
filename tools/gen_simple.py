@@ -57,6 +57,10 @@ def gen_call(name, b):
             and b[-5:] == ["lq $ra, 0x0($sp)", "lq $s0, 0x10($sp)", "addiu $sp, $sp, 0x20", "jr $ra", "nop"]:
         mid = b[3:-5]
         saved = True
+    elif len(b) >= 10 and b[:3] == ["addiu $sp, $sp, -0x20", "sq $ra, 0x10($sp)", "sq $s0, 0x0($sp)"] \
+            and b[-5:] == ["lq $ra, 0x10($sp)", "lq $s0, 0x0($sp)", "addiu $sp, $sp, 0x20", "jr $ra", "nop"]:
+        mid = b[3:-5]
+        saved = True
     else:
         return None
     regs = {r: f"p{i}" for i, r in enumerate(ARGREGS)}  # initial parameters
@@ -98,6 +102,8 @@ def gen_call(name, b):
                 args = []
                 for k in range(top + 1):
                     args.append(read(ARGREGS[k]))
+                if any("@" in a for a in args):
+                    return None
                 ptypes = ["int"] * len(args)
                 for k, a in enumerate(args):
                     if a.startswith("(void *)"):

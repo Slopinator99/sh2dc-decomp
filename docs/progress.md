@@ -311,3 +311,8 @@ gen_call also handles the 0x20 frame with $s0 (parameter or call result kept acr
 
 9 small if/else functions matched by hand (global compare/return, clamp, (x+3)/4, conditional call). func_001D0BF0 (range check 0x50..0xB0) parked: the compiler's branch layout differs from both if forms tried.
 
+
+## Batch 2026-10-29 (3)
+
+Generator accepts the 0x20 frame with ra at 0x10 and s0 at 0; 12 more branch/loop functions written by hand. 8 near-misses parked in src/nonmatching/ (float dot/distance, loops, a compare chain).
+

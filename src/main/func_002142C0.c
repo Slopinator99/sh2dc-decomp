@@ -1,0 +1,12 @@
+extern int D_00374720;
+extern void func_002A9060(int);
+extern int func_002BD198();
+extern void func_001E9DF0(int);
+
+int func_002142C0(void) {
+    int t0;
+    func_002A9060(D_00374720);
+    t0 = func_002BD198();
+    func_001E9DF0(D_00374720);
+    return t0;
+}
