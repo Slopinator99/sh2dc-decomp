@@ -9,7 +9,7 @@ Shapes (all with an optional `jr $ra; nop` tail):
   global setter    one or more: lui $at,%hi(D); S $a0|$f12|$zero,%lo(D)($at)
   address of       lui $v0,%hi(D); addiu $v0,$v0,%lo(D)
   field getter     L $v0|$f0,off($a0)
-  field setter     one or more: S $a1|$f13|$zero,off($a0)   (value arg is the second parameter)
+  field setter     one or more: S $a1|$f12|$zero,off($a0)   (value arg is the second parameter)
 
 The generated file is only a candidate: run `make diff` and delete the ones that do not match.
 """
@@ -42,8 +42,36 @@ def split_function(lines):
 def generate(name, b):
     if b[-2:] == ["jr $ra", "nop"]:
         b = b[:-2]
+    elif len(b) >= 2 and b[-2] == "jr $ra":
+        b = b[:-2] + [b[-1]]  # instruction in the delay slot: the compiler schedules it there by itself
     if not b:
         return None
+    # return a constant / identity / simple arithmetic on the first argument
+    if len(b) == 1:
+        m = re.fullmatch(r"addiu \$v0, \$zero, (-?0x[0-9A-F]+|-?\d+)", b[0])
+        if m:
+            return f"int {name}(void) {{\n    return {m.group(1)};\n}}\n"
+        if b[0] == "paddub $v0, $a0, $zero":
+            return f"int {name}(int a) {{\n    return a;\n}}\n"
+    if b == ["addiu $v0, $a0, 0x800", "sll $v0, $v0, 4"]:
+        return f"int {name}(int a) {{\n    return (a + 0x800) << 4;\n}}\n"
+    if len(b) == 2:
+        # field copy: lw v1,A(a0); sw v1,B(a0)
+        m1 = re.fullmatch(r"lw \$v1, (-?0x[0-9A-F]+)\(\$a0\)", b[0])
+        m2 = re.fullmatch(r"sw \$v1, (-?0x[0-9A-F]+)\(\$a0\)", b[1])
+        if m1 and m2:
+            return f'#include "common.h"\n\nvoid {name}(void *p) {{\n    S32(p, {m2.group(1)}) = S32(p, {m1.group(1)});\n}}\n'
+        # getter through a pointer field: lw v0,A(a0); L v0,B(v0)
+        m1 = re.fullmatch(r"lw \$v0, (-?0x[0-9A-F]+)\(\$a0\)", b[0])
+        m2 = re.fullmatch(r"(l\w+) \$v0, (-?0x[0-9A-F]+)\(\$v0\)", b[1])
+        if m1 and m2 and m2.group(1) in LOAD:
+            t = LOAD[m2.group(1)]
+            return (f'#include "common.h"\n\n{t} {name}(void *p) {{\n'
+                    f'    return {ACC[t]}(PTR(p, {m1.group(1)}), {m2.group(2)});\n}}\n')
+        # clear a field and return 1: sw zero,A(a0); addiu v0,zero,1
+        m1 = re.fullmatch(r"sw \$zero, (-?0x[0-9A-F]+)\(\$a0\)", b[0])
+        if m1 and b[1] == "addiu $v0, $zero, 0x1":
+            return f'#include "common.h"\n\nint {name}(void *p) {{\n    S32(p, {m1.group(1)}) = 0;\n    return 1;\n}}\n'
     # global getter
     if len(b) == 2:
         m1 = re.fullmatch(r"lui \$at, %hi\((D_\w+)\)", b[0])
@@ -84,7 +112,7 @@ def generate(name, b):
     # field setters
     stores, param = [], None
     for ins in b:
-        m = re.fullmatch(r"(s\w+) \$(a1|f13|zero), (-?0x[0-9A-F]+|-?\d+)\(\$a0\)", ins)
+        m = re.fullmatch(r"(s\w+) \$(a1|f12|zero), (-?0x[0-9A-F]+|-?\d+)\(\$a0\)", ins)
         if not m or m.group(1) not in STORE:
             return None
         t = STORE[m.group(1)]

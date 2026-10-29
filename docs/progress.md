@@ -278,3 +278,13 @@ WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int ad
   getter/setter shapes are fully determined by the asm.
 - The generator only proposes; `make diff` decides. Rerun after each new batch of manual matches, since it skips names
   that already have a source file.
+
+## Generator extended (2026-10-29)
+
+- `tools/gen_simple.py` now also handles: instruction-in-delay-slot forms, `return N`, identity (`paddub $v0,$a0,$zero`),
+  `(a + 0x800) << 4`, field-to-field copy, getters through a pointer field, and "clear field, return 1". 30 more candidates,
+  17 matched (404 total, `make link` byte-identical).
+- The 13 that did not match are all in 0x1EA000-0x2BC000 and mostly in 0x2A9000+ (`lui $v0; jr $ra; addiu $v0` with the
+  `addiu` in the delay slot, a different instruction schedule than mwcc emits). That region looks like precompiled SDK/library code, likely
+  built with a different compiler or flags, so matching it with mwcc may not be possible; it probably belongs in
+  assembly or its own segment. The `syscall` stubs at 0x2A8C00-0x2A8D10 are in the same area.
