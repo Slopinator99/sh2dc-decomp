@@ -4,7 +4,7 @@
   tools/gen_simple.py            writes src/main/func_*.c for every new match candidate and lists their names
   tools/gen_simple.py --dry-run  only lists them
 
-Shapes (all with an optional `jr $ra; nop` tail):
+Shapes (all with an optional `jr $ra; nop` tail; plus argument-less call chains):
   global getter    lui $at,%hi(D); L $v0|$f0,%lo(D)($at)
   global setter    one or more: lui $at,%hi(D); S $a0|$f12|$zero,%lo(D)($at)
   address of       lui $v0,%hi(D); addiu $v0,$v0,%lo(D)
@@ -40,6 +40,20 @@ def split_function(lines):
 
 
 def generate(name, b):
+    # call chain with no arguments: addiu sp; sq ra; (jal X; nop)+; lq ra; addiu sp; jr ra; nop
+    if len(b) >= 8 and b[0] == "addiu $sp, $sp, -0x10" and b[1] == "sq $ra, 0x0($sp)" \
+            and b[-4:] == ["lq $ra, 0x0($sp)", "addiu $sp, $sp, 0x10", "jr $ra", "nop"]:
+        mid = b[2:-4]
+        calls = []
+        for i in range(0, len(mid), 2):
+            m = re.fullmatch(r"jal (func_\w+)", mid[i]) if i + 1 < len(mid) and mid[i + 1] == "nop" else None
+            if not m:
+                calls = None
+                break
+            calls.append(m.group(1))
+        if calls:
+            decls = "".join(f"void {c}(void);\n" for c in dict.fromkeys(calls))
+            return decls + f"\nvoid {name}(void) {{\n" + "".join(f"    {c}();\n" for c in calls) + "}\n"
     if b[-2:] == ["jr $ra", "nop"]:
         b = b[:-2]
     elif len(b) >= 2 and b[-2] == "jr $ra":

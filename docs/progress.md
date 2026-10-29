@@ -288,3 +288,11 @@ WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int ad
   `addiu` in the delay slot, a different instruction schedule than mwcc emits). That region looks like precompiled SDK/library code, likely
   built with a different compiler or flags, so matching it with mwcc may not be possible; it probably belongs in
   assembly or its own segment. The `syscall` stubs at 0x2A8C00-0x2A8D10 are in the same area.
+
+## Call wrappers (2026-10-29)
+
+- `tools/gen_simple.py` also recognises argument-less call chains (`addiu sp,-0x10; sq ra; jal X; nop; ...; lq ra; jr ra`).
+  149 of them matched on the first try (553 total, `make link` byte-identical). Many are one-line forwarders such as the
+  `func_00114100..` family that call `func_00203740..` and the `func_001183F0..` family that call the same targets, which
+  looks like two copies of a table of per-type handlers.
+- The 13 SDK-style candidates that cannot match are now parked in `src/nonmatching/` so the generator stops proposing them.
