@@ -344,3 +344,9 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 
 - func_0011EBE0 matched once the object was a typed struct: with byte-offset macros the compiler keeps `a0+0x280` in a saved register.
 - Parked (all compile to the right instructions, only register choice or argument order differs): func_00128490 and func_001C77B0 (original loads the integer argument before the address constant), func_00121280 (original reuses `a1` for a temporary), func_001912C0 (original puts the output pointer in `s5`, the object in `s0`).
+
+## Argument-order finding (892 total)
+
+- func_001C77B0 matched. In `f(1, D_xxx)` the compiler emits the address constant (`lui/addiu a1`) before the constant argument `a0 = 1`, but the original has `a0` first. Copying the address into a local pointer right before the call (`char *s = D_003C3DF0; f(1, s);`) restores the original order.
+- A string literal in the same position also gives the original order, which suggests the original passes a string here. A literal cannot be used in the matching build yet: the linker would place it in the object's own `.rodata`, and `check_match.py` does not check literal contents.
+- The trick does not help when the first argument is a register copy (func_00128490, func_00188D20): there the original still moves `a0` before the address constants.
