@@ -261,3 +261,11 @@ WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int ad
   tried is longer) and `func_00185CC0` (only the operand order of the element address differs, `index*8 + base`).
 - Struct field access can change operand order where byte-offset macros cannot: `p->data[i + 0x10]` matched
   `func_00185810` where `U8(i + (char *)PTR(p, 0x24), 0x10)` did not.
+
+## Batch of 8 mid-size functions (2026-10-29)
+
+- 262 matched (`make link` byte-identical). New: a 15-short reset (`func_001839C0`), two float copies (`func_0018B830`, `func_0018D9A0`,
+  identical bodies at different addresses), an init table (`func_0017AB00`), a four-array float push (`func_0014AE00`, four
+  separate extern arrays indexed by `n * 4`), a colour scale (`func_00152B80`) and a combined flag update (`func_00146090`).
+- `func_00120FB0` only matched with one reused temporary (`float t; t = ...; store; store; t = ...`). With one local per
+  component the compiler hoists all three loads to the top.
