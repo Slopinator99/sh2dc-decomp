@@ -1,0 +1,5 @@
+extern int D_01222EC0;
+
+void func_002819C0(int v) {
+    D_01222EC0 = v;
+}

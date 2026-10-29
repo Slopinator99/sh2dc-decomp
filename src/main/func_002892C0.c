@@ -1,0 +1,5 @@
+extern int D_003A8590;
+
+int func_002892C0(void) {
+    return D_003A8590;
+}

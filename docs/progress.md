@@ -269,3 +269,12 @@ WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int ad
   separate extern arrays indexed by `n * 4`), a colour scale (`func_00152B80`) and a combined flag update (`func_00146090`).
 - `func_00120FB0` only matched with one reused temporary (`float t; t = ...; store; store; t = ...`). With one local per
   component the compiler hoists all three loads to the top.
+
+## Generated simple functions (2026-10-29)
+
+- `tools/gen_simple.py` writes C for unmatched functions whose asm is a trivial shape: global getter/setter (int, char,
+  short, float), address-of (`lui/addiu`), field getter, field setters (including zeroing several fields or globals in order).
+  All 125 candidates it produced matched on the first try (387 total, `make link` byte-identical), which shows the
+  getter/setter shapes are fully determined by the asm.
+- The generator only proposes; `make diff` decides. Rerun after each new batch of manual matches, since it skips names
+  that already have a source file.
