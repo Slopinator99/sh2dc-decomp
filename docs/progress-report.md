@@ -4,15 +4,15 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **897 / 5448 functions (16.5%)**, 0x8864 / 0x1bbb00 bytes of code (1.9%).
+Main executable (SLUS_202.28): **1057 / 5448 functions (19.4%)**, 0x9264 / 0x1bbb00 bytes of code (2.1%).
 Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 
 ## By function size
 
 | size | total | matched | left |
 |---|---:|---:|---:|
-| <= 16 bytes | 478 | 253 | 225 |
-| 17-64 bytes | 1163 | 537 | 626 |
+| <= 16 bytes | 478 | 412 | 66 |
+| 17-64 bytes | 1163 | 538 | 625 |
 | 65-256 bytes | 2067 | 103 | 1964 |
 | 257 bytes - 1 KB | 1364 | 4 | 1360 |
 | > 1 KB | 376 | 0 | 376 |
@@ -21,7 +21,7 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 
 | range | functions | matched | bytes matched |
 |---|---:|---:|---:|
-| 0x100000-0x110000 | 147 | 47 (32.0%) | 3.3% |
+| 0x100000-0x110000 | 147 | 48 (32.7%) | 3.3% |
 | 0x110000-0x120000 | 223 | 116 (52.0%) | 6.2% |
 | 0x120000-0x130000 | 265 | 81 (30.6%) | 4.4% |
 | 0x130000-0x140000 | 181 | 39 (21.5%) | 2.3% |
@@ -47,10 +47,12 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 | 0x270000-0x280000 | 146 | 16 (11.0%) | 0.7% |
 | 0x280000-0x290000 | 287 | 49 (17.1%) | 2.2% |
 | 0x290000-0x2a0000 | 167 | 8 (4.8%) | 0.5% |
+| 0x2a0000-0x2b0000 | 384 | 141 (36.7%) | 3.5% |
+| 0x2b0000-0x2c0000 | 377 | 18 (4.8%) | 0.5% |
 
-26 of 30 ranges have at least one match.
+28 of 30 ranges have at least one match.
 
 ## Smallest unmatched functions
 
-`func_00100000` (0x4), `func_002AB96C` (0x4), `func_001000B8` (0x8), `func_001000C0` (0x8), `func_001E9DE0` (0x8), `func_001E9DF0` (0x8), `func_001E9E00` (0x8), `func_001E9E10` (0x8), `func_001E9E20` (0x8), `func_001E9FC0` (0x8), `func_001EA040` (0x8), `func_0023E3B8` (0x8), `func_0029AF78` (0x8), `func_002A9708` (0x8), `func_002A9710` (0x8), `func_002A9718` (0x8), `func_002A97D0` (0x8), `func_002A97F0` (0x8), `func_002B1E00` (0x8), `func_002B9DB0` (0x8)
+`func_00100000` (0x4), `func_002AB96C` (0x4), `func_001000B8` (0x8), `func_001E9DE0` (0x8), `func_001E9DF0` (0x8), `func_001E9E00` (0x8), `func_001E9E10` (0x8), `func_001E9E20` (0x8), `func_001E9FC0` (0x8), `func_001EA040` (0x8), `func_0023E3B8` (0x8), `func_0029AF78` (0x8), `func_002A9708` (0x8), `func_002A9710` (0x8), `func_002A9718` (0x8), `func_002A97D0` (0x8), `func_002A97F0` (0x8), `func_002B1E00` (0x8), `func_002B9DB0` (0x8), `func_002BD5D0` (0x8)
 

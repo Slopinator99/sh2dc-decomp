@@ -363,3 +363,10 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 - func_00121280 is now only a register difference (temp lands in `v1`, original `a1`).
 
 - func_00106130 matched (same shape as func_00105E30). Its siblings func_00106010 and func_00121280 are byte-identical except that the `a1 - const` temporary lands in `v1` where the original uses `a1`; tried a local, a typed struct array and a pointer; none changed it. A loaded value pinned in a local (`int t = a0->f310; f(t, ...)`) fixed the argument load order in func_00106010.
+
+## Hand-written assembly functions (1057 total)
+
+- splat marks 305 functions of the original as `Handwritten function` (syscall stubs, VU0/MMI helpers, GS setup). mwcc cannot produce them from C, but it accepts `asm void f(void) { ... }` with the same assembler syntax splat prints, including `$v1`-style register names and `syscall`.
+- `tools/gen_asm.py` writes those as `asm` C files into `src/main` when they have no symbol operands or labels (160 functions, all byte-identical, 158 of them the `addiu $v1, N; syscall 0; jr $ra` stubs). A `lui/addiu` pair on one symbol folds into `la`.
+- Not yet possible in `asm` blocks: `%hi()` / `%lo()` operands outside a `lui/addiu` pair, branch labels, `.word`. About 145 handwritten functions remain.
+- These are the original's own assembly. A port will need to replace them with platform code (syscalls, VU0 maths), so they count toward the matching total but not toward portability.
