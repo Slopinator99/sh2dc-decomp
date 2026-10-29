@@ -1,0 +1,7 @@
+#include "common.h"
+
+void func_00124E40(void *p) {
+    U8(p, 0x184) = 0;
+    S32(p, 0x15C) = 0;
+    S32(p, 0x140) = 0;
+}

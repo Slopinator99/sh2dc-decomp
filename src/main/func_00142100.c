@@ -1,0 +1,7 @@
+#include "common.h"
+
+void func_00142100(void *p) {
+    S16(p, 2) = 0;
+    S16(p, 4) = 1;
+    S16(p, 0) = 0;
+}

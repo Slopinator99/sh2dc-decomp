@@ -238,3 +238,16 @@ WSL started after a restart. In `Ubuntu-24.04`: `make test-cc` (compiles `int ad
   to 0x298740 and overlapped the next piece. `tools/link.py` now emits `SUBALIGN(1)` for every placed object.
 - These stubs only prove that the bytes match; many are probably callbacks, debug hooks or removed features and
   will get real names and prototypes once their callers are decompiled.
+
+## Batch of 42 small functions (2026-10-29)
+
+- 42 more match (217 total, `make link` byte-identical): global getters/setters and and-masks on `D_003FF800..F814`, float getters
+  through `D_003FF780`, field clears, a 5-field init, array lookups (`D_004C1490`, `D_0064FDB8/FDC0`), a 64-bit constant
+  (`func_001315F0` returns `long long`), a queue toggle (`func_00127330`), and a list push (`func_0011E5A0`).
+- Register-allocation tricks that mattered:
+  - `func_0011EAD0` (copy 4 floats): the original's loads land in `$f3,$f2,$f1,$f0`; declaring the locals in reverse
+    order (`float w, z, y, x;`) reproduces that.
+  - `func_0012AAD0`: written as separate statements (`v = 0x30; v += ...; v = (v + 0xF) & ~0xF;`) so the constant
+    loads in the original's order. Folding it into one expression did not match.
+  - `func_00127A80`: indexing through an `int *` (`p + q[4 + i]`) matched; byte-offset macros folded the 0x10 into the
+    pointer first.

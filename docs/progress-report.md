@@ -4,7 +4,7 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **175 / 5448 functions (3.2%)**, 0xdc8 / 0x1bbb00 bytes of code (0.2%).
+Main executable (SLUS_202.28): **217 / 5448 functions (4.0%)**, 0x121c / 0x1bbb00 bytes of code (0.3%).
 Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 
 ## By function size
@@ -12,7 +12,7 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 | size | total | matched | left |
 |---|---:|---:|---:|
 | <= 16 bytes | 478 | 118 | 360 |
-| 17-64 bytes | 1163 | 51 | 1112 |
+| 17-64 bytes | 1163 | 93 | 1070 |
 | 65-256 bytes | 2067 | 6 | 2061 |
 | 257 bytes - 1 KB | 1364 | 0 | 1364 |
 | > 1 KB | 376 | 0 | 376 |
@@ -21,11 +21,11 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 
 | range | functions | matched | bytes matched |
 |---|---:|---:|---:|
-| 0x100000-0x110000 | 147 | 29 (19.7%) | 1.6% |
-| 0x110000-0x120000 | 223 | 33 (14.8%) | 1.0% |
-| 0x120000-0x130000 | 265 | 12 (4.5%) | 0.4% |
-| 0x130000-0x140000 | 181 | 13 (7.2%) | 0.7% |
-| 0x140000-0x150000 | 240 | 18 (7.5%) | 0.6% |
+| 0x100000-0x110000 | 147 | 41 (27.9%) | 2.0% |
+| 0x110000-0x120000 | 223 | 38 (17.0%) | 1.3% |
+| 0x120000-0x130000 | 265 | 23 (8.7%) | 0.9% |
+| 0x130000-0x140000 | 181 | 22 (12.2%) | 1.1% |
+| 0x140000-0x150000 | 240 | 23 (9.6%) | 0.8% |
 | 0x150000-0x160000 | 152 | 8 (5.3%) | 0.1% |
 | 0x160000-0x170000 | 145 | 4 (2.8%) | 0.0% |
 | 0x170000-0x180000 | 202 | 1 (0.5%) | 0.0% |

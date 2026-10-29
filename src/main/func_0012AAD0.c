@@ -1,0 +1,11 @@
+#include "common.h"
+
+int func_0012AAD0(void *p) {
+    int v = 0x30;
+
+    v += S32(p, 0xC) << 6;
+    v = (v + 0xF) & ~0xF;
+    v += S32(p, 0x4C) << 2;
+    v = (v + 0xF) & ~0xF;
+    return v;
+}

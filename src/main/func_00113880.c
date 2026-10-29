@@ -1,0 +1,7 @@
+#include "common.h"
+
+extern void *D_003FF780;
+
+float func_00113880(void) {
+    return F32(D_003FF780, 0x234);
+}

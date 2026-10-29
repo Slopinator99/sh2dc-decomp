@@ -1,0 +1,6 @@
+#include "common.h"
+
+int func_00107030(void *p) {
+    S16(p, 0x10) = 0x204;
+    return 0;
+}

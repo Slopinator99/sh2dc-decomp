@@ -1,0 +1,7 @@
+#include "common.h"
+
+extern int D_003FF814;
+
+int func_00107680(int mask) {
+    return D_003FF814 & mask;
+}
