@@ -1,0 +1,13 @@
+int func_00191760(char *p, int i) {
+    char c;
+
+    i = 0;
+    while ((c = *p) != 0) {
+        if (c == 0x5C) {
+            *p = 0x2F;
+        }
+        p++;
+        i++;
+    }
+    return i - 1;
+}

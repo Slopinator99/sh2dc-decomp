@@ -327,3 +327,8 @@ Lessons: a 64-bit store to a global that the original does via lui/addiu/sd need
 
 Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(...))func_X)(args)`; loads of globals used as arguments go through locals to pin evaluation order. Generator handles it: 21 more, all matched. 880 / 5448.
 
+
+## Batch: six more by hand (886 total)
+
+- func_00191760: a loop that rewrites `\` to `/` only matches when `i` is declared as the second parameter (the original reuses `a1`) and the char is read into a `char c` inside the loop condition (gives the `dsll32/dsra32` sign-extend).
+- Parked: func_0013FD10 (original sets `a0` before loading `a1`, same ordering problem as func_00188D20), func_001CAF60 (`slti` result lands in `$v1` instead of `$at`, same as func_001CAB40).
