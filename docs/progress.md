@@ -355,3 +355,9 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 
 - func_001B7F50: a table with a 16-byte stride that the original addresses as four separate symbols (`D_002E3180/84/88/8C`) matches when each field is its own `extern int[]` and the byte offset is `i << 4` shared in a local, with the result kept in `r` and a `break`.
 - func_00131C70: the `bne` operand order only came out right after loading the table entry into a local (`int v = D[i*4]; if (v == a0)`); writing the comparison the other way round changed nothing. A float test returned as `x > 0.0f` gives the original `c.le` / `bc1f` pair, while `!(x <= 0.0f)` gives `bc1t` plus `xori`.
+
+## Switch layout and hidden pass-through argument (896 total)
+
+- func_00143020 and func_00105E30 matched. mwcc emits the compare chain of a `switch` in the reverse of the source order of its cases, so the cases have to be listed in the opposite order to the one in the assembly. Declaring the object as a small struct (instead of byte-offset macros) avoids a saved-register copy of `a0+3`.
+- A callee that takes the same first argument as its caller needs the argument written out: `func_0011ED50(a0)` with a prototype `(void *)` is what puts `a0` back from `s1`. With an empty prototype the call has no argument and the register move is missing.
+- func_00121280 is now only a register difference (temp lands in `v1`, original `a1`).
