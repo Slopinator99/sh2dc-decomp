@@ -22,7 +22,7 @@ MWCC      := $(TOOLS)/mwcps2/mwccps2.exe
 BINUTILS  := $(TOOLS)/binutils-mips-ps2-decompals/mips-ps2-decompals
 
 # Flags from the existing PS2 Silent Hill 2 decomp's public Makefile (see docs/progress.md)
-CC_FLAGS  := -O2,p -sym=on,elf -sdatathreshold 0 -str readonly -enum min -d DEBUG -cwd source
+CC_FLAGS  := -sym=on,elf -sdatathreshold 0 -str readonly -enum min -d DEBUG -cwd source
 AS_FLAGS  := -EL -march=r5900 -mabi=eabi -G=0
 
 .PHONY: all setup venv split overlays gen-overlays test-cc build diff link report clean
@@ -53,7 +53,7 @@ overlays: venv
 test-cc:
 	@mkdir -p build
 	@printf 'int add(int a, int b) { return a + b; }\n' > build/test.c
-	MWCIncludes=build $(WIBO) $(MWCC) $(CC_FLAGS) -c build/test.c -o build/test.o
+	MWCIncludes=build $(WIBO) $(MWCC) -O2,p $(CC_FLAGS) -c build/test.c -o build/test.o
 	$(BINUTILS)-objdump -d build/test.o
 
 SRCS := $(wildcard src/main/*.c)
@@ -63,7 +63,8 @@ build: $(OBJS)
 
 build/ntsc-u/src/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	MWCIncludes=include $(WIBO) $(MWCC) $(CC_FLAGS) -c $< -o $@
+	@opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
+	echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $(MWCC) $$opt $(CC_FLAGS) -c $< -o $@
 
 diff: build
 	@rc=0; for o in $(OBJS); do \

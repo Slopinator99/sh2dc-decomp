@@ -1,0 +1,13 @@
+extern char *D_003FF780;
+void func_002BDBB8();
+
+void func_00112470(int a0, unsigned a1) {
+    unsigned i;
+    char *p = D_003FF780;
+    char *q = *(char **)(p + 0xA0);
+
+    for (i = 0; i < a1; i++) {
+        q = *(char **)q;
+    }
+    func_002BDBB8(a0, p + 0x60, q + 0x10);
+}

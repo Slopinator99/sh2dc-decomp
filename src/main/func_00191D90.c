@@ -1,3 +1,4 @@
+/* CFLAGS: -O3,p */
 typedef struct N {
     char pad[0x2C];
     char b2C;

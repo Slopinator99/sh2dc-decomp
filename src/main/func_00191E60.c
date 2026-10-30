@@ -1,3 +1,4 @@
+/* CFLAGS: -O3,p */
 extern unsigned short D_002DF820[][4];
 
 unsigned short func_00191EB0(int, int, unsigned short);

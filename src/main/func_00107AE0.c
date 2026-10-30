@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef struct S {
     char pad[9];
     unsigned char b9;

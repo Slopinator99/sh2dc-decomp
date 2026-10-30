@@ -1,3 +1,4 @@
+/* CFLAGS: -O3,p */
 int func_00191E60(int, int);
 
 int func_00192670(int a0) {

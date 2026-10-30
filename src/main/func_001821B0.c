@@ -1,0 +1,14 @@
+extern char D_0064FE30[];
+
+char *func_001821B0(int a0) {
+    int i;
+
+    for (i = 0; i < 0x34; i++) {
+        char *p = D_0064FE30 + i * 148;
+
+        if (a0 == *(int *)p) {
+            return p;
+        }
+    }
+    return 0;
+}

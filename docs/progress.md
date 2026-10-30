@@ -462,3 +462,11 @@ New idioms:
 - The survey viewer had been excluding every function containing a register move: the disassembler prints `move` as `paddub` and the filter dropped anything with `pa`. Fixed, which re-opened roughly 350 candidates.
 - A nop removed by the viewer hides where a delay slot is: `jal f ; move a0, s0` in the viewer can be `jal f ; nop ; move a0, s0` (arg for the NEXT call, func_00115F70).
 - `(x <= c + r)` as a returned value is `!(x > c + r)` (func_001AF010: v0=1, c.le.s, v0=0, xori). Check-then-increment order matters for counters (func_001914A0). Reusing a parameter as the loop counter keeps the pointer in the temp register (func_00120610). Parked: 00128CA0 / 001C3FE0 (float and compare register order), 00151470 (bne operand order), 00192670 (loop-rotation delay-slot fill), 001407C0 (register permutation), 00126EA0, 0018F720, 0018FB00 (absolute-address register reuse).
+
+### Per-function optimisation levels (1507 total)
+
+**Not every function is compiled with `-O2,p`.** Sweeping parked functions over `-O1,p`, `-O3,p`, `-O4,p` and the `,s` variants matched seven more: func_00191D90, 00191E60, 00192670, 001926C0 and 001E9E30 need `-O3,p` (these are the ones whose original has filled delay slots, which `-O2,p` does not produce), func_00107AE0, 001859F0 and 001C69C0 need `-O1,p` (that also explains the 'first field folds into lui at' misses).
+
+Mechanism: the first line of a source file may be `/* CFLAGS: -O3,p */`; the Makefile reads it and replaces the default `-O2,p` (`CC_FLAGS` no longer contains the optimisation level). `build/_g2.sh` (local) tries every level per function and writes the header automatically. Neighbouring functions can differ (0x191400 is -O2, 0x191D90 is -O3), so test per function.
+
+Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw as an offset into another symbol.

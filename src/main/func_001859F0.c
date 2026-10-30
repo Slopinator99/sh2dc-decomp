@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 extern char D_002D4A90[];
 extern int D_00E563E0[];
 
