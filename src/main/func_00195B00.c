@@ -1,0 +1,8 @@
+typedef struct S {
+    char pad[0xC];
+    int wC;
+} S;
+
+int func_00195B00(S *a0) {
+    return *(unsigned short *)((char *)a0 + a0->wC * 40 + 0xD0) & 0x1FF;
+}

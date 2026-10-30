@@ -418,3 +418,8 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 ### Correction on size buckets
 
 `build/_t.py` filters by number of listing lines (instructions plus labels), not bytes, so the "17-64 byte" batches above were really functions of 17-64 listing lines (about 64-256 bytes). `tools/progress.py` counts bytes and is correct. As of 1307 matched functions the real 17-64 byte class is 556 of 1163 matched (607 left); the gains since 1193 sit in the 65-256 byte class (252 of 2067).
+
+## 17-64 byte functions, real byte survey (1340 total)
+
+- `build/_t.py` now counts instructions (labels excluded) times four, so its size filter is in bytes. 33 functions of 17-64 bytes matched on the first pass: global setters, bit set/clear on a global (`|= 0x100`, `&= ~0x100`), table-index arithmetic, tail-call wrappers and float stores. Two needed the add operands in the original order: `(i + (int)a0 + 0xB0)` with `i` computed first gives `addu v0,v0,a0` where `a0 + i` gives `addu v0,a0,v0` (func_00195B30, func_00195B50).
+- Skipped for now in this class: 128-bit stores (`sq $zero`), 64-bit `sd` stores, functions with a filled delay slot (func_00191CD0, func_00191D00), PS2 multimedia ops (`pextlb`, `pnor`), VU0 code and the MIPS64 `dsll32`/`dsra32` sign-extension idiom in func_001912A0.

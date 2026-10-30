@@ -1,0 +1,7 @@
+extern char *D_00366200;
+extern char D_00366240[];
+
+int func_001C5390(void) {
+    D_00366200 = D_00366240;
+    return 1;
+}

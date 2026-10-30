@@ -1,0 +1,5 @@
+extern char D_00E89900[];
+
+char *func_00186F70(int a0) {
+    return D_00E89900 + (a0 * 3 << 15);
+}
