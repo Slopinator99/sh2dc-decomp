@@ -377,3 +377,8 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 - Files that do not compile or do not match are dropped by `make link`'s sibling check (`build/_prune.sh`, local), so every `asm` file in `src/main` is byte-identical.
 - Result: all 478 functions of up to 16 bytes match. 296 of the 1193 matched functions are `asm` blocks (897 are C): hand-written syscall, GS, VU0 and MMI routines and small SDK thunks. They count toward the matching total but a port has to replace them, and they are not C decompilation.
 - Functions with jump-table labels cannot be replaced by C or `asm` yet because `.rodata` refers to the labels; this needs the C-defined data link step.
+
+## 17-64 byte functions, first batch (1206 total)
+
+- 13 more matched. Lessons: an `if (a && b) { ... }` whose original has `b <epilogue>` in the not-taken path is written as early `return`s (func_001B3BD0). Table lookups with 12-byte records matched with two separate externs (`D_002E1F10[i*3]` / `D_002E1F14[i*3]`, func_0019BDF0). `x ? 0 : 1` gives the original `movz` where `x == 0` gives `sltiu` (func_00134C50). A local `F5 t = D_...;` struct copy reproduces the `lq`/`lwc1` copy of a const float table (func_00165210). Float call args loaded into locals first pin the `$f12`/`$f13`/`a0` load order (func_00141BD0).
+- Parked in src/nonmatching: func_001C69C0 (address of a one-byte global held in a register before the load), func_00185830 (s-register assignment order), func_00107AE0 and func_00117D80 (first field read folds into `lui at` instead of reusing the pointer register), func_001525D0 (mwcc emits a conversion call for float to short where the original has an inline `trunc.w.s`).

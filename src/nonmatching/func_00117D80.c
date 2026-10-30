@@ -1,0 +1,26 @@
+typedef struct S {
+    char pad[2];
+    unsigned char b2;
+    char pad3;
+    unsigned char b4;
+    unsigned char b5;
+} S;
+
+extern S D_003FFAC4;
+
+int func_00117D80(void) {
+    S *p = &D_003FFAC4;
+
+    if (p->b2 != 0) {
+        if (p->b4 > 0 && p->b5 == 2) {
+            return 1;
+        }
+    } else {
+        unsigned char c = p->b4;
+
+        if (c == 2 && p->b5 == 2) {
+            return 1;
+        }
+    }
+    return 0;
+}
