@@ -1,0 +1,104 @@
+/* CFLAGS: -O0 */
+/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+extern char D_010F6C44[];
+void func_00175D00(void);
+asm void func_0019C3A0(void) {
+    addiu $sp, $sp, -144
+    sq $ra, 0x40($sp)
+    sq $s3, 0x30($sp)
+    sq $s2, 0x20($sp)
+    sq $s1, 0x10($sp)
+    sq $s0, 0x0($sp)
+    paddub $s3, $a1, $zero
+    .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
+    .word 0xAC206C40 /* sw $zero, %lo(D_010F6C40)($at) */
+    paddub $s2, $a0, $zero
+    .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
+    .word 0x8C236C40 /* lw $v1, %lo(D_010F6C40)($at) */
+    sll $a0, $v1, 2
+    la $v1, D_010F6C44
+    addu $v1, $v1, $a0
+    sw $s2, 0x0($v1)
+    .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
+    .word 0x8C236C40 /* lw $v1, %lo(D_010F6C40)($at) */
+    addiu $v1, $v1, 0x1
+    .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
+    .word 0xAC236C40 /* sw $v1, %lo(D_010F6C40)($at) */
+    lw $s2, 0x94($s2)
+    .word 0x1640FFF2 /* bnez $s2, .L0019C3C8 */
+    nop
+    addiu $v1, $sp, 0x50
+    vsub.xyzw $vf5, $vf0, $vf0
+    vsub.xyzw $vf6, $vf0, $vf0
+    vmr32.xyzw $vf4, $vf0
+    vaddw.y $vf5, $vf0, $vf0w
+    vaddw.x $vf6, $vf0, $vf0w
+    sqc2 $vf0, 0x30($v1)
+    sqc2 $vf4, 0x20($v1)
+    sqc2 $vf5, 0x10($v1)
+    sqc2 $vf6, 0x0($v1)
+    paddub $s1, $zero, $zero
+    paddub $s0, $zero, $zero
+    .word 0x10000032 /* b .L0019C500 */
+    nop
+    .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
+    .word 0x8C236C40 /* lw $v1, %lo(D_010F6C40)($at) */
+    addiu $v1, $v1, -1
+    .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
+    .word 0xAC236C40 /* sw $v1, %lo(D_010F6C40)($at) */
+    .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
+    .word 0x8C236C40 /* lw $v1, %lo(D_010F6C40)($at) */
+    sll $a0, $v1, 2
+    la $v1, D_010F6C44
+    addu $v1, $v1, $a0
+    lw $s2, 0x0($v1)
+    lw $v1, 0x0($s2)
+    .word 0x1473000F /* bne $v1, $s3, .L0019C4B0 */
+    nop
+    .word 0x1600000D /* bnez $s0, .L0019C4B0 */
+    nop
+    addiu $a0, $s2, 0xB0
+    addiu $v1, $sp, 0x50
+    lq $t6, 0x0($a0)
+    lq $t7, 0x10($a0)
+    sq $t6, 0x0($v1)
+    sq $t7, 0x10($v1)
+    lq $t6, 0x20($a0)
+    lq $t7, 0x30($a0)
+    sq $t6, 0x20($v1)
+    sq $t7, 0x30($v1)
+    .word 0x10000013 /* b .L0019C4F8 */
+    nop
+    addiu $s0, $zero, 0x1
+    addiu $a0, $s2, 0xB0
+    addiu $a1, $sp, 0x50
+    addiu $a2, $s2, 0x10
+    jal func_00175D00
+    nop
+    addiu $a0, $s2, 0xB0
+    addiu $v1, $sp, 0x50
+    lq $t6, 0x0($a0)
+    lq $t7, 0x10($a0)
+    sq $t6, 0x0($v1)
+    sq $t7, 0x10($v1)
+    lq $t6, 0x20($a0)
+    lq $t7, 0x30($a0)
+    sq $t6, 0x20($v1)
+    sq $t7, 0x30($v1)
+    sw $s3, 0x0($s2)
+    nop
+    addiu $s1, $s1, 0x1
+    nop
+    .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
+    .word 0x8C236C40 /* lw $v1, %lo(D_010F6C40)($at) */
+    .word 0x1460FFCC /* bnez $v1, .L0019C43C */
+    nop
+    lq $ra, 0x40($sp)
+    lq $s3, 0x30($sp)
+    lq $s2, 0x20($sp)
+    lq $s1, 0x10($sp)
+    lq $s0, 0x0($sp)
+    addiu $sp, $sp, 0x90
+    jr $ra
+    nop
+}

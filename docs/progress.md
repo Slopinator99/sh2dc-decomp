@@ -480,3 +480,5 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
 - `tools/gen_asm2.py` writes `asm void` blocks for functions that use VU0, MMI, COP0/2 or `lq/sq` through `t6/t7` (the original source used inline asm there: mwcc C never emits `t7` for a quad copy, it uses `v1`). 163 matched byte-identical, 459 asm blocks in total with the 296 from before. The report now says how many matched functions are C and how many are asm blocks; the asm ones are verified bytes but not portable C, so they will need rewriting against a platform layer for the port.
 - Quad copies in C: `typedef struct { __int128 v; } Q16;` compiles to `lq/sq` (translator uses it) but picks `v1` rather than `t7`.
 - `tools/_sl2c.py` now handles stack locals (`char LOC[n]`), `slt*`, `mult` and quad copies.
+
+- The 155 asm blocks that failed at -O2 matched with `/* CFLAGS: -O0 */`: at -O2 mwcc's peephole folds `addiu t0, sp, 0` into the later `0(t0)` accesses inside asm functions. Only two left (001CFAC0, 0026F970: relocations inside the block).

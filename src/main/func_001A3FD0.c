@@ -1,0 +1,92 @@
+/* CFLAGS: -O0 */
+/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+void func_00175D00(void);
+void func_0019C980(void);
+void func_001A5EE0(void);
+void func_001A5F50(void);
+asm void func_001A3FD0(void) {
+    addiu $sp, $sp, -368
+    sq $ra, 0x20($sp)
+    sq $s1, 0x10($sp)
+    sq $s0, 0x0($sp)
+    paddub $s1, $a0, $zero
+    paddub $s0, $a1, $zero
+    addiu $v0, $sp, 0xF0
+    vsub.xyzw $vf5, $vf0, $vf0
+    vsub.xyzw $vf6, $vf0, $vf0
+    vmr32.xyzw $vf4, $vf0
+    vaddw.y $vf5, $vf0, $vf0w
+    vaddw.x $vf6, $vf0, $vf0w
+    sqc2 $vf0, 0x30($v0)
+    sqc2 $vf4, 0x20($v0)
+    sqc2 $vf5, 0x10($v0)
+    sqc2 $vf6, 0x0($v0)
+    addiu $a1, $sp, 0x30
+    vsub.xyzw $vf5, $vf0, $vf0
+    vsub.xyzw $vf6, $vf0, $vf0
+    vmr32.xyzw $vf4, $vf0
+    vaddw.y $vf5, $vf0, $vf0w
+    vaddw.x $vf6, $vf0, $vf0w
+    sqc2 $vf0, 0x30($a1)
+    sqc2 $vf4, 0x20($a1)
+    sqc2 $vf5, 0x10($a1)
+    sqc2 $vf6, 0x0($a1)
+    addiu $v0, $sp, 0x70
+    vsub.xyzw $vf5, $vf0, $vf0
+    vsub.xyzw $vf6, $vf0, $vf0
+    vmr32.xyzw $vf4, $vf0
+    vaddw.y $vf5, $vf0, $vf0w
+    vaddw.x $vf6, $vf0, $vf0w
+    sqc2 $vf0, 0x30($v0)
+    sqc2 $vf4, 0x20($v0)
+    sqc2 $vf5, 0x10($v0)
+    sqc2 $vf6, 0x0($v0)
+    addiu $v0, $sp, 0x130
+    vsub.xyzw $vf5, $vf0, $vf0
+    vsub.xyzw $vf6, $vf0, $vf0
+    vmr32.xyzw $vf4, $vf0
+    vaddw.y $vf5, $vf0, $vf0w
+    vaddw.x $vf6, $vf0, $vf0w
+    sqc2 $vf0, 0x30($v0)
+    sqc2 $vf4, 0x20($v0)
+    sqc2 $vf5, 0x10($v0)
+    sqc2 $vf6, 0x0($v0)
+    addiu $a0, $s1, 0x150
+    jal func_001A5EE0
+    nop
+    paddub $a0, $s0, $zero
+    addiu $a1, $sp, 0x70
+    jal func_001A5EE0
+    nop
+    addiu $a0, $sp, 0xB0
+    addiu $a1, $sp, 0x70
+    jal func_0019C980
+    nop
+    addiu $a0, $s1, 0x130
+    addiu $a1, $sp, 0x130
+    jal func_001A5EE0
+    nop
+    addiu $a0, $sp, 0xF0
+    addiu $a1, $sp, 0xB0
+    addiu $a2, $sp, 0x30
+    jal func_00175D00
+    nop
+    addiu $a0, $sp, 0x130
+    addiu $a1, $sp, 0xF0
+    paddub $a2, $a0, $zero
+    jal func_00175D00
+    nop
+    addiu $a0, $s1, 0x130
+    addiu $a1, $sp, 0x130
+    jal func_001A5F50
+    nop
+    addiu $v1, $s1, 0x150
+    lq $t7, 0x0($s0)
+    sq $t7, 0x0($v1)
+    lq $ra, 0x20($sp)
+    lq $s1, 0x10($sp)
+    lq $s0, 0x0($sp)
+    addiu $sp, $sp, 0x170
+    jr $ra
+    nop
+}

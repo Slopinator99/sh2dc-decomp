@@ -1,0 +1,378 @@
+/* CFLAGS: -O0 */
+/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+void func_00144A10(void);
+void func_00145010(void);
+void func_001450A0(void);
+void func_001451B0(void);
+void func_00145440(void);
+void func_00145540(void);
+void func_00145A10(void);
+void func_00145AA0(void);
+void func_00145BB0(void);
+void func_00145ED0(void);
+void func_00145FB0(void);
+void func_00145FD0(void);
+void func_00146040(void);
+void func_00146070(void);
+void func_00146BD0(void);
+void func_00146C30(void);
+void func_00149630(void);
+void func_00149790(void);
+void func_0014ABC0(void);
+void func_0015B9B0(void);
+void func_0015BA90(void);
+void func_00175200(void);
+void func_001755A0(void);
+void func_00206960(void);
+asm void func_00158D90(void) {
+    addiu $sp, $sp, -96
+    sq $ra, 0x30($sp)
+    sq $s1, 0x20($sp)
+    sq $s0, 0x10($sp)
+    swc1 $f20, 0x0($sp)
+    paddub $s1, $a0, $zero
+    jal func_001451B0
+    nop
+    .word 0x10400007 /* beqz $v0, .L00158DD0 */
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00145010
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00145440
+    nop
+    lb $a0, 0x3($s1)
+    addiu $v1, $zero, 0x3
+    .word 0x1083013A /* beq $a0, $v1, .L001592C4 */
+    nop
+    addiu $v1, $zero, 0x2
+    .word 0x1083010B /* beq $a0, $v1, .L00159214 */
+    nop
+    addiu $v1, $zero, 0x1
+    .word 0x1083004B /* beq $a0, $v1, .L00158F20 */
+    nop
+    .word 0x10800003 /* beqz $a0, .L00158E08 */
+    nop
+    .word 0x1000013A /* b .L001592EC */
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00145AA0
+    nop
+    lui $v1, (0x457A0000 >> 16)
+    mtc1 $v1, $f1
+    nop
+    c.lt.s $f0, $f1
+    nop
+    .word 0x45000130 /* bc1f .L001592EC */
+    nop
+    lw $v0, 0x10($s1)
+    ori $v0, $v0, 0x8000
+    sw $v0, 0x10($s1)
+    paddub $a0, $s1, $zero
+    addiu $a1, $zero, 0x1C
+    jal func_0015BA90
+    nop
+    lui $v0, (0x42C80000 >> 16)
+    mtc1 $v0, $f14
+    lui $v0, (0x43480000 >> 16)
+    mtc1 $v0, $f15
+    lui $v0, (0x437A0000 >> 16)
+    mtc1 $v0, $f12
+    mov.s $f13, $f15
+    paddub $a0, $s1, $zero
+    jal func_00145540
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00145A10
+    nop
+    lwc1 $f1, 0x4($v0)
+    lw $v1, 0x20($s1)
+    lwc1 $f0, 0x24($v1)
+    sub.s $f20, $f1, $f0
+    lui $v1, (0x41F00000 >> 16)
+    mtc1 $v1, $f1
+    nop
+    mul.s $f0, $f1, $f20
+    mul.s $f1, $f1, $f0
+    lui $v1, (0x40000000 >> 16)
+    mtc1 $v1, $f0
+    nop
+    mul.s $f1, $f0, $f1
+    lui $v1, (0x46192000 >> 16)
+    ori $v1, $v1, (0x46192000 & 0xFFFF)
+    mtc1 $v1, $f0
+    nop
+    div.s $f1, $f1, $f0
+    lui $v1, (0x3E800000 >> 16)
+    mtc1 $v1, $f0
+    nop
+    add.s $f1, $f0, $f1
+    .word 0x46010044 /* c1 0x10044 */
+    lui $v1, (0x3F800000 >> 16)
+    mtc1 $v1, $f0
+    nop
+    sub.s $f20, $f1, $f0
+    lui $v1, (0x46F00000 >> 16)
+    mtc1 $v1, $f0
+    nop
+    div.s $f0, $f0, $f20
+    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+    mfc1 $v1, $f0
+    sh $v1, 0xC($s1)
+    sw $zero, 0xE4($s1)
+    lb $v1, 0x3($s1)
+    addiu $v1, $v1, 0x1
+    sb $v1, 0x3($s1)
+    .word 0x100000F4 /* b .L001592EC */
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00145A10
+    nop
+    paddub $s0, $v0, $zero
+    paddub $a0, $s1, $zero
+    jal func_00145BB0
+    nop
+    lui $v0, (0x447A0000 >> 16)
+    mtc1 $v0, $f13
+    addiu $a0, $sp, 0x50
+    mov.s $f12, $f0
+    jal func_001755A0
+    nop
+    addiu $a1, $sp, 0x40
+    addiu $v0, $sp, 0x50
+    lqc2 $vf4, 0x0($s0)
+    lqc2 $vf5, 0x0($v0)
+    vadd.xyzw $vf4, $vf4, $vf5
+    sqc2 $vf4, 0x0($a1)
+    paddub $a0, $s1, $zero
+    jal func_00149630
+    nop
+    mtc1 $zero, $f1
+    nop
+    c.lt.s $f0, $f1
+    nop
+    .word 0x45010007 /* bc1t .L00158FA8 */
+    nop
+    addiu $v1, $sp, 0x40
+    addiu $v0, $sp, 0x50
+    lqc2 $vf4, 0x0($s0)
+    lqc2 $vf5, 0x0($v0)
+    vsub.xyzw $vf4, $vf4, $vf5
+    sqc2 $vf4, 0x0($v1)
+    lw $v0, 0x20($s1)
+    addiu $v1, $v0, 0x20
+    addiu $a0, $sp, 0x50
+    addiu $v0, $sp, 0x40
+    lqc2 $vf4, 0x0($v0)
+    lqc2 $vf5, 0x0($v1)
+    vsub.xyzw $vf4, $vf4, $vf5
+    sqc2 $vf4, 0x0($a0)
+    lwc1 $f1, 0x0($a0)
+    lwc1 $f8, 0x4($a0)
+    lwc1 $f9, 0x8($a0)
+    mula.s $f1, $f1
+    madda.s $f8, $f8
+    madd.s $f1, $f9, $f9
+    .word 0x46010044 /* c1 0x10044 */
+    lui $v0, (0x451C4000 >> 16)
+    ori $v0, $v0, (0x451C4000 & 0xFFFF)
+    mtc1 $v0, $f0
+    nop
+    c.lt.s $f1, $f0
+    nop
+    .word 0x45000006 /* bc1f .L00159018 */
+    nop
+    addiu $v0, $s1, 0x40
+    lq $t7, 0x0($a0)
+    sq $t7, 0x0($v0)
+    .word 0x1000000A /* b .L0015903C */
+    nop
+    jal func_00175200
+    nop
+    lui $v0, (0x451C4000 >> 16)
+    ori $v0, $v0, (0x451C4000 & 0xFFFF)
+    mtc1 $v0, $f13
+    addiu $a0, $s1, 0x40
+    mov.s $f12, $f0
+    jal func_001755A0
+    nop
+    jal func_00206960
+    nop
+    lui $v0, (0x46192000 >> 16)
+    ori $v0, $v0, (0x46192000 & 0xFFFF)
+    mtc1 $v0, $f1
+    nop
+    mul.s $f1, $f1, $f0
+    lwc1 $f0, 0xE4($s1)
+    add.s $f0, $f0, $f1
+    swc1 $f0, 0xE4($s1)
+    swc1 $f0, 0x44($s1)
+    lw $v0, 0x20($s1)
+    addiu $v1, $v0, 0x20
+    addiu $v0, $sp, 0x40
+    lq $t7, 0x0($v1)
+    sq $t7, 0x0($v0)
+    lwc1 $f1, 0x4($s0)
+    lwc1 $f0, 0x44($sp)
+    c.le.s $f0, $f1
+    nop
+    .word 0x45010002 /* bc1t .L00159098 */
+    nop
+    swc1 $f1, 0x44($sp)
+    lw $v0, 0x20($s1)
+    lwc1 $f1, 0x24($v0)
+    lwc1 $f0, 0x4($s0)
+    sub.s $f1, $f0, $f1
+    lui $v0, (0x42480000 >> 16)
+    mtc1 $v0, $f0
+    nop
+    c.lt.s $f1, $f0
+    nop
+    .word 0x45000042 /* bc1f .L001591C8 */
+    nop
+    addiu $a0, $sp, 0x40
+    jal func_00149790
+    nop
+    .word 0x1040003D /* beqz $v0, .L001591C8 */
+    nop
+    .word 0x3C010059 /* lui $at, %hi(D_0058B300 + 0x4) */
+    .word 0xC434B304 /* lwc1 $f20, %lo(D_0058B300 + 0x4)($at) */
+    lw $v1, 0x20($s1)
+    lwc1 $f0, 0x24($v1)
+    c.le.s $f20, $f0
+    nop
+    .word 0x4500007E /* bc1f .L001592EC */
+    nop
+    jal func_00144A10
+    nop
+    addiu $v1, $zero, 0x3
+    .word 0x1043000F /* beq $v0, $v1, .L00159144 */
+    nop
+    addiu $v1, $zero, 0x2
+    .word 0x10430003 /* beq $v0, $v1, .L00159120 */
+    nop
+    .word 0x10000011 /* b .L00159160 */
+    nop
+    lui $v0, (0x3F800000 >> 16)
+    mtc1 $v0, $f12
+    lw $v0, 0x20($s1)
+    addiu $a1, $v0, 0x20
+    ori $a0, $zero, 0x9D3B
+    jal func_0014ABC0
+    nop
+    .word 0x10000008 /* b .L00159160 */
+    nop
+    lui $v0, (0x3F800000 >> 16)
+    mtc1 $v0, $f12
+    lw $v0, 0x20($s1)
+    addiu $a1, $v0, 0x20
+    ori $a0, $zero, 0x9D46
+    jal func_0014ABC0
+    nop
+    lw $v0, 0x20($s1)
+    swc1 $f20, 0x24($v0)
+    sw $zero, 0x44($s1)
+    paddub $a0, $s1, $zero
+    addiu $a1, $zero, 0x1D
+    jal func_0015B9B0
+    nop
+    lw $v1, 0x10($s1)
+    lui $v0, (0xFFFF7FFD >> 16)
+    ori $v0, $v0, (0xFFFF7FFD & 0xFFFF)
+    and $v0, $v1, $v0
+    sw $v0, 0x10($s1)
+    addiu $v0, $zero, 0x1
+    sb $v0, 0x4($s1)
+    paddub $a0, $s1, $zero
+    jal func_00146040
+    nop
+    paddub $a0, $s1, $zero
+    addiu $a1, $zero, 0x1E
+    jal func_00146BD0
+    nop
+    lb $v1, 0x3($s1)
+    addiu $v1, $v1, 0x1
+    sb $v1, 0x3($s1)
+    .word 0x1000004A /* b .L001592EC */
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00145AA0
+    nop
+    lui $v1, (0x44098000 >> 16)
+    ori $v1, $v1, (0x44098000 & 0xFFFF)
+    mtc1 $v1, $f1
+    nop
+    c.lt.s $f0, $f1
+    nop
+    .word 0x4500003F /* bc1f .L001592EC */
+    nop
+    lwc1 $f0, 0x40($sp)
+    lw $v1, 0x20($s1)
+    swc1 $f0, 0x20($v1)
+    lwc1 $f0, 0x48($sp)
+    lw $v1, 0x20($s1)
+    swc1 $f0, 0x28($v1)
+    .word 0x10000037 /* b .L001592EC */
+    nop
+    lw $a0, 0x14($s1)
+    addiu $v1, $zero, -1
+    .word 0x14830033 /* bne $a0, $v1, .L001592EC */
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00146C30
+    nop
+    .word 0x1C40002E /* bgtz $v0, .L001592EC */
+    nop
+    paddub $a0, $s1, $zero
+    addiu $a1, $zero, 0x17
+    jal func_0015B9B0
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00146070
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00145ED0
+    nop
+    lui $v0, (0x443B8000 >> 16)
+    ori $v0, $v0, (0x443B8000 & 0xFFFF)
+    mtc1 $v0, $f14
+    nop
+    mov.s $f15, $f14
+    lui $v0, (0x43160000 >> 16)
+    mtc1 $v0, $f12
+    lui $v0, (0x44480000 >> 16)
+    mtc1 $v0, $f13
+    paddub $a0, $s1, $zero
+    jal func_00145540
+    nop
+    lui $v0, (0x42C80000 >> 16)
+    mtc1 $v0, $f12
+    paddub $a0, $s1, $zero
+    jal func_001450A0
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00145FB0
+    nop
+    lb $v1, 0x3($s1)
+    addiu $v1, $v1, 0x1
+    sb $v1, 0x3($s1)
+    .word 0x1000000B /* b .L001592EC */
+    nop
+    lw $a0, 0x14($s1)
+    addiu $v1, $zero, -1
+    .word 0x14830007 /* bne $a0, $v1, .L001592EC */
+    nop
+    paddub $a0, $s1, $zero
+    jal func_00145FD0
+    nop
+    addiu $v1, $zero, 0x6
+    sb $v1, 0x2($s1)
+    sb $zero, 0x3($s1)
+    lq $ra, 0x30($sp)
+    lq $s1, 0x20($sp)
+    lq $s0, 0x10($sp)
+    lwc1 $f20, 0x0($sp)
+    addiu $sp, $sp, 0x60
+    jr $ra
+    nop
+}
