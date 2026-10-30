@@ -1,0 +1,11 @@
+extern float D_002D6E10;
+extern float D_002D6E14;
+extern float D_002D6E18;
+extern float D_002D6E1C;
+
+float func_0025B380(void) {
+    float b = D_002D6E14;
+    float a = D_002D6E10;
+
+    return (a * b * (D_002D6E1C - D_002D6E18)) / (a - b);
+}

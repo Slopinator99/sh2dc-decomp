@@ -4,8 +4,8 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **2167 / 5448 functions (39.8%)**, 0x487e0 / 0x1bbb00 bytes of code (16.3%).
-Of these, 1553 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
+Main executable (SLUS_202.28): **2180 / 5448 functions (40.0%)**, 0x48be4 / 0x1bbb00 bytes of code (16.4%).
+Of these, 1566 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
 Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 
 ## By function size
@@ -14,7 +14,7 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 |---|---:|---:|---:|
 | <= 16 bytes | 478 | 478 | 0 |
 | 17-64 bytes | 1163 | 881 | 282 |
-| 65-256 bytes | 2067 | 582 | 1485 |
+| 65-256 bytes | 2067 | 595 | 1472 |
 | 257 bytes - 1 KB | 1364 | 169 | 1195 |
 | > 1 KB | 376 | 57 | 319 |
 
@@ -39,14 +39,14 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 | 0x1e0000-0x1f0000 | 100 | 39 (39.0%) | 9.4% |
 | 0x1f0000-0x200000 | 73 | 12 (16.4%) | 1.9% |
 | 0x200000-0x210000 | 175 | 81 (46.3%) | 18.9% |
-| 0x210000-0x220000 | 218 | 79 (36.2%) | 20.6% |
-| 0x220000-0x230000 | 133 | 27 (20.3%) | 5.4% |
+| 0x210000-0x220000 | 218 | 80 (36.7%) | 20.7% |
+| 0x220000-0x230000 | 133 | 33 (24.8%) | 6.2% |
 | 0x230000-0x240000 | 98 | 19 (19.4%) | 2.1% |
-| 0x240000-0x250000 | 233 | 85 (36.5%) | 7.2% |
-| 0x250000-0x260000 | 220 | 84 (38.2%) | 8.9% |
+| 0x240000-0x250000 | 233 | 88 (37.8%) | 7.6% |
+| 0x250000-0x260000 | 220 | 86 (39.1%) | 9.2% |
 | 0x260000-0x270000 | 180 | 52 (28.9%) | 8.9% |
 | 0x270000-0x280000 | 146 | 41 (28.1%) | 5.1% |
-| 0x280000-0x290000 | 287 | 113 (39.4%) | 8.0% |
+| 0x280000-0x290000 | 287 | 114 (39.7%) | 8.1% |
 | 0x290000-0x2a0000 | 167 | 21 (12.6%) | 1.5% |
 | 0x2a0000-0x2b0000 | 384 | 167 (43.5%) | 6.3% |
 | 0x2b0000-0x2c0000 | 377 | 93 (24.7%) | 7.4% |
