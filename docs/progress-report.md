@@ -4,8 +4,8 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **2153 / 5448 functions (39.5%)**, 0x482d0 / 0x1bbb00 bytes of code (16.3%).
-Of these, 1539 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
+Main executable (SLUS_202.28): **2156 / 5448 functions (39.6%)**, 0x483bc / 0x1bbb00 bytes of code (16.3%).
+Of these, 1542 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
 Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 
 ## By function size
@@ -14,7 +14,7 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 |---|---:|---:|---:|
 | <= 16 bytes | 478 | 478 | 0 |
 | 17-64 bytes | 1163 | 881 | 282 |
-| 65-256 bytes | 2067 | 568 | 1499 |
+| 65-256 bytes | 2067 | 571 | 1496 |
 | 257 bytes - 1 KB | 1364 | 169 | 1195 |
 | > 1 KB | 376 | 57 | 319 |
 
@@ -30,7 +30,7 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 | 0x150000-0x160000 | 152 | 62 (40.8%) | 34.1% |
 | 0x160000-0x170000 | 145 | 46 (31.7%) | 23.5% |
 | 0x170000-0x180000 | 202 | 97 (48.0%) | 30.3% |
-| 0x180000-0x190000 | 247 | 111 (44.9%) | 11.2% |
+| 0x180000-0x190000 | 247 | 112 (45.3%) | 11.3% |
 | 0x190000-0x1a0000 | 192 | 76 (39.6%) | 22.2% |
 | 0x1a0000-0x1b0000 | 153 | 61 (39.9%) | 36.8% |
 | 0x1b0000-0x1c0000 | 117 | 30 (25.6%) | 16.6% |
@@ -43,8 +43,8 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 | 0x220000-0x230000 | 133 | 25 (18.8%) | 5.2% |
 | 0x230000-0x240000 | 98 | 19 (19.4%) | 2.1% |
 | 0x240000-0x250000 | 233 | 84 (36.1%) | 7.1% |
-| 0x250000-0x260000 | 220 | 83 (37.7%) | 8.8% |
-| 0x260000-0x270000 | 180 | 50 (27.8%) | 8.7% |
+| 0x250000-0x260000 | 220 | 84 (38.2%) | 8.9% |
+| 0x260000-0x270000 | 180 | 51 (28.3%) | 8.8% |
 | 0x270000-0x280000 | 146 | 40 (27.4%) | 5.0% |
 | 0x280000-0x290000 | 287 | 113 (39.4%) | 8.0% |
 | 0x290000-0x2a0000 | 167 | 21 (12.6%) | 1.5% |
