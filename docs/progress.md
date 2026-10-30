@@ -483,3 +483,12 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
 
 - The 155 asm blocks that failed at -O2 matched with `/* CFLAGS: -O0 */`: at -O2 mwcc's peephole folds `addiu t0, sp, 0` into the later `0(t0)` accesses inside asm functions. Only two left (001CFAC0, 0026F970: relocations inside the block).
 - The last two asm blocks matched once `mfhi/mflo/sq/lq/div/mult` were emitted as `.word` (the mwcc assembler inserts a hazard `mflo zero` before `mfhi` and folds `sq` bases): `RAWMORE=1 ONLY=ids tools/gen_asm2.py`. All 318 vector/MMI blocks now match.
+
+## Unsolved patterns seen while hand-matching 65-90 byte functions
+
+- Callers that keep a1-a3 / t-registers alive across a `jal` (value copied to a1/a3 before the call and used after it, no s-register save). mwcc always saves such values in s-registers, so the callee is probably an inline-asm helper or a macro. Parked: 0020B5A0, 0024BC80, 0024DA80, 00285550.
+- Empty bounds check `slt at,a0,zero; bnez at,L; slti at,a0,N; L:` that falls straight through. mwcc removes every empty `if` form I tried (&&, ||, nested, expression statement). Parked: 00264520, 00264840, 0027A0B0.
+- Stack-local struct copy through two address registers (00189ED0): the extra temporary appears in mwcc's output.
+- Global table copied to a stack local and indexed (`T5 loc = D_xxx; loc.f[call(&loc)]`) matches with a struct typedef: 00270CF0, 00213F20.
+- Zeroing a 16-byte stack local via a pointer variable (`Q16 *p = &z; p->v = 0;`) matches at -O1,p: 0019D390.
+- Offsets near a 64 KB boundary on a pointer global come out as `lui 0x30000; sb -0x4C86(at)` when written `(D + 0x30000)[-0x4C86]`.

@@ -1,0 +1,13 @@
+char *func_0025A1B0(char *a0, unsigned a1) {
+    char *r = 0;
+    unsigned i;
+
+    for (i = 0; i < a1; i++) {
+        char *p = a0 + i * 84;
+        if (*(int *)p == 0) {
+            r = p;
+            break;
+        }
+    }
+    return r;
+}
