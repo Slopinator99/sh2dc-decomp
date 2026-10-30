@@ -1,0 +1,11 @@
+extern unsigned char D_011C1A3B;
+extern float D_011C1C6C;
+extern unsigned char D_011C1C8F;
+
+void func_0020B040(void) {
+    if (D_011C1A3B == 8) {
+        D_011C1C6C = 2.0f;
+        D_011C1C8F = 0;
+        D_011C1A3B = 0xFF;
+    }
+}

@@ -1,0 +1,11 @@
+int func_00243DC0(unsigned a0) {
+    int sum = 0;
+    int m = 1;
+
+    while (a0 != 0) {
+        sum += (a0 & 0xF) * m;
+        a0 >>= 4;
+        m *= 10;
+    }
+    return sum;
+}

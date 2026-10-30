@@ -1,0 +1,9 @@
+/* CFLAGS: -O1,p */
+extern unsigned short D_010F6DD8;
+extern int D_010F6DDC;
+
+void func_00243640(void) {
+    D_010F6DD8 &= 0xFFDF;
+    D_010F6DD8 &= 0xFFE3;
+    D_010F6DDC = 0;
+}
