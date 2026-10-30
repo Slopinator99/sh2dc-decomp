@@ -1,0 +1,20 @@
+extern short D_003A7EAA;
+extern short D_003A7EA8;
+extern short D_003A7EAE;
+int func_0017BB80();
+int func_001849B0();
+
+void func_00284460(void) {
+    int c1;
+    int c2;
+    int t1;
+    c1 = func_001849B0();
+    if (c1 == 0) goto L002844A4;
+    c2 = func_0017BB80();
+    if (c2 == 0) goto L002844A4;
+    t1 = D_003A7EAA;
+    D_003A7EA8 = t1;
+    D_003A7EAE = -10;
+L002844A4:
+    return;
+}

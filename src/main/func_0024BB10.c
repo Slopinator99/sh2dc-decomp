@@ -1,0 +1,18 @@
+int func_0024B030();
+
+int func_0024BB10(int a0, int a1, int a2) {
+    int v0;
+    int v1;
+    int c1;
+    v0 = 0;
+    v1 = (a0 + 48);
+    if (a0 == 0) goto L0024BB50;
+    if (a1 == 0) goto L0024BB50;
+    if (a2 == 0) goto L0024BB50;
+    *(int *)(v1 + 16) = a1;
+    *(int *)(v1 + 12) = a2;
+    c1 = func_0024B030(v1);
+    v0 = 1;
+L0024BB50:
+    return v0;
+}

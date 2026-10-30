@@ -1,0 +1,30 @@
+extern int D_011F3310;
+int func_001BE010();
+int func_001F0F30();
+int func_00225780();
+
+int func_00232F90(int a0) {
+    int v0;
+    int t1;
+    int c1;
+    int t2;
+    int c2;
+    int c3;
+    t1 = D_011F3310;
+    if ((t1 & 2048) != 0) goto L00232FB8;
+    v0 = 1;
+    goto L00233000;
+L00232FB8:
+    c1 = func_001F0F30(a0);
+    if (c1 == 0) goto L00232FFC;
+    t2 = D_011F3310;
+    D_011F3310 = (t2 & -0x801);
+    c2 = func_00225780();
+    c3 = func_001BE010();
+    v0 = 1;
+    goto L00233000;
+L00232FFC:
+    v0 = 0;
+L00233000:
+    return v0;
+}
