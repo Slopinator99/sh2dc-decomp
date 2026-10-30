@@ -1,0 +1,12 @@
+extern int D_0064FA64;
+extern int *D_0064FA68[];
+
+int func_00182920(void) {
+    int i;
+
+    for (i = 0; i < D_0064FA64; i++) {
+        *D_0064FA68[i] = 0;
+    }
+    D_0064FA64 = 0;
+    return i; /* matches only with i kept in v0; the original is probably void */
+}

@@ -1,0 +1,14 @@
+short func_00120730(char *a0, int a1) {
+    char *p;
+
+    switch (a1) {
+    case 0:
+    case 2:
+        p = a0 + 0x280;
+        break;
+    case 1:
+        p = a0 + 0x1F0;
+        break;
+    }
+    return *(short *)(p + 0x28);
+}
