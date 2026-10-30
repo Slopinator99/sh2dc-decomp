@@ -1,0 +1,66 @@
+extern int D_00406598;
+extern char D_0040659C;
+int func_0011E5A0();
+int func_0011E6D0();
+int func_0011ECF0();
+int func_0011EE00();
+int func_00127110();
+int func_001271B0();
+int func_00127DC0();
+int func_0018ADD0();
+
+void func_0011F8E0(int a0) {
+    int s0;
+    int t1;
+    int c1;
+    int t2;
+    int t3;
+    int c2;
+    int c3;
+    int t4;
+    int c4;
+    int t5;
+    int c5;
+    int t6;
+    int t7;
+    int c6;
+    int c7;
+    int c8;
+    int t8;
+    s0 = a0;
+    if (a0 == 0) goto L0011F9B4;
+    t1 = D_00406598;
+    if (s0 != t1) goto L0011F914;
+    c1 = func_0011ECF0(0);
+L0011F914:
+    t2 = *(int *)(s0 + 808);
+    if (t2 != 0) goto L0011F940;
+    t3 = *(short *)(s0 + 16);
+    c2 = func_0011EE00(t3);
+    c3 = func_001271B0(c2);
+    goto L0011F94C;
+L0011F940:
+    t4 = *(int *)(s0 + 160);
+    c4 = func_00127110(t4);
+L0011F94C:
+    *(int *)(s0 + 640) = 0;
+    t5 = *(int *)(s0 + 800);
+    c5 = func_0018ADD0(t5);
+    *(int *)(s0 + 800) = 0;
+    t6 = *(int *)(s0 + 784);
+    t7 = *(int *)(s0);
+    c6 = func_00127DC0(t6, t7);
+    c7 = func_0011E6D0(s0);
+    *(short *)(s0 + 16) = 0;
+    *(short *)(s0 + 18) = 0;
+    *(int *)(s0 + 160) = 0;
+    *(int *)(s0 + 472) = 0;
+    *(int *)(s0 + 476) = 0;
+    *(int *)(s0 + 464) = 0;
+    *(int *)(s0 + 484) = 0;
+    c8 = func_0011E5A0();
+    t8 = D_0040659C;
+    D_0040659C = (t8 + -1);
+L0011F9B4:
+    return;
+}

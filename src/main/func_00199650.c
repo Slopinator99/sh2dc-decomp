@@ -1,0 +1,36 @@
+extern unsigned char D_0123626C;
+extern int D_010F1680;
+int func_00199710();
+int func_001999B0();
+int func_0019A7E0();
+int func_00287220();
+
+void func_00199650(void) {
+    int t1;
+    int t2;
+    int c1;
+    int t3;
+    int c2;
+    int c3;
+    int c4;
+    int c5;
+    t1 = D_0123626C;
+    if (t1 != 0) goto L001996A4;
+    t2 = D_010F1680;
+    if (t2 != 0) goto L00199690;
+    c1 = func_00287220(0x138b, 0, 0, 0);
+L00199690:
+    D_010F1680 = 1;
+    goto L001996D4;
+L001996A4:
+    t3 = D_010F1680;
+    if (t3 == 0) goto L001996CC;
+    c2 = func_00287220(0x139d, 0, 0, 0);
+L001996CC:
+    D_010F1680 = 0;
+L001996D4:
+    c3 = func_00199710(0);
+    c4 = func_001999B0(0);
+    c5 = func_0019A7E0();
+    return;
+}

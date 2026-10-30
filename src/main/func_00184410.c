@@ -1,0 +1,47 @@
+extern int D_01101BA4;
+extern char D_002D6CB0[];
+extern char D_002D6CA0[];
+extern short D_00E55CD8;
+extern char D_00E55DA0[];
+extern char D_00E55D90[];
+int func_001119D0();
+int func_00111A00();
+int func_0017BB80();
+int func_0017BBB0();
+int func_0017BBE0();
+int func_002BDE38();
+
+void func_00184410(void) {
+    int c1;
+    int t1;
+    int c2;
+    int c3;
+    int c4;
+    int c5;
+    int c6;
+    int c7;
+    int t2;
+    int c8;
+    int c9;
+    c1 = func_0017BB80();
+    if (c1 == 0) goto L00184480;
+    t1 = D_01101BA4;
+    if (((t1 >> 6) & 1) == 0) goto L00184460;
+    c2 = func_00111A00(D_002D6CB0, D_002D6CA0);
+    goto L001844B8;
+L00184460:
+    c3 = func_001119D0(D_002D6CB0, D_002D6CA0);
+    goto L001844B8;
+L00184480:
+    c4 = func_0017BBB0();
+    c5 = func_002BDE38(D_002D6CB0, c4);
+    c6 = func_0017BBE0();
+    c7 = func_002BDE38(D_002D6CA0, c6);
+L001844B8:
+    t2 = D_00E55CD8;
+    if (t2 == 0) goto L001844F8;
+    c8 = func_002BDE38(D_002D6CB0, D_00E55DA0);
+    c9 = func_002BDE38(D_002D6CA0, D_00E55D90);
+L001844F8:
+    return;
+}
