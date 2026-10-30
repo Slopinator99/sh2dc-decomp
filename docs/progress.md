@@ -397,3 +397,7 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 ## 17-64 byte functions, fifth batch (1267 total)
 
 - 17 more matched, mostly call wrappers and small branchy functions. Notes: an argument that appears in a register only after a `jal` belongs to the next call (func_0011C5D0: `f(); g(a0);`). `if (a) return A; return B;` versus `if (!a) return B; return A;` fixes the block order of the two returns (func_0018D9F0, func_001D0E50 with `v > 0` first). Parked: func_001976D0 (second compare uses `slti v0` where the original has `slti at`), func_00128C40 (float registers swapped: first load lands in `$f0`, original uses `$f1`).
+
+## 17-64 byte functions, sixth batch (1281 total)
+
+- 14 more matched. Useful trick: when the original range check starts with `slt at,a0,zero; bne at,zero,...` (the `blt` macro) instead of `bltz`, write the lower bound with the constant on the left: `if (0 <= a0 && a0 < 5)`. `a0 >= 0`, `a0 > -1` and `a0 < 0 ||` all give `bltz`/`slti` instead. This also fixed the previously parked func_00190070. A `switch` whose `default:` body comes first in the original is written with `default:` as the first label (func_001C6DB0). Parked: func_0017CAB0 (`v == A || v == B` returning 0/1 gets a different block layout from the original).
