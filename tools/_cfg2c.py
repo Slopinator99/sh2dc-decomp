@@ -21,6 +21,9 @@ ARGS = ('a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3')
 FARGS = ('f12', 'f13', 'f14', 'f15')
 
 
+LAST_LIVE_OUT = [None]
+
+
 class Bail(Exception):
     pass
 
@@ -88,8 +91,9 @@ def rn(r):
     return r.strip().lstrip('$')
 
 
-def build(addr, retmode, passthru):
+def build(addr, retmode, passthru, style=0, hint=None):
     items = load(addr)
+    hint = hint or {}
     # drop frame save/restore and nops; reorder delay slots
     seq = []
     k = 0
@@ -156,6 +160,10 @@ def build(addr, retmode, passthru):
         stmts = []
         defined = set()
         live_use = set()
+        lastdef = {}
+        for ins_ in b['body']:
+            if ins_[0] in MEMT and ins_[0][0] == 'l' or ins_[0] in ('lui', 'addiu', 'ori', 'sll', 'sra', 'srl', 'andi', 'xori', 'and', 'or', 'xor', 'subu', 'addu', 'slt', 'sltu', 'slti', 'sltiu', 'paddub', 'daddu', 'daddiu', 'nor', 'mult'):
+                lastdef[rn(ins_[1][0])] = ins_
 
         def get(r):
             r = rn(r)
@@ -262,6 +270,11 @@ def build(addr, retmode, passthru):
                     src = h[1]
                 else:
                     src = memref(base, num(offs), ty)
+                dst_r = rn(o[0])
+                if dst_r in hint.get(bi, ()) and dst_r not in ('zero',) and lastdef.get(dst_r) is ins:
+                    stmts.append('%s = %s;' % (dst_r, src))
+                    regs[dst_r] = ('v', dst_r); defined.add(dst_r); live_use.discard(dst_r) if dst_r not in live_use else None
+                    return
                 tn = newtmp('float' if ty == 'float' else 'int')
                 stmts.append('%s = %s;' % (tn, src))
                 put(o[0], ('e', tn)); return
@@ -291,7 +304,10 @@ def build(addr, retmode, passthru):
                 a = ex(get(o[1]))
                 bb = ex(get(o[2])) if op in ('slt', 'sltu') else str(num(o[2]))
                 u = op in ('sltu', 'sltiu')
-                s_ = '((unsigned)%s < (unsigned)%s)' % (a, bb) if u else '(%s < %s)' % (a, bb)
+                if style == 1:
+                    s_ = '((unsigned)%s > (unsigned)%s)' % (bb, a) if u else '(%s > %s)' % (bb, a)
+                else:
+                    s_ = '((unsigned)%s < (unsigned)%s)' % (a, bb) if u else '(%s < %s)' % (a, bb)
                 put(o[0], ('cmp', s_)); return
             if op == 'mult' and len(o) == 3:
                 put(o[0], ('e', '(%s * %s)' % (ex(get(o[1])), ex(get(o[2]))))); return
@@ -407,6 +423,7 @@ def build(addr, retmode, passthru):
             li = set(out_blocks[bi]['use']) | (lo - set(out_blocks[bi]['defined']))
             if lo != live_out[bi] or li != live_in[bi]:
                 live_out[bi] = lo; live_in[bi] = li; changed = True
+    LAST_LIVE_OUT[0] = {i: set(x) for i, x in enumerate(live_out)}
     params = [r for r in ARGS if r in live_in[0]]
     fparams = [r for r in FARGS if r in live_in[0]]
     # parameters must be contiguous
@@ -499,11 +516,16 @@ def main():
             _, nb = build(addr, 'void', ())
             if nb > 3:
                 raise Bail('amb')
-            for rm in ('void', 'int', 'float'):
-                for bits in itertools.product((False, True), repeat=nb):
-                    t, _ = build(addr, rm, bits)
-                    (outdir / ('func_%s.v%d.c' % (addr, made))).write_text(t)
-                    made += 1
+            import os
+            for style in (0, 1):
+                _, _ = build(addr, 'void', (), style)
+                hint = LAST_LIVE_OUT[0]
+                for rm in (os.environ.get('RET', 'void,int,float').split(',')):
+                    for bits in itertools.product((False, True), repeat=nb):
+                        for hh in (None, hint):
+                            t, _ = build(addr, rm, bits, style, hh)
+                            (outdir / ('func_%s.v%d.c' % (addr, made))).write_text(t)
+                            made += 1
             print(addr, 'variants', made)
         except Bail as e:
             print(addr, 'bail:', e)

@@ -4,8 +4,8 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **2131 / 5448 functions (39.1%)**, 0x472c0 / 0x1bbb00 bytes of code (16.0%).
-Of these, 1517 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
+Main executable (SLUS_202.28): **2136 / 5448 functions (39.2%)**, 0x474ac / 0x1bbb00 bytes of code (16.1%).
+Of these, 1522 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
 Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 
 ## By function size
@@ -14,7 +14,7 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 |---|---:|---:|---:|
 | <= 16 bytes | 478 | 478 | 0 |
 | 17-64 bytes | 1163 | 881 | 282 |
-| 65-256 bytes | 2067 | 548 | 1519 |
+| 65-256 bytes | 2067 | 553 | 1514 |
 | 257 bytes - 1 KB | 1364 | 167 | 1197 |
 | > 1 KB | 376 | 57 | 319 |
 
@@ -24,8 +24,8 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 |---|---:|---:|---:|
 | 0x100000-0x110000 | 147 | 76 (51.7%) | 14.7% |
 | 0x110000-0x120000 | 223 | 141 (63.2%) | 16.3% |
-| 0x120000-0x130000 | 265 | 127 (47.9%) | 19.6% |
-| 0x130000-0x140000 | 181 | 105 (58.0%) | 55.1% |
+| 0x120000-0x130000 | 265 | 129 (48.7%) | 19.8% |
+| 0x130000-0x140000 | 181 | 106 (58.6%) | 55.3% |
 | 0x140000-0x150000 | 240 | 137 (57.1%) | 35.3% |
 | 0x150000-0x160000 | 152 | 62 (40.8%) | 34.1% |
 | 0x160000-0x170000 | 145 | 46 (31.7%) | 23.5% |
@@ -39,7 +39,7 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 | 0x1e0000-0x1f0000 | 100 | 37 (37.0%) | 8.6% |
 | 0x1f0000-0x200000 | 73 | 12 (16.4%) | 1.9% |
 | 0x200000-0x210000 | 175 | 79 (45.1%) | 18.4% |
-| 0x210000-0x220000 | 218 | 75 (34.4%) | 20.0% |
+| 0x210000-0x220000 | 218 | 77 (35.3%) | 20.4% |
 | 0x220000-0x230000 | 133 | 25 (18.8%) | 5.2% |
 | 0x230000-0x240000 | 98 | 19 (19.4%) | 2.1% |
 | 0x240000-0x250000 | 233 | 84 (36.1%) | 7.1% |
