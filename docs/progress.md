@@ -409,3 +409,8 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 ## 17-64 byte functions, eighth batch (1293 total)
 
 - 6 more matched (func_001C8390, 001C7170, 001C5900, 00195590, 00195830, 0011EA20). `volatile` again reproduces a reload of a global for the call argument in func_001C8390 (commented). Remaining candidates in this bucket are mostly VU0, 128-bit copies, bitfield updates and delay-slot-filled code; yield per batch is dropping.
+
+## 17-64 byte functions, ninth batch (1307 total)
+
+- 14 more matched. New trick: a chain of `v == A || v == B ...` returning 0/1 with an unoptimised last compare (`beq` to the shared return, then `b` to the other) is a `switch (v) { case ...: return 0; } return 1;` with the cases written in reverse of the emitted compare order (func_001A7B20, and func_0017CAB0 which was parked before). Declaring a `char` local before the pointer it is loaded through swaps the two s-registers (func_001816A0).
+- Parked: func_0019D5D0 (offset 0x10000-0x55D0 is folded by mwcc where the original keeps `lui`/`addu`), func_0015EDD0 (float argument constants are loaded in a different order), func_001C4AC0 and func_001C5530 (else branch result goes through `v0` instead of directly into `s0`).
