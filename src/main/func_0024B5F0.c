@@ -1,0 +1,11 @@
+int *func_0024B5F0(int *a0) {
+    int *r = 0;
+    int *p = (int *)a0[3];
+
+    if (p != 0) {
+        r = p;
+        a0[3] = p[1];
+        p[1] = 0;
+    }
+    return r;
+}
