@@ -405,3 +405,7 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 ## 17-64 byte functions, seventh batch (1287 total)
 
 - 6 more matched. `volatile` on a global reproduces a reload of the same global after the store (func_00180E90, commented in the source); use it only when the original clearly reloads. Parked: func_001859F0 (address of the first argument is computed after the index), func_0017BC70 (consecutive `v == 2 || v == 3` is merged into a range check by mwcc).
+
+## 17-64 byte functions, eighth batch (1293 total)
+
+- 6 more matched (func_001C8390, 001C7170, 001C5900, 00195590, 00195830, 0011EA20). `volatile` again reproduces a reload of a global for the call argument in func_001C8390 (commented). Remaining candidates in this bucket are mostly VU0, 128-bit copies, bitfield updates and delay-slot-filled code; yield per batch is dropping.
