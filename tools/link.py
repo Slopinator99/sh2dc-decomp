@@ -109,6 +109,7 @@ def main():
     elf, binf = OUT / "main.elf", OUT / "main.bin"
     run([f"{BIN}-ld", "-EL", "-T", OUT / "link.ld",
          "-T", ROOT / "config/ntsc-u/undefined_syms_auto.txt",
+         "-T", ROOT / "config/ntsc-u/manual_syms.txt",
          "-T", ROOT / "config/ntsc-u/undefined_funcs_auto.txt", "-o", elf])
     run([f"{BIN}-objcopy", "-O", "binary", "--gap-fill", "0", "-R", ".bss_all", elf, binf])
 

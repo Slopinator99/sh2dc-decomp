@@ -439,3 +439,13 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 ### 65-256 byte functions, second pass (1439 total)
 
 Matched 17 more: float clamp/step helpers, two-way index swap on a double-buffered object (`(idx != 0) ^ 1` gives the original sltu/xori, `idx == 0` gives xor/sltiu), switch fan-outs (case bodies in source order, cases reversed against the compare chain), six flag-table initialisers written as straight `*(int *)(a0 + off)` stores (generated with build/_stores.py), and a short-parameter function that needed `unsigned short a2` to put the `andi` after the stores. Parked: 00128210 (div result register), 00131D90 (blez/b layout), 001C18F0 (0x215A0 offset kept in a register by the original, folded into the reloc by mwcc).
+
+### 65-256 byte functions, third pass (1453 total)
+
+New idioms:
+- A range test written `c >= A && c <= B` (inclusive upper bound) gives the `slti at` / branch form the original has; `c < B+1` gives `slti v0`. This matched the three Shift-JIS code converters (178570, 178650, 178720, 1787F0).
+- Functions whose original has a filled delay slot after `jal` (e.g. `jal; lui at`) DO match when the C is natural, so the earlier 'unmatchable: filled delay slot' note was too broad. Re-try parked ones.
+- K&R prototypes promote float args; declare `int f(float);` when the original passes in `f12`.
+- Chain assignment `a = b = c = x` stores to `c` first; the original storing 28,24,20 needs `D20 = D24 = D28 = x`.
+- When splat only names `D_x + 0xC` the C must still use a real symbol (`D_0064DE1C`); its address goes in `config/ntsc-u/manual_syms.txt` which `tools/link.py` now passes to ld.
+- Local copies of a 16-byte `short[8]` struct (`H8 t = *p;`) give the lh/sh pair loop (001AE9D0, 001AEA30).

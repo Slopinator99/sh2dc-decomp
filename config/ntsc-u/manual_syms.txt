@@ -1,0 +1,2 @@
+/* Hand-maintained data symbols that splat only saw as an offset into a neighbouring symbol (D_xxxxxxxx + off). */
+D_0064DE1C = 0x64DE1C;
