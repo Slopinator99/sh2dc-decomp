@@ -1,0 +1,17 @@
+typedef struct { __int128 v; } Q16;
+extern Q16 D_011F65E0;
+extern char *D_0039B770;
+void func_002BDE38();
+
+int func_0024FC30(char *a0) {
+    Q16 loc;
+
+    *(int *)(a0 + 0x14) = 0;
+    *(char *)(a0 + 0x11) = 0;
+    loc = D_011F65E0;
+    func_002BDE38(a0 + 0x20, &loc);
+    *(int *)(a0 + 0xF04) = 0;
+    *(char **)(a0 + 0xF00) = a0 + 0x6C0;
+    D_0039B770 = a0 + 0x6C0;
+    return 1;
+}

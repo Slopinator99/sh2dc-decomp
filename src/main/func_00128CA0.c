@@ -1,24 +1,22 @@
+/* CFLAGS: -O1,p */
+typedef struct P {
+    char pad[8];
+    float f8;
+} P;
 
+int func_00128CA0(P **a0, P **a1) {
+    float y;
+    P *p = *a0;
+    float x;
+    P *q = *a1;
+    x = p->f8;
+    y = q->f8;
 
-int func_00128CA0(int a0, int a1) {
-    float f0;
-    float f1;
-    int v0;
-    int t1;
-    int t2;
-    t1 = *(int *)(a0);
-    t2 = *(int *)(a1);
-    f1 = *(float *)(t1 + 8);
-    f0 = *(float *)(t2 + 8);
-    if (!((f1 < f0))) goto L00128CCC;
-    v0 = 1;
-    goto L00128CEC;
-L00128CCC:
-    if ((f1 <= f0)) goto L00128CE8;
-    v0 = -1;
-    goto L00128CEC;
-L00128CE8:
-    v0 = 0;
-L00128CEC:
-    return v0;
+    if (x < y) {
+        return 1;
+    }
+    if (x > y) {
+        return -1;
+    }
+    return 0;
 }

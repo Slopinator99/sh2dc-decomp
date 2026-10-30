@@ -1,17 +1,19 @@
-int func_0021D380(int *a0, float f) {
-    char *p;
+int func_0021D380(unsigned int *a0, float f) {
     unsigned n;
+    char *p;
     unsigned i;
-    int r;
+    unsigned int r;
 
-    n = *(unsigned *)(a0[0] + 4);
+    n = *(unsigned *)(4 + a0[0]);
     p = (char *)a0[1];
     r = -1;
-    for (i = 0; i < n; i++) {
+    i = 0;
+    while (i < n) {
         if (f < *(float *)p) {
             r = i;
             break;
         }
+        i++;
         p += 8;
     }
     return r;

@@ -1,0 +1,15 @@
+/* CFLAGS: -O1,p */
+extern int D_01234730[];
+
+int func_00285790(void) {
+    int *p;
+    int i;
+    p = D_01234730;
+    i = 0;
+
+    for (; *p && 100 > i; ) {
+        i++;
+        p++;
+    }
+    return i;
+}

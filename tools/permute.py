@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+"""Tiny decomp-permuter for near-miss functions (run inside WSL from the repo root).
+
+  tools/permute.py src/nonmatching/func_0021D380.c [iterations] [seed]
+
+Hill-climbs over random source-level mutations (swap adjacent statements, swap operands of commutative operators,
+flip comparisons, reorder or split local declarations, ++i/i++, ... plus every optimisation level) and scores each
+candidate by how many instructions differ from the original bytes. On a byte-identical match the file is written to
+src/main/ and removed from src/nonmatching. Never changes behaviour on purpose; a match is verified against the
+original bytes, so a mutation that changes semantics can only be accepted if it produces identical code.
+"""
+import difflib
+import os
+import random
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+os.chdir(ROOT)
+LOAD_VRAM, LOAD_OFF = 0x100000, 0x800
+ROM = (ROOT / "rom/ntsc-u/SLUS_202.28").read_bytes()
+FLAGS = ["-O2,p", "-O3,p", "-O4,p", "-O1,p", "-O4,s", "-O3,s", "-O2,s"]
+
+_src = (ROOT / "tools/check_match.py").read_text()
+_ns = {}
+exec(_src.split("obj, vram = sys.argv")[0], _ns)
+elf_text, apply_masks, check_targets = _ns["elf_text"], _ns["apply_masks"], _ns["check_targets"]
+
+
+def orig_size(addr):
+    txt = (ROOT / "asm/ntsc-u/text.s").read_text()
+    m = re.search(r"nonmatching func_%08X, (0x[0-9A-Fa-f]+)" % addr, txt)
+    return int(m.group(1), 16) if m else None
+
+
+def compile_src(text, flag, tmp):
+    c = tmp / "func_x.c"
+    c.write_text(text)
+    o = tmp / "x.o"
+    if o.exists():
+        o.unlink()
+    subprocess.run(["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", flag, "-sym=on,elf",
+                    "-sdatathreshold", "0", "-str", "readonly", "-enum", "min", "-d", "DEBUG", "-cwd", "source",
+                    "-c", str(c), "-o", str(o)], capture_output=True)
+    return o if o.exists() else None
+
+
+def score(obj, addr):
+    mine, masks, relocs = elf_text(str(obj))
+    off = addr - LOAD_VRAM + LOAD_OFF
+    orig = ROM[off:off + len(mine)]
+    mm, om = apply_masks(mine, masks), apply_masks(orig, masks)
+    bad = check_targets(mine, orig, relocs)
+    if mm == om and not bad:
+        return 0
+    a = [mm[i:i + 4] for i in range(0, len(mm), 4)]
+    b = [om[i:i + 4] for i in range(0, len(om), 4)]
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    same = sum(t.size for t in sm.get_matching_blocks())
+    return max(1, len(a) + len(b) - 2 * same) + len(bad)
+
+
+ATOM = r"[A-Za-z_][\w]*(?:\[[^\]]*\]|->\w+|\.\w+)*|-?\d+(?:\.\d+f?)?|0x[0-9A-Fa-f]+"
+COMM = ["+", "*", "&", "|", "^", "==", "!=", "&&", "||"]
+FLIP = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
+
+
+def body_span(lines):
+    start = next(i for i, l in enumerate(lines) if re.search(r"\bfunc_[0-9A-Fa-f]{8}\s*\(.*\)\s*\{", l))
+    end = len(lines) - 1
+    while end > start and lines[end].strip() != "}":
+        end -= 1
+    return start + 1, end
+
+
+def m_swap_stmts(lines):
+    s, e = body_span(lines)
+    idx = [i for i in range(s, e - 1) if lines[i].rstrip().endswith(";") and lines[i + 1].rstrip().endswith(";")
+           and "{" not in lines[i] + lines[i + 1] and not lines[i].strip().startswith(("return", "break", "goto"))]
+    if not idx:
+        return None
+    i = random.choice(idx)
+    lines[i], lines[i + 1] = lines[i + 1], lines[i]
+    return lines
+
+
+def m_swap_operands(lines):
+    s, e = body_span(lines)
+    cands = []
+    for i in range(s, e):
+        for m in re.finditer(r"(%s) (%s) (%s)" % (ATOM, "|".join(re.escape(o) for o in COMM), ATOM), lines[i]):
+            cands.append((i, m))
+    if not cands:
+        return None
+    i, m = random.choice(cands)
+    new = "%s %s %s" % (m.group(3), m.group(2), m.group(1))
+    lines[i] = lines[i][:m.start()] + new + lines[i][m.end():]
+    return lines
+
+
+def m_flip_cmp(lines):
+    s, e = body_span(lines)
+    cands = []
+    for i in range(s, e):
+        for m in re.finditer(r"(%s) (<=|>=|<|>) (%s)" % (ATOM, ATOM), lines[i]):
+            cands.append((i, m))
+    if not cands:
+        return None
+    i, m = random.choice(cands)
+    new = "%s %s %s" % (m.group(3), FLIP[m.group(2)], m.group(1))
+    lines[i] = lines[i][:m.start()] + new + lines[i][m.end():]
+    return lines
+
+
+def m_cmp_adjust(lines):
+    """x < N  <->  x <= N-1 ; x >= N <-> x > N-1 (the slti 'at' forms)."""
+    s, e = body_span(lines)
+    cands = []
+    for i in range(s, e):
+        for m in re.finditer(r"(%s) (<=|>=|<|>) (-?\d+)\b" % ATOM, lines[i]):
+            cands.append((i, m))
+    if not cands:
+        return None
+    i, m = random.choice(cands)
+    op, n = m.group(2), int(m.group(3))
+    table = {"<": ("<=", n - 1), "<=": ("<", n + 1), ">": (">=", n + 1), ">=": (">", n - 1)}
+    nop, nn = table[op]
+    lines[i] = lines[i][:m.start()] + "%s %s %d" % (m.group(1), nop, nn) + lines[i][m.end():]
+    return lines
+
+
+def m_zero_forms(lines):
+    s, e = body_span(lines)
+    cands = []
+    for i in range(s, e):
+        for m in re.finditer(r"(%s) (==|!=) 0\b" % ATOM, lines[i]):
+            cands.append((i, m, "cmp"))
+        for m in re.finditer(r"!(%s)" % ATOM, lines[i]):
+            cands.append((i, m, "not"))
+    if not cands:
+        return None
+    i, m, kind = random.choice(cands)
+    if kind == "cmp":
+        new = ("!%s" % m.group(1)) if m.group(2) == "==" else m.group(1)
+    else:
+        new = "%s == 0" % m.group(1)
+    lines[i] = lines[i][:m.start()] + new + lines[i][m.end():]
+    return lines
+
+
+def m_incr(lines):
+    s, e = body_span(lines)
+    cands = []
+    for i in range(s, e):
+        for m in re.finditer(r"(\w+)(\+\+|--)(?=[);,])", lines[i]):
+            cands.append((i, m, m.group(2) + m.group(1)))
+        for m in re.finditer(r"(\+\+|--)(\w+)", lines[i]):
+            cands.append((i, m, m.group(2) + m.group(1)))
+        for m in re.finditer(r"(\w+) (\+|-)= 1", lines[i]):
+            cands.append((i, m, "%s = %s %s 1" % (m.group(1), m.group(1), m.group(2))))
+    if not cands:
+        return None
+    i, m, new = random.choice(cands)
+    lines[i] = lines[i][:m.start()] + new + lines[i][m.end():]
+    return lines
+
+
+def m_decl_order(lines):
+    s, e = body_span(lines)
+    idx = [i for i in range(s, e) if re.match(r"\s+(unsigned |signed |const )?(char|short|int|float|long|\w+) \*?\w+( = [^;]+)?;$", lines[i])
+           and not lines[i].strip().startswith(("return", "goto"))]
+    # only the leading declaration block
+    block = []
+    for i in range(s, e):
+        if i in idx:
+            block.append(i)
+        else:
+            break
+    if len(block) < 2:
+        return None
+    a, b = random.sample(block, 2)
+    lines[a], lines[b] = lines[b], lines[a]
+    return lines
+
+
+def m_split_decl(lines):
+    s, e = body_span(lines)
+    cands = [i for i in range(s, e) if re.match(r"(\s+)((?:unsigned |const )?(?:char|short|int|float|\w+) \*?)(\w+) = ([^;]+);$", lines[i])
+             and "(" not in lines[i].split("=")[0]]
+    if not cands:
+        return None
+    i = random.choice(cands)
+    m = re.match(r"(\s+)((?:unsigned |const )?(?:char|short|int|float|\w+) \*?)(\w+) = ([^;]+);$", lines[i])
+    ind, ty, name, val = m.groups()
+    # declaration goes to the top of the body, assignment stays
+    lines[i] = "%s%s = %s;" % (ind, name, val)
+    lines.insert(s, "%s%s%s;" % (ind, ty, name))
+    return lines
+
+
+def m_merge_decl(lines):
+    s, e = body_span(lines)
+    for i in range(s, e):
+        m = re.match(r"(\s+)((?:unsigned |const )?(?:char|short|int|float|\w+) \*?)(\w+);$", lines[i])
+        if m:
+            name = m.group(3)
+            for j in range(i + 1, e):
+                m2 = re.match(r"(\s+)%s = ([^;]+);$" % re.escape(name), lines[j])
+                if m2:
+                    lines[j] = "%s%s%s = %s;" % (m2.group(1), m.group(2), name, m2.group(2))
+                    del lines[i]
+                    return lines
+    return None
+
+
+def m_loop_form(lines):
+    s, e = body_span(lines)
+    for i in range(s, e):
+        m = re.match(r"(\s+)for \(([^;]*); ([^;]*); ([^)]*)\) \{$", lines[i])
+        if m:
+            ind, init, cond, inc = m.groups()
+            # find closing brace of this loop
+            depth = 0
+            for j in range(i, e):
+                depth += lines[j].count("{") - lines[j].count("}")
+                if depth == 0:
+                    break
+            lines[j] = "%s    %s;\n%s}" % (ind, inc, ind)
+            lines[i] = "%s%s;\n%swhile (%s) {" % (ind, init, ind, cond)
+            return "\n".join(lines).split("\n")
+        m = re.match(r"(\s+)while \((.*)\) \{$", lines[i])
+        if m and random.random() < 0.5:
+            ind, cond = m.groups()
+            lines[i] = "%sfor (; %s; ) {" % (ind, cond)
+            return lines
+    return None
+
+
+def m_cast_params(lines):
+    for i, l in enumerate(lines):
+        m = re.search(r"\bfunc_[0-9A-Fa-f]{8}\s*\((.*)\)\s*\{", l)
+        if m:
+            params = m.group(1)
+            ps = [p.strip() for p in params.split(",")]
+            k = random.randrange(len(ps))
+            p = ps[k]
+            if p.startswith("unsigned "):
+                ps[k] = p[len("unsigned "):]
+            elif re.match(r"(int|short|char) ", p):
+                ps[k] = "unsigned " + p
+            else:
+                return None
+            lines[i] = l[:m.start(1)] + ", ".join(ps) + l[m.end(1):]
+            return lines
+    return None
+
+
+def m_local_type(lines):
+    s, e = body_span(lines)
+    cands = [i for i in range(s, e) if re.match(r"\s+(unsigned )?(int|char|short) \w+", lines[i])]
+    if not cands:
+        return None
+    i = random.choice(cands)
+    if "unsigned " in lines[i]:
+        lines[i] = lines[i].replace("unsigned ", "", 1)
+    else:
+        lines[i] = re.sub(r"(\s+)(int|char|short) ", r"\1unsigned \2 ", lines[i], count=1)
+    return lines
+
+
+MUTS = [m_swap_stmts, m_swap_operands, m_flip_cmp, m_cmp_adjust, m_zero_forms, m_incr, m_decl_order, m_split_decl,
+        m_merge_decl, m_loop_form, m_cast_params, m_local_type]
+
+
+def mutate(text):
+    lines = text.split("\n")
+    for _ in range(random.choice([1, 1, 2, 3])):
+        for _try in range(10):
+            f = random.choice(MUTS)
+            r = f(list(lines))
+            if r is not None:
+                lines = "\n".join(r).split("\n")
+                break
+    return "\n".join(lines)
+
+
+def split_flag(text):
+    m = re.match(r"/\* CFLAGS: (.*?) \*/\n", text)
+    if m:
+        return m.group(1), text[m.end():]
+    return "-O2,p", text
+
+
+def main():
+    path = Path(sys.argv[1])
+    iters = int(sys.argv[2]) if len(sys.argv) > 2 else 200
+    seed = int(sys.argv[3]) if len(sys.argv) > 3 else None
+    random.seed(seed)
+    addr = int(re.search(r"func_([0-9A-Fa-f]{8})", path.name).group(1), 16)
+    flag, text = split_flag(path.read_text())
+    tmp = Path(tempfile.mkdtemp())
+    best, best_text, best_flag = None, text, flag
+    # try every flag on the unmodified source first
+    for fl in [flag] + [f for f in FLAGS if f != flag]:
+        o = compile_src(text, fl, tmp)
+        if o is None:
+            continue
+        s = score(o, addr)
+        if best is None or s < best:
+            best, best_text, best_flag = s, text, fl
+        if s == 0:
+            break
+    seen = {best_text}
+    n = 0
+    while best != 0 and n < iters:
+        n += 1
+        cand = mutate(best_text)
+        if cand in seen:
+            continue
+        seen.add(cand)
+        fls = [best_flag] if random.random() < 0.8 else [random.choice(FLAGS)]
+        for fl in fls:
+            o = compile_src(cand, fl, tmp)
+            if o is None:
+                continue
+            s = score(o, addr)
+            if s <= best:
+                if s < best:
+                    print("  score %d -> %d (iter %d, %s)" % (best, s, n, fl), flush=True)
+                best, best_text, best_flag = s, cand, fl
+            if s == 0:
+                break
+    out = (("/* CFLAGS: %s */\n" % best_flag) if best_flag != "-O2,p" else "") + best_text
+    if best == 0:
+        dst = ROOT / "src/main" / path.name
+        dst.write_text(out)
+        if path.resolve() != dst.resolve():
+            path.unlink()
+        print("%08X MATCHED (%s) after %d iterations" % (addr, best_flag, n))
+    else:
+        (ROOT / "build/_perm").mkdir(exist_ok=True)
+        (ROOT / "build/_perm" / path.name).write_text(out)
+        print("%08X best score %d after %d iterations" % (addr, best, n))
+
+
+main()

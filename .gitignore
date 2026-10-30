@@ -24,3 +24,4 @@ asm/ntsc-u/
 tools/wibo-x86_64
 tools/mwcps2/
 tools/binutils-mips-ps2-decompals/
+tools/ee-gcc/
