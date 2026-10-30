@@ -1,0 +1,13 @@
+/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+asm void func_00134070(void) {
+    lqc2 $vf4, 0x0($a1)
+    lqc2 $vf5, 0x10($a1)
+    lqc2 $vf6, 0x20($a1)
+    lqc2 $vf8, 0x0($a2)
+    vmulax.xyzw $ACC, $vf4, $vf8x
+    vmadday.xyzw $ACC, $vf5, $vf8y
+    vmaddz.xyzw $vf12, $vf6, $vf8z
+    sqc2 $vf12, 0x0($a0)
+    jr $ra
+    nop
+}

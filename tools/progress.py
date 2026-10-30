@@ -54,6 +54,7 @@ def main():
         sys.exit("asm/ntsc-u/text.s missing: run `make split` first")
     funcs = functions(asm / "text.s") + functions(asm / "text2.s")
     matched = {p.stem for p in (ROOT / "src/main").glob("func_*.c")}
+    asm_blocks = {p.stem for p in (ROOT / "src/main").glob("func_*.c") if re.search(r"^asm void ", p.read_text(errors="replace"), re.M)}
     unknown = matched - {f[0] for f in funcs}
 
     tot_n, tot_b = len(funcs), sum(f[2] for f in funcs)
@@ -87,6 +88,8 @@ def main():
     if unknown:
         lines.append(f"WARNING: no matching asm function for: {', '.join(sorted(unknown))}")
 
+    a_n = len(asm_blocks & {f[0] for f in funcs})
+    lines.append(f"Of these, {m_n - a_n} are written in C and {a_n} are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).")
     lines.append(f"Overlays: {ov_files} files, {ov_funcs} functions, none matched yet (no overlay link step).")
     lines.append("")
 

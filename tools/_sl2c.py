@@ -110,8 +110,13 @@ def num(s):
 AMB = [0]
 
 
-def translate(addr, ret_int, passthru):
+STK = {'used': False, 'min': 1 << 30, 'frame': 0}
+
+
+def translate(addr, ret_int, passthru, lsize=16):
     AMB[0] = 0
+    STK['used'] = False
+    STK['min'] = 1 << 30
     ins = body(addr)
     if ins is None:
         raise Unsupported('no body/labels')
@@ -175,10 +180,20 @@ def translate(addr, ret_int, passthru):
         if k == 'bin':
             a = expr(v[2])
             b = expr(v[3]) if isinstance(v[3], tuple) else str(v[3])
-            sym = {'sll': '<<', 'sra': '>>', 'andi': '&', 'xori': '^', 'and': '&', 'or': '|', 'xor': '^', 'subu': '-', 'addu': '+'}
+            sym = {'sll': '<<', 'sra': '>>', 'andi': '&', 'xori': '^', 'and': '&', 'or': '|', 'xor': '^', 'subu': '-', 'addu': '+', 'mul': '*'}
             if v[1] == 'srl':
                 return '((unsigned)%s >> %s)' % (a, b)
             return '(%s %s %s)' % (a, sym[v[1]], b)
+        if k == 'stack':
+            d = v[1] - STK['min']
+            return 'LOC' if d == 0 else '(LOC + %d)' % d
+        if k == 'cmp':
+            a, b = expr(v[2]), expr(v[3]) if isinstance(v[3], tuple) else str(v[3])
+            if v[1] in ('sltu', 'sltiu'):
+                return '((unsigned)%s < (unsigned)%s)' % (a, b)
+            return '(%s < %s)' % (a, b)
+        if k == 'quadsrc':
+            return v[1]
         if k == 'fparam':
             return 'f%d' % v[1]
         if k == 'fconst':
@@ -203,6 +218,9 @@ def translate(addr, ret_int, passthru):
             return ('sym', b[1], b[2] + off)
         if b[0] in ('param', 'call', 'add', 'deref', 'glb'):
             return ('ptr', b, off)
+        if b[0] == 'stack':
+            STK['used'] = True
+            return ('ptr', b, off)
         raise Unsupported('mem base ' + b[0])
 
     i = 0
@@ -215,9 +233,35 @@ def translate(addr, ret_int, passthru):
         if op == 'addiu' and regname(o[0]) == 'sp':
             sp_adj += num(o[2])
             continue
-        if op in ('sq', 'lq') and regname(o[0]) in ('ra', 's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 'fp'):
+        if op in ('sq', 'lq') and regname(o[0]) in ('ra', 's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 'fp') and regname(split_ops(rest)[1].split('(')[1].rstrip(')')) == 'sp':
             if op == 'lq' or True:
                 continue
+        if op in ('lq', 'sq'):
+            m = re.match(r'(.*)\((\$\w+)\)$', o[1])
+            offs, base = m.group(1), m.group(2)
+            sym = parse_sym(offs)
+            if sym:
+                b = get(base)
+                if b[0] != 'hi':
+                    raise Unsupported('lo quad without hi')
+                loc = ('sym', b[1], b[2])
+            else:
+                loc = memaddr(base, num(offs), 'Q16')
+            if loc[0] == 'sym':
+                declared_sym.setdefault(loc[1], set()).add(('direct', 'Q16'))
+                text = loc[1] if loc[2] == 0 else None
+                if text is None:
+                    raise Unsupported('quad sym offset')
+            else:
+                text = '*(Q16 *)(%s + %d)' % (expr(loc[1]), loc[2])
+            if op == 'lq':
+                put(o[0], ('quadsrc', text))
+            else:
+                v = get(o[0])
+                if v[0] != 'quadsrc':
+                    raise Unsupported('sq of non-quad')
+                stmts.append('%s = %s;' % (text, v[1]))
+            continue
         if op == 'nop' or (op == 'sll' and rest.replace(' ', '') == '$zero,$zero,0x0'):
             continue
         if op == 'jr':
@@ -240,7 +284,9 @@ def translate(addr, ret_int, passthru):
             elif op == 'ori':
                 raise Unsupported('ori non-const')
             elif b[0] == 'sp':
-                raise Unsupported('stack address')
+                STK['used'] = True
+                STK['min'] = min(STK['min'], v)
+                put(o[0], ('stack', v))
             else:
                 put(o[0], ('add', b, v))
             continue
@@ -339,6 +385,15 @@ def translate(addr, ret_int, passthru):
             continue
         if op in ('andi', 'xori') and re.match(r'^-?(0x)?[0-9A-Fa-f]+$', o[2]):
             put(o[0], ('bin', op, get(o[1]), num(o[2])))
+            continue
+        if op in ('slt', 'sltu'):
+            put(o[0], ('cmp', op, get(o[1]), get(o[2])))
+            continue
+        if op in ('slti', 'sltiu') and re.match(r'^-?(0x)?[0-9A-Fa-f]+$', o[2]):
+            put(o[0], ('cmp', op, get(o[1]), num(o[2])))
+            continue
+        if op == 'mult' and len(o) == 3:
+            put(o[0], ('bin', 'mul', get(o[1]), get(o[2])))
             continue
         if op in ('and', 'or', 'xor', 'subu', 'addu') :
             put(o[0], ('bin', op, get(o[1]), get(o[2])))
@@ -441,6 +496,10 @@ def translate(addr, ret_int, passthru):
     body_lines = temps + ([''] if temps else []) + [t for t, _ in out_stmts]
     if retexpr:
         body_lines.append('return %s;' % retexpr)
+    if any('Q16' in d for d in decls) or any('Q16' in t for t, _ in out_stmts):
+        decls.insert(0, 'typedef struct Q16 { __int128 v; } Q16;')
+    if STK['used']:
+        body_lines.insert(0, 'char LOC[%d];' % lsize)
     text = '\n'.join(decls + fdecl) + '\n\n' + head + '\n' + '\n'.join('    ' + l for l in body_lines) + '\n}\n'
     return text
 
@@ -455,11 +514,13 @@ def main():
             nb = AMB[0]
             if nb > 4:
                 raise Unsupported('too many ambiguous calls')
-            for ret_int in ('void', 'int', 'float'):
-                for bits in itertools.product((False, True), repeat=nb):
-                    t = translate(addr, ret_int, bits)
-                    (outdir / ('func_%s.v%d.c' % (addr, made))).write_text(t)
-                    made += 1
+            used = STK['used']
+            for lsize in ((16, 32, 8, 48, 64) if used else (16,)):
+                for ret_int in ('void', 'int', 'float'):
+                    for bits in itertools.product((False, True), repeat=nb):
+                        t = translate(addr, ret_int, bits, lsize)
+                        (outdir / ('func_%s.v%d.c' % (addr, made))).write_text(t)
+                        made += 1
         except Unsupported as e:
             print(addr, 'unsupported:', e)
             continue

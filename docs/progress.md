@@ -474,3 +474,9 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
 ### Straight-line translator (1608 total)
 
 `tools/_sl2c.py` turns branch-free functions (frame setup, moves, constants, global/pointer loads and stores, `jal` with a0-a3 args, float args and returns) into C candidates. Ambiguity (does a call take a pass-through `a0`? does the function return `v0`/`f0`?) is resolved by emitting every variant and keeping the first that compiles byte-identical under -O2/-O3/-O4/-O1 (driver: `build/_sl.sh`, local). First run over the 480 straight-line functions matched 76. Remaining misses are stack locals, 128-bit copies (`lq`/`sq`), absolute addresses and mult/slt ops.
+
+### Inline-asm blocks and the report split (1884 total)
+
+- `tools/gen_asm2.py` writes `asm void` blocks for functions that use VU0, MMI, COP0/2 or `lq/sq` through `t6/t7` (the original source used inline asm there: mwcc C never emits `t7` for a quad copy, it uses `v1`). 163 matched byte-identical, 459 asm blocks in total with the 296 from before. The report now says how many matched functions are C and how many are asm blocks; the asm ones are verified bytes but not portable C, so they will need rewriting against a platform layer for the port.
+- Quad copies in C: `typedef struct { __int128 v; } Q16;` compiles to `lq/sq` (translator uses it) but picks `v1` rather than `t7`.
+- `tools/_sl2c.py` now handles stack locals (`char LOC[n]`), `slt*`, `mult` and quad copies.
