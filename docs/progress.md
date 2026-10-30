@@ -449,3 +449,10 @@ New idioms:
 - Chain assignment `a = b = c = x` stores to `c` first; the original storing 28,24,20 needs `D20 = D24 = D28 = x`.
 - When splat only names `D_x + 0xC` the C must still use a real symbol (`D_0064DE1C`); its address goes in `config/ntsc-u/manual_syms.txt` which `tools/link.py` now passes to ld.
 - Local copies of a 16-byte `short[8]` struct (`H8 t = *p;`) give the lh/sh pair loop (001AE9D0, 001AEA30).
+
+### 65-256 byte functions, fourth pass (1465 total)
+
+- Re-testing parked functions with the new idioms matched five: `++i > a0` instead of `a0 < ++i` (slt at form, func_00177250/001772A0), `a0 <= 19999` (func_001976D0), `v > 1` / `v > 0x4F` instead of `>= 2` / `>= 0x50` (func_001CABB0, func_001D0BF0). Rule of thumb: when the original compares with `slti at` / `slt at` (the assembler blt macro) write the comparison as `>` / `<=`; `>=` / `<` give `slti v`.
+- A constant compare value that the original reuses as a call argument (func_001E9700: `a0 = 1` compared and then passed) means the call takes that constant: `func_001F0D00(1, 0.5f)`.
+- unsigned char globals are needed when the original stores 255 from a register (`addiu v0, 255; sb` rather than `-1`).
+- half-float converters: `unsigned short h` with `int` shifts reproduces the sra/andi chain; declaring `m` before `e` swaps their registers (func_001000D0). func_001B1F40 (pointer into the stack int) still differs in register choice and is parked.

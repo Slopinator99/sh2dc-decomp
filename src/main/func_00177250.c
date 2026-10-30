@@ -5,7 +5,7 @@ void func_00177250(int a0) {
         a0 = 0x1000000;
     }
     while ((*(volatile int *)0x1000D400 & 0x100) != 0) {
-        if (a0 < ++i) {
+        if (++i > a0) {
             break;
         }
     }
