@@ -482,3 +482,4 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
 - `tools/_sl2c.py` now handles stack locals (`char LOC[n]`), `slt*`, `mult` and quad copies.
 
 - The 155 asm blocks that failed at -O2 matched with `/* CFLAGS: -O0 */`: at -O2 mwcc's peephole folds `addiu t0, sp, 0` into the later `0(t0)` accesses inside asm functions. Only two left (001CFAC0, 0026F970: relocations inside the block).
+- The last two asm blocks matched once `mfhi/mflo/sq/lq/div/mult` were emitted as `.word` (the mwcc assembler inserts a hazard `mflo zero` before `mfhi` and folds `sq` bases): `RAWMORE=1 ONLY=ids tools/gen_asm2.py`. All 318 vector/MMI blocks now match.

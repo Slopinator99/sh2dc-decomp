@@ -74,12 +74,18 @@ def emit(name, body):
     return out
 
 
+import os
+if os.environ.get('RAWMORE'):
+    RAW = re.compile(RAW.pattern + r'|^(mfhi|mflo|sq|lq|div|divu|mult|multu) ')
+ONLY = set(os.environ.get('ONLY', '').split())
 SPECIAL = re.compile(r"\$vf|lqc2|sqc2|qmtc2|qmfc2|vcallms|cfc2|ctc2|(sq|lq) \$t[67]|p(?!addub)[a-z]{2,8}\s+\$|mfc0|mtc0|sync|cache|eret|syscall|mfsa|mtsa|mfhi1|mflo1|mult1|div1|madd1|maddu1|mthi1|mtlo1|divu1|pmf|pmt")
 n = 0
 NL = chr(10)
 for f in ("text.s",):
     for name, body in ns["split_function"]((ROOT / "asm/ntsc-u" / f).read_text(errors="replace").splitlines()):
         if name in have or any(i.startswith("jlabel") for i in body):
+            continue
+        if ONLY and name[5:] not in ONLY:
             continue
         text_body = " ; ".join(body)
         if not SPECIAL.search(text_body):

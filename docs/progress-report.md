@@ -4,8 +4,8 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **2037 / 5448 functions (37.4%)**, 0x4471c / 0x1bbb00 bytes of code (15.4%).
-Of these, 1425 are written in C and 612 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
+Main executable (SLUS_202.28): **2039 / 5448 functions (37.4%)**, 0x44e60 / 0x1bbb00 bytes of code (15.5%).
+Of these, 1425 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
 Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 
 ## By function size
@@ -15,8 +15,8 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 | <= 16 bytes | 478 | 478 | 0 |
 | 17-64 bytes | 1163 | 873 | 290 |
 | 65-256 bytes | 2067 | 464 | 1603 |
-| 257 bytes - 1 KB | 1364 | 166 | 1198 |
-| > 1 KB | 376 | 56 | 320 |
+| 257 bytes - 1 KB | 1364 | 167 | 1197 |
+| > 1 KB | 376 | 57 | 319 |
 
 ## By address range (64 KB)
 
@@ -34,7 +34,7 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 | 0x190000-0x1a0000 | 192 | 73 (38.0%) | 21.4% |
 | 0x1a0000-0x1b0000 | 153 | 60 (39.2%) | 36.6% |
 | 0x1b0000-0x1c0000 | 117 | 28 (23.9%) | 16.0% |
-| 0x1c0000-0x1d0000 | 261 | 136 (52.1%) | 14.0% |
+| 0x1c0000-0x1d0000 | 261 | 137 (52.5%) | 16.1% |
 | 0x1d0000-0x1e0000 | 87 | 30 (34.5%) | 13.7% |
 | 0x1e0000-0x1f0000 | 100 | 33 (33.0%) | 7.7% |
 | 0x1f0000-0x200000 | 73 | 11 (15.1%) | 1.8% |
@@ -44,7 +44,7 @@ Overlays: 60 files, 718 functions, none matched yet (no overlay link step).
 | 0x230000-0x240000 | 98 | 18 (18.4%) | 1.9% |
 | 0x240000-0x250000 | 233 | 75 (32.2%) | 5.8% |
 | 0x250000-0x260000 | 220 | 77 (35.0%) | 7.7% |
-| 0x260000-0x270000 | 180 | 43 (23.9%) | 7.1% |
+| 0x260000-0x270000 | 180 | 44 (24.4%) | 7.8% |
 | 0x270000-0x280000 | 146 | 37 (25.3%) | 4.5% |
 | 0x280000-0x290000 | 287 | 91 (31.7%) | 5.1% |
 | 0x290000-0x2a0000 | 167 | 21 (12.6%) | 1.5% |
