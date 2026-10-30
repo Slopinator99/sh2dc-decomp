@@ -393,3 +393,7 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 
 - 11 more matched. Notes: for `switch` the emitted compare chain runs in the reverse of the source case order, and a `break` that leaves `r` unchanged becomes an extra `b` only when the case has its own body; the three-way switches func_001CCC30, func_001CC6F0 and func_001CE920 still miss on that extra `b` and stay parked. `if (c) { r = 3; ... } else { r = 2; ... }` sometimes needs the condition inverted to get the original branch sense (func_001CAED0). Re-assigning the parameter (`a0 -= 0x47; ... return a0;`) reproduces a final `move v0, a0` (func_001CA680).
 - A recurring miss: the first field access through a pointer to a global (`p = &D_...; p->b9`) compiles to `lui at` plus offset while the original uses the pointer register for every access (func_00107AE0, func_00117D80, func_00107960). Defining the global in the same file or using an absolute address constant did not change it.
+
+## 17-64 byte functions, fifth batch (1267 total)
+
+- 17 more matched, mostly call wrappers and small branchy functions. Notes: an argument that appears in a register only after a `jal` belongs to the next call (func_0011C5D0: `f(); g(a0);`). `if (a) return A; return B;` versus `if (!a) return B; return A;` fixes the block order of the two returns (func_0018D9F0, func_001D0E50 with `v > 0` first). Parked: func_001976D0 (second compare uses `slti v0` where the original has `slti at`), func_00128C40 (float registers swapped: first load lands in `$f0`, original uses `$f1`).

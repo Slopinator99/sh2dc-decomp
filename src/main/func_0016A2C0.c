@@ -1,0 +1,14 @@
+typedef struct H5 {
+    short s[5];
+} H5;
+
+extern H5 D_002D4518;
+
+int func_00144AD0();
+void func_00146BD0(int, int);
+
+void func_0016A2C0(int a0) {
+    H5 t = D_002D4518;
+
+    func_00146BD0(a0, t.s[func_00144AD0()]);
+}
