@@ -1,0 +1,10 @@
+typedef struct S {
+    char pad[0x1C];
+    int w1C;
+} S;
+
+S *func_001281A0(void);
+
+void func_00128660(int a0, int a1) {
+    func_001281A0()->w1C = a1;
+}

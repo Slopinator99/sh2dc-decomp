@@ -423,3 +423,9 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 
 - `build/_t.py` now counts instructions (labels excluded) times four, so its size filter is in bytes. 33 functions of 17-64 bytes matched on the first pass: global setters, bit set/clear on a global (`|= 0x100`, `&= ~0x100`), table-index arithmetic, tail-call wrappers and float stores. Two needed the add operands in the original order: `(i + (int)a0 + 0xB0)` with `i` computed first gives `addu v0,v0,a0` where `a0 + i` gives `addu v0,a0,v0` (func_00195B30, func_00195B50).
 - Skipped for now in this class: 128-bit stores (`sq $zero`), 64-bit `sd` stores, functions with a filled delay slot (func_00191CD0, func_00191D00), PS2 multimedia ops (`pextlb`, `pnor`), VU0 code and the MIPS64 `dsll32`/`dsra32` sign-extension idiom in func_001912A0.
+
+## 17-64 byte functions, second byte-based pass (1390 total)
+
+- 50 more matched (17-64 bytes now 639 of 1163). Tooling: `tools/_split_batch.py` splits a `=== ADDR` separated text file into `src/main/func_ADDR.c` so a whole batch is written with one file write (long shell heredocs break in the Bash tool).
+- Tricks: `x <= 0.0f` returned directly gives the `c.le.s`/`bc1t` pair when the original returns the bool (func_00145410). Accumulating `r |= a << 4; r |= b << 8;` keeps the original load order for packed globals (func_00197790). A `switch (c & 0xFF) { case 3: ...; default: ... }` gives the `beq`-to-then layout for a two-way branch (func_001A0D10). `unsigned` operands select `srlv`/`sltu` over `srav`/`slt` (func_001276F0 still misses on register choice). Clamp helpers (`if (v < 0) v = 0; if (v > 9) v = 9;`) only match with `v` also returned, which pins it in `v0` and uses `slti at` (func_001CAB00, func_001CAB70 return an int the original probably does not).
+- Parked: func_001276F0, func_001C9AF0, func_001C9B30 (loop register assignment swapped), func_00132580 (address of `D_004C1280 + 4` built after the load).

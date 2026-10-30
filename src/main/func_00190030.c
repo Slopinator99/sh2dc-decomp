@@ -1,0 +1,8 @@
+extern int D_002DF7A8[][4];
+
+int func_00190030(int a0) {
+    if (0 <= a0 && a0 < 5) {
+        return D_002DF7A8[a0][0];
+    }
+    return -1;
+}

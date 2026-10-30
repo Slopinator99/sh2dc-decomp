@@ -1,0 +1,18 @@
+typedef struct T {
+    char c;
+    int w4;
+    int w8;
+    int wC;
+} T;
+
+int func_001C5E80(T *, int, int);
+
+int func_001C5F70(int a0, int a1, int a2, int a3) {
+    T t;
+
+    t.c = 0x50;
+    t.w4 = a0;
+    t.w8 = a2;
+    t.wC = a3;
+    return func_001C5E80(&t, a1, 0);
+}
