@@ -1,0 +1,21 @@
+typedef struct E {
+    char pad[0x320];
+    int x;
+    char pad2[0xC];
+} E;
+
+typedef struct O {
+    char pad[0x330];
+    E e[2];
+    E *cur;
+    E *oth;
+    int u;
+    int idx;
+} O;
+
+void func_0017A9B0(O *o) {
+    o->idx = (o->idx != 0) ^ 1;
+    o->cur = &o->e[o->idx];
+    o->oth = &o->e[(o->idx != 0) ^ 1];
+    o->oth->x = 0;
+}
