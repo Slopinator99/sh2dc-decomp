@@ -378,39 +378,43 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 - Result: all 478 functions of up to 16 bytes match. 296 of the 1193 matched functions are `asm` blocks (897 are C): hand-written syscall, GS, VU0 and MMI routines and small SDK thunks. They count toward the matching total but a port has to replace them, and they are not C decompilation.
 - Functions with jump-table labels cannot be replaced by C or `asm` yet because `.rodata` refers to the labels; this needs the C-defined data link step.
 
-## 17-64 byte functions, first batch (1206 total)
+## 17-64 instruction functions (up to 256 bytes), first batch (1206 total)
 
-- 13 more matched. Lessons: an `if (a && b) { ... }` whose original has `b <epilogue>` in the not-taken path is written as early `return`s (func_001B3BD0). Table lookups with 12-byte records matched with two separate externs (`D_002E1F10[i*3]` / `D_002E1F14[i*3]`, func_0019BDF0). `x ? 0 : 1` gives the original `movz` where `x == 0` gives `sltiu` (func_00134C50). A local `F5 t = D_...;` struct copy reproduces the `lq`/`lwc1` copy of a const float table (func_00165210). Float call args loaded into locals first pin the `$f12`/`$f13`/`a0` load order (func_00141BD0).
+- 13 more matched (the survey counted instructions, so these are mostly in the 65-256 byte class). Lessons: an `if (a && b) { ... }` whose original has `b <epilogue>` in the not-taken path is written as early `return`s (func_001B3BD0). Table lookups with 12-byte records matched with two separate externs (`D_002E1F10[i*3]` / `D_002E1F14[i*3]`, func_0019BDF0). `x ? 0 : 1` gives the original `movz` where `x == 0` gives `sltiu` (func_00134C50). A local `F5 t = D_...;` struct copy reproduces the `lq`/`lwc1` copy of a const float table (func_00165210). Float call args loaded into locals first pin the `$f12`/`$f13`/`a0` load order (func_00141BD0).
 - Parked in src/nonmatching: func_001C69C0 (address of a one-byte global held in a register before the load), func_00185830 (s-register assignment order), func_00107AE0 and func_00117D80 (first field read folds into `lui at` instead of reusing the pointer register), func_001525D0 (mwcc emits a conversion call for float to short where the original has an inline `trunc.w.s`).
 
-## 17-64 byte functions, second and third batch (1239 total)
+## 17-64 instruction functions (up to 256 bytes), second and third batch (1239 total)
 
-- 33 more matched. New lessons: a struct with a stride (`{unsigned short h; short pad;} E[]`) is needed when the table index is scaled by 4 but only a halfword is read (func_00157EF0). Loop bounds read from a struct field must be loaded into a local first, otherwise mwcc reloads them each iteration (func_00128100). `if (a != b) A(); else B();` and `if (a == b) B(); else A();` give opposite branch senses; try both (func_00145640). Conditional select `(c & 0xF) ? p : 0` gives `movz`, an `if` assignment gives a branch (func_001C4950). `r = 1; ... else r = 0; return r;` stops mwcc from turning a three-way test into `movz` (func_001C5770). A `void` function whose loop counter should sit in `v0` matches when it returns the counter (func_00182920, commented in the source).
+- 33 more matched (the survey counted instructions, so these are mostly in the 65-256 byte class). New lessons: a struct with a stride (`{unsigned short h; short pad;} E[]`) is needed when the table index is scaled by 4 but only a halfword is read (func_00157EF0). Loop bounds read from a struct field must be loaded into a local first, otherwise mwcc reloads them each iteration (func_00128100). `if (a != b) A(); else B();` and `if (a == b) B(); else A();` give opposite branch senses; try both (func_00145640). Conditional select `(c & 0xF) ? p : 0` gives `movz`, an `if` assignment gives a branch (func_001C4950). `r = 1; ... else r = 0; return r;` stops mwcc from turning a three-way test into `movz` (func_001C5770). A `void` function whose loop counter should sit in `v0` matches when it returns the counter (func_00182920, commented in the source).
 - Some functions in this range were compiled with delay-slot filling (the original has real instructions after `jal`/`bne`), e.g. func_001926C0; those cannot come out of this mwcc setup and stay parked.
 - Parked: func_00190070 (`slt at,a0,zero` instead of `bltz`), func_00126EF0 (float compare operand order), func_00177250 / func_001772A0 (`slt at` vs `slt v1`), func_001C43F0 (large constant offset kept in a register), func_001926C0 (delay slots).
 
-## 17-64 byte functions, fourth batch (1250 total)
+## 17-64 instruction functions (up to 256 bytes), fourth batch (1250 total)
 
-- 11 more matched. Notes: for `switch` the emitted compare chain runs in the reverse of the source case order, and a `break` that leaves `r` unchanged becomes an extra `b` only when the case has its own body; the three-way switches func_001CCC30, func_001CC6F0 and func_001CE920 still miss on that extra `b` and stay parked. `if (c) { r = 3; ... } else { r = 2; ... }` sometimes needs the condition inverted to get the original branch sense (func_001CAED0). Re-assigning the parameter (`a0 -= 0x47; ... return a0;`) reproduces a final `move v0, a0` (func_001CA680).
+- 11 more matched (the survey counted instructions, so these are mostly in the 65-256 byte class). Notes: for `switch` the emitted compare chain runs in the reverse of the source case order, and a `break` that leaves `r` unchanged becomes an extra `b` only when the case has its own body; the three-way switches func_001CCC30, func_001CC6F0 and func_001CE920 still miss on that extra `b` and stay parked. `if (c) { r = 3; ... } else { r = 2; ... }` sometimes needs the condition inverted to get the original branch sense (func_001CAED0). Re-assigning the parameter (`a0 -= 0x47; ... return a0;`) reproduces a final `move v0, a0` (func_001CA680).
 - A recurring miss: the first field access through a pointer to a global (`p = &D_...; p->b9`) compiles to `lui at` plus offset while the original uses the pointer register for every access (func_00107AE0, func_00117D80, func_00107960). Defining the global in the same file or using an absolute address constant did not change it.
 
-## 17-64 byte functions, fifth batch (1267 total)
+## 17-64 instruction functions (up to 256 bytes), fifth batch (1267 total)
 
 - 17 more matched, mostly call wrappers and small branchy functions. Notes: an argument that appears in a register only after a `jal` belongs to the next call (func_0011C5D0: `f(); g(a0);`). `if (a) return A; return B;` versus `if (!a) return B; return A;` fixes the block order of the two returns (func_0018D9F0, func_001D0E50 with `v > 0` first). Parked: func_001976D0 (second compare uses `slti v0` where the original has `slti at`), func_00128C40 (float registers swapped: first load lands in `$f0`, original uses `$f1`).
 
-## 17-64 byte functions, sixth batch (1281 total)
+## 17-64 instruction functions (up to 256 bytes), sixth batch (1281 total)
 
-- 14 more matched. Useful trick: when the original range check starts with `slt at,a0,zero; bne at,zero,...` (the `blt` macro) instead of `bltz`, write the lower bound with the constant on the left: `if (0 <= a0 && a0 < 5)`. `a0 >= 0`, `a0 > -1` and `a0 < 0 ||` all give `bltz`/`slti` instead. This also fixed the previously parked func_00190070. A `switch` whose `default:` body comes first in the original is written with `default:` as the first label (func_001C6DB0). Parked: func_0017CAB0 (`v == A || v == B` returning 0/1 gets a different block layout from the original).
+- 14 more matched (the survey counted instructions, so these are mostly in the 65-256 byte class). Useful trick: when the original range check starts with `slt at,a0,zero; bne at,zero,...` (the `blt` macro) instead of `bltz`, write the lower bound with the constant on the left: `if (0 <= a0 && a0 < 5)`. `a0 >= 0`, `a0 > -1` and `a0 < 0 ||` all give `bltz`/`slti` instead. This also fixed the previously parked func_00190070. A `switch` whose `default:` body comes first in the original is written with `default:` as the first label (func_001C6DB0). Parked: func_0017CAB0 (`v == A || v == B` returning 0/1 gets a different block layout from the original).
 
-## 17-64 byte functions, seventh batch (1287 total)
+## 17-64 instruction functions (up to 256 bytes), seventh batch (1287 total)
 
-- 6 more matched. `volatile` on a global reproduces a reload of the same global after the store (func_00180E90, commented in the source); use it only when the original clearly reloads. Parked: func_001859F0 (address of the first argument is computed after the index), func_0017BC70 (consecutive `v == 2 || v == 3` is merged into a range check by mwcc).
+- 6 more matched (the survey counted instructions, so these are mostly in the 65-256 byte class). `volatile` on a global reproduces a reload of the same global after the store (func_00180E90, commented in the source); use it only when the original clearly reloads. Parked: func_001859F0 (address of the first argument is computed after the index), func_0017BC70 (consecutive `v == 2 || v == 3` is merged into a range check by mwcc).
 
-## 17-64 byte functions, eighth batch (1293 total)
+## 17-64 instruction functions (up to 256 bytes), eighth batch (1293 total)
 
 - 6 more matched (func_001C8390, 001C7170, 001C5900, 00195590, 00195830, 0011EA20). `volatile` again reproduces a reload of a global for the call argument in func_001C8390 (commented). Remaining candidates in this bucket are mostly VU0, 128-bit copies, bitfield updates and delay-slot-filled code; yield per batch is dropping.
 
-## 17-64 byte functions, ninth batch (1307 total)
+## 17-64 instruction functions (up to 256 bytes), ninth batch (1307 total)
 
-- 14 more matched. New trick: a chain of `v == A || v == B ...` returning 0/1 with an unoptimised last compare (`beq` to the shared return, then `b` to the other) is a `switch (v) { case ...: return 0; } return 1;` with the cases written in reverse of the emitted compare order (func_001A7B20, and func_0017CAB0 which was parked before). Declaring a `char` local before the pointer it is loaded through swaps the two s-registers (func_001816A0).
+- 14 more matched (the survey counted instructions, so these are mostly in the 65-256 byte class). New trick: a chain of `v == A || v == B ...` returning 0/1 with an unoptimised last compare (`beq` to the shared return, then `b` to the other) is a `switch (v) { case ...: return 0; } return 1;` with the cases written in reverse of the emitted compare order (func_001A7B20, and func_0017CAB0 which was parked before). Declaring a `char` local before the pointer it is loaded through swaps the two s-registers (func_001816A0).
 - Parked: func_0019D5D0 (offset 0x10000-0x55D0 is folded by mwcc where the original keeps `lui`/`addu`), func_0015EDD0 (float argument constants are loaded in a different order), func_001C4AC0 and func_001C5530 (else branch result goes through `v0` instead of directly into `s0`).
+
+### Correction on size buckets
+
+`build/_t.py` filters by number of listing lines (instructions plus labels), not bytes, so the "17-64 byte" batches above were really functions of 17-64 listing lines (about 64-256 bytes). `tools/progress.py` counts bytes and is correct. As of 1307 matched functions the real 17-64 byte class is 556 of 1163 matched (607 left); the gains since 1193 sit in the 65-256 byte class (252 of 2067).
