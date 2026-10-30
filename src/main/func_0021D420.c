@@ -1,0 +1,13 @@
+int func_0021D420(int *a0, float f) {
+    int r = 0;
+    int *p = (int *)a0[1];
+
+    while (p != 0) {
+        if (f < *(float *)p) {
+            r = p[2];
+            break;
+        }
+        p = (int *)p[3];
+    }
+    return r;
+}

@@ -1,0 +1,10 @@
+extern unsigned short D_012361F0;
+
+int func_00286B60(void) {
+    int v = D_012361F0;
+
+    if (v > 0x4B) {
+        return 0xF;
+    }
+    return v / 5;
+}
