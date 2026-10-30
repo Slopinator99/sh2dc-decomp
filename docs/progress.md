@@ -401,3 +401,7 @@ Indirect calls through address constants (lui/addiu/jalr) compile from `((T (*)(
 ## 17-64 byte functions, sixth batch (1281 total)
 
 - 14 more matched. Useful trick: when the original range check starts with `slt at,a0,zero; bne at,zero,...` (the `blt` macro) instead of `bltz`, write the lower bound with the constant on the left: `if (0 <= a0 && a0 < 5)`. `a0 >= 0`, `a0 > -1` and `a0 < 0 ||` all give `bltz`/`slti` instead. This also fixed the previously parked func_00190070. A `switch` whose `default:` body comes first in the original is written with `default:` as the first label (func_001C6DB0). Parked: func_0017CAB0 (`v == A || v == B` returning 0/1 gets a different block layout from the original).
+
+## 17-64 byte functions, seventh batch (1287 total)
+
+- 6 more matched. `volatile` on a global reproduces a reload of the same global after the store (func_00180E90, commented in the source); use it only when the original clearly reloads. Parked: func_001859F0 (address of the first argument is computed after the index), func_0017BC70 (consecutive `v == 2 || v == 3` is merged into a range check by mwcc).
