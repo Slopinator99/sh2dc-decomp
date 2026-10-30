@@ -1,0 +1,5 @@
+extern int D_011C1A40;
+
+int func_0020A200(int a0) {
+    return (D_011C1A40 & a0);
+}

@@ -470,3 +470,7 @@ New idioms:
 Mechanism: the first line of a source file may be `/* CFLAGS: -O3,p */`; the Makefile reads it and replaces the default `-O2,p` (`CC_FLAGS` no longer contains the optimisation level). `build/_g2.sh` (local) tries every level per function and writes the header automatically. Neighbouring functions can differ (0x191400 is -O2, 0x191D90 is -O3), so test per function.
 
 Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw as an offset into another symbol.
+
+### Straight-line translator (1608 total)
+
+`tools/_sl2c.py` turns branch-free functions (frame setup, moves, constants, global/pointer loads and stores, `jal` with a0-a3 args, float args and returns) into C candidates. Ambiguity (does a call take a pass-through `a0`? does the function return `v0`/`f0`?) is resolved by emitting every variant and keeping the first that compiles byte-identical under -O2/-O3/-O4/-O1 (driver: `build/_sl.sh`, local). First run over the 480 straight-line functions matched 76. Remaining misses are stack locals, 128-bit copies (`lq`/`sq`), absolute addresses and mult/slt ops.
