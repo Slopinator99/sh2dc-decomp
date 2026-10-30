@@ -456,3 +456,9 @@ New idioms:
 - A constant compare value that the original reuses as a call argument (func_001E9700: `a0 = 1` compared and then passed) means the call takes that constant: `func_001F0D00(1, 0.5f)`.
 - unsigned char globals are needed when the original stores 255 from a register (`addiu v0, 255; sb` rather than `-1`).
 - half-float converters: `unsigned short h` with `int` shifts reproduces the sra/andi chain; declaring `m` before `e` swaps their registers (func_001000D0). func_001B1F40 (pointer into the stack int) still differs in register choice and is parked.
+
+### 65-256 byte functions, fifth pass (1488 total)
+
+- The survey viewer had been excluding every function containing a register move: the disassembler prints `move` as `paddub` and the filter dropped anything with `pa`. Fixed, which re-opened roughly 350 candidates.
+- A nop removed by the viewer hides where a delay slot is: `jal f ; move a0, s0` in the viewer can be `jal f ; nop ; move a0, s0` (arg for the NEXT call, func_00115F70).
+- `(x <= c + r)` as a returned value is `!(x > c + r)` (func_001AF010: v0=1, c.le.s, v0=0, xori). Check-then-increment order matters for counters (func_001914A0). Reusing a parameter as the loop counter keeps the pointer in the temp register (func_00120610). Parked: 00128CA0 / 001C3FE0 (float and compare register order), 00151470 (bne operand order), 00192670 (loop-rotation delay-slot fill), 001407C0 (register permutation), 00126EA0, 0018F720, 0018FB00 (absolute-address register reuse).

@@ -1,0 +1,10 @@
+extern int D_002DF7F0;
+void func_002A9060();
+
+int func_00191400(void) {
+    if (D_002DF7F0 == -1) {
+        return 0;
+    }
+    func_002A9060(D_002DF7F0);
+    return 1;
+}
