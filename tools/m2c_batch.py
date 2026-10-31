@@ -32,6 +32,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
+#define NULL ((void *)0)
 """
 
 
@@ -56,8 +57,18 @@ def run_m2c(a, tmp):
     return r.stdout if r.returncode == 0 else None
 
 
-def clean(c):
-    return PRELUDE + c.replace("s128", "long long")
+def clean(c, frame=None):
+    """frame: size of the stack array that stands in for m2c's bare `sp` (None: leave as is)."""
+    c = re.sub(r"^(\S+ \w+)\([^)]*\);", lambda m: m.group(1) + "();" if "(" in m.group(0) else m.group(0), c, flags=re.M)
+    c = c.replace("s128", "long long")
+    if frame is not None and re.search(r"\bsp\b", c):
+        c = re.sub(r"(func_[0-9A-F]{8}\([^)]*\) \{\n)", lambda m: m.group(1) + "    s8 sp[%d];\n" % frame, c, count=1)
+    return PRELUDE + c
+
+
+def frame_size(a):
+    m = re.search(r"addiu\s+\$sp, \$sp, -(0x[0-9A-Fa-f]+|\d+)", asm_of(a))
+    return int(m.group(1), 0) if m else 0
 
 
 def main():
@@ -77,18 +88,23 @@ def main():
         if not c:
             print(a, "m2c-fail", flush=True)
             continue
-        text = clean(c)
+        fs = frame_size(a)
+        sizes = [None] if not re.search(r"\bsp\b", c) else [fs - k for k in (16, 24, 32, 40, 48, 64) if fs - k > 0]
         best, hit = None, None
-        for fl in FLAGS:
-            o = P.compile_src(text, "gcc:" + fl, tmp)
-            if not o:
-                continue
-            sc = P.score(o, int(a, 16))
-            if sc == 0:
-                hit = fl
+        for fr in sizes:
+            text = clean(c, fr)
+            for fl in FLAGS:
+                o = P.compile_src(text, "gcc:" + fl, tmp)
+                if not o:
+                    continue
+                sc = P.score(o, int(a, 16))
+                if sc == 0:
+                    hit = fl
+                    break
+                if best is None or sc < best[0]:
+                    best = (sc, fl, text)
+            if hit:
                 break
-            if best is None or sc < best[0]:
-                best = (sc, fl)
         if hit:
             done += 1
             print(a, "OK", hit, flush=True)
@@ -97,7 +113,7 @@ def main():
         elif best:
             print(a, "score", best[0], best[1], flush=True)
             if best[0] <= 16 and "--park" in sys.argv:
-                (ROOT / "src/nonmatching" / ("func_%s.c" % a)).write_text("/* CC: ee-gcc %s */\n%s" % (best[1], text))
+                (ROOT / "src/nonmatching" / ("func_%s.c" % a)).write_text("/* CC: ee-gcc %s */\n%s" % (best[1], best[2]))
         else:
             print(a, "no-compile", flush=True)
     print("matched", done, "of", len(ids))
