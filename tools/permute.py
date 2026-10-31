@@ -308,7 +308,30 @@ def m_param_ll(lines):
     return lines
 
 
-MUTS = [m_swap_stmts, m_swap_operands, m_flip_cmp, m_cmp_adjust, m_zero_forms, m_incr, m_decl_order, m_split_decl,
+def m_signflip(lines):
+    """Flip the signedness of every use of one integer typedef (u32 <-> s32 ...) or of one 'unsigned' keyword."""
+    pairs = [("u8", "s8"), ("u16", "s16"), ("u32", "s32"), ("u64", "s64")]
+    cands = []
+    for i, l in enumerate(lines):
+        if l.startswith("typedef") or l.startswith("#define"):
+            continue
+        for a, b in pairs:
+            for x, y in ((a, b), (b, a)):
+                if re.search(r"\b%s\b" % x, l):
+                    cands.append((i, x, y))
+        if "unsigned " in l:
+            cands.append((i, "unsigned ", ""))
+    if not cands:
+        return None
+    i, x, y = random.choice(cands)
+    if x == "unsigned ":
+        lines[i] = lines[i].replace("unsigned ", "", 1)
+    else:
+        lines[i] = re.sub(r"\b%s\b" % x, y, lines[i], count=1)
+    return lines
+
+
+MUTS = [m_signflip, m_swap_stmts, m_swap_operands, m_flip_cmp, m_cmp_adjust, m_zero_forms, m_incr, m_decl_order, m_split_decl,
         m_merge_decl, m_loop_form, m_cast_params, m_local_type, m_volatile, m_param_ll]
 
 

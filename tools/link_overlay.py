@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Link an overlay's text from splat's asm plus its matched C functions and compare it with the original.
+
+  tools/link_overlay.py gx_aee [gx_aew ...]      (or --all)   run from the repo root, after `make overlays`
+
+Matched functions are src/overlays/<name>/func_XXXXXXXX.c, compiled by hand or by the Makefile into
+build/ntsc-u/overlays/<name>/func_XXXXXXXX.o. Without any C object the link only proves that the split asm
+reassembles to the original bytes. Exit status 0 only if every requested overlay is byte-identical.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BIN = ROOT / "tools/binutils-mips-ps2-decompals/mips-ps2-decompals"
+AS_FLAGS = ["-EL", "-march=r5900", "-mabi=eabi", "-G=0", f"-I{ROOT / 'include'}"]
+HEADER = 0x40
+
+
+def run(cmd):
+    r = subprocess.run([str(c) for c in cmd], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"{' '.join(str(c) for c in cmd[:3])} failed:\n{r.stdout}{r.stderr}")
+
+
+def link(name):
+    cfg = (ROOT / f"config/ntsc-u/overlays/{name}.yaml").read_text()
+    target = ROOT / re.search(r"target_path: (\S+)", cfg).group(1)
+    text_size = int(re.search(r"text (0x[0-9a-f]+)", cfg).group(1), 16)
+    vram = int(re.search(r"vram: (0x[0-9a-f]+)", cfg).group(1), 16)
+    out = ROOT / f"build/ntsc-u/overlays/{name}"
+    out.mkdir(parents=True, exist_ok=True)
+    asm = (ROOT / f"asm/ntsc-u/overlays/{name}/text.s").read_text().split("\n")
+    first = next(i for i, l in enumerate(asm) if l.startswith("nonmatching"))
+    header = asm[:first]
+
+    matched = {}
+    for c in sorted((ROOT / f"src/overlays/{name}").glob("func_*.c")) if (ROOT / f"src/overlays/{name}").exists() else []:
+        obj = out / (c.stem + ".o")
+        if not obj.exists():
+            sys.exit(f"{obj} missing: build it first")
+        matched[c.stem] = obj
+
+    plan, cur, chunk_n = [], list(header), 0
+    vram_re = re.compile(r"/\*\s*[0-9A-F]+\s+([0-9A-F]{8})\s")
+
+    def flush():
+        nonlocal cur, chunk_n
+        body = cur[len(header):]
+        addr = next((int(m.group(1), 16) for l in body if (m := vram_re.match(l.strip()))), None)
+        if addr is not None:
+            src, obj = out / f"chunk_{chunk_n:03d}.s", out / f"chunk_{chunk_n:03d}.o"
+            src.write_text("\n".join(cur) + "\n")
+            run([f"{BIN}-as", *AS_FLAGS, src, "-o", obj])
+            plan.append((addr, obj))
+            chunk_n += 1
+        cur = list(header)
+
+    i = first
+    while i < len(asm):
+        m = re.match(r"nonmatching (func_[0-9A-F]{8})\b", asm[i])
+        if m and m.group(1) in matched:
+            flush()
+            plan.append((int(m.group(1)[5:], 16), matched[m.group(1)]))
+            i = next(k for k in range(i, len(asm)) if asm[k] == "endlabel " + m.group(1)) + 1
+            continue
+        cur.append(asm[i])
+        i += 1
+    flush()
+
+    sections = "".join(f"    .t_{n:03d} {a:#x} : SUBALIGN(1) {{ {o.relative_to(ROOT).as_posix()}(.text) }}\n"
+                       for n, (a, o) in enumerate(plan))
+    (out / "link.ld").write_text("SECTIONS {\n%s    /DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel*) *(.symtab) *(.reginfo) *(.MIPS.abiflags) *(.gnu.attributes) *(.pdr) *(.mdebug*) }\n}\n" % sections)
+
+    dsrc = ROOT / f"asm/ntsc-u/overlays/{name}/data"
+    for k, d in enumerate(sorted(dsrc.glob("*.s")) if dsrc.exists() else []):
+        dobj = out / f"data_{k}.o"
+        run([f"{BIN}-as", *AS_FLAGS, d, "-o", dobj])
+        dv = int(re.search(r"/\*\s*[0-9A-F]+\s+([0-9A-F]{8})\s", d.read_text()).group(1), 16)
+        sections += f"    .d_{k} {dv:#x} : SUBALIGN(1) {{ {dobj.relative_to(ROOT).as_posix()}(.data) }}\n"
+    (out / "link.ld").write_text("SECTIONS {\n%s    /DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel*) *(.symtab) *(.reginfo) *(.MIPS.abiflags) *(.gnu.attributes) *(.pdr) *(.mdebug*) }\n}\n" % sections)
+
+    elf, binf = out / "text.elf", out / "text.bin"
+    cmd = [f"{BIN}-ld", "-EL", "-T", out / "link.ld"]
+    for extra in (f"build/ntsc-u/overlays/{name}_undefined_syms_auto.txt", f"build/ntsc-u/overlays/{name}_undefined_funcs_auto.txt",
+                  "config/ntsc-u/undefined_syms_auto.txt", "config/ntsc-u/manual_syms.txt", "config/ntsc-u/undefined_funcs_auto.txt"):
+        if (ROOT / extra).exists():
+            cmd += ["-T", ROOT / extra]
+    run(cmd + ["-o", elf])
+    run([f"{BIN}-objcopy", "-O", "binary", "--gap-fill", "0", elf, binf])
+    built = binf.read_bytes()
+    orig = target.read_bytes()[HEADER:HEADER + text_size]
+    if built[:text_size] == orig:
+        print(f"OK {name}: text byte-identical ({len(matched)} functions from C)")
+        return True
+    d = next((k for k in range(min(len(built), len(orig))) if built[k] != orig[k]), min(len(built), len(orig)))
+    print(f"MISMATCH {name}: sizes {len(built):#x}/{len(orig):#x}, first difference at vram {vram + d:#x}")
+    return False
+
+
+def main():
+    names = sys.argv[1:]
+    if names == ["--all"]:
+        names = sorted(p.stem for p in (ROOT / "config/ntsc-u/overlays").glob("gx_*.yaml"))
+    ok = [link(n) for n in names]
+    return 0 if all(ok) else 1
+
+
+sys.exit(main())

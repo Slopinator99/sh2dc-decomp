@@ -15,9 +15,12 @@ os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / "tools"))
 import permute as P
 
-M2C = ["build/m2c/venv/bin/python", "build/m2c/src/m2c.py", "--target", "mipsel-gcc-c", "--valid-syntax",
+M2C = ["build/m2c/venv/bin/python", "build/m2c/src/m2c.py", "--target", "mipsee-gcc-c", "--valid-syntax",
        "--no-casts", "--comment-style", "none", "--stop-on-error"]
-FLAGS = ["-O2 -G8", "-O1 -G8", "-O3 -G8", "-O2 -G0"]
+MWCC = "--mwcc" in sys.argv
+FLAGS = ["-O2,p", "-O1,p", "-O2,s"] if MWCC else ["-O2 -G8", "-O1 -G8", "-O3 -G8", "-O2 -G0"]
+if MWCC:
+    M2C[M2C.index("mipsee-gcc-c")] = "mipsee-mwcc-c"
 
 PRELUDE = """typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -57,10 +60,13 @@ def run_m2c(a, tmp):
     return r.stdout if r.returncode == 0 else None
 
 
-def clean(c, frame=None):
+def clean(c, frame=None, width="s32"):
     """frame: size of the stack array that stands in for m2c's bare `sp` (None: leave as is)."""
     c = re.sub(r"^(\S+ \w+)\([^)]*\);", lambda m: m.group(1) + "();" if "(" in m.group(0) else m.group(0), c, flags=re.M)
     c = c.replace("s128", "long long")
+    c = re.sub(r"&(\w+) \| ", r"(s32)&\1 | ", c)
+    c = re.sub(r"\*(0x[0-9A-Fa-f]+)\b", r"*(volatile %s *)\1" % width, c)
+    c = re.sub(r"(^\s*|= |\(|, )\*\(([\w ]+ [+-] [\w ]+)\)", lambda m: "%s*(%s *)(%s)" % (m.group(1), width, m.group(2)), c, flags=re.M)
     if frame is not None and re.search(r"\bsp\b", c):
         c = re.sub(r"(func_[0-9A-F]{8}\([^)]*\) \{\n)", lambda m: m.group(1) + "    s8 sp[%d];\n" % frame, c, count=1)
     return PRELUDE + c
@@ -78,6 +84,8 @@ def main():
         k = sys.argv.index("--region")
         ids = [a for _, a in gcc_batch.region_functions(int(sys.argv[k + 1], 0), int(sys.argv[k + 2], 0))]
         ids = [a for a in ids if not (ROOT / "src/main" / ("func_%s.c" % a)).exists()]
+        if MWCC:
+            ids = [a for _, a in gcc_batch.region_functions(int(sys.argv[k + 1], 0), int(sys.argv[k + 2], 0), mwcc=True)]
         print(len(ids), "candidates", flush=True)
     elif ids == ["--zero"]:
         ids = Path("build/_zero_ids.txt").read_text().split()
@@ -91,10 +99,11 @@ def main():
         fs = frame_size(a)
         sizes = [None] if not re.search(r"\bsp\b", c) else [fs - k for k in (16, 24, 32, 40, 48, 64) if fs - k > 0]
         best, hit = None, None
-        for fr in sizes:
-            text = clean(c, fr)
+        widths = ["s32"] if not re.search(r"(^\s*|= |\(|, )\*(0x|\()", c, flags=re.M) else ["s32", "s8", "s16"]
+        for fr, wd in [(f, w) for f in sizes for w in widths]:
+            text = clean(c, fr, wd)
             for fl in FLAGS:
-                o = P.compile_src(text, "gcc:" + fl, tmp)
+                o = P.compile_src(text, fl if MWCC else "gcc:" + fl, tmp)
                 if not o:
                     continue
                 sc = P.score(o, int(a, 16))
@@ -109,11 +118,11 @@ def main():
             done += 1
             print(a, "OK", hit, flush=True)
             if "--install" in sys.argv:
-                (ROOT / "src/main" / ("func_%s.c" % a)).write_text("/* CC: ee-gcc %s */\n%s" % (hit, text))
+                (ROOT / "src/main" / ("func_%s.c" % a)).write_text(("" if MWCC else "/* CC: ee-gcc %s */\n" % hit) + text)
         elif best:
             print(a, "score", best[0], best[1], flush=True)
             if best[0] <= 16 and "--park" in sys.argv:
-                (ROOT / "src/nonmatching" / ("func_%s.c" % a)).write_text("/* CC: ee-gcc %s */\n%s" % (best[1], best[2]))
+                (ROOT / "src/nonmatching" / ("func_%s.c" % a)).write_text(("" if MWCC else "/* CC: ee-gcc %s */\n" % best[1]) + best[2])
         else:
             print(a, "no-compile", flush=True)
     print("matched", done, "of", len(ids))

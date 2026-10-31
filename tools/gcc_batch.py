@@ -19,14 +19,14 @@ GCC_START = 0x23F4B0
 FLAGS = ["-O2 -G8", "-O1 -G8", "-O3 -G8", "-O2 -G0", "-O2 -G128", "-O1 -G0"]
 
 
-def region_functions(lo, hi):
+def region_functions(lo, hi, mwcc=False):
     txt = (ROOT / "asm/ntsc-u/text.s").read_text()
     matched = {f[5:13] for f in os.listdir("src/main")}
     parked = {f[5:13] for f in os.listdir("src/nonmatching")}
     out = []
     for m in re.finditer(r"nonmatching func_([0-9A-F]{8}), (0x[0-9A-Fa-f]+)", txt):
         a, size = m.group(1), int(m.group(2), 16)
-        if int(a, 16) >= GCC_START and lo <= size <= hi and a not in matched and a not in parked:
+        if (int(a, 16) < GCC_START if mwcc else int(a, 16) >= GCC_START) and lo <= size <= hi and a not in matched and a not in parked:
             end = txt.find("endlabel func_" + a, m.end())
             if "paddub" in txt[m.end():end]:   # mwcc's move idiom: not gcc code
                 continue
