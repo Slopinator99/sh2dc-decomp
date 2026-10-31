@@ -90,4 +90,5 @@ def main():
     print("matched", done, "of", len(funcs))
 
 
-main()
+if __name__ == "__main__":
+    main()

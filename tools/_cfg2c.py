@@ -317,7 +317,16 @@ def build(addr, retmode, passthru, style=0, hint=None):
             if op == 'mult' and len(o) == 3:
                 put(o[0], ('e', '(%s * %s)' % (ex(get(o[1])), ex(get(o[2]))))); return
             if op == 'movz' or op == 'movn':
-                raise Bail('movz')
+                put(o[0], ('e', '(%s %s 0 ? %s : %s)' % (ex(get(o[2])), '==' if op == 'movz' else '!=', ex(get(o[1])), ex(get(o[0]))))); return
+            if op in ('dsll32', 'dsra32', 'dsrl32') and re.match(r'^-?(0x)?[0-9A-Fa-f]+$', o[2]):
+                a = ex(get(o[1])); sh = num(o[2]) + 32
+                if op == 'dsll32':
+                    put(o[0], ('e', '((long long)%s << %d)' % (a, sh)))
+                elif op == 'dsra32':
+                    put(o[0], ('e', '((int)((long long)%s >> %d))' % (a, sh)))
+                else:
+                    put(o[0], ('e', '((int)((unsigned long long)%s >> %d))' % (a, sh)))
+                return
             if op == 'mtc1':
                 v = get(o[0])
                 if v[0] == 'c':
