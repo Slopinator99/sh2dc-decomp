@@ -37,12 +37,19 @@ def orig_size(addr):
     return int(m.group(1), 16) if m else None
 
 
+GCC = str(ROOT / "tools/ee-gcc/ee-gcc2.9-991111/bin/ee-gcc")
+GCC_FLAGS = ["gcc:-O2 -G8", "gcc:-O1 -G8", "gcc:-O3 -G8", "gcc:-O2 -G0", "gcc:-O1 -G0", "gcc:-O2 -G128"]
+
+
 def compile_src(text, flag, tmp):
     c = tmp / "func_x.c"
     c.write_text(text)
     o = tmp / "x.o"
     if o.exists():
         o.unlink()
+    if flag.startswith("gcc:"):
+        subprocess.run([GCC, *flag[4:].split(), "-c", str(c), "-o", str(o)], capture_output=True)
+        return o if o.exists() else None
     subprocess.run(["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", flag, "-sym=on,elf",
                     "-sdatathreshold", "0", "-str", "readonly", "-enum", "min", "-d", "DEBUG", "-cwd", "source",
                     "-c", str(c), "-o", str(o)], capture_output=True)
@@ -289,6 +296,9 @@ def mutate(text):
 
 
 def split_flag(text):
+    m = re.match(r"/\* CC: ee-gcc (.*?) \*/\n", text)
+    if m:
+        return "gcc:" + m.group(1), text[m.end():]
     m = re.match(r"/\* CFLAGS: (.*?) \*/\n", text)
     if m:
         return m.group(1), text[m.end():]
@@ -302,6 +312,9 @@ def main():
     random.seed(seed)
     addr = int(re.search(r"func_([0-9A-Fa-f]{8})", path.name).group(1), 16)
     flag, text = split_flag(path.read_text())
+    global FLAGS
+    if flag.startswith("gcc:"):
+        FLAGS = GCC_FLAGS
     tmp = Path(tempfile.mkdtemp())
     best, best_text, best_flag = None, text, flag
     # try every flag on the unmodified source first
@@ -334,7 +347,10 @@ def main():
                 best, best_text, best_flag = s, cand, fl
             if s == 0:
                 break
-    out = (("/* CFLAGS: %s */\n" % best_flag) if best_flag != "-O2,p" else "") + best_text
+    if best_flag.startswith("gcc:"):
+        out = "/* CC: ee-gcc %s */\n" % best_flag[4:] + best_text
+    else:
+        out = (("/* CFLAGS: %s */\n" % best_flag) if best_flag != "-O2,p" else "") + best_text
     if best == 0:
         dst = ROOT / "src/main" / path.name
         dst.write_text(out)
@@ -347,4 +363,5 @@ def main():
         print("%08X best score %d after %d iterations" % (addr, best, n))
 
 
-main()
+if __name__ == "__main__":
+    main()

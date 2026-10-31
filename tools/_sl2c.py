@@ -12,6 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXT = (ROOT / 'asm/ntsc-u/text.s').read_text()
+import os
+if os.environ.get('GCC'):
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from _gccpre import preprocess
+    TEXT = preprocess(TEXT)
 
 INS = re.compile(r'^\s*/\*[^*]*\*/\s+(\w+)\s*(.*?)\s*$')
 TYPES = {'lw': 'int', 'sw': 'int', 'lh': 'short', 'sh': 'short', 'lhu': 'unsigned short', 'lb': 'char',

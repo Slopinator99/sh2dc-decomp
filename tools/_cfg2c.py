@@ -11,6 +11,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXT = (ROOT / 'asm/ntsc-u/text.s').read_text()
+import os
+if os.environ.get('GCC'):
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from _gccpre import preprocess
+    TEXT = preprocess(TEXT)
 INS = re.compile(r'^\s*/\*[^*]*\*/\s+(\w[\w.]*)\s*(.*?)\s*$')
 LAB = re.compile(r'^\.L(\w+):')
 MEMT = {'lw': 'int', 'sw': 'int', 'lh': 'short', 'sh': 'short', 'lhu': 'unsigned short', 'lb': 'char', 'sb': 'char',
@@ -129,7 +134,7 @@ def build(addr, retmode, passthru, style=0, hint=None):
             cur = {'label': None, 'body': []}
     if cur['body'] or cur['label'] is not None:
         blocks.append(cur)
-    if len(blocks) > 14:
+    if len(blocks) > (40 if os.environ.get('GCC') else 14):
         raise Bail('too many blocks')
     names = {}
     for bi, b in enumerate(blocks):
