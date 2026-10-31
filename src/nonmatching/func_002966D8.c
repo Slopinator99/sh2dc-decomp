@@ -17,4 +17,5 @@ void func_002966D8(int a0, int a1, int a2, int a3) {
     *(int *)(a0 + 8) = 0;
     *(int *)(a0 + 16) = 0;
     *(int *)(a0 + 24) = 0;
+    *(int *)(a0 + 28) = a0;
 }

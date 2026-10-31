@@ -5,4 +5,5 @@ void func_002AA390(int a0) {
     D_01F1DCC0 = a0;
     D_01F1DCC0 = (D_01F1DCC0 + 16);
     D_01F1DCC0 = 0;
+    D_01F1DCC0 = (D_01F1DCC0 + 16);
 }

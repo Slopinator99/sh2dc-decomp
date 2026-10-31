@@ -17,7 +17,7 @@ void func_00241200(void) {
     if (t1 != -1) goto L0024125C;
     c1 = func_002413B0(a0);
     t2 = *(int *)(c1);
-    if (t2 == 0xa00e600e6) goto L00241244;
+    if (t2 == 0xa00e6) goto L00241244;
     goto L00241250;
 L00241244:
     goto L0024128C;

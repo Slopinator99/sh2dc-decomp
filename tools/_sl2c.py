@@ -90,6 +90,8 @@ def reorder_delay(ins):
         if op in ('jal', 'jr') and k + 1 < len(ins):
             dop, drest = ins[k + 1]
             if op == 'jr':
+                if not is_nop(dop, drest):
+                    out.append((dop, drest))
                 out.append((op, rest))
                 break
             if not is_nop(dop, drest):
@@ -302,7 +304,7 @@ def translate(addr, ret_int, passthru, lsize=16):
                 continue
             m = re.match(r'\((0x[0-9A-Fa-f]+)\s*>>\s*16\)', o[1])
             if m:
-                put(o[0], ('const', num(m.group(1)) << 16)); continue
+                put(o[0], ('const', (num(m.group(1)) >> 16) << 16)); continue
             put(o[0], ('const', num(o[1]) << 16))
             continue
         if op in TYPES and op[0] == 'l':

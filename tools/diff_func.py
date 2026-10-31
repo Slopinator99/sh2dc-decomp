@@ -44,6 +44,12 @@ def main():
     env_cmd.insert(env_cmd.index("-sym=on") + 1, "elf") if False else None
     env_cmd = ["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", "-O2,p", "-sym=on,elf",
                "-sdatathreshold", "0", "-str", "readonly", "-enum", "min", "-d", "DEBUG", "-cwd", "source", "-c", src, "-o", obj]
+    first = src.read_text().split("\n", 1)[0]
+    g = re.match(r"/\* CC: ee-gcc (.*?) \*/", first)
+    if g:
+        c = tmp / "in.c"
+        c.write_text(src.read_text())
+        env_cmd = [ROOT / "tools/ee-gcc/ee-gcc2.9-991111/bin/ee-gcc", *g.group(1).split(), "-c", c, "-o", obj]
     rc, out = sh(env_cmd)
     if rc:
         sys.exit(out)

@@ -261,7 +261,7 @@ def build(addr, retmode, passthru, style=0, hint=None):
                 if s_ and s_[0] == 'hi':
                     put(o[0], ('hi', s_[1], s_[2])); return
                 m = re.match(r'\((0x[0-9A-Fa-f]+)\s*>>\s*16\)', o[1])
-                put(o[0], ('c', (num(m.group(1)) if m else num(o[1])) << 16)); return
+                put(o[0], ('c', ((num(m.group(1)) >> 16) if m else num(o[1])) << 16)); return
             if op in MEMT and op[0] == 'l':
                 m = re.match(r'(.*)\((\$\w+)\)$', o[1])
                 offs, base = m.group(1), m.group(2)

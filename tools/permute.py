@@ -279,8 +279,37 @@ def m_local_type(lines):
     return lines
 
 
+def m_volatile(lines):
+    """Toggle volatile on one pointer cast or extern declaration (gcc keeps volatile accesses in order)."""
+    cands = [i for i, l in enumerate(lines) if re.search(r"\*\((volatile )?(unsigned )?(long long|int|short|char|float) \*\)|^extern ", l)]
+    if not cands:
+        return None
+    i = random.choice(cands)
+    if "volatile " in lines[i]:
+        lines[i] = lines[i].replace("volatile ", "", 1)
+    elif lines[i].startswith("extern "):
+        lines[i] = lines[i].replace("extern ", "extern volatile ", 1)
+    else:
+        lines[i] = re.sub(r"\*\(((unsigned )?(long long|int|short|char|float)) \*\)", r"*(volatile \1 *)", lines[i], count=1)
+    return lines
+
+
+def m_param_ll(lines):
+    """Switch one int parameter to long long (a 64-bit register passed through sd)."""
+    i = next((k for k, l in enumerate(lines) if re.search(r"\bfunc_[0-9A-Fa-f]{8}\s*\(.*\)\s*\{", l)), None)
+    if i is None:
+        return None
+    ps = re.findall(r"\b(int|long long) (a\d)\b", lines[i])
+    if not ps:
+        return None
+    ty, nm = random.choice(ps)
+    new = "long long" if ty == "int" else "int"
+    lines[i] = re.sub(r"\b%s %s\b" % (ty, nm), "%s %s" % (new, nm), lines[i], count=1)
+    return lines
+
+
 MUTS = [m_swap_stmts, m_swap_operands, m_flip_cmp, m_cmp_adjust, m_zero_forms, m_incr, m_decl_order, m_split_decl,
-        m_merge_decl, m_loop_form, m_cast_params, m_local_type]
+        m_merge_decl, m_loop_form, m_cast_params, m_local_type, m_volatile, m_param_ll]
 
 
 def mutate(text):

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / "tools"))
 import permute as P
+from _gccvar import absdata, volatile
 
 GCC_START = 0x23F4B0
 FLAGS = ["-O2 -G8", "-O1 -G8", "-O3 -G8", "-O2 -G0", "-O2 -G128", "-O1 -G0"]
@@ -26,6 +27,9 @@ def region_functions(lo, hi):
     for m in re.finditer(r"nonmatching func_([0-9A-F]{8}), (0x[0-9A-Fa-f]+)", txt):
         a, size = m.group(1), int(m.group(2), 16)
         if int(a, 16) >= GCC_START and lo <= size <= hi and a not in matched and a not in parked:
+            end = txt.find("endlabel func_" + a, m.end())
+            if "paddub" in txt[m.end():end]:   # mwcc's move idiom: not gcc code
+                continue
             out.append((size, a))
     return sorted(out)
 
@@ -55,8 +59,11 @@ def main():
             cands = sorted(Path("build/_sl").glob("func_%s.v*.c" % a)) + sorted(Path("build/_cf").glob("func_%s.v*.c" % a))
             hit = None
             best = None
+            texts = []
             for c in cands:
-                text = c.read_text()
+                t = c.read_text()
+                texts += [t, absdata(t), volatile(absdata(t)), volatile(t)]
+            for text in texts:
                 for fl in FLAGS:
                     o = P.compile_src(text, "gcc:" + fl, tmp)
                     if not o:
