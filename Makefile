@@ -23,6 +23,8 @@ BINUTILS  := $(TOOLS)/binutils-mips-ps2-decompals/mips-ps2-decompals
 
 # Flags from the existing PS2 Silent Hill 2 decomp's public Makefile (see docs/progress.md)
 CC_FLAGS  := -sym=on,elf -sdatathreshold 0 -str readonly -enum min -d DEBUG -cwd source
+# EE gcc 2.9 builds compile the Sony library region (see docs/progress.md); downloaded into tools/ee-gcc/
+EEGCC     := $(TOOLS)/ee-gcc/ee-gcc2.9-991111/bin/ee-gcc
 AS_FLAGS  := -EL -march=r5900 -mabi=eabi -G=0
 
 .PHONY: all setup venv split overlays gen-overlays test-cc build diff link report clean
@@ -63,8 +65,14 @@ build: $(OBJS)
 
 build/ntsc-u/src/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	@opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
-	echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $(MWCC) $$opt $(CC_FLAGS) -c $< -o $@
+	@if head -1 $< | grep -q '^/\* CC: ee-gcc'; then \
+	  opt=$$(sed -n '1s|^/\* CC: ee-gcc \(.*\) \*/.*|\1|p' $<); \
+	  echo "ee-gcc $$opt $<"; t=$$(mktemp -d); cp $< $$t/in.c; \
+	  $(abspath $(EEGCC)) $$opt -c $$t/in.c -o $$t/in.o && cp $$t/in.o $@ && rm -rf $$t || exit 1; \
+	else \
+	  opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
+	  echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $(MWCC) $$opt $(CC_FLAGS) -c $< -o $@; \
+	fi
 
 diff: build
 	@rc=0; for o in $(OBJS); do \

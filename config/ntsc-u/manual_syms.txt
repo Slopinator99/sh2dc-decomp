@@ -1,2 +1,5 @@
 /* Hand-maintained data symbols that splat only saw as an offset into a neighbouring symbol (D_xxxxxxxx + off). */
 D_0064DE1C = 0x64DE1C;
+/* gcc-built library code addresses sdata through gp (ELF .reginfo gp = 0x4074f0). */
+_gp = 0x4074F0;
+D_003FF600 = 0x3FF600;
