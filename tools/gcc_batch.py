@@ -54,15 +54,25 @@ def main():
         for a in chunk:
             cands = sorted(Path("build/_sl").glob("func_%s.v*.c" % a)) + sorted(Path("build/_cf").glob("func_%s.v*.c" % a))
             hit = None
+            best = None
             for c in cands:
                 text = c.read_text()
                 for fl in FLAGS:
                     o = P.compile_src(text, "gcc:" + fl, tmp)
-                    if o and P.score(o, int(a, 16)) == 0:
+                    if not o:
+                        continue
+                    sc = P.score(o, int(a, 16))
+                    if sc == 0:
                         hit = (text, fl)
                         break
+                    if best is None or sc < best[0]:
+                        best = (sc, text, fl)
                 if hit:
                     break
+            if not hit and best and best[0] <= 16 and "--park" in sys.argv:
+                (ROOT / "src/nonmatching" / ("func_%s.c" % a)).write_text("/* CC: ee-gcc %s */\n%s" % (best[2], best[1]))
+                print(a, "parked score", best[0], flush=True)
+                continue
             if hit:
                 done += 1
                 print(a, "OK", hit[1], flush=True)

@@ -19,7 +19,7 @@ if os.environ.get('GCC'):
 INS = re.compile(r'^\s*/\*[^*]*\*/\s+(\w[\w.]*)\s*(.*?)\s*$')
 LAB = re.compile(r'^\.L(\w+):')
 MEMT = {'lw': 'int', 'sw': 'int', 'lh': 'short', 'sh': 'short', 'lhu': 'unsigned short', 'lb': 'char', 'sb': 'char',
-        'lbu': 'unsigned char', 'lwc1': 'float', 'swc1': 'float'}
+        'lbu': 'unsigned char', 'lwc1': 'float', 'swc1': 'float', 'ld': 'long long', 'sd': 'long long'}
 BR2 = {'beq': '==', 'bne': '!='}
 BR1 = {'beqz': '==', 'bnez': '!=', 'blez': '<=', 'bgtz': '>', 'bltz': '<', 'bgez': '>='}
 ARGS = ('a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3')
@@ -280,7 +280,7 @@ def build(addr, retmode, passthru, style=0, hint=None):
                     stmts.append('%s = %s;' % (dst_r, src))
                     regs[dst_r] = ('v', dst_r); defined.add(dst_r); live_use.discard(dst_r) if dst_r not in live_use else None
                     return
-                tn = newtmp('float' if ty == 'float' else 'int')
+                tn = newtmp(ty if ty in ('float', 'long long') else 'int')
                 stmts.append('%s = %s;' % (tn, src))
                 put(o[0], ('e', tn)); return
             if op in MEMT and op[0] == 's':

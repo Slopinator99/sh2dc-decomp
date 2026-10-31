@@ -20,7 +20,7 @@ if os.environ.get('GCC'):
 
 INS = re.compile(r'^\s*/\*[^*]*\*/\s+(\w+)\s*(.*?)\s*$')
 TYPES = {'lw': 'int', 'sw': 'int', 'lh': 'short', 'sh': 'short', 'lhu': 'unsigned short', 'lb': 'char',
-         'sb': 'char', 'lbu': 'unsigned char'}
+         'sb': 'char', 'lbu': 'unsigned char', 'ld': 'long long', 'sd': 'long long'}
 
 
 def body(addr):
