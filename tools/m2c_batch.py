@@ -17,10 +17,20 @@ import permute as P
 
 M2C = ["build/m2c/venv/bin/python", "build/m2c/src/m2c.py", "--target", "mipsee-gcc-c", "--valid-syntax",
        "--no-casts", "--comment-style", "none", "--stop-on-error"]
-MWCC = "--mwcc" in sys.argv
+OVL = sys.argv[sys.argv.index("--overlay") + 1] if "--overlay" in sys.argv else None
+MWCC = "--mwcc" in sys.argv or OVL is not None
 FLAGS = ["-O2,p", "-O1,p", "-O2,s"] if MWCC else ["-O2 -G8", "-O1 -G8", "-O3 -G8", "-O2 -G0"]
 if MWCC:
     M2C[M2C.index("mipsee-gcc-c")] = "mipsee-mwcc-c"
+
+DST_OK, DST_NM = ROOT / "src/main", ROOT / "src/nonmatching"
+if OVL:
+    DST_OK, DST_NM = ROOT / "src/overlays" / OVL, ROOT / "src/overlays_nonmatching" / OVL
+    DST_OK.mkdir(parents=True, exist_ok=True)
+    DST_NM.mkdir(parents=True, exist_ok=True)
+    _cfg = (ROOT / ("config/ntsc-u/overlays/%s.yaml" % OVL)).read_text()
+    P.ROM = (ROOT / re.search(r"target_path: (\S+)", _cfg).group(1)).read_bytes()
+    P.LOAD_VRAM, P.LOAD_OFF = int(re.search(r"vram: (0x[0-9a-f]+)", _cfg).group(1), 16), 0x40
 
 PRELUDE = """typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -39,8 +49,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 """
 
 
+def asm_text():
+    return (ROOT / ("asm/ntsc-u/overlays/%s/text.s" % OVL if OVL else "asm/ntsc-u/text.s")).read_text()
+
+
+def orig_size(a):
+    m = re.search(r"nonmatching func_%s, (0x[0-9A-Fa-f]+)" % a, asm_text())
+    return int(m.group(1), 16)
+
+
 def asm_of(a):
-    t = (ROOT / "asm/ntsc-u/text.s").read_text()
+    t = (ROOT / ("asm/ntsc-u/overlays/%s/text.s" % OVL if OVL else "asm/ntsc-u/text.s")).read_text()
     m = re.search(r"nonmatching func_%s, (0x[0-9A-Fa-f]+)\n" % a, t)
     i = t.find("endlabel func_" + a, m.end())
     out = ["glabel func_%s" % a]
@@ -79,11 +98,16 @@ def frame_size(a):
 
 def main():
     ids = [x for x in sys.argv[1:] if re.fullmatch(r"[0-9A-F]{8}", x) or x == "--zero"]
-    if "--region" in sys.argv:
+    if OVL:
+        t = asm_text()
+        ids = [m.group(1) for m in re.finditer(r"nonmatching func_([0-9A-F]{8}), ", t)]
+        ids = [a for a in ids if not (DST_OK / ("func_%s.c" % a)).exists()]
+        print(len(ids), "candidates", flush=True)
+    elif "--region" in sys.argv:
         import gcc_batch
         k = sys.argv.index("--region")
         ids = [a for _, a in gcc_batch.region_functions(int(sys.argv[k + 1], 0), int(sys.argv[k + 2], 0))]
-        ids = [a for a in ids if not (ROOT / "src/main" / ("func_%s.c" % a)).exists()]
+        ids = [a for a in ids if not (DST_OK / ("func_%s.c" % a)).exists()]
         if MWCC:
             ids = [a for _, a in gcc_batch.region_functions(int(sys.argv[k + 1], 0), int(sys.argv[k + 2], 0), mwcc=True)]
         print(len(ids), "candidates", flush=True)
@@ -107,6 +131,8 @@ def main():
                 if not o:
                     continue
                 sc = P.score(o, int(a, 16))
+                if sc == 0 and len(P.elf_text(str(o))[0]) != orig_size(a):
+                    sc = 1
                 if sc == 0:
                     hit = fl
                     break
@@ -118,11 +144,11 @@ def main():
             done += 1
             print(a, "OK", hit, flush=True)
             if "--install" in sys.argv:
-                (ROOT / "src/main" / ("func_%s.c" % a)).write_text(("" if MWCC else "/* CC: ee-gcc %s */\n" % hit) + text)
+                (DST_OK / ("func_%s.c" % a)).write_text(("" if MWCC else "/* CC: ee-gcc %s */\n" % hit) + text)
         elif best:
             print(a, "score", best[0], best[1], flush=True)
             if best[0] <= 16 and "--park" in sys.argv:
-                (ROOT / "src/nonmatching" / ("func_%s.c" % a)).write_text(("" if MWCC else "/* CC: ee-gcc %s */\n" % best[1]) + best[2])
+                (DST_NM / ("func_%s.c" % a)).write_text(("" if MWCC else "/* CC: ee-gcc %s */\n" % best[1]) + best[2])
         else:
             print(a, "no-compile", flush=True)
     print("matched", done, "of", len(ids))

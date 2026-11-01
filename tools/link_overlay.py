@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 BIN = ROOT / "tools/binutils-mips-ps2-decompals/mips-ps2-decompals"
 AS_FLAGS = ["-EL", "-march=r5900", "-mabi=eabi", "-G=0", f"-I{ROOT / 'include'}"]
 HEADER = 0x40
+sys.path.insert(0, str(ROOT / "tools"))
+import permute as P
 
 
 def run(cmd):
@@ -38,8 +40,11 @@ def link(name):
     matched = {}
     for c in sorted((ROOT / f"src/overlays/{name}").glob("func_*.c")) if (ROOT / f"src/overlays/{name}").exists() else []:
         obj = out / (c.stem + ".o")
-        if not obj.exists():
-            sys.exit(f"{obj} missing: build it first")
+        if not obj.exists() or obj.stat().st_mtime < c.stat().st_mtime:
+            built = P.compile_src(c.read_text(), "-O2,p", out)
+            if not built:
+                sys.exit(f"{c} does not compile")
+            obj.write_bytes(built.read_bytes())
         matched[c.stem] = obj
 
     plan, cur, chunk_n = [], list(header), 0
@@ -102,8 +107,14 @@ def link(name):
 def main():
     names = sys.argv[1:]
     if names == ["--all"]:
-        names = sorted(p.stem for p in (ROOT / "config/ntsc-u/overlays").glob("gx_*.yaml"))
-    ok = [link(n) for n in names]
+        names = sorted(p.stem for p in (ROOT / "config/ntsc-u/overlays").glob("g[xyz]_*.yaml"))
+    ok = []
+    for n in names:
+        try:
+            ok.append(link(n))
+        except SystemExit as e:
+            print(f"FAIL {n}: {str(e)[-260:]}")
+            ok.append(False)
     return 0 if all(ok) else 1
 
 

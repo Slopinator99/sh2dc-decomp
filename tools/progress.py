@@ -48,6 +48,21 @@ def gauge_svg(label, done, total):
 """
 
 
+def bar(done, total, width=40):
+    n = int(width * done / total) if total else 0
+    return "[" + "#" * n + "-" * (width - n) + "]"
+
+
+def short(m_n, tot_n, m_b, tot_b, ov_done, ov_funcs):
+    """Compact view for a terminal: `python tools/progress.py --short` (add --watch N to refresh every N seconds)."""
+    all_done, all_total = m_n + ov_done, tot_n + ov_funcs
+    print("Silent Hill 2 (NTSC-U) decompilation")
+    print(f"  main functions  {bar(m_n, tot_n)} {pct(m_n, tot_n)}  {m_n}/{tot_n}")
+    print(f"  main code bytes {bar(m_b, tot_b)} {pct(m_b, tot_b)}  {m_b:#x}/{tot_b:#x}")
+    print(f"  overlays        {bar(ov_done, ov_funcs)} {pct(ov_done, ov_funcs)}  {ov_done}/{ov_funcs}")
+    print(f"  everything      {bar(all_done, all_total)} {pct(all_done, all_total)}  {all_done}/{all_total}")
+
+
 def main():
     asm = ROOT / "asm/ntsc-u"
     if not (asm / "text.s").exists():
@@ -61,17 +76,22 @@ def main():
     m_n = sum(1 for f in funcs if f[0] in matched)
     m_b = sum(f[2] for f in funcs if f[0] in matched)
 
-    ov_funcs = ov_files = 0
+    ov_funcs = ov_files = ov_done = 0
     for p in sorted((asm / "overlays").glob("*/text.s")):
         ov_funcs += len(functions(p))
+        ov_done += len(list((ROOT / "src/overlays" / p.parent.name).glob("func_*.c")))
         ov_files += 1
+
+    if "--short" in sys.argv:
+        short(m_n, tot_n, m_b, tot_b, ov_done, ov_funcs)
+        return
 
     # gauges: percentages as SVG (for README / the report) and shields.io endpoint JSON
     gdir = ROOT / "docs/progress"
     gdir.mkdir(parents=True, exist_ok=True)
     gauges = [("main-functions", "Main: functions", m_n, tot_n),
               ("main-code", "Main: code bytes", m_b, tot_b),
-              ("overlay-functions", "Overlays: functions", 0, ov_funcs)]
+              ("overlay-functions", "Overlays: functions", ov_done, ov_funcs)]
     for key, label, done, total in gauges:
         (gdir / f"{key}.svg").write_text(gauge_svg(label, done, total), encoding="utf-8")
         frac = 100 * done / total if total else 0
@@ -90,7 +110,7 @@ def main():
 
     a_n = len(asm_blocks & {f[0] for f in funcs})
     lines.append(f"Of these, {m_n - a_n} are written in C and {a_n} are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).")
-    lines.append(f"Overlays: {ov_files} files, {ov_funcs} functions, none matched yet (no overlay link step).")
+    lines.append(f"Overlays: {ov_files} files, {ov_funcs} functions, {ov_done} matched ({pct(ov_done, ov_funcs).strip()}); `tools/link_overlay.py --all` proves them.")
     lines.append("")
 
     # size classes: shows how much is still within reach of small-function matching
@@ -134,4 +154,17 @@ def main():
     print(text)
 
 
-main()
+if "--watch" in sys.argv:
+    import time
+    delay = int(sys.argv[sys.argv.index("--watch") + 1]) if sys.argv.index("--watch") + 1 < len(sys.argv) and sys.argv[sys.argv.index("--watch") + 1].isdigit() else 5
+    sys.argv.append("--short")
+    try:
+        while True:
+            print("\033[2J\033[H", end="")
+            main()
+            print(f"\n  (every {delay}s, Ctrl+C to stop; counts files in src/, run `make link` to prove them)")
+            time.sleep(delay)
+    except KeyboardInterrupt:
+        pass
+else:
+    main()
