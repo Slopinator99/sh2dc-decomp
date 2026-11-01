@@ -4,16 +4,18 @@
   perm_setup.py src/nonmatching/func_XXXXXXXX.c [...]                 main executable
   perm_setup.py src/overlays_nonmatching/<ovl>/func_XXXXXXXX.c [...]  overlay
 
-Writes build/perm/<name>/{base.c,target.s,target.o,compile.sh,settings.toml}. The compiler and flags come from the
+Writes $PERM_DIR (default /tmp/sh2perm)/<name>/{base.c,target.s,target.o,compile.sh,settings.toml}. The compiler and flags come from the
 file's first line (CC: ee-gcc ... or CFLAGS: ...), as in the Makefile; the default is mwcc -O2,p.
 """
-import re, subprocess, sys
+import os, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AS = ROOT / "tools/binutils-mips-ps2-decompals/mips-ps2-decompals-as"
 OBJDUMP = ROOT / "tools/binutils-mips-ps2-decompals/mips-ps2-decompals-objdump"
 GCC = ROOT / "tools/ee-gcc/ee-gcc2.9-991111/bin/ee-gcc"
+# working dirs live on the Linux disk: heavy small-file I/O over /mnt/c can drop the WSL drive mount
+PERM_DIR = Path(os.environ.get("PERM_DIR", "/tmp/sh2perm"))
 PRELUDE = (ROOT / "build/decomp-permuter/prelude.inc").read_text()
 
 
@@ -36,7 +38,7 @@ def setup(c):
     name = c.stem
     ovl = c.parent.name if c.parent.parent.name == "overlays_nonmatching" else None
     text_s = ROOT / ("asm/ntsc-u/overlays/%s/text.s" % ovl if ovl else "asm/ntsc-u/text.s")
-    d = ROOT / "build/perm" / (((ovl + "_") if ovl else "") + name)
+    d = PERM_DIR / (((ovl + "_") if ovl else "") + name)
     d.mkdir(parents=True, exist_ok=True)
     src = c.read_text()
     (d / "base.c").write_text(src)

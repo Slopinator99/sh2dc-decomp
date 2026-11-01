@@ -3,7 +3,7 @@
 
   perm_batch.py SECONDS WORKERS FILE...
 
-Each file gets a build/perm directory (tools/perm_setup.py) and SECONDS of permuting with -j2. A zero-score output is
+Each file gets a $PERM_DIR directory (tools/perm_setup.py) and SECONDS of permuting with -j2. A zero-score output is
 accepted only if it also compiles byte-identical with the function's exact size under tools/permute.py's scorer; it then
 moves to src/main or src/overlays/<ovl> and the near-miss file is removed.
 """
@@ -19,6 +19,7 @@ import perm_setup
 from dedupe import flags_of
 
 PERM = ROOT / "build/decomp-permuter"
+PERM_DIR = perm_setup.PERM_DIR
 MAIN = (P.ROM, P.LOAD_VRAM, P.LOAD_OFF)
 
 
@@ -46,7 +47,7 @@ def verify(c, text):
 def run(c, secs):
     c = Path(c).resolve()
     ovl = c.parent.name if c.parent.parent.name == "overlays_nonmatching" else None
-    d = ROOT / "build/perm" / (((ovl + "_") if ovl else "") + c.stem)
+    d = PERM_DIR / (((ovl + "_") if ovl else "") + c.stem)
     if d.exists():
         subprocess.run(["rm", "-rf", str(d)])
     try:
