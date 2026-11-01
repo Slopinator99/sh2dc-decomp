@@ -23,35 +23,44 @@ void func_01F25950(void) {
     s32 temp_v0;
 
     temp_v0 = func_1B8E10();
-    if ((temp_v0 == 0xB0) && !((*(volatile s32 *)0x011377EC >> 0x14) & 1)) {
-        func_21F810(&D_01F265C0, 0);
-        *(volatile s32 *)0x01F26680 = func_2215F0(&D_3D36E8, 0x200);
-        func_1C6B10(0, -1);
+    if (temp_v0 != 0xB0) {
+        goto block_3;
     }
-    switch (temp_v0) {
-    case 0xB2:
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x800;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x2000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x4000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x10000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x20000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x40000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x100000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x200000;
-        return;
-    case 0xB4:
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x01000000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x02000000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x08000000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x10000000;
-        *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x40000000;
-        *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 1;
-        *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 2;
-        *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 4;
-        *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 0x10;
-        *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 0x20;
-        *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 0x200;
-        *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 0x400;
-        return;
+    if ((*(volatile s32 *)0x011377EC >> 0x14) & 1) {
+        goto block_3;
     }
+    func_21F810(&D_01F265C0, 0);
+    *(volatile s32 *)0x01F26680 = func_2215F0(&D_3D36E8, 0x200);
+    func_1C6B10(0, -1);
+block_3:
+    if (temp_v0 != 0xB2) {
+        goto block_5;
+    }
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x800;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x2000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x4000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x10000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x20000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x40000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x100000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x200000;
+    return;
+block_5:
+    if (temp_v0 != 0xB4) {
+        goto block_7;
+    }
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x01000000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x02000000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x08000000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x10000000;
+    *(volatile s32 *)0x011378CC = *(volatile s32 *)0x011378CC | 0x40000000;
+    *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 1;
+    *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 2;
+    *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 4;
+    *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 0x10;
+    *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 0x20;
+    *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 0x200;
+    *(volatile s32 *)0x011378D0 = *(volatile s32 *)0x011378D0 | 0x400;
+block_7:
+    return;
 }
