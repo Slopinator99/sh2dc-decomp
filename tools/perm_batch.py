@@ -57,8 +57,12 @@ def run(c, secs):
                     "--stop-on-zero"], cwd=d, capture_output=True)
     outs = sorted(d.glob("output-0-*/source.c"))
     best = sorted(d.glob("output-*/source.c"), key=lambda p: int(p.parent.name.split("-")[1]))
+    head = (d / "base.c").read_text().split("\n")[0]
     for s in outs:
+        # decomp-permuter drops comments, including the CC/CFLAGS line that selects the compiler
         text = s.read_text()
+        if head.startswith(("/* CC:", "/* CFLAGS:")) and not text.startswith(head):
+            text = head + "\n" + text
         if verify(c, text):
             dst = (ROOT / "src/overlays" / ovl) if ovl else ROOT / "src/main"
             dst.mkdir(parents=True, exist_ok=True)

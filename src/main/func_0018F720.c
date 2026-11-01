@@ -1,0 +1,12 @@
+
+void func_0018F720(void)
+{
+  int new_var2;
+  int a = *((volatile int *) 0x1000F520);
+  int new_var;
+  *((volatile int *) 0x1000F590) = a | 0x10000;
+  new_var = 0x1000F590;
+  new_var2 = (*((volatile int *) 0x10009000)) & (~0x100);
+  *((volatile int *) 0x10009000) = new_var2;
+  *((volatile int *) new_var) = a;
+}
