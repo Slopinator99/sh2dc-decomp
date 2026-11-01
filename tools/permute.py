@@ -23,6 +23,11 @@ ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 LOAD_VRAM, LOAD_OFF = 0x100000, 0x800
 ROM = (ROOT / "rom/ntsc-u/SLUS_202.28").read_bytes()
+OVL = os.environ.get("PERM_OVL")
+if OVL:
+    _cfg = (ROOT / ("config/ntsc-u/overlays/%s.yaml" % OVL)).read_text()
+    ROM = (ROOT / re.search(r"target_path: (\S+)", _cfg).group(1)).read_bytes()
+    LOAD_VRAM, LOAD_OFF = int(re.search(r"vram: (0x[0-9a-f]+)", _cfg).group(1), 16), 0x40
 FLAGS = ["-O2,p", "-O3,p", "-O4,p", "-O1,p", "-O4,s", "-O3,s", "-O2,s"]
 
 _src = (ROOT / "tools/check_match.py").read_text()
@@ -32,7 +37,7 @@ elf_text, apply_masks, check_targets = _ns["elf_text"], _ns["apply_masks"], _ns[
 
 
 def orig_size(addr):
-    txt = (ROOT / "asm/ntsc-u/text.s").read_text()
+    txt = (ROOT / ("asm/ntsc-u/overlays/%s/text.s" % OVL if OVL else "asm/ntsc-u/text.s")).read_text()
     m = re.search(r"nonmatching func_%08X, (0x[0-9A-Fa-f]+)" % addr, txt)
     return int(m.group(1), 16) if m else None
 
@@ -63,7 +68,8 @@ def score(obj, addr):
     mm, om = apply_masks(mine, masks), apply_masks(orig, masks)
     bad = check_targets(mine, orig, relocs)
     if mm == om and not bad:
-        return 0
+        osz = orig_size(addr)
+        return 0 if osz is None or osz == len(mine) else 1
     a = [mm[i:i + 4] for i in range(0, len(mm), 4)]
     b = [om[i:i + 4] for i in range(0, len(om), 4)]
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
@@ -404,7 +410,7 @@ def main():
     else:
         out = (("/* CFLAGS: %s */\n" % best_flag) if best_flag != "-O2,p" else "") + best_text
     if best == 0:
-        dst = ROOT / "src/main" / path.name
+        dst = (ROOT / "src/overlays" / OVL / path.name) if OVL else ROOT / "src/main" / path.name
         dst.write_text(out)
         if path.resolve() != dst.resolve():
             path.unlink()

@@ -492,3 +492,29 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
 - Global table copied to a stack local and indexed (`T5 loc = D_xxx; loc.f[call(&loc)]`) matches with a struct typedef: 00270CF0, 00213F20.
 - Zeroing a 16-byte stack local via a pointer variable (`Q16 *p = &z; p->v = 0;`) matches at -O1,p: 0019D390.
 - Offsets near a 64 KB boundary on a pointer global come out as `lui 0x30000; sb -0x4C86(at)` when written `(D + 0x30000)[-0x4C86]`.
+
+## EE gcc region, m2c helper, overlays (2026-10/11)
+
+### The Sony library region is gcc, not mwcc
+
+- From about 0x23F4B0 the executable mixes Metrowerks code with code built by **EE gcc 2.9-991111 at `-O2 -G8`** (some functions `-G0`/`-O1`). A first line `/* CC: ee-gcc -O2 -G8 */` selects it in the Makefile, `permute.py`, `diff_func.py` and `gcc_batch.py`. Any function containing `paddub` (mwcc's move idiom) is mwcc.
+- `_gp = 0x4074F0` (in `manual_syms.txt`): `-G8` makes small externs gp-relative (`GPREL16`). Symbols outside the gp window need `extern T D_x __attribute__((section(".data")))` to get `lui/%lo` addressing (`tools/_gccvar.py: absdata`). `volatile` accesses keep order and are not delay-slot filled (`volatile`).
+- gcc emits `movn`/`movz` and `j` tail calls and ignores `-mips*`. The 32-bit gcc must read sources from a native filesystem path (the Makefile copies to a temp dir): on `/mnt/c` it fails with "Value too large for defined data type".
+- `tools/link.py` accepts gcc objects like any other, so `make link` stays the only proof of a match.
+
+### m2c as a local helper
+
+- `tools/m2c_batch.py` runs [m2c](https://github.com/matt-kempster/m2c) (cloned into `build/m2c`, git-ignored, `--target mipsee-gcc-c|mipsee-mwcc-c --valid-syntax`) on functions the hand-written translators cannot handle, then compiles the output with the right compiler and keeps it only if the object is byte-identical (size included). Near misses (score <= 16) are parked in `src/nonmatching` and fed to the permuter.
+- Cleanup rules: a small prelude supplies the `M2C_*` macros and types; a bare `sp` becomes a local `s8 sp[N]` (tries several frame sizes); constant-address derefs become `volatile` pointers; K&R prototypes avoid argument-count errors; pointer arithmetic gets `(s32)` casts; widths s32/s8/s16 are tried for untyped derefs.
+- First results: gcc region +35, mwcc half +30, overlays +145, all link-verified.
+- m2c's own license (GPL) applies to the tool only; nothing it emits is shipped without the byte-identical check.
+
+### Overlay link step
+
+- `tools/link_overlay.py NAME|--all` assembles an overlay's split asm, replaces matched functions with `src/overlays/<name>/func_*.c`, links at the overlay's vram and compares the text with the BIN. 60/60 overlays reassemble byte-identically; 145 functions are built from C.
+- The overlay link caught false matches that were 4 bytes longer than the original function (the old score only compared the prefix). `score()` now also requires the exact function size.
+- Overlays live under `rom/ntsc-u/disc/{GX,GY,GZ}` (23/17/20 files); `permute.py` takes `PERM_OVL=<name>`.
+
+### Progress counter
+
+`progress.cmd` (Windows) or `python tools/progress.py --short [--watch N]` shows a live terminal gauge; it counts files in `src/`, `make link` and `link_overlay.py --all` prove them.

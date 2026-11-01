@@ -72,11 +72,23 @@ def asm_of(a):
     return "\n".join(out) + "\n"
 
 
-def run_m2c(a, tmp):
+def run_m2c(a, tmp, extra=()):
     s = tmp / ("func_%s.s" % a)
     s.write_text(asm_of(a))
-    r = subprocess.run(M2C + [str(s)], capture_output=True, text=True)
+    r = subprocess.run(M2C + list(extra) + [str(s)], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
+
+
+def variants(a):
+    """m2c option sets that change the shape of the C it emits (conditions, variable reuse, gotos)."""
+    v = [[]]
+    if "--variants" not in sys.argv:
+        return v
+    regs = sorted(set(re.findall(r"\$(s[0-7])\b", asm_of(a))))
+    v += [["--no-andor"], ["--gotos-only"]]
+    if regs:
+        v += [["--reg-vars", ",".join(regs)], ["--no-andor", "--reg-vars", ",".join(regs)]]
+    return v
 
 
 def clean(c, frame=None, width="s32"):
@@ -116,28 +128,35 @@ def main():
     tmp = Path(tempfile.mkdtemp())
     done = 0
     for a in ids:
-        c = run_m2c(a, tmp)
-        if not c:
+        outs = []
+        for extra in variants(a):
+            o_ = run_m2c(a, tmp, extra)
+            if o_ and o_ not in outs:
+                outs.append(o_)
+        if not outs:
             print(a, "m2c-fail", flush=True)
             continue
         fs = frame_size(a)
-        sizes = [None] if not re.search(r"\bsp\b", c) else [fs - k for k in (16, 24, 32, 40, 48, 64) if fs - k > 0]
         best, hit = None, None
-        widths = ["s32"] if not re.search(r"(^\s*|= |\(|, )\*(0x|\()", c, flags=re.M) else ["s32", "s8", "s16"]
-        for fr, wd in [(f, w) for f in sizes for w in widths]:
-            text = clean(c, fr, wd)
-            for fl in FLAGS:
-                o = P.compile_src(text, fl if MWCC else "gcc:" + fl, tmp)
-                if not o:
-                    continue
-                sc = P.score(o, int(a, 16))
-                if sc == 0 and len(P.elf_text(str(o))[0]) != orig_size(a):
-                    sc = 1
-                if sc == 0:
-                    hit = fl
+        for c in outs:
+            sizes = [None] if not re.search(r"\bsp\b", c) else [fs - k for k in (16, 24, 32, 40, 48, 64) if fs - k > 0]
+            widths = ["s32"] if not re.search(r"(^\s*|= |\(|, )\*(0x|\()", c, flags=re.M) else ["s32", "s8", "s16"]
+            for fr, wd in [(f, w) for f in sizes for w in widths]:
+                text = clean(c, fr, wd)
+                for fl in FLAGS:
+                    o = P.compile_src(text, fl if MWCC else "gcc:" + fl, tmp)
+                    if not o:
+                        continue
+                    sc = P.score(o, int(a, 16))
+                    if sc == 0 and len(P.elf_text(str(o))[0]) != orig_size(a):
+                        sc = 1
+                    if sc == 0:
+                        hit = fl
+                        break
+                    if best is None or sc < best[0]:
+                        best = (sc, fl, text)
+                if hit:
                     break
-                if best is None or sc < best[0]:
-                    best = (sc, fl, text)
             if hit:
                 break
         if hit:
