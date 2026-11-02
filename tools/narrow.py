@@ -43,15 +43,24 @@ def unsigned(t):
     return re.sub(r"^extern s(8|16) (D_[0-9A-F]{8})", r"extern u\1 \2", t, flags=re.M)
 
 
+def ptrstep(t):
+    """m2c writes a 4-byte step of an `s32 *` as `+= 4`, which C scales to 16 bytes"""
+    ptrs = re.findall(r"^\s+(?:[su]32|int) \*(\w+);$", t, flags=re.M)
+    for p in ptrs:
+        t = re.sub(r"\b%s \+= 4;" % p, "%s += 1;" % p, t)
+    return t
+
+
 def variants(t, name):
+    import passthru
     out = []
-    for f in (byteoff, index4, unsigned):
+    for f in (byteoff, index4, unsigned, ptrstep):
         b = f(t)
         if b != t:
             out.append(b)
     b = leading(t, name)
     if b != t:
-        out += [b] + [f(b) for f in (byteoff, index4) if f(b) != b]
+        out += [b] + [f(b) for f in (byteoff, index4) if f(b) != b] + passthru.variants(b, name)
     d = re.search(r"^.*\b%s\(([^)]*)\) \{$" % name, t, flags=re.M)
     if not d or not re.search(r"\b[su]64 arg\d", d.group(1)):
         return out

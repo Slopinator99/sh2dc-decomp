@@ -12,25 +12,26 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-s32 func_002A9D30(s32 *arg0, s32 *arg1, u32 arg2) {
-    s32 *var_a0;
-    s32 *var_a1;
-    s32 temp_v1;
-    u32 temp_a2;
-    u32 var_a3;
+#define NULL ((void *)0)
+void *func_00297B88();
+M2C_UNK func_00298670();
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    temp_a2 = arg2 >> 2;
-    var_a3 = 0;
-    if (temp_a2 != 0) {
-        do {
-            temp_v1 = *var_a1;
-            var_a3 += 1;
-            var_a1 += 4;
-            *var_a0 = temp_v1;
-            var_a0 += 4;
-        } while (var_a3 < temp_a2);
+void *func_00296730(s32 arg0, s32 arg1) {
+    s32 temp_s2;
+    void *temp_v0;
+    void *temp_v0_2;
+    void *var_v0;
+
+    temp_s2 = arg1 * 0x58;
+    temp_v0 = func_00297B88(arg0, temp_s2 + 0xC);
+    var_v0 = NULL;
+    if (temp_v0 != NULL) {
+        temp_v0_2 = temp_v0 + 0xC;
+        M2C_FIELD(temp_v0, s32 *, 4) = arg1;
+        M2C_FIELD(temp_v0, s32 *, 0) = 0;
+        M2C_FIELD(temp_v0, void **, 8) = temp_v0_2;
+        func_00298670(temp_v0_2, 0, temp_s2);
+        var_v0 = temp_v0;
     }
-    return 0;
+    return var_v0;
 }

@@ -17,5 +17,5 @@ extern s32 D_003663E8;
 
 s64 func_001C8C60(void) {
     func_001C8B60(0, D_003663E8);
-    return (((*(volatile s32 *)0x12001000 >> 0xD) & 1) << 0x20) >> 0x20;
+    return (s32)((*(volatile u64 *)0x12001000 >> 0xD) & 1);
 }

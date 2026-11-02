@@ -12,21 +12,19 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00149FE0();
-M2C_UNK func_0014A8B0();
-M2C_UNK func_001652E0();
-extern M2C_UNK D_002D3C40;
+M2C_UNK func_001207B0();
+extern f32 D_003FFBF4;
+extern u8 D_003FFC0A;
 
-void func_00164CB0(void *arg0, s32 arg1) {
-    if (arg1 == M2C_FIELD(arg0, s8 *, 9)) {
-        func_0014A8B0();
-        if (arg1 == 2) {
-            func_001652E0(arg0);
-        }
-        return;
+void func_00117FA0(s32 arg0, f32 *arg1) {
+    switch (D_003FFC0A) {
+    case 1:
+        *arg1 = D_003FFBF4;
+        break;
+    case 0:
+        *arg1 = 1.0f;
+        break;
     }
-    func_00149FE0(*(&D_002D3C40 + (arg1 * 4)));
-    if (arg1 == 2) {
-        func_001652E0(arg0);
-    }
+    func_001207B0(arg0, 2, -0x180);
+    func_001207B0(arg0, 1, -0x180);
 }

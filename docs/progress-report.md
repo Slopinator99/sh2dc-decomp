@@ -4,8 +4,8 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **2477 / 5448 functions (45.5%)**, 0x517cc / 0x1bbb00 bytes of code (18.4%).
-Of these, 1863 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
+Main executable (SLUS_202.28): **2484 / 5448 functions (45.6%)**, 0x51ab8 / 0x1bbb00 bytes of code (18.4%).
+Of these, 1870 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
 Overlays: 60 files, 718 functions, 251 matched (35.0%); `tools/link_overlay.py --all` proves them.
 
 ## By function size
@@ -13,8 +13,8 @@ Overlays: 60 files, 718 functions, 251 matched (35.0%); `tools/link_overlay.py -
 | size | total | matched | left |
 |---|---:|---:|---:|
 | <= 16 bytes | 478 | 478 | 0 |
-| 17-64 bytes | 1163 | 964 | 199 |
-| 65-256 bytes | 2067 | 790 | 1277 |
+| 17-64 bytes | 1163 | 966 | 197 |
+| 65-256 bytes | 2067 | 795 | 1272 |
 | 257 bytes - 1 KB | 1364 | 188 | 1176 |
 | > 1 KB | 376 | 57 | 319 |
 
@@ -23,18 +23,18 @@ Overlays: 60 files, 718 functions, 251 matched (35.0%); `tools/link_overlay.py -
 | range | functions | matched | bytes matched |
 |---|---:|---:|---:|
 | 0x100000-0x110000 | 147 | 82 (55.8%) | 16.6% |
-| 0x110000-0x120000 | 223 | 146 (65.5%) | 17.7% |
+| 0x110000-0x120000 | 223 | 147 (65.9%) | 17.9% |
 | 0x120000-0x130000 | 265 | 141 (53.2%) | 22.5% |
 | 0x130000-0x140000 | 181 | 114 (63.0%) | 56.7% |
 | 0x140000-0x150000 | 240 | 151 (62.9%) | 38.2% |
-| 0x150000-0x160000 | 152 | 65 (42.8%) | 35.0% |
-| 0x160000-0x170000 | 145 | 55 (37.9%) | 25.4% |
+| 0x150000-0x160000 | 152 | 66 (43.4%) | 35.2% |
+| 0x160000-0x170000 | 145 | 56 (38.6%) | 25.6% |
 | 0x170000-0x180000 | 202 | 106 (52.5%) | 32.0% |
 | 0x180000-0x190000 | 247 | 125 (50.6%) | 14.7% |
 | 0x190000-0x1a0000 | 192 | 81 (42.2%) | 23.0% |
 | 0x1a0000-0x1b0000 | 153 | 69 (45.1%) | 38.9% |
 | 0x1b0000-0x1c0000 | 117 | 44 (37.6%) | 22.1% |
-| 0x1c0000-0x1d0000 | 261 | 152 (58.2%) | 20.5% |
+| 0x1c0000-0x1d0000 | 261 | 153 (58.6%) | 20.6% |
 | 0x1d0000-0x1e0000 | 87 | 34 (39.1%) | 14.9% |
 | 0x1e0000-0x1f0000 | 100 | 45 (45.0%) | 10.5% |
 | 0x1f0000-0x200000 | 73 | 30 (41.1%) | 6.1% |
@@ -47,9 +47,9 @@ Overlays: 60 files, 718 functions, 251 matched (35.0%); `tools/link_overlay.py -
 | 0x260000-0x270000 | 180 | 54 (30.0%) | 9.2% |
 | 0x270000-0x280000 | 146 | 43 (29.5%) | 5.4% |
 | 0x280000-0x290000 | 287 | 117 (40.8%) | 8.5% |
-| 0x290000-0x2a0000 | 167 | 39 (23.4%) | 3.5% |
-| 0x2a0000-0x2b0000 | 384 | 196 (51.0%) | 8.9% |
-| 0x2b0000-0x2c0000 | 377 | 150 (39.8%) | 13.6% |
+| 0x290000-0x2a0000 | 167 | 40 (24.0%) | 3.6% |
+| 0x2a0000-0x2b0000 | 384 | 197 (51.3%) | 9.0% |
+| 0x2b0000-0x2c0000 | 377 | 151 (40.1%) | 13.7% |
 
 28 of 30 ranges have at least one match.
 

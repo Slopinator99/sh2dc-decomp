@@ -27,9 +27,9 @@ s32 func_002B1370(s32 *arg0, s32 *arg1, u32 arg2) {
         do {
             temp_v1 = *var_a1;
             var_a3 += 1;
-            var_a1 += 4;
+            var_a1 += 1;
             *var_a0 = temp_v1;
-            var_a0 += 4;
+            var_a0 += 1;
         } while (var_a3 < temp_a2);
     }
     return 0;

@@ -25,7 +25,7 @@ void func_0015E120(void *arg0, s32 arg1) {
         }
         return;
     }
-    func_00149FE0(*(&D_002D3890 + (arg1 * 4)));
+    func_00149FE0(arg0, arg1, *(u16 *)(arg1 * 4 + (u32)&D_002D3890));
     if (arg1 == 2) {
         func_0015E7D0(arg0);
     }
