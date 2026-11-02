@@ -41,7 +41,9 @@ def link(name):
     for c in sorted((ROOT / f"src/overlays/{name}").glob("func_*.c")) if (ROOT / f"src/overlays/{name}").exists() else []:
         obj = out / (c.stem + ".o")
         if not obj.exists() or obj.stat().st_mtime < c.stat().st_mtime:
-            built = P.compile_src(c.read_text(), "-O2,p", out)
+            text = c.read_text()
+            m = re.match(r"/\* CFLAGS: (.*?) \*/", text)
+            built = P.compile_src(text, m.group(1) if m else "-O2,p", out)
             if not built:
                 sys.exit(f"{c} does not compile")
             obj.write_bytes(built.read_bytes())
