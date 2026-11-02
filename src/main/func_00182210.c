@@ -30,7 +30,7 @@ s32 func_00182210(s32 arg0) {
     if (M2C_FIELD(temp_v1, s32 *, 4) != arg0) {
         return 0;
     }
-    temp_v1_2 = *(temp_v1 + M2C_FIELD(temp_v1, s32 *, 0x14));
+    temp_v1_2 = *(s32 *)(temp_v1 + M2C_FIELD(temp_v1, s32 *, 0x14));
     if ((temp_v1_2 != 0xFFFF0003) && (temp_v1_2 != 0xFFFE0003)) {
         return 0;
     }

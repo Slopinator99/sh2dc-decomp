@@ -12,32 +12,18 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00175B70();
-M2C_UNK func_001B8BE0();
-s32 func_001EC130();
-extern s32 D_01181290;
-extern s32 D_01181294;
-extern s32 D_01181298;
-extern s8 D_011812BF;
-extern s8 D_011812C0;
-extern s8 D_011812C1;
-extern s8 D_011812C2;
-extern s8 D_011812C3;
-extern s8 D_011812C4;
-extern s16 D_011812D2;
+s32 func_001281A0();
+M2C_UNK func_002BDC48();
+M2C_UNK func_002BDE38();
+extern M2C_UNK D_002D25B0;
 
-void func_001EA710(void) {
-    func_001B8BE0(func_001EC130(), 0, -1, -1);
-    func_00175B70(&D_01181290, 0x44);
-    D_01181290 = func_001EC130();
-    D_01181294 = -1;
-    D_01181298 = -1;
-    D_011812D2 |= 1;
-    D_011812BF = 0x80;
-    D_011812C0 = 0;
-    D_011812C1 = 1;
-    D_011812C2 = 0;
-    D_011812C3 = 1;
-    D_011812C4 = 0x80;
-    D_011812D2 |= 0x20;
+void func_001288B0(s32 arg0, void *arg1) {
+    s32 temp_v0;
+
+    temp_v0 = func_001281A0();
+    if ((M2C_FIELD(arg1, f32 *, 0) == 0.0f) && (M2C_FIELD(arg1, f32 *, 4) == 0.0f) && (M2C_FIELD(arg1, f32 *, 8) == 0.0f)) {
+        func_002BDE38(temp_v0 + 0x40, &D_002D25B0);
+        return;
+    }
+    func_002BDC48(temp_v0 + 0x40, arg1);
 }

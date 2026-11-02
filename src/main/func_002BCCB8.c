@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-void func_002BC5E8(void *arg0, long long arg1) {
-    long long *temp_v0;
-
-    temp_v0 = M2C_FIELD(arg0, long long **, 0);
-    *temp_v0 = arg1;
-    M2C_FIELD(arg0, long long **, 0) = temp_v0 + 0x10;
-    M2C_FIELD(arg0, long long **, 0xC) = temp_v0;
+typedef int u128 __attribute__((mode(TI)));
+void func_002BCCB8(void *arg0, u128 arg1) {
+    u128 *p = *(u128 **)arg0;
+    u128 *q = p + 1;
+    *p = arg1;
+    *(u128 **)arg0 = q;
+    *(u128 **)((s8 *)arg0 + 0x14) = p;
 }

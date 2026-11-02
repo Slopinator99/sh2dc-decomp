@@ -2803,7 +2803,7 @@ s32 func_001F1330(void) {
     *(volatile s32 *)0x10008020 = 0;
     *(volatile s32 *)0x10008030 = temp_a1;
     D_011C16B8 = temp_a1 + 0x20;
-    *(&D_011C16C4 + (D_011C1530 * 4)) = M2C_FIELD(temp_a1, s32 *, 0x14);
+    (&D_011C16C4)[D_011C1530] = M2C_FIELD(temp_a1, s32 *, 0x14);
     do {
 
     } while (*(volatile s32 *)0x1000D400 & 0x100);

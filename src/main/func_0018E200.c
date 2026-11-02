@@ -19,7 +19,7 @@ s32 func_0017BBE0();
 M2C_UNK func_0023C400();
 M2C_UNK func_002BDE38();
 
-void func_0018E200(s8 *arg1, s32 arg2) {
+void func_0018E200(s32 arg0, s8 *arg1, s32 arg2) {
     f32 var_f0;
 
     if (func_0017BB80() != 0) {
