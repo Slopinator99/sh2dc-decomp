@@ -70,13 +70,38 @@ def asm_of(a):
     m = re.search(r"nonmatching func_%s, (0x[0-9A-Fa-f]+)\n" % a, t)
     i = t.find("endlabel func_" + a, m.end())
     out = ["glabel func_%s" % a]
-    for l in t[m.start():i].split("\n"):
+    body = t[m.start():i]
+    for l in body.split("\n"):
         mm = re.match(r"\s*/\*.*?\*/\s+(.*)", l)
         if mm:
             out.append("    " + mm.group(1))
         elif l.strip().startswith(".L"):
             out.append(l.strip())
+        elif l.strip().startswith("jlabel "):   # switch case targets
+            out.append(l.strip()[7:] + ":")
+    # the jump tables the function reads, so m2c can rebuild the switch
+    tables = sorted(set(re.findall(r"%hi\((jtbl_[0-9A-F]{8})\)", body)))
+    if tables:
+        out.append(".section .rodata")
+        for j in tables:
+            out.append("glabel " + j)
+            out += ["    .word " + w for w in jtbl_words(j)]
+        out.append(".section .text")
     return "\n".join(out) + "\n"
+
+
+_rodata = {}
+
+
+def jtbl_words(name):
+    """the .word entries of a jump table in the split rodata (main executable or overlay)"""
+    p = ROOT / ("asm/ntsc-u/overlays/%s/rodata.s" % OVL if OVL else "asm/ntsc-u/data/rodata.rodata.s")
+    if p not in _rodata:
+        _rodata[p] = p.read_text() if p.exists() else ""
+    t = _rodata[p]
+    s = t.find("dlabel " + name)
+    e = t.find("enddlabel " + name, s)
+    return re.findall(r"\.word (\S+)", t[s:e]) if s >= 0 else []
 
 
 def run_m2c(a, tmp, extra=()):

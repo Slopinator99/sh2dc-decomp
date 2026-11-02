@@ -52,13 +52,23 @@ def main():
 
     # cut each matched function out of the asm
     cut = {}  # start line index -> end line index (inclusive)
+    defsyms, rodata_at = [], []
     for addr, (name, _) in matched.items():
         s = next((i for i, l in enumerate(lines) if re.match(rf"nonmatching {name}\b", l)), None)
         e = next((i for i, l in enumerate(lines) if l == f"endlabel {name}"), None)
         if s is None or e is None:
             sys.exit(f"{name} not found in asm/ntsc-u/text.s")
-        if any(l.startswith("jlabel") or l.startswith("alabel") for l in lines[s:e]):
-            sys.exit(f"{name} has jump-table or alternate-entry labels; not replaceable yet")
+        body = lines[s:e]
+        # switch: the asm jump tables stay in rodata and keep pointing at the case labels, which the C object no
+        # longer defines, so they become absolute symbols; the object's own .rodata (its copy of the tables) is
+        # placed NOLOAD over the asm tables so the code's %hi/%lo resolve to them
+        for l in body:
+            m = re.match(r"\s*jlabel (\.L([0-9A-F]{8}))$", l)
+            if m:
+                defsyms.append(f"--defsym={m.group(1)}=0x{m.group(2)}")
+        tables = sorted({int(t, 16) for l in body for t in re.findall(r"%hi\(jtbl_([0-9A-F]{8})\)", l)})
+        if tables:
+            rodata_at.append((tables[0], matched[addr][1]))
         cut[s] = (e, name)
 
     # build chunks of the remaining asm
@@ -102,6 +112,9 @@ def main():
     if not pat.search(base):
         sys.exit("ld/ntsc-u.ld: .text_main block not found")
     script = pat.sub(lambda m: sections, base)
+    jt = "".join(f"    .jt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}(.rodata) }}\n"
+                 for n, (addr, obj) in enumerate(rodata_at))
+    script = script.replace("/DISCARD/ : {", jt + "    /DISCARD/ : {", 1)
     script = script.replace("/DISCARD/ : {", "/DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel.dyn) *(.rel.text) *(.symtab)", 1) \
         if "*(.debug*)" not in script else script
     (OUT / "link.ld").write_text(script)
@@ -110,7 +123,16 @@ def main():
     run([f"{BIN}-ld", "-EL", "-T", OUT / "link.ld",
          "-T", ROOT / "config/ntsc-u/undefined_syms_auto.txt",
          "-T", ROOT / "config/ntsc-u/manual_syms.txt",
-         "-T", ROOT / "config/ntsc-u/undefined_funcs_auto.txt", "-o", elf])
+         "-T", ROOT / "config/ntsc-u/undefined_funcs_auto.txt", *defsyms,
+         # the NOLOAD jump-table copies overlap .rodata_all on purpose; code overlaps are checked below instead
+         *(["--no-check-sections"] if rodata_at else []), "-o", elf])
+    if rodata_at:
+        r = subprocess.run([f"{BIN}-objdump", "-h", elf], capture_output=True, text=True)
+        spans = sorted((int(m.group(2), 16), int(m.group(2), 16) + int(m.group(1), 16), m.group(0).split()[1])
+                       for m in re.finditer(r"^\s*\d+ (?:\.t_\d+|\.text\S*)\s+([0-9a-f]+)\s+([0-9a-f]+)", r.stdout, re.M))
+        for (a0, e0, n0), (a1, _, n1) in zip(spans, spans[1:]):
+            if e0 > a1:
+                sys.exit(f"section {n0} [{a0:#x},{e0:#x}) overlaps {n1} at {a1:#x}")
     run([f"{BIN}-objcopy", "-O", "binary", "--gap-fill", "0", "-R", ".bss_all", elf, binf])
 
     built = binf.read_bytes()

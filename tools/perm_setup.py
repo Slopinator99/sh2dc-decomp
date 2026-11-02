@@ -30,6 +30,8 @@ def asm_of(text_s, name):
             out.append("    " + mm.group(1))
         elif l.strip().startswith(".L"):
             out.append(l.strip())
+        elif l.strip().startswith("jlabel "):   # switch case targets
+            out.append(l.strip()[7:] + ":")
     return "\n".join(out) + "\nendlabel %s\n" % name
 
 
