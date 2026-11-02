@@ -57,6 +57,11 @@ This project builds on the work of the decompilation community. Thanks to:
 - [silent-hill-decomp](https://github.com/Vatuu/silent-hill-decomp) (Silent Hill 1)
 - [memory-of-alessa](https://github.com/dreamingmoths/memory-of-alessa) (Silent Hill 2 engine / Silent Hill 3)
 - [decompals](https://github.com/decompals) for the shared decomp tooling
+- [m2c](https://github.com/matt-kempster/m2c) and [decomp-permuter](https://github.com/simonlindholm/decomp-permuter), used as local helpers
+- [sh2_source](https://github.com/Palm-Studios/sh2_source) and [Sparagas/Silent-Hill](https://github.com/Sparagas/Silent-Hill)
+  for the dwarf2cpp dumps of the Silent Hill 2 beta debug symbols (function names, signatures and types; read from a
+  local clone by `tools/sym_import.py` and `tools/dump_types.py`, nothing from them is committed)
+- [sh23ds](https://github.com/ankushKun/sh23ds), whose research notes pointed to those dumps
 
 Please open an issue if a credit is missing.
 

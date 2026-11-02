@@ -45,6 +45,9 @@ def main():
     env_cmd = ["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", "-O2,p", "-sym=on,elf",
                "-sdatathreshold", "0", "-str", "readonly", "-enum", "min", "-d", "DEBUG", "-cwd", "source", "-c", src, "-o", obj]
     first = src.read_text().split("\n", 1)[0]
+    fl = re.match(r"/\* CFLAGS: (.*?) \*/", first)
+    if fl:
+        env_cmd[env_cmd.index("-O2,p")] = fl.group(1)
     g = re.match(r"/\* CC: ee-gcc (.*?) \*/", first)
     if g:
         c = tmp / "in.c"
@@ -55,6 +58,12 @@ def main():
         sys.exit(out)
     mine = disasm(obj)
     data = ROM.read_bytes()
+    global LOAD_VRAM, LOAD_OFF
+    if src.parent.parent.name in ("overlays", "overlays_nonmatching"):
+        # overlay: bytes from its BIN file, text loaded at the yaml vram after a 0x40 header
+        cfg = (ROOT / ("config/ntsc-u/overlays/%s.yaml" % src.parent.name)).read_text()
+        data = (ROOT / re.search(r"target_path: (\S+)", cfg).group(1)).read_bytes()
+        LOAD_VRAM, LOAD_OFF = int(re.search(r"vram: (0x[0-9a-f]+)", cfg).group(1), 16), 0x40
     n = max(len(mine), 1) * 4
     # original size: take as many words as the compiled code plus a margin, then show both
     raw = data[addr - LOAD_VRAM + LOAD_OFF: addr - LOAD_VRAM + LOAD_OFF + n + 64]
