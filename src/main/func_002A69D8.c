@@ -16,7 +16,7 @@ extern M2C_UNK D_003B0870;
 
 s32 func_002A69D8(u32 arg0) {
     if (arg0 < 0xA) {
-        return *((arg0 * 4) + &D_003B0870);
+        return ((s32 *)&D_003B0870)[arg0];
     }
     return 0;
 }

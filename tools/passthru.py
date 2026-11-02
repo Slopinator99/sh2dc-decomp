@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Retry near-miss C files whose first arguments are only passed through to a call.
+
+Some functions take arguments they never touch and hand them on unchanged (they stay in a0..a2), so the original
+puts its own argument in a later register (`jal f; addiu a3,zero,64`). m2c sees no use of those registers and drops
+them. This adds 1-3 leading parameters to a `(void)` function, prepends them to its calls, and keeps a result only
+if it compiles byte-identical with the exact size.
+
+  passthru.py [FILE...]     default: every near-miss file
+"""
+import os, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+os.chdir(ROOT)
+sys.path.insert(0, str(ROOT / "tools"))
+import perm_batch as B
+
+CALL = re.compile(r"\b(func_[0-9A-F]{8})\(")
+
+
+def variants(t, name):
+    d = re.search(r"^(.*\b%s)\(void\) \{$" % name, t, flags=re.M)
+    if not d:
+        return []
+    head, body = t[:d.start()], t[d.end():]
+    callees = set(CALL.findall(body))
+    if not callees:
+        return []
+    out = []
+    for k in (1, 2, 3):
+        ps = ["a%d" % i for i in range(k)]
+        h = head
+        for f in callees:   # the callee's prototype must accept the extra arguments
+            h = re.sub(r"^(\S.*\b%s)\([^)]*\);$" % f, r"\1();", h, flags=re.M)
+        b = CALL.sub(lambda m: m.group(0) + ", ".join(ps) + ", ", body)
+        b = re.sub(r", \)", ")", b)
+        out.append(h + "%s(%s) {" % (d.group(1), ", ".join("s32 " + p for p in ps)) + b)
+    return out
+
+
+def main():
+    files = [Path(a) for a in sys.argv[1:]] or \
+        sorted(Path("src/nonmatching").glob("func_*.c")) + sorted(Path("src/overlays_nonmatching").glob("*/func_*.c"))
+    n = 0
+    for c in files:
+        for v in variants(c.read_text(), c.stem):
+            if B.verify(c.resolve(), v):
+                ovl = c.parent.name if c.parent.parent.name == "overlays_nonmatching" else None
+                dst = Path("src/overlays") / ovl if ovl else Path("src/main")
+                (dst / c.name).write_text(v)
+                c.unlink()
+                n += 1
+                print(c, "MATCHED", flush=True)
+                break
+    print("matched", n)
+
+
+if __name__ == "__main__":
+    main()
