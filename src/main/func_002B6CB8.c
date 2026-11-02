@@ -13,20 +13,16 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
+M2C_UNK func_002B69F8();
 s32 func_002B6AE8();
-M2C_UNK func_002B6EF8();
+M2C_UNK func_002B7210();
 
-void func_002B72D0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x854) = 1;
-    M2C_FIELD(arg0, s32 *, 0x84C) = M2C_FIELD(arg0, s32 *, 0x850) + 1;
-    func_002B6AE8(1);
-    func_002B6AE8(arg0, 5);
-    func_002B6AE8(arg0, 6);
-    func_002B6AE8(arg0, 1);
-    func_002B6AE8(arg0, 6);
-    func_002B6AE8(arg0, 6);
-    M2C_FIELD(arg0, s32 *, 0x1A4) = func_002B6AE8(arg0, 1);
-    M2C_FIELD(arg0, s32 *, 0x1A8) = func_002B6AE8(arg0, 1);
-    func_002B6EF8(arg0);
+s32 func_002B6CB8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x1B4) = func_002B6AE8(arg0, 5);
+    if (func_002B6AE8(arg0, 1) != 0) {
+        func_002B6AE8(arg0, 1);
+        func_002B69F8(arg0, 7);
+        func_002B7210(arg0);
+    }
+    return 0;
 }

@@ -23,7 +23,7 @@ s32 func_002B75C0(M2C_UNK *arg0) {
     void *var_s1;
 
     if ((M2C_FIELD(arg0, s32 *, 0x174) == 3) && (M2C_FIELD(arg0, s32 *, 0x120) != 0)) {
-        func_002BA850(&D_003CBE10);
+        func_002BA850(arg0, &D_003CBE10);
         M2C_FIELD(arg0, s32 *, 0x120) = 0;
     }
     switch (M2C_FIELD(arg0, s32 *, 0x174)) {

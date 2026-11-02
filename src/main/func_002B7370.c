@@ -24,7 +24,7 @@ void func_002B7370(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    temp_v0 = func_002B6AE8(1);
+    temp_v0 = func_002B6AE8(arg0, 1);
     M2C_FIELD(arg0, s32 *, 0x840) = temp_v0;
     if (temp_v0 != 0) {
         func_002B6620(arg0);

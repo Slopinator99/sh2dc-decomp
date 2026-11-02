@@ -1,3 +1,4 @@
+/* CC: ee-gcc -O2 -G8 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -11,16 +12,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
-s32 func_00144AD0();
-M2C_UNK func_00146BD0();
-s32 func_00175770();
+M2C_UNK func_002BDF50(f32);
+M2C_UNK func_002BDFF8(f32, s32, s32);
+M2C_UNK func_002BE0A0(f32, s32, s32);
 
-void func_00161CA0(void *arg0) {
-    s32 temp_s0;
-
-    func_00146BD0(0xC8);
-    M2C_FIELD(arg0, s8 *, 0xD0) = 0;
-    temp_s0 = func_00175770() >> 0xA;
-    M2C_FIELD(arg0, s8 *, 0xD1) = (temp_s0 % (func_00144AD0() + 5)) + 4;
+void func_002BE148(s32 arg0, s32 arg1, void *arg2) {
+    func_002BDF50(M2C_FIELD(arg2, f32 *, 8));
+    func_002BE0A0(M2C_FIELD(arg2, f32 *, 4), arg0, arg0);
+    func_002BDFF8(M2C_FIELD(arg2, f32 *, 0), arg0, arg0);
 }

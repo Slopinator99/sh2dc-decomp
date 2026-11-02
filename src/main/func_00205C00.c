@@ -23,7 +23,7 @@ extern u16 D_003FFCC2;
 
 void func_00205C00(void *arg0) {
     if ((M2C_FIELD(arg0, s32 *, 0x140) != 1) && (D_003FFCC2 != 0)) {
-        func_00124E60(D_003FFCAC, D_003FFCC2);
+        func_00124E60(arg0, D_003FFCAC, D_003FFCC2);
     }
     if (D_003FF810 & 2) {
         if (!(D_003FF810 & 1)) {

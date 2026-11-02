@@ -41,7 +41,7 @@ void func_001077E0(void *arg0) {
     M2C_UNK *var_s1;
     s32 temp_v1;
 
-    func_0011FFC0(1);
+    func_0011FFC0(arg0, 1);
     M2C_FIELD(arg0, s32 *, 0x170) = M2C_FIELD(arg0, s32 *, 0x170) | 0x400;
     M2C_FIELD(arg0, u8 *, 0x1E0) = D_003FFCAC;
     D_003FFCB6 = -1;

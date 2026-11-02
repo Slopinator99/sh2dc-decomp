@@ -22,7 +22,7 @@ CALL = re.compile(r"\b(func_[0-9A-F]{8})\(")
 def variants(t, name):
     d = re.search(r"^(.*\b%s)\(void\) \{$" % name, t, flags=re.M)
     if not d:
-        return []
+        return variants_params(t, name)
     head, body = t[:d.start()], t[d.end():]
     callees = set(CALL.findall(body))
     if not callees:
@@ -36,6 +36,23 @@ def variants(t, name):
         b = CALL.sub(lambda m: m.group(0) + ", ".join(ps) + ", ", body)
         b = re.sub(r", \)", ")", b)
         out.append(h + "%s(%s) {" % (d.group(1), ", ".join("s32 " + p for p in ps)) + b)
+    return out
+
+
+def variants_params(t, name):
+    """A function with parameters: one call at a time gets the function's own first k parameters prepended."""
+    d = re.search(r"^.*\b%s\(([^)]*)\) \{$" % name, t, flags=re.M)
+    if not d:
+        return []
+    params = [re.search(r"(\w+)$", p.strip()).group(1) for p in d.group(1).split(",") if p.strip()]
+    head, body = t[:d.end()], t[d.end():]
+    out = []
+    for m in CALL.finditer(body):
+        h = re.sub(r"^(\S.*\b%s)\([^)]*\);$" % m.group(1), r"\1();", t[:d.start()], flags=re.M) + t[d.start():d.end()]
+        for k in range(1, min(3, len(params)) + 1):
+            pre = ", ".join(params[:k]) + ", "
+            b = body[:m.end()] + pre + body[m.end():]
+            out.append(h + re.sub(r", \)", ")", b))
     return out
 
 

@@ -1,4 +1,3 @@
-/* CC: ee-gcc -O2 -G8 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,13 +11,24 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-s32 func_002B8B28(M2C_UNK);
-M2C_UNK func_002B8B48(s32, M2C_UNK);
+#define NULL ((void *)0)
+M2C_UNK func_0014A1F0();
+extern M2C_UNK D_002D2CC0;
 
-s32 func_002B8C30(s32 arg0) {
-    s32 temp_s1;
+void func_00143BF0(void *arg0) {
+    s32 temp_a1;
+    s32 temp_a2;
 
-    temp_s1 = func_002B8B28(1);
-    func_002B8B48(arg0, 1);
-    return temp_s1;
+    func_0014A1F0(arg0, &D_002D2CC0, 0x16A9);
+    temp_a1 = M2C_FIELD(arg0, s32 *, 0x14);
+    if ((temp_a1 == -1) || (temp_a2 = M2C_FIELD(arg0, s32 *, 0x10), ((temp_a2 & 1) != 0))) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s8 *, 9) == 2) {
+        if ((temp_a1 >= 0x7080) && (temp_a1 < 0x8340) && (temp_a2 & 4)) {
+            M2C_FIELD(arg0, s16 *, 0xC) = 0x400;
+            return;
+        }
+        M2C_FIELD(arg0, s16 *, 0xC) = 0x1000;
+    }
 }

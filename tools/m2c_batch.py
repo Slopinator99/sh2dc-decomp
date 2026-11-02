@@ -4,6 +4,7 @@
   m2c_batch.py ID...           ids are 8-hex function addresses
   m2c_batch.py --zero          the ids in build/_zero_ids.txt
   --ctx                        also try m2c with build/m2c_ctx.h (tools/m2c_ctx.py) as context
+  --rewrite                    on a miss, also try tools/passthru.py and tools/narrow.py rewrites
 
 m2c is used as a local helper only; every result is accepted only if the compiled object is byte-identical.
 Matches are written to src/main, near misses (score <= 16) to src/nonmatching with a CC header.
@@ -213,6 +214,15 @@ def main():
                     break
             if hit:
                 break
+        if not hit and best and "--rewrite" in sys.argv:
+            # rewrites m2c gets wrong: arguments passed through to calls, s64 parameters that were ints
+            import narrow, passthru
+            name = "func_" + a
+            for v in passthru.variants(best[2], name) + narrow.variants(best[2], name):
+                o = P.compile_src(v, best[1] if MWCC else "gcc:" + best[1], tmp)
+                if o and P.score(o, int(a, 16)) == 0 and len(P.elf_text(str(o))[0]) == orig_size(a):
+                    hit, text = best[1], v
+                    break
         if hit:
             done += 1
             print(a, "OK", hit, flush=True)

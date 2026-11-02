@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 M2C_UNK func_002B6AE8();
 
 void func_002B7530(s32 arg0) {
-    func_002B6AE8(1);
+    func_002B6AE8(arg0, 1);
     func_002B6AE8(arg0, 8);
     func_002B6AE8(arg0, 1);
     func_002B6AE8(arg0, 7);
