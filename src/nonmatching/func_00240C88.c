@@ -1,3 +1,4 @@
+/* CC: ee-gcc -O2 -G0 */
 int func_00240C88(int *a0, int a1) {
     int a = a0[2];
     int b = a0[1];

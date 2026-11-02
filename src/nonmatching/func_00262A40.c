@@ -1,3 +1,4 @@
+/* CC: ee-gcc -O2 -G0 */
 extern int D_0120D9C0[];
 void func_002662F0();
 

@@ -1,3 +1,4 @@
+/* CC: ee-gcc -O2 -G8 */
 extern char *D_011F5C50;
 
 int func_002412A0(void) {

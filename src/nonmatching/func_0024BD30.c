@@ -1,3 +1,4 @@
+/* CC: ee-gcc -O2 -G0 */
 int func_0024B160();
 
 int func_0024BD30(int a0, int a1) {
