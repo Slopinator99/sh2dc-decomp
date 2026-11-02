@@ -12,9 +12,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_1BDA40();
+s32 func_1F0D00(f32, s32);
+M2C_UNK func_2145D0();
+extern s32 D_01F27E74;
 
-s32 func_01F25FF0(void) {
-    func_1BDA40(0, -1, 0xEA61, 0);
+s32 func_01F25B10(void) {
+    s8 *temp_v0;
+
+    temp_v0 = (signed char *)(*(volatile s32 *)0x3FF780);
+    M2C_FIELD(temp_v0, f32 *, 0x164) = M2C_FIELD(temp_v0, f32 *, 0x168);
+    func_1F0D00(0.0f, 1);
+    D_01F27E74 = 0xE;
+    func_2145D0();
     return 1;
 }
