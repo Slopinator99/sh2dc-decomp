@@ -28,7 +28,7 @@ def region_functions(lo, hi, mwcc=False):
         a, size = m.group(1), int(m.group(2), 16)
         if (int(a, 16) < GCC_START if mwcc else int(a, 16) >= GCC_START) and lo <= size <= hi and a not in matched and a not in parked:
             end = txt.find("endlabel func_" + a, m.end())
-            if "paddub" in txt[m.end():end]:   # mwcc's move idiom: not gcc code
+            if not mwcc and "paddub" in txt[m.end():end]:   # mwcc's move idiom: not gcc code
                 continue
             out.append((size, a))
     return sorted(out)

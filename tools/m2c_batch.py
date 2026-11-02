@@ -3,6 +3,7 @@
 
   m2c_batch.py ID...           ids are 8-hex function addresses
   m2c_batch.py --zero          the ids in build/_zero_ids.txt
+  --ctx                        also try m2c with build/m2c_ctx.h (tools/m2c_ctx.py) as context
 
 m2c is used as a local helper only; every result is accepted only if the compiled object is byte-identical.
 Matches are written to src/main, near misses (score <= 16) to src/nonmatching with a CC header.
@@ -49,6 +50,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 """
 
 
+# the context minus its typedef lines (PRELUDE has those)
+_ctx = ROOT / "build/m2c_ctx.h"
+CTX = "\n".join(_ctx.read_text().split("\n")[3:]) if _ctx.exists() else ""
+
+
 def asm_text():
     return (ROOT / ("asm/ntsc-u/overlays/%s/text.s" % OVL if OVL else "asm/ntsc-u/text.s")).read_text()
 
@@ -82,9 +88,11 @@ def run_m2c(a, tmp, extra=()):
 def variants(a):
     """m2c option sets that change the shape of the C it emits (conditions, variable reuse, gotos)."""
     v = [[]]
-    if "--variants" not in sys.argv:
+    if "--variants" not in sys.argv and "--ctx" not in sys.argv:
         return v
     regs = sorted(set(re.findall(r"\$(s[0-7])\b", asm_of(a))))
+    if "--ctx" in sys.argv:
+        return [[], ["--context", "build/m2c_ctx.h"]]
     v += [["--no-andor"], ["--gotos-only"]]
     if regs:
         v += [["--reg-vars", ",".join(regs)], ["--no-andor", "--reg-vars", ",".join(regs)]]
@@ -131,18 +139,21 @@ def main():
         outs = []
         for extra in variants(a):
             o_ = run_m2c(a, tmp, extra)
-            if o_ and o_ not in outs:
-                outs.append(o_)
+            if o_ and o_ not in [x for x, _ in outs]:
+                outs.append((o_, "--context" in extra))
         if not outs:
             print(a, "m2c-fail", flush=True)
             continue
         fs = frame_size(a)
         best, hit = None, None
-        for c in outs:
+        for c, ctx in outs:
             sizes = [None] if not re.search(r"\bsp\b", c) else [fs - k for k in (16, 24, 32, 40, 48, 64) if fs - k > 0]
             widths = ["s32"] if not re.search(r"(^\s*|= |\(|, )\*(0x|\()", c, flags=re.M) else ["s32", "s8", "s16"]
             for fr, wd in [(f, w) for f in sizes for w in widths]:
                 text = clean(c, fr, wd)
+                if ctx:
+                    # m2c leaves out declarations it found in the context, so the compile needs them
+                    text = PRELUDE + CTX + text[len(PRELUDE):]
                 for fl in FLAGS:
                     o = P.compile_src(text, fl if MWCC else "gcc:" + fl, tmp)
                     if not o:
