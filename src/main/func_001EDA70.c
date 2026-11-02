@@ -17,5 +17,5 @@ M2C_UNK func_0028FA10();
 
 s32 func_001EDA70(void) {
     func_0028FA10(2);
-    return func_001ED970() == 0;
+    return !func_001ED970();
 }
