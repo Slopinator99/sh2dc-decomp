@@ -176,6 +176,19 @@ def mw_fix(text, tmp, rounds=6):
     return text
 
 
+def parked_score(a, tmp):
+    """score of the near-miss file already parked for this function (a large number if there is none): a new
+    attempt replaces it only when closer, so permuter or hand improvements are not overwritten"""
+    p = DST_NM / ("func_%s.c" % a)
+    if not p.exists():
+        return 1 << 30
+    t = p.read_text()
+    m = re.match(r"/\* (CC: ee-gcc|CFLAGS:) (.*?) \*/", t)
+    fl = ("gcc:" + m.group(2) if m.group(1).startswith("CC") else m.group(2)) if m else ("-O2,p" if MWCC else "gcc:-O2 -G8")
+    o = P.compile_src(t, fl, tmp)
+    return P.score(o, int(a, 16)) if o else 1 << 30
+
+
 def header(fl):
     """first line telling the Makefile which compiler and flags the file needs (mwcc -O2,p needs none)"""
     if not MWCC:
@@ -255,7 +268,7 @@ def main():
                 (DST_OK / ("func_%s.c" % a)).write_text(header(hit) + text)
         elif best:
             print(a, "score", best[0], best[1], flush=True)
-            if best[0] <= 16 and "--park" in sys.argv:
+            if best[0] <= 16 and "--park" in sys.argv and best[0] < parked_score(a, tmp):
                 (DST_NM / ("func_%s.c" % a)).write_text(header(best[1]) + best[2])
         else:
             print(a, "no-compile", flush=True)
