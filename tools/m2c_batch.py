@@ -103,6 +103,7 @@ def clean(c, frame=None, width="s32"):
     """frame: size of the stack array that stands in for m2c's bare `sp` (None: leave as is)."""
     c = re.sub(r"^(\S+ \w+)\([^)]*\);", lambda m: m.group(1) + "();" if "(" in m.group(0) else m.group(0), c, flags=re.M)
     c = c.replace("s128", "long long")
+    c = re.sub(r"\bvoid \*", "s8 *", c)   # m2c does byte arithmetic on void * (a gcc extension mwcc rejects)
     c = re.sub(r"&(\w+) \| ", r"(s32)&\1 | ", c)
     c = re.sub(r"\*(0x[0-9A-Fa-f]+)\b", r"*(volatile %s *)\1" % width, c)
     c = re.sub(r"(^\s*|= |\(|, )\*\(([\w ]+ [+-] [\w ]+)\)", lambda m: "%s*(%s *)(%s)" % (m.group(1), width, m.group(2)), c, flags=re.M)
@@ -114,6 +115,39 @@ def clean(c, frame=None, width="s32"):
 def frame_size(a):
     m = re.search(r"addiu\s+\$sp, \$sp, -(0x[0-9A-Fa-f]+|\d+)", asm_of(a))
     return int(m.group(1), 0) if m else 0
+
+
+# for compiling, prototypes lose their parameter lists unless a float is involved: m2c's argument types are guesses
+# (an int where the callee takes a pointer), and mwcc rejects those conversions in C; the call code is the same
+CTX_C = re.sub(r"^(?!extern)([^\n(]*\bfunc_[0-9A-F]{8})\(([^)\n]*)\);$",
+               lambda m: m.group(0) if re.search(r"float|double|f32|f64", m.group(0)) else m.group(1) + "();",
+               CTX, flags=re.M)
+
+
+def mw_fix(text, tmp, rounds=6):
+    """Compile with mwcc and add casts where it rejects an implicit int/pointer conversion in an assignment or return."""
+    c, o = tmp / "fix.c", tmp / "fix.o"
+    for _ in range(rounds):
+        c.write_text(text)
+        r = subprocess.run(["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", "-O2,p",
+                            "-c", str(c), "-o", str(o)], capture_output=True, text=True)
+        m = re.search(r"#\s+(\d+): .*\n#\s+Error:\s*\^+\n#\s+illegal implicit conversion from '[^']*' to\s*(?:\n#\s+)?'([^']*)'",
+                      r.stdout + r.stderr)
+        if not m:
+            return text
+        lines = text.split("\n")
+        n, ty = int(m.group(1)) - 1, m.group(2)
+        if not 0 <= n < len(lines):
+            return text
+        l = lines[n]
+        f = re.sub(r"^(\s*(?:[^=;]*[^=!<>+\-*/%&|^])= )(.+);$", lambda x: "%s(%s)(%s);" % (x.group(1), ty, x.group(2)), l)
+        if f == l:
+            f = re.sub(r"^(\s*return )(.+);$", lambda x: "%s(%s)(%s);" % (x.group(1), ty, x.group(2)), l)
+        if f == l:
+            return text
+        lines[n] = f
+        text = "\n".join(lines)
+    return text
 
 
 def header(fl):
@@ -160,7 +194,9 @@ def main():
                 text = clean(c, fr, wd)
                 if ctx:
                     # m2c leaves out declarations it found in the context, so the compile needs them
-                    text = PRELUDE + CTX + text[len(PRELUDE):]
+                    text = PRELUDE + CTX_C + text[len(PRELUDE):]
+                if MWCC:
+                    text = mw_fix(text, tmp)
                 for fl in FLAGS:
                     o = P.compile_src(text, fl if MWCC else "gcc:" + fl, tmp)
                     if not o:
