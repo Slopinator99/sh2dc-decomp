@@ -116,6 +116,13 @@ def frame_size(a):
     return int(m.group(1), 0) if m else 0
 
 
+def header(fl):
+    """first line telling the Makefile which compiler and flags the file needs (mwcc -O2,p needs none)"""
+    if not MWCC:
+        return "/* CC: ee-gcc %s */\n" % fl
+    return "" if fl == "-O2,p" else "/* CFLAGS: %s */\n" % fl
+
+
 def main():
     ids = [x for x in sys.argv[1:] if re.fullmatch(r"[0-9A-F]{8}", x) or x == "--zero"]
     if OVL:
@@ -174,11 +181,11 @@ def main():
             done += 1
             print(a, "OK", hit, flush=True)
             if "--install" in sys.argv:
-                (DST_OK / ("func_%s.c" % a)).write_text(("" if MWCC else "/* CC: ee-gcc %s */\n" % hit) + text)
+                (DST_OK / ("func_%s.c" % a)).write_text(header(hit) + text)
         elif best:
             print(a, "score", best[0], best[1], flush=True)
             if best[0] <= 16 and "--park" in sys.argv:
-                (DST_NM / ("func_%s.c" % a)).write_text(("" if MWCC else "/* CC: ee-gcc %s */\n" % best[1]) + best[2])
+                (DST_NM / ("func_%s.c" % a)).write_text(header(best[1]) + best[2])
         else:
             print(a, "no-compile", flush=True)
     print("matched", done, "of", len(ids))

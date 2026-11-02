@@ -1,3 +1,4 @@
+typedef int u128 __attribute__((mode(TI)));
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,12 +14,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 void func_0023C6E8(void *arg0) {
-    M2C_FIELD(arg0, long long *, 0) = 0;
-    M2C_FIELD(arg0, long long *, 0x10) = 0;
-    M2C_FIELD(arg0, long long *, 0x20) = 0;
-    M2C_FIELD(arg0, long long *, 0x30) = 0;
-    M2C_FIELD(arg0, long long *, 0x40) = 0;
-    M2C_FIELD(arg0, long long *, 0x50) = 0;
-    M2C_FIELD(arg0, long long *, 0x60) = 0;
-    M2C_FIELD(arg0, long long *, 0x70) = 0;
+    M2C_FIELD(arg0, u128 *, 0) = 0;
+    M2C_FIELD(arg0, u128 *, 0x10) = 0;
+    M2C_FIELD(arg0, u128 *, 0x20) = 0;
+    M2C_FIELD(arg0, u128 *, 0x30) = 0;
+    M2C_FIELD(arg0, u128 *, 0x40) = 0;
+    M2C_FIELD(arg0, u128 *, 0x50) = 0;
+    M2C_FIELD(arg0, u128 *, 0x60) = 0;
+    M2C_FIELD(arg0, u128 *, 0x70) = 0;
 }
