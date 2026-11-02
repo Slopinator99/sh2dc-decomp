@@ -2805,7 +2805,7 @@ void func_001697E0(void *arg0, s32 arg1) {
         if (arg1 == 0x1C) {
             M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0x10) | 0x8000;
         }
-        func_00149FE0(arg0, arg1, *(D_002D3E50 + (arg1 * 4)));
+        func_00149FE0(arg0, arg1, *(u16 *)(arg1 * 4 + (u32)&D_002D3E50));
         if (arg1 == 0x1C) {
             M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0x10) & 0xFFFF7FFF;
         }
