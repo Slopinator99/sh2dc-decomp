@@ -12,8 +12,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-M2C_UNK func_002B6778(M2C_UNK);
+M2C_UNK func_002B6778();
 
-void func_002B5630(void) {
-    func_002B6778(3);
+void func_002B5630(s32 a0) {
+    s32 *p = &a0;
+    func_002B6778(a0, 3);
 }
