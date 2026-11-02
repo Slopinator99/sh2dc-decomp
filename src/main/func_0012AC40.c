@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern M2C_UNK D_00451710;
 extern void *D_011377A0;
 
-void func_0012AC40(void) {
-    M2C_UNK (*temp_v1_2)(M2C_UNK *);
+void func_0012AC40(s32 a0) {
+    M2C_UNK (*temp_v1_2)();
     void *temp_v1;
 
     if (D_011377A0 != NULL) {
         temp_v1 = M2C_FIELD(D_011377A0, void **, 0x34);
         if (temp_v1 != NULL) {
-            temp_v1_2 = M2C_FIELD(temp_v1, M2C_UNK (**)(M2C_UNK *), 0xC);
+            temp_v1_2 = M2C_FIELD(temp_v1, M2C_UNK (**)(), 0xC);
             if (temp_v1_2 != NULL) {
-                temp_v1_2(&D_00451710);
+                temp_v1_2(a0, &D_00451710);
             }
         }
     }

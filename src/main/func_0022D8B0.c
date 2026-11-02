@@ -2792,6 +2792,6 @@ M2C_UNK func_0029AF08();
 extern M2C_UNK D_003776F0;
 extern M2C_UNK D_003C8A38;
 
-void func_0022D8B0(s64 arg0) {
-    func_0029AF08(D_011F3300 + 0x2B9D4, &D_003C8A38, &D_003776F0, ((arg0 << 0x38) >> 0x38) + 1);
+void func_0022D8B0(s32 arg0) {
+    func_0029AF08(D_011F3300 + 0x2B9D4, &D_003C8A38, &D_003776F0, (s8)arg0 + 1);
 }
