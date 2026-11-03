@@ -60,8 +60,10 @@ This project builds on the work of the decompilation community. Thanks to:
 - [m2c](https://github.com/matt-kempster/m2c) and [decomp-permuter](https://github.com/simonlindholm/decomp-permuter), used as local helpers
 - [sh2_source](https://github.com/Palm-Studios/sh2_source) and [Sparagas/Silent-Hill](https://github.com/Sparagas/Silent-Hill)
   for the dwarf2cpp dumps of the Silent Hill 2 beta debug symbols (function names, signatures and types; read from a
-  local clone by `tools/sym_import.py` and `tools/dump_types.py`). Only the derived name map
-  (`config/ntsc-u/symbol_names.txt`: original function and variable names and source files) is committed; types and
+  local clone by `tools/sym_import.py` and `tools/dump_types.py`). Committed from them: the derived name map
+  (`config/ntsc-u/symbol_names.txt`: original function and variable names and source files), the real names used in
+  the C code, and, in C files written by m2c with the generated types header, the struct/union/enum definitions and
+  prototypes those functions use (`tools/trim_ctx.py` keeps only what each file needs). The full generated header and
   everything else from the dumps stay in the git-ignored `build/`
 - [sh23ds](https://github.com/ankushKun/sh23ds), whose research notes pointed to those dumps
 

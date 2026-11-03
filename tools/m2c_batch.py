@@ -191,6 +191,14 @@ def parked_score(a, tmp):
     return P.score(o, int(a, 16)) if o else 1 << 30
 
 
+def small(text):
+    """keep only the context declarations the function uses (tools/trim_ctx.py): installed files must not carry the
+    whole generated header (2688 types from the beta debug symbols)"""
+    import trim_ctx
+    t = trim_ctx.trim(text)
+    return t if t is not None else text
+
+
 def header(fl):
     """first line telling the Makefile which compiler and flags the file needs (mwcc -O2,p needs none)"""
     if not MWCC:
@@ -267,11 +275,11 @@ def main():
             done += 1
             print(a, "OK", hit, flush=True)
             if "--install" in sys.argv:
-                (DST_OK / ("func_%s.c" % a)).write_text(header(hit) + text)
+                (DST_OK / ("func_%s.c" % a)).write_text(header(hit) + small(text))
         elif best:
             print(a, "score", best[0], best[1], flush=True)
             if best[0] <= PARK_MAX and "--park" in sys.argv and best[0] < parked_score(a, tmp):
-                (DST_NM / ("func_%s.c" % a)).write_text(header(best[1]) + best[2])
+                (DST_NM / ("func_%s.c" % a)).write_text(header(best[1]) + small(best[2]))
         else:
             print(a, "no-compile", flush=True)
     print("matched", done, "of", len(ids))
