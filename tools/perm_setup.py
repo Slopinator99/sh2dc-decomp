@@ -35,6 +35,17 @@ def asm_of(text_s, name):
     return "\n".join(out) + "\nendlabel %s\n" % name
 
 
+def inline_includes(text, seen=()):
+    """decomp-permuter preprocesses base.c in its own directory, where include/ is not on the path: paste our
+    headers in (once each)"""
+    def rep(m):
+        p = ROOT / "include" / m.group(1)
+        if not p.exists() or m.group(1) in seen:
+            return m.group(0) if not p.exists() else ""
+        return inline_includes(p.read_text(), seen + (m.group(1),))
+    return re.sub(r'^#include "([^"]+)"\s*$', rep, text, flags=re.M)
+
+
 def setup(c):
     c = Path(c).resolve()
     name = c.stem
@@ -42,7 +53,7 @@ def setup(c):
     text_s = ROOT / ("asm/ntsc-u/overlays/%s/text.s" % ovl if ovl else "asm/ntsc-u/text.s")
     d = PERM_DIR / (((ovl + "_") if ovl else "") + name)
     d.mkdir(parents=True, exist_ok=True)
-    src = c.read_text()
+    src = inline_includes(c.read_text())
     (d / "base.c").write_text(src)
     # after tools/apply_names.py --code the C defines the real name; the target object has to use the same one
     cname = name
