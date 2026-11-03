@@ -12,13 +12,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void sh2gfw_Check_ClipOKChar();
 
-void sh2gfw_Check_ClipOKChar(void) {
-    s16 temp_v1;
+int sh2gfw_Check_ClipOKChar(void *sp) {
+    s16 id = *(s16 *)((s8 *)sp + 0x10);
+    int r;
 
-    temp_v1 = M2C_FIELD(M2C_ERROR(/* Read from unset register $a0 */), s16 *, 0x10);
-    if ((temp_v1 != 0x571) && (temp_v1 != 0x517) && (temp_v1 != 0x30B) && (temp_v1 != 0x301) && (temp_v1 != 0x30C) && (temp_v1 != 0x313) && (temp_v1 != 0x30F) && (temp_v1 != 0x311) && (temp_v1 != 0x310) && (temp_v1 != 0x312) && (temp_v1 != 0x10B)) {
-
+    if (id == 0x571 || id == 0x517 || id == 0x30B || id == 0x301 || id == 0x30C || id == 0x313 || id == 0x30F || id == 0x311 || id == 0x310 || id == 0x312 || id == 0x10B) {
+        r = 0;
+    } else {
+        r = 1;
     }
+    return r;
 }

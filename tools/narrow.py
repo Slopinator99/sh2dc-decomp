@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / "tools"))
 import perm_batch as B
+import apply_names
 
 CAST = {"0x38": "s8", "0x30": "s16", "0x20": "s32"}
 
@@ -78,7 +79,8 @@ def main():
         sorted(Path("src/nonmatching").glob("func_*.c")) + sorted(Path("src/overlays_nonmatching").glob("*/func_*.c"))
     n = 0
     for c in files:
-        for v in variants(c.read_text(), c.stem):
+        t0 = c.read_text()
+        for v in variants(t0, apply_names.c_name(t0, c.stem)):
             if B.verify(c.resolve(), v):
                 ovl = c.parent.name if c.parent.parent.name == "overlays_nonmatching" else None
                 dst = Path("src/overlays") / ovl if ovl else Path("src/main")

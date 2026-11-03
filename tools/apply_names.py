@@ -49,6 +49,13 @@ def code_names():
     return out
 
 
+def c_name(text, stem):
+    """the name a C file defines for func_XXXXXXXX: the real name after rename_code, else the func_ name"""
+    if re.search(r"\b%s\s*\(" % stem, text):
+        return stem
+    return code_names().get(int(stem[5:], 16), (stem, stem))[1]
+
+
 def rename_code():
     """func_XXXXXXXX / D_XXXXXXXX -> real names in src/main and src/nonmatching (main-executable code only)"""
     names = {old: new for old, new in code_names().values()}
