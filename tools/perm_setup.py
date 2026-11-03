@@ -44,7 +44,12 @@ def setup(c):
     d.mkdir(parents=True, exist_ok=True)
     src = c.read_text()
     (d / "base.c").write_text(src)
-    (d / "target.s").write_text(PRELUDE + "\n.text\n" + asm_of(text_s, name))
+    # after tools/apply_names.py --code the C defines the real name; the target object has to use the same one
+    cname = name
+    if not re.search(r"\b%s\s*\(" % name, src):
+        import apply_names
+        cname = apply_names.code_names().get(int(name[5:], 16), (name, name))[1]
+    (d / "target.s").write_text(PRELUDE + "\n.text\n" + asm_of(text_s, name).replace(name, cname))
     subprocess.run([str(AS), "-EL", "-march=r5900", "-mabi=eabi", "-G=0", str(d / "target.s"), "-o", str(d / "target.o")], check=True)
     m = re.match(r"/\* CC: ee-gcc (.*?) \*/", src)
     if m:
@@ -59,7 +64,7 @@ def setup(c):
     cmd = cmd.replace('"$1"', '"$IN"').replace('"$3"', '"$OUT"')
     (d / "compile.sh").write_text('#!/bin/bash\nIN=$(realpath "$1"); OUT=$(realpath -m "$3")\n' + cmd + "\n")
     (d / "compile.sh").chmod(0o755)
-    (d / "settings.toml").write_text('func_name = "%s"\ncompiler_type = "%s"\nobjdump_command = "%s -drz"\n' % (name, ctype, OBJDUMP))
+    (d / "settings.toml").write_text('func_name = "%s"\ncompiler_type = "%s"\nobjdump_command = "%s -drz"\n' % (cname, ctype, OBJDUMP))
     print(d)
 
 
