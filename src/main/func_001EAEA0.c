@@ -12,9 +12,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern s32 D_011812D8;
+extern s64 D_011812D8;
 
 s32 func_001EAEA0(void) {
+    s32 r = D_011812D8;
+
     D_011812D8 = 0;
-    return D_011812D8;
+    return r;
 }
