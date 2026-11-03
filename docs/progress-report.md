@@ -4,9 +4,9 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **2504 / 5448 functions (46.0%)**, 0x52e34 / 0x1bbb00 bytes of code (18.7%).
-Of these, 1890 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
-Overlays: 60 files, 718 functions, 257 matched (35.8%); `tools/link_overlay.py --all` proves them.
+Main executable (SLUS_202.28): **2508 / 5448 functions (46.0%)**, 0x53524 / 0x1bbb00 bytes of code (18.8%).
+Of these, 1894 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
+Overlays: 60 files, 718 functions, 260 matched (36.2%); `tools/link_overlay.py --all` proves them.
 
 ## By function size
 
@@ -14,8 +14,8 @@ Overlays: 60 files, 718 functions, 257 matched (35.8%); `tools/link_overlay.py -
 |---|---:|---:|---:|
 | <= 16 bytes | 478 | 478 | 0 |
 | 17-64 bytes | 1163 | 973 | 190 |
-| 65-256 bytes | 2067 | 800 | 1267 |
-| 257 bytes - 1 KB | 1364 | 196 | 1168 |
+| 65-256 bytes | 2067 | 801 | 1266 |
+| 257 bytes - 1 KB | 1364 | 199 | 1165 |
 | > 1 KB | 376 | 57 | 319 |
 
 ## By address range (64 KB)
@@ -28,20 +28,20 @@ Overlays: 60 files, 718 functions, 257 matched (35.8%); `tools/link_overlay.py -
 | 0x130000-0x140000 | 181 | 114 (63.0%) | 56.7% |
 | 0x140000-0x150000 | 240 | 153 (63.8%) | 38.8% |
 | 0x150000-0x160000 | 152 | 66 (43.4%) | 35.2% |
-| 0x160000-0x170000 | 145 | 56 (38.6%) | 25.6% |
+| 0x160000-0x170000 | 145 | 57 (39.3%) | 26.8% |
 | 0x170000-0x180000 | 202 | 106 (52.5%) | 32.0% |
 | 0x180000-0x190000 | 247 | 125 (50.6%) | 14.7% |
 | 0x190000-0x1a0000 | 192 | 82 (42.7%) | 23.4% |
-| 0x1a0000-0x1b0000 | 153 | 69 (45.1%) | 38.9% |
+| 0x1a0000-0x1b0000 | 153 | 70 (45.8%) | 39.1% |
 | 0x1b0000-0x1c0000 | 117 | 45 (38.5%) | 22.9% |
 | 0x1c0000-0x1d0000 | 261 | 153 (58.6%) | 20.6% |
-| 0x1d0000-0x1e0000 | 87 | 34 (39.1%) | 14.9% |
+| 0x1d0000-0x1e0000 | 87 | 35 (40.2%) | 15.4% |
 | 0x1e0000-0x1f0000 | 100 | 48 (48.0%) | 11.9% |
 | 0x1f0000-0x200000 | 73 | 32 (43.8%) | 6.8% |
 | 0x200000-0x210000 | 175 | 95 (54.3%) | 25.5% |
 | 0x210000-0x220000 | 218 | 95 (43.6%) | 23.8% |
 | 0x220000-0x230000 | 133 | 40 (30.1%) | 7.4% |
-| 0x230000-0x240000 | 98 | 28 (28.6%) | 3.5% |
+| 0x230000-0x240000 | 98 | 29 (29.6%) | 4.3% |
 | 0x240000-0x250000 | 233 | 91 (39.1%) | 8.0% |
 | 0x250000-0x260000 | 220 | 93 (42.3%) | 10.2% |
 | 0x260000-0x270000 | 180 | 54 (30.0%) | 9.2% |
