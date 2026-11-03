@@ -4,8 +4,8 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **2533 / 5448 functions (46.5%)**, 0x553a0 / 0x1bbb00 bytes of code (19.2%).
-Of these, 1919 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
+Main executable (SLUS_202.28): **2534 / 5448 functions (46.5%)**, 0x553b4 / 0x1bbb00 bytes of code (19.2%).
+Of these, 1920 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
 Overlays: 60 files, 718 functions, 266 matched (37.0%); `tools/link_overlay.py --all` proves them.
 
 ## By function size
@@ -13,7 +13,7 @@ Overlays: 60 files, 718 functions, 266 matched (37.0%); `tools/link_overlay.py -
 | size | total | matched | left |
 |---|---:|---:|---:|
 | <= 16 bytes | 478 | 478 | 0 |
-| 17-64 bytes | 1163 | 982 | 181 |
+| 17-64 bytes | 1163 | 983 | 180 |
 | 65-256 bytes | 2067 | 811 | 1256 |
 | 257 bytes - 1 KB | 1364 | 202 | 1162 |
 | > 1 KB | 376 | 60 | 316 |
@@ -31,7 +31,7 @@ Overlays: 60 files, 718 functions, 266 matched (37.0%); `tools/link_overlay.py -
 | 0x160000-0x170000 | 145 | 58 (40.0%) | 27.0% |
 | 0x170000-0x180000 | 202 | 106 (52.5%) | 32.0% |
 | 0x180000-0x190000 | 247 | 126 (51.0%) | 14.9% |
-| 0x190000-0x1a0000 | 192 | 82 (42.7%) | 23.4% |
+| 0x190000-0x1a0000 | 192 | 83 (43.2%) | 23.5% |
 | 0x1a0000-0x1b0000 | 153 | 73 (47.7%) | 41.4% |
 | 0x1b0000-0x1c0000 | 117 | 48 (41.0%) | 28.5% |
 | 0x1c0000-0x1d0000 | 261 | 155 (59.4%) | 20.8% |
@@ -55,5 +55,5 @@ Overlays: 60 files, 718 functions, 266 matched (37.0%); `tools/link_overlay.py -
 
 ## Smallest unmatched functions
 
-`func_001757A0` (0x14), `func_001758C0` (0x14), `func_001912A0` (0x14), `func_0025B3D0` (0x14), `func_00295050` (0x14), `func_002A9998` (0x14), `func_002A9AD8` (0x14), `func_002BC8F0` (0x14), `func_002BCD78` (0x14), `func_00172790` (0x18), `func_00183E30` (0x18), `func_0019CEB0` (0x18), `func_001A61B0` (0x18), `func_001A61D0` (0x18), `func_001E9DC0` (0x18), `func_001EAEA0` (0x18), `func_0027D790` (0x18), `func_0027FC90` (0x1c), `func_002A4278` (0x1c), `func_002ABBE0` (0x1c)
+`func_001757A0` (0x14), `func_001758C0` (0x14), `func_0025B3D0` (0x14), `func_00295050` (0x14), `func_002A9998` (0x14), `func_002A9AD8` (0x14), `func_002BC8F0` (0x14), `func_002BCD78` (0x14), `func_00172790` (0x18), `func_00183E30` (0x18), `func_0019CEB0` (0x18), `func_001A61B0` (0x18), `func_001A61D0` (0x18), `func_001E9DC0` (0x18), `func_001EAEA0` (0x18), `func_0027D790` (0x18), `func_0027FC90` (0x1c), `func_002A4278` (0x1c), `func_002ABBE0` (0x1c), `func_002B8B28` (0x1c)
 
