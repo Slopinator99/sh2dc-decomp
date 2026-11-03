@@ -3,9 +3,9 @@ extern unsigned char D_003FF7F0;
 extern int D_003FF814;
 extern unsigned char D_003FFCB2;
 extern char D_003FFCB5;
-int func_00107660();
+int l_anime_flg_on();
 
-void func_00201C60(void) {
+void PlayerSetAttackWithWalkIsOk(void) {
     int a0;
     int t1;
     int c1;
@@ -16,7 +16,7 @@ void func_00201C60(void) {
     if (t1 == 28) goto L00201C88;
     if (a0 != 26) goto L00201CD8;
 L00201C88:
-    c1 = func_00107660(2);
+    c1 = l_anime_flg_on(2);
     if (c1 != 0) goto L00201CD8;
     t2 = D_003FF814;
     if ((t2 & 16) == 0) goto L00201CD8;

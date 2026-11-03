@@ -6,10 +6,10 @@ typedef struct S {
 
 extern int D_0064F9B0;
 
-S *func_00181740(void);
+S *sh2gfw_Get_FilterCommandParams(void);
 
-void func_001815C0(char a0) {
-    S *p = func_00181740();
+void sh2gfw_Set_FilterBlur(char a0) {
+    S *p = sh2gfw_Get_FilterCommandParams();
 
     D_0064F9B0 = 2;
     p->bB = a0;

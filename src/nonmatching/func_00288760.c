@@ -1,8 +1,8 @@
-extern int D_003A8570[];
+extern int _pMemroyBlock_Table[];
 
-int func_00288760(int a0) {
+int AllocateMemoryBlock_Release(int a0) {
     int r = 0;
-    int *p = &D_003A8570[a0];
+    int *p = &_pMemroyBlock_Table[a0];
     int v = *p;
 
     *p = 0;

@@ -13,19 +13,19 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_0018AEA0();
+s32 utilHeapMalloc();
 M2C_UNK func_001EA410();
 M2C_UNK func_00298670();
 extern M2C_UNK D_003C2100;
-extern s32 D_00588EE8;
+extern s32 EfctCtrl;
 
-s32 func_001408F0(s32 arg0) {
+s32 EfctMalloc(s32 arg0) {
     s32 temp_v0;
 
-    if (D_00588EE8 == 0) {
+    if (EfctCtrl == 0) {
         return 0;
     }
-    temp_v0 = func_0018AEA0(D_00588EE8, arg0);
+    temp_v0 = utilHeapMalloc(EfctCtrl, arg0);
     if (temp_v0 == 0) {
         func_001EA410(&D_003C2100);
     } else {

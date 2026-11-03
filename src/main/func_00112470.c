@@ -2,7 +2,7 @@
 extern char *D_003FF780;
 void func_002BDBB8();
 
-void func_00112470(int a0, unsigned a1) {
+void GetPlayerPartsMatrixForCameraCtrl(int a0, unsigned a1) {
     unsigned i;
     char *p = D_003FF780;
     char *q = *(char **)(p + 0xA0);

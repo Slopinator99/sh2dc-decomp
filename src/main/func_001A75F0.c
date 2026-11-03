@@ -3,15 +3,15 @@ extern char D_00E754B0[];
 extern char D_002D4AA0[];
 extern char D_002D60B0[];
 
-void func_00181F60(char *);
-void func_00195590(char *);
-void func_00181F90(char *);
-int func_00182040(void);
-void func_0018EF10(int);
+void sh2gfw_init_GSPACKMAN(char *);
+void sh2gfw_RotateTBuff(char *);
+void sh2gfw_setREF_gsctl(char *);
+int sh2gfw_setEND_gsctl(void);
+void d1cSend(int);
 
-void func_001A75F0(void) {
-    func_00181F60(D_00E754B0);
-    func_00195590(D_002D4AA0);
-    func_00181F90(D_002D60B0);
-    func_0018EF10(func_00182040());
+void gs_loppstart_init(void) {
+    sh2gfw_init_GSPACKMAN(D_00E754B0);
+    sh2gfw_RotateTBuff(D_002D4AA0);
+    sh2gfw_setREF_gsctl(D_002D60B0);
+    d1cSend(sh2gfw_setEND_gsctl());
 }

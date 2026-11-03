@@ -1,8 +1,8 @@
 /* HH_Class_Object_Initialize (src/Effect2/hh_class_object_execute.c, beta debug symbols, exact) */
-void func_0025C040(void);
-void func_0025C0A0(void);
+void HH_Effect_Object_MemoryBlock_Allocate(void);
+void HH_Effect_Object_AutoPost(void);
 
-void func_0024BDE0(void) {
-    func_0025C040();
-    func_0025C0A0();
+void HH_Class_Object_Initialize(void) {
+    HH_Effect_Object_MemoryBlock_Allocate();
+    HH_Effect_Object_AutoPost();
 }

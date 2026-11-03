@@ -1,11 +1,11 @@
 /* CFLAGS: -O0 */
 /* enEfctDrawSpray (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_002D34C0[];
+extern char sintable[];
 void func_00153F50(void);
-void func_00176040(void);
-void func_001760A0(void);
-asm void func_00154B80(void) {
+void spkOpenDGiftag(void);
+void spkCloseGiftag(void);
+asm void enEfctDrawSpray(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x60($sp)
     sq $s4, 0x50($sp)
@@ -158,7 +158,7 @@ asm void func_00154B80(void) {
     ori $a0, $a0, 0x8000
     addiu $a1, $zero, 0xE
     addiu $a3, $zero, 0x7
-    jal func_00176040
+    jal spkOpenDGiftag
     nop
     dsll32 $v1, $s0, 0
     dsra32 $v1, $v1, 0
@@ -261,7 +261,7 @@ asm void func_00154B80(void) {
     addiu $v0, $v1, 0x4
     andi $v0, $v0, 0xF
     sll $a1, $v0, 2
-    la $v0, D_002D34C0
+    la $v0, sintable
     addu $v0, $v0, $a1
     lwc1 $f0, 0x0($v0)
     mul.s $f1, $f20, $f0
@@ -270,20 +270,20 @@ asm void func_00154B80(void) {
     swc1 $f0, 0x80($sp)
     andi $v0, $v1, 0xF
     sll $a0, $v0, 2
-    la $v0, D_002D34C0
+    la $v0, sintable
     addu $v0, $v0, $a0
     lwc1 $f0, 0x0($v0)
     mul.s $f1, $f21, $f0
     lwc1 $f0, 0x74($sp)
     add.s $f0, $f0, $f1
     swc1 $f0, 0x84($sp)
-    la $v0, D_002D34C0
+    la $v0, sintable
     addu $v0, $v0, $a0
     lwc1 $f0, 0x0($v0)
     mul.s $f1, $f22, $f0
     lwc1 $f0, 0x60($s4)
     add.s $f2, $f0, $f1
-    la $v0, D_002D34C0
+    la $v0, sintable
     addu $v0, $v0, $a1
     lwc1 $f0, 0x0($v0)
     mul.s $f1, $f22, $f0
@@ -325,7 +325,7 @@ asm void func_00154B80(void) {
     slti $v0, $v1, 0x11
     .word 0x1440FFBA /* bnez $v0, .L00154F70 */
     nop
-    jal func_001760A0
+    jal spkCloseGiftag
     nop
     addiu $v1, $zero, 0x1
     .word 0x3C010059 /* lui $at, %hi(D_0058B4D3) */

@@ -4,10 +4,10 @@ typedef struct S {
     char b8;
 } S;
 
-S *func_00241150(int);
+S *Get_NowDrawEnvData(int);
 
-void func_0017C550(int a0) {
-    S *p = func_00241150(a0);
+void sh2gde_SetSpot_JmsOrBG(int a0) {
+    S *p = Get_NowDrawEnvData(a0);
 
     if (a0 != 0) {
         p->b8 = -1;

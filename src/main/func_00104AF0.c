@@ -5,7 +5,7 @@ typedef struct Link {
     int flag;
 } Link;
 
-void func_00104AF0(Link *p) {
+void sh_PJMS_ResetUntouchUnder(Link *p) {
     int i = 0;
 
     while (p->next != 0) {

@@ -2,10 +2,10 @@
 /* getRmat (src/Chacter/item_screen_obj.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D0950[];
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-asm void func_00103E90(void) {
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+asm void getRmat(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -31,19 +31,19 @@ asm void func_00103E90(void) {
     sqc2 $vf6, 0x0($s0)
     paddub $a1, $s0, $zero
     lwc1 $f12, 0x8($a3)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $v0, $sp, 0x20
     paddub $a0, $s0, $zero
     paddub $a1, $s0, $zero
     lwc1 $f12, 0x4($v0)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $v0, $sp, 0x20
     paddub $a0, $s0, $zero
     paddub $a1, $s0, $zero
     lwc1 $f12, 0x0($v0)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     lq $t0, 0x0($s0)
     lq $t1, 0x10($s0)

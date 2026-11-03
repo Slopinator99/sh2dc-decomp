@@ -4,18 +4,18 @@
 extern char D_002D2BC0[];
 extern char D_004C68C0[];
 extern char D_004C6950[];
-extern char D_004C6958[];
+extern char clswPerc[];
 extern char D_004C6970[];
 extern char D_004C6974[];
 extern char D_004C6980[];
 extern char D_004C6988[];
 extern char D_004C6990[];
 extern char D_004CA0C0[];
-void func_00134AC0(void);
-void func_00136370(void);
-void func_001364E0(void);
-void func_00175220(void);
-asm void func_00135920(void) {
+void clCheckSubColumnToColumn(void);
+void clAddCollectVector(void);
+void clCheckBg2Chara(void);
+void shAtan2(void);
+asm void clCollectCharaALL(void) {
     addiu $sp, $sp, -224
     sq $ra, 0x60($sp)
     sq $s5, 0x50($sp)
@@ -143,7 +143,7 @@ asm void func_00135920(void) {
     nop
     .word 0x4500000B /* bc1f .L00135B74 */
     nop
-    la $a1, D_004C6958
+    la $a1, clswPerc
     addu $a0, $a1, $a0
     addu $v1, $v1, $a0
     lwc1 $f1, 0x0($v1)
@@ -155,7 +155,7 @@ asm void func_00135920(void) {
     la $a1, D_004C6988
     addu $a1, $a1, $a0
     addu $a2, $v1, $a1
-    la $a1, D_004C6958
+    la $a1, clswPerc
     addu $a1, $a1, $a0
     addu $a1, $v1, $a1
     lwc1 $f1, 0x0($a2)
@@ -179,7 +179,7 @@ asm void func_00135920(void) {
     addu $a1, $v1, $a1
     lwc1 $f0, 0x0($a1)
     abs.s $f0, $f0
-    la $a1, D_004C6958
+    la $a1, clswPerc
     addu $a1, $a1, $a0
     addu $a1, $v1, $a1
     lwc1 $f1, 0x0($a1)
@@ -197,7 +197,7 @@ asm void func_00135920(void) {
     swc1 $f0, 0x18($s3)
     .word 0x10000009 /* b .L00135C60 */
     nop
-    la $a1, D_004C6958
+    la $a1, clswPerc
     addu $a0, $a1, $a0
     addu $v1, $v1, $a0
     lwc1 $f1, 0x0($v1)
@@ -302,7 +302,7 @@ asm void func_00135920(void) {
     nop
     .word 0x45000013 /* bc1f .L00135E54 */
     nop
-    la $v1, D_004C6958
+    la $v1, clswPerc
     addu $v1, $v1, $a2
     addu $v1, $a1, $v1
     lwc1 $f0, 0x0($v1)
@@ -329,12 +329,12 @@ asm void func_00135920(void) {
     subu $v0, $v0, $s0
     sll $a0, $v0, 5
     addu $v1, $a0, $v1
-    la $v0, D_004C6958
+    la $v0, clswPerc
     addu $v0, $v0, $a1
     addu $v0, $a0, $v0
     lwc1 $f12, 0x0($v1)
     lwc1 $f13, 0x0($v0)
-    jal func_00175220
+    jal shAtan2
     nop
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C24A0C8 /* lw $a0, %lo(D_004CA0C8)($at) */
@@ -363,7 +363,7 @@ asm void func_00135920(void) {
     .word 0x1060001E /* beqz $v1, .L00135F88 */
     nop
     paddub $a0, $s0, $zero
-    jal func_001364E0
+    jal clCheckBg2Chara
     nop
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C24A0C8 /* lw $a0, %lo(D_004CA0C8)($at) */
@@ -435,7 +435,7 @@ asm void func_00135920(void) {
     addiu $a0, $sp, 0x70
     addiu $a1, $s5, 0x10
     addiu $a2, $s3, 0x10
-    jal func_00134AC0
+    jal clCheckSubColumnToColumn
     nop
     .word 0x10400065 /* beqz $v0, .L001361F0 */
     nop
@@ -533,7 +533,7 @@ asm void func_00135920(void) {
     addu $v0, $v0, $v1
     addiu $a0, $v0, 0xC0
     addiu $a1, $sp, 0xB0
-    jal func_00136370
+    jal clAddCollectVector
     nop
     addiu $s1, $s1, 0x1
     nop
@@ -570,7 +570,7 @@ asm void func_00135920(void) {
     .word 0x1060001E /* beqz $v1, .L001362F0 */
     nop
     paddub $a0, $s0, $zero
-    jal func_001364E0
+    jal clCheckBg2Chara
     nop
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C24A0C8 /* lw $a0, %lo(D_004CA0C8)($at) */

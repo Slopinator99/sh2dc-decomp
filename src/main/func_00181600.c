@@ -2,11 +2,11 @@
 extern int D_0064F9B0;
 extern int D_0064F9B8;
 
-void func_00181740(void);
+void sh2gfw_Get_FilterCommandParams(void);
 
-void func_00181600(void) {
+void sh2gfw_Set_PauseRetain(void) {
     if (D_0064F9B0 != 0x17) {
-        func_00181740();
+        sh2gfw_Get_FilterCommandParams();
         D_0064F9B8 = D_0064F9B0;
         D_0064F9B0 = 0x17;
     }

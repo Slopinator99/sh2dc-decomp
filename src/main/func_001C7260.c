@@ -4,7 +4,7 @@ extern int D_0116A5F0;
 int func_001E9E20();
 int func_002A9060();
 
-void func_001C7260(void) {
+void WaitCmd(void) {
     int a0;
     int t1;
     int c1;

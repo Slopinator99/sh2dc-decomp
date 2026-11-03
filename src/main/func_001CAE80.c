@@ -1,7 +1,7 @@
 /* getopt_X (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
-extern int D_0058B528;
-extern void func_001CABE0(int, int);
+extern int execEnv_auto_exit_time;
+extern void getopt_int(int, int);
 
-void func_001CAE80(int p0) {
-    func_001CABE0(p0, D_0058B528);
+void getopt_X(int p0) {
+    getopt_int(p0, execEnv_auto_exit_time);
 }

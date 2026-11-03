@@ -5,14 +5,14 @@ extern char D_002D6CA0[];
 extern short D_00E55CD8;
 extern char D_00E55DA0[];
 extern char D_00E55D90[];
-int func_001119D0();
-int func_00111A00();
+int shGetJamesLightPos();
+int shGetJamesLightPosOriginal();
 int func_0017BB80();
 int func_0017BBB0();
 int func_0017BBE0();
 int func_002BDE38();
 
-void func_00184410(void) {
+void sh2gfw_Store_SpotLight(void) {
     int c1;
     int t1;
     int c2;
@@ -28,10 +28,10 @@ void func_00184410(void) {
     if (c1 == 0) goto L00184480;
     t1 = D_01101BA4;
     if (((t1 >> 6) & 1) == 0) goto L00184460;
-    c2 = func_00111A00(D_002D6CB0, D_002D6CA0);
+    c2 = shGetJamesLightPosOriginal(D_002D6CB0, D_002D6CA0);
     goto L001844B8;
 L00184460:
-    c3 = func_001119D0(D_002D6CB0, D_002D6CA0);
+    c3 = shGetJamesLightPos(D_002D6CB0, D_002D6CA0);
     goto L001844B8;
 L00184480:
     c4 = func_0017BBB0();

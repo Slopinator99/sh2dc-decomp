@@ -2,7 +2,7 @@
 /* SeCallPosDistance (src/sound/sh_sound.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_010F6E40[];
-asm void func_00199350(void) {
+asm void SeCallPosDistance(void) {
     addiu $sp, $sp, -32
     addiu $v1, $sp, 0x10
     lqc2 $vf4, 0x0($a0)

@@ -5,20 +5,20 @@ extern char D_002E3860[];
 extern char D_002E3880[];
 extern char D_002E3882[];
 extern char D_01144550[];
-void func_0011ED60(void);
-void func_00175B70(void);
-void func_001BAB40(void);
-void func_001BB4D0(void);
-void func_001BC860(void);
-void func_001BC940(void);
-void func_001BCBB0(void);
-void func_001BCF70(void);
-void func_001D8F40(void);
+void shCharacterGetSubCharacter(void);
+void shQzero(void);
+void DdsReadShort(void);
+void DramaDemoAnimationStart(void);
+void DdsPlayKey(void);
+void DdsPlayCamera(void);
+void DdsPlayLight(void);
+void DdsPlayCharacter(void);
+void CharaWorkCreate(void);
 void func_002984B8(void);
 void func_0029B438(void);
 void func_0029B7D0(void);
 void func_0029B988(void);
-asm void func_001BAF70(void) {
+asm void DramaDemoInit(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -52,7 +52,7 @@ asm void func_001BAF70(void) {
     addiu $v0, $v0, 0x10
     .word 0x3C010114 /* lui $at, %hi(D_01144548) */
     .word 0xAC224548 /* sw $v0, %lo(D_01144548)($at) */
-    jal func_001BAB40
+    jal DdsReadShort
     nop
     mtc1 $v0, $f0
     nop
@@ -136,7 +136,7 @@ asm void func_001BAF70(void) {
     la $v0, D_002E3882
     addu $v0, $v0, $v1
     lh $a1, 0x0($v0)
-    jal func_0011ED60
+    jal shCharacterGetSubCharacter
     nop
     sll $a0, $s0, 2
     la $v1, D_01144550
@@ -159,7 +159,7 @@ asm void func_001BAF70(void) {
     addiu $a2, $sp, 0x40
     addiu $a3, $sp, 0x50
     paddub $t0, $zero, $zero
-    jal func_001D8F40
+    jal CharaWorkCreate
     nop
     sll $a0, $s0, 2
     la $v1, D_01144550
@@ -186,12 +186,12 @@ asm void func_001BAF70(void) {
     .word 0x3C020114 /* lui $v0, %hi(D_01144570) */
     .word 0x24444570 /* addiu $a0, $v0, %lo(D_01144570) */
     addiu $a1, $zero, 0x360
-    jal func_00175B70
+    jal shQzero
     nop
     .word 0x3C020114 /* lui $v0, %hi(D_011448D0) */
     .word 0x244448D0 /* addiu $a0, $v0, %lo(D_011448D0) */
     addiu $a1, $zero, 0x360
-    jal func_00175B70
+    jal shQzero
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144500) */
     .word 0xAC204500 /* sw $zero, %lo(D_01144500)($at) */
@@ -217,7 +217,7 @@ asm void func_001BAF70(void) {
     .word 0xA4204510 /* sh $zero, %lo(D_01144510)($at) */
     .word 0x3C010114 /* lui $at, %hi(D_01144508) */
     .word 0xA4204508 /* sh $zero, %lo(D_01144508)($at) */
-    jal func_001BAB40
+    jal DdsReadShort
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144548) */
     .word 0x8C224548 /* lw $v0, %lo(D_01144548)($at) */
@@ -231,14 +231,14 @@ asm void func_001BAF70(void) {
     andi $v1, $v1, 0xFF
     .word 0x14600005 /* bnez $v1, .L001BB2F4 */
     nop
-    jal func_001BC860
+    jal DdsPlayKey
     nop
     .word 0x1000FFF1 /* b .L001BB2B4 */
     nop
     addiu $v0, $zero, 0x1
     .word 0x14620005 /* bne $v1, $v0, .L001BB310 */
     nop
-    jal func_001BC940
+    jal DdsPlayCamera
     nop
     .word 0x1000FFEA /* b .L001BB2B4 */
     nop
@@ -248,13 +248,13 @@ asm void func_001BAF70(void) {
     slt $at, $a0, $v0
     .word 0x10200005 /* beqz $at, .L001BB338 */
     nop
-    jal func_001BCBB0
+    jal DdsPlayLight
     nop
     .word 0x1000FFE0 /* b .L001BB2B4 */
     nop
     subu $v0, $v1, $v0
     addiu $a0, $v0, -2
-    jal func_001BCF70
+    jal DdsPlayCharacter
     nop
     .word 0x1000FFDA /* b .L001BB2B4 */
     nop
@@ -265,7 +265,7 @@ asm void func_001BAF70(void) {
     .word 0x1040000A /* beqz $v0, .L001BB38C */
     nop
     lw $a0, 0x8($s2)
-    jal func_001BB4D0
+    jal DramaDemoAnimationStart
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */

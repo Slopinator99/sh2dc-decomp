@@ -3,8 +3,8 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C5AC0[];
 extern char D_004C5AC4[];
-void func_002647C0(void);
-asm void func_0013B710(void) {
+void loadBgCLD_GetLoadedDataAddrList(void);
+asm void clGetHitSectListMOVEOutDoor(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -23,7 +23,7 @@ asm void func_0013B710(void) {
     .word 0x8C22A0D0 /* lw $v0, %lo(D_004CA0D0)($at) */
     .word 0x1040006D /* beqz $v0, .L0013B908 */
     nop
-    jal func_002647C0
+    jal loadBgCLD_GetLoadedDataAddrList
     nop
     .word 0x10000065 /* b .L0013B8F8 */
     nop

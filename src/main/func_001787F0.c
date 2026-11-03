@@ -1,5 +1,5 @@
 /* dicCode87 (src/Font/dic.c, beta debug symbols, exact) */
-unsigned short func_001787F0(int a0) {
+unsigned short dicCode87(int a0) {
     int c = a0 & 0xFF;
 
     if (c < 0x40 || c == 0x5E || (c >= 0x76 && c <= 0x7D) || c == 0x7F || c >= 0x9D) {

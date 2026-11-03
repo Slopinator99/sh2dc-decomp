@@ -1,7 +1,7 @@
 /* _loadBgMem_SearchUnitR2C (src/LoadBg/loadbg_mem.c, beta debug symbols, exact) */
 
-int func_002657C0();
-int func_00265860(int a0, int *a1)
+int _loadBgMem_SearchUnitC();
+int _loadBgMem_SearchUnitR2C(int a0, int *a1)
 {
   int new_var;
   if (a1 == 0)
@@ -9,5 +9,5 @@ int func_00265860(int a0, int *a1)
     return 0;
   }
   new_var = a1[0];
-  return func_002657C0(a0, new_var, *((unsigned short *) (a1 + 1)));
+  return _loadBgMem_SearchUnitC(a0, new_var, *((unsigned short *) (a1 + 1)));
 }

@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 M2C_UNK func_002BCCB8(M2C_UNK *, long long);
 extern long long D_0039DEC0;
-extern M2C_UNK D_0120D450;
+extern M2C_UNK pQueue;
 
-void func_0025D640(void) {
-    func_002BCCB8(&D_0120D450, D_0039DEC0);
+void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void) {
+    func_002BCCB8(&pQueue, D_0039DEC0);
 }

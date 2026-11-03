@@ -1,8 +1,8 @@
 /* enARMGetHandPos (src/Enemy/en_arm.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00149910(void);
-void func_00175640(void);
-asm void func_00223D70(void) {
+void enGetSkeletonMatrix(void);
+void shRotMatrixY(void);
+asm void enARMGetHandPos(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -11,7 +11,7 @@ asm void func_00223D70(void) {
     paddub $s0, $a1, $zero
     addiu $a2, $a2, 0xB
     addiu $a0, $sp, 0x30
-    jal func_00149910
+    jal enGetSkeletonMatrix
     nop
     sqc2 $vf0, 0x0($s1)
     lui $v0, (0x44098000 >> 16)
@@ -40,7 +40,7 @@ asm void func_00223D70(void) {
     lw $v0, 0x20($s0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x34($v0)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $v1, $sp, 0x30
     lqc2 $vf4, 0x0($s1)

@@ -1,11 +1,11 @@
 /* CFLAGS: -O0 */
 /* vcRenewalBaseCamAngAndAdjustOfsCamAng (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175D00(void);
-void func_0019C980(void);
-void func_001A5EE0(void);
-void func_001A5F50(void);
-asm void func_001A3FD0(void) {
+void shMulMatrix(void);
+void vbTransposeMatrixWithoutTr(void);
+void vwRotMatrixYXZ(void);
+void vwMatrixToAngleYXZ(void);
+asm void vcRenewalBaseCamAngAndAdjustOfsCamAng(void) {
     addiu $sp, $sp, -368
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -53,33 +53,33 @@ asm void func_001A3FD0(void) {
     sqc2 $vf5, 0x10($v0)
     sqc2 $vf6, 0x0($v0)
     addiu $a0, $s1, 0x150
-    jal func_001A5EE0
+    jal vwRotMatrixYXZ
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x70
-    jal func_001A5EE0
+    jal vwRotMatrixYXZ
     nop
     addiu $a0, $sp, 0xB0
     addiu $a1, $sp, 0x70
-    jal func_0019C980
+    jal vbTransposeMatrixWithoutTr
     nop
     addiu $a0, $s1, 0x130
     addiu $a1, $sp, 0x130
-    jal func_001A5EE0
+    jal vwRotMatrixYXZ
     nop
     addiu $a0, $sp, 0xF0
     addiu $a1, $sp, 0xB0
     addiu $a2, $sp, 0x30
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a0, $sp, 0x130
     addiu $a1, $sp, 0xF0
     paddub $a2, $a0, $zero
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a0, $s1, 0x130
     addiu $a1, $sp, 0x130
-    jal func_001A5F50
+    jal vwMatrixToAngleYXZ
     nop
     addiu $v1, $s1, 0x150
     lq $t7, 0x0($s0)

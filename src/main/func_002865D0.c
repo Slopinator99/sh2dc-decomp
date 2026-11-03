@@ -5,7 +5,7 @@ extern int D_003A8280;
 extern int D_003A8284;
 extern int D_003A8290;
 
-void func_002865D0(int a0, int a1) {
+void LoadBgGetUraCharaSlot(int a0, int a1) {
     int v1;
     int t1;
     int t2;

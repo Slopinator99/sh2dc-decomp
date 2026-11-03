@@ -1,7 +1,7 @@
 /* ___MemShareRemove (src/SH2_common/mem_share.c, beta debug symbols, exact) */
-extern void func_00288AD0();
+extern void HH_MemoryManager_MemoryBlock_All_Discard();
 
-int func_00288B40(void) {
-    func_00288AD0();
+int ___MemShareRemove(void) {
+    HH_MemoryManager_MemoryBlock_All_Discard();
     return 0x1;
 }

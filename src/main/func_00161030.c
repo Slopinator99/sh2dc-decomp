@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 M2C_UNK func_0014AAD0();
-M2C_UNK func_0014AB70();
+M2C_UNK enResetFilter();
 extern s32 D_011377D8;
 
-void func_00161030(void *arg0) {
+void enPAPCtrlLastMove(void *arg0) {
     s32 temp_a0;
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x14);
     if ((temp_a0 >= 0x5461) || (temp_a0 == -1)) {
-        func_0014AB70(temp_a0);
+        enResetFilter(temp_a0);
         func_0014AAD0();
         D_011377D8 |= 0x4000;
         M2C_FIELD(arg0, s8 *, 2) = 9;

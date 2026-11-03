@@ -23,7 +23,7 @@ extern s16 D_011699F6;
 extern s32 D_01169F20;
 extern u16 D_01169F2C;
 
-void func_001BEBF0(s32 arg0, s32 arg1, s32 arg2) {
+void fontSetBlankBox(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_a3;
 
     if (M2C_FIELD(&D_01148FC0, s16 *, 0x20A2C) < D_01169F2C) {

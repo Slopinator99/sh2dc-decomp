@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001076C0();
-M2C_UNK func_00107700();
-M2C_UNK func_00107720();
-M2C_UNK func_0010B890();
-M2C_UNK func_00111590();
+M2C_UNK upper_st_set();
+M2C_UNK upper_flg_set();
+M2C_UNK actwithwep_flg_set();
+M2C_UNK james_anim_set_all();
+M2C_UNK BoatPlayerCheckAnime();
 M2C_UNK func_00113A90();
 M2C_UNK func_00113B40();
-M2C_UNK func_0011FFC0();
+M2C_UNK SCAnimeTypeSwitch();
 M2C_UNK func_001200C0();
-M2C_UNK func_00175B70();
-extern M2C_UNK D_003BFCEC;
+M2C_UNK shQzero();
+extern M2C_UNK jms_stage_anim;
 extern M2C_UNK D_003C082C;
 extern M2C_UNK D_003FF780;
 extern s8 D_003FF7E5;
@@ -38,17 +38,17 @@ extern s8 D_003FFCB6;
 extern s8 D_003FFCB7;
 extern s8 D_0120D724;
 
-void func_001077E0(void *arg0) {
+void PlayerCheckInit(void *arg0) {
     M2C_UNK *var_s1;
     s32 temp_v1;
 
-    func_0011FFC0(arg0, 1);
+    SCAnimeTypeSwitch(arg0, 1);
     M2C_FIELD(arg0, s32 *, 0x170) = M2C_FIELD(arg0, s32 *, 0x170) | 0x400;
     M2C_FIELD(arg0, u8 *, 0x1E0) = D_003FFCAC;
     D_003FFCB6 = -1;
     D_003FFCA7 = 0;
     D_003FFC64 = 0;
-    func_00107720(0, &D_003FF780);
+    actwithwep_flg_set(0, &D_003FF780);
     D_003FFC08 = 0;
     D_003FFC09 = 0;
     D_003FFCB7 = 0;
@@ -59,18 +59,18 @@ void func_001077E0(void *arg0) {
         temp_v1 = M2C_FIELD(arg0, s32 *, 4);
         if (temp_v1 & 0x20000) {
             D_0120D724 = 1;
-            func_00111590();
-            func_001076C0(0, &D_003FF780);
-            func_00107700(0, &D_003FF780);
+            BoatPlayerCheckAnime();
+            upper_st_set(0, &D_003FF780);
+            upper_flg_set(0, &D_003FF780);
         } else {
             if (temp_v1 & 4) {
-                var_s1 = &D_003BFCEC;
+                var_s1 = &jms_stage_anim;
             } else {
                 var_s1 = &D_003C082C;
             }
             func_001200C0(arg0, 1);
-            func_0010B890(var_s1, 0);
+            james_anim_set_all(var_s1, 0);
         }
     }
-    func_00175B70(&D_003FFAAC, 0x20);
+    shQzero(&D_003FFAAC, 0x20);
 }

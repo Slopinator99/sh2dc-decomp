@@ -16,7 +16,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 s32 func_001D1100();
-s32 func_001F56F0(void)
+s32 key_check(void)
 {
   unsigned int var_s0;
   var_s0 = 0;

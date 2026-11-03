@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-f32 func_0025CF90(f32 arg0) {
+f32 HH_MathWrapper_Sqrtf(f32 arg0) {
     M2C_ERROR(/* unknown instruction: c1 0xc0304 */);
     return arg0;
 }

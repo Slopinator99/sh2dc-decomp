@@ -3,13 +3,13 @@
 extern char D_010F6D50[];
 void func_00153F50(void);
 void func_00155680(void);
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-void func_00176040(void);
-void func_001760A0(void);
-void func_0025B490(void);
-void func_0025B4E0(void);
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+void spkOpenDGiftag(void);
+void spkCloseGiftag(void);
+void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(void);
+void HH_ClassWrapper_SpotLight_ColorRatio_Calculator(void);
 void func_002BDDF0(void);
 asm void func_001551B0(void) {
     addiu $sp, $sp, -416
@@ -35,17 +35,17 @@ asm void func_001551B0(void) {
     sq $zero, 0x0($v0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x38($s2)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x100
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x30($s2)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     addiu $a0, $sp, 0x100
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x34($s2)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     lui $v1, (0xC2960000 >> 16)
     sw $v1, 0xA0($sp)
@@ -169,14 +169,14 @@ asm void func_001551B0(void) {
     addiu $a1, $sp, 0x170
     addiu $a2, $sp, 0x180
     addiu $a3, $sp, 0x190
-    jal func_0025B490
+    jal HH_ClassWrapper_SpotLight_EnvironmentParameter_Get
     nop
     addiu $a0, $sp, 0x160
     addiu $a1, $sp, 0x170
     addiu $a2, $s2, 0x20
     lwc1 $f12, 0x190($sp)
     lwc1 $f13, 0x198($sp)
-    jal func_0025B4E0
+    jal HH_ClassWrapper_SpotLight_ColorRatio_Calculator
     nop
     addiu $v1, $sp, 0x180
     mfc1 $t7, $f0
@@ -233,7 +233,7 @@ asm void func_001551B0(void) {
     dsll $a1, $a1, 16
     ori $a1, $a1, 0xD120
     addiu $a3, $zero, 0x8
-    jal func_00176040
+    jal spkOpenDGiftag
     nop
     addiu $a0, $zero, 0x54
     .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
@@ -304,7 +304,7 @@ asm void func_001551B0(void) {
     slti $v0, $s0, 0x4
     .word 0x1440FFC6 /* bnez $v0, .L00155558 */
     nop
-    jal func_001760A0
+    jal spkCloseGiftag
     nop
     addiu $v1, $zero, 0x1
     .word 0x3C010059 /* lui $at, %hi(D_0058B4D4) */

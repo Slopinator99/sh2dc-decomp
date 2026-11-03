@@ -3,13 +3,13 @@
 extern char D_004C68C0[];
 extern char D_004C6920[];
 extern char D_004C6974[];
-void func_00136A20(void);
-void func_00136B40(void);
-void func_00136D00(void);
-void func_00137AD0(void);
-void func_0013B6B0(void);
-void func_00175220(void);
-asm void func_001364E0(void) {
+void clCheckHitWallCollision(void);
+void clCheckHitDynamicWallCollision(void);
+void clMakeWallHitCollectVector(void);
+void clCheckColumn2ColumnHit(void);
+void clGetHitSectListMOVE(void);
+void shAtan2(void);
+asm void clCheckBg2Chara(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -47,7 +47,7 @@ asm void func_001364E0(void) {
     addu $v0, $v0, $v1
     addu $a0, $a0, $v0
     addiu $a1, $sp, 0x5C
-    jal func_00136B40
+    jal clCheckHitDynamicWallCollision
     nop
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C23A0C8 /* lw $v1, %lo(D_004CA0C8)($at) */
@@ -61,7 +61,7 @@ asm void func_001364E0(void) {
     sll $v0, $v0, 5
     addu $v0, $v0, $v1
     addiu $a0, $v0, 0x10
-    jal func_0013B6B0
+    jal clGetHitSectListMOVE
     nop
     paddub $s0, $v0, $zero
     paddub $s1, $s0, $zero
@@ -90,7 +90,7 @@ asm void func_001364E0(void) {
     sll $v0, $v0, 5
     addu $a0, $v0, $v1
     addiu $a1, $sp, 0x5C
-    jal func_00136A20
+    jal clCheckHitWallCollision
     nop
     addiu $s0, $s0, 0x8
     lw $v0, 0x0($s0)
@@ -119,7 +119,7 @@ asm void func_001364E0(void) {
     sll $v0, $v0, 5
     addu $a0, $v0, $v1
     addiu $a1, $sp, 0x5C
-    jal func_00136A20
+    jal clCheckHitWallCollision
     nop
     addiu $s0, $s0, 0x8
     lw $v0, 0x0($s0)
@@ -148,7 +148,7 @@ asm void func_001364E0(void) {
     sll $v0, $v0, 5
     addu $a0, $v0, $v1
     addiu $a1, $sp, 0x5C
-    jal func_00137AD0
+    jal clCheckColumn2ColumnHit
     nop
     addiu $s0, $s0, 0x8
     lw $v0, 0x0($s0)
@@ -222,7 +222,7 @@ asm void func_001364E0(void) {
     nop
     lwc1 $f12, 0x40($sp)
     lwc1 $f13, 0x48($sp)
-    jal func_00175220
+    jal shAtan2
     nop
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C23A0C8 /* lw $v1, %lo(D_004CA0C8)($at) */
@@ -246,7 +246,7 @@ asm void func_001364E0(void) {
     mov.s $f12, $f0
     addiu $a2, $v0, 0xB4
     lw $a3, 0x5C($sp)
-    jal func_00136D00
+    jal clMakeWallHitCollectVector
     nop
     .word 0x14400035 /* bnez $v0, .L001369A8 */
     nop

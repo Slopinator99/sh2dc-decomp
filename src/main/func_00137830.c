@@ -1,9 +1,9 @@
 /* CFLAGS: -O0 */
 /* clCheckColumn2WallHit (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001340C0(void);
-void func_001348A0(void);
-asm void func_00137830(void) {
+void clCalcPlaneEquation(void);
+void clCheckSubWallToColumn(void);
+asm void clCheckColumn2WallHit(void) {
     addiu $sp, $sp, -208
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -22,7 +22,7 @@ asm void func_00137830(void) {
     sqc2 $vf4, 0x0($a0)
     paddub $a0, $s1, $zero
     addiu $a1, $sp, 0x80
-    jal func_001340C0
+    jal clCalcPlaneEquation
     nop
     addiu $a0, $sp, 0x80
     addiu $v1, $sp, 0x90
@@ -45,7 +45,7 @@ asm void func_00137830(void) {
     addiu $a2, $s1, 0x30
     addiu $a3, $s0, 0x10
     addiu $a0, $sp, 0x40
-    jal func_001348A0
+    jal clCheckSubWallToColumn
     nop
     addiu $v1, $zero, 0x1
     .word 0x14430074 /* bne $v0, $v1, .L00137AB4 */

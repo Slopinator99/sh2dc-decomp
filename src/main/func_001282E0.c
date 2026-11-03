@@ -1,10 +1,10 @@
 /* LightDeleteAll (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
-void func_001282B0(int);
+void LightDelete(int);
 
-void func_001282E0(void) {
+void LightDeleteAll(void) {
     int i;
 
     for (i = 0; i < 12; i++) {
-        func_001282B0(i);
+        LightDelete(i);
     }
 }

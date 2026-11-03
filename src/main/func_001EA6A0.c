@@ -2,7 +2,7 @@ extern unsigned char D_0123626C;
 extern char D_003D3E90[];
 extern char D_003D26E0[];
 int func_001EC130();
-int func_0025D940();
+int FcRead();
 
 void func_001EA6A0(void) {
     int t1;
@@ -13,11 +13,11 @@ void func_001EA6A0(void) {
     t1 = D_0123626C;
     if (t1 != 1) goto L001EA6E0;
     c1 = func_001EC130();
-    c2 = func_0025D940(D_003D3E90, c1);
+    c2 = FcRead(D_003D3E90, c1);
     goto L001EA6FC;
 L001EA6E0:
     c3 = func_001EC130();
-    c4 = func_0025D940(D_003D26E0, c3);
+    c4 = FcRead(D_003D26E0, c3);
 L001EA6FC:
     return;
 }

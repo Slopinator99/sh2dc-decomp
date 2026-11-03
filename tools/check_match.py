@@ -51,16 +51,39 @@ def elf_text(path):
     return text, masks, [(o, t, names[i]) for o, t, i in relocs]
 
 
+_NAMES = None
+
+
+def name_addresses():
+    """real name -> address, from config/ntsc-u/symbol_names.txt (tools/apply_names.py)"""
+    global _NAMES
+    if _NAMES is None:
+        _NAMES = {}
+        try:
+            for l in open("config/ntsc-u/symbol_names.txt", encoding="utf-8"):
+                p = l.split()
+                if len(p) >= 2 and p[0].startswith("0x"):
+                    _NAMES.setdefault(p[1], int(p[0], 16))
+        except OSError:
+            pass
+    return _NAMES
+
+
 def check_targets(mine, orig, relocs):
     """Relocated fields are masked in the byte compare; check separately that each one
-    points at the address its symbol name (func_XXXXXXXX / D_XXXXXXXX) claims."""
+    points at the address its symbol name (func_XXXXXXXX / D_XXXXXXXX, or a real name from the name map) claims."""
     bad = []
     pending = {}
     for off, typ, sym in relocs:
         m = re.search(r"_([0-9A-Fa-f]{6,8})$", sym)
-        if not m or typ not in (4, 5, 6):
+        if typ not in (4, 5, 6):
             continue
-        addr = int(m.group(1), 16)
+        if m:
+            addr = int(m.group(1), 16)
+        elif sym in name_addresses():
+            addr = name_addresses()[sym]
+        else:
+            continue
         o = struct.unpack_from("<I", orig, off)[0]
         if typ == 4:
             got = (o & 0x03FFFFFF) << 2

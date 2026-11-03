@@ -1,13 +1,13 @@
 /* DrawBloodPool (src/Effect/ef_stage.c, beta debug symbols, fill) */
-int func_0011ED60();
-int func_0013F2B0();
-int func_0013F7B0();
-int func_0013F920();
-int func_0013FD10();
-int func_00140520();
-int func_00141980();
+int shCharacterGetSubCharacter();
+int EFCTCutEffectTask();
+int EFCTNextFrame();
+int EFCTThreeDWork();
+int DrawPrimitive();
+int ClipEffectObject();
+int SetBloodPoolObjectPos();
 
-void func_00141460(int a0) {
+void DrawBloodPool(int a0) {
     int s0;
     int t1;
     int c1;
@@ -27,23 +27,23 @@ void func_00141460(int a0) {
     s0 = a0;
     if (a0 == 0) goto L001414EC;
     t1 = *(int *)(s0 + 20);
-    c1 = func_0013F7B0(t1, 0);
+    c1 = EFCTNextFrame(t1, 0);
     if (c1 != 1) goto L001414A0;
     t2 = *(int *)(s0 + 20);
-    c2 = func_00141980(t2);
+    c2 = SetBloodPoolObjectPos(t2);
 L001414A0:
     t3 = *(int *)(s0 + 20);
-    c3 = func_0013F920(t3);
+    c3 = EFCTThreeDWork(t3);
     t4 = *(int *)(s0 + 20);
-    c4 = func_00140520(t4);
+    c4 = ClipEffectObject(t4);
     t5 = *(int *)(s0 + 20);
-    c5 = func_0013FD10(t5);
+    c5 = DrawPrimitive(t5);
     t6 = *(int *)(s0 + 20);
     t7 = *(unsigned short *)(t6 + 80);
     t8 = *(short *)(t6 + 82);
-    c6 = func_0011ED60(t7, t8);
+    c6 = shCharacterGetSubCharacter(t7, t8);
     if (c6 != 0) goto L001414EC;
-    c7 = func_0013F2B0(s0);
+    c7 = EFCTCutEffectTask(s0);
 L001414EC:
     return;
 }

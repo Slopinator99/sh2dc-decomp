@@ -4,32 +4,32 @@
 extern char D_005A4590[];
 extern char D_005B4C10[];
 extern char D_005B5410[];
-extern char D_005B8310[];
+extern char sh2_attack_list[];
 extern char D_005BA340[];
 extern char D_005BA370[];
-void func_0016F350(void);
-void func_00170000(void);
-void func_00170CC0(void);
-void func_00170F40(void);
-void func_00171110(void);
-void func_00171270(void);
-void func_001717C0(void);
-void func_001718D0(void);
-void func_001719F0(void);
-void func_00171AA0(void);
-void func_001727B0(void);
-void func_00172A20(void);
-void func_00172A40(void);
-void func_00174BB0(void);
-void func_00177250(void);
-void func_001772A0(void);
-void func_001772F0(void);
+void fogInitScreen(void);
+void fog_part_newpos(void);
+void fog_load_objdata(void);
+void fog_set_stay(void);
+void fog_part_wall(void);
+void fog_part_grid(void);
+void fog_part_obj(void);
+void fog_part_obj2(void);
+void fog_part_alp(void);
+void fog_part_clamp(void);
+void fogSetLocalPosV(void);
+void fogSetSpeedLevel(void);
+void fogSetCollision(void);
+void fogSetAreaEnvironment(void);
+void spkDmaWaittoSPR(void);
+void spkDmaWaitfromSPR(void);
+void spkDmatoSPR(void);
 void func_00177370(void);
-void func_00206960(void);
-void func_002669D0(void);
+void shGetDT(void);
+void fogMoveParticle2(void);
 void func_002A9918(void);
 void func_002A9A58(void);
-asm void func_00170560(void) {
+asm void fogMoveParticle(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x50($sp)
     sq $s4, 0x40($sp)
@@ -39,23 +39,23 @@ asm void func_00170560(void) {
     sq $s0, 0x0($sp)
     lui $v0, (0x70003F00 >> 16)
     ori $s2, $v0, (0x70003F00 & 0xFFFF)
-    jal func_001727B0
+    jal fogSetLocalPosV
     nop
-    jal func_00172A40
+    jal fogSetCollision
     nop
-    jal func_00174BB0
+    jal fogSetAreaEnvironment
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E4) */
     .word 0x8423A3E4 /* lh $v1, %lo(D_005BA3E4)($at) */
     .word 0x186001BC /* blez $v1, .L00170C98 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x42700000 >> 16)
     mtc1 $v0, $f1
     nop
     mul.s $f12, $f1, $f0
-    jal func_00172A20
+    jal fogSetSpeedLevel
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F8) */
     .word 0x9423A3F8 /* lhu $v1, %lo(D_005BA3F8)($at) */
@@ -87,7 +87,7 @@ asm void func_00170560(void) {
     addiu $v0, $zero, 0x5
     .word 0x10620003 /* beq $v1, $v0, .L00170650 */
     nop
-    jal func_0016F350
+    jal fogInitScreen
     nop
     .word 0x3C02002D /* lui $v0, %hi(D_002D46F0) */
     .word 0x244346F0 /* addiu $v1, $v0, %lo(D_002D46F0) */
@@ -113,7 +113,7 @@ asm void func_00170560(void) {
     .word 0x24464C10 /* addiu $a2, $v0, %lo(D_005B4C10) */
     addiu $a0, $zero, 0x80
     paddub $a1, $zero, $zero
-    jal func_001772F0
+    jal spkDmatoSPR
     nop
     lui $v0, (0x70000800 >> 16)
     ori $t0, $v0, (0x70000800 & 0xFFFF)
@@ -133,7 +133,7 @@ asm void func_00170560(void) {
     nop
     .word 0x45010003 /* bc1t .L00170710 */
     nop
-    jal func_00170F40
+    jal fog_set_stay
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E6) */
     .word 0x8423A3E6 /* lh $v1, %lo(D_005BA3E6)($at) */
@@ -152,14 +152,14 @@ asm void func_00170560(void) {
     .word 0x3C02005B /* lui $v0, %hi(D_005B5410) */
     .word 0x24465410 /* addiu $a2, $v0, %lo(D_005B5410) */
     addiu $a1, $zero, 0x1000
-    jal func_001772F0
+    jal spkDmatoSPR
     nop
     .word 0x3C02005A /* lui $v0, %hi(D_005A4590) */
     .word 0x24534590 /* addiu $s3, $v0, %lo(D_005A4590) */
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E6) */
     .word 0x8431A3E6 /* lh $s1, %lo(D_005BA3E6)($at) */
     paddub $a0, $zero, $zero
-    jal func_00177250
+    jal spkDmaWaittoSPR
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E4) */
     .word 0x8430A3E4 /* lh $s0, %lo(D_005BA3E4)($at) */
@@ -212,7 +212,7 @@ asm void func_00170560(void) {
     nop
     .word 0x45010003 /* bc1t .L00170850 */
     nop
-    jal func_00170000
+    jal fog_part_newpos
     nop
     lw $v0, 0x5C($s2)
     .word 0x10400011 /* beqz $v0, .L0017089C */
@@ -229,7 +229,7 @@ asm void func_00170560(void) {
     nop
     .word 0x4500000A /* bc1f .L001708B0 */
     nop
-    jal func_00170000
+    jal fog_part_newpos
     nop
     .word 0x10000006 /* b .L001708B0 */
     nop
@@ -240,7 +240,7 @@ asm void func_00170560(void) {
     sw $v0, 0x5C($s2)
     .word 0x12200005 /* beqz $s1, .L001708C8 */
     nop
-    jal func_00171110
+    jal fog_part_wall
     nop
     .word 0x10000011 /* b .L00170908 */
     nop
@@ -266,9 +266,9 @@ asm void func_00170560(void) {
     lqc2 $vf5, 0x0($v0)
     vadd.xyz $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
-    jal func_00171270
+    jal fog_part_grid
     nop
-    jal func_001719F0
+    jal fog_part_alp
     nop
     lwc1 $f1, 0x14($s2)
     lui $v0, (0xC0000000 >> 16)
@@ -388,16 +388,16 @@ asm void func_00170560(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
     paddub $a0, $zero, $zero
-    jal func_001772A0
+    jal spkDmaWaitfromSPR
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F8) */
     .word 0x9422A3F8 /* lhu $v0, %lo(D_005BA3F8)($at) */
     andi $v0, $v0, 0x100
     .word 0x10400003 /* beqz $v0, .L00170B38 */
     nop
-    jal func_002669D0
+    jal fogMoveParticle2
     nop
-    jal func_00170CC0
+    jal fog_load_objdata
     nop
     .word 0x3C03005A /* lui $v1, %hi(D_005A4590) */
     .word 0x24734590 /* addiu $s3, $v1, %lo(D_005A4590) */
@@ -446,14 +446,14 @@ asm void func_00170560(void) {
     sw $t1, 0x4C($s2)
     .word 0x12200004 /* beqz $s1, .L00170C08 */
     nop
-    jal func_001717C0
+    jal fog_part_obj
     nop
     nop
     .word 0x12800003 /* beqz $s4, .L00170C18 */
     nop
-    jal func_001718D0
+    jal fog_part_obj2
     nop
-    jal func_00171AA0
+    jal fog_part_clamp
     nop
     lq $t5, 0x0($s2)
     lq $t6, 0x10($s2)
@@ -471,7 +471,7 @@ asm void func_00170560(void) {
     addiu $s3, $s3, 0x60
     .word 0x1E00FFCA /* bgtz $s0, .L00170B84 */
     nop
-    la $v1, D_005B8310
+    la $v1, sh2_attack_list
     .word 0x3C01005C /* lui $at, %hi(D_005BA3EA) */
     .word 0x8430A3EA /* lh $s0, %lo(D_005BA3EA)($at) */
     .word 0x10000007 /* b .L00170C90 */

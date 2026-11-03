@@ -2,16 +2,16 @@ extern char D_01171640[];
 extern char D_0116AE40[];
 extern char D_01172640[];
 extern char D_0116CE40[];
-extern void func_0018FEB0();
-extern void func_0018EF60(int, void *, int, void *);
-extern void func_0018EE80();
-extern void func_0018F380(int, void *, int, void *);
-extern void func_0018F2F0();
+extern void texSlotInit();
+extern void d1sInit(int, void *, int, void *);
+extern void d1cInit();
+extern void d2sInit(int, void *, int, void *);
+extern void d2cInit();
 
-void func_001CA560(void) {
-    func_0018FEB0();
-    func_0018EF60(0x6, (void *)D_01171640, 0x1000, (void *)D_0116AE40);
-    func_0018EE80();
-    func_0018F380(0x6, (void *)D_01172640, 0x1000, (void *)D_0116CE40);
-    func_0018F2F0();
+void init_sh2_dmac(void) {
+    texSlotInit();
+    d1sInit(0x6, (void *)D_01171640, 0x1000, (void *)D_0116AE40);
+    d1cInit();
+    d2sInit(0x6, (void *)D_01172640, 0x1000, (void *)D_0116CE40);
+    d2cInit();
 }

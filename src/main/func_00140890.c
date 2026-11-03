@@ -1,14 +1,14 @@
 /* EfctInitHeap (src/Effect/ef_malloc.c, beta debug symbols, exact) */
-extern int D_00588EE8;
+extern int EfctCtrl;
 extern char D_003C20D0[];
 
-int func_0018AE20(void);
+int utilHeapInit(void);
 void func_001EA410(char *);
 
-int func_00140890(int a0) {
-    D_00588EE8 = func_0018AE20();
-    if (a0 != D_00588EE8) {
+int EfctInitHeap(int a0) {
+    EfctCtrl = utilHeapInit();
+    if (a0 != EfctCtrl) {
         func_001EA410(D_003C20D0);
     }
-    return D_00588EE8;
+    return EfctCtrl;
 }

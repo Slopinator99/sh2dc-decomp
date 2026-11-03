@@ -1,12 +1,12 @@
 /* clGetHitSectListVECHIT (src/Collision/cl_main.c, beta debug symbols, exact) */
-int func_001BAAB0();
-void func_0013AD30();
-void func_0013B000();
+int BgIsOut();
+void clGetHitSectListVECHITOutDoor();
+void clGetHitSectListVECHITInDoor();
 
-void func_0013ACC0(int a0, int a1) {
-    if (func_001BAAB0(0) != 0) {
-        func_0013AD30(a0, a1);
+void clGetHitSectListVECHIT(int a0, int a1) {
+    if (BgIsOut(0) != 0) {
+        clGetHitSectListVECHITOutDoor(a0, a1);
     } else {
-        func_0013B000(a0, a1);
+        clGetHitSectListVECHITInDoor(a0, a1);
     }
 }

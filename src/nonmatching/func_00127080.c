@@ -17,7 +17,7 @@ extern M2C_UNK *D_00406880;
 extern M2C_UNK **D_0041DF80;
 extern s32 D_0041DF84;
 
-void func_00127080(void) {
+void shCharacterInitSkeltons(void) {
     M2C_UNK *var_a0;
     s32 var_a1;
 

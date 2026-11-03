@@ -1,30 +1,30 @@
 /* CFLAGS: -O0 */
 /* enMKNCtrlWander (src/Enemy/en_mkn.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_00145BE0(void);
-void func_00146200(void);
-void func_00146BD0(void);
-void func_00146C30(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
+void enCheckDamage(void);
+void enCheckPlayerSound(void);
+void enCalcSpeedRate(void);
+void enSetTimer(void);
+void enReduceTimer(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
 void func_0015B6E0(void);
-void func_0015B9B0(void);
-void func_0015BD80(void);
+void enMKNAnimeSet(void);
+void enMKNAutoRecovery(void);
 void func_0015BDF0(void);
-void func_0015C060(void);
-void func_0015C250(void);
-void func_001755A0(void);
-void func_00175770(void);
-void func_001757A0(void);
-asm void func_00159790(void) {
+void enMKNGetRotSpeed(void);
+void enMKNSoundLife(void);
+void shSinCosV_Scale(void);
+void shRandI(void);
+void shRandF(void);
+asm void enMKNCtrlWander(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
     swc1 $f20, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400006 /* beqz $v0, .L001597C8 */
     nop
@@ -53,7 +53,7 @@ asm void func_00159790(void) {
     lq $t7, 0x0($v1)
     sq $t7, 0x0($v0)
     paddub $a0, $s0, $zero
-    jal func_0015B9B0
+    jal enMKNAnimeSet
     nop
     paddub $a0, $s0, $zero
     jal func_0015BDF0
@@ -61,14 +61,14 @@ asm void func_00159790(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     lui $v0, (0x44BB8000 >> 16)
     ori $v0, $v0, (0x44BB8000 & 0xFFFF)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     lwc1 $f12, 0x24($s0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
@@ -112,11 +112,11 @@ asm void func_00159790(void) {
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x12C
-    jal func_00146BD0
+    jal enSetTimer
     nop
     .word 0x100000E6 /* b .L00159CA8 */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lw $v0, 0x20($s0)
     addiu $v1, $v0, 0x20
@@ -145,7 +145,7 @@ asm void func_00159790(void) {
     nop
     .word 0x4500005E /* bc1f .L00159AFC */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -167,7 +167,7 @@ asm void func_00159790(void) {
     ori $v0, $v0, (0x44BB8000 & 0xFFFF)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
@@ -199,7 +199,7 @@ asm void func_00159790(void) {
     nop
     .word 0x45010093 /* bc1t .L00159CA8 */
     nop
-    jal func_00175770
+    jal shRandI
     nop
     andi $v0, $v0, 0x8000
     .word 0x10400004 /* beqz $v0, .L00159A80 */
@@ -226,7 +226,7 @@ asm void func_00159790(void) {
     ori $v0, $v0, (0x44BB8000 & 0xFFFF)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
@@ -248,7 +248,7 @@ asm void func_00159790(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x2
-    jal func_0015B9B0
+    jal enMKNAnimeSet
     nop
     addiu $v0, $zero, 0x3
     sb $v0, 0x3($s0)
@@ -258,7 +258,7 @@ asm void func_00159790(void) {
     addiu $a0, $v0, 0x20
     lwc1 $f12, 0x24($s0)
     addiu $a1, $s0, 0xC0
-    jal func_00146200
+    jal enCalcSpeedRate
     nop
     mov.s $f20, $f0
     paddub $a0, $s0, $zero
@@ -299,7 +299,7 @@ asm void func_00159790(void) {
     .word 0x10000030 /* b .L00159CA8 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00146C30
+    jal enReduceTimer
     nop
     .word 0x1C40000C /* bgtz $v0, .L00159C2C */
     nop
@@ -314,7 +314,7 @@ asm void func_00159790(void) {
     sb $v0, 0x3($s0)
     .word 0x10000020 /* b .L00159CA8 */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3C23D70A >> 16)
     ori $v0, $v0, (0x3C23D70A & 0xFFFF)
@@ -326,7 +326,7 @@ asm void func_00159790(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x2
-    jal func_0015B9B0
+    jal enMKNAnimeSet
     nop
     addiu $v0, $zero, 0x3
     sb $v0, 0x3($s0)
@@ -338,7 +338,7 @@ asm void func_00159790(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x1
-    jal func_0015B9B0
+    jal enMKNAnimeSet
     nop
     paddub $a0, $s0, $zero
     jal func_0015BDF0
@@ -349,7 +349,7 @@ asm void func_00159790(void) {
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
     addiu $a1, $s0, 0xD0
-    jal func_001486C0
+    jal enSetPath
     nop
     .word 0x10400010 /* beqz $v0, .L00159D04 */
     nop
@@ -358,7 +358,7 @@ asm void func_00159790(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     lwc1 $f12, 0x28($s0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
@@ -368,17 +368,17 @@ asm void func_00159790(void) {
     lqc2 $vf5, 0x0($v0)
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
-    jal func_0015C060
+    jal enMKNGetRotSpeed
     nop
     addiu $a0, $s0, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x34($v0)
     paddub $a0, $s0, $zero
-    jal func_0015BD80
+    jal enMKNAutoRecovery
     nop
     paddub $a0, $s0, $zero
     jal func_0015B6E0
@@ -406,7 +406,7 @@ asm void func_00159790(void) {
     .word 0x10430006 /* beq $v0, $v1, .L00159DAC */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145BE0
+    jal enCheckPlayerSound
     nop
     .word 0x10400004 /* beqz $v0, .L00159DB8 */
     nop
@@ -414,7 +414,7 @@ asm void func_00159790(void) {
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_0015C250
+    jal enMKNSoundLife
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

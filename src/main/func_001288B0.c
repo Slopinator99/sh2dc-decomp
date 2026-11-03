@@ -18,7 +18,7 @@ M2C_UNK func_002BDC48();
 M2C_UNK func_002BDE38();
 extern M2C_UNK D_002D25B0;
 
-void func_001288B0(s32 arg0, void *arg1) {
+void LightSetDir(s32 arg0, void *arg1) {
     s32 temp_v0;
 
     temp_v0 = func_001281A0();

@@ -3,12 +3,12 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_010F6D50[];
 void func_00153F50(void);
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-void func_00176040(void);
-void func_001760A0(void);
-asm void func_00153FC0(void) {
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+void spkOpenDGiftag(void);
+void spkCloseGiftag(void);
+asm void enEfctDrawInsect(void) {
     addiu $sp, $sp, -176
     sq $ra, 0x40($sp)
     sq $s2, 0x30($sp)
@@ -138,7 +138,7 @@ asm void func_00153FC0(void) {
     dsll $a1, $a1, 16
     ori $a1, $a1, 0xD310
     addiu $a3, $zero, 0x6
-    jal func_00176040
+    jal spkOpenDGiftag
     nop
     addiu $a0, $zero, 0x156
     .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
@@ -237,17 +237,17 @@ asm void func_00153FC0(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0xC8($s0)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x70
     paddub $a1, $a0, $zero
     lwc1 $f12, 0xC4($s0)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $a0, $sp, 0x70
     paddub $a1, $a0, $zero
     lwc1 $f12, 0xC0($s0)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     lwc1 $f0, 0xF8($s0)
     swc1 $f0, 0x68($sp)
@@ -358,7 +358,7 @@ asm void func_00153FC0(void) {
     .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
     .word 0xAC23D810 /* sw $v1, %lo(D_0064D810)($at) */
     sd $v0, 0x0($a0)
-    jal func_001760A0
+    jal spkCloseGiftag
     nop
     addiu $v1, $zero, 0x1
     .word 0x3C010059 /* lui $at, %hi(D_0058B4D1) */

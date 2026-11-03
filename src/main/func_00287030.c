@@ -2,6 +2,6 @@
 extern int D_003A82D0;
 extern void func_001E9DF0(int);
 
-void func_00287030(void) {
+void shSdSignalExcl(void) {
     func_001E9DF0(D_003A82D0);
 }

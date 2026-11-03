@@ -2,7 +2,7 @@
 extern int D_004C1498;
 extern int D_004C1490[];
 
-void func_00131930(int v) {
+void Set_FakeLight(int v) {
     int n = D_004C1498;
 
     if (n < 2) {

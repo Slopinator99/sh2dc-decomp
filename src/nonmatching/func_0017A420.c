@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void func_0017A420(s64 arg0, s8 **arg1) {
+void sh2gfw_VUMATIRICES_registchain(s64 arg0, s8 **arg1) {
     s8 *temp_a2;
 
     temp_a2 = *arg1;

@@ -2,10 +2,10 @@
 extern unsigned char D_003FFCA5;
 extern void *D_003FF780;
 extern int D_003FFC64;
-int func_001266C0();
+int shBattleChangeTargetEnemy();
 
-void func_001129B0(int a0) {
+void PlayerChangeTarget(int a0) {
     if (D_003FFCA5) {
-        D_003FFC64 = func_001266C0(D_003FF780, a0);
+        D_003FFC64 = shBattleChangeTargetEnemy(D_003FF780, a0);
     }
 }

@@ -1,4 +1,4 @@
-int func_001CCC30(int a0) {
+int titleGetCursorFromRiddleLevel(int a0) {
     int r = 2;
 
     switch (a0 & 0xFF) {

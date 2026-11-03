@@ -12,23 +12,23 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00146BD0();
-s32 func_00146C30();
+M2C_UNK enSetTimer();
+s32 enReduceTimer();
 M2C_UNK func_0014AAD0();
-M2C_UNK func_0014AB10();
-M2C_UNK func_0014AB70();
+M2C_UNK enSetBlur();
+M2C_UNK enResetFilter();
 extern s32 D_011377DC;
 
-void func_001510F0(void *arg0) {
+void enEDBCtrlDead(void *arg0) {
     if (M2C_FIELD(arg0, s8 *, 3) == 0) {
         M2C_FIELD(arg0, s16 *, 0xC) = 0x200;
-        func_00146BD0(0x5A);
-        func_0014AB10();
+        enSetTimer(0x5A);
+        enSetBlur();
         M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0x10) | 8;
         M2C_FIELD(arg0, s8 *, 3) = M2C_FIELD(arg0, s8 *, 3) + 1;
     }
-    if (func_00146C30(arg0) <= 0) {
-        func_0014AB70();
+    if (enReduceTimer(arg0) <= 0) {
+        enResetFilter();
         func_0014AAD0();
         D_011377DC |= 0x400000;
     }

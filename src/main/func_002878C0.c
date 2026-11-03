@@ -1,7 +1,7 @@
 /* shCharacterSetEnemyTY23Low (src/Chacter/m3_ty23.c, beta debug symbols, exact) */
-extern void func_002877E0();
-extern void func_00120270(int, void *);
+extern void EnemyTY23Function();
+extern void shCharacterSetFunction(int, void *);
 
-void func_002878C0(int p0) {
-    func_00120270(p0, (void *)func_002877E0);
+void shCharacterSetEnemyTY23Low(int p0) {
+    shCharacterSetFunction(p0, (void *)EnemyTY23Function);
 }

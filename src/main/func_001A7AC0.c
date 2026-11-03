@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern void *D_011377A0;
+extern void *stage;
 
-s32 func_001A7AC0(void) {
+s32 DrawSpecialPolyforDemo(void) {
     M2C_UNK (**temp_v0)();
     M2C_UNK (*temp_v0_2)();
 
-    if (D_011377A0 != NULL) {
-        temp_v0 = M2C_FIELD(D_011377A0, M2C_UNK (***)(), 0x34);
+    if (stage != NULL) {
+        temp_v0 = M2C_FIELD(stage, M2C_UNK (***)(), 0x34);
         if (temp_v0 != NULL) {
             temp_v0_2 = *temp_v0;
             if (temp_v0_2 != NULL) {

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 extern s8 *D_01144548;
 
-f32 func_001BAB90(void) {
+f32 DdsReadFloat2(void) {
     s32 spC;
 
     spC = 0;

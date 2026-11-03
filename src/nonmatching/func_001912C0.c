@@ -2,9 +2,9 @@
 
 void func_002A9060(int);
 void func_001E9DF0(int);
-int func_001912A0(int, int);
+int CmdQueueCmpCmdId(int, int);
 
-int func_001912C0(void *a0, int *out) {
+int CmdServGetStat(void *a0, int *out) {
     if (out != 0) {
         int s1 = S32(a0, 0x10);
         int s2, s3, s4, v;
@@ -14,7 +14,7 @@ int func_001912C0(void *a0, int *out) {
         s3 = S32(a0, 0x28);
         s4 = S32(a0, 0x2C);
         func_001E9DF0(S32(a0, 0));
-        v = func_001912A0(s4, s3) + 1;
+        v = CmdQueueCmpCmdId(s4, s3) + 1;
         if (v < 0) {
             v = 0;
         }

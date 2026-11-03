@@ -1,7 +1,7 @@
 /* d2tscBeginToUseSlot (src/Multi_thr/dma/dma2tscmd.c, beta debug symbols, exact) */
-extern void func_0018F560();
-extern void func_0018F4D0();
+extern void d2tscCmdBeginToUseSlot();
+extern void d2sPutCmd1();
 
-void func_0018F580(int p0) {
-    ((void (*)(void *, int))func_0018F4D0)((void *)func_0018F560, p0);
+void d2tscBeginToUseSlot(int p0) {
+    ((void (*)(void *, int))d2sPutCmd1)((void *)d2tscCmdBeginToUseSlot, p0);
 }

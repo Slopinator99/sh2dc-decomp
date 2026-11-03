@@ -1,4 +1,4 @@
-void func_001CAB40(char *p, int v) {
+void putopt_v(char *p, int v) {
     if (v < 0) {
         v = 0;
     } else if (v >= 10) {

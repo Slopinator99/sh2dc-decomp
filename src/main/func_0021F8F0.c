@@ -1,14 +1,14 @@
 /* CharaDataLoadCancel (src/Event/chara_data_load.c, beta debug symbols, exact) */
-void func_00182920();
-void func_002219D0();
+void sh2gfw_Cancel_LOADCharaModelData();
+void CharaDataDeleteOne();
 
-void func_0021F8F0(int *a0) {
-    func_00182920();
+void CharaDataLoadCancel(int *a0) {
+    sh2gfw_Cancel_LOADCharaModelData();
     if (a0 == 0) {
         return;
     }
     while (*a0 != 0) {
-        func_002219D0(*a0);
+        CharaDataDeleteOne(*a0);
         a0 += 5;
     }
 }

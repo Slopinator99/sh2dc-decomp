@@ -15,17 +15,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 s32 func_00145DF0();
-s32 func_00206950();
+s32 shGetDF();
 extern s32 D_011377EC;
 
-s32 func_001432A0(void *arg0) {
+s32 enBOSCheckPlayerLastBullet(void *arg0) {
     s32 temp_v0;
     void *temp_v1;
 
     if (func_00145DF0() == 0) {
         return 0;
     }
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xF0) - func_00206950();
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xF0) - shGetDF();
     M2C_FIELD(arg0, s32 *, 0xF0) = temp_v0;
     if (temp_v0 > 0) {
         return 0;

@@ -20,7 +20,7 @@ extern f32 D_010F6D98;
 extern s32 D_010F6D9C;
 extern u16 D_010F6DD8;
 
-void func_001A4C50(s32 arg0, f32 fparg0) {
+void vcSetProjectionValue(s32 arg0, f32 fparg0) {
     s32 var_a0;
 
     var_a0 = arg0;

@@ -1,11 +1,11 @@
 /* CFLAGS: -O0 */
 /* enEfctSetPoisonFog (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00144AE0(void);
-void func_001757A0(void);
-void func_001758C0(void);
-void func_0019BFD0(void);
-asm void func_00153510(void) {
+void enCheckDarkOrBright(void);
+void shRandF(void);
+void shSway1f(void);
+void shTSKSetTask(void);
+asm void enEfctSetPoisonFog(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -13,10 +13,10 @@ asm void func_00153510(void) {
     sq $s0, 0x0($sp)
     paddub $s2, $a0, $zero
     paddub $s1, $a1, $zero
-    .word 0x3C020015 /* lui $v0, %hi(func_001536E0) */
-    .word 0x244436E0 /* addiu $a0, $v0, %lo(func_001536E0) */
+    .word 0x3C020015 /* lui $v0, %hi(enEfctMovePoisonFog) */
+    .word 0x244436E0 /* addiu $a0, $v0, %lo(enEfctMovePoisonFog) */
     addiu $a1, $zero, 0x5
-    jal func_0019BFD0
+    jal shTSKSetTask
     nop
     paddub $s0, $v0, $zero
     .word 0x1200005C /* beqz $s0, .L001536B8 */
@@ -37,7 +37,7 @@ asm void func_00153510(void) {
     mtc1 $v0, $f12
     lui $v0, (0x41200000 >> 16)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0x30($s0)
     add.s $f0, $f1, $f0
@@ -46,7 +46,7 @@ asm void func_00153510(void) {
     mtc1 $v0, $f12
     lui $v0, (0x41200000 >> 16)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0x34($s0)
     add.s $f0, $f1, $f0
@@ -55,7 +55,7 @@ asm void func_00153510(void) {
     mtc1 $v0, $f12
     lui $v0, (0x41200000 >> 16)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0x38($s0)
     add.s $f0, $f1, $f0
@@ -77,10 +77,10 @@ asm void func_00153510(void) {
     vwaitq
     vmulq.xyz $vf4, $vf4, $Q
     sqc2 $vf4, 0x0($v0)
-    jal func_001757A0
+    jal shRandF
     nop
     swc1 $f0, 0x50($s0)
-    jal func_001757A0
+    jal shRandF
     nop
     swc1 $f0, 0x54($s0)
     .word 0x3C010059 /* lui $at, %hi(D_0058B338) */
@@ -95,7 +95,7 @@ asm void func_00153510(void) {
     .word 0x1060000B /* beqz $v1, .L00153698 */
     nop
     lw $a0, 0x20($v1)
-    jal func_00144AE0
+    jal enCheckDarkOrBright
     nop
     .word 0x10400006 /* beqz $v0, .L00153698 */
     nop

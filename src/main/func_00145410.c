@@ -9,6 +9,6 @@ typedef struct S {
     P *p20;
 } S;
 
-int func_00145410(S *a0) {
+int enCheckDeath(S *a0) {
     return a0->p20->f164 <= 0.0f;
 }

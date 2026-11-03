@@ -2,7 +2,7 @@
 
 extern char D_01148FC0[];
 extern short D_011699F6;
-void func_001C43F0(void)
+void fontShadowOff(void)
 {
   int new_var;
   if ((*((short *) (D_01148FC0 + (new_var = 0x20A36)))) < 4)

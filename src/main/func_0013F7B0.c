@@ -9,9 +9,9 @@ typedef struct S {
     P *p58;
 } S;
 
-void func_0013F7E0(S *, int);
+void EFCTAutoNextFrame(S *, int);
 
-void func_0013F7B0(S *a0, int a1) {
+void EFCTNextFrame(S *a0, int a1) {
     a0->p58->b10 = a1;
-    func_0013F7E0(a0, a1);
+    EFCTAutoNextFrame(a0, a1);
 }

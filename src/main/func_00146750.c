@@ -1,6 +1,6 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_010F6D50[];
-void func_00175AB0(void);
+void shScreenClipF(void);
 asm void func_00146750(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
@@ -30,7 +30,7 @@ asm void func_00146750(void) {
     cfc2.ni $t7, $vi22
     sqc2 $vf4, 0x0($a0)
     mtc1 $t7, $f0
-    jal func_00175AB0
+    jal shScreenClipF
     nop
     .word 0x1040002E /* beqz $v0, .L00146888 */
     nop
@@ -71,7 +71,7 @@ asm void func_00146750(void) {
     cfc2.ni $t7, $vi22
     sqc2 $vf4, 0x0($a0)
     mtc1 $t7, $f0
-    jal func_00175AB0
+    jal shScreenClipF
     nop
     .word 0x10400004 /* beqz $v0, .L00146888 */
     nop

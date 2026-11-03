@@ -2,28 +2,28 @@
 extern int D_002D6ED0;
 extern char D_002D4AA0[];
 
-void func_001A75F0(void);
-void func_00185A60(void);
-void func_0018F6B0(void);
-void func_001956F0(char *);
-void func_00175EB0(void);
-void func_001D9EF0(void);
-void func_001EB090(void);
+void gs_loppstart_init(void);
+void sh2gfw_init_TexTrans_Manage_Table(void);
+void d2tscClearSlots(void);
+void sh2gfw_set_LoopDrawEnv(char *);
+void spkResetOT(void);
+void sh2gfw_Init_spkTexManage(void);
+void shDBG_font_init(void);
 void func_0013D370(void);
-void func_001C4460(void);
-void func_001A95F0(void);
+void mfontClear(void);
+void sh2shd_reset_shadow(void);
 
-void func_001A6DC0(void) {
+void DrawLopp_Pre(void) {
     *(int *)0x10000000 = 0;
     D_002D6ED0 = 0;
-    func_001A75F0();
-    func_00185A60();
-    func_0018F6B0();
-    func_001956F0(D_002D4AA0);
-    func_00175EB0();
-    func_001D9EF0();
-    func_001EB090();
+    gs_loppstart_init();
+    sh2gfw_init_TexTrans_Manage_Table();
+    d2tscClearSlots();
+    sh2gfw_set_LoopDrawEnv(D_002D4AA0);
+    spkResetOT();
+    sh2gfw_Init_spkTexManage();
+    shDBG_font_init();
     func_0013D370();
-    func_001C4460();
-    func_001A95F0();
+    mfontClear();
+    sh2shd_reset_shadow();
 }

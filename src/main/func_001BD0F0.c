@@ -13,20 +13,20 @@ extern char D_01144CB8[];
 extern char D_01144EB0[];
 extern char D_01144EB4[];
 extern char D_01144EB8[];
-void func_00183AE0(void);
+void sh2gfw_Set_PallarelLight(void);
 void func_00183D20(void);
-void func_00183E90(void);
-void func_0019C250(void);
-void func_001A4BE0(void);
-void func_001A5020(void);
-void func_001BAB40(void);
-void func_001BB4D0(void);
-void func_001BC860(void);
-void func_001BC940(void);
-void func_001BCBB0(void);
-void func_001BCF70(void);
-void func_001BD8F0(void);
-void func_001BDA30(void);
+void sh2gfw_Set_SpotLight(void);
+void vbCalcViewScreenMatrix(void);
+void vcSetEventCamParamRefView(void);
+void vcMoveAndSetCamera(void);
+void DdsReadShort(void);
+void DramaDemoAnimationStart(void);
+void DdsPlayKey(void);
+void DdsPlayCamera(void);
+void DdsPlayLight(void);
+void DdsPlayCharacter(void);
+void DramaDemoFade(void);
+void DramaDemoNumber(void);
 void func_002984B8(void);
 asm void func_001BD0F0(void) {
     addiu $sp, $sp, -128
@@ -35,7 +35,7 @@ asm void func_001BD0F0(void) {
     sq $s0, 0x10($sp)
     swc1 $f20, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001BD8F0
+    jal DramaDemoFade
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FA8) */
     .word 0xC4204FA8 /* lwc1 $f0, %lo(D_01144FA8)($at) */
@@ -48,7 +48,7 @@ asm void func_001BD0F0(void) {
     .word 0x1040000B /* beqz $v0, .L001BD160 */
     nop
     lw $a0, 0x8($s0)
-    jal func_001BB4D0
+    jal DramaDemoAnimationStart
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
@@ -69,7 +69,7 @@ asm void func_001BD0F0(void) {
     and $v0, $v1, $v0
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
-    jal func_001BAB40
+    jal DdsReadShort
     nop
     andi $v1, $v0, 0xFFFF
     .word 0x3C010114 /* lui $at, %hi(D_01144548) */
@@ -105,14 +105,14 @@ asm void func_001BD0F0(void) {
     andi $v1, $v1, 0xFF
     .word 0x14600005 /* bnez $v1, .L001BD230 */
     nop
-    jal func_001BC860
+    jal DdsPlayKey
     nop
     .word 0x1000FFF1 /* b .L001BD1F0 */
     nop
     addiu $v0, $zero, 0x1
     .word 0x14620005 /* bne $v1, $v0, .L001BD24C */
     nop
-    jal func_001BC940
+    jal DdsPlayCamera
     nop
     .word 0x1000FFEA /* b .L001BD1F0 */
     nop
@@ -122,13 +122,13 @@ asm void func_001BD0F0(void) {
     slt $at, $a0, $v0
     .word 0x10200005 /* beqz $at, .L001BD274 */
     nop
-    jal func_001BCBB0
+    jal DdsPlayLight
     nop
     .word 0x1000FFE0 /* b .L001BD1F0 */
     nop
     subu $v0, $v1, $v0
     addiu $a0, $v0, -2
-    jal func_001BCF70
+    jal DdsPlayCharacter
     nop
     .word 0x1000FFDA /* b .L001BD1F0 */
     nop
@@ -165,9 +165,9 @@ asm void func_001BD0F0(void) {
     addiu $a2, $sp, 0x50
     paddub $a3, $zero, $zero
     addiu $t0, $zero, 0x1
-    jal func_001A4BE0
+    jal vcSetEventCamParamRefView
     nop
-    jal func_001BDA30
+    jal DramaDemoNumber
     nop
     addiu $v1, $zero, 0x7
     .word 0x1443000D /* bne $v0, $v1, .L001BD364 */
@@ -191,7 +191,7 @@ asm void func_001BD0F0(void) {
     mul.s $f0, $f0, $f20
     .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
     .word 0xE4206C10 /* swc1 $f0, %lo(D_010F6C10)($at) */
-    jal func_0019C250
+    jal vbCalcViewScreenMatrix
     nop
     paddub $a0, $zero, $zero
     paddub $a1, $zero, $zero
@@ -201,7 +201,7 @@ asm void func_001BD0F0(void) {
     paddub $t1, $zero, $zero
     paddub $t2, $zero, $zero
     paddub $t3, $zero, $zero
-    jal func_001A5020
+    jal vcMoveAndSetCamera
     nop
     paddub $s0, $zero, $zero
     paddub $s1, $zero, $zero
@@ -329,7 +329,7 @@ asm void func_001BD0F0(void) {
     sw $zero, 0x7C($sp)
     addiu $a2, $sp, 0x60
     paddub $a3, $zero, $zero
-    jal func_00183E90
+    jal sh2gfw_Set_SpotLight
     nop
     addiu $s0, $s0, 0x1
     addiu $s1, $s1, 0x1
@@ -389,7 +389,7 @@ asm void func_001BD0F0(void) {
     sw $zero, 0x7C($sp)
     addiu $a2, $s1, 0x1
     addiu $a1, $sp, 0x60
-    jal func_00183AE0
+    jal sh2gfw_Set_PallarelLight
     nop
     nop
     addiu $s0, $s0, 0x1

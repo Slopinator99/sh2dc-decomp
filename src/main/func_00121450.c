@@ -2,10 +2,10 @@
 /* shGetEnemySCUAttackPos (src/Chacter/m3_scu.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D24B0[];
-void func_00175440(void);
-void func_001754F0(void);
+void shSinF(void);
+void shCosF(void);
 void func_002BDB88(void);
-asm void func_00121450(void) {
+asm void shGetEnemySCUAttackPos(void) {
     addiu $sp, $sp, -256
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -53,7 +53,7 @@ asm void func_00121450(void) {
     .word 0x1000009F /* b .L00121784 */
     nop
     lwc1 $f12, 0x34($s0)
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -63,7 +63,7 @@ asm void func_00121450(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x50($sp)
     lwc1 $f12, 0x34($s0)
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v1, (0x447A0000 >> 16)
     mtc1 $v1, $f1
@@ -77,7 +77,7 @@ asm void func_00121450(void) {
     .word 0x10000087 /* b .L00121784 */
     nop
     lwc1 $f12, 0x34($s0)
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -87,7 +87,7 @@ asm void func_00121450(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x50($sp)
     lwc1 $f12, 0x34($s0)
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v0, (0x447A0000 >> 16)
     mtc1 $v0, $f1
@@ -99,7 +99,7 @@ asm void func_00121450(void) {
     lui $v0, (0x3ED67750 >> 16)
     ori $v0, $v0, (0x3ED67750 & 0xFFFF)
     mtc1 $v0, $f12
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v1, (0x44610000 >> 16)
     mtc1 $v1, $f1
@@ -116,7 +116,7 @@ asm void func_00121450(void) {
     mtc1 $v0, $f0
     nop
     add.s $f12, $f0, $f1
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -131,7 +131,7 @@ asm void func_00121450(void) {
     mtc1 $v0, $f0
     nop
     add.s $f12, $f0, $f1
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v1, (0x447A0000 >> 16)
     mtc1 $v1, $f1
@@ -145,7 +145,7 @@ asm void func_00121450(void) {
     .word 0x10000043 /* b .L00121784 */
     nop
     lwc1 $f12, 0x34($s0)
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -155,7 +155,7 @@ asm void func_00121450(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x50($sp)
     lwc1 $f12, 0x34($s0)
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v0, (0x447A0000 >> 16)
     mtc1 $v0, $f1
@@ -167,7 +167,7 @@ asm void func_00121450(void) {
     lui $v0, (0x3ED67750 >> 16)
     ori $v0, $v0, (0x3ED67750 & 0xFFFF)
     mtc1 $v0, $f12
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v1, (0x44610000 >> 16)
     mtc1 $v1, $f1
@@ -184,7 +184,7 @@ asm void func_00121450(void) {
     mtc1 $v0, $f0
     nop
     sub.s $f12, $f1, $f0
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -199,7 +199,7 @@ asm void func_00121450(void) {
     mtc1 $v0, $f0
     nop
     sub.s $f12, $f1, $f0
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v1, (0x447A0000 >> 16)
     mtc1 $v1, $f1

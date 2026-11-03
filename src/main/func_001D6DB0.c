@@ -1,14 +1,14 @@
 /* CFLAGS: -O1,p */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175B70(void);
-void func_00175EB0(void);
-void func_00176A10(void);
-void func_0018EF10(void);
-void func_001B8070(void);
-void func_001B8BE0(void);
+void shQzero(void);
+void spkResetOT(void);
+void spkDmaKick(void);
+void d1cSend(void);
+void PictureDraw(void);
+void PictureLoadImage(void);
 void func_001D70E0(void);
 void func_001EC130(void);
-void func_00206960(void);
+void shGetDT(void);
 asm void func_001D6DB0(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x10($sp)
@@ -21,13 +21,13 @@ asm void func_001D6DB0(void) {
     addiu $v0, $zero, 0x1
     .word 0x14620016 /* bne $v1, $v0, .L001D6E30 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xC42100F0 /* lwc1 $f1, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xC42100F0 /* lwc1 $f1, %lo(chz_mrk_dat_hotel_gbb)($at) */
     add.s $f1, $f1, $f0
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xE42100F0 /* swc1 $f1, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xE42100F0 /* swc1 $f1, %lo(chz_mrk_dat_hotel_gbb)($at) */
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f0
     nop
@@ -35,8 +35,8 @@ asm void func_001D6DB0(void) {
     nop
     .word 0x45010033 /* bc1t .L001D6EDC */
     nop
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xAC2200F0 /* sw $v0, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xAC2200F0 /* sw $v0, %lo(chz_mrk_dat_hotel_gbb)($at) */
     addiu $v0, $zero, 0x2
     .word 0x3C010118 /* lui $at, %hi(D_01180160) */
     .word 0xAC220160 /* sw $v0, %lo(D_01180160)($at) */
@@ -45,21 +45,21 @@ asm void func_001D6DB0(void) {
     addiu $v0, $zero, 0x3
     .word 0x14620014 /* bne $v1, $v0, .L001D6E88 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xC42100F0 /* lwc1 $f1, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xC42100F0 /* lwc1 $f1, %lo(chz_mrk_dat_hotel_gbb)($at) */
     sub.s $f1, $f1, $f0
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xE42100F0 /* swc1 $f1, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xE42100F0 /* swc1 $f1, %lo(chz_mrk_dat_hotel_gbb)($at) */
     mtc1 $zero, $f0
     nop
     c.lt.s $f1, $f0
     nop
     .word 0x4500001C /* bc1f .L001D6EDC */
     nop
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xAC2000F0 /* sw $zero, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xAC2000F0 /* sw $zero, %lo(chz_mrk_dat_hotel_gbb)($at) */
     .word 0x3C010118 /* lui $at, %hi(D_01180160) */
     .word 0xAC200160 /* sw $zero, %lo(D_01180160)($at) */
     .word 0x10000016 /* b .L001D6EDC */
@@ -67,7 +67,7 @@ asm void func_001D6DB0(void) {
     addiu $v0, $zero, 0x4
     .word 0x14620013 /* bne $v1, $v0, .L001D6EDC */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     .word 0x3C010118 /* lui $at, %hi(D_01180100) */
     .word 0xC4210100 /* lwc1 $f1, %lo(D_01180100)($at) */
@@ -95,8 +95,8 @@ asm void func_001D6DB0(void) {
     .word 0x3C010118 /* lui $at, %hi(D_01180100) */
     .word 0xC4210100 /* lwc1 $f1, %lo(D_01180100)($at) */
     madd.s $f0, $f0, $f1
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xC42200F0 /* lwc1 $f2, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xC42200F0 /* lwc1 $f2, %lo(chz_mrk_dat_hotel_gbb)($at) */
     mul.s $f20, $f2, $f0
     .word 0x3C010118 /* lui $at, %hi(D_01180168) */
     .word 0xC4200168 /* lwc1 $f0, %lo(D_01180168)($at) */
@@ -146,7 +146,7 @@ asm void func_001D6DB0(void) {
     .word 0x45010002 /* bc1t .L001D6FD0 */
     nop
     mov.s $f23, $f0
-    jal func_00175EB0
+    jal spkResetOT
     nop
     jal func_001EC130
     nop
@@ -154,11 +154,11 @@ asm void func_001D6DB0(void) {
     paddub $a1, $zero, $zero
     addiu $a2, $zero, -1
     paddub $a3, $a2, $zero
-    jal func_001B8BE0
+    jal PictureLoadImage
     nop
     addiu $a0, $sp, 0x20
     addiu $a1, $zero, 0x44
-    jal func_00175B70
+    jal shQzero
     nop
     jal func_001EC130
     nop
@@ -195,14 +195,14 @@ asm void func_001D6DB0(void) {
     ori $v0, $v0, 0x4
     sh $v0, 0x62($sp)
     addiu $a0, $sp, 0x20
-    jal func_001B8070
+    jal PictureDraw
     nop
     jal func_001D70E0
     nop
-    jal func_00176A10
+    jal spkDmaKick
     nop
     paddub $a0, $v0, $zero
-    jal func_0018EF10
+    jal d1cSend
     nop
     lq $ra, 0x10($sp)
     lwc1 $f23, 0xC($sp)

@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 extern M2C_UNK D_00451710;
-extern void *D_011377A0;
+extern void *stage;
 
-void func_0012AC40(s32 a0) {
+void Exec_ModelDraw_OVFunc(s32 a0) {
     M2C_UNK (*temp_v1_2)();
     void *temp_v1;
 
-    if (D_011377A0 != NULL) {
-        temp_v1 = M2C_FIELD(D_011377A0, void **, 0x34);
+    if (stage != NULL) {
+        temp_v1 = M2C_FIELD(stage, void **, 0x34);
         if (temp_v1 != NULL) {
             temp_v1_2 = M2C_FIELD(temp_v1, M2C_UNK (**)(), 0xC);
             if (temp_v1_2 != NULL) {

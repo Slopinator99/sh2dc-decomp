@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001C6B90();
-M2C_UNK func_0021E0E0();
+M2C_UNK fsGetStat();
+M2C_UNK printR_cmdserv();
 extern M2C_UNK D_00375DE8;
 extern M2C_UNK D_003C83B8;
 
-void func_0021E210(void) {
+void printR_fileserv(void) {
     M2C_UNK sp10;
 
-    func_001C6B90(&sp10);
-    func_0021E0E0(&sp10, &D_003C83B8, &D_00375DE8);
+    fsGetStat(&sp10);
+    printR_cmdserv(&sp10, &D_003C83B8, &D_00375DE8);
 }

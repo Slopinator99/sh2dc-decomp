@@ -1,12 +1,12 @@
-int *func_0024B160();
-int func_0024B550();
+int *Instance_Search_from_InstanceHandle();
+int InstanceHierarchyTable_DesignateInstance_Initialize();
 
-int func_0024BC80(char *a0, int a1) {
+int Object_Group_InstanceTable_DesignateInstanceHandleAttach_Initialize(char *a0, int a1) {
     int r = 0;
 
     if (a1 != 0) {
-        int *p = func_0024B160(a0, a1);
-        r = func_0024B550(a0 + 0x10, *(int *)(a0 + 4) + (*p << 4), p);
+        int *p = Instance_Search_from_InstanceHandle(a0, a1);
+        r = InstanceHierarchyTable_DesignateInstance_Initialize(a0 + 0x10, *(int *)(a0 + 4) + (*p << 4), p);
     }
     return r;
 }

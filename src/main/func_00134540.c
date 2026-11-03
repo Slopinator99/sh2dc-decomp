@@ -3,7 +3,7 @@ void func_00134718(void);
 void func_0013475C(void);
 void func_001347C8(void);
 void func_00134878(void);
-asm void func_00134540(void) {
+asm void clCheckSubLineToColumnPlus(void) {
     addiu $v0, $a0, 0x10
     sw $zero, 0x0($a0)
     lqc2 $vf1, 0x0($a1)

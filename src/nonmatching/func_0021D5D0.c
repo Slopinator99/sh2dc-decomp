@@ -12,22 +12,22 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-u32 func_0021D7A0();
+u32 EventMessageQueue_Length_Get();
 extern void *D_00375DC8;
-extern M2C_UNK D_011F21E0;
+extern M2C_UNK _EventQueue;
 
-s32 func_0021D5D0(void *arg0) {
+s32 EventMessageQueue_enQueue(void *arg0) {
     s32 var_s1;
     u32 temp_a0;
     u32 temp_v0;
     void *temp_v1;
 
     var_s1 = 0;
-    temp_v0 = func_0021D7A0();
+    temp_v0 = EventMessageQueue_Length_Get();
     if (M2C_FIELD(D_00375DC8, u32 *, 0x14) < temp_v0) {
         temp_a0 = M2C_FIELD(D_00375DC8, u32 *, 0xC);
         M2C_FIELD(D_00375DC8, u32 *, 0xC) = temp_a0 + 1;
-        temp_v1 = &D_011F21E0 + (temp_a0 * 0xC);
+        temp_v1 = &_EventQueue + (temp_a0 * 0xC);
         M2C_FIELD(temp_v1, f32 *, 0) = M2C_FIELD(arg0, f32 *, 0);
         M2C_FIELD(temp_v1, f32 *, 4) = M2C_FIELD(arg0, f32 *, 4);
         M2C_FIELD(temp_v1, f32 *, 8) = M2C_FIELD(arg0, f32 *, 8);

@@ -1,13 +1,13 @@
 /* CFLAGS: -O0 */
 /* EFCTSetDischargeCartridgeEddie (src/Effect/ef_cartridge.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001757A0(void);
-void func_0019BFD0(void);
-void func_001A5D60(void);
-void func_001A5EE0(void);
-void func_00206970(void);
+void shRandF(void);
+void shTSKSetTask(void);
+void vwVectorToAngle(void);
+void vwRotMatrixYXZ(void);
+void shGetFPS(void);
 void func_002C1C60(void);
-asm void func_00208E20(void) {
+asm void EFCTSetDischargeCartridgeEddie(void) {
     addiu $sp, $sp, -176
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -17,10 +17,10 @@ asm void func_00208E20(void) {
     paddub $s1, $zero, $zero
     .word 0x10000086 /* b .L00209058 */
     nop
-    .word 0x3C020021 /* lui $v0, %hi(func_00209080) */
-    .word 0x24449080 /* addiu $a0, $v0, %lo(func_00209080) */
+    .word 0x3C020021 /* lui $v0, %hi(EFCTCartridgeDischarge) */
+    .word 0x24449080 /* addiu $a0, $v0, %lo(EFCTCartridgeDischarge) */
     addiu $a1, $zero, 0x4
-    jal func_0019BFD0
+    jal shTSKSetTask
     nop
     paddub $s0, $v0, $zero
     .word 0x1200007C /* beqz $s0, .L00209050 */
@@ -31,7 +31,7 @@ asm void func_00208E20(void) {
     addiu $v0, $s0, 0x40
     lq $t7, 0x0($s2)
     sq $t7, 0x0($v0)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -50,13 +50,13 @@ asm void func_00208E20(void) {
     swc1 $f0, 0x44($s0)
     addiu $a0, $sp, 0x40
     addiu $a1, $sp, 0x90
-    jal func_001A5D60
+    jal vwVectorToAngle
     nop
     addiu $v1, $s0, 0x60
     addiu $v0, $sp, 0x40
     lq $t7, 0x0($v0)
     sq $t7, 0x0($v1)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0xC111361E >> 16)
     ori $v0, $v0, (0xC111361E & 0xFFFF)
@@ -65,7 +65,7 @@ asm void func_00208E20(void) {
     add.s $f0, $f1, $f0
     swc1 $f0, 0x70($s0)
     sw $zero, 0x74($s0)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x40EA927F >> 16)
     ori $v0, $v0, (0x40EA927F & 0xFFFF)
@@ -75,7 +75,7 @@ asm void func_00208E20(void) {
     swc1 $f0, 0x78($s0)
     lui $v0, (0x3F800000 >> 16)
     sw $v0, 0x7C($s0)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -92,7 +92,7 @@ asm void func_00208E20(void) {
     nop
     swc1 $f0, 0xA0($sp)
     sw $zero, 0xA4($sp)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -120,7 +120,7 @@ asm void func_00208E20(void) {
     sqc2 $vf5, 0x10($a1)
     sqc2 $vf6, 0x0($a1)
     addiu $a0, $sp, 0x40
-    jal func_001A5EE0
+    jal vwRotMatrixYXZ
     nop
     addiu $a0, $s0, 0x50
     addiu $v1, $sp, 0x50
@@ -135,7 +135,7 @@ asm void func_00208E20(void) {
     vmaddaz.xyzw $ACC, $vf5, $vf4z
     vmaddw.xyzw $vf4, $vf6, $vf4w
     sqc2 $vf4, 0x0($a0)
-    jal func_00206970
+    jal shGetFPS
     nop
     lui $v0, (0x40000000 >> 16)
     mtc1 $v0, $f1

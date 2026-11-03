@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 extern u16 D_010F6DD8;
 
-void func_0019DB20(s32 arg0, s32 arg1, f32 fparg0) {
+void vcSetFlagsByCamMvType(s32 arg0, s32 arg1, f32 fparg0) {
     u32 temp_a3;
 
     if (fparg0 != 0.0f) {

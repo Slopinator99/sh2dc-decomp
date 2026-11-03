@@ -1,6 +1,6 @@
 /* shCharacterAnimeIsEnd (src/Chacter/m3_sc.c, beta debug symbols, exact) */
-extern void func_00120A40(int, int);
+extern void shCharacterAnimeIsEnd_(int, int);
 
-void func_00120A10(int p0) {
-    func_00120A40(p0, 0);
+void shCharacterAnimeIsEnd(int p0) {
+    shCharacterAnimeIsEnd_(p0, 0);
 }

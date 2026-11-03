@@ -5,7 +5,7 @@ extern char D_0036EB72[];
 extern char D_0036EB74[];
 extern char D_0036EBC0[];
 extern char D_011811D0[];
-void func_001B8070(void);
+void PictureDraw(void);
 void func_002C1C60(void);
 asm void func_001EAB40(void) {
     addiu $sp, $sp, -128
@@ -195,7 +195,7 @@ asm void func_001EAB40(void) {
     .word 0xA43212D0 /* sh $s2, %lo(D_011812D0)($at) */
     .word 0x3C020118 /* lui $v0, %hi(D_01181290) */
     .word 0x24441290 /* addiu $a0, $v0, %lo(D_01181290) */
-    jal func_001B8070
+    jal PictureDraw
     nop
     lq $ra, 0x70($sp)
     lq $s5, 0x60($sp)

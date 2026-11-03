@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0014A1F0();
-extern M2C_UNK D_002D2CC0;
+M2C_UNK enAnimeExec();
+extern M2C_UNK EnBOSAnime;
 
-void func_00143BF0(void *arg0) {
+void enBOSAnimeExec(void *arg0) {
     s32 temp_a1;
     s32 temp_a2;
 
-    func_0014A1F0(arg0, &D_002D2CC0, 0x16A9);
+    enAnimeExec(arg0, &EnBOSAnime, 0x16A9);
     temp_a1 = M2C_FIELD(arg0, s32 *, 0x14);
     if ((temp_a1 == -1) || (temp_a2 = M2C_FIELD(arg0, s32 *, 0x10), ((temp_a2 & 1) != 0))) {
         return;

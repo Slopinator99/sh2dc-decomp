@@ -1,14 +1,14 @@
 extern char D_00E75450[];
 extern char D_00E56400[];
-extern void func_0017B5D0(void *, int);
-extern void func_001888F0(int, void *, void *);
+extern void sh2gfw_util_zeroq(void *, int);
+extern void sh2gfw_Process_AREAtoMAN(int, void *, void *);
 
-void func_00188D20(int p0) {
+void sh2gfw_Set_GB_Tex(int p0) {
     char *a;
     char *b;
 
-    func_0017B5D0(D_00E75450, 6);
+    sh2gfw_util_zeroq(D_00E75450, 6);
     a = D_00E75450;
     b = D_00E56400;
-    func_001888F0(p0, a, b);
+    sh2gfw_Process_AREAtoMAN(p0, a, b);
 }

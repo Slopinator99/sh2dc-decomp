@@ -9,10 +9,10 @@ typedef struct S {
     P *p20;
 } S;
 
-void func_00126CB0(P *, int);
+void shBattleListenHumanSound(P *, int);
 
-void func_00145BE0(S *a0) {
+void enCheckPlayerSound(S *a0) {
     P *p = a0->p20;
 
-    func_00126CB0(p, p->w160);
+    shBattleListenHumanSound(p, p->w160);
 }

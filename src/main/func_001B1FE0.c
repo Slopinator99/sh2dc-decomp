@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001B1FE0(void *arg0, s32 arg1) {
+s32 ItemListElement(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
         return (M2C_FIELD(arg0, u32 *, 0xC) >> 0x1D) & 7;

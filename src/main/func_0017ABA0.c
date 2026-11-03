@@ -1,6 +1,6 @@
 /* InterpNode (src/GFW/gfw_test/sh2gfw_util.c, beta debug symbols, exact) */
 void func_0017AC08(void);
-asm void func_0017ABA0(void) {
+asm void InterpNode(void) {
     lqc2 $vf10, 0x40($a1)
     lqc2 $vf11, 0x40($a2)
     lqc2 $vf21, 0x0($a1)

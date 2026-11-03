@@ -71,7 +71,7 @@ extern M2C_UNK D_003CC8B8;
 extern M2C_UNK D_003CC8C0;
 extern M2C_UNK D_003CC8C8;
 
-M2C_UNK *func_0020EE70(s32 arg0) {
+M2C_UNK *StgOverlayGetFileID(s32 arg0) {
     u32 temp_a0;
 
     temp_a0 = arg0 & 0xFF;

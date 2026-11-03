@@ -13,20 +13,20 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00186F90();
-M2C_UNK func_001C6B10();
-s32 *func_001E9930(s32, M2C_UNK);
-s32 func_0025D940();
+s32 sh2gfw_Get_BGAREABUF();
+M2C_UNK fsSync();
+s32 *FilesGetBgBlock(s32, M2C_UNK);
+s32 FcRead();
 
-void func_00188880(s32 arg0) {
+void sh2gfw_LOAD_AREADATA_ID(s32 arg0) {
     s32 temp_s0;
     s32 temp_v0;
 
-    temp_s0 = *func_001E9930(arg0 & 0xFF, 0);
+    temp_s0 = *FilesGetBgBlock(arg0 & 0xFF, 0);
     if (temp_s0 != 0) {
-        temp_v0 = func_0025D940(temp_s0, func_00186F90());
+        temp_v0 = FcRead(temp_s0, sh2gfw_Get_BGAREABUF());
         if (temp_v0 != -1) {
-            func_001C6B10(0, temp_v0);
+            fsSync(0, temp_v0);
         }
     }
 }

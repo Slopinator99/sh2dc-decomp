@@ -1,10 +1,10 @@
 extern char D_01148FC0[];
 extern float D_0116A560;
-float func_00206960();
+float shGetDT();
 
-void func_001C18F0(void) {
+void fontBarBlink(void) {
     float *p = (float *)&D_01148FC0[0x215A0];
-    float v = *p + func_00206960();
+    float v = *p + shGetDT();
 
     *p = v;
     if (v >= 1.0f) {

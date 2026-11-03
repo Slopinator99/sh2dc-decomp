@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00120A40(s8 *arg0, s32 arg1) {
+s32 shCharacterAnimeIsEnd_(s8 *arg0, s32 arg1) {
     s8 *temp_a1;
     s8 *var_a0;
 

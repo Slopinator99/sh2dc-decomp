@@ -2,7 +2,7 @@
 extern float D_003A7EC0;
 extern short D_003A7EA0;
 
-void func_00283E90(void) {
+void sh2gfw_Set_JmsGunLight(void) {
     D_003A7EC0 = 0.75f;
     D_003A7EA0 = 1;
 }

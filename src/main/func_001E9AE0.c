@@ -3,12 +3,12 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01180D40[];
 extern char D_01180FD0[];
-void func_00147170(void);
-void func_001486C0(void);
-void func_001755A0(void);
-void func_001758C0(void);
-void func_00206960(void);
-asm void func_001E9AE0(void) {
+void enMoveAngle(void);
+void enSetPath(void);
+void shSinCosV_Scale(void);
+void shSway1f(void);
+void shGetDT(void);
+asm void flyMove(void) {
     addiu $sp, $sp, -32
     sq $ra, 0x0($sp)
     lui $v0, (0x3DCCCCCD >> 16)
@@ -16,7 +16,7 @@ asm void func_001E9AE0(void) {
     mtc1 $v0, $f13
     lui $v0, (0xC1C80000 >> 16)
     mtc1 $v0, $f12
-    jal func_001758C0
+    jal shSway1f
     nop
     la $v0, D_01180FD0
     lwc1 $f1, 0x4($v0)
@@ -74,7 +74,7 @@ asm void func_001E9AE0(void) {
     lui $v0, (0x3DCCCCCD >> 16)
     ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     la $v0, D_01180FD0
     lwc1 $f1, 0x14($v0)
@@ -109,7 +109,7 @@ asm void func_001E9AE0(void) {
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x10
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x10
     la $v0, D_01180D40
@@ -121,7 +121,7 @@ asm void func_001E9AE0(void) {
     .word 0x24460D40 /* addiu $a2, $v0, %lo(D_01180D40) */
     .word 0x3C020118 /* lui $v0, %hi(D_01180F10) */
     .word 0x24440F10 /* addiu $a0, $v0, %lo(D_01180F10) */
-    jal func_001486C0
+    jal enSetPath
     nop
     .word 0x1040000B /* beqz $v0, .L001E9D2C */
     nop
@@ -138,9 +138,9 @@ asm void func_001E9AE0(void) {
     mtc1 $v0, $f12
     .word 0x3C020118 /* lui $v0, %hi(D_01180F34) */
     .word 0x24440F34 /* addiu $a0, $v0, %lo(D_01180F34) */
-    jal func_00147170
+    jal enMoveAngle
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x44BB8000 >> 16)
     ori $v0, $v0, (0x44BB8000 & 0xFFFF)
@@ -152,7 +152,7 @@ asm void func_001E9AE0(void) {
     .word 0x3C010118 /* lui $at, %hi(D_01180D54) */
     .word 0xE42C0D54 /* swc1 $f12, %lo(D_01180D54)($at) */
     addiu $a0, $sp, 0x10
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     .word 0x3C030118 /* lui $v1, %hi(D_01180D40) */
     .word 0x24650D40 /* addiu $a1, $v1, %lo(D_01180D40) */

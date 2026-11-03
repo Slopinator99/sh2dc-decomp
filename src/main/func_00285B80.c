@@ -1,5 +1,5 @@
-int func_001D1790();
-int func_001D17A0();
+int shCharacter_Manage_GetCharacterList();
+int shCharacter_Manage_SetDataAdresss();
 
 void func_00285B80(int a0) {
     int s0;
@@ -8,14 +8,14 @@ void func_00285B80(int a0) {
     int t1;
     int c2;
     int t2;
-    c1 = func_001D1790();
+    c1 = shCharacter_Manage_GetCharacterList();
     s1 = a0;
     s0 = c1;
     goto L00285BC8;
 L00285BA8:
     t1 = *(short *)(s0 + 16);
     if (t1 != s1) goto L00285BC0;
-    c2 = func_001D17A0(s0);
+    c2 = shCharacter_Manage_SetDataAdresss(s0);
 L00285BC0:
     t2 = *(int *)(s0 + 476);
     s0 = t2;

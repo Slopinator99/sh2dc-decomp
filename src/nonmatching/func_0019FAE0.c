@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 extern M2C_UNK D_003C3650;
 
-f32 func_0019FAE0(s8 **arg0) {
+f32 vcAdvantageDistOfOldCurRoad(s8 **arg0) {
     u32 temp_a0;
     s8 *temp_a1;
 

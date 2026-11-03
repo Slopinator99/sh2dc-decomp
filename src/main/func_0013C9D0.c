@@ -3,10 +3,10 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C59B0[];
 extern char D_004C59B4[];
-void func_001340C0(void);
-void func_00134110(void);
-void func_00134360(void);
-asm void func_0013C9D0(void) {
+void clCalcPlaneEquation(void);
+void clCheckSubLineToPlane(void);
+void clCheckSubLineToPlane3(void);
+asm void clCheckHitEyeVectorDynamicWall(void) {
     addiu $sp, $sp, -208
     sq $ra, 0x70($sp)
     sq $s6, 0x60($sp)
@@ -93,7 +93,7 @@ asm void func_0013C9D0(void) {
     addiu $a3, $v0, 0x10
     addiu $t0, $t0, 0x20
     addiu $t1, $v1, 0x30
-    jal func_00134360
+    jal clCheckSubLineToPlane3
     nop
     .word 0x10000022 /* b .L0013CBD8 */
     nop
@@ -124,7 +124,7 @@ asm void func_0013C9D0(void) {
     addiu $a0, $sp, 0x80
     paddub $a1, $s5, $zero
     paddub $a2, $s4, $zero
-    jal func_00134110
+    jal clCheckSubLineToPlane
     nop
     .word 0x10400037 /* beqz $v0, .L0013CCB8 */
     nop
@@ -164,7 +164,7 @@ asm void func_0013C9D0(void) {
     lw $v0, 0x0($a0)
     addu $a0, $v0, $v1
     addiu $a1, $s6, 0x20
-    jal func_001340C0
+    jal clCalcPlaneEquation
     nop
     sll $v1, $s2, 5
     addu $v1, $v1, $s2

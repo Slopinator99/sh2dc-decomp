@@ -3,6 +3,6 @@
 
 extern int D_003FF80C;
 
-int func_00107660(int mask) {
+int l_anime_flg_on(int mask) {
     return D_003FF80C & mask;
 }

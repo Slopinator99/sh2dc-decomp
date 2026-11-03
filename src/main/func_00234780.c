@@ -13,37 +13,37 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00176A10();
-M2C_UNK func_0018EF10();
-M2C_UNK func_001BE010();
-M2C_UNK func_001C43F0();
-M2C_UNK func_001C4430();
-M2C_UNK func_001C4450();
-M2C_UNK func_00234830();
-M2C_UNK func_00234F60();
+s32 spkDmaKick();
+M2C_UNK d1cSend();
+M2C_UNK fontClear();
+M2C_UNK fontShadowOff();
+M2C_UNK fontCrushOn();
+M2C_UNK fontCrushOff();
+M2C_UNK mcDrawFrame();
+M2C_UNK mcDrawSlot();
 M2C_UNK func_00236880();
-M2C_UNK func_002373A0();
-M2C_UNK func_002376C0();
-M2C_UNK func_002378F0();
+M2C_UNK mcDrawBG();
+M2C_UNK mcDrawBGWord();
+M2C_UNK mcDmaKick();
 extern s32 D_011F3310;
 extern u8 D_01236266;
 
-void func_00234780(void) {
-    func_001BE010();
+void mcDrawMenu(void) {
+    fontClear();
     if (D_011F3310 & 0x80) {
-        func_001C43F0();
-        func_002373A0();
+        fontShadowOff();
+        mcDrawBG();
         if (D_01236266 == 0) {
-            func_001C4430();
-            func_002376C0();
-            func_001C4450();
+            fontCrushOn();
+            mcDrawBGWord();
+            fontCrushOff();
         }
-        func_002376C0();
-        func_002378F0();
-        func_001C43F0();
-        func_00234830();
-        func_00234F60();
+        mcDrawBGWord();
+        mcDmaKick();
+        fontShadowOff();
+        mcDrawFrame();
+        mcDrawSlot();
         func_00236880();
-        func_0018EF10(func_00176A10());
+        d1cSend(spkDmaKick());
     }
 }

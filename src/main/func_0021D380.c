@@ -1,5 +1,5 @@
 /* Node_Next_Search (src/DS_Pad/ds_sequencer.c, beta debug symbols, exact) */
-int func_0021D380(unsigned int *a0, float f) {
+int Node_Next_Search(unsigned int *a0, float f) {
     unsigned n;
     char *p;
     unsigned i;

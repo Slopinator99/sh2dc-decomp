@@ -1,9 +1,9 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_002D34C0[];
+extern char sintable[];
 void func_00153F50(void);
-void func_00176040(void);
-void func_001760A0(void);
+void spkOpenDGiftag(void);
+void spkCloseGiftag(void);
 asm void func_00153B10(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x30($sp)
@@ -110,7 +110,7 @@ asm void func_00153B10(void) {
     ori $a0, $a0, 0x8000
     addiu $a1, $zero, 0xE
     addiu $a3, $zero, 0x2
-    jal func_00176040
+    jal spkOpenDGiftag
     nop
     lwu $v1, 0x40($s1)
     lw $v0, 0x44($s1)
@@ -194,7 +194,7 @@ asm void func_00153B10(void) {
     addiu $v0, $s0, 0x4
     andi $v0, $v0, 0xF
     sll $a0, $v0, 2
-    la $v0, D_002D34C0
+    la $v0, sintable
     addu $v0, $v0, $a0
     lwc1 $f0, 0x0($v0)
     mul.s $f1, $f20, $f0
@@ -203,20 +203,20 @@ asm void func_00153B10(void) {
     swc1 $f0, 0x50($sp)
     andi $v0, $s0, 0xF
     sll $v1, $v0, 2
-    la $v0, D_002D34C0
+    la $v0, sintable
     addu $v0, $v0, $v1
     lwc1 $f0, 0x0($v0)
     mul.s $f1, $f21, $f0
     lwc1 $f0, 0x44($sp)
     add.s $f0, $f0, $f1
     swc1 $f0, 0x54($sp)
-    la $v0, D_002D34C0
+    la $v0, sintable
     addu $v0, $v0, $v1
     lwc1 $f0, 0x0($v0)
     mul.s $f1, $f22, $f0
     lwc1 $f0, 0x54($s1)
     add.s $f2, $f0, $f1
-    la $v0, D_002D34C0
+    la $v0, sintable
     addu $v0, $v0, $a0
     lwc1 $f0, 0x0($v0)
     mul.s $f1, $f22, $f0
@@ -258,7 +258,7 @@ asm void func_00153B10(void) {
     slti $v0, $s0, 0x11
     .word 0x1440FFBA /* bnez $v0, .L00153DF8 */
     nop
-    jal func_001760A0
+    jal spkCloseGiftag
     nop
     addiu $v1, $zero, 0x1
     .word 0x3C010059 /* lui $at, %hi(D_0058B4D0) */

@@ -5,7 +5,7 @@ typedef struct S {
     float f180;
 } S;
 
-void func_00126FA0(S *a0, float a1, float a2) {
+void shBattleSetFeelArea(S *a0, float a1, float a2) {
     a0->f17C = 500.0f * a1;
     a0->f180 = 500.0f * a2;
 }

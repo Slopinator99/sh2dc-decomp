@@ -1,6 +1,6 @@
 /* sh2gfw_init_shcamera (src/GFW/gfw_test/sh2gfw_shcamtest.c, beta debug symbols, exact) */
-void func_0017A5B0(void);
+void sh2gfw_set_ViewScreenM(void);
 
-void func_0017A670(void) {
-    func_0017A5B0();
+void sh2gfw_init_shcamera(void) {
+    sh2gfw_set_ViewScreenM();
 }

@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00186F90();
-M2C_UNK func_00188880();
-M2C_UNK func_00264E40();
+s32 sh2gfw_Get_BGAREABUF();
+M2C_UNK sh2gfw_LOAD_AREADATA_ID();
+M2C_UNK loadBgTEX_Replace();
 
-u32 func_001889A0(u32 arg0) {
-    func_00264E40(0, 0, 0, 0);
-    func_00188880((arg0 >> 0x10) & 0xFFFF);
-    func_00264E40(0, arg0, func_00186F90(), 0x40001);
+u32 sh2gfw_process_AreaDATA(u32 arg0) {
+    loadBgTEX_Replace(0, 0, 0, 0);
+    sh2gfw_LOAD_AREADATA_ID((arg0 >> 0x10) & 0xFFFF);
+    loadBgTEX_Replace(0, arg0, sh2gfw_Get_BGAREABUF(), 0x40001);
     return arg0;
 }

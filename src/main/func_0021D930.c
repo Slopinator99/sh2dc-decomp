@@ -1,10 +1,10 @@
 /* DSR_Sequencer (src/DS_Pad/ds_sequencer.c, beta debug symbols, exact) */
-int func_0021C120();
-int func_0021C800();
-int func_0021D0C0();
-int func_0021D470();
+int SequencerManager();
+int EntryRecord_EntryCount_Get();
+int TotalActuaterLV_Send();
+int EventManager();
 
-void func_0021D930(void) {
+void DSR_Sequencer(void) {
     int c1;
     int c2;
     int c3;
@@ -12,14 +12,14 @@ void func_0021D930(void) {
     int c5;
     int c6;
     int c7;
-    c1 = func_0021C120();
-    c2 = func_0021D470();
-    c3 = func_0021C800();
+    c1 = SequencerManager();
+    c2 = EventManager();
+    c3 = EntryRecord_EntryCount_Get();
     if (c3 == 0) goto L0021D998;
-    c4 = func_0021D0C0(0, 0);
-    c5 = func_0021D0C0(0, 1);
-    c6 = func_0021D0C0(1, 0);
-    c7 = func_0021D0C0(1, 1);
+    c4 = TotalActuaterLV_Send(0, 0);
+    c5 = TotalActuaterLV_Send(0, 1);
+    c6 = TotalActuaterLV_Send(1, 0);
+    c7 = TotalActuaterLV_Send(1, 1);
 L0021D998:
     return;
 }

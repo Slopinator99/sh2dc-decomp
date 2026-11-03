@@ -14,7 +14,7 @@ typedef struct O {
     int idx;
 } O;
 
-void func_0017A9B0(O *o) {
+void FlipNodeArray(O *o) {
     o->idx = (o->idx != 0) ^ 1;
     o->cur = &o->e[o->idx];
     o->oth = &o->e[(o->idx != 0) ^ 1];

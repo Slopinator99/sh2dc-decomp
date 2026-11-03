@@ -4,6 +4,6 @@ typedef struct S {
     int wC;
 } S;
 
-int func_00195B00(S *a0) {
+int sh2gfw_GetNowDispFBP(S *a0) {
     return *(unsigned short *)((char *)a0 + a0->wC * 40 + 0xD0) & 0x1FF;
 }

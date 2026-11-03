@@ -1,11 +1,11 @@
 /* CFLAGS: -O1,p */
 /* enDrawBox (src/Enemy/en_draw.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175440(void);
-void func_001754F0(void);
-void func_00176040(void);
-void func_001760A0(void);
-asm void func_0014D3E0(void) {
+void shSinF(void);
+void shCosF(void);
+void spkOpenDGiftag(void);
+void spkCloseGiftag(void);
+asm void enDrawBox(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x30($sp)
     sq $s0, 0x20($sp)
@@ -21,11 +21,11 @@ asm void func_0014D3E0(void) {
     mov.s $f25, $f14
     lwc1 $f20, 0x8($a0)
     lwc1 $f21, 0x0($a0)
-    jal func_001754F0
+    jal shCosF
     nop
     mov.s $f22, $f0
     mov.s $f12, $f23
-    jal func_00175440
+    jal shSinF
     nop
     mov.s $f23, $f0
     lui $a0, (0x64000000 >> 16)
@@ -35,7 +35,7 @@ asm void func_0014D3E0(void) {
     ori $a1, $v0, (0x55DD10 & 0xFFFF)
     addiu $a2, $zero, -4
     addiu $a3, $zero, 0x4
-    jal func_00176040
+    jal spkOpenDGiftag
     nop
     addiu $a0, $zero, 0x44
     .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
@@ -209,7 +209,7 @@ asm void func_0014D3E0(void) {
     .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
     .word 0xAC22D810 /* sw $v0, %lo(D_0064D810)($at) */
     sd $a0, 0x0($v1)
-    jal func_001760A0
+    jal spkCloseGiftag
     nop
     lq $ra, 0x30($sp)
     lq $s0, 0x20($sp)

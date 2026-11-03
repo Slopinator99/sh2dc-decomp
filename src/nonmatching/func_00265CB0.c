@@ -1,4 +1,4 @@
-int func_00265CB0(int *a0) {
+int _loadBgMem_ClearRequest(int *a0) {
     int i;
     int n;
     char *p;

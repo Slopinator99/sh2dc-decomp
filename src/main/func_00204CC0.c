@@ -13,23 +13,23 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001075C0();
-M2C_UNK func_001075E0();
+M2C_UNK player_flg_on();
+M2C_UNK player_flg_off();
 extern u8 D_003FF7F1;
 extern M2C_UNK D_003FF800;
-extern s32 D_003FF810;
+extern s32 dt;
 extern s8 D_003FFCA7;
 
-void func_00204CC0(void) {
-    if (D_003FF810 & 2) {
-        func_001075C0(&D_003FF800, 1);
-        func_001075C0(&D_003FF800, 8);
-        func_001075E0(&D_003FF800, 0x08000000);
+void upper_release(void) {
+    if (dt & 2) {
+        player_flg_on(&D_003FF800, 1);
+        player_flg_on(&D_003FF800, 8);
+        player_flg_off(&D_003FF800, 0x08000000);
         D_003FFCA7 = 0;
     }
     D_003FFCA7 = 0;
     if ((D_003FF7F1 == 0x12) || (D_003FF7F1 == 0x13) || (D_003FF7F1 == 0x14) || (D_003FF7F1 == 0x15) || (D_003FF7F1 == 0x17) || (D_003FF7F1 == 0x16)) {
-        func_001075E0(&D_003FF800, 0x08000000);
+        player_flg_off(&D_003FF800, 0x08000000);
         D_003FFCA7 = 0;
     }
 }

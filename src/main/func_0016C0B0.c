@@ -1,13 +1,13 @@
 /* CFLAGS: -O0 */
 /* enTYUSetPathV (src/Enemy/en_tyu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001461D0(void);
+void enCalcAngleDifference(void);
 void func_00149200(void);
-void func_001751B0(void);
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-asm void func_0016C0B0(void) {
+void shAngleRegulate(void);
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+asm void enTYUSetPathV(void) {
     addiu $sp, $sp, -192
     sq $ra, 0x50($sp)
     sq $s2, 0x40($sp)
@@ -34,17 +34,17 @@ asm void func_0016C0B0(void) {
     addiu $s1, $v0, 0x30
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x38($v0)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x60
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x4($s1)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $a0, $sp, 0x60
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x0($s1)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     addiu $a2, $sp, 0xB0
     sq $zero, 0x0($a2)
@@ -198,7 +198,7 @@ asm void func_0016C0B0(void) {
     nop
     lwc1 $f0, 0x0($s0)
     sub.s $f12, $f21, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f24, $f0
     mtc1 $zero, $f0
@@ -335,7 +335,7 @@ asm void func_0016C0B0(void) {
     lwc1 $f21, 0x4($s0)
     mov.s $f12, $f21
     lwc1 $f13, 0x0($s0)
-    jal func_001461D0
+    jal enCalcAngleDifference
     nop
     lui $v0, (0x3E860A92 >> 16)
     ori $v0, $v0, (0x3E860A92 & 0xFFFF)
@@ -431,7 +431,7 @@ asm void func_0016C0B0(void) {
     addiu $s1, $zero, -1
     sb $s1, 0xC($s0)
     mov.s $f12, $f21
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x4($s0)
     addiu $v0, $zero, 0x1

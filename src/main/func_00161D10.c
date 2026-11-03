@@ -1,12 +1,12 @@
 /* CFLAGS: -O1,p */
 /* enPAPDrawBoad (src/Enemy/en_pap.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001755A0(void);
-void func_00175A10(void);
-void func_00176040(void);
-void func_001760A0(void);
+void shSinCosV_Scale(void);
+void shScreenClipI(void);
+void spkOpenDGiftag(void);
+void spkCloseGiftag(void);
 void func_002BDE48(void);
-asm void func_00161D10(void) {
+asm void enPAPDrawBoad(void) {
     addiu $sp, $sp, -272
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -36,7 +36,7 @@ asm void func_00161D10(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $sp, 0x80
     lwc1 $f12, 0x34($v0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     lwc1 $f1, 0x34($v0)
@@ -48,7 +48,7 @@ asm void func_00161D10(void) {
     lui $v0, (0x43430000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x90
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $v1, $v0, 0x20
@@ -79,7 +79,7 @@ asm void func_00161D10(void) {
     ori $v0, $v0, (0x439D8000 & 0xFFFF)
     mtc1 $v0, $f13
     lwc1 $f12, 0x34($v1)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v1, 0x20($s0)
     addiu $a1, $v1, 0x20
@@ -167,7 +167,7 @@ asm void func_00161D10(void) {
     nop
     .word 0x10000049 /* b .L001620B0 */
     nop
-    jal func_00175A10
+    jal shScreenClipI
     nop
     dsll32 $v1, $v0, 24
     dsra32 $v1, $v1, 24
@@ -192,7 +192,7 @@ asm void func_00161D10(void) {
     ori $a1, $v0, (0x55DD10 & 0xFFFF)
     paddub $a2, $s2, $zero
     addiu $a3, $zero, 0x1
-    jal func_00176040
+    jal spkOpenDGiftag
     nop
     addiu $a0, $zero, 0x4
     .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
@@ -237,7 +237,7 @@ asm void func_00161D10(void) {
     .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
     .word 0xAC22D810 /* sw $v0, %lo(D_0064D810)($at) */
     sd $a0, 0x0($v1)
-    jal func_001760A0
+    jal spkCloseGiftag
     nop
     lq $ra, 0x30($sp)
     lq $s2, 0x20($sp)

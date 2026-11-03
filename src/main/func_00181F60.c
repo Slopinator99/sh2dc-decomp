@@ -3,7 +3,7 @@
 
 extern char D_00E754C0[];
 
-void func_00181F60(void *p) {
+void sh2gfw_init_GSPACKMAN(void *p) {
     PTR(p, 0) = D_00E754C0;
     PTR(p, 4) = D_00E754C0;
     S16(p, 8) = 0;

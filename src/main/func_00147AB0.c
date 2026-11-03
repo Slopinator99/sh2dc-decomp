@@ -4,15 +4,15 @@
 extern char D_002D2E40[];
 extern char D_002D2E50[];
 extern char D_00588F10[];
-void func_00135110(void);
-void func_00149850(void);
-void func_00170300(void);
-void func_00170360(void);
-void func_00170430(void);
-void func_001704D0(void);
-void func_00170510(void);
-void func_001755D0(void);
-asm void func_00147AB0(void) {
+void clSetCharaHitColumn(void);
+void enGetSkeletonVector(void);
+void fogMoveObj(void);
+void fogSetObj2(void);
+void fogEraseObj(void);
+void fogSetObjSize(void);
+void fogGetObj(void);
+void shRotVectorY(void);
+asm void enSetHitColumn(void) {
     addiu $sp, $sp, -176
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -44,7 +44,7 @@ asm void func_00147AB0(void) {
     addiu $v0, $v0, 0xA
     dsll32 $a0, $v0, 0
     dsra32 $a0, $a0, 0
-    jal func_00170430
+    jal fogEraseObj
     nop
     .word 0x10000115 /* b .L00147F90 */
     nop
@@ -116,13 +116,13 @@ asm void func_00147AB0(void) {
     lb $a2, 0x0($v0)
     addiu $a0, $sp, 0xA0
     paddub $a1, $s1, $zero
-    jal func_00149850
+    jal enGetSkeletonVector
     nop
     lw $v0, 0x20($s1)
     addiu $a0, $sp, 0xA0
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x34($v0)
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lwc1 $f1, 0x50($sp)
     lwc1 $f0, 0xA0($sp)
@@ -177,13 +177,13 @@ asm void func_00147AB0(void) {
     lb $a2, 0x0($v0)
     addiu $a0, $sp, 0xA0
     paddub $a1, $s1, $zero
-    jal func_00149850
+    jal enGetSkeletonVector
     nop
     lw $v0, 0x20($s1)
     addiu $a0, $sp, 0xA0
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x34($v0)
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lwc1 $f1, 0x50($sp)
     lwc1 $f0, 0xA0($sp)
@@ -263,9 +263,9 @@ asm void func_00147AB0(void) {
     addiu $a0, $sp, 0x40
     addiu $a1, $sp, 0x70
     lw $a2, 0x20($s1)
-    .word 0x3C020015 /* lui $v0, %hi(func_00148640) */
-    .word 0x24478640 /* addiu $a3, $v0, %lo(func_00148640) */
-    jal func_00135110
+    .word 0x3C020015 /* lui $v0, %hi(enFlyingFunc) */
+    .word 0x24478640 /* addiu $a3, $v0, %lo(enFlyingFunc) */
+    jal clSetCharaHitColumn
     nop
     .word 0x10000035 /* b .L00147F90 */
     nop
@@ -273,7 +273,7 @@ asm void func_00147AB0(void) {
     addiu $a1, $sp, 0x70
     lw $a2, 0x20($s1)
     paddub $a3, $zero, $zero
-    jal func_00135110
+    jal clSetCharaHitColumn
     nop
     la $v0, D_00588F10
     subu $v1, $s1, $v0
@@ -288,7 +288,7 @@ asm void func_00147AB0(void) {
     addiu $s0, $v0, 0xA
     dsll32 $a0, $s0, 0
     dsra32 $a0, $a0, 0
-    jal func_00170510
+    jal fogGetObj
     nop
     lwc1 $f0, 0x64($sp)
     swc1 $f0, 0x54($sp)
@@ -297,7 +297,7 @@ asm void func_00147AB0(void) {
     dsll32 $a0, $s0, 0
     dsra32 $a0, $a0, 0
     addiu $a1, $sp, 0x50
-    jal func_00170300
+    jal fogMoveObj
     nop
     lui $v0, (0x3F4CCCCD >> 16)
     ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
@@ -306,7 +306,7 @@ asm void func_00147AB0(void) {
     mul.s $f12, $f1, $f0
     dsll32 $a0, $s0, 0
     dsra32 $a0, $a0, 0
-    jal func_001704D0
+    jal fogSetObjSize
     nop
     .word 0x1000000B /* b .L00147F90 */
     nop
@@ -318,7 +318,7 @@ asm void func_00147AB0(void) {
     dsll32 $a0, $s0, 0
     dsra32 $a0, $a0, 0
     addiu $a1, $sp, 0x50
-    jal func_00170360
+    jal fogSetObj2
     nop
     lq $ra, 0x30($sp)
     lq $s1, 0x20($sp)

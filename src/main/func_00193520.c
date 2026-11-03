@@ -2,9 +2,9 @@
 /* sh2shd_calc_light_position_for_self (src/sh2shd/sh2shd_char_jms.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002DF850[];
-void func_00121000(void);
+void shCharacterGetPartsMatrixForShadow(void);
 void func_002BDB88(void);
-asm void func_00193520(void) {
+asm void sh2shd_calc_light_position_for_self(void) {
     addiu $sp, $sp, -176
     sq $ra, 0x40($sp)
     sq $s2, 0x30($sp)
@@ -28,7 +28,7 @@ asm void func_00193520(void) {
     andi $a2, $a2, 0xFFFF
     addiu $a0, $sp, 0x70
     paddub $a3, $zero, $zero
-    jal func_00121000
+    jal shCharacterGetPartsMatrixForShadow
     nop
     sw $zero, 0xA8($sp)
     sw $zero, 0xA4($sp)
@@ -47,7 +47,7 @@ asm void func_00193520(void) {
     addiu $a0, $sp, 0x70
     paddub $a1, $s2, $zero
     addiu $a3, $zero, 0x3
-    jal func_00121000
+    jal shCharacterGetPartsMatrixForShadow
     nop
     lwc1 $f0, 0xA4($sp)
     sub.s $f0, $f0, $f20

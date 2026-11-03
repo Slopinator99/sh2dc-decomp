@@ -1,22 +1,22 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0013BE10(void);
-void func_00175640(void);
-void func_001757A0(void);
-void func_00175D00(void);
-void func_00176040(void);
-void func_001760A0(void);
-void func_00198B10(void);
-void func_0019A270(void);
-void func_0019CEB0(void);
-void func_001A61D0(void);
-void func_00206970(void);
+void clCheckHitEyesOnlyFloorCeil(void);
+void shRotMatrixY(void);
+void shRandF(void);
+void shMulMatrix(void);
+void spkOpenDGiftag(void);
+void spkCloseGiftag(void);
+void SeCallPos(void);
+void Se2dManageDataTimer(void);
+void vcGetNowCamPos(void);
+void vwGetViewAngle(void);
+void shGetFPS(void);
 void func_00215180(void);
-void func_00215330(void);
-void func_00215400(void);
-void func_0025B3F0(void);
+void efRainDropDrawSpray(void);
+void efRainDropDrawLINE(void);
+void HH_ClassWrapper_AmbientColor_Get(void);
 void func_0025B420(void);
-void func_0025B490(void);
+void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(void);
 void func_002BDE48(void);
 asm void func_00214C20(void) {
     addiu $sp, $sp, -304
@@ -28,7 +28,7 @@ asm void func_00214C20(void) {
     paddub $s2, $a0, $zero
     addiu $a0, $zero, 0x427B
     paddub $a1, $zero, $zero
-    jal func_0019A270
+    jal Se2dManageDataTimer
     nop
     mtc1 $zero, $f1
     nop
@@ -41,11 +41,11 @@ asm void func_00214C20(void) {
     addiu $a0, $zero, 0x427B
     paddub $a1, $zero, $zero
     addiu $a2, $zero, 0x8
-    jal func_00198B10
+    jal SeCallPos
     nop
     addiu $s1, $s2, 0x40
     addiu $a0, $sp, 0x80
-    jal func_0019CEB0
+    jal vcGetNowCamPos
     nop
     addiu $v0, $zero, 0x80
     sb $v0, 0x70($sp)
@@ -69,7 +69,7 @@ asm void func_00214C20(void) {
     nop
     .word 0x3C02011C /* lui $v0, %hi(D_011C1DC0) */
     .word 0x24441DC0 /* addiu $a0, $v0, %lo(D_011C1DC0) */
-    jal func_0025B3F0
+    jal HH_ClassWrapper_AmbientColor_Get
     nop
     jal func_0025B420
     nop
@@ -87,7 +87,7 @@ asm void func_00214C20(void) {
     .word 0x24461DF0 /* addiu $a2, $v0, %lo(D_011C1DF0) */
     .word 0x3C02011C /* lui $v0, %hi(D_011C1E00) */
     .word 0x24471E00 /* addiu $a3, $v0, %lo(D_011C1E00) */
-    jal func_0025B490
+    jal HH_ClassWrapper_SpotLight_EnvironmentParameter_Get
     nop
     .word 0x3C02011C /* lui $v0, %hi(D_011C1E10) */
     .word 0x24441E10 /* addiu $a0, $v0, %lo(D_011C1E10) */
@@ -101,7 +101,7 @@ asm void func_00214C20(void) {
     .word 0x24451E10 /* addiu $a1, $v0, %lo(D_011C1E10) */
     .word 0x3C02010F /* lui $v0, %hi(D_010F6CD0) */
     .word 0x24466CD0 /* addiu $a2, $v0, %lo(D_010F6CD0) */
-    jal func_00175D00
+    jal shMulMatrix
     nop
     lui $a0, (0x10000000 >> 16)
     dsll32 $a0, $a0, 0
@@ -109,7 +109,7 @@ asm void func_00214C20(void) {
     addiu $a1, $zero, 0xE
     lui $a2, (0x80000000 >> 16)
     paddub $a3, $zero, $zero
-    jal func_00176040
+    jal spkOpenDGiftag
     nop
     addiu $a0, $zero, 0x80
     dsll32 $a0, $a0, 0
@@ -158,7 +158,7 @@ asm void func_00214C20(void) {
     lui $v0, (0x447A0000 >> 16)
     sw $v0, 0xE8($sp)
     addiu $a0, $sp, 0xD0
-    jal func_001A61D0
+    jal vwGetViewAngle
     nop
     addiu $a0, $sp, 0xF0
     vsub.xyzw $vf5, $vf0, $vf0
@@ -172,7 +172,7 @@ asm void func_00214C20(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0xD4($sp)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $v1, $sp, 0xE0
     addiu $v0, $sp, 0xF0
@@ -194,7 +194,7 @@ asm void func_00214C20(void) {
     paddub $s0, $zero, $zero
     .word 0x10000046 /* b .L00214FF0 */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -213,7 +213,7 @@ asm void func_00214C20(void) {
     sll $v0, $s0, 4
     addu $v0, $v0, $s1
     swc1 $f0, 0x40($v0)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -240,7 +240,7 @@ asm void func_00214C20(void) {
     sll $v0, $s0, 4
     addu $v0, $v0, $s1
     swc1 $f0, 0x44($v0)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -272,7 +272,7 @@ asm void func_00214C20(void) {
     sw $v0, 0xC($s2)
     .word 0x10000050 /* b .L00215150 */
     nop
-    jal func_00206970
+    jal shGetFPS
     nop
     lui $v0, (0x457A0000 >> 16)
     mtc1 $v0, $f1
@@ -301,7 +301,7 @@ asm void func_00214C20(void) {
     nop
     add.s $f0, $f1, $f0
     swc1 $f0, 0x64($sp)
-    jal func_00215400
+    jal efRainDropDrawLINE
     nop
     addiu $s0, $s0, 0x1
     nop
@@ -317,7 +317,7 @@ asm void func_00214C20(void) {
     addiu $a0, $sp, 0x90
     addiu $a1, $sp, 0x50
     addiu $a2, $sp, 0x60
-    jal func_0013BE10
+    jal clCheckHitEyesOnlyFloorCeil
     nop
     lw $v1, 0x90($sp)
     addiu $v0, $zero, 0x1
@@ -346,12 +346,12 @@ asm void func_00214C20(void) {
     .word 0x10000007 /* b .L00215150 */
     nop
     paddub $a0, $s1, $zero
-    jal func_00215330
+    jal efRainDropDrawSpray
     nop
     .word 0x10400002 /* beqz $v0, .L00215150 */
     nop
     sw $zero, 0xC($s2)
-    jal func_001760A0
+    jal spkCloseGiftag
     nop
     lq $ra, 0x40($sp)
     lq $s2, 0x30($sp)

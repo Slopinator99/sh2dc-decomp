@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void *func_00170510();
+void *fogGetObj();
 
-void func_001704D0(f32 fparg0) {
+void fogSetObjSize(f32 fparg0) {
     void *temp_v0;
 
-    temp_v0 = func_00170510();
+    temp_v0 = fogGetObj();
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, f32 *, 0xC) = fparg0;
     }

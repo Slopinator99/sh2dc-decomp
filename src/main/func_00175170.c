@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s64 *func_00172A30();
-s64 func_0025CCE0();
+s64 *fogTex0Adr();
+s64 HH_Effect_Object_Texture_GS_Register_Tex0_Get();
 
-void func_00175170(void) {
+void sh2gfw_send_fogtex(void) {
     s64 *temp_s0;
 
-    temp_s0 = func_00172A30();
-    *temp_s0 = func_0025CCE0(1, 0);
+    temp_s0 = fogTex0Adr();
+    *temp_s0 = HH_Effect_Object_Texture_GS_Register_Tex0_Get(1, 0);
 }

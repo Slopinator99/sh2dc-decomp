@@ -9,10 +9,10 @@ typedef struct S {
 extern volatile int D_0064F9B0;
 extern int D_0064F9BC;
 
-S *func_00181740(void);
+S *sh2gfw_Get_FilterCommandParams(void);
 
 void func_00180E90(char a0, char a1) {
-    S *p = func_00181740();
+    S *p = sh2gfw_Get_FilterCommandParams();
 
     D_0064F9B0 = 3;
     D_0064F9BC = D_0064F9B0;

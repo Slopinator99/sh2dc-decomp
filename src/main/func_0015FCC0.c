@@ -1,42 +1,42 @@
 /* CFLAGS: -O0 */
 /* enPAPCtrlAttack (src/Enemy/en_pap.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_001453F0(void);
-void func_00145540(void);
-void func_00145690(void);
-void func_001456D0(void);
-void func_00145750(void);
-void func_00145790(void);
+void enCheckDamage(void);
+void enResetDamage(void);
+void enSetNewSize(void);
+void enAttackStart(void);
+void enAttackCheck(void);
+void enAttackCheckHug(void);
+void enCheckHuggedPlayer(void);
 void func_00145A10(void);
-void func_00145B00(void);
-void func_00145BB0(void);
-void func_00145F50(void);
-void func_00145F70(void);
-void func_00145FD0(void);
-void func_001461D0(void);
-void func_00147170(void);
+void enGetPlayerDirection(void);
+void enGetPlayerAngle(void);
+void enFlagSetCritical(void);
+void enFlagResetCritical(void);
+void enFlagResetNoDamage(void);
+void enCalcAngleDifference(void);
+void enMoveAngle(void);
 void func_001614A0(void);
 void func_00161570(void);
-void func_00161920(void);
-void func_001620D0(void);
-void func_001755A0(void);
-asm void func_0015FCC0(void) {
+void enPAPAutoRecovery(void);
+void enPAPSoundSigns(void);
+void shSinCosV_Scale(void);
+asm void enPAPCtrlAttack(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
     swc1 $f20, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x1040000F /* beqz $v0, .L0015FD1C */
     nop
-    jal func_00145790
+    jal enCheckHuggedPlayer
     nop
     .word 0x10400006 /* beqz $v0, .L0015FD08 */
     nop
     paddub $a0, $s0, $zero
-    jal func_001453F0
+    jal enResetDamage
     nop
     .word 0x10000006 /* b .L0015FD1C */
     nop
@@ -63,15 +63,15 @@ asm void func_0015FCC0(void) {
     .word 0x100000F1 /* b .L00160120 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     mov.s $f20, $f0
     paddub $a0, $s0, $zero
-    jal func_00145BB0
+    jal enGetPlayerAngle
     nop
     mov.s $f12, $f20
     mov.s $f13, $f0
-    jal func_001461D0
+    jal enCalcAngleDifference
     nop
     lui $v0, (0x3FC90FDB >> 16)
     ori $v0, $v0, (0x3FC90FDB & 0xFFFF)
@@ -100,13 +100,13 @@ asm void func_0015FCC0(void) {
     mtc1 $v0, $f14
     mov.s $f15, $f13
     paddub $a0, $s0, $zero
-    jal func_00145540
+    jal enSetNewSize
     nop
     paddub $a0, $s0, $zero
-    jal func_00145F50
+    jal enFlagSetCritical
     nop
     paddub $a0, $s0, $zero
-    jal func_00145690
+    jal enAttackStart
     nop
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
@@ -115,10 +115,10 @@ asm void func_0015FCC0(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x3F
-    jal func_001456D0
+    jal enAttackCheck
     nop
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     swc1 $f0, 0x28($s0)
     lw $v0, 0x20($s0)
@@ -128,12 +128,12 @@ asm void func_0015FCC0(void) {
     ori $v0, $v0, (0x3CD67750 & 0xFFFF)
     mtc1 $v0, $f12
     addiu $a0, $s0, 0x24
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x34($v0)
-    jal func_00145790
+    jal enCheckHuggedPlayer
     nop
     .word 0x1040002F /* beqz $v0, .L0015FF44 */
     nop
@@ -141,13 +141,13 @@ asm void func_0015FCC0(void) {
     ori $v0, $v0, 0x8
     sw $v0, 0x10($s0)
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     lui $v0, (0x43160000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
     jal func_00145A10
@@ -181,7 +181,7 @@ asm void func_0015FCC0(void) {
     mtc1 $v0, $f14
     mov.s $f15, $f13
     paddub $a0, $s0, $zero
-    jal func_00145540
+    jal enSetNewSize
     nop
     lw $v1, 0x14($s0)
     addiu $v0, $zero, -1
@@ -190,7 +190,7 @@ asm void func_0015FCC0(void) {
     lw $v0, 0x10($s0)
     ori $v0, $v0, 0x8000
     sw $v0, 0x10($s0)
-    jal func_00145790
+    jal enCheckHuggedPlayer
     nop
     .word 0x14400011 /* bnez $v0, .L0015FFB0 */
     nop
@@ -223,7 +223,7 @@ asm void func_0015FCC0(void) {
     jal func_00161570
     nop
     paddub $a0, $s0, $zero
-    jal func_00145690
+    jal enAttackStart
     nop
     addiu $v0, $zero, 0x2
     sb $v0, 0x3($s0)
@@ -236,9 +236,9 @@ asm void func_0015FCC0(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x40
-    jal func_00145750
+    jal enAttackCheckHug
     nop
-    jal func_00145790
+    jal enCheckHuggedPlayer
     nop
     .word 0x1440003D /* bnez $v0, .L00160120 */
     nop
@@ -264,7 +264,7 @@ asm void func_0015FCC0(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x40
     lwc1 $f12, 0x34($v0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v1, 0x14($s0)
     addiu $v0, $zero, -1
@@ -279,17 +279,17 @@ asm void func_0015FCC0(void) {
     mtc1 $v0, $f14
     mov.s $f15, $f13
     paddub $a0, $s0, $zero
-    jal func_00145540
+    jal enSetNewSize
     nop
     lw $v1, 0x10($s0)
     addiu $v0, $zero, -9
     and $v0, $v1, $v0
     sw $v0, 0x10($s0)
     paddub $a0, $s0, $zero
-    jal func_00145F70
+    jal enFlagResetCritical
     nop
     paddub $a0, $s0, $zero
-    jal func_00145FD0
+    jal enFlagResetNoDamage
     nop
     lb $v0, 0x4($s0)
     .word 0x14400005 /* bnez $v0, .L00160110 */
@@ -303,10 +303,10 @@ asm void func_0015FCC0(void) {
     sb $zero, 0x3($s0)
     nop
     paddub $a0, $s0, $zero
-    jal func_00161920
+    jal enPAPAutoRecovery
     nop
     paddub $a0, $s0, $zero
-    jal func_001620D0
+    jal enPAPSoundSigns
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

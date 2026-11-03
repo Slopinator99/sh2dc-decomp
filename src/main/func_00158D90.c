@@ -1,46 +1,46 @@
 /* CFLAGS: -O0 */
 /* enMKNCtrlWaitFall (src/Enemy/en_mkn.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00144A10(void);
-void func_00145010(void);
-void func_001450A0(void);
-void func_001451B0(void);
-void func_00145440(void);
-void func_00145540(void);
+void enGetStage(void);
+void enReduceHP(void);
+void enAddHP(void);
+void enCheckDamage(void);
+void enSetHitBack(void);
+void enSetNewSize(void);
 void func_00145A10(void);
-void func_00145AA0(void);
-void func_00145BB0(void);
-void func_00145ED0(void);
-void func_00145FB0(void);
-void func_00145FD0(void);
-void func_00146040(void);
-void func_00146070(void);
-void func_00146BD0(void);
-void func_00146C30(void);
-void func_00149630(void);
-void func_00149790(void);
-void func_0014ABC0(void);
-void func_0015B9B0(void);
-void func_0015BA90(void);
-void func_00175200(void);
-void func_001755A0(void);
-void func_00206960(void);
-asm void func_00158D90(void) {
+void enGetPlayerDistance(void);
+void enGetPlayerAngle(void);
+void enFlagSetMoved(void);
+void enFlagSetNoDamage(void);
+void enFlagResetNoDamage(void);
+void enFlagSetRotFloor(void);
+void enFlagResetRotFloor(void);
+void enSetTimer(void);
+void enReduceTimer(void);
+void enCheckPlayerHitEyes(void);
+void enCheckFloor(void);
+void enSoundCall3D(void);
+void enMKNAnimeSet(void);
+void enMKNAnimeReset(void);
+void shAtanV(void);
+void shSinCosV_Scale(void);
+void shGetDT(void);
+asm void enMKNCtrlWaitFall(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
     sq $s0, 0x10($sp)
     swc1 $f20, 0x0($sp)
     paddub $s1, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400007 /* beqz $v0, .L00158DD0 */
     nop
     paddub $a0, $s1, $zero
-    jal func_00145010
+    jal enReduceHP
     nop
     paddub $a0, $s1, $zero
-    jal func_00145440
+    jal enSetHitBack
     nop
     lb $a0, 0x3($s1)
     addiu $v1, $zero, 0x3
@@ -57,7 +57,7 @@ asm void func_00158D90(void) {
     .word 0x1000013A /* b .L001592EC */
     nop
     paddub $a0, $s1, $zero
-    jal func_00145AA0
+    jal enGetPlayerDistance
     nop
     lui $v1, (0x457A0000 >> 16)
     mtc1 $v1, $f1
@@ -71,7 +71,7 @@ asm void func_00158D90(void) {
     sw $v0, 0x10($s1)
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x1C
-    jal func_0015BA90
+    jal enMKNAnimeReset
     nop
     lui $v0, (0x42C80000 >> 16)
     mtc1 $v0, $f14
@@ -81,7 +81,7 @@ asm void func_00158D90(void) {
     mtc1 $v0, $f12
     mov.s $f13, $f15
     paddub $a0, $s1, $zero
-    jal func_00145540
+    jal enSetNewSize
     nop
     paddub $a0, $s1, $zero
     jal func_00145A10
@@ -131,13 +131,13 @@ asm void func_00158D90(void) {
     nop
     paddub $s0, $v0, $zero
     paddub $a0, $s1, $zero
-    jal func_00145BB0
+    jal enGetPlayerAngle
     nop
     lui $v0, (0x447A0000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x50
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x40
     addiu $v0, $sp, 0x50
@@ -146,7 +146,7 @@ asm void func_00158D90(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s1, $zero
-    jal func_00149630
+    jal enCheckPlayerHitEyes
     nop
     mtc1 $zero, $f1
     nop
@@ -188,16 +188,16 @@ asm void func_00158D90(void) {
     sq $t7, 0x0($v0)
     .word 0x1000000A /* b .L0015903C */
     nop
-    jal func_00175200
+    jal shAtanV
     nop
     lui $v0, (0x451C4000 >> 16)
     ori $v0, $v0, (0x451C4000 & 0xFFFF)
     mtc1 $v0, $f13
     addiu $a0, $s1, 0x40
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x46192000 >> 16)
     ori $v0, $v0, (0x46192000 & 0xFFFF)
@@ -232,7 +232,7 @@ asm void func_00158D90(void) {
     .word 0x45000042 /* bc1f .L001591C8 */
     nop
     addiu $a0, $sp, 0x40
-    jal func_00149790
+    jal enCheckFloor
     nop
     .word 0x1040003D /* beqz $v0, .L001591C8 */
     nop
@@ -244,7 +244,7 @@ asm void func_00158D90(void) {
     nop
     .word 0x4500007E /* bc1f .L001592EC */
     nop
-    jal func_00144A10
+    jal enGetStage
     nop
     addiu $v1, $zero, 0x3
     .word 0x1043000F /* beq $v0, $v1, .L00159144 */
@@ -259,7 +259,7 @@ asm void func_00158D90(void) {
     lw $v0, 0x20($s1)
     addiu $a1, $v0, 0x20
     ori $a0, $zero, 0x9D3B
-    jal func_0014ABC0
+    jal enSoundCall3D
     nop
     .word 0x10000008 /* b .L00159160 */
     nop
@@ -268,14 +268,14 @@ asm void func_00158D90(void) {
     lw $v0, 0x20($s1)
     addiu $a1, $v0, 0x20
     ori $a0, $zero, 0x9D46
-    jal func_0014ABC0
+    jal enSoundCall3D
     nop
     lw $v0, 0x20($s1)
     swc1 $f20, 0x24($v0)
     sw $zero, 0x44($s1)
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x1D
-    jal func_0015B9B0
+    jal enMKNAnimeSet
     nop
     lw $v1, 0x10($s1)
     lui $v0, (0xFFFF7FFD >> 16)
@@ -285,11 +285,11 @@ asm void func_00158D90(void) {
     addiu $v0, $zero, 0x1
     sb $v0, 0x4($s1)
     paddub $a0, $s1, $zero
-    jal func_00146040
+    jal enFlagSetRotFloor
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x1E
-    jal func_00146BD0
+    jal enSetTimer
     nop
     lb $v1, 0x3($s1)
     addiu $v1, $v1, 0x1
@@ -297,7 +297,7 @@ asm void func_00158D90(void) {
     .word 0x1000004A /* b .L001592EC */
     nop
     paddub $a0, $s1, $zero
-    jal func_00145AA0
+    jal enGetPlayerDistance
     nop
     lui $v1, (0x44098000 >> 16)
     ori $v1, $v1, (0x44098000 & 0xFFFF)
@@ -320,19 +320,19 @@ asm void func_00158D90(void) {
     .word 0x14830033 /* bne $a0, $v1, .L001592EC */
     nop
     paddub $a0, $s1, $zero
-    jal func_00146C30
+    jal enReduceTimer
     nop
     .word 0x1C40002E /* bgtz $v0, .L001592EC */
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x17
-    jal func_0015B9B0
+    jal enMKNAnimeSet
     nop
     paddub $a0, $s1, $zero
-    jal func_00146070
+    jal enFlagResetRotFloor
     nop
     paddub $a0, $s1, $zero
-    jal func_00145ED0
+    jal enFlagSetMoved
     nop
     lui $v0, (0x443B8000 >> 16)
     ori $v0, $v0, (0x443B8000 & 0xFFFF)
@@ -344,15 +344,15 @@ asm void func_00158D90(void) {
     lui $v0, (0x44480000 >> 16)
     mtc1 $v0, $f13
     paddub $a0, $s1, $zero
-    jal func_00145540
+    jal enSetNewSize
     nop
     lui $v0, (0x42C80000 >> 16)
     mtc1 $v0, $f12
     paddub $a0, $s1, $zero
-    jal func_001450A0
+    jal enAddHP
     nop
     paddub $a0, $s1, $zero
-    jal func_00145FB0
+    jal enFlagSetNoDamage
     nop
     lb $v1, 0x3($s1)
     addiu $v1, $v1, 0x1
@@ -364,7 +364,7 @@ asm void func_00158D90(void) {
     .word 0x14830007 /* bne $a0, $v1, .L001592EC */
     nop
     paddub $a0, $s1, $zero
-    jal func_00145FD0
+    jal enFlagResetNoDamage
     nop
     addiu $v1, $zero, 0x6
     sb $v1, 0x2($s1)

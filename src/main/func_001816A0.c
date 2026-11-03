@@ -8,14 +8,14 @@ extern int D_0064F9BC;
 extern int D_0064F9B0;
 extern int D_0064F9B8;
 
-S *func_00181740(void);
+S *sh2gfw_Get_FilterCommandParams(void);
 void func_00298670(int *, int, int);
 
-void func_001816A0(void) {
+void sh2gfw_Reset_FilterCommand(void) {
     int s0 = D_0064F9BC;
     int s1 = D_0064F9B0;
     char s2;
-    S *p = func_00181740();
+    S *p = sh2gfw_Get_FilterCommandParams();
 
     s2 = p->bE;
 

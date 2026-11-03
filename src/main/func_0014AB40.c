@@ -1,6 +1,6 @@
 /* enSetFadeOut (src/Enemy/en_common.c, beta debug symbols, exact) */
-extern void func_00180FB0(float);
+extern void sh2gfw_Set_FadeOut_Black(float);
 
-void func_0014AB40(void) {
-    func_00180FB0(2.0f);
+void enSetFadeOut(void) {
+    sh2gfw_Set_FadeOut_Black(2.0f);
 }

@@ -1,10 +1,10 @@
 /* CFLAGS: -O0 */
 /* clCheckHitSwordVectorWall (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001340C0(void);
-void func_00134110(void);
-void func_00134360(void);
-asm void func_00139320(void) {
+void clCalcPlaneEquation(void);
+void clCheckSubLineToPlane(void);
+void clCheckSubLineToPlane3(void);
+asm void clCheckHitSwordVectorWall(void) {
     addiu $sp, $sp, -192
     sq $ra, 0x60($sp)
     sq $s5, 0x50($sp)
@@ -39,7 +39,7 @@ asm void func_00139320(void) {
     addiu $a3, $t2, 0x10
     addiu $t0, $t2, 0x20
     addiu $t1, $t2, 0x30
-    jal func_00134360
+    jal clCheckSubLineToPlane3
     nop
     .word 0x1000000B /* b .L001393E0 */
     nop
@@ -50,7 +50,7 @@ asm void func_00139320(void) {
     addiu $a0, $sp, 0x70
     paddub $a1, $s4, $zero
     paddub $a2, $s3, $zero
-    jal func_00134110
+    jal clCheckSubLineToPlane
     nop
     nop
     .word 0x10400027 /* beqz $v0, .L00139480 */
@@ -84,7 +84,7 @@ asm void func_00139320(void) {
     sll $v0, $v0, 4
     addu $a0, $s1, $v0
     addiu $a1, $s5, 0x20
-    jal func_001340C0
+    jal clCalcPlaneEquation
     nop
     lw $a0, 0x0($s0)
     sll $v1, $a0, 2

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001C6B10();
-M2C_UNK func_001C8C30();
+M2C_UNK fsSync();
+M2C_UNK shSyncVEnd();
 M2C_UNK func_001E9DF0();
 M2C_UNK func_001EA040();
 s32 func_002A9060();
@@ -29,10 +29,10 @@ void func_001C8CB0(s32 arg0) {
     var_s0 = 0;
 loop_3:
     var_s0 += 1;
-    func_001C8C30(0);
+    shSyncVEnd(0);
     if ((var_s0 % 300) != 0) {
         goto loop_3;
     }
-    func_001C6B10(1, -1);
+    fsSync(1, -1);
     goto loop_3;
 }

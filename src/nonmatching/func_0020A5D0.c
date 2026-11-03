@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0020DAC0();
+M2C_UNK GetMariaPartsWorldMatrix();
 M2C_UNK func_0024CA30();
-extern void *D_011C1900;
+extern void *pmaria_sub_status_flag;
 
 void func_0020A5D0(s32 arg0) {
     M2C_UNK spA0;
@@ -31,7 +31,7 @@ void func_0020A5D0(s32 arg0) {
         var_a1 = 0x18;
         var_s0 = 0x14;
     }
-    func_0020DAC0(&sp30, var_a1);
-    func_0020DAC0(&sp70, var_s0);
-    func_0024CA30(&sp60, &spA0, arg0, M2C_FIELD(D_011C1900, s16 *, 0x12));
+    GetMariaPartsWorldMatrix(&sp30, var_a1);
+    GetMariaPartsWorldMatrix(&sp70, var_s0);
+    func_0024CA30(&sp60, &spA0, arg0, M2C_FIELD(pmaria_sub_status_flag, s16 *, 0x12));
 }

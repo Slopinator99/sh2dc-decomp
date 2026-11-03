@@ -4,7 +4,7 @@ extern char D_0104CDA0[];
 
 void func_00298670(char *, int, int);
 
-void func_00198670(int a0) {
+void sd_3d_stop(int a0) {
     D_010F0DDC[a0][0] = 0;
     func_00298670(D_0104CDA0, 0, 0x4000);
 }

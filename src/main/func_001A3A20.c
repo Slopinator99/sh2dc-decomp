@@ -1,18 +1,18 @@
 /* CFLAGS: -O0 */
 /* vcRenewalCamMatAng (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001751B0(void);
-void func_0019C980(void);
-void func_001A3C40(void);
-void func_001A3FD0(void);
-void func_001A4120(void);
-void func_001A4190(void);
-void func_001A4270(void);
-void func_001A4420(void);
+void shAngleRegulate(void);
+void vbTransposeMatrixWithoutTr(void);
+void vcMakeNewBaseCamAng(void);
+void vcRenewalBaseCamAngAndAdjustOfsCamAng(void);
+void vcMakeOfsCamTgtAng(void);
+void vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT(void);
+void vcAdjCamOfsAngByCharaInScreen(void);
+void vcAdjCamOfsAngByOfsAngSpd(void);
 void func_001A4540(void);
-void func_001A5EE0(void);
-void func_002436A0(void);
-asm void func_001A3A20(void) {
+void vwRotMatrixYXZ(void);
+void vcCorrectCamMatAngForcibly(void);
+asm void vcRenewalCamMatAng(void) {
     addiu $sp, $sp, -192
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -24,7 +24,7 @@ asm void func_001A3A20(void) {
     addiu $a0, $sp, 0x50
     paddub $a1, $a2, $zero
     paddub $a2, $s0, $zero
-    jal func_001A3C40
+    jal vcMakeNewBaseCamAng
     nop
     lwc1 $f1, 0x150($s0)
     lwc1 $f0, 0x50($sp)
@@ -46,7 +46,7 @@ asm void func_001A3A20(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x50
-    jal func_001A3FD0
+    jal vcRenewalBaseCamAngAndAdjustOfsCamAng
     nop
     addiu $a1, $sp, 0x60
     vsub.xyzw $vf5, $vf0, $vf0
@@ -59,16 +59,16 @@ asm void func_001A3A20(void) {
     sqc2 $vf5, 0x10($a1)
     sqc2 $vf6, 0x0($a1)
     addiu $a0, $s0, 0x150
-    jal func_001A5EE0
+    jal vwRotMatrixYXZ
     nop
     addiu $a0, $sp, 0x60
     paddub $a1, $a0, $zero
-    jal func_0019C980
+    jal vbTransposeMatrixWithoutTr
     nop
     addiu $a0, $sp, 0x40
     addiu $a1, $sp, 0x60
     paddub $a2, $s0, $zero
-    jal func_001A4120
+    jal vcMakeOfsCamTgtAng
     nop
     .word 0x12200015 /* beqz $s1, .L001A3B5C */
     nop
@@ -84,13 +84,13 @@ asm void func_001A3A20(void) {
     addiu $a3, $s0, 0x70
     addiu $t0, $s0, 0x1A0
     lwc1 $f13, 0x1B4($s0)
-    jal func_001A4190
+    jal vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT
     nop
     addiu $a0, $sp, 0x40
     addiu $a1, $sp, 0xA0
     addiu $a2, $sp, 0xB0
     paddub $a3, $s0, $zero
-    jal func_001A4270
+    jal vcAdjCamOfsAngByCharaInScreen
     nop
     lhu $v0, 0x8($s0)
     andi $v0, $v0, 0x8
@@ -107,7 +107,7 @@ asm void func_001A3A20(void) {
     addiu $a1, $s0, 0x140
     addiu $a2, $sp, 0x40
     paddub $a3, $s2, $zero
-    jal func_001A4420
+    jal vcAdjCamOfsAngByOfsAngSpd
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F6DD8) */
     .word 0x94226DD8 /* lhu $v0, %lo(D_010F6DD8)($at) */
@@ -118,7 +118,7 @@ asm void func_001A3A20(void) {
     lui $at, (0x10000 >> 16)
     addu $at, $s0, $at
     lw $a1, -21968($at)
-    jal func_002436A0
+    jal vcCorrectCamMatAngForcibly
     nop
     addiu $a0, $s0, 0xE0
     addiu $a1, $s0, 0xF0
@@ -128,15 +128,15 @@ asm void func_001A3A20(void) {
     jal func_001A4540
     nop
     lwc1 $f12, 0x130($s0)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x130($s0)
     lwc1 $f12, 0x134($s0)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x134($s0)
     lwc1 $f12, 0x138($s0)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x138($s0)
     lq $ra, 0x30($sp)

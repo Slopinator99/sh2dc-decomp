@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001B8E10();
-extern s8 *D_011377A0;
+s32 RoomNameJms();
+extern s8 *stage;
 
 s32 func_00144CB0(void) {
     s32 temp_v0;
@@ -21,7 +21,7 @@ s32 func_00144CB0(void) {
     u32 temp_a0;
 
     var_s0 = 0;
-    temp_a0 = M2C_FIELD(D_011377A0, u32 *, 0x24);
+    temp_a0 = M2C_FIELD(stage, u32 *, 0x24);
     switch (temp_a0) {
     case 1:
     case 2:
@@ -45,7 +45,7 @@ s32 func_00144CB0(void) {
     case 10:
     case 11:
     case 12:
-        temp_v0 = func_001B8E10(temp_a0);
+        temp_v0 = RoomNameJms(temp_a0);
         if ((temp_v0 != 0xA2) && (temp_v0 != 0x90) && (temp_v0 != 0x8F) && (temp_v0 != 0x89)) {
 
         } else {

@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00177250();
+M2C_UNK spkDmaWaittoSPR();
 
-void func_001772F0(s32 arg0, s32 arg1, s64 arg2) {
-    func_00177250(0);
+void spkDmatoSPR(s32 arg0, s32 arg1, s64 arg2) {
+    spkDmaWaittoSPR(0);
     *(volatile s32 *)0x1000D420 = arg0;
     *(volatile s32 *)0x1000D480 = arg1 & 0x3FF0;
     *(volatile s32 *)0x1000D410 = (arg2 << 0x24) >> 0x24;

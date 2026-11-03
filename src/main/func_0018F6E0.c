@@ -1,6 +1,6 @@
 /* shDmaVif1Handler (src/Multi_thr/dma/sh_dma1.c, beta debug symbols, exact) */
 void func_001E9E00(void);
-asm void func_0018F6E0(void) {
+asm void shDmaVif1Handler(void) {
     addiu $sp, $sp, -0x10
     sq $ra, 0x0($sp)
     .word 0x3C01002E /* lui $at, %hi(D_002DF778) */

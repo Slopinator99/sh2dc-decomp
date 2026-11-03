@@ -2,13 +2,13 @@
 /* clCheckHitThrustSwordVector (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C4910[];
-void func_00139320(void);
-void func_00139650(void);
-void func_00139CB0(void);
-void func_0013AAC0(void);
-void func_0013ACC0(void);
-void func_0013C8A0(void);
-asm void func_0013A480(void) {
+void clCheckHitSwordVectorWall(void);
+void clCheckHitSwordVectorDynamicWall(void);
+void clCheckHitSwordVectorDynamicFloor(void);
+void clCheckHitThrustGunVectorCharacter(void);
+void clGetHitSectListVECHIT(void);
+void clCheckHitEyeVectorBGColumn(void);
+asm void clCheckHitThrustSwordVector(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x60($sp)
     sq $s5, 0x50($sp)
@@ -39,7 +39,7 @@ asm void func_0013A480(void) {
     sw $zero, 0x0($v0)
     paddub $a0, $s4, $zero
     paddub $a1, $s3, $zero
-    jal func_0013ACC0
+    jal clGetHitSectListVECHIT
     nop
     paddub $s0, $v0, $zero
     paddub $s1, $s0, $zero
@@ -51,7 +51,7 @@ asm void func_0013A480(void) {
     paddub $a1, $s4, $zero
     paddub $a2, $s3, $zero
     addiu $a3, $sp, 0x7C
-    jal func_00139650
+    jal clCheckHitSwordVectorDynamicWall
     nop
     .word 0x3C01004C /* lui $at, %hi(D_004C5910) */
     .word 0x8C225910 /* lw $v0, %lo(D_004C5910)($at) */
@@ -61,7 +61,7 @@ asm void func_0013A480(void) {
     paddub $a1, $s4, $zero
     paddub $a2, $s3, $zero
     addiu $a3, $sp, 0x7C
-    jal func_00139CB0
+    jal clCheckHitSwordVectorDynamicFloor
     nop
     lw $v0, 0x0($s0)
     .word 0x10400069 /* beqz $v0, .L0013A710 */
@@ -84,7 +84,7 @@ asm void func_0013A480(void) {
     paddub $a1, $s4, $zero
     paddub $a2, $s3, $zero
     addiu $a3, $sp, 0x7C
-    jal func_00139320
+    jal clCheckHitSwordVectorWall
     nop
     addiu $s0, $s0, 0x8
     lw $v0, 0x0($s0)
@@ -109,7 +109,7 @@ asm void func_0013A480(void) {
     paddub $a1, $s4, $zero
     paddub $a2, $s3, $zero
     addiu $a3, $sp, 0x7C
-    jal func_00139320
+    jal clCheckHitSwordVectorWall
     nop
     addiu $s0, $s0, 0x8
     lw $v0, 0x0($s0)
@@ -134,7 +134,7 @@ asm void func_0013A480(void) {
     paddub $a1, $s4, $zero
     paddub $a2, $s3, $zero
     addiu $a3, $sp, 0x7C
-    jal func_00139320
+    jal clCheckHitSwordVectorWall
     nop
     addiu $s0, $s0, 0x8
     lw $v0, 0x0($s0)
@@ -159,7 +159,7 @@ asm void func_0013A480(void) {
     paddub $a1, $s4, $zero
     paddub $a2, $s3, $zero
     addiu $a3, $sp, 0x7C
-    jal func_0013C8A0
+    jal clCheckHitEyeVectorBGColumn
     nop
     addiu $s0, $s0, 0x8
     lw $v0, 0x0($s0)
@@ -182,7 +182,7 @@ asm void func_0013A480(void) {
     paddub $a1, $s3, $zero
     lwc1 $f12, 0x7C($sp)
     paddub $a2, $s5, $zero
-    jal func_0013AAC0
+    jal clCheckHitThrustGunVectorCharacter
     nop
     paddub $v0, $s2, $zero
     lq $ra, 0x60($sp)

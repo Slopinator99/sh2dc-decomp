@@ -1,4 +1,4 @@
-int func_0024AFE0(int *a0) {
+int InstanceCreateSuppressEnvironment_Initialize(int *a0) {
     unsigned i;
 
     for (i = 1; i < (unsigned)a0[3]; i++) {

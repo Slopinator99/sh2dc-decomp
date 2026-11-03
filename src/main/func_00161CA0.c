@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00144AD0();
-M2C_UNK func_00146BD0();
-s32 func_00175770();
+s32 enGetMode();
+M2C_UNK enSetTimer();
+s32 shRandI();
 
-void func_00161CA0(void *arg0) {
+void enPAPSetDc(void *arg0) {
     s32 temp_s0;
 
-    func_00146BD0(arg0, 0xC8);
+    enSetTimer(arg0, 0xC8);
     M2C_FIELD(arg0, s8 *, 0xD0) = 0;
-    temp_s0 = func_00175770() >> 0xA;
-    M2C_FIELD(arg0, s8 *, 0xD1) = (temp_s0 % (func_00144AD0() + 5)) + 4;
+    temp_s0 = shRandI() >> 0xA;
+    M2C_FIELD(arg0, s8 *, 0xD1) = (temp_s0 % (enGetMode() + 5)) + 4;
 }

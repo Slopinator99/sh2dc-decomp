@@ -1,5 +1,5 @@
 /* mizResetUntouchWithoutKnee (src/Chacter/m3_anime_subfunc.c, beta debug symbols, align) */
-void func_00104BE0(char *a0) {
+void mizResetUntouchWithoutKnee(char *a0) {
     *(int *)(a0 + 0x1944) = 1;
     *(int *)(a0 + 0x1764) = 1;
     *(int *)(a0 + 0x1584) = 1;

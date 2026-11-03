@@ -1,6 +1,6 @@
 /* ot_check (src/Fog/spack.c, beta debug symbols, exact) */
 extern char D_0064D7E0[];
-asm void func_001771D0(void) {
+asm void ot_check(void) {
     la $t5, D_0064D7E0
     lw $t0, 0x8($t5)
     lw $t1, 0x0($t5)

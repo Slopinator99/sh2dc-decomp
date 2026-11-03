@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_00175440();
+f32 shSinF();
 
-void func_0021BBA0(void *arg0) {
+void RenewSparksPos(void *arg0) {
     f32 temp_f0;
 
-    temp_f0 = func_00175440(3.1415927f * (M2C_FIELD(arg0, f32 *, 0x30) / M2C_FIELD(arg0, f32 *, 0x34)));
+    temp_f0 = shSinF(3.1415927f * (M2C_FIELD(arg0, f32 *, 0x30) / M2C_FIELD(arg0, f32 *, 0x34)));
     M2C_FIELD(arg0, f32 *, 0x40) = M2C_FIELD(arg0, f32 *, 0x20) * temp_f0;
     M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x28) * temp_f0;
     M2C_FIELD(arg0, f32 *, 0x44) = M2C_FIELD(arg0, f32 *, 0x24) * (M2C_FIELD(arg0, f32 *, 0x30) / M2C_FIELD(arg0, f32 *, 0x34));

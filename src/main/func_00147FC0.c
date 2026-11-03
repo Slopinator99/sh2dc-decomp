@@ -1,11 +1,11 @@
 /* CFLAGS: -O0 */
 /* enIKETrans (src/Enemy/en_common.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00149850(void);
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-asm void func_00147FC0(void) {
+void enGetSkeletonVector(void);
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+asm void enIKETrans(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -31,7 +31,7 @@ asm void func_00147FC0(void) {
     addiu $a0, $s0, 0xC0
     paddub $a1, $s0, $zero
     addiu $a2, $zero, 0xC
-    jal func_00149850
+    jal enGetSkeletonVector
     nop
     .word 0x1000003B /* b .L0014811C */
     nop
@@ -41,7 +41,7 @@ asm void func_00147FC0(void) {
     sq $t7, 0x0($v0)
     paddub $a1, $s0, $zero
     addiu $a2, $zero, 0xC
-    jal func_00149850
+    jal enGetSkeletonVector
     nop
     addiu $v1, $sp, 0x30
     addiu $v0, $s0, 0xC0
@@ -63,17 +63,17 @@ asm void func_00147FC0(void) {
     addiu $s1, $v0, 0x30
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x38($v0)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x40
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x0($s1)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     addiu $a0, $sp, 0x40
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x4($s1)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $a0, $sp, 0x30
     addiu $v1, $sp, 0x40

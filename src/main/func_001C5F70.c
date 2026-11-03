@@ -5,7 +5,7 @@ typedef struct T {
     int wC;
 } T;
 
-int func_001C5E80(T *, int, int);
+int ___fsCmdRead(T *, int, int);
 
 int func_001C5F70(int a0, int a1, int a2, int a3) {
     T t;
@@ -14,5 +14,5 @@ int func_001C5F70(int a0, int a1, int a2, int a3) {
     t.w4 = a0;
     t.w8 = a2;
     t.wC = a3;
-    return func_001C5E80(&t, a1, 0);
+    return ___fsCmdRead(&t, a1, 0);
 }

@@ -1,4 +1,4 @@
-int func_00216E90(char *a0) {
+int IsFinishSmoke(char *a0) {
     int r = 1;
     int i;
 

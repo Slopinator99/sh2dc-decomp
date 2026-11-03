@@ -12,20 +12,20 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00117F10();
-M2C_UNK func_00201B40();
+M2C_UNK lower_lround_3d_nata();
+M2C_UNK PlayerSpeedDownToStand();
 extern u8 D_003FFAAD;
 extern f32 D_003FFBF4;
 extern u8 D_003FFC0A;
 extern u8 D_003FFCAC;
 extern f32 D_003FFD48;
 
-void func_00118570(void *arg0) {
+void lower_lround_3d(void *arg0) {
     f32 sp2C;
     f32 var_f1;
 
     if (D_003FFCAC == 8) {
-        func_00117F10(&sp2C);
+        lower_lround_3d_nata(&sp2C);
     } else {
         switch (D_003FFC0A) {
         case 1:
@@ -39,7 +39,7 @@ void func_00118570(void *arg0) {
             sp2C *= 1.5f;
         }
     }
-    func_00201B40(arg0);
+    PlayerSpeedDownToStand(arg0);
     var_f1 = M2C_FIELD(arg0, f32 *, 0x34) + (sp2C * D_003FFD48);
     if (!(var_f1 <= 3.1415927f)) {
         var_f1 -= 6.2831855f;

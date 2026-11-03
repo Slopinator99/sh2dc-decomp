@@ -1,6 +1,6 @@
 /* shCreateNormal (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_00175990(void) {
+asm void shCreateNormal(void) {
     lqc2 $vf5, 0x0($a1)
     lqc2 $vf6, 0x0($a3)
     lqc2 $vf7, 0x0($a2)

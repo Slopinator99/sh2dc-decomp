@@ -2,9 +2,9 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005A4590[];
 extern char D_005BA340[];
-void func_001757A0(void);
-void func_00175810(void);
-asm void func_00266860(void) {
+void shRandF(void);
+void shRandV_Scale(void);
+asm void fogBlow(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -55,7 +55,7 @@ asm void func_00266860(void) {
     lui $v0, (0x3DCCCCCD >> 16)
     ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     mtc1 $v0, $f12
-    jal func_00175810
+    jal shRandV_Scale
     nop
     addiu $a0, $s0, 0x10
     addiu $v1, $s1, 0x10
@@ -68,10 +68,10 @@ asm void func_00266860(void) {
     sq $zero, 0x20($s0)
     sq $zero, 0x30($s0)
     sq $zero, 0x40($s0)
-    jal func_001757A0
+    jal shRandF
     nop
     swc1 $f0, 0x40($s0)
-    jal func_001757A0
+    jal shRandF
     nop
     swc1 $f0, 0x44($s0)
     sq $zero, 0x50($s0)

@@ -3,10 +3,10 @@ typedef struct S {
     float fA4;
 } S;
 
-float func_00206960(void);
+float shGetDT(void);
 
 void func_00146690(S *a0) {
-    float v = a0->fA4 + func_00206960();
+    float v = a0->fA4 + shGetDT();
 
     a0->fA4 = v;
     if (v > 3.0f) {

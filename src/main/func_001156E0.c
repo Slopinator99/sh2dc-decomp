@@ -1,6 +1,6 @@
 /* upper_run3_2d (src/Chacter/m3_play_2d.c, beta debug symbols, exact) */
-void func_00203F50(void);
+void upper_run3(void);
 
-void func_001156E0(void) {
-    func_00203F50();
+void upper_run3_2d(void) {
+    upper_run3();
 }

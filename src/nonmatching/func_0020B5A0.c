@@ -1,10 +1,10 @@
 extern int D_011C1C84;
 extern int D_011C1D88;
-void func_0020B080();
-void func_0020A400();
+void mar_timer_set();
+void MariaSpeedDownToStand();
 
 void func_0020B5A0(int a0) {
-    func_0020B080(0);
+    mar_timer_set(0);
     D_011C1C84 = D_011C1C84 - D_011C1D88;
-    func_0020A400(a0);
+    MariaSpeedDownToStand(a0);
 }

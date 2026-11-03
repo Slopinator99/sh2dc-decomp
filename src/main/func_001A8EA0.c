@@ -3,7 +3,7 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_002BDB88(void);
 void func_002BDCD0(void);
-asm void func_001A8EA0(void) {
+asm void sh2shd_renew_outdoor_man(void) {
     addiu $sp, $sp, -176
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)

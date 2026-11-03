@@ -1,7 +1,7 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002E2D40[];
-void func_001A61D0(void);
+void vwGetViewAngle(void);
 void func_002BDB88(void);
 void func_002BDEB0(void);
 void func_002BE0A0(void);
@@ -20,7 +20,7 @@ asm void func_001AC5B0(void) {
     jal func_002BDEB0
     nop
     addiu $a0, $sp, 0x30
-    jal func_001A61D0
+    jal vwGetViewAngle
     nop
     addiu $a0, $sp, 0x50
     paddub $a1, $a0, $zero

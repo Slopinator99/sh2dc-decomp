@@ -3,11 +3,11 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004CA140[];
 extern char D_004CA150[];
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-void func_00175D00(void);
-asm void func_0013DBE0(void) {
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+void shMulMatrix(void);
+asm void ConvertLocalToWorld(void) {
     addiu $sp, $sp, -400
     sq $ra, 0x60($sp)
     sq $s5, 0x50($sp)
@@ -50,17 +50,17 @@ asm void func_0013DBE0(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x8($s2)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0xB0
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x0($s2)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     addiu $a0, $sp, 0xB0
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x4($s2)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $a0, $sp, 0x70
     vsub.xyzw $vf5, $vf0, $vf0
@@ -74,17 +74,17 @@ asm void func_0013DBE0(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x8($s1)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x70
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x4($s1)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $a0, $sp, 0x70
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x0($s1)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     addiu $a2, $sp, 0x70
     addiu $v0, $sp, 0x170
@@ -100,7 +100,7 @@ asm void func_0013DBE0(void) {
     sqc2 $vf4, 0x30($a2)
     addiu $a0, $sp, 0xF0
     addiu $a1, $sp, 0xB0
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a0, $sp, 0xF0
     addiu $v1, $sp, 0x180

@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001D1B60();
+M2C_UNK verbose();
 M2C_UNK func_002A9060();
 extern M2C_UNK D_003C4040;
 
-s32 func_001C8B60(s32 arg0, s32 arg1) {
+s32 shSyncVSub(s32 arg0, s32 arg1) {
     u16 temp_s0;
 
     if (arg1 == -1) {
-        func_001D1B60(2, &D_003C4040);
+        verbose(2, &D_003C4040);
         return -1;
     }
     if (arg0 != 0) {

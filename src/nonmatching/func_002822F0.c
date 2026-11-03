@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-void func_002822F0(s64 *arg0, s64 arg1, s64 arg2, s64 arg3) {
+void scTag2(s64 *arg0, s64 arg1, s64 arg2, s64 arg3) {
     *arg0 = ((arg3 << 0x20) >> 0x20) | ((((arg1 << 0x20) >> 0x20) << 0x20) | (((arg2 << 0x20) >> 0x20) << 0x1C));
 }

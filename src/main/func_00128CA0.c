@@ -5,7 +5,7 @@ typedef struct P {
     float f8;
 } P;
 
-int func_00128CA0(P **a0, P **a1) {
+int CompareByInfluence(P **a0, P **a1) {
     float y;
     P *p = *a0;
     float x;

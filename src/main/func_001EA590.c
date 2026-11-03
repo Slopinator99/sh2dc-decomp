@@ -16,6 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 M2C_UNK func_001EA0D0();
 s32 func_00244170();
 
-void func_001EA590(void) {
+void wrap_printf_init(void) {
     func_001EA0D0(func_00244170(0x10000), 0x10000, 1);
 }

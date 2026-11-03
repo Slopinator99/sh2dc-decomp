@@ -1,29 +1,29 @@
 /* CFLAGS: -O0 */
 /* enSCUCtrlAmbush (src/Enemy/en_scu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001450A0(void);
-void func_001451B0(void);
+void enAddHP(void);
+void enCheckDamage(void);
 void func_00145A10(void);
-void func_00145B00(void);
-void func_001461D0(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
+void enGetPlayerDirection(void);
+void enCalcAngleDifference(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
 void func_001693A0(void);
 void func_001697E0(void);
 void func_001698E0(void);
-void func_00169C90(void);
+void enSCUAutoRecovery(void);
 void func_00169D00(void);
-void func_0016A180(void);
-void func_001751B0(void);
-asm void func_00166910(void) {
+void enSCUGetRotSpeed(void);
+void shAngleRegulate(void);
+asm void enSCUCtrlAmbush(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s1, $a0, $zero
     lw $s0, 0xE0($a0)
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400006 /* beqz $v0, .L0016694C */
     nop
@@ -52,7 +52,7 @@ asm void func_00166910(void) {
     lw $v0, 0x20($s1)
     addiu $a0, $s1, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     lb $v0, 0x3($s1)
     addiu $v0, $v0, 0x1
@@ -70,7 +70,7 @@ asm void func_00166910(void) {
     addiu $a2, $v0, 0x20
     paddub $a0, $s1, $zero
     addiu $a1, $sp, 0x30
-    jal func_001486C0
+    jal enSetPath
     nop
     lb $v0, 0x4($s1)
     andi $v0, $v0, 0x2
@@ -83,7 +83,7 @@ asm void func_00166910(void) {
     lw $v0, 0x20($s1)
     lwc1 $f12, 0x28($s1)
     lwc1 $f13, 0x34($v0)
-    jal func_001461D0
+    jal enCalcAngleDifference
     nop
     lui $v0, (0x3FC90FDB >> 16)
     ori $v0, $v0, (0x3FC90FDB & 0xFFFF)
@@ -101,7 +101,7 @@ asm void func_00166910(void) {
     nop
     add.s $f12, $f0, $f1
     addiu $a0, $s1, 0x24
-    jal func_00148680
+    jal enInitPath
     nop
     addiu $v1, $zero, 0x2
     sb $v1, 0x3($s1)
@@ -114,7 +114,7 @@ asm void func_00166910(void) {
     lw $v0, 0x20($s1)
     lwc1 $f12, 0x28($s1)
     lwc1 $f13, 0x34($v0)
-    jal func_001461D0
+    jal enCalcAngleDifference
     nop
     lui $v0, (0x3FC90FDB >> 16)
     ori $v0, $v0, (0x3FC90FDB & 0xFFFF)
@@ -127,17 +127,17 @@ asm void func_00166910(void) {
     lw $v0, 0x20($s1)
     addiu $a0, $s1, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     addiu $v1, $zero, 0x1
     sb $v1, 0x3($s1)
     .word 0x100000CF /* b .L00166E18 */
     nop
-    jal func_0016A180
+    jal enSCUGetRotSpeed
     nop
     addiu $a0, $s1, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f1, 0x24($s1)
     lb $v1, 0x3($s1)
@@ -153,7 +153,7 @@ asm void func_00166910(void) {
     mtc1 $v0, $f0
     nop
     add.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lw $v0, 0x20($s1)
     swc1 $f0, 0x34($v0)
@@ -200,7 +200,7 @@ asm void func_00166910(void) {
     lw $v0, 0x20($s1)
     addiu $a0, $s1, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     addiu $v0, $zero, 0x3
     sb $v0, 0x3($s1)
@@ -219,11 +219,11 @@ asm void func_00166910(void) {
     .word 0x10000060 /* b .L00166DB0 */
     nop
     paddub $a0, $s1, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     lwc1 $f1, 0x18($s0)
     sub.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -231,14 +231,14 @@ asm void func_00166910(void) {
     mul.s $f1, $f1, $f0
     lwc1 $f0, 0x18($s0)
     add.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x28($s1)
-    jal func_0016A180
+    jal enSCUGetRotSpeed
     nop
     addiu $a0, $s1, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s1)
     lw $v0, 0x20($s1)
@@ -308,13 +308,13 @@ asm void func_00166910(void) {
     lui $v0, (0x41200000 >> 16)
     mtc1 $v0, $f12
     paddub $a0, $s1, $zero
-    jal func_001450A0
+    jal enAddHP
     nop
     lbu $v0, 0xA($s1)
     addiu $v0, $v0, 0x1
     sb $v0, 0xA($s1)
     paddub $a0, $s1, $zero
-    jal func_00169C90
+    jal enSCUAutoRecovery
     nop
     paddub $a0, $s1, $zero
     jal func_001693A0

@@ -1,9 +1,9 @@
-int func_0024BC80();
-int func_0025BFE0();
+int Object_Group_InstanceTable_DesignateInstanceHandleAttach_Initialize();
+int HH_Effect_Object_Infomeation_Get();
 
 void func_0024C1F0(int a0) {
     int r1;
     
-    r1 = func_0025BFE0();
-    func_0024BC80(r1, a0);
+    r1 = HH_Effect_Object_Infomeation_Get();
+    Object_Group_InstanceTable_DesignateInstanceHandleAttach_Initialize(r1, a0);
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 M2C_UNK func_00195750();
 
-void func_001885D0(void *arg0, s32 *arg1) {
+void PacketGIF_Post(void *arg0, s32 *arg1) {
     s32 temp_s0;
     u8 temp_a0;
 

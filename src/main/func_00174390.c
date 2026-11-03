@@ -3,11 +3,11 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005A4590[];
 extern char D_005BA330[];
-void func_001700D0(void);
-void func_001700E0(void);
-void func_00170230(void);
-void func_00170360(void);
-asm void func_00174390(void) {
+void fogResetWall(void);
+void fogSetWall(void);
+void fogSetObj(void);
+void fogSetObj2(void);
+asm void fogSetCollisionMain2(void) {
     addiu $sp, $sp, -208
     sq $ra, 0xA0($sp)
     sq $fp, 0x90($sp)
@@ -61,10 +61,10 @@ asm void func_00174390(void) {
     div.s $f0, $f21, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $s5, $f0
-    jal func_001700D0
+    jal fogResetWall
     nop
-    .word 0x3C03005C /* lui $v1, %hi(D_005B8310) */
-    .word 0x24658310 /* addiu $a1, $v1, %lo(D_005B8310) */
+    .word 0x3C03005C /* lui $v1, %hi(sh2_attack_list) */
+    .word 0x24658310 /* addiu $a1, $v1, %lo(sh2_attack_list) */
     paddub $s0, $zero, $zero
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E8) */
     .word 0x8431A3E8 /* lh $s1, %lo(D_005BA3E8)($at) */
@@ -210,7 +210,7 @@ asm void func_00174390(void) {
     ori $at, $at, (0x10E80 & 0xFFFF)
     addu $fp, $v0, $at
     paddub $a0, $s6, $zero
-    jal func_001700E0
+    jal fogSetWall
     nop
     sw $zero, 0xC($fp)
     sw $s3, 0x1C($fp)
@@ -383,7 +383,7 @@ asm void func_00174390(void) {
     ori $at, $at, (0x10E80 & 0xFFFF)
     addu $fp, $v0, $at
     paddub $a0, $s6, $zero
-    jal func_001700E0
+    jal fogSetWall
     nop
     addiu $v1, $zero, 0x1
     sw $v1, 0xC($fp)
@@ -434,7 +434,7 @@ asm void func_00174390(void) {
     dsra32 $a0, $a0, 0
     paddub $a1, $s4, $zero
     lwc1 $f12, 0xC($s3)
-    jal func_00170230
+    jal fogSetObj
     nop
     addiu $s0, $s0, 0x1
     addiu $s3, $s3, 0x10
@@ -476,7 +476,7 @@ asm void func_00174390(void) {
     dsra32 $a0, $a0, 0
     paddub $a1, $s4, $zero
     lwc1 $f12, 0xC($s3)
-    jal func_00170360
+    jal fogSetObj2
     nop
     addiu $s0, $s0, 0x1
     addiu $s3, $s3, 0x10

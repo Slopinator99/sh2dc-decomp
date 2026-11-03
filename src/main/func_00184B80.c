@@ -5,7 +5,7 @@ extern char D_00E55D40[];
 
 void func_002BDE38(int, char *);
 
-void func_00184B80(int a0) {
+void Get_DemoOrPresetAmbient(int a0) {
     if (D_00E55CDA == 0) {
         func_002BDE38(a0, D_002D6C30);
     } else {

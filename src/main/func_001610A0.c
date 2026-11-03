@@ -1,13 +1,13 @@
 /* enPAPMoveAngle (src/Enemy/en_pap.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00147170(void);
-void func_00148F60(void);
-void func_00161A40(void);
-void func_00161AC0(void);
-void func_001751B0(void);
-void func_00175440(void);
-void func_001755A0(void);
-asm void func_001610A0(void) {
+void enMoveAngle(void);
+void enCheckPath(void);
+void enPAPGetRotSpeed(void);
+void enPAPGetTurnSpeed(void);
+void shAngleRegulate(void);
+void shSinF(void);
+void shSinCosV_Scale(void);
+asm void enPAPMoveAngle(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -18,7 +18,7 @@ asm void func_001610A0(void) {
     addiu $v0, $zero, 0x1E
     .word 0x1062004A /* beq $v1, $v0, .L001611EC */
     nop
-    jal func_00161A40
+    jal enPAPGetRotSpeed
     nop
     mov.s $f21, $f0
     lwc1 $f20, 0x28($s0)
@@ -29,7 +29,7 @@ asm void func_001610A0(void) {
     add.s $f13, $f0, $f1
     addiu $a0, $sp, 0x30
     mov.s $f12, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $v1, $v0, 0x20
@@ -45,7 +45,7 @@ asm void func_001610A0(void) {
     add.s $f12, $f0, $f20
     addiu $a0, $sp, 0x40
     lwc1 $f13, 0x7C($s0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x50
     addiu $v1, $sp, 0x30
@@ -57,7 +57,7 @@ asm void func_001610A0(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mtc1 $zero, $f1
     nop
@@ -76,7 +76,7 @@ asm void func_001610A0(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mtc1 $zero, $f1
     nop
@@ -86,7 +86,7 @@ asm void func_001610A0(void) {
     nop
     add.s $f20, $f20, $f21
     mov.s $f12, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x28($s0)
     .word 0x1000001A /* b .L00161250 */
@@ -109,16 +109,16 @@ asm void func_001610A0(void) {
     nop
     nop
     nop
-    jal func_00175440
+    jal shSinF
     nop
     mov.s $f20, $f0
     paddub $a0, $s0, $zero
-    jal func_00161AC0
+    jal enPAPGetTurnSpeed
     nop
     mul.s $f21, $f0, $f20
     addiu $a0, $s0, 0x24
     mov.s $f12, $f21
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v1, 0x20($s0)

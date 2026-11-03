@@ -1,6 +1,6 @@
 /* HH_ClassWrapper_Transform_PerspectiveProjection_Clip_forTriangleStrip (src/Effect2/hh_class_wrapper.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_0025AF40(void) {
+asm void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_forTriangleStrip(void) {
     lqc2 $vf24, 0x0($a2)
     lqc2 $vf25, 0x10($a2)
     lqc2 $vf26, 0x20($a2)

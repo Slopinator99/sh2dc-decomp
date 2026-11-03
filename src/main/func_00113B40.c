@@ -14,11 +14,11 @@ extern char *D_003FF780;
 extern char D_003FFC09;
 extern unsigned char D_003FFC55;
 extern unsigned char D_003FFC56;
-extern int D_003FF810;
+extern int dt;
 extern char D_003FFCB5;
 extern int D_003FFC1C;
 extern char D_003FFAAC[];
-void func_00175B70();
+void shQzero();
 
 void func_00113B40(void) {
     D_003FFCB6 = -1;
@@ -36,8 +36,8 @@ void func_00113B40(void) {
     *(int *)(D_003FF780 + 0x140) = 0;
     D_003FFC09 = 0;
     D_003FFC56 = D_003FFC55;
-    D_003FF810 = 0;
+    dt = 0;
     D_003FFCB5 = 0;
     D_003FFC1C = 0;
-    func_00175B70(D_003FFAAC, 0x20);
+    shQzero(D_003FFAAC, 0x20);
 }

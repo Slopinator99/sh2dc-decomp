@@ -1,9 +1,9 @@
 /* ItemScreenItemFunction (src/Chacter/item_screen_obj.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D0210[];
-void func_00103080(void);
-void func_00120590(void);
-asm void func_001030E0(void) {
+void shCharacterItemScreenItemInit(void);
+void shCharacterItemScreenObjectSet(void);
+asm void ItemScreenItemFunction(void) {
     addiu $sp, $sp, -32
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -16,7 +16,7 @@ asm void func_001030E0(void) {
     nop
     .word 0x1000002C /* b .L001031BC */
     nop
-    jal func_00103080
+    jal shCharacterItemScreenItemInit
     nop
     paddub $a2, $zero, $zero
     .word 0x1000001C /* b .L00103190 */
@@ -31,7 +31,7 @@ asm void func_001030E0(void) {
     la $v0, D_002D0210
     addu $a1, $v0, $a0
     paddub $a0, $s0, $zero
-    jal func_00120590
+    jal shCharacterItemScreenObjectSet
     nop
     addiu $v1, $s0, 0x60
     vsub.xyzw $vf5, $vf0, $vf0

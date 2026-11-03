@@ -1,5 +1,5 @@
-extern char *D_011F5C50;
+extern char *NowDrawEnvData;
 
 int func_00241380(void) {
-    return ((*(short *)(D_011F5C50 + 0xC) & 0xFF00) >> 8) == 4;
+    return ((*(short *)(NowDrawEnvData + 0xC) & 0xFF00) >> 8) == 4;
 }

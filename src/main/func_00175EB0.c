@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00175B70();
+M2C_UNK shQzero();
 extern volatile u32 D_0064D7E0;
 extern volatile s32 D_0064D7E8;
 extern s32 D_0064D7F4;
@@ -25,10 +25,10 @@ extern s32 D_0064D810;
 extern s32 D_0064D818;
 extern s32 D_0064D838;
 
-void func_00175EB0(void) {
+void spkResetOT(void) {
     s32 temp_v1;
 
-    func_00175B70(D_0064D7E0, (3 + D_0064D7E8) * 4);
+    shQzero(D_0064D7E0, (3 + D_0064D7E8) * 4);
     D_0064D838 = D_0064D80C;
     D_0064D804 = D_0064D800;
     temp_v1 = D_0064D818 | 0x20000000;

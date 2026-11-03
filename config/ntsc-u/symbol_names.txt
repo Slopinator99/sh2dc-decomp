@@ -562,7 +562,7 @@
 0x00130100 sh2gfw_AllInit_CharacterOT src/Chacter_Draw/sh2gfw_CharacterOT.c exact
 0x00130200 sh2gfw_Init_CharacterOT src/Chacter_Draw/sh2gfw_CharacterOT.c exact
 0x001302F0 CharacterOt_KtVif1Ot2 src/Chacter_Draw/sh2gfw_CharacterOT.c exact
-0x00130310 type src/Chacter_Draw/sh2gfw_CharacterOT.c exact
+0x00130310 type src/Chacter_Draw/sh2gfw_CharacterOT.c exact nocode
 0x00130390 CharacterOt_Append src/Chacter_Draw/sh2gfw_CharacterOT.c exact
 0x001303D0 CharacterOt_IsEmpty src/Chacter_Draw/sh2gfw_CharacterOT.c exact
 0x001303F0 CharacterOt_ExecPre src/Chacter_Draw/sh2gfw_CharacterOT.c exact
@@ -1393,7 +1393,7 @@
 0x00185450 sh2gfw_init_SyncTexTag src/GFW/sh2gfw_Texpacket.c exact
 0x00185790 sh2gfw_Change_TexBody src/GFW/sh2gfw_Texpacket.c exact
 0x001857A0 sh2gfw_Reset_TexBody src/GFW/sh2gfw_Texpacket.c exact
-0x001857B0 type src/GFW/sh2gfw_Texpacket.c exact
+0x001857B0 type src/GFW/sh2gfw_Texpacket.c exact nocode
 0x00185810 sh2gfw_Get_TFX src/GFW/sh2gfw_Texpacket.c exact
 0x00185830 sh2gfw_Thr_d2TextureSend src/GFW/sh2gfw_Texpacket.c exact
 0x001858D0 sh2gfw_Thr_d1d2SyncKick src/GFW/sh2gfw_Texpacket.c exact
@@ -1597,8 +1597,8 @@
 0x00195610 sh2gfw_ReturnTBuff src/shGs/sh2gfw_GS_NewLoopEnv.c exact
 0x00195670 sh2gfw_RotateNext2 src/shGs/sh2gfw_GS_NewLoopEnv.c exact
 0x001956F0 sh2gfw_set_LoopDrawEnv src/shGs/sh2gfw_GS_NewLoopEnv.c exact
-0x00195750 type src/shGs/sh2gfw_GS_NewLoopEnv.c exact
-0x00195760 type src/shGs/sh2gfw_GS_NewLoopEnv.c exact
+0x00195750 type src/shGs/sh2gfw_GS_NewLoopEnv.c exact nocode
+0x00195760 type src/shGs/sh2gfw_GS_NewLoopEnv.c exact nocode
 0x00195770 sh2gfw_StartShadowEnv src/shGs/sh2gfw_GS_NewLoopEnv.c exact
 0x001957D0 sh2gfw_GetStencilFBP src/shGs/sh2gfw_GS_NewLoopEnv.c exact
 0x00195800 sh2gfw_GetFilterFBP src/shGs/sh2gfw_GS_NewLoopEnv.c exact
@@ -1941,8 +1941,8 @@
 0x001C1890 fontSetColorDirect src/Font/font.c exact
 0x001C18D0 fontSetAlpha src/Font/font.c exact
 0x001C18F0 fontBarBlink src/Font/font.c exact
-0x001C1960 type src/Font/font.c gap
-0x001C26C0 type src/Font/font.c gap
+0x001C1960 type src/Font/font.c gap nocode
+0x001C26C0 type src/Font/font.c gap nocode
 0x001C3210 fontPut src/Font/font.c exact
 0x001C3310 fontPutSelectBar src/Font/font.c exact
 0x001C3540 fontPutYesNoSelectBar src/Font/font.c exact
@@ -1970,7 +1970,7 @@
 0x001C4430 fontCrushOn src/Font/font.c exact
 0x001C4450 fontCrushOff src/Font/font.c exact
 0x001C4460 mfontClear src/Font/font.c exact
-0x001C4470 type src/Font/font.c gap
+0x001C4470 type src/Font/font.c gap nocode
 0x001C4950 ___fsSubCmdCheckCdHdFile src/Multi_thr/filesys/filecmd.c exact
 0x001C49A0 ___fsSubCmdCheckRootFile src/Multi_thr/filesys/filecmd.c exact
 0x001C4A00 ___fsSubCmdCheckCdHdFixFile src/Multi_thr/filesys/filecmd.c exact
@@ -2273,7 +2273,7 @@
 0x001F1330 Kick_Vu0TransCalcPacket src/GFW/sh2gfw_SemiTrans_FrameWork.c exact
 0x001F1400 MakePacketTemplate src/GFW/sh2gfw_SemiTrans_FrameWork.c exact
 0x001F14E0 TrimSet_Packet_SprtoMemBuff src/GFW/sh2gfw_SemiTrans_FrameWork.c exact
-0x001F16E0 type src/GFW/sh2gfw_SemiTrans_FrameWork.c exact
+0x001F16E0 type src/GFW/sh2gfw_SemiTrans_FrameWork.c exact nocode
 0x001F16F0 Transfer_Vu0toSpr src/GFW/sh2gfw_SemiTrans_FrameWork.c exact
 0x001F17A0 Change_Vu0CalcMode src/GFW/sh2gfw_SemiTrans_FrameWork.c exact
 0x001F18E0 CheckGeom src/GFW/sh2gfw_SemiTrans_FrameWork.c exact
@@ -2617,11 +2617,11 @@
 0x00220710 CharaDataLoadExecStandard src/Event/chara_data_load.c align
 0x00220D00 CharaDataLoadExecStandardSub0 src/Event/chara_data_load.c align
 0x00221060 CharaDataWeaponTranslation src/Event/chara_data_load.c align
-0x00221290 type src/Event/chara_data_load.c fill
-0x00221320 type src/Event/chara_data_load.c fill
-0x00221570 type src/Event/chara_data_load.c align
-0x002215F0 type src/Event/chara_data_load.c fill
-0x00221750 type src/Event/chara_data_load.c align
+0x00221290 type src/Event/chara_data_load.c fill nocode
+0x00221320 type src/Event/chara_data_load.c fill nocode
+0x00221570 type src/Event/chara_data_load.c align nocode
+0x002215F0 type src/Event/chara_data_load.c fill nocode
+0x00221750 type src/Event/chara_data_load.c align nocode
 0x00221840 CharaDeleteNoUseOne src/Event/chara_data_load.c align
 0x00221920 CharaDataDeleteAll src/Event/chara_data_load.c fill
 0x002219D0 CharaDataDeleteOne src/Event/chara_data_load.c fill
@@ -3007,8 +3007,8 @@
 0x0025B5E0 HH_ClassWrapper_SpecularRatio0_Calculator src/Effect2/hh_class_wrapper.c exact
 0x0025B710 HH_ClassWrapper_SpecularRGBA_Add_BaseRGBA src/Effect2/hh_class_wrapper.c exact
 0x0025B750 HH_ClassWrapper_MemoryCopy128Align_DesignateCycle src/Effect2/hh_class_wrapper.c exact
-0x0025B7B0 type src/Effect2/hh_class_wrapper.c exact
-0x0025B7D0 type src/Effect2/hh_class_wrapper.c exact
+0x0025B7B0 type src/Effect2/hh_class_wrapper.c exact nocode
+0x0025B7D0 type src/Effect2/hh_class_wrapper.c exact nocode
 0x0025B7F0 HH_ClassWrapper_Packet_ADC_Flag_OnceMore_Set src/Effect2/hh_class_wrapper.c exact
 0x0025B9E0 HH_DBG_Wrapper_Printf src/Effect2/hh_dbg_wrapper.c exact
 0x0025B9F0 HH_DBG_Wrapper_T0_COUNT_Get src/Effect2/hh_dbg_wrapper.c exact
@@ -3692,7 +3692,7 @@
 0x003C1070 scu_anim - global
 0x003C25B0 clip_volume - global
 0x003C2CF0 shCh_ASCDAT_Ctrl - global
-0x003C3E20 shHdWork - global
+0x003C3E20 shHdWork - global nocode
 0x003C55E0 edb_anim - global
 0x003C6330 nse_anim - global
 0x003C6500 NoSortPkbuf - global

@@ -4,10 +4,10 @@
 extern char D_01180D20[];
 extern char D_01180D40[];
 extern char D_01180FD0[];
-void func_00148680(void);
-void func_001757A0(void);
-void func_00175B70(void);
-asm void func_001E99C0(void) {
+void enInitPath(void);
+void shRandF(void);
+void shQzero(void);
+asm void flyInit(void) {
     addiu $sp, $sp, -32
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -15,7 +15,7 @@ asm void func_001E99C0(void) {
     .word 0x3C020118 /* lui $v0, %hi(D_01180D20) */
     .word 0x24440D20 /* addiu $a0, $v0, %lo(D_01180D20) */
     addiu $a1, $zero, 0x300
-    jal func_00175B70
+    jal shQzero
     nop
     la $v0, D_01180D20
     .word 0x3C010118 /* lui $at, %hi(D_01180F30) */
@@ -24,7 +24,7 @@ asm void func_001E99C0(void) {
     lqc2 $vf4, 0x0($s0)
     vmove.w $vf4, $vf0
     sqc2 $vf4, 0x0($v0)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -48,7 +48,7 @@ asm void func_001E99C0(void) {
     .word 0x24440F34 /* addiu $a0, $v0, %lo(D_01180F34) */
     .word 0x3C010118 /* lui $at, %hi(D_01180D54) */
     .word 0xC42C0D54 /* lwc1 $f12, %lo(D_01180D54)($at) */
-    jal func_00148680
+    jal enInitPath
     nop
     lwc1 $f0, 0x4($s0)
     la $v1, D_01180FD0

@@ -3,6 +3,6 @@
 
 extern int D_00452540;
 
-void func_0012C470(void) {
+void FlipXMTOP(void) {
     D_00452540 ^= 0x80;
 }

@@ -1,9 +1,9 @@
 /* shSdInit (src/sound/sh_sd_call.c, beta debug symbols, exact) */
 extern int D_003A82D0;
 int func_001E9E20();
-int func_00287030();
+int shSdSignalExcl();
 
-int func_00287060(void) {
+int shSdInit(void) {
     int t1;
     int c1;
     int c2;
@@ -12,6 +12,6 @@ int func_00287060(void) {
     c1 = func_001E9E20(0, 1, 0);
     D_003A82D0 = c1;
 L00287098:
-    c2 = func_00287030();
+    c2 = shSdSignalExcl();
     return 1;
 }

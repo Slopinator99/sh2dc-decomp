@@ -3,6 +3,6 @@
 
 extern int D_003FF800;
 
-int func_00107600(int mask) {
+int upper_flg_on(int mask) {
     return D_003FF800 & mask;
 }

@@ -12,7 +12,7 @@ typedef struct Q {
     unsigned short s2E;
 } Q;
 
-void func_00120C30(char *a0, int a1, unsigned short a2) {
+void shCharacterAnimeFrameSet_(char *a0, int a1, unsigned short a2) {
     Q *p = (Q *)a1;
 
     switch (a1) {

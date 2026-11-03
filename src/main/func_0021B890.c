@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_001757A0();
+f32 shRandF();
 
-void func_0021B890(f32 *arg0, f32 *arg1) {
-    *arg0 = 20.0f + (5.0f * func_001757A0());
-    *arg1 = 20.0f + (5.0f * func_001757A0());
+void SetSparksSize(f32 *arg0, f32 *arg1) {
+    *arg0 = 20.0f + (5.0f * shRandF());
+    *arg1 = 20.0f + (5.0f * shRandF());
 }

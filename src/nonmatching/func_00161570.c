@@ -12,27 +12,27 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00149FE0();
-M2C_UNK func_0014A0C0();
-M2C_UNK func_0014A8B0();
-M2C_UNK func_00161C00();
-extern M2C_UNK D_002D3A50;
+M2C_UNK enAnimeSet();
+M2C_UNK enAnimeSetDirectFrame();
+M2C_UNK enAnimeRestart();
+M2C_UNK enPAPSetMoveCount();
+extern M2C_UNK EnPAPAnime;
 
 void func_00161570(void *arg0, s32 arg1) {
     if ((arg1 < 0) || (arg1 == M2C_FIELD(arg0, s8 *, 9))) {
-        func_0014A8B0(arg0);
+        enAnimeRestart(arg0);
         if (arg1 == 2) {
-            func_00161C00(arg0);
+            enPAPSetMoveCount(arg0);
         }
         return;
     }
     if (arg1 != 0x1A) {
-        func_00149FE0(*(&D_002D3A50 + (arg1 * 4)));
+        enAnimeSet(*(&EnPAPAnime + (arg1 * 4)));
     } else {
-        func_0014A0C0(*(&D_002D3A50 + (arg1 * 4)), -1);
+        enAnimeSetDirectFrame(*(&EnPAPAnime + (arg1 * 4)), -1);
     }
     if (arg1 == 2) {
-        func_00161C00(arg0);
+        enPAPSetMoveCount(arg0);
     }
     if ((arg1 >= 0xE) && (arg1 < 0x1C)) {
         M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0x10) & ~0x400;

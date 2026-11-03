@@ -1,9 +1,9 @@
 /* enMakeRotVector (src/Enemy/en_common.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-asm void func_00146280(void) {
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+asm void enMakeRotVector(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -24,17 +24,17 @@ asm void func_00146280(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x4($s0)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $a0, $sp, 0x40
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x8($s0)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x40
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x0($s0)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     sq $zero, 0x0($s1)
     swc1 $f20, 0x8($s1)

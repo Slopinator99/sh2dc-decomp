@@ -1,14 +1,14 @@
 /* vcRotTransRoadArea (src/view/vc_calc.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0019C9D0(void);
-asm void func_001AF3F0(void) {
+void vbApplyMatrixWithoutTr(void);
+asm void vcRotTransRoadArea(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s1, $a0, $zero
     paddub $s0, $a1, $zero
-    jal func_0019C9D0
+    jal vbApplyMatrixWithoutTr
     nop
     addiu $v1, $s0, 0x30
     lqc2 $vf4, 0x0($s1)

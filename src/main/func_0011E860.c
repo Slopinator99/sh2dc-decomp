@@ -1,11 +1,11 @@
 /* UpdateMatrix (src/Chacter/m3_sc.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
 void func_002BE0A0(void);
 void func_002BE148(void);
-asm void func_0011E860(void) {
+asm void UpdateMatrix(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -26,8 +26,8 @@ asm void func_0011E860(void) {
     lui $v0, (0x3F800000 >> 16)
     sw $v0, 0x8C($sp)
     addiu $a0, $s2, 0x60
-    .word 0x3C02002D /* lui $v0, %hi(D_002D0990) */
-    .word 0x24450990 /* addiu $a1, $v0, %lo(D_002D0990) */
+    .word 0x3C02002D /* lui $v0, %hi(kt_unit_matrix) */
+    .word 0x24450990 /* addiu $a1, $v0, %lo(kt_unit_matrix) */
     addiu $a2, $sp, 0x80
     jal func_002BE148
     nop
@@ -54,23 +54,23 @@ asm void func_0011E860(void) {
     sqc2 $vf6, 0x0($a1)
     addiu $a0, $s2, 0x60
     lwc1 $f12, 0x4($s1)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $a0, $s2, 0x60
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x8($s1)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $s2, 0x60
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x0($s1)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     .word 0x10000007 /* b .L0011E970 */
     nop
     addiu $a0, $s2, 0x60
-    .word 0x3C02002D /* lui $v0, %hi(D_002D0990) */
-    .word 0x24450990 /* addiu $a1, $v0, %lo(D_002D0990) */
+    .word 0x3C02002D /* lui $v0, %hi(kt_unit_matrix) */
+    .word 0x24450990 /* addiu $a1, $v0, %lo(kt_unit_matrix) */
     paddub $a2, $s1, $zero
     jal func_002BE148
     nop

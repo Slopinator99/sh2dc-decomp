@@ -1,8 +1,8 @@
 /* vcAdjCamOfsAngByOfsAngSpd (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001A5C30(void);
-void func_00206960(void);
-asm void func_001A4420(void) {
+void vwRetNewAngSpdToTargetAng(void);
+void shGetDT(void);
+asm void vcAdjCamOfsAngByOfsAngSpd(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
@@ -29,7 +29,7 @@ asm void func_001A4420(void) {
     lwc1 $f15, 0x0($a3)
     lwc1 $f16, 0x8($a3)
     lwc1 $f17, 0x50($sp)
-    jal func_001A5C30
+    jal vwRetNewAngSpdToTargetAng
     nop
     swc1 $f0, 0x0($s1)
     lwc1 $f12, 0x4($s1)
@@ -38,7 +38,7 @@ asm void func_001A4420(void) {
     lwc1 $f15, 0x4($s3)
     lwc1 $f16, 0xC($s3)
     lwc1 $f17, 0x54($sp)
-    jal func_001A5C30
+    jal vwRetNewAngSpdToTargetAng
     nop
     swc1 $f0, 0x4($s1)
     lui $v0, (0x4020D97C >> 16)
@@ -52,10 +52,10 @@ asm void func_001A4420(void) {
     lwc1 $f12, 0x8($s1)
     lwc1 $f13, 0x8($s2)
     lwc1 $f14, 0x8($s0)
-    jal func_001A5C30
+    jal vwRetNewAngSpdToTargetAng
     nop
     swc1 $f0, 0x8($s1)
-    jal func_00206960
+    jal shGetDT
     nop
     lqc2 $vf4, 0x0($s1)
     lqc2 $vf5, 0x0($s2)

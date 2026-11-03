@@ -1,4 +1,4 @@
-void func_00281E90(char *a0) {
+void readBufCreate(char *a0) {
     int *p = (int *)(a0 + 0x50000);
 
     p[1] = 0;

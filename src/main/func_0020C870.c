@@ -1,9 +1,9 @@
 /* CFLAGS: -O0 */
 /* MariaDamageMotionNo (src/Chacter/m3_maria_sub.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001751B0(void);
-void func_00175220(void);
-asm void func_0020C870(void) {
+void shAngleRegulate(void);
+void shAtan2(void);
+asm void MariaDamageMotionNo(void) {
     addiu $sp, $sp, -432
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -45,7 +45,7 @@ asm void func_0020C870(void) {
     lwc1 $f1, 0x34($v0)
     lwc1 $f0, 0xB8($v0)
     add.s $f12, $f1, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     .word 0x1000000F /* b .L0020C95C */
     nop
@@ -61,7 +61,7 @@ asm void func_0020C870(void) {
     sqc2 $vf4, 0x0($v1)
     lwc1 $f12, 0x198($sp)
     lwc1 $f13, 0x190($sp)
-    jal func_00175220
+    jal shAtan2
     nop
     lwc1 $f1, 0x34($s0)
     sub.s $f1, $f0, $f1

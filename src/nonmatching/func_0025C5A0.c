@@ -1,7 +1,7 @@
 extern int D_0120CC30;
 extern int D_0039DE20[];
 
-void func_0025C5A0(int *a0, int *a1, int a2) {
+void AlwaysTexture_Context_Entry(int *a0, int *a1, int a2) {
     a1[0] = 1;
     a1[1] = 4;
     a1[2] = 1;

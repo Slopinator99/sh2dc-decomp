@@ -12,35 +12,35 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001A6A50();
+M2C_UNK step_init_STAGE();
 M2C_UNK func_001D74D0();
-M2C_UNK func_001D78B0();
-M2C_UNK func_0021F040();
-M2C_UNK func_002646E0();
+M2C_UNK ConnectCharaWorkReset();
+M2C_UNK CharaDataLoadStage();
+M2C_UNK loadBgCLD_Replace();
 M2C_UNK func_00285600();
-M2C_UNK func_00285CC0();
+M2C_UNK LoadBgCharaInit();
 extern s32 D_01101BA4;
-extern void *D_011377A0;
+extern void *stage;
 
 s32 func_001EDB20(void) {
     M2C_UNK (*temp_v0)();
 
-    func_001A6A50();
-    func_002646E0(0, 0, 0, 0);
-    func_002646E0(1, 0, 0, 0);
-    func_002646E0(2, 0, 0, 0);
-    func_002646E0(3, 0, 0, 0);
-    func_0021F040();
+    step_init_STAGE();
+    loadBgCLD_Replace(0, 0, 0, 0);
+    loadBgCLD_Replace(1, 0, 0, 0);
+    loadBgCLD_Replace(2, 0, 0, 0);
+    loadBgCLD_Replace(3, 0, 0, 0);
+    CharaDataLoadStage();
     if ((D_01101BA4 >> 3) & 1) {
-        func_001D78B0();
+        ConnectCharaWorkReset();
         D_01101BA4 &= ~8;
     }
     func_001D74D0();
-    temp_v0 = M2C_FIELD(D_011377A0, M2C_UNK (**)(), 0x18);
+    temp_v0 = M2C_FIELD(stage, M2C_UNK (**)(), 0x18);
     if (temp_v0 != NULL) {
         temp_v0();
     }
-    func_00285CC0();
+    LoadBgCharaInit();
     func_00285600(0, 0);
     return 0;
 }

@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G8 */
 
 
-void func_0027FC90(void) {
+void clearFinish(void) {
     long long t1;
     t1 = *(long long *)(0x12000000 + 4096);
     *(long long *)(0x12000000 + 4096) = (t1 | 2);

@@ -1,8 +1,8 @@
 /* d2cCmdSend (src/Multi_thr/dma/dma2cmd.c, beta debug symbols, exact) */
-extern void func_0018F290();
-extern void func_0018FD40(int);
+extern void d2cSubCmdFlushCache();
+extern void shDmaGifSend(int);
 
-void func_0018F340(int p0) {
-    func_0018F290();
-    func_0018FD40(p0);
+void d2cCmdSend(int p0) {
+    d2cSubCmdFlushCache();
+    shDmaGifSend(p0);
 }

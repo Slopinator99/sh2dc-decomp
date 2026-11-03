@@ -2,10 +2,10 @@
 extern char D_00E56400[];
 extern int D_00E754A0;
 extern char D_00E75450[];
-extern void func_00185120(void *, int);
-extern void func_0017B5D0(void *, int);
+extern void sh2gfw_del_TexMAN(void *, int);
+extern void sh2gfw_util_zeroq(void *, int);
 
-void func_00188D80(void) {
-    func_00185120((void *)D_00E56400, D_00E754A0);
-    func_0017B5D0((void *)D_00E75450, 0x6);
+void sh2gfw_Delete_GB_Tex(void) {
+    sh2gfw_del_TexMAN((void *)D_00E56400, D_00E754A0);
+    sh2gfw_util_zeroq((void *)D_00E75450, 0x6);
 }

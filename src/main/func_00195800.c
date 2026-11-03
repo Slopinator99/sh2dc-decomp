@@ -4,7 +4,7 @@ typedef struct S {
     int wC;
 } S;
 
-int func_00195800(S *a0, int a1) {
+int sh2gfw_GetFilterFBP(S *a0, int a1) {
     int i = (a1 + a0->wC * 2) * 192;
 
     return *(int *)(i + (int)a0 + 0x11A0) & 0x1FF;

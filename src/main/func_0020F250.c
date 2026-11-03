@@ -69,7 +69,7 @@ extern M2C_UNK D_1F2ADA0;
 extern M2C_UNK D_1F2C300;
 extern M2C_UNK D_1F2DE20;
 
-M2C_UNK *func_0020F250(s32 arg0) {
+M2C_UNK *StgOverlayGetStageData(s32 arg0) {
     u32 temp_a0;
 
     temp_a0 = arg0 & 0xFF;

@@ -4,7 +4,7 @@ extern char D_002CDF00[];
 extern char D_002CE800[];
 extern char D_002CF100[];
 
-void func_0027E6C0(char **a0) {
+void cscVu1Init(char **a0) {
     a0[0] = D_002CD600;
     a0[1] = D_002CDF00;
     a0[4] = D_002CE800;

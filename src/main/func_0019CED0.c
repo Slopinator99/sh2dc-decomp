@@ -6,9 +6,9 @@ typedef struct Q {
 
 extern unsigned short D_010F6DD8;
 extern Q *D_01101800;
-void func_001A4C50(int, float);
+void vcSetProjectionValue(int, float);
 
-void func_0019CED0(int a0) {
+void vcReturnPreAutoCamWork(int a0) {
     float f;
 
     if (a0 != 0) {
@@ -16,5 +16,5 @@ void func_0019CED0(int a0) {
     }
     D_010F6DD8 &= 0xFFFC;
     f = D_01101800->f60;
-    func_001A4C50(0, f);
+    vcSetProjectionValue(0, f);
 }

@@ -3,7 +3,7 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0036FC50[];
 void func_002BDB88(void);
-asm void func_001EB5A0(void) {
+asm void shGetEnemyEDBAttackPos(void) {
     addiu $sp, $sp, -256
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)

@@ -9,13 +9,13 @@ extern char D_010F17E3[];
 extern char D_010F1B80[];
 extern char D_010F6B98[];
 extern char D_010F6B9C[];
-void func_0019BB40(void);
-void func_001BDA30(void);
-void func_00206960(void);
-void func_00207E20(void);
-void func_00287220(void);
-void func_00287330(void);
-void func_00287670(void);
+void BgmPageSet(void);
+void DramaDemoNumber(void);
+void shGetDT(void);
+void sndGetSoundAryByCharaPos(void);
+void shSdCall(void);
+void shSdStat(void);
+void shSdTrack(void);
 void func_002984B8(void);
 asm void func_0019B0A0(void) {
     addiu $sp, $sp, -48
@@ -52,7 +52,7 @@ asm void func_0019B0A0(void) {
     paddub $a1, $zero, $zero
     paddub $a2, $zero, $zero
     paddub $a3, $zero, $zero
-    jal func_00287220
+    jal shSdCall
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F6B88) */
     .word 0x8C246B88 /* lw $a0, %lo(D_010F6B88)($at) */
@@ -61,7 +61,7 @@ asm void func_0019B0A0(void) {
     paddub $a1, $zero, $zero
     paddub $a2, $zero, $zero
     paddub $a3, $zero, $zero
-    jal func_00287220
+    jal shSdCall
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F6B84) */
     .word 0x8C226B84 /* lw $v0, %lo(D_010F6B84)($at) */
@@ -73,7 +73,7 @@ asm void func_0019B0A0(void) {
     .word 0x8C226B88 /* lw $v0, %lo(D_010F6B88)($at) */
     .word 0x1040002D /* beqz $v0, .L0019B230 */
     nop
-    jal func_00287330
+    jal shSdStat
     nop
     andi $v0, $v0, 0xF
     .word 0x14400028 /* bnez $v0, .L0019B230 */
@@ -97,14 +97,14 @@ asm void func_0019B0A0(void) {
     mfc1 $a1, $f0
     paddub $a2, $zero, $zero
     paddub $a3, $zero, $zero
-    jal func_00287220
+    jal shSdCall
     nop
     paddub $s0, $zero, $zero
     .word 0x10000006 /* b .L0019B208 */
     nop
     addiu $a0, $s0, 0x1
     paddub $a1, $zero, $zero
-    jal func_00287670
+    jal shSdTrack
     nop
     addiu $s0, $s0, 0x1
     slti $v0, $s0, 0x7
@@ -151,7 +151,7 @@ asm void func_0019B0A0(void) {
     lui $v0, (0x42480000 >> 16)
     .word 0x3C01010F /* lui $at, %hi(D_010F17D0) */
     .word 0xAC2217D0 /* sw $v0, %lo(D_010F17D0)($at) */
-    jal func_0019BB40
+    jal BgmPageSet
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F17D4) */
     .word 0xAC2217D4 /* sw $v0, %lo(D_010F17D4)($at) */
@@ -182,7 +182,7 @@ asm void func_0019B0A0(void) {
     nop
     .word 0x3C02010F /* lui $v0, %hi(D_010F17B0) */
     .word 0x244417B0 /* addiu $a0, $v0, %lo(D_010F17B0) */
-    jal func_00207E20
+    jal sndGetSoundAryByCharaPos
     nop
     paddub $s0, $zero, $zero
     .word 0x10000073 /* b .L0019B518 */
@@ -321,7 +321,7 @@ asm void func_0019B0A0(void) {
     lui $v0, (0x42480000 >> 16)
     .word 0x3C01010F /* lui $at, %hi(D_010F16B0) */
     .word 0xAC2216B0 /* sw $v0, %lo(D_010F16B0)($at) */
-    jal func_0019BB40
+    jal BgmPageSet
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F16B4) */
     .word 0xAC2216B4 /* sw $v0, %lo(D_010F16B4)($at) */
@@ -337,7 +337,7 @@ asm void func_0019B0A0(void) {
     nop
     .word 0x3C02010F /* lui $v0, %hi(D_010F1690) */
     .word 0x24441690 /* addiu $a0, $v0, %lo(D_010F1690) */
-    jal func_00207E20
+    jal sndGetSoundAryByCharaPos
     nop
     paddub $s0, $zero, $zero
     .word 0x1000009B /* b .L0019B858 */
@@ -362,7 +362,7 @@ asm void func_0019B0A0(void) {
     sw $a0, 0x0($v0)
     .word 0x10000015 /* b .L0019B698 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     sll $a0, $s0, 3
     .word 0x3C02010F /* lui $v0, %hi(D_010F6B98 + 0x1) */
@@ -409,7 +409,7 @@ asm void func_0019B0A0(void) {
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $a1, $f0
     addiu $a0, $s0, 0x1
-    jal func_00287670
+    jal shSdTrack
     nop
     .word 0x1000004A /* b .L0019B850 */
     nop
@@ -431,7 +431,7 @@ asm void func_0019B0A0(void) {
     sw $zero, 0x0($v0)
     .word 0x10000014 /* b .L0019B7C8 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     sll $a0, $s0, 3
     .word 0x3C02010F /* lui $v0, %hi(D_010F6B98 + 0x2) */
@@ -475,7 +475,7 @@ asm void func_0019B0A0(void) {
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $a1, $f0
     addiu $a0, $s0, 0x1
-    jal func_00287670
+    jal shSdTrack
     nop
     nop
     addiu $s0, $s0, 0x1
@@ -509,7 +509,7 @@ asm void func_0019B0A0(void) {
     mtc1 $v1, $f20
     .word 0x1000005A /* b .L0019BA30 */
     nop
-    jal func_001BDA30
+    jal DramaDemoNumber
     nop
     addiu $v1, $zero, 0x61
     .word 0x10430053 /* beq $v0, $v1, .L0019BA28 */
@@ -604,7 +604,7 @@ asm void func_0019B0A0(void) {
     nop
     .word 0x4501001B /* bc1t .L0019BAB0 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x40000000 >> 16)
     mtc1 $v0, $f1
@@ -626,7 +626,7 @@ asm void func_0019B0A0(void) {
     addiu $a0, $zero, 0x3FC
     paddub $a2, $zero, $zero
     paddub $a3, $zero, $zero
-    jal func_00287220
+    jal shSdCall
     nop
     .word 0x1000001D /* b .L0019BB20 */
     nop
@@ -634,7 +634,7 @@ asm void func_0019B0A0(void) {
     nop
     .word 0x45000019 /* bc1f .L0019BB20 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x40000000 >> 16)
     mtc1 $v0, $f1
@@ -656,7 +656,7 @@ asm void func_0019B0A0(void) {
     addiu $a0, $zero, 0x3FC
     paddub $a2, $zero, $zero
     paddub $a3, $zero, $zero
-    jal func_00287220
+    jal shSdCall
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

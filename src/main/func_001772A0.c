@@ -1,5 +1,5 @@
 /* spkDmaWaitfromSPR (src/Fog/spack.c, beta debug symbols, fill) */
-void func_001772A0(int a0) {
+void spkDmaWaitfromSPR(int a0) {
     int i = 0;
 
     if (a0 == 0) {

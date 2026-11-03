@@ -2,14 +2,14 @@
 /* enMoveExec (src/Enemy/en_common.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0058B300[];
-void func_00147A30(void);
-void func_00147AB0(void);
+void enSetRotFloor(void);
+void enSetHitColumn(void);
 void func_001490E0(void);
-void func_0014B5E0(void);
-void func_001751B0(void);
-void func_001755D0(void);
-void func_00206960(void);
-asm void func_00147290(void) {
+void enCheckForbiddenArea(void);
+void shAngleRegulate(void);
+void shRotVectorY(void);
+void shGetDT(void);
+asm void enMoveExec(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -18,7 +18,7 @@ asm void func_00147290(void) {
     swc1 $f21, 0x4($sp)
     swc1 $f20, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x41F00000 >> 16)
     mtc1 $v0, $f1
@@ -29,14 +29,14 @@ asm void func_00147290(void) {
     .word 0x10400004 /* beqz $v0, .L001472E4 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00147A30
+    jal enSetRotFloor
     nop
     lwc1 $f20, 0x74($s0)
     lw $v0, 0x20($s0)
     addiu $s1, $v0, 0x30
     lwc1 $f0, 0x30($v0)
     sub.s $f12, $f20, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lui $v0, (0x3DB2B8C2 >> 16)
     ori $v0, $v0, (0x3DB2B8C2 & 0xFFFF)
@@ -59,7 +59,7 @@ asm void func_00147290(void) {
     lwc1 $f0, 0x0($s1)
     add.s $f20, $f0, $f2
     mov.s $f12, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x0($s1)
     lwc1 $f20, 0x78($s0)
@@ -68,7 +68,7 @@ asm void func_00147290(void) {
     addiu $s1, $v0, 0x8
     lwc1 $f0, 0x38($v1)
     sub.s $f12, $f20, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lui $v0, (0x3DB2B8C2 >> 16)
     ori $v0, $v0, (0x3DB2B8C2 & 0xFFFF)
@@ -91,7 +91,7 @@ asm void func_00147290(void) {
     lwc1 $f0, 0x0($s1)
     add.s $f20, $f0, $f2
     mov.s $f12, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x0($s1)
     lwc1 $f20, 0x7C($s0)
@@ -240,7 +240,7 @@ asm void func_00147290(void) {
     addiu $v0, $v0, 0xE0
     lq $t7, 0x0($v1)
     sq $t7, 0x0($v0)
-    jal func_00206960
+    jal shGetDT
     nop
     addiu $v1, $sp, 0x40
     addiu $v0, $s0, 0x40
@@ -278,7 +278,7 @@ asm void func_00147290(void) {
     lw $v0, 0x20($s0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x34($v0)
-    jal func_001755D0
+    jal shRotVectorY
     nop
     addiu $v1, $sp, 0x40
     addiu $v0, $sp, 0x50
@@ -333,7 +333,7 @@ asm void func_00147290(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
     mov.s $f12, $f20
-    jal func_0014B5E0
+    jal enCheckForbiddenArea
     nop
     lw $v0, 0x20($s0)
     addiu $v1, $v0, 0x20
@@ -486,7 +486,7 @@ asm void func_00147290(void) {
     sqc2 $vf4, 0x0($v1)
     sq $zero, 0x40($s0)
     paddub $a0, $s0, $zero
-    jal func_00147AB0
+    jal enSetHitColumn
     nop
     lq $ra, 0x30($sp)
     lq $s1, 0x20($sp)

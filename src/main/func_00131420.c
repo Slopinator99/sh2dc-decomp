@@ -3,6 +3,6 @@
 
 extern unsigned short D_0064FDB8[];
 
-unsigned short func_00131420(int i) {
+unsigned short sh2gfw_get_ModelChangeTB(int i) {
     return D_0064FDB8[i];
 }

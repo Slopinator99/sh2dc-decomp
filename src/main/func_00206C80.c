@@ -5,15 +5,15 @@ typedef struct W {
     float b;
 } W;
 
-extern volatile W *D_011C1900;
+extern volatile W *pmaria_sub_status_flag;
 extern volatile float D_011C1C7C;
 extern volatile float D_011C1C80;
-void func_00206AB0();
-void func_00120270();
+void HumanMARFunction();
+void shCharacterSetFunction();
 
-void func_00206C80(W *a0) {
-    func_00120270(a0, func_00206AB0);
-    D_011C1900 = a0;
-    D_011C1900->a = D_011C1C7C;
-    D_011C1900->b = D_011C1C80;
+void shCharacterSetHumanMARLow(W *a0) {
+    shCharacterSetFunction(a0, HumanMARFunction);
+    pmaria_sub_status_flag = a0;
+    pmaria_sub_status_flag->a = D_011C1C7C;
+    pmaria_sub_status_flag->b = D_011C1C80;
 }

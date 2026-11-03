@@ -8,7 +8,7 @@ typedef struct S {
 
 extern S D_003FFAC4;
 
-int func_00117D80(void) {
+int PlayerCheckLturn180(void) {
     S *p = &D_003FFAC4;
 
     if (p->b2 != 0) {

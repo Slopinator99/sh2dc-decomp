@@ -13,18 +13,18 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 extern M2C_UNK D_01148FC0;
-extern s32 D_0116906C;
+extern s32 oddeven;
 extern s16 D_01169082;
 extern s16 D_01169084;
 extern s16 D_011699EC;
 
-void func_001C3DB0(void) {
+void fontPushButton(void) {
     if (M2C_FIELD(&D_01148FC0, s16 *, 0x200C4) == 4) {
         D_01169084 = 5;
         D_011699EC = 0;
         return;
     }
-    if (((M2C_FIELD(&D_01148FC0, s16 *, 0x200C4) & 7) != 2) && !(D_0116906C & 0x10)) {
+    if (((M2C_FIELD(&D_01148FC0, s16 *, 0x200C4) & 7) != 2) && !(oddeven & 0x10)) {
         D_01169082 = 0;
     }
 }

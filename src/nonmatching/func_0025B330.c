@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 extern f32 D_002D6E14;
 
-f32 func_0025B330(void) {
+f32 HH_ClassWrapper_FogParameter_A_Get(void) {
     return M2C_ERROR(/* unknown instruction: msub.s $f1, $f2, $f0 */) / (M2C_ERROR(/* unknown instruction: mula.s $f3, $f0 */) - D_002D6E14);
 }

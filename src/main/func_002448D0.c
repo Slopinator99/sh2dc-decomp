@@ -4,7 +4,7 @@ extern char D_011F6568[];
 extern char D_011F6550[];
 extern char D_011F6560[];
 
-void func_002448D0(int a0) {
+void BgCharaDelSlot(int a0) {
     int t1;
     int t2;
     t1 = *(int *)((D_011F6558 + (a0 << 2)));

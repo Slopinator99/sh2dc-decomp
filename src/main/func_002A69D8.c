@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 extern M2C_UNK D_003B0870;
 
-s32 func_002A69D8(u32 arg0) {
+s32 EvProgGetShotgun(u32 arg0) {
     if (arg0 < 0xA) {
         return ((s32 *)&D_003B0870)[arg0];
     }

@@ -17,10 +17,10 @@ M2C_UNK func_0017C6F0();
 M2C_UNK func_0017C710();
 M2C_UNK func_00196110();
 M2C_UNK func_00196130();
-M2C_UNK func_0019BCE0();
+M2C_UNK SeMasterVolumeChange();
 M2C_UNK func_001D1380();
 M2C_UNK func_0024CF40();
-M2C_UNK func_00287220();
+M2C_UNK shSdCall();
 extern u8 D_012361E4;
 extern u8 D_01236256;
 extern s8 D_01236257;
@@ -37,19 +37,19 @@ void func_002381B0(void) {
     }
     switch (D_0123625B) {
     case 0:
-        func_00287220(0x3ED, 0, 0, 0);
-        func_00287220(0x411, 0, 0, 0);
+        shSdCall(0x3ED, 0, 0, 0);
+        shSdCall(0x411, 0, 0, 0);
         break;
     case 1:
-        func_00287220(0x3ED, 0, 0, 0);
-        func_00287220(0x410, 0, 0, 0);
+        shSdCall(0x3ED, 0, 0, 0);
+        shSdCall(0x410, 0, 0, 0);
         break;
     default:
-        func_00287220(0x3EE, 0, 0, 0);
-        func_00287220(0x411, 0, 0, 0);
+        shSdCall(0x3EE, 0, 0, 0);
+        shSdCall(0x411, 0, 0, 0);
         break;
     }
-    func_0019BCE0();
+    SeMasterVolumeChange();
     func_0017BCE0(D_01236256);
     func_0024CF40(D_0123625F);
     if (D_0123626B == 1) {

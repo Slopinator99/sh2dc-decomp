@@ -1,10 +1,10 @@
 /* enTYUCheckUnderWall (src/Enemy/en_tyu.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0013BC60(void);
+void clCheckHitEyesOnlyWall(void);
 void func_00145A10(void);
-void func_001751B0(void);
-void func_001755A0(void);
-asm void func_0016D020(void) {
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+asm void enTYUCheckUnderWall(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -18,7 +18,7 @@ asm void func_0016D020(void) {
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x50
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s1)
     addiu $v0, $v0, 0x20
@@ -36,7 +36,7 @@ asm void func_0016D020(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a2)
     paddub $a0, $s0, $zero
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x1
@@ -92,7 +92,7 @@ asm void func_0016D020(void) {
     mtc1 $v0, $f0
     nop
     add.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x28($s1)
     swc1 $f0, 0x24($s1)

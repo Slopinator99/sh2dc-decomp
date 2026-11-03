@@ -13,25 +13,25 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00175B70();
-M2C_UNK func_00182BC0();
-M2C_UNK func_00221BF0();
+M2C_UNK shQzero();
+M2C_UNK sh2gfw_Delete_Model_from_CharaID();
+M2C_UNK CharaDataInfoFreeSub();
 
-void func_00221B00(s8 *arg0, s32 arg1) {
+void CharaDataInfoFree(s8 *arg0, s32 arg1) {
     if ((M2C_FIELD(arg0, s32 *, 4) != 0) && (arg1 & 1)) {
-        func_00221BF0(arg0 + 4);
+        CharaDataInfoFreeSub(arg0 + 4);
     }
     if ((M2C_FIELD(arg0, s32 *, 0x10) != 0) && (arg1 & 2)) {
-        func_00221BF0(arg0 + 0x10);
+        CharaDataInfoFreeSub(arg0 + 0x10);
     }
     if ((M2C_FIELD(arg0, s32 *, 0x1C) != 0) && (arg1 & 4)) {
-        func_00221BF0(arg0 + 0x1C);
+        CharaDataInfoFreeSub(arg0 + 0x1C);
     }
     if ((M2C_FIELD(arg0, s32 *, 0x28) != 0) && (arg1 & 8)) {
-        func_00221BF0(arg0 + 0x28);
+        CharaDataInfoFreeSub(arg0 + 0x28);
     }
     if (arg1 == 0xF) {
-        func_00182BC0(M2C_FIELD(arg0, s16 *, 2));
-        func_00175B70(arg0, 0x34);
+        sh2gfw_Delete_Model_from_CharaID(M2C_FIELD(arg0, s16 *, 2));
+        shQzero(arg0, 0x34);
     }
 }

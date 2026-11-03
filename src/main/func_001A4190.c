@@ -1,8 +1,8 @@
 /* vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0019C9D0(void);
-void func_001A5D60(void);
-asm void func_001A4190(void) {
+void vbApplyMatrixWithoutTr(void);
+void vwVectorToAngle(void);
+asm void vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x60($sp)
     sq $s4, 0x50($sp)
@@ -27,11 +27,11 @@ asm void func_001A4190(void) {
     swc1 $f0, 0x74($sp)
     paddub $a1, $s2, $zero
     paddub $a2, $a0, $zero
-    jal func_0019C9D0
+    jal vbApplyMatrixWithoutTr
     nop
     paddub $a0, $s4, $zero
     addiu $a1, $sp, 0x70
-    jal func_001A5D60
+    jal vwVectorToAngle
     nop
     addiu $a0, $sp, 0x70
     lqc2 $vf4, 0x0($s0)
@@ -43,11 +43,11 @@ asm void func_001A4190(void) {
     swc1 $f0, 0x74($sp)
     paddub $a1, $s2, $zero
     paddub $a2, $a0, $zero
-    jal func_0019C9D0
+    jal vbApplyMatrixWithoutTr
     nop
     paddub $a0, $s3, $zero
     addiu $a1, $sp, 0x70
-    jal func_001A5D60
+    jal vwVectorToAngle
     nop
     lq $ra, 0x60($sp)
     lq $s4, 0x50($sp)

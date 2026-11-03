@@ -1,20 +1,20 @@
 /* enBOSCtrlAttack (src/Enemy/en_bos.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00143500(void);
-void func_00143520(void);
+void enBOSResetSpeed(void);
+void enBOSCheckDamage(void);
 void func_00143BA0(void);
-void func_001453F0(void);
-void func_00145690(void);
-void func_001456D0(void);
-void func_00145750(void);
-void func_00145790(void);
+void enResetDamage(void);
+void enAttackStart(void);
+void enAttackCheck(void);
+void enAttackCheckHug(void);
+void enCheckHuggedPlayer(void);
 void func_00145A10(void);
-void func_00145BB0(void);
-void func_00145EA0(void);
-void func_00145F50(void);
-void func_00145F70(void);
-void func_001755A0(void);
-asm void func_00142D10(void) {
+void enGetPlayerAngle(void);
+void enCheckDeadPlayer(void);
+void enFlagSetCritical(void);
+void enFlagResetCritical(void);
+void shSinCosV_Scale(void);
+asm void enBOSCtrlAttack(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -27,17 +27,17 @@ asm void func_00142D10(void) {
     nop
     .word 0x4501001B /* bc1t .L00142DA8 */
     nop
-    jal func_00145790
+    jal enCheckHuggedPlayer
     nop
     .word 0x10400006 /* beqz $v0, .L00142D64 */
     nop
     paddub $a0, $s0, $zero
-    jal func_001453F0
+    jal enResetDamage
     nop
     .word 0x10000012 /* b .L00142DA8 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00143520
+    jal enBOSCheckDamage
     nop
     addiu $v1, $zero, 0x2
     .word 0x1043000A /* beq $v0, $v1, .L00142DA0 */
@@ -74,13 +74,13 @@ asm void func_00142D10(void) {
     jal func_00143BA0
     nop
     paddub $a0, $s0, $zero
-    jal func_00145690
+    jal enAttackStart
     nop
     lw $v0, 0x10($s0)
     ori $v0, $v0, 0x8000
     sw $v0, 0x10($s0)
     paddub $a0, $s0, $zero
-    jal func_00145F50
+    jal enFlagSetCritical
     nop
     addiu $v1, $zero, 0x2
     sw $v1, 0xEC($s0)
@@ -90,14 +90,14 @@ asm void func_00142D10(void) {
     .word 0x10000075 /* b .L00143008 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145BB0
+    jal enGetPlayerAngle
     nop
     lui $v0, (0x44098000 >> 16)
     ori $v0, $v0, (0x44098000 & 0xFFFF)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x20
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
     jal func_00145A10
@@ -118,7 +118,7 @@ asm void func_00142D10(void) {
     sw $zero, 0x44($s0)
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x41
-    jal func_001456D0
+    jal enAttackCheck
     nop
     lw $a0, 0x14($s0)
     addiu $v1, $zero, -1
@@ -141,7 +141,7 @@ asm void func_00142D10(void) {
     jal func_00143BA0
     nop
     paddub $a0, $s0, $zero
-    jal func_00145690
+    jal enAttackStart
     nop
     lb $v1, 0x3($s0)
     addiu $v1, $v1, 0x1
@@ -168,13 +168,13 @@ asm void func_00142D10(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x42
-    jal func_00145750
+    jal enAttackCheckHug
     nop
-    jal func_00145790
+    jal enCheckHuggedPlayer
     nop
     .word 0x10400005 /* beqz $v0, .L00142F9C */
     nop
-    jal func_00145EA0
+    jal enCheckDeadPlayer
     nop
     .word 0x1040001C /* beqz $v0, .L00143008 */
     nop
@@ -200,10 +200,10 @@ asm void func_00142D10(void) {
     and $v0, $v1, $v0
     sw $v0, 0x10($s0)
     paddub $a0, $s0, $zero
-    jal func_00145F70
+    jal enFlagResetCritical
     nop
     paddub $a0, $s0, $zero
-    jal func_00143500
+    jal enBOSResetSpeed
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

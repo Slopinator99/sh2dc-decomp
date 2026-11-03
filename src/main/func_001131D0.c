@@ -3,11 +3,11 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003FF950[];
 extern char D_003FF960[];
-void func_001075E0(void);
-void func_0013B9F0(void);
-void func_00175440(void);
-void func_001754F0(void);
-asm void func_001131D0(void) {
+void player_flg_off(void);
+void clCheckHitEyes(void);
+void shSinF(void);
+void shCosF(void);
+asm void PlayerCheckStraightLine(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -43,14 +43,14 @@ asm void func_001131D0(void) {
     .word 0x3C010040 /* lui $at, %hi(D_003FF7D0) */
     .word 0xE435F7D0 /* swc1 $f21, %lo(D_003FF7D0)($at) */
     mov.s $f12, $f21
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f1, $f20, $f0
     lwc1 $f0, 0x30($sp)
     add.s $f0, $f0, $f1
     swc1 $f0, 0x40($sp)
     mov.s $f12, $f21
-    jal func_001754F0
+    jal shCosF
     nop
     mul.s $f1, $f20, $f0
     lwc1 $f0, 0x38($sp)
@@ -64,7 +64,7 @@ asm void func_001131D0(void) {
     addiu $a2, $sp, 0x30
     addiu $a3, $sp, 0x40
     paddub $t0, $zero, $zero
-    jal func_0013B9F0
+    jal clCheckHitEyes
     nop
     lwc1 $f1, 0x24($s0)
     lui $v0, (0xC3160000 >> 16)
@@ -75,13 +75,13 @@ asm void func_001131D0(void) {
     lui $v0, (0xBF060A92 >> 16)
     ori $v0, $v0, (0xBF060A92 & 0xFFFF)
     mtc1 $v0, $f12
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f20, $f20, $f0
     lui $v0, (0xBF060A92 >> 16)
     ori $v0, $v0, (0xBF060A92 & 0xFFFF)
     mtc1 $v0, $f12
-    jal func_001754F0
+    jal shCosF
     nop
     nop
     nop
@@ -99,7 +99,7 @@ asm void func_001131D0(void) {
     addiu $a2, $sp, 0x30
     addiu $a3, $sp, 0x40
     paddub $t0, $zero, $zero
-    jal func_0013B9F0
+    jal clCheckHitEyes
     nop
     lw $v1, 0x190($s0)
     addiu $a0, $zero, 0x1
@@ -181,7 +181,7 @@ asm void func_001131D0(void) {
     .word 0x3C020040 /* lui $v0, %hi(D_003FF804) */
     .word 0x2444F804 /* addiu $a0, $v0, %lo(D_003FF804) */
     lui $a1, (0x20000 >> 16)
-    jal func_001075E0
+    jal player_flg_off
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

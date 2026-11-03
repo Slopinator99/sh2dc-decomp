@@ -1,5 +1,5 @@
 /* fog_part_obj (src/Fog/fog.c, beta debug symbols, gap) */
-asm void func_001717C0(void) {
+asm void fog_part_obj(void) {
     lui $v1, (0x70000000 >> 16)
     ori $a0, $v1, (0x70003F00 & 0xFFFF)
     .word 0x3C01005C /* lui $at, %hi(D_005BA3EA) */

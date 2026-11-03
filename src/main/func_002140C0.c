@@ -5,7 +5,7 @@ int func_001E9DF0();
 int func_001E9E20();
 int func_002BD040();
 
-void func_002140C0(void) {
+void ps2ScfInit(void) {
     int t1;
     int c1;
     int c2;

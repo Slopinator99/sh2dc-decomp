@@ -10,7 +10,7 @@ extern int D_003FFC44;
 extern int D_003FFC48;
 extern int D_003FFC68;
 
-void func_0025DAD0(int a0) {
+void BoatPlayerCheckSetParameterPhase1(int a0) {
     *(int *)(a0 + 600) = 0;
     *(int *)(a0 + 596) = 0;
     *(int *)(a0 + 592) = 0;

@@ -3,6 +3,6 @@
 
 extern unsigned short D_002D6DD0;
 
-int func_001849B0(void) {
+int sh2gfw_Get_NightOrDay(void) {
     return D_002D6DD0 - 1;
 }

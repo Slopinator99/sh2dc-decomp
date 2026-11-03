@@ -1,8 +1,8 @@
 /* sh2gfw_get_VuOffset (src/GFW/sh2gfw_packetVU.c, beta debug symbols, exact) */
 #include "common.h"
 
-extern char D_002D6EFC[];
+extern char Vuchange_LightTable[];
 
-unsigned short func_001869C0(int i) {
-    return *(unsigned short *)(D_002D6EFC + (i >> 1) * 16);
+unsigned short sh2gfw_get_VuOffset(int i) {
+    return *(unsigned short *)(Vuchange_LightTable + (i >> 1) * 16);
 }

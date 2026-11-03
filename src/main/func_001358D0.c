@@ -3,7 +3,7 @@
 extern int D_004C59A8;
 extern char D_004C5920[];
 extern char D_004C5924[];
-void func_001358D0(int v)
+void clAddDynamicFloor(int v)
 {
   int off = D_004C59A8 * 68;
   int *c;

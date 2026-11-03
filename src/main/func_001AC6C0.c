@@ -1,7 +1,7 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0017B890(void);
-void func_001A61B0(void);
+void sh2gde_getspotParams_for_Shadow(void);
+void vwGetViewPosition(void);
 asm void func_001AC6C0(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x0($sp)
@@ -27,10 +27,10 @@ asm void func_001AC6C0(void) {
     addiu $a0, $sp, 0x10
     addiu $a1, $sp, 0x20
     addiu $a2, $sp, 0x30
-    jal func_0017B890
+    jal sh2gde_getspotParams_for_Shadow
     nop
     addiu $a0, $sp, 0x80
-    jal func_001A61B0
+    jal vwGetViewPosition
     nop
     sw $zero, 0x74($sp)
     sw $zero, 0x14($sp)

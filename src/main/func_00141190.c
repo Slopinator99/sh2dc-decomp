@@ -1,5 +1,5 @@
 /* GetGunSmokeObjectSize (src/Effect/ef_stage.c, beta debug symbols, fill) */
-void func_00141190(int a0, float *a1, float *a2) {
+void GetGunSmokeObjectSize(int a0, float *a1, float *a2) {
     switch (a0) {
     case 2:
         *a1 = 180.0f;

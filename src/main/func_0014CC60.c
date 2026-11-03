@@ -1,8 +1,8 @@
 /* CFLAGS: -O0 */
 /* enDrawColumn (src/Enemy/en_draw.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001755D0(void);
-asm void func_0014CC60(void) {
+void shRotVectorY(void);
+asm void enDrawColumn(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x40($sp)
     sq $s2, 0x30($sp)
@@ -30,7 +30,7 @@ asm void func_0014CC60(void) {
     swc1 $f0, 0x60($sp)
     paddub $a1, $a0, $zero
     mov.s $f12, $f20
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lwc1 $f0, 0x68($sp)
     .word 0x3C010059 /* lui $at, %hi(D_0058B340) */
@@ -90,7 +90,7 @@ asm void func_0014CC60(void) {
     swc1 $f0, 0x68($sp)
     paddub $a1, $a0, $zero
     mov.s $f12, $f20
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lwc1 $f0, 0x68($sp)
     .word 0x3C010059 /* lui $at, %hi(D_0058B340) */
@@ -150,7 +150,7 @@ asm void func_0014CC60(void) {
     swc1 $f0, 0x68($sp)
     paddub $a1, $a0, $zero
     mov.s $f12, $f20
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lwc1 $f0, 0x68($sp)
     .word 0x3C010059 /* lui $at, %hi(D_0058B340) */
@@ -210,7 +210,7 @@ asm void func_0014CC60(void) {
     swc1 $f0, 0x60($sp)
     paddub $a1, $a0, $zero
     mov.s $f12, $f20
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lwc1 $f0, 0x68($sp)
     .word 0x3C010059 /* lui $at, %hi(D_0058B340) */

@@ -1,7 +1,7 @@
 /* proceedAudio (src/movie/pss_main.c, beta debug symbols, exact) */
-extern char D_01223380[];
-extern void func_0027E030(void *);
+extern char audioDec[];
+extern void audioDecSendToIOP(void *);
 
-void func_00281AA0(void) {
-    func_0027E030((void *)D_01223380);
+void proceedAudio(void) {
+    audioDecSendToIOP((void *)audioDec);
 }

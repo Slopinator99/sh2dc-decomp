@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-f32 func_0025B3D0(void) {
+f32 HH_ClassWrapper_Float_Clamp(void) {
     M2C_ERROR(/* unknown instruction: max.s $f12, $f12, $f13 */);
     return M2C_ERROR(/* unknown instruction: min.s $f12, $f12, $f14 */);
 }

@@ -1,5 +1,5 @@
-void func_0017BB30(void);
+void sh2gde_getCameraDir(void);
 
 void func_0025B290(void) {
-    func_0017BB30();
+    sh2gde_getCameraDir();
 }

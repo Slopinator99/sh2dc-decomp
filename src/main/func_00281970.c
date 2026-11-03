@@ -1,8 +1,8 @@
 /* defMain (src/movie/pss_main.c, beta debug symbols, exact) */
-void func_00281460();
+void switchThread();
 
-void func_00281970(void) {
+void defMain(void) {
     for (;;) {
-        func_00281460();
+        switchThread();
     }
 }

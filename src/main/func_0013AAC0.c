@@ -7,8 +7,8 @@ extern char D_004C68C0[];
 extern char D_004C6920[];
 extern char D_004C6992[];
 extern char D_004CA0C0[];
-void func_00134540(void);
-asm void func_0013AAC0(void) {
+void clCheckSubLineToColumnPlus(void);
+asm void clCheckHitThrustGunVectorCharacter(void) {
     addiu $sp, $sp, -192
     sq $ra, 0x60($sp)
     sq $s4, 0x50($sp)
@@ -53,7 +53,7 @@ asm void func_0013AAC0(void) {
     addiu $a0, $sp, 0x70
     paddub $a1, $s4, $zero
     paddub $a2, $s3, $zero
-    jal func_00134540
+    jal clCheckSubLineToColumnPlus
     nop
     .word 0x1040003A /* beqz $v0, .L0013AC70 */
     nop

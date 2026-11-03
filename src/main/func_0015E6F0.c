@@ -6,11 +6,11 @@ typedef struct F5 {
 extern F5 D_002D3A20;
 extern int D_0058B338;
 
-int func_00144AD0();
+int enGetMode();
 
-float func_0015E6F0(void) {
+float enNSEGetRotSpeed(void) {
     F5 t = D_002D3A20;
-    float v = t.f[func_00144AD0()];
+    float v = t.f[enGetMode()];
 
     if (D_0058B338 == 3) {
         v *= 0.5f;

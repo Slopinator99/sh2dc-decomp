@@ -1,12 +1,12 @@
 /* fogMoveObj (src/Fog/fog.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00170510(void);
-asm void func_00170300(void) {
+void fogGetObj(void);
+asm void fogMoveObj(void) {
     addiu $sp, $sp, -32
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a1, $zero
-    jal func_00170510
+    jal fogGetObj
     nop
     .word 0x1040000C /* beqz $v0, .L0017034C */
     nop

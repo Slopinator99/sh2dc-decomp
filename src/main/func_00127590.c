@@ -1,10 +1,10 @@
 /* ktVif1Init (src/Chacter_Draw/vifot/sh_kt_vif1.c, beta debug symbols, exact) */
-extern int D_00420000;
+extern int vif1_work;
 
 void func_00298670(int *, int, int);
-int func_002A69D8(int);
+int EvProgGetShotgun(int);
 
-void func_00127590(void) {
-    func_00298670(&D_00420000, 0, 4);
-    D_00420000 = func_002A69D8(1);
+void ktVif1Init(void) {
+    func_00298670(&vif1_work, 0, 4);
+    vif1_work = EvProgGetShotgun(1);
 }

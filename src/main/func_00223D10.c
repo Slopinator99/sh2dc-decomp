@@ -1,7 +1,7 @@
 /* enARMSetHandPos (src/Enemy/en_arm.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00223D70(void);
-asm void func_00223D10(void) {
+void enARMGetHandPos(void);
+asm void enARMSetHandPos(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -9,7 +9,7 @@ asm void func_00223D10(void) {
     paddub $a2, $a1, $zero
     addiu $a0, $sp, 0x20
     paddub $a1, $s0, $zero
-    jal func_00223D70
+    jal enARMGetHandPos
     nop
     lw $v1, 0x20($s0)
     addiu $a1, $v1, 0x20

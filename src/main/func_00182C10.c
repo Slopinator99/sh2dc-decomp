@@ -6,7 +6,7 @@ extern char *D_0064FD80;
 extern char D_00655C80[];
 extern char D_00651C80[];
 
-void func_00182C10(void) {
+void sh2gfw_kari_clear_LM(void) {
     D_0064FD70 = 0;
     D_0064FD7C = D_00655C80;
     D_0064FD74 = 0;

@@ -5,11 +5,11 @@ typedef struct S {
     char a;
 } S;
 
-S *func_00181740();
+S *sh2gfw_Get_FilterCommandParams();
 int func_002C1C60(float);
 
 void func_00181510(void) {
-    S *p = func_00181740();
+    S *p = sh2gfw_Get_FilterCommandParams();
 
     p->a = func_002C1C60(0.5f * (float)p->a);
     p->b = func_002C1C60(0.5f * (float)p->b);

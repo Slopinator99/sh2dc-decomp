@@ -15,17 +15,17 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-M2C_UNK func_00178EC0();
-M2C_UNK func_0018EFD0();
-M2C_UNK func_0018F3F0();
-M2C_UNK func_001A7260();
+M2C_UNK kari_DBG_print_junbi();
+M2C_UNK d1sSync();
+M2C_UNK d2sSync();
+M2C_UNK GSFilterExec4NextLoop();
 extern M2C_UNK D_01101BB0;
 extern s64 D_01101BB8;
-void func_001A6EB0(void)
+void draw_main_3dSYNC(void)
 {
-  func_001A7260(1);
-  func_0018F3F0(0, -1);
-  func_0018EFD0(0, -1);
+  GSFilterExec4NextLoop(1);
+  d2sSync(0, -1);
+  d1sSync(0, -1);
   D_01101BB8 = (*((volatile s32 *) 0x10000000)) & 0xFFFFFFFFu;
-  func_00178EC0(&D_01101BB8, &D_01101BB0);
+  kari_DBG_print_junbi(&D_01101BB8, &D_01101BB0);
 }

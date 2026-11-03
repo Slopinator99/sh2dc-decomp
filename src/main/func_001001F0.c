@@ -3,11 +3,11 @@ typedef struct Q4 {
     int v[4];
 } Q4;
 
-extern Q4 D_002D0200;
-void func_00100230();
+extern Q4 demo_status;
+void shCharacterStayModelExecNthParts();
 
-void func_001001F0(int a0, int a1) {
-    Q4 t = D_002D0200;
+void shCharacterStayModelExecItem(int a0, int a1) {
+    Q4 t = demo_status;
 
-    func_00100230(a0, &t, a1);
+    shCharacterStayModelExecNthParts(a0, &t, a1);
 }

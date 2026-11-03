@@ -1,6 +1,6 @@
 /* loadBgAll_Init (src/LoadBg/loadbg_all.c, beta debug symbols, exact) */
-void func_00262270(void);
+void loadBg2x2_CheckLoadWork(void);
 
-void func_00262F60(void) {
-    func_00262270();
+void loadBgAll_Init(void) {
+    loadBg2x2_CheckLoadWork();
 }

@@ -1,6 +1,6 @@
 extern int D_004C1280[];
 
-char *func_00132580(void) {
+char *sh2gfw_Get_ShadowLightPointer(void) {
     int i = D_004C1280[0] - 1;
 
     if (i < 0) {

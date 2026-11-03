@@ -1,6 +1,6 @@
 /* fontAllCenterOn (src/Font/font.c, beta debug symbols, exact) */
-extern unsigned int D_0116906C;
+extern unsigned int oddeven;
 
-void func_001C4330(void) {
-    D_0116906C |= 0x100;
+void fontAllCenterOn(void) {
+    oddeven |= 0x100;
 }

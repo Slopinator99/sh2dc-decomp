@@ -1,4 +1,4 @@
 /* enFlagResetMoved (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
-void func_00145EF0(void *p) { U32(PTR(p, 0x20), 0x170) &= ~1; }
+void enFlagResetMoved(void *p) { U32(PTR(p, 0x20), 0x170) &= ~1; }

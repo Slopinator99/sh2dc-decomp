@@ -1,6 +1,6 @@
 extern short D_00366520[];
 
-void func_001C9AF0(short *a0) {
+void shGameKeyGetAssign(short *a0) {
     int n;
     short *s;
 

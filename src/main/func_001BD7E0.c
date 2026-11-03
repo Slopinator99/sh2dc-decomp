@@ -1,9 +1,9 @@
 /* RotationToInterest (src/Event/demoview.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-asm void func_001BD7E0(void) {
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+asm void RotationToInterest(void) {
     addiu $sp, $sp, -160
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
@@ -26,17 +26,17 @@ asm void func_001BD7E0(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x8($s2)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x50
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x0($s2)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     addiu $a0, $sp, 0x50
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x4($s2)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $a0, $sp, 0x90
     sqc2 $vf0, 0x0($a0)

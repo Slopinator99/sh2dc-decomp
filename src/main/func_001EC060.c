@@ -17,7 +17,7 @@ extern int D_0123624C;
 extern char D_01236214[];
 extern char D_01236230[];
 
-void func_001EC060(void) {
+void PlayingInfoHotInit(void) {
     int a0;
     D_012361EA = 0;
     D_012361E8 = 0;

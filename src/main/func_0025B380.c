@@ -4,7 +4,7 @@ extern float D_002D6E14;
 extern float D_002D6E18;
 extern float D_002D6E1C;
 
-float func_0025B380(void) {
+float HH_ClassWrapper_FogParameter_B_Get(void) {
     float b = D_002D6E14;
     float a = D_002D6E10;
 

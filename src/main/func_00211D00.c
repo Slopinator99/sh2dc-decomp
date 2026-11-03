@@ -1,24 +1,24 @@
 /* CFLAGS: -O0 */
 /* enONICtrlBerserk (src/Enemy/en_oni.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_001453B0(void);
-void func_00146A70(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
+void enCheckDamage(void);
+void enCheckSpray(void);
+void enGetNearCharacter(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
 void func_00213170(void);
-void func_00213820(void);
+void enONICanSeeCharacter(void);
 void func_00213A60(void);
-void func_00213D60(void);
-void func_00213F20(void);
-asm void func_00211D00(void) {
+void enONIGetWalkSpeed(void);
+void enONIGetRotSpeed(void);
+asm void enONICtrlBerserk(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400010 /* beqz $v0, .L00211D60 */
     nop
@@ -28,7 +28,7 @@ asm void func_00211D00(void) {
     .word 0x14400060 /* bnez $v0, .L00211EB4 */
     nop
     paddub $a0, $s0, $zero
-    jal func_001453B0
+    jal enCheckSpray
     nop
     .word 0x10400006 /* beqz $v0, .L00211D60 */
     nop
@@ -47,21 +47,21 @@ asm void func_00211D00(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00213D60
+    jal enONIGetWalkSpeed
     nop
     paddub $a0, $s0, $zero
-    jal func_00146A70
+    jal enGetNearCharacter
     nop
     paddub $s1, $v0, $zero
     paddub $a0, $s0, $zero
     paddub $a1, $s1, $zero
-    jal func_00213820
+    jal enONICanSeeCharacter
     nop
     addiu $v1, $zero, 0x2
     .word 0x14430004 /* bne $v0, $v1, .L00211DE0 */
@@ -111,13 +111,13 @@ asm void func_00211D00(void) {
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x30
-    jal func_001486C0
+    jal enSetPath
     nop
-    jal func_00213F20
+    jal enONIGetRotSpeed
     nop
     addiu $a0, $s0, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v1, 0x20($s0)

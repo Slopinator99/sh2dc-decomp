@@ -4,7 +4,7 @@
 extern char D_005BA310[];
 extern char D_005BA330[];
 extern char D_005BA340[];
-asm void func_001727B0(void) {
+asm void fogSetLocalPosV(void) {
     lui $v1, (0x70003FE0 >> 16)
     ori $a2, $v1, (0x70003FF0 & 0xFFFF)
     ori $a1, $v1, (0x70003FE0 & 0xFFFF)

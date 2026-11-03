@@ -12,29 +12,29 @@ typedef struct S {
     int f320;
 } S;
 
-int func_0012A2F0(int);
-int func_0012A300(int);
+int Model3NSkeletons(int);
+int Model3SkeletonStructure(int);
 int func_001271D0(int, int);
-void func_00101990(void *, int);
-int func_0012AAD0(int);
-int func_0018ACA0(int);
-void func_0012AB10(int, int);
-void func_0011EB40(void *, int);
+void shCharacterAnimeSetSkelton(void *, int);
+int Model3WorkSize(int);
+int shCh_ASC_Malloc(int);
+void Model3InitWork(int, int);
+void shCharacterSetClusterAnimeWork(void *, int);
 
-void func_0011EBE0(S *a0, int a1) {
+void SCSetModel(S *a0, int a1) {
     if (a1 != 0) {
         if (a0->f280 == 0) {
-            int s0 = func_0012A2F0(a1);
-            int v = func_0012A300(a1);
+            int s0 = Model3NSkeletons(a1);
+            int v = Model3SkeletonStructure(a1);
 
-            func_00101990(&a0->f280, func_001271D0(s0, v));
+            shCharacterAnimeSetSkelton(&a0->f280, func_001271D0(s0, v));
             a0->fA0 = a0->f280;
         }
-        a0->f320 = func_0018ACA0(func_0012AAD0(a1));
-        func_0012AB10(a1, a0->f320);
+        a0->f320 = shCh_ASC_Malloc(Model3WorkSize(a1));
+        Model3InitWork(a1, a0->f320);
     }
     a0->f314 = a1;
     a0->f318 = a1;
     a0->f31C = a1;
-    func_0011EB40(a0, a0->f0);
+    shCharacterSetClusterAnimeWork(a0, a0->f0);
 }

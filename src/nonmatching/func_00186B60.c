@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void func_00186B60(long long *arg0) {
+void sh2gfw_allinit_lightenv(long long *arg0) {
     u32 var_a1;
 
     var_a1 = 0;

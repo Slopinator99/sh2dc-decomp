@@ -1,6 +1,6 @@
 /* lower_fall_2d (src/Chacter/m3_play_2d.c, beta debug symbols, exact) */
-void func_00205DF0(void);
+void upper_fall(void);
 
-void func_00115D50(void) {
-    func_00205DF0();
+void lower_fall_2d(void) {
+    upper_fall();
 }

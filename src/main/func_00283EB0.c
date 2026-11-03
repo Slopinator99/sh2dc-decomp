@@ -2,7 +2,7 @@
 extern short D_003A7EA0;
 extern float D_003A7EC0;
 
-float func_00283EB0(void) {
+float sh2gfw_Get_JmsGunLight(void) {
     if (D_003A7EA0 != 0) {
         return 0.075f;
     }

@@ -1,6 +1,6 @@
 /* Get_NowFakeSpotNum (src/GFW/sh2_DrawEnvData.c, beta debug symbols, exact) */
-extern int D_011F5C50;
+extern int NowDrawEnvData;
 
-int func_002411A0(void) {
-    return *(char *)(D_011F5C50 + 5);
+int Get_NowFakeSpotNum(void) {
+    return *(char *)(NowDrawEnvData + 5);
 }

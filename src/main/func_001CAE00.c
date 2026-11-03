@@ -1,12 +1,12 @@
 /* getopt_d (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
-extern int D_0058B530;
+extern int execEnv_debug_flag;
 extern char D_002D6DF0;
-int func_001CABE0();
+int getopt_int();
 
-void func_001CAE00(int a0) {
-    int v = func_001CABE0(a0, D_0058B530);
+void getopt_d(int a0) {
+    int v = getopt_int(a0, execEnv_debug_flag);
 
-    D_0058B530 = v;
+    execEnv_debug_flag = v;
     if (v & 0x20) {
         D_002D6DF0 = (4 - (v & 0xE)) >> 1;
     }

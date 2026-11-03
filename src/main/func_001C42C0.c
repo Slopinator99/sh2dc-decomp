@@ -3,7 +3,7 @@ extern short D_01169084;
 extern short D_01169A0E;
 extern short D_011699EC;
 
-int func_001C42C0(void) {
+int fontGetStatus(void) {
     if (D_01169084 == 5) {
         return D_01169A0E;
     }

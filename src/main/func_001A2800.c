@@ -1,10 +1,10 @@
 /* CFLAGS: -O0 */
 /* vcMakeBasicCamTgtMvVec (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175200(void);
-void func_00175580(void);
-void func_00206960(void);
-asm void func_001A2800(void) {
+void shAtanV(void);
+void shSinCosV(void);
+void shGetDT(void);
+asm void vcMakeBasicCamTgtMvVec(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x40($sp)
     sq $s2, 0x30($sp)
@@ -27,7 +27,7 @@ asm void func_001A2800(void) {
     mula.s $f20, $f20
     madd.s $f20, $f8, $f8
     .word 0x46140504 /* c1 0x140504 */
-    jal func_00175200
+    jal shAtanV
     nop
     c.lt.s $f20, $f21
     nop
@@ -42,7 +42,7 @@ asm void func_001A2800(void) {
     nop
     addiu $a0, $sp, 0x60
     mov.s $f12, $f0
-    jal func_00175580
+    jal shSinCosV
     nop
     addiu $v0, $sp, 0x60
     mfc1 $t7, $f21
@@ -50,7 +50,7 @@ asm void func_001A2800(void) {
     qmtc2.ni $t7, $vf5
     vmulx.xyz $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($s2)
-    jal func_00206960
+    jal shGetDT
     nop
     mtc1 $zero, $f1
     nop

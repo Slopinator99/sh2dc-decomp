@@ -1,14 +1,14 @@
 /* Kari_LensFlare_DrawExec (src/Lens/kari_lf_draw.c, beta debug symbols, exact) */
 extern char D_002D7650[];
-int func_0018B880();
-void func_0018B140();
+int kari_shLensFlareDraw();
+void kari_Thr_LFD1D2SyncKick();
 
-void func_0018D950(void) {
-    int v = func_0018B880();
+void Kari_LensFlare_DrawExec(void) {
+    int v = kari_shLensFlareDraw();
 
     if (v != 0) {
-        func_0018B140(v);
+        kari_Thr_LFD1D2SyncKick(v);
     } else {
-        func_0018B140(D_002D7650);
+        kari_Thr_LFD1D2SyncKick(D_002D7650);
     }
 }

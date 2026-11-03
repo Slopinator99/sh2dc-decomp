@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 extern s64 D_002D6120;
-extern s64 D_002D6128;
+extern s64 VU1_PARMS;
 
-void func_0017BE90(s32 arg0, s32 arg1, s32 arg2) {
-    D_002D6128 = 0x3D;
+void kari_sh2setGS_fogcolor(s32 arg0, s32 arg1, s32 arg2) {
+    VU1_PARMS = 0x3D;
     D_002D6120 = ((arg2 & 0xFF) << 0x10) | ((arg0 & 0xFF) | ((arg1 & 0xFF) << 8));
 }

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 M2C_UNK func_001FF1C0();
 
-void func_001F5510(s32 arg0, s32 *arg1, s32 arg2) {
+void print_config(s32 arg0, s32 *arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = (arg2 * 0x19) + 0x38;

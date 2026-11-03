@@ -1,6 +1,6 @@
 extern char D_00E82D80[];
 
-int func_0018A9E0(int a0, int a1) {
+int sh2gfw_FastSet_DispOnOffObj(int a0, int a1) {
     char *base = D_00E82D80;
     int c = *(char *)(0x70000000 + (a0 & 0xFF));
 

@@ -1,6 +1,6 @@
 /* Line2PlaneBoundaryCheckXZ (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_0013B0B0(void) {
+asm void Line2PlaneBoundaryCheckXZ(void) {
     lqc2 $vf1, 0x0($a0)
     lqc2 $vf2, 0x0($a1)
     lqc2 $vf3, 0x0($a2)

@@ -1,12 +1,12 @@
 /* shSd3dAdrs (src/sound/sh_sd_call.c, beta debug symbols, exact) */
-extern void func_00287000();
-extern int func_001986C0();
-extern void func_00287030();
+extern void shSdWaitExcl();
+extern int sd_3d_adrs();
+extern void shSdSignalExcl();
 
-int func_00287790(void) {
+int shSd3dAdrs(void) {
     int t0;
-    func_00287000();
-    t0 = func_001986C0();
-    func_00287030();
+    shSdWaitExcl();
+    t0 = sd_3d_adrs();
+    shSdSignalExcl();
     return t0;
 }

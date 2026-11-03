@@ -4,7 +4,7 @@ extern int D_01180224[];
 extern int D_01180238[];
 extern int D_0118024C[];
 
-void func_001D9EF0(void) {
+void sh2gfw_Init_spkTexManage(void) {
     int i;
 
     D_01180220 = 0;

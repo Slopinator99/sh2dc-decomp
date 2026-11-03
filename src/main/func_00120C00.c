@@ -1,6 +1,6 @@
 /* shCharacterAnimeFrameSet (src/Chacter/m3_sc.c, beta debug symbols, exact) */
-extern void func_00120C30(int, int, int);
+extern void shCharacterAnimeFrameSet_(int, int, int);
 
-void func_00120C00(int p0, int p1) {
-    func_00120C30(p0, 0, p1);
+void shCharacterAnimeFrameSet(int p0, int p1) {
+    shCharacterAnimeFrameSet_(p0, 0, p1);
 }

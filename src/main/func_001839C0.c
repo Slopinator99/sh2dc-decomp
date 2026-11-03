@@ -15,7 +15,7 @@ extern short D_00E55CD6;
 extern short D_00E55CD4;
 extern short D_00E55CD2;
 
-void func_001839C0(void) {
+void sh2gfw_Init_DemoLight_Work(void) {
     D_00E55CC4 = 0;
     D_00E55CC2 = 0;
     D_00E55CC0 = 0;

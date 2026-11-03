@@ -1,7 +1,7 @@
 /* fog_part_alp (src/Fog/fog.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001758E0(void);
-asm void func_001719F0(void) {
+void shSway1f_asm(void);
+asm void fog_part_alp(void) {
     addiu $sp, $sp, -32
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -26,7 +26,7 @@ asm void func_001719F0(void) {
     qmfc2.ni $t7, $vf22
     mtc1 $t7, $f12
     dsrl32 $t7, $t7, 0
-    jal func_001758E0
+    jal shSway1f_asm
     mtc1 $t7, $f13
     mfc1 $t7, $f4
     qmtc2.ni $t7, $vf11

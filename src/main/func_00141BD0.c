@@ -9,12 +9,12 @@ typedef struct S {
     char *p54;
 } S;
 
-float func_00140830(S *);
-void func_0013F5D0(char *, float, float);
-void func_0013F6B0(char *, int, char *);
+float EFCTGetPassingTimePerFrame(S *);
+void SetEffectVertexSpriteXY(char *, float, float);
+void SpriteLocalRot(char *, int, char *);
 
-void func_00141BD0(S *a0) {
-    float q = func_00140830(a0) / 0.800000011920929f;
+void SetGunSmokeObjectPos(S *a0) {
+    float q = EFCTGetPassingTimePerFrame(a0) / 0.800000011920929f;
     float d;
 
     a0->f8 = a0->f8 + (d = 130.0f * q);
@@ -24,7 +24,7 @@ void func_00141BD0(S *a0) {
         float y = a0->fC;
         char *p = a0->p54;
 
-        func_0013F5D0(p, x, y);
+        SetEffectVertexSpriteXY(p, x, y);
     }
-    func_0013F6B0(a0->p54, a0->h10, a0->b30);
+    SpriteLocalRot(a0->p54, a0->h10, a0->b30);
 }

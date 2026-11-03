@@ -1,7 +1,7 @@
 /* SCSetRot (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 #include "common.h"
 
-void func_0011EAD0(void *a, void *b) {
+void SCSetRot(void *a, void *b) {
     float w, z, y, x;
 
     x = F32(b, 0);

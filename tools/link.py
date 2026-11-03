@@ -119,6 +119,22 @@ def main():
         if "*(.debug*)" not in script else script
     (OUT / "link.ld").write_text(script)
 
+    # real names (tools/apply_names.py --code): matched C defines the real name and the asm still calls func_XXXXXXXX,
+    # while C calls functions and uses data still in asm by their real names; each pair becomes one alias
+    sys.path.insert(0, str(ROOT / "tools"))
+    import apply_names
+    aliases = []
+    if (ROOT / "config/ntsc-u/symbol_names.txt").exists():
+        for addr, (old, new) in sorted(apply_names.code_names().items()):
+            src = ROOT / "src/main" / (old + ".c")
+            if old.startswith("func_") and src.exists() and old not in src.read_text():
+                aliases.append(f"{old} = {new};")
+            else:
+                aliases.append(f"{new} = {old};")
+    (OUT / "aliases.ld").write_text("\n".join(aliases) + "\n")
+    script = script.replace("SECTIONS", "INCLUDE " + (OUT / "aliases.ld").as_posix() + "\nSECTIONS", 1)
+    (OUT / "link.ld").write_text(script)
+
     elf, binf = OUT / "main.elf", OUT / "main.bin"
     run([f"{BIN}-ld", "-EL", "-T", OUT / "link.ld",
          "-T", ROOT / "config/ntsc-u/undefined_syms_auto.txt",

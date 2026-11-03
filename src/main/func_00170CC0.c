@@ -1,8 +1,8 @@
 /* fog_load_objdata (src/Fog/fog.c, beta debug symbols, gap) */
 extern char D_005BA3EA[];
-asm void func_00170CC0(void) {
-    .word 0x3C03005C /* lui $v1, %hi(D_005B8310) */
-    .word 0x24648310 /* addiu $a0, $v1, %lo(D_005B8310) */
+asm void fog_load_objdata(void) {
+    .word 0x3C03005C /* lui $v1, %hi(sh2_attack_list) */
+    .word 0x24648310 /* addiu $a0, $v1, %lo(sh2_attack_list) */
     lui $a1, (0x70003F80 >> 16)
     ori $a2, $a1, (0x70001F80 & 0xFFFF)
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E8) */

@@ -2,16 +2,16 @@
 /* MemoPictureLayerDrawSafeLock (src/Event/memo.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_011377B0[];
-void func_00175440(void);
-void func_001754F0(void);
-void func_00175B70(void);
-void func_001B8070(void);
-void func_001B8BE0(void);
+void shSinF(void);
+void shCosF(void);
+void shQzero(void);
+void PictureDraw(void);
+void PictureLoadImage(void);
 void func_002C0A28(void);
 void func_002C0CD0(void);
 void func_002C0FA0(void);
 void func_002C11F8(void);
-asm void func_00219FA0(void) {
+asm void MemoPictureLayerDrawSafeLock(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x10($sp)
     swc1 $f21, 0x4($sp)
@@ -21,11 +21,11 @@ asm void func_00219FA0(void) {
     addiu $a1, $zero, 0x2
     addiu $a2, $zero, -1
     paddub $a3, $a2, $zero
-    jal func_001B8BE0
+    jal PictureLoadImage
     nop
     addiu $a0, $sp, 0x20
     addiu $a1, $zero, 0x44
-    jal func_00175B70
+    jal shQzero
     nop
     .word 0x3C010114 /* lui $at, %hi(D_011444C0) */
     .word 0x8C2244C0 /* lw $v0, %lo(D_011444C0)($at) */
@@ -96,11 +96,11 @@ asm void func_00219FA0(void) {
     nop
     mov.s $f21, $f0
     neg.s $f12, $f21
-    jal func_00175440
+    jal shSinF
     nop
     mov.s $f20, $f0
     neg.s $f12, $f21
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v0, (0xC2A00000 >> 16)
     mtc1 $v0, $f5
@@ -225,7 +225,7 @@ asm void func_00219FA0(void) {
     addiu $v0, $zero, 0x3
     sh $v0, 0x60($sp)
     addiu $a0, $sp, 0x20
-    jal func_001B8070
+    jal PictureDraw
     nop
     lq $ra, 0x10($sp)
     lwc1 $f21, 0x4($sp)

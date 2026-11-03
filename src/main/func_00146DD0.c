@@ -1,13 +1,13 @@
 /* CFLAGS: -O0 */
 /* enCheckNearPlayer (src/Enemy/en_common.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001455E0(void);
+void enCheckAimedByHuman(void);
 void func_00145A10(void);
-void func_00145BB0(void);
-void func_001755A0(void);
-void func_00206950(void);
-void func_00206960(void);
-asm void func_00146DD0(void) {
+void enGetPlayerAngle(void);
+void shSinCosV_Scale(void);
+void shGetDF(void);
+void shGetDT(void);
+asm void enCheckNearPlayer(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x40($sp)
     sq $s2, 0x30($sp)
@@ -19,7 +19,7 @@ asm void func_00146DD0(void) {
     paddub $s1, $a1, $zero
     paddub $s0, $a2, $zero
     mov.s $f21, $f12
-    jal func_001455E0
+    jal enCheckAimedByHuman
     nop
     .word 0x10400013 /* beqz $v0, .L00146E54 */
     nop
@@ -48,7 +48,7 @@ asm void func_00146DD0(void) {
     lw $v0, 0x0($s1)
     .word 0x1C40000D /* bgtz $v0, .L00146EA0 */
     nop
-    jal func_00206950
+    jal shGetDF
     nop
     lw $v1, 0x0($s1)
     addu $v0, $v1, $v0
@@ -60,7 +60,7 @@ asm void func_00146DD0(void) {
     paddub $v0, $zero, $zero
     .word 0x10000066 /* b .L00147034 */
     nop
-    jal func_00206950
+    jal shGetDF
     nop
     lw $v1, 0x0($s1)
     addu $v0, $v1, $v0
@@ -84,12 +84,12 @@ asm void func_00146DD0(void) {
     nop
     mov.s $f20, $f0
     paddub $a0, $s2, $zero
-    jal func_00145BB0
+    jal enGetPlayerAngle
     nop
     addiu $a0, $sp, 0x50
     mov.s $f12, $f0
     mov.s $f13, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s2, $zero
     jal func_00145A10
@@ -110,7 +110,7 @@ asm void func_00146DD0(void) {
     mula.s $f20, $f20
     madd.s $f20, $f9, $f9
     .word 0x46140504 /* c1 0x140504 */
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f1
@@ -135,7 +135,7 @@ asm void func_00146DD0(void) {
     vwaitq
     vmulq.xyz $vf4, $vf4, $Q
     sqc2 $vf4, 0x0($v0)
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f1

@@ -1,12 +1,12 @@
 /* kari_Thr_LFD2TextureSend (src/Lens/kari_lf_draw.c, beta debug symbols, fill) */
-extern int D_0104CA80;
+extern int screen_info;
 extern int D_0104CA58;
 extern int D_0104CA5C;
 extern __int128 D_0104CA60;
-void func_00185830();
+void sh2gfw_Thr_d2TextureSend();
 __int128 *func_001857B0();
 
-void func_0018B0E0(void) {
-    func_00185830(D_0104CA80, 0, &D_0104CA58, &D_0104CA5C);
-    D_0104CA60 = *func_001857B0(D_0104CA80, 0, 1);
+void kari_Thr_LFD2TextureSend(void) {
+    sh2gfw_Thr_d2TextureSend(screen_info, 0, &D_0104CA58, &D_0104CA5C);
+    D_0104CA60 = *func_001857B0(screen_info, 0, 1);
 }

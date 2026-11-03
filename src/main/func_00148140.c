@@ -1,6 +1,6 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00223D70(void);
+void enARMGetHandPos(void);
 asm void func_00148140(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
@@ -40,7 +40,7 @@ asm void func_00148140(void) {
     .word 0x14600010 /* bnez $v1, .L00148210 */
     nop
     paddub $a1, $s0, $zero
-    jal func_00223D70
+    jal enARMGetHandPos
     nop
     addiu $a0, $sp, 0x20
     addiu $v1, $s0, 0xC0

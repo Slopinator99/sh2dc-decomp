@@ -1,7 +1,7 @@
 /* CFLAGS: -O0 */
 /* sh_ecossin (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_00175350(void) {
+asm void sh_ecossin(void) {
     addiu $t7, $gp, -32576
     lwc1 $f10, 0x10($t7)
     abs.s $f9, $f12

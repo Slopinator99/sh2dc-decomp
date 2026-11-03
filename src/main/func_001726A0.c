@@ -1,7 +1,7 @@
 /* fogSetWorldViewM (src/Fog/fog.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005BA2D0[];
-asm void func_001726A0(void) {
+asm void fogSetWorldViewM(void) {
     la $v1, D_005BA2D0
     lq $t7, 0x0($a0)
     lq $t6, 0x10($a0)

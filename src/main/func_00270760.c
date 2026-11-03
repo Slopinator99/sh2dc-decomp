@@ -1,13 +1,13 @@
 /* enINSMove (src/Enemy/en_insect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00146190(void);
-void func_00147170(void);
-void func_001751B0(void);
-void func_001755A0(void);
-void func_001758C0(void);
-void func_00206960(void);
-void func_00270A50(void);
-asm void func_00270760(void) {
+void enCalcDirection(void);
+void enMoveAngle(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+void shSway1f(void);
+void shGetDT(void);
+void enINSCheckWall(void);
+asm void enINSMove(void) {
     addiu $sp, $sp, -80
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -25,7 +25,7 @@ asm void func_00270760(void) {
     lui $v0, (0x3DCCCCCD >> 16)
     ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0xF4($s1)
     adda.s $f1, $f0
@@ -47,11 +47,11 @@ asm void func_00270760(void) {
     lw $v0, 0x20($s1)
     addiu $a1, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_00146190
+    jal enCalcDirection
     nop
     lwc1 $f1, 0x24($s1)
     sub.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lwc1 $f1, 0xF0($s1)
     mula.s $f1, $f22
@@ -67,14 +67,14 @@ asm void func_00270760(void) {
     swc1 $f0, 0x28($s1)
     addiu $a0, $s1, 0x24
     mov.s $f12, $f21
-    jal func_00147170
+    jal enMoveAngle
     nop
     lui $v0, (0xC37A0000 >> 16)
     mtc1 $v0, $f12
     lui $v0, (0x3DCCCCCD >> 16)
     ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0xEC($s1)
     adda.s $f1, $f0
@@ -122,11 +122,11 @@ asm void func_00270760(void) {
     swc1 $f12, 0x34($v0)
     addiu $a0, $s1, 0x40
     lwc1 $f13, 0xE8($s1)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lwc1 $f0, 0xF4($s1)
     swc1 $f0, 0x44($s1)
-    jal func_00206960
+    jal shGetDT
     nop
     addiu $v1, $sp, 0x40
     addiu $v0, $s1, 0xD0
@@ -141,15 +141,15 @@ asm void func_00270760(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
     lwc1 $f12, 0x40($sp)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0xC0($s1)
     lwc1 $f12, 0x44($sp)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0xC4($s1)
     lwc1 $f12, 0x48($sp)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0xC8($s1)
     lui $v0, (0xC0A00000 >> 16)
@@ -157,7 +157,7 @@ asm void func_00270760(void) {
     lui $v0, (0x3DCCCCCD >> 16)
     ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0xFC($s1)
     adda.s $f1, $f0
@@ -185,7 +185,7 @@ asm void func_00270760(void) {
     .word 0x14830004 /* bne $a0, $v1, .L00270A2C */
     nop
     paddub $a0, $s1, $zero
-    jal func_00270A50
+    jal enINSCheckWall
     nop
     lq $ra, 0x30($sp)
     lq $s1, 0x20($sp)

@@ -16,6 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 extern s32 D_005BA390[];
 
-void func_00172770(void) {
+void fogResetStayPoint(void) {
     (*(u128 *)D_005BA390) = 0;
 }

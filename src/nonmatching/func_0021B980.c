@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_001757A0();
-f32 func_001758C0();
+f32 shRandF();
+f32 shSway1f();
 
-void func_0021B980(s32 arg0, void *arg1) {
-    M2C_FIELD(arg1, f32 *, 0) = 150.0f * func_001757A0();
+void SetSparksStartPos(s32 arg0, void *arg1) {
+    M2C_FIELD(arg1, f32 *, 0) = 150.0f * shRandF();
     if (arg0 == 0) {
         M2C_FIELD(arg1, f32 *, 0) = -M2C_FIELD(arg1, f32 *, 0);
     }
-    M2C_FIELD(arg1, f32 *, 4) = 375.0f * (-1.0f * func_001757A0());
-    M2C_FIELD(arg1, f32 *, 8) = func_001758C0(-50.0f, 0x42480000);
+    M2C_FIELD(arg1, f32 *, 4) = 375.0f * (-1.0f * shRandF());
+    M2C_FIELD(arg1, f32 *, 8) = shSway1f(-50.0f, 0x42480000);
 }

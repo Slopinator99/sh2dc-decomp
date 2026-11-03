@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001BAAB0();
+s32 BgIsOut();
 
-s32 func_001457B0(void *arg0) {
-    if ((!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x170) & 0x400) || ((func_001BAAB0(0) != 0) && !(M2C_FIELD(arg0, f32 *, 0x9C) <= 15000.0f))) && !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x170) & 2)) {
+s32 enCheckSleepIn(void *arg0) {
+    if ((!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x170) & 0x400) || ((BgIsOut(0) != 0) && !(M2C_FIELD(arg0, f32 *, 0x9C) <= 15000.0f))) && !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x170) & 2)) {
         return 1;
     }
     return 0;

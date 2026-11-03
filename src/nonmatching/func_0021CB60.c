@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_0021C8A0();
+f32 Sequence_Different_Time_Get();
 
-void func_0021CB60(void) {
-    M2C_FIELD(M2C_ERROR(/* Read from unset register $a0 */), f32 *, 0x10) = M2C_FIELD(M2C_ERROR(/* Read from unset register $a0 */), f32 *, 0x10) + func_0021C8A0();
+void EntryRecord_Time_Count(void) {
+    M2C_FIELD(M2C_ERROR(/* Read from unset register $a0 */), f32 *, 0x10) = M2C_FIELD(M2C_ERROR(/* Read from unset register $a0 */), f32 *, 0x10) + Sequence_Different_Time_Get();
 }

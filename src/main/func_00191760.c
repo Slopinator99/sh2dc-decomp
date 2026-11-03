@@ -1,5 +1,5 @@
 /* UtilStrConvertHdPath (src/Multi_thr/util/utilstr.c, beta debug symbols, exact) */
-int func_00191760(char *p, int i) {
+int UtilStrConvertHdPath(char *p, int i) {
     char c;
 
     i = 0;

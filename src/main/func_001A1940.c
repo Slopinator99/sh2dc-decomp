@@ -1,11 +1,11 @@
 /* CFLAGS: -O0 */
 /* vcMakeIdealCamPosForLocusCircleCam (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001751B0(void);
-void func_00175220(void);
-void func_00175440(void);
-void func_001754F0(void);
-asm void func_001A1940(void) {
+void shAngleRegulate(void);
+void shAtan2(void);
+void shSinF(void);
+void shCosF(void);
+asm void vcMakeIdealCamPosForLocusCircleCam(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -19,7 +19,7 @@ asm void func_001A1940(void) {
     addu $at, $a1, $at
     lw $v0, -21968($at)
     lwc1 $f12, 0x78($v0)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f21, $f0
     lui $at, (0x10000 >> 16)
@@ -203,7 +203,7 @@ asm void func_001A1940(void) {
     lwc1 $f1, 0x1A0($s0)
     lwc1 $f0, 0x40($sp)
     sub.s $f13, $f1, $f0
-    jal func_00175220
+    jal shAtan2
     nop
     sub.s $f20, $f0, $f21
     lui $v1, (0x40000000 >> 16)
@@ -233,7 +233,7 @@ asm void func_001A1940(void) {
     .word 0x45010014 /* bc1t .L001A1D14 */
     nop
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f2, $f22, $f0
     lwc1 $f1, 0x40($sp)
@@ -242,7 +242,7 @@ asm void func_001A1940(void) {
     sub.s $f0, $f0, $f2
     swc1 $f0, 0x0($s1)
     mov.s $f12, $f20
-    jal func_001754F0
+    jal shCosF
     nop
     lwc1 $f1, 0x58($sp)
     mul.s $f1, $f1, $f0
@@ -256,7 +256,7 @@ asm void func_001A1940(void) {
     .word 0x45000015 /* bc1f .L001A1D74 */
     nop
     mov.s $f12, $f20
-    jal func_001754F0
+    jal shCosF
     nop
     lwc1 $f1, 0x50($sp)
     mul.s $f1, $f1, $f0
@@ -264,7 +264,7 @@ asm void func_001A1940(void) {
     sub.s $f0, $f0, $f1
     swc1 $f0, 0x0($s1)
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     neg.s $f0, $f0
     mul.s $f2, $f22, $f0
@@ -304,7 +304,7 @@ asm void func_001A1940(void) {
     .word 0x45010014 /* bc1t .L001A1E30 */
     nop
     mov.s $f12, $f20
-    jal func_001754F0
+    jal shCosF
     nop
     lwc1 $f1, 0x50($sp)
     mul.s $f1, $f1, $f0
@@ -312,7 +312,7 @@ asm void func_001A1940(void) {
     sub.s $f0, $f0, $f1
     swc1 $f0, 0x0($s1)
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f2, $f22, $f0
     lwc1 $f1, 0x48($sp)
@@ -327,7 +327,7 @@ asm void func_001A1940(void) {
     .word 0x45000015 /* bc1f .L001A1E90 */
     nop
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     neg.s $f0, $f0
     mul.s $f2, $f22, $f0
@@ -337,7 +337,7 @@ asm void func_001A1940(void) {
     sub.s $f0, $f0, $f2
     swc1 $f0, 0x0($s1)
     mov.s $f12, $f20
-    jal func_001754F0
+    jal shCosF
     nop
     lwc1 $f1, 0x58($sp)
     mul.s $f1, $f1, $f0
@@ -375,7 +375,7 @@ asm void func_001A1940(void) {
     .word 0x45010014 /* bc1t .L001A1F4C */
     nop
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f2, $f22, $f0
     lwc1 $f1, 0x40($sp)
@@ -384,7 +384,7 @@ asm void func_001A1940(void) {
     add.s $f0, $f0, $f2
     swc1 $f0, 0x0($s1)
     mov.s $f12, $f20
-    jal func_001754F0
+    jal shCosF
     nop
     lwc1 $f1, 0x58($sp)
     mul.s $f1, $f1, $f0
@@ -398,7 +398,7 @@ asm void func_001A1940(void) {
     .word 0x45000015 /* bc1f .L001A1FAC */
     nop
     mov.s $f12, $f20
-    jal func_001754F0
+    jal shCosF
     nop
     lwc1 $f1, 0x50($sp)
     mul.s $f1, $f1, $f0
@@ -406,7 +406,7 @@ asm void func_001A1940(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x0($s1)
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     neg.s $f0, $f0
     mul.s $f2, $f22, $f0
@@ -434,7 +434,7 @@ asm void func_001A1940(void) {
     .word 0x45010014 /* bc1t .L001A2038 */
     nop
     mov.s $f12, $f20
-    jal func_001754F0
+    jal shCosF
     nop
     lwc1 $f1, 0x50($sp)
     mul.s $f1, $f1, $f0
@@ -442,7 +442,7 @@ asm void func_001A1940(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x0($s1)
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f2, $f22, $f0
     lwc1 $f1, 0x48($sp)
@@ -457,7 +457,7 @@ asm void func_001A1940(void) {
     .word 0x45000015 /* bc1f .L001A2098 */
     nop
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     neg.s $f0, $f0
     mul.s $f2, $f22, $f0
@@ -467,7 +467,7 @@ asm void func_001A1940(void) {
     add.s $f0, $f0, $f2
     swc1 $f0, 0x0($s1)
     mov.s $f12, $f20
-    jal func_001754F0
+    jal shCosF
     nop
     lwc1 $f1, 0x58($sp)
     mul.s $f1, $f1, $f0

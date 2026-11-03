@@ -1,10 +1,10 @@
 /* shRotMatrixX (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175350(void);
-void func_001756B0(void);
-asm void func_00175600(void) {
+void sh_ecossin(void);
+void sh_mulmatrix(void);
+asm void shRotMatrixX(void) {
     por $t5, $zero, $ra
-    jal func_00175350
+    jal sh_ecossin
     vsub.xyzw $vf6, $vf6, $vf6
     vmove.xyzw $vf7, $vf6
     vmove.xyzw $vf8, $vf6
@@ -13,7 +13,7 @@ asm void func_00175600(void) {
     vaddy.z $vf7, $vf0, $vf4y
     vaddx.y $vf7, $vf0, $vf4x
     vsuby.y $vf8, $vf0, $vf4y
-    jal func_001756B0
+    jal sh_mulmatrix
     vaddx.z $vf8, $vf0, $vf4x
     jr $t5
     nop

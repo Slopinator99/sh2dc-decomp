@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_00206960();
+f32 shGetDT();
 
-void func_0014A800(void *arg0, f32 fparg0) {
+void enSetTransForward(void *arg0, f32 fparg0) {
     f32 temp_f20;
 
     M2C_FIELD(arg0, s32 *, 0x70) = 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
     temp_f20 = (-fparg0 * M2C_FIELD(arg0, s16 *, 0xC)) / 4096.0f;
-    M2C_FIELD(arg0, f32 *, 0x68) = temp_f20 * func_00206960();
+    M2C_FIELD(arg0, f32 *, 0x68) = temp_f20 * shGetDT();
 }

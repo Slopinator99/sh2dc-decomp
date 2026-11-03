@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_00140830();
+f32 EFCTGetPassingTimePerFrame();
 
-void func_00218720(void *arg0, f32 *arg1, s16 *arg2, f32 *arg3) {
+void NextFrame(void *arg0, f32 *arg1, s16 *arg2, f32 *arg3) {
     s16 temp_a0;
     void *temp_t0;
 
     temp_t0 = M2C_FIELD(arg0, void **, 0x58);
     if (*arg3 < *arg1) {
-        *arg3 += func_00140830();
+        *arg3 += EFCTGetPassingTimePerFrame();
         return;
     }
     *arg3 = 0.0f;

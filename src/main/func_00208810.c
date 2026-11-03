@@ -1,12 +1,12 @@
 /* lisPutCmd0 (src/Multi_thr/loadinit/loadinit.c, beta debug symbols, exact) */
-extern int D_011C1CA0;
-int func_00190770();
+extern int lisCmdWorkP;
+int CmdQueuePut0();
 
-int func_00208810(int a0) {
+int lisPutCmd0(int a0) {
     int r = -1;
 
-    if (D_011C1CA0 != 0) {
-        r = func_00190770(D_011C1CA0, a0);
+    if (lisCmdWorkP != 0) {
+        r = CmdQueuePut0(lisCmdWorkP, a0);
     }
     return r;
 }

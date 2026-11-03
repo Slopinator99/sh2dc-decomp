@@ -2,21 +2,21 @@
 /* enNIKCtrlMain (src/Enemy/en_edb.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2FB0[];
-void func_001451B0(void);
-void func_001453F0(void);
-void func_001460F0(void);
+void enCheckDamage(void);
+void enResetDamage(void);
+void enFlagSetDisplay(void);
 void func_00146110(void);
-void func_00147290(void);
-void func_00175220(void);
-void func_001755D0(void);
-void func_001A61B0(void);
-void func_00206960(void);
-asm void func_00152920(void) {
+void enMoveExec(void);
+void shAtan2(void);
+void shRotVectorY(void);
+void vwGetViewPosition(void);
+void shGetDT(void);
+asm void enNIKCtrlMain(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x1040001D /* beqz $v0, .L001529B0 */
     nop
@@ -46,9 +46,9 @@ asm void func_00152920(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
     paddub $a0, $s0, $zero
-    jal func_001453F0
+    jal enResetDamage
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x40000000 >> 16)
     mtc1 $v0, $f1
@@ -66,7 +66,7 @@ asm void func_00152920(void) {
     lqc2 $vf5, 0x0($v1)
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x40400000 >> 16)
     mtc1 $v0, $f1
@@ -91,12 +91,12 @@ asm void func_00152920(void) {
     lwc1 $f0, 0x34($v0)
     neg.s $f12, $f0
     addiu $a0, $sp, 0x20
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lui $v0, (0x44FA0000 >> 16)
     mtc1 $v0, $f12
     lwc1 $f13, 0x28($sp)
-    jal func_00175220
+    jal shAtan2
     nop
     swc1 $f0, 0x74($s0)
     lw $v0, 0x20($s0)
@@ -105,7 +105,7 @@ asm void func_00152920(void) {
     mtc1 $v0, $f12
     lwc1 $f0, 0x20($sp)
     neg.s $f13, $f0
-    jal func_00175220
+    jal shAtan2
     nop
     swc1 $f0, 0x78($s0)
     lw $v0, 0x20($s0)
@@ -123,10 +123,10 @@ asm void func_00152920(void) {
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
     paddub $a0, $s0, $zero
-    jal func_00147290
+    jal enMoveExec
     nop
     addiu $a0, $sp, 0x20
-    jal func_001A61B0
+    jal vwGetViewPosition
     nop
     lw $v0, 0x20($s0)
     addiu $v1, $v0, 0x20
@@ -153,7 +153,7 @@ asm void func_00152920(void) {
     .word 0x10000004 /* b .L00152B60 */
     nop
     paddub $a0, $s0, $zero
-    jal func_001460F0
+    jal enFlagSetDisplay
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

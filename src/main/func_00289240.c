@@ -2,7 +2,7 @@
 extern int D_003A85B4;
 extern int D_003A85B0;
 
-int func_00289240(void) {
+int MemShareGetBgCharaWorkAddr(void) {
     int v0;
     int v1;
     int t1;

@@ -12,7 +12,7 @@ typedef struct P
   float e;
   float f;
 } P;
-void func_00128210(P *p)
+void UpdateFParam(P *p)
 {
   float a = p->a;
   float b = p->b;

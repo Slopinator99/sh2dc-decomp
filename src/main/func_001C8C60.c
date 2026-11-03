@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001C8B60();
+M2C_UNK shSyncVSub();
 extern s32 D_003663E8;
 
 s64 func_001C8C60(void) {
-    func_001C8B60(0, D_003663E8);
+    shSyncVSub(0, D_003663E8);
     return (s32)((*(volatile u64 *)0x12001000 >> 0xD) & 1);
 }

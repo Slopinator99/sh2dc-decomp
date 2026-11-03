@@ -1,19 +1,19 @@
 /* EvSubPictureDisplayAndFadeIn (src/Event/event_sub.c, beta debug symbols, exact) */
-extern int D_01137718;
+extern int ev_s_step;
 
-void func_001F0D00(int);
-void func_001B6990(void);
-void func_001B61C0(void);
+void ScreenEffectFadeStart(int);
+void EvSubPictureStart(void);
+void EvSubPictureDisplayOnly(void);
 void func_001B69D0(void);
-void func_001F0F30(void);
+void ScreenEffectFadeCheck(void);
 
-void func_001B6160(void) {
-    if (D_01137718 == 0) {
-        func_001F0D00(4);
-        D_01137718 = 3;
+void EvSubPictureDisplayAndFadeIn(void) {
+    if (ev_s_step == 0) {
+        ScreenEffectFadeStart(4);
+        ev_s_step = 3;
     }
-    func_001B6990();
-    func_001B61C0();
+    EvSubPictureStart();
+    EvSubPictureDisplayOnly();
     func_001B69D0();
-    func_001F0F30();
+    ScreenEffectFadeCheck();
 }

@@ -1,7 +1,7 @@
 /* KickCalcPartPacket (src/Chacter_Draw/model3_vu0_n.c, beta debug symbols, exact) */
-int func_00127560(void);
-void func_00127440(int, int);
+int ktVif0PkBufCurrent(void);
+void ktVif0Send(int, int);
 
-void func_0012C9C0(void) {
-    func_00127440(func_00127560(), 1);
+void KickCalcPartPacket(void) {
+    ktVif0Send(ktVif0PkBufCurrent(), 1);
 }

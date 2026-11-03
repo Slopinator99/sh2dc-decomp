@@ -1,12 +1,12 @@
 /* CFLAGS: -O0 */
 /* vcSetDataToVwSystem (src/view/vc_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175D00(void);
-void func_001A49B0(void);
-void func_001A5EE0(void);
-void func_001A63D0(void);
-void func_00206960(void);
-asm void func_001A4720(void) {
+void shMulMatrix(void);
+void vcCamMatNoise(void);
+void vwRotMatrixYXZ(void);
+void vwSetViewInfoDirectMatrix(void);
+void shGetDT(void);
+asm void vcSetDataToVwSystem(void) {
     addiu $sp, $sp, -176
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -17,11 +17,11 @@ asm void func_001A4720(void) {
     nop
     paddub $a0, $zero, $zero
     addiu $a1, $s0, 0xF0
-    jal func_001A63D0
+    jal vwSetViewInfoDirectMatrix
     nop
     .word 0x10000091 /* b .L001A4998 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F6DC0) */
     .word 0xC4216DC0 /* lwc1 $f1, %lo(D_010F6DC0)($at) */
@@ -37,7 +37,7 @@ asm void func_001A4720(void) {
     lui $v0, (0x401C61AA >> 16)
     ori $v0, $v0, (0x401C61AA & 0xFFFF)
     mtc1 $v0, $f13
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     swc1 $f0, 0xA0($sp)
     lui $v0, (0x3F32B8C2 >> 16)
@@ -49,7 +49,7 @@ asm void func_001A4720(void) {
     lui $v0, (0x3B0EFA35 >> 16)
     ori $v0, $v0, (0x3B0EFA35 & 0xFFFF)
     mtc1 $v0, $f12
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     swc1 $f0, 0xA4($sp)
     sw $zero, 0xA8($sp)
@@ -66,7 +66,7 @@ asm void func_001A4720(void) {
     sqc2 $vf5, 0x10($a1)
     sqc2 $vf6, 0x0($a1)
     addiu $a0, $sp, 0xA0
-    jal func_001A5EE0
+    jal vwRotMatrixYXZ
     nop
     lui $v0, (0xBEB2B8C2 >> 16)
     ori $v0, $v0, (0xBEB2B8C2 & 0xFFFF)
@@ -77,7 +77,7 @@ asm void func_001A4720(void) {
     lui $v0, (0x40490FDB >> 16)
     ori $v0, $v0, (0x40490FDB & 0xFFFF)
     mtc1 $v0, $f14
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     lwc1 $f1, 0x60($sp)
     add.s $f0, $f1, $f0
@@ -91,7 +91,7 @@ asm void func_001A4720(void) {
     lui $v0, (0xC0060A92 >> 16)
     ori $v0, $v0, (0xC0060A92 & 0xFFFF)
     mtc1 $v0, $f13
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     lwc1 $f1, 0x70($sp)
     add.s $f0, $f1, $f0
@@ -105,7 +105,7 @@ asm void func_001A4720(void) {
     lui $v0, (0x3FB2B8C2 >> 16)
     ori $v0, $v0, (0x3FB2B8C2 & 0xFFFF)
     mtc1 $v0, $f14
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     lwc1 $f1, 0x80($sp)
     add.s $f0, $f1, $f0
@@ -117,7 +117,7 @@ asm void func_001A4720(void) {
     ori $v0, $v0, (0x3B83126F & 0xFFFF)
     mtc1 $v0, $f12
     mov.s $f13, $f14
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     lwc1 $f1, 0x64($sp)
     add.s $f0, $f1, $f0
@@ -131,7 +131,7 @@ asm void func_001A4720(void) {
     lui $v0, (0x3F32B8C2 >> 16)
     ori $v0, $v0, (0x3F32B8C2 & 0xFFFF)
     mtc1 $v0, $f14
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     lwc1 $f1, 0x74($sp)
     add.s $f0, $f1, $f0
@@ -145,7 +145,7 @@ asm void func_001A4720(void) {
     lui $v0, (0xC011361E >> 16)
     ori $v0, $v0, (0xC011361E & 0xFFFF)
     mtc1 $v0, $f14
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     lwc1 $f1, 0x84($sp)
     add.s $f0, $f1, $f0
@@ -153,7 +153,7 @@ asm void func_001A4720(void) {
     addiu $a0, $sp, 0x20
     addiu $a1, $s0, 0xF0
     addiu $a2, $sp, 0x60
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $v1, $sp, 0x50
     addiu $v0, $s0, 0x120
@@ -163,7 +163,7 @@ asm void func_001A4720(void) {
     sw $t7, 0x8($v1)
     paddub $a0, $zero, $zero
     addiu $a1, $sp, 0x20
-    jal func_001A63D0
+    jal vwSetViewInfoDirectMatrix
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

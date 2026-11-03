@@ -5,12 +5,12 @@ typedef struct S {
 } S;
 
 void func_002A78E8(char *);
-void func_00181F90(char *);
-void func_001820D0(void);
+void sh2gfw_setREF_gsctl(char *);
+void sh2gfw_setREF_TEXFLUSH(void);
 
-int func_00195590(S *a0) {
+int sh2gfw_RotateTBuff(S *a0) {
     func_002A78E8((char *)a0 + a0->wC * 40 + 0xC0);
-    func_00181F90((char *)a0 + a0->wC * 672 + 0x140);
-    func_001820D0();
+    sh2gfw_setREF_gsctl((char *)a0 + a0->wC * 672 + 0x140);
+    sh2gfw_setREF_TEXFLUSH();
     return a0->wC;
 }

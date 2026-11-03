@@ -1,7 +1,7 @@
 /* Model3WorkSize (src/Chacter_Draw/model3_n.c, beta debug symbols, exact) */
 #include "common.h"
 
-int func_0012AAD0(void *p) {
+int Model3WorkSize(void *p) {
     int v = 0x30;
 
     v += S32(p, 0xC) << 6;

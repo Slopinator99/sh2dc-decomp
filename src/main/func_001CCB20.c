@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 M2C_UNK func_001CB910();
 s32 func_00226080();
-M2C_UNK func_00287220();
+M2C_UNK shSdCall();
 extern s32 D_01101B88;
 extern s32 D_01101B8C;
 extern s32 D_01101B90;
@@ -26,12 +26,12 @@ extern s32 D_0117FD00;
 extern s32 D_0117FD08;
 extern s32 D_0117FD0C;
 
-void func_001CCB20(void) {
+void titleBacktoMainMenuFromLevelMenu(void) {
     D_0117FD00 = func_00226080();
     func_001CB910();
     D_0117FD0C = 0x42700000;
     D_0117FD08 = 3;
-    func_00287220(0x2713, 0, 0, 0);
+    shSdCall(0x2713, 0, 0, 0);
     D_01101B88 = 2;
     D_01101B8C = 0;
     D_01101B90 = 0;

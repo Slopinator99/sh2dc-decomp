@@ -7,7 +7,7 @@ extern int D_004C59B0[][33];
 extern int D_004C59A8;
 extern int D_004C5920[][17];
 
-void func_00134C50(void) {
+void clFrameInitCollisionData(void) {
     int a;
 
     a = D_004CA0C8 ? 0 : 1;

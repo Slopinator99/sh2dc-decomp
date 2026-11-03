@@ -1,5 +1,5 @@
 /* HH_ClassWrapper_Point_Clip_Judge (src/Effect2/hh_class_wrapper.c, beta debug symbols, exact) */
-asm void func_0025B080(void) {
+asm void HH_ClassWrapper_Point_Clip_Judge(void) {
     paddub $v0, $zero, $zero
     lqc2 $vf28, 0x0($a0)
     lqc2 $vf29, 0x10($a0)

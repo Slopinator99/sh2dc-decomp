@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern M2C_UNK D_00374DE0;
 extern M2C_UNK D_011377B0;
 
-void func_00218CF0(void) {
+void MemoCommandCheck(void) {
     s16 temp_a1;
     s32 var_a2;
 

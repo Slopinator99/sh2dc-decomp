@@ -3,13 +3,13 @@ extern short D_003A7EAA;
 extern short D_003A7EA8;
 extern short D_003A7EAE;
 int func_0017BB80();
-int func_001849B0();
+int sh2gfw_Get_NightOrDay();
 
-void func_00284460(void) {
+void sh2gfw_Off_JmsSPOT(void) {
     int c1;
     int c2;
     int t1;
-    c1 = func_001849B0();
+    c1 = sh2gfw_Get_NightOrDay();
     if (c1 == 0) goto L002844A4;
     c2 = func_0017BB80();
     if (c2 == 0) goto L002844A4;

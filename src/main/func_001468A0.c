@@ -1,7 +1,7 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0013B9F0(void);
+void clCheckHitEyes(void);
 void func_00146750(void);
-void func_001A61B0(void);
+void vwGetViewPosition(void);
 asm void func_001468A0(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x30($sp)
@@ -21,7 +21,7 @@ asm void func_001468A0(void) {
     .word 0x1000005A /* b .L00146A48 */
     nop
     addiu $a0, $sp, 0x40
-    jal func_001A61B0
+    jal vwGetViewPosition
     nop
     lw $v0, 0x20($s2)
     addiu $a2, $v0, 0x20
@@ -29,7 +29,7 @@ asm void func_001468A0(void) {
     paddub $a1, $s1, $zero
     addiu $a3, $sp, 0x40
     addiu $t0, $zero, 0x1
-    jal func_0013B9F0
+    jal clCheckHitEyes
     nop
     lw $v0, 0x0($s0)
     addiu $t0, $zero, 0x1
@@ -40,7 +40,7 @@ asm void func_001468A0(void) {
     paddub $a0, $s0, $zero
     paddub $a1, $s1, $zero
     addiu $a2, $sp, 0x40
-    jal func_0013B9F0
+    jal clCheckHitEyes
     nop
     lw $v1, 0x0($s0)
     addiu $v0, $zero, 0x1
@@ -62,7 +62,7 @@ asm void func_001468A0(void) {
     paddub $a1, $s1, $zero
     addiu $a3, $sp, 0x40
     addiu $t0, $zero, 0x1
-    jal func_0013B9F0
+    jal clCheckHitEyes
     nop
     lw $v0, 0x0($s0)
     addiu $t0, $zero, 0x1
@@ -72,7 +72,7 @@ asm void func_001468A0(void) {
     paddub $a1, $s1, $zero
     addiu $a2, $sp, 0x40
     addiu $a3, $sp, 0x50
-    jal func_0013B9F0
+    jal clCheckHitEyes
     nop
     lw $v1, 0x0($s0)
     addiu $v0, $zero, 0x1
@@ -90,7 +90,7 @@ asm void func_001468A0(void) {
     addiu $a2, $sp, 0x50
     addiu $a3, $sp, 0x40
     addiu $t0, $zero, 0x1
-    jal func_0013B9F0
+    jal clCheckHitEyes
     nop
     lw $v0, 0x0($s0)
     addiu $t0, $zero, 0x1
@@ -100,7 +100,7 @@ asm void func_001468A0(void) {
     paddub $a1, $s1, $zero
     addiu $a2, $sp, 0x40
     addiu $a3, $sp, 0x50
-    jal func_0013B9F0
+    jal clCheckHitEyes
     nop
     lw $v1, 0x0($s0)
     addiu $v0, $zero, 0x1

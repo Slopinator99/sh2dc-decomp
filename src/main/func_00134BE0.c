@@ -12,7 +12,7 @@ extern int D_004C34B8;
 extern int D_004C34F0;
 extern int D_004CA0D0;
 
-void func_00134BE0(void) {
+void clAllInitCollisionData(void) {
     D_004CA0C8 = 0;
     D_004C5AB8 = 0;
     D_004C59A8 = 0;

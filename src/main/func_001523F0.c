@@ -1,9 +1,9 @@
 /* enEDBSetCartridge (src/Enemy/en_edb.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00149850(void);
-void func_001755D0(void);
-void func_00208E20(void);
-asm void func_001523F0(void) {
+void enGetSkeletonVector(void);
+void shRotVectorY(void);
+void EFCTSetDischargeCartridgeEddie(void);
+asm void enEDBSetCartridge(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -11,7 +11,7 @@ asm void func_001523F0(void) {
     addiu $a0, $sp, 0x20
     paddub $a1, $s0, $zero
     addiu $a2, $zero, 0x1F
-    jal func_00149850
+    jal enGetSkeletonVector
     nop
     lwc1 $f1, 0x28($sp)
     lui $v0, (0x42700000 >> 16)
@@ -29,7 +29,7 @@ asm void func_001523F0(void) {
     addiu $a0, $sp, 0x20
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x34($v0)
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lw $v0, 0x20($s0)
     addiu $v0, $v0, 0x20
@@ -38,7 +38,7 @@ asm void func_001523F0(void) {
     lqc2 $vf5, 0x0($a0)
     vadd.xyz $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a0)
-    jal func_00208E20
+    jal EFCTSetDischargeCartridgeEddie
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

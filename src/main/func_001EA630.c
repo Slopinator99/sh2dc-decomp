@@ -2,6 +2,6 @@
 /* _dpflt (Program, beta debug symbols, exact) */
 int func_002C0F50();
 
-int func_001EA630(void) {
+int _dpflt(void) {
     return func_002C0F50() < 0;
 }

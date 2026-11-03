@@ -1,6 +1,6 @@
 extern __int128 D_002D73E0;
 
-void func_00189ED0(__int128 *a0) {
+void sh2gfw_init_vctagbuf(__int128 *a0) {
     __int128 a;
     __int128 b;
     __int128 *pa = &a;

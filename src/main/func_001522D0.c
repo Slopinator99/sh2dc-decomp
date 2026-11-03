@@ -1,10 +1,10 @@
 /* CFLAGS: -O0 */
 /* enEDBSetGunFire (src/Enemy/en_edb.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0013EB60(void);
-void func_00149850(void);
-void func_001755D0(void);
-asm void func_001522D0(void) {
+void EFCTSetGunFireEddie(void);
+void enGetSkeletonVector(void);
+void shRotVectorY(void);
+asm void enEDBSetGunFire(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -12,12 +12,12 @@ asm void func_001522D0(void) {
     addiu $a0, $sp, 0x20
     paddub $a1, $s0, $zero
     addiu $a2, $zero, 0x1E
-    jal func_00149850
+    jal enGetSkeletonVector
     nop
     addiu $a0, $sp, 0x30
     paddub $a1, $s0, $zero
     addiu $a2, $zero, 0x1F
-    jal func_00149850
+    jal enGetSkeletonVector
     nop
     addiu $a0, $sp, 0x20
     addiu $v0, $sp, 0x30
@@ -47,7 +47,7 @@ asm void func_001522D0(void) {
     lw $v0, 0x20($s0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x34($v0)
-    jal func_001755D0
+    jal shRotVectorY
     nop
     addiu $a1, $sp, 0x30
     addiu $a0, $sp, 0x20
@@ -68,7 +68,7 @@ asm void func_001522D0(void) {
     vwaitq
     vmulq.xyz $vf4, $vf4, $Q
     sqc2 $vf4, 0x0($a1)
-    jal func_0013EB60
+    jal EFCTSetGunFireEddie
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

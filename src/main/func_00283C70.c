@@ -1,4 +1,4 @@
 /* voBufIsEmpty (src/movie/pss_vobuf.c, beta debug symbols, exact) */
-int func_00283C70(int *a0) {
+int voBufIsEmpty(int *a0) {
     return a0[4] == 0;
 }

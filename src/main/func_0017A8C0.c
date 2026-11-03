@@ -16,7 +16,7 @@ typedef struct O {
     int idx;
 } O;
 
-void func_0017A8C0(O *o) {
+void InitNodeArraySet(O *o) {
     o->u = 0;
     o->idx = 0;
     o->cur = &o->e[o->idx];

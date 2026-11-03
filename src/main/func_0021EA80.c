@@ -1,6 +1,6 @@
 /* dbSwitchSysPadPort (src/DBG/dbsw_sys.c, beta debug symbols, exact) */
 extern void func_0021E040(int);
 
-void func_0021EA80(void) {
+void dbSwitchSysPadPort(void) {
     func_0021E040(0x1);
 }

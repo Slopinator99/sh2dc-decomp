@@ -3,12 +3,12 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2FB0[];
 void func_00145A10(void);
-void func_00146190(void);
-void func_00148F60(void);
-void func_00151430(void);
-void func_00151470(void);
-void func_001755A0(void);
-asm void func_00151220(void) {
+void enCalcDirection(void);
+void enCheckPath(void);
+void enEDBSetMark(void);
+void enEDBCheckMark(void);
+void shSinCosV_Scale(void);
+asm void enEDBGetNearMeat(void) {
     addiu $sp, $sp, -160
     sq $ra, 0x60($sp)
     sq $s4, 0x50($sp)
@@ -31,7 +31,7 @@ asm void func_00151220(void) {
     addiu $s1, $s0, 0x6
     paddub $a0, $s4, $zero
     paddub $a1, $s1, $zero
-    jal func_00151470
+    jal enEDBCheckMark
     nop
     .word 0x1440003F /* bnez $v0, .L00151380 */
     nop
@@ -43,13 +43,13 @@ asm void func_00151220(void) {
     lq $t7, 0x0($v0)
     sq $t7, 0x0($a0)
     paddub $a1, $s3, $zero
-    jal func_00146190
+    jal enCalcDirection
     nop
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x90
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x70
     addiu $v0, $sp, 0x90
@@ -60,7 +60,7 @@ asm void func_00151220(void) {
     lw $v0, 0x20($s4)
     addiu $a2, $v0, 0x20
     paddub $a0, $s4, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mtc1 $zero, $f1
     nop
@@ -110,7 +110,7 @@ asm void func_00151220(void) {
     sq $t7, 0x0($v1)
     paddub $a0, $s4, $zero
     paddub $a1, $s2, $zero
-    jal func_00151430
+    jal enEDBSetMark
     nop
     paddub $v0, $s2, $zero
     lq $ra, 0x60($sp)

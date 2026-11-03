@@ -19,7 +19,7 @@ s32 func_00226080();
 extern s32 D_0117FB48;
 extern s32 D_0117FD00;
 
-void func_001CB8A0(void) {
+void titleChangeMainMenu(void) {
     s32 temp_v0;
 
     if (D_0117FB48 == 2) {

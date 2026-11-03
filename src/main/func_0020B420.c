@@ -1,6 +1,6 @@
-int func_0020A1E0();
-int func_0020AFD0();
-int func_0020B040();
+int mar_sub_flg_on();
+int mar_sub_flg_check();
+int mar_muteki_set();
 
 void func_0020B420(void) {
     int c1;
@@ -8,15 +8,15 @@ void func_0020B420(void) {
     int c3;
     int c4;
     int c5;
-    c1 = func_0020A1E0(16);
+    c1 = mar_sub_flg_on(16);
     if (c1 == 0) goto L0020B450;
-    c2 = func_0020AFD0(4);
+    c2 = mar_sub_flg_check(4);
     goto L0020B478;
 L0020B450:
-    c3 = func_0020A1E0(1);
+    c3 = mar_sub_flg_on(1);
     if (c3 == 0) goto L0020B478;
-    c4 = func_0020AFD0(0);
-    c5 = func_0020B040();
+    c4 = mar_sub_flg_check(0);
+    c5 = mar_muteki_set();
 L0020B478:
     return;
 }

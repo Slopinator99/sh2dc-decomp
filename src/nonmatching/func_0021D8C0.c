@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0021CC20();
-M2C_UNK func_0021D1B0();
-M2C_UNK func_0021D7B0();
+M2C_UNK EntryRecordTable_All_Initialize();
+M2C_UNK TotalActuaterLV_Initialize();
+M2C_UNK DSR_MUD_Initialize();
 
-void func_0021D8C0(void) {
-    func_0021D7B0();
-    func_0021CC20();
-    func_0021D1B0(0, 0);
-    func_0021D1B0(0, 1);
-    func_0021D1B0(M2C_ERROR(/* Read from unset register $a1 */), 0);
-    func_0021D1B0(1, 1);
+void DSR_Sequencer_Initialize(void) {
+    DSR_MUD_Initialize();
+    EntryRecordTable_All_Initialize();
+    TotalActuaterLV_Initialize(0, 0);
+    TotalActuaterLV_Initialize(0, 1);
+    TotalActuaterLV_Initialize(M2C_ERROR(/* Read from unset register $a1 */), 0);
+    TotalActuaterLV_Initialize(1, 1);
 }

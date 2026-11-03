@@ -1,9 +1,9 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00146BD0(void);
-void func_00146C30(void);
-void func_001751B0(void);
-void func_001758C0(void);
+void enSetTimer(void);
+void enReduceTimer(void);
+void shAngleRegulate(void);
+void shSway1f(void);
 asm void func_0016E0B0(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
@@ -18,11 +18,11 @@ asm void func_0016E0B0(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x3C
-    jal func_00146BD0
+    jal enSetTimer
     nop
     .word 0x1000004A /* b .L0016E218 */
     nop
-    jal func_00146C30
+    jal enReduceTimer
     nop
     .word 0x1C400046 /* bgtz $v0, .L0016E218 */
     nop
@@ -30,7 +30,7 @@ asm void func_0016E0B0(void) {
     mtc1 $v0, $f12
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0xD8($s0)
     adda.s $f1, $f0
@@ -49,7 +49,7 @@ asm void func_0016E0B0(void) {
     mtc1 $v0, $f13
     lui $v0, (0xC0A00000 >> 16)
     mtc1 $v0, $f12
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0xDC($s0)
     adda.s $f1, $f0
@@ -77,7 +77,7 @@ asm void func_0016E0B0(void) {
     lui $v0, (0x3DCCCCCD >> 16)
     ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0xE8($s0)
     add.s $f1, $f1, $f0
@@ -91,7 +91,7 @@ asm void func_0016E0B0(void) {
     lwc1 $f1, 0x34($v0)
     lwc1 $f0, 0xE8($s0)
     add.s $f12, $f1, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lw $v1, 0x20($s0)
     swc1 $f0, 0x34($v1)

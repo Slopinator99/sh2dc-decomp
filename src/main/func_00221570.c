@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001D18B0();
-s32 func_002220F0();
+M2C_UNK shCharacter_Manage_SetJamesAnimeAdresss();
+s32 SeekMemAdminKind();
 extern M2C_UNK D_011F2B54;
 
 s32 func_00221570(void *arg0, s32 arg1) {
     s32 temp_s2;
 
-    temp_s2 = *(s32 *)((s8 *)&D_011F2B54 + (func_002220F0(M2C_FIELD(arg0, s16 *, 0x10)) * 0x34));
-    func_001D18B0(arg0, arg1);
+    temp_s2 = *(s32 *)((s8 *)&D_011F2B54 + (SeekMemAdminKind(M2C_FIELD(arg0, s16 *, 0x10)) * 0x34));
+    shCharacter_Manage_SetJamesAnimeAdresss(arg0, arg1);
     return temp_s2;
 }

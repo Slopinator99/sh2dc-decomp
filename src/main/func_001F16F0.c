@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern s32 D_011C1530;
 extern s32 D_011C16A0;
 
-void func_001F16F0(void) {
+void Transfer_Vu0toSpr(void) {
     s32 temp_a1;
 
     temp_a1 = D_011C1530 << 0xC;

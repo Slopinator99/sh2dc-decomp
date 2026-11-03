@@ -1,8 +1,8 @@
 /* enAnimeReverse (src/Enemy/en_common.c, beta debug symbols, exact) */
-char *func_00120DB0();
+char *shCharacterAnimeGetInfo();
 
-void func_0014A930(char *a0) {
-    char *v = func_00120DB0(*(int *)(a0 + 0x20));
+void enAnimeReverse(char *a0) {
+    char *v = shCharacterAnimeGetInfo(*(int *)(a0 + 0x20));
     short h = *(short *)(a0 + 0xC);
 
     if (h > 0) {

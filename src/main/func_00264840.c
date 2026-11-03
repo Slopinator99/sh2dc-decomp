@@ -3,7 +3,7 @@
 extern int D_0039F510[];
 extern int D_0039F520[];
 extern int D_0039F530[];
-int func_00264840(int a0)
+int _loadBgKG2_Delete(int a0)
 {
   int v;
   if (((0 <= a0) && (a0 < 4)) != 0)

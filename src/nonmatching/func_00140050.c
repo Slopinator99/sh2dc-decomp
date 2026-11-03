@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void func_00140050(u32 arg0, s8 *arg1) {
+void EFCTGetGiftag(u32 arg0, s8 *arg1) {
     switch (arg0) {
     case 1:
     case 2:

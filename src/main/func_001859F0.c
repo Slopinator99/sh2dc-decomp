@@ -3,15 +3,15 @@
 extern char D_002D4A90[];
 extern int D_00E563E0[];
 
-void func_001858D0(char *, int, int);
+void sh2gfw_Thr_d1d2SyncKick(char *, int, int);
 
-void func_001859F0(void) {
+void sh2gfw_UnLock_AllTexSlot_For_Shadow(void) {
     int i;
 
     for (i = 1; i < 5; i++) {
         char *s = D_002D4A90;
         int v = D_00E563E0[i];
 
-        func_001858D0(s, v, i);
+        sh2gfw_Thr_d1d2SyncKick(s, v, i);
     }
 }

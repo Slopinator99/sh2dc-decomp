@@ -1,4 +1,4 @@
-int func_001CCBC0(int a0) {
+int titleGetBattleLevelFromCursor(int a0) {
     int r = 2;
 
     switch (a0) {

@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern s32 D_0058B528;
+extern s32 execEnv_auto_exit_time;
 extern s64 D_011C16F8;
 
-void func_001F1FE0(s32 arg0) {
+void dbFlowStartCheck(s32 arg0) {
     if (arg0 != 0) {
-        D_011C16F8 = D_0058B528 * 0x3C;
+        D_011C16F8 = execEnv_auto_exit_time * 0x3C;
         return;
     }
     D_011C16F8 = 0;

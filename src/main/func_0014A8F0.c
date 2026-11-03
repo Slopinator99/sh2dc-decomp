@@ -6,9 +6,9 @@ typedef struct S {
     int w20;
 } S;
 
-void func_00120C00(int);
+void shCharacterAnimeFrameSet(int);
 
-void func_0014A8F0(S *a0, unsigned short a1) {
+void enAnimeFrameSet(S *a0, unsigned short a1) {
     a0->w14 = a1 * 2400;
-    func_00120C00(a0->w20);
+    shCharacterAnimeFrameSet(a0->w20);
 }

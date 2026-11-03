@@ -5,14 +5,14 @@ typedef struct E {
 
 extern E D_002D3890[];
 
-void func_00149FE0(int, int, int);
-void func_0015E7D0(int);
+void enAnimeSet(int, int, int);
+void enNSESetMoveCount(int);
 
 void func_0015E1D0(int a0, int a1) {
     if (a1 >= 0) {
-        func_00149FE0(a0, a1, D_002D3890[a1].h);
+        enAnimeSet(a0, a1, D_002D3890[a1].h);
         if (a1 == 2) {
-            func_0015E7D0(a0);
+            enNSESetMoveCount(a0);
         }
     }
 }

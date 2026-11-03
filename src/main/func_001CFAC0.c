@@ -8,11 +8,11 @@ extern char D_0117FBB0[];
 extern char D_0117FBB4[];
 extern char D_0117FBB8[];
 extern char D_0117FBBC[];
-void func_00175B70(void);
-void func_00176A10(void);
-void func_0018EF10(void);
-void func_001B8070(void);
-void func_001B8BE0(void);
+void shQzero(void);
+void spkDmaKick(void);
+void d1cSend(void);
+void PictureDraw(void);
+void PictureLoadImage(void);
 void func_001D0040(void);
 void func_001EC130(void);
 void func_0029A248(void);
@@ -120,11 +120,11 @@ asm void func_001CFAC0(void) {
     paddub $a1, $zero, $zero
     addiu $a2, $zero, -1
     paddub $a3, $a2, $zero
-    jal func_001B8BE0
+    jal PictureLoadImage
     nop
     addiu $a0, $sp, 0x20
     addiu $a1, $zero, 0x44
-    jal func_00175B70
+    jal shQzero
     nop
     jal func_001EC130
     nop
@@ -258,7 +258,7 @@ asm void func_001CFAC0(void) {
     ori $v0, $v0, 0x2
     sh $v0, 0x62($sp)
     addiu $a0, $sp, 0x20
-    jal func_001B8070
+    jal PictureDraw
     nop
     addiu $s0, $s0, 0x1
     slti $v0, $s0, 0x6
@@ -343,12 +343,12 @@ asm void func_001CFAC0(void) {
     ori $v0, $v0, 0x2
     sh $v0, 0x62($sp)
     addiu $a0, $sp, 0x20
-    jal func_001B8070
+    jal PictureDraw
     nop
-    jal func_00176A10
+    jal spkDmaKick
     nop
     paddub $a0, $v0, $zero
-    jal func_0018EF10
+    jal d1cSend
     nop
     paddub $v0, $zero, $zero
     .word 0x7BBF0010 /* lq $ra, 0x10($sp) */

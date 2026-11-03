@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern s64 D_011812D8;
 extern s64 D_011812E0;
 
-void func_001EAEC0(void) {
+void shMtIncVStartCount(void) {
     D_011812D8 += 1;
     D_011812E0 += 1;
 }

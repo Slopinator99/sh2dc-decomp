@@ -14,7 +14,7 @@ typedef struct O {
     int idx;
 } O;
 
-void func_0017A940(O *o) {
+void ResetNodeArraySet(O *o) {
     o->idx = 0;
     o->cur = &o->e[o->idx];
     o->oth = &o->e[(o->idx != 0) ^ 1];

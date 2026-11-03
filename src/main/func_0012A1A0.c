@@ -1,5 +1,5 @@
 /* Model3WorkEquipmentFlag (src/Chacter_Draw/model3_equip_n.c, beta debug symbols, exact) */
-asm void func_0012A1A0(void) {
+asm void Model3WorkEquipmentFlag(void) {
     lq $v1, 0x10($a0)
     slti $v0, $a1, 0x40
     .word 0x14400002 /* bnez $v0, .L0012A1B4 */

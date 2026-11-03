@@ -13,23 +13,23 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00191400();
-M2C_UNK func_00191450();
-s32 func_001C4950();
-s32 func_001C49A0();
-s32 func_001C4B40();
+M2C_UNK utilExclLockOtherThread();
+M2C_UNK utilExclUnlockOtherThread();
+s32 ___fsSubCmdCheckCdHdFile();
+s32 ___fsSubCmdCheckRootFile();
+s32 ___fsSubCmdCheckCdHdExistFile();
 
-s32 func_001C4BD0(s32 arg0) {
+s32 fsCmdCheckExistFile(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    func_00191400();
-    temp_v0 = func_001C49A0(arg0);
-    if (func_001C4950(temp_v0) == 0) {
+    utilExclLockOtherThread();
+    temp_v0 = ___fsSubCmdCheckRootFile(arg0);
+    if (___fsSubCmdCheckCdHdFile(temp_v0) == 0) {
         var_v0 = -2;
     } else {
-        var_v0 = func_001C4B40(temp_v0);
+        var_v0 = ___fsSubCmdCheckCdHdExistFile(temp_v0);
     }
-    func_00191450();
+    utilExclUnlockOtherThread();
     return var_v0;
 }

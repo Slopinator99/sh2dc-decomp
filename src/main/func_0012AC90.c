@@ -17,7 +17,7 @@ M2C_UNK func_002BDE38();
 extern M2C_UNK D_002D27F0;
 extern s32 D_002D27F8;
 extern M2C_UNK D_002D2800;
-extern f32 D_002D2808;
+extern f32 ambient_factor;
 extern M2C_UNK D_002D2810;
 extern s32 D_002D2818;
 extern M2C_UNK D_002D2820;
@@ -40,10 +40,10 @@ extern M2C_UNK D_00451740;
 extern s32 D_00451860;
 extern s32 D_00451880;
 
-void func_0012AC90(void) {
+void Model3Init(void) {
     if (D_00451880 == 0) {
         D_002D27F8 = 0x40000000;
-        D_002D2808 = D_002D6B3C;
+        ambient_factor = D_002D6B3C;
         D_002D2818 = 0x40000000;
         D_002D2828 = D_002D6B3C;
         func_002BDE38(&D_004516E0, &D_002D27F0);

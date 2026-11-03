@@ -3,6 +3,6 @@
 
 extern unsigned short D_0064FDC0[];
 
-unsigned short func_00131440(int i) {
+unsigned short sh2gfw_get_ModelIndexTB(int i) {
     return D_0064FDC0[i];
 }

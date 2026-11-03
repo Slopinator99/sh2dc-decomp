@@ -1,9 +1,9 @@
 /* fcCdCheckDisk (src/Multi_thr/filesys/fileserv.c, beta debug symbols, exact) */
 extern int D_0116A5C8;
-extern void func_001C6020();
-extern void func_001908C0();
+extern void fsCmdCdCheckDisk();
+extern void CmdQueuePut1();
 
-void func_001C6EA0(int p0) {
+void fcCdCheckDisk(int p0) {
     int v0_0 = D_0116A5C8;
-    ((void (*)(int, void *, int))func_001908C0)(v0_0, (void *)func_001C6020, p0);
+    ((void (*)(int, void *, int))CmdQueuePut1)(v0_0, (void *)fsCmdCdCheckDisk, p0);
 }

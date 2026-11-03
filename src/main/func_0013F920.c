@@ -1,10 +1,10 @@
 /* CFLAGS: -O0 */
 /* EFCTThreeDWork (src/Effect/ef_common.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175D00(void);
+void shMulMatrix(void);
 void func_002BDE48(void);
 void func_002C1CF0(void);
-asm void func_0013F920(void) {
+asm void EFCTThreeDWork(void) {
     addiu $sp, $sp, -256
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -50,7 +50,7 @@ asm void func_0013F920(void) {
     addiu $a0, $sp, 0x70
     addiu $a1, $sp, 0xB0
     addiu $a2, $sp, 0x30
-    jal func_00175D00
+    jal shMulMatrix
     nop
     paddub $s0, $zero, $zero
     .word 0x1000003F /* b .L0013FAE0 */

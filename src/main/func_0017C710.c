@@ -1,5 +1,5 @@
-extern char D_002D6EA4;
+extern char Noise_Packet;
 
 void func_0017C710(void) {
-    D_002D6EA4 = 0;
+    Noise_Packet = 0;
 }

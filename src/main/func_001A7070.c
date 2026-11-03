@@ -16,38 +16,38 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 M2C_UNK func_0013D380();
-M2C_UNK func_0017A690();
-M2C_UNK func_00181790();
+M2C_UNK sh2gfw_test_shcamera_main();
+M2C_UNK Exec_PostDraw_OVfunc();
 s32 func_001817E0();
-M2C_UNK func_00184BD0();
+M2C_UNK sh2gfw_Set_JmsSpot_OnOrOff();
 M2C_UNK func_001A6FD0();
-M2C_UNK func_001A7130();
-M2C_UNK func_001A7350();
-M2C_UNK func_001A7650();
-M2C_UNK func_001A7700();
-M2C_UNK func_001A7840();
-M2C_UNK func_001DA3A0();
-M2C_UNK func_0025CC60();
+M2C_UNK Noise_and_FontDraw();
+M2C_UNK Calc_Set_Matrix();
+M2C_UNK kari_setdmatag_and_draw();
+M2C_UNK Draw_Character_And_Shadow();
+M2C_UNK Spack_All_Draw();
+M2C_UNK fjMoveEffect();
+M2C_UNK HH_Effect_Object_SPK_Texture_Post();
 M2C_UNK func_00284970();
 extern s64 D_01101BB0;
-void func_001A7070(void)
+void draw_main(void)
 {
   func_0013D380(*((volatile s32 *) 0x10000000), 8);
-  func_0017A690();
+  sh2gfw_test_shcamera_main();
   func_001A6FD0();
   *((volatile s32 *) 0x10000800) = 0;
-  func_001A7350();
-  func_00184BD0();
+  Calc_Set_Matrix();
+  sh2gfw_Set_JmsSpot_OnOrOff();
   func_00284970();
-  func_001A7650();
-  func_001A7700();
-  func_001DA3A0();
-  func_0025CC60();
-  func_001A7840();
-  func_00181790();
+  kari_setdmatag_and_draw();
+  Draw_Character_And_Shadow();
+  fjMoveEffect();
+  HH_Effect_Object_SPK_Texture_Post();
+  Spack_All_Draw();
+  Exec_PostDraw_OVfunc();
   if (func_001817E0() == 0)
   {
-    func_001A7130(0);
+    Noise_and_FontDraw(0);
   }
   D_01101BB0 = (*((volatile s32 *) 0x10000800)) & 0xFFFFFFFFu;
 }

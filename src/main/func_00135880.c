@@ -3,7 +3,7 @@
 extern int D_004C5AB8;
 extern char D_004C59B0[];
 extern char D_004C59B4[];
-void func_00135880(int v)
+void clAddDynamicWall(int v)
 {
   int off = D_004C5AB8 * 132;
   int *c = (int *) (((0, D_004C59B0)) + off);

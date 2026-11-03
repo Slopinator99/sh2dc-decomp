@@ -5,7 +5,7 @@ typedef struct E {
     char pad2[0x34];
 } E;
 
-void func_00140840(unsigned int a0, int a1, E *a2) {
+void CalibrationZValue(unsigned int a0, int a1, E *a2) {
     unsigned int i;
 
     for (i = 0; i < a0; i++) {

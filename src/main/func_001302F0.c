@@ -3,6 +3,6 @@
 
 extern char *D_004BFF00;
 
-char *func_001302F0(void) {
+char *CharacterOt_KtVif1Ot2(void) {
     return D_004BFF00 + 0x800;
 }

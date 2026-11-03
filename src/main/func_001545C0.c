@@ -1,12 +1,12 @@
 /* CFLAGS: -O0 */
 /* enEfctSetSpray (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00152B80(void);
-void func_001757A0(void);
-void func_001758C0(void);
-void func_0019BFD0(void);
+void enMultColor(void);
+void shRandF(void);
+void shSway1f(void);
+void shTSKSetTask(void);
 void func_002C1C60(void);
-asm void func_001545C0(void) {
+asm void enEfctSetSpray(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x50($sp)
     sq $s4, 0x40($sp)
@@ -18,10 +18,10 @@ asm void func_001545C0(void) {
     paddub $s3, $a1, $zero
     paddub $s2, $a2, $zero
     paddub $s1, $a3, $zero
-    .word 0x3C020015 /* lui $v0, %hi(func_00154820) */
-    .word 0x24444820 /* addiu $a0, $v0, %lo(func_00154820) */
+    .word 0x3C020015 /* lui $v0, %hi(enEfctMoveSpray) */
+    .word 0x24444820 /* addiu $a0, $v0, %lo(enEfctMoveSpray) */
     addiu $a1, $zero, 0x5
-    jal func_0019BFD0
+    jal shTSKSetTask
     nop
     paddub $s0, $v0, $zero
     .word 0x1200007A /* beqz $s0, .L001547F0 */
@@ -42,7 +42,7 @@ asm void func_001545C0(void) {
     mtc1 $v0, $f12
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0x30($s0)
     add.s $f0, $f1, $f0
@@ -51,7 +51,7 @@ asm void func_001545C0(void) {
     mtc1 $v0, $f12
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0x34($s0)
     add.s $f0, $f1, $f0
@@ -60,7 +60,7 @@ asm void func_001545C0(void) {
     mtc1 $v0, $f12
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lwc1 $f1, 0x38($s0)
     add.s $f0, $f1, $f0
@@ -82,10 +82,10 @@ asm void func_001545C0(void) {
     vwaitq
     vmulq.xyz $vf4, $vf4, $Q
     sqc2 $vf4, 0x0($v0)
-    jal func_001757A0
+    jal shRandF
     nop
     swc1 $f0, 0x5C($s0)
-    jal func_001757A0
+    jal shRandF
     nop
     swc1 $f0, 0x60($s0)
     lui $v0, (0x3F19999A >> 16)
@@ -136,14 +136,14 @@ asm void func_001545C0(void) {
     nop
     paddub $a0, $s2, $zero
     addiu $a1, $zero, 0x30
-    jal func_00152B80
+    jal enMultColor
     nop
     paddub $s2, $v0, $zero
     .word 0x10000006 /* b .L001547EC */
     nop
     paddub $a0, $s2, $zero
     addiu $a1, $zero, 0x18
-    jal func_00152B80
+    jal enMultColor
     nop
     paddub $s2, $v0, $zero
     sw $s2, 0x40($s0)

@@ -3,16 +3,16 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_011C1B70[];
 extern char D_011C1BB0[];
-void func_0013BA60(void);
-void func_0020DAC0(void);
-asm void func_0020CC30(void) {
+void clCheckHitEyesOnlyFloor(void);
+void GetMariaPartsWorldMatrix(void);
+asm void MariaCheckFootLine(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
     addiu $a0, $sp, 0x20
     addiu $a1, $zero, 0x8
-    jal func_0020DAC0
+    jal GetMariaPartsWorldMatrix
     nop
     addiu $a2, $sp, 0x60
     addiu $v0, $sp, 0x50
@@ -37,10 +37,10 @@ asm void func_0020CC30(void) {
     .word 0x3C02011C /* lui $v0, %hi(D_011C1B50) */
     .word 0x24441B50 /* addiu $a0, $v0, %lo(D_011C1B50) */
     paddub $a1, $s0, $zero
-    jal func_0013BA60
+    jal clCheckHitEyesOnlyFloor
     nop
-    .word 0x3C010040 /* lui $at, %hi(D_003FF9C0) */
-    .word 0x8C23F9C0 /* lw $v1, %lo(D_003FF9C0)($at) */
+    .word 0x3C010040 /* lui $at, %hi(obj_outdoor_skelton) */
+    .word 0x8C23F9C0 /* lw $v1, %lo(obj_outdoor_skelton)($at) */
     addiu $v0, $zero, 0x1
     .word 0x1462000D /* bne $v1, $v0, .L0020CCF8 */
     nop
@@ -57,7 +57,7 @@ asm void func_0020CC30(void) {
     sqc2 $vf4, 0x0($v1)
     addiu $a0, $sp, 0x20
     addiu $a1, $zero, 0x7
-    jal func_0020DAC0
+    jal GetMariaPartsWorldMatrix
     nop
     addiu $a2, $sp, 0x60
     addiu $v0, $sp, 0x50
@@ -82,7 +82,7 @@ asm void func_0020CC30(void) {
     .word 0x3C02011C /* lui $v0, %hi(D_011C1B90) */
     .word 0x24441B90 /* addiu $a0, $v0, %lo(D_011C1B90) */
     paddub $a1, $s0, $zero
-    jal func_0013BA60
+    jal clCheckHitEyesOnlyFloor
     nop
     .word 0x3C01011C /* lui $at, %hi(D_011C1B90) */
     .word 0x8C241B90 /* lw $a0, %lo(D_011C1B90)($at) */

@@ -8,11 +8,11 @@ extern short D_011699F6;
 extern int D_01169068;
 extern int D_01169064;
 extern int D_01169048;
-extern int D_0116906C;
-int func_001BE0B0();
+extern int oddeven;
+int fontSetStreamMax();
 int func_001C1830();
 
-void func_001BE010(void) {
+void fontClear(void) {
     int c1;
     int t1;
     int c2;
@@ -26,8 +26,8 @@ void func_001BE010(void) {
     D_01169068 = 128;
     D_01169064 = 128;
     D_01169048 = 0;
-    t1 = D_0116906C;
-    D_0116906C = ((t1 & 28920) | 1);
-    c2 = func_001BE0B0(0x200, 64, 0x200);
+    t1 = oddeven;
+    oddeven = ((t1 & 28920) | 1);
+    c2 = fontSetStreamMax(0x200, 64, 0x200);
     return;
 }

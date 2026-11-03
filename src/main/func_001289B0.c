@@ -16,8 +16,8 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 void *func_001281A0();
-unsigned long func_00128210();
-void func_001289B0(f32 fparg0, f32 fparg1)
+unsigned long UpdateFParam();
+void LightSetFalloff(f32 fparg0, f32 fparg1)
 {
   void *temp_v0;
   void *new_var;
@@ -25,5 +25,5 @@ void func_001289B0(f32 fparg0, f32 fparg1)
   *((f32 *) (((s8 *) new_var) + 0x70)) = fparg0;
   *((f32 *) (((s8 *) temp_v0) + 0x74)) = fparg1;
  do { } while (0);
-  func_00128210(temp_v0);
+  UpdateFParam(temp_v0);
 }

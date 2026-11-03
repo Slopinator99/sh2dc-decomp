@@ -1,6 +1,6 @@
 /* Model3DrawPre (src/Chacter_Draw/model3_n.c, beta debug symbols, exact) */
-void func_0012E0E0(void);
+void Model3LoadMpg1(void);
 
-void func_0012A390(void) {
-    func_0012E0E0();
+void Model3DrawPre(void) {
+    Model3LoadMpg1();
 }

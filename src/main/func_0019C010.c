@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern s32 D_010F6BE0;
 extern void *D_010F6BE8;
 
-void *func_0019C010(void *arg0, s32 arg1) {
+void *shTSKSetTaskPrev(void *arg0, s32 arg1) {
     void *temp_a3;
     void *temp_v0;
 

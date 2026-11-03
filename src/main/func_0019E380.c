@@ -1,13 +1,13 @@
 /* CFLAGS: -O0 */
 /* vcSetNearRoadAryByCharaPos (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001751B0(void);
-void func_00175220(void);
-void func_00175640(void);
-void func_0019EA50(void);
-void func_001A4A50(void);
-void func_001AF3B0(void);
-asm void func_0019E380(void) {
+void shAngleRegulate(void);
+void shAtan2(void);
+void shRotMatrixY(void);
+void vcRetRoadUsePriority(void);
+void vcGetXZSumDistFromLimArea(void);
+void vcTransRotRoadArea(void);
+asm void vcSetNearRoadAryByCharaPos(void) {
     addiu $sp, $sp, -400
     sq $ra, 0x80($sp)
     sq $s4, 0x70($sp)
@@ -58,7 +58,7 @@ asm void func_0019E380(void) {
     lwc1 $f1, 0x24($s0)
     lwc1 $f0, 0x2C($s0)
     sub.s $f12, $f1, $f0
-    jal func_00175220
+    jal shAtan2
     nop
     mov.s $f20, $f0
     addiu $v0, $sp, 0xF0
@@ -72,12 +72,12 @@ asm void func_0019E380(void) {
     sqc2 $vf5, 0x10($v0)
     sqc2 $vf6, 0x0($v0)
     neg.s $f12, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     addiu $a0, $sp, 0xF0
     paddub $a1, $a0, $zero
     mov.s $f12, $f0
-    jal func_00175640
+    jal shRotMatrixY
     nop
     lwc1 $f0, 0x28($s0)
     swc1 $f0, 0x120($sp)
@@ -90,7 +90,7 @@ asm void func_0019E380(void) {
     addiu $a0, $sp, 0x170
     addiu $a1, $sp, 0xF0
     addiu $a2, $sp, 0x90
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     lwc1 $f0, 0x30($s0)
     swc1 $f0, 0x90($sp)
@@ -99,7 +99,7 @@ asm void func_0019E380(void) {
     addiu $a0, $sp, 0x180
     addiu $a1, $sp, 0xF0
     addiu $a2, $sp, 0x90
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     lwc1 $f1, 0x170($sp)
     lwc1 $f0, 0x180($sp)
@@ -132,7 +132,7 @@ asm void func_0019E380(void) {
     lwc1 $f1, 0x4($s0)
     lwc1 $f0, 0xC($s0)
     sub.s $f12, $f1, $f0
-    jal func_00175220
+    jal shAtan2
     nop
     mov.s $f21, $f0
     addiu $v0, $sp, 0x130
@@ -146,12 +146,12 @@ asm void func_0019E380(void) {
     sqc2 $vf5, 0x10($v0)
     sqc2 $vf6, 0x0($v0)
     neg.s $f12, $f21
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     addiu $a0, $sp, 0x130
     paddub $a1, $a0, $zero
     mov.s $f12, $f0
-    jal func_00175640
+    jal shRotMatrixY
     nop
     lwc1 $f0, 0x8($s0)
     swc1 $f0, 0x160($sp)
@@ -164,7 +164,7 @@ asm void func_0019E380(void) {
     addiu $a0, $sp, 0x170
     addiu $a1, $sp, 0x130
     addiu $a2, $sp, 0x90
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     lwc1 $f0, 0x10($s0)
     swc1 $f0, 0x90($sp)
@@ -173,7 +173,7 @@ asm void func_0019E380(void) {
     addiu $a0, $sp, 0x180
     addiu $a1, $sp, 0x130
     addiu $a2, $sp, 0x90
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     lwc1 $f1, 0x170($sp)
     lwc1 $f0, 0x180($sp)
@@ -207,7 +207,7 @@ asm void func_0019E380(void) {
     addiu $a0, $sp, 0xA0
     addiu $a1, $sp, 0x130
     addiu $a2, $sp, 0x90
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     lwc1 $f0, 0xA0($sp)
     sub.s $f1, $f0, $f30
@@ -278,7 +278,7 @@ asm void func_0019E380(void) {
     mov.s $f15, $f23
     mov.s $f16, $f24
     mov.s $f17, $f25
-    jal func_001A4A50
+    jal vcGetXZSumDistFromLimArea
     nop
     swc1 $f0, 0xC($s1)
     lwc1 $f2, 0x40($s1)
@@ -308,7 +308,7 @@ asm void func_0019E380(void) {
     lw $v0, 0x5C($s0)
     sw $v0, 0x4($s1)
     lbu $a0, 0x4C($s0)
-    jal func_0019EA50
+    jal vcRetRoadUsePriority
     nop
     sw $v0, 0x8($s1)
     swc1 $f26, 0x18($s1)
@@ -348,7 +348,7 @@ asm void func_0019E380(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     mov.s $f12, $f20
-    jal func_00175640
+    jal shRotMatrixY
     nop
     lwc1 $f0, 0x28($s0)
     neg.s $f0, $f0
@@ -387,7 +387,7 @@ asm void func_0019E380(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     mov.s $f12, $f21
-    jal func_00175640
+    jal shRotMatrixY
     nop
     lwc1 $f0, 0x8($s0)
     neg.s $f0, $f0

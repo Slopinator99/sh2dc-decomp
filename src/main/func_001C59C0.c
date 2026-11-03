@@ -13,22 +13,22 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001C5970();
-s32 func_001C84A0();
-M2C_UNK func_001C8590();
+s32 strcmp__();
+s32 shHdOpen();
+M2C_UNK shHdClose();
 M2C_UNK func_0029B580();
-extern s8 D_00366290;
+extern s8 hdopen_lastpath;
 extern s32 D_00366390;
 extern s32 D_0116A578;
 
-s32 func_001C59C0(s32 arg0, s32 arg1) {
-    if ((func_001C5970(arg0, &D_00366290) != 0) || (D_0116A578 != arg1)) {
-        if (D_00366290 != 0) {
-            func_001C8590(D_00366390);
+s32 shHdOpenC(s32 arg0, s32 arg1) {
+    if ((strcmp__(arg0, &hdopen_lastpath) != 0) || (D_0116A578 != arg1)) {
+        if (hdopen_lastpath != 0) {
+            shHdClose(D_00366390);
         }
-        D_00366390 = func_001C84A0(arg0, arg1);
+        D_00366390 = shHdOpen(arg0, arg1);
         D_0116A578 = arg1;
-        func_0029B580(&D_00366290, arg0);
+        func_0029B580(&hdopen_lastpath, arg0);
     }
     return D_00366390;
 }

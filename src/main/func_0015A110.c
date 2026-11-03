@@ -1,26 +1,26 @@
 /* enMKNCtrlAround (src/Enemy/en_mkn.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
+void enCheckDamage(void);
 void func_00145A10(void);
-void func_00145B00(void);
-void func_00145BB0(void);
-void func_00147170(void);
-void func_001486C0(void);
+void enGetPlayerDirection(void);
+void enGetPlayerAngle(void);
+void enMoveAngle(void);
+void enSetPath(void);
 void func_0015B6E0(void);
-void func_0015B9B0(void);
-void func_0015BD80(void);
+void enMKNAnimeSet(void);
+void enMKNAutoRecovery(void);
 void func_0015BDF0(void);
-void func_0015C060(void);
-void func_0015C250(void);
-void func_001751B0(void);
-void func_001755A0(void);
-asm void func_0015A110(void) {
+void enMKNGetRotSpeed(void);
+void enMKNSoundLife(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+asm void enMKNCtrlAround(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
     swc1 $f20, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400006 /* beqz $v0, .L0015A148 */
     nop
@@ -34,7 +34,7 @@ asm void func_0015A110(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x1
-    jal func_0015B9B0
+    jal enMKNAnimeSet
     nop
     paddub $a0, $s0, $zero
     jal func_0015BDF0
@@ -43,14 +43,14 @@ asm void func_0015A110(void) {
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00145BB0
+    jal enGetPlayerAngle
     nop
     mov.s $f20, $f0
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     sub.s $f12, $f0, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mtc1 $zero, $f1
     nop
@@ -74,7 +74,7 @@ asm void func_0015A110(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     mov.s $f12, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
     jal func_00145A10
@@ -87,7 +87,7 @@ asm void func_0015A110(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_001486C0
+    jal enSetPath
     nop
     lwc1 $f1, 0x2C($s0)
     abs.s $f1, $f1
@@ -101,17 +101,17 @@ asm void func_0015A110(void) {
     addiu $v0, $zero, 0x6
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
-    jal func_0015C060
+    jal enMKNGetRotSpeed
     nop
     addiu $a0, $s0, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x34($v0)
     paddub $a0, $s0, $zero
-    jal func_0015BD80
+    jal enMKNAutoRecovery
     nop
     paddub $a0, $s0, $zero
     jal func_0015B6E0
@@ -150,7 +150,7 @@ asm void func_0015A110(void) {
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_0015C250
+    jal enMKNSoundLife
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

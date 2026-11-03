@@ -1,5 +1,5 @@
 extern int D_0117FD98;
-int func_0021EA80();
+int dbSwitchSysPadPort();
 
 int func_001D0720(int a0) {
     int s0;
@@ -10,14 +10,14 @@ int func_001D0720(int a0) {
     s0 = a0;
     if (a0 == 0) goto L001D0798;
     if (s0 == 1) goto L001D0760;
-    c1 = func_0021EA80();
+    c1 = dbSwitchSysPadPort();
     if (c1 != 0) goto L001D0760;
     v0 = -1;
     goto L001D079C;
 L001D0760:
     t1 = D_0117FD98;
     if (s0 == t1) goto L001D078C;
-    c2 = func_0021EA80();
+    c2 = dbSwitchSysPadPort();
     if (c2 == 0) goto L001D078C;
     v0 = -1;
     goto L001D079C;

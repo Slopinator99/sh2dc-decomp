@@ -1,28 +1,28 @@
 /* enREDCtrlWander (src/Enemy/en_red.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_001453B0(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
-void func_00164550(void);
-void func_00164650(void);
-void func_00164CB0(void);
-void func_00165070(void);
-void func_00165210(void);
-void func_00165380(void);
-void func_001755A0(void);
-asm void func_001627F0(void) {
+void enCheckDamage(void);
+void enCheckSpray(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
+void enREDSetDamage(void);
+void enREDCanSeePlayer(void);
+void enREDAnimeSet(void);
+void enREDGetWalkSpeed(void);
+void enREDGetRotSpeed(void);
+void enREDSoundLife(void);
+void shSinCosV_Scale(void);
+asm void enREDCtrlWander(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400015 /* beqz $v0, .L00162860 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00164550
+    jal enREDSetDamage
     nop
     .word 0x10400006 /* beqz $v0, .L00162838 */
     nop
@@ -32,7 +32,7 @@ asm void func_001627F0(void) {
     .word 0x1000004E /* b .L0016296C */
     nop
     paddub $a0, $s0, $zero
-    jal func_001453B0
+    jal enCheckSpray
     nop
     .word 0x10400006 /* beqz $v0, .L00162860 */
     nop
@@ -46,18 +46,18 @@ asm void func_001627F0(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x1
-    jal func_00164CB0
+    jal enREDAnimeSet
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00165070
+    jal enREDGetWalkSpeed
     nop
     lw $v1, 0x20($s0)
     lui $v0, (0x44BB8000 >> 16)
@@ -65,7 +65,7 @@ asm void func_001627F0(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x20
     lwc1 $f12, 0x34($v1)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $v0, $v0, 0x20
@@ -77,19 +77,19 @@ asm void func_001627F0(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_001486C0
+    jal enSetPath
     nop
-    jal func_00165210
+    jal enREDGetRotSpeed
     nop
     addiu $a0, $s0, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x34($v0)
     paddub $a0, $s0, $zero
-    jal func_00164650
+    jal enREDCanSeePlayer
     nop
     slti $v1, $v0, 0x2
     .word 0x14600006 /* bnez $v1, .L00162948 */
@@ -106,7 +106,7 @@ asm void func_001627F0(void) {
     sb $zero, 0x3($s0)
     nop
     paddub $a0, $s0, $zero
-    jal func_00165380
+    jal enREDSoundLife
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

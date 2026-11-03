@@ -1,8 +1,8 @@
-int func_0020A1E0();
-void func_0020AFD0();
+int mar_sub_flg_on();
+void mar_sub_flg_check();
 
 void func_0020B560(void) {
-    if (func_0020A1E0(0x20) != 0) {
-        func_0020AFD0(5);
+    if (mar_sub_flg_on(0x20) != 0) {
+        mar_sub_flg_check(5);
     }
 }

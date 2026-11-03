@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00182C50();
-M2C_UNK func_00182DC0();
-M2C_UNK func_001830B0();
-M2C_UNK func_001833A0();
+s32 Check_RevChara();
+M2C_UNK init_CharaTex();
+M2C_UNK init_ReverseCharaTex();
+M2C_UNK Init_WithoutCharaTex();
 M2C_UNK func_001EA410();
 extern M2C_UNK D_003C2A70;
 extern M2C_UNK D_003C2A80;
 extern M2C_UNK D_003C2AA0;
 extern M2C_UNK D_00E56400;
 
-void func_00182CC0(void *arg0) {
+void sh2gfw_init_CharaModel_TextureData(void *arg0) {
     s32 temp_a1;
     void *temp_s1;
 
@@ -32,18 +32,18 @@ void func_00182CC0(void *arg0) {
     func_001EA410(&D_003C2A70, M2C_FIELD(temp_s1, s32 *, 4));
     if (M2C_FIELD(temp_s1, u8 *, 0) != 0) {
         func_001EA410(&D_003C2A80, M2C_FIELD(temp_s1, s32 *, 4));
-        func_001833A0(&D_00E56400, arg0);
+        Init_WithoutCharaTex(&D_00E56400, arg0);
         return;
     }
-    if (func_00182C50(M2C_FIELD(temp_s1, s32 *, 4)) == 0) {
-        func_00182DC0(&D_00E56400, arg0);
+    if (Check_RevChara(M2C_FIELD(temp_s1, s32 *, 4)) == 0) {
+        init_CharaTex(&D_00E56400, arg0);
         return;
     }
     temp_a1 = M2C_FIELD(temp_s1, s32 *, 4);
     if (temp_a1 & 0x20) {
         func_001EA410(&D_003C2AA0, temp_a1);
-        func_001830B0(&D_00E56400, arg0);
+        init_ReverseCharaTex(&D_00E56400, arg0);
         return;
     }
-    func_00182DC0(&D_00E56400, arg0);
+    init_CharaTex(&D_00E56400, arg0);
 }

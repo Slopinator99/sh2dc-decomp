@@ -5,7 +5,7 @@ extern char D_00E82D80[];
 void func_002BDDA8(void *, void *);
 void func_002BDCD0(void *, void *);
 
-int func_0017C200(int a0, int a1) {
+int sh2gfw_Jump_BlockPos(int a0, int a1) {
     int i;
 
     for (i = 0; i < 5; i++) {

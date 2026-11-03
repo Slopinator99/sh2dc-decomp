@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00215D90();
-s32 func_0025D940();
+M2C_UNK shMemCopy();
+s32 FcRead();
 extern M2C_UNK D_00374730;
 extern M2C_UNK D_00374750;
 extern M2C_UNK D_00374770;
@@ -34,7 +34,7 @@ extern M2C_UNK D_0128AA80;
 extern M2C_UNK D_0129AA80;
 extern M2C_UNK D_0129BA80;
 
-s32 func_00215830(u32 arg0) {
+s32 DataLoadMessage(u32 arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
@@ -50,78 +50,78 @@ s32 func_00215830(u32 arg0) {
     case 0:
         temp_a0 = *(&D_00374730 + (D_01236266 * 4));
         if (temp_a0 != D_011C1E50) {
-            var_s0 = func_0025D940(temp_a0, &D_011D1E80);
+            var_s0 = FcRead(temp_a0, &D_011D1E80);
             D_011C1E50 = *(&D_00374730 + (D_01236266 * 4));
         }
         break;
     case 1:
         temp_a0_2 = *(&D_00374750 + (D_01236266 * 4));
         if (temp_a0_2 != D_011C1E58) {
-            var_s0 = func_0025D940(temp_a0_2, &D_011C1E80);
+            var_s0 = FcRead(temp_a0_2, &D_011C1E80);
             D_011C1E58 = *(&D_00374750 + (D_01236266 * 4));
         }
         break;
     case 2:
         temp_a0_3 = *(&D_00374770 + (D_01236266 * 4));
         if (temp_a0_3 != D_011C1E58) {
-            var_s0 = func_0025D940(temp_a0_3, &D_011C1E80);
+            var_s0 = FcRead(temp_a0_3, &D_011C1E80);
             D_011C1E58 = *(&D_00374770 + (D_01236266 * 4));
         }
         break;
     case 3:
         temp_a0_4 = *(&D_00374790 + (D_01236266 * 4));
         if (temp_a0_4 != D_011C1E58) {
-            var_s0 = func_0025D940(temp_a0_4, &D_011C1E80);
+            var_s0 = FcRead(temp_a0_4, &D_011C1E80);
             D_011C1E58 = *(&D_00374790 + (D_01236266 * 4));
         }
         break;
     case 4:
         temp_a0_5 = *(&D_003747B0 + (D_01236266 * 4));
         if (temp_a0_5 != D_011C1E58) {
-            var_s0 = func_0025D940(temp_a0_5, &D_011C1E80);
+            var_s0 = FcRead(temp_a0_5, &D_011C1E80);
             D_011C1E58 = *(&D_003747B0 + (D_01236266 * 4));
         }
         break;
     case 5:
         temp_a0_6 = *(&D_003747D0 + (D_01236266 * 4));
         if (temp_a0_6 != D_011C1E58) {
-            var_s0 = func_0025D940(temp_a0_6, &D_011C1E80);
+            var_s0 = FcRead(temp_a0_6, &D_011C1E80);
             D_011C1E58 = *(&D_003747D0 + (D_01236266 * 4));
         }
         break;
     case 6:
         temp_a0_7 = *((D_01236266 * 4) + (&D_00374850 + (D_012361E0 * 0x18)));
         if (temp_a0_7 != D_011C1E58) {
-            var_s0 = func_0025D940(temp_a0_7, &D_011C1E80);
+            var_s0 = FcRead(temp_a0_7, &D_011C1E80);
             D_011C1E58 = *((D_01236266 * 4) + (&D_00374850 + (D_012361E0 * 0x18)));
         }
         break;
     case 7:
         temp_a0_8 = *(&D_003747F0 + (D_01236266 * 4));
         if (temp_a0_8 != D_011C1E58) {
-            var_s0 = func_0025D940(temp_a0_8, &D_011C1E80);
+            var_s0 = FcRead(temp_a0_8, &D_011C1E80);
             D_011C1E58 = *(&D_003747F0 + (D_01236266 * 4));
         }
         break;
     case 8:
-        func_0025D940(*(&D_00374810 + (D_01236266 * 4)), &D_0129AA80);
-        var_s0 = func_0025D940(*(&D_00374830 + (D_01236266 * 4)), &D_0129BA80);
+        FcRead(*(&D_00374810 + (D_01236266 * 4)), &D_0129AA80);
+        var_s0 = FcRead(*(&D_00374830 + (D_01236266 * 4)), &D_0129BA80);
         break;
     case 10:
         D_011C1E58 = *(&D_00374810 + (D_01236266 * 4));
-        func_00215D90(&D_011C1E80, &D_0129AA80, 0x1000);
+        shMemCopy(&D_011C1E80, &D_0129AA80, 0x1000);
         break;
     case 11:
         D_011C1E58 = *(&D_00374830 + (D_01236266 * 4));
-        func_00215D90(&D_011C1E80, &D_0129BA80, 0x1000);
+        shMemCopy(&D_011C1E80, &D_0129BA80, 0x1000);
         break;
     case 12:
-        var_s0 = func_0025D940(*(&D_003747F0 + (D_01236266 * 4)), &D_0128AA80);
+        var_s0 = FcRead(*(&D_003747F0 + (D_01236266 * 4)), &D_0128AA80);
         break;
     case 13:
-        func_00215D90(&D_0129AA80, &D_011C1E80, 0x10000);
-        func_00215D90(&D_011C1E80, &D_0128AA80, 0x10000);
-        func_00215D90(&D_0128AA80, &D_0129AA80, 0x10000);
+        shMemCopy(&D_0129AA80, &D_011C1E80, 0x10000);
+        shMemCopy(&D_011C1E80, &D_0128AA80, 0x10000);
+        shMemCopy(&D_0128AA80, &D_0129AA80, 0x10000);
         break;
     }
     return var_s0;

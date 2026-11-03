@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00149F90(s32 arg0) {
+s32 enGetLieDirection(s32 arg0) {
     switch (arg0) {
     case 14:
     case 16:

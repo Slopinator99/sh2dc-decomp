@@ -8,16 +8,16 @@ typedef struct N {
 
 extern N *D_00406594;
 
-void func_0011E860(N *, char *, char *);
+void UpdateMatrix(N *, char *, char *);
 
-void func_001201F0(void) {
+void shCharacterUpdateAll(void) {
     N *p = D_00406594;
 
     while (p != 0) {
         if ((p->w4 & 1) != 0) {
             p->w4 &= ~1;
         }
-        func_0011E860(p, (char *)p + 0x30, (char *)p + 0x20);
+        UpdateMatrix(p, (char *)p + 0x30, (char *)p + 0x20);
         p = p->next;
     }
 }

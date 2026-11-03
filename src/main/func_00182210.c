@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s8 *func_001821B0();
+s8 *sh2gfw_Get_pMD();
 
-s32 func_00182210(s32 arg0) {
+s32 sh2gfw_Check_ModelIsOnMemory(s32 arg0) {
     s32 temp_v1_2;
     s8 *temp_v0;
     s8 *temp_v1;
 
-    temp_v0 = func_001821B0();
+    temp_v0 = sh2gfw_Get_pMD();
     if (temp_v0 == NULL) {
         return 0;
     }

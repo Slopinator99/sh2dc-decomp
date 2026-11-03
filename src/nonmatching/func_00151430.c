@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void func_00151430(s8 *arg0, s8 arg1) {
+void enEDBSetMark(s8 *arg0, s8 arg1) {
     s8 temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, s8 *, 0xE0) + 1;

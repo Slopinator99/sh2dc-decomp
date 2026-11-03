@@ -16,7 +16,7 @@ f32 func_002A4278();
 f32 func_002BDC20();
 extern M2C_UNK D_002D2620;
 
-void func_001281C0(s8 *arg0) {
+void UpdateIntensity(s8 *arg0) {
     f32 temp_f0;
 
     temp_f0 = func_002BDC20(arg0 + 0x60, &D_002D2620);

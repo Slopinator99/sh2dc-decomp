@@ -1,30 +1,30 @@
 /* CFLAGS: -O0 */
 /* enREDCtrlBerserk (src/Enemy/en_red.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_001453B0(void);
-void func_00146A70(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
-void func_00164550(void);
-void func_00164A20(void);
-void func_00164CB0(void);
-void func_00165070(void);
-void func_00165210(void);
-void func_00165380(void);
-asm void func_00162C40(void) {
+void enCheckDamage(void);
+void enCheckSpray(void);
+void enGetNearCharacter(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
+void enREDSetDamage(void);
+void enREDCanSeeCharacter(void);
+void enREDAnimeSet(void);
+void enREDGetWalkSpeed(void);
+void enREDGetRotSpeed(void);
+void enREDSoundLife(void);
+asm void enREDCtrlBerserk(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400015 /* beqz $v0, .L00162CB4 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00164550
+    jal enREDSetDamage
     nop
     .word 0x10400006 /* beqz $v0, .L00162C8C */
     nop
@@ -34,7 +34,7 @@ asm void func_00162C40(void) {
     .word 0x10000063 /* b .L00162E14 */
     nop
     paddub $a0, $s0, $zero
-    jal func_001453B0
+    jal enCheckSpray
     nop
     .word 0x10400006 /* beqz $v0, .L00162CB4 */
     nop
@@ -48,21 +48,21 @@ asm void func_00162C40(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x1
-    jal func_00164CB0
+    jal enREDAnimeSet
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00165070
+    jal enREDGetWalkSpeed
     nop
     paddub $a0, $s0, $zero
-    jal func_00146A70
+    jal enGetNearCharacter
     nop
     paddub $s1, $v0, $zero
     addiu $a0, $s1, 0x20
@@ -107,20 +107,20 @@ asm void func_00162C40(void) {
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x30
-    jal func_001486C0
+    jal enSetPath
     nop
-    jal func_00165210
+    jal enREDGetRotSpeed
     nop
     addiu $a0, $s0, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x34($v0)
     paddub $a0, $s0, $zero
     paddub $a1, $s1, $zero
-    jal func_00164A20
+    jal enREDCanSeeCharacter
     nop
     slti $v0, $v0, 0x2
     .word 0x14400004 /* bnez $v0, .L00162E08 */
@@ -129,7 +129,7 @@ asm void func_00162C40(void) {
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00165380
+    jal enREDSoundLife
     nop
     lq $ra, 0x20($sp)
     lq $s1, 0x10($sp)

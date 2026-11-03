@@ -4,21 +4,21 @@ typedef struct S {
     int f24;
 } S;
 
-extern S *D_011377A0;
+extern S *stage;
 
-void func_001D9210(void);
-void func_001D90A0(void);
+void DeleteEnemyWorkOut(void);
+void DeleteEnemyWorkIn(void);
 
-void func_001D9030(void) {
-    switch (D_011377A0->f24) {
+void DeleteEnemyWork(void) {
+    switch (stage->f24) {
     default:
-        func_001D90A0();
+        DeleteEnemyWorkIn();
         break;
     case 1:
     case 2:
     case 3:
     case 4:
-        func_001D9210();
+        DeleteEnemyWorkOut();
         break;
     }
 }

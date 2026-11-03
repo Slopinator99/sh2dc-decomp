@@ -1,13 +1,13 @@
 /* enINSCtrlStay (src/Enemy/en_insect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00145A10(void);
-void func_00145BB0(void);
-void func_00148680(void);
-void func_00149270(void);
-void func_001755A0(void);
-void func_001758C0(void);
-void func_00270760(void);
-asm void func_002705D0(void) {
+void enGetPlayerAngle(void);
+void enInitPath(void);
+void enCheckHitEyes(void);
+void shSinCosV_Scale(void);
+void shSway1f(void);
+void enINSMove(void);
+asm void enINSCtrlStay(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -21,13 +21,13 @@ asm void func_002705D0(void) {
     lui $v0, (0x3DCCCCCD >> 16)
     ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     mtc1 $v0, $f13
-    jal func_001758C0
+    jal shSway1f
     nop
     lw $v0, 0x20($s0)
     lwc1 $f1, 0x34($v0)
     add.s $f12, $f1, $f0
     addiu $a0, $s0, 0x24
-    jal func_00148680
+    jal enInitPath
     nop
     lui $v0, (0x43FA0000 >> 16)
     sw $v0, 0xE8($s0)
@@ -43,7 +43,7 @@ asm void func_002705D0(void) {
     addiu $a1, $v1, 0x20
     paddub $a0, $s0, $zero
     paddub $a2, $v0, $zero
-    jal func_00149270
+    jal enCheckHitEyes
     nop
     mtc1 $zero, $f1
     nop
@@ -52,13 +52,13 @@ asm void func_002705D0(void) {
     .word 0x45000023 /* bc1f .L00270704 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145BB0
+    jal enGetPlayerAngle
     nop
     lui $v0, (0x44160000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x20
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
     jal func_00145A10
@@ -81,7 +81,7 @@ asm void func_002705D0(void) {
     ori $v0, $v0, (0x3E32B8C2 & 0xFFFF)
     mtc1 $v0, $f13
     paddub $a0, $s0, $zero
-    jal func_00270760
+    jal enINSMove
     nop
     .word 0x1000000E /* b .L00270738 */
     nop
@@ -96,7 +96,7 @@ asm void func_002705D0(void) {
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f14
     paddub $a0, $s0, $zero
-    jal func_00270760
+    jal enINSMove
     nop
     lui $v1, (0x40400000 >> 16)
     mtc1 $v1, $f1

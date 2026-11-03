@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001914A0();
+s32 UtilStrCpyL();
 
-s32 func_001914F0(s32 arg0, s32 arg2, s32 arg3) {
+s32 UtilStrCatL(s32 arg0, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
-    temp_v0 = func_001914A0(arg3);
-    return temp_v0 + func_001914A0(arg0 + temp_v0, arg2, arg3 - temp_v0);
+    temp_v0 = UtilStrCpyL(arg3);
+    return temp_v0 + UtilStrCpyL(arg0 + temp_v0, arg2, arg3 - temp_v0);
 }

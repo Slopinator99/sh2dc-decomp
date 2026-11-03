@@ -1,14 +1,14 @@
 /* CFLAGS: -O0 */
 /* efCartridgeDischargeDisp (src/Effect/ef_cartridge.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0013BB60(void);
-void func_0013BC60(void);
-void func_00175200(void);
-void func_00175640(void);
-void func_00198B10(void);
-void func_00206960(void);
-void func_002095D0(void);
-asm void func_002090D0(void) {
+void clCheckHitEyesOnlyFloorThru(void);
+void clCheckHitEyesOnlyWall(void);
+void shAtanV(void);
+void shRotMatrixY(void);
+void SeCallPos(void);
+void shGetDT(void);
+void efCartridgeDrawCart(void);
+asm void efCartridgeDischargeDisp(void) {
     addiu $sp, $sp, -304
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -21,7 +21,7 @@ asm void func_002090D0(void) {
     addiu $v0, $s0, 0x40
     lq $t7, 0x0($v0)
     sq $t7, 0x0($v1)
-    jal func_00206960
+    jal shGetDT
     nop
     addiu $v1, $sp, 0x20
     addiu $v0, $s0, 0x50
@@ -35,7 +35,7 @@ asm void func_002090D0(void) {
     lqc2 $vf5, 0x0($v1)
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x41200000 >> 16)
     mtc1 $v0, $f1
@@ -44,7 +44,7 @@ asm void func_002090D0(void) {
     lwc1 $f0, 0x54($s0)
     add.s $f0, $f0, $f1
     swc1 $f0, 0x54($s0)
-    jal func_00206960
+    jal shGetDT
     nop
     addiu $v1, $sp, 0x20
     addiu $v0, $s0, 0x70
@@ -62,7 +62,7 @@ asm void func_002090D0(void) {
     paddub $a1, $zero, $zero
     addiu $a2, $sp, 0x30
     addiu $a3, $s0, 0x40
-    jal func_0013BB60
+    jal clCheckHitEyesOnlyFloorThru
     nop
     lw $v0, 0x40($sp)
     addiu $a0, $zero, 0x1
@@ -122,7 +122,7 @@ asm void func_002090D0(void) {
     addiu $a0, $zero, 0x2B23
     addiu $a1, $sp, 0x50
     paddub $a2, $zero, $zero
-    jal func_00198B10
+    jal SeCallPos
     nop
     .word 0x10000006 /* b .L002092B8 */
     nop
@@ -134,7 +134,7 @@ asm void func_002090D0(void) {
     addiu $a0, $sp, 0x40
     addiu $a1, $sp, 0x30
     addiu $a2, $s0, 0x40
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $v1, 0x40($sp)
     addiu $v0, $zero, 0x1
@@ -191,7 +191,7 @@ asm void func_002090D0(void) {
     mtc1 $v0, $f12
     addiu $a0, $zero, 0x2B23
     paddub $a2, $zero, $zero
-    jal func_00198B10
+    jal SeCallPos
     nop
     .word 0x1000006E /* b .L0020956C */
     nop
@@ -204,7 +204,7 @@ asm void func_002090D0(void) {
     nop
     addiu $v0, $sp, 0x90
     sq $zero, 0x0($v0)
-    jal func_00175200
+    jal shAtanV
     nop
     lwc1 $f1, 0x50($s0)
     mula.s $f1, $f1
@@ -224,7 +224,7 @@ asm void func_002090D0(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     mov.s $f12, $f0
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $v1, $sp, 0x90
     addiu $v0, $sp, 0xA0
@@ -259,7 +259,7 @@ asm void func_002090D0(void) {
     lqc2 $vf5, 0x0($v0)
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a0)
-    jal func_00175200
+    jal shAtanV
     nop
     lwc1 $f1, 0x50($s0)
     mula.s $f1, $f1
@@ -279,7 +279,7 @@ asm void func_002090D0(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     mov.s $f12, $f0
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $v1, $sp, 0xE0
     addiu $v0, $sp, 0xF0
@@ -302,7 +302,7 @@ asm void func_002090D0(void) {
     addiu $a0, $zero, 0x2B23
     addiu $a1, $sp, 0x50
     paddub $a2, $zero, $zero
-    jal func_00198B10
+    jal SeCallPos
     nop
     lw $v0, 0x84($s0)
     addiu $v0, $v0, -1
@@ -314,7 +314,7 @@ asm void func_002090D0(void) {
     addiu $v0, $v0, 0x1
     sw $v0, 0xC($s0)
     addiu $a0, $s0, 0x40
-    jal func_002095D0
+    jal efCartridgeDrawCart
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

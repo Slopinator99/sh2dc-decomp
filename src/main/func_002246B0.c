@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00175B70();
+M2C_UNK shQzero();
 M2C_UNK func_00225270();
 M2C_UNK func_0022F690();
 extern M2C_UNK *D_011F3300;
@@ -22,7 +22,7 @@ extern M2C_UNK D_0139E280;
 s32 *func_002246B0(void) {
     D_011F3310 &= 0x10000;
     D_011F3300 = &D_0139E280;
-    func_00175B70(D_011F3300, 0x2BD40);
+    shQzero(D_011F3300, 0x2BD40);
     func_0022F690();
     if (D_011F3310 & 0x10000) {
         func_00225270(0x15, 0, 0);

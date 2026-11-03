@@ -1,6 +1,6 @@
 /* upper_stand_2d (src/Chacter/m3_play_2d.c, beta debug symbols, exact) */
-void func_00203830(void);
+void upper_stand(void);
 
-void func_00114120(void) {
-    func_00203830();
+void upper_stand_2d(void) {
+    upper_stand();
 }

@@ -1,13 +1,13 @@
 /* CFLAGS: -O0 */
 /* CalcInfluence (src/Chacter_Draw/light_n.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00128150(void);
-void func_0018AA30(void);
-void func_0018AB10(void);
+void ktClampFloat(void);
+void sh2gfw_Get_ChrClip_FLG(void);
+void sh2gfw_Check_ClipOKChar(void);
 void func_002A4EF0(void);
 void func_002BDC20(void);
 void func_002BDDC0(void);
-asm void func_00128A50(void) {
+asm void CalcInfluence(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -66,17 +66,17 @@ asm void func_00128A50(void) {
     mtc1 $zero, $f13
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f14
-    jal func_00128150
+    jal ktClampFloat
     nop
     mov.s $f20, $f0
     swc1 $f0, 0x18($s0)
-    jal func_0018AA30
+    jal sh2gfw_Get_ChrClip_FLG
     nop
     .word 0x10400007 /* beqz $v0, .L00128B70 */
     nop
     .word 0x3C010065 /* lui $at, %hi(D_0064FD94) */
     .word 0x8C24FD94 /* lw $a0, %lo(D_0064FD94)($at) */
-    jal func_0018AB10
+    jal sh2gfw_Check_ClipOKChar
     nop
     .word 0x14400003 /* bnez $v0, .L00128B78 */
     nop

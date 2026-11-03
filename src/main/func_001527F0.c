@@ -5,10 +5,10 @@ typedef struct B5 {
 
 extern B5 D_002D34A8;
 
-int func_00144AD0();
+int enGetMode();
 
-int func_001527F0(void) {
+int enEDBGetPunchLimit(void) {
     B5 t = D_002D34A8;
 
-    return t.c[func_00144AD0()];
+    return t.c[enGetMode()];
 }

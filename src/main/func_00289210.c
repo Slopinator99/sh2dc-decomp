@@ -2,7 +2,7 @@
 extern int D_003A85C4;
 extern int D_003A85C0;
 
-int func_00289210(void) {
+int MemShareGetBgLoadCacheAddr(void) {
     int v0;
     int v1;
     int t1;

@@ -1,10 +1,10 @@
 /* CFLAGS: -O0 */
 /* clCheckHitEyesOnlyFloor (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00139320(void);
-void func_0013ACC0(void);
-void func_0013CD60(void);
-asm void func_0013BA60(void) {
+void clCheckHitSwordVectorWall(void);
+void clGetHitSectListVECHIT(void);
+void clCheckHitEyeVectorDynamicFloor(void);
+asm void clCheckHitEyesOnlyFloor(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
@@ -27,11 +27,11 @@ asm void func_0013BA60(void) {
     sw $zero, 0x0($a0)
     paddub $a1, $s2, $zero
     paddub $a2, $s1, $zero
-    jal func_0013CD60
+    jal clCheckHitEyeVectorDynamicFloor
     nop
     paddub $a0, $s2, $zero
     paddub $a1, $s1, $zero
-    jal func_0013ACC0
+    jal clGetHitSectListVECHIT
     nop
     paddub $s0, $v0, $zero
     lw $v1, 0x0($v0)
@@ -51,7 +51,7 @@ asm void func_0013BA60(void) {
     paddub $a1, $s2, $zero
     paddub $a2, $s1, $zero
     addiu $a3, $sp, 0x5C
-    jal func_00139320
+    jal clCheckHitSwordVectorWall
     nop
     addiu $s0, $s0, 0x8
     nop

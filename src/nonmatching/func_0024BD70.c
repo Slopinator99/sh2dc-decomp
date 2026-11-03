@@ -1,8 +1,8 @@
-int func_0024B160();
+int Instance_Search_from_InstanceHandle();
 
-int func_0024BD70(int a0, int a1) {
+int ObjectInstance_DataBlock_Get(int a0, int a1) {
     int r = 0;
-    int v = func_0024B160(a0, a1);
+    int v = Instance_Search_from_InstanceHandle(a0, a1);
 
     if (v != 0) {
         r = *(int *)(v + 0x48);

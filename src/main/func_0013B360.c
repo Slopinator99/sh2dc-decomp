@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 /* clCheckCrossLine2LineXZ (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_0013B360(void) {
+asm void clCheckCrossLine2LineXZ(void) {
     addiu $sp, $sp, -48
     addiu $v0, $sp, 0x0
     lqc2 $vf4, 0x0($a1)

@@ -3,6 +3,6 @@
 
 extern short D_00E55CC0[];
 
-short func_00183CA0(int i) {
+short sh2gfw_Check_ParallelDemoLight(int i) {
     return D_00E55CC0[i];
 }

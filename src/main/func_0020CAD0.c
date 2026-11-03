@@ -3,9 +3,9 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_011C1D50[];
 extern char D_011C1D60[];
-void func_00175440(void);
-void func_001754F0(void);
-asm void func_0020CAD0(void) {
+void shSinF(void);
+void shCosF(void);
+asm void MariaTouchJamesCheck(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x0($sp)
     la $v0, D_011C1D50
@@ -37,8 +37,8 @@ asm void func_0020CAD0(void) {
     .word 0x45010033 /* bc1t .L0020CC18 */
     nop
     lwc1 $f1, 0x20($v1)
-    .word 0x3C01011C /* lui $at, %hi(D_011C1900) */
-    .word 0x8C221900 /* lw $v0, %lo(D_011C1900)($at) */
+    .word 0x3C01011C /* lui $at, %hi(pmaria_sub_status_flag) */
+    .word 0x8C221900 /* lw $v0, %lo(pmaria_sub_status_flag)($at) */
     lwc1 $f0, 0x20($v0)
     sub.s $f0, $f1, $f0
     swc1 $f0, 0x10($sp)
@@ -56,12 +56,12 @@ asm void func_0020CAD0(void) {
     sqc2 $vf4, 0x0($a0)
     .word 0x3C010040 /* lui $at, %hi(D_003FF7D0) */
     .word 0xC42CF7D0 /* lwc1 $f12, %lo(D_003FF7D0)($at) */
-    jal func_00175440
+    jal shSinF
     nop
     swc1 $f0, 0x20($sp)
     .word 0x3C010040 /* lui $at, %hi(D_003FF7D0) */
     .word 0xC42CF7D0 /* lwc1 $f12, %lo(D_003FF7D0)($at) */
-    jal func_001754F0
+    jal shCosF
     nop
     swc1 $f0, 0x28($sp)
     addiu $v1, $sp, 0x10

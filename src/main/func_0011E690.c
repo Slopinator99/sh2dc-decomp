@@ -3,7 +3,7 @@
 
 extern void *D_00406594;
 
-void func_0011E690(void *p) {
+void shCharacterTopOfList(void *p) {
     if (D_00406594 != 0) {
         PTR(D_00406594, 0x1D8) = p;
     }

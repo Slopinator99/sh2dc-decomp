@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00140980();
-M2C_UNK func_0019C080();
+M2C_UNK EfctFree();
+M2C_UNK shTSKDelTask();
 
-void func_0013F2B0(s8 *arg0) {
+void EFCTCutEffectTask(s8 *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s8 *temp_v1;
@@ -26,14 +26,14 @@ void func_0013F2B0(s8 *arg0) {
         M2C_FIELD(temp_v1, s16 *, 2) = 0;
         temp_a0 = M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x14), s32 *, 0x54);
         if (temp_a0 != 0) {
-            func_00140980(temp_a0, temp_v1 + 2);
+            EfctFree(temp_a0, temp_v1 + 2);
             M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x14), s32 *, 0x54) = 0;
         }
         temp_a0_2 = M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x14), s32 *, 0x58);
         if (temp_a0_2 != 0) {
-            func_00140980(temp_a0_2);
+            EfctFree(temp_a0_2);
             M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x14), s32 *, 0x58) = 0;
         }
-        func_0019C080(arg0);
+        shTSKDelTask(arg0);
     }
 }

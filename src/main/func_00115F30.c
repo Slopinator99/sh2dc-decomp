@@ -1,6 +1,6 @@
 /* lower_event_2d (src/Chacter/m3_play_2d.c, beta debug symbols, exact) */
-void func_00206710(void);
+void lower_event(void);
 
-void func_00115F30(void) {
-    func_00206710();
+void lower_event_2d(void) {
+    lower_event();
 }

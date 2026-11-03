@@ -1,6 +1,6 @@
 /* loadBg2x2_GetUseSlotIndoor (src/LoadBg/loadbg_2x2.c, beta debug symbols, exact) */
-int func_002626C0();
+int loadBg2x2_GetIndoorRoomSection();
 
-int func_00262F30(int a0) {
-    return func_002626C0(a0) ? 7 : 0;
+int loadBg2x2_GetUseSlotIndoor(int a0) {
+    return loadBg2x2_GetIndoorRoomSection(a0) ? 7 : 0;
 }

@@ -2,7 +2,7 @@
 extern int D_002E1F10[];
 extern int D_002E1F14[];
 
-int func_0019BDF0(int a0) {
+int SeChange3Dto2D(int a0) {
     int i;
 
     if (a0 < 0x9C40) {

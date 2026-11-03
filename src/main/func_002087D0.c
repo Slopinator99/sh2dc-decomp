@@ -1,10 +1,10 @@
 /* lisGetStat (src/Multi_thr/loadinit/loadinit.c, beta debug symbols, exact) */
-extern int D_011C1CA0;
-int func_001912C0();
+extern int lisCmdWorkP;
+int CmdServGetStat();
 
-int func_002087D0(int a0) {
-    if (D_011C1CA0 != 0) {
-        return func_001912C0(D_011C1CA0, a0);
+int lisGetStat(int a0) {
+    if (lisCmdWorkP != 0) {
+        return CmdServGetStat(lisCmdWorkP, a0);
     }
     return 0;
 }

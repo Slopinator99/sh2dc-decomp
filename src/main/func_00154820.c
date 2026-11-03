@@ -1,11 +1,11 @@
 /* CFLAGS: -O0 */
 /* enEfctMoveSpray (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0019C080(void);
-void func_00206950(void);
-void func_00206960(void);
+void shTSKDelTask(void);
+void shGetDF(void);
+void shGetDT(void);
 void func_002C1C60(void);
-asm void func_00154820(void) {
+asm void enEfctMoveSpray(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -66,7 +66,7 @@ asm void func_00154820(void) {
     nop
     mul.s $f0, $f0, $f20
     swc1 $f0, 0x54($s0)
-    jal func_00206950
+    jal shGetDF
     nop
     lw $v1, 0x18($s0)
     addu $a0, $v1, $v0
@@ -107,7 +107,7 @@ asm void func_00154820(void) {
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($v1)
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x42C80000 >> 16)
     mtc1 $v0, $f1
@@ -131,7 +131,7 @@ asm void func_00154820(void) {
     mul.s $f0, $f1, $f20
     add.s $f0, $f1, $f0
     swc1 $f0, 0x54($s0)
-    jal func_00206950
+    jal shGetDF
     nop
     lw $v1, 0x18($s0)
     addu $a0, $v1, $v0
@@ -170,7 +170,7 @@ asm void func_00154820(void) {
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($v1)
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x42C80000 >> 16)
     mtc1 $v0, $f1
@@ -202,7 +202,7 @@ asm void func_00154820(void) {
     mul.s $f0, $f1, $f20
     add.s $f0, $f1, $f0
     swc1 $f0, 0x54($s0)
-    jal func_00206950
+    jal shGetDF
     nop
     lw $v1, 0x18($s0)
     addu $a0, $v1, $v0
@@ -213,7 +213,7 @@ asm void func_00154820(void) {
     .word 0x14600004 /* bnez $v1, .L00154B64 */
     nop
     paddub $a0, $s0, $zero
-    jal func_0019C080
+    jal shTSKDelTask
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

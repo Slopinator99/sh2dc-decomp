@@ -1,13 +1,13 @@
 /* CFLAGS: -O0 */
 /* enTYUCheckNearWall (src/Enemy/en_tyu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0013BC60(void);
-void func_00146090(void);
-void func_00148680(void);
-void func_001751B0(void);
-void func_00175200(void);
-void func_001755A0(void);
-asm void func_0016C7F0(void) {
+void clCheckHitEyesOnlyWall(void);
+void enFlagResetRotFloorJust(void);
+void enInitPath(void);
+void shAngleRegulate(void);
+void shAtanV(void);
+void shSinCosV_Scale(void);
+asm void enTYUCheckNearWall(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -24,7 +24,7 @@ asm void func_0016C7F0(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x60
     lwc1 $f12, 0x24($s1)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s1)
     addiu $v0, $v0, 0x20
@@ -42,7 +42,7 @@ asm void func_0016C7F0(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a2)
     paddub $a0, $s0, $zero
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $v1, 0x0($s0)
     addiu $v0, $zero, 0x1
@@ -82,7 +82,7 @@ asm void func_0016C7F0(void) {
     lqc2 $vf5, 0x0($a1)
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
-    jal func_00175200
+    jal shAtanV
     nop
     mov.s $f20, $f0
     lw $v0, 0x20($s1)
@@ -106,7 +106,7 @@ asm void func_0016C7F0(void) {
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x40
     addiu $a2, $sp, 0x50
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $v1, 0x0($s0)
     addiu $v0, $zero, 0x1
@@ -151,7 +151,7 @@ asm void func_0016C7F0(void) {
     lqc2 $vf5, 0x0($a1)
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
-    jal func_00175200
+    jal shAtanV
     nop
     mov.s $f20, $f0
     lw $v0, 0x20($s1)
@@ -175,7 +175,7 @@ asm void func_0016C7F0(void) {
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x40
     addiu $a2, $sp, 0x50
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $v1, 0x0($s0)
     addiu $v0, $zero, 0x1
@@ -220,7 +220,7 @@ asm void func_0016C7F0(void) {
     lqc2 $vf5, 0x0($a1)
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
-    jal func_00175200
+    jal shAtanV
     nop
     mov.s $f20, $f0
     lw $v0, 0x20($s1)
@@ -244,7 +244,7 @@ asm void func_0016C7F0(void) {
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x40
     addiu $a2, $sp, 0x50
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $v1, 0x0($s0)
     addiu $v0, $zero, 0x1
@@ -289,7 +289,7 @@ asm void func_0016C7F0(void) {
     lqc2 $vf5, 0x0($a1)
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
-    jal func_00175200
+    jal shAtanV
     nop
     mov.s $f20, $f0
     lui $v0, (0x7F7FFFFF >> 16)
@@ -304,7 +304,7 @@ asm void func_0016C7F0(void) {
     .word 0x10000023 /* b .L0016CD14 */
     nop
     paddub $a0, $s1, $zero
-    jal func_00146090
+    jal enFlagResetRotFloorJust
     nop
     lw $v0, 0x10($s1)
     ori $v0, $v0, 0x22
@@ -327,14 +327,14 @@ asm void func_0016C7F0(void) {
     mtc1 $v0, $f0
     nop
     sub.s $f12, $f0, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x78($s1)
     lw $v0, 0x20($s1)
     swc1 $f0, 0x38($v0)
     mtc1 $zero, $f12
     addiu $a0, $s1, 0x24
-    jal func_00148680
+    jal enInitPath
     nop
     addiu $v0, $zero, 0x1
     lq $ra, 0x30($sp)

@@ -1,5 +1,5 @@
 /* UtilStrCpyL (src/Multi_thr/util/utilstr.c, beta debug symbols, exact) */
-int func_001914A0(char *a0, char *a1, int a2) {
+int UtilStrCpyL(char *a0, char *a1, int a2) {
     int n = 0;
 
     while (a2 > 0) {

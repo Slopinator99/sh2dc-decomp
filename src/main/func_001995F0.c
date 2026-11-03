@@ -6,7 +6,7 @@ typedef struct E {
 
 extern E D_010F18F0[];
 
-int func_001995F0(int a0) {
+int Se3dPlayCheck(int a0) {
     int i;
 
     for (i = 0; i < 8; i++) {

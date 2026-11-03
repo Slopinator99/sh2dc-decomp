@@ -1,14 +1,14 @@
 /* d1sPutCmd0 (src/Multi_thr/dma/dma1serv.c, beta debug symbols, exact) */
-extern int D_0104CAA0;
+extern int d1sCmdWorkP;
 
-int func_00190770(int, int);
+int CmdQueuePut0(int, int);
 
-int func_0018F070(int a0) {
+int d1sPutCmd0(int a0) {
     int r = -1;
-    int p = D_0104CAA0;
+    int p = d1sCmdWorkP;
 
     if (p != 0) {
-        r = func_00190770(p, a0);
+        r = CmdQueuePut0(p, a0);
     }
     return r;
 }

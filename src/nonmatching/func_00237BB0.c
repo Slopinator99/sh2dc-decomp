@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00175B70();
-M2C_UNK func_002433D0();
+M2C_UNK shQzero();
+M2C_UNK shCharacterSetSaveData();
 M2C_UNK func_002984B8();
 extern void *D_003FF780;
 extern M2C_UNK D_011377B0;
@@ -33,7 +33,7 @@ void func_00237BB0(void) {
     u16 temp_s0;
 
     temp_s0 = D_011F3334;
-    func_00175B70(&D_011F3330, 0x1FC0);
+    shQzero(&D_011F3330, 0x1FC0);
     D_011F3330 = 5;
     D_011F3334 = temp_s0;
     M2C_FIELD(&D_011F3340, long long *, 0) = M2C_FIELD(D_003FF780, long long *, 0x20);
@@ -42,5 +42,5 @@ void func_00237BB0(void) {
     func_002984B8(&D_011F33E4, &D_011377B0, 0x4A0);
     func_002984B8(&D_011F3884, &D_01137C60, 0x3C);
     func_002984B8(&D_011F4D00, &D_01180070, 0x60);
-    func_002433D0(&D_011F38C0);
+    shCharacterSetSaveData(&D_011F38C0);
 }

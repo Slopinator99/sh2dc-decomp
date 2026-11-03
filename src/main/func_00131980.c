@@ -3,6 +3,6 @@
 
 extern int D_004C1490[];
 
-int func_00131980(int i) {
+int Get_FakeLightId(int i) {
     return D_004C1490[i];
 }

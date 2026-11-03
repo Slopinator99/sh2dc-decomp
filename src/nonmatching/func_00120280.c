@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001201F0();
+M2C_UNK shCharacterUpdateAll();
 extern void *D_00406594;
 
-void func_00120280(void) {
+void shCharacterExecFunctionAll(void) {
     M2C_UNK (*temp_v0)(void *);
     void *temp_s0;
     void *var_a0;
@@ -31,5 +31,5 @@ loop_4:
         var_a0 = temp_s0;
         goto loop_4;
     }
-    func_001201F0(var_a0);
+    shCharacterUpdateAll(var_a0);
 }

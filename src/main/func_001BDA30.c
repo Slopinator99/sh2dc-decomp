@@ -1,6 +1,6 @@
 /* DramaDemoNumber (src/Event/demoview.c, beta debug symbols, align) */
-extern int D_01144FA0;
+extern int demo_number;
 
-int func_001BDA30(void) {
-    return D_01144FA0;
+int DramaDemoNumber(void) {
+    return demo_number;
 }

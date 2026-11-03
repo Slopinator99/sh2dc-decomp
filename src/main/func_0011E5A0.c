@@ -6,7 +6,7 @@ typedef struct Node {
 
 extern Node *D_00406590;
 
-void func_0011E5A0(Node *n) {
+void AddFreeList(Node *n) {
     n->next = D_00406590;
     D_00406590 = n;
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 extern void *D_003FF780;
 
-void func_00125830(s16 arg0, long long *arg1, f32 fparg0) {
+void shBattleSetJamesDamage(s16 arg0, long long *arg1, f32 fparg0) {
     M2C_FIELD(D_003FF780, f32 *, 0x138) = fparg0;
     M2C_FIELD(D_003FF780, s16 *, 0x130) = arg0;
     M2C_FIELD(D_003FF780, long long *, 0x120) = *arg1;

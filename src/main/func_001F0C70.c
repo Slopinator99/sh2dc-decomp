@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_00206960();
+f32 shGetDT();
 extern s32 D_011C1520;
 extern f32 D_011C1528;
 extern f32 D_011C152C;
 
-void func_001F0C70(void) {
+void ScreenEffectManager(void) {
     f32 temp_f0;
 
-    temp_f0 = D_011C1528 + func_00206960();
+    temp_f0 = D_011C1528 + shGetDT();
     D_011C1528 = temp_f0;
     if (!(temp_f0 < D_011C152C)) {
         D_011C1528 = D_011C152C;

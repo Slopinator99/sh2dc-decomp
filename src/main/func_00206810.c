@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001075C0();
-M2C_UNK func_001075E0();
+M2C_UNK player_flg_on();
+M2C_UNK player_flg_off();
 M2C_UNK func_00113B40();
 extern M2C_UNK D_003FF800;
 extern M2C_UNK D_003FF804;
 
-void func_00206810(void *arg0) {
+void upper_event(void *arg0) {
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
-        func_001075C0(&D_003FF804, 1);
-        func_001075C0(&D_003FF800, 1);
-        func_001075E0(&D_003FF804, 0x80000000);
+        player_flg_on(&D_003FF804, 1);
+        player_flg_on(&D_003FF800, 1);
+        player_flg_off(&D_003FF804, 0x80000000);
         func_00113B40();
     }
 }

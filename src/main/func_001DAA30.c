@@ -1,6 +1,6 @@
 /* dbFlag (src/DBG/dbflag.c, beta debug symbols, exact) */
-extern int D_0058B530;
+extern int execEnv_debug_flag;
 
-int func_001DAA30(int a) {
-    return D_0058B530 & a;
+int dbFlag(int a) {
+    return execEnv_debug_flag & a;
 }

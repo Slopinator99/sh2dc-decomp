@@ -1,7 +1,7 @@
 /* CFLAGS: -O0 */
 /* clAddWallCollectVector (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_00137690(void) {
+asm void clAddWallCollectVector(void) {
     addiu $sp, $sp, -16
     lw $v1, 0x0($a2)
     .word 0x14600005 /* bnez $v1, .L001376B0 */

@@ -3,9 +3,9 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00101120(void);
 void func_00101440(void);
-void func_00175D00(void);
+void shMulMatrix(void);
 void func_002A4780(void);
-asm void func_001017C0(void) {
+asm void shCharacterAnimeCalcComplement(void) {
     addiu $sp, $sp, -240
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -35,7 +35,7 @@ asm void func_001017C0(void) {
     sq $t3, 0x30($a0)
     paddub $a1, $a0, $zero
     addiu $a2, $s0, 0x10
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a0, $sp, 0x20
     addiu $a1, $sp, 0xE0
@@ -65,12 +65,12 @@ asm void func_001017C0(void) {
     sq $t3, 0x30($a1)
     addiu $a0, $sp, 0x20
     paddub $a2, $a0, $zero
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a0, $sp, 0x20
     paddub $a1, $a0, $zero
     addiu $a2, $sp, 0x60
-    jal func_00175D00
+    jal shMulMatrix
     nop
     lwc1 $f12, 0x38($sp)
     lwc1 $f13, 0x34($sp)

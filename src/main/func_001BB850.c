@@ -25,29 +25,29 @@ extern char D_01144CC0[];
 extern char D_01144EB0[];
 extern char D_01144EB4[];
 extern char D_01144EB8[];
-void func_00183AE0(void);
+void sh2gfw_Set_PallarelLight(void);
 void func_00183D20(void);
-void func_00183E90(void);
-void func_0019C250(void);
-void func_001A4BE0(void);
-void func_001A5020(void);
-void func_001BAB40(void);
-void func_001BB4D0(void);
-void func_001BC860(void);
-void func_001BC940(void);
-void func_001BCBB0(void);
-void func_001BCF70(void);
-void func_001BD8F0(void);
-void func_001BDA30(void);
-void func_001BE010(void);
-void func_001C4030(void);
-void func_00206960(void);
-void func_00206980(void);
+void sh2gfw_Set_SpotLight(void);
+void vbCalcViewScreenMatrix(void);
+void vcSetEventCamParamRefView(void);
+void vcMoveAndSetCamera(void);
+void DdsReadShort(void);
+void DramaDemoAnimationStart(void);
+void DdsPlayKey(void);
+void DdsPlayCamera(void);
+void DdsPlayLight(void);
+void DdsPlayCharacter(void);
+void DramaDemoFade(void);
+void DramaDemoNumber(void);
+void fontClear(void);
+void fontMessageNum(void);
+void shGetDT(void);
+void shResetDF(void);
 void func_00279C90(void);
-void func_00287330(void);
+void shSdStat(void);
 void func_002984B8(void);
 void func_002C1C60(void);
-asm void func_001BB850(void) {
+asm void DdsPlay(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x40($sp)
     sq $s2, 0x30($sp)
@@ -56,7 +56,7 @@ asm void func_001BB850(void) {
     swc1 $f21, 0x4($sp)
     swc1 $f20, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001BD8F0
+    jal DramaDemoFade
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144C30) */
     .word 0xC42C4C30 /* lwc1 $f12, %lo(D_01144C30)($at) */
@@ -72,7 +72,7 @@ asm void func_001BB850(void) {
     nop
     addiu $s1, $zero, 0x1
     paddub $s2, $zero, $zero
-    jal func_001BAB40
+    jal DdsReadShort
     nop
     andi $a0, $v0, 0xFFFF
     .word 0x3C010114 /* lui $at, %hi(D_01144548) */
@@ -123,7 +123,7 @@ asm void func_001BB850(void) {
     .word 0x1040000B /* beqz $v0, .L001BB9A0 */
     nop
     lw $a0, 0x8($s0)
-    jal func_001BB4D0
+    jal DramaDemoAnimationStart
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
@@ -229,14 +229,14 @@ asm void func_001BB850(void) {
     andi $v1, $v1, 0xFF
     .word 0x14600005 /* bnez $v1, .L001BBB48 */
     nop
-    jal func_001BC860
+    jal DdsPlayKey
     nop
     .word 0x1000FFF1 /* b .L001BBB08 */
     nop
     addiu $v0, $zero, 0x1
     .word 0x14620005 /* bne $v1, $v0, .L001BBB64 */
     nop
-    jal func_001BC940
+    jal DdsPlayCamera
     nop
     .word 0x1000FFEA /* b .L001BBB08 */
     nop
@@ -246,13 +246,13 @@ asm void func_001BB850(void) {
     slt $at, $a0, $v0
     .word 0x10200005 /* beqz $at, .L001BBB8C */
     nop
-    jal func_001BCBB0
+    jal DdsPlayLight
     nop
     .word 0x1000FFE0 /* b .L001BBB08 */
     nop
     subu $v0, $v1, $v0
     addiu $a0, $v0, -2
-    jal func_001BCF70
+    jal DdsPlayCharacter
     nop
     .word 0x1000FFDA /* b .L001BBB08 */
     nop
@@ -261,8 +261,8 @@ asm void func_001BB850(void) {
     addiu $v0, $zero, 0x1
     .word 0x10620006 /* beq $v1, $v0, .L001BBBCC */
     nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FA0) */
-    .word 0x8C234FA0 /* lw $v1, %lo(D_01144FA0)($at) */
+    .word 0x3C010114 /* lui $at, %hi(demo_number) */
+    .word 0x8C234FA0 /* lw $v1, %lo(demo_number)($at) */
     addiu $v0, $zero, 0x4D
     .word 0x1462003E /* bne $v1, $v0, .L001BBCC0 */
     nop
@@ -282,7 +282,7 @@ asm void func_001BB850(void) {
     slt $at, $v0, $a0
     .word 0x1020000E /* beqz $at, .L001BBC40 */
     nop
-    jal func_001BE010
+    jal fontClear
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144510) */
     .word 0x94224510 /* lhu $v0, %lo(D_01144510)($at) */
@@ -320,7 +320,7 @@ asm void func_001BB850(void) {
     andi $a1, $v0, 0xFFFF
     .word 0x3C02011C /* lui $v0, %hi(D_011C1E80) */
     .word 0x24441E80 /* addiu $a0, $v0, %lo(D_011C1E80) */
-    jal func_001C4030
+    jal fontMessageNum
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
@@ -421,9 +421,9 @@ asm void func_001BB850(void) {
     addiu $a2, $sp, 0x60
     paddub $a3, $zero, $zero
     addiu $t0, $zero, 0x1
-    jal func_001A4BE0
+    jal vcSetEventCamParamRefView
     nop
-    jal func_001BDA30
+    jal DramaDemoNumber
     nop
     addiu $v1, $zero, 0x64
     .word 0x10430030 /* beq $v0, $v1, .L001BBF20 */
@@ -494,7 +494,7 @@ asm void func_001BB850(void) {
     mul.s $f0, $f0, $f21
     .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
     .word 0xE4206C10 /* swc1 $f0, %lo(D_010F6C10)($at) */
-    jal func_0019C250
+    jal vbCalcViewScreenMatrix
     nop
     paddub $a0, $zero, $zero
     paddub $a1, $zero, $zero
@@ -504,7 +504,7 @@ asm void func_001BB850(void) {
     paddub $t1, $zero, $zero
     paddub $t2, $zero, $zero
     paddub $t3, $zero, $zero
-    jal func_001A5020
+    jal vcMoveAndSetCamera
     nop
     paddub $s1, $zero, $zero
     paddub $s2, $zero, $zero
@@ -704,7 +704,7 @@ asm void func_001BB850(void) {
     sw $zero, 0x8C($sp)
     addiu $a2, $sp, 0x70
     paddub $a3, $zero, $zero
-    jal func_00183E90
+    jal sh2gfw_Set_SpotLight
     nop
     nop
     addiu $s1, $s1, 0x1
@@ -781,7 +781,7 @@ asm void func_001BB850(void) {
     sw $zero, 0x8C($sp)
     addiu $a2, $s2, 0x1
     addiu $a1, $sp, 0x70
-    jal func_00183AE0
+    jal sh2gfw_Set_PallarelLight
     nop
     nop
     addiu $s1, $s1, 0x1
@@ -879,19 +879,19 @@ asm void func_001BB850(void) {
     andi $v0, $v0, 0x1
     .word 0x10400015 /* beqz $v0, .L001BC654 */
     nop
-    jal func_00287330
+    jal shSdStat
     nop
     andi $v1, $v0, 0xF0
     addiu $v0, $zero, 0x10
     .word 0x10620007 /* beq $v1, $v0, .L001BC634 */
     nop
-    jal func_00287330
+    jal shSdStat
     nop
     andi $v1, $v0, 0xF0
     addiu $v0, $zero, 0x50
     .word 0x14620009 /* bne $v1, $v0, .L001BC654 */
     nop
-    jal func_00206980
+    jal shResetDF
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
@@ -907,7 +907,7 @@ asm void func_001BB850(void) {
     nop
     .word 0x45000011 /* bc1f .L001BC6B4 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x41F00000 >> 16)
     mtc1 $v0, $f1
@@ -923,7 +923,7 @@ asm void func_001BB850(void) {
     addiu $v0, $v0, 0x1
     .word 0x3C010114 /* lui $at, %hi(D_01144F98) */
     .word 0xAC224F98 /* sw $v0, %lo(D_01144F98)($at) */
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x41F00000 >> 16)
     mtc1 $v0, $f1

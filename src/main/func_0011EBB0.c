@@ -4,8 +4,8 @@ typedef struct S {
     int w310;
 } S;
 
-void func_00127E70(int);
+void ClusterAnimeSet(int);
 
-void func_0011EBB0(S *a0) {
-    func_00127E70(a0->w310);
+void shCharacterClusterAnimeSet(S *a0) {
+    ClusterAnimeSet(a0->w310);
 }

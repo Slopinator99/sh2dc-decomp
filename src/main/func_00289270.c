@@ -2,7 +2,7 @@
 extern int D_003A85AC;
 extern int D_003A85A8;
 
-int func_00289270(void) {
+int MemShareGetEffect2WorkAddr(void) {
     int v0;
     int v1;
     int t1;

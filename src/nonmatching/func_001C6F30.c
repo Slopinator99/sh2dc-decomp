@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00190A50();
+M2C_UNK CmdQueuePut2();
 M2C_UNK func_001C6EE0();
 extern s32 D_0116A5C8;
 extern M2C_UNK func_001C5F30;
 
-void func_001C6F30(s32 arg0, s32 arg1) {
+void fcRead(s32 arg0, s32 arg1) {
     func_001C6EE0(arg1);
-    func_00190A50(D_0116A5C8, &func_001C5F30, arg0, arg1);
+    CmdQueuePut2(D_0116A5C8, &func_001C5F30, arg0, arg1);
 }

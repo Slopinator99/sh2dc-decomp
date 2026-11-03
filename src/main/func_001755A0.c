@@ -1,10 +1,10 @@
 /* shSinCosV_Scale (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175350(void);
-asm void func_001755A0(void) {
+void sh_ecossin(void);
+asm void shSinCosV_Scale(void) {
     addiu $sp, $sp, -16
     por $t5, $zero, $ra
-    jal func_00175350
+    jal sh_ecossin
     swc1 $f13, 0x0($sp)
     vaddx.z $vf4, $vf0, $vf4x
     lqc2 $vf5, 0x0($sp)

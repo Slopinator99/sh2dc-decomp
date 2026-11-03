@@ -1,6 +1,6 @@
 /* shDmaGifHandler (src/Multi_thr/dma/sh_dma2.c, beta debug symbols, exact) */
 void func_001E9E00(void);
-asm void func_0018FAC0(void) {
+asm void shDmaGifHandler(void) {
     addiu $sp, $sp, -0x10
     sq $ra, 0x0($sp)
     .word 0x3C01002E /* lui $at, %hi(D_002DF790) */

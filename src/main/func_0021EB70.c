@@ -13,18 +13,18 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00175B70();
+M2C_UNK shQzero();
 extern M2C_UNK D_00655C80;
-extern M2C_UNK D_011F26D0;
+extern M2C_UNK stage_anim;
 extern s32 D_011F2730;
-extern M2C_UNK D_011F2740;
+extern M2C_UNK chara_data_use;
 extern M2C_UNK D_011F2B40;
 extern M2C_UNK *D_011F32C8;
 
-void func_0021EB70(void) {
-    func_00175B70(&D_011F2B40, 0x784);
-    func_00175B70(&D_011F2740, 0x400);
-    func_00175B70(&D_011F26D0, 0x60);
+void CharaDataLoadInit(void) {
+    shQzero(&D_011F2B40, 0x784);
+    shQzero(&chara_data_use, 0x400);
+    shQzero(&stage_anim, 0x60);
     D_011F2730 = 0;
     D_011F32C8 = &D_00655C80;
 }

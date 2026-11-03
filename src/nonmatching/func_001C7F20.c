@@ -1,4 +1,4 @@
-char *func_001C7F20(char *a0) {
+char *name_skip_cdrom0(char *a0) {
     int c;
 
     if (*a0 != 0x5C) {

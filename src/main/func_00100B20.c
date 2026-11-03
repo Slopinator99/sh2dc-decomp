@@ -1,9 +1,9 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003FF680[];
-void func_00100A50(void);
+void shCharacterAnimePartsControl(void);
 void func_001010F0(void);
-void func_00175D00(void);
+void shMulMatrix(void);
 void func_00279C70(void);
 void func_002A4190(void);
 void func_002A4380(void);
@@ -153,7 +153,7 @@ asm void func_00100B20(void) {
     addiu $a1, $s2, 0x60
     addiu $a2, $sp, 0xB0
     paddub $a0, $s3, $zero
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a1, $s2, 0xA0
     addiu $a0, $s2, 0x50
@@ -233,7 +233,7 @@ asm void func_00100B20(void) {
     swc1 $f0, 0xF4($sp)
     paddub $a0, $s6, $zero
     paddub $a1, $s2, $zero
-    jal func_00100A50
+    jal shCharacterAnimePartsControl
     nop
     .word 0x10000076 /* b .L00101088 */
     nop
@@ -286,7 +286,7 @@ asm void func_00100B20(void) {
     paddub $a0, $s6, $zero
     paddub $a1, $s2, $zero
     addiu $a2, $s6, 0x40
-    jal func_00100A50
+    jal shCharacterAnimePartsControl
     nop
     .word 0x10000009 /* b .L00100FA8 */
     nop
@@ -296,7 +296,7 @@ asm void func_00100B20(void) {
     paddub $a0, $s6, $zero
     paddub $a1, $s2, $zero
     addiu $a2, $s6, 0x40
-    jal func_00100A50
+    jal shCharacterAnimePartsControl
     nop
     jal func_00279C70
     nop
@@ -321,7 +321,7 @@ asm void func_00100B20(void) {
     paddub $a0, $s6, $zero
     paddub $a1, $s2, $zero
     addiu $a2, $s6, 0x50
-    jal func_00100A50
+    jal shCharacterAnimePartsControl
     nop
     .word 0x1000001E /* b .L00101088 */
     nop
@@ -337,7 +337,7 @@ asm void func_00100B20(void) {
     paddub $a0, $s6, $zero
     paddub $a1, $s2, $zero
     addiu $a2, $s6, 0x50
-    jal func_00100A50
+    jal shCharacterAnimePartsControl
     nop
     .word 0x1000000E /* b .L00101088 */
     nop
@@ -351,7 +351,7 @@ asm void func_00100B20(void) {
     paddub $a0, $s6, $zero
     paddub $a1, $s2, $zero
     addiu $a2, $s6, 0x50
-    jal func_00100A50
+    jal shCharacterAnimePartsControl
     nop
     nop
     addiu $v1, $zero, 0x1

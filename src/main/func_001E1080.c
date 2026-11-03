@@ -7,7 +7,7 @@ typedef struct E {
 extern E D_011803B0[];
 extern short D_01180C94;
 
-int func_001E1080(int a0) {
+int kind_no(int a0) {
     int i;
 
     for (i = 0; i < D_01180C94; i++) {

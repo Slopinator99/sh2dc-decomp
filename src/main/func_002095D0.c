@@ -1,21 +1,21 @@
 /* CFLAGS: -O0 */
 /* efCartridgeDrawCart (src/Effect/ef_cartridge.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-void func_00175D00(void);
-void func_00176040(void);
-void func_001760A0(void);
-void func_001761E0(void);
-void func_001849B0(void);
-void func_0019C910(void);
-void func_00209D90(void);
-void func_0025B3F0(void);
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+void shMulMatrix(void);
+void spkOpenDGiftag(void);
+void spkCloseGiftag(void);
+void spkCloseOpenDGiftag(void);
+void sh2gfw_Get_NightOrDay(void);
+void vbNormalizeRadianAngle(void);
+void efCartridgeDischargeDrawPolyF4(void);
+void HH_ClassWrapper_AmbientColor_Get(void);
 void func_0025B420(void);
-void func_0025B490(void);
+void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(void);
 void func_002BDE48(void);
-asm void func_002095D0(void) {
+asm void efCartridgeDrawCart(void) {
     addiu $sp, $sp, -432
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -25,13 +25,13 @@ asm void func_002095D0(void) {
     paddub $s1, $a0, $zero
     .word 0x3C02011C /* lui $v0, %hi(D_011C1CC0) */
     .word 0x24441CC0 /* addiu $a0, $v0, %lo(D_011C1CC0) */
-    jal func_0025B3F0
+    jal HH_ClassWrapper_AmbientColor_Get
     nop
     jal func_0025B420
     nop
     .word 0x3C01011C /* lui $at, %hi(D_011C1CB0) */
     .word 0xAC221CB0 /* sw $v0, %lo(D_011C1CB0)($at) */
-    jal func_001849B0
+    jal sh2gfw_Get_NightOrDay
     nop
     .word 0x10400011 /* beqz $v0, .L0020965C */
     nop
@@ -47,7 +47,7 @@ asm void func_002095D0(void) {
     .word 0x24461CF0 /* addiu $a2, $v0, %lo(D_011C1CF0) */
     .word 0x3C02011C /* lui $v0, %hi(D_011C1D00) */
     .word 0x24471D00 /* addiu $a3, $v0, %lo(D_011C1D00) */
-    jal func_0025B490
+    jal HH_ClassWrapper_SpotLight_EnvironmentParameter_Get
     nop
     .word 0x10000032 /* b .L00209720 */
     nop
@@ -56,7 +56,7 @@ asm void func_002095D0(void) {
     addiu $v0, $zero, 0x1
     .word 0x1462002D /* bne $v1, $v0, .L00209720 */
     nop
-    jal func_001849B0
+    jal sh2gfw_Get_NightOrDay
     nop
     .word 0x10400029 /* beqz $v0, .L00209720 */
     nop
@@ -112,7 +112,7 @@ asm void func_002095D0(void) {
     .word 0x24451D10 /* addiu $a1, $v0, %lo(D_011C1D10) */
     .word 0x3C02010F /* lui $v0, %hi(D_010F6CD0) */
     .word 0x24466CD0 /* addiu $a2, $v0, %lo(D_010F6CD0) */
-    jal func_00175D00
+    jal shMulMatrix
     nop
     lui $a0, (0x10000000 >> 16)
     dsll32 $a0, $a0, 0
@@ -120,7 +120,7 @@ asm void func_002095D0(void) {
     addiu $a1, $zero, 0xE
     lui $a2, (0x80000000 >> 16)
     paddub $a3, $zero, $zero
-    jal func_00176040
+    jal spkOpenDGiftag
     nop
     addiu $a0, $zero, 0x80
     dsll32 $a0, $a0, 0
@@ -158,7 +158,7 @@ asm void func_002095D0(void) {
     ori $a0, $a0, 0x8000
     lui $v0, (0x444410 >> 16)
     ori $a1, $v0, (0x444410 & 0xFFFF)
-    jal func_001761E0
+    jal spkCloseOpenDGiftag
     nop
     lw $v1, 0x40($s1)
     addiu $v0, $zero, 0x9
@@ -230,17 +230,17 @@ asm void func_002095D0(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x28($s1)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0xF0
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x24($s1)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     addiu $a0, $sp, 0xF0
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x20($s1)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     addiu $v1, $sp, 0xF0
     lqc2 $vf5, 0x0($s1)
@@ -312,12 +312,12 @@ asm void func_002095D0(void) {
     nop
     cvt.s.w $f0, $f0
     mul.s $f12, $f1, $f0
-    jal func_0019C910
+    jal vbNormalizeRadianAngle
     nop
     addiu $a0, $sp, 0x170
     paddub $a1, $a0, $zero
     mov.s $f12, $f0
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0xE0
     addiu $v1, $sp, 0x170
@@ -356,12 +356,12 @@ asm void func_002095D0(void) {
     mtc1 $v0, $f0
     nop
     mul.s $f12, $f0, $f1
-    jal func_0019C910
+    jal vbNormalizeRadianAngle
     nop
     addiu $a0, $sp, 0x170
     paddub $a1, $a0, $zero
     mov.s $f12, $f0
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0xE0
     addiu $v1, $sp, 0x170
@@ -431,7 +431,7 @@ asm void func_002095D0(void) {
     vmaddaz.xyzw $ACC, $vf5, $vf4z
     vmaddw.xyzw $vf4, $vf6, $vf4w
     sqc2 $vf4, 0x0($a1)
-    jal func_00209D90
+    jal efCartridgeDischargeDrawPolyF4
     nop
     lw $v0, 0x4C($s1)
     .word 0x10400035 /* beqz $v0, .L00209D30 */
@@ -485,7 +485,7 @@ asm void func_002095D0(void) {
     vmaddaz.xyzw $ACC, $vf5, $vf4z
     vmaddw.xyzw $vf4, $vf6, $vf4w
     sqc2 $vf4, 0x0($a1)
-    jal func_00209D90
+    jal efCartridgeDischargeDrawPolyF4
     nop
     nop
     lbu $v0, 0x80($sp)
@@ -501,7 +501,7 @@ asm void func_002095D0(void) {
     slti $v0, $s0, 0x168
     .word 0x1440FF33 /* bnez $v0, .L00209A2C */
     nop
-    jal func_001760A0
+    jal spkCloseGiftag
     nop
     lq $ra, 0x30($sp)
     lq $s1, 0x20($sp)

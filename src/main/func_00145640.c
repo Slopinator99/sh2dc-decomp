@@ -14,13 +14,13 @@ typedef struct S {
     T *p20;
 } S;
 
-void func_00126EA0(S *);
-void func_00126EF0(S *);
+void shBattleNoDamageHumanJames(S *);
+void shBattleNoDamageHumanMaria(S *);
 
-void func_00145640(S *a0) {
+void enCheckNoDamageHuman(S *a0) {
     if (a0->p20->p160->h10 != 0x105) {
-        func_00126EA0(a0);
+        shBattleNoDamageHumanJames(a0);
     } else {
-        func_00126EF0(a0);
+        shBattleNoDamageHumanMaria(a0);
     }
 }

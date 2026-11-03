@@ -21,7 +21,7 @@ extern M2C_UNK D_010F13E0;
 extern s32 D_010F1404;
 extern M2C_UNK D_FFFF;
 
-s32 func_00197940(void) {
+s32 SdSifInit(void) {
     M2C_UNK *temp_v0;
     M2C_UNK *var_v1;
 

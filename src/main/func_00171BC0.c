@@ -1,11 +1,11 @@
 /* fogMakePacket (src/Fog/fog.c, beta debug symbols, gap) */
 extern char D_005BA310[];
-void func_00172290(void);
-void func_00172650(void);
-void func_00176850(void);
-void func_001768B0(void);
-void func_00266F20(void);
-asm void func_00171BC0(void) {
+void fog_view_screen_fog(void);
+void fogSetFloorY(void);
+void spkSetOTPacketS(void);
+void spkSetOTPacketS_asm(void);
+void fogMakePacket2(void);
+asm void fogMakePacket(void) {
     addiu $sp, $sp, -0x60
     sq $ra, 0x50($sp)
     sq $s3, 0x40($sp)
@@ -50,7 +50,7 @@ asm void func_00171BC0(void) {
     andi $v0, $a0, 0x400
     .word 0x1040000B /* beqz $v0, .L00171C98 */
     nop
-    jal func_00172290
+    jal fog_view_screen_fog
     nop
     .word 0x3C03005C /* lui $v1, %hi(D_005BA320) */
     .word 0x2464A320 /* addiu $a0, $v1, %lo(D_005BA320) */
@@ -64,7 +64,7 @@ asm void func_00171BC0(void) {
     lui $v0, (0x8000FFFF >> 16)
     ori $a1, $v0, (0x8000FFFF & 0xFFFF)
     paddub $a2, $zero, $zero
-    jal func_00176850
+    jal spkSetOTPacketS
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F8) */
     .word 0x9428A3F8 /* lhu $t0, %lo(D_005BA3F8)($at) */
@@ -73,7 +73,7 @@ asm void func_00171BC0(void) {
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA334) */
     .word 0xC42CA334 /* lwc1 $f12, %lo(D_005BA334)($at) */
-    jal func_00172650
+    jal fogSetFloorY
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F8) */
     .word 0x9428A3F8 /* lhu $t0, %lo(D_005BA3F8)($at) */
@@ -400,7 +400,7 @@ asm void func_00171BC0(void) {
     addu $t4, $t4, $t7
     addiu $t7, $zero, 0x1
     qmfc2.ni $t6, $vf11
-    jal func_001768B0
+    jal spkSetOTPacketS_asm
     sw $t4, 0x0($s3)
     addiu $t2, $t2, 0x90
     addi $t0, $t0, 0x1
@@ -408,7 +408,7 @@ asm void func_00171BC0(void) {
     addiu $t1, $t1, 0x60
     addiu $sp, $sp, -0x10
     sq $a0, 0x0($sp)
-    jal func_00266F20
+    jal fogMakePacket2
     addu $a0, $zero, $t2
     lq $a0, 0x0($sp)
     addiu $sp, $sp, 0x10
@@ -420,7 +420,7 @@ asm void func_00171BC0(void) {
     addiu $v1, $zero, 0x6D
     .word 0x14830009 /* bne $a0, $v1, .L0017225C */
     nop
-    jal func_00172290
+    jal fog_view_screen_fog
     nop
     .word 0x3C03005C /* lui $v1, %hi(D_005BA320) */
     .word 0x2464A320 /* addiu $a0, $v1, %lo(D_005BA320) */

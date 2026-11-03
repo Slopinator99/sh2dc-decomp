@@ -7,7 +7,7 @@ typedef struct Node {
 
 extern Node *D_00406594;
 
-void func_0011E6D0(Node *n) {
+void shCharacterCutList(Node *n) {
     Node *prev = n->prev;
     Node *next = n->next;
 

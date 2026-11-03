@@ -1,8 +1,8 @@
-int func_0021D380();
+int Node_Next_Search();
 
-int func_0021D3E0(void) {
+int Node_Current_Search(void) {
     int r = -1;
-    int v = func_0021D380();
+    int v = Node_Next_Search();
 
     if (v > 0) {
         r = v - 1;

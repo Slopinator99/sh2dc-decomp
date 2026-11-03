@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0019C250();
+M2C_UNK vbCalcViewScreenMatrix();
 extern f32 D_002D6B28;
 extern f32 D_002D6B2C;
 extern f32 D_002D6B30;
@@ -30,7 +30,7 @@ extern f32 D_010F6C28;
 extern f32 D_010F6C2C;
 extern f32 D_010F6C30;
 
-void func_0017A5B0(void) {
+void sh2gfw_set_ViewScreenM(void) {
     D_010F6C14 = 512.0f * D_002D6B30;
     D_010F6C18 = 448.0f * D_002D6B34;
     D_010F6C1C = 0x45000000;
@@ -40,5 +40,5 @@ void func_0017A5B0(void) {
     D_010F6C2C = D_002D6B2C;
     D_010F6C30 = D_002D6B38;
     D_010F6C10 = D_002D6B28;
-    func_0019C250();
+    vbCalcViewScreenMatrix();
 }

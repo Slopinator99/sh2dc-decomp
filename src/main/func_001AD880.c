@@ -1,9 +1,9 @@
 /* CFLAGS: -O1,p */
 /* sh2shd_make_drop_shadow_plane (src/sh2shd/sh2shd_shadow_model.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001EA610(void);
+void _dpfne(void);
 void func_002C1DF0(void);
-asm void func_001AD880(void) {
+asm void sh2shd_make_drop_shadow_plane(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -69,7 +69,7 @@ asm void func_001AD880(void) {
     nop
     paddub $a0, $zero, $zero
     paddub $a1, $v0, $zero
-    jal func_001EA610
+    jal _dpfne
     nop
     .word 0x1040000F /* beqz $v0, .L001AD9CC */
     nop

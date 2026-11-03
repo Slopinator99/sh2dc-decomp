@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern u32 D_011377D0;
+extern u32 layer_adr;
 extern u32 D_011377FC;
 extern u32 D_01137C60;
 extern u8 D_01137C86;
@@ -24,7 +24,7 @@ s32 func_001B3B40(void) {
     if (D_01137C86 == 0) {
         return 0;
     }
-    if ((D_011377D0 >> 0x10) & 1) {
+    if ((layer_adr >> 0x10) & 1) {
         return 0;
     }
     return ((D_011377FC >> 0x11) & 1) == 0;

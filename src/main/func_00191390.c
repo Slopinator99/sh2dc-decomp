@@ -3,7 +3,7 @@ extern int D_002DF7F0;
 int func_001E9DF0();
 int func_001E9E20();
 
-int func_00191390(void) {
+int utilExclInit(void) {
     int v0;
     int t1;
     int c1;

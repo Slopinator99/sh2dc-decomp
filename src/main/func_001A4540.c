@@ -1,10 +1,10 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175D00(void);
-void func_001A49B0(void);
-void func_001A5EE0(void);
-void func_001A5F50(void);
-void func_00206960(void);
+void shMulMatrix(void);
+void vcCamMatNoise(void);
+void vwRotMatrixYXZ(void);
+void vwMatrixToAngleYXZ(void);
+void shGetDT(void);
 asm void func_001A4540(void) {
     addiu $sp, $sp, -224
     sq $ra, 0x50($sp)
@@ -42,7 +42,7 @@ asm void func_001A4540(void) {
     .word 0x8C226E10 /* lw $v0, %lo(D_010F6E10)($at) */
     .word 0x10400030 /* beqz $v0, .L001A468C */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x41F00000 >> 16)
     mtc1 $v0, $f1
@@ -62,7 +62,7 @@ asm void func_001A4540(void) {
     lui $v0, (0x3B2B92A6 >> 16)
     ori $v0, $v0, (0x3B2B92A6 & 0xFFFF)
     mtc1 $v0, $f12
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F6E10) */
     .word 0xC4216E10 /* lwc1 $f1, %lo(D_010F6E10)($at) */
@@ -80,7 +80,7 @@ asm void func_001A4540(void) {
     lui $v0, (0xBF860A92 >> 16)
     ori $v0, $v0, (0xBF860A92 & 0xFFFF)
     mtc1 $v0, $f14
-    jal func_001A49B0
+    jal vcCamMatNoise
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F6E10) */
     .word 0xC4216E10 /* lwc1 $f1, %lo(D_010F6E10)($at) */
@@ -91,16 +91,16 @@ asm void func_001A4540(void) {
     swc1 $f0, 0x4($s2)
     paddub $a0, $s2, $zero
     addiu $a1, $sp, 0x60
-    jal func_001A5EE0
+    jal vwRotMatrixYXZ
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $sp, 0xA0
-    jal func_001A5EE0
+    jal vwRotMatrixYXZ
     nop
     paddub $a0, $s3, $zero
     addiu $a1, $sp, 0x60
     addiu $a2, $sp, 0xA0
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $v0, $s3, 0x30
     sqc2 $vf0, 0x0($v0)
@@ -110,7 +110,7 @@ asm void func_001A4540(void) {
     sw $t7, 0x8($v0)
     paddub $a0, $s4, $zero
     paddub $a1, $s3, $zero
-    jal func_001A5F50
+    jal vwMatrixToAngleYXZ
     nop
     lq $ra, 0x50($sp)
     lq $s4, 0x40($sp)

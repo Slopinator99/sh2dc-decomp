@@ -1,9 +1,9 @@
 /* shGetHumanAttackSprayPos (src/Chacter/sh_character_battle.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175220(void);
-void func_00175440(void);
-void func_001754F0(void);
-asm void func_001232F0(void) {
+void shAtan2(void);
+void shSinF(void);
+void shCosF(void);
+asm void shGetHumanAttackSprayPos(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x50($sp)
     sq $s3, 0x40($sp)
@@ -18,7 +18,7 @@ asm void func_001232F0(void) {
     paddub $s0, $a3, $zero
     lwc1 $f12, 0x8($a2)
     lwc1 $f13, 0x0($a2)
-    jal func_00175220
+    jal shAtan2
     nop
     mov.s $f21, $f0
     lwc1 $f12, 0x0($s3)
@@ -27,7 +27,7 @@ asm void func_001232F0(void) {
     madd.s $f12, $f8, $f8
     .word 0x460C0304 /* c1 0xC0304 */
     lwc1 $f13, 0x4($s3)
-    jal func_00175220
+    jal shAtan2
     nop
     mov.s $f20, $f0
     addiu $v1, $zero, 0x4
@@ -47,7 +47,7 @@ asm void func_001232F0(void) {
     .word 0x100000B7 /* b .L00123670 */
     nop
     mov.s $f12, $f21
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -57,7 +57,7 @@ asm void func_001232F0(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x60($sp)
     mov.s $f12, $f21
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -67,7 +67,7 @@ asm void func_001232F0(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x68($sp)
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     lui $v1, (0x44610000 >> 16)
     mtc1 $v1, $f1
@@ -79,7 +79,7 @@ asm void func_001232F0(void) {
     .word 0x10000097 /* b .L00123670 */
     nop
     mov.s $f12, $f21
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -89,7 +89,7 @@ asm void func_001232F0(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x60($sp)
     mov.s $f12, $f21
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -103,7 +103,7 @@ asm void func_001232F0(void) {
     mtc1 $v0, $f0
     nop
     add.s $f12, $f0, $f20
-    jal func_00175440
+    jal shSinF
     nop
     lui $v1, (0x44610000 >> 16)
     mtc1 $v1, $f1
@@ -119,7 +119,7 @@ asm void func_001232F0(void) {
     mtc1 $v0, $f0
     nop
     add.s $f12, $f0, $f21
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -133,7 +133,7 @@ asm void func_001232F0(void) {
     mtc1 $v0, $f0
     nop
     add.s $f12, $f0, $f21
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -143,7 +143,7 @@ asm void func_001232F0(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x68($sp)
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     lui $v1, (0x44610000 >> 16)
     mtc1 $v1, $f1
@@ -155,7 +155,7 @@ asm void func_001232F0(void) {
     .word 0x1000004B /* b .L00123670 */
     nop
     mov.s $f12, $f21
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -165,7 +165,7 @@ asm void func_001232F0(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x60($sp)
     mov.s $f12, $f21
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -179,7 +179,7 @@ asm void func_001232F0(void) {
     mtc1 $v0, $f0
     nop
     sub.s $f12, $f20, $f0
-    jal func_00175440
+    jal shSinF
     nop
     lui $v1, (0x44610000 >> 16)
     mtc1 $v1, $f1
@@ -195,7 +195,7 @@ asm void func_001232F0(void) {
     mtc1 $v0, $f0
     nop
     sub.s $f12, $f21, $f0
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -209,7 +209,7 @@ asm void func_001232F0(void) {
     mtc1 $v0, $f0
     nop
     sub.s $f12, $f21, $f0
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f1
@@ -219,7 +219,7 @@ asm void func_001232F0(void) {
     add.s $f0, $f0, $f1
     swc1 $f0, 0x68($sp)
     mov.s $f12, $f20
-    jal func_00175440
+    jal shSinF
     nop
     lui $v1, (0x44610000 >> 16)
     mtc1 $v1, $f1

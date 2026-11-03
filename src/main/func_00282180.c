@@ -1,7 +1,7 @@
 /* strFileClose (src/movie/pss_strfile.c, beta debug symbols, exact) */
-extern int D_003A7E88;
+extern int isStrFileInit;
 
-int func_00282180(void) {
-    D_003A7E88 = 0;
+int strFileClose(void) {
+    isStrFileInit = 0;
     return 1;
 }

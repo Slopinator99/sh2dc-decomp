@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0020A220();
+M2C_UNK mar_main_st_set();
 extern u8 D_003FF7F1;
-extern void *D_011C1900;
+extern void *pmaria_sub_status_flag;
 extern s16 D_011C1A34;
 extern u8 D_011C1A36;
 extern f32 D_011C1C58;
@@ -27,32 +27,32 @@ extern u8 D_011C1C93;
 extern u8 D_011C1C94;
 extern u8 D_011C1C95;
 
-void func_0020D830(void) {
+void MariaUpdateStatusExecPhase1(void) {
     if ((D_011C1C8F == 0) && (D_011C1C94 == 0)) {
         if (D_011C1C95 >= 3) {
             if ((!(D_011C1C58 <= 1000.0f) || (D_011C1C93 == 0)) && (D_011C1A36 == 0)) {
-                func_0020A220(1, &D_011C1900);
+                mar_main_st_set(1, &pmaria_sub_status_flag);
                 return;
             }
             if (D_011C1A34 != 0) {
-                func_0020A220(7, &D_011C1900);
+                mar_main_st_set(7, &pmaria_sub_status_flag);
                 return;
             }
-            if ((D_011C1C84 >= 0x190) || (M2C_FIELD(D_011C1900, f32 *, 0x16C) < 50.0f)) {
-                func_0020A220(4, &D_011C1900);
+            if ((D_011C1C84 >= 0x190) || (M2C_FIELD(pmaria_sub_status_flag, f32 *, 0x16C) < 50.0f)) {
+                mar_main_st_set(4, &pmaria_sub_status_flag);
                 return;
             }
             if ((D_011C1A36 == 0) && (D_011C1C91 != 0) && !(D_011C1C64 < 6.0f)) {
-                func_0020A220(2, &D_011C1900);
+                mar_main_st_set(2, &pmaria_sub_status_flag);
                 return;
             }
             goto block_16;
         }
 block_16:
         if ((D_011C1A36 == 0) && (!(D_011C1C64 < 6.0f) || (D_003FF7F1 == 1))) {
-            func_0020A220(5, &D_011C1900);
+            mar_main_st_set(5, &pmaria_sub_status_flag);
             return;
         }
-        func_0020A220(0, &D_011C1900);
+        mar_main_st_set(0, &pmaria_sub_status_flag);
     }
 }

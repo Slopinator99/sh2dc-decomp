@@ -1,7 +1,7 @@
 /* DSR_FF_Header_ErrorChecker (src/DS_Pad/ds_sequencer.c, beta debug symbols, fill) */
 
 
-int func_0021D050(int a0) {
+int DSR_FF_Header_ErrorChecker(int a0) {
     int v0;
     int t1;
     int t2;

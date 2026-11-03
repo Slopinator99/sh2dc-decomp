@@ -6,7 +6,7 @@ typedef struct Node {
 
 extern Node *D_00406590;
 
-Node *func_0011E570(void) {
+Node *shCharacterGetFreeList(void) {
     Node *n = D_00406590;
 
     if (n != 0) {

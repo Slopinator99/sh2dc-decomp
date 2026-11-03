@@ -13,21 +13,21 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00149FE0();
-M2C_UNK func_0014A8B0();
-M2C_UNK func_001652E0();
+M2C_UNK enAnimeSet();
+M2C_UNK enAnimeRestart();
+M2C_UNK enREDSetMoveCount();
 extern M2C_UNK D_002D3C40;
 
-void func_00164CB0(void *arg0, s32 arg1) {
+void enREDAnimeSet(void *arg0, s32 arg1) {
     if (arg1 == M2C_FIELD(arg0, s8 *, 9)) {
-        func_0014A8B0();
+        enAnimeRestart();
         if (arg1 == 2) {
-            func_001652E0(arg0);
+            enREDSetMoveCount(arg0);
         }
         return;
     }
-    func_00149FE0(arg0, arg1, *(u16 *)(arg1 * 4 + (u32)&D_002D3C40));
+    enAnimeSet(arg0, arg1, *(u16 *)(arg1 * 4 + (u32)&D_002D3C40));
     if (arg1 == 2) {
-        func_001652E0(arg0);
+        enREDSetMoveCount(arg0);
     }
 }

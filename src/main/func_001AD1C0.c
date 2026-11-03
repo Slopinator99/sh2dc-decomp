@@ -2,12 +2,12 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002E2D50[];
 extern char D_011367FC[];
-void func_00121090(void);
-void func_001940A0(void);
-void func_001A61B0(void);
-void func_001AD880(void);
-void func_001AE6B0(void);
-void func_001BDA30(void);
+void shCharacterGetGroundInfoForShadow(void);
+void sh2shd_renew_char_man_for_drop(void);
+void vwGetViewPosition(void);
+void sh2shd_make_drop_shadow_plane(void);
+void drop_shadow_set_micro_params(void);
+void DramaDemoNumber(void);
 void func_00274390(void);
 void func_00274470(void);
 void func_002A4EF0(void);
@@ -27,13 +27,13 @@ asm void func_001AD1C0(void) {
     addiu $v1, $sp, 0x100
     lq $v0, 0x0($v0)
     sq $v0, 0x0($v1)
-    jal func_001BDA30
+    jal DramaDemoNumber
     nop
     paddub $s1, $v0, $zero
     .word 0x3C020113 /* lui $v0, %hi(D_01136880) */
     .word 0x24446880 /* addiu $a0, $v0, %lo(D_01136880) */
     paddub $a1, $s0, $zero
-    jal func_001AE6B0
+    jal drop_shadow_set_micro_params
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367F0) */
     .word 0x842367F0 /* lh $v1, %lo(D_011367F0)($at) */
@@ -75,7 +75,7 @@ asm void func_001AD1C0(void) {
     addiu $a1, $sp, 0x80
     addiu $a2, $sp, 0x11C
     lhu $a3, 0x4($v1)
-    jal func_00121090
+    jal shCharacterGetGroundInfoForShadow
     nop
     .word 0x1220000D /* beqz $s1, .L001AD310 */
     nop
@@ -114,10 +114,10 @@ asm void func_001AD1C0(void) {
     addiu $a0, $sp, 0x60
     addiu $a1, $sp, 0x70
     addiu $a2, $sp, 0x80
-    jal func_001AD880
+    jal sh2shd_make_drop_shadow_plane
     nop
     addiu $a0, $sp, 0x90
-    jal func_001A61B0
+    jal vwGetViewPosition
     nop
     addiu $a0, $sp, 0x80
     addiu $v1, $sp, 0x90
@@ -225,7 +225,7 @@ asm void func_001AD1C0(void) {
     lw $a0, 0x0($v0)
     addiu $a1, $sp, 0x100
     mov.s $f12, $f20
-    jal func_001940A0
+    jal sh2shd_renew_char_man_for_drop
     nop
     sll $a0, $s0, 2
     la $v1, D_011367FC
@@ -310,7 +310,7 @@ asm void func_001AD1C0(void) {
     lw $a0, 0x0($v0)
     addiu $a1, $sp, 0x100
     mov.s $f12, $f20
-    jal func_001940A0
+    jal sh2shd_renew_char_man_for_drop
     nop
     nop
     addiu $s0, $s0, 0x1

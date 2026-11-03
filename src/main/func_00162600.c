@@ -7,11 +7,11 @@ typedef struct S {
 } S;
 
 int func_00145850(S *);
-void func_00145990(S *);
+void enSleepOut(S *);
 
-void func_00162600(S *a0) {
+void enREDCtrlSleep(S *a0) {
     if (func_00145850(a0) != 0) {
-        func_00145990(a0);
+        enSleepOut(a0);
         a0->b2 = 0;
         a0->b3 = 0;
         a0->b4 = 0;

@@ -1,24 +1,24 @@
 /* CFLAGS: -O1,p */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_001453B0(void);
+void enCheckDamage(void);
+void enCheckSpray(void);
 void func_00145A10(void);
-void func_00145B00(void);
-void func_00146B90(void);
-void func_00147170(void);
-void func_00147230(void);
-void func_001486C0(void);
+void enGetPlayerDirection(void);
+void enCalcTimer(void);
+void enMoveAngle(void);
+void enMoveAngleToPlayer(void);
+void enSetPath(void);
 void func_001490E0(void);
-void func_001751B0(void);
-void func_001755A0(void);
-void func_00206950(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+void shGetDF(void);
 void func_00211420(void);
 void func_00213170(void);
 void func_00213520(void);
 void func_00213980(void);
 void func_00213A60(void);
-void func_00213D60(void);
-void func_00213F20(void);
+void enONIGetWalkSpeed(void);
+void enONIGetRotSpeed(void);
 asm void func_00210C20(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
@@ -28,7 +28,7 @@ asm void func_00210C20(void) {
     swc1 $f21, 0x4($sp)
     swc1 $f20, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400010 /* beqz $v0, .L00210C8C */
     nop
@@ -38,7 +38,7 @@ asm void func_00210C20(void) {
     .word 0x144001E5 /* bnez $v0, .L002113F4 */
     nop
     paddub $a0, $s0, $zero
-    jal func_001453B0
+    jal enCheckSpray
     nop
     .word 0x10400006 /* beqz $v0, .L00210C8C */
     nop
@@ -52,7 +52,7 @@ asm void func_00210C20(void) {
     .word 0x14620011 /* bne $v1, $v0, .L00210CDC */
     nop
     paddub $a0, $s0, $zero
-    jal func_00213D60
+    jal enONIGetWalkSpeed
     nop
     lh $v1, 0xC($s0)
     sll $v0, $v1, 1
@@ -153,15 +153,15 @@ asm void func_00210C20(void) {
     .word 0x10000172 /* b .L002113F4 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     mov.s $f20, $f0
     lw $a0, 0xC8($s0)
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     mov.s $f22, $f0
     sub.s $f12, $f20, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f21, $f0
     lb $a0, 0x3($s0)
@@ -201,13 +201,13 @@ asm void func_00210C20(void) {
     jal func_00213A60
     nop
     paddub $a0, $s0, $zero
-    jal func_00213D60
+    jal enONIGetWalkSpeed
     nop
     sh $zero, 0xC4($s0)
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
-    jal func_00206950
+    jal shGetDF
     nop
     dsll32 $v1, $v0, 16
     dsra32 $v1, $v1, 16
@@ -240,7 +240,7 @@ asm void func_00210C20(void) {
     mfc1 $v0, $f0
     sb $v0, 0xC3($s0)
     addiu $a0, $zero, 0x3C
-    jal func_00146B90
+    jal enCalcTimer
     nop
     sh $v0, 0xC4($s0)
     lwc1 $f23, 0x9C($s0)
@@ -265,7 +265,7 @@ asm void func_00210C20(void) {
     sub.s $f12, $f22, $f0
     addiu $a0, $sp, 0x30
     mov.s $f13, $f23
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
     jal func_00145A10
@@ -296,7 +296,7 @@ asm void func_00210C20(void) {
     .word 0x45000009 /* bc1f .L0021108C */
     nop
     addiu $a0, $zero, 0x3C
-    jal func_00146B90
+    jal enCalcTimer
     nop
     sh $v0, 0xC4($s0)
     addiu $v0, $zero, 0x3
@@ -331,11 +331,11 @@ asm void func_00210C20(void) {
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x30
-    jal func_001486C0
+    jal enSetPath
     nop
     lwc1 $f0, 0x28($s0)
     sub.s $f12, $f20, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f22, $f0
     lui $v0, (0xBFC90FDB >> 16)
@@ -351,7 +351,7 @@ asm void func_00210C20(void) {
     mtc1 $v0, $f0
     nop
     sub.s $f12, $f20, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x28($s0)
     .word 0x1000000D /* b .L00211190 */
@@ -365,14 +365,14 @@ asm void func_00210C20(void) {
     .word 0x45010005 /* bc1t .L00211190 */
     nop
     add.s $f12, $f0, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x28($s0)
-    jal func_00213F20
+    jal enONIGetRotSpeed
     nop
     addiu $a0, $s0, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v1, 0x20($s0)
@@ -404,7 +404,7 @@ asm void func_00210C20(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     mov.s $f12, $f22
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
     jal func_00145A10
@@ -417,12 +417,12 @@ asm void func_00210C20(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_001486C0
+    jal enSetPath
     nop
     .word 0x10400007 /* beqz $v0, .L0021127C */
     nop
     addiu $a0, $zero, 0x3C
-    jal func_00146B90
+    jal enCalcTimer
     nop
     sh $v0, 0xC4($s0)
     addiu $v0, $zero, 0x3
@@ -441,22 +441,22 @@ asm void func_00210C20(void) {
     nop
     addiu $v0, $zero, 0x4
     sb $v0, 0x3($s0)
-    jal func_00213F20
+    jal enONIGetRotSpeed
     nop
     addiu $a0, $s0, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v1, 0x20($s0)
     swc1 $f0, 0x34($v1)
     .word 0x10000046 /* b .L002113F4 */
     nop
-    jal func_00213F20
+    jal enONIGetRotSpeed
     nop
     paddub $a0, $s0, $zero
     mov.s $f12, $f0
-    jal func_00147230
+    jal enMoveAngleToPlayer
     nop
     lwc1 $f1, 0x9C($s0)
     lui $v1, (0x451C4000 >> 16)
@@ -467,7 +467,7 @@ asm void func_00210C20(void) {
     nop
     .word 0x45010010 /* bc1t .L00211358 */
     nop
-    jal func_00206950
+    jal shGetDF
     nop
     dsll32 $a0, $v0, 16
     dsra32 $a0, $a0, 16
@@ -497,11 +497,11 @@ asm void func_00210C20(void) {
     sb $v1, 0x3($s0)
     .word 0x10000019 /* b .L002113F4 */
     nop
-    jal func_00213F20
+    jal enONIGetRotSpeed
     nop
     paddub $a0, $s0, $zero
     mov.s $f12, $f0
-    jal func_00147230
+    jal enMoveAngleToPlayer
     nop
     lwc1 $f1, 0x9C($s0)
     lui $v1, (0x43FA0000 >> 16)

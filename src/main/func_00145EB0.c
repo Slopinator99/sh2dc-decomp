@@ -3,6 +3,6 @@
 
 extern char D_003FFCB7;
 
-void func_00145EB0(void) {
+void enSetGameOver(void) {
     D_003FFCB7 = 2;
 }

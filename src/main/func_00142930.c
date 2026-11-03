@@ -1,28 +1,28 @@
 /* CFLAGS: -O0 */
 /* enBOSCtrlGenerate (src/Enemy/en_bos.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001432A0(void);
-void func_00143360(void);
-void func_00143520(void);
-void func_00143710(void);
+void enBOSCheckPlayerLastBullet(void);
+void enBOSCanAttackPlayer(void);
+void enBOSCheckDamage(void);
+void enBOSCheckFloor(void);
 void func_001437C0(void);
 void func_00143BA0(void);
 void func_001445C0(void);
 void func_00144620(void);
-void func_00145690(void);
-void func_001456D0(void);
-void func_00145750(void);
-void func_00145790(void);
+void enAttackStart(void);
+void enAttackCheck(void);
+void enAttackCheckHug(void);
+void enCheckHuggedPlayer(void);
 void func_00145A10(void);
-void func_00145B00(void);
-void func_00145BB0(void);
-void func_00146190(void);
-void func_00149630(void);
-void func_001751B0(void);
-void func_001755A0(void);
-void func_0026FB50(void);
-void func_0026FD50(void);
-asm void func_00142930(void) {
+void enGetPlayerDirection(void);
+void enGetPlayerAngle(void);
+void enCalcDirection(void);
+void enCheckPlayerHitEyes(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+void enKillAllInsect(void);
+void enINSGetSubCharacter(void);
+asm void enBOSCtrlGenerate(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x50($sp)
     sq $s3, 0x40($sp)
@@ -31,14 +31,14 @@ asm void func_00142930(void) {
     sq $s0, 0x10($sp)
     swc1 $f20, 0x0($sp)
     paddub $s1, $a0, $zero
-    jal func_00143520
+    jal enBOSCheckDamage
     nop
     addiu $v1, $zero, 0x2
     .word 0x104300E3 /* beq $v0, $v1, .L00142CEC */
     nop
     lw $s0, 0xD0($s1)
     paddub $a0, $s1, $zero
-    jal func_001432A0
+    jal enBOSCheckPlayerLastBullet
     nop
     .word 0x144000DD /* bnez $v0, .L00142CEC */
     nop
@@ -66,7 +66,7 @@ asm void func_00142930(void) {
     jal func_00143BA0
     nop
     paddub $a0, $s1, $zero
-    jal func_0026FB50
+    jal enKillAllInsect
     nop
     addiu $a0, $zero, 0xF
     jal func_001445C0
@@ -79,7 +79,7 @@ asm void func_00142930(void) {
     .word 0x100000B9 /* b .L00142CEC */
     nop
     paddub $a0, $s0, $zero
-    jal func_0026FD50
+    jal enINSGetSubCharacter
     nop
     paddub $s3, $v0, $zero
     lw $v0, 0x20($s1)
@@ -89,7 +89,7 @@ asm void func_00142930(void) {
     sq $t7, 0x0($v0)
     sq $zero, 0x30($s3)
     paddub $a0, $s1, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     mov.s $f20, $f0
     swc1 $f0, 0x34($s3)
@@ -108,7 +108,7 @@ asm void func_00142930(void) {
     .word 0x10400015 /* beqz $v0, .L00142AD0 */
     nop
     paddub $a0, $s0, $zero
-    jal func_0026FD50
+    jal enINSGetSubCharacter
     nop
     paddub $s3, $v0, $zero
     lw $v0, 0x20($s1)
@@ -131,7 +131,7 @@ asm void func_00142930(void) {
     addiu $v0, $zero, 0x1
     sw $v0, 0xEC($s1)
     paddub $a0, $s1, $zero
-    jal func_00145690
+    jal enAttackStart
     nop
     lb $v0, 0x3($s1)
     addiu $v0, $v0, 0x1
@@ -143,14 +143,14 @@ asm void func_00142930(void) {
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x44
-    jal func_001456D0
+    jal enAttackCheck
     nop
     lw $v0, 0x10($s1)
     andi $v0, $v0, 0x4
     .word 0x14400033 /* bnez $v0, .L00142BF0 */
     nop
     paddub $a0, $s1, $zero
-    jal func_00145690
+    jal enAttackStart
     nop
     lb $v0, 0x3($s1)
     addiu $v0, $v0, 0x1
@@ -165,9 +165,9 @@ asm void func_00142930(void) {
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x45
-    jal func_00145750
+    jal enAttackCheckHug
     nop
-    jal func_00145790
+    jal enCheckHuggedPlayer
     nop
     .word 0x1440001D /* bnez $v0, .L00142BF0 */
     nop
@@ -179,13 +179,13 @@ asm void func_00142930(void) {
     .word 0x10000016 /* b .L00142BF0 */
     nop
     paddub $a0, $s1, $zero
-    jal func_00143360
+    jal enBOSCanAttackPlayer
     nop
     addiu $v1, $zero, 0x2
     .word 0x14430010 /* bne $v0, $v1, .L00142BF0 */
     nop
     paddub $a0, $s1, $zero
-    jal func_00143710
+    jal enBOSCheckFloor
     nop
     .word 0x14400006 /* bnez $v0, .L00142BDC */
     nop
@@ -200,14 +200,14 @@ asm void func_00142930(void) {
     .word 0x10000040 /* b .L00142CEC */
     nop
     paddub $a0, $s1, $zero
-    jal func_00145BB0
+    jal enGetPlayerAngle
     nop
     lui $v0, (0x44098000 >> 16)
     ori $v0, $v0, (0x44098000 & 0xFFFF)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x70
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s1, $zero
     jal func_00145A10
@@ -219,7 +219,7 @@ asm void func_00142930(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s1, $zero
-    jal func_00149630
+    jal enCheckPlayerHitEyes
     nop
     mtc1 $zero, $f1
     nop
@@ -239,11 +239,11 @@ asm void func_00142930(void) {
     lw $v0, 0x20($s1)
     addiu $a1, $v0, 0x20
     addiu $a0, $sp, 0x60
-    jal func_00146190
+    jal enCalcDirection
     nop
     lwc1 $f1, 0x24($s1)
     sub.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f20, $f0
     lui $v0, (0x3BC49BA6 >> 16)

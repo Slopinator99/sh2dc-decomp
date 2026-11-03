@@ -13,26 +13,26 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001C5530();
-s32 func_001C5DF0();
-M2C_UNK func_001D1B60();
+s32 fsCmdFixFile();
+s32 fsSubCmdRead();
+M2C_UNK verbose();
 extern M2C_UNK D_003C3D18;
 extern M2C_UNK D_003C3D28;
 extern M2C_UNK D_003C3D38;
 
-s32 func_001C5E80(s32 arg0, s32 arg1, s32 arg2) {
+s32 ___fsCmdRead(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK *var_a2;
     s32 temp_v0;
 
-    if (func_001C5530() == 0) {
+    if (fsCmdFixFile() == 0) {
         return 0;
     }
-    temp_v0 = func_001C5DF0(arg0, arg1, arg2);
+    temp_v0 = fsSubCmdRead(arg0, arg1, arg2);
     if (temp_v0 != 0) {
         var_a2 = &D_003C3D28;
     } else {
         var_a2 = &D_003C3D38;
     }
-    func_001D1B60(3, &D_003C3D18, var_a2);
+    verbose(3, &D_003C3D18, var_a2);
     return temp_v0;
 }

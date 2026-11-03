@@ -9,9 +9,9 @@ extern char D_01180D0D;
 extern char D_01180D0E;
 extern char D_01180CC0;
 extern short D_01180CF0;
-int func_001B7F00();
+int ItemEventCheck();
 
-void func_001E1170(int a0) {
+void combine_item_use(int a0) {
     int s0;
     int t1;
     int t2;
@@ -27,12 +27,12 @@ void func_001E1170(int a0) {
     int t9;
     t1 = D_01180CEC;
     t2 = D_01180CEE;
-    c1 = func_001B7F00(a0, t1, t2);
+    c1 = ItemEventCheck(a0, t1, t2);
     s0 = a0;
     if (c1 == -1) goto L001E121C;
     t3 = D_01180CEC;
     t4 = D_01180CEE;
-    c2 = func_001B7F00(s0, t3, t4);
+    c2 = ItemEventCheck(s0, t3, t4);
     if (c2 == -2) goto L001E121C;
     D_01137C90 = s0;
     t5 = D_01180CEC;
@@ -46,7 +46,7 @@ void func_001E1170(int a0) {
 L001E121C:
     t7 = D_01180CEC;
     t8 = D_01180CEE;
-    c3 = func_001B7F00(s0, t7, t8);
+    c3 = ItemEventCheck(s0, t7, t8);
     if (c3 == -1) goto L001E1258;
     D_01180CC0 = 3;
     goto L001E1264;

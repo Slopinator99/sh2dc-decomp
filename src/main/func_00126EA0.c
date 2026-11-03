@@ -2,7 +2,7 @@
 
 extern unsigned char D_003FFCB8;
 extern float D_003FFC7C;
-int func_00126EA0(void)
+int shBattleNoDamageHumanJames(void)
 {
   float new_var;
   new_var = 0.0f;

@@ -4,7 +4,7 @@ extern char D_00376058[];
 extern char D_0037605C[];
 extern char D_00376050[];
 
-int func_00221E00(int a0, int a1) {
+int CharaDataFileSearch(int a0, int a1) {
     int a2;
     int v0;
     int v1;

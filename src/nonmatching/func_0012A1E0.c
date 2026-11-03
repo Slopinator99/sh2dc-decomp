@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void func_0012A1E0(void *arg0) {
+void Model3WorkSetEquipmentFlagMulti(void *arg0) {
     M2C_ERROR(/* unknown instruction: pnor $v1, $zero, $a1 */);
     M2C_ERROR(/* unknown instruction: pand $v1, $a3, $v1 */);
     M2C_ERROR(/* unknown instruction: pand $a1, $a2, $a1 */);

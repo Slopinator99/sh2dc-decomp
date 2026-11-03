@@ -1,5 +1,5 @@
 /* InstanceHierarchyTable_Discard (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
-int func_0024B4F0(int *a0, int *a1) {
+int InstanceHierarchyTable_Discard(int *a0, int *a1) {
     int **pp = (int **)(a0[3] + a1[0] * 4);
     int *prev = (int *)a1[0x14];
     int *next;

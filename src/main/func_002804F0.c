@@ -4,7 +4,7 @@ extern int D_01222F08;
 extern int D_01222F10;
 int func_001C8C60();
 
-void func_002804F0(int a0) {
+void startDisplay(int a0) {
     int s0;
     int c1;
     s0 = a0;

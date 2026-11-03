@@ -1,4 +1,4 @@
-int func_001B5BB0(int a0, int a1) {
+int ItemUseSeTiming(int a0, int a1) {
     if (a0 == 0x3D || a0 == 0x3C || a0 == 0x3B) {
         if (a1 != 0) {
             return 1;

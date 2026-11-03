@@ -1,6 +1,6 @@
 /* fog_part_blow (src/Fog/fog_blow.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_00266DB0(void) {
+asm void fog_part_blow(void) {
     lui $v1, (0x70003FF0 >> 16)
     ori $a2, $v1, (0x70003F00 & 0xFFFF)
     ori $a1, $v1, (0x70003FF0 & 0xFFFF)

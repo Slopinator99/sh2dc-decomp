@@ -1,9 +1,9 @@
 /* PauseSetType (src/pause.c, beta debug symbols, exact) */
-extern unsigned char D_01F1CAF0;
+extern unsigned char pause_type;
 
-int func_0028FA10(unsigned char a0) {
-    unsigned char old = D_01F1CAF0;
+int PauseSetType(unsigned char a0) {
+    unsigned char old = pause_type;
 
-    D_01F1CAF0 = a0;
+    pause_type = a0;
     return old;
 }

@@ -1,30 +1,30 @@
 /* CFLAGS: -O1,p */
 /* enBOSCtrlApproach (src/Enemy/en_bos.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001432A0(void);
-void func_00143360(void);
-void func_00143520(void);
-void func_00143710(void);
+void enBOSCheckPlayerLastBullet(void);
+void enBOSCanAttackPlayer(void);
+void enBOSCheckDamage(void);
+void enBOSCheckFloor(void);
 void func_001437C0(void);
 void func_00143BA0(void);
 void func_00145A10(void);
-void func_00145BB0(void);
-void func_00146190(void);
+void enGetPlayerAngle(void);
+void enCalcDirection(void);
 void func_00146750(void);
-void func_00149630(void);
-void func_001751B0(void);
-void func_001755A0(void);
-asm void func_00142550(void) {
+void enCheckPlayerHitEyes(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+asm void enBOSCtrlApproach(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001432A0
+    jal enBOSCheckPlayerLastBullet
     nop
     .word 0x14400088 /* bnez $v0, .L0014278C */
     nop
     paddub $a0, $s0, $zero
-    jal func_00143520
+    jal enBOSCheckDamage
     nop
     addiu $v1, $zero, 0x2
     .word 0x10430082 /* beq $v0, $v1, .L0014278C */
@@ -48,14 +48,14 @@ asm void func_00142550(void) {
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00145BB0
+    jal enGetPlayerAngle
     nop
     lui $v0, (0x44098000 >> 16)
     ori $v0, $v0, (0x44098000 & 0xFFFF)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
     jal func_00145A10
@@ -67,7 +67,7 @@ asm void func_00142550(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s0, $zero
-    jal func_00149630
+    jal enCheckPlayerHitEyes
     nop
     mtc1 $zero, $f1
     nop
@@ -87,11 +87,11 @@ asm void func_00142550(void) {
     lw $v0, 0x20($s0)
     addiu $a1, $v0, 0x20
     addiu $a0, $sp, 0x20
-    jal func_00146190
+    jal enCalcDirection
     nop
     lwc1 $f1, 0x24($s0)
     sub.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lui $v0, (0x3D4CCCCD >> 16)
     ori $v0, $v0, (0x3D4CCCCD & 0xFFFF)
@@ -100,7 +100,7 @@ asm void func_00142550(void) {
     mul.s $f0, $f1, $f0
     swc1 $f0, 0xE4($s0)
     paddub $a0, $s0, $zero
-    jal func_00143360
+    jal enBOSCanAttackPlayer
     nop
     addiu $v1, $zero, 0x2
     .word 0x1043000B /* beq $v0, $v1, .L001426E0 */
@@ -116,7 +116,7 @@ asm void func_00142550(void) {
     .word 0x10000029 /* b .L00142780 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00143710
+    jal enBOSCheckFloor
     nop
     .word 0x10400006 /* beqz $v0, .L00142708 */
     nop

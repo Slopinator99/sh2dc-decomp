@@ -7,13 +7,13 @@ typedef struct E {
     int pad2;
 } E;
 
-extern E D_00366680[];
+extern E BootOptItemList[];
 extern char D_003C4808[];
 
 void func_001EA410(char *, int, int);
 
-int func_001CA8D0(void) {
-    E *p = D_00366680;
+int getopt_h(void) {
+    E *p = BootOptItemList;
 
     for (; p->w0 != 0; p++) {
         if (p->w10 != 0) {

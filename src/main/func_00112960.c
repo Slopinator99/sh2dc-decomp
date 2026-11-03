@@ -5,7 +5,7 @@ extern int D_003FF780;
 
 int func_001263B0(int);
 
-void func_00112960(void) {
+void PlayerGetTarget(void) {
     if (D_003FFCA5 != 0 && D_003FFC64 == 0) {
         D_003FFC64 = func_001263B0(D_003FF780);
     }

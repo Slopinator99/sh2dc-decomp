@@ -1,11 +1,11 @@
 /* CFLAGS: -O0 */
 /* EFCTTinyThreeDWorkFlame (src/Effect/ef_flame.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175D00(void);
-void func_0025AEA0(void);
+void shMulMatrix(void);
+void HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(void);
 void func_002BDCD0(void);
 void func_002BDE48(void);
-asm void func_002183D0(void) {
+asm void EFCTTinyThreeDWorkFlame(void) {
     addiu $sp, $sp, -560
     sq $ra, 0x50($sp)
     sq $s4, 0x40($sp)
@@ -65,7 +65,7 @@ asm void func_002183D0(void) {
     addiu $a0, $sp, 0xA0
     addiu $a1, $sp, 0x120
     addiu $a2, $sp, 0x60
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a0, $sp, 0x1A0
     .word 0x3C0200E8 /* lui $v0, %hi(D_00E829E0) */
@@ -76,12 +76,12 @@ asm void func_002183D0(void) {
     .word 0x3C02010F /* lui $v0, %hi(D_010F6CD0) */
     .word 0x24456CD0 /* addiu $a1, $v0, %lo(D_010F6CD0) */
     addiu $a2, $sp, 0x60
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a0, $sp, 0x160
     addiu $a1, $sp, 0x1A0
     addiu $a2, $sp, 0x1E0
-    jal func_00175D00
+    jal shMulMatrix
     nop
     paddub $s0, $zero, $zero
     .word 0x10000033 /* b .L002185D8 */
@@ -101,7 +101,7 @@ asm void func_002183D0(void) {
     addiu $a1, $sp, 0x22C
     addiu $a2, $sp, 0xA0
     addiu $a3, $sp, 0x160
-    jal func_0025AEA0
+    jal HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip
     nop
     .word 0x10400002 /* beqz $v0, .L00218560 */
     nop

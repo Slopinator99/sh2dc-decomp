@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00127A20();
+s32 ktVif1PkBufNext();
 M2C_UNK func_00298670();
 M2C_UNK func_002A9918();
 M2C_UNK func_002A9A58();
 extern s32 D_011C1690;
 extern s32 D_011C1694;
 
-void func_001F1080(void) {
+void sh2gfw_Init_NoSortPkbuf(void) {
     func_00298670(&D_011C1690, 0, 0x10);
-    D_011C1690 = func_00127A20();
+    D_011C1690 = ktVif1PkBufNext();
     func_002A9918(D_011C1690, D_011C1690 + 0x20000);
     func_002A9A58(D_011C1690, D_011C1690 + 0x20000);
     D_011C1690 |= 0x20000000;

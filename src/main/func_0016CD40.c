@@ -1,11 +1,11 @@
 /* CFLAGS: -O0 */
 /* enTYUCheckWall (src/Enemy/en_tyu.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0013BC60(void);
-void func_00148680(void);
-void func_00175200(void);
-void func_001755A0(void);
-asm void func_0016CD40(void) {
+void clCheckHitEyesOnlyWall(void);
+void enInitPath(void);
+void shAtanV(void);
+void shSinCosV_Scale(void);
+asm void enTYUCheckWall(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -20,7 +20,7 @@ asm void func_0016CD40(void) {
     lw $v0, 0x20($a0)
     addiu $a0, $sp, 0x60
     lwc1 $f12, 0x34($v0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s1)
     addiu $a0, $v0, 0x20
@@ -64,7 +64,7 @@ asm void func_0016CD40(void) {
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x40
     addiu $a2, $sp, 0x50
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x1
@@ -112,7 +112,7 @@ asm void func_0016CD40(void) {
     lqc2 $vf5, 0x0($v0)
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
-    jal func_00175200
+    jal shAtanV
     nop
     mov.s $f21, $f0
     lw $v0, 0x20($s1)
@@ -141,7 +141,7 @@ asm void func_0016CD40(void) {
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x50
     addiu $a2, $sp, 0x40
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x1
@@ -179,7 +179,7 @@ asm void func_0016CD40(void) {
     swc1 $f21, 0x34($v0)
     addiu $a0, $s1, 0x24
     mov.s $f12, $f21
-    jal func_00148680
+    jal enInitPath
     nop
     lq $ra, 0x30($sp)
     lq $s1, 0x20($sp)

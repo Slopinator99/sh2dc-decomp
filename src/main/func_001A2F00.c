@@ -2,14 +2,14 @@
 /* vcCamTgtMvVecIsFlipedFromCharaFront (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002E2BE0[];
-void func_00175200(void);
-void func_00175580(void);
-void func_0019F8D0(void);
-void func_001A3290(void);
-void func_001AF3B0(void);
-void func_001AF3F0(void);
-void func_001AF440(void);
-asm void func_001A2F00(void) {
+void shAtanV(void);
+void shSinCosV(void);
+void vcGetNearestNEAR_ROAD_DATA(void);
+void vcFlipFromCamExclusionArea(void);
+void vcTransRotRoadArea(void);
+void vcRotTransRoadArea(void);
+void vcGetMinInRoadDist(void);
+asm void vcCamTgtMvVecIsFlipedFromCharaFront(void) {
     addiu $sp, $sp, -176
     sq $ra, 0x40($sp)
     sq $s1, 0x30($sp)
@@ -36,7 +36,7 @@ asm void func_001A2F00(void) {
     addiu $a1, $s0, 0xA0
     addiu $a3, $s0, 0x1A0
     lwc1 $f12, 0x1DC($s0)
-    jal func_001A3290
+    jal vcFlipFromCamExclusionArea
     nop
     mov.s $f22, $f0
     mtc1 $zero, $f0
@@ -58,7 +58,7 @@ asm void func_001A2F00(void) {
     addiu $a0, $sp, 0x80
     sq $zero, 0x0($a0)
     lwc1 $f12, 0xA8($sp)
-    jal func_00175580
+    jal shSinCosV
     nop
     addiu $v1, $sp, 0x60
     addiu $v0, $sp, 0x80
@@ -89,7 +89,7 @@ asm void func_001A2F00(void) {
     paddub $a1, $zero, $zero
     paddub $t0, $s0, $zero
     addiu $t1, $zero, 0x1
-    jal func_0019F8D0
+    jal vcGetNearestNEAR_ROAD_DATA
     nop
     lw $v0, 0xAC($sp)
     .word 0x14400006 /* bnez $v0, .L001A3064 */
@@ -119,7 +119,7 @@ asm void func_001A2F00(void) {
     lqc2 $vf5, 0x0($v1)
     vadd.xyz $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
-    jal func_001AF440
+    jal vcGetMinInRoadDist
     nop
     lw $v0, 0xAC($sp)
     lwc1 $f1, 0x18($v0)
@@ -154,7 +154,7 @@ asm void func_001A2F00(void) {
     addiu $a0, $sp, 0x90
     addiu $a1, $v0, 0x50
     addiu $a2, $sp, 0x70
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     lwc1 $f0, 0x90($sp)
     c.lt.s $f0, $f21
@@ -192,7 +192,7 @@ asm void func_001A2F00(void) {
     addiu $a0, $sp, 0x70
     addiu $a1, $v0, 0x90
     addiu $a2, $sp, 0x90
-    jal func_001AF3F0
+    jal vcRotTransRoadArea
     nop
     lwc1 $f1, 0x60($s0)
     lwc1 $f0, 0x70($sp)
@@ -212,11 +212,11 @@ asm void func_001A2F00(void) {
     .word 0x4501000E /* bc1t .L001A325C */
     nop
     paddub $a0, $s1, $zero
-    jal func_00175200
+    jal shAtanV
     nop
     addiu $a0, $sp, 0x80
     mov.s $f12, $f0
-    jal func_00175580
+    jal shSinCosV
     nop
     addiu $v1, $sp, 0x80
     mfc1 $t7, $f20

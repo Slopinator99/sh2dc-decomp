@@ -1,6 +1,6 @@
 /* SetEffectVertexSpriteXZ (src/Effect/ef_common.c, beta debug symbols, exact) */
 
-void func_0013F640(float *a0, float a1, float a2)
+void SetEffectVertexSpriteXZ(float *a0, float a1, float a2)
 {
   float x;
   float new_var;

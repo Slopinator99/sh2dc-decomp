@@ -1,12 +1,12 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01137CC0[];
-void func_00175B70(void);
+void shQzero(void);
 void func_001B6B60(void);
 void func_001B6C30(void);
-void func_001B8070(void);
-void func_001B8BE0(void);
+void PictureDraw(void);
+void PictureLoadImage(void);
 void func_001D10A0(void);
-void func_00206960(void);
+void shGetDT(void);
 asm void func_001B6D00(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x20($sp)
@@ -32,7 +32,7 @@ asm void func_001B6D00(void) {
     nop
     .word 0x4501001C /* bc1t .L001B6DCC */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x4319999A >> 16)
     ori $v0, $v0, (0x4319999A & 0xFFFF)
@@ -45,7 +45,7 @@ asm void func_001B6D00(void) {
     add.s $f0, $f0, $f1
     .word 0x3C010113 /* lui $at, %hi(D_011376F0) */
     .word 0xE42076F0 /* swc1 $f0, %lo(D_011376F0)($at) */
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x43400000 >> 16)
     mtc1 $v0, $f1
@@ -66,7 +66,7 @@ asm void func_001B6D00(void) {
     nop
     .word 0x1040000D /* beqz $v0, .L001B6E18 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x4319999A >> 16)
     ori $v0, $v0, (0x4319999A & 0xFFFF)
@@ -85,7 +85,7 @@ asm void func_001B6D00(void) {
     nop
     .word 0x1040000D /* beqz $v0, .L001B6E64 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x4319999A >> 16)
     ori $v0, $v0, (0x4319999A & 0xFFFF)
@@ -104,7 +104,7 @@ asm void func_001B6D00(void) {
     nop
     .word 0x1040000C /* beqz $v0, .L001B6EAC */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x43400000 >> 16)
     mtc1 $v0, $f1
@@ -122,7 +122,7 @@ asm void func_001B6D00(void) {
     nop
     .word 0x1040000C /* beqz $v0, .L001B6EF4 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x43400000 >> 16)
     mtc1 $v0, $f1
@@ -162,11 +162,11 @@ asm void func_001B6D00(void) {
     addiu $a1, $zero, 0x8
     addiu $a2, $zero, -1
     paddub $a3, $a2, $zero
-    jal func_001B8BE0
+    jal PictureLoadImage
     nop
     addiu $a0, $sp, 0x30
     addiu $a1, $zero, 0x44
-    jal func_00175B70
+    jal shQzero
     nop
     la $v0, D_01137CC0
     sw $v0, 0x30($sp)
@@ -266,7 +266,7 @@ asm void func_001B6D00(void) {
     sh $v0, 0x72($sp)
     nop
     addiu $a0, $sp, 0x30
-    jal func_001B8070
+    jal PictureDraw
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

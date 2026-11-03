@@ -12,18 +12,18 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0020A1A0();
-M2C_UNK func_0020A1C0();
-M2C_UNK func_0020A400();
-M2C_UNK func_0020B080();
+M2C_UNK mar_flg_on();
+M2C_UNK mar_flg_off();
+M2C_UNK MariaSpeedDownToStand();
+M2C_UNK mar_timer_set();
 extern M2C_UNK D_011C1A3C;
 extern s32 D_011C1A44;
 
-void func_0020B760(s32 arg0) {
-    func_0020B080(0, arg0);
-    func_0020A400(M2C_ERROR(/* Read from unset register $a1 */));
+void mar_sub_relax_off(s32 arg0) {
+    mar_timer_set(0, arg0);
+    MariaSpeedDownToStand(M2C_ERROR(/* Read from unset register $a1 */));
     if (D_011C1A44 & 1) {
-        func_0020A1C0(&D_011C1A3C, 4);
-        func_0020A1A0(&D_011C1A3C, 1);
+        mar_flg_off(&D_011C1A3C, 4);
+        mar_flg_on(&D_011C1A3C, 1);
     }
 }

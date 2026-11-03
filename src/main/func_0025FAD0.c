@@ -1,9 +1,9 @@
 /* BoatCheckAnimeSpeed (src/Chacter/m3_boat.c, beta debug symbols, fill) */
-void func_00120780(void);
-void func_00120AE0(void);
+void shCharacterAnimeSpeedAdd(void);
+void shCharacterAnimeFrameGet(void);
 void func_0025DE10(void);
 void func_002C1C60(void);
-asm void func_0025FAD0(void) {
+asm void BoatCheckAnimeSpeed(void) {
     addiu $sp, $sp, -0x30
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -143,7 +143,7 @@ asm void func_0025FAD0(void) {
     dsll32 $a1, $v0, 16
     dsra32 $a1, $a1, 16
     paddub $a0, $s0, $zero
-    jal func_00120780
+    jal shCharacterAnimeSpeedAdd
     nop
     .word 0x10000017 /* b .L0025FD64 */
     nop
@@ -155,7 +155,7 @@ asm void func_0025FAD0(void) {
     dsll32 $a1, $v0, 16
     dsra32 $a1, $a1, 16
     paddub $a0, $s0, $zero
-    jal func_00120780
+    jal shCharacterAnimeSpeedAdd
     nop
     .word 0x1000000B /* b .L0025FD64 */
     nop
@@ -167,7 +167,7 @@ asm void func_0025FAD0(void) {
     dsll32 $a1, $v0, 16
     dsra32 $a1, $a1, 16
     paddub $a0, $s0, $zero
-    jal func_00120780
+    jal shCharacterAnimeSpeedAdd
     nop
     .word 0x3C010121 /* lui $at, %hi(D_0120D5B8) */
     .word 0x9423D5B8 /* lhu $v1, %lo(D_0120D5B8)($at) */
@@ -180,7 +180,7 @@ asm void func_0025FAD0(void) {
     .word 0x1060001F /* beqz $v1, .L0025FE04 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00120AE0
+    jal shCharacterAnimeFrameGet
     nop
     dsll32 $a0, $v0, 16
     dsra32 $a0, $a0, 16
@@ -201,13 +201,13 @@ asm void func_0025FAD0(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x400
-    jal func_00120780
+    jal shCharacterAnimeSpeedAdd
     nop
     .word 0x10000005 /* b .L0025FE04 */
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, -0x400
-    jal func_00120780
+    jal shCharacterAnimeSpeedAdd
     nop
     lq $ra, 0x20($sp)
     lq $s1, 0x10($sp)

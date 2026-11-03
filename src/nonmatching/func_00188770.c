@@ -12,35 +12,35 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00186FA0();
-M2C_UNK func_001C6B10();
+s32 sh2gfw_Get_TransLocalBuf();
+M2C_UNK fsSync();
 M2C_UNK func_001EA410();
-s32 func_0025D8D0();
-s32 func_0025D940();
-M2C_UNK func_00264E40();
+s32 FcGetFileSize();
+s32 FcRead();
+M2C_UNK loadBgTEX_Replace();
 extern M2C_UNK D_003C2C20;
 extern M2C_UNK D_003C2C40;
 
-s32 func_00188770(s32 arg0, s32 arg1) {
+s32 sh2gfw_LoadSet_SemiTransTEX(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
 
-    func_00264E40(1, 0, 0, 0);
-    temp_v0 = func_0025D8D0(arg1);
+    loadBgTEX_Replace(1, 0, 0, 0);
+    temp_v0 = FcGetFileSize(arg1);
     if (temp_v0 < 0x40000) {
         if (temp_v0 > 0) {
             func_001EA410(&D_003C2C20);
         }
         return -1;
     }
-    temp_v0_2 = func_00186FA0();
-    temp_v0_3 = func_0025D940(arg1, temp_v0_2);
+    temp_v0_2 = sh2gfw_Get_TransLocalBuf();
+    temp_v0_3 = FcRead(arg1, temp_v0_2);
     if (temp_v0_3 == -1) {
         func_001EA410(&D_003C2C40);
     } else {
-        func_001C6B10(0, temp_v0_3);
-        func_00264E40(1, arg0, temp_v0_2, temp_v0);
+        fsSync(0, temp_v0_3);
+        loadBgTEX_Replace(1, arg0, temp_v0_2, temp_v0);
     }
     return temp_v0;
 }

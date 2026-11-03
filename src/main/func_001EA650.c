@@ -2,6 +2,6 @@
 /* _dpfle (Program, beta debug symbols, exact) */
 int func_002C0F50();
 
-int func_001EA650(void) {
+int _dpfle(void) {
     return !(func_002C0F50() > 0);
 }

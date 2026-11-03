@@ -1,12 +1,12 @@
 /* ___shCdDiskReady (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
-extern void func_001C7260();
+extern void WaitCmd();
 extern int func_002A6060(int);
-extern void func_001C72D0();
+extern void SignalCmd();
 
-int func_001C80E0(int p0) {
+int ___shCdDiskReady(int p0) {
     int t0;
-    func_001C7260();
+    WaitCmd();
     t0 = func_002A6060(p0);
-    func_001C72D0();
+    SignalCmd();
     return t0;
 }

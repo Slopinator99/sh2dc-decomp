@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00145640();
-f32 func_00145AA0();
-s32 func_001579A0();
+s32 enCheckNoDamageHuman();
+f32 enGetPlayerDistance();
+s32 enIKECheckOther2();
 
-s32 func_00157CB0(s32 arg0) {
+s32 enIKECanSeePlayer(s32 arg0) {
     f32 temp_f0;
     s32 var_v0;
 
-    temp_f0 = func_00145AA0();
-    if ((temp_f0 < 50.0f) && (func_001579A0(arg0) == 0) && (func_00145640() == 0)) {
+    temp_f0 = enGetPlayerDistance();
+    if ((temp_f0 < 50.0f) && (enIKECheckOther2(arg0) == 0) && (enCheckNoDamageHuman() == 0)) {
         return 2;
     }
     var_v0 = 1;

@@ -21,7 +21,7 @@ M2C_UNK *func_00243090();
 extern M2C_UNK D_003C8070;
 extern M2C_UNK D_003C8080;
 extern M2C_UNK D_003C8088;
-void func_0021DB90(s32 arg0)
+void dbSwitchHelpPrint(s32 arg0)
 {
   M2C_UNK *var_v0;
   M2C_UNK *new_var;

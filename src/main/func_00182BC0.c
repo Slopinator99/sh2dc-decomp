@@ -4,14 +4,14 @@ typedef struct S {
     int f10;
 } S;
 
-S *func_001821B0();
-int func_00182B30(S *);
+S *sh2gfw_Get_pMD();
+int Delete_Model(S *);
 
-int func_00182BC0(void) {
-    S *p = func_001821B0();
+int sh2gfw_Delete_Model_from_CharaID(void) {
+    S *p = sh2gfw_Get_pMD();
 
     if (p == 0 || p->f10 == 0) {
         return -1;
     }
-    return func_00182B30(p);
+    return Delete_Model(p);
 }

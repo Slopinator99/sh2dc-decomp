@@ -1,6 +1,6 @@
 /* SetBrokenGlassParticalPos (src/Effect/ef_broken_glass.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_0013DEA0(void) {
+asm void SetBrokenGlassParticalPos(void) {
     sq $zero, 0x0($a0)
     paddub $a2, $zero, $zero
     .word 0x1000000B /* b .L0013DED8 */

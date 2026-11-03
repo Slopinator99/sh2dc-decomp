@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern void *D_011377A0;
+extern void *stage;
 
-s32 func_001BAAB0(s32 arg0) {
+s32 BgIsOut(s32 arg0) {
     s32 var_a0;
     s32 var_v0;
 
     var_a0 = arg0;
     if (var_a0 == 0) {
-        var_a0 = M2C_FIELD(D_011377A0, s32 *, 0x24);
+        var_a0 = M2C_FIELD(stage, s32 *, 0x24);
     }
     if (var_a0 > 0) {
 

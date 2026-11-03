@@ -4,16 +4,16 @@
 extern char D_004C68C0[];
 extern char D_004C6920[];
 extern char D_004C6950[];
-extern char D_004C6958[];
+extern char clswPerc[];
 extern char D_004C6970[];
 extern char D_004C6974[];
 extern char D_004C6990[];
 extern char D_004C6992[];
 extern char D_004C6994[];
 extern char D_004CA0C0[];
-void func_00175220(void);
+void shAtan2(void);
 void func_002984B8(void);
-asm void func_00135110(void) {
+asm void clSetCharaHitColumn(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
@@ -277,7 +277,7 @@ asm void func_00135110(void) {
     sll $a1, $a2, 3
     subu $a1, $a1, $a2
     sll $a2, $a1, 5
-    la $a1, D_004C6958
+    la $a1, clswPerc
     addu $a1, $a1, $v1
     addu $a1, $a2, $a1
     lwc1 $f0, 0x0($a1)
@@ -320,12 +320,12 @@ asm void func_00135110(void) {
     sll $v0, $v1, 3
     subu $v0, $v0, $v1
     sll $v1, $v0, 5
-    la $v0, D_004C6958
+    la $v0, clswPerc
     addu $v0, $v0, $a1
     addu $v0, $v1, $v0
     lwc1 $f12, 0x0($a0)
     lwc1 $f13, 0x0($v0)
-    jal func_00175220
+    jal shAtan2
     nop
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C26A0C8 /* lw $a2, %lo(D_004CA0C8)($at) */
@@ -361,8 +361,8 @@ asm void func_00135110(void) {
     sq $zero, 0xC0($v1)
     .word 0x16000017 /* bnez $s0, .L00135764 */
     nop
-    .word 0x3C030013 /* lui $v1, %hi(func_00137BD0) */
-    .word 0x24677BD0 /* addiu $a3, $v1, %lo(func_00137BD0) */
+    .word 0x3C030013 /* lui $v1, %hi(clCollectCharaHeightNormal) */
+    .word 0x24677BD0 /* addiu $a3, $v1, %lo(clCollectCharaHeightNormal) */
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C26A0C8 /* lw $a2, %lo(D_004CA0C8)($at) */
     sll $a0, $a2, 2

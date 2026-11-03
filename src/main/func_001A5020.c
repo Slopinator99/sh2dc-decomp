@@ -2,18 +2,18 @@
 /* vcMoveAndSetCamera (src/view/vc_util.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0120D8F0[];
-extern char D_0120D930[];
+extern char pjames_rg_anim[];
 extern char D_0120D970[];
-void func_0019CB00(void);
-void func_0019CF30(void);
-void func_0019CFC0(void);
-void func_001A5420(void);
-void func_001A5570(void);
-void func_001A56D0(void);
-void func_001A61F0(void);
-void func_001A6370(void);
+void vcSetFirstCamWork(void);
+void vcSetSubjChara(void);
+void vcExecCamera(void);
+void vcMakeHeroHeadPos(void);
+void vcSetRefPosAndSysRef2CamParam(void);
+void vcSetRefPosAndCamPosAngByPad(void);
+void vwSetCoordRefAndEntou(void);
+void vwSetViewInfo(void);
 void func_00261AB0(void);
-asm void func_001A5020(void) {
+asm void vcMoveAndSetCamera(void) {
     addiu $sp, $sp, -528
     sq $ra, 0x90($sp)
     sq $s6, 0x80($sp)
@@ -67,7 +67,7 @@ asm void func_001A5020(void) {
     .word 0x3C010110 /* lui $at, %hi(D_01101994) */
     .word 0xC42C1994 /* lwc1 $f12, %lo(D_01101994)($at) */
     paddub $a1, $zero, $zero
-    jal func_0019CB00
+    jal vcSetFirstCamWork
     nop
     .word 0x3C020110 /* lui $v0, %hi(D_01101980) */
     .word 0x24511980 /* addiu $s1, $v0, %lo(D_01101980) */
@@ -92,7 +92,7 @@ asm void func_001A5020(void) {
     nop
     lwc1 $f20, 0x4($s1)
     addiu $a0, $sp, 0xB0
-    jal func_001A5420
+    jal vcMakeHeroHeadPos
     nop
     .word 0x3C010123 /* lui $at, %hi(D_012361E0) */
     .word 0x902261E0 /* lbu $v0, %lo(D_012361E0)($at) */
@@ -151,9 +151,9 @@ asm void func_001A5020(void) {
     lwc1 $f16, 0x38($s1)
     lwc1 $f17, 0x24($s1)
     lwc1 $f18, 0x14($s1)
-    jal func_0019CF30
+    jal vcSetSubjChara
     nop
-    jal func_0019CFC0
+    jal vcExecCamera
     nop
     .word 0x3C010110 /* lui $at, %hi(D_011019D4) */
     .word 0xAC2219D4 /* sw $v0, %lo(D_011019D4)($at) */
@@ -169,7 +169,7 @@ asm void func_001A5020(void) {
     paddub $t1, $s3, $zero
     paddub $t2, $s2, $zero
     paddub $t3, $s1, $zero
-    jal func_001A5570
+    jal vcSetRefPosAndSysRef2CamParam
     nop
     paddub $a0, $zero, $zero
     .word 0x3C020110 /* lui $v0, %hi(D_011019C0) */
@@ -182,7 +182,7 @@ asm void func_001A5020(void) {
     .word 0xC42E197C /* lwc1 $f14, %lo(D_0110197C)($at) */
     .word 0x3C010110 /* lui $at, %hi(D_01101978) */
     .word 0xC42F1978 /* lwc1 $f15, %lo(D_01101978)($at) */
-    jal func_001A61F0
+    jal vwSetCoordRefAndEntou
     nop
     .word 0x10000046 /* b .L001A53E4 */
     nop
@@ -190,7 +190,7 @@ asm void func_001A5020(void) {
     .word 0x244419C0 /* addiu $a0, $v0, %lo(D_011019C0) */
     .word 0x3C020110 /* lui $v0, %hi(D_01101970) */
     .word 0x24451970 /* addiu $a1, $v0, %lo(D_01101970) */
-    jal func_001A56D0
+    jal vcSetRefPosAndCamPosAngByPad
     nop
     .word 0x1000003E /* b .L001A53E4 */
     nop
@@ -204,7 +204,7 @@ asm void func_001A5020(void) {
     paddub $t1, $s3, $zero
     paddub $t2, $s2, $zero
     paddub $t3, $s1, $zero
-    jal func_001A5570
+    jal vcSetRefPosAndSysRef2CamParam
     nop
     addiu $v1, $sp, 0x110
     la $v0, D_0120D8F0
@@ -217,7 +217,7 @@ asm void func_001A5020(void) {
     sq $t6, 0x20($v1)
     sq $t7, 0x30($v1)
     addiu $v1, $sp, 0xD0
-    la $v0, D_0120D930
+    la $v0, pjames_rg_anim
     lq $t6, 0x0($v0)
     lq $t7, 0x10($v0)
     sq $t6, 0x0($v1)
@@ -250,9 +250,9 @@ asm void func_001A5020(void) {
     mtc1 $v0, $f12
     mtc1 $zero, $f13
     addiu $a0, $sp, 0xC0
-    jal func_001A61F0
+    jal vwSetCoordRefAndEntou
     nop
-    jal func_001A6370
+    jal vwSetViewInfo
     nop
     lq $ra, 0x90($sp)
     lq $s6, 0x80($sp)

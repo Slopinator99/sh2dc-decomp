@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void *func_0011ED60(M2C_UNK, M2C_UNK);
+void *shCharacterGetSubCharacter(M2C_UNK, M2C_UNK);
 extern void *D_003FF780;
 
 void func_00113E20(f32 *arg0, f32 *arg1) {
@@ -20,9 +20,9 @@ void func_00113E20(f32 *arg0, f32 *arg1) {
 
     var_a0 = D_003FF780;
     if (M2C_FIELD(var_a0, s32 *, 4) & 0x2000) {
-        var_a0 = func_0011ED60(0x103, -1);
+        var_a0 = shCharacterGetSubCharacter(0x103, -1);
         if (var_a0 == NULL) {
-            var_a0 = func_0011ED60(0x102, -1);
+            var_a0 = shCharacterGetSubCharacter(0x102, -1);
         }
         if (var_a0 == NULL) {
             var_a0 = D_003FF780;

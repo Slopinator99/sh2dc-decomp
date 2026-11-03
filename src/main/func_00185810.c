@@ -4,6 +4,6 @@ typedef struct {
     unsigned char *data;
 } Buf;
 
-unsigned char func_00185810(Buf *p, int i) {
+unsigned char sh2gfw_Get_TFX(Buf *p, int i) {
     return p->data[i + 0x10];
 }

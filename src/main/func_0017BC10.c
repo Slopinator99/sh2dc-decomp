@@ -1,6 +1,6 @@
 /* sh2gde_Get_BGSpotPos (src/GFW/sh2_get_drawenv.c, beta debug symbols, align) */
-extern int func_00241150();
+extern int Get_NowDrawEnvData();
 
-int func_0017BC10(void) {
-    return func_00241150()+0xB0;
+int sh2gde_Get_BGSpotPos(void) {
+    return Get_NowDrawEnvData()+0xB0;
 }

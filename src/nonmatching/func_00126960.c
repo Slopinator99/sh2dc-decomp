@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern s32 D_00406688;
 extern M2C_UNK D_004066A0;
 
-void *func_00126960(s32 arg0, s32 arg1) {
+void *shCameraGetNearTarget(s32 arg0, s32 arg1) {
     s32 temp_a0;
     void *temp_v0;
 

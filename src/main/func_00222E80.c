@@ -1,28 +1,28 @@
 /* CFLAGS: -O0 */
 /* enARMCtrlWander (src/Enemy/en_arm.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_00145690(void);
-void func_001456D0(void);
+void enCheckDamage(void);
+void enAttackStart(void);
+void enAttackCheck(void);
 void func_00145A10(void);
-void func_00146BD0(void);
-void func_00146C30(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
-void func_001755A0(void);
+void enSetTimer(void);
+void enReduceTimer(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
+void shSinCosV_Scale(void);
 void func_00223690(void);
-void func_00223800(void);
-void func_00223970(void);
+void enARMCanSeePlayer(void);
+void enARMCheckNearOther(void);
 void func_00223AD0(void);
-void func_00223EB0(void);
-asm void func_00222E80(void) {
+void enARMGetMoveSpeed(void);
+asm void enARMCtrlWander(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s1, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400006 /* beqz $v0, .L00222EB8 */
     nop
@@ -37,19 +37,19 @@ asm void func_00222E80(void) {
     lw $v0, 0x20($s1)
     addiu $a0, $s1, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     addiu $v0, $zero, -1
     sw $v0, 0x14($s1)
     paddub $a0, $s1, $zero
-    jal func_00146C30
+    jal enReduceTimer
     nop
     lw $v1, 0x14($s1)
     addiu $v0, $zero, -1
     .word 0x1462006E /* bne $v1, $v0, .L002230B0 */
     nop
     paddub $a0, $s1, $zero
-    jal func_00223970
+    jal enARMCheckNearOther
     nop
     .word 0x1040000B /* beqz $v0, .L00222F38 */
     nop
@@ -58,13 +58,13 @@ asm void func_00222E80(void) {
     sb $zero, 0x3($s1)
     paddub $a0, $s1, $zero
     paddub $a1, $zero, $zero
-    jal func_00146BD0
+    jal enSetTimer
     nop
     sb $zero, 0xE9($s1)
     .word 0x1000009F /* b .L002231B0 */
     nop
     paddub $a0, $s1, $zero
-    jal func_00223800
+    jal enARMCanSeePlayer
     nop
     addiu $a0, $zero, 0x2
     .word 0x10440012 /* beq $v0, $a0, .L00222F94 */
@@ -111,7 +111,7 @@ asm void func_00222E80(void) {
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0xB4
-    jal func_00146BD0
+    jal enSetTimer
     nop
     sb $zero, 0xE9($s1)
     addiu $s0, $zero, 0x1
@@ -155,10 +155,10 @@ asm void func_00222E80(void) {
     jal func_00223AD0
     nop
     paddub $a0, $s1, $zero
-    jal func_00145690
+    jal enAttackStart
     nop
     paddub $a0, $s1, $zero
-    jal func_00223EB0
+    jal enARMGetMoveSpeed
     nop
     lb $v1, 0x3($s1)
     addiu $v0, $zero, 0x1
@@ -169,7 +169,7 @@ asm void func_00222E80(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     lwc1 $f12, 0x34($v1)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s1)
     addiu $v0, $v0, 0x20
@@ -181,7 +181,7 @@ asm void func_00222E80(void) {
     lw $v0, 0x20($s1)
     addiu $a2, $v0, 0x20
     paddub $a0, $s1, $zero
-    jal func_001486C0
+    jal enSetPath
     nop
     .word 0x10000019 /* b .L00223180 */
     nop
@@ -198,7 +198,7 @@ asm void func_00222E80(void) {
     daddiu $v0, $zero, 0x47
     andi $a1, $v0, 0xFF
     paddub $a0, $s1, $zero
-    jal func_001456D0
+    jal enAttackCheck
     nop
     paddub $a0, $s1, $zero
     jal func_00145A10
@@ -207,13 +207,13 @@ asm void func_00222E80(void) {
     addiu $a2, $v1, 0x20
     paddub $a0, $s1, $zero
     paddub $a1, $v0, $zero
-    jal func_001486C0
+    jal enSetPath
     nop
     lui $v0, (0x3D567750 >> 16)
     ori $v0, $v0, (0x3D567750 & 0xFFFF)
     mtc1 $v0, $f12
     addiu $a0, $s1, 0x24
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s1)
     lw $v0, 0x20($s1)

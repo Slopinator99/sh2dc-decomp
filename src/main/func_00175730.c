@@ -4,7 +4,7 @@
 extern int D_002D4898;
 extern int D_005BD440;
 
-void func_00175730(int v) {
+void shPushRandSeed(int v) {
     D_005BD440 = D_002D4898;
     D_002D4898 = v;
 }

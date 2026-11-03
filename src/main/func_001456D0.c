@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00124E80();
+M2C_UNK shBattleAttackHitCheckToHuman();
 
-s32 func_001456D0(void *arg0, s32 arg1) {
+s32 enAttackCheck(void *arg0, s32 arg1) {
     s32 temp_s0;
     s32 temp_v1;
     void *temp_a2;
@@ -31,6 +31,6 @@ s32 func_001456D0(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x10) = temp_v1 & ~4;
         return temp_s0;
     }
-    func_00124E80(temp_a2, arg1 & 0xFFFF, temp_a2);
+    shBattleAttackHitCheckToHuman(temp_a2, arg1 & 0xFFFF, temp_a2);
     return temp_s0;
 }

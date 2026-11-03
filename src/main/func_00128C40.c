@@ -5,7 +5,7 @@ typedef struct S {
     float f4;
 } S;
 
-int func_00128C40(S **a0, S **a1) {
+int CompareByIntensity(S **a0, S **a1) {
     float y;
     S *p = *a0;
     S *q = *a1;

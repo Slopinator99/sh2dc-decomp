@@ -1,26 +1,26 @@
 /* CFLAGS: -O1,p */
 /* enNSECtrlWander (src/Enemy/en_nse.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_00145BE0(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
+void enCheckDamage(void);
+void enCheckPlayerSound(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
 void func_0015E0F0(void);
 void func_0015E120(void);
-void func_0015E480(void);
+void enNSEAutoRecovery(void);
 void func_0015E4F0(void);
-void func_0015E6F0(void);
-void func_0015E990(void);
-void func_001755A0(void);
-void func_001757A0(void);
-asm void func_0015C7F0(void) {
+void enNSEGetRotSpeed(void);
+void enNSESoundVoice(void);
+void shSinCosV_Scale(void);
+void shRandF(void);
+asm void enNSECtrlWander(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
     swc1 $f20, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400006 /* beqz $v0, .L0015C828 */
     nop
@@ -52,7 +52,7 @@ asm void func_0015C7F0(void) {
     .word 0x10430006 /* beq $v0, $v1, .L0015C894 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145BE0
+    jal enCheckPlayerSound
     nop
     .word 0x10400006 /* beqz $v0, .L0015C8A8 */
     nop
@@ -79,9 +79,9 @@ asm void func_0015C7F0(void) {
     nop
     addiu $a0, $s0, 0x24
     mov.s $f12, $f20
-    jal func_00148680
+    jal enInitPath
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -98,7 +98,7 @@ asm void func_0015C7F0(void) {
     sb $v0, 0x3($s0)
     .word 0x10000053 /* b .L0015CA84 */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3B03126F >> 16)
     ori $v0, $v0, (0x3B03126F & 0xFFFF)
@@ -113,7 +113,7 @@ asm void func_0015C7F0(void) {
     jal func_0015E120
     nop
     paddub $a0, $s0, $zero
-    jal func_0015E990
+    jal enNSESoundVoice
     nop
     addiu $v0, $zero, 0x2
     sb $v0, 0x3($s0)
@@ -130,7 +130,7 @@ asm void func_0015C7F0(void) {
     nop
     .word 0x45000033 /* bc1f .L0015CA84 */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -141,7 +141,7 @@ asm void func_0015C7F0(void) {
     nop
     add.s $f0, $f0, $f1
     swc1 $f0, 0xC4($s0)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -167,7 +167,7 @@ asm void func_0015C7F0(void) {
     addiu $a1, $zero, 0x1
     jal func_0015E120
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -223,7 +223,7 @@ asm void func_0015C7F0(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     mov.s $f12, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $v0, $v0, 0x20
@@ -235,22 +235,22 @@ asm void func_0015C7F0(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_001486C0
+    jal enSetPath
     nop
     .word 0x10400002 /* beqz $v0, .L0015CB74 */
     nop
     sh $zero, 0x32($s0)
-    jal func_0015E6F0
+    jal enNSEGetRotSpeed
     nop
     addiu $a0, $s0, 0x24
     mov.s $f12, $f0
-    jal func_00147170
+    jal enMoveAngle
     nop
     lwc1 $f0, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x34($v0)
     paddub $a0, $s0, $zero
-    jal func_0015E480
+    jal enNSEAutoRecovery
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

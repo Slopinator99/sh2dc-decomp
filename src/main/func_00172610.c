@@ -5,7 +5,7 @@ extern float D_002D4788;
 extern float D_002D4768;
 extern float D_002D47CC;
 
-void func_00172610(float a) {
+void fogSetProjection(float a) {
     float t;
     D_005BA3D4 = a;
     t = D_005BA3D0 * a;

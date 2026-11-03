@@ -4,14 +4,14 @@
 extern char D_003C3620[];
 extern char D_003C3630[];
 extern char D_003C3640[];
-void func_001751B0(void);
-void func_00175440(void);
-void func_001754F0(void);
-void func_001A26B0(void);
-void func_001A60E0(void);
-void func_001AF3B0(void);
-void func_001AF3F0(void);
-asm void func_001A20F0(void) {
+void shAngleRegulate(void);
+void shSinF(void);
+void shCosF(void);
+void vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST(void);
+void vwRet3DLength(void);
+void vcTransRotRoadArea(void);
+void vcRotTransRoadArea(void);
+asm void vcMakeIdealCamPosUseVC_ROAD_DATA(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x50($sp)
     sq $s3, 0x40($sp)
@@ -31,7 +31,7 @@ asm void func_001A20F0(void) {
     add.s $f20, $f0, $f1
     lwc1 $f0, 0x170($a1)
     sub.s $f12, $f0, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lwc1 $f2, 0x1D8($s2)
     abs.s $f2, $f2
@@ -94,17 +94,17 @@ asm void func_001A20F0(void) {
     .word 0x10400007 /* beqz $v0, .L001A224C */
     nop
     mov.s $f12, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x170($s2)
     .word 0x10000005 /* b .L001A225C */
     nop
     add.s $f12, $f0, $f20
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x170($s2)
-    .word 0x3C010113 /* lui $at, %hi(D_011377A0) */
-    .word 0x8C2277A0 /* lw $v0, %lo(D_011377A0)($at) */
+    .word 0x3C010113 /* lui $at, %hi(stage) */
+    .word 0x8C2277A0 /* lw $v0, %lo(stage)($at) */
     lw $v1, 0x24($v0)
     addiu $v0, $zero, 0x1
     .word 0x14620017 /* bne $v1, $v0, .L001A22CC */
@@ -149,14 +149,14 @@ asm void func_001A20F0(void) {
     lwc1 $f20, 0x0($v0)
     nop
     lwc1 $f12, 0x170($s2)
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f1, $f20, $f0
     lwc1 $f0, 0x1A0($s2)
     add.s $f0, $f0, $f1
     swc1 $f0, 0x0($s3)
     lwc1 $f12, 0x170($s2)
-    jal func_001754F0
+    jal shCosF
     nop
     mul.s $f1, $f20, $f0
     lwc1 $f0, 0x1A8($s2)
@@ -220,7 +220,7 @@ asm void func_001A20F0(void) {
     addiu $a0, $sp, 0x60
     addiu $a1, $s0, 0x50
     addiu $a2, $s2, 0x1A0
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     lwc1 $f0, 0x60($sp)
     swc1 $f0, 0x78($sp)
@@ -229,7 +229,7 @@ asm void func_001A20F0(void) {
     addiu $a0, $sp, 0x78
     addiu $a1, $sp, 0x7C
     addiu $a2, $s0, 0x18
-    jal func_001A26B0
+    jal vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST
     nop
     addiu $a0, $sp, 0x60
     sqc2 $vf0, 0x0($a0)
@@ -239,7 +239,7 @@ asm void func_001A20F0(void) {
     swc1 $f0, 0x68($sp)
     addiu $a1, $s0, 0x90
     paddub $a2, $a0, $zero
-    jal func_001AF3F0
+    jal vcRotTransRoadArea
     nop
     lwc1 $f0, 0x60($sp)
     swc1 $f0, 0x78($sp)
@@ -252,10 +252,10 @@ asm void func_001A20F0(void) {
     lwc1 $f0, 0x7C($sp)
     sub.s $f14, $f0, $f1
     mov.s $f13, $f21
-    jal func_001A60E0
+    jal vwRet3DLength
     nop
-    .word 0x3C010113 /* lui $at, %hi(D_011377A0) */
-    .word 0x8C2277A0 /* lw $v0, %lo(D_011377A0)($at) */
+    .word 0x3C010113 /* lui $at, %hi(stage) */
+    .word 0x8C2277A0 /* lw $v0, %lo(stage)($at) */
     lw $v1, 0x24($v0)
     addiu $v0, $zero, 0x1
     .word 0x1462001C /* bne $v1, $v0, .L001A2544 */
@@ -332,14 +332,14 @@ asm void func_001A20F0(void) {
     nop
     add.s $f20, $f20, $f0
     lwc1 $f12, 0x170($s2)
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f1, $f20, $f0
     lwc1 $f0, 0x1A0($s2)
     add.s $f0, $f0, $f1
     swc1 $f0, 0x0($s3)
     lwc1 $f12, 0x170($s2)
-    jal func_001754F0
+    jal shCosF
     nop
     mul.s $f1, $f20, $f0
     lwc1 $f0, 0x1A8($s2)
@@ -348,17 +348,17 @@ asm void func_001A20F0(void) {
     addiu $a0, $sp, 0x60
     addiu $a1, $s0, 0x50
     paddub $a2, $s3, $zero
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     addiu $a0, $sp, 0x60
     addiu $a1, $sp, 0x68
     addiu $a2, $s0, 0x18
-    jal func_001A26B0
+    jal vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST
     nop
     addiu $a0, $sp, 0x60
     addiu $a1, $s0, 0x90
     paddub $a2, $a0, $zero
-    jal func_001AF3F0
+    jal vcRotTransRoadArea
     nop
     lwc1 $f0, 0x60($sp)
     swc1 $f0, 0x0($s3)

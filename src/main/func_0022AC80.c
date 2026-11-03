@@ -16,7 +16,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 M2C_UNK func_00225270();
-void func_0022AC80(s32 arg0, s64 arg1)
+void mcSaveIconSys(s32 arg0, s64 arg1)
 {
   s64 new_var;
   new_var = (new_var = arg1 << 0x38) >> 0x38;

@@ -1,5 +1,5 @@
-int func_001DAA30();
+int dbFlag();
 
 int func_002871F0(void) {
-    return !(func_001DAA30(1) != 0);
+    return !(dbFlag(1) != 0);
 }

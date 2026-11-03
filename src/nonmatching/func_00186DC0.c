@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001D1B60();
+M2C_UNK verbose();
 extern M2C_UNK D_002D6FF0;
 extern M2C_UNK D_003C2B40;
 extern M2C_UNK D_003C2B50;
 extern M2C_UNK D_003C2B60;
 
-s16 func_00186DC0(s32 arg0, s32 arg1, void *arg2, void *arg3) {
+s16 sh2gfw_get_VUmode(s32 arg0, s32 arg1, void *arg2, void *arg3) {
     u8 temp_a0;
 
     if (arg1 == 2) {
@@ -26,12 +26,12 @@ s16 func_00186DC0(s32 arg0, s32 arg1, void *arg2, void *arg3) {
     }
     temp_a0 = M2C_FIELD(arg3, u8 *, 0x14);
     if (temp_a0 == 3) {
-        func_001D1B60(1, &D_003C2B40);
+        verbose(1, &D_003C2B40);
     } else if (M2C_FIELD(arg2, u8 *, 0xC) == 5) {
-        func_001D1B60(1, &D_003C2B50);
+        verbose(1, &D_003C2B50);
         M2C_FIELD(arg3, u8 *, 0x14) = 2;
     } else if (temp_a0 == 2) {
-        func_001D1B60(1, &D_003C2B60);
+        verbose(1, &D_003C2B60);
     }
     return *((M2C_FIELD(arg3, u8 *, 0x14) * 2) + ((M2C_FIELD(arg2, u8 *, 0xC) << 5) + (&D_002D6FF0 + (arg0 << 8))));
 }

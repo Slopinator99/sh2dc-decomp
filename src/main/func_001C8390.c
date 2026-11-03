@@ -6,7 +6,7 @@ extern int D_0116A5F8;
 void func_002A9060(int);
 int func_001E9E20(int, int, int);
 
-void func_001C8390(void) {
+void WaitHd(void) {
     if (D_003663C0 != -1) {
         func_002A9060(D_003663C0);
     } else {

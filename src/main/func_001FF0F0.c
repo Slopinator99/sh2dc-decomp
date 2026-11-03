@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00175B70();
-M2C_UNK func_001B8BE0();
+M2C_UNK shQzero();
+M2C_UNK PictureLoadImage();
 s32 func_001EC130();
 extern s32 D_011C1720;
 extern s32 D_011C1724;
@@ -27,9 +27,9 @@ extern s8 D_011C1753;
 extern u8 D_011C1754;
 extern s16 D_011C1762;
 
-void func_001FF0F0(void) {
-    func_001B8BE0(func_001EC130(), 0, -1, -1);
-    func_00175B70(&D_011C1720, 0x44);
+void KeyConfigPitureStart(void) {
+    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    shQzero(&D_011C1720, 0x44);
     D_011C1720 = func_001EC130();
     D_011C1724 = -1;
     D_011C1728 = -1;

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern s32 D_0064D810;
 extern s32 D_0064D81C;
 
-void func_001762D0(s64 arg0) {
+void spkStartPacketS(s64 arg0) {
     D_0064D81C = ((arg0 << 0x24) >> 0x24) | 0x20000000;
     D_0064D810 = D_0064D81C;
 }

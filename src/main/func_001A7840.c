@@ -13,46 +13,46 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00174FA0();
-M2C_UNK func_00175170();
+M2C_UNK sh2gfw_fogtest_calcmain();
+M2C_UNK sh2gfw_send_fogtex();
 s32 func_0017BC70();
 M2C_UNK func_0017C5A0();
 s32 func_0017C720();
 s32 func_0017C770();
-M2C_UNK func_001839C0();
-s32 func_001849B0();
-M2C_UNK func_0018D950();
-s32 func_001A7980();
-M2C_UNK func_001A7AC0();
-s32 func_001BAAB0();
-M2C_UNK func_001DA000();
+M2C_UNK sh2gfw_Init_DemoLight_Work();
+s32 sh2gfw_Get_NightOrDay();
+M2C_UNK Kari_LensFlare_DrawExec();
+s32 FOG_ROOM();
+M2C_UNK DrawSpecialPolyforDemo();
+s32 BgIsOut();
+M2C_UNK sh2gfw_ThrSyncKick_spkDmaKick();
 M2C_UNK func_001DA3D0();
-M2C_UNK func_001F1CE0();
+M2C_UNK sh2gfw_Draw_SemiTransBG();
 
-void func_001A7840(void) {
-    func_001F1CE0();
+void Spack_All_Draw(void) {
+    sh2gfw_Draw_SemiTransBG();
     if ((func_0017C770() != 0) && (func_0017BC70() != 0)) {
-        func_00175170();
-        func_00174FA0();
+        sh2gfw_send_fogtex();
+        sh2gfw_fogtest_calcmain();
         func_001DA3D0();
-    } else if (func_001849B0() == 0) {
-        if ((func_0017C720() != 0) && ((func_001BAAB0(0) != 0) || (func_001A7980() != 0))) {
-            func_00175170();
-            func_00174FA0();
+    } else if (sh2gfw_Get_NightOrDay() == 0) {
+        if ((func_0017C720() != 0) && ((BgIsOut(0) != 0) || (FOG_ROOM() != 0))) {
+            sh2gfw_send_fogtex();
+            sh2gfw_fogtest_calcmain();
         }
         func_001DA3D0();
     } else {
-        if ((func_001A7980() != 0) && (func_0017C720() != 0)) {
-            func_00175170();
-            func_00174FA0();
+        if ((FOG_ROOM() != 0) && (func_0017C720() != 0)) {
+            sh2gfw_send_fogtex();
+            sh2gfw_fogtest_calcmain();
         }
         func_001DA3D0();
     }
-    func_001DA000();
-    if (func_001849B0() != 0) {
-        func_0018D950();
+    sh2gfw_ThrSyncKick_spkDmaKick();
+    if (sh2gfw_Get_NightOrDay() != 0) {
+        Kari_LensFlare_DrawExec();
     }
     func_0017C5A0();
-    func_001839C0();
-    func_001A7AC0();
+    sh2gfw_Init_DemoLight_Work();
+    DrawSpecialPolyforDemo();
 }

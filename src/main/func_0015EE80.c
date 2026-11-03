@@ -1,27 +1,27 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_00145790(void);
-void func_00145B00(void);
-void func_001461D0(void);
-void func_00148680(void);
-void func_001486C0(void);
-void func_001610A0(void);
+void enCheckDamage(void);
+void enCheckHuggedPlayer(void);
+void enGetPlayerDirection(void);
+void enCalcAngleDifference(void);
+void enInitPath(void);
+void enSetPath(void);
+void enPAPMoveAngle(void);
 void func_00161290(void);
 void func_001614A0(void);
 void func_00161570(void);
-void func_00161920(void);
-void func_00161990(void);
-void func_001620D0(void);
-void func_001751B0(void);
-void func_001755A0(void);
-void func_001757A0(void);
+void enPAPAutoRecovery(void);
+void enPAPGetWalkSpeed(void);
+void enPAPSoundSigns(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+void shRandF(void);
 asm void func_0015EE80(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400006 /* beqz $v0, .L0015EEB4 */
     nop
@@ -73,12 +73,12 @@ asm void func_0015EE80(void) {
     jal func_00161570
     nop
     paddub $a0, $s0, $zero
-    jal func_00161990
+    jal enPAPGetWalkSpeed
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     lw $v1, 0x20($s0)
     lui $v0, (0x44BB8000 >> 16)
@@ -86,7 +86,7 @@ asm void func_0015EE80(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x20
     lwc1 $f12, 0x34($v1)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
@@ -101,7 +101,7 @@ asm void func_0015EE80(void) {
     sb $v0, 0x3($s0)
     .word 0x1000007F /* b .L0015F1C8 */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3C23D70A >> 16)
     ori $v0, $v0, (0x3C23D70A & 0xFFFF)
@@ -139,7 +139,7 @@ asm void func_0015EE80(void) {
     nop
     .word 0x4501000B /* bc1t .L0015F090 */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3C23D70A >> 16)
     ori $v0, $v0, (0x3C23D70A & 0xFFFF)
@@ -149,7 +149,7 @@ asm void func_0015EE80(void) {
     nop
     .word 0x45000021 /* bc1f .L0015F110 */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f1
@@ -171,7 +171,7 @@ asm void func_0015EE80(void) {
     ori $v0, $v0, (0x44BB8000 & 0xFFFF)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
@@ -185,7 +185,7 @@ asm void func_0015EE80(void) {
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
     addiu $a1, $s0, 0xC0
-    jal func_001486C0
+    jal enSetPath
     nop
     .word 0x10400027 /* beqz $v0, .L0015F1C8 */
     nop
@@ -194,7 +194,7 @@ asm void func_0015EE80(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x20
     lwc1 $f12, 0x28($s0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
@@ -228,7 +228,7 @@ asm void func_0015EE80(void) {
     addiu $v0, $zero, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_001610A0
+    jal enPAPMoveAngle
     nop
     lb $v1, 0x3($s0)
     addiu $v0, $zero, 0x3
@@ -236,7 +236,7 @@ asm void func_0015EE80(void) {
     nop
     lwc1 $f12, 0x28($s0)
     lwc1 $f13, 0x24($s0)
-    jal func_001461D0
+    jal enCalcAngleDifference
     nop
     lui $v0, (0x3FC90FDB >> 16)
     ori $v0, $v0, (0x3FC90FDB & 0xFFFF)
@@ -256,7 +256,7 @@ asm void func_0015EE80(void) {
     addiu $v0, $zero, 0x3
     .word 0x1062002E /* beq $v1, $v0, .L0015F2F0 */
     nop
-    jal func_00145790
+    jal enCheckHuggedPlayer
     nop
     .word 0x1040002A /* beqz $v0, .L0015F2F0 */
     nop
@@ -269,12 +269,12 @@ asm void func_0015EE80(void) {
     .word 0x45000022 /* bc1f .L0015F2F0 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     lw $v0, 0x20($s0)
     lwc1 $f12, 0x34($v0)
     mov.s $f13, $f0
-    jal func_001461D0
+    jal enCalcAngleDifference
     nop
     lui $v0, (0x3F860A92 >> 16)
     ori $v0, $v0, (0x3F860A92 & 0xFFFF)
@@ -285,14 +285,14 @@ asm void func_0015EE80(void) {
     .word 0x45000012 /* bc1f .L0015F2F0 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     lui $v0, (0x40490FDB >> 16)
     ori $v0, $v0, (0x40490FDB & 0xFFFF)
     mtc1 $v0, $f1
     nop
     add.s $f12, $f1, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x28($s0)
     paddub $a0, $s0, $zero
@@ -302,10 +302,10 @@ asm void func_0015EE80(void) {
     addiu $v0, $zero, 0x3
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00161920
+    jal enPAPAutoRecovery
     nop
     paddub $a0, $s0, $zero
-    jal func_001620D0
+    jal enPAPSoundSigns
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

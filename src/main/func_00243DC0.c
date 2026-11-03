@@ -1,5 +1,5 @@
 /* UtilBCDToDecimal (src/Multi_thr/scf/sh2_scf.c, beta debug symbols, exact) */
-int func_00243DC0(unsigned a0) {
+int UtilBCDToDecimal(unsigned a0) {
     int sum = 0;
     int m = 1;
 

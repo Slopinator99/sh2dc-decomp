@@ -5,11 +5,11 @@ typedef struct H5 {
 
 extern H5 D_002D4638;
 
-int func_00144AD0();
-void func_00146BD0(int, int);
+int enGetMode();
+void enSetTimer(int, int);
 
-void func_0016D560(int a0) {
+void enTYUSetDownTime(int a0) {
     H5 t = D_002D4638;
 
-    func_00146BD0(a0, t.s[func_00144AD0()]);
+    enSetTimer(a0, t.s[enGetMode()]);
 }

@@ -1,7 +1,7 @@
 /* Object_Group_QueueInfomeation_Set (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 int func_0024B030();
 
-int func_0024BB10(int a0, int a1, int a2) {
+int Object_Group_QueueInfomeation_Set(int a0, int a1, int a2) {
     int v0;
     int v1;
     int c1;

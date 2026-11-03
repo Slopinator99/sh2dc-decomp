@@ -1,12 +1,12 @@
 /* CFLAGS: -O0 */
 /* vcRenewalCamData (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175200(void);
-void func_00175220(void);
-void func_001A5730(void);
-void func_001A5B20(void);
-void func_00206960(void);
-asm void func_001A3880(void) {
+void shAtanV(void);
+void shAtan2(void);
+void vwRenewalXZVelocityToTargetPos(void);
+void vwRetNewVelocityToTargetVal(void);
+void shGetDT(void);
+asm void vcRenewalCamData(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -24,7 +24,7 @@ asm void func_001A3880(void) {
     lwc1 $f1, 0x60($s1)
     lwc1 $f0, 0x70($s1)
     sub.s $f13, $f1, $f0
-    jal func_00175220
+    jal shAtan2
     nop
     swc1 $f0, 0x80($s1)
     addiu $a0, $s1, 0x70
@@ -71,7 +71,7 @@ asm void func_001A3880(void) {
     addiu $a0, $s1, 0x90
     lwc1 $f13, 0x0($s0)
     lwc1 $f14, 0x8($s0)
-    jal func_001A5730
+    jal vwRenewalXZVelocityToTargetPos
     nop
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f1
@@ -83,14 +83,14 @@ asm void func_001A3880(void) {
     lwc1 $f15, 0x4($s0)
     lwc1 $f16, 0xC($s0)
     mov.s $f17, $f20
-    jal func_001A5B20
+    jal vwRetNewVelocityToTargetVal
     nop
     swc1 $f0, 0x94($s1)
     addiu $a0, $s1, 0x90
-    jal func_00175200
+    jal shAtanV
     nop
     swc1 $f0, 0x80($s1)
-    jal func_00206960
+    jal shGetDT
     nop
     addiu $v1, $s1, 0x90
     addiu $a0, $s1, 0x70

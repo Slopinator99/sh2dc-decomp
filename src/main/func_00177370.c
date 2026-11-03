@@ -14,11 +14,11 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-M2C_UNK func_001772A0();
+M2C_UNK spkDmaWaitfromSPR();
 void func_00177370(s32 arg0, s32 arg1, s64 arg2)
 {
   unsigned int new_var;
-  func_001772A0(0);
+  spkDmaWaitfromSPR(0);
   *((volatile s32 *) 0x1000D020) = arg0;
   *((volatile s32 *) 0x1000D080) = arg1 & 0x3FF0;
   *((volatile s32 *) 0x1000D010) = (new_var = arg2 << 0x24) >> 0x24;

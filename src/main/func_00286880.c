@@ -2,7 +2,7 @@
 extern float D_0123620C;
 extern float D_01236210;
 
-void func_00286880(int a0, float f12) {
+void GameMariaDamagedCountUp(int a0, float f12) {
     float t1;
     float t2;
     if (((a0 & 65535) < 42)) goto L002868AC;

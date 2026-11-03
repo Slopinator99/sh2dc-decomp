@@ -1,12 +1,12 @@
 /* PlayerCheckSetParameterPhase2 (src/Chacter/m3_play.c, beta debug symbols, align) */
-extern void func_00108E30();
-extern void func_001098C0(int);
-extern void func_0010A670(int);
-extern void func_0010AF20(int);
+extern void PlayerCheckFootLine();
+extern void PlayerSetHitColumn(int);
+extern void PlayerCheckNeckAngle(int);
+extern void PlayerCheckBodyAngle(int);
 
-void func_0010B280(int p0) {
-    func_00108E30();
-    func_001098C0(p0);
-    func_0010A670(p0);
-    func_0010AF20(p0);
+void PlayerCheckSetParameterPhase2(int p0) {
+    PlayerCheckFootLine();
+    PlayerSetHitColumn(p0);
+    PlayerCheckNeckAngle(p0);
+    PlayerCheckBodyAngle(p0);
 }

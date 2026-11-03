@@ -1,7 +1,7 @@
 extern void func_0011DF00();
-extern void func_00205620(int);
+extern void upper_attack(int);
 
 void func_0011C290(int p0) {
     func_0011DF00();
-    func_00205620(p0);
+    upper_attack(p0);
 }

@@ -1,9 +1,9 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2570[];
-void func_0011ED60(void);
-void func_0013EAE0(void);
-void func_00283E90(void);
+void shCharacterGetSubCharacter(void);
+void EFCTSetGunFire(void);
+void sh2gfw_Set_JmsGunLight(void);
 void func_002BDB88(void);
 asm void func_00125890(void) {
     addiu $sp, $sp, -192
@@ -15,7 +15,7 @@ asm void func_00125890(void) {
     sq $v0, 0x0($v1)
     addiu $a0, $zero, 0x40D
     addiu $a1, $zero, -1
-    jal func_0011ED60
+    jal shCharacterGetSubCharacter
     nop
     paddub $s0, $v0, $zero
     .word 0x1200006C /* beqz $s0, .L00125A78 */
@@ -123,9 +123,9 @@ asm void func_00125890(void) {
     vwaitq
     vmulq.xyz $vf4, $vf4, $Q
     sqc2 $vf4, 0x0($a1)
-    jal func_0013EAE0
+    jal EFCTSetGunFire
     nop
-    jal func_00283E90
+    jal sh2gfw_Set_JmsGunLight
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

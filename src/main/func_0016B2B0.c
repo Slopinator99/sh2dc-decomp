@@ -1,25 +1,25 @@
 /* CFLAGS: -O0 */
 /* enTYUCtrlEscape (src/Enemy/en_tyu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_00145610(void);
-void func_00145B00(void);
-void func_00146040(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
-void func_0016CD40(void);
-void func_0016D260(void);
+void enCheckDamage(void);
+void enCheckFinishedByHuman(void);
+void enGetPlayerDirection(void);
+void enFlagSetRotFloor(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
+void enTYUCheckWall(void);
+void enTYUCanSeePlayer(void);
 void func_0016D3C0(void);
-void func_0016D440(void);
-void func_0016D5C0(void);
-void func_001755A0(void);
-asm void func_0016B2B0(void) {
+void enTYUGetSpeed(void);
+void enTYUSoundMove(void);
+void shSinCosV_Scale(void);
+asm void enTYUCtrlEscape(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400006 /* beqz $v0, .L0016B2E4 */
     nop
@@ -38,16 +38,16 @@ asm void func_0016B2B0(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     paddub $a0, $s0, $zero
-    jal func_00146040
+    jal enFlagSetRotFloor
     nop
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     lui $v0, (0x3FC90FDB >> 16)
     ori $v0, $v0, (0x3FC90FDB & 0xFFFF)
@@ -57,7 +57,7 @@ asm void func_0016B2B0(void) {
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $v0, $v0, 0x20
@@ -69,7 +69,7 @@ asm void func_0016B2B0(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_001486C0
+    jal enSetPath
     nop
     .word 0x10400014 /* beqz $v0, .L0016B3E4 */
     nop
@@ -96,16 +96,16 @@ asm void func_0016B2B0(void) {
     ori $v0, $v0, (0x3DB2B8C2 & 0xFFFF)
     mtc1 $v0, $f12
     addiu $a0, $s0, 0x24
-    jal func_00147170
+    jal enMoveAngle
     nop
-    jal func_0016D440
+    jal enTYUGetSpeed
     nop
     lwc1 $f12, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f12, 0x34($v0)
     addiu $a0, $s0, 0x40
     mov.s $f13, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lwc1 $f1, 0x2C($s0)
     lui $v1, (0x437A0000 >> 16)
@@ -125,14 +125,14 @@ asm void func_0016B2B0(void) {
     .word 0x1000001E /* b .L0016B4D8 */
     nop
     paddub $a0, $s0, $zero
-    jal func_0016D260
+    jal enTYUCanSeePlayer
     nop
     .word 0x14400003 /* bnez $v0, .L0016B480 */
     nop
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00145610
+    jal enCheckFinishedByHuman
     nop
     .word 0x1040000C /* beqz $v0, .L0016B4C0 */
     nop
@@ -148,10 +148,10 @@ asm void func_0016B2B0(void) {
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_0016D5C0
+    jal enTYUSoundMove
     nop
     paddub $a0, $s0, $zero
-    jal func_0016CD40
+    jal enTYUCheckWall
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

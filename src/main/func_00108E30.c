@@ -3,9 +3,9 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003FF9E0[];
 extern char D_003FFA20[];
-void func_001124D0(void);
-void func_0013BA60(void);
-asm void func_00108E30(void) {
+void GetPlayerPartsWorldMatrix(void);
+void clCheckHitEyesOnlyFloor(void);
+asm void PlayerCheckFootLine(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -32,7 +32,7 @@ asm void func_00108E30(void) {
     addiu $s0, $zero, 0x7
     addiu $a1, $zero, 0x8
     addiu $a0, $sp, 0x30
-    jal func_001124D0
+    jal GetPlayerPartsWorldMatrix
     nop
     addiu $a2, $sp, 0x70
     addiu $v0, $sp, 0x60
@@ -54,13 +54,13 @@ asm void func_00108E30(void) {
     nop
     add.s $f0, $f1, $f0
     swc1 $f0, 0x84($sp)
-    .word 0x3C020040 /* lui $v0, %hi(D_003FF9C0) */
-    .word 0x2444F9C0 /* addiu $a0, $v0, %lo(D_003FF9C0) */
+    .word 0x3C020040 /* lui $v0, %hi(obj_outdoor_skelton) */
+    .word 0x2444F9C0 /* addiu $a0, $v0, %lo(obj_outdoor_skelton) */
     paddub $a1, $s1, $zero
-    jal func_0013BA60
+    jal clCheckHitEyesOnlyFloor
     nop
-    .word 0x3C010040 /* lui $at, %hi(D_003FF9C0) */
-    .word 0x8C23F9C0 /* lw $v1, %lo(D_003FF9C0)($at) */
+    .word 0x3C010040 /* lui $at, %hi(obj_outdoor_skelton) */
+    .word 0x8C23F9C0 /* lw $v1, %lo(obj_outdoor_skelton)($at) */
     addiu $v0, $zero, 0x1
     .word 0x1462000D /* bne $v1, $v0, .L00108F48 */
     nop
@@ -77,7 +77,7 @@ asm void func_00108E30(void) {
     sqc2 $vf4, 0x0($v1)
     addiu $a0, $sp, 0x30
     paddub $a1, $s0, $zero
-    jal func_001124D0
+    jal GetPlayerPartsWorldMatrix
     nop
     addiu $a2, $sp, 0x70
     addiu $v0, $sp, 0x60
@@ -102,7 +102,7 @@ asm void func_00108E30(void) {
     .word 0x3C020040 /* lui $v0, %hi(D_003FFA00) */
     .word 0x2444FA00 /* addiu $a0, $v0, %lo(D_003FFA00) */
     paddub $a1, $s1, $zero
-    jal func_0013BA60
+    jal clCheckHitEyesOnlyFloor
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FFA00) */
     .word 0x8C24FA00 /* lw $a0, %lo(D_003FFA00)($at) */

@@ -1,13 +1,13 @@
-extern void func_00115F70();
-extern void func_00115FD0(int);
+extern void PlayerUpdateStatus2D();
+extern void PlayerUpdateStatusLower2D(int);
 extern void func_00117600(int);
-extern void func_00117C30(int);
+extern void PlayerCheckAttack2D(int);
 extern void func_00117620(int);
 
 void func_00117C50(int p0) {
-    func_00115F70();
-    func_00115FD0(p0);
+    PlayerUpdateStatus2D();
+    PlayerUpdateStatusLower2D(p0);
     func_00117600(p0);
-    func_00117C30(p0);
+    PlayerCheckAttack2D(p0);
     func_00117620(p0);
 }

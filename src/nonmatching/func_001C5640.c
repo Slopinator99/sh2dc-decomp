@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001C8130();
+s32 shCdGetDiskType();
 
-s32 func_001C5640(void) {
+s32 fsSubCmdCdGetMedia(void) {
     s32 temp_v0;
 
-    temp_v0 = func_001C8130();
+    temp_v0 = shCdGetDiskType();
     switch (temp_v0) {
     case 0x14:
         return 1;

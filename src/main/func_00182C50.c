@@ -1,5 +1,5 @@
 /* Check_RevChara (src/GFW/sh2gfw_Init_ModelDrawData.c, beta debug symbols, exact) */
-int func_00182C50(int a0) {
+int Check_RevChara(int a0) {
     if (a0 < 0x12F) {
         return 1;
     }

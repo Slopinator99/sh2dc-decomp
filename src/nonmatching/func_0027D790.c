@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 extern s32 D_01221E70;
 
-s32 func_0027D790(void) {
+s32 MovieWaitReady(void) {
     return (D_01221E70 == 0) ? 1 : 1;
 }

@@ -1,5 +1,5 @@
-extern int func_00241150();
+extern int Get_NowDrawEnvData();
 
 int func_0017BBB0(void) {
-    return func_00241150()+0xD0;
+    return Get_NowDrawEnvData()+0xD0;
 }

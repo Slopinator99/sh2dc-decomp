@@ -1,5 +1,5 @@
 /* CC: ee-gcc -O1 -G0 */
-extern int D_011F5C50;
+extern int NowDrawEnvData;
 extern unsigned char D_0123626C;
 int func_002413B0();
 
@@ -11,7 +11,7 @@ void func_00241200(void) {
     int t2;
     int t3;
     int t4;
-    a0 = D_011F5C50;
+    a0 = NowDrawEnvData;
     t1 = *(int *)(a0);
     v1 = -1;
     if (t1 != -1) goto L0024125C;

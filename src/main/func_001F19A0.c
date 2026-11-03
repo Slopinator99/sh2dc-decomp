@@ -1,5 +1,5 @@
 /* Check_ViewClip (src/GFW/sh2gfw_SemiTrans_FrameWork.c, beta debug symbols, exact) */
-int func_001F19A0(char *a0, int a1, int a2) {
+int Check_ViewClip(char *a0, int a1, int a2) {
     unsigned char *p;
 
     if (a1 & 0x100) {

@@ -5,7 +5,7 @@ typedef struct S {
     float f54;
 } S;
 
-float func_00165030(S *a0) {
+float enREDGetSpeed(S *a0) {
     float t = a0->f50 / a0->f54;
 
     return 0.25f + 0.75f * t;

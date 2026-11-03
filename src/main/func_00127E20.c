@@ -1,7 +1,7 @@
 /* ClearWeights (src/Chacter_Draw/clani.c, beta debug symbols, exact) */
 #include "common.h"
 
-void func_00127E20(void *p) {
+void ClearWeights(void *p) {
     int n;
     int *arr;
     int i;

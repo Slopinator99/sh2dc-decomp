@@ -1,13 +1,13 @@
-extern int func_0025D1E0();
-extern void func_0025D480();
+extern int HH_Vif1Packet_Current_Get();
+extern void HH_Vif1PacketBuffer_GifTag_Open();
 extern void func_002BCCD0(int);
-extern void func_0025D4E0();
+extern void HH_Vif1PacketBuffer_GifTag_Close();
 
 int func_00293960(void) {
     int t0;
-    t0 = func_0025D1E0();
-    func_0025D480();
+    t0 = HH_Vif1Packet_Current_Get();
+    HH_Vif1PacketBuffer_GifTag_Open();
     func_002BCCD0(t0);
-    func_0025D4E0();
+    HH_Vif1PacketBuffer_GifTag_Close();
     return 0x1;
 }

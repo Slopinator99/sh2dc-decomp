@@ -15,18 +15,18 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-f32 func_00140830();
+f32 EFCTGetPassingTimePerFrame();
 inline float inline_fn(f32 arg0, f32 arg1)
 {
   return arg0 * arg1;
 }
 
-void func_00141630(void *arg0)
+void SetBloodSprayGravityParam(void *arg0)
 {
   f32 temp_f1;
   f32 temp_f20;
   f32 *new_var;
   temp_f20 = (*((s16 *) (((s8 *) (*((void **) (((s8 *) arg0) + 0x58)))) + 2))) + 1;
-  temp_f1 = inline_fn(temp_f20, func_00140830());
+  temp_f1 = inline_fn(temp_f20, EFCTGetPassingTimePerFrame());
   *(new_var = (f32 *) (((s8 *) arg0) + 0x24)) = (*((f32 *) (((s8 *) arg0) + 0x24))) + inline_fn(inline_fn(35.0, temp_f1), temp_f1);
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s8 *func_0017CD70(s8 *arg0) {
+s8 *shdw_clear(s8 *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0x10000004;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0x11000000;

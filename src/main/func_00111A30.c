@@ -3,24 +3,24 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D1E60[];
 extern char D_003FF850[];
-void func_001124D0(void);
-void func_001137E0(void);
-void func_00113860(void);
-void func_00113880(void);
-void func_00113C10(void);
-void func_0011ED60(void);
-void func_00175440(void);
-void func_001754F0(void);
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-void func_00206960(void);
+void GetPlayerPartsWorldMatrix(void);
+void PlayerSearchVIewButtonCheck(void);
+void PlayerGetNeckAngleX(void);
+void PlayerGetNeckAngleY(void);
+void close_to_angle_target(void);
+void shCharacterGetSubCharacter(void);
+void shSinF(void);
+void shCosF(void);
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+void shGetDT(void);
 void func_002BDB88(void);
 void func_002BDC48(void);
 void func_002C0968(void);
 void func_002C11F8(void);
 void func_002C1DF0(void);
-asm void func_00111A30(void) {
+asm void shGetJamesLightPos_Calc_Chest(void) {
     addiu $sp, $sp, -448
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -35,14 +35,14 @@ asm void func_00111A30(void) {
     nop
     addiu $a0, $zero, 0x103
     addiu $a1, $zero, -1
-    jal func_0011ED60
+    jal shCharacterGetSubCharacter
     nop
     paddub $s0, $v0, $zero
     .word 0x16000006 /* bnez $s0, .L00111A90 */
     nop
     addiu $a0, $zero, 0x102
     addiu $a1, $zero, -1
-    jal func_0011ED60
+    jal shCharacterGetSubCharacter
     nop
     paddub $s0, $v0, $zero
     .word 0x16000004 /* bnez $s0, .L00111AA4 */
@@ -160,16 +160,16 @@ asm void func_00111A30(void) {
     addiu $v0, $sp, 0xD0
     lq $t7, 0x0($v0)
     sq $t7, 0x0($v1)
-    jal func_001137E0
+    jal PlayerSearchVIewButtonCheck
     nop
     .word 0x1040000C /* beqz $v0, .L00111C98 */
     nop
-    jal func_00113860
+    jal PlayerGetNeckAngleX
     nop
     neg.s $f0, $f0
     .word 0x3C010040 /* lui $at, %hi(D_003FF8A8) */
     .word 0xE420F8A8 /* swc1 $f0, %lo(D_003FF8A8)($at) */
-    jal func_00113880
+    jal PlayerGetNeckAngleY
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FF8AC) */
     .word 0xE420F8AC /* swc1 $f0, %lo(D_003FF8AC)($at) */
@@ -191,7 +191,7 @@ asm void func_00111A30(void) {
     .word 0x2444F8A0 /* addiu $a0, $v0, %lo(D_003FF8A0) */
     .word 0x3C010040 /* lui $at, %hi(D_003FF8A8) */
     .word 0xC42CF8A8 /* lwc1 $f12, %lo(D_003FF8A8)($at) */
-    jal func_00113C10
+    jal close_to_angle_target
     nop
     lui $v0, (0xC0490FDB >> 16)
     ori $v0, $v0, (0xC0490FDB & 0xFFFF)
@@ -205,7 +205,7 @@ asm void func_00111A30(void) {
     .word 0x2444F8A4 /* addiu $a0, $v0, %lo(D_003FF8A4) */
     .word 0x3C010040 /* lui $at, %hi(D_003FF8AC) */
     .word 0xC42CF8AC /* lwc1 $f12, %lo(D_003FF8AC)($at) */
-    jal func_00113C10
+    jal close_to_angle_target
     nop
     la $v0, D_002D1E60
     addiu $v1, $sp, 0xE0
@@ -230,17 +230,17 @@ asm void func_00111A30(void) {
     sqc2 $vf6, 0x0($a1)
     addiu $a0, $sp, 0x130
     lwc1 $f12, 0xE8($sp)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x130
     paddub $a1, $a0, $zero
     lwc1 $f12, 0xE0($sp)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     addiu $a0, $sp, 0x130
     paddub $a1, $a0, $zero
     lwc1 $f12, 0xE4($sp)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     .word 0x3C020040 /* lui $v0, %hi(D_003FF850) */
     .word 0x2444F850 /* addiu $a0, $v0, %lo(D_003FF850) */
@@ -292,7 +292,7 @@ asm void func_00111A30(void) {
     nop
     addiu $a0, $sp, 0x170
     addiu $a1, $zero, 0x8
-    jal func_001124D0
+    jal GetPlayerPartsWorldMatrix
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FF780) */
     .word 0x8C22F780 /* lw $v0, %lo(D_003FF780)($at) */
@@ -313,11 +313,11 @@ asm void func_00111A30(void) {
     .word 0x3C010040 /* lui $at, %hi(D_003FFA58) */
     .word 0xC435FA58 /* lwc1 $f21, %lo(D_003FFA58)($at) */
     lwc1 $f12, 0x34($s0)
-    jal func_00175440
+    jal shSinF
     nop
     swc1 $f0, 0x1B0($sp)
     lwc1 $f12, 0x34($s0)
-    jal func_001754F0
+    jal shCosF
     nop
     swc1 $f0, 0x1B8($sp)
     .word 0x3C010040 /* lui $at, %hi(D_003FF850 + 0x4) */
@@ -339,7 +339,7 @@ asm void func_00111A30(void) {
     mtc1 $v0, $f0
     nop
     add.s $f12, $f0, $f1
-    jal func_00175440
+    jal shSinF
     nop
     lui $v0, (0x4315FFFF >> 16)
     ori $v0, $v0, (0x4315FFFF & 0xFFFF)
@@ -355,7 +355,7 @@ asm void func_00111A30(void) {
     mtc1 $v0, $f0
     nop
     add.s $f12, $f0, $f1
-    jal func_001754F0
+    jal shCosF
     nop
     lui $v0, (0x4315FFFF >> 16)
     ori $v0, $v0, (0x4315FFFF & 0xFFFF)
@@ -396,7 +396,7 @@ asm void func_00111A30(void) {
     nop
     .word 0x4500001A /* bc1f .L0011207C */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FF818) */
     .word 0xC421F818 /* lwc1 $f1, %lo(D_003FF818)($at) */
@@ -414,7 +414,7 @@ asm void func_00111A30(void) {
     nop
     .word 0x45010008 /* bc1t .L0011207C */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FF818) */
     .word 0xC421F818 /* lwc1 $f1, %lo(D_003FF818)($at) */

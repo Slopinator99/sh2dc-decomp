@@ -3,6 +3,6 @@
 
 extern int D_003FF780;
 
-int func_001125E0(void) {
+int GetPlayerInfoForCameraCtrl(void) {
     return D_003FF780 + 0x20;
 }

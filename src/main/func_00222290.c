@@ -1,7 +1,7 @@
 /* shCharacterSetEnemyARMLow (src/Chacter/m3_arm.c, beta debug symbols, gap) */
-extern void func_00222160();
-extern void func_00120270(int, void *);
+extern void EnemyARMFunction();
+extern void shCharacterSetFunction(int, void *);
 
-void func_00222290(int p0) {
-    func_00120270(p0, (void *)func_00222160);
+void shCharacterSetEnemyARMLow(int p0) {
+    shCharacterSetFunction(p0, (void *)EnemyARMFunction);
 }

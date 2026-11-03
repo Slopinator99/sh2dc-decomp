@@ -1,11 +1,11 @@
 /* GetGunFireColor (src/Effect/ef_stage.c, beta debug symbols, align) */
-int func_001BAAB0();
+int BgIsOut();
 
-void func_00141200(int a0, int a1) {
+void GetGunFireColor(int a0, int a1) {
     int s0;
     int s1;
     int c1;
-    c1 = func_001BAAB0(0);
+    c1 = BgIsOut(0);
     s1 = a0;
     s0 = a1;
     if (c1 != 0) goto L00141234;

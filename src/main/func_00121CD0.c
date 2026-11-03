@@ -1,11 +1,11 @@
 /* CFLAGS: -O0 */
 /* shGetJamesWeaponPos (src/Chacter/m3_wep.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0011ED60(void);
+void shCharacterGetSubCharacter(void);
 void func_00279C70(void);
 void func_002BDB88(void);
 void func_002BDE38(void);
-asm void func_00121CD0(void) {
+asm void shGetJamesWeaponPos(void) {
     addiu $sp, $sp, -432
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
@@ -32,7 +32,7 @@ asm void func_00121CD0(void) {
     addiu $v0, $v0, 0x800
     andi $a0, $v0, 0xFFFF
     addiu $a1, $zero, -1
-    jal func_0011ED60
+    jal shCharacterGetSubCharacter
     nop
     .word 0x10400099 /* beqz $v0, .L00121FA8 */
     nop

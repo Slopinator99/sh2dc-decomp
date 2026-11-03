@@ -1,11 +1,11 @@
 /* shBattleInitAttackQueue (src/Chacter/sh_character_battle.c, beta debug symbols, align) */
-extern int D_004065E0;
+extern int sh2_battle_attack_check;
 extern int D_004065A0;
 
-void func_00175B70(int *, int);
+void shQzero(int *, int);
 
-void func_00125550(void) {
-    func_00175B70(&D_004065E0, 0xA4);
-    D_004065E0 = 0x14;
+void shBattleInitAttackQueue(void) {
+    shQzero(&sh2_battle_attack_check, 0xA4);
+    sh2_battle_attack_check = 0x14;
     D_004065A0 = 0;
 }

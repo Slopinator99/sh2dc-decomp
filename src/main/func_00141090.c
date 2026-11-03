@@ -1,10 +1,10 @@
 /* GunFireLocalRotV (src/Effect/ef_stage.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175600(void);
-void func_00175640(void);
-void func_00175680(void);
-void func_001A5D60(void);
-asm void func_00141090(void) {
+void shRotMatrixX(void);
+void shRotMatrixY(void);
+void shRotMatrixZ(void);
+void vwVectorToAngle(void);
+asm void GunFireLocalRotV(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -12,7 +12,7 @@ asm void func_00141090(void) {
     paddub $s0, $a0, $zero
     mov.s $f20, $f12
     addiu $a0, $sp, 0x70
-    jal func_001A5D60
+    jal vwVectorToAngle
     nop
     swc1 $f20, 0x78($sp)
     addiu $a0, $sp, 0x30
@@ -27,17 +27,17 @@ asm void func_00141090(void) {
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x78($sp)
-    jal func_00175680
+    jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x30
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x70($sp)
-    jal func_00175600
+    jal shRotMatrixX
     nop
     addiu $a0, $sp, 0x30
     paddub $a1, $a0, $zero
     lwc1 $f12, 0x74($sp)
-    jal func_00175640
+    jal shRotMatrixY
     nop
     paddub $a0, $zero, $zero
     .word 0x10000012 /* b .L00141168 */

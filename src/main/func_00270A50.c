@@ -1,9 +1,9 @@
 /* CFLAGS: -O0 */
 /* enINSCheckWall (src/Enemy/en_insect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0013BC60(void);
-void func_001755A0(void);
-asm void func_00270A50(void) {
+void clCheckHitEyesOnlyWall(void);
+void shSinCosV_Scale(void);
+asm void enINSCheckWall(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -16,7 +16,7 @@ asm void func_00270A50(void) {
     lw $v0, 0x20($a0)
     addiu $a0, $sp, 0x50
     lwc1 $f12, 0x34($v0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s1)
     addiu $v0, $v0, 0x20
@@ -34,7 +34,7 @@ asm void func_00270A50(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a2)
     paddub $a0, $s0, $zero
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x1
@@ -85,7 +85,7 @@ asm void func_00270A50(void) {
     lw $v0, 0x20($s1)
     addiu $a1, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_0013BC60
+    jal clCheckHitEyesOnlyWall
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x1

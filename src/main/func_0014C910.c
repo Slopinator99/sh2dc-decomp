@@ -1,8 +1,8 @@
 /* CFLAGS: -O0 */
 /* enDrawWall (src/Enemy/en_draw.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001755D0(void);
-asm void func_0014C910(void) {
+void shRotVectorY(void);
+asm void enDrawWall(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -35,7 +35,7 @@ asm void func_0014C910(void) {
     paddub $a0, $v0, $zero
     paddub $a1, $v0, $zero
     mov.s $f12, $f20
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lui $v1, (0xFFFFFE >> 16)
     ori $v1, $v1, (0xFFFFFE & 0xFFFF)
@@ -92,7 +92,7 @@ asm void func_0014C910(void) {
     addiu $a0, $sp, 0x40
     paddub $a1, $a0, $zero
     mov.s $f12, $f20
-    jal func_001755D0
+    jal shRotVectorY
     nop
     lwc1 $f0, 0x48($sp)
     .word 0x3C010059 /* lui $at, %hi(D_0058B340) */

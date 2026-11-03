@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00175B70();
-M2C_UNK func_00175EB0();
-s32 func_00176A10();
-M2C_UNK func_0018EF10();
-M2C_UNK func_001B8070();
-M2C_UNK func_001B8BE0();
+M2C_UNK shQzero();
+M2C_UNK spkResetOT();
+s32 spkDmaKick();
+M2C_UNK d1cSend();
+M2C_UNK PictureDraw();
+M2C_UNK PictureLoadImage();
 s32 func_001EC130();
 extern s32 D_011C14D0;
 extern s32 D_011C14D4;
@@ -26,15 +26,15 @@ extern s32 D_011C14D8;
 extern s16 D_011C1510;
 extern s16 D_011C1512;
 
-void func_001F0300(void) {
-    func_00175EB0();
-    func_001B8BE0(func_001EC130(), 0, -1, -1);
-    func_00175B70(&D_011C14D0, 0x44);
+void logoDrawTexture(void) {
+    spkResetOT();
+    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    shQzero(&D_011C14D0, 0x44);
     D_011C14D0 = func_001EC130();
     D_011C14D4 = -1;
     D_011C14D8 = -1;
     D_011C1512 |= 1;
     D_011C1510 = 0;
-    func_001B8070(&D_011C14D0);
-    func_0018EF10(func_00176A10());
+    PictureDraw(&D_011C14D0);
+    d1cSend(spkDmaKick());
 }

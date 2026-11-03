@@ -8,11 +8,11 @@ extern char D_00369163[];
 extern char D_00369170[];
 extern char D_00369174[];
 extern char D_01137CC0[];
-void func_00175B70(void);
-void func_001B8070(void);
-void func_001B8BE0(void);
+void shQzero(void);
+void PictureDraw(void);
+void PictureLoadImage(void);
 void func_001D4230(void);
-asm void func_001D3E60(void) {
+asm void ChizuConnectArrowDraw(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -21,11 +21,11 @@ asm void func_001D3E60(void) {
     addiu $a1, $zero, 0x4
     addiu $a2, $zero, -1
     paddub $a3, $a2, $zero
-    jal func_001B8BE0
+    jal PictureLoadImage
     nop
     addiu $a0, $sp, 0x20
     addiu $a1, $zero, 0x44
-    jal func_00175B70
+    jal shQzero
     nop
     la $v1, D_01137CC0
     sw $v1, 0x20($sp)
@@ -37,8 +37,8 @@ asm void func_001D3E60(void) {
     sh $v1, 0x62($sp)
     addiu $v1, $zero, 0x5
     sh $v1, 0x60($sp)
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xC42100F0 /* lwc1 $f1, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xC42100F0 /* lwc1 $f1, %lo(chz_mrk_dat_hotel_gbb)($at) */
     lui $v1, (0x3F000000 >> 16)
     mtc1 $v1, $f0
     nop
@@ -146,8 +146,8 @@ asm void func_001D3E60(void) {
     nop
     lui $v0, (0x40000000 >> 16)
     mtc1 $v0, $f0
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xC42100F0 /* lwc1 $f1, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xC42100F0 /* lwc1 $f1, %lo(chz_mrk_dat_hotel_gbb)($at) */
     sub.s $f0, $f0, $f1
     div.s $f1, $f1, $f0
     .word 0x3C010118 /* lui $at, %hi(D_01180170) */
@@ -234,7 +234,7 @@ asm void func_001D3E60(void) {
     ori $v0, $v0, 0x4
     sh $v0, 0x62($sp)
     addiu $a0, $sp, 0x20
-    jal func_001B8070
+    jal PictureDraw
     nop
     addiu $s0, $s0, 0x1
     nop

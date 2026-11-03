@@ -1,5 +1,5 @@
 /* EditNode_Current_Search (src/DS_Pad/ds_sequencer.c, beta debug symbols, exact) */
-int func_0021D420(int *a0, float f) {
+int EditNode_Current_Search(int *a0, float f) {
     int r = 0;
     int *p = (int *)a0[1];
 

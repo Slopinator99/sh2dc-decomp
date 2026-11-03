@@ -5,7 +5,7 @@ extern char D_003C91A8[];
 int func_001EA410();
 int func_0025D5C0();
 
-void func_0025D480(void) {
+void HH_Vif1PacketBuffer_GifTag_Open(void) {
     int c1;
     int c2;
     int c3;

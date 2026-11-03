@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 s32 func_001ED970();
-M2C_UNK func_0028FA10();
+M2C_UNK PauseSetType();
 
 s32 func_001EDA70(void) {
-    func_0028FA10(2);
+    PauseSetType(2);
     return !func_001ED970();
 }

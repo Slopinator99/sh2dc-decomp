@@ -4,8 +4,8 @@
 extern char D_005BA2D0[];
 extern char D_005BA310[];
 extern char D_005BA370[];
-void func_00176850(void);
-asm void func_00172290(void) {
+void spkSetOTPacketS(void);
+asm void fog_view_screen_fog(void) {
     addiu $sp, $sp, -16
     sq $ra, 0x0($sp)
     lui $v0, (0x70003FE0 >> 16)
@@ -146,7 +146,7 @@ asm void func_00172290(void) {
     .word 0x8C244584 /* lw $a0, %lo(D_005A4584)($at) */
     addiu $a1, $zero, -1
     addiu $a2, $zero, 0x1
-    jal func_00176850
+    jal spkSetOTPacketS
     nop
     lq $ra, 0x0($sp)
     addiu $sp, $sp, 0x10

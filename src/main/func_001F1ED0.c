@@ -23,7 +23,7 @@ extern s64 D_011C16E0;
 extern s64 D_011C16E8;
 extern u64 D_011C16F0;
 
-s32 func_001F1ED0(void) {
+s32 dbFlowCheck(void) {
     M2C_UNK *var_a1;
     s32 var_s0;
     u64 temp_v0;

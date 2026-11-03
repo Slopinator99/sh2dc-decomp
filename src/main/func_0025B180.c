@@ -1,6 +1,6 @@
-extern int D_0039C960;
+extern int _pWork;
 extern void func_002BDE48(int, int);
 
 void func_0025B180(int p0) {
-    func_002BDE48(p0, D_0039C960 + 0x40);
+    func_002BDE48(p0, _pWork + 0x40);
 }

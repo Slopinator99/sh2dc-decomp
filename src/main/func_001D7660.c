@@ -3,14 +3,14 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_00369230[];
 extern char D_00369232[];
-void func_0011ED60(void);
-void func_001D16A0(void);
-void func_001D8F40(void);
-void func_0021EC80(void);
-void func_002219D0(void);
+void shCharacterGetSubCharacter(void);
+void shCharacter_Manage_Delete(void);
+void CharaWorkCreate(void);
+void CharaDataLoadWeapon(void);
+void CharaDataDeleteOne(void);
 void func_00279BA0(void);
 void func_00279C70(void);
-asm void func_001D7660(void) {
+asm void ConnectCharaWorkWeapon(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -48,12 +48,12 @@ asm void func_001D7660(void) {
     dsra32 $a1, $a1, 16
     paddub $a0, $zero, $zero
     paddub $a2, $zero, $zero
-    jal func_001D16A0
+    jal shCharacter_Manage_Delete
     nop
     addiu $a0, $s0, 0x820
-    jal func_002219D0
+    jal CharaDataDeleteOne
     nop
-    jal func_0021EC80
+    jal CharaDataLoadWeapon
     nop
     addiu $v0, $sp, 0x30
     sqc2 $vf0, 0x0($v0)
@@ -69,7 +69,7 @@ asm void func_001D7660(void) {
     addiu $v0, $v0, 0x800
     andi $a0, $v0, 0xFFFF
     paddub $a1, $zero, $zero
-    jal func_0011ED60
+    jal shCharacterGetSubCharacter
     nop
     .word 0x1440000F /* bnez $v0, .L001D77A0 */
     nop
@@ -84,7 +84,7 @@ asm void func_001D7660(void) {
     addiu $a2, $sp, 0x30
     paddub $a3, $a2, $zero
     paddub $t0, $zero, $zero
-    jal func_001D8F40
+    jal CharaWorkCreate
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FF780) */
     .word 0x8C23F780 /* lw $v1, %lo(D_003FF780)($at) */
@@ -104,7 +104,7 @@ asm void func_001D7660(void) {
     addiu $v0, $v0, 0x820
     andi $a0, $v0, 0xFFFF
     paddub $a1, $zero, $zero
-    jal func_0011ED60
+    jal shCharacterGetSubCharacter
     nop
     .word 0x3C010110 /* lui $at, %hi(D_01101BA4) */
     .word 0x8C231BA4 /* lw $v1, %lo(D_01101BA4)($at) */
@@ -125,7 +125,7 @@ asm void func_001D7660(void) {
     addiu $a2, $sp, 0x30
     paddub $a3, $a2, $zero
     paddub $t0, $zero, $zero
-    jal func_001D8F40
+    jal CharaWorkCreate
     nop
     .word 0x10000008 /* b .L001D7870 */
     nop
@@ -134,7 +134,7 @@ asm void func_001D7660(void) {
     paddub $a0, $v0, $zero
     paddub $a1, $zero, $zero
     paddub $a2, $zero, $zero
-    jal func_001D16A0
+    jal shCharacter_Manage_Delete
     nop
     sll $v1, $s1, 2
     la $v0, D_00369232

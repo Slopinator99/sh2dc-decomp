@@ -1,8 +1,8 @@
-extern short D_002DF820[2][4];
+extern short libShPadStep[2][4];
 void func_002BB278();
 
 void func_00191D30(void) {
-    short *row = (short *)D_002DF820;
+    short *row = (short *)libShPadStep;
     int i;
     int j;
 

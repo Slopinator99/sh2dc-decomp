@@ -2,20 +2,20 @@
 extern int D_0104CA90;
 extern int D_0104CA98;
 
-int func_0018F010();
-void func_00191400();
-int func_0018F050(int, int);
-void func_00191450();
+int d1sGetCurCmdId();
+void utilExclLockOtherThread();
+int d1sCmpCID(int, int);
+void utilExclUnlockOtherThread();
 
-int func_0018EDA0(void) {
+int d1cSubSubCmdCheckFlushCache(void) {
     int r = 0;
-    int h = func_0018F010();
+    int h = d1sGetCurCmdId();
 
-    func_00191400();
-    if (func_0018F050(D_0104CA90, h) < 0) {
+    utilExclLockOtherThread();
+    if (d1sCmpCID(D_0104CA90, h) < 0) {
         D_0104CA90 = D_0104CA98;
         r = 1;
     }
-    func_00191450();
+    utilExclUnlockOtherThread();
     return r;
 }

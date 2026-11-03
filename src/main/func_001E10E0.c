@@ -6,12 +6,12 @@ extern char D_01180D0C;
 extern char D_01180D0D;
 extern char D_01180D0E;
 extern char D_01180CC0;
-int func_001B7F00();
+int ItemEventCheck();
 
-void func_001E10E0(int a0) {
+void event_item_use(int a0) {
     int s0;
     int c1;
-    c1 = func_001B7F00(a0, 0, 0);
+    c1 = ItemEventCheck(a0, 0, 0);
     s0 = a0;
     if (c1 == -1) goto L001E114C;
     D_01137C90 = s0;

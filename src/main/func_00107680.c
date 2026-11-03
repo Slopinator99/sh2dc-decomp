@@ -3,6 +3,6 @@
 
 extern int D_003FF814;
 
-int func_00107680(int mask) {
+int actwithwep_flg_on(int mask) {
     return D_003FF814 & mask;
 }

@@ -24,12 +24,12 @@ extern s32 D_003AEE14;
 extern s32 D_003AEE20;
 extern s32 D_003AEE28;
 extern s32 D_003AEE2C;
-extern s32 D_003AEE54;
+extern s32 ev_p_step;
 void func_002A5460(void)
 {
   if (D_003AEE14 != 0)
   {
- do { D_003AEE54 = -1; } while (0);
+ do { ev_p_step = -1; } while (0);
     func_002A9040(D_003AEE20);
   }
   func_002A9030(D_003AEE28);

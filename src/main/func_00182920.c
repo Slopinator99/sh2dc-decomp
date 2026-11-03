@@ -2,7 +2,7 @@
 extern int D_0064FA64;
 extern int *D_0064FA68[];
 
-int func_00182920(void) {
+int sh2gfw_Cancel_LOADCharaModelData(void) {
     int i;
 
     for (i = 0; i < D_0064FA64; i++) {

@@ -3,11 +3,11 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003C35F0[];
 extern char D_003C3600[];
-void func_001751B0(void);
-void func_001A0C20(void);
-void func_001A0D10(void);
-void func_001A5CC0(void);
-asm void func_0019FD20(void) {
+void shAngleRegulate(void);
+void vcSetWatchTgtXzPos(void);
+void vcSetWatchTgtYParam(void);
+void vwAngleToVector(void);
+asm void vcMakeNormalWatchTgtPos(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x40($sp)
     sq $s2, 0x30($sp)
@@ -35,7 +35,7 @@ asm void func_0019FD20(void) {
     lwc1 $f1, 0x74($v0)
     lwc1 $f0, 0x1EC($s1)
     add.s $f12, $f1, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x54($sp)
     lui $at, (0x10000 >> 16)
@@ -44,7 +44,7 @@ asm void func_0019FD20(void) {
     addiu $a0, $sp, 0x60
     addiu $a1, $sp, 0x50
     lwc1 $f12, 0x7C($v0)
-    jal func_001A5CC0
+    jal vwAngleToVector
     nop
     addiu $a0, $sp, 0x60
     addiu $v1, $s1, 0x70
@@ -94,8 +94,8 @@ asm void func_0019FD20(void) {
     mtc1 $zero, $f12
     .word 0x10000045 /* b .L0019FF8C */
     nop
-    .word 0x3C010113 /* lui $at, %hi(D_011377A0) */
-    .word 0x8C2277A0 /* lw $v0, %lo(D_011377A0)($at) */
+    .word 0x3C010113 /* lui $at, %hi(stage) */
+    .word 0x8C2277A0 /* lw $v0, %lo(stage)($at) */
     lw $v1, 0x24($v0)
     addiu $v0, $zero, 0x1
     .word 0x1462001C /* bne $v1, $v0, .L0019FF00 */
@@ -167,13 +167,13 @@ asm void func_0019FD20(void) {
     addiu $a1, $s1, 0x1A0
     addiu $a2, $s1, 0x70
     lwc1 $f14, 0x1DC($s1)
-    jal func_001A0C20
+    jal vcSetWatchTgtXzPos
     nop
     paddub $a0, $s2, $zero
     paddub $a1, $s1, $zero
     paddub $a2, $s0, $zero
     mov.s $f12, $f20
-    jal func_001A0D10
+    jal vcSetWatchTgtYParam
     nop
     lq $ra, 0x40($sp)
     lq $s2, 0x30($sp)

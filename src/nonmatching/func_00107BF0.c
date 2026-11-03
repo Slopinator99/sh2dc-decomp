@@ -1,4 +1,4 @@
-float func_00107BF0(float a0, float a1, float a2) {
+float PlayerCheckKeyStickClamp(float a0, float a1, float a2) {
     if (a0 < a1) {
         a0 = a1;
     } else if (a0 <= a2) {

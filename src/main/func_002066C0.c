@@ -1,12 +1,12 @@
 /* upper_wall_f (src/Chacter/m3_play_common.c, beta debug symbols, exact) */
-extern int D_003FF810;
+extern int dt;
 extern int D_003FF800;
-void func_001075C0();
+void player_flg_on();
 void func_00113B40();
 
-void func_002066C0(void) {
-    if (D_003FF810 & 2) {
-        func_001075C0(&D_003FF800, 1);
+void upper_wall_f(void) {
+    if (dt & 2) {
+        player_flg_on(&D_003FF800, 1);
         func_00113B40();
     }
 }

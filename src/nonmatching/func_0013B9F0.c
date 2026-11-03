@@ -1,17 +1,17 @@
-void func_0013C1D0();
-void func_0013BF70();
-void func_0013C430();
+void clCheckHitEyeVectorNoThru();
+void clCheckHitEyeVector();
+void clCheckHitEyeVectorAllNoThru();
 
-void func_0013B9F0(int a0, int a1, int a2, int a3, int t0) {
+void clCheckHitEyes(int a0, int a1, int a2, int a3, int t0) {
     switch (t0) {
     case 2:
-        func_0013C430();
+        clCheckHitEyeVectorAllNoThru();
         break;
     case 0:
-        func_0013C1D0();
+        clCheckHitEyeVectorNoThru();
         break;
     case 1:
-        func_0013BF70();
+        clCheckHitEyeVector();
         break;
     }
 }

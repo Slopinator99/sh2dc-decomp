@@ -9,13 +9,13 @@ typedef struct A {
     B *b;
 } A;
 
-extern A *D_011377A0;
+extern A *stage;
 
-void func_001A7020(void) {
-    if (D_011377A0 != 0) {
-        if (D_011377A0->b != 0) {
-            if (D_011377A0->b->fn != 0) {
-                D_011377A0->b->fn();
+void Exec_PreDraw_OVfunc(void) {
+    if (stage != 0) {
+        if (stage->b != 0) {
+            if (stage->b->fn != 0) {
+                stage->b->fn();
             }
         }
     }

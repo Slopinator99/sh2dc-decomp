@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00145010();
-s32 func_001453B0();
+M2C_UNK enReduceHP();
+s32 enCheckSpray();
 s32 func_00145DC0();
 
 s32 func_001614A0(void *arg0) {
     s32 temp_v0;
 
-    if (func_001453B0() != 0) {
-        func_00145010(arg0);
+    if (enCheckSpray() != 0) {
+        enReduceHP(arg0);
         temp_v0 = func_00145DC0();
         switch (temp_v0) {
         case -1:

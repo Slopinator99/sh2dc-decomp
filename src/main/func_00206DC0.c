@@ -1,7 +1,7 @@
 /* shCharacterMariaWorkInit (src/Chacter/m3_maria.c, beta debug symbols, exact) */
-extern char D_011C1900[];
-extern void func_00175B70(void *, int);
+extern char pmaria_sub_status_flag[];
+extern void shQzero(void *, int);
 
-void func_00206DC0(void) {
-    func_00175B70((void *)D_011C1900, 0x3A0);
+void shCharacterMariaWorkInit(void) {
+    shQzero((void *)pmaria_sub_status_flag, 0x3A0);
 }

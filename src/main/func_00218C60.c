@@ -13,26 +13,26 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00218D70();
-M2C_UNK func_00218F90();
-M2C_UNK func_002193F0();
-M2C_UNK func_00219A80();
+M2C_UNK MemoInit();
+M2C_UNK MemoSelect();
+M2C_UNK MemoDisplay();
+M2C_UNK MemoEnd();
 extern s32 D_01101B8C;
 
-void func_00218C60(void) {
+void MemoMain(void) {
     switch (D_01101B8C) {
     default:
     case 0:
-        func_00218D70();
+        MemoInit();
         return;
     case 1:
-        func_00218F90();
+        MemoSelect();
         return;
     case 2:
-        func_002193F0();
+        MemoDisplay();
         return;
     case 3:
-        func_00219A80();
+        MemoEnd();
         return;
     }
 }

@@ -7,14 +7,14 @@ extern char D_004C690C[];
 extern char D_004C6920[];
 extern char D_004C6994[];
 extern char D_004CA0C0[];
-void func_00135920(void);
-void func_00206970(void);
-asm void func_00134D00(void) {
+void clCollectCharaALL(void);
+void shGetFPS(void);
+asm void clCollectCharaPosition(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
     swc1 $f20, 0x0($sp)
-    jal func_00135920
+    jal clCollectCharaALL
     nop
     paddub $s0, $zero, $zero
     .word 0x100000EA /* b .L001350C8 */
@@ -164,7 +164,7 @@ asm void func_00134D00(void) {
     sub.s $f0, $f1, $f0
     swc1 $f0, 0x30($sp)
     abs.s $f20, $f0
-    jal func_00206970
+    jal shGetFPS
     nop
     lui $v1, (0x44160000 >> 16)
     mtc1 $v1, $f1

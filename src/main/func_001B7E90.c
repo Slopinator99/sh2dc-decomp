@@ -1,7 +1,7 @@
 /* ItemAmpolueEfficacy (src/Event/item.c, beta debug symbols, exact) */
 extern float D_01137C8C;
 
-float func_001B7E90(void) {
+float ItemAmpolueEfficacy(void) {
     float x = D_01137C8C;
 
     if (x == 0.0f) {

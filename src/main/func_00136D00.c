@@ -8,14 +8,14 @@ extern char D_004C5EE0[];
 extern char D_004C5EF0[];
 extern char D_004C5EF8[];
 extern char D_004C5F00[];
-void func_001340C0(void);
-void func_00137690(void);
-void func_001751B0(void);
-void func_00175220(void);
-void func_00206970(void);
+void clCalcPlaneEquation(void);
+void clAddWallCollectVector(void);
+void shAngleRegulate(void);
+void shAtan2(void);
+void shGetFPS(void);
 void func_002C1058(void);
 void func_002C1DF0(void);
-asm void func_00136D00(void) {
+asm void clMakeWallHitCollectVector(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x70($sp)
     sq $s5, 0x60($sp)
@@ -41,7 +41,7 @@ asm void func_00136D00(void) {
     paddub $a0, $s4, $zero
     .word 0x3C02004C /* lui $v0, %hi(D_004C5ED0) */
     .word 0x24455ED0 /* addiu $a1, $v0, %lo(D_004C5ED0) */
-    jal func_00137690
+    jal clAddWallCollectVector
     nop
     .word 0x1000023A /* b .L00137658 */
     nop
@@ -63,7 +63,7 @@ asm void func_00136D00(void) {
     addu $v0, $v0, $a0
     lw $a0, 0x0($v1)
     addiu $a1, $v0, 0x30
-    jal func_001340C0
+    jal clCalcPlaneEquation
     nop
     sll $v0, $s0, 2
     addu $v0, $v0, $s0
@@ -88,7 +88,7 @@ asm void func_00136D00(void) {
     addu $v0, $v0, $a0
     lwc1 $f12, 0x0($v1)
     lwc1 $f13, 0x0($v0)
-    jal func_00175220
+    jal shAtan2
     nop
     sll $v0, $s0, 2
     addu $v0, $v0, $s0
@@ -140,7 +140,7 @@ asm void func_00136D00(void) {
     sqc2 $vf4, 0x0($a1)
     lwc1 $f12, 0x80($sp)
     lwc1 $f13, 0x88($sp)
-    jal func_00175220
+    jal shAtan2
     nop
     sll $v0, $s0, 2
     addu $v0, $v0, $s0
@@ -150,7 +150,7 @@ asm void func_00136D00(void) {
     lwc1 $f1, 0x0($v0)
     sub.s $f21, $f1, $f0
     mov.s $f12, $f21
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f21, $f0
     lui $v0, (0x3FC6D3F2 >> 16)
@@ -197,7 +197,7 @@ asm void func_00136D00(void) {
     lwc1 $f0, 0x0($v0)
     sub.s $f21, $f0, $f20
     mov.s $f12, $f21
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f21, $f0
     lui $v0, (0x3FA78D36 >> 16)
@@ -266,7 +266,7 @@ asm void func_00136D00(void) {
     lwc1 $f0, 0x0($v0)
     sub.s $f0, $f1, $f0
     mov.s $f12, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lui $v0, (0x3D0EFA35 >> 16)
     ori $v0, $v0, (0x3D0EFA35 & 0xFFFF)
@@ -309,7 +309,7 @@ asm void func_00136D00(void) {
     and $v0, $v1, $v0
     .word 0x1040000A /* beqz $v0, .L0013720C */
     nop
-    jal func_00206970
+    jal shGetFPS
     nop
     mov.s $f12, $f0
     jal func_002C1DF0
@@ -338,7 +338,7 @@ asm void func_00136D00(void) {
     lwc1 $f0, 0x0($v0)
     sub.s $f21, $f0, $f20
     mov.s $f12, $f21
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f21, $f0
     lui $v0, (0x3FC90FDB >> 16)
@@ -368,7 +368,7 @@ asm void func_00136D00(void) {
     mula.s $f21, $f21
     madd.s $f21, $f8, $f8
     .word 0x46150544 /* c1 0x150544 */
-    jal func_00206970
+    jal shGetFPS
     nop
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f1
@@ -380,7 +380,7 @@ asm void func_00136D00(void) {
     nop
     .word 0x45000019 /* bc1f .L00137370 */
     nop
-    jal func_00206970
+    jal shGetFPS
     nop
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f1
@@ -489,7 +489,7 @@ asm void func_00136D00(void) {
     addu $v0, $v0, $a0
     lwc1 $f12, 0x0($v1)
     lwc1 $f13, 0x0($v0)
-    jal func_00175220
+    jal shAtan2
     nop
     mov.s $f21, $f0
     sll $v0, $s1, 2
@@ -501,11 +501,11 @@ asm void func_00136D00(void) {
     addu $v0, $v0, $a0
     lwc1 $f12, 0x0($v1)
     lwc1 $f13, 0x0($v0)
-    jal func_00175220
+    jal shAtan2
     nop
     sub.s $f21, $f21, $f0
     mov.s $f12, $f21
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f21, $f0
     lui $v0, (0x40060A92 >> 16)
@@ -566,7 +566,7 @@ asm void func_00136D00(void) {
     paddub $a0, $s4, $zero
     addiu $a1, $v0, 0x10
     paddub $a2, $s3, $zero
-    jal func_00137690
+    jal clAddWallCollectVector
     nop
     addiu $s0, $s0, 0x1
     nop

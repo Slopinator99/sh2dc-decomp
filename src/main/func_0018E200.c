@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00111A00();
+M2C_UNK shGetJamesLightPosOriginal();
 s32 func_0017BB80();
 s32 func_0017BBB0();
 s32 func_0017BBE0();
-M2C_UNK func_0023C400();
+M2C_UNK shGetJamesLightPosOriginal_Reverse();
 M2C_UNK func_002BDE38();
 
 void func_0018E200(s32 arg0, s8 *arg1, s32 arg2) {
@@ -24,9 +24,9 @@ void func_0018E200(s32 arg0, s8 *arg1, s32 arg2) {
 
     if (func_0017BB80() != 0) {
         if (arg2 != 0) {
-            func_0023C400(arg1 + 0x20, arg1 + 0x10);
+            shGetJamesLightPosOriginal_Reverse(arg1 + 0x20, arg1 + 0x10);
         } else {
-            func_00111A00(arg1 + 0x20, arg1 + 0x10);
+            shGetJamesLightPosOriginal(arg1 + 0x20, arg1 + 0x10);
         }
     } else {
         func_002BDE38(arg1 + 0x20, func_0017BBB0());

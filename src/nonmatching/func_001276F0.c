@@ -15,7 +15,7 @@ typedef struct T {
     int w18;
 } T;
 
-void func_001276F0(T *a0, unsigned int a1, E *a2) {
+void ktVif1Ot2Append(T *a0, unsigned int a1, E *a2) {
     unsigned int i = a1 & a0->w18;
     char s = a1 >> a0->w8;
     E *slot = (E *)((char *)a0->tab + (i << 4));

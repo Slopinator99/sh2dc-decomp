@@ -1,8 +1,8 @@
 /* upper_flg_set (src/Chacter/m3_play.c, beta debug symbols, exact) */
 #include "common.h"
 
-extern int D_003C09C0[];
+extern int obj_anime_skelton[];
 
-void func_00107700(int i, void *p) {
-    S32(p, 0x80) = D_003C09C0[i];
+void upper_flg_set(int i, void *p) {
+    S32(p, 0x80) = obj_anime_skelton[i];
 }

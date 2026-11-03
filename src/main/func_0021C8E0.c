@@ -2,7 +2,7 @@
 extern int D_00375DC8;
 int func_0021CA00();
 
-int func_0021C8E0(void) {
+int EntryRecord_Handle_Create(void) {
     int s0;
     int t1;
     int t2;

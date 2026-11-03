@@ -1,21 +1,21 @@
 /* enTYUCtrlOnCeiling (src/Enemy/en_tyu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
-void func_0016CD40(void);
-void func_0016D440(void);
-void func_0016D5C0(void);
-void func_001751B0(void);
-void func_001755A0(void);
-void func_001757A0(void);
-asm void func_0016B7C0(void) {
+void enCheckDamage(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
+void enTYUCheckWall(void);
+void enTYUGetSpeed(void);
+void enTYUSoundMove(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+void shRandF(void);
+asm void enTYUCtrlOnCeiling(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400008 /* beqz $v0, .L0016B7FC */
     nop
@@ -43,12 +43,12 @@ asm void func_0016B7C0(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3C23D70A >> 16)
     ori $v0, $v0, (0x3C23D70A & 0xFFFF)
@@ -58,7 +58,7 @@ asm void func_0016B7C0(void) {
     nop
     .word 0x45000012 /* bc1f .L0016B8C0 */
     nop
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x40490FDB >> 16)
     ori $v0, $v0, (0x40490FDB & 0xFFFF)
@@ -72,14 +72,14 @@ asm void func_0016B7C0(void) {
     nop
     lwc1 $f0, 0x24($s0)
     add.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x24($s0)
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x20
     lwc1 $f12, 0x24($s0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $v0, $v0, 0x20
@@ -91,28 +91,28 @@ asm void func_0016B7C0(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_001486C0
+    jal enSetPath
     nop
     lui $v0, (0x3DB2B8C2 >> 16)
     ori $v0, $v0, (0x3DB2B8C2 & 0xFFFF)
     mtc1 $v0, $f12
     addiu $a0, $s0, 0x24
-    jal func_00147170
+    jal enMoveAngle
     nop
-    jal func_0016D440
+    jal enTYUGetSpeed
     nop
     lwc1 $f12, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f12, 0x34($v0)
     addiu $a0, $s0, 0x40
     mov.s $f13, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
-    jal func_0016D5C0
+    jal enTYUSoundMove
     nop
     paddub $a0, $s0, $zero
-    jal func_0016CD40
+    jal enTYUCheckWall
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

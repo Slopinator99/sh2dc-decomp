@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern s32 D_011C16D0;
 extern s64 D_011C16D8;
 
-void func_001F1EA0(s32 arg0) {
+void ___dbFlowSetCheckPoint(s32 arg0) {
     D_011C16D8 += 1;
     D_011C16D0 = arg0;
 }

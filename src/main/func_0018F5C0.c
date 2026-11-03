@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_0018F340();
-s32 func_00190030();
-M2C_UNK func_00190070();
+s32 d2cCmdSend();
+s32 texSlotGetCurTexID();
+M2C_UNK texSlotSetCurTexID();
 
-s32 func_0018F5C0(s32 arg0, s32 arg1, s32 arg2) {
+s32 d2tscCmdSend(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_s0;
 
     var_s0 = 1;
-    if (arg1 != func_00190030()) {
-        func_00190070(arg0, arg1);
-        var_s0 = func_0018F340(arg2);
+    if (arg1 != texSlotGetCurTexID()) {
+        texSlotSetCurTexID(arg0, arg1);
+        var_s0 = d2cCmdSend(arg2);
     }
     return var_s0;
 }

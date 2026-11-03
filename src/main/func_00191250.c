@@ -3,7 +3,7 @@
 
 int func_002A8F10();
 
-int func_00191250(void *p) {
+int CmdQueueGetCurrentCommandId(void *p) {
     int a = S32(p, 0xC);
 
     if (a == func_002A8F10()) {

@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 s32 func_00145CD0();
-s32 func_00146DD0();
+s32 enCheckNearPlayer();
 
 void func_001437C0(s8 *arg0) {
-    if (((func_00146DD0(arg0 + 0xD4, arg0 + 0xD8, 0x43480000) != 0) || ((func_00145CD0() != 0) && (M2C_FIELD(arg0, f32 *, 0x9C) < 750.0f))) && (M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x24) < -16950.0f)) {
+    if (((enCheckNearPlayer(arg0 + 0xD4, arg0 + 0xD8, 0x43480000) != 0) || ((func_00145CD0() != 0) && (M2C_FIELD(arg0, f32 *, 0x9C) < 750.0f))) && (M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x24) < -16950.0f)) {
         M2C_FIELD(arg0, s32 *, 0xE8) = 0x43FA0000;
     }
 }

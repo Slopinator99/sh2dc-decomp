@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00126CD0();
+s32 shBattleSeeHumanLight();
 extern s32 D_0058B338;
 
 s32 func_00145580(void *arg0) {
     s32 var_s0;
 
     var_s0 = 1;
-    if ((func_00126CD0(M2C_FIELD(arg0, s32 *, 0x20)) != 1) && ((!(D_0058B338 & 8) ? 0 : 1) == 0)) {
+    if ((shBattleSeeHumanLight(M2C_FIELD(arg0, s32 *, 0x20)) != 1) && ((!(D_0058B338 & 8) ? 0 : 1) == 0)) {
         var_s0 = 0;
     }
     return var_s0;

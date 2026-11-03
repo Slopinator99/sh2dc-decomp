@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00127D30();
-M2C_UNK func_00127DC0();
-s32 func_0012A380();
+s32 ClusterAnimeNew();
+M2C_UNK ClusterAnimeDelete();
+s32 Model3NClusters();
 
-void func_0011EB40(void *arg0, s32 arg1) {
+void shCharacterSetClusterAnimeWork(void *arg0, s32 arg1) {
     s32 temp_a0;
     s32 temp_a0_2;
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x310);
     if (temp_a0 != 0) {
-        func_00127DC0(temp_a0);
+        ClusterAnimeDelete(temp_a0);
         M2C_FIELD(arg0, s32 *, 0x310) = 0;
     }
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x314);
     if (temp_a0_2 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x310) = func_00127D30(func_0012A380(temp_a0_2), arg1);
+        M2C_FIELD(arg0, s32 *, 0x310) = ClusterAnimeNew(Model3NClusters(temp_a0_2), arg1);
     }
 }

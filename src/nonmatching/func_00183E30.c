@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 extern s32 D_00E55DB0[];
 
-void func_00183E30(long long *arg0) {
+void sh2gfw_Get_DemoSpotParm(long long *arg0) {
     *arg0 = (*(u128 *)D_00E55DB0);
 }

@@ -2,8 +2,8 @@
 /* enSetTrans (src/Enemy/en_common.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2DC0[];
-void func_00149850(void);
-asm void func_0014A590(void) {
+void enGetSkeletonVector(void);
+asm void enSetTrans(void) {
     addiu $sp, $sp, -80
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -23,12 +23,12 @@ asm void func_0014A590(void) {
     lh $a2, 0x0($s1)
     addiu $a0, $sp, 0x30
     paddub $a1, $s0, $zero
-    jal func_00149850
+    jal enGetSkeletonVector
     nop
     lh $a2, 0x2($s1)
     addiu $a0, $sp, 0x40
     paddub $a1, $s0, $zero
-    jal func_00149850
+    jal enGetSkeletonVector
     nop
     addiu $a0, $sp, 0x30
     addiu $v1, $sp, 0x40

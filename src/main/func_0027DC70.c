@@ -1,7 +1,7 @@
 /* audioDecCreate (src/movie/pss_audiodec.c, beta debug symbols, gap) */
 
 
-int func_0027DC70(int a0, int a1, int a2, int a3) {
+int audioDecCreate(int a0, int a1, int a2, int a3) {
     *(int *)(a0 + 0) = 0;
     *(int *)(a0 + 44) = 0;
     *(int *)(a0 + 48) = a1;

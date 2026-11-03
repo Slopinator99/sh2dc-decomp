@@ -15,14 +15,14 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 M2C_UNK func_0018E4C0();
-void *func_00241150();
+void *Get_NowDrawEnvData();
 s32 *func_002413B0(M2C_UNK, s32);
 void func_0017C5A0(void)
 {
   s32 temp_a1;
   void *temp_v0;
   s8 *new_var;
-  temp_v0 = func_00241150();
+  temp_v0 = Get_NowDrawEnvData();
   temp_a1 = *((s32 *) (((s8 *) temp_v0) + 0));
   if ((temp_a1 == 0xD0005) || (temp_a1 == 0xD0009))
   {

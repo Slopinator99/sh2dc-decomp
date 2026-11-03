@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001BEE60();
-s32 func_001C3FE0();
-M2C_UNK func_001C4330();
-M2C_UNK func_001C4350();
+M2C_UNK fontPrintStr();
+s32 fontGetMesAdr();
+M2C_UNK fontAllCenterOn();
+M2C_UNK fontAllCenterOff();
 M2C_UNK func_001C43B0();
 M2C_UNK func_001C43D0();
 extern M2C_UNK D_011C1E80;
@@ -23,10 +23,10 @@ extern s32 D_011F3310;
 
 void func_002343F0(s32 arg0, s64 arg1, s64 arg2) {
     if (D_011F3310 & 0x40) {
-        func_001C4330();
+        fontAllCenterOn();
         func_001C43B0();
-        func_001BEE60(func_001C3FE0(&D_011C1E80, arg0 & 0xFFFF), (arg1 << 0x30) >> 0x30, (arg2 << 0x30) >> 0x30);
-        func_001C4350();
+        fontPrintStr(fontGetMesAdr(&D_011C1E80, arg0 & 0xFFFF), (arg1 << 0x30) >> 0x30, (arg2 << 0x30) >> 0x30);
+        fontAllCenterOff();
         func_001C43D0();
     }
 }

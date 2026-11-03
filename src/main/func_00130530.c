@@ -3,17 +3,17 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C1010[];
 extern char D_004C1020[];
-void func_0018AA30(void);
-void func_0018AB10(void);
-void func_001BAAB0(void);
+void sh2gfw_Get_ChrClip_FLG(void);
+void sh2gfw_Check_ClipOKChar(void);
+void BgIsOut(void);
 void func_002BDDF0(void);
-asm void func_00130530(void) {
+asm void Check_Draw_Chara(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s1, $a0, $zero
-    jal func_0018AA30
+    jal sh2gfw_Get_ChrClip_FLG
     nop
     .word 0x14400004 /* bnez $v0, .L00130560 */
     nop
@@ -21,11 +21,11 @@ asm void func_00130530(void) {
     .word 0x100000CA /* b .L00130884 */
     nop
     paddub $a0, $zero, $zero
-    jal func_001BAAB0
+    jal BgIsOut
     nop
     paddub $s0, $v0, $zero
     paddub $a0, $s1, $zero
-    jal func_0018AB10
+    jal sh2gfw_Check_ClipOKChar
     nop
     .word 0x14400004 /* bnez $v0, .L00130590 */
     nop
@@ -48,8 +48,8 @@ asm void func_00130530(void) {
     .word 0x46020084 /* c1 0x20084 */
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f1
-    .word 0x3C01004C /* lui $at, %hi(D_004C1030) */
-    .word 0xC4201030 /* lwc1 $f0, %lo(D_004C1030)($at) */
+    .word 0x3C01004C /* lui $at, %hi(chr_clip_cos) */
+    .word 0xC4201030 /* lwc1 $f0, %lo(chr_clip_cos)($at) */
     add.s $f0, $f1, $f0
     c.le.s $f2, $f0
     nop

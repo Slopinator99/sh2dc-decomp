@@ -1,7 +1,7 @@
 /* shBattleHuggedHuman (src/Chacter/sh_character_status.c, beta debug symbols, exact) */
 
 extern float D_003FFC74;
-int func_00126F40(void)
+int shBattleHuggedHuman(void)
 {
   float new_var;
   int new_var3;

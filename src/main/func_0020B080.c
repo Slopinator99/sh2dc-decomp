@@ -20,7 +20,7 @@ extern f32 D_011C1C70;
 extern f32 D_011C1C74;
 extern f32 D_011C1D80;
 
-void func_0020B080(s32 arg0) {
+void mar_timer_set(s32 arg0) {
     switch (arg0) {
     case 0:
         D_011C1C64 += D_011C1D80;

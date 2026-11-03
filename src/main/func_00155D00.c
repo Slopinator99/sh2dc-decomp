@@ -1,32 +1,32 @@
 /* CFLAGS: -O0 */
 /* enIKECtrlMove (src/Enemy/en_ike.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00144AD0(void);
-void func_001451B0(void);
-void func_00146190(void);
-void func_00146BD0(void);
-void func_00146C30(void);
-void func_00146D00(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
-void func_00157860(void);
-void func_001578D0(void);
-void func_00157A20(void);
-void func_00157B00(void);
-void func_00157CB0(void);
+void enGetMode(void);
+void enCheckDamage(void);
+void enCalcDirection(void);
+void enSetTimer(void);
+void enReduceTimer(void);
+void enGetNearOtherEnemy(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
+void enIKECountActive(void);
+void enIKECheckOther(void);
+void enIKECheckNearOther(void);
+void enIKECheckNearPlayer(void);
+void enIKECanSeePlayer(void);
 void func_00157EF0(void);
-void func_00157F60(void);
-void func_00158040(void);
-void func_001751B0(void);
-void func_001755A0(void);
-void func_001757A0(void);
-asm void func_00155D00(void) {
+void enIKEGetMoveSpeed(void);
+void enIKESoundSigns(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+void shRandF(void);
+asm void enIKECtrlMove(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400006 /* beqz $v0, .L00155D34 */
     nop
@@ -44,12 +44,12 @@ asm void func_00155D00(void) {
     nop
     paddub $a0, $s0, $zero
     paddub $a1, $zero, $zero
-    jal func_00146BD0
+    jal enSetTimer
     nop
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
-    jal func_001757A0
+    jal shRandF
     nop
     lui $v0, (0x3B449BA6 >> 16)
     ori $v0, $v0, (0x3B449BA6 & 0xFFFF)
@@ -60,7 +60,7 @@ asm void func_00155D00(void) {
     .word 0x45000044 /* bc1f .L00155EA0 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00146D00
+    jal enGetNearOtherEnemy
     nop
     .word 0x1040003F /* beqz $v0, .L00155EA0 */
     nop
@@ -127,19 +127,19 @@ asm void func_00155D00(void) {
     .word 0x100000F1 /* b .L00156260 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00157A20
+    jal enIKECheckNearOther
     nop
     .word 0x1040003B /* beqz $v0, .L00155F9C */
     nop
     lw $v1, 0x20($s0)
     addiu $a0, $v1, 0x20
     paddub $a1, $v0, $zero
-    jal func_00146190
+    jal enCalcDirection
     nop
     lw $v0, 0x20($s0)
     lwc1 $f1, 0x34($v0)
     sub.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mtc1 $zero, $f4
     nop
@@ -183,17 +183,17 @@ asm void func_00155D00(void) {
     nop
     add.s $f12, $f1, $f0
     addiu $a0, $s0, 0x24
-    jal func_00148680
+    jal enInitPath
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0xF
-    jal func_00146BD0
+    jal enSetTimer
     nop
     lui $v0, (0x447A0000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x20
     lwc1 $f12, 0x24($s0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $v0, $v0, 0x20
@@ -205,13 +205,13 @@ asm void func_00155D00(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_001486C0
+    jal enSetPath
     nop
     lw $v1, 0xA8($s0)
     .word 0x10600006 /* beqz $v1, .L00156004 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00146C30
+    jal enReduceTimer
     nop
     .word 0x10000042 /* b .L00156108 */
     nop
@@ -220,7 +220,7 @@ asm void func_00155D00(void) {
     lwc1 $f1, 0x28($s0)
     lwc1 $f0, 0x24($s0)
     sub.s $f12, $f1, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f2, $f0
     abs.s $f2, $f2
@@ -274,17 +274,17 @@ asm void func_00155D00(void) {
     nop
     add.s $f12, $f2, $f0
     addiu $a0, $s0, 0x24
-    jal func_00148680
+    jal enInitPath
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0xF
-    jal func_00146BD0
+    jal enSetTimer
     nop
     lui $v0, (0x3C0EFA35 >> 16)
     ori $v0, $v0, (0x3C0EFA35 & 0xFFFF)
     mtc1 $v0, $f12
     addiu $a0, $s0, 0x24
-    jal func_00147170
+    jal enMoveAngle
     nop
     lb $v0, 0xDC($s0)
     mtc1 $v0, $f0
@@ -302,20 +302,20 @@ asm void func_00155D00(void) {
     nop
     lwc1 $f0, 0x24($s0)
     sub.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lw $v0, 0x20($s0)
     swc1 $f0, 0x34($v0)
     paddub $a0, $s0, $zero
-    jal func_00157F60
+    jal enIKEGetMoveSpeed
     nop
     addiu $a0, $s0, 0x40
     lwc1 $f12, 0x24($s0)
     mov.s $f13, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
-    jal func_00157CB0
+    jal enIKECanSeePlayer
     nop
     addiu $v1, $zero, 0x3
     .word 0x14430006 /* bne $v0, $v1, .L001561BC */
@@ -337,7 +337,7 @@ asm void func_00155D00(void) {
     .word 0x1443000B /* bne $v0, $v1, .L00156210 */
     nop
     paddub $a0, $s0, $zero
-    jal func_001578D0
+    jal enIKECheckOther
     nop
     .word 0x14400006 /* bnez $v0, .L00156210 */
     nop
@@ -346,13 +346,13 @@ asm void func_00155D00(void) {
     sb $zero, 0x3($s0)
     .word 0x1000000F /* b .L00156248 */
     nop
-    jal func_00144AD0
+    jal enGetMode
     nop
     slti $v0, $v0, 0x2
     .word 0x1440000A /* bnez $v0, .L00156248 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00157860
+    jal enIKECountActive
     nop
     .word 0x14400005 /* bnez $v0, .L00156248 */
     nop
@@ -361,10 +361,10 @@ asm void func_00155D00(void) {
     sb $zero, 0x3($s0)
     nop
     paddub $a0, $s0, $zero
-    jal func_00157B00
+    jal enIKECheckNearPlayer
     nop
     paddub $a0, $s0, $zero
-    jal func_00158040
+    jal enIKESoundSigns
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

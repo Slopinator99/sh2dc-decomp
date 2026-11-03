@@ -3,29 +3,29 @@
 extern char D_01136600[];
 extern char D_011367FC[];
 extern char D_0113683C[];
-void func_00121000(void);
-void func_00121090(void);
+void shCharacterGetPartsMatrixForShadow(void);
+void shCharacterGetGroundInfoForShadow(void);
 void func_0017C830(void);
-void func_00193270(void);
-void func_00193360(void);
-void func_00193450(void);
-void func_00193520(void);
-void func_001936E0(void);
-void func_001A61B0(void);
-void func_001A8EA0(void);
-void func_001A9120(void);
-void func_001AC540(void);
+void sh2shd_renew_char_man(void);
+void sh2shd_renew_char_man_for_spot(void);
+void sh2shd_renew_char_man_parallel(void);
+void sh2shd_calc_light_position_for_self(void);
+void sh2shd_calc_light_position_for_self_spot(void);
+void vwGetViewPosition(void);
+void sh2shd_renew_outdoor_man(void);
+void sh2shd_renew_outdoor_man_for_parallel(void);
+void get_spot_camera_angle(void);
 void func_001AC5B0(void);
 void func_001AC6C0(void);
-void func_001AD700(void);
-void func_001AE030(void);
-void func_001AE3B0(void);
-void func_001BDA30(void);
+void sh2shd_make_stencil_drop_shadow_plane(void);
+void check_self_para(void);
+void shadow_set_micro_params(void);
+void DramaDemoNumber(void);
 void func_00270D40(void);
 void func_00271550(void);
 void func_00271BE0(void);
 void func_00271EC0(void);
-void func_00276450(void);
+void get_map_id(void);
 void func_002A4EF0(void);
 void func_002BE4A0(void);
 asm void func_001AA600(void) {
@@ -43,22 +43,22 @@ asm void func_001AA600(void) {
     paddub $s5, $a0, $zero
     paddub $s4, $a1, $zero
     paddub $s3, $a2, $zero
-    jal func_001BDA30
+    jal DramaDemoNumber
     nop
     paddub $s1, $v0, $zero
     addiu $a0, $sp, 0xE0
-    jal func_001A61B0
+    jal vwGetViewPosition
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367E4) */
     .word 0x842367E4 /* lh $v1, %lo(D_011367E4)($at) */
     .word 0x18600193 /* blez $v1, .L001AACA8 */
     nop
-    .word 0x3C020113 /* lui $v0, %hi(D_01137250) */
-    .word 0x24447250 /* addiu $a0, $v0, %lo(D_01137250) */
+    .word 0x3C020113 /* lui $v0, %hi(shadow_micro_frame_point) */
+    .word 0x24447250 /* addiu $a0, $v0, %lo(shadow_micro_frame_point) */
     paddub $a1, $s5, $zero
     addiu $a2, $sp, 0x90
     paddub $a3, $zero, $zero
-    jal func_001AE3B0
+    jal shadow_set_micro_params
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367F0) */
     .word 0x842367F0 /* lh $v1, %lo(D_011367F0)($at) */
@@ -114,7 +114,7 @@ asm void func_001AA600(void) {
     addiu $a1, $a1, 0x10
     addiu $a2, $v1, 0x20
     addiu $a3, $v0, 0x30
-    jal func_001AC540
+    jal get_spot_camera_angle
     nop
     mov.s $f21, $f0
     sll $a0, $s0, 2
@@ -270,7 +270,7 @@ asm void func_001AA600(void) {
     addiu $a1, $sp, 0x100
     addiu $a2, $sp, 0x200
     lhu $a3, 0x4($v1)
-    jal func_00121090
+    jal shCharacterGetGroundInfoForShadow
     nop
     sll $v0, $s0, 2
     la $v1, D_011367FC
@@ -303,7 +303,7 @@ asm void func_001AA600(void) {
     .word 0x24476660 /* addiu $a3, $v0, %lo(D_01136660) */
     addiu $t0, $sp, 0xF0
     lwc1 $f12, 0x200($sp)
-    jal func_001936E0
+    jal sh2shd_calc_light_position_for_self_spot
     nop
     sll $v1, $s0, 2
     la $v0, D_011367FC
@@ -406,7 +406,7 @@ asm void func_001AA600(void) {
     addiu $a1, $v0, 0x10
     mov.s $f12, $f20
     addiu $a2, $sp, 0x1F8
-    jal func_00193360
+    jal sh2shd_renew_char_man_for_spot
     nop
     addiu $s0, $s0, 0x1
     nop
@@ -442,7 +442,7 @@ asm void func_001AA600(void) {
     addiu $a1, $a1, 0x10
     addiu $a2, $v1, 0x20
     addiu $a3, $v0, 0x30
-    jal func_001AC540
+    jal get_spot_camera_angle
     nop
     mtc1 $zero, $f1
     nop
@@ -479,7 +479,7 @@ asm void func_001AA600(void) {
     paddub $a1, $s5, $zero
     addiu $a2, $sp, 0x90
     paddub $a3, $s2, $zero
-    jal func_001AE3B0
+    jal shadow_set_micro_params
     nop
     .word 0x3C010113 /* lui $at, %hi(D_01136618) */
     .word 0x84246618 /* lh $a0, %lo(D_01136618)($at) */
@@ -518,7 +518,7 @@ asm void func_001AA600(void) {
     lw $a0, 0x0($v1)
     addiu $a1, $v0, 0x10
     addiu $a2, $sp, 0x1F8
-    jal func_001A8EA0
+    jal sh2shd_renew_outdoor_man
     nop
     addiu $s0, $s0, 0x1
     nop
@@ -535,7 +535,7 @@ asm void func_001AA600(void) {
     paddub $a1, $s5, $zero
     addiu $a2, $sp, 0x90
     paddub $a3, $zero, $zero
-    jal func_001AE3B0
+    jal shadow_set_micro_params
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367F0) */
     .word 0x842367F0 /* lh $v1, %lo(D_011367F0)($at) */
@@ -664,7 +664,7 @@ asm void func_001AA600(void) {
     addiu $a1, $v0, 0x10
     lwc1 $f12, 0x1FC($sp)
     addiu $a2, $sp, 0x1F8
-    jal func_00193270
+    jal sh2shd_renew_char_man
     nop
     addiu $s0, $s0, 0x1
     nop
@@ -703,7 +703,7 @@ asm void func_001AA600(void) {
     addu $v0, $v0, $a0
     lw $v0, 0x0($v0)
     lhu $a0, 0xC($v0)
-    jal func_001AE030
+    jal check_self_para
     nop
     .word 0x1040008C /* beqz $v0, .L001AB3D0 */
     nop
@@ -719,7 +719,7 @@ asm void func_001AA600(void) {
     addiu $a1, $sp, 0x140
     addiu $a2, $sp, 0x204
     lhu $a3, 0x4($v1)
-    jal func_00121090
+    jal shCharacterGetGroundInfoForShadow
     nop
     lui $v0, (0x42C80000 >> 16)
     mtc1 $v0, $f1
@@ -733,7 +733,7 @@ asm void func_001AA600(void) {
     addiu $a0, $sp, 0x150
     addiu $a1, $sp, 0x130
     addiu $a2, $sp, 0x140
-    jal func_001AD700
+    jal sh2shd_make_stencil_drop_shadow_plane
     nop
     sll $a0, $s0, 2
     la $v0, D_011367FC
@@ -763,7 +763,7 @@ asm void func_001AA600(void) {
     .word 0x24476660 /* addiu $a3, $v0, %lo(D_01136660) */
     addiu $t0, $sp, 0x130
     lwc1 $f12, 0x204($sp)
-    jal func_00193520
+    jal sh2shd_calc_light_position_for_self
     nop
     .word 0x3C020113 /* lui $v0, %hi(D_01136600) */
     .word 0x24436600 /* addiu $v1, $v0, %lo(D_01136600) */
@@ -820,7 +820,7 @@ asm void func_001AA600(void) {
     paddub $a1, $s5, $zero
     addiu $a2, $sp, 0x90
     paddub $a3, $zero, $zero
-    jal func_001AE3B0
+    jal shadow_set_micro_params
     nop
     addiu $a1, $sp, 0x160
     addiu $v0, $sp, 0x130
@@ -832,7 +832,7 @@ asm void func_001AA600(void) {
     la $v0, D_011367FC
     addu $v0, $v0, $v1
     lw $a0, 0x0($v0)
-    jal func_00193450
+    jal sh2shd_renew_char_man_parallel
     nop
     .word 0x10000007 /* b .L001AB3E8 */
     nop
@@ -884,7 +884,7 @@ asm void func_001AA600(void) {
     addu $v0, $v0, $v1
     lw $a0, 0x0($v0)
     addiu $a1, $sp, 0x160
-    jal func_00193450
+    jal sh2shd_renew_char_man_parallel
     nop
     .word 0x10000007 /* b .L001AB4D0 */
     nop
@@ -912,7 +912,7 @@ asm void func_001AA600(void) {
     nop
     addiu $a0, $sp, 0x208
     addiu $a1, $sp, 0x20C
-    jal func_00276450
+    jal get_map_id
     nop
     addiu $s2, $s2, 0x1
     sll $v1, $s0, 2
@@ -965,7 +965,7 @@ asm void func_001AA600(void) {
     addiu $a0, $sp, 0x1A0
     lhu $a1, 0x4($v1)
     paddub $a3, $zero, $zero
-    jal func_00121000
+    jal shCharacterGetPartsMatrixForShadow
     nop
     addiu $a0, $sp, 0x180
     addiu $v1, $sp, 0x190
@@ -987,7 +987,7 @@ asm void func_001AA600(void) {
     paddub $a1, $s5, $zero
     addiu $a2, $sp, 0x90
     paddub $a3, $zero, $zero
-    jal func_001AE3B0
+    jal shadow_set_micro_params
     nop
     nop
     sll $a1, $s0, 2
@@ -1012,7 +1012,7 @@ asm void func_001AA600(void) {
     lw $v0, 0x0($v0)
     lw $a0, 0x0($v1)
     addiu $a1, $v0, 0x10
-    jal func_00193450
+    jal sh2shd_renew_char_man_parallel
     nop
     addiu $s0, $s0, 0x1
     nop
@@ -1102,7 +1102,7 @@ asm void func_001AA600(void) {
     paddub $a1, $s5, $zero
     addiu $a2, $sp, 0x90
     paddub $a3, $zero, $zero
-    jal func_001AE3B0
+    jal shadow_set_micro_params
     nop
     nop
     sll $v1, $s0, 2
@@ -1128,7 +1128,7 @@ asm void func_001AA600(void) {
     lw $a0, 0x0($v1)
     addiu $a1, $v0, 0x10
     addiu $a2, $sp, 0x1F8
-    jal func_001A9120
+    jal sh2shd_renew_outdoor_man_for_parallel
     nop
     nop
     addiu $s0, $s0, 0x1

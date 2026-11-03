@@ -1,6 +1,6 @@
 /* shMulMatrix (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_00175D00(void) {
+asm void shMulMatrix(void) {
     lqc2 $vf1, 0x0($a1)
     lqc2 $vf2, 0x10($a1)
     lqc2 $vf3, 0x20($a1)

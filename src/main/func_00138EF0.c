@@ -2,8 +2,8 @@
 /* clCheckHitSwordWeapon (src/Collision/cl_main.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2BE0[];
-void func_001390C0(void);
-asm void func_00138EF0(void) {
+void clCheckHitSwordVector(void);
+asm void clCheckHitSwordWeapon(void) {
     addiu $sp, $sp, -176
     sq $ra, 0x70($sp)
     sq $s6, 0x60($sp)
@@ -72,7 +72,7 @@ asm void func_00138EF0(void) {
     sqc2 $vf4, 0x0($a3)
     paddub $a0, $s6, $zero
     paddub $a1, $s5, $zero
-    jal func_001390C0
+    jal clCheckHitSwordVector
     nop
     .word 0x3C010123 /* lui $at, %hi(D_01236254) */
     .word 0x90236254 /* lbu $v1, %lo(D_01236254)($at) */

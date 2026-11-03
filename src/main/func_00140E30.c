@@ -1,5 +1,5 @@
 /* GetGunFireObjectSize (src/Effect/ef_stage.c, beta debug symbols, fill) */
-void func_00140E30(int a0, float *a1, float *a2, float *a3) {
+void GetGunFireObjectSize(int a0, float *a1, float *a2, float *a3) {
     switch (a0) {
     case 2:
         *a1 = 288.0f;

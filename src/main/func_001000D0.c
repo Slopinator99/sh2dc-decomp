@@ -1,5 +1,5 @@
 /* GetSF (src/Chacter/anime.c, beta debug symbols, exact) */
-float func_001000D0(unsigned short *a0) {
+float GetSF(unsigned short *a0) {
     unsigned short h = *a0;
     int s = (h >> 15) & 1;
     int m;

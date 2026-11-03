@@ -1,10 +1,10 @@
 /* HH_Effect_Object_DesignateHandleInstance_Clear (src/Effect2/hh_effect_object_def.c, beta debug symbols, exact) */
-int func_0024BC80();
-int func_0025BFE0();
+int Object_Group_InstanceTable_DesignateInstanceHandleAttach_Initialize();
+int HH_Effect_Object_Infomeation_Get();
 
-void func_0025BFA0(int a0) {
+void HH_Effect_Object_DesignateHandleInstance_Clear(int a0) {
     int r1;
     
-    r1 = func_0025BFE0();
-    func_0024BC80(r1, a0);
+    r1 = HH_Effect_Object_Infomeation_Get();
+    Object_Group_InstanceTable_DesignateInstanceHandleAttach_Initialize(r1, a0);
 }

@@ -1,7 +1,7 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001281A0(void);
-void func_00134070(void);
+void ktVu0ApplyMatrixXYZ0(void);
 void func_002BDC20(void);
 void func_002BDC48(void);
 void func_002BDDC0(void);
@@ -164,7 +164,7 @@ asm void func_001319A0(void) {
     addiu $a0, $s0, 0x50
     addiu $a1, $sp, 0x90
     addiu $a2, $s0, 0x40
-    jal func_00134070
+    jal ktVu0ApplyMatrixXYZ0
     nop
     lq $ra, 0x40($sp)
     lq $s2, 0x30($sp)

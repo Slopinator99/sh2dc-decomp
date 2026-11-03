@@ -21,7 +21,7 @@ extern unsigned char D_0123625C;
 extern char D_011C18A0;
 extern unsigned char D_0123625D;
 extern char D_011C18A1;
-extern unsigned char D_0123625E;
+extern unsigned char cursor_adr;
 extern char D_011C18A2;
 extern unsigned char D_0123625F;
 extern char D_011C18A3;
@@ -63,7 +63,7 @@ void func_001F25F0(void) {
     D_011C189E = D_0123625B;
     D_011C189F = D_0123625C;
     D_011C18A0 = D_0123625D;
-    D_011C18A1 = D_0123625E;
+    D_011C18A1 = cursor_adr;
     D_011C18A2 = D_0123625F;
     D_011C18A3 = D_01236260;
     D_011C18A4 = D_01236261;

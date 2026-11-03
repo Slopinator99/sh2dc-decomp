@@ -8,7 +8,7 @@ typedef struct S {
     float f8C;
 } S;
 
-void func_00128270(S *a0) {
+void UpdateSParam(S *a0) {
     float a = a0->f78;
     float b = a0->f7C;
     float q = 1.0f / (a - b);

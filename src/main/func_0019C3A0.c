@@ -1,9 +1,9 @@
 /* CFLAGS: -O0 */
 /* vbGetLw (src/view/vb_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_010F6C44[];
-void func_00175D00(void);
-asm void func_0019C3A0(void) {
+extern char VbCoordinateStack[];
+void shMulMatrix(void);
+asm void vbGetLw(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
@@ -17,7 +17,7 @@ asm void func_0019C3A0(void) {
     .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
     .word 0x8C236C40 /* lw $v1, %lo(D_010F6C40)($at) */
     sll $a0, $v1, 2
-    la $v1, D_010F6C44
+    la $v1, VbCoordinateStack
     addu $v1, $v1, $a0
     sw $s2, 0x0($v1)
     .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
@@ -50,7 +50,7 @@ asm void func_0019C3A0(void) {
     .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
     .word 0x8C236C40 /* lw $v1, %lo(D_010F6C40)($at) */
     sll $a0, $v1, 2
-    la $v1, D_010F6C44
+    la $v1, VbCoordinateStack
     addu $v1, $v1, $a0
     lw $s2, 0x0($v1)
     lw $v1, 0x0($s2)
@@ -74,7 +74,7 @@ asm void func_0019C3A0(void) {
     addiu $a0, $s2, 0xB0
     addiu $a1, $sp, 0x50
     addiu $a2, $s2, 0x10
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a0, $s2, 0xB0
     addiu $v1, $sp, 0x50

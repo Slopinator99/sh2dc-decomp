@@ -1,9 +1,9 @@
 /* HH_ClassWrapper_SpotLight_EnvironmentParameter_Get (src/Effect2/hh_class_wrapper.c, beta debug symbols, exact) */
-int func_0017B7B0();
-int func_0017B990();
+int kari_sh2gde_getspotParams();
+int sh2gde_getspotKTParams();
 
-void func_0025B490(int a0, int a1, int a2, int a3) {
+void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(int a0, int a1, int a2, int a3) {
     char LOC[16];
-    func_0017B990(a0, a1, a2, LOC, 0);
-    func_0017B7B0(LOC, LOC, a3);
+    sh2gde_getspotKTParams(a0, a1, a2, LOC, 0);
+    kari_sh2gde_getspotParams(LOC, LOC, a3);
 }

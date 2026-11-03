@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 extern s32 D_002D4898;
 
-void func_001757C0(void) {
+void shRandF_asm(void) {
     D_002D4898 = (((D_002D4898 * 0x41C64E6D) + 0x3039) << 0x21) >> 0x21;
 }

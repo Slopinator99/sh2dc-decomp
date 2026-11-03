@@ -1,9 +1,9 @@
 /* ___fsSubCmdHd1stFixFile (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
-extern int func_001C51B0(char *);
+extern int ___fsSubCmdHdCommonFixFile(char *);
 
-int func_001C52F0(char *p) {
+int ___fsSubCmdHd1stFixFile(char *p) {
     if (p[0] & 2) {
-        return func_001C51B0(p);
+        return ___fsSubCmdHdCommonFixFile(p);
     }
     return 0;
 }

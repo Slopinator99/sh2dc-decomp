@@ -6,8 +6,8 @@ typedef struct S {
 
 extern S *D_004BFF00;
 
-void func_00131250(int);
+void sh2_Model_SyncOT(int);
 
-void func_00130420(void) {
-    func_00131250(D_004BFF00->w804);
+void CharacterOt_ExecPost(void) {
+    sh2_Model_SyncOT(D_004BFF00->w804);
 }

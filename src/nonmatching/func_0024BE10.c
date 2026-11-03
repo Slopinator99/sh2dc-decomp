@@ -12,25 +12,25 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-M2C_UNK func_0024BDB0();
-M2C_UNK func_0024BDC0();
-M2C_UNK func_0024BDD0();
-M2C_UNK func_0025B0F0();
-M2C_UNK func_0025BFF0();
-s32 func_0025D1A0();
-M2C_UNK func_0025D1F0();
-M2C_UNK func_0025D2B0();
-M2C_UNK func_0025D3A0();
+M2C_UNK Prefix_Operation();
+M2C_UNK Suffix_Operation();
+M2C_UNK Debug_Functions();
+M2C_UNK HH_ClassWrapper_Matrix_Group_Update();
+M2C_UNK HH_Effect_Object_Manager();
+s32 HH_Vif1PacketBuffer_Memory_Allocate_Check();
+M2C_UNK HH_Vif1PacketBuffer_Initialize();
+M2C_UNK HH_Vif1PacketBuffer_Prefix_GifTag_Open();
+M2C_UNK HH_Vif1PacketBuffer_Suffix_GifTag_Open();
 
-void func_0024BE10(void) {
-    if (func_0025D1A0() != 0) {
-        func_0025B0F0();
-        func_0025D1F0();
-        func_0025D2B0();
-        func_0024BDB0();
-        func_0024BDD0();
-        func_0025BFF0();
-        func_0024BDC0();
-        func_0025D3A0();
+void HH_Class_Object_Execute(void) {
+    if (HH_Vif1PacketBuffer_Memory_Allocate_Check() != 0) {
+        HH_ClassWrapper_Matrix_Group_Update();
+        HH_Vif1PacketBuffer_Initialize();
+        HH_Vif1PacketBuffer_Prefix_GifTag_Open();
+        Prefix_Operation();
+        Debug_Functions();
+        HH_Effect_Object_Manager();
+        Suffix_Operation();
+        HH_Vif1PacketBuffer_Suffix_GifTag_Open();
     }
 }

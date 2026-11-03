@@ -13,27 +13,27 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0016E920();
-M2C_UNK func_0016F350();
-M2C_UNK func_001724F0();
-M2C_UNK func_00172A40();
-M2C_UNK func_00174BB0();
-M2C_UNK func_00175B70();
+M2C_UNK fog_set_defpacket();
+M2C_UNK fogInitScreen();
+M2C_UNK fogSetColor();
+M2C_UNK fogSetCollision();
+M2C_UNK fogSetAreaEnvironment();
+M2C_UNK shQzero();
 extern s32 D_002D47D4;
 extern M2C_UNK D_0058B580;
 extern s32 D_005A4580;
 extern M2C_UNK D_005A4590;
 extern M2C_UNK D_0120E040;
 
-void func_0016E870(void) {
-    func_00175B70(&D_005A4590, 0x15E90);
-    func_00175B70(&D_0120E040, 0x58);
+void fogInit(void) {
+    shQzero(&D_005A4590, 0x15E90);
+    shQzero(&D_0120E040, 0x58);
     if (D_005A4580 == 0) {
-        func_0016E920();
+        fog_set_defpacket();
     }
     D_002D47D4 = (s32)&D_0058B580 | 0x20000000;
-    func_00174BB0();
-    func_00172A40();
-    func_001724F0(0x80, 0x80, 0x80, 0x80);
-    func_0016F350();
+    fogSetAreaEnvironment();
+    fogSetCollision();
+    fogSetColor(0x80, 0x80, 0x80, 0x80);
+    fogInitScreen();
 }

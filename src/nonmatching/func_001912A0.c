@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s64 func_001912A0(s32 arg0, s32 arg1) {
+s64 CmdQueueCmpCmdId(s32 arg0, s32 arg1) {
     return ((arg0 - arg1) << 0x21) >> 0x21;
 }

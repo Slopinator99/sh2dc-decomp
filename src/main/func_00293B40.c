@@ -1,6 +1,6 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175220(void);
+void shAtan2(void);
 asm void func_00293B40(void) {
     addiu $sp, $sp, -320
     sq $ra, 0x30($sp)
@@ -35,7 +35,7 @@ asm void func_00293B40(void) {
     sqc2 $vf4, 0x0($v1)
     lwc1 $f12, 0x138($sp)
     lwc1 $f13, 0x130($sp)
-    jal func_00175220
+    jal shAtan2
     nop
     lwc1 $f1, 0x34($s2)
     sub.s $f1, $f0, $f1

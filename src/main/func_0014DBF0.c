@@ -1,30 +1,30 @@
 /* enEDBCtrlAway (src/Enemy/en_edb.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00144AD0(void);
-void func_001451B0(void);
-void func_00145B00(void);
-void func_00145B50(void);
-void func_00145B60(void);
-void func_001461D0(void);
-void func_00146BD0(void);
-void func_00146C30(void);
-void func_00147170(void);
-void func_00148680(void);
-void func_001486C0(void);
-void func_00148F60(void);
+void enGetMode(void);
+void enCheckDamage(void);
+void enGetPlayerDirection(void);
+void enGetPlayerWeapon(void);
+void enCheckPlayerWeapon(void);
+void enCalcAngleDifference(void);
+void enSetTimer(void);
+void enReduceTimer(void);
+void enMoveAngle(void);
+void enInitPath(void);
+void enSetPath(void);
+void enCheckPath(void);
 void func_001515F0(void);
 void func_00151C90(void);
 void func_00151CE0(void);
-void func_001524A0(void);
-void func_00152540(void);
-void func_001755A0(void);
-asm void func_0014DBF0(void) {
+void enEDBAutoRecovery(void);
+void enEDBGetWalkSpeed(void);
+void shSinCosV_Scale(void);
+asm void enEDBCtrlAway(void) {
     addiu $sp, $sp, -80
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
     swc1 $f20, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x1040002E /* beqz $v0, .L0014DCC8 */
     nop
@@ -47,18 +47,18 @@ asm void func_0014DBF0(void) {
     nop
     .word 0x45010006 /* bc1t .L0014DC74 */
     nop
-    jal func_00144AD0
+    jal enGetMode
     nop
     slti $at, $v0, 0x3
     .word 0x10200011 /* beqz $at, .L0014DCB4 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     lw $v0, 0x20($s0)
     lwc1 $f12, 0x34($v0)
     mov.s $f13, $f0
-    jal func_001461D0
+    jal enCalcAngleDifference
     nop
     lui $v1, (0x3FC90FDB >> 16)
     ori $v1, $v1, (0x3FC90FDB & 0xFFFF)
@@ -90,23 +90,23 @@ asm void func_0014DBF0(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x78
-    jal func_00146BD0
+    jal enSetTimer
     nop
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     lui $v0, (0x447A0000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $v1, $v0, 0x20
@@ -116,13 +116,13 @@ asm void func_0014DBF0(void) {
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
     paddub $a0, $s0, $zero
-    jal func_00146C30
+    jal enReduceTimer
     nop
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x30
-    jal func_001486C0
+    jal enSetPath
     nop
     .word 0x1040004D /* beqz $v0, .L0014DECC */
     nop
@@ -137,7 +137,7 @@ asm void func_0014DBF0(void) {
     nop
     .word 0x45010038 /* bc1t .L0014DEA4 */
     nop
-    jal func_00145B60
+    jal enCheckPlayerWeapon
     nop
     .word 0x1440000A /* bnez $v0, .L0014DDFC */
     nop
@@ -151,12 +151,12 @@ asm void func_0014DBF0(void) {
     .word 0x45010027 /* bc1t .L0014DE94 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     lw $v0, 0x20($s0)
     lwc1 $f12, 0x34($v0)
     mov.s $f13, $f0
-    jal func_001461D0
+    jal enCalcAngleDifference
     nop
     lui $v0, (0x3FB2B8C2 >> 16)
     ori $v0, $v0, (0x3FB2B8C2 & 0xFFFF)
@@ -192,7 +192,7 @@ asm void func_0014DBF0(void) {
     sb $zero, 0x3($s0)
     .word 0x100000A0 /* b .L0014E120 */
     nop
-    jal func_00145B50
+    jal enGetPlayerWeapon
     nop
     addiu $v1, $zero, 0x8
     .word 0x10430006 /* beq $v0, $v1, .L0014DECC */
@@ -229,7 +229,7 @@ asm void func_0014DBF0(void) {
     lui $v0, (0x43C80000 >> 16)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x40
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $v1, $v0, 0x20
@@ -242,7 +242,7 @@ asm void func_0014DBF0(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mov.s $f20, $f0
     lw $v0, 0x20($s0)
@@ -256,7 +256,7 @@ asm void func_0014DBF0(void) {
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mtc1 $zero, $f1
     nop
@@ -298,17 +298,17 @@ asm void func_0014DBF0(void) {
     ori $v0, $v0, (0x3D567750 & 0xFFFF)
     mtc1 $v0, $f12
     addiu $a0, $s0, 0x24
-    jal func_00147170
+    jal enMoveAngle
     nop
     paddub $a0, $s0, $zero
-    jal func_00152540
+    jal enEDBGetWalkSpeed
     nop
     lwc1 $f12, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f12, 0x34($v0)
     addiu $a0, $s0, 0x40
     mov.s $f13, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     .word 0x10000028 /* b .L0014E120 */
     nop
@@ -321,13 +321,13 @@ asm void func_0014DBF0(void) {
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     lwc1 $f12, 0x34($v1)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
     paddub $a0, $s0, $zero
     addiu $a1, $sp, 0x30
-    jal func_00148F60
+    jal enCheckPath
     nop
     mtc1 $zero, $f1
     nop
@@ -342,7 +342,7 @@ asm void func_0014DBF0(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $s0, 0x24
     lwc1 $f12, 0x34($v0)
-    jal func_00148680
+    jal enInitPath
     nop
     addiu $v0, $zero, 0x1
     sb $v0, 0x3($s0)
@@ -352,7 +352,7 @@ asm void func_0014DBF0(void) {
     sb $zero, 0x3($s0)
     nop
     paddub $a0, $s0, $zero
-    jal func_001524A0
+    jal enEDBAutoRecovery
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

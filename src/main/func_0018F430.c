@@ -1,11 +1,11 @@
 /* d2sGetCurCmdId (src/Multi_thr/dma/dma2serv.c, beta debug symbols, exact) */
-extern int D_0104CAB8;
-extern int func_00191250(int);
+extern int d2sCmdWorkP;
+extern int CmdQueueGetCurrentCommandId(int);
 
-int func_0018F430(void) {
+int d2sGetCurCmdId(void) {
     int r = -1;
-    if (D_0104CAB8 != 0) {
-        r = func_00191250(D_0104CAB8);
+    if (d2sCmdWorkP != 0) {
+        r = CmdQueueGetCurrentCommandId(d2sCmdWorkP);
     }
     return r;
 }

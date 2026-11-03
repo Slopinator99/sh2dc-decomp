@@ -1,7 +1,7 @@
 /* fog_init_part_sub (src/Fog/fog.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175840(void);
-asm void func_0016FEF0(void) {
+void shRandV_asm(void);
+asm void fog_init_part_sub(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x50($sp)
     sq $s4, 0x40($sp)
@@ -23,11 +23,11 @@ asm void func_0016FEF0(void) {
     lqc2 $vf10, 0x0($s1)
     qmtc2.ni $t7, $vf11
     lqc2 $vf9, 0x0($s2)
-    jal func_00175840
+    jal shRandV_asm
     vmove.w $vf6, $vf0
-    jal func_00175840
+    jal shRandV_asm
     vadd.xyz $vf6, $vf4, $vf4
-    jal func_00175840
+    jal shRandV_asm
     vadd.xyz $vf7, $vf4, $vf4
     vsubw.xyz $vf6, $vf6, $vf0w
     vsubw.xyz $vf7, $vf7, $vf0w
@@ -45,9 +45,9 @@ asm void func_0016FEF0(void) {
     sqc2 $vf7, 0x10($s0)
     sqc2 $vf8, 0x20($s0)
     vsub.xyzw $vf6, $vf6, $vf6
-    jal func_00175840
+    jal shRandV_asm
     vsub.w $vf7, $vf7, $vf7
-    jal func_00175840
+    jal shRandV_asm
     vadd.x $vf7, $vf0, $vf4
     qmtc2.ni $s4, $vf8
     vaddx.y $vf7, $vf0, $vf4x

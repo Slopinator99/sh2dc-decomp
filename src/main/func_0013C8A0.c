@@ -1,8 +1,8 @@
 /* CFLAGS: -O0 */
 /* clCheckHitEyeVectorBGColumn (src/Collision/cl_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00134540(void);
-asm void func_0013C8A0(void) {
+void clCheckSubLineToColumnPlus(void);
+asm void clCheckHitEyeVectorBGColumn(void) {
     addiu $sp, $sp, -192
     sq $ra, 0x60($sp)
     sq $s5, 0x50($sp)
@@ -28,7 +28,7 @@ asm void func_0013C8A0(void) {
     addiu $a0, $sp, 0x70
     paddub $a1, $s4, $zero
     paddub $a2, $s3, $zero
-    jal func_00134540
+    jal clCheckSubLineToColumnPlus
     nop
     .word 0x10400020 /* beqz $v0, .L0013C990 */
     nop

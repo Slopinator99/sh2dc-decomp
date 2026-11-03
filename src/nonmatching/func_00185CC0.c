@@ -13,7 +13,7 @@ typedef struct {
     Item items[1];
 } List;
 
-void func_00185CC0(List *l, int a, int b) {
+void SetTexture2table(List *l, int a, int b) {
     int n = l->count;
     Item *e = &l->items[n];
 

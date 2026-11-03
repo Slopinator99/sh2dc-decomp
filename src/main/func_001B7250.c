@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0027D5E0();
-s32 func_0027D7E0();
-M2C_UNK func_0027DBC0();
-s32 func_00287330();
+M2C_UNK MoviePreSet();
+s32 MovieCheckSleep();
+M2C_UNK movieSetSubTitleData();
+s32 shSdStat();
 extern s32 D_01101BA4;
 extern s32 D_01101BA8;
 extern f32 D_01144FA8;
@@ -24,11 +24,11 @@ extern f32 D_01144FB0;
 extern s32 D_01144FB8;
 extern M2C_UNK D_011C1E80;
 
-void func_001B7250(s32 arg0, s32 arg1, s32 arg2) {
+void EvSubMovieReady(s32 arg0, s32 arg1, s32 arg2) {
     D_01101BA8 = 0;
-    if ((!((D_01101BA4 >> 6) & 1) || (!(D_01144FB0 < (D_01144FA8 - 30.0f)) && (!(func_00287330() & 0xF0) || ((func_00287330() & 0xF0) == 0x50)))) && (func_0027D7E0() != 0)) {
-        func_0027D5E0(arg0);
-        func_0027DBC0(&D_011C1E80, arg1, arg2);
+    if ((!((D_01101BA4 >> 6) & 1) || (!(D_01144FB0 < (D_01144FA8 - 30.0f)) && (!(shSdStat() & 0xF0) || ((shSdStat() & 0xF0) == 0x50)))) && (MovieCheckSleep() != 0)) {
+        MoviePreSet(arg0);
+        movieSetSubTitleData(&D_011C1E80, arg1, arg2);
         D_01144FB8 |= 0x200;
     }
 }

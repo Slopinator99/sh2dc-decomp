@@ -15,35 +15,35 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
-M2C_UNK func_0012E190();
-M2C_UNK func_0012E3A0();
-void *func_002A69D8(M2C_UNK);
+M2C_UNK InitAllDataOne();
+M2C_UNK InitSprData();
+void *EvProgGetShotgun(M2C_UNK);
 M2C_UNK func_002A6E00();
 extern s32 D_002D2940;
 extern s32 D_00452578;
-extern M2C_UNK D_004525C0;
+extern M2C_UNK spr_data_mem;
 extern M2C_UNK D_00452800;
 extern M2C_UNK D_00453000;
-void func_0012E530(void)
+void InitData1(void)
 {
   M2C_UNK *new_var2;
   volatile s32 *new_var;
   void *temp_v0;
   if (D_00452578 == 0)
   {
-    func_0012E190(&D_00452800);
-    func_0012E190(&D_00453000);
-    func_0012E3A0(&D_004525C0);
+    InitAllDataOne(&D_00452800);
+    InitAllDataOne(&D_00453000);
+    InitSprData(&spr_data_mem);
     D_00452578 = 1;
   }
   do
   {
   }
   while ((*((volatile s32 *) 0x1000D400)) & 0x100);
-  temp_v0 = func_002A69D8(9);
+  temp_v0 = EvProgGetShotgun(9);
   new_var = (volatile s32 *) 0x1000D400;
   *((s32 *) (((s8 *) temp_v0) + 0x80)) = D_002D2940 & 0x3FFF;
-  func_002A6E00(temp_v0, new_var2 = &D_004525C0, 0x20);
+  func_002A6E00(temp_v0, new_var2 = &spr_data_mem, 0x20);
   do
   {
   }

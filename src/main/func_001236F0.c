@@ -4,18 +4,18 @@
 extern char D_003C1362[];
 extern char D_003C136C[];
 extern char D_003C1370[];
-void func_00113790(void);
-void func_00120B10(void);
-void func_00122000(void);
+void PlayerNowItemName(void);
+void shCharacterAnimeFrameGet_(void);
+void shGetJamesWeaponEndPos(void);
 void func_00122850(void);
-void func_001232F0(void);
-void func_00137CB0(void);
-void func_00198B10(void);
-void func_001B7A80(void);
-void func_00206960(void);
-void func_00286860(void);
+void shGetHumanAttackSprayPos(void);
+void clBattleAddQue(void);
+void SeCallPos(void);
+void ItemWeaponShoot(void);
+void shGetDT(void);
+void GameJamesDamagedCountUp(void);
 void func_002C1DF0(void);
-asm void func_001236F0(void) {
+asm void shBattleAttackByHumanFog(void) {
     addiu $sp, $sp, -240
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
@@ -43,12 +43,12 @@ asm void func_001236F0(void) {
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FFCAC) */
     .word 0x9024FCAC /* lbu $a0, %lo(D_003FFCAC)($at) */
-    jal func_00113790
+    jal PlayerNowItemName
     nop
     paddub $s0, $v0, $zero
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x1
-    jal func_001B7A80
+    jal ItemWeaponShoot
     nop
     nop
     nop
@@ -57,11 +57,11 @@ asm void func_001236F0(void) {
     .word 0x1000013A /* b .L00123C74 */
     nop
     addiu $a1, $zero, 0x1
-    jal func_00120B10
+    jal shCharacterAnimeFrameGet_
     nop
     addiu $a0, $sp, 0x50
     addiu $a1, $sp, 0x60
-    jal func_00122000
+    jal shGetJamesWeaponEndPos
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FFC90) */
     .word 0xC421FC90 /* lwc1 $f1, %lo(D_003FFC90)($at) */
@@ -94,8 +94,8 @@ asm void func_001236F0(void) {
     mtc1 $v0, $f0
     nop
     mul.s $f0, $f0, $f1
-    .word 0x3C010040 /* lui $at, %hi(D_004065D8) */
-    .word 0xE42065D8 /* swc1 $f0, %lo(D_004065D8)($at) */
+    .word 0x3C010040 /* lui $at, %hi(sh2_battle_wall_hit) */
+    .word 0xE42065D8 /* swc1 $f0, %lo(sh2_battle_wall_hit)($at) */
     .word 0x3C010040 /* lui $at, %hi(D_003FFC90) */
     .word 0xC421FC90 /* lwc1 $f1, %lo(D_003FFC90)($at) */
     lui $v0, (0x41200000 >> 16)
@@ -136,7 +136,7 @@ asm void func_001236F0(void) {
     addiu $a1, $sp, 0x50
     addiu $a2, $sp, 0x60
     addiu $a3, $sp, 0x70
-    jal func_001232F0
+    jal shGetHumanAttackSprayPos
     nop
     lwc1 $f7, 0x50($sp)
     lwc1 $f6, 0x70($sp)
@@ -155,8 +155,8 @@ asm void func_001236F0(void) {
     mul.s $f0, $f2, $f1
     add.s $f0, $f3, $f0
     swc1 $f0, 0xB8($sp)
-    .word 0x3C010040 /* lui $at, %hi(D_004065D8) */
-    .word 0xC42165D8 /* lwc1 $f1, %lo(D_004065D8)($at) */
+    .word 0x3C010040 /* lui $at, %hi(sh2_battle_wall_hit) */
+    .word 0xC42165D8 /* lwc1 $f1, %lo(sh2_battle_wall_hit)($at) */
     mul.s $f0, $f6, $f1
     add.s $f0, $f7, $f0
     swc1 $f0, 0xC0($sp)
@@ -183,22 +183,22 @@ asm void func_001236F0(void) {
     sh $v0, 0xA0($sp)
     sw $s3, 0xA4($sp)
     addiu $a0, $sp, 0xA0
-    jal func_00137CB0
+    jal clBattleAddQue
     nop
     .word 0x16000025 /* bnez $s0, .L00123A40 */
     nop
-    .word 0x3C010040 /* lui $at, %hi(D_004065D8) */
-    .word 0xC42165D8 /* lwc1 $f1, %lo(D_004065D8)($at) */
+    .word 0x3C010040 /* lui $at, %hi(sh2_battle_wall_hit) */
+    .word 0xC42165D8 /* lwc1 $f1, %lo(sh2_battle_wall_hit)($at) */
     lui $v0, (0x43160000 >> 16)
     mtc1 $v0, $f0
     nop
     add.s $f0, $f1, $f0
-    .word 0x3C010040 /* lui $at, %hi(D_004065D8) */
-    .word 0xE42065D8 /* swc1 $f0, %lo(D_004065D8)($at) */
+    .word 0x3C010040 /* lui $at, %hi(sh2_battle_wall_hit) */
+    .word 0xE42065D8 /* swc1 $f0, %lo(sh2_battle_wall_hit)($at) */
     lwc1 $f1, 0x50($sp)
     lwc1 $f0, 0x70($sp)
-    .word 0x3C010040 /* lui $at, %hi(D_004065D8) */
-    .word 0xC42265D8 /* lwc1 $f2, %lo(D_004065D8)($at) */
+    .word 0x3C010040 /* lui $at, %hi(sh2_battle_wall_hit) */
+    .word 0xC42265D8 /* lwc1 $f2, %lo(sh2_battle_wall_hit)($at) */
     mul.s $f0, $f0, $f2
     add.s $f0, $f1, $f0
     swc1 $f0, 0xC0($sp)
@@ -288,11 +288,11 @@ asm void func_001236F0(void) {
     .word 0xC42CFC14 /* lwc1 $f12, %lo(D_003FFC14)($at) */
     addiu $a1, $sp, 0x50
     paddub $a2, $zero, $zero
-    jal func_00198B10
+    jal SeCallPos
     nop
     addiu $v0, $zero, 0x1
     sb $v0, 0x184($s3)
-    jal func_00206960
+    jal shGetDT
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FFC90) */
     .word 0xC421FC90 /* lwc1 $f1, %lo(D_003FFC90)($at) */
@@ -304,20 +304,20 @@ asm void func_001236F0(void) {
     slti $v1, $v1, 0x2
     .word 0x14600026 /* bnez $v1, .L00123C18 */
     nop
-    jal func_00206960
+    jal shGetDT
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FF780) */
     .word 0x8C22F780 /* lw $v0, %lo(D_003FF780)($at) */
     lwc1 $f1, 0x164($v0)
     sub.s $f0, $f1, $f0
     swc1 $f0, 0x164($v0)
-    jal func_00206960
+    jal shGetDT
     nop
     mov.s $f12, $f0
     jal func_002C1DF0
     nop
     paddub $a0, $v0, $zero
-    jal func_00286860
+    jal GameJamesDamagedCountUp
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FF780) */
     .word 0x8C23F780 /* lw $v1, %lo(D_003FF780)($at) */
@@ -351,12 +351,12 @@ asm void func_001236F0(void) {
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FFCAC) */
     .word 0x9024FCAC /* lbu $a0, %lo(D_003FFCAC)($at) */
-    jal func_00113790
+    jal PlayerNowItemName
     nop
     paddub $s0, $v0, $zero
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x1
-    jal func_001B7A80
+    jal ItemWeaponShoot
     nop
     nop
     nop

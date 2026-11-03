@@ -1,13 +1,13 @@
-int func_001DAA30();
-void func_00287220();
-void func_00287580();
-void func_001986D0();
+int dbFlag();
+void shSdCall();
+void shSd3dAllStop();
+void SeWait();
 
 void func_001988E0(void) {
-    if (func_001DAA30(1) == 0) {
-        func_00287220(0, 0, 0, 0);
-        func_001986D0(3);
-        func_00287580();
-        func_001986D0(3);
+    if (dbFlag(1) == 0) {
+        shSdCall(0, 0, 0, 0);
+        SeWait(3);
+        shSd3dAllStop();
+        SeWait(3);
     }
 }

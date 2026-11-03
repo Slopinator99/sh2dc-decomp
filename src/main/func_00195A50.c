@@ -17,7 +17,7 @@ extern s64 D_002D4AA0;
 extern s32 D_002D4AA8;
 extern s32 D_002D4AAC;
 
-s32 func_00195A50(void) {
+s32 sh2gfw_ForceSet_MovieDrawLoopCounter(void) {
     switch (D_002D4AAC) {
     case 0:
         D_002D4AAC = 2;

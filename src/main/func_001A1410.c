@@ -1,14 +1,14 @@
 /* CFLAGS: -O0 */
 /* vcMakeIdealCamPosForFixAngCam (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001751B0(void);
-void func_00175440(void);
-void func_001754F0(void);
-void func_001A26B0(void);
-void func_001A4A50(void);
-void func_001AF3B0(void);
-void func_001AF3F0(void);
-asm void func_001A1410(void) {
+void shAngleRegulate(void);
+void shSinF(void);
+void shCosF(void);
+void vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST(void);
+void vcGetXZSumDistFromLimArea(void);
+void vcTransRotRoadArea(void);
+void vcRotTransRoadArea(void);
+asm void vcMakeIdealCamPosForFixAngCam(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
@@ -40,7 +40,7 @@ asm void func_001A1410(void) {
     lwc1 $f1, 0x74($v0)
     lwc1 $f0, 0x1EC($s0)
     add.s $f12, $f1, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x44($sp)
     lui $at, (0x10000 >> 16)
@@ -71,7 +71,7 @@ asm void func_001A1410(void) {
     ori $at, $zero, 0xAA80
     addu $a1, $s0, $at
     addiu $a2, $s0, 0x1A0
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     addiu $a0, $sp, 0x88
     addiu $a1, $sp, 0x8C
@@ -90,7 +90,7 @@ asm void func_001A1410(void) {
     addu $at, $s0, $at
     lwc1 $f17, -21932($at)
     paddub $a2, $zero, $zero
-    jal func_001A4A50
+    jal vcGetXZSumDistFromLimArea
     nop
     lwc1 $f0, 0x88($sp)
     abs.s $f0, $f0
@@ -158,7 +158,7 @@ asm void func_001A1410(void) {
     div.s $f0, $f1, $f0
     mul.s $f21, $f0, $f21
     lwc1 $f12, 0x1DC($s0)
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f1, $f21, $f0
     lwc1 $f0, 0x1A0($s0)
@@ -168,13 +168,13 @@ asm void func_001A1410(void) {
     mtc1 $v0, $f1
     lwc1 $f0, 0x44($sp)
     add.s $f12, $f1, $f0
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f0, $f20, $f0
     add.s $f0, $f22, $f0
     swc1 $f0, 0x0($s1)
     lwc1 $f12, 0x1DC($s0)
-    jal func_001754F0
+    jal shCosF
     nop
     mul.s $f1, $f21, $f0
     lwc1 $f0, 0x1A8($s0)
@@ -184,7 +184,7 @@ asm void func_001A1410(void) {
     mtc1 $v0, $f1
     lwc1 $f0, 0x44($sp)
     add.s $f12, $f1, $f0
-    jal func_001754F0
+    jal shCosF
     nop
     mul.s $f0, $f20, $f0
     add.s $f0, $f21, $f0
@@ -202,18 +202,18 @@ asm void func_001A1410(void) {
     ori $at, $zero, 0xAA80
     addu $a1, $s0, $at
     paddub $a2, $s1, $zero
-    jal func_001AF3B0
+    jal vcTransRotRoadArea
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $s1, 0x8
     addiu $a2, $sp, 0x50
-    jal func_001A26B0
+    jal vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST
     nop
     paddub $a0, $s1, $zero
     ori $at, $zero, 0xAAC0
     addu $a1, $s0, $at
     paddub $a2, $s1, $zero
-    jal func_001AF3F0
+    jal vcRotTransRoadArea
     nop
     lq $ra, 0x30($sp)
     lq $s1, 0x20($sp)

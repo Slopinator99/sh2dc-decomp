@@ -1,10 +1,10 @@
 /* SeSoundManager (src/sound/sh_sound.c, beta debug symbols, align) */
-void func_00199CF0(void);
-void func_0019A310(void);
+void Se2dManager(void);
+void Se3dManager(void);
 void func_0019B0A0(void);
 
-void func_00199CC0(void) {
-    func_00199CF0();
-    func_0019A310();
+void SeSoundManager(void) {
+    Se2dManager();
+    Se3dManager();
     func_0019B0A0();
 }

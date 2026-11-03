@@ -1,18 +1,18 @@
 /* CFLAGS: -O0 */
 /* enEfctSetTYU2D (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_0019BFD0(void);
-asm void func_00155110(void) {
+void shTSKSetTask(void);
+asm void enEfctSetTYU2D(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s1, $a0, $zero
     paddub $s0, $a1, $zero
-    .word 0x3C020015 /* lui $v0, %hi(func_001551A0) */
-    .word 0x244451A0 /* addiu $a0, $v0, %lo(func_001551A0) */
+    .word 0x3C020015 /* lui $v0, %hi(enEfctMoveTYU2D) */
+    .word 0x244451A0 /* addiu $a0, $v0, %lo(enEfctMoveTYU2D) */
     addiu $a1, $zero, 0x5
-    jal func_0019BFD0
+    jal shTSKSetTask
     nop
     .word 0x10400010 /* beqz $v0, .L00155180 */
     nop

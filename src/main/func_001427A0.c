@@ -1,28 +1,28 @@
 /* enBOSCtrlDistance (src/Enemy/en_bos.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001432A0(void);
-void func_00143360(void);
-void func_00143520(void);
+void enBOSCheckPlayerLastBullet(void);
+void enBOSCanAttackPlayer(void);
+void enBOSCheckDamage(void);
 void func_001437C0(void);
 void func_00143BA0(void);
 void func_00145A10(void);
-void func_00145B00(void);
-void func_00146190(void);
-void func_00146BD0(void);
-void func_00146C30(void);
-void func_001751B0(void);
-void func_001755A0(void);
-asm void func_001427A0(void) {
+void enGetPlayerDirection(void);
+void enCalcDirection(void);
+void enSetTimer(void);
+void enReduceTimer(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+asm void enBOSCtrlDistance(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001432A0
+    jal enBOSCheckPlayerLastBullet
     nop
     .word 0x14400058 /* bnez $v0, .L0014291C */
     nop
     paddub $a0, $s0, $zero
-    jal func_00143520
+    jal enBOSCheckDamage
     nop
     addiu $v1, $zero, 0x2
     .word 0x1043000A /* beq $v0, $v1, .L001427FC */
@@ -54,20 +54,20 @@ asm void func_001427A0(void) {
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x78
-    jal func_00146BD0
+    jal enSetTimer
     nop
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_00145B00
+    jal enGetPlayerDirection
     nop
     lui $v0, (0x44BB8000 >> 16)
     ori $v0, $v0, (0x44BB8000 & 0xFFFF)
     mtc1 $v0, $f13
     addiu $a0, $sp, 0x30
     mov.s $f12, $f0
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
     jal func_00145A10
@@ -80,11 +80,11 @@ asm void func_001427A0(void) {
     sqc2 $vf4, 0x0($a0)
     lw $v0, 0x20($s0)
     addiu $a1, $v0, 0x20
-    jal func_00146190
+    jal enCalcDirection
     nop
     lwc1 $f1, 0x24($s0)
     sub.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lui $v0, (0x3D4CCCCD >> 16)
     ori $v0, $v0, (0x3D4CCCCD & 0xFFFF)
@@ -93,12 +93,12 @@ asm void func_001427A0(void) {
     mul.s $f0, $f1, $f0
     swc1 $f0, 0xE4($s0)
     paddub $a0, $s0, $zero
-    jal func_00146C30
+    jal enReduceTimer
     nop
     .word 0x18400006 /* blez $v0, .L00142904 */
     nop
     paddub $a0, $s0, $zero
-    jal func_00143360
+    jal enBOSCanAttackPlayer
     nop
     .word 0x10400004 /* beqz $v0, .L00142910 */
     nop

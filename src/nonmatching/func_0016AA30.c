@@ -13,22 +13,22 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 s32 func_00145850();
-M2C_UNK func_00145990();
-M2C_UNK func_00145F10();
+M2C_UNK enSleepOut();
+M2C_UNK enFlagSetLieDown();
 M2C_UNK func_00146110();
 extern s32 D_0058B334;
 
-void func_0016AA30(void *arg0) {
+void enTYUCtrlSleep(void *arg0) {
     s8 temp_a0;
 
     if (func_00145850() != 0) {
-        func_00145990(arg0);
+        enSleepOut(arg0);
         D_0058B334 += 1;
         temp_a0 = M2C_FIELD(arg0, s8 *, 4);
         switch (temp_a0) {
         case 2:
         case 0:
-            func_00145F10(arg0);
+            enFlagSetLieDown(arg0);
             return;
         case 6:
             func_00146110(arg0);

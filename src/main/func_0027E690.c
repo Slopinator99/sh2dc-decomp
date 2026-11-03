@@ -2,6 +2,6 @@
 extern int D_003A7E30;
 extern void func_001E9DF0(int);
 
-void func_0027E690(void) {
+void SignalSemaPss(void) {
     func_001E9DF0(D_003A7E30);
 }

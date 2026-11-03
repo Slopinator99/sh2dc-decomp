@@ -13,18 +13,18 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00175F40();
-s32 func_00176A10();
-M2C_UNK func_0018EF10();
-s32 func_00195B70();
-M2C_UNK func_001BE010();
+M2C_UNK spkResetOT2();
+s32 spkDmaKick();
+M2C_UNK d1cSend();
+s32 sh2gfw_Get_BaseTBP0for2D();
+M2C_UNK fontClear();
 s32 func_001C1960();
-s32 func_001C37B0();
+s32 fontTexLoad();
 
-void func_002378F0(void) {
-    func_0018EF10(func_00176A10());
-    func_0018EF10(func_001C37B0(func_00195B70(), 0x3600));
-    func_0018EF10(func_001C1960());
-    func_00175F40();
-    func_001BE010();
+void mcDmaKick(void) {
+    d1cSend(spkDmaKick());
+    d1cSend(fontTexLoad(sh2gfw_Get_BaseTBP0for2D(), 0x3600));
+    d1cSend(func_001C1960());
+    spkResetOT2();
+    fontClear();
 }

@@ -8,7 +8,7 @@ typedef struct S {
 
 extern S D_003FFAAC;
 
-int func_00107960(void) {
+int PlayerCheckKeyInputRoundWay(void) {
     S *p = &D_003FFAAC;
     int c;
 

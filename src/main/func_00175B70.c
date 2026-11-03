@@ -1,5 +1,5 @@
 /* shQzero (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
-asm void func_00175B70(void) {
+asm void shQzero(void) {
     .word 0x10A0002E /* beqz $a1, .L00175C2C */
     andi $t6, $a0, 0xF
     .word 0x11C0000D /* beqz $t6, .L00175BB0 */

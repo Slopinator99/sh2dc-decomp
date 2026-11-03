@@ -6,7 +6,7 @@ extern Q16 D_002D6A60;
 extern Q16 D_002D6720;
 extern Q16 D_002D6700;
 
-void func_00186BA0(int a0) {
+void sh2gfw_set_GSREGS2Vu(int a0) {
     *(Q16 *)(a0 + 640) = D_002D6AC0;
     *(Q16 *)(a0 + 704) = D_002D6A80;
     *(Q16 *)(a0 + 672) = D_002D6A60;

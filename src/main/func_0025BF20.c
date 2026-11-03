@@ -1,10 +1,10 @@
 /* HH_Effect_Object_Impact_Post (src/Effect2/hh_effect_object_def.c, beta debug symbols, exact) */
-int func_0024B9D0();
-int func_0025BFE0();
+int ImpactDescriptor_Post();
+int HH_Effect_Object_Infomeation_Get();
 
-void func_0025BF20(int a0) {
+void HH_Effect_Object_Impact_Post(int a0) {
     int r1;
     
-    r1 = func_0025BFE0();
-    func_0024B9D0(r1, a0);
+    r1 = HH_Effect_Object_Infomeation_Get();
+    ImpactDescriptor_Post(r1, a0);
 }

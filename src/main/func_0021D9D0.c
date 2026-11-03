@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 extern u8 D_01236259;
 
-f32 func_0021D9D0(void) {
+f32 DSS_Wrapper_AllVibrationRatio_Get(void) {
     f32 var_f0;
 
     var_f0 = 0.0f;

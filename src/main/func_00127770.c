@@ -13,9 +13,9 @@ typedef struct S {
     unsigned int n;
 } S;
 
-extern N D_002D2580;
+extern N term;
 
-void func_00127770(S *a0) {
+void Init2ndOT(S *a0) {
     unsigned int i;
     unsigned int n = a0->n;
     N *p = a0->list;
@@ -23,5 +23,5 @@ void func_00127770(S *a0) {
     for (i = 0; i < n - 1; i++, p++) {
         p->next = p + 1;
     }
-    p->next = &D_002D2580;
+    p->next = &term;
 }

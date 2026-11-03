@@ -13,25 +13,25 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001075C0();
-M2C_UNK func_001075E0();
-M2C_UNK func_00124E60();
+M2C_UNK player_flg_on();
+M2C_UNK player_flg_off();
+M2C_UNK shBattleAttackHitCheckToEnemy();
 extern M2C_UNK D_003FF800;
 extern M2C_UNK D_003FF804;
-extern s32 D_003FF810;
+extern s32 dt;
 extern u8 D_003FFCAC;
 extern u16 D_003FFCC2;
 
-void func_00205C00(void *arg0) {
+void upper_kick(void *arg0) {
     if ((M2C_FIELD(arg0, s32 *, 0x140) != 1) && (D_003FFCC2 != 0)) {
-        func_00124E60(arg0, D_003FFCAC, D_003FFCC2);
+        shBattleAttackHitCheckToEnemy(arg0, D_003FFCAC, D_003FFCC2);
     }
-    if (D_003FF810 & 2) {
-        if (!(D_003FF810 & 1)) {
-            func_001075C0(&D_003FF804, 1);
-            func_001075E0(&D_003FF804, 0x20000000);
+    if (dt & 2) {
+        if (!(dt & 1)) {
+            player_flg_on(&D_003FF804, 1);
+            player_flg_off(&D_003FF804, 0x20000000);
         }
-        func_001075C0(&D_003FF800, 1);
-        func_001075E0(&D_003FF800, 0x20000000);
+        player_flg_on(&D_003FF800, 1);
+        player_flg_off(&D_003FF800, 0x20000000);
     }
 }

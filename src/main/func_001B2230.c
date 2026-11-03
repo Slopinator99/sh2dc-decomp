@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_001B1F40();
-f32 func_001B1FA0();
+f32 CharToFloat2();
+f32 CharToFloat4();
 
-void func_001B2230(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, f32 *, 0) = func_001B1FA0(arg1);
-    M2C_FIELD(arg0, f32 *, 4) = func_001B1F40(arg1 + 4);
-    M2C_FIELD(arg0, f32 *, 8) = func_001B1FA0(arg1 + 6);
+void EventPositionSet(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, f32 *, 0) = CharToFloat4(arg1);
+    M2C_FIELD(arg0, f32 *, 4) = CharToFloat2(arg1 + 4);
+    M2C_FIELD(arg0, f32 *, 8) = CharToFloat4(arg1 + 6);
     switch (arg2) {
     case 1:
-        M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg0, f32 *, 0) + (func_001B1F40(arg1 + 0xA) / 2.0f);
+        M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg0, f32 *, 0) + (CharToFloat2(arg1 + 0xA) / 2.0f);
         break;
     case 2:
-        M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg0, f32 *, 0) - (func_001B1F40(arg1 + 0xA) / 2.0f);
+        M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg0, f32 *, 0) - (CharToFloat2(arg1 + 0xA) / 2.0f);
         break;
     case 3:
-        M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg0, f32 *, 8) - (func_001B1F40(arg1 + 0xA) / 2.0f);
+        M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg0, f32 *, 8) - (CharToFloat2(arg1 + 0xA) / 2.0f);
         break;
     case 4:
-        M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg0, f32 *, 8) + (func_001B1F40(arg1 + 0xA) / 2.0f);
+        M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg0, f32 *, 8) + (CharToFloat2(arg1 + 0xA) / 2.0f);
         break;
     case 5:
-        M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg0, f32 *, 0) + (func_001B1F40(arg1 + 0xA) / 2.0f);
-        M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg0, f32 *, 8) + (func_001B1F40(arg1 + 0xC) / 2.0f);
+        M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg0, f32 *, 0) + (CharToFloat2(arg1 + 0xA) / 2.0f);
+        M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(arg0, f32 *, 8) + (CharToFloat2(arg1 + 0xC) / 2.0f);
         break;
     }
     if (!(M2C_FIELD(arg0, f32 *, 4) <= 45000.0f)) {

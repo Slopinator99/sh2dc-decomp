@@ -1,7 +1,7 @@
 /* shCharacterSetPosAfterDemo (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 #include "common.h"
 
-void func_00120FB0(void *p, void *v, float f) {
+void shCharacterSetPosAfterDemo(void *p, void *v, float f) {
     float t;
 
     t = F32(v, 0);

@@ -5,14 +5,14 @@ typedef struct N {
     int wE4;
 } N;
 
-void func_00100A50(N *, N *, char *);
+void shCharacterAnimePartsControl(N *, N *, char *);
 
-int func_0011EA20(N *a0) {
+int shCharacterKneeAngleExec(N *a0) {
     N *p;
 
     for (p = a0->next; p != 0; p = p->next) {
         if (p->wE4 == 0) {
-            func_00100A50(a0, p, (char *)a0 + 0x60);
+            shCharacterAnimePartsControl(a0, p, (char *)a0 + 0x60);
         }
     }
     return 0;

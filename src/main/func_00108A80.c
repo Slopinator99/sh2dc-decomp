@@ -1,16 +1,16 @@
 /* CFLAGS: -O0 */
 /* PlayerDamageMotionNo (src/Chacter/m3_play.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175220(void);
-asm void func_00108A80(void) {
+void shAtan2(void);
+asm void PlayerDamageMotionNo(void) {
     addiu $sp, $sp, -320
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s2, $a0, $zero
-    .word 0x3C02002D /* lui $v0, %hi(D_002D1A60) */
-    .word 0x24451A60 /* addiu $a1, $v0, %lo(D_002D1A60) */
+    .word 0x3C02002D /* lui $v0, %hi(pjames_stage_anim) */
+    .word 0x24451A60 /* addiu $a1, $v0, %lo(pjames_stage_anim) */
     addiu $a0, $sp, 0x40
     addiu $v1, $zero, 0xF
     lq $v0, 0x0($a1)
@@ -48,7 +48,7 @@ asm void func_00108A80(void) {
     sqc2 $vf4, 0x0($v1)
     lwc1 $f12, 0x138($sp)
     lwc1 $f13, 0x130($sp)
-    jal func_00175220
+    jal shAtan2
     nop
     lwc1 $f1, 0x34($s2)
     sub.s $f1, $f0, $f1

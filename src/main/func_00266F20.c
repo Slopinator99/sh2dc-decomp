@@ -1,6 +1,6 @@
 /* fogMakePacket2 (src/Fog/fog_blow.c, beta debug symbols, gap) */
-void func_001768B0(void);
-asm void func_00266F20(void) {
+void spkSetOTPacketS_asm(void);
+asm void fogMakePacket2(void) {
     addiu $sp, $sp, -0x40
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -17,8 +17,8 @@ asm void func_00266F20(void) {
     nop
     .word 0x100000F3 /* b .L00267328 */
     nop
-    .word 0x3C09005B /* lui $t1, %hi(D_005B0110) */
-    .word 0x252B0110 /* addiu $t3, $t1, %lo(D_005B0110) */
+    .word 0x3C09005B /* lui $t1, %hi(fwork2) */
+    .word 0x252B0110 /* addiu $t3, $t1, %lo(fwork2) */
     andi $s1, $t2, 0x4
     .word 0x3C09005C /* lui $t1, %hi(D_005BA400) */
     .word 0x2532A400 /* addiu $s2, $t1, %lo(D_005BA400) */
@@ -253,7 +253,7 @@ asm void func_00266F20(void) {
     addu $t4, $t4, $t7
     addiu $t7, $zero, 0x1
     qmfc2.ni $t6, $vf11
-    jal func_001768B0
+    jal spkSetOTPacketS_asm
     sw $t4, 0x0($s2)
     addiu $t2, $t2, 0x90
     addi $t0, $t0, 0x1

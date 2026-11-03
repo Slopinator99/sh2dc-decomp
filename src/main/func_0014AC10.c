@@ -4,7 +4,7 @@
 extern int D_0058B2D8;
 extern char D_00588F10[];
 
-void func_0014AC10(int a, int b, float c, float d) {
+void enSoundSetQueue(int a, int b, float c, float d) {
     int i = D_0058B2D8;
     char *e;
     if (i < 8) {

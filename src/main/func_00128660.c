@@ -6,6 +6,6 @@ typedef struct S {
 
 S *func_001281A0(void);
 
-void func_00128660(int a0, int a1) {
+void sh_Set_DrawEnvLightData(int a0, int a1) {
     func_001281A0()->w1C = a1;
 }

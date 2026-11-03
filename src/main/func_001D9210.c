@@ -2,9 +2,9 @@
 /* DeleteEnemyWorkOut (src/Event/chara_admin.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01137BB0[];
-void func_001D16A0(void);
-void func_001D1790(void);
-asm void func_001D9210(void) {
+void shCharacter_Manage_Delete(void);
+void shCharacter_Manage_GetCharacterList(void);
+asm void DeleteEnemyWorkOut(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -14,7 +14,7 @@ asm void func_001D9210(void) {
     paddub $s0, $zero, $zero
     lui $v0, (0x467A0000 >> 16)
     mtc1 $v0, $f20
-    jal func_001D1790
+    jal shCharacter_Manage_GetCharacterList
     nop
     .word 0x1000002A /* b .L001D92E8 */
     nop
@@ -82,7 +82,7 @@ asm void func_001D9210(void) {
     paddub $a0, $s0, $zero
     paddub $a1, $zero, $zero
     paddub $a2, $zero, $zero
-    jal func_001D16A0
+    jal shCharacter_Manage_Delete
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)

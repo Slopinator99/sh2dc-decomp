@@ -1,6 +1,6 @@
 /* shAtan_asm (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_00175250(void) {
+asm void shAtan_asm(void) {
     addiu $sp, $sp, -48
     sq $t0, 0x0($sp)
     qmfc2.ni $t0, $vf4

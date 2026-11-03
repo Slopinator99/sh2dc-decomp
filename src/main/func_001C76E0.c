@@ -1,16 +1,16 @@
 /* shSifSyncIop (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 extern void func_001C71E0();
-extern void func_001C7260();
+extern void WaitCmd();
 extern int func_002B1130();
-extern void func_001C72D0();
-extern void func_001C7220();
+extern void SignalCmd();
+extern void SignalExec();
 
-int func_001C76E0(void) {
+int shSifSyncIop(void) {
     int t0;
     func_001C71E0();
-    func_001C7260();
+    WaitCmd();
     t0 = func_002B1130();
-    func_001C72D0();
-    func_001C7220();
+    SignalCmd();
+    SignalExec();
     return t0;
 }

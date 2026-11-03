@@ -7,10 +7,10 @@ typedef struct B {
     char pad[0x20];
     C *c;
 } B;
-extern void func_00124E80(void *, int);
+extern void shBattleAttackHitCheckToHuman(void *, int);
 
-int func_00145750(B *p, int a) {
+int enAttackCheckHug(B *p, int a) {
     int b = a & 0xFFFF;
-    func_00124E80(p->c, b);
+    shBattleAttackHitCheckToHuman(p->c, b);
     return p->c->r;
 }

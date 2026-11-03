@@ -2,8 +2,8 @@
 /* clCheckCrossLine2BoxXZ (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2C00[];
-void func_0013B360(void);
-asm void func_0013B120(void) {
+void clCheckCrossLine2LineXZ(void);
+asm void clCheckCrossLine2BoxXZ(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
@@ -124,7 +124,7 @@ asm void func_0013B120(void) {
     addu $a3, $s3, $v0
     paddub $a0, $s2, $zero
     paddub $a1, $s1, $zero
-    jal func_0013B360
+    jal clCheckCrossLine2LineXZ
     nop
     .word 0x10400004 /* beqz $v0, .L0013B320 */
     nop

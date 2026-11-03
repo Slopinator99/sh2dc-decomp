@@ -1,11 +1,11 @@
 /* d1sGetCurCmdId (src/Multi_thr/dma/dma1serv.c, beta debug symbols, exact) */
-extern int D_0104CAA0;
-extern int func_00191250(int);
+extern int d1sCmdWorkP;
+extern int CmdQueueGetCurrentCommandId(int);
 
-int func_0018F010(void) {
+int d1sGetCurCmdId(void) {
     int r = -1;
-    if (D_0104CAA0 != 0) {
-        r = func_00191250(D_0104CAA0);
+    if (d1sCmdWorkP != 0) {
+        r = CmdQueueGetCurrentCommandId(d1sCmdWorkP);
     }
     return r;
 }

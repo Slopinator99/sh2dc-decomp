@@ -1,15 +1,15 @@
 /* CFLAGS: -O0 */
 /* enSetPath (src/Enemy/en_common.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001461D0(void);
-void func_00148F60(void);
-void func_001751B0(void);
-void func_00175200(void);
-void func_001755A0(void);
-void func_001758C0(void);
-void func_00206950(void);
+void enCalcAngleDifference(void);
+void enCheckPath(void);
+void shAngleRegulate(void);
+void shAtanV(void);
+void shSinCosV_Scale(void);
+void shSway1f(void);
+void shGetDF(void);
 void func_002C1C60(void);
-asm void func_001486C0(void) {
+asm void enSetPath(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x60($sp)
     sq $s3, 0x50($sp)
@@ -32,7 +32,7 @@ asm void func_001486C0(void) {
     lwc1 $f0, 0x8($a3)
     sd $v0, 0x0($v1)
     swc1 $f0, 0x8($v1)
-    jal func_00148F60
+    jal enCheckPath
     nop
     mov.s $f20, $f0
     addiu $a0, $sp, 0x70
@@ -40,7 +40,7 @@ asm void func_001486C0(void) {
     lqc2 $vf5, 0x0($s2)
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a0)
-    jal func_00175200
+    jal shAtanV
     nop
     mov.s $f21, $f0
     mtc1 $zero, $f0
@@ -61,7 +61,7 @@ asm void func_001486C0(void) {
     lh $v0, 0xE($s0)
     .word 0x1840000B /* blez $v0, .L001487B4 */
     nop
-    jal func_00206950
+    jal shGetDF
     nop
     dsll32 $v1, $v0, 16
     dsra32 $v1, $v1, 16
@@ -96,7 +96,7 @@ asm void func_001486C0(void) {
     addiu $a0, $sp, 0x70
     mov.s $f12, $f22
     mov.s $f13, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x70
     lqc2 $vf4, 0x0($s2)
@@ -105,7 +105,7 @@ asm void func_001486C0(void) {
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s3, $zero
     paddub $a2, $s2, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mov.s $f23, $f0
     lui $v0, (0x3E860A92 >> 16)
@@ -116,7 +116,7 @@ asm void func_001486C0(void) {
     addiu $a0, $sp, 0x70
     mov.s $f12, $f24
     mov.s $f13, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x70
     lqc2 $vf4, 0x0($s2)
@@ -125,7 +125,7 @@ asm void func_001486C0(void) {
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s3, $zero
     paddub $a2, $s2, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mtc1 $zero, $f1
     nop
@@ -191,7 +191,7 @@ asm void func_001486C0(void) {
     nop
     lwc1 $f0, 0x0($s0)
     sub.s $f12, $f21, $f0
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     mov.s $f24, $f0
     mtc1 $zero, $f0
@@ -241,7 +241,7 @@ asm void func_001486C0(void) {
     addiu $a0, $sp, 0x70
     mov.s $f12, $f22
     mov.s $f13, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x70
     lqc2 $vf4, 0x0($s2)
@@ -250,7 +250,7 @@ asm void func_001486C0(void) {
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s3, $zero
     paddub $a2, $s2, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mov.s $f23, $f0
     mtc1 $zero, $f0
@@ -277,7 +277,7 @@ asm void func_001486C0(void) {
     mtc1 $v0, $f13
     lui $v0, (0xBF000000 >> 16)
     mtc1 $v0, $f12
-    jal func_001758C0
+    jal shSway1f
     nop
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f1
@@ -292,7 +292,7 @@ asm void func_001486C0(void) {
     addiu $a0, $sp, 0x70
     mov.s $f12, $f21
     mov.s $f13, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x70
     lqc2 $vf4, 0x0($s2)
@@ -301,7 +301,7 @@ asm void func_001486C0(void) {
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s3, $zero
     paddub $a2, $s2, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mtc1 $zero, $f1
     nop
@@ -362,7 +362,7 @@ asm void func_001486C0(void) {
     addiu $a0, $sp, 0x70
     mov.s $f12, $f24
     mov.s $f13, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x70
     lqc2 $vf4, 0x0($s2)
@@ -371,7 +371,7 @@ asm void func_001486C0(void) {
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s3, $zero
     paddub $a2, $s2, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mtc1 $zero, $f1
     nop
@@ -435,7 +435,7 @@ asm void func_001486C0(void) {
     lwc1 $f21, 0x4($s0)
     mov.s $f12, $f21
     lwc1 $f13, 0x0($s0)
-    jal func_001461D0
+    jal enCalcAngleDifference
     nop
     lui $v0, (0x3E860A92 >> 16)
     ori $v0, $v0, (0x3E860A92 & 0xFFFF)
@@ -461,7 +461,7 @@ asm void func_001486C0(void) {
     addiu $a0, $sp, 0x70
     mov.s $f12, $f22
     mov.s $f13, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x70
     lqc2 $vf4, 0x0($s2)
@@ -470,7 +470,7 @@ asm void func_001486C0(void) {
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s3, $zero
     paddub $a2, $s2, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mov.s $f23, $f0
     lui $v0, (0x3E860A92 >> 16)
@@ -484,7 +484,7 @@ asm void func_001486C0(void) {
     addiu $a0, $sp, 0x70
     mov.s $f12, $f24
     mov.s $f13, $f20
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     addiu $a1, $sp, 0x70
     lqc2 $vf4, 0x0($s2)
@@ -493,7 +493,7 @@ asm void func_001486C0(void) {
     sqc2 $vf4, 0x0($a1)
     paddub $a0, $s3, $zero
     paddub $a2, $s2, $zero
-    jal func_00148F60
+    jal enCheckPath
     nop
     mtc1 $zero, $f1
     nop
@@ -545,7 +545,7 @@ asm void func_001486C0(void) {
     addiu $s1, $zero, -1
     sb $s1, 0xC($s0)
     mov.s $f12, $f21
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x4($s0)
     addiu $v0, $zero, 0x1

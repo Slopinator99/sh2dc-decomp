@@ -1,6 +1,6 @@
 /* enSetBlur (src/Enemy/en_common.c, beta debug symbols, exact) */
-extern void func_001815C0(int);
+extern void sh2gfw_Set_FilterBlur(int);
 
-void func_0014AB10(void) {
-    func_001815C0(0x60);
+void enSetBlur(void) {
+    sh2gfw_Set_FilterBlur(0x60);
 }

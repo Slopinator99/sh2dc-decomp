@@ -1,10 +1,10 @@
 /* HH_ClassWrapper_Matrix_Group_Update (src/Effect2/hh_class_wrapper.c, beta debug symbols, exact) */
-void func_0025AC40(void);
-void func_0025AD40(void);
-void func_0025AE40(void);
+void ViewFrustum_Primitive_ClipMatrix_Create(void);
+void ViewFrustum_BoundingBox_ClipMatrix_Create(void);
+void AlwaysFront_WorldView_Matrix_Create(void);
 
-void func_0025B0F0(void) {
-    func_0025AC40();
-    func_0025AD40();
-    func_0025AE40();
+void HH_ClassWrapper_Matrix_Group_Update(void) {
+    ViewFrustum_Primitive_ClipMatrix_Create();
+    ViewFrustum_BoundingBox_ClipMatrix_Create();
+    AlwaysFront_WorldView_Matrix_Create();
 }

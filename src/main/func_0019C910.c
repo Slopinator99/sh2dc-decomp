@@ -2,7 +2,7 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002E2A70[];
 void func_0019C96C(void);
-asm void func_0019C910(void) {
+asm void vbNormalizeRadianAngle(void) {
     la $t0, D_002E2A70
     lwc1 $f1, 0x0($t0)
     lqc2 $vf2, 0x0($t0)

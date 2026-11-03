@@ -2,7 +2,7 @@
 /* LoadBgEventListCnt (src/LoadBg/loadbg_event.c, beta debug symbols, align) */
 extern int D_01234730[];
 
-int func_00285790(void) {
+int LoadBgEventListCnt(void) {
     int *p;
     int i;
     p = D_01234730;

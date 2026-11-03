@@ -1,7 +1,7 @@
 /* InitScissorPlane (src/GFW/gfw_test/sh2gfw_util.c, beta debug symbols, exact) */
 #include "common.h"
 
-void func_0017AB00(void *p) {
+void InitScissorPlane(void *p) {
     S32(p, 0x30) = 0x6;
     S32(p, 0x4) = 0x820;
     S32(p, 0x0) = 0x12;

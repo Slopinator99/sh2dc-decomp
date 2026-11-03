@@ -5,12 +5,12 @@ extern char D_0039F5A0[];
 extern char D_003C96F0[];
 extern char D_003C9720[];
 extern char D_003C9750[];
-int func_00188E70();
-int func_00188F70();
-int func_001D1B60();
+int sh2gfw_Set_BlockLocal();
+int sh2gfw_Delete_BlockLocal();
+int verbose();
 int func_001EA410();
 
-int func_00265270(int a0, int a1) {
+int loadBgMAP_BlockInit(int a0, int a1) {
     int a2;
     int s0;
     int s1;
@@ -36,8 +36,8 @@ int func_00265270(int a0, int a1) {
     if (t2 == 0) goto L00265308;
     if (v1 == 0) goto L00265308;
     if (v0 <= 0) goto L00265308;
-    c1 = func_00188E70(a0, v1, s0);
-    c2 = func_001D1B60(1, D_003C96F0, s0);
+    c1 = sh2gfw_Set_BlockLocal(a0, v1, s0);
+    c2 = verbose(1, D_003C96F0, s0);
     goto L0026531C;
 L00265308:
     c3 = func_001EA410(D_003C9720, s0);
@@ -45,8 +45,8 @@ L0026531C:
     v0 = 1;
     goto L00265350;
 L00265328:
-    c4 = func_001D1B60(1, D_003C9750, s0);
-    c5 = func_00188F70(s1);
+    c4 = verbose(1, D_003C9750, s0);
+    c5 = sh2gfw_Delete_BlockLocal(s1);
     v0 = 1;
 L00265350:
     return v0;

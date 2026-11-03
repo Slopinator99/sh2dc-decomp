@@ -2,9 +2,9 @@
 /* fogSetWall (src/Fog/fog.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005A4590[];
-void func_00175990(void);
-void func_001759D0(void);
-asm void func_001700E0(void) {
+void shCreateNormal(void);
+void shSetMiniMaxN(void);
+asm void fogSetWall(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s1, 0x10($sp)
@@ -25,7 +25,7 @@ asm void func_001700E0(void) {
     addiu $a1, $s1, 0x30
     paddub $a2, $s0, $zero
     addiu $a3, $zero, 0x4
-    jal func_001759D0
+    jal shSetMiniMaxN
     nop
     lwc1 $f0, 0x20($s1)
     lui $v0, (0x41200000 >> 16)
@@ -74,7 +74,7 @@ asm void func_001700E0(void) {
     paddub $a1, $s0, $zero
     addiu $a2, $s0, 0x10
     addiu $a3, $s0, 0x20
-    jal func_00175990
+    jal shCreateNormal
     nop
     lq $ra, 0x20($sp)
     lq $s1, 0x10($sp)

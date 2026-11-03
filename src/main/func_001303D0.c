@@ -3,6 +3,6 @@
 
 extern void *D_004BFF00;
 
-int func_001303D0(void) {
+int CharacterOt_IsEmpty(void) {
     return S32(D_004BFF00, 0x830) == S32(D_004BFF00, 0x834);
 }

@@ -1,13 +1,13 @@
 /* CFLAGS: -O0 */
 /* vbSetRefView (src/view/vb_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00175440(void);
-void func_001754F0(void);
-void func_00175D00(void);
-void func_0019C340(void);
-void func_0019C3A0(void);
-void func_0019C9D0(void);
-asm void func_0019C530(void) {
+void shSinF(void);
+void shCosF(void);
+void shMulMatrix(void);
+void vbSetWorldScreenMatrix(void);
+void vbGetLw(void);
+void vbApplyMatrixWithoutTr(void);
+asm void vbSetRefView(void) {
     addiu $sp, $sp, -272
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -81,11 +81,11 @@ asm void func_0019C530(void) {
     sqc2 $vf5, 0x10($v0)
     sqc2 $vf6, 0x0($v0)
     mov.s $f12, $f21
-    jal func_001754F0
+    jal shCosF
     nop
     swc1 $f0, 0x70($sp)
     mov.s $f12, $f21
-    jal func_00175440
+    jal shSinF
     nop
     swc1 $f0, 0x80($sp)
     lui $v0, (0xBF800000 >> 16)
@@ -98,7 +98,7 @@ asm void func_0019C530(void) {
     addiu $a0, $sp, 0xB0
     addiu $a1, $sp, 0x30
     addiu $a2, $sp, 0x70
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $a2, $sp, 0x30
     vsub.xyzw $vf5, $vf0, $vf0
@@ -125,7 +125,7 @@ asm void func_0019C530(void) {
     swc1 $f0, 0x54($sp)
     addiu $a0, $sp, 0x70
     addiu $a1, $sp, 0xB0
-    jal func_00175D00
+    jal shMulMatrix
     nop
     mtc1 $zero, $f0
     nop
@@ -159,7 +159,7 @@ asm void func_0019C530(void) {
     swc1 $f0, 0x58($sp)
     addiu $a0, $sp, 0xB0
     addiu $a1, $sp, 0x70
-    jal func_00175D00
+    jal shMulMatrix
     nop
     addiu $v1, $sp, 0x70
     addiu $v0, $sp, 0xB0
@@ -183,13 +183,13 @@ asm void func_0019C530(void) {
     sw $v0, 0xFC($sp)
     addiu $a0, $sp, 0xA0
     addiu $a1, $sp, 0x70
-    jal func_0019C9D0
+    jal vbApplyMatrixWithoutTr
     nop
     lw $a0, 0x24($s0)
     .word 0x1080002E /* beqz $a0, .L0019C8B4 */
     nop
     addiu $a1, $zero, 0x1
-    jal func_0019C3A0
+    jal vbGetLw
     nop
     lw $v0, 0x24($s0)
     addiu $v0, $v0, 0xB0
@@ -218,7 +218,7 @@ asm void func_0019C530(void) {
     sqc2 $vf4, 0x30($a1)
     addiu $a0, $sp, 0xB0
     addiu $a2, $sp, 0x70
-    jal func_00175D00
+    jal shMulMatrix
     nop
     .word 0x3C02010F /* lui $v0, %hi(D_010F6CD0) */
     .word 0x24436CD0 /* addiu $v1, $v0, %lo(D_010F6CD0) */
@@ -244,7 +244,7 @@ asm void func_0019C530(void) {
     lq $t7, 0x30($v0)
     sq $t6, 0x20($v1)
     sq $t7, 0x30($v1)
-    jal func_0019C340
+    jal vbSetWorldScreenMatrix
     nop
     addiu $v0, $zero, 0x1
     lq $ra, 0x20($sp)

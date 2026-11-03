@@ -1,6 +1,6 @@
 /* IsBrokenGlassEffectFinished (src/Effect/ef_broken_glass.c, beta debug symbols, exact) */
 
-int func_0013E650(char *a0, unsigned short a1)
+int IsBrokenGlassEffectFinished(char *a0, unsigned short a1)
 {
   int new_var;
   int r = 1;

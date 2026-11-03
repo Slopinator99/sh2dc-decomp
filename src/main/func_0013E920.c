@@ -13,21 +13,21 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0013E9A0();
-M2C_UNK func_00140890();
-M2C_UNK func_001409A0();
-M2C_UNK func_0019BED0();
+M2C_UNK EFCTInitEffectTask();
+M2C_UNK EfctInitHeap();
+M2C_UNK shEfctPkInit();
+M2C_UNK shTSKInitTaskList();
 extern M2C_UNK D_004D8EE0;
 extern M2C_UNK D_00558EE0;
 extern M2C_UNK D_00568EE0;
 
-void func_0013E920(void) {
-    func_0019BED0(&D_00568EE0, 0x20000);
+void EFCTInit(void) {
+    shTSKInitTaskList(&D_00568EE0, 0x20000);
     if (&D_004D8EE0 != NULL) {
-        func_00140890(&D_004D8EE0, 0x80000);
+        EfctInitHeap(&D_004D8EE0, 0x80000);
     }
     if (&D_00558EE0 != NULL) {
-        func_001409A0(&D_00558EE0);
+        shEfctPkInit(&D_00558EE0);
     }
-    func_0013E9A0();
+    EFCTInitEffectTask();
 }

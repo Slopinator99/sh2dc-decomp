@@ -1,11 +1,11 @@
 /* isAudioOK (src/movie/pss_main.c, beta debug symbols, exact) */
 extern int D_003A7E80;
-extern char D_01223380[];
-int func_0027E010();
+extern char audioDec[];
+int audioDecIsPreset();
 
-int func_00281490(void) {
+int isAudioOK(void) {
     if (D_003A7E80 != 0) {
-        return func_0027E010(D_01223380);
+        return audioDecIsPreset(audioDec);
     }
     return 1;
 }

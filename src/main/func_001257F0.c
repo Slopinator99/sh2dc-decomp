@@ -3,6 +3,6 @@
 
 extern void *D_003FF780;
 
-float func_001257F0(void) {
+float shBattleGetJamesHP(void) {
     return F32(D_003FF780, 0x164);
 }

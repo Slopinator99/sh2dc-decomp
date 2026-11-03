@@ -1,7 +1,7 @@
 /* enONICtrlGoPlayable (src/Enemy/en_oni.c, beta debug symbols, align) */
 
 
-void func_0020FE20(int a0) {
+void enONICtrlGoPlayable(int a0) {
     *(char *)(a0 + 1) = 1;
     *(char *)(a0 + 2) = 1;
     *(char *)(a0 + 3) = 0;

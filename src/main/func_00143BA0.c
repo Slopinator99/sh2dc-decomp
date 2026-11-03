@@ -8,15 +8,15 @@ typedef struct E {
     short pad;
 } E;
 
-extern E D_002D2CC0[];
+extern E EnBOSAnime[];
 
-void func_0014A8B0(S *, int);
-void func_00149FE0(S *, int, int);
+void enAnimeRestart(S *, int);
+void enAnimeSet(S *, int, int);
 
 void func_00143BA0(S *a0, int a1) {
     if (a1 == a0->b9) {
-        func_0014A8B0(a0, a1);
+        enAnimeRestart(a0, a1);
     } else {
-        func_00149FE0(a0, a1, D_002D2CC0[a1].h);
+        enAnimeSet(a0, a1, EnBOSAnime[a1].h);
     }
 }

@@ -4,7 +4,7 @@ extern int D_01222E84;
 extern int D_01222E88;
 extern int D_01222E8C;
 
-void func_00281A60(int a0, int a1, int a2) {
+void pssSetSubTitleData(int a0, int a1, int a2) {
     D_01222E80 = a2;
     D_01222E84 = 0;
     D_01222E88 = a0;

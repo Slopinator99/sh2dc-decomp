@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00181600();
-s32 func_0027D790();
-s32 func_0027D7E0();
+M2C_UNK sh2gfw_Set_PauseRetain();
+s32 MovieWaitReady();
+s32 MovieCheckSleep();
 extern u32 D_002D4AAC;
 extern s32 D_01101B88;
 extern s32 D_01101B8C;
@@ -24,9 +24,9 @@ extern s32 D_01101B94;
 extern s32 D_01101B98;
 extern s32 D_01101B9C;
 
-s32 func_001B7350(s32 arg0) {
-    if ((func_0027D7E0() == 0) && (func_0027D790() != 0) && (arg0 != 0) && ((D_002D4AAC % 3) == 1)) {
-        func_00181600();
+s32 EvSubMovieStart(s32 arg0) {
+    if ((MovieCheckSleep() == 0) && (MovieWaitReady() != 0) && (arg0 != 0) && ((D_002D4AAC % 3) == 1)) {
+        sh2gfw_Set_PauseRetain();
         D_01101B88 = 0xF;
         D_01101B8C = 0;
         D_01101B90 = 0;

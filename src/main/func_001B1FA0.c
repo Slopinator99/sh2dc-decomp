@@ -1,5 +1,5 @@
 /* CharToFloat4 (src/Event/event.c, beta debug symbols, exact) */
-float func_001B1FA0(char *a0) {
+float CharToFloat4(char *a0) {
     char b[4];
 
     b[0] = a0[0];

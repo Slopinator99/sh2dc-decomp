@@ -13,28 +13,28 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001A6890();
-M2C_UNK func_001C8C00();
+M2C_UNK Vcallback_test();
+M2C_UNK shSyncVStart();
 M2C_UNK func_001E9DF0();
 M2C_UNK func_001EA040();
-M2C_UNK func_001EAEC0();
-s32 func_001F1ED0();
-M2C_UNK func_001F2020();
+M2C_UNK shMtIncVStartCount();
+s32 dbFlowCheck();
+M2C_UNK dbFlowCheckSleepTime();
 s32 func_002A8F10();
 s32 func_002A9060();
 extern s32 D_0036EBF0;
 extern s64 D_011812D8;
 
-void func_001EAEF0(s32 arg0) {
+void ThreadVbs(s32 arg0) {
     if (arg0 != -1) {
         func_001E9DF0(func_002A9060());
     }
     func_001EA040(D_0036EBF0);
     D_011812D8 = 0;
 loop_3:
-    func_001C8C00(0);
-    func_001EAEC0();
-    func_001F2020(func_001F1ED0());
-    func_001A6890(func_002A8F10());
+    shSyncVStart(0);
+    shMtIncVStartCount();
+    dbFlowCheckSleepTime(dbFlowCheck());
+    Vcallback_test(func_002A8F10());
     goto loop_3;
 }

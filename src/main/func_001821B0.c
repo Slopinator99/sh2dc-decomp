@@ -1,7 +1,7 @@
 /* sh2gfw_Get_pMD (src/GFW/sh2gfw_Init_ModelDrawData.c, beta debug symbols, exact) */
 extern char D_0064FE30[];
 
-char *func_001821B0(int a0) {
+char *sh2gfw_Get_pMD(int a0) {
     int i;
 
     for (i = 0; i < 0x34; i++) {

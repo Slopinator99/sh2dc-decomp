@@ -6,7 +6,7 @@ typedef struct {
     unsigned char b;
 } Obj;
 
-void func_00113180(Obj *o) {
+void PlayerRequestAttackFinish(Obj *o) {
     int v = o->a;
 
     if (v != 0 && o->b == 0) {

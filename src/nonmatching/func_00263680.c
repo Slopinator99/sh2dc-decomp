@@ -1,10 +1,10 @@
-void func_00262370();
-void func_00262A10();
+void loadBg2x2_SetRequest();
+void loadBg2x2_CheckRequest();
 
-void func_00263680(int *a0) {
+void loadBgAll_2x2CheckRequest(int *a0) {
     int v;
-    func_00262370(&v);
-    func_00262A10();
+    loadBg2x2_SetRequest(&v);
+    loadBg2x2_CheckRequest();
     if (a0 != 0) {
         *a0 = v;
     }

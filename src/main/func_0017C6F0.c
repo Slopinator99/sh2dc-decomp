@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern char D_002D6EA4;
+extern char Noise_Packet;
 
 void func_0017C6F0(void) {
-    D_002D6EA4 = 1;
+    Noise_Packet = 1;
 }

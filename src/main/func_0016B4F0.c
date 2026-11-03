@@ -1,25 +1,25 @@
 /* enTYUCtrlOnWall (src/Enemy/en_tyu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_001451B0(void);
+void enCheckDamage(void);
 void func_00145A10(void);
-void func_00146040(void);
-void func_00146280(void);
-void func_00147170(void);
-void func_0016C0B0(void);
-void func_0016C790(void);
-void func_0016C7F0(void);
-void func_0016D020(void);
+void enFlagSetRotFloor(void);
+void enMakeRotVector(void);
+void enMoveAngle(void);
+void enTYUSetPathV(void);
+void enTYUCheckNormal(void);
+void enTYUCheckNearWall(void);
+void enTYUCheckUnderWall(void);
 void func_0016D3C0(void);
-void func_0016D440(void);
-void func_0016D5C0(void);
-void func_001751B0(void);
-void func_001755A0(void);
-asm void func_0016B4F0(void) {
+void enTYUGetSpeed(void);
+void enTYUSoundMove(void);
+void shAngleRegulate(void);
+void shSinCosV_Scale(void);
+asm void enTYUCtrlOnWall(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    jal func_001451B0
+    jal enCheckDamage
     nop
     .word 0x10400008 /* beqz $v0, .L0016B52C */
     nop
@@ -38,7 +38,7 @@ asm void func_0016B4F0(void) {
     jal func_0016D3C0
     nop
     paddub $a0, $s0, $zero
-    jal func_0016C7F0
+    jal enTYUCheckNearWall
     nop
     .word 0x1440000B /* bnez $v0, .L0016B584 */
     nop
@@ -57,7 +57,7 @@ asm void func_0016B4F0(void) {
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
     paddub $a0, $s0, $zero
-    jal func_0016C0B0
+    jal enTYUSetPathV
     nop
     lwc1 $f1, 0x2C($s0)
     lui $v0, (0x437A0000 >> 16)
@@ -73,7 +73,7 @@ asm void func_0016B4F0(void) {
     nop
     .word 0x3C020059 /* lui $v0, %hi(D_0058B310) */
     .word 0x2444B310 /* addiu $a0, $v0, %lo(D_0058B310) */
-    jal func_0016C790
+    jal enTYUCheckNormal
     nop
     .word 0x10400036 /* beqz $v0, .L0016B6BC */
     nop
@@ -92,7 +92,7 @@ asm void func_0016B4F0(void) {
     mtc1 $v0, $f0
     nop
     sub.s $f12, $f0, $f1
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     lw $v0, 0x20($s0)
     swc1 $f0, 0x34($v0)
@@ -103,7 +103,7 @@ asm void func_0016B4F0(void) {
     lw $v0, 0x20($s0)
     sw $zero, 0x38($v0)
     paddub $a0, $s0, $zero
-    jal func_00146040
+    jal enFlagSetRotFloor
     nop
     addiu $v0, $zero, 0x2
     sb $v0, 0x4($s0)
@@ -114,7 +114,7 @@ asm void func_0016B4F0(void) {
     lw $v0, 0x20($s0)
     addiu $a0, $sp, 0x20
     lwc1 $f12, 0x34($v0)
-    jal func_001755A0
+    jal shSinCosV_Scale
     nop
     lw $v1, 0x20($s0)
     addiu $a1, $v1, 0x20
@@ -152,7 +152,7 @@ asm void func_0016B4F0(void) {
     ori $v0, $v0, (0x3DB2B8C2 & 0xFFFF)
     mtc1 $v0, $f12
     addiu $a0, $s0, 0x24
-    jal func_00147170
+    jal enMoveAngle
     nop
     paddub $a0, $s0, $zero
     jal func_00145A10
@@ -175,19 +175,19 @@ asm void func_0016B4F0(void) {
     lwc1 $f0, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x34($v0)
-    jal func_0016D440
+    jal enTYUGetSpeed
     nop
     lw $v0, 0x20($s0)
     addiu $a1, $v0, 0x30
     addiu $a0, $s0, 0x40
     mov.s $f12, $f0
-    jal func_00146280
+    jal enMakeRotVector
     nop
     paddub $a0, $s0, $zero
-    jal func_0016D5C0
+    jal enTYUSoundMove
     nop
     paddub $a0, $s0, $zero
-    jal func_0016D020
+    jal enTYUCheckUnderWall
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

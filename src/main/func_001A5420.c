@@ -2,8 +2,8 @@
 /* vcMakeHeroHeadPos (src/view/vc_util.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0120D970[];
-void func_0019C9D0(void);
-asm void func_001A5420(void) {
+void vbApplyMatrixWithoutTr(void);
+asm void vcMakeHeroHeadPos(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
@@ -23,7 +23,7 @@ asm void func_001A5420(void) {
     lui $v0, (0xC2480000 >> 16)
     sw $v0, 0x64($sp)
     paddub $a2, $a0, $zero
-    jal func_0019C9D0
+    jal vbApplyMatrixWithoutTr
     nop
     addiu $a0, $sp, 0x60
     addiu $v1, $sp, 0x50

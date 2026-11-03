@@ -1,18 +1,18 @@
 /* enARMAnimeExec (src/Enemy/en_arm.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00149790(void);
-void func_0014A1F0(void);
-void func_0014AB90(void);
-void func_00223D70(void);
-asm void func_00223B90(void) {
+void enCheckFloor(void);
+void enAnimeExec(void);
+void enSoundCall(void);
+void enARMGetHandPos(void);
+asm void enARMAnimeExec(void) {
     addiu $sp, $sp, -48
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    .word 0x3C020037 /* lui $v0, %hi(D_00376EA0) */
-    .word 0x24456EA0 /* addiu $a1, $v0, %lo(D_00376EA0) */
+    .word 0x3C020037 /* lui $v0, %hi(EnARMAnime) */
+    .word 0x24456EA0 /* addiu $a1, $v0, %lo(EnARMAnime) */
     addiu $a2, $zero, 0x1483
-    jal func_0014A1F0
+    jal enAnimeExec
     nop
     lb $a0, 0x9($s0)
     slti $v1, $a0, 0x2
@@ -52,7 +52,7 @@ asm void func_00223B90(void) {
     xori $a2, $v0, 0x1
     addiu $a0, $sp, 0x20
     paddub $a1, $s0, $zero
-    jal func_00223D70
+    jal enARMGetHandPos
     nop
     lw $v0, 0x20($s0)
     addiu $v0, $v0, 0x20
@@ -64,7 +64,7 @@ asm void func_00223B90(void) {
     lw $v0, 0x20($s0)
     lwc1 $f0, 0x24($v0)
     swc1 $f0, 0x24($sp)
-    jal func_00149790
+    jal enCheckFloor
     nop
     addiu $v1, $zero, 0x2
     .word 0x10430003 /* beq $v0, $v1, .L00223C98 */
@@ -76,7 +76,7 @@ asm void func_00223B90(void) {
     mtc1 $v0, $f12
     addiu $a0, $zero, 0x2FDA
     addiu $a1, $sp, 0x20
-    jal func_0014AB90
+    jal enSoundCall
     nop
     .word 0x10000008 /* b .L00223CD8 */
     nop
@@ -85,7 +85,7 @@ asm void func_00223B90(void) {
     mtc1 $v0, $f12
     addiu $a0, $zero, 0x2FDB
     addiu $a1, $sp, 0x20
-    jal func_0014AB90
+    jal enSoundCall
     nop
     lw $a0, 0x14($s0)
     addiu $v1, $zero, -1

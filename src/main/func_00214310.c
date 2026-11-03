@@ -4,7 +4,7 @@ extern void func_002A9060(int);
 extern int func_002BD200();
 extern void func_001E9DF0(int);
 
-int func_00214310(void) {
+int ps2ScfGetTimeNotation(void) {
     int t0;
     func_002A9060(D_00374720);
     t0 = func_002BD200();

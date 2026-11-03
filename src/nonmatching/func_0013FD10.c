@@ -1,14 +1,14 @@
 #include "common.h"
 
-void *func_00140A10();
-void func_001400B0(void *, int);
-void func_0013FD70(void *, void *);
-void func_00140A60();
+void *shEfctPkTaskHead();
+void EFCTSetAlphaEnvironment(void *, int);
+void EFCTMakePacket(void *, void *);
+void shEfctPkTaskTail();
 
-void func_0013FD10(void *p) {
-    void *q = func_00140A10();
+void DrawPrimitive(void *p) {
+    void *q = shEfctPkTaskHead();
 
-    func_001400B0(q, S16(p, 4));
-    func_0013FD70(p, q);
-    func_00140A60();
+    EFCTSetAlphaEnvironment(q, S16(p, 4));
+    EFCTMakePacket(p, q);
+    shEfctPkTaskTail();
 }

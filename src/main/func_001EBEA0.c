@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001EC060();
-s32 func_00243D40();
+M2C_UNK PlayingInfoHotInit();
+s32 sh2ScfGetDefaultLanguage();
 extern s8 D_012361E1;
 extern s8 D_012361E3;
 extern s8 D_012361E4;
@@ -30,7 +30,7 @@ extern s8 D_0123625A;
 extern s8 D_0123625B;
 extern s8 D_0123625C;
 extern s8 D_0123625D;
-extern s8 D_0123625E;
+extern s8 cursor_adr;
 extern s8 D_0123625F;
 extern s8 D_01236260;
 extern s8 D_01236261;
@@ -45,7 +45,7 @@ extern s8 D_01236269;
 extern s8 D_0123626A;
 extern s8 D_0123626B;
 
-void func_001EBEA0(void) {
+void PlayingInfoColdInit(void) {
     u32 temp_a0;
 
     D_012361E1 = 0;
@@ -64,7 +64,7 @@ void func_001EBEA0(void) {
     D_0123625B = 0;
     D_0123625C = 0xF;
     D_0123625D = 0xF;
-    D_0123625E = 0;
+    cursor_adr = 0;
     D_0123625F = 0;
     D_01236260 = 0;
     D_01236261 = 0;
@@ -75,7 +75,7 @@ void func_001EBEA0(void) {
     D_01236269 = 0;
     D_0123626A = 0;
     D_0123626B = 1;
-    temp_a0 = func_00243D40(2) & 0xFF;
+    temp_a0 = sh2ScfGetDefaultLanguage(2) & 0xFF;
     switch (temp_a0) {
     case 0:
         D_01236266 = 0;
@@ -97,5 +97,5 @@ void func_001EBEA0(void) {
         break;
     }
     D_01236267 = 1;
-    func_001EC060(temp_a0);
+    PlayingInfoHotInit(temp_a0);
 }

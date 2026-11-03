@@ -5,10 +5,10 @@ typedef struct F5 {
 
 extern F5 D_002D3480;
 
-int func_00144AD0();
+int enGetMode();
 
-float func_00152740(void) {
+float enEDBGetAimingSpeed(void) {
     F5 t = D_002D3480;
 
-    return 0.05235987901687622f * t.f[func_00144AD0()];
+    return 0.05235987901687622f * t.f[enGetMode()];
 }

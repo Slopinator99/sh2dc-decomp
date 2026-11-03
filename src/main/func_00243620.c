@@ -1,6 +1,6 @@
 /* shCharacterExtGameData (src/Chacter/chara_saveinfo.c, beta debug symbols, exact) */
-void func_001D18D0(void);
+void shCharacter_Manage_Create_After_MC_Load(void);
 
-void func_00243620(void) {
-    func_001D18D0();
+void shCharacterExtGameData(void) {
+    shCharacter_Manage_Create_After_MC_Load();
 }

@@ -1,4 +1,4 @@
-float func_001B1F40(char *a0) {
+float CharToFloat2(char *a0) {
     int i;
     char *q;
     int s;

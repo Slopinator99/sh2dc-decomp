@@ -4,18 +4,18 @@ extern void *D_0113683C[4];
 extern char D_0113684C[];
 extern char D_01136854[];
 
-void func_001A8820(void *, void *);
-void func_001A8CA0(void *, void *);
+void sh2shd_make_reftag_pool_outdoor_for_parallel(void *, void *);
+void sh2shd_add_outdoor_to_kick_packet(void *, void *);
 
-void func_001AC4A0(void) {
+void make_bg_reftag_pool_and_kick_packet_for_parallel(void) {
     int i;
 
     for (i = 0; i < 4; i++) {
         void **q = &D_0113683C[i];
 
         if (*q != 0 && S16(*q, 6) == 4) {
-            func_001A8820(*q, D_0113684C);
-            func_001A8CA0(*q, D_01136854);
+            sh2shd_make_reftag_pool_outdoor_for_parallel(*q, D_0113684C);
+            sh2shd_add_outdoor_to_kick_packet(*q, D_01136854);
         }
     }
 }

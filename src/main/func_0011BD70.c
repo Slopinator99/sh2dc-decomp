@@ -1,15 +1,15 @@
 /* upper_guard_3d (src/Chacter/m3_play_3d.c, beta debug symbols, exact) */
-extern unsigned int D_003FF810;
+extern unsigned int dt;
 extern char D_003FF800[];
 extern char D_003FF808[];
 
-void func_001075C0(char *, int);
-void func_001075E0(char *, int);
+void player_flg_on(char *, int);
+void player_flg_off(char *, int);
 
-void func_0011BD70(void) {
-    if ((D_003FF810 & 2) != 0) {
-        func_001075C0(D_003FF800, 1);
-        func_001075E0(D_003FF800, 0x200000);
-        func_001075E0(D_003FF808, 1);
+void upper_guard_3d(void) {
+    if ((dt & 2) != 0) {
+        player_flg_on(D_003FF800, 1);
+        player_flg_off(D_003FF800, 0x200000);
+        player_flg_off(D_003FF808, 1);
     }
 }

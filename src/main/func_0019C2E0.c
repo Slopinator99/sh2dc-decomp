@@ -1,6 +1,6 @@
 /* vbInitCoordinate (src/view/vb_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_0019C2E0(void) {
+asm void vbInitCoordinate(void) {
     sw $zero, 0x0($a1)
     sw $a0, 0x94($a1)
     addiu $v1, $a1, 0x10

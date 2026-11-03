@@ -4,7 +4,7 @@ extern int D_002E3184[];
 extern int D_002E3188[];
 extern int D_002E318C[];
 
-int func_001B7F50(int a, int b, int c) {
+int ItemCombinationUseCheck(int a, int b, int c) {
     int t;
     int i;
     int r;

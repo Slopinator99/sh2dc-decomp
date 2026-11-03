@@ -6,9 +6,9 @@ typedef struct C {
     char pad[0x160];
     int r;
 } C;
-extern int func_00126B50(void *);
+extern int shBattleGetTargetHuman(void *);
 
 void func_00144D60(B *p) {
-    int r = func_00126B50(p->c);
+    int r = shBattleGetTargetHuman(p->c);
     p->c->r = r;
 }

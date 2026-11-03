@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 extern s32 D_00366220;
 
-s8 *func_001C4A00(s8 *arg0) {
+s8 *___fsSubCmdCheckCdHdFixFile(s8 *arg0) {
     s64 temp_v1_2;
     s8 temp_v1;
 

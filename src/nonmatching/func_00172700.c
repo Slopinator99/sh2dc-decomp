@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern s32 D_005BA330[];
 extern u16 D_005BA3F8;
 
-void func_00172700(long long *arg0) {
+void fogSetStayPos(long long *arg0) {
     D_005BA3F8 |= 0x40;
     (*(u128 *)D_005BA330) = *arg0;
 }

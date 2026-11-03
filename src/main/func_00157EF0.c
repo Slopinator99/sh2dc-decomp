@@ -8,12 +8,12 @@ typedef struct E {
     short pad;
 } E;
 
-extern E D_002D3500[];
+extern E EnIKEAnime[];
 
-void func_00149FE0(S *, int, int);
+void enAnimeSet(S *, int, int);
 
 void func_00157EF0(S *a0, int a1) {
     if (a1 != a0->b9) {
-        func_00149FE0(a0, a1, D_002D3500[a1].h);
+        enAnimeSet(a0, a1, EnIKEAnime[a1].h);
     }
 }

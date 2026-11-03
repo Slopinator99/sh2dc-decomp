@@ -1,6 +1,6 @@
 /* sh2gfw_set_CharaD1CID (src/Chacter_Draw/sh2gfw_Draw_Character.c, beta debug symbols, exact) */
-extern int D_0064FE04;
+extern int VbScreenInfo;
 
-void func_001314D0(int v) {
-    D_0064FE04 = v;
+void sh2gfw_set_CharaD1CID(int v) {
+    VbScreenInfo = v;
 }

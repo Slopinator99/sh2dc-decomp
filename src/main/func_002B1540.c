@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 s32 func_002A9480();
 M2C_UNK func_002A9490();
-M2C_UNK func_002B1580();
+M2C_UNK EvProgUseDryCell();
 void func_002B1540(void)
 {
   int new_var3;
@@ -29,7 +29,7 @@ void func_002B1540(void)
   new_var4 = 0;
   if (new_var == 0x02000000)
   {
-    func_002B1580();
+    EvProgUseDryCell();
     return;
   }
   new_var5 = &new_var3;

@@ -1,6 +1,6 @@
 /* shDmaVif1Halt (src/Multi_thr/dma/sh_dma1.c, beta debug symbols, exact) */
 
-void func_0018F720(void)
+void shDmaVif1Halt(void)
 {
   int new_var2;
   int a = *((volatile int *) 0x1000F520);

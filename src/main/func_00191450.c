@@ -3,7 +3,7 @@ extern int D_002DF7F0;
 
 void func_001E9DF0(int);
 
-int func_00191450(void) {
+int utilExclUnlockOtherThread(void) {
     if (D_002DF7F0 == -1) {
         return 0;
     }

@@ -1,5 +1,5 @@
 /* clCheckSubLineToPlane3 (src/Collision/cl_calc2.c, beta debug symbols, exact) */
-asm void func_00134360(void) {
+asm void clCheckSubLineToPlane3(void) {
     addiu $v0, $a0, 0x10
     sw $zero, 0x0($a0)
     lqc2 $vf1, 0x0($a1)

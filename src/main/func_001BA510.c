@@ -1,6 +1,6 @@
 /* RoomNameLastStage (src/Event/stg_name.c, beta debug symbols, exact) */
 
-int func_001BA510(int a0)
+int RoomNameLastStage(int a0)
 {
   unsigned short new_var;
   int b = (a0 & 1) ? (1) : (0);

@@ -2,7 +2,7 @@
 extern int D_002D46C0;
 extern int D_002D46C8;
 
-int func_001CAED0(char *a0) {
+int getopt_V(char *a0) {
     int r;
 
     if (*a0 - 0x30 != 0) {

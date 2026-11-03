@@ -3,11 +3,11 @@
 extern char D_0120E340[];
 void func_001445C0(void);
 void func_00144DA0(void);
-void func_00145510(void);
-void func_00175770(void);
-void func_00175810(void);
-void func_0026FD50(void);
-asm void func_0026F970(void) {
+void enSetSize(void);
+void shRandI(void);
+void shRandV_Scale(void);
+void enINSGetSubCharacter(void);
+asm void enSetInsect(void) {
     addiu $sp, $sp, -112
     .word 0x7FBF0050 /* sq $ra, 0x50($sp) */
     .word 0x7FB40040 /* sq $s4, 0x40($sp) */
@@ -32,13 +32,13 @@ asm void func_0026F970(void) {
     .word 0x10400056 /* beqz $v0, .L0026FB24 */
     nop
     paddub $a0, $s0, $zero
-    jal func_0026FD50
+    jal enINSGetSubCharacter
     nop
     paddub $s4, $v0, $zero
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f12
     addiu $a0, $sp, 0x60
-    jal func_00175810
+    jal shRandV_Scale
     nop
     addiu $v1, $s4, 0x20
     addiu $v0, $sp, 0x60
@@ -73,9 +73,9 @@ asm void func_0026F970(void) {
     mov.s $f14, $f13
     mov.s $f15, $f13
     paddub $a0, $s0, $zero
-    jal func_00145510
+    jal enSetSize
     nop
-    jal func_00175770
+    jal shRandI
     nop
     sra $v1, $v0, 4
     addiu $v0, $zero, 0x2580
@@ -90,20 +90,20 @@ asm void func_0026F970(void) {
     ori $v0, $v0, (0x40490FDB & 0xFFFF)
     mtc1 $v0, $f12
     addiu $a0, $s0, 0xC0
-    jal func_00175810
+    jal shRandV_Scale
     nop
     lui $v0, (0x41490FDB >> 16)
     ori $v0, $v0, (0x41490FDB & 0xFFFF)
     mtc1 $v0, $f12
     addiu $a0, $s0, 0xD0
-    jal func_00175810
+    jal shRandV_Scale
     nop
     lui $v0, (0x41C80000 >> 16)
     sw $v0, 0xF8($s0)
-    jal func_00175770
+    jal shRandI
     nop
     paddub $s4, $v0, $zero
-    jal func_00175770
+    jal shRandI
     nop
     xor $v1, $s4, $v0
     sw $v1, 0xB0($s0)

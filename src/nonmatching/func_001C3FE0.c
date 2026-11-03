@@ -1,4 +1,4 @@
-void *func_001C3FE0(unsigned short *a0, unsigned short a1) {
+void *fontGetMesAdr(unsigned short *a0, unsigned short a1) {
     if (a0 == 0) {
         return 0;
     }

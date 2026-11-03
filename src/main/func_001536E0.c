@@ -1,11 +1,11 @@
 /* enEfctMovePoisonFog (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00146B90(void);
-void func_0019C080(void);
-void func_00206950(void);
-void func_00206960(void);
+void enCalcTimer(void);
+void shTSKDelTask(void);
+void shGetDF(void);
+void shGetDT(void);
 void func_002C1C60(void);
-asm void func_001536E0(void) {
+asm void enEfctMovePoisonFog(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x40($sp)
     sq $s2, 0x30($sp)
@@ -25,7 +25,7 @@ asm void func_001536E0(void) {
     .word 0x100000F0 /* b .L00153AE4 */
     nop
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     mtc1 $v0, $f0
     nop
@@ -36,7 +36,7 @@ asm void func_001536E0(void) {
     nop
     nop
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     mtc1 $v0, $f0
     nop
@@ -71,13 +71,13 @@ asm void func_001536E0(void) {
     nop
     mul.s $f0, $f0, $f20
     swc1 $f0, 0x48($s0)
-    jal func_00206950
+    jal shGetDF
     nop
     lw $v1, 0x18($s0)
     addu $s1, $v1, $v0
     sw $s1, 0x18($s0)
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     slt $v1, $s1, $v0
     .word 0x146000B6 /* bnez $v1, .L00153AE4 */
@@ -88,7 +88,7 @@ asm void func_001536E0(void) {
     .word 0x100000B1 /* b .L00153AE4 */
     nop
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     lw $v1, 0x18($s0)
     subu $v0, $v1, $v0
@@ -96,7 +96,7 @@ asm void func_001536E0(void) {
     nop
     cvt.s.w $f20, $f0
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     mtc1 $v0, $f0
     nop
@@ -105,7 +105,7 @@ asm void func_001536E0(void) {
     nop
     nop
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     mtc1 $v0, $f0
     nop
@@ -122,7 +122,7 @@ asm void func_001536E0(void) {
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($v1)
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x42C80000 >> 16)
     mtc1 $v0, $f1
@@ -145,17 +145,17 @@ asm void func_001536E0(void) {
     mul.s $f0, $f1, $f20
     add.s $f0, $f1, $f0
     swc1 $f0, 0x48($s0)
-    jal func_00206950
+    jal shGetDF
     nop
     lw $v1, 0x18($s0)
     addu $s2, $v1, $v0
     sw $s2, 0x18($s0)
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     paddub $s1, $v0, $zero
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     addu $v1, $s1, $v0
     slt $v1, $s2, $v1
@@ -167,19 +167,19 @@ asm void func_001536E0(void) {
     .word 0x10000062 /* b .L00153AE4 */
     nop
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     lw $v1, 0x18($s0)
     subu $s1, $v1, $v0
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     subu $v0, $s1, $v0
     mtc1 $v0, $f0
     nop
     cvt.s.w $f20, $f0
     addiu $a0, $zero, 0xA
-    jal func_00146B90
+    jal enCalcTimer
     nop
     mtc1 $v0, $f0
     nop
@@ -188,7 +188,7 @@ asm void func_001536E0(void) {
     nop
     nop
     addiu $a0, $zero, 0xA
-    jal func_00146B90
+    jal enCalcTimer
     nop
     mtc1 $v0, $f0
     nop
@@ -206,7 +206,7 @@ asm void func_001536E0(void) {
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($v1)
-    jal func_00206960
+    jal shGetDT
     nop
     lui $v0, (0x42C80000 >> 16)
     mtc1 $v0, $f1
@@ -240,28 +240,28 @@ asm void func_001536E0(void) {
     mul.s $f0, $f0, $f20
     add.s $f0, $f1, $f0
     swc1 $f0, 0x48($s0)
-    jal func_00206950
+    jal shGetDF
     nop
     lw $v1, 0x18($s0)
     addu $s2, $v1, $v0
     sw $s2, 0x18($s0)
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     paddub $s1, $v0, $zero
     addiu $a0, $zero, 0x6
-    jal func_00146B90
+    jal enCalcTimer
     nop
     addu $s1, $s1, $v0
     addiu $a0, $zero, 0xA
-    jal func_00146B90
+    jal enCalcTimer
     nop
     addu $v1, $v0, $s1
     slt $v1, $s2, $v1
     .word 0x14600004 /* bnez $v1, .L00153AE4 */
     nop
     paddub $a0, $s0, $zero
-    jal func_0019C080
+    jal shTSKDelTask
     nop
     lq $ra, 0x40($sp)
     lq $s2, 0x30($sp)

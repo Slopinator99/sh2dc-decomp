@@ -9,7 +9,7 @@ typedef struct B {
     float f1B8;
 } B;
 
-void func_001A0D10(A *a0, B *a1, int a2, float a3) {
+void vcSetWatchTgtYParam(A *a0, B *a1, int a2, float a3) {
     switch (a2 & 0xFF) {
     case 3:
         a0->f4 = a1->f1B8;

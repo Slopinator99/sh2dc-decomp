@@ -3,6 +3,6 @@
 
 extern unsigned short D_005BA3F8;
 
-void func_00172730(void) {
+void fogResetStayPos(void) {
     D_005BA3F8 &= 0xFFBF;
 }

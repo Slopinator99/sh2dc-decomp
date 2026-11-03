@@ -21,10 +21,10 @@ extern char D_00368FD0[];
 extern char D_00368FE0[];
 extern char D_00369010[];
 extern char D_011377B0[];
-void func_00175B70(void);
-void func_001B8070(void);
-void func_001B8BE0(void);
-asm void func_001D33A0(void) {
+void shQzero(void);
+void PictureDraw(void);
+void PictureLoadImage(void);
+asm void ChizuMarkerDraw(void) {
     addiu $sp, $sp, -144
     sq $ra, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -39,11 +39,11 @@ asm void func_001D33A0(void) {
     addiu $a1, $zero, 0x2
     addiu $a2, $zero, -1
     paddub $a3, $a2, $zero
-    jal func_001B8BE0
+    jal PictureLoadImage
     nop
     addiu $a0, $sp, 0x40
     addiu $a1, $zero, 0x44
-    jal func_00175B70
+    jal shQzero
     nop
     .word 0x3C010114 /* lui $at, %hi(D_011444C0) */
     .word 0x8C2344C0 /* lw $v1, %lo(D_011444C0)($at) */
@@ -221,8 +221,8 @@ asm void func_001D33A0(void) {
     mtc1 $t7, $f5
     lui $v1, (0x40000000 >> 16)
     mtc1 $v1, $f2
-    .word 0x3C010118 /* lui $at, %hi(D_011800F0) */
-    .word 0xC42100F0 /* lwc1 $f1, %lo(D_011800F0)($at) */
+    .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
+    .word 0xC42100F0 /* lwc1 $f1, %lo(chz_mrk_dat_hotel_gbb)($at) */
     sub.s $f0, $f2, $f1
     div.s $f1, $f1, $f0
     .word 0x3C010118 /* lui $at, %hi(D_01180170) */
@@ -295,7 +295,7 @@ asm void func_001D33A0(void) {
     ori $v0, $v0, 0x4
     sh $v0, 0x82($sp)
     addiu $a0, $sp, 0x40
-    jal func_001B8070
+    jal PictureDraw
     nop
     addiu $s2, $s2, 0x1
     nop

@@ -1,12 +1,12 @@
 /* vwSetCoordRefAndEntou (src/view/vw_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01101A20[];
-void func_001751B0(void);
-void func_00175220(void);
-void func_00175440(void);
-void func_001754F0(void);
-void func_001A5EE0(void);
-asm void func_001A61F0(void) {
+void shAngleRegulate(void);
+void shAtan2(void);
+void shSinF(void);
+void shCosF(void);
+void vwRotMatrixYXZ(void);
+asm void vwSetCoordRefAndEntou(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -25,7 +25,7 @@ asm void func_001A61F0(void) {
     .word 0xAC241AA4 /* sw $a0, %lo(D_01101AA4)($at) */
     neg.s $f13, $f21
     mov.s $f12, $f20
-    jal func_00175220
+    jal shAtan2
     nop
     swc1 $f0, 0x30($sp)
     swc1 $f22, 0x34($sp)
@@ -45,15 +45,15 @@ asm void func_001A61F0(void) {
     add.s $f0, $f1, $f0
     swc1 $f0, 0x34($sp)
     lwc1 $f12, 0x30($sp)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x30($sp)
     lwc1 $f12, 0x34($sp)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x34($sp)
     lwc1 $f12, 0x38($sp)
-    jal func_001751B0
+    jal shAngleRegulate
     nop
     swc1 $f0, 0x38($sp)
     la $v0, D_01101A20
@@ -69,10 +69,10 @@ asm void func_001A61F0(void) {
     addiu $a0, $sp, 0x30
     .word 0x3C020110 /* lui $v0, %hi(D_01101A20) */
     .word 0x24451A20 /* addiu $a1, $v0, %lo(D_01101A20) */
-    jal func_001A5EE0
+    jal vwRotMatrixYXZ
     nop
     mov.s $f12, $f22
-    jal func_00175440
+    jal shSinF
     nop
     mul.s $f1, $f20, $f0
     lwc1 $f0, 0x0($s0)
@@ -84,7 +84,7 @@ asm void func_001A61F0(void) {
     .word 0x3C010110 /* lui $at, %hi(D_01101A54) */
     .word 0xE4201A54 /* swc1 $f0, %lo(D_01101A54)($at) */
     mov.s $f12, $f22
-    jal func_001754F0
+    jal shCosF
     nop
     mul.s $f1, $f20, $f0
     lwc1 $f0, 0x8($s0)
