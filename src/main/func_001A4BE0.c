@@ -36,7 +36,7 @@ void vcSetEventCamParamRefView(float* vp, _VC_CAM_MV_PARAM* cam_prm_p, float* vr
 void vcSetEventCamParamRefView(f32 *vp, _VC_CAM_MV_PARAM *cam_prm_p, f32 *vr, _VC_WATCH_MV_PARAM *watch_prm_p, f32 rot_z, s32 warp_flg) {
     s32 temp_s0;
 
-    temp_s0 = M2C_ERROR(/* Read from unset register $t0 */);
+    temp_s0 = warp_flg;
     vcUserCamTarget(vp, cam_prm_p, temp_s0);
     vcUserWatchTarget(vr, watch_prm_p, rot_z, temp_s0);
 }

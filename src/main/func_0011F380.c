@@ -208,21 +208,21 @@ void shCharacterSetHandler(SubCharacter *scp) {
 
     temp_v1 = scp->kind;
     switch (temp_v1) {
-    case 0x101:
     case 0x100:
+    case 0x101:
         shCharacterSetPlayer(scp);
         return;
-    case 0x121:
     case 0x120:
+    case 0x121:
         shCharacterSetHumanRPJMSLow(scp);
         return;
-    case 0x103:
     case 0x102:
+    case 0x103:
         shCharacterSetHumanDJMSLow(scp);
         return;
-    case 0x126:
-    case 0x123:
     case 0x122:
+    case 0x123:
+    case 0x126:
         shCharacterSetHumanRDJMSLow(scp);
         return;
     case 0x104:
@@ -282,8 +282,8 @@ void shCharacterSetHandler(SubCharacter *scp) {
     case 0x206:
         shCharacterSetEnemyBOSLow(scp);
         return;
-    case 0x20B:
     case 0x207:
+    case 0x20B:
         shCharacterSetEnemyNSELow(scp);
         return;
     case 0x208:
@@ -295,8 +295,8 @@ void shCharacterSetHandler(SubCharacter *scp) {
     case 0x20A:
         shCharacterSetEnemyARMLow(scp);
         return;
-    case 0x20D:
     case 0x20C:
+    case 0x20D:
         shCharacterSetEnemyTY23Low(scp);
         return;
     default:
@@ -312,9 +312,9 @@ void shCharacterSetHandler(SubCharacter *scp) {
             return;
         case 4:
             switch (temp_v1) {
-            case 0x460:
-            case 0x444:
             case 0x443:
+            case 0x444:
+            case 0x460:
                 shCharacterSetRObjectLow(scp);
                 return;
             case 0x421:

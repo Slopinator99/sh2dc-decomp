@@ -12,26 +12,23 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 shCharacterAnimeIsEnd_(s8 *arg0, s32 arg1) {
-    s8 *temp_a1;
-    s8 *var_a0;
+M2C_UNK func_00195750();
 
-    var_a0 = arg0;
-    switch (arg1) {
-    case 2:
+void PacketGIF_Post(void *arg0, s32 *arg1) {
+    s32 temp_s0;
+    u8 temp_a0;
+
+    temp_s0 = *arg1;
+    temp_a0 = M2C_FIELD(arg0, u8 *, 0xC);
+    switch (temp_a0) {
     case 0:
-        var_a0 += 0x280;
+    case 3:
+    case 5:
         break;
     case 1:
-        var_a0 += 0x1F0;
+    case 6:
+        func_00195750(temp_a0);
         break;
     }
-    temp_a1 = M2C_FIELD(var_a0, s8 **, 0x38);
-    if (M2C_FIELD(temp_a1, u8 *, 0xA) != 0) {
-        return 0;
-    }
-    if (M2C_FIELD(var_a0, s16 *, 0x28) < 0) {
-        return M2C_FIELD(var_a0, s32 *, 0x18) == 0;
-    }
-    return M2C_FIELD(var_a0, s32 *, 0x18) == ((M2C_FIELD(temp_a1, u16 *, 8) - M2C_FIELD(temp_a1, u16 *, 6)) << 0xC);
+    *arg1 = temp_s0;
 }

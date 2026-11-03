@@ -16,15 +16,15 @@ s32 RoomNameApart(s32 arg0) {
     s32 temp_v1;
 
     switch (arg0) {
-    case 0x1AA:
-    case 0x1AB:
-    case 0x1AC:
     case 0x1AD:
+    case 0x1AC:
+    case 0x1AB:
+    case 0x1AA:
         return 0x12;
-    case 0x16C:
-    case 0x16D:
-    case 0x18C:
     case 0x18D:
+    case 0x18C:
+    case 0x16D:
+    case 0x16C:
         return 0x11;
     default:
         temp_v1 = (arg0 - (!(arg0 & 0x20) ? 0 : 0x20)) - (!(arg0 & 1) ? 0 : 1);

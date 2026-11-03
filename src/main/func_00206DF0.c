@@ -29,13 +29,13 @@ extern u8 D_01236254;
 
 void func_00206DF0(void) {
     switch (D_01236254) {
-    case 1:
     case 0:
+    case 1:
         D_011C1C80 = 0x43200000;
         D_011C1C7C = 0x43200000;
         break;
-    case 3:
     case 2:
+    case 3:
         D_011C1C80 = 0x42A00000;
         D_011C1C7C = 0x42A00000;
         break;
