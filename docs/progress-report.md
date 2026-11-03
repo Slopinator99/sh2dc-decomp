@@ -6,7 +6,7 @@
 
 Main executable (SLUS_202.28): **2508 / 5448 functions (46.0%)**, 0x53524 / 0x1bbb00 bytes of code (18.8%).
 Of these, 1894 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
-Overlays: 60 files, 718 functions, 260 matched (36.2%); `tools/link_overlay.py --all` proves them.
+Overlays: 60 files, 718 functions, 264 matched (36.8%); `tools/link_overlay.py --all` proves them.
 
 ## By function size
 
