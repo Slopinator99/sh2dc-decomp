@@ -16,9 +16,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 M2C_UNK func_002B0A40();
-void func_002B0C88(s32 a0)
-{
-  s32 *new_var;
-  new_var = &a0;
-  func_002B0A40(*new_var, 0);
+void func_002B0C88(s32 a0, s32 a1, s32 a2, s32 a3) {
+    s32 *p = &a0;
+    func_002B0A40(a0, a1, a2, a3, 0);
 }
