@@ -4,8 +4,8 @@
 ![Main: code bytes](progress/main-code.svg)
 ![Overlays: functions](progress/overlay-functions.svg)
 
-Main executable (SLUS_202.28): **2508 / 5448 functions (46.0%)**, 0x53524 / 0x1bbb00 bytes of code (18.8%).
-Of these, 1894 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
+Main executable (SLUS_202.28): **2509 / 5448 functions (46.1%)**, 0x53a20 / 0x1bbb00 bytes of code (18.8%).
+Of these, 1895 are written in C and 614 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
 Overlays: 60 files, 718 functions, 264 matched (36.8%); `tools/link_overlay.py --all` proves them.
 
 ## By function size
@@ -16,7 +16,7 @@ Overlays: 60 files, 718 functions, 264 matched (36.8%); `tools/link_overlay.py -
 | 17-64 bytes | 1163 | 973 | 190 |
 | 65-256 bytes | 2067 | 801 | 1266 |
 | 257 bytes - 1 KB | 1364 | 199 | 1165 |
-| > 1 KB | 376 | 57 | 319 |
+| > 1 KB | 376 | 58 | 318 |
 
 ## By address range (64 KB)
 
@@ -33,7 +33,7 @@ Overlays: 60 files, 718 functions, 264 matched (36.8%); `tools/link_overlay.py -
 | 0x180000-0x190000 | 247 | 125 (50.6%) | 14.7% |
 | 0x190000-0x1a0000 | 192 | 82 (42.7%) | 23.4% |
 | 0x1a0000-0x1b0000 | 153 | 70 (45.8%) | 39.1% |
-| 0x1b0000-0x1c0000 | 117 | 45 (38.5%) | 22.9% |
+| 0x1b0000-0x1c0000 | 117 | 46 (39.3%) | 24.9% |
 | 0x1c0000-0x1d0000 | 261 | 153 (58.6%) | 20.6% |
 | 0x1d0000-0x1e0000 | 87 | 35 (40.2%) | 15.4% |
 | 0x1e0000-0x1f0000 | 100 | 48 (48.0%) | 11.9% |
