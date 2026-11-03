@@ -1,3 +1,4 @@
+/* shCharacterUpdateAll (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 typedef struct N {
     char pad[4];
     unsigned int w4;

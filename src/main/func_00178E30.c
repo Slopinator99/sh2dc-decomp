@@ -1,3 +1,4 @@
+/* sh2gfw_Vu0NormalLightPhongMatrix (src/GFW/gfw_test/kari_probe_draw.c, beta debug symbols, exact) */
 int func_002BDC48();
 int func_002BDC88();
 

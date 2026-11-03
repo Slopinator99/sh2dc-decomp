@@ -1,3 +1,4 @@
+/* dbSwitchIsVisible (src/DBG/dbsw_all.c, beta debug symbols, align) */
 int func_001D0710();
 int func_0021EAE0();
 

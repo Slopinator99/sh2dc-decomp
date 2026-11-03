@@ -1,3 +1,4 @@
+/* enNSEGetRotSpeed (src/Enemy/en_nse.c, beta debug symbols, fill) */
 typedef struct F5 {
     float f[5];
 } F5;

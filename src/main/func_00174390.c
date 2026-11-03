@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* fogSetCollisionMain2 (src/Fog/fogdata.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005A4590[];
 extern char D_005BA330[];

@@ -1,3 +1,4 @@
+/* HH_Class_Suffix_Blood_FootMark_00 (src/Effect2/hh_class_blood_footmark_00.c, beta debug symbols, align) */
 extern void func_0025D600();
 
 int func_002473F0(void) {

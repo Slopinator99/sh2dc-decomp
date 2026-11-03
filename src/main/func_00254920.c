@@ -1,3 +1,4 @@
+/* SpecularRGBA_Calculator (src/Effect2/hh_class_water_13.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_00254920(void) {
     lui $v1, (0x437F0000 >> 16)

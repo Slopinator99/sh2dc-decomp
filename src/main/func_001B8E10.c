@@ -1,3 +1,4 @@
+/* RoomNameJms (src/Event/stg_name.c, beta debug symbols, gap) */
 typedef struct S {
     char pad[0x20];
     float f20;

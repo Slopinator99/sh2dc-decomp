@@ -1,3 +1,4 @@
+/* fogSetProjection (src/Fog/fog.c, beta debug symbols, exact) */
 extern float D_005BA3D4;
 extern float D_005BA3D0;
 extern float D_002D4788;

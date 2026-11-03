@@ -1,3 +1,4 @@
+/* fontSetColorDirect (src/Font/font.c, beta debug symbols, exact) */
 extern int D_01169050;
 extern int D_0116904C;
 extern int D_01169064;

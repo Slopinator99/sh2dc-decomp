@@ -1,3 +1,4 @@
+/* fontPrintStrNum (src/Font/font.c, beta debug symbols, align) */
 int func_001C3FE0();
 void func_001BEE60();
 

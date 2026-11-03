@@ -1,3 +1,4 @@
+/* enResetDamage (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_001453F0(void *p) {

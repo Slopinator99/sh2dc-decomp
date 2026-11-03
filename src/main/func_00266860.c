@@ -1,3 +1,4 @@
+/* fogBlow (src/Fog/fog_blow.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005A4590[];
 extern char D_005BA340[];

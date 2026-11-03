@@ -1,3 +1,4 @@
+/* CharaDataFileSearch (src/Event/chara_data_load.c, beta debug symbols, exact) */
 extern char D_00376054[];
 extern char D_00376058[];
 extern char D_0037605C[];

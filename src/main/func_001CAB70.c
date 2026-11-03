@@ -1,3 +1,4 @@
+/* getopt_S (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
 extern int D_0058B4F8;
 
 int func_001CAB70(char *a0) {

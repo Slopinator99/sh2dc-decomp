@@ -1,3 +1,4 @@
+/* HumanMARInit (src/Chacter/m3_maria.c, beta debug symbols, align) */
 extern char D_011C1C95;
 int func_0011FFC0();
 int func_00120080();

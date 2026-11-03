@@ -1,3 +1,4 @@
+/* mpegStopDMA (src/movie/pss_videodec.c, beta debug symbols, exact) */
 extern char D_01223400[];
 extern void func_00282900(void *);
 

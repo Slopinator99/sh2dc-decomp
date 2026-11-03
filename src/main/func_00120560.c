@@ -1,3 +1,4 @@
+/* shCharacterStayObjectScaleSet (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 typedef struct S {
     char pad[0x300];
     float f300;

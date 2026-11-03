@@ -1,3 +1,4 @@
+/* HH_ClassWrapper_MemoryCopy128Align_DesignateCycle (src/Effect2/hh_class_wrapper.c, beta debug symbols, exact) */
 asm void func_0025B750(void) {
     paddub $v0, $zero, $zero
     addiu $t4, $zero, 0x10

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* clAddCollectVector (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_00136370(void) {
     addiu $sp, $sp, -16

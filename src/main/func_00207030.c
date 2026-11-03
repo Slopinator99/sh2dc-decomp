@@ -1,3 +1,4 @@
+/* shCharacterSetEnemyTYULow (src/Chacter/m3_tyu.c, beta debug symbols, align) */
 extern void func_00206F00();
 extern void func_00120270(int, void *);
 

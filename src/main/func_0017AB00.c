@@ -1,3 +1,4 @@
+/* InitScissorPlane (src/GFW/gfw_test/sh2gfw_util.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_0017AB00(void *p) {

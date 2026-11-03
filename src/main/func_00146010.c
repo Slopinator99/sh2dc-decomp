@@ -1,3 +1,4 @@
+/* enFlagResetDead (src/Enemy/en_common.c, beta debug symbols, fill) */
 #include "common.h"
 
 void func_00146010(void *p) {

@@ -1,3 +1,4 @@
+/* GameCalcRankSaveCount (src/Chacter/player_result.c, beta debug symbols, exact) */
 extern unsigned short D_012361EA;
 
 int func_002868D0(void) {

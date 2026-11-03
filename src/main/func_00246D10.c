@@ -1,3 +1,4 @@
+/* HH_Class_Suffix_Blood_03 (src/Effect2/hh_class_blood_03.c, beta debug symbols, exact) */
 extern int func_0025D1E0();
 extern void func_0025D480();
 extern void func_0025D600();

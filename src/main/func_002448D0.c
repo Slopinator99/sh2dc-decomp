@@ -1,3 +1,4 @@
+/* BgCharaDelSlot (src/Chacter/bg_chara.c, beta debug symbols, exact) */
 extern char D_011F6558[];
 extern char D_011F6568[];
 extern char D_011F6550[];

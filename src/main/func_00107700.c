@@ -1,3 +1,4 @@
+/* upper_flg_set (src/Chacter/m3_play.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern int D_003C09C0[];

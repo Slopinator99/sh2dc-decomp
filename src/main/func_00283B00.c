@@ -1,3 +1,4 @@
+/* voBufCreate (src/movie/pss_vobuf.c, beta debug symbols, exact) */
 void func_00283B00(int *a0, int a1, int a2, int a3, int t0, int t1, int t2) {
     a0[0] = a1;
     a0[1] = a3;

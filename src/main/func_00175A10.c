@@ -1,3 +1,4 @@
+/* shScreenClipI (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 asm void func_00175A10(void) {
     lw $v0, 0x0($a0)
     sra $v0, $v0, 4

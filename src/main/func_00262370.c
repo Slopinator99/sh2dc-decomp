@@ -1,3 +1,4 @@
+/* loadBg2x2_SetRequest (src/LoadBg/loadbg_2x2.c, beta debug symbols, fill) */
 extern int D_0120DF34;
 extern char D_0120DF10[];
 extern int D_0120D9C0;

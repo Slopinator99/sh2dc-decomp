@@ -1,3 +1,4 @@
+/* enMKNSetDc (src/Enemy/en_mkn.c, beta debug symbols, align) */
 void func_00146BD0();
 int func_00175770();
 int func_00144AD0();

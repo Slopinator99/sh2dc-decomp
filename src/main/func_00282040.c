@@ -1,3 +1,4 @@
+/* strFileOpen (src/movie/pss_strfile.c, beta debug symbols, fill) */
 extern int D_003A7E88;
 extern int D_003A7E90;
 extern int D_003A7E8C;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* sh2shd_calc_light_position_for_self_spot (src/sh2shd/sh2shd_char_jms.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002DF860[];
 void func_00121000(void);

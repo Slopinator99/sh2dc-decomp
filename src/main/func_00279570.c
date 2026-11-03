@@ -1,3 +1,4 @@
+/* event_jms_stand (src/Chacter/m3_play_event.c, beta debug symbols, exact) */
 extern int D_003FF780;
 extern void func_00201B40(int);
 

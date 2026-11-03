@@ -1,3 +1,4 @@
+/* upper_guard_3d (src/Chacter/m3_play_3d.c, beta debug symbols, exact) */
 extern unsigned int D_003FF810;
 extern char D_003FF800[];
 extern char D_003FF808[];

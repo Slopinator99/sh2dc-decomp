@@ -1,3 +1,4 @@
+/* audioDecCreate (src/movie/pss_audiodec.c, beta debug symbols, gap) */
 
 
 int func_0027DC70(int a0, int a1, int a2, int a3) {

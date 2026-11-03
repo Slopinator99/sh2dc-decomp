@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* PlayerDamageMotionNo (src/Chacter/m3_play.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175220(void);
 asm void func_00108A80(void) {

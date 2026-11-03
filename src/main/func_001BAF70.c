@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* DramaDemoInit (src/Event/demoview.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002E3860[];
 extern char D_002E3880[];

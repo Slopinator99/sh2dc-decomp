@@ -1,3 +1,4 @@
+/* Se3dPlayCheck (src/sound/sh_sound.c, beta debug symbols, align) */
 typedef struct E {
     int key;
     char pad[0x2C];

@@ -1,3 +1,4 @@
+/* enSetSeeLightStatus (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_00145560(void *p, float a, float b) {

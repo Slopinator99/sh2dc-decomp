@@ -1,3 +1,4 @@
+/* boat_anim_set_all (src/Chacter/m3_boat.c, beta debug symbols, align) */
 extern int D_0120D710;
 int func_0011ECD0();
 int func_001202F0();

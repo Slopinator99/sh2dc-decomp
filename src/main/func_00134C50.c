@@ -1,3 +1,4 @@
+/* clFrameInitCollisionData (src/Collision/cl_main.c, beta debug symbols, exact) */
 extern int D_004CA0C8;
 extern int D_004CA0C0[];
 extern int D_004C4900;

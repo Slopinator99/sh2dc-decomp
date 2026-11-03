@@ -1,3 +1,4 @@
+/* FreeDataBlock_Stack_FreeCheck (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 int func_0024B5D0(int *a0) {
     int r = 0;
 

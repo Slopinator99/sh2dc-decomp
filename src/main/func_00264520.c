@@ -1,3 +1,4 @@
+/* _loadBgCLD_Delete (src/LoadBg/loadbg_cld.c, beta debug symbols, fill) */
 
 extern int D_0039F400[];
 extern int D_0039F440[];

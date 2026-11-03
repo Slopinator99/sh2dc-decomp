@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* vbGetLw (src/view/vb_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_010F6C44[];
 void func_00175D00(void);

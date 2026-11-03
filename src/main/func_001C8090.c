@@ -1,3 +1,4 @@
+/* shCdDiskReady (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 extern void func_001C71E0();
 extern int func_001C80E0(int);
 extern void func_001C7220();

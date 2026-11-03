@@ -1,3 +1,4 @@
+/* InitData1 (src/Chacter_Draw/model3_vu1_n.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* dbSwitchHelpPrint (src/DBG/dbsw_all.c, beta debug symbols, fill) */
 
 typedef signed char s8;
 typedef unsigned char u8;

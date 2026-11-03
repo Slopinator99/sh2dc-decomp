@@ -1,3 +1,4 @@
+/* vcGetMinInRoadDist (src/view/vc_calc.c, beta debug symbols, exact) */
 int func_001BAAB0(int);
 
 float func_001AF440(void) {

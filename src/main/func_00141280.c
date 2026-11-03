@@ -1,3 +1,4 @@
+/* GetGunSmokeColor (src/Effect/ef_stage.c, beta debug symbols, align) */
 int func_001BAAB0();
 
 void func_00141280(int a0, int a1) {

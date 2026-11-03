@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enEDBSetGunFire (src/Enemy/en_edb.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_0013EB60(void);
 void func_00149850(void);

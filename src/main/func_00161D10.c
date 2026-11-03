@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* enPAPDrawBoad (src/Enemy/en_pap.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001755A0(void);
 void func_00175A10(void);

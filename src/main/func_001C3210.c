@@ -1,3 +1,4 @@
+/* fontPut (src/Font/font.c, beta debug symbols, exact) */
 extern char D_0116A564[];
 asm void func_001C3210(void) {
     la $v1, D_0116A564

@@ -1,3 +1,4 @@
+/* UpdateMatrix (src/Chacter/m3_sc.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175600(void);
 void func_00175640(void);

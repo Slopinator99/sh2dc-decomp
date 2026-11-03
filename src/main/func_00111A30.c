@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* shGetJamesLightPos_Calc_Chest (src/Chacter/m3_play.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D1E60[];
 extern char D_003FF850[];

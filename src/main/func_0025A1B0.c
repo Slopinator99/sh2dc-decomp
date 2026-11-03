@@ -1,3 +1,4 @@
+/* WaveElement_Free_Search (src/Effect2/hh_class_water_common.c, beta debug symbols, exact) */
 char *func_0025A1B0(char *a0, unsigned a1) {
     char *r = 0;
     unsigned i;

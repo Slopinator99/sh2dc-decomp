@@ -1,3 +1,4 @@
+/* d1sSync (src/Multi_thr/dma/dma1serv.c, beta debug symbols, exact) */
 extern int D_0104CAA0;
 
 int func_00191090(int, int, int);

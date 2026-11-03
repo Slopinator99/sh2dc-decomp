@@ -1,3 +1,4 @@
+/* putopt_F (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
 void func_001CAFA0(char *a0, int a1) {
     int v = a1 & 0xF;
 

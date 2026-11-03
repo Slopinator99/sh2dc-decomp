@@ -1,3 +1,4 @@
+/* fsCmdHdInit (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
 extern int D_0036622C;
 extern void (*D_00366288)(void);
 

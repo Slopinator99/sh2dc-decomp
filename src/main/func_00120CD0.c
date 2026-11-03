@@ -1,3 +1,4 @@
+/* shCharacterAnimeCounterGet_ (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 int func_00120CD0(char *a0, int a1) {
     char *p;
 

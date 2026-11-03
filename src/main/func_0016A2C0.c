@@ -1,3 +1,4 @@
+/* enSCUSetDownTime (src/Enemy/en_scu.c, beta debug symbols, exact) */
 typedef struct H5 {
     short s[5];
 } H5;

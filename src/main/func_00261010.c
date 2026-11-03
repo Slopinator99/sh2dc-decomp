@@ -1,3 +1,4 @@
+/* shCharacterSetHumanBOTLow (src/Chacter/m3_boat.c, beta debug symbols, align) */
 extern char func_00260CC0[];
 extern int D_0120D710;
 int func_00120270();

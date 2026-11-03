@@ -1,3 +1,4 @@
+/* putopt_int (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
 extern char D_003C4858[];
 extern void func_0029AF08(int, void *, int);
 

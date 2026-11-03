@@ -1,3 +1,4 @@
+/* GameTimerCountUp (src/Chacter/player_result.c, beta debug symbols, align) */
 extern float D_012361F4;
 float func_00206960();
 

@@ -1,3 +1,4 @@
+/* enIKECtrlGoPlayable (src/Enemy/en_ike.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_001558F0(void *p) {

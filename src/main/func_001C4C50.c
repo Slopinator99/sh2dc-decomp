@@ -1,3 +1,4 @@
+/* fsSubCmdSetRealFile0 (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
 void func_00191400(void);
 int func_001C4CB0(int, int);
 void func_00191450(void);

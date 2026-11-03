@@ -1,3 +1,4 @@
+/* enSetAnimeCount (src/Enemy/en_common.c, beta debug symbols, exact) */
 char *func_00120DB0();
 
 void func_0014A9A0(char *a0, int a1) {

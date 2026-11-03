@@ -1,3 +1,4 @@
+/* enREDAnimeReset (src/Enemy/en_red.c, beta debug symbols, fill) */
 typedef struct E {
     unsigned short a;
     unsigned short b;

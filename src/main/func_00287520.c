@@ -1,3 +1,4 @@
+/* shSd3dStop (src/sound/sh_sd_call.c, beta debug symbols, exact) */
 int func_00198670();
 int func_00287000();
 int func_00287030();

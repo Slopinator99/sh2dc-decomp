@@ -1,3 +1,4 @@
+/* viBufFlush (src/movie/pss_vibuf.c, beta debug symbols, exact) */
 void func_002A9060();
 void func_001E9DF0();
 

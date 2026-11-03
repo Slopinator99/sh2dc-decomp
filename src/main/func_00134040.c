@@ -1,3 +1,4 @@
+/* ktVu0ApplyMatrixXYZ1 (src/Chacter_Draw/sh_kt_vu0.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_00134040(void) {
     lqc2 $vf4, 0x0($a1)

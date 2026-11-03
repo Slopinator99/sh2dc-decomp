@@ -1,3 +1,4 @@
+/* d2cSubCmdUpdataLastRegistCid (src/Multi_thr/dma/dma2cmd.c, beta debug symbols, exact) */
 extern int D_0104CAB0;
 
 void func_00191400(void);

@@ -1,3 +1,4 @@
+/* shCharacterSetHumanINULow (src/Chacter/m3_inu.c, beta debug symbols, exact) */
 extern void func_00261810();
 extern void func_00120270(int, void *);
 

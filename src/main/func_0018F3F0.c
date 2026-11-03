@@ -1,3 +1,4 @@
+/* d2sSync (src/Multi_thr/dma/dma2serv.c, beta debug symbols, exact) */
 extern int D_0104CAB8;
 extern int func_00191090(int, int, int);
 

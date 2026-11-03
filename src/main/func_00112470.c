@@ -1,3 +1,4 @@
+/* GetPlayerPartsMatrixForCameraCtrl (src/Chacter/m3_play.c, beta debug symbols, exact) */
 extern char *D_003FF780;
 void func_002BDBB8();
 

@@ -1,3 +1,4 @@
+/* sh2gfw_Store_SpotLight (src/GFW/sh2gfw_LightSet.c, beta debug symbols, exact) */
 extern int D_01101BA4;
 extern char D_002D6CB0[];
 extern char D_002D6CA0[];

@@ -1,3 +1,4 @@
+/* vwRotMatrixYXZ (src/view/vw_calc.c, beta debug symbols, exact) */
 void func_00175680(int, float);
 void func_00175600(int, int, float);
 void func_00175640(int, int, float);

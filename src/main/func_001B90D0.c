@@ -1,3 +1,4 @@
+/* RoomNameTownEast (src/Event/stg_name.c, beta debug symbols, exact) */
 int func_001B90D0(int a0) {
     switch (a0) {
     case 0x26C:

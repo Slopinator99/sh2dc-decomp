@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* vcCamTgtMvVecIsFlipedFromCharaFront (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002E2BE0[];
 void func_00175200(void);

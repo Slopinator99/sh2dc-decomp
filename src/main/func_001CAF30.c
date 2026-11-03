@@ -1,3 +1,4 @@
+/* putopt_V (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
 void func_001CAF30(char *p, int v) {
     int r;
     if (v == 3) {

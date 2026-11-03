@@ -1,3 +1,4 @@
+/* fog_part_wall (src/Fog/fog.c, beta debug symbols, gap) */
 asm void func_00171110(void) {
     lui $v1, (0x70001000 >> 16)
     ori $a0, $v1, (0x70003F00 & 0xFFFF)

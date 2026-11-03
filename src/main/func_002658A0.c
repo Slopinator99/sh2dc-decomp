@@ -1,3 +1,4 @@
+/* _loadBgMem_SearchUnitL2C (src/LoadBg/loadbg_mem.c, beta debug symbols, exact) */
 
 int func_002657C0();
 int func_002658A0(int a0, int *a1)

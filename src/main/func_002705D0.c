@@ -1,3 +1,4 @@
+/* enINSCtrlStay (src/Enemy/en_insect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00145A10(void);
 void func_00145BB0(void);

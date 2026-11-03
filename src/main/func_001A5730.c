@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* vwRenewalXZVelocityToTargetPos (src/view/vw_calc.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175200(void);
 void func_00175220(void);

@@ -1,3 +1,4 @@
+/* loadBgAll_SetLoadRequestIndoor2x2 (src/LoadBg/loadbg_all.c, beta debug symbols, align) */
 int func_00262340();
 int func_00262790();
 

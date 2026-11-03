@@ -1,3 +1,4 @@
+/* shCharacterSetWeaponLow (src/Chacter/m3_wep.c, beta debug symbols, exact) */
 extern void func_00121A40();
 extern void func_00120270(int, void *);
 

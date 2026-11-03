@@ -1,3 +1,4 @@
+/* shIopLoadMod (src/Multi_thr/filesys/iopload.c, beta debug symbols, exact) */
 extern char D_003C3DE0[];
 
 int func_001C6830(char *, char *);

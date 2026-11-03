@@ -1,3 +1,4 @@
+/* DdsReadShort (src/Event/demoview.c, beta debug symbols, exact) */
 extern char *D_01144548;
 
 short func_001BAB40(void) {

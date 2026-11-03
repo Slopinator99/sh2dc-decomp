@@ -1,3 +1,4 @@
+/* bot_st_set (src/Chacter/m3_boat.c, beta debug symbols, exact) */
 
 
 void func_0025DDF0(int a0, int a1) {

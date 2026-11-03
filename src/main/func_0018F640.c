@@ -1,3 +1,4 @@
+/* d2tscSend (src/Multi_thr/dma/dma2tscmd.c, beta debug symbols, exact) */
 extern void func_0018F5C0();
 extern void func_0018F510();
 

@@ -1,3 +1,4 @@
+/* enCheckPlayerSprayNow (src/Enemy/en_common.c, beta debug symbols, align) */
 extern unsigned char D_003FFCAC;
 extern int D_003FF800;
 extern unsigned short D_003FFCC2;

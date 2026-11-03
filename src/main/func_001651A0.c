@@ -1,3 +1,4 @@
+/* enREDGetFeelRange (src/Enemy/en_red.c, beta debug symbols, align) */
 typedef struct F5 {
     float f[5];
 } F5;

@@ -1,3 +1,4 @@
+/* cscVu1Init (src/movie/pss_cscvu1.c, beta debug symbols, exact) */
 extern char D_002CD600[];
 extern char D_002CDF00[];
 extern char D_002CE800[];

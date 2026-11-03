@@ -1,3 +1,4 @@
+/* EventProgInit (src/Event/event.c, beta debug symbols, fill) */
 extern int D_01137730;
 extern int D_01137728;
 extern int D_01137720;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enTYUCheckWall (src/Enemy/en_tyu.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_0013BC60(void);
 void func_00148680(void);

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* flyInit (src/Enemy/en_fly.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01180D20[];
 extern char D_01180D40[];

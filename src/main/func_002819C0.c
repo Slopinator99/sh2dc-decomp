@@ -1,3 +1,4 @@
+/* pssSetMaskSwitch (src/movie/pss_main.c, beta debug symbols, exact) */
 extern int D_01222EC0;
 
 void func_002819C0(int v) {

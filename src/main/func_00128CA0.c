@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* CompareByInfluence (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 typedef struct P {
     char pad[8];
     float f8;

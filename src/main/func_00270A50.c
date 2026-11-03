@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enINSCheckWall (src/Enemy/en_insect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_0013BC60(void);
 void func_001755A0(void);

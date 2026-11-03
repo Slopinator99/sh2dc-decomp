@@ -1,3 +1,4 @@
+/* Kari_LensFlare_DrawExec (src/Lens/kari_lf_draw.c, beta debug symbols, exact) */
 extern char D_002D7650[];
 int func_0018B880();
 void func_0018B140();

@@ -1,3 +1,4 @@
+/* sh2gfw_Init_spkTexManage (src/Fog/spkTexMan.c, beta debug symbols, align) */
 extern int D_01180220;
 extern int D_01180224[];
 extern int D_01180238[];

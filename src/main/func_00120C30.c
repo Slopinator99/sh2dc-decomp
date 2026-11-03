@@ -1,3 +1,4 @@
+/* shCharacterAnimeFrameSet_ (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 typedef struct Q {
     char pad[4];
     int i4;

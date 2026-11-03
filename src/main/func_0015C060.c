@@ -1,3 +1,4 @@
+/* enMKNGetRotSpeed (src/Enemy/en_mkn.c, beta debug symbols, fill) */
 typedef struct F5 {
     float f[5];
 } F5;

@@ -1,3 +1,4 @@
+/* clGetHitSectListMOVE (src/Collision/cl_main.c, beta debug symbols, exact) */
 int func_001BAAB0(int);
 void func_0013B710(int);
 void func_0013B940(int);

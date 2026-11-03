@@ -1,3 +1,4 @@
+/* LightGetNthLCM (src/Chacter_Draw/light_n.c, beta debug symbols, fill) */
 extern char D_00450C80[];
 extern void func_002BDE48(int, char *);
 

@@ -1,3 +1,4 @@
+/* LightSetColor (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 char *func_001281A0(void *);
 void func_002BDE38(void *, int);
 void func_001281C0(void *);

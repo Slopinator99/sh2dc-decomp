@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enIKECtrlMove (src/Enemy/en_ike.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00144AD0(void);
 void func_001451B0(void);

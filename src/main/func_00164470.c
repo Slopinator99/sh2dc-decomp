@@ -1,3 +1,4 @@
+/* enREDCtrlOnlyWalk (src/Enemy/en_red.c, beta debug symbols, align) */
 void func_00164CB0();
 void func_00165070();
 

@@ -1,3 +1,4 @@
+/* MariaCheckSetParameterPhase2 (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
 extern void func_0020CC30();
 extern void func_0020D310(int);
 extern void func_0020D410(int);

@@ -1,3 +1,4 @@
+/* enEDBCheckMark (src/Enemy/en_edb.c, beta debug symbols, exact) */
 
 int func_00151470(char *a0, int a1)
 {

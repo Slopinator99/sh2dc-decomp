@@ -1,3 +1,4 @@
+/* enARMCtrlSleep (src/Enemy/en_arm.c, beta debug symbols, exact) */
 int func_00145850();
 int func_00145990();
 

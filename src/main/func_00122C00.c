@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* shBattleAttackByHumanGunshotTypeB (src/Chacter/sh_character_battle.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003C1362[];
 extern char D_003C136C[];

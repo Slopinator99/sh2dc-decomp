@@ -1,3 +1,4 @@
+/* mpegNodata (src/movie/pss_videodec.c, beta debug symbols, exact) */
 extern char D_01223400[];
 extern void func_0027E690();
 extern void func_00281460();

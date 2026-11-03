@@ -1,3 +1,4 @@
+/* maria_anim_set_all (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
 extern int D_011C1900;
 int func_0011ECD0();
 int func_001202F0();

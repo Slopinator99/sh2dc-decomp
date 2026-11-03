@@ -1,3 +1,4 @@
+/* shBattleSetFeelArea (src/Chacter/sh_character_status.c, beta debug symbols, exact) */
 typedef struct S {
     char pad[0x17C];
     float f17C;

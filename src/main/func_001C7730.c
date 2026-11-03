@@ -1,3 +1,4 @@
+/* shSifLoadModule (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 int func_001C71E0();
 int func_001C7220();
 int func_001C7260();

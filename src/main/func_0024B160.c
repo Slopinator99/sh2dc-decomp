@@ -1,3 +1,4 @@
+/* Instance_Search_from_InstanceHandle (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 int func_0024B160(int a0, int *a1) {
     int r = 0;
 

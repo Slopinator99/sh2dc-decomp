@@ -1,3 +1,4 @@
+/* InitBrokenGlassTexEnv (src/Effect/ef_broken_glass.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_0013E6C0(void *p) {

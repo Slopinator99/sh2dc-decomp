@@ -1,3 +1,4 @@
+/* clCalcPlaneEquation (src/Collision/cl_calc.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_001340C0(void) {
     addiu $v1, $a0, 0x10

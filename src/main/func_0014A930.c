@@ -1,3 +1,4 @@
+/* enAnimeReverse (src/Enemy/en_common.c, beta debug symbols, exact) */
 char *func_00120DB0();
 
 void func_0014A930(char *a0) {

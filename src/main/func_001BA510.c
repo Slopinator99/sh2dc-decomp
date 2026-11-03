@@ -1,3 +1,4 @@
+/* RoomNameLastStage (src/Event/stg_name.c, beta debug symbols, exact) */
 
 int func_001BA510(int a0)
 {

@@ -1,3 +1,4 @@
+/* AddFreeList (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 typedef struct Node {
     char pad[0x1DC];
     struct Node *next;

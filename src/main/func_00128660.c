@@ -1,3 +1,4 @@
+/* sh_Set_DrawEnvLightData (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 typedef struct S {
     char pad[0x1C];
     int w1C;

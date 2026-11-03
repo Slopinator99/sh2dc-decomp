@@ -1,3 +1,4 @@
+/* FcGetFileSize (src/Multi_thr/filesys/fcread.c, beta debug symbols, exact) */
 int func_001C6B10();
 int func_0025D740();
 int func_0025D7F0();

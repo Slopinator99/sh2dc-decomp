@@ -1,3 +1,4 @@
+/* EfctInitHeap (src/Effect/ef_malloc.c, beta debug symbols, exact) */
 extern int D_00588EE8;
 extern char D_003C20D0[];
 

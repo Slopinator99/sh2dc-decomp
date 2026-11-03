@@ -1,3 +1,4 @@
+/* sh2gfw_Delete_BlockLocal (src/GFW/sh2gfw_read_process.c, beta debug symbols, exact) */
 extern char D_00E82D80[];
 extern char D_00E56400[];
 void func_00188A20();

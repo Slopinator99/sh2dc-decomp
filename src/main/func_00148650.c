@@ -1,3 +1,4 @@
+/* enDeleteCharacter (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern void func_001D16A0(void *, int, int);

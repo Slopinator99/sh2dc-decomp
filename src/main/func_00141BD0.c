@@ -1,3 +1,4 @@
+/* SetGunSmokeObjectPos (src/Effect/ef_stage.c, beta debug symbols, exact) */
 typedef struct S {
     char pad[8];
     float f8;

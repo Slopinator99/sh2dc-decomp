@@ -1,3 +1,4 @@
+/* shCharacterAnimeSetSkelton (src/Chacter/anime.c, beta debug symbols, align) */
 #include "common.h"
 
 void func_00101990(void *p, int v) {

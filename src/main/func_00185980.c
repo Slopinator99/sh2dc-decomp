@@ -1,3 +1,4 @@
+/* sh2gfw_Lock_AllTexSlot_For_Shadow (src/GFW/sh2gfw_Texpacket.c, beta debug symbols, exact) */
 
 extern int D_00E563E0[];
 extern char D_002D4A90[];

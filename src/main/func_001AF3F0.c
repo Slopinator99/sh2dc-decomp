@@ -1,3 +1,4 @@
+/* vcRotTransRoadArea (src/view/vc_calc.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_0019C9D0(void);
 asm void func_001AF3F0(void) {

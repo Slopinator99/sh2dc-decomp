@@ -1,3 +1,4 @@
+/* EvSubMovieEnd (src/Event/event_sub.c, beta debug symbols, align) */
 extern int D_01101BA8;
 
 void func_001816A0(void);

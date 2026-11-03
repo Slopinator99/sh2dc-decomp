@@ -1,3 +1,4 @@
+/* enEDBGetAimingSpeed (src/Enemy/en_edb.c, beta debug symbols, exact) */
 typedef struct F5 {
     float f[5];
 } F5;

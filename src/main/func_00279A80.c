@@ -1,3 +1,4 @@
+/* PlayerEventMoveCancel (src/Chacter/m3_play_event.c, beta debug symbols, fill) */
 extern unsigned char D_003FF7FC;
 extern unsigned char D_003FF7FA;
 extern unsigned char D_003FF7FB;

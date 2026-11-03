@@ -1,3 +1,4 @@
+/* d1tscSync (src/Multi_thr/dma/dma1tscmd.c, beta debug symbols, exact) */
 extern void func_0018F0F0();
 extern void func_0018F0B0();
 

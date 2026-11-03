@@ -1,3 +1,4 @@
+/* shCharacter_Manage_SetJamesAnimeAdresss (src/Chacter/sh2_character_manage.c, beta debug symbols, align) */
 typedef struct S {
     char pad[0x284];
     int w284;

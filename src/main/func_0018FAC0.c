@@ -1,3 +1,4 @@
+/* shDmaGifHandler (src/Multi_thr/dma/sh_dma2.c, beta debug symbols, exact) */
 void func_001E9E00(void);
 asm void func_0018FAC0(void) {
     addiu $sp, $sp, -0x10

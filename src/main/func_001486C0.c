@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enSetPath (src/Enemy/en_common.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001461D0(void);
 void func_00148F60(void);

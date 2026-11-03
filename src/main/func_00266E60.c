@@ -1,3 +1,4 @@
+/* fog_part_clamp2 (src/Fog/fog_blow.c, beta debug symbols, exact) */
 asm void func_00266E60(void) {
     lui $v1, (0x70003F00 >> 16)
     ori $v1, $v1, (0x70003F00 & 0xFFFF)

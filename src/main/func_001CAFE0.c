@@ -1,3 +1,4 @@
+/* getopt_x (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
 int func_001CAFE0(char *a0) {
     int v = *a0 - 0x30;
 

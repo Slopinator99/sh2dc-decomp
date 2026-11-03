@@ -1,3 +1,4 @@
+/* enMKNCtrlGoPlayable (src/Enemy/en_mkn.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_00158750(void *p) {

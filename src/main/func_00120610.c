@@ -1,3 +1,4 @@
+/* shCharacterStayObjectNthPartsGet1st (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 void func_00120610(int a0, int a1, float *a2, int *a3) {
     char *p = *(char **)(a0 + 0x280);
 

@@ -1,3 +1,4 @@
+/* mar_sub_flg_set (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
 extern int D_003C7BD0[];
 
 void func_0020A260(int a0, int *a1) {

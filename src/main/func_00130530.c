@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* Check_Draw_Chara (src/Chacter_Draw/sh2gfw_Draw_Character.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C1010[];
 extern char D_004C1020[];

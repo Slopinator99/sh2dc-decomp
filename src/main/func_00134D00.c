@@ -1,3 +1,4 @@
+/* clCollectCharaPosition (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C68C0[];
 extern char D_004C68DC[];

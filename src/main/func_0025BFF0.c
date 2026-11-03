@@ -1,3 +1,4 @@
+/* HH_Effect_Object_Manager (src/Effect2/hh_effect_object_def.c, beta debug symbols, exact) */
 int func_0025BFE0();
 void func_0024BA40();
 void func_001D1100();

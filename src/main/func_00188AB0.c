@@ -1,3 +1,4 @@
+/* sh2gfw_AllClear_TrMAN (src/GFW/sh2gfw_read_process.c, beta debug symbols, exact) */
 extern char D_00E82B30[];
 extern void func_00298670(void *, int, int);
 

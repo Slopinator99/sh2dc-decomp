@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* shGetEnemyMKNAttackPos (src/Chacter/m3_mkn.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D1980[];
 void func_002BDB88(void);

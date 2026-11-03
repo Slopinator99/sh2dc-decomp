@@ -1,3 +1,4 @@
+/* PlayerSetAttackWithRunIsOk (src/Chacter/m3_play_common.c, beta debug symbols, exact) */
 extern unsigned char D_003FF7F0;
 extern int D_003FF814;
 extern unsigned char D_003FFCB2;

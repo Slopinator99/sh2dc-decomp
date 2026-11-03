@@ -1,3 +1,4 @@
+/* sh2gfw_DeclimentLoopCounter (src/shGs/sh2gfw_GS_NewLoopEnv.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* InitSmokeTexEnv (src/Effect/ef_smoke.c, beta debug symbols, exact) */
 
 
 void func_00216700(int a0) {

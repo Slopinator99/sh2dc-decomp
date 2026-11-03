@@ -1,3 +1,4 @@
+/* shCharacterStayModelExecItem (src/Chacter/anime.c, beta debug symbols, exact) */
 typedef struct Q4 {
     int v[4];
 } Q4;

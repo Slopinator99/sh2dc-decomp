@@ -1,3 +1,4 @@
+/* draw_main_3dSYNC (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
 
 typedef signed char s8;
 typedef unsigned char u8;

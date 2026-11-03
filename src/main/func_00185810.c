@@ -1,3 +1,4 @@
+/* sh2gfw_Get_TFX (src/GFW/sh2gfw_Texpacket.c, beta debug symbols, exact) */
 typedef struct {
     char pad[0x24];
     unsigned char *data;

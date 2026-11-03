@@ -1,3 +1,4 @@
+/* kind_no (src/Item/otn_itemmain.c, beta debug symbols, exact) */
 typedef struct E {
     unsigned char b0;
     char pad[0x13];

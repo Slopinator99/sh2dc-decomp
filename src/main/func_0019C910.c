@@ -1,3 +1,4 @@
+/* vbNormalizeRadianAngle (src/view/vb_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002E2A70[];
 void func_0019C96C(void);

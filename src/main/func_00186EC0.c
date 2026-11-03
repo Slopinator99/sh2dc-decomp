@@ -1,3 +1,4 @@
+/* sh2gfw_Change_VUmode (src/GFW/sh2gfw_packetVU.c, beta debug symbols, exact) */
 extern char D_002D72F0[];
 
 int func_001869A0(int);

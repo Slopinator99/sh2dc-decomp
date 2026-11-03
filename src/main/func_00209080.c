@@ -1,3 +1,4 @@
+/* EFCTCartridgeDischarge (src/Effect/ef_cartridge.c, beta debug symbols, align) */
 void func_002090D0();
 void func_002095B0();
 

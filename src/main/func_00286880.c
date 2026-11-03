@@ -1,3 +1,4 @@
+/* GameMariaDamagedCountUp (src/Chacter/player_result.c, beta debug symbols, exact) */
 extern float D_0123620C;
 extern float D_01236210;
 

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* fog_view_screen_fog (src/Fog/fog.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005BA2D0[];
 extern char D_005BA310[];

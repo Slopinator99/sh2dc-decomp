@@ -1,3 +1,4 @@
+/* spkResetOT2 (src/Fog/spack.c, beta debug symbols, exact) */
 extern void *D_0064D7E0;
 extern int D_0064D7E8;
 extern int D_0064D800;

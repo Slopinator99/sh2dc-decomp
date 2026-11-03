@@ -1,3 +1,4 @@
+/* enBOSResetSpeed (src/Enemy/en_bos.c, beta debug symbols, align) */
 #include "common.h"
 
 void func_00143500(void *p) {

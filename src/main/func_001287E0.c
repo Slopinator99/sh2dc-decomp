@@ -1,3 +1,4 @@
+/* LightSetReflection (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 int func_001281A0();
 int func_001288B0();
 int func_00128950();

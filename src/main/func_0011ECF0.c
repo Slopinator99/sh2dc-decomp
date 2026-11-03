@@ -1,3 +1,4 @@
+/* shCharacterSetPlayer (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 extern int D_00406598;
 extern int D_00406594;
 

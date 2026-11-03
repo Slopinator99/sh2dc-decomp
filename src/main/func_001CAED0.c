@@ -1,3 +1,4 @@
+/* getopt_V (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
 extern int D_002D46C0;
 extern int D_002D46C8;
 

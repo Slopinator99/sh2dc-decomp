@@ -1,3 +1,4 @@
+/* EvSubPictureDisplayAndFadeIn (src/Event/event_sub.c, beta debug symbols, exact) */
 extern int D_01137718;
 
 void func_001F0D00(int);

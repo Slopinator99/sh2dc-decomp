@@ -1,3 +1,4 @@
+/* enFlagResetRotFloor (src/Enemy/en_common.c, beta debug symbols, align) */
 #include "common.h"
 
 void func_00146070(void *p) {

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* vcRenewalCamMatAng (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001751B0(void);
 void func_0019C980(void);

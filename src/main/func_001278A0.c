@@ -1,3 +1,4 @@
+/* Sort2 (src/Chacter_Draw/vifot/sh_kt_vif1ot2.c, beta debug symbols, exact) */
 int func_00127910();
 int func_00127920();
 int func_00127930();

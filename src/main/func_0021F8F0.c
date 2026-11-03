@@ -1,3 +1,4 @@
+/* CharaDataLoadCancel (src/Event/chara_data_load.c, beta debug symbols, exact) */
 void func_00182920();
 void func_002219D0();
 

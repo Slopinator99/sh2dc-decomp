@@ -1,3 +1,4 @@
+/* FcReadPart (src/Multi_thr/filesys/fcread.c, beta debug symbols, exact) */
 int func_001C6FA0();
 int func_001C7040();
 int func_0025D740();

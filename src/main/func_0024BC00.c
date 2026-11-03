@@ -1,3 +1,4 @@
+/* Object_Group_All_Initialize (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 int func_0024B8A0();
 void func_0024B910();
 void func_0024B030();

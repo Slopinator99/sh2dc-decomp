@@ -1,3 +1,4 @@
+/* fcSetParamForSystemCnf (src/Multi_thr/filesys/sh_chk_syscnf.c, beta debug symbols, exact) */
 extern char D_003663D8[];
 extern char D_003663E0[];
 void func_001C86F0();

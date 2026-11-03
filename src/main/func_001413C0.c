@@ -1,3 +1,4 @@
+/* DrawBloodDrop (src/Effect/ef_stage.c, beta debug symbols, fill) */
 int func_0011ED60();
 int func_0013F2B0();
 int func_0013F7B0();

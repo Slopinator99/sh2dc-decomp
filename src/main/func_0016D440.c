@@ -1,3 +1,4 @@
+/* enTYUGetSpeed (src/Enemy/en_tyu.c, beta debug symbols, exact) */
 typedef struct F5 {
     float f[5];
 } F5;

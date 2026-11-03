@@ -1,3 +1,4 @@
+/* SCAddPos (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 typedef struct A {
     char pad[0x20];
     float f20;

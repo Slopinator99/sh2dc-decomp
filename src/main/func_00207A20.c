@@ -1,3 +1,4 @@
+/* shCharacterSetEnemyONILow (src/Chacter/m3_oni.c, beta debug symbols, align) */
 extern void func_002078F0();
 extern void func_00120270(int, void *);
 

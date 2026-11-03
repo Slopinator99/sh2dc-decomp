@@ -1,3 +1,4 @@
+/* sd_setpath (select/sound/sd0712/ee/sd_call.c, beta debug symbols, exact) */
 extern int D_0104CD90;
 extern char D_010F0FC0[];
 extern void func_0029B580(char *, int);

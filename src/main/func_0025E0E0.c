@@ -1,3 +1,4 @@
+/* check_value (src/Chacter/m3_boat.c, beta debug symbols, exact) */
 int func_0025E0E0(float *a0, float f) {
     int i;
 

@@ -1,3 +1,4 @@
+/* printR_padstep (src/DBG/dbsw_sys.c, beta debug symbols, exact) */
 extern char D_002DF820[];
 extern char D_003C83D0[];
 int func_001D1510();

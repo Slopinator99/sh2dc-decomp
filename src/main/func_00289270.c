@@ -1,3 +1,4 @@
+/* MemShareGetEffect2WorkAddr (src/SH2_common/mem_share.c, beta debug symbols, exact) */
 extern int D_003A85AC;
 extern int D_003A85A8;
 

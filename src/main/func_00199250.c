@@ -1,3 +1,4 @@
+/* SeCallPosDirection (src/sound/sh_sound.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_010F6CD0[];
 asm void func_00199250(void) {

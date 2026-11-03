@@ -1,3 +1,4 @@
+/* sh2gde_SetSpot_JmsOrBG (src/GFW/sh2_set_drawenv.c, beta debug symbols, exact) */
 typedef struct S {
     char pad[8];
     char b8;

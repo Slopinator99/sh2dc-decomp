@@ -1,3 +1,4 @@
+/* PlayerGetNeckAngleY (src/Chacter/m3_play.c, beta debug symbols, align) */
 #include "common.h"
 
 extern void *D_003FF780;

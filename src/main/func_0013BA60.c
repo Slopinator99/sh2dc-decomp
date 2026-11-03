@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* clCheckHitEyesOnlyFloor (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00139320(void);
 void func_0013ACC0(void);

@@ -1,3 +1,4 @@
+/* EntryRecord_Handle_Create (src/DS_Pad/ds_sequencer.c, beta debug symbols, exact) */
 extern int D_00375DC8;
 int func_0021CA00();
 

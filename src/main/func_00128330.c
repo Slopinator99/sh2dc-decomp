@@ -1,3 +1,4 @@
+/* LightSetParallel (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 int *func_001281A0(void);
 void func_00298670(int *, int, int);
 void func_001288B0(int, int);

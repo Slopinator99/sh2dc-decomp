@@ -1,3 +1,4 @@
+/* shCharacterAnimePause_ (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 void func_001208D0(char *a0, int a1) {
     char *a = a0 + 0x280;
     char *b = a0 + 0x1F0;

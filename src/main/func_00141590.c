@@ -1,3 +1,4 @@
+/* DrawGunSmoke (src/Effect/ef_stage.c, beta debug symbols, fill) */
 int func_0013F2B0();
 int func_0013F7B0();
 int func_0013FB10();

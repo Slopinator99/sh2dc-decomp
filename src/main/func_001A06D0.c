@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* vcMakeFarWatchTgtPos (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003C3610[];
 void func_001751B0(void);

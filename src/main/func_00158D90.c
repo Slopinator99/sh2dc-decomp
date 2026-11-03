@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enMKNCtrlWaitFall (src/Enemy/en_mkn.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00144A10(void);
 void func_00145010(void);

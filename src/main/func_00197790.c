@@ -1,3 +1,4 @@
+/* sd_stat (select/sound/sd0712/ee/sd_call.c, beta debug symbols, exact) */
 extern int D_010F13C8;
 extern int D_010F13D0;
 extern int D_010F13D4;

@@ -1,3 +1,4 @@
+/* voBufReset (src/movie/pss_vobuf.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_00283B60(void *p) {

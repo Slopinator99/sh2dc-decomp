@@ -1,3 +1,4 @@
+/* shCharacterPlayerModelToDrama (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 int *func_0011ED60(int, int);
 void func_0011FFC0(int *, int);
 

@@ -1,3 +1,4 @@
+/* QueueObject_deQueue (src/Effect2/hh_packet.c, beta debug symbols, exact) */
 int func_0025D140(int *a0, float *a1) {
     int r = 0;
 

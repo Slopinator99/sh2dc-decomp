@@ -1,3 +1,4 @@
+/* HH_Class_Object_Packet_Kick (src/Effect2/hh_class_object_execute.c, beta debug symbols, exact) */
 int func_0025D1A0();
 void func_0025D540();
 

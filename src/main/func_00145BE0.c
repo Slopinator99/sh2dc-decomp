@@ -1,3 +1,4 @@
+/* enCheckPlayerSound (src/Enemy/en_common.c, beta debug symbols, exact) */
 typedef struct P {
     char pad[0x160];
     int w160;

@@ -1,3 +1,4 @@
+/* sh2ScfMakeTimeStrFromRTC (src/Multi_thr/scf/sh2_scf.c, beta debug symbols, exact) */
 int func_00243DC0();
 int func_00243FC0();
 

@@ -1,3 +1,4 @@
+/* enARMSetHandPos (src/Enemy/en_arm.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00223D70(void);
 asm void func_00223D10(void) {

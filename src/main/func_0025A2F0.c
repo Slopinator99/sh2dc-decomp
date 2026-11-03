@@ -1,3 +1,4 @@
+/* Area_Enable_Table_Clear (src/Effect2/hh_class_water_common.c, beta debug symbols, exact) */
 void func_0025A2F0(int *a0, unsigned a1) {
     unsigned i;
 

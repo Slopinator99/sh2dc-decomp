@@ -1,3 +1,4 @@
+/* dbSwitchSysInit (src/DBG/dbsw_sys.c, beta debug symbols, fill) */
 int func_0021E050();
 
 void func_0021EB10(void) {

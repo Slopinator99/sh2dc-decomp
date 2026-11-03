@@ -1,3 +1,4 @@
+/* shJamesSoundOn (src/Chacter/m3_play_efect.c, beta debug symbols, fill) */
 
 void func_00198B10();
 int func_0027A0B0(int a0, int a1)

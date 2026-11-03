@@ -1,3 +1,4 @@
+/* shBattleAddAttackQueue (src/Chacter/sh_character_battle.c, beta debug symbols, fill) */
 extern int D_004065E0;
 extern char D_004065E4[];
 extern char D_004065E8[];

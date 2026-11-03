@@ -1,3 +1,4 @@
+/* ktVif1Ot2Reset (src/Chacter_Draw/vifot/sh_kt_vif1ot2.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern void func_00298670(int, int, int);

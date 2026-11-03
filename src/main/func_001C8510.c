@@ -1,3 +1,4 @@
+/* shHdRead (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 int func_001C7A10();
 int func_001C8390();
 int func_001C8410();

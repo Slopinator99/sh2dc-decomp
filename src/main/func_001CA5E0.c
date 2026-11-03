@@ -1,3 +1,4 @@
+/* init_sh2_devsys (src/Multi_thr/sys/init_mt_sys.c, beta debug symbols, exact) */
 extern char D_01174640[];
 int func_001C6B10();
 int func_001C9D40();

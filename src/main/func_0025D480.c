@@ -1,3 +1,4 @@
+/* HH_Vif1PacketBuffer_GifTag_Open (src/Effect2/hh_packet.c, beta debug symbols, fill) */
 extern char D_003C9180[];
 extern char D_003C9190[];
 extern char D_003C91A8[];

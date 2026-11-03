@@ -1,3 +1,4 @@
+/* shCharacterHumanEDIAnimeSetP (src/Chacter/m3_eddie.c, beta debug symbols, gap) */
 #include "common.h"
 
 extern char D_003BF530[];

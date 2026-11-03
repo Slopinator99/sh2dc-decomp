@@ -1,3 +1,4 @@
+/* shCharacterSetHumanRPJMSLow (src/Chacter/m3_rpjames.c, beta debug symbols, exact) */
 extern void func_0023BE90();
 extern void func_00120270(int, void *);
 

@@ -1,3 +1,4 @@
+/* enNSECtrlGoPlayable (src/Enemy/en_nse.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_0015C7B0(void *p) {

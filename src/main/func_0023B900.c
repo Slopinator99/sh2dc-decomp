@@ -1,3 +1,4 @@
+/* EvRoomInit (src/Event/stage/stg_tgs_trial.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001757A0(void);
 void func_00198B10(void);

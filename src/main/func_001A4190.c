@@ -1,3 +1,4 @@
+/* vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_0019C9D0(void);
 void func_001A5D60(void);

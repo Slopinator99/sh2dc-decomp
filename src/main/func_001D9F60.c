@@ -1,3 +1,4 @@
+/* sh2gfw_EnQue_spkTexture (src/Fog/spkTexMan.c, beta debug symbols, fill) */
 extern int D_01180220;
 extern char D_0118024C[];
 extern char D_01180224[];

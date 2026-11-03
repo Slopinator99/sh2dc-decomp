@@ -1,3 +1,4 @@
+/* clCheckSubLineToColumnPlus (src/Collision/cl_calc2.c, beta debug symbols, exact) */
 void func_00134718(void);
 void func_0013475C(void);
 void func_001347C8(void);

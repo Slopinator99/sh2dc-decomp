@@ -1,3 +1,4 @@
+/* SubtitlesExec (src/Event/demoview.c, beta debug symbols, fill) */
 extern int D_011444F8;
 extern int D_01144F90;
 extern int D_011444F0;

@@ -1,3 +1,4 @@
+/* enSetHitBack (src/Enemy/en_common.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_00145440(void) {
     addiu $sp, $sp, -16

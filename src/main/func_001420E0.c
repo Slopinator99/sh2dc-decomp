@@ -1,3 +1,4 @@
+/* InitGunFireTexEnv (src/Effect/ef_stage.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_001420E0(void *p) {

@@ -1,3 +1,4 @@
+/* item_fade_in (src/Item/otn_itemmain.c, beta debug symbols, exact) */
 extern unsigned char D_01180D0C;
 extern int D_01180D08;
 

@@ -1,3 +1,4 @@
+/* Init2ndOT (src/Chacter_Draw/vifot/sh_kt_vif1ot2.c, beta debug symbols, exact) */
 typedef struct N {
     int p0;
     struct N *next;

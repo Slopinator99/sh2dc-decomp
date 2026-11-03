@@ -1,3 +1,4 @@
+/* InstanceHierarchyTable_Registry (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 int func_0024B490(int *a0, int *a1) {
     int **pp = (int **)(a0[3] + a1[0] * 4);
 

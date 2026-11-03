@@ -1,3 +1,4 @@
+/* enSCUCtrlEvent (src/Enemy/en_scu.c, beta debug symbols, exact) */
 extern void func_00169950();
 extern void func_00147290(int);
 

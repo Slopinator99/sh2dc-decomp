@@ -1,3 +1,4 @@
+/* shCharacterSetPlayerLow (src/Chacter/m3_play.c, beta debug symbols, align) */
 typedef struct W {
     char pad[0x164];
     float a;

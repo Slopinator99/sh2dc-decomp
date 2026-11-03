@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enEfctDrawSpray (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D34C0[];
 void func_00153F50(void);

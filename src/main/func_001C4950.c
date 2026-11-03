@@ -1,3 +1,4 @@
+/* ___fsSubCmdCheckCdHdFile (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
 char *func_001C4950(char *a0) {
     char c;
 

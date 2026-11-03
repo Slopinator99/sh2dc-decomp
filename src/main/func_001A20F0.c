@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* vcMakeIdealCamPosUseVC_ROAD_DATA (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003C3620[];
 extern char D_003C3630[];

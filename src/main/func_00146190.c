@@ -1,3 +1,4 @@
+/* enCalcDirection (src/Enemy/en_common.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175200(void);
 asm void func_00146190(void) {

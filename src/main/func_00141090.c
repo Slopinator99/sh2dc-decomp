@@ -1,3 +1,4 @@
+/* GunFireLocalRotV (src/Effect/ef_stage.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175600(void);
 void func_00175640(void);

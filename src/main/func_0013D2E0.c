@@ -1,3 +1,4 @@
+/* kari_init_colidata (src/Collision/kari_atari_allinit.c, beta debug symbols, exact) */
 extern int D_004CA0D8;
 extern int D_004CA0E0;
 extern int D_004CA0F0[];

@@ -1,3 +1,4 @@
+/* d1sGetCurCmdId (src/Multi_thr/dma/dma1serv.c, beta debug symbols, exact) */
 extern int D_0104CAA0;
 extern int func_00191250(int);
 

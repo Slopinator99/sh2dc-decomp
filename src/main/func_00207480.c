@@ -1,3 +1,4 @@
+/* shCharacterSetEnemyBOSLow (src/Chacter/m3_bos.c, beta debug symbols, align) */
 extern void func_00207360();
 extern void func_00120270(int, void *);
 

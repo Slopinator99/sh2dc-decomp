@@ -1,3 +1,4 @@
+/* ClusterAnimeNew (src/Chacter_Draw/clani.c, beta debug symbols, fill) */
 
 typedef signed char s8;
 typedef unsigned char u8;

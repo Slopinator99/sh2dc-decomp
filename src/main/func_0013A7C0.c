@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* clCheckHitThrustGunVector (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C4910[];
 void func_0013AAC0(void);

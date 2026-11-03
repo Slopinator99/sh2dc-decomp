@@ -1,3 +1,4 @@
+/* enCheckPlayerWeapon (src/Enemy/en_common.c, beta debug symbols, exact) */
 
 extern unsigned char D_003FFCAC;
 int func_00145B60(void)

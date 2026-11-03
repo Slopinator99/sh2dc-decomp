@@ -1,3 +1,4 @@
+/* QueueObject_Initialize (src/Effect2/hh_packet.c, beta debug symbols, exact) */
 
 
 void func_0025D0B0(int a0) {

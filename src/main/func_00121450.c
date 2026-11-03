@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* shGetEnemySCUAttackPos (src/Chacter/m3_scu.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D24B0[];
 void func_00175440(void);

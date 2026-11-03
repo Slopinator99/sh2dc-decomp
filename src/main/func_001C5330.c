@@ -1,3 +1,4 @@
+/* ___fsSubCmdHdFixFile (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
 int func_001C51B0(char *);
 
 int func_001C5330(char *a0) {

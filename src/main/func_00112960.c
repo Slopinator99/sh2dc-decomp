@@ -1,3 +1,4 @@
+/* PlayerGetTarget (src/Chacter/m3_play.c, beta debug symbols, align) */
 extern unsigned char D_003FFCA5;
 extern int D_003FFC64;
 extern int D_003FF780;

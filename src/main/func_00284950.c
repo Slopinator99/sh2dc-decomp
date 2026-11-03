@@ -1,3 +1,4 @@
+/* Light_Spot_OnOffCheck2 (src/Chacter_Draw/sh2_JmsSpot_Man.c, beta debug symbols, align) */
 extern unsigned D_01137C60;
 
 int func_00284950(void) {

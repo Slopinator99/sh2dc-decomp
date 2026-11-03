@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enEfctSetSpray (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00152B80(void);
 void func_001757A0(void);

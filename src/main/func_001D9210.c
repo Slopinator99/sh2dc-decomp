@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* DeleteEnemyWorkOut (src/Event/chara_admin.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01137BB0[];
 void func_001D16A0(void);

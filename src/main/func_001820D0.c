@@ -1,3 +1,4 @@
+/* sh2gfw_setREF_TEXFLUSH (src/GFW/sh2gfw_GSCTL_man.c, beta debug symbols, exact) */
 extern int *D_00E754B4;
 extern char D_002D6810[];
 

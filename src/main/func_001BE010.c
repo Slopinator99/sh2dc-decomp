@@ -1,3 +1,4 @@
+/* fontClear (src/Font/font.c, beta debug symbols, align) */
 extern short D_011699EE;
 extern short D_011699EC;
 extern int D_01169054;

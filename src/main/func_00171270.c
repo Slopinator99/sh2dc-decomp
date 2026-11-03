@@ -1,3 +1,4 @@
+/* fog_part_grid (src/Fog/fog.c, beta debug symbols, gap) */
 asm void func_00171270(void) {
     addiu $sp, $sp, -0x50
     sq $s4, 0x40($sp)

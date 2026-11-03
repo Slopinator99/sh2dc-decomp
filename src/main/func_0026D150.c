@@ -1,3 +1,4 @@
+/* HH_Class_Suffix_Water_08 (src/Effect2/hh_class_water_08.c, beta debug symbols, exact) */
 extern int func_0025D1E0();
 extern void func_0025D480();
 extern void func_002BCED0(int, int, int);

@@ -1,3 +1,4 @@
+/* enEfctSetSprayTex (src/Enemy/en_effect.c, beta debug symbols, align) */
 extern char D_0058B420[];
 extern long func_0025CCE0(int, int);
 

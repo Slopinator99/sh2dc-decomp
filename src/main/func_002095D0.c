@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* efCartridgeDrawCart (src/Effect/ef_cartridge.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175600(void);
 void func_00175640(void);

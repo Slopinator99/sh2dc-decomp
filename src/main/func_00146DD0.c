@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enCheckNearPlayer (src/Enemy/en_common.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001455E0(void);
 void func_00145A10(void);

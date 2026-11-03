@@ -1,3 +1,4 @@
+/* sh2gfw_set_d1cid (src/Chacter_Draw/sh2gfw_Draw_Character.c, beta debug symbols, exact) */
 extern int D_0064FE04;
 extern int D_004C1000;
 extern int D_004C1004;

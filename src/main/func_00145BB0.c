@@ -1,3 +1,4 @@
+/* enGetPlayerAngle (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
 float func_00145BB0(void *p) {

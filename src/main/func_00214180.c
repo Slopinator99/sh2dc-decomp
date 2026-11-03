@@ -1,3 +1,4 @@
+/* ps2ScfGetAspect (src/Multi_thr/scf/ps2_scf.c, beta debug symbols, exact) */
 extern int D_00374720;
 extern void func_002A9060(int);
 extern int func_002BD060();

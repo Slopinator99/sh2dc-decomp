@@ -1,3 +1,4 @@
+/* clGetHitSectListVECHIT (src/Collision/cl_main.c, beta debug symbols, exact) */
 int func_001BAAB0();
 void func_0013AD30();
 void func_0013B000();

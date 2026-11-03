@@ -1,3 +1,4 @@
+/* EFCTSetGunFireEddie (src/Effect/ef_common.c, beta debug symbols, exact) */
 extern void func_0013EBB0(int, int, int, int);
 extern void func_0013ECD0(int, int, int);
 

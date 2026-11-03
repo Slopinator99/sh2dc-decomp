@@ -1,3 +1,4 @@
+/* shCharacterSetEnemyPAPLow (src/Chacter/m3_pap.c, beta debug symbols, gap) */
 void func_00120270(int, void *);
 void func_00107050();
 

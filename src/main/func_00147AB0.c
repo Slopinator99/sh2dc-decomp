@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enSetHitColumn (src/Enemy/en_common.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2E40[];
 extern char D_002D2E50[];

@@ -1,3 +1,4 @@
+/* Exec_PreDraw_OVfunc (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
 typedef struct B {
     char pad[0x10];
     void (*fn)(void);

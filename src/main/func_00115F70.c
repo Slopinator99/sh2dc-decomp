@@ -1,3 +1,4 @@
+/* PlayerUpdateStatus2D (src/Chacter/m3_play_2d.c, beta debug symbols, exact) */
 extern int D_003FFD18;
 extern float D_003FFD10;
 int func_00206950();

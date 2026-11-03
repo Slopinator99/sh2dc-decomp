@@ -1,3 +1,4 @@
+/* shCharacterNeckAngleExec (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 void func_00100A50();
 
 int func_0011E9B0(char *a0) {

@@ -1,3 +1,4 @@
+/* PlayerCheckSetParameterPhase1 (src/Chacter/m3_play.c, beta debug symbols, align) */
 extern unsigned char D_003FFCAC;
 extern short D_003FFCAE;
 extern short D_003FFCB0;

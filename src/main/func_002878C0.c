@@ -1,3 +1,4 @@
+/* shCharacterSetEnemyTY23Low (src/Chacter/m3_ty23.c, beta debug symbols, exact) */
 extern void func_002877E0();
 extern void func_00120270(int, void *);
 

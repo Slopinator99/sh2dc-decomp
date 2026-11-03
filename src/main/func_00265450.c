@@ -1,3 +1,4 @@
+/* _loadBgMem_CheckUnitC (src/LoadBg/loadbg_mem.c, beta debug symbols, exact) */
 int func_00265450(int *a0, int a1, unsigned short a2) {
     if (a0 == 0) {
         return -3;

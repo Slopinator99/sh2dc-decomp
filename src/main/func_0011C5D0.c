@@ -1,3 +1,4 @@
+/* PlayerUpdateStatus3D (src/Chacter/m3_play_3d.c, beta debug symbols, exact) */
 extern int D_003FFD50;
 extern float D_003FFD48;
 

@@ -1,3 +1,4 @@
+/* sd_3d_call (select/sound/sd0712/ee/sd_call.c, beta debug symbols, exact) */
 int func_00198170(int);
 
 int func_00198120(int a0) {

@@ -1,3 +1,4 @@
+/* EFCTNextFrame (src/Effect/ef_common.c, beta debug symbols, exact) */
 typedef struct P {
     char pad[0x10];
     char b10;

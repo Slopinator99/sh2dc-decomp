@@ -1,3 +1,4 @@
+/* PlayingInfoHotInit (src/sh2_init.c, beta debug symbols, align) */
 extern short D_012361EA;
 extern char D_012361E8;
 extern short D_012361EE;

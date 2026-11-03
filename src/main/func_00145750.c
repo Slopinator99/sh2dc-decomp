@@ -1,3 +1,4 @@
+/* enAttackCheckHug (src/Enemy/en_common.c, beta debug symbols, exact) */
 typedef struct C {
     char pad[0x140];
     int r;

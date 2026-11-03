@@ -1,3 +1,4 @@
+/* fsCmdCheckFixFile (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
 
 void func_00191400(void);
 int func_001C49A0(int);

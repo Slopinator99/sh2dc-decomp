@@ -1,3 +1,4 @@
+/* DSR_Sequencer (src/DS_Pad/ds_sequencer.c, beta debug symbols, exact) */
 int func_0021C120();
 int func_0021C800();
 int func_0021D0C0();

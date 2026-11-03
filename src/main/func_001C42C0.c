@@ -1,3 +1,4 @@
+/* fontGetStatus (src/Font/font.c, beta debug symbols, exact) */
 extern short D_01169084;
 extern short D_01169A0E;
 extern short D_011699EC;

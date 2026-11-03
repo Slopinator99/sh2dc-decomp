@@ -1,3 +1,4 @@
+/* loadBgMAP_BlockInit (src/LoadBg/loadbg_map.c, beta debug symbols, exact) */
 extern char D_0039F584[];
 extern char D_0039F568[];
 extern char D_0039F5A0[];

@@ -1,3 +1,4 @@
+/* getopt_h (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
 typedef struct E {
     int w0;
     char b4;

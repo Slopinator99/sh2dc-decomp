@@ -1,3 +1,4 @@
+/* _loadBgMem_AddUnitC (src/LoadBg/loadbg_mem.c, beta debug symbols, exact) */
 int func_00265610(int *a0, int *a1) {
     int *p;
 

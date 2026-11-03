@@ -1,3 +1,4 @@
+/* kari_sh2gfw_VUMICRO_registchain (src/GFW/gfw_test/sh2_dmachain_regist.c, beta debug symbols, exact) */
 extern char D_002C1F90[];
 
 int func_001869A0(int);

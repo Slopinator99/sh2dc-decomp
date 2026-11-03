@@ -1,3 +1,4 @@
+/* enSetTimer (src/Enemy/en_common.c, beta debug symbols, exact) */
 int func_00146B90();
 
 void func_00146BD0(char *a0, int a1) {

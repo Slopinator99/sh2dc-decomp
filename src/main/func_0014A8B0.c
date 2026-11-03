@@ -1,3 +1,4 @@
+/* enAnimeRestart (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern void func_00120940(void *);

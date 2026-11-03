@@ -1,3 +1,4 @@
+/* InitBloodTexEnv (src/Effect/ef_stage.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_001420C0(void *p) {

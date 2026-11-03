@@ -1,3 +1,4 @@
+/* enREDCtrlGoPlayable (src/Enemy/en_red.c, beta debug symbols, align) */
 #include "common.h"
 
 void func_00162650(void *p) {

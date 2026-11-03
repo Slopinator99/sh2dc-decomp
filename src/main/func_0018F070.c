@@ -1,3 +1,4 @@
+/* d1sPutCmd0 (src/Multi_thr/dma/dma1serv.c, beta debug symbols, exact) */
 extern int D_0104CAA0;
 
 int func_00190770(int, int);

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* ConvertLocalToWorld (src/Effect/ef_broken_glass.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004CA140[];
 extern char D_004CA150[];

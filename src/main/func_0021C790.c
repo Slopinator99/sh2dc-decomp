@@ -1,3 +1,4 @@
+/* EntryRecord_Attribute_Get (src/DS_Pad/ds_sequencer.c, beta debug symbols, exact) */
 #include "common.h"
 
 unsigned short func_0021C790(void *p) {

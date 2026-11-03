@@ -1,3 +1,4 @@
+/* EFCTSetGunFire (src/Effect/ef_common.c, beta debug symbols, exact) */
 extern unsigned char D_01137C86;
 
 int func_00279C70(void);

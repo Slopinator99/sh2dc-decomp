@@ -1,3 +1,4 @@
+/* fogSetCollisionMain (src/Fog/fogdata.c, beta debug symbols, align) */
 extern char D_005A4590[];
 extern char D_005BA330[];
 void func_001700D0(void);

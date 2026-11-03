@@ -1,3 +1,4 @@
+/* shPushRandSeed (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern int D_002D4898;

@@ -1,3 +1,4 @@
+/* enIKESoundSwing (src/Enemy/en_ike.c, beta debug symbols, exact) */
 int func_00175770();
 void func_0014AB90(int, float, int);
 

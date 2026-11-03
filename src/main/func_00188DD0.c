@@ -1,3 +1,4 @@
+/* sh2gfw_Set_TR_Tex (src/GFW/sh2gfw_read_process.c, beta debug symbols, exact) */
 extern char D_00E82B30[];
 extern void func_0017B5D0(void *, int);
 extern void func_001886C0(int);

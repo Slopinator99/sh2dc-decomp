@@ -1,3 +1,4 @@
+/* PlayerEventMoveIsEnd (src/Chacter/m3_play_event.c, beta debug symbols, align) */
 extern unsigned char D_003FF7FA;
 extern unsigned char D_003FF7FC;
 int func_00107660();

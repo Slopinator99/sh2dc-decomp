@@ -1,3 +1,4 @@
+/* d2cSubSubCmdCheckFlushCache (src/Multi_thr/dma/dma2cmd.c, beta debug symbols, exact) */
 extern int D_0104CAA8;
 extern int D_0104CAB0;
 

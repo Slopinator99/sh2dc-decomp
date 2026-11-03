@@ -1,3 +1,4 @@
+/* Grid_Work_Initialize (src/Effect2/hh_class_water_08.c, beta debug symbols, exact) */
 extern void func_00298670(int, int, int);
 
 void func_0026C420(int p0) {

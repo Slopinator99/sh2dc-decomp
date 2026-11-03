@@ -1,3 +1,4 @@
+/* ItemPutForShelf (src/Event/item.c, beta debug symbols, exact) */
 extern int *D_011377A0;
 
 void func_001B8040(void) {

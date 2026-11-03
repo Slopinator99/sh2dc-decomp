@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* shGetEnemyTYUAttackPos (src/Chacter/m3_tyu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_00374040[];
 void func_002BDB88(void);

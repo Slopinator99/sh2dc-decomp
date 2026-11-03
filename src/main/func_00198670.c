@@ -1,3 +1,4 @@
+/* sd_3d_stop (select/sound/sd0712/ee/sd_call.c, beta debug symbols, exact) */
 extern int D_010F0DDC[][4];
 extern char D_0104CDA0[];
 

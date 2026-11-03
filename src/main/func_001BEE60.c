@@ -1,3 +1,4 @@
+/* fontPrintStr (src/Font/font.c, beta debug symbols, align) */
 extern short D_01169070;
 extern short D_01169072;
 void func_001BEF10();

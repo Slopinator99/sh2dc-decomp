@@ -1,3 +1,4 @@
+/* lower_relax (src/Chacter/m3_play_common.c, beta debug symbols, fill) */
 extern int D_003FF810;
 extern char D_003FF804[];
 extern unsigned char D_003FFCAC;

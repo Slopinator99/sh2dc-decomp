@@ -1,3 +1,4 @@
+/* upper_wall_f (src/Chacter/m3_play_common.c, beta debug symbols, exact) */
 extern int D_003FF810;
 extern int D_003FF800;
 void func_001075C0();

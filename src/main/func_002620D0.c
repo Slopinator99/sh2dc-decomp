@@ -1,3 +1,4 @@
+/* loadBg2x2_GetCacheWork (src/LoadBg/loadbg_2x2.c, beta debug symbols, exact) */
 extern int D_0120DF4C;
 int func_00289210();
 

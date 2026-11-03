@@ -1,3 +1,4 @@
+/* fog_set_stay (src/Fog/fog.c, beta debug symbols, gap) */
 extern char D_005BA340[];
 asm void func_00170F40(void) {
     lui $v1, (0x70000800 >> 16)

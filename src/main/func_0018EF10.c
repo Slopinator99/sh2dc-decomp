@@ -1,3 +1,4 @@
+/* d1cSend (src/Multi_thr/dma/dma1cmd.c, beta debug symbols, exact) */
 extern void func_0018EED0();
 extern void func_0018F0B0();
 extern void func_0018ED50(int);

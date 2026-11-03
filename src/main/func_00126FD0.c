@@ -1,3 +1,4 @@
+/* shBattleInitEnemyCheckWork (src/Chacter/sh_character_status.c, beta debug symbols, exact) */
 extern char D_00406790[];
 extern char D_004066A0[];
 extern int D_00406688;

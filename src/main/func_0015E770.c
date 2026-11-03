@@ -1,3 +1,4 @@
+/* enNSESetDownTime (src/Enemy/en_nse.c, beta debug symbols, align) */
 typedef struct H5 {
     short s[5];
 } H5;

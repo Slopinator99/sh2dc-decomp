@@ -1,3 +1,4 @@
+/* shCharacterDelete (src/Chacter/m3_sc.c, beta debug symbols, fill) */
 extern int D_00406598;
 extern char D_0040659C;
 int func_0011E5A0();

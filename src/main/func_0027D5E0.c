@@ -1,3 +1,4 @@
+/* MoviePreSet (src/movie/movie_main.c, beta debug symbols, exact) */
 int func_0027D2B0();
 int func_0027DA00();
 int func_00288DD0();

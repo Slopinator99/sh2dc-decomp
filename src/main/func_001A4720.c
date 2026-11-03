@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* vcSetDataToVwSystem (src/view/vc_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175D00(void);
 void func_001A49B0(void);

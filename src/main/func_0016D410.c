@@ -1,3 +1,4 @@
+/* enTYUAnimeExec (src/Enemy/en_tyu.c, beta debug symbols, exact) */
 extern char D_002D4548[];
 extern void func_0014A1F0(int, void *, int);
 

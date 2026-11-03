@@ -1,3 +1,4 @@
+/* texSlotBeginToUse (src/Multi_thr/dma/texslot.c, beta debug symbols, exact) */
 extern int D_002DF7A4[][4];
 
 void func_002A9060(int);

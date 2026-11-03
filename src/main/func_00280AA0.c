@@ -1,3 +1,4 @@
+/* pssInit (src/movie/pss_main.c, beta debug symbols, fill) */
 extern int D_003A7E80;
 extern int D_01222EB8;
 extern int D_01222EC4;

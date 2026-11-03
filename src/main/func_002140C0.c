@@ -1,3 +1,4 @@
+/* ps2ScfInit (src/Multi_thr/scf/ps2_scf.c, beta debug symbols, exact) */
 extern int D_00374720;
 extern char D_00374718[];
 int func_001E9DF0();

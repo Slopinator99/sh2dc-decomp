@@ -1,3 +1,4 @@
+/* fogSetColor (src/Fog/fog.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern unsigned int D_005BA3FC;

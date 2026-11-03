@@ -1,3 +1,4 @@
+/* pssSetSubTitleData (src/movie/pss_main.c, beta debug symbols, align) */
 extern int D_01222E80;
 extern int D_01222E84;
 extern int D_01222E88;

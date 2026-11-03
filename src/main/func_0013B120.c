@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* clCheckCrossLine2BoxXZ (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2C00[];
 void func_0013B360(void);

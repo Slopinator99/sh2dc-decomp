@@ -1,3 +1,4 @@
+/* clAddDynamicFloor (src/Collision/cl_main.c, beta debug symbols, align) */
 
 extern int D_004C59A8;
 extern char D_004C5920[];

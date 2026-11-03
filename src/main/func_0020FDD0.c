@@ -1,3 +1,4 @@
+/* enONICtrlSleep (src/Enemy/en_oni.c, beta debug symbols, align) */
 int func_00145850();
 void func_00145990();
 

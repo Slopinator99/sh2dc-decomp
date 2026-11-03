@@ -1,3 +1,4 @@
+/* enSetTransN (src/Enemy/en_common.c, beta debug symbols, exact) */
 void func_00149850();
 
 void func_0014A660(char *a0, int a1) {

@@ -1,3 +1,4 @@
+/* UpdateSParam (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 typedef struct S {
     char pad[0x78];
     float f78;

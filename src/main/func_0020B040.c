@@ -1,3 +1,4 @@
+/* mar_muteki_set (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
 extern unsigned char D_011C1A3B;
 extern float D_011C1C6C;
 extern unsigned char D_011C1C8F;

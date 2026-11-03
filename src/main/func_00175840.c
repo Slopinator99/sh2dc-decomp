@@ -1,3 +1,4 @@
+/* shRandV_asm (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D4898[];
 asm void func_00175840(void) {

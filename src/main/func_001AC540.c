@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* get_spot_camera_angle (src/sh2shd/sh2shd_shadow_model.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_001AC540(void) {
     addiu $sp, $sp, -16

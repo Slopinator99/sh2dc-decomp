@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* vcMoveAndSetCamera (src/view/vc_util.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0120D8F0[];
 extern char D_0120D930[];

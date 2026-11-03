@@ -1,3 +1,4 @@
+/* shBattleSetLookArea (src/Chacter/sh_character_status.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_00126F70(void *p, float a, float b) {

@@ -1,3 +1,4 @@
+/* kari_Thr_LFD2TextureSend (src/Lens/kari_lf_draw.c, beta debug symbols, fill) */
 extern int D_0104CA80;
 extern int D_0104CA58;
 extern int D_0104CA5C;

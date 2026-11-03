@@ -1,3 +1,4 @@
+/* sh2gfw_Set_DepthFogFAFB (src/GFW/sh2_set_drawenv.c, beta debug symbols, exact) */
 extern float D_002D6E10;
 extern float D_002D6E14;
 extern float D_002D6E18;

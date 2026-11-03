@@ -1,3 +1,4 @@
+/* enBOSCtrlAttack (src/Enemy/en_bos.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00143500(void);
 void func_00143520(void);

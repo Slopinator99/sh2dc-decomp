@@ -1,3 +1,4 @@
+/* shCdInit (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 void func_001C71E0(int);
 int func_001C7420(int);
 void func_001C7310(int);

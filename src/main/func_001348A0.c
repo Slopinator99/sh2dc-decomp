@@ -1,3 +1,4 @@
+/* clCheckSubWallToColumn (src/Collision/cl_calc2.c, beta debug symbols, exact) */
 asm void func_001348A0(void) {
     addiu $v0, $a0, 0x20
     sw $zero, 0x0($a0)

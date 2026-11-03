@@ -1,3 +1,4 @@
+/* texSlotSetCurTexID (src/Multi_thr/dma/texslot.c, beta debug symbols, exact) */
 extern int D_002DF7A8[][4];
 
 int func_00190070(int a0, int a1) {

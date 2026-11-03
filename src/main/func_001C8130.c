@@ -1,3 +1,4 @@
+/* shCdGetDiskType (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 extern void func_001C71E0();
 extern void func_001C7260();
 extern int func_002A65D0();

@@ -1,3 +1,4 @@
+/* shCharacterSetEnemyREDLow (src/Chacter/m3_red.c, beta debug symbols, exact) */
 extern void func_0011DFA0();
 extern void func_00120270(int, void *);
 

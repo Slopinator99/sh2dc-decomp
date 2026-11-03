@@ -1,3 +1,4 @@
+/* ScreenEffectInit (src/Effect/screen_effect.c, beta debug symbols, exact) */
 extern int D_011C1520;
 extern int D_011C1524;
 extern int D_011C152C;

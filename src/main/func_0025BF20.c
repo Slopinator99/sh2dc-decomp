@@ -1,3 +1,4 @@
+/* HH_Effect_Object_Impact_Post (src/Effect2/hh_effect_object_def.c, beta debug symbols, exact) */
 int func_0024B9D0();
 int func_0025BFE0();
 

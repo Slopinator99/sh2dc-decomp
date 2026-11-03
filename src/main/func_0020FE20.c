@@ -1,3 +1,4 @@
+/* enONICtrlGoPlayable (src/Enemy/en_oni.c, beta debug symbols, align) */
 
 
 void func_0020FE20(int a0) {

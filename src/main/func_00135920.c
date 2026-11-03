@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* clCollectCharaALL (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2BC0[];
 extern char D_004C68C0[];

@@ -1,3 +1,4 @@
+/* InitFlameTexEnv (src/Effect/ef_flame.c, beta debug symbols, exact) */
 
 
 void func_002186F0(int a0) {

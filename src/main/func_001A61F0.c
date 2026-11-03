@@ -1,3 +1,4 @@
+/* vwSetCoordRefAndEntou (src/view/vw_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01101A20[];
 void func_001751B0(void);

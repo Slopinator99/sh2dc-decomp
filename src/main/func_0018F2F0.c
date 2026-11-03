@@ -1,3 +1,4 @@
+/* d2cInit (src/Multi_thr/dma/dma2cmd.c, beta debug symbols, exact) */
 extern void func_0018F2D0();
 extern void func_0018F490();
 extern void func_0018F1C0(int);

@@ -1,3 +1,4 @@
+/* mar_sub_flg_check (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
 extern int D_011C1A40;
 extern unsigned char D_011C1A3A;
 extern char D_011C1900[];

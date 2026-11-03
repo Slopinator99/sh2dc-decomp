@@ -1,3 +1,4 @@
+/* type (src/Chacter_Draw/sh2gfw_CharacterOT.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

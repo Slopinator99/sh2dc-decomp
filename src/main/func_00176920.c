@@ -1,3 +1,4 @@
+/* spkSetOT (src/Fog/spack.c, beta debug symbols, align) */
 extern char D_0064D7E0[];
 asm void func_00176920(void) {
     la $t0, D_0064D7E0

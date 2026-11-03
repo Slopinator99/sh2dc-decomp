@@ -1,3 +1,4 @@
+/* mar_main_alert (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
 int func_0020A1E0();
 int func_0020AFD0();
 int func_0020B040();

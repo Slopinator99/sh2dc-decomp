@@ -1,3 +1,4 @@
+/* handler_endimage (src/movie/pss_disp.c, beta debug symbols, exact) */
 void func_0027FC90(void);
 void func_00283D00(void);
 asm void func_00280480(void) {

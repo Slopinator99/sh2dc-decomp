@@ -1,3 +1,4 @@
+/* shCharacterAnimeSpeedGet_ (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 short func_00120730(char *a0, int a1) {
     char *p;
 

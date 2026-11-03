@@ -1,3 +1,4 @@
+/* shCdGetError (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 extern void func_001C7260();
 extern int func_002A6668();
 extern void func_001C72D0();

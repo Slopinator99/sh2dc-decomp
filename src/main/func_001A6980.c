@@ -1,3 +1,4 @@
+/* step_init_ONE (src/sh2gfw_all_sysinit.c, beta debug symbols, align) */
 extern void func_00264E40(int, int, int, int);
 extern void func_00265050();
 extern void func_001A6C00();

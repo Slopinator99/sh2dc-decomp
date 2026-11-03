@@ -1,3 +1,4 @@
+/* ClusterAnimeDelete (src/Chacter_Draw/clani.c, beta debug symbols, exact) */
 extern char D_00450080[];
 void func_00298670();
 

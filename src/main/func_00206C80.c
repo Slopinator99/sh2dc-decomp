@@ -1,3 +1,4 @@
+/* shCharacterSetHumanMARLow (src/Chacter/m3_maria.c, beta debug symbols, exact) */
 typedef struct W {
     char pad[0x164];
     float a;

@@ -1,3 +1,4 @@
+/* MemoEnd (src/Event/memo.c, beta debug symbols, align) */
 extern char D_012361E3;
 extern char D_011F1EB8;
 extern int D_01101B88;

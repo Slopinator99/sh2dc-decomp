@@ -1,3 +1,4 @@
+/* fade_in (src/Item/otn_option.c, beta debug symbols, exact) */
 extern short D_011C17B8;
 void func_001F0D00(int, float);
 int func_001F0F30();

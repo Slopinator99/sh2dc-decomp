@@ -1,3 +1,4 @@
+/* enAnimeFrameSet (src/Enemy/en_common.c, beta debug symbols, exact) */
 typedef struct S {
     char pad[0x14];
     int w14;

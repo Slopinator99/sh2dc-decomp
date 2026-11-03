@@ -1,3 +1,4 @@
+/* CmdQueueGetCurrentCommandId (src/Multi_thr/util/cmd_serv.c, beta debug symbols, exact) */
 #include "common.h"
 
 int func_002A8F10();

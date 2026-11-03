@@ -1,3 +1,4 @@
+/* Model3DrawVu0Parts (src/Chacter_Draw/model3_vu0_n.c, beta debug symbols, exact) */
 extern int D_00452560;
 extern int D_00452558;
 extern int D_00452550;

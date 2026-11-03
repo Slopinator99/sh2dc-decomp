@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* ChizuDisplay (src/Event/chizu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175B70(void);
 void func_00175EB0(void);

@@ -1,3 +1,4 @@
+/* LocalWrapper_TextureTransport_Entry_Delete (src/Effect2/hh_effect_object_texture.c, beta debug symbols, exact) */
 
 extern char D_00E56400[];
 int func_00185120();

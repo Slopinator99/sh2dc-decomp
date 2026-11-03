@@ -1,3 +1,4 @@
+/* PlayerRequestAttackFinish (src/Chacter/m3_play.c, beta debug symbols, fill) */
 typedef struct {
     char pad[0x32E];
     unsigned char a;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enDrawColumn (src/Enemy/en_draw.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001755D0(void);
 asm void func_0014CC60(void) {

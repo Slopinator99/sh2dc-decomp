@@ -1,3 +1,4 @@
+/* enSoundSetQueue (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern int D_0058B2D8;

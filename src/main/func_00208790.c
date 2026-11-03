@@ -1,3 +1,4 @@
+/* lisSync (src/Multi_thr/loadinit/loadinit.c, beta debug symbols, exact) */
 extern int D_011C1CA0;
 int func_00191090();
 

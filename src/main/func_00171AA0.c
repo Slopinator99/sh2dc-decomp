@@ -1,3 +1,4 @@
+/* fog_part_clamp (src/Fog/fog.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_00171AA0(void) {
     lui $v1, (0x70003F00 >> 16)

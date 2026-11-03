@@ -1,3 +1,4 @@
+/* shCharacterSetWorldScreenItemLow (src/Chacter/item_screen_obj.c, beta debug symbols, exact) */
 void func_00120270(int, void *);
 void func_001031D0();
 

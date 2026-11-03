@@ -1,3 +1,4 @@
+/* sh2gfw_kari_clear_LM (src/GFW/sh2gfw_Init_ModelDrawData.c, beta debug symbols, exact) */
 extern int D_0064FD70;
 extern int D_0064FD74;
 extern char *D_0064FD7C;

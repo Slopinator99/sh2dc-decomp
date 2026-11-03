@@ -1,3 +1,4 @@
+/* fsCmdSetParamForCheckDisk (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
 extern int D_0116A580;
 extern int D_0116A588;
 extern int D_0116A590;

@@ -1,3 +1,4 @@
+/* shBattleAimedByHuman (src/Chacter/sh_character_status.c, beta debug symbols, align) */
 extern int D_003FFC64;
 extern unsigned char D_003FFCA7;
 

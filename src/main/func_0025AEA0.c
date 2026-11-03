@@ -1,3 +1,4 @@
+/* HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip (src/Effect2/hh_class_wrapper.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_0025AEA0(void) {
     lqc2 $vf24, 0x0($a2)

@@ -1,3 +1,4 @@
+/* d1cInit (src/Multi_thr/dma/dma1cmd.c, beta debug symbols, exact) */
 extern void func_0018EE60();
 extern void func_0018F070();
 extern void func_0018ED50(int);

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* sh2shd_make_drop_shadow_plane (src/sh2shd/sh2shd_shadow_model.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001EA610(void);
 void func_002C1DF0(void);

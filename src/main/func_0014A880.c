@@ -1,3 +1,4 @@
+/* enAnimePause (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern void func_001208A0(void *);

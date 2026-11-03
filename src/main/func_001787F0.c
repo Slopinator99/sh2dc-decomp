@@ -1,3 +1,4 @@
+/* dicCode87 (src/Font/dic.c, beta debug symbols, exact) */
 unsigned short func_001787F0(int a0) {
     int c = a0 & 0xFF;
 

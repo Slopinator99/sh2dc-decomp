@@ -1,3 +1,4 @@
+/* shCharacterHumanDMARAnimeSetP (src/Chacter/m3_dmaria.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern char D_003BF390[];

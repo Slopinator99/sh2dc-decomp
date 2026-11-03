@@ -1,3 +1,4 @@
+/* enMKNAnimeReset (src/Enemy/en_mkn.c, beta debug symbols, fill) */
 extern char D_002D3660[];
 int func_00149FE0();
 int func_0014A0C0();

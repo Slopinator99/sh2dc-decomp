@@ -1,3 +1,4 @@
+/* HH_ClassWrapper_SpotLight_EnvironmentParameter_Get (src/Effect2/hh_class_wrapper.c, beta debug symbols, exact) */
 int func_0017B7B0();
 int func_0017B990();
 

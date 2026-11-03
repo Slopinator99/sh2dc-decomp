@@ -1,3 +1,4 @@
+/* ClipCheck (src/GFW/gfw_test/sh2gfw_util.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_0017AB70(void) {
     lqc2 $vf10, 0x40($a0)

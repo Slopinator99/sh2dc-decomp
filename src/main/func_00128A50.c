@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* CalcInfluence (src/Chacter_Draw/light_n.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00128150(void);
 void func_0018AA30(void);

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* vcMakeHeroHeadPos (src/view/vc_util.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0120D970[];
 void func_0019C9D0(void);

@@ -1,3 +1,4 @@
+/* _loadBgKG2_Delete (src/LoadBg/loadbg_kg2.c, beta debug symbols, fill) */
 
 extern int D_0039F510[];
 extern int D_0039F520[];

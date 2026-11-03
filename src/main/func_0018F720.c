@@ -1,3 +1,4 @@
+/* shDmaVif1Halt (src/Multi_thr/dma/sh_dma1.c, beta debug symbols, exact) */
 
 void func_0018F720(void)
 {

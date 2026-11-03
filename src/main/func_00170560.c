@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* fogMoveParticle (src/Fog/fog.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005A4590[];
 extern char D_005B4C10[];

@@ -1,3 +1,4 @@
+/* fogSetFloorY (src/Fog/fog.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern float D_005BA3E0;

@@ -1,3 +1,4 @@
+/* Get_DemoOrPresetAmbient (src/GFW/sh2gfw_LightSet.c, beta debug symbols, exact) */
 extern short D_00E55CDA;
 extern char D_002D6C30[];
 extern char D_00E55D40[];

@@ -1,3 +1,4 @@
+/* EntryRecord_TimeOver_Check (src/DS_Pad/ds_sequencer.c, beta debug symbols, exact) */
 int func_0021C740(float *a0) {
     int r = 0;
 

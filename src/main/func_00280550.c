@@ -1,3 +1,4 @@
+/* endDisplay (src/movie/pss_disp.c, beta debug symbols, exact) */
 extern int D_01222F08;
 extern int D_01223358;
 int func_002A81D8();

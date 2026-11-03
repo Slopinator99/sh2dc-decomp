@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* enAddEnduranceDT (src/Enemy/en_common.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

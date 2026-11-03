@@ -1,3 +1,4 @@
+/* LightSetPos (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 extern int func_001281A0(void);
 extern void func_002BDE38(int, int);
 

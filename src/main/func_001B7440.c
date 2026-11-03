@@ -1,3 +1,4 @@
+/* ItemDataInit (src/Event/item.c, beta debug symbols, fill) */
 extern char D_01137C60[];
 extern unsigned char D_0123626C;
 extern char D_01137C89;

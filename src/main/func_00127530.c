@@ -1,3 +1,4 @@
+/* ktVif0PkBufNext (src/Chacter_Draw/vifot/sh_kt_vif0pkbuf.c, beta debug symbols, exact) */
 extern char D_0041DFA0[];
 extern void func_00127330(void *);
 

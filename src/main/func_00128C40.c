@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* CompareByIntensity (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 typedef struct S {
     int p0;
     float f4;

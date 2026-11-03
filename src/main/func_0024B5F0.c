@@ -1,3 +1,4 @@
+/* FreeDataBlock_Stack_Pop (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 int *func_0024B5F0(int *a0) {
     int *r = 0;
     int *p = (int *)a0[3];

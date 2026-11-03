@@ -1,3 +1,4 @@
+/* SetEffectVertexSpriteXY (src/Effect/ef_common.c, beta debug symbols, exact) */
 
 void func_0013F5D0(float *a0, float a1, float a2)
 {

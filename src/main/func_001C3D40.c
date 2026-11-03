@@ -1,3 +1,4 @@
+/* fontSetMes (src/Font/font.c, beta debug symbols, fill) */
 extern char D_01148FC0[];
 void func_001C3D80();
 

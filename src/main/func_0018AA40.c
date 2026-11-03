@@ -1,3 +1,4 @@
+/* sh2gfw_Check_ChrClip_FLG (src/GFW/sh2gfw_viewclip.c, beta debug symbols, fill) */
 extern int D_002D7400;
 
 void func_0018AA40(int a0) {

@@ -1,3 +1,4 @@
+/* pssSystemColdInit (src/movie/pss_main.c, beta debug symbols, exact) */
 extern int D_01222E90;
 extern int D_01222E94;
 extern char D_01223380[];

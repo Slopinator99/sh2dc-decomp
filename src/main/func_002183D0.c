@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* EFCTTinyThreeDWorkFlame (src/Effect/ef_flame.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175D00(void);
 void func_0025AEA0(void);

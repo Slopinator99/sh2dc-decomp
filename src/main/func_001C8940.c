@@ -1,3 +1,4 @@
+/* shSyncVHandler2 (src/Multi_thr/intc/syncv.c, beta debug symbols, exact) */
 void func_001E9FC0(void);
 asm void func_001C8940(void) {
     addiu $sp, $sp, -0x10

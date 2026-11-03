@@ -1,3 +1,4 @@
+/* vcInitVCSystem (src/view/vc_main.c, beta debug symbols, gap) */
 typedef struct B {
     float f[84];
 } B;

@@ -1,3 +1,4 @@
+/* shTSKSetTask (src/taskman/shtskman.c, beta debug symbols, exact) */
 extern int D_010F6BF0[];
 
 int func_0019C010(int, int);

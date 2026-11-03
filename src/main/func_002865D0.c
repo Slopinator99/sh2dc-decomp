@@ -1,3 +1,4 @@
+/* LoadBgGetUraCharaSlot (src/LoadBg/loadbg_chara.c, beta debug symbols, align) */
 extern int D_003A82A0;
 extern int D_003A8274;
 extern int D_003A8280;

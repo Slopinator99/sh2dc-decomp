@@ -1,3 +1,4 @@
+/* shCharacterSetEnemySCULow (src/Chacter/m3_scu.c, beta debug symbols, align) */
 extern void func_00121120();
 extern void func_00120270(int, void *);
 

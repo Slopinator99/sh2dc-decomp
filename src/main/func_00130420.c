@@ -1,3 +1,4 @@
+/* CharacterOt_ExecPost (src/Chacter_Draw/sh2gfw_CharacterOT.c, beta debug symbols, exact) */
 typedef struct S {
     char pad[0x804];
     int w804;

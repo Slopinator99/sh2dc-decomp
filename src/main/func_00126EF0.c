@@ -1,3 +1,4 @@
+/* shBattleNoDamageHumanMaria (src/Chacter/sh_character_status.c, beta debug symbols, exact) */
 
 extern unsigned char D_011C1C8F;
 extern float D_011C1C6C;

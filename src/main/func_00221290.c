@@ -1,3 +1,4 @@
+/* type (src/Event/chara_data_load.c, beta debug symbols, fill) */
 int func_00215D90();
 int func_00221750();
 int func_00221C60();

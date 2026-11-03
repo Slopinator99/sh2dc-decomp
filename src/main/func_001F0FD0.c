@@ -1,3 +1,4 @@
+/* Init_Vu0TrMan (src/GFW/sh2gfw_SemiTrans_FrameWork.c, beta debug symbols, exact) */
 extern char D_011C16B0[];
 extern int D_011C16B8;
 extern int D_011C16BC;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* LoadBgEventListCnt (src/LoadBg/loadbg_event.c, beta debug symbols, align) */
 extern int D_01234730[];
 
 int func_00285790(void) {

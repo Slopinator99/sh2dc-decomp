@@ -1,3 +1,4 @@
+/* enNSESetDc (src/Enemy/en_nse.c, beta debug symbols, exact) */
 void func_00146BD0();
 int func_00175770();
 int func_00144AD0();

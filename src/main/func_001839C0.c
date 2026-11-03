@@ -1,3 +1,4 @@
+/* sh2gfw_Init_DemoLight_Work (src/GFW/sh2gfw_LightSet.c, beta debug symbols, exact) */
 extern short D_00E55CC4;
 extern short D_00E55CC2;
 extern short D_00E55CC0;

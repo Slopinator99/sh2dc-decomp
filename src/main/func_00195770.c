@@ -1,3 +1,4 @@
+/* sh2gfw_StartShadowEnv (src/shGs/sh2gfw_GS_NewLoopEnv.c, beta debug symbols, exact) */
 void func_001820D0();
 void func_00181F90();
 

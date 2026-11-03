@@ -1,3 +1,4 @@
+/* shCdInitW (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 extern int D_003663B0;
 extern char func_001C7590[];
 int func_001E9E20();

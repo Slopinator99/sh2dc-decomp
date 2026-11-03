@@ -1,3 +1,4 @@
+/* EntryRecord_EntryCount_Decrement (src/DS_Pad/ds_sequencer.c, beta debug symbols, exact) */
 extern volatile int *D_00375DC8;
 
 int func_0021C860(void) {

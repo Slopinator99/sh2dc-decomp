@@ -1,3 +1,4 @@
+/* PlayerEventJamesDeadly (src/Chacter/m3_play_event.c, beta debug symbols, exact) */
 extern int D_003FF780;
 extern unsigned char D_003FFCB7;
 

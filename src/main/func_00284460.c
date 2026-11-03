@@ -1,3 +1,4 @@
+/* sh2gfw_Off_JmsSPOT (src/Chacter_Draw/sh2_JmsSpot_Man.c, beta debug symbols, align) */
 extern short D_003A7EAA;
 extern short D_003A7EA8;
 extern short D_003A7EAE;

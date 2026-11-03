@@ -1,3 +1,4 @@
+/* event_item_use (src/Item/otn_itemmain.c, beta debug symbols, exact) */
 extern short D_01137C90;
 extern short D_01137C92;
 extern short D_01137C94;

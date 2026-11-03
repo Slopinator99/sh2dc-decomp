@@ -1,3 +1,4 @@
+/* vcSetWatchTgtYParam (src/view/vc_main.c, beta debug symbols, exact) */
 typedef struct A {
     char pad[4];
     float f4;

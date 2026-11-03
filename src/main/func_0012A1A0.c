@@ -1,3 +1,4 @@
+/* Model3WorkEquipmentFlag (src/Chacter_Draw/model3_equip_n.c, beta debug symbols, exact) */
 asm void func_0012A1A0(void) {
     lq $v1, 0x10($a0)
     slti $v0, $a1, 0x40

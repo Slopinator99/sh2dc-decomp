@@ -1,3 +1,4 @@
+/* CharacterOt_Append (src/Chacter_Draw/sh2gfw_CharacterOT.c, beta debug symbols, exact) */
 extern int D_004BFF00;
 extern void func_001276F0(int, int, int);
 

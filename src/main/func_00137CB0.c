@@ -1,3 +1,4 @@
+/* clBattleAddQue (src/Collision/cl_main.c, beta debug symbols, fill) */
 extern int D_004C4900;
 extern char D_004C3500[];
 void func_002984B8();

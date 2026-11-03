@@ -1,3 +1,4 @@
+/* all_Frame_Buffer_Clear (src/sh2gfw_drawloop_main.c, beta debug symbols, exact) */
 extern char D_00E754B0[];
 extern char D_002D4AA0[];
 extern char D_002D60B0[];

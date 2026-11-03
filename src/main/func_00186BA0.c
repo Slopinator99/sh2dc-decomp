@@ -1,3 +1,4 @@
+/* sh2gfw_set_GSREGS2Vu (src/GFW/sh2gfw_packetVU.c, beta debug symbols, exact) */
 typedef struct Q16 { __int128 v; } Q16;
 extern Q16 D_002D6AC0;
 extern Q16 D_002D6A80;

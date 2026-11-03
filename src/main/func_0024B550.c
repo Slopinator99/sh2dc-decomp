@@ -1,3 +1,4 @@
+/* InstanceHierarchyTable_DesignateInstance_Initialize (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 int func_0024B420();
 int func_0024B4F0();
 int func_0024B620();

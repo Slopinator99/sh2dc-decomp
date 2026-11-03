@@ -1,3 +1,4 @@
+/* enCheckSpray (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
 int func_001453B0(void *p) {

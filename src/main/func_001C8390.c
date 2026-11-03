@@ -1,3 +1,4 @@
+/* WaitHd (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 /* volatile only reproduces the reload of D_003663C0 for the call */
 extern volatile int D_003663C0;
 extern int D_0116A5F8;

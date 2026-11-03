@@ -1,3 +1,4 @@
+/* SCAddRot (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_0011EB00(void *p, void *q) {

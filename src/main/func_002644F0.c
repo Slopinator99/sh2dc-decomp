@@ -1,3 +1,4 @@
+/* loadBgCAM_vcReset (src/LoadBg/loadbg_cam.c, beta debug symbols, exact) */
 extern int D_010F6DD4;
 int func_00264470();
 

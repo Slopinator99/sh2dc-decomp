@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* DdsPlay (src/Event/demoview.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01144550[];
 extern char D_011448E0[];

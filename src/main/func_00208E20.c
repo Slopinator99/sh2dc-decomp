@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* EFCTSetDischargeCartridgeEddie (src/Effect/ef_cartridge.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001757A0(void);
 void func_0019BFD0(void);

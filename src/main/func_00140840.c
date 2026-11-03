@@ -1,3 +1,4 @@
+/* CalibrationZValue (src/Effect/ef_common.c, beta debug symbols, exact) */
 typedef struct E {
     char pad[0x28];
     int f28;

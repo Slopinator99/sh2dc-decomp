@@ -1,3 +1,4 @@
+/* BoatCheckAnimeSpeed (src/Chacter/m3_boat.c, beta debug symbols, fill) */
 void func_00120780(void);
 void func_00120AE0(void);
 void func_0025DE10(void);

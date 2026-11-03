@@ -1,3 +1,4 @@
+/* sh2gfw_Reset_PauseRetain (src/GFW/sh2gfw_2d_filters.c, beta debug symbols, exact) */
 extern int D_0064F9B0;
 extern int D_0064F9B8;
 extern void func_00181740(void);

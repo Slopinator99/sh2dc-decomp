@@ -1,3 +1,4 @@
+/* enEfctMovePoisonFog (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00146B90(void);
 void func_0019C080(void);

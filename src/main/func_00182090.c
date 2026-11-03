@@ -1,3 +1,4 @@
+/* sh2gfw_setCALL_gsctl (src/GFW/sh2gfw_GSCTL_man.c, beta debug symbols, exact) */
 extern int *D_00E754B4;
 
 void func_00182090(int a0) {

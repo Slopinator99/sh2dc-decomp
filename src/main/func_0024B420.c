@@ -1,3 +1,4 @@
+/* FreeInstance_Stack_Push (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 int func_00298670();
 
 int func_0024B420(int a0, int a1) {

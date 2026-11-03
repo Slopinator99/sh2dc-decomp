@@ -1,3 +1,4 @@
+/* mkcntpacket (src/movie/pss_cscvu1.c, beta debug symbols, exact) */
 int func_002BCA78();
 int func_002BCE28();
 

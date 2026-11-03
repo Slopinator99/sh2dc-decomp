@@ -1,3 +1,4 @@
+/* item_examine_fade_out (src/Item/otn_itemmain.c, beta debug symbols, exact) */
 extern unsigned char D_01180D0C;
 extern float D_01180D08;
 extern char D_01180C92;

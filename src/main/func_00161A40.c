@@ -1,3 +1,4 @@
+/* enPAPGetRotSpeed (src/Enemy/en_pap.c, beta debug symbols, fill) */
 typedef struct F5 {
     float f[5];
 } F5;

@@ -1,3 +1,4 @@
+/* fogMakePacket (src/Fog/fog.c, beta debug symbols, gap) */
 extern char D_005BA310[];
 void func_00172290(void);
 void func_00172650(void);

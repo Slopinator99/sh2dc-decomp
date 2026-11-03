@@ -1,3 +1,4 @@
+/* ResetNodeArraySet (src/GFW/gfw_test/sh2gfw_util.c, beta debug symbols, exact) */
 typedef struct E {
     char pad[0x320];
     int x;

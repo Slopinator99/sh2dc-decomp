@@ -1,3 +1,4 @@
+/* enCheckNoDamageHuman (src/Enemy/en_common.c, beta debug symbols, exact) */
 typedef struct U {
     char pad[0x10];
     short h10;

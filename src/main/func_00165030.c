@@ -1,3 +1,4 @@
+/* enREDGetSpeed (src/Enemy/en_red.c, beta debug symbols, align) */
 typedef struct S {
     char pad[0x50];
     float f50;

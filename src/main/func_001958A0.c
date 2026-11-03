@@ -1,3 +1,4 @@
+/* sh2gfw_ChangeMask_ShadowFilter (src/shGs/sh2gfw_GS_NewLoopEnv.c, beta debug symbols, exact) */
 void func_00181F90();
 
 void func_001958A0(char *a0, int a1, int a2) {

@@ -1,3 +1,4 @@
+/* _loadBgMem_ClearUnitC (src/LoadBg/loadbg_mem.c, beta debug symbols, exact) */
 int func_002655D0(int *a0) {
     if (a0 == 0) {
         return -1;

@@ -1,3 +1,4 @@
+/* sh2shd_del_jms_upper_body (src/sh2shd/sh2shd_shadow_model.c, beta debug symbols, exact) */
 int func_001ADCF0();
 int func_001ADDC0();
 

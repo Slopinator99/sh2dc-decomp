@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* shGetJamesWeaponPos (src/Chacter/m3_wep.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_0011ED60(void);
 void func_00279C70(void);

@@ -1,3 +1,4 @@
+/* ktPkBufInit (src/Chacter_Draw/vifot/sh_kt_pkbuf.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_00127310(void *p, int a, int b, int c) {

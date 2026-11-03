@@ -1,3 +1,4 @@
+/* fogMakePacket2 (src/Fog/fog_blow.c, beta debug symbols, gap) */
 void func_001768B0(void);
 asm void func_00266F20(void) {
     addiu $sp, $sp, -0x40

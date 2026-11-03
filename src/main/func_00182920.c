@@ -1,3 +1,4 @@
+/* sh2gfw_Cancel_LOADCharaModelData (src/GFW/sh2gfw_Init_ModelDrawData.c, beta debug symbols, fill) */
 extern int D_0064FA64;
 extern int *D_0064FA68[];
 

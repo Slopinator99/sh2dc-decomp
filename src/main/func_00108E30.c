@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* PlayerCheckFootLine (src/Chacter/m3_play.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003FF9E0[];
 extern char D_003FFA20[];

@@ -1,3 +1,4 @@
+/* EFCTDelRainDrop (src/Effect/ef_rain.c, beta debug symbols, align) */
 extern int D_010F6C00;
 int func_0019C080();
 int func_0019C180();

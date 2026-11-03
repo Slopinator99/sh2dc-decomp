@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* sh2gfw_set_objclip_matrix (src/GFW/sh2gfw_viewclip.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D73F0[];
 void func_0017B740(void);

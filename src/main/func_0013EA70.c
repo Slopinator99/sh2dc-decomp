@@ -1,3 +1,4 @@
+/* EFCTDoTask (src/Effect/ef_common.c, beta debug symbols, exact) */
 void func_001409E0(void);
 float func_00206960(void);
 void func_00140820(float);

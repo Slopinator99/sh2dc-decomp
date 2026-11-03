@@ -1,3 +1,4 @@
+/* fog_load_objdata (src/Fog/fog.c, beta debug symbols, gap) */
 extern char D_005BA3EA[];
 asm void func_00170CC0(void) {
     .word 0x3C03005C /* lui $v1, %hi(D_005B8310) */

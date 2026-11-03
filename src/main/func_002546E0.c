@@ -1,3 +1,4 @@
+/* Object_Initialize (src/Effect2/hh_class_water_13.c, beta debug symbols, align) */
 typedef struct { __int128 v; } Q16;
 extern Q16 D_011F66D0;
 extern char *D_0039BE70;

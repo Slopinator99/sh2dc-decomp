@@ -1,3 +1,4 @@
+/* KeyConfigPictureLoad (src/Item/otn_option.c, beta debug symbols, align) */
 extern char D_003D26B8[];
 int func_001EC130();
 int func_0025D940();

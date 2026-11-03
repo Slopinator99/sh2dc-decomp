@@ -1,3 +1,4 @@
+/* audioDecReset (src/movie/pss_audiodec.c, beta debug symbols, exact) */
 int func_0027DCC0();
 
 void func_0027DE60(int a0) {

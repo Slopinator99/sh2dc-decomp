@@ -1,3 +1,4 @@
+/* enEDBGetPunchLimit (src/Enemy/en_edb.c, beta debug symbols, exact) */
 typedef struct B5 {
     char c[5];
 } B5;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enSCUCtrlWander (src/Enemy/en_scu.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001451B0(void);
 void func_00145BE0(void);

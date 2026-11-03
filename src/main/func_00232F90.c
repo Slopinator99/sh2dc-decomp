@@ -1,3 +1,4 @@
+/* mcAfterLoadMenu (src/MC/mc_menu.c, beta debug symbols, align) */
 extern int D_011F3310;
 int func_001BE010();
 int func_001F0F30();

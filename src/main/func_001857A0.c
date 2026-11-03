@@ -1,3 +1,4 @@
+/* sh2gfw_Reset_TexBody (src/GFW/sh2gfw_Texpacket.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_001857A0(void *p) {

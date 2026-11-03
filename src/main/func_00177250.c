@@ -1,3 +1,4 @@
+/* spkDmaWaittoSPR (src/Fog/spack.c, beta debug symbols, fill) */
 void func_00177250(int a0) {
     int i = 0;
 

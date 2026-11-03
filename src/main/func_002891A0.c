@@ -1,3 +1,4 @@
+/* MemShareGetBgLoadWorkAddr (src/SH2_common/mem_share.c, beta debug symbols, exact) */
 extern int D_003A85CC;
 extern int D_003A85C8;
 

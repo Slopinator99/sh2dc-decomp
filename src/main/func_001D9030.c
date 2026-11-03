@@ -1,3 +1,4 @@
+/* DeleteEnemyWork (src/Event/chara_admin.c, beta debug symbols, align) */
 typedef struct S {
     char pad[0x24];
     int f24;

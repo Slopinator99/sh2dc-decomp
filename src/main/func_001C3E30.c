@@ -1,3 +1,4 @@
+/* fontPushButton2 (src/Font/font.c, beta debug symbols, exact) */
 extern short D_01169084;
 extern int D_0116906C;
 extern short D_01169082;

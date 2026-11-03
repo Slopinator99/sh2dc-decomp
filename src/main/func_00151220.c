@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enEDBGetNearMeat (src/Enemy/en_edb.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2FB0[];
 void func_00145A10(void);

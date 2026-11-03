@@ -1,3 +1,4 @@
+/* shBattleAttackHitCheckInit (src/Chacter/sh_character_battle.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_00124E40(void *p) {

@@ -1,3 +1,4 @@
+/* shFill (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 asm void func_00175C40(void) {
     .word 0x10C0002B /* beqz $a2, .L00175CF0 */
     pextlw $a1, $a1, $a1

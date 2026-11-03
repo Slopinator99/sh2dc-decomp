@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* clCheckHitEyeVectorAllNoThru (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001394C0(void);
 void func_00139990(void);

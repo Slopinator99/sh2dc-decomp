@@ -1,3 +1,4 @@
+/* CharToFloat4 (src/Event/event.c, beta debug symbols, exact) */
 float func_001B1FA0(char *a0) {
     char b[4];
 

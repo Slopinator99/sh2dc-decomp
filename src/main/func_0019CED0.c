@@ -1,3 +1,4 @@
+/* vcReturnPreAutoCamWork (src/view/vc_main.c, beta debug symbols, exact) */
 typedef struct Q {
     char pad[0x60];
     float f60;

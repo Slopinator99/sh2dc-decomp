@@ -1,3 +1,4 @@
+/* SeChange3Dto2D (src/sound/sh_sound.c, beta debug symbols, exact) */
 extern int D_002E1F10[];
 extern int D_002E1F14[];
 

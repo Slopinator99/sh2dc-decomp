@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enARMCtrlWander (src/Enemy/en_arm.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001451B0(void);
 void func_00145690(void);

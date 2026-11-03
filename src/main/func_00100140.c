@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* shCharacterAnimeInterMatrix (src/Chacter/anime.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_00100140(void) {
     addiu $sp, $sp, -32

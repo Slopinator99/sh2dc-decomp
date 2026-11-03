@@ -1,3 +1,4 @@
+/* shDmaVif1Handler (src/Multi_thr/dma/sh_dma1.c, beta debug symbols, exact) */
 void func_001E9E00(void);
 asm void func_0018F6E0(void) {
     addiu $sp, $sp, -0x10

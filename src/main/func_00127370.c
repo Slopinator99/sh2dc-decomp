@@ -1,3 +1,4 @@
+/* ktVif0Init (src/Chacter_Draw/vifot/sh_kt_vif0.c, beta debug symbols, exact) */
 extern int D_0041DF90;
 void func_00298670();
 int func_002A69D8();

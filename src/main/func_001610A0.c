@@ -1,3 +1,4 @@
+/* enPAPMoveAngle (src/Enemy/en_pap.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00147170(void);
 void func_00148F60(void);

@@ -1,3 +1,4 @@
+/* shSdInit (src/sound/sh_sd_call.c, beta debug symbols, exact) */
 extern int D_003A82D0;
 int func_001E9E20();
 int func_00287030();

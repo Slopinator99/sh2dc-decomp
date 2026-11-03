@@ -1,3 +1,4 @@
+/* MemShareRecoverMovie (src/SH2_common/mem_share.c, beta debug symbols, fill) */
 extern int D_003A8584;
 int func_00288F10();
 int func_00288FE0();

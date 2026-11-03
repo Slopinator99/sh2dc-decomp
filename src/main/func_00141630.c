@@ -1,3 +1,4 @@
+/* SetBloodSprayGravityParam (src/Effect/ef_stage.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

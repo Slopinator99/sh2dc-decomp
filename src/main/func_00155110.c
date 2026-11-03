@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enEfctSetTYU2D (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_0019BFD0(void);
 asm void func_00155110(void) {

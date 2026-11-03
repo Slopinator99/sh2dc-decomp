@@ -1,3 +1,4 @@
+/* shCharacterBoatWorkInit (src/Chacter/m3_boat.c, beta debug symbols, align) */
 extern char D_0120D710[];
 extern void func_00175B70(void *, int);
 

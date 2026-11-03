@@ -1,3 +1,4 @@
+/* font_print (src/SH2_common/result.c, beta debug symbols, exact) */
 extern char D_011C1E80[];
 int func_001C0280();
 int func_001C3FE0();

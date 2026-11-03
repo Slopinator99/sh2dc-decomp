@@ -1,3 +1,4 @@
+/* shSifLoadModuleR (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 extern char D_003C3DF0[];
 
 int func_001C7730(int, int, int);

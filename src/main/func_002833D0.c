@@ -1,3 +1,4 @@
+/* videoDecSetStream (src/movie/pss_videodec.c, beta debug symbols, exact) */
 extern char D_01224640[];
 int func_002B92A0();
 

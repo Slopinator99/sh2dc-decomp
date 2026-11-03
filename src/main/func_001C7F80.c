@@ -1,3 +1,4 @@
+/* shCdSearchFile (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 extern char D_003C3F10[];
 
 int func_001C7FF0();

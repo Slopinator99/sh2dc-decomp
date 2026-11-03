@@ -1,3 +1,4 @@
+/* vcSetRefPosAndCamPosAngByPad (src/view/vc_util.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001A61B0(void);
 void func_001A61D0(void);

@@ -1,3 +1,4 @@
+/* mcMakeSaveData (src/MC/mc.c, beta debug symbols, align) */
 extern unsigned short D_011F335A;
 extern int D_011F3300;
 extern char D_011F3330[];

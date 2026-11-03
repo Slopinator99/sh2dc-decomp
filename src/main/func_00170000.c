@@ -1,3 +1,4 @@
+/* fog_part_newpos (src/Fog/fog.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175840(void);
 asm void func_00170000(void) {

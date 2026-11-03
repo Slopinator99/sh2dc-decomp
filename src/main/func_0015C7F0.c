@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* enNSECtrlWander (src/Enemy/en_nse.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001451B0(void);
 void func_00145BE0(void);

@@ -1,3 +1,4 @@
+/* shEfctPkGetKickAddrByd1cSend (src/Effect/ef_packet.c, beta debug symbols, exact) */
 extern char D_00588EF0[];
 extern int D_00588EF4;
 extern void func_002BCBD8(void *, int);

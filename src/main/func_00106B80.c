@@ -1,3 +1,4 @@
+/* shCharacterSetEnemyMKNLow (src/Chacter/m3_mkn.c, beta debug symbols, gap) */
 void func_00120270(int, void *);
 void func_00106A50();
 

@@ -1,3 +1,4 @@
+/* fontShadowOff (src/Font/font.c, beta debug symbols, exact) */
 
 extern char D_01148FC0[];
 extern short D_011699F6;

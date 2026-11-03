@@ -1,3 +1,4 @@
+/* shHdLseek (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 int func_002AD5D0();
 void func_001C8390();
 void func_001C8410();

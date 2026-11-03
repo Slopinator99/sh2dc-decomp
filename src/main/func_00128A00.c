@@ -1,3 +1,4 @@
+/* LightSetSpread (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

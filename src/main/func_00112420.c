@@ -1,3 +1,4 @@
+/* shGetJamesLightPos_Calc (src/Chacter/m3_play.c, beta debug symbols, exact) */
 typedef struct S {
     int w0;
     unsigned int w4;

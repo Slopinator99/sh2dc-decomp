@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* SeCallPosDistance (src/sound/sh_sound.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_010F6E40[];
 asm void func_00199350(void) {

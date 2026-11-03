@@ -1,3 +1,4 @@
+/* shHdOpen (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 void func_001C8390(void);
 int func_002AD1C8(int, int);
 void func_001C8410(void);

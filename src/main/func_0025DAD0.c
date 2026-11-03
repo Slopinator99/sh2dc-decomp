@@ -1,3 +1,4 @@
+/* BoatPlayerCheckSetParameterPhase1 (src/Chacter/m3_boat_jms.c, beta debug symbols, align) */
 extern int D_003FFC20;
 extern int D_003FFC24;
 extern int D_003FFC28;

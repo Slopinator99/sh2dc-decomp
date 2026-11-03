@@ -1,3 +1,4 @@
+/* james_anim_set_all (src/Chacter/m3_play.c, beta debug symbols, align) */
 extern int D_003FF780;
 int func_0011ECD0();
 int func_001202F0();

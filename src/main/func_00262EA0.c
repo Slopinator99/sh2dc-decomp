@@ -1,3 +1,4 @@
+/* loadBg2x2_GetSlotOutdoor (src/LoadBg/loadbg_2x2.c, beta debug symbols, exact) */
 int func_00262430();
 int func_00262450();
 

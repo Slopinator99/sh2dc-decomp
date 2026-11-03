@@ -1,3 +1,4 @@
+/* enCheckInstantDeath (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "common.h"
 
 int func_001454D0(void *p) {

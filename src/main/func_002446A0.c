@@ -1,3 +1,4 @@
+/* init (src/Chacter/bg_chara.c, beta debug symbols, gap) */
 extern char D_003C8FC0[];
 int func_00182970();
 int func_001D1790();

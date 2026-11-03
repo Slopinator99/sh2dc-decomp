@@ -1,3 +1,4 @@
+/* enEDBCtrlGoPlayable (src/Enemy/en_edb.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_0014DA30(void *p) {

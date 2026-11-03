@@ -1,3 +1,4 @@
+/* ModelCommonWorkFlip (src/Chacter_Draw/model_common.c, beta debug symbols, exact) */
 extern int D_00453818;
 extern char D_00453880[];
 extern char *D_0046FE80;

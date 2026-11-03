@@ -1,3 +1,4 @@
+/* sh2gfw_RemoveNoise_CharaTexture (src/Chacter_Draw/sh2gfw_Draw_Character.c, beta debug symbols, exact) */
 int func_001821B0();
 int func_001857A0();
 

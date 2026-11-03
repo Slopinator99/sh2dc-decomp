@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* clCheckHitEyeVectorBGColumn (src/Collision/cl_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00134540(void);
 asm void func_0013C8A0(void) {

@@ -1,3 +1,4 @@
+/* kari_drawloop_main_2dSYNC (src/sh2gfw_drawloop_main.c, beta debug symbols, fill) */
 int func_00242580(void);
 void func_0017E100(void);
 void func_001DA6E0(void);

@@ -1,3 +1,4 @@
+/* HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get (src/Effect2/hh_class_wrapper.c, beta debug symbols, exact) */
 extern int D_0039C960;
 extern void func_002BDE48(int, int);
 

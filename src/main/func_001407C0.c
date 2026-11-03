@@ -1,3 +1,4 @@
+/* EFCTResetRGBA (src/Effect/ef_common.c, beta debug symbols, exact) */
 
 void func_001407C0(char *a0, char *a1, int a2, int a3)
 {

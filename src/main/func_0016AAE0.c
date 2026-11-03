@@ -1,3 +1,4 @@
+/* enTYUCtrlGoPlayable (src/Enemy/en_tyu.c, beta debug symbols, exact) */
 #include "common.h"
 
 void func_0016AAE0(void *p) {

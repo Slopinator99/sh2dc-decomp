@@ -1,3 +1,4 @@
+/* dbSwitchAllInit (src/DBG/dbsw_all.c, beta debug symbols, fill) */
 void func_0021EB10();
 void func_002433C0();
 

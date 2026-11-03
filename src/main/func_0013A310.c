@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* clCheckHitSwordWeaponThrust (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2BE0[];
 void func_0013A480(void);

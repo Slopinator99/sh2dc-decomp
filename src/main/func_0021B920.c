@@ -1,3 +1,4 @@
+/* SetSparksKind (src/Effect/ef_sparks.c, beta debug symbols, exact) */
 float func_001757A0();
 
 void func_0021B920(int *a0) {

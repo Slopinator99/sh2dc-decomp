@@ -1,3 +1,4 @@
+/* shSyncVInitSub (src/Multi_thr/intc/syncv.c, beta debug symbols, exact) */
 extern char D_003C3F40[];
 extern char D_003C3F70[];
 extern char D_003C3FA0[];

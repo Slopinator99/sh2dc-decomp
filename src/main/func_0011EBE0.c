@@ -1,3 +1,4 @@
+/* SCSetModel (src/Chacter/m3_sc.c, beta debug symbols, gap) */
 typedef struct S {
     int f0;
     char pad0[0xA0 - 4];

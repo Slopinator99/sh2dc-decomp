@@ -1,3 +1,4 @@
+/* sh2gfw_Thr_d1d2SyncKick (src/GFW/sh2gfw_Texpacket.c, beta debug symbols, exact) */
 void func_0018F120(int);
 int func_0018EF10(int);
 void func_0018F180(int);

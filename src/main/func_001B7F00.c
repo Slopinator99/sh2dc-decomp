@@ -1,3 +1,4 @@
+/* ItemEventCheck (src/Event/item.c, beta debug symbols, exact) */
 int func_001B7F50();
 int func_001B0BD0();
 

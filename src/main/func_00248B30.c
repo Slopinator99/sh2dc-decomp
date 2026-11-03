@@ -1,3 +1,4 @@
+/* Object_Initialize (src/Effect2/hh_class_blood_stick_00.c, beta debug symbols, exact) */
 
 
 int func_00248B30(int a0, int a1) {

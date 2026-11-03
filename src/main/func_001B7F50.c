@@ -1,3 +1,4 @@
+/* ItemCombinationUseCheck (src/Event/item.c, beta debug symbols, exact) */
 extern int D_002E3180[];
 extern int D_002E3184[];
 extern int D_002E3188[];

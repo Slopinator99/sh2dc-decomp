@@ -1,3 +1,4 @@
+/* enGetSkeletonVector (src/Enemy/en_common.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_00149850(void) {
     lw $v1, 0x20($a1)

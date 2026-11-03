@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* shPathMakeHdData (src/Multi_thr/filesys/filepath.c, beta debug symbols, exact) */
 extern unsigned char D_0116A5B0;
 extern unsigned char *D_002D46D8;
 extern unsigned char *D_0058B538;

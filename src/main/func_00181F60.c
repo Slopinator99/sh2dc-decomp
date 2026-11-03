@@ -1,3 +1,4 @@
+/* sh2gfw_init_GSPACKMAN (src/GFW/sh2gfw_GSCTL_man.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern char D_00E754C0[];

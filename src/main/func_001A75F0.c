@@ -1,3 +1,4 @@
+/* gs_loppstart_init (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
 extern char D_00E754B0[];
 extern char D_002D4AA0[];
 extern char D_002D60B0[];

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* EFCTTinyThreeDWork (src/Effect/ef_common.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00175D00(void);
 void func_002BDCD0(void);

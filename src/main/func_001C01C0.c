@@ -1,3 +1,4 @@
+/* fontSetYesNo (src/Font/font.c, beta debug symbols, exact) */
 extern char D_011D1E80[];
 extern short D_011699FE;
 int func_001C0280();

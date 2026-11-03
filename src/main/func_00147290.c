@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* enMoveExec (src/Enemy/en_common.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0058B300[];
 void func_00147A30(void);

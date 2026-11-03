@@ -1,3 +1,4 @@
+/* cscVu1SetTag (src/movie/pss_cscvu1.c, beta debug symbols, exact) */
 void func_0027E7F0();
 void func_0027EFF0();
 

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+/* MariaTouchJamesCheck (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_011C1D50[];
 extern char D_011C1D60[];

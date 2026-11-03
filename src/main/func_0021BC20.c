@@ -1,3 +1,4 @@
+/* DrawSparks (src/Effect/ef_sparks.c, beta debug symbols, gap) */
 int func_0013F920();
 int func_0013FD10();
 int func_001405F0();

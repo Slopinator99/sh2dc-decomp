@@ -1,3 +1,4 @@
+/* DrawLopp_Post (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
 extern int D_002D6ED0;
 extern int D_002D6EDC;
 extern char D_002D4AA0[];

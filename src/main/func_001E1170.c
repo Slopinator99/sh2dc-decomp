@@ -1,3 +1,4 @@
+/* combine_item_use (src/Item/otn_itemmain.c, beta debug symbols, exact) */
 extern short D_01180CEC;
 extern short D_01180CEE;
 extern short D_01137C90;

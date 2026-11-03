@@ -1,3 +1,4 @@
+/* sh2gfw_Set_FilterBlur (src/GFW/sh2gfw_2d_filters.c, beta debug symbols, exact) */
 typedef struct S {
     char pad[0xB];
     char bB;

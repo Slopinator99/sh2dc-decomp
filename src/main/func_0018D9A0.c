@@ -1,3 +1,4 @@
+/* shLensFlareGetScreenInfo (src/Lens/lens_flare.c, beta debug symbols, exact) */
 extern float D_0104C960;
 extern float D_010F6C1C;
 extern float D_0104C964;

@@ -1,3 +1,4 @@
+/* HH_Effect_Object_DesignateClassInstance_Clear (src/Effect2/hh_effect_object_def.c, beta debug symbols, exact) */
 int func_0024BC60();
 int func_0025BFE0();
 
