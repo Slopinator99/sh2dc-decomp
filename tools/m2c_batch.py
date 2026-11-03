@@ -21,6 +21,8 @@ M2C = ["build/m2c/venv/bin/python", "build/m2c/src/m2c.py", "--target", "mipsee-
        "--no-casts", "--comment-style", "none", "--stop-on-error"]
 OVL = sys.argv[sys.argv.index("--overlay") + 1] if "--overlay" in sys.argv else None
 MWCC = "--mwcc" in sys.argv or OVL is not None
+# score up to which a miss is kept as a near-miss (--park-max N; large functions are worth keeping further out)
+PARK_MAX = int(sys.argv[sys.argv.index("--park-max") + 1]) if "--park-max" in sys.argv else 16
 FLAGS = ["-O2,p", "-O1,p", "-O2,s"] if MWCC else ["-O2 -G8", "-O1 -G8", "-O3 -G8", "-O2 -G0"]
 if MWCC:
     M2C[M2C.index("mipsee-gcc-c")] = "mipsee-mwcc-c"
@@ -268,7 +270,7 @@ def main():
                 (DST_OK / ("func_%s.c" % a)).write_text(header(hit) + text)
         elif best:
             print(a, "score", best[0], best[1], flush=True)
-            if best[0] <= 16 and "--park" in sys.argv and best[0] < parked_score(a, tmp):
+            if best[0] <= PARK_MAX and "--park" in sys.argv and best[0] < parked_score(a, tmp):
                 (DST_NM / ("func_%s.c" % a)).write_text(header(best[1]) + best[2])
         else:
             print(a, "no-compile", flush=True)
