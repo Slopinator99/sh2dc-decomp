@@ -4,8 +4,8 @@
   sym_import.py [DUMP_DIR]     default: build/refs/sh2_source (git clone of Palm-Studios/sh2_source)
 
 The dump (dwarf2cpp output of a PS2 build's DWARF data) gives, per function, its name, source file, signature and
-start address in that build. That build is not our retail executable, so addresses differ. Both function lists are
-sorted by address and compared by size (distance to the next function); a name is taken only inside a run of at
+start address and end address in that build. That build is not our retail executable, so addresses differ. Both lists are
+sorted by address and compared by size (the dump's exact size from its "Func End" line); a name is taken only inside a run of at
 least MIN_RUN consecutive functions whose sizes agree exactly, in the same order. Everything else stays func_XXXXXXXX.
 
 Writes build/sym_map.txt: `retail_addr name dump_addr exact|gap source_file signature`.
@@ -18,7 +18,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DUMP = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build/refs/sh2_source"
 MIN_RUN = 3
+EXACT = True
+EXTRA = int(__import__("os").environ.get("SYM_EXTRA", "0"))
 START = re.compile(r"^// Start address: (0x[0-9a-fA-F]+)\n(.+?)\n\{", re.M)
+
+
+END = re.compile(r"// Func End, Address: (0x[0-9a-fA-F]+)")
+SIZES = {}   # dump start address -> exact size from the "Func End" line (the gap to the next start includes padding)
 
 
 def dump_functions():
@@ -30,7 +36,11 @@ def dump_functions():
             sig = m.group(2).strip()
             name = re.search(r"(\w+)\s*\(", sig)
             if name:
-                out[int(m.group(1), 16)] = (name.group(1), rel, sig)
+                a = int(m.group(1), 16)
+                out[a] = (name.group(1), rel, sig)
+                e = END.search(t, m.end())
+                if e:
+                    SIZES[a] = int(e.group(1), 16) - a + EXTRA
     return out
 
 
@@ -105,7 +115,8 @@ def align(dsize, rsize, known, band=200, gap=-0.6, keep=0.9):
 def main():
     dump = dump_functions()
     da = sorted(dump)
-    dsize = [b - a for a, b in zip(da, da[1:])] + [None]
+    gap = [b - a for a, b in zip(da, da[1:])] + [None]
+    dsize = [SIZES.get(a, g) if EXACT else g for a, g in zip(da, gap)]
     ret = retail_functions()
     rsize = [s for _, s in ret]
     sm = SequenceMatcher(None, dsize, rsize, autojunk=False)

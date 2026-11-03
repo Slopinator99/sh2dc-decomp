@@ -63,7 +63,7 @@ def dump_sigs(types):
         if not l:
             continue
         addr, name, _, _, _, sig = l.split(" ", 5)
-        if re.search(r"::|&|<(?!unknown)", sig) or sig.count("(") > 1:   # C++ syntax, function-pointer params
+        if re.search(r"::|&|<(?!unknown)", sig) or sig.count("(") > 1 or "[" in sig.split("(")[0]:   # C++ syntax, function-pointer params, array returns
             continue
         sig = sig.replace("<unknown fundamental type (0xa510)>", "Q128")
         sig = re.sub(r"\blong\b(?!\s+(?:long|double))", "long long", sig)
@@ -110,9 +110,20 @@ def main():
             sigs[short] = sigs[k].replace(k + "(", short + "(", 1)
     for k, v in float_first().items():
         sigs.setdefault(k, v)
+    ext = {k: v.most_common(1)[0][0] for k, v in exts.items()}
+    if types and (ROOT / "build/glob_map.txt").exists():
+        # globals mapped by tools/glob_import.py: the dump's type replaces the one guessed from matched code
+        for l in (ROOT / "build/glob_map.txt").read_text(encoding="utf-8").split("\n"):
+            m = re.match(r"(D_[0-9A-F]{8}) \w+ (.+?)((?:\[\d*\])*)$", l)
+            if not m or "_anon" in m.group(2):
+                continue
+            ty = re.sub(r"\blong\b(?!\s+(?:long|double))", "long long", m.group(2))
+            ty = ty.replace("<unknown fundamental type (0xa510)>", "Q128")
+            dims = re.sub(r"\[0\]", "[]", m.group(3))
+            ext[m.group(1)] = "extern %s %s%s;" % (ty, m.group(1), dims)
     out = [TYPEDEFS, types]
     out += [sigs[k] for k in sorted(sigs)]
-    out += [v.most_common(1)[0][0] for k, v in sorted(exts.items())]
+    out += [ext[k] for k in sorted(ext)]
     (ROOT / "build/m2c_ctx.h").write_text("\n".join(out) + "\n")
     print(len(sigs), "signatures,", len(exts), "globals")
 
