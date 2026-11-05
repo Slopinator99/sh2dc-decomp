@@ -83,8 +83,11 @@ def main():
         for v in variants(t0, apply_names.c_name(t0, c.stem)):
             if B.verify(c.resolve(), v):
                 ovl = c.parent.name if c.parent.parent.name == "overlays_nonmatching" else None
-                dst = Path("src/overlays") / ovl if ovl else Path("src/main")
-                (dst / c.name).write_text(v)
+                if ovl:
+                    (Path("src/overlays") / ovl / c.name).write_text(v)
+                else:
+                    import srcpaths
+                    srcpaths.write(c.stem, v)
                 c.unlink()
                 n += 1
                 print(c, "MATCHED", flush=True)

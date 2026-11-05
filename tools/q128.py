@@ -72,8 +72,11 @@ def main():
                 print(c, "MATCHED", flush=True)
                 if "--install" in sys.argv:
                     ovl = c.parent.name if c.parent.parent.name == "overlays_nonmatching" else None
-                    dst = Path("src/overlays") / ovl if ovl else Path("src/main")
-                    (dst / c.name).write_text(v)
+                    if ovl:
+                        (Path("src/overlays") / ovl / c.name).write_text(v)
+                    else:
+                        import srcpaths
+                        srcpaths.write(c.stem, v)
                     c.unlink()
                 break
         else:

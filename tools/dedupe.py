@@ -19,6 +19,8 @@ import permute as P
 IMM = re.compile(r"(?<![\w$])-?(?:0x[0-9A-Fa-f]+|\d+)\b")
 SYM = re.compile(r"\b(func_[0-9A-F]{8}|[A-Za-z_]*D_[0-9A-F]{8}|\.L[0-9A-F]{8}|jtbl_[0-9A-F]{8})\b")
 MAIN_ROM = P.ROM
+import srcpaths
+MATCHED = srcpaths.matched()
 
 
 def units():
@@ -98,7 +100,7 @@ def main():
     done, todo = {}, []
     for u in us:
         for name, size, key, syms in functions(u[1]):
-            c = u[2] / (name + ".c")
+            c = (MATCHED.get(name) if u[0] == "main" else None) or u[2] / (name + ".c")
             if c.exists():
                 done.setdefault((size, key), (c, name, syms))
             else:
@@ -145,8 +147,11 @@ def main():
         if sc == 0:
             ok += 1
             if "--install" in sys.argv:
-                u[2].mkdir(parents=True, exist_ok=True)
-                (u[2] / (name + ".c")).write_text(text)
+                if u[0] == "main":
+                    srcpaths.write(name, text)
+                else:
+                    u[2].mkdir(parents=True, exist_ok=True)
+                    (u[2] / (name + ".c")).write_text(text)
                 nm = u[3] / (name + ".c")
                 if nm.exists():
                     nm.unlink()

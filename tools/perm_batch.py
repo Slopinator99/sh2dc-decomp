@@ -65,9 +65,13 @@ def run(c, secs):
         if head.startswith(("/* CC:", "/* CFLAGS:")) and not text.startswith(head):
             text = head + "\n" + text
         if verify(c, text):
-            dst = (ROOT / "src/overlays" / ovl) if ovl else ROOT / "src/main"
-            dst.mkdir(parents=True, exist_ok=True)
-            (dst / c.name).write_text(text)
+            if ovl:
+                dst = ROOT / "src/overlays" / ovl
+                dst.mkdir(parents=True, exist_ok=True)
+                (dst / c.name).write_text(text)
+            else:
+                import srcpaths
+                srcpaths.write(c.stem, text)
             c.unlink()
             return "%s %s MATCHED" % (ovl or "main", c.stem)
         return "%s %s zero-but-unverified" % (ovl or "main", c.stem)

@@ -61,7 +61,7 @@ def rename_code():
     names = {old: new for old, new in code_names().values()}
     pat = re.compile(r"\b(?:func|D)_[0-9A-F]{8}\b")
     n = 0
-    for c in sorted((ROOT / "src/main").glob("func_*.c")) + sorted((ROOT / "src/nonmatching").glob("func_*.c")):
+    for c in sorted((ROOT / "src/main").rglob("func_*.c")) + sorted((ROOT / "src/nonmatching").glob("func_*.c")):
         t = c.read_text()
         u = pat.sub(lambda m: names.get(m.group(0), m.group(0)), t)
         if u != t:
@@ -97,7 +97,7 @@ def main():
     (ROOT / "config/ntsc-u/symbol_names.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     n = 0
-    for c in sorted((ROOT / "src/main").glob("func_*.c")):
+    for c in sorted((ROOT / "src/main").rglob("func_*.c")):
         a = c.stem[5:]
         if a not in funcs:
             continue

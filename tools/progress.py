@@ -68,8 +68,8 @@ def main():
     if not (asm / "text.s").exists():
         sys.exit("asm/ntsc-u/text.s missing: run `make split` first")
     funcs = functions(asm / "text.s") + functions(asm / "text2.s")
-    matched = {p.stem for p in (ROOT / "src/main").glob("func_*.c")}
-    asm_blocks = {p.stem for p in (ROOT / "src/main").glob("func_*.c") if re.search(r"^asm void ", p.read_text(errors="replace"), re.M)}
+    matched = {p.stem for p in (ROOT / "src/main").rglob("func_*.c")}
+    asm_blocks = {p.stem for p in (ROOT / "src/main").rglob("func_*.c") if re.search(r"^asm void ", p.read_text(errors="replace"), re.M)}
     unknown = matched - {f[0] for f in funcs}
 
     tot_n, tot_b = len(funcs), sum(f[2] for f in funcs)

@@ -40,8 +40,10 @@ def main():
     for src in [ASM / "text2.s", *sorted((ASM / "data").glob("*.s"))]:
         assemble(src, ROOT / "build/ntsc-u/asmobj" / (src.stem + ".o"))
     matched = {}
-    for c in sorted((ROOT / "src/main").glob("func_*.c")):
-        obj = ROOT / "build/ntsc-u/src/main" / (c.stem + ".o")
+    sys.path.insert(0, str(ROOT / "tools"))
+    import srcpaths
+    for c in sorted(srcpaths.matched().values()):
+        obj = ROOT / "build/ntsc-u" / c.relative_to(ROOT).with_suffix(".o")
         if not obj.exists():
             sys.exit(f"{obj} missing: run `make build` first")
         matched[int(c.stem[5:], 16)] = (c.stem, obj)
@@ -126,8 +128,8 @@ def main():
     aliases = []
     if (ROOT / "config/ntsc-u/symbol_names.txt").exists():
         for addr, (old, new) in sorted(apply_names.code_names().items()):
-            src = ROOT / "src/main" / (old + ".c")
-            if old.startswith("func_") and src.exists() and old not in src.read_text():
+            src = srcpaths.matched().get(old)
+            if old.startswith("func_") and src and old not in src.read_text():
                 aliases.append(f"{old} = {new};")
             else:
                 aliases.append(f"{new} = {old};")

@@ -410,7 +410,13 @@ def main():
     else:
         out = (("/* CFLAGS: %s */\n" % best_flag) if best_flag != "-O2,p" else "") + best_text
     if best == 0:
-        dst = (ROOT / "src/overlays" / OVL / path.name) if OVL else ROOT / "src/main" / path.name
+        if OVL:
+            dst = ROOT / "src/overlays" / OVL / path.name
+        else:
+            sys.path.insert(0, str(ROOT / "tools"))
+            import srcpaths
+            dst = srcpaths.place(path.stem)
+            dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(out)
         if path.resolve() != dst.resolve():
             path.unlink()

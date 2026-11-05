@@ -199,6 +199,22 @@ def small(text):
     return t if t is not None else text
 
 
+def done(stem):
+    """already matched (main executable: any folder, see tools/srcpaths.py)"""
+    if OVL:
+        return (DST_OK / (stem + ".c")).exists()
+    import srcpaths
+    return stem in srcpaths.matched()
+
+
+def put(stem, text):
+    if OVL:
+        (DST_OK / (stem + ".c")).write_text(text)
+    else:
+        import srcpaths
+        srcpaths.write(stem, text)
+
+
 def header(fl):
     """first line telling the Makefile which compiler and flags the file needs (mwcc -O2,p needs none)"""
     if not MWCC:
@@ -211,13 +227,13 @@ def main():
     if OVL:
         t = asm_text()
         ids = [m.group(1) for m in re.finditer(r"nonmatching func_([0-9A-F]{8}), ", t)]
-        ids = [a for a in ids if not (DST_OK / ("func_%s.c" % a)).exists()]
+        ids = [a for a in ids if not done("func_%s" % a)]
         print(len(ids), "candidates", flush=True)
     elif "--region" in sys.argv:
         import gcc_batch
         k = sys.argv.index("--region")
         ids = [a for _, a in gcc_batch.region_functions(int(sys.argv[k + 1], 0), int(sys.argv[k + 2], 0))]
-        ids = [a for a in ids if not (DST_OK / ("func_%s.c" % a)).exists()]
+        ids = [a for a in ids if not done("func_%s" % a)]
         if MWCC:
             ids = [a for _, a in gcc_batch.region_functions(int(sys.argv[k + 1], 0), int(sys.argv[k + 2], 0), mwcc=True)]
         print(len(ids), "candidates", flush=True)
@@ -275,7 +291,7 @@ def main():
             done += 1
             print(a, "OK", hit, flush=True)
             if "--install" in sys.argv:
-                (DST_OK / ("func_%s.c" % a)).write_text(header(hit) + small(text))
+                put("func_%s" % a, header(hit) + small(text))
         elif best:
             print(a, "score", best[0], best[1], flush=True)
             if best[0] <= PARK_MAX and "--park" in sys.argv and best[0] < parked_score(a, tmp):

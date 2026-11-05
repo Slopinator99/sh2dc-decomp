@@ -85,7 +85,7 @@ def dump_sigs(types):
 
 def main():
     sigs, exts = {}, defaultdict(Counter)
-    for c in sorted((ROOT / "src/main").glob("func_*.c")):
+    for c in sorted((ROOT / "src/main").rglob("func_*.c")):
         t = c.read_text()
         if "mode(TI)" in t:
             continue

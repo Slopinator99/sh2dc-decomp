@@ -58,7 +58,7 @@ test-cc:
 	MWCIncludes=build $(WIBO) $(MWCC) -O2,p $(CC_FLAGS) -c build/test.c -o build/test.o
 	$(BINUTILS)-objdump -d build/test.o
 
-SRCS := $(wildcard src/main/*.c)
+SRCS := $(shell find src/main -name '*.c')
 OBJS := $(SRCS:src/%.c=build/ntsc-u/src/%.o)
 
 build: $(OBJS)

@@ -21,7 +21,7 @@ FLAGS = ["-O2 -G8", "-O1 -G8", "-O3 -G8", "-O2 -G0", "-O2 -G128", "-O1 -G0"]
 
 def region_functions(lo, hi, mwcc=False):
     txt = (ROOT / "asm/ntsc-u/text.s").read_text()
-    matched = {f[5:13] for f in os.listdir("src/main")}
+    matched = {p.stem[5:13] for p in Path("src/main").rglob("func_*.c")}
     parked = {f[5:13] for f in os.listdir("src/nonmatching")}
     out = []
     for m in re.finditer(r"nonmatching func_([0-9A-F]{8}), (0x[0-9A-Fa-f]+)", txt):
@@ -84,7 +84,8 @@ def main():
                 done += 1
                 print(a, "OK", hit[1], flush=True)
                 if install:
-                    (ROOT / "src/main" / ("func_%s.c" % a)).write_text("/* CC: ee-gcc %s */\n%s" % (hit[1], hit[0]))
+                    import srcpaths
+                    srcpaths.write("func_%s" % a, "/* CC: ee-gcc %s */\n%s" % (hit[1], hit[0]))
             else:
                 print(a, "no-match (%d cands)" % len(cands), flush=True)
     print("matched", done, "of", len(funcs))
