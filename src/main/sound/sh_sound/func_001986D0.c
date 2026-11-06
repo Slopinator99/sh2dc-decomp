@@ -28,15 +28,13 @@ void func_001986D0(s32 arg0) {
         do {
             func_001D1B60(4, &D_003C31E0);
             var_s0 = arg0;
-loop_5:
-            if (var_s0 > 0) {
+            while (var_s0 > 0) {
                 if (func_00287330() == 0) {
                     func_001D1B60(4, &D_003C3200, var_s0);
                     var_s0 -= 1;
                 }
                 func_001C8C30(0);
                 func_002870F0();
-                goto loop_5;
             }
         } while (func_00287330() != 0);
         func_001D1B60(4, &D_003C3220, var_s0);

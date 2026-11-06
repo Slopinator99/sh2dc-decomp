@@ -12,20 +12,21 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void func_00182120();
-extern int D_0064FA60;
-extern char D_0064FE30[];
-M2C_UNK func_00298670();
+s32 func_00264030();
+s32 func_002640B0();
+extern s32 D_0039F2E0[];
+extern s32 D_0039F324[];
+extern s32 D_0039F368[];
 
-void func_00182120(void) {
+s32 func_00264180(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s0;
 
     var_s0 = 0;
-loop_2:
-    if (var_s0 < 0x20) {
-        func_00298670(D_0064FE30 + (var_s0 * 0x94), 0, 0x94);
+    if (((arg1 != D_0039F2E0[arg0]) || (arg2 != D_0039F324[arg0]) || (arg3 != D_0039F368[arg0])) && (func_00264030(arg0) != 0)) {
         var_s0 += 1;
-        goto loop_2;
     }
-    func_00298670(&D_0064FA60, 0, 0x308);
+    if ((arg1 != 0) && (arg2 != 0) && (arg3 > 0) && (func_002640B0(arg0, arg1, arg2, arg3) != 0)) {
+        var_s0 += 2;
+    }
+    return var_s0;
 }

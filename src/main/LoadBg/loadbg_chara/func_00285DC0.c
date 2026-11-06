@@ -12,24 +12,22 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK shCharacterUpdateAll();
-extern void *D_00406594;
+M2C_UNK func_00265CB0();
+M2C_UNK func_00265D20();
+M2C_UNK func_00265FC0();
+s32 func_00266080();
+extern M2C_UNK D_003A8240;
+extern s32 D_003A82A0;
 
-void shCharacterExecFunctionAll(void) {
-    M2C_UNK (*temp_v0)(void *);
-    void *temp_s0;
-    void *var_a0;
+s32 func_00285DC0(void) {
+    s32 var_v0;
 
-    var_a0 = D_00406594;
-loop_4:
-    if (var_a0 != NULL) {
-        temp_s0 = M2C_FIELD(var_a0, void **, 0x1DC);
-        temp_v0 = M2C_FIELD(var_a0, M2C_UNK (**)(void *), 0x1D0);
-        if (temp_v0 != NULL) {
-            temp_v0(var_a0);
-        }
-        var_a0 = temp_s0;
-        goto loop_4;
+    func_00265CB0(D_003A82A0);
+    func_00265D20(D_003A82A0, &D_003A8240);
+    func_00265FC0(D_003A82A0);
+    var_v0 = !func_00266080(D_003A82A0, 0);
+    if (var_v0 == 0) {
+        var_v0 = !D_003A82A0;
     }
-    shCharacterUpdateAll(var_a0);
+    return var_v0;
 }

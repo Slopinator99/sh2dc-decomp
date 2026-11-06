@@ -12,23 +12,30 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00100230();
+M2C_UNK func_0029AF08();
+extern s8 D_003776F0;
+extern M2C_UNK D_003C8A40;
+extern s32 D_011F3300;
 
-void func_00120670(s8 *arg0, s32 arg1, s32 arg2, s8 *arg3) {
-    s32 var_v1;
-    s8 *var_s0;
+void func_0022D900(s64 arg0) {
+    s8 *var_a1;
+    s8 *var_v1;
+    s8 temp_v0;
 
-    var_s0 = M2C_FIELD(arg0, s8 **, 0x280);
-    M2C_FIELD(arg0, s32 *, 0x300) = 0x3F800000;
-    var_v1 = 0;
+    var_v1 = (signed char *)(D_011F3300 + 0x2B9D4);
+    var_a1 = &D_003776F0;
 loop_2:
-    if (var_v1 < arg1) {
-        var_s0 = M2C_FIELD(var_s0, s8 **, 0);
+    if (*var_v1 != 0) {
         var_v1 += 1;
         goto loop_2;
     }
-    func_00100230(var_s0, arg2, arg3);
-    M2C_FIELD(var_s0, f32 *, 0xC4) = M2C_FIELD(arg3, f32 *, 0);
-    M2C_FIELD(var_s0, f32 *, 0xC8) = M2C_FIELD(arg3, f32 *, 4);
-    M2C_FIELD(var_s0, f32 *, 0xCC) = M2C_FIELD(arg3, f32 *, 8);
+loop_5:
+    temp_v0 = *var_a1;
+    if (temp_v0 != 0) {
+        *var_v1 = temp_v0;
+        var_a1 += 1;
+        var_v1 += 1;
+        goto loop_5;
+    }
+    func_0029AF08(var_v1, &D_003C8A40, ((arg0 << 0x38) >> 0x38) + 1);
 }

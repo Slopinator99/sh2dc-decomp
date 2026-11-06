@@ -30,11 +30,9 @@ s32 sh2gfw_change_lights(void *arg0) {
     temp_s0 = sh2gfw_check_LightChr(M2C_FIELD(arg0, s32 *, 4));
     if ((Get_NowFakePointNum() != 0) || (Get_NowFakeSpotNum() != 0)) {
         var_s1 = 0;
-loop_4:
-        if (var_s1 < Get_FakeLightNum()) {
+        while (var_s1 < Get_FakeLightNum()) {
             func_001319A0(Get_FakeLightId(var_s1));
             var_s1 += 1;
-            goto loop_4;
         }
         UpdateParallels();
     }

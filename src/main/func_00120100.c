@@ -25,8 +25,7 @@ void func_00120100(void) {
     s8 *var_s0;
 
     var_s0 = D_00406594;
-loop_10:
-    if (var_s0 != NULL) {
+    while (var_s0 != NULL) {
         temp_a0 = M2C_FIELD(var_s0, s32 *, 4);
         if (!(temp_a0 & 0x100) && ((temp_a0 & 0x10) || (temp_a0 & 0x40000))) {
             func_001200C0(var_s0, 0);
@@ -39,7 +38,6 @@ loop_10:
             }
         }
         var_s0 = M2C_FIELD(var_s0, s8 **, 0x1DC);
-        goto loop_10;
     }
     D_01144FB8 &= ~0x40;
 }
