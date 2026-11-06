@@ -133,6 +133,8 @@ def main():
                 aliases.append(f"{old} = {new};")
             else:
                 aliases.append(f"{new} = {old};")
+    # libgcc helpers the compiler calls implicitly, at the game's own copies (identified by their code)
+    aliases.append("__muldi3 = func_002BF9E8;")
     (OUT / "aliases.ld").write_text("\n".join(aliases) + "\n")
     script = script.replace("SECTIONS", "INCLUDE " + (OUT / "aliases.ld").as_posix() + "\nSECTIONS", 1)
     (OUT / "link.ld").write_text(script)

@@ -12,27 +12,27 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001C9550(u8 *pad, u16 mask, s32 bits) {
-    s32 i;
-    s32 max;
-    s32 v;
+s32 func_001E9E10();
+s32 func_001E9E20();
+M2C_UNK func_002A8E40();
+extern s32 D_00366408;
+extern s32 D_00366410;
+extern M2C_UNK func_001C8CB0;
 
-    i = 8;
-    max = 0;
-    for (; mask != 0 && i < 0x18; i++) {
-        if (mask & 1) {
-            v = pad[i] >> (8 - bits);
-            if (v == 0 && pad[i] != 0) {
-                v = 1;
-            }
-            if (max < v) {
-                max = v;
-            }
-            if (max >= (1 << bits) - 1) {
-                break;
-            }
-        }
-        mask >>= 1;
+s32 func_001C8D40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 var_v0;
+
+    if (D_00366408 == -1) {
+        D_00366408 = func_001E9E20(0, 0x100, 0);
     }
-    return max;
+    if ((D_00366408 != -1) && (D_00366410 == -1)) {
+        D_00366410 = func_001E9E10(&func_001C8CB0, arg0, arg1, arg2, arg3);
+        if (D_00366410 != -1) {
+            func_002A8E40(D_00366410, arg4);
+        }
+    }
+    if (D_00366410 != -1) {
+        return D_00366408;
+    }
+    return -1;
 }

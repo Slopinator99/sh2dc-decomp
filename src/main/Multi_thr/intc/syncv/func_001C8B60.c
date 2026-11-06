@@ -12,28 +12,23 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001E9E10();
-s32 func_001E9E20();
-M2C_UNK func_002A8E40();
-extern s32 D_00366408;
-extern s32 D_00366410;
-extern M2C_UNK func_001C8CB0;
 
-s32 func_001C8D40(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_v0;
+extern char D_003C4040[];
+void func_001D1B60(s32, char *, ...);
+void func_002A9060(s32);
 
-    if (D_00366408 == -1) {
-        D_00366408 = func_001E9E20(0, 0x100, 0);
+s32 func_001C8B60(s32 measure, s32 sema) {
+    u16 t;
+
+    if (sema == -1) {
+        func_001D1B60(2, D_003C4040);
+        return -1;
     }
-    if ((D_00366408 != -1) && (D_00366410 == -1)) {
-        D_00366410 = func_001E9E10(&func_001C8CB0, arg0, arg1, arg2);
-        if (D_00366410 != -1) {
-            func_002A8E40(D_00366410, M2C_ERROR(/* Read from unset register $t0 */));
-        }
+    if (measure != 0) {
+        t = *(volatile u16 *)0x10001800;
+        func_002A9060(sema);
+        return (u16)(*(volatile u16 *)0x10001800 - t);
     }
-    var_v0 = -1;
-    if (D_00366410 != -1) {
-        var_v0 = D_00366408;
-    }
-    return var_v0;
+    func_002A9060(sema);
+    return 0;
 }

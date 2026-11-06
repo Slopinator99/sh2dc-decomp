@@ -12,29 +12,16 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001773F0();
-M2C_UNK func_001C0280();
-M2C_UNK func_0029F710();
 
-void func_00289EA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, M2C_UNK arg_sp0) {
-    s64 sp188;
-    s64 sp180;
-    s64 sp178;
-    s64 sp170;
-    s32 sp160;
-    M2C_UNK sp30;
-    s32 var_v1;
+s32 func_0029F710(char *, char *, void *);
+char *func_001773F0(char *);
+void func_001C0280(char *, s32, s32, s32, s32);
 
-    sp160 = arg3;
-    sp170 = M2C_ERROR(/* Read from unset register $t0 */);
-    sp178 = M2C_ERROR(/* Read from unset register $t1 */);
-    sp180 = M2C_ERROR(/* Read from unset register $t2 */);
-    sp188 = M2C_ERROR(/* Read from unset register $t3 */);
-    if (4 >= 8) {
-        var_v1 = 0;
-    } else {
-        var_v1 = (8 - 4) * 8;
-    }
-    func_0029F710(&sp30, arg0, &arg_sp0 - var_v1);
-    func_001C0280(func_001773F0(&sp30), arg1, arg2, sp160);
+void func_00289EA0(char *fmt, s32 x, s32 y, s32 z, ...) {
+    char buf[0x100];
+    char *ap;
+
+    ap = (char *)__builtin_next_arg(z);
+    func_0029F710(buf, fmt, ap);
+    func_001C0280(func_001773F0(buf), x, y, z, 0);
 }

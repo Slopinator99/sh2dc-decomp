@@ -12,22 +12,23 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK verbose();
-M2C_UNK func_002A9060();
-extern M2C_UNK D_003C4040;
+int func_001C6610();
+int func_001C6970();
+extern s8 *D_002D46D0;
 
-s32 shSyncVSub(s32 arg0, s32 arg1) {
-    u16 temp_s0;
+typedef struct {
+    s8 s[1];
+} S1;
+extern S1 D_0116A5B8;
 
-    if (arg1 == -1) {
-        verbose(2, &D_003C4040);
-        return -1;
+s32 func_001C6970(s8 *fullpath, s8 *filename) {
+    S1 def;
+    s8 *p;
+
+    def = D_0116A5B8;
+    p = D_002D46D0;
+    if (p == NULL) {
+        p = def.s;
     }
-    if (arg0 != 0) {
-        temp_s0 = *(volatile s8 *)0x10001800;
-        func_002A9060(arg1);
-        return (*(volatile s8 *)0x10001800 - (temp_s0 & 0xFFFF)) & 0xFFFF;
-    }
-    func_002A9060(arg1);
-    return 0;
+    return func_001C6610(fullpath, p, filename);
 }
