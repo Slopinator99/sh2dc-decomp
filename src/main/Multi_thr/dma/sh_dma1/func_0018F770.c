@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,18 +13,22 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void shSway1f_asm();
-extern int D_002D4898;
+M2C_UNK func_001D1B60();
+extern M2C_UNK D_003C2E20;
 
-void shSway1f_asm(void) {
-    u64 temp_t7;
+s32 func_0018F770(void) {
+    s32 n = 0;
+    u16 c = *(volatile u16 *)0x10001800;
 
-    if (M2C_ERROR(/* Read from unset register $f12 */) <= 0.0f) {
-        temp_t7 = (((D_002D4898 * 0x41C64E6D) + 0x3039) << 0x21) >> 0x21;
-        D_002D4898 = temp_t7;
-        if (temp_t7 & 0x1000) {
-
+    while (*(volatile s32 *)0x10009000 & 0x100) {
+        u16 prev = c;
+        c = *(volatile u16 *)0x10001800;
+        if (prev != c) {
+            n++;
+            if (n % 263 == 0) {
+                func_001D1B60(3, &D_003C2E20);
+            }
         }
     }
-    D_002D4898 = (((D_002D4898 * 0x41C64E6D) + 0x3039) << 0x21) >> 0x21;
+    return n;
 }

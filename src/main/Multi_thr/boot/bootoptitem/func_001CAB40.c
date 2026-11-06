@@ -1,7 +1,8 @@
 void putopt_v(char *p, int v) {
     if (v < 0) {
         v = 0;
-    } else if (v >= 10) {
+    }
+    if (v > 9) {
         v = 9;
     }
     p[0] = v + 0x30;

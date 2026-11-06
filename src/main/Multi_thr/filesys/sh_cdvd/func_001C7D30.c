@@ -12,8 +12,33 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern s32 D_002D4898;
+M2C_UNK func_001C71E0();
+M2C_UNK func_001C7220();
+s32 func_001C7AF0();
+s32 func_001C80E0();
+s32 func_001C81F0();
+M2C_UNK func_001D1B60();
+M2C_UNK func_002A9060();
+extern s32 D_003663B0;
+extern M2C_UNK D_003C3EF0;
 
-void shRandF_asm(void) {
-    D_002D4898 = (((D_002D4898 * 0x41C64E6D) + 0x3039) << 0x21) >> 0x21;
+s32 func_001C7D30(s32 a) {
+    s32 r;
+    u16 t;
+
+    t = *(volatile u16 *)0x10001800;
+
+    func_001C71E0();
+    do {
+        r = func_001C7AF0(a);
+        if (r != 0) {
+            func_002A9060(D_003663B0);
+            r = func_001C81F0();
+            break;
+        }
+        r = 0x31;
+    } while (func_001C80E0(1) == 2);
+    func_001C7220();
+    func_001D1B60(2, &D_003C3EF0, (u16)(*(volatile u16 *)0x10001800 - t));
+    return r;
 }

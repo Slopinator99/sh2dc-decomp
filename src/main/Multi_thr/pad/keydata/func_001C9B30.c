@@ -1,6 +1,6 @@
 extern short D_00366520[];
 
-void shGameKeyGetAssign(short *a0) {
+void shGameKeySetAssign(short *a0) {
     int n;
     short *s;
 
@@ -8,7 +8,9 @@ void shGameKeyGetAssign(short *a0) {
         s = D_00366520;
         n = 0x13;
         do {
-            *a0++ = *s++;
-        } while (--n > 0);
+            short v = *a0++;
+            n--;
+            *s++ = v;
+        } while (n > 0);
     }
 }

@@ -7,7 +7,7 @@ typedef struct N {
 extern N *D_010F6BE8;
 extern int D_010F6BE0;
 
-void shTSKCutTask(N *a0) {
+N *shTSKCutTask(N *a0) {
     N *next;
     N *prev;
 
@@ -19,4 +19,5 @@ void shTSKCutTask(N *a0) {
     a0->next = D_010F6BE8;
     D_010F6BE8 = a0;
     D_010F6BE0++;
+    return next;
 }
