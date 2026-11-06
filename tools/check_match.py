@@ -94,8 +94,11 @@ def check_targets(mine, orig, relocs):
         else:
             lo = o & 0xFFFF
             lo = lo - 0x10000 if lo & 0x8000 else lo
+            # REL: the addend (a field offset such as D_X + 4) sits in our own instruction's low half
+            a = struct.unpack_from("<I", mine, off)[0] & 0xFFFF
+            a = a - 0x10000 if a & 0x8000 else a
             hi = pending.get(sym)
-            if hi is not None and ((hi << 16) + lo) & 0xFFFFFFFF != addr:
+            if hi is not None and ((hi << 16) + lo) & 0xFFFFFFFF != (addr + a) & 0xFFFFFFFF:
                 bad.append((off, sym, hex(((hi << 16) + lo) & 0xFFFFFFFF)))
     return bad
 
