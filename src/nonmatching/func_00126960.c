@@ -22,7 +22,7 @@ void *shCameraGetNearTarget(s32 arg0, s32 arg1) {
     if (D_00406688 == 0x14) {
         return NULL;
     }
-    temp_v0 = (void *)(*(&D_004066A0 + (arg0 * 0xC)));
+    temp_v0 = ((void **)&D_004066A0)[arg0 * 3];
     if ((temp_v0 != NULL) && (((temp_a0 = M2C_FIELD(temp_v0, s16 *, 0x10) >> 8, (arg1 == 0)) && (temp_a0 == 2)) || ((arg1 == 1) && (temp_a0 == 7)))) {
         return temp_v0;
     }

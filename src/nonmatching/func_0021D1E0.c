@@ -12,33 +12,22 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_0021D1E0(s8 *arg0, f32 fparg0) {
-    f32 temp_f0;
-    f32 temp_f3;
-    f32 var_f0;
-    f32 var_f1;
-    u8 temp_a1;
-    u8 temp_v0;
+typedef struct {
+    f32 t0;
+    u8 v0;
+    f32 t1;
+    u8 v1;
+} Lerp;
 
-    temp_f0 = M2C_FIELD(arg0, f32 *, 0);
-    temp_f3 = (fparg0 - temp_f0) / (M2C_FIELD(arg0, f32 *, 8) - temp_f0);
-    temp_a1 = M2C_FIELD(arg0, u8 *, 4);
-    if (temp_a1 >= 0) {
+f32 func_0021D1E0(Lerp *arg0, f32 fparg0) {
+    f32 t0;
+    f32 t;
+    u32 a;
+    u32 b;
 
-    }
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0xC);
-    if (temp_v0 >= 0) {
-
-    }
-    if (temp_v0 >= 0) {
-        var_f0 = temp_v0;
-    } else {
-        var_f0 = 2.0f * ((temp_v0 >> 1) | (temp_v0 & 1));
-    }
-    if (temp_a1 >= 0) {
-        var_f1 = temp_a1;
-    } else {
-        var_f1 = 2.0f * ((temp_a1 >> 1) | (temp_a1 & 1));
-    }
-    return (var_f0 * temp_f3) + (var_f1 * (1.0f - temp_f3));
+    t0 = arg0->t0;
+    t = (fparg0 - t0) / (arg0->t1 - t0);
+    a = arg0->v0;
+    b = arg0->v1;
+    return ((f32)b * t) + ((f32)a * (1.0f - t));
 }

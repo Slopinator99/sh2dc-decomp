@@ -18,58 +18,46 @@ s32 func_001DAA30();
 M2C_UNK func_002872C0();
 M2C_UNK func_00287520();
 extern s32 D_010F18E0;
-extern M2C_UNK D_010F18F0;
-extern M2C_UNK D_010F18F8;
-extern M2C_UNK D_010F1A70;
+typedef struct { s32 id; s32 pad; s32 flags; s8 pad2[0x24]; } S30;
+typedef struct { s32 id; s8 pad[0x3C]; } S40;
+extern S30 D_010F18F0[];
+extern S40 D_010F1A70[];
 
 void func_0019A640(s32 arg0) {
-    s32 *temp_s3;
-    s32 temp_s1;
     s32 temp_v0;
     s32 var_s0;
-    s32 var_s0_2;
     s32 var_s2;
 
     var_s2 = arg0;
     if ((func_001DAA30(1) == 0) && (var_s2 != 0)) {
         if (var_s2 < 0x9C40) {
             func_002872C0(var_s2);
-            var_s0 = 0;
-loop_6:
-            if (var_s0 >= 4) {
-
-            } else if (var_s2 != *(&D_010F1A70 + (var_s0 << 6))) {
-                var_s0 += 1;
-                goto loop_6;
+            for (var_s0 = 0; var_s0 < 4; var_s0++) {
+                if (var_s2 == D_010F1A70[var_s0].id) {
+                    break;
+                }
             }
             if (var_s0 != 4) {
-                *(&D_010F1A70 + (var_s0 << 6)) = 0;
+                D_010F1A70[var_s0].id = 0;
             }
             var_s2 = func_0019BD50(var_s2);
             if (var_s2 == 0) {
                 return;
             }
-            goto block_14;
+        } else {
+            temp_v0 = func_0019BDF0(var_s2);
+            if (temp_v0 != 0) {
+                func_002872C0(temp_v0);
+            }
         }
-        temp_v0 = func_0019BDF0(var_s2);
-        if (temp_v0 != 0) {
-            func_002872C0(temp_v0);
-        }
-block_14:
-        var_s0_2 = 0;
-loop_19:
-        if (var_s0_2 < 8) {
-            temp_s1 = var_s0_2 * 0x30;
-            temp_s3 = &D_010F18F0 + temp_s1;
-            if (var_s2 == *temp_s3) {
-                func_00287520(var_s0_2);
-                *temp_s3 = 0;
-                if ((*(&D_010F18F8 + temp_s1) & 3) == 1) {
+        for (var_s0 = 0; var_s0 < 8; var_s0++) {
+            if (var_s2 == D_010F18F0[var_s0].id) {
+                func_00287520(var_s0);
+                D_010F18F0[var_s0].id = 0;
+                if ((D_010F18F0[var_s0].flags & 3) == 1) {
                     D_010F18E0 -= 1;
                 }
             }
-            var_s0_2 += 1;
-            goto loop_19;
         }
     }
 }

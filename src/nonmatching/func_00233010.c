@@ -12,16 +12,20 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001D10A0();
-s64 func_00206950();
-extern s8 *D_011F3300;
+s32 func_001D10A0(s32 a0, u64 a1);
+s32 func_00206950();
+typedef struct {
+    s8 pad0[0x2B504];
+    s16 x2B504;
+} McWork;
+extern McWork *D_011F3300;
 
 s32 func_00233010(void) {
     s16 temp_v0;
 
-    temp_v0 = M2C_FIELD(D_011F3300, s16 *, 0x2B504) - ((func_00206950() << 0x30) >> 0x30);
-    M2C_FIELD(D_011F3300, s16 *, 0x2B504) = temp_v0;
-    if ((((temp_v0 << 0x30) >> 0x30) <= 0) || (func_001D10A0(0, (((0x300000 << 0x10) | 0xFF0) << 0x10) | 0xF00) != 0)) {
+    temp_v0 = D_011F3300->x2B504 - (s16)func_00206950();
+    D_011F3300->x2B504 = temp_v0;
+    if ((temp_v0 <= 0) || (func_001D10A0(0, 0x3000000FF00F00ULL) != 0)) {
         return 1;
     }
     return 0;

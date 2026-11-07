@@ -13,11 +13,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 s32 func_001DAA30();
-extern M2C_UNK D_010F18F0;
-extern M2C_UNK D_010F1910;
+typedef int u128 __attribute__((mode(TI)));
+typedef struct { s32 w[4]; } __attribute__((aligned(16))) V16;
+typedef struct { s32 id; s8 pad[0xC]; V16 v; f32 f; s8 pad3[0xC]; } S30;
+extern S30 D_010F18F0[];
 
-s32 func_0019A530(s32 arg0, long long *arg1, f32 fparg0) {
-    s32 temp_v1;
+s32 func_0019A530(s32 arg0, V16 *arg1, f32 fparg0) {
     s32 var_a0;
 
     if (func_001DAA30(1) != 0) {
@@ -26,19 +27,15 @@ s32 func_0019A530(s32 arg0, long long *arg1, f32 fparg0) {
     if (arg0 == 0) {
         return 0xF;
     }
-    var_a0 = 0;
-loop_7:
-    if (var_a0 >= 8) {
-
-    } else if (arg0 != *(&D_010F18F0 + (var_a0 * 0x30))) {
-        var_a0 += 1;
-        goto loop_7;
+    for (var_a0 = 0; var_a0 < 8; var_a0++) {
+        if (arg0 == D_010F18F0[var_a0].id) {
+            break;
+        }
     }
     if (var_a0 == 8) {
         return -1;
     }
-    temp_v1 = var_a0 * 0x30;
-    M2C_FIELD((&D_010F18F0 + temp_v1), long long *, 0x10) = *arg1;
-    *(&D_010F1910 + temp_v1) = fparg0;
+    D_010F18F0[var_a0].v = *arg1;
+    D_010F18F0[var_a0].f = fparg0;
     return 0x10;
 }

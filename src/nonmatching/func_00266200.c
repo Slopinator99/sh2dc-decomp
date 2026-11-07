@@ -156,8 +156,7 @@ s32 func_00266200(_loadBgMem_LoadCtrl *ctrl) {
     var_s2 = 0;
     var_s0 = ctrl->UnitLArray;
     var_s1 = ctrl->UnitRArray;
-loop_8:
-    if (var_s2 < temp_s3) {
+    while (var_s2 < temp_s3) {
         temp_v0 = func_00265370(var_s0, var_s1);
         switch (temp_v0) {
         case -5:
@@ -177,9 +176,8 @@ loop_8:
             break;
         }
         var_s2 += 1;
-        var_s0 += 0x10;
-        var_s1 += 0x10;
-        goto loop_8;
+        var_s0++;
+        var_s1++;
     }
     return var_s4;
 }
