@@ -12,13 +12,26 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern s16 D_00E55CDC;
-extern long long D_00E55E50;
-extern long long D_00E55E60;
 
-void func_00183A80(long long *arg0, long long *arg1) {
+extern s16 D_00E55CDC;
+extern s32 D_00E55E50[4];
+extern s32 D_00E55E60[4];
+
+s32 sh2gfw_Get_DemoRefrectionHightLight(register s32 *arg0, register s32 *arg1) {
+    register s32 *s;
+
     if (D_00E55CDC != 0) {
-        *arg0 = D_00E55E50;
-        *arg1 = D_00E55E60;
+        s = D_00E55E50;
+        asm {
+            lq t7, 0(s)
+            sq t7, 0(arg0)
+        }
+        s = D_00E55E60;
+        asm {
+            lq t7, 0(s)
+            sq t7, 0(arg1)
+        }
+    } else {
+        return 0;
     }
 }
