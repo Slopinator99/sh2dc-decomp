@@ -12,14 +12,18 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00145A10();
 
-f32 func_00145AA0(s8 *arg0) {
-    s8 *temp_s0;
-
-    temp_s0 = (signed char *)(M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
-    func_00145A10();
-    M2C_ERROR(/* unknown instruction: mula.s $f0, $f0 */);
-    M2C_ERROR(/* unknown instruction: c1 0x4 */);
-    return M2C_ERROR(/* unknown instruction: madd.s $f0, $f9, $f9 */);
+asm f32 func_00285050(f32 *a, f32 *b) {
+    .set noreorder
+    lwc1 f0, 0(a0)
+    lwc1 f8, 0(a1)
+    lwc1 f9, 4(a0)
+    lwc1 f10, 4(a1)
+    mula.s f0, f8
+    lwc1 f0, 8(a0)
+    lwc1 f8, 8(a1)
+    madda.s f9, f10
+    madd.s f0, f0, f8
+    jr ra
+    nop
 }

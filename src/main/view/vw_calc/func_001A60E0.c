@@ -12,8 +12,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 vwRet3DLength(f32 fparg0, f32 fparg1) {
-    M2C_ERROR(/* unknown instruction: adda.s $f1, $f0 */);
-    M2C_ERROR(/* unknown instruction: c1 0x4 */);
-    return M2C_ERROR(/* unknown instruction: madd.s $f0, $f14, $f14 */);
+
+#pragma usefloatacc on
+
+f32 vwRet3DLength(f32 x, f32 y, f32 z) {
+    register f32 r;
+
+    r = x * x + y * y + z * z;
+    asm {
+        sqrt.s r, r
+    }
+    return r;
 }

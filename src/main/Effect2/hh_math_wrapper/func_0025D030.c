@@ -1,4 +1,3 @@
-/* CC: ee-gcc -O2 -G8 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,9 +11,19 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-f32 HH_MathWrapper_Cosf(f32 arg0) {
-    M2C_ERROR(/* unknown instruction: adda.s $f1, $f0 */);
-    M2C_ERROR(/* unknown instruction: madd.s $f1, $f0, $f3 */);
-    M2C_ERROR(/* unknown instruction: adda.s $f0, $f1 */);
-    return M2C_ERROR(/* unknown instruction: madd.s $f0, $f0, $f5 */);
+#define NULL ((void *)0)
+
+#pragma usefloatacc on
+
+f32 HH_MathWrapper_Cosf(f32 x) {
+    f32 x2;
+    f32 x4;
+    f32 x6;
+    f32 x8;
+
+    x2 = x * x;
+    x4 = x2 * x2;
+    x6 = x4 * x2;
+    x8 = x6 * x2;
+    return 1.0f + -0.5f * x2 + 0.0416666679f * x4 + -0.00138888892f * x6 + 2.48015876e-05f * x8;
 }

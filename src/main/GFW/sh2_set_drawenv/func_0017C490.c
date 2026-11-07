@@ -12,9 +12,22 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_00211420(void *arg0) {
-    M2C_ERROR(/* unknown instruction: mula.s $f0, $f0 */);
-    M2C_ERROR(/* unknown instruction: madda.s $f8, $f8 */);
-    M2C_ERROR(/* unknown instruction: c1 0x4 */);
-    return M2C_ERROR(/* unknown instruction: madd.s $f0, $f9, $f9 */);
+
+#pragma usefloatacc on
+extern f32 D_00E8258C;
+extern f32 D_00E82588;
+extern f32 D_00E82580;
+extern f32 D_00E82584;
+extern f32 D_00E825A0;
+extern f32 D_00E825A4;
+
+void sh2gfw_Set_DepthFog(f32 n, f32 f, f32 a, f32 b) {
+    f32 s;
+
+    D_00E8258C = n * f * (b - a) / (n - f);
+    D_00E82588 = (n * a - f * b) / (n - f);
+    D_00E82580 = s = (b - a) / (f - n);
+    D_00E82584 = b - f * s;
+    D_00E825A0 = 1.0f;
+    D_00E825A4 = 0.3f;
 }

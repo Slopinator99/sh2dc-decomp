@@ -1,4 +1,3 @@
-/* CC: ee-gcc -O2 -G8 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,7 +11,27 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-f32 HH_MathWrapper_Sinf(f32 arg0) {
-    M2C_ERROR(/* unknown instruction: adda.s $f0, $f1 */);
-    return M2C_ERROR(/* unknown instruction: madd.s $f0, $f0, $f4 */);
+#define NULL ((void *)0)
+
+f32 *func_00145A10(s8 *);
+
+f32 enGetPlayerDistance(s8 *arg0) {
+    register f32 *a;
+    register f32 *b;
+    register f32 r;
+
+    b = (f32 *)(*(s8 **)(arg0 + 0x20) + 0x20);
+    a = func_00145A10(arg0);
+    asm {
+        lwc1 r, 0(a)
+        lwc1 f8, 0(b)
+        lwc1 f9, 8(a)
+        lwc1 f10, 8(b)
+        sub.s r, r, f8
+        sub.s f9, f9, f10
+        mula.s r, r
+        madd.s r, f9, f9
+        sqrt.s r, r
+    }
+    return r;
 }
