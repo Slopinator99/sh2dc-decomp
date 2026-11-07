@@ -12,16 +12,20 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK shQzero();
-M2C_UNK CharaDataUseFree();
-extern u32 D_011F32C8;
+extern u32 layer_adr;
+extern u32 D_011377FC;
+extern u32 D_01137C60;
+extern u8 D_01137C86;
 
-void CharaDataInfoFreeSub(void *arg0) {
-    u32 temp_a0;
-
-    temp_a0 = M2C_FIELD(arg0, u32 *, 4);
-    if ((temp_a0 >= D_011F32C8) && (temp_a0 < (D_011F32C8 + 0x800000))) {
-        CharaDataUseFree(temp_a0, M2C_FIELD(arg0, s32 *, 8));
+s32 func_001B3B40(void) {
+    if (!((D_01137C60 >> 0x12) & 1)) {
+        return 0;
     }
-    shQzero(arg0, 0xC);
+    if (D_01137C86 == 0) {
+        return 0;
+    }
+    if ((layer_adr >> 0x10) & 1) {
+        return 0;
+    }
+    return !((D_011377FC >> 0x11) & 1);
 }
