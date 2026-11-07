@@ -9,6 +9,8 @@ object at its exact vram. The rest of the layout (data, text2, rodata, sdata, bs
 
 Exit status 0 only if the linked segment is byte-identical to rom/ntsc-u/SLUS_202.28.
 """
+import concurrent.futures
+import os
 import re
 import subprocess
 import sys
@@ -42,7 +44,8 @@ def main():
     matched = {}
     sys.path.insert(0, str(ROOT / "tools"))
     import srcpaths
-    for c in sorted(srcpaths.matched().values()):
+    src_of = srcpaths.matched()  # scans src/main; computed once (it took ~1.5 s per call)
+    for c in sorted(src_of.values()):
         obj = ROOT / "build/ntsc-u" / c.relative_to(ROOT).with_suffix(".o")
         if not obj.exists():
             sys.exit(f"{obj} missing: run `make build` first")
@@ -52,12 +55,17 @@ def main():
     first = next(i for i, l in enumerate(lines) if l.startswith("nonmatching"))
     header = lines[:first]
 
-    # cut each matched function out of the asm
+    # cut each matched function out of the asm; one pass finds every function's start and end line
+    starts, ends = {}, {}
+    for i, l in enumerate(lines):
+        if l.startswith("nonmatching "):
+            starts.setdefault(re.match(r"nonmatching (\w+)", l).group(1), i)
+        elif l.startswith("endlabel "):
+            ends.setdefault(l[9:], i)
     cut = {}  # start line index -> end line index (inclusive)
     defsyms, rodata_at = [], []
     for addr, (name, _) in matched.items():
-        s = next((i for i, l in enumerate(lines) if re.match(rf"nonmatching {name}\b", l)), None)
-        e = next((i for i, l in enumerate(lines) if l == f"endlabel {name}"), None)
+        s, e = starts.get(name), ends.get(name)
         if s is None or e is None:
             sys.exit(f"{name} not found in asm/ntsc-u/text.s")
         body = lines[s:e]
@@ -87,8 +95,7 @@ def main():
         src = OUT / f"chunk_{n:04d}.s"
         src.write_text("\n".join(cur_lines) + "\n")
         obj = OUT / f"chunk_{n:04d}.o"
-        assemble(src, obj)
-        chunks.append(obj)
+        chunks.append((src, obj))  # assembled in parallel below
         plan.append((addr, obj))
 
     while i < len(lines):
@@ -103,13 +110,19 @@ def main():
         cur.append(lines[i])
         i += 1
     flush(cur)
+    # the chunks are independent, so assemble them in parallel (one `as` process each)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
+        list(pool.map(lambda so: assemble(*so), chunks))
 
     # linker script: text sections generated, everything else from the hand-written layout
     base = (ROOT / "ld/ntsc-u.ld").read_text()
-    sections = "".join(
-        f"    .t_{n:04d} {addr:#x} : SUBALIGN(1) {{ {obj.relative_to(ROOT).as_posix()}(.text) }}\n"
-        for n, (addr, obj) in enumerate(plan)
-    )
+    # one output section filled by a single wildcard, with the chunks and C objects given to ld in address order on
+    # the command line: ld matches every literal `file(.text)` line against every input file, which made the link
+    # quadratic in the number of pieces. The pieces tile the segment exactly, so placing them back to back puts each
+    # at its vram; a size slip anywhere shifts everything after it and fails the byte comparison below.
+    plan.sort()
+    start = plan[0][0]
+    sections = f"    .text_main {start:#x} : SUBALIGN(1) {{ *(EXCLUDE_FILE(*/asmobj/*) .text) }}\n"
     pat = re.compile(r"    \. = 0x100000;\n    \.text_main\s*:[^\n]*\n")
     if not pat.search(base):
         sys.exit("ld/ntsc-u.ld: .text_main block not found")
@@ -128,7 +141,7 @@ def main():
     aliases = []
     if (ROOT / "config/ntsc-u/symbol_names.txt").exists():
         for addr, (old, new) in sorted(apply_names.code_names().items()):
-            src = srcpaths.matched().get(old)
+            src = src_of.get(old)
             if old.startswith("func_") and src and old not in src.read_text():
                 aliases.append(f"{old} = {new};")
             else:
@@ -140,7 +153,12 @@ def main():
     (OUT / "link.ld").write_text(script)
 
     elf, binf = OUT / "main.elf", OUT / "main.bin"
-    run([f"{BIN}-ld", "-EL", "-T", OUT / "link.ld",
+    run([f"{BIN}-ld", "-EL",
+         # the pieces first, in address order: input order decides the order inside .text_main, and the script's
+         # jump-table lines would otherwise pull their objects in ahead of it (same relative spelling as there, or
+         # ld loads those objects twice)
+         *(obj.relative_to(ROOT).as_posix() for _, obj in plan),
+         "-T", OUT / "link.ld",
          "-T", ROOT / "config/ntsc-u/undefined_syms_auto.txt",
          "-T", ROOT / "config/ntsc-u/manual_syms.txt",
          "-T", ROOT / "config/ntsc-u/undefined_funcs_auto.txt", *defsyms,
