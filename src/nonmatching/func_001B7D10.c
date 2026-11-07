@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,s */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,13 +13,13 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK ItemUse();
-extern void *D_003FF780;
+M2C_UNK func_001B7760();
+extern s8 *D_003FF780;
 extern f32 D_01137BA4;
 extern M2C_UNK D_01137C6C;
 extern s32 D_01137C8C;
 
-s32 ItemMedicineUse(s32 arg0) {
+s32 func_001B7D10(s32 arg0) {
     f32 temp_f0;
     f32 temp_f1;
     s32 var_v0;
@@ -29,7 +30,7 @@ s32 ItemMedicineUse(s32 arg0) {
     if (*(&D_01137C6C + (arg0 * 2)) == 0) {
         return 0;
     }
-    ItemUse(arg0);
+    func_001B7760(arg0);
     if (arg0 == 1) {
         M2C_FIELD(D_003FF780, f32 *, 0x164) = M2C_FIELD(D_003FF780, f32 *, 0x164) + (0.25f * M2C_FIELD(D_003FF780, f32 *, 0x168));
     } else if (arg0 == 2) {

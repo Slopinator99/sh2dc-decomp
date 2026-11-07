@@ -12,26 +12,53 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK verbose();
+typedef struct sh2gfw_GIFTAG_HEAD sh2gfw_GIFTAG_HEAD;
+typedef struct sh2gfw_VU_HEAD sh2gfw_VU_HEAD;
+struct sh2gfw_GIFTAG_HEAD
+{
+	unsigned short gsregs_amount;
+	unsigned char trans_flg;
+	unsigned char eop_flg;
+	unsigned int toNextGIFHEAD;
+	unsigned short id;
+	unsigned char tcc;
+	unsigned char tfx;
+	unsigned char abe;
+	unsigned char pad1;
+	unsigned char pad2;
+	unsigned char pad3;
+};
+struct sh2gfw_VU_HEAD
+{
+	unsigned short vuparm[10];
+	unsigned char vukind;
+	unsigned char vuamount;
+	unsigned char eop_flg;
+	unsigned char padc;
+	unsigned int vupartsize;
+	unsigned int toNextVUPART;
+};
+int func_00186DC0();
+int func_001D1B60();
 extern M2C_UNK D_002D6FF0;
-extern M2C_UNK D_003C2B40;
-extern M2C_UNK D_003C2B50;
-extern M2C_UNK D_003C2B60;
+extern s8 D_003C2B40;
+extern s8 D_003C2B50;
+extern s8 D_003C2B60;
 
-s16 sh2gfw_get_VUmode(s32 arg0, s32 arg1, void *arg2, void *arg3) {
+s32 func_00186DC0(s32 light_mode, s32 tfx, sh2gfw_GIFTAG_HEAD *pGIF_H, sh2gfw_VU_HEAD *pVU_H) {
     u8 temp_a0;
 
-    if (arg1 == 2) {
-        M2C_FIELD(arg3, u8 *, 0x14) = 4;
+    if (tfx == 2) {
+        pVU_H->vukind = 4;
     }
-    temp_a0 = M2C_FIELD(arg3, u8 *, 0x14);
+    temp_a0 = pVU_H->vukind;
     if (temp_a0 == 3) {
-        verbose(1, &D_003C2B40);
-    } else if (M2C_FIELD(arg2, u8 *, 0xC) == 5) {
-        verbose(1, &D_003C2B50);
-        M2C_FIELD(arg3, u8 *, 0x14) = 2;
+        func_001D1B60(1, &D_003C2B40);
+    } else if (pGIF_H->abe == 5) {
+        func_001D1B60(1, &D_003C2B50);
+        pVU_H->vukind = 2;
     } else if (temp_a0 == 2) {
-        verbose(1, &D_003C2B60);
+        func_001D1B60(1, &D_003C2B60);
     }
-    return *((M2C_FIELD(arg3, u8 *, 0x14) * 2) + ((M2C_FIELD(arg2, u8 *, 0xC) << 5) + (&D_002D6FF0 + (arg0 << 8))));
+    return *((pVU_H->vukind * 2) + ((pGIF_H->abe << 5) + (&D_002D6FF0 + (light_mode << 8))));
 }
