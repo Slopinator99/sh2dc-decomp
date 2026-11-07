@@ -1,8 +1,8 @@
 # Roadmap: matching decomp to PC port
 
-Status at 2026-11-06:
+Status at 2026-11-07:
 
-- **Main executable:** 2,539 of 5,434 functions match (46.7%), but only about 20% of the code bytes. The large
+- **Main executable:** 2,779 of 5,434 functions match (51.1%), about 22% of the code bytes. The large
   functions are still open.
 - **Overlays:** 267 of 718 functions match (37%).
 - **Checks:** every match is verified by linking. The main segment and all 60 overlays rebuild byte-identical.
@@ -29,13 +29,13 @@ directories (from the beta symbols). Live numbers: `python tools/areas.py --md`.
 
 | Milestone | Functions | Code | Share of main | Matched (functions) | Matched (code) |
 |---|---:|---:|---:|---:|---:|
-| M1 boot and main loop | 386 | 54 KB | 3.1% | 66.3% | 35.2% |
-| M2 files, input, save, sound | 239 | 62 KB | 3.5% | 38.5% | 9.4% |
-| M3 graphics framework | 536 | 140 KB | 7.9% | 47.2% | 14.1% |
-| M4 gameplay | 1570 | 619 KB | 34.9% | 50.3% | 27.6% |
-| M5 effects and presentation | 873 | 287 KB | 16.2% | 39.9% | 14.6% |
-| M6 SDK and libraries (port replaces) | 1170 | 278 KB | 15.7% | 40.3% | 7.6% |
-| Unmapped (no source file known) | 660 | 331 KB | 18.7% | 49.8% | 18.9% |
+| M1 boot and main loop | 386 | 54 KB | 3.1% | 90.9% | 70.4% |
+| M2 files, input, save, sound | 239 | 62 KB | 3.5% | 61.9% | 25.8% |
+| M3 graphics framework | 536 | 140 KB | 7.9% | 49.6% | 15.1% |
+| M4 gameplay | 1570 | 619 KB | 34.9% | 53.1% | 28.8% |
+| M5 effects and presentation | 873 | 287 KB | 16.2% | 41.0% | 14.9% |
+| M6 SDK and libraries (port replaces) | 1170 | 278 KB | 15.7% | 40.7% | 7.8% |
+| Unmapped (no source file known) | 660 | 331 KB | 18.7% | 52.4% | 19.6% |
 
 Directories per milestone (as in `tools/areas.py`):
 
@@ -46,26 +46,65 @@ Directories per milestone (as in `tools/areas.py`):
 - **M4:** `Chacter`, `Enemy`, `Collision`, `view`, `Event`, `Item`, `pause`, `select`, `logo`, `DBG`.
 - **M5:** `Effect`, `Effect2`, `Fog`, `Lens`, `Font`, `movie`.
 
-1. **M1 + M2 to 100%** (116 KB, about 7% of main). They are the skeleton a port boots on: init, task manager,
-   heap, threads, file loading, pad, memory card, sound. This is the next target.
+The milestones say what the port needs. They no longer set the order of work: going directory by directory left
+each round paying for one-off investigation. The order is now by recipe (see "Work order" below), with the
+milestones as the tie-breaker:
+
+1. **M1 + M2 to 100%** (116 KB). They are the skeleton a port boots on: init, task manager, heap, threads, file
+   loading, pad, memory card, sound. What is left is mostly large functions; they are worked in parallel with the
+   recipe passes, not ahead of them.
 2. **M3 graphics framework.** It is what the renderer replacement plugs into, so its interfaces must be understood
    even where the GS/VU code itself gets replaced.
 3. **M4 gameplay**, the largest block. It is portable logic and must be decompiled faithfully.
-4. **M5 effects**, then the overlays (per-area code in `gx/gy/gz`).
+4. **M5 effects** and the overlays (per-area code in `gx/gy/gz`). The overlays move earlier: they share the main
+   executable's compiler, conventions and many near-copy functions, so every recipe applies to them unchanged.
 5. **M6 SDK/libraries** last. The port replaces Sony's libraries with a platform layer, so they only matter for 100%
    matching, not for the port.
 6. **Unmapped functions:** these have no known source file. Assign them as their callers get matched (neighbouring
    addresses belong to the same file).
+
+### Work order (from 2026-11-07)
+
+Each step applies one recipe to every unmatched function it fits, in main and in the overlays, instead of finishing
+one directory at a time.
+
+1. **Faster link check.** A main link takes 1.5–2 hours, which caps how often matches can be verified and committed.
+   Most of that time is spent in `tools/link.py` before the linker even starts. Profile it and remove the slow part
+   (for example, scanning `asm/ntsc-u/text.s` once per matched function); a check in minutes changes the pace of
+   everything after it.
+2. **Bake the lessons into the automatic batch** (`tools/m2c_batch.py`), then rerun it over all near-misses and all
+   unmatched small and medium functions, main and overlays:
+   - goto loops rewritten as `while`/`for` (`build/_t/loopfix.py`);
+   - double-scaled array indexing on untyped externs;
+   - extra variants with `#pragma usefloatacc on`, `#pragma fast_fptosi on` and plain casts for `M2C_BITWISE`;
+   - missed 5th/6th integer arguments (t0/t1) and second float arguments (f13).
+3. **Pattern sweeps** that the batch cannot do alone, each with a classifier that lists the functions it fits:
+   - quadword copies through fixed `t7` (or `t6`/`t7`), written as asm blocks;
+   - the dot/length/distance macros (fixed `f8`–`f10`, raw `sqrt.s` word);
+   - `#pragma peephole off` with real struct fields, where an offset add feeds the asm.
+4. **Families by generator.** Groups of near-identical functions (the enemy update functions, the LoadBg cam/cld/kg2
+   helpers, the light getters/setters) are written once as a template and generated, like `build/_t/efam.py`.
+5. **Permuter** on the parked near-misses whose only difference is register order. It runs unattended between links.
+6. **Hand-matching** of the large functions, M1 and M2 first, alongside the steps above.
+
+Known blockers, parked until a fix is found:
+
+- The original keeps argument registers live across a call to a function in the same file; a one-function file
+  cannot reproduce this.
+- With `#pragma peephole off`, byte and short compares (other than zero tests) gain sign extensions and masks the
+  original does not have.
+- Float-to-int functions under `fast_fptosi` where the original has no hazard `nop` after `mfc1`.
 
 Alongside: put structs, enums and file formats in `docs/` as they are recovered. Tag functions by kind (`GAME`, `HW_GS`,
 `HW_VU`, `HW_DMA`, `HW_IOP`, `LIB`, `ASM`) so the port has a map.
 
 ### How the matching is done
 
-- **Automatic passes:** they are close to exhausted on small functions. The latest runs gave 5 matches from 77 near-misses
-  and 0 from 1107 retried small functions.
-- **Hand-matching:** most remaining progress is hand-matching per milestone directory, with decomp-permuter finishing
-  near-misses.
+- **Automatic passes:** the original passes were exhausted on small functions, but the compiler behaviours found
+  since (loop shapes, pragmas, asm macros) are not in them yet; adding them is step 2 of the work order.
+- **Recipes over directories:** most gains since 2026-11-06 came from finding one compiler behaviour and applying it
+  everywhere it fits (about 230 functions in a day). The full list of recipes is in the project notes and in the
+  commit messages.
 - **Big functions:** large functions (about 300 over 0x400 bytes) carry most of the remaining bytes. They are worth
   it inside M1–M3 even when slow.
 
@@ -120,7 +159,7 @@ options that can be turned off.
 - **Legal:** the C is derived from Konami's code. The repo stays local; users supply their own disc. Never commit or
   ship game data (CLAUDE.md ground rules). Publishing a port binary or the source is a legal question to settle
   before it happens, not after.
-- **Scale:** 2,895 main and 451 overlay functions remain, most of the code bytes in large functions. Effort is
+- **Scale:** 2,655 main and 451 overlay functions remain, most of the code bytes in large functions. Effort is
   months for the decomp alone, and the port is a comparable effort on top.
 - **Hardware layer** (VU microcode, GS, SPU) is a separate large project, not just more decompilation.
 - **Born From a Wish** is claimed present in both versions but not yet verified in the files (see CLAUDE.md).
@@ -128,7 +167,8 @@ options that can be turned off.
 
 ## Next concrete steps
 
-1. Finish the running decomp-permuter pass over the 175 new near-misses.
-2. Hand-match M1 to 100%, then M2 (`python tools/areas.py` lists them per directory).
-3. Settle the pure-vs-hybrid decision.
-4. Start C-defined data for M1/M2 files, so those files no longer depend on asm.
+1. Speed up `tools/link.py` (work order step 1).
+2. Add the new rewrites and pragma variants to `tools/m2c_batch.py` and rerun it over main and the overlays.
+3. Run the pattern sweeps and the permuter between links; hand-match M1/M2's large functions alongside.
+4. Settle the pure-vs-hybrid decision.
+5. Start C-defined data for M1/M2 files, so those files no longer depend on asm.
