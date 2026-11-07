@@ -12,19 +12,33 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-u32 enEDBCheckArriveCorner(void *arg0) {
-    u32 var_v0;
 
-    var_v0 = 0;
-loop_4:
-    if (var_v0 >= 6) {
-        return -1;
+typedef struct {
+    s8 pad[0x20];
+    f32 pos[4];
+    s8 pad30[0x90];
+    f32 nrm[4];
+    f32 h;
+} Ground;
+Ground *func_0011ED60(s32, s16);
+
+#pragma peephole off
+void shCharacterGetGroundInfoForShadow(register s32 *pos, register s32 *nrm, f32 *h, s32 arg3, s32 arg4) {
+    register Ground *g;
+    register f32 *q;
+
+    g = func_0011ED60(arg3, (s16)arg4);
+    if (g != NULL) {
+        q = g->pos;
+        asm {
+            lq t7, 0(q)
+            sq t7, 0(pos)
+        }
+        q = g->nrm;
+        asm {
+            lq t7, 0(q)
+            sq t7, 0(nrm)
+        }
+        *h = g->h;
     }
-    M2C_ERROR(/* unknown instruction: mula.s $f1, $f1 */);
-    M2C_ERROR(/* unknown instruction: c1 0x10044 */);
-    if (M2C_ERROR(/* unknown instruction: madd.s $f1, $f9, $f9 */) < 150.0f) {
-        return var_v0;
-    }
-    var_v0 += 1;
-    goto loop_4;
 }
