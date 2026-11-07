@@ -68,10 +68,10 @@ milestones as the tie-breaker:
 Each step applies one recipe to every unmatched function it fits, in main and in the overlays, instead of finishing
 one directory at a time.
 
-1. **Faster link check.** A main link takes 1.5–2 hours, which caps how often matches can be verified and committed.
-   Most of that time is spent in `tools/link.py` before the linker even starts. Profile it and remove the slow part
-   (for example, scanning `asm/ntsc-u/text.s` once per matched function); a check in minutes changes the pace of
-   everything after it.
+1. **Faster link check (done 2026-11-07: ~80 s, was ~2 h).** A main link took 1.5–2 hours, which capped how often matches could be verified and committed.
+   The causes were a 1.5 s source scan repeated for every real name, two full scans of `asm/ntsc-u/text.s` per
+   matched function, and ld matching thousands of literal `file(.text)` lines against every input file. Batches can
+   now be link-checked and committed as they are found instead of a few times a day.
 2. **Bake the lessons into the automatic batch** (`tools/m2c_batch.py`), then rerun it over all near-misses and all
    unmatched small and medium functions, main and overlays:
    - goto loops rewritten as `while`/`for` (`build/_t/loopfix.py`);
@@ -167,7 +167,7 @@ options that can be turned off.
 
 ## Next concrete steps
 
-1. Speed up `tools/link.py` (work order step 1).
+1. ~~Speed up `tools/link.py`~~ (done: ~80 s).
 2. Add the new rewrites and pragma variants to `tools/m2c_batch.py` and rerun it over main and the overlays.
 3. Run the pattern sweeps and the permuter between links; hand-match M1/M2's large functions alongside.
 4. Settle the pure-vs-hybrid decision.
