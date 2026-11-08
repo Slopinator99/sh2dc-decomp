@@ -2,9 +2,9 @@
 
 Status at 2026-11-08:
 
-- **Main executable:** 2,855 of 5,434 functions match (52.5%). The large
+- **Main executable:** 2,855 of 5,448 functions match (52.4%). The large
   functions are still open.
-- **Overlays:** 267 of 718 functions match (37%).
+- **Overlays:** 283 of 718 functions match (39.4%).
 - **Checks:** every match is verified by linking. The main segment and all 60 overlays rebuild byte-identical.
 
 The rule that governs everything: the matching build is the reference and never gets modified for the port.
@@ -159,7 +159,7 @@ options that can be turned off.
 - **Legal:** the C is derived from Konami's code. The repo stays local; users supply their own disc. Never commit or
   ship game data (CLAUDE.md ground rules). Publishing a port binary or the source is a legal question to settle
   before it happens, not after.
-- **Scale:** 2,579 main and 451 overlay functions remain, most of the code bytes in large functions. Effort is
+- **Scale:** 2,593 main and 435 overlay functions remain, most of the code bytes in large functions. Effort is
   months for the decomp alone, and the port is a comparable effort on top.
 - **Hardware layer** (VU microcode, GS, SPU) is a separate large project, not just more decompilation.
 - **Born From a Wish** is claimed present in both versions but not yet verified in the files (see CLAUDE.md).
@@ -168,7 +168,7 @@ options that can be turned off.
 ## Next concrete steps
 
 1. ~~Speed up `tools/link.py`~~ (done: ~80 s).
-2. ~~Add the new rewrites to `tools/m2c_batch.py`~~ (done: 76 matches in main); rerun it over the overlays.
+2. ~~Add the new rewrites to `tools/m2c_batch.py`~~ (done: 76 matches in main, 16 in the overlays via `tools/rewrite_parked.py`).
 3. Run the pattern sweeps and the permuter between links; hand-match M1/M2's large functions alongside.
 4. Settle the pure-vs-hybrid decision.
 5. Start C-defined data for M1/M2 files, so those files no longer depend on asm.
