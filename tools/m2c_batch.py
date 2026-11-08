@@ -240,7 +240,7 @@ def main():
     elif ids == ["--zero"]:
         ids = Path("build/_zero_ids.txt").read_text().split()
     tmp = Path(tempfile.mkdtemp())
-    done = 0
+    n_ok = 0
     for a in ids:
         outs = []
         for extra in variants(a):
@@ -290,7 +290,7 @@ def main():
                     hit, text = best[1], v
                     break
         if hit:
-            done += 1
+            n_ok += 1
             print(a, "OK", hit, flush=True)
             if "--install" in sys.argv:
                 put("func_%s" % a, header(hit) + small(text))
@@ -300,7 +300,7 @@ def main():
                 (DST_NM / ("func_%s.c" % a)).write_text(header(best[1]) + small(best[2]))
         else:
             print(a, "no-compile", flush=True)
-    print("matched", done, "of", len(ids))
+    print("matched", n_ok, "of", len(ids))
 
 
 if __name__ == "__main__":

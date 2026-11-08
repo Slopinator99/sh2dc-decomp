@@ -7,6 +7,7 @@ combination worth compiling. A variant is only ever accepted when the compiled o
            with the test at the bottom, like the original.
 - arrays:  `*(&D + (i * 4))` on an untyped (M2C_UNK, s32) extern scales the index twice; it becomes `(&D[i])`.
 - casts:   `M2C_BITWISE(s32, f)` of a float is a conversion in the original, not a bit copy.
+- unsigned: raw globals as u32 when the original shifts them with srl.
 - nots:    `x = y == 0;` / `return y == 0;` as `!y` (mwcc emits sltu/xori for `!`, xor/sltiu for `== 0`).
 - pragmas: `#pragma usefloatacc on` when the original uses the FPU accumulator (mula.s/madd.s/msub.s/adda.s) and
            `#pragma fast_fptosi on` when it truncates inline (cvt.w.s, raw word 0x46000024 and friends).
@@ -60,6 +61,12 @@ def casts(t):
     return re.sub(r"M2C_BITWISE\((s32|s16|u16|u8|s8|u32), ", r"(\1)(", t)
 
 
+def unsigned(t):
+    """m2c types raw globals as s32; the original's srl (not sra) on them says they were unsigned"""
+    t = t.replace("(volatile s32 *)", "(volatile u32 *)")
+    return re.sub(r"^extern s32 (D_\w+);$", r"extern u32 \1;", t, flags=re.M)
+
+
 def nots(t):
     t = re.sub(r"(\w+ = )(\w[\w\[\]\->.() ]*?) == 0;", r"\1!\2;", t)
     return re.sub(r"(return )(\w[\w\[\]\->.() ]*?) == 0;", r"\1!\2;", t)
@@ -81,6 +88,8 @@ def pragmas(t, asm):
 def variants(text, asm):
     """the rewrites that change this draft, alone and combined (most combined first), without duplicates"""
     steps = [loops, arrays, casts, nots, lambda t: pragmas(t, asm)]
+    if re.search(r"\bsrl\b", asm):
+        steps.append(unsigned)
     seen, out = {text}, []
     for n in range(len(steps), 0, -1):
         for combo in itertools.combinations(steps, n):
