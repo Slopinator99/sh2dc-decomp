@@ -1,4 +1,3 @@
-/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,14 +12,18 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void func_01F26B60(void) {
-    if ((*(volatile s32 *)0x0113786C >> 0x1E) & 1) {
-        *(volatile s32 *)0x01137868 = *(volatile s32 *)0x01137868 | 0x02000000;
+void func_1B7130(int* list, int room, int no);
+
+void func_01F292C0(s32 *arg0) {
+    if ((*(volatile u32 *)0x011377D0 >> 2) & 1) {
+        func_1B7130(arg0, 0x12, 0);
+        func_1B7130(arg0, 0x12, 1);
+        return;
     }
-    if ((*(volatile s32 *)0x0113786C >> 0x1D) & 1) {
-        *(volatile s32 *)0x01137868 = *(volatile s32 *)0x01137868 | 0x01000000;
+    if ((*(volatile u32 *)0x011377CC >> 0x1C) & 1) {
+        func_1B7130(arg0, 0x12, 3);
+        func_1B7130(arg0, 0x12, 1);
+        return;
     }
-    if ((*(volatile s32 *)0x01137868 >> 0x16) & 1) {
-        *(volatile s32 *)0x0113786C = *(volatile s32 *)0x0113786C | 0x400000;
-    }
+    func_1B7130(arg0, 0x12, 2);
 }

@@ -12,10 +12,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_198B10(f32, s32, s32, s32);
+void func_1B7130(int* list, int room, int no);
 
-void func_01F264C0(void) {
-    if (!((*(volatile s32 *)0x011377EC >> 0x19) & 1)) {
-        func_198B10(1.0f, 0x4DB8, 0, 8);
+void func_01F27220(s32 *arg0) {
+    if ((*(volatile u32 *)0x011377B4 >> 0x11) & 1) {
+        func_1B7130(arg0, 0x2E, 0);
+        return;
     }
+    func_1B7130(arg0, 0x2E, 1);
 }

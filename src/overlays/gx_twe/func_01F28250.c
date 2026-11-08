@@ -25,12 +25,13 @@ struct _CL_HITPOLY_PLANE
 };
 void func_135880(_CL_HITPOLY_PLANE* pl);
 void func_1B7130(int* list, int room, int no);
-extern _CL_HITPOLY_PLANE D_01F2A050;
+extern _CL_HITPOLY_PLANE D_01F29A60;
 
-void func_01F27310(s32 *arg0) {
-    func_1B7130(arg0, 0x13, -1);
-    if ((*(volatile s32 *)0x011377CC >> 0x1B) & 1) {
-        func_1B7130(arg0, 0x13, 0);
-        func_135880(&D_01F2A050);
+void func_01F28250(s32 *arg0) {
+    if ((*(volatile u32 *)0x011377B4 >> 0xB) & 1) {
+        func_1B7130(arg0, 0xB, 0);
+        return;
     }
+    func_1B7130(arg0, 0xB, 1);
+    func_135880(&D_01F29A60);
 }

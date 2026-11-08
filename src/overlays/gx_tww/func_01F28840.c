@@ -16,16 +16,16 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 void func_01F28840(void) {
     u32 temp_a0;
 
-    if ((*(volatile s32 *)0x01137868 >> 0x19) & 1) {
-        *(volatile s32 *)0x0113786C = *(volatile s32 *)0x0113786C | 0x40000000;
+    if ((*(volatile u32 *)0x01137868 >> 0x19) & 1) {
+        *(volatile u32 *)0x0113786C = *(volatile u32 *)0x0113786C | 0x40000000;
     }
-    if ((*(volatile s32 *)0x01137868 >> 0x18) & 1) {
-        *(volatile s32 *)0x0113786C = *(volatile s32 *)0x0113786C | 0x20000000;
+    if ((*(volatile u32 *)0x01137868 >> 0x18) & 1) {
+        *(volatile u32 *)0x0113786C = *(volatile u32 *)0x0113786C | 0x20000000;
     }
-    if ((*(volatile s32 *)0x0113786C >> 0x16) & 1) {
-        *(volatile s32 *)0x01137868 = *(volatile s32 *)0x01137868 | 0x400000;
+    if ((*(volatile u32 *)0x0113786C >> 0x16) & 1) {
+        *(volatile u32 *)0x01137868 = *(volatile u32 *)0x01137868 | 0x400000;
     }
-    if (((*(volatile s32 *)0x011377C0 >> 0x18) & 1) && ((temp_a0 = *(volatile s32 *)0x011377C4, (((temp_a0 >> 2) & 1) == 0)) || ((temp_a0 >> 3) & 1)) && !((*(volatile s32 *)0x011377CC >> 0x1B) & 1)) {
-        *(volatile s32 *)0x011377B0 = *(volatile s32 *)0x011377B0 | 0x8000;
+    if (((*(volatile u32 *)0x011377C0 >> 0x18) & 1) && ((temp_a0 = *(volatile u32 *)0x011377C4, (((temp_a0 >> 2) & 1) == 0)) || ((temp_a0 >> 3) & 1)) && !((*(volatile u32 *)0x011377CC >> 0x1B) & 1)) {
+        *(volatile u32 *)0x011377B0 = *(volatile u32 *)0x011377B0 | 0x8000;
     }
 }
