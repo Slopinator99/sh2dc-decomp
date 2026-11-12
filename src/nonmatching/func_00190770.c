@@ -39,14 +39,18 @@ typedef struct {
 void func_002A9060(s32);
 void func_001E9DF0(s32);
 
-s32 func_00190770(CmdServ *s, s32 cmd) {
-    s32 n;
-    CmdEntry *q;
+s32 func_00190770(CmdServ *arg0, s32 arg1) {
+    s32 id;
+    CmdServ *s;
     s32 cnt;
     s32 wake;
-    s32 id;
+    s32 n;
+    CmdEntry *q;
     s32 w;
+    s32 cmd;
 
+    s = arg0;
+    cmd = arg1;
     n = s->qsize;
     q = s->queue;
     func_002A9060(s->lock);
