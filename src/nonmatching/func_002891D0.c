@@ -15,12 +15,18 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern s32 D_003A85D0[8];
 extern s32 D_003A85F0[8];
 
-void func_002891D0(s32 i) {
+s32 func_002891D0(s32 i) {
     s32 *p;
     s32 v;
 
-    p = &D_003A85F0[i];
-    if (*p != (v = D_003A85D0[i])) {
+    s32 a;
+
+    i *= 4;
+    p = (s32 *)((s32)D_003A85F0 + i);
+    a = *p;
+    v = *(s32 *)((s32)D_003A85D0 + i);
+    if (a != v) {
         *p = v;
     }
+    return a;
 }
