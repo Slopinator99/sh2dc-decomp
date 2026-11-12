@@ -533,3 +533,24 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
   all five.
 - A same-file callee does not reproduce the "argument register kept live across a call" blocker: mwcc puts each
   function in its own section and still reloads a0 (001EB270 + 001EB280).
+
+## Enemy-check family and register fixes (2026-11-13)
+
+- Matched the enemy distance/angle checks that call `func_00149050` (00151A60, 00213820, 00164A20, 00164650, 0015B710, 00146350) plus 0019D3F0 and 00260040.
+- **Call argument order.** When the original computes a later argument before moving an earlier one into place (`lw; addiu a2; move a1`), pass that argument through a plain (non-`register`) temp: `t = e->model->pos; f(e, p, t);`.
+- **A fixed register the compiler won't pick.** Name it in the asm block (`addiu a1, q, 32` then `0(a1)`, 00151A60). Under peephole on, mwcc folds even explicit `addiu` into asm memory offsets; write the affected instructions as `.word` (00164650, 00213520).
+- **Result register after a call.** A raw `.word` for the instruction after the call fixes the destination (`mul.s f20,f20,f0` in 0019D3F0), the same trick as abs.s.
+- **Abs with a kept raw copy** (`mov.s f2,f0; abs.s f0,f0`): `b = a; asm { abs.s a, a }`, then use `a` as the abs value and `b` as the raw one (00164A20). `asm { abs.s b, a }` gives `abs.s f22,f20` (00164650).
+- **Byte compares.** Under `peephole off`, `lb` gains `dsll32/dsra32`. Functions with `s8` field compares and no folding problem need peephole on.
+- **Float zero tests.** `c.eq.s value, zero` comes from truthiness (`if (x)`, `!x`); `x != 0.0f` gives the operands swapped (00146350).
+- **Load order in a subtraction** (`p[1] - m->pos[1]` with the right side loaded first): load it into a local first, `y = m->pos[1]; v = p[1] - y;` (0015B710).
+- **Parked:**
+
+  | Function | Problem |
+  |---|---|
+  | 00213520 | 2 words: `lb` lands in a0 instead of v1 |
+  | 00161290 | call result kept in f0 across a `.word` sqrt; original moves it to f20 |
+  | 00243A60 | angle/table registers swapped; abs temp in f0 vs f1 |
+  | 00183D20 | a3/t0 coloring |
+  | 00212D50 | asm-reused float variables get split webs |
+  | interpolation family | 4 words, f1/f11 swapped (002453C0, 00291D70, 002580B0 share the code) |
