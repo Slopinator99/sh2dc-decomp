@@ -518,3 +518,18 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
 ### Progress counter
 
 `progress.cmd` (Windows) or `python tools/progress.py --short [--watch N]` shows a live terminal gauge; it counts files in `src/`, `make link` and `link_overlay.py --all` prove them.
+
+## Vector-copy and macro functions (2026-11-12)
+
+- No mwcc spelling of `fabsf` gives `abs.s`: `fabsf`, `__fabsf`, `__fabs` and `__builtin_fabsf` all become calls,
+  and a ternary gives `c.lt.s`/`neg.s`. The original used inline asm. When the value is the f0 return of a call,
+  `.word 0x46000005` (abs.s f0,f0) after the call matches (0019D3F0, 2 words off).
+- Float constant stores done through an integer register (`lui v0` + `sw v0`) need s32 fields or a union under
+  `#pragma peephole off` (0025ED50).
+- Some vector functions were built at `-O1,p`, not `-O2,p`. `build/_t/opt.py` finds them by length (00151A60: -O1
+  gives the right length and leaves 5 words of register choice).
+- One interpolation function appears 5 times with identical code: 002453C0, 0028BE00, 00246850, 00249080 and
+  00287A50 (`#pragma usefloatacc on`). The best draft is 9 words off, all float-register choice; solving one solves
+  all five.
+- A same-file callee does not reproduce the "argument register kept live across a call" blocker: mwcc puts each
+  function in its own section and still reloads a0 (001EB270 + 001EB280).
