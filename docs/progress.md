@@ -612,3 +612,20 @@ ds_sequencer functions (0021C6A0, 0021CB60, 0021CF90, 0021D3E0, 0021D560, 0021D5
   wrapper and K&R prototype did not help), 001912C0 (parameter copy order s5/s0), 0027C0D0 (field load goes
   straight to s1 instead of a0 then s1), 001C7F20 (`bne; b end` for an empty then-branch), 0021D7B0 (the original
   avoids v0 in the whole function), 0021D1E0, 001EA5D0 (delay slots filled: different compile settings).
+
+## Live-register sweep results (2026-11-15)
+
+Seven more "Read from unset register" near-misses matched (commit 6f779d4). What fixed them:
+
+- **Argument copied into a0 before a no-argument K&R call** (0020B760): the original does `move a0,a1` and then calls a
+  function declared without a prototype. Write `asm { .word 0x70A02628 }` (move a0,a1) and then the call with no arguments.
+- **Missing 5th int parameter** (001F5F00): the original reads `t0`, so the signature needs a 5th `s32` argument.
+- **Repeated constant argument** (001F5DF0, 001F5F00): `move a1,a0` for an argument equal to the first one comes from
+  a shared variable: `{ s32 c = 0x20; f(c, c, 0x10, 0xFF); }`.
+- **Local at sp+0x10** (0017E100): `__attribute__((aligned(16)))` on the local moves it to the aligned slot.
+- **M2C_ERROR for a 5th argument** (0025BE70): it was simply the constant 0x39 in `t0`.
+- **Values computed in registers between two calls** (0024BC80, 002939F0): a short `.word` block that reproduces the
+  original instructions, placed between the calls.
+
+Parked: 0020B5A0, 0020B5F0, 00130200 (`build/_hm/park_00130200.c`, 3 words off). A 3-hour `auto_round` over the parked
+drafts found no new matches.
