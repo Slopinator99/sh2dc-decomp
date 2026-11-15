@@ -59,7 +59,7 @@ extern M2C_UNK D_003C5870;
 extern M2C_UNK D_003C58A0;
 extern M2C_UNK D_003C58D0;
 extern M2C_UNK D_003C5900;
-extern u8 D_01101B84;
+extern union { u8 b; s32 w; } D_01101B84;
 extern s32 D_01101B88;
 extern s32 D_01101B8C;
 extern s32 D_01101B90;
@@ -77,13 +77,13 @@ extern s32 D_011C1440;
 extern s8 D_012361E0;
 
 s32 func_001EBAD0(void) {
-    s32 temp_s2_2;
-    s32 temp_v0;
     s32 var_s0;
     s32 var_s1;
     u8 temp_s2;
+    s32 temp_s2_2;
+    s32 temp_v0;
 
-    temp_s2 = D_01101B84;
+    temp_s2 = D_01101B84.b;
     var_s0 = 0;
     var_s1 = 2;
     if (func_001DAA30(4) != 0) {
@@ -165,6 +165,7 @@ s32 func_001EBAD0(void) {
             func_001F1EA0(&D_003C58D0);
             func_00199650();
             break;
+        case 9:
         default:
             func_001F1EA0(&D_003C5900);
             func_00199CC0();
@@ -175,7 +176,7 @@ s32 func_001EBAD0(void) {
         }
         D_011C1440 = var_s1;
         if (temp_s2_2 < 0xA) {
-            D_01101B84 = D_01101B84 + 1;
+            D_01101B84.w = D_01101B84.w + 1;
             D_01101B88 = 0;
             D_01101B8C = 0;
             D_01101B90 = 0;
