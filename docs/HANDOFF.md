@@ -1,0 +1,154 @@
+# Project handoff: Silent Hill 2 (PS2) matching decompilation
+
+Written 2026-11-15. A summary for whoever takes the project over. The detailed sources are `CLAUDE.md` (working rules),
+`docs/roadmap.md` (plan and work order), and `docs/progress.md` (findings and matching recipes).
+
+## What this is
+
+An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2**. The target is the NTSC-U release
+(`SLUS_202.28`, v2.01). The PAL Director's Cut (`SLES_511.56`) is a reference version only.
+
+- **Matching decomp:** each function is rewritten in C until the original compiler turns it into byte-identical
+  machine code. `make link` rebuilds the whole executable segment and checks it against the original.
+- **Long-term goal:** a portable codebase and eventually a modern PC port. The port would be a separate build layer on
+  top (see the phases in `docs/roadmap.md`). It must never replace the matching build.
+- **Standalone:** the upstream SH2/SH3 decomp (memory-of-alessa) has a no-LLM policy. Nothing from this project is
+  submitted there.
+- **AI-assisted:** the project is built with Claude Code. Keep the AI disclosure and the credits in `README.md`.
+
+## Legal and data rules (do not break these)
+
+- **No game data in the repo.** No ISOs, ELFs, assets, or full disassembly. `rom/`, `build/` and `asm/ntsc-u/` are
+  git-ignored. Everyone supplies their own disc dumps.
+- The C is derived from Konami's code. The repo is kept local, and commits are **never pushed**. Settle whether to
+  publish anything (source or a port) before doing it.
+- Don't guess facts like hashes, serials, addresses or compiler flags. Take them from the discs or from tool output.
+
+## Current status
+
+| | Matched | Share |
+|---|---:|---:|
+| Main executable, functions | 2,929 / 5,448 | 53.8% |
+| Main executable, code bytes | 0x6753C / 0x1BBB00 | 23.3% |
+| Overlays (60 files), functions | 283 / 718 | 39.4% |
+
+Of the main matches, 2,306 are C and 623 are `asm` blocks. The asm blocks cover code that was hand-written assembly
+in the original (VU0, MMI, 128-bit moves). Small functions are almost all done. Most of the remaining bytes are in
+large functions (257 bytes and up; about 1,500 of them were still open at the last full report). Regenerate the numbers with `python3 tools/progress.py` or
+`make report`.
+
+The "Status: just started" banner at the top of `README.md` is out of date.
+
+## Repository layout
+
+```
+CLAUDE.md               working rules (read first; Claude Code loads it automatically)
+START-HERE.md           first-time setup notes (partly outdated: the early steps are done)
+README.md               overview, AI disclosure, credits
+Makefile                setup / split / build / link / report / diff targets
+config/versions.yaml    versions, serials, hashes
+config/ntsc-u.yaml      splat config for the main executable
+config/ntsc-u/          overlay configs, symbol_names.txt (real names from the beta debug symbols)
+src/main/<dir>/<file>/  matched C, filed by original source file (e.g. Enemy/en_common/)
+src/main/func_*.c       matched C with no known source file
+src/nonmatching/        near-misses for main (516 files)
+src/overlays/           matched overlay C (gx_*, gy_*, gz_* area code)
+src/overlays_nonmatching/  overlay near-misses
+include/                headers
+ld/                     linker scripts
+tools/                  tracked tooling (see below)
+docs/                   progress.md, roadmap.md, progress-report.md, progress/ (SVG gauges)
+asm/ntsc-u/             generated per-function asm (git-ignored)
+rom/<version>/          user-supplied executables and disc files (git-ignored)
+build/                  outputs and scratch (git-ignored, see the warning below)
+```
+
+## Toolchain
+
+- **Compiler:** Metrowerks `mwccps2` (CodeWarrior for PS2), run through `wibo` on Linux. The flags come from the
+  upstream SH2 project's public Makefile: `-O2,p` plus `-sym=on,elf -sdatathreshold 0 -str readonly -enum min`. A few
+  functions need `-O1`.
+- **EE gcc 2.9:** used for the Sony library region.
+- **binutils:** `mips-ps2-decompals`. **Splitter:** splat. **Helpers:** m2c and decomp-permuter.
+- **Environment:** WSL Ubuntu 24.04 (the downloaded binutils need glibc 2.38 or newer). On Windows, run the commands
+  through `wsl -d Ubuntu-24.04 -- ...`.
+
+## Setup from scratch
+
+1. Put your own `SLUS_202.28` in `rom/ntsc-u/`, and the PAL DC `SLES_511.56` in `rom/pal-dc/` if you want the
+   reference. For overlays, extract the disc files with `tools/extract_disc_files.py`.
+2. In WSL: `make setup` (downloads wibo, mwccps2, binutils, ee-gcc into `tools/`), then `make venv`, or install
+   `requirements.txt` yourself.
+3. `make split` generates `asm/ntsc-u/`. `make overlays` splits the overlays.
+4. `make link` should print `OK: linked segment is byte-identical to the original`. It takes about 80 seconds.
+   `tools/link_overlay.py --all` checks the overlays.
+
+## Day-to-day workflow
+
+1. Pick a function from the work order in `docs/roadmap.md`, or from `src/nonmatching/`.
+2. Get a first draft from m2c (`tools/m2c_batch.py`) or from the near-miss file. Compile it, diff it against the
+   original, and iterate.
+3. Once a function matches, install it into `src/main/...` and remove its near-miss.
+4. Run `make link`. Commit only if it reports byte-identical. Keep commits small (one function or one family, or one
+   tooling change), and commit locally only.
+5. Write new compiler behaviours and recipes into `docs/progress.md`.
+
+Don't install files while `make link` or `tools/auto_round.py` is running.
+
+### Tracked tools worth knowing
+
+| Tool | Purpose |
+|---|---|
+| `tools/link.py`, `tools/link_overlay.py` | link and byte-compare (main / overlays) |
+| `tools/progress.py`, `tools/areas.py` | progress numbers, overall and by milestone |
+| `tools/m2c_batch.py`, `tools/rewrite_parked.py` | automatic m2c drafts plus known rewrites |
+| `tools/perm_batch.py`, `tools/permute.py` | permuter runs and the compile/compare core |
+| `tools/auto_round.py` | unattended round: permute, link-check, local commit |
+| `tools/triage.py`, `tools/dedupe.py` | near-miss triage, copying matches to identical siblings |
+| `tools/srcpaths.py`, `tools/apply_names.py`, `tools/sym_import.py` | file placement and real names from the debug symbols |
+| `tools/check_match.py`, `tools/diff_func.py` | per-function match check and diff |
+
+### Warning: the hand-matching helpers are not in git
+
+The quick-iteration scripts live in `build/_t/`, which is git-ignored. That folder holds about 350 files, including
+`dd.sh` (word diff), `mdiff.py` (instruction diff), `declperm.py` (declaration-order permuter), `ip.sh`/`inst.py`
+(verify and install from `build/_hm/pend/`), `objd.py`, `vdbg.py` and `efam.py` (family generator). Parked drafts are
+in `build/_hm/park_*.c`. A fresh clone has none of these. Before handing over, either copy `build/_t/` and `build/_hm/`
+across with the repo, or move the useful scripts into `tools/` and commit them.
+
+## Where the knowledge is
+
+- **`docs/progress.md`:** a chronological log. Its later sections are the practical recipes for mwcc behaviour:
+  loop shapes, pragmas (`usefloatacc`, `fast_fptosi`, `peephole off`), quadword copies through `t7` in asm blocks,
+  `.word` tricks for fixed registers and `abs.s`/`sqrt.s`, call argument order, stray `nop`s, parameter order and
+  saved registers, and which registers asm blocks reserve. It also lists the parked near-misses and why they are
+  stuck.
+- **`docs/roadmap.md`:** the milestones (M1 boot to M6 SDK), the work order by recipe, known blockers, and the port
+  phases.
+- **Commit messages:** each match commit says what fixed it.
+
+## Known blockers (parked)
+
+- The original keeps argument registers live across a call to a same-file function. A one-function file can't
+  reproduce this.
+- Under `#pragma peephole off`, byte and short compares gain sign extensions the original doesn't have.
+- Some `fast_fptosi` functions have no hazard `nop` after `mfc1` in the original.
+- Register-coloring swaps that no declaration order fixes (for example 00183D20, 00183DB0, 00243A60).
+
+## Open decisions for the next owner
+
+1. **Pure decomp or hybrid port** (see `docs/roadmap.md`): wait until all code is C, or start the port after M1–M3
+   with machine-translated stand-ins for the rest.
+2. **C-defined data:** strings, `.data` and `.sdata` still come from asm. They are needed before a port can drop the
+   asm.
+3. **PAL Director's Cut splat config:** planned as a cross-reference, not done yet.
+4. **Born From a Wish:** reported to be present in both versions, but not yet confirmed in the files.
+5. **Publishing:** whether and how anything leaves the local machine (legal question, see above).
+
+## Suggested next steps
+
+1. Bring the helper scripts under version control (see the warning above).
+2. Keep running `tools/auto_round.py` between hand-matching sessions; it takes the register-order near-misses.
+3. Apply the newest recipes from `docs/progress.md` across `src/nonmatching/` and the overlays.
+4. Hand-match the large M1/M2 functions (boot, main loop, files, pad, memory card, sound), since a port boots on
+   those.
