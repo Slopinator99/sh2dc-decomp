@@ -11,3 +11,4 @@ dpdiv = 0x2C0CD0;
 /* libgcc 64-bit helpers (EE has no 64-bit mult/div), emitted by name for long arithmetic. */
 __muldi3 = 0x2BF9E8;
 __udivdi3 = 0x2BFA48;
+__umoddi3 = 0x2C0018;
