@@ -583,3 +583,32 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
 - **0021D1E0 parked:** after each `lbu` the original has empty `bltz x, next` branches (the shell of a u32-to-float
   conversion with the work removed), plus two nops after `div.s`. Dead conversions in C (`fa = a;`) are not removed
   and make the function longer.
+
+## M1/M2 near-misses (2026-11-15)
+
+Matched 001EBAD0 (sh2_init, 0x3C4), 00215830 (0x560), 001C6830, 001C4E70, 00242AB0, 00265CB0, and eight
+ds_sequencer functions (0021C6A0, 0021CB60, 0021CF90, 0021D3E0, 0021D560, 0021D5D0, 0021D6A0, 0021D8C0).
+`build/_t/m12.py` lists the M1/M2 functions still unmatched, and `build/_t/score.py` scores drafts by differing words.
+
+- **Live argument registers across a same-file call (the old blocker), worked around.** ds_sequencer assumes callees in the same file
+  leave a0, a1 or a3 alone: `TotalActuaterLV_Initialize(1, 0)` becomes `move a0, a1` after a call that set a1 = 1,
+  and `r = -1` stays in a3 across a call. Make the C call, then write the instructions that use the kept register
+  as `.word` in an asm block. Put the whole call in the asm (`jal` with no explicit nop) when the argument moves
+  are what differ (0021D8C0, 0021CB60, 0021D3E0). 0021CBB0 has the same issue throughout its loop and is still open.
+- **Load all, then store all** (`lwc1 x3; swc1 x3`): read the fields into locals first. The register order follows
+  declaration order, which mwcc honours here (`x, z, y` gives f2/f1/f0; 0021D5D0, 0021D6A0).
+- **`x >= 13` vs `x > 12`:** `>=` gives `slti v0` + `bnez v0`, and `> 12` gives `slti at` + `bnez at` (001D0380).
+- **Global read as a byte and written as a word:** use a union (`D.b` at the top, `D.w++` at the end; 001EBAD0).
+- **A switch bound one higher than the last case:** add `case 9:` to the default body. The jump table gets the extra
+  entry (001EBAD0).
+- **`addu` operand order in table lookups:** declare the table with its real shape (`s32 D_00374850[][6]`, then
+  `D[i][j]`) instead of byte offsets (00215830).
+- **`xor v0, v0, zero; sltiu v0, v0, 1` before a branch** (`== 0` spelled oddly): no C spelling found. Write both
+  words after the call that sets v0, then test the variable inverted, and leave a comment (001C4E70).
+- **int-to-float of a call result with no hazard nop** (`mtc1 v0,f0; cvt.s.w`): make the call, then write the two
+  instructions as `.word` with no return statement (00242AB0).
+- **Parked:** 001D0380 (release/press swap a0/a1; `build/_hm/park_001D0380.c` already has the `old` pointer and `> 12`
+  fixes), 0018ABC0 (reload goes to v1 instead of v0), 001EB970 (a0/a1 address-argument order; temps, inline
+  wrapper and K&R prototype did not help), 001912C0 (parameter copy order s5/s0), 0027C0D0 (field load goes
+  straight to s1 instead of a0 then s1), 001C7F20 (`bne; b end` for an empty then-branch), 0021D7B0 (the original
+  avoids v0 in the whole function), 0021D1E0, 001EA5D0 (delay slots filled: different compile settings).
