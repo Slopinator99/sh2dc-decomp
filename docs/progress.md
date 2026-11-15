@@ -629,3 +629,26 @@ Seven more "Read from unset register" near-misses matched (commit 6f779d4). What
 
 Parked: 0020B5A0, 0020B5F0, 00130200 (`build/_hm/park_00130200.c`, 3 words off). A 3-hour `auto_round` over the parked
 drafts found no new matches.
+
+## Varargs under mwccps2 (2026-11-15)
+
+mwccps2 has no `stdarg.h` in this tree. Its builtins (from the compiler's strings) include `__builtin_next_arg`,
+`__builtin_args_info`, `__builtin_vargtype` and `__builtin_classify_type`.
+
+- `__builtin_next_arg(last)` makes the function spill the unnamed argument registers with `sd` into its own frame. It
+  returns the address just past that save area.
+- `__builtin_args_info(1)` is the number of named integer argument registers.
+- So `va_start` is `ap = (char *)__builtin_next_arg(last) - (8 - __builtin_args_info(1)) * 8`. That points at the
+  first unnamed argument. At -O2 it folds to one `addiu aN, sp, off`.
+- Matched with it: 001D14E0 and 001D1510 (empty `(char *fmt, ...)` stubs returning 0), 00296930, 002AB190, and
+  newlib's `_sprintf_r` (0029AEA0) and `sprintf` (0029AF08). The sprintf pair builds a string FILE on the stack:
+  `_flags` 0x208, `_p`/`_bf._base` = str, `_w`/`_bf._size` = INT_MAX, `_data` at 0x54. Then it calls `vfprintf`
+  (0029D2E0) and writes the trailing NUL.
+- `_impure_ptr` (D_003AE98C) must be declared as `extern void *D_003AE98C[];`. A scalar extern is addressed
+  gp-relative even with `-sdatathreshold 0`; the original uses lui/lw.
+- **Parked:** 00289EA0 and 001D1B60 are -O0 code (paddub moves, `sq` saves). They compute
+  `args_info < 8 ? (8 - args_info) * 8 : 0` at run time, which is clearly the real macro. But `__builtin_args_info`
+  gives an internal compiler error (CodeGen.c line 932) at -O0, -O0,p, -O1 and -O1,p. The draft is in
+  `build/_hm/park_00289EA0.c`.
+- Also: 001A5E00 matched once the missing 5th parameter was added, the intermediate values reused the parameter
+  variables, and the array was indexed directly (`y_ary[i + 1]`) instead of through a pointer.
