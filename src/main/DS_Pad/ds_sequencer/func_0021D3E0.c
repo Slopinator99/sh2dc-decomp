@@ -14,9 +14,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 s32 func_0021D380();
 
+/* r = -1; n = func_0021D380(); if (n > 0) r = n - 1; return r;
+ * The original keeps r in a3 across the call (mwcc knew the same-file callee leaves a3 alone). */
 s32 func_0021D3E0(void) {
-    if (func_0021D380(-1) > 0) {
-
+    asm { .word 0x2407FFFF } /* li a3, -1 */
+    func_0021D380();
+    asm {
+        .word 0x18400002 /* blez v0, +2 */
+        .word 0x00000000
+        .word 0x2447FFFF /* addiu a3, v0, -1 */
+        .word 0x70E01628 /* move v0, a3 */
     }
-    return M2C_ERROR(/* Read from unset register $a3 */);
 }

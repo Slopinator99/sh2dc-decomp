@@ -14,23 +14,30 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 u32 EventMessageQueue_Length_Get();
 extern void *D_00375DC8;
-extern M2C_UNK _EventQueue;
+typedef struct { f32 x, y, z; } EvQ;
+extern EvQ _EventQueue[];
 
 s32 EventMessageQueue_deQueue(void *arg0) {
     s32 var_s1;
     u32 temp_a0;
     u32 temp_v0;
-    void *temp_v1;
+    EvQ *temp_v1;
+    f32 x;
+    f32 z;
+    f32 y;
 
     var_s1 = 0;
     temp_v0 = EventMessageQueue_Length_Get();
     if (M2C_FIELD(D_00375DC8, s32 *, 0x14) != 0) {
         temp_a0 = M2C_FIELD(D_00375DC8, u32 *, 0x10);
         M2C_FIELD(D_00375DC8, u32 *, 0x10) = temp_a0 + 1;
-        temp_v1 = &_EventQueue + (temp_a0 * 0xC);
-        M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(temp_v1, f32 *, 0);
-        M2C_FIELD(arg0, f32 *, 4) = M2C_FIELD(temp_v1, f32 *, 4);
-        M2C_FIELD(arg0, f32 *, 8) = M2C_FIELD(temp_v1, f32 *, 8);
+        temp_v1 = &_EventQueue[temp_a0];
+        x = M2C_FIELD(temp_v1, f32 *, 0);
+        y = M2C_FIELD(temp_v1, f32 *, 4);
+        z = M2C_FIELD(temp_v1, f32 *, 8);
+        M2C_FIELD(arg0, f32 *, 0) = x;
+        M2C_FIELD(arg0, f32 *, 4) = y;
+        M2C_FIELD(arg0, f32 *, 8) = z;
         M2C_FIELD(D_00375DC8, u32 *, 0x10) = M2C_FIELD(D_00375DC8, u32 *, 0x10) % temp_v0;
         M2C_FIELD(D_00375DC8, s32 *, 0x14) = M2C_FIELD(D_00375DC8, s32 *, 0x14) - 1;
         var_s1 = 1;
