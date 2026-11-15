@@ -1,37 +1,76 @@
-/* CC: ee-gcc -O2 -G8 */
+/* CC: ee-gcc -O2 -G0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
-void *func_00297B88();
-M2C_UNK func_00298670();
+typedef float f32; typedef double f64;
 
-void *func_00296730(s32 arg0, s32 arg1) {
-    s32 temp_s2;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_v0;
+/* newlib reent.h / stdio.h (layout as used by this executable) */
+struct _reent { u8 pad0[0x38]; s32 __sdidinit; void (*__cleanup)(struct _reent *); };
+struct __sbuf { u8 *_base; s32 _size; };
+typedef struct __sFILE {
+  u8 *_p;                       /* 0x00 */
+  s32 _r;                       /* 0x04 */
+  s32 _w;                       /* 0x08 */
+  s16 _flags;                   /* 0x0C */
+  s16 _file;                    /* 0x0E */
+  struct __sbuf _bf;            /* 0x10 */
+  s32 _lbfsize;                 /* 0x18 */
+  void *_cookie;                /* 0x1C */
+  s32 (*_read)(void *, char *, s32);        /* 0x20 */
+  s32 (*_write)(void *, const char *, s32); /* 0x24 */
+  s32 (*_seek)(void *, s32, s32);           /* 0x28 */
+  s32 (*_close)(void *);                    /* 0x2C */
+  struct __sbuf _ub;            /* 0x30 */
+  u8 *_up;                      /* 0x38 */
+  s32 _ur;                      /* 0x3C */
+  u8 _ubuf[3];                  /* 0x40 */
+  u8 _nbuf[1];                  /* 0x43 */
+  struct __sbuf _lb;            /* 0x44 */
+  s32 _blksize;                 /* 0x4C */
+  s32 _offset;                  /* 0x50 */
+  struct _reent *_data;         /* 0x54 */
+} FILE;
 
-    temp_s2 = arg1 * 0x58;
-    temp_v0 = func_00297B88(arg0, temp_s2 + 0xC);
-    var_v0 = NULL;
-    if (temp_v0 != NULL) {
-        temp_v0_2 = temp_v0 + 0xC;
-        M2C_FIELD(temp_v0, s32 *, 4) = arg1;
-        M2C_FIELD(temp_v0, s32 *, 0) = 0;
-        M2C_FIELD(temp_v0, void **, 8) = temp_v0_2;
-        func_00298670(temp_v0_2, 0, temp_s2);
-        var_v0 = temp_v0;
-    }
-    return var_v0;
+#define __SLBF 0x0001
+#define __SNBF 0x0002
+#define __SRD  0x0004
+#define __SWR  0x0008
+#define __SRW  0x0010
+#define __SEOF 0x0020
+#define __SERR 0x0040
+#define EOF (-1)
+#define NULL 0
+
+extern struct _reent *D_003AE98C; /* _impure_ptr */
+#define _REENT D_003AE98C
+void func_002968A0(struct _reent *); /* __sinit */
+#define CHECK_INIT(fp) \
+  do { \
+    if ((fp)->_data == 0) \
+      (fp)->_data = _REENT; \
+    if (!(fp)->_data->__sdidinit) \
+      func_002968A0 ((fp)->_data); \
+  } while (0)
+#define NDYNAMIC 4
+#define ENOMEM 12
+struct _glue { struct _glue *_next; s32 _niobs; FILE *_iobs; };
+struct _reent_g { s32 _errno; u8 pad4[0x1D8 - 4]; struct _glue __sglue; };
+void *func_00297B88(struct _reent *, u32);    /* _malloc_r */
+void *func_00298670(void *, s32, u32);        /* memset */
+struct _glue *func_00296730(struct _reent *, s32); /* __sfmoreglue */
+
+/* newlib __sfmoreglue (findfp.c) */
+struct _glue *func_00296730(struct _reent *d, register s32 n)
+{
+  struct _glue *g;
+  FILE *p;
+
+  g = (struct _glue *) func_00297B88 (d, sizeof (*g) + n * sizeof (FILE));
+  if (g == NULL)
+    return NULL;
+  p = (FILE *) (g + 1);
+  g->_next = NULL;
+  g->_niobs = n;
+  g->_iobs = p;
+  func_00298670 (p, 0, n * sizeof (FILE));
+  return g;
 }
