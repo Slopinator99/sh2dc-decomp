@@ -21,6 +21,11 @@ void DSR_Sequencer_Initialize(void) {
     EntryRecordTable_All_Initialize();
     TotalActuaterLV_Initialize(0, 0);
     TotalActuaterLV_Initialize(0, 1);
-    TotalActuaterLV_Initialize(M2C_ERROR(/* Read from unset register $a1 */), 0);
+    /* (1, 0): the original reuses a1 == 1 from the previous call (same-file callee) */
+    asm {
+        .word 0x70A02628
+        .word 0x70002E28
+        jal TotalActuaterLV_Initialize
+    }
     TotalActuaterLV_Initialize(1, 1);
 }

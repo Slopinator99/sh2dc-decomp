@@ -23,7 +23,7 @@ extern M2C_UNK D_003747D0;
 extern M2C_UNK D_003747F0;
 extern M2C_UNK D_00374810;
 extern M2C_UNK D_00374830;
-extern M2C_UNK D_00374850;
+extern s32 D_00374850[][6];
 extern s32 D_011C1E50;
 extern s32 D_011C1E58;
 extern M2C_UNK D_011C1E80;
@@ -90,10 +90,10 @@ s32 DataLoadMessage(u32 arg0) {
         }
         break;
     case 6:
-        temp_a0_7 = *(s32 *)((D_01236266 * 4) + ((s8 *)&D_00374850 + (D_012361E0 * 0x18)));
+        temp_a0_7 = D_00374850[D_012361E0][D_01236266];
         if (temp_a0_7 != D_011C1E58) {
             var_s0 = FcRead(temp_a0_7, &D_011C1E80);
-            D_011C1E58 = *(s32 *)((D_01236266 * 4) + ((s8 *)&D_00374850 + (D_012361E0 * 0x18)));
+            D_011C1E58 = D_00374850[D_012361E0][D_01236266];
         }
         break;
     case 7:

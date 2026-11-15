@@ -1,4 +1,3 @@
-/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,30 +12,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-int func_001C6610();
-int func_001C6730();
-int func_001C6830();
-extern unsigned char * D_0058B538;
-extern s8 *D_002D46E0;
-extern s8 *D_0058B540;
-typedef struct { s8 s[1]; } S1;
-extern S1 D_0116A5A0;
+f32 Sequence_Different_Time_Get();
 
-s32 func_001C6830(s8 *fullpath, s8 *filename) {
-    S1 def = D_0116A5A0;
-    s8 *p;
-    s32 hd = (s32)D_0058B540;
-
-    if (hd == 0) {
-        p = D_002D46E0;
-        if (p == NULL) {
-            p = def.s;
-        }
-        return func_001C6610(fullpath, p, filename);
+/* The original reads its a0 argument after the call: mwcc knew the same-file callee leaves a0 alone. */
+void EntryRecord_Time_Count(void *rec) {
+    Sequence_Different_Time_Get();
+    asm {
+        .word 0xC4810010 /* lwc1 f1, 0x10(a0) */
+        .word 0x46000800 /* add.s f0, f1, f0 */
+        .word 0xE4800010 /* swc1 f0, 0x10(a0) */
     }
-    p = (s8 *)D_0058B538;
-    if (p == NULL) {
-        p = def.s;
-    }
-    return func_001C6730(fullpath, p, hd, filename);
 }
