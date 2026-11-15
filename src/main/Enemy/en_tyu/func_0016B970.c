@@ -35,6 +35,7 @@ void func_0016B970(s8 *arg0) {
     if (func_00146C30(arg0) <= 0) {
         M2C_FIELD(arg0, s8 *, 2) = 3;
         M2C_FIELD(arg0, s8 *, 3) = 0;
+        asm { nop }
     }
     func_0016D390(arg0);
 }
