@@ -656,7 +656,7 @@ mwccps2 has no `stdarg.h` in this tree. Its builtins (from the compiler's string
 ## newlib in the library region (2026-11-15)
 
 The C runtime around 0x295000–0x2A0000 is **newlib** (a ~1999 version), mostly built with ee-gcc `-O2 -G0`. Its
-functions can be written from newlib's public source almost verbatim; 34 matched that way so far.
+functions can be written from newlib's public source almost verbatim; 31 matched that way so far.
 
 Configuration facts, all confirmed by matches:
 - EE `long` is 64-bit; `int`, pointers and `size_t` are 32-bit. `_read_r` and `_lseek_r` return `long`, so a 32-bit
