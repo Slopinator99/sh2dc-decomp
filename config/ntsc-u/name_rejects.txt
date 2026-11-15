@@ -1,0 +1,5 @@
+# Name-map entries proven wrong. tools/apply_names.py drops these addresses from config/ntsc-u/symbol_names.txt,
+# so the functions keep their func_ name and stay in src/main/. Only "align"/"fill" guesses should ever land here.
+# Columns: address  rejected_name  reason
+0x00296DA8 EvProgGetLittleMermaid  newlib malloc_trim (matched from mallocr.c; calls _sbrk_r, __malloc_lock)
+0x0029B070 EvAllTimeFunc           newlib __swrite (calls _lseek_r and _write_r on a FILE cookie)
