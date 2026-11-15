@@ -13,21 +13,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0029D2E0();
+M2C_UNK func_002AABC8();
 
-void func_00296930(s64 arg2, s64 arg3) {
-    s64 sp50;
-    s64 sp58;
-    s64 sp60;
-    s64 sp68;
-    s64 sp70;
-    s64 sp78;
+typedef char *va_list;
+/* mwccps2 va_start: varargs registers are spilled below __builtin_next_arg; args_info(1) = named int arg regs */
+#define va_start(ap, last) ((ap) = (va_list)__builtin_next_arg(last) - (8 - __builtin_args_info(1)) * 8)
+#define va_end(ap) ((void)0)
 
-    sp50 = arg2;
-    sp58 = arg3;
-    sp60 = M2C_ERROR(/* Read from unset register $t0 */);
-    sp68 = M2C_ERROR(/* Read from unset register $t1 */);
-    sp70 = M2C_ERROR(/* Read from unset register $t2 */);
-    sp78 = M2C_ERROR(/* Read from unset register $t3 */);
-    func_0029D2E0(&sp50);
+void func_002AB190(char *fmt, ...) {
+    va_list ap;
+
+    va_start(ap, fmt);
+    func_002AABC8(fmt, ap);
+    va_end(ap);
 }
