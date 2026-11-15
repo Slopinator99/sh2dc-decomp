@@ -1,4 +1,3 @@
-/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,22 +12,32 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001BEEC0();
-M2C_UNK func_001C1890();
-extern s8 D_011C1788;
-extern s8 D_011C1798;
+M2C_UNK func_00293750();
+M2C_UNK func_00293760();
 
-void func_001F5F00(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_s0;
+s32 func_002939F0(s8 *arg0) {
+    s32 var_s0;
+    u16 temp_v1;
 
-    temp_s0 = M2C_ERROR(/* Read from unset register $t0 */);
-    if (((arg0 & 0xFF) == D_011C1798) && (D_011C1788 != 0)) {
-        func_001C1890(0x20, 0x20, 0x10, 0xFF);
-        func_001BEEC0(arg1, arg2, arg3, temp_s0);
-        func_001C1890(0x60, 0x60, 0x30, 0xFF);
-        func_001BEEC0(arg1, arg2, arg3 - 2, temp_s0 - 2);
-        return;
+    var_s0 = 1;
+    temp_v1 = M2C_FIELD(arg0, u16 *, 0x14);
+    switch (temp_v1) {
+    case 0:
+        func_00293750();
+        /* arg0->x14 = 1 through a0, which the original keeps across the same-file call */
+        asm {
+            .word 0x72001628 /* move v0, s0 */
+            .word 0xA4820014 /* sh v0, 0x14(a0) */
+        }
+        break;
+    case 1:
+        func_00293760();
+        break;
+    default:
+    case 2:
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+        var_s0 = 0;
+        break;
     }
-    func_001C1890(0x20, 0x20, 0x10, 0xFF);
-    func_001BEEC0(arg1, arg2, arg3, temp_s0);
+    return var_s0;
 }

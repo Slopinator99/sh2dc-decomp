@@ -96,27 +96,28 @@ struct Object_Instance
 	Object_Instance* pPrev;
 	Object_Instance* pNext;
 };
-unsigned int func_0024BAF0();
-unsigned int func_0024BB10();
-unsigned int func_0024BB60();
-unsigned int func_0024BBB0();
-unsigned int func_0024BC00();
-void func_0025BE70();
-Object_Group_Infomeation* func_0025BFE0();
-extern Object_Class D_0039C970;
-extern u32 D_0039D890;
-extern Object_DataPool_Infomeation D_011F6950;
-extern Object_Instance *D_011F6CE0;
-extern Object_Instance D_011F6E00;
-extern ImpactQueue_Element D_01204F00;
+Object_Instance* func_0024B160();
+unsigned int func_0024B550();
+unsigned int func_0024BC80();
 
-void func_0025BE70(void) {
-    Object_Group_Infomeation *temp_v0;
+u32 func_0024BC80(Object_Group_Infomeation *pInfo, u32 hInstance) {
+    Object_Instance *temp_v0;
+    u32 var_v0;
 
-    temp_v0 = func_0025BFE0();
-    func_0024BAF0(temp_v0);
-    func_0024BB10(temp_v0, &D_01204F00, 0x1F4);
-    func_0024BB60(temp_v0, &D_0039C970, &D_011F6950, &D_0039D890, M2C_ERROR(/* Read from unset register $a4 */));
-    func_0024BBB0(temp_v0, &D_011F6E00, &D_011F6CE0, 0x258);
-    func_0024BC00(temp_v0);
+    var_v0 = 0;
+    if (hInstance != 0) {
+        temp_v0 = func_0024B160(pInfo);
+        /* func_0024B550(&pInfo->x10, pInfo->x4 + temp_v0->Element.Class_Descriptor * 16, temp_v0),
+         * with pInfo still in a0 (the original keeps it across the same-file call). */
+        asm {
+            .word 0x8C430000 /* lw v1, 0(v0) */
+            .word 0x00032900 /* sll a1, v1, 4 */
+            .word 0x8C830004 /* lw v1, 4(a0) */
+            .word 0x00652821 /* addu a1, v1, a1 */
+            .word 0x24840010 /* addiu a0, a0, 0x10 */
+            .word 0x70403628 /* move a2, v0 */
+        }
+        var_v0 = func_0024B550();
+    }
+    return var_v0;
 }

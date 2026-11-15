@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,18 +13,22 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK mar_flg_on();
-M2C_UNK mar_flg_off();
-M2C_UNK MariaSpeedDownToStand();
-M2C_UNK mar_timer_set();
-extern M2C_UNK D_011C1A3C;
-extern s32 D_011C1A44;
+M2C_UNK func_001BEEC0();
+M2C_UNK func_001C1890();
+extern s8 D_011C1788;
+extern s8 D_011C1798;
 
-void mar_sub_relax_off(s32 arg0) {
-    mar_timer_set(0, arg0);
-    MariaSpeedDownToStand(M2C_ERROR(/* Read from unset register $a1 */));
-    if (D_011C1A44 & 1) {
-        mar_flg_off(&D_011C1A3C, 4);
-        mar_flg_on(&D_011C1A3C, 1);
+void func_001F5DF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 temp_s0;
+
+    temp_s0 = arg4;
+    if (((arg0 & 0xFF) == D_011C1798) && (D_011C1788 != 0)) {
+        { s32 c = 0x20; func_001C1890(c, c, c, 0xFF); }
+        func_001BEEC0(arg1, arg2, arg3, temp_s0);
+        { s32 c = 0x60; func_001C1890(c, c, c, 0xFF); }
+        func_001BEEC0(arg1, arg2, arg3 - 2, temp_s0 - 2);
+        return;
     }
+    { s32 c = 0x20; func_001C1890(c, c, c, 0xFF); }
+    func_001BEEC0(arg1, arg2, arg3, temp_s0);
 }

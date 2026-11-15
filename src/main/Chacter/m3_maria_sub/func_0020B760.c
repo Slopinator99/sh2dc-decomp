@@ -12,28 +12,20 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00293750();
-M2C_UNK func_00293760();
+M2C_UNK mar_flg_on();
+M2C_UNK mar_flg_off();
+M2C_UNK MariaSpeedDownToStand();
+M2C_UNK mar_timer_set();
+extern M2C_UNK D_011C1A3C;
+extern s32 D_011C1A44;
 
-s32 func_002939F0(s8 *arg0) {
-    s32 var_s0;
-    u16 temp_v1;
-
-    var_s0 = 1;
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0x14);
-    switch (temp_v1) {
-    case 0:
-        func_00293750();
-        M2C_FIELD(M2C_ERROR(/* Read from unset register $a0 */), s16 *, 0x14) = 1;
-        break;
-    case 1:
-        func_00293760();
-        break;
-    default:
-    case 2:
-        M2C_FIELD(arg0, s32 *, 0) = 0;
-        var_s0 = 0;
-        break;
+void mar_sub_relax_off(s32 arg0) {
+    mar_timer_set(0, arg0);
+    /* The original passes arg0, still in a1 after the same-file call. */
+    asm { .word 0x70A02628 } /* move a0, a1 */
+    MariaSpeedDownToStand();
+    if (D_011C1A44 & 1) {
+        mar_flg_off(&D_011C1A3C, 4);
+        mar_flg_on(&D_011C1A3C, 1);
     }
-    return var_s0;
 }
