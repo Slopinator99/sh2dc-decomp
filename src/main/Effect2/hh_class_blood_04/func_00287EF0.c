@@ -1,3 +1,4 @@
+/* HH_Class_Suffix_Blood_04 (src/Effect2/hh_class_blood_04.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

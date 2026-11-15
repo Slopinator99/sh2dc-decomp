@@ -1,3 +1,4 @@
+/* IsFinishSmoke (src/Effect/ef_smoke.c, beta debug symbols, exact) */
 int IsFinishSmoke(char *a0) {
     int r = 1;
     int i;

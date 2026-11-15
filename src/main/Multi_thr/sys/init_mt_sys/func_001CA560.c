@@ -1,3 +1,4 @@
+/* init_sh2_dmac (src/Multi_thr/sys/init_mt_sys.c, beta debug symbols, exact) */
 extern char D_01171640[];
 extern char D_0116AE40[];
 extern char D_01172640[];

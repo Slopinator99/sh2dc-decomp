@@ -1,3 +1,4 @@
+/* ___fsSubCmdCheckRootFile (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

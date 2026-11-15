@@ -1,3 +1,4 @@
+/* shIopReplaceMod (src/Multi_thr/filesys/iopload.c, beta debug symbols, exact) */
 int shPathMakeIop();
 int shSifRebootIopR();
 void func_001EA380();

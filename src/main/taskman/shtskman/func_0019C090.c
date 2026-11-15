@@ -1,3 +1,4 @@
+/* shTSKCutTask (src/taskman/shtskman.c, beta debug symbols, exact) */
 typedef struct N {
     int w0;
     struct N *next;

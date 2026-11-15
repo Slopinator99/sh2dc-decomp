@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* pssAudioColdInit (src/movie/pss_audiodec.c, beta debug symbols, gap) */
 
 typedef signed char s8;
 typedef unsigned char u8;

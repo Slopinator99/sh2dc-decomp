@@ -1,3 +1,4 @@
+/* ___shHdGetFileSize (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, gap) */
 
 typedef signed char s8;
 typedef unsigned char u8;

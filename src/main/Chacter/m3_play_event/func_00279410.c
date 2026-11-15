@@ -1,3 +1,4 @@
+/* PlayerEventAnimeSuccessFrame (src/Chacter/m3_play_event.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

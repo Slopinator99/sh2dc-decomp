@@ -1,3 +1,4 @@
+/* FPOSfromBPOS (src/LoadBg/loadbg_common.c, beta debug symbols, align) */
 int func_002C1C60(float);
 
 float FPOSfromBPOS(int a0) {

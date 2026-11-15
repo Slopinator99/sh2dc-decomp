@@ -1,3 +1,4 @@
+/* shScreenClipF (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 asm void shScreenClipF(void) {
     .set noreorder
     lwc1 f0, 0x0(a0)

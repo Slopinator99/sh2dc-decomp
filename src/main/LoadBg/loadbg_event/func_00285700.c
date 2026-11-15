@@ -1,3 +1,4 @@
+/* LoadBgEventLoadSync (src/LoadBg/loadbg_event.c, beta debug symbols, align) */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* HH_Class_Suffix_Water_12 (src/Effect2/hh_class_water_12.c, beta debug symbols, align) */
 
 typedef signed char s8;
 typedef unsigned char u8;

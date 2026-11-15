@@ -1,3 +1,4 @@
+/* MemShareAllocateTitleMovie (src/SH2_common/mem_share.c, beta debug symbols, fill) */
 
 typedef signed char s8;
 typedef unsigned char u8;

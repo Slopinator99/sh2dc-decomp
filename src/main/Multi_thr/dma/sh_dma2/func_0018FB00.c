@@ -1,3 +1,4 @@
+/* shDmaGifHalt (src/Multi_thr/dma/sh_dma2.c, beta debug symbols, exact) */
 void shDmaGifHalt(void)
 {
   int new_var2;

@@ -1,3 +1,4 @@
+/* shSway1f (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 void func_001758E0(void);
 
 asm void shSway1f(void) {

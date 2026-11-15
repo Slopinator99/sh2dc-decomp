@@ -1,3 +1,4 @@
+/* Object_Initialize (src/Effect2/hh_class_blood_03.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* CmdQueueCmpCmdId (src/Multi_thr/util/cmd_serv.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

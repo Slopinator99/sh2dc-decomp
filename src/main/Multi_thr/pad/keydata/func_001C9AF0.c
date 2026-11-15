@@ -1,3 +1,4 @@
+/* shGameKeyGetAssign (src/Multi_thr/pad/keydata.c, beta debug symbols, exact) */
 extern short D_00366520[];
 
 void shGameKeyGetAssign(short *a0) {

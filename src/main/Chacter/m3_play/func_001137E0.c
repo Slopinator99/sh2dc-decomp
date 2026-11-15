@@ -1,3 +1,4 @@
+/* PlayerSearchVIewButtonCheck (src/Chacter/m3_play.c, beta debug symbols, align) */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* sh2gfw_Set_JmsSpot_OnOrOff (src/GFW/sh2gfw_LightSet.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

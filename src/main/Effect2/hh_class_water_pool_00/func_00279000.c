@@ -1,3 +1,4 @@
+/* HH_Class_Prefix_Water_Pool_00 (src/Effect2/hh_class_water_pool_00.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

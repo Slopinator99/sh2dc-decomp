@@ -1,3 +1,4 @@
+/* shSinF (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 asm void shSinF(void) {
     .set noreorder
     addiu t7, gp, -0x7F40

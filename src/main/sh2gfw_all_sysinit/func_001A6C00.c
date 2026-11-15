@@ -1,3 +1,4 @@
+/* init_GSandVU (src/sh2gfw_all_sysinit.c, beta debug symbols, exact) */
 extern char D_002D4AA0[];
 extern char D_00E824C0[];
 extern char D_00E56400[];

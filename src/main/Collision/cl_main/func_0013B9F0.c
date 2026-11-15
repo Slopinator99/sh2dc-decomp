@@ -1,3 +1,4 @@
+/* clCheckHitEyes (src/Collision/cl_main.c, beta debug symbols, exact) */
 void clCheckHitEyeVectorNoThru();
 void clCheckHitEyeVector();
 void clCheckHitEyeVectorAllNoThru();

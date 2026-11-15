@@ -1,3 +1,4 @@
+/* shSway1f_asm (src/SH2_common/sh_vu0.c, beta debug symbols, exact) */
 extern int D_002D4898;
 
 asm void shSway1f_asm(void) {

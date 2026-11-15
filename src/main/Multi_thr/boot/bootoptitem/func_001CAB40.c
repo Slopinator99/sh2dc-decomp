@@ -1,3 +1,4 @@
+/* putopt_v (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
 void putopt_v(char *p, int v) {
     if (v < 0) {
         v = 0;

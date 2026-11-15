@@ -1,3 +1,4 @@
+/* fsCmdFixFile (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
 
 void utilExclLockOtherThread(void);
 int ___fsSubCmdCheckRootFile(int);

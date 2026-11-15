@@ -1,3 +1,4 @@
+/* LoadBgCharaIsLoadSlot (src/LoadBg/loadbg_chara.c, beta debug symbols, fill) */
 
 typedef signed char s8;
 typedef unsigned char u8;

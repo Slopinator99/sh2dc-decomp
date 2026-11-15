@@ -1,3 +1,4 @@
+/* sh2gfw_VUMATIRICES_registchain (src/GFW/gfw_test/sh2_dmachain_regist.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

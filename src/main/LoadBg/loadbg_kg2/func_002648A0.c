@@ -1,3 +1,4 @@
+/* _loadBgKG2_Regist (src/LoadBg/loadbg_kg2.c, beta debug symbols, fill) */
 
 typedef signed char s8;
 typedef unsigned char u8;

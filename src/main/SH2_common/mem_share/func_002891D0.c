@@ -1,3 +1,4 @@
+/* MemShareGetBgLoadSectionWorkAddr (src/SH2_common/mem_share.c, beta debug symbols, exact) */
 
 typedef signed char s8;
 typedef unsigned char u8;

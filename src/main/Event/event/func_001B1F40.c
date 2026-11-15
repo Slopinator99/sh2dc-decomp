@@ -1,3 +1,4 @@
+/* CharToFloat2 (src/Event/event.c, beta debug symbols, exact) */
 
 float CharToFloat2(char *a0)
 {
