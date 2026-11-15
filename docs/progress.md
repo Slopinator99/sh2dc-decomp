@@ -576,3 +576,10 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
   offset, plus a separate symbol for the field at +0x20 (`D_010F1910`).
 - Some `build/_hm/park_*.c` files were stale (already matched: 0014AD20, 002648A0, 00285E50); they are moved to
   `build/_hm/stale/`. Check `src/` before working on a parked file.
+- **Sweeps over the near-miss pool** (scripts in the git-ignored `build/_t/`). `fpord.py` tries every int/float
+  parameter interleaving and found no match in 10 candidates. `nopsw.py` takes near-misses that compile 1-2 words
+  short and tries `asm { nop }` before every block end, or with `--wide` after every statement. It matched only
+  0016B970 out of 83, so stray nops are rare outside the cases above.
+- **0021D1E0 parked:** after each `lbu` the original has empty `bltz x, next` branches (the shell of a u32-to-float
+  conversion with the work removed), plus two nops after `div.s`. Dead conversions in C (`fa = a;`) are not removed
+  and make the function longer.
