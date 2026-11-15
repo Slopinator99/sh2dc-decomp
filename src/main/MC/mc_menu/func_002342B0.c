@@ -1,4 +1,4 @@
-#pragma fast_fptosi on
+/* CFLAGS: -O2,s */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,14 +13,21 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern s8 *D_011F3300;
+typedef struct { s8 pad[0x2B514]; f32 blink; } McWork;
+extern McWork *D_011F3300;
 
+#pragma fast_fptosi on
 s32 func_002342B0(void) {
-    f32 temp_f2;
+    f32 h;
+    f32 t;
 
-    temp_f2 = M2C_FIELD(D_011F3300, f32 *, 0x2B514);
-    if (!(temp_f2 <= 0.5f)) {
-        return M2C_BITWISE(s32, (32.0f * ((1.0f - temp_f2) / 0.5f)));
+    t = D_011F3300->blink;
+    h = 0.5f;
+    if (t <= h) {
+    } else {
+        return (s32)(32.0f * ((1.0f - t) / h));
     }
-    return M2C_BITWISE(s32, (32.0f * (temp_f2 / 0.5f)));
+    asm { nop
+ nop }
+    return (s32)(32.0f * (t / h));
 }
