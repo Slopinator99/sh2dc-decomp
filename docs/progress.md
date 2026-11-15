@@ -548,9 +548,31 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
 
   | Function | Problem |
   |---|---|
-  | 00213520 | 2 words: `lb` lands in a0 instead of v1 |
   | 00161290 | call result kept in f0 across a `.word` sqrt; original moves it to f20 |
   | 00243A60 | angle/table registers swapped; abs temp in f0 vs f1 |
-  | 00183D20 | a3/t0 coloring |
+  | 00183D20, 00183DB0 | the `i*2` temp and the struct pointer swap registers (a3/t0, v1/t0); declaration order, `&arr[i]`, a dummy a3 param and splitting the flag test do not help |
   | 00212D50 | asm-reused float variables get split webs |
-  | interpolation family | 4 words, f1/f11 swapped (002453C0, 00291D70, 002580B0 share the code) |
+  | 0019A640 | mine has a nop at the if-join label before the epilogue; early return and `goto end` do not remove it |
+  | 00285CC0 | `temp_s0 + 0x80000` is sunk to its use; the original computes it into s1 right after the call |
+
+## Interpolation family and stray nops (2026-11-15)
+
+- **Interpolation family solved** (002453C0, 0028BE00, 00246850, 00249080, 00287A50, 00291D70, 002580B0). Two
+  changes: compute `a->t - s0` into a block-scoped temp (`{f32 d = a->t - s0; nx = d / (nx - s0);}`), and declare
+  `b1` right after `a0`. With only one of them the registers shift instead. There are two shapes: two keys with
+  per-index tables and a `Key *table[idx]` (002453C0, 0028BE00); three keys with cases 0-2 (the rest). Within the
+  three-key shape the tables are scalars or indexed, and the key array is direct or `table[def->idx]`. In the
+  three-key copies, `o30` takes the `b` pair and `o34` the `a` pair.
+- **Registers named in an asm block are reserved for the whole function.** In 00213520, `lwc1 f8, 0(v1)` in the asm
+  kept the allocator off v1, so an unrelated `lb` went to a0. Writing the instructions that name v1 as `.word` fixed it.
+- **Stray nops in the original.** One or two `nop`s at a label with no hazard to explain them come back from
+  `asm { nop }` at the end of the block before the label: 002342B0 (two, before `div.s` at the else label) and 0016D740
+  (one, at the end of a switch `default`).
+- **Kept `& 0xFFFF` as `ori v1,zero,0xFFFF; and v0,v0,v1`.** mwcc drops a literal mask on a store to s16. The matched
+  002648A0 keeps it with an assignment inside the expression: `(arg1 >> 16) & (m = 0xFFFF)`. Two `.word`s also work.
+- **Saved-argument order follows parameter order across int and float.** `s32 a, f32 f, V16 *p` copies a0, f12 and
+  a1 in that order. The registers are the same as for `s32, V16 *, f32`, so only the prologue order shows it (0019A530).
+  The same function needed `#pragma peephole off` so that `addiu v0,v0,0x10` is not folded into the asm `sq`
+  offset, plus a separate symbol for the field at +0x20 (`D_010F1910`).
+- Some `build/_hm/park_*.c` files were stale (already matched: 0014AD20, 002648A0, 00285E50); they are moved to
+  `build/_hm/stale/`. Check `src/` before working on a parked file.
