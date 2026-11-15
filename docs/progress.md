@@ -673,9 +673,27 @@ Configuration facts, all confirmed by matches:
   more there when a match needs them.
 - The string functions (`memcpy`, `memmove`, `memset`, `memchr`, `strlen`) are the PS2 port's MMI versions
   (`lq`/`sq`, `pcpyld`, `psubb`, odd `nop`s). They are not plain C.
-- **Parked:** `malloc_trim` (00296DA8) and the other `mallocr.c` functions with `long` page math. The original calls
-  libgcc's 64-bit divide and multiply (002BFA48, 002BF9E8) for `/ 4096` and `* 4096`. Our ee-gcc turns those into
-  shifts at -O1, -O2 and -O3, so the library was probably built by a different gcc build.
+- 64-bit `long` arithmetic calls libgcc by name: `__udivdi3` (002BFA48) and `__muldi3` (002BF9E8), because the EE
+  has no 64-bit multiply or divide. A missing name in `manual_syms.txt` makes the diff tool hide the call, which
+  looked like "gcc used shifts instead". It didn't; the only problem was the missing symbol names.
+- mallocr.c, as configured here:
+  - `MALLOC_ALIGNMENT` 16, `MORECORE_FAILURE` -1, `_sbrk_r` taking a 32-bit `ptrdiff_t`.
+  - `struct mallinfo` with `int` fields (`sbrked_mem` is `current_mallinfo.arena`), and `max_sbrked_mem`/`max_total_mem`
+    as `unsigned long`.
+  - `idx2binblock` shifts an `unsigned long` (64-bit `dsllv`).
+  - `malloc_extend_top` is the older version that returns on a failed correction sbrk.
+- Soft-float helpers emitted by name: `dpsub` 002C09C0, `dpcmp` 002C0F50, `dpmul` 002C0A28, `dpdiv` 002C0CD0.
+- gcc varargs (`sscanf`) use the same `va_start` as mwcc: `__builtin_next_arg(last) - (8 - __builtin_args_info(1)) * 8`.
+- String literals the library passes around (`"\n"`, `"C"`, `""`) must stay externs at their original rodata
+  addresses (D_003CA300, D_003CA1D0, D_003CA1C0).
+- **Parked:**
+  - `_malloc_r` (00297B88): my mALLOc is 0x80 bytes short of the original's 0x778 even with the unsigned
+    `request2size` and no next-bin scan. The draft is in `build/_hm/park_00297B88_malloc.c`.
+  - `copysignf`, `finitef`, `isnanf` (0029ACC0, 0029ACF0, 0029AD18): our gcc adds a hazard `nop` after `mfc1` that the
+    original lacks (drafts in `build/_hm/parkf/`).
+- `malloc_trim` was filed under `src/main/Event/stage/stg_lake/` because `symbol_names.txt` maps 0x00296DA8 to
+  `EvProgGetLittleMermaid` by "align" evidence. That mapping is wrong; the align-guessed names in this library region
+  are not reliable.
 
 Matched (address, newlib name): 002950C0 `_calloc_r`, 002951D8 `quorem`, 002965D0 `fflush`,
 00296730 `__sfmoreglue`, 002967A0 `__sfp`, 00296F78 `__sfvwrite`, 002977A8 `__smakebuf`, 00298300 `_mbtowc_r`,
@@ -685,8 +703,14 @@ Matched (address, newlib name): 002950C0 `_calloc_r`, 002951D8 `quorem`, 002965D
 0029B0F0 `__sseek`, 0029D1E0 `__sprint`, 0029D2E0 `vfprintf`, 0029E870 `cvt`, 0029EA20 `exponent`, 0029F710 `vsprintf`,
 0029F7C8 `__swsetup`.
 
-Identified, not matched: 002953F0 `_dtoa_r`, 0029D358 `_vfprintf_r`, 00297B88 `_malloc_r`, 00297930
-`malloc_extend_top`, 00296A88 `_free_r`, 00296DA8 `malloc_trim`, 00298340 `memchr`, 002984B8 `memcpy`, 00298568
+Added 2026-11-16: 00295050 `abs`, 00295088 `bzero`, 00296968 `fread`, 00296A88 `_free_r`, 00296DA8 `malloc_trim`,
+00297658 `_setlocale_r`, 002976F0 `setlocale`, 00297930 `malloc_extend_top`, 00298930 `__s2b`, 00299298 `__ulp`,
+00299330 `__b2d`, 00299630 `__ratio`, 002996F0 `_mprec_log10`, 00299760 `_puts_r`, 0029A248 `rand`, 0029A868
+`__srefill`, 0029A9E0 `copysign`, 0029AF80 `sscanf`, 0029CA48 `strtod`, 0029CF68 `__submore`, 0029D058 `ungetc`,
+0029D228 `__sbprintf`. That makes 53 newlib functions matched from source.
+
+Identified, not matched: 002953F0 `_dtoa_r`, 0029D358 `_vfprintf_r`, 00297B88 `_malloc_r`, 0029A2D8 `_realloc_r`,
+0029BB48 `_strtod_r`, 0029EB00 `__svfscanf`, 0029CAA0/0029CD10 `_strtol_r`/`_strtoul_r`, 0029B438 `strcmp`, 00298340 `memchr`, 002984B8 `memcpy`, 00298568
 `memmove`, 00298670 `memset`, 0029B698 `strlen`. Callees: 0029AC60 `_sbrk_r`, 0029A278 `_read_r`, 00297748
 `_lseek_r`, 00296F18 `_fstat_r`, 002A97D0 `isatty`, 00296880 `_cleanup_r`, 00298730/00298738
 `__malloc_lock`/`__malloc_unlock`, 002C09C0 `dpsub`, 002C0F50 `dpcmp`.
