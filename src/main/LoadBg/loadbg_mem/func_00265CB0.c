@@ -139,24 +139,22 @@ union fsFileIndex
 int func_00265CB0();
 
 s32 func_00265CB0(_loadBgMem_LoadCtrl *ctrl) {
-    _loadBgMem_UnitR *var_v1;
-    s32 var_a1;
+    _loadBgMem_UnitR *u;
+    s32 i;
+    s32 n;
 
     if (ctrl == NULL) {
         return 0;
     }
-    var_a1 = 0;
-    var_v1 = ctrl->UnitRArray;
-loop_4:
-    if (var_a1 < ctrl->Units) {
-        var_v1->file = NULL;
-        var_v1->unitID = 0;
-        var_v1->unitNo = var_a1;
-        var_v1->sectID = 0;
-        var_v1->nextR = NULL;
-        var_a1 += 1;
-        var_v1 += 0x10;
-        goto loop_4;
+    n = ctrl->Units;
+    i = 0;
+    u = ctrl->UnitRArray;
+    for (; i < n; i++, u++) {
+        u->file = NULL;
+        u->unitID = 0;
+        u->unitNo = i;
+        u->sectID = 0;
+        u->nextR = NULL;
     }
     ctrl->headR = NULL;
     return 1;
