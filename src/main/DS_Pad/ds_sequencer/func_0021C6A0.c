@@ -73,6 +73,7 @@ void Sequencer_Type_Lowspeed_Edit(EntryRecord *pER) {
         if (temp_v0->Record.Complement_Enable != 0) {
             var_f0 = ActuaterLV_Complement_Edit(temp_v0, temp_f20);
         }
-        TotalActuaterLV_Keeper(pER->Controller_ID, 1, var_f0 * pER->Ratio);
+        var_f0 = var_f0 * pER->Ratio;
+        TotalActuaterLV_Keeper(pER->Controller_ID, 1, var_f0);
     }
 }

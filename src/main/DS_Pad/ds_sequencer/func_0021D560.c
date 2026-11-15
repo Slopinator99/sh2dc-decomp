@@ -13,23 +13,23 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 unsigned int func_0021D560(unsigned int Handle, unsigned int EventID, float Value);
-unsigned int func_0021D5D0();
-extern M2C_UNK D_011F1EC0;
+
+
+typedef struct { u32 Handle; u32 EventID; f32 Value; } Event;
+extern Event D_011F1EC0;
+s32 func_0021D5D0(Event *);
 
 u32 func_0021D560(u32 Handle, u32 EventID, f32 Value) {
-    f32 sp28;
-    u32 sp24;
-    u32 sp20;
-    u32 var_s0;
+    Event e;
+    u32 r;
 
-    var_s0 = 0;
-    M2C_FIELD(&sp20, s64 *, 0) = M2C_FIELD(&D_011F1EC0, s64 *, 0);
-    M2C_FIELD(&sp20, f32 *, 8) = M2C_FIELD(&D_011F1EC0, f32 *, 8);
-    sp20 = Handle;
-    sp24 = EventID;
-    sp28 = Value;
-    if (func_0021D5D0(&sp20) != 0) {
-        var_s0 = 1;
+    r = 0;
+    e = D_011F1EC0;
+    e.Handle = Handle;
+    e.EventID = EventID;
+    e.Value = Value;
+    if (func_0021D5D0(&e) != 0) {
+        r = 1;
     }
-    return var_s0;
+    return r;
 }

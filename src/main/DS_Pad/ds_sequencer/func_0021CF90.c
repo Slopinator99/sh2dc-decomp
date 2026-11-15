@@ -14,29 +14,28 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 s32 func_0021D050();
 
-void func_0021CF90(s8 *arg0) {
-    u16 temp_a0;
-    u32 var_a1;
-    s8 *var_a2;
+typedef struct { s32 a; u32 b; u16 type; s8 pad[6]; } SeqRec;
+typedef struct { s8 pad[0x14]; u32 n; s8 pad18[8]; SeqRec rec[1]; } SeqHdr;
 
-    if (func_0021D050() == 0) {
-        var_a2 = arg0 + 0x20;
-        var_a1 = 0;
-loop_12:
-        if (var_a1 < M2C_FIELD(arg0, u32 *, 0x14)) {
-            if (M2C_FIELD(var_a2, s32 *, 0) == 0) {
+s32 func_0021CF90(SeqHdr *arg0) {
+    s32 err;
+    u32 i;
+    SeqRec *p;
 
+    err = func_0021D050();
+    if (err == 0) {
+        p = arg0->rec;
+        for (i = 0; i < arg0->n; i++, p++) {
+            if (p->a == 0) {
+                err++;
             }
-            temp_a0 = M2C_FIELD(var_a2, u16 *, 8);
-            if ((temp_a0 != 3) && (temp_a0 != 2) && (temp_a0 != 1) && (temp_a0 != 0)) {
-
+            if (p->type != 3 && p->type != 2 && p->type != 1 && p->type != 0) {
+                err++;
             }
-            if (M2C_FIELD(var_a2, u32 *, 4) < 2) {
-
+            if (p->b < 2) {
+                err++;
             }
-            var_a1 += 1;
-            var_a2 += 0x10;
-            goto loop_12;
         }
     }
+    return err;
 }
