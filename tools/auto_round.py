@@ -93,7 +93,7 @@ def main():
     else:
         r = run(["make", "link"], timeout=3600)
         if "OK: linked segment is byte-identical" in r.stdout:
-            new = sorted(set(re.findall(r"func_[0-9A-F]{8}", git("status", "--porcelain", "--", "src/main", "src/overlays"))))
+            new = sorted(set(re.findall(r"func_[0-9A-F]{8}", git("status", "--porcelain", "-uall", "--", "src/main", "src/overlays"))))
             git("add", "-A", "src")
             msg = "Auto round: %d matches\n\n%s\n\n%s" % (len(new), "\n".join(new), TRAILER)
             run(["git", "commit", "-q", "-m", msg])
