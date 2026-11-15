@@ -691,9 +691,10 @@ Configuration facts, all confirmed by matches:
     `request2size` and no next-bin scan. The draft is in `build/_hm/park_00297B88_malloc.c`.
   - `copysignf`, `finitef`, `isnanf` (0029ACC0, 0029ACF0, 0029AD18): our gcc adds a hazard `nop` after `mfc1` that the
     original lacks (drafts in `build/_hm/parkf/`).
-- `malloc_trim` was filed under `src/main/Event/stage/stg_lake/` because `symbol_names.txt` maps 0x00296DA8 to
-  `EvProgGetLittleMermaid` by "align" evidence. That mapping is wrong; the align-guessed names in this library region
-  are not reliable.
+- The "align" guesses in the name map put two library functions into event folders: 0x00296DA8 `malloc_trim` (as
+  `EvProgGetLittleMermaid`) and 0x0029B070 `__swrite` (as `EvAllTimeFunc`). Disproved mappings now go in
+  `config/ntsc-u/name_rejects.txt`. `tools/apply_names.py` drops them, and `tools/srcpaths.py --move` puts the files
+  back in `src/main/`. Treat align/fill names near the library region with suspicion.
 
 Matched (address, newlib name): 002950C0 `_calloc_r`, 002951D8 `quorem`, 002965D0 `fflush`,
 00296730 `__sfmoreglue`, 002967A0 `__sfp`, 00296F78 `__sfvwrite`, 002977A8 `__smakebuf`, 00298300 `_mbtowc_r`,
