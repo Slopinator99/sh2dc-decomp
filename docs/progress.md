@@ -652,3 +652,44 @@ mwccps2 has no `stdarg.h` in this tree. Its builtins (from the compiler's string
   `build/_hm/park_00289EA0.c`.
 - Also: 001A5E00 matched once the missing 5th parameter was added, the intermediate values reused the parameter
   variables, and the array was indexed directly (`y_ary[i + 1]`) instead of through a pointer.
+
+## newlib in the library region (2026-11-15)
+
+The C runtime around 0x295000–0x2A0000 is **newlib** (a ~1999 version), mostly built with ee-gcc `-O2 -G0`. Its
+functions can be written from newlib's public source almost verbatim; 34 matched that way so far.
+
+Configuration facts, all confirmed by matches:
+- EE `long` is 64-bit; `int`, pointers and `size_t` are 32-bit. `_read_r` and `_lseek_r` return `long`, so a 32-bit
+  `ret` shows up as a dsll32/dsra32 truncation after the call.
+- `struct _reent`: `_errno` at 0x00, `__sdidinit` at 0x38, `__cleanup` at 0x3C, `_p5s` at 0x48, `_freelist` at 0x4C,
+  `__sglue` at 0x1D8. `_impure_ptr` is D_003AE98C.
+- `FILE` is 0x58 bytes with the classic BSD layout (`_flags` at 0x0C, `_bf` at 0x10, `_ub` at 0x30, `_data` at 0x54).
+  `CHECK_INIT` tests `fp->_data`.
+- mprec is `Pack_32` with IEEE_8087 `Storeinc`. `__smakebuf` is built without `HAVE_BLKSIZE` (BUFSIZ 1024,
+  `sizeof(struct stat)` 0x70). `__sfvwrite` is the older fvwrite.c without the `nldist = 0` initializer, and
+  `_mbtowc_r` uses the older `s != NULL && n == 0` test order.
+- `isinf`/`isnan` need `EXTRACT_WORDS` written as the do/while macro with its own union.
+- gcc emits soft-float calls by name (`dpsub`, `dpcmp`). They are defined in `config/ntsc-u/manual_syms.txt`; add
+  more there when a match needs them.
+- The string functions (`memcpy`, `memmove`, `memset`, `memchr`, `strlen`) are the PS2 port's MMI versions
+  (`lq`/`sq`, `pcpyld`, `psubb`, odd `nop`s). They are not plain C.
+- **Parked:** `malloc_trim` (00296DA8) and the other `mallocr.c` functions with `long` page math. The original calls
+  libgcc's 64-bit divide and multiply (002BFA48, 002BF9E8) for `/ 4096` and `* 4096`. Our ee-gcc turns those into
+  shifts at -O1, -O2 and -O3, so the library was probably built by a different gcc build.
+
+Matched (address, newlib name): 002950C0 `_calloc_r`, 002951D8 `quorem`, 002965D0 `fflush`,
+00296730 `__sfmoreglue`, 002967A0 `__sfp`, 00296F78 `__sfvwrite`, 002977A8 `__smakebuf`, 00298300 `_mbtowc_r`,
+00298740 `_Balloc`, 00298818 `__multadd`, 00298A78 `__hi0bits`, 00298B00 `__lo0bits`, 00298BC0 `__i2b`,
+00298BF8 `__multiply`, 00298E28 `__pow5mult`, 00298F28 `__lshift`, 002990A0 `__mcmp`, 00299108 `__mdiff`,
+002994B0 `__d2b`, 0029AA28 `isinf`, 0029AA70 `isnan`, 0029AEA0 `_sprintf_r`, 0029AF08 `sprintf`, 0029B008 `__sread`,
+0029B0F0 `__sseek`, 0029D1E0 `__sprint`, 0029D2E0 `vfprintf`, 0029E870 `cvt`, 0029EA20 `exponent`, 0029F710 `vsprintf`,
+0029F7C8 `__swsetup`.
+
+Identified, not matched: 002953F0 `_dtoa_r`, 0029D358 `_vfprintf_r`, 00297B88 `_malloc_r`, 00297930
+`malloc_extend_top`, 00296A88 `_free_r`, 00296DA8 `malloc_trim`, 00298340 `memchr`, 002984B8 `memcpy`, 00298568
+`memmove`, 00298670 `memset`, 0029B698 `strlen`. Callees: 0029AC60 `_sbrk_r`, 0029A278 `_read_r`, 00297748
+`_lseek_r`, 00296F18 `_fstat_r`, 002A97D0 `isatty`, 00296880 `_cleanup_r`, 00298730/00298738
+`__malloc_lock`/`__malloc_unlock`, 002C09C0 `dpsub`, 002C0F50 `dpcmp`.
+
+Also matched today: 0027E790 (a GS packet word builder) is mwcc, not ee-gcc as its near-miss assumed. The low word
+needs an explicit `& 0xFFFFFFFF`.
