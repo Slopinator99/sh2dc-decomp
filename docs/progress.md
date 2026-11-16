@@ -804,3 +804,27 @@ near-match.
 - **`dpmul`** (002C0A28) needs fp-bit.c's mask spelling in the 64×64→128 product:
   `(ps_hh__ << 32) & 0xffffffff00000000LL` and `((ps_hh__ >> 32) & 0xffffffffL)`. The 64-bit mask kept in a register is
   the frame difference.
+
+## libm and the `-mips4` assembler recipe (2026-11-16)
+
+- **`-Wa,-mips4`:** our gas (2.9-ee-991111) adds a hazard `nop` after `mfc1` at its default ISA, and the original has
+  none. At MIPS IV gas treats cop1 moves as interlocked. `copysignf`/`finitef`/`isnanf` (0029ACC0/0029ACF0/0029AD18)
+  and `scalbnf` (0029AD40) match with `/* CC: ee-gcc -O2 -G0 -Wa,-mips4 */`. The double functions don't need it.
+  `tools/flag_sweep.py` now also tries `-Wa,-mips4`; it found nothing more among the 109 gcc near-misses.
+- **fdlibm (double), from source as is:**
+  - `scalbn` 0029AAA8: huge/tiny are externs D_003CA338/D_003CA330. Each constant is the second operand of its
+    product and is held in a local across `copysign`.
+  - `__ieee754_rem_pio2` 0029F8D8, `__ieee754_sqrt` 0029FDF8, `__kernel_cos` 002A1BB0, `__kernel_rem_pio2` 002A1E00,
+    `__kernel_sin` 002A2968, `ceil` 002A36F0, `cos` 002A38B0, `fabs` 002A39B8, `floor` 002A39F0.
+  - The libm objects are linked in source-file name order: s_ceil, s_cos, s_fabs, s_floor.
+- **`/* RODATA: 0x... */` marker:** these objects keep static tables, static consts and literal-pool constants in
+  `.rodata` with no jump table to anchor it. The original loads the literals through `$at`, so they must be real
+  literals. A marker in the first lines of the source gives the section's address, and `tools/link.py` places it
+  NOLOAD like the switch tables.
+  - Values: rem_pio2 0x3CAA90, kernel_cos 0x3CB158, kernel_rem_pio2 0x3CB1C0, kernel_sin 0x3CB230, ceil 0x3CB2F0,
+    floor 0x3CB300.
+  - To find one: compile, read the `.rodata` size, and subtract it from the end of the last literal the original
+    references. Then check that the first word matches.
+- **Name rejects:** 12 "align" guesses in the library block (0x2A3000–0x2B2000) were event names on SDK/newlib code:
+  `fabs`, a syscall wrapper, and code using library bss at 0x01F1xxxx. They are listed in `name_rejects.txt`, and
+  their sources use `func_` names again.
