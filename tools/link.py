@@ -35,6 +35,18 @@ def assemble(src, obj):
     run([f"{BIN}-as", *AS_FLAGS, src, "-o", obj])
 
 
+def jtbl_offset(obj):
+    """Offset of the first jump table inside obj's .rodata.
+
+    gcc puts the function's strings and float literals in .rodata ahead of its jump tables (newlib _dtoa_r), so the
+    section starts before the table address. The first table entry is the first R_MIPS_32 against .text in
+    .rel.rodata; objects without one (no such relocations, or mwcc's own symbols) are taken to start with the table."""
+    r = subprocess.run([f"{BIN}-readelf", "-r", obj], capture_output=True, text=True).stdout
+    sec = re.search(r"Relocation section '\.rel\.rodata'.*?\n\n|Relocation section '\.rel\.rodata'.*\Z", r, re.S)
+    m = sec and re.search(r"^([0-9a-f]{8})\s+\S+\s+R_MIPS_32\s+\S+\s+\.text\s*$", sec.group(0), re.M)
+    return int(m.group(1), 16) if m else 0
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (ROOT / "build/ntsc-u/asmobj").mkdir(parents=True, exist_ok=True)
@@ -78,7 +90,8 @@ def main():
                 defsyms.append(f"--defsym={m.group(1)}=0x{m.group(2)}")
         tables = sorted({int(t, 16) for l in body for t in re.findall(r"%hi\(jtbl_([0-9A-F]{8})\)", l)})
         if tables:
-            rodata_at.append((tables[0], matched[addr][1]))
+            obj = matched[addr][1]
+            rodata_at.append((tables[0] - jtbl_offset(obj), obj))
         cut[s] = (e, name)
 
     # build chunks of the remaining asm
