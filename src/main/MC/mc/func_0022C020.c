@@ -12,22 +12,34 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00225270();
-extern s8 *D_011F3300;
+typedef struct {
+    u8 b0;
+    u8 b1;
+    u8 pad2[3];
+    u8 flags;     /* 0x05 */
+    u8 pad6[0x16];
+} McEntry;        /* 0x1C */
+typedef struct {
+    u8 pad0[0x2B50B];
+    s8 port;      /* 0x2B50B */
+    u8 pad1[0x2BA30 - 0x2B50C];
+    McEntry *cur; /* 0x2BA30 */
+} MCWork;
+extern MCWork *D_011F3300;
 extern s32 D_011F3310;
+void func_00225270(s32, s32, s32);
 
-void func_0022C020(s64 arg0, s64 arg1) {
-    s8 *temp_a0;
-    s8 *temp_a2;
+/* mcLoadData2 (src/MC/mc.c) */
+void func_0022C020(s32 port, s32 idx) {
+    McEntry *e;
 
     D_011F3310 &= ~3;
-    temp_a0 = D_011F3300 + (((arg0 << 0x38) >> 0x38) * 0xA26C) + (((arg1 << 0x30) >> 0x30) * 0x1C);
-    temp_a2 = temp_a0 + 0xCB6C;
-    M2C_FIELD(D_011F3300, s8 **, 0x2BA30) = temp_a2;
-    if (M2C_FIELD(temp_a2, u8 *, 5) & 0x80) {
+    e = (McEntry *)((s8 *)D_011F3300 + (s8)port * 0xA26C + (s16)idx * 0x1C + 0xCB6C);
+    D_011F3300->cur = e;
+    if (e->flags & 0x80) {
         D_011F3310 |= 2;
         return;
     }
-    M2C_FIELD(D_011F3300, s8 *, 0x2B50B) = arg0;
-    func_00225270(0xA, arg0, ((M2C_FIELD(temp_a2, u8 *, 1) + (M2C_FIELD(temp_a0, u8 *, 0xCB6C) * 0xF)) << 0x30) >> 0x30, D_011F3300);
+    D_011F3300->port = port;
+    func_00225270(10, port, (s16)(e->b1 + e->b0 * 15));
 }
