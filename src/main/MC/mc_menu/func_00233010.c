@@ -21,11 +21,10 @@ typedef struct {
 extern McWork *D_011F3300;
 
 s32 func_00233010(void) {
-    s16 temp_v0;
+    s16 t;
 
-    temp_v0 = D_011F3300->x2B504 - (s16)func_00206950();
-    D_011F3300->x2B504 = temp_v0;
-    if ((temp_v0 <= 0) || (func_001D10A0(0, 0x3000000FF00F00ULL) != 0)) {
+    t = func_00206950();
+    if ((D_011F3300->x2B504 -= t) <= 0 || func_001D10A0(0, 0x3000000FF00F00ULL) != 0) {
         return 1;
     }
     return 0;
