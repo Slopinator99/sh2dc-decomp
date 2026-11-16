@@ -12,29 +12,24 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern M2C_UNK D_002E1F10;
-extern M2C_UNK D_002E1F14;
-extern M2C_UNK D_002E1F18;
+typedef struct {
+    s32 id;
+    s32 value;
+    s32 key;
+} SndMap;
+extern SndMap D_002E1F10[];
 extern s32 D_010F18D0;
 
 s32 func_0019BD50(s32 arg0) {
-    s32 temp_a2;
-    s32 temp_a3;
-    s32 var_a1;
+    s32 i;
 
     if (arg0 >= 0x9C40) {
         return arg0;
     }
-    var_a1 = 0;
-loop_7:
-    temp_a2 = var_a1 * 0xC;
-    temp_a3 = *(&D_002E1F10 + temp_a2);
-    if (temp_a3 == 0) {
-        return 0;
+    for (i = 0; D_002E1F10[i].id != 0; i++) {
+        if (D_010F18D0 == D_002E1F10[i].key && arg0 == D_002E1F10[i].id) {
+            return D_002E1F10[i].value;
+        }
     }
-    if ((D_010F18D0 == *(&D_002E1F18 + temp_a2)) && (arg0 == temp_a3)) {
-        return *(&D_002E1F14 + temp_a2);
-    }
-    var_a1 += 1;
-    goto loop_7;
+    return 0;
 }
