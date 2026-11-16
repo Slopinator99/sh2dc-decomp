@@ -886,3 +886,37 @@ The float libm functions are built by the original toolchain with two R5900 habi
   `__ieee754_fmodf` 002A0BB8 (RODATA 0x3CAD00; `one` comes before `Zero[]`).
 - **`_strtod_r`:** its nops sit before far backward branches after `sltu`/`dli`, not after coprocessor ops, so this
   rule does not cover it. It stays in `src/nonmatching/`.
+
+## M2 round (2026-11-16)
+
+Matched 11 M2 functions:
+- LoadBg: 00262A40 `loadBg2x2_LoadRequest`, 00264C50, 002857D0, 0027C140, 002639C0, 002636D0
+  `loadBgAll_2x2ActivateRequestOutdoor`.
+- sound: 0019BD50, 0019BB40 `BgmPageSet`.
+- MC: 00233010, 00234340, 0022D9A0 `mcSetFileName`.
+
+What fixed them:
+- **Wrong compiler or flags in old drafts.**
+  - 00262A40 was marked ee-gcc but is mwcc (`sq ra`, `paddub` moves).
+  - 00264C50 carried `-O1,p`; the default `-O2,p` matches.
+  - Check the CC/CFLAGS line first. `tools/flag_sweep.py` over the rest of M2 found nothing more.
+- **m2c miscounts.** 00234340 takes five parameters (a u16 id and four shorts); m2c saw four. 0019BD50 walks a
+  12-byte record table; m2c had the stride wrong.
+- **Clamping the parameter itself** (`if (n <= 0) n = 1;` on the parameter) gives the `paddub a3,a0` copy that the
+  original tests (00262A40). A local copy tests a0 instead.
+- **A constant offset added at run time** (`ori v1,zero,0x8000; addu`): mwcc folds every constant spelling into the
+  address. An assignment expression in the argument, `D + (off = 0x8000)`, keeps it unfolded (002857D0).
+- **Read-modify-write of a large-offset field** with split `lui at,3; addu; lh/sh -0x4AFC(at)` for both the load and
+  the store: write the update inside the condition, `if ((w->f -= t) <= 0 || ...)` (00233010).
+  - Large-offset fields in the MC work area need a struct (`MCWork` with padding). `*(s32 *)(p + 0x2B384)` gives the
+    `lui/ori/addu` full-address form instead.
+- **`slti at` again:** `i <= 3` / `i <= 7` / `r > 3` instead of `< 4` / `< 8` / `>= 4` (002636D0, 0019BB40).
+- **Saved-register order follows local declaration order:** put the variable that gets s0 first (002636D0, 002639C0).
+- **No `mula.s`/`madd.s` fusion:** square each distance in its own statement, `dx = dx * dx;` (0019BB40).
+- **Parked**, with notes in their files under `src/nonmatching/`:
+  - 0022D660 `mcJobLoadExtraData`: switch constants and base in a0/a1 vs v1/a0. `D_011F331C` must be volatile.
+  - 00262FF0 `loadBgAll_Sort2x2Block`: the first store is folded to an absolute address.
+  - 00285FA0 `LoadBgCharaIsMapEdge`: in-place `cvt.w.s`.
+  - 00237970 `mcLoadMenuData`: argument load order.
+  - The permuter found nothing for these four.
+  - 00264620/00264960 and 0022A570 keep registers live across a same-file call (the old ds_sequencer blocker).
