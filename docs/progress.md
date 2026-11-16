@@ -828,3 +828,32 @@ near-match.
 - **Name rejects:** 12 "align" guesses in the library block (0x2A3000–0x2B2000) were event names on SDK/newlib code:
   `fabs`, a syscall wrapper, and code using library bss at 0x01F1xxxx. They are listed in `name_rejects.txt`, and
   their sources use `func_` names again.
+- **More libm:** `sin` 002A3DF0, `rint` 002A3BF0 (TWO52 at 0x3CB318, `w` not volatile), and the float functions `cosf`
+  002A4190, `fabsf` 002A4278, `floorf` 002A4298 and `sinf` 002A4380. `floorf` uses the **older fdlibm** form:
+  `j0 = ((i0>>23)&0xff)-0x7f` and `j0==0x80`, not the `FLT_UWORD_*` macros.
+- **The rest of the float block is blocked by FPU hazard nops from the original assembler.** It mostly agrees with gas
+  at `-mips4`, but the original also has:
+  - 1 nop between `mfc1 rX` and a branch that reads `rX`. No nop is inserted before an ALU use of `rX`.
+  - 2 nops before a `div.s` whose source was written by the previous FPU op.
+  - Sometimes 1 nop between `c.cond.s` and `bc1t/bc1f`.
+
+  Our gas inserts none of these at any `-mips`/`-mcpu` setting. Original-asm counts per function:
+
+  | function | nop before `div.s` | `c.cond.s`→nop→`bc1` | `mfc1`→nop→branch |
+  |---|---|---|---|
+  | acosf 002A0100 | 5 | | |
+  | asinf 002A0530 | 5 | | |
+  | atan2f 002A08D0 | 1 | | |
+  | fmodf 002A0BB8 | 1 | | |
+  | powf 002A0E08 | 6 | 2 | |
+  | rem_pio2f 002A1698 | | 2 | |
+  | sqrtf 002A1A78 | 1 | | |
+  | kernel_cosf 002A2B40 | | | 1 |
+  | kernel_rem_pio2f 002A2C98 | | 4 | |
+  | kernel_sinf 002A35E8 | | | 1 |
+  | atanf 002A3EE8 | 4 | 1 | |
+
+  `atanf`, `sqrtf` and `__kernel_sinf` drafts differ **only** by these nops; they are in
+  `build/_hm/func_002A3EE8.c`, `func_002A1A78.c` and `func_002A35E8.c`. `_strtod_r`'s extra nops before far backward
+  branches probably come from the same assembler. Matching them needs a pass that reproduces the original assembler's
+  nop rules on gcc's `.s` before assembling.
