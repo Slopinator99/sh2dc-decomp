@@ -17,9 +17,9 @@ s32 func_001C3FE0();
 extern M2C_UNK D_011C1E80;
 extern s32 D_011F3310;
 
-s32 func_00234340(s32 arg0, s64 arg1, s64 arg2, s64 arg3) {
+s32 func_00234340(u16 id, s16 a, s16 b, s16 c, s16 d) {
     if (D_011F3310 & 0x40) {
-        return func_001C0280(func_001C3FE0(&D_011C1E80, arg0 & 0xFFFF), (arg1 << 0x30) >> 0x30, (arg2 << 0x30) >> 0x30, (arg3 << 0x30) >> 0x30);
+        return func_001C0280(func_001C3FE0(&D_011C1E80, id), a, b, c, d);
     }
     return 0;
 }
