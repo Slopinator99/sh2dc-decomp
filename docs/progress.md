@@ -718,3 +718,35 @@ Identified, not matched: 002953F0 `_dtoa_r`, 0029D358 `_vfprintf_r`, 00297B88 `_
 
 Also matched today: 0027E790 (a GS packet word builder) is mwcc, not ee-gcc as its near-miss assumed. The low word
 needs an explicit `& 0xFFFFFFFF`.
+
+## libgcc and more newlib (2026-11-16)
+
+The block at 0x2BE8D0–0x2C1E30 is gcc 2.9's **libgcc**. It's built with ee-gcc `-O2 -G0` from libgcc2.c and fp-bit.c,
+and 40 of its functions now match from the public source.
+
+- **libgcc2.c** uses 32-bit words (`W_TYPE_SIZE` 32), so DImode is two SImode halves. The matched functions are
+  `__muldi3` 002BF9E8, `__udivdi3` 002BFA48, `__umoddi3` 002C0018, `__divdi3` 002BE8D0, `__moddi3` 002BF380, and the
+  conversions `__fixdfdi` 002BEFC0, `__fixunsdfdi` 002BF020, `__fixunssfdi` 002BF110, `__floatdidf` 002BF208 and
+  `__floatdisf` 002BF2A0.
+  - `__udivmoddi4` is inlined everywhere, with the generic C `udiv_qrnnd`, MIPS `umul_ppmm` and a generic
+    `count_leading_zeros`.
+  - It needs the **older longlong.h** `__ll_B (1L << 16)` with `%`/`/` lowpart/highpart. That constant is 64-bit on
+    the EE.
+  - Each division object carries its own `__clz_tab` copy (D_003CC2E8, D_003CC3E8, D_003CC4E8, D_003CC5E8).
+  - `__floatdisf` uses the older `USItype` REP_BIT test.
+- **fp-bit.c, double** (002C0558–002C11F8): an older version built with `NO_DENORMALS`.
+  - `pack_d` stores through bitfields and always sets the quiet-NaN bit.
+  - `isnan`/`isinf`/`iszero` are inline functions, not macros.
+  - `__thenan_df` is D_01F25400 (bss).
+  - `dpmul` (002C0A28) is parked: its frame is 0x20 bytes bigger and it saves two more registers. The draft is in
+    `build/_hm/park_002C0A28_dpmul.c`.
+- **fp-bit.c, single** (`FLOAT`, 002C1250–002C1DF0, all 15 match):
+  - `QUIET_NAN` is 0x100000.
+  - The union carries a packed bitfield view that pack/unpack use.
+  - The wrappers pass `(FLO_union_type *) &arg_a` to unpack, so float arguments are stored with `swc1`. A local
+    union instead goes through `mfc1`.
+- gcc calls these by name; the names are in `config/ntsc-u/manual_syms.txt`:
+  - soft-float: `dpadd`, `dpsub`, `dpmul`, `dpdiv`, `dpcmp`, `litodp`, `dptoul`, `dptofp`, `fptodp`;
+  - libgcc2: `__muldi3`, `__udivdi3`, `__umoddi3`, `__fixunsdfdi`, `__floatdidf`.
+- **More newlib:** `_realloc_r` 0029A2D8 (the inner `mALLOc` keeps the lock), and `_strtol_r` 0029CAA0 /
+  `_strtoul_r` 0029CD10 (the BSD versions: plain `char *` scan, `_ctype_ + 1` at D_003C9FD9, 64-bit `long` cutoffs).
