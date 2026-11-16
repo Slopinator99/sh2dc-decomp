@@ -1,3 +1,4 @@
+/* NON_MATCHING (register rotation only): t1/t2/t3 hold i/dir/file in the original, t2/t3/t0 here. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,39 +13,46 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00225270();
-extern s32 D_011F3300;
+typedef struct {
+    u8 dir;       /* 0x00 */
+    u8 file;      /* 0x01 */
+    u8 pad2[4];
+    u16 x06;      /* 0x06 */
+    u8 pad8[0x14];
+} McEntry;        /* 0x1C */
+typedef struct {
+    McEntry ent[0xA26C / 0x1C];
+    u8 pad[0xA26C % 0x1C];
+} McPort;         /* 0xA26C */
+typedef struct {
+    u8 pad0[0xCB6C];
+    McPort port[2];           /* 0xCB6C */
+    u8 pad1[0x2B3A8 - 0x21044];
+    s16 count[2];             /* 0x2B3A8 */
+    u8 pad2[0x2B3B1 - 0x2B3AC];
+    s8 kind[2][99];           /* 0x2B3B1 */
+} MCWork;
+extern MCWork *D_011F3300;
 extern s32 D_011F3310;
+void func_00225270(s32, s32, s32);
 
-void func_0022C110(s64 arg0, s64 arg1, s64 arg2) {
-    s32 var_t1;
-    s64 temp_t2;
-    s64 temp_t3;
-    s64 temp_v1;
-    s8 *temp_t0;
+/* mcDeleteData (src/MC/mc.c) */
+void func_0022C110(s32 port, s32 dir, s32 file) {
+    MCWork *w;
+    s32 i;
 
     D_011F3310 &= ~3;
-    temp_v1 = (arg0 << 0x38) >> 0x38;
-    if (temp_v1 != 2) {
-        temp_t2 = (arg1 << 0x38) >> 0x38;
-        if (M2C_FIELD((temp_t2 + ((temp_v1 * 0x63) + D_011F3300)), s8 *, 0x2B3B1) != 7) {
-            var_t1 = 0;
-loop_8:
-            if (var_t1 >= M2C_FIELD(((temp_v1 * 2) + D_011F3300), s16 *, 0x2B3A8)) {
-                goto block_9;
-            }
-            temp_t0 = (signed char *)((var_t1 * 0x1C) + ((temp_v1 * 0xA26C) + D_011F3300));
-            if (M2C_FIELD(temp_t0, u8 *, 0xCB6C) == temp_t2) {
-                temp_t3 = (arg2 << 0x38) >> 0x38;
-                if ((M2C_FIELD(temp_t0, u8 *, 0xCB6D) != temp_t3) && (M2C_FIELD(temp_t0, u16 *, 0xCB72) != 0)) {
-                    func_00225270(0xE, arg0, ((temp_t3 + (temp_t2 * 0xF)) << 0x30) >> 0x30, arg0);
-                    return;
-                }
-            }
-            var_t1 += 1;
-            goto loop_8;
-        }
-block_9:
-        func_00225270(0xF, arg0, (arg1 << 0x38) >> 0x38, arg0);
+    if ((s8)port == 2) {
+        return;
     }
+    w = D_011F3300;
+    if (w->kind[(s8)port][(s8)dir] != 7) {
+        for (i = 0; i < w->count[(s8)port]; i++) {
+            if (w->port[(s8)port].ent[i].dir == (s8)dir && w->port[(s8)port].ent[i].file != (s8)file && w->port[(s8)port].ent[i].x06 != 0) {
+                func_00225270(14, port, (s16)((s8)dir * 15 + (s8)file));
+                return;
+            }
+        }
+    }
+    func_00225270(15, port, (s16)(s8)dir);
 }

@@ -920,3 +920,21 @@ What fixed them:
   - 00237970 `mcLoadMenuData`: argument load order.
   - The permuter found nothing for these four.
   - 00264620/00264960 and 0022A570 keep registers live across a same-file call (the old ds_sequencer blocker).
+- **Second M2 pass:** matched `mcLoadData2` 0022C020, `mcSaveData` 0022B370, `mcLoadData` 0022BBD0 and
+  `mcTellYesNo` 002333B0. M2 is now 76% of its functions.
+  - **Int parameters cast where used** (`(s8)port * 0xA26C`, with the raw port stored and passed on) gave the
+    original's `paddub v1,a0` copy (mcLoadData2).
+  - **`(s16)(s8)dir` as a call argument** fixed the argument move order, so a2 is set first (mcSaveData). Read the
+    branch target before deciding what an `if` contains: the two helper calls there sit inside the `kind == 2` branch.
+  - **A load from a large offset with the offset in a register first** (`lui/ori v1, off; lw v0, base; addu
+    v0,v0,v1`): index a byte-array view of the work area with an assignment, `w->b[o = 0x2B50C]` (mcTellYesNo).
+    `*(base + (o = off))` gets the load order right but the `addu` operands reversed.
+  - Port-indexed work-area data: per-port blocks of 0xA26C bytes at 0xCB6C (0x5CD entries of 0x1C bytes),
+    `s16 count[2]` at 0x2B3A8, `s8 kind[2][99]` at 0x2B3B1, the current-entry pointer at 0x2BA30.
+  - **Parked:**
+    - `mcDeleteData` 0022C110: register rotation only; two permuter runs found nothing.
+    - `mcDrawPlace` 00235D30: GS packet writes. The original computes each value into a0/a1/a2 before bumping
+      `D_0064D810`.
+    - `mcExtSaveData` 0022DBD0: an inlined float flush-to-zero.
+  - The `loadbg_2x2` group (00261F50, 002624B0, 00262790, 00262AB0, 00262C40) keeps t0-t3/a3 live across calls to
+    the same-file helper 00261F10. That is the ds_sequencer blocker, so C alone won't match them.
