@@ -938,3 +938,30 @@ What fixed them:
     - `mcExtSaveData` 0022DBD0: an inlined float flush-to-zero.
   - The `loadbg_2x2` group (00261F50, 002624B0, 00262790, 00262AB0, 00262C40) keeps t0-t3/a3 live across calls to
     the same-file helper 00261F10. That is the ds_sequencer blocker, so C alone won't match them.
+
+## Overlay round (2026-11-17)
+
+Overlays went from 283 to 330 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+
+- **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
+  addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
+  Read a switch state into a temp first. Overlay data and main symbols that the asm already names (`D_01F27794`,
+  `D_3D3480`) can be externs.
+- **K&R declarations** (`void f();`) give the original argument order. Floats are the exception: a K&R callee gets its
+  float promoted to double, so keep a prototype for any callee that takes a float.
+- **16-byte constants passed by address:**
+  - `typedef struct { __int128 v; } Q16;` with `q = D; f(..., &q, ...)` covers the 19-function `func_1B5980` family.
+  - When the original builds the copy directly in the argument register, write
+    `{ Q16 *src = &D; Q16 *pq = &q; *pq = *src; f(..., pq, ...); }`.
+- **Constants shared through a register** (0x10000000 used for both `|4` and plain stores, 0x70000000 for two end
+  tags) need a local.
+- **Copies across overlays:**
+  - The same event steps appear in gz_emr, gz_erb, gz_erc and gz_esu, and differ only in addresses, symbols and the
+    room id. `dedupe.py --fuzzy` remaps symbols but not literal addresses.
+  - `build/_w/ovcopy.py SRC_OVL SRC_FN DST_OVL DST_FN` maps literal addresses (including the `lui 0x1F30000` plus
+    negative-offset form), `D_` symbols and call targets line by line from the two asm listings. Patch any differing
+    room id by hand.
+- **Parked:**
+  - gz_emr 01F268C0: the compared global lands in f16 in the original.
+  - gz_emr 01F25D60: one stray nop. `asm { nop }` reserves `$at` and breaks every absolute access, so the usual
+    stray-nop recipe does not work in this addressing style.
