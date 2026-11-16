@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 M2C_UNK InitAllDataOne();
 M2C_UNK InitSprData();
-void *EvProgGetShotgun(M2C_UNK);
+void *func_002A69D8(M2C_UNK);
 M2C_UNK func_002A6E00();
 extern s32 D_002D2940;
 extern s32 D_00452578;
@@ -40,7 +40,7 @@ void InitData1(void)
   {
   }
   while ((*((volatile s32 *) 0x1000D400)) & 0x100);
-  temp_v0 = EvProgGetShotgun(9);
+  temp_v0 = func_002A69D8(9);
   new_var = (volatile s32 *) 0x1000D400;
   *((s32 *) (((s8 *) temp_v0) + 0x80)) = D_002D2940 & 0x3FFF;
   func_002A6E00(temp_v0, new_var2 = &spr_data_mem, 0x20);

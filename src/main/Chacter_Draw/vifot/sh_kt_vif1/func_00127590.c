@@ -2,9 +2,9 @@
 extern int vif1_work;
 
 void func_00298670(int *, int, int);
-int EvProgGetShotgun(int);
+int func_002A69D8(int);
 
 void ktVif1Init(void) {
     func_00298670(&vif1_work, 0, 4);
-    vif1_work = EvProgGetShotgun(1);
+    vif1_work = func_002A69D8(1);
 }

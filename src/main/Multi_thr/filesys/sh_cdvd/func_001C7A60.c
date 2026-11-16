@@ -2,14 +2,14 @@
 int WaitCmd();
 int SignalCmd();
 int func_001C7A10();
-int EvProgHoleTo7thLayer();
+int func_002A6320();
 
 int shCdRead(int a0, int a1, int a2, int a3) {
     int r3;
     
     func_001C7A10(a2);
     WaitCmd();
-    r3 = EvProgHoleTo7thLayer(a0, a1, a2, a3);
+    r3 = func_002A6320(a0, a1, a2, a3);
     SignalCmd();
     return r3;
 }

@@ -1959,7 +1959,7 @@ s32 func_002A4EF0(f32);
 void func_002A5460();
 s32 func_002A54E0();
 s32 func_002A5590();
-s32 EvProgGetShotgun();
+s32 func_002A69D8();
 s32 func_002A84F0();
 void func_002A85B8();
 s32 func_002A96E0();
