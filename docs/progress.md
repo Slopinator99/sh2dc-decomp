@@ -750,3 +750,38 @@ and 39 of its functions now match from the public source.
   - libgcc2: `__muldi3`, `__udivdi3`, `__umoddi3`, `__fixunsdfdi`, `__floatdidf`.
 - **More newlib:** `_realloc_r` 0029A2D8 (the inner `mALLOc` keeps the lock), and `_strtol_r` 0029CAA0 /
   `_strtoul_r` 0029CD10 (the BSD versions: plain `char *` scan, `_ctype_ + 1` at D_003C9FD9, 64-bit `long` cutoffs).
+
+## The big newlib conversions (2026-11-16)
+
+Gay's `_dtoa_r` and BSD `_vfprintf_r` now match from their public newlib source (ee-gcc `-O2 -G0`). `_strtod_r` is a
+near-match.
+
+- **`_dtoa_r`** (002953F0): newlib's ~1999 dtoa.c with IEEE_8087, Pack_32 and no Sudden_Underflow.
+  - `L` is 32-bit (`dptoli` calls). The `_result_k` loop test is unsigned: there is no `(int)` cast on
+    `sizeof (_Bigint) - sizeof (ULong) + j <= i`.
+  - `"Infinity"`, `"NaN"`, `"0"` and the three log10 constants are real literals. The original loads the constants
+    through `$at` (gas's `ld reg, label` macro), which an extern does not reproduce.
+  - `quorem` is 002951D8 and `_result`/`_result_k` sit at `_reent` 0x40/0x44.
+- **`_vfprintf_r`** (0029D358): 4.4BSD vfprintf.c with `FLOATING_POINT` and `_NO_LONGLONG`. `u_long` is already 64-bit
+  on the EE, so `SARG`/`UARG` have no quad case and `%n` has no quad store. The `'l'`/`'q'` flag parsing stays.
+  - `%p` is `(u_long)va_arg(ap, void *)`: it sign-extends, so it loads with `lw` and not `lwu`.
+  - gcc's EABI `va_arg` is `ap += 8` and a load at -8, with no alignment step. The function uses
+    `#define va_arg(ap, T) (*(T *)(((ap) += __va_size(T)) - __va_size(T)))` with an 8-byte rounded size.
+  - `_mbtowc_r` is called with `_impure_ptr` (D_003AE98C) and `__mb_cur_max` (D_003AE990), not with `data`.
+  - Callees: `localeconv` 00297720, `_mbtowc_r` 00298300, `memchr` 00298340, `isinf`/`isnan` 0029AA28/0029AA70,
+    `__sprint` 0029D1E0, `__sbprintf` 0029D228, `cvt` 0029E870, `exponent` 0029EA20, `__swsetup` 0029F7C8.
+- **`.rodata` ahead of a jump table:** in both functions gcc puts the strings, static arrays and literals in `.rodata`
+  before the switch's jump table. dtoa's `.rodata` starts at 0x3CA0E0 and its table is at 0x3CA120; vfprintf's starts
+  with blanks/zeroes at 0x3CA410 and its table is at 0x3CA4B0. `tools/link.py` now places such an object's `.rodata`
+  at the table address minus the table's offset in the section. That offset is the first `R_MIPS_32` against `.text`
+  in `.rel.rodata`, and it is 0 when there is none, which keeps the earlier switch objects where they were.
+- `dptoli` (002C1058, fp-bit `float_to_si`) is added to `manual_syms.txt`.
+- **`_strtod_r`** (0029BB48) is in `src/nonmatching/` as a near-match. It is the same size and code apart from two
+  things:
+  - The original has 4 + 3 nops before the two far backward branches to `ovfl`. gcc's `.s` has none and our gas
+    2.9-ee-991111 adds none. This looks like a different gas version (compare the extra `mfc1` nop in
+    copysignf/finitef/isnanf).
+  - The exponent block's `!nd && !nz && !nz0` test ends in `beql` to `ret` here, where the original has `bnel` and
+    then `b ret`.
+  - Findings from it: `ret0` does not clear `sign` (older Gay code); `s00 = s` is saved before the exponent; `e` is
+    `long`, `y` is `ULong` and `z` is `unsigned long`; `HUGE_VAL` is `__infinity` at D_003CA308.
