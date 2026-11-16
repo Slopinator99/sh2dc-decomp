@@ -3,7 +3,7 @@
 
   flag_sweep.py [FILE...]     default: every near-miss file
 
-mwcc files try -O3,p -O4,p -O1,p -O2,s -O0 (written as a CFLAGS line); gcc files try other -O and -G levels.
+mwcc files try -O3,p -O4,p -O1,p -O2,s -O0 (written as a CFLAGS line); gcc files try other -O and -G levels, also with -Wa,-mips4.
 """
 import os, re, sys
 from pathlib import Path
@@ -14,7 +14,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import perm_batch as B
 
 MW = ["-O3,p", "-O4,p", "-O1,p", "-O2,s", "-O0"]
-GCC = ["-O2 -G8", "-O1 -G8", "-O3 -G8", "-O2 -G0", "-O1 -G0", "-O3 -G0", "-O2 -G8 -fno-schedule-insns2"]
+GCC = ["-O2 -G8", "-O1 -G8", "-O3 -G8", "-O2 -G0", "-O1 -G0", "-O3 -G0", "-O2 -G8 -fno-schedule-insns2",
+       # gas at MIPS IV treats mfc1/cop1 moves as interlocked and drops their hazard nops (newlib libm)
+       "-O2 -G8 -Wa,-mips4", "-O2 -G0 -Wa,-mips4", "-O1 -G8 -Wa,-mips4", "-O1 -G0 -Wa,-mips4"]
 
 
 def variants(t):
