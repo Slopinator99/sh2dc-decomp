@@ -1,4 +1,4 @@
-/* func_002A39B8 (src/Event/stage/stg_tgs_trial.c, beta debug symbols, exact) */
+/* EvRoomInit (src/Event/stage/stg_tgs_trial.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shRandF(void);
 void SeCallPos(void);

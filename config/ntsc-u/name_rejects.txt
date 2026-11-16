@@ -7,3 +7,11 @@
 0x002A6320 EvProgHoleTo7thLayer    library code in the ee-gcc region (calls 002A58F8/002A5A68/002AB1C8), not an event
 0x002A69D8 EvProgGetShotgun        library table lookup (index < 10 into D_003B0870) in the ee-gcc region, not an event
 0x002A6CC8 EvCharaDataClear        ee-gcc ldl/sdl struct copy from D_003B0908 in the library region, not an event
+0x002A7678 EvAllTimeFunc           SDK library block after newlib/libm (0x2A3000-0x2B2000), not an event
+0x002AA5D0 EvAllTimeFunc           SDK library block (library bss 0x01F1DDD0), not an event
+0x002AB290 EvProgEnemyLoadWestTownInit  SDK library block (library bss 0x01F1E1xx), not an event
+0x002AF118 EvProgSubCaseDraw       SDK library block (library bss 0x01F1FC00), not an event
+0x002B0178 EvAllTimeFunc           SDK library block (library bss 0x01F20F80), not an event
+0x002B1130 EvCharaDataClear        SDK library block (calls 002A9430/002A94A0), not an event
+0x002B1530 EvStageInit             SDK kernel-library code (contains a syscall), not an event
+0x002B1580 EvProgUseDryCell        SDK library code called from 002B1530, not an event
