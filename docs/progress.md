@@ -857,3 +857,32 @@ near-match.
   `build/_hm/func_002A3EE8.c`, `func_002A1A78.c` and `func_002A35E8.c`. `_strtod_r`'s extra nops before far backward
   branches probably come from the same assembler. Matching them needs a pass that reproduces the original assembler's
   nop rules on gcc's `.s` before assembling.
+
+## `tools/eegcc.py --orig-nops` (2026-11-16)
+
+The float libm functions are built by the original toolchain with two R5900 habits that our ee-gcc and gas lack.
+
+- **Coprocessor delay before a branch block (assembler).** After `mfc1`/`cfc1`/`c.cond.s`, the original keeps one nop
+  when the next code is a `.set noreorder` branch block, even with a label in between. It does not keep one before an
+  ALU use, and never for load delays.
+  - `tools/eegcc.py` wraps ee-gcc. With `--orig-nops` on the CC line it compiles to `.s`, puts a real `nop` right after
+    such an instruction (before any label), and assembles.
+  - Use it with `-Wa,-mips4`, which drops our gas's other cop1 nops:
+    `/* CC: ee-gcc -O2 -G0 -Wa,-mips4 --orig-nops */`.
+  - Without the flag the wrapper is a plain passthrough. The Makefile, `permute.py` (vdbg/verify) and `diff_func.py`
+    call it.
+  - Check: the 8 float functions that already matched still match with the flag on.
+- **`div.s` template (compiler).** Every `div.s` is preceded by two nops and is never put in a delay slot, so the
+  compiler emitted it as a three-instruction pattern.
+  - A function with a single division matches with an inline-asm stand-in,
+    `#define FDIV(a,b) ({ float __q; __asm__ ("nop\n\tnop\n\tdiv.s\t%0,%1,%2" : "=f" (__q) : "f" (a), "f" (b)); __q; })`.
+    That covers `sqrtf` and `fmodf`, both of which divide only in the NaN case.
+  - With several divisions, gcc schedules around the asm differently from a real `div.s`, so the registers and
+    order differ. `asinf` 002A0530, `atanf` 002A3EE8, `acosf` 002A0100, `atan2f` 002A08D0 and `powf` 002A0E08 stay
+    unmatched. The asinf/atanf drafts are in `build/_hm/park_002A0530_asinf.c` and `park_002A3EE8_atanf.c`.
+  - Matching these would need a compiler that knows the template, for example the original Sony ee-gcc build.
+- **Matched with it:** `__ieee754_rem_pio2f` 002A1698 (RODATA 0x3CAD98), `__ieee754_sqrtf` 002A1A78 (older fdlibm
+  form), `__kernel_cosf` 002A2B40, `__kernel_rem_pio2f` 002A2C98 (RODATA 0x3CB2A0), `__kernel_sinf` 002A35E8 and
+  `__ieee754_fmodf` 002A0BB8 (RODATA 0x3CAD00; `one` comes before `Zero[]`).
+- **`_strtod_r`:** its nops sit before far backward branches after `sltu`/`dli`, not after coprocessor ops, so this
+  rule does not cover it. It stays in `src/nonmatching/`.
