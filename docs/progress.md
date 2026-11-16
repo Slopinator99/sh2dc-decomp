@@ -722,7 +722,7 @@ needs an explicit `& 0xFFFFFFFF`.
 ## libgcc and more newlib (2026-11-16)
 
 The block at 0x2BE8D0–0x2C1E30 is gcc 2.9's **libgcc**. It's built with ee-gcc `-O2 -G0` from libgcc2.c and fp-bit.c,
-and 40 of its functions now match from the public source.
+and 39 of its functions now match from the public source.
 
 - **libgcc2.c** uses 32-bit words (`W_TYPE_SIZE` 32), so DImode is two SImode halves. The matched functions are
   `__muldi3` 002BF9E8, `__udivdi3` 002BFA48, `__umoddi3` 002C0018, `__divdi3` 002BE8D0, `__moddi3` 002BF380, and the
