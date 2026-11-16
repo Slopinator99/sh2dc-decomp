@@ -54,6 +54,7 @@ def main():
     for src in [ASM / "text2.s", *sorted((ASM / "data").glob("*.s"))]:
         assemble(src, ROOT / "build/ntsc-u/asmobj" / (src.stem + ".o"))
     matched = {}
+    rodata_mark = {}
     sys.path.insert(0, str(ROOT / "tools"))
     import srcpaths
     src_of = srcpaths.matched()  # scans src/main; computed once (it took ~1.5 s per call)
@@ -62,6 +63,10 @@ def main():
         if not obj.exists():
             sys.exit(f"{obj} missing: run `make build` first")
         matched[int(c.stem[5:], 16)] = (c.stem, obj)
+        # gcc objects whose .rodata (static tables, literals) has no jump table to anchor it name its address
+        m = re.search(r"/\* RODATA: (0x[0-9A-Fa-f]+) \*/", c.read_text(encoding="utf-8", errors="replace")[:4096])
+        if m:
+            rodata_mark[int(c.stem[5:], 16)] = int(m.group(1), 16)
 
     lines = (ASM / "text.s").read_text().split("\n")
     first = next(i for i, l in enumerate(lines) if l.startswith("nonmatching"))
@@ -92,6 +97,8 @@ def main():
         if tables:
             obj = matched[addr][1]
             rodata_at.append((tables[0] - jtbl_offset(obj), obj))
+        elif addr in rodata_mark:
+            rodata_at.append((rodata_mark[addr], matched[addr][1]))
         cut[s] = (e, name)
 
     # build chunks of the remaining asm
