@@ -785,3 +785,22 @@ near-match.
     then `b ret`.
   - Findings from it: `ret0` does not clear `sign` (older Gay code); `s00 = s` is saved before the exponent; `e` is
     `long`, `y` is `ULong` and `z` is `unsigned long`; `HUGE_VAL` is `__infinity` at D_003CA308.
+- **`__svfscanf`** (0029EB00) and **`__sccl`** (0029F608): newlib's revision of 4.4BSD vfscanf.c (~1999–2000).
+  - The format loop is the multibyte-aware one: `wc = *fmt; fmt += nbytes` with a variable `nbytes = 1`. The literal
+    case compares through `lptr` for `nbytes` bytes. gcc leaves `li v0,1; bne v0,v0` for the `nbytes == 1` test.
+  - Declarations follow newlib's order, with `base = 0` and `ccfn = 0` initialised. Declaration order changes register
+    allocation here.
+  - `%X` and `%E`/`%F` do not set LONG. Pushed-back characters are plain `char`, not `u_char`.
+  - Results are stored through named pointers (`sp`/`ip`/`lp`/`dp`/`ldp`/`flp`), with a separate LONGDBL branch for
+    floats.
+  - The float scanner uses the same `--width > sizeof buf - 2; width++` clamp as the integer one.
+  - Callees: `strtol` 0029CCD8 and `strtoul` 0029CF30 (by pointer), `atof` 00295068, `fread`, `__srefill`, `ungetc`.
+  - Its `.rodata` (basefix at 0x3CA620, then four jump tables) is placed by the link.py offset.
+- **`_malloc_r`** (00297B88) matches with three configuration points:
+  - `MALLOC_ALIGNMENT` 16, which steps an extra bin while below `MAX_SMALLBIN`;
+  - no "also scan the next bin" step for small requests;
+  - `long_sub_size_t(x, y)` as `sizeof (long) > sizeof (INTERNAL_SIZE_T) && x < y ? -(long)(y - x) : (long)(x - y)`,
+    because `long` is wider than `size_t` on the EE. The last one is what kept it 0x80 bytes short.
+- **`dpmul`** (002C0A28) needs fp-bit.c's mask spelling in the 64×64→128 product:
+  `(ps_hh__ << 32) & 0xffffffff00000000LL` and `((ps_hh__ >> 32) & 0xffffffffL)`. The 64-bit mask kept in a register is
+  the frame difference.
