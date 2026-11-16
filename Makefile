@@ -68,7 +68,7 @@ build/ntsc-u/src/%.o: src/%.c
 	@if head -1 $< | grep -q '^/\* CC: ee-gcc'; then \
 	  opt=$$(sed -n '1s|^/\* CC: ee-gcc \(.*\) \*/.*|\1|p' $<); \
 	  echo "ee-gcc $$opt $<"; t=$$(mktemp -d); cp $< $$t/in.c; \
-	  $(abspath $(EEGCC)) $$opt -c $$t/in.c -o $$t/in.o && cp $$t/in.o $@ && rm -rf $$t || exit 1; \
+	  python3 $(abspath $(TOOLS)/eegcc.py) $$opt -c $$t/in.c -o $$t/in.o && cp $$t/in.o $@ && rm -rf $$t || exit 1; \
 	else \
 	  opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
 	  echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $(MWCC) $$opt $(CC_FLAGS) -c $< -o $@; \

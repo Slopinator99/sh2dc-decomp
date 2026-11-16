@@ -53,7 +53,8 @@ def compile_src(text, flag, tmp):
     if o.exists():
         o.unlink()
     if flag.startswith("gcc:"):
-        subprocess.run([GCC, *flag[4:].split(), "-c", str(c), "-o", str(o)], capture_output=True)
+        subprocess.run([sys.executable, str(ROOT / "tools/eegcc.py"), *flag[4:].split(), "-c", str(c), "-o", str(o)],
+                       capture_output=True)
         return o if o.exists() else None
     subprocess.run(["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", flag, "-sym=on,elf",
                     "-sdatathreshold", "0", "-str", "readonly", "-enum", "min", "-d", "DEBUG", "-cwd", "source",

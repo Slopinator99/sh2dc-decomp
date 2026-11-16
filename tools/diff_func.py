@@ -52,7 +52,7 @@ def main():
     if g:
         c = tmp / "in.c"
         c.write_text(src.read_text())
-        env_cmd = [ROOT / "tools/ee-gcc/ee-gcc2.9-991111/bin/ee-gcc", *g.group(1).split(), "-c", c, "-o", obj]
+        env_cmd = [sys.executable, ROOT / "tools/eegcc.py", *g.group(1).split(), "-c", c, "-o", obj]
     rc, out = sh(env_cmd)
     if rc:
         sys.exit(out)
