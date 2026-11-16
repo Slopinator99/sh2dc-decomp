@@ -12,34 +12,43 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001D1100();
-M2C_UNK func_00237A80();
-M2C_UNK func_00237AB0();
-M2C_UNK func_00237B10();
-extern s8 *D_011F3300;
+typedef union {
+    s8 b[1];
+    struct {
+        u8 pad0[0x2B50C];
+        s8 answer;    /* 0x2B50C */
+    } s;
+} MCWork;
+extern MCWork *D_011F3300;
+s32 func_001D1100(s32, u64);
+void func_00237A80(void);
+void func_00237AB0(void);
+void func_00237B10(void);
 
-s8 func_002333B0(void) {
-    s8 temp_s0;
+/* mcTellYesNo (src/MC/mc_menu.c) */
+s32 func_002333B0(void) {
+    s32 r;
+    s32 o;
 
-    if (func_001D1100(0, 0x02200200) != 0) {
+    if (func_001D1100(0, 0x2200200)) {
         func_00237A80();
-        M2C_FIELD(D_011F3300, s8 *, 0x2B50C) = 1;
+        D_011F3300->s.answer = 1;
         return 0;
     }
-    if (func_001D1100(0, 0x01100100) != 0) {
+    if (func_001D1100(0, 0x1100100)) {
         func_00237A80();
-        M2C_FIELD(D_011F3300, s8 *, 0x2B50C) = 2;
+        D_011F3300->s.answer = 2;
         return 0;
     }
-    if (func_001D1100(0, 0x100000 << 0x20) != 0) {
-        temp_s0 = M2C_FIELD(D_011F3300, s8 *, 0x2B50C);
+    if (func_001D1100(0, 0x10000000000000ULL)) {
+        r = D_011F3300->b[o = 0x2B50C];
         func_00237AB0();
-        M2C_FIELD(D_011F3300, s8 *, 0x2B50C) = 0;
-        return temp_s0;
+        D_011F3300->s.answer = 0;
+        return r;
     }
-    if (func_001D1100(0, 0x200000 << 0x20) != 0) {
+    if (func_001D1100(0, 0x20000000000000ULL)) {
         func_00237B10();
-        M2C_FIELD(D_011F3300, s8 *, 0x2B50C) = 0;
+        D_011F3300->s.answer = 0;
         return 2;
     }
     return 0;
