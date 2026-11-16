@@ -12,23 +12,19 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_1BDA30();
+
+
+s32 func_1BDA30(void);
 
 void func_01F26570(void) {
-    s8 *var_a1;
+    s8 *p;
 
-    if (((*(volatile s32 *)0x011377EC >> 0x19) & 1) || (func_1BDA30() == 0x5B)) {
-        var_a1 = (signed char *)(*(volatile s32 *)0x406594);
-loop_6:
-        if (var_a1 == NULL) {
-
-        } else {
-            if (M2C_FIELD(var_a1, s16 *, 0x10) == 0x517) {
-                M2C_FIELD(var_a1, s32 *, 4) = M2C_FIELD(var_a1, s32 *, 4) & ~0x10;
+    if (((*(u32 *)0x011377EC >> 25) & 1) || func_1BDA30() == 0x5B) {
+        for (p = *(s8 **)0x00406594; p != NULL; p = *(s8 **)(p + 0x1DC)) {
+            if (*(s16 *)(p + 0x10) == 0x517) {
+                *(s32 *)(p + 4) &= ~0x10;
                 return;
             }
-            var_a1 = M2C_FIELD(var_a1, s8 **, 0x1DC);
-            goto loop_6;
         }
     }
 }
