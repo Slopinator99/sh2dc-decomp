@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,13 +13,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-int func_198B10(int sd_no, float volume, float* pos, int status);
-extern long long D_01F271D0;
 
-s32 func_01F25F30(void) {
-    f32 sp10;
+void func_1B7130();
+void func_1B71B0();
+typedef struct { s32 a; s32 pad[3]; } Req;
 
-    sp10 = D_01F271D0;
-    func_198B10(0x428D, 1.0f, &sp10, 4);
-    return 1;
+void func_01F26330(void) {
+    Req r;
+
+    r.a = 0;
+    func_1B7130(&r, 3, ((*(volatile u32 *)0x011377B0 >> 24) & 1) ? -1 : 0);
+    func_1B71B0(&r);
 }
