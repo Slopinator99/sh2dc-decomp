@@ -12,12 +12,13 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_1B5980();
-extern long long D_01F2C5D0;
+typedef struct { __int128 v; } Q16;
+void func_1B5980(s32, s32, s32, s32, Q16 *, s32);
+extern Q16 D_01F259E0;
 
-void func_01F26670(void) {
-    long long sp10;
+void func_01F25500(void) {
+    Q16 q;
 
-    sp10 = D_01F2C5D0;
-    func_1B5980(0x1A, 0x13, 0x4076, 0);
+    q = D_01F259E0;
+    func_1B5980(0x19, 3, 0x4270, 0, &q, 0x1);
 }
