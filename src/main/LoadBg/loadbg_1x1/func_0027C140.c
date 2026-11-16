@@ -14,32 +14,33 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 s32 func_001BAAB0();
 s8 *func_001E9930(s32, s32);
-extern s32 D_003996E0;
+typedef struct {
+    s32 id;
+    u8 pad[0x28];
+    s32 tbl[4];   /* 0x2C */
+} Bg1x1Work;
+extern Bg1x1Work D_003996E0;
 
 s32 func_0027C140(void) {
-    s32 temp_a1;
-    s32 temp_s1;
-    s32 var_s2;
-    s32 var_v0;
+    Bg1x1Work *b;
+    s32 id;
+    s32 i;
+    s32 v;
 
-    temp_s1 = D_003996E0;
-    if (func_001BAAB0(D_003996E0) != 0) {
-        return M2C_FIELD(func_001E9930(temp_s1 & 0xFF, 1), s32 *, 0x10);
+    b = &D_003996E0;
+    id = D_003996E0.id;
+    if (func_001BAAB0(id) != 0) {
+        return *(s32 *)(func_001E9930(id & 0xFF, 1) + 0x10);
     }
-    var_v0 = 0;
-    var_s2 = 0;
-loop_6:
-    if (var_s2 >= 4) {
-
-    } else {
-        temp_a1 = M2C_FIELD(&(&D_003996E0)[var_s2], s32 *, 0x2C);
-        if (temp_a1 != 0) {
-            var_v0 = M2C_FIELD(func_001E9930(temp_s1 & 0xFF, temp_a1), s32 *, 0x10);
-            if (var_v0 == 0) {
-                var_s2 += 1;
-                goto loop_6;
-            }
+    v = 0;
+    for (i = 0; i < 4; i++) {
+        if (b->tbl[i] == 0) {
+            break;
+        }
+        v = *(s32 *)(func_001E9930(id & 0xFF, b->tbl[i]) + 0x10);
+        if (v != 0) {
+            break;
         }
     }
-    return var_v0;
+    return v;
 }
