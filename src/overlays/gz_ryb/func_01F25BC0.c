@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,19 +13,20 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_1B7130();
-M2C_UNK func_1B71B0();
-s32 func_1B8E10();
 
-void func_01F25E60(void) {
-    s32 sp10;
+s32 func_1BDA30(void);
+void func_1B7130();
+void func_1B71B0();
+typedef struct { s32 a; s32 pad[3]; } Req;
 
-    sp10 = 0;
-    if (func_1B8E10() != 7) {
-        if ((*(volatile s32 *)0x011377B8 >> 0x1F) & 1) {
-            func_1B7130(&sp10, 0x2E, 2);
-        }
-        func_1B7130(&sp10, 0x2E, 1);
+void func_01F25BC0(void) {
+    Req r;
+
+    r.a = 0;
+    if (((*(volatile s32 *)0x01101BA4 >> 6) & 1) && func_1BDA30() == 0x56) {
+        func_1B7130(&r, 0x37, 0);
+    } else {
+        func_1B7130(&r, 0x37, -1);
     }
-    func_1B71B0(&sp10);
+    func_1B71B0(&r);
 }
