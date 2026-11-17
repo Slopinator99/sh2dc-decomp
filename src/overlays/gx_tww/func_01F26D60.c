@@ -1,0 +1,91 @@
+/* CFLAGS: -O1,p */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
+typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
+#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
+#define M2C_BITWISE(t, e) ((t)(e))
+#define M2C_ERROR(d) (0)
+#define M2C_SYNC() (0)
+#define M2C_BREAK() (0)
+#define M2C_TRAP_IF(c) (0)
+#define M2C_MEMCPY_ALIGNED memcpy
+#define M2C_MEMCPY_UNALIGNED memcpy
+#define M2C_STRUCT_COPY memcpy
+#define NULL ((void *)0)
+#pragma opt_common_subs on
+
+extern volatile s32 D_1137718;
+extern volatile s32 D_1137720;
+extern volatile s32 D_3FF780;
+#define PL D_3FF780
+#define ST(n) D_1137720 = (n); D_1137718 = 0
+int func_198B10(int sd_no, float volume, float *pos, int status);
+void func_11FF20();
+s32 func_1B57F0();
+extern volatile u32 D_11377B0;
+extern s32 D_01F2EA28;
+extern s32 D_01F2E2E4;
+extern s32 D_01F2E2E0;
+extern s32 D_01F2DEC0;
+void func_243010(void);
+void func_2069C0(void);
+s32 func_285840(void);
+s32 func_1C6B10(s32, s32);
+void func_206980(void);
+void func_285870(void);
+void func_221EC0(s32 *);
+void func_11FEC0();
+s32 func_11ED60(s32, s32);
+void func_1D9AD0();
+void func_1D16A0(s32, s32, s32);
+s32 func_1BACC0(s32 *);
+void func_2219D0();
+void func_120EC0(void);
+void func_120F60(void);
+void func_19CED0(s32);
+
+s32 func_01F26D60(void) {
+    s32 temp_v1;
+
+    func_243010();
+    temp_v1 = D_1137720;
+    switch (temp_v1) {
+    case 0:
+        func_2069C0();
+        if (func_285840() == 0) {
+            break;
+        }
+        ST(6);
+    case 6:
+        if (func_1C6B10(1, -1) < 0) {
+            break;
+        }
+        func_206980();
+        func_285870();
+        func_221EC0(&D_01F2DEC0);
+        func_11FEC0(PL, 1);
+        func_11FEC0(func_11ED60(0x105, 0), 1);
+        func_1D9AD0(2);
+        D_01F2E2E4 = D_01F2EA28;
+        func_1D16A0(0, 0x410, 0);
+        ST(0x16);
+    case 0x16:
+        if (func_1BACC0(&D_01F2E2E0) != 0) {
+            ST(0xD);
+        }
+        break;
+    case 0xD:
+        func_2219D0(0x102);
+        func_2219D0(0x106);
+        func_11FEC0(PL, 0);
+        func_120EC0();
+        func_11FEC0(func_11ED60(0x105, 0), 0);
+        func_120F60();
+        func_1D9AD0(0xF);
+        func_19CED0(1);
+        D_11377B0 &= ~0x8000;
+        return 1;
+    }
+    return 0;
+}
