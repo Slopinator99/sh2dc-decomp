@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 318 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 339 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -953,6 +953,10 @@ Overlays went from 283 to 318 of 718 functions. Every changed overlay was checke
   - `typedef struct { __int128 v; } Q16;` with `q = D; f(..., &q, ...)` covers the 19-function `func_1B5980` family.
   - When the original builds the copy directly in the argument register, write
     `{ Q16 *src = &D; Q16 *pq = &q; *pq = *src; f(..., pq, ...); }`.
+- **Float argument order:** when the original sets f12 before an integer or pointer argument, declare the float
+  earlier in the prototype (for example `void func_198B10(s32, f32, void *, s32);`); it still goes in f12.
+- **Small helpers:** `x ? 1 : 0` on a shifted flag gives the `addiu a2,1; movz a2,zero,v0` pair. Overlay functions
+  are tested with `tools/diff_func.py` like main ones (only relocations differ), then proven with `link_overlay.py`.
 - **Constants shared through a register** (0x10000000 used for both `|4` and plain stores, 0x70000000 for two end
   tags) need a local.
 - **Copies across overlays:**
@@ -962,6 +966,10 @@ Overlays went from 283 to 318 of 718 functions. Every changed overlay was checke
     negative-offset form), `D_` symbols and call targets line by line from the two asm listings. Patch any differing
     room id by hand.
 - **Parked:**
+  - gx_awx 01F272A0: an empty 8-case switch through a jump table; not tried.
+  - gx_twe 01F27A20 / 01F275C0: an a2 constant is shared (CSE) differently; permuter best score 24.
+  - gy_hxe 01F25670: t1 holds a copy of a1 in the original.
+  - gz_emr 01F260D0: a pointer kept in s1.
   - gz_emr 01F268C0: the compared global lands in f16 in the original.
   - gz_emr 01F25D60: one stray nop. `asm { nop }` reserves `$at` and breaks every absolute access, so the usual
     stray-nop recipe does not work in this addressing style.
