@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 431 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 435 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -978,6 +978,11 @@ Overlays went from 283 to 431 of 718 functions. Every changed overlay was checke
     state machines that start with `func_25D940` (the same applies to `func_221290(&D, *(s32 *)X)`). A variadic
     prototype does not help. The ones that load a scene twice use
     `*(u8 **)X = D_127AA80 + ((func_25D8D0(&D) + 0x7FF) & ~0x7FF); b = *(u8 **)X; func_25D940(&D2, b);`.
+- **More argument-order fixes with locals:** a double argument (`func_21D800(&D, 0, 1.0)`, a2 set first) matches
+  with `d = 1.0; func_21D800(&D, 0, d);` (gx_aew 01F25500). Use a separate local for each such address: reusing `b`
+  for a later call merges them into one register (gy_hyb 01F25500 needed `d = &D_01F26400`).
+- **Open:** repeated `func_1D8F40(id, 0, pa, pa, 0)` calls where the original rematerializes `&a` into a2 after a0/a1
+  and copies it to a3 (gx_xhv 01F25500, gx_awx 01F26910); our build keeps `pa` in an s-register or computes it first.
 - **Dispatch-constant reuse is not a goto chain either:** rewriting gx_obs 01F25AD0 as `if (s == K) goto ...` keeps
   the same register difference.
 - **diff filter caveat:** the quick `grep -v ',0$'` relocation filter also hides argument-order differences
