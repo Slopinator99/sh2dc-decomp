@@ -1099,6 +1099,15 @@ Overlays went from 283 to 522 of 718 functions. Every changed overlay was checke
     01F25F00); a constant used by both a compare and the next subtraction needs a local without CSE.
   - `andi v0,v0,0xF0` straight after a call returning `u8` needs the prototype to return `s32`.
   - GS packet builders (gx_toi 01F25E90, gz_rzf 01F26D60) are skipped for now.
+- **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
+  first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
+  typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
+  assignments) and sweeps CSE on/off, volatile/plain, `-O1,p`/`-O2,p`, `asm { nop }` placements and a short permuter
+  run. A zero score is installed, linked with `tools/link_overlay.py` (missing symbols added) and, with `--commit`,
+  committed locally; anything else is rolled back and kept in `build/_ovauto/` with its score. Summary:
+  `build/_ovauto/summary.txt`. On functions already matched by hand it reproduced 8 of 22; a 24-minute test run
+  matched gy_hyf 01F25E20 (parked by hand) and gy_hzf 01F28650. Usage:
+  `wsl -d Ubuntu-24.04 -- bash -c "cd <repo> && python3 tools/ov_auto.py --commit --hours 8"`.
 - `build/_w/rw/inst.sh OVL FN "msg"` (git-ignored) installs a draft, links the overlay, appends any undefined `D_`
   symbol to `config/ntsc-u/overlay_syms.txt` and commits only on a byte-identical link. `build/_w/rw/cnt.sh` counts
   real diff lines and reports compile errors instead of 0.

@@ -154,6 +154,23 @@ Replace one subsystem at a time, in this order (each one is independently testab
 Only after the faithful port runs: widescreen, resolution, frame pacing, controller remapping, bug fixes behind
 options that can be turned off.
 
+## Phase 6: open-source the engine (SH2, then SH3)
+
+Goal: publish the engine as an open-source project that runs Silent Hill 2, and later Silent Hill 3, from the user's
+own discs. No game data is ever part of it.
+
+- **Engine/game split:** separate what is engine (task manager, heap, file and archive loading, renderer interface,
+  sound, input, save, collision, camera) from what is SH2 content logic (events, enemies, rooms, overlays). The
+  engine part becomes the open-source core; game-specific code sits on top of it as a module.
+- **Asset loading only from user discs:** the engine reads the user's own ISO or extracted files. Nothing from the
+  discs ships, as now (CLAUDE.md ground rules).
+- **SH3:** check how much of the SH3 executable shares this engine (same source directories and libraries in the
+  symbols, matching function bodies). Do not assume it until it is measured. If the overlap is large, SH3 becomes a
+  second game module on the same engine, decompiled with the same tooling and recipes.
+- **Prerequisite:** the legal question below is settled first. Publishing source derived from Konami's code is the
+  step this phase depends on; the decision and its basis get written down here before anything is published.
+- **Licence and repository:** choose the licence and where it is hosted at the same time as the legal decision.
+
 ## Risks and constraints
 
 - **Legal:** the C is derived from Konami's code. The repo stays local; users supply their own disc. Never commit or
@@ -172,3 +189,4 @@ options that can be turned off.
 3. Run the pattern sweeps and the permuter between links; hand-match M1/M2's large functions alongside.
 4. Settle the pure-vs-hybrid decision.
 5. Start C-defined data for M1/M2 files, so those files no longer depend on asm.
+6. Longer term: open-source the engine for SH2 and SH3 (Phase 6), once the legal question is settled.
