@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 430 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 431 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
