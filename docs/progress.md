@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 377 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 393 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -965,6 +965,18 @@ Overlays went from 283 to 377 of 718 functions. Every changed overlay was checke
   swap registers.
 - **`switch` with `default`:** `beq x, K, case; b default` after a single compare is `switch (x) { case K: ...;
   break; default: ...; }` (gz_rzf 01F26C40). `slti at` comes from `<=`, `slti v1` from `<` in the same chain.
+- **Argument evaluation order (main open blocker).** With a prototype, our mwcc sets up two-instruction arguments
+  (symbol addresses, float constants) first, in declaration order, then the one-instruction ones. A K&R call
+  evaluates strictly left to right, but promotes floats to double. The original sets up some prototyped calls strictly
+  left to right (`f12, a0, a1=&D, a2`), and no prototype order, array/absolute address or flag set (`-O0`..`-O4`,
+  `,s`, `-opt nopeephole`) reproduces it. Affected: gx_fst 01F26720, gx_xap 01F25530, gx_xmy 01F26330, gy_dlz 01F256D0,
+  gy_psb 01F25BF0, gx_aey 01F28150, gx_twe 01F28330 (`func_198B10`/`func_1A4BE0`), and gy_hxw 01F25500 / gz_erc 01F25B50,
+  where `func_25D940(&D_3D..., &D_127AA80)` sets a1 first.
+- **Switch dispatch constants reused.** In gy_hzf 01F25EF0/01F26040, gx_obs 01F25AD0/01F25C50 and gy_hyf 01F25E20 the
+  original keeps a case constant from the dispatch compare in a register and reuses it in a case body (`sw v1` of the
+  0x1C state, a1 = 1 as a call argument), with the switch value moved to a0. Our build rematerializes the constant.
+- **Unfolded float constants:** `800.0f * 800.0f` is folded by our mwcc; gx_twe 01F28330 multiplies at run time, which
+  `r = 800.0f; r = r * r;` reproduces.
 - **Constants shared through a register** (0x10000000 used for both `|4` and plain stores, 0x70000000 for two end
   tags) need a local.
 - **Copies across overlays:**
