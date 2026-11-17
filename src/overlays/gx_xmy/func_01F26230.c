@@ -13,30 +13,31 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_1B8E10();
-M2C_UNK func_1BDA40();
-M2C_UNK func_21F810();
+
+s32 func_1B8E10(void);
+void func_21F810();
 s32 func_2215F0();
-extern M2C_UNK D_01F271F0;
-extern M2C_UNK D_3D4080;
-extern M2C_UNK D_3D4098;
+void func_1BDA40(s32, s32, s32, f32);
+extern s32 D_01F271F0;
+extern s32 D_3D4080;
+extern s32 D_3D4098;
 
 void func_01F26230(void) {
-    s32 temp_v0;
-    u32 temp_a0;
+    s32 v;
+    u32 f;
 
-    temp_v0 = func_1B8E10();
-    if ((temp_v0 == 0xCD) && !((*(volatile s32 *)0x01137808 >> 7) & 1)) {
+    v = func_1B8E10();
+    if (v == 0xCD && !((*(volatile u32 *)0x01137808 >> 7) & 1)) {
         func_21F810(&D_01F271F0, 0);
-        if (!((*(volatile s32 *)0x01137800 >> 0x1F) & 1)) {
-            *(volatile s32 *)0x01F27298 = func_2215F0(&D_3D4080, 0x200);
+        if (!((*(volatile u32 *)0x01137800 >> 31) & 1)) {
+            *(s32 *)0x01F27298 = func_2215F0(&D_3D4080, 0x200);
         }
-        *(volatile s32 *)0x01F27290 = func_2215F0(&D_3D4098, 0x200);
-    } else if (temp_v0 == 0xC7) {
-        func_1BDA40(0, 0, 0, 0);
+        *(s32 *)0x01F27290 = func_2215F0(&D_3D4098, 0x200);
+    } else if (v == 0xC7) {
+        func_1BDA40(0, 0, 0, 0.0f);
     }
-    temp_a0 = *(volatile s32 *)0x01137808;
-    if ((temp_a0 >> 7) & 1) {
-        *(volatile s32 *)0x01137808 = temp_a0 & ~0x40;
+    f = *(volatile u32 *)0x01137808;
+    if ((f >> 7) & 1) {
+        *(volatile u32 *)0x01137808 = f & ~0x40;
     }
 }
