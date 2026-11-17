@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 522 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 537 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -1099,6 +1099,15 @@ Overlays went from 283 to 522 of 718 functions. Every changed overlay was checke
     01F25F00); a constant used by both a compare and the next subtraction needs a local without CSE.
   - `andi v0,v0,0xF0` straight after a call returning `u8` needs the prototype to return `s32`.
   - GS packet builders (gx_toi 01F25E90, gz_rzf 01F26D60) are skipped for now.
+- **Solved: the f16 compare.** The value the original keeps in f16 is the **fifth float argument** of a local
+  interpolation helper, `f32 h(f32 a, f32 b, f32 c, f32 d, f32 x) { return b + (a - b) * (x - d) / (c - d); }`
+  (one per overlay). The caller loads the global into a local, compares it against the range bounds and passes it as
+  `x`; mwcc then allocates it straight into its argument register f16 for the whole test. When the range bound is also
+  the helper's `d` argument, a shared local puts it in f15 (gx_twe 01F28F90). A constant loaded before the global
+  needs its own local assigned first (gx_aey 01F29410). Matched: gz_emr 01F268C0 and its copies gz_erb 01F26900,
+  gz_erc 01F269F0, gz_esu 01F270C0, gy_hrf 01F26AF0, gx_twe 01F28F90, gz_lrn 01F27110, gx_aey 01F29410, gy_dlz
+  01F278F0, gy_psb 01F260D0, gy_dly 01F25800, gz_lrw 01F28530, gz_lre 01F26A40. Not reproducible: gx_fst 01F27110
+  keeps f2-f4/f16 live across calls to the helper, which needs the callee in the same object (the known blocker).
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
