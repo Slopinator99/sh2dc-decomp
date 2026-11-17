@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-f32 func_206960();
 
-s32 func_01F26230(f32 fparg0) {
-    f32 temp_f1;
+f32 func_206960(void);
 
-    temp_f1 = *(volatile s32 *)0x01137700 + (func_206960() / fparg0);
-    *(volatile s32 *)0x01137700 = temp_f1;
-    if (temp_f1 < 1.0f) {
+s32 func_01F26230(f32 d) {
+    f32 v;
+
+    v = (*(volatile f32 *)0x01137700 += func_206960() / d);
+    if (v < 1.0f) {
         return 0;
     }
-    *(volatile s32 *)0x01137700 = 0.0f;
-    *(volatile s32 *)0x01137720 = *(volatile s32 *)0x01137720 + 1;
+    *(volatile s32 *)0x01137700 = 0;
+    (*(volatile s32 *)0x01137720)++;
     return 1;
 }
