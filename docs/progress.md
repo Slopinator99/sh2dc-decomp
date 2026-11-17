@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 368 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 377 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -963,6 +963,8 @@ Overlays went from 283 to 368 of 718 functions. Every changed overlay was checke
 - **Register choice through declaration order:** in gx_aey 01F292E0 the `0x90000` base, the compared constant and
   the loaded word had to be three locals declared as `hi, k, w` (`k = hi | 0x32; if (w == k)`); the other five orders
   swap registers.
+- **`switch` with `default`:** `beq x, K, case; b default` after a single compare is `switch (x) { case K: ...;
+  break; default: ...; }` (gz_rzf 01F26C40). `slti at` comes from `<=`, `slti v1` from `<` in the same chain.
 - **Constants shared through a register** (0x10000000 used for both `|4` and plain stores, 0x70000000 for two end
   tags) need a local.
 - **Copies across overlays:**
@@ -972,10 +974,13 @@ Overlays went from 283 to 368 of 718 functions. Every changed overlay was checke
     negative-offset form), `D_` symbols and call targets line by line from the two asm listings. Patch any differing
     room id by hand.
 - **Parked:**
-  - gx_fst 01F26720 and gx_xap 01F25530: mwcc computes the `&D_01F27D10` argument before `a0`, the original after it; an absolute
+  - gx_fst 01F26720, gx_xap 01F25530 and gx_xmy 01F26330: mwcc computes the `&D_01F27D10` argument before `a0`, the original after it; an absolute
     address fixes the order but gives `ori` instead of `addiu`; passing an array name does not help.
   - gx_aey 01F29410, gy_hrf 01F26AF0: the f16 compare. gy_hzb 01F25E40: a stray nop before a case label.
   - gx_twe 01F28F90, gz_erb 01F26900: the f16/f15 compare registers, as in gz_emr 01F268C0.
+  - gy_hyf 01F25E20: the first case constant (0xD) sits in a1 in the original; the identical gz_rxb state machines
+    use v0 and match.
+  - gx_aee 01F25F40: the first float compare has its two registers swapped (f0/f1); four forms tried.
   - gx_thv 01F25C50: one stray nop after the last call; otherwise matching.
   - gz_ryb 01F25C50: two `||` chains whose branches the original does not thread (`beq ...; b end`); five forms tried.
   - gx_awx 01F272A0: an empty 8-case switch through a jump table; not tried.
