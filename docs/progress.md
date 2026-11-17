@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 435 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 444 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -983,6 +983,21 @@ Overlays went from 283 to 435 of 718 functions. Every changed overlay was checke
   for a later call merges them into one register (gy_hyb 01F25500 needed `d = &D_01F26400`).
 - **Open:** repeated `func_1D8F40(id, 0, pa, pa, 0)` calls where the original rematerializes `&a` into a2 after a0/a1
   and copies it to a3 (gx_xhv 01F25500, gx_awx 01F26910); our build keeps `pa` in an s-register or computes it first.
+- **Solved: dispatch-constant reuse = symbols + `#pragma opt_common_subs on`.** The original overlays reach main
+  globals through relocated symbols and were built with common-subexpression elimination. Declaring the globals as
+  `extern volatile s32 D_1137720;` (etc.) and adding `#pragma opt_common_subs on` after the header reproduces the
+  case constants kept in registers (and the switch value in a0). With absolute-address casts the same pragma makes
+  mwcc cache the address itself in an s-register, which is why neither change alone worked.
+  - `config/ntsc-u/overlay_syms.txt` (read only by `tools/link_overlay.py`) defines `D_<addr>` for every
+    main-range address used in the overlay asm, plus overlay-area addresses that C code names (append those by hand).
+  - `build/_w/tosym.py` rewrites a draft from `*(volatile T *)0x0XXXXXXX` to symbols and adds the pragma.
+  - Matched this way: gx_obs 01F25AD0/01F25C50, gy_hzf 01F25EF0/01F26040, gx_twe 01F25DD0, gz_edg 01F25500,
+    gz_lak 01F258A0, gz_lrn 01F26150. Overlay-local addresses that get reused (0x1F29400 in gz_lrn) also need a
+    symbol, declared `s32` and cast at use, or CSE caches their address too.
+  - Float-to-int conversions need `#pragma fast_fptosi on` (as in main), otherwise mwcc calls `fptosi`.
+  - Still open with this style: gy_hyf 01F25E20 (0xD in a1), gy_hbb 01F26D10 (stray nop before the case 0xD label;
+    the similar gy_hzf functions match). The older parked drafts (gx_aee 01F25F40, gx_thv, gz_ryb 01F25C50, gx_aey
+    01F27840, gx_xhv 01F25500) get worse when converted mechanically and need a fresh look in this style.
 - **Dispatch-constant reuse is not a goto chain either:** rewriting gx_obs 01F25AD0 as `if (s == K) goto ...` keeps
   the same register difference.
 - **diff filter caveat:** the quick `grep -v ',0$'` relocation filter also hides argument-order differences
