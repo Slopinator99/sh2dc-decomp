@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 537 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 538 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -1108,6 +1108,9 @@ Overlays went from 283 to 537 of 718 functions. Every changed overlay was checke
   gz_erc 01F269F0, gz_esu 01F270C0, gy_hrf 01F26AF0, gx_twe 01F28F90, gz_lrn 01F27110, gx_aey 01F29410, gy_dlz
   01F278F0, gy_psb 01F260D0, gy_dly 01F25800, gz_lrw 01F28530, gz_lre 01F26A40. Not reproducible: gx_fst 01F27110
   keeps f2-f4/f16 live across calls to the helper, which needs the callee in the same object (the known blocker).
+  The same blocker stops gx_awy 01F25530 (a0/a1 live across the helper call) and gx_thv 01F25D40 (the `i*4` index
+  kept in a0); gx_tww 01F29FD0/01F2A380 have the same call pattern. gx_toi 01F26110 matched (shared locals for the
+  repeated 1.0f, the clamp constant and the byte value 8). gx_twe 01F28820 also uses the inline distance macro.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
