@@ -1019,6 +1019,17 @@ Overlays went from 283 to 452 of 718 functions. Every changed overlay was checke
     way. This does not fix the `func_198B10`/`func_198FA0` group: with `(f32, s32, void *, s32)` the float moves
     first, but the address argument (a1) still comes before the a0 constant. `#pragma scheduling off` changes nothing.
   - Six tracked drafts under `src/overlays_nonmatching/` were stale copies of matched functions and are removed.
+- **Solved: address argument set up before `a0` = a `void *` parameter.** When a prototype declares a pointer
+  parameter as `void *` and the call passes the address of a typed object, mwcc sets up that address (`lui`/`addiu`)
+  before the other arguments. With the parameter typed to match the object (`float *` for `extern f32 D;` passed as
+  `&D`, `s8 *` for an `s8[]`, `s32 *` for `&s32`), the arguments are set up in source order as in the original.
+  Matched this way: gx_fst 01F26720, gx_xmy 01F26450/01F26330, gx_twe 01F28330. About 100 unmatched overlay
+  functions contain the `a0` before `lui v0, %hi(D_...)`/`addiu aN, v0` pattern. The earlier notes that blamed
+  evaluation order, float-first prototypes and scheduling are superseded by this.
+- **Two more forms:** a float compare written as `t = g > h;` reproduces `li v0,1; bc1f; paddub v0,zero` (gz_lak
+  01F26B10), and a call taking only ints and pointers can also be left unprototyped (K&R evaluates left to right).
+- **Diff filter caveat, again:** a filter that drops every line with a branch on both sides hides `bc1t` vs `bc1f`.
+  `build/_w/rw/cnt.py` normalizes only targets and relocations and compares the mnemonics.
 - **Dispatch-constant reuse is not a goto chain either:** rewriting gx_obs 01F25AD0 as `if (s == K) goto ...` keeps
   the same register difference.
 - **diff filter caveat:** the quick `grep -v ',0$'` relocation filter also hides argument-order differences
@@ -1037,8 +1048,7 @@ Overlays went from 283 to 452 of 718 functions. Every changed overlay was checke
     negative-offset form), `D_` symbols and call targets line by line from the two asm listings. Patch any differing
     room id by hand.
 - **Parked:**
-  - gx_fst 01F26720, gx_xap 01F25530 and gx_xmy 01F26330: mwcc computes the `&D_01F27D10` argument before `a0`, the original after it; an absolute
-    address fixes the order but gives `ori` instead of `addiu`; passing an array name does not help.
+  - gx_xap 01F25530: the address argument order (try the typed-pointer fix above).
   - gx_aey 01F29410, gy_hrf 01F26AF0: the f16 compare. gy_hzb 01F25E40: a stray nop before a case label.
   - gx_twe 01F28F90, gz_erb 01F26900: the f16/f15 compare registers, as in gz_emr 01F268C0.
   - gy_hyf 01F25E20: the first case constant (0xD) sits in a1 in the original; the identical gz_rxb state machines
