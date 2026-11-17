@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 424 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 430 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -1003,6 +1003,10 @@ Overlays went from 283 to 424 of 718 functions. Every changed overlay was checke
   - gy_hyf 01F25E20: the first case constant (0xD) sits in a1 in the original; the identical gz_rxb state machines
     use v0 and match.
   - gx_aee 01F25F40: the first float compare has its two registers swapped (f0/f1); four forms tried.
+  - gx_aey 01F27840, gz_lrw 01F26910: a stray nop before a label inside a case body (quick asm listings that drop
+    nops hide it).
+  - gz_edg 01F25500, gz_lak 01F258A0, gx_twe 01F25DD0, gy_hbb 01F26D10: dispatch-constant reuse.
+  - gx_bow 01F25500: not tried yet (large local struct built field by field).
   - gx_thv 01F25C50: one stray nop after the last call; otherwise matching.
   - gz_ryb 01F25C50: two `||` chains whose branches the original does not thread (`beq ...; b end`); five forms tried.
   - gx_awx 01F272A0: an empty 8-case switch through a jump table; not tried.
