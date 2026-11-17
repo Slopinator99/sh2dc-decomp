@@ -160,3 +160,6 @@ D_1236267 = 0x1236267;
 D_123626C = 0x123626C;
 /* Overlay-area addresses that C code names as symbols (not defined by any overlay object). */
 D_01F29400 = 0x1F29400;
+D_01F2C818 = 0x1F2C818;
+D_01F2C828 = 0x1F2C828;
+D_01F2C830 = 0x1F2C830;
