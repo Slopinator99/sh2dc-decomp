@@ -1,0 +1,6 @@
+/* Main-executable globals that overlay C code reads and writes through symbols (overlay link only, see
+   tools/link_overlay.py). The original overlays access these as relocated symbols, which with
+   `#pragma opt_common_subs on` keeps the compiler from caching their addresses in registers. */
+D_1137718 = 0x1137718; /* ev_s_step */
+D_1137720 = 0x1137720;
+D_3FF780 = 0x3FF780;

@@ -91,7 +91,8 @@ def link(name):
     elf, binf = out / "text.elf", out / "text.bin"
     cmd = [f"{BIN}-ld", "-EL", "-T", out / "link.ld"]
     for extra in (f"build/ntsc-u/overlays/{name}_undefined_syms_auto.txt", f"build/ntsc-u/overlays/{name}_undefined_funcs_auto.txt",
-                  "config/ntsc-u/undefined_syms_auto.txt", "config/ntsc-u/manual_syms.txt", "config/ntsc-u/undefined_funcs_auto.txt"):
+                  "config/ntsc-u/undefined_syms_auto.txt", "config/ntsc-u/manual_syms.txt", "config/ntsc-u/undefined_funcs_auto.txt",
+                  "config/ntsc-u/overlay_syms.txt"):
         if (ROOT / extra).exists():
             cmd += ["-T", ROOT / extra]
     run(cmd + ["-o", elf])
