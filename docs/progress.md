@@ -1028,6 +1028,21 @@ Overlays went from 283 to 452 of 718 functions. Every changed overlay was checke
   evaluation order, float-first prototypes and scheduling are superseded by this.
 - **Two more forms:** a float compare written as `t = g > h;` reproduces `li v0,1; bc1f; paddub v0,zero` (gz_lak
   01F26B10), and a call taking only ints and pointers can also be left unprototyped (K&R evaluates left to right).
+- **More recipes from the `func_1A4BE0` trigger functions (gz_lak 01F26C20, gx_tww 01F29DE0/01F29BF0, gx_xtw
+  01F25A00, gz_rbb 01F261B0, gx_ast 01F25C90, gx_tww 01F25500):**
+  - The float argument of `func_1A4BE0` is set up where the prototype puts it: first for `mtc1 zero,$f12` call
+    sites, fifth (`(s32 *, s32, s32 *, s32, f32, s32)`) where the original loads it after the int arguments.
+  - Radius checks square the radius at run time: `r = 600.0f; r = r * r;`.
+  - **Local declaration order picks float registers.** In gx_tww 01F29BF0 only `f32 c, z, dx, dz, r;` (the long-lived
+    locals first) gives the original f1/f2/f3/f4.
+  - A pointer the original keeps (`addiu a0,v1,0x28` for `&p[10]`) needs a pointer local; in gx_xtw 01F25A00 each
+    branch needs its own pair of locals, declared after the shared `p`.
+  - Stack slots follow declaration order: declare locals in the order of their stack offsets.
+  - `(s32)f` before a table lookup: assign the conversion to a local first; a `nop` between the float load and the
+    conversion comes back with `{ f32 g = X; asm { nop } t = g; }`.
+- `build/_w/rw/inst.sh OVL FN "msg"` (git-ignored) installs a draft, links the overlay, appends any undefined `D_`
+  symbol to `config/ntsc-u/overlay_syms.txt` and commits only on a byte-identical link. `build/_w/rw/cnt.sh` counts
+  real diff lines and reports compile errors instead of 0.
 - **Diff filter caveat, again:** a filter that drops every line with a branch on both sides hides `bc1t` vs `bc1f`.
   `build/_w/rw/cnt.py` normalizes only targets and relocations and compares the mnemonics.
 - **Dispatch-constant reuse is not a goto chain either:** rewriting gx_obs 01F25AD0 as `if (s == K) goto ...` keeps
