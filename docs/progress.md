@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 444 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 452 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -995,9 +995,30 @@ Overlays went from 283 to 444 of 718 functions. Every changed overlay was checke
     gz_lak 01F258A0, gz_lrn 01F26150. Overlay-local addresses that get reused (0x1F29400 in gz_lrn) also need a
     symbol, declared `s32` and cast at use, or CSE caches their address too.
   - Float-to-int conversions need `#pragma fast_fptosi on` (as in main), otherwise mwcc calls `fptosi`.
-  - Still open with this style: gy_hyf 01F25E20 (0xD in a1), gy_hbb 01F26D10 (stray nop before the case 0xD label;
-    the similar gy_hzf functions match). The older parked drafts (gx_aee 01F25F40, gx_thv, gz_ryb 01F25C50, gx_aey
-    01F27840, gx_xhv 01F25500) get worse when converted mechanically and need a fresh look in this style.
+  - Still open with this style: gy_hyf 01F25E20 (0xD in a1).
+- **Reworking parked drafts in the symbol style (2026-11-17).** Overlays 444 -> 452 of 718. Matched: gx_thv 01F25C50,
+  gx_aee 01F25F40, gz_emr 01F25D60, gy_hbb 01F26D10, gz_lrw 01F26910, gx_aey 01F27840, gx_twe 01F27A20 and
+  gz_emr 01F260D0.
+  - **Stray nops are solved with symbols + `asm { nop }`.** `asm { nop }` reserves `$at`, which only breaks absolute
+    accesses (`lui at`/`lw x(at)` become `lui/ori`). Through symbols mwcc still uses `$at`, so the usual recipe
+    (an `asm { nop }` at the end of the block before the label) works again. This matched gx_thv, gz_emr 01F25D60,
+    gy_hbb, gz_lrw 01F26910 and gx_aey 01F27840.
+  - **f0/f1 swap on a float compare:** put the load and the constant in separate locals, where the constant's local
+    is one that later holds another load, e.g. `g = X; f = 360.5f; if (g < f) ...` and later `f = X;`. A fresh
+    local for the constant is not enough (gx_aee 01F25F40, gz_emr 01F25D60).
+  - **Overlay-local globals that hold floats and are also cleared with `sw zero`:** declare a union
+    (`extern union { f32 f; s32 i; } D_01F28820;`) so both accesses stay `lui at` + offset (gz_emr 01F260D0).
+    Add the address to `config/ntsc-u/overlay_syms.txt`.
+  - **gz_emr 01F260D0 matches at `-O2,p`, not `-O1,p`.** `tools/link_overlay.py` and `tools/diff_func.py` only read
+    a `/* CFLAGS: ... */` comment on the very first line and otherwise use `-O2,p`, so a draft with a note above the
+    CFLAGS line is silently built at `-O2,p`. Check the first line before trusting a diff.
+  - In the vector setup of gz_lrw 01F26910 the pragma lets `v.f[1] = 3.14159274f;` store through `sp` again; the
+    int-store trick from before CSE was on now goes through the pointer.
+  - **Float arguments are set up first when the prototype lists the float first.** `void func_1BDA40(f32, void *,
+    s32, s32)` makes `mtc1 ... $f12` come before the int arguments, as in the original; registers are the same either
+    way. This does not fix the `func_198B10`/`func_198FA0` group: with `(f32, s32, void *, s32)` the float moves
+    first, but the address argument (a1) still comes before the a0 constant. `#pragma scheduling off` changes nothing.
+  - Six tracked drafts under `src/overlays_nonmatching/` were stale copies of matched functions and are removed.
 - **Dispatch-constant reuse is not a goto chain either:** rewriting gx_obs 01F25AD0 as `if (s == K) goto ...` keeps
   the same register difference.
 - **diff filter caveat:** the quick `grep -v ',0$'` relocation filter also hides argument-order differences
@@ -1022,17 +1043,10 @@ Overlays went from 283 to 444 of 718 functions. Every changed overlay was checke
   - gx_twe 01F28F90, gz_erb 01F26900: the f16/f15 compare registers, as in gz_emr 01F268C0.
   - gy_hyf 01F25E20: the first case constant (0xD) sits in a1 in the original; the identical gz_rxb state machines
     use v0 and match.
-  - gx_aee 01F25F40: the first float compare has its two registers swapped (f0/f1); four forms tried.
-  - gx_aey 01F27840, gz_lrw 01F26910: a stray nop before a label inside a case body (quick asm listings that drop
-    nops hide it).
-  - gz_edg 01F25500, gz_lak 01F258A0, gx_twe 01F25DD0, gy_hbb 01F26D10: dispatch-constant reuse.
   - gx_bow 01F25500: not tried yet (large local struct built field by field).
-  - gx_thv 01F25C50: one stray nop after the last call; otherwise matching.
   - gz_ryb 01F25C50: two `||` chains whose branches the original does not thread (`beq ...; b end`); five forms tried.
   - gx_awx 01F272A0: an empty 8-case switch through a jump table; not tried.
-  - gx_twe 01F27A20 / 01F275C0: an a2 constant is shared (CSE) differently; permuter best score 24.
+  - gx_twe 01F275C0: an a2 constant is shared (CSE) differently (01F27A20 matched with symbols + the pragma).
   - gy_hxe 01F25670: t1 holds a copy of a1 in the original.
-  - gz_emr 01F260D0: a pointer kept in s1.
-  - gz_emr 01F268C0: the compared global lands in f16 in the original.
-  - gz_emr 01F25D60: one stray nop. `asm { nop }` reserves `$at` and breaks every absolute access, so the usual
-    stray-nop recipe does not work in this addressing style.
+  - gz_emr 01F268C0: the compared global lands in f16 in the original; a local, a `register` local, an inline
+    helper and a cast all give f1.
