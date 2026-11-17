@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 357 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 363 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -969,6 +969,9 @@ Overlays went from 283 to 357 of 718 functions. Every changed overlay was checke
     negative-offset form), `D_` symbols and call targets line by line from the two asm listings. Patch any differing
     room id by hand.
 - **Parked:**
+  - gx_fst 01F26720: mwcc computes the `&D_01F27D10` argument before `a0`, the original after it; an absolute
+    address fixes the order but gives `ori` instead of `addiu`.
+  - gx_twe 01F28F90, gz_erb 01F26900: the f16/f15 compare registers, as in gz_emr 01F268C0.
   - gx_thv 01F25C50: one stray nop after the last call; otherwise matching.
   - gz_ryb 01F25C50: two `||` chains whose branches the original does not thread (`beq ...; b end`); five forms tried.
   - gx_awx 01F272A0: an empty 8-case switch through a jump table; not tried.
