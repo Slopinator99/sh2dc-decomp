@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 339 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 357 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -957,6 +957,9 @@ Overlays went from 283 to 339 of 718 functions. Every changed overlay was checke
   earlier in the prototype (for example `void func_198B10(s32, f32, void *, s32);`); it still goes in f12.
 - **Small helpers:** `x ? 1 : 0` on a shifted flag gives the `addiu a2,1; movz a2,zero,v0` pair. Overlay functions
   are tested with `tools/diff_func.py` like main ones (only relocations differ), then proven with `link_overlay.py`.
+- **Branch shapes:** a `beq case; b end` pair right after the call means a one-case `switch (f()) { case N: ... }`,
+  not `if (f() != N) return;`. A `switch` whose `case 0:` shares `default:` still compares 0 first (gz_edb 01F25FC0).
+  An all-zero 16-byte vector built in a3 is `V4 *pv = &v; pv->q.v = 0;` with the float fields stored after it.
 - **Constants shared through a register** (0x10000000 used for both `|4` and plain stores, 0x70000000 for two end
   tags) need a local.
 - **Copies across overlays:**
@@ -966,6 +969,8 @@ Overlays went from 283 to 339 of 718 functions. Every changed overlay was checke
     negative-offset form), `D_` symbols and call targets line by line from the two asm listings. Patch any differing
     room id by hand.
 - **Parked:**
+  - gx_thv 01F25C50: one stray nop after the last call; otherwise matching.
+  - gz_ryb 01F25C50: two `||` chains whose branches the original does not thread (`beq ...; b end`); five forms tried.
   - gx_awx 01F272A0: an empty 8-case switch through a jump table; not tried.
   - gx_twe 01F27A20 / 01F275C0: an a2 constant is shared (CSE) differently; permuter best score 24.
   - gy_hxe 01F25670: t1 holds a copy of a1 in the original.
