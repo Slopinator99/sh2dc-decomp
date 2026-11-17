@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 479 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 493 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -1054,6 +1054,18 @@ Overlays went from 283 to 479 of 718 functions. Every changed overlay was checke
   - Parked: gy_pss 01F263A0 (1.0f and 0x4682 cached across calls by CSE, `movz` reuse of an argument register);
     gx_xhv 01F25500 now differs in one line (the original copies a2 into a3 for the second `func_1D8F40(.., &a, &a, ..)`,
     mwcc recomputes `sp+0x20`).
+- **Next round: 479 -> 493.** gz_rbf 01F25DF0, gx_twe 01F284B0, gy_hzf 01F289F0, gx_fst 01F265A0, gz_lak
+  01F256C0/01F25500, gz_rfr 01F256E0, gy_dlz 01F257F0, gz_rxb 01F25770, gx_xmb 01F25500, gz_ryf 01F25F10/01F28210,
+  gz_rbb 01F25ED0 (a port of gz_ryf 01F25F10), gz_rxf 01F28D30.
+  - A stray nop after a loop increment needs the loop written as `while` with `i++; asm { nop }` at the end of the
+    body; in a `for` loop the asm statement lands before the increment.
+  - Not every function wants `opt_common_subs`: gx_twe 01F284B0 and gz_lak 01F25500 match only without it (with it, a
+    constant from one branch or -pi/2 is kept in a register for the next).
+  - `v.f[1] += pi;` (not `v.f[1] = v.f[1] + pi;`) after zeroing a vector keeps the `lwc1/add.s/swc1` on `sp`.
+  - In gz_rfr 01F256E0 a pointer local to the array element (`pc = &D[i]`) assigned before the constant fixes the
+    order of the address and the constant.
+  - Functions using VU0 macro code (`lqc2`/`vopmula`/`vrsqrt`) are left for later.
+  - Parked: gy_psn 01F266F0 (`a3 = a2` copy of -1 needs CSE, which then caches struct field addresses in s-registers).
 - `build/_w/rw/inst.sh OVL FN "msg"` (git-ignored) installs a draft, links the overlay, appends any undefined `D_`
   symbol to `config/ntsc-u/overlay_syms.txt` and commits only on a byte-identical link. `build/_w/rw/cnt.sh` counts
   real diff lines and reports compile errors instead of 0.
