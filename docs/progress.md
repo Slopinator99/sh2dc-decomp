@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 493 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 508 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -1066,6 +1066,17 @@ Overlays went from 283 to 493 of 718 functions. Every changed overlay was checke
     order of the address and the constant.
   - Functions using VU0 macro code (`lqc2`/`vopmula`/`vrsqrt`) are left for later.
   - Parked: gy_psn 01F266F0 (`a3 = a2` copy of -1 needs CSE, which then caches struct field addresses in s-registers).
+- **Next round: 493 -> 508.** gx_xmx 01F27EA0, gx_awy 01F25D50, gz_rxb 01F26FD0 (port of gz_rfr 01F256E0), gx_aex
+  01F25780, gx_fst 01F25BD0/01F25DB0, gx_tww 01F26F70/01F28140/01F26AF0/01F26D60, gx_thv 01F25700/01F25500, gy_hxw
+  01F258D0, gz_edb 01F25AF0, gx_twe 01F261C0.
+  - `func_120FB0` appears in two argument orders: `(f32, s32, Q16 *)` where the original copies a vector first and
+    then sets `$f12`, `(s32, s32 *, f32)` where it loads the player pointer, the address and then the float.
+  - With CSE on, zero stores to struct fields after a float compare against 0.0f keep 0.0f in f20; integer zero
+    stores (`((s32 *)p)[12] = 0;`) avoid it (gx_thv 01F25700).
+  - Parked with gy_psn 01F266F0: gy_hzb 01F25C40 (same message struct; CSE keeps `&m.s42` in s0 and 0.0f in f20
+    across `func_1B8070`, and without CSE the `a3 = a2` copy is lost).
+  - Typing float constants by hand caused several one-line misses; always paste the value printed by
+    `struct.unpack('>f', ...)`.
 - `build/_w/rw/inst.sh OVL FN "msg"` (git-ignored) installs a draft, links the overlay, appends any undefined `D_`
   symbol to `config/ntsc-u/overlay_syms.txt` and commits only on a byte-identical link. `build/_w/rw/cnt.sh` counts
   real diff lines and reports compile errors instead of 0.
