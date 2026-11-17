@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 452 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 479 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -1040,6 +1040,20 @@ Overlays went from 283 to 452 of 718 functions. Every changed overlay was checke
   - Stack slots follow declaration order: declare locals in the order of their stack offsets.
   - `(s32)f` before a table lookup: assign the conversion to a local first; a `nop` between the float load and the
     conversion comes back with `{ f32 g = X; asm { nop } t = g; }`.
+- **Round of 2026-11-17 (continued): 452 -> 479.** New matches written from the asm with the recipes above: gy_hzb
+  01F25E40, gx_bow 01F25EB0, gz_lak 01F26B10/01F26C20, gx_xmy 01F26450/01F26330, gx_twe 01F28330, gy_dlz
+  01F27100/01F256D0/01F26990, gz_rbf 01F25D60, gx_xap 01F25530, gy_psb 01F25BF0, gx_aey 01F28150, gx_tww
+  01F29DE0/01F29BF0/01F25500, gz_rbb 01F261B0, gx_xtw 01F25A00, gx_ast 01F25C90, gx_awy 01F25720/01F261D0, gy_psn
+  01F26BE0, gz_rzf 01F26990, gx_aee 01F25990, gy_hbb 01F25500.
+  - Several Q16 copies in one function need one pointer local each (`pq`, `pq2`, ...); a shared one is coalesced
+    into t0 and moved.
+  - A constant that `opt_common_subs` keeps in an s-register across calls (0x9C51 in gx_aee 01F25990) stays out of
+    CSE when one of the calls takes it through a differently typed parameter (`u32`).
+  - Load a player pointer inside the condition (`!((p = (f32 *)D_3FF780)[10] <= x)`) when the original loads it
+    after an earlier test.
+  - Parked: gy_pss 01F263A0 (1.0f and 0x4682 cached across calls by CSE, `movz` reuse of an argument register);
+    gx_xhv 01F25500 now differs in one line (the original copies a2 into a3 for the second `func_1D8F40(.., &a, &a, ..)`,
+    mwcc recomputes `sp+0x20`).
 - `build/_w/rw/inst.sh OVL FN "msg"` (git-ignored) installs a draft, links the overlay, appends any undefined `D_`
   symbol to `config/ntsc-u/overlay_syms.txt` and commits only on a byte-identical link. `build/_w/rw/cnt.sh` counts
   real diff lines and reports compile errors instead of 0.
