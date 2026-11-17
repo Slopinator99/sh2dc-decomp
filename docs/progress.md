@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 508 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 515 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -1077,6 +1077,17 @@ Overlays went from 283 to 508 of 718 functions. Every changed overlay was checke
     across `func_1B8070`, and without CSE the `a3 = a2` copy is lost).
   - Typing float constants by hand caused several one-line misses; always paste the value printed by
     `struct.unpack('>f', ...)`.
+- **Next round: 508 -> 515.** gy_hps 01F25740, gx_bow 01F25A40, gx_thv 01F258F0, gy_hxf 01F25DD0 (port of gx_thv
+  01F258F0 with one call moved), gy_hzf 01F281A0/01F25790, gy_hzb 01F25F40.
+  - **Message-struct functions (`func_1B8BE0` + `func_175B70(&m, 0x44)` + `func_1B8070(&m)`):** the original always
+    has the `a3 = a2` copy of -1, which needs `opt_common_subs`. gy_hzf 01F281A0 also keeps the field addresses in
+    s-registers, as our CSE build does, and matches. gy_hzb 01F25C40, gy_psn 01F266F0, gz_rxf 01F283B0 and gz_rxb
+    01F26430 address every field from `sp` instead; our CSE build caches `&m.s42` (and 0.0f across calls). A
+    `volatile` struct stops the address caching but adds a nop between `mfc1` and the byte store. Still open.
+  - When one call needs the address argument set up before the float and another the reverse, compute the address
+    into a local first for the call that wants it early (gy_hzf 01F25790).
+  - A `u8` local compared and incremented came out sign-extended (`dsll32/dsra32`); an `s32` local matches.
+  - gx_toi 01F25E90 builds a GS packet with 64-bit stores; not tried.
 - `build/_w/rw/inst.sh OVL FN "msg"` (git-ignored) installs a draft, links the overlay, appends any undefined `D_`
   symbol to `config/ntsc-u/overlay_syms.txt` and commits only on a byte-identical link. `build/_w/rw/cnt.sh` counts
   real diff lines and reports compile errors instead of 0.
