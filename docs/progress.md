@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 515 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 522 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -1088,6 +1088,17 @@ Overlays went from 283 to 515 of 718 functions. Every changed overlay was checke
     into a local first for the call that wants it early (gy_hzf 01F25790).
   - A `u8` local compared and incremented came out sign-extended (`dsll32/dsra32`); an `s32` local matches.
   - gx_toi 01F25E90 builds a GS packet with 64-bit stores; not tried.
+- **Next round: 515 -> 522.** gy_dlz 01F27260, gx_tww 01F2AAB0, gx_twe 01F25F50, gx_bow 01F257B0, gx_ast
+  01F25F00, gz_lre 01F25510/01F25B50.
+  - Global loads that the original sets up before the other arguments (`lw a2`, `lw t0` first) come from locals
+    assigned right before the call (gx_twe 01F25F50).
+  - An accumulated global that is then compared and clamped: `f = D.f + call(); D.f = f;` with the function's shared
+    float local gives the original registers; `D.f += call()` does not (gy_dlz 01F27260). The clamp `D = 1.0f`
+    reuses the compare constant's integer register, which a union store (`D.i = 0x3F800000`) reproduces.
+  - Two branches that end in the same call with different float arguments are one call after the `if` (gx_ast
+    01F25F00); a constant used by both a compare and the next subtraction needs a local without CSE.
+  - `andi v0,v0,0xF0` straight after a call returning `u8` needs the prototype to return `s32`.
+  - GS packet builders (gx_toi 01F25E90, gz_rzf 01F26D60) are skipped for now.
 - `build/_w/rw/inst.sh OVL FN "msg"` (git-ignored) installs a draft, links the overlay, appends any undefined `D_`
   symbol to `config/ntsc-u/overlay_syms.txt` and commits only on a byte-identical link. `build/_w/rw/cnt.sh` counts
   real diff lines and reports compile errors instead of 0.
