@@ -69,6 +69,15 @@ def main():
         sys.exit("asm/ntsc-u/text.s missing: run `make split` first")
     funcs = functions(asm / "text.s") + functions(asm / "text2.s")
     matched = {p.stem for p in (ROOT / "src/main").rglob("func_*.c")}
+    # files that also define static helpers (a caller plus the functions it calls): count those functions too
+    sys.path.insert(0, str(ROOT / "tools"))
+    import apply_names
+    real = {new: "func_%08X" % a for a, (old, new) in apply_names.code_names().items()}
+    for p in (ROOT / "src/main").rglob("func_*.c"):
+        t = p.read_text(errors="replace")
+        defs = re.findall(r"^[^\s#/][^\n(]*?\b(\w+)\([^;]*\)\s*\{", t, re.M)
+        if len(defs) > 1:
+            matched.update(real.get(d, d) for d in defs if d.startswith("func_") or d in real)
     asm_blocks = {p.stem for p in (ROOT / "src/main").rglob("func_*.c") if re.search(r"^asm void ", p.read_text(errors="replace"), re.M)}
     unknown = matched - {f[0] for f in funcs}
 

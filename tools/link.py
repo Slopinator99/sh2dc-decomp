@@ -68,6 +68,31 @@ def main():
         if m:
             rodata_mark[int(c.stem[5:], 16)] = int(m.group(1), 16)
 
+    # A C file may define several functions: a caller plus the `static` helpers it calls (the original compiler only
+    # keeps caller-saved registers live across a call when the callee is static in the same file). Such an object is
+    # merged into one .text with `ld -r`, which keeps each function's 16-byte alignment (the padding between them),
+    # and is placed once at its first function's address; every function it defines is cut from the asm.
+    import apply_names
+    real_addr = {new: a for a, (old, new) in apply_names.code_names().items()}
+    static_helpers = set()
+    for addr, (stem, obj) in list(matched.items()):
+        src = src_of[stem].read_text(encoding="utf-8", errors="replace")
+        if len(re.findall(r"^[^\s#/].*\b\w+\([^;]*\)\s*\{", src, re.M)) < 2:
+            continue
+        syms = subprocess.run([f"{BIN}-objdump", "-t", str(obj)], capture_output=True, text=True).stdout
+        funcs = re.findall(r"^[0-9a-f]+ (l|g)\s+F \.text\s+[0-9a-f]+ (\w+)$", syms, re.M)
+        if len(funcs) < 2:
+            continue
+        merged = obj.with_suffix(".merged.o")
+        run([f"{BIN}-ld", "-EL", "-r", obj, "-o", merged])
+        for bind, fname in funcs:
+            fa = int(fname[5:], 16) if re.fullmatch(r"func_[0-9A-F]{8}", fname) else real_addr.get(fname)
+            if fa is None:
+                sys.exit(f"{src_of[stem]}: no address for {fname}")
+            matched[fa] = ("func_%08X" % fa, merged)
+            if bind == "l":
+                static_helpers.add(fa)
+
     lines = (ASM / "text.s").read_text().split("\n")
     first = next(i for i, l in enumerate(lines) if l.startswith("nonmatching"))
     header = lines[:first]
@@ -118,14 +143,24 @@ def main():
         chunks.append((src, obj))  # assembled in parallel below
         plan.append((addr, obj))
 
+    placed = set()
     while i < len(lines):
         if i in cut:
             end, name = cut[i]
             flush(cur)
             cur = list(header)
             addr = int(name[5:], 16)
-            plan.append((addr, matched[addr][1]))
+            if matched[addr][1] not in placed:
+                plan.append((addr, matched[addr][1]))
+                placed.add(matched[addr][1])
             i = end + 1
+            if matched[addr][1].name.endswith(".merged.o"):
+                # padding between two functions of the same object comes from the object (ld -r kept the alignment)
+                j = next((k for k in range(i, len(lines)) if lines[k].startswith("nonmatching ")), None)
+                if j is not None:
+                    n2 = re.match(r"nonmatching func_([0-9A-F]{8})", lines[j])
+                    if n2 and matched.get(int(n2.group(1), 16), (None, None))[1] == matched[addr][1]:
+                        i = j
             continue
         cur.append(lines[i])
         i += 1
@@ -161,6 +196,8 @@ def main():
     aliases = []
     if (ROOT / "config/ntsc-u/symbol_names.txt").exists():
         for addr, (old, new) in sorted(apply_names.code_names().items()):
+            if addr in static_helpers:
+                continue  # a static helper inside a caller's file has no global symbol to alias
             src = src_of.get(old)
             if old.startswith("func_") and src and old not in src.read_text():
                 aliases.append(f"{old} = {new};")
