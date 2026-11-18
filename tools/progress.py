@@ -79,7 +79,12 @@ def main():
     ov_funcs = ov_files = ov_done = 0
     for p in sorted((asm / "overlays").glob("*/text.s")):
         ov_funcs += len(functions(p))
-        ov_done += len(list((ROOT / "src/overlays" / p.parent.name).glob("func_*.c")))
+        # a file can define a caller plus its static helpers: count every function defined, not files
+        defined = set()
+        for c in (ROOT / "src/overlays" / p.parent.name).glob("func_*.c"):
+            defined.add(c.stem)
+            defined.update(re.findall(r"^[^\s#/].*\b(func_[0-9A-F]{8})\([^;]*\)\s*\{", c.read_text(), re.M))
+        ov_done += len(defined)
         ov_files += 1
 
     if "--short" in sys.argv:

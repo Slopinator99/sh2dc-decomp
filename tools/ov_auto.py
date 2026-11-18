@@ -324,9 +324,13 @@ def score(text, flag, addr, tmp):
 def unmatched(ovl, max_size):
     t = (ROOT / ("asm/ntsc-u/overlays/%s/text.s" % ovl)).read_text()
     res = []
+    defined = set()  # functions defined by any matched file, including static helpers inside a caller's file
+    for c in (ROOT / "src/overlays" / ovl).glob("func_*.c"):
+        defined.add(c.stem)
+        defined.update(re.findall(r"^[^\s#/].*\b(func_[0-9A-F]{8})\([^;]*\)\s*\{", c.read_text(), re.M))
     for m in re.finditer(r"nonmatching (func_([0-9A-F]{8})), (0x[0-9A-F]+)\n(.*?)endlabel \1", t, re.S):
         name, a, size, body = m.group(1), m.group(2), int(m.group(3), 16), m.group(4)
-        if (ROOT / "src/overlays" / ovl / (name + ".c")).exists() or size > max_size:
+        if name in defined or size > max_size:
             continue
         if re.search(r"lqc2|sqc2|\$vf\d|vcallms", body):
             continue
