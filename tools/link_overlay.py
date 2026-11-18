@@ -49,6 +49,20 @@ def link(name):
             obj.write_bytes(built.read_bytes())
         matched[c.stem] = obj
 
+    # A C file may define several functions: a caller plus the `static` helpers it calls (the original compiler only
+    # keeps caller-saved registers live across a call when the callee is static in the same file). Every function
+    # the object defines is taken from it; the object goes at the first one's address, with the objects' own section
+    # alignment so the padding between its functions matches.
+    covers, multi = {}, set()
+    for stem, obj in matched.items():
+        covers[stem] = stem
+        src = (ROOT / f"src/overlays/{name}/{stem}.c").read_text()
+        if len(re.findall(r"^[^\s#/].*\bfunc_[0-9A-F]{8}\([^;]*\)\s*\{", src, re.M)) > 1:
+            syms = subprocess.run([f"{BIN}-objdump", "-t", str(obj)], capture_output=True, text=True).stdout
+            for f in re.findall(r"F \.text\s+[0-9a-f]+ (func_[0-9A-F]{8})", syms):
+                covers[f] = stem
+            multi.add(obj)
+
     plan, cur, chunk_n = [], list(header), 0
     vram_re = re.compile(r"/\*\s*[0-9A-F]+\s+([0-9A-F]{8})\s")
 
@@ -64,19 +78,29 @@ def link(name):
             chunk_n += 1
         cur = list(header)
 
-    i = first
+    i, placed = first, set()
     while i < len(asm):
         m = re.match(r"nonmatching (func_[0-9A-F]{8})\b", asm[i])
-        if m and m.group(1) in matched:
-            flush()
-            plan.append((int(m.group(1)[5:], 16), matched[m.group(1)]))
+        if m and m.group(1) in covers:
+            obj = matched[covers[m.group(1)]]
+            if obj not in placed:
+                flush()
+                plan.append((int(m.group(1)[5:], 16), obj))
+                placed.add(obj)
             i = next(k for k in range(i, len(asm)) if asm[k] == "endlabel " + m.group(1)) + 1
+            if obj in multi:
+                # padding between two functions of the same object comes from the object's section alignment
+                j = next((k for k in range(i, len(asm)) if asm[k].startswith("nonmatching ")), None)
+                if j is not None:
+                    n2 = re.match(r"nonmatching (func_[0-9A-F]{8})\b", asm[j]).group(1)
+                    if covers.get(n2) == covers[m.group(1)]:
+                        i = j
             continue
         cur.append(asm[i])
         i += 1
     flush()
 
-    sections = "".join(f"    .t_{n:03d} {a:#x} : SUBALIGN(1) {{ {o.relative_to(ROOT).as_posix()}(.text) }}\n"
+    sections = "".join(f"    .t_{n:03d} {a:#x} :{'' if o in multi else ' SUBALIGN(1)'} {{ {o.relative_to(ROOT).as_posix()}(.text) }}\n"
                        for n, (a, o) in enumerate(plan))
     (out / "link.ld").write_text("SECTIONS {\n%s    /DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel*) *(.symtab) *(.reginfo) *(.MIPS.abiflags) *(.gnu.attributes) *(.pdr) *(.mdebug*) }\n}\n" % sections)
 
@@ -100,7 +124,7 @@ def link(name):
     built = binf.read_bytes()
     orig = target.read_bytes()[HEADER:HEADER + text_size]
     if built[:text_size] == orig:
-        print(f"OK {name}: text byte-identical ({len(matched)} functions from C)")
+        print(f"OK {name}: text byte-identical ({len(covers)} functions from C)")
         return True
     d = next((k for k in range(min(len(built), len(orig))) if built[k] != orig[k]), min(len(built), len(orig)))
     print(f"MISMATCH {name}: sizes {len(built):#x}/{len(orig):#x}, first difference at vram {vram + d:#x}")

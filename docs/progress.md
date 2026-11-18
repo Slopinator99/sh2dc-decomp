@@ -1111,6 +1111,21 @@ Overlays went from 283 to 538 of 718 functions. Every changed overlay was checke
   The same blocker stops gx_awy 01F25530 (a0/a1 live across the helper call) and gx_thv 01F25D40 (the `i*4` index
   kept in a0); gx_tww 01F29FD0/01F2A380 have the same call pattern. gx_toi 01F26110 matched (shared locals for the
   repeated 1.0f, the clamp constant and the byte value 8). gx_twe 01F28820 also uses the inline distance macro.
+- **The one-function-per-file blocker (2026-11-18): cause found, linker support added.** The original keeps
+  caller-saved registers (f2-f4, f14, f16, a0/a1) live across a call when the callee is a `static` function defined
+  earlier in the same file: mwcc then knows which registers the callee touches. Compiling the helper as `static` in
+  the caller's file reproduces it (gx_fst 01F27110 gets the original prologue, `mov.s f16,f12; mov.s f4,f13`, and
+  the original size 0x1AC). No compiler option or pragma does this for a non-static callee; mwcc's `-opt` levels have
+  no interprocedural pass.
+  - `tools/link_overlay.py` now accepts a C file that defines several functions: every function in the object is
+    taken from it, the object is placed at the first one's address, and it keeps its 16-byte section alignment so
+    the padding between the functions matches. The helper's own `func_X.c` must be removed when it moves into the
+    caller's file.
+  - Not finished: in gx_fst 01F27110 the remaining difference is the order in which the float arguments of the
+    helper calls are set up (the original sets f15 before f13 from the second call on). Draft:
+    `build/_w/overlays_nonmatching/gx_fst/func_01F27110_pair.c`. The same approach applies to gx_awy 01F25530,
+    gx_thv 01F25D40 and gx_tww 01F29FD0/01F2A380 (each helper sits directly before its caller), and to the main
+    executable's same-file calls.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
