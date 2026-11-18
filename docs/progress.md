@@ -1128,8 +1128,14 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
   - `tools/progress.py` and `tools/ov_auto.py` count static helpers defined in a caller's file as matched.
   - gx_awy 01F25530 (helper 01F25500) reaches the original size with the same approach; still open: the table
     pointer and the loop index swap a1/a0 (declaration and statement orders tried). Draft:
-    `build/_w/overlays_nonmatching/gx_awy/func_01F25530_pair.c`. Not tried yet: gx_thv 01F25D40, gx_tww
-    01F29FD0/01F2A380, and the main executable's same-file calls.
+    `build/_w/overlays_nonmatching/gx_awy/func_01F25530_pair.c`.
+  - gx_thv 01F25D40 (and gx_tww 01F29FD0/01F2A380, same shape): with the static helper the first call and the
+    float registers match, but the loops `v[i] = h(D[i], ..., t)` keep the CSE'd `i*4` in a0/v1 across the helper
+    call and reuse it for the store (`addu v0,a0,sp; swc1 0x50(v0)`). Our build keeps *variables* live across a
+    static call, but not CSE temporaries: it recomputes `i*4`, and an explicit `nb = i * 4` local gives
+    `addiu v0,sp,0x50; addu v0,v0,a0` instead. -O2/-O3 and the optimizer pragmas do not change it. Drafts:
+    `build/_w/overlays_nonmatching/gx_thv/func_01F25D40_pair.c` (+ `thv_body.c`). Not tried yet: the main
+    executable's same-file calls.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
