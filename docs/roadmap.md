@@ -89,8 +89,10 @@ one directory at a time.
 
 Known blockers, parked until a fix is found:
 
-- The original keeps argument registers live across a call to a function in the same file; a one-function file
-  cannot reproduce this.
+- ~~The original keeps argument registers live across a call to a function in the same file; a one-function file
+  cannot reproduce this.~~ Solved 2026-11-18: the callee is `static` in the caller's file; `tools/link.py` and
+  `tools/link_overlay.py` place multi-function objects. Still open where the original also keeps a CSE'd value
+  (not a variable) across the call (gx_thv 01F25D40, gx_tww 01F29FD0/01F2A380).
 - With `#pragma peephole off`, byte and short compares (other than zero tests) gain sign extensions and masks the
   original does not have.
 - Float-to-int functions under `fast_fptosi` where the original has no hazard `nop` after `mfc1`.

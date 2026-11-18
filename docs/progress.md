@@ -1136,6 +1136,21 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
     `addiu v0,sp,0x50; addu v0,v0,a0` instead. -O2/-O3 and the optimizer pragmas do not change it. Drafts:
     `build/_w/overlays_nonmatching/gx_thv/func_01F25D40_pair.c` (+ `thv_body.c`). Not tried yet: the main
     executable's same-file calls.
+- **Main executable: static helpers in the caller's file (2026-11-18).** `tools/link.py` now handles a C file that
+  defines several functions: the object is merged with `ld -r` (one `.text`, each function's 16-byte alignment kept,
+  so the padding between them matches), placed once at its first function's address, every function it defines is
+  cut from the asm, and static helpers get no real-name alias. `tools/progress.py` counts the functions such files
+  define. Matched this way: WaveElement_Addition `func_0024DA80` with Free_WaveElement_Search (already matched, moved
+  into the file) and Oldest_WaveElement_Search `func_0024DA00` (src/Effect2/hh_class_water_00.c), and its twin
+  `func_0025A290` with WaveElement_Free_Search/WaveElement_Oldest_Search `func_0025A210`
+  (hh_class_water_common.c). The caller keeps `a3`/`t0` live across both calls. Two small recipes on the way: the
+  maximum search needs the loaded value in its own local (`m < (g = x)`), and the copy loop needs
+  `t = *src; src++; n--; *dst = t; dst++;` with `t` declared before `n`.
+  - Limits: the helpers become static, so they must have no other caller (FcFixFile's `file_trans_merge_to_direct`
+    has three), and the caller and its helpers must be contiguous. `build/_w/rw/livescan2.py` lists candidates
+    (mwcc functions that read a caller-saved register right after a call into their own source file); most of its
+    `v1` hits are false positives. `build/_w/rw/cmpmulti.py FILE.c` compares every function of a multi-function
+    object with the original.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
