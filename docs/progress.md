@@ -941,7 +941,7 @@ What fixed them:
 
 ## Overlay round (2026-11-17)
 
-Overlays went from 283 to 538 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
+Overlays went from 283 to 539 of 718 functions. Every changed overlay was checked with `tools/link_overlay.py`.
 
 - **Overlay event code is `-O1,p`.** Drafts written at the default `-O2,p` will not match. Use volatile absolute
   addresses for main-executable globals (`*(volatile s32 *)0x01137720`); the overlay link has no main data symbols.
@@ -1121,11 +1121,15 @@ Overlays went from 283 to 538 of 718 functions. Every changed overlay was checke
     taken from it, the object is placed at the first one's address, and it keeps its 16-byte section alignment so
     the padding between the functions matches. The helper's own `func_X.c` must be removed when it moves into the
     caller's file.
-  - Not finished: in gx_fst 01F27110 the remaining difference is the order in which the float arguments of the
-    helper calls are set up (the original sets f15 before f13 from the second call on). Draft:
-    `build/_w/overlays_nonmatching/gx_fst/func_01F27110_pair.c`. The same approach applies to gx_awy 01F25530,
-    gx_thv 01F25D40 and gx_tww 01F29FD0/01F2A380 (each helper sits directly before its caller), and to the main
-    executable's same-file calls.
+  - **Matched: gx_fst 01F27110** with its helper 01F270E0 in one file (`src/overlays/gx_fst/func_01F27110.c`; the
+    helper's own file is removed). Argument order: calls 2-5 need `k = 10000.0f;` assigned right before each call
+    and passed as `k` (that sets f15 before f13); call 1 needs `q = 7500.0f; z = 0.0f;` before the call and `z`
+    passed to all five calls, which keeps 0.0f in f14 across them.
+  - `tools/progress.py` and `tools/ov_auto.py` count static helpers defined in a caller's file as matched.
+  - gx_awy 01F25530 (helper 01F25500) reaches the original size with the same approach; still open: the table
+    pointer and the loop index swap a1/a0 (declaration and statement orders tried). Draft:
+    `build/_w/overlays_nonmatching/gx_awy/func_01F25530_pair.c`. Not tried yet: gx_thv 01F25D40, gx_tww
+    01F29FD0/01F2A380, and the main executable's same-file calls.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
