@@ -1,0 +1,9 @@
+typedef signed char s8;
+typedef void (*FN)(s8 *);
+typedef struct { FN f[6]; } TB;
+extern TB D_002D3B60;
+
+void func_0015ECB0(s8 *arg0) {
+    TB t = D_002D3B60;
+    t.f[arg0[1]](arg0);
+}
