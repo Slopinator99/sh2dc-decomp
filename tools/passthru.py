@@ -46,7 +46,10 @@ def variants_params(t, name):
     d = re.search(r"^.*\b%s\(([^)]*)\) \{$" % name, t, flags=re.M)
     if not d:
         return []
-    params = [re.search(r"(\w+)$", p.strip()).group(1) for p in d.group(1).split(",") if p.strip()]
+    found = [re.search(r"(\w+)$", p.strip()) for p in d.group(1).split(",") if p.strip()]
+    if not all(found):  # varargs, array or function-pointer parameters
+        return []
+    params = [f.group(1) for f in found]
     head, body = t[:d.end()], t[d.end():]
     out = []
     for m in CALL.finditer(body):
