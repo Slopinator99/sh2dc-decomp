@@ -1151,6 +1151,13 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
     (mwcc functions that read a caller-saved register right after a call into their own source file); most of its
     `v1` hits are false positives. `build/_w/rw/cmpmulti.py FILE.c` compares every function of a multi-function
     object with the original.
+- **m3_maria_sub.c, `mar_timer_set` (2026-11-19).** `func_0020B5A0` keeps its argument in a1 across
+  `mar_timer_set(0)` (m2c reports a read of an unset a1), so `mar_timer_set` must be static in its file. It has eight
+  callers (`func_0020B5A0`-`func_0020BC60`), so the object would cover the whole run 0x20B080-0x20BE84. A combined
+  file for 0x20B080-0x20B5A0 (`build/_w/rw/park/maria_run_B080_B5A0.c`) matches every function except one register
+  in `func_0020B5A0` (the original subtracts in a0/v1, ours in v1/v0; statement forms, temporaries, return types and
+  -O levels tried). On the way, `mar_main_close_to` `func_0020B280` matched as a normal file.
+  Triage of the main near-miss pool (443 files): size 286, other 75, regs 32, order 25, imm 16, error 10.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
