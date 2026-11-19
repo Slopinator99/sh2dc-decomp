@@ -69,10 +69,10 @@ extern Q_WORDDATA D_002D6710;
 extern Q_WORDDATA D_002D6E90;
 
 void func_0017D110(void) {
-    u32 temp_s4;
     Q_WORDDATA *temp_v0_3;
     u32 temp_s0;
     Q_WORDDATA *temp_s1;
+    u32 temp_s4;
     Q_WORDDATA *temp_v0;
     Q_WORDDATA *temp_v0_2;
     Q_WORDDATA *temp_v0_4;
