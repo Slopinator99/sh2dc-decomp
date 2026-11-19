@@ -9,6 +9,13 @@ combination worth compiling. A variant is only ever accepted when the compiled o
 - casts:   `M2C_BITWISE(s32, f)` of a float is a conversion in the original, not a bit copy.
 - unsigned: raw globals as u32 when the original shifts them with srl.
 - nots:    `x = y == 0;` / `return y == 0;` as `!y` (mwcc emits sltu/xori for `!`, xor/sltiu for `== 0`).
+- bytes:   `(&D + (n * K))` with K not a multiple of 4 (or a cast byte pointer) on an untyped extern: `s8 D[]`.
+- sp_locals: m2c names stack locals by their original offset (spXX). Locals used only as `&spXX` become byte
+           arrays sized to the gap to the next local, so the frame keeps the original layout.
+- copies:  runs of `M2C_FIELD(&a, T *, o) = M2C_FIELD(&b, T *, o);` are one struct copy in the original.
+- cse:     `#pragma opt_common_subs on`.
+- voidp:   unprototyped callees get a prototype from the call: `void *` for address arguments, s32 otherwise
+           (mwcc then sets up the addresses first, as the original often does).
 - pragmas: `#pragma usefloatacc on` when the original uses the FPU accumulator (mula.s/madd.s/msub.s/adda.s) and
            `#pragma fast_fptosi on` when it truncates inline (cvt.w.s, raw word 0x46000024 and friends).
 """
@@ -85,11 +92,107 @@ def pragmas(t, asm):
     return ("\n".join(p) + "\n" + t) if p else t
 
 
+UNTYPED = r"(?:M2C_UNK|s32|int|u32)"
+
+
+def bytes_(t):
+    syms = set(re.findall(r"^extern %s (D_\w+);$" % UNTYPED, t, re.M))
+    hit = set()
+
+    def rep(m):
+        if m.group(1) not in syms:
+            return m.group(0)
+        hit.add(m.group(1))
+        return "(%s + " % m.group(1)
+    t = re.sub(r"\((?:signed char|s8|u8) \*\)\(&(D_\w+) \+ ", rep, t)
+    t = re.sub(r"\(&(D_\w+) \+ (?=\([^()]+ \* (?:0x[0-9A-Fa-f]*[1235679ABDEFabdef]|\d*[13579])\))", rep, t)
+    for d in hit:
+        t = re.sub(r"^extern %s %s;$" % (UNTYPED, d), "extern s8 %s[];" % d, t, flags=re.M)
+    return t
+
+
+SPDECL = re.compile(r"^    \w+ (sp[0-9A-F]+);\n", re.M)
+
+
+def sp_locals(t, last=0x10):
+    decl = {m.group(1): m.group(0) for m in SPDECL.finditer(t)}
+    only = [n for n in decl if re.search(r"&%s\b" % n, t)
+            and len(re.findall(r"\b%s\b" % n, t)) == len(re.findall(r"&%s\b" % n, t)) + 1]
+    if not only:
+        return t
+    offs = sorted(int(n[2:], 16) for n in decl)
+    # ascending offsets: mwcc gives the first declared local the lowest stack slot
+    first = min(t.find(decl[n]) for n in only)
+    for n in only:
+        t = t.replace(decl[n], "", 1)
+    t = t[:first] + "".join(decl[n] for n in sorted(only, key=lambda x: int(x[2:], 16))) + t[first:]
+    for n in only:
+        off = int(n[2:], 16)
+        nxt = [x for x in offs if x > off]
+        size = (nxt[0] - off) if nxt else last
+        t = t.replace(decl[n], "    u8 %s[0x%X] __attribute__((aligned(%d)));\n" % (n, size, 16 if off % 16 == 0 else 4))
+        t = re.sub(r"&%s\b" % n, n, t)
+    return t
+
+
+COPY = re.compile(r"^(\s*)M2C_FIELD\((&?\w+), ([\w ]+) \*, (0x[0-9A-Fa-f]+|\d+)\) = "
+                  r"M2C_FIELD\((&?\w+), \3 \*, \4\);$")
+WIDTH = {"long long": 16, "s64": 8, "u64": 8, "s16": 2, "u16": 2, "s8": 1, "u8": 1}
+
+
+def copies(t):
+    """runs of field-by-field copies between the same two objects become one copy of a struct of that size"""
+    lines, out, sizes, i = t.split("\n"), [], set(), 0
+    while i < len(lines):
+        m = COPY.match(lines[i])
+        j, end = i, 0
+        while m and j < len(lines):
+            k = COPY.match(lines[j])
+            if not k or k.group(2) != m.group(2) or k.group(5) != m.group(5):
+                break
+            end = max(end, int(k.group(4), 0) + WIDTH.get(k.group(3), 4))
+            j += 1
+        if not m or j - i < 2:
+            out.append(lines[i])
+            i += 1
+            continue
+        out.append("%s*(CPY%d *)%s = *(CPY%d *)%s;" % (m.group(1), end, m.group(2), end, m.group(5)))
+        sizes.add(end)
+        i = j
+    if not sizes:
+        return t
+    return "".join("typedef struct { unsigned char b[%d]; } CPY%d;\n" % (n, n) for n in sorted(sizes)) + "\n".join(out)
+
+
+def cse(t):
+    return "#pragma opt_common_subs on\n" + t
+
+
+ARGSPLIT = re.compile(r", (?![^()]*\))")
+
+
+def voidp(t):
+    """unprototyped callees get a prototype from their first call: `void *` for address arguments, s32 otherwise"""
+    for m in list(re.finditer(r"^([\w ]+?\**) ?(func_[0-9A-F]{8})\(\);$", t, re.M)):
+        name = m.group(2)
+        calls = re.findall(r"\b%s\(([^;]*)\);" % name, t[m.end():])
+        if not calls or not calls[0].strip() or len({len(ARGSPLIT.split(c)) for c in calls}) != 1:
+            continue
+        args = [a.strip() for a in ARGSPLIT.split(calls[0])]
+        addr = [a.startswith(("&", "sp", "(s8 *)")) for a in args]
+        if not any(addr) or any(re.search(r"\d\.\d|f32|float", a) for a in args):
+            continue
+        ps = ", ".join("void *" if x else "s32" for x in addr)
+        t = t.replace(m.group(0), "%s %s(%s);" % (m.group(1), name, ps), 1)
+    return t
+
+
 def variants(text, asm):
     """the rewrites that change this draft, alone and combined (most combined first), without duplicates"""
-    steps = [loops, arrays, casts, nots, lambda t: pragmas(t, asm)]
+    steps = [loops, arrays, bytes_, casts, nots, copies, sp_locals, voidp, cse, lambda t: pragmas(t, asm)]
     if re.search(r"\bsrl\b", asm):
         steps.append(unsigned)
+    steps = [f for f in steps if f is cse or f(text) != text]
     seen, out = {text}, []
     for n in range(len(steps), 0, -1):
         for combo in itertools.combinations(steps, n):

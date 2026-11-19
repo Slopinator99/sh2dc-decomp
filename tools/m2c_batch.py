@@ -5,6 +5,8 @@
   m2c_batch.py --zero          the ids in build/_zero_ids.txt
   --ctx                        also try m2c with build/m2c_ctx.h (tools/m2c_ctx.py) as context
   --rewrite                    on a miss, also try tools/passthru.py, tools/narrow.py and tools/m2c_rewrite.py rewrites
+  --parked [ID...]             rerun the rewrites and declaration orders on the src/nonmatching drafts (with --mwcc)
+  --decl-max N                 try declaration orders when the closest variant scores <= N (default 40)
 
 m2c is used as a local helper only; every result is accepted only if the compiled object is byte-identical.
 Matches are written to src/main, near misses (score <= 16) to src/nonmatching with a CC header.
@@ -203,8 +205,20 @@ def done(stem):
     """already matched (main executable: any folder, see tools/srcpaths.py)"""
     if OVL:
         return (DST_OK / (stem + ".c")).exists()
-    import srcpaths
-    return stem in srcpaths.matched()
+    global _DONE
+    if _DONE is None:
+        # every function defined in src/main, including static helpers in multi-function files
+        import srcpaths, apply_names
+        real = {new: "func_%08X" % a for a, (old, new) in apply_names.code_names().items()}
+        _DONE = set(srcpaths.matched())
+        for f in (ROOT / "src/main").rglob("func_*.c"):
+            defs = re.findall(r"^[^\s#/][^\n(]*?\b(\w+)\([^;]*\)\s*\{", f.read_text(errors="replace"), re.M)
+            if len(defs) > 1:
+                _DONE.update(real.get(d, d) for d in defs)
+    return stem in _DONE
+
+
+_DONE = None
 
 
 def put(stem, text):
@@ -222,7 +236,106 @@ def header(fl):
     return "" if fl == "-O2,p" else "/* CFLAGS: %s */\n" % fl
 
 
+DECL_LINE = re.compile(r"^    (?!return\b)[\w ]+?\**\s*\**\w+(?:\[[^\]]*\])?(?: __attribute__\(\([^;]*\)\))?;$")
+
+
+def decl_orders(text, limit=120):
+    """the function's leading local declarations in other orders (mwcc assigns registers and stack slots by
+    declaration order): all orders up to 5 locals, otherwise a fixed random sample"""
+    import itertools, random
+    lines = text.split("\n")
+    heads = [i for i, l in enumerate(lines) if re.match(r"^\w[^;]*\)\s*\{\s*$", l) and not l.startswith("static")]
+    if not heads:
+        return []
+    s = e = heads[-1] + 1
+    while e < len(lines) and DECL_LINE.match(lines[e]):
+        e += 1
+    block = lines[s:e]
+    if len(block) < 2:
+        return []
+    n = len(block)
+    arr = [i for i, l in enumerate(block) if "[" in l]
+    if n <= 5:
+        perms = list(itertools.permutations(range(n)))[1:]
+    elif 2 <= len(arr) <= 5:
+        # many locals: reorder only the arrays (stack layout) among their own slots
+        perms = []
+        for q in list(itertools.permutations(arr))[1:]:
+            p = list(range(n))
+            for slot, src in zip(arr, q):
+                p[slot] = src
+            perms.append(p)
+    else:
+        perms = [random.Random(k).sample(range(n), n) for k in range(limit)]
+    return ["\n".join(lines[:s] + [block[k] for k in p] + lines[e:]) for p in perms[:limit]]
+
+
+def rescue(a, text, fl, tmp):
+    """rewrites of a draft, then declaration orders of the closest result; returns (score, text)"""
+    import narrow, passthru, m2c_rewrite
+    flag = fl if MWCC else "gcc:" + fl
+    size = orig_size(a)
+
+    def score(v):
+        o = P.compile_src(v, flag, tmp)
+        if not o:
+            return 1 << 30
+        s = P.score(o, int(a, 16))
+        return 1 if s == 0 and len(P.elf_text(str(o))[0]) != size else s
+    best = (score(text), text)
+    if best[0] == 0:
+        return best
+    name = "func_" + a
+    for v in (passthru.variants(text, name) + narrow.variants(text, name) + m2c_rewrite.variants(text, asm_of(a))):
+        s = score(v)
+        if s < best[0]:
+            best = (s, v)
+            if s == 0:
+                return best
+    if MWCC and best[0] <= DECL_MAX:
+        for base in dict.fromkeys([best[1], text]):
+            for v in decl_orders(base):
+                s = score(v)
+                if s < best[0]:
+                    best = (s, v)
+                    if s == 0:
+                        return best
+    return best
+
+
+DECL_MAX = int(sys.argv[sys.argv.index("--decl-max") + 1]) if "--decl-max" in sys.argv else 40
+
+
+def parked():
+    """--parked [ID...]: rerun the rewrites and declaration orders on the drafts in src/nonmatching (mwcc ones),
+    which carry earlier hand fixes; a match is installed (--install) and its draft removed"""
+    from dedupe import flags_of
+    tmp = Path(tempfile.mkdtemp())
+    want = [x for x in sys.argv[1:] if re.fullmatch(r"[0-9A-F]{8}", x)]
+    files = sorted(DST_NM.glob("func_*.c"))
+    if want:
+        files = [f for f in files if f.stem[5:] in want]
+    n_ok = 0
+    for f in files:
+        t = f.read_text(errors="replace")
+        fl = flags_of(t)
+        if fl.startswith("gcc:") or done(f.stem):
+            continue
+        a = f.stem[5:]
+        sc, v = rescue(a, t, fl, tmp)
+        print(a, "OK" if sc == 0 else "score %d" % sc, flush=True)
+        if sc == 0:
+            n_ok += 1
+            if "--install" in sys.argv:
+                body = re.sub(r"^/\* CFLAGS: [^*]*\*/\n", "", v)
+                put(f.stem, header(fl) + body)
+                f.unlink()
+    print("matched", n_ok, "of", len(files))
+
+
 def main():
+    if "--parked" in sys.argv:
+        return parked()
     ids = [x for x in sys.argv[1:] if re.fullmatch(r"[0-9A-F]{8}", x) or x == "--zero"]
     if OVL:
         t = asm_text()
@@ -236,6 +349,7 @@ def main():
         ids = [a for a in ids if not done("func_%s" % a)]
         if MWCC:
             ids = [a for _, a in gcc_batch.region_functions(int(sys.argv[k + 1], 0), int(sys.argv[k + 2], 0), mwcc=True)]
+            ids = [a for a in ids if not done("func_%s" % a)]
         print(len(ids), "candidates", flush=True)
     elif ids == ["--zero"]:
         ids = Path("build/_zero_ids.txt").read_text().split()
@@ -281,14 +395,11 @@ def main():
         if not hit and best and "--rewrite" in sys.argv:
             # rewrites m2c gets wrong: arguments passed through to calls, s64 parameters that were ints, and the
             # source shapes in tools/m2c_rewrite.py (loops, array indexing, casts, pragmas)
-            import narrow, passthru, m2c_rewrite
-            name = "func_" + a
-            for v in (passthru.variants(best[2], name) + narrow.variants(best[2], name)
-                      + m2c_rewrite.variants(best[2], asm_of(a))):
-                o = P.compile_src(v, best[1] if MWCC else "gcc:" + best[1], tmp)
-                if o and P.score(o, int(a, 16)) == 0 and len(P.elf_text(str(o))[0]) == orig_size(a):
-                    hit, text = best[1], v
-                    break
+            sc, v = rescue(a, best[2], best[1], tmp)
+            if sc == 0:
+                hit, text = best[1], v
+            elif sc < best[0]:
+                best = (sc, best[1], v)
         if hit:
             n_ok += 1
             print(a, "OK", hit, flush=True)
