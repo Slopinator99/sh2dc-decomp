@@ -11,15 +11,27 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
+typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
+typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 #define NULL ((void *)0)
-extern s32 D_004C1280;
+M2C_UNK func_001124D0();
+M2C_UNK func_0024CA30();
+extern s8 *D_003FF780;
 
-s8 *func_00132580(void) {
-    s32 temp_v0;
+void func_00293CF0(s32 arg0) {
+    sceVu0FMATRIX m0;
+    sceVu0FMATRIX m1;
+    M2C_UNK var_a1;
+    M2C_UNK var_s0;
 
-    temp_v0 = D_004C1280 - 1;
-    if (temp_v0 < 0) {
-        return NULL;
+    if (arg0 != 0) {
+        var_a1 = 0x1A;
+        var_s0 = 0x16;
+    } else {
+        var_a1 = 0x18;
+        var_s0 = 0x14;
     }
-    return (signed char *)(&D_004C1280 + (temp_v0 * 0x10) + 4);
+    func_001124D0(m0, var_a1);
+    func_001124D0(m1, var_s0);
+    func_0024CA30(m0[3], m1[3], arg0, M2C_FIELD(D_003FF780, s16 *, 0x12));
 }

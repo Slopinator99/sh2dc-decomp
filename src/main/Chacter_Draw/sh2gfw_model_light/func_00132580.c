@@ -12,21 +12,14 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void func_0018DFA0();
-void func_0018E0D0();
-void func_0018E3C0();
-s32 func_002C1C60(f32);
-extern f32 D_010F6C10;
-M2C_UNK func_002BDB88();
+extern s32 D_004C1280;
 
-void func_0018E320(s8 *arg0, s32 arg1) {
-    M2C_UNK sp50;
-    M2C_UNK sp40;
-    M2C_UNK sp30;
+s8 *func_00132580(void) {
+    s32 temp_v0;
 
-    func_0018E3C0(&sp50);
-    func_002BDB88(&sp30, &sp50, arg1 + 0x20);
-    func_002BDB88(&sp40, &sp50, arg1 + 0x10);
-    func_0018E0D0(arg0, &sp30, &sp40);
-    func_0018DFA0(arg0, &sp30, &sp40, func_002C1C60(D_010F6C10));
+    temp_v0 = D_004C1280 - 1;
+    if (temp_v0 < 0) {
+        return NULL;
+    }
+    return (s8 *)(&D_004C1280 + temp_v0 * 4 + 1);
 }

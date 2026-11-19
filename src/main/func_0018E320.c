@@ -11,27 +11,24 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
+typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
+typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 #define NULL ((void *)0)
-M2C_UNK func_001124D0();
-M2C_UNK func_0024CA30();
-extern s8 *D_003FF780;
+void func_0018DFA0();
+void func_0018E0D0();
+void func_0018E3C0();
+s32 func_002C1C60(f32);
+extern f32 D_010F6C10;
+void func_002BDB88(void *, sceVu0FMATRIX, void *);
 
-void func_00293CF0(s32 arg0) {
-    M2C_UNK spA0;
-    M2C_UNK sp70;
-    M2C_UNK sp60;
-    M2C_UNK sp30;
-    M2C_UNK var_a1;
-    M2C_UNK var_s0;
+void func_0018E320(s8 *arg0, s8 *arg1) {
+    sceVu0FVECTOR v0;
+    sceVu0FVECTOR v1;
+    sceVu0FMATRIX m;
 
-    if (arg0 != 0) {
-        var_a1 = 0x1A;
-        var_s0 = 0x16;
-    } else {
-        var_a1 = 0x18;
-        var_s0 = 0x14;
-    }
-    func_001124D0(&sp30, var_a1);
-    func_001124D0(&sp70, var_s0);
-    func_0024CA30(&sp60, &spA0, arg0, M2C_FIELD(D_003FF780, s16 *, 0x12));
+    func_0018E3C0(m);
+    func_002BDB88(v0, m, arg1 + 0x20);
+    func_002BDB88(v1, m, arg1 + 0x10);
+    func_0018E0D0(arg0, v0, v1);
+    func_0018DFA0(arg0, v0, v1, func_002C1C60(D_010F6C10));
 }
