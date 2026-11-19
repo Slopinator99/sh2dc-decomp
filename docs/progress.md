@@ -1170,6 +1170,18 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
     prototype with an uninitialized local as the second argument matches.
   - `func_001EB970`: the original has a stack frame that ours lacks (not a register difference).
   - `func_002A8790`: the 0x1000B020 base lands in a0 in the original, v1 in ours; declaration order does not move it.
+- **"imm" main near-misses (2026-11-19):**
+  - **Stack locals as matrices:** m2c gives every `&spXX` its own `M2C_UNK`, so the frame is too small. When an
+    address is 0x30 past another local's, it is row 3 (translation) of a `sceVu0FMATRIX` (`float[4][4]`, aligned 16).
+    `func_0020A5D0`, `func_0027A020`, `func_00293CF0` (two matrices, `m0[3]`/`m1[3]`) and `func_0018E320` (one
+    matrix, two `sceVu0FVECTOR`) match this way; try every declaration order. 42 other near-misses still have
+    `M2C_UNK spXX` locals and are worth the same pass.
+  - `func_0018E320` sets a0, then a2, then a1 for `func_002BDB88(v, m, p)`: the prototype
+    `(void *, sceVu0FMATRIX, void *)` gives that order (all `void *` gives a0, a1, a2).
+  - `func_00132580`: `D_004C1280` is a count followed by 16-byte entries; `(s8 *)(&D + n * 4 + 1)` (element
+    scaling on the `s32`) matches, the byte forms do not.
+  - Parked: `func_00181510`, `func_002452A0`, `func_0028BCE0` multiply as `const * field` where the original has
+    `field * const`; swapping the source operands, division, `usefloatacc`, `fp_contract` and `-O1,p` don't change it.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
