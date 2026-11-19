@@ -17,12 +17,12 @@ s32 func_001BAAB0();
 extern s32 D_00399FD0;
 extern s32 D_00399FD8;
 extern s32 D_00399FE0;
-extern M2C_UNK D_0039A330;
-extern M2C_UNK D_0039A370;
-extern M2C_UNK D_0039A3B0;
-extern M2C_UNK D_0039A3F0;
-extern M2C_UNK D_0039A430;
-extern M2C_UNK D_0039A470;
+extern s8 D_0039A330[];
+extern s8 D_0039A370[];
+extern s8 D_0039A3B0[];
+extern s8 D_0039A3F0[];
+extern s8 D_0039A430[];
+extern s8 D_0039A470[];
 extern s8 *D_0039A4B0;
 extern s8 *D_0039A4B8;
 
@@ -40,8 +40,8 @@ void func_002462B0(s32 arg0) {
             D_00399FD8 = 0x3F266666;
             D_00399FE0 = 0x3FE66666;
             temp_a0 = arg0 * 0x10;
-            D_0039A4B0 = (signed char *)(&D_0039A3B0 + temp_a0);
-            D_0039A4B8 = (signed char *)(&D_0039A3F0 + temp_a0);
+            D_0039A4B0 = (D_0039A3B0 + temp_a0);
+            D_0039A4B8 = (D_0039A3F0 + temp_a0);
             return;
         default:
         case 4:
@@ -49,8 +49,8 @@ void func_002462B0(s32 arg0) {
             D_00399FD8 = 0x3F59999A;
             D_00399FE0 = 0x3FC00000;
             temp_a0_2 = arg0 * 0x10;
-            D_0039A4B0 = (signed char *)(&D_0039A330 + temp_a0_2);
-            D_0039A4B8 = (signed char *)(&D_0039A370 + temp_a0_2);
+            D_0039A4B0 = (D_0039A330 + temp_a0_2);
+            D_0039A4B8 = (D_0039A370 + temp_a0_2);
             return;
         }
     } else {
@@ -58,7 +58,7 @@ void func_002462B0(s32 arg0) {
         D_00399FD8 = 0x3F800000;
         D_00399FE0 = 0x3F800000;
         temp_a0_3 = arg0 * 0x10;
-        D_0039A4B0 = (signed char *)(&D_0039A430 + temp_a0_3);
-        D_0039A4B8 = (signed char *)(&D_0039A470 + temp_a0_3);
+        D_0039A4B0 = (D_0039A430 + temp_a0_3);
+        D_0039A4B8 = (D_0039A470 + temp_a0_3);
     }
 }

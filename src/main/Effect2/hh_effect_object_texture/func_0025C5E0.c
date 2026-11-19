@@ -56,16 +56,16 @@ int func_0025D940();
 void* func_002887B0();
 M2C_UNK func_001EA410();
 extern M2C_UNK D_003C9110;
-extern M2C_UNK D_0120CC40;
+extern HH_Local_TextureContext D_0120CC40[];
 
 u32 func_0025C5E0(HH_Local_TextureInfomeation *pTex_Info) {
-    HH_Local_TextureContext *temp_s4;
-    s32 temp_v0_2;
     u32 var_s0;
     s8 *temp_v0;
+    s32 temp_v0_2;
+    HH_Local_TextureContext *temp_s4;
 
     var_s0 = 0;
-    temp_s4 = (struct HH_Local_TextureContext *)(&D_0120CC40 + (pTex_Info->Register_Texture_ID * 0x50));
+    temp_s4 = &D_0120CC40[pTex_Info->Register_Texture_ID];
     if (temp_s4->Enable == 0) {
         temp_v0 = func_002887B0(3);
         temp_v0_2 = func_0025D940(pTex_Info->pFileID, temp_v0);
