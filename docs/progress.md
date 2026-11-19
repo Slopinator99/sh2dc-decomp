@@ -1193,6 +1193,13 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
     local, no cast, `usefloatacc` and `-O1,p` don't change it.
   - Parked: `func_00181510`, `func_002452A0`, `func_0028BCE0` multiply as `const * field` where the original has
     `field * const`; swapping the source operands, division, `usefloatacc`, `fp_contract` and `-O1,p` don't change it.
+- **`m2c_batch` extensions (2026-11-19).** `tools/m2c_rewrite.py` adds `bytes_` (byte-offset externs as `s8 D[]`),
+  `sp_locals` (address-only `spXX` locals as byte arrays sized to the next offset, ascending), `copies` (field runs as
+  one struct copy), `voidp` (prototypes with `void *` for address arguments) and `cse`; `tools/m2c_batch.py` adds a
+  declaration-order sweep on the closest variant (`--decl-max`, default 40) and `--parked` to rescue the drafts in
+  `src/nonmatching`. It reproduces 7 of 10 hand matches from this round. The first unattended run (3.5 h: parked
+  drafts, then 945 unmatched mwcc functions up to 0x400 bytes without drafts) matched only 4 (`func_001402E0`,
+  `00198090`, `00184C90`, `001A95F0`), plus `0017D110` on a rerun after a `passthru` crash fix: what is left mostly needs per-function ideas, not more blind variants.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
