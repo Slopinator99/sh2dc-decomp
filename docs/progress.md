@@ -1158,6 +1158,18 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
   in `func_0020B5A0` (the original subtracts in a0/v1, ours in v1/v0; statement forms, temporaries, return types and
   -O levels tried). On the way, `mar_main_close_to` `func_0020B280` matched as a normal file.
   Triage of the main near-miss pool (443 files): size 286, other 75, regs 32, order 25, imm 16, error 10.
+- **Register-only main near-misses (2026-11-19).** A sweep over every order of the leading local declarations
+  (with and without `#pragma opt_common_subs on`, `build/_w/rw/regsweep.py`) matched none of the 28 tried
+  (the `mar_timer_set` group was left out); best scores 2-196. Reading the diffs showed that the triage's "regs"
+  class also holds real code differences that the relocation masking hides:
+  - `&D_x + n * 0x50` on an `int`/`M2C_UNK` extern scales the offset by 4 (`sll 6` instead of `sll 4`). Typing the
+    extern as an array of the real struct (`HH_Local_TextureContext D_0120CC40[]`, `&D[n]`) or as `s8 D_x[]` fixed
+    `func_0025C5E0`, `func_0025CBD0`, `func_00244F20` and `func_002462B0`. The same cast applied blindly to the 20
+    other near-misses with `(&D_x + ` made them worse: their offsets are already in elements.
+  - `func_0025CBD0` also calls `func_001857B0(x, ?, 1)`: the original sets only a0 and a2. A three-argument
+    prototype with an uninitialized local as the second argument matches.
+  - `func_001EB970`: the original has a stack frame that ours lacks (not a register difference).
+  - `func_002A8790`: the 0x1000B020 base lands in a0 in the original, v1 in ours; declaration order does not move it.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
