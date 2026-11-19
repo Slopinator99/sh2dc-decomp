@@ -1180,6 +1180,17 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
     `(void *, sceVu0FMATRIX, void *)` gives that order (all `void *` gives a0, a1, a2).
   - `func_00132580`: `D_004C1280` is a count followed by 16-byte entries; `(s8 *)(&D + n * 4 + 1)` (element
     scaling on the `s32`) matches, the byte forms do not.
+  - **Stack-local pass** (`build/_w/rw/stackfix.py`, 42 files with `M2C_UNK spXX` locals): locals used only by
+    address become byte arrays sized to the gap to the next local (last one swept 0x10-0x100), all declaration
+    orders. One match (`func_0025B2E0`); most of the 42 have one such local and a different real problem.
+  - **Enemy state dispatchers:** `func_001423F0`, `0014D8F0`, `00155810`, `0015ECB0`, `00162410`, `0020FAA0`
+    (en_bos, en_edb, en_ike, en_pap, en_red, en_oni) are `TB t = D_x; t.f[arg0[1]](arg0);` with
+    `typedef struct { void (*f[6])(s8 *); } TB;` (the struct copy gives the lq/ld pair). m2c had read the call
+    argument as `&sp10`.
+  - Parked: the `s16[5]` table siblings (`func_001524A0`, `0015BD80`, `0015E480`, `00161920`, `00169C90`,
+    `0016E6E0`): `struct { s16 v[5]; } t = D_x; func_00145120(arg0, t.v[func_00144AD0(&t)]);` matches except the
+    int-to-float conversion (the original does `mtc1`/`cvt.s.w` in f12, ours goes through f0); a float local, an int
+    local, no cast, `usefloatacc` and `-O1,p` don't change it.
   - Parked: `func_00181510`, `func_002452A0`, `func_0028BCE0` multiply as `const * field` where the original has
     `field * const`; swapping the source operands, division, `usefloatacc`, `fp_contract` and `-O1,p` don't change it.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
