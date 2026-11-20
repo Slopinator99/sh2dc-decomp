@@ -387,6 +387,8 @@ def attempt(ovl, a, stray, db, tmp, perm_iters):
     i = t.index("glabel func_" + a)
     body = t[i:t.index("endlabel func_" + a, i)]
     ASM_TYPES = asm_types(body)
+    # `mfc1 rX` directly followed by a use of rX: the original toolchain had no hazard nop there (tools/mwcc_post.py)
+    sfx = " --orig-mfc1" if re.search(r"mfc1\s+\$(\w+), \$f\d+\n[^\n]*\*/\s+(?!nop\b)[^\n]*\$\1\b", body) else ""
     if CTX is None:
         CTX = write_ctx(db)
     raw = M.run_m2c(a, tmp, ["--context", str(CTX)]) or M.run_m2c(a, tmp)
@@ -403,7 +405,7 @@ def attempt(ovl, a, stray, db, tmp, perm_iters):
             for vol in (True, False):
                 text = compile_fix(HDR + build(c, db, cse, vol, comp=comp), tmp)
                 for tx in (text, arrays(text), arrays(frame_local(text, body))):
-                    for fl in ("-O1,p", "-O2,p"):
+                    for fl in ("-O1,p" + sfx, "-O2,p" + sfx):
                         sc = score(tx, fl, addr, tmp)
                         if sc is not None and (best is None or sc < best[0]):
                             best = (sc, fl, tx, (cse, vol, comp, c))
