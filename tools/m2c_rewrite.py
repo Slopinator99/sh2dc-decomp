@@ -16,6 +16,8 @@ combination worth compiling. A variant is only ever accepted when the compiled o
 - cse:     `#pragma opt_common_subs on`.
 - voidp:   unprototyped callees get a prototype from the call: `void *` for address arguments, s32 otherwise
            (mwcc then sets up the addresses first, as the original often does).
+- gap_args: a call with fewer arguments than the context prototype has parameters, where the asm never writes
+           some $aN below that count: m2c dropped that argument (the original passed an uninitialized local).
 - pragmas: `#pragma usefloatacc on` when the original uses the FPU accumulator (mula.s/madd.s/msub.s/adda.s) and
            `#pragma fast_fptosi on` when it truncates inline (cvt.w.s, raw word 0x46000024 and friends).
 """
@@ -187,9 +189,62 @@ def voidp(t):
     return t
 
 
+_NPARAMS = None
+
+
+def nparams():
+    """parameter counts of the prototypes in build/m2c_ctx.h (the stripped CTX_C copy has none)"""
+    global _NPARAMS
+    if _NPARAMS is None:
+        _NPARAMS = {}
+        try:
+            for m in re.finditer(r"\b(func_[0-9A-F]{8})\(([^)\n]*)\);", open("build/m2c_ctx.h").read()):
+                ps = [p for p in m.group(2).split(",") if p.strip() and p.strip() != "void"]
+                _NPARAMS[m.group(1)] = len(ps)
+        except OSError:
+            pass
+    return _NPARAMS
+
+
+def gap_args(t, asm):
+    written = set(re.findall(r"^\s*(?:/\*.*?\*/\s*)?(?!s[bhwdq]\b|swc1|sdc1|sqc2)[a-z0-9.]+\s+\$a([0-3]),", asm, re.M))
+    unset = [r for r in range(4) if str(r) not in written]
+    if not unset:
+        return t
+    np_, hit, fixed = nparams(), False, set()
+
+    def rep(m):
+        nonlocal hit
+        n = np_.get(m.group(1))
+        args = [a.strip() for a in ARGSPLIT.split(m.group(2))] if m.group(2).strip() else []
+        miss = [r for r in unset if r < (n or 0)]
+        if not n or len(args) + len(miss) != n:
+            return m.group(0)
+        for r in miss:
+            args.insert(r, "u_a%d" % r)
+        hit = True
+        fixed.add((m.group(1), n))
+        return "%s(%s)" % (m.group(1), ", ".join(args))
+    b = [x.start() for x in re.finditer(r"^[^\s#/].*\) \{$", t, re.M)]
+    if not b:
+        return t
+    nl = t.index("\n", b[-1]) + 1   # the definition line itself is not a call
+    head, body = t[:nl], t[nl:]
+    body = re.sub(r"\b(func_[0-9A-F]{8})\(((?:[^()]|\([^()]*\))*)\)", rep, body)
+    if not hit:
+        return t
+    decl = "".join("    s32 u_a%d;\n" % r for r in unset if "u_a%d" % r in body)
+    for name, n in fixed:   # a prototype in the draft with the shorter parameter list
+        head = re.sub(r"^([^\n(]*\b%s)\([^)\n]+\);$" % name,
+                      lambda x: x.group(0) if re.search(r"f32|float", x.group(0)) else
+                      "%s(%s);" % (x.group(1), ", ".join(["s32"] * n)), head, flags=re.M)
+    return head + decl + body
+
+
 def variants(text, asm):
     """the rewrites that change this draft, alone and combined (most combined first), without duplicates"""
-    steps = [loops, arrays, bytes_, casts, nots, copies, sp_locals, voidp, cse, lambda t: pragmas(t, asm)]
+    steps = [loops, arrays, bytes_, casts, nots, copies, sp_locals, voidp, lambda t: gap_args(t, asm), cse,
+             lambda t: pragmas(t, asm)]
     if re.search(r"\bsrl\b", asm):
         steps.append(unsigned)
     steps = [f for f in steps if f is cse or f(text) != text]

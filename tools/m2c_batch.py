@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / "tools"))
 import permute as P
+import m2c_fixc
 
 M2C = ["build/m2c/venv/bin/python", "build/m2c/src/m2c.py", "--target", "mipsee-gcc-c", "--valid-syntax",
        "--no-casts", "--comment-style", "none", "--stop-on-error"]
@@ -163,9 +164,16 @@ def mw_fix(text, tmp, rounds=6):
                             "-c", str(c), "-o", str(o)], capture_output=True, text=True)
         m = re.search(r"#\s+(\d+): .*\n#\s+Error:\s*\^+\n#\s+illegal implicit conversion from '[^']*' to\s*(?:\n#\s+)?'([^']*)'",
                       r.stdout + r.stderr)
-        if not m:
-            return text
         lines = text.split("\n")
+        if not m:
+            # arithmetic or a comparison on a pointer/struct value: the operands as ints (m2c_fixc.int_operands)
+            e = re.search(r"#\s+(\d+): .*\n#\s+Error:[\s^]*\n#\s+(?:illegal operand|type mismatch)\s*\n", r.stdout + r.stderr)
+            n = int(e.group(1)) - 1 if e else -1
+            if not 0 <= n < len(lines) or m2c_fixc.int_operands(lines[n]) == lines[n]:
+                return text
+            lines[n] = m2c_fixc.int_operands(lines[n])
+            text = "\n".join(lines)
+            continue
         n, ty = int(m.group(1)) - 1, m.group(2)
         if not 0 <= n < len(lines):
             return text
@@ -375,7 +383,7 @@ def main():
                     # m2c leaves out declarations it found in the context, so the compile needs them
                     text = PRELUDE + CTX_C + text[len(PRELUDE):]
                 if MWCC:
-                    text = mw_fix(text, tmp)
+                    text = mw_fix(m2c_fixc.fix(text), tmp)
                 for fl in FLAGS:
                     o = P.compile_src(text, fl if MWCC else "gcc:" + fl, tmp)
                     if not o:
