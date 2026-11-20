@@ -1200,6 +1200,14 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
   `src/nonmatching`. It reproduces 7 of 10 hand matches from this round. The first unattended run (3.5 h: parked
   drafts, then 945 unmatched mwcc functions up to 0x400 bytes without drafts) matched only 4 (`func_001402E0`,
   `00198090`, `00184C90`, `001A95F0`), plus `0017D110` on a rerun after a `passthru` crash fix: what is left mostly needs per-function ideas, not more blind variants.
+- **Compile fixes for m2c drafts (2026-11-20): `tools/m2c_fixc.py`.** Of the 176 drafts mwcc rejected, 60 now
+  compile: undeclared `spXX` reads become fields of one stack struct at the original offsets, reads of "unset"
+  argument registers become parameters, the function's own conflicting context prototype is dropped, and `mw_fix`
+  casts the operands on lines rejected with `illegal operand`/`type mismatch`. Most of the rest read callee-saved
+  registers they never set (`saved_reg_s0`, `saved_reg_gp`). New rewrites: `gap_args` (an uninitialized local for an
+  argument register the asm never writes; reproduces `func_0025CBD0`) and `byteidx` (`T = i * K; &D + T` scales T
+  again: `(M2C_UNK *)((s8 *)&D + T)`). Rerun: `func_00176300`; by hand on top: `func_0013E9A0` (byteidx + an `s16`
+  store), `func_00189950` (the call result in a local before the add fixes `addu` operand order).
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
