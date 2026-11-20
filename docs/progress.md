@@ -1208,6 +1208,14 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
   argument register the asm never writes; reproduces `func_0025CBD0`) and `byteidx` (`T = i * K; &D + T` scales T
   again: `(M2C_UNK *)((s8 *)&D + T)`). Rerun: `func_00176300`; by hand on top: `func_0013E9A0` (byteidx + an `s16`
   store), `func_00189950` (the call result in a local before the add fixes `addu` operand order).
+- **Scoring fix and overlay recipes (2026-11-20).** `permute.score` compared a compile that came out short only with
+  the original's first bytes, so drafts mwcc folded to `return 1` looked like near-misses (001D9450 scored 6, now
+  410); missing bytes now count. A rerun of `ov_auto.py` (149 functions up to 0x800) matched nothing; by hand:
+  - gy_hxe 01F25670: `Q16 sp10 = D;` (16-byte struct copy gives lq/sq) and `&sp10` as the 5th argument (t0).
+  - gz_ryb 01F25C50: a chain of `beq` to one label followed by `b end` is a `switch` with shared case bodies, not
+    `||` (that ends in `bne`). mwcc compares the cases in reverse source order, and builds the constants from one
+    shared `lui`. Small externs passed by address (`s32 D`) come out `gp`-relative; declare them `s32 D[]`.
+  - Main: 0027D790 `(D != 0) ? 1 : 1` gives `movz` (`== 0` gives `movn`).
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
