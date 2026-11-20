@@ -18,6 +18,7 @@ combination worth compiling. A variant is only ever accepted when the compiled o
            (mwcc then sets up the addresses first, as the original often does).
 - gap_args: a call with fewer arguments than the context prototype has parameters, where the asm never writes
            some $aN below that count: m2c dropped that argument (the original passed an uninitialized local).
+- byteidx: `T = i * K; ... &D + T` on an untyped extern: T is already a byte offset.
 - pragmas: `#pragma usefloatacc on` when the original uses the FPU accumulator (mula.s/madd.s/msub.s/adda.s) and
            `#pragma fast_fptosi on` when it truncates inline (cvt.w.s, raw word 0x46000024 and friends).
 """
@@ -241,9 +242,23 @@ def gap_args(t, asm):
     return head + decl + body
 
 
+def byteidx(t):
+    """`T = i * K; ... &D + T` on an untyped extern: T is a byte offset, which `&D + T` scales again by 4"""
+    syms = set(re.findall(r"^extern %s (D_\w+);$" % UNTYPED, t, re.M))
+    temps = set(re.findall(r"^\s*(\w+) = [^;]*(?:\* (?:0x[0-9A-Fa-f]+|\d+)|<< \w+);$", t, re.M))
+    if not syms or not temps:
+        return t
+
+    def rep(m):
+        if m.group(1) not in syms or m.group(2) not in temps:
+            return m.group(0)
+        return "(M2C_UNK *)((s8 *)&%s + %s)" % (m.group(1), m.group(2))
+    return re.sub(r"&(D_\w+) \+ (\w+)\b(?![\[(.]|->)", rep, t)
+
+
 def variants(text, asm):
     """the rewrites that change this draft, alone and combined (most combined first), without duplicates"""
-    steps = [loops, arrays, bytes_, casts, nots, copies, sp_locals, voidp, lambda t: gap_args(t, asm), cse,
+    steps = [loops, arrays, bytes_, byteidx, casts, nots, copies, sp_locals, voidp, lambda t: gap_args(t, asm), cse,
              lambda t: pragmas(t, asm)]
     if re.search(r"\bsrl\b", asm):
         steps.append(unsigned)

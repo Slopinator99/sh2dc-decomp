@@ -27,10 +27,10 @@ void func_00185A60(void) {
     var_a1 = 0;
     while (var_a1 < 5) {
         temp_a2 = var_a1 * 0x90;
-        *(&D_00E56110 + temp_a2) = -1;
-        *(&D_00E56114 + temp_a2) = 0;
-        *(&D_00E56118 + temp_a2) = -1;
-        *(&D_00E56120 + temp_a2) = 0;
+        *((M2C_UNK *)((s8 *)&D_00E56110 + temp_a2)) = -1;
+        *((M2C_UNK *)((s8 *)&D_00E56114 + temp_a2)) = 0;
+        *((M2C_UNK *)((s8 *)&D_00E56118 + temp_a2)) = -1;
+        *((M2C_UNK *)((s8 *)&D_00E56120 + temp_a2)) = 0;
         var_a1 += 1;
     }
     D_00E55E84 = -1;

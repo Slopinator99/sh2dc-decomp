@@ -23,5 +23,5 @@ s32 func_00189950(f32 *origin) {
     func_001A61B0(&sp20_s.f20);
     func_002BDDC0(&sp20_s.f20, &sp20_s.f20, origin);
     temp_s0 = func_002C1C60(sp20_s.f28 / 2500.0f);
-    return func_002C1C60(sp20_s.f20 / 2500.0f) + (temp_s0 * 8);
+    { s32 t = func_002C1C60(sp20_s.f20 / 2500.0f); return t + (temp_s0 * 8); }
 }
