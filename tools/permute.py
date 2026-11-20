@@ -68,9 +68,12 @@ def score(obj, addr):
     orig = ROM[off:off + len(mine)]
     mm, om = apply_masks(mine, masks), apply_masks(orig, masks)
     bad = check_targets(mine, orig, relocs)
+    osz = orig_size(addr)
     if mm == om and not bad:
-        osz = orig_size(addr)
         return 0 if osz is None or osz == len(mine) else 1
+    if osz and osz > len(mine):
+        # a compile that comes out short is compared against the whole original, not just its first len(mine) bytes
+        om += ROM[off + len(mine):off + osz]
     a = [mm[i:i + 4] for i in range(0, len(mm), 4)]
     b = [om[i:i + 4] for i in range(0, len(om), 4)]
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
