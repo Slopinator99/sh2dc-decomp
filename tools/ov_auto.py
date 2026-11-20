@@ -167,6 +167,32 @@ def symbolize(c, vol=True):
     return c, lines
 
 
+def arrays(c):
+    """scalar `extern T D_x;` as `extern T D_x[];` (uses as D_x[0], &D_x as D_x): mwcc addresses small scalar
+    externs through $gp, the original through lui/lo like an array"""
+    for m in re.findall(r"^extern (?:volatile )?[\w ]*?\w (D_\w+);$", c, re.M):
+        c = re.sub(r"^(extern [^\n]* %s);$" % m, r"\1[];", c, flags=re.M)
+        c = re.sub(r"(?<![\w>.])%s\b(?![\[\w])" % m, m + "[0]", c)
+        c = re.sub(r"(^extern [^\n]* %s)\[0\]\[\];$" % m, r"\1[];", c, flags=re.M)
+        c = c.replace("&%s[0]" % m, m)
+    return c
+
+
+def frame_local(c, body):
+    """the top `s32 spNN;` whose address is passed on is a buffer up to the end of the frame (the callee fills it):
+    `s32 spNN[(frame - NN) / 4]`, so mwcc keeps the original frame size"""
+    m = re.search(r"addiu\s+\$sp, \$sp, -(0x[0-9A-F]+)", body)
+    locs = re.findall(r"^    s32 (sp([0-9A-F]+));$", c, re.M)
+    if not m or not locs:
+        return c
+    name, off = max(locs, key=lambda x: int(x[1], 16))
+    n = (int(m.group(1), 16) - int(off, 16)) // 4
+    if n < 2 or not re.search(r"&%s\b" % name, c) or re.search(r"\b%s\b(?! = )(?!;)" % name, c.replace("&" + name, "")):
+        return c
+    c = c.replace("    s32 %s;" % name, "    s32 %s[%d];" % (name, n), 1)
+    return re.sub(r"\b%s = " % name, "%s[0] = " % name, c.replace("&" + name, name))
+
+
 def fix_protos(c, db):
     """replace m2c's prototypes of known functions; drop its declarations of the symbols we declare ourselves"""
     def rep(m):
@@ -376,12 +402,13 @@ def attempt(ovl, a, stray, db, tmp, perm_iters):
         for cse in (True, False):
             for vol in (True, False):
                 text = compile_fix(HDR + build(c, db, cse, vol, comp=comp), tmp)
-                for fl in ("-O1,p", "-O2,p"):
-                    sc = score(text, fl, addr, tmp)
-                    if sc is not None and (best is None or sc < best[0]):
-                        best = (sc, fl, text, (cse, vol, comp, c))
-                    if sc == 0:
-                        return best, "ok", None
+                for tx in (text, arrays(text), arrays(frame_local(text, body))):
+                    for fl in ("-O1,p", "-O2,p"):
+                        sc = score(tx, fl, addr, tmp)
+                        if sc is not None and (best is None or sc < best[0]):
+                            best = (sc, fl, tx, (cse, vol, comp, c))
+                        if sc == 0:
+                            return best, "ok", None
     if best is None:
         return None, "no-compile", None
     if stray and best[0] > 0:
