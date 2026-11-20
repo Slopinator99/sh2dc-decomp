@@ -383,7 +383,7 @@ def main():
                     # m2c leaves out declarations it found in the context, so the compile needs them
                     text = PRELUDE + CTX_C + text[len(PRELUDE):]
                 if MWCC:
-                    text = mw_fix(m2c_fixc.fix(text), tmp)
+                    text = mw_fix(m2c_fixc.fix(text, asm_of(a)), tmp)
                 for fl in FLAGS:
                     o = P.compile_src(text, fl if MWCC else "gcc:" + fl, tmp)
                     if not o:

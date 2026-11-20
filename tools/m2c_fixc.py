@@ -98,8 +98,37 @@ def raw_addr(t):
     return re.sub(r"\*\((0x[0-9A-Fa-f]{6,8} \+ \()", r"*(volatile s32 *)(\1", t)
 
 
-def fix(t):
-    for f in (own_proto, sp_struct, unset_args, ptr_shift, raw_addr):
+A4 = "M2C_ERROR(/* Read from unset register $a4 */)"
+T0 = re.compile(r"(?:addiu|ori)\s+\$t0, \$zero, (-?0x[0-9A-Fa-f]+|-?\d+)\s*$|paddub\s+\$t0, \$zero, \$zero\s*$")
+
+
+def arg5(t, asm):
+    """m2c reads a 5th argument (in $t0) as unset; it is the constant the asm loads into $t0 before that call.
+    Only when every $a4 read lines up with one `$t0 = constant` in front of a jal, in order."""
+    n = t.count(A4)
+    if not n or not asm:
+        return t
+    vals, cur = [], None
+    for l in asm.split("\n"):
+        ins = re.sub(r"^.*\*/\s*", "", l).strip()
+        m = T0.search(ins)
+        if m:
+            cur = m.group(1) or "0"
+        elif re.match(r"jalr?\s", ins):
+            if cur is not None:
+                vals.append(cur)
+            cur = None
+        elif re.search(r"\$t0\b", ins.split(",")[0]):
+            cur = None
+    if len(vals) != n:
+        return t
+    for v in vals:
+        t = t.replace(A4, v, 1)
+    return t
+
+
+def fix(t, asm=None):
+    for f in (own_proto, sp_struct, unset_args, ptr_shift, raw_addr, lambda x: arg5(x, asm)):
         try:
             t = f(t)
         except Exception:

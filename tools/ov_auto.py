@@ -29,6 +29,7 @@ sys.argv = [sys.argv[0], "--mwcc"]
 import m2c_batch as M  # noqa: E402
 import permute as P  # noqa: E402
 import m2c_rewrite as R  # noqa: E402
+import m2c_fixc  # noqa: E402
 sys.argv = _argv
 M.M2C = [x for x in M.M2C if x != "--no-casts"]  # with real prototypes the casts make pointer arguments compile
 
@@ -358,13 +359,14 @@ def attempt(ovl, a, stray, db, tmp, perm_iters):
     addr = int(a, 16)
     t = (ROOT / ("asm/ntsc-u/overlays/%s/text.s" % ovl)).read_text()
     i = t.index("glabel func_" + a)
-    ASM_TYPES = asm_types(t[i:t.index("endlabel func_" + a, i)])
+    body = t[i:t.index("endlabel func_" + a, i)]
+    ASM_TYPES = asm_types(body)
     if CTX is None:
         CTX = write_ctx(db)
     raw = M.run_m2c(a, tmp, ["--context", str(CTX)]) or M.run_m2c(a, tmp)
     if not raw:
         return None, "m2c-fail", None
-    c = M.clean(raw)
+    c = m2c_fixc.arg5(M.clean(raw), body)  # 5th arguments ($t0) m2c reads as unset
     c = M.mw_fix(c, tmp)
     c = c[len(M.PRELUDE):] if c.startswith(M.PRELUDE) else c
     best = None
