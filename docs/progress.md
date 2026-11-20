@@ -1216,6 +1216,7 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
     `||` (that ends in `bne`). mwcc compares the cases in reverse source order, and builds the constants from one
     shared `lui`. Small externs passed by address (`s32 D`) come out `gp`-relative; declare them `s32 D[]`.
   - Main: 0027D790 `(D != 0) ? 1 : 1` gives `movz` (`== 0` gives `movn`).
+- **Switch rewrite (2026-11-20).** `m2c_rewrite.switches` (also tried by `ov_auto`) turns a chain of 3+ `==` on one variable, or `!=` chains guarding a `return`, into a switch with shared case bodies, labels in reverse m2c order. It reproduces gz_ryb func_01F25C50 unattended, but the rerun over the parked main drafts and the 147 unmatched overlay functions up to 0x800 bytes matched nothing new: the remaining misses are not switch-shaped.
 - **Unattended overlay matcher: `tools/ov_auto.py`** (run inside WSL). For every unmatched overlay function, smallest
   first, it makes an m2c draft with the beta-symbol prototypes as context, rewrites it in the matched style (symbols
   typed from the asm access, fallthrough state machines with `if (!x) break;`, a shared `return 0`, compound
