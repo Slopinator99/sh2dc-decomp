@@ -95,6 +95,9 @@ def link(name):
                     n2 = re.match(r"nonmatching (func_[0-9A-F]{8})\b", asm[j]).group(1)
                     if covers.get(n2) == covers[m.group(1)]:
                         i = j
+                    elif all(not l.strip() or re.search(r"\*/\s+nop\s*$", l) for l in asm[i:j]):
+                        # trailing nop padding after the object's last function comes from its section alignment
+                        i = j
             continue
         cur.append(asm[i])
         i += 1
