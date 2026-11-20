@@ -56,9 +56,15 @@ def compile_src(text, flag, tmp):
         subprocess.run([sys.executable, str(ROOT / "tools/eegcc.py"), *flag[4:].split(), "-c", str(c), "-o", str(o)],
                        capture_output=True)
         return o if o.exists() else None
-    subprocess.run(["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", flag, "-sym=on,elf",
+    words = flag.split()
+    post = "--orig-mfc1" in words  # tools/mwcc_post.py: drop the hazard nop the original toolchain did not emit
+    words = [w for w in words if w != "--orig-mfc1"]
+    subprocess.run(["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", *words, "-sym=on,elf",
                     "-sdatathreshold", "0", "-str", "readonly", "-enum", "min", "-d", "DEBUG", "-cwd", "source",
                     "-c", str(c), "-o", str(o)], capture_output=True)
+    if post and o.exists():
+        import mwcc_post
+        o.write_bytes(mwcc_post.process(o.read_bytes())[0])
     return o if o.exists() else None
 
 

@@ -1,0 +1,157 @@
+"""Post-pass for mwccps2 objects: remove the hazard nop our mwcc puts after `mfc1 rt, $fs` when the next instruction
+reads rt. The original toolchain did not emit that nop (see docs/progress.md, "The mfc1 hazard nop"); it is opt-in
+per file with `--orig-mfc1` in the CFLAGS comment.
+
+  mwcc_post.py in.o out.o
+
+The object stays a valid relocatable: .text is shrunk in place (other sections keep their file offsets), PC-relative
+branches inside .text are re-aimed, and relocation offsets, R_MIPS_26/R_MIPS_32 addends against .text and .text
+symbol values/sizes are shifted. Only single-function objects (or nops in the last function) are handled, because
+the padding between functions of one object comes from their alignment.
+"""
+import struct
+import sys
+
+SHT_SYMTAB, SHT_REL = 2, 9
+R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16 = 2, 4, 5, 6
+
+
+def reads(word, reg):
+    """does this instruction read GPR `reg` through its rs or rt field (conservative)"""
+    if word == 0:
+        return False
+    return reg != 0 and (((word >> 21) & 31) == reg or ((word >> 16) & 31) == reg)
+
+
+def branch_offset(word):
+    """the 16-bit PC-relative offset field if this is a conditional branch, else None"""
+    op = word >> 26
+    if op in (4, 5, 6, 7, 20, 21, 22, 23):  # beq bne blez bgtz + likely forms
+        return word & 0xFFFF
+    if op == 1 and ((word >> 16) & 31) in (0, 1, 2, 3, 16, 17, 18, 19):  # REGIMM bltz bgez ... bltzal bgezal
+        return word & 0xFFFF
+    if op == 17 and ((word >> 21) & 31) == 8:  # bc1f/bc1t/bc1fl/bc1tl
+        return word & 0xFFFF
+    return None
+
+
+def find_nops(text):
+    out = []
+    for i in range(4, len(text) - 4, 4):
+        prev, cur, nxt = (struct.unpack_from("<I", text, i + d)[0] for d in (-4, 0, 4))
+        if cur == 0 and prev >> 26 == 17 and (prev >> 21) & 31 == 0 and reads(nxt, (prev >> 16) & 31):
+            out.append(i)
+    return out
+
+
+def process(data):
+    data = bytearray(data)
+    shoff, = struct.unpack_from("<I", data, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 0x2E)
+    secs = []
+    for k in range(shnum):
+        secs.append(list(struct.unpack_from("<IIIIIIIIII", data, shoff + k * shentsize)))
+    names = secs[shstrndx]
+    name = lambda s: data[names[4] + s[0]:data.index(b"\0", names[4] + s[0])].decode()
+    texts = [k for k, s in enumerate(secs) if name(s) == ".text"]
+    if len(texts) != 1:
+        return bytes(data), 0
+    ti = texts[0]
+    t = secs[ti]
+    text = data[t[4]:t[4] + t[5]]
+    dels = find_nops(text)
+    if not dels:
+        return bytes(data), 0
+
+    def moved(addr):
+        return addr - 4 * sum(1 for p in dels if p < addr)
+
+    symtab = next(k for k, s in enumerate(secs) if s[1] == SHT_SYMTAB)
+    st = secs[symtab]
+    syms = []
+    for j in range(st[5] // 16):
+        o = st[4] + j * 16
+        nm, val, size, info, other, shndx = struct.unpack_from("<IIIBBH", data, o)
+        syms.append([o, val, size, info, shndx])
+    funcs = sorted(s[1] for s in syms if s[4] == ti and s[3] & 0xF == 2)
+    if any(f > dels[0] for f in funcs):
+        sys.exit("mwcc_post: nop to remove is before another function of the same object (padding not handled)")
+
+    # branches inside .text (positions and targets before removal)
+    newtext = bytearray()
+    for i in range(0, len(text), 4):
+        if i in dels:
+            continue
+        w, = struct.unpack_from("<I", text, i)
+        off = branch_offset(w)
+        if off is not None:
+            target = i + 4 + ((off ^ 0x8000) - 0x8000) * 4
+            if 0 <= target <= len(text):
+                noff = (moved(target) - moved(i) - 4) // 4
+                w = (w & 0xFFFF0000) | (noff & 0xFFFF)
+        newtext += struct.pack("<I", w)
+
+    # self-check: every re-aimed branch lands on the instruction it aimed at before
+    for i in range(0, len(text), 4):
+        if i in dels:
+            continue
+        w, = struct.unpack_from("<I", text, i)
+        off = branch_offset(w)
+        if off is None:
+            continue
+        target = i + 4 + ((off ^ 0x8000) - 0x8000) * 4
+        if 0 <= target < len(text) and target not in dels:
+            nw, = struct.unpack_from("<I", newtext, moved(i))
+            nt = moved(i) + 4 + (((nw & 0xFFFF) ^ 0x8000) - 0x8000) * 4
+            if newtext[nt:nt + 4] != text[target:target + 4]:
+                sys.exit("mwcc_post: branch at %#x lost its target" % i)
+
+    # relocations
+    for s in secs:
+        if s[1] != SHT_REL:
+            continue
+        target_sec = s[7]
+        for j in range(s[5] // 8):
+            o = s[4] + j * 8
+            roff, rinfo = struct.unpack_from("<II", data, o)
+            sym, rtype = rinfo >> 8, rinfo & 0xFF
+            if target_sec == ti:
+                if roff in dels:
+                    sys.exit("mwcc_post: relocation on a removed nop")
+                # patch the addend in the already-rebuilt text
+                if sym < len(syms) and syms[sym][4] == ti and rtype in (R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16):
+                    sval = syms[sym][1]
+                    pos = moved(roff)
+                    w, = struct.unpack_from("<I", newtext, pos)
+                    if rtype == R_MIPS_26:
+                        a = (w & 0x3FFFFFF) << 2
+                        na = moved(sval + a) - moved(sval)
+                        w = (w & 0xFC000000) | ((na >> 2) & 0x3FFFFFF)
+                        struct.pack_into("<I", newtext, pos, w)
+                    elif moved(sval + 0x7FFF) != moved(sval) and rtype == R_MIPS_LO16:
+                        sys.exit("mwcc_post: HI16/LO16 against .text crossing a removed nop")
+                struct.pack_into("<I", data, o, moved(roff))
+            elif sym < len(syms) and syms[sym][4] == ti and rtype == R_MIPS_32:
+                sec = secs[target_sec]
+                a, = struct.unpack_from("<I", data, sec[4] + roff)
+                sval = syms[sym][1]
+                struct.pack_into("<I", data, sec[4] + roff, moved(sval + a) - moved(sval))
+
+    # symbols in .text
+    for o, val, size, info, shndx in syms:
+        if shndx == ti:
+            nv = moved(val)
+            ns = moved(val + size) - nv if size else 0
+            struct.pack_into("<II", data, o + 4, nv, ns)
+
+    data[t[4]:t[4] + len(newtext)] = newtext
+    data[t[4] + len(newtext):t[4] + t[5]] = bytes(t[5] - len(newtext))
+    t[5] = len(newtext)
+    struct.pack_into("<IIIIIIIIII", data, shoff + ti * shentsize, *t)
+    return bytes(data), len(dels)
+
+
+if __name__ == "__main__":
+    src, dst = sys.argv[1:3]
+    out, n = process(open(src, "rb").read())
+    open(dst, "wb").write(out)
