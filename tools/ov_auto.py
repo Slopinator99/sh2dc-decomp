@@ -28,6 +28,7 @@ _argv = sys.argv
 sys.argv = [sys.argv[0], "--mwcc"]
 import m2c_batch as M  # noqa: E402
 import permute as P  # noqa: E402
+import m2c_rewrite as R  # noqa: E402
 sys.argv = _argv
 M.M2C = [x for x in M.M2C if x != "--no-casts"]  # with real prototypes the casts make pointer arguments compile
 
@@ -367,20 +368,22 @@ def attempt(ovl, a, stray, db, tmp, perm_iters):
     c = M.mw_fix(c, tmp)
     c = c[len(M.PRELUDE):] if c.startswith(M.PRELUDE) else c
     best = None
-    for comp in (False, True):
+    sws = [c] + ([R.switches(c)] if R.switches(c) != c else [])  # chains of == on one variable as a switch
+    for c in sws:
+      for comp in (False, True):
         for cse in (True, False):
             for vol in (True, False):
                 text = compile_fix(HDR + build(c, db, cse, vol, comp=comp), tmp)
                 for fl in ("-O1,p", "-O2,p"):
                     sc = score(text, fl, addr, tmp)
                     if sc is not None and (best is None or sc < best[0]):
-                        best = (sc, fl, text, (cse, vol, comp))
+                        best = (sc, fl, text, (cse, vol, comp, c))
                     if sc == 0:
                         return best, "ok", None
     if best is None:
         return None, "no-compile", None
     if stray and best[0] > 0:
-        cse, vol, comp = best[3]
+        cse, vol, comp, c = best[3]
         lines = build(c, db, cse, vol, comp=comp).split("\n")
         for i, l in enumerate(lines):
             if not l.rstrip().endswith(";") or not l.startswith("    "):

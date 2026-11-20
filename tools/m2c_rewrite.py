@@ -19,6 +19,8 @@ combination worth compiling. A variant is only ever accepted when the compiled o
 - gap_args: a call with fewer arguments than the context prototype has parameters, where the asm never writes
            some $aN below that count: m2c dropped that argument (the original passed an uninitialized local).
 - byteidx: `T = i * K; ... &D + T` on an untyped extern: T is already a byte offset.
+- switches: a chain of 3+ `==` (or `!=` guarding a return) on one variable is a switch with shared case bodies,
+           labels in reverse m2c order (mwcc tests the cases last to first).
 - pragmas: `#pragma usefloatacc on` when the original uses the FPU accumulator (mula.s/madd.s/msub.s/adda.s) and
            `#pragma fast_fptosi on` when it truncates inline (cvt.w.s, raw word 0x46000024 and friends).
 """
@@ -256,9 +258,53 @@ def byteidx(t):
     return re.sub(r"&(D_\w+) \+ (\w+)\b(?![\[(.]|->)", rep, t)
 
 
+CHAIN_EQ = re.compile(r"^( *)if \(\((\w+) == (\w+)\)((?: \|\| \(\2 == \w+\))+)\) \{$")
+CHAIN_NE = re.compile(r"^( *)if \(\((\w+) != (\w+)\)((?: && \(\2 != \w+\))+)\) \{$")
+
+
+def switches(t):
+    """`if ((v == A) || (v == B) || (v == C)) { body }` (or `if ((v != A) && ...) { return; } rest`) is a switch whose
+    cases share one body; mwcc compares the cases in reverse source order, so the labels go in reverse m2c order"""
+    ls = t.split("\n")
+    i = 0
+    while i < len(ls):
+        m = CHAIN_EQ.match(ls[i]) or CHAIN_NE.match(ls[i])
+        if not m:
+            i += 1
+            continue
+        ind, v = m.group(1), m.group(2)
+        vals = [m.group(3)] + re.findall(r"\(%s [!=]= (\w+)\)" % v, m.group(4))
+        if len(vals) < 3:
+            i += 1
+            continue
+        end = next((j for j in range(i + 1, len(ls)) if ls[j] == ind + "}" or ls[j].startswith(ind + "} ")), None)
+        if end is None or ls[end] != ind + "}":
+            i += 1
+            continue
+        if m.re is CHAIN_EQ:
+            body, stop = ls[i + 1:end], end + 1
+        else:
+            if [l.strip() for l in ls[i + 1:end]] != ["return;"]:
+                i += 1
+                continue
+            stop = next((j for j in range(end + 1, len(ls)) if ls[j].strip() and not ls[j].startswith(ind)), None)
+            if stop is None:
+                i += 1
+                continue
+            body = ls[end + 1:stop]
+        if any(re.search(r"\b(break|continue|case|default)\b", l) for l in body):
+            i += 1
+            continue
+        new = [ind + "switch (%s) {" % v] + [ind + "case %s:" % x for x in reversed(vals)] + body + \
+              [ind + "    break;", ind + "}"]
+        ls[i:stop] = new
+        i += len(new)
+    return "\n".join(ls)
+
+
 def variants(text, asm):
     """the rewrites that change this draft, alone and combined (most combined first), without duplicates"""
-    steps = [loops, arrays, bytes_, byteidx, casts, nots, copies, sp_locals, voidp, lambda t: gap_args(t, asm), cse,
+    steps = [loops, arrays, bytes_, byteidx, casts, nots, copies, sp_locals, voidp, switches, lambda t: gap_args(t, asm), cse,
              lambda t: pragmas(t, asm)]
     if re.search(r"\bsrl\b", asm):
         steps.append(unsigned)
