@@ -1,3 +1,4 @@
+/* boat_right (src/Chacter/m3_boat.c, beta debug symbols, exact) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -21,10 +22,9 @@ void func_0025EF40(void) {
     case 0:
         func_0025DDF0(0, &D_0120D710);
         return;
+    case 1:
+        break;
     case 2:
         func_0025DDF0(2, &D_0120D710);
-        
-    case 1:
-        return;
     }
 }
