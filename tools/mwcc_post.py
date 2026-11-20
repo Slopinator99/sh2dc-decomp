@@ -91,7 +91,9 @@ def process(data):
                 w = (w & 0xFFFF0000) | (noff & 0xFFFF)
         newtext += struct.pack("<I", w)
 
-    # self-check: every re-aimed branch lands on the instruction it aimed at before
+    # self-check: every re-aimed branch lands on the instruction it aimed at before (compared by original position,
+    # since a target may itself be a re-aimed branch)
+    kept = [i for i in range(0, len(text), 4) if i not in dels]
     for i in range(0, len(text), 4):
         if i in dels:
             continue
@@ -103,7 +105,7 @@ def process(data):
         if 0 <= target < len(text) and target not in dels:
             nw, = struct.unpack_from("<I", newtext, moved(i))
             nt = moved(i) + 4 + (((nw & 0xFFFF) ^ 0x8000) - 0x8000) * 4
-            if newtext[nt:nt + 4] != text[target:target + 4]:
+            if not 0 <= nt // 4 < len(kept) or kept[nt // 4] != target:
                 sys.exit("mwcc_post: branch at %#x lost its target" % i)
 
     # relocations
