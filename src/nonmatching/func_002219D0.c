@@ -30,7 +30,7 @@ void func_002219D0(s32 arg0) {
     while (D_011F26C8 != NULL) {
         D_011F26C0 = M2C_FIELD(D_011F26C8, s8 **, 0x1DC);
         temp_a1 = M2C_FIELD(D_011F26C8, s16 *, 0x10);
-        if ((temp_a1 == arg0) && (temp_a1 != 0x10E) && (temp_a1 != 0x100) && (temp_a1 != 0x101) && ((temp_a1 < 0x800) || (temp_a1 >= 0x80C))) {
+        if ((temp_a1 == arg0) && (temp_a1 != 0x10E) && (temp_a1 != 0x100) && (temp_a1 != 0x101) && ((temp_a1 < 0x800) || (temp_a1 > 0x80B))) {
             func_001D16A0(D_011F26C8, 0, 0);
         }
         D_011F26C8 = D_011F26C0;
@@ -38,8 +38,8 @@ void func_002219D0(s32 arg0) {
     var_s0 = 0;
     while (var_s0 < 0x25) {
         temp_a0 = var_s0 * 0x34;
-        if (arg0 == *(&D_011F2B42 + temp_a0)) {
-            func_00221B00(&D_011F2B40 + temp_a0, 0xF);
+        if (arg0 == *((M2C_UNK *)((s8 *)&D_011F2B42 + (temp_a0)))) {
+            func_00221B00((M2C_UNK *)((s8 *)&D_011F2B40 + (temp_a0)), 0xF);
         }
         var_s0 += 1;
     }

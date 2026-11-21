@@ -41,6 +41,7 @@ s32 func_001C6060(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     u32 var_s4;
 
     spAC = arg1;
+    asm { nop }
     temp_fp = M2C_ERROR(/* Read from unset register $t0 */);
     var_s0 = NULL;
     var_s1 = 0;
@@ -88,6 +89,7 @@ s32 func_001C6060(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
                     } else {
                         var_s4 = 4;
                     }
+                    asm { nop }
                 }
             }
             break;
@@ -107,6 +109,7 @@ s32 func_001C6060(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
             } else {
                 temp_v0_3 = func_001C5770(var_s3);
                 D_00366210 = temp_v0_3;
+                asm { nop }
                 func_001C74F0(temp_v0_3);
                 var_s4 = 6;
             }
@@ -115,6 +118,7 @@ s32 func_001C6060(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
             if ((temp_fp != NULL) && (arg2 != NULL)) {
                 var_s0 = arg2;
                 var_s1 = *arg2;
+                asm { nop }
                 if (var_s1 == 0) {
                     goto block_28;
                 }

@@ -218,7 +218,7 @@ M2C_UNK func_002BDB88();
 M2C_UNK func_002BDCD0();
 
 void func_00193360(SHADOW_CHAR_MAN *man, f32 *spot_pos, SHADOW_ENV *shadow_env) {
-    u8 sp60[0x10] __attribute__((aligned(16)));
+    u8 sp60[0x40] __attribute__((aligned(16)));
     f32 *temp_a0;
     s32 temp_s1;
     s32 var_s0;

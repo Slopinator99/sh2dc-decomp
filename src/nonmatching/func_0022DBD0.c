@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_002984B8();
+M2C_UNK func_002984B8(s32, void *, s32);
 extern s8 *D_011F3300;
 extern s32 D_011F3310;
 extern M2C_UNK D_011F3330;
@@ -38,7 +38,7 @@ s32 func_0022DBD0(void) {
             if (var_f1 != 0.0f) {
                 goto block_9;
             }
-            func_002984B8(&D_011F3330, D_011F3300 + 0x408, 0x1FC0);
+            func_002984B8(0x11F3330, &D_011F3330, 0x1FC0);
             return 0;
         }
     }

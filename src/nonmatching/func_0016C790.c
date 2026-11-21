@@ -22,6 +22,7 @@ s32 func_0016C790(s8 *arg0) {
         return 0;
     }
     M2C_ERROR(/* unknown instruction: mula.s $f0, $f0 */);
+    asm { nop }
     var_v0 = 1;
     if ((temp_f2 * temp_f2) <= M2C_ERROR(/* unknown instruction: madd.s $f1, $f1, $f1 */)) {
         var_v0 = 0;

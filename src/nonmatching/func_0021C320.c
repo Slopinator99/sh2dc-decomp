@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 f32 func_0021C8A0();
-M2C_UNK func_0021D090();
-s32 func_0021D380();
-s32 func_0021D3E0();
+void func_0021D090(int, int, float);
+s32 func_0021D380(void *, f32);
+s32 func_0021D3E0(void *, f32);
 
 void func_0021C320(s8 *arg0) {
     f32 temp_f0;

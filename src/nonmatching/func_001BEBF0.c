@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern M2C_UNK D_002E45A2;
+extern s32 D_002E45A2[];
 extern M2C_UNK D_01148FC0;
 extern s32 D_01169048;
 extern s32 D_0116904C;
@@ -34,7 +34,7 @@ void fontSetBlankBox(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(temp_a3, s16 *, 0xA) = 0xFFF7;
         M2C_FIELD(temp_a3, s32 *, 0xC) = D_0116904C | (D_01169064 << 0x18);
         M2C_FIELD(temp_a3, s32 *, 0x10) = D_01169050 | (D_011699F6 << 0x18);
-        M2C_FIELD(temp_a3, s16 *, 6) = *(&D_002E45A2 + (D_01169048 * 4)) * 0x10;
+        M2C_FIELD(temp_a3, s16 *, 6) = D_002E45A2[D_01169048] * 0x10;
         D_011699EC += 1;
     }
 }

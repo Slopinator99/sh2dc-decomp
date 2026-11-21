@@ -36,7 +36,7 @@ u32 func_00286950(void) {
     if (D_012361E4 & 0x20) {
         var_v0 += 4;
     }
-    if (var_v0 >= 0x15) {
+    if (var_v0 > 0x14) {
         var_v0 = 0x14;
     }
     return var_v0;

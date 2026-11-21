@@ -27,6 +27,9 @@ loop_3:
 
     } else if (temp_a1 != temp_v1) {
         var_a0 += 8;
+        asm { nop }
+        asm { nop }
+        asm { nop }
         goto loop_3;
     }
     if (temp_a1 == 0) {

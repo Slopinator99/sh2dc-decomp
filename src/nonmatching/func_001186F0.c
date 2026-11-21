@@ -197,6 +197,8 @@ void func_001186F0(SubCharacter *p) {
         var_f1 -= 6.2831855f;
     } else if (var_f1 < -3.1415927f) {
         var_f1 += 6.2831855f;
+        asm { nop }
+        asm { nop }
     }
     p->rot.z = var_f1;
 }

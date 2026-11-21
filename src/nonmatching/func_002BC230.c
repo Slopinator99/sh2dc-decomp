@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_002BC0C8();
+s32 func_002BC0C8(s32, s32, s32);
 extern M2C_UNK D_01F23E90;
 
 s32 func_002BC230(s32 arg0, s32 arg1) {
     if (M2C_FIELD((&D_01F23E90 + ((arg1 * 0x1C) + (arg0 * 0x70))), s32 *, 0x10) == 0) {
         return 0;
     }
-    return func_002BC0C8(arg0, 0);
+    return func_002BC0C8(arg0, arg1, 0);
 }

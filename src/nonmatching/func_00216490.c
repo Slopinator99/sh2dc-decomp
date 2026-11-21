@@ -30,8 +30,7 @@ s32 func_00216490(s32 *arg0) {
         return 0;
     }
     var_a1 = 0;
-loop_6:
-    if (var_a1 < 0x40) {
+    while (var_a1 < 0x40) {
         temp_a2 = var_a1 * 0x60;
         M2C_FIELD((temp_a2 + *arg0), s8 *, 0x30) = 0x70;
         M2C_FIELD((temp_a2 + *arg0), s8 *, 0x31) = 0x68;
@@ -39,7 +38,6 @@ loop_6:
         M2C_FIELD((temp_a2 + *arg0), s8 *, 0x33) = 0x14;
         M2C_FIELD((temp_a2 + *arg0), s16 *, 0x50) = 1;
         var_a1 += 1;
-        goto loop_6;
     }
     return 0x40;
 }

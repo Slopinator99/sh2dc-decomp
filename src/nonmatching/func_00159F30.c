@@ -16,8 +16,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 s32 func_00144AD0();
 s32 func_001451B0();
 s32 func_00145A10();
-f32 func_00146200();
-M2C_UNK func_00147170();
+f32 func_00146200(void *, s32, f32);
+M2C_UNK func_00147170(void *, f32);
 M2C_UNK func_001486C0();
 s32 func_0015B6E0();
 M2C_UNK func_0015B9B0();
@@ -40,7 +40,7 @@ void func_00159F30(s8 *arg0) {
         func_0015B9B0(arg0, 1);
         M2C_FIELD(arg0, s8 *, 3) = M2C_FIELD(arg0, s8 *, 3) + 1;
     }
-    func_001486C0(arg0, func_00145A10(arg0), M2C_FIELD(arg0, s8 **, 0x20) + 0x20);
+    func_001486C0(arg0, func_00145A10(arg0), (s8 *)(M2C_FIELD(arg0, s8 **, 0x20) + 0x20));
     func_00147170(arg0 + 0x24, func_0015C060());
     M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x24);
     temp_v1 = M2C_FIELD(arg0, s8 **, 0x20);

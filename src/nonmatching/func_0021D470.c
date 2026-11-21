@@ -17,7 +17,7 @@ void func_0021C7B0();
 void func_0021C7D0();
 void func_0021C860();
 s32 func_0021C970();
-void func_0021CB60();
+void func_0021CB60(void);
 void func_0021CB90();
 void func_0021CBA0();
 s32 func_0021D6A0();
@@ -35,13 +35,13 @@ void func_0021D470(void) {
                 func_0021C7D0();
                 break;
             case 2:
-                func_0021CB60(temp_v0, sp[1]);
+                func_0021CB60();
                 break;
             case 3:
-                func_0021CB90(temp_v0, sp[1], sp[2]);
+                func_0021CB90(temp_v0);
                 break;
             case 4:
-                func_0021CBA0(temp_v0, sp[1], sp[2]);
+                func_0021CBA0(temp_v0);
                 break;
             case 5:
                 func_0021C7B0(temp_v0, 2);

@@ -16,10 +16,8 @@ void sh2gfw_allinit_lightenv(long long *arg0) {
     u32 var_a1;
 
     var_a1 = 0;
-loop_2:
-    if (var_a1 < 0x13) {
+    while (var_a1 < 0x13) {
         *arg0 = 0;
         var_a1 += 1;
-        goto loop_2;
     }
 }

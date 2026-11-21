@@ -61,7 +61,7 @@ extern shAttackInfo D_005B8310[66];
 extern short D_005BA3E8;
 
 FOG_OBJ_DATA *func_00170510(u64 ID) {
-    s16 var_a1;
+    s32 var_a1;
     shAttackInfo *var_v0;
 
     var_v0 = D_005B8310;

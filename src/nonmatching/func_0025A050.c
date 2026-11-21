@@ -27,6 +27,8 @@ loop_4:
         var_s0 = var_s1;
     } else {
         var_s1 += 1;
+        asm { nop }
+        asm { nop }
         goto loop_4;
     }
     return var_s0;

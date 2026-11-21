@@ -17,8 +17,8 @@ f32 func_0021D2B0(s8 *arg0, f32 fparg0) {
     f32 temp_f3;
     f32 var_f0;
     f32 var_f1;
-    u8 temp_a0;
-    u8 temp_v0_2;
+    s32 temp_a0;
+    s32 temp_v0_2;
     s8 *temp_v0;
 
     temp_f0 = M2C_FIELD(arg0, f32 *, 0);

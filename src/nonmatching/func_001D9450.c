@@ -38,6 +38,7 @@ s32 func_001D9450(s16 cond) {
     case 1:
         if (((cond << 0x30) >> 0x30) & 1) {
             return 0;
+            asm { nop }
         }
     default:
 block_10:

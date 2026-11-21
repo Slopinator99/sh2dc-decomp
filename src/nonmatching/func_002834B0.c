@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00282F70();
+M2C_UNK func_00282F70(void *, void *);
 extern M2C_UNK D_01223400;
 
 void func_002834B0(s32 *arg0, s64 arg1, s64 arg2, s32 arg3) {
@@ -26,5 +26,5 @@ void func_002834B0(s32 *arg0, s64 arg1, s64 arg2, s32 arg3) {
     sp18 = arg2;
     sp20 = arg3 - *arg0;
     sp24 = M2C_ERROR(/* Read from unset register $t0 */);
-    func_00282F70(&D_01223400, &sp10);
+    func_00282F70(0x1223400, &D_01223400);
 }

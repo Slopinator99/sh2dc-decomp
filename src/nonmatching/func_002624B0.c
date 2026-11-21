@@ -42,7 +42,7 @@ s32 func_002624B0(s32 arg0, s8 arg1, s32 arg2, s32 arg3) {
     if (func_00262470(arg2, arg3) != 0) {
         return 1;
     }
-    temp_s3 = (signed char *)(&D_0120D9C0 + 0x30 + (func_00262EA0(arg2, arg3) * 0x14));
+    temp_s3 = (signed char *)((M2C_UNK *)((s8 *)&D_0120D9C0 + (0x30 + (func_00262EA0(arg2, arg3) * 0x14))));
     temp_s4 = M2C_FIELD(temp_s3, s8 **, 0xC);
     var_s5 = 0;
     if (temp_s6 != 0) {

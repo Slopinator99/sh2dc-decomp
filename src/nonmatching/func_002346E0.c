@@ -25,7 +25,7 @@ void func_002346E0(s32 arg0, s64 arg1) {
     if (D_011F3310 & 0x40) {
         temp_s1 = M2C_FIELD(D_01148FC0, s32 *, 0x200AC);
         oddeven = 0x100;
-        fontPrintStrWide(fontGetMesAdr(D_011C1E80, arg0 & 0xFFFF), 0x100, (arg1 << 0x30) >> 0x30, 0xB4, M2C_ERROR(/* Read from unset register $a4 */));
+        fontPrintStrWide(fontGetMesAdr(D_011C1E80, arg0 & 0xFFFF), 0x100, (arg1 << 0x30) >> 0x30, 0xB4, 0xB4);
         oddeven = temp_s1;
     }
 }

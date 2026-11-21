@@ -23,8 +23,7 @@ s8 *func_0024DA00(s32 arg0) {
     var_v0 = NULL;
     var_f0 = 0.0f;
     var_a2 = 0;
-loop_5:
-    if (var_a2 < 4) {
+    while (var_a2 < 4) {
         temp_v1 = (signed char *)(arg0 + (var_a2 * 0x54));
         temp_a1 = temp_v1 + 0x1C;
         if (M2C_FIELD(temp_v1, s32 *, 0x1C) != 0) {
@@ -35,7 +34,6 @@ loop_5:
             }
         }
         var_a2 += 1;
-        goto loop_5;
     }
     return var_v0;
 }

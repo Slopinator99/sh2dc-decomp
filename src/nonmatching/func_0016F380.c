@@ -20,6 +20,7 @@ extern s16 D_005BA3F0;
 
 void func_0016F380(void) {
     D_005BA370 = 0;
+    asm { nop }
     func_0016F3D0(D_005BA3F0);
-    func_00175C40(&D_005B4C10, 0x3F800000, 0x200);
+    func_00175C40(0x5B4C10, 0x3F800000, 0x200);
 }

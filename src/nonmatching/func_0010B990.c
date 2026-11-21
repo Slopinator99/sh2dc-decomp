@@ -24,12 +24,22 @@ u16 *func_0010B990(s32 arg0) {
     u16 temp_a2_2;
 
     var_a1 = 0;
+    asm { nop }
     if (M2C_FIELD(D_003FF780, s16 *, 0x10) == 0x10E) {
         if (arg0 == 0x4E21) {
             return &D_002D19D0;
         }
 loop_6:
         temp_v0_2 = &D_002D19D0 + (var_a1 * 0xC);
+        asm { nop }
+        asm { nop }
+        asm { nop }
+        asm { nop }
+        asm { nop }
+        asm { nop }
+        asm { nop }
+        asm { nop }
+        asm { nop }
         temp_a2 = *temp_v0_2;
         if (((temp_a2 << 0x20) >> 0x20) == 0) {
             goto block_13;

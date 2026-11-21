@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 s32 func_001451B0();
-M2C_UNK func_00145510();
+void func_00145510(void *, float, float, float, float);
 s32 func_00145A10();
 f32 func_00146200();
 M2C_UNK func_00146BD0();
-M2C_UNK func_00147170();
+M2C_UNK func_00147170(void *, f32);
 M2C_UNK func_001486C0();
 s32 func_0015E0F0();
 M2C_UNK func_0015E120();
@@ -33,7 +33,7 @@ void func_0015CD30(s8 *arg0) {
     s8 temp_v0_2;
 
     if (func_001451B0() != 0) {
-        func_00145510(arg0, 0x43160000, 0x44480000, 0x443B8000, 0x443B8000);
+        func_00145510(arg0, 1.5e+02f, 8e+02f, 7.5e+02f, 7.5e+02f);
         M2C_FIELD(arg0, s8 *, 2) = 4;
         M2C_FIELD(arg0, s8 *, 3) = 0;
         return;
@@ -59,8 +59,8 @@ void func_0015CD30(s8 *arg0) {
         M2C_FIELD(arg0, s8 *, 3) = M2C_FIELD(arg0, s8 *, 3) + 1;
         
     case 1:
-        func_001486C0(arg0, func_00145A10(arg0), M2C_FIELD(arg0, s8 **, 0x20) + 0x20);
-        M2C_FIELD(arg0, f32 *, 0xC4) = func_00146200(M2C_FIELD(arg0, s8 **, 0x20) + 0x20, func_00145A10(arg0), M2C_FIELD(arg0, f32 *, 0x24));
+        func_001486C0(arg0, func_00145A10(arg0), (s8 *)(M2C_FIELD(arg0, s8 **, 0x20) + 0x20));
+        M2C_FIELD(arg0, f32 *, 0xC4) = func_00146200(M2C_FIELD(arg0, s8 **, 0x20) + 0x20, func_00145A10(arg0), (s32)(M2C_FIELD(arg0, f32 *, 0x24)));
         break;
     }
     if (M2C_FIELD(arg0, s8 *, 9) == 1) {

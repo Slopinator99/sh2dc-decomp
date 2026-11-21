@@ -28,7 +28,7 @@ extern M2C_UNK D_01137C3C;
 extern f32 D_011F52F0;
 
 s32 func_00239710(void) {
-    s16 sp62;
+    s32 sp62;
     s16 sp60;
     s8 sp54;
     s8 sp53;
@@ -57,6 +57,7 @@ s32 func_00239710(void) {
     s32 var_v1;
 
     func_001B8BE0(D_011444C0, 2, -1, -1);
+    asm { nop }
     func_00175B70();
     sp20 = (signed char *)(D_011444C0);
     var_s0 = -1;
@@ -64,8 +65,7 @@ s32 func_00239710(void) {
     sp28 = -1;
     sp62 |= 1;
     if (&D_0037E6E0 != NULL) {
-loop_6:
-        if (var_s0 < 4) {
+        while (var_s0 < 4) {
             if (var_s0 == -1) {
                 var_a2 = 0;
                 var_v1 = 0;
@@ -99,7 +99,6 @@ loop_6:
             sp62 = temp_v0_2 | 0x20;
             func_001B8070(&sp20);
             var_s0 += 1;
-            goto loop_6;
         }
     }
     return 1;

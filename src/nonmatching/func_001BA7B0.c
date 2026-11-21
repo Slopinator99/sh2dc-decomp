@@ -96,7 +96,7 @@ int func_001B8E60(int glb_crd, float pos_x, float pos_z);
 int func_001BA7B0(int* ret, int glb_crd, float pos_x, float pos_z);
 int func_001BAAB0();
 extern Stage_Data* D_011377A0;
-extern M2C_UNK D_002E3230;
+extern s32 D_002E3230[];
 extern M2C_UNK D_002E3590;
 extern M2C_UNK D_002E35F0;
 extern M2C_UNK D_002E36D0;
@@ -106,7 +106,7 @@ extern M2C_UNK D_002E3820;
 s32 func_001BA7B0(s32 *ret, s32 glb_crd, f32 pos_x, f32 pos_z) {
     M2C_UNK *var_v1_3;
     s16 temp_v0;
-    s16 var_a0_4;
+    s32 var_a0_4;
     s32 temp_a1;
     s32 temp_s0;
     s32 var_a0;
@@ -123,20 +123,16 @@ s32 func_001BA7B0(s32 *ret, s32 glb_crd, f32 pos_x, f32 pos_z) {
         var_s1 = D_011377A0->glb_crd;
     }
     var_a0 = 0;
-loop_4:
-    if (var_a0 < 4) {
+    while (var_a0 < 4) {
         ret[var_a0] = 0;
         var_a0 += 1;
-        goto loop_4;
     }
     temp_s0 = func_001B8E60(var_s1, pos_x, pos_z);
     if (func_001BAAB0(var_s1) == 0) {
         var_a0_2 = 0;
-loop_8:
-        if (var_a0_2 < 4) {
-            ret[var_a0_2] = (var_s1 << 0x10) | *(var_a0_2 + (&D_002E3230 + (temp_s0 * 4)));
+        while (var_a0_2 < 4) {
+            ret[var_a0_2] = (var_s1 << 0x10) | *(var_a0_2 + (&D_002E3230[temp_s0]));
             var_a0_2 += 1;
-            goto loop_8;
         }
         return 0;
     }
@@ -146,6 +142,8 @@ loop_8:
         var_v1 = -1;
     }
     var_a0_3 = var_v1 + M2C_BITWISE(s32, (pos_x / 20000.0f));
+    asm { nop }
+    asm { nop }
     if (!(pos_z < 0.0f)) {
         var_v1_2 = 1;
     } else {
@@ -162,6 +160,7 @@ loop_8:
     switch (var_s1) {
     default:
         var_v1_3 = &D_002E3590;
+        asm { nop }
         var_a2 = 0x17;
         break;
     case 2:

@@ -176,7 +176,7 @@ struct shSkelton
 };
 int func_00105530();
 void* func_0011ECC0();
-void func_001202F0();
+void func_001202F0(void *, s32, s32, void *, s32);
 M2C_UNK func_001053A0();
 M2C_UNK func_00105610();
 extern _AnimeInfo D_003BE81C;

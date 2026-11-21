@@ -18,8 +18,7 @@ void func_0025A5B0(s32 arg0, u32 arg1) {
     s8 *temp_a2;
 
     var_a3 = 0;
-loop_5:
-    if (var_a3 < arg1) {
+    while (var_a3 < arg1) {
         temp_a2 = (signed char *)(arg0 + (var_a3 * 0x54));
         if (M2C_FIELD(temp_a2, s32 *, 0) != 0) {
             temp_f1 = M2C_FIELD(temp_a2, f32 *, 0x44) + 0.033333335f;
@@ -29,6 +28,5 @@ loop_5:
             }
         }
         var_a3 += 1;
-        goto loop_5;
     }
 }

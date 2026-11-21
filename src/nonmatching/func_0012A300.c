@@ -20,8 +20,7 @@ void func_0012A300(s8 *arg0) {
 
     if (!(M2C_FIELD(arg0, s32 *, 0x64) & 1)) {
         var_a1 = 0;
-loop_5:
-        if (var_a1 < M2C_FIELD(arg0, u32 *, 0xC)) {
+        while (var_a1 < M2C_FIELD(arg0, u32 *, 0xC)) {
             temp_a2 = (unsigned char *)(arg0 + M2C_FIELD(arg0, s32 *, 0x10) + var_a1);
             var_v1 = *temp_a2;
             if (var_v1 < 0xFE) {
@@ -29,7 +28,6 @@ loop_5:
             }
             *temp_a2 = var_v1;
             var_a1 += 1;
-            goto loop_5;
         }
         M2C_FIELD(arg0, s32 *, 0x64) = M2C_FIELD(arg0, s32 *, 0x64) | 1;
     }

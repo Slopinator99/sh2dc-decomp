@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 M2C_UNK func_002A8F40();
 s32 func_002AC670();
-M2C_UNK func_002AC6C8();
+M2C_UNK func_002AC6C8(void);
 
 void func_002AC890(s32 arg0) {
     s32 temp_v0;
@@ -23,7 +23,7 @@ void func_002AC890(s32 arg0) {
 loop_3:
     temp_v0 = func_002AC670(arg0);
     if (temp_v0 != 0) {
-        func_002AC6C8(temp_v0);
+        func_002AC6C8();
         goto loop_3;
     }
     func_002A8F40(temp_v0);

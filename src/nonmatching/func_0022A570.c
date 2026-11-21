@@ -21,13 +21,12 @@ void func_0022A570(s8 *name) {
     s8 *var_a1;
 
     var_a1 = name;
-loop_2:
-    if (*var_a1 != 0) {
+    while (*var_a1 != 0) {
         var_a1 += 1;
-        goto loop_2;
     }
 loop_6:
     var_a1 -= 1;
+    asm { nop }
     if (name >= var_a1) {
 
     } else if (*var_a1 == 0x2F) {
@@ -44,5 +43,6 @@ loop_12:
         return;
     }
     var_a2 = M2C_ERROR(/* Read from unset register $a2 */) + 1;
+    asm { nop }
     goto loop_12;
 }

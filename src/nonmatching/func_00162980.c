@@ -18,8 +18,8 @@ s32 func_001451B0();
 s32 func_001453B0();
 s8 *func_00145A10(s8 *);
 f32 func_00146200();
-M2C_UNK func_00147170();
-M2C_UNK func_00148680();
+M2C_UNK func_00147170(void *, f32);
+M2C_UNK func_00148680(void *, f32);
 M2C_UNK func_001486C0();
 s32 func_00164550();
 s32 func_00164650();
@@ -52,11 +52,11 @@ block_5:
         func_00148680(arg0 + 0x24, M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x34));
         M2C_FIELD(arg0, s8 *, 3) = M2C_FIELD(arg0, s8 *, 3) + 1;
     }
-    func_001486C0(arg0, func_00145A10(arg0), M2C_FIELD(arg0, s8 **, 0x20) + 0x20);
-    func_00147170(arg0 + 0x24, func_00165210());
+    func_001486C0(arg0, func_00145A10(arg0), (s8 *)(M2C_FIELD(arg0, s8 **, 0x20) + 0x20));
+    func_00147170(arg0 + 0x24, (s32)(func_00165210()));
     M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x24);
     temp_v1 = M2C_FIELD(arg0, s8 **, 0x20);
-    temp_f20 = func_00146200(temp_v1 + 0x20, func_00145A10(arg0), M2C_FIELD(temp_v1, f32 *, 0x34));
+    temp_f20 = func_00146200(temp_v1 + 0x20, func_00145A10(arg0), (s32)(M2C_FIELD(temp_v1, f32 *, 0x34)));
     M2C_FIELD(arg0, s16 *, 0xC) = M2C_BITWISE(s16, (4096.0f * func_00165070(arg0) * temp_f20));
     temp_v0 = func_00164650(arg0);
     if (temp_v0 == 5) {

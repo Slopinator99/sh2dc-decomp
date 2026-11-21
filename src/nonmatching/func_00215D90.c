@@ -34,8 +34,7 @@ void func_00215D90(s32 arg0, s32 arg1, s32 arg2) {
     do {
 
     } while (*(volatile s32 *)0x1000D400 & 0x100);
-loop_8:
-    if (var_v1 >= 0x1000) {
+    while (var_v1 >= 0x1000) {
         *(volatile s32 *)0x1000D480 = (D_011C1E60 << 0xC) + 0x70002000;
         *(volatile s32 *)0x1000D410 = (arg1 + arg2) - var_v1;
         *(volatile s32 *)0x1000D420 = 0x100;
@@ -52,7 +51,6 @@ loop_8:
         *(volatile s32 *)0x1000D000 = 0x100;
         D_011C1E60 ^= 1;
         var_v1 -= 0x1000;
-        goto loop_8;
     }
     do {
 

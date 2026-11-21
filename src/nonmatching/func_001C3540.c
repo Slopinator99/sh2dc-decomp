@@ -36,6 +36,7 @@ void func_001C3540(void) {
     s8 *temp_s0_9;
 
     temp_s0 = D_0116A564;
+    asm { nop }
     if (D_01169A0E == 0) {
 
     }

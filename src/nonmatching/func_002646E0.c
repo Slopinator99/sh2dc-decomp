@@ -23,6 +23,7 @@ s32 func_002646E0(s32 slot, s32 mapid, s8 *addr, s32 size) {
     s32 temp_v0;
 
     temp_v0 = func_00264620(slot, mapid, addr, size);
+    asm { nop }
     switch (temp_v0) {
     case 1:
         func_001D1B60(1, &D_003C9388);

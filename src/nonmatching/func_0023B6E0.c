@@ -103,5 +103,6 @@ block_9:
         D_01101B9C = 0;
         func_001B69D0();
         return 1;
+        asm { nop }
     }
 }

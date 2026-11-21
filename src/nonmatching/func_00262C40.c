@@ -34,8 +34,7 @@ s32 func_00262C40(s8 *arg0, s32 *arg1) {
         var_s2 = M2C_FIELD(temp_s0, s8 **, 0xC);
     }
     var_s3 = 0;
-loop_28:
-    if (var_s3 < 5) {
+    while (var_s3 < 5) {
         if (var_s3 == 4) {
             if (((M2C_FIELD(arg0, s32 *, 0) >> 0x10) & 0xFFFF) == 5) {
                 var_s6 = M2C_FIELD(arg0, s32 *, 0xC) + 1;
@@ -73,7 +72,6 @@ loop_28:
             var_s2 += 0x40;
         }
         var_s3 += 1;
-        goto loop_28;
     }
     return temp_s1;
 }

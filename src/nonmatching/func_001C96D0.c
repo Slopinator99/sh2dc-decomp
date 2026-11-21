@@ -26,9 +26,12 @@ s32 func_001C96D0(s8 *arg0, s32 arg1) {
     }
     M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & ~2) | ((func_001C9550(arg1, D_00366528, 1) & 1) * 2);
     M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & ~4) | ((func_001C9550() & 1) * 4);
+    asm { nop }
+    asm { nop }
     M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & ~8) | ((func_001C9550() & 1) * 8);
     M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & ~0x10) | ((func_001C9550() & 1) * 0x10);
     M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & ~0x20) | ((func_001C9550() & 1) << 5);
+    asm { nop }
     M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & ~0x40) | ((func_001C9550() & 1) << 6);
     M2C_FIELD(arg0, u8 *, 0) = (M2C_FIELD(arg0, u8 *, 0) & ~0x80) | ((func_001C9550() & 1) << 7);
     M2C_FIELD(arg0, u8 *, 1) = (M2C_FIELD(arg0, u8 *, 1) & ~1) | (func_001C9550() & 1);

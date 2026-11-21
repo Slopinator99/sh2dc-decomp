@@ -20,13 +20,11 @@ void MemoCommandCheck(void) {
     s32 var_a2;
 
     var_a2 = 0;
-loop_4:
-    if (var_a2 < 0x39) {
+    while (var_a2 < 0x39) {
         temp_a1 = *(&D_00374DE0 + (var_a2 * 0x10));
         if ((*(&D_011377B0 + ((temp_a1 >> 5) * 4)) >> (temp_a1 & 0x1F)) & 1) {
 
         }
         var_a2 += 1;
-        goto loop_4;
     }
 }

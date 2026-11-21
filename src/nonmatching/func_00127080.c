@@ -26,12 +26,10 @@ void shCharacterInitSkeltons(void) {
     var_a0 = (int *)(&D_00406880);
     D_0041DF80 = &D_00406880;
     var_a1 = 0;
-loop_2:
-    if (var_a1 < 0x18F) {
+    while (var_a1 < 0x18F) {
         *var_a0 = (int)(var_a0 + 0xF0);
         var_a1 += 1;
         var_a0 += 0xF0;
-        goto loop_2;
     }
     *var_a0 = (int)(NULL);
 }

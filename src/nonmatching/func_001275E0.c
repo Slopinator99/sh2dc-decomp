@@ -44,7 +44,7 @@ void ktVif1Ot2Init(ktVif1Ot2 *ot, u32 n_bits_1, _sceDmaTag *top_1, u32 n_bits_2,
     u32 var_a0;
 
     ot->top_1 = top_1;
-    ot->top_2 = M2C_ERROR(/* Read from unset register $t0 */);
+    ot->top_2 = top_2;
     ot->n_bits_1 = n_bits_1;
     ot->n_bits_2 = n_bits_2;
     temp_a2 = 1 << n_bits_1;
@@ -55,12 +55,10 @@ void ktVif1Ot2Init(ktVif1Ot2 *ot, u32 n_bits_1, _sceDmaTag *top_1, u32 n_bits_2,
     func_00298670(ot->top_2, 0, ot->length_2 * 0x10);
     var_a0 = 0;
     var_v1 = ot->top_2;
-loop_2:
-    if (var_a0 < ot->length_2) {
+    while (var_a0 < ot->length_2) {
         var_v1->id = 0x20;
         var_a0 += 1;
         var_v1 += 0x10;
-        goto loop_2;
     }
     ktVif1Ot2Reset(ot);
     func_002A92A0(0);

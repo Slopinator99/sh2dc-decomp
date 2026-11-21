@@ -17,11 +17,9 @@ s32 func_00291030(s8 *arg0) {
 
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     var_v1 = 0;
-loop_2:
-    if (var_v1 < 6) {
+    while (var_v1 < 6) {
         M2C_FIELD(((var_v1 * 4) + arg0), s32 *, 0x18) = 0;
         var_v1 += 1;
-        goto loop_2;
     }
     return 1;
 }

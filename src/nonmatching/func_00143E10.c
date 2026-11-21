@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 s32 func_00146B90();
 void func_0014AB90(s32, f32, s32);
-f32 func_001758C0();
+f32 func_001758C0(f32, f32);
 s64 func_00206950();
 
 void func_00143E10(s8 *arg0) {
@@ -26,7 +26,7 @@ void func_00143E10(s8 *arg0) {
     temp_v1 = M2C_FIELD(arg0, s16 *, 0xF6) - ((func_00206950() << 0x30) >> 0x30);
     M2C_FIELD(arg0, s16 *, 0xF6) = temp_v1;
     if (((temp_v1 << 0x30) >> 0x30) <= 0) {
-        temp_s1 = func_001758C0(-func_00146B90(0x5A), 0x3F800000);
+        temp_s1 = func_001758C0(-func_00146B90(0x5A), 1.0f);
         M2C_FIELD(arg0, s16 *, 0xF6) = func_00146B90(0xF0) + M2C_BITWISE(s32, temp_s1);
         func_0014AB90(0x4277, 0.3f, M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
     }

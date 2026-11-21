@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_00103F90();
+M2C_UNK func_00103F90(void *, f32);
 M2C_UNK func_00104DC0();
 M2C_UNK func_0011ED50();
 M2C_UNK func_0011FF80();
@@ -30,7 +30,7 @@ void func_00104DF0(s8 *arg0) {
         func_0011ED50(temp_a1);
         if (func_00279170() == 0) {
             func_0011FF80(arg0, 1);
-            func_00103F90(arg0, 0x3F800000);
+            func_00103F90(arg0, 1.0f);
             temp_f0 = M2C_FIELD(arg0, f32 *, 0x24);
             M2C_FIELD(arg0, f32 *, 0xA8) = temp_f0;
             M2C_FIELD(arg0, f32 *, 0xA4) = temp_f0;

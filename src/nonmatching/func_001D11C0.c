@@ -19,8 +19,7 @@ void func_001D11C0(u64 arg0) {
 
     var_a3 = 1;
     var_a2 = arg0;
-loop_35:
-    if (var_a2 != 0) {
+    while (var_a2 != 0) {
         temp_a1 = var_a3 & arg0;
         switch (temp_a1) {
         case 0x1100100:
@@ -55,9 +54,9 @@ loop_35:
             break;
         case 0x8:
             break;
+            asm { nop }
         }
         var_a3 *= 2;
         var_a2 = var_a2 >> 1;
-        goto loop_35;
     }
 }

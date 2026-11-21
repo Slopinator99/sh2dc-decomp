@@ -19,13 +19,12 @@ void func_00261F50(void) {
     s32 temp_a2;
     s32 temp_a2_2;
     s32 var_t3;
-    s8 var_t0;
+    s32 var_t0;
     s8 *temp_a0;
     s8 *temp_a0_2;
 
     var_t0 = 0;
-loop_5:
-    if (var_t0 < 2) {
+    while (var_t0 < 2) {
         temp_a2 = var_t0 * 0x1E0000;
         temp_a0 = (signed char *)((var_t0 * 0x14) + M2C_ERROR(/* Read from unset register $a3 */));
         M2C_FIELD(temp_a0, s32 *, 8) = temp_a2;
@@ -56,7 +55,6 @@ loop_3:
             goto loop_3;
         }
         var_t0 += 1;
-        goto loop_5;
     }
     M2C_FIELD(M2C_ERROR(/* Read from unset register $a3 */), s32 *, 0x574) = 0;
 }

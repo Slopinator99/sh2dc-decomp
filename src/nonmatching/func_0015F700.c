@@ -18,8 +18,8 @@ s32 func_001451B0();
 s32 func_00145790();
 s32 func_00145A10();
 f32 func_00145B00();
-f32 func_001461D0();
-f32 func_00146200();
+f32 func_001461D0(f32, f32);
+f32 func_00146200(void *, s32, f32);
 M2C_UNK func_001610A0();
 s32 func_00161290();
 s32 func_001614A0();
@@ -32,7 +32,7 @@ extern s32 D_0058B2DC;
 void func_0015F700(s8 *arg0) {
     f32 temp_f20;
     s32 temp_v0;
-    s8 temp_v1;
+    s32 temp_v1;
     s8 *temp_v1_2;
 
     if ((func_001451B0() == 0) || (func_001614A0(arg0) == 0)) {

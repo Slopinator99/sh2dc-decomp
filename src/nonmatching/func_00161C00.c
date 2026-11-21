@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 s32 func_00144AD0();
 M2C_UNK func_0014A9A0();
-f32 func_001758C0();
+f32 func_001758C0(f32, f32);
 
 void func_00161C00(s32 arg0) {
     f32 temp_f20;
 
     temp_f20 = 10.0f - (0.4f * func_00144AD0());
-    func_0014A9A0(arg0, M2C_BITWISE(s32, (temp_f20 + func_001758C0(0xC0800000, 0x3F000000))) << 0xB);
+    func_0014A9A0(arg0, M2C_BITWISE(s32, (temp_f20 + func_001758C0(-4.0f, 0.5f))) << 0xB);
 }

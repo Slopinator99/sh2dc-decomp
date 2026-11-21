@@ -28,6 +28,7 @@ s32 func_0025D7F0(s32 *arg0) {
     }
     func_0025D770(*arg0);
     temp_a3 = func_001C4AC0(M2C_ERROR(/* Read from unset register $a3 */));
+    asm { nop }
     if (D_0058B548 != 0) {
         if (temp_a3 != 0) {
             var_v0 = func_001C7040(temp_a3);

@@ -25,19 +25,15 @@ void func_0011F2C0(void) {
     var_a0 = &D_003FFD90;
     D_00406590 = &D_003FFD90;
     var_a1 = 0;
-loop_2:
-    if (var_a1 < 0x1F) {
+    while (var_a1 < 0x1F) {
         M2C_FIELD(var_a0, s8 **, 0x1DC) = (signed char *)(var_a0 + 0x340);
         var_a1 += 1;
         var_a0 += 0x340;
-        goto loop_2;
     }
     M2C_FIELD(var_a0, s8 **, 0x1DC) = NULL;
     var_a1_2 = 0;
-loop_5:
-    if (var_a1_2 < 0x20) {
+    while (var_a1_2 < 0x20) {
         *(&D_003FFD90 + (var_a1_2 * 0x340)) = var_a1_2;
         var_a1_2 += 1;
-        goto loop_5;
     }
 }

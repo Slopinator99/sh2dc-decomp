@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_002A9020();
+s32 func_002A9020(s32);
 extern s32 D_003B1244;
 
 void func_002ACDE8(void) {
     s8 sp[32];
     if (D_003B1244 == -1) {
-        D_003B1244 = func_002A9020(sp, 1, 1, 0);
+        D_003B1244 = func_002A9020(sp);
     }
 }

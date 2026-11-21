@@ -22,6 +22,7 @@ void func_001850C0(s8 *arg0) {
     temp_a2 = M2C_FIELD(arg0, s8 **, 0x3C);
     if (((s32)temp_v1 != (s32)temp_a2) && ((s32)temp_a2 != (s32)temp_v1)) {
         M2C_FIELD(M2C_FIELD(temp_a2, s8 **, 0x18), s8 **, 0x1C) = M2C_FIELD(temp_a2, s8 **, 0x1C);
+        asm { nop }
         M2C_FIELD(M2C_FIELD(temp_a2, s8 **, 0x1C), s8 **, 0x18) = M2C_FIELD(temp_a2, s8 **, 0x18);
         M2C_FIELD(temp_a2, s8 **, 0x1C) = M2C_FIELD(temp_a1, s8 **, 0x1C);
         M2C_FIELD(temp_a2, s8 **, 0x18) = temp_a1;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_001D1100();
+s32 func_001D1100(s32, u64);
 extern u8 D_0123625E;
 
 s32 func_00107DC0(s32 arg0, s32 arg1) {
@@ -25,8 +25,9 @@ s32 func_00107DC0(s32 arg0, s32 arg1) {
     if ((var_s0 & 0xFF) == 4) {
         return 0;
     }
-    if (func_001D1100(0, 0x10000000 << 0x20) != 0) {
+    if (func_001D1100(0, 0x1000000000000000ULL) != 0) {
         var_s0 = (var_s0 == 0) & 0xFF;
+        asm { nop }
     }
     return var_s0;
 }

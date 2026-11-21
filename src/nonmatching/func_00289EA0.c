@@ -22,6 +22,7 @@ void func_00289EA0(char *fmt, s32 x, s32 y, s32 z, ...) {
     char *ap;
 
     ap = (char *)__builtin_next_arg(z);
+    asm { nop }
     func_0029F710(buf, fmt, ap);
     func_001C0280(func_001773F0(buf), x, y, z, 0);
 }

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 s32 func_001C6B10();
 s32 func_001EC130();
-M2C_UNK func_001F0D00();
+M2C_UNK func_001F0D00(s32, f32);
 s32 func_001F0F30();
 M2C_UNK func_00215830();
 M2C_UNK func_0025D940(void *, s32);
@@ -43,7 +43,7 @@ void func_00218D70(void) {
         var_a1 = 0;
         while (D_011F1EB8 >= var_a1) {
             temp_a0 = *(&D_00374DE0[(var_a1) * 4]);
-            if (!((*(&D_011377B0 + ((temp_a0 >> 5) * 4)) >> (temp_a0 & 0x1F)) & 1)) {
+            if (!((*((M2C_UNK *)((s8 *)&D_011377B0 + (((temp_a0 >> 5) * 4)))) >> (temp_a0 & 0x1F)) & 1)) {
                 D_011F1EB0 -= 1;
             }
             var_a1 += 1;

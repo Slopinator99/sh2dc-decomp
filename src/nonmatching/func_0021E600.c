@@ -23,7 +23,10 @@ void func_0021E600(void) {
         func_0021E040(0xC);
     }
     func_0021E040(0xA);
+    asm { nop }
     func_0021E040(0xB);
+    asm { nop }
     func_0021E040(0xC);
+    asm { nop }
     func_0021E4F0(0, 0, 1, 1);
 }

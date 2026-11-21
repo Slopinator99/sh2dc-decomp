@@ -26,6 +26,7 @@ f32 func_0021D1E0(Lerp *arg0, f32 fparg0) {
     u32 b;
 
     t0 = arg0->t0;
+    asm { nop }
     t = (fparg0 - t0) / (arg0->t1 - t0);
     a = arg0->v0;
     b = arg0->v1;

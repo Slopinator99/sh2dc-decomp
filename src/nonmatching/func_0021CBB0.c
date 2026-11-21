@@ -25,6 +25,7 @@ loop_4:
 
     } else {
         var_a0 = M2C_ERROR(/* Read from unset register $a0 */) + 1;
+        asm { nop }
         goto loop_4;
     }
     return M2C_ERROR(/* Read from unset register $a1 */);

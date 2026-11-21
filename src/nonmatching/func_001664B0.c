@@ -18,12 +18,12 @@ s32 func_00144AD0();
 s32 func_001451B0();
 s32 func_00145A10();
 f32 func_00145B00();
-f32 func_00146200();
-M2C_UNK func_00147170();
-M2C_UNK func_00148680();
+f32 func_00146200(void *, s32, f32);
+M2C_UNK func_00147170(void *, f32);
+M2C_UNK func_00148680(void *, f32);
 M2C_UNK func_001486C0();
 M2C_UNK func_0014AC60();
-s32 func_0014AD20();
+void * func_0014AD20(s32, void *);
 s32 func_001693A0();
 M2C_UNK func_001697E0();
 M2C_UNK func_00169C90();
@@ -50,7 +50,7 @@ void func_001664B0(s8 *arg0) {
         M2C_FIELD(arg0, s8 *, 3) = M2C_FIELD(arg0, s8 *, 3) + 1;
     }
     if (M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), s32 *, 0x100) != 6) {
-        func_001486C0(arg0, func_00145A10(arg0), M2C_FIELD(arg0, s8 **, 0x20) + 0x20);
+        func_001486C0(arg0, func_00145A10(arg0), (s8 *)(M2C_FIELD(arg0, s8 **, 0x20) + 0x20));
     } else {
         M2C_FIELD(arg0, f32 *, 0x28) = func_00145B00(arg0);
     }

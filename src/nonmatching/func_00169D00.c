@@ -42,4 +42,6 @@ void func_00169D00(s8 *arg0) {
         break;
     }
     M2C_FIELD(arg0, s16 *, 0xC) = M2C_BITWISE(s16, (4096.0f * var_f0));
+    asm { nop }
+    asm { nop }
 }

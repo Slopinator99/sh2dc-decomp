@@ -38,8 +38,7 @@ void func_002376C0(void) {
     }
     temp_s1 = 0xA6 - M2C_BITWISE(s32, ((3.0f * (180.0f * M2C_FIELD(D_011F3300, f32 *, 0x2B510))) / 2.0f));
     var_s0 = -2;
-loop_17:
-    if (var_s0 < 3) {
+    while (var_s0 < 3) {
         temp_a1 = M2C_FIELD(D_011F3300, s8 *, 0x2B50B);
         temp_a0_2 = (temp_a1 * 2) + D_011F3300;
         temp_a3 = var_s0 + M2C_FIELD(temp_a0_2, s16 *, 0x2B4FC);
@@ -54,6 +53,5 @@ loop_17:
             }
         }
         var_s0 += 1;
-        goto loop_17;
     }
 }

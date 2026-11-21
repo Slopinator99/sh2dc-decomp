@@ -19,7 +19,7 @@ M2C_UNK func_001EA410();
 f32 func_00206960();
 M2C_UNK func_00287220();
 s32 func_00287330();
-s32 func_002C1DF0();
+s32 func_002C1DF0(f32);
 extern M2C_UNK D_003C3CC0;
 extern f32 D_011444C8;
 extern s32 D_011444E0;

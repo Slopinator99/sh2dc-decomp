@@ -25,11 +25,9 @@ void func_001314E0(void) {
     if (temp_v0 != NULL) {
         temp_s1 = M2C_FIELD(temp_v0, s8 **, 0xC);
         var_s0 = 0;
-loop_3:
-        if (var_s0 < M2C_FIELD(temp_s1, u32 *, 8)) {
-            func_00185790(M2C_FIELD(((var_s0 * 4) + temp_v0), s32 *, 0x7C), &D_00E794C0);
+        while (var_s0 < M2C_FIELD(temp_s1, u32 *, 8)) {
+            func_00185790(M2C_FIELD(((var_s0 * 4) + temp_v0), s32 *, 0x7C), 0xE794C0);
             var_s0 += 1;
-            goto loop_3;
         }
     }
 }

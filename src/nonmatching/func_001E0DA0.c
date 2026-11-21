@@ -25,6 +25,9 @@ s32 func_001E0DA0(f32 fparg0) {
         }
     } else {
         var_f14 = (M2C_ERROR(/* Read from unset register $f14 */) - ((M2C_ERROR(/* Read from unset register $f14 */) - M2C_ERROR(/* Read from unset register $f15 */)) / fparg0)) - M2C_ERROR(/* Read from unset register $f13 */);
+        asm { nop }
+        asm { nop }
+        asm { nop }
         if (var_f14 <= M2C_ERROR(/* Read from unset register $f15 */)) {
             var_f14 = M2C_ERROR(/* Read from unset register $f15 */);
         }

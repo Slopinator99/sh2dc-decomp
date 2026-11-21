@@ -54,6 +54,7 @@ void func_001B69D0(void) {
     D_01137C50 = 0;
     if (!(D_011376F8 <= 0.0f)) {
         func_00175B70(&sp10, 0x44);
+        asm { nop }
         sp3C = 0;
         sp3D = 0;
         sp3E = 0;

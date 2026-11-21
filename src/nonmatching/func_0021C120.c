@@ -22,7 +22,7 @@ s32 func_0021C770();
 s32 func_0021C7A0();
 s32 func_0021C7C0();
 s32 func_0021C950();
-M2C_UNK func_0021D560();
+M2C_UNK func_0021D560(s32, s32, f32);
 
 void func_0021C120(void) {
     s32 temp_s2;
@@ -33,8 +33,7 @@ void func_0021C120(void) {
     u32 var_s0;
 
     var_s0 = 0;
-loop_25:
-    if (var_s0 < 0x14) {
+    while (var_s0 < 0x14) {
         temp_v0 = func_0021C950(var_s0);
         if (func_0021C730(temp_v0) != 0) {
             temp_s2 = func_0021C7C0(temp_v0);
@@ -73,10 +72,10 @@ loop_25:
                             break;
                         }
                     }
+                    asm { nop }
                 }
             }
         }
         var_s0 += 1;
-        goto loop_25;
     }
 }

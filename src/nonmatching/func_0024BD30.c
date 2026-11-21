@@ -17,6 +17,7 @@ s32 func_0024B160();
 s32 func_0024BD30(void) {
     if (func_0024B160(0) != 0) {
 
+        asm { nop }
     }
     return M2C_ERROR(/* Read from unset register $a2 */);
 }

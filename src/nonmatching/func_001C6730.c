@@ -29,16 +29,19 @@ s32 func_001C6730(s32 arg0, s32 arg2, s32 arg3) {
     temp_s0 = D_003663A0;
     if (func_001C64D0(arg2) != 0) {
         func_00191600(&sp40);
+        asm { nop }
     } else {
         func_001914A0(&sp40, M2C_ERROR(/* Read from unset register $a2 */), 0x100);
     }
     sp13F = 0;
+    asm { nop }
     if (func_001C64D0(arg3) != 0) {
         func_00191600(&sp140, &sp40, arg3, 0x100);
     } else {
         func_001914A0(&sp140, arg3, 0x100);
     }
     sp23F = 0;
+    asm { nop }
     func_00191760(&sp140);
     return func_001914F0(arg0, temp_s0, &sp140, 0x100) < 0x100;
 }

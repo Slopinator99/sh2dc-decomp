@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 M2C_UNK func_0011EBE0();
-s32 func_0011F840();
+s32 func_0011F840(s32, s32, s32, s32, s32);
 s8 *func_001821B0();
 
 s32 func_00182AA0(s32 arg0) {
@@ -25,7 +25,7 @@ s32 func_00182AA0(s32 arg0) {
     if (temp_v0_2 == NULL) {
         return 0;
     }
-    temp_v0 = func_0011F840(arg0, 0, M2C_FIELD(temp_v0_2, s32 *, 0x10), M2C_FIELD(temp_v0_2, s32 *, 0x14), M2C_FIELD(temp_v0_2, s32 *, 0x18));
+    temp_v0 = func_0011F840(0, arg0, 0, M2C_FIELD(temp_v0_2, s32 *, 0x10), arg0);
     func_0011EBE0(temp_v0, M2C_FIELD(temp_v0_2, s32 *, 0x10), M2C_FIELD(temp_v0_2, s32 *, 0x14));
     return temp_v0;
 }

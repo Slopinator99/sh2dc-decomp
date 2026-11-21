@@ -17,8 +17,7 @@ void func_00141E50(s8 *arg0) {
     s32 temp_t1;
 
     var_t0 = 0;
-loop_2:
-    if (var_t0 < 0xC) {
+    while (var_t0 < 0xC) {
         temp_t1 = var_t0 * 0x180;
         M2C_FIELD((temp_t1 + M2C_FIELD(arg0, s32 *, 0x54)), s32 *, 0x40) = 0x3E800000;
         M2C_FIELD((temp_t1 + M2C_FIELD(arg0, s32 *, 0x54)), s32 *, 0x44) = 0x3F600000;
@@ -29,6 +28,5 @@ loop_2:
         M2C_FIELD((temp_t1 + M2C_FIELD(arg0, s32 *, 0x54)), s32 *, 0x160) = 0x3EC00000;
         M2C_FIELD((temp_t1 + M2C_FIELD(arg0, s32 *, 0x54)), s32 *, 0x164) = 0x3F400000;
         var_t0 += 1;
-        goto loop_2;
     }
 }

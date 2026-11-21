@@ -21,5 +21,5 @@ void SetSparksStartPos(s32 arg0, void *arg1) {
         M2C_FIELD(arg1, f32 *, 0) = -M2C_FIELD(arg1, f32 *, 0);
     }
     M2C_FIELD(arg1, f32 *, 4) = 375.0f * (-1.0f * shRandF());
-    M2C_FIELD(arg1, f32 *, 8) = shSway1f(-50.0f, 0x42480000);
+    M2C_FIELD(arg1, f32 *, 8) = shSway1f((s32)(-50.0f), 0x42480000);
 }

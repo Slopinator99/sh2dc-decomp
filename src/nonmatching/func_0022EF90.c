@@ -60,13 +60,11 @@ loop_2:
     func_00175750();
     var_s4_2 = (int *)(D_011F3300 + 0x36C);
     var_s0_2 = 0;
-loop_5:
-    if (var_s0_2 < 0x23) {
+    while (var_s0_2 < 0x23) {
         temp_s1_5 = func_0022E030(func_00175770(), 0x10);
         *var_s4_2 = func_00175770() ^ temp_s1_5;
         var_s4_2 += 4;
         var_s0_2 += 1;
-        goto loop_5;
     }
     M2C_FIELD(D_011F3300, s32 *, 0x35C) = func_0022E030(var_s2 - var_s5, 0xF);
     M2C_FIELD(D_011F3300, s32 *, 0x360) = M2C_FIELD(D_011F3300, s32 *, 0x1C) + ((var_s2 * 0x23D) + 0x90385916);
@@ -75,12 +73,10 @@ loop_5:
     var_a1 = 0;
     var_a0 = D_011F3300;
     var_s0_3 = 0;
-loop_8:
-    if (var_s0_3 < 0x7F) {
+    while (var_s0_3 < 0x7F) {
         var_a1 += *var_a0;
         var_a0 += 8;
         var_s0_3 += 1;
-        goto loop_8;
     }
     M2C_FIELD(D_011F3300, s64 *, 0x3F8) = var_a1;
     M2C_FIELD(D_011F3300, s32 *, 0x2B9D0) = temp_s3;

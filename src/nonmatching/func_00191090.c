@@ -39,6 +39,7 @@ loop_3:
     var_v1 = arg2;
     if (arg2 == -1) {
         var_v1 = temp_a0;
+        asm { nop }
     }
     M2C_FIELD(arg0, s32 *, 0x48) = var_v1;
     M2C_FIELD(arg0, s32 *, 0x60) = temp_a0;
@@ -54,6 +55,7 @@ loop_3:
             var_s1 = 0;
         } else {
             var_s1 = 1;
+            asm { nop }
         }
     }
     M2C_FIELD(arg0, s32 *, 0x50) = M2C_FIELD(arg0, s32 *, 0x28);

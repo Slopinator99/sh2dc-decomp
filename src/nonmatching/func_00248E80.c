@@ -29,7 +29,7 @@ s32 func_00248E80(s8 *arg0) {
         break;
     case 1:
         func_00248C20();
-        M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg0, f32 *, 0x14) + 0.033333335f;
+        M2C_FIELD(arg0, f32 *, 0x14) += 0.033333335f;
         if (M2C_FIELD(arg0, s8 *, 0x19) <= 0) {
             M2C_FIELD(arg0, u16 *, 0x10) = 2;
         }
