@@ -1,4 +1,4 @@
-/* CFLAGS: -O1,p */
+/* CFLAGS: -O1,p --orig-mfc1 */
 #pragma fast_fptosi on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0014AB90();
+void func_0014AB90(s32, f32, s32);
 f32 func_001757A0();
 f32 func_00206960();
 
@@ -28,7 +28,7 @@ void func_0016A480(s8 *arg0) {
         return;
     }
     if ((M2C_FIELD(arg0, s8 *, 9) == 2) || (temp_f20 = func_001757A0(), (temp_f20 < (0.2f * func_00206960())))) {
-        func_0014AB90(M2C_BITWISE(s32, (8.0f * func_001757A0())) + 0x2EE1, M2C_FIELD(arg0, s32 *, 0x20) + 0x20, 0x3F800000);
+        func_0014AB90(M2C_BITWISE(s32, (8.0f * func_001757A0())) + 0x2EE1, 1.0f, M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
         M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     }
 }
