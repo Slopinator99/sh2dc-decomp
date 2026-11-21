@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -23,7 +24,8 @@ extern s32 D_010F18D0;
 extern s32 D_010F18D8;
 extern s32 D_010F18E0;
 extern s32 D_010F18F0[];
-extern M2C_UNK D_010F1A70;
+typedef struct { s32 a; s8 pad[60]; } S1A70;
+extern S1A70 D_010F1A70[];
 extern M2C_UNK D_010F6B80;
 extern s32 D_010F6BD0;
 
@@ -33,7 +35,7 @@ void func_00198950(void) {
 
     var_a0 = 0;
     while (var_a0 < 4) {
-        *(&D_010F1A70 + (var_a0 << 6)) = 0;
+        D_010F1A70[var_a0].a = 0;
         var_a0 += 1;
     }
     D_010F6BD0 = 4;
