@@ -1271,3 +1271,57 @@ Overlays went from 283 to 539 of 718 functions. Every changed overlay was checke
   - gy_hxe 01F25670: t1 holds a copy of a1 in the original.
   - gz_emr 01F268C0: the compared global lands in f16 in the original; a local, a `register` local, an inline
     helper and a cast all give f1.
+
+## Main-executable draft pass (2026-11-21), 50 matches
+
+The 455 drafts in `src/nonmatching` were ranked by a register-aware diff that ignores immediates
+(`build/_w/main/rank.py`, git-ignored: each draft compiled through `permute.compile_src` at its own flags plus
+-O0/-O1,p/-O2,p/-O3,p/-O2,s with and without `--orig-mfc1`, or the ee-gcc variants; both sides disassembled with the
+same objdump). Score 0 there still allows wrong immediates, and most of the near-zero drafts were exactly that.
+
+Matched (each one commit, `make link` byte-identical): 00107BF0 001124F0 001281C0 00128690 00128D00 0012B190 00130930
+0013F0B0 0013FD10 0015C250 001644C0 00165380 0016A480 0016E750 00176370 00182560 00186DC0 00198950 0019FAE0 001C3FE0
+001CE920 001D17A0 001D2FE0 001F1A00 00213F80 00213FE0 0022E7B0 00237970 002412A0 0025B3D0 0025C880 0025EED0 00262FF0
+00270C90 0027E760 0027FC90 00288950 00289F50 002A94B0 002AA1F8 002AA220 002AA250 002AA2E8 002AA318 002AA340 002AA368
+002B0C68 002BA038 002BC6A8 002BDA40.
+
+What fixed them:
+- **m2c's double scaling.** `extern M2C_UNK D;` is s32, so `*(&D + i * 4)` or `&D + (i << 6)` scales twice. Type the
+  extern as an array of the real element (s32/f32 arrays, a 6-byte or 64-byte struct, `s16 D[][8][16]`) and index it.
+  Stack locals m2c sized at 0x10 are often a 64-byte matrix (frame size gives it away).
+- **Callee prototypes with floats.** `enSoundCall` (func_0014AB90) is `(int, float, int)`; m2c passes the float as a
+  third int (`0x3F800000`). `build/_w/main/sndfix.py` rewrites the drafts (5 matches here, 7 more drafts improved).
+  `shSway1f(f32, f32)` and float-returning callees (func_002A4278) need prototypes too, or mwcc calls `fptodp`.
+- **switch order:** mwcc tests the cases in reverse source order and lays out the bodies in source order. A case that
+  only `break`s is merged into the end; `return r;` (001CE920) or a separate `case 0: break;` keeps its own block.
+  An `&&` chain of `!=` tests that ends in a shared call is a `switch` with `default` (001644C0).
+- **Argument evaluation order:** a type-changing cast on an argument (`(s8 *)x`, `(void *)D`) makes mwcc evaluate
+  it before plain-variable arguments (001D17A0, 001D2FE0, 00237970). A short parameter in the prototype does the same
+  for an `lh` argument (0013FD10).
+- **Constant-address stores:** `T **p = D;` then `p[0] = x` is folded into `lui at; sw 0(at)`; the original stores
+  through p. `(T **)(u32)D` stops the fold (00262FF0).
+- **64-bit shifts:** `(arg0 << 36) >> 36` on a u64 miscompiles to a 32-bit zero extension in one expression; as
+  separate statements (`u64 t = arg0 << 36; t >>= 36;`) it gives `dsll32/dsrl32 4` (0027E760).
+- Smaller ones: nested ternary for a clamp that keeps the `b` after the last arm (00107BF0); `else { return; }` keeps a
+  `b end` (00130930); a separate loop counter (0025C880); a 64-byte struct copy for an 8x8-byte loop (001124F0); an
+  8-byte struct returned as `*(u64 *)&s` (0022E7B0); `max.s/min.s` and the final `mov.s` as gcc inline asm with
+  register variables (0025B3D0); `sync` as `__asm__ volatile` (002A94B0); the small gcc wrappers that store their
+  arguments into a stack block before calling (002AA1F8 family, 002BA038, 002B0C68, 002BDA40).
+
+Parked (drafts updated where the fix got closer):
+- 001850C0: the original has a dead `paddub v0,a2` (an inlined helper's return value?); inline helpers and returns
+  did not reproduce it.
+- 0019A640: one extra loop-exit nop before the epilogue in ours.
+- 001697E0, 001C7F20: the original branches to a `b end` instead of threading it; `return`, `goto`, empty else tried.
+- 00130200: the 5th argument (t0) is computed after the constant args in the original; casts, locals, prototypes no.
+- 0021E600/0021E6F0: t0/t1 hold call results across further calls to func_0021E040 (a `return 0` stub). mwcc does
+  this when the callee's body is visible (confirmed with a static copy), but the stub is 0x5C0 bytes away, so the
+  object cannot be placed contiguously by `tools/link.py`.
+- 00193450, 00241440, 0025D0D0, 00131460: one operand-order or destination-register difference left; 600 permuter
+  iterations found nothing.
+- 0015EA00, 0015E990: after mfc1 the original schedules two instructions before the use (toolchain, with
+  `--orig-mfc1` the nop is gone but the order is not).
+- 002B8B28 (ee-gcc): our gas does not fill the `jr` delay slot with the expanded `dsra ...,32` macro; the original did.
+- 002BC8F0/002BCD78 (ee-gcc): `*a0 += a1` lands in v0 instead of a1.
+- 002AA278/002AA2B0/002AA1B0 (ee-gcc): an extra `move v0,a1` / uncached-pointer constant in the args block.
+- 001BAAB0: the original keeps a dead `slti at` range check without a branch.
