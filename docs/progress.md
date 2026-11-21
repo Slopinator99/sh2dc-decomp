@@ -1393,3 +1393,46 @@ Full run (about an hour, 8 workers, 400 candidate compiles per draft):
 
 Most matches came from `args`/`proto2` (prototypes with `f32`, `s64` or `u64` parameters), then `icmp`, `widen` and
 `while`. Parked near misses (and their improved texts) remain in git-ignored scratch, not in `src/nonmatching`.
+
+## Hand pass on the 21-40 tier after auto_fix (2026-11-21), 37 matches
+
+The 364 drafts (src/nonmatching plus parked m2c near misses) at a masked byte score of 21-40 after the auto_fix run,
+worked closest first by number of differing instructions. 37 matched (one of them, 00194DB0, outside the tier but the
+same idiom), each one commit with a byte-identical `make link`.
+
+Matched: 00104150 00104FE0 00105F40 001063B0 00106990 00106BB0 001071C0 0011E150 00145CD0 001461D0 00146200 00176820
+00188650 0018E3F0 00194DB0 001A6410 001B29B0 001C1830 001CC6F0 001D9D50 001E0F60 001EB3D0 00206CF0 002074B0 00207A50
+0021AFB0 0021E060 00221C60 002227C0 0023C710 00243BD0 0024B050 00261090 00261180 00261910 002869E0 00286A40.
+
+Idioms:
+- **Chacter `m3_*` scripts** (16 matches). `HumanXXXFunction(s8 *p, s32 s)`: the switch value is loaded into the
+  second parameter (`s = p->0x14`), which puts it in `a1` and leaves `a0` alone. `func_0011ED50()` takes no arguments
+  and returns `s16`. `shCharacter*AnimeSet[P]`: `func_001202F0(p, 0, 2, &tab[n - K], base[n] + func_0011ECC0(p, n - K))`,
+  with `tab` a 12-byte entry array and the second call's result as the 5th argument (`t0`).
+- **`lq`/`sq` read by m2c as `long long` moves** at 16-byte strides: `__int128` fields, a 64-byte `{ __int128 v[4]; }`
+  element (0024B050), a 144-byte quadword union copied by value (001C1830), a clear loop written unrolled by four
+  (00188650). `lq t6/t7` pairs are the inline asm matrix copy (vbSetWorldScreenMatrix style).
+- **`fabsf`**: our mwcc has no intrinsic; `inline float fabsf(register float x) { asm { abs.s x, x } return x; }`.
+- **Uninitialized switch result**: m2c's `default: return (x == 0) ? K : M2C_ERROR(unset $v0)` is `s32 r; switch (x)
+  { case 0: r = K; ... } return r;` (gives `movz`; 002869E0, 00286A40, 00194DB0). A case that keeps its own `b end`
+  block is `case N: r = <the preloaded value>; break;` (001CC6F0).
+- **Callee parameter types**: an `s16` callee parameter sign-extends (`dsll32/dsra32 16`) at each call while the
+  caller's own parameters stay `s32` (001D9D50); a float parameter declared first makes mwcc load `$f12` before the int
+  arguments (00243BD0, 00146200).
+- **`(T *)(u32)&D`** keeps a global's address in a register so a field is read through it (0018E3F0); a cast on two of
+  the arguments evaluates them before the others.
+- Globals read into locals in source order (00145CD0); `x %= y` loads `y` first (0024B050); `-O3,p` fills the `jr`
+  delay slot with the last store (0023C710).
+
+Tooling: `tools/auto_fix.py` gains `fabs` (the inline helper above) and `q128` (`long long` fields at 16-byte offsets
+as `__int128` when the original moves quadwords). On the 80 drafts that use either, no automatic match but 25
+improved (0023C710 22 -> 2, 00188650 26 -> 12, 00243BD0 90 -> 2, 00146200 52 -> 2; finished by hand above).
+
+Still open (improved drafts in `src/nonmatching` with a `NON_MATCHING` note): the six `s16[5]` siblings of 001524A0
+(4: `mtc1`/`cvt.s.w` scheduling), 00149910 (11: mwcc folds the `+0x10` into the asm offsets), 00281810 (10), 002A5098
+(6, gcc register), 002BA668 (17, gcc CSE), 0012C2E0 (24), 002658E0 (16, s0/s1), 0016FE50 (11), 002428D0 (28: the
+original keeps a branch around an empty `if`). Not improved: 00105C10, 00106790, 002225E0 (`a0` live across a call to
+the file's `return 0` Init stub; a combined file with the stub, global or static, still reloads `a0`), 001C6730,
+00218A20, 0021CA00 (same effect for a2/a1/t0 across a non-adjacent callee), 0013D9F0 (`addu` operand order), 00185830,
+00216720 (saved-register order), 001C4140 (big-offset address form), and the gcc ones not tried. Scratch for this pass:
+`build/_w/t2140/` (diffs, variants, the auto_fix outputs for parked drafts).
