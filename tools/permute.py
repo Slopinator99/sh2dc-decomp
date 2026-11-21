@@ -58,13 +58,14 @@ def compile_src(text, flag, tmp):
         return o if o.exists() else None
     words = flag.split()
     post = "--orig-mfc1" in words  # tools/mwcc_post.py: drop the hazard nop the original toolchain did not emit
-    words = [w for w in words if w != "--orig-mfc1"]
+    mark = "--asm-mark" in words  # tools/mwcc_post.py: drop `.word 0x00000040` markers written in asm blocks
+    words = [w for w in words if w not in ("--orig-mfc1", "--asm-mark")]
     subprocess.run(["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", *words, "-sym=on,elf",
                     "-sdatathreshold", "0", "-str", "readonly", "-enum", "min", "-d", "DEBUG", "-cwd", "source",
                     "-c", str(c), "-o", str(o)], capture_output=True)
-    if post and o.exists():
+    if (post or mark) and o.exists():
         import mwcc_post
-        o.write_bytes(mwcc_post.process(o.read_bytes())[0])
+        o.write_bytes(mwcc_post.process(o.read_bytes(), post, mark)[0])
     return o if o.exists() else None
 
 

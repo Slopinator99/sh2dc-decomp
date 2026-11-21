@@ -2,7 +2,13 @@
 reads rt. The original toolchain did not emit that nop (see docs/progress.md, "The mfc1 hazard nop"); it is opt-in
 per file with `--orig-mfc1` in the CFLAGS comment.
 
-  mwcc_post.py in.o out.o
+`--asm-mark` (also opt-in per file) deletes every marker word `sll $zero, $zero, 1` (0x00000040, never emitted by
+the compiler). An inline asm block writes `.word 0x00000040` where the original toolchain had no hazard nop, e.g.
+`asm { mtc1 i, f; .word 0x00000040; cvt.s.w f, f }` for the original's in-place int-to-float conversion: our
+assembler inserts a nop after `mtc1` when the next instruction reads the register, but not when an opaque `.word`
+follows (include/asm_mark.h has the macros).
+
+  mwcc_post.py [--mfc1] [--mark] in.o out.o      (default: --mfc1)
 
 The object stays a valid relocatable: .text is shrunk in place (other sections keep their file offsets), PC-relative
 branches inside .text are re-aimed, and relocation offsets, R_MIPS_26/R_MIPS_32 addends against .text and .text
@@ -35,16 +41,23 @@ def branch_offset(word):
     return None
 
 
-def find_nops(text):
+MARK = 0x00000040
+
+
+def find_nops(text, mfc1=True, mark=False):
     out = []
-    for i in range(4, len(text) - 4, 4):
-        prev, cur, nxt = (struct.unpack_from("<I", text, i + d)[0] for d in (-4, 0, 4))
-        if cur == 0 and prev >> 26 == 17 and (prev >> 21) & 31 == 0 and reads(nxt, (prev >> 16) & 31):
+    for i in range(0, len(text), 4):
+        cur, = struct.unpack_from("<I", text, i)
+        if mark and cur == MARK:
             out.append(i)
+        elif mfc1 and 4 <= i < len(text) - 4:
+            prev, nxt = (struct.unpack_from("<I", text, i + d)[0] for d in (-4, 4))
+            if cur == 0 and prev >> 26 == 17 and (prev >> 21) & 31 == 0 and reads(nxt, (prev >> 16) & 31):
+                out.append(i)
     return out
 
 
-def process(data):
+def process(data, mfc1=True, mark=False):
     data = bytearray(data)
     shoff, = struct.unpack_from("<I", data, 0x20)
     shentsize, shnum, shstrndx = struct.unpack_from("<HHH", data, 0x2E)
@@ -59,7 +72,7 @@ def process(data):
     ti = texts[0]
     t = secs[ti]
     text = data[t[4]:t[4] + t[5]]
-    dels = find_nops(text)
+    dels = find_nops(text, mfc1, mark)
     if not dels:
         return bytes(data), 0
 
@@ -154,6 +167,8 @@ def process(data):
 
 
 if __name__ == "__main__":
-    src, dst = sys.argv[1:3]
-    out, n = process(open(src, "rb").read())
+    opts = [a for a in sys.argv[1:] if a.startswith("--")]
+    src, dst = [a for a in sys.argv[1:] if not a.startswith("--")]
+    mfc1, mark = ("--mfc1" in opts or not opts), "--mark" in opts
+    out, n = process(open(src, "rb").read(), mfc1, mark)
     open(dst, "wb").write(out)
