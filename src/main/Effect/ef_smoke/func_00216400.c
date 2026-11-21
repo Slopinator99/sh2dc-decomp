@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,10 +14,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 f32 func_001757A0();
-f32 func_001758C0();
+f32 func_001758C0(f32, f32);
 
 void func_00216400(s8 *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x10) = func_001758C0(0xC2DC0000, 0x42DC0000);
+    M2C_FIELD(arg0, f32 *, 0x10) = func_001758C0(-1.1e+02f, 1.1e+02f);
     M2C_FIELD(arg0, f32 *, 0x14) = 40.0f + (100.0f * func_001757A0());
-    M2C_FIELD(arg0, f32 *, 0x18) = func_001758C0(0xC2DC0000, 0x42DC0000);
+    M2C_FIELD(arg0, f32 *, 0x18) = func_001758C0(-1.1e+02f, 1.1e+02f);
 }
