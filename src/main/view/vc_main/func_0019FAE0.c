@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern M2C_UNK D_003C3650;
+extern f32 D_003C3650[];
 
 f32 vcAdvantageDistOfOldCurRoad(s8 **arg0) {
     u32 temp_a0;
@@ -30,7 +30,7 @@ f32 vcAdvantageDistOfOldCurRoad(s8 **arg0) {
     case 3:
     case 4:
     case 5:
-        return *(&D_003C3650 + (M2C_FIELD(temp_a1, s32 *, 0x48) * 4));
+        return D_003C3650[M2C_FIELD(temp_a1, s32 *, 0x48)];
     case 1:
     case 2:
         return 50.0f;
