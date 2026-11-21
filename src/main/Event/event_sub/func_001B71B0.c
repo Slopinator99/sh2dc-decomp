@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,28 +18,17 @@ M2C_UNK func_0018A940();
 M2C_UNK func_0018A9E0();
 s32 func_001BAAB0();
 
-void func_001B71B0(s8 *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s8 *var_s0;
+typedef struct { s32 a; s32 b; } E;
 
-    var_s0 = arg0;
+void func_001B71B0(E *p) {
     if (func_001BAAB0(0) != 0) {
         func_0018A940();
-loop_3:
-        temp_a0 = M2C_FIELD(var_s0, s32 *, 0);
-        if (temp_a0 != 0) {
-            func_0018A9E0(temp_a0, M2C_FIELD(var_s0, s32 *, 4));
-            var_s0 += 8;
-            goto loop_3;
+        for (; p->a != 0; p++) {
+            func_0018A9E0(p->a, p->b);
         }
-        return;
-    }
-loop_6:
-    temp_a0_2 = M2C_FIELD(var_s0, s32 *, 0);
-    if (temp_a0_2 != 0) {
-        func_0018A8D0(temp_a0_2, M2C_FIELD(var_s0, s32 *, 4));
-        var_s0 += 8;
-        goto loop_6;
+    } else {
+        for (; p->a != 0; p++) {
+            func_0018A8D0(p->a, p->b);
+        }
     }
 }
