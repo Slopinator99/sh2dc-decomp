@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -15,5 +16,5 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 extern s8 *D_011F5C50;
 
 s32 func_002412A0(void) {
-    return (M2C_FIELD(D_011F5C50, s16 *, 0xC) != 0) ? 1 : -1;
+    return (M2C_FIELD(D_011F5C50, s16 *, 0xC) == 0) ? -1 : 1;
 }
