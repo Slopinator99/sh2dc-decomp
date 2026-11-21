@@ -1,7 +1,8 @@
+/* CFLAGS: -O1,p */
 #include "common.h"
 
 void *shEfctPkTaskHead();
-void EFCTSetAlphaEnvironment(void *, int);
+void EFCTSetAlphaEnvironment(void *, short);
 void EFCTMakePacket(void *, void *);
 void shEfctPkTaskTail();
 
