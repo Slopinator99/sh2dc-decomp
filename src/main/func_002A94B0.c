@@ -22,7 +22,7 @@ void func_002A94B0(void) {
 
     temp_v0 = func_002B1AE0();
     *(volatile s32 *)0x1000F000 = 4;
-    M2C_SYNC();
+    __asm__ volatile("sync");
     if (temp_v0 != 0) {
         func_002B1B28(4);
     }
@@ -31,7 +31,7 @@ void func_002A94B0(void) {
     } while (!(*(volatile s32 *)0x1000F000 & 4));
     temp_v0_2 = func_002B1AE0();
     *(volatile s32 *)0x1000F000 = 4;
-    M2C_SYNC();
+    __asm__ volatile("sync");
     if (temp_v0_2 != 0) {
         func_002B1B28(4);
     }
