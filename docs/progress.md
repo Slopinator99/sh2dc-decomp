@@ -1340,7 +1340,7 @@ only committed tooling change is `tools/m2c_batch.py --nm-dir DIR` (parks near m
   arrays, unset `$aN` reads turned into parameters, one-argument casts. A change is kept only if the masked byte score
   drops. On the 323 closest regenerated drafts: 7 matches (6 by the byte-offset rewrite, mostly the Effect2
   `hh_class_flame_*`/`smoke` family at `-O1,p`, 1 by a prototype), 32 more improved. The pass over the older
-  `src/nonmatching` drafts gained less: those were already hand-adjusted.
+  `src/nonmatching` drafts (already hand-adjusted) had no match yet when this was written.
 
 Lesson: the m2c double-scaling of `&D + i*4` on an untyped extern is the single most common cheap fix; it is worth
 applying to every new m2c output before anything else.
