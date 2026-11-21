@@ -648,6 +648,13 @@ def update_ctx(text, fl, tmp):
 
 
 def run(stem):
+    try:
+        return run1(stem)
+    except Exception as e:          # one bad draft must not stop the pool
+        return (stem, None, None, "error " + type(e).__name__, "")
+
+
+def run1(stem):
     path = SRC / (stem + ".c")
     text = path.read_text(errors="replace")
     addr = int(stem[5:13], 16)
@@ -667,7 +674,7 @@ def run(stem):
     CTX["calls"] = AF.calls(CTX["ins"])
     CTX["frame"] = AF.frame(CTX["ins"])
     fm = re.search(r"^[^\n;]*\b%s\(([^;{]*)\)\s*\{" % stem, text, re.M)
-    CTX["params"] = [re.findall(r"\w+", p)[-1] for p in fm.group(1).split(",")
+    CTX["params"] = [(re.findall(r"\w+", p) or ["?"])[-1] for p in fm.group(1).split(",")
                      if fm and p.strip() not in ("", "void")] if fm else []
     tmp = Path(tempfile.mkdtemp())
     best = score_text(text, flags, addr, tmp)
