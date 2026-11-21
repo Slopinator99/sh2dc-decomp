@@ -17,6 +17,8 @@ Transforms that read the original instructions (tools/asm_facts.py):
   widen   s8/u8/s16/u16 temporaries -> s32
   cmp     `x > 0.0f` <-> `0.0f < x`, `x < K` <-> `x <= K-1`, `x = x op y` -> `x op= y`
   nop     ours shorter than the original: `asm { nop }` after one statement (mwcc)
+  fabs    `fabsf` as an inline helper around `asm { abs.s }` (mwcc has no fabsf intrinsic here)
+  q128    `long long` fields at 16-byte offsets as `__int128` when the original moves quadwords (m2c's lq/sq)
 The loop restarts from the first transform after every accepted change. args/stack/cmp/nop try all their candidates
 and keep the best; the others take the first improvement. AUTO_BUDGET caps candidate compiles per draft (400).
 Validation: of the 32 regenerated drafts matched by hand on 2026-11-21, 11 match from the raw m2c text.
@@ -617,7 +619,38 @@ def t_ptrdiff(t):
     yield "ptrdiff", u[:k] + defs + u[k:]
 
 
-TRANS = [t_proto, t_args, t_ptrdiff, t_scale, t_unset, t_loop, t_stack, t_widen, t_cmp, t_nop, t_cast]
+FABSF = """inline float fabsf(register float x) {
+    asm { abs.s x, x }
+    return x;
+}
+"""
+
+
+def t_fabs(t):
+    """`fabsf(x)` (mwcc): no intrinsic in our mwcc, the original's `abs.s` comes from an inline asm helper"""
+    if CTX["gcc"] or "fabsf(" not in t or re.search(r"\bfabsf\s*\([^;]*\)\s*\{", t):
+        return
+    if not any(op == "abs.s" for op, ops in CTX["ins"]):
+        return
+    u = re.sub(r"^[^\n]*\bfabsf\s*\([^\n]*\);\n", "", t, flags=re.M)
+    k = u.index("\n", u.index("#define NULL")) + 1 if "#define NULL" in u else 0
+    yield "fabs", u[:k] + FABSF + u[k:]
+
+
+def t_q128(t):
+    """m2c reads `lq`/`sq` as 64-bit moves: `M2C_FIELD(x, long long *, K)` (K a multiple of 16) as `__int128 *`
+    when the original has quadword loads or stores"""
+    if not any(op in ("lq", "sq") and not any("(sp)" in o for o in ops) for op, ops in CTX["ins"]):
+        return
+    pat = re.compile(r"M2C_FIELD\(([^;]*?), (?:long long|s64|u64) \*, (0x[0-9A-Fa-f]+|\d+)\)")
+    u = pat.sub(lambda m: "M2C_FIELD(%s, __int128 *, %s)" % (m.group(1), m.group(2))
+                if int(m.group(2), 0) % 16 == 0 else m.group(0), t)
+    if u != t:
+        yield "q128", u
+
+
+TRANS = [t_proto, t_args, t_ptrdiff, t_scale, t_unset, t_loop, t_stack, t_widen, t_cmp, t_nop, t_cast, t_fabs,
+         t_q128]
 BEST = {t_args, t_stack, t_nop, t_cmp}
 
 
