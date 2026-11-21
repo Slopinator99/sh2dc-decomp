@@ -1,3 +1,5 @@
+/* CFLAGS: -O2,p */
+/* NON_MATCHING: auto_fix score 173 -> 168 (bigoff) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -79,5 +81,5 @@ loop_2:
         var_s0_3 += 1;
     }
     M2C_FIELD(D_011F3300, s64 *, 0x3F8) = var_a1;
-    M2C_FIELD(D_011F3300, s32 *, 0x2B9D0) = temp_s3;
+    ((struct { s8 p[0x2B9D0]; s32 v; } *)(D_011F3300))->v = temp_s3;
 }
