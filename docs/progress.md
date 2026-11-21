@@ -1488,3 +1488,35 @@ Still open (improved texts in `src/nonmatching` with a `NON_MATCHING` note): 002
 0022C110 (sign-extended copies in t3/t0 instead of t2/t3), 00219AF0 (not tried), 001EA5D0 (libgcc `__floatundisf`,
 gcc-scheduled; not mwcc). About 190 of the 236 entries were not reached. Scratch: `build/_w/t3/` (`todo.tsv` worklist,
 `w/` texts, `out/` auto_fix outputs, `matches.tsv`, `open.tsv`).
+
+### Continued: rows 47-110 of the worklist, siblings and `bigoff` (35 more matches)
+
+Matched (33 by hand, 2 by auto_fix with the new `bigoff`): 00218940 00214540 00214B10 00180EF0 00180FB0 00181080
+00181140 00181200 001B58C0 00203830 00219CA0 00203740 00203A50 00203BC0 00203F50 001B71B0 0022F620 001E9FD0 0022F5B0
+00261C30 001EA050 00255940 00256CD0 00258830 0028D250 0028E110 00157860 00226D60 00281ED0 00251110 0017A4C0 0025B7F0
+0025B870 00285400 00282330. Nine (00180EF0 00181080 00181140 00203A50 00203BC0 00203F50 00226D60 00281ED0
+00251110) are outside the tier, found as siblings of a tier match or by `bigoff`.
+
+- **`bigoff`** (new auto_fix transform, committed on its own): `M2C_FIELD(e, T *, K)` with K >= 0x8000 as a member
+  of an anonymous padded struct, `((struct { s8 p[K]; T v; } *)(e))->v`. m2c's byte-pointer arithmetic makes mwcc
+  build the offset with `lui/ori` and add it, while the original reaches the member with `lui at; addu; lw -N(at)`.
+  This is the "big-offset address form" listed as open for 001C4140. Over the 38 drafts with such offsets: 4 matches
+  (00226D60, 00281ED0, and 0022F5B0/0022F620 by hand), 20 improved (00226EA0 63 -> 17, 00225480 99 -> 46).
+- **Single-case switch**: `beq x,K,body; b end` at the top is `switch (x) { case K: ... break; }` (00261C30).
+- **if/else chain vs switch**: compares against a global in source order are an `if/else if` chain, not a switch
+  (00218940).
+- **Register order from declaration order**: temporaries or counters declared in reverse order swap their registers
+  (00256CD0: four pointer temporaries; 0025B7F0/0025B870: the inner counter declared first).
+- **16-byte vectors**: m2c's `long long spN = D; asm { nop }` is an aligned `struct { f32 x, y, z, w; }` copy
+  (`lq/sq` through addresses) (00255940 and 5 siblings); `build/_w/t3/vec.py` does it mechanically.
+- **`-O3,p`**: the `func_002A9090`/`func_002A90A0` wrappers (001E9FD0, 001EA050) fill call delay slots with the
+  prologue `sq`; a `do { if (g(a) == -1) break; } while (--n > 0)` loop.
+- **Load order in compares**: `D_A > D_B / 3` loads `D_A` first (00203830 family; the globals are `s32`).
+- **Caller-saved registers across same-file calls**: 0024B9D0, 001F1A40 and 0011F840 keep values in `t1`/`a2`
+  across a `jal` to a function in the same file. That looks like interprocedural register allocation; not reproduced.
+
+Also parked with notes: 001D0FC0 (16), 0018DD70 (12), 00191DE0 (24), 001E9E90 and 001E9EF0 (12 at `-O3,p`, was
+38), and the bigoff improvements of 0022DBD0, 0022EF90, 002376C0. Still open from this part: the 6 remaining
+00255940 siblings (0024E990, 00268800, 0026B0B0, 0026D8B0 at 2, 00269C40, 0026C4D0) are one `addu` operand order
+short (the `arg0 + i * 4` index; `vec.py` regenerates their texts); the `daddiu v0,zero,K` family (001CCBC0, 001CCF50: 64-bit constant loads, no C spelling found); 00215D90 (DMA wait loops
+load through `lui/ori/lw 0(reg)`); 00191DE0. About 125 of the 236 worklist rows remain (`build/_w/t3/todo.tsv`).
