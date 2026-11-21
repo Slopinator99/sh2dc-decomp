@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -21,9 +22,9 @@ extern f32 D_002D28D0;
 extern s8 D_00451820;
 
 void func_0012B190(void) {
-    f32 sp10;
+    f32 sp10[4];
 
-    func_002BDB88(&sp10, D_0046FE80 + 0xE000, &D_002D28C0);
-    func_002BDB88(&sp10, &D_00451820, &sp10);
-    func_00129850(&sp10, D_002D28D0);
+    func_002BDB88(sp10, D_0046FE80 + 0xE000, &D_002D28C0);
+    func_002BDB88(sp10, &D_00451820, sp10);
+    func_00129850(sp10, D_002D28D0);
 }
