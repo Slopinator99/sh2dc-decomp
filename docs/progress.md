@@ -1325,3 +1325,22 @@ Parked (drafts updated where the fix got closer):
 - 002BC8F0/002BCD78 (ee-gcc): `*a0 += a1` lands in v0 instead of a1.
 - 002AA278/002AA2B0/002AA1B0 (ee-gcc): an extra `move v0,a1` / uncached-pointer constant in the args block.
 - 001BAAB0: the original keeps a dead `slti at` range check without a branch.
+
+## Automated main-executable pass (2026-11-21), 16 matches
+
+Two cheap, mechanical passes after the hand pass above. Helpers are scratch scripts in `build/_w/main/` (git-ignored); the
+only committed tooling change is `tools/m2c_batch.py --nm-dir DIR` (parks near misses outside `src/nonmatching`).
+
+- **m2c regeneration** of the 1181 main functions that had no draft (903 mwcc, 278 ee-gcc), `--rewrite --install --park`:
+  9 byte matches with no hand edits (func_00107720, 0025A210, 0025BA10, 0025C9B0, 0025CA70, 0025CB20, 0025DE80,
+  002841B0, 002A5BA0 [gcc -O2 -G0]). 1018 near misses parked in scratch; score distribution (register-aware diff,
+  immediates ignored): 13 at <= 10, 62 at <= 20, 323 at <= 40, 748 at <= 80.
+- **auto.py hill-climber** over drafts: real callee signatures from matched definitions (re-interleaving float
+  arguments, which m2c lists after the ints), `extern M2C_UNK` scaled offsets rewritten as byte offsets or typed stride
+  arrays, unset `$aN` reads turned into parameters, one-argument casts. A change is kept only if the masked byte score
+  drops. On the 323 closest regenerated drafts: 7 matches (6 by the byte-offset rewrite, mostly the Effect2
+  `hh_class_flame_*`/`smoke` family at `-O1,p`, 1 by a prototype), 32 more improved. The pass over the older
+  `src/nonmatching` drafts gained less: those were already hand-adjusted.
+
+Lesson: the m2c double-scaling of `&D + i*4` on an untyped extern is the single most common cheap fix; it is worth
+applying to every new m2c output before anything else.
