@@ -30,7 +30,7 @@ s32 func_001D17A0(s8 *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x328) == 0) {
         func_001271B0(func_0011EE00(M2C_FIELD(arg0, s16 *, 0x10)));
-        func_0011EBE0(arg0, M2C_FIELD(temp_v0, s32 *, 0x10), M2C_FIELD(temp_v0, s32 *, 0x14));
+        func_0011EBE0(arg0, (s8 *)M2C_FIELD(temp_v0, s32 *, 0x10), (s8 *)M2C_FIELD(temp_v0, s32 *, 0x14));
         M2C_FIELD(arg0, s32 *, 0x328) = M2C_FIELD(temp_v0, s32 *, 0x10);
         M2C_FIELD(arg0, s32 *, 0x32C) = M2C_FIELD(temp_v0, s32 *, 0x14);
         M2C_FIELD(arg0, s32 *, 0x330) = M2C_FIELD(temp_v0, s32 *, 0x18);
