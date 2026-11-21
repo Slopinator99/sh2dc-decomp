@@ -19,9 +19,16 @@ Transforms that read the original instructions (tools/asm_facts.py):
   nop     ours shorter than the original: `asm { nop }` after one statement (mwcc)
   fabs    `fabsf` as an inline helper around `asm { abs.s }` (mwcc has no fabsf intrinsic here)
   q128    `long long` fields at 16-byte offsets as `__int128` when the original moves quadwords (m2c's lq/sq)
+  switchr m2c's `default: return (x == K) ? V : M2C_ERROR(unset $v0)` as `T r; switch (x) { case K: r = V; break; ...
+          } return r;` (an uninitialized switch result)
+  narrow  callee parameters the original narrows right before the jal (dsll32/dsra32 16 -> s16, 24 -> s8, andi ->
+          u16/u8) get that type; m2c's shift pairs in the call are dropped and our own s64 parameters become s32
+  ffirst  f32 parameters listed before the ints, in a callee prototype (call arguments reordered) or our own
+          definition (changes when mwcc loads $f12)
 The loop restarts from the first transform after every accepted change. args/stack/cmp/nop try all their candidates
 and keep the best; the others take the first improvement. AUTO_BUDGET caps candidate compiles per draft (400).
-Validation: of the 32 regenerated drafts matched by hand on 2026-11-21, 11 match from the raw m2c text.
+Validation: of the 32 regenerated drafts matched by hand on 2026-11-21, 11 match from the raw m2c text; switchr and
+ffirst match 5 of the 6 tier-21-40 hand matches they come from (not 001D9D50, whose m2c arguments are wrong).
 Results go to $AUTO_OUT/<stem>.c (best text, default build/auto_fix) and $AUTO_OUT/auto.tsv; score 0 files are listed
 as MATCH. Drafts are read from $AUTO_SRC (default src/nonmatching).
 Nothing in src/ is written.
@@ -649,9 +656,237 @@ def t_q128(t):
         yield "q128", u
 
 
-TRANS = [t_proto, t_args, t_ptrdiff, t_scale, t_unset, t_loop, t_stack, t_widen, t_cmp, t_nop, t_cast, t_fabs,
-         t_q128]
-BEST = {t_args, t_stack, t_nop, t_cmp}
+def t_switchr(t):
+    """m2c's uninitialized switch result, `default: return (x == K) ? V : M2C_ERROR(unset $v0)` in a switch whose
+    cases all return: `T r; switch (x) { case K: r = V; break; ... } return r;` (mwcc then emits the movz)"""
+    b = fbody(t)
+    if not b:
+        return
+    m = re.search(r"^([ \t]*)default:\s*\n[ \t]*return \((.+?) == (-?\w+)\) \? (.+?) : "
+                  r"M2C_ERROR\(/\* Read from unset register \$v0 \*/\);\n", t[b[0]:b[1]], re.M)
+    hm = re.search(r"^([^\n;]*?)\b%s\(" % CTX["stem"], t, re.M)
+    if not m or not hm:
+        return
+    rt = hm.group(1).strip()
+    if rt in ("void", ""):
+        return
+    st = b[0] + m.start()
+    sw = t.rfind("switch (", b[0], st)
+    if sw < 0:
+        return
+    ob = t.index("{", sw)
+    d, e = 1, ob + 1
+    while e < len(t) and d:
+        d += {"{": 1, "}": -1}.get(t[e], 0)
+        e += 1
+    e -= 1
+    if e < st:
+        return
+    ind = m.group(1)
+    body = t[ob + 1:st]
+    rest = t[b[0] + m.end():e]
+    if rest.strip():
+        return
+    # each case's `return E;` -> `r = E; break;`
+    nb = re.sub(r"^([ \t]*)return (.+);$", lambda mm: "%sr = %s;\n%sbreak;" % (mm.group(1), mm.group(2), mm.group(1)),
+                body, flags=re.M)
+    newc = "%scase %s:\n%s    r = %s;\n%s    break;\n" % (ind, m.group(3), ind, m.group(4), ind)
+    # the extracted case in value order (as the source most likely had it), or last
+    cases = [(mm.start(), mm.group(1)) for mm in re.finditer(r"^[ \t]*case (-?\w+):", nb, re.M)]
+    try:
+        kv = int(m.group(3), 0)
+        pos = next((s0 for s0, c in cases if int(c, 0) > kv), len(nb))
+    except ValueError:
+        pos = len(nb)
+    lead = "\n" if not nb.startswith("\n") else ""
+    sw_ind = re.match(r"[ \t]*", t[t.rfind("\n", 0, sw) + 1:]).group(0)
+    tail = "}\n%sreturn r;" % sw_ind
+    after = t[e + 1:]
+    # the function's own `return` that m2c may have left after the switch is dropped
+    after = re.sub(r"^\s*\n?", "\n", after, count=1)
+    def lsort(x):       # runs of fallthrough labels in value order (m2c prints them in jump-table order)
+        def one(mm):
+            ls = mm.group(0).rstrip("\n").split("\n")
+            try:
+                ls.sort(key=lambda l: int(re.search(r"case (-?\w+):", l).group(1), 0))
+            except ValueError:
+                pass
+            return "\n".join(ls) + "\n"
+        return re.sub(r"(?:^[ \t]*case -?\w+:\n){2,}", one, x, flags=re.M)
+    for tag, cb in (("switchr", lsort(nb[:pos] + newc + nb[pos:])), ("switchr1", nb[:pos] + newc + nb[pos:]),
+                    ("switchr2", nb + newc)):
+        u = t[:ob + 1] + cb + sw_ind + tail + after
+        # declaration of r at the top of the body
+        first = u[b[0]:].lstrip("\n").split("\n", 1)[0].strip()
+        u = u[:b[0]] + "\n    %s r;" % rt + ("" if DECL.match(first) else "\n") + u[b[0]:]
+        yield tag, u
+
+
+def sext_slots():
+    """{callee address: {arg index: type}} for argument registers the original narrows right before every jal to
+    that callee: dsll32/dsra32 16 (s16), 24 (s8), andi 0xFFFF (u16), andi 0xFF (u8)"""
+    ins = CTX["ins"]
+    last, res, seen = {}, {}, {}
+    i = 0
+    while i < len(ins):
+        op, ops = ins[i]
+        if op in ("jal", "jalr"):
+            if i + 1 < len(ins):
+                o2, p2 = ins[i + 1]
+                if p2:
+                    last[p2[0]] = (o2, p2)
+            if op == "jal":
+                a = int(ops[0], 0)
+                kinds = {}
+                for k, r in enumerate(AF.INTS):
+                    w = last.get(r)
+                    ty = None
+                    if w and w[0] == "dsra32" and len(w[1]) == 3 and _ival(w[1][2]) in (16, 24):
+                        ty = "s16" if _ival(w[1][2]) == 16 else "s8"
+                    elif w and w[0] == "andi" and len(w[1]) == 3 and _ival(w[1][2]) in (0xFF, 0xFFFF):
+                        ty = "u8" if _ival(w[1][2]) == 0xFF else "u16"
+                    if ty:
+                        kinds[k] = ty
+                if a in seen:
+                    res[a] = {k: v for k, v in res[a].items() if kinds.get(k) == v}
+                else:
+                    res[a] = kinds
+                seen[a] = True
+            last = {}
+            i += 2
+            continue
+        if ops:
+            last[ops[0]] = (op, ops)
+        i += 1
+    return {a: v for a, v in res.items() if v}
+
+
+SEXT = re.compile(r"^\(\((.+)\) << (0x30|0x38|0x10|0x18|48|56|16|24)\) >> \2$|"
+                  r"^\((.+) << (0x30|0x38|0x10|0x18|48|56|16|24)\) >> \4$")
+
+
+def t_narrow(t, only=None):
+    """callee parameters the original narrows at each call (`dsll32/dsra32 16` -> s16, ...): the callee's prototype
+    gets the narrow type, m2c's shift pair `(x << 0x30) >> 0x30` in the call becomes plain `x`, and our own s64
+    parameters (m2c's guess for the shifted ones) become s32"""
+    sx = sext_slots()
+    cc = c_calls(t)
+    done = set()
+    for name, st, args, k in cc:
+        if name in done or (only and name != only):
+            continue
+        done.add(name)
+        a = callee_addr(name)
+        m = re.search(r"^(?!typedef|extern|static|#)([A-Za-z_][\w \t\*]*?)\b%s\s*\(([^()]*)\);[ \t]*$"
+                      % re.escape(name), t, re.M)
+        if a is None or not m:
+            continue
+        slots = dict(sx.get(a, {}))
+        mine = [c for c in cc if c[0] == name]
+        # slots m2c printed as shift pairs (only when the original's registers say nothing)
+        for c in (mine if not slots else []):
+            for j, e in enumerate(c[2]):
+                mm = SEXT.match(e.strip())
+                if mm:
+                    sh = _ival(mm.group(2) or mm.group(4))
+                    slots.setdefault(j, {48: "s16", 16: "s16", 56: "s8", 24: "s8"}[sh])
+        if not slots:
+            continue
+        old = [p.strip() for p in m.group(2).split(",")] if m.group(2).strip() not in ("", "void") else []
+        n = max(max(slots) + 1, len(old), max(len(c[2]) for c in mine))
+        ps = []
+        for j in range(n):
+            if j in slots:
+                ps.append(slots[j])
+            elif j < len(old) and old[j] != "...":
+                ps.append(old[j])
+            else:
+                ps.append("s32")
+        d = "%s %s(%s);" % (m.group(1).strip(), name, ", ".join(ps))
+        u = t[:m.start()] + d + t[m.end():]
+        # unwrap the shift pairs in this callee's calls (text offsets after the declaration are shifted)
+        delta = len(u) - len(t)
+        edits = []
+        for c in mine:
+            na = []
+            for e in c[2]:
+                mm = SEXT.match(e.strip())
+                na.append((mm.group(1) or mm.group(3)) if mm else e)
+            if na != c[2]:
+                edits.append((c[1] + (delta if c[1] > m.start() else 0), c[3] + (delta if c[1] > m.start() else 0), na))
+        for s0, k0, na in sorted(edits, reverse=True):
+            u = u[:s0] + ", ".join(na) + u[k0 - 1:]
+        yield "narrow:" + name, u
+        # our own s64 parameters -> s32 (the caller's parameters stay s32)
+        fm = re.search(r"^([^\n;]*\b%s\()([^;{]*)(\)\s*\{)" % CTX["stem"], u, re.M)
+        if fm and "s64" in fm.group(2):
+            v = u[:fm.start(2)] + re.sub(r"\bs64\b", "s32", fm.group(2)) + u[fm.end(2):]
+            yield "narrow+own:" + name, v
+    if only is None and len(done) > 1:     # every callee at once, then our own parameters
+        u = t
+        for name in done:
+            u = next((v for tag, v in t_narrow(u, name) if "+own" not in tag), u)
+        fm = re.search(r"^([^\n;]*\b%s\()([^;{]*)(\)\s*\{)" % CTX["stem"], u, re.M)
+        if fm and "s64" in fm.group(2):
+            u = u[:fm.start(2)] + re.sub(r"\bs64\b", "s32", fm.group(2)) + u[fm.end(2):]
+        if u != t:
+            yield "narrow:all", u
+
+
+def _ffirst(ps):
+    """parameter list with the float ones first, and the permutation (new index -> old index)"""
+    order = [i for i, p in enumerate(ps) if (re.findall(r"\w+", p) or [""])[0] in FLOATT] + \
+            [i for i, p in enumerate(ps) if (re.findall(r"\w+", p) or [""])[0] not in FLOATT]
+    return [ps[i] for i in order], order
+
+
+def t_ffirst(t):
+    """float parameters listed before the int ones (changes when mwcc loads $f12): in a callee's prototype, with
+    its call arguments reordered to match, and in our own definition"""
+    done = set()
+    for name, st, args, k in c_calls(t):
+        if name in done:
+            continue
+        done.add(name)
+        m = re.search(r"^(?!typedef|extern|static|#)([A-Za-z_][\w \t\*]*?)\b%s\s*\(([^()]*)\);[ \t]*$"
+                      % re.escape(name), t, re.M)
+        if not m or m.group(2).strip() in ("", "void"):
+            continue
+        ps = [p.strip() for p in m.group(2).split(",")]
+        if "..." in ps:
+            continue
+        nps, order = _ffirst(ps)
+        if order == list(range(len(ps))) or not any(re.findall(r"\w+", p)[0] in FLOATT for p in ps):
+            continue
+        d = "%s %s(%s);" % (m.group(1).strip(), name, ", ".join(nps))
+        u = t[:m.start()] + d + t[m.end():]
+        delta = len(u) - len(t)
+        ok = True
+        edits = []
+        for c in c_calls(t):
+            if c[0] != name:
+                continue
+            if len(c[2]) != len(ps):
+                ok = False
+                break
+            off = delta if c[1] > m.start() else 0
+            edits.append((c[1] + off, c[3] + off, [c[2][i] for i in order]))
+        if not ok:
+            continue
+        for s0, k0, na in sorted(edits, reverse=True):
+            u = u[:s0] + ", ".join(na) + u[k0 - 1:]
+        yield "ffirst:" + name, u
+    fm = re.search(r"^([^\n;]*\b%s\()([^;{]*)(\)\s*\{)" % CTX["stem"], t, re.M)
+    if fm and fm.group(2).strip() not in ("", "void"):
+        ps = [p.strip() for p in fm.group(2).split(",")]
+        nps, order = _ffirst(ps)
+        if order != list(range(len(ps))):
+            yield "ffirst:own", t[:fm.start(2)] + ", ".join(nps) + t[fm.end(2):]
+
+
+TRANS = [t_proto, t_args, t_switchr, t_narrow, t_ptrdiff, t_scale, t_unset, t_loop, t_stack, t_widen, t_cmp, t_nop,
+         t_cast, t_fabs, t_q128, t_ffirst]
+BEST = {t_args, t_stack, t_nop, t_cmp, t_narrow, t_ffirst}
 
 
 def score_text(text, flags, addr, tmp):
