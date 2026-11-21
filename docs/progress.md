@@ -1520,3 +1520,53 @@ Also parked with notes: 001D0FC0 (16), 0018DD70 (12), 00191DE0 (24), 001E9E90 an
 00255940 siblings (0024E990, 00268800, 0026B0B0, 0026D8B0 at 2, 00269C40, 0026C4D0) are one `addu` operand order
 short (the `arg0 + i * 4` index; `vec.py` regenerates their texts); the `daddiu v0,zero,K` family (001CCBC0, 001CCF50: 64-bit constant loads, no C spelling found); 00215D90 (DMA wait loops
 load through `lui/ori/lw 0(reg)`); 00191DE0. About 125 of the 236 worklist rows remain (`build/_w/t3/todo.tsv`).
+
+## Overlay pass: VU0 asm blocks and the mtc1 hazard nop (2026-11-21), 22 matches
+
+Overlays went from 603 to 625 of 718 functions; every changed overlay links byte-identical and `make link` stays
+byte-identical.
+
+- **VU0 functions as asm blocks: `tools/ov_asm.py OVL func_X`** (13 matches). It is the overlay version of
+  `tools/gen_asm2.py`: functions that use VU0/COP2/MMI are written as `asm void` blocks at `-O0`. Instructions with a
+  relocation, a label, a branch or jump, or one that our assembler rewrites are emitted as `.word` taken from splat's
+  listing. All 13 overlay functions with VU0 code matched on the first try: gx_aey 01F26940, gx_ast 01F25500,
+  gy_hxw 01F262D0/26580, gy_hzf 01F278F0, gz_lak 01F262C0/26610, gz_lre 01F26740, gz_lrn 01F25500, gz_lrw
+  01F25500/25940, gz_rzf 01F26280/264E0. Like the main executable's vector blocks, these are verified bytes rather
+  than portable C.
+- **The mtc1 hazard nop: `--asm-mark` and `include/asm_mark.h`.**
+  - **The pattern.** 139 sites in the original convert an int to a float in place with no nop after `mtc1`:
+    `mtc1 rX, fN; cvt.s.w fN, fN`. Our mwcc always puts a nop there, inside `asm {}` blocks too. It is the
+    counterpart of the mfc1 hazard nop.
+  - **Where it comes from.** The original source most likely used an inline-asm conversion macro. When the int was
+    just loaded, the original has a nop *before* the `mtc1` instead (76 sites).
+  - **How the marker works.** CodeWarrior inline asm can name C variables (`asm { mtc1 n, f; cvt.s.w f, f }`), and
+    our assembler leaves out its nop when an opaque `.word` follows the `mtc1`.
+    - `ITOF(i, f)` writes `.word 0x00000040` (`sll zero,zero,1`, never emitted by the compiler) after the `mtc1`.
+    - `ITOF_N` does the same with the leading nop.
+    - `tools/mwcc_post.py --mark` deletes the marker words. It is enabled with `--asm-mark` in the CFLAGS comment and
+      honoured by the Makefile and `permute.compile_src`.
+  - **Folded word loads.** For an int loaded with `lw`, mwcc folds the `lw` and the `mtc1` into one `lwc1`, at the IR
+    level and even inside asm blocks. A hard `$v0`, a `register` variable, a volatile load and GCC-style `__asm__` all
+    gave the same result. `ITOF_W` keeps the GPR live with a dummy `sw i, 0($sp)` behind a second marker,
+    `.word 0x00000080`, which makes the post-pass delete the marker and the instruction after it.
+  - **Matches with it (9):** gy_hrf 01F25A60 and its copy gy_hbb 01F267A0; gz_emr 01F25500 and its ports
+    gz_erb/erc/esu 01F25500 (frame-table loops); gx_obs 01F25700 and gx_aot 01F25530 (the int result passed as a
+    float, parked since 2026-11-20); gy_dlz 01F26ED0 (spawn table).
+  - **Other findings:**
+    - `x = tbl[i][0]` declared before the float temporaries decides which of f1/f2 they get.
+    - The 5th argument of a spawn call is loaded first when it goes through its own local.
+    - gz_emr's bss words at 0x1F27B00 and 0x1F27B08 (and the equivalents in the other gz_er* overlays) are now
+      `D_01F27B00`-style entries in `config/ntsc-u/overlay_syms.txt`.
+- **Family search among the misses themselves** (`build/_w/t3/ufam.py`, opcode similarity of unmatched against
+  unmatched) found the identical pairs gy_hbb/gy_hrf and gz_lrn/gz_lrw, and the gz_emr/erb/erc/esu group. Porting
+  between them is cheaper than matching against already-matched functions (`fam.py`).
+- **Parked** in `build/_w/overlays_nonmatching/` (git-ignored, overlay names collide in `src/nonmatching`):
+  - gy_hrf 01F25D00 (twin: gy_hbb 01F26A40) is the CSE trade-off again. CSE on matches the fade and the a3 copy but
+    keeps `&m.s42` in a register; CSE off does the reverse. Volatile `{s32 | s16}` union tables already give the
+    per-access `lh`/`lw` loads.
+  - gy_hzf 01F283E0 matches register for register, except for one nop after the inner copy loop's `j++` that the
+    original does not have.
+- **Left:** 93 overlay functions, mostly large state machines (median about 1.1 KB). Next candidates for
+  `ITOF`/`ITOF_N`/`ITOF_W`, by the in-place conversion pattern (`build/_w/t4/mtc2.py`):
+  - overlays: gx_aey 01F25F80, gx_aey 01F28E60 and gy_hxw 01F269A0;
+  - main executable: 28 open functions. `--asm-mark` works there too.
