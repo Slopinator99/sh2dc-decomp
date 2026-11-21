@@ -29,7 +29,7 @@ void func_00128690(s32 n, f32 *pos, f32 *dir, f32 *color, f32 *sv) {
     s8 *temp_v0;
     s8 *temp_s1;
 
-    temp_s1 = M2C_ERROR(/* Read from unset register $t0 */);
+    temp_s1 = (s8 *)sv;
     temp_v0 = (signed char *)(func_001281A0(n));
     func_00298670(temp_v0, 0, 0xA0);
     M2C_FIELD(temp_v0, s32 *, 0) = 3;
