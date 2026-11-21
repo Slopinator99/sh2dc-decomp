@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -2801,7 +2802,7 @@ void ChizuFileLoad(s32 arg0) {
     s32 temp_a0_2;
     s32 temp_s0;
 
-    temp_s0 = arg0 * 4;
+    temp_s0 = arg0;
     temp_s1 = &D_00369020 + temp_s0;
     temp_a0 = *temp_s1;
     if ((temp_a0 != 0) && (D_01180148 != temp_a0)) {
@@ -2812,7 +2813,7 @@ void ChizuFileLoad(s32 arg0) {
     temp_a0_2 = *temp_s0_2;
     if ((temp_a0_2 != 0) && (D_01180140 != temp_a0_2)) {
         D_011444C0 = (int)(func_001EC130() + 0x104800);
-        FcRead(*temp_s0_2, D_011444C0);
+        FcRead(*temp_s0_2, (void *)D_011444C0);
         D_01180140 = *temp_s0_2;
     }
 }
