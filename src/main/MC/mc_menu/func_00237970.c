@@ -1,5 +1,4 @@
-/* NON_MATCHING (4 words): the original loads the second func_0025D940 argument (a1) before the first;
- * temps, K&R and const declarations did not change mwcc's order. */
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -41,8 +40,8 @@ void func_00237970(void) {
         D_011F3310 |= 0x40;
     }
     if (D_011F3300->x2B506 <= 1 && D_0123626C == 1) {
-        D_011F3300->x2B4EC = func_0025D940(D_003D2600, D_0127AA80);
+        D_011F3300->x2B4EC = func_0025D940(D_003D2600, (s8 *)D_0127AA80);
     } else {
-        D_011F3300->x2B4EC = func_0025D940(D_003D25F8, D_0127AA80);
+        D_011F3300->x2B4EC = func_0025D940(D_003D25F8, (s8 *)D_0127AA80);
     }
 }
