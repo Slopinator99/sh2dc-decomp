@@ -1570,3 +1570,36 @@ byte-identical.
   `ITOF`/`ITOF_N`/`ITOF_W`, by the in-place conversion pattern (`build/_w/t4/mtc2.py`):
   - overlays: gx_aey 01F25F80, gx_aey 01F28E60 and gy_hxw 01F269A0;
   - main executable: 28 open functions. `--asm-mark` works there too.
+
+### Continued: state machines from the asm and the fade idioms (9 more, overlays 634/718)
+
+Matched: gx_aey 01F28E60 (`ITOF` after `mfhi`, `ITOF_N` after `lhu`), gy_hxw 01F269A0 (`ITOF_W` plus an
+`asm { nop; nop; div.s }`, the original's inline divide), gz_rxf 01F27EC0 and 01F28660, gz_ryf 01F26700,
+gy_psn 01F26290 (parked since 2026-11-20), gx_tww 01F27150, and two more asm blocks with the inline-asm distance
+macro (`lwc1` into f8-f10, `mula.s`/`madda.s`/`madd.s`, `sqrt.s` as a raw `c1` word): gx_fst 01F272F0 and
+gx_twe 01F28820.
+
+- **The fade idioms.** The fade-in that was parked on "the 1.0 stored through the GPR" matches as
+  `{ f32 v = D.f + k * f(); f32 one; D.f = v; one = 1.0f; if (!(v <= one)) { D.i = 0x3F800000; ST(n); } }` with
+  the non-volatile `FI` union. The fade-out compares against its own zero local:
+  `v = D - k * f(); D = v; z = 0.0f; if (v < z) ...`. gz_rxf 01F27EC0 is CSE off; its 0.0f was landing in f20.
+- **Argument order through locals.** A float argument that the original sets before the others goes through a
+  local assigned before the call (`g = 1.0f; f(0.0f, g)`). The same works for a 5th argument
+  (`a = p->arg; f(..., a)`). `(1.0f, 1.0f)` with CSE off is `one = 1.0f; f(one, one)`.
+- **Other findings:**
+  - A pointer global read once for two fields is a local (`p = PL; x = p->x ...; y = p->y`); writing `PL->`
+    twice gives two loads.
+  - `f32 v[3]` (rather than a struct) gives the original's cached `&v[1]`/`&v[2]` in s-registers.
+  - The `nop` after a `div.s` that is read by the next call is real compiler output.
+- **Helpers.**
+  - `objdump -d` prints runs of zero words as `...`. That is why "our listing drops the nops after div" (noted
+    on 2026-11-20); `build/_w/t4/d.sh` now uses `-z`.
+  - `rd.py` ignores immediates, so `build/_w/t4/wd.py OVL ADDR` diffs the linked words (it found a wrong struct
+    size and frame size).
+  - `d.sh` now uses its own temp directory, so several can run at once.
+- **Parked** (`build/_w/overlays_nonmatching/`):
+  - gx_tww 01F27850: a port of gz_ryf 01F26700 whose fade-in 1.0f gets merged into f13.
+  - gx_xhv 01F25500 and gy_psn 01F266F0: an `a2` then `a3 = copy` argument pair.
+  - gx_fst 01F257C0: one call's a0/a1 order.
+  - gz_ryf 01F25500: a1/a2 swap in the last loop.
+  - gy_dlz-style word loads are solved by `ITOF_W`.
