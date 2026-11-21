@@ -1,10 +1,12 @@
+/* CFLAGS: -O1,p */
 void TextureContext_DesignateEntryLevel_AllClear();
 
 int TextureContext_DesignateEntryLevelUnder_AllClear(unsigned a0) {
-    int r;
+    int r = 0;
+    unsigned i;
 
-    for (r = 0; a0 <= 3; a0++) {
-        TextureContext_DesignateEntryLevel_AllClear(a0);
+    for (i = a0; i <= 3; i++) {
+        TextureContext_DesignateEntryLevel_AllClear(i);
         r = 1;
     }
     return r;
