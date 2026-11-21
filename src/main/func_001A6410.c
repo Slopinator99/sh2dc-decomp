@@ -20,8 +20,8 @@ extern s32 D_01101B70;
 
 s32 func_001A6410(s32 arg0, s8 *arg1) {
     s32 var_s0;
-    s32 var_s2;
     s8 *var_s1;
+    s32 var_s2;
 
     var_s2 = arg0;
     var_s1 = arg1;
@@ -33,7 +33,7 @@ s32 func_001A6410(s32 arg0, s8 *arg1) {
         var_s2 -= 1;
         var_s1 += 4;
         var_s0 = 1;
-        func_001EA2E0(1);
+        func_001EA2E0(var_s0);
     } else {
         func_001EA590();
     }
