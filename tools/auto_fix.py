@@ -25,6 +25,8 @@ Transforms that read the original instructions (tools/asm_facts.py):
           u16/u8) get that type; m2c's shift pairs in the call are dropped and our own s64 parameters become s32
   ffirst  f32 parameters listed before the ints, in a callee prototype (call arguments reordered) or our own
           definition (changes when mwcc loads $f12)
+  bigoff  `M2C_FIELD(e, T *, K)` with K >= 0x8000 as a member of an anonymous padded struct, `((struct { s8 p[K];
+          T v; } *)(e))->v` (mwcc then uses the lui/negative-offset address form of the original)
 The loop restarts from the first transform after every accepted change. args/stack/cmp/nop try all their candidates
 and keep the best; the others take the first improvement. AUTO_BUDGET caps candidate compiles per draft (400).
 Validation: of the 32 regenerated drafts matched by hand on 2026-11-21, 11 match from the raw m2c text; switchr and
@@ -884,8 +886,24 @@ def t_ffirst(t):
             yield "ffirst:own", t[:fm.start(2)] + ", ".join(nps) + t[fm.end(2):]
 
 
-TRANS = [t_proto, t_args, t_switchr, t_narrow, t_ptrdiff, t_scale, t_unset, t_loop, t_stack, t_widen, t_cmp, t_nop,
-         t_cast, t_fabs, t_q128, t_ffirst]
+BIGOFF = re.compile(r"M2C_FIELD\(([^,()]+(?:\([^()]*\))?), ([\w ]+?) \*, (0x[0-9A-Fa-f]+|\d+)\)")
+
+
+def t_bigoff(t):
+    """big constant offsets (>= 0x8000): m2c's byte-pointer arithmetic makes mwcc build the offset with lui/ori and
+    add it; the original reached the field as a struct member (lui at, addu, negative 16-bit offset)"""
+    def one(m):
+        k = int(m.group(3), 0)
+        if k < 0x8000:
+            return m.group(0)
+        return "((struct { s8 p[0x%X]; %s v; } *)(%s))->v" % (k, m.group(2), m.group(1))
+    u = BIGOFF.sub(one, t)
+    if u != t:
+        yield "bigoff", u
+
+
+TRANS = [t_proto, t_args, t_switchr, t_narrow, t_bigoff, t_ptrdiff, t_scale, t_unset, t_loop, t_stack, t_widen, t_cmp,
+         t_nop, t_cast, t_fabs, t_q128, t_ffirst]
 BEST = {t_args, t_stack, t_nop, t_cmp, t_narrow, t_ffirst}
 
 
