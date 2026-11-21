@@ -1436,3 +1436,55 @@ the file's `return 0` Init stub; a combined file with the stub, global or static
 00218A20, 0021CA00 (same effect for a2/a1/t0 across a non-adjacent callee), 0013D9F0 (`addu` operand order), 00185830,
 00216720 (saved-register order), 001C4140 (big-offset address form), and the gcc ones not tried. Scratch for this pass:
 `build/_w/t2140/` (diffs, variants, the auto_fix outputs for parked drafts).
+
+## auto_fix switchr/narrow/ffirst and a second 21-40 tier hand pass (2026-11-21), 40 matches
+
+`tools/auto_fix.py` gains three transforms from the previous hand pass: `switchr` (m2c's uninitialized switch result,
+`default: return (x == K) ? V : M2C_ERROR(unset $v0)`, as `T r; switch (x) { case K: r = V; break; ... } return r;`,
+fallthrough labels in value order), `narrow` (callee parameters the original narrows right before the `jal`,
+`dsll32/dsra32 16/24` or `andi 0xFFFF/0xFF`, get `s16/s8/u16/u8`; m2c's shift pairs are dropped and our own `s64`
+parameters become `s32`) and `ffirst` (`f32` parameters listed before the ints, in a callee prototype with the call
+arguments reordered, or in our own definition). Validation: 5 of the 6 hand matches they come from match from raw m2c
+(not 001D9D50, whose m2c arguments are wrong).
+
+Full run over 1309 candidates (424 `src/nonmatching`, 885 parked `nm`/`nmg` near misses, best earlier text each):
+6 matches (00147A30, 00166740, 001CD6A0 by `ffirst`; 001CE6F0, 002343F0 by `narrow`; 00147230 by `proto`, a
+prototype matched since the last run), 77 improved. `src/nonmatching` improvements are committed in place; parked
+texts stay in `build/_w/t3/out/`.
+
+Hand pass over the 236 mwcc tier drafts the previous pass had not looked at, closest first: 34 matches. Matched:
+0018AB10 0028B980 00238E10 00181FF0 00140EB0 001B61C0 00221840 002013C0 002445F0 00113790 0027C0D0 0025C0A0 0017A540
+00198170 00245340 002467D0 00249000 0024A290 00258030 002879D0 0028BD80 00291CF0 00120DE0 002861B0 00244540 0025A1B0
+0024D9A0 0012A250 001579A0 001B5C10 001A6110 001812D0 00181390 00181450.
+
+Idioms:
+- **Switch compare order**: mwcc compares a run of fallthrough labels in reverse source order (`case A: case B:`
+  tests B first). m2c prints them in compare order, so reverse each run (0018AB10, 0028B980, 00144B00). A chain of
+  `id == K ||` tests that the original branches as `beq` to a shared block followed by `b default` is such a switch.
+- **Result preset**: `li v0,K` before a search loop is `r = K; for (...) { if (...) { r = ...; break; } } return r;`
+  (00198170, 0025A1B0, 0024D9A0); a shared `return 0` block is `break` out of the loop (002445F0).
+- **Own parameters reused** as the loop counter and best index (00221840), as 00221C60 before.
+- **Parameter order** (s32, f32, f32, f32, ptr, ptr) fixes the prologue copy order of mixed parameters (00140EB0);
+  (s32, f32, s32, s32) for the Effect2 matrix family (00245340 and its 7 siblings).
+- **Argument evaluation order**: an array field passed as `arg0->x` (decays) is "simple" and keeps source order,
+  while `arg0 + 0x20` is evaluated first (00245340); a loaded value kept in a temporary fixes `beq` operand order
+  (002861B0: `t = D[i].a; if (t != 0 && t != arg0)`).
+- **Stack/struct sizes**: a stack struct sized to the frame (001B61C0 0x44, 0025C0A0 0x40), `u16 v[8]` for a `u16`
+  out-parameter at sp+N (0028B980, 00244540), `aligned(4)` on a 96-byte struct gives the 8-byte `lw/sw` copy loop
+  (002013C0), a typed `int[11]` extern gives the `lq/lq/ld/lwc1` 44-byte copy (00113790), `*(__int128 *)&v = 0` for
+  `sq zero` through an address (001A6110).
+- **Stores through the address**: `*(s32 *)&r = x` stores via `addiu v0,sp,N` while `r = 0` stays direct (0012A250).
+- `(u32)p & 0x7FFFFFFF` compiles to `dsll32/dsrl32 1` (00181FF0, 0017A540); `if/else` with two constants gives
+  `li; movn` (0028B980); `asm { nop }` at the end of an else block (00238E10).
+- **Soft-float double** written as C: `p[9] = 4.27f * func_002A39B8(x)` produces the `fptodp`/`dpmul`/`dptoli` calls
+  (named in `config/ntsc-u/manual_syms.txt`); `D_B = D_A = k` stores `D_A` first (001812D0 and 2 siblings).
+- Draft flags can be wrong: 0027C0D0 matches at `-O2,p`, not the `-O1,p` the ranking had.
+
+Still open (improved texts in `src/nonmatching` with a `NON_MATCHING` note): 00277DD0 (2, prologue copy order),
+00144B00 (4, `li v0,1` scheduled after `c.lt.s`), 001D78B0 (9, a nop before the `jal` instead of after), 00182040
+(12, v0/v1 swapped), 00197800 (14) and its sibling 001979F0 (9-argument call: the original sets a3/t1 before a0),
+0013D810 (20, `func_001758C0` constants loaded `$f13` first), 00183DB0 (21, the 00149910 asm offset folding),
+00106FA0 (24, `movz` loop bound). Not improved: 001912C0 (saved-register order, a0 copied into s0 inside the if),
+0022C110 (sign-extended copies in t3/t0 instead of t2/t3), 00219AF0 (not tried), 001EA5D0 (libgcc `__floatundisf`,
+gcc-scheduled; not mwcc). About 190 of the 236 entries were not reached. Scratch: `build/_w/t3/` (`todo.tsv` worklist,
+`w/` texts, `out/` auto_fix outputs, `matches.tsv`, `open.tsv`).
