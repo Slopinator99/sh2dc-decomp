@@ -1,5 +1,4 @@
-/* NON_MATCHING: identical except the first store, p[0] = &D_0120DF70[0]: mwcc folds p into a direct
- * `lui at; sw 0(at)`, the original stores through p (a0). */
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -28,7 +27,7 @@ extern Bg2x2Req *D_0120E010[];
 /* loadBgAll_Sort2x2Block (src/LoadBg/loadbg_all.c) */
 void func_00262FF0(void) {
     Bg2x2Req *e = D_0120DF70;
-    Bg2x2Req **p = D_0120E010;
+    Bg2x2Req **p = (Bg2x2Req **)(u32)D_0120E010;
     f32 f1, f2, f3, f5, f6, f7;
 
     p[0] = &D_0120DF70[0];
