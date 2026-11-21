@@ -6,7 +6,20 @@ Run in WSL from the repo root. Transforms (applied greedily, each candidate comp
           arguments after the int ones, so call arguments are re-interleaved and hex float constants become literals
   scale   `&D_X + E` on an `extern M2C_UNK D_X;` rewritten as a typed stride array or a byte offset
   unset   M2C_ERROR(Read from unset register $aN) -> a new parameter aN
-  cast    one call argument wrapped in (s8 *) / (s32) (changes mwcc's argument evaluation order)
+  cast    one call argument wrapped in (s8 *) / (s32) / (s32)(s8 *) (changes mwcc's argument evaluation order)
+Transforms that read the original instructions (tools/asm_facts.py):
+  args    each callee's calls paired with its jals: arguments as the original sets them up (missing constants,
+          floats in $f12.., s64 / u64 arguments, our own parameters passed through, stale extra arguments dropped)
+          and a prototype built from that (int types kept, else s32 / void * / s64 / u64, then f32s)
+  ptrdiff m2c's signed division of a pointer difference -> `(T *)p - (T *)&base` with an N-byte struct
+  loop    `loop_N: if (C) { ...; goto loop_N; }` -> while / for (the test moves to the bottom)
+  stack   frame size differs: local arrays resized, stack structs padded; offsets differ: declarations swapped
+  widen   s8/u8/s16/u16 temporaries -> s32
+  cmp     `x > 0.0f` <-> `0.0f < x`, `x < K` <-> `x <= K-1`, `x = x op y` -> `x op= y`
+  nop     ours shorter than the original: `asm { nop }` after one statement (mwcc)
+The loop restarts from the first transform after every accepted change. args/stack/cmp/nop try all their candidates
+and keep the best; the others take the first improvement. AUTO_BUDGET caps candidate compiles per draft (400).
+Validation: of the 32 regenerated drafts matched by hand on 2026-11-21, 11 match from the raw m2c text.
 Results go to $AUTO_OUT/<stem>.c (best text, default build/auto_fix) and $AUTO_OUT/auto.tsv; score 0 files are listed
 as MATCH. Drafts are read from $AUTO_SRC (default src/nonmatching).
 Nothing in src/ is written.
@@ -18,6 +31,7 @@ from multiprocessing import Pool
 ROOT = Path.cwd()
 sys.path.insert(0, str(ROOT / "tools"))
 import permute as P
+import asm_facts as AF
 import srcpaths, apply_names
 
 SRC = ROOT / os.environ.get("AUTO_SRC", "src/nonmatching")
@@ -238,12 +252,373 @@ def t_cast(t):
         if not 2 <= len(args) <= 5:
             continue
         for j, a in enumerate(args):
-            for c in ("(s8 *)", "(s32)"):
+            for c in ("(s8 *)", "(s32)", "(s32)(s8 *)"):
                 na = list(args); na[j] = c + "(" + a + ")"
                 yield "cast", t[:st] + ", ".join(na) + t[k - 1:]
 
 
-TRANS = [t_proto, t_scale, t_unset, t_cast]
+# ---------------------------------------------------------------- transforms driven by the original asm
+CTX = {}          # per draft: stem, gcc, ins (original), calls, frame; mine_len/mine_frame/sp_diff for the best text
+KEYW = {"if", "while", "for", "switch", "return", "sizeof", "M2C_FIELD", "M2C_BITWISE", "M2C_ERROR", "asm"}
+
+
+def fbody(t):
+    """(start, end) of the target function's body, just inside its braces"""
+    m = re.search(r"^[^\n;]*\b%s\([^;{]*\)\s*\{[ \t]*$" % CTX["stem"], t, re.M)
+    if not m:
+        return None
+    s = m.end()
+    d, k = 1, s
+    while k < len(t) and d:
+        d += {"{": 1, "}": -1}.get(t[k], 0)
+        k += 1
+    return s, k - 1
+
+
+def c_calls(t):
+    """[(name, args_start, args, end)] for the calls in the target body, in text order"""
+    b = fbody(t)
+    if not b:
+        return []
+    out = []
+    for m in re.finditer(r"(?<![\w.>])([A-Za-z_]\w*)\(", t[b[0]:b[1]]):
+        name = m.group(1)
+        if name in KEYW or name in BASIC:
+            continue
+        st = b[0] + m.end()
+        try:
+            args, k = split_args(t, st)
+        except Exception:
+            continue
+        out.append((name, st, args, k))
+    return out
+
+
+def ptr_vars(t):
+    return set(re.findall(r"\*\s*([A-Za-z_]\w*)\s*(?:[;,)=\[]|__attribute)", t))
+
+
+def is_ptr(e, pv):
+    e = e.strip()
+    if e.startswith(("&", '"')) or e == "NULL":
+        return True
+    if re.match(r"\(\s*[\w ]+\*+\s*\)", e):
+        return True
+    m = re.match(r"([A-Za-z_]\w*)\s*(?:$|[+-])", e)
+    return bool(m and m.group(1) in pv)
+
+
+def fmt_f(v):
+    for n in range(1, 10):
+        s = "%.*g" % (n, v)
+        if struct.pack("<f", float(s)) == struct.pack("<f", v):
+            break
+    if "." not in s and "e" not in s and "inf" not in s and "nan" not in s:
+        s += ".0"
+    return s + "f"
+
+
+def fmt_i(v, wide):
+    if wide == "u64":
+        return "0x%XULL" % v
+    return str(v) if -16 <= v <= 16 else ("0x%X" % v if v >= 0 else str(v))
+
+
+def zipped_calls(t):
+    """{callee: [(c_call, orig_call)]} where a callee's C calls and its original jals pair up one to one"""
+    cc = c_calls(t)
+    res = {}
+    for name in dict.fromkeys(c[0] for c in cc):
+        a = callee_addr(name)
+        if a is None:
+            continue
+        mine = [c for c in cc if c[0] == name]
+        orig = [c for c in CTX["calls"] if c["target"] == a]
+        if mine and len(mine) == len(orig):
+            res[name] = list(zip(mine, orig))
+    return res
+
+
+def want_args(cargs, oc):
+    """(ints, floats) the original sets up, filled from the C arguments (m2c lists ints first, then floats) and from
+    constants the original builds; None when a missing argument is not a constant"""
+    ni = max(oc["ints"]) + 1 if oc["ints"] else 0
+    nf = max(oc["flts"]) + 1 if oc["flts"] else 0
+    ints, flts = [], []
+    for k in range(ni):
+        if k < len(cargs):
+            ints.append(cargs[k])
+        else:
+            info = oc["ints"].get(k)
+            if not info or info["const"] is None:
+                return None
+            ints.append(fmt_i(info["const"], info["wide"]))
+    rest = cargs[ni:]
+    for k in range(nf):
+        if k < len(rest):
+            flts.append(flt(rest[k]))
+        else:
+            info = oc["flts"].get(k)
+            if not info or info["const"] is None:
+                return None
+            flts.append(fmt_f(info["const"]))
+    for k, info in oc["ints"].items():        # a 64-bit constant m2c printed as a 32-bit shift expression
+        if k < len(ints) and info["wide"] == "u64" and info["const"] is not None and "<<" in ints[k]:
+            ints[k] = fmt_i(info["const"], "u64")
+    return ints, flts
+
+
+def _ival(e):
+    try:
+        return int(e.strip().rstrip("ULul"), 0)
+    except ValueError:
+        return None
+
+
+def aligned_args(cargs, oc):
+    """like want_args, but slots the original fills with a constant or with one of our own parameters are matched
+    against the C arguments in order, so a missing argument is inserted where it belongs and a stale extra one is
+    skipped"""
+    ni = max(oc["ints"]) + 1 if oc["ints"] else 0
+    pn = CTX.get("params", [])
+    ints, j = [], 0
+    for k in range(ni):
+        info = oc["ints"].get(k) or {}
+        if info.get("param") is not None and info["param"] < len(pn):
+            want = pn[info["param"]]
+            if j < len(cargs) and cargs[j].strip() == want:
+                j += 1
+            ints.append(want)
+        elif info.get("const") is not None:
+            if j < len(cargs) and _ival(cargs[j]) == info["const"]:
+                j += 1
+            ints.append(fmt_i(info["const"], info.get("wide")))
+        elif j < len(cargs):
+            ints.append(cargs[j]); j += 1
+        else:
+            return None
+    w = want_args(ints + cargs[j:], oc)
+    return w
+
+
+def new_decl(t, name, pairs):
+    """prototype from the original: ints (kept type, s32, void *, s64, u64) then f32s; return type kept"""
+    m = re.search(r"^(?!typedef|extern|static|#)([A-Za-z_][\w \t\*]*?)\b%s\s*\(([^()]*)\);[ \t]*$" % re.escape(name), t, re.M)
+    if not m:
+        return None
+    w = want_args(pairs[0][0][2], pairs[0][1])
+    if w is None:
+        return None
+    ia, fa = w
+    pv = ptr_vars(t)
+    old = [p.strip() for p in m.group(2).split(",")] if m.group(2).strip() not in ("", "void") else []
+    ps = []
+    for k, e in enumerate(ia):
+        wd = pairs[0][1]["ints"].get(k, {}).get("wide")
+        if wd:
+            ps.append(wd)
+        elif k < len(old) and old[k] != "..." and old[k] not in FLOATT:
+            ps.append(old[k])
+        else:
+            ps.append("void *" if is_ptr(e, pv) else "s32")
+    ps += ["f32"] * len(fa)
+    d = "%s %s(%s);" % (m.group(1).strip(), name, ", ".join(ps) if ps else "void")
+    return t[:m.start()] + d + t[m.end():] if d != m.group(0).strip() else None
+
+
+def rewrite_calls(t, name, pairs, fn=None):
+    edits = []
+    for c, oc in pairs:
+        w = (fn or want_args)(c[2], oc)
+        if w is None:
+            continue
+        na = w[0] + w[1]
+        if na != c[2]:
+            edits.append((c[1], c[3], na))
+    if not edits:
+        return None
+    for st, k, na in sorted(edits, reverse=True):
+        t = t[:st] + ", ".join(na) + t[k - 1:]
+    return t
+
+
+def t_args(t):
+    """call arguments and callee prototypes as the original sets them up: missing constants, floats in $f12..,
+    s64 / u64 arguments, arguments m2c read from stale registers"""
+    for name, pairs in zipped_calls(t).items():
+        for tag, fn in (("args", want_args), ("align", aligned_args)):
+            u = rewrite_calls(t, name, pairs, fn)
+            if u:
+                d = new_decl(u, name, pairs)
+                if d:
+                    yield tag + "+proto:" + name, d
+                yield tag + ":" + name, u
+        d = new_decl(t, name, pairs)
+        if d:
+            yield "proto2:" + name, d
+        for c, oc in pairs:
+            want = (max(oc["ints"]) + 1 if oc["ints"] else 0) + (max(oc["flts"]) + 1 if oc["flts"] else 0)
+            if len(c[2]) > want:
+                for j in range(len(c[2])):
+                    na = c[2][:j] + c[2][j + 1:]
+                    yield "dropArg:" + name, t[:c[1]] + ", ".join(na) + t[c[3] - 1:]
+
+
+DECL = re.compile(r"^(?:struct\s*\{.*\}|[A-Za-z_][\w \t]*?[\w\*])\s*\**\s*[A-Za-z_]\w*\s*(\[[^\]]*\])*\s*"
+                  r"(__attribute__\(\(aligned\(\d+\)\)\))?\s*;$")
+
+
+def local_decls(t):
+    """[(start, end, line)] of the declaration lines at the top of the target body"""
+    b = fbody(t)
+    if not b:
+        return []
+    out = []
+    k = b[0] + 1
+    for line in t[b[0] + 1:b[1]].split("\n"):
+        s = line.strip()
+        if s and (not DECL.match(s) or s.startswith(("return", "goto")) or "=" in s):
+            break
+        if s:
+            out.append((k, k + len(line), line))
+        k += len(line) + 1
+    return out
+
+
+def t_stack(t):
+    """stack frame: resize local arrays and pad stack structs when the frame size differs; swap declarations when
+    stack offsets differ"""
+    decls = local_decls(t)
+    if CTX["mine_frame"] != CTX["frame"]:
+        diff = CTX["frame"] - CTX["mine_frame"]
+        steps = [diff] + [d for d in (16, -16, 4, -4, 8, -8, 32, -32) if d != diff]
+        for st, en, line in decls:
+            m = re.search(r"\[(0x[0-9A-Fa-f]+|\d+)\]", line)
+            if m and line.count("[") == 1:
+                n = int(m.group(1), 0)
+                esz = 1 if re.match(r"\s*[us]8\b", line) else (2 if re.match(r"\s*[us]16\b", line) else 4)
+                for d in steps:
+                    if d % esz == 0 and n + d // esz > 0:
+                        yield "stack", t[:st] + line[:m.start(1)] + hex(n + d // esz) + line[m.end(1):] + t[en:]
+            if line.strip().startswith("struct") and "}" in line:
+                k = line.rindex("}")
+                for d in steps:
+                    if d > 0:
+                        yield "stack", t[:st] + line[:k] + "u8 padZ%d[0x%X]; " % (line.count("padZ"), d) + line[k:] + t[en:]
+    if CTX["sp_diff"]:
+        for (s1, e1, l1), (s2, e2, l2) in zip(decls, decls[1:]):
+            if e1 + 1 == s2:
+                yield "declswap", t[:s1] + l2 + "\n" + l1 + t[e2:]
+
+
+def t_loop(t):
+    """m2c goto loops (`loop_N: if (C) { ...; goto loop_N; }`) as while / for loops (test at the bottom, as the
+    original's leading `b` shows)"""
+    for m in re.finditer(r"^(loop_\d+):\n([ \t]*)if \((.*)\) \{\n", t, re.M):
+        lab, ind, cond = m.group(1), m.group(2), m.group(3)
+        if t.count("goto %s;" % lab) != 1:
+            continue
+        d, k = 1, m.end()
+        while k < len(t) and d:
+            d += {"{": 1, "}": -1}.get(t[k], 0)
+            k += 1
+        lines = t[m.end():k - 1].rstrip().split("\n")
+        if not lines or lines[-1].strip() != "goto %s;" % lab or t[k:].lstrip(" \t\n").startswith("else"):
+            continue
+        yield "while", t[:m.start()] + "%swhile (%s) {\n%s\n%s}" % (ind, cond, "\n".join(lines[:-1]), ind) + t[k:]
+        # for loop: `v = init;` right before the label and `v += k;` / `v++;` as the last statement
+        head = t[:m.start()].rstrip("\n")
+        cut = head.rfind("\n") + 1
+        pm = re.match(r"^[ \t]*(\w+) = ([^;]*);$", head[cut:])
+        last = lines[-2].strip() if len(lines) >= 2 else ""
+        lm = re.match(r"^(\w+) ([-+])= (.*);$", last)
+        lp = re.match(r"^(\w+)(\+\+|--);$", last)
+        if pm and (lm or lp) and pm.group(1) == (lm or lp).group(1):
+            v = pm.group(1)
+            if lm:
+                inc = v + ("++" if lm.group(2) == "+" else "--") if lm.group(3) in ("1", "0x1") else \
+                    "%s %s= %s" % (v, lm.group(2), lm.group(3))
+            else:
+                inc = v + lp.group(2)
+            yield "for", head[:cut] + "%sfor (%s = %s; %s; %s) {\n%s\n%s}" % (
+                ind, v, pm.group(2), cond, inc, "\n".join(lines[:-2]), ind) + t[k:]
+
+
+FLIT = r"-?\d+\.\d*f"
+
+
+def t_cmp(t):
+    """compare and assignment spellings mwcc compiles differently: `x > 0.0f` / `0.0f < x`, `x < K` / `x <= K-1`,
+    `x = x op y` / `x op= y`"""
+    b = fbody(t)
+    if not b:
+        return
+    sw = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
+    for m in re.finditer(r"\(([^()]+?) (<=|>=|<|>) (%s)\)" % FLIT, t):
+        yield "fcmp", t[:m.start()] + "(%s %s %s)" % (m.group(3), sw[m.group(2)], m.group(1)) + t[m.end():]
+    for m in re.finditer(r"\((%s) (<=|>=|<|>) ([^()]+?)\)" % FLIT, t):
+        yield "fcmp", t[:m.start()] + "(%s %s %s)" % (m.group(3), sw[m.group(2)], m.group(1)) + t[m.end():]
+    for m in re.finditer(r" (<|>=|<=|>) (0x[0-9A-Fa-f]+|\d+)\)", t[b[0]:b[1]]):
+        v = int(m.group(2), 0)
+        op2, nv = {"<": ("<=", v - 1), ">=": (">", v - 1), "<=": ("<", v + 1), ">": (">=", v + 1)}[m.group(1)]
+        if nv < 0:
+            continue
+        nvs = hex(nv).upper().replace("0X", "0x") if m.group(2).startswith("0x") else str(nv)
+        yield "icmp", t[:b[0] + m.start()] + " %s %s)" % (op2, nvs) + t[b[0] + m.end():]
+    for m in re.finditer(r"^([ \t]*)([^\n=]+?) = \2 ([-+*/&|^]|<<|>>) ([^\n;]+);$", t, re.M):
+        yield "compound", t[:m.start()] + "%s%s %s= %s;" % (m.group(1), m.group(2), m.group(3), m.group(4)) + t[m.end():]
+
+
+def t_widen(t):
+    """narrow local temporaries declared as s32 (m2c types a loaded byte's temp as s8, mwcc then sign-extends it)"""
+    for st, en, line in local_decls(t):
+        m = re.match(r"^(\s*)(s8|u8|s16|u16) (\w+);$", line)
+        if m:
+            yield "widen", t[:st] + "%ss32 %s;" % (m.group(1), m.group(3)) + t[en:]
+
+
+def t_nop(t):
+    """stray nops: `asm { nop }` after one statement when ours is shorter than the original (mwcc only)"""
+    if CTX["gcc"] or CTX["mine_len"] >= len(CTX["ins"]):
+        return
+    b = fbody(t)
+    if not b:
+        return
+    k, n = b[0] + 1, 0
+    for line in t[b[0] + 1:b[1]].split("\n"):
+        e = k + len(line)
+        s = line.strip()
+        if n < 48 and (s.endswith(";") or s == "}") and not s.startswith(("return", "goto")) \
+                and not DECL.match(s) and line[:1] in " \t":
+            ind = re.match(r"^[ \t]*", line).group(0)
+            if s == "}":
+                yield "nop", t[:k] + ind + "    asm { nop }\n" + t[k:]
+            else:
+                yield "nop", t[:e + 1] + ind + "asm { nop }\n" + t[e + 1:]
+            n += 1
+        k = e + 1
+
+
+def t_ptrdiff(t):
+    """m2c's signed division for a pointer difference, `(((s32)p - (s32)&B) / N) + (((s32)p - (s32)&B) >> 0x1F)`,
+    as `(T *)p - (T *)&B` with an N-byte struct T; `((E) << 0x20) >> 0x20` (an s64 argument) as E"""
+    pat = re.compile(r"\(\(\(s32\)(\w+) - \(s32\)(&?\w+)\) / (\d+)\) \+ \(\(\(s32\)\1 - \(s32\)\2\) >> 0x1F\)")
+    u = t
+    sizes = set()
+    for m in list(pat.finditer(t))[::-1]:
+        n = int(m.group(3))
+        sizes.add(n)
+        u = u[:m.start()] + "((T_%d *)%s - (T_%d *)%s)" % (n, m.group(1), n, m.group(2)) + u[m.end():]
+    if u == t:
+        return
+    u = re.sub(r"\(\(\((.*)\) << 0x20\) >> 0x20\)", r"(\1)", u)
+    defs = "".join("typedef struct { s8 b[%d]; } T_%d;\n" % (n, n) for n in sorted(sizes))
+    k = u.index("\n", u.index("#define NULL")) + 1 if "#define NULL" in u else 0
+    yield "ptrdiff", u[:k] + defs + u[k:]
+
+
+TRANS = [t_proto, t_args, t_ptrdiff, t_scale, t_unset, t_loop, t_stack, t_widen, t_cmp, t_nop, t_cast]
+BEST = {t_args, t_stack, t_nop, t_cmp}
 
 
 def score_text(text, flags, addr, tmp):
@@ -263,6 +638,15 @@ def score_text(text, flags, addr, tmp):
     return best
 
 
+def update_ctx(text, fl, tmp):
+    o = P.compile_src(text, fl, tmp)
+    mine = AF.disasm(P.elf_text(str(o))[0]) if o else []
+    CTX["mine_len"] = len(mine)
+    CTX["mine_frame"] = AF.frame(mine)
+    sp = lambda ins: [ops[-1] for op, ops in ins if op == "addiu" and len(ops) == 3 and ops[1] == "sp" and ops[0] != "sp"]
+    CTX["sp_diff"] = sp(mine) != sp(CTX["ins"])
+
+
 def run(stem):
     path = SRC / (stem + ".c")
     text = path.read_text(errors="replace")
@@ -277,25 +661,50 @@ def run(stem):
         flags = []
         for f in [base] + [f for f in ("-O1,p", "-O2,p") if f != base]:
             flags += [f, f + " --orig-mfc1"]
+    CTX.clear()
+    CTX.update(stem=stem, gcc=bool(g))
+    CTX["ins"] = AF.insns(addr)
+    CTX["calls"] = AF.calls(CTX["ins"])
+    CTX["frame"] = AF.frame(CTX["ins"])
+    fm = re.search(r"^[^\n;]*\b%s\(([^;{]*)\)\s*\{" % stem, text, re.M)
+    CTX["params"] = [re.findall(r"\w+", p)[-1] for p in fm.group(1).split(",")
+                     if fm and p.strip() not in ("", "void")] if fm else []
     tmp = Path(tempfile.mkdtemp())
     best = score_text(text, flags, addr, tmp)
     if best is None:
         return (stem, None, None, "nocompile", "")
     s0 = best[0]
     applied = []
-    for tr in TRANS:
-        improved = True
-        while improved and best[0] > 0:
-            improved = False
+    budget = int(os.environ.get("AUTO_BUDGET", "400"))     # candidate compiles per draft
+    used = 0
+    improved = True
+    while improved and best[0] > 0 and used < budget:
+        # greedy: take the first candidate that lowers the score, then start again from the first transform
+        improved = False
+        update_ctx(text, best[1], tmp)
+        for tr in TRANS:
+            top = None              # BEST transforms: try every candidate, keep the lowest score
             for tag, cand in tr(text):
-                r = score_text(cand, [best[1]] + [f for f in flags if f != best[1]], addr, tmp)
-                if r and r[0] < best[0]:
-                    best, text = r, cand
-                    applied.append(tag)
-                    improved = tr is not t_cast   # one cast at a time, then restart
-                    if tr is t_cast:
-                        improved = True
+                if cand == text:
+                    continue
+                used += 1
+                r = score_text(cand, [best[1]], addr, tmp)
+                if r and r[0] < best[0] and (top is None or r[0] < top[0][0]):
+                    top = (r, cand, tag)
+                    if tr not in BEST or r[0] == 0:
+                        break
+                if used >= budget:
                     break
+            if top:
+                best, text = top[0], top[1]
+                applied.append(top[2])
+                improved = True
+            if improved or used >= budget:
+                break
+    if best[0] > 0 and applied:
+        r = score_text(text, flags, addr, tmp)       # a fix can change which flag is best
+        if r and r[0] < best[0]:
+            best = r
     if applied:
         (OUT / (stem + ".c")).write_text(text)
     return (stem, s0, best[0], best[1], " ".join(applied))
