@@ -1345,3 +1345,34 @@ only committed tooling change is `tools/m2c_batch.py --nm-dir DIR` (parks near m
 
 Lesson: the m2c double-scaling of `&D + i*4` on an untyped extern is the single most common cheap fix; it is worth
 applying to every new m2c output before anything else.
+
+## Hand pass on the closest regenerated drafts (2026-11-21), 32 matches
+
+The 55 regenerated m2c drafts at score <= 20 that the automated pass left. 32 matched by hand; the other 23 are in
+`src/nonmatching`. Fixes that worked, roughly by frequency:
+
+- **Wrong argument lists from m2c.** It drops arguments it cannot see being set (a 5th argument in `$t0` became
+  `M2C_ERROR`; a constant `li t0,2` after a struct address was missing; a 7-argument call collapsed into an empty loop body)
+  and invents arguments from stale registers. Read the original `a0..t3` setup before the `jal`.
+- **Stack locals sized by m2c's guess.** Make the frame size match by sizing structs and arrays from the original offsets
+  (`addiu aN,sp,K` before calls): a 4x4 matrix (`f32 m[16]`, 5 Effect2 `hh_class_*` functions), 0x40-byte structs,
+  4-byte out-parameters declared in address order.
+- **Loops.** A `b` to a test at the bottom is a `for`/`while`; m2c's `goto` loops compile with the test at the top.
+- **Prototypes.** `(s32, f32)` callees (float in `$f12`), `s64` parameters (`dsll32/dsra32` sign extension before
+  the call), `u64` constants (`li/dsll/ori` chains).
+- **Pointer differences.** `mult 0x78787879` after `subu` is `(T *)p - (T *)base` for a 0x110-byte struct.
+- **Compare form.** `0.0f < x` vs `x > 0.0f` decides `c.lt.s` vs `c.le.s`+`bc1t`; `x <= K-1` instead of `x < K` gives
+  the `slti at` form in if-chains; `*= -1.0f` keeps the `mul.s` operand order that `x = x * -1.0f` swaps.
+- **Stray nops** at block ends: `asm { nop }` (see the interpolation section).
+
+Still open (in `src/nonmatching`):
+- `func_0024EAB0` family (13 functions, `-O2,s`, divisor 100/150/200): 10 off. Only the argument copies at entry
+  differ: the original copies `a0..a3` into temporaries in order (`a0->v1, a1->v0`) before setting up the call; ours
+  computes `arg0 + 0x10` first. Casts, local copies, an inline wrapper, other flags and 1500 permuter iterations did not
+  help. Three `nop`s after `div.s` before the call need `asm { nop nop nop }`.
+- `func_002BC828`/`func_002BCB68` (gcc): register choice for the two mask constants.
+- `func_002187D0`: a `mov.s` copy of the sum before the divide.
+- `func_00182B30`: `s0`/`s2` swapped. `func_002B6C38`: register choice (gcc).
+- `func_001098C0`: a call with only `a2` set (`a0`/`a1` left over from the previous call).
+- `func_00248E80` (switch at `-O1,p`), `func_001A26B0` (float clamp branches), `func_002BA330` (the call is now
+  correct, `func_002B75C0(temp_s0)`, but register allocation is further off than m2c's text).
