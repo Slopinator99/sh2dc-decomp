@@ -15,7 +15,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 M2C_UNK func_002B9FE8();
 
-void func_002BA038(void) {
-    s8 sp[32];
-    func_002B9FE8(sp);
+void func_002BA038(s32 a0) {
+    s32 sp[8];
+    sp[0] = 1;
+    func_002B9FE8(a0, sp);
 }
