@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,9 +18,9 @@ int func_00281ED0();
 s32 func_00281ED0(s8 *b, u8 **ptr) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(b, s32 *, 0x50008) - M2C_FIELD(b, s32 *, 0x50004);
+    temp_v0 = ((struct { s8 p[0x50008]; s32 v; } *)(b))->v - ((struct { s8 p[0x50004]; s32 v; } *)(b))->v;
     if (temp_v0 != 0) {
-        *ptr = (unsigned char *)(b + M2C_FIELD(b, s32 *, 0x50000));
+        *ptr = (unsigned char *)(b + ((struct { s8 p[0x50000]; s32 v; } *)(b))->v);
     }
     return temp_v0;
 }
