@@ -1,4 +1,4 @@
-/* CFLAGS: -O1,p */
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -24,10 +24,16 @@ void func_001644C0(s8 *arg0) {
     temp_a0 = M2C_FIELD(arg0, s8 *, 4);
     if (temp_a0 != 2) {
         temp_v0 = func_00145B50(temp_a0);
-        if ((temp_v0 != 4) && (temp_v0 != 5) && (temp_v0 != 1) && (temp_v0 != 0)) {
-            func_00145FD0(arg0);
-        } else {
+        switch (temp_v0) {
+        case 0:
+        case 1:
+        case 5:
+        case 4:
             func_00145FB0(arg0);
+            break;
+        default:
+            func_00145FD0(arg0);
+            break;
         }
     }
 }
