@@ -7,6 +7,7 @@
   --rewrite                    on a miss, also try tools/passthru.py, tools/narrow.py and tools/m2c_rewrite.py rewrites
   --parked [ID...]             rerun the rewrites and declaration orders on the src/nonmatching drafts (with --mwcc)
   --decl-max N                 try declaration orders when the closest variant scores <= N (default 40)
+  --nm-dir DIR                 park near misses in DIR instead of src/nonmatching (with --park, --park-max N)
 
 m2c is used as a local helper only; every result is accepted only if the compiled object is byte-identical.
 Matches are written to src/main, near misses (score <= 16) to src/nonmatching with a CC header.
@@ -38,6 +39,10 @@ if OVL:
     _cfg = (ROOT / ("config/ntsc-u/overlays/%s.yaml" % OVL)).read_text()
     P.ROM = (ROOT / re.search(r"target_path: (\S+)", _cfg).group(1)).read_bytes()
     P.LOAD_VRAM, P.LOAD_OFF = int(re.search(r"vram: (0x[0-9a-f]+)", _cfg).group(1), 16), 0x40
+if "--nm-dir" in sys.argv:
+    # park near misses somewhere else (a scratch folder for later rewriting) instead of src/nonmatching
+    DST_NM = Path(sys.argv[sys.argv.index("--nm-dir") + 1]).resolve()
+    DST_NM.mkdir(parents=True, exist_ok=True)
 
 PRELUDE = """typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
