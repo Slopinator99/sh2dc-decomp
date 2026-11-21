@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -18,29 +19,30 @@ void InitGunFireTexEnv();
 void InitGunSmokeTexEnv();
 void InitSmokeTexEnv();
 void InitFlameTexEnv();
-extern M2C_UNK D_004D8290;
+typedef struct { s16 h[3]; } S8290;
+extern S8290 D_004D8290[];
 
 void InitEffectTexEnv(u32 arg0) {
     switch (arg0) {
     case 1:
     case 2:
     case 3:
-        InitBloodTexEnv(&D_004D8290 + (arg0 * 6));
+        InitBloodTexEnv(&D_004D8290[arg0]);
         return;
     case 4:
-        InitGunFireTexEnv(&D_004D8290 + (arg0 * 6));
+        InitGunFireTexEnv(&D_004D8290[arg0]);
         return;
     case 5:
-        InitGunSmokeTexEnv(&D_004D8290 + (arg0 * 6));
+        InitGunSmokeTexEnv(&D_004D8290[arg0]);
         return;
     case 6:
-        InitBrokenGlassTexEnv(&D_004D8290 + (arg0 * 6));
+        InitBrokenGlassTexEnv(&D_004D8290[arg0]);
         return;
     case 7:
-        InitFlameTexEnv(&D_004D8290 + (arg0 * 6));
+        InitFlameTexEnv(&D_004D8290[arg0]);
         return;
     case 8:
-        InitSmokeTexEnv(&D_004D8290 + (arg0 * 6));
+        InitSmokeTexEnv(&D_004D8290[arg0]);
         
     default:
         return;
