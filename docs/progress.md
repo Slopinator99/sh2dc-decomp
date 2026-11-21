@@ -1387,7 +1387,7 @@ the raw m2c text of the 32 functions matched by hand, 11 match automatically. He
 `tools/rank_drafts.py`, `tools/draft_diff.py`, `tools/promote_draft.py`.
 
 Full run (about an hour, 8 workers, 400 candidate compiles per draft):
-- 956 parked regenerated near misses: 31 matches, 566 more improved. 21 of the matches are one family: Effect2
+- 956 parked regenerated near misses: 31 matches, 566 more improved. 20 of the matches are one family: Effect2
   functions calling `func_002BCED0(handle, reg, u64 value)`, where m2c printed the 64-bit constant as a 32-bit shift.
 - 428 drafts in `src/nonmatching`: 6 matches, 109 improved (committed in place).
 
