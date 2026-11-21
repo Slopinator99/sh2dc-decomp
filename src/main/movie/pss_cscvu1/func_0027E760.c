@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,8 +13,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-void func_0027E760(s64 arg0) {
-    *(volatile s32 *)0x10009030 = (arg0 << 0x24) >> 0x24;
+void func_0027E760(u64 arg0) {
+    u64 t = arg0 << 36;
+    t >>= 36;
+    *(volatile s32 *)0x10009030 = t;
     *(volatile s32 *)0x10009020 = 0;
     *(volatile s32 *)0x10009000 = 0x145;
 }
