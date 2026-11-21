@@ -1376,3 +1376,20 @@ Still open (in `src/nonmatching`):
 - `func_001098C0`: a call with only `a2` set (`a0`/`a1` left over from the previous call).
 - `func_00248E80` (switch at `-O1,p`), `func_001A26B0` (float clamp branches), `func_002BA330` (the call is now
   correct, `func_002B75C0(temp_s0)`, but register allocation is further off than m2c's text).
+
+## auto_fix with asm-driven transforms (2026-11-21), 37 matches
+
+`tools/auto_fix.py` now reads the original instructions through `tools/asm_facts.py` (argument registers set before
+each `jal`, constants built in them, copies of the function's own parameters, frame size) and adds transforms for the
+hand-pass idioms above: call arguments and prototypes from the original, pointer differences, goto loops as
+while/for, stack resizing and declaration swaps, s32 temporaries, compare spellings, `asm { nop }`. Validation: from
+the raw m2c text of the 32 functions matched by hand, 11 match automatically. Helpers moved out of scratch:
+`tools/rank_drafts.py`, `tools/draft_diff.py`, `tools/promote_draft.py`.
+
+Full run (about an hour, 8 workers, 400 candidate compiles per draft):
+- 956 parked regenerated near misses: 31 matches, 566 more improved. 21 of the matches are one family: Effect2
+  functions calling `func_002BCED0(handle, reg, u64 value)`, where m2c printed the 64-bit constant as a 32-bit shift.
+- 428 drafts in `src/nonmatching`: 6 matches, 109 improved (committed in place).
+
+Most matches came from `args`/`proto2` (prototypes with `f32`, `s64` or `u64` parameters), then `icmp`, `widen` and
+`while`. Parked near misses (and their improved texts) remain in git-ignored scratch, not in `src/nonmatching`.
