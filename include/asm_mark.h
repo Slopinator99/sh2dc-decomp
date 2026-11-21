@@ -9,4 +9,7 @@
  */
 #define ITOF(i, f) asm { mtc1 i, f; .word 0x00000040; cvt.s.w f, f }
 #define ITOF_N(i, f) asm { nop; mtc1 i, f; .word 0x00000040; cvt.s.w f, f }
+/* ITOF_W(i, f): ITOF_N for an int that was loaded with `lw`. mwcc would fold the `lw` and the `mtc1` into `lwc1`;
+ * the trailing `.word 0x00000080; sw i, 0(sp)` keeps i live in its GPR, and the post-pass deletes both words. */
+#define ITOF_W(i, f) asm { nop; mtc1 i, f; .word 0x00000040; cvt.s.w f, f; .word 0x00000080; sw i, 0($sp) }
 #endif

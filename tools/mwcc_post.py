@@ -6,7 +6,9 @@ per file with `--orig-mfc1` in the CFLAGS comment.
 the compiler). An inline asm block writes `.word 0x00000040` where the original toolchain had no hazard nop, e.g.
 `asm { mtc1 i, f; .word 0x00000040; cvt.s.w f, f }` for the original's in-place int-to-float conversion: our
 assembler inserts a nop after `mtc1` when the next instruction reads the register, but not when an opaque `.word`
-follows (include/asm_mark.h has the macros).
+follows (include/asm_mark.h has the macros). `.word 0x00000080` (`sll $zero, $zero, 2`) deletes itself and the
+instruction after it: an asm block uses it for a dummy instruction that only exists to keep a value live in its GPR
+(mwcc otherwise folds `lw rX; mtc1 rX, fN` into `lwc1 fN`, even inside asm).
 
   mwcc_post.py [--mfc1] [--mark] in.o out.o      (default: --mfc1)
 
@@ -42,14 +44,19 @@ def branch_offset(word):
 
 
 MARK = 0x00000040
+MARK_DEL = 0x00000080  # `sll $zero, $zero, 2`: delete this word and the instruction after it
 
 
 def find_nops(text, mfc1=True, mark=False):
     out = []
     for i in range(0, len(text), 4):
+        if out and out[-1] == i:
+            continue
         cur, = struct.unpack_from("<I", text, i)
         if mark and cur == MARK:
             out.append(i)
+        elif mark and cur == MARK_DEL and i + 4 < len(text):
+            out += [i, i + 4]
         elif mfc1 and 4 <= i < len(text) - 4:
             prev, nxt = (struct.unpack_from("<I", text, i + d)[0] for d in (-4, 4))
             if cur == 0 and prev >> 26 == 17 and (prev >> 21) & 31 == 0 and reads(nxt, (prev >> 16) & 31):
