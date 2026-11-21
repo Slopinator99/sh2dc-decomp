@@ -632,7 +632,7 @@ def t_fabs(t):
         return
     if not any(op == "abs.s" for op, ops in CTX["ins"]):
         return
-    u = re.sub(r"^[^\n]*\bfabsf\s*\([^\n]*\);\n", "", t, flags=re.M)
+    u = re.sub(r"^(?:extern\s+)?(?:f32|float|f64|double)\s+fabsf\s*\([^()\n]*\);\n", "", t, flags=re.M)
     k = u.index("\n", u.index("#define NULL")) + 1 if "#define NULL" in u else 0
     yield "fabs", u[:k] + FABSF + u[k:]
 
