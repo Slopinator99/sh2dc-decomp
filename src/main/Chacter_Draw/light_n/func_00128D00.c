@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -20,7 +21,7 @@ M2C_UNK func_002BDE48();
 extern M2C_UNK D_010F6CD0;
 
 void func_00128D00(void) {
-    u8 sp30[0x10] __attribute__((aligned(16)));
+    u8 sp30[0x40] __attribute__((aligned(16)));
     s32 var_s0;
     u32 *temp_v0;
     u32 temp_a1;
@@ -37,8 +38,8 @@ void func_00128D00(void) {
         case 4:
         case 5:
         case 6:
-            func_00134040(temp_v0 + 0x30, sp30, temp_v0 + 0x20);
-            func_00134070(temp_v0 + 0x50, sp30, temp_v0 + 0x40);
+            func_00134040((u8 *)temp_v0 + 0x30, sp30, (u8 *)temp_v0 + 0x20);
+            func_00134070((u8 *)temp_v0 + 0x50, sp30, (u8 *)temp_v0 + 0x40);
             break;
         }
         var_s0 += 1;
