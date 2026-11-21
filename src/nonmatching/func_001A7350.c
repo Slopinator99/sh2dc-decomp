@@ -1,4 +1,5 @@
-/* CFLAGS: -O2,s */
+/* CFLAGS: -O1,p */
+/* NON_MATCHING: auto_fix score 147 -> 88 (ffirst:func_001788B0) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,7 +14,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_001788B0(void *, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32);
+M2C_UNK func_001788B0(f32, f32, f32, f32, f32, f32, f32, f32, void *, void *, void *, void *);
 M2C_UNK func_0017B610();
 M2C_UNK func_0017C390();
 M2C_UNK func_0017C510();
@@ -59,7 +60,7 @@ void func_001A7350(void) {
     asm { nop }
     asm { nop }
     asm { nop }
-    func_001788B0(&D_00E829A0, &D_00E829E0, &D_00E82AA0, &D_00E82950, D_010F6C10, D_010F6C14 / 587.2727f, D_010F6C18 / 484.0f, D_010F6C1C, D_010F6C20, D_010F6C24, D_010F6C28, D_010F6C2C);
+    func_001788B0(D_010F6C10, D_010F6C14 / 587.2727f, D_010F6C18 / 484.0f, D_010F6C1C, D_010F6C20, D_010F6C24, D_010F6C28, D_010F6C2C, &D_00E829A0, &D_00E829E0, &D_00E82AA0, &D_00E82950);
     func_002BDBB8(&D_00E82A60, &D_00E829E0, &D_010F6CD0);
     asm { nop }
     func_0018A730();
@@ -71,7 +72,7 @@ void func_001A7350(void) {
     func_0017C510();
     func_002BDE38(0x1101C00, 0xE82950);
     func_002BDE48(&D_01101C10, &D_010F6CD0);
-    func_001788B0(&D_01101C50, &D_01101C90, &D_01101D50, &D_01101C00, D_010F6C10, (0.75f * D_010F6C14) / 587.2727f, (0.75f * D_010F6C18) / 484.0f, D_010F6C1C, D_010F6C20, D_010F6C24, D_010F6C28, D_010F6C2C);
+    func_001788B0(D_010F6C10, (0.75f * D_010F6C14) / 587.2727f, (0.75f * D_010F6C18) / 484.0f, D_010F6C1C, D_010F6C20, D_010F6C24, D_010F6C28, D_010F6C2C, &D_01101C50, &D_01101C90, &D_01101D50, &D_01101C00);
     func_002BDBB8(&D_01101CD0, &D_01101C50, &D_01101C10);
     func_002BDBB8(&D_01101D10, &D_01101C90, &D_010F6CD0);
     func_00184410();

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* NON_MATCHING: auto_fix score 104 -> 102 (ffirst:func_00148680) */
 #pragma fast_fptosi on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -19,7 +20,7 @@ s32 func_001453B0();
 s8 *func_00145A10(s8 *);
 f32 func_00146200();
 M2C_UNK func_00147170(void *, f32);
-M2C_UNK func_00148680(void *, f32);
+M2C_UNK func_00148680(f32, void *);
 M2C_UNK func_001486C0();
 s32 func_00164550();
 s32 func_00164650();
@@ -49,7 +50,7 @@ void func_00162980(s8 *arg0) {
 block_5:
     if (M2C_FIELD(arg0, s8 *, 3) == 0) {
         func_00164CB0(arg0, 1);
-        func_00148680(arg0 + 0x24, M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x34));
+        func_00148680(M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x34), arg0 + 0x24);
         M2C_FIELD(arg0, s8 *, 3) = M2C_FIELD(arg0, s8 *, 3) + 1;
     }
     func_001486C0(arg0, func_00145A10(arg0), (s8 *)(M2C_FIELD(arg0, s8 **, 0x20) + 0x20));

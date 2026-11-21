@@ -1,3 +1,5 @@
+/* CFLAGS: -O2,p */
+/* NON_MATCHING: auto_fix score 294 -> 289 (cast) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -105,7 +107,7 @@ s32 func_001CA160(void) {
         func_001C7540(0, var_s0);
     }
     func_001EA380();
-    func_001C6AA0(0x1C, (s8 *)(&D_0117D640), 0x2000, &D_0116F640);
+    func_001C6AA0(0x1C, (s8 *)(&D_0117D640), 0x2000, (s8 *)(&D_0116F640));
     func_00208720(0x1E, &D_01179640, 0x2000, &D_0116EE40);
     func_001C6BE0();
     func_001C6C70(0x3C41D0);

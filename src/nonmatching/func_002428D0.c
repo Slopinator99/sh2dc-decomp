@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* NON_MATCHING: the original keeps `slt at; bnez` around an empty if (arg0 < 0) */
+/* NON_MATCHING: the original keeps `slt at; bnez` around an empty if (arg0 < 0); auto_fix 28 -> 22 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -23,6 +23,7 @@ void func_002428D0(s32 arg0, s32 arg1, s32 arg2) {
     s8 *p;
 
     if (arg0 < 0) {
+        asm { nop }
     }
     func_00264280(0, NULL, 0);
     p = D_011F5D40 + (arg0 << 11);

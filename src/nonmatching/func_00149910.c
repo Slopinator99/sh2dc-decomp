@@ -1,5 +1,5 @@
 /* CFLAGS: -O1,p */
-/* NON_MATCHING: mwcc folds `addiu v1,a3,0x10` into the lq/sq offsets of the matrix-copy asm */
+/* NON_MATCHING: mwcc folds `addiu v1,a3,0x10` into the lq/sq offsets of the matrix-copy asm; auto_fix 11 -> 10 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -43,6 +43,7 @@ void func_00149910(Q64 *arg0, s8 *arg1, s32 arg2) {
         asm { nop }
     }
     s = (s32 *)&n->m;
+    asm { nop }
     asm {
         lq t6, 0(s)
         lq t7, 0x10(s)
