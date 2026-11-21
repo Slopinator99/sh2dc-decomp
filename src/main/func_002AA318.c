@@ -16,6 +16,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 M2C_UNK func_002A9450();
 
 void func_002AA318(s32 arg0) {
-    s8 sp[16];
+    s32 sp[4];
+    sp[0] = arg0;
     func_002A9450(-8, sp);
 }
