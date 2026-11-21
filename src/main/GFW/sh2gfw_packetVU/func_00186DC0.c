@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -40,7 +41,7 @@ struct sh2gfw_VU_HEAD
 };
 int func_00186DC0();
 int func_001D1B60();
-extern M2C_UNK D_002D6FF0;
+extern s16 D_002D6FF0[][8][16];
 extern s8 D_003C2B40;
 extern s8 D_003C2B50;
 extern s8 D_003C2B60;
@@ -60,5 +61,5 @@ s32 func_00186DC0(s32 light_mode, s32 tfx, sh2gfw_GIFTAG_HEAD *pGIF_H, sh2gfw_VU
     } else if (temp_a0 == 2) {
         func_001D1B60(1, &D_003C2B60);
     }
-    return *((pVU_H->vukind * 2) + ((pGIF_H->abe << 5) + (&D_002D6FF0 + (light_mode << 8))));
+    return D_002D6FF0[light_mode][pGIF_H->abe][pVU_H->vukind];
 }
