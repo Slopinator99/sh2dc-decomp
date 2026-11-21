@@ -1,4 +1,5 @@
-/* CC: ee-gcc -O2 -G8 */
+/* CC: ee-gcc -O2 -G0 */
+/* NON_MATCHING: gcc picks v0 instead of v1 for the %hi of D_01F1D1C0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,22 +14,20 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_002A5B00();
-M2C_UNK func_002B1AE0();
-M2C_UNK func_002B1B28();
+s32 func_002A5B00(s32);
+void func_002B1AE0(void);
+void func_002B1B28(void);
 extern s32 D_01F1D1C0;
 
 s32 func_002A5098(s32 arg0) {
-    s32 temp_s0;
-    s32 var_v0;
+    s32 old;
 
-    var_v0 = 0;
-    if (func_002A5B00(1) == 0) {
-        func_002B1AE0();
-        temp_s0 = D_01F1D1C0;
-        D_01F1D1C0 = arg0;
-        func_002B1B28();
-        var_v0 = temp_s0;
+    if (func_002A5B00(1) != 0) {
+        return 0;
     }
-    return var_v0;
+    func_002B1AE0();
+    old = D_01F1D1C0;
+    D_01F1D1C0 = arg0;
+    func_002B1B28();
+    return old;
 }
