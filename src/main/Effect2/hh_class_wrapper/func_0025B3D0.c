@@ -12,7 +12,13 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
-f32 HH_ClassWrapper_Float_Clamp(void) {
-    M2C_ERROR(/* unknown instruction: max.s $f12, $f12, $f13 */);
-    return M2C_ERROR(/* unknown instruction: min.s $f12, $f12, $f14 */);
+f32 HH_ClassWrapper_Float_Clamp(f32 v, f32 lo, f32 hi) {
+    register f32 r __asm__("$f12") = v;
+    __asm__("max.s %0, %0, %1" : "+f"(r) : "f"(lo));
+    __asm__("min.s %0, %0, %1" : "+f"(r) : "f"(hi));
+    {
+        register f32 o __asm__("$f0");
+        __asm__("mov.s %0, %1" : "=f"(o) : "f"(r));
+        return o;
+    }
 }
