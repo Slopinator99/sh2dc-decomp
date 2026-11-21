@@ -22,7 +22,7 @@ M2C_UNK func_00145FB0();
 M2C_UNK func_00145FD0();
 M2C_UNK func_00145FF0();
 M2C_UNK func_00146010();
-M2C_UNK func_0014AB90();
+void func_0014AB90(s32, f32, s32);
 M2C_UNK func_0015B9B0();
 f32 func_001757A0();
 
@@ -46,7 +46,7 @@ void func_00158BF0(s8 *arg0) {
             func_0015B9B0(arg0, 0x17);
             func_00146010(arg0);
             func_00145540(arg0, 0x43160000, 0x44480000, 0x443B8000, 0x443B8000);
-            func_0014AB90(M2C_BITWISE(s32, (4.0f * func_001757A0())) + 0x30D9, M2C_FIELD(arg0, s32 *, 0x20) + 0x20, 0x3F800000);
+            func_0014AB90(M2C_BITWISE(s32, (4.0f * func_001757A0())) + 0x30D9, 1.0f, M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
             if (func_00144980() != 0) {
                 M2C_FIELD(arg0, s8 *, 4) = 4;
             } else {

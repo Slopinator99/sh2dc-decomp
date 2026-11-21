@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0014AB90();
+void func_0014AB90(s32, f32, s32);
 f32 func_001757A0();
 
 void func_0015E990(s8 *arg0) {
-    func_0014AB90(M2C_BITWISE(s32, (4.0f * func_001757A0())) + 0x2F4D, M2C_FIELD(arg0, s32 *, 0x20) + 0x20, 0x3F333333);
+    func_0014AB90(M2C_BITWISE(s32, (4.0f * func_001757A0())) + 0x2F4D, 0.7f, M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
 }

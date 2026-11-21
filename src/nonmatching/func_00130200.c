@@ -16,15 +16,15 @@ void ktVif1Ot2Init();
 void sh2gfw_Init_CharacterOT();
 extern int D_004BFF00;
 extern s32 D_0046FE88;
-extern M2C_UNK D_0046FF00;
-extern M2C_UNK D_004BFF10;
+extern s8 D_0046FF00[];
+extern s8 D_004BFF10[];
 
 void sh2gfw_Init_CharacterOT(void) {
     s8 *temp_a0;
 
-    D_004BFF00 = (int)(&D_004BFF10 + (D_0046FE88 * 0x840));
-    ktVif1Ot2Init(D_004BFF00 + 0x800, 6, D_004BFF00, 6, M2C_ERROR(/* Read from unset register $a4 */));
-    temp_a0 = (signed char *)(&D_0046FF00 + (D_0046FE88 * 0x28000));
+    D_004BFF00 = (int)(D_004BFF10 + (D_0046FE88 * 0x840));
+    ktVif1Ot2Init(D_004BFF00 + 0x800, 6, D_004BFF00, 6, D_004BFF00 + 0x400);
+    temp_a0 = (signed char *)(D_0046FF00 + (D_0046FE88 * 0x28000));
     M2C_FIELD(D_004BFF00, s8 **, 0x824) = temp_a0;
     M2C_FIELD(D_004BFF00, s8 **, 0x820) = temp_a0;
     M2C_FIELD(D_004BFF00, s8 **, 0x828) = M2C_FIELD(D_004BFF00, s8 **, 0x820) + 0x28000;

@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 s32 func_00144B00();
 M2C_UNK func_0014A1F0();
 M2C_UNK func_0014A6B0();
-M2C_UNK func_0014AB90();
+void func_0014AB90(s32, f32, s32);
 M2C_UNK func_0014ABC0();
 f32 func_001757A0();
 extern M2C_UNK D_002D3C40;
@@ -39,15 +39,15 @@ void func_00164DC0(s8 *arg0) {
         func_0014A6B0(arg0);
         if (((M2C_FIELD(arg0, s16 *, 0xC) > 0) && (temp_s0 < 0x12C0) && (M2C_FIELD(arg0, s32 *, 0x14) >= 0x12C0)) || ((M2C_FIELD(arg0, s16 *, 0xC) < 0) && (temp_s0 >= 0x12C0) && (M2C_FIELD(arg0, s32 *, 0x14) < 0x12C0))) {
             if ((M2C_FIELD(arg0, s8 *, 4) == 2) && (temp_v1 = M2C_FIELD(arg0, s8 **, 0x20), !(M2C_FIELD(temp_v1, f32 *, 0x28) <= -1600.0f))) {
-                func_0014AB90(0x3E94, temp_v1 + 0x20, 0x3F800000);
+                func_0014AB90(0x3E94, 1.0f, (s32)(temp_v1 + 0x20));
             } else if (func_00144B00(arg0) != 0) {
-                func_0014AB90(0x4978, M2C_FIELD(arg0, s8 **, 0x20) + 0x20, 0x3F800000);
+                func_0014AB90(0x4978, 1.0f, (s32)(M2C_FIELD(arg0, s8 **, 0x20) + 0x20));
             }
             if (!(M2C_FIELD(arg0, f32 *, 0x9C) <= 5000.0f)) {
                 func_0014ABC0((M2C_BITWISE(s32, (3.0f * func_001757A0())) * 2) + 0x3EE4, M2C_FIELD(arg0, s8 **, 0x20) + 0x20, 0x3F800000);
                 return;
             }
-            func_0014AB90(M2C_BITWISE(s32, (6.0f * func_001757A0())) + 0x3EE4, M2C_FIELD(arg0, s8 **, 0x20) + 0x20, 0x3F800000);
+            func_0014AB90(M2C_BITWISE(s32, (6.0f * func_001757A0())) + 0x3EE4, 1.0f, (s32)(M2C_FIELD(arg0, s8 **, 0x20) + 0x20));
             return;
         }
         return;
@@ -57,7 +57,7 @@ void func_00164DC0(s8 *arg0) {
             temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x18);
             if (temp_v1_2 == 0) {
                 M2C_FIELD(arg0, s32 *, 0x18) = temp_v1_2 + 1;
-                func_0014AB90(0x3EEB, M2C_FIELD(arg0, s8 **, 0x20) + 0x20, 0x3F800000);
+                func_0014AB90(0x3EEB, 1.0f, (s32)(M2C_FIELD(arg0, s8 **, 0x20) + 0x20));
             }
         }
         break;

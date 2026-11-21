@@ -13,12 +13,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 M2C_UNK sh2gfw_Thr_d1d2SyncKick();
-extern M2C_UNK D_0064FDD4;
-extern M2C_UNK D_0064FDEC;
+extern s32 D_0064FDD4[];
+extern s32 D_0064FDEC[];
 
-void sh2gfw_Thr_Chracter_d1d2SyncKick(s64 arg0, s32 arg1) {
-    s32 temp_a1;
+void sh2gfw_Thr_Chracter_d1d2SyncKick(u64 arg0, s32 arg1) {
+    u64 t = arg0 << 36;
 
-    temp_a1 = arg1 * 4;
-    sh2gfw_Thr_d1d2SyncKick((arg0 << 0x24) >> 0x24, *(&D_0064FDEC + temp_a1), *(&D_0064FDD4 + temp_a1));
+    sh2gfw_Thr_d1d2SyncKick(t >> 36, D_0064FDEC[arg1], D_0064FDD4[arg1]);
 }

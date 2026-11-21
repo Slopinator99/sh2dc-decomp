@@ -13,18 +13,24 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_0025D0D0(s8 *arg0, f32 *arg1) {
-    s32 var_v0;
-    u32 temp_v1;
+typedef struct {
+    u32 head;
+    u32 tail;
+    u32 count;
+    u32 max;
+    f32 buf[1];
+} FQ;
 
-    var_v0 = 0;
-    if (M2C_FIELD(arg0, u32 *, 8) < M2C_FIELD(arg0, u32 *, 0xC)) {
-        temp_v1 = M2C_FIELD(arg0, u32 *, 0);
-        M2C_FIELD(arg0, u32 *, 0) = temp_v1 + 1;
-        M2C_FIELD(((temp_v1 * 4) + arg0), f32 *, 0x10) = *arg1;
-        M2C_FIELD(arg0, u32 *, 0) = M2C_FIELD(arg0, u32 *, 0) % M2C_FIELD(arg0, u32 *, 0xC);
-        M2C_FIELD(arg0, u32 *, 8) = M2C_FIELD(arg0, u32 *, 8) + 1;
-        var_v0 = 1;
+s32 func_0025D0D0(FQ *q, f32 *arg1) {
+    s32 r = 0;
+    u32 i;
+
+    if (q->count < q->max) {
+        f32 *d = (f32 *)(q->head++ * 4 + (s8 *)q + 0x10);
+        *d = *arg1;
+        q->head %= q->max;
+        q->count = q->count + 1;
+        r = 1;
     }
-    return var_v0;
+    return r;
 }

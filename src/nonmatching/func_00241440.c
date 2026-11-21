@@ -12,9 +12,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00241150();
+typedef struct { s8 pad[0x10]; s8 v[0x10]; } E32;
+typedef struct { s8 pad[0x10]; E32 e[1]; } H241;
+H241 *func_00241150();
 M2C_UNK func_002BDE38();
 
 void func_00241440(s32 arg0, s32 arg1) {
-    func_002BDE38(arg0, func_00241150() + 0x10 + (arg1 << 5) + 0x10);
+    func_002BDE38(arg0, ((E32 *)func_00241150()->e)[arg1].v);
 }

@@ -211,19 +211,19 @@ M2C_UNK func_002BDB88();
 M2C_UNK func_002BDCD0();
 
 void func_00193450(SHADOW_CHAR_MAN *man, f32 *virtual_light_position) {
-    u8 sp50[0x10] __attribute__((aligned(16)));
+    u8 sp50[0x40] __attribute__((aligned(16)));
     f32 *temp_a0;
-    s32 temp_s1;
     s32 var_s0;
+    s32 temp_s1;
 
     var_s0 = 0;
     while (var_s0 < man->obj_num) {
         temp_s1 = var_s0 * 0x70;
-        temp_a0 = (float *)(man->raw_data + temp_s1);
+        temp_a0 = (float *)((s8 *)man->raw_data + temp_s1);
         func_00121000(temp_a0, man->kind, man->id, M2C_FIELD(temp_a0, s16 *, 0x6C));
-        func_002BDCD0(sp50, man->raw_data + temp_s1);
-        func_002BDB88(man->raw_data + temp_s1 + 0x40, sp50, virtual_light_position);
-        M2C_FIELD((temp_s1 + man->raw_data), s32 *, 0x50) = 0x461C4000;
+        func_002BDCD0(sp50, (s8 *)man->raw_data + temp_s1);
+        func_002BDB88((s8 *)man->raw_data + temp_s1 + 0x40, sp50, virtual_light_position);
+        M2C_FIELD(((s8 *)man->raw_data + temp_s1), s32 *, 0x50) = 0x461C4000;
         var_s0 += 1;
     }
 }
