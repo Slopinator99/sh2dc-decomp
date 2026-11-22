@@ -1603,3 +1603,30 @@ gx_twe 01F28820.
   - gx_fst 01F257C0: one call's a0/a1 order.
   - gz_ryf 01F25500: a1/a2 swap in the last loop.
   - gy_dlz-style word loads are solved by `ITOF_W`.
+
+## Overlay pass 3: the volatile Msg, jump tables and argument types (2026-11-22)
+
+Overlays 634 -> 648 of 718 so far; every changed overlay links byte-identical.
+
+- **Jump tables in overlay C.** `tools/link_overlay.py` linked only `.text`, so no switch with a jump table could
+  match. A C object's `.rodata` now goes at the first `jtbl_` address its function references (overlapping the split
+  data; `--no-check-sections`); the table bytes are compared with the original and left out of the text image.
+  First use: gx_awx 01F272A0 (empty cases keep their own `b` with a dead local per case; cases 6/7 `return`).
+- **The Msg/CSE trade-off is solved by `volatile Msg m`** (casting `&m` at the calls). With CSE on, a volatile local
+  keeps the `a3 = a2` argument copy and the shared `-1`, but its field addresses are no longer kept in registers.
+  Matched: gy_psn 01F266F0, gx_bow 01F25500, gz_ryf 01F26B60.
+  - Where CSE on also keeps a float constant (0.0f or 128.0f) in f20 across blocks, the CSE-off form works instead:
+    `{ s32 d = D_11444C0, t = 2, n = -1; func_1B8BE0(d, t, n, n); }` gives the original argument order and the copy,
+    and repeated constants go through block locals in store order (`{ s32 o = -1; m.b = o; m.c = o; }`,
+    `{ s32 t = 1; m.x31 = t; m.x32 = 0; m.x33 = t; }`). Matched: gy_hzb 01F25C40, gz_rxf 01F283B0, gz_rxb 01F26430.
+  - The same locals trick fixes gx_xhv 01F25500 (`{ s32 x = 0x460, y = 0; Q16 *p = &a; f(x, y, p, p, 0); }`).
+- **A rematerialized float constant: inline-asm `mtc1`.** Where the original loads a constant again that our CSE
+  would reuse, `{ f32 k; s32 i = 0x3F800000; asm { mtc1 i, k } f(x, k); }` reproduces the `lui`/`mtc1` (gx_tww
+  01F27850, gz_ryf 01F26B60). Caveat: in a function with an address-taken non-volatile local, any asm block stops
+  the address CSE for the whole function (gy_pss 01F25F30 stays parked for that).
+- **Argument order depends on the parameter types.** An argument that needs an implicit pointer conversion is set up
+  at a different point: with `void func_198B10(int, float, void *, int)` and a `V4 *` argument, `addiu a1` moves
+  before the `mov.s f12` copy; with the parameter declared `V4 *` it matches (gy_soc 01F255A0). gx_fst 01F257C0 (parked
+  since 2026-11-21 on "one call's a0/a1 order") matched once `D_01F27CF0` had the `Q16` type its parameter takes.
+- **`max.s`/`min.s` are inline asm.** mwcc never emits them from C (`?:` and `if` give `c.lt.s`); the original clamp
+  is `asm { max.s t, t, lo; min.s t, one, t }` with C locals (gy_soc 01F255A0).
