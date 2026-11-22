@@ -78,7 +78,7 @@ def link(name):
             chunk_n += 1
         cur = list(header)
 
-    i, placed = first, set()
+    i, placed, jtbls = first, set(), {}
     while i < len(asm):
         m = re.match(r"nonmatching (func_[0-9A-F]{8})\b", asm[i])
         if m and m.group(1) in covers:
@@ -87,7 +87,11 @@ def link(name):
                 flush()
                 plan.append((int(m.group(1)[5:], 16), obj))
                 placed.add(obj)
-            i = next(k for k in range(i, len(asm)) if asm[k] == "endlabel " + m.group(1)) + 1
+            end = next(k for k in range(i, len(asm)) if asm[k] == "endlabel " + m.group(1))
+            # switch jump tables: the object's .rodata goes at the original table's address (checked below)
+            for t in re.findall(r"%hi\(jtbl_([0-9A-F]{8})\)", "\n".join(asm[i:end])):
+                jtbls.setdefault(obj, []).append(int(t, 16))
+            i = end + 1
             if obj in multi:
                 # padding between two functions of the same object comes from the object's section alignment
                 j = next((k for k in range(i, len(asm)) if asm[k].startswith("nonmatching ")), None)
@@ -113,6 +117,11 @@ def link(name):
         run([f"{BIN}-as", *AS_FLAGS, d, "-o", dobj])
         dv = int(re.search(r"/\*\s*[0-9A-F]+\s+([0-9A-F]{8})\s", d.read_text()).group(1), 16)
         sections += f"    .d_{k} {dv:#x} : SUBALIGN(1) {{ {dobj.relative_to(ROOT).as_posix()}(.data) }}\n"
+    # The C object's jump tables overlay the same bytes of the split data; they are compared with the original below.
+    jsecs = []
+    for n, (obj, addrs) in enumerate(jtbls.items()):
+        jsecs.append((f".j_{n:03d}", min(addrs)))
+        sections += f"    .j_{n:03d} {min(addrs):#x} : SUBALIGN(1) {{ {obj.relative_to(ROOT).as_posix()}(.rodata) }}\n"
     (out / "link.ld").write_text("SECTIONS {\n%s    /DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel*) *(.symtab) *(.reginfo) *(.MIPS.abiflags) *(.gnu.attributes) *(.pdr) *(.mdebug*) }\n}\n" % sections)
 
     elf, binf = out / "text.elf", out / "text.bin"
@@ -122,8 +131,16 @@ def link(name):
                   "config/ntsc-u/overlay_syms.txt"):
         if (ROOT / extra).exists():
             cmd += ["-T", ROOT / extra]
-    run(cmd + ["-o", elf])
-    run([f"{BIN}-objcopy", "-O", "binary", "--gap-fill", "0", elf, binf])
+    run(cmd + (["--no-check-sections"] if jsecs else []) + ["-o", elf])
+    for sec, addr in jsecs:
+        jbin = out / f"{sec[1:]}.bin"
+        run([f"{BIN}-objcopy", "-O", "binary", "--only-section", sec, elf, jbin])
+        jb = jbin.read_bytes()
+        off = HEADER + addr - vram
+        if jb != target.read_bytes()[off:off + len(jb)]:
+            print(f"MISMATCH {name}: jump table at {addr:#x} ({sec}) differs from the original")
+            return False
+    run([f"{BIN}-objcopy", "-O", "binary", "--gap-fill", "0"] + [a for s, _ in jsecs for a in ("-R", s)] + [elf, binf])
     built = binf.read_bytes()
     orig = target.read_bytes()[HEADER:HEADER + text_size]
     if built[:text_size] == orig:
