@@ -1657,3 +1657,34 @@ gz_lak 01F25B40, gz_rxb 01F25B50.
   swapped), gx_awx 01F26330 and five more (a scheduler nop after the last call of a loop body when `continue` jumps to
   the increment), gx_aey 01F26DE0 with gx_obs 01F25DD0 and gz_ryf 01F257A0 (first switch compare in a0), gy_pss
   01F25F30 (128.0f kept in f20), gy_hrf 01F25D00/gy_hbb 01F26A40 and gz_ryf 01F25500 (register swaps).
+
+### Continued (2026-11-26, part 2): overlays 682/718
+
+More matches: gz_lre 01F262E0, gz_lrn 01F26CA0/01F25B10, gz_lrw 01F274F0, gy_hzb 01F26E10, gy_hbb 01F26F50,
+gx_twe 01F266C0, gx_tww 01F25B90/01F28D00, gx_fst 01F25F90, gx_aey 01F26DE0, gx_obs 01F25DD0, gx_awy 01F26820,
+gz_rxb 01F26670, gy_hrf 01F25500, gx_awx 01F25500, gz_ryf 01F276E0/01F284C0, gz_rzf 01F25D70.
+
+- **"0xD in a0" solved: a call argument reuses the switch compare constant.** When a case calls a function whose
+  first argument equals a constant the dispatch already compared, CSE keeps that constant in a0 from the compare
+  (`addiu a0,zero,0xD; beq v1,a0`) and the call has no `li a0`. gx_aey 01F26DE0 is `func_1B58C0(0xD)`, gx_obs
+  01F25DD0 `func_215830(0xD)`, gz_ryf 01F276E0 `func_1B57F0(4)`, gz_rzf 01F25D70 `func_242730(1)` in the default
+  case. A `jal` with no visible a0 setup after a dispatch is the hint.
+- **Inline-asm `mtc1` as a register-choice tool.** `{ f32 k; s32 i = 0x447A0000; asm { mtc1 i, k } ... }` makes a
+  constant an opaque value: CSE does not keep it in f20, and the FP register order often follows the original
+  (gy_hzb 01F26E10, gy_hbb 01F26F50, gz_rxb 01F26670, gy_hrf 01F25500). `{ f32 z; asm { mtc1 zero, z } f(3, z); }`
+  does the same for 0.0f arguments (gx_fst 01F25F90, gx_obs 01F25DD0). Costs: any asm block in a function makes
+  mwcc reload global values after it, and stops CSE of an `i*4` index kept across a call (gz_rzf 01F25D70 needed an
+  explicit byte-offset variable instead).
+- `abs.s` and `max.s` are inline asm (`ABS(dst, src)` macro in gx_awy 01F26820; gz_ryf 01F284C0).
+- A conversion with the original's load-delay nop is `asm { nop; cvt.w.s f, f; mfc1 t, f }` (gx_tww 01F25B90).
+- `(u32)(x - k) <= n` gives `sltiu at` (assembler pseudo-op), `< n + 1` gives `sltiu v0` (gx_awx 01F25500).
+- Float zero stores the original does with `sw zero` are integer stores through a union (`D.i = 0`); a float
+  `D = 0.0f` can leave 0.0f cached in an FPU register (gz_rzf 01F25D70).
+- Operand order of a commutative `mul.s` follows variable-vs-temporary: a variable operand is placed first, so a
+  scale written as a variable gives `mul.s f1,f20,f0` where an expression gives `mul.s f1,f0,f20` (gz_ryf 01F276E0).
+- An `asm { nop }` after the last call of an if block, before the join, gives the original's `jal; nop; nop`
+  (gx_tww 01F28D00). The opposite case (our scheduler adding such a nop at a loop latch) has no source fix yet.
+- Exact pointer parameter types fixed another argument order (gz_rzf 01F25D70: `func_25D940(char *, u8 *)` with a
+  `u8 *volatile` buffer table).
+- **Still parked:** gx_awx 01F26330 family and gz_ryf 01F27C60 (scheduler nop at a loop latch), gz_lrw 01F26F20
+  (branchy `?1:0` where we emit movz), gy_pss 01F25F30, gy_hrf 01F25D00/gy_hbb 01F26A40, gz_ryf 01F25500.
