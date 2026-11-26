@@ -10,6 +10,11 @@ follows (include/asm_mark.h has the macros). `.word 0x00000080` (`sll $zero, $ze
 instruction after it: an asm block uses it for a dummy instruction that only exists to keep a value live in its GPR
 (mwcc otherwise folds `lw rX; mtc1 rX, fN` into `lwc1 fN`, even inside asm).
 
+Both removals then redo mwcc's 8-byte branch-target padding (`realign`): mwcc placed its pad nops for the layout with
+our extra words in it, so after an odd number of removals the next pad nop is removed as well. Without this a loop
+condition or call-return label ends up with one nop too many (the "scheduler nop at a loop latch" of
+docs/progress.md, 2026-11-26 part 5).
+
   mwcc_post.py [--mfc1] [--mark] in.o out.o      (default: --mfc1)
 
 The object stays a valid relocatable: .text is shrunk in place (other sections keep their file offsets), PC-relative
@@ -47,6 +52,38 @@ MARK = 0x00000040
 MARK_DEL = 0x00000080  # `sll $zero, $zero, 2`: delete this word and the instruction after it
 
 
+def is_jump(word):
+    """branch or jump with a delay slot"""
+    op = word >> 26
+    return op in (2, 3) or (op == 0 and (word & 0x3F) in (8, 9)) or branch_offset(word) is not None
+
+
+def realign(text, dels):
+    """mwcc pads some branch targets to 8 bytes with a nop (always a for loop's condition block, sometimes the
+    label after a call). It places them for the layout before our nops are removed. Each removed word flips the
+    parity of what follows, so the first pad after an odd number of removals goes too, which gives the layout the
+    original toolchain (no hazard nop to remove) produced. A pad is a nop that is not in a delay slot and does not
+    follow an `mfc1`, directly before a branch target."""
+    n = len(text) // 4
+    w = [struct.unpack_from("<I", text, 4 * i)[0] for i in range(n)]
+    targets = set()
+    for i in range(n):
+        off = branch_offset(w[i])
+        if off is not None:
+            targets.add(i + 1 + ((off ^ 0x8000) - 0x8000))
+    out = set(dels)
+    odd = False
+    for i in range(n):
+        if 4 * i in dels:
+            odd = not odd
+            continue
+        if (odd and w[i] == 0 and i + 1 in targets and i >= 1 and 4 * (i - 1) not in dels and not is_jump(w[i - 1])
+                and not (w[i - 1] >> 26 == 17 and (w[i - 1] >> 21) & 31 == 0)):
+            out.add(4 * i)
+            odd = False
+    return sorted(out)
+
+
 def find_nops(text, mfc1=True, mark=False):
     out = []
     for i in range(0, len(text), 4):
@@ -62,6 +99,9 @@ def find_nops(text, mfc1=True, mark=False):
             if cur == 0 and prev >> 26 == 17 and (prev >> 21) & 31 == 0 and reads(nxt, (prev >> 16) & 31):
                 out.append(i)
     return out
+
+
+REALIGN = True
 
 
 def process(data, mfc1=True, mark=False):
@@ -82,6 +122,8 @@ def process(data, mfc1=True, mark=False):
     dels = find_nops(text, mfc1, mark)
     if not dels:
         return bytes(data), 0
+    if REALIGN:
+        dels = realign(text, dels)
 
     def moved(addr):
         return addr - 4 * sum(1 for p in dels if p < addr)
