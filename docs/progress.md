@@ -1722,12 +1722,51 @@ gy_hbb 01F25B50, gy_hzf 01F26610, gz_lrw 01F27940, gx_aey 01F25F80.
   in reverse until they were declared `f32 d, u, a` (the original's f20, f21, f22). Reusing the dead `a` as the ITOF
   target keeps the conversion in f22 like the original. Its u16 counter is `D += v; if (D > 0xB400) D -= 0xB400;`
   on a non-volatile u16; `D = D + (u16)v` loads it with `lh`.
-- **Remaining 21, all parked or not started:**
+- **Remaining 21 at the end of part 3** (the four large ones are matched in part 4 below; the other 17 are unchanged):
   - Scheduler nop at a loop latch: gx_awx 01F26330, gx_awx 01F25A60, gx_twe 01F26D80, gy_dlz 01F25C70,
     gz_lrn 01F269E0, gz_rxf 01F27130, gz_ryf 01F27C60, gy_hzf 01F27320, gy_hzf 01F283E0 (one extra nop).
   - Register or operand order: gy_hrf 01F25D00 and gy_hbb 01F26A40 (index temporaries v0/v1), gz_ryf 01F25500
     (a1/a2), gy_pss 01F25F30 (128.0f kept in f20; inline asm breaks address CSE).
   - Code shape: gz_lrw 01F26F20 (the original computes `?1:0` with branches where we emit movz).
   - Static helper CSE: gx_thv 01F25D40, gx_tww 01F29FD0 and 01F2A380.
-  - Not attempted yet (large): gx_xmx 01F27100 and 01F25920 (Msg corner tables), gy_hzb 01F26180 (Msg field
-    addresses cached in s0-s7/fp, a 144-byte table copied with an lq/sq loop), gz_rxf 01F255C0 (1753 instructions).
+
+### Continued (2026-11-26, part 4): overlays 701/718
+
+The four large functions: gx_xmx 01F27100 and 01F25920, gy_hzb 01F26180, gz_rxf 01F255C0. All overlays relink
+byte-identical.
+
+- **Corner tables in a volatile local.** gx_xmx 01F27100 writes quad corners into `volatile s32 x[4], y[4]` and
+  copies them into the Msg with `lh` (the low half of each word). Non-volatile arrays are kept in registers. The
+  slot-selection flag word is a local declared before the volatile Msg; declared after it, its register swaps
+  with the bit temporary.
+- **Block-local copies of a flag word.** Where the original reloads a volatile flag word into the same register
+  for each if/else chain (gx_xmx 01F25920, case 0x11), one `u32 f` per chain in its own block gives that register.
+  A single function- or case-level `f` swaps v0/v1.
+- **A 1.0f the original reloads.** With `opt_common_subs on`, a `func_01F27100(1.0f, 1.0f)` followed later by
+  `func_198A60(id, 1.0f, 0)` keeps 1.0f in f20 across the calls. The inline-asm `mtc1` constant
+  (`{ f32 k; s32 i = 0x3F800000; asm { mtc1 i, k } f(id, k, 0); }`) at the later uses fixes it. CSE off loses the
+  `mov.s f13,f12` and address reuse the original has.
+- **Msg field addresses in s-registers come by themselves.** gy_hzb 01F26180 is plain C with a non-volatile
+  `Msg m` and CSE on. mwcc caches `&m.c`, `&m.s42`, `&m.x2F`..`&m.x34` and `&m.s40` in s0-s7/fp, like the
+  original. The 144-byte table is a struct of nine `{s32 u, v, x, y}` entries declared `aligned(16)`, copied by
+  assignment (the lq/sq loop).
+- **Inner `switch` code shape (gz_rxf 01F255C0).**
+  - A `default:` holding `if (a) n = 0xC; else n = b ? 8 : 0xA;` leaves a branch to the next instruction after
+    the movz. Spelled as `else if (b) n = 8; else n = 0xA;`, mwcc still emits the movz but without the branch.
+  - The `ok` checks (`li s1,1` before the inner switch, `b` on the all-bits-set path, `ok = 0` on the others)
+    are `{ u8 lv = D; switch (lv) { case 0: if (a && b && c) ok = 1; else ok = 0; break; ... } }`. mwcc hoists
+    the `ok = 1` above the switch and reuses that register for the `case 1` compare. The switch value has to be
+    a local, otherwise its load comes after the `li`.
+- **Any inline asm stops CSE of a global loop counter.** `for (D = 0; D < 3; D++) T[D] = 0;` on a non-volatile
+  global compiles to the original's loop on its own: the body reuses the counter loaded by the condition. Once the
+  function contains any `asm` block (here the `asm { nop }` after two fallthrough ST()s), the body reloads it and
+  gains a latch nop. Making the reuse explicit, `for (D = 0; (i = D) < 3; D++) T[i] = 0;`, matches whether or not
+  asm is present. The parked loop-latch family (gx_awx 01F26330 and others) is a different case: a register
+  counter in s0 right after a call. That trick does not apply there.
+- **func_198B10 argument order.** The original evaluates `1.0f`, then the id, then the pointer. With any
+  4-argument prototype, ours evaluates the pointer before the id. `void func_198B10(s32, f32, ...)` gives the
+  original's order. This is a matching device, not the real signature.
+- With asm present, `f32 v = D.f; f32 z = 0.0f; if (v < z)` and `f32 v = D.f - dt(); f32 z; D.f = v; z = 0.0f;
+  if (v == z)` give the original's f0/f1 roles in `c.lt.s`/`c.eq.s`.
+- **Remaining 17, all parked** (see the part 3 list above): 9 loop-latch nops, 4 register or operand orders,
+  gz_lrw 01F26F20 (code shape) and 3 static-helper CSE cases.
