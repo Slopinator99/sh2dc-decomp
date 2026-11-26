@@ -28,7 +28,7 @@ extern u8 D_12361E4;
 extern u8 D_1236254;
 extern f32 D_1236210, D_1236208, D_123620C;
 
-/* Ending scores (a: Leave, b: In Water, c: Maria, d: Rebirth items). The asm mtc1 constants and the block locals
+/* Four score counters from story flags, then one of four result flags. The asm mtc1 constants and the block locals
    only steer register choice / stop CSE of the 2.0f; the logic follows the original branch order. */
 s32 func_01F26670(void) {
     s32 a = 5;
