@@ -1630,3 +1630,30 @@ Overlays 634 -> 648 of 718 so far; every changed overlay links byte-identical.
   since 2026-11-21 on "one call's a0/a1 order") matched once `D_01F27CF0` had the `Q16` type its parameter takes.
 - **`max.s`/`min.s` are inline asm.** mwcc never emits them from C (`?:` and `if` give `c.lt.s`); the original clamp
   is `asm { max.s t, t, lo; min.s t, one, t }` with C locals (gy_soc 01F255A0).
+
+### Continued (2026-11-26): overlays 662/718
+
+More matches: gx_toi 01F25E90, gx_xtw 01F25C30, gz_ryf 01F27410/01F27090, gx_awy 01F25F20/01F26D90, gy_hrf 01F26020,
+gx_awx 01F265F0, gx_xmx 01F28360, gx_tww 01F289D0/01F27CE0/01F297D0, gy_dlz 01F27500, gz_lrn 01F25710, gy_hxw 01F25D00,
+gz_lak 01F25B40, gz_rxb 01F25B50.
+
+- **Several jump tables in one function.** mwcc puts each table in its own `.rodata` section; with `SUBALIGN(1)` the
+  link packed them, while the original keeps each 16-byte aligned (the sections' own alignment). Fixed in
+  `tools/link_overlay.py`; gz_lrn 01F25710 has four tables.
+- **`slti at` loop compares** come from `<=` bounds (`i <= 1`), an assembler `ble` expansion; `< 2` gives `slti v0`
+  (gx_xtw 01F25C30). An `asm { nop }` reproduces the original's nop between a `lwc1` and the `div.s` that reads it.
+- **`#pragma usefloatacc off`** stops mwcc fusing `a*a + b*b` into `mula.s`/`madd.s` (gx_awx 01F265F0, gx_tww
+  01F297D0). Squares the original computes one by one are `dx = dx * dx;` statements.
+- **A float comparison stored as an int flag** is `t > cur` (c.le.s with the `li 1` in the slot before the branch;
+  gy_hrf 01F26020). Register order there was decided by which values are variables and which are CSE temporaries.
+- **One variable, one register:** when the original keeps two uses in the same register, they are often one C
+  variable (gx_awx 01F265F0's bit index and loop counter; gz_ryf 01F27090's wrapped index and the call result).
+- **Union globals for mixed-width access:** a word that is also read with `lh` is `union { s32 i; s16 h; }`, which
+  keeps the `%lo(sym)` addressing; a cast `*(s16 *)&D` materializes the address instead (gx_tww 01F27CE0).
+- A 64-bit GS packet built in a global is a struct with u32/u64/Q16 fields; field stores keep `lui at; sd`
+  (gx_toi 01F25E90). A 128-bit clear through a cast pointer (`*(__int128 *)&v = 0`) gives `addiu vX,sp; sq zero`.
+- Volatile reloads: `D++` on a volatile global loads it twice; `D = D + 1` loads once (gy_hxw 01F25D00).
+- **Parked** (notes in the files under `build/_w/overlays_nonmatching/`): gy_hbb 01F26F50 (two FP temporaries
+  swapped), gx_awx 01F26330 and five more (a scheduler nop after the last call of a loop body when `continue` jumps to
+  the increment), gx_aey 01F26DE0 with gx_obs 01F25DD0 and gz_ryf 01F257A0 (first switch compare in a0), gy_pss
+  01F25F30 (128.0f kept in f20), gy_hrf 01F25D00/gy_hbb 01F26A40 and gz_ryf 01F25500 (register swaps).
