@@ -316,3 +316,4 @@ D_01F2B398 = 0x1F2B398;
 D_01F26980 = 0x1F26980;
 /* mwcc runtime: float to signed conversion (called for (s32)float without fast_fptosi) */
 fptosi = 0x2C1DF0;
+D_01F29DA0 = 0x1F29DA0;
