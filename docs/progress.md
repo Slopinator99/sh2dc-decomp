@@ -1688,3 +1688,41 @@ gz_rxb 01F26670, gy_hrf 01F25500, gx_awx 01F25500, gz_ryf 01F276E0/01F284C0, gz_
   `u8 *volatile` buffer table).
 - **Still parked:** gx_awx 01F26330 family and gz_ryf 01F27C60 (scheduler nop at a loop latch), gz_lrw 01F26F20
   (branchy `?1:0` where we emit movz), gy_pss 01F25F30, gy_hrf 01F25D00/gy_hbb 01F26A40, gz_ryf 01F25500.
+
+### Continued (2026-11-26, part 3): overlays 696/718
+
+More matches: gx_tww 01F26530, gz_ryf 01F257A0, gy_hzb 01F25500, gz_rzf 01F256C0, gz_rbf 01F255A0, gz_esu 01F25B60,
+gx_awy 01F25500, gx_xtw 01F25500, gy_hxe 01F256C0, gx_fst 01F26800, gy_pss 01F255C0, gz_rbb 01F25500,
+gy_hbb 01F25B50, gy_hzf 01F26610, gz_lrw 01F27940.
+
+- **Non-volatile flag words.** When the original loads a flag word once and tests several bits of it, then loads
+  it again after the next join, the global is not volatile: mwcc's CSE reuses a load within an extended basic block
+  (an `&&`/`||` chain) and reloads at each join. Writing the tests directly on a plain `extern u32` matches; a
+  volatile global read into a local gives the same loads with v0/v1 swapped (gy_hbb 01F25B50, gy_hzf 01F26610,
+  gz_lrw 01F27940).
+- **Struct copies with `lq`/`sq`.** A 16-byte struct whose type is `__attribute__((aligned(16)))` copies with one
+  `lq`/`sq` pair and keeps the destination address in the argument register (gy_hxe 01F256C0). A 20-byte copy done
+  as `lq` + `lwc1` needs the alignment on the variables, not the type, so `sizeof` stays 20 (gx_fst 01F26800).
+- **Argument order of mixed int/float calls.** The original evaluates arguments in prototype order, so a float
+  loaded before an int argument means the float parameter comes first in the prototype (gz_rbb 01F25500:
+  `func_1A4BE0(s32 *, s32, s32 *, s32, f32, s32)`). Where the same callee appears with both orders, a block local
+  for the float (`{ f32 k = 0.93f; f(PL, &q, k); }`) puts it first, and a local for the pointer
+  (`{ s32 *p = &D; f(p, 0, 0.5f); }`) puts it last (gy_hxe 01F256C0, gz_lrw 01F27940).
+- **`min.s` with the original's register roles.** `{ f32 v = 800.0f * dt(); f32 m; v = D + v; m = 1000.0f;
+  asm { min.s m, m, v } D = m; }` puts the sum in f1 and the constant in f0 like the original; writing the sum in
+  one expression swaps them (gz_lrw 01F27940).
+- **Float-to-int in subtitle timing.** A plain `(s32)` cast of a volatile float calls the runtime helper; the
+  original's inline `cvt.w.s` (with its load-delay nop) is `asm { nop; cvt.w.s f, f; mfc1 t, f }` for both
+  conversions (gz_esu 01F25B60, gx_xtw 01F25500, gy_hbb 01F25B50). Exact float constants that are not the nearest
+  float of a round decimal (0x3EC90FD1, 0x3E490FD0) need nine significant digits (gx_fst 01F26800).
+- A value loaded with `lh` and then re-sign-extended (`dsll32/dsra32`) is an s16 cast of the reloaded entry:
+  `if (row[j] != 0) D[(s16)row[j] >> 5] |= 1 << ((s16)row[j] & 0x1F);` (gy_pss 01F255C0).
+- **Remaining 22, all parked or not started:**
+  - Scheduler nop at a loop latch: gx_awx 01F26330, gx_awx 01F25A60, gx_twe 01F26D80, gy_dlz 01F25C70,
+    gz_lrn 01F269E0, gz_rxf 01F27130, gz_ryf 01F27C60, gy_hzf 01F27320, gy_hzf 01F283E0 (one extra nop).
+  - Register or operand order: gy_hrf 01F25D00 and gy_hbb 01F26A40 (index temporaries v0/v1), gz_ryf 01F25500
+    (a1/a2), gy_pss 01F25F30 (128.0f kept in f20; inline asm breaks address CSE).
+  - Code shape: gz_lrw 01F26F20 (the original computes `?1:0` with branches where we emit movz).
+  - Static helper CSE: gx_thv 01F25D40, gx_tww 01F29FD0 and 01F2A380.
+  - Not attempted yet (large): gx_aey 01F25F80 (abs.s selection across f20-f22), gx_xmx 01F27100 and 01F25920
+    (Msg corner tables), gy_hzb 01F26180 (saves s0-s7/fp), gz_rxf 01F255C0 (1753 instructions).
