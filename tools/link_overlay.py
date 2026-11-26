@@ -121,7 +121,7 @@ def link(name):
     jsecs = []
     for n, (obj, addrs) in enumerate(jtbls.items()):
         jsecs.append((f".j_{n:03d}", min(addrs)))
-        sections += f"    .j_{n:03d} {min(addrs):#x} : SUBALIGN(1) {{ {obj.relative_to(ROOT).as_posix()}(.rodata) }}\n"
+        sections += f"    .j_{n:03d} {min(addrs):#x} : {{ {obj.relative_to(ROOT).as_posix()}(.rodata) }}\n"
     (out / "link.ld").write_text("SECTIONS {\n%s    /DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel*) *(.symtab) *(.reginfo) *(.MIPS.abiflags) *(.gnu.attributes) *(.pdr) *(.mdebug*) }\n}\n" % sections)
 
     elf, binf = out / "text.elf", out / "text.bin"
