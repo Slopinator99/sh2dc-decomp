@@ -1689,11 +1689,11 @@ gz_rxb 01F26670, gy_hrf 01F25500, gx_awx 01F25500, gz_ryf 01F276E0/01F284C0, gz_
 - **Still parked:** gx_awx 01F26330 family and gz_ryf 01F27C60 (scheduler nop at a loop latch), gz_lrw 01F26F20
   (branchy `?1:0` where we emit movz), gy_pss 01F25F30, gy_hrf 01F25D00/gy_hbb 01F26A40, gz_ryf 01F25500.
 
-### Continued (2026-11-26, part 3): overlays 696/718
+### Continued (2026-11-26, part 3): overlays 697/718
 
 More matches: gx_tww 01F26530, gz_ryf 01F257A0, gy_hzb 01F25500, gz_rzf 01F256C0, gz_rbf 01F255A0, gz_esu 01F25B60,
 gx_awy 01F25500, gx_xtw 01F25500, gy_hxe 01F256C0, gx_fst 01F26800, gy_pss 01F255C0, gz_rbb 01F25500,
-gy_hbb 01F25B50, gy_hzf 01F26610, gz_lrw 01F27940.
+gy_hbb 01F25B50, gy_hzf 01F26610, gz_lrw 01F27940, gx_aey 01F25F80.
 
 - **Non-volatile flag words.** When the original loads a flag word once and tests several bits of it, then loads
   it again after the next join, the global is not volatile: mwcc's CSE reuses a load within an extended basic block
@@ -1717,12 +1717,17 @@ gy_hbb 01F25B50, gy_hzf 01F26610, gz_lrw 01F27940.
   float of a round decimal (0x3EC90FD1, 0x3E490FD0) need nine significant digits (gx_fst 01F26800).
 - A value loaded with `lh` and then re-sign-extended (`dsll32/dsra32`) is an s16 cast of the reloaded entry:
   `if (row[j] != 0) D[(s16)row[j] >> 5] |= 1 << ((s16)row[j] & 0x1F);` (gy_pss 01F255C0).
-- **Remaining 22, all parked or not started:**
+- **Callee-saved FP registers follow declaration order once inline asm touches the floats.** gx_aey 01F25F80 picks
+  between two `abs.s` results into f20/f21/f22. With `ITOF` (in-place `mtc1; cvt.s.w`) added, the three floats came out
+  in reverse until they were declared `f32 d, u, a` (the original's f20, f21, f22). Reusing the dead `a` as the ITOF
+  target keeps the conversion in f22 like the original. Its u16 counter is `D += v; if (D > 0xB400) D -= 0xB400;`
+  on a non-volatile u16; `D = D + (u16)v` loads it with `lh`.
+- **Remaining 21, all parked or not started:**
   - Scheduler nop at a loop latch: gx_awx 01F26330, gx_awx 01F25A60, gx_twe 01F26D80, gy_dlz 01F25C70,
     gz_lrn 01F269E0, gz_rxf 01F27130, gz_ryf 01F27C60, gy_hzf 01F27320, gy_hzf 01F283E0 (one extra nop).
   - Register or operand order: gy_hrf 01F25D00 and gy_hbb 01F26A40 (index temporaries v0/v1), gz_ryf 01F25500
     (a1/a2), gy_pss 01F25F30 (128.0f kept in f20; inline asm breaks address CSE).
   - Code shape: gz_lrw 01F26F20 (the original computes `?1:0` with branches where we emit movz).
   - Static helper CSE: gx_thv 01F25D40, gx_tww 01F29FD0 and 01F2A380.
-  - Not attempted yet (large): gx_aey 01F25F80 (abs.s selection across f20-f22), gx_xmx 01F27100 and 01F25920
-    (Msg corner tables), gy_hzb 01F26180 (saves s0-s7/fp), gz_rxf 01F255C0 (1753 instructions).
+  - Not attempted yet (large): gx_xmx 01F27100 and 01F25920 (Msg corner tables), gy_hzb 01F26180 (Msg field
+    addresses cached in s0-s7/fp, a 144-byte table copied with an lq/sq loop), gz_rxf 01F255C0 (1753 instructions).
