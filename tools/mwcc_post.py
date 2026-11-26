@@ -59,29 +59,47 @@ def is_jump(word):
 
 
 def realign(text, dels):
-    """mwcc pads some branch targets to 8 bytes with a nop (always a for loop's condition block, sometimes the
-    label after a call). It places them for the layout before our nops are removed. Each removed word flips the
-    parity of what follows, so the first pad after an odd number of removals goes too, which gives the layout the
-    original toolchain (no hazard nop to remove) produced. A pad is a nop that is not in a delay slot and does not
-    follow an `mfc1`, directly before a branch target."""
+    """mwcc pads some branch targets to 8 bytes with a nop: always a for loop's condition block, and in general a
+    label inside a loop that is also reached by falling through (134 of 136 such labels in the matched overlays),
+    sometimes a label after a call. It places the pads for the layout before our words are removed. Each removed
+    word flips the parity of what follows, so after an odd number of removals the next pad goes too, or, if the
+    next in-loop fall-through label has no pad, one is put before it. That gives the layout the original
+    toolchain (no hazard nop to remove) produced. A pad is a nop that is not in a delay slot and does not follow
+    an `mfc1`, directly before a branch target. Returns (positions to remove, positions to put a nop before)."""
     n = len(text) // 4
     w = [struct.unpack_from("<I", text, 4 * i)[0] for i in range(n)]
-    targets = set()
+    targets, loops = set(), []
     for i in range(n):
         off = branch_offset(w[i])
         if off is not None:
-            targets.add(i + 1 + ((off ^ 0x8000) - 0x8000))
-    out = set(dels)
+            t = i + 1 + ((off ^ 0x8000) - 0x8000)
+            targets.add(t)
+            if t <= i:
+                loops.append((t, i))
+
+    def uncond(x):  # b, j, jr
+        return (x >> 16) == 0x1000 or x >> 26 == 2 or (x >> 26 == 0 and (x & 0x3F) == 8)
+
+    def pad(i):
+        return (w[i] == 0 and i + 1 in targets and i >= 1 and 4 * (i - 1) not in dels and not is_jump(w[i - 1])
+                and not (w[i - 1] >> 26 == 17 and (w[i - 1] >> 21) & 31 == 0))
+
+    out, ins = set(dels), []
     odd = False
     for i in range(n):
         if 4 * i in dels:
             odd = not odd
             continue
-        if (odd and w[i] == 0 and i + 1 in targets and i >= 1 and 4 * (i - 1) not in dels and not is_jump(w[i - 1])
-                and not (w[i - 1] >> 26 == 17 and (w[i - 1] >> 21) & 31 == 0)):
+        if not odd:
+            continue
+        if pad(i):
             out.add(4 * i)
             odd = False
-    return sorted(out)
+        elif (i in targets and i >= 2 and not pad(i - 1) and not uncond(w[i - 2])
+              and any(t < i <= k for t, k in loops)):
+            ins.append(4 * i)
+            odd = False
+    return sorted(out), ins
 
 
 def find_nops(text, mfc1=True, mark=False):
@@ -122,11 +140,12 @@ def process(data, mfc1=True, mark=False):
     dels = find_nops(text, mfc1, mark)
     if not dels:
         return bytes(data), 0
+    ins = []
     if REALIGN:
-        dels = realign(text, dels)
+        dels, ins = realign(text, dels)
 
     def moved(addr):
-        return addr - 4 * sum(1 for p in dels if p < addr)
+        return addr - 4 * sum(1 for p in dels if p < addr) + 4 * sum(1 for p in ins if p <= addr)
 
     symtab = next(k for k, s in enumerate(secs) if s[1] == SHT_SYMTAB)
     st = secs[symtab]
@@ -141,9 +160,14 @@ def process(data, mfc1=True, mark=False):
 
     # branches inside .text (positions and targets before removal)
     newtext = bytearray()
+    layout = []  # original position of each new word (None for an inserted pad)
     for i in range(0, len(text), 4):
+        if i in ins:
+            newtext += bytes(4)
+            layout.append(None)
         if i in dels:
             continue
+        layout.append(i)
         w, = struct.unpack_from("<I", text, i)
         off = branch_offset(w)
         if off is not None:
@@ -155,7 +179,6 @@ def process(data, mfc1=True, mark=False):
 
     # self-check: every re-aimed branch lands on the instruction it aimed at before (compared by original position,
     # since a target may itself be a re-aimed branch)
-    kept = [i for i in range(0, len(text), 4) if i not in dels]
     for i in range(0, len(text), 4):
         if i in dels:
             continue
@@ -167,7 +190,7 @@ def process(data, mfc1=True, mark=False):
         if 0 <= target < len(text) and target not in dels:
             nw, = struct.unpack_from("<I", newtext, moved(i))
             nt = moved(i) + 4 + (((nw & 0xFFFF) ^ 0x8000) - 0x8000) * 4
-            if not 0 <= nt // 4 < len(kept) or kept[nt // 4] != target:
+            if not 0 <= nt // 4 < len(layout) or layout[nt // 4] != target:
                 sys.exit("mwcc_post: branch at %#x lost its target" % i)
 
     # relocations
@@ -212,7 +235,7 @@ def process(data, mfc1=True, mark=False):
     data[t[4] + len(newtext):t[4] + t[5]] = bytes(t[5] - len(newtext))
     t[5] = len(newtext)
     struct.pack_into("<IIIIIIIIII", data, shoff + ti * shentsize, *t)
-    return bytes(data), len(dels)
+    return bytes(data), len(dels) - len(ins)
 
 
 if __name__ == "__main__":
