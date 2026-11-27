@@ -1,4 +1,4 @@
-/* CFLAGS: -O2,s */
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -24,9 +24,6 @@ s32 func_0025A680(s8 *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     temp_s0 = (signed char *)(arg1 + 0x20);
     var_f0 = func_002A4680(M2C_FIELD(temp_s0, f32 *, 4) / func_0025CF90(func_002BDC20(temp_s0, temp_s0)));
-    asm { nop }
-    asm { nop }
-    asm { nop }
     if (var_f0 < 0.0f) {
         var_f0 = -var_f0;
     }
