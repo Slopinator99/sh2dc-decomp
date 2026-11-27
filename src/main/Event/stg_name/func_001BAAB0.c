@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -22,9 +23,7 @@ s32 BgIsOut(s32 arg0) {
     if (var_a0 == 0) {
         var_a0 = M2C_FIELD(stage, s32 *, 0x24);
     }
-    if (var_a0 > 0) {
-
-    }
+    (var_a0 > 0) && (var_a0 < 0x12);
     if (var_a0 == 0x11) {
         return 1;
     }
