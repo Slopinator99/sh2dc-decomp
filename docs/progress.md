@@ -1926,3 +1926,56 @@ Matched: gy_hrf 01F25D00 and gy_hbb 01F26A40. Tool commit: 208bdeb (`tools/mwcc_
     a0/a1.
   - `opt_loop_invariants` on/off at `-O1`/`-O2` and a variable for the load (`(x = D_1137720) == 8`, every
     declaration position, s32/u32/s16/u8) don't change it. The variable coalesces with the load's temp.
+
+### Continued (2026-11-27, part 8): main drafts with the part-7 levers, 3379 -> 3410
+
+31 main functions matched from `src/nonmatching`, one commit each, every batch proven by `make link`.
+Scratch (git-ignored): `build/_w/t8/` (sweep.py, revsweep.py, shiftfix.py, typesweep.py, dd.sh, show.sh,
+prom.sh, commit.sh, matches*.tsv).
+
+- **Sweeps.**
+  - `sweep.py` tried flags, `--orig-mfc1`, `opt_loop_invariants off` and `opt_common_subs` on/off over the 331 mwcc
+    drafts: **no matches**, and `opt_loop_invariants off` improved none. That lever is an overlay thing. 47 drafts
+    got closer, almost all from adding `--orig-mfc1`.
+  - `revsweep.py` (reversed case-label runs) and `typesweep.py` (flipped signedness of scalar externs) found no
+    matches on their own, but both idioms mattered in hand matches.
+  - `shiftfix.py` found 4 by itself (00176530, 0017A470, 001F1680, 001762D0). It replaces m2c's 64-bit shift pairs
+    `(x << 0xN) >> 0xN` with `(s32)`/`(s16)`/`(s8)` casts or `(u64)x & mask`.
+- **Idioms from the hand matches.**
+  - m2c's 64-bit shift pairs are casts and masks:
+    - `(s32)((u64)x & 0x7FFFFFFF)` (001AE460, 001AE710);
+    - `arg0 &= 0x0FFFFFFFULL` on a u64 parameter (00131460, 001762D0);
+    - `(s32)((u64)(x + 0x3FFFF) >> 18)` (00244180);
+    - `(u64)(u8)x << 8` (0017BE90);
+    - a `u32` parameter passed to callees declared `(s32, u64)` for `dsrl32` zero-extension (0025B950).
+  - **mwcc emits a fallthrough case-label run's compare chain in reverse label order.** Write the labels
+    ascending to get a descending chain (00144CB0, 00112630).
+  - "Branch to the body, `b` to the end" can be a one-case `switch` (0028BBB0) or a no-default `switch` on a
+    call result (00144CB0).
+  - A dead `blez`/`slti at` pair with no branch is an expression statement `(a > 0) && (a < 0x12);` (001BAAB0).
+  - Base-register reuse (`addu v1,v1,v0`) is one pointer variable updated in place, `p += i` (00241440).
+  - The operand order of a compare picks the load registers (`D_011C1700 > D_011C1708`, 001F2020).
+  - Strides: m2c's pointer types can be the wrong size.
+    - `Q_WORDDATA` (16 bytes) indexed in quadword units `i * 7`, `+ 4` (00193270/00193360). The field stores add
+      the scaled index first, `(u8 *)(i * 16) + (u32)raw_data`.
+    - `s8 *` walkers (0026FB50); `u128` (`typedef int u128 __attribute__((mode(TI)))`) for `sq` stores (00175D80).
+  - Types: `u8`/`u32`/`u16` externs (001B7A80, 00112630); `f32 shSway1f(f32, f32)` (0021BA30); an
+    `aligned(16)` stack word (00276450).
+  - Evaluation order: the `+= 3` inside the compare (00152840); `-width` written inline so CSE shares it after the
+    first call (0013E710); a factor hoisted into a local before the first store (002878F0); a hardware register
+    polled through a pointer local declared inside the loop body (00282900, `lui`/`ori` each pass).
+  - Surplus `asm { nop }` lines: in the 00248580 family (00248580, 0024D3F0, 0025A680, 00288130) mwcc already
+    emits the `div.s` stall nops, so the draft's three asm nops were extra. A sweep removing them from the other
+    43 drafts that have them found nothing more (`nopsweep.py`).
+- **Parked, with what was tried.**
+  - The `0021E600`/`0021E6F0` pair keeps call results in t0–t2 across calls, so `func_0021E040` must be in the
+    same translation unit.
+  - Angle wrap (`0011B900`/`0011BAA0`/`00118570`/`001186F0`): the `b` after `x + 2π` survives in the original. A
+    static inline helper gives the add order but not the `b`. Tried: returns, a result local, goto, and three
+    stores.
+  - `00107E50`/`001C7F20`: "branch to the body, b to the end" with a `!= 0` / `!= '\'` test. Tried: switch,
+    early return, goto, `do {} while (0)`.
+  - `0015C140` family (5 functions): the two constant arguments of `func_001758C0` are materialized f13-first. A
+    matched sibling with identical source is f12-first.
+  - `0018ABC0` (reload into v0 vs v1), `00106010`/`00121280` (`a1 - K` in a1), `001764D0` (an extra
+    sign-extension of a u64 address), `0012B0E0`, `00130200`, `00181510` (argument/operand scheduling).
