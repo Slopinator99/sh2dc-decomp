@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -18,5 +19,7 @@ H241 *func_00241150();
 M2C_UNK func_002BDE38();
 
 void func_00241440(s32 arg0, s32 arg1) {
-    func_002BDE38(arg0, ((E32 *)func_00241150()->e)[arg1].v);
+    E32 *p = func_00241150()->e;
+    p += arg1;
+    func_002BDE38(arg0, p->v);
 }
