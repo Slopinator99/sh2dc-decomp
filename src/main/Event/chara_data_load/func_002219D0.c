@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -38,7 +39,7 @@ void func_002219D0(s32 arg0) {
     var_s0 = 0;
     while (var_s0 < 0x25) {
         temp_a0 = var_s0 * 0x34;
-        if (arg0 == *((M2C_UNK *)((s8 *)&D_011F2B42 + (temp_a0)))) {
+        if (arg0 == *((s16 *)((s8 *)&D_011F2B42 + (temp_a0)))) {
             func_00221B00((M2C_UNK *)((s8 *)&D_011F2B40 + (temp_a0)), 0xF);
         }
         var_s0 += 1;
