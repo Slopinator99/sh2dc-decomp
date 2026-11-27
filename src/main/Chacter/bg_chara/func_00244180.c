@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,9 +18,9 @@ s64 func_0025D8D0();
 s64 func_00244180(void) {
     s64 temp_v1;
 
-    temp_v1 = (func_0025D8D0() << 0x20) >> 0x20;
+    temp_v1 = (s32)func_0025D8D0();
     if (temp_v1 != 0) {
-        return (((temp_v1 + 0x3FFFF) >> 0x12) << 0x20) >> 0x20;
+        return (s32)((u64)(temp_v1 + 0x3FFFF) >> 0x12);
     }
     return -1;
 }
