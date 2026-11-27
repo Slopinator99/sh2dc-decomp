@@ -1979,3 +1979,59 @@ prom.sh, commit.sh, matches*.tsv).
     matched sibling with identical source is f12-first.
   - `0018ABC0` (reload into v0 vs v1), `00106010`/`00121280` (`a1 - K` in a1), `001764D0` (an extra
     sign-extension of a u64 address), `0012B0E0`, `00130200`, `00181510` (argument/operand scheduling).
+
+### Continued (2026-11-27, part 9): main drafts, score 6-16 rows, 3410 -> 3446
+
+36 more main matches (batches 6-9 in `build/_w/t8/matches6-9.tsv`), one commit each, every batch proven by `make link`.
+Plus one cleanup: the stale `NON_MATCHING` comment removed from `src/main/func_00176530.c`.
+
+- **Families.**
+  - In-place int-to-float, 6 functions (001524A0, 0015BD80, 0015E480, 00161920, 00169C90, 0016E6E0):
+    `n = t.v[f(&t)]; ITOF_N(n, x);` with `--asm-mark`, using `include/asm_mark.h`.
+  - A 5-float struct copied by value (00152540, 001525D0): `lq` + `lwc1` needs the variables aligned 16, not the
+    type. Aligning the type pads it to 32 bytes and gives two `lq`.
+  - Repeated float constants as locals (002452A0/0028BCE0 multiply operand order, 00115700/001158A0 clamp limit).
+    Locals change the vreg numbering and with it the f0/f1 coloring.
+- **Assembler-expanded large displacements.**
+  - `lui at; addu at, base, at; sw x, lo(at)` is the assembler expanding a load/store or `addu` immediate over 16
+    bits. mwcc emits it for **pointer** arithmetic:
+    - a padded-struct pointer `((struct { char pad[0x50000]; int v[3]; } *)a0)->v[1]` (00281E90);
+    - a call result typed `u8 *` plus 0x60000 (0025D5C0);
+    - `(u8 *)buf + 0x20000` (001F1080).
+  - Integer arithmetic gives `lui v1` instead.
+  - Still open: the `D_01148FC0` + large offset family (001C18F0, 001C3DB0, 001BEBF0, 002346E0). The original
+    builds the constant with `lui`/`ori` into one register and the symbol into another, the reverse of ours. Tried
+    `(u32)&D + K`, `K + (u32)&D`, `(u8 *)K + (u32)&D`, array index and a padded struct.
+- **More from the coloring order.**
+  - Declaring a pointer before a value swaps their registers (001F16B0, 001956F0).
+  - Parameters copied to locals and assigned in the original's order (`c = arg2; a = arg0;`) fix swapped
+    s-registers (00130AE0).
+  - A block-local quotient and field value (0021BBA0).
+- **Other idioms.**
+  - Index-first address adds `(u8 *)(i * K) + (u32)base` (00291030, 0021BC90).
+  - A zeroed counter's first `+= 4` (00286950).
+  - `if (x <= K) return 1; return 0;` (00286C00/00286CE0).
+  - `++f` inside the compare with `(arg0 + 0xDD)[f]` (00151430).
+  - Switches:
+    - labels ascending, with `goto` to a shared `return 1` (001B5BB0);
+    - case bodies written in layout order 2, 1, 0, with an explicit `r = 2` keeping the empty case's block (001CCC30).
+  - `field += K` then reread for the `add.s` operand order (0025A5B0).
+  - `(u8)!x` (00107DC0).
+  - 64-bit GIF-tag literals (00140050, 0012B2C0).
+  - `shSway1f(-a, a)` with `a = 50.0f` (0021B980).
+  - Second parameter `u64` with a 64-bit mask (001D1050).
+- **Blocked: the callee must be in the same file.** The original keeps a caller-saved register live across a call
+  without saving it:
+  - 00285550 (a2 across `func_002854E0`);
+  - the 0020B5A0/0020B5F0/0020B7D0 family (a1 across `func_0020B080`);
+  - 0021E600/0021E6F0 (t0-t2 across `func_0021E040`).
+
+  These need the callee and caller in one file, as the overlays' static helpers do.
+- **Parked:**
+  - 0021D7B0: v0 is never used in the original's first half;
+  - 00141E50: the constant is loaded before the base pointer;
+  - 00157CB0: the `bc1f` sense;
+  - 00104DF0 / 00102FC0: the switch value lands in a1;
+  - 00182AA0: the constant first argument is set up last;
+  - 0025D5C0 is matched; 00176490 computes its value twice;
+  - 0023C758 looks like asm (`beq zero, a0` and three nops in the loop).
