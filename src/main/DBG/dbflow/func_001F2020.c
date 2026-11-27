@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -31,7 +32,7 @@ void func_001F2020(s32 arg0) {
     } else {
         D_011C1700 += 1;
     }
-    if (D_011C1708 < D_011C1700) {
+    if (D_011C1700 > D_011C1708) {
         D_011C1708 = D_011C1700;
     }
     var_s0 = D_011C16F8 != 0;
