@@ -93,8 +93,11 @@ def rename_text_sections(obj, out, addrs):
 
 
 def merge_gapped(plan, rodata_at, gapped):
-    """Join each gapped multi-function object with the asm chunks between its functions (see main)."""
-    merged_of = {}
+    """Join each gapped multi-function object with the asm chunks and objects between its functions (see main).
+
+    rodata_at entries are (address, object); the result's are (address, object, section). An object merged in keeps
+    its .rodata (its jump tables) as its own section `.rodata_<n>` of the merged object, placed where it was."""
+    rodata_at = [(a, o, ".rodata") for a, o in rodata_at]
     for obj, secs in gapped.items():
         lo, hi = secs[0][0], secs[-1][0]
         sec_at = dict(secs)
@@ -108,26 +111,29 @@ def merge_gapped(plan, rodata_at, gapped):
             else:
                 # an asm chunk or another matched C object with a single .text
                 lines.append(f"{o.relative_to(ROOT).as_posix()}(.text)")
-                if any(r == o for _, r in rodata_at):
-                    sys.exit(f"{obj}: {o} at {a:#x} lies between its functions and has its own .rodata")
             if o not in inputs:
                 inputs.append(o)
         merged = obj.with_suffix(".merged.o")
         script = obj.with_suffix(".ld")
+        ro, names = "", {}
+        for n, (addr, o, sec) in enumerate(rodata_at):
+            if o in inputs:
+                if (o, sec) not in names:
+                    names[(o, sec)] = ".rodata_%d" % len(names)
+                    ro += f"    {names[(o, sec)]} : {{ {o.relative_to(ROOT).as_posix()}({sec}) }}\n"
+                rodata_at[n] = (addr, merged, names[(o, sec)])
         script.write_text("SECTIONS {\n    .text : SUBALIGN(1) {\n" + "".join(f"        {l}\n" for l in lines) +
-                          "    }\n}\n")
+                          "    }\n" + ro + "}\n")
         run([f"{BIN}-ld", "-EL", "-r", "-T", script, *(o.relative_to(ROOT).as_posix() for o in inputs), "-o", merged])
         plan = [(a, o) for a, o in plan if not lo <= a <= hi] + [(lo, merged)]
-        merged_of[obj] = merged
     out, seen = [], {}
-    for addr, obj in rodata_at:
-        obj = merged_of.get(obj, obj)
-        if obj in seen:
-            if seen[obj] != addr:
-                sys.exit(f"{obj}: its jump tables want .rodata at both {seen[obj]:#x} and {addr:#x}")
+    for addr, obj, sec in rodata_at:
+        if (obj, sec) in seen:
+            if seen[(obj, sec)] != addr:
+                sys.exit(f"{obj}({sec}): its jump tables want it at both {seen[(obj, sec)]:#x} and {addr:#x}")
             continue
-        seen[obj] = addr
-        out.append((addr, obj))
+        seen[(obj, sec)] = addr
+        out.append((addr, obj, sec))
     return plan, out
 
 
@@ -296,8 +302,8 @@ def main():
     if not pat.search(base):
         sys.exit("ld/ntsc-u.ld: .text_main block not found")
     script = pat.sub(lambda m: sections, base)
-    jt = "".join(f"    .jt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}(.rodata) }}\n"
-                 for n, (addr, obj) in enumerate(rodata_at))
+    jt = "".join(f"    .jt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}({sec}) }}\n"
+                 for n, (addr, obj, sec) in enumerate(rodata_at))
     script = script.replace("/DISCARD/ : {", jt + "    /DISCARD/ : {", 1)
     script = script.replace("/DISCARD/ : {", "/DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel.dyn) *(.rel.text) *(.symtab)", 1) \
         if "*(.debug*)" not in script else script
