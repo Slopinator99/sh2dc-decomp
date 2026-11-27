@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -19,11 +20,11 @@ M2C_UNK func_001C6B10();
 extern s32 D_0064FA50;
 extern s32 D_0064FA60;
 extern s32 D_0064FA64;
-extern M2C_UNK D_0064FA68;
-extern M2C_UNK D_0064FB68;
-extern M2C_UNK D_0064FBE8;
-extern M2C_UNK D_0064FC68;
-extern M2C_UNK D_0064FCE8;
+extern s32 D_0064FA68[];
+extern s32 D_0064FB68[];
+extern s32 D_0064FBE8[];
+extern s32 D_0064FC68[];
+extern s32 D_0064FCE8[];
 
 void func_00182710(void) {
     s32 temp_a1;
@@ -41,8 +42,8 @@ void func_00182710(void) {
     var_s0 = 0;
     while (var_s0 < D_0064FA64) {
         temp_s3 = var_s0 * 4;
-        temp_s2 = (signed char *)(*(&D_0064FA68 + temp_s3));
-        temp_a1 = *(&D_0064FB68 + temp_s3);
+        temp_s2 = (signed char *)(D_0064FA68[var_s0]);
+        temp_a1 = D_0064FB68[var_s0];
         if (temp_a1 != -1) {
             func_001C6B10(0, temp_a1);
             temp_v1 = M2C_FIELD(temp_s2, s8 **, 0xC);
@@ -56,18 +57,18 @@ void func_00182710(void) {
             M2C_FIELD(temp_s2, s32 *, 0) = M2C_FIELD(M2C_FIELD(temp_s2, s8 **, 0xC), s32 *, 4);
             func_00182CC0(temp_s2, temp_a1);
         }
-        temp_a1_2 = *(&D_0064FBE8 + temp_s3);
+        temp_a1_2 = D_0064FBE8[var_s0];
         if (temp_a1_2 != -1) {
             if (M2C_FIELD(temp_s2, s32 *, 0) == 0x800) {
                 var_s1 += 1;
             }
             func_001C6B10(0, temp_a1_2);
         }
-        temp_a1_3 = *(&D_0064FC68 + temp_s3);
+        temp_a1_3 = D_0064FC68[var_s0];
         if (temp_a1_3 != -1) {
             func_001C6B10(0, temp_a1_3);
         }
-        temp_a1_4 = *(&D_0064FCE8 + temp_s3);
+        temp_a1_4 = D_0064FCE8[var_s0];
         if (temp_a1_4 != -1) {
             func_001C6B10(0, temp_a1_4);
         }
