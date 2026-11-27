@@ -1844,3 +1844,15 @@ Matched: gz_lrw 01F26F20, gz_ryf 01F25500, gy_pss 01F25F30. All overlays relink 
   - gy_hrf 01F25D00 / gy_hbb 01F26A40: index temporaries v0/v1. A `j = i` copy, element pointers, value locals
     and `-O2` don't help.
   - gx_thv 01F25D40, gx_tww 01F29FD0, gx_tww 01F2A380: static-helper loops, as above.
+- **Later the same day: no new matches.** New findings for the remaining 6:
+  - gx_thv 01F25D40 (and gx_tww 01F29FD0/01F2A380): without asm and with the global optimizer on, our build *does*
+    keep `i*4` across the static helper call, like the original. It also does two things the original doesn't:
+    - It inverts the loops (a guard compare at the top). The `goto` loop form avoids that.
+    - It keeps the helper's constant arguments (0.65f in f13, 0.0f/1.0f in f22/f23) across the calls. It knows the
+      static helper never writes f13. `opt_loop_invariants off` doesn't stop this.
+
+    The original has the interprocedural register knowledge but doesn't hoist the constants. That's a codegen
+    difference I found no C spelling, pragma or flag for.
+  - gy_dlz 01F25C70 (a2 vs a0): a function-level `v`, nested ifs, a stored call result, casts and the
+    `opt_propagation`/`opt_lifetimes`/`opt_dead_assignments` pragmas don't change it.
+  - gy_hrf 01F25D00: `i[D]` subscripts and the same pragmas don't change it.
