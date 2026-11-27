@@ -1,5 +1,4 @@
-/* CFLAGS: -O2,p */
-/* NON_MATCHING: mtc1/cvt.s.w scheduling (see func_001524A0) */
+/* CFLAGS: -O2,p --asm-mark */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -14,6 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
+#include "asm_mark.h"
 typedef struct { s16 v[5]; } S16x5;
 s32 func_00144AD0(S16x5 *);
 void func_00145120(s32, f32);
@@ -21,6 +21,10 @@ extern S16x5 D_002D3BA8;
 
 void func_00161920(s32 arg0) {
     S16x5 t = D_002D3BA8;
+    s32 n;
+    f32 x;
 
-    func_00145120(arg0, t.v[func_00144AD0(&t)]);
+    n = t.v[func_00144AD0(&t)];
+    ITOF_N(n, x);
+    func_00145120(arg0, x);
 }
