@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -18,18 +19,18 @@ extern M2C_UNK **D_0041DF80;
 extern s32 D_0041DF84;
 
 void shCharacterInitSkeltons(void) {
-    M2C_UNK *var_a0;
+    s8 *var_a0;
     s32 var_a1;
 
     func_00298670(&D_00406880, 0, 0x17710);
     D_0041DF84 = 0x190;
-    var_a0 = (int *)(&D_00406880);
+    var_a0 = (s8 *)&D_00406880;
     D_0041DF80 = &D_00406880;
     var_a1 = 0;
     while (var_a1 < 0x18F) {
-        *var_a0 = (int)(var_a0 + 0xF0);
+        *(s32 *)var_a0 = (int)(var_a0 + 0xF0);
         var_a1 += 1;
         var_a0 += 0xF0;
     }
-    *var_a0 = (int)(NULL);
+    *(s32 *)var_a0 = (int)(NULL);
 }
