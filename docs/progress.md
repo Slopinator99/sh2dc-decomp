@@ -2052,3 +2052,26 @@ ran them over the m2c near misses parked in scratch on 2026-11-21 (the hill-clim
   same-file link for the drafts listed in part 9.
 - Environment: the build tools need Ubuntu 24.04 (the assembler wants glibc 2.38); the default WSL distro is 22.04, so
   run `wsl -d Ubuntu-24.04`.
+
+### Same-file callees in main (2026-11-27), 1 match (3 functions)
+
+`tools/link.py` already links a C file holding several functions (since 2026-11-18, see above), so the part 9
+"same-file" blockers needed no tool change, only bigger files. Rules that came out of trying them:
+
+- **The callee must be `static`.** The same file with the helpers non-static scores 49: mwcc then saves the value in
+  `s0` across the call instead of keeping it in the caller-saved register.
+- **One static callee means every caller in one file.** A static helper has no global symbol, so any caller left in
+  asm or another file cannot reach it. Together with the linker placing the file as one block at its first function,
+  the file has to cover everything from the callee to its last caller.
+- **Matched: func_00285550** with its helpers func_00285470 and func_002854E0 (`src/main/func_00285470.c`, `-O2,p`).
+  The helpers each have one caller, and func_002854E0 itself keeps `a1` live across its call to func_00285470, so all
+  three are static in one file. func_00285470 returns `D_012246C0 + i * 20 + 0x1020C` (a table of 0x14-byte entries;
+  the `lui/ori at` is the assembler expanding the large constant).
+- **Not cheap after all:**
+  - 0020B5A0/0020B5F0/0020B7D0: `mar_timer_set` (func_0020B080) has 9 callers out to `mar_sub_damage`
+    (func_0020BE90), so the file is 0020B080-0020BE90 (18 functions, 7 unmatched, 4 with no draft).
+  - 0021E600/0021E6F0: func_0021E040 has callers out to func_0021EAE0, so the file is most of `src/DBG/dbsw_sys.c`
+    (at least 6 unmatched functions).
+- Scoring a multi-function file: mwcc gives each function its own `.text`, so `draft_diff` sees only one. Merge with
+  `ld -r` first and score the merged object at the first function's address. A score of 1 with every byte equal only
+  means the object is longer than that one function.
