@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,7 +18,7 @@ void func_0017A470(s32 arg0, s8 **arg1) {
 
     temp_a2 = *arg1;
     M2C_FIELD(temp_a2, s32 *, 0) = 0x30000008;
-    M2C_FIELD(temp_a2, s32 *, 4) = ((arg0 + 0x290) << 0x21) >> 0x21;
+    M2C_FIELD(temp_a2, s32 *, 4) = ((s64)((arg0 + 0x290)) & 0x7FFFFFFFULL);
     M2C_FIELD(temp_a2, s32 *, 8) = 0;
     M2C_FIELD(temp_a2, s32 *, 0xC) = 0;
     M2C_FIELD(temp_a2, s32 *, 8) = 0x01000101;
