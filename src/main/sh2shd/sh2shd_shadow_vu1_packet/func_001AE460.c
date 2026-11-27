@@ -26,7 +26,7 @@ void func_001AE460(s8 *arg0, s8 *arg1, s32 arg2) {
     M2C_FIELD(temp_s0, s32 *, 8) = 0;
     M2C_FIELD(temp_s0, s32 *, 0xC) = 0;
     M2C_FIELD(temp_s0, s32 *, 0x10) = 0x30000022;
-    M2C_FIELD(temp_s0, s32 *, 0x14) = ((s32)arg0 << 0x21) >> 0x21;
+    M2C_FIELD(temp_s0, s32 *, 0x14) = (s32)((u64)arg0 & 0x7FFFFFFF);
     M2C_FIELD(temp_s0, s32 *, 0x18) = 0x01000101;
     M2C_FIELD(temp_s0, s32 *, 0x1C) = 0x6C220010;
     M2C_FIELD(temp_s0, s32 *, 0x20) = 0x10000000;
