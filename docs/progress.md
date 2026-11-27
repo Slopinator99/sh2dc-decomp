@@ -2075,3 +2075,28 @@ ran them over the m2c near misses parked in scratch on 2026-11-21 (the hill-clim
 - Scoring a multi-function file: mwcc gives each function its own `.text`, so `draft_diff` sees only one. Merge with
   `ld -r` first and score the merged object at the first function's address. A score of 1 with every byte equal only
   means the object is longer than that one function.
+
+### m3_maria_sub as one file (2026-11-27), in progress, nothing committed
+
+A first pass at `mar_timer_set` (func_0020B080) .. `mar_sub_damage` (func_0020BE90) in one file, with
+`mar_timer_set` static. Scratch: `build/_w/t10/ms/` (`gen.sh` builds the file from the matched sources plus
+`decls.h`/`tail.c`; `build/_w/t10/run_ms.sh` compiles it, merges it with `ld -r` and scores each function with
+`build/_w/t10/pf.py`; `build/_w/t10/fd.sh NAME ADDR` diffs one function).
+
+- **The 9 already-matched functions still match inside the shared file**, mar_timer_set included.
+- **`mar_timer_set` takes `p` as a second argument.** Six callers pass `p` in `a1` (m2c read these as
+  `func_0020B080(0, arg0)`); three (`mar_sub_afraid`, `mar_sub_onestep`, `mar_sub_damage`) pass only the first. An
+  old-style definition, `static void mar_timer_set(arg0, p) s32 arg0; s8 *p; { ... }`, allows both and still matches.
+  With it, `mar_sub_relax_off` matches as plain C; its committed file needs a `move a0,a1` asm word instead.
+- **Open: `v0` is kept free between the `mar_timer_set` call and the next call** in every caller that keeps `p` in
+  `a1` (func_0020B5A0, mar_sub_relax, mar_sub_afraid, mar_sub_tired). The original uses `a0`/`v1` for
+  `D_011C1C84 -= D_011C1D88` and `lui v1` for float constants, where ours uses `v0`. Making a value live in `v0`
+  across that stretch (the call's result passed to the next call) gives the original's registers, so something is
+  live there. It is not the `int` return type, not an unused result, and not `MariaSpeedDownToStand` reading `v0`
+  (it never touches `v0`).
+- **Scope:** the other callees (`mar_flg_on/off` at 0020A1A0, `MariaSpeedDownToStand` 0020A400,
+  `MariaBodyAngleCloseToTarget` 0020A280) are in the same source file, earlier. If mwcc's knowledge of them is what
+  matters, the file has to start at 0020A1A0 or before (about 35 functions, including the unmatched
+  `MariaCheckSoundLower`, 0x740 bytes).
+- The five large drafts (mar_sub_tired .. mar_sub_damage) still differ in 60-160 words each; mar_sub_tired also
+  takes the `if (!(t < 0))` branch the other way round (`bc1f` plus a `b` in the original).
