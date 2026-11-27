@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -182,6 +183,7 @@ extern u8 D_003FFCA9;
 void lower_lsrun_2d(SubCharacter *p) {
     f32 var_f1;
     f32 var_f1_2;
+    f32 lim;
 
     if (ItemAmpolueEfficacy() == 0.0f) {
         D_003FFC94 += D_003FFD18;
@@ -190,8 +192,9 @@ void lower_lsrun_2d(SubCharacter *p) {
     case 0:
         var_f1 = p->spd_org + (6.0f * D_003FFD10);
         p->spd_org = var_f1;
-        if (!(var_f1 <= 3.8f)) {
-            var_f1 = 3.8f;
+        lim = 3.8f;
+        if (!(var_f1 <= lim)) {
+            var_f1 = lim;
         }
         p->spd_org = var_f1;
         break;
