@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -2800,15 +2801,15 @@ extern s32 D_003FFA74;
 extern s32 D_003FFA78;
 extern s32 D_003FFC90;
 extern s32 D_003FFC98;
-extern s8 D_003FFCBD;
+extern u8 D_003FFCBD;
 
 void shCharacterPlayerWorkInitAtGameStart(void) {
     f32 var_f0;
     f32 var_f0_2;
 
     switch (D_01236254) {
-    case 1:
     case 0:
+    case 1:
         if (D_0123626C == 0) {
             var_f0 = 200.0f;
         } else {
@@ -2817,8 +2818,8 @@ void shCharacterPlayerWorkInitAtGameStart(void) {
         D_003FFC84 = var_f0;
         D_003FFC80 = var_f0;
         break;
-    case 3:
     case 2:
+    case 3:
         if (D_0123626C == 0) {
             var_f0_2 = 100.0f;
         } else {
