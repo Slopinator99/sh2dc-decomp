@@ -2130,3 +2130,19 @@ mar_timer_set (0020B080) through mar_sub_damage (0020BE90). Main is at 3460/5448
   - mar_sub_run's 5.0 limit is a local (`f32 lim = 5.0f;` before the add), which puts the sum in `f1`.
 - **Next:** the same approach should work for 0021E600/0021E6F0 (static func_0021E040 in `dbsw_sys.c`), now that the
   file can skip functions still in asm.
+
+### dbsw_sys as one file (2026-11-27), 4 new functions
+
+`src/main/DBG/dbsw_sys/func_0021E040.c` (the commit after 3a0c798) holds func_0021E040 (`static`, the debug-switch
+test, a stub that returns 0 in this build) and its eight callers. New matches: printR_cmdserv (0021E0E0),
+printR_pad00/10 (0021E600/0021E6F0) and dbSwitchSysPrint (0021E8A0); the four dbSwitchSys* switches moved in. The
+nine functions between them stay where they are (gapped multi-function link). Main is at 3464/5448.
+
+- Eight of the nine matched on the first compile once the callee was static; the stub clobbers nothing, so
+  printR_pad00 keeps the three results in `t0`-`t2` and printR_cmdserv keeps `a1`, `a3` and the struct pointer.
+- printR_cmdserv copies its `"|/-\"` spinner as a 4-byte struct (`lui/addiu` + `lwc1/swc1` through pointers);
+  an `f32` copy gives a direct `lwc1 %lo`.
+- dbSwitchSysPrint is `for (i = 0; i < 32; i++) switch (i)` with the cases in the reverse of the compare chain,
+  including an empty `case 17:`.
+- Tooling note: `objdump -d` folds zero words into `...`, which hid mwcc's `div`/`mfhi` hazard nops in the
+  side-by-side diff (`build/_w/t10/fd.sh` now uses `-z`).
