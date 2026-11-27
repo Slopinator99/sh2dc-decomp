@@ -2146,3 +2146,38 @@ nine functions between them stay where they are (gapped multi-function link). Ma
   including an empty `case 17:`.
 - Tooling note: `objdump -d` folds zero words into `...`, which hid mwcc's `div`/`mfhi` hazard nops in the
   side-by-side diff (`build/_w/t10/fd.sh` now uses `-z`).
+
+## Part 11: static same-file callees across main (2026-11-27), 13 matches
+
+With gapped multi-function files supported (part 10), the older drafts that keep caller-saved registers across a
+call went quickly. Main is at 3475/5448.
+
+- **Static helper + caller, one file each** (the helper's existing file becomes the multi-function file):
+  - `_loadBgCLD_Replace` / `_loadBgKG2_Replace` (00264620 / 00264960) with their Delete/Regist helpers. CLD's
+    Regist builds at `-O1,p`, so it sits under `#pragma push` / `#pragma optimization_level 1` / `#pragma pop`.
+    The last argument is a pointer (`void *c`, tested as `(s32)c > 0`): that gives `beq v0,a3`.
+  - `shCharacterCreate` (0011F840) with `shCharacterGetFreeList`, about 20 functions apart.
+  - `ImpactDescriptor_Post` (0024B9D0) with the ring push func_0024B050 (whole file `-O1,p`).
+  - `Exec_Calc_Sort` (001F1A40) with `Kick_Vu0TransCalcPacket`. Only the helper that a register crosses needs
+    to be static; the other three callees stay where they are.
+  - `loadBg2x2_ResetSectionAll` (00261F50) with func_00261F10: a `Bg2x2Work` struct at D_0120D9C0, indexed as
+    `w->outer[i].field` with no local pointer. The inner loop re-stores the outer section's id/state (sic).
+  - `HumanLAUFunction` / `HumanMRYFunction` (00106790 / 002225E0) and func_00105C10, with their `return 0` init
+    stubs. The stub is defined without a prototype, `static int HumanLAUInit() { return 0; }`, because it is
+    called with the character pointer, which stays in `a0`. The shCharacterAnimeSet call needs its full prototype
+    for the original argument order. Laura's model ID is 0x104, Mary's 0x109, func_00105C10's 0x106.
+- **Tools:**
+  - `tools/link.py` (2dd8992): objects merged into a gapped file keep their own jump tables, as `.rodata_<n>`
+    sections placed where they were.
+  - `tools/progress.py` (49594ff): a definition's `{` may open the next line.
+- **Two draft fixes found on the way** (no static needed): func_00182710 and func_00197AA0, both m2c's
+  double-scaled `&D + i * 4` on untyped externs (s32 and s8 arrays). `build/_w/t11/dscale.py` applies that rewrite
+  to every staged draft: of 317 with untyped externs, 13 improved and no others reached zero.
+- **Scans for more (scratch):**
+  - `build/_w/t11/pairs.py` lists unmatched functions whose helpers have them as their only caller: 590 rows, 227
+    with every such helper matched (`build/_w/t11/pairs.txt`).
+  - `build/_w/t11/autostatic.py` tries the eligible drafts automatically, but its header merging often fails to
+    compile. Close results: func_00265A60 at 6 words with FcReadPart static, func_001ED970 at 40 words.
+  - Only helpers defined before the caller help: mwcc has to have seen the callee's code.
+- Scratch-compile caveat: `build/_w/t10/cc.sh` always compiles at `-O2,p`, whatever a file's CFLAGS line says.
+  Installed files are still proven by `make build` + `make link`, which read it.
