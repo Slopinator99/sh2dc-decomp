@@ -2100,3 +2100,33 @@ A first pass at `mar_timer_set` (func_0020B080) .. `mar_sub_damage` (func_0020BE
   `MariaCheckSoundLower`, 0x740 bytes).
 - The five large drafts (mar_sub_tired .. mar_sub_damage) still differ in 60-160 words each; mar_sub_tired also
   takes the `if (!(t < 0))` branch the other way round (`bc1f` plus a `b` in the original).
+
+### m3_maria_sub as one file: matched (2026-11-27), 9 new functions
+
+`src/main/Chacter/m3_maria_sub/func_0020A400.c` (96d16d8) holds 19 functions: MariaSpeedDownToStand (0020A400) and
+mar_timer_set (0020B080) through mar_sub_damage (0020BE90). Main is at 3460/5448. What settled the open points above:
+
+- **The `v0` puzzle was a second static callee.** MariaSpeedDownToStand is in the same source file and its only
+  callers are here. Made `static` and defined first, mwcc knows it does not touch `v0` and keeps `a1` across both
+  calls, which is exactly the original's allocation. With it, func_0020B5A0, mar_sub_relax and mar_sub_afraid
+  matched as plain `void` C.
+- **The file does not need to be contiguous any more.** `tools/link.py` (137b3d6) renames each function's `.text` in
+  a multi-function object to `.tx_<ADDR>`, cuts and plans every function on its own, and merges the pieces with the
+  asm chunks and single-function objects between them (`ld -r`, address order) before placing the result once.
+  Here the seven functions between 0020A4A0 and 0020B040 stay where they are (four in asm, three matched files).
+  `tools/progress.py` now counts one definition per line and accepts K&R parameter declarations.
+- **Recipes:**
+  - Float clamps are ternaries: `(v > 0.0f) ? v : 0.0f` gives `c.le; bc1t <assign 0>; b <join>`. mwcc tests the
+    negated condition, branches to a block that assigns the second operand, and lets the first fall through.
+    mar_sub_tired nests them: `(t < 0.0f) ? 0.0f : ((t > max) ? max : t)`.
+  - A one-case `switch (D_011C1A3B) { case 7: ...; break; default: ... }` gives the `beq <then>; b <else>` layout.
+  - `f > 1 && f < 7`, not `f >= 2`: the original's bounds are `> 1`, `> 2`, `> 5` (`slti at` on a `v1` copy).
+  - mar_sub_damage's `switch` has an empty `case 47:` (the jump table runs to 47, entry 47 points at the end).
+  - `D_011C1900` is an object: Maria's work area. mar_sub_tired reads its first word as a pointer, and mar_sub_run
+    reloads `.dist` (0x358) after storing `.run` (0x396). A partial `MariaWork` struct gives both;
+    mar_main_close_to takes `(s8 *)&D_011C1900`.
+  - Prototypes for float callees (`f32 shAtan2(f32, f32)`): K&R declarations promote float arguments to double.
+    MariaBodyAngleCloseToTarget takes only the angle (`f12`).
+  - mar_sub_run's 5.0 limit is a local (`f32 lim = 5.0f;` before the add), which puts the sum in `f1`.
+- **Next:** the same approach should work for 0021E600/0021E6F0 (static func_0021E040 in `dbsw_sys.c`), now that the
+  file can skip functions still in asm.
