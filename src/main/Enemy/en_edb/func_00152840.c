@@ -406,12 +406,9 @@ void func_00152840();
 
 void func_00152840(EnLOCAL_DATA *dp) {
     s32 temp_v0;
-    s8 temp_v1;
 
     temp_v0 = func_001527A0();
-    temp_v1 = M2C_FIELD(dp, s8 *, 0xE2) + 3;
-    M2C_FIELD(dp, s8 *, 0xE2) = temp_v1;
-    if (temp_v0 < ((temp_v1 << 0x38) >> 0x38)) {
+    if (temp_v0 < (M2C_FIELD(dp, s8 *, 0xE2) += 3)) {
         M2C_FIELD(dp, s8 *, 0xE2) = temp_v0;
     }
 }
