@@ -12,6 +12,7 @@ Exit status 0 only if the linked segment is byte-identical to rom/ntsc-u/SLUS_20
 import concurrent.futures
 import os
 import re
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -35,16 +36,99 @@ def assemble(src, obj):
     run([f"{BIN}-as", *AS_FLAGS, src, "-o", obj])
 
 
-def jtbl_offset(obj):
+def jtbl_offset(obj, text=".text"):
     """Offset of the first jump table inside obj's .rodata.
 
     gcc puts the function's strings and float literals in .rodata ahead of its jump tables (newlib _dtoa_r), so the
     section starts before the table address. The first table entry is the first R_MIPS_32 against .text in
-    .rel.rodata; objects without one (no such relocations, or mwcc's own symbols) are taken to start with the table."""
+    .rel.rodata; objects without one (no such relocations, or mwcc's own symbols) are taken to start with the table.
+    `text` names the code section to look for (a renamed `.tx_<ADDR>` section of a multi-function object)."""
     r = subprocess.run([f"{BIN}-readelf", "-r", obj], capture_output=True, text=True).stdout
     sec = re.search(r"Relocation section '\.rel\.rodata'.*?\n\n|Relocation section '\.rel\.rodata'.*\Z", r, re.S)
-    m = sec and re.search(r"^([0-9a-f]{8})\s+\S+\s+R_MIPS_32\s+\S+\s+\.text\s*$", sec.group(0), re.M)
+    m = sec and re.search(r"^([0-9a-f]{8})\s+\S+\s+R_MIPS_32\s+\S+\s+%s\s*$" % re.escape(text), sec.group(0), re.M)
     return int(m.group(1), 16) if m else 0
+
+
+def rename_text_sections(obj, out, addrs):
+    """Copy obj to out with each function's `.text`/`.rel.text` renamed `.tx_<ADDR>`/`.rel.tx_<ADDR>`.
+
+    addrs maps function symbol -> address. mwcc emits one `.text` per function; unique names let a linker script
+    pick them one by one. The new names are appended to a copy of .shstrtab at the end of the file. Returns
+    {address: section name}."""
+    d = bytearray(Path(obj).read_bytes())
+    shoff, = struct.unpack_from("<I", d, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    sh = [list(struct.unpack_from("<10I", d, shoff + i * shentsize)) for i in range(shnum)]
+    strtab_of = lambda s: bytes(d[sh[s][4]:sh[s][4] + sh[s][5]])
+    shstr = strtab_of(shstrndx)
+    symtab = next(i for i, s in enumerate(sh) if s[1] == 2)
+    names = strtab_of(sh[symtab][6])
+    sec_of = {}
+    for o in range(sh[symtab][4], sh[symtab][4] + sh[symtab][5], 16):
+        st_name, st_value, st_size, st_info, st_other, st_shndx = struct.unpack_from("<IIIBBH", d, o)
+        name = names[st_name:names.index(b"\0", st_name)].decode()
+        if st_info & 0xF == 2 and name in addrs:  # STT_FUNC
+            sec_of[st_shndx] = addrs[name]
+    new = bytearray(shstr)
+    result = {}
+    for i, s in enumerate(sh):
+        target = i if i in sec_of else (s[7] if s[1] == 9 and s[7] in sec_of else None)  # SHT_REL: sh_info
+        if target is None:
+            continue
+        base = ".tx_%08X" % sec_of[target]
+        s[0] = len(new)
+        new += ((".rel" if s[1] == 9 else "") + base).encode() + b"\0"
+        if i == target:
+            result[sec_of[target]] = base
+    if len(result) != len(addrs):
+        sys.exit(f"{obj}: expected one .text section per function")
+    while len(d) % 4:
+        d.append(0)
+    sh[shstrndx][4], sh[shstrndx][5] = len(d), len(new)
+    d += new
+    for i, s in enumerate(sh):
+        struct.pack_into("<10I", d, shoff + i * shentsize, *s)
+    Path(out).write_bytes(bytes(d))
+    return result
+
+
+def merge_gapped(plan, rodata_at, gapped):
+    """Join each gapped multi-function object with the asm chunks between its functions (see main)."""
+    merged_of = {}
+    for obj, secs in gapped.items():
+        lo, hi = secs[0][0], secs[-1][0]
+        sec_at = dict(secs)
+        items = sorted((a, o) for a, o in plan if lo <= a <= hi)
+        lines, inputs = [], []
+        for a, o in items:
+            if o == obj:
+                lines.append(f"{o.relative_to(ROOT).as_posix()}({sec_at[a]})")
+            elif o in gapped:
+                sys.exit(f"{obj}: another gapped object {o} lies between its functions")
+            else:
+                # an asm chunk or another matched C object with a single .text
+                lines.append(f"{o.relative_to(ROOT).as_posix()}(.text)")
+                if any(r == o for _, r in rodata_at):
+                    sys.exit(f"{obj}: {o} at {a:#x} lies between its functions and has its own .rodata")
+            if o not in inputs:
+                inputs.append(o)
+        merged = obj.with_suffix(".merged.o")
+        script = obj.with_suffix(".ld")
+        script.write_text("SECTIONS {\n    .text : SUBALIGN(1) {\n" + "".join(f"        {l}\n" for l in lines) +
+                          "    }\n}\n")
+        run([f"{BIN}-ld", "-EL", "-r", "-T", script, *(o.relative_to(ROOT).as_posix() for o in inputs), "-o", merged])
+        plan = [(a, o) for a, o in plan if not lo <= a <= hi] + [(lo, merged)]
+        merged_of[obj] = merged
+    out, seen = [], {}
+    for addr, obj in rodata_at:
+        obj = merged_of.get(obj, obj)
+        if obj in seen:
+            if seen[obj] != addr:
+                sys.exit(f"{obj}: its jump tables want .rodata at both {seen[obj]:#x} and {addr:#x}")
+            continue
+        seen[obj] = addr
+        out.append((addr, obj))
+    return plan, out
 
 
 def main():
@@ -72,9 +156,19 @@ def main():
     # keeps caller-saved registers live across a call when the callee is static in the same file). Such an object is
     # merged into one .text with `ld -r`, which keeps each function's 16-byte alignment (the padding between them),
     # and is placed once at its first function's address; every function it defines is cut from the asm.
+    #
+    # The functions of such a file need not be neighbours in the original: a static helper can sit several functions
+    # before its callers, with functions still in asm in between. mwcc gives every function its own `.text` section,
+    # so for a file with gaps each of those sections is renamed `.tx_<ADDR>` (gapped below); each function is then
+    # cut and planned on its own, and after the asm chunks are assembled the pieces and the chunks between them are
+    # merged with `ld -r` in address order and placed once (see merge_gapped).
     import apply_names
     real_addr = {new: a for a, (old, new) in apply_names.code_names().items()}
     static_helpers = set()
+    gapped = {}  # renamed object -> sorted [(addr, section name)]
+    multi_src = {}  # address -> source file, for every function of a multi-function file
+    asm_order = [m.group(1) for m in re.finditer(r"^nonmatching (func_[0-9A-F]{8})\b", (ASM / "text.s").read_text(), re.M)]
+    asm_index = {n: i for i, n in enumerate(asm_order)}
     for addr, (stem, obj) in list(matched.items()):
         src = src_of[stem].read_text(encoding="utf-8", errors="replace")
         if len(re.findall(r"^[^\s#/].*\b\w+\([^;]*\)\s*\{", src, re.M)) < 2:
@@ -83,15 +177,27 @@ def main():
         funcs = re.findall(r"^[0-9a-f]+ (l|g)\s+F \.text\s+[0-9a-f]+ (\w+)$", syms, re.M)
         if len(funcs) < 2:
             continue
-        merged = obj.with_suffix(".merged.o")
-        run([f"{BIN}-ld", "-EL", "-r", obj, "-o", merged])
+        addrs = {}
         for bind, fname in funcs:
             fa = int(fname[5:], 16) if re.fullmatch(r"func_[0-9A-F]{8}", fname) else real_addr.get(fname)
             if fa is None:
                 sys.exit(f"{src_of[stem]}: no address for {fname}")
-            matched[fa] = ("func_%08X" % fa, merged)
+            addrs[fname] = fa
+            multi_src[fa] = src_of[stem]
             if bind == "l":
                 static_helpers.add(fa)
+        idx = sorted(asm_index["func_%08X" % fa] for fa in addrs.values())
+        if idx == list(range(idx[0], idx[0] + len(idx))):
+            merged = obj.with_suffix(".merged.o")
+            run([f"{BIN}-ld", "-EL", "-r", obj, "-o", merged])
+            for fa in addrs.values():
+                matched[fa] = ("func_%08X" % fa, merged)
+            continue
+        renamed = obj.with_suffix(".tx.o")
+        secs = rename_text_sections(obj, renamed, addrs)
+        gapped[renamed] = sorted(secs.items())
+        for fa in addrs.values():
+            matched[fa] = ("func_%08X" % fa, renamed)
 
     lines = (ASM / "text.s").read_text().split("\n")
     first = next(i for i, l in enumerate(lines) if l.startswith("nonmatching"))
@@ -121,7 +227,12 @@ def main():
         tables = sorted({int(t, 16) for l in body for t in re.findall(r"%hi\(jtbl_([0-9A-F]{8})\)", l)})
         if tables:
             obj = matched[addr][1]
-            rodata_at.append((tables[0] - jtbl_offset(obj), obj))
+            if obj in gapped:
+                # the shared .rodata is anchored by this function's own first table entry
+                sec = dict(gapped[obj])[addr]
+                rodata_at.append((tables[0] - jtbl_offset(obj, sec), obj))
+            else:
+                rodata_at.append((tables[0] - jtbl_offset(obj), obj))
         elif addr in rodata_mark:
             rodata_at.append((rodata_mark[addr], matched[addr][1]))
         cut[s] = (e, name)
@@ -150,7 +261,9 @@ def main():
             flush(cur)
             cur = list(header)
             addr = int(name[5:], 16)
-            if matched[addr][1] not in placed:
+            if matched[addr][1] in gapped:
+                plan.append((addr, matched[addr][1]))  # one entry per function; merge_gapped joins them
+            elif matched[addr][1] not in placed:
                 plan.append((addr, matched[addr][1]))
                 placed.add(matched[addr][1])
             i = end + 1
@@ -168,6 +281,7 @@ def main():
     # the chunks are independent, so assemble them in parallel (one `as` process each)
     with concurrent.futures.ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
         list(pool.map(lambda so: assemble(*so), chunks))
+    plan, rodata_at = merge_gapped(plan, rodata_at, gapped)
 
     # linker script: text sections generated, everything else from the hand-written layout
     base = (ROOT / "ld/ntsc-u.ld").read_text()
@@ -198,7 +312,7 @@ def main():
         for addr, (old, new) in sorted(apply_names.code_names().items()):
             if addr in static_helpers:
                 continue  # a static helper inside a caller's file has no global symbol to alias
-            src = src_of.get(old)
+            src = src_of.get(old) or multi_src.get(addr)
             if old.startswith("func_") and src and old not in src.read_text():
                 aliases.append(f"{old} = {new};")
             else:
