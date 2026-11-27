@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -22,8 +23,8 @@ extern s32 D_011C1694;
 void sh2gfw_Init_NoSortPkbuf(void) {
     func_00298670(&D_011C1690, 0, 0x10);
     D_011C1690 = ktVif1PkBufNext();
-    func_002A9918(D_011C1690, D_011C1690 + 0x20000);
-    func_002A9A58(D_011C1690, D_011C1690 + 0x20000);
+    func_002A9918(D_011C1690, (s32)((u8 *)D_011C1690 + 0x20000));
+    func_002A9A58(D_011C1690, (s32)((u8 *)D_011C1690 + 0x20000));
     D_011C1690 |= 0x20000000;
     D_011C1694 = D_011C1690;
 }
