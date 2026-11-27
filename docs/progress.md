@@ -1815,3 +1815,32 @@ gz_rxf 01F27130. Tool commits: 616ecab, 83d034f. All overlays relink OK, and the
   - gz_ryf 01F25500 (a1/a2 in the last loop), gy_pss 01F25F30 (128.0f stays in f20, and inline asm breaks the
     address CSE), gz_lrw 01F26F20 (branchy `?1:0` where we emit movz), gx_thv 01F25D40 and gx_tww
     01F29FD0/01F2A380 (static-helper CSE): unchanged. Rechecked under the new post-pass; same diffs.
+
+### Continued (2026-11-27, part 6): overlays 712/718
+
+Matched: gz_lrw 01F26F20, gz_ryf 01F25500, gy_pss 01F25F30. All overlays relink OK.
+
+- **A branchy `?1:0` is inline asm.** mwcc if-converts every C spelling of a one-condition 0/1 select to `movz`:
+  `?:`, if/else, `goto`, `== 0 ? 0 : 1`, casts, unsigned. `&&`/`||` give `sltu` instead. The original's
+  `beqz; li 1; b; move 0` is
+  `{ s32 x = (A ? 2 : 0); s32 y = B; s32 u; asm { beq y, zero, @z; addiu u, zero, 1; b @e; @z: paddub u, zero, zero; @e: } a = u + x; }`.
+  Local `@` labels work in mwcc inline asm, and the assembler fills the delay slots itself, so an explicit `nop`
+  doubles them. gz_lrw 01F26F20 also needed the declaration order `a, c, b, d` for s1-s4, and `> 1` (for `slti at`).
+- **Loaded value vs. its s16 copy (gz_ryf 01F25500).** `for (i = 0; (w = T[i].a) != 0; i++) { s16 j = w; if (BIT(F, j)) break; }`
+  with `s32 w` puts the loaded value in a1 and the sign-extended copy in a2, as in the original. Every cast-only
+  spelling gives the reverse.
+- **Try `-O2,p` on a parked function.** gy_pss 01F25F30 is plain C at `-O2,p`. There the 128.0f is reloaded per
+  block, while the Msg field addresses stay in s-registers. At `-O1` CSE keeps the constant in f20, and the
+  inline-asm workaround breaks the address CSE. A flag sweep over the other parked drafts found nothing more.
+- **gx_thv 01F25D40 findings (still parked).**
+  - The `asm { nop }` lines in the draft's loops are what stopped the `i*4` CSE across the static helper call.
+    Without them, the float constants 0.0f/1.0f/0.65f are kept in f21-f23 across the loops. That's not CSE:
+    it also happens with CSE off and with literal arguments.
+  - `#pragma global_optimizer off` removes that, but brings back the index temporary recomputation.
+  - `-O2,p` keeps both right but drops the loops' entry branch (`b` to the condition), which the original has.
+  - No `opt_*` pragma changes either. gx_tww 01F29FD0/01F2A380 have the same shape.
+- **Remaining 6:**
+  - gy_dlz 01F25C70: one register, a2 vs a0.
+  - gy_hrf 01F25D00 / gy_hbb 01F26A40: index temporaries v0/v1. A `j = i` copy, element pointers, value locals
+    and `-O2` don't help.
+  - gx_thv 01F25D40, gx_tww 01F29FD0, gx_tww 01F2A380: static-helper loops, as above.
