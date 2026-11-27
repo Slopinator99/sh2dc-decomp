@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,5 +18,5 @@ extern s64 VU1_PARMS;
 
 void kari_sh2setGS_fogcolor(s32 arg0, s32 arg1, s32 arg2) {
     VU1_PARMS = 0x3D;
-    D_002D6120 = ((arg2 & 0xFF) << 0x10) | ((arg0 & 0xFF) | ((arg1 & 0xFF) << 8));
+    D_002D6120 = ((u64)(u8)arg2 << 0x10) | ((u64)(u8)arg0 | ((u64)(u8)arg1 << 8));
 }
