@@ -1856,3 +1856,73 @@ Matched: gz_lrw 01F26F20, gz_ryf 01F25500, gy_pss 01F25F30. All overlays relink 
   - gy_dlz 01F25C70 (a2 vs a0): a function-level `v`, nested ifs, a stored call result, casts and the
     `opt_propagation`/`opt_lifetimes`/`opt_dead_assignments` pragmas don't change it.
   - gy_hrf 01F25D00: `i[D]` subscripts and the same pragmas don't change it.
+
+### Continued (2026-11-27, part 7): overlays 714/718, mwcc's own dumps
+
+Matched: gy_hrf 01F25D00 and gy_hbb 01F26A40. Tool commit: 208bdeb (`tools/mwcc_irdump.py`). All overlays relink OK.
+
+- **mwcc's IR optimizer can dump itself.** The IRO dump code (IroUtil.c) is in mwccps2.exe but disabled. The
+  start-up code clears the log flag (`0x57317a`) just before opening `<source>.log`, and every per-phase dump is
+  called with `false`. `tools/mwcc_irdump.py` flips those two bytes in a copy under `build/mwcc_dbg/` and compiles a
+  file with it. The log has the linear IR after every IRO phase (`@N` are optimizer temporaries), the CSE decisions
+  ("Replacing common sub at X with Y") and the IRO_FindLoops analysis. `--show LOG FUNC [PHASE]` prints one phase.
+  - `#pragma dumpir`, `#pragma debug_listing` and `-d` do nothing in this build.
+  - The backend has no dumper. Its pcode printer is a bare `ret`, gated by `0x572b65`, so register coloring can
+    only be inferred.
+- **How the backend colors registers** (Coloring.c, read from the x86 at `0x4aae60`/`0x4ab190`; same structure as
+  the PPC CodeWarrior backend):
+  - `simplifygraph` walks the virtual registers in ascending number and pushes them on a stack.
+  - `colorgraph` pops them LIFO, so the **highest-numbered vreg is colored first**.
+  - Each node takes the **lowest-numbered volatile register** no colored neighbour holds. The mask is every volatile
+    register of the class, so v0 < v1 < a0 < a1 < ... A nonvolatile register is only added when none is free.
+  - So when two temporaries come out swapped, the fix is to change which one is numbered (created) later.
+    Declaration order of user variables does that.
+- **gy_hrf 01F25D00 / gy_hbb 01F26A40 (v0/v1 swap).**
+  - In our IR, IRO's CSE temp for `i<<3` covered only `m.r0`/`m.r1`. The `i<<3` inside `m.r2`/`m.r3` is recomputed
+    and merged later, which leaves `i*8` with the newest vreg, colored first, so v0.
+  - The original has `i*16` in v0. The match uses explicit byte-offset variables `k8 = i * 8`, `k16 = i * 16`, with
+    **`k16` declared before `k8`**, and accessors `*(volatile U *)((s8 *)&D[0].field + k)`. The `&D[0].field`
+    spelling is needed: the original folds the field offset into the symbol (`%lo(D_01F273A8)`). `(D + k)->field`
+    gives the same registers but puts the offset in the load, which `r.sh` masks and the link catches.
+  - The arrays must stay `volatile`. gy_hbb is the same code with two other tables.
+- **gx_thv 01F25D40, gx_tww 01F29FD0 (one register left each).** The IR dump showed what the part 6 findings were.
+  1. The loop inversion (guard compare at the top) and the per-pass constants kept in f13/f21-f23 are both
+     **IRO_FindLoops**. It rotates each loop, and its invariant motion hoists the helper's constant arguments into
+     preheader temps (`@45 = 1.0`, `@46 = 0.0`, `@47 = 0.65`).
+     - `#pragma opt_loop_invariants off` stops both.
+     - The draft `build/_w/t6/d/thv1.c` carries its own `#pragma opt_loop_invariants on` line, and the last pragma
+       wins. Inserting `off` above it changes nothing; replace that line instead.
+  2. With loop invariants off at `-O1`, **IRO_CommonSubs** still merges every 0.0f/1.0f with the first call's
+     constants, so they stay in f21/f22. At **`-O2,p`** the CSE'd constants are rematerialized per use (they are
+     reloaded in each loop, as in the original) and the `i*4` CSE across the static call stays.
+  3. With literal first-call arguments, `void func_1724F0(u8, u8, u8, u8)` (no re-masking of the `func_2C1CF0`
+     bytes) and plain `v[3] = 16.0f` / `v[3] = 0.0f` (at `-O2` CSE keeps `&v[3]` in s1), the only diff left is
+     the 4th loop's `i*4` temp: **a2 in the original, a0 in ours**, in both functions.
+  - gx_tww 01F29FD0 was written new from the gx_thv draft. It matched everything but that register on the first
+    compile.
+  - Drafts: `build/_w/overlays_nonmatching/gx_thv/func_01F25D40_pair_o2.c`,
+    `build/_w/overlays_nonmatching/gx_tww/func_01F29FD0_pair_o2.c` (helper + caller).
+  - **Blocker:** `colorgraph`'s lowest-free pick. For a2, two neighbours of the loop-4 index must hold a0 and a1
+    when it is colored. Nothing in the original's loop 4 uses a0/a1. No value is live through loop 4 in them either:
+    the next call after the loop is non-static and clobbers them. So the interfering a0/a1 come from pcode we cannot
+    see: a precolored use or definition, or a vreg removed after coloring.
+  - What didn't change it:
+    - a separate loop-4 counter (declared anywhere, or block-local);
+    - an explicit `k = i * 4` declared in every position;
+    - `while`/`do` forms, element pointers, value locals, `i[D]`, `*(v + i)`;
+    - `&w[0]` arguments, an `s16` third parameter for `func_183AE0`;
+    - `-O1` with loop invariants off.
+
+    A 2000-iteration permuter run stayed at score 6.
+- **gx_tww 01F2A380:** a 0x72C switch dispatcher that calls the static helper five times and `func_01F29FD0` four
+  times, keeping caller-saved registers across the helper calls. It can only link from one object holding helper +
+  01F29FD0 + 01F2A380, so it is **blocked on 01F29FD0's loop-4 register**. There is a raw m2c draft at
+  `build/_w/overlays_nonmatching/gx_tww/func_01F2A380_m2c.c`. It is not hand-fixed: m2c loses the a0/a1 values kept
+  across the helper calls.
+- **gy_dlz 01F25C70 (a2 vs a0), blocker:** the same `colorgraph` lowest-free pick. The volatile `D_1137720` load
+  (`== 8`, in the delay slot after the `D_11377D0` bit test) gets a2 in the original, so v0, v1, a0 and a1 were all
+  taken by neighbours. In ours only v0 and v1 are.
+  - The loaded value is used only by the compare, and the branch exits to the epilogue, so no visible value occupies
+    a0/a1.
+  - `opt_loop_invariants` on/off at `-O1`/`-O2` and a variable for the load (`(x = D_1137720) == 8`, every
+    declaration position, s32/u32/s16/u8) don't change it. The variable coalesces with the load's temp.
