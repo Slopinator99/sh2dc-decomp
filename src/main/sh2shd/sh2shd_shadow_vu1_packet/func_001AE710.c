@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -62,7 +63,7 @@ void func_001AE710(DROP_SHADOW_MICRO_FRAME *mic, SHADOW_PACKET_BUF *packbuf, u32
     temp_s0->ui32[2] = 0;
     temp_s0->ui32[3] = 0;
     M2C_FIELD(temp_s0, s32 *, 0x10) = 0x30000010;
-    M2C_FIELD(temp_s0, s32 *, 0x14) = ((s32)mic->world_clip[0] << 0x21) >> 0x21;
+    M2C_FIELD(temp_s0, s32 *, 0x14) = (s32)((u64)mic->world_clip[0] & 0x7FFFFFFF);
     M2C_FIELD(temp_s0, s32 *, 0x18) = 0x01000101;
     M2C_FIELD(temp_s0, s32 *, 0x1C) = 0x6C100010;
     M2C_FIELD(temp_s0, s32 *, 0x20) = 0x10000000;
@@ -73,5 +74,5 @@ void func_001AE710(DROP_SHADOW_MICRO_FRAME *mic, SHADOW_PACKET_BUF *packbuf, u32
     M2C_FIELD(temp_s0, s32 *, 0x30) = 0x70000000;
     M2C_FIELD(temp_s0, s32 *, 0x34) = 0;
     M2C_FIELD(temp_s0, s64 *, 0x38) = 0;
-    packbuf->curr = temp_s0 + 0x30;
+    packbuf->curr = temp_s0 + 3;
 }
