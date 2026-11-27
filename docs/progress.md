@@ -2035,3 +2035,20 @@ Plus one cleanup: the stale `NON_MATCHING` comment removed from `src/main/func_0
   - 00182AA0: the constant first argument is set up last;
   - 0025D5C0 is matched; 00176490 computes its value twice;
   - 0023C758 looks like asm (`beq zero, a0` and three nops in the loop).
+
+## Part 10: automatic sweeps over the parked m2c drafts (2026-11-27), 2 matches
+
+The four sweeps from parts 8 and 9 (flags and loop-invariant/CSE pragmas, reversed `case` runs, m2c's 64-bit shift
+pairs as casts or masks, flipped signedness of scalar externs) had only ever been run on `src/nonmatching`. This part
+ran them over the m2c near misses parked in scratch on 2026-11-21 (the hill-climbed text where one existed).
+
+- 741 drafts staged, but 135 were already matched (the staging check only looked at the top of `src/main/`, not its
+  subfolders), so 606 were new. Always match stems against `find src/main -name 'func_*.c'`.
+- **2 matches, no hand edits:** func_001EA380 (`-O3,p`), func_0012E0E0 (`-O1,p`, the shift pair as
+  `& 0x0FFFFFFF` on an address).
+- Everything else stays far off: after the sweeps, 5 drafts are at score <= 20, 100 at <= 40 and 501 above 40.
+  Closest: 00183D20 (11), 002858D0 (14 at `-O1,p`), 002228F0 (14 with the shift-pair mask), 0020C120 / 0020C210 (20).
+- Lesson: the cheap passes are spent on what m2c can draft. The remaining main functions need hand work, or the
+  same-file link for the drafts listed in part 9.
+- Environment: the build tools need Ubuntu 24.04 (the assembler wants glibc 2.38); the default WSL distro is 22.04, so
+  run `wsl -d Ubuntu-24.04`.
