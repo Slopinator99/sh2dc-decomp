@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -22,8 +23,8 @@ void EFCTGetGiftag(u32 arg0, s8 *arg1) {
     case 6:
     case 7:
     case 8:
-        M2C_FIELD(arg1, s64 *, 0) = (0xC4000000 << 0x20) | 0x8000;
-        M2C_FIELD(arg1, s64 *, 8) = (((0x4124 << 0x10) | 0x12C1) << 0x10) | 0x2C12;
+        M2C_FIELD(arg1, s64 *, 0) = 0xC400000000008000ULL;
+        M2C_FIELD(arg1, s64 *, 8) = 0x412412C12C12ULL;
         break;
     }
 }
