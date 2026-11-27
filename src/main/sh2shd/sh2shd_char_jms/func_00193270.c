@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -225,13 +226,13 @@ void func_00193270(SHADOW_CHAR_MAN *man, f32 *spot_pos, f32 leng, SHADOW_ENV *sh
 
     var_s0 = 0;
     while (var_s0 < man->obj_num) {
-        temp_s1 = var_s0 * 0x70;
+        temp_s1 = var_s0 * 7;
         temp_a0 = (float *)(man->raw_data + temp_s1);
         func_00121000(temp_a0, man->kind, man->id, M2C_FIELD(temp_a0, s16 *, 0x6C));
         func_002BDCD0(sp70, man->raw_data + temp_s1);
-        func_002BDB88(man->raw_data + temp_s1 + 0x40, sp70, spot_pos);
-        M2C_FIELD((temp_s1 + man->raw_data), f32 *, 0x50) = leng;
-        M2C_FIELD((temp_s1 + man->raw_data), s32 *, 0x54) = shadow_env->clip_kind;
+        func_002BDB88(man->raw_data + temp_s1 + 4, sp70, spot_pos);
+        *(f32 *)((u8 *)(temp_s1 * 16) + (u32)man->raw_data + 0x50) = leng;
+        *(s32 *)((u8 *)(temp_s1 * 16) + (u32)man->raw_data + 0x54) = shadow_env->clip_kind;
         var_s0 += 1;
     }
 }
