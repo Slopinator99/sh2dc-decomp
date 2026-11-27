@@ -1770,3 +1770,48 @@ byte-identical.
   if (v == z)` give the original's f0/f1 roles in `c.lt.s`/`c.eq.s`.
 - **Remaining 17, all parked** (see the part 3 list above): 9 loop-latch nops, 4 register or operand orders,
   gz_lrw 01F26F20 (code shape) and 3 static-helper CSE cases.
+
+### Continued (2026-11-27, part 5): overlays 709/718
+
+The "scheduler nop at a loop latch" family is solved. It was never the scheduler: it was our post-pass. Matched:
+gx_awx 01F26330 and 01F25A60, gz_ryf 01F27C60, gy_hzf 01F283E0 and 01F27320, gz_lrn 01F269E0, gx_twe 01F26D80,
+gz_rxf 01F27130. Tool commits: 616ecab, 83d034f. All overlays relink OK, and the 7 main files that use
+`--orig-mfc1`/`--asm-mark` still match.
+
+- **mwcc pads branch targets to 8 bytes.** It puts a `nop` before some labels so they land on an 8-byte boundary:
+  - a for loop's condition block: 78 of 78 in the matched overlays;
+  - a label inside a loop that is also reached by falling through: 134 of 136;
+  - some labels after a call: rule unknown.
+
+  The original toolchain does the same (the `addiu s0; nop; slti` at every latch is one of these pads).
+  `tools/mwcc_post.py` removes our extra words *after* mwcc has placed the pads (the mfc1 hazard nop, the asm
+  markers). That shifts everything behind them by 4 bytes, so a pad appears where the original has none, or goes
+  missing. `realign()` now fixes this. After an odd number of removals it removes the next pad. If the next
+  in-loop fall-through label has no pad, it puts one before it. Branches, relocations and symbols are re-aimed
+  (`layout` self-check). This explained every member of the family that had `--orig-mfc1`/`--asm-mark`.
+- The five members without drafts matched as plain C once written. Their "latch nop" was the same pad,
+  reproduced by mwcc itself:
+  - gz_lrn 01F269E0: three bit loops.
+  - gx_twe 01F26D80: map-cell dispatch shaped like gx_tww 01F28D00, with a non-volatile `D_11377B4`.
+- **gx_awx 01F25A60:**
+  - The float table is a union, because the original clamps with integer stores (`D[k].i = 0x3F800000`).
+  - The call result is the accumulator: `f = func_206960(); { f32 d = D[k].f; f = d + f; }` gives
+    `add.s f0,f1,f0`.
+  - `func_1D8F40` needs `s32 *` parameters and `func_1D16A0` an `s16` one for the argument order.
+  - `func_1B57F0(7)` in an else arm reuses the dispatch's compare constant in a0.
+- **gz_rxf 01F27130 (CSE off):**
+  - With CSE on, mwcc keeps eight float constants in f20-f27. With CSE off, the original's reuse is spelled out:
+    a block-local `d = D_01F2A5A8` for the compares, and `q = &b.f[1]` set after loading the value.
+  - Call results as accumulators set the f0/f1 roles. For example, `{ f32 g = f / 8.0f; ... (*p + g) }` puts the
+    division before the `*p` load, and `c = expr; c = func(c - k); c = -c; c = 135.0f * c` gives the in-place
+    `neg.s`.
+  - The loop's 135.0f is assigned to the dead parameter `t`, which gives the original's f21. This is a matching
+    device.
+- **Remaining 9, parked with notes:**
+  - gy_dlz 01F25C70 (new draft, `build/_w/overlays_nonmatching/gy_dlz/`): one register. `D_1137720` is loaded
+    into a2 for `== 8`; ours uses a0. 4000 permuter iterations: best score 4.
+  - gy_hrf 01F25D00 / gy_hbb 01F26A40: the `i*8`/`i*16` index temporaries are swapped v0/v1. Explicit byte-offset
+    variables make it worse (both indices get computed up front). 4000 permuter iterations: best 26.
+  - gz_ryf 01F25500 (a1/a2 in the last loop), gy_pss 01F25F30 (128.0f stays in f20, and inline asm breaks the
+    address CSE), gz_lrw 01F26F20 (branchy `?1:0` where we emit movz), gx_thv 01F25D40 and gx_tww
+    01F29FD0/01F2A380 (static-helper CSE): unchanged. Rechecked under the new post-pass; same diffs.
