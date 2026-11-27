@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,12 +14,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 void enEDBSetMark(s8 *arg0, s8 arg1) {
-    s8 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s8 *, 0xE0) + 1;
-    M2C_FIELD(arg0, s8 *, 0xE0) = temp_v1;
-    if (((temp_v1 << 0x38) >> 0x38) >= 3) {
+    if (++M2C_FIELD(arg0, s8 *, 0xE0) >= 3) {
         M2C_FIELD(arg0, s8 *, 0xE0) = 0;
     }
-    M2C_FIELD((M2C_FIELD(arg0, s8 *, 0xE0) + arg0), s8 *, 0xDD) = arg1;
+    (arg0 + 0xDD)[M2C_FIELD(arg0, s8 *, 0xE0)] = arg1;
 }
