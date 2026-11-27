@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 int ItemUse();
 int ItemWeaponShoot();
-extern int D_01137C60;
-extern char D_01137C89;
-extern M2C_UNK D_01137C6C;
+extern u32 D_01137C60[];
+extern u8 D_01137C89;
+extern u16 D_01137C6C[];
 
 s32 ItemWeaponShoot(s32 kind, s32 use) {
     s32 var_s0;
@@ -29,11 +29,11 @@ s32 ItemWeaponShoot(s32 kind, s32 use) {
     if ((var_s0 != 0xC) && (var_s0 != 0xA) && (var_s0 != 8) && (var_s0 != 6) && (var_s0 != 4)) {
         return 1;
     }
-    if (!(((&D_01137C60)[var_s0 >> 5] >> (var_s0 & 0x1F)) & 1)) {
+    if (!((D_01137C60[var_s0 >> 5] >> (var_s0 & 0x1F)) & 1)) {
         return 0;
     }
     if (use != 0) {
         ItemUse(var_s0);
     }
-    return *(&D_01137C6C + (var_s0 * 2));
+    return D_01137C6C[var_s0];
 }
