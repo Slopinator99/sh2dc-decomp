@@ -27,8 +27,9 @@ s32 func_00282900(s8 *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = *(volatile s32 *)0x1000B420;
     M2C_FIELD(arg0, s32 *, 0x28) = *(volatile s32 *)0x1000B400;
     do {
-
-    } while (*(volatile s32 *)0x10002010 & 0xF0);
+        volatile s32 *p = (volatile s32 *)0x10002010;
+        if (!(*p & 0xF0)) break;
+    } while (1);
     func_002821F0(0);
     M2C_FIELD(arg0, s32 *, 0x2C) = *(volatile s32 *)0x1000B010;
     M2C_FIELD(arg0, s32 *, 0x30) = *(volatile s32 *)0x1000B020;
