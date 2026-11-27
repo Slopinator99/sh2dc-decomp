@@ -75,8 +75,9 @@ def main():
     real = {new: "func_%08X" % a for a, (old, new) in apply_names.code_names().items()}
     for p in (ROOT / "src/main").rglob("func_*.c"):
         t = p.read_text(errors="replace")
-        # one definition per line; old-style (K&R) parameter declarations between `)` and `{` are allowed
-        defs = re.findall(r"^[^\s#/][^\n(]*?\b(\w+)\([^;{}\n]*\)[^{}\n]*\{", t, re.M)
+        # one definition per line; old-style (K&R) parameter declarations between `)` and `{` are allowed, and the
+        # `{` may open the next line
+        defs = re.findall(r"^[^\s#/][^\n(]*?\b(\w+)\([^;{}\n]*\)[^{}\n]*\n?\{", t, re.M)
         if len(defs) > 1:
             matched.update(real.get(d, d) for d in defs if d.startswith("func_") or d in real)
     asm_blocks = {p.stem for p in (ROOT / "src/main").rglob("func_*.c") if re.search(r"^asm void ", p.read_text(errors="replace"), re.M)}
