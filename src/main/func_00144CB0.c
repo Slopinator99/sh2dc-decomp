@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -45,11 +46,13 @@ s32 func_00144CB0(void) {
     case 10:
     case 11:
     case 12:
-        temp_v0 = RoomNameJms(temp_a0);
-        if ((temp_v0 != 0xA2) && (temp_v0 != 0x90) && (temp_v0 != 0x8F) && (temp_v0 != 0x89)) {
-
-        } else {
+        switch (RoomNameJms(temp_a0)) {
+        case 0x89:
+        case 0x8F:
+        case 0x90:
+        case 0xA2:
             var_s0 = 1;
+            break;
         }
         break;
     }
