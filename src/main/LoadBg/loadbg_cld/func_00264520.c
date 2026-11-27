@@ -1,9 +1,15 @@
-/* _loadBgCLD_Delete (src/LoadBg/loadbg_cld.c, beta debug symbols, fill) */
+/* CFLAGS: -O2,p */
+/* _loadBgCLD_Delete, _loadBgCLD_Regist and _loadBgCLD_Replace (src/LoadBg/loadbg_cld.c, beta debug symbols).
+   One file because the two helpers are static: _loadBgCLD_Replace keeps its arguments in a2/a3 (and t0-t2)
+   across the calls, which mwcc only does for a static callee defined earlier in the same file. */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 
-extern int D_0039F400[];
-extern int D_0039F440[];
-extern int D_0039F480[];
-int _loadBgCLD_Delete(int a0)
+extern s32 D_0039F400[];
+extern s32 D_0039F440[];
+extern s32 D_0039F480[];
+
+static int _loadBgCLD_Delete(int a0)
 {
   int v;
   if (((0 <= a0) && (a0 < 16)) != 0)
@@ -17,4 +23,36 @@ int _loadBgCLD_Delete(int a0)
     D_0039F480[a0] = 0;
   }
   return v != 0;
+}
+
+#pragma push
+#pragma optimization_level 1
+static s32 _loadBgCLD_Regist(s32 arg0, s32 arg1, void *arg2, void *arg3) {
+
+    s32 off;
+    s32 *p;
+
+    (0 <= arg0) && (arg0 < 0x10);
+    off = arg0 * 4;
+    p = (s32 *)((s8 *)D_0039F400 + off);
+    if ((arg1 == *p) && (*(void **)((s8 *)D_0039F440 + off) == arg2) && (*(void **)((s8 *)D_0039F480 + off) == arg3)) {
+        return 0;
+    }
+    *p = arg1;
+    *(void **)((s8 *)D_0039F440 + off) = arg2;
+    *(void **)((s8 *)D_0039F480 + off) = arg3;
+    return 1;
+}
+#pragma pop
+
+s32 func_00264620(s32 idx, s32 a, void *b, void *c) {
+    s32 r = 0;
+
+    if ((a != D_0039F400[idx] || (void *)D_0039F440[idx] != b || (void *)D_0039F480[idx] != c) && _loadBgCLD_Delete(idx)) {
+        r++;
+    }
+    if (a != 0 && b != 0 && (s32)c > 0 && _loadBgCLD_Regist(idx, a, b, c)) {
+        r += 2;
+    }
+    return r;
 }
