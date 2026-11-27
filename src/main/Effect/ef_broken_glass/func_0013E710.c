@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -29,17 +30,15 @@ void func_0013E710(f32 width, f32 height, EFCTVertexData *VertexData) {
     f32 temp_f20;
     f32 temp_f21;
 
-    temp_f21 = -width;
-    VertexData->LocalPos[0] = temp_f21 * (0.5f + (2.0f * func_001757A0()));
-    temp_f20 = -height;
-    VertexData->LocalPos[1] = temp_f20 * (0.5f + (2.0f * func_001757A0()));
+    VertexData->LocalPos[0] = -width * (0.5f + (2.0f * func_001757A0()));
+    VertexData->LocalPos[1] = -height * (0.5f + (2.0f * func_001757A0()));
     VertexData->LocalPos[2] = 0.0f;
     VertexData->LocalPos[3] = 1.0f;
     M2C_FIELD(VertexData, f32 *, 0x60) = width * (0.5f + (2.0f * func_001757A0()));
-    M2C_FIELD(VertexData, f32 *, 0x64) = temp_f20 * (0.5f + (2.0f * func_001757A0()));
+    M2C_FIELD(VertexData, f32 *, 0x64) = -height * (0.5f + (2.0f * func_001757A0()));
     M2C_FIELD(VertexData, s32 *, 0x68) = 0;
     M2C_FIELD(VertexData, s32 *, 0x6C) = 0x3F800000;
-    M2C_FIELD(VertexData, f32 *, 0xC0) = temp_f21 * (0.5f + (2.0f * func_001757A0()));
+    M2C_FIELD(VertexData, f32 *, 0xC0) = -width * (0.5f + (2.0f * func_001757A0()));
     M2C_FIELD(VertexData, f32 *, 0xC4) = height * (0.5f + (2.0f * func_001757A0()));
     M2C_FIELD(VertexData, s32 *, 0xC8) = 0;
     M2C_FIELD(VertexData, s32 *, 0xCC) = 0x3F800000;
