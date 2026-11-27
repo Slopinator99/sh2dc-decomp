@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -12,21 +13,21 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-int func_001D10A0();
-int func_001D1100();
-int func_001D1160();
+int func_001D10A0(s32, u64);
+int func_001D1100(s32, u64);
+int func_001D1160(s32, u64);
 
-s32 func_0025B950(s32 arg0, s32 arg1, s64 arg2) {
+s32 func_0025B950(s32 arg0, s32 arg1, u32 arg2) {
     s32 var_v0;
 
     var_v0 = 0;
     switch (arg1) {
     case 0:
-        return func_001D1100(arg0, (arg2 << 0x20) >> 0x20);
+        return func_001D1100(arg0, arg2);
     case 1:
-        return func_001D10A0(arg0, (arg2 << 0x20) >> 0x20);
+        return func_001D10A0(arg0, arg2);
     case 2:
-        var_v0 = func_001D1160(arg0, (arg2 << 0x20) >> 0x20);
+        var_v0 = func_001D1160(arg0, arg2);
         
     case 3:
         return var_v0;
