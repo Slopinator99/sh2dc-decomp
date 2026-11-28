@@ -2253,3 +2253,37 @@ Taken from the top of `build/rank_bytes.tsv`. Main is at 3487/5448 functions, 0x
   - 0013D810: `shSway`-style constant order, but the block-local recipe adds an `f20` save.
 - **Sweeps over the 547 new m2c drafts** (reversed case runs, shift casts, signedness, double scaling, flags and
   pragmas, `build/_w/t15/`): no byte matches. Those fixes only finish drafts that are already close.
+
+### Phase 2 pilot: large functions (2026-11-28), no matches
+
+Five functions of 0x400 bytes or more, from different areas, worked for about two and a half hours in total. Three
+were worked by hand and two only classified. Scratch texts are in `build/_w/t14/pilot/`.
+
+| function | size | m2c score | best reached | what is left |
+|---|---|---|---|---|
+| func_0014AE60 | 0x728 | 92 | 52 | only the float-constant argument order (below) |
+| func_00272BF0 | 0x4a4 | 111 | 111 | case order fixed; constants kept in `a2/a1/a0`, frame 16 bytes larger |
+| func_001031D0 | 0xcbc | 408 | 274 | the redundant `move a0` (below) at `-O1,p`; field-address CSE at `-O2,p` |
+| ChizuSelect 001D2360 | 0xa2c | 260 | (not worked) | double scaling plus a register pass-through from the start |
+| func_001CBDD0 | 0x458 | 118 | (not worked) | a missing case 3, an extra `f20` save, a pass-through |
+
+Each large function needs several of the small recipes at once (case order and empty cases, pass-through arguments,
+flags ORed into a variable, typed fields), and each then stops on one of three recurring behaviours. None of them
+gave way to source changes, flags or pragmas:
+
+1. **Float-constant argument order.** For a call with constant float arguments, the original sometimes
+   materializes them out of order: func_0014AE60's first call loads `f15` first, then `f12`, `f13`, `f14`. In 9
+   of its 19 calls one constant moves ahead; ours always loads them in argument order. Locals, `-O1/2/3/4,p`,
+   `-O2,s` and `#pragma schedule on/off`/`peephole off` do not change it. Also seen in 0013D810 and 00165B40.
+   Possibly another difference between our compiler build and the original's, like the `mfc1` hazard `nop`
+   (2026-11-20).
+2. **A redundant `move a0, s0` before the first call.** The original keeps the incoming pointer in `a0` for the
+   first call after copying it to `s0`; ours reloads it from `s0`. In WeaponFunction (00121A40), switching
+   directly on the state field at `-O2,p` avoided it. In func_001031D0 and func_0020FE40 that brings in (3).
+3. **Field-address CSE at -O2,p.** mwcc keeps `&p->field` in a register (`addiu a1, s0, 0x40`) where the original
+   recomputes the offset. `#pragma opt_common_subs off` removes it, but also undoes the opening of (2). A struct
+   type instead of byte-offset macros makes it worse.
+
+Cost: about an hour per large function without a match, against minutes for a close mid-size draft. Large
+functions are not worth taking one by one until these three are understood. The IR dump (`tools/mwcc_irdump.py`)
+can show whether each one is decided before or after the backend, which tells whether a source form can reach it.
