@@ -2222,3 +2222,34 @@ Phase 0 (tooling, done):
 
 Next (phase 1): work down `build/rank_bytes.tsv` by source file. Re-run tools/rank_bytes.py after each batch.
 Phase 2 is a five-function pilot on the large functions, to measure the cost per function.
+
+### Phase 1, first batch (2026-11-28): 10 matches, 30.6% -> 30.9% of code bytes
+
+Taken from the top of `build/rank_bytes.tsv`. Main is at 3487/5448 functions, 0x88fc0 code bytes.
+
+- **m2c drops arguments passed through in a0.** It omits a leading argument whose register still holds the caller's
+  own parameter: `func_002BDE38(&D_...)` for `(pl, &D_...)` (001849F0), `func_0011FFC0(0)` for `(p, 0)` (00121A40).
+  Look for it when the original uses `a1` where ours uses `a0`. A sweep that pads short calls from the beta
+  prototypes (`build/_w/t15/argpad.py`) found no others by itself: most cases also need hand fixes.
+- **Character state functions** (00121A40 WeaponFunction, like HumanLAUFunction in part 11): switch on the state
+  field directly (`switch (*(s32 *)(p + 0x14))`, no temporary), prototype shCharacterAnimeSet, and pass the anime
+  pointer from func_0011ECC0/func_0011ECD0 as its fifth argument (m2c drops it).
+- **Small source shapes:**
+  - a dead `(0 <= r) && (r < 8);` range check as a statement (0027D2B0);
+  - a `u32` bit table for `srlv` (00218D70);
+  - a compare stored as a value, `v = y >= limit` (00144B00);
+  - `offset + base` written as integer arithmetic for `addu s1,v1` (00193450);
+  - every run of case labels reversed (0023C430);
+  - one result variable returned unset on one path, as the original does (002820B0);
+  - two values scaled in place before their stores, and `(u32)x % 9` for `divu` (0024A140).
+- **The permuter** matched 001D0380 (-O1,p): unsigned locals in a different declaration order.
+- **Parked, with what is left:**
+  - 001B7D10: `li v0,1` scheduled before the `c.le.s`;
+  - 00215D90: the hardware register addresses as `lui/ori` + `lw 0`;
+  - 00165B40: needs a stray `nop`, and any `asm` block, even `.word 0`, changes the rest of the function;
+  - 001D78B0: an extra `nop` at an if-join;
+  - 0020FE40: a redundant `move a0,s0` before the first call;
+  - 00277DD0 and 001EB970: the prologue and argument setup order;
+  - 0013D810: `shSway`-style constant order, but the block-local recipe adds an `f20` save.
+- **Sweeps over the 547 new m2c drafts** (reversed case runs, shift casts, signedness, double scaling, flags and
+  pragmas, `build/_w/t15/`): no byte matches. Those fixes only finish drafts that are already close.
