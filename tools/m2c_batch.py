@@ -8,6 +8,7 @@
   --parked [ID...]             rerun the rewrites and declaration orders on the src/nonmatching drafts (with --mwcc)
   --decl-max N                 try declaration orders when the closest variant scores <= N (default 40)
   --nm-dir DIR                 park near misses in DIR instead of src/nonmatching (with --park, --park-max N)
+  --keep-failed DIR            when no variant compiles, write the last cleaned text and the errors (.err) to DIR
 
 m2c is used as a local helper only; every result is accepted only if the compiled object is byte-identical.
 Matches are written to src/main, near misses (score <= 16) to src/nonmatching with a CC header.
@@ -43,6 +44,26 @@ if "--nm-dir" in sys.argv:
     # park near misses somewhere else (a scratch folder for later rewriting) instead of src/nonmatching
     DST_NM = Path(sys.argv[sys.argv.index("--nm-dir") + 1]).resolve()
     DST_NM.mkdir(parents=True, exist_ok=True)
+
+KEEP_FAILED = None
+if "--keep-failed" in sys.argv:
+    # m2c output that compiles under no variant: write the last cleaned text and the errors there
+    KEEP_FAILED = Path(sys.argv[sys.argv.index("--keep-failed") + 1]).resolve()
+    KEEP_FAILED.mkdir(parents=True, exist_ok=True)
+
+
+def compile_errors(text, flag, tmp):
+    """the compiler's messages for text (mwcc or ee-gcc), for --keep-failed"""
+    c = tmp / "err.c"
+    c.write_text(text)
+    if flag.startswith("gcc:"):
+        cmd = [sys.executable, str(ROOT / "tools/eegcc.py"), *flag[4:].split(), "-c", str(c), "-o", str(tmp / "err.o")]
+    else:
+        cmd = ["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", flag, "-c", str(c),
+               "-o", str(tmp / "err.o")]
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    return (r.stdout + r.stderr)[:20000]
+
 
 PRELUDE = """typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -145,6 +166,8 @@ def clean(c, frame=None, width="s32"):
     c = re.sub(r"(^\s*|= |\(|, )\*\(([\w ]+ [+-] [\w ]+)\)", lambda m: "%s*(%s *)(%s)" % (m.group(1), width, m.group(2)), c, flags=re.M)
     if frame is not None and re.search(r"\bsp\b", c):
         c = re.sub(r"(func_[0-9A-F]{8}\([^)]*\) \{\n)", lambda m: m.group(1) + "    s8 sp[%d];\n" % frame, c, count=1)
+    if re.search(r"\bu128\b", c):
+        c = "typedef int u128 __attribute__((mode(TI)));\n" + c  # m2c's 128-bit type (lq/sq values)
     return PRELUDE + c
 
 
@@ -160,35 +183,66 @@ CTX_C = re.sub(r"^(?!extern)([^\n(]*\bfunc_[0-9A-F]{8})\(([^)\n]*)\);$",
                CTX, flags=re.M)
 
 
-def mw_fix(text, tmp, rounds=6):
-    """Compile with mwcc and add casts where it rejects an implicit int/pointer conversion in an assignment or return."""
+ERR = re.compile(r"#\s+(\d+): .*\n#\s+Error:[\s^]*\n#\s+(.*(?:\n#\s{3,}(?!\d+:).*)*)")
+# names m2c leaves undeclared: callee-saved registers it could not place, temporaries read before any write, and
+# stack slots of a frame it did not model
+UNDECL = re.compile(r"^(saved_reg_\w+|var_\w+|temp_\w+|sp[0-9A-F]+)$")
+
+
+def _fix_line(lines, n, msg):
+    """one error -> one edit of lines (in place); True if something changed"""
+    flat = re.sub(r"\n#\s*", " ", msg)
+    l = lines[n]
+    m = re.match(r"illegal implicit conversion from '[^']*' to\s*'([^']*)'", flat)
+    if m:
+        ty = m.group(1)
+        f = re.sub(r"^(\s*(?:[^=;]*[^=!<>+\-*/%&|^])= )(.+);$", lambda x: "%s(%s)(%s);" % (x.group(1), ty, x.group(2)), l)
+        if f == l:
+            f = re.sub(r"^(\s*return )(.+);$", lambda x: "%s(%s)(%s);" % (x.group(1), ty, x.group(2)), l)
+        if f != l:
+            lines[n] = f
+            return True
+    if re.match(r"(illegal (implicit|explicit) conversion|function call .*does not match|type mismatch)", flat):
+        # a call that does not fit a prototype borrowed from the context: declare that callee without one
+        for name in dict.fromkeys(re.findall(r"\b(func_[0-9A-F]{8})\(", l)):
+            for i, d in enumerate(lines):
+                if i != n and re.match(r"^[^ \t#].*\b%s\([^)]*\);$" % name, d) and d != "M2C_UNK %s();" % name:
+                    lines[i] = "M2C_UNK %s();" % name
+                    return True
+    if re.match(r"(illegal operand|type mismatch)", flat):
+        # arithmetic or a comparison on a pointer/struct value: the operands as ints (m2c_fixc.int_operands)
+        f = m2c_fixc.int_operands(l)
+        if f != l:
+            lines[n] = f
+            return True
+    m = re.match(r"undefined identifier\s*'(\w+)'", flat)
+    if m and UNDECL.match(m.group(1)):
+        for i in range(n, -1, -1):
+            if re.match(r"^[^ \t#].*\)\s*\{$", lines[i]):
+                lines.insert(i + 1, "    M2C_UNK %s;" % m.group(1))
+                return True
+    return False
+
+
+def mw_fix(text, tmp, rounds=40):
+    """Compile with mwcc and patch what it rejects, one edit per round: casts for implicit int/pointer conversions in
+    assignments and returns, unprototyped declarations for callees whose borrowed prototype does not fit the call,
+    int operands for pointer arithmetic, and declarations for names m2c left undeclared (saved_reg_*, unset
+    temporaries, stack slots)."""
     c, o = tmp / "fix.c", tmp / "fix.o"
     for _ in range(rounds):
         c.write_text(text)
         r = subprocess.run(["env", "MWCIncludes=include", "tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe", "-O2,p",
                             "-c", str(c), "-o", str(o)], capture_output=True, text=True)
-        m = re.search(r"#\s+(\d+): .*\n#\s+Error:\s*\^+\n#\s+illegal implicit conversion from '[^']*' to\s*(?:\n#\s+)?'([^']*)'",
-                      r.stdout + r.stderr)
         lines = text.split("\n")
-        if not m:
-            # arithmetic or a comparison on a pointer/struct value: the operands as ints (m2c_fixc.int_operands)
-            e = re.search(r"#\s+(\d+): .*\n#\s+Error:[\s^]*\n#\s+(?:illegal operand|type mismatch)\s*\n", r.stdout + r.stderr)
-            n = int(e.group(1)) - 1 if e else -1
-            if not 0 <= n < len(lines) or m2c_fixc.int_operands(lines[n]) == lines[n]:
-                return text
-            lines[n] = m2c_fixc.int_operands(lines[n])
-            text = "\n".join(lines)
-            continue
-        n, ty = int(m.group(1)) - 1, m.group(2)
-        if not 0 <= n < len(lines):
+        changed = False
+        for m in ERR.finditer(r.stdout + r.stderr):
+            n = int(m.group(1)) - 1
+            if 0 <= n < len(lines) and _fix_line(lines, n, m.group(2)):
+                changed = True
+                break
+        if not changed:
             return text
-        l = lines[n]
-        f = re.sub(r"^(\s*(?:[^=;]*[^=!<>+\-*/%&|^])= )(.+);$", lambda x: "%s(%s)(%s);" % (x.group(1), ty, x.group(2)), l)
-        if f == l:
-            f = re.sub(r"^(\s*return )(.+);$", lambda x: "%s(%s)(%s);" % (x.group(1), ty, x.group(2)), l)
-        if f == l:
-            return text
-        lines[n] = f
         text = "\n".join(lines)
     return text
 
@@ -378,7 +432,7 @@ def main():
             print(a, "m2c-fail", flush=True)
             continue
         fs = frame_size(a)
-        best, hit = None, None
+        best, hit, last = None, None, None
         for c, ctx in outs:
             sizes = [None] if not re.search(r"\bsp\b", c) else [fs - k for k in (16, 24, 32, 40, 48, 64) if fs - k > 0]
             widths = ["s32"] if not re.search(r"(^\s*|= |\(|, )\*(0x|\()", c, flags=re.M) else ["s32", "s8", "s16"]
@@ -389,6 +443,7 @@ def main():
                     text = PRELUDE + CTX_C + text[len(PRELUDE):]
                 if MWCC:
                     text = mw_fix(m2c_fixc.fix(text, asm_of(a)), tmp)
+                last = text
                 for fl in FLAGS:
                     o = P.compile_src(text, fl if MWCC else "gcc:" + fl, tmp)
                     if not o:
@@ -424,6 +479,11 @@ def main():
                 (DST_NM / ("func_%s.c" % a)).write_text(header(best[1]) + small(best[2]))
         else:
             print(a, "no-compile", flush=True)
+            if KEEP_FAILED and last:
+                # keep the cleaned text and the compiler's complaints, to fix by hand or by rule later
+                fl = FLAGS[0] if MWCC else "gcc:" + FLAGS[0]  # the flags the header names
+                (KEEP_FAILED / ("func_%s.c" % a)).write_text(header(FLAGS[0]) + small(last))
+                (KEEP_FAILED / ("func_%s.err" % a)).write_text(compile_errors(last, fl, tmp))
     print("matched", n_ok, "of", len(ids))
 
 
