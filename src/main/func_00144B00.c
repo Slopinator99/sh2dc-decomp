@@ -61,8 +61,7 @@ s32 func_00144B00(s8 *arg0) {
     }
     {
     f32 y = M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x24);
-    var_v0 = 1;
-    if (y < var_f20) var_v0 = 0;
+    var_v0 = y >= var_f20;
     }
     return var_v0;
 }
