@@ -2181,3 +2181,44 @@ call went quickly. Main is at 3475/5448.
   - Only helpers defined before the caller help: mwcc has to have seen the callee's code.
 - Scratch-compile caveat: `build/_w/t10/cc.sh` always compiles at `-O2,p`, whatever a file's CFLAGS line says.
   Installed files are still proven by `make build` + `make link`, which read it.
+
+## Part 12: plan by code bytes, phase 0 (2026-11-28), 2 matches
+
+Goal from here: code bytes, not function count. Main was at 30.6% of code bytes (3475/5448 functions). What
+is left (`build/_w/t11/landscape.py`): 1959 functions, 0x1336e0 bytes. 304 functions of 0x400 bytes or more hold
+53% of that, and before this pass only 4 of them had a draft. 623 of the matched files are `asm void` blocks; they
+count as matched but are not C yet (relevant for the port).
+
+Phase 0 (tooling, done):
+- **Drafts for everything.** The earlier passes only parked drafts scoring <= 16, so the large functions had none.
+  m2c with the beta-prototype context (`build/m2c_ctx.h`, 4033 signatures) on the 1020 unmatched functions that
+  had no draft: 476 mwcc and 222 ee-gcc drafts kept at any score (`build/_w/t13/nm`, `nmg`).
+- **m2c_batch.py** (ff03d45): `--keep-failed DIR` keeps the output that compiles under no variant, together with
+  the errors. `mw_fix` now patches up to 40 errors, one per round:
+  - casts in assignments and returns;
+  - an unprototyped declaration for a callee whose borrowed prototype does not fit the call;
+  - int operands for pointer arithmetic;
+  - declarations for names m2c leaves undeclared (`saved_reg_*`, unset temporaries, stack slots);
+  - `u128` defined when used.
+
+  Of the 217 mwcc functions whose output did not compile, 75 now do. Two of those are byte-identical:
+  BoatPlayerCheckAnime (00111590) and printR_lang (0021E7E0).
+  Still failing: 142 mwcc and 93 ee-gcc functions (`build/_w/t13/fail2`, `failg`, each with its `.err`).
+- **tools/rank_bytes.py** (ff03d45) ranks the unmatched functions by `size / (score + 8)`: bytes per word still
+  wrong, from the best draft. `build/rank_bytes.tsv` (not committed) now covers 1709 of the 1957 unmatched
+  functions with a compiling draft (0xf7db0 bytes). Share of words still wrong:
+
+  | still wrong | functions | bytes |
+  |---|---|---|
+  | under 10% | 23 | 0x2120 |
+  | 10-25% | 49 | 0x4288 |
+  | 25-50% | 127 | 0xc1e0 |
+  | 50% or more | 1510 | 0xe5828 |
+
+  Most code bytes sit in far-off drafts, so phase 1 is hand work from the top of the list. The list does not
+  know about parked blockers (the m3_play_3d angle-wrap family near the top is one), so check part 9 first.
+- Scratch: `build/_w/t10/cc.sh` now follows a file's CFLAGS line (and `--orig-mfc1`/`--asm-mark`), as the
+  Makefile does.
+
+Next (phase 1): work down `build/rank_bytes.tsv` by source file. Re-run tools/rank_bytes.py after each batch.
+Phase 2 is a five-function pilot on the large functions, to measure the cost per function.
