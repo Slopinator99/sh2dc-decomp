@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -223,7 +224,7 @@ void func_00193450(SHADOW_CHAR_MAN *man, f32 *virtual_light_position) {
         func_00121000(temp_a0, man->kind, man->id, M2C_FIELD(temp_a0, s16 *, 0x6C));
         func_002BDCD0(sp50, (s8 *)man->raw_data + temp_s1);
         func_002BDB88((s8 *)man->raw_data + temp_s1 + 0x40, sp50, virtual_light_position);
-        M2C_FIELD(((s8 *)man->raw_data + temp_s1), s32 *, 0x50) = 0x461C4000;
+        *(s32 *)(temp_s1 + (s32)man->raw_data + 0x50) = 0x461C4000;
         var_s0 += 1;
     }
 }
