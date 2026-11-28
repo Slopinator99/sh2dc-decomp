@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -32,30 +33,30 @@ void Get_DemoOrPresetLight(f32 *pl, f32 *pc, s32 g) {
     if ((&D_00E55CC0)[g] <= 0) {
         switch (g) {
         case 0:
-            func_002BDE38(&D_002D6BD0);
+            func_002BDE38(pl, &D_002D6BD0);
             func_002BDE38(pc, &D_002D6C00);
             return;
         case 1:
-            func_002BDE38(&D_002D6BE0);
+            func_002BDE38(pl, &D_002D6BE0);
             func_002BDE38(pc, &D_002D6C10);
             return;
         case 2:
-            func_002BDE38(&D_002D6BF0);
+            func_002BDE38(pl, &D_002D6BF0);
             func_002BDE38(pc, &D_002D6C20);
             return;
         }
     } else {
         switch (g) {
         case 0:
-            func_002BDE38(&D_00E55CE0);
+            func_002BDE38(pl, &D_00E55CE0);
             func_002BDE38(pc, &D_00E55CF0);
             return;
         case 1:
-            func_002BDE38(&D_00E55D00);
+            func_002BDE38(pl, &D_00E55D00);
             func_002BDE38(pc, &D_00E55D10);
             return;
         case 2:
-            func_002BDE38(&D_00E55D20);
+            func_002BDE38(pl, &D_00E55D20);
             func_002BDE38(pc, &D_00E55D30);
             return;
         }
