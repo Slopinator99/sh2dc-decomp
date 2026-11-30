@@ -2287,3 +2287,32 @@ gave way to source changes, flags or pragmas:
 Cost: about an hour per large function without a match, against minutes for a close mid-size draft. Large
 functions are not worth taking one by one until these three are understood. The IR dump (`tools/mwcc_irdump.py`)
 can show whether each one is decided before or after the backend, which tells whether a source form can reach it.
+
+### The three large-function blockers, investigated (2026-11-30)
+
+- **Compiler build: 2.4 build 001213 is right.** decomp.me also has later PS2 builds; the two from the game's period
+  are 3.0 (2001-11-26) and 3.0.1 (2002-01-23). On 80 randomly sampled matched files, 2.4 reproduces 80/80 and both
+  3.0 builds 19/80. Neither helps the stuck drafts, and both insert the same `mfc1` hazard `nop`.
+  `tools/permute.py` takes `MWCC=path` to score with another build (the Makefile is unchanged). The extra builds
+  sit in `tools/mwcps2_alt/`, excluded locally via `.git/info/exclude`.
+- **Blocker 1, float-constant argument order, comes from earlier functions in the same file.**
+  - The IR lists each call's constant operands last argument first; mwcc's backend then picks the load order.
+  - Compiled alone, a call `g(-20500, 86000, -15000, 92500)` always loads in argument order (`f12` to `f15`).
+    With any function defined before it in the same file, the order changes: `f12 f15 f13 f14` after
+    `int h(int x) { return x * 3; }`, `f14 f12 f13 f15` after an empty `void` function.
+  - Declarations, names and the constants' values change nothing. The shape of the earlier code does, and the
+    effect behaves like a running maximum: repeats and order of the earlier functions do not matter.
+  - So the order depends on compiler state left by the earlier functions of the source file.
+    `build/_w/t16/toy.py` reproduces all of this.
+  - In main, 61 functions show out-of-order float argument loads (`build/_w/t16/scanorder.py`). The 8 already
+    matched are all `asm void` blocks; none has been matched from C.
+  - Compiling func_0014AE60 after its 21 matched neighbours in one file (enSetTransForward .. func_0014AE00;
+    `build/_w/t16/mktu.py`) changes its order but gets 7 of 19 calls right. The unmatched earlier en_common.c
+    functions (from 0x144790) are missing from that test.
+  - Side result: those 21 neighbours all still match when compiled together in one file.
+- **Blocker 2 (redundant `move a0`) does not depend on earlier functions** (same result with no, int, void or
+  float functions before it). It is a source-level difference not yet found.
+- **What this means for the plan:** functions with out-of-order float arguments (61 in main, many of them large)
+  can only match from C when compiled after their real preceding functions, in source-file order. A per-file
+  approach is needed: decompile a source file front to back and build it as one file. tools/link.py already
+  links such files (part 10). The other large functions stay individually workable.
