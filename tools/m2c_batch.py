@@ -145,9 +145,24 @@ def run_m2c(a, tmp, extra=()):
 def variants(a):
     """m2c option sets that change the shape of the C it emits (conditions, variable reuse, gotos)."""
     v = [[]]
-    if "--variants" not in sys.argv and "--ctx" not in sys.argv:
+    if "--variants" not in sys.argv and "--ctx" not in sys.argv and "--file-ctx" not in sys.argv:
         return v
     regs = sorted(set(re.findall(r"\$(s[0-7])\b", asm_of(a))))
+    if "--file-ctx" in sys.argv:
+        # types proven by the matched functions of the same original file (tools/file_ctx.py), then the global one
+        import file_ctx
+        fc = file_ctx.build(a)
+        v = [[], ["--context", "build/m2c_ctx.h"]]
+        if fc:
+            p = Path("build/file_ctx") / ("func_%s.h" % a)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            # the s8..f64 typedefs and m2c's own M2C_UNK types (matched drafts use them); the compile gets these from
+            # PRELUDE instead, so they stay out of FILE_CTX
+            p.write_text("\n".join(_ctx.read_text().split("\n")[:3]) + "\ntypedef s32 M2C_UNK; typedef s8 M2C_UNK8; "
+                         "typedef s16 M2C_UNK16; typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;\n" + fc)
+            FILE_CTX[a] = fc
+            v.insert(0, ["--context", str(p)])
+        return v
     if "--ctx" in sys.argv:
         return [[], ["--context", "build/m2c_ctx.h"]]
     v += [["--no-andor"], ["--gotos-only"]]
@@ -178,9 +193,14 @@ def frame_size(a):
 
 # for compiling, prototypes lose their parameter lists unless a float is involved: m2c's argument types are guesses
 # (an int where the callee takes a pointer), and mwcc rejects those conversions in C; the call code is the same
-CTX_C = re.sub(r"^(?!extern)([^\n(]*\bfunc_[0-9A-F]{8})\(([^)\n]*)\);$",
-               lambda m: m.group(0) if re.search(r"float|double|f32|f64", m.group(0)) else m.group(1) + "();",
-               CTX, flags=re.M)
+def ctx_c(ctx):
+    return re.sub(r"^(?!extern)([^\n(]*\bfunc_[0-9A-F]{8})\(([^)\n]*)\);$",
+                  lambda m: m.group(0) if re.search(r"float|double|f32|f64", m.group(0)) else m.group(1) + "();",
+                  ctx, flags=re.M)
+
+
+CTX_C = ctx_c(CTX)
+FILE_CTX = {}  # address -> per-file context text (--file-ctx)
 
 
 ERR = re.compile(r"#\s+(\d+): .*\n#\s+Error:[\s^]*\n#\s+(.*(?:\n#\s{3,}(?!\d+:).*)*)")
@@ -427,7 +447,7 @@ def main():
         for extra in variants(a):
             o_ = run_m2c(a, tmp, extra)
             if o_ and o_ not in [x for x, _ in outs]:
-                outs.append((o_, "--context" in extra))
+                outs.append((o_, extra[extra.index("--context") + 1] if "--context" in extra else None))
         if not outs:
             print(a, "m2c-fail", flush=True)
             continue
@@ -440,7 +460,7 @@ def main():
                 text = clean(c, fr, wd)
                 if ctx:
                     # m2c leaves out declarations it found in the context, so the compile needs them
-                    text = PRELUDE + CTX_C + text[len(PRELUDE):]
+                    text = PRELUDE + (CTX_C if ctx == "build/m2c_ctx.h" else ctx_c(FILE_CTX[a])) + text[len(PRELUDE):]
                 if MWCC:
                     text = mw_fix(m2c_fixc.fix(text, asm_of(a)), tmp)
                 last = text
