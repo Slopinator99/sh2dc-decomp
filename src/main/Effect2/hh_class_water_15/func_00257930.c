@@ -1,0 +1,218 @@
+/* CFLAGS: -O2,p */
+/* HH_Class_Water_15 (src/Effect2/hh_class_water_15.c, beta debug symbols, exact) */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
+typedef float f32; typedef double f64;
+#define NULL ((void *)0)
+
+typedef struct Object_DataBlock_Header {
+    u32 Enable;
+    struct Object_DataBlock_Header *pNext;
+    u32 pad[2];
+} Object_DataBlock_Header;
+
+typedef struct Wave_Element {
+    u32 Enable;
+    u32 Area;
+    u32 Attribute;
+    u32 Wave_Origin;
+    u32 Post_History[2][4];
+    f32 Power;
+    u32 Impact_Grid_Index[2];
+    f32 Max_Distance0;
+    f32 Lost_Time;
+    f32 Timer;
+    f32 Arrival;
+    f32 Omega;
+    f32 Verocity;
+} Wave_Element;
+
+typedef struct WaveArea_Infomeation {
+    f32 World_Location[4];
+    f32 Grid_WH[4];
+    u32 Grid_Index[2];
+    u32 *pViewArea_List;
+    u32 ViewArea_List_Max;
+    f32 *pGrid_Y_Value;
+    f32 Specular_BaseRGBA[4] __attribute__((aligned(16)));
+    f32 Ambient0_BaseRGBA[4];
+    f32 Ambient1_BaseRGBA[4];
+    f32 Light_BaseRGBA[4];
+    f32 *pST_Defference;
+} WaveArea_Infomeation;
+
+typedef struct ImpactQueue_ElementOption {
+    f32 Vector[4][2];
+    f32 Float_Value[2];
+    s32 Int_Value[2];
+} ImpactQueue_ElementOption;
+
+typedef struct ImpactQueue_Element {
+    u32 Class_Descriptor;
+    u32 hInstance;
+    u32 *pResultHandle_Address;
+    u32 Reserved[1];
+    ImpactQueue_ElementOption Option;
+} ImpactQueue_Element;
+
+typedef struct HH_Object_Water_15 {
+    Object_DataBlock_Header Header;
+    u8 Step;
+    u8 Motion_Step;
+    f32 Timer;
+    f32 ST_Defference[4] __attribute__((aligned(16)));
+    Wave_Element Wave_Info[20];
+    f32 Area00_Grid_Y_Value[261];
+    f32 Area01_Grid_Y_Value[477];
+    f32 Area02_Grid_Y_Value[273];
+    f32 Area03_Grid_Y_Value[136];
+    f32 *pArea_Grid_Y_Value_Table[4];
+    f32 Area_WavePostTime[4];
+    u32 Area_Enable_Table[4];
+} HH_Object_Water_15;
+
+extern WaveArea_Infomeation D_0039C220[4];
+extern u8 D_0039C460[], D_0039C490[], D_0039C4C0[];
+extern f32 D_0039C5A0, D_0039C5A8, D_0039C5B8, D_0039C5C0, D_0039C5C8, D_0039C5D0, D_0039C5D8;
+extern f32 D_0039C5E0, D_0039C5E8, D_0039C5F0, D_0039C5F8, D_0039C600, D_0039C608;
+extern f32 D_0039C5B0, D_011F6740;
+
+void func_0025A530(WaveArea_Infomeation *, Wave_Element *, u32, u32);
+void func_0025A550(void *);
+s32 func_0025A570(f32 *, WaveArea_Infomeation *, u32);
+void func_0025A590(Wave_Element *, u32, Wave_Element *);
+void func_0025A5B0(Wave_Element *, u32);
+void func_0025A640(u32 *, u32);
+void func_0025A660(u32 *, WaveArea_Infomeation *, u32, s32);
+void func_0025B8F0(f32 *);
+f32 func_0025CFB0(f32);
+f32 func_0025D030(f32);
+void func_00256C50(HH_Object_Water_15 *);
+u32 func_00256CD0(HH_Object_Water_15 *, ImpactQueue_Element *);
+void func_00256DA0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
+u32 func_00256FB0(HH_Object_Water_15 *, f32 *, f32 *, u32, u32);
+s32 func_0029A248(void);
+u32 func_0025B9F0(void);
+u32 func_0025BA10(void);
+f32 func_002A48A8(f32, f32);
+
+u32 func_00257930(void *pBlock, ImpactQueue_Element *pElement) {
+    u32 result = 1;
+    HH_Object_Water_15 *pThis = pBlock;
+    f32 pos[4];
+    f32 rad;
+    f32 rad_omega;
+    s32 area;
+    u32 i;
+
+    switch (pThis->Step) {
+    case 0:
+        func_00256CD0(pThis, pElement);
+        pThis->Step = 1;
+        break;
+    case 1:
+        func_00256C50(pThis);
+        rad_omega = 0.017453292f * D_0039C5A0 * pThis->Timer;
+        if (rad_omega > 0.0f) {
+            rad = func_002A48A8(rad_omega, 6.2831855f);
+            if (rad > 3.1415927f) {
+                rad -= 6.2831855f;
+            }
+        } else {
+            rad = func_002A48A8(rad_omega, -6.2831855f);
+            if (rad < -3.1415927f) {
+                rad += 6.2831855f;
+            }
+        }
+        pThis->ST_Defference[0] = D_0039C5B0 + (D_011F6740 + D_0039C5A8 * func_0025D030(rad)) / 512.0f;
+        pThis->ST_Defference[1] = D_0039C5B0 + (D_011F6740 + D_0039C5A8 * func_0025CFB0(rad)) / 512.0f;
+        func_0025B8F0(pos);
+        area = func_0025A570(pos, D_0039C220, 4);
+        func_0025A640(pThis->Area_Enable_Table, 4);
+        if (area != -1) {
+            func_0025A660(pThis->Area_Enable_Table, D_0039C220, 4, area);
+        }
+        if (pElement->Option.Int_Value[0] != 0) {
+            area = func_0025A570(pElement->Option.Vector[0], D_0039C220, 4);
+            if (area != -1) {
+                Wave_Element wave_element;
+                u32 x;
+                u32 z;
+                func_00256DA0(pElement, &D_0039C220[area], &x, &z);
+                wave_element.Enable = 1;
+                wave_element.Area = area;
+                wave_element.Impact_Grid_Index[0] = x;
+                wave_element.Impact_Grid_Index[1] = z;
+                wave_element.Max_Distance0 = D_0039C5B8;
+                wave_element.Lost_Time = D_0039C5C0;
+                wave_element.Arrival = D_0039C5C8;
+                wave_element.Omega = 0.017453292f * D_0039C5D0;
+                wave_element.Verocity = D_0039C5D8;
+                wave_element.Timer = 0.0f;
+                func_0025A590(pThis->Wave_Info, 20, &wave_element);
+            }
+            pElement->Option.Int_Value[0] = 0;
+        }
+        for (i = 0; i < 4; i++) {
+            if (pThis->Area_Enable_Table[i] != 0 && pThis->Timer - pThis->Area_WavePostTime[i] > D_0039C5E0) {
+                WaveArea_Infomeation *pInfo = &D_0039C220[i];
+                Wave_Element wave_element;
+                u32 x;
+                u32 z;
+                x = func_0029A248() % pInfo->Grid_Index[0];
+                z = func_0029A248() % pInfo->Grid_Index[1];
+                if (func_0029A248() % 3) {
+                    if (func_0029A248() % 3) {
+                        z = 0;
+                    } else {
+                        z = pInfo->Grid_Index[1] - 1;
+                    }
+                } else {
+                    if (func_0029A248() % 3) {
+                        x = 0;
+                    } else {
+                        x = pInfo->Grid_Index[0] - 1;
+                    }
+                }
+                wave_element.Enable = 1;
+                wave_element.Area = i;
+                wave_element.Impact_Grid_Index[0] = x;
+                wave_element.Impact_Grid_Index[1] = z;
+                wave_element.Max_Distance0 = D_0039C5E8;
+                wave_element.Lost_Time = D_0039C5F0;
+                wave_element.Arrival = D_0039C5F8;
+                wave_element.Omega = 0.017453292f * D_0039C600;
+                wave_element.Verocity = D_0039C608;
+                wave_element.Timer = 0.0f;
+                func_0025A590(pThis->Wave_Info, 20, &wave_element);
+                pThis->Area_WavePostTime[i] = pThis->Timer;
+            }
+        }
+        func_0025B9F0();
+        for (i = 0; i < 4; i++) {
+            if (pThis->Area_Enable_Table[i] != 0) {
+                func_0025A530(&D_0039C220[i], pThis->Wave_Info, 20, i);
+            }
+        }
+        func_0025A550(D_0039C460);
+        func_0025A550(D_0039C490);
+        func_0025A550(D_0039C4C0);
+        for (i = 0; i < 4; i++) {
+            if (pThis->Area_Enable_Table[i] != 0) {
+                WaveArea_Infomeation *pArea_Info = &D_0039C220[i];
+                func_00256FB0(pThis, pThis->pArea_Grid_Y_Value_Table[i], pArea_Info->World_Location,
+                              pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
+            }
+        }
+        func_0025A5B0(pThis->Wave_Info, 20);
+        func_0025BA10();
+        pThis->Timer += 0.033333335f;
+        break;
+    case 2:
+    default:
+        pThis->Header.Enable = 0;
+        result = 0;
+        break;
+    }
+    return result;
+}
