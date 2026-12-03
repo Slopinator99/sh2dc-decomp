@@ -145,6 +145,7 @@ def main():
         assemble(src, ROOT / "build/ntsc-u/asmobj" / (src.stem + ".o"))
     matched = {}
     rodata_mark = {}
+    data_mark = {}
     sys.path.insert(0, str(ROOT / "tools"))
     import srcpaths
     src_of = srcpaths.matched()  # scans src/main; computed once (it took ~1.5 s per call)
@@ -157,6 +158,11 @@ def main():
         m = re.search(r"/\* RODATA: (0x[0-9A-Fa-f]+) \*/", c.read_text(encoding="utf-8", errors="replace")[:4096])
         if m:
             rodata_mark[int(c.stem[5:], 16)] = int(m.group(1), 16)
+        # mwcc objects with their own .data (the 16-byte templates of local array initializers with a non-constant
+        # element) name where it sits in the original .data; it is placed NOLOAD there like the .rodata above
+        m = re.search(r"/\* DATA: (0x[0-9A-Fa-f]+) \*/", c.read_text(encoding="utf-8", errors="replace")[:4096])
+        if m:
+            data_mark[int(c.stem[5:], 16)] = int(m.group(1), 16)
 
     # A C file may define several functions: a caller plus the `static` helpers it calls (the original compiler only
     # keeps caller-saved registers live across a call when the callee is static in the same file). Such an object is
@@ -217,7 +223,7 @@ def main():
         elif l.startswith("endlabel "):
             ends.setdefault(l[9:], i)
     cut = {}  # start line index -> end line index (inclusive)
-    defsyms, rodata_at = [], []
+    defsyms, rodata_at, data_at = [], [], []
     for addr, (name, _) in matched.items():
         s, e = starts.get(name), ends.get(name)
         if s is None or e is None:
@@ -241,6 +247,8 @@ def main():
                 rodata_at.append((tables[0] - jtbl_offset(obj), obj))
         elif addr in rodata_mark:
             rodata_at.append((rodata_mark[addr], matched[addr][1]))
+        if addr in data_mark:
+            data_at.append((data_mark[addr], matched[addr][1]))
         cut[s] = (e, name)
 
     # build chunks of the remaining asm
@@ -304,6 +312,8 @@ def main():
     script = pat.sub(lambda m: sections, base)
     jt = "".join(f"    .jt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}({sec}) }}\n"
                  for n, (addr, obj, sec) in enumerate(rodata_at))
+    jt += "".join(f"    .dt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}(.data) }}\n"
+                  for n, (addr, obj) in enumerate(data_at))
     script = script.replace("/DISCARD/ : {", jt + "    /DISCARD/ : {", 1)
     script = script.replace("/DISCARD/ : {", "/DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel.dyn) *(.rel.text) *(.symtab)", 1) \
         if "*(.debug*)" not in script else script
@@ -340,8 +350,8 @@ def main():
          "-T", ROOT / "config/ntsc-u/manual_syms.txt",
          "-T", ROOT / "config/ntsc-u/undefined_funcs_auto.txt", *defsyms,
          # the NOLOAD jump-table copies overlap .rodata_all on purpose; code overlaps are checked below instead
-         *(["--no-check-sections"] if rodata_at else []), "-o", elf])
-    if rodata_at:
+         *(["--no-check-sections"] if rodata_at or data_at else []), "-o", elf])
+    if rodata_at or data_at:
         r = subprocess.run([f"{BIN}-objdump", "-h", elf], capture_output=True, text=True)
         spans = sorted((int(m.group(2), 16), int(m.group(2), 16) + int(m.group(1), 16), m.group(0).split()[1])
                        for m in re.finditer(r"^\s*\d+ (?:\.t_\d+|\.text\S*)\s+([0-9a-f]+)\s+([0-9a-f]+)", r.stdout, re.M))
