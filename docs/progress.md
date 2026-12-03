@@ -2480,3 +2480,13 @@ predecessors of its overlay, in address order and in one file.
   - **The retail layout can differ from the beta dump:** water_13's grid is 925 floats in retail, 377 in the beta.
     Take sizes from the asm offsets when they disagree.
   - Not done: the water_00/02/10/14/30/80/90 dispatchers. They are 250+ diff lines from water_03 or water_01.
+- **Sweep afterwards (same day), +1:**
+  - The twin rescan (`near.py`) found func_002552E0, a dispatcher twin of func_00252DF0. It matches with the beta's
+    377-float water_13 grid, so it is probably the real HH_Class_Water_13. The name map's `align` guess at
+    0x252DF0 (925 floats) is then likely another file's dispatcher.
+  - The whole-file sweep (`wfsweep.py`) compiled every parked draft after its matched predecessors from the same
+    original source file, in one TU with per-file `#pragma optimization_level`:
+    - 69 drafts compiled. **Every one scored exactly the same as alone** (the best ones are 1-4 words off).
+    - 59 were skipped for other flags, 23 combined files failed to compile, and 32 drafts didn't compile alone.
+    - So outside the float-argument-order cases, predecessors don't change the codegen. The remaining diffs are
+      register picks.
