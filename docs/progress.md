@@ -2439,3 +2439,44 @@ predecessors of its overlay, in address order and in one file.
 - **Conclusion.** The float-load order depends on the functions earlier in the file. The a0/a1-vs-a2 register pick
   in these loops does not depend on them: it is set inside the function. The part 7 explanation still stands:
   a0/a1 are held by code that isn't visible in the final output. Keep all four in asm.
+
+### Effect2 near-twins and the HH_Class_Water dispatchers (2026-12-03): 3529 -> 3545
+
+16 functions, one commit each, all proven by `make link`. Scratch (git-ignored): `build/_w/t17/`.
+
+- **Finding the candidates.** `near.py` compares every unmatched main function with every matched C function, on
+  normalized instructions (symbols and immediates masked, same length within 10%). `byname.py` pairs unmatched
+  Effect2 functions with matched ones of the same generic name.
+  - Functions inside a whole-file install don't get their own file, and many have real names. Both scans must count
+    them as matched (`defs.py` parses every definition and maps real names to addresses through the name map), or
+    they are reported again.
+  - `tools/dedupe.py` has the same blind spot: on this tree its `--install` re-creates single-function files for
+    functions already matched inside whole files, and deletes their drafts. Only install what you have checked.
+- **Small ports:**
+  - water_00 Specular_Calculator: the water_03 source with 0.939692f.
+  - HH_ClassWrapper_SpecularRatio0_Calculator: the water Specular source with the threshold as a 4th (float)
+    argument.
+  - HH_ClassWrapper_SpotLight_ColorRatio_Calculator: written new. `1.0f - dist / range` has to be its own local
+    for the final multiply to use a separate register.
+  - dust_00 Object_Draw: the water_20 source with `+= 12.0f` and dust colours `{80, 93, 70}`.
+  - The water_20 and blood_03 HH_Class_Prefix functions: the smoke_00 source with other GS register values.
+- **`DATA:` templates are not checked by the link.** The `.data` template a `/* DATA: */` file places is NOLOAD, so
+  `make link` passes even when its constants are wrong. The dust port first kept water_20's `{240, 255, 230}` with a
+  byte-identical link. `build/_w/t17/datachk.sh` compares every DATA-marked file's template with the ROM bytes at its
+  address. All of today's DATA-marked files pass.
+- **HH_Class_Water_NN dispatchers (0x600+ each), 11 matched:**
+  - water_03 was written by hand from the beta types. The m2c draft was 371 words off. Two things fixed most of it:
+    - `ST_Defference` and `Specular_BaseRGBA` need 16-byte alignment. With it, `WaveArea_Infomeation` is 0x90 bytes
+      and the object's grids start at 0x30.
+    - `rad_omega` must be its own local; `result` is declared before `pThis`.
+  - `wgen.py` adapts the water_03 source to another file. It reads the area count, wave count and grid arrays from
+    that file's dump struct, and the `func_0025A550` (GridLink update) arguments from the function's asm.
+    water_04/06/07/08/09 match as they are.
+  - Variants:
+    - water_15 adds the debug `HH_DBG_Wrapper_T0_COUNT_Get` / `_Delta` calls (results unused).
+    - water_12/13 use the element's position instead of the camera, plus `else Area_Enable_Table[0] = 1`.
+    - water_01 enables areas 1-3 when the camera is outside every area, and its random waves have no
+      enable check or edge snapping.
+  - **The retail layout can differ from the beta dump:** water_13's grid is 925 floats in retail, 377 in the beta.
+    Take sizes from the asm offsets when they disagree.
+  - Not done: the water_00/02/10/14/30/80/90 dispatchers. They are 250+ diff lines from water_03 or water_01.
