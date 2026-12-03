@@ -2538,3 +2538,39 @@ All seven dispatchers that were left are matched now (water_00/02/10/14/30/80/90
   - It computes the edge-snapping random calls, but the impact point is always (Grid_Index[0] / 2, Grid_Index[1] - 1).
     Only the `rand()` calls survive in the asm.
   - The area is turned off when camera z < -4000 or x < -20200, unless flag bit 10 is set.
+
+### sibport.py: porting from matched siblings (2026-12-03): 3553 -> 3554
+
+`tools/sibport.py` automates the port that matched the water dispatchers by hand. Run it in WSL from the repo root:
+
+```
+python3 tools/sibport.py TARGET [SOURCE]           # one function; SOURCE defaults to the closest matched sibling
+python3 tools/sibport.py --batch [--min 0.85]      # every unmatched main function -> build/sibport/results.tsv
+```
+
+- **How it works:**
+  1. Align the two instruction sequences (mnemonics).
+  2. Map symbols by vote over aligned pairs, one to one. Symbols the C reaches through a base (`D_X[i]`, struct
+     fields) are mapped through the nearest mapped neighbour.
+  3. Rewrite the source, then search edits taken from the aligned differences. It keeps the best edit of each round.
+     - Integer constants: everywhere, only in the body, only in the object's array sizes, or one occurrence at a time.
+     - Negated constants (`x - 0x1324` compiles to `addiu x, -0x1324`).
+     - Float constants.
+     - Array sizes from struct offset deltas. These are recomputed from our own object each round, and a large shrink
+       is spread over a run of arrays.
+     - Deleting a surplus call, or copying a call with the next unused target symbol.
+- **Scoring:** masked words plus relocation mismatches, compared by address (symbol + addend). A wrong symbol
+  therefore costs points. Without that, the search deleted the wrong GridLink calls and still scored 0 words.
+- **Validation on known pairs:**
+  - Three of four already-matched dispatchers port with no manual work: func_002552E0, water_07 and water_09.
+  - water_08 from water_03 gets to 4 words (from 93).
+- **Batch results:**
+  - Only 50 unmatched functions have a single-function C sibling at similarity >= 0.85, and 99 at >= 0.75. The earlier
+    sweeps already took the plain twins.
+  - One new exact match: func_00121280, from func_00261910, with the base offset 0x1324 -> 0x1770.
+  - Closest misses:
+    - func_00161C00, func_0015C140 and func_0015E7D0 (from func_0016A370, 3-4 words): the source's M2C bitcast stands
+      where the target has a real float-to-int conversion.
+    - func_001CCBC0 and func_0021CA00 (4 words).
+- **Conclusion:** sibling porting is now cheap to run again whenever new matches create new sources. It is not the
+  main lever for what's left, though; most of the remaining functions have no close matched sibling.
