@@ -2480,6 +2480,7 @@ predecessors of its overlay, in address order and in one file.
   - **The retail layout can differ from the beta dump:** water_13's grid is 925 floats in retail, 377 in the beta.
     Take sizes from the asm offsets when they disagree.
   - Not done: the water_00/02/10/14/30/80/90 dispatchers. They are 250+ diff lines from water_03 or water_01.
+    All seven were matched later the same day (see below).
 - **Sweep afterwards (same day), +1:**
   - The twin rescan (`near.py`) found func_002552E0, a dispatcher twin of func_00252DF0. It matches with the beta's
     377-float water_13 grid, so it is probably the real HH_Class_Water_13. The name map's `align` guess at
@@ -2490,3 +2491,50 @@ predecessors of its overlay, in address order and in one file.
     - 59 were skipped for other flags, 23 combined files failed to compile, and 32 drafts didn't compile alone.
     - So outside the float-argument-order cases, predecessors don't change the codegen. The remaining diffs are
       register picks.
+
+### The remaining HH_Class_Water dispatchers (2026-12-03): 3548 -> 3553
+
+All seven dispatchers that were left are matched now (water_00/02/10/14/30/80/90), one commit each, all proven by
+`make link`. Scratch (git-ignored): `build/_w/t17/` (`mk02.py`, `mk30.py`, `mk80.py`, `mk90.py`, `w00.c`).
+
+- **Templates:** water_02 is built from the water_03 source. water_30, 80 and 90 come from water_14, which has a
+  `Location_Defference[4]` after `ST_Defference`. The impact block uses `Option.Int_Value[0]`.
+- **Retail grid sizes:** water_10 is 1421 floats in retail and 861 in the beta dump. water_02 (528), water_14 (630),
+  water_30 (320), water_80 (2025) and water_90 (1768) agree with the beta.
+- **water_00:** a small state machine (0x108) over a double-buffered grid.
+  - Step 1 flips `CurrentBuffer`, then calls the T0 get, the main update and the T0 delta.
+  - Step 2 runs the update alone. Steps 3 and up exit.
+- **water_02:** water_03 with one area. Its random waves have no enable check or edge snapping, and there is no
+  GridLink.
+  - After the wave update, a debug editor prints the selected area's `World_Location` and index on screen.
+    - Text goes through sprintf `func_0029AF08` and the print helper `func_0025B9E0(x, y, buf)`.
+    - Pad checks (`func_0025B950(1, 1, mask)`) move the area by 10 units per axis. `(1, 0, 0x1000)` resets the index.
+  - Matching needs the buffer passed as `(char *)D_011F6610`. Without the cast the address is loaded after the two
+    immediates.
+- **water_10:** water_12 with no impact block.
+  - The area is turned off when the camera is below y = -6000.
+  - Calculation and drawing share one loop.
+  - Debug flag bit 23 sends it to the exit step.
+- **water_14:** a debug-flag state machine.
+  - States: 0 → 2. In state 2, bit 22 means "go", and bit 21 also sets the start offset.
+  - `Location_Defference[1]` falls by `10.666667f / D_0039C1D8` per frame. Below 0 it sets bit 22.
+- **water_30:** the water_14 twin.
+  - State 0: if the byte `D_0123626C == 1` or flag bit 20 is set, it goes straight to the exit step. Otherwise it
+    initializes.
+  - The offset rises by `50.000004f / D_0039C938` per frame while bit 19 is set. Above 1700 it sets bit 20, which
+    ends the object.
+- **water_80:**
+  - There is no ST animation.
+  - Initializing sets `Timer = 8.0f`, unless flag bit 13 sends it straight to the exit step.
+  - The area is turned off when the camera z is above -12100.
+  - Each burst picks spawn points on three edges and skips one at random. Each wave copies one of three templates
+    from `D_003AA0B0`.
+    - The degree-to-radian step must go through a temporary: `degree = Omega; Omega = 0.017453292f * degree`.
+    - Its `rand() % 3` is unsigned (`divu`), while water_90's is signed. The `func_0029A248` prototype differs per file.
+  - `Location_Defference` follows the camera, offset by 3500 in y and -6750 in x/z. The y offset comes from a different
+    global depending on debug flags.
+- **water_90:**
+  - `D_003AA3E8` gates the grid init, the random waves and the area calculation.
+  - It computes the edge-snapping random calls, but the impact point is always (Grid_Index[0] / 2, Grid_Index[1] - 1).
+    Only the `rand()` calls survive in the asm.
+  - The area is turned off when camera z < -4000 or x < -20200, unless flag bit 10 is set.
