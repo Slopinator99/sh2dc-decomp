@@ -2316,3 +2316,52 @@ can show whether each one is decided before or after the backend, which tells wh
   can only match from C when compiled after their real preceding functions, in source-file order. A per-file
   approach is needed: decompile a source file front to back and build it as one file. tools/link.py already
   links such files (part 10). The other large functions stay individually workable.
+
+### Float-constant argument order: hh_class_water_80 Object_Draw (2026-12-03), negative result
+
+Test of "compile the function inside its whole source file, in address order". Of the 53 unmatched functions with
+out-of-order float argument loads (`build/_w/t16/scanorder.py`, grouped by source file with `groupsrc.py`), the
+cleanest case is func_0028D2E0 (Object_Draw, 0x81C) in hh_class_water_80.c: its only predecessors in the file,
+Grid_Work_Initialize and Object_Initialize, are both matched (retail has nothing else of that file before it).
+
+- **Reached 3 words.** Written by hand (the m2c draft scored 821) in the shape the beta DWARF dump gives for this
+  function (`build/refs/Silent-Hill/.../src/Effect2/hh_class_water_80.c`: locals, scopes, statics). Parked as
+  `src/nonmatching/func_0028D2E0.c`. The one difference: the first `func_002BE198(Rgba, Rgba, 0.0f, 255.0f)` loads
+  `f13` before `f12` in the original; ours loads `f12` first. The identical call in the second block is `f12` first
+  in both.
+- **Source forms that mattered (all byte-identical apart from that call):**
+  - `float[4]` locals as in the dump, in dump order reversed (the dump lists each scope last-declared first). This
+    fixed an s2/s5 swap.
+  - Non-constant array initializers `{300.0f, 0.0f, ty = 300.0f * z_index, 1.0f}` and `{..., ty, ...}`, for "copy
+    the template with lq/sq, then store one element" plus a value reused from f2.
+  - `Grid_Vertex2[0] = 300.0f * (k = (x_index + 1) % x_grid_max)`: with `k` assigned on its own line, the 300.0f
+    load is hoisted above the u32-to-float conversion.
+  - `fog_col_f = A() + stq[2] * B(); ... Clamp(fog_col_f * fog_ratio_f, 0.0f, 255.0f)`, for the multiply operand order.
+  - No `asm { nop }`: the four stray nops in this function (after the memcpy call, at both if/else joins, after
+    `z_index++`) come out by themselves once the rest is right. Before that, `asm { nop }` seemed to be needed.
+  - The initializers emit five 16-byte `.data` templates (the original's D_003AA210..D_003AA250). tools/link.py
+    cannot place an object's `.data` yet. A `/* DATA: 0x... */` mark placed NOLOAD over the asm data, like the
+    jump-table copies, would do it (drafted, not committed). Struct copies from `extern V` blocks instead change
+    the argument setup order (19 words).
+- **The order does not follow the predecessors here.** Compiled alone, after the real two predecessors, after
+  either one, after toy functions: always the same order. 3000 extra prototypes, 500 structs or externs, unused
+  locals (the dump's names), prototype and constant spellings, code-neutral rewrites: no change. File path and
+  environment size: no change (so it is not host heap layout). The IR (`tools/mwcc_irdump.py`) of both calls is
+  identical, `Funccall(Rgba, Rgba, 0, 255)`, so the backend decides.
+- **It is chaotic compiler state.** Large earlier functions (a copy of Object_Draw, two copies, a doubled body)
+  flip different calls each time. A dead `dd = 255.0f;` at the top of the x loop flips every 0/255 call, but only
+  together with one more unused local declaration; either alone changes nothing. No found combination flips only
+  the first call.
+- **Searches:** `tools/permute.py` (2 x 1500 iterations) and `build/_w/t16/rsearch.py` (random combinations of
+  code-neutral edits, unused locals and dead constant stores; 2 pools x 6 workers x 400) did not get below 3 words.
+- **Conclusion:** compiling a function after its real predecessors is necessary for some of these functions
+  (func_0014AE60 changed), but not sufficient. For Object_Draw the predecessors do nothing, and the order depends on
+  backend state that this function's own source sets in a way not yet understood. Matching these 53 functions from
+  C would need that mechanism found (in the mwccps2 backend's scheduler or constant materialization, which has no
+  dumper) or a source that reproduces it by luck. Until then: leave them, or match them as `asm` blocks as was
+  done for the 8 matched ones.
+- Sibling Object_Draw functions (water_00..15, 30, 90): water_01/02/03/04/06/08/09/15 have no out-of-order loads
+  and share this template with small differences. Matching one of them from this draft is the cheaper next step.
+  water_90 (same out-of-order pattern) differs by about 30 instructions.
+- Scratch: `build/_w/t16/w80/` (versions od_*.c, variant sets v*.py, `vrun.py` prints each call's load order,
+  `fdiff.py` gives a normalized diff with zero runs shown).
