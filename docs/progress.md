@@ -2365,3 +2365,41 @@ Grid_Work_Initialize and Object_Initialize, are both matched (retail has nothing
   water_90 (same out-of-order pattern) differs by about 30 instructions.
 - Scratch: `build/_w/t16/w80/` (versions od_*.c, variant sets v*.py, `vrun.py` prints each call's load order,
   `fdiff.py` gives a normalized diff with zero runs shown).
+
+### Object_Draw siblings in hh_class_water_* (2026-12-03): 42 functions, and a positive float-order result
+
+Follow-up to the water_80 negative result above. +42 matched functions (main 3487 -> 3529, code bytes 30.9% ->
+32.8%).
+
+- `tools/link.py` has a `/* DATA: 0x... */` mark next to `RODATA`: an mwcc object's own `.data` (the 16-byte
+  templates of local array initializers with a non-constant element) is placed NOLOAD at that address.
+- water_20 Object_Draw (0x2F8): `Base_Rgba` is `f32 Base_Rgba[4] = { 240.0f, 255.0f, 230.0f, pThis->Alpha }` in an
+  inner block that also declares the later locals (the dump lists one flat scope, but the stack layout and the
+  copy-after-calls show the block). The prototype `func_002BE198(f32 *, f32 *, f32, f32)` (not `void *`) fixes
+  where `a0/a1` are set relative to the float constants.
+- One source matches 13 of the 0x860/0x870 Object_Draws (water_01's draft, ported by renaming symbols position by
+  position, `build/_w/t16/w01/port.py`): water_01/04/06/08/09 as they are; water_02 with a 100.0f grid; water_03
+  with indexed packet stores and one `+= 12`; water_07 with the clamp limits 1.0/255.0 read from data; water_15 and
+  11..14 with a fixed light direction (`dir = {0.7768225, 0.2888876, 0.559206}`, then `* -1`) and
+  `func_002BDC20(dir, n0)` instead of `func_0025B4E0`. `far_z`/`cos_theta` must be declared cos_theta first.
+- **Float-argument order, positive case.** water_11/13/14 (and the unnamed file at 0x255910) load the second
+  `func_0025B3D0(x, 0.0f, 1.0f)` as f14 before f13. Compiled alone the same source loads f13 first (3 words off),
+  as water_15 does in the original. Compiled after the five real predecessors (Grid_Work_Initialize,
+  Object_Initialize, CurrentPosition_AreaIndex_Calculator, Specular_Calculator, SpecularRGBA_Calculator) it matches
+  exactly. With one predecessor still wrong (Specular_Calculator 18 words off), a *different* call flipped instead.
+  So the order is compiler state set by the earlier functions of the file: it can be reproduced, but only when every
+  predecessor is byte-exact. These four files are installed whole (`hh_class_water_11/func_002521C0.c`,
+  `hh_class_water_14/func_00253420.c`, `hh_class_water_13/func_002546B0.c`, `src/main/func_00255910.c`), replacing
+  the single-function files they absorbed. For water_80 the predecessors were already exact, so its Object_Draw
+  source must still differ somewhere that the 3-word diff doesn't show.
+- The name map files 0x2536D0 under water_12 and 0x255BE0 under water_14 by guess (`align`). Here they are grouped by
+  address instead: in each case the helpers the function calls sit right before it.
+- Helpers: CurrentPosition_AreaIndex_Calculator and Specular_Calculator now match in water_01..09, 15 and 30
+  (20 functions, one file each). The grid step is 100, 150 or 200 depending on the file. In the 0x128 versions,
+  Specular's threshold is a global. In the 0x13C versions it is a literal (0.906307f, or 0.939692f in water_06/07),
+  and the compiler folds `1.0f - threshold`. The final `* 1.0f` survives only when the 1.0f is a local
+  (`f32 s = 1.0f; ... return r * s;`).
+- Not done: water_00/30/90 and water_80 Object_Draw (out-of-order loads; water_30 now has its CurrentPosition and
+  Specular helpers matched, so a whole-file try is next), water_pool_00 Object_Draw (inline GIF register packing).
+- Scratch: `build/_w/t16/w20/` (water_20), `w01/` (sibling port scripts), `w11/` (whole-file TUs; `port2.py` maps
+  a whole file's symbols function by function).
