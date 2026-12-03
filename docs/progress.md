@@ -2403,3 +2403,39 @@ Follow-up to the water_80 negative result above. +42 matched functions (main 348
   Specular helpers matched, so a whole-file try is next), water_pool_00 Object_Draw (inline GIF register packing).
 - Scratch: `build/_w/t16/w20/` (water_20), `w01/` (sibling port scripts), `w11/` (whole-file TUs; `port2.py` maps
   a whole file's symbols function by function).
+
+### Overlays 714/718: whole-file test of the last four (2026-12-03), negative
+
+No new matches. The four overlay functions left are still assembly: gx_thv 01F25D40, gx_tww 01F29FD0 and 01F2A380,
+and gy_dlz 01F25C70. This tests the idea from the hh_class_water section above: compile each draft after the real
+predecessors of its overlay, in address order and in one file.
+
+- **How the test file is built** (scratch `build/_w/t17/`, git-ignored):
+  - `comb.py` writes one source file from the matched `src/overlays/<ovl>/` files plus the draft.
+  - The predecessors use `-O1,p` and the drafts use `-O2,p`. `#pragma optimization_level N` switches the level
+    per function inside one file. With it, a predecessor compiles exact.
+  - Each file's declarations conflict with the others (`func_11ED60` returns `f32 *` in one and `s32` in another;
+    `D_1137800` is `s32` in one and `u32` in another; `Q16` is a typedef in several). So each block renames its
+    external symbols with `#define X X__bN` / `#undef X`. That changes only relocation names, which the scorer
+    masks.
+  - Each block resets its own `#pragma <name> on/off` lines afterwards.
+  - `ovs.py` scores each function against the overlay BIN.
+- **gx_thv 01F25D40** is the last function in its overlay. Every predecessor is exact in the combined file, and
+  the target stays at the same 3 words: the loop-4 `i*4` temp is a0 in ours and a2 in the original.
+  - Pointer locals for loop 4 (`p = v`, `q = D_01F26580`) don't help.
+  - Neither do u8 or s32 locals for the `func_1724F0` arguments, or an `nb = i` copy.
+  - The helper has to be `static`: non-static gives 17 words, `inline` 219.
+- **gy_dlz 01F25C70:** the 4 predecessors are exact, and the target stays at 2 words (a2 vs a0 on the volatile
+  `D_1137720` load). Adding the 9 functions after it doesn't change it either.
+- **gx_tww 01F29FD0:** worse in context. Alone it is 3 words off. After all 37 predecessors it is 8 off. One of
+  them, 27CE0, is 70 words off in the combined file, because its `--orig-mfc1` post-pass isn't applied there.
+  Compiled after any one of 11 single predecessors, it is 8–16 off:
+  - 25500, 297D0: 16.
+  - 26D00, 280B0, 292C0, 29BF0: 11.
+  - 26D60, 27460, 28140, 28690, 28840: 8.
+
+  The extra diffs are the f13/f14 load order and the index register. This is the same order-dependent compiler
+  state as in the hh_class_water files, but here it never improves the a2 pick. 01F2A380 stays blocked on 29FD0.
+- **Conclusion.** The float-load order depends on the functions earlier in the file. The a0/a1-vs-a2 register pick
+  in these loops does not depend on them: it is set inside the function. The part 7 explanation still stands:
+  a0/a1 are held by code that isn't visible in the final output. Keep all four in asm.
