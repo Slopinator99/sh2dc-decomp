@@ -2574,3 +2574,34 @@ python3 tools/sibport.py --batch [--min 0.85]      # every unmatched main functi
     - func_001CCBC0 and func_0021CA00 (4 words).
 - **Conclusion:** sibling porting is now cheap to run again whenever new matches create new sources. It is not the
   main lever for what's left, though; most of the remaining functions have no close matched sibling.
+
+### Per-file m2c contexts and hand-finished drafts (2026-12-04): 3554 -> 3568
+
+- **`tools/file_ctx.py` / `m2c_batch.py --file-ctx`:**
+  - Builds the m2c context for a function from the link-proven declarations of matched functions in the same original
+    source file (via `config/ntsc-u/symbol_names.txt`).
+  - The drafts it gave were closer than the parked ones. Hand-finishing the closest of them gave 14 matches in this
+    stretch (commits 03c6f2c .. 237ff99).
+- **Optimisation level is a per-file property, and drafts can carry the wrong one.**
+  - `src/Effect/ef_common.c` is -O1,p (EFCTCutEffectTask, EFCTDeleteOldTask). The -O2 draft of EFCTDeleteOldTask
+    could not be brought below 14 words.
+  - enMKN/enNSE/enPAPSetMoveCount are -O1,p `--orig-mfc1`, like their en_red/en_scu twins.
+  - Correction to the sibport section above: their 4-word gap was not the float-to-int conversion (the `trunc.w.s`
+    line in `fdiff` output is a display artefact of the `.word` in the original). It was the `shSway1f(-2.0f, 0.5f)`
+    argument order. At -O1 a local `h = 0.5f;` assigned before the call loads `$f13` first. At -O2 the local is
+    folded and the order stays `$f12`-first.
+- **Idioms confirmed:**
+  - **One reused local** gives the original's register moves:
+    - EFCTCutEffectTask: `p = head->p54; if (p) { EfctFree(p); ... } p = head->p58; ...`.
+    - EFCTDeleteOldTask: `t = list->f4; t = find(kind, t, 4); if (t) ...` keeps the result in `a1`.
+  - **A pointer to a field taken once** (`s16 *st = &t->head->state;`) gives the precomputed `addiu a1, v1, 2` and the
+    `sh zero, 0(a1)`.
+  - **A dead struct copy is kept** (shCharacterStayModelExecNthParts: `V4 save = stp->t40;` with `save` unused gives
+    the four `lwc1` + four `swc1` to the stack). A chained `x = y = z = 0.0f` stores z, y, x in that order.
+  - **Locals for a call's int result and its float argument** fix the order (enNSESoundAttackVoice:
+    `s32 n = 6.0f * r; f32 v = 1.0f; f(n + 0x2F4B, v, ...)`).
+  - **Declaration order picks float registers** (vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST).
+    - Of the 24 orders of `minx, maxx, minz, maxz`, only `maxx, maxz, minx, minz` gives the original's f2/f3/f4/f5.
+    - The clamps go into the min locals and both stores come at the end.
+  - **A loop over a two-element array** of 0x840-byte OT structs (sh2gfw_AllInit_CharacterOT) matches with
+    plain `D_004BFF10[i].field` indexing. The original's per-field `lui/addiu` pairs are the struct's member addresses.
