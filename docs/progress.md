@@ -2682,3 +2682,36 @@ python3 tools/sibport.py --batch [--min 0.85]      # every unmatched main functi
     - 002B6C38 (8).
   - `tools/permute.py`, 3000 iterations each, found nothing for 00191DE0, 00145010, 0019D2D0, 0012A300,
     002367C0 or 002A8790.
+
+### Whole-file matching: m3_play_event.c and the out-of-order float arguments
+
+- mwcc's order for loading float-constant arguments (`lui/mtc1` into f12–f15 before a `jal`) depends on two things:
+  - the source form;
+  - state left by functions compiled earlier in the same translation unit.
+- **m3_play_event.c (commit 533788d).** `src/main/Chacter/m3_play_event/func_00279170.c` now holds the front of the
+  file, PlayerNowDemoEventMode through event_jms_run (8 functions, address order per the beta symbols).
+  - event_jms_walk (func_002795A0) and event_jms_run (func_00279730) match only when both conditions hold:
+    - they are compiled after their real predecessors;
+    - the angle-limit constants are passed through locals assigned in the original's load order
+      (`hi = PI; lo = -PI; k = 12.0f; func_00113C10(p->rot, a, lo, hi, k);`).
+  - Alone, the same source is still 4 words off.
+  - Unused `static inline` functions placed in front had no effect.
+- **enIKEInitData (func_001556E0, first function of en_ike.c): parked at 9 words.**
+  - No order of the four enSetSize locals fixes it.
+  - It matches only if some compiled function precedes it in the same file, for example `f32 zz(f32 x)`.
+    An unused `static` (non-inline) function also works, but mwcc still emits it (0x24 bytes in `.text`).
+  - Per the beta map nothing in en_ike.c comes before InitData, so this would be invented code and is not installed.
+  - The same applies to the other `*InitData` functions that open their files (en_edb, en_mkn, en_oni, en_red,
+    en_scu, en_tyu).
+- **The remaining out-of-order functions are not close.**
+  - `build/_w/t17/rankfiles.py` finds files whose earlier functions are all matched. After m3_play_event, every
+    out-of-order function left in those files is still far off at its best `-O` level, per `rs_out.tsv`:
+    - en_mkn: 15A5D0, 184 words;
+    - en_nse: 15CF60, 125;
+    - en_red: 163670, 175;
+    - en_scu: 168240, 179;
+    - water_30: 258AD0, 533;
+    - water_80: 28D2E0, 485.
+  - For these, float order is not what blocks the match. File context only helps once a draft is otherwise close.
+  - enNSECtrlSleep (func_0015C740, 9 words) is the exception, but it did not match with its exact predecessors either
+    (see above).
