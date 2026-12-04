@@ -2653,3 +2653,32 @@ python3 tools/sibport.py --batch [--min 0.85]      # every unmatched main functi
     `-O1/-O2/-O3/-Os` don't change it.
   - 001E9E90/001E9EF0 (6 words at `-O3,p`). The original keeps `-1` in `a0` and returns it with `move`. mwcc
     folds a `-1` local. The `move` shape suggests gcc, but ee-gcc gives 21 words.
+- **Rescan follow-up (2026-12-04): 3575 -> 3579.**
+  - func_0020FE40 at plain `-O2,p`. Written with a typed struct, a byte table (`dp->c1 <= D_003745B0[i]`) and
+    `dp->f50 > dp->f54` for the clamp.
+    - The rescan had ranked `-O1` best only because the m2c draft's pointer casts make `-O2` cache field addresses
+      (`addiu a1, s0, 2` and stores through it).
+    - So a level suggested by `rs_out.tsv` is only a hint until the draft's casts are cleaned up.
+  - ee-gcc:
+    - func_002BA850: `{0, v}` passed as a stack struct.
+    - func_002B20C8: two `void **` out-parameters. With differently typed pointers gcc reorders the two stores.
+    - func_002BCED0: packet writer, `*p++ = (s32)x; *p = x >> 32; *pp = p + 3; ...`.
+- **Near-misses left this round:**
+  - 0012A300 Model3SkeletonStructure (6 words at `-O1,p`, register naming only).
+    The fixes so far:
+    - the byte pointer is computed before the flag test;
+    - an unsigned shift;
+    - a pointer temp `q = p + i`.
+  - 002367C0 (1 word at `-O1,p --orig-mfc1`).
+    - It takes `s16 id`, has `#pragma fast_fptosi on`, and holds 0x80 in a local `c` for `f(c, c, 0x20, c)`.
+    - The last difference is `func_00234340(id, 0x100, 0xEB, 1, 1)`: the original copies a3 into t0. Locals,
+      in-argument assignments and narrower prototypes give either `li t0,1` or the copy in the wrong direction.
+  - 00191DE0 (4 words): `s32 t = p->f[0];` loaded before the four `&= 3`. What's left is register naming in the
+    table index.
+  - ee-gcc register picks that no source form or flag changed:
+    - 002A8790 (4 words; IPU DMA setup);
+    - 002B1B88 (4; busy-wait on `D_80000000`);
+    - 002BCC30 (8; `-O3`, `-Os` and `-G8` give the same);
+    - 002B6C38 (8).
+  - `tools/permute.py`, 3000 iterations each, found nothing for 00191DE0, 00145010, 0019D2D0, 0012A300,
+    002367C0 or 002A8790.
