@@ -1,4 +1,6 @@
+/* CFLAGS: -O1,p --orig-mfc1 */
 #pragma fast_fptosi on
+/* enNSESoundAttackVoice (src/Enemy/en_nse.c, beta debug symbols, exact) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,5 +19,7 @@ void func_0014AB90(s32, f32, s32);
 f32 func_001757A0();
 
 void func_0015EA00(s8 *arg0) {
-    func_0014AB90(M2C_BITWISE(s32, (6.0f * func_001757A0())) + 0x2F4B, 1.0f, M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
+    s32 n = 6.0f * func_001757A0();
+    f32 v = 1.0f;
+    func_0014AB90(n + 0x2F4B, v, M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
 }
