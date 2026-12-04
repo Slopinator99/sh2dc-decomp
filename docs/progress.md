@@ -2605,3 +2605,51 @@ python3 tools/sibport.py --batch [--min 0.85]      # every unmatched main functi
     - The clamps go into the min locals and both stores come at the end.
   - **A loop over a two-element array** of 0x840-byte OT structs (sh2gfw_AllInit_CharacterOT) matches with
     plain `D_004BFF10[i].field` indexing. The original's per-field `lui/addiu` pairs are the struct's member addresses.
+- **en_nse.c front to back (2026-12-04):** enNSEInitData (0015C330), enNSECtrlMain (0015C5C0, a port of
+  enIKECtrlMain with a seven-entry table) and enNSECtrlAutomatic (0015C620) are matched. All three come before
+  enNSECtrlSleep (0015C740) in the file.
+  - CtrlSleep still differs by 9 words, all in the order of `enSetSize(dp, 150, 800, 750, 750)`. The original loads
+    750 into f14 first, then 150 and 800. Ours loads in argument order, as enNSEInitData and enMKNCtrlSleep do in
+    the original for the same call.
+  - Compiled after its three exact predecessors in one file, the order does not change.
+  - None of these change it either:
+    - an empty function placed before it;
+    - locals for any of the arguments;
+    - int or double literals;
+    - an early return;
+    - a switch around the call.
+  - So this one is not the predecessor effect described above. The cause is still open. Parked.
+  - None of the eight `enXXXCtrlAutomatic` twins was matched before. enNSECtrlAutomatic is now a sibport source for
+    them.
+- **Continuing (2026-12-04): 3568 -> 3575.**
+  - enNSEInitData (hand-written from the asm, matched first try), enNSECtrlMain and enNSECtrlAutomatic.
+  - enMKNCtrlAutomatic: enNSECtrlAutomatic with a 13-entry table, states 11/12 instead of 6/7, and no final `else`.
+    sibport could not get it alone (63 words), because the dropped `else` block misaligns everything after it.
+    A hand diff of the two normalised asm listings showed the four differences at once.
+  - func_002B8B28 at `-O3,p`, as the draft stood.
+  - ObjectFunction (00104DF0) at `-O1,p`. The switch value is in `a1` while `a0` still holds the object for the
+    argument-less call that follows. This only reproduces when the function has a second parameter that the state is
+    read into (`void f(s8 *obj, s32 state) { switch (state = obj->f14) ...`, written as a reused parameter).
+  - func_002B6E30 under ee-gcc. Writing the `2..3` range check as `x == 2 || x == 3` gives the original's `sltiu`.
+- **Flag rescan of all 563 unmatched drafts** (`build/_w/t17/rs1.sh`, results in `rs_out.tsv`, local).
+  - Each draft was compiled at `-O1,p`, `-O2,p`, `-O3,p`, `-O0` and the two `--orig-mfc1` variants.
+  - One draft matched as it stood (002B8B28).
+  - About 30 drafts score at least 4 words better at a level other than `-O2,p`. Among those:
+    - `-O1,p`: 00104DF0 (3), 0019D2D0 (5, was 50), 00145010 (9), 00191DE0, 0020FE40 (10, was 90), 0012A300 (12),
+      002367C0 (15);
+    - `-O3,p`: 002A9998/002A9AD8 (5), 001E9E90/001E9EF0 (6).
+  - The parked drafts' CFLAGS lines were not changed. Use `rs_out.tsv` to pick the level before working on one.
+- **ee-gcc rescan of the 99 drafts above 0x270000** (`build/_w/t17/rsg.sh`).
+  - It runs the flag sets the Makefile uses, compiling in `/tmp`: ee-gcc 2.9 is 32-bit and fails with "Value too
+    large for defined data type" on files under `/mnt/c`.
+  - One match (002B6E30). Several drafts are at 2-4 words: 002BC8F0/002BCD78, 002A5098 (already parked),
+    002A8790, 002BA850.
+- **Parked this round:**
+  - 0019D2D0 (5 words). The original stores the `10.0f` clamp through the `v1` that still holds its bit pattern,
+    and leaves a `nop`. None of five clamp forms reproduces it.
+  - 00145010 enReduceHP (1 word). `h->hp -= h->dmg; z = 0.0f; if (h->hp < z)` is closest, but it reloads `h->hp`
+    where the original compares the register.
+  - 002BC8F0/002BCD78 (2 words). gcc keeps `*a0 + a1*4` in `a1`, not `v0`. Six source forms and gcc
+    `-O1/-O2/-O3/-Os` don't change it.
+  - 001E9E90/001E9EF0 (6 words at `-O3,p`). The original keeps `-1` in `a0` and returns it with `move`. mwcc
+    folds a `-1` local. The `move` shape suggests gcc, but ee-gcc gives 21 words.
