@@ -19,8 +19,9 @@ docs/progress.md, 2026-11-26 part 5).
 
 The object stays a valid relocatable: .text is shrunk in place (other sections keep their file offsets), PC-relative
 branches inside .text are re-aimed, and relocation offsets, R_MIPS_26/R_MIPS_32 addends against .text and .text
-symbol values/sizes are shifted. Only single-function objects (or nops in the last function) are handled, because
-the padding between functions of one object comes from their alignment.
+symbol values/sizes are shifted. Each `.text` section is handled on its own (mwcc gives every function its own
+section, so a file with several functions works too); a section holding several functions is refused for nops
+before its last function, because the padding between them comes from their alignment.
 """
 import struct
 import sys
@@ -131,15 +132,19 @@ def process(data, mfc1=True, mark=False):
         secs.append(list(struct.unpack_from("<IIIIIIIIII", data, shoff + k * shentsize)))
     names = secs[shstrndx]
     name = lambda s: data[names[4] + s[0]:data.index(b"\0", names[4] + s[0])].decode()
-    texts = [k for k, s in enumerate(secs) if name(s) == ".text"]
-    if len(texts) != 1:
-        return bytes(data), 0
-    ti = texts[0]
+    # mwcc gives every function its own .text section; each is shrunk on its own
+    total = 0
+    for ti in [k for k, s in enumerate(secs) if name(s) == ".text"]:
+        total += process_section(data, secs, shoff, shentsize, ti, mfc1, mark)
+    return bytes(data), total
+
+
+def process_section(data, secs, shoff, shentsize, ti, mfc1, mark):
     t = secs[ti]
     text = data[t[4]:t[4] + t[5]]
     dels = find_nops(text, mfc1, mark)
     if not dels:
-        return bytes(data), 0
+        return 0
     ins = []
     if REALIGN:
         dels, ins = realign(text, dels)
@@ -235,7 +240,7 @@ def process(data, mfc1=True, mark=False):
     data[t[4] + len(newtext):t[4] + t[5]] = bytes(t[5] - len(newtext))
     t[5] = len(newtext)
     struct.pack_into("<IIIIIIIIII", data, shoff + ti * shentsize, *t)
-    return bytes(data), len(dels) - len(ins)
+    return len(dels) - len(ins)
 
 
 if __name__ == "__main__":
