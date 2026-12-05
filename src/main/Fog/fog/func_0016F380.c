@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -14,13 +15,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 M2C_UNK func_0016F3D0();
 M2C_UNK func_00175C40();
-extern M2C_UNK D_005B4C10;
+extern char D_005B4C10[];
 extern long long D_005BA370;
 extern s16 D_005BA3F0;
 
 void func_0016F380(void) {
-    D_005BA370 = 0;
-    asm { nop }
+    *(__int128 *)&D_005BA370 = 0;
     func_0016F3D0(D_005BA3F0);
-    func_00175C40(0x5B4C10, 0x3F800000, 0x200);
+    func_00175C40(D_005B4C10, 0x3F800000, 0x200);
 }
