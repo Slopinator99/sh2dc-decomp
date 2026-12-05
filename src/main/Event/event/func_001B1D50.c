@@ -1,3 +1,8 @@
+/* CFLAGS: -O2,p */
+/* EventListElement (static), EventExecSubFlagSet, EventExecFlag and func_001B29B0 (src/Event/event.c, beta debug
+ * symbols). EventExecSubFlagSet and EventExecFlag keep $a0/$a2 live across EventListElement calls (and reuse the
+ * $a1 = 1 they passed), which mwcc only does when the callee is a static function defined earlier in the same file.
+ * EventListElement is still called from asm and other files through the address symbols tools/link.py gives it. */
 /* EventListElement (src/Event/event.c, beta debug symbols, exact) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -13,7 +18,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 EventListElement(s8 *arg0, u32 arg1) {
+static s32 EventListElement(s8 *arg0, u32 arg1) {
     switch (arg1) {
     case 1:
         return (M2C_FIELD(arg0, s32 *, 0) >> 0x1F) & 1;
@@ -62,4 +67,80 @@ s32 EventListElement(s8 *arg0, u32 arg1) {
     default:
         return 0;
     }
+}
+M2C_UNK func_0011FF20();
+M2C_UNK func_001BE010();
+M2C_UNK func_001C4030();
+s32 func_001C42C0();
+extern s32 D_003FF780;
+extern s32 D_011376E0;
+extern s32 D_01137710;
+extern s32 D_01137718;
+extern s32 D_01137720;
+extern s32 D_01137728;
+extern s32 *D_011377A0;
+extern s32 D_011377B0[];
+extern M2C_UNK D_011C1E80;
+
+
+void EventExecSubFlagSet(s8 *e) {
+    s32 n = EventListElement(e, 3);
+
+    if (n != 0) {
+        if (EventListElement(e, 2)) {
+            if (EventListElement(e, 1)) {
+                D_011377B0[n >> 5] &= ~(1 << (n & 0x1F));
+            } else {
+                D_011377B0[n >> 5] |= 1 << (n & 0x1F);
+            }
+        }
+        n = EventListElement(e, 6);
+        if (n != 0 && EventListElement(e, 5)) {
+            if (EventListElement(e, 4)) {
+                D_011377B0[n >> 5] &= ~(1 << (n & 0x1F));
+            } else {
+                D_011377B0[n >> 5] |= 1 << (n & 0x1F);
+            }
+        }
+    }
+}
+
+s32 EventExecFlag(void) {
+    s32 e = *D_011377A0 + (D_011376E0 * 0x10);
+    s32 on = EventListElement((s8 *)e, 0xD);
+    s32 n = EventListElement((s8 *)e, 0x16);
+
+    if (on == 1) {
+        D_011377B0[n >> 5] |= 1 << (n & 0x1F);
+    } else {
+        D_011377B0[n >> 5] &= ~(1 << (n & 0x1F));
+    }
+    EventExecSubFlagSet((s8 *)e);
+    return 1;
+}
+
+s32 func_001B29B0(void) {
+    s32 *temp_v1;
+    s32 temp_s0;
+    s32 temp_v0;
+
+    if (D_01137728 == 0) {
+        temp_s0 = *D_011377A0 + (D_011376E0 * 0x10);
+        func_001C4030(&D_011C1E80, EventListElement((s8 *)temp_s0, 0x14) & 0xFFFF);
+        temp_v0 = EventListElement((s8 *)temp_s0, 0x16);
+        if (temp_v0 != 0) {
+            D_011377B0[temp_v0 >> 5] |= 1 << (temp_v0 & 0x1F);
+        }
+        EventExecSubFlagSet((s8 *)temp_s0);
+        func_0011FF20(D_003FF780, 1);
+        D_01137728 = 2;
+        D_01137720 = 0;
+        D_01137718 = 0;
+    }
+    if ((func_001C42C0() == -2) || (D_01137710 != 0)) {
+        func_001BE010();
+        func_0011FF20(D_003FF780, 0);
+        return 1;
+    }
+    return 0;
 }
