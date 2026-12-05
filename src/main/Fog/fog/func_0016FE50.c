@@ -1,5 +1,4 @@
-/* CFLAGS: -O2,p */
-/* NON_MATCHING: nop count at the loop test and the sq address register */
+/* CFLAGS: -O1,p */
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -34,10 +33,8 @@ void func_0016FE50(void) {
     while (n > 0) {
         func_0016FEF0(p++);
         n--;
-        asm { nop }
-        asm { nop }
     }
-    D_005BA3B0.q = 0;
+    *(__int128 *)&D_005BA3B0 = 0;
     D_005BA3B0.f[2] = -1.0f;
     D_005BA3C0 = func_001757A0();
     D_005BA3C4 = func_001757A0();
