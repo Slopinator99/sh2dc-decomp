@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -191,10 +192,5 @@ void func_0011B900(SubCharacter *p) {
         p->rot.z = D_003FF794;
     }
     var_f1 = p->rot.z;
-    if (!(var_f1 <= 3.1415927f)) {
-        var_f1 -= 6.2831855f;
-    } else if (var_f1 < -3.1415927f) {
-        var_f1 += 6.2831855f;
-    }
-    p->rot.z = var_f1;
+    p->rot.z = (var_f1 > 3.1415927f) ? var_f1 - 6.2831855f : ((var_f1 < -3.1415927f) ? 6.2831855f + var_f1 : var_f1);
 }
