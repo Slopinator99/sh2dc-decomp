@@ -1,4 +1,5 @@
 /* file_trans_merge_to_direct (src/Multi_thr/filesys/fcread.c, beta debug symbols, exact) */
+/* With FcFixFile, which keeps file->file in $a3 across this static helper (static-callee rule). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -105,7 +106,7 @@ typedef struct {
     char *name;
 } fcFile;
 
-s32 func_0025D770(fcFile *arg0) {
+static s32 func_0025D770(fcFile *arg0) {
     s32 r;
     fsFile *f;
 
@@ -121,4 +122,31 @@ s32 func_0025D770(fcFile *arg0) {
         r = 1;
     }
     return r;
+}
+
+void warning_no_entry(int p0);
+fsFile *fsCmdCheckFixFile(fsFile *f);
+s32 fcFixFile(fsFile *f);
+
+s32 FcFixFile(fcFile *file) {
+    fsFile *f;
+
+    if (file == 0) {
+        warning_no_entry((int)file);
+        return -1;
+    }
+    f = file->file;
+    func_0025D770(file);
+    f = fsCmdCheckFixFile(f);
+    if (D_0058B548 != 0) {
+        if (f != 0) {
+            return fcFixFile(f);
+        }
+        return -1;
+    } else {
+        if (f != 0) {
+            return fcFixFile(f);
+        }
+        return -1;
+    }
 }
