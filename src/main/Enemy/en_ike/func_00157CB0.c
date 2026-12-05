@@ -1,3 +1,4 @@
+/* CFLAGS: -O1,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -18,15 +19,10 @@ s32 enIKECheckOther2();
 
 s32 enIKECanSeePlayer(s32 arg0) {
     f32 temp_f0;
-    s32 var_v0;
 
     temp_f0 = enGetPlayerDistance();
     if ((temp_f0 < 50.0f) && (enIKECheckOther2(arg0) == 0) && (enCheckNoDamageHuman() == 0)) {
         return 2;
     }
-    var_v0 = 1;
-    if (temp_f0 <= 1000.0f) {
-        var_v0 = 0;
-    }
-    return var_v0 ^ 1;
+    return !(temp_f0 > 1000.0f);
 }
