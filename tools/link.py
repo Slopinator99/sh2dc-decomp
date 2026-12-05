@@ -333,6 +333,11 @@ def main():
                 aliases.append(f"{old} = {new};")
             else:
                 aliases.append(f"{new} = {old};")
+    # a static helper may still be called from functions of its file that are not decompiled yet (asm, by its
+    # func_XXXXXXXX name): it has no global symbol, so give that name its address; the final byte comparison
+    # checks every such call
+    for addr in sorted(static_helpers):
+        aliases.append("func_%08X = 0x%08X;" % (addr, addr))
     # libgcc helpers the compiler calls implicitly, at the game's own copies (identified by their code)
     aliases.append("__muldi3 = func_002BF9E8;")
     (OUT / "aliases.ld").write_text("\n".join(aliases) + "\n")
