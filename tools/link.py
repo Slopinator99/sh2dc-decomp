@@ -94,20 +94,30 @@ def rename_text_sections(obj, out, addrs):
 
 def merge_gapped(plan, rodata_at, gapped):
     """Join each gapped multi-function object with the asm chunks and objects between its functions (see main).
+    Gapped objects whose ranges overlap are joined into one.
 
     rodata_at entries are (address, object); the result's are (address, object, section). An object merged in keeps
     its .rodata (its jump tables) as its own section `.rodata_<n>` of the merged object, placed where it was."""
     rodata_at = [(a, o, ".rodata") for a, o in rodata_at]
-    for obj, secs in gapped.items():
+    # gapped objects whose address ranges overlap (one's functions lie between another's) are merged together
+    groups = []
+    for obj, secs in sorted(gapped.items(), key=lambda kv: kv[1][0][0]):
         lo, hi = secs[0][0], secs[-1][0]
-        sec_at = dict(secs)
+        if groups and lo <= groups[-1][1]:
+            groups[-1][1] = max(groups[-1][1], hi)
+            groups[-1][2].append(obj)
+        else:
+            groups.append([lo, hi, [obj]])
+    for lo, hi, objs in groups:
+        obj = objs[0]
+        sec_at = {(a, o): sec for o in objs for a, sec in gapped[o]}
         items = sorted((a, o) for a, o in plan if lo <= a <= hi)
         lines, inputs = [], []
         for a, o in items:
-            if o == obj:
-                lines.append(f"{o.relative_to(ROOT).as_posix()}({sec_at[a]})")
+            if o in objs:
+                lines.append(f"{o.relative_to(ROOT).as_posix()}({sec_at[(a, o)]})")
             elif o in gapped:
-                sys.exit(f"{obj}: another gapped object {o} lies between its functions")
+                sys.exit(f"{obj}: gapped object {o} lies between its functions")
             else:
                 # an asm chunk or another matched C object with a single .text
                 lines.append(f"{o.relative_to(ROOT).as_posix()}(.text)")
