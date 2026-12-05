@@ -2749,3 +2749,46 @@ python3 tools/sibport.py --batch [--min 0.85]      # every unmatched main functi
   - DSR_Header (Format at 0x10, Object_num at 0x14, objects from 0x20);
   - SequencerWork (D_00375DC8: Different_Time, Handle, EntryCount);
   - EventMessage (Handle, Type, Value).
+
+### The static-callee scan (2026-12-05): 3594 -> 3601
+
+- **The scan:** `build/_w/t21/scan.py`.
+  - Lists every unmatched main function that reads an a/t/v1/f register after a `jal` without writing it first.
+  - With `-s` it stops at labels, so loop back edges don't produce false hits.
+  - Strict run: 67 functions in 28 source files. The loose run is noisier, at 281.
+  - Almost every strict hit calls a function of the same original file. That is the static-callee rule from the
+    ds_sequencer section: mwcc keeps a caller-saved register live across a call only when the callee is a static
+    function defined earlier in the same file.
+  - The ones that call other files go to hand-written asm leaves (VU0 helpers, `0x002B2xxx`), which have their own
+    register conventions.
+- **Tooling:**
+  - `tools/link.py` gives every static helper an address symbol: `func_XXXXXXXX = 0xXXXXXXXX;`, plus its real name
+    when it has one.
+  - So a helper can become static while callers outside its file still call it. That covers asm by the
+    func_ name, and matched C of the same original file by the real name.
+  - The final byte comparison checks every such call.
+  - `tools/mwcc_post.py` (`--orig-mfc1`) now handles each `.text` section of an object, one per mwcc function, so it
+    works in multi-function files.
+- **Matched:**
+
+  | Function | Helper made static | How it matched |
+  |---|---|---|
+  | `func_00218A20` (ef_flame.c) | 002189D0, 002189F0 | Copy through `asm { lq t7; sq t7 }` |
+  | `enREDGetWalkSpeed`, `enREDGetAttackSpeed` | `enREDGetSpeed` | Need the `-O2,p --orig-mfc1` and `fast_fptosi` header. Both return the speed they store, like the en_edb twins; returning void puts it in `$f1` instead of `$f0`. |
+  | `func_00292690` | `func_00292620` | Plain C |
+  | `func_00221CE0` (chara_data_load.c) | `CharaDataUseFree` | Plain C |
+  | `EventExecFlag`, `EventExecSubFlagSet` (event.c) | `EventListElement` | In one file with the existing func_001B29B0. EventExecSubFlagSet even reuses the `a1 = 1` it passed as the constant 1 after the call. |
+
+- **Near-misses:**
+  - `func_00285680`, 4 words: a whole chain of static helpers, `00285400`, `00285470`, `002854E0` and `00285550`.
+    The only difference is the reload temp, `v1` against `v0` in the two `a->blk->...` stores. Pragmas and statement
+    forms did not change it.
+  - `func_001D0EF0`, 33 words (dbfntprint.c, static `func_001D0BF0`): register assignment of hi/lo/i. Also an
+    `lbu v0` + move to `a0` that our compile loads straight into `a0`.
+  - `func_001D0040`, 40 words (static `func_001D0030`): the GS packet writes build each value in `a0` (ours `v0`).
+    Packet macro forms tried: `*p++`, pointer-then-increment, an inline function, one shared u64 variable.
+  - `func_001CEA00`: needs `-O1,p` like its helper `func_001CE920`. With an explicit byte offset `o = i * 4` it is
+    down to 14 words: a register rotation (o in `t1`, value in `t0`), and the original folds the `+0x10` into the symbol (`%lo(D_00366B10)`, `lw 0`) where ours uses `lw 0x10`.
+- **Still to do from the strict list:** the larger callers. In event.c: EventExecDoor, EventExecItem, EventExecMove.
+  In M2: the 0022E030 callers. Also DdsPlayCamera, titleRiddleSelect and the 001CC4xx..001CCxxx group. Most of these
+  have no draft yet.
