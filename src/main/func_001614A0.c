@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -23,8 +24,8 @@ s32 func_001614A0(void *arg0) {
         enReduceHP(arg0);
         temp_v0 = func_00145DC0();
         switch (temp_v0) {
-        case -1:
         case 1:
+        case -1:
             M2C_FIELD(arg0, s8 *, 2) = 6;
             M2C_FIELD(arg0, s8 *, 3) = 0;
             return 1;
@@ -34,12 +35,11 @@ s32 func_001614A0(void *arg0) {
             M2C_FIELD(arg0, s8 *, 2) = 5;
             M2C_FIELD(arg0, s8 *, 3) = 0;
             return 1;
-        default:
-            return 0;
         }
     } else {
         M2C_FIELD(arg0, s8 *, 2) = 5;
         M2C_FIELD(arg0, s8 *, 3) = 0;
         return 1;
     }
+    return 0;
 }
