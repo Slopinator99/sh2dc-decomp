@@ -2792,3 +2792,35 @@ python3 tools/sibport.py --batch [--min 0.85]      # every unmatched main functi
 - **Still to do from the strict list:** the larger callers. In event.c: EventExecDoor, EventExecItem, EventExecMove.
   In M2: the 0022E030 callers. Also DdsPlayCamera, titleRiddleSelect and the 001CC4xx..001CCxxx group. Most of these
   have no draft yet.
+
+### Larger static-callee callers (2026-12-05): 3601 -> 3612
+
+Eight more one-file clusters. Each caller only matches with its helpers static and defined earlier in the same file.
+
+| File | Static helpers | Callers matched |
+|---|---|---|
+| en_oni/func_00213D20.c | enONIGetSpeed | enONIGetWalkSpeed, enONIGetAttackSpeed (`-O2,p --orig-mfc1`, `fast_fptosi`, as en_red) |
+| fcread/func_0025D770.c | file_trans_merge_to_direct | FcFixFile |
+| hh_class_manager/func_0024B160.c | Instance_Search_from_InstanceHandle, Instance_OldestEntry_Search | Instance_OldestEntry_Search, Exception_Handling_Instance_Create |
+| clani/func_00127A50.c | DataId, NClusters | ClusterAnimeSet |
+| hh_memory_manage/func_002886E0.c | MemoryBlock_Allocate | HH_MemoryManager_MemoryBlock_All_Allocate |
+| hh_class_water_00/func_0024DA80.c | func_0024DA80 | func_0024DB10 (Object_Initialize) |
+| bootopt/func_001CA680.c | key_index | BootOptGet |
+| m3_sc/func_0011E570.c | shCharacterGetFreeList, shCharacterSortList | shCharacterInitialize (plus the existing shCharacterCreate) |
+
+**Source idioms that mattered:**
+
+- **Return the stored speed.** The speed getters `return v;` after storing it, which keeps the value in f0.
+- **Test the call result in the condition.** Write `if ((p = f()) != 0)` to test v0 directly.
+- **Read through a temporary after the call.** Load the result into a variable first, e.g. `id = NClusters(data); if (id != ...)`.
+- **Getters return `int`.** Returning `unsigned short` adds an `andi`.
+- **One temporary per 16-byte copy.** Each copy needs its own QVec temporary. Pass `&w.type` rather than a cast struct pointer.
+- **Reuse a variable as the call argument.** A variable that is reassigned and then passed as the argument gets an a-register: `k = o->key; k = key_index(k);`.
+- **getopt loops are `for` loops.** `for (c = f(); c != -1; c = f())`, not `while ((c = f()) != -1)`.
+- **Saved-register order follows declaration order.**
+- **A global defined earlier in the file still counts.** Its prototype changes the caller's code: shCharacterCreate needed `u32 id` for shCharacterInitialize.
+
+**Tooling:**
+
+- **Overlapping gapped objects are now merged.** `tools/link.py` used to reject two gapped multi-function objects whose ranges interleave. It now merges them into one `ld -r` object, ordered by address. The case that needed it was hh_class_manager: func_0024B050.c (`-O1`) spans past func_0024B160.c (`-O2`). The flags differ, so the two files could not become one C file.
+- **Every function's `.text` section is post-processed.** `tools/mwcc_post.py --orig-mfc1` handles each section of a multi-function object.
