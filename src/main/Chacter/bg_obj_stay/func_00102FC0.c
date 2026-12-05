@@ -1,4 +1,4 @@
-/* CFLAGS: -O1,p */
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,11 +13,22 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
+typedef struct Obj {
+    u8 pad0[0x14];
+    s32 state;
+    u8 pad18[0xC];
+    f32 y;
+    u8 pad28[0x7C];
+    f32 a4;
+    f32 a8;
+} Obj;
 
 float GetSF(unsigned short *a0);
 void shCharacterStayModelExecItem();
 void shCharacterAnimeSetSkelton();
-int shCharacterStayObjectInit();
+void SCStayModelSwitch(int, int);
+
+int shCharacterStayObjectInit(Obj *a0);
 void shCharacterSetStayObjectLow();
 int shCharacterItemScreenItemInit();
 int shCharacterWorldScreenItemInit();
@@ -2789,22 +2800,19 @@ extern s32 * D_01F22668;
 extern s32 * D_01F2266C;
 extern s32 * D_01F22670;
 extern s32 D_01F25434;
-M2C_UNK shCharacterWorldScreenObjectSetNew();
+void shCharacterWorldScreenObjectSetNew(Obj *, f32);
 
-void StayObjectFunction(s8 *arg0) {
-    f32 temp_f0;
-    s32 temp_a1;
+void StayObjectFunction(Obj *arg0, s32 state) {
+    f32 t;
 
-    temp_a1 = M2C_FIELD(arg0, s32 *, 0x14);
-    switch (temp_a1) {
+    switch (state = arg0->state) {
     case 0:
         shCharacterStayObjectInit(arg0);
-        shCharacterWorldScreenObjectSetNew(arg0, 0x3F800000);
-        temp_f0 = M2C_FIELD(arg0, f32 *, 0x24) - 150.0f;
-        M2C_FIELD(arg0, f32 *, 0xA8) = temp_f0;
-        M2C_FIELD(arg0, f32 *, 0xA4) = temp_f0;
-        M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x14) + 1;
-        
+        shCharacterWorldScreenObjectSetNew(arg0, 1.0f);
+        t = arg0->y - 150.0f;
+        arg0->a8 = t;
+        arg0->a4 = t;
+        arg0->state++;
     case 1:
         return;
     }
