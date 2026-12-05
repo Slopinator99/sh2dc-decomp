@@ -166,29 +166,35 @@ struct shSkelton
 };
 void func_00120D20();
 
-void func_00120D20(SubCharacter *scp, u32 type, s32 counter) {
-    s32 temp_v1;
-    s32 var_v1;
-    u32 var_a1;
+typedef struct {
+    u8 pad0[4];
+    s32 base;
+    s32 cur;
+    u8 padC[8];
+    s32 size;
+    s32 counter;
+    s32 frac;
+    u8 pad20[0xC];
+    u16 frame;
+    s16 frame2;
+    u8 pad30[8];
+    u8 *info;
+} AnimeCtl;
 
-    var_a1 = type;
-    switch (var_a1) {
-    case 2:
+void func_00120D20(SubCharacter *scp, u32 type, s32 counter) {
+    AnimeCtl *a;
+
+    switch (type) {
     case 0:
-        var_a1 = (unsigned int)(scp + 0x280);
+    case 2:
+        a = (AnimeCtl *)((u8 *)scp + 0x280);
         break;
     case 1:
-        var_a1 = (unsigned int)(scp + 0x1F0);
+        a = (AnimeCtl *)((u8 *)scp + 0x1F0);
         break;
     }
-    M2C_FIELD(var_a1, s32 *, 0x18) = counter;
-    temp_v1 = counter >> 0xC;
-    M2C_FIELD(var_a1, s16 *, 0x2E) = temp_v1;
-    M2C_FIELD(var_a1, u16 *, 0x2C) = temp_v1;
-    var_v1 = counter & 0xFFF;
-    if ((counter < 0) && (var_v1 != 0)) {
-        var_v1 -= 0x1000;
-    }
-    M2C_FIELD(var_a1, s32 *, 0x1C) = var_v1;
-    M2C_FIELD(var_a1, s32 *, 8) = M2C_FIELD(var_a1, s32 *, 4) + (M2C_FIELD(var_a1, s32 *, 0x14) * (M2C_FIELD(M2C_FIELD(var_a1, s8 **, 0x38), u16 *, 6) + M2C_FIELD(var_a1, u16 *, 0x2C)));
+    a->counter = counter;
+    a->frame = a->frame2 = counter >> 12;
+    a->frac = counter % 0x1000;
+    a->cur = a->base + a->size * (*(u16 *)(a->info + 6) + a->frame);
 }
