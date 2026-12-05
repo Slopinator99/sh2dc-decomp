@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -14,10 +15,11 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 M2C_UNK ktVif0Wait();
 M2C_UNK func_002A6D28();
-extern u8 *vif0_work;
+typedef struct { u8 lo : 6; u8 i : 1; u8 hi : 1; } VifFlag;
+extern VifFlag *vif0_work;
 
 void ktVif0Send(s32 arg0, s32 arg1) {
     ktVif0Wait();
-    *vif0_work = (*vif0_work & ~0x40) | ((arg1 & 1) << 6);
+    vif0_work->i = arg1;
     func_002A6D28(vif0_work, arg0);
 }
