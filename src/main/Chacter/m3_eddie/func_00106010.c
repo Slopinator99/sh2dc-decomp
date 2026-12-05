@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef struct S {
     char pad[0x280];
     int f280;
@@ -15,7 +16,7 @@ extern int D_002CD100[];
 
 void SCAnimeTypeSwitch(S *, int);
 int shCharacterGetModelID(S *);
-int shCharacterGetAnimeAdrForDrama(S *);
+int shCharacterGetAnimeAdrForDrama(S *, int);
 int shCharacterGetClusterAnimeAdr(S *);
 void shCharacterAnimeSet(S *, int, int, void *, int);
 void shCharacterClusterAnimeSet(S *, int);
@@ -27,8 +28,10 @@ int shCharacterHumanEDIAnimeSet(S *a0, int a1) {
 
     SCAnimeTypeSwitch(a0, 0);
     if ((short)shCharacterGetModelID(a0) == 0x108) {
-        p = &D_003BF3E0[a1 - 0x1194];
-        shCharacterAnimeSet(a0, 0, 2, p, D_002CD090[a1] + shCharacterGetAnimeAdrForDrama(a0));
+        int k = a1 - 0x1194;
+
+        p = &D_003BF3E0[k];
+        shCharacterAnimeSet(a0, 0, 2, p, D_002CD090[a1] + shCharacterGetAnimeAdrForDrama(a0, k));
         shCharacterClusterAnimeSet(a0, D_002CD100[a1] + shCharacterGetClusterAnimeAdr(a0));
         shCharacterDramaAnimeExecMain(&a0->f280);
         {
