@@ -1,4 +1,4 @@
-/* CFLAGS: -O2,p */
+/* CFLAGS: -O1,p */
 /* NON_MATCHING: masked score 20 (was 36); double math as C (soft-float calls match); func_001758C0's constant arguments are loaded $f13 first */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -22,15 +22,28 @@ f32 func_002C11F8();
 s32 func_002C1DF0();
 
 void func_0013D810(s8 *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x70) = 0.017453292f * func_001758C0(-180.0f, 180.0f);
-    M2C_FIELD(arg0, f32 *, 0x74) = 0.017453292f * func_001758C0(-180.0f, 180.0f);
-    M2C_FIELD(arg0, f32 *, 0x78) = 0.017453292f * func_001758C0(-180.0f, 180.0f);
+    f32 hi;
+    f32 lo;
+
+    hi = 180.0f;
+    lo = -180.0f;
+    M2C_FIELD(arg0, f32 *, 0x70) = 0.017453292f * func_001758C0(lo, hi);
+    hi = 180.0f;
+    lo = -180.0f;
+    M2C_FIELD(arg0, f32 *, 0x74) = 0.017453292f * func_001758C0(lo, hi);
+    hi = 180.0f;
+    lo = -180.0f;
+    M2C_FIELD(arg0, f32 *, 0x78) = 0.017453292f * func_001758C0(lo, hi);
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, f32 *, 0) = func_001758C0(-150.0f, 150.0f);
     M2C_FIELD(arg0, f32 *, 4) = func_001758C0(-150.0f, 150.0f);
-    M2C_FIELD(arg0, f32 *, 8) = func_001758C0(-5.0f, 5.0f);
+    hi = 5.0f;
+    lo = -5.0f;
+    M2C_FIELD(arg0, f32 *, 8) = func_001758C0(lo, hi);
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, f32 *, 0x90) = func_001758C0(-440.0f, 440.0f);
+    hi = 440.0f;
+    lo = -440.0f;
+    M2C_FIELD(arg0, f32 *, 0x90) = func_001758C0(lo, hi);
     M2C_FIELD(arg0, f32 *, 0x94) = -1.0f * (120.0f + (2880.0f * func_001757A0()));
     M2C_FIELD(arg0, f32 *, 0x98) = 45.0 + 500.0 * func_001757A0();
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
