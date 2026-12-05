@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -175,25 +176,21 @@ struct shSkelton
 	void* untouchable;
 };
 int func_00105530();
-void* func_0011ECC0();
+s32 func_0011ECC0(SubCharacter *, s32);
 void func_001202F0(void *, s32, s32, void *, s32);
-M2C_UNK func_001053A0();
-M2C_UNK func_00105610();
+void func_001053A0(SubCharacter *);
+void func_00105610(SubCharacter *);
 extern _AnimeInfo D_003BE81C;
 
-void func_00105560(SubCharacter *arg0) {
-    u32 temp_a1;
-
-    temp_a1 = arg0->step;
-    switch (temp_a1) {
+void func_00105560(SubCharacter *arg0, u32 state) {
+    switch (state = arg0->step) {
     case 0:
         func_00105530(arg0);
-        func_0011ECC0(arg0);
-        func_001202F0(arg0, 0, 0, &D_003BE81C, M2C_ERROR(/* Read from unset register $a4 */));
+        func_001202F0(arg0, 0, 0, &D_003BE81C, func_0011ECC0(arg0, 1));
         arg0->step += 1;
         return;
     case 1:
-        func_001053A0(temp_a1);
+        func_001053A0(arg0);
         func_00105610(arg0);
         return;
     }
