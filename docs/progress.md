@@ -2715,3 +2715,37 @@ python3 tools/sibport.py --batch [--min 0.85]      # every unmatched main functi
   - For these, float order is not what blocks the match. File context only helps once a draft is otherwise close.
   - enNSECtrlSleep (func_0015C740, 9 words) is the exception, but it did not match with its exact predecessors either
     (see above).
+
+### Whole-file matching: ds_sequencer.c (all 43 functions from SequencerManager to EventManager)
+
+- **Finding: the register rule.** mwcc keeps caller-saved registers live across a call (a0-a3, t0, f-registers)
+  only when the callee is a `static` function defined earlier in the same file, and every function that callee
+  calls is also known. With the callee global, or defined later, it uses s-registers as usual. Plain `-O2,p`
+  does this; no flag is involved. The earlier notes (2026-11-18) found the same thing for the overlays.
+- **ds_sequencer.c is now one file:** `src/main/DS_Pad/ds_sequencer/func_0021C120.c` covers 0x21C120-0x21D55C
+  (SequencerManager through EventManager, 43 functions, `-O2,p`). It replaces 30 single-function files and
+  9 drafts, and matches 13 functions that weren't matched before:
+  - SequencerManager, Sequencer_Type_Hispeed, Sequencer_Type_Hispeed_Edit, EntryRecordTable_FreeSpace_Search,
+    EntryRecord_Entry, TotalActuaterLV_Send, ActuaterLV_Complement, ActuaterLV_Complement_Edit, EventManager;
+  - func_0021C970, func_0021CA00, func_0021CA40, func_0021CAD0 (no name in the beta symbols; they search the
+    20-entry record table by handle, ID and attribute).
+- **Static set.** `static` only where the original's register use needs it, and only for functions called solely
+  from this range (checked against every `jal` in text.s):
+  - EntryRecord_Enable_Check, EntryRecord_ID_Get, EntryRecord_Attribute_Get, EntryRecord_Handle_Get,
+    EntryRecord_EntryCount_Decrement, Sequence_Different_Time_Get, Node_Next_Search;
+  - func_0021C950, func_0021C970, func_0021CA40, func_0021CAD0.
+  - That is also why the file has to start at SequencerManager: it calls the static getters.
+- **Two asm workarounds are gone.** EntryRecord_Time_Count and Node_Current_Search had been matched with
+  `.word` instructions to fake the register effect. They are plain C now.
+- **Source forms that mattered:**
+  - The getters return `int`. With `unsigned short`, callers add `andi 0xffff`.
+  - mwcc emits a switch's case tests in reverse source order, so the test order gives the source case order.
+  - ActuaterLV_Complement: both times have to be read into locals (`t0` first) to get the original division
+    operand order. The unsigned-to-float conversions go through `(unsigned int)` casts.
+  - EntryRecord_EntryCount_Decrement re-reads the global on each access: `volatile` casts on each use.
+  - EntryRecord_Entry: the return value and the loop counter are one variable (both live in s0).
+- **Types.** EntryRecord, DS_Record, DS_Record_Edit, Record_Info and DS_Object_Info come from the beta debug
+  types. These names are mine:
+  - DSR_Header (Format at 0x10, Object_num at 0x14, objects from 0x20);
+  - SequencerWork (D_00375DC8: Different_Time, Handle, EntryCount);
+  - EventMessage (Handle, Type, Value).
