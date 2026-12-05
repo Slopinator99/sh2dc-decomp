@@ -1,33 +1,46 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
-s32 func_00292620(s8 *arg0, s8 *arg1) {
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    s32 var_v0;
+/* CFLAGS: -O2,p */
+/* func_00292620 (static) and func_00292690: the caller keeps $t0/$a1-$a3 live across the call, which mwcc only
+ * does when the callee is a static function defined earlier in the same file. */
+typedef float f32;
 
-    var_v0 = 0;
-    temp_f1 = M2C_FIELD(arg0, f32 *, 0);
-    temp_f2 = M2C_FIELD(arg1, f32 *, 0);
-    if ((temp_f1 < temp_f2) && (temp_f2 < (temp_f1 + M2C_FIELD(arg0, f32 *, 0x10)))) {
-        temp_f1_2 = M2C_FIELD(arg0, f32 *, 8);
-        temp_f2_2 = M2C_FIELD(arg1, f32 *, 8);
-        if ((temp_f1_2 < temp_f2_2) && (temp_f2_2 < (temp_f1_2 + M2C_FIELD(arg0, f32 *, 0x18)))) {
-            var_v0 = 1;
+typedef struct Box {
+    f32 x;
+    f32 pad4;
+    f32 z;
+    f32 padC;
+    f32 w;
+    f32 pad14;
+    f32 d;
+    f32 pad1C;
+    struct Box **child;
+} Box;
+
+static int func_00292620(Box *b, f32 *p) {
+    int r = 0;
+
+    if (b->x < p[0] && p[0] < b->x + b->w) {
+        if (b->z < p[2] && p[2] < b->z + b->d) {
+            r = 1;
         }
     }
-    return var_v0;
+    return r;
+}
+
+int func_00292690(Box *b, f32 *p) {
+    int r = 0;
+    int i;
+
+    while (b->child != 0) {
+        for (i = 0; b->child[i] != 0; i++) {
+            r = func_00292620(b->child[i], p);
+            if (r) {
+                b = b->child[i];
+                break;
+            }
+        }
+        if (!r) {
+            break;
+        }
+    }
+    return r;
 }
