@@ -1,4 +1,4 @@
-/* CFLAGS: -O1,p */
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,19 +13,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_0016C790(s8 *arg0) {
-    f32 temp_f2;
-    s32 var_v0;
+s32 func_0016C790(f32 *p) {
+    f32 y = p[1];
+    f32 x;
+    f32 z;
 
-    temp_f2 = M2C_FIELD(arg0, f32 *, 4);
-    if (!(temp_f2 < 0.0f)) {
+    if (!(y < 0.0f)) {
         return 0;
     }
-    M2C_ERROR(/* unknown instruction: mula.s $f0, $f0 */);
-    asm { nop }
-    var_v0 = 1;
-    if ((temp_f2 * temp_f2) <= M2C_ERROR(/* unknown instruction: madd.s $f1, $f1, $f1 */)) {
-        var_v0 = 0;
-    }
-    return var_v0;
+    x = p[0];
+    z = p[2];
+    return y * y > x * x + z * z;
 }
