@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -44,12 +45,12 @@ void shadow_main(s8 *cam, s32 arg1) {
     temp_v0 = stencil_shadow_main(arg1);
     if (temp_v0 != NULL) {
         sh2gfw_Lock_AllTexSlot_For_Shadow();
-        sh2gfw_ChangeClear_StencilBuf(D_002D4AA0, 0x80, 0x80, 0x80, M2C_ERROR(/* Read from unset register $a4 */));
+        sh2gfw_ChangeClear_StencilBuf(D_002D4AA0, 0x80, 0x80, 0x80, 0x70);
         sh2gfw_StartShadowEnv(D_002D4AA0);
         d1cSend(sh2gfw_setEND_gsctl());
         d1cSend(temp_v0);
         sh2gfw_setREF_TEXFLUSH();
-        shdw_shadow_filter_main();
+        shdw_shadow_filter_main(1);
         sh2gfw_UnLock_AllTexSlot_For_Shadow();
     }
 }
