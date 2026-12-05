@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -173,8 +174,7 @@ extern float D_003FFD48;
 extern u8 D_003FFAAD;
 
 void func_00118570(SubCharacter *p) {
-    f32 sp2C;
-    f32 var_f1;
+    f32 sp2C; f32 v;
 
     if (D_003FFCAC == 8) {
         func_00117F10(p, &sp2C);
@@ -192,13 +192,6 @@ void func_00118570(SubCharacter *p) {
         }
     }
     func_00201B40(p);
-    var_f1 = p->rot.z + (sp2C * D_003FFD48);
-    if (!(var_f1 <= 3.1415927f)) {
-        var_f1 -= 6.2831855f;
-    } else if (var_f1 < -3.1415927f) {
-        var_f1 += 6.2831855f;
-        asm { nop }
-        asm { nop }
-    }
-    p->rot.z = var_f1;
+    v = p->rot.z + (sp2C * D_003FFD48);
+    p->rot.z = (v > 3.1415927f) ? v - 6.2831855f : ((v < -3.1415927f) ? 6.2831855f + v : v);
 }
