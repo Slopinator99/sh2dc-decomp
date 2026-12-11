@@ -294,7 +294,15 @@ def main():
         elif addr in rodata_mark:
             rodata_at.append((rodata_mark[addr], matched[addr][1]))
         if addr in data_mark:
-            data_at.append((data_mark[addr], matched[addr][1]))
+            # a short initializer template (3 bytes, say) lands in .sdata instead of .data; a gapped object's goes
+            # through merge_gapped like its jump tables, so it is placed from the merged object
+            obj = matched[addr][1]
+            secs = subprocess.run([f"{BIN}-readelf", "-S", "-W", obj], capture_output=True, text=True).stdout
+            dsec = ".sdata" if re.search(r"\] \.sdata\s", secs) and not re.search(r"\] \.data\s", secs) else ".data"
+            if obj in gapped:
+                rodata_at.append((data_mark[addr], obj, dsec))
+            else:
+                data_at.append((data_mark[addr], obj, dsec))
         cut[s] = (e, name)
 
     # build chunks of the remaining asm
@@ -358,8 +366,8 @@ def main():
     script = pat.sub(lambda m: sections, base)
     jt = "".join(f"    .jt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}({sec}) }}\n"
                  for n, (addr, obj, sec) in enumerate(rodata_at))
-    jt += "".join(f"    .dt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}(.data) }}\n"
-                  for n, (addr, obj) in enumerate(data_at))
+    jt += "".join(f"    .dt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}({sec}) }}\n"
+                  for n, (addr, obj, sec) in enumerate(data_at))
     script = script.replace("/DISCARD/ : {", jt + "    /DISCARD/ : {", 1)
     script = script.replace("/DISCARD/ : {", "/DISCARD/ : { *(.debug*) *(.line) *(.mwcats*) *(.rel.dyn) *(.rel.text) *(.symtab)", 1) \
         if "*(.debug*)" not in script else script
