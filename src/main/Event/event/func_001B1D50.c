@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* EventListElement (static), EventExecSubFlagSet, EventExecFlag and func_001B29B0 (src/Event/event.c, beta debug
+/* EventListElement and ItemListElement (static), EventExecSubFlagSet, EventExecFlag, func_001B29B0, EventExecDoor and EventExecItem (src/Event/event.c, beta debug
  * symbols). EventExecSubFlagSet and EventExecFlag keep $a0/$a2 live across EventListElement calls (and reuse the
  * $a1 = 1 they passed), which mwcc only does when the callee is a static function defined earlier in the same file.
  * EventListElement is still called from asm and other files through the address symbols tools/link.py gives it. */
@@ -68,6 +68,21 @@ static s32 EventListElement(s8 *arg0, u32 arg1) {
         return 0;
     }
 }
+static s32 ItemListElement(s8 *arg0, s32 arg1) {
+    switch (arg1) {
+    case 0:
+        return (M2C_FIELD(arg0, u32 *, 0xC) >> 0x1D) & 7;
+    case 1:
+        return (M2C_FIELD(arg0, u32 *, 0xC) >> 0x1A) & 7;
+    case 2:
+        return (M2C_FIELD(arg0, u32 *, 0xC) >> 0x14) & 0x1F;
+    case 3:
+        return M2C_FIELD(arg0, u32 *, 0xC) & 0x3FFF;
+    default:
+        return 0;
+    }
+}
+
 M2C_UNK func_0011FF20();
 M2C_UNK func_001BE010();
 M2C_UNK func_001C4030();
@@ -139,6 +154,161 @@ s32 func_001B29B0(void) {
     }
     if ((func_001C42C0() == -2) || (D_01137710 != 0)) {
         func_001BE010();
+        func_0011FF20(D_003FF780, 0);
+        return 1;
+    }
+    return 0;
+}
+
+typedef struct {
+    s16 a;
+    s16 b;
+    s16 c;
+    s16 pad[3];
+} EventDoorSound;
+extern EventDoorSound D_002E2D64[];
+extern s32 D_011D1E80;
+void EventPositionSet(void *arg0, s32 arg1, s32 arg2);
+s32 func_00198B10(s32, f32, void *, s32);
+
+s32 EventExecDoor(void) {
+    s32 e;
+    s32 kind;
+    s32 idx;
+    s32 n;
+    f32 pos[4];
+
+    if (D_01137728 == 0) {
+        e = *D_011377A0 + (D_011376E0 * 0x10);
+        kind = EventListElement((s8 *)e, 0xD);
+        idx = EventListElement((s8 *)e, 0x12);
+        EventPositionSet(pos, D_011377A0[1] + EventListElement((s8 *)e, 8), EventListElement((s8 *)e, 9));
+        pos[1] += -500.0f;
+        if (kind == 7) {
+            n = EventListElement((s8 *)e, 0x14);
+            if (n == 0xFF) {
+                func_001C4030(&D_011D1E80, 5);
+            } else {
+                func_001C4030(&D_011C1E80, n & 0xFFFF);
+            }
+            func_00198B10(D_002E2D64[idx].a, 1.0f, pos, 0);
+        } else if (kind == 9) {
+            n = EventListElement((s8 *)e, 0x14);
+            if (n == 0xFF) {
+                func_001C4030(&D_011D1E80, 6);
+            } else if (n == 0xFE) {
+                func_001C4030(&D_011D1E80, 7);
+            } else {
+                func_001C4030(&D_011C1E80, n & 0xFFFF);
+            }
+            func_00198B10(D_002E2D64[idx].b, 1.0f, pos, 0);
+        } else {
+            func_001C4030(&D_011D1E80, 4);
+            func_00198B10(D_002E2D64[idx].c, 1.0f, pos, 0);
+        }
+        n = EventListElement((s8 *)e, 0x16);
+        if (n != 0) {
+            D_011377B0[n >> 5] |= 1 << (n & 0x1F);
+        }
+        EventExecSubFlagSet((s8 *)e);
+        func_0011FF20(D_003FF780, 1);
+        D_01137728 = 2;
+        D_01137720 = 0;
+        D_01137718 = 0;
+    }
+    if ((func_001C42C0() == -2) || (D_01137710 != 0)) {
+        func_001BE010();
+        func_0011FF20(D_003FF780, 0);
+        return 1;
+    }
+    return 0;
+}
+
+typedef struct {
+    s16 a;
+    u16 b;
+    s32 c;
+} EventItemTable;
+extern EventItemTable D_002E2E90[];
+extern f32 D_011376B0;
+f32 CharToFloat2(char *a0);
+M2C_UNK func_002794A0();
+s32 func_00279410(void);
+M2C_UNK func_001208A0();
+M2C_UNK func_00120940();
+s32 func_00120A10();
+M2C_UNK func_001B74E0();
+M2C_UNK func_001D16A0();
+s32 func_00198A60(s32 sd_no, f32 volume, s32 stereo);
+
+s32 EventExecItem(void) {
+    s32 e;
+    s32 a;
+
+    switch (D_01137728) {
+    case 0:
+        e = D_011377A0[3] + ((D_011376E0 - 0x400) * 0x10);
+        func_0011FF20(D_003FF780, 1);
+        D_011376B0 = M2C_FIELD(D_003FF780, f32 *, 0x24);
+        if (D_011376B0 - CharToFloat2((char *)e + 8) < 100.0f) {
+            func_002794A0(0x4E21);
+            D_01137728 = 4;
+            D_01137720 = 0;
+            D_01137718 = 0;
+        } else {
+            func_002794A0(0x65);
+            D_01137728 = 1;
+            D_01137720 = 0;
+            D_01137718 = 0;
+        }
+        break;
+    case 4:
+        if (D_01137710 != 0) {
+            D_01137728 = 6;
+            D_01137720 = 0;
+            D_01137718 = 0;
+        } else if (func_00279410()) {
+            func_001208A0(D_003FF780);
+            D_01137728 = 1;
+            D_01137720 = 0;
+            D_01137718 = 0;
+        }
+        break;
+    case 1:
+        e = D_011377A0[3] + ((D_011376E0 - 0x400) * 0x10);
+        a = ItemListElement((s8 *)e, 0);
+        D_011377B0[(ItemListElement((s8 *)e, 3) + 1) >> 5] |= 1 << ((ItemListElement((s8 *)e, 3) + 1) & 0x1F);
+        func_001B74E0(D_002E2E90[a].a);
+        func_001C4030(&D_011D1E80, D_002E2E90[a].b);
+        func_00198A60(0x2B21, 1.0f, 0);
+        D_01137728 = 2;
+        D_01137720 = 0;
+        D_01137718 = 0;
+        break;
+    case 2:
+        e = D_011377A0[3] + ((D_011376E0 - 0x400) * 0x10);
+        if ((func_001C42C0() == -2) || (D_01137710 != 0)) {
+            func_001BE010();
+            func_001D16A0(0, D_002E2E90[ItemListElement((s8 *)e, 0)].c, ItemListElement((s8 *)e, 3));
+            D_01137728 = 6;
+            D_01137720 = 0;
+            D_01137718 = 0;
+            if (D_011376B0 - CharToFloat2((char *)e + 8) < 100.0f) {
+                func_00120940(D_003FF780);
+                D_01137728 = 5;
+                D_01137720 = 0;
+                D_01137718 = 0;
+            }
+        }
+        break;
+    case 5:
+        if (func_00120A10(D_003FF780) || (D_01137710 != 0)) {
+            D_01137728 = 6;
+            D_01137720 = 0;
+            D_01137718 = 0;
+        }
+        break;
+    case 6:
         func_0011FF20(D_003FF780, 0);
         return 1;
     }
