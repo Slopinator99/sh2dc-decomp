@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enMKNCtrlAutomatic (src/Enemy/en_mkn.c, beta debug symbols, fill) */
+/* enREDCtrlAutomatic (src/Enemy/en_red.c, beta debug symbols, align) */
 typedef signed char s8; typedef int s32;
 typedef void (*FN)(s8 *);
 typedef struct { FN f[9]; } TB;
