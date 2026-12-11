@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* sh2gfw_CreateSubCharacter (src/GFW/sh2gfw_Init_ModelDrawData.c, beta debug symbols, align) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,19 +14,19 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0011EBE0();
-s32 func_0011F840(s32, s32, s32, s32, s32);
+void func_0011EBE0(s32, u32, u32);
+s32 func_0011F840(s32, u32, u32, u32, s32);
 s8 *func_001821B0();
 
 s32 func_00182AA0(s32 arg0) {
-    s8 *temp_v0_2;
-    s32 temp_v0;
+    s32 *p;
+    s32 r;
 
-    temp_v0_2 = func_001821B0();
-    if (temp_v0_2 == NULL) {
+    p = (s32 *)func_001821B0();
+    if (p == NULL) {
         return 0;
     }
-    temp_v0 = func_0011F840(0, arg0, 0, M2C_FIELD(temp_v0_2, s32 *, 0x10), arg0);
-    func_0011EBE0(temp_v0, M2C_FIELD(temp_v0_2, s32 *, 0x10), M2C_FIELD(temp_v0_2, s32 *, 0x14));
-    return temp_v0;
+    r = func_0011F840(0, p[4], p[5], p[6], arg0);
+    func_0011EBE0(r, p[4], p[5]);
+    return r;
 }
