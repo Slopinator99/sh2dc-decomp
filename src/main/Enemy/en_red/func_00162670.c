@@ -50,14 +50,14 @@ void func_00162670(s8 *dp) {
         a = D_002D3D00;
         asm {
             lwc1 d, 0(a)
-            .word 0xC4680000
+            .word 0xC4680000 /* lwc1 f8, 0(v1) */
             lwc1 f9, 8(a)
-            .word 0xC46A0008
+            .word 0xC46A0008 /* lwc1 f10, 8(v1) */
             sub.s d, d, f8
             sub.s f9, f9, f10
             mula.s d, d
             madd.s d, f9, f9
-            .word 0x46010044
+            .word 0x46010044 /* sqrt.s f1, f1 */
         }
         if (d < 50.0f) {
             D_011377C8 |= 0x400;
