@@ -1,3 +1,4 @@
+/* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -40,7 +41,7 @@ void func_0020CE70(_CL_HITPOLY_COLUMN* mov, _CL_HITPOLY_COLUMN* atk, float* mov_
 extern unsigned int D_011C1900[9];
 extern unsigned char D_011C1A3A;
 extern unsigned char D_011C1C90;
-extern char D_011C1C95;
+extern unsigned char D_011C1C95;
 extern f32 D_011C1BFC;
 extern f32 D_011C1C2C;
 
@@ -89,14 +90,14 @@ void func_0020CE70(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, f32 *mov_z,
     case 3:
         break;
     case 8:
-        if (temp_v0->name != 0x15) {
-
-        } else {
+        switch (temp_v0->name) {
+        case 0x15:
             *mov_z = 100.0f;
+            break;
         }
         break;
     }
-    if (func_0013D2B0(mov, atk) == 0) {
+    if (func_0013D2B0() == 0) {
         if (D_011C1C95 == 1) {
             atk->p[3][1] = 50.0f;
             mov->p[3][1] = 50.0f;
