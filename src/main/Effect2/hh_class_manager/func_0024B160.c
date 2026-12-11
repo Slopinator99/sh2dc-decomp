@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-/* Instance_Search_from_InstanceHandle and Instance_OldestEntry_Search (both static) with Exception_Handling_Instance_Create
+/* Instance_Search_from_InstanceHandle and Instance_OldestEntry_Search (both static) with Exception_Handling_Instance_Create,
+ * ObjectInstance_Element_Get and ObjectInstance_DataBlock_Get
  * (src/Effect2/hh_class_manager.c, beta debug symbols): the caller keeps $t1 and its third argument in $a2 across
  * both calls, which mwcc only does when the callee is a static function defined earlier in the same file. */
 typedef unsigned int u32;
@@ -81,6 +82,26 @@ int Exception_Handling_Instance_Create(Mgr *m, int one, u32 idx) {
         InstanceHierarchyTable_Discard(&m->stack, ins);
         FreeInstance_Stack_Push(&m->stack);
         r = 1;
+    }
+    return r;
+}
+
+int ObjectInstance_Element_Get(int a0, int *a1) {
+    int r = 0;
+    int p;
+
+    if ((p = Instance_Search_from_InstanceHandle(a0, a1)) != 0) {
+        r = p;
+    }
+    return r;
+}
+
+int ObjectInstance_DataBlock_Get(int a0, int *a1) {
+    int r = 0;
+    Inst *p;
+
+    if ((p = (Inst *)Instance_Search_from_InstanceHandle(a0, a1)) != 0) {
+        r = p->blk;
     }
     return r;
 }
