@@ -36,17 +36,24 @@ def assemble(src, obj):
     run([f"{BIN}-as", *AS_FLAGS, src, "-o", obj])
 
 
-def jtbl_offset(obj, text=".text"):
+def jtbl_offset(obj, text=".text", func=None, ro=".rodata"):
     """Offset of the first jump table inside obj's .rodata.
 
     gcc puts the function's strings and float literals in .rodata ahead of its jump tables (newlib _dtoa_r), so the
     section starts before the table address. The first table entry is the first R_MIPS_32 against .text in
     .rel.rodata; objects without one (no such relocations, or mwcc's own symbols) are taken to start with the table.
-    `text` names the code section to look for (a renamed `.tx_<ADDR>` section of a multi-function object)."""
-    r = subprocess.run([f"{BIN}-readelf", "-r", obj], capture_output=True, text=True).stdout
-    sec = re.search(r"Relocation section '\.rel\.rodata'.*?\n\n|Relocation section '\.rel\.rodata'.*\Z", r, re.S)
-    m = sec and re.search(r"^([0-9a-f]{8})\s+\S+\s+R_MIPS_32\s+\S+\s+%s\s*$" % re.escape(text), sec.group(0), re.M)
-    return int(m.group(1), 16) if m else 0
+    `text` names the code section to look for (a renamed `.tx_<ADDR>` section of a multi-function object). mwcc
+    relocates a table against the function's own symbol, not its section, so `func` (that symbol) also matches."""
+    r = subprocess.run([f"{BIN}-readelf", "-r", "-W", obj], capture_output=True, text=True).stdout
+    rel = re.escape(".rel" + ro)
+    sec = re.search(r"Relocation section '%s'.*?\n\n|Relocation section '%s'.*\Z" % (rel, rel), r, re.S)
+    names = "|".join(re.escape(n) for n in (text, func) if n)
+    offs = sec and [int(m.group(1), 16) for m in re.finditer(
+        r"^([0-9a-f]{8})\s+\S+\s+R_MIPS_32\s+\S+\s+(?:%s)\s*$" % names, sec.group(0), re.M)]
+    return min(offs) if offs else 0
+
+
+RO_SECS = {}  # renamed gapped object -> {function address: its own jump-table section `.ro_<ADDR>`}
 
 
 def rename_text_sections(obj, out, addrs):
@@ -54,7 +61,11 @@ def rename_text_sections(obj, out, addrs):
 
     addrs maps function symbol -> address. mwcc emits one `.text` per function; unique names let a linker script
     pick them one by one. The new names are appended to a copy of .shstrtab at the end of the file. Returns
-    {address: section name}."""
+    {address: section name}.
+
+    mwcc also gives each function with a switch its own `.rodata` (its jump tables, relocated against the function's
+    symbol). Those are renamed `.ro_<ADDR>` (recorded in RO_SECS[out]) so each can be placed at its own address: other
+    functions' tables can lie between them in the original."""
     d = bytearray(Path(obj).read_bytes())
     shoff, = struct.unpack_from("<I", d, 0x20)
     shentsize, shnum, shstrndx = struct.unpack_from("<HHH", d, 0x2E)
@@ -63,14 +74,33 @@ def rename_text_sections(obj, out, addrs):
     shstr = strtab_of(shstrndx)
     symtab = next(i for i, s in enumerate(sh) if s[1] == 2)
     names = strtab_of(sh[symtab][6])
-    sec_of = {}
+    sec_of, sym_names = {}, []
     for o in range(sh[symtab][4], sh[symtab][4] + sh[symtab][5], 16):
         st_name, st_value, st_size, st_info, st_other, st_shndx = struct.unpack_from("<IIIBBH", d, o)
         name = names[st_name:names.index(b"\0", st_name)].decode()
+        sym_names.append(name)
         if st_info & 0xF == 2 and name in addrs:  # STT_FUNC
             sec_of[st_shndx] = addrs[name]
+    # .rodata sections whose relocations all point at one function of this object: that function's jump tables
+    ro_of = {}
+    secname = lambda s: shstr[s[0]:shstr.index(b"\0", s[0])].decode()
+    for s in sh:
+        if s[1] == 9 and secname(sh[s[7]]) == ".rodata" and s[5]:
+            owners = {sym_names[struct.unpack_from("<I", d, o + 4)[0] >> 8] for o in range(s[4], s[4] + s[5], 8)}
+            if len(owners) == 1 and next(iter(owners)) in addrs:
+                ro_of[s[7]] = addrs[next(iter(owners))]
     new = bytearray(shstr)
     result = {}
+    RO_SECS[out] = {}
+    for i, s in enumerate(sh):
+        target = i if i in ro_of else (s[7] if s[1] == 9 and s[7] in ro_of else None)
+        if target is None:
+            continue
+        base = ".ro_%08X" % ro_of[target]
+        s[0] = len(new)
+        new += ((".rel" if s[1] == 9 else "") + base).encode() + b"\0"
+        if i == target:
+            RO_SECS[out][ro_of[target]] = base
     for i, s in enumerate(sh):
         target = i if i in sec_of else (s[7] if s[1] == 9 and s[7] in sec_of else None)  # SHT_REL: sh_info
         if target is None:
@@ -98,7 +128,7 @@ def merge_gapped(plan, rodata_at, gapped):
 
     rodata_at entries are (address, object); the result's are (address, object, section). An object merged in keeps
     its .rodata (its jump tables) as its own section `.rodata_<n>` of the merged object, placed where it was."""
-    rodata_at = [(a, o, ".rodata") for a, o in rodata_at]
+    rodata_at = [r if len(r) == 3 else (r[0], r[1], ".rodata") for r in rodata_at]
     # gapped objects whose address ranges overlap (one's functions lie between another's) are merged together
     groups = []
     for obj, secs in sorted(gapped.items(), key=lambda kv: kv[1][0][0]):
@@ -188,6 +218,7 @@ def main():
     real_addr = {new: a for a, (old, new) in apply_names.code_names().items()}
     static_helpers = set()
     gapped = {}  # renamed object -> sorted [(addr, section name)]
+    func_names = {}  # address -> symbol name in a gapped multi-function object
     multi_src = {}  # address -> source file, for every function of a multi-function file
     asm_order = [m.group(1) for m in re.finditer(r"^nonmatching (func_[0-9A-F]{8})\b", (ASM / "text.s").read_text(), re.M)]
     asm_index = {n: i for i, n in enumerate(asm_order)}
@@ -218,6 +249,7 @@ def main():
         renamed = obj.with_suffix(".tx.o")
         secs = rename_text_sections(obj, renamed, addrs)
         gapped[renamed] = sorted(secs.items())
+        func_names.update({fa: fn for fn, fa in addrs.items()})
         for fa in addrs.values():
             matched[fa] = ("func_%08X" % fa, renamed)
 
@@ -252,7 +284,11 @@ def main():
             if obj in gapped:
                 # the shared .rodata is anchored by this function's own first table entry
                 sec = dict(gapped[obj])[addr]
-                rodata_at.append((tables[0] - jtbl_offset(obj, sec), obj))
+                ro = RO_SECS.get(obj, {}).get(addr)
+                if ro:
+                    rodata_at.append((tables[0] - jtbl_offset(obj, sec, func_names.get(addr), ro), obj, ro))
+                else:
+                    rodata_at.append((tables[0] - jtbl_offset(obj, sec, func_names.get(addr)), obj))
             else:
                 rodata_at.append((tables[0] - jtbl_offset(obj), obj))
         elif addr in rodata_mark:
