@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* EventListElement and ItemListElement (static), EventExecSubFlagSet, EventExecFlag, func_001B29B0, EventExecDoor, EventExecItem and EventExecSave (src/Event/event.c, beta debug
+/* EventListElement and ItemListElement (static), EventExecSubFlagSet, EventExecFlag, func_001B29B0, EventExecDoor, EventExecItem, EventExecSave and EventResultMovePosition (src/Event/event.c, beta debug
  * symbols). EventExecSubFlagSet and EventExecFlag keep $a0/$a2 live across EventListElement calls (and reuse the
  * $a1 = 1 they passed), which mwcc only does when the callee is a static function defined earlier in the same file.
  * EventListElement is still called from asm and other files through the address symbols tools/link.py gives it. */
@@ -383,4 +383,74 @@ s32 EventExecSave(void) {
         return 1;
     }
     return 0;
+}
+
+/* EventResultMovePosition (src/Event/event.c, beta debug symbols) */
+f32 func_001B1F40(s32);
+f32 func_001B1FA0(s32);
+f32 func_00175220(f32, f32);
+f32 func_00175440(f32);
+f32 func_001754F0(f32);
+f32 func_001751B0(f32);
+extern f32 D_011C1460;
+extern f32 D_011C1464;
+extern f32 D_011C1468;
+extern f32 D_011C146C;
+
+void EventResultMovePosition(s32 n) {
+    f32 pos[4];
+    f32 *p;
+    f32 rot;
+    f32 w;
+    s32 e;
+    u32 dir;
+    s8 *ev;
+
+    ev = (s8 *)(*D_011377A0 + n * 0x10);
+    e = D_011377A0[1] + EventListElement(ev, 0xE);
+    dir = EventListElement(ev, 0xF);
+    p = pos;
+    asm {
+        sqc2 vf0, 0(p)
+    }
+    pos[0] = func_001B1FA0(e);
+    pos[1] = func_001B1F40(e + 4);
+    pos[2] = func_001B1FA0(e + 6);
+    rot = M2C_FIELD(D_003FF780, f32 *, 0x34);
+    switch (dir) {
+    case 0:
+        break;
+    case 1:
+        pos[0] += func_001B1F40(e + 0xA) / 2.0f;
+        pos[2] += 250.0f;
+        rot = 0.0f;
+        break;
+    case 2:
+        pos[0] -= func_001B1F40(e + 0xA) / 2.0f;
+        pos[2] -= 250.0f;
+        rot = 3.1415927f;
+        break;
+    case 3:
+        pos[0] += 250.0f;
+        pos[2] -= func_001B1F40(e + 0xA) / 2.0f;
+        rot = 1.5707964f;
+        break;
+    case 4:
+        pos[0] -= 250.0f;
+        pos[2] += func_001B1F40(e + 0xA) / 2.0f;
+        rot = -1.5707964f;
+        break;
+    case 5:
+        pos[0] += func_001B1F40(e + 0xA) / 2.0f;
+        pos[2] += func_001B1F40(e + 0xC) / 2.0f;
+        w = func_001B1F40(e + 0xC);
+        rot = -1.5707964f + func_00175220(w, func_001B1F40(e + 0xA));
+        pos[0] += 250.0f * func_00175440(rot);
+        pos[2] += 250.0f * func_001754F0(rot);
+        break;
+    }
+    D_011C1460 = pos[0];
+    D_011C1464 = pos[1];
+    D_011C1468 = pos[2];
+    D_011C146C = func_001751B0(rot);
 }
