@@ -1,0 +1,43 @@
+/* CFLAGS: -O2,p */
+typedef float f32;
+typedef struct {
+    unsigned int Enable;
+    void *pNext;
+    unsigned int pad[2];
+    unsigned short Step;
+    unsigned short pad12;
+    f32 Timer;
+    signed char pad18;
+    signed char Count;
+} HH_Object_Blood_Stick_00;
+
+void func_00248B30(void);
+void func_00248C20(void);
+
+unsigned int func_00248E80(void *pBlock) {
+    unsigned int result = 1;
+    HH_Object_Blood_Stick_00 *pThis = pBlock;
+
+    switch (pThis->Step) {
+    case 0:
+        func_00248B30();
+        pThis->Step = 1;
+        break;
+    case 1:
+        func_00248C20();
+        pThis->Timer += 0.033333335f;
+        if (pThis->Count <= 0) {
+            pThis->Step = 2;
+        }
+        if (pThis->Timer > 120.0f) {
+            pThis->Step = 2;
+        }
+        break;
+    case 2:
+    default:
+        pThis->Enable = 0;
+        result = 0;
+        break;
+    }
+    return result;
+}
