@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* EventListElement and ItemListElement (static), EventExecSubFlagSet, EventExecFlag, func_001B29B0, EventExecDoor and EventExecItem (src/Event/event.c, beta debug
+/* EventListElement and ItemListElement (static), EventExecSubFlagSet, EventExecFlag, func_001B29B0, EventExecDoor, EventExecItem and EventExecSave (src/Event/event.c, beta debug
  * symbols). EventExecSubFlagSet and EventExecFlag keep $a0/$a2 live across EventListElement calls (and reuse the
  * $a1 = 1 they passed), which mwcc only does when the callee is a static function defined earlier in the same file.
  * EventListElement is still called from asm and other files through the address symbols tools/link.py gives it. */
@@ -309,6 +309,76 @@ s32 EventExecItem(void) {
         }
         break;
     case 6:
+        func_0011FF20(D_003FF780, 0);
+        return 1;
+    }
+    return 0;
+}
+
+/* EventExecSave (src/Event/event.c, beta debug symbols) */
+void func_00237BA0(s32);
+void func_001F0D00(int type, float time);
+extern s32 D_01101B88;
+extern s32 D_01101B8C;
+extern s32 D_01101B90;
+extern s32 D_01101B94;
+extern s32 D_01101B98;
+extern s32 D_01101B9C;
+
+s32 EventExecSave(void) {
+    s32 e;
+    s32 n;
+
+    switch (D_01137728) {
+    case 0:
+        func_0011FF20(D_003FF780, 1);
+        if (((u32)D_011377B0[0] >> 5) & 1) {
+            D_01137728 = 7;
+            D_01137720 = 0;
+            D_01137718 = 0;
+        } else {
+            func_001C4030(&D_011D1E80, 8);
+            D_01137728 = 1;
+            D_01137720 = 0;
+            D_01137718 = 0;
+        }
+        break;
+    case 1:
+        if ((func_001C42C0() == -2) || (D_01137710 != 0)) {
+            func_001BE010();
+            if (D_01137710 != 0) {
+                D_01137728 = 6;
+                D_01137720 = 0;
+                D_01137718 = 0;
+            } else {
+                D_011377B0[0] |= 0x20;
+                D_01137728 = 7;
+                D_01137720 = 0;
+                D_01137718 = 0;
+            }
+        }
+        break;
+    case 7:
+        func_001F0D00(0xB, 0.0f);
+        e = *D_011377A0 + (D_011376E0 * 0x10);
+        n = EventListElement((s8 *)e, 0x16);
+        if (n != 0) {
+            D_011377B0[n >> 5] |= 1 << (n & 0x1F);
+        }
+        func_00237BA0(EventListElement((s8 *)e, 0x15) & 0xFFFF);
+        func_00198A60(0x2743, 1.0f, 0);
+        D_01101B88 = 9;
+        D_01101B8C = 0;
+        D_01101B90 = 0;
+        D_01101B94 = 0;
+        D_01101B98 = 0;
+        D_01101B9C = 0;
+        D_01137728 = 6;
+        D_01137720 = 0;
+        D_01137718 = 0;
+        break;
+    case 6:
+        func_001F0D00(4, 0.0f);
         func_0011FF20(D_003FF780, 0);
         return 1;
     }
