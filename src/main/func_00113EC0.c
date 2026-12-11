@@ -20,17 +20,19 @@ extern float D_003FFD10;
 void func_00113EC0(s8 *p) {
     f32 a;
     f32 r;
+    f32 z;
 
     a = func_001751B0(F(0x34) - F(0xB8));
     r = a / 3.0915927410125734 * (20.0f * D_003FFD10);
-    if (a < 0.0f) {
-        if (a - r < 0.0f) {
-            F(0x34) -= r;
-        } else {
+    z = 0.0f;
+    if (!(a < z)) {
+        if (a - r <= z) {
             F(0x34) = F(0xB8);
+        } else {
+            F(0x34) -= r;
         }
     } else {
-        if (a - r <= 0.0f) {
+        if (!(a - r < z)) {
             F(0x34) = F(0xB8);
         } else {
             F(0x34) -= r;
