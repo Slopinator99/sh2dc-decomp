@@ -13,27 +13,37 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 s8 *func_0024DA00(s32 arg0) {
-    f32 temp_f1;
     f32 var_f0;
-    u32 var_a2;
-    s8 *temp_a1;
-    s8 *temp_v1;
     s8 *var_v0;
+    s8 *temp_a1;
+        s8 *temp_v1;
+    u32 var_a2;
+            f32 temp_f1;
 
     var_v0 = NULL;
     var_f0 = 0.0f;
     var_a2 = 0;
+    ;
+    ;
+    ;
+    ;
+    ;
     while (var_a2 < 4) {
         temp_v1 = (signed char *)(arg0 + (var_a2 * 0x54));
         temp_a1 = temp_v1 + 0x1C;
-        if (M2C_FIELD(temp_v1, s32 *, 0x1C) != 0) {
+        if (M2C_FIELD(temp_v1, u32 *, 0x1C) != 0) {
             temp_f1 = M2C_FIELD(temp_a1, f32 *, 0x44);
             if (var_f0 < temp_f1) {
                 var_f0 = temp_f1;
                 var_v0 = temp_a1;
             }
         }
+        ;
+        ;
         var_a2 += 1;
+        ;
+        ;
+        ;
     }
     return var_v0;
 }
