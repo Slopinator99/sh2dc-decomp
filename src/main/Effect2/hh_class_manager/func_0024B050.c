@@ -1,5 +1,5 @@
 /* CFLAGS: -O1,p */
-/* func_0024B050 (the descriptor ring push) and ImpactDescriptor_Post (src/Effect2/hh_class_manager.c). One file
+/* func_0024B050 (the descriptor ring push), QueueObject_deQueue (func_0024B0E0) and ImpactDescriptor_Post (src/Effect2/hh_class_manager.c). One file
    because func_0024B050 is static: ImpactDescriptor_Post keeps its result in t1 across the call, which mwcc only
    does for a static callee defined earlier in the same file. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
@@ -19,7 +19,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 typedef struct { __int128 v[4]; } Q64;
 typedef struct {
     u32 head;
-    u32 pad4;
+    u32 tail;
     u32 count;
     u32 max;
     Q64 *buf;
@@ -35,6 +35,21 @@ static s32 func_0024B050(Ring *r, Q64 *e) {
         r->buf[i] = *e;
         r->head %= r->max;
         r->count = r->count + 1;
+        ret = 1;
+    }
+    return ret;
+}
+
+s32 func_0024B0E0(Ring *r, Q64 *e) {
+    u32 i;
+    s32 ret = 0;
+
+    if (r->count != 0) {
+        i = r->tail;
+        r->tail = i + 1;
+        *e = r->buf[i];
+        r->tail %= r->max;
+        r->count = r->count - 1;
         ret = 1;
     }
     return ret;
