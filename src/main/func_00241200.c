@@ -1,0 +1,30 @@
+/* CFLAGS: -O2,p */
+typedef struct {
+    int id;      /* 0x00 */
+    char pad4[6];
+    short sA;    /* 0x0A */
+    short sC;    /* 0x0C */
+} Hdr;
+typedef struct {
+    int x;
+} Inf;
+extern Hdr *D_011F5C50;
+extern unsigned char D_0123626C;
+Inf *func_002413B0(void);
+
+int func_00241200(void) {
+    if (D_011F5C50->id == -1) {
+        switch (func_002413B0()->x) {
+        case 0xA00E6:
+            return 50;
+        }
+        return 80;
+    }
+    if (D_011F5C50->sA == -1) {
+        if (D_0123626C == 1) {
+            return 40;
+        }
+        return 80;
+    }
+    return D_011F5C50->sA;
+}
