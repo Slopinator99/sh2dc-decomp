@@ -4,6 +4,7 @@ D_0064DE1C = 0x64DE1C;
 _gp = 0x4074F0;
 D_003FF600 = 0x3FF600;
 D_003FF5D4 = 0x3FF5D4;
+D_003FF5D8 = 0x3FF5D8;
 /* EE gcc soft-float helpers that gcc emits by name for double arithmetic (seen in newlib vfprintf.c cvt). */
 dpsub = 0x2C09C0;
 dpcmp = 0x2C0F50;
