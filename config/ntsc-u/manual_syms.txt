@@ -20,5 +20,6 @@ dptoli = 0x2C1058;
 dptoul = 0x2C10F0;
 dptofp = 0x2C11F8;
 fptodp = 0x2C1DF0;
+fptoui = 0x2C1CF0;
 __fixunsdfdi = 0x2BF020;
 __floatdidf = 0x2BF208;
