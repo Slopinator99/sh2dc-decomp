@@ -1,0 +1,63 @@
+/* CFLAGS: -O2,p */
+/* MariaUpdateStatusInitial (src/Chacter/m3_maria_sub.c, beta debug symbols) */
+typedef struct {
+    char pad00[0x20];
+    float pos[4];           /* 0x20 */
+} Obj;
+int func_00125F80(Obj *o);
+Obj *func_00126850(Obj *o, int a);
+extern Obj *D_011C1900;
+extern Obj *D_003FF780;
+extern unsigned char D_011C1C92;
+extern unsigned char D_011C1C91;
+extern unsigned char D_003FFCA4;
+extern Obj *D_011C1C50;
+extern float D_011C1C58;
+extern unsigned char D_011C1A3A;
+extern int D_011C1C84;
+extern int D_011C1C88;
+extern int D_011C1D88;
+extern float D_011C1C6C;
+extern float D_011C1D80;
+
+void func_0020D6C0(Obj *o) {
+    register float *b;
+    register float *a;
+    register float d;
+
+    D_011C1C92 = func_00125F80(D_011C1900);
+    D_011C1C91 = D_003FFCA4;
+    D_011C1C50 = func_00126850(D_011C1900, 0);
+    a = D_003FF780->pos;
+    b = o->pos;
+    asm {
+        .set noreorder
+        lwc1 d, 0(a)
+        lwc1 f8, 0(b)
+        lwc1 f9, 4(a)
+        sub.s d, d, f8
+        lwc1 f10, 4(b)
+        mula.s d, d
+        lwc1 d, 8(a)
+        lwc1 f8, 8(b)
+        sub.s f9, f9, f10
+        sub.s d, d, f8
+        madda.s f9, f9
+        madd.s d, d, d
+        sqrt.s d, d
+        .set reorder
+    }
+    D_011C1C58 = d;
+    if (D_011C1A3A == 7) {
+        D_011C1C84 += D_011C1D88;
+        D_011C1C84 = D_011C1C84 < 0 ? 0 : (D_011C1C84 > D_011C1C88 ? D_011C1C88 : D_011C1C84);
+    }
+    {
+        float t = D_011C1C6C;
+        if (t) {
+            if ((D_011C1C6C = t - D_011C1D80) < 0.0f) {
+                D_011C1C6C = 0.0f;
+            }
+        }
+    }
+}
