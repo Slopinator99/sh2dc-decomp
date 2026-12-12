@@ -1,0 +1,72 @@
+/* CFLAGS: -O2,p */
+/* HH_Class_Blood_02_DesignateLocation_CollisionCheck (src/Effect2/hh_class_blood_02.c, beta debug symbols) */
+typedef struct {
+    float v[4];
+} Vec4;
+typedef struct {
+    Vec4 *vtx;          /* 0x0 */
+    int pad4;
+    unsigned int num;   /* 0x8 */
+    int padC;
+} Shape;
+typedef struct {
+    char pad00[0x12];
+    unsigned char kind; /* 0x12 */
+    char pad13[0x1D];
+    Vec4 pos;           /* 0x30 */
+} BloodObj;
+typedef struct {
+    char pad00[0x10];
+    Vec4 pos;           /* 0x10 */
+} BloodElem;
+void func_002BDDD8(Vec4 *dst, Vec4 *a, Vec4 *b);
+void func_002BDDC0(Vec4 *dst, Vec4 *a, Vec4 *b);
+float func_002BDC20(Vec4 *a, Vec4 *b);
+extern Shape D_0039A2F0[];
+
+int func_002465C0(void *pBlock, BloodElem *el, Vec4 *p) {
+    int r;
+    BloodObj *o;
+    Shape *sh;
+    Vec4 *vtx;
+    unsigned int num;
+    unsigned int i;
+    float d;
+    float max;
+    float min;
+    Vec4 t;
+    Vec4 u;
+
+    r = 0;
+    o = pBlock;
+    sh = &D_0039A2F0[o->kind];
+    vtx = sh->vtx;
+    num = sh->num;
+
+    i = 1;
+    while (i < num) {
+        func_002BDDD8(&t, &o->pos, &vtx[i]);
+        d = func_002BDC20(&t, &t);
+        if (i == 1) {
+            min = d;
+            max = d;
+        }
+        if (d < min) {
+            min = d;
+            asm { nop }
+        }
+        if (!(d <= max)) {
+            max = d;
+            asm { nop }
+        }
+        i++;
+        asm { nop }
+    }
+    func_002BDDC0(&u, p, &el->pos);
+    d = func_002BDC20(&u, &u);
+    min *= 0.95f;
+    if (d < min) {
+        r = 1;
+    }
+    return r;
+}
