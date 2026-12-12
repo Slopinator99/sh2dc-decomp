@@ -45,7 +45,7 @@ static s32 _loadBgCLD_Regist(s32 arg0, s32 arg1, void *arg2, void *arg3) {
 }
 #pragma pop
 
-s32 func_00264620(s32 idx, s32 a, void *b, void *c) {
+static s32 func_00264620(s32 idx, s32 a, void *b, void *c) {
     s32 r = 0;
 
     if ((a != D_0039F400[idx] || (void *)D_0039F440[idx] != b || (void *)D_0039F480[idx] != c) && _loadBgCLD_Delete(idx)) {
@@ -53,6 +53,29 @@ s32 func_00264620(s32 idx, s32 a, void *b, void *c) {
     }
     if (a != 0 && b != 0 && (s32)c > 0 && _loadBgCLD_Regist(idx, a, b, c)) {
         r += 2;
+    }
+    return r;
+}
+
+int func_001D1B60();
+extern s8 D_003C9388[];
+extern s8 D_003C93A0[];
+extern s8 D_003C93D0[];
+
+s32 func_002646E0(s32 slot, s32 mapid, void *addr, void *size) {
+    s32 r;
+
+    r = func_00264620(slot, mapid, addr, size);
+    switch (r) {
+    case 1:
+        func_001D1B60(1, D_003C9388, slot);
+        break;
+    case 2:
+        func_001D1B60(1, D_003C93A0, slot, mapid, addr, size);
+        break;
+    case 3:
+        func_001D1B60(1, D_003C93D0, slot, mapid, addr, size);
+        break;
     }
     return r;
 }
