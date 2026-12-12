@@ -3,6 +3,7 @@ D_0064DE1C = 0x64DE1C;
 /* gcc-built library code addresses sdata through gp (ELF .reginfo gp = 0x4074f0). */
 _gp = 0x4074F0;
 D_003FF600 = 0x3FF600;
+D_003FF5D4 = 0x3FF5D4;
 /* EE gcc soft-float helpers that gcc emits by name for double arithmetic (seen in newlib vfprintf.c cvt). */
 dpsub = 0x2C09C0;
 dpcmp = 0x2C0F50;
