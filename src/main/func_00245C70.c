@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* hh_class_blood_02.c: object initialisation */
+/* blood_02 object initialisation; unnamed, placed by address among the src/Effect2/hh_class_blood_02.c functions */
 typedef struct {
     char pad00[0x12];
     unsigned char x12;   /* 0x12 */

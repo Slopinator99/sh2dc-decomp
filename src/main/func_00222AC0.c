@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* en_arm.c: arm enemy initialisation */
+/* arm enemy initialisation; unnamed, placed by address among the src/Enemy/en_arm.c functions */
 typedef struct { float v[5]; } T5F;
 typedef struct {
     char pad000[0x100];

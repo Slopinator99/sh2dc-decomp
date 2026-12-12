@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* dbSwitch main (src/DBG/dbsw.c) */
+/* debug-switch main loop; unnamed, placed by address among the src/DBG/dbsw_all.c functions */
 int func_0021DC10(void);                /* dbSwitchIsVisible */
 int func_001D10A0(int port, int mask);
 int func_001D1100(int port, int mask);
