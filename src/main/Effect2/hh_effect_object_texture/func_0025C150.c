@@ -9,11 +9,11 @@ typedef struct {
     char pad38[8];
 } TexTrans;
 extern char D_00E56400[];
-void *memset(void *, int, unsigned int);
+void func_00298670(void *, int, int);
 int sh2gfw_set_TexToTrasMan(char *man, int tex, int a, TexTrans *t, unsigned short attr);
 
 void LocalWrapper_TextureTransport_Entry(TexTrans *t, int tex, int a, int attr) {
-    memset(t, 0, 0x40);
+    func_00298670(t, 0, 0x40);
     t->tex = tex;
     t->handle = sh2gfw_set_TexToTrasMan(D_00E56400, tex, a, t, attr | 0xE000);
     t->flag = 0xEF04;
