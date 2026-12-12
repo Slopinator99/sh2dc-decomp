@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* TextureContext_DesignateEntryLevel_EntryCheck (src/Effect2/hh_class_wrapper.c?, beta debug symbols) */
+/* TextureContext_DesignateEntryLevel_EntryCheck (src/Effect2/hh_effect_object_texture.c, beta debug symbols) */
 typedef struct {
     int x0;
     int x4;
