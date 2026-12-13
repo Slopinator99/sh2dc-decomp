@@ -1,0 +1,137 @@
+/* CFLAGS: -O2,p */
+/* Blood phenomenon step (Object_Initialize is func_00247540; placed by address after hh_class_blood_footmark_00) */
+typedef struct {
+    float v[4];
+} __attribute__((aligned(16))) Vec4;
+typedef struct {
+    float m[4][4];
+} __attribute__((aligned(16))) Mat4;
+typedef struct {
+    int enable;             /* 0x00 */
+    char pad04[0xC];
+    int step;               /* 0x10 */
+    float timer;            /* 0x14 */
+    unsigned short kind;    /* 0x18 */
+    unsigned short count;   /* 0x1A */
+} BloodObj;
+typedef struct {
+    char pad00[0x10];
+    Vec4 pos;               /* 0x10 */
+    char pad20[0x18];
+    int x38;                /* 0x38 */
+    int x3C;                /* 0x3C */
+} BloodElem;
+typedef struct {
+    int type;               /* 0x00 */
+    int x04;
+    int x08;
+    int pad0C;
+    Vec4 pos;               /* 0x10 */
+    Vec4 pad20;
+    int pad30[2];
+    int x38;                /* 0x38 */
+    int x3C;                /* 0x3C */
+} ImpactDesc;
+void func_00247540(BloodObj *o, BloodElem *e);      /* Object_Initialize */
+unsigned int func_0029A248(void);                   /* rand */
+float func_002A48A8(float a, float b);              /* fmodf */
+void func_002BDEB0(Mat4 *m);                        /* unit matrix */
+void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
+void func_002BDE08(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
+void func_002BDB88(Vec4 *d, Mat4 *m, Vec4 *v);      /* apply */
+void func_0025BF20(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
+extern float D_0039A990[][3];
+extern Vec4 D_0039A9D0;
+extern Vec4 D_0039A9E0;
+
+static inline float Wrap(float rad_omega) {
+    float rad;
+
+    if (!(rad_omega <= 0.0f)) {
+        rad = func_002A48A8(rad_omega, 6.2831855f);
+        if (!(rad <= 3.1415927f)) {
+            rad -= 6.2831855f;
+        }
+    } else {
+        rad = func_002A48A8(rad_omega, -6.2831855f);
+        if (rad < -3.1415927f) {
+            rad += 6.2831855f;
+        }
+    }
+    return rad;
+}
+
+unsigned int func_00247590(void *pBlock, BloodElem *pE) {
+    unsigned int r = 1;
+    BloodObj *o = pBlock;
+    float yaw;
+    float len;
+
+    switch (o->step) {
+    case 0:
+        func_00247540(o, pE);
+        if (pE->x3C != 0) {
+            o->step = 2;
+        } else {
+            o->step = 1;
+        }
+        break;
+    case 1:
+        if (!(o->timer <= D_0039A990[o->kind][o->count])) {
+            Vec4 v;
+            Mat4 m;
+            ImpactDesc d;
+
+            yaw = Wrap(0.017453292f * ((int)func_0029A248() % 360));
+            len = 50.0f + (float)((int)func_0029A248() % 150);
+            v = D_0039A9D0;
+            v.v[0] = len;
+            func_002BDEB0(&m);
+            func_002BE0A0(&m, &m, yaw);
+            func_002BDE08(&m, &m, &pE->pos);
+            func_002BDB88(&d.pos, &m, &v);
+            d.x04 = 0;
+            d.x08 = 0;
+            d.type = 12;
+            d.x38 = pE->x38;
+            d.x3C = 0;
+            func_0025BF20(&d);
+            o->count++;
+            if (o->count >= 3) {
+                o->step = 3;
+            }
+        }
+        break;
+    case 2:
+        while (o->count < 3) {
+            Vec4 v;
+            Mat4 m;
+            ImpactDesc d;
+
+            yaw = Wrap(0.017453292f * ((int)func_0029A248() % 360));
+            len = 50.0f + (float)((int)func_0029A248() % 150);
+            v = D_0039A9E0;
+            v.v[0] = len;
+            func_002BDEB0(&m);
+            func_002BE0A0(&m, &m, yaw);
+            func_002BDE08(&m, &m, &pE->pos);
+            func_002BDB88(&d.pos, &m, &v);
+            d.x04 = 0;
+            d.x08 = 0;
+            d.type = 12;
+            d.x38 = pE->x38;
+            d.x3C = 1;
+            func_0025BF20(&d);
+            o->count++;
+        }
+        o->step = 3;
+        break;
+    case 3:
+    default:
+        o->enable = 0;
+        r = 0;
+        break;
+    }
+    o->timer += 0.033333335f;
+    return r;
+}
