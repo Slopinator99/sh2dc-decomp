@@ -1,0 +1,128 @@
+/* CFLAGS: -O2,p */
+/* MemoSelect (src/Event/memo.c, beta debug symbols) */
+typedef struct {
+    short flag;             /* 0x0 */
+    short pad2;
+    short name;             /* 0x4 */
+    char pad6[0xA];
+} MemoTbl;
+typedef struct {
+    short idx;              /* 0x0 */
+    short name;             /* 0x2 */
+} MemoItem;
+extern MemoTbl D_00374DE0[];
+extern unsigned int D_011377B0[];
+extern int D_01101B8C;
+extern int D_01101B90;
+extern int D_01101B94;
+extern int D_01101B98;
+extern int D_01101B9C;
+extern int D_011F1EB0;
+extern int D_011F1EA8;
+extern int D_011F1EB8;
+extern char D_011C1E80[];
+int func_001D1100(int port, unsigned long long mask);
+int func_001D1160(int port, int mask);
+void func_00219CA0(int a);                  /* MemoPictureBaseDraw */
+void func_001BE010(void);                   /* fontClear */
+void func_001BEEC0(char *f, unsigned short n, int x, int y);   /* fontPrintStrNum */
+void func_00219D50(short n, int y);         /* MemoSelectBarDraw */
+void func_001C18D0(unsigned char a);        /* fontSetAlpha */
+
+void func_00218F90(void) {
+    MemoItem list[60];
+    int n;
+    int y;
+    int i;
+    int j;
+    short *p;
+    short *q;
+    int a;
+
+    n = 0;
+    for (i = 0; i < 0x39; i++) {
+        if ((D_011377B0[D_00374DE0[i].flag >> 5] >> (D_00374DE0[i].flag & 0x1F)) & 1) {
+            list[n].idx = i;
+            list[n].name = D_00374DE0[i].name;
+            n++;
+        }
+    }
+    if (func_001D1100(0, 0x10000000000000LL) != 0) {
+        D_01101B8C = 2;
+        D_01101B90 = 0;
+        D_01101B94 = 0;
+        D_01101B98 = 0;
+        D_01101B9C = 0;
+    } else if (func_001D1100(0, 0x20000000000000LL) != 0) {
+        D_01101B8C = 3;
+        D_01101B90 = 0;
+        D_01101B94 = 0;
+        D_01101B98 = 0;
+        D_01101B9C = 0;
+    } else if (func_001D1160(0, 0x4400400) != 0) {
+        D_011F1EB0--;
+        if (D_011F1EB0 < 0) {
+            D_011F1EB0 = n - 1;
+        }
+        D_011F1EA8++;
+        if (D_011F1EA8 > 3) {
+            D_011F1EA8 = 3;
+        }
+    } else if (func_001D1160(0, 0x8800800) != 0) {
+        D_011F1EB0++;
+        if (D_011F1EB0 >= n) {
+            D_011F1EB0 = 0;
+        }
+        D_011F1EA8--;
+        if (D_011F1EA8 < -3) {
+            D_011F1EA8 = -3;
+        }
+    }
+    D_011F1EB8 = list[D_011F1EB0].idx;
+    func_00219CA0(0x60);
+    func_001BE010();
+    if (n < 12) {
+        for (i = 0; i < n; i++) {
+            y = 0x100 - n * 16 + i * 32;
+            p = &list[i].name;
+            func_001BEEC0(D_011C1E80, *p, 0x100, y);
+            if (i == D_011F1EB0) {
+                func_00219D50(*p, y);
+            }
+        }
+    } else {
+        for (i = 0; i < 13; i++) {
+            j = i + (D_011F1EB0 + D_011F1EA8 - 6);
+            if (j < 0) {
+                j += n;
+            }
+            if (j >= n) {
+                j -= n;
+            }
+            y = i * 32 + 0x30;
+            switch (i) {
+            default:
+                a = 0x80;
+                break;
+            case 2:
+            case 10:
+                a = 0x40;
+                break;
+            case 1:
+            case 11:
+                a = 0x20;
+                break;
+            case 0:
+            case 12:
+                a = 0x10;
+                break;
+            }
+            func_001C18D0(a);
+            q = &list[j].name;
+            func_001BEEC0(D_011C1E80, *q, 0x100, y);
+            if (j == D_011F1EB0) {
+                func_00219D50(*q, y);
+            }
+        }
+    }
+}
