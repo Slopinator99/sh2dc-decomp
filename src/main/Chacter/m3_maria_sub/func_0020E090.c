@@ -1,0 +1,144 @@
+/* CFLAGS: -O2,p */
+/* MariaCheckAnime (src/Chacter/m3_maria_sub.c, beta debug symbols) */
+typedef struct {
+    char pad[0xC];
+} AnimTbl;
+typedef struct {
+    char pad000[0x2B1];
+    signed char x2B1;       /* 0x2B1 */
+} MariaObj;
+typedef struct {
+    MariaObj *obj;          /* 0x000 */
+    char pad004[0x136];
+    unsigned char x13A;     /* 0x13A */
+    unsigned char x13B;     /* 0x13B */
+    char pad13C[4];
+    int x140;               /* 0x140 */
+    int x144;               /* 0x144 */
+} MariaWork;
+extern MariaWork D_011C1900;
+extern unsigned int D_011C1D70;
+extern unsigned char D_011C1C8E;
+extern unsigned short D_011C1C8C;
+extern short D_011C1A34;
+extern AnimTbl D_003C6E90[];
+extern AnimTbl D_003C6E9C;
+extern AnimTbl D_003C6EA8;
+extern AnimTbl D_003C6EB4;
+extern AnimTbl D_003C6EC0;
+extern AnimTbl D_003C6ECC;
+extern AnimTbl D_003C6EE4;
+extern AnimTbl D_003C7058;
+extern AnimTbl D_003C7064;
+int func_0020A200(int f);                   /* mar_anime_flg_on */
+void func_0020A1A0(int *p, int f);          /* mar_flg_on */
+void func_0020A1C0(int *p, int f);          /* mar_flg_off */
+void func_0020E030(AnimTbl *a, int n);      /* maria_anim_set_all */
+
+void func_0020E090(void) {
+    MariaWork *w = &D_011C1900;
+    MariaObj *o = D_011C1900.obj;
+    int p;                  /* one variable for the table index and the entry address (both in s2) */
+    int n;
+
+    if (func_0020A200(2) == 0 && (w->x13A != D_011C1D70 || func_0020A200(0x40) != 0)) {
+        switch (w->x13A) {
+        case 0:
+            p = (int)&D_003C6E9C;
+            func_0020E030((AnimTbl *)p, 4);
+            func_0020A1A0(&w->x140, 2);
+            break;
+        case 1:
+            switch (D_011C1C8E) {
+            case 0:
+                p = 0x10;
+                break;
+            case 1:
+                p = 0x12;
+                break;
+            case 2:
+                p = 0x13;
+                break;
+            }
+            p = (int)&D_003C6E90[p - 10];
+            func_0020E030((AnimTbl *)p, 4);
+            func_0020A1A0(&w->x140, 2);
+            break;
+        case 2:
+            p = (int)&D_003C6EE4;
+            func_0020E030((AnimTbl *)p, 4);
+            func_0020A1A0(&w->x140, 2);
+            break;
+        case 3:
+            p = (int)&D_003C6ECC;
+            func_0020E030((AnimTbl *)p, 4);
+            func_0020A1A0(&w->x140, 2);
+            break;
+        case 4:
+            p = (int)&D_003C6EC0;
+            func_0020E030((AnimTbl *)p, 4);
+            func_0020A1A0(&w->x140, 2);
+            break;
+        case 5:
+            switch (D_011C1A34) {
+            case -1:
+                p = (int)&D_003C7064;
+                break;
+            case 1:
+                p = (int)&D_003C7058;
+                break;
+            }
+            if (D_011C1A34 != 0) {
+                func_0020E030((AnimTbl *)p, 4);
+                func_0020A1A0(&w->x140, 2);
+            }
+            break;
+        case 6:
+            switch (w->x13B) {
+            case 7:
+                n = 10;
+                func_0020A1A0(&w->x140, 4);
+                break;
+            case 2:
+                n = 2;
+                break;
+            default:
+                n = 4;
+                func_0020A1A0(&w->x140, 2);
+                break;
+            }
+            p = (int)&D_003C6EA8;
+            func_0020E030((AnimTbl *)p, n);
+            break;
+        case 7:
+            if (w->x13B == 6) {
+                n = 10;
+                func_0020A1A0(&w->x140, 4);
+            } else {
+                n = 4;
+                func_0020A1A0(&w->x140, 2);
+            }
+            p = (int)&D_003C6EB4;
+            func_0020E030((AnimTbl *)p, n);
+            break;
+        case 8:
+            p = (int)&D_003C6E90[D_011C1C8C - 10];
+            func_0020E030((AnimTbl *)p, 4);
+            func_0020A1A0(&w->x140, 2);
+            break;
+        }
+        D_011C1D70 = w->x13A;
+        func_0020A1C0(&w->x140, 0x40);
+    }
+    if (o->x2B1 < 3) {
+        func_0020A1C0(&w->x140, 2);
+    }
+    if (o->x2B1 < 9) {
+        func_0020A1C0(&w->x140, 4);
+    }
+    if (o->x2B1 == -1) {
+        func_0020A1A0(&w->x144, 1);
+    } else {
+        func_0020A1C0(&w->x144, 1);
+    }
+}
