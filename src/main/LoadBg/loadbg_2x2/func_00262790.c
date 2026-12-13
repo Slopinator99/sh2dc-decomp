@@ -54,7 +54,7 @@ int func_00262790(int room, int *ids) {
     int t;
     unsigned int hi;
 
-    if (!D_0120D9C0.enable) {
+    if (D_0120D9C0.enable == 0) {
         return 0;
     }
     if (func_002626F0(room) != 0) {
@@ -66,10 +66,8 @@ int func_00262790(int room, int *ids) {
     w->list[w->count++] = slot;
     n = 0;
     j = 0;
-    ;
-    ;
-    while (5 > j) {
-        if (4 == j) {
+    while (j < 5) {
+        if (j == 4) {
             if (((ids[0] >> 16) & 0xFFFF) == 5) {
                 id = ids[3] + 1;
             } else {
@@ -79,7 +77,7 @@ int func_00262790(int room, int *ids) {
             id = ids[j];
             asm { nop }
         }
-        if (0 != id) {
+        if (id != 0) {
             hi = (id >> 16) & (mask = 0xFFFF);
             func_001BAAB0(hi);
             blk = func_001E9930(hi & 0xFF, id & 0xFFFF);
@@ -88,37 +86,32 @@ int func_00262790(int room, int *ids) {
             t = blk->x4;
             ((BgFile *)((char *)files + ((n + 1) << 4)))->file = t;
             t = blk->xC;
-            ((BgFile *)((char *)files + ((2 + n) << 4)))->file = t;
+            ((BgFile *)((char *)files + ((n + 2) << 4)))->file = t;
             t = blk->x0;
-            ((BgFile *)((char *)files + ((3 + n) << 4)))->file = t;
+            ((BgFile *)((char *)files + ((n + 3) << 4)))->file = t;
             n += 4;
         } else {
             k = 0;
-            ;
             while (k < 4) {
                 files[n].file = 0;
                 n++;
                 k++;
-                ;
             }
             asm { nop }
         }
         j++;
         asm { nop }
-        ;
-        ;
     }
     slot->num = 20;
     slot->x13 = 1;
     slot->x10 = 0;
     i = 0;
-    ;
     while (i < n) {
         off = i * 16;
         f = (BgFile *)(off + (char *)files);
         file = f->file;
         size = 0;
-        if (file) {
+        if (file != 0) {
             size = func_0025D8D0(file);
             asm { nop }
         }
@@ -131,7 +124,6 @@ int func_00262790(int room, int *ids) {
         ((BgFile *)(off + (int)files))->xC = 0;
         i++;
         asm { nop }
-        ;
     }
     return 0;
 }
