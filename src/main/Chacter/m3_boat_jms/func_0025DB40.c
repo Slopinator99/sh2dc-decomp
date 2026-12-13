@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* BoatPlayerCheckControl (src/Chacter/m3_boat.c, beta debug symbols) */
+/* BoatPlayerCheckControl (src/Chacter/m3_boat_jms.c, beta debug symbols) */
 typedef struct {
     float v[4];
 } Vec4;
