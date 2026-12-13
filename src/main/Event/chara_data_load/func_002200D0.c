@@ -1,0 +1,119 @@
+/* CFLAGS: -O2,p */
+/* CharaDataLoadExecJames (src/Event/chara_data_load.c, beta debug symbols) */
+typedef struct {
+    unsigned char ctgry;    /* 0x00 */
+    unsigned char x01;      /* 0x01 */
+    short kind;             /* 0x02 */
+    int file0;              /* 0x04 */
+    char *addr0;            /* 0x08 */
+    int size0;              /* 0x0C */
+    int file1;              /* 0x10 */
+    char *addr1;            /* 0x14 */
+    int size1;              /* 0x18 */
+    int file2;              /* 0x1C */
+    char *addr2;            /* 0x20 */
+    int size2;              /* 0x24 */
+    int x28;                /* 0x28 */
+    int x2C;                /* 0x2C */
+    int x30;                /* 0x30 */
+} MemAdmin;
+typedef struct {
+    char pad00[4];
+    short kind;             /* 0x04 */
+    short req;              /* 0x06 */
+    int load0;              /* 0x08 */
+    int file0;              /* 0x0C */
+    char *addr0;            /* 0x10 */
+    int load1;              /* 0x14 */
+    int file1;              /* 0x18 */
+    char *addr1;            /* 0x1C */
+    int load2;              /* 0x20 */
+    int file2;              /* 0x24 */
+    char *addr2;            /* 0x28 */
+} WeaponLoad;
+extern MemAdmin D_011F2B40[];
+extern unsigned char D_0123626C;
+int func_00221FF0(int ctgry);           /* SeekMemAdminCtgry */
+char *func_00221750(int size);
+
+extern int D_011F2730;
+extern unsigned char D_012361E0;
+extern int D_00376C90[];
+extern int D_003FFCD0;
+typedef struct {
+    char pad00[0x2C];
+    int x2C;                /* 0x2C */
+} Player;
+extern Player *D_011377A0;
+void func_00182BC0(int id);             /* sh2gfw_Delete_Model_from_CharaID */
+void func_0025D940(int file, char *addr);
+
+void func_002200D0(WeaponLoad *w) {
+    int k;
+    int size;
+    int f;
+
+    k = func_00221FF0(2);
+    if (k == 0x25) {
+        k = func_00221FF0(0);
+        D_011F2B40[k].ctgry = 2;
+        D_011F2B40[k].x01 = 0;
+        D_011F2B40[k].kind = w->req;
+        size = 0x138000;
+        if (D_0123626C == 1) {
+            size = 0x10C000;
+        }
+        w->addr0 = func_00221750(size);
+        w->load0 = 1;
+        D_011F2B40[k].file0 = w->file0;
+        D_011F2B40[k].addr0 = w->addr0;
+        D_011F2B40[k].size0 = size;
+        size = 0xE2000;
+        if (D_0123626C == 1) {
+            size = 0x8E000;
+        }
+        w->addr1 = func_00221750(size);
+        w->load1 = 1;
+        D_011F2B40[k].file1 = w->file1;
+        D_011F2B40[k].addr1 = w->addr1;
+        D_011F2B40[k].size1 = size;
+        size = 0x4000;
+        if (D_0123626C == 1) {
+            size = 0x4000;
+        }
+        w->addr2 = func_00221750(size);
+        w->load2 = 1;
+        D_011F2B40[k].file2 = w->file2;
+        D_011F2B40[k].addr2 = w->addr2;
+        D_011F2B40[k].size2 = size;
+    } else {
+        w->kind = D_011F2B40[k].kind;
+        D_011F2B40[k].kind = w->req;
+        w->addr0 = D_011F2B40[k].addr0;
+        if (w->file0 != 0 && w->file0 != D_011F2B40[k].file0) {
+            w->load0 = 1;
+            func_00182BC0(w->kind);
+            D_011F2B40[k].file0 = w->file0;
+        }
+        w->addr1 = D_011F2B40[k].addr1;
+        if (w->file1 != 0 && w->file1 != D_011F2B40[k].file1) {
+            w->load1 = 1;
+            D_011F2B40[k].file1 = w->file1;
+        }
+        w->addr2 = D_011F2B40[k].addr2;
+        if (w->file2 != 0 && w->file2 != D_011F2B40[k].file2) {
+            w->load2 = 1;
+            D_011F2B40[k].file2 = w->file2;
+        }
+    }
+    if (D_0123626C == 1) {
+        D_011F2730 = 0;
+    } else {
+        f = D_00376C90[D_012361E0];
+        if (f != D_011F2730) {
+            D_011F2730 = f;
+            func_0025D940(f, w->addr1 + 0x84000);
+            D_003FFCD0 = D_011377A0->x2C;
+        }
+    }
+}
