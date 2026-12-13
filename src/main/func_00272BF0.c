@@ -1,0 +1,109 @@
+/* CFLAGS: -O2,p */
+/* Per-room shadow mode parameters (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
+typedef struct {
+    short mode;         /* 0x00 */
+    float x4;           /* 0x04 */
+    float x8;           /* 0x08 */
+    float xC;           /* 0x0C */
+} ShadowMode;
+float func_00276440(void);          /* get_demo_frame */
+void func_001ADFE0(void);           /* sh2shd_bg_shadow_off */
+void func_00121000(float mat[4][4], unsigned short kind, unsigned short id, unsigned int parts_name);
+void func_002765F0(void);
+
+void func_00272BF0(ShadowMode *out, int room) {
+    float f;
+    float m[4][4];
+
+    f = func_00276440();
+    out->x8 = 1500.0f;
+    out->x4 = 200.0f;
+    out->xC = 1.0f;
+    out->mode = -1;
+    switch (room) {
+    case 9:
+        out->mode = 3;
+        break;
+    case 0xA:
+        out->mode = 9;
+        break;
+    case 0xB:
+        out->mode = 2;
+        out->x8 = 1500.0f;
+        out->x4 = 1000.0f;
+        out->xC = 10.0f;
+        break;
+    case 0xE:
+        out->mode = 3;
+        out->x8 = 1800.0f;
+        out->x4 = 500.0f;
+        out->xC = 10.0f;
+        break;
+    case 0x10:
+        out->mode = 9;
+        break;
+    case 0x13:
+        out->mode = 8;
+        break;
+    case 0x22:
+        break;
+    case 0x27:
+        break;
+    case 0x29:
+        out->mode = 9;
+        break;
+    case 0x2F:
+        if (!(f < 498.0f) && f <= 559.0f) {
+            out->mode = 8;
+            out->x8 = 500.0f;
+            out->xC = 1.0f;
+            out->x4 = 700.0f;
+        }
+        break;
+    case 0x31:
+    case 0x32:
+        out->x8 = 1500.0f;
+        out->x4 = 200.0f;
+        out->xC = 1.0f;
+        out->mode = -1;
+        break;
+    case 0x3F:
+        func_001ADFE0();
+        break;
+    case 0x44:
+        out->mode = -1;
+        if (!(f < 136.0f) && f <= 192.0f) {
+            out->mode = 9;
+        } else if (!(f < 517.0f) && f <= 593.0f) {
+            out->mode = 9;
+        } else if (!(f < 715.0f) && f <= 801.0f) {
+            out->mode = 9;
+        } else if (!(f < 979.0f) && f <= 1020.0f) {
+            out->mode = 9;
+        } else if (!(f < 2290.0f) && f <= 2550.0f) {
+            out->mode = 1;
+        }
+        break;
+    case 0x4E:
+        func_00276440();
+        func_00121000(m, 0x104, 0, 0);
+        if (m[3][2] < 59000.0f) {
+            out->mode = 9;
+        }
+        break;
+    case 0x51:
+        out->mode = 4;
+        break;
+    case 0x52:
+        out->mode = 4;
+        break;
+    case 0x54:
+        if (!(f < 1670.0f)) {
+            func_002765F0();
+        }
+        break;
+    default:
+        out->mode = -1;
+        break;
+    }
+}
