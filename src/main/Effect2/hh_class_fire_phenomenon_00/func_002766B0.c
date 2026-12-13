@@ -34,7 +34,7 @@ typedef struct {
     int x38;            /* 0x38 */
     int x3C;            /* 0x3C */
 } ImpactDesc;
-void func_00276630(FireObj *o, void *pE);   /* Object_Initialize; reads only o, but the caller passes pE (keeps a1 live) */                     /* Object_Initialize */
+void func_00276630(FireObj *o, void *pE);   /* Object_Initialize; reads only o, but the caller passes pE (keeps a1 live) */
 void func_002BDE38(Vec4 *dst, Vec4 *src);
 void func_002BDDA8(Vec4 *dst, Vec4 *a, Vec4 *b);
 void func_0025BF20(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
