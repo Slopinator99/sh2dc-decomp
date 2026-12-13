@@ -1,0 +1,65 @@
+/* CFLAGS: -O2,p */
+/* BoatPlayerCheckControl (src/Chacter/m3_boat.c, beta debug symbols) */
+typedef struct {
+    float v[4];
+} Vec4;
+typedef struct {
+    char pad000[0x20];
+    Vec4 m[4];          /* 0x020 */
+    char pad060[0x1D0];
+    float x230;         /* 0x230 */
+    float x234;         /* 0x234 */
+    float x238;         /* 0x238 */
+} PlChr;
+void BoatPlayerCheckSetParameterPhase1(PlChr *p);
+void BoatPlayerCheckAnime(void);
+int shCharacterAnimeCounterGet(void *c);
+void shCharacterAnimeCounterSet_(PlChr *c, int a, int n);
+void shCharacterAnimeSpeedAdd_(PlChr *c, int a, short s);
+void SCRotZYXSwitch(PlChr *c, int a);
+Vec4 *GetPlayerInfoForCameraCtrl(void);
+void func_002BE148(float (*dst)[4], float (*src)[4], float *v);
+void func_002BE0A0(float (*dst)[4], float (*src)[4], float a);
+void shCharacterGetSubCharacter(int a, int b);
+extern PlChr *D_003FF780;
+extern void *D_0120D710;
+extern short D_0120D72C;
+extern float D_0120D470[4][4];
+extern float D_002D0990[4][4];
+
+void func_0025DB40(void) {
+    int cnt;
+    Vec4 *m;
+    float *row;
+    PlChr *pl;
+    float tmp[4];
+
+    BoatPlayerCheckSetParameterPhase1(pl = D_003FF780);
+    BoatPlayerCheckAnime();
+    cnt = shCharacterAnimeCounterGet(D_0120D710);
+    shCharacterAnimeCounterSet_(D_003FF780, 1, cnt);
+    shCharacterAnimeCounterSet_(D_003FF780, 2, cnt);
+    shCharacterAnimeSpeedAdd_(D_003FF780, 1, D_0120D72C);
+    shCharacterAnimeSpeedAdd_(D_003FF780, 2, D_0120D72C);
+    SCRotZYXSwitch(D_003FF780, 1);
+    m = GetPlayerInfoForCameraCtrl();
+    D_003FF780->m[0] = m[0];
+    D_003FF780->m[1] = m[1];
+    D_003FF780->m[2] = m[2];
+    D_003FF780->m[3] = m[3];
+    row = D_003FF780->m[1].v;
+    tmp[0] = row[0];
+    tmp[1] = 0.0f;
+    tmp[2] = row[2];
+    tmp[3] = 1.0f;
+    func_002BE148(D_0120D470, D_002D0990, tmp);
+    func_002BE0A0(D_0120D470, D_0120D470, row[1]);
+    D_0120D470[3][0] = D_003FF780->m[0].v[0];
+    D_0120D470[3][1] = D_003FF780->m[0].v[1];
+    D_0120D470[3][2] = D_003FF780->m[0].v[2];
+    D_0120D470[3][3] = 1.0f;
+    pl->x230 = -D_003FF780->m[1].v[0];
+    pl->x238 = -D_003FF780->m[1].v[2];
+    pl->x234 = 0.0f;
+    shCharacterGetSubCharacter(0x10B, -1);
+}
