@@ -1,0 +1,17 @@
+/* CC: ee-gcc -O2 -G0 */
+typedef struct { unsigned int *pCurrent; unsigned int *pBase; unsigned int *pDmaTag; unsigned int *pVifCode; } Pk;
+void func_002BC790(Pk *, void *, unsigned int, unsigned int, unsigned int, unsigned int);
+void func_002BC938(Pk *pk, int vuaddr, char *data, unsigned int size, unsigned int w2)
+{
+    unsigned short addr = vuaddr;
+    unsigned int n;
+
+    while (size) {
+        n = size > 0x80 ? 0x80 : size;
+        func_002BC790(pk, data, n, w2, addr | ((n * 2 & 0xFF) << 16) | 0x4A000000, 0);
+        size -= n;
+        data += n * 16;
+        addr += n * 2;
+        w2 = 0;
+    }
+}
