@@ -1,0 +1,80 @@
+# Hand-matching plan
+
+Written 2026-12-18, when the automatic tools (pattern sweeps, family generators, m2c batch, permuter) had stopped
+finding matches. Everything left needs hand work. Numbers come from `build/_s/unm.py` and `tools/areas.py` on that
+date; re-measure before each phase. `unm.py` over-reports by about 150 (functions matched inside multi-function or
+real-named files), so the true total is about 1,080 unmatched of 5,448.
+
+## What is left
+
+| Size (bytes) | Functions | Bytes | With a near-miss draft | Of these in the ee-gcc SDK region |
+|---|---|---|---|---|
+| < 0x100 | 343 | 49 K | 85 | 135 |
+| 0x100–0x200 | 368 | 136 K | 24 | 147 |
+| 0x200–0x400 | 269 | 190 K | 19 | 70 |
+| 0x400–0x800 | 151 | 214 K | 3 | 27 |
+| 0x800–0x1000 | 77 | 210 K | 2 | 22 |
+| ≥ 0x1000 | 24 | 157 K | 0 | 1 |
+
+By function count the work is mostly small functions. By code size it is the other way round: the 252 functions above
+0x400 hold 60% of the unmatched bytes. That is why the project is at about 80% of functions but about 50% of code.
+
+Near-miss drafts in `src/nonmatching` (166), by `tools/triage.py`: size 94, other 31, order 24, regs 11, imm 3,
+error 3.
+
+## Phase A: small functions (< 0x200, about 700)
+
+- Work by family, not by address. Group functions that call the same helpers or touch the same globals, match one by
+  hand, then reuse it as a template. In the SDK this went at about 3–6 tool calls per function (cdvd and memory-card
+  RPC wrappers, IPU and DMA register code).
+- Budget: three attempts per function. After that, park the best draft (`build/_hm/park_<addr>.c`) for the permuter
+  and move on.
+- Genuine hand-written asm (no C prologue, MMI, COP0) goes through `build/_s/a2c.py`. Only use it when the original
+  really is asm. Most functions carrying splat's "Handwritten function" marker are compiled C with one odd instruction,
+  and they need real decompilation.
+
+## Phase B: blocker patterns (time-boxed research)
+
+Each of these blocks several functions at once, so cracking one is worth a few hours. Stop after the time box and park.
+
+| Pattern | Seen in | Unlocks |
+|---|---|---|
+| Timeout loop whose condition folds to `while (0)` but still emits a loop (libdma) | 002A6D28, 002A6E00, 002A6EE8, 002A6FD0, 002A7098, 002A7188, 002A7278, 002A7340 | about 8 |
+| gcc switch case-tree order | 002ABC70, 002B8D00, 002AA438 | 3+ |
+| v0/v1 choice for a global's `lui` | 002A6A00, 002BA8A8, many SDK near misses | 10+ |
+| Store not moved into a `jal` delay slot when it should be | 002BAE68 | a few |
+| Repeated multiply not merged by CSE | 002BAD88 | a few |
+| `& 0xFFFFFFFF` on a u_long compiles to `lwu` | 002A79A8 | a few |
+
+Lessons go in `docs/` and in the memory note as each one is solved.
+
+## Phase C: mid-size functions (0x200–0x800, about 420)
+
+- Work one source directory at a time (directories come from the beta debug symbols). Shared structs and globals
+  then get defined once, in a header, and documented in `docs/`. Without them every function starts from zero.
+- Order: first the directories closest to done, then the subsystems the port needs most.
+  - Nearly done: Multi_thr 93%, SH2_common 95%, Collision 91%, Effect2 87%, Effect 85%, LoadBg 85%, Enemy 85%.
+  - Port-critical: M2 files, input, save and sound (70%), and M3 graphics framework (72%; GFW, shGs, Font).
+- Start each function from an m2c draft with context (`tools/m2c_batch.py --ctx`), then fix by hand.
+
+## Phase D: large functions (≥ 0x800, about 100, 370 K)
+
+- Each one is a project: two to several sessions.
+- Needs Phase C's structs for its directory first.
+- Weakest areas by code share: Item 6%, Lens 5%, Font 13%, shGs 22%.
+- How much effort this phase deserves depends on the pure-vs-hybrid decision below.
+
+## Decisions for the user
+
+1. **Pure vs hybrid.** In a pure decompilation every function must match. In a hybrid port, stubborn functions can stay
+   as asm while the port goes ahead. This mostly affects Phase D and the Phase B blockers.
+2. **Order of Phase C:** by closeness to completion, which gives the fastest count gains, or by port value (M2 and M3
+   first).
+
+## Running it
+
+- Unattended between hand sessions: `build/_s/night.sh SECS WORKERS` gives long permuter runs to near misses that
+  differ only in registers, order or immediates. It link-checks, commits each match on its own, and rolls back on
+  failure. `tools/auto_round.py` does the same for parked drafts and all near misses.
+- Every batch: `make link` must report byte-identical, then one commit per function. Never push.
+- Don't install files while a background link is running.
