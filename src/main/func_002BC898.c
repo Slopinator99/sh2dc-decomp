@@ -1,0 +1,14 @@
+/* CC: ee-gcc -O2 -G0 */
+typedef struct { unsigned int *pCurrent; unsigned int *pBase; unsigned int *pDmaTag; unsigned int *pVifCode; } Pk;
+unsigned int *func_002BC6E0(Pk *);
+void func_002BC898(Pk *pk, unsigned int opt)
+{
+    unsigned int *p;
+
+    pk->pDmaTag = func_002BC6E0(pk);
+    p = pk->pCurrent;
+    *p++ = opt | 0x70000000;
+    pk->pVifCode = 0;
+    *p = 0;
+    pk->pCurrent = p + 1;
+}
