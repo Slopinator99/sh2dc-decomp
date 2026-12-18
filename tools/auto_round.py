@@ -94,9 +94,14 @@ def main():
         r = run(["make", "link"], timeout=3600)
         if "OK: linked segment is byte-identical" in r.stdout:
             new = sorted(set(re.findall(r"func_[0-9A-F]{8}", git("status", "--porcelain", "-uall", "--", "src/main", "src/overlays"))))
-            git("add", "-A", "src")
-            msg = "Auto round: %d matches\n\n%s\n\n%s" % (len(new), "\n".join(new), TRAILER)
-            run(["git", "commit", "-q", "-m", msg])
+            # one function per commit: stage only the paths that carry this function's name
+            for fn in new:
+                paths = [l[3:].strip() for l in git("status", "--porcelain", "-uall", "--", "src").splitlines() if fn in l]
+                git("add", "-A", "--", *paths)
+                run(["git", "commit", "-q", "-m", "Match %s (permuter, auto round)\n\n%s" % (fn, TRAILER)])
+            if src_dirty():  # anything not tied to a function name
+                git("add", "-A", "src")
+                run(["git", "commit", "-q", "-m", "Auto round: remaining src changes\n\n%s" % TRAILER])
             report.append("committed %d: %s" % (len(new), " ".join(new)))
         else:
             git("checkout", "--", "src")
