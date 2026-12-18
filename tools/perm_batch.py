@@ -32,7 +32,10 @@ def verify(c, text):
         rom = (ROOT / re.search(r"target_path: (\S+)", cfg).group(1)).read_bytes()
         vram, off = int(re.search(r"vram: (0x[0-9a-f]+)", cfg).group(1), 16), 0x40
         text_s = ROOT / ("asm/ntsc-u/overlays/%s/text.s" % ovl)
-    size = int(re.search(r"nonmatching %s, (0x[0-9A-Fa-f]+)" % c.stem, text_s.read_text()).group(1), 16)
+    m = re.search(r"nonmatching %s, (0x[0-9A-Fa-f]+)" % c.stem, text_s.read_text())
+    if not m and not ovl:  # the code island inside .data, loaded with the main segment
+        m = re.search(r"nonmatching %s, (0x[0-9A-Fa-f]+)" % c.stem, (ROOT / "asm/ntsc-u/text2.s").read_text())
+    size = int(m.group(1), 16)
     tmp = Path(tempfile.mkdtemp())
     o = P.compile_src(text, flags_of(text), tmp)
     if not o:

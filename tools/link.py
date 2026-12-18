@@ -181,7 +181,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (ROOT / "build/ntsc-u/asmobj").mkdir(parents=True, exist_ok=True)
     # everything except text.s (which is chunked below) is assembled as it is
-    for src in [ASM / "text2.s", *sorted((ASM / "data").glob("*.s"))]:
+    for src in sorted((ASM / "data").glob("*.s")):
         assemble(src, ROOT / "build/ntsc-u/asmobj" / (src.stem + ".o"))
     matched = {}
     rodata_mark = {}
@@ -203,6 +203,25 @@ def main():
         m = re.search(r"/\* DATA: (0x[0-9A-Fa-f]+) \*/", c.read_text(encoding="utf-8", errors="replace")[:4096])
         if m:
             data_mark[int(c.stem[5:], 16)] = int(m.group(1), 16)
+
+    # text2 (the code island inside .data) is assembled whole. A matched function there must have a .text without
+    # relocations (hand-written asm with absolute .word values); its bytes replace the function's body via .incbin.
+    text2 = (ASM / "text2.s").read_text()
+    n_text2 = 0
+    for addr, (stem, obj) in list(matched.items()):
+        if f"\nglabel {stem}\n" not in text2:
+            continue
+        rel = subprocess.run([f"{BIN}-readelf", "-r", "-W", str(obj)], capture_output=True, text=True).stdout
+        if ".rel.text" in rel:
+            sys.exit(f"{obj}: a text2 function must have no relocations in .text")
+        binf = OUT / f"{stem}.bin"
+        run([f"{BIN}-objcopy", "-O", "binary", "-j", ".text", obj, binf])
+        text2 = re.sub(r"(\nglabel %s\n).*?(\nendlabel %s\n)" % (stem, stem),
+                       lambda m: f'{m.group(1)}    .incbin "{binf}"{m.group(2)}', text2, flags=re.S)
+        del matched[addr]
+        n_text2 += 1
+    (OUT / "text2.s").write_text(text2)
+    assemble(OUT / "text2.s", ROOT / "build/ntsc-u/asmobj/text2.o")
 
     # A C file may define several functions: a caller plus the `static` helpers it calls (the original compiler only
     # keeps caller-saved registers live across a call when the callee is static in the same file). Such an object is
@@ -424,7 +443,7 @@ def main():
 
     built = binf.read_bytes()
     orig = ROM.read_bytes()[LOAD_OFF:LOAD_OFF + LOAD_SIZE]
-    n = len(matched)
+    n = len(matched) + n_text2
     if built == orig:
         print(f"OK: linked segment is byte-identical to the original ({n} functions from C, rest from asm)")
         return 0
