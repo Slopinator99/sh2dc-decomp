@@ -125,3 +125,17 @@ Lessons go in `docs/` and in the memory note as each one is solved.
 - A whole-file source with the static helper keeps the caller's argument registers across the call (001CEA00 with
   001CE920), but the temporaries still came out in other registers; parked as
   `build/_hm/wholefile_001CE920_001CEA00.c`.
+
+### Round 5
+
+- A loop that falls into the function's end leaves a join `nop` before `jr ra`; when the original branches straight to
+  `jr`, write the guard as an early `return` instead of wrapping the body in `if` (0019AFA0).
+- To get a global float loaded before the converted int it is compared with, read it through a comma expression into
+  a local: `(n = D_x, (float)z < n)` (001406C0).
+- GS packet builders (callers of 002BCCB8/002BCEA8/002BCED0): a 16-byte constant passed as `*(u128 *)&q` from a
+  16-byte aligned struct; qword stores into the packet as `*(u128 *)p = *(u128 *)&v`; a float's bits as
+  `*(unsigned int *)&f`. When the original reads the high half before computing the low one, split it into
+  statements, with the low half an `unsigned int` (0018D6E0). A stack slot outside a struct's 16 bytes is its own
+  local (0018D6E0's `w = 1.0f`).
+- `slt $t7` + `movn` (clamp) and `min.s`/`max.s` are the original's inline-asm macros; skip those functions for now.
+- `build/_s/rd.py` can hide real differences; trust the MATCH line of `tv.py`.
