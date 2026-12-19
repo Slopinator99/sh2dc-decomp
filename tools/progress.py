@@ -31,19 +31,27 @@ def pct(a, b):
 
 
 def gauge_svg(label, done, total):
-    """A self-contained horizontal gauge: label, bar filled to done/total, percentage and counts."""
+    """A self-contained horizontal gauge: label, bar filled to done/total, percentage, then the counts.
+
+    Each piece has its own column (percentage right-aligned in a fixed slot, counts after it), so long counts never
+    run into the percentage."""
     frac = done / total if total else 0
     pc = f"{100 * frac:.2f}%"
-    w, bar_x, bar_w = 420, 150, 180
+    bar_x, bar_w = 170, 180
+    pc_end = bar_x + bar_w + 70            # "100.00%" in bold 12px fits in ~60px
+    counts = f"{done:,} / {total:,}"
+    # one width for every gauge so they line up; grows only if the counts ever need more (~6.5px a character at 10px)
+    w = max(590, pc_end + 14 + int(len(counts) * 6.5) + 10)
     fill = max(bar_w * frac, 2 if done else 0)
+    font = 'font-family="Verdana,DejaVu Sans,sans-serif"'
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="28" role="img" aria-label="{label}: {pc}">
-  <title>{label}: {pc} ({done:,} / {total:,})</title>
+  <title>{label}: {pc} ({counts})</title>
   <rect width="{w}" height="28" rx="4" fill="#24292f"/>
-  <text x="10" y="18" fill="#ffffff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12">{label}</text>
+  <text x="10" y="18" fill="#ffffff" {font} font-size="12">{label}</text>
   <rect x="{bar_x}" y="8" width="{bar_w}" height="12" rx="3" fill="#57606a"/>
   <rect x="{bar_x}" y="8" width="{fill:.1f}" height="12" rx="3" fill="#2da44e"/>
-  <text x="{bar_x + bar_w + 8}" y="18" fill="#ffffff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" font-weight="bold">{pc}</text>
-  <text x="{w - 8}" y="18" fill="#c9d1d9" font-family="Verdana,DejaVu Sans,sans-serif" font-size="10" text-anchor="end">{done:,}/{total:,}</text>
+  <text x="{pc_end}" y="18" fill="#ffffff" {font} font-size="12" font-weight="bold" text-anchor="end">{pc}</text>
+  <text x="{pc_end + 14}" y="18" fill="#c9d1d9" {font} font-size="10">{counts}</text>
 </svg>
 """
 
@@ -87,15 +95,18 @@ def main():
     m_n = sum(1 for f in funcs if f[0] in matched)
     m_b = sum(f[2] for f in funcs if f[0] in matched)
 
-    ov_funcs = ov_files = ov_done = 0
+    ov_funcs = ov_files = ov_done = ov_b = ov_mb = 0
     for p in sorted((asm / "overlays").glob("*/text.s")):
-        ov_funcs += len(functions(p))
+        ofuncs = functions(p)
+        ov_funcs += len(ofuncs)
+        ov_b += sum(f[2] for f in ofuncs)
         # a file can define a caller plus its static helpers: count every function defined, not files
         defined = set()
         for c in (ROOT / "src/overlays" / p.parent.name).glob("func_*.c"):
             defined.add(c.stem)
             defined.update(re.findall(r"^[^\s#/].*\b(func_[0-9A-F]{8})\([^;]*\)\s*\{", c.read_text(), re.M))
         ov_done += len(defined)
+        ov_mb += sum(f[2] for f in ofuncs if f[0] in defined)
         ov_files += 1
 
     if "--short" in sys.argv:
@@ -107,7 +118,9 @@ def main():
     gdir.mkdir(parents=True, exist_ok=True)
     gauges = [("main-functions", "Main: functions", m_n, tot_n),
               ("main-code", "Main: code bytes", m_b, tot_b),
-              ("overlay-functions", "Overlays: functions", ov_done, ov_funcs)]
+              ("overlay-functions", "Overlays: functions", ov_done, ov_funcs),
+              ("total-functions", "Total: functions", m_n + ov_done, tot_n + ov_funcs),
+              ("total-code", "Total: code bytes", m_b + ov_mb, tot_b + ov_b)]
     for key, label, done, total in gauges:
         (gdir / f"{key}.svg").write_text(gauge_svg(label, done, total), encoding="utf-8")
         frac = 100 * done / total if total else 0

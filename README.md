@@ -36,6 +36,10 @@ supporting them may be looked at; until then, issues and requests about them are
 ![Main: functions](docs/progress/main-functions.svg)
 ![Main: code bytes](docs/progress/main-code.svg)
 ![Overlays: functions](docs/progress/overlay-functions.svg)
+![Total: functions](docs/progress/total-functions.svg)
+![Total: code bytes](docs/progress/total-code.svg)
+
+The two **Total** gauges count the main executable and all overlays together.
 
 - **Matched** means the compiled function is byte-identical to the original. `make link` relinks the whole main
   executable from the matched C plus the remaining assembly and compares it with the original, so a match is checked
