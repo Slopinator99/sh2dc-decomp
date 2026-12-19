@@ -51,6 +51,13 @@ error 3.
   `build/_s/a2c.py`. It now also encodes as `.word`: branches to labels outside the function (shared asm tails),
   `or x,y,$zero` moves and `pmulth`, which mwcc rewrites or drops. Functions whose only marker is one `addi`,
   `neg` or `ei` are compiled C with inline asm and still need real decompilation.
+- mwcc evaluates a `&local` argument before computed arguments. When the original computes the other arguments first,
+  put them in block-scoped locals just before the call (00129D10).
+- Address operand order: `*(short *)(j * 2 + (D + i * 66))` gives `addu idx,base`; `((short *)(D + i * 66))[j]` gives
+  `addu base,idx`.
+- When the original compares a table entry and then tests it again in the same register, write the table read twice
+  instead of keeping it in a local; for a sign-extension hoisted to the top of the loop, use an `int` parameter with
+  `(short)a0 == table[...]` (001ADB10, 001ADBD0).
 - Before drafting, check that the function isn't already matched under its real name in a whole-file source.
   `build/_s/unm.py` now does this (the beta symbol names via `tools/apply_names.py`).
 
