@@ -90,12 +90,13 @@ Lessons go in `docs/` and in the memory note as each one is solved.
 - Each one is a project: two to several sessions.
 - Needs Phase C's structs for its directory first.
 - Weakest areas by code share: Item 6%, Lens 5%, Font 13%, shGs 22%.
-- How much effort this phase deserves depends on the pure-vs-hybrid decision below.
+- Full effort: the project is a pure decompilation (decided 2026-12-19), so every one of these has to match.
 
 ## Decisions for the user
 
-1. **Pure vs hybrid.** In a pure decompilation every function must match. In a hybrid port, stubborn functions can stay
-   as asm while the port goes ahead. This mostly affects Phase D and the Phase B blockers.
+1. ~~**Pure vs hybrid.**~~ **Decided 2026-12-19: pure decompilation.** Every function must match; the goal is 100% on
+   all progress gauges (main and overlays, functions and code bytes). No port work for now, so Phase D and the Phase B
+   blockers get full effort rather than being left as asm.
 2. **Order of Phase C:** by closeness to completion, which gives the fastest count gains, or by port value (M2 and M3
    first).
 
