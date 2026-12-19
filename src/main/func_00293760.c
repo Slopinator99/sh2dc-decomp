@@ -1,0 +1,55 @@
+typedef int u128 __attribute__((mode(TI)));
+typedef struct { float x, y, z, w; } V __attribute__((aligned(16)));
+typedef struct { float m[4][4]; } M __attribute__((aligned(16)));
+typedef struct { char *cur; } Pk;
+extern V D_01F1D1A0, D_003AE2B0, D_003AE250[];
+extern V D_003AE290;
+extern M D_003AE2A0;
+Pk *func_0025D1E0(void);
+void func_0025B240(M *); void func_002BDEB0(M *); void func_002BDE08(M *, M *, M *);
+void func_002BDBB8(M *, M *, M *); void func_0025B150(M *); void func_0025D480(void);
+void func_002BDE80(V *, V *); void func_0025D6C0(void); void func_002BCCB8(Pk *, u128);
+void func_0025AF40(V *, V *, M *, M *, V *); float func_0025B330(void); float func_0025B380(void);
+float func_0025B3D0(float, float, float); int func_002C1CF0(float); void func_002BCCD0(Pk *);
+void func_0025D4E0(void);
+int func_00293760(void) {
+    Pk *pk;
+    V *tbl;
+    unsigned int i;
+    V q;
+    M m0;
+    M m1;
+    M m2;
+    V out;
+    V t;
+    V v;
+    float f;
+    int c;
+    pk = func_0025D1E0();
+    tbl = D_003AE250;
+    q = D_01F1D1A0;
+    func_0025B240(&m1);
+    func_002BDEB0(&m0);
+    func_002BDE08(&m0, &m0, &D_003AE2A0);
+    func_002BDBB8(&m1, &m1, &m0);
+    func_0025B150(&m2);
+    func_002BDBB8(&m2, &m2, &m0);
+    func_0025D480();
+    func_002BDE80(&t, &q);
+    func_0025D6C0();
+    func_002BCCB8(pk, *(u128 *)&D_003AE290);
+    for (i = 0; i < 4; i++) {
+        v = D_003AE2B0;
+        func_0025AF40(&out, &v, &m1, &m2, &tbl[i]);
+        f = func_0025B330();
+        c = func_002C1CF0(func_0025B3D0(f + v.z * func_0025B380(), 0.0f, 255.0f));
+        *(int *)&out.w = *(int *)&out.w & ~0xFF0;
+        *(int *)&out.w = *(int *)&out.w | (c << 4);
+        *(u128 *)pk->cur = *(u128 *)&t;
+        *(u128 *)(pk->cur + 0x10) = *(u128 *)&out;
+        pk->cur += 0x20;
+    }
+    func_002BCCD0(pk);
+    func_0025D4E0();
+    return 0;
+}
