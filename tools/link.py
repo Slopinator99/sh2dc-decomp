@@ -285,11 +285,17 @@ def main():
             ends.setdefault(l[9:], i)
     cut = {}  # start line index -> end line index (inclusive)
     defsyms, rodata_at, data_at = [], [], []
+    real_jtbls = None
     for addr, (name, _) in matched.items():
         s, e = starts.get(name), ends.get(name)
         if s is None or e is None:
             sys.exit(f"{name} not found in asm/ntsc-u/text.s")
         body = lines[s:e]
+        if real_jtbls is None:
+            real_jtbls = {int(a, 16): {int(x, 16) for x in re.findall(r"\.word \.L([0-9A-F]{8})", blk)}
+                          for f in (ROOT / "asm/ntsc-u/data").glob("*.s")
+                          for a, blk in re.findall(r"dlabel jtbl_([0-9A-F]{8})\n(.*?)enddlabel", f.read_text(), re.S)}
+        own = {int(x, 16) for l in body for x in re.findall(r"jlabel \.L([0-9A-F]{8})", l)}
         # switch: the asm jump tables stay in rodata and keep pointing at the case labels, which the C object no
         # longer defines, so they become absolute symbols; the object's own .rodata (its copy of the tables) is
         # placed NOLOAD over the asm tables so the code's %hi/%lo resolve to them
@@ -297,7 +303,10 @@ def main():
             m = re.match(r"\s*jlabel (\.L([0-9A-F]{8}))$", l)
             if m:
                 defsyms.append(f"--defsym={m.group(1)}=0x{m.group(2)}")
-        tables = sorted({int(t, 16) for l in body for t in re.findall(r"%hi\(jtbl_([0-9A-F]{8})\)", l)})
+        # only this function's own jump tables (their case labels are in it): a function can also read another
+        # function's table as plain data
+        tables = sorted({int(t, 16) for l in body for t in re.findall(r"%hi\(jtbl_([0-9A-F]{8})\)", l)
+                         if real_jtbls.get(int(t, 16), set()) & own})
         if tables:
             obj = matched[addr][1]
             if obj in gapped:
