@@ -45,6 +45,12 @@ error 3.
 - A volatile `x--` loads `x` twice; that explains doubled loads of a counter.
 - Functions that use `$a1`/`$a2` after a `jal` without saving them call a static function in the same file; they only
   match inside a whole-file source (see the existing m3_play_event and hh_class_manager files).
+- Compare form picks the register: `i > 1` gives `slti at,i,2`, while `i >= 2` gives `slti v0,i,2` (001ADCF0, 00187680).
+- `float` stores of a constant into a local struct go through an integer register (`lui v0; sw`): write `v.w = 1.0f`.
+- Splat-marked hand-written functions with no prologue (or with `bal`, MMI and `$fp` frames) transcribe with
+  `build/_s/a2c.py`. It now also encodes as `.word`: branches to labels outside the function (shared asm tails),
+  `or x,y,$zero` moves and `pmulth`, which mwcc rewrites or drops. Functions whose only marker is one `addi`,
+  `neg` or `ei` are compiled C with inline asm and still need real decompilation.
 - Before drafting, check that the function isn't already matched under its real name in a whole-file source.
   `build/_s/unm.py` now does this (the beta symbol names via `tools/apply_names.py`).
 
