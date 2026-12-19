@@ -106,3 +106,22 @@ Lessons go in `docs/` and in the memory note as each one is solved.
   failure. `tools/auto_round.py` does the same for parked drafts and all near misses.
 - Every batch: `make link` must report byte-identical, then one commit per function. Never push.
 - Don't install files while a background link is running.
+
+### Jump tables (round 4)
+
+- Jump-table switches work in C now. `tools/link.py` places the object's table copy over the asm table; it only
+  counts tables whose case labels lie inside the function, because a function can read another function's table as
+  plain bytes (0011EE00).
+- Case blocks come out in source order (unlike a small compare chain, which is reversed). Write the cases in the
+  order of the code blocks, and list each block's table indices as its `case` labels.
+- A case that only falls to the end is just a missing case label (no `default`). A real `default:` block is the one
+  the bounds check jumps to.
+- An `addi rX, rY, -N /* handwritten instruction */` right before `sltiu at, rX, size` is mwcc's own code for
+  `switch (x)` whose lowest case is N. Functions whose only splat marker is that `addi` are ordinary C.
+- A value passed to a `long` parameter without a sign extension comes from a `long` local (or a function returning
+  `long`).
+- A 16-byte local copied with lq/sq and kept on the stack is a 16-byte aligned struct, passed on as `*(u128 *)&q`;
+  a plain `u128` local stays in a register.
+- A whole-file source with the static helper keeps the caller's argument registers across the call (001CEA00 with
+  001CE920), but the temporaries still came out in other registers; parked as
+  `build/_hm/wholefile_001CE920_001CEA00.c`.
