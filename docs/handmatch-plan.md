@@ -33,6 +33,21 @@ error 3.
   really is asm. Most functions carrying splat's "Handwritten function" marker are compiled C with one odd instruction,
   and they need real decompilation.
 
+### Phase A lessons (mwcc)
+
+- A `switch` with only a few cases becomes a compare chain in **reverse source order**: to get the original's chain
+  `0x1A, 0x19, 6, 4, 2, 1`, write the cases as `1, 2, 4, 6, 0x19, 0x1A`.
+- `int t = 0; if (bit == 0) t = 1;` does not give `movz`; `!x`, `x == 0` and `x ? 0 : 1` don't either (still open).
+- Sign-extending an `int` to 64 bits: cast it inline at each use (`(s64)a0 << 32`). A local `s64 x = a0;` changes the
+  register assignment.
+- A float divisor argument (`D / 587.27f`) must be computed into a local before the call to match the load order.
+- A float read byte by byte goes through a `signed char c[4]` and `return *(float *)c;`; a union changes the frame.
+- A volatile `x--` loads `x` twice; that explains doubled loads of a counter.
+- Functions that use `$a1`/`$a2` after a `jal` without saving them call a static function in the same file; they only
+  match inside a whole-file source (see the existing m3_play_event and hh_class_manager files).
+- Before drafting, check that the function isn't already matched under its real name in a whole-file source.
+  `build/_s/unm.py` now does this (the beta symbol names via `tools/apply_names.py`).
+
 ## Phase B: blocker patterns (time-boxed research)
 
 Each of these blocks several functions at once, so cracking one is worth a few hours. Stop after the time box and park.
