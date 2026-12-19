@@ -1,0 +1,34 @@
+extern unsigned char D_003FFCAC, D_003FFC54;
+extern signed char D_003FFCB6;
+extern int D_003FF780;
+void func_00107720(int, int *);
+void func_001077E0(int);
+void func_00279BA0(int a0) {
+    D_003FFCAC = a0;
+    switch (a0) {
+    case 0:
+    case 1:
+    case 4:
+    case 9:
+    case 10:
+        D_003FFC54 = 0;
+        break;
+    case 2:
+    case 3:
+        D_003FFC54 = 1;
+        break;
+    case 5:
+    case 6:
+        D_003FFC54 = 2;
+        break;
+    case 8:
+        D_003FFC54 = 3;
+        break;
+    case 7:
+        D_003FFC54 = 4;
+        break;
+    }
+    D_003FFCB6 = -1;
+    func_00107720(0, &D_003FF780);
+    func_001077E0(D_003FF780);
+}
