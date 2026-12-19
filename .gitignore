@@ -25,3 +25,7 @@ tools/wibo-x86_64
 tools/mwcps2/
 tools/binutils-mips-ps2-decompals/
 tools/ee-gcc/
+
+# local installer leftovers
+/Python/
+python_install_*.log
