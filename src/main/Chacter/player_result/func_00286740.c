@@ -1,0 +1,16 @@
+extern unsigned short D_012361F0, D_012361F2;
+void func_00286740(unsigned short a0) {
+    switch (a0) {
+    case 1:
+    case 2:
+    case 4:
+    case 6:
+    case 0x19:
+    case 0x1A:
+        D_012361F0++;
+        break;
+    default:
+        D_012361F2++;
+        break;
+    }
+}
