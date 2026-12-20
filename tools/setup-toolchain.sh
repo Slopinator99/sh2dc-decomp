@@ -1,5 +1,5 @@
 #!/bin/sh
-# Downloads the PS2 build tools into tools/. Needs wget and tar, no root.
+# Downloads the PS2 build tools into tools/. Needs wget, tar and xz-utils, no root.
 # Run from the project root inside WSL / Linux:  sh tools/setup-toolchain.sh
 #
 # Versions are the ones the existing PS2 Silent Hill 2 decomp builds with
@@ -40,5 +40,7 @@ if [ ! -x tools/ee-gcc/ee-gcc2.9-991111/bin/ee-gcc ]; then
 	mkdir -p tools/ee-gcc/ee-gcc2.9-991111
 	wget -O- "$COMPILERS_HOST/$EEGCC_TAR" | tar xJv -C tools/ee-gcc/ee-gcc2.9-991111
 fi
+
+[ -e /lib/ld-linux.so.2 ] || echo "warning: ee-gcc is a 32-bit binary and /lib/ld-linux.so.2 is missing; install it with: sudo apt install libc6-i386"
 
 echo "done. test: tools/wibo-x86_64 tools/mwcps2/mwccps2.exe -help"
