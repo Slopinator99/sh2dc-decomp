@@ -103,6 +103,12 @@ newer). x86_64 only.
 Each C file states its own compiler and flags in its first line (`/* CFLAGS: -O2,p */` for mwcc, or
 `/* CC: ee-gcc -O2 -G0 */`), because the original was built with several settings.
 
+## Community
+
+Questions, function claims and discussion happen on the project Discord: <https://discord.gg/SfNv5Smabd>
+
+Read `#rules` first. No game data of any kind (ISOs, executables, extracted assets, dumps) may be posted or requested there, and AI assistance on this project is disclosed openly (see below). Claim a function in `#claim-a-function` before you start on it, and link that post in your pull request.
+
 ## Working on it
 
 - Read [`CLAUDE.md`](CLAUDE.md) for the working rules and [`START-HERE.md`](START-HERE.md) for a first session.
