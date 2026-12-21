@@ -1,5 +1,7 @@
 # Silent Hill 2 (PS2) – matching decompilation
 
+[![Join the Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SfNv5Smabd)
+
 An unofficial fan project to rebuild **Silent Hill 2** for the PlayStation 2 from C source that compiles to the exact
 bytes of the original game. It focuses on the releases that include the *Born From a Wish* scenario.
 
