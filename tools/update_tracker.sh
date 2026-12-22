@@ -1,0 +1,40 @@
+#!/bin/sh
+# Updates the progress tracker only if the matched code is proven:
+#   1. make link                          main executable is byte-identical
+#   2. tools/link_overlay.py --all        every overlay is byte-identical
+#   3. tools/progress.py --write ...      gauges, report and README links
+# If a check fails, nothing is written. Nothing is committed or pushed.
+# Needs `make split` and `make overlays` to have been run.
+# Run from the project root inside WSL / Linux:  make tracker
+set -eu
+
+MAKE=${MAKE:-make}
+PYTHON=${PYTHON_HOST:-python3}
+
+fail() { echo "tracker NOT updated: $*" >&2; exit 1; }
+
+# fingerprint of src/ (file names and contents)
+snapshot() { find src -type f -exec sha1sum {} + | LC_ALL=C sort -k 2 | sha1sum; }
+
+[ -f asm/ntsc-u/text.s ] || fail "asm/ntsc-u/text.s is missing (run: make split)"
+[ -d asm/ntsc-u/overlays ] || fail "asm/ntsc-u/overlays is missing (run: make overlays)"
+
+before=$(snapshot)
+
+echo "== 1/3 main executable"
+"$MAKE" link || fail "make link failed"
+
+echo "== 2/3 overlays"
+"$PYTHON" tools/link_overlay.py --all || fail "an overlay does not match"
+
+# the tracker counts whatever is in src/ now, so it must be what was just linked
+[ "$(snapshot)" = "$before" ] || fail "src/ changed during the checks (is a matching run still active?); run again"
+
+echo "== 3/3 tracker"
+"$PYTHON" tools/progress.py --write docs/progress-report.md >/dev/null || fail "tools/progress.py failed"
+if grep '^WARNING' docs/progress-report.md; then
+	echo "the tracker was written, but check the warning above before committing" >&2
+	exit 1
+fi
+grep '^Main executable\|^Overlays:' docs/progress-report.md
+echo "tracker updated (not committed): docs/progress/, docs/progress-report.md, README.md"

@@ -93,3 +93,8 @@ report:
 
 clean:
 	rm -rf build asm/ntsc-u
+
+# make tracker: prove the matched code (main and overlays), then update the progress numbers; see the script.
+.PHONY: tracker
+tracker:
+	sh $(TOOLS)/update_tracker.sh
