@@ -1,6 +1,5 @@
 /* CFLAGS: -O2,p */
-/* NON_MATCHING: masked score 24 (was 26); loop bound hoisted; the original selects it with movz, ours branches */
-#pragma opt_common_subs on
+/* shEnemyMKN_EffectFoot (src/Chacter/m3_mkn.c, beta debug symbols, exact) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -15,25 +14,21 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-M2C_UNK func_0024CD10();
-M2C_UNK func_002BDBB8();
-
-void func_00106FA0(s8 *arg0, s32 arg1) {
-    u8 sp20[0x30] __attribute__((aligned(16)));
-    u8 sp50[0x10] __attribute__((aligned(16)));
-    M2C_UNK *var_a2;
-    s32 var_v1;
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
+typedef struct { V4 m[4]; } M4;
+void func_002BDBB8(M4 *, void *, void *);
+void func_0024CD10(V4 *, s32);
+void func_00106FA0(s8 *dp, s32 side) {
+    M4 m;
     s32 n;
+    s32 i;
+    s8 *j;
 
-    n = 0xE;
-    if (arg1 == 0) {
-        n = 0xD;
+    n = side != 0 ? 0xE : 0xD;
+    j = M2C_FIELD(dp, s8 **, 0xA0);
+    for (i = 0; i < n; i++) {
+        j = *(s8 **)j;
     }
-    var_a2 = M2C_FIELD(arg0, M2C_UNK **, 0xA0);
-    for (var_v1 = 0; var_v1 < n; var_v1++) {
-        var_a2 = (int *)(*var_a2);
-    }
-    func_002BDBB8(sp20, (s8 *)(arg0 + 0x60), var_a2 + 0x10);
-    func_0024CD10(sp50, arg1);
-    asm { nop }
+    func_002BDBB8(&m, dp + 0x60, j + 0x10);
+    func_0024CD10(&m.m[3], side);
 }
