@@ -191,3 +191,15 @@ Lessons go in `docs/` and in the memory note as each one is solved.
 - Initialised local arrays: write the initialiser and mark the file `/* DATA: 0x... */`. Jump tables need
   `/* RODATA: 0x... */`.
 - A table whose start has no symbol: add it to `config/ntsc-u/manual_syms.txt` (D_003C1360).
+
+### Round 7
+
+- **Static callees.** When a caller keeps values in v0/v1/a0-a3 across a call, or avoids v0 for no visible reason, the
+  callee is a `static` function defined earlier in the same file: mwcc then knows which registers it leaves alone.
+  Put both in one file (see `src/main/func_00224070.c`). To test a guess, replace the callee's prototype with a
+  `static asm` stub that writes the same registers as the real one.
+- An address argument written as a cast expression is loaded first; a prototype type equal to the argument's type
+  keeps the natural order.
+- `return;` instead of `else if`/`break` stops jump threading.
+- Splitting multi-step float maths (`q = a * f(); q *= d;`) keeps the destination register.
+- Local arrays are placed scope by scope, so an inner block decides the stack order.
