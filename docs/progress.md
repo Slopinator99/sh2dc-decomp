@@ -2838,3 +2838,27 @@ Eight more one-file clusters. Each caller only matches with its helpers static a
   stride. This is the "double-scaled array indexing on untyped externs" case from `docs/roadmap.md`.
 - **Compare form:** `D[best].x8 > D[i].x8`, with the current best on the left, gives the original load order and `slt`
   operands.
+
+## Sibling ports (2026-12-22): 4431 -> 4448
+
+Unmatched functions with the same shape as a matched one, found with `tools/sibport.py --batch --min 0.6` (12 s) and an
+opcode comparison that also covers matched files defining the function by its real name, which sibport skips.
+
+- **Straight ports** (only symbols differ): 0027C330, 0027C5D0, 0027C7B0, 0027CB80 (hh_class_flame_02), 00289410,
+  002896B0 (hh_class_flame_03), 00287C30, 00287F60 (hh_class_blood_04), 002881E0 (blood_pool_phenomenon_01), 0028BFE0.
+- **Ports with a real difference:**
+  - `func_0028EA40` (water_90) also writes GS register 0x4E, and passes 0xD instead of 0x10 to func_0025CCE0.
+  - `func_0028C6E0` (blood_splash_phenomenon_02) stores two height differences (source + 0x24 minus source + 0xA8, and
+    minus the element's own + 0x14). The source pointer needs its own local, or it is loaded twice.
+  - `func_00106FA0` (shEnemyMKN_EffectFoot) is the SCU version without the +50 height offset.
+  - `func_0015D5C0`, `func_001685C0` (enNSECtrlConfuse, enSCUCtrlConfuse) go to state 1 at the end, where enPAPCtrlConfuse
+    goes to 0. They need `asm { nop }` after the last store (as in func_002231D0) and the state in an `int`: with the
+    inline asm in the function, an `s8` local is sign-extended again.
+  - `func_0015EDD0` sets state 1 / 0 after the size call; 650.0f is shared by the second and fourth arguments.
+- **`func_001EB280` EnemyEDBFunction** keeps its argument in a0 across the call to EnemyEDBInit, so EnemyEDBInit is static
+  and both live in `func_001EB270.c`. EnemyIKEFunction calls its Init before the event check; EDB calls it inside.
+- **sibport copies the source's name comments and real function names.** Correct them by hand; a copied real name shows
+  up in `make link` as a multiple definition.
+- **Near-misses:** `func_00289C60` (HH_Class_Flame_03) and `func_002898C0` (its Object_Draw) differ only in the order
+  the argument registers are set up for func_002BDE38, func_002BDDC0 and func_002BDDA8. Member, array, cast and
+  inline-function spellings did not change it.
