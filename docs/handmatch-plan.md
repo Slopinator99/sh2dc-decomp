@@ -203,3 +203,13 @@ Lessons go in `docs/` and in the memory note as each one is solved.
 - `return;` instead of `else if`/`break` stops jump threading.
 - Splitting multi-step float maths (`q = a * f(); q *= d;`) keeps the destination register.
 - Local arrays are placed scope by scope, so an inner block decides the stack order.
+- **Inline asm switches off global CSE.** If the original recomputes an address after every call although the index is
+  in a saved register, some helper in it is inline assembly. The usual ones are float to int (`cvt.w.s`/`mfc1`),
+  `abs.s`, `sqrt.s` and quadword copies. Write the helper as an `asm` inline, not `#pragma fast_fptosi`.
+- Float arguments loaded in an odd order: give each a local, in load order
+  (`f32 c = 750.0f; f32 a = 150.0f; f(dp, a, b, c, d)`).
+- `1.7f * |x| * dt * dir` in the walk code is an inline taking `x`, with the product up to `dt` in a local.
+- `daddiu` for a small constant means a `u16`/`u8` local is assigned in two branches.
+- A mark such as `/* DATA: 0x... */` takes one address (the first) and must stand on its own line.
+- Jump-table case bodies are in source order, so sort the table targets to get the order of the cases.
+- Known open quirk: 00118870, 00118EB0, 001193F0 and 0010AB10 differ only in using a2/a3 where mwcc picks a0/a1.
