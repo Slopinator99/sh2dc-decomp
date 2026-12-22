@@ -391,3 +391,256 @@ void func_0022E800(signed char file, signed char no, signed char slot) {
     }
     mcMakeDirDataSub();
 }
+
+typedef struct {
+    union {
+        unsigned char b[24];
+        unsigned long l[5]; /* reaches over key2 */
+    } key1;
+    int mode;
+    int step;
+    unsigned long *pos;
+    int count;
+    int zcount;
+    int csum;
+    int csum2;
+    unsigned long csum4;
+} McCodecData;
+typedef struct {
+    char p0[0x400];
+    int csum;
+    int csum1;
+    char p1[0x23C8 - 0x408];
+    unsigned long tail[5];
+    int csum3;
+    int p2;
+    unsigned long csum4;
+    char p3[0x2BA38 - 0x2400];
+    char key1[24];
+    unsigned char key2[16];
+} McCodecBuf;
+extern signed char D_011F3330[];
+extern signed char D_0139C280[];
+int func_0022DBD0(void);
+int func_00237EB0(void);
+#define BUF ((McCodecBuf *)D_011F3300)
+
+static inline unsigned char codecKey(McCodecBuf *b, int i) {
+    return b->key2[i];
+}
+/* mcCodec (src/MC/mc.c, beta debug symbols): encrypt (mode 1) or decrypt and check (mode 2) the save data, one step
+ * per call */
+void func_0022E0E0(void) {
+    McCodecData *cd;
+    unsigned long n;
+    unsigned long *pos;
+    unsigned long *key1;
+    unsigned long key2[16];
+    unsigned long csum4;
+    int i;
+    int j;
+    int count;
+    int ck1;
+    int ck2;
+    int zcount;
+    int csum;
+    int csum2;
+    unsigned char *p;
+    unsigned char c;
+
+    cd = (McCodecData *)BUF->key1;
+    key1 = (unsigned long *)cd;
+    p = (unsigned char *)key2;
+    for (i = 0; i < 16; i++) {
+        c = codecKey(BUF, i);
+        for (j = 0; j < 8; j++) {
+            *p++ = c;
+        }
+    }
+    switch (cd->mode * 100 + cd->step) {
+    case 100:
+        pos = cd->pos;
+        count = cd->count;
+        zcount = cd->zcount;
+        csum = cd->csum;
+        i = 0;
+        ck2 = 0;
+        ck1 = 0;
+        do {
+            n = *pos;
+            n ^= key1[ck1] ^ key2[ck2];
+            *pos = n;
+            pos++;
+            ck1++;
+            if (ck1 >= 3) {
+                ck1 = 0;
+                ck2++;
+                if (ck2 >= 16) {
+                    ck2 = 0;
+                }
+            }
+            for (j = 0; j < 8; j++) {
+                if ((n & 0xF) == 0) {
+                    zcount++;
+                }
+                csum += n & 0xFF;
+                n >>= 8;
+            }
+            count--;
+            if (count <= 0) {
+                cd->step++;
+                BUF->csum = mcRot(csum, zcount);
+                BUF->csum1 = mcRot(zcount - cd->csum2 - csum, zcount);
+                BUF->csum3 = mcRot(csum * zcount, cd->csum2);
+                cd->pos = BUF->tail;
+                zcount %= 0x3F8;
+                cd->zcount = zcount;
+                cd->count = zcount;
+                return;
+            }
+            i++;
+        } while (i < 0x1800);
+        cd->pos = pos;
+        cd->count = count;
+        cd->zcount = zcount;
+        cd->csum = csum;
+        break;
+    case 101:
+        count = cd->count;
+        pos = cd->pos;
+        while (count-- > 0) {
+            pos--;
+            pos[5] = pos[0];
+        }
+        for (i = 0; i < 5; i++) {
+            *pos = key1[i];
+            pos++;
+        }
+        cd->step++;
+        break;
+    case 102:
+        csum4 = 0x46493908;
+        pos = (unsigned long *)&BUF->csum;
+        for (i = 0; i < 0x3FFU; i++) {
+            csum4 ^= *pos;
+            pos++;
+        }
+        BUF->csum4 = csum4;
+        cd->step = -1;
+        break;
+    case 200:
+        pos = cd->pos;
+        count = cd->count;
+        zcount = cd->zcount;
+        csum = cd->csum;
+        csum4 = cd->csum4;
+        i = 0;
+        do {
+            n = *pos;
+            pos++;
+            csum4 ^= n;
+            for (j = 0; j < 8; j++) {
+                if ((n & 0xF) == 0) {
+                    zcount++;
+                }
+                csum += n & 0xFF;
+                n >>= 8;
+            }
+            count--;
+            if (count <= 0) {
+                csum4 ^= *pos;
+                csum4 ^= *(unsigned long *)&BUF->csum;
+                if (BUF->csum != mcRot(csum, zcount)) {
+                    cd->step = -2;
+                    return;
+                }
+                if (BUF->csum4 != csum4) {
+                    cd->step = -2;
+                    return;
+                }
+                ck1 = zcount % 0x3F8;
+                pos = (unsigned long *)(ck1 * 8);
+                pos = (unsigned long *)((int)BUF->tail - (int)pos);
+                cd->pos = pos;
+                csum2 = 0;
+                for (i = 0; i < 5; i++) {
+                    n = *pos;
+                    key1[i] = n;
+                    pos++;
+                    for (j = 0; j < 8; j++) {
+                        csum2 += n & 0xFF;
+                        n >>= 8;
+                    }
+                }
+                c = BUF->key2[15];
+                if (c != (((csum2 - c) & 0xFF) ^ 0x56)) {
+                    cd->step = -2;
+                    return;
+                }
+                if (BUF->csum1 != mcRot(zcount - csum2 - csum, zcount)) {
+                    cd->step = -2;
+                    return;
+                }
+                if (BUF->csum3 != mcRot(csum * zcount, csum2)) {
+                    cd->step = -2;
+                    return;
+                }
+                cd->count = ck1;
+                cd->step++;
+                return;
+            }
+            i++;
+        } while (i < 0x1800);
+        cd->pos = pos;
+        cd->count = count;
+        cd->zcount = zcount;
+        cd->csum = csum;
+        cd->csum4 = csum4;
+        break;
+    case 201:
+        count = cd->count;
+        pos = cd->pos;
+        while (count-- > 0) {
+            *pos = pos[5];
+            pos++;
+        }
+        cd->pos = (unsigned long *)BUF->p1;
+        cd->count = 0x3F8;
+        cd->step++;
+        break;
+    case 202:
+        pos = cd->pos;
+        count = cd->count;
+        i = 0;
+        ck2 = 0;
+        ck1 = 0;
+        do {
+            n = *pos;
+            n ^= key1[ck1] ^ key2[ck2];
+            *pos = n;
+            pos++;
+            ck1++;
+            if (ck1 >= 3) {
+                ck1 = 0;
+                ck2++;
+                if (ck2 >= 16) {
+                    ck2 = 0;
+                }
+            }
+            count--;
+            if (count <= 0) {
+                if (func_0022DBD0() != 0 || func_00237EB0() != 0) {
+                    func_002984B8(D_011F3330, D_0139C280, 0x1A30);
+                    cd->step = -2;
+                } else {
+                    cd->step = -1;
+                }
+                return;
+            }
+            i++;
+        } while (i < 0x6000);
+        cd->pos = pos;
+        cd->count = count;
+        break;
+    }
+}
