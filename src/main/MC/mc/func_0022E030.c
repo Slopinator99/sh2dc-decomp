@@ -281,3 +281,113 @@ int func_00230700(void) {
     }
     return 0;
 }
+
+/* the directory seen as a list of save entries */
+typedef struct { signed char p0[4]; signed char x4; unsigned char x5; signed char p6[4]; unsigned short xA; signed char pC[8]; float x14; signed char p18[0x58]; float x70; unsigned char x74, x75; signed char p76[4]; unsigned char x7A; signed char p7B[0x19]; } McSave;
+typedef struct { unsigned char x0, x1, x2, x3, x4, x5; unsigned short x6; unsigned int x8; int xC; float x10, x14; unsigned int x18; } McNew;
+typedef struct {
+    signed char header[0x1C];
+    unsigned int x1C;
+    McNew dir[15];
+    signed char p1C4[7];
+    unsigned char x1CB;
+    signed char p1CC[0x8C];
+    unsigned long long x258;
+    McSave x260;
+    signed char x2F4[0x60];
+    int x354;
+    signed char p358[0xCB6C - 0x358];
+    McNew file[3][0xA26C / 28];
+    signed char p2[0x2B3A8 - 0xCB6C - 3 * (0xA26C / 28) * 28];
+    short num[4];
+    signed char p3[0x2BA88 - 0x2B3B0];
+    signed char old[0x94];
+} McAll;
+extern McSave D_011F3350;
+extern unsigned int D_011F3310;
+extern unsigned char D_011F3334;
+extern signed char D_011F4D00[];
+void func_002984B8(void *, void *, int);
+void func_00175B70(void *, int);
+unsigned long long func_0022E7B0(void);
+
+#define MC ((McAll *)D_011F3300)
+
+static inline int num(McAll *m, int n) {
+    return m->num[n];
+}
+void func_0022E800(signed char file, signed char no, signed char slot) {
+    unsigned int mark;
+    unsigned char kind;
+    unsigned long long date;
+    McNew *e;
+    McSave *w;
+    int i;
+    unsigned int j;
+    unsigned int sum;
+    unsigned int *q;
+    unsigned int *p;
+    unsigned int v;
+    unsigned long long t;
+    w = &D_011F3350;
+    mark = MC->x1C;
+    date = MC->x258;
+    kind = MC->x1CB;
+
+    func_002984B8(MC->old, MC->p1C4, 0x94);
+    func_00175B70(MC, 0x400);
+    func_002984B8(MC->header, D_00377720, 0x1C);
+    e = MC->file[file];
+    for (i = 0; i < num(MC, file); i++, e++) {
+        if (e->x0 == no && e->x6 > 0) {
+            p = (unsigned int *)&MC->dir[e->x1];
+            q = (unsigned int *)e;
+            for (j = 0; j < 7; j++) {
+                *p++ = *q++;
+            }
+        }
+    }
+    e = &MC->dir[slot];
+    e->x0 = no;
+    e->x1 = slot;
+    e->x2 = D_011F3334;
+    e->x3 = w->x74;
+    e->x4 = w->x75;
+    e->x5 = w->x4 & 0x7F;
+    t = func_0022E7B0();
+    e->x8 = (t & 0xFFFFFFFF) | w->x7A;
+    e->xC = t >> 32;
+    e->x6 = w->xA;
+    e->x10 = w->x14;
+    e->x14 = w->x70 + w->x14;
+    p = (unsigned int *)e;
+    sum = 0x90385916;
+    for (j = 0; j < 6; j++) {
+        v = *p;
+        p++;
+        sum ^= mcRot(v * 0x573, j);
+    }
+    *p = sum;
+    func_002984B8(&MC->x260, w, 0x94);
+    func_002984B8(MC->x2F4, D_011F4D00, 0x60);
+    if (*(unsigned char *)&w->x4 != 0) {
+        func_002984B8(MC->p1C4, w, 0x94);
+        MC->x1CB = 0xFE;
+        MC->x258 = func_0022E7B0();
+    } else if (kind >= 0xFE) {
+        func_002984B8(MC->p1C4, MC->old, 0x94);
+        MC->x1CB = 0xFE;
+        MC->x258 = date;
+    }
+    MC->x354 = slot;
+    D_011F3310 &= ~0x4000;
+    if (mark != 0x7B93CE88) {
+        if (*(unsigned char *)&w->x4 & 0x10) {
+            MC->x1C = 0x7B93CE88;
+            D_011F3310 |= 0x4000;
+        } else if (w->x5 != 0) {
+            MC->x1C = 0x4E9E7E70;
+        }
+    }
+    mcMakeDirDataSub();
+}
