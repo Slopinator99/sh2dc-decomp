@@ -140,3 +140,54 @@ Lessons go in `docs/` and in the memory note as each one is solved.
   local (0018D6E0's `w = 1.0f`).
 - `slt $t7` + `movn` (clamp) and `min.s`/`max.s` are the original's inline-asm macros; skip those functions for now.
 - `build/_s/rd.py` can hide real differences; trust the MATCH line of `tv.py`.
+
+### Round 6 (2026-12-22, functions up to about 470 bytes)
+
+**A register the original avoids is a clue.**
+
+- Argument registers kept live across a `jal`: the callee is a `static` function defined earlier in the same file. This
+  solved the largest old blocker. Put the real predecessors in the file, in their original order.
+- If the original skips a0/a1 for a temporary and picks a1/a2, an argument is still live there. Some call takes one more
+  argument than the draft passes, even though no `move` is visible: `func_0020DB20(s)` in 00206AB0,
+  `func_001F1680(9)` in 001F14E0, `func_00185810(pT, x)` in 00186C00. Read the callee's code to see what it uses.
+
+**Order of call arguments.**
+
+- When a later argument is loaded first, try a local for that argument (001940A0), or a K&R prototype `void f();`
+  (0018B880, 0018E4E0). `build/_s/auto.py` tries prototypes by itself.
+- Addresses of local vectors come first when the local is a struct, not `f32 v[4]` (00174FA0).
+- Vector-copy macro: the order in which the inline helper declares its parameters decides which address is computed
+  first (00174FA0, 00136B40).
+- Still open: two float constants loaded in reverse, as in `f(-80.0f, 80.0f)` (001416A0, 00216160, 0014D740,
+  00140C60). An unused inline function that mentions the constants changes nothing.
+
+**Expressions.**
+
+- `x == 0 ? 1 : 0` gives `li 1` + `movn`; `x ? 0 : 1` gives `movz`; `!x` gives `sltiu`. `n ? n - 1 : 0` gives `movz`.
+- `r > 9` uses `slti at`, `r >= 10` uses `slti v1`; the same holds for `r <= 9` against `r < 10`.
+- `-2.35f <= a` gives `c.le.s`, `a >= -2.35f` gives `c.lt.s`. For `c.eq.s`, swap the two sides if the registers are
+  swapped.
+- Clamps with the limits kept in registers are an inline helper: `v < lo ? lo : (v > hi ? hi : v)` (001A4270).
+- `a[++n].p = x` avoids the reload that `n++; a[n].p = x` has (00185AF0).
+- `a = f = expr` against `f = expr; ... f` decides whether a stored field is read back. For a sum, computing the
+  product in its own statement (`a = 4.0f * x; a = c + a;`) fixed the register (0028C6E0).
+- A squared value kept in its own local (`x = d; x = x * x;`) stops `mula.s`/`madd.s` (001B17C0).
+- `!(f() != 0)` gives `sltu` + `xori`.
+- Double constants in the code mean a double expression. Write `0.3 * f`; mwcc emits the conversion and
+  multiply calls itself.
+- Set the result first in `HH_Class_*` functions (`r = 1; s = p;`).
+
+**Switches and loops.**
+
+- Compares come out in reverse source order and case bodies in source order, so both orders can be read off the code.
+- Two adjacent values in one test (`addiu -2; sltiu 2`) come from `a == 2 || a == 3`.
+- `case 0: case 1:` with a separate default can be an `if (x == 1 || x == 0)` (001C4140).
+- A search loop that reads the value once per turn keeps it in a local set in the loop test:
+  `(r = d[i].a) != 0` (001D8D70). Two loops need two locals.
+
+**Data.**
+
+- Offsets above 0x8000 into a table (font buffer): `*(s16 *)(D_x + (o = 0x20A4C))`, one local per use.
+- Initialised local arrays: write the initialiser and mark the file `/* DATA: 0x... */`. Jump tables need
+  `/* RODATA: 0x... */`.
+- A table whose start has no symbol: add it to `config/ntsc-u/manual_syms.txt` (D_003C1360).

@@ -533,6 +533,8 @@ Also new: `config/ntsc-u/manual_syms.txt` for data symbols that splat only saw a
   all five.
 - A same-file callee does not reproduce the "argument register kept live across a call" blocker: mwcc puts each
   function in its own section and still reloads a0 (001EB270 + 001EB280).
+  **Corrected in round 6 (2026-12-22):** it does, when the callee is `static` and defined earlier in the file. The
+  test above used a non-static callee.
 
 ## Enemy-check family and register fixes (2026-11-13)
 
@@ -2348,7 +2350,8 @@ Grid_Work_Initialize and Object_Initialize, are both matched (retail has nothing
   locals (the dump's names), prototype and constant spellings, code-neutral rewrites: no change. File path and
   environment size: no change (so it is not host heap layout). The IR (`tools/mwcc_irdump.py`) of both calls is
   identical, `Funccall(Rgba, Rgba, 0, 255)`, so the backend decides.
-- **It is chaotic compiler state.** Large earlier functions (a copy of Object_Draw, two copies, a doubled body)
+- **It looked like chaotic compiler state** (that reading is doubtful since round 6: many "chaotic" register and
+  order misses went away once the right static callees, argument counts and prototypes were in the file). Large earlier functions (a copy of Object_Draw, two copies, a doubled body)
   flip different calls each time. A dead `dd = 255.0f;` at the top of the x loop flips every 0/255 call, but only
   together with one more unused local declaration; either alone changes nothing. No found combination flips only
   the first call.
