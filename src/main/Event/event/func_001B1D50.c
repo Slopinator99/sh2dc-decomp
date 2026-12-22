@@ -454,3 +454,108 @@ void EventResultMovePosition(s32 n) {
     D_011C1468 = pos[2];
     D_011C146C = func_001751B0(rot);
 }
+
+/* The staging of an event: start the sound and the screen effect, wait, then stop them again. */
+typedef struct { s16 snd, snd2; f32 unk4, unk8; } EventStageSound;
+extern EventStageSound D_002E2D60[];
+extern f32 D_011376A0[4];
+extern s16 D_01137690;
+extern s32 D_01101BA4;
+extern s32 D_01137730;
+extern u8 D_012361E0;
+void func_0019A640(s16);
+s32 func_001B5590(s32, s32);
+static inline void EventSoundPlay(s32 no, f32 volume, void *pos, s32 stereo) {
+    if (no != 0) {
+        func_00198B10((s16)no, volume, pos, stereo);
+    }
+}
+
+/* EventExecMove (src/Event/event.c, beta debug symbols) */
+s32 EventExecMove(void) {
+    s8 *e;
+    s32 n;
+    s8 *p;
+    switch (D_01137728) {
+    case 0:
+        e = (s8 *)(*D_011377A0 + D_011376E0 * 16);
+        EventExecSubFlagSet(e);
+        n = EventListElement(e, 22);
+        if (n != 0 && D_01137730 != 3) {
+            D_011377B0[n >> 5] |= 1 << (n & 0x1F);
+        }
+        EventResultMovePosition(D_011376E0);
+        D_01137690 = EventListElement(e, 18);
+        if (D_002E2D60[D_01137690].snd != 0) {
+            p = (s8 *)(D_011377A0[1] + EventListElement(e, 8));
+            EventPositionSet(D_011376A0, (s32)p, EventListElement(e, 9));
+            D_011376A0[1] += -500.0f;
+            func_00198B10((s16)D_002E2D60[D_01137690].snd, 1.0f, D_011376A0, 0);
+        }
+        if (D_002E2D60[D_01137690].snd2 != 0) {
+            p = (s8 *)(D_011377A0[1] + EventListElement(e, 14));
+            EventPositionSet(D_011376A0, (s32)p, EventListElement(e, 15));
+            D_011376A0[1] += -500.0f;
+        }
+        D_01101BA4 |= 2;
+        D_01101B88 = 1;
+        D_01101B8C = 0;
+        D_01101B90 = 0;
+        D_01101B94 = 0;
+        D_01101B98 = 0;
+        D_01101B9C = 0;
+        n = EventListElement(e, 16);
+        if (n != 0) {
+            if (func_001B5590(D_012361E0, n) != 0) {
+                D_01101BA4 |= 8;
+            }
+            D_012361E0 = EventListElement(e, 16);
+            D_01101B8C = 0;
+            D_01101B90 = 0;
+            D_01101B94 = 0;
+            D_01101B98 = 0;
+            D_01101B9C = 0;
+        } else {
+            D_01101B8C = 4;
+            D_01101B90 = 0;
+            D_01101B94 = 0;
+            D_01101B98 = 0;
+            D_01101B9C = 0;
+        }
+        if (EventListElement(e, 17) != 0) {
+            D_01101BA4 |= 4;
+        } else {
+            D_01101BA4 &= ~4;
+        }
+        func_0011FF20(D_003FF780, 1);
+        D_01137728 = 2;
+        D_01137720 = 0;
+        D_01137718 = 0;
+        func_001F0D00(1, 0.0f);
+        break;
+    case 2:
+        D_01137728 = 3;
+        D_01137720 = 0;
+        D_01137718 = 0;
+        break;
+    case 3:
+        D_01101BA4 &= ~4;
+        n = D_002E2D60[D_01137690].snd;
+        if (n != 0) {
+            func_0019A640(n);
+        }
+        EventSoundPlay(D_002E2D60[D_01137690].snd2, 1.0f, D_011376A0, 0);
+        func_0011FF20(D_003FF780, 0);
+        func_001F0D00(4, 0.0f);
+        if (D_01137730 == 3) {
+            D_01137730 = 4;
+            D_01137728 = 0;
+            D_01137720 = 0;
+            D_01137718 = 0;
+            EventExecProgram();
+            break;
+        }
+        return 1;
+    }
+    return 0;
+}
