@@ -186,6 +186,7 @@ def main():
     matched = {}
     rodata_mark = {}
     data_mark = {}
+    bss_mark = {}
     sys.path.insert(0, str(ROOT / "tools"))
     import srcpaths
     src_of = srcpaths.matched()  # scans src/main; computed once (it took ~1.5 s per call)
@@ -203,6 +204,10 @@ def main():
         m = re.search(r"/\* DATA: (0x[0-9A-Fa-f]+) \*/", c.read_text(encoding="utf-8", errors="replace")[:4096])
         if m:
             data_mark[int(c.stem[5:], 16)] = int(m.group(1), 16)
+        # the same for .bss: an array initializer whose constant part is all zero gets its template there
+        m = re.search(r"/\* BSS: (0x[0-9A-Fa-f]+) \*/", c.read_text(encoding="utf-8", errors="replace")[:4096])
+        if m:
+            bss_mark[int(c.stem[5:], 16)] = int(m.group(1), 16)
 
     # text2 (the code island inside .data) is assembled whole. A matched function there must have a .text without
     # relocations (hand-written asm with absolute .word values); its bytes replace the function's body via .incbin.
@@ -331,6 +336,8 @@ def main():
                 rodata_at.append((data_mark[addr], obj, dsec))
             else:
                 data_at.append((data_mark[addr], obj, dsec))
+        if addr in bss_mark:
+            data_at.append((bss_mark[addr], matched[addr][1], ".bss"))
         cut[s] = (e, name)
 
     # build chunks of the remaining asm
