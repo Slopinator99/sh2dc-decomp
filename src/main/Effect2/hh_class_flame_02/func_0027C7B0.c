@@ -1,0 +1,102 @@
+/* CFLAGS: -O2,p */
+/* Object_Draw (src/Effect2/hh_class_flame_02.c, beta debug symbols, exact) */
+typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32;
+typedef int u128 __attribute__((mode(TI)));
+
+typedef struct {
+    u128 *pCurrent;
+} _anon0;
+
+typedef struct {
+    f32 Position[4];        /* 0x00 */
+    char pad10[0x10];
+    f32 Color[4];           /* 0x20 */
+    f32 x30;
+    f32 Scale;              /* 0x34 */
+    f32 x38;
+    f32 x3C;
+    u32 Texture;            /* 0x40 */
+    char pad44[0xC];
+} Particle;
+
+typedef struct {
+    u32 Count;              /* 0x00 */
+    char pad04[0x5C];
+} ParticleCfg;
+
+typedef struct {
+    u8 Header[0x30];
+    Particle Particles[1];  /* 0x30 */
+} HH_Object_Flame;
+
+_anon0 *func_0025D1E0(void);
+void func_0025B240(void *);
+void func_0025B1B0(void *);
+void func_002BDDF0(void *, void *, f32);
+void func_002BDE08(f32 (*d)[4], f32 (*s)[4], u8 *t);
+void func_002BDBB8(void *, void *, void *);
+void func_0025B150(void *);
+void func_002BDE80(void *, void *);
+void func_0025D480(void);
+void func_0025D640(void);
+void func_0025AFE0(void *, void *, void *, void *, void *, s32);
+void func_002BCCD0(_anon0 *);
+void func_0025D4E0(void);
+void func_0027C5D0(Particle *p, ParticleCfg *c, void *o);
+extern ParticleCfg D_003A7AC0[];
+extern f32 D_003A6980[];
+extern u128 *D_003A79C0[];
+
+u32 func_0027C7B0(HH_Object_Flame *pThis, u8 *pElement) {
+    _anon0 *pPk;
+    f32 *pVertex;
+    u128 *pStq;
+    u32 i;
+    Particle *p;
+    ParticleCfg *pCfg;
+    f32 lwm[4][4];
+    f32 lsm_p[4][4];
+    f32 lsm[4][4];
+    f32 clip_p[4][4];
+    f32 clip_mat[4][4];
+    s32 xyzf[4];
+    s32 rgba[4];
+    f32 offset[4];
+    f32 stq_dummy[4];
+
+    pCfg = &D_003A7AC0[*(u32 *)(pElement + 0x38)];
+    pPk = func_0025D1E0();
+    pVertex = D_003A6980;
+    func_0025B240(lsm);
+    func_0025B150(clip_mat);
+    func_0025D480();
+    for (i = 0; i < pCfg->Count; i++) {
+        p = &pThis->Particles[i];
+        func_0027C5D0(p, pCfg, offset);
+        func_0025B1B0(lwm);
+        func_002BDDF0(lwm[0], lwm[0], p->Scale);
+        func_002BDDF0(lwm[1], lwm[1], p->Scale);
+        func_002BDDF0(lwm[2], lwm[2], p->Scale);
+        func_002BDE08(lwm, lwm, pElement + 0x10);
+        func_002BDE08(lwm, lwm, (u8 *)p);
+        func_002BDE08(lwm, lwm, (u8 *)offset);
+        func_002BDBB8(lsm_p, lsm, lwm);
+        func_002BDBB8(clip_p, clip_mat, lwm);
+        pStq = D_003A79C0[p->Texture];
+        func_002BDE80(rgba, p->Color);
+        func_0025D640();
+        pPk->pCurrent[0] = *(u128 *)rgba;
+        func_0025AFE0(xyzf, stq_dummy, lsm_p, clip_p, pVertex, 0x3F);
+        pPk->pCurrent[1] = pStq[0];
+        xyzf[2] += 0x320;
+        pPk->pCurrent[2] = *(u128 *)xyzf;
+        func_0025AFE0(xyzf, stq_dummy, lsm_p, clip_p, pVertex + 12, 0x3F);
+        pPk->pCurrent[3] = pStq[3];
+        xyzf[2] += 0x320;
+        pPk->pCurrent[4] = *(u128 *)xyzf;
+        pPk->pCurrent += 5;
+        func_002BCCD0(pPk);
+    }
+    func_0025D4E0();
+    return 0;
+}
