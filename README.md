@@ -89,6 +89,9 @@ newer). x86_64 only.
    This fetches [wibo](https://github.com/decompals/wibo), Metrowerks `mwccps2` 2.4 (build 001213), the
    [decompals PS2 binutils](https://github.com/decompals/binutils-mips-ps2-decompals) and, for the Sony library
    region, EE gcc 2.9. Compiler versions and flags are the ones the existing PS2 Silent Hill 2 decomp builds with.
+   Optional, for matching work: `make setup-helpers` clones [m2c](https://github.com/matt-kempster/m2c) and
+   [decomp-permuter](https://github.com/simonlindholm/decomp-permuter) into `build/`, where `tools/m2c_batch.py`,
+   `tools/perm_setup.py` and `tools/perm_batch.py` expect them. Building and linking do not need them.
 3. **Split the executable and the overlays** with [splat](https://github.com/ethteck/splat) (creates a Python venv on
    first run):
    ```sh
