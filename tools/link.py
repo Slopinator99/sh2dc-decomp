@@ -384,7 +384,9 @@ def main():
     # the chunks are independent, so assemble them in parallel (one `as` process each)
     with concurrent.futures.ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
         list(pool.map(lambda so: assemble(*so), chunks))
-    plan, rodata_at = merge_gapped(plan, rodata_at, gapped)
+    # an object merged in between a gapped file's functions also has its .data/.bss placed from the merged object
+    plan, rodata_at = merge_gapped(plan, rodata_at + data_at, gapped)
+    data_at = []
 
     # linker script: text sections generated, everything else from the hand-written layout
     base = (ROOT / "ld/ntsc-u.ld").read_text()
