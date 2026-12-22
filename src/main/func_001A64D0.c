@@ -1,0 +1,67 @@
+/* CFLAGS: -O2,p */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+typedef int u128 __attribute__((mode(TI)));
+typedef struct { s32 a, b, c, d, e, f, g, h; } Sq; extern Sq D_01101B80; extern s32 D_01101BAC; extern char D_003C3770[], D_003C3790[], D_003C37B0[], D_003C37D0[], D_003C37F0[], D_003C3810[], D_003C3830[];
+void func_001A6410(void); s32 func_001DAA30(s32); s32 func_001DAA50(s32); void func_0021DB60(s32); void func_001EB970(void); void func_001F1FE0(s32); void func_001F1EA0(char *); s32 func_001EBAD0(void); void func_00208850(s32); void func_001A6DC0(void); void func_002143B0(void); void func_001EC140(void); void func_0021DC60(void); void func_001A6F20(void); void func_001A6770(void);
+static inline void set1(s32 n) {
+    D_01101B80.b = n;
+    D_01101B80.c = 0;
+    D_01101B80.d = 0;
+    D_01101B80.e = 0;
+    D_01101B80.f = 0;
+    D_01101B80.g = 0;
+    D_01101B80.h = 0;
+}
+static inline void set0(s32 n) {
+    D_01101B80.a = n;
+    set1(0);
+}
+void func_001A64D0(void) {
+    s32 a;
+    s32 m;
+    func_001A6410();
+    a = func_001DAA30(0x10) != 0;
+    func_0021DB60(func_001DAA50(0x10) != 0);
+    func_001EB970();
+    set0(0);
+    func_001F1FE0(1);
+    for (;;) {
+        m = D_01101B80.a;
+        func_001F1EA0(D_003C3770);
+        switch (m) {
+        case 0:
+        case 1:
+        case 2:
+            func_001F1EA0(D_003C3790);
+            if (func_001EBAD0()) {
+                func_00208850(a);
+                set0(3);
+                switch (m) {
+                case 0:
+                    set1(1);
+                    break;
+                case 1:
+                case 2:
+                    set1(8);
+                    break;
+                }
+            }
+            func_001F1EA0(D_003C37B0);
+            break;
+        case 3:
+            func_001A6DC0();
+            func_002143B0();
+            func_001F1EA0(D_003C37D0);
+            func_001EC140();
+            func_001F1EA0(D_003C37F0);
+            func_0021DC60();
+            func_001A6F20();
+            func_001A6770();
+            break;
+        }
+        func_001F1EA0(D_003C3810);
+        D_01101BAC++;
+        func_001F1EA0(D_003C3830);
+    }
+}
