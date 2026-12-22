@@ -1,0 +1,41 @@
+/* CFLAGS: -O2,p */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+typedef int u128 __attribute__((mode(TI)));
+typedef struct { s32 sema, sema2; s32 p8[2]; s32 qsize; u128 *queue; s32 p18; s32 qlen; s32 p20; s32 qnext; s32 p28; s32 id; s32 p30[2]; s32 kick; } Serv;
+s32 func_002A9060(s32); s32 func_001E9DF0(s32);
+#define PUT(t, v) *(t *)&queue[qnext] = v; qnext++; while (qnext >= qsize) qnext -= qsize
+s32 func_001908C0(void *work, s32 (*func)(), u128 a0) {
+    Serv *serv;
+    s32 qsize;
+    u128 *queue;
+    s32 id;
+    s32 kick;
+    s32 qlen;
+    s32 qnext;
+    serv = work;
+    qsize = serv->qsize;
+    queue = serv->queue;
+    func_002A9060(serv->sema);
+    qlen = serv->qlen;
+    kick = 0;
+    id = -1;
+    if (qlen + 3 <= qsize && func != 0) {
+        qnext = serv->qnext;
+        PUT(s32, (s32)func);
+        PUT(s32, 1);
+        PUT(u128, a0);
+        id = serv->id;
+        id = (id + 1) & 0x7FFFFFFF;
+        serv->id = id;
+        serv->qlen = qlen + 3;
+        serv->qnext = qnext;
+        kick = serv->kick;
+        serv->kick = 0;
+    }
+    func_001E9DF0(serv->sema);
+    if (kick) {
+        func_001E9DF0(serv->sema2);
+    }
+    return id;
+}
