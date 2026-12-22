@@ -2824,3 +2824,17 @@ Eight more one-file clusters. Each caller only matches with its helpers static a
 
 - **Overlapping gapped objects are now merged.** `tools/link.py` used to reject two gapped multi-function objects whose ranges interleave. It now merges them into one `ld -r` object, ordered by address. The case that needed it was hh_class_manager: func_0024B050.c (`-O1`) spans past func_0024B160.c (`-O2`). The flags differ, so the two files could not become one C file.
 - **Every function's `.text` section is post-processed.** `tools/mwcc_post.py --orig-mfc1` handles each section of a multi-function object.
+
+## Hand pass: GetTexList_MinMark (2026-12-21), 1 match
+
+- **`func_00186020` GetTexList_MinMark** (sh2gfw_Texpacket.c) returns the index (0-4) of the table entry with the
+  smallest int at entry + 8. The first one wins ties.
+- **The table at `D_00E56110`:** five entries of 0x90 bytes. `sh2gfw_init_TexTrans_Manage_Table` (func_00185A60) sets
+  the ints at entry + 0x0 and + 0x8 to -1, and the ones at + 0x4 and + 0x10 to 0. GetTexList_MinMark reads the + 0x8
+  int through `D_00E56118` (= `D_00E56110 + 8`), so its C declares a 0x90-byte struct view starting there. The field is
+  named by its offset (`x8`); the real type is not known.
+- **Stride:** the m2c draft declared `extern M2C_UNK D_00E56118` (an `int`), so `&D + i * 0x90` was scaled by 4 and
+  compiled to `sll ..,6` where the original has `sll ..,4`. Indexing an array of 0x90-byte structs gives the original
+  stride. This is the "double-scaled array indexing on untyped externs" case from `docs/roadmap.md`.
+- **Compare form:** `D[best].x8 > D[i].x8`, with the current best on the left, gives the original load order and `slt`
+  operands.

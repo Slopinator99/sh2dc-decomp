@@ -1,6 +1,7 @@
 # Run inside WSL/Linux (Ubuntu 24.04 recommended: the downloaded binutils need glibc >= 2.38).
 #
 #   make setup    download wibo, mwccps2 and binutils into tools/ (no root needed)
+#   make setup-helpers  optional: m2c and decomp-permuter into build/ for the matching helpers
 #   make split    run splat on the NTSC-U executable (writes asm/ntsc-u, build/ntsc-u)
 #   make overlays split every overlay in config/ntsc-u/overlays (needs rom/ntsc-u/disc, see tools/extract_disc_files.py)
 #   make test-cc  compile a tiny C file with the project flags to prove the compiler works
@@ -27,7 +28,7 @@ CC_FLAGS  := -sym=on,elf -sdatathreshold 0 -str readonly -enum min -d DEBUG -cwd
 EEGCC     := $(TOOLS)/ee-gcc/ee-gcc2.9-991111/bin/ee-gcc
 AS_FLAGS  := -EL -march=r5900 -mabi=eabi -G=0
 
-.PHONY: all setup venv split overlays gen-overlays test-cc build diff link report clean
+.PHONY: all setup setup-helpers venv split overlays gen-overlays test-cc build diff link report clean
 
 all: split
 
@@ -36,6 +37,9 @@ $(ROM):
 
 setup:
 	sh $(TOOLS)/setup-toolchain.sh
+
+setup-helpers:
+	sh $(TOOLS)/setup-helpers.sh
 
 venv: $(VENV)/bin/python3
 

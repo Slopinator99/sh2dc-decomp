@@ -1,5 +1,7 @@
 # Silent Hill 2 (PS2) – matching decompilation
 
+[![Join the Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SfNv5Smabd)
+
 An unofficial fan project to rebuild **Silent Hill 2** for the PlayStation 2 from C source that compiles to the exact
 bytes of the original game. It focuses on the releases that include the *Born From a Wish* scenario.
 
@@ -87,6 +89,9 @@ newer). x86_64 only.
    This fetches [wibo](https://github.com/decompals/wibo), Metrowerks `mwccps2` 2.4 (build 001213), the
    [decompals PS2 binutils](https://github.com/decompals/binutils-mips-ps2-decompals) and, for the Sony library
    region, EE gcc 2.9. Compiler versions and flags are the ones the existing PS2 Silent Hill 2 decomp builds with.
+   Optional, for matching work: `make setup-helpers` clones [m2c](https://github.com/matt-kempster/m2c) and
+   [decomp-permuter](https://github.com/simonlindholm/decomp-permuter) into `build/`, where `tools/m2c_batch.py`,
+   `tools/perm_setup.py` and `tools/perm_batch.py` expect them. Building and linking do not need them.
 3. **Split the executable and the overlays** with [splat](https://github.com/ethteck/splat) (creates a Python venv on
    first run):
    ```sh
@@ -102,6 +107,12 @@ newer). x86_64 only.
 
 Each C file states its own compiler and flags in its first line (`/* CFLAGS: -O2,p */` for mwcc, or
 `/* CC: ee-gcc -O2 -G0 */`), because the original was built with several settings.
+
+## Community
+
+Questions, function claims and discussion happen on the project Discord: <https://discord.gg/SfNv5Smabd>
+
+Read `#rules` first. No game data of any kind (ISOs, executables, extracted assets, dumps) may be posted or requested there, and AI assistance on this project is disclosed openly (see below). Claim a function in `#claim-a-function` before you start on it, and link that post in your pull request.
 
 ## Working on it
 
