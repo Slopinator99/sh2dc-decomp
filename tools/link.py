@@ -434,6 +434,7 @@ def main():
             aliases.append("%s = 0x%08X;" % (real_name[addr], addr))
     # libgcc helpers the compiler calls implicitly, at the game's own copies (identified by their code)
     aliases.append("__muldi3 = func_002BF9E8;")
+    aliases.append("__floatdisf = func_002BF2A0;")
     (OUT / "aliases.ld").write_text("\n".join(aliases) + "\n")
     script = script.replace("SECTIONS", "INCLUDE " + (OUT / "aliases.ld").as_posix() + "\nSECTIONS", 1)
     (OUT / "link.ld").write_text(script)
