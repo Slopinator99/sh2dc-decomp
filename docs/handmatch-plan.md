@@ -252,3 +252,38 @@ Shape:
 
 Open: the menu packet functions 001FD5F0, 001E8A60 and 001E6710 keep the first values of a packet in a2 where mwcc
 picks a0. Changing the packet helper or sharing one variable did not help.
+
+## Round 9 lessons (library code and mid-size functions)
+
+Sony library, ee-gcc 2.9-991111-01 (`/* CC: ee-gcc -O2 -G0 --cc01 */`):
+
+- An ignored `int` result keeps the next value out of v0. A plain statement call at the end of a void function is
+  a tail call.
+- Status polling: copy a volatile word to a local. `Pk *p = &D_global;` and `extern volatile s32 arr[]` fix addresses.
+- Declaration order decides the spill slots. Struct assignment gives the `lwl`/`ldl` copies.
+- Varargs with `--cc01`: `va_start(a, l)` is `a = (char *)__builtin_next_arg(l) - 56`, `va_arg` steps by 8.
+- Delay loops: `n = 0x100000; do ; while (--n != -1);`. A `goto` exit prevents loop rotation.
+- Compute shifted arguments before the `if`. Invert an `if` to get `bnezl`.
+- `qsort` is the BSD/newlib one with long swaps. The libc string functions look like a 2.95-style compiler and stay open.
+
+Game code, mwcc:
+
+- The debug symbols list local variables in reverse declaration order. Reversed, they give the original source order.
+- Try every optimisation level at once for small functions (001E9E90-001EA5D0 are `-O3,p`, 001764D0 is `-O1,p`).
+- `slti at`/`slt at` means the source used `<=` or `>`; `slti v0` means `<` or `>=`.
+- `q[(u32)(i + n)]` stops the compiler from folding `n` into the offset (packet builders).
+- `a = b` on a 16-byte struct takes the address first; `a.q = b.q` accesses it directly. The union needs a `u128` member.
+- Local copies of parameters get 16-byte spill slots, spilled parameters 4-byte ones.
+- A spare copy of a pointer parameter, used only in the `switch`, can fix the order of the saved registers.
+- `.set noreorder` inside `asm {}` avoids the nops after `max.s`, `min.s` and `sqrt.s`.
+- VU0 helpers work as `static inline` functions with `register f32 *` arguments. Their argument order fixes the
+  address registers.
+- `!A ^ !B` gives `xor; bnez`. `(A() != 0) & (B() != 0)` gives two `sltu` and an `and`.
+- `if (use == X) break; continue;` and its inverted form differ in branch direction.
+- `if (f()) { r = 0; break; }` with `r` already 0 leaves the original's `beqz; nop; b` (001ECCE0).
+- `default:` placed before the first case keeps the range check of a jump table on the right branch (001D82C0).
+- Repeat a pure expression, including `(s32)` float casts, instead of storing it: the compiler shares it and the
+  saved registers come out right (001E6DD0, not matched yet).
+- An unused local array from the debug symbols still sets the frame size (001B0BD0).
+
+Open: 001E6DD0 and 001E4AB0 have the same a2 packet-value problem as 001FD5F0, 001E8A60 and 001E6710.
