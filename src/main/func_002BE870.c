@@ -1,4 +1,7 @@
-/* CC: ee-gcc -O2 -G0 --as296 */
+/* CC: ee-gcc -O2 -G0 -Wa,-mips4 --as296 */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
+typedef float f32; typedef double f64;
 extern int D_003B2340[];
 void func_002BE870(void)
 {
@@ -14,5 +17,5 @@ void func_002BE870(void)
     __asm__ volatile("lq $2, 0(%0)" : : "r"(src) : "$2");
     __asm__ volatile("sq $2, 0(%0)" : : "r"(dst));
     __asm__ volatile("lq $3, 16(%0)" : : "r"(src) : "$3");
-    __asm__ volatile("sq $3, 0(%0)" : : "r"(dst));
+    __asm__("sq $3, 0(%0)" : : "r"(dst));
 }
