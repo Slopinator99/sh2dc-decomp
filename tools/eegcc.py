@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ee-gcc wrapper: reproduces the original assembler's coprocessor hazard nops when asked to.
 
-  eegcc.py [gcc flags] [--orig-nops] [--as296] -c in.c -o out.o
+  eegcc.py [gcc flags] [--orig-nops] [--orig-fdiv] [--as296] -c in.c -o out.o
 
 Without --orig-nops it runs ee-gcc unchanged. With it, the source is compiled to assembly first, a real `nop` is put
 after every mfc1/cfc1/c.cond.s whose next code is a `.set noreorder` branch block (see fix()), and the result is
@@ -10,12 +10,40 @@ division needs a different fix (the FDIV macro in the libm sources). See docs/pr
 
 --as296 assembles gcc 2.9's output with the ee-gcc 2.96 assembler. That one moves a volatile store into the delay slot
 of a following jal/jr, as the original does in the SDK libraries; the 2.9 assembler leaves a nop there.
+
+--orig-fdiv makes a plain `a / b` on floats compile the way Sony's libm was built: `nop; nop; div.s` (an R5900
+workaround), counted as three instructions and never put in a delay slot. Our cc1 has no option for that, so a private
+copy of it gets five jump-table entries changed (see fdiv_cc1()) and the two nops are added to its output.
 """
-import os, re, subprocess, sys, tempfile
+import os, re, struct, subprocess, sys, tempfile
 from pathlib import Path
 
 GCC = str(Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.9-991111/bin/ee-gcc")
 AS296 = str(Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.96/bin/ee-as")
+CC1 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1"
+# (jump table, old target, new target) in cc1's insn attribute functions; the entry is that of insn code 97, divsf3
+FDIV_PATCH = [(0x818AEA4, 0x818C6E8, 0x818C5A1),  # insn_default_length: 1 -> 3
+              (0x8198C54, 0x819C79C, 0x819C77B), (0x819A4B0, 0x819C79C, 0x819C77B),
+              (0x819B5E8, 0x819C79C, 0x819C77B),  # eligible_for_delay: yes -> no, for each kind of slot
+              (0x819CA44, 0x819E8CC, 0x819E8F0)]  # eligible_for_annul_false: -> no
+
+
+def fdiv_cc1():
+    """Directory with a cc1 whose div.s pattern has length 3 and is not allowed in delay slots."""
+    d = CC1.parents[4] / "cc1-fdiv"
+    if not (d / "cc1").exists():
+        b = bytearray(CC1.read_bytes())
+        for table, old, new in FDIV_PATCH:
+            at = table + 4 * 98 - 0x80494FC + 0x14FC  # entry code + 1; .text address -> file offset
+            if struct.unpack_from("<I", b, at)[0] != old:
+                sys.exit("eegcc.py: --orig-fdiv: unexpected cc1 build")
+            struct.pack_into("<I", b, at, new)
+        d.mkdir(exist_ok=True)
+        t = d / ("cc1.%d" % os.getpid())
+        t.write_bytes(b)
+        t.chmod(0o755)
+        t.replace(d / "cc1")
+    return str(d) + "/"
 
 
 COP_HAZARD = re.compile(r"(mfc1|dmfc1|cfc1|c\.\w+\.[sd])\b")
@@ -48,17 +76,20 @@ def fix(asm):
 def main():
     args = sys.argv[1:]
     nops, as296 = "--orig-nops" in args, "--as296" in args
-    if not nops and not as296:
+    fdiv = "--orig-fdiv" in args
+    if not nops and not as296 and not fdiv:
         os.execv(GCC, [GCC, *args])
-    args = [a for a in args if a not in ("--orig-nops", "--as296")]
+    args = [a for a in args if a not in ("--orig-nops", "--as296", "--orig-fdiv")]
     i, o = args.index("-c"), args.index("-o")
     src, obj = args[i + 1], args[o + 1]
     flags = [a for k, a in enumerate(args) if k not in (i, i + 1, o, o + 1)]
     tmp = Path(tempfile.mkdtemp())
     s = tmp / "in.s"
-    r = subprocess.run([GCC, *flags, "-S", src, "-o", str(s)])
+    r = subprocess.run([GCC, *(["-B" + fdiv_cc1()] if fdiv else []), *flags, "-S", src, "-o", str(s)])
     if r.returncode:
         sys.exit(r.returncode)
+    if fdiv:
+        s.write_text(re.sub(r"^(\tdiv\.s\t)", r"\tnop\n\tnop\n\1", s.read_text(), flags=re.M))
     if nops:
         s.write_text(fix(s.read_text()))
     if as296:
