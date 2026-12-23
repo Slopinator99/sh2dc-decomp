@@ -213,3 +213,42 @@ Lessons go in `docs/` and in the memory note as each one is solved.
 - A mark such as `/* DATA: 0x... */` takes one address (the first) and must stand on its own line.
 - Jump-table case bodies are in source order, so sort the table targets to get the order of the cases.
 - Known open quirk: 00118870, 00118EB0, 001193F0 and 0010AB10 differ only in using a2/a3 where mwcc picks a0/a1.
+
+### Round 8 (2026-12-23, functions up to about 1,700 bytes)
+
+Address and load order:
+
+- `arr[(u32)i]` instead of `arr[i]` swaps the order of base and index for struct arrays, on both sides of a copy.
+- Struct copies have three different orders: `a = b;`, `*(Q1 *)&a = *(Q1 *)&b;` and
+  `{ Q1 *d = (Q1 *)&dst; *d = *(Q1 *)&src; }` (destination address first).
+- The order of the parameters in a prototype decides the load order even when the registers stay the same. Try the
+  `f32` before the pointer (`(f32, s32, V *)`, `(s8 *, f32, u16, s32)`) and cast expressions such as
+  `(V *)((s8 *)p + 0x20)`.
+- `void *` parameters with a cast argument load the global's address before the other argument.
+- A compare that loads the table entry first: give one side a pointer type and cast the other (`t->id == (s8 *)x`).
+- `f(a, buf = b)` or a volatile extern loads the second argument first.
+- `*(T *)((s32)&D + 0x15E88)` keeps a large offset in a register. For several of them, assign each offset to its own
+  variable inside the expression.
+
+Values and registers:
+
+- `x = y = 0;` keeps the constant in a register. A clamp the compiler later drops still leaves its division behind.
+- `daddiu` for a small constant: use a `u8`/`u16` variable (`u8 flag = 1`), or a `u16` inline that returns it.
+- `if ((D->t -= f()) <= 0.0f)`, or two locals (`t = f(); u = D; u -= t; D = u;`), fix float register swaps.
+- Two block locals in declaration order (`{ f32 u = 1.0f; f32 v = p->t; ... }`) fix the operands of a compare.
+- `if (i == --D.n)` compares the new value and reloads the global afterwards.
+- `volatile` on one global is often the answer when only that global is read again (mode variables, frame flags).
+- `D++` on a volatile reads it twice, `D = D + 1` once.
+- One counter reused in several loops and separate counters give different saved registers.
+
+Shape:
+
+- `return;` at the end of the first `if` body, instead of a plain `else`, removes a padding `nop` before `jr`.
+- `if (a) break; if (b) continue;` in a `for (;;)` keeps call order in polling loops.
+- Length helpers with fixed `$f8`-`$f10` are inline asm with literal registers and a `register f32` result.
+- A small `asm { sq $0, 0(p) }` inline clears a matrix row and also stops address reuse later in the function.
+- Local array initialisers need `/* DATA: 0x... */`, otherwise the link is the wrong size. Use a symbol that already
+  exists plus a struct offset, not a new name for the middle of an object.
+
+Open: the menu packet functions 001FD5F0, 001E8A60 and 001E6710 keep the first values of a packet in a2 where mwcc
+picks a0. Changing the packet helper or sharing one variable did not help.
