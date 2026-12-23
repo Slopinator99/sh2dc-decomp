@@ -81,7 +81,8 @@ def main():
     # files that also define static helpers (a caller plus the functions it calls): count those functions too
     sys.path.insert(0, str(ROOT / "tools"))
     import apply_names
-    real = {new: "func_%08X" % a for a, (old, new) in apply_names.code_names().items()}
+    # functions only: a static helper may share its name with a global variable (dt)
+    real = {new: old for old, new in apply_names.code_names().values() if old.startswith("func_")}
     for p in (ROOT / "src/main").rglob("func_*.c"):
         t = p.read_text(errors="replace")
         # one definition per line; old-style (K&R) parameter declarations between `)` and `{` are allowed, and the

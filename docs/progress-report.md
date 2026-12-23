@@ -7,7 +7,6 @@
 ![Total: code bytes](progress/total-code-9aa8ff31.svg)
 
 Main executable (SLUS_202.28): **4801 / 5448 functions (88.1%)**, 0x111fbc / 0x1bbb00 bytes of code (61.8%).
-WARNING: no matching asm function for: func_003FF810
 Of these, 4152 are written in C and 649 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
 Overlays: 60 files, 718 functions, 714 matched (99.4%); `tools/link_overlay.py --all` proves them.
 
