@@ -1,0 +1,75 @@
+/* CFLAGS: -O2,p */
+/* RODATA: 0x3C3850 */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
+typedef float f32; typedef double f64;
+/* */
+typedef struct { u8 p[0x10]; s16 x10, x12; u8 q[0xC]; f32 x20[4]; u8 r[0x140]; u32 x170; } A; typedef struct { u8 p[0x20]; f32 x20[4]; } C; typedef struct { u8 p[0x84]; s32 x84; } E; typedef struct { s16 a[8]; } Hd; extern C *D_003FF780; extern s16 D_01136660, D_01136620, D_01136618, D_01136610, D_011367F0, D_011367E4, D_011367E8, D_011367EA, D_011367EE, D_011367F4, D_011367E0; extern E *D_011367FC[]; extern s32 D_01101DE0; extern f32 D_01136650[4], D_01136640[4], D_01136630[4];
+s32 func_001BDA30(void); void func_00276450(s32 *, s32 *); s32 func_002765C0(s32); s32 func_001849B0(void); void func_0017B890(f32 *, f32 *, f32 *); s32 func_00276100(A *, s32); void func_002730A0(A *, s16 *, f32 *, f32 *, s32, s32, s32); s32 func_00275D70(A *, s32, s32); void func_00272BF0(s16 *, s32); void func_002725E0(s16 *, s32, s32, f32 *, f32 *); s32 func_00126F40(void); s32 func_0018AEA0(s32, s32); void func_0018AFA0(E *); void func_00192870(E *, A *, Hd *, u16, s16, s32, f32 *, f32 *, f32 *);
+static inline void nrm(register f32 *v) { asm { .set noreorder
+ lqc2 vf4, 0(v)
+ vmul.xyz vf5, vf4, vf4
+ vaddy.x vf5, vf5, vf5y
+ vaddz.x vf5, vf5, vf5z
+ vrsqrt Q, vf0w, vf5x
+ vwaitq
+ vmulq.xyz vf4, vf4, Q
+ sqc2 vf4, 0(v)
+ .set reorder
+ } }
+static inline void sub(register f32 *a, register f32 *o, register f32 *b) { asm { .set noreorder
+ lqc2 vf4, 0(a)
+ lqc2 vf5, 0(b)
+ vsub.xyzw vf4, vf4, vf5
+ sqc2 vf4, 0(o)
+ .set reorder
+ } }
+static inline void add(register f32 *o, register f32 *a, register f32 *b) { asm { .set noreorder
+ lqc2 vf4, 0(a)
+ lqc2 vf5, 0(b)
+ vadd.xyzw vf4, vf4, vf5
+ sqc2 vf4, 0(o)
+ .set reorder
+ } }
+static inline void scl(register f32 k, register f32 *a, register f32 *o) { asm { .set noreorder
+ mfc1 t7, k
+ lqc2 vf4, 0(a)
+ qmtc2.ni t7, vf5
+ vmulx.xyzw vf4, vf4, vf5x
+ sqc2 vf4, 0(o)
+ .set reorder
+ } }
+static inline f32 dot(register f32 *a, register f32 *b) { register f32 r; asm { .set noreorder
+ lwc1 r, 0(a)
+ lwc1 f8, 0(b)
+ lwc1 f9, 4(a)
+ lwc1 f10, 4(b)
+ mula.s r, f8
+ lwc1 r, 8(a)
+ lwc1 f8, 8(b)
+ madda.s f9, f10
+ madd.s r, r, f8
+ .set reorder
+ } return r; }
+static inline void cpy(register f32 *o, register f32 *a) { asm { .set noreorder
+ lq t7, 0(a)
+ sq t7, 0(o)
+ .set reorder
+ } }
+#define IN(lo, hi) (a->x10 >= lo && a->x10 <= hi)
+typedef f32 V4[4] __attribute__((aligned(16)));
+s32 func_001A9790(A *a, Hd *raw, s16 kind, f32 *lp, f32 *ld, f32 *lr) { s32 m, g; Hd h __attribute__((aligned(16))); s32 i; s32 demo; V4 lv; V4 chr; V4 cam; demo = func_001BDA30(); func_00276450(&m, &g);
+ if (IN(0x200, 0x2FF) && func_002765C0(m) && func_001849B0()) { func_0017B890(lv, chr, cam); chr[1] = 0.0f; nrm(chr); sub(a->x20, lv, D_003FF780->x20); lv[1] = 0.0f; nrm(lv); if (dot(lv, chr) < 0.0f) return 1; }
+ if (demo) { if (func_00276100(a, demo)) return 1; func_002730A0(a, &kind, lp, ld, demo, m, g); } else { if (func_00275D70(a, m, g)) return 1; func_002730A0(a, &kind, lp, ld, demo, m, g); }
+ if (kind == 9) return 1;
+ if (IN(0x100, 0x103)) { if (demo) func_00272BF0(&D_01136660, demo); else func_002725E0(&D_01136660, a->x10, kind, lp, ld); if (D_01136660 == -1) D_01136660 = kind; if (D_01136660 == 9) return 1; D_01136620 = 1; }
+ else if (IN(0x800, 0x80A)) { if (D_01136620 == 0) return 1; kind = D_01136660; D_01136618 = a->x10; }
+ else if (IN(0x200, 0x2FF)) { if (((a->x170 >> 1) & 1) || ((a->x170 >> 2) & 1)) { if (a->x10 != 0x203 && !(m == 0xD && g == 0x19)) return 1; } if (a->x10 == 0x204 && kind == 0 && func_00126F40()) { V4 t; scl(-250.0f, ld, t); add(lp, lp, t); D_01136610 = 1; } }
+ if (D_011367F0 >= 0x10) return 1; h = *raw; for (i = 0; i <= 0x10; i++) { if (D_011367FC[i] == 0) break; } if (i == 0x10) return 1;
+ D_011367FC[i] = (E *)func_0018AEA0(D_01101DE0, 0x90); if (D_011367FC[i] == 0) return 1; if (h.a[2] <= 0) return 1; D_011367FC[i]->x84 = func_0018AEA0(D_01101DE0, h.a[2] * 0x70); if (D_011367FC[i]->x84 == 0) { func_0018AFA0(D_011367FC[i]); return 1; }
+ D_011367F0++;
+ if (IN(0x100, 0x103) && D_01136660 >= 0) { func_00192870(D_011367FC[i], a, raw, a->x10, a->x12, D_01136660, lp, ld, lr); kind = D_01136660; cpy(D_01136650, lp); cpy(D_01136640, ld); cpy(D_01136630, lr); }
+ else if (IN(0x800, 0x80A)) func_00192870(D_011367FC[i], a, raw, a->x10, a->x12, kind, D_01136650, D_01136640, D_01136630);
+ else func_00192870(D_011367FC[i], a, raw, a->x10, a->x12, kind, lp, ld, lr);
+ switch (kind) { case 0: case 6: case 7: case 8: D_011367E4++; break; case 1: case 2: case 3: D_011367E8++; break; case 4: D_011367EA++; break; case 5: D_011367EE++; break; }
+ if (IN(0x200, 0x2FF)) D_011367F4++; D_011367E0 = 1; return 1; }
