@@ -20,7 +20,7 @@ extern u32 D_011377C8;
 extern u32 D_011377E8;
 extern u32 D_01137800;
 
-s32 func_001D2D90(u32 arg0) {
+static s32 func_001D2D90(u32 arg0) {
     switch (arg0) {
     default:
         return 1;
@@ -116,4 +116,103 @@ s32 func_001D2D90(u32 arg0) {
         break;
     }
     return 0;
+}
+
+typedef struct { s8 a, b, c, d; } Mp;
+extern Mp D_00367A20[]; extern u8 D_0123626C; extern s32 D_011800E0; s32 func_001D2360(void);
+s32 func_001D4230(s32 stage, s32 kind) {
+    s32 n;
+
+    switch (kind) {
+    case 0:
+    default:
+        n = D_00367A20[stage].a;
+        break;
+    case 1:
+        n = D_00367A20[stage].b;
+        break;
+    case 2:
+        n = D_00367A20[stage].c;
+        break;
+    case 3:
+        n = D_00367A20[stage].d;
+        break;
+    }
+    if (D_0123626C == 1 && (u32)kind < 2 && (u32)(n - 1) < 2) {
+        n = 0;
+    }
+    if (n == 0) {
+        return 0;
+    }
+    if ((u32)(kind - 2) < 2) {
+        switch (n) {
+        case 1:
+            if (D_011800E0 > 0 && D_011800E0 < 4) {
+                return 0;
+            }
+            break;
+        case 0x9:
+            if (D_011800E0 >= 4 && D_011800E0 < 12) {
+                return 0;
+            }
+            break;
+        case 0xC:
+            if (D_011800E0 >= 12 && D_011800E0 < 16) {
+                return 0;
+            }
+            break;
+        case 0x10:
+            if (D_011800E0 >= 16 && D_011800E0 < 20) {
+                return 0;
+            }
+            break;
+        case 0x15:
+            if (D_011800E0 >= 20 && D_011800E0 < 24) {
+                return 0;
+            }
+            break;
+        case 0x1D:
+            if (D_011800E0 >= 28 && D_011800E0 < 32) {
+                return 0;
+            }
+            break;
+        case 0x19:
+            if (D_011800E0 >= 24 && D_011800E0 < 28) {
+                return 0;
+            }
+            break;
+        case 0x21:
+            if (D_011800E0 >= 32 && D_011800E0 < 36) {
+                return 0;
+            }
+            break;
+        case 0x24:
+            if (D_011800E0 == 0x24) {
+                return 0;
+            }
+            break;
+        }
+        if (func_001D2D90(n)) {
+            return n;
+        }
+        if (n == 9) {
+            if (func_001D2D90(4)) {
+                return 4;
+            }
+            if (func_001D2D90(7)) {
+                return func_001D2360() == 8 ? 8 : 7;
+            }
+        } else if (n == 0x10) {
+            if (func_001D2D90(0x12)) {
+                return 0x12;
+            }
+        } else if (n == 0x1D) {
+            if (func_001D2D90(0x15)) {
+                return 0x15;
+            }
+        }
+        return func_001D4230(n, kind);
+    }
+    n = func_001D2D90(n) ? n : 0;
+    return n;
 }
