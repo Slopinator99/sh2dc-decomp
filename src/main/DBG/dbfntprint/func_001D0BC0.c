@@ -41,3 +41,36 @@ s32 func_001D0D30(u8 *p, s32 a, s32 b, s32 c) {
     p[a] = func_001D0BF0((x + 0x100 - y) / 2);
     return 1;
 }
+
+static inline s32 gt(u8 *p, s32 i) {
+    return p[i];
+}
+s32 func_001D0EF0(u8 *p, u64 mask) {
+    s32 i;
+    s32 hi;
+    s32 lo;
+    s32 v;
+    s32 c;
+
+    mask &= 0x0C30300000F0LL;
+    hi = 0;
+    lo = 0;
+    i = 0;
+    while (mask) {
+        if (mask & 1) {
+            c = p[i];
+            c = func_001D0BF0(c);
+            v = c - 0x80;
+            if (v < 0) {
+                if (v < lo) {
+                    lo = v;
+                }
+            } else if (v > hi) {
+                hi = v;
+            }
+        }
+        i++;
+        mask >>= 1;
+    }
+    return func_001D0BF0(hi + lo + 0x80);
+}
