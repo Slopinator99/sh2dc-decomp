@@ -1,0 +1,19 @@
+/* CFLAGS: -O2,p */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
+typedef float f32; typedef double f64;
+/* */
+typedef f32 V4[4] __attribute__((aligned(16))); typedef struct { f32 x, y, z, w; } V; typedef struct { u8 p[0x10]; s16 x10; u8 q[0xE]; V x20; u8 r[0x140]; s32 x170; } Ob; typedef struct { s32 x0, x4, x8, xC; V4 a, b; s32 x30, x34; Ob *x38; s32 x3C; } S;
+extern f32 D_0039B070, D_0039B078, D_0039B080, D_0039B088, D_0039B090, D_0039B098, D_0039B0A0, D_0039B0A8, D_0039B0B0, D_0039B0B8, D_0039B0C0, D_0039B0C8, D_0039B0D0, D_0039B0D8, D_0039B0E0, D_0039B0E8, D_0039B0F0, D_0039B0F8, D_0039B100, D_0039B108;
+s32 func_001B8E10(void); void func_002BDC48(f32 *, f32 *); void func_002BDE38(f32 *, f32 *); void func_002BE720(f32 *, f32 *, f32); s32 func_0025BFE0(void); void func_0024B9D0(s32, S *);
+#define UP if (n[1] > 0.0f) n[1] *= -1.0f; r = 1; break;
+#define NG n[0] *= -1.0f; n[2] *= -1.0f; UP
+#define FL ((o->x170 & 2) || (o->x170 & 4))
+void func_0024C230(f32 *pos, f32 *dir, Ob *o, s32 k) { s32 rm = func_001B8E10(); S s; V4 n; f32 f; s32 r; func_002BDC48(n, dir); switch (rm) { case 7: case 0x21: case 8: s.x0 = 7; break; default: s.x0 = 5; break; } switch (o->x10) { case 0x203: case 0x206: s.x3C = 1; break; default: s.x3C = 0; break; } s.x4 = 0; s.x8 = 0; func_002BDE38(s.a, (f32 *)&o->x20); s.a[1] = pos[1]; s.x38 = o;
+ switch (k) { case 1: case 2: if (FL) f = D_0039B078; else f = D_0039B070; UP
+ case 4: if (FL) { switch (o->x10) { case 0x202: f = D_0039B098; break; default: f = D_0039B088; break; } } else { switch (o->x10) { case 0x205: f = D_0039B090; break; case 0x202: f = D_0039B098; break; default: f = D_0039B080; break; } } UP
+ case 6: case 0x3A: if (FL) f = D_0039B0A8; else f = D_0039B0A0; UP
+ case 0xC: case 0xD: case 0xE: f = D_0039B0B0; NG case 0xF: case 0x10: case 0x11: case 0x12: f = D_0039B0B8; NG case 0x13: case 0x14: f = D_0039B0C0; NG
+ case 0x15: case 0x16: switch (o->x10) { case 0x202: f = D_0039B0D0; break; default: f = D_0039B0C8; break; } NG case 0x17: switch (o->x10) { case 0x205: f = D_0039B0E0; break; default: f = D_0039B0D8; break; } NG case 0x18: switch (o->x10) { case 0x205: f = D_0039B0F0; break; default: f = D_0039B0E8; break; } NG
+ case 0x1F: case 0x20: case 0x21: case 0x22: case 0x23: f = D_0039B0F8; UP case 0x24: case 0x25: case 0x26: case 0x27: case 0x28: f = D_0039B100; UP default: f = D_0039B108; UP }
+ if (r) { func_002BE720(n, n, f); func_002BDE38(s.b, n); func_0024B9D0(func_0025BFE0(), &s); } }
