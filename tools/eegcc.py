@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ee-gcc wrapper: reproduces the original assembler's coprocessor hazard nops when asked to.
 
-  eegcc.py [gcc flags] [--orig-nops] [--orig-fdiv] [--as296] -c in.c -o out.o
+  eegcc.py [gcc flags] [--orig-nops] [--orig-fdiv] [--as296] [--cc01 | --cc295 | --cc136] -c in.c -o out.o
 
 Without --orig-nops it runs ee-gcc unchanged. With it, the source is compiled to assembly first, a real `nop` is put
 after every mfc1/cfc1/c.cond.s whose next code is a `.set noreorder` branch block (see fix()), and the result is
@@ -14,12 +14,23 @@ of a following jal/jr, as the original does in the SDK libraries; the 2.9 assemb
 --orig-fdiv makes a plain `a / b` on floats compile the way Sony's libm was built: `nop; nop; div.s` (an R5900
 workaround), counted as three instructions and never put in a delay slot. Our cc1 has no option for that, so a private
 copy of it gets five jump-table entries changed (see fdiv_cc1()) and the two nops are added to its output.
+
+--cc01 uses ee-gcc 2.9-991111-01 with its own assembler. It has that division workaround built in, so it is most likely
+the compiler Sony built the SDK libraries with; prefer it over the emulation flags above for new library matches.
+
+--cc295 uses ee-gcc 2.95.2-273a (Windows build, run through wibo). The libc string functions were built with a 2.95.2:
+they save registers with sq and load 0xffffffff with lui/ori. --cc136 is the same for 2.95.3-136, which also has the
+128-bit builtins (__builtin_psubb and so on).
 """
 import os, re, struct, subprocess, sys, tempfile
 from pathlib import Path
 
 GCC = str(Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.9-991111/bin/ee-gcc")
 AS296 = str(Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.96/bin/ee-as")
+GCC01 = str(Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.9-991111-01/bin/ee-gcc")
+WIBO = str(Path(__file__).resolve().parent / "wibo-x86_64")
+D295 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.95.2-273a/lib/gcc-lib/ee/2.95.2"
+D136 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3"
 CC1 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1"
 # (jump table, old target, new target) in cc1's insn attribute functions; the entry is that of insn code 97, divsf3
 FDIV_PATCH = [(0x818AEA4, 0x818C6E8, 0x818C5A1),  # insn_default_length: 1 -> 3
@@ -73,8 +84,33 @@ def fix(asm):
     return "\n".join(res)
 
 
+def run295(args, d295):
+    i, o = args.index("-c"), args.index("-o")
+    src, obj = args[i + 1], str(Path(args[o + 1]).resolve())
+    flags = [a for k, a in enumerate(args) if k not in (i, i + 1, o, o + 1)]
+    asm296 = "--as296" in flags
+    flags = [a for a in flags if a != "--as296"]
+    with tempfile.TemporaryDirectory() as d:
+        for cmd in ([GCC, "-E", src, "-o", d + "/in.i"],
+                    [WIBO, str(d295 / "cc1.exe"), "-quiet", *flags, "in.i", "-o", "in.s"],
+                    [AS296, "-O2", "-mabi=eabi", "in.s", "-o", obj] if asm296
+                    else [WIBO, str(d295 / "as.exe"), "-O2", "-mabi=eabi", "in.s", "-o", "in.o"]):
+            r = subprocess.run(cmd, cwd=None if cmd[0] == GCC else d)
+            if r.returncode:
+                sys.exit(r.returncode)
+        if not asm296:
+            Path(obj).write_bytes(Path(d + "/in.o").read_bytes())
+    sys.exit(0)
+
+
 def main():
     args = sys.argv[1:]
+    if "--cc295" in args:
+        run295([a for a in args if a != "--cc295"], D295)
+    if "--cc136" in args:
+        run295([a for a in args if a != "--cc136"], D136)
+    if "--cc01" in args:
+        os.execv(GCC01, [GCC01, *(a for a in args if a != "--cc01")])
     nops, as296 = "--orig-nops" in args, "--as296" in args
     fdiv = "--orig-fdiv" in args
     if not nops and not as296 and not fdiv:
