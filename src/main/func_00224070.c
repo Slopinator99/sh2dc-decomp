@@ -1648,3 +1648,197 @@ void func_0022D660(void) {
     }
 }
 
+void func_0022F940(void) {
+    s8 port;
+    s32 i;
+    s32 found;
+    s32 st;
+    u8 bits;
+    McFile *dt;
+    s8 *name;
+
+    port = D_011F3300->slot;
+    switch (D_011F3300->step) {
+    case 0:
+        D_011F3300->x2B375 = port;
+        for (i = 0; i < 99; i++) {
+            D_011F3300->x2B3B1[port][i] = 1;
+            D_011F3300->x2B312[i] = 0;
+        }
+        D_011F3300->x2B4FC[0] = -1;
+        D_011F3300->x2B4FC[1] = -1;
+        D_011F3300->x2B376 = 0;
+        D_011F3300->x2B378 = 0;
+        D_011F3300->x2B377 = 0;
+        D_011F3300->x2B310 = 0;
+        D_011F3300->x2B3A8[port] = 0;
+        func_0029AF08(D_011F3300->name, D_003C88B8, D_00377778);
+        func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
+        D_011F3300->step++;
+        break;
+    case 1:
+        if (D_011F3300->res < 0) {
+            func_002241B0();
+            break;
+        }
+        if (D_011F3300->res > 0) {
+            D_011F3300->x2B379 = D_011F3300->res;
+            for (i = 0; i < 99; i++) {
+                D_011F3300->name[0] = 0;
+                func_00230660(i);
+                if (func_0022A570(D_011F3300->name) != 0) {
+                    D_011F3300->x2B312[i] = 1;
+                    D_011F3300->x2B310++;
+                }
+            }
+        }
+        if (D_011F3300->res == 0x14) {
+            func_0029AF08(D_011F3300->name, D_003C88B8, D_00377778);
+            func_002B2BD0(port, 0, D_011F3300->name, 1, 0x14, D_011F3300->x2400);
+            break;
+        }
+        if (D_011F3300->x2B310 == 0) {
+            if (D_011F3300->x2B390[port] >= ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1) + 0x5D) {
+                st = 2;
+            } else {
+                st = 8;
+            }
+            for (i = 0; i < 99; i++) {
+                D_011F3300->x2B3B1[port][i] = st;
+            }
+            D_011F3300->x2B3A8[port] = 0;
+            D_011F3300->x2B376 = -1;
+            D_011F3300->x2B4DD[port] = 0;
+            func_00224070();
+            break;
+        }
+        D_011F3300->x2B378 = D_011F3300->x2B310;
+        D_011F3300->x2B310 = 0;
+        D_011F3300->step++;
+    case 2:
+        while (D_011F3300->x2B312[D_011F3300->x2B376] == 0) {
+            D_011F3300->x2B3B1[port][D_011F3300->x2B376] = 2;
+            if (++D_011F3300->x2B376 >= 99) {
+                D_011F3300->step = -1;
+                return;
+            }
+        }
+        func_00230610(D_011F3300->x2B376);
+        func_00230660(D_011F3300->x2B376);
+        func_0022AB50(D_011F3300->name);
+        D_011F3300->step++;
+        break;
+    case 3:
+        if (D_011F3300->res < 0) {
+            D_011F3310.fd = -1;
+            D_011F3310.flag &= ~0x10000;
+            if (D_011F3300->res == -4) {
+                func_00224430();
+            } else {
+                func_002241B0();
+            }
+        } else {
+            D_011F3310.fd = D_011F3300->res;
+            func_002B2600(D_011F3310.fd, D_011F32D0, 0x400);
+            D_011F3300->step++;
+        }
+        break;
+    case 4:
+        if (D_011F3300->res < 0) {
+            func_002241B0();
+        } else {
+            func_0022AC30();
+            if (func_00230700()) {
+                func_00224430();
+            } else {
+                D_011F3300->step++;
+            }
+        }
+        break;
+    case 5:
+        if (D_011F3300->res < 0) {
+            func_002241B0();
+        } else {
+            func_00230610(D_011F3300->x2B376);
+            func_0029B178(D_011F3300->name, D_003C88C0);
+            func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
+            D_011F3300->step++;
+        }
+        break;
+    case 6:
+        if (D_011F3300->res < 0) {
+            func_002241B0();
+            break;
+        }
+        D_011F3300->x2B379 = D_011F3300->res;
+        dt = (McFile *)D_011F3300->x2400;
+        found = 0;
+        bits = 0;
+        D_011F3300->name[0] = 0;
+        func_00230660(D_011F3300->x2B376);
+        for (i = 0; i < D_011F3300->res; i++, dt++) {
+            name = dt->name;
+            if (name[0] == '.') {
+                continue;
+            }
+            if (func_00224020(name, D_011F3300->name)) {
+                if (dt->size != 0x400) {
+                    found = 0;
+                    break;
+                }
+                found |= 1;
+            } else if (func_00224020(name, D_00377718)) {
+                if (dt->size != 0x3C4) {
+                    found = 0;
+                    break;
+                }
+                found |= 2;
+            } else if (func_00224020(name, (s8 *)&D_00377054)) {
+                if (dt->size != 0x13EB8 && dt->size != 0xD198) {
+                    found = 0;
+                    break;
+                }
+                found |= 4;
+            } else {
+                if (name[0] != 'D' || name[1] != 'A' || name[2] != 'T' || name[3] != 'A' || name[4] != '-' || name[5] < '0' || name[5] > '9' || name[6] < '0' || name[6] > '9' || name[7] != 0) {
+                    found = 0;
+                    break;
+                }
+                st = (name[6] - '1') + (name[5] - '0') * 10;
+                if (st < 0 || st >= 15) {
+                    found = 0;
+                    break;
+                }
+                if (D_011F32D0->e[st].h12 != 0) {
+                    if (dt->size != 0x2000) {
+                        D_011F32D0->e[st].f11 = 0x80;
+                    } else {
+                        bits |= D_011F32D0->e[st].f11;
+                    }
+                }
+            }
+        }
+        if (found != 7) {
+            func_00224430();
+            break;
+        }
+        D_011F3300->x2B52C[port][D_011F3300->x2B376] = D_011F3300->x358;
+        if (D_011F32D0->x150 != 0 && D_011F32D0->x1D8 >= D_011F32D0->x490) {
+            D_011F32D0->x490 = D_011F32D0->x1D8;
+            func_002984B8((s8 *)D_011F32D0 + 0x400, (s8 *)D_011F32D0 + 0x14C, 0x8C);
+            func_002984B8(D_011F3300->x2BC44, (s8 *)D_011F32D0 + 0x26C, 0x60);
+        }
+        D_011F32D0->x49C |= (u8)((s8)bits | (s8)D_011F32D0->x150);
+        D_011F3300->x2B3B1[port][D_011F3300->x2B376] = 6;
+        D_011F3300->step = -1;
+    case -1:
+        D_011F3300->x2B377++;
+        if (++D_011F3300->x2B376 < 99) {
+            D_011F3300->step = 2;
+        } else {
+            D_011F3300->x2B376 = -1;
+            func_00224070();
+        }
+        break;
+    }
+}
