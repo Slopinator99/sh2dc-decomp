@@ -2841,3 +2841,24 @@ Eight more one-file clusters. Each caller only matches with its helpers static a
   stride. This is the "double-scaled array indexing on untyped externs" case from `docs/roadmap.md`.
 - **Compare form:** `D[best].x8 > D[i].x8`, with the current best on the left, gives the original load order and `slt`
   operands.
+
+## Hand pass: clSetOneBattleResult (2026-12-24), 1 match
+
+- **`func_00138540` clSetOneBattleResult** (cl_main.c) turns one hit into entries of the result table `D_004C14B0`
+  (0x40 bytes each, `D_004C34F0` = entries used). `clBattleCheckExec` calls it, and `clSetThrustBattleResult` fills the
+  same table.
+
+  | offset | content |
+  |---|---|
+  | 0x00 | always 1 |
+  | 0x04 | `u4` of the `D_004C3500` entry |
+  | 0x08 | 2 for hit type 1, 3 for type 2, 1 and 4 for the two entries of type 3 |
+  | 0x10 | position (16 bytes) |
+  | 0x20 | direction vector (16 bytes), only written with 0x08 = 4 |
+  | 0x30, 0x32 | the first two u16 of the `D_004C3500` entry |
+  | 0x34 | types 1 and 2: `x30` of the hit; type 3: the hit object |
+
+  Hit type 3 writes two entries. In the second one, 0x04 and 0x34 are swapped.
+- **Copy order:** the 16-byte copies go through t7 in an inline with `(src, dst)` parameters. mwcc evaluates the last
+  argument first, so `(dst, src)` gives the wrong address order. The asm needs `.set noreorder`, otherwise the
+  `addiu` is folded into the `lq`/`sq` offsets.
