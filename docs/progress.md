@@ -2828,6 +2828,18 @@ Eight more one-file clusters. Each caller only matches with its helpers static a
 - **Overlapping gapped objects are now merged.** `tools/link.py` used to reject two gapped multi-function objects whose ranges interleave. It now merges them into one `ld -r` object, ordered by address. The case that needed it was hh_class_manager: func_0024B050.c (`-O1`) spans past func_0024B160.c (`-O2`). The flags differ, so the two files could not become one C file.
 - **Every function's `.text` section is post-processed.** `tools/mwcc_post.py --orig-mfc1` handles each section of a multi-function object.
 
+## Hand pass: shTSKInitTaskList (2026-12-24), 1 match
+
+- **`func_0019BED0` shTSKInitTaskList** (shtskman.c) sets up the task pool, an array of 0x200-byte slots:
+  `func` + 0x0, `next` + 0x4, `prev` + 0x8, and at + 0x10 the key that `shTSKSearchTaskWithAtr` compares. The rest of
+  the slot is not known.
+- **Globals:** `D_010F6BD8` is the number of slots, `D_010F6BE0` the number of free ones, `D_010F6BE8` the free list
+  and `D_010F6BF0[8]` the heads of the task lines. The first 8 slots are those heads, each linked to itself; the rest
+  form the free list.
+- **What fixed it:** the parked draft was compiled with `-O1,p` and kept `D_010F6BF0[i]` in pointer temps. At `-O2,p`
+  with plain `D_010F6BF0[i]` expressions the compiler shares the address itself and the registers come out right.
+  A local for `&pool[i]` or `&D_010F6BF0[i]` swaps a2 and a3.
+
 ## Hand pass: GetTexList_MinMark (2026-12-21), 1 match
 
 - **`func_00186020` GetTexList_MinMark** (sh2gfw_Texpacket.c) returns the index (0-4) of the table entry with the
