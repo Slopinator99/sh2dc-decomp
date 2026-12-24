@@ -648,10 +648,10 @@ mwccps2 has no `stdarg.h` in this tree. Its builtins (from the compiler's string
   (0029D2E0) and writes the trailing NUL.
 - `_impure_ptr` (D_003AE98C) must be declared as `extern void *D_003AE98C[];`. A scalar extern is addressed
   gp-relative even with `-sdatathreshold 0`; the original uses lui/lw.
-- **Parked:** 00289EA0 and 001D1B60 are -O0 code (paddub moves, `sq` saves). They compute
-  `args_info < 8 ? (8 - args_info) * 8 : 0` at run time, which is clearly the real macro. But `__builtin_args_info`
-  gives an internal compiler error (CodeGen.c line 932) at -O0, -O0,p, -O1 and -O1,p. The draft is in
-  `build/_hm/park_00289EA0.c`.
+- **00289EA0 (font_printf) and 001D1B60 (verbose) are `-O2,p`, not `-O0`** (corrected 2026-12-24). They compute
+  `args_info < 8 ? (8 - args_info) * 8 : 0` at run time, which is the EE's `va_start`. `__builtin_args_info` needs an
+  argument, otherwise mwcc stops with an internal error: `(char *)__builtin_next_arg(last) - (__builtin_args_info(2) >= 8
+  ? 0 : (8 - __builtin_args_info(2)) * 8)`.
 - Also: 001A5E00 matched once the missing 5th parameter was added, the intermediate values reused the parameter
   variables, and the array was indexed directly (`y_ary[i + 1]`) instead of through a pointer.
 
