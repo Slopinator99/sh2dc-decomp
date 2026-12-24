@@ -32,3 +32,4 @@ __floatdidf = 0x2BF208;
 D_003C0C30 = 0x3C0C30;
 D_003C0B50 = 0x3C0B50;
 D_003C1360 = 0x3C1360; /* attack table, 0x24 bytes per entry */
+D_10000000 = 0x10000000;
