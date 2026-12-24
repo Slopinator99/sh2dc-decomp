@@ -27,11 +27,15 @@ def elf_text(path):
     sh = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
     stroff = sh[shstrndx][4]
     text, masks, relocs, symtab, strtab = None, {}, [], None, None
-    for s in sh:
+    last_text = None  # a file with static helpers has one .text per function: only the last one (the caller) counts
+    for i, s in enumerate(sh):
+        if d[stroff + s[0]:d.index(b"\0", stroff + s[0])] == b".text":
+            last_text = i
+    for i, s in enumerate(sh):
         name = d[stroff + s[0]:d.index(b"\0", stroff + s[0])]
-        if name == b".text":
+        if i == last_text:
             text = d[s[4]:s[4] + s[5]]
-        elif name == b".rel.text":
+        elif name == b".rel.text" and s[7] == last_text:
             for o in range(s[4], s[4] + s[5], 8):
                 r_off, r_info = struct.unpack_from("<II", d, o)
                 masks[r_off] = RELOC_MASK.get(r_info & 0xFF, 0)
