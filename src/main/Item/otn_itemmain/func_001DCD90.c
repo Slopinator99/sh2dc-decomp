@@ -1,0 +1,43 @@
+/* CFLAGS: -O2,p */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
+typedef float f32; typedef double f64;
+typedef struct { f32 x, y, z, w; } V4; typedef struct { V4 v[4]; } Q4;
+typedef struct { u8 x70, x71, x72, x73; s16 x74, x76, x78, x7A; f32 x7C; s16 x80, x82; u8 x84, x85, x86, x87; u8 p2[8]; Q4 cur; Q4 h[7]; s16 xC90, xC92, xC94; f32 xC98; s32 xC9C; u8 p3[0xCB8 - 0xCA0]; f32 xCB8, xCBC; u8 xCC0; f32 xCC4[10]; s16 xCEC, xCEE, xCF0; u8 p5[0xD00 - 0xCF2]; u8 xD00, xD01, xD02, xD03, xD04, xD05, xD06, xD07; u8 p6[4]; u8 xD0C, xD0D, xD0E; s16 xD10; s32 xD14; f32 xD18; s32 xD1C; } It;
+typedef struct { u8 b0, b1, b2, b3; f32 x4, x8, xC, x10; } E;
+extern It D_01180A70; extern E D_011803B0[]; extern u8 D_01137C86, D_01137C87, D_01137C88, D_01137C89, D_01137C4A; extern s16 D_01137C90; extern u32 D_01137C60[]; extern u32 D_011377FC; extern s32 D_003D26F8[], D_003D2700[], D_003D26F0[], D_003D2DC0[], D_003D2D90[], D_003D3EA8[], D_003D3EF8[], D_003D3EE8[], D_003D3EF0[];
+s32 func_001D10A0(s32, u64); s32 func_001D1100(s32, u64); s32 func_00198A60(s32, f32, s32); void func_001B8040(void); s32 func_001E1080(s32); void func_001E10E0(s32); void func_001E1170(s32); void func_001B7D10(s32); void func_001B7B70(s32, s32); void func_001E76F0(void); char *func_001EC130(void); s32 func_0025D940(s32 *, char *); void func_001F0D00(u32, f32);
+#define G D_01180A70
+#define HELD(m) func_001D10A0(0, m)
+#define TRIG(m) func_001D1100(0, m)
+#define SE(n, v, p) func_00198A60(n, v, p);
+#define S12 SE(0x2712, 1.0f, -0x1E)
+#define TK (TRIG(0x10000000000000LL) && !G.x86)
+#define TC (TK && G.xCC0 == 0)
+#define SHF if (G.xD00 && G.x76 == 0)
+#define PUT { if (G.xCC0 == 0) G.xCC0 = 8; G.xD1C = D_01137C90 = G.xC92; func_001B8040(); D_011803B0[func_001E1080(G.xC92)].b2 = 1; G.x71 = 1; S12 }
+#define POS5 G.x80 = -0x85 - G.xD00 * 10; G.x82 = G.xD00;
+#define POS15 G.x80 = -0x8F - G.xD00 * 15; G.x82 = G.xD00 + 1;
+#define USE if (!G.xCEC) func_001E10E0(G.xC92); else if (G.xC92 == G.xCEC && G.xCEE == 0) func_001E10E0(G.xC92); else if ((G.xC92 == G.xCEC || G.xC92 == G.xCEE) && G.xCF0 == 0) func_001E1170(0); else if (G.xC92 == G.xCEC || G.xC92 == G.xCEE) func_001E1170(G.xCF0); else func_001E1170(G.xC92);
+#define ADD { if (!G.xCEC) G.xCEC = G.xC92; else if (!G.xCEE && G.xCEC != G.xC92) G.xCEE = G.xC92; else if (G.xCEE && G.xCEC != G.xC92 && G.xCEE != G.xC92) G.xCF0 = G.xC92; G.x76 = 0; S12 }
+#define EV { func_001E10E0(G.xC92); if (G.xCC0 == 0) G.x71 = 1; S12 }
+#define NOTE if (D_01137C4A <= 1) D_01137C4A++;
+#define RD(n, t) { G.xD10 = n; func_0025D940(t, func_001EC130()); }
+#define RPT ((G.xC9C % 20 == 1 && G.xC9C < 20) || (G.xC9C % 3 == 1 && G.xC9C >= 20))
+#define VOL SE(0x2719, (4.0f + (f32)D_01137C88) / 20.0f, -0x1E)
+void func_001DCD90(s32 step) { switch (step) { case 1: G.x80 = -0x8F; G.x82 = 1; if (TK) { SHF PUT else if (G.x76 == G.xD00) { USE if (G.xCC0 == 0) G.x71 = 1; S12 } else ADD } break;
+case 2: POS5 if (TK) { SHF PUT else { func_001B7D10(G.xC92); G.x71 = 8; S12 } } break;
+case 3: if (TK) { SHF { if (G.xC92 == D_01137C89) D_01137C89 = 0; PUT } else { if (D_01137C89 != G.xC92) D_01137C89 = G.xC92; else D_01137C89 = 0; G.x71 = 9; S12 } } POS5 break;
+case 4: POS15 if (TK) { SHF { if (G.xC92 == D_01137C89) D_01137C89 = 0; PUT } else if (G.x76 == G.xD00) { if (D_01137C89 != G.xC92) D_01137C89 = G.xC92; else D_01137C89 = 0; G.x71 = 9; } else { func_001B7B70(G.xC92, 1); G.x71 = 1; } S12 } break;
+case 5: POS5 if (TK) { SHF PUT else { if ((D_01137C60[(G.xC92 - 1) >> 5] >> ((G.xC92 - 1) & 0x1F)) & 1) func_001B7B70(G.xC92, 1); G.x71 = 1; S12 } } break;
+case 6: if (G.x85 == 0) { if (TK) { SHF PUT else { G.x85 = 1; if (D_01137C86) G.x76 = 0; else G.x76 = 1; S12 } } POS5 } else { if (TK) { if (G.x76 == 0) D_01137C86 = 1; else D_01137C86 = 0; G.x85 = 0; G.x71 = 1; S12 } G.x80 = -0x87; G.x82 = 1; } break;
+case 7: if (G.x84 == 0) { if (TK) { SHF PUT else if (G.x76 == G.xD00) { G.x84 = 2; if (D_01137C87) G.x76 = 0; else G.x76 = 1; S12 } else { G.x76 = 0; G.x84 = 1; S12 } } } else if (G.x84 == 2) { if (TK) { if (G.x76 == 0) { D_01137C87 = 1; G.x84 = 0; G.x71 = 1; S12 } else { D_01137C87 = 0; G.x84 = 0; G.x71 = 1; S12 } } }
+else { if (HELD(0x1100100) || HELD(0x2200200) || G.xD05 || G.xD06) G.xC9C++; else G.xC9C = 0; if (HELD(0x1100100) || G.xD06) { if (RPT) { if (D_01137C88 <= 14) { D_01137C88++; VOL } } } if (HELD(0x2200200) || G.xD05) { if (RPT) { if (D_01137C88 > 0) { D_01137C88--; VOL } } } if (TRIG(0x10000000000000LL) && G.xC9C == 0) { G.x84 = 0; G.x71 = 1; S12 } func_001E76F0(); }
+if (G.x84 == 0) { POS15 } else if (G.x84 == 1) { G.x80 = -0x87; G.x82 = 0; } else { G.x80 = -0x87; G.x82 = 1; } break;
+case 8: POS15 if (TC) { SHF PUT else if (G.x76 == G.xD00) EV else { G.xCC0 = 4; if (G.xC92 == 0x15) { NOTE } if (G.xC92 == 0x18) D_011377FC |= 0x400000; G.x71 = 0xB; S12 } } break;
+case 9: POS15 if (TC) { SHF PUT else if (G.x76 == G.xD00) { func_001E10E0(G.xC92); S12 } else { G.xD0C = 2; func_001F0D00(1, 0.5f); if (G.xC92 == 0x15) { NOTE if (!((D_011377FC >> 18) & 1)) RD(0xCF, D_003D26F8) else RD(0xD0, D_003D2700) } else if (G.xC92 == 0x16) RD(0xD2, D_003D26F0) else if (G.xC92 == 0x4A) RD(0xD3, D_003D2DC0) else if (G.xC92 == 0x4B) RD(0xD4, D_003D2D90) else if (G.xC92 == 0x54) RD(0xF9, D_003D3EA8) else if (G.xC92 == 0x4F) RD(0xF6, D_003D3EF8) else if (G.xC92 == 0x50) RD(0xF7, D_003D3EE8) else if (G.xC92 == 0x51) RD(0xF8, D_003D3EF0) S12 } } break;
+case 10: G.x80 = -0x9E; G.x82 = 2; if (TC) { SHF PUT else if (G.x76 == G.xD00) { USE S12 } else if (!G.xD00 && G.x76 == 1) ADD else { G.x71 = 0xC; S12 } } break;
+case 11: POS15 if (TC) { SHF PUT else if (G.x76 == G.xD00) EV else { if (G.xC92 == 0x14) { NOTE } G.x71 = 0xC; S12 } } break;
+case 12: POS5 if (TK) { SHF PUT else if (G.x76 == G.xD00) EV } break;
+case 0: default: G.x80 = -0x85; G.x82 = 0; if (TC) { SHF PUT } break; case 13: break; }
+if (TRIG(0x8800800) || G.xD04 == 1) { if (G.xCC0 == 0 && G.x76 < G.x82) { G.x76++; SE(0x2710, 1.0f, -0x1E) } } if (TRIG(0x4400400) || G.xD07 == 1) { if (G.xCC0 == 0 && G.x76 > 0) { G.x76--; SE(0x2710, 1.0f, -0x1E) } } }
