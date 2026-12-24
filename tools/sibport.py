@@ -135,8 +135,8 @@ def compile_c(c, o):
     first = Path(c).read_text(errors="replace").split("\n", 1)[0]
     m = re.match(r"/\* CFLAGS: (.*?) \*/", first)
     opts = (m.group(1) if m else "-O2,p").split()
-    post = [x for x, y in (("--mfc1", "--orig-mfc1"), ("--mark", "--asm-mark")) if y in opts]
-    opts = [x for x in opts if x not in ("--orig-mfc1", "--asm-mark")]
+    post = [x for x, y in (("--mfc1", "--orig-mfc1"), ("--mark", "--asm-mark"), ("--tu-context", "--tu-context")) if y in opts]
+    opts = [x for x in opts if x not in ("--orig-mfc1", "--asm-mark", "--tu-context")]
     subprocess.run(["tools/wibo-x86_64", "tools/mwcps2/mwccps2.exe"] + opts +
                    ["-sym=on,elf", "-sdatathreshold", "0", "-str", "readonly", "-enum", "min", "-d", "DEBUG",
                     "-cwd", "source", "-c", str(c), "-o", str(o)],

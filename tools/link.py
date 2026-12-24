@@ -252,6 +252,7 @@ def main():
             continue
         syms = subprocess.run([f"{BIN}-objdump", "-t", str(obj)], capture_output=True, text=True).stdout
         funcs = re.findall(r"^[0-9a-f]+ (l|g)\s+F \.text\s+[0-9a-f]+ (\w+)$", syms, re.M)
+        funcs = [x for x in funcs if x[1] != "tu_context"]  # emptied by tools/mwcc_post.py --tu-context
         if len(funcs) < 2:
             continue
         addrs = {}

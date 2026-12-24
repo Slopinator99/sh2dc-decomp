@@ -77,6 +77,7 @@ build/ntsc-u/src/%.o: src/%.c
 	  opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
 	  post=; case " $$opt " in *" --orig-mfc1 "*) post="--mfc1"; opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//');; esac; \
 	  case " $$opt " in *" --asm-mark "*) post="$$post --mark"; opt=$$(echo " $$opt " | sed 's/ --asm-mark / /;s/^ *//;s/ *$$//');; esac; \
+	  case " $$opt " in *" --tu-context "*) post="$$post --tu-context"; opt=$$(echo " $$opt " | sed 's/ --tu-context / /;s/^ *//;s/ *$$//');; esac; \
 	  echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $(MWCC) $$opt $(CC_FLAGS) -c $< -o $@ || exit 1; \
 	  if [ -n "$$post" ]; then python3 $(TOOLS)/mwcc_post.py $$post $@ $@ || exit 1; fi; \
 	fi

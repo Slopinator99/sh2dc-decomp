@@ -15,7 +15,14 @@ our extra words in it, so after an odd number of removals the next pad nop is re
 condition or call-return label ends up with one nop too many (the "scheduler nop at a loop latch" of
 docs/progress.md, 2026-11-26 part 5).
 
-  mwcc_post.py [--mfc1] [--mark] in.o out.o      (default: --mfc1)
+`--tu-context` (opt-in per file) empties the `.text` of one function named `tu_context`. The original source files held
+more functions than the one we compile, and mwcc carries one piece of state from function to function: the largest
+number of argument registers any 64-bit runtime helper (dpadd, _dpflt, __muldi3, ...) needed so far in the file is kept
+out of the values that live up to a later helper call (so a value sits in a2 instead of a0). `tu_context` stands for
+the earlier function that raised it: it only sets that state, and is dropped the way the original linker dropped
+unused functions. It must not be called by anything. See docs/handmatch-plan.md, "Round 10 lessons".
+
+  mwcc_post.py [--mfc1] [--mark] [--tu-context] in.o out.o      (default: --mfc1)
 
 The object stays a valid relocatable: .text is shrunk in place (other sections keep their file offsets), PC-relative
 branches inside .text are re-aimed, and relocation offsets, R_MIPS_26/R_MIPS_32 addends against .text and .text
@@ -243,9 +250,51 @@ def process_section(data, secs, shoff, shentsize, ti, mfc1, mark):
     return len(dels) - len(ins)
 
 
+def drop_context(data):
+    """empty the section of the function `tu_context` (size 0, no relocations); refuse if anything refers to it"""
+    data = bytearray(data)
+    shoff, = struct.unpack_from("<I", data, 0x20)
+    shentsize, shnum = struct.unpack_from("<HH", data, 0x2E)
+    sh = [list(struct.unpack_from("<IIIIIIIIII", data, shoff + i * shentsize)) for i in range(shnum)]
+    st = next(s for s in sh if s[1] == SHT_SYMTAB)
+    strs = sh[st[6]]
+    hit = None
+    for n in range(st[5] // 16):
+        o = st[4] + 16 * n
+        name, _, _, info, _, shndx = struct.unpack_from("<IIIBBH", data, o)
+        p = strs[4] + name
+        if info & 15 == 2 and data[p:data.index(0, p)] == b"tu_context":
+            hit = (n, o, shndx)
+    if not hit:
+        sys.exit("mwcc_post: --tu-context without a function tu_context")
+    n, o, ti = hit
+    alone = [m for m in range(st[5] // 16) if m != n
+             and data[st[4] + 16 * m + 12] & 15 == 2 and struct.unpack_from("<H", data, st[4] + 16 * m + 14)[0] == ti]
+    if alone:
+        sys.exit("mwcc_post: tu_context shares its section with another function")
+    for i, s in enumerate(sh):
+        if s[1] != SHT_REL:
+            continue
+        if s[7] == ti:
+            s[5] = 0
+            struct.pack_into("<IIIIIIIIII", data, shoff + i * shentsize, *s)
+        elif sh[s[7]][2] & 4:  # executable section: nothing may call tu_context
+            for r in range(s[4], s[4] + s[5], 8):
+                if struct.unpack_from("<I", data, r + 4)[0] >> 8 == n:
+                    sys.exit("mwcc_post: tu_context is referenced")
+    sh[ti][5] = 0
+    struct.pack_into("<IIIIIIIIII", data, shoff + ti * shentsize, *sh[ti])
+    struct.pack_into("<I", data, o + 8, 0)
+    return bytes(data)
+
+
 if __name__ == "__main__":
     opts = [a for a in sys.argv[1:] if a.startswith("--")]
     src, dst = [a for a in sys.argv[1:] if not a.startswith("--")]
     mfc1, mark = ("--mfc1" in opts or not opts), "--mark" in opts
-    out, n = process(open(src, "rb").read(), mfc1, mark)
+    out = open(src, "rb").read()
+    if mfc1 or mark:
+        out, n = process(out, mfc1, mark)
+    if "--tu-context" in opts:
+        out = drop_context(out)
     open(dst, "wb").write(out)

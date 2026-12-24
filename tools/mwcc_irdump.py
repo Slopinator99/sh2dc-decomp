@@ -71,7 +71,7 @@ def main():
     if not flags:
         m = re.match(r"/\* CFLAGS: (.*?) \*/", src.read_text())
         flags = (m.group(1) if m else "-O2,p").split()
-    flags = [f for f in flags if f not in ("--orig-mfc1", "--asm-mark")]
+    flags = [f for f in flags if f not in ("--orig-mfc1", "--asm-mark", "--tu-context")]
     exe = patched_exe()
     tmp = Path(tempfile.mkdtemp())
     c = tmp / src.name
