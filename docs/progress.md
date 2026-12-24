@@ -2753,6 +2753,12 @@ python3 tools/sibport.py --batch [--min 0.85]      # every unmatched main functi
   - SequencerWork (D_00375DC8: Different_Time, Handle, EntryCount);
   - EventMessage (Handle, Type, Value).
 
+**2026-12-24: the file is complete.** `DSR_MUD_Initialize` only matches when `Sequence_Different_Time_Set` and
+`EventMessageQueue_Initialize` are static functions earlier in the same file, so the last ten functions (`func_0021D560`
+to `func_0021D9B0`) now live in `func_0021C120.c` too. With that, `EventMessage_Post` needs `unsigned int` for `Handle` and
+`EventID`; otherwise two instructions in `DSR_Entry0` swap. The work area at `D_00375DC8` also holds the message queue
+state: write index at 0x0C, read index at 0x10 and count at 0x14. `_EventQueue` holds 100 messages of 12 bytes.
+
 ### The static-callee scan (2026-12-05): 3594 -> 3601
 
 - **The scan:** `build/_w/t21/scan.py`.

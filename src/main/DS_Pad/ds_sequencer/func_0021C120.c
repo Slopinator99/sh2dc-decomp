@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
-/* src/DS_Pad/ds_sequencer.c from SequencerManager to EventManager, in address order (beta debug symbols).
+/* src/DS_Pad/ds_sequencer.c, the whole file in address order (beta debug symbols).
  * One file because the original keeps caller-saved registers (a0-a3, t0) live across calls to the helpers below:
  * mwcc only does that when the callee is a static function defined earlier in the same file. The helpers marked
- * static are only called from this range. func_0021C950/970/A00/A40/AD0 have no name in the beta symbols.
+ * static are only called from this file. func_0021C950/970/A00/A40/AD0 have no name in the beta symbols.
  * See docs/progress.md, "Whole-file matching: ds_sequencer.c". */
 #include "common.h"
 
@@ -66,6 +66,9 @@ typedef struct {
     float Different_Time;
     int Handle;
     int EntryCount;
+    unsigned int x0C;
+    unsigned int x10;
+    unsigned int x14;
 } SequencerWork;
 
 typedef struct {
@@ -77,13 +80,15 @@ typedef struct {
 extern SequencerWork *D_00375DC8;
 extern float (*D_00375DC0)[4];
 extern EntryRecord D_011F1ED0[];
+extern EventMessage D_011F1EC0;
+extern EventMessage _EventQueue[];
 
 void func_00298670(void *, int, int);
 int func_002C1CF0(float);
 float DSS_Wrapper_AllVibrationRatio_Get(void);
 int DSS_Wrapper_ActuaterData_Send(unsigned int, unsigned int, int);
-int EventMessage_Post(int, int, float);
-int EventMessageQueue_deQueue(EventMessage *);
+void func_00191400(void);
+void func_00191450(void);
 
 void SequencerManager(void);
 void Sequencer_Type_Hispeed(EntryRecord *pER);
@@ -104,7 +109,7 @@ int EntryRecord_EntryFreeCount_Get(void);
 int EntryRecord_EntryCount_Increment(void);
 static int EntryRecord_EntryCount_Decrement(void);
 static float Sequence_Different_Time_Get(void);
-void Sequence_Different_Time_Set(float Time);
+static void Sequence_Different_Time_Set(float Time);
 int EntryRecord_Handle_Create(void);
 static EntryRecord *func_0021C950(int i);
 static EntryRecord *func_0021C970(int Handle);
@@ -121,13 +126,23 @@ int DSR_FileFormat_ErrorChecker(DSR_Header *pDSR);
 int DSR_FF_Header_ErrorChecker(DSR_Header *pDSR);
 void TotalActuaterLV_Keeper(int ControllerID, int ActuaterType, float LV);
 void TotalActuaterLV_Send(unsigned int ControllerID, unsigned int ActuaterType);
-void TotalActuaterLV_Initialize(int ControllerID, int ActuaterType);
+static void TotalActuaterLV_Initialize(int ControllerID, int ActuaterType);
 float ActuaterLV_Complement(DS_Record *pDSR, float Time);
 float ActuaterLV_Complement_Edit(DS_Record_Edit *pDSR, float Time);
 static int Node_Next_Search(Record_Info *pInfo, float Time);
 int Node_Current_Search(Record_Info *pInfo, float Time);
 DS_Record_Edit *EditNode_Current_Search(Record_Info *pInfo, float Time);
 void EventManager(void);
+int EventMessage_Post(unsigned int Handle, unsigned int EventID, float Value);
+int EventMessageQueue_enQueue(EventMessage *pMsg);
+int EventMessageQueue_deQueue(EventMessage *pMsg);
+static void EventMessageQueue_Initialize(void);
+int EventMessageQueue_Length_Get(void);
+void DSR_MUD_Initialize(void);
+int DSR_Entry0(DSR_Header *pDSR, unsigned short ControllerID, float Ratio);
+void DSR_Sequencer_Initialize(void);
+void DSR_Sequencer(void);
+void DSR_Sequence_Different_Time_Set(float Time);
 
 void SequencerManager(void) {
     unsigned int i;
@@ -340,7 +355,7 @@ static float Sequence_Different_Time_Get(void) {
     return D_00375DC8->Different_Time;
 }
 
-void Sequence_Different_Time_Set(float Time) {
+static void Sequence_Different_Time_Set(float Time) {
     D_00375DC8->Different_Time = Time;
 }
 
@@ -593,7 +608,7 @@ void TotalActuaterLV_Send(unsigned int ControllerID, unsigned int ActuaterType) 
     TotalActuaterLV_Initialize(ControllerID, ActuaterType);
 }
 
-void TotalActuaterLV_Initialize(int ControllerID, int ActuaterType) {
+static void TotalActuaterLV_Initialize(int ControllerID, int ActuaterType) {
     *(int *)&D_00375DC0[ControllerID][ActuaterType] = 0;
 }
 
@@ -694,4 +709,102 @@ void EventManager(void) {
             }
         }
     }
+}
+
+int EventMessage_Post(unsigned int Handle, unsigned int EventID, float Value) {
+    EventMessage msg;
+    int r = 0;
+
+    msg = D_011F1EC0;
+    msg.Handle = Handle;
+    msg.Type = EventID;
+    msg.Value = Value;
+    if (EventMessageQueue_enQueue(&msg) != 0) {
+        r = 1;
+    }
+    return r;
+}
+
+int EventMessageQueue_enQueue(EventMessage *pMsg) {
+    int r = 0;
+    unsigned int len = EventMessageQueue_Length_Get();
+
+    if (D_00375DC8->x14 < len) {
+        _EventQueue[D_00375DC8->x0C++] = *pMsg;
+        D_00375DC8->x0C = D_00375DC8->x0C % len;
+        D_00375DC8->x14 = D_00375DC8->x14 + 1;
+        r = 1;
+    }
+    return r;
+}
+
+int EventMessageQueue_deQueue(EventMessage *pMsg) {
+    int r = 0;
+    unsigned int len = EventMessageQueue_Length_Get();
+
+    if (D_00375DC8->x14 != 0) {
+        *pMsg = _EventQueue[D_00375DC8->x10++];
+        D_00375DC8->x10 = D_00375DC8->x10 % len;
+        D_00375DC8->x14 = D_00375DC8->x14 - 1;
+        r = 1;
+    }
+    return r;
+}
+
+static void EventMessageQueue_Initialize(void) {
+    D_00375DC8->x10 = 0;
+    D_00375DC8->x0C = 0;
+    D_00375DC8->x14 = 0;
+}
+
+int EventMessageQueue_Length_Get(void) {
+    return 100;
+}
+
+void DSR_MUD_Initialize(void) {
+    D_00375DC8->Handle = 0;
+    D_00375DC8->EntryCount = 0;
+    Sequence_Different_Time_Set(1.0f / 30.0f);
+    EventMessageQueue_Initialize();
+}
+
+int DSR_Entry0(DSR_Header *pDSR, unsigned short ControllerID, float Ratio) {
+    unsigned int handle[64];
+    int ok;
+    int n;
+
+    func_00191400();
+    n = pDSR->Object_num;
+    ok = EntryRecord_Entry(handle, pDSR, ControllerID, Ratio);
+    if (ok != 0) {
+        while (n-- != 0) {
+            EventMessage_Post(handle[n], 5, 0.0f);
+        }
+    }
+    func_00191450();
+    return ok;
+}
+
+void DSR_Sequencer_Initialize(void) {
+    DSR_MUD_Initialize();
+    EntryRecordTable_All_Initialize();
+    TotalActuaterLV_Initialize(0, 0);
+    TotalActuaterLV_Initialize(0, 1);
+    TotalActuaterLV_Initialize(1, 0);
+    TotalActuaterLV_Initialize(1, 1);
+}
+
+void DSR_Sequencer(void) {
+    SequencerManager();
+    EventManager();
+    if (EntryRecord_EntryCount_Get() != 0) {
+        TotalActuaterLV_Send(0, 0);
+        TotalActuaterLV_Send(0, 1);
+        TotalActuaterLV_Send(1, 0);
+        TotalActuaterLV_Send(1, 1);
+    }
+}
+
+void DSR_Sequence_Different_Time_Set(float Time) {
+    Sequence_Different_Time_Set(Time);
 }
