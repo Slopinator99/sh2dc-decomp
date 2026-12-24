@@ -25,6 +25,7 @@ dptofp = 0x2C11F8;
 fptodp = 0x2C1DF0;
 fptosi = 0x2C1C60;
 fptoui = 0x2C1CF0;
+__fixunssfdi = 0x2BF110;
 __fixunsdfdi = 0x2BF020;
 __floatdidf = 0x2BF208;
 /* Byte tables that splat named jtbl_ (they are indexed data, not jump tables); C uses these names so link.py does not take them for jump tables. */
