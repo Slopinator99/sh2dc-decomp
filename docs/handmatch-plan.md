@@ -363,3 +363,44 @@ CFLAGS. Register-only near misses usually came from structure, not from declarat
 - **001E9E00-001EA410 is `-O3,p`** (filled delay slots). Its interrupt lock is `nop; di; sync.p; mfc0` in one `.set noreorder`
   block. 001EA2F0 and 001EA410 are written and differ only in the stack slot of the format parameter: every build we have
   (2.4, 3.0, 3.0.1) puts it 16 bytes below the saved registers, the original 8 bytes, so their frames are 16 bytes larger.
+
+## Round 13 lessons (2026-12-25)
+
+These come from reading the register allocator in `mwccps2.exe` with a debugger instead of trying variants. Most of the
+ten functions matched this round fell out of them.
+
+### How mwcc colours registers
+
+- Values are numbered: parameters from 32, then optimizer temporaries (`@N`, later ones lower), then user variables, then
+  code generator temporaries (highest). Merging two values keeps the lower number.
+- The allocator walks the numbers upwards and sets aside every value with fewer than 26 live neighbours, repeating until
+  nothing changes. If none qualifies it sets aside the one with the lowest cost / neighbours (tie: highest number).
+- Colouring runs in the reverse order. Each value takes the lowest free register; `s0`, `s1`, ... are opened on demand.
+- Cost adds up the uses and definitions, times 8 per enclosing loop. `do { } while (0)` macros count as loops
+  (0021A9B0), `goto` loops do not.
+- So a wrong register is a wrong *number* or a wrong *neighbour count*. Ways to change them:
+  - `if/else` instead of `?:` gives the variable its own number (001FF360, 00236880).
+  - A cast such as `(s32) ptr`, or a signed/unsigned compare of a counter, merges the variable with a low-numbered
+    temporary.
+  - Locals and parameters of inline functions are low-numbered and drop out early; the hidden temporary of
+    `*D_0064D810++ = x` does not. That alone solved 00215400. An inline "advance the pointer" helper does the same
+    (00234830).
+- Two adjacent globals written as one array keep stores that would otherwise be dropped (001F2170).
+
+### Float-constant argument order ("Blocker 1")
+
+- The backend loads arguments whose expression contains a call first. For constants, that flag byte is never
+  initialised, so it holds whatever the heap had there. This is why earlier functions in the file change the order.
+- An unused `static inline` function in front emits no code but still changes the heap. 001DF6A0 (80 constant loads)
+  matches this way: its real code is plain C, preceded by filler functions found by random search. The filler is marked
+  as such in the file; it stands in for earlier code of the original file that is not in this unit.
+- The filler is not a finding about the original source. If the file is ever built as one unit, it should go away.
+
+### Still open
+
+- **001C4470 (11 instructions differ)**: the original masks values to 16 bits again although they already are. mwcc keeps
+  such a mask only when the value was made in another basic block (checked on every matched function that has one). No
+  cast chain (2,244 tried) and no tested construct leaves that boundary without extra code.
+- **00236880 (3 differ)**: a plain copy `a1 = s2` where every version so far gives a sign extension or nothing.
+- **Same-file static callees** let mwcc keep caller-saved registers across the call. 00260CC0 was solved by putting
+  0025ECD0 in the same file as a `static` function.

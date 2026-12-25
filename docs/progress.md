@@ -2298,6 +2298,8 @@ can show whether each one is decided before or after the backend, which tells wh
   `tools/permute.py` takes `MWCC=path` to score with another build (the Makefile is unchanged). The extra builds
   sit in `tools/mwcps2_alt/`, excluded locally via `.git/info/exclude`.
 - **Blocker 1, float-constant argument order, comes from earlier functions in the same file.**
+  - Update 2026-12-25: the cause is an uninitialised byte in the constant's expression node, and unused inline
+    functions can reproduce the order (001DF6A0). See "Round 13 lessons" in docs/handmatch-plan.md.
   - The IR lists each call's constant operands last argument first; mwcc's backend then picks the load order.
   - Compiled alone, a call `g(-20500, 86000, -15000, 92500)` always loads in argument order (`f12` to `f15`).
     With any function defined before it in the same file, the order changes: `f12 f15 f13 f14` after
