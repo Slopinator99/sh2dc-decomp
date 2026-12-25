@@ -62,7 +62,7 @@ void func_1B7410();
 void func_26EB60();
 void func_287220(s32, s32, s32, s32);
 s32 func_287330(void);
-void func_26EBD0(s32);
+void func_26EBD0(f64);
 s32 func_1F0F30();
 void func_2219D0();
 void func_1B5400();
@@ -180,7 +180,7 @@ s32 func_01F25B60(void) {
         m.s42 |= 0x10;
         func_1B8070(&m);
         func_1B69D0();
-        func_26EBD0((s32)(16.5f * func_206960()));
+        func_26EBD0(16.5f * func_206960());
         D_1137700.f = D_1137700.f + func_206960();
         if (((func_287330() & 0xF0) == 0x40 || (func_287330() & 0xF0) == 0x50) && !(D_1137700.f <= 15.0f)) {
             func_287220(0x3F7, 0, 0, 0);

@@ -49,7 +49,7 @@ void func_287220(s32, s32, s32, s32);
 s32 func_287330(void);
 f32 func_206960(void);
 void func_1BD8F0();
-s32 func_26EBD0(s32);
+s32 func_26EBD0(f64);
 s32 func_1D1100(s32, u64);
 s32 func_1BACC0();
 void func_1F0D00(s32, f32);
@@ -101,7 +101,7 @@ s32 func_01F25DD0(void) {
             func_287220(0x3F7, 0, 0, 0);
         }
         func_1BD8F0();
-        r = func_26EBD0((s32)(16.5f * func_206960()));
+        r = func_26EBD0(16.5f * func_206960());
         if (func_1D1100(0, 0x40000000000000ULL) != 0) {
             func_287220(0x3F4, 0, 0, 0);
             { f32 z; asm { mtc1 zero, z } func_1F0D00(1, z); }
