@@ -35,11 +35,11 @@ supporting them may be looked at; until then, issues and requests about them are
 
 ## Progress
 
-![Main: functions](docs/progress/main-functions-549ddc03.svg)
-![Main: code bytes](docs/progress/main-code-ca4ecc29.svg)
+![Main: functions](docs/progress/main-functions-ccc5211b.svg)
+![Main: code bytes](docs/progress/main-code-cf378c83.svg)
 ![Overlays: functions](docs/progress/overlay-functions-3df0392e.svg)
-![Total: functions](docs/progress/total-functions-dfd11cfc.svg)
-![Total: code bytes](docs/progress/total-code-f223a8b9.svg)
+![Total: functions](docs/progress/total-functions-c822577f.svg)
+![Total: code bytes](docs/progress/total-code-18882e6c.svg)
 
 The two **Total** gauges count the main executable and all overlays together.
 

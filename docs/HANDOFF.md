@@ -28,12 +28,12 @@ An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2
 
 | | Matched | Share |
 |---|---:|---:|
-| Main executable, functions | 5,392 / 5,448 | 99.0% |
-| Main executable, code bytes | 0x1B4FF8 / 0x1BBB00 | 98.5% |
+| Main executable, functions | 5,408 / 5,448 | 99.3% |
+| Main executable, code bytes | 0x1B5D04 / 0x1BBB00 | 98.7% |
 | Overlays (60 files), functions | 718 / 718 | 100% |
 
-Of the main matches, 4,739 are C and 653 are `asm` blocks. The asm blocks cover code that was hand-written assembly
-in the original (VU0, MMI, 128-bit moves). 56 main functions are left.
+Of the main matches, 4,755 are C and 653 are `asm` blocks. The asm blocks cover code that was hand-written assembly
+in the original (VU0, MMI, 128-bit moves). 40 main functions are left.
 [`progress-report.md`](progress-report.md) always has the latest numbers; `make tracker` regenerates it.
 
 The "Status: just started" banner at the top of `README.md` is out of date.
