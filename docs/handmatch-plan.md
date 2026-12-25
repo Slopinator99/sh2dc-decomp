@@ -343,3 +343,23 @@ CFLAGS. Register-only near misses usually came from structure, not from declarat
 - A count followed by tables is often one struct: storing to a member forces a reload of the count (001822D0).
 - Use the debug names for cached loop bounds and shared loop variables (0018A5A0, 001871D0).
 - `!!id == 0` keeps `sltu v0,zero,x` (002412C0).
+
+### Later in round 12: what the debug symbols still had to give
+
+- **Compare every callee's draft prototype with the debug prototype** (parameter count, `short` vs `int`, pointer vs int).
+  A call with a missing argument still compiles; the stale register looks like a scheduling problem. Fixed this way:
+  001EE2F0 (`DataLoadMessage(4)`), 001861E0 (`GetPhongParm(pV, pq)` was called without arguments), 00189100.
+- **Use the debug local list literally**: names, types, array shapes, and one variable where the list has one. A pointer
+  local for a fixed address (`headbuf = 0x70000020`) changes `ori` + `sw 0(v1)` into `lui at` + `sw`. In 001861E0
+  `rest_vNum = vNum` leaves only a `b` behind.
+- **Declaration order decides registers** when the code is otherwise equal. Permute it before anything else: 0017AF30,
+  001899F0 and 00191090 all ended there. It only helps once the variables themselves are right (001899F0 first needed
+  `i = shAbs(..); j = shAbs(..); if (i > j)`).
+- Separate locals for both halves of an `or` keep them in the order they were written (0017F170,
+  `z = (u32) f(); k = 0x664020000L; d = z | k`).
+- An inline `lt0(x)` returning `x < 0` keeps `slt` + `beqz`; a plain comparison becomes `bgez` (00191090).
+- Packet constants loaded before `D_0064D810`: the macro `u64 w_ = (v_ = (x));` (from 00234F60) took 00234830 from 33 to 6.
+- Merely declaring the float helpers (`func_002C1CF0` etc.) in a file changes register choice; leave them undeclared.
+- **001E9E00-001EA410 is `-O3,p`** (filled delay slots). Its interrupt lock is `nop; di; sync.p; mfc0` in one `.set noreorder`
+  block. 001EA2F0 and 001EA410 are written and differ only in the stack slot of the format parameter: every build we have
+  (2.4, 3.0, 3.0.1) puts it 16 bytes below the saved registers, the original 8 bytes, so their frames are 16 bytes larger.
