@@ -323,3 +323,23 @@ CFLAGS. Register-only near misses usually came from structure, not from declarat
 - `tools/eegcc.py --orig-cnops` keeps the original assembler's nops for the mixer library (with `--as296`).
 - Swept without effect on the remaining near misses: peephole, scheduling, common-subexpression, propagation and
   global-optimizer pragmas, and making each callee static.
+
+## Round 12 lessons
+
+- **Compiler helpers must be reached through casts, not explicit calls.** A cast (`(s32)f`, `(u32)f`, float passed as
+  double) makes the compiler emit `fptosi`/`fptoui`/`fptodp` itself. Such a call keeps `a0`/`a1` busy backwards from the
+  call, so earlier values move to `a2`. An explicit `func_2C1C60(f)` does not. This was the hidden "a0/a1 user" that
+  `docs/progress.md` (parts 6-7, 2026-12-03) called unreachable; it solved the overlay functions gy_dlz 01F25C70,
+  gx_thv 01F25D40 and gx_tww 01F29FD0.
+- **Float converted to double before a call to a float function = the call had no prototype** (`func_17C380(x)`; the
+  constant 255.0f arrives as a 64-bit 0x406FE000...).
+- `0x2C1DF0` is `fptodp`. `overlay_syms.txt` had it as `fptosi`, which hid two wrong casts in matched files.
+- Constants loaded in an unusual order: put them in locals, in that order. This also shifts the order in later
+  functions of the same file, so a function can depend on how its predecessor is spelled.
+- Check the argument count of calls against the matched callee (00281000), and whether callers use the return value
+  (0015BDF0, 0015E4F0, 00169D00, 00176490).
+- `#pragma global_optimizer off` with declarations in the original order fixed 00188770 and 0018DEB0.
+- `#pragma fast_fptosi on` plus `--orig-mfc1` gives the inline conversion without a nop.
+- A count followed by tables is often one struct: storing to a member forces a reload of the count (001822D0).
+- Use the debug names for cached loop bounds and shared loop variables (0018A5A0, 001871D0).
+- `!!id == 0` keeps `sltu v0,zero,x` (002412C0).

@@ -2409,6 +2409,10 @@ Follow-up to the water_80 negative result above. +42 matched functions (main 348
 
 ### Overlays 714/718: whole-file test of the last four (2026-12-03), negative
 
+**Superseded 2026-12-25: all four are matched, overlays are 718/718.** The unseen a0/a1 users were the compiler's own
+float-conversion helper calls (`fptosi`, `fptoui`, `fptodp`). The drafts called them explicitly; real casts, and a call to
+`func_17C380` without a prototype, reproduce them. See "Round 12 lessons" in `docs/handmatch-plan.md`.
+
 No new matches. The four overlay functions left are still assembly: gx_thv 01F25D40, gx_tww 01F29FD0 and 01F2A380,
 and gy_dlz 01F25C70. This tests the idea from the hh_class_water section above: compile each draft after the real
 predecessors of its overlay, in address order and in one file.
