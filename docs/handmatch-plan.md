@@ -301,3 +301,25 @@ Open: 001E6DD0 and 001E4AB0 have the same a2 packet-value problem as 001FD5F0, 0
 - Static callee in the same file (00102020 with 00100140) lets the caller keep temporaries live across the call.
 - Inline returning s32 (`gt(a, b)`) gives `li v0,1; bc1f; v0=0; beqz`.
 - Open: 0011C6C0 is complete apart from the two angle-wrap blocks (constant loaded before `sc->x34`).
+
+## Round 11 lessons
+
+What worked best: find a matched function with nearly the same structure and copy its source style, including its
+CFLAGS. Register-only near misses usually came from structure, not from declaration order.
+
+- Macros and `static inline` functions allocate registers differently. Try both. An inline
+  `UNC(x)` (uncached address) solved 0012E600; an inline queue writer returning the next index solved 00190C20/00190E30.
+- `--tu-context` also decides whether a loaded value goes to `a0` or `a2` (00114560).
+- Use the debug names literally: 001899F0, 00201420 and 00282E00 improved once extra locals were removed or arrays
+  (`f32 v[4]`) restored.
+- `a < b` versus `b > a` changes the order of the two sums (0027E330: `d0 + d1 < s0 + s1`).
+- `do { } while (0)` adds a nop before the end label. An inline function with an early return leaves `bne; b` pairs.
+- `(x > y) != 0` gives `li v0,1; bc1f; v0=0; beqz`. `if (x)` and `if (0.0f != x)` swap the `c.eq.s` operands.
+- `mx(2.0f, r)` as an inline (`a > b ? b : a`) gives `c.le.s` with the constant first.
+- `func_00113C10` takes the pointer first. Float constants passed through locals keep the order of the locals.
+- A static helper and its caller in one file must each start on their own line: `tools/link.py` counts definitions at
+  the start of a line, and otherwise links the helper twice ("MISMATCH", equal sizes).
+- "MISMATCH sizes" usually means initialiser data without a `/* DATA: 0x... */` line.
+- `tools/eegcc.py --orig-cnops` keeps the original assembler's nops for the mixer library (with `--as296`).
+- Swept without effect on the remaining near misses: peephole, scheduling, common-subexpression, propagation and
+  global-optimizer pragmas, and making each callee static.

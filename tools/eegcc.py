@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """ee-gcc wrapper: reproduces the original assembler's coprocessor hazard nops when asked to.
 
-  eegcc.py [gcc flags] [--orig-nops] [--orig-fdiv] [--as296] [--cc01 | --cc295 | --cc136] -c in.c -o out.o
+  eegcc.py [gcc flags] [--orig-nops | --orig-cnops] [--orig-fdiv] [--as296] [--cc01 | --cc295 | --cc136] -c in.c -o out.o
 
 Without --orig-nops it runs ee-gcc unchanged. With it, the source is compiled to assembly first, a real `nop` is put
 after every mfc1/cfc1/c.cond.s whose next code is a `.set noreorder` branch block (see fix()), and the result is
 assembled with the same flags. Use it together with -Wa,-mips4, which drops our gas's other cop1 hazard nops. Float
 division needs a different fix (the FDIV macro in the libm sources). See docs/progress.md.
+
+--orig-cnops is --orig-nops for c.cond.s only, without the nop after mfc1/cfc1. The multistream mixer needs it with
+--as296.
 
 --as296 assembles gcc 2.9's output with the ee-gcc 2.96 assembler. That one moves a volatile store into the delay slot
 of a following jal/jr, as the original does in the SDK libraries; the 2.9 assembler leaves a nop there.
@@ -60,11 +63,14 @@ def fdiv_cc1():
 COP_HAZARD = re.compile(r"(mfc1|dmfc1|cfc1|c\.\w+\.[sd])\b")
 
 
+C_HAZARD = re.compile(r"c\.\w+\.[sd]\b")
+
+
 def is_insn(s):
     return bool(s) and not s.startswith((".", "#")) and not s.endswith(":")
 
 
-def fix(asm):
+def fix(asm, hazard=COP_HAZARD):
     """Put a nop after an mfc1/cfc1/c.cond whose next code is a `.set noreorder` branch block.
 
     The original assembler kept that delay slot even though it treats the same coprocessor moves as interlocked
@@ -75,7 +81,7 @@ def fix(asm):
     last = None  # index in res of the last real instruction
     for l in asm.split("\n"):
         s = l.strip()
-        if s.startswith(".set\tnoreorder") and last is not None and COP_HAZARD.match(res[last].strip()):
+        if s.startswith(".set\tnoreorder") and last is not None and hazard.match(res[last].strip()):
             res.insert(last + 1, "\tnop")
             last = None
         if is_insn(s):
@@ -112,10 +118,11 @@ def main():
     if "--cc01" in args:
         os.execv(GCC01, [GCC01, *(a for a in args if a != "--cc01")])
     nops, as296 = "--orig-nops" in args, "--as296" in args
+    cnops = "--orig-cnops" in args
     fdiv = "--orig-fdiv" in args
-    if not nops and not as296 and not fdiv:
+    if not nops and not cnops and not as296 and not fdiv:
         os.execv(GCC, [GCC, *args])
-    args = [a for a in args if a not in ("--orig-nops", "--as296", "--orig-fdiv")]
+    args = [a for a in args if a not in ("--orig-nops", "--orig-cnops", "--as296", "--orig-fdiv")]
     i, o = args.index("-c"), args.index("-o")
     src, obj = args[i + 1], args[o + 1]
     flags = [a for k, a in enumerate(args) if k not in (i, i + 1, o, o + 1)]
@@ -126,8 +133,8 @@ def main():
         sys.exit(r.returncode)
     if fdiv:
         s.write_text(re.sub(r"^(\tdiv\.s\t)", r"\tnop\n\tnop\n\1", s.read_text(), flags=re.M))
-    if nops:
-        s.write_text(fix(s.read_text()))
+    if nops or cnops:
+        s.write_text(fix(s.read_text(), COP_HAZARD if nops else C_HAZARD))
     if as296:
         wa = [x for f in flags if f.startswith("-Wa,") for x in f[4:].split(",")]
         r = subprocess.run([AS296, "-O2", "-mabi=eabi", *wa, "-o", obj, str(s)])
