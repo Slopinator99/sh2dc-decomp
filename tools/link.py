@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BIN = ROOT / "tools/binutils-mips-ps2-decompals/mips-ps2-decompals"
 OUT = ROOT / "build/ntsc-u/link"
+TEXT2_RUN = 0x3B09F8 - 0x80076000  # text2 is copied to 0x80076000 at run time
 ASM = ROOT / "asm/ntsc-u"
 ROM = ROOT / "rom/ntsc-u/SLUS_202.28"
 LOAD_VRAM, LOAD_OFF, LOAD_SIZE = 0x100000, 0x800, 0x2FF600
@@ -209,17 +210,23 @@ def main():
         if m:
             bss_mark[int(c.stem[5:], 16)] = int(m.group(1), 16)
 
-    # text2 (the code island inside .data) is assembled whole. A matched function there must have a .text without
-    # relocations (hand-written asm with absolute .word values); its bytes replace the function's body via .incbin.
+    # text2 (the code island inside .data) is assembled whole; the bytes of a matched function there replace the
+    # function's body via .incbin.
     text2 = (ASM / "text2.s").read_text()
     n_text2 = 0
     for addr, (stem, obj) in list(matched.items()):
         if f"\nglabel {stem}\n" not in text2:
             continue
         rel = subprocess.run([f"{BIN}-readelf", "-r", "-W", str(obj)], capture_output=True, text=True).stdout
-        if ".rel.text" in rel:
-            sys.exit(f"{obj}: a text2 function must have no relocations in .text")
         binf = OUT / f"{stem}.bin"
+        if ".rel.text" in rel:
+            # The game copies this code to 0x80076000 and runs it there: link the function at that address first.
+            # Its symbols are named after their run-time address (func_00076xxx stands for 0x80076xxx).
+            und = subprocess.run([f"{BIN}-nm", "-u", str(obj)], capture_output=True, text=True).stdout.split()
+            defs = [f"--defsym={s}={int(s.rsplit('_', 1)[1], 16) | 0x80000000:#x}" for s in und if s != "U"]
+            fixed = OUT / f"{stem}.text2.o"
+            run([f"{BIN}-ld", "-EL", "-e", "0", f"-Ttext={addr - TEXT2_RUN:#x}", *defs, "-o", fixed, obj])
+            obj = fixed
         run([f"{BIN}-objcopy", "-O", "binary", "-j", ".text", obj, binf])
         text2 = re.sub(r"(\nglabel %s\n).*?(\nendlabel %s\n)" % (stem, stem),
                        lambda m: f'{m.group(1)}    .incbin "{binf}"{m.group(2)}', text2, flags=re.S)

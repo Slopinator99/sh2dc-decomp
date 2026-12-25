@@ -396,11 +396,61 @@ ten functions matched this round fell out of them.
   as such in the file; it stands in for earlier code of the original file that is not in this unit.
 - The filler is not a finding about the original source. If the file is ever built as one unit, it should go away.
 
+### More mwcc recipes
+
+- `r *= bit ? 0 : 1` on an unsigned accumulator gives `movz` with a shared late `li 1` (0025B420).
+- Reuse the byte variable for its own masked value (00191EB0). Group neighbouring globals as one struct so that a stored
+  constant is multiplied by its reload (00130450).
+- Under `#pragma global_optimizer off` a mask kept in a variable gives `lui/ori/and`, and the declaration position sets
+  the register (0012E190).
+- `-O1` with `#pragma peephole off` keeps a dead `li 2` before a strength-reduced divide; a chained `h = g = x` gives the
+  `andi 0xffff` (001760A0).
+- `.set noreorder` / `.set reorder` in an inline asm block is a barrier: redundant 16-bit masks after it survive
+  (001C4470). Any inline asm in a function turns the global optimizer off (001B8070).
+- Float constants are propagated to each use unless one expression uses them twice, so write a GS packet as a single
+  expression. Odd float constants may be integers (`0x3E000000`). A value without a debug local is a repeated
+  expression, not a variable (001E78D0).
+- `(u64)f(x) | ((u64)f(y) << 16)` in one expression fixes the operand order of the OR.
+- Distance checks: `sq(a) + sq(b) < sq(r)` with an asm `mul.s` helper puts the add after all multiplies; assign
+  `rr = 8000.0f + w` inside the first comparison (001D79C0).
+- A lone `paddub aX,sY,zero` copy is the reload of a memory field that common-subexpression elimination removed: index
+  with the field, not with the local (00236880).
+
+### ee-gcc library functions
+
+- `-fno-strict-aliasing` had never been tried: it solved 002ABF30, 002B6D20 and 002AC120 and brings 002AC1B0 closer.
+- Sibling functions of one library file share flags and habits. "Load both values, then store both" from 002ABF30 also
+  gave 002AC120 and 002ABD28.
+- An extended value in the `jr` delay slot needs `--as296` (002AA9D0). A variable updated in two statements
+  (`e = ...; e -= n;`) and one reused for the masked value fixed its registers.
+- A volatile store never goes into a branch delay slot. Pointer locals shared by both branches at function scope move a
+  function pointer to a later register (002AB798).
+- Struct fields through the symbol, not a pointer local, keep `sw zero, lo(D)(s0)` (002ACF38).
+- `tools/gcc_climb.py ADDR SECONDS SEED FILE` swaps statements, prototypes and types at random (about 100 tries per
+  second). It solved 002B6D20, 002B9BA8 and 002AB5E0 in under a minute each; the result type of callees matters even when
+  the result is unused. If it stalls for a minute the cause is something it does not try, so read the diff.
+
 ### Still open
 
-- **001C4470 (11 instructions differ)**: the original masks values to 16 bits again although they already are. mwcc keeps
-  such a mask only when the value was made in another basic block (checked on every matched function that has one). No
-  cast chain (2,244 tried) and no tested construct leaves that boundary without extra code.
-- **00236880 (3 differ)**: a plain copy `a1 = s2` where every version so far gives a sign extension or nothing.
+- **001EA2F0 / 001EA410**: the named parameter of a variadic function is stored right below the argument area; every mwcc
+  build here leaves an 8-byte gap. These are the only game functions left.
+- **002ACA28 (2 differ)**: `bne table,id` comes out as `bne id,table`; the other order swaps two registers.
+- **002AA7F0, 002B7720, 002BA8A8, 002AC1B0 (2 differ each)**: one instruction scheduled a few slots early or late.
+- **003B0B58 (5 differ)**, **002B85C0 (6, with `--as296`)**: scheduling and a register swap in the last stores.
+
+### The alarm code at 0x3B09F8 (text2)
+
+The code island inside `.data` is copied to 0x80076000 and runs there. It keeps a table of up to 64 timer alarms:
+
+| Run-time address | Contents |
+|---|---|
+| 0x80076700 | number of alarms (s32) |
+| 0x80076708 | 64-bit mask of used alarm ids |
+| 0x80076710 | table of 6 `{id, function}` pairs |
+| 0x80076740 | alarms, 0x14 bytes each: u16 target time, u16 start time, s32 id, callback, argument, `$gp` |
+
+003B0B58 adds an alarm, 003B0C98 cancels one, 003B0E80 is the timer 3 interrupt handler and 003B0A50 finds the insert
+position. Flags: `-O2 -G0 -fno-strict-aliasing --as296`. In C the run-time functions are named `func_00076xxx`;
+`tools/link.py` links each function at its run-time address before placing the bytes.
 - **Same-file static callees** let mwcc keep caller-saved registers across the call. 00260CC0 was solved by putting
   0025ECD0 in the same file as a `static` function.
