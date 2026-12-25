@@ -24,18 +24,17 @@ An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2
   publish anything (source or a port) before doing it.
 - Don't guess facts like hashes, serials, addresses or compiler flags. Take them from the discs or from tool output.
 
-## Current status
+## Current status (updated 2026-12-25)
 
 | | Matched | Share |
 |---|---:|---:|
-| Main executable, functions | 2,929 / 5,448 | 53.8% |
-| Main executable, code bytes | 0x6753C / 0x1BBB00 | 23.3% |
-| Overlays (60 files), functions | 283 / 718 | 39.4% |
+| Main executable, functions | 5,273 / 5,448 | 96.8% |
+| Main executable, code bytes | 0x192870 / 0x1BBB00 | 90.7% |
+| Overlays (60 files), functions | 714 / 718 | 99.4% |
 
-Of the main matches, 2,306 are C and 623 are `asm` blocks. The asm blocks cover code that was hand-written assembly
-in the original (VU0, MMI, 128-bit moves). Small functions are almost all done. Most of the remaining bytes are in
-large functions (257 bytes and up; about 1,500 of them were still open at the last full report). Regenerate the numbers with `python3 tools/progress.py` or
-`make report`.
+Of the main matches, 4,625 are C and 648 are `asm` blocks. The asm blocks cover code that was hand-written assembly
+in the original (VU0, MMI, 128-bit moves). 175 main functions are left, 131 of them larger than 256 bytes.
+[`progress-report.md`](progress-report.md) always has the latest numbers; `make tracker` regenerates it.
 
 The "Status: just started" banner at the top of `README.md` is out of date.
 
