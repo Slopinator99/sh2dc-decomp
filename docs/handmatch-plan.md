@@ -287,3 +287,17 @@ Game code, mwcc:
 - An unused local array from the debug symbols still sets the frame size (001B0BD0).
 
 Open: 001E6DD0 and 001E4AB0 have the same a2 packet-value problem as 001FD5F0, 001E8A60 and 001E6710.
+
+## Round 10 lessons
+
+- **Honest note on contexts:** some files carry a synthetic stand-in before the function (`tu_context`, `ctx_*` statements). It is not original code. It reproduces compiler state left by earlier functions of the original file (`--tu-context`: 64-bit helper argument registers; contexts: scheduler table).
+- `#pragma global_optimizer off` signs: recomputed `p[n+k]`, constants held in saved registers across branches, compare chains in reverse source-case order.
+- A missing `default: break;` in a nested switch, or an explicit `return;` at the end of a branch, changes jump-table registers and epilogue padding.
+- Reuse one variable for several purposes (counter, then time value) to get the original register; opd.py-style structural diff first, registers second.
+- Extern helper calls (`func_002C1CF0`) are repeated for the same value; plain `(u32)f` casts are merged.
+- `slti at,x,N` is `x > N-1` / `x <= N-1`; plain `<` / `>=` gives `slti v0`.
+- `x ? 0 : 1` gives movz, `x == 0 ? 0 : 1` gives movn.
+- Itof without a nop: `asm_mark.h`, `--asm-mark`, `ITOF(n, x)`.
+- Static callee in the same file (00102020 with 00100140) lets the caller keep temporaries live across the call.
+- Inline returning s32 (`gt(a, b)`) gives `li v0,1; bc1f; v0=0; beqz`.
+- Open: 0011C6C0 is complete apart from the two angle-wrap blocks (constant loaded before `sc->x34`).
