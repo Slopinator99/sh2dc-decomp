@@ -1,0 +1,4 @@
+/* CFLAGS: -O2,p */
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; extern u8 D_003C2C20[]; extern u8 D_003C2C40[]; void func_00264E40(s32, s32, void *, s32); s32 func_0025D8D0(void *); s32 func_0025D940(void *, void *); void func_001EA410(void *); void *func_00186FA0(void); void func_001C6B10(s32, s32); 
+#pragma global_optimizer off
+s32 func_00188770(s32 mapid, void *fl) { s32 sz; s32 fid; void *file; void *addr; s32 stg; s32 size; file = fl; func_00264E40(1, 0, 0, 0); size = func_0025D8D0(file); if (size < 0x40000) { if (size > 0) { func_001EA410(D_003C2C20); } return -1; } addr = func_00186FA0(); fid = func_0025D940(file, addr); if (fid == (-1)) { func_001EA410(D_003C2C40); } else { func_001C6B10(0, fid); func_00264E40(1, mapid, addr, size); } return size; }
