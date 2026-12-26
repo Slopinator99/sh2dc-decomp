@@ -453,11 +453,46 @@ ten functions matched this round fell out of them.
   second). It solved 002B6D20, 002B9BA8 and 002AB5E0 in under a minute each; the result type of callees matters even when
   the result is unused. If it stalls for a minute the cause is something it does not try, so read the diff.
 
+### ee-gcc: closing the last few instructions (2026-12-26)
+
+18 library functions that had been a few instructions off for a long time were matched with this procedure:
+
+1. **Rewrite the draft by hand with real types.** Drafts from the random climber hide the structure behind dozens of
+   temporaries. 002BAAE0 went from 1,009 to 4 differences on the first clean version, 002BAD88 matched at once.
+2. **Enumerate, don't guess.** Generate every order of the independent statements, or a few thousand random mixes of
+   order, declaration order and types, and rank them. About 3,000 variants compile in a minute.
+3. **Rank per window.** Score separate instruction ranges on their own, take the best form for each range and combine
+   them (002A5D80 was solved in three parts).
+4. **Alternate between orders and types.** Fix the best order and vary the types, then the other way round (002BB4D8).
+
+What decided the individual functions:
+
+- **Field types.** With the default strict aliasing, the types of the struct fields decide which loads and stores may
+  pass each other. Pointer fields should be pointers, not `s32` (002A6AF0 `void *rbor`, 003B0B58, 002BB4D8). Prefer this
+  over `-fno-strict-aliasing`, which moves more than wanted.
+- **`volatile` on part of a group.** 002A5D80 needs it on 2 of 13 neighbouring globals, 002AA5D0 on single fields.
+- **Block-local variables.** Variables used in both arms of an `if` belong inside each arm. Declared once at the top they
+  get one register for both (002BE4A0: 1,118 to 2 differences).
+- **Struct pointer kept in a variable** (`p = D_x; f(p); p[1]...`) against naming the array each time (002A5D80).
+- **Multiplication order**: `(u32)((w * 0x180) * h) >> 8` and `w * (h * 0x180) / 256` give different `mult` operands.
+- **A value that seems to be a third argument** can be a register that only happens to hold it. 002AA5D0 calls a
+  two-argument function; passing the pointer too changed the registers of the whole function.
+- **Register writes**: `{ volatile u32 *r = A; *r = v; }`, `{ u32 v_ = v; *A = v_; }` and `*A = v` schedule differently.
+- `ok = (s32)(p = 0)` for two zeros from one instruction (002B7720); an `s64` zero variable (002B8F88).
+- **Assembler flags**: `--as296` moves the instruction before a `jal` into its delay slot, `--orig-fdiv` adds the two
+  `nop`s before `div.s`.
+- The quick comparison ignores symbol names. When several globals get the same value, check the relocations as well:
+  002A5D80 first looked exact with four names swapped.
+
 ### Still open
 
-- **002ACA28 (2 differ)**: `bne table,id` comes out as `bne id,table`; the other order swaps two registers.
-- **002AA7F0, 002B7720, 002BA8A8, 002AC1B0 (2 differ each)**: one instruction scheduled a few slots early or late.
-- **003B0B58 (5 differ)**, **002B85C0 (6, with `--as296`)**: scheduling and a register swap in the last stores.
+- **002AC1B0 (2 differ)**: `sw s0,0(s1)` has to come before `sw v1,4(s1)`. Its sibling 002ABFE0 has the same two
+  stores and matches. About 50,000 variants tried.
+- **002B8D00 (11 differ)**: registers only (`x` in a3, `i * 16` in a2, the constant in a0).
+- **002A7678 (24 differ)**: registers only. The display value is
+  `M | ((W | (X | H)) | Y)`, with the variables local to each branch.
+- **002B3920, 002B4028, 002AABC8, 0029BB48**: large, no usable draft yet.
+- **11 libc string functions**: see "libc string functions" above.
 
 ### The alarm code at 0x3B09F8 (text2)
 
