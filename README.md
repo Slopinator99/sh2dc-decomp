@@ -42,6 +42,13 @@ The percentages are rough. **Click a version to see its exact numbers.**
 
 Serial: `SLUS_202.28`
 
+![Code matched: functions](docs/progress/us-matched-functions-e21e172d.svg)
+![Code matched: bytes](docs/progress/us-matched-code-82357e33.svg)
+![Code in C: functions](docs/progress/us-c-functions-4102d2ca.svg)
+![Code in C: bytes](docs/progress/us-c-code-285baefa.svg)
+![Data in source: bytes](docs/progress/us-data-0b370ed6.svg)
+![Original names: main](docs/progress/us-names-bf80302d.svg)
+
 | | Main executable | 60 overlays | Total |
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,448 / 5,448) | 100.0% (718 / 718) | 100.0% (6,166 / 6,166) |
@@ -57,6 +64,13 @@ Serial: `SLUS_202.28`
 <summary><b>Europe, Director's Cut, disc version 1.02</b>: <code>██████████░░░░░░░░░░</code> about 52%</summary>
 
 Serial: `SLES_511.56`
+
+![Code matched: functions](docs/progress/pal-matched-functions-c15ec113.svg)
+![Code matched: bytes](docs/progress/pal-matched-code-3cd251c4.svg)
+![Code in C: functions](docs/progress/pal-c-functions-fbcd2368.svg)
+![Code in C: bytes](docs/progress/pal-c-code-8df385c4.svg)
+![Data in source: bytes](docs/progress/pal-data-5aa6caa1.svg)
+![Original names: main](docs/progress/pal-names-bf80302d.svg)
 
 | | Main executable | 60 overlays | Total |
 |---|---:|---:|---:|
