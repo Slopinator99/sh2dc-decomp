@@ -166,21 +166,19 @@ saves varargs registers without the 8-byte gap that 2.4 build 001213 and 3.0 lea
 2.3.3 differences to know: a variable used in `asm` must be declared `register`, and `asm volatile { lui m, 1 }` keeps the
 instruction out of an earlier branch's delay slot (a plain `asm` or a C assignment does not).
 
-### libc string functions (memchr, memcmp, memcpy, memmove, memset, strcat, strcmp, strcpy, strlen, strncmp, strncpy)
+### libc string functions: hand-written assembly, not C (solved 2026-12-26)
 
-None of these matches yet. What is known:
+memchr, memcmp, memcpy, memmove, memset, strcat, strchr, strcmp, strcpy, strlen, strncmp and strncpy are the assembly
+files of newlib's PS2 port (`libc/machine/r5900/*.S`, by Jeff Johnston, Cygnus Solutions, February 1999; permissive
+licence). They were found in the newlib 1.10.0 patch of the 2007 [ps2toolchain](https://github.com/ps2dev/ps2toolchain).
+That is why no compiler build reproduced them: they look like edited compiler output (repeated constants, an unrelated
+last operand in `pcpyud`). The game's strcat differs from the public file in that last operand; for the other eleven,
+the memory and quadword instructions were compared and agree. They are `asm` blocks now, generated from the original
+bytes, with the licence notice in each file.
 
-- Code shape is the 2.95.x compilers' (`--cc295`): `sq ra`/`sq s0` saves, `lui/ori` for an unsigned -1.
-- The 128-bit steps are single inline asm instructions on 64-bit `long` variables (`lq`, `psubb`, `pnor`, `pand`,
-  `pcpyud`, `pcpyld`, `pcpyh`), because the results go into `or` without the `por` that a 128-to-64-bit conversion adds.
-- memcpy and memmove count with a signed `int` (`li v0,-1`), but compare it unsigned (`n >= 32u`).
-- memcpy's draft differs in register use only: 43 of 44 instructions are there. strcat's loops are right.
-- What no local build (2.9-990721, 2.9-991111, 991111a, 991111-01, 2.95.2-273a, 2.95.2-274, 2.95.3-107, 2.95.3-114,
-  2.95.3-136, 2.96) or option
-  does: copy a constant that is already in a register (`move a0,v0` after `li v0,-1`; `move a3,v1` after the 0x0101...
-  load). All of them load it again. 2.95.2-274 and 2.95.3-107 (`--cc274`, `--cc107`) were added on 2026-12-26 and give
-  the same output, so the cause is more likely the source than the compiler.
-- Not understood: `pcpyud`'s last operand is an unrelated register in all of them except strcat.
+Lesson: when a library function resists every compiler, look for the public source of that library first.
+
+### Float-constant and other notes
 
 - Still open: two float constants loaded in reverse, as in `f(-80.0f, 80.0f)` (001416A0, 00216160, 0014D740,
   00140C60). An unused inline function that mentions the constants changes nothing.
@@ -491,8 +489,9 @@ What decided the individual functions:
 - **002B8D00 (11 differ)**: registers only (`x` in a3, `i * 16` in a2, the constant in a0).
 - **002A7678 (24 differ)**: registers only. The display value is
   `M | ((W | (X | H)) | Y)`, with the variables local to each branch.
-- **002B3920, 002B4028, 002AABC8, 0029BB48**: large, no usable draft yet.
-- **11 libc string functions**: see "libc string functions" above.
+- **002B9BA8**: a draft exists, the strict checker rejects it.
+- **0029BB48** (`_strtod_r`): near-match in `src/nonmatching`; `nop`s before two far branches and one branch form differ.
+- **002B3920** (rough draft), **002B4028, 002AABC8** (no draft).
 
 ### The alarm code at 0x3B09F8 (text2)
 
