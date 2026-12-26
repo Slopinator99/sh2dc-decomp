@@ -1,4 +1,5 @@
 /* shCdReadClock (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -49,7 +50,7 @@ s32 func_001C7E30(s8 *arg0) {
             M2C_FIELD(var_a1, s8 *, 1) = temp_v0;
             var_a1 += 2;
         } while (var_a0 > 0);
-        func_002A8DA0(0x1275, &func_001C7E10, 0);
+        func_002A8DA0(PAL(0x1275, 0xF61), &func_001C7E10, 0);
     } else {
         var_s0 = 0;
         var_a1_2 = (s8 *)&D_0116A5E8;

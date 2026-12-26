@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -21,7 +22,7 @@ extern f32 D_003A7EC4;
 s32 func_00285310(void) {
     f32 temp_f1;
 
-    temp_f1 = D_003A7EC4 - 0.15555556f;
+    temp_f1 = D_003A7EC4 - PAL(0.15555556f, 0.18666667f);
     D_003A7EC4 = temp_f1;
     if (temp_f1 <= 0.002f) {
         D_003A7EC4 = 7.0f;

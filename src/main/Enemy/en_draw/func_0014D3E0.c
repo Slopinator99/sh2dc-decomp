@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 /* enDrawBox (src/Enemy/en_draw.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 void shSinF(void);
 void shCosF(void);
 void spkOpenDGiftag(void);
@@ -70,8 +71,8 @@ asm void enDrawBox(void) {
     adda.s $f21, $f3
     msub.s $f0, $f22, $f24
     div.s $f0, $f0, $f1
-    lui $v0, (0x3FAAAAAB >> 16)
-    ori $v0, $v0, (0x3FAAAAAB & 0xFFFF)
+    lui $v0, (PAL(0x3FAAAAAB, 0x3FC30C31) >> 16)
+    ori $v0, $v0, (PAL(0x3FAAAAAB, 0x3FC30C31) & 0xFFFF)
     mtc1 $v0, $f2
     nop
     mul.s $f0, $f2, $f0

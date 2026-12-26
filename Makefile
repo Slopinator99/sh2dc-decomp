@@ -69,21 +69,39 @@ OBJS := $(SRCS:src/%.c=build/ntsc-u/src/%.o)
 
 build: $(OBJS)
 
+define COMPILE
+@mkdir -p $(dir $@)
+@if head -1 $< | grep -q '^/\* CC: ee-gcc'; then \
+  opt=$$(sed -n '1s|^/\* CC: ee-gcc \(.*\) \*/.*|\1|p' $<); \
+  echo "ee-gcc $$opt $<"; t=$$(mktemp -d); cp $< $$t/in.c; \
+  python3 $(abspath $(TOOLS)/eegcc.py) $$opt $(VDEF) -c $$t/in.c -o $$t/in.o && cp $$t/in.o $@ && rm -rf $$t || exit 1; \
+else \
+  opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
+  cc="$(MWCC)"; case " $$opt " in *" --mwcc233 "*) cc="$(MWCC233)"; opt=$$(echo " $$opt " | sed 's/ --mwcc233 / /;s/^ *//;s/ *$$//');; esac; \
+  post=; case " $$opt " in *" --orig-mfc1 "*) post="--mfc1"; opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//');; esac; \
+  case " $$opt " in *" --asm-mark "*) post="$$post --mark"; opt=$$(echo " $$opt " | sed 's/ --asm-mark / /;s/^ *//;s/ *$$//');; esac; \
+  case " $$opt " in *" --tu-context "*) post="$$post --tu-context"; opt=$$(echo " $$opt " | sed 's/ --tu-context / /;s/^ *//;s/ *$$//');; esac; \
+  echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $$cc $$opt $(CC_FLAGS) $(VDEF_MW) -c $< -o $@ || exit 1; \
+  if [ -n "$$post" ]; then python3 $(TOOLS)/mwcc_post.py $$post $@ $@ || exit 1; fi; \
+fi
+endef
+
 build/ntsc-u/src/%.o: src/%.c
-	@mkdir -p $(dir $@)
-	@if head -1 $< | grep -q '^/\* CC: ee-gcc'; then \
-	  opt=$$(sed -n '1s|^/\* CC: ee-gcc \(.*\) \*/.*|\1|p' $<); \
-	  echo "ee-gcc $$opt $<"; t=$$(mktemp -d); cp $< $$t/in.c; \
-	  python3 $(abspath $(TOOLS)/eegcc.py) $$opt -c $$t/in.c -o $$t/in.o && cp $$t/in.o $@ && rm -rf $$t || exit 1; \
-	else \
-	  opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
-	  cc="$(MWCC)"; case " $$opt " in *" --mwcc233 "*) cc="$(MWCC233)"; opt=$$(echo " $$opt " | sed 's/ --mwcc233 / /;s/^ *//;s/ *$$//');; esac; \
-	  post=; case " $$opt " in *" --orig-mfc1 "*) post="--mfc1"; opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//');; esac; \
-	  case " $$opt " in *" --asm-mark "*) post="$$post --mark"; opt=$$(echo " $$opt " | sed 's/ --asm-mark / /;s/^ *//;s/ *$$//');; esac; \
-	  case " $$opt " in *" --tu-context "*) post="$$post --tu-context"; opt=$$(echo " $$opt " | sed 's/ --tu-context / /;s/^ *//;s/ *$$//');; esac; \
-	  echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $$cc $$opt $(CC_FLAGS) -c $< -o $@ || exit 1; \
-	  if [ -n "$$post" ]; then python3 $(TOOLS)/mwcc_post.py $$post $@ $@ || exit 1; fi; \
-	fi
+	$(COMPILE)
+
+# PAL Director's Cut (SLES_511.56): the same source; only files that mention the version are compiled again.
+PAL_SRCS := $(shell grep -rl 'version\.h' src/main --include='*.c')
+PAL_OBJS := $(PAL_SRCS:src/%.c=build/pal-dc/src/%.o)
+
+build/pal-dc/src/%.o: VDEF := -DVERSION_PAL
+build/pal-dc/src/%.o: VDEF_MW := -d VERSION_PAL
+build/pal-dc/src/%.o: src/%.c include/version.h
+	$(COMPILE)
+
+# Link the Director's Cut from the same objects and compare it with the original (needs rom/pal-dc/SLES_511.56).
+.PHONY: pal
+pal: link $(PAL_OBJS)
+	python3 $(TOOLS)/link_pal.py
 
 diff: build
 	@rc=0; for o in $(OBJS); do \

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -17,7 +18,7 @@ s32 *func_002246B0(void); void func_00224760(void); void func_00237970(void); vo
 #define FMT if ((W->x2B3B1[port][0] == 9 || W->x2B3B1[port][0] == 0) && (W->x2B3AE[port] == 2 || W->x2B3AE[port] == 3)) { W->x2B3B1[port][0] = 1; func_00226FF0(port);
 #define FIRST if (W->x2B508 == 0) {
 #define NXT W->x2B508++; }
-#define ERR(n) FIRST BAD if (D_012361E7 != 0xFF) D_01101BA8 = 1; W->x2B509 = n; W->x2B504 = 0xB4; NXT if (func_00233010()) { F &= ~0x400; ST(2) } break;
+#define ERR(n) FIRST BAD if (D_012361E7 != 0xFF) D_01101BA8 = 1; W->x2B509 = n; W->x2B504 = PAL(0xB4, 0x96); NXT if (func_00233010()) { F &= ~0x400; ST(2) } break;
 s32 func_00230AB0(void) { s8 port = W->x2B50B; s32 i; if (!(F & 4) || D_01101B80.x8C == 0) { func_002246B0(); F |= 4; } func_00224760();
 switch (W->x2B507) {
 case 0: W->x2B506 = 0; func_00237970(); func_00237BB0(); func_0022DB70(); func_00225660(); F &= ~0x600; if ((W->x2B50B = D_011F3314) == -1) W->x2B50B = 0; W->x2B507 = 1; W->x2B508 = 0; D_01101B80.x8C++; Z4 break;
@@ -32,11 +33,11 @@ case 3: FIRST F |= 0x400; W->x2B50C = 2; W->x2B509 = 0x1E; W->x2B508++; } else i
 if (W->x2B3AE[port] != 4) { ST(2) W->x2B50C = 0; } else switch (func_002333B0()) { case 1: D_01101BA8 = 0; func_0022A660(port); W->x2B509 = 0x25; W->x2B508 = 2; break; case 2: ST(2) break; } break;
 case 4: FIRST F |= 0x400; W->x2B509 = 0x27; NXT if (F & 2) ST(7) else if (F & 1) { if (D_012361E7 == 0xFF) { W->x2B506 = 1; F |= 0x200; W->x2B509 = 0x28; func_00226D60(); ST(-1) } else ST(6) } break;
 case 5: if (func_0022A7B0(port)) { ST(2) W->x2B50C = 0; W->x2B509 = -1; } else { FIRST W->x2B50C = 2; W->x2B509 = 0x2E; NXT switch (func_002333B0()) { case 1: WR(SAVE.p0, SAVE.no) break; case 2: ST(2) break; } } break;
-case 6: if (func_0022A7B0(port)) ST(2) else { FIRST D_01101BA8 = 1; W->x2B509 = 0x28; W->x2B504 = 0xB4; NXT if (func_00233010()) { D_012361EA++; W->x2B506 = 1; F &= ~0x400; W->x2B509 = 0x1B; ST(2) } } break;
+case 6: if (func_0022A7B0(port)) ST(2) else { FIRST D_01101BA8 = 1; W->x2B509 = 0x28; W->x2B504 = PAL(0xB4, 0x96); NXT if (func_00233010()) { D_012361EA++; W->x2B506 = 1; F &= ~0x400; W->x2B509 = 0x1B; ST(2) } } break;
 case 7: ERR(0x29) case 8: ERR(0x26)
 case 9: if (func_0022A7B0(port)) { ST(2) W->x2B50C = 0; W->x2B509 = -1; } else { FIRST W->x2B50C = 2; W->x2B509 = 0x42; NXT switch (func_002333B0()) { case 1: ST(0xA) break; case 2: ST(2) break; } } break;
 case 10: FIRST D_01101BA8 = 0; func_0022C110(port, SAVE.p0, SAVE.no); F |= 0x400; W->x2B509 = 0x43; NXT if (F & 2) ST(0xC) else if (F & 1) { if (--W->x2B3A8[port] >= 4 && W->x2B4F6[port] >= W->x2B3A8[port] - 4) W->x2B4F6[port]--; ST(0xB) } break;
-case 11: if (func_0022A7B0(port)) ST(2) else { FIRST if (D_012361E7 != 0xFF) D_01101BA8 = 1; W->x2B509 = 0x44; W->x2B504 = 0xB4; NXT if (func_00233010()) { F &= ~0x400; W->x2B509 = 0x1B; ST(2) } } break;
+case 11: if (func_0022A7B0(port)) ST(2) else { FIRST if (D_012361E7 != 0xFF) D_01101BA8 = 1; W->x2B509 = 0x44; W->x2B504 = PAL(0xB4, 0x96); NXT if (func_00233010()) { F &= ~0x400; W->x2B509 = 0x1B; ST(2) } } break;
 case 12: ERR(0x45)
 case 13: FMT } FIRST W->x2B509 = 0x2F; NXT switch (func_002333B0()) { case 1: F |= 0x200; W->x2B509 = -1; ST(-1) break; case 2: ST(2) break; } break; }
 if (func_002330B0()) { D_011F3314 = W->x2B50B; func_001BE010(); if (D_012361E7 == 0xFF) { D_01101B80.x80 = 2; D_01101B80.x84 = 0; D_01101B80.x88 = 0; D_01101B80.x8C = 0; Z4 } else { D_01101B80.x88 = 1; D_01101B80.x8C = 0; Z4 D_01101B80.x8C = 8; Z4 } func_00225780(); return 1; } func_00234780(); return 0; }

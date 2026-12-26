@@ -1,3 +1,4 @@
+#include "version.h"
 extern int D_0120E160;
 extern short D_0120E168;
 extern short D_0120E164;
@@ -16,6 +17,6 @@ void func_0026EB60(int a0) {
     D_0120E16C = 0;
     D_0120E170 = 0;
     fontClear();
-    D_01169080 = 64;
+    D_01169080 = PAL(64, 37);
     fontSetStreamMax(0x280, 0, 100);
 }

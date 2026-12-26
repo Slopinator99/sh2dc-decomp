@@ -10,6 +10,7 @@ object at its exact vram. The rest of the layout (data, text2, rodata, sdata, bs
 Exit status 0 only if the linked segment is byte-identical to rom/ntsc-u/SLUS_202.28.
 """
 import concurrent.futures
+import json
 import os
 import re
 import struct
@@ -395,6 +396,10 @@ def main():
     # an object merged in between a gapped file's functions also has its .data/.bss placed from the merged object
     plan, rodata_at = merge_gapped(plan, rodata_at + data_at, gapped)
     data_at = []
+    # tools/link_pal.py places the same objects at the Director's Cut addresses
+    (OUT / "plan.json").write_text(json.dumps({
+        "text": [(a, o.relative_to(ROOT).as_posix()) for a, o in sorted(plan)],
+        "sections": [(a, o.relative_to(ROOT).as_posix(), s) for a, o, s in rodata_at]}))
 
     # linker script: text sections generated, everything else from the hand-written layout
     base = (ROOT / "ld/ntsc-u.ld").read_text()

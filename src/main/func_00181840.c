@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -23,7 +24,7 @@ void func_00181840(void) {
     D_0064EEB0[4].w[3] = 2;
     D_0064EEB0[5].d[0] = 0x700000007000LL;
     D_0064EEB0[5].d[1] = 0x10;
-    D_0064EEB0[6].d[0] = 0x740000009000LL;
+    D_0064EEB0[6].d[0] = PAL(0x740000009000LL, 0x720000009000LL);
     D_0064EEB0[6].d[1] = 0x10;
     D_0064EEB0[7].d[0] = 0x3003400000008001LL;
     D_0064EEB0[7].d[1] = 0x551;
@@ -33,7 +34,7 @@ void func_00181840(void) {
     D_0064EEB0[8].w[3] = 2;
     D_0064EEB0[9].d[0] = 0x900000007000LL;
     D_0064EEB0[9].d[1] = 0x10;
-    D_0064EEB0[10].d[0] = 0x8C0000009000LL;
+    D_0064EEB0[10].d[0] = PAL(0x8C0000009000LL, 0x8E0000009000LL);
     D_0064EEB0[10].d[1] = 0x10;
     D_0064EEB0[11].w[0] = 0x70000000;
     D_0064EEB0[11].w[1] = 0;

@@ -1,4 +1,5 @@
 /* fogSetBlowPoint (src/Fog/fog_blow.c, beta debug symbols, exact) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -29,17 +30,17 @@ void func_00266750(s32 arg0) {
     case 0x8E:
         D_0120E048 = &D_0039F5C0;
         D_0120E042 = 0xE;
-        D_0120E08C = 0x14;
+        D_0120E08C = PAL(0x14, 0x10);
         break;
     case 0x8F:
         D_0120E048 = &D_0039F780;
         D_0120E042 = 0xA;
-        D_0120E08C = 0x1E;
+        D_0120E08C = PAL(0x1E, 0x19);
         break;
     case 0x90:
         D_0120E048 = &D_0039F8C0;
         D_0120E042 = 0x10;
-        D_0120E08C = 0x3C;
+        D_0120E08C = PAL(0x3C, 0x32);
         break;
     default:
         D_0120E042 = 0;

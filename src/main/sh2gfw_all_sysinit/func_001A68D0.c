@@ -1,4 +1,5 @@
 /* init_PS2 (src/sh2gfw_all_sysinit.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -22,7 +23,7 @@ extern u128 D_002D6ED0;
 
 void func_001A68D0(void) {
     func_002A7610();
-    func_002A7470(0, 1, 2, 0);
+    func_002A7470(0, 1, PAL(2, 3), 0);
     func_002BE870();
     *(volatile s32 *)0x10000010 = 0x83;
     *(volatile s32 *)0x10000810 = 0x83;

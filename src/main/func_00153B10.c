@@ -1,5 +1,6 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 extern char sintable[];
 void func_00153F50(void);
 void spkOpenDGiftag(void);
@@ -42,8 +43,8 @@ asm void func_00153B10(void) {
     .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
     .word 0xC4206C10 /* lwc1 $f0, %lo(D_010F6C10)($at) */
     mul.s $f20, $f0, $f1
-    lui $v1, (0x3FAAAAAB >> 16)
-    ori $v1, $v1, (0x3FAAAAAB & 0xFFFF)
+    lui $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) >> 16)
+    ori $v1, $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) & 0xFFFF)
     mtc1 $v1, $f0
     nop
     mul.s $f21, $f0, $f20

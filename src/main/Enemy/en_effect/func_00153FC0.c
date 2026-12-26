@@ -1,6 +1,7 @@
 /* CFLAGS: -O0 */
 /* enEfctDrawInsect (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 extern char D_010F6D50[];
 void func_00153F50(void);
 void shRotMatrixX(void);
@@ -46,8 +47,8 @@ asm void enEfctDrawInsect(void) {
     mul.s $f20, $f0, $f1
     lui $v1, (0x42000000 >> 16)
     mtc1 $v1, $f1
-    lui $v1, (0x3FAAAAAB >> 16)
-    ori $v1, $v1, (0x3FAAAAAB & 0xFFFF)
+    lui $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) >> 16)
+    ori $v1, $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) & 0xFFFF)
     mtc1 $v1, $f0
     nop
     mul.s $f0, $f0, $f20
@@ -292,8 +293,8 @@ asm void enEfctDrawInsect(void) {
     mul.s $f20, $f0, $f1
     lui $v0, (0x42000000 >> 16)
     mtc1 $v0, $f1
-    lui $v0, (0x3FAAAAAB >> 16)
-    ori $v0, $v0, (0x3FAAAAAB & 0xFFFF)
+    lui $v0, (PAL(0x3FAAAAAB, 0x3FC30C31) >> 16)
+    ori $v0, $v0, (PAL(0x3FAAAAAB, 0x3FC30C31) & 0xFFFF)
     mtc1 $v0, $f0
     nop
     mul.s $f0, $f0, $f20

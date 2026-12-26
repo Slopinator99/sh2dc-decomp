@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Link the PAL Director's Cut executable from the same objects as the NTSC-U build and compare it with the original.
+
+  tools/link_pal.py        (run `make link` first: it proves the objects and writes their NTSC-U layout)
+
+config/pal-dc/shifts.txt says how far each part of the program moved. Every object is placed at its Director's Cut
+address and every symbol it uses gets its Director's Cut address, so `ld` recomputes all the references. Functions listed
+in config/pal-dc/changed.txt have different code: their source has a `#if VERSION_PAL` variant, compiled to
+build/pal-dc/src. A function without one is filled in from the user's executable and counted as missing.
+
+Symbols keep their NTSC-U names (func_<NTSC-U address>), so both versions share one source.
+"""
+import bisect
+import concurrent.futures
+import json
+import re
+import struct
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BIN = ROOT / "tools/binutils-mips-ps2-decompals/mips-ps2-decompals"
+US, OUT = ROOT / "build/ntsc-u", ROOT / "build/pal-dc/link"
+CFG = ROOT / "config/pal-dc"
+ROM = ROOT / "rom/pal-dc/SLES_511.56"
+VRAM, OFF, SIZE = 0x100000, 0x800, 0x300080
+GROUPS = 24
+LIMIT = 0x1F90000  # end of the overlay area
+US_TEXT_END, US_ISLE, US_FILE_END = 0x2C1E30, 0x3B09F8, 0x3FF600
+
+
+def run(cmd, **kw):
+    r = subprocess.run([str(c) for c in cmd], cwd=ROOT, capture_output=True, text=True, **kw)
+    if r.returncode:
+        sys.exit(f"{' '.join(str(c) for c in cmd[:3])} failed:\n{r.stdout[-3000:]}{r.stderr[-3000:]}")
+    return r.stdout
+
+
+class Shifts:
+    """NTSC-U address -> Director's Cut address."""
+
+    def __init__(self, path):
+        self.r = [[int(x, 0) for x in l.split()[:3]] for l in path.read_text().splitlines() if l[:1] == "0"]
+        self.first = [r[0] for r in self.r]
+        self.guessed = {}
+
+    def __call__(self, a):
+        i = bisect.bisect_right(self.first, a) - 1
+        if i < 0 or a >= LIMIT:
+            return a  # registers, scratchpad, uncached and kernel addresses are the same in both versions
+        lo, hi, d = self.r[i]
+        if a > hi and i + 1 < len(self.r) and self.r[i + 1][2] != d:
+            self.guessed[a] = d  # between two ranges that moved differently: no proof which one it belongs to
+        return a + d
+
+
+def sections(d):
+    """ELF32 section headers of the bytes d, each with its name appended."""
+    shoff, = struct.unpack_from("<I", d, 0x20)
+    n, stx = struct.unpack_from("<HH", d, 0x30)
+    sh = [list(struct.unpack_from("<10I", d, shoff + 40 * i)) for i in range(n)]
+    name = lambda o: d[sh[stx][4] + o:d.index(b"\0", sh[stx][4] + o)].decode()
+    return [s + [name(s[0])] for s in sh]
+
+
+def functions():
+    """(NTSC-U start, end) of every function, from the splat asm."""
+    out = []
+    for f in ("text.s", "text2.s"):
+        for l in (ROOT / "asm/ntsc-u" / f).open():
+            if re.match(r"\s*glabel \w+", l):
+                out.append([None, None])
+            elif out and (m := re.match(r"\s*/\* *[0-9A-F]+ ([0-9A-F]{8}) [0-9A-F]{8} ", l)):
+                a = int(m.group(1), 16)
+                out[-1][0] = out[-1][0] or a
+                out[-1][1] = a + 4
+    return [tuple(f) for f in out if f[0]]
+
+
+WORD = re.compile(r"\.word\s+0x([0-9A-Fa-f]{8})\s*/\*[^*\n]*?(?:%(hi|lo)\(([.\w]+)(?:\s*([+-])\s*(0x[0-9A-Fa-f]+|\d+))?\)|\b(?:jal|j)\s+(\w+))")
+
+
+def raw_words(src, address, move):
+    """Instructions an asm block spells as `.word` carry fixed addresses; the comment names the symbol. Yields
+    (old word, new word) in source order."""
+    for m in WORD.finditer(src):
+        old = int(m.group(1), 16)
+        name = m.group(3) or m.group(6)
+        a = address.get(name)
+        if a is None and (h := re.search(r"([0-9A-F]{8})$", name)):
+            a = int(h.group(1), 16)
+        if a is None:
+            sys.exit(f"no address for {name} (raw word {old:08X})")
+        v = move(a) + (int(m.group(5), 0) * (-1 if m.group(4) == "-" else 1) if m.group(5) else 0)
+        if m.group(6):
+            yield old, old & 0xFC000000 | v >> 2 & 0x3FFFFFF
+        else:
+            yield old, old & 0xFFFF0000 | ((v + 0x8000) >> 16 if m.group(2) == "hi" else v) & 0xFFFF
+
+
+def patch(o, fs, source, us, move, one=False):
+    """Object o with the fixed addresses inside its asm blocks (see raw_words) moved; o itself if it has none.
+    fs: the functions it holds; with `one`, its single function takes the whole section whatever its size."""
+    d = None
+    for s, e in fs:
+        t = source[s].read_text(encoding="utf-8", errors="replace") if s in source else ""
+        if ".word" not in t:
+            continue
+        if d is None:
+            d = orig = (ROOT / o).read_bytes()
+            sec = next(x for x in sections(orig) if x[10] == ".text" and x[5])
+        at = sec[4] + s - fs[0][0]
+        stop = sec[4] + (sec[5] if one else e - fs[0][0])
+        for old, new in raw_words(t, us, move):
+            pat = struct.pack("<I", old)
+            p = orig.find(pat, at, stop)
+            while p >= 0 and (p - sec[4]) % 4:
+                p = orig.find(pat, p + 1, stop)
+            if p >= 0:
+                at = p + 4
+                d = d[:p] + struct.pack("<I", new) + d[p + 4:]
+    if d is None or d == orig:
+        return o
+    out = ROOT / "build/pal-dc/patched" / o.replace("/", "_")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(d)
+    return out.relative_to(ROOT).as_posix()
+
+
+def pal_object(o):
+    """The Director's Cut build of the NTSC-U object o (one that includes version.h)."""
+    new = o.replace("build/ntsc-u/", "build/pal-dc/", 1)
+    if o.endswith(".tx.merged.o"):
+        sys.exit(f"{o}: a file whose functions are not neighbours cannot have a PAL variant yet")
+    if o.endswith(".merged.o"):
+        run([f"{BIN}-ld", "-EL", "-r", new.replace(".merged.o", ".o"), "-o", new])
+    return new
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    move = Shifts(CFG / "shifts.txt")
+    rom = ROM.read_bytes()[OFF:OFF + SIZE]
+    (OUT / "rom.bin").write_bytes(rom)
+    usbin = (US / "link/main.bin").read_bytes()
+    layout = json.loads((US / "link/plan.json").read_text())
+    changed = {int(l.split()[0], 0) for l in (CFG / "changed.txt").read_text().splitlines() if l[:1] == "0"}
+    funcs = functions()
+    main_funcs = [f for f in funcs if f[0] < US_TEXT_END]
+
+    sys.path.insert(0, str(ROOT / "tools"))
+    import srcpaths
+    source = {int(stem[5:], 16): p for stem, p in srcpaths.matched().items()}
+
+    us = {}
+    for l in run([f"{BIN}-nm", US / "link/main.elf"]).splitlines():
+        v, _, n = l.split(None, 2) if l[0] != " " else ("0", "", "")
+        us[n] = int(v, 16)
+
+    # which functions each object holds
+    text = layout["text"]
+    starts = [a for a, _ in text]
+    holds = {}
+    for f in main_funcs:
+        holds.setdefault(bisect.bisect_right(starts, f[0]) - 1, []).append(f)
+
+    place, objs, skipped, renamed, variants = [], [], [], {}, {}
+    for i, (a, o) in enumerate(text):
+        if i not in holds or "/link/chunk_" in o:
+            continue  # padding
+        fs = holds[i]
+        obj = ROOT / o
+        variant = next((source[s] for s, _ in fs if s in source and "version.h" in
+                        source[s].read_text(encoding="utf-8", errors="replace")), None)
+        if variant:
+            o = pal_object(o)
+            size = next(x[5] for x in sections((ROOT / o).read_bytes()) if x[10] == ".text" and x[5])
+            place.append((move(fs[0][0]) - (fs[0][0] - a), o))
+            objs.append(o)
+            variants[fs[0][0]] = (o, size, [s for s, _ in fs])
+            renamed[text[i][1]] = o
+            if (new := patch(o, fs, source, us, move, one=len(fs) == 1)) != o:
+                place[-1] = (place[-1][0], new)
+                objs[-1] = renamed[text[i][1]] = new
+            continue
+        bad = [f for f in fs if f[0] in changed]
+        if not bad and len({move(f[0]) - f[0] for f in fs}) != 1:
+            bad = fs
+        if bad:
+            skipped += fs
+            continue
+        if (new := patch(o, fs, source, us, move)) != o:
+            renamed[o] = o = new
+        place.append((move(fs[0][0]) - (fs[0][0] - a), o))
+        objs.append(o)
+
+    # the code island inside .data (text2)
+    isle_at, isle_obj = move(US_ISLE), "build/ntsc-u/asmobj/text2.o"
+    objs.append(isle_obj)
+
+    # symbols: everything the objects need gets the moved address of the NTSC-U symbol of that name
+    und = set()
+    for l in run([f"{BIN}-nm", *objs]).splitlines():
+        p = l.split()
+        if len(p) == 2 and p[0] == "U":
+            und.add(p[1])
+    # names no relocation uses (left by tools/mwcc_post.py --tu-context) have no address; ld reports any that matter
+    # PROVIDE: an object's own functions keep the address they are placed at
+    syms = "".join(f"PROVIDE({n} = {move(us[n]):#x});\n"
+                   for n in sorted(und & us.keys()))
+    syms += f"_gp = {move(us['_gp']):#x};\n"
+    (OUT / "syms.ld").write_text(syms)
+    # splat reads some plain numbers in the code island as addresses past the file's data (all its real pointers are to
+    # code, strings and tables): those stay as they are
+    (OUT / "isle.ld").write_text("".join(
+        f"{n} = {move(v) if v < US_FILE_END and v % 4 == 0 and v != 0x200000 or n.startswith('jtbl') else v:#x};\n"
+        for n, v in sorted((n, us[n]) for n in und & us.keys())))
+
+    # ld matches every script line against every input file, so one big link is quadratic: link in independent groups
+    # (every function's address is in syms.ld, so calls between groups resolve the same way)
+    noload = {}
+    for a, o, s in layout["sections"]:
+        noload.setdefault(renamed.get(o, o), []).append((move(a), s))
+    place.sort()
+    size = -(-len(place) // GROUPS)
+    parts = [place[i:i + size] for i in range(0, len(place), size)] + [[(isle_at, isle_obj)]]
+
+    def link(g):
+        part = parts[g]
+        isle = part[0][1].endswith("text2.o")
+        script = [f"INCLUDE {(OUT / ('isle.ld' if isle else 'syms.ld')).as_posix()}", "SECTIONS {"]
+        script += [f"  .t_{n} {a:#x} : SUBALIGN(1) {{ {o}(.text) }}" for n, (a, o) in enumerate(part)]
+        script += [f"  .n_{n} {a:#x} (NOLOAD) : {{ {o}({s}) }}"
+                   for n, (o, a, s) in enumerate((o, a, s) for _, o in part for a, s in noload.get(o, []))]
+        ldf, elf = OUT / f"link_{g:02d}.ld", OUT / f"main_{g:02d}.elf"
+        ldf.write_text("\n".join(script + ["  /DISCARD/ : { *(*) }\n}"]) + "\n")
+        run([f"{BIN}-ld", "-EL", "--no-check-sections", "-e", "0", "-T", ldf, *(o for _, o in part), "-o", elf])
+        return elf
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+        elves = list(pool.map(link, range(len(parts))))
+
+    # the island's pointers that splat could not name are plain words in its asm
+    literal = {int(m.group(1), 16): int(m.group(2), 16) for m in re.finditer(
+        r"/\* \w+ (\w{8}) \w{8} \*/ \.word 0x(\w{8}) /\* invalid", (ROOT / "asm/ntsc-u/text2.s").read_text())}
+
+    # lay the linked functions over the parts that are not C yet
+    built = bytearray(rom)
+    for elf in elves:
+        d = elf.read_bytes()
+        for s in sections(d):
+            if s[10].startswith(".t_"):
+                a = s[3] - VRAM
+                built[a:a + s[5]] = d[s[4]:s[4] + s[5]]
+
+    for a, v in literal.items():
+        if VRAM <= v < US_FILE_END and v % 4 == 0:
+            struct.pack_into("<I", built, move(a) - VRAM, move(v))
+
+    ok = wrong = 0
+    left = {f[0] for f in skipped}
+    report = []
+    of_variant = {s for _, _, l in variants.values() for s in l}
+    for s, (o, size, l) in sorted(variants.items()):
+        p = move(s) - VRAM
+        if built[p:p + size] == rom[p:p + size]:
+            ok += len(l)
+        else:
+            wrong += len(l)
+            n = sum(built[p + k:p + k + 4] != rom[p + k:p + k + 4] for k in range(0, size, 4))
+            report.append(f"{s:08X} {n} of {size // 4} words (PAL variant)")
+    for s, e in funcs:
+        if s in left or s in of_variant:
+            continue
+        p = move(s) - VRAM
+        if built[p:p + e - s] == rom[p:p + e - s]:
+            ok += 1
+        else:
+            wrong += 1
+            n = sum(built[p + k:p + k + 4] != rom[p + k:p + k + 4] for k in range(0, e - s, 4))
+            report.append(f"{s:08X} {n} of {(e - s) // 4} words")
+    (OUT / "report.txt").write_text("\n".join(report + [f"{s:08X} not linked" for s in sorted(left)]) + "\n")
+    print(f"PAL Director's Cut: {ok} functions match, {wrong} differ, {len(left)} not linked (build/pal-dc/link/report.txt)")
+    return 0 if ok == len(funcs) and bytes(built) == rom else 1
+
+
+sys.exit(main())

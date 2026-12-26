@@ -1,6 +1,7 @@
 /* CFLAGS: -O0 */
 /* enDrawColumn (src/Enemy/en_draw.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 void shRotVectorY(void);
 asm void enDrawColumn(void) {
     addiu $sp, $sp, -128
@@ -48,8 +49,8 @@ asm void enDrawColumn(void) {
     sw $v1, 0x70($sp)
     lwc1 $f0, 0x60($sp)
     div.s $f1, $f0, $f1
-    lui $v1, (0x3FAAAAAB >> 16)
-    ori $v1, $v1, (0x3FAAAAAB & 0xFFFF)
+    lui $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) >> 16)
+    ori $v1, $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) & 0xFFFF)
     mtc1 $v1, $f0
     nop
     mul.s $f0, $f0, $f1
@@ -108,8 +109,8 @@ asm void enDrawColumn(void) {
     sw $v1, 0x70($sp)
     lwc1 $f0, 0x60($sp)
     div.s $f1, $f0, $f1
-    lui $v1, (0x3FAAAAAB >> 16)
-    ori $v1, $v1, (0x3FAAAAAB & 0xFFFF)
+    lui $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) >> 16)
+    ori $v1, $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) & 0xFFFF)
     mtc1 $v1, $f0
     nop
     mul.s $f0, $f0, $f1
@@ -168,8 +169,8 @@ asm void enDrawColumn(void) {
     sw $v1, 0x70($sp)
     lwc1 $f0, 0x60($sp)
     div.s $f1, $f0, $f1
-    lui $v1, (0x3FAAAAAB >> 16)
-    ori $v1, $v1, (0x3FAAAAAB & 0xFFFF)
+    lui $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) >> 16)
+    ori $v1, $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) & 0xFFFF)
     mtc1 $v1, $f0
     nop
     mul.s $f0, $f0, $f1
@@ -228,8 +229,8 @@ asm void enDrawColumn(void) {
     sw $v1, 0x70($sp)
     lwc1 $f0, 0x60($sp)
     div.s $f1, $f0, $f1
-    lui $v1, (0x3FAAAAAB >> 16)
-    ori $v1, $v1, (0x3FAAAAAB & 0xFFFF)
+    lui $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) >> 16)
+    ori $v1, $v1, (PAL(0x3FAAAAAB, 0x3FC30C31) & 0xFFFF)
     mtc1 $v1, $f0
     nop
     mul.s $f0, $f0, $f1
