@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -57,7 +58,7 @@ s32 func_0026EBD0(f32 dt) {
     w = G.e[0].x0 + G.e[0].x2;
     if ((s16)s1 + w <= 0) {
         s2 = w - 0x200; G.x4++; G.x8--; e = G.e;
-        func_001BE010(); D_01169080 = 0x40; func_001BE0B0(0x280, 0, 0x64);
+        func_001BE010(); D_01169080 = PAL(0x40, 0x25); func_001BE0B0(0x280, 0, 0x64);
         for (i = 0; i < G.x8; i++, e++) {
             e->x0 = e[1].x0 - s2; e->x2 = e[1].x2; e->x4 = e[1].x4; e->x8 = e[1].x8;
             if (e->x8 >= 10) func_001C0280((u16 *)e->x8, 0x100, e->x0, 1, 0);
@@ -98,6 +99,6 @@ s32 func_0026EBD0(f32 dt) {
         }
         func_001760A0();
     }
-    D_0116A56C = ftoi(16.0f * G.xC);
+    D_0116A56C = ftoi(PAL(16.0f * G.xC, 8.0f * (16.0f * G.xC) / 7.0f));
     return 0;
 }

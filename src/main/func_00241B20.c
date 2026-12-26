@@ -1,4 +1,10 @@
 /* CFLAGS: -O2,p */
+/* PAL CFLAGS: -O2,p --tu-context */
+#include "version.h"
+#ifdef VERSION_PAL
+/* stands for an earlier function of the original file that used a double helper (tools/mwcc_post.py) */
+static double tu_context(double a, double b) { return a + b; }
+#endif
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -26,4 +32,4 @@ void func_00241B20(void) { s32 i; R *r; u8 *q; s32 *l; f32 f[4] __attribute__((a
  D_002D6EB4 = 0; D_002D6E78 = 0x42; D_002D6E70 = 0x46; D_002D6E68 = 0x47; D_002D6E60 = 0x30002; D_002D6E51 = 0; D_002D6E50 = 1;
  if (r->x94 != 0.0f) D_002D6B38 = r->x94; else if ((D_011F5CF0 & 0xFF00) > 0 && (D_011F5CF0 & 0xFF00) <= 4) D_002D6B38 = 7500.0f; else D_002D6B38 = 7500.0f;
  if (0.0 != r->x1A0.v[0] && r->x0 != 0x10001D) { func_002BDE80(&D_002D6E20, &r->x1A0); func_001724F0(D_002D6E20, D_002D6E24, D_002D6E28, D_002D6E2C); }
- func_001883B0(); func_0017BED0(D_002D6E30, D_002D6E31, D_002D6E32[0], D_002D6E32[1]); func_0017BE90(D_002D6E00[0], D_002D6E00[1], D_002D6E00[2]); D_002D6EC0[0] = 2047.0f; D_002D6EC0[1] = 2046.0f; func_002BDE38(&D_00E82950, D_002D6EC0); func_0017C750(); }
+ func_001883B0(); func_0017BED0(D_002D6E30, D_002D6E31, D_002D6E32[0], D_002D6E32[1]); func_0017BE90(D_002D6E00[0], D_002D6E00[1], D_002D6E00[2]); D_002D6EC0[0] = 2047.0f; D_002D6EC0[1] = PAL(2046.0f, 1930.0f); func_002BDE38(&D_00E82950, D_002D6EC0); func_0017C750(); }

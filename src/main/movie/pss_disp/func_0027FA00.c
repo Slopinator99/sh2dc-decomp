@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -12,7 +13,9 @@ void func_0027FA00(void) {
     D_01222F00->d[1].fbp += 0x80;
     D_01222F00->d[2].fbp = D_01222F00->d[1].fbp;
     D_01222F00->fbp2 = D_01222F00->d[0].fbp;
+#ifndef VERSION_PAL
     D_01222F00->d[0].fbp += 8;
     D_01222F00->d[1].fbp += 8;
+#endif
     func_002A92A0(0);
 }

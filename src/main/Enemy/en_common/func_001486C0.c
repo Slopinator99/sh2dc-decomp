@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enSetPath (src/Enemy/en_common.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCalcAngleDifference(void);
@@ -56,7 +57,7 @@ asm void enSetPath(void) {
     sh $zero, 0xE($s0)
     sb $zero, 0xD($s0)
     paddub $v0, $zero, $zero
-    .word 0x100001EC /* b .L00148F2C */
+    .word PAL(0x100001EC, 0x100001F4) /* b .L00148F2C */
     nop
     lh $v0, 0xE($s0)
     .word 0x1840000B /* blez $v0, .L001487B4 */
@@ -69,7 +70,7 @@ asm void enSetPath(void) {
     subu $v0, $v0, $v1
     sh $v0, 0xE($s0)
     addiu $v0, $zero, 0x1
-    .word 0x100001DF /* b .L00148F2C */
+    .word PAL(0x100001DF, 0x100001E7) /* b .L00148F2C */
     nop
     swc1 $f20, 0x8($s0)
     lui $v0, (0x42480000 >> 16)
@@ -78,14 +79,14 @@ asm void enSetPath(void) {
     add.s $f20, $f20, $f0
     lb $s1, 0xC($s0)
     addiu $v0, $zero, -1
-    .word 0x12220161 /* beq $s1, $v0, .L00148D58 */
+    .word PAL(0x12220161, 0x12220169) /* beq $s1, $v0, .L00148D58 */
     nop
     addiu $v0, $zero, 0x1
     .word 0x1222006B /* beq $s1, $v0, .L0014898C */
     nop
     .word 0x12200003 /* beqz $s1, .L001487F4 */
     nop
-    .word 0x1000016C /* b .L00148DA0 */
+    .word PAL(0x1000016C, 0x10000174) /* b .L00148DA0 */
     nop
     sb $v0, 0xC($s0)
     lui $v0, (0x3E860A92 >> 16)
@@ -138,7 +139,7 @@ asm void enSetPath(void) {
     .word 0x45010004 /* bc1t .L001488C8 */
     nop
     mov.s $f21, $f22
-    .word 0x10000195 /* b .L00148F18 */
+    .word PAL(0x10000195, 0x1000019D) /* b .L00148F18 */
     nop
     mtc1 $zero, $f1
     nop
@@ -151,7 +152,7 @@ asm void enSetPath(void) {
     .word 0x45000004 /* bc1f .L001488FC */
     nop
     mov.s $f21, $f24
-    .word 0x10000188 /* b .L00148F18 */
+    .word PAL(0x10000188, 0x10000190) /* b .L00148F18 */
     nop
     mtc1 $zero, $f1
     nop
@@ -178,7 +179,7 @@ asm void enSetPath(void) {
     add.s $f21, $f0, $f21
     addiu $v0, $zero, -1
     sb $v0, 0xC($s0)
-    .word 0x1000016D /* b .L00148F18 */
+    .word PAL(0x1000016D, 0x10000175) /* b .L00148F18 */
     nop
     lui $v0, (0x3AE4C388 >> 16)
     ori $v0, $v0, (0x3AE4C388 & 0xFFFF)
@@ -187,7 +188,7 @@ asm void enSetPath(void) {
     sub.s $f21, $f21, $f0
     addiu $v0, $zero, 0x2
     sb $v0, 0xC($s0)
-    .word 0x10000164 /* b .L00148F18 */
+    .word PAL(0x10000164, 0x1000016C) /* b .L00148F18 */
     nop
     lwc1 $f0, 0x0($s0)
     sub.s $f12, $f21, $f0
@@ -257,15 +258,23 @@ asm void enSetPath(void) {
     nop
     c.lt.s $f23, $f0
     nop
-    .word 0x4500001F /* bc1f .L00148B1C */
+    .word PAL(0x4500001F, 0x45000021) /* bc1f .L00148B1C */
     nop
     mov.s $f21, $f22
     lb $v0, 0x0($s3)
     addu $v0, $v0, $sp
     lb $v1, 0x80($v0)
+#ifdef VERSION_PAL
+    sll $v0, $v1, 2
+    addu $v1, $v0, $v1
+    sll $v0, $v1, 2
+    addu $v0, $v1, $v0
+    sll $v0, $v0, 1
+#else
     sll $v0, $v1, 4
     subu $v0, $v0, $v1
     sll $v0, $v0, 2
+#endif
     mtc1 $v0, $f0
     nop
     cvt.s.w $f1, $f0
@@ -287,7 +296,7 @@ asm void enSetPath(void) {
     jal func_002C1C60
     nop
     sh $v0, 0xE($s0)
-    .word 0x10000100 /* b .L00148F18 */
+    .word PAL(0x10000100, 0x10000106) /* b .L00148F18 */
     nop
     addiu $a0, $sp, 0x70
     mov.s $f12, $f21
@@ -307,14 +316,22 @@ asm void enSetPath(void) {
     nop
     c.lt.s $f0, $f1
     nop
-    .word 0x45000016 /* bc1f .L00148BC0 */
+    .word PAL(0x45000016, 0x45000018) /* bc1f .L00148BC0 */
     nop
     lb $v0, 0x0($s3)
     addu $v0, $v0, $sp
     lb $v1, 0x80($v0)
+#ifdef VERSION_PAL
+    sll $v0, $v1, 2
+    addu $v1, $v0, $v1
+    sll $v0, $v1, 2
+    addu $v0, $v1, $v0
+    sll $v0, $v0, 1
+#else
     sll $v0, $v1, 4
     subu $v0, $v0, $v1
     sll $v0, $v0, 2
+#endif
     mtc1 $v0, $f0
     nop
     cvt.s.w $f1, $f0
@@ -328,7 +345,7 @@ asm void enSetPath(void) {
     jal func_002C1C60
     nop
     sh $v0, 0xE($s0)
-    .word 0x100000D7 /* b .L00148F18 */
+    .word PAL(0x100000D7, 0x100000DB) /* b .L00148F18 */
     nop
     c.lt.s $f23, $f0
     nop
@@ -377,15 +394,23 @@ asm void enSetPath(void) {
     nop
     c.lt.s $f0, $f1
     nop
-    .word 0x45000017 /* bc1f .L00148CDC */
+    .word PAL(0x45000017, 0x45000019) /* bc1f .L00148CDC */
     nop
     mov.s $f21, $f24
     lb $v0, 0x0($s3)
     addu $v0, $v0, $sp
     lb $v1, 0x80($v0)
+#ifdef VERSION_PAL
+    sll $v0, $v1, 2
+    addu $v1, $v0, $v1
+    sll $v0, $v1, 2
+    addu $v0, $v1, $v0
+    sll $v0, $v0, 1
+#else
     sll $v0, $v1, 4
     subu $v0, $v0, $v1
     sll $v0, $v0, 2
+#endif
     mtc1 $v0, $f0
     nop
     cvt.s.w $f1, $f0
@@ -399,19 +424,27 @@ asm void enSetPath(void) {
     jal func_002C1C60
     nop
     sh $v0, 0xE($s0)
-    .word 0x10000090 /* b .L00148F18 */
+    .word PAL(0x10000090, 0x10000092) /* b .L00148F18 */
     nop
     c.lt.s $f23, $f1
     nop
-    .word 0x45000017 /* bc1f .L00148D44 */
+    .word PAL(0x45000017, 0x45000019) /* bc1f .L00148D44 */
     nop
     mov.s $f21, $f22
     lb $v0, 0x0($s3)
     addu $v0, $v0, $sp
     lb $v1, 0x80($v0)
+#ifdef VERSION_PAL
+    sll $v0, $v1, 2
+    addu $v1, $v0, $v1
+    sll $v0, $v1, 2
+    addu $v0, $v1, $v0
+    sll $v0, $v0, 1
+#else
     sll $v0, $v1, 4
     subu $v0, $v0, $v1
     sll $v0, $v0, 2
+#endif
     mtc1 $v0, $f0
     nop
     cvt.s.w $f1, $f0

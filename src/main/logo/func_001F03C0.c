@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -46,8 +47,8 @@ s32 func_001F03C0(void) {
     func_00176040(0x4400000000008000, 0x5D10, 0xFFFF0005, 0);
     pp(0x46);
     pp((s32)((n + 0x20) << 24 | 0x208080));
-    pp((x + 0x6D8) << 4 | (s64)(y + 0x700) << 20);
-    pp((x + 0x728) << 4 | (s64)(y + 0x720) << 20);
+    pp((x + 0x6D8) << 4 | (s64)PAL((y + 0x700), PAL_Y(y + 0x700)) << 20);
+    pp((x + 0x728) << 4 | (s64)PAL((y + 0x720), PAL_Y(y + 0x720)) << 20);
     func_001760A0();
     func_0018EF10(func_00176A10());
     if (a) {

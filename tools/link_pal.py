@@ -128,11 +128,28 @@ def patch(o, fs, source, us, move, one=False):
     return out.relative_to(ROOT).as_posix()
 
 
+# files that mention the version (the Makefile builds the same set)
+PAL_STEMS = {p.stem for p in (ROOT / "src/main").rglob("*.c") if "version.h" in p.read_text(encoding="utf-8",
+                                                                                           errors="replace")}
+
+
 def pal_object(o):
     """The Director's Cut build of the NTSC-U object o (one that includes version.h)."""
     new = o.replace("build/ntsc-u/", "build/pal-dc/", 1)
     if o.endswith(".tx.merged.o"):
-        sys.exit(f"{o}: a file whose functions are not neighbours cannot have a PAL variant yet")
+        # several files whose functions interleave (tools/link.py, merge_gapped): the same script, with the PAL builds
+        script = (ROOT / o.replace(".merged.o", ".ld")).read_text()
+
+        def swap(m):
+            pal = m.group(0).replace("build/ntsc-u/", "build/pal-dc/", 1)
+            stem = Path(m.group(0)).stem
+            return pal if stem in PAL_STEMS else m.group(0)
+        script = re.sub(r"build/ntsc-u/src/\S+?\.o(?=\()", swap, script)
+        (ROOT / new).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / new).with_suffix(".ld").write_text(script)
+        inputs = dict.fromkeys(re.findall(r"build/\S+?\.o(?=\()", script))
+        run([f"{BIN}-ld", "-EL", "-r", "-T", (ROOT / new).with_suffix(".ld"), *inputs, "-o", new])
+        return new
     if o.endswith(".merged.o"):
         run([f"{BIN}-ld", "-EL", "-r", new.replace(".merged.o", ".o"), "-o", new])
     return new
@@ -259,7 +276,7 @@ def main():
                 built[a:a + s[5]] = d[s[4]:s[4] + s[5]]
 
     for a, v in literal.items():
-        if VRAM <= v < US_FILE_END and v % 4 == 0:
+        if VRAM <= v < US_FILE_END and v % 4 == 0 and v != 0x200000:
             struct.pack_into("<I", built, move(a) - VRAM, move(v))
 
     ok = wrong = 0

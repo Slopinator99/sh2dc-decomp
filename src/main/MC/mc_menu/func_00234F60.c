@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -46,8 +47,16 @@ extern McWork *D_011F3300; extern u32 D_011F3310; extern u16 D_01169A12, D_01169
 void func_002367C0(int); void func_001C1890(int, int, int, int); u16 *func_001C3FE0(u16 *, s32); void func_001BEE60(u16 *, int, int); void func_001C1830(s32); int func_0022A840(signed char); s32 func_002342B0(void); void func_00235D30(s16, s16); void func_00235EA0(McSave *, s16);
 void func_00176040(u64, u64, s32, s32); void func_001760A0(void); 
 typedef union { u64 d; f64 f; } PkU;
+#ifdef VERSION_PAL
+#define PK(x) ((PkU *)(D_0064D810 = D_0064D810 + 1))[-1].d = (x);
+#else
 #define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#endif
+#ifdef VERSION_PAL
+#define XY(x, y) PK((x) | ((s64)PAL_Y(y) << 20))
+#else
 #define XY(x, y) PK(((s64)(y) << 20) | (x))
+#endif
 #define W D_011F3300
 #define MSG(n) { func_002367C0(n); return; }
 #define SV W->save[W->x2B50B]
@@ -61,7 +70,7 @@ case 5: W->x2B3A8[port] = 0; W->x2B4F6[port] = 0; W->x2B4FC[port] = 0; MSG(0x1C)
 if (W->x2B506 >= 2 && fmax == 0) { for (i = 0; i < 99; i++) if (W->x2B3B1[port][i] <= 1 || W->x2B3B1[port][i] == 9) MSG(0x1B) MSG(0x21) }
 if (W->x2B4DD[port] < 0) MSG(0x1B)
 func_001C1890(0x80, 0x80, 0x60, 0x80); if (W->x2B4FC[port] < fmax) n = SV[W->x2B4FC[port]].p0 + 1; else n = W->x2B4DD[port] + 1;
-if (n > 0 && n < 100 && (D_011F3310 & 0x40)) { D_01169A12 = n / 10 + 0x10; D_01169A14 = n % 10 + 0x10; D_01169A16 = 0xFFFF; D_01169A18 = 0; func_001BEE60(func_001C3FE0(D_011C1E80, 0x9D), 0x24, 0x6E); }
+if (n > 0 && n < 100 && (D_011F3310 & 0x40)) { D_01169A12 = n / 10 + 0x10; D_01169A14 = n % 10 + 0x10; D_01169A16 = 0xFFFF; D_01169A18 = 0; func_001BEE60(func_001C3FE0(D_011C1E80, PAL(0x9D, 0x40)), 0x24, 0x6E); }
 for (n = W->x2B4F6[port], i = 0; i < 5; i++, n++) { if (n > fmax || (n == fmax && W->x2B506 >= 2)) break;
 if (n == 0 || n == fmax || NE(SV[n].p0, SV[n - 1].p0)) { Q(0x797, 0x79D) }
 if (n >= fmax - 1 || NE(SV[n].p0, SV[n + 1].p0)) { Q(0x7BD, 0x7B7) }

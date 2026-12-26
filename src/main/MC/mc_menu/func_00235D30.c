@@ -1,4 +1,5 @@
-/* CFLAGS: -O2,p --tu-context */
+/* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -19,70 +20,28 @@ void func_00176040(u64, u64, u64, s32);
 void func_001761E0(u64, u64);
 void func_001760A0(void);
 void func_00234340(s16, s32, s16, s32, s32);
-/* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
-static f64 tu_context(f64 a, f64 b) { return a + b; }
-void func_00235D30(s16 num, s16 y)
-{
-  {
-    s32 t3_ = 0xFFFF0003;
-    func_00176040(0x7400000000008000LL, 0x5555D10, t3_, 0);
-  }
-  {
-    u64 v_;
-    PkU *p_;
-    u64 w_ = v_ = 2;
-    p_ = (PkU *) D_0064D810;
-    D_0064D810 = (u64 *) (p_ + 1);
-    p_->d = w_;
-  }
-  {
-    u64 v_;
-    PkU *p_;
-    u64 w_ = v_ = 0x40000000;
-    p_ = (PkU *) D_0064D810;
-    D_0064D810 = (u64 *) (p_ + 1);
-    p_->d = w_;
-  }
-  {
-    u64 v_;
-    PkU *p_;
-    u64 w_ = v_ = (((s64) (y + 0x700)) << 20) | 0x7240;
-    p_ = (PkU *) D_0064D810;
-    D_0064D810 = (u64 *) (p_ + 1);
-    p_->d = w_;
-  }
-  {
-    u64 v_;
-    PkU *p_;
-    u64 w_ = v_ = (((s64) (y + 0x700)) << 20) | 0x8DC0;
-    p_ = (PkU *) D_0064D810;
-    D_0064D810 = (u64 *) (p_ + 1);
-    p_->d = w_;
-  }
-  {
-    u64 v_;
-    PkU *p_;
-    u64 w_ = v_ = (((s64) (y + 0x727)) << 20) | 0x8DC0;
-    p_ = (PkU *) D_0064D810;
-    D_0064D810 = (u64 *) (p_ + 1);
-    p_->d = w_;
-  }
-  {
-    u64 v_;
-    PkU *p_;
-    u64 w_ = v_ = (((s64) (y + 0x727)) << 20) | 0x7240;
-    p_ = (PkU *) D_0064D810;
-    D_0064D810 = (u64 *) (p_ + 1);
-    p_->d = w_;
-  }
-  {
-    u64 v_;
-    PkU *p_;
-    u64 w_ = v_ = (((s64) (y + 0x700)) << 20) | 0x7240;
-    p_ = (PkU *) D_0064D810;
-    D_0064D810 = (u64 *) (p_ + 1);
-    p_->d = w_;
-  }
-  func_001760A0();
-  func_00234340(num, 0x2C, y + 4, 0, 0);
+#define PK(x) { u64 v_; PkU *p_; u64 w_ = v_ = (x); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#ifdef VERSION_PAL
+#undef PK
+#define PK(x) ((PkU *)(D_0064D810 = D_0064D810 + 1))[-1].d = (x);
+static inline s32 row(s32 y) { return PAL_Y(y); }
+#define XY(x, y) PK((x) | ((s64)row(y) << 20))
+#else
+#define XY(x, y) PK(((s64)(y) << 20) | (x))
+#endif
+
+void func_00235D30(s16 num, s16 y) {
+    {
+        s32 t3_ = 0xFFFF0003;
+        func_00176040(0x7400000000008000LL, 0x5555D10, t3_, 0);
+    }
+    PK(2)
+    PK(0x40000000)
+    XY(0x7240, y + 0x700)
+    XY(0x8DC0, y + 0x700)
+    XY(0x8DC0, y + 0x727)
+    XY(0x7240, y + 0x727)
+    XY(0x7240, y + 0x700)
+    func_001760A0();
+    func_00234340(num, 0x2C, y + 4, 0, 0);
 }

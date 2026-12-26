@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -19,8 +20,8 @@ void func_001C3310(void) {
     p = D_0116A564;
     x0 = D_011699F8 * 16 - -D_0116A568;
     x1 = D_011699FA * 16 - -D_0116A568;
-    y0 = (D_011699FC[D_01169A0E] + 1) * 16 - -D_0116A56C;
-    y1 = (D_01169A04[D_01169A0E] + 1) * 16 - -D_0116A56C;
+    y0 = PAL((D_011699FC[D_01169A0E] + 1) * 16 - -D_0116A56C, D_0116A56C + (PAL_Y(D_011699FC[D_01169A0E]) + 1) * 16);
+    y1 = PAL((D_01169A04[D_01169A0E] + 1) * 16 - -D_0116A56C, D_0116A56C + (PAL_Y(D_01169A04[D_01169A0E]) + 1) * 16);
     z = D_0116A570;
     func_001C18F0();
     if (D_0116A560 > 0.5f) {

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -8,7 +9,7 @@ typedef int s32; typedef float f32; static inline f32 b2f(register s32 i) { regi
 
 typedef union { u64 d; f64 f; } PkU; extern u64 *D_0064D810;
 #define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
-#define XY(X, Y) PK((u64)(s64)((X) + 0x7FFF + 1) | ((u64)(s64)((Y) + 0x7FFF + 1) << 16) | 0xFFFD00000000LL)
+#define XY(X, Y) PK((u64)(s64)((X) + 0x7FFF + 1) | ((u64)(s64)(PAL(Y, (Y) * 512 / 448) + 0x7FFF + 1) << 16) | 0xFFFD00000000LL)
 #define PK0 { PkU *p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = 0; }
 #define UV(U, V) if (uvset) { PK((u64)(U) | ((u64)(V) << 16)) } else { PK((u64)(U) | ((u64)(V) << 32)) }
 #define TEST PK((u64)pic->x35 | ((u64)pic->x36 << 1) | ((u64)pic->x37 << 4) | ((u64)pic->x38 << 12) | ((u64)pic->x39 << 14) | ((u64)pic->x3A << 15) | ((u64)pic->x3B << 16) | ((u64)pic->x3C << 17)) PK(0x47)
