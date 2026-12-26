@@ -5,10 +5,12 @@
 ![Overlays: functions](progress/overlay-functions-3df0392e.svg)
 ![Total: functions](progress/total-functions-a5d7bf9f.svg)
 ![Total: code bytes](progress/total-code-0c180c75.svg)
+![Director's Cut: functions](progress/pal-functions-f3142b56.svg)
 
 Main executable (SLUS_202.28): **5448 / 5448 functions (100.0%)**, 0x1bbb00 / 0x1bbb00 bytes of code (100.0%).
-Of these, 4783 are written in C and 665 are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).
+Of these, 4783 are written in C and 665 are `asm` blocks (assembly transcribed from the original; most use VU0, MMI, 128-bit or kernel instructions).
 Overlays: 60 files, 718 functions, 718 matched (100.0%); `tools/link_overlay.py --all` proves them.
+PAL Director's Cut (SLES_511.56), same source: 5448 / 5448 main functions and 718 / 718 overlay functions; `make pal` proves them.
 
 ## By function size
 

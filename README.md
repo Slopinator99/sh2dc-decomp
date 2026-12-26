@@ -40,6 +40,7 @@ supporting them may be looked at; until then, issues and requests about them are
 ![Overlays: functions](docs/progress/overlay-functions-3df0392e.svg)
 ![Total: functions](docs/progress/total-functions-a5d7bf9f.svg)
 ![Total: code bytes](docs/progress/total-code-0c180c75.svg)
+![Director's Cut: functions](docs/progress/pal-functions-f3142b56.svg)
 
 The two **Total** gauges count the main executable and all overlays together.
 
