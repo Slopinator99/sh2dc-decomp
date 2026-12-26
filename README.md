@@ -35,11 +35,11 @@ supporting them may be looked at; until then, issues and requests about them are
 
 ## Progress
 
-![Main: functions](docs/progress/main-functions-dca5bb4f.svg)
-![Main: code bytes](docs/progress/main-code-28a03a13.svg)
+![Main: functions](docs/progress/main-functions-230836e0.svg)
+![Main: code bytes](docs/progress/main-code-271a7cc3.svg)
 ![Overlays: functions](docs/progress/overlay-functions-3df0392e.svg)
-![Total: functions](docs/progress/total-functions-0118359b.svg)
-![Total: code bytes](docs/progress/total-code-bcd65183.svg)
+![Total: functions](docs/progress/total-functions-6bcfbac7.svg)
+![Total: code bytes](docs/progress/total-code-a5a29c15.svg)
 
 The two **Total** gauges count the main executable and all overlays together.
 
@@ -140,6 +140,8 @@ This project builds on the work of the decompilation community. Thanks to:
   the C code, and, in C files written by m2c with the generated types header, the struct/union/enum definitions and
   prototypes those functions use (`tools/trim_ctx.py` keeps only what each file needs). The full generated header and
   everything else from the dumps stay in the git-ignored `build/`
+- [newlib](https://sourceware.org/newlib/) (r5900 string functions by Jeff Johnston, Cygnus Solutions), identified through
+  [ps2toolchain](https://github.com/ps2dev/ps2toolchain)
 - [sh23ds](https://github.com/ankushKun/sh23ds), whose research notes pointed to those dumps
 
 Please open an issue if a credit is missing.
