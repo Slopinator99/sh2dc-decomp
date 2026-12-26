@@ -189,12 +189,23 @@ class Overlay:
         report = []
         asm = (ROOT / f"asm/ntsc-u/overlays/{self.name}/text.s").read_text()
         funcs = [int(x, 16) for x in re.findall(r"^nonmatching func_([0-9A-F]{8})", asm, re.M)]
+        sizes = L.us_sizes(ROOT / f"asm/ntsc-u/overlays/{self.name}/text.s")
         ends = funcs[1:] + [self.base + HEADER + self.text]
-        good = 0
-        for s, e in zip(funcs, ends):
-            p, q = self.move(s) - self.pbase, self.move(e) - self.pbase
+        good = good_bytes = total_bytes = 0
+        slots = [(s, self.move(s), self.move(e), e - s, sizes[s]) for s, e in zip(funcs, ends)]
+        # functions only the Director's Cut has sit in the slot of the NTSC-U function before them: split it
+        for c in sorted((ROOT / "src/overlays" / self.name).glob("func_PAL_*.c")):
+            a = int(c.stem[-8:], 16)
+            k = next(k for k, x in enumerate(slots) if x[1] < a < x[2])
+            s, p, q, slot, size = slots[k]
+            slots[k:k + 1] = [(s, p, a, slot, size), (a, a, q, 0, 0)]
+        for s, p, q, slot, size in slots:
+            p, q = p - self.pbase, q - self.pbase
+            size = L.code_size(self.pal[p:q], slot, size)
+            total_bytes += size
             if built[p:q] == self.pal[p:q]:
                 good += 1
+                good_bytes += size
             else:
                 n = sum(built[k:k + 4] != self.pal[k:k + 4] for k in range(p, q, 4))
                 report.append(f"{self.name} {s:08X} {n} of {(q - p) // 4} words")
@@ -210,14 +221,14 @@ class Overlay:
             if not seen[k] and self.pal[k:k + 4] != bytes(4):
                 report.append(f"{self.name} {self.pbase + k:08X} is not in any object")
                 break
-        return good, len(funcs), report
+        return good, len(slots), report, good_bytes, total_bytes
 
 
 def one(name):
     try:
         return Overlay(name).check()
     except (SystemExit, RuntimeError) as e:
-        return 0, 0, [f"{name}: {str(e)[-300:]}"]
+        return 0, 0, [f"{name}: {str(e)[-300:]}"], 0, 0
 
 
 def main():
@@ -231,7 +242,8 @@ def main():
     (PAL / "report.txt").write_text("\n".join(report) + "\n")
     good, total = sum(x[0] for x in r), sum(x[1] for x in r)
     if sys.argv[1:] == ["--all"]:
-        (PAL / "summary.json").write_text(json.dumps({"matched": good, "total": total}) + "\n")
+        (PAL / "summary.json").write_text(json.dumps({
+            "matched": good, "total": total, "matched_bytes": sum(x[3] for x in r), "total_bytes": sum(x[4] for x in r)}) + "\n")
     print(f"PAL Director's Cut overlays: {good} of {total} functions match, {sum(not x[2] for x in r)} of {len(names)} "
           "overlays complete (build/pal-dc/overlays/report.txt)")
     return 0 if not report else 1

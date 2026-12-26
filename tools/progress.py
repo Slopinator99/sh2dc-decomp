@@ -39,11 +39,11 @@ def gauge_svg(label, done, total):
     run into the percentage."""
     frac = done / total if total else 0
     pc = f"{100 * frac:.2f}%"
-    bar_x, bar_w = 170, 180
+    bar_x, bar_w = 190, 180
     pc_end = bar_x + bar_w + 70            # "100.00%" in bold 12px fits in ~60px
     counts = f"{done:,} / {total:,}"
     # one width for every gauge so they line up; grows only if the counts ever need more (~6.5px a character at 10px)
-    w = max(590, pc_end + 14 + int(len(counts) * 6.5) + 10)
+    w = max(610, pc_end + 14 + int(len(counts) * 6.5) + 10)
     fill = max(bar_w * frac, 2 if done else 0)
     font = 'font-family="Verdana,DejaVu Sans,sans-serif"'
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="28" role="img" aria-label="{label}: {pc}">
@@ -63,7 +63,7 @@ def bar(done, total, width=40):
     return "[" + "#" * n + "-" * (width - n) + "]"
 
 
-def short(m_n, tot_n, m_b, tot_b, ov_done, ov_funcs):
+def short(m_n, tot_n, m_b, tot_b, ov_done, ov_funcs, pal):
     """Compact view for a terminal: `python tools/progress.py --short` (add --watch N to refresh every N seconds)."""
     all_done, all_total = m_n + ov_done, tot_n + ov_funcs
     print("Silent Hill 2 (NTSC-U) decompilation")
@@ -71,6 +71,10 @@ def short(m_n, tot_n, m_b, tot_b, ov_done, ov_funcs):
     print(f"  main code bytes {bar(m_b, tot_b)} {pct(m_b, tot_b)}  {m_b:#x}/{tot_b:#x}")
     print(f"  overlays        {bar(ov_done, ov_funcs)} {pct(ov_done, ov_funcs)}  {ov_done}/{ov_funcs}")
     print(f"  everything      {bar(all_done, all_total)} {pct(all_done, all_total)}  {all_done}/{all_total}")
+    if pal:
+        print("PAL Director's Cut (result of the last `make pal`)")
+        for label, p in zip(("main functions ", "overlays       "), pal):
+            print(f"  {label} {bar(p['matched'], p['total'])} {pct(p['matched'], p['total'])}  {p['matched']}/{p['total']}")
 
 
 def main():
@@ -112,23 +116,39 @@ def main():
         ov_mb += sum(f[2] for f in ofuncs if f[0] in defined)
         ov_files += 1
 
+    # Director's Cut: written by tools/link_pal.py and tools/link_overlay_pal.py (functions whose bytes are equal)
+    pal = [ROOT / "build/pal-dc" / d / "summary.json" for d in ("link", "overlays")]
+    pal = [json.loads(p.read_text()) for p in pal if p.exists()]
+    if len(pal) != 2 or any("total_bytes" not in p for p in pal):
+        pal = []
+
     if "--short" in sys.argv:
-        short(m_n, tot_n, m_b, tot_b, ov_done, ov_funcs)
+        short(m_n, tot_n, m_b, tot_b, ov_done, ov_funcs, pal)
         return
 
     # gauges: percentages as SVG (for README / the report) and shields.io endpoint JSON
     gdir = ROOT / "docs/progress"
     gdir.mkdir(parents=True, exist_ok=True)
-    gauges = [("main-functions", "Main: functions", m_n, tot_n),
-              ("main-code", "Main: code bytes", m_b, tot_b),
-              ("overlay-functions", "Overlays: functions", ov_done, ov_funcs),
-              ("total-functions", "Total: functions", m_n + ov_done, tot_n + ov_funcs),
-              ("total-code", "Total: code bytes", m_b + ov_mb, tot_b + ov_b)]
-    # Director's Cut: written by tools/link_pal.py and tools/link_overlay_pal.py (functions whose bytes are equal)
-    pal = [ROOT / "build/pal-dc" / d / "summary.json" for d in ("link", "overlays")]
-    pal = [json.loads(p.read_text()) for p in pal if p.exists()]
-    if len(pal) == 2:
-        gauges.append(("pal-functions", "Director's Cut: functions", sum(p["matched"] for p in pal), sum(p["total"] for p in pal)))
+    # per version: (functions matched, total, bytes matched, total) of the main executable and of the overlays
+    versions = [("", "US", "NTSC-U (SLUS_202.28)", (m_n, tot_n, m_b, tot_b), (ov_done, ov_funcs, ov_mb, ov_b))]
+    if pal:
+        versions.append(("pal-", "PAL", "PAL Director's Cut (SLES_511.56)", *(
+            (p["matched"], p["total"], p["matched_bytes"], p["total_bytes"]) for p in pal)))
+    gauges = []
+    for prefix, tag, _, main_, over in versions:
+        both = tuple(a + b for a, b in zip(main_, over))
+        for key, what, n in (("main", "main", main_), ("overlay", "overlays", over), ("total", "total", both)):
+            gauges.append((f"{prefix}{key}-functions", f"{tag} {what}: functions", n[0], n[1]))
+            gauges.append((f"{prefix}{key}-code", f"{tag} {what}: code bytes", n[2], n[3]))
+    if pal:
+        every = [sum(x) for x in zip(*(n for v in versions for n in v[3:]))]
+        gauges.append(("all-functions", "All versions: functions", every[0], every[1]))
+        gauges.append(("all-code", "All versions: code bytes", every[2], every[3]))
+    # how much of the matched NTSC-U code is real C rather than assembly in an `asm` block
+    ov_asm = sum(1 for p in (ROOT / "src/overlays").glob("*/func_[0-9A-F]*.c")
+                 if re.search(r"^asm void ", p.read_text(errors="replace"), re.M))
+    a_n = len(asm_blocks & {f[0] for f in funcs})
+    gauges.append(("written-in-c", "Written in C: functions", m_n - a_n + ov_done - ov_asm, tot_n + ov_funcs))
     versioned = {}
     for key, label, done, total in gauges:
         svg = gauge_svg(label, done, total)
@@ -159,15 +179,21 @@ def main():
     lines = ["# Decompilation progress (generated by tools/progress.py)", ""]
     lines += [f"![{label}](progress/{versioned[key]})" for key, label, _, _ in gauges]
     lines.append("")
+    lines += ["| version | part | functions matched | code bytes matched |", "|---|---|---:|---:|"]
+    for _, _, name, main_, over in versions:
+        for part, n in (("main executable", main_), (f"{ov_files} overlays", over)):
+            lines.append(f"| {name} | {part} | {n[0]} / {n[1]} ({pct(n[0], n[1]).strip()}) | "
+                         f"{n[2]:,} / {n[3]:,} ({pct(n[2], n[3]).strip()}) |")
+    lines += ["", "Both versions are built from the same source. For the Director's Cut only the code is compared, not the data.",
+              "The sections below are about the NTSC-U version.", ""]
     lines.append(f"Main executable (SLUS_202.28): **{m_n} / {tot_n} functions ({pct(m_n, tot_n).strip()})**, "
                  f"{m_b:#x} / {tot_b:#x} bytes of code ({pct(m_b, tot_b).strip()}).")
     if unknown:
         lines.append(f"WARNING: no matching asm function for: {', '.join(sorted(unknown))}")
 
-    a_n = len(asm_blocks & {f[0] for f in funcs})
     lines.append(f"Of these, {m_n - a_n} are written in C and {a_n} are `asm` blocks (assembly transcribed from the original; most use VU0, MMI, 128-bit or kernel instructions).")
-    lines.append(f"Overlays: {ov_files} files, {ov_funcs} functions, {ov_done} matched ({pct(ov_done, ov_funcs).strip()}); `tools/link_overlay.py --all` proves them.")
-    if len(pal) == 2:
+    lines.append(f"Overlays: {ov_files} files, {ov_funcs} functions, {ov_done} matched ({pct(ov_done, ov_funcs).strip()}), {ov_asm} of them `asm` blocks; `tools/link_overlay.py --all` proves them.")
+    if pal:
         lines.append(f"PAL Director's Cut (SLES_511.56), same source: {pal[0]['matched']} / {pal[0]['total']} main functions and "
                      f"{pal[1]['matched']} / {pal[1]['total']} overlay functions; `make pal` proves them.")
     lines.append("")

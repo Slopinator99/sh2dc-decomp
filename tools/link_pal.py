@@ -78,6 +78,25 @@ def functions():
     return [tuple(f) for f in out if f[0]]
 
 
+def us_sizes(*files):
+    """NTSC-U start -> code size without the padding after it, from the splat asm (as tools/progress.py counts it)"""
+    return {int(m.group(1), 16): int(m.group(2), 16) for f in files for m in re.finditer(
+        r"^nonmatching func_([0-9A-Fa-f]{8}), (0x[0-9A-Fa-f]+)", f.read_text(errors="replace"), re.M)}
+
+
+def code_size(code, us_slot, us_size):
+    """Size of a Director's Cut function without the padding after it. `code` is its slot (up to the next function),
+    us_slot and us_size are the NTSC-U slot and code sizes: a slot of the same length has the same padding."""
+    if len(code) == us_slot:
+        return us_size
+    n = len(code)
+    while n >= 4 and code[n - 4:n] == bytes(4):
+        n -= 4
+    if code[n - 4:n] == bytes.fromhex("0800e003"):  # jr $ra: its delay slot is a nop
+        n += 4
+    return min(n, len(code)) or us_size
+
+
 WORD = re.compile(r"\.word\s+0x([0-9A-Fa-f]{8})\s*/\*[^*\n]*?(?:%(hi|lo)\(([.\w]+)(?:\s*([+-])\s*(0x[0-9A-Fa-f]+|\d+))?\)|\b(?:jal|j)\s+(\w+))")
 
 
@@ -287,7 +306,13 @@ def main():
             w = w & 0xFFFF0000 | move(0x2B5400) & 0xFFFF
         struct.pack_into("<I", built, move(a) - VRAM, w)
 
-    ok = wrong = 0
+    sizes = us_sizes(ROOT / "asm/ntsc-u/text.s", ROOT / "asm/ntsc-u/text2.s")
+    size_of = {}
+    for s, e in funcs:
+        a = move(s) - VRAM
+        size_of[s] = code_size(rom[a:a + (e - s if s >= US_TEXT_END else move(e) - move(s))], e - s, sizes[s])
+
+    ok = wrong = ok_bytes = 0
     left = {f[0] for f in skipped}
     report = []
     of_variant = {s for _, _, l in variants.values() for s in l}
@@ -295,6 +320,7 @@ def main():
         p = move(s) - VRAM
         if built[p:p + size] == rom[p:p + size]:
             ok += len(l)
+            ok_bytes += sum(size_of[x] for x in l)
         else:
             wrong += len(l)
             n = sum(built[p + k:p + k + 4] != rom[p + k:p + k + 4] for k in range(0, size, 4))
@@ -305,12 +331,14 @@ def main():
         p = move(s) - VRAM
         if built[p:p + e - s] == rom[p:p + e - s]:
             ok += 1
+            ok_bytes += size_of[s]
         else:
             wrong += 1
             n = sum(built[p + k:p + k + 4] != rom[p + k:p + k + 4] for k in range(0, e - s, 4))
             report.append(f"{s:08X} {n} of {(e - s) // 4} words")
     (OUT / "report.txt").write_text("\n".join(report + [f"{s:08X} not linked" for s in sorted(left)]) + "\n")
-    (OUT / "summary.json").write_text(json.dumps({"matched": ok, "total": len(funcs)}) + "\n")
+    (OUT / "summary.json").write_text(json.dumps({
+        "matched": ok, "total": len(funcs), "matched_bytes": ok_bytes, "total_bytes": sum(size_of.values())}) + "\n")
     print(f"PAL Director's Cut: {ok} functions match, {wrong} differ, {len(left)} not linked (build/pal-dc/link/report.txt)")
     return 0 if ok == len(funcs) and bytes(built) == rom else 1
 
