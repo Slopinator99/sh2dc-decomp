@@ -2887,7 +2887,9 @@ Eight more one-file clusters. Each caller only matches with its helpers static a
   argument first, so `(dst, src)` gives the wrong address order. The asm needs `.set noreorder`, otherwise the
   `addiu` is folded into the `lq`/`sq` offsets.
 
-## The PAL Director's Cut build (2026-12-26): 5448 main and 718 overlay functions
+## The PAL Director's Cut build (2026-12-26): 5448 main and 719 overlay functions
+
+(718 shared with NTSC-U plus `gx_xmy` `func_PAL_01F26000`, which only this version has.)
 
 `make pal` links the Director's Cut (`SLES_511.56`) from the same source as the NTSC-U version and compares every
 function with the original.

@@ -31,8 +31,11 @@ An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2
 | Main executable, functions | 5,448 / 5,448 | 100% |
 | Main executable, code bytes | 0x1BBB00 / 0x1BBB00 | 100% |
 | Overlays (60 files), functions | 718 / 718 | 100% |
+| Overlays, code bytes | 320,916 / 320,916 | 100% |
 | PAL Director's Cut, main functions | 5,448 / 5,448 | 100% |
-| PAL Director's Cut, overlay functions | 718 / 718 | 100% |
+| PAL Director's Cut, main code bytes | 1,819,952 / 1,819,952 | 100% |
+| PAL Director's Cut, overlay functions | 719 / 719 | 100% |
+| PAL Director's Cut, overlay code bytes | 320,336 / 320,336 | 100% |
 
 Of the main matches, 4,783 are C and 665 are `asm` blocks. The asm blocks are assembly transcribed from the
 original, not decompiled C. Most use VU0, MMI, 128-bit or kernel instructions, and some of those were certainly assembly

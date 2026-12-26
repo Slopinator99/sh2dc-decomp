@@ -14,7 +14,7 @@ Two PS2 releases are used. Both contain *Born From a Wish*.
 | Version | Disc | Serial (main executable) | Role |
 |---|---|---|---|
 | PS2 NTSC-U, disc version 2.01 | NTSC | `SLUS_202.28` | **target**: the build must match this byte for byte |
-| PS2 PAL **Director's Cut**, disc version 1.02 | PAL | `SLES_511.56` | **reference**: compared function by function to confirm structure, names and data layouts; not built |
+| PS2 PAL **Director's Cut**, disc version 1.02 | PAL | `SLES_511.56` | **second build**: the same source also matches its code byte for byte (`make pal`) |
 
 Executable hashes and sizes are in [`config/versions.yaml`](config/versions.yaml), so you can check that your dumps are
 the same ones.
@@ -35,21 +35,41 @@ supporting them may be looked at; until then, issues and requests about them are
 
 ## Progress
 
-![Main: functions](docs/progress/main-functions-b9017f86.svg)
-![Main: code bytes](docs/progress/main-code-1aeac9cc.svg)
-![Overlays: functions](docs/progress/overlay-functions-3df0392e.svg)
-![Total: functions](docs/progress/total-functions-a5d7bf9f.svg)
-![Total: code bytes](docs/progress/total-code-0c180c75.svg)
-![Director's Cut: functions](docs/progress/pal-functions-f3142b56.svg)
+### All versions
 
-The two **Total** gauges count the main executable and all overlays together.
+![All versions: functions](docs/progress/all-functions-6ae84b7b.svg)
+![All versions: code bytes](docs/progress/all-code-c7290de4.svg)
+![Written in C: functions](docs/progress/written-in-c-ac219e86.svg)
+
+### PS2 NTSC-U 2.01 (`SLUS_202.28`)
+
+![US main: functions](docs/progress/main-functions-aa9b7916.svg)
+![US main: code bytes](docs/progress/main-code-fc29d3c9.svg)
+![US overlays: functions](docs/progress/overlay-functions-705e063c.svg)
+![US overlays: code bytes](docs/progress/overlay-code-fca99256.svg)
+![US total: functions](docs/progress/total-functions-7e33c6e6.svg)
+![US total: code bytes](docs/progress/total-code-33844544.svg)
+
+### PS2 PAL Director's Cut 1.02 (`SLES_511.56`)
+
+![PAL main: functions](docs/progress/pal-main-functions-6d117b1d.svg)
+![PAL main: code bytes](docs/progress/pal-main-code-a3ff2cda.svg)
+![PAL overlays: functions](docs/progress/pal-overlay-functions-8747fcbd.svg)
+![PAL overlays: code bytes](docs/progress/pal-overlay-code-e616e78a.svg)
+![PAL total: functions](docs/progress/pal-total-functions-0acb64f8.svg)
+![PAL total: code bytes](docs/progress/pal-total-code-94514094.svg)
+
+**Main** is the main executable, **overlays** are the 60 `GX`/`GY`/`GZ` `.BIN` files the game loads per area, and
+**total** is both together.
 
 - **Matched** means the compiled function is byte-identical to the original. `make link` relinks the whole main
   executable from the matched C plus the remaining assembly and compares it with the original, so a match is checked
   in place, not only in isolation.
-- The function count is ahead of the byte count because small functions are matched first; the large, float- and
-  vector-heavy functions are still in progress.
-- Overlays are the `GX`/`GY`/`GZ` `.BIN` files the game loads per area (60 of them).
+- Both versions are built from the same source. `make pal` builds the Director's Cut and compares every function with
+  its own executable and overlays. Only its code is compared so far, not its data. It has one overlay function more
+  than the NTSC-U version.
+- **Written in C** counts each function of the shared source once. The rest match as `asm` blocks: assembly transcribed
+  from the original, most of it using PS2-only instructions.
 - Details: [`docs/progress-report.md`](docs/progress-report.md) (regenerate with `make report`). Working notes and
   lessons: [`docs/progress.md`](docs/progress.md), [`docs/handmatch-plan.md`](docs/handmatch-plan.md),
   [`docs/roadmap.md`](docs/roadmap.md).
@@ -82,7 +102,7 @@ newer). x86_64 only.
 
 1. **Add your discs.** Put the NTSC-U executable at `rom/ntsc-u/SLUS_202.28`. For the overlays, extract the disc files
    into `rom/ntsc-u/disc/` (see `tools/extract_disc_files.py`). The PAL Director's Cut executable goes in `rom/pal-dc/`;
-   it is only needed for comparison work.
+   its disc files go in `rom/pal-dc/disc/`. They are only needed for `make pal`.
 2. **Download the toolchain** (no root needed; everything goes into `tools/`):
    ```sh
    make setup
@@ -103,6 +123,7 @@ newer). x86_64 only.
    ```sh
    make test-cc   # proves the compiler runs
    make link      # builds src/main and relinks the whole executable; reports a match or the first difference
+   make pal       # optional: builds the Director's Cut and compares it
    make report    # updates the progress numbers
    ```
 
