@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Matching decompilation of Silent Hill 2 (PS2, NTSC-U, SLUS_202.28). The PAL Director's Cut is a reference version. Read this file first in every session.
+Matching decompilation of Silent Hill 2 (PS2, NTSC-U, SLUS_202.28). The PAL Director's Cut (SLES_511.56) is a second matching build from the same source (`make pal`). Read this file first in every session.
 
 ## Goal
 
@@ -30,7 +30,7 @@ docs/progress.md       progress notes and findings
 build/                 outputs (git-ignored)
 ```
 
-Versions: `ntsc-u` (target) and `pal-dc` (reference). Names are defined in `config/versions.yaml`.
+Versions: `ntsc-u` (main target) and `pal-dc` (second build). Names are defined in `config/versions.yaml`.
 
 ## Workflow
 
@@ -38,7 +38,7 @@ Versions: `ntsc-u` (target) and `pal-dc` (reference). Names are defined in `conf
 2. Split the NTSC-U executable into code/data segments (splat is the expected tool) and generate asm per function.
 3. Work function by function:
    - Decompile, compile, diff against the NTSC-U original, iterate.
-   - Use the PAL Director's Cut binary as a second opinion: find the counterpart function (similar byte patterns and call structure) to confirm structure, names and data layouts. It is a reference, not a build target.
+   - Keep the PAL Director's Cut matching too (`make pal`). Both versions share one source: code that differs goes behind `VERSION_PAL` (`include/version.h`), and symbols keep their NTSC-U names. The NTSC-U build comes first.
 4. Record differences between the two versions in `docs/progress.md`, especially anything tied to *Born From a Wish*.
 5. Keep commits small: one function or one tooling change.
 

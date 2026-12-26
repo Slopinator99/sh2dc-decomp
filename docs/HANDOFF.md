@@ -6,7 +6,7 @@ Written 2026-11-15. A summary for whoever takes the project over. The detailed s
 ## What this is
 
 An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2**. The target is the NTSC-U release
-(`SLUS_202.28`, v2.01). The PAL Director's Cut (`SLES_511.56`) is a reference version only.
+(`SLUS_202.28`, v2.01). The PAL Director's Cut (`SLES_511.56`) builds from the same source and matches too.
 
 - **Matching decomp:** each function is rewritten in C until the original compiler turns it into byte-identical
   machine code. `make link` rebuilds the whole executable segment and checks it against the original.
@@ -31,9 +31,12 @@ An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2
 | Main executable, functions | 5,448 / 5,448 | 100% |
 | Main executable, code bytes | 0x1BBB00 / 0x1BBB00 | 100% |
 | Overlays (60 files), functions | 718 / 718 | 100% |
+| PAL Director's Cut, main functions | 5,448 / 5,448 | 100% |
+| PAL Director's Cut, overlay functions | 718 / 718 | 100% |
 
-Of the main matches, 4,783 are C and 665 are `asm` blocks. The asm blocks cover code that was hand-written assembly
-in the original (VU0, MMI, 128-bit moves). No function is left: the game code and the
+Of the main matches, 4,783 are C and 665 are `asm` blocks. The asm blocks are assembly transcribed from the
+original, not decompiled C. Most use VU0, MMI, 128-bit or kernel instructions, and some of those were certainly assembly
+in the original too, but about 80 contain nothing special and may have been ordinary C. A port has to rewrite all of them. No function is left: the game code and the
 Sony library and kernel code linked into the executable all match.
 [`progress-report.md`](progress-report.md) always has the latest numbers; `make tracker` regenerates it.
 
@@ -48,6 +51,7 @@ README.md               overview, AI disclosure, credits
 Makefile                setup / split / build / link / report / diff targets
 config/versions.yaml    versions, serials, hashes
 config/ntsc-u.yaml      splat config for the main executable
+config/pal-dc/          how far each address moved in the Director's Cut
 config/ntsc-u/          overlay configs, symbol_names.txt (real names from the beta debug symbols)
 src/main/<dir>/<file>/  matched C, filed by original source file (e.g. Enemy/en_common/)
 src/main/func_*.c       matched C with no known source file
@@ -82,6 +86,7 @@ build/                  outputs and scratch (git-ignored, see the warning below)
 3. `make split` generates `asm/ntsc-u/`. `make overlays` splits the overlays.
 4. `make link` should print `OK: linked segment is byte-identical to the original`. It takes about 80 seconds.
    `tools/link_overlay.py --all` checks the overlays.
+5. `make pal` builds the PAL Director's Cut and compares it with `rom/pal-dc/SLES_511.56` and `rom/pal-dc/disc/`.
 
 ## Day-to-day workflow
 
@@ -100,6 +105,7 @@ Don't install files while `make link` or `tools/auto_round.py` is running.
 | Tool | Purpose |
 |---|---|
 | `tools/link.py`, `tools/link_overlay.py` | link and byte-compare (main / overlays) |
+| `tools/link_pal.py`, `tools/link_overlay_pal.py` | the same for the PAL Director's Cut; see "The PAL Director's Cut build" in `progress.md` |
 | `tools/progress.py`, `tools/areas.py` | progress numbers, overall and by milestone |
 | `tools/m2c_batch.py`, `tools/rewrite_parked.py` | automatic m2c drafts plus known rewrites |
 | `tools/perm_batch.py`, `tools/permute.py` | permuter runs and the compile/compare core |
@@ -141,7 +147,8 @@ across with the repo, or move the useful scripts into `tools/` and commit them.
    with machine-translated stand-ins for the rest.
 2. **C-defined data:** strings, `.data` and `.sdata` still come from asm. They are needed before a port can drop the
    asm.
-3. **PAL Director's Cut splat config:** planned as a cross-reference, not done yet.
+3. **PAL Director's Cut data:** its code is proven, its data is not (strings and tables are not compared one by one).
+   There is no splat config for it.
 4. **Born From a Wish:** reported to be present in both versions, but not yet confirmed in the files.
 5. **Publishing:** whether and how anything leaves the local machine (legal question, see above).
 

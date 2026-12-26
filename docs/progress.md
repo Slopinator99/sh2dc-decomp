@@ -1,6 +1,6 @@
 # Progress
 
-Target: NTSC-U (`SLUS_202.28`). Reference: PAL Director's Cut.
+Target: NTSC-U (`SLUS_202.28`). Second build: PAL Director's Cut (`SLES_511.56`, `make pal`).
 
 ## Status
 
@@ -2886,3 +2886,54 @@ Eight more one-file clusters. Each caller only matches with its helpers static a
 - **Copy order:** the 16-byte copies go through t7 in an inline with `(src, dst)` parameters. mwcc evaluates the last
   argument first, so `(dst, src)` gives the wrong address order. The asm needs `.set noreorder`, otherwise the
   `addiu` is folded into the `lq`/`sq` offsets.
+
+## The PAL Director's Cut build (2026-12-26): 5448 main and 718 overlay functions
+
+`make pal` links the Director's Cut (`SLES_511.56`) from the same source as the NTSC-U version and compares every
+function with the original.
+
+- **How it works:** almost all code is the same and only sits at other addresses. `tools/link_pal.py` places the NTSC-U
+  objects at their Director's Cut addresses (`config/pal-dc/shifts.txt`). Files that include `version.h` are compiled a
+  second time with `VERSION_PAL`. `tools/link_overlay_pal.py` does the same for the 60 overlay files
+  (`config/pal-dc/overlay_shifts.txt`).
+- **Names:** symbols keep their NTSC-U names. `D_PAL_<address>` and `func_PAL_<address>` exist only in the Director's
+  Cut and carry its address.
+- **Options:** a `/* PAL CFLAGS: ... */` line gives a file other compiler options in the PAL build.
+- **Not proven:** the data. The link starts from the original file and lays the linked code over it, so a data
+  difference would only show where code points at it.
+
+### What the Director's Cut changes in the code
+
+All shared code is in both versions, so whatever code *Born From a Wish* needs is in both executables. None of the
+differences below is tied to it.
+
+| Area | Change |
+|---|---|
+| Timing | values for 60 pictures per second became values for 50 (`x60` to `x50`, 180 frames to 150) |
+| Picture height | 448 lines became 512: `(y - 0x800) * 8 / 7 + 0x800` in the save menu (00234830, 00234F60, 00235D30, 00236880), the logo (001F03C0), font boxes (001C3310, 001C3540) and pictures (001B8070) |
+| Video mode | PAL mode and display registers (00196140) |
+| Disc check | 001C86F0 looks for serial 51156 instead of 20228 |
+| Options menu | 001F2770 offers languages 1 to 5; Japanese (0) only if the hidden flag `D_011C18AD` is set. 001F2170 sets it when certain buttons are held while the options start. Changing the language reloads the text |
+| Button symbols | 001EE2F0 swaps two button-symbol sequences in messages 0x33 to 0x35 |
+| Save menu | the date goes through 00243EB0, which orders it by language (00235EA0) |
+| Movies | 0027FCB0 drops every sixth picture and has no 8-line offset (also 0027FA00); subtitles scroll faster (00280330, 0026EBD0) |
+| Soft reset | 001A6770 also accepts another button combination, held for 75 frames |
+| Fades | 001F0D00 takes one more argument |
+| Title | 001CB0F0 loads another title file and prints one more debug line |
+
+Changes in the overlays:
+
+| Overlay | Change |
+|---|---|
+| `gx_tww` | 01F28690 sets bit 0x20000 of `0x011377FC` when it starts. 01F2AD00 picks its three values (for 0017C350, 0017C360 and `0x002D6B38`) from a small state (`D_01F2E9D0`) that changes at 960 and 1440 instead of from the position alone at 968 and 1463 |
+| `gx_xmy` | a new function at 01F26000 calls 001F0D00(1, 0) (fade) and 00198A60(0x4A38, 1.0, 0); one entry of the data points at it |
+| `gz_emr`, `gz_erc`, `gz_esu` | the last function has one range up to 2048 instead of four ranges with gaps (30-430, 432-1084, 1133-1645, 1707-2048) |
+
+`gx_tww` sets `D_01F2E9C8` and `D_01F2E9D0` in the NTSC-U version too, but nothing in its overlay reads them.
+
+### Lessons
+
+- **Padding:** when a function grows, the NTSC-U padding after it can land on its last instructions and look like one
+  wrong branch or `jr`. The overlay link now lets code win over padding and reports two objects on the same bytes.
+- **Numbers that look like addresses:** the overlay link moves every hexadecimal number between 0x100000 and the end of
+  the overlay area. Exceptions such as button masks are in `NOT_ADDRESS`; a wrong guess shows up as a difference.

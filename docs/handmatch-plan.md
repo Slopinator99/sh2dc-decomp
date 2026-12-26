@@ -516,8 +516,9 @@ Lessons from the final five:
 
 ### Still open
 
-Nothing: every function of the main executable and the overlays matches. The `asm` blocks are code that was hand-written
-assembly in the original.
+Nothing: every function of the main executable and the overlays matches. The 665 `asm` blocks in
+main are assembly transcribed from the original. Most use VU0, MMI, 128-bit or kernel instructions; about 80 have nothing
+special in them and could still become C.
 
 ### The alarm code at 0x3B09F8 (text2)
 
