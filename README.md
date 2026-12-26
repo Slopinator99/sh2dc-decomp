@@ -10,12 +10,12 @@ This project is not affiliated with, endorsed by, or connected to Konami. Silent
 ## Versions covered
 
 The project covers **every PS2 release of Silent Hill 2**, all built from one shared source. The USA version 2.01 comes
-first; it is the reference the others are compared with. The [Progress](#progress) table lists them.
+first; it is the reference the others are compared with. The [Progress](#progress) section lists them.
 
 - Executable hashes and sizes of the versions we work with are in [`config/versions.yaml`](config/versions.yaml), so you
   can check that your dumps are the same ones.
 - Versions that have not been started have a serial from public listings, to be confirmed from a disc. Reissues
-  (budget lines, for example) only get their own row if their code turns out to differ.
+  (budget lines, for example) only get their own entry if their code turns out to differ.
 - The Xbox, PC and HD Collection versions and the 2024 remake are out of scope.
 
 ## Goals
@@ -33,32 +33,98 @@ matching builds always stay as the verified reference; game data always stays us
 
 ## Progress
 
+The percentages are rough. **Click a version to see its exact numbers.**
+
 <!-- versions -->
-| Version | Serial | Code matched | Code in C | Data |
-|---|---|---:|---:|---|
-| USA, disc version 2.01 | `SLUS_202.28` | 100.0% (6,166 / 6,166 functions) | 87.9% | not started |
-| Europe, *Director's Cut*, disc version 1.02 | `SLES_511.56` | 100.0% (6,167 / 6,167 functions) | 87.9% | not started |
-| Japan, *Saigo no Uta* | SLPM-65098 (listed) | not started | - | - |
-| USA, original 2001 release | SLUS-20228 (listed) | not started | - | - |
-| Europe, original 2001 release | SLES-50382 (listed) | not started | - | - |
-| Japan, original 2001 release | SLPM-65051 (listed) | not started | - | - |
-| Korea | SLKA-25001 (listed) | not started | - | - |
+
+<details>
+<summary><b>USA, disc version 2.01</b>: <code>██████████░░░░░░░░░░</code> about 52%</summary>
+
+Serial: `SLUS_202.28`
+
+| | Main executable | 60 overlays | Total |
+|---|---:|---:|---:|
+| Code matched, functions | 100.0% (5,448 / 5,448) | 100.0% (718 / 718) | 100.0% (6,166 / 6,166) |
+| Code matched, bytes | 100.0% (1,817,344 / 1,817,344) | 100.0% (320,916 / 320,916) | 100.0% (2,138,260 / 2,138,260) |
+| Code in C, functions | 87.7% (4,783 / 5,448) | 89.4% (642 / 718) | 87.9% (5,425 / 6,166) |
+| Code in C, bytes | 87.5% (1,590,924 / 1,817,344) | 94.8% (304,540 / 320,916) | 88.6% (1,895,464 / 2,138,260) |
+| Data in source, bytes | 0.0% (0 / 1,294,984) | 0.0% (0 / 179,456) | 0.0% (0 / 1,474,440) |
+| Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
+
+</details>
+
+<details>
+<summary><b>Europe, Director's Cut, disc version 1.02</b>: <code>██████████░░░░░░░░░░</code> about 52%</summary>
+
+Serial: `SLES_511.56`
+
+| | Main executable | 60 overlays | Total |
+|---|---:|---:|---:|
+| Code matched, functions | 100.0% (5,448 / 5,448) | 100.0% (719 / 719) | 100.0% (6,167 / 6,167) |
+| Code matched, bytes | 100.0% (1,819,952 / 1,819,952) | 100.0% (320,336 / 320,336) | 100.0% (2,140,288 / 2,140,288) |
+| Code in C, functions | 87.7% (4,783 / 5,448) | 89.4% (643 / 719) | 87.9% (5,426 / 6,167) |
+| Code in C, bytes | 87.5% (1,593,500 / 1,819,952) | 94.8% (303,960 / 320,336) | 88.6% (1,897,460 / 2,140,288) |
+| Data in source, bytes | 0.0% (0 / 1,295,048) | 0.0% (0 / 179,456) | 0.0% (0 / 1,474,504) |
+| Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
+
+</details>
+
+<details>
+<summary><b>Japan, Saigo no Uta</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+
+Serial: SLPM-65098 (from public listings, to be confirmed from a disc)
+
+Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
+
+</details>
+
+<details>
+<summary><b>USA, original 2001 release</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+
+Serial: SLUS-20228 (from public listings, to be confirmed from a disc)
+
+Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
+
+</details>
+
+<details>
+<summary><b>Europe, original 2001 release</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+
+Serial: SLES-50382 (from public listings, to be confirmed from a disc)
+
+Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
+
+</details>
+
+<details>
+<summary><b>Japan, original 2001 release</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+
+Serial: SLPM-65051 (from public listings, to be confirmed from a disc)
+
+Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
+
+</details>
+
+<details>
+<summary><b>Korea</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+
+Serial: SLKA-25001 (from public listings, to be confirmed from a disc)
+
+Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
+
+</details>
+
 <!-- /versions -->
 
-The shared source:
-
-![Code in C: functions](docs/progress/c-functions-4102d2ca.svg)
-![Code in C: bytes](docs/progress/c-code-285baefa.svg)
-![Original names: main](docs/progress/names-bf80302d.svg)
-
+- The **rough percentage** is the share of a version's bytes, code and data together, that comes from real C. A version
+  whose code matches completely can still be far from 100%, because its data is not in the source yet.
 - **Code matched** means the compiled function is byte-identical to the original, checked in place: `make link` (USA)
   and `make pal` (Director's Cut) rebuild the main executable and the 60 overlays (`GX`/`GY`/`GZ` `.BIN` files the game
   loads per area) and compare them with the original files.
 - **Code in C** leaves out functions that match only as `asm` blocks. Many of those use PS2-only instructions the
   compiler cannot produce from C, so this number may never reach 100%.
-- **Data** (tables, text, variables) still comes from the original files, so it is not proven for any version yet.
-- **Original names** counts main-executable functions named from the debug symbols of a beta. Those mapped by position
-  are likely, not certain.
+- **Data in source** covers tables, text and variables. They still come from the original files, so none of it is proven.
+- **Original names** come from the debug symbols of a beta. Those mapped by position are likely, not certain.
 - There is no total over all versions: it would count the shared code several times.
 - Details: [`docs/progress-report.md`](docs/progress-report.md) (regenerate with `make report`). Working notes and
   lessons: [`docs/progress.md`](docs/progress.md), [`docs/handmatch-plan.md`](docs/handmatch-plan.md),

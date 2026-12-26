@@ -84,6 +84,11 @@ def us_sizes(*files):
         r"^nonmatching func_([0-9A-Fa-f]{8}), (0x[0-9A-Fa-f]+)", f.read_text(errors="replace"), re.M)}
 
 
+def is_asm(path):
+    """a source file whose function is an `asm` block, not C"""
+    return bool(re.search(r"^asm void ", Path(path).read_text(encoding="utf-8", errors="replace"), re.M))
+
+
 def code_size(code, us_slot, us_size):
     """Size of a Director's Cut function without the padding after it. `code` is its slot (up to the next function),
     us_slot and us_size are the NTSC-U slot and code sizes: a slot of the same length has the same padding."""
@@ -337,8 +342,11 @@ def main():
             n = sum(built[p + k:p + k + 4] != rom[p + k:p + k + 4] for k in range(0, e - s, 4))
             report.append(f"{s:08X} {n} of {(e - s) // 4} words")
     (OUT / "report.txt").write_text("\n".join(report + [f"{s:08X} not linked" for s in sorted(left)]) + "\n")
+    asm = [s for s, _ in funcs if s in source and is_asm(source[s])]
     (OUT / "summary.json").write_text(json.dumps({
-        "matched": ok, "total": len(funcs), "matched_bytes": ok_bytes, "total_bytes": sum(size_of.values())}) + "\n")
+        "matched": ok, "total": len(funcs), "matched_bytes": ok_bytes, "total_bytes": sum(size_of.values()),
+        "asm": len(asm), "asm_bytes": sum(size_of[s] for s in asm),
+        "data_bytes": SIZE - sum(move(e) - move(s) if s < US_TEXT_END else e - s for s, e in funcs)}) + "\n")
     print(f"PAL Director's Cut: {ok} functions match, {wrong} differ, {len(left)} not linked (build/pal-dc/link/report.txt)")
     return 0 if ok == len(funcs) and bytes(built) == rom else 1
 

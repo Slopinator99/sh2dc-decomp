@@ -15,12 +15,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DECL = re.compile(r"^nonmatching (func_[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+)")
-# PS2 versions in the README table. MATCHED follows `versions` in main(); serials of PLANNED are from public listings,
+# PS2 versions in the README list. MATCHED follows `versions` in main(); serials of PLANNED are from public listings,
 # to be confirmed from the discs.
-MATCHED = [("USA, disc version 2.01", "`SLUS_202.28`"), ("Europe, *Director's Cut*, disc version 1.02", "`SLES_511.56`")]
-PLANNED = [("Japan, *Saigo no Uta*", "SLPM-65098 (listed)"), ("USA, original 2001 release", "SLUS-20228 (listed)"),
-           ("Europe, original 2001 release", "SLES-50382 (listed)"), ("Japan, original 2001 release", "SLPM-65051 (listed)"),
-           ("Korea", "SLKA-25001 (listed)")]
+MATCHED = [("USA, disc version 2.01", "`SLUS_202.28`"), ("Europe, Director's Cut, disc version 1.02", "`SLES_511.56`")]
+PLANNED = [("Japan, Saigo no Uta", "SLPM-65098 (from public listings, to be confirmed from a disc)"), ("USA, original 2001 release", "SLUS-20228 (from public listings, to be confirmed from a disc)"),
+           ("Europe, original 2001 release", "SLES-50382 (from public listings, to be confirmed from a disc)"), ("Japan, original 2001 release", "SLPM-65051 (from public listings, to be confirmed from a disc)"),
+           ("Korea", "SLKA-25001 (from public listings, to be confirmed from a disc)")]
 BUCKET = 0x10000  # report granularity in bytes of address space
 
 
@@ -125,7 +125,7 @@ def main():
     # Director's Cut: written by tools/link_pal.py and tools/link_overlay_pal.py (functions whose bytes are equal)
     pal = [ROOT / "build/pal-dc" / d / "summary.json" for d in ("link", "overlays")]
     pal = [json.loads(p.read_text()) for p in pal if p.exists()]
-    if len(pal) != 2 or any("total_bytes" not in p for p in pal):
+    if len(pal) != 2 or any("data_bytes" not in p for p in pal):
         pal = []
 
     if "--short" in sys.argv:
@@ -141,7 +141,7 @@ def main():
         versions.append(("pal-", "PAL", "PAL Director's Cut (SLES_511.56)", *(
             (p["matched"], p["total"], p["matched_bytes"], p["total_bytes"]) for p in pal)))
     # The gauges measure the shared source, once: what is real C rather than assembly in an `asm` block, and what has
-    # its original name. How far each version is stands in the table; there is no total over versions, as it would count
+    # its original name. How far each version is stands in its own entry; there is no total over versions, as it would count
     # the shared code several times and drop whenever a version is added.
     ov_asm = ov_asm_b = 0
     for p in sorted((asm / "overlays").glob("*/text.s")):
@@ -158,13 +158,45 @@ def main():
               ("c-code", "Code in C: bytes", m_b - a_b + ov_mb - ov_asm_b, tot_b + ov_b),
               ("names", "Original names: main", named, tot_n)]
 
-    # one row per version, for the README and the report
-    table = ["| Version | Serial | Code matched | Code in C | Data |", "|---|---|---:|---:|---|"]
-    for (prefix, _, _, main_, over), (title, serial) in zip(versions, MATCHED):
-        done, total = main_[0] + over[0], main_[1] + over[1]
-        table.append(f"| {title} | {serial} | {pct(done, total).strip()} ({done:,} / {total:,} functions) | "
-                     f"{pct(done - a_n - ov_asm, total).strip()} | not started |")
-    table += [f"| {title} | {serial} | not started | - | - |" for title, serial in PLANNED]
+    # One line per version for the README, which opens to show the exact numbers. The rough percentage is the share of the
+    # version's bytes, code and data together, that comes from real C; the data all still comes from the original files.
+    import link_pal
+    data = [link_pal.US_FILE_END - link_pal.VRAM - sum(e - s for s, e in link_pal.functions()), 0]
+    for cfg in (ROOT / "config/ntsc-u/overlays").glob("g[xyz]_*.yaml"):
+        d = (ROOT / re.search(r"target_path: (\S+)", cfg.read_text()).group(1)).read_bytes()
+        data[1] += len(d) - 0x40 - int.from_bytes(d[12:16], "little")  # file, header, code
+    asm_part = [(a_n, a_b), (ov_asm, ov_asm_b)]
+    detail = [list(zip((main_, over), asm_part, data)) for _, _, _, main_, over in versions[:1]]
+    if pal:
+        detail.append(list(zip(versions[1][3:], [(p["asm"], p["asm_bytes"]) for p in pal], [p["data_bytes"] for p in pal])))
+
+    def share_of(n, m):
+        return f"{pct(n, m).strip()} ({n:,} / {m:,})"
+
+    blocks, shares = [], []
+
+    def block(title, share, body):
+        filled, label = round(share / 5), f"about {share}%" if share else "not started"
+        shares.append((title, label))
+        blocks.append(f"<details>\n<summary><b>{title}</b>: <code>{'█' * filled}{'░' * (20 - filled)}</code> {label}"
+                      f"</summary>\n\n" + "\n".join(body) + "\n\n</details>\n")
+
+    for parts, (title, serial) in zip(detail, MATCHED):
+        both = [tuple(map(sum, zip(*x))) if isinstance(x[0], tuple) else sum(x) for x in zip(*parts)]
+        rows = [("Code matched, functions", [share_of(n[0], n[1]) for n, _, _ in (*parts, both)]),
+                ("Code matched, bytes", [share_of(n[2], n[3]) for n, _, _ in (*parts, both)]),
+                ("Code in C, functions", [share_of(n[0] - a[0], n[1]) for n, a, _ in (*parts, both)]),
+                ("Code in C, bytes", [share_of(n[2] - a[1], n[3]) for n, a, _ in (*parts, both)]),
+                ("Data in source, bytes", [share_of(0, d) for _, _, d in (*parts, both)]),
+                ("Functions with their original name", [share_of(named, tot_n), "not counted", "-"])]
+        n, a, d = both
+        block(title, round(100 * (n[2] - a[1]) / (n[3] + d)),
+              [f"Serial: {serial}", "", f"| | Main executable | {ov_files} overlays | Total |", "|---|---:|---:|---:|"]
+              + [f"| {what} | {' | '.join(cells)} |" for what, cells in rows])
+    for title, serial in PLANNED:
+        block(title, 0, [f"Serial: {serial}", "", "Not started: no disc dump to compare with yet. Code it shares with the "
+                         "versions above will count once it is proven against this version's own files."])
+
     versioned = {}
     for key, label, done, total in gauges:
         svg = gauge_svg(label, done, total)
@@ -192,13 +224,14 @@ def main():
                           f"(docs/progress/{name})", text)
         if len(versions) == len(MATCHED):  # without the Director's Cut files its row stays as it was
             text = re.sub(r"(<!-- versions -->\n).*?(<!-- /versions -->)",
-                          lambda m: m.group(1) + "\n".join(table) + "\n" + m.group(2), text, flags=re.S)
+                          lambda m: m.group(1) + "\n" + "\n".join(blocks) + "\n" + m.group(2), text, flags=re.S)
         readme.write_text(text, encoding="utf-8")
 
     lines = ["# Decompilation progress (generated by tools/progress.py)", ""]
     lines += [f"![{label}](progress/{versioned[key]})" for key, label, _, _ in gauges]
     lines.append("")
-    lines += table + ["", "## Matched code in detail", ""]
+    lines += ["Share of each version's bytes (code and data) that comes from real C:", ""]
+    lines += [f"- {title}: {label}" for title, label in shares] + ["", "## Matched code in detail", ""]
     lines += ["| version | part | functions matched | code bytes matched |", "|---|---|---:|---:|"]
     for _, _, name, main_, over in versions:
         for part, n in (("main executable", main_), (f"{ov_files} overlays", over)):

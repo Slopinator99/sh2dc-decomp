@@ -191,7 +191,7 @@ class Overlay:
         funcs = [int(x, 16) for x in re.findall(r"^nonmatching func_([0-9A-F]{8})", asm, re.M)]
         sizes = L.us_sizes(ROOT / f"asm/ntsc-u/overlays/{self.name}/text.s")
         ends = funcs[1:] + [self.base + HEADER + self.text]
-        good = good_bytes = total_bytes = 0
+        good = good_bytes = total_bytes = asm_n = asm_bytes = 0
         slots = [(s, self.move(s), self.move(e), e - s, sizes[s]) for s, e in zip(funcs, ends)]
         # functions only the Director's Cut has sit in the slot of the NTSC-U function before them: split it
         for c in sorted((ROOT / "src/overlays" / self.name).glob("func_PAL_*.c")):
@@ -203,6 +203,10 @@ class Overlay:
             p, q = p - self.pbase, q - self.pbase
             size = L.code_size(self.pal[p:q], slot, size)
             total_bytes += size
+            c = ROOT / f"src/overlays/{self.name}/func_{s:08X}.c"
+            if c.exists() and L.is_asm(c):
+                asm_n += 1
+                asm_bytes += size
             if built[p:q] == self.pal[p:q]:
                 good += 1
                 good_bytes += size
@@ -221,14 +225,14 @@ class Overlay:
             if not seen[k] and self.pal[k:k + 4] != bytes(4):
                 report.append(f"{self.name} {self.pbase + k:08X} is not in any object")
                 break
-        return good, len(slots), report, good_bytes, total_bytes
+        return good, len(slots), report, good_bytes, total_bytes, asm_n, asm_bytes, len(self.pal) - HEADER - self.ptext
 
 
 def one(name):
     try:
         return Overlay(name).check()
     except (SystemExit, RuntimeError) as e:
-        return 0, 0, [f"{name}: {str(e)[-300:]}"], 0, 0
+        return 0, 0, [f"{name}: {str(e)[-300:]}"], 0, 0, 0, 0, 0
 
 
 def main():
@@ -243,7 +247,8 @@ def main():
     good, total = sum(x[0] for x in r), sum(x[1] for x in r)
     if sys.argv[1:] == ["--all"]:
         (PAL / "summary.json").write_text(json.dumps({
-            "matched": good, "total": total, "matched_bytes": sum(x[3] for x in r), "total_bytes": sum(x[4] for x in r)}) + "\n")
+            "matched": good, "total": total, **{k: sum(x[n] for x in r) for n, k in enumerate(
+                ("matched_bytes", "total_bytes", "asm", "asm_bytes", "data_bytes"), 3)}}) + "\n")
     print(f"PAL Director's Cut overlays: {good} of {total} functions match, {sum(not x[2] for x in r)} of {len(names)} "
           "overlays complete (build/pal-dc/overlays/report.txt)")
     return 0 if not report else 1

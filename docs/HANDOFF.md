@@ -40,6 +40,8 @@ Since 2026-12-26 the scope is every PS2 release; the others are planned (`config
 
 This is matching only. Over the shared source, 5,425 of 6,166 functions (87.98%) and 88.65% of the code bytes are real C,
 3,391 of 5,448 main functions have an original name, and data is not proven for any version.
+The README lists each version with a rough percentage (share of its code and data bytes that comes from real C, about
+52% for both) that opens to show the exact numbers.
 
 Of the main matches, 4,783 are C and 665 are `asm` blocks. The asm blocks are assembly transcribed from the
 original, not decompiled C. Most use VU0, MMI, 128-bit or kernel instructions, and some of those were certainly assembly

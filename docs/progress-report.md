@@ -4,15 +4,15 @@
 ![Code in C: bytes](progress/c-code-285baefa.svg)
 ![Original names: main](progress/names-bf80302d.svg)
 
-| Version | Serial | Code matched | Code in C | Data |
-|---|---|---:|---:|---|
-| USA, disc version 2.01 | `SLUS_202.28` | 100.0% (6,166 / 6,166 functions) | 87.9% | not started |
-| Europe, *Director's Cut*, disc version 1.02 | `SLES_511.56` | 100.0% (6,167 / 6,167 functions) | 87.9% | not started |
-| Japan, *Saigo no Uta* | SLPM-65098 (listed) | not started | - | - |
-| USA, original 2001 release | SLUS-20228 (listed) | not started | - | - |
-| Europe, original 2001 release | SLES-50382 (listed) | not started | - | - |
-| Japan, original 2001 release | SLPM-65051 (listed) | not started | - | - |
-| Korea | SLKA-25001 (listed) | not started | - | - |
+Share of each version's bytes (code and data) that comes from real C:
+
+- USA, disc version 2.01: about 52%
+- Europe, Director's Cut, disc version 1.02: about 52%
+- Japan, Saigo no Uta: not started
+- USA, original 2001 release: not started
+- Europe, original 2001 release: not started
+- Japan, original 2001 release: not started
+- Korea: not started
 
 ## Matched code in detail
 
