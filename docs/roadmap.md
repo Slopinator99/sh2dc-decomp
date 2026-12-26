@@ -8,6 +8,15 @@
 >    differs behind a version define.
 > 2. Alongside: `asm` blocks to C, data in source (proven per version), names, structs and types.
 >
+> **Provide your own:** the project never ships game data, only the means to use what you own. That holds for anything
+> built on top as well: a tool may read or convert files from a user's own disc, and a fix is shipped as a patch, never
+> as a patched game file.
+>
+> **Possible later project, not in scope now: HD Collection, compare and repair.** The HD version is reported to be made
+> from unfinished source (not verified here). The matched PS2 source could show where its game logic, timing and effects
+> differ, so that they can be patched. It would not be a matching decompilation of the HD version. Original voices could
+> only come from a disc the user owns.
+>
 > The rest of this page is the older plan from when the port was the goal; its numbers are out of date.
 
 Status at 2026-11-08:
