@@ -482,6 +482,15 @@ What decided the individual functions:
 - The quick comparison ignores symbol names. When several globals get the same value, check the relocations as well:
   002A5D80 first looked exact with four names swapped.
 
+More from the last ones:
+
+- **`_strtod_r` (0029BB48)** needs the older compiler build 2.9-991111-01 (`--cc01`): it puts the original's `nop`s
+  before far backward branches. Try `--cc01` whenever only `nop`s differ.
+- **Cross-jumping:** gcc merges identical `s = s00; goto ret;` blocks into the *first* one if a conditional branch jumps
+  around the later copy. In strtod, `goto ret0` with the label inside the last block gave the original layout. The switch
+  jump table showed which copy survived, so check the table's targets too.
+- **002B9BA8** only had two calls in the wrong order. The comparison prints a wrong call target as `jal a!=b`.
+
 ### Still open
 
 - **002AC1B0 (2 differ)**: `sw s0,0(s1)` has to come before `sw v1,4(s1)`. Its sibling 002ABFE0 has the same two
@@ -489,8 +498,6 @@ What decided the individual functions:
 - **002B8D00 (11 differ)**: registers only (`x` in a3, `i * 16` in a2, the constant in a0).
 - **002A7678 (24 differ)**: registers only. The display value is
   `M | ((W | (X | H)) | Y)`, with the variables local to each branch.
-- **002B9BA8**: a draft exists, the strict checker rejects it.
-- **0029BB48** (`_strtod_r`): near-match in `src/nonmatching`; `nop`s before two far branches and one branch form differ.
 - **002B3920** (rough draft), **002B4028, 002AABC8** (no draft).
 
 ### The alarm code at 0x3B09F8 (text2)
