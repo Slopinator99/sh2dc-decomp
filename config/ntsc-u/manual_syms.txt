@@ -20,6 +20,7 @@ __umoddi3 = 0x2C0018;
 dpadd = 0x2C0968;
 litodp = 0x2C0FA0;
 dptoli = 0x2C1058;
+__fixdfdi = 0x2BEFC0;
 dptoul = 0x2C10F0;
 dptofp = 0x2C11F8;
 fptodp = 0x2C1DF0;
