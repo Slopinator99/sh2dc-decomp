@@ -498,7 +498,10 @@ More from the last ones:
 - **002B8D00 (11 differ)**: registers only (`x` in a3, `i * 16` in a2, the constant in a0).
 - **002A7678 (24 differ)**: registers only. The display value is
   `M | ((W | (X | H)) | Y)`, with the variables local to each branch.
-- **002B3920** (rough draft), **002B4028, 002AABC8** (no draft).
+- **002AABC8** (a small printf, 31 of 370 differ) and **002B4028** (motion compensation setup, structure right, registers
+  not): near-matches in `src/nonmatching`, found with an evolutionary search over statement orders, types and expression
+  forms, scored once with and once without register names.
+- **002B3920**: rough draft only.
 
 ### The alarm code at 0x3B09F8 (text2)
 
