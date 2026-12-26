@@ -506,11 +506,18 @@ Lessons from the final five:
   them, scored with and without register names. When it gets stuck with every score equal, the missing idea is not in the
   list of choices: read the scheduler dump (`-dS -dR -fsched-verbose-3`) instead of running it longer.
 
+- **Field types decide which stores may be reordered.** The last function, 002B4028 (motion compensation setup), stayed
+  about 170 instructions off until the source and destination picture fields were all given the same type, `void *`.
+  With different pointer types the compiler treats the stores as independent and moves them; the draft then fell from 200
+  to 15 wrong instructions at once. A macroblock there is `u8 y[16][16], cb[8][8], cr[8][8]` (0x180 bytes).
+- **Compare values, not register names.** Numbering every computed value (ignoring registers and order) shows whether a
+  draft does the same arithmetic at all. It found a sum added up in a different order that a normal diff hid. After that,
+  count how many instruction pairs are in the wrong order: that number falls steadily where a text diff stays flat.
+
 ### Still open
 
-- **002B4028** (motion compensation setup): structure right, registers and the order of the last stores not. The offsets
-  are array geometry: a macroblock is `u8 y[16][16], cb[8][8], cr[8][8]` (0x180 bytes). Address copies in the original
-  give the order `f0`, `src`, `f1`, `dst` for the final stores.
+Nothing: every function of the main executable and the overlays matches. The `asm` blocks are code that was hand-written
+assembly in the original.
 
 ### The alarm code at 0x3B09F8 (text2)
 
