@@ -491,17 +491,26 @@ More from the last ones:
   jump table showed which copy survived, so check the table's targets too.
 - **002B9BA8** only had two calls in the wrong order. The comparison prints a wrong call target as `jal a!=b`.
 
+Lessons from the final five:
+
+- **Write the simple version first.** The printf core (002AABC8) was 31 off with two pointers and `q = p + 1` everywhere;
+  with one pointer, `switch (*++p)` and a single `p++` at the end it matched. The second register was the compiler's own
+  temporary for `p + 1`.
+- **An argument already in place costs no instruction.** In `sceGsSetDefDispEnv` (002A7678) a value sat in `a1` for no
+  visible reason: it was the second argument of the error message ("... for %d!!").
+- **Macros repeat their arguments.** The division in 002A7678 had to be written inline in every term, not kept in a
+  variable; the compiler merges the copies but schedules them differently.
+- **Pointer parameters** changed the register priority in 002B8D00; the same code with an integer did not match.
+- **`volatile` fields** fix the store order in `sceSifCallRpc` (002AC1B0): the structure is shared with an interrupt handler.
+- **Search method:** describe the function as a set of choices (order, types, forms) and let an evolutionary search pick
+  them, scored with and without register names. When it gets stuck with every score equal, the missing idea is not in the
+  list of choices: read the scheduler dump (`-dS -dR -fsched-verbose-3`) instead of running it longer.
+
 ### Still open
 
-- **002AC1B0 (2 differ)**: `sw s0,0(s1)` has to come before `sw v1,4(s1)`. Its sibling 002ABFE0 has the same two
-  stores and matches. About 50,000 variants tried.
-- **002B8D00 (11 differ)**: registers only (`x` in a3, `i * 16` in a2, the constant in a0).
-- **002A7678 (24 differ)**: registers only. The display value is
-  `M | ((W | (X | H)) | Y)`, with the variables local to each branch.
-- **002AABC8** (a small printf, 31 of 370 differ) and **002B4028** (motion compensation setup, structure right, registers
-  not): near-matches in `src/nonmatching`, found with an evolutionary search over statement orders, types and expression
-  forms, scored once with and once without register names.
-- **002B3920**: rough draft only.
+- **002B4028** (motion compensation setup): structure right, registers and the order of the last stores not. The offsets
+  are array geometry: a macroblock is `u8 y[16][16], cb[8][8], cr[8][8]` (0x180 bytes). Address copies in the original
+  give the order `f0`, `src`, `f1`, `dst` for the final stores.
 
 ### The alarm code at 0x3B09F8 (text2)
 

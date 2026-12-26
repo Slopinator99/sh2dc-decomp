@@ -28,7 +28,8 @@ def functions(path):
 
 
 def pct(a, b):
-    return f"{100 * a / b:5.1f}%" if b else "  n/a"
+    # rounded down, so that only a finished total reads 100.0%
+    return f"{1000 * a // b / 10:5.1f}%" if b else "  n/a"
 
 
 def gauge_svg(label, done, total):
