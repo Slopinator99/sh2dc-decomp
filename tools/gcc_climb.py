@@ -11,7 +11,12 @@ a,T=sys.argv[1],float(sys.argv[2]); random.seed(int(sys.argv[3]) if len(sys.argv
 src=sys.argv[4] if len(sys.argv)>4 else "build/_s/g1/func_%s.c"%a
 D="/tmp/gcl/%s_%s"%(a,sys.argv[3] if len(sys.argv)>3 else 1); os.makedirs(D,exist_ok=True)
 CD=os.path.abspath("tools/ee-gcc/ee-gcc2.9-991111/bin/ee-gcc")
+h0=open(src).readline(); C295=re.search(r"--cc(136|295)",h0)
 t=re.sub(r"^/\*.*?\*/\n","",open(src).read())
+if C295:  # 2.95.x: cc1.exe and as.exe through wibo, on source that is preprocessed once
+    open(D+"/pp.c","w").write(t); t=subprocess.run([CD,"-E","-P",D+"/pp.c"],capture_output=True,text=True).stdout
+    X=os.path.abspath("tools/ee-gcc/"+{"136":"ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3","295":"ee-gcc2.95.2-273a/lib/gcc-lib/ee/2.95.2"}[C295[1]])
+    WB=os.path.abspath("tools/wibo-x86_64")
 # expand macros used in body? keep as is
 i=[m.start() for m in re.finditer(r"^[^\n#]*?\bfunc_%s\([^;{]*\)\s*\{"%a,t,re.M)][-1]
 H,B=t[:i],t[i:]
@@ -55,12 +60,16 @@ def score(p):
         if tg!="equal": s+=max(i2-i1,j2-j1)
     return s*2+abs(len(w)-n)*3+1
 FL=[["-O2","-G0"],["-O2","-G0","-fno-strict-aliasing"]]
-h0=open(src).readline(); F0=1 if "no-strict" in h0 else 0
+if C295: FL=[f+[C295[0]] for f in FL]
+F0=1 if "no-strict" in h0 else 0
 cnt=0
 def ev(st):
     global cnt; cnt+=1
     h,b,f=st; open(D+"/in.c","w").write(h+b)
-    r=subprocess.run([CD,*FL[f],"-w","-c",D+"/in.c","-o",D+"/in.o"],capture_output=True,stdin=subprocess.DEVNULL)
+    if C295:
+        r=subprocess.run([WB,X+"/cc1.exe","-quiet",*FL[f][:-1],"-w","in.c","-o","in.s"],cwd=D,capture_output=True,stdin=subprocess.DEVNULL)
+        if not r.returncode: r=subprocess.run([WB,X+"/as.exe","-O2","-mabi=eabi","in.s","-o","in.o"],cwd=D,capture_output=True,stdin=subprocess.DEVNULL)
+    else: r=subprocess.run([CD,*FL[f],"-w","-c",D+"/in.c","-o",D+"/in.o"],capture_output=True,stdin=subprocess.DEVNULL)
     if r.returncode: return 9999
     try: return score(D+"/in.o")
     except Exception: return 9998

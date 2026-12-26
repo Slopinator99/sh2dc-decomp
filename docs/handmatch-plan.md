@@ -158,6 +158,20 @@ Lessons go in `docs/` and in the memory note as each one is solved.
 - Addresses of local vectors come first when the local is a struct, not `f32 v[4]` (00174FA0).
 - Vector-copy macro: the order in which the inline helper declares its parameters decides which address is computed
   first (00174FA0, 00136B40).
+### libc string functions (memchr, memcmp, memcpy, memmove, memset, strcat, strcmp, strcpy, strlen, strncmp, strncpy)
+
+None of these matches yet. What is known:
+
+- Code shape is the 2.95.x compilers' (`--cc295`): `sq ra`/`sq s0` saves, `lui/ori` for an unsigned -1.
+- The 128-bit steps are single inline asm instructions on 64-bit `long` variables (`lq`, `psubb`, `pnor`, `pand`,
+  `pcpyud`, `pcpyld`, `pcpyh`), because the results go into `or` without the `por` that a 128-to-64-bit conversion adds.
+- memcpy and memmove count with a signed `int` (`li v0,-1`), but compare it unsigned (`n >= 32u`).
+- memcpy's draft differs in register use only: 43 of 44 instructions are there. strcat's loops are right.
+- What no local build (2.9-990721, 2.9-991111, 991111a, 991111-01, 2.95.2-273a, 2.95.3-114, 2.95.3-136, 2.96) or option
+  does: copy a constant that is already in a register (`move a0,v0` after `li v0,-1`; `move a3,v1` after the 0x0101...
+  load). All of them load it again. Untested builds: 2.95.2-274 and 2.95.3-107. The game links SDK 2.4 libraries.
+- Not understood: `pcpyud`'s last operand is an unrelated register in all of them except strcat.
+
 - Still open: two float constants loaded in reverse, as in `f(-80.0f, 80.0f)` (001416A0, 00216160, 0014D740,
   00140C60). An unused inline function that mentions the constants changes nothing.
 
