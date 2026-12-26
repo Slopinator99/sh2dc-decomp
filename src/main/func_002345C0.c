@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef struct {
     char pad0[0x2B388];
     int x2B388[2];            /* 0x2B388 */
@@ -23,7 +24,7 @@ void func_002345C0(signed char slot) {
     if (D_011F3300->x2B388[slot] != 2 || D_011F3300->x2B398[slot] == 0) {
         return;
     }
-    n = D_011F3300->x2B390[slot] - 2;
+    n = D_011F3300->x2B390[slot] - PAL(2, 0);
     if (n < 0) {
         n = 0;
     }

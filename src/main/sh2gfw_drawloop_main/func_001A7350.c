@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* Calc_Set_Matrix (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
+#include "version.h"
 typedef float f32;
 typedef f32 Mtx[4][4];
 
@@ -28,7 +29,7 @@ void Calc_Set_Matrix(void) {
     func_002BDE48(D_00E82960, D_010F6CD0);
     func_0017B610();
     SetVu0ViewScreenClipMatrix(D_00E829A0, D_00E829E0, D_00E82AA0, D_00E82950, D_010F6C10, D_010F6C14 / 587.2727f,
-                               D_010F6C18 / 484.0f, D_010F6C1C, D_010F6C20, D_010F6C24, D_010F6C28, D_010F6C2C, D_010F6C30);
+                               D_010F6C18 / PAL(484.0f, 423.5f), D_010F6C1C, D_010F6C20, D_010F6C24, D_010F6C28, D_010F6C2C, D_010F6C30);
     func_002BDBB8(D_00E82A60, D_00E829E0, D_010F6CD0);
     sh2gfw_set_objclip_matrix();
     func_002BDE48(D_00E82A20, D_010F6D50);

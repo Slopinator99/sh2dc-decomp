@@ -209,6 +209,10 @@ def main():
     # PROVIDE: an object's own functions keep the address they are placed at
     syms = "".join(f"PROVIDE({n} = {move(us[n]):#x});\n"
                    for n in sorted(und & us.keys()))
+    # variables and functions only the Director's Cut has, and data the NTSC-U code never names
+    for n in sorted(und - us.keys()):
+        if m := re.fullmatch(r"(?:D|func)_(PAL_)?([0-9A-F]{8})", n):
+            syms += f"{n} = {int(m.group(2), 16) if m.group(1) else move(int(m.group(2), 16)):#x};\n"
     syms += f"_gp = {move(us['_gp']):#x};\n"
     (OUT / "syms.ld").write_text(syms)
     # splat reads some plain numbers in the code island as addresses past the file's data (all its real pointers are to

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -12,6 +13,9 @@ void func_001BE9C0(u16 code, u16 x, u16 y, u16 w, u16 h) {
     s32 ty;
     s32 o;
     s32 o2;
+#ifdef VERSION_PAL
+    y = PAL_Y(y);
+#endif
     if (*(s16 *)(D_01148FC0 + (o = 0x20A2E)) < D_01169F2E) {
         num = func_001BE150(code);
         tx = x * 16 - D_0116A568;

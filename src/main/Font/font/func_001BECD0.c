@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -13,6 +14,9 @@ void func_001BECD0(s32 x, s32 w, s32 y) {
     s32 o, i;
     i = *(s16 *)(D_01148FC0 + (o = 0x20A2C));
     if (i < D_01169F2C) {
+#ifdef VERSION_PAL
+        y = PAL_Y(y);
+#endif
         f = &D_01169F20[i];
         f->x0 = x << 4;
         if (D_0116906C & 0x800) {

@@ -1,4 +1,5 @@
 /* Noise_and_FontDraw (src/sh2gfw_drawloop_main.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -56,11 +57,18 @@ void Noise_and_FontDraw(s32 arg0) {
         d1cSend(&D_0064EFB0);
     }
     if (arg0 != 0) {
+#ifdef VERSION_PAL
+        func_00181A00(0, 0x1FE, 0x1FF, 0x1FF);
+#else
         func_00181A00(0x1FF, 0, 1, 0x1FF);
+#endif
         if (DramaDemoNumber() != 0) {
             func_00181840(0, 0, 0, 0);
         }
         d1sSync(0, -1);
+#ifdef VERSION_PAL
+        func_00181A00(0x1FF, 0, 1, 0x1FF);
+#endif
         fjFontDrawExec();
     }
 }

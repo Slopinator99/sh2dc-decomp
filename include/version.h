@@ -9,4 +9,7 @@
 #define PAL(ntsc, pal) ntsc
 #endif
 
+/* PAL draws 512 lines instead of 448: heights around the screen centre (2048) grow by 8/7. */
+#define PAL_Y(y) (((y) - 0x800) * 8 / 7 + 0x800)
+
 #endif

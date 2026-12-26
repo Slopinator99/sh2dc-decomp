@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 /* mcDrawBG (src/MC/mc_menu.c) */
+#include "version.h"
 typedef unsigned long long u64;
 void func_00176040(u64, int, int, int);     /* spkOpenDGiftag */
 void func_001760A0(u64);                    /* spkCloseGiftag */
@@ -42,8 +43,8 @@ void func_002373A0(void) {
     PUT((u64)tbp | 0x264120000ULL);
     PUT(0x3F80000080404040ULL);
     PUT0();
-    PUT(0x70007000);
+    PUT(PAL(0x70007000, 0x6DC07000));
     PUT(0x3F8000003F800000ULL);
-    PUT(0x90009000);
+    PUT(PAL(0x90009000, 0x92409000));
     func_001760A0(v);
 }
