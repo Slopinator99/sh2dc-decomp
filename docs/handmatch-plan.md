@@ -96,7 +96,8 @@ Lessons go in `docs/` and in the memory note as each one is solved.
 
 1. ~~**Pure vs hybrid.**~~ **Decided 2026-12-19: pure decompilation.** Every function must match; the goal is 100% on
    all progress gauges (main and overlays, functions and code bytes). No port work for now, so Phase D and the Phase B
-   blockers get full effort rather than being left as asm.
+   blockers get full effort rather than being left as asm. **Updated 2026-12-26:** all code matches; the scope is now
+   every PS2 release, and the gauges count real C and names instead of matches (see `docs/roadmap.md`).
 2. **Order of Phase C:** by closeness to completion, which gives the fastest count gains, or by port value (M2 and M3
    first).
 

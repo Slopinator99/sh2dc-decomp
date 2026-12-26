@@ -13,7 +13,7 @@ versions:
     disc_sha1: TODO           # SHA1 of the full disc image (optional)
 
   pal-dc:
-    role: reference
+    role: second build
     platform: ps2
     region: PAL
     edition: Director's Cut
@@ -21,3 +21,51 @@ versions:
     executable: SLES_511.56   # file name inside rom/pal-dc/
     sha1: 2c5a7afba3a5b4507ccb828811c8add9e5d0e961   # size 3150616
     disc_sha1: TODO
+
+  # Planned: every PS2 release. The serials below are from public listings (not from a disc), so they stay TODO until a
+  # disc confirms them. Reissues only become versions of their own if their executable differs.
+
+  ntsc-j-saigo:
+    role: planned
+    platform: ps2
+    region: NTSC-J
+    edition: Saigo no Uta
+    serial: TODO              # listed as SLPM-65098; reissues listed as SLPM-65341 and SLPM-65631
+    executable: TODO
+    sha1: TODO
+
+  ntsc-u-2001:
+    role: planned
+    platform: ps2
+    region: NTSC-U
+    edition: original 2001 release
+    serial: TODO              # listed as SLUS-20228, the same as v2.01
+    executable: TODO
+    sha1: TODO
+
+  pal-2001:
+    role: planned
+    platform: ps2
+    region: PAL
+    edition: original 2001 release
+    serial: TODO              # listed as SLES-50382
+    executable: TODO
+    sha1: TODO
+
+  ntsc-j-2001:
+    role: planned
+    platform: ps2
+    region: NTSC-J
+    edition: original 2001 release
+    serial: TODO              # listed as SLPM-65051
+    executable: TODO
+    sha1: TODO
+
+  ntsc-k:
+    role: planned
+    platform: ps2
+    region: NTSC-K
+    edition: Korean release
+    serial: TODO              # listed as SLKA-25001
+    executable: TODO
+    sha1: TODO

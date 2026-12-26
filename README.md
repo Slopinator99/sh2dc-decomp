@@ -3,73 +3,63 @@
 [![Join the Discord](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SfNv5Smabd)
 
 An unofficial fan project to rebuild **Silent Hill 2** for the PlayStation 2 from C source that compiles to the exact
-bytes of the original game. It focuses on the releases that include the *Born From a Wish* scenario.
+bytes of the original game. It covers every PS2 release of the game.
 
 This project is not affiliated with, endorsed by, or connected to Konami. Silent Hill is © Konami.
 
-## Games used
+## Versions covered
 
-Two PS2 releases are used. Both contain *Born From a Wish*.
+The project covers **every PS2 release of Silent Hill 2**, all built from one shared source. The USA version 2.01 comes
+first; it is the reference the others are compared with. The [Progress](#progress) table lists them.
 
-| Version | Disc | Serial (main executable) | Role |
-|---|---|---|---|
-| PS2 NTSC-U, disc version 2.01 | NTSC | `SLUS_202.28` | **target**: the build must match this byte for byte |
-| PS2 PAL **Director's Cut**, disc version 1.02 | PAL | `SLES_511.56` | **second build**: the same source also matches its code byte for byte (`make pal`) |
-
-Executable hashes and sizes are in [`config/versions.yaml`](config/versions.yaml), so you can check that your dumps are
-the same ones.
-
-### Other versions are not a priority yet
-
-The other releases of Silent Hill 2 (the original 2001 PS2 discs without *Born From a Wish*, other regions, and the
-versions on other platforms) are **not a priority yet**. Nothing here targets them. Once the NTSC-U build is complete,
-supporting them may be looked at; until then, issues and requests about them are likely to stay open.
+- Executable hashes and sizes of the versions we work with are in [`config/versions.yaml`](config/versions.yaml), so you
+  can check that your dumps are the same ones.
+- Versions that have not been started have a serial from public listings, to be confirmed from a disc. Reissues
+  (budget lines, for example) only get their own row if their code turns out to differ.
+- The Xbox, PC and HD Collection versions and the 2024 remake are out of scope.
 
 ## Goals
 
-1. A byte-matching decompilation of the NTSC-U main executable and its overlays.
-2. A record of what differs between NTSC-U and the PAL Director's Cut, especially code tied to *Born From a Wish*
+1. **Matching code:** a build of each PS2 version whose code is byte-identical to the original.
+2. **Real C:** replace the `asm` blocks (assembly transcribed from the original) with C wherever the original compiler
+   can produce the same bytes.
+3. **Data:** define tables, text and variables in the source and prove them too, instead of taking them from the disc.
+4. **Readable source:** original names, shared structs and proper types.
+5. A record of what differs between the versions, especially code tied to *Born From a Wish*
    (see [`docs/progress.md`](docs/progress.md)).
-3. Later, a portable layer on top of the matching code, so the game can be ported to other platforms, including a
-   modern PC port. The matching build always stays as the verified reference; game data always stays user-supplied.
+
+A port to other platforms, including a modern PC port, could be built on top later. It is not being worked on now. The
+matching builds always stay as the verified reference; game data always stays user-supplied.
 
 ## Progress
 
-### All versions
+<!-- versions -->
+| Version | Serial | Code matched | Code in C | Data |
+|---|---|---:|---:|---|
+| USA, disc version 2.01 | `SLUS_202.28` | 100.0% (6,166 / 6,166 functions) | 87.9% | not started |
+| Europe, *Director's Cut*, disc version 1.02 | `SLES_511.56` | 100.0% (6,167 / 6,167 functions) | 87.9% | not started |
+| Japan, *Saigo no Uta* | SLPM-65098 (listed) | not started | - | - |
+| USA, original 2001 release | SLUS-20228 (listed) | not started | - | - |
+| Europe, original 2001 release | SLES-50382 (listed) | not started | - | - |
+| Japan, original 2001 release | SLPM-65051 (listed) | not started | - | - |
+| Korea | SLKA-25001 (listed) | not started | - | - |
+<!-- /versions -->
 
-![All versions: functions](docs/progress/all-functions-6ae84b7b.svg)
-![All versions: code bytes](docs/progress/all-code-c7290de4.svg)
-![Written in C: functions](docs/progress/written-in-c-ac219e86.svg)
+The shared source:
 
-### PS2 NTSC-U 2.01 (`SLUS_202.28`)
+![Code in C: functions](docs/progress/c-functions-4102d2ca.svg)
+![Code in C: bytes](docs/progress/c-code-285baefa.svg)
+![Original names: main](docs/progress/names-bf80302d.svg)
 
-![US main: functions](docs/progress/main-functions-aa9b7916.svg)
-![US main: code bytes](docs/progress/main-code-fc29d3c9.svg)
-![US overlays: functions](docs/progress/overlay-functions-705e063c.svg)
-![US overlays: code bytes](docs/progress/overlay-code-fca99256.svg)
-![US total: functions](docs/progress/total-functions-7e33c6e6.svg)
-![US total: code bytes](docs/progress/total-code-33844544.svg)
-
-### PS2 PAL Director's Cut 1.02 (`SLES_511.56`)
-
-![PAL main: functions](docs/progress/pal-main-functions-6d117b1d.svg)
-![PAL main: code bytes](docs/progress/pal-main-code-a3ff2cda.svg)
-![PAL overlays: functions](docs/progress/pal-overlay-functions-8747fcbd.svg)
-![PAL overlays: code bytes](docs/progress/pal-overlay-code-e616e78a.svg)
-![PAL total: functions](docs/progress/pal-total-functions-0acb64f8.svg)
-![PAL total: code bytes](docs/progress/pal-total-code-94514094.svg)
-
-**Main** is the main executable, **overlays** are the 60 `GX`/`GY`/`GZ` `.BIN` files the game loads per area, and
-**total** is both together.
-
-- **Matched** means the compiled function is byte-identical to the original. `make link` relinks the whole main
-  executable from the matched C plus the remaining assembly and compares it with the original, so a match is checked
-  in place, not only in isolation.
-- Both versions are built from the same source. `make pal` builds the Director's Cut and compares every function with
-  its own executable and overlays. Only its code is compared so far, not its data. It has one overlay function more
-  than the NTSC-U version.
-- **Written in C** counts each function of the shared source once. The rest match as `asm` blocks: assembly transcribed
-  from the original, most of it using PS2-only instructions.
+- **Code matched** means the compiled function is byte-identical to the original, checked in place: `make link` (USA)
+  and `make pal` (Director's Cut) rebuild the main executable and the 60 overlays (`GX`/`GY`/`GZ` `.BIN` files the game
+  loads per area) and compare them with the original files.
+- **Code in C** leaves out functions that match only as `asm` blocks. Many of those use PS2-only instructions the
+  compiler cannot produce from C, so this number may never reach 100%.
+- **Data** (tables, text, variables) still comes from the original files, so it is not proven for any version yet.
+- **Original names** counts main-executable functions named from the debug symbols of a beta. Those mapped by position
+  are likely, not certain.
+- There is no total over all versions: it would count the shared code several times.
 - Details: [`docs/progress-report.md`](docs/progress-report.md) (regenerate with `make report`). Working notes and
   lessons: [`docs/progress.md`](docs/progress.md), [`docs/handmatch-plan.md`](docs/handmatch-plan.md),
   [`docs/roadmap.md`](docs/roadmap.md).

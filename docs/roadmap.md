@@ -1,5 +1,15 @@
 # Roadmap: matching decomp to PC port
 
+> **Scope since 2026-12-26:** every PS2 release of Silent Hill 2 from one shared source; no port work now. All code of
+> the USA v2.01 and the Director's Cut matches. Next, in this order:
+>
+> 1. The other PS2 versions (`config/versions.yaml`), the one closest to the existing builds first. Each needs a disc
+>    dump from its owner. For each: hash and split the files, build the shared source at its addresses, then put what
+>    differs behind a version define.
+> 2. Alongside: `asm` blocks to C, data in source (proven per version), names, structs and types.
+>
+> The rest of this page is the older plan from when the port was the goal; its numbers are out of date.
+
 Status at 2026-11-08:
 
 - **Main executable:** 2,855 of 5,448 functions match (52.4%). The large

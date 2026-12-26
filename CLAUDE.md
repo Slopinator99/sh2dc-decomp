@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Matching decompilation of Silent Hill 2 (PS2, NTSC-U, SLUS_202.28). The PAL Director's Cut (SLES_511.56) is a second matching build from the same source (`make pal`). Read this file first in every session.
+Matching decompilation of Silent Hill 2 (PS2, NTSC-U, SLUS_202.28). The PAL Director's Cut (SLES_511.56) is a second matching build from the same source (`make pal`). The project covers every PS2 release of the game; the others are planned (`config/versions.yaml`). Read this file first in every session.
 
 ## Goal
 
@@ -9,6 +9,11 @@ original's issues. Matching decompilation is the foundation: it gives a verified
 separate layer on top (platform abstraction for GS/VU/IOP/DMA/memory-card/pad/sound, 64-bit-safe types, no MIPS/Metrowerks
 assumptions) and must never replace the matching build. Original assets stay user-supplied; nothing from the discs is
 shipped.
+
+Scope (decided by the user on 2026-12-26): every PS2 release, from one shared source. Xbox, PC, HD Collection and the
+remake are out of scope, and there is no port work now. Order of work: matching code per version, then real C instead of
+`asm` blocks, data in source, readable source (names, structs, types). Never report matching as the whole project's
+completion: matched `asm` blocks are not C, and data is not proven yet.
 
 ## Ground rules
 
@@ -30,7 +35,7 @@ docs/progress.md       progress notes and findings
 build/                 outputs (git-ignored)
 ```
 
-Versions: `ntsc-u` (main target) and `pal-dc` (second build). Names are defined in `config/versions.yaml`.
+Versions: `ntsc-u` (main target) and `pal-dc` (second build); the other PS2 releases are planned. Names are defined in `config/versions.yaml`.
 
 ## Workflow
 
