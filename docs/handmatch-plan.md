@@ -158,11 +158,13 @@ Lessons go in `docs/` and in the memory note as each one is solved.
 - Addresses of local vectors come first when the local is a struct, not `f32 v[4]` (00174FA0).
 - Vector-copy macro: the order in which the inline helper declares its parameters decides which address is computed
   first (00174FA0, 00136B40).
-### The two varargs functions (001EA2F0, 001EA410) and mwcc 2.3
 
-mwcc 2.3 build 991202 gives 001EA2F0's exact stack layout (frame 0x50, `a0` at 0x10, `a1` at 0x18); 2.4 build 001213 and
-the 3.0 builds all leave an 8-byte gap. But 2.3 tests with `slti at`, where the original has `slti v0` and a second
-`li v0,8`, as 2.4 does. The original probably came from a build between them, such as 2.3.3 build 000906 (not tested yet).
+### The two varargs functions (001EA2F0, 001EA410): mwcc 2.3.3
+
+Both match with mwcc 2.3.3 build 000906 (`/* CFLAGS: -O3,p --mwcc233 */`; the Makefile picks `tools/mwcps2-2.3.3/`). It
+saves varargs registers without the 8-byte gap that 2.4 build 001213 and 3.0 leave, and compiles the rest as 2.4 does.
+2.3.3 differences to know: a variable used in `asm` must be declared `register`, and `asm volatile { lui m, 1 }` keeps the
+instruction out of an earlier branch's delay slot (a plain `asm` or a C assignment does not).
 
 ### libc string functions (memchr, memcmp, memcpy, memmove, memset, strcat, strcmp, strcpy, strlen, strncmp, strncpy)
 
@@ -383,8 +385,7 @@ CFLAGS. Register-only near misses usually came from structure, not from declarat
 - Packet constants loaded before `D_0064D810`: the macro `u64 w_ = (v_ = (x));` (from 00234F60) took 00234830 from 33 to 6.
 - Merely declaring the float helpers (`func_002C1CF0` etc.) in a file changes register choice; leave them undeclared.
 - **001E9E00-001EA410 is `-O3,p`** (filled delay slots). Its interrupt lock is `nop; di; sync.p; mfc0` in one `.set noreorder`
-  block. 001EA2F0 and 001EA410 are written and differ only in the stack slot of the format parameter: every build we have
-  (2.4, 3.0, 3.0.1) puts it 16 bytes below the saved registers, the original 8 bytes, so their frames are 16 bytes larger.
+  block. 001EA2F0 and 001EA410 need mwcc 2.3.3 (`--mwcc233`), see above.
 
 ## Round 13 lessons (2026-12-25)
 
@@ -454,8 +455,6 @@ ten functions matched this round fell out of them.
 
 ### Still open
 
-- **001EA2F0 / 001EA410**: the named parameter of a variadic function is stored right below the argument area; every mwcc
-  build here leaves an 8-byte gap. These are the only game functions left.
 - **002ACA28 (2 differ)**: `bne table,id` comes out as `bne id,table`; the other order swaps two registers.
 - **002AA7F0, 002B7720, 002BA8A8, 002AC1B0 (2 differ each)**: one instruction scheduled a few slots early or late.
 - **003B0B58 (5 differ)**, **002B85C0 (6, with `--as296`)**: scheduling and a register swap in the last stores.

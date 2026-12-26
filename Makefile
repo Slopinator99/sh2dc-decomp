@@ -20,6 +20,8 @@ PYTHON    ?= $(VENV)/bin/python3
 TOOLS     := tools
 WIBO      := $(TOOLS)/wibo-x86_64
 MWCC      := $(TOOLS)/mwcps2/mwccps2.exe
+# The older build 2.3.3 (000906), used by files with --mwcc233 in their CFLAGS comment (see docs/handmatch-plan.md)
+MWCC233   := $(TOOLS)/mwcps2-2.3.3/mwccps2.exe
 BINUTILS  := $(TOOLS)/binutils-mips-ps2-decompals/mips-ps2-decompals
 
 # Flags from the existing PS2 Silent Hill 2 decomp's public Makefile (see docs/progress.md)
@@ -75,10 +77,11 @@ build/ntsc-u/src/%.o: src/%.c
 	  python3 $(abspath $(TOOLS)/eegcc.py) $$opt -c $$t/in.c -o $$t/in.o && cp $$t/in.o $@ && rm -rf $$t || exit 1; \
 	else \
 	  opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
+	  cc="$(MWCC)"; case " $$opt " in *" --mwcc233 "*) cc="$(MWCC233)"; opt=$$(echo " $$opt " | sed 's/ --mwcc233 / /;s/^ *//;s/ *$$//');; esac; \
 	  post=; case " $$opt " in *" --orig-mfc1 "*) post="--mfc1"; opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//');; esac; \
 	  case " $$opt " in *" --asm-mark "*) post="$$post --mark"; opt=$$(echo " $$opt " | sed 's/ --asm-mark / /;s/^ *//;s/ *$$//');; esac; \
 	  case " $$opt " in *" --tu-context "*) post="$$post --tu-context"; opt=$$(echo " $$opt " | sed 's/ --tu-context / /;s/^ *//;s/ *$$//');; esac; \
-	  echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $(MWCC) $$opt $(CC_FLAGS) -c $< -o $@ || exit 1; \
+	  echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $$cc $$opt $(CC_FLAGS) -c $< -o $@ || exit 1; \
 	  if [ -n "$$post" ]; then python3 $(TOOLS)/mwcc_post.py $$post $@ $@ || exit 1; fi; \
 	fi
 

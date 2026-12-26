@@ -23,6 +23,7 @@ asm/ntsc-u/
 # Downloaded toolchain (proprietary compiler and third-party binaries): fetched by `make setup`
 tools/wibo-x86_64
 tools/mwcps2/
+tools/mwcps2-2.3.3/
 tools/binutils-mips-ps2-decompals/
 tools/ee-gcc/
 

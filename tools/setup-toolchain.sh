@@ -11,6 +11,7 @@ WIBO_HOST=https://github.com/decompals/wibo/releases/download/1.0.1
 COMPILERS_HOST=https://github.com/decompme/compilers/releases/download/compilers
 BINUTILS_HOST=https://github.com/decompals/binutils-mips-ps2-decompals/releases/download/v0.10
 MWCC_TAR=mwcps2-2.4-001213.tar.gz
+MWCC233_TAR=mwcps2-2.3.3-000906.tar.gz  # older build, needed by two varargs functions (--mwcc233 in the Makefile)
 BINUTILS_FLAVOR=mips-ps2-decompals
 EEGCC_TAR=ee-gcc2.9-991111.tar.xz   # Linux build; the Windows .tar.gz gives different output
 EEGCC01_TAR=ee-gcc2.9-991111-01.tar.xz  # the build Sony's libraries need for float division (tools/eegcc.py --cc01)
@@ -28,6 +29,11 @@ fi
 if [ ! -f tools/mwcps2/mwccps2.exe ]; then
 	mkdir -p tools/mwcps2
 	wget -O- "$COMPILERS_HOST/$MWCC_TAR" | tar xzv -C tools/mwcps2
+fi
+
+if [ ! -f tools/mwcps2-2.3.3/mwccps2.exe ]; then
+	mkdir -p tools/mwcps2-2.3.3
+	wget -O- "$COMPILERS_HOST/$MWCC233_TAR" | tar xzv -C tools/mwcps2-2.3.3
 fi
 
 if [ ! -d tools/binutils-$BINUTILS_FLAVOR ]; then
