@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ee-gcc wrapper: reproduces the original assembler's coprocessor hazard nops when asked to.
 
-  eegcc.py [gcc flags] [--orig-nops | --orig-cnops] [--orig-fdiv] [--as296] [--cc01 | --cc295 | --cc114 | --cc136] -c in.c -o out.o
+  eegcc.py [gcc flags] [--orig-nops | --orig-cnops] [--orig-fdiv] [--as296] [--cc01 | --cc295 | --cc274 | --cc107 | --cc114 | --cc136] -c in.c -o out.o
 
 Without --orig-nops it runs ee-gcc unchanged. With it, the source is compiled to assembly first, a real `nop` is put
 after every mfc1/cfc1/c.cond.s whose next code is a `.set noreorder` branch block (see fix()), and the result is
@@ -23,7 +23,8 @@ the compiler Sony built the SDK libraries with; prefer it over the emulation fla
 
 --cc295 uses ee-gcc 2.95.2-273a (Windows build, run through wibo). The libc string functions were built with a 2.95.2:
 they save registers with sq and load 0xffffffff with lui/ori. --cc136 is the same for 2.95.3-136, which also has the
-128-bit builtins (__builtin_psubb and so on). --cc114 is the same for 2.95.3-114.
+128-bit builtins (__builtin_psubb and so on). --cc114, --cc274 and --cc107 are the
+same for 2.95.3-114, 2.95.2-274 and 2.95.3-107.
 """
 import os, re, struct, subprocess, sys, tempfile
 from pathlib import Path
@@ -35,6 +36,8 @@ WIBO = str(Path(__file__).resolve().parent / "wibo-x86_64")
 D295 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.95.2-273a/lib/gcc-lib/ee/2.95.2"
 D136 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3"
 D114 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.95.3-114/lib/gcc-lib/ee/2.95.3"
+D274 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.95.2-274/lib/gcc-lib/ee/2.95.2"
+D107 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.95.3-107/lib/gcc-lib/ee/2.95.3"
 CC1 = Path(__file__).resolve().parent / "ee-gcc/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1"
 # (jump table, old target, new target) in cc1's insn attribute functions; the entry is that of insn code 97, divsf3
 FDIV_PATCH = [(0x818AEA4, 0x818C6E8, 0x818C5A1),  # insn_default_length: 1 -> 3
@@ -118,6 +121,10 @@ def main():
         run295([a for a in args if a != "--cc136"], D136)
     if "--cc114" in args:
         run295([a for a in args if a != "--cc114"], D114)
+    if "--cc274" in args:
+        run295([a for a in args if a != "--cc274"], D274)
+    if "--cc107" in args:
+        run295([a for a in args if a != "--cc107"], D107)
     if "--cc01" in args:
         os.execv(GCC01, [GCC01, *(a for a in args if a != "--cc01")])
     nops, as296 = "--orig-nops" in args, "--as296" in args
