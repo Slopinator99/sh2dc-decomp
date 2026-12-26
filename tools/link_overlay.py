@@ -38,7 +38,7 @@ def link(name):
     header = asm[:first]
 
     matched = {}
-    for c in sorted((ROOT / f"src/overlays/{name}").glob("func_*.c")) if (ROOT / f"src/overlays/{name}").exists() else []:
+    for c in sorted((ROOT / f"src/overlays/{name}").glob("func_[0-9A-F]*.c")) if (ROOT / f"src/overlays/{name}").exists() else []:
         obj = out / (c.stem + ".o")
         if not obj.exists() or obj.stat().st_mtime < c.stat().st_mtime:
             text = c.read_text()

@@ -105,7 +105,7 @@ def main():
         ov_b += sum(f[2] for f in ofuncs)
         # a file can define a caller plus its static helpers: count every function defined, not files
         defined = set()
-        for c in (ROOT / "src/overlays" / p.parent.name).glob("func_*.c"):
+        for c in (ROOT / "src/overlays" / p.parent.name).glob("func_[0-9A-F]*.c"):
             defined.add(c.stem)
             defined.update(re.findall(r"^[^\s#/].*\b(func_[0-9A-F]{8})\([^;]*\)\s*\{", c.read_text(), re.M))
         ov_done += len(defined)
@@ -124,6 +124,11 @@ def main():
               ("overlay-functions", "Overlays: functions", ov_done, ov_funcs),
               ("total-functions", "Total: functions", m_n + ov_done, tot_n + ov_funcs),
               ("total-code", "Total: code bytes", m_b + ov_mb, tot_b + ov_b)]
+    # Director's Cut: written by tools/link_pal.py and tools/link_overlay_pal.py (functions whose bytes are equal)
+    pal = [ROOT / "build/pal-dc" / d / "summary.json" for d in ("link", "overlays")]
+    pal = [json.loads(p.read_text()) for p in pal if p.exists()]
+    if len(pal) == 2:
+        gauges.append(("pal-functions", "Director's Cut: functions", sum(p["matched"] for p in pal), sum(p["total"] for p in pal)))
     versioned = {}
     for key, label, done, total in gauges:
         svg = gauge_svg(label, done, total)
@@ -160,8 +165,11 @@ def main():
         lines.append(f"WARNING: no matching asm function for: {', '.join(sorted(unknown))}")
 
     a_n = len(asm_blocks & {f[0] for f in funcs})
-    lines.append(f"Of these, {m_n - a_n} are written in C and {a_n} are `asm` blocks (hand-written / inline-asm code in the original: VU0, MMI, 128-bit).")
+    lines.append(f"Of these, {m_n - a_n} are written in C and {a_n} are `asm` blocks (assembly transcribed from the original; most use VU0, MMI, 128-bit or kernel instructions).")
     lines.append(f"Overlays: {ov_files} files, {ov_funcs} functions, {ov_done} matched ({pct(ov_done, ov_funcs).strip()}); `tools/link_overlay.py --all` proves them.")
+    if len(pal) == 2:
+        lines.append(f"PAL Director's Cut (SLES_511.56), same source: {pal[0]['matched']} / {pal[0]['total']} main functions and "
+                     f"{pal[1]['matched']} / {pal[1]['total']} overlay functions; `make pal` proves them.")
     lines.append("")
 
     # size classes: shows how much is still within reach of small-function matching

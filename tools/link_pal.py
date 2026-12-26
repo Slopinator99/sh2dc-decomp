@@ -279,6 +279,14 @@ def main():
         if VRAM <= v < US_FILE_END and v % 4 == 0 and v != 0x200000:
             struct.pack_into("<I", built, move(a) - VRAM, move(v))
 
+    # a piece of assembly between two functions (a pixel copy loop and its mask), which holds its own address once
+    us_rom = (ROOT / "rom/ntsc-u/SLUS_202.28").read_bytes()[OFF:]
+    for a in range(0x2B53B8, 0x2B5418, 4):
+        w, = struct.unpack_from("<I", us_rom, a - VRAM)
+        if a == 0x2B53C0:  # addiu $t2, $t2, %lo(0x2B5400)
+            w = w & 0xFFFF0000 | move(0x2B5400) & 0xFFFF
+        struct.pack_into("<I", built, move(a) - VRAM, w)
+
     ok = wrong = 0
     left = {f[0] for f in skipped}
     report = []
@@ -302,6 +310,7 @@ def main():
             n = sum(built[p + k:p + k + 4] != rom[p + k:p + k + 4] for k in range(0, e - s, 4))
             report.append(f"{s:08X} {n} of {(e - s) // 4} words")
     (OUT / "report.txt").write_text("\n".join(report + [f"{s:08X} not linked" for s in sorted(left)]) + "\n")
+    (OUT / "summary.json").write_text(json.dumps({"matched": ok, "total": len(funcs)}) + "\n")
     print(f"PAL Director's Cut: {ok} functions match, {wrong} differ, {len(left)} not linked (build/pal-dc/link/report.txt)")
     return 0 if ok == len(funcs) and bytes(built) == rom else 1
 

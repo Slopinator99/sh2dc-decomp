@@ -2,7 +2,8 @@
 # Updates the progress tracker only if the matched code is proven:
 #   1. make link                          main executable is byte-identical
 #   2. tools/link_overlay.py --all        every overlay is byte-identical
-#   3. tools/progress.py --write ...      gauges, report and README links
+#   3. make pal                           the Director's Cut matches (only if its files are there)
+#   4. tools/progress.py --write ...      gauges, report and README links
 # If a check fails, nothing is written. Nothing is committed or pushed.
 # Needs `make split` and `make overlays` to have been run.
 # Run from the project root inside WSL / Linux:  make tracker
@@ -21,13 +22,25 @@ snapshot() { find src -type f -exec sha1sum {} + | LC_ALL=C sort -k 2 | sha1sum;
 
 before=$(snapshot)
 
-echo "== 1/3 main executable"
+echo "== 1/3 main executable, 2/3 overlays (at the same time)"
+"$PYTHON" tools/link_overlay.py --all > build/tracker-overlays.log 2>&1 &
+overlays=$!
 "$MAKE" link || fail "make link failed"
-
-echo "== 2/3 overlays"
-"$PYTHON" tools/link_overlay.py --all || fail "an overlay does not match"
+wait $overlays || { cat build/tracker-overlays.log >&2; fail "an overlay does not match"; }
+echo "OK: $(grep -c '^OK' build/tracker-overlays.log) overlays are byte-identical to the original"
 
 # the tracker counts whatever is in src/ now, so it must be what was just linked
+if [ -f rom/pal-dc/SLES_511.56 ] && [ -d rom/pal-dc/disc ]; then
+	echo "== Director's Cut"
+	"$MAKE" pal-objs || fail "the Director's Cut variants do not compile"
+	"$PYTHON" tools/link_overlay_pal.py --all &
+	overlays=$!
+	"$PYTHON" tools/link_pal.py || fail "the Director's Cut does not match"
+	wait $overlays || fail "a Director's Cut overlay does not match"
+else
+	echo "no Director's Cut files in rom/pal-dc: its gauge is left as it was"
+fi
+
 [ "$(snapshot)" = "$before" ] || fail "src/ changed during the checks (is a matching run still active?); run again"
 
 echo "== 3/3 tracker"

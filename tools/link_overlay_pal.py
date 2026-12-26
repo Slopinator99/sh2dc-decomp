@@ -11,6 +11,7 @@ that includes version.h is compiled again with VERSION_PAL. config/pal-dc/overla
 functions changed size, and how far the code after them moved.
 """
 import concurrent.futures
+import json
 import re
 import struct
 import subprocess
@@ -229,6 +230,8 @@ def main():
     PAL.mkdir(parents=True, exist_ok=True)
     (PAL / "report.txt").write_text("\n".join(report) + "\n")
     good, total = sum(x[0] for x in r), sum(x[1] for x in r)
+    if sys.argv[1:] == ["--all"]:
+        (PAL / "summary.json").write_text(json.dumps({"matched": good, "total": total}) + "\n")
     print(f"PAL Director's Cut overlays: {good} of {total} functions match, {sum(not x[2] for x in r)} of {len(names)} "
           "overlays complete (build/pal-dc/overlays/report.txt)")
     return 0 if not report else 1

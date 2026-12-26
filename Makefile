@@ -99,10 +99,14 @@ build/pal-dc/src/%.o: VDEF_MW := -d VERSION_PAL
 build/pal-dc/src/%.o: src/%.c include/version.h
 	$(COMPILE)
 
-# Link the Director's Cut from the same objects and compare it with the original (needs rom/pal-dc/SLES_511.56).
-.PHONY: pal
-pal: link $(PAL_OBJS)
+# Link the Director's Cut from the same objects and compare it with the original (needs rom/pal-dc/SLES_511.56 and,
+# for the overlays, rom/pal-dc/disc).
+.PHONY: pal pal-objs
+pal-objs: $(PAL_OBJS)
+pal: link pal-objs
 	python3 $(TOOLS)/link_pal.py
+	python3 $(TOOLS)/link_overlay.py --all | grep -v '^OK' || true
+	python3 $(TOOLS)/link_overlay_pal.py --all
 
 diff: build
 	@rc=0; for o in $(OBJS); do \
