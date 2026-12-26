@@ -1,9 +1,5 @@
-/* CC: ee-gcc -O2 -G0 */
-/* NON_MATCHING near-match: newlib _strtod_r (strtod.c). Same size and code as the original except:
- * - the original assembler put 4 + 3 nops before the two far backward branches to ovfl; gcc's .s has none and our
- *   gas 2.9-ee-991111 adds none (a different gas version, like the copysignf/finitef/isnanf mfc1 nop);
- * - in the exponent block, `!nd && !nz && !nz0` ends in beql to ret here and in bnel + `b ret` in the original.
- */
+/* CC: ee-gcc -O2 -G0 --cc01 */
+/* newlib _strtod_r (strtod.c). The older 2.9-991111-01 build gives the original's nops before the far branches. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64;
@@ -109,13 +105,14 @@ f64 func_0029BB48(struct _reent *ptr, const char *s00, char **se)
 	sign = 1;
 	/* no break */
       case '+':
-	if (*++s == '\0')
-	  { s = s00; goto ret; }
-	/* no break */
+	if (*++s)
+	  goto break2;
+	goto ret0;
       default:
 	goto break2;
       case 0:
-	{ s = s00; goto ret; }
+	s = s00;
+	goto ret;
       case '\t':
       case '\n':
       case '\v':
@@ -181,7 +178,11 @@ dig_done:
   if (c == 'e' || c == 'E')
     {
       if (!nd && !nz && !nz0)
-	{ s = s00; goto ret; }
+	{
+	ret0:
+	  s = s00;
+	  goto ret;
+	}
       s00 = s;
       esign = 0;
       switch (c = *++s)
