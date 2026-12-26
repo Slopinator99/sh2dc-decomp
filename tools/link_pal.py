@@ -88,7 +88,7 @@ def raw_words(src, address, move):
         old = int(m.group(1), 16)
         name = m.group(3) or m.group(6)
         a = address.get(name)
-        if a is None and (h := re.search(r"([0-9A-F]{8})$", name)):
+        if a is None and (h := re.search(r"[_L]([0-9A-F]{5,8})$", name)):
             a = int(h.group(1), 16)
         if a is None:
             sys.exit(f"no address for {name} (raw word {old:08X})")
@@ -306,4 +306,5 @@ def main():
     return 0 if ok == len(funcs) and bytes(built) == rom else 1
 
 
-sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())

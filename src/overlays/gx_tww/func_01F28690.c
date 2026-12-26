@@ -12,6 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
+#include "version.h"
 #define NULL ((void *)0)
 
 #define PL (*(volatile s32 *)0x3FF780)
@@ -37,6 +38,9 @@ s32 func_01F28690(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
+#if VERSION_PAL
+        *(volatile u32 *)0x011377FC |= 0x20000;
+#endif
         p = *(f32 * volatile *)0x003FF780;
         p[0x164 / 4] = p[0x168 / 4];
         b = &D_127AA80;

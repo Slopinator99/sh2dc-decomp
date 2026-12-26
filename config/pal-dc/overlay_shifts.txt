@@ -1,0 +1,10 @@
+# overlay, first NTSC-U address after a function that changed size, bytes the code from there on moved (on top of the 0xB00 of the load address)
+gx_tww 0x01F287F0 0x20
+gx_tww 0x01F2AE18 0xC0
+gx_tww 0x01F2AE80 0x20
+gx_xmy 0x01F25500 0x80
+gx_xmy 0x01F26914 0x10
+gx_xmy 0x01F27280 -0x10
+gz_emr 0x01F26CBC -0x100
+gz_erc 0x01F26DEC -0x100
+gz_esu 0x01F274BC -0x100

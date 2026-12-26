@@ -12,6 +12,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
+#include "version.h"
 #define NULL ((void *)0)
 
 s32 func_1BDA30();
@@ -32,6 +33,11 @@ void func_01F26AD0(void) {
 
     if (func_1BDA30() == 0x58) {
         x = *(volatile f32 *)0x01144FB0;
+#if VERSION_PAL
+        if (x <= 2048.0f) {
+            func_183A40(D_01F27C00, D_01F27C10);
+        }
+#else
         if (!(x < 30.0f) && x <= 430.0f) {
             func_183A40(D_01F27C00, D_01F27C10);
         } else if (!(x < 432.0f) && x <= 1084.0f) {
@@ -41,6 +47,7 @@ void func_01F26AD0(void) {
         } else if (!(x < 1707.0f) && x <= 2048.0f) {
             func_183A40(D_01F27C00, D_01F27C10);
         }
+#endif
     }
     if (!((*(volatile u32 *)0x011377EC >> 30) & 1)) {
         o = func_241150();
