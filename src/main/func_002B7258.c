@@ -1,46 +1,40 @@
-/* CC: ee-gcc -O1 -G8 */
-
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-void func_002B7258(void *arg0, s32 arg1)
+/* CC: ee-gcc -O2 -G8 */
+#include "version.h"
+#ifdef VERSION_2001
+#define MPEG_CTX void
+#include "mpeg_2001.h"
+void func_002B7258(void)
 {
-  s32 temp_a0;
-  s32 temp_v0;
-  s32 temp_v1;
-  s32 var_a0;
-  s32 var_a3;
-  var_a3 = 0;
-  var_a0 = 0;
-  if (((*((s32 *) (((s8 *) arg0) + 0x150))) != 3) && (arg1 != 0))
-  {
-    if (arg1 < 0)
-    {
-      var_a3 = (*((s32 *) (((s8 *) arg0) + 0x854))) == 0;
+    if (mpeg_x150 != 3 && mpeg_temporal != mpeg_last) {
+        if (mpeg_wrap) {
+            mpeg_wrap = 0;
+            mpeg_x84C += 0x400;
+        }
+        if (mpeg_temporal < mpeg_last && !mpeg_x854)
+            mpeg_wrap = 1;
+        mpeg_x854 = 0;
+        mpeg_last = mpeg_temporal;
     }
-    *((s32 *) (((s8 *) arg0) + 0x854)) = 0;
-    var_a0 = arg1;
-  }
-  ;
-  *((s32 *) (((s8 *) arg0) + 0x1AC)) = arg1;
-  *((s32 *) (((s8 *) arg0) + 0x1AC)) = (*((s32 *) (((s8 *) arg0) + 0x84C))) + (*((s32 *) (((s8 *) arg0) + 0x1AC)));
-  if ((var_a3 != 0) && (var_a0 >= arg1))
-  {
-    *((s32 *) (((s8 *) arg0) + 0x1AC)) = ((*((s32 *) (((s8 *) arg0) + 0x84C))) + arg1) + 0x400;
-  }
-  temp_v0 = *((s32 *) (((s8 *) arg0) + 0x850));
-  temp_a0 = *((s32 *) (((s8 *) arg0) + 0x1AC));
-  *((s32 *) (((s8 *) arg0) + 0x850)) = (temp_v0 < temp_a0) ? (temp_a0) : (temp_v0);
+    mpeg_x1AC = mpeg_x84C + mpeg_temporal;
+    if (mpeg_wrap && mpeg_temporal <= mpeg_last)
+        mpeg_x1AC = mpeg_x84C + mpeg_temporal + 0x400;
+    mpeg_x850 = mpeg_x850 < mpeg_x1AC ? mpeg_x1AC : mpeg_x850;
 }
+#else
+typedef struct { char _0[0x150]; int x150; char _1[0x58]; int x1AC; char _2[0x69C]; int x84C, x850, x854; } C;
+void func_002B7258(C *c, int d)
+{
+    int wrap = 0;
+    int last = 0;
+    if (c->x150 != 3 && d) {
+        if (d < 0)
+            wrap = !c->x854;
+        c->x854 = 0;
+        last = d;
+    }
+    c->x1AC = c->x84C + d;
+    if (wrap && d <= last)
+        c->x1AC = c->x84C + d + 0x400;
+    c->x850 = c->x850 < c->x1AC ? c->x1AC : c->x850;
+}
+#endif

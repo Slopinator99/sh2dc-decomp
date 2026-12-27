@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 -fno-strict-aliasing */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -11,15 +12,18 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
 
 
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
+#define MPEG_CTX C
+#define MPEG_HANDLE struct Q *
+#include "mpeg_2001.h"
 
 
 
-u32 func_002B6AE8(C *, s32);
+u32 func_002B6AE8(MPEG_T_ s32);
 s32 func_002B9FE8(struct Q *, void *);
 void func_002B6E30();
-s32 func_002B6D20(C *c) { struct { s32 x0; s64 x8; volatile s64 x10; } b; for (;;) { func_002B6C38(c); switch (func_002B6AE8(c, 32)) { case 0x1B3: func_002BA9B8(c); break; case 0x1B8: func_002B72D0(c); break; case 0x100: func_002B6E30(c); b.x0 = 5; b.x8 = -1; b.x10 = -1; func_002B9FE8(c->x858, &b); c->x828 = b.x8; c->x830 = b.x10; return c->x150; case 0x1B7: return 0; } } }
+s32 func_002B6D20(MPEG_P) { struct { s32 x0; s64 x8; volatile s64 x10; } b; for (;;) { func_002B6C38(MPEG_A); switch (func_002B6AE8(MPEG_A_ 32)) { case 0x1B3: func_002BA9B8(MPEG_A); break; case 0x1B8: func_002B72D0(MPEG_A); break; case 0x100: func_002B6E30(MPEG_A); b.x0 = 5; b.x8 = -1; b.x10 = -1; func_002B9FE8(MPEG_H, &b); MPG(x828) = b.x8; MPG(x830) = b.x10; return MPG(x150); case 0x1B7: return 0; } } }

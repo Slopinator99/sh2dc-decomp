@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -39,7 +40,10 @@ typedef struct { s32 w[0x50]; } BB;
 typedef struct { u8 _0[0x18]; s64 x18; s64 x20; s32 x28; s32 x2C; s32 x30; s32 x34; s32 x38; s32 x3C; s32 x40; s32 x44; s32 x48; s32 x4C; s32 x50; s32 x54; s32 x58; s32 x5C; s32 x60; } Pp;
 typedef struct { u8 _0[0xA0]; s32 xA0; s32 xA4; u8 _A8[0x30]; s32 xD8; u8 _DC[0x4]; s32 xE0; s32 xE4; s32 xE8; u8 _EC[0x2C]; s32 x118; s32 x11C; u8 _120[0x1C]; s32 x13C; u8 _140[0x8]; s32 x148; s32 x14C; s32 x150; s32 x154; s32 x158; s32 x15C; s32 x160; s32 x164; s32 x168; s32 x16C; s32 x170; s32 x174; s32 x178; s32 x17C; s32 x180; s32 x184; s32 x188; s32 x18C; s32 x190; s32 x194; s32 x198; s32 x19C; s32 x1A0; s32 x1A4; s32 x1A8; u8 _1AC[0x4]; s32 x1B0; s32 x1B4; Pp *x1B8; Pp *x1BC; Pp *x1C0; Pp *x1C4; Pp *x1C8; Pp *x1CC; Pp *x1D0; Pp *x1D4; Pp *x1D8; Pp *x1DC; Pp *x1E0; Pp *x1E4; u8 _1E8[0x3A8]; BB x590[2]; s32 x810; u8 _814[0x14]; s64 x828; s64 x830; u8 _838[0x10]; s32 x848; u8 _84C[0xC]; s32 x858; } CC;
 typedef struct { s32 x0, x4, x8, xC, x10; } Fr;
+#define MPEG_PIC Pp *
+#define MPEG_CTX CC
+#include "mpeg_2001.h"
 #define VV(a) (*(volatile u32 *)(a))
 #define VI(a) (*(volatile s32 *)(a))
 void func_002B1B28(void);
-void func_002B7A78(CC *c, Fr *f) { s32 n; s32 src = f->x0 & 0xFFFFFFF, base = c->xD8 & 0xFFFFFFF, sz, st, q, i, j, d; if (c->x174 == 3 || c->xE0 == 0) { sz = f->x10 * 0x180; q = sz >> 4; st = c->xE0 ? (c->xE0 >> 4) * 0x180 : sz; n = 1; } else { sz = (f->x10 >> 1) * 0x180; st = (c->xE0 >> 4) * 0xC0; n = 2; q = sz >> 4; } for (i = 0; i < n; i++) { d = base; for (j = 0; j < f->xC; j++) { func_002B1AE0(); VV(0x1000D480) = 0; VV(0x1000D410) = src; VV(0x1000D420) = q; VV(0x1000D400) = 0x101; func_002B1B28(); while (VV(0x1000D400) & 0x100) ; func_002B1AE0(); VV(0x1000D080) = 0; VV(0x1000D010) = d; VV(0x1000D020) = q; VV(0x1000D000) = 0x100; func_002B1B28(); while (VV(0x1000D000) & 0x100) ; while (VV(0x1000D020)) ; d += st; src += sz; } base += c->xE4 * 0xC0; } }
+void func_002B7A78(MPEG_P_ Fr *f) { MPEG_LOCAL s32 n; s32 src = f->x0 & 0xFFFFFFF, base = c->xD8 & 0xFFFFFFF, sz, st, q, i, j, d; if (MPG(x174) == 3 || c->xE0 == 0) { sz = f->x10 * 0x180; q = sz >> 4; st = c->xE0 ? (c->xE0 >> 4) * 0x180 : sz; n = 1; } else { sz = (f->x10 >> 1) * 0x180; st = (c->xE0 >> 4) * 0xC0; n = 2; q = sz >> 4; } for (i = 0; i < n; i++) { d = base; for (j = 0; j < f->xC; j++) { V2001(func_002B1AE0();, ) VV(0x1000D480) = 0; VV(0x1000D410) = src; VV(0x1000D420) = q; VV(0x1000D400) = 0x101; V2001(func_002B1B28();, ) while (VV(0x1000D400) & 0x100) ; V2001(func_002B1AE0();, ) VV(0x1000D080) = 0; VV(0x1000D010) = d; VV(0x1000D020) = q; VV(0x1000D000) = 0x100; V2001(func_002B1B28();, ) while (VV(0x1000D000) & 0x100) ; while (VV(0x1000D020)) ; d += st; src += sz; } base += c->xE4 * 0xC0; } }

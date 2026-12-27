@@ -17,6 +17,32 @@ extern s8 *D_011F3300;    /* memory-card work area */
 extern s8 D_003C8A48[];   /* file name suffix */
 void func_0022D8B0(s32);  /* mcSetDirName */
 
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+void func_0022D9A0(s32 dir, s8 n)
+{
+    s8 *d;
+    s8 *s;
+    d = D_011F3300 + 0x20034;
+    s = D_003C8A48;
+    func_0022D8B0(dir);
+    while (*d != 0)
+        d++;
+    while (*s != 0) {
+        *d = *s;
+        s++;
+        d++;
+    }
+    if (n < 0) {
+        *d = '*';
+        d++;
+    } else {
+        d[0] = (n + 1) / 10 + '0';
+        d[1] = (n + 1) % 10 + '0';
+        d += 2;
+    }
+    *d = 0;
+}
+#else
 /* mcSetFileName (src/MC/mc.c) */
 void func_0022D9A0(s32 dir, s8 n) {
     s8 *d;
@@ -43,3 +69,4 @@ void func_0022D9A0(s32 dir, s8 n) {
     }
     *d = 0;
 }
+#endif

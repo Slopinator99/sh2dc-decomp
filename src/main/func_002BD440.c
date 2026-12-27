@@ -1,11 +1,14 @@
 /* CC: ee-gcc -O2 -G0 -fno-gcse */
+#include "version.h"
+#include "scf_2001.h"
 typedef struct { unsigned char stat, second, minute, hour, pad, day, month, year; } T;
-extern char D_003CC268[];
+extern char scf_days[];
 void func_002BD440(T *c)
 {
     char days[12];
 
-    __builtin_memcpy(days, D_003CC268, 12);
+    __builtin_memcpy(days, scf_days, 12);
+    SCF_ASSERT(c, 360, scf_null)
     c->day--;
     if ((c->year & 3) == 0)
         days[1] = 29;

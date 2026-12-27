@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "mc_2001.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
-typedef struct { u8 p0; u8 no; u8 p2, p3, p4; u8 flag; u16 h6; s32 x8; s32 xC; u8 p10[0xC]; } McSave;
-typedef struct { u8 pad[0xCB6C]; McSave save[3][1485]; u8 pad2[0x2B37A - 0xCB6C - 3 * 1485 * 28]; s8 x2B37A, x2B37B; u8 pad3[0x2B3A8 - 0x2B37C]; s16 x2B3A8[2]; u8 p3[2]; s8 x2B3AE[2]; u8 p4; s8 x2B3B1[2][99]; u8 p5[(0x2B4DD - 0x2B3B1) - 198]; s8 x2B4DD[2]; u8 p5b[0x2B4E8 - 0x2B4DF]; s32 x2B4E8, x2B4EC; u8 p5d[0x2B4F6 - 0x2B4F0]; s16 x2B4F6[2]; u8 p5c[2]; s16 x2B4FC[2]; u8 p6[4]; s16 x2B504; s8 x2B506; s8 x2B507, x2B508; s8 x2B509; s8 x2B50A; s8 x2B50B; s8 x2B50C; s8 x2B50D, x2B50E; u8 p8; f32 x2B510; } McWork;
+typedef struct { u8 p0; u8 no; u8 p2, p3, p4; u8 flag; u16 h6; s32 x8; s32 xC; u8 p10[MC_ENTRY_PAD]; } McSave;
+typedef struct { u8 pad[MC_START]; McSave save[3][1485]; u8 pad2[MC_AT(0x2B37A) - MC_START - 3 * 1485 * MC_ENTRY]; s8 x2B37A, x2B37B; u8 pad3[MC_AT(0x2B3A8) - MC_AT(0x2B37C)]; s16 x2B3A8[2]; u8 p3[2]; s8 x2B3AE[2]; u8 p4; s8 x2B3B1[2][99]; u8 p5[(MC_AT(0x2B4DD) - MC_AT(0x2B3B1)) - 198]; s8 x2B4DD[2]; u8 p5b[MC_AT(0x2B4E8) - MC_AT(0x2B4DF)]; s32 x2B4E8, x2B4EC; u8 p5d[MC_AT(0x2B4F6) - MC_AT(0x2B4F0)]; s16 x2B4F6[2]; u8 p5c[2]; s16 x2B4FC[2]; u8 p6[4]; s16 x2B504; s8 x2B506; s8 x2B507, x2B508; s8 x2B509; s8 x2B50A; s8 x2B50B; s8 x2B50C; s8 x2B50D, x2B50E; u8 p8; f32 x2B510; } McWork;
 extern McWork *D_011F3300; extern s32 D_011F3310; extern s8 D_011F3314, D_011F3316; extern u8 D_012361E7; extern u16 D_012361EA; typedef struct { s32 x80, x84, x88, x8C, x90, x94, x98, x9C; } Stp; extern Stp D_01101B80; extern s32 D_01101BA8;
 s32 *func_002246B0(void); void func_00224760(void); void func_00237970(void); void func_00237BB0(void); void func_0022DB70(void); void func_00225660(void); s32 func_001C6B10(s32, s32); void func_001F0D00(u32, f32); void func_0022F5B0(void); void func_00226FF0(signed char); s32 func_00233510(void); s32 func_0022F620(void); void func_00237AB0(void); void func_00237B40(void); void func_0022B370(signed char, signed char, signed char); void func_00226D60(void); s32 func_002333B0(void); void func_0022A660(signed char); s32 func_0022A7B0(signed char); s32 func_00233010(void); void func_0022C110(signed char, signed char, signed char); s32 func_002330B0(void); void func_001BE010(void); void func_00225780(void); void func_00234780(void);
 #define W D_011F3300

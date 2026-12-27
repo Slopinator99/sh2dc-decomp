@@ -44,8 +44,8 @@ Serial: `SLUS_202.28`
 
 ![Code matched: functions](docs/progress/us-matched-functions-e21e172d.svg)
 ![Code matched: bytes](docs/progress/us-matched-code-82357e33.svg)
-![Code in C: functions](docs/progress/us-c-functions-4102d2ca.svg)
-![Code in C: bytes](docs/progress/us-c-code-285baefa.svg)
+![Code in C: functions](docs/progress/us-c-functions-39a0d61b.svg)
+![Code in C: bytes](docs/progress/us-c-code-bf2da1b3.svg)
 ![Data in source: bytes](docs/progress/us-data-0b370ed6.svg)
 ![Original names: main](docs/progress/us-names-bf80302d.svg)
 
@@ -53,22 +53,22 @@ Serial: `SLUS_202.28`
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,448 / 5,448) | 100.0% (718 / 718) | 100.0% (6,166 / 6,166) |
 | Code matched, bytes | 100.0% (1,817,344 / 1,817,344) | 100.0% (320,916 / 320,916) | 100.0% (2,138,260 / 2,138,260) |
-| Code in C, functions | 87.7% (4,783 / 5,448) | 89.4% (642 / 718) | 87.9% (5,425 / 6,166) |
-| Code in C, bytes | 87.5% (1,590,924 / 1,817,344) | 94.8% (304,540 / 320,916) | 88.6% (1,895,464 / 2,138,260) |
+| Code in C, functions | 88.5% (4,822 / 5,448) | 89.4% (642 / 718) | 88.6% (5,464 / 6,166) |
+| Code in C, bytes | 87.5% (1,591,400 / 1,817,344) | 94.8% (304,540 / 320,916) | 88.6% (1,895,940 / 2,138,260) |
 | Data in source, bytes | 0.0% (0 / 1,294,984) | 0.0% (0 / 179,456) | 0.0% (0 / 1,474,440) |
 | Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
 
 </details>
 
 <details>
-<summary><b>Europe, Director's Cut, disc version 1.02</b>: <code>██████████░░░░░░░░░░</code> about 52%</summary>
+<summary><b>Europe, Director's Cut, disc version 1.02</b>: <code>███████████░░░░░░░░░</code> about 53%</summary>
 
 Serial: `SLES_511.56`
 
 ![Code matched: functions](docs/progress/pal-matched-functions-c15ec113.svg)
 ![Code matched: bytes](docs/progress/pal-matched-code-3cd251c4.svg)
-![Code in C: functions](docs/progress/pal-c-functions-fbcd2368.svg)
-![Code in C: bytes](docs/progress/pal-c-code-8df385c4.svg)
+![Code in C: functions](docs/progress/pal-c-functions-d05f4b2b.svg)
+![Code in C: bytes](docs/progress/pal-c-code-e0a78fb1.svg)
 ![Data in source: bytes](docs/progress/pal-data-5aa6caa1.svg)
 ![Original names: main](docs/progress/pal-names-bf80302d.svg)
 
@@ -76,56 +76,56 @@ Serial: `SLES_511.56`
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,448 / 5,448) | 100.0% (719 / 719) | 100.0% (6,167 / 6,167) |
 | Code matched, bytes | 100.0% (1,819,952 / 1,819,952) | 100.0% (320,336 / 320,336) | 100.0% (2,140,288 / 2,140,288) |
-| Code in C, functions | 87.7% (4,783 / 5,448) | 89.4% (643 / 719) | 87.9% (5,426 / 6,167) |
-| Code in C, bytes | 87.5% (1,593,500 / 1,819,952) | 94.8% (303,960 / 320,336) | 88.6% (1,897,460 / 2,140,288) |
+| Code in C, functions | 88.5% (4,822 / 5,448) | 89.4% (643 / 719) | 88.6% (5,465 / 6,167) |
+| Code in C, bytes | 87.5% (1,593,976 / 1,819,952) | 94.8% (303,960 / 320,336) | 88.6% (1,897,936 / 2,140,288) |
 | Data in source, bytes | 0.0% (0 / 1,295,048) | 0.0% (0 / 179,456) | 0.0% (0 / 1,474,504) |
 | Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
 
 </details>
 
 <details>
-<summary><b>Europe, original 2001 release, disc version 1.10</b>: <code>████████░░░░░░░░░░░░</code> about 42%</summary>
+<summary><b>Europe, original 2001 release, disc version 1.10</b>: <code>█████████░░░░░░░░░░░</code> about 43%</summary>
 
 Serial: `SLES_503.82`
 
 In progress.
 
-![Code matched: functions](docs/progress/eu-2001-matched-functions-df4218e2.svg)
-![Code matched: bytes](docs/progress/eu-2001-matched-code-8ce08a92.svg)
-![Code in C: functions](docs/progress/eu-2001-c-functions-bfa175ad.svg)
-![Code in C: bytes](docs/progress/eu-2001-c-code-3267acc8.svg)
-![Data in source: bytes](docs/progress/eu-2001-data-2d043daa.svg)
+![Code matched: functions](docs/progress/eu-2001-matched-functions-117b2e98.svg)
+![Code matched: bytes](docs/progress/eu-2001-matched-code-23fbc85c.svg)
+![Code in C: functions](docs/progress/eu-2001-c-functions-6f2c167f.svg)
+![Code in C: bytes](docs/progress/eu-2001-c-code-d8aa9e01.svg)
+![Data in source: bytes](docs/progress/eu-2001-data-8489dc51.svg)
 
 | | Main executable | 54 overlays | Total |
 |---|---:|---:|---:|
-| Code matched, functions | 94.3% (5,032 / 5,336) | 96.6% (582 / 602) | 94.5% (5,614 / 5,938) |
-| Code matched, bytes | 81.8% (1,445,684 / 1,766,944) | 88.0% (253,208 / 287,636) | 82.6% (1,698,892 / 2,054,580) |
-| Code in C, functions | 82.7% (4,416 / 5,336) | 95.6% (576 / 602) | 84.0% (4,992 / 5,938) |
-| Code in C, bytes | 69.5% (1,229,288 / 1,766,944) | 86.5% (249,000 / 287,636) | 71.9% (1,478,288 / 2,054,580) |
-| Data in source, bytes | 0.0% (0 / 1,302,496) | 0.0% (0 / 158,464) | 0.0% (0 / 1,460,960) |
+| Code matched, functions | 96.0% (5,135 / 5,344) | 96.6% (582 / 602) | 96.1% (5,717 / 5,946) |
+| Code matched, bytes | 84.4% (1,492,184 / 1,766,908) | 88.0% (253,208 / 287,636) | 84.9% (1,745,392 / 2,054,544) |
+| Code in C, functions | 85.0% (4,546 / 5,344) | 95.6% (576 / 602) | 86.1% (5,122 / 5,946) |
+| Code in C, bytes | 72.2% (1,276,024 / 1,766,908) | 86.5% (249,000 / 287,636) | 74.2% (1,525,024 / 2,054,544) |
+| Data in source, bytes | 0.0% (0 / 1,302,532) | 0.0% (0 / 158,464) | 0.0% (0 / 1,460,996) |
 
 </details>
 
 <details>
-<summary><b>USA, original 2001 release, disc version 1.20</b>: <code>████████░░░░░░░░░░░░</code> about 41%</summary>
+<summary><b>USA, original 2001 release, disc version 1.20</b>: <code>████████░░░░░░░░░░░░</code> about 42%</summary>
 
 Serial: `SLUS_202.28`
 
 In progress.
 
-![Code matched: functions](docs/progress/us-2001-matched-functions-49d34679.svg)
-![Code matched: bytes](docs/progress/us-2001-matched-code-8b0c9c32.svg)
-![Code in C: functions](docs/progress/us-2001-c-functions-80b21c81.svg)
-![Code in C: bytes](docs/progress/us-2001-c-code-8992fb06.svg)
-![Data in source: bytes](docs/progress/us-2001-data-969d167c.svg)
+![Code matched: functions](docs/progress/us-2001-matched-functions-86b1df6b.svg)
+![Code matched: bytes](docs/progress/us-2001-matched-code-7340ad10.svg)
+![Code in C: functions](docs/progress/us-2001-c-functions-a21e1038.svg)
+![Code in C: bytes](docs/progress/us-2001-c-code-2383f259.svg)
+![Data in source: bytes](docs/progress/us-2001-data-0d77ae5f.svg)
 
 | | Main executable | 54 overlays | Total |
 |---|---:|---:|---:|
-| Code matched, functions | 93.3% (4,969 / 5,325) | 96.1% (579 / 602) | 93.6% (5,548 / 5,927) |
-| Code matched, bytes | 78.9% (1,389,144 / 1,759,096) | 87.4% (252,144 / 288,188) | 80.1% (1,641,288 / 2,047,284) |
-| Code in C, functions | 81.7% (4,354 / 5,325) | 95.1% (573 / 602) | 83.1% (4,927 / 5,927) |
-| Code in C, bytes | 66.9% (1,177,652 / 1,759,096) | 86.0% (247,936 / 288,188) | 69.6% (1,425,588 / 2,047,284) |
-| Data in source, bytes | 0.0% (0 / 1,282,312) | 0.0% (0 / 158,464) | 0.0% (0 / 1,440,776) |
+| Code matched, functions | 95.1% (5,074 / 5,333) | 96.1% (579 / 602) | 95.2% (5,653 / 5,935) |
+| Code matched, bytes | 81.4% (1,432,200 / 1,759,060) | 87.4% (252,144 / 288,188) | 82.2% (1,684,344 / 2,047,248) |
+| Code in C, functions | 84.0% (4,485 / 5,333) | 95.1% (573 / 602) | 85.2% (5,058 / 5,935) |
+| Code in C, bytes | 69.1% (1,217,184 / 1,759,060) | 86.0% (247,936 / 288,188) | 71.5% (1,465,120 / 2,047,248) |
+| Data in source, bytes | 0.0% (0 / 1,282,348) | 0.0% (0 / 158,464) | 0.0% (0 / 1,440,812) |
 
 </details>
 

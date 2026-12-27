@@ -1,4 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
+#include "scf_2001.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -11,4 +13,4 @@ typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
 typedef struct { s32 src, dest, size, attr; } Dma;
 Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
 extern s32 D_01F1FB80[];
-typedef u8 C2; int func_002BCFA0(void); void func_002A90D0(void *); int func_002A9330(void *, int, int); extern u8 D_003B22DB; int func_002BD130(void) { struct { u32 a; u8 b; } s; int r; if (func_002BCFA0()) r = D_003B22DB; else { func_002A90D0(&s.a); if (((s.a >> 13) & 7) == 0) r = 0; else { func_002A9330(&s.b, 1, 1); r = (s.b >> 6) & 3; } } return r; }
+typedef u8 C2; int func_002BCFA0(void); void func_002A90D0(void *); int func_002A9330(void *, int, int); extern u8 D_003B22DB; int func_002BD130(void) { struct { u32 a; u8 b; } s; int r; if (func_002BCFA0()) r = D_003B22DB; else { func_002A90D0(&s.a); if (((s.a >> 13) & 7) == 0) r = 0; else { func_002A9330(&s.b, 1, 1); r = (s.b >> 6) & 3; SCF_PRINT(scf_print_format, r) } } return r; }

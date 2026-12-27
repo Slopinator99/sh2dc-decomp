@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -8,9 +9,12 @@ typedef struct { u8 _0[0x70]; s32 x70; u8 _1[0x4]; s64 x78; s32 x80; u8 _2[0x4];
 typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x44; s32 x48; s32 x4C; s32 x50; s32 x54; s32 x58; s32 x5C; s32 x60; } Pt;
 
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
+#define MPEG_CTX C
+#define MPEG_HANDLE struct Q *
+#include "mpeg_2001.h"
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
-extern u8 D_003B2200[], D_003B2240[]; extern char D_003CBFB8[]; void func_002B6620(C *);
-void func_002BA9B8(C *c) { u32 v; c->xD4 = 0; v = func_002B6AE8(c, 32); c->x124 = v >> 20; c->x128 = (v >> 8) & 0xFFF; if (c->x128 > 0xAF0) func_002BA850(c, D_003CBFB8); v = func_002B6AE8(c, 30); c->x134 = v >> 12; c->x138 = (v >> 1) & 0x3FF; if ((c->x840 = func_002B6AE8(c, 1))) { func_002B6620(c); func_002B65F0(c, 0x50000000); func_002B6620(c); } else func_002BAE68(c, 0x50000000, D_003B2200); if ((c->x844 = func_002B6AE8(c, 1))) { func_002B6620(c); func_002B65F0(c, 0x58000000); func_002B6620(c); } else func_002BAE68(c, 0x58000000, D_003B2240); func_002B6EF8(c); func_002BAAE0(c->x858); }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
+extern u8 D_003B2200[], D_003B2240[]; extern char D_003CBFB8[]; void func_002B6620(MPEG_T);
+void func_002BA9B8(MPEG_P) { MPEG_LOCAL u32 v; c->xD4 = 0; v = func_002B6AE8(MPEG_A_ 32); V2001(c->x124 = v >> 20; c->x128 = (v >> 8) & 0xFFF;, mpeg_rate = v & 0xF; mpeg_aspect = (v >> 4) & 0xF; mpeg_x128 = (v >> 8) & 0xFFF; mpeg_x124 = v >> 20;) if (MPG(x128) > 0xAF0) func_002BA850(MPEG_A_ D_003CBFB8); v = func_002B6AE8(MPEG_A_ 30); V2001(c->x134 = v >> 12; c->x138 = (v >> 1) & 0x3FF;, mpeg_constrained = v & 1; mpeg_x138 = (v >> 1) & 0x3FF; mpeg_x134 = v >> 12;) if ((MPG(x840) = func_002B6AE8(MPEG_A_ 1))) { func_002B6620(MPEG_A); func_002B65F0(MPEG_A_ 0x50000000); func_002B6620(MPEG_A); } else func_002BAE68(MPEG_A_ 0x50000000, D_003B2200); if ((MPG(x844) = func_002B6AE8(MPEG_A_ 1))) { func_002B6620(MPEG_A); func_002B65F0(MPEG_A_ 0x58000000); func_002B6620(MPEG_A); } else func_002BAE68(MPEG_A_ 0x58000000, D_003B2240); func_002B6EF8(MPEG_A); func_002BAAE0(MPEG_H); }

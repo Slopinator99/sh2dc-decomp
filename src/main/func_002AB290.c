@@ -1,6 +1,6 @@
-/* Not marked hand-written by splat, but no C form reproduced it yet; kept as asm. */
-asm void func_002AB290(void) {
-    .word 0x3C0201F2 /* lui $v0, %hi(D_01F1E1D8) */
-    jr $ra
-    .word 0x2442E1D8 /* addiu $v0, $v0, %lo(D_01F1E1D8) */
+/* CC: ee-gcc -O2 -G0 */
+extern int D_01F1E1D8[];
+int *func_002AB290(void)
+{
+    return D_01F1E1D8;
 }

@@ -1,4 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
+#define COMMA ,
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -16,7 +18,7 @@ typedef struct { s32 sem; s32 *res; s32 n; } Hd;
 
 #define SETD D_01F1FC00.h.sem = sem; p->h.res = &ret; p->h.n = 4;
 
-typedef struct { u8 b[4]; } A4; extern s32 D_01F20F40x, D_01F20F00[], D_01F1FBC0, D_01F20880[]; extern A4 D_01F20EE8; void func_002ACA28(void); s32 func_002ACF08(void);
+typedef struct { u8 b[4]; } A4; extern s32 D_01F20F40x, D_01F20F00[], D_01F20EF0[], D_01F1FBC0, D_01F20880[]; extern A4 D_01F20EE8; void func_002ACA28(void); s32 func_002ACF08(void);
 void * func_002AC8D0();
 s32 func_002ABFE0();
 s32 func_002AB588();
@@ -26,4 +28,4 @@ void func_002B1B28();
 void * func_002A9040();
 
 typedef struct { void *a; s32 b; } Q2; extern Q2 D_01F20F40;
-s32 func_002ACF38(void) { s32 n; Fl *f; Q2 *q = &D_01F20F40; func_002AB970(0); D_01F20F40.a = 0; q->b = 0; func_002B1AE0(); func_002AB588(0x80000011, func_002ACA28, D_01F20F00); func_002AB588(0x80000013, func_002ACF08, q); func_002B1B28(); for (;;) { if (func_002ABFE0(&D_01F20EC0, 0x80000001, 0) < 0) return -1; if (D_01F20EC0.x24) break; n = 0x100000; do ; while (--n != -1); } func_002AC8D0(); func_002A9060(D_003B1248); for (f = D_01F20CC0; f < &D_01F20CC0[32]; f++) f->x4 = 0; func_002A9040(D_003B1248); D_01F1FBC0 = (s32)D_01F20880; if (func_002AC1B0(&D_01F20EC0, 0xFF, 0, &D_01F1FBC0, 4, D_01F20840, 4, 0, 0) < 0) return 0xFFFEFFFF; D_01F20EE8 = *(A4 *)((u32)D_01F20840 | 0x20000000); D_003B1240 = 1; return 0; }
+s32 func_002ACF38(void) { s32 n; Fl *f; V2001(Q2 *q = &D_01F20F40;, s32 arg[1];) func_002AB970(0); V2001(D_01F20F40.a = 0; q->b = 0;, ) func_002B1AE0(); func_002AB588(0x80000011, func_002ACA28, V2001(D_01F20F00, D_01F20EF0)); V2001(func_002AB588(0x80000013 COMMA func_002ACF08 COMMA q);, ) func_002B1B28(); for (;;) { if (func_002ABFE0(&D_01F20EC0, 0x80000001, 0) < 0) return -1; if (D_01F20EC0.x24) break; n = 0x100000; do ; while (--n != -1); } func_002AC8D0(); func_002A9060(D_003B1248); for (f = D_01F20CC0; f < &D_01F20CC0[32]; f++) f->x4 = 0; func_002A9040(D_003B1248); V2001(D_01F1FBC0, arg[0]) = (s32)D_01F20880; if (func_002AC1B0(&D_01F20EC0, 0xFF, 0, V2001(&D_01F1FBC0, arg), 4, D_01F20840, 4, 0, 0) < 0) return 0xFFFEFFFF; D_01F20EE8 = *(A4 *)((u32)D_01F20840 | 0x20000000); D_003B1240 = 1; return 0; }

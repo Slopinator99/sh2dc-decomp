@@ -3066,3 +3066,23 @@ assembly, not C.
 
 Left in Europe / USA 2001: 158 / 207 C functions, 83 / 83 ee-gcc (library) functions, 7 / 8 `asm` blocks, 24 / 25 helper functions in
 shared files, 32 / 33 functions without a counterpart, and 20 / 23 overlay functions.
+
+### Fourth round (2026-12-27): movie library, clock, save card
+
+Europe 2001: 5,135 of 5,344 main functions. USA 2001: 5,074 of 5,333. The numbers of functions rose because eight library
+functions that the function lists had merged or missed are now separate.
+
+- **Movie (IPU) library.** The 2001 version is an older state of the same library: what v2.01 keeps in a context (`MPEG_CTX`) are separate
+  global variables. `include/mpeg_2001.h` maps every field to its variable in each release (`MPEG_P`, `MPEG_A`, `mpeg_*`). In many
+  functions 2001 has no DMA lock calls (`func_002B1AE0`, `func_002B1B28`).
+- **Clock library.** 2001 still has its asserts and debug prints, with source line numbers (`include/scf_2001.h`).
+- **Save data.** `include/mc_2001.h` has the older layout: a save list entry is 0x14 bytes (0x1C in v2.01), a list 0x7404
+  (0xA26C), and the fields behind the lists are 0xB9A0 lower. The save checksum XORs with 0x21 (0x56) and has no added constant
+  (`func_0022DD10`). The American release writes the save directory names character by character.
+- **Save menu pages** (`func_00235EA0`): 2001 has three pages for a save (time, second time, marks), v2.01 has five, and 7 marks instead of 5.
+  The American release prints the time itself and limits it to 9999:59.
+- **C instead of `asm`.** About 40 small functions of the system libraries that were `asm` blocks are now C, in all versions.
+- **`"version.h"` matters:** a source is only compiled for the 2001 releases if it includes that header.
+
+Not matching yet in the movie library: `func_002B36D0` (2 words), `func_002B3920`, `func_002B4028`, `func_002B7720`, `func_002B85C0`,
+`func_002B8878`, `func_002BA330`, `func_002BA6E8`, and `func_002B69F8` in the USA (5 words: two registers swapped).

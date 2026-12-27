@@ -1,22 +1,26 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
 #define F(o) (*(int *)((char *)p + (o)))
-void func_002B7EA0(void *, int, int);
-void func_002B7FB0(void *, int, int, int);
-void func_002B7690(void *p, int n, int mode)
+#define MPEG_CTX void
+#include "mpeg_2001.h"
+void func_002B7EA0(V2001(void * MPEG_COMMA, ) int, int);
+void func_002B7FB0(V2001(void * MPEG_COMMA, ) int, int, int);
+void func_002B7690(V2001(void *p MPEG_COMMA, ) int n, int mode)
 {
+    V2001(, void *p = *(void **)((char *)mpeg_cur + 0x40);)
     if (mode) {
-        if (F(0x174) == 3) {
-            func_002B7EA0(p, F(0x150) == 3 ? F(0x1C4) : F(0x1B8), n - 1);
+        if (V2001(F(0x174), mpeg_x174) == 3) {
+            func_002B7EA0(V2001(p MPEG_COMMA, ) V2001(F(0x150), mpeg_x150) == 3 ? V2001(F(0x1C4), mpeg_x1C4) : V2001(F(0x1B8), mpeg_x1B8), n - 1);
         } else {
             int a, b;
-            if (F(0x150) == 3) {
-                a = F(0x1D4);
-                b = F(0x1E4);
+            if (V2001(F(0x150), mpeg_x150) == 3) {
+                a = V2001(F(0x1D4), mpeg_x1D4);
+                b = V2001(F(0x1E4), mpeg_x1E4);
             } else {
-                a = F(0x1C8);
-                b = F(0x1D8);
+                a = V2001(F(0x1C8), mpeg_x1C8);
+                b = V2001(F(0x1D8), mpeg_x1D8);
             }
-            func_002B7FB0(p, a, b, n - 1);
+            func_002B7FB0(V2001(p MPEG_COMMA, ) a, b, n - 1);
         }
     }
     if (F(0xF8) == 1)

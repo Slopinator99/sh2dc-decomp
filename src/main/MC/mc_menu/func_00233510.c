@@ -1,4 +1,6 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
+#include "mc_2001.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -20,21 +22,21 @@ typedef struct
   u16 h6;
   s32 x8;
   s32 xC;
-  u8 p10[0xC];
+  u8 p10[MC_ENTRY_PAD];
 } McSave;
 typedef struct 
 {
-  u8 pad[0xCB6C];
+  u8 pad[MC_START];
   McSave save[3][1485];
-  u8 pad2[(0x2B3A8 - 0xCB6C) - ((3 * 1485) * 28)];
+  u8 pad2[(MC_AT(0x2B3A8) - MC_START) - ((3 * 1485) * MC_ENTRY)];
   s16 x2B3A8[2];
   u8 p3[2];
   s8 x2B3AE[2];
   u8 p4;
   s8 x2B3B1[2][99];
-  u8 p5[(0x2B4DD - 0x2B3B1) - 198];
+  u8 p5[(MC_AT(0x2B4DD) - MC_AT(0x2B3B1)) - 198];
   s8 x2B4DD[2];
-  u8 p5b[0x2B4F6 - 0x2B4DF];
+  u8 p5b[MC_AT(0x2B4F6) - MC_AT(0x2B4DF)];
   s16 x2B4F6[2];
   u8 p5c[2];
   s16 x2B4FC[2];
@@ -266,11 +268,13 @@ s32 func_00233510(void)
       D_011F3300->x2B510 = -1.0f;
     }
   }
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
   if ((num < 0) || (num > fmax))
   {
     base = 0;
     num = 0;
   }
+#endif
   if (base > (fmax - 4))
   {
     base = fmax - 4;
@@ -306,19 +310,29 @@ s32 func_00233510(void)
   }
   if (func_001D1160(0, 0x1100100))
   {
+#ifdef VERSION_2001 /* one page, or three; the later versions have four pages or five */
+    if (++D_011F3300->x2B50A >= ((D_011F3310 & 0x10) ? 3 : 1))
+      D_011F3300->x2B50A = 0;
+#else
     if ((++D_011F3300->x2B50A) >= 5)
       D_011F3300->x2B50A = 0;
     else
       if ((!(D_011F3310 & 0x10)) && (D_011F3300->x2B50A == 1))
       D_011F3300->x2B50A = 3;
+#endif
   }
   if (func_001D1160(0, 0x2200200))
   {
+#ifdef VERSION_2001
+    if (--D_011F3300->x2B50A < 0)
+      D_011F3300->x2B50A = (D_011F3310 & 0x10) ? 2 : 0;
+#else
     if ((--D_011F3300->x2B50A) < 0)
       D_011F3300->x2B50A = 4;
     else
       if ((!(D_011F3310 & 0x10)) && (D_011F3300->x2B50A == 2))
       D_011F3300->x2B50A = 0;
+#endif
   }
   if (func_001D1100(0, ((u64) 0x100000) << 32))
     return 1;

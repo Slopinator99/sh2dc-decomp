@@ -1,6 +1,23 @@
 /* CC: ee-gcc -O2 -G8 */
+#include "version.h"
 
 
+#ifdef VERSION_2001
+/* 2001 */
+#define MPEG_PIC int *
+#define MPEG_CTX void
+#include "mpeg_2001.h"
+int func_002B9F68(int *p)
+{
+    if (mpeg_x1B8) mpeg_x1B8[10] = 0;
+    if (mpeg_x1C8) mpeg_x1C8[10] = 0;
+    if (mpeg_x1D8) mpeg_x1D8[10] = 0;
+    if (mpeg_x1BC) mpeg_x1BC[10] = 0;
+    if (mpeg_x1CC) mpeg_x1CC[10] = 0;
+    if (mpeg_x1DC) mpeg_x1DC[10] = 0;
+    return 1;
+}
+#else
 int func_002B9F68(int a0) {
     int v0;
     int v1;
@@ -69,3 +86,4 @@ Lgf550:
 L002B9FB4:
     return 1;
 }
+#endif

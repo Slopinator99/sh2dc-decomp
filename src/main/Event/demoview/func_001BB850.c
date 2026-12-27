@@ -653,7 +653,11 @@ asm void DdsPlay(void) {
     sll $v0, $s1, 1
     addu $v0, $v0, $s1
     sll $v1, $v0, 5
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    la $v0, D_01144950 + 0x10
+#else
     la $v0, D_01144CC0
+#endif
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
     .word V2001(0x1040004D, 0x1040004C) /* beqz $v0, .L001BC100 */
@@ -741,7 +745,11 @@ asm void DdsPlay(void) {
     sll $v0, $s1, 1
     addu $v0, $v0, $s1
     sll $v1, $v0, 5
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    la $v0, D_01144950 + 0x10
+#else
     la $v0, D_01144CC0
+#endif
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
     .word 0x10400074 /* beqz $v0, .L001BC318 */
@@ -862,7 +870,11 @@ asm void DdsPlay(void) {
     sll $v0, $s1, 1
     addu $v0, $v0, $s1
     sll $v1, $v0, 5
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    la $v0, D_01144950 + 0x10
+#else
     la $v0, D_01144CC0
+#endif
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
     .word 0x10400040 /* beqz $v0, .L001BC460 */

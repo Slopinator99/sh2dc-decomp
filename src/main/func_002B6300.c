@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -8,9 +9,12 @@ typedef struct { u8 _0[0x80]; s32 x80; u8 _1[0x4]; u64 x88; u8 _2[0x20]; s32 xB0
 typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x44; s32 x48; s32 x4C; s32 x50; s32 x54; s32 x58; s32 x5C; s32 x60; } Pt;
 
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
+#define MPEG_CTX C
+#define MPEG_HANDLE struct Q *
+#include "mpeg_2001.h"
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
-void func_002B64A0(C *, s32 *, s32 *, s32, s32, s32, s32, s32);
-void func_002B6300(C *c, s32 (*pmv)[2][2], s32 *dv, s32 (*fs)[2], s32 s, s32 cnt, s32 fmt, s32 hr, s32 vr, s32 dmv, s32 sc) { if (cnt == 1) { if (fmt == 0 && !dmv) { fs[1][s] = fs[0][s] = func_002B6AE8(c, 1); } func_002B64A0(c, pmv[0][s], dv, hr, vr, dmv, sc, 0); pmv[1][s][0] = pmv[0][s][0]; pmv[1][s][1] = pmv[0][s][1]; } else { fs[0][s] = func_002B6AE8(c, 1); func_002B64A0(c, pmv[0][s], dv, hr, vr, dmv, sc, 0); fs[1][s] = func_002B6AE8(c, 1); func_002B64A0(c, pmv[1][s], dv, hr, vr, dmv, sc, 0); } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
+void func_002B64A0(MPEG_T_ s32 *, s32 *, s32, s32, s32, s32, s32);
+void func_002B6300(MPEG_P_ s32 (*pmv)[2][2], s32 *dv, s32 (*fs)[2], s32 s, s32 cnt, s32 fmt, s32 hr, s32 vr, s32 dmv, s32 sc) { if (cnt == 1) { if (fmt == 0 && !dmv) { fs[1][s] = fs[0][s] = func_002B6AE8(MPEG_A_ 1); } func_002B64A0(MPEG_A_ pmv[0][s], dv, hr, vr, dmv, sc, 0); pmv[1][s][0] = pmv[0][s][0]; pmv[1][s][1] = pmv[0][s][1]; } else { fs[0][s] = func_002B6AE8(MPEG_A_ 1); func_002B64A0(MPEG_A_ pmv[0][s], dv, hr, vr, dmv, sc, 0); fs[1][s] = func_002B6AE8(MPEG_A_ 1); func_002B64A0(MPEG_A_ pmv[1][s], dv, hr, vr, dmv, sc, 0); } }

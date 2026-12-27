@@ -2794,6 +2794,36 @@ M2C_UNK func_0029AF08();
 extern M2C_UNK D_003776F0;
 extern M2C_UNK D_003C8A38;
 
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+/* the American release of 2001 writes the name character by character */
+void mcSetDirName(s32 a0)
+{
+    s8 *d;
+    s8 *s;
+    s8 n;
+    d = (s8 *)D_011F3300 + 0x20034;
+    s = (s8 *)&D_003776F0;
+    *d = '/';
+    d++;
+    while (*s != 0) {
+        *d = *s;
+        s++;
+        d++;
+    }
+    n = a0;
+    if (n < 9) {
+        *d = n + '1';
+        d++;
+    } else {
+        d[0] = (n + 1) / 10 + '0';
+        d[1] = (n + 1) % 10 + '0';
+        d += 2;
+    }
+    d[0] = '/';
+    d[1] = 0;
+}
+#else
 void mcSetDirName(s32 arg0) {
     func_0029AF08(D_011F3300 + V2001(0x2B9D4, 0x20034), &D_003C8A38, &D_003776F0, (s8)arg0 + 1);
 }
+#endif

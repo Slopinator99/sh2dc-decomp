@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -13,4 +14,30 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
 typedef struct { u32 n, a; } Cq; void func_002B1B28(void);
-s32 func_002B8770(s32 ch, Cq *p) { V(0x1000E010) = 16; if (p->n == 0) return 1; if (p->n > 0xFFFF) { func_002B1AE0(); V(0x1000B410) = p->a; V(0x1000B420) = 0xFFFF; V(0x1000B400) = 0x101; func_002B1B28(); p->a = (p->a + 0xFFFF0) & 0xFFFFFFF; p->n -= 0xFFFF; } else { func_002B1AE0(); V(0x1000B410) = p->a; V(0x1000B420) = p->n; V(0x1000B400) = 0x101; func_002B1B28(); p->n = 0; } return 0; }
+#ifdef VERSION_2001
+/* 2001 */
+#define MPEG_HANDLE struct Q *
+#define MPEG_CTX void
+#include "mpeg_2001.h"
+s32 func_002B8770(s32 ch)
+{
+    V(0x1000E010) = 16;
+    mpeg_out_no++;
+    if (mpeg_out_left == 0) return 1;
+    if (mpeg_out_left > 0xFFFF) {
+        V(0x1000B410) = mpeg_out_addr;
+        V(0x1000B420) = 0xFFFF;
+        V(0x1000B400) = 0x101;
+        mpeg_out_addr = (mpeg_out_addr + 0xFFFF0) & 0xFFFFFFF;
+        mpeg_out_left -= 0xFFFF;
+    } else {
+        V(0x1000B410) = mpeg_out_addr;
+        V(0x1000B420) = mpeg_out_left;
+        V(0x1000B400) = 0x101;
+        mpeg_out_left = 0;
+    }
+    return 0;
+}
+#else
+s32 func_002B8770(s32 ch, Cq *p) { V(0x1000E010) = 16; if (p->n == 0) return 1; if (p->n > 0xFFFF) { V2001(func_002B1AE0();, ) V(0x1000B410) = p->a; V(0x1000B420) = 0xFFFF; V(0x1000B400) = 0x101; V2001(func_002B1B28();, ) p->a = (p->a + 0xFFFF0) & 0xFFFFFFF; p->n -= 0xFFFF; } else { V2001(func_002B1AE0();, ) V(0x1000B410) = p->a; V(0x1000B420) = p->n; V(0x1000B400) = 0x101; V2001(func_002B1B28();, ) p->n = 0; } return 0; }
+#endif

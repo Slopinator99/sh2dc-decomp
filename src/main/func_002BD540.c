@@ -1,4 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
+#include "scf_2001.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -17,4 +19,4 @@ extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_00
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
 void func_002BD2B8(u8 *); void func_002BD518(u8 *); void func_002BD4E8(u8 *);
-void func_002BD540(u8 *t, s32 n) { func_002BD2B8(t); { s32 m = t[2]; m += n; n = m; } if (n >= 0) { while (n > 60) { n -= 60; func_002BD4E8(t); } } else { while (n < 0) { n += 60; func_002BD518(t); } } t[2] = n; func_002BD320(t); }
+void func_002BD540(u8 *t, s32 n) { SCF_ASSERT(t, 416, scf_null) SCF_ASSERT(n >= -1440 && n <= 1440, 417, scf_minutes) func_002BD2B8(t); { s32 m = t[2]; m += n; n = m; } if (n >= 0) { while (n > 60) { n -= 60; func_002BD4E8(t); } } else { while (n < 0) { n += 60; func_002BD518(t); } } t[2] = n; func_002BD320(t); }

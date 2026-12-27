@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -8,9 +9,13 @@ typedef struct { u8 _0[0x80]; s32 x80; u8 _1[0x4]; u64 x88; u8 _2[0x20]; s32 xB0
 typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x44; s32 x48; s32 x4C; s32 x50; s32 x54; s32 x58; s32 x5C; s32 x60; } Pt;
 
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
+#define MPEG_B B
+#define MPEG_CTX C
+#define MPEG_HANDLE struct Q *
+#include "mpeg_2001.h"
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
-void func_002B6620(C *);
-s32 func_002B58E8(C *c) { s32 n, r; c->x810 = 0; c->x814 = 0; n = c->x12C * c->x130; if (c->x174 != 3) n >>= 1; do { r = func_002B5B20(c, n); } while (r == 1 || r == 3); func_002B6620(c); if (!func_002B5440(c)) r = 2; while ((({ Ch t = *(volatile Ch *)0x1000D400; t.STR; }))) ; if (r == 0) func_002B4448(c, c->x810 == 0); if (r == 1 || r == 2) func_002BA850(c, D_003CBCB0); return r == 0; }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
+void func_002B6620(MPEG_T);
+s32 func_002B58E8(V2001(C *c, s32 no)) { s32 n, r; MPG(x810) = 0; MPG(x814) = 0; n = MPG(x12C) * MPG(x130); if (MPG(x174) != 3) n >>= 1; do { r = func_002B5B20(V2001(c, no), n); } while (r == 1 || r == 3); func_002B6620(MPEG_A); if (!func_002B5440(MPEG_A)) r = 2; while ((({ Ch t = *(volatile Ch *)0x1000D400; t.STR; }))) ; if (r == 0) func_002B4448(MPEG_A_ MPG(x810) == 0); if (r == 1 || r == 2) func_002BA850(MPEG_A_ D_003CBCB0); return r == 0; }

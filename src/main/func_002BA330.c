@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G8 */
+#include "version.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -19,6 +20,35 @@ s32 func_002B75C0();
 M2C_UNK func_002B7690();
 s32 func_002B7720();
 M2C_UNK func_002BA038();
+#ifdef VERSION_2001
+#define MPEG_CTX void
+#include "mpeg_2001.h"
+s32 func_002BA330(s32 *p, s32 a, s32 m)
+{
+    s32 *c = (s32 *)p[16];
+    s32 skip = 0, r, q;
+    if (m == -1 || a < m) {
+        if (c[2] == 0) { p[2] = 0; c[2] = 1; }
+        r = func_002B7720(0);
+        q = 0;
+        if (r != 0) q = func_002B75C0(mpeg_x118, c[1]) != 0;
+        r = q;
+    } else {
+        r = func_002B7720(0);
+        skip = 1;
+        func_002BA038(p);
+    }
+    func_002B7690(mpeg_x118, c[1]);
+    if (!skip && mpeg_x174 != 3)
+        mpeg_x120 = !mpeg_x120;
+    p[2] = mpeg_x118 - c[0x2B];
+    if (!mpeg_x120) {
+        mpeg_x118++;
+        c[1]++;
+    }
+    return r;
+}
+#else
 s32 func_002BA330(s8 *arg0, s32 arg1, s32 arg2)
 {
   s32 var_s2;
@@ -61,3 +91,4 @@ s32 func_002BA330(s8 *arg0, s32 arg1, s32 arg2)
   }
   return var_s2;
 }
+#endif

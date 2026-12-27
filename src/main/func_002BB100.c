@@ -1,7 +1,9 @@
-/* Not marked hand-written by splat, but no C form reproduced it yet; kept as asm. */
-void func_002BA850(void);
-asm void func_002BB100(void) {
-    .word 0x3C05003D /* lui $a1, %hi(D_003CC018) */
-    j func_002BA850
-    .word 0x24A5C018 /* addiu $a1, $a1, %lo(D_003CC018) */
+/* CC: ee-gcc -O2 -G0 */
+#include "version.h"
+#define COMMA ,
+extern char D_003CC018[];
+void func_002BA850(V2001(void * COMMA, ) char *);
+void func_002BB100(V2001(void *c, void))
+{
+    func_002BA850(V2001(c COMMA, ) D_003CC018);
 }

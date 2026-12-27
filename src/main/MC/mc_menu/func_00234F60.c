@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p --tu-context */
 #include "version.h"
+#include "mc_2001.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -15,21 +16,21 @@ typedef struct
   u16 h6;
   s32 x8;
   s32 xC;
-  u8 p10[0xC];
+  u8 p10[MC_ENTRY_PAD];
 } McSave;
 typedef struct 
 {
-  u8 pad[0xCB6C];
+  u8 pad[MC_START];
   McSave save[3][1485];
-  u8 pad2[(0x2B3A8 - 0xCB6C) - ((3 * 1485) * 28)];
+  u8 pad2[(MC_AT(0x2B3A8) - MC_START) - ((3 * 1485) * MC_ENTRY)];
   s16 x2B3A8[2];
   u8 p3[2];
   s8 x2B3AE[2];
   u8 p4;
   s8 x2B3B1[2][99];
-  u8 p5[(0x2B4DD - 0x2B3B1) - 198];
+  u8 p5[(MC_AT(0x2B4DD) - MC_AT(0x2B3B1)) - 198];
   s8 x2B4DD[2];
-  u8 p5b[0x2B4F6 - 0x2B4DF];
+  u8 p5b[MC_AT(0x2B4F6) - MC_AT(0x2B4DF)];
   s16 x2B4F6[2];
   u8 p5c[2];
   s16 x2B4FC[2];
@@ -80,9 +81,9 @@ if (D_012361E7 == 0xFF && W->x2B507 < 0 && W->x2B506 == 1 && n == W->x2B4FC[port
 func_00235D30(s, i * 40 + 0x96); break; }
 if (SV[n].flag & 0x80) { int no = SV[n].p0; if (no < 0 || no >= 99 || W->x2B3B1[port][no] == 7) s = 0x22; else s = 0x2D; }
 else if (n == W->x2B4FC[port] && (W->x2B509 == 0x27 || W->x2B509 == 0x2A || W->x2B509 == 0x43)) { func_001C1890(0x80, 0x80, 0x20, 0x80); s = W->x2B509; }
-else if (SV[n].h6) { s = SV[n].p2; func_00235EA0(&SV[n], i * 40 + 0x96); if (SV[n].flag & 0x7F) func_001C1830(4); else func_001C1890(0x80, 0x80, 0x80, 0x80); }
+else if (SV[n].h6) { s = SV[n].p2; func_00235EA0(&SV[n], i * 40 + 0x96); if (SV[n].flag & V2001(0x7F, 0x1F)) func_001C1830(4); else func_001C1890(0x80, 0x80, 0x80, 0x80); }
 else if (W->x2B507 == 4 || W->x2B507 == 0xA) s = W->x2B50D;
 else if (D_012361E7 == 0xFF && W->x2B507 < 0 && W->x2B506 == 1 && n == W->x2B4FC[port]) { func_001C1830(4); s = 0x50; }
 else { if (W->x2B3B1[port][SV[n].p0] == 3 || W->x2B3B1[port][SV[n].p0] == 4) W->x2B50D = s = 0x23; else W->x2B50D = s = 0x36; }
-if (s == 0xFF) s = 0x50; func_00235D30(s, i * 40 + 0x96); }
+V2001(if (s == 0xFF) s = 0x50;, ) func_00235D30(s, i * 40 + 0x96); }
 n = W->x2B4FC[port] - W->x2B4F6[port]; s = (s32)(40.0f * W->x2B510); func_00176040(0x4400000000008000LL, 0x5D10, 0xFFFF0004, 0); PK(0x46) PK((s64)(s32)(((func_002342B0() + 0x20) << 24) | 0x208080)) XY(0x7240, s + (n * 40 + 0x796)) XY(0x8DC0, s + (n * 40 + 0x7BD)) func_001760A0(); }

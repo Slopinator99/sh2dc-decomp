@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
 /* RODATA: 0x3CBF70 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -12,7 +13,10 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
 typedef struct { u8 p[8]; s32 x8; u8 q[0x34]; C *x40; } Pp;
+#define MPEG_CTX C
+#define MPEG_HANDLE struct Q *
+#include "mpeg_2001.h"
 extern char D_003CBF28[];
-s32 func_002BA1C0(Pp *p) { C *c = p->x40; s32 r = 0, k = 1; c->x0 = 0; if (c->xD8 & 0x3F) { func_002BA818(c, D_003CBF28, c->xD8); return -1; } c->x820 = 0; for (;;) { if (r != -1) { do { k = func_002B6D20(c); if (!k || c->x174 == c->xD4) break; } while (c->x848); } switch (k) { case 0: func_002BA5F0(p); c->x0 = 1; break; case 1: c->xA0 = c->xA4 = c->xA8 = 0; r = func_002BA448(p, 0, c->x94); c->xA0++; break; case 2: r = func_002BA448(p, c->xA4, c->x98); c->xA4++; break; case 3: r = func_002BA448(p, c->xA8, c->x9C); c->xA8++; break; case 4: break; } if (c->x820 || c->x0) break; } return 1; }
+s32 func_002BA1C0(Pp *p) { C *c = p->x40; s32 r = 0, k = 1; c->x0 = 0; if (c->xD8 & 0x3F) { func_002BA818(MPEG_A_ D_003CBF28, c->xD8); return -1; } MPG(x820) = 0; for (;;) { if (r != -1) { do { k = func_002B6D20(MPEG_A); if (!k || MPG(x174) == c->xD4) break; } while (MPG(x848)); } switch (k) { case 0: func_002BA5F0(p); c->x0 = 1; break; case 1: c->xA0 = c->xA4 = c->xA8 = 0; r = func_002BA448(p, 0, c->x94); c->xA0++; break; case 2: r = func_002BA448(p, c->xA4, c->x98); c->xA4++; break; case 3: r = func_002BA448(p, c->xA8, c->x9C); c->xA8++; break; case 4: break; } if (MPG(x820) V2001(|| c->x0, )) break; } return 1; }

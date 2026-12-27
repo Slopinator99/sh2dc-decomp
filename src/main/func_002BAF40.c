@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -8,10 +9,13 @@ typedef struct { s32 x0; s32 x4; s32 x8; u8 _0[0x64]; s32 x70; u8 _1[0x4]; s64 x
 typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x44; s32 x48; s32 x4C; s32 x50; s32 x54; s32 x58; s32 x5C; s32 x60; } Pt;
 
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
+#define MPEG_CTX C
+#define MPEG_HANDLE struct Q *
+#include "mpeg_2001.h"
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
 extern char D_003CBFD0[], D_003CBFF8[];
-u32 func_002B6AE8(C *, s32);
-void func_002BAF40(C *c) { u32 v, w, lv, a, b, d; c->x848 = 1; func_002B5418(0); v = func_002B6AE8(c, 28); a = (v >> 1) & 0xFFF; b = (v >> 13) & 3; d = (v >> 15) & 3; c->x140 = (v >> 17) & 3; if (c->x140 != 1) func_002BA850(c, D_003CBFD0); c->x13C = (v >> 19) & 1; lv = v >> 20; w = func_002B6AE8(c, 16) >> 8; if (lv != 0x48 && lv != 0x58 && lv != 0x44) func_002BA850(c, D_003CBFF8); c->x124 = (d << 12) | (c->x124 & 0xFFF); c->x128 = (b << 12) | (c->x128 & 0xFFF); c->x134 += a << 18; c->x138 += w << 10; }
+u32 func_002B6AE8(MPEG_T_ s32);
+void func_002BAF40(MPEG_P) { u32 v, w, lv, a, b, d; MPG(x848) = 1; func_002B5418(0); v = func_002B6AE8(MPEG_A_ 28); a = (v >> 1) & 0xFFF; b = (v >> 13) & 3; d = (v >> 15) & 3; MPG(x140) = (v >> 17) & 3; if (MPG(x140) != 1) func_002BA850(MPEG_A_ D_003CBFD0); V2001(c->x13C = (v >> 19) & 1;, mpeg_x13C = (v >> 19) & 1; mpeg_profile = v >> 20;) V2001(lv = v >> 20; w = func_002B6AE8(c, 16) >> 8;, v = func_002B6AE8(16); mpeg_ext_d = v & 0x1F; mpeg_ext_n = (v >> 5) & 3; mpeg_low = (v >> 7) & 1; w = v >> 8;) if (V2001(lv, mpeg_profile) != 0x48 && V2001(lv, mpeg_profile) != 0x58 V2001(&& lv != 0x44, )) func_002BA850(MPEG_A_ D_003CBFF8); MPG(x124) = (d << 12) | (MPG(x124) & 0xFFF); MPG(x128) = (b << 12) | (MPG(x128) & 0xFFF); MPG(x134) += a << 18; MPG(x138) += w << 10; }

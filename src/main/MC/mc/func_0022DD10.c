@@ -1,9 +1,10 @@
 /* CFLAGS: -O1,p */
 /* mcEncodeStart (src/MC/mc.c, beta debug symbols) */
+#include "version.h"
 typedef struct {
     char pad0[0x23F4];
     int x23F4;                      /* 0x023F4 */
-    char pad23F8[0x2BA38 - 0x23F8];
+    char pad23F8[V2001(0x2BA38, 0x20098) - 0x23F8];
     unsigned char key[0x18];        /* 0x2BA38 */
     unsigned char sum[0x10];        /* 0x2BA50 */
     int x2BA60;                     /* 0x2BA60 */
@@ -49,18 +50,22 @@ void func_0022DD10(void) {
         }
         sum += b;
     }
-    D_011F3300->sum[i] = b = (sum & 0xFF) ^ 0x56;
+    D_011F3300->sum[i] = b = (sum & 0xFF) ^ V2001(0x56, 0x21);
     if ((b & 0xF) == 0) {
         zero++;
     }
     sum += b;
     D_011F3300->x2BA70 = zero;
     D_011F3300->x2BA78 = sum;
+#ifdef VERSION_2001
+    D_011F3300->x2BA74 = sum;
+#else
     {
         int o = 0x2BA74;
         *(int *)((char *)D_011F3300 + o) = sum;
     }
     D_011F3300->x2BA74 += 0x48691412;
+#endif
     r = func_0022E030(shRandI(), 8);
     b2 = shRandI();
     D_011F3300->x23F4 = b2 ^ r;

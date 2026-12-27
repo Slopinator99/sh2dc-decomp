@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -45,7 +46,12 @@ void func_0016A570(En *dp) {
         if (k >= 6) {
             func_0014ABC0(1.0f, 0, dp->w + 0x20);
         } else {
+#ifdef VERSION_2001
+            s32 n = (s8)k + 0x2EE9;
+            func_0014AB90(1.0f, n, dp->w + 0x20);
+#else
             func_0014AB90(1.0f, (s8)k + 0x2EE9, dp->w + 0x20);
+#endif
         }
     } else {
         j = 6.0f * func_001757A0();
