@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -39,11 +40,11 @@ void func_00124070(P *p, u16 atk) {
         func_00137CB0(&que);
         if (p->u184 == 0) {
             switch (atk) {
-            case 0x2C:
-            case 0x2D:
+            case V2001(0x2C, 0x26):
+            case V2001(0x2D, 0x27):
                 break;
-            case 0x32:
-            case 0x33:
+            case V2001(0x32, 0x2C):
+            case V2001(0x33, 0x2D):
                 func_00198B10(0x3EEA, s_pos, 0.7f, 0);
                 break;
             default:

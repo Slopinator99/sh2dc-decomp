@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* HH_Class_Fire_Phenomenon_00 (src/Effect2/hh_class_fire_phenomenon_00.c, beta debug symbols) */
 typedef struct {
     float v[4];
@@ -102,10 +103,10 @@ unsigned int func_002766B0(void *pBlock, void *pE) {
             }
         }
         if (!((D_01101BA4 >> 6) & 1)) {
-            func_0025BF60(0x2F);
-            func_0025BF60(0x30);
-            func_0025BF60(0x31);
-            func_0025BF60(0x34);
+            func_0025BF60(V2001(0x2F, 0x2E));
+            func_0025BF60(V2001(0x30, 0x2F));
+            func_0025BF60(V2001(0x31, 0x30));
+            func_0025BF60(V2001(0x34, 0x33));
             for (i = 0; i < 16; i++) {
                 e = &D_003A2EA0[i];
                 switch (e->state) {

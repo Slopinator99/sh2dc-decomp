@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -449,7 +450,7 @@ block_4:
             if (!(dp->flag & 4) && (func_00145640(dp) == 0)) {
                 func_00145690(dp);
             }
-            func_001456D0(dp, 0x38);
+            func_001456D0(dp, V2001(0x38, 0x32));
             temp_v1_2 = dp->anim;
             if ((temp_v1_2 >= M2C_FIELD(dp, s16 *, 0xC4)) || !(dp->flag & 4) || (!(*(f32 *)&dp->randseed <= 2500.0f) && (temp_v1_2 > 0) && (dp->anim_n < 0xBB80)) || (dp->anim_step > 0)) {
                 func_00213A60(dp, 6);

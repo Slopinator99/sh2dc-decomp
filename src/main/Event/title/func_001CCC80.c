@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -24,7 +25,7 @@ void func_001CCC80(void) {
         D_0117FCF8 = 0;
         D_0117FD0C = 60.0f;
         func_00198A60(1.0f, 0x3A9A, 0);
-        D_01101B80.c = 6;
+        D_01101B80.c = V2001(6, 5);
         D_01101B80.d = 0;
         D_01101B80.e = 0;
         D_01101B80.f = 0;

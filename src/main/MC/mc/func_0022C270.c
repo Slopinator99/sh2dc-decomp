@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* mcJobDeleteData (src/MC/mc.c, beta debug symbols) */
 typedef struct {
-    char pad0[0x2B37B];
+    char pad0[V2001(0x2B37B, 0x1F9DB)];
     signed char slot;         /* 0x2B37B */
     signed char step;         /* 0x2B37C */
     char pad2B37D[3];

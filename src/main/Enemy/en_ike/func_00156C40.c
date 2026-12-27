@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma global_optimizer off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -31,7 +32,7 @@ void func_00156C40(En *dp) {
         break;
     case 1:
         func_00157B00(dp);
-        func_001456D0(dp, 60);
+        func_001456D0(dp, V2001(60, 54));
         if (dp->time == -1) {
             dp->pA0[0x3F] = 0;
             if (dp->flags & 4) {
@@ -58,7 +59,7 @@ void func_00156C40(En *dp) {
             dp->sub = 0;
             break;
         }
-        func_00145750(dp, 0x3D);
+        func_00145750(dp, V2001(0x3D, 0x37));
         if (func_00146C30(dp) <= 0) {
             { s32 k = 0x4848 + ((func_00175770() >> 10) & 1); f32 v = 1.0f; f32 *q = dp->scp->pos;
  func_0014AB90(k, q, v); }
@@ -75,7 +76,7 @@ void func_00156C40(En *dp) {
             dp->sub = 0;
             dp->flags &= ~0x8000;
             func_00145F70(dp);
-            func_00145540(dp, 150.0f, 710.0f, 500.0f, 600.0f);
+            func_00145540(dp, 150.0f, V2001(710.0f, 725.0f), 500.0f, 600.0f);
         }
         break;
     }

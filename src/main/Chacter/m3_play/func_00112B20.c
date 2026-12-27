@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -52,7 +53,7 @@ s32 func_00112B20(void) {
     }
     if (D_003FF780->t && D_003FFC57 && D_003FF7F0 < 20 && D_003FF7F0 != 17) {
         switch (D_003FF780->h130) {
-        case 0x2A:
+        case V2001(0x2A, 0x24):
             switch (ac) {
             case 1:
                 guard = 1;
@@ -62,16 +63,16 @@ s32 func_00112B20(void) {
                 break;
             }
             break;
-        case 0x2C:
-        case 0x2D:
-        case 0x2E:
-        case 0x2F:
-        case 0x30:
-        case 0x31:
-        case 0x34:
-        case 0x3B:
-        case 0x3E:
-        case 0x43:
+        case V2001(0x2C, 0x26):
+        case V2001(0x2D, 0x27):
+        case V2001(0x2E, 0x28):
+        case V2001(0x2F, 0x29):
+        case V2001(0x30, 0x2A):
+        case V2001(0x31, 0x2B):
+        case V2001(0x34, 0x2E):
+        case V2001(0x3B, 0x35):
+        case V2001(0x3E, 0x38):
+        case V2001(0x43, 0x3D):
             guard = 1;
             break;
         }

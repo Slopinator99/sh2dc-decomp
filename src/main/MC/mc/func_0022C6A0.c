@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* mcJobDeleteDir (src/MC/mc.c, beta debug symbols) */
 typedef struct {
     char pad00[0x20];
@@ -7,7 +8,7 @@ typedef struct {
 typedef struct {
     char pad0[0x2400];
     McDirEnt ent[20];         /* 0x2400 */
-    char pad2900[0x2B376 - 0x2900];
+    char pad2900[V2001(0x2B376, 0x1F9D6) - 0x2900];
     signed char port;         /* 0x2B376 */
     char pad2B377[4];
     signed char slot;         /* 0x2B37B */

@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -15,7 +16,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 typedef union {
     s8 b[1];
     struct {
-        u8 pad0[0x2B50C];
+        u8 pad0[V2001(0x2B50C, 0x1FB6C)];
         s8 answer;    /* 0x2B50C */
     } s;
 } MCWork;
@@ -41,7 +42,7 @@ s32 func_002333B0(void) {
         return 0;
     }
     if (func_001D1100(0, 0x10000000000000ULL)) {
-        r = D_011F3300->b[o = 0x2B50C];
+        r = D_011F3300->b[o = V2001(0x2B50C, 0x1FB6C)];
         func_00237AB0();
         D_011F3300->s.answer = 0;
         return r;

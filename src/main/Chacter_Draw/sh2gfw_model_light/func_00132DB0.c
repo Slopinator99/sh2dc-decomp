@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* DATA: 0x2D2A80 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -29,7 +30,7 @@ void func_00132DB0(void) {
         if (D_004C1058 == 0 || scp->h10 == 0x516) {
             if (scp->h10 != 0x516) {
                 func_001282B0(1);
-            } else if ((D_01137C60 >> 18) & 1) {
+            } else if ((D_01137C60 >> V2001(18, 15)) & 1) {
                 func_001282B0(1);
             } else {
                 f32 scol[4] = { 0.0f, -0.178800002f, -0.983900011f, 0.0f };

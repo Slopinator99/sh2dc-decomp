@@ -1,4 +1,5 @@
 /* Effect_Object_Initialize (src/Effect2/hh_effect_object_def.c, beta debug symbols, exact) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -117,7 +118,7 @@ void func_0025BE70(void) {
     temp_v0 = func_0025BFE0();
     func_0024BAF0(temp_v0);
     func_0024BB10(temp_v0, &D_01204F00, 0x1F4);
-    func_0024BB60(temp_v0, &D_0039C970, &D_011F6950, &D_0039D890, 0x39);
+    func_0024BB60(temp_v0, &D_0039C970, &D_011F6950, &D_0039D890, V2001(0x39, 0x38));
     func_0024BBB0(temp_v0, &D_011F6E00, &D_011F6CE0, 0x258);
     func_0024BC00(temp_v0);
 }

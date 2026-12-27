@@ -1,3 +1,4 @@
+#include "version.h"
 extern char *D_003FF780;
 extern unsigned int D_01137C60;
 extern unsigned char D_003FFCAC;
@@ -9,7 +10,7 @@ void func_001053A0(char *a0) {
     int b;
     int c;
     int *p;
-    if ((*(int *)(D_003FF780 + 4) & 0x8000) || !((D_01137C60 >> 18) & 1)) c = 0;
+    if ((*(int *)(D_003FF780 + 4) & 0x8000) || !((D_01137C60 >> V2001(18, 15)) & 1)) c = 0;
     else c = 0x15;
     if (*(short *)(a0 + 0x10) == 0x103) {
         b = 0;

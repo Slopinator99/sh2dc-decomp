@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* enTYUCtrlAttack (src/Enemy/en_tyu.c, beta debug symbols, fill) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -32,7 +33,7 @@ void func_0016B970(s8 *arg0) {
         func_00145690(arg0);
         M2C_FIELD(arg0, s8 *, 3) = M2C_FIELD(arg0, s8 *, 3) + 1;
     }
-    func_001456D0(arg0, 0x39);
+    func_001456D0(arg0, V2001(0x39, 0x33));
     if (func_00146C30(arg0) <= 0) {
         M2C_FIELD(arg0, s8 *, 2) = 3;
         M2C_FIELD(arg0, s8 *, 3) = 0;

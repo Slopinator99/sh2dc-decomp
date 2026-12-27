@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* sh2gfw_set_TexToTrasMan (src/GFW/sh2gfw_Texpacket.c, beta debug symbols, gap) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -58,9 +59,9 @@ s32 func_00184DB0(s16 *cnt, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             cnt[7]++;
         } else if (code >= 0x800 && code < 0x82D) {
             cnt[0xB]++;
-        } else if (code >= 0x500 && code < 0x573) {
+        } else if (code >= 0x500 && code < V2001(0x573, 0x571)) {
             cnt[9]++;
-        } else if (code >= 0x400 && code < 0x462) {
+        } else if (code >= 0x400 && code < V2001(0x462, 0x446)) {
             cnt[0xA]++;
         } else {
             cnt[3]++;

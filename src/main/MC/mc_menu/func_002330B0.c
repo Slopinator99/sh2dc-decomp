@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* mcMenuControl (src/MC/mc_menu.c) */
 typedef struct {
-    char pad0[0x2B507];
+    char pad0[V2001(0x2B507, 0x1FB67)];
     signed char x2B507;     /* 0x2B507 */
     char pad2B508[8];
     float x2B510;           /* 0x2B510 */

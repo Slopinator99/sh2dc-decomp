@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -73,7 +74,7 @@ block_5:
         x2 = 0.1745329201221466f;
         func_00147170(arg0 + 0x24, x2);
         M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x24);
-        func_001456D0(arg0, 0x35);
+        func_001456D0(arg0, V2001(0x35, 0x2F));
         temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x10);
         if (!(temp_a0_2 & 4)) {
             M2C_FIELD(arg0, s32 *, 0x10) = temp_a0_2 | 8;
@@ -111,7 +112,7 @@ block_5:
         }
         break;
     case 3:
-        func_00145750(arg0, 0x36);
+        func_00145750(arg0, V2001(0x36, 0x30));
         if (func_00145790() == 0) {
             func_00164CB0(arg0, 9);
             M2C_FIELD(arg0, s8 *, 3) = M2C_FIELD(arg0, s8 *, 3) + 1;

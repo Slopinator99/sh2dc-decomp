@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -62,15 +63,15 @@ void func_0027AD30(void) {
     case 2: if (D_003FFCAC == 7) se = 0x2B11; break;
     case 3: se = 0x2B09; break;
     case 0x19:
-        if (D_003FFCB7 != 0) { se = 0x2B10; switch (D_003FF780->x130) { case 0x33: se2 = 0x3EF8; break; case 0x37: se2 = 0x3EFA; break; } }
+        if (D_003FFCB7 != 0) { se = 0x2B10; switch (D_003FF780->x130) { case V2001(0x33, 0x2D): se2 = 0x3EF8; break; case V2001(0x37, 0x31): se2 = 0x3EFA; break; } }
         else {
             switch (func_00175770() % 3) { case 0: se = 0x2B0C; break; case 1: se = 0x2B0D; break; case 2: se = 0x2B0E; break; }
             switch (D_003FF780->x130) {
-            case 0x2C: case 0x2D: case 0x2E: case 0x2F: case 0x30: case 0x31: case 0x43: se2 = 0x2B3D; break;
-            case 0x32: se2 = 0x3EF9; break;
-            case 0x38: se2 = 0x3EFB; break;
-            case 0x3C: se2 = (func_00175770() & 1) ? 0x484A : 0x484B; break;
-            case 0x41: se2 = (func_00175770() & 1) ? 0x49A8 : 0x49A9; break;
+            case V2001(0x2C, 0x26): case V2001(0x2D, 0x27): case V2001(0x2E, 0x28): case V2001(0x2F, 0x29): case V2001(0x30, 0x2A): case V2001(0x31, 0x2B): case V2001(0x43, 0x3D): se2 = 0x2B3D; break;
+            case V2001(0x32, 0x2C): se2 = 0x3EF9; break;
+            case V2001(0x38, 0x32): se2 = 0x3EFB; break;
+            case V2001(0x3C, 0x36): se2 = (func_00175770() & 1) ? 0x484A : 0x484B; break;
+            case V2001(0x41, 0x3B): se2 = (func_00175770() & 1) ? 0x49A8 : 0x49A9; break;
             }
         }
         break;

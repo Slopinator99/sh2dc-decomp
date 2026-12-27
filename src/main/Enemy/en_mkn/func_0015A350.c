@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -445,7 +446,7 @@ void func_0015A350(EnLOCAL_DATA *dp) {
         dp->slv += 1;
         break;
     case 1:
-        func_001456D0(dp, (dp->last_atk == 3) ? 0x2C : 0x2D);
+        func_001456D0(dp, (dp->last_atk == 3) ? V2001(0x2C, 0x26) : V2001(0x2D, 0x27));
         if (dp->anim_n == -1) {
             r = func_001757A0();
             if ((r < func_0015BF70()) && (func_0015B6E0(dp) == 3)) {

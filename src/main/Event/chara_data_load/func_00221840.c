@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -22,7 +23,7 @@ s32 func_00221840(s32 best, s32 i) {
 
     best = -1;
     max = 2;
-    for (i = 0; i < 0x25; i++) {
+    for (i = 0; i < V2001(0x25, 0x23); i++) {
         if (D_011F2B40[i].a != 0) {
             if (max < D_011F2B40[i].b) {
                 max = D_011F2B40[i].b;

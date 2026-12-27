@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* TextureBinary_DesignateEntryLevel_Load (src/Effect2/hh_effect_object_texture.c, beta debug symbols) */
 typedef struct { long long lo; long long hi; } Q128;
 typedef struct HH_Local_TextureInfomeation HH_Local_TextureInfomeation;
@@ -56,7 +57,7 @@ unsigned int func_0025C3B0(unsigned int level) {
     int slot;
 
     i = 0;
-    while (i < 25) {
+    while (i < V2001(25, 24)) {
         info = &D_0039DB00[i];
         if (func_0025C230(level, info) != 0) {
             slot = -1;

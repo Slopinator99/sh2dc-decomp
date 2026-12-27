@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* MemShareAllocateEventMovie (src/SH2_common/mem_share.c, beta debug symbols, fill) */
 typedef signed char s8;
 typedef int s32;
@@ -28,7 +29,7 @@ void MemShareAllocateEventMovie(s32 arg0) {
         D_003A8588 = p = D_012CAA80;
         D_003A8590 = p + 0x1F5400;
         D_003A8594 = p + 0x275400;
-        D_003A8598 = p + 0x34EC00;
+        D_003A8598 = p + V2001(0x34EC00, 0x34DC00);
         p = D_0179CA80;
         D_003A858C = p += (arg0 / 2) * 0x1E0000;
         arg0 /= 2;

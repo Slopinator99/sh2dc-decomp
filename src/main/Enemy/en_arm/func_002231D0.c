@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enARMCtrlTurn (src/Enemy/en_arm.c, beta debug symbols) */
 typedef struct {
     char pad00[0x34];
@@ -64,9 +65,9 @@ void func_002231D0(Enemy *e) {
         e->x3++;
     }
     if (e->x9 == 4) {
-        func_001456D0(e, 0x46);
+        func_001456D0(e, V2001(0x46, 0x40));
     } else if (e->x9 == 5) {
-        func_001456D0(e, 0x47);
+        func_001456D0(e, V2001(0x47, 0x41));
     }
     func_00223EB0(e);
     if (!(e->x9C <= 5000.0f)) {

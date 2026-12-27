@@ -1,4 +1,5 @@
 /* mcSetDirName (src/MC/mc.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -2794,5 +2795,5 @@ extern M2C_UNK D_003776F0;
 extern M2C_UNK D_003C8A38;
 
 void mcSetDirName(s32 arg0) {
-    func_0029AF08(D_011F3300 + 0x2B9D4, &D_003C8A38, &D_003776F0, (s8)arg0 + 1);
+    func_0029AF08(D_011F3300 + V2001(0x2B9D4, 0x20034), &D_003C8A38, &D_003776F0, (s8)arg0 + 1);
 }

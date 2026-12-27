@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -27,7 +28,7 @@ void func_0025C0A0(void) {
     s32 temp_s1;
 
     temp_s1 = func_001B8E10();
-    for (i = 0; i < 0x19; i++) {
+    for (i = 0; i < V2001(0x19, 0x18); i++) {
         if (temp_s1 == D_0039D980[i].id) {
             sp30.a = D_0039D980[i].v;
             sp30.b = 0;

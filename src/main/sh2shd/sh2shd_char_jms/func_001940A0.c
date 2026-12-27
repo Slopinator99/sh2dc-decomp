@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -26,7 +27,7 @@ void func_001940A0(Man *man, f32 *spot, f32 alpha) {
         D_0104CD88 = low;
         D_0104CD80 = high;
     }
-    if (man->kind >= 0x800 && man->kind <= 0x80A) {
+    if (man->kind >= 0x800 && man->kind <= V2001(0x80A, 0x808)) {
         low = D_0104CD88;
         high = D_0104CD80;
     }

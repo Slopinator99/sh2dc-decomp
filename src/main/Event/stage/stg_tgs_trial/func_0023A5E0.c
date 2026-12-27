@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* EvProgFishKey (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
 typedef struct {
     int x0;
@@ -35,7 +36,7 @@ int func_0023A5E0(void) {
         break;
     case 10:
         func_001BD0F0(D_0037E870);
-        if (func_001B5C10(0x25, 0x1A) != 0) {
+        if (func_001B5C10(V2001(0x25, 0x22), 0x1A) != 0) {
             D_01137720 = 0xD;
             D_01137718 = 0;
         }

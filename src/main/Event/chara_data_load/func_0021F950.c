@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* CharaDataLoadExec (src/Event/chara_data_load.c, beta debug symbols) */
 typedef struct {
     int file;               /* 0x0 */
@@ -63,7 +64,7 @@ void func_0021F950(LoadReq *req, int n, int mode) {
     Chara *c;
 
     for (i = 0; i < n; i++) {
-        for (k = 0; k < 0x25; k++) {
+        for (k = 0; k < V2001(0x25, 0x23); k++) {
             if (req[i].kind == D_011F2B40[k].kind) {
                 if (D_011F2B40[k].state > 1) {
                     D_011F2B40[k].state = 2;

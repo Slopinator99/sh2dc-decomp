@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x3C0AC0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -15,7 +16,7 @@ void func_0010B2D0(void) {
 
     a_info = func_00120DE0(D_003FF780, 1);
     frame = func_00120B10(D_003FF780, 1);
-    if ((D_003FF780->x4 & 0x8000) || !((D_01137C60 >> 18) & 1)) {
+    if ((D_003FF780->x4 & 0x8000) || !((D_01137C60 >> V2001(18, 15)) & 1)) {
         D_003FFC58 = 0;
     } else {
         D_003FFC58 = 0x15;

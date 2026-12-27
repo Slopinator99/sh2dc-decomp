@@ -1,4 +1,5 @@
 /* make_chara_reftag_pool_and_kick_packet_for_self (src/sh2shd/sh2shd_shadow_model.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -54,7 +55,7 @@ void func_001AC1D0(void) {
                     temp_a0_2 = *temp_s1;
                     func_00192960(temp_a0_2, &D_0113684C, M2C_FIELD(temp_a0_2, s32 *, 0x80));
                     func_00193030(*temp_s1, &D_01136854);
-                } else if ((temp_a0 >= 0x800) && (temp_a0 < 0x80B) && (D_01136620 == 1) && ((temp_a0_3 = M2C_FIELD(temp_a2, s16 *, 0xC), (temp_a0_3 == 1)) || (temp_a0_3 == 3))) {
+                } else if ((temp_a0 >= 0x800) && (temp_a0 < V2001(0x80B, 0x809)) && (D_01136620 == 1) && ((temp_a0_3 = M2C_FIELD(temp_a2, s16 *, 0xC), (temp_a0_3 == 1)) || (temp_a0_3 == 3))) {
                     func_00192960(temp_a2, &D_0113684C, M2C_FIELD(temp_a2, s32 *, 0x80));
                     func_00193030(*temp_s1, &D_01136854);
                 }

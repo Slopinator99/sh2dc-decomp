@@ -1,3 +1,4 @@
+#include "version.h"
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -26,7 +27,7 @@ void func_0025C9B0(void) {
 
     temp_s1 = D_0120D410;
     var_s0 = 0;
-    while (var_s0 < 0x19) {
+    while (var_s0 < V2001(0x19, 0x18)) {
         temp_a0 = (signed char *)(&D_0120CC40[(var_s0) * 20]);
         if ((M2C_FIELD(temp_a0, s32 *, 0) != 0) && (M2C_FIELD(M2C_FIELD(temp_a0, s8 **, 0xC), s32 *, 0xC) == temp_s1)) {
             temp_v0 = temp_a0 + 0x10;

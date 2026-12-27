@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -8,7 +9,7 @@ s32 func_002814E0(s32 *id) {
     s32 i;
     func_00281E90(D_01222F00->f4);
     func_002B9B08();
-    func_00283280(D_01223400, D_01222F00->f0, 0xD9768, D_01222F00->f8, D_012234C0, 0x100, D_01222F00->x40, 0x200);
+    func_00283280(D_01223400, D_01222F00->f0, V2001(0xD9768, 0xD8800), D_01222F00->f8, D_012234C0, 0x100, D_01222F00->x40, 0x200);
     func_0027DC70(D_01223380, D_01222F00->x3080, 0xC000, 0x6000);
     {
         s8 * h0 = D_01223400;

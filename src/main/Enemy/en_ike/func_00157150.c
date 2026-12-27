@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -32,7 +33,7 @@ void func_00157150(En *dp) {
         func_0014A880(dp);
         dp->sub++;
     }
-    func_00145750(dp, 0x3D);
+    func_00145750(dp, V2001(0x3D, 0x37));
     func_00147170(&dp->ang, 0.008726646f);
     dp->scp->ry = dp->ang;
     if (dp->sub == 2) {

@@ -1,4 +1,5 @@
 /* mcJoinDirName (src/MC/mc.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -23,7 +24,7 @@ void func_0022D900(s64 arg0) {
     s8 *var_a1;
     s8 temp_v0;
 
-    var_v1 = &D_011F3300[0x2B9D4];
+    var_v1 = &D_011F3300[V2001(0x2B9D4, 0x20034)];
     var_a1 = &D_003776F0;
     while (*var_v1 != 0) {
         var_v1++;

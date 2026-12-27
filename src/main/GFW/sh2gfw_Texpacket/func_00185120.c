@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* sh2gfw_del_TexMAN (src/GFW/sh2gfw_Texpacket.c, beta debug symbols, gap) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -164,10 +165,10 @@ sh2gfw_TexMAN *func_00185120(sh2gfw_ALLTEXSYNC_MAN *pATSM, sh2gfw_TexMAN *pDel) 
         } else if ((temp_a2 >= 0x800) && (temp_a2 < 0x82D)) {
             pATSM->wp_CHR -= 1;
             pATSM->alltex_CHR -= 1;
-        } else if ((temp_a2 >= 0x500) && (temp_a2 < 0x573)) {
+        } else if ((temp_a2 >= 0x500) && (temp_a2 < V2001(0x573, 0x571))) {
             pATSM->oS_CHR -= 1;
             pATSM->alltex_CHR -= 1;
-        } else if ((temp_a2 >= 0x400) && (temp_a2 < 0x462)) {
+        } else if ((temp_a2 >= 0x400) && (temp_a2 < V2001(0x462, 0x446))) {
             pATSM->oA_CHR -= 1;
             pATSM->alltex_CHR -= 1;
         } else {

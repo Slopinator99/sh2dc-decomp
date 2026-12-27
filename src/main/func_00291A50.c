@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -26,7 +27,7 @@ s32 func_00291A50(void *p) {
             func_002BE0A0(m, m, 0.017453292f * D_003AC898);
             pk.u4 = 0;
             pk.u8 = 0;
-            pk.id = 0x33;
+            pk.id = V2001(0x33, 0x32);
             func_002BDE38(pk.a, D_003AC870);
             func_002BDE38(pk.b, D_003AC880);
             func_002BDB88(pk.b, m, pk.b);

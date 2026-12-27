@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enONICtrlAttack (src/Enemy/en_oni.c, beta debug symbols) */
 typedef struct {
     char pad00[0x34];
@@ -64,7 +65,7 @@ void func_00211ED0(Enemy *e) {
         e->x3++;
         break;
     case 1:
-        func_001456D0(e, 0x37);
+        func_001456D0(e, V2001(0x37, 0x31));
         if (func_00144AD0() >= 3 || e->x9C < 500.0f) {
             func_00147230(e, func_00213F20());
         }

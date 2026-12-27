@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* CharaDataLoadExecStandardSub0 (src/Event/chara_data_load.c, beta debug symbols) */
 typedef struct {
     signed char ctgry;      /* 0x00 */
@@ -38,15 +39,15 @@ void func_00221B00(MemAdmin *m, int n);         /* CharaDataInfoFree */
 void func_00220710(LoadReq *r, int *start, int *end, int mode);    /* CharaDataLoadExecStandard */
 
 void func_00220D00(LoadReq *req, int *start, int *end, int mode) {
-    LoadReq buf[37];
+    LoadReq buf[V2001(37, 35)];
     int i;
     int n;
 
     func_002984B8(buf, &req[*start], (*end - *start + 1) * sizeof(LoadReq));
-    func_00175B70(req, 0x818);
+    func_00175B70(req, V2001(0x818, 0x7A8));
     i = 0;
     n = 0;
-    for (; i < 0x25; i++) {
+    for (; i < V2001(0x25, 0x23); i++) {
         if (D_011F2B40[i].ctgry != 0 && D_011F2B40[i].state != 0) {
             if (D_011F2B40[i].state == 1) {
                 req[n].type = D_011F2B40[i].ctgry;

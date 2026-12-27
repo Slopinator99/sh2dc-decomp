@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -39,12 +40,12 @@ s32 func_001973B0(s32 no, s32 b, s32 c, s32 d) {
     case 0x406:
         return 0;
     default:
-        if (no >= 0xEA60 && no < 0xEADA) {
+        if (no >= 0xEA60 && no < V2001(0xEADA, 0xEACD)) {
             D_010F13D0 = 2;
             D_010F13D4 = 2;
             D_010F13C0 = 0x14;
         }
-        if (no >= 0x1388 && no < 0x13DA) {
+        if (no >= 0x1388 && no < V2001(0x13DA, 0x13D8)) {
             D_010F13C8 = 1;
             D_010F13C0 = 0x3C;
         }
