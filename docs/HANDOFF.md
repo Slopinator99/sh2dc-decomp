@@ -8,7 +8,8 @@ Written 2026-11-15. A summary for whoever takes the project over. The detailed s
 An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2**. The target is the NTSC-U release
 (`SLUS_202.28`, v2.01). The PAL Director's Cut (`SLES_511.56`) builds from the same source and matches too.
 Since 2026-12-26 the scope is every PS2 release; the others are planned (`config/versions.yaml`, `docs/roadmap.md`).
-The USA 1.20 and Europe 1.10 discs (2001) are confirmed and compared (end of `docs/progress.md`); no build for them yet.
+Europe 2001 (`SLES_503.82`) is in progress: `make pal-2001`, 4,708 of 5,353 main functions match, overlays not built yet.
+The USA 1.20 disc is confirmed and compared, without a build. Both: end of `docs/progress.md`.
 
 - **Matching decomp:** each function is rewritten in C until the original compiler turns it into byte-identical
   machine code. `make link` rebuilds the whole executable segment and checks it against the original.

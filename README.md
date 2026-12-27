@@ -84,6 +84,29 @@ Serial: `SLES_511.56`
 </details>
 
 <details>
+<summary><b>Europe, original 2001 release, disc version 1.10</b>: <code>███████░░░░░░░░░░░░░</code> about 33%</summary>
+
+Serial: `SLES_503.82`
+
+In progress. The bars and numbers cover the main program; its 54 overlays are not built yet and count as nothing done in the percentage above.
+
+![Code matched: functions](docs/progress/eu-2001-matched-functions-d616ce79.svg)
+![Code matched: bytes](docs/progress/eu-2001-matched-code-94d82dd7.svg)
+![Code in C: functions](docs/progress/eu-2001-c-functions-709f5610.svg)
+![Code in C: bytes](docs/progress/eu-2001-c-code-d2cf2cb6.svg)
+![Data in source: bytes](docs/progress/eu-2001-data-f95711f2.svg)
+
+| | Main executable |
+|---|---:|
+| Code matched, functions | 87.9% (4,708 / 5,353) |
+| Code matched, bytes | 69.5% (1,232,044 / 1,770,568) |
+| Code in C, functions | 79.3% (4,247 / 5,353) |
+| Code in C, bytes | 64.9% (1,149,728 / 1,770,568) |
+| Data in source, bytes | 0.0% (0 / 1,298,872) |
+
+</details>
+
+<details>
 <summary><b>Japan, Saigo no Uta</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
 
 Serial: SLPM-65098 (from public listings, to be confirmed from a disc)
@@ -98,15 +121,6 @@ Not started: no disc dump to compare with yet. Code it shares with the versions 
 Serial: `SLUS_202.28`
 
 Not started, disc confirmed. A first comparison finds the same code for about 82% of the main program's functions (58% of its code bytes). They count here once a build proves them.
-
-</details>
-
-<details>
-<summary><b>Europe, original 2001 release, disc version 1.10</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
-
-Serial: `SLES_503.82`
-
-Not started, disc confirmed. A first comparison finds the same code for about 82% of the main program's functions (60% of its code bytes). They count here once a build proves them.
 
 </details>
 

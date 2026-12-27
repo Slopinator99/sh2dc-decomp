@@ -2960,3 +2960,31 @@ in the other executables, with addresses masked. These are estimates, not matche
   the same names; 43 (USA) and 40 (Europe) have the same size. Their code is not compared per function yet.
 - **Born From a Wish:** six overlays that only the later versions have fit the added scenario, and are the best lead so
   far. What they do is not checked, so this is not proof.
+
+## Europe 2001 build (2026-12-27)
+
+`make pal-2001` links the main program of Europe 2001 (`SLES_503.82`) from the shared source and compares it function by
+function. First result: 4,708 of 5,353 functions match (87.9%, 69.5% of the code bytes), 4,247 of them in C.
+
+How it is built:
+
+- `config/pal-2001/functions.txt` lists its functions with their v2.01 counterparts; 46 have none. They were paired by
+  unique code, then by following calls and addresses, then by order between paired neighbours.
+- `config/pal-2001/shifts.txt` maps addresses as for the Director's Cut. The Sony library lies between the game's files
+  here (0x1E5AC0 to 0x212C98) and at the end in v2.01; its variables moved with it.
+- `VERSION_2001` marks what both 2001 releases are expected to share (checked against Europe only so far); Europe 2001 is
+  built with `VERSION_PAL` as well. `V2001(now, then)` picks a value.
+
+What differs from v2.01:
+
+- **Compiler settings.** The 2001 code has the hazard `nop`s after `mfc1`, `mtc1` and `sqrt.s` that our compiler emits, so
+  `--orig-mfc1` is ignored for it and the inline helpers use `ASM_NOREORDER` (empty in 2001). Files with
+  `#pragma peephole off` in v2.01 match with the optimiser on.
+- **Numbers that shifted.** Many identifiers are lower by a fixed amount (for example 0x2A was 0x24, 0x25 was 0x23, 0x19 was
+  0x18), as entries were inserted before them. The large block behind `D_011F3300` is 0xB9A0 bytes smaller in front of
+  the fields used most (0x2B37A was 0x1F9DA).
+
+Left: 275 C functions, 150 `asm` blocks and 98 ee-gcc (library) functions with other code, 24 helper functions in shared files, 52 that
+are built and differ, and the 46 without a counterpart. The 54 overlays are not built for this version yet.
+`tools/version_consts.py` finds changed constants by itself; `--show 1 8` lists the near misses, which need an edit by hand
+(added or removed checks, renumbered `case` labels).

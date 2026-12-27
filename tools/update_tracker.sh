@@ -3,7 +3,8 @@
 #   1. make link                          main executable is byte-identical
 #   2. tools/link_overlay.py --all        every overlay is byte-identical
 #   3. make pal                           the Director's Cut matches (only if its files are there)
-#   4. tools/progress.py --write ...      gauges, report and README links
+#   4. tools/link_pal.py pal-2001         counts what matches in Europe 2001 (in progress)
+#   5. tools/progress.py --write ...      gauges, report and README links
 # If a check fails, nothing is written. Nothing is committed or pushed.
 # Needs `make split` and `make overlays` to have been run.
 # Run from the project root inside WSL / Linux:  make tracker
@@ -39,6 +40,12 @@ if [ -f rom/pal-dc/SLES_511.56 ] && [ -d rom/pal-dc/disc ]; then
 	wait $overlays || fail "a Director's Cut overlay does not match"
 else
 	echo "no Director's Cut files in rom/pal-dc: its gauge is left as it was"
+fi
+
+if [ -f rom/pal-2001/SLES_503.82 ]; then
+	echo "== Europe 2001 (in progress)"
+	"$MAKE" pal-2001-objs || fail "the Europe 2001 variants do not compile"
+	"$PYTHON" tools/link_pal.py pal-2001 || fail "Europe 2001 does not link"
 fi
 
 [ "$(snapshot)" = "$before" ] || fail "src/ changed during the checks (is a matching run still active?); run again"

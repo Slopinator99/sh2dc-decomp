@@ -45,7 +45,7 @@ versions:
     disc_sha1: f7fcb40d8c79a6ac622299069a4dc2900c74b200   # from the dump log
 
   pal-2001:
-    role: planned
+    role: in progress
     platform: ps2
     region: PAL
     edition: original 2001 release
