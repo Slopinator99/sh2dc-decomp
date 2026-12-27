@@ -90,19 +90,42 @@ Serial: `SLES_503.82`
 
 In progress. The bars and numbers cover the main program; its 54 overlays are not built yet and count as nothing done in the percentage above.
 
-![Code matched: functions](docs/progress/eu-2001-matched-functions-d616ce79.svg)
-![Code matched: bytes](docs/progress/eu-2001-matched-code-94d82dd7.svg)
-![Code in C: functions](docs/progress/eu-2001-c-functions-709f5610.svg)
-![Code in C: bytes](docs/progress/eu-2001-c-code-d2cf2cb6.svg)
-![Data in source: bytes](docs/progress/eu-2001-data-f95711f2.svg)
+![Code matched: functions](docs/progress/eu-2001-matched-functions-9ab7296c.svg)
+![Code matched: bytes](docs/progress/eu-2001-matched-code-84ed55e3.svg)
+![Code in C: functions](docs/progress/eu-2001-c-functions-81769c5d.svg)
+![Code in C: bytes](docs/progress/eu-2001-c-code-242c3445.svg)
+![Data in source: bytes](docs/progress/eu-2001-data-d92bb05d.svg)
 
 | | Main executable |
 |---|---:|
-| Code matched, functions | 87.9% (4,708 / 5,353) |
-| Code matched, bytes | 69.5% (1,232,044 / 1,770,568) |
-| Code in C, functions | 79.3% (4,247 / 5,353) |
-| Code in C, bytes | 64.9% (1,149,728 / 1,770,568) |
-| Data in source, bytes | 0.0% (0 / 1,298,872) |
+| Code matched, functions | 88.9% (4,744 / 5,336) |
+| Code matched, bytes | 70.4% (1,244,824 / 1,766,944) |
+| Code in C, functions | 80.2% (4,283 / 5,336) |
+| Code in C, bytes | 65.7% (1,162,508 / 1,766,944) |
+| Data in source, bytes | 0.0% (0 / 1,302,496) |
+
+</details>
+
+<details>
+<summary><b>USA, original 2001 release, disc version 1.20</b>: <code>██████░░░░░░░░░░░░░░</code> about 32%</summary>
+
+Serial: `SLUS_202.28`
+
+In progress. The bars and numbers cover the main program; its 54 overlays are not built yet and count as nothing done in the percentage above.
+
+![Code matched: functions](docs/progress/us-2001-matched-functions-65e0555a.svg)
+![Code matched: bytes](docs/progress/us-2001-matched-code-aab696a5.svg)
+![Code in C: functions](docs/progress/us-2001-c-functions-0a652a65.svg)
+![Code in C: bytes](docs/progress/us-2001-c-code-4e5edaae.svg)
+![Data in source: bytes](docs/progress/us-2001-data-00f644b7.svg)
+
+| | Main executable |
+|---|---:|
+| Code matched, functions | 87.3% (4,654 / 5,325) |
+| Code matched, bytes | 67.3% (1,184,436 / 1,759,096) |
+| Code in C, functions | 78.8% (4,201 / 5,325) |
+| Code in C, bytes | 63.0% (1,108,324 / 1,759,096) |
+| Data in source, bytes | 0.0% (0 / 1,282,312) |
 
 </details>
 
@@ -112,15 +135,6 @@ In progress. The bars and numbers cover the main program; its 54 overlays are no
 Serial: SLPM-65098 (from public listings, to be confirmed from a disc)
 
 Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
-
-</details>
-
-<details>
-<summary><b>USA, original 2001 release, disc version 1.20</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
-
-Serial: `SLUS_202.28`
-
-Not started, disc confirmed. A first comparison finds the same code for about 82% of the main program's functions (58% of its code bytes). They count here once a build proves them.
 
 </details>
 

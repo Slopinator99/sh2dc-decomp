@@ -23,9 +23,6 @@ NO_DISC = ("Not started: no disc dump to compare with yet. Code it shares with t
            "proven against this version's own files.")
 PLANNED = [
     ("Japan, Saigo no Uta", "SLPM-65098" + LISTED, NO_DISC),
-    ("USA, original 2001 release, disc version 1.20", "`SLUS_202.28`",
-     "Not started, disc confirmed. A first comparison finds the same code for about 82% of the main program's functions "
-     "(58% of its code bytes). They count here once a build proves them."),
     ("Japan, original 2001 release", "SLPM-65051" + LISTED, NO_DISC),
     ("Korea", "SLKA-25001" + LISTED, NO_DISC)]
 BUCKET = 0x10000  # report granularity in bytes of address space
@@ -202,26 +199,28 @@ def main():
         block(title, round(100 * (n[2] - a[1]) / (n[3] + d)),
               [f"Serial: {serial}", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own] + ["", f"| | Main executable | {ov_files} overlays | Total |", "|---|---:|---:|---:|"]
               + [f"| {what} | {' | '.join(cells)} |" for what, cells in rows])
-    # Europe 2001 is in progress: its main program is linked by tools/link_pal.py pal-2001, its overlays are not built yet
-    e01 = ROOT / "build/pal-2001/link/summary.json"
-    if not e01.exists():
-        sys.exit(f"{e01} is missing: run `make pal-2001` first (it needs rom/pal-2001)")
-    e = json.loads(e01.read_text())
-    e_over = sum(p.stat().st_size for p in (ROOT / "rom/pal-2001/disc").rglob("*.BIN"))
-    c_n, c_b = e["matched"] - e["asm"], e["matched_bytes"] - e["asm_bytes"]
-    own = [("eu-2001-matched-functions", "Code matched: functions", e["matched"], e["total"]),
-           ("eu-2001-matched-code", "Code matched: bytes", e["matched_bytes"], e["total_bytes"]),
-           ("eu-2001-c-functions", "Code in C: functions", c_n, e["total"]),
-           ("eu-2001-c-code", "Code in C: bytes", c_b, e["total_bytes"]),
-           ("eu-2001-data", "Data in source: bytes", 0, e["data_bytes"])]
-    gauges += own
-    block("Europe, original 2001 release, disc version 1.10",
-          round(100 * c_b / (e["total_bytes"] + e["data_bytes"] + e_over)),
-          ["Serial: `SLES_503.82`", "", "In progress. The bars and numbers cover the main program; its 54 overlays are not "
-           "built yet and count as nothing done in the percentage above.", ""]
-          + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own]
-          + ["", "| | Main executable |", "|---|---:|"]
-          + [f"| {what.replace(':', ',')} | {share_of(done, total)} |" for _, what, done, total in own])
+    # the 2001 releases are in progress: tools/link_pal.py links their main programs, their overlays are not built yet
+    for version, prefix, title, serial in (
+            ("pal-2001", "eu-2001", "Europe, original 2001 release, disc version 1.10", "SLES_503.82"),
+            ("ntsc-u-2001", "us-2001", "USA, original 2001 release, disc version 1.20", "SLUS_202.28")):
+        summary = ROOT / f"build/{version}/link/summary.json"
+        if not summary.exists():
+            sys.exit(f"{summary} is missing: run `make {version}` first (it needs rom/{version})")
+        e = json.loads(summary.read_text())
+        e_over = sum(p.stat().st_size for p in (ROOT / f"rom/{version}/disc").rglob("*.BIN"))
+        c_n, c_b = e["matched"] - e["asm"], e["matched_bytes"] - e["asm_bytes"]
+        own = [(f"{prefix}-matched-functions", "Code matched: functions", e["matched"], e["total"]),
+               (f"{prefix}-matched-code", "Code matched: bytes", e["matched_bytes"], e["total_bytes"]),
+               (f"{prefix}-c-functions", "Code in C: functions", c_n, e["total"]),
+               (f"{prefix}-c-code", "Code in C: bytes", c_b, e["total_bytes"]),
+               (f"{prefix}-data", "Data in source: bytes", 0, e["data_bytes"])]
+        gauges += own
+        block(title, round(100 * c_b / (e["total_bytes"] + e["data_bytes"] + e_over)),
+              [f"Serial: `{serial}`", "", "In progress. The bars and numbers cover the main program; its 54 overlays are not "
+               "built yet and count as nothing done in the percentage above.", ""]
+              + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own]
+              + ["", "| | Main executable |", "|---|---:|"]
+              + [f"| {what.replace(':', ',')} | {share_of(done, total)} |" for _, what, done, total in own])
     for title, serial, state in PLANNED:
         block(title, 0, [f"Serial: {serial}", "", state])
 

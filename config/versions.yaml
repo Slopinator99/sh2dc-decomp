@@ -35,7 +35,7 @@ versions:
     sha1: TODO
 
   ntsc-u-2001:
-    role: planned
+    role: in progress
     platform: ps2
     region: NTSC-U
     edition: original 2001 release

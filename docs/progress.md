@@ -2964,11 +2964,11 @@ in the other executables, with addresses masked. These are estimates, not matche
 ## Europe 2001 build (2026-12-27)
 
 `make pal-2001` links the main program of Europe 2001 (`SLES_503.82`) from the shared source and compares it function by
-function. First result: 4,708 of 5,353 functions match (87.9%, 69.5% of the code bytes), 4,247 of them in C.
+function. First result: 4,708 functions, of 5,336 (17 entries of the first function list were not functions).
 
 How it is built:
 
-- `config/pal-2001/functions.txt` lists its functions with their v2.01 counterparts; 46 have none. They were paired by
+- `config/pal-2001/functions.txt` lists its functions with their v2.01 counterparts; 32 have none. They were paired by
   unique code, then by following calls and addresses, then by order between paired neighbours.
 - `config/pal-2001/shifts.txt` maps addresses as for the Director's Cut. The Sony library lies between the game's files
   here (0x1E5AC0 to 0x212C98) and at the end in v2.01; its variables moved with it.
@@ -2984,7 +2984,24 @@ What differs from v2.01:
   0x18), as entries were inserted before them. The large block behind `D_011F3300` is 0xB9A0 bytes smaller in front of
   the fields used most (0x2B37A was 0x1F9DA).
 
-Left: 275 C functions, 150 `asm` blocks and 98 ee-gcc (library) functions with other code, 24 helper functions in shared files, 52 that
-are built and differ, and the 46 without a counterpart. The 54 overlays are not built for this version yet.
+Left after that first result: 275 C functions, 150 `asm` blocks and 98 ee-gcc (library) functions with other code, 24 helper functions in shared files, 52 that
+are built and differ, and those without a counterpart. The 54 overlays are not built for this version yet.
 `tools/version_consts.py` finds changed constants by itself; `--show 1 8` lists the near misses, which need an edit by hand
 (added or removed checks, renumbered `case` labels).
+
+## USA 2001 build (2026-12-27)
+
+The disc: `SLUS_202.28`, `VER = 1.20`, program dated 2001-08-14. The image has the SHA-1 its dump log gives. It is the original
+release; the v2.01 disc with the same serial is the later one with *Born From a Wish*. `make ntsc-u-2001` builds it like
+Europe 2001, with `VERSION_2001` only: 4,654 of 5,325 main functions match (87.3%, 67.3% of the code bytes), 4,201 of them in C.
+Europe 2001 stands at 4,744 of 5,336.
+
+- **USA 1.20 is the older code.** Where the two 2001 releases differ, Europe mostly has the code of v2.01: an extra argument of
+  `___fsCmdRead`, a range check in `enMKNAnimeReset`, `D_011367E2` as a short (a byte in USA 1.20), `Check_RevChara`
+  limits 0x12F and 0x82C (0x12E and 0x82A). `V2001S(now, eu, us)` in `include/version.h` is for such values.
+- **Tied to *Born From a Wish*.** `D_0123626C`, which later code compares with 1 to tell the scenarios apart, is not read in the
+  2001 versions of `shGetJamesKickStartPos` and `shGetJamesTrampStartPos`, and the save code (`func_00237CB0`) does not store it.
+  Kinds 28 to 30 of `func_00123030` (weapon attacks) do not exist in 2001. That the flag means the scenario is an inference
+  from its use, not a name from the game.
+- **`case` labels are read from the original jump tables**, as the code bytes of a `switch` only show how many entries it has.
+- **Save card work area:** file entries were 20 bytes (28 in v2.01), a port's list 0x7404 bytes (0xA26C), starting at 0x9D04 (0xCB6C).
