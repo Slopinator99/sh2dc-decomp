@@ -1,4 +1,5 @@
 /* BoatCheckAnimeSpeed (src/Chacter/m3_boat.c, beta debug symbols, fill) */
+#include "version.h"
 void shCharacterAnimeSpeedAdd(void);
 void shCharacterAnimeFrameGet(void);
 void func_0025DE10(void);
@@ -40,7 +41,9 @@ asm void BoatCheckAnimeSpeed(void) {
     movn $v1, $t6, $t7
     .word 0x3C010121 /* lui $at, %hi(D_0120D508) */
     .word 0x8424D508 /* lh $a0, %lo(D_0120D508)($at) */
+#ifndef VERSION_2001
     nop
+#endif
     slt $t7, $a0, $zero
     neg $t6, $a0
     movn $a0, $t6, $t7
@@ -68,7 +71,9 @@ asm void BoatCheckAnimeSpeed(void) {
     movn $v1, $t6, $t7
     .word 0x3C010121 /* lui $at, %hi(D_0120D500) */
     .word 0x8424D500 /* lh $a0, %lo(D_0120D500)($at) */
+#ifndef VERSION_2001
     nop
+#endif
     slt $t7, $a0, $zero
     neg $t6, $a0
     movn $a0, $t6, $t7

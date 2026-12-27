@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCheckHitSwordVectorDynamicFloor (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C5920[];
@@ -25,10 +26,10 @@ asm void clCheckHitSwordVectorDynamicFloor(void) {
     addiu $s2, $zero, 0x1
     movn $s2, $zero, $v1
     paddub $s0, $zero, $zero
-    .word 0x100000A7 /* b .L00139F98 */
+    .word V2001(0x100000A7, 0x100000A5) /* b .L00139F98 */
     nop
     paddub $s1, $zero, $zero
-    .word 0x10000092 /* b .L00139F50 */
+    .word V2001(0x10000092, 0x10000090) /* b .L00139F50 */
     nop
     sll $v1, $s2, 4
     addu $v1, $v1, $s2
@@ -44,7 +45,7 @@ asm void clCheckHitSwordVectorDynamicFloor(void) {
     addu $a2, $v1, $a2
     lw $a3, 0x8($a2)
     addiu $a2, $zero, 0xC
-    .word 0x10E6007F /* beq $a3, $a2, .L00139F48 */
+    .word V2001(0x10E6007F, 0x10E6007D) /* beq $a3, $a2, .L00139F48 */
     nop
     la $v0, D_004C5924
     addu $v0, $v0, $a1
@@ -108,7 +109,7 @@ asm void clCheckHitSwordVectorDynamicFloor(void) {
     paddub $a2, $s4, $zero
     jal clCheckSubLineToPlane
     nop
-    .word 0x10400037 /* beqz $v0, .L00139F48 */
+    .word V2001(0x10400037, 0x10400035) /* beqz $v0, .L00139F48 */
     nop
     addiu $a0, $sp, 0x90
     addiu $v1, $sp, 0xCC
@@ -125,14 +126,24 @@ asm void clCheckHitSwordVectorDynamicFloor(void) {
     lwc1 $f0, 0x0($s3)
     c.lt.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45000026 /* bc1f .L00139F48 */
+#else
+    .word 0x45000024 /* bc1f 0x290 */
+#endif
     nop
     swc1 $f1, 0x0($s3)
     addiu $v0, $zero, 0x1
     sw $v0, 0x0($s6)
+#ifndef VERSION_2001
     addiu $v0, $s6, 0x10
+#endif
     lq $t7, 0x0($a0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v0)
+#else
+    sq $t7, 0x10($s6)
+#endif
     sll $v0, $s2, 4
     addu $v0, $v0, $s2
     sll $v1, $v0, 2
@@ -161,7 +172,9 @@ asm void clCheckHitSwordVectorDynamicFloor(void) {
     lw $v1, 0x0($a1)
     addu $v1, $v1, $a0
     sw $v1, 0x30($s6)
+#ifndef VERSION_2001
     nop
+#endif
     addiu $s1, $s1, 0x1
     nop
     sll $v1, $s2, 4
@@ -177,7 +190,7 @@ asm void clCheckHitSwordVectorDynamicFloor(void) {
     lw $v1, 0x0($a1)
     addu $v1, $v1, $a0
     lbu $v1, 0x0($v1)
-    .word 0x1460FF60 /* bnez $v1, .L00139D0C */
+    .word V2001(0x1460FF60, 0x1460FF62) /* bnez $v1, .L00139D0C */
     nop
     addiu $s0, $s0, 0x1
     nop
@@ -188,7 +201,7 @@ asm void clCheckHitSwordVectorDynamicFloor(void) {
     addu $v1, $v1, $a0
     lw $v1, 0x0($v1)
     slt $v1, $s0, $v1
-    .word 0x1460FF51 /* bnez $v1, .L00139D00 */
+    .word V2001(0x1460FF51, 0x1460FF53) /* bnez $v1, .L00139D00 */
     nop
     lq $ra, 0x70($sp)
     lq $s6, 0x60($sp)

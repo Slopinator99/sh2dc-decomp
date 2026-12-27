@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01136600[];
 extern char D_011367FC[];
@@ -51,10 +52,18 @@ asm void func_001AA600(void) {
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367E4) */
     .word 0x842367E4 /* lh $v1, %lo(D_011367E4)($at) */
-    .word 0x18600193 /* blez $v1, .L001AACA8 */
+    .word V2001(0x18600193, 0x18600191) /* blez $v1, .L001AACA8 */
     nop
+#ifndef VERSION_2001
     .word 0x3C020113 /* lui $v0, %hi(shadow_micro_frame_point) */
     .word 0x24447250 /* addiu $a0, $v0, %lo(shadow_micro_frame_point) */
+#elif defined(VERSION_PAL)
+    .word 0x3C020112 /* lui %hi(D_01137250) */
+    .word 0x24445250 /* addiu %lo(D_01137250) */
+#else
+    .word 0x3C020112 /* lui %hi(D_01137250) */
+    .word 0x2444E550 /* addiu %lo(D_01137250) */
+#endif
     paddub $a1, $s5, $zero
     addiu $a2, $sp, 0x90
     paddub $a3, $zero, $zero
@@ -62,16 +71,16 @@ asm void func_001AA600(void) {
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367F0) */
     .word 0x842367F0 /* lh $v1, %lo(D_011367F0)($at) */
-    .word 0x18600188 /* blez $v1, .L001AACA8 */
+    .word V2001(0x18600188, 0x18600186) /* blez $v1, .L001AACA8 */
     nop
     paddub $s0, $zero, $zero
-    .word 0x10000181 /* b .L001AAC98 */
+    .word V2001(0x10000181, 0x1000017F) /* b .L001AAC98 */
     nop
     sll $v1, $s0, 2
     la $a0, D_011367FC
     addu $a0, $a0, $v1
     lw $a0, 0x0($a0)
-    .word 0x10800178 /* beqz $a0, .L001AAC90 */
+    .word V2001(0x10800178, 0x10800176) /* beqz $a0, .L001AAC90 */
     nop
     la $a0, D_011367FC
     addu $a0, $a0, $v1
@@ -98,7 +107,7 @@ asm void func_001AA600(void) {
     lw $v1, 0x0($v1)
     lh $a0, 0xC($v1)
     addiu $v1, $zero, 0x8
-    .word 0x14830159 /* bne $a0, $v1, .L001AAC90 */
+    .word V2001(0x14830159, 0x14830157) /* bne $a0, $v1, .L001AAC90 */
     nop
     sll $a0, $s0, 2
     la $v0, D_011367FC
@@ -250,14 +259,14 @@ asm void func_001AA600(void) {
     lw $v0, 0x0($v0)
     lh $v0, 0xC($v0)
     slti $v0, $v0, 0x6
-    .word 0x1440006A /* bnez $v0, .L001AAB70 */
+    .word V2001(0x1440006A, 0x14400068) /* bnez $v0, .L001AAB70 */
     nop
     la $v0, D_011367FC
     addu $v0, $v0, $a0
     lw $v0, 0x0($v0)
     lh $v0, 0xC($v0)
     slti $at, $v0, 0x9
-    .word 0x10200062 /* beqz $at, .L001AAB70 */
+    .word V2001(0x10200062, 0x10200060) /* beqz $at, .L001AAB70 */
     nop
     la $v0, D_011367FC
     addu $v0, $v0, $a0
@@ -278,14 +287,14 @@ asm void func_001AA600(void) {
     lw $v1, 0x0($v1)
     lhu $v1, 0x4($v1)
     slti $v1, $v1, 0x100
-    .word 0x1460002A /* bnez $v1, .L001AAAF0 */
+    .word V2001(0x1460002A, 0x14600029) /* bnez $v1, .L001AAAF0 */
     nop
     la $v1, D_011367FC
     addu $v1, $v1, $v0
     lw $v1, 0x0($v1)
     lhu $v1, 0x4($v1)
     slti $at, $v1, 0x104
-    .word 0x10200022 /* beqz $at, .L001AAAF0 */
+    .word V2001(0x10200022, 0x10200021) /* beqz $at, .L001AAAF0 */
     nop
     la $v1, D_011367FC
     addu $v1, $v1, $v0
@@ -308,12 +317,18 @@ asm void func_001AA600(void) {
     sll $v1, $s0, 2
     la $v0, D_011367FC
     addu $v0, $v0, $v1
+#ifndef VERSION_2001
     lw $v0, 0x0($v0)
     addiu $v1, $v0, 0x10
+#elif defined(VERSION_PAL)
+    .word 0x8C430000 /* lw %lo(D_01132000) */
+#else
+    .word 0x8C430000 /* lw %lo(D_01138D00) */
+#endif
     la $v0, D_01136600
-    lq $t7, 0x0($v1)
+    lq $t7, V2001(0x0, 0x10)($v1)
     sq $t7, 0x0($v0)
-    .word 0x1000001B /* b .L001AAB58 */
+    .word V2001(0x1000001B, 0x1000001A) /* b .L001AAB58 */
     nop
     sll $v1, $s0, 2
     la $v0, D_011367FC
@@ -321,22 +336,28 @@ asm void func_001AA600(void) {
     lw $v0, 0x0($v0)
     lhu $v0, 0x4($v0)
     slti $v0, $v0, 0x800
-    .word 0x14400012 /* bnez $v0, .L001AAB58 */
+    .word V2001(0x14400012, 0x14400011) /* bnez $v0, .L001AAB58 */
     nop
     la $v0, D_011367FC
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
     lhu $v0, 0x4($v0)
-    slti $at, $v0, 0x80B
-    .word 0x1020000A /* beqz $at, .L001AAB58 */
+    slti $at, $v0, V2001(0x80B, 0x809)
+    .word V2001(0x1020000A, 0x10200009) /* beqz $at, .L001AAB58 */
     nop
     la $v0, D_011367FC
     addu $v0, $v0, $v1
+#ifndef VERSION_2001
     lw $v0, 0x0($v0)
     addiu $v1, $v0, 0x10
+#elif defined(VERSION_PAL)
+    .word 0x8C430000 /* lw %lo(D_01132000) */
+#else
+    .word 0x8C430000 /* lw %lo(D_01138D00) */
+#endif
     la $v0, D_01136600
     lq $t7, 0x0($v0)
-    sq $t7, 0x0($v1)
+    sq $t7, V2001(0x0, 0x10)($v1)
     addiu $v0, $zero, 0x3E7
     sh $v0, 0x1FA($sp)
     lui $v0, (0x45BB8000 >> 16)
@@ -411,7 +432,7 @@ asm void func_001AA600(void) {
     addiu $s0, $s0, 0x1
     nop
     slti $v1, $s0, 0x10
-    .word 0x1460FE7E /* bnez $v1, .L001AA698 */
+    .word V2001(0x1460FE7E, 0x1460FE80) /* bnez $v1, .L001AA698 */
     nop
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367E6) */
@@ -528,7 +549,7 @@ asm void func_001AA600(void) {
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367EE) */
     .word 0x842367EE /* lh $v1, %lo(D_011367EE)($at) */
-    .word 0x1860009B /* blez $v1, .L001AB108 */
+    .word V2001(0x1860009B, 0x18600097) /* blez $v1, .L001AB108 */
     nop
     .word 0x3C020113 /* lui $v0, %hi(D_011369D0) */
     .word 0x244469D0 /* addiu $a0, $v0, %lo(D_011369D0) */
@@ -539,23 +560,23 @@ asm void func_001AA600(void) {
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367F0) */
     .word 0x842367F0 /* lh $v1, %lo(D_011367F0)($at) */
-    .word 0x18600090 /* blez $v1, .L001AB108 */
+    .word V2001(0x18600090, 0x1860008C) /* blez $v1, .L001AB108 */
     nop
     paddub $s0, $zero, $zero
-    .word 0x10000089 /* b .L001AB0F8 */
+    .word V2001(0x10000089, 0x10000085) /* b .L001AB0F8 */
     nop
     sll $a1, $s0, 2
     la $v1, D_011367FC
     addu $v1, $v1, $a1
     lw $v1, 0x0($v1)
-    .word 0x10600080 /* beqz $v1, .L001AB0F0 */
+    .word V2001(0x10600080, 0x1060007C) /* beqz $v1, .L001AB0F0 */
     nop
     la $v1, D_011367FC
     addu $v1, $v1, $a1
     lw $v1, 0x0($v1)
     lh $a0, 0xC($v1)
     addiu $v1, $zero, 0x5
-    .word 0x14830078 /* bne $a0, $v1, .L001AB0F0 */
+    .word V2001(0x14830078, 0x14830074) /* bne $a0, $v1, .L001AB0F0 */
     nop
     .word 0x1220000B /* beqz $s1, .L001AAF44 */
     nop
@@ -566,7 +587,7 @@ asm void func_001AA600(void) {
     paddub $a2, $s1, $zero
     jal func_00271EC0
     nop
-    .word 0x1000005E /* b .L001AB0B8 */
+    .word V2001(0x1000005E, 0x1000005A) /* b .L001AB0B8 */
     nop
     addiu $v0, $zero, 0x3E7
     sh $v0, 0x1FA($sp)
@@ -634,12 +655,14 @@ asm void func_001AA600(void) {
     .word 0x16820005 /* bne $s4, $v0, .L001AB070 */
     nop
     addiu $v0, $zero, 0x1E
-    .word 0x1262000E /* beq $s3, $v0, .L001AB0A0 */
+    .word V2001(0x1262000E, 0x1262000A) /* beq $s3, $v0, .L001AB0A0 */
     nop
     nop
+#ifndef VERSION_2001
     addiu $v0, $zero, 0x10
     .word 0x1282000A /* beq $s4, $v0, .L001AB0A0 */
     nop
+#endif
     sll $v1, $s0, 2
     la $v0, D_011367FC
     addu $v0, $v0, $v1
@@ -647,7 +670,9 @@ asm void func_001AA600(void) {
     lwc1 $f0, 0x14($v0)
     sub.s $f0, $f0, $f12
     swc1 $f0, 0x14($v0)
+#ifndef VERSION_2001
     nop
+#endif
     lui $v0, (0x3F99999A >> 16)
     ori $v0, $v0, (0x3F99999A & 0xFFFF)
     mtc1 $v0, $f1
@@ -669,7 +694,7 @@ asm void func_001AA600(void) {
     addiu $s0, $s0, 0x1
     nop
     slti $v1, $s0, 0x10
-    .word 0x1460FF76 /* bnez $v1, .L001AAED8 */
+    .word V2001(0x1460FF76, 0x1460FF7A) /* bnez $v1, .L001AAED8 */
     nop
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367E8) */
@@ -784,7 +809,7 @@ asm void func_001AA600(void) {
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
     lhu $v0, 0x4($v0)
-    slti $at, $v0, 0x80B
+    slti $at, $v0, V2001(0x80B, 0x809)
     .word 0x10200006 /* beqz $at, .L001AB318 */
     nop
     addiu $v1, $sp, 0x160
@@ -862,7 +887,7 @@ asm void func_001AA600(void) {
     addu $a0, $a0, $v1
     lw $a0, 0x0($a0)
     lhu $a0, 0x4($a0)
-    slti $at, $a0, 0x80B
+    slti $at, $a0, V2001(0x80B, 0x809)
     .word 0x1020001B /* beqz $at, .L001AB4B8 */
     nop
     la $a0, D_011367FC
@@ -919,12 +944,19 @@ asm void func_001AA600(void) {
     la $v0, D_011367FC
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
+#ifndef VERSION_2001
     addiu $v0, $v0, 0x20
     addiu $a1, $sp, 0x190
-    lq $t7, 0x0($v0)
+#else
+    addiu $a1, $sp, 0x190
+#endif
+    lq $t7, V2001(0x0, 0x20)($v0)
     sq $t7, 0x0($a1)
     lui $v0, (0xBF800000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($a1)
     qmtc2.ni $t7, $vf5
@@ -933,12 +965,20 @@ asm void func_001AA600(void) {
     addiu $v0, $zero, 0x51
     .word 0x1622000D /* bne $s1, $v0, .L001AB5A4 */
     nop
+#ifndef VERSION_2001
     mtc1 $zero, $f12
+#else
+    mtc1 $zero, $f14
+    nop
+    .word 0x46007306 /* mov.s $f12,$f14 */
+#endif
     lui $v0, (0x3DCCCCCD >> 16)
     ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
     mtc1 $v0, $f13
+#ifndef VERSION_2001
     nop
     mov.s $f14, $f12
+#endif
     addiu $a0, $sp, 0x90
     paddub $a2, $zero, $zero
     jal func_002BE4A0
@@ -972,6 +1012,9 @@ asm void func_001AA600(void) {
     lui $v0, (0x461C4000 >> 16)
     ori $v0, $v0, (0x461C4000 & 0xFFFF)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($v1)
     qmtc2.ni $t7, $vf5
@@ -989,21 +1032,35 @@ asm void func_001AA600(void) {
     paddub $a3, $zero, $zero
     jal shadow_set_micro_params
     nop
+#ifndef VERSION_2001
     nop
     sll $a1, $s0, 2
+#else
+    sll $a1, $s0, 2
+#endif
     la $v1, D_011367FC
     addu $v1, $v1, $a1
     lw $v1, 0x0($v1)
+#ifndef VERSION_2001
     addiu $a0, $v1, 0x10
     addiu $v1, $sp, 0x180
     lq $t7, 0x0($v1)
     sq $t7, 0x0($a0)
+#elif defined(VERSION_PAL)
+    addiu $a0, $sp, 0x180
+    lq $t7, 0x0($a0)
+    .word 0x7C6F0010 /* sq %lo(D_01132010) */
+#else
+    addiu $a0, $sp, 0x180
+    lq $t7, 0x0($a0)
+    .word 0x7C6F0010 /* sq %lo(D_01138D10) */
+#endif
     la $v1, D_011367FC
     addu $v1, $v1, $a1
     lw $v1, 0x0($v1)
     lh $a0, 0xC($v1)
     addiu $v1, $zero, 0x4
-    .word 0x1483000C /* bne $a0, $v1, .L001AB6D0 */
+    .word V2001(0x1483000C, 0x1483000D) /* bne $a0, $v1, .L001AB6D0 */
     nop
     la $v0, D_011367FC
     addu $v1, $v0, $a1
@@ -1013,6 +1070,9 @@ asm void func_001AA600(void) {
     lw $a0, 0x0($v1)
     addiu $a1, $v0, 0x10
     jal sh2shd_renew_char_man_parallel
+#ifdef VERSION_2001
+    nop
+#endif
     nop
     addiu $s0, $s0, 0x1
     nop
@@ -1047,12 +1107,19 @@ asm void func_001AA600(void) {
     la $v0, D_0113683C
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
+#ifndef VERSION_2001
     addiu $v0, $v0, 0x20
     addiu $a1, $sp, 0x1E0
-    lq $t7, 0x0($v0)
+#else
+    addiu $a1, $sp, 0x1E0
+#endif
+    lq $t7, V2001(0x0, 0x20)($v0)
     sq $t7, 0x0($a1)
     lui $v0, (0xBF800000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($a1)
     qmtc2.ni $t7, $vf5
@@ -1065,6 +1132,9 @@ asm void func_001AA600(void) {
     lui $v0, (0x461C4000 >> 16)
     ori $v0, $v0, (0x461C4000 & 0xFFFF)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($a1)
     qmtc2.ni $t7, $vf5
@@ -1103,9 +1173,14 @@ asm void func_001AA600(void) {
     addiu $a2, $sp, 0x90
     paddub $a3, $zero, $zero
     jal shadow_set_micro_params
+#ifndef VERSION_2001
     nop
     nop
     sll $v1, $s0, 2
+#else
+    nop
+    sll $v1, $s0, 2
+#endif
     la $v0, D_0113683C
     addu $v0, $v0, $v1
     addiu $a0, $sp, 0x1F8
@@ -1138,7 +1213,11 @@ asm void func_001AA600(void) {
     nop
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367E2) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x8025DAE1 /* lb %lo(D_011367E1) */
+#else
     .word 0x842567E2 /* lh $a1, %lo(D_011367E2)($at) */
+#endif
     addiu $a0, $zero, 0x1
     .word 0x14A40007 /* bne $a1, $a0, .L001AB914 */
     nop

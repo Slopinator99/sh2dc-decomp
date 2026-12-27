@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcMakeNormalWatchTgtPos (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003C35F0[];
@@ -56,17 +57,28 @@ asm void vcMakeNormalWatchTgtPos(void) {
     sw $v1, 0xC($s2)
     .word 0x1000007D /* b .L0019FFD0 */
     nop
+#ifndef VERSION_2001
     addiu $a0, $s1, 0x1A0
     addiu $v0, $s1, 0x70
     lwc1 $f2, 0x0($a0)
     lwc1 $f8, 0x0($v0)
     lwc1 $f9, 0x8($a0)
     lwc1 $f10, 0x8($v0)
+#else
+    lwc1 $f2, 0x1A0($s1)
+    lwc1 $f8, 0x70($s1)
+    lwc1 $f9, 0x1A8($s1)
+    lwc1 $f10, 0x78($s1)
+#endif
     sub.s $f2, $f2, $f8
     sub.s $f9, $f9, $f10
     mula.s $f2, $f2
     madd.s $f2, $f9, $f9
     .word 0x46020084 /* c1 0x20084 */
+#ifdef VERSION_2001
+    nop
+    nop
+#endif
     addiu $v0, $zero, 0x4
     .word 0x1062001A /* beq $v1, $v0, .L0019FE7C */
     nop
@@ -94,8 +106,16 @@ asm void vcMakeNormalWatchTgtPos(void) {
     mtc1 $zero, $f12
     .word 0x10000045 /* b .L0019FF8C */
     nop
+#ifndef VERSION_2001
     .word 0x3C010113 /* lui $at, %hi(stage) */
     .word 0x8C2277A0 /* lw $v0, %lo(stage)($at) */
+#elif defined(VERSION_PAL)
+    .word 0x3C010112 /* lui %hi(D_011377A0) */
+    .word 0x8C2257A0 /* lw %lo(D_011377A0) */
+#else
+    .word 0x3C010112 /* lui %hi(D_011377A0) */
+    .word 0x8C22EAA0 /* lw %lo(D_011377A0) */
+#endif
     lw $v1, 0x24($v0)
     addiu $v0, $zero, 0x1
     .word 0x1462001C /* bne $v1, $v0, .L0019FF00 */

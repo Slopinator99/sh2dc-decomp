@@ -34,16 +34,16 @@ void func_00203A50(s32 arg0) {
     temp_s0 = func_00120DE0(arg0, 2);
     if (D_003FFC94 <= D_003FFC98 / 3) {
         func_001075C0(&D_003FF804, 1);
-#if !defined(VERSION_2001) || defined(VERSION_PAL)
         func_001075E0(&D_003FF804, 8);
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
         func_001075C0(&D_003FF800, 1);
-#endif
         func_001075E0(&D_003FF800, 8);
+#endif
     }
     if (D_003FFC94 <= D_003FFC98 * 2 / 3 && *temp_s0 == 0x72) {
-#if !defined(VERSION_2001) || defined(VERSION_PAL)
         func_001075C0(&D_003FF80C, 0x40);
-#endif
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
         func_001075C0(&D_003FF808, 0x40);
+#endif
     }
 }

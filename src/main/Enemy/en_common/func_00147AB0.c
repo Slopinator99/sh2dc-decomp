@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enSetHitColumn (src/Enemy/en_common.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2E40[];
@@ -46,7 +47,7 @@ asm void enSetHitColumn(void) {
     dsra32 $a0, $a0, 0
     jal fogEraseObj
     nop
-    .word 0x10000115 /* b .L00147F90 */
+    .word V2001(0x10000115, 0x10000116) /* b .L00147F90 */
     nop
     addiu $s0, $v1, 0x20
     lwc1 $f20, 0x7C($s1)
@@ -84,26 +85,29 @@ asm void enSetHitColumn(void) {
     lwc1 $f0, 0x4($s0)
     lw $v0, 0x20($s1)
     swc1 $f0, 0xA4($v0)
-    .word 0x1000008E /* b .L00147E0C */
+    .word V2001(0x1000008E, 0x1000008F) /* b .L00147E0C */
     nop
     andi $v0, $v1, 0x40
-    .word 0x1040004D /* beqz $v0, .L00147D14 */
+    .word V2001(0x1040004D, 0x1040004E) /* beqz $v0, .L00147D14 */
     nop
     andi $v0, $v1, 0x400
-    .word 0x1440002A /* bnez $v0, .L00147C94 */
+    .word V2001(0x1440002A, 0x1440002B) /* bnez $v0, .L00147C94 */
     nop
     lb $v0, 0xB($s1)
     slti $v0, $v0, 0xA
-    .word 0x14400026 /* bnez $v0, .L00147C94 */
+    .word V2001(0x14400026, 0x14400027) /* bnez $v0, .L00147C94 */
     nop
     lb $v1, 0x0($s1)
-    .word 0x1464000D /* bne $v1, $a0, .L00147C3C */
+    .word V2001(0x1464000D, 0x1464000E) /* bne $v1, $a0, .L00147C3C */
     nop
     addiu $a0, $sp, 0xA0
     addiu $v1, $s1, 0xC0
     lui $v0, (0x3F4CCCCD >> 16)
     ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($v1)
     qmtc2.ni $t7, $vf5
@@ -263,8 +267,16 @@ asm void enSetHitColumn(void) {
     addiu $a0, $sp, 0x40
     addiu $a1, $sp, 0x70
     lw $a2, 0x20($s1)
+#ifndef VERSION_2001
     .word 0x3C020015 /* lui $v0, %hi(enFlyingFunc) */
     .word 0x24478640 /* addiu $a3, $v0, %lo(enFlyingFunc) */
+#elif defined(VERSION_PAL)
+    .word 0x3C020014 /* lui %hi(D_00148640) */
+    .word 0x24476340 /* addiu %lo(D_00148640) */
+#else
+    .word 0x3C020014 /* lui %hi(D_00148640) */
+    .word 0x24477890 /* addiu %lo(D_00148640) */
+#endif
     jal clSetCharaHitColumn
     nop
     .word 0x10000035 /* b .L00147F90 */
@@ -299,25 +311,38 @@ asm void enSetHitColumn(void) {
     addiu $a1, $sp, 0x50
     jal fogMoveObj
     nop
+#ifdef VERSION_2001
+    .word 0x0010203C /* dsll32 a0,s0,0x0 */
+    .word 0x0004203F /* dsra32 a0,a0,0x0 */
+#endif
     lui $v0, (0x3F4CCCCD >> 16)
     ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
     mtc1 $v0, $f1
     lwc1 $f0, 0x6C($sp)
     mul.s $f12, $f1, $f0
+#ifndef VERSION_2001
     dsll32 $a0, $s0, 0
     dsra32 $a0, $a0, 0
+#endif
     jal fogSetObjSize
     nop
     .word 0x1000000B /* b .L00147F90 */
     nop
+#ifdef VERSION_2001
+    .word 0x0010203C /* dsll32 a0,s0,0x0 */
+    .word 0x0004203F /* dsra32 a0,a0,0x0 */
+    addiu $a1, $sp, 0x50
+#endif
     lui $v0, (0x3F4CCCCD >> 16)
     ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
     mtc1 $v0, $f1
     lwc1 $f0, 0x6C($sp)
     mul.s $f12, $f1, $f0
+#ifndef VERSION_2001
     dsll32 $a0, $s0, 0
     dsra32 $a0, $a0, 0
     addiu $a1, $sp, 0x50
+#endif
     jal fogSetObj2
     nop
     lq $ra, 0x30($sp)

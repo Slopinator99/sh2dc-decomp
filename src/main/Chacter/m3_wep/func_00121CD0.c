@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shGetJamesWeaponPos (src/Chacter/m3_wep.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shCharacterGetSubCharacter(void);
@@ -6,7 +7,7 @@ void func_00279C70(void);
 void func_002BDB88(void);
 void func_002BDE38(void);
 asm void shGetJamesWeaponPos(void) {
-    addiu $sp, $sp, -432
+    addiu $sp, $sp, V2001(-432, -400)
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -18,7 +19,7 @@ asm void shGetJamesWeaponPos(void) {
     .word 0x3C02002D /* lui $v0, %hi(D_002D24C0) */
     .word 0x244524C0 /* addiu $a1, $v0, %lo(D_002D24C0) */
     addiu $a0, $sp, 0x100
-    addiu $v1, $zero, 0xB
+    addiu $v1, $zero, V2001(0xB, 0x9)
     lq $v0, 0x0($a1)
     addiu $a1, $a1, 0x10
     addiu $v1, $v1, -1
@@ -34,7 +35,7 @@ asm void shGetJamesWeaponPos(void) {
     addiu $a1, $zero, -1
     jal shCharacterGetSubCharacter
     nop
-    .word 0x10400099 /* beqz $v0, .L00121FA8 */
+    .word V2001(0x10400099, 0x10400096) /* beqz $v0, .L00121FA8 */
     nop
     addiu $a3, $v0, 0x60
     addiu $a2, $sp, 0x80
@@ -50,11 +51,11 @@ asm void shGetJamesWeaponPos(void) {
     nop
     lw $s0, 0xA0($v0)
     addiu $v0, $zero, 0x1
-    .word 0x12220017 /* beq $s1, $v0, .L00121DE0 */
+    .word V2001(0x12220017, 0x12220016) /* beq $s1, $v0, .L00121DE0 */
     nop
     .word 0x12200003 /* beqz $s1, .L00121D98 */
     nop
-    .word 0x10000025 /* b .L00121E28 */
+    .word V2001(0x10000025, 0x10000023) /* b .L00121E28 */
     nop
     addiu $a2, $s0, 0x10
     addiu $a1, $sp, 0xC0
@@ -68,11 +69,17 @@ asm void shGetJamesWeaponPos(void) {
     addiu $a1, $a1, 0x8
     .word 0x1C80FFF8 /* bgtz $a0, .L00121DA4 */
     nop
+#ifndef VERSION_2001
     addiu $v1, $sp, 0x50
     addiu $v0, $s0, 0x40
     lq $t7, 0x0($v0)
     sq $t7, 0x0($v1)
-    .word 0x10000013 /* b .L00121E28 */
+#else
+    addiu $v0, $sp, 0x50
+    lq $t7, 0x40($s0)
+    sq $t7, 0x0($v0)
+#endif
+    .word V2001(0x10000013, 0x10000012) /* b .L00121E28 */
     nop
     lw $v0, 0x0($s0)
     addiu $a2, $v0, 0x10
@@ -88,10 +95,16 @@ asm void shGetJamesWeaponPos(void) {
     .word 0x1C80FFF8 /* bgtz $a0, .L00121DF0 */
     nop
     lw $v0, 0x0($s0)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x40
     addiu $v0, $sp, 0x50
     lq $t7, 0x0($v1)
     sq $t7, 0x0($v0)
+#else
+    addiu $v1, $sp, 0x50
+    lq $t7, 0x40($v0)
+    sq $t7, 0x0($v1)
+#endif
     sw $zero, 0xF8($sp)
     sw $zero, 0xF4($sp)
     sw $zero, 0xF0($sp)
@@ -106,11 +119,11 @@ asm void shGetJamesWeaponPos(void) {
     lq $t7, 0x0($v0)
     sq $t7, 0x0($s3)
     addiu $v0, $zero, 0x1
-    .word 0x1222001E /* beq $s1, $v0, .L00121EDC */
+    .word V2001(0x1222001E, 0x1222001D) /* beq $s1, $v0, .L00121EDC */
     nop
     .word 0x12200003 /* beqz $s1, .L00121E78 */
     nop
-    .word 0x10000039 /* b .L00121F58 */
+    .word V2001(0x10000039, 0x10000038) /* b .L00121F58 */
     nop
     lw $v0, 0x0($s0)
     addiu $a2, $v0, 0x10
@@ -126,10 +139,16 @@ asm void shGetJamesWeaponPos(void) {
     .word 0x1C80FFF8 /* bgtz $a0, .L00121E88 */
     nop
     lw $v0, 0x0($s0)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x40
     addiu $v0, $sp, 0x60
     lq $t7, 0x0($v1)
     sq $t7, 0x0($v0)
+#else
+    addiu $v1, $sp, 0x60
+    lq $t7, 0x40($v0)
+    sq $t7, 0x0($v1)
+#endif
     sw $zero, 0xF8($sp)
     sw $zero, 0xF4($sp)
     sw $zero, 0xF0($sp)
@@ -193,7 +212,7 @@ asm void shGetJamesWeaponPos(void) {
     lq $s2, 0x20($sp)
     lq $s1, 0x10($sp)
     lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x1B0
+    addiu $sp, $sp, V2001(0x1B0, 0x190)
     jr $ra
     nop
 }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vbGetLw (src/view/vb_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char VbCoordinateStack[];
@@ -40,7 +41,7 @@ asm void vbGetLw(void) {
     sqc2 $vf6, 0x0($v1)
     paddub $s1, $zero, $zero
     paddub $s0, $zero, $zero
-    .word 0x10000032 /* b .L0019C500 */
+    .word V2001(0x10000032, 0x10000030) /* b .L0019C500 */
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
     .word 0x8C236C40 /* lw $v1, %lo(D_010F6C40)($at) */
@@ -54,21 +55,32 @@ asm void vbGetLw(void) {
     addu $v1, $v1, $a0
     lw $s2, 0x0($v1)
     lw $v1, 0x0($s2)
-    .word 0x1473000F /* bne $v1, $s3, .L0019C4B0 */
+    .word V2001(0x1473000F, 0x1473000E) /* bne $v1, $s3, .L0019C4B0 */
     nop
-    .word 0x1600000D /* bnez $s0, .L0019C4B0 */
+    .word V2001(0x1600000D, 0x1600000C) /* bnez $s0, .L0019C4B0 */
     nop
+#ifndef VERSION_2001
     addiu $a0, $s2, 0xB0
     addiu $v1, $sp, 0x50
     lq $t6, 0x0($a0)
     lq $t7, 0x10($a0)
+#else
+    addiu $v1, $sp, 0x50
+    lq $t6, 0xB0($s2)
+    lq $t7, 0xC0($s2)
+#endif
     sq $t6, 0x0($v1)
     sq $t7, 0x10($v1)
+#ifndef VERSION_2001
     lq $t6, 0x20($a0)
     lq $t7, 0x30($a0)
+#else
+    lq $t6, 0xD0($s2)
+    lq $t7, 0xE0($s2)
+#endif
     sq $t6, 0x20($v1)
     sq $t7, 0x30($v1)
-    .word 0x10000013 /* b .L0019C4F8 */
+    .word V2001(0x10000013, 0x10000012) /* b .L0019C4F8 */
     nop
     addiu $s0, $zero, 0x1
     addiu $a0, $s2, 0xB0
@@ -76,14 +88,26 @@ asm void vbGetLw(void) {
     addiu $a2, $s2, 0x10
     jal shMulMatrix
     nop
+#ifndef VERSION_2001
     addiu $a0, $s2, 0xB0
+#endif
     addiu $v1, $sp, 0x50
+#ifndef VERSION_2001
     lq $t6, 0x0($a0)
     lq $t7, 0x10($a0)
+#else
+    lq $t6, 0xB0($s2)
+    lq $t7, 0xC0($s2)
+#endif
     sq $t6, 0x0($v1)
     sq $t7, 0x10($v1)
+#ifndef VERSION_2001
     lq $t6, 0x20($a0)
     lq $t7, 0x30($a0)
+#else
+    lq $t6, 0xD0($s2)
+    lq $t7, 0xE0($s2)
+#endif
     sq $t6, 0x20($v1)
     sq $t7, 0x30($v1)
     sw $s3, 0x0($s2)
@@ -92,7 +116,7 @@ asm void vbGetLw(void) {
     nop
     .word 0x3C01010F /* lui $at, %hi(D_010F6C40) */
     .word 0x8C236C40 /* lw $v1, %lo(D_010F6C40)($at) */
-    .word 0x1460FFCC /* bnez $v1, .L0019C43C */
+    .word V2001(0x1460FFCC, 0x1460FFCE) /* bnez $v1, .L0019C43C */
     nop
     lq $ra, 0x40($sp)
     lq $s3, 0x30($sp)

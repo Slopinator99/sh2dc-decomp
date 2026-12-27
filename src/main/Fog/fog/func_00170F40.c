@@ -1,4 +1,5 @@
 /* fog_set_stay (src/Fog/fog.c, beta debug symbols, gap) */
+#include "version.h"
 extern char D_005BA340[];
 asm void fog_set_stay(void) {
     lui $v1, (0x70000800 >> 16)
@@ -44,6 +45,9 @@ asm void fog_set_stay(void) {
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     movz $t7, $zero, $v1
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     sub $v1, $v1, $t7
     andi $a2, $v1, 0x7
     lwc1 $f0, 0x4($t0)
@@ -54,6 +58,9 @@ asm void fog_set_stay(void) {
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     movz $t7, $zero, $v1
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     sub $v1, $v1, $t7
     andi $a3, $v1, 0x7
     lwc1 $f0, 0x8($t0)
@@ -64,10 +71,13 @@ asm void fog_set_stay(void) {
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     movz $t7, $zero, $v1
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     sub $v1, $v1, $t7
     andi $t0, $v1, 0x7
     paddub $t2, $zero, $zero
-    .word 0x10000028 /* b .L001710F0 */
+    .word V2001(0x10000028, 0x10000027) /* b .L001710F0 */
     nop
     andi $v1, $t2, 0x1
     addu $a0, $a2, $v1
@@ -76,20 +86,20 @@ asm void fog_set_stay(void) {
     addu $t1, $a3, $v1
     sra $v1, $t2, 2
     addu $v1, $t0, $v1
-    .word 0x0480001D /* bltz $a0, .L001710E8 */
+    .word V2001(0x0480001D, 0x0480001C) /* bltz $a0, .L001710E8 */
     nop
-    .word 0x0520001B /* bltz $t1, .L001710E8 */
+    .word V2001(0x0520001B, 0x0520001A) /* bltz $t1, .L001710E8 */
     nop
-    .word 0x04600019 /* bltz $v1, .L001710E8 */
+    .word V2001(0x04600019, 0x04600018) /* bltz $v1, .L001710E8 */
     nop
     slti $at, $a0, 0x8
-    .word 0x10200016 /* beqz $at, .L001710E8 */
+    .word V2001(0x10200016, 0x10200015) /* beqz $at, .L001710E8 */
     nop
     slti $at, $t1, 0x8
-    .word 0x10200013 /* beqz $at, .L001710E8 */
+    .word V2001(0x10200013, 0x10200012) /* beqz $at, .L001710E8 */
     nop
     slti $at, $v1, 0x8
-    .word 0x10200010 /* beqz $at, .L001710E8 */
+    .word V2001(0x10200010, 0x1020000F) /* beqz $at, .L001710E8 */
     nop
     sll $a0, $t0, 6
     sll $v1, $a3, 3
@@ -105,11 +115,13 @@ asm void fog_set_stay(void) {
     cvt.s.w $f0, $f0
     sub.s $f0, $f1, $f0
     swc1 $f0, 0x0($a0)
+#ifndef VERSION_2001
     nop
+#endif
     addiu $t2, $t2, 0x1
     nop
     slti $v1, $t2, 0x8
-    .word 0x1460FFD7 /* bnez $v1, .L00171054 */
+    .word V2001(0x1460FFD7, 0x1460FFD8) /* bnez $v1, .L00171054 */
     nop
     jr $ra
     nop

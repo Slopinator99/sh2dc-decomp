@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* EFCTSetDischargeCartridgeEddie (src/Effect/ef_cartridge.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shRandF(void);
@@ -15,22 +16,36 @@ asm void EFCTSetDischargeCartridgeEddie(void) {
     sq $s0, 0x0($sp)
     paddub $s2, $a0, $zero
     paddub $s1, $zero, $zero
-    .word 0x10000086 /* b .L00209058 */
+    .word V2001(0x10000086, 0x10000084) /* b .L00209058 */
     nop
+#ifndef VERSION_2001
     .word 0x3C020021 /* lui $v0, %hi(EFCTCartridgeDischarge) */
     .word 0x24449080 /* addiu $a0, $v0, %lo(EFCTCartridgeDischarge) */
+#elif defined(VERSION_PAL)
+    .word 0x3C020023 /* lui %hi(D_00209080) */
+    .word 0x24441160 /* addiu %lo(D_00209080) */
+#else
+    .word 0x3C020023 /* lui %hi(D_00209080) */
+    .word 0x2444FB10 /* addiu %lo(D_00209080) */
+#endif
     addiu $a1, $zero, 0x4
     jal shTSKSetTask
     nop
     paddub $s0, $v0, $zero
-    .word 0x1200007C /* beqz $s0, .L00209050 */
+    .word V2001(0x1200007C, 0x1200007A) /* beqz $s0, .L00209050 */
     nop
     addiu $v0, $zero, 0x9
     sw $v0, 0x10($s0)
     sw $zero, 0xC($s0)
+#ifndef VERSION_2001
     addiu $v0, $s0, 0x40
+#endif
     lq $t7, 0x0($s2)
+#ifndef VERSION_2001
     sq $t7, 0x0($v0)
+#else
+    sq $t7, 0x40($s0)
+#endif
     jal shRandF
     nop
     lui $v0, (0x3F000000 >> 16)
@@ -52,10 +67,16 @@ asm void EFCTSetDischargeCartridgeEddie(void) {
     addiu $a1, $sp, 0x90
     jal vwVectorToAngle
     nop
+#ifndef VERSION_2001
     addiu $v1, $s0, 0x60
+#endif
     addiu $v0, $sp, 0x40
     lq $t7, 0x0($v0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v1)
+#else
+    sq $t7, 0x60($s0)
+#endif
     jal shRandF
     nop
     lui $v0, (0xC111361E >> 16)
@@ -151,7 +172,7 @@ asm void EFCTSetDischargeCartridgeEddie(void) {
     addiu $s1, $s1, 0x1
     nop
     slti $v1, $s1, 0x6
-    .word 0x1460FF79 /* bnez $v1, .L00208E44 */
+    .word V2001(0x1460FF79, 0x1460FF7B) /* bnez $v1, .L00208E44 */
     nop
     lq $ra, 0x30($sp)
     lq $s2, 0x20($sp)

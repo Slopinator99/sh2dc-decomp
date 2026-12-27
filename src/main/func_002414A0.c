@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* Stage light setup: picks the light table entry for the current map block. */
 typedef struct {
     int id;                 /* 0x000 */
@@ -46,12 +47,15 @@ void func_002414A0(int unused, int stage) {
     }
     e = t.tbl[area];
     if (area == 2 || area == 3) {
+#ifndef VERSION_2001
         if (D_0123626C == 1) {
             func_001849D0(0);
             while (e->id != -2) {
                 e++;
             }
-        } else if ((D_011377CC >> 27) & 1) {
+        } else
+#endif
+        if ((D_011377CC >> 27) & 1) {
             func_001849D0(1);
             while (e->id != -1) {
                 e++;

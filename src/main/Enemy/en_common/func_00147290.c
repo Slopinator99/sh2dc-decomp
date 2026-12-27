@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enMoveExec (src/Enemy/en_common.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0058B300[];
@@ -10,7 +11,7 @@ void shAngleRegulate(void);
 void shRotVectorY(void);
 void shGetDT(void);
 asm void enMoveExec(void) {
-    addiu $sp, $sp, -144
+    addiu $sp, $sp, V2001(-144, -128)
     sq $ra, 0x30($sp)
     sq $s1, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -223,23 +224,33 @@ asm void enMoveExec(void) {
     .word 0x10830004 /* beq $a0, $v1, .L001475EC */
     nop
     addiu $v1, $zero, 0x5
+#ifndef VERSION_2001
     .word 0x14830109 /* bne $a0, $v1, .L00147A0C */
+#elif defined(VERSION_PAL)
+    .word 0x148300E1 /* bne $a0, $v1, .L00147A0C */
+#else
+    .word 0x148300D4 /* bne $a0, $v1, .L00147A0C */
+#endif
     nop
     lb $v1, 0x0($s0)
     addiu $v0, $zero, 0x7
-    .word 0x1062000C /* beq $v1, $v0, .L00147628 */
+    .word V2001(0x1062000C, 0x1062000A) /* beq $v1, $v0, .L00147628 */
     nop
     addiu $v0, $zero, 0xA
-    .word 0x10620009 /* beq $v1, $v0, .L00147628 */
+    .word V2001(0x10620009, 0x10620007) /* beq $v1, $v0, .L00147628 */
     nop
     addiu $v0, $zero, 0xF
-    .word 0x10620006 /* beq $v1, $v0, .L00147628 */
+    .word V2001(0x10620006, 0x10620004) /* beq $v1, $v0, .L00147628 */
     nop
     lw $v0, 0x20($s0)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $v0, 0xE0
     lq $t7, 0x0($v1)
-    sq $t7, 0x0($v0)
+#else
+    lq $t7, 0x20($v0)
+#endif
+    sq $t7, V2001(0x0, 0xE0)($v0)
     jal shGetDT
     nop
     addiu $v1, $sp, 0x40
@@ -336,11 +347,21 @@ asm void enMoveExec(void) {
     jal enCheckForbiddenArea
     nop
     lw $v0, 0x20($s0)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
+#else
+    addiu $v0, $v0, 0x20
+#endif
     addiu $a0, $sp, 0x50
+#ifndef VERSION_2001
     addiu $v0, $sp, 0x40
     lqc2 $vf4, 0x0($v0)
     lqc2 $vf5, 0x0($v1)
+#else
+    addiu $v1, $sp, 0x40
+    lqc2 $vf4, 0x0($v1)
+    lqc2 $vf5, 0x0($v0)
+#endif
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a0)
     lwc1 $f22, 0x0($a0)
@@ -350,25 +371,49 @@ asm void enMoveExec(void) {
     madda.s $f8, $f8
     madd.s $f22, $f9, $f9
     .word 0x46160584 /* c1 0x160584 */
+#ifdef VERSION_2001
+    nop
+#endif
     mtc1 $zero, $f0
     nop
     c.eq.s $f22, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45010082 /* bc1t .L001479FC */
+#elif defined(VERSION_PAL)
+    .word 0x4501005B /* bc1t 0x6cc */
+#else
+    .word 0x4501004E /* bc1t 0x698 */
+#endif
     nop
     lw $v0, 0x10($s0)
     andi $v0, $v0, 0x18
+#ifndef VERSION_2001
     .word 0x14400078 /* bnez $v0, .L001479E4 */
+#elif defined(VERSION_PAL)
+    .word 0x14400052 /* bnez $v0, .L001479E4 */
+#else
+    .word 0x14400045 /* bnez $v0, .L001479E4 */
+#endif
+#ifndef VERSION_2001
     nop
     lb $v1, 0x0($s0)
     addiu $v0, $zero, 0x8
     .word 0x10620074 /* beq $v1, $v0, .L001479E4 */
+#elif defined(VERSION_PAL)
+#else
     nop
+    .word 0x4614B000 /* add.s $f0,$f22,$f20 */
+#endif
+    nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     lui $v0, (0x40000000 >> 16)
     mtc1 $v0, $f0
     nop
     mul.s $f0, $f0, $f20
     add.s $f0, $f22, $f0
+#endif
     div.s $f0, $f0, $f22
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($a0)
@@ -389,6 +434,7 @@ asm void enMoveExec(void) {
     lqc2 $vf5, 0x0($a0)
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a2)
+#ifndef VERSION_2001
     lwc1 $f0, 0x64($sp)
     lui $v0, (0x42480000 >> 16)
     mtc1 $v0, $f1
@@ -398,9 +444,11 @@ asm void enMoveExec(void) {
     lwc1 $f0, 0x74($sp)
     sub.s $f0, $f0, $f1
     swc1 $f0, 0x74($sp)
+#endif
     paddub $a0, $s0, $zero
     jal func_001490E0
     nop
+#ifndef VERSION_2001
     mtc1 $zero, $f1
     nop
     c.le.s $f0, $f1
@@ -440,25 +488,80 @@ asm void enMoveExec(void) {
     c.lt.s $f0, $f1
     nop
     .word 0x4500002C /* bc1f .L001479FC */
+#elif defined(VERSION_PAL)
+    mtc1 $zero, $f1
     nop
+    c.le.s $f0, $f1
+    nop
+    .word 0x45010028 /* bc1t 0x698 */
+    nop
+    lui $v0, (0x40400000 >> 16)
+    mtc1 $v0, $f1
+    nop
+    mul.s $f1, $f1, $f20
+    add.s $f1, $f22, $f1
+    c.le.s $f0, $f1
+    nop
+    .word 0x4500001F /* bc1f 0x698 */
+#else
+    .word 0x4614B040 /* add.s $f1,$f22,$f20 */
+    c.lt.s $f0, $f1
+    nop
+    .word 0x4501001F /* bc1t 0x664 */
+#endif
+    nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    nop
+#else
     add.s $f0, $f22, $f20
+#endif
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x4601A043 /* div.s $f1,$f20,$f1 */
+#else
     div.s $f1, $f20, $f0
+#endif
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f0
     nop
     mul.s $f0, $f0, $f1
+#ifndef VERSION_2001
     addiu $v0, $sp, 0x50
+#else
+    addiu $v1, $sp, 0x50
+#endif
     mfc1 $t7, $f0
+#ifndef VERSION_2001
     lqc2 $vf4, 0x0($v0)
+#else
+    lqc2 $vf4, 0x0($v1)
+#endif
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($v0)
     addiu $v1, $sp, 0x80
     lqc2 $vf4, 0x0($v1)
     lqc2 $vf5, 0x0($v0)
+#elif defined(VERSION_PAL)
+    sqc2 $vf4, 0x0($v1)
+    .word 0x3C020058 /* lui %hi(D_0058B300) */
+    .word 0x24429300 /* addiu %lo(D_0058B300) */
+    .word 0xD8440000 /* lqc2 %lo(D_00592000) */
+    lqc2 $vf5, 0x0($v1)
+#else
+    sqc2 $vf4, 0x0($v1)
+    .word 0x3C020057 /* lui %hi(D_0058B300) */
+    .word 0x24422580 /* addiu %lo(D_0058B300) */
+    .word 0xD8440000 /* lqc2 %lo(D_00588D80) */
+    lqc2 $vf5, 0x0($v1)
+#endif
     vsub.xyzw $vf4, $vf4, $vf5
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($v0)
+#else
+    sqc2 $vf4, 0x0($v1)
+#endif
     lwc1 $f0, 0x50($sp)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x20($v0)
@@ -468,7 +571,7 @@ asm void enMoveExec(void) {
     lwc1 $f0, 0x58($sp)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x28($v0)
-    .word 0x1000000F /* b .L001479FC */
+    .word V2001(0x1000000F, 0x1000000E) /* b .L001479FC */
     nop
     lw $v0, 0x20($s0)
     addiu $v1, $v0, 0x20
@@ -476,14 +579,23 @@ asm void enMoveExec(void) {
     lqc2 $vf4, 0x0($v0)
     vmove.w $vf4, $vf0
     sqc2 $vf4, 0x0($v1)
-    .word 0x10000007 /* b .L001479FC */
+    .word V2001(0x10000007, 0x10000006) /* b .L001479FC */
     nop
     lw $v0, 0x20($s0)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $sp, 0x40
     lqc2 $vf4, 0x0($v0)
+#else
+    addiu $v0, $v0, 0x20
+    lqc2 $vf4, 0x0($v1)
+#endif
     vmove.w $vf4, $vf0
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($v1)
+#else
+    sqc2 $vf4, 0x0($v0)
+#endif
     sq $zero, 0x40($s0)
     paddub $a0, $s0, $zero
     jal enSetHitColumn
@@ -494,7 +606,7 @@ asm void enMoveExec(void) {
     lwc1 $f22, 0x8($sp)
     lwc1 $f21, 0x4($sp)
     lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x90
+    addiu $sp, $sp, V2001(0x90, 0x80)
     jr $ra
     nop
 }

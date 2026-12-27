@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enEDBGetNearMeat (src/Enemy/en_edb.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2FB0[];
@@ -26,21 +27,23 @@ asm void enEDBGetNearMeat(void) {
     mtc1 $v0, $f20
     addiu $s2, $zero, -1
     paddub $s0, $zero, $zero
-    .word 0x10000048 /* b .L00151388 */
+    .word V2001(0x10000048, 0x10000046) /* b .L00151388 */
     nop
     addiu $s1, $s0, 0x6
     paddub $a0, $s4, $zero
     paddub $a1, $s1, $zero
     jal enEDBCheckMark
     nop
-    .word 0x1440003F /* bnez $v0, .L00151380 */
+    .word V2001(0x1440003F, 0x1440003D) /* bnez $v0, .L00151380 */
     nop
     addiu $a0, $sp, 0x70
     sll $v1, $s0, 6
     la $v0, D_002D2FB0
     addu $v0, $v0, $v1
+#ifndef VERSION_2001
     addiu $v0, $v0, 0x30
-    lq $t7, 0x0($v0)
+#endif
+    lq $t7, V2001(0x0, 0x30)($v0)
     sq $t7, 0x0($a0)
     paddub $a1, $s3, $zero
     jal enCalcDirection
@@ -66,7 +69,11 @@ asm void enEDBGetNearMeat(void) {
     nop
     c.lt.s $f0, $f1
     nop
+#ifndef VERSION_2001
     .word 0x4500001D /* bc1f .L00151380 */
+#else
+    .word 0x4500001C /* bc1f 0x158 */
+#endif
     nop
     addiu $v1, $sp, 0x70
     lwc1 $f2, 0x0($v1)
@@ -83,31 +90,47 @@ asm void enEDBGetNearMeat(void) {
     nop
     c.lt.s $f2, $f1
     nop
+#ifndef VERSION_2001
     .word 0x4501000C /* bc1t .L00151380 */
+#else
+    .word 0x4501000B /* bc1t 0x158 */
+#endif
     nop
     neg.s $f0, $f0
     c.lt.s $f0, $f20
     nop
+#ifndef VERSION_2001
     .word 0x45000007 /* bc1f .L00151380 */
+#else
+    .word 0x45000006 /* bc1f 0x158 */
+#endif
     nop
     mov.s $f20, $f0
     paddub $s2, $s1, $zero
     addiu $v0, $sp, 0x80
     lq $t7, 0x0($v1)
     sq $t7, 0x0($v0)
+#ifndef VERSION_2001
     nop
+#endif
     addiu $s0, $s0, 0x1
     nop
     slti $v0, $s0, 0xB
-    .word 0x1440FFB7 /* bnez $v0, .L0015126C */
+    .word V2001(0x1440FFB7, 0x1440FFB9) /* bnez $v0, .L0015126C */
     nop
     addiu $v0, $zero, -1
-    .word 0x12420009 /* beq $s2, $v0, .L001513C0 */
+    .word V2001(0x12420009, 0x12420008) /* beq $s2, $v0, .L001513C0 */
     nop
+#ifndef VERSION_2001
     addiu $v1, $s4, 0xC0
+#endif
     addiu $v0, $sp, 0x80
     lq $t7, 0x0($v0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v1)
+#else
+    sq $t7, 0xC0($s4)
+#endif
     paddub $a0, $s4, $zero
     paddub $a1, $s2, $zero
     jal enEDBSetMark

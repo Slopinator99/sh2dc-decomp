@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void clCheckHitEyesOnlyFloorCeil(void);
 void shRotMatrixY(void);
@@ -144,14 +145,14 @@ asm void func_00214C20(void) {
     sd $a0, 0x0($v1)
     lw $v1, 0xC($s2)
     addiu $v0, $zero, 0x2
-    .word 0x106200C8 /* beq $v1, $v0, .L00215138 */
+    .word V2001(0x106200C8, 0x106200C6) /* beq $v1, $v0, .L00215138 */
     nop
     addiu $v0, $zero, 0x1
     .word 0x1062007C /* beq $v1, $v0, .L00215014 */
     nop
     .word 0x10600003 /* beqz $v1, .L00214E38 */
     nop
-    .word 0x100000C7 /* b .L00215150 */
+    .word V2001(0x100000C7, 0x100000C5) /* b .L00215150 */
     nop
     addiu $v0, $sp, 0xE0
     sqc2 $vf0, 0x0($v0)
@@ -270,7 +271,7 @@ asm void func_00214C20(void) {
     lw $v0, 0xC($s2)
     addiu $v0, $v0, 0x1
     sw $v0, 0xC($s2)
-    .word 0x10000050 /* b .L00215150 */
+    .word V2001(0x10000050, 0x1000004E) /* b .L00215150 */
     nop
     jal shGetFPS
     nop
@@ -281,7 +282,7 @@ asm void func_00214C20(void) {
     nop
     nop
     paddub $s0, $zero, $zero
-    .word 0x10000017 /* b .L00215098 */
+    .word V2001(0x10000017, 0x10000015) /* b .L00215098 */
     nop
     sll $v0, $s0, 4
     addu $v0, $v0, $s1
@@ -289,11 +290,13 @@ asm void func_00214C20(void) {
     add.s $f0, $f0, $f20
     swc1 $f0, 0x44($v0)
     addiu $a0, $sp, 0x50
+#ifndef VERSION_2001
     addiu $v0, $v0, 0x40
-    lq $t7, 0x0($v0)
+#endif
+    lq $t7, V2001(0x0, 0x40)($v0)
     sq $t7, 0x0($a0)
     addiu $v1, $sp, 0x60
-    lq $t7, 0x0($v0)
+    lq $t7, V2001(0x0, 0x40)($v0)
     sq $t7, 0x0($v1)
     lwc1 $f1, 0x64($sp)
     lui $v0, (0x42C80000 >> 16)
@@ -304,9 +307,11 @@ asm void func_00214C20(void) {
     jal efRainDropDrawLINE
     nop
     addiu $s0, $s0, 0x1
+#ifndef VERSION_2001
     nop
+#endif
     slti $v0, $s0, 0x3
-    .word 0x1440FFE8 /* bnez $v0, .L00215040 */
+    .word V2001(0x1440FFE8, 0x1440FFEA) /* bnez $v0, .L00215040 */
     nop
     lwc1 $f1, 0x54($sp)
     lui $v0, (0x437A0000 >> 16)

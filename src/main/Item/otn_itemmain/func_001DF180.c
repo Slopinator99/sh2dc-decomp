@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x003C52C0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 typedef struct { u8 b0, b1, b2, p3[9]; s32 xC, x10; } El; typedef struct { s32 w[16]; } Hs;
 extern volatile u8 D_01180A71; extern u8 D_01180A70, D_01180A72, D_01180A84, D_01180A85, D_01180CC0, D_01180D0C, D_01180D0D; extern s16 D_01180A74, D_01180A76, D_01180A78, D_01180A80, D_01180A82, D_01180C90, D_01180C92, D_01180CB4, D_01180CF0, D_01180CEE, D_01180CEC; extern volatile s16 D_01180C94; extern s32 D_01180A7C, D_01180C98, D_01180CB8, D_01180CBC; extern f32 D_01180C9C, D_01180CA0, D_01180CA4, D_01180CA8, D_01180CC4[], D_01180D08; extern El D_011803B0[]; extern Hs D_01180A90[]; extern u32 D_01137C60[]; extern u8 D_01137C98, D_01137C89; extern u16 D_01137C96;
@@ -40,7 +41,7 @@ void func_001DF180(void) {
     D_01180D08 = 1.0f;
     D_01180D0C = 0;
     D_01180D0D = 0;
-    for (i = 0; i < 0x56; i++) {
+    for (i = 0; i < V2001(0x56, 0x4B); i++) {
         D_011803B0[i].b0 = 0;
         D_011803B0[i].b1 = 0;
         D_011803B0[i].b2 = 0;
@@ -56,7 +57,7 @@ void func_001DF180(void) {
     }
     j = 0;
     D_01180C94 = 0;
-    for (i = 0; i < 0x56; i++) {
+    for (i = 0; i < V2001(0x56, 0x4B); i++) {
         if ((D_01137C60[i >> 5] >> (i & 0x1F)) & 1) {
             D_011803B0[j].b0 = i;
             j++;
@@ -81,11 +82,19 @@ void func_001DF180(void) {
         }
     }
     func_001E0A60();
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    if (D_01137C89 == 4) {
+        D_01180CC4[0] = 0.9f;
+    } else if (D_01137C89 == 11) {
+        D_01180CC4[1] = 0.9f;
+    }
+#else
     switch (D_01137C89) {
     case 4:
         D_01180CC4[0] = 0.9f;
         break;
-    case 13:
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
+    case V2001(13, 11):
         D_01180CC4[1] = 0.9f;
         break;
     case 6:
@@ -94,31 +103,37 @@ void func_001DF180(void) {
     case 8:
         D_01180CC4[3] = 0.9f;
         break;
-    case 12:
+    case V2001(12, 10):
         D_01180CC4[4] = 0.9f;
         break;
-    case 14:
+    case V2001(14, 12):
         D_01180CC4[5] = 0.9f;
         break;
-    case 15:
+    case V2001(15, 13):
         D_01180CC4[6] = 0.9f;
         break;
-    case 16:
+    case V2001(16, 14):
         D_01180CC4[7] = 0.9f;
         break;
+#ifndef VERSION_2001
     case 10:
         D_01180CC4[8] = 0.9f;
         break;
+#endif
+#ifndef VERSION_2001
     case 17:
         D_01180CC4[9] = 0.9f;
         break;
+#endif
     case 5:
     case 7:
     case 9:
-    case 11:
+    V2001(case 11:, )
         
         break;
+#endif
     }
+#endif
     D_01137C96 <<= 8;
     D_01137C96 |= (u16)func_00218CF0();
     func_0026FBD0();

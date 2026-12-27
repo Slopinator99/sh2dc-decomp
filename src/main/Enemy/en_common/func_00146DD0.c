@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enCheckNearPlayer (src/Enemy/en_common.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckAimedByHuman(void);
@@ -21,29 +22,35 @@ asm void enCheckNearPlayer(void) {
     mov.s $f21, $f12
     jal enCheckAimedByHuman
     nop
-    .word 0x10400013 /* beqz $v0, .L00146E54 */
+    .word V2001(0x10400013, 0x10400014) /* beqz $v0, .L00146E54 */
     nop
     paddub $a0, $s2, $zero
     jal func_00145A10
     nop
     lw $v1, 0x20($s2)
+#ifndef VERSION_2001
     addiu $v1, $v1, 0x20
-    lwc1 $f20, 0x0($v1)
+#endif
+    lwc1 $f20, V2001(0x0, 0x20)($v1)
     lwc1 $f8, 0x0($v0)
-    lwc1 $f9, 0x8($v1)
+    lwc1 $f9, V2001(0x8, 0x28)($v1)
     lwc1 $f10, 0x8($v0)
     sub.s $f20, $f20, $f8
     sub.s $f9, $f9, $f10
     mula.s $f20, $f20
     madd.s $f20, $f9, $f9
     .word 0x46140504 /* c1 0x140504 */
+#ifdef VERSION_2001
+    nop
+    nop
+#endif
     c.le.s $f20, $f21
     nop
     .word 0x45010005 /* bc1t .L00146E64 */
     nop
     sw $zero, 0x0($s1)
     paddub $v0, $zero, $zero
-    .word 0x10000075 /* b .L00147034 */
+    .word V2001(0x10000075, 0x10000077) /* b .L00147034 */
     nop
     lw $v0, 0x0($s1)
     .word 0x1C40000D /* bgtz $v0, .L00146EA0 */
@@ -58,7 +65,7 @@ asm void enCheckNearPlayer(void) {
     nop
     swc1 $f20, 0x0($s0)
     paddub $v0, $zero, $zero
-    .word 0x10000066 /* b .L00147034 */
+    .word V2001(0x10000066, 0x10000068) /* b .L00147034 */
     nop
     jal shGetDF
     nop
@@ -72,7 +79,7 @@ asm void enCheckNearPlayer(void) {
     addiu $v0, $zero, -10
     sw $v0, 0x0($s1)
     paddub $v0, $zero, $zero
-    .word 0x10000058 /* b .L00147034 */
+    .word V2001(0x10000058, 0x1000005A) /* b .L00147034 */
     nop
     lwc1 $f0, 0x0($s0)
     c.lt.s $f20, $f0
@@ -100,16 +107,23 @@ asm void enCheckNearPlayer(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
     lw $v0, 0x20($s2)
+#ifndef VERSION_2001
     addiu $v0, $v0, 0x20
-    lwc1 $f20, 0x0($v0)
+#endif
+    lwc1 $f20, V2001(0x0, 0x20)($v0)
     lwc1 $f8, 0x0($v1)
-    lwc1 $f9, 0x8($v0)
+    lwc1 $f9, V2001(0x8, 0x28)($v0)
     lwc1 $f10, 0x8($v1)
     sub.s $f20, $f20, $f8
     sub.s $f9, $f9, $f10
     mula.s $f20, $f20
     madd.s $f20, $f9, $f9
     .word 0x46140504 /* c1 0x140504 */
+#ifdef VERSION_2001
+    nop
+    nop
+    nop
+#endif
     jal shGetDT
     nop
     lui $v0, (0x43FA0000 >> 16)

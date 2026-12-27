@@ -1,4 +1,5 @@
 /* enEDBCtrlSearch (src/Enemy/en_edb.c, beta debug symbols, gap) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enGetMode(void);
 void enCheckDamage(void);
@@ -230,11 +231,17 @@ asm void enEDBCtrlSearch(void) {
     addiu $a0, $s0, 0x24
     jal enMoveAngle
     nop
+#ifdef VERSION_2001
+    lui $v0, 0x447A
+    mtc1 $v0, $f13
+#endif
     lwc1 $f12, 0x24($s0)
     lw $v0, 0x20($s0)
     swc1 $f12, 0x34($v0)
+#ifndef VERSION_2001
     lui $v0, (0x447A0000 >> 16)
     mtc1 $v0, $f13
+#endif
     addiu $a0, $s0, 0x40
     jal shSinCosV_Scale
     nop

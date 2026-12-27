@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Check_Draw_Chara (src/Chacter_Draw/sh2gfw_Draw_Character.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C1010[];
@@ -48,8 +49,16 @@ asm void Check_Draw_Chara(void) {
     .word 0x46020084 /* c1 0x20084 */
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f1
+#ifndef VERSION_2001
     .word 0x3C01004C /* lui $at, %hi(chr_clip_cos) */
     .word 0xC4201030 /* lwc1 $f0, %lo(chr_clip_cos)($at) */
+#elif defined(VERSION_PAL)
+    .word 0x3C01004B /* lui %hi(D_004C1030) */
+    .word 0xC420F030 /* lwc1 %lo(D_004C1030) */
+#else
+    .word 0x3C01004B /* lui %hi(D_004C1030) */
+    .word 0xC42082B0 /* lwc1 %lo(D_004C1030) */
+#endif
     add.s $f0, $f1, $f0
     c.le.s $f2, $f0
     nop
@@ -59,7 +68,11 @@ asm void Check_Draw_Chara(void) {
     .word 0x100000A3 /* b .L00130884 */
     nop
     lh $v1, 0x10($s1)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    slti $at, $v1, 0x12E
+#else
     slti $at, $v1, 0x12F
+#endif
     .word 0x10200046 /* beqz $at, .L00130720 */
     nop
     slti $at, $v1, 0x104

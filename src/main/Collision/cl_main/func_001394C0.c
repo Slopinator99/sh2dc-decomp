@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCheckHitNoThruVectorWall (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void clCalcPlaneEquation(void);
@@ -19,7 +20,7 @@ asm void clCheckHitNoThruVectorWall(void) {
     paddub $s2, $a3, $zero
     paddub $s1, $t0, $zero
     paddub $s0, $t1, $zero
-    .word 0x10000047 /* b .L00139618 */
+    .word V2001(0x10000047, 0x10000045) /* b .L00139618 */
     nop
     lw $v1, 0x0($s0)
     sll $v0, $v1, 2
@@ -49,7 +50,7 @@ asm void clCheckHitNoThruVectorWall(void) {
     jal clCheckSubLineToPlane
     nop
     nop
-    .word 0x10400027 /* beqz $v0, .L00139610 */
+    .word V2001(0x10400027, 0x10400025) /* beqz $v0, .L00139610 */
     nop
     addiu $a0, $sp, 0x80
     addiu $v1, $sp, 0xBC
@@ -66,14 +67,24 @@ asm void clCheckHitNoThruVectorWall(void) {
     lwc1 $f0, 0x0($s2)
     c.lt.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45000016 /* bc1f .L00139610 */
+#else
+    .word 0x45000014 /* bc1f 0x148 */
+#endif
     nop
     swc1 $f1, 0x0($s2)
     addiu $v0, $zero, 0x1
     sw $v0, 0x0($s5)
+#ifndef VERSION_2001
     addiu $v0, $s5, 0x10
+#endif
     lq $t7, 0x0($a0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v0)
+#else
+    sq $t7, 0x10($s5)
+#endif
     lw $v1, 0x0($s0)
     sll $v0, $v1, 2
     addu $v0, $v0, $v1
@@ -88,12 +99,14 @@ asm void clCheckHitNoThruVectorWall(void) {
     sll $v1, $v1, 4
     addu $v1, $s1, $v1
     sw $v1, 0x30($s5)
+#ifndef VERSION_2001
     nop
+#endif
     addiu $s0, $s0, 0x4
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, -1
-    .word 0x1483FFB7 /* bne $a0, $v1, .L00139500 */
+    .word V2001(0x1483FFB7, 0x1483FFB9) /* bne $a0, $v1, .L00139500 */
     nop
     lq $ra, 0x60($sp)
     lq $s5, 0x50($sp)

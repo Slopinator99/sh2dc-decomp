@@ -1,3 +1,4 @@
+#include "version.h"
 asm void func_003B1078(void) {
     .set noreorder
     .word 0x3C1A8007 /* lui $k0, %hi(D_80076C40) */

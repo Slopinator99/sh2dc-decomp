@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vbSetRefView (src/view/vb_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shSinF(void);
@@ -40,7 +41,7 @@ asm void vbSetRefView(void) {
     .word 0x45000004 /* bc1f .L0019C5B8 */
     nop
     paddub $v0, $zero, $zero
-    .word 0x100000CE /* b .L0019C8EC */
+    .word V2001(0x100000CE, 0x100000CC) /* b .L0019C8EC */
     nop
     add.s $f20, $f1, $f2
     nop
@@ -110,8 +111,10 @@ asm void vbSetRefView(void) {
     sqc2 $vf4, 0x20($a2)
     sqc2 $vf5, 0x10($a2)
     sqc2 $vf6, 0x0($a2)
+#ifndef VERSION_2001
     nop
     nop
+#endif
     div.s $f0, $f20, $f22
     swc1 $f0, 0x44($sp)
     swc1 $f0, 0x58($sp)
@@ -131,7 +134,11 @@ asm void vbSetRefView(void) {
     nop
     c.eq.s $f0, $f20
     nop
+#ifndef VERSION_2001
     .word 0x45010027 /* bc1t .L0019C7BC */
+#else
+    .word 0x45010026 /* bc1t 0x280 */
+#endif
     nop
     addiu $a2, $sp, 0x30
     vsub.xyzw $vf5, $vf0, $vf0
@@ -144,7 +151,9 @@ asm void vbSetRefView(void) {
     sqc2 $vf5, 0x10($a2)
     sqc2 $vf6, 0x0($a2)
     lwc1 $f0, 0xF8($sp)
+#ifndef VERSION_2001
     nop
+#endif
     div.s $f0, $f0, $f20
     swc1 $f0, 0x30($sp)
     lwc1 $f0, 0xF0($sp)
@@ -174,6 +183,9 @@ asm void vbSetRefView(void) {
     addiu $a2, $sp, 0xF0
     lui $v0, (0xBF800000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($s0)
     qmtc2.ni $t7, $vf5
@@ -192,12 +204,20 @@ asm void vbSetRefView(void) {
     jal vbGetLw
     nop
     lw $v0, 0x24($s0)
+#ifndef VERSION_2001
     addiu $v0, $v0, 0xB0
+#else
+    addiu $v1, $v0, 0xB0
+#endif
     addiu $a1, $sp, 0x30
-    lq $t0, 0x0($v0)
-    lq $t1, 0x10($v0)
-    lq $t2, 0x20($v0)
+    lq $t0, V2001(0x0, 0xB0)($v0)
+    lq $t1, V2001(0x10, 0xC0)($v0)
+    lq $t2, V2001(0x20, 0xD0)($v0)
+#ifndef VERSION_2001
     lqc2 $vf4, 0x30($v0)
+#else
+    lqc2 $vf4, 0x30($v1)
+#endif
     pextlw $t3, $t1, $t0
     pextuw $t4, $t1, $t0
     pextlw $t5, $zero, $t2

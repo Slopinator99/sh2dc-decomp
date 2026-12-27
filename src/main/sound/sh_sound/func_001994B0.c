@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* SeCallPosDistanceF (src/sound/sh_sound.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_010F6E40[];
@@ -26,8 +27,10 @@ asm void SeCallPosDistanceF(void) {
     lwc1 $f8, 0x8($a0)
     madda.s $f9, $f10
     madd.s $f0, $f0, $f8
+#ifndef VERSION_2001
     nop
     nop
+#endif
     .word 0x46000004 /* c1 0x4 */
     lui $v0, (0x38D1B718 >> 16)
     ori $v0, $v0, (0x38D1B718 & 0xFFFF)
@@ -63,8 +66,10 @@ asm void SeCallPosDistanceF(void) {
     lwc1 $f8, 0x8($a0)
     madda.s $f9, $f10
     madd.s $f0, $f0, $f8
+#ifndef VERSION_2001
     nop
     nop
+#endif
     .word 0x46000004 /* c1 0x4 */
     sub.s $f0, $f0, $f1
     mul.s $f0, $f2, $f0

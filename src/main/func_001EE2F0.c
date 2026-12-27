@@ -7,15 +7,15 @@ mfc1 r, f
 ASM_REORDER 
 } return r; } 
 #ifdef VERSION_PAL
-extern u8 D_PAL_003C6A80[], D_PAL_003C6A88[];
+extern u8 V2001(D_PAL_003C6A80, D_PAL_003B8DD0)[], V2001(D_PAL_003C6A88, D_PAL_003B8DD8)[];
 #endif
 void func_001EE2F0(void) { s32 r; s8 m; s32 j; s32 i; switch (D_01101B40.b) { case 0: D_011C14C0 = func_00215830(4); func_001F0C40(); D_01101B40.b++; D_01101B40.c = 0; D_01101B40.d = 0; D_01101B40.e = 0; D_01101B40.f = 0; D_01101B40.g = 0; break; case 1: if (func_001C6B10(1, D_011C14C0) >= 0) { D_011C14B8 = 0; func_002246B0(); D_01101B40.b++; D_01101B40.c = 0; D_01101B40.d = 0; D_01101B40.e = 0; D_01101B40.f = 0; D_01101B40.g = 0; } break; case 2: r = func_002257A0(); func_001BE010(); if ((D_011C14B8 == 0x4A) || (D_011C14B8 == 0x4B)) { if (((r == 2) || (r == 3)) || (r == 4)) { func_001C0280(func_001C3FE0(D_011C1E80, (u16) D_011C14B8), 0x100, 0xF0, 1, 1); } } else if (D_011C14B8 == 0x2C) { func_001C1830(2); func_001C0280(func_001C3FE0(D_011C1E80, (u16) D_011C14B8), 0x100, 0xF0, 1, 1); if (((--D_011C1518) <= 0) || func_001D1100(0, 0x10000000000000LL)) { D_01101B40.b = 3; D_01101B40.c = 0; D_01101B40.d = 0; D_01101B40.e = 0; D_01101B40.f = 0; D_01101B40.g = 0; break; } } else if (D_011C14B8 == 0x1B) { func_001C1830(0); func_001C18D0((u8) ftoi(128.0f * func_00226EA0())); func_001C0280(func_001C3FE0(D_011C1E80, (u16) D_011C14B8), 0x100, 0xF0, 1, 0); func_001C1830(0x10); if (D_011F3300->x2B37A) { switch (D_011F3300->slot) { case 0: D_011F3300->x2B50D = 0x30; break; case 1: D_011F3300->x2B50D = 0x31; break; } } func_001C4430(); func_001C0280(func_001C3FE0(D_011C1E80, D_011F3300->x2B50D), 0x100, D_0116907E + 0x100, 1, 0); func_001C4450(); } else if (D_011C14B8 != 0) { func_001C1830(2);
 #ifdef VERSION_PAL
     if (D_011C14B8 == 0x33 || D_011C14B8 == 0x34 || D_011C14B8 == 0x35) {
         u8 text[2000];
         u8 *src = (u8 *)func_001C3FE0(D_011C1E80, (u16)D_011C14B8);
-        const u8 *cross = D_PAL_003C6A80;
-        const u8 *circle = D_PAL_003C6A88;
+        const u8 *cross = V2001(D_PAL_003C6A80, D_PAL_003B8DD0);
+        const u8 *circle = V2001(D_PAL_003C6A88, D_PAL_003B8DD8);
         u8 *dst = text;
         u8 c;
         s8 state = 0;

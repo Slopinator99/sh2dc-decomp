@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCheckHitThrustGunVectorCharacter (src/Collision/cl_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C4910[];
@@ -26,7 +27,7 @@ asm void clCheckHitThrustGunVectorCharacter(void) {
     addiu $s1, $zero, 0x1
     movn $s1, $zero, $v1
     paddub $s0, $zero, $zero
-    .word 0x1000005C /* b .L0013AC78 */
+    .word V2001(0x1000005C, 0x1000005A) /* b .L0013AC78 */
     nop
     sll $v1, $s1, 3
     subu $v1, $v1, $s1
@@ -38,13 +39,13 @@ asm void clCheckHitThrustGunVectorCharacter(void) {
     sll $a0, $v1, 5
     addu $v1, $a0, $a1
     lw $v1, 0x0($v1)
-    .word 0x1243004D /* beq $s2, $v1, .L0013AC70 */
+    .word V2001(0x1243004D, 0x1243004B) /* beq $s2, $v1, .L0013AC70 */
     nop
     la $v1, D_004C6992
     addu $v1, $v1, $a2
     addu $v1, $a0, $v1
     lh $v1, 0x0($v1)
-    .word 0x10600046 /* beqz $v1, .L0013AC70 */
+    .word V2001(0x10600046, 0x10600044) /* beqz $v1, .L0013AC70 */
     nop
     la $v0, D_004C68C0
     addu $v0, $v0, $a2
@@ -55,7 +56,7 @@ asm void clCheckHitThrustGunVectorCharacter(void) {
     paddub $a2, $s3, $zero
     jal clCheckSubLineToColumnPlus
     nop
-    .word 0x1040003A /* beqz $v0, .L0013AC70 */
+    .word V2001(0x1040003A, 0x10400038) /* beqz $v0, .L0013AC70 */
     nop
     addiu $a2, $sp, 0x80
     addiu $v1, $sp, 0xBC
@@ -71,7 +72,11 @@ asm void clCheckHitThrustGunVectorCharacter(void) {
     lwc1 $f0, 0xBC($sp)
     c.lt.s $f0, $f20
     nop
+#ifndef VERSION_2001
     .word 0x4500002A /* bc1f .L0013AC70 */
+#else
+    .word 0x45000028 /* bc1f 0x1a8 */
+#endif
     nop
     addiu $a1, $zero, 0x3
     .word 0x3C01004C /* lui $at, %hi(D_004C5910) */
@@ -85,9 +90,11 @@ asm void clCheckHitThrustGunVectorCharacter(void) {
     sll $a0, $v1, 6
     la $v1, D_004C4910
     addu $v1, $v1, $a0
+#ifndef VERSION_2001
     addiu $v1, $v1, 0x20
+#endif
     lq $t7, 0x0($a2)
-    sq $t7, 0x0($v1)
+    sq $t7, V2001(0x0, 0x20)($v1)
     sll $v1, $s1, 3
     subu $v1, $v1, $s1
     sll $a0, $v1, 10
@@ -109,7 +116,9 @@ asm void clCheckHitThrustGunVectorCharacter(void) {
     addiu $v1, $v1, 0x1
     .word 0x3C01004C /* lui $at, %hi(D_004C5910) */
     .word 0xAC235910 /* sw $v1, %lo(D_004C5910)($at) */
+#ifndef VERSION_2001
     nop
+#endif
     addiu $s0, $s0, 0x1
     nop
     sll $a0, $s1, 2
@@ -117,7 +126,7 @@ asm void clCheckHitThrustGunVectorCharacter(void) {
     addu $v1, $v1, $a0
     lw $v1, 0x0($v1)
     slt $v1, $s0, $v1
-    .word 0x1460FF9E /* bnez $v1, .L0013AB0C */
+    .word V2001(0x1460FF9E, 0x1460FFA0) /* bnez $v1, .L0013AB0C */
     nop
     lq $ra, 0x60($sp)
     lq $s4, 0x50($sp)

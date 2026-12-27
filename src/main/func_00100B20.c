@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003FF680[];
 void shCharacterAnimePartsControl(void);
@@ -79,10 +80,10 @@ asm void func_00100B20(void) {
     lui $v1, (0x3F800000 >> 16)
     sw $v1, 0xEC($sp)
     lw $s2, 0x0($s6)
-    .word 0x1000011B /* b .L001010A8 */
+    .word V2001(0x1000011B, 0x100000F7) /* b .L001010A8 */
     nop
     lw $v1, 0xE4($s2)
-    .word 0x14600110 /* bnez $v1, .L00101088 */
+    .word V2001(0x14600110, 0x146000EC) /* bnez $v1, .L00101088 */
     nop
     .word 0x3C020040 /* lui $v0, %hi(D_003FF6D0) */
     .word 0x2454F6D0 /* addiu $s4, $v0, %lo(D_003FF6D0) */
@@ -168,6 +169,9 @@ asm void func_00100B20(void) {
     div.s $f0, $f1, $f0
     mul.s $f0, $f2, $f0
     mfc1 $t7, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $t7, $vf6
     vsubx.w $vf6, $vf0, $vf6x
     lqc2 $vf4, 0x0($a1)
@@ -178,15 +182,17 @@ asm void func_00100B20(void) {
     paddub $a0, $zero, $zero
     lw $a1, 0x4($s2)
     sw $v1, 0x4C($s2)
-    .word 0x14A0003B /* bnez $a1, .L00100EB4 */
+    .word V2001(0x14A0003B, 0x14A0003A) /* bnez $a1, .L00100EB4 */
     nop
     lb $a0, 0x30($s6)
     addiu $v1, $zero, 0x1
-    .word 0x1083000E /* beq $a0, $v1, .L00100E10 */
+    .word V2001(0x1083000E, 0x1083000D) /* beq $a0, $v1, .L00100E10 */
     nop
     addiu $a2, $s2, 0x10
     addiu $a1, $zero, 0x8
+#ifndef VERSION_2001
     nop
+#endif
     lw $a0, 0x0($s3)
     lw $v1, 0x4($s3)
     addiu $s3, $s3, 0x8
@@ -217,9 +223,9 @@ asm void func_00100B20(void) {
     lwc1 $f0, 0x8($s4)
     swc1 $f0, 0x48($s2)
     nop
-    .word 0x12A00089 /* beqz $s5, .L00101088 */
+    .word V2001(0x12A00089, 0x12A00065) /* beqz $s5, .L00101088 */
     nop
-    .word 0x16000087 /* bnez $s0, .L00101088 */
+    .word V2001(0x16000087, 0x16000063) /* bnez $s0, .L00101088 */
     nop
     la $v0, D_003FF680
     addiu $a2, $sp, 0xF0
@@ -235,7 +241,7 @@ asm void func_00100B20(void) {
     paddub $a1, $s2, $zero
     jal shCharacterAnimePartsControl
     nop
-    .word 0x10000076 /* b .L00101088 */
+    .word V2001(0x10000076, 0x10000052) /* b .L00101088 */
     nop
     .word 0x10850010 /* beq $a0, $a1, .L00100EF8 */
     nop
@@ -270,9 +276,10 @@ asm void func_00100B20(void) {
     nop
     lui $v1, (0x3F800000 >> 16)
     sw $v1, 0x4C($s2)
-    .word 0x12A00053 /* beqz $s5, .L00101088 */
+    .word V2001(0x12A00053, 0x12A0002F) /* beqz $s5, .L00101088 */
     nop
-    addiu $v0, $zero, 0x4
+    addiu $v0, $zero, V2001(0x4, 0x8)
+#ifndef VERSION_2001
     .word 0x12A20010 /* beq $s5, $v0, .L00100F88 */
     nop
     addiu $v0, $zero, 0x1
@@ -291,6 +298,7 @@ asm void func_00100B20(void) {
     .word 0x10000009 /* b .L00100FA8 */
     nop
     addiu $v0, $zero, 0x6
+#endif
     .word 0x16020006 /* bne $s0, $v0, .L00100FA8 */
     nop
     paddub $a0, $s6, $zero
@@ -300,22 +308,29 @@ asm void func_00100B20(void) {
     nop
     jal func_00279C70
     nop
+#ifndef VERSION_2001
     addiu $a0, $zero, 0x9
-    .word 0x10440027 /* beq $v0, $a0, .L00101054 */
-    nop
+#else
     addiu $v1, $zero, 0x3
-    .word 0x10430014 /* beq $v0, $v1, .L00101014 */
+#endif
+    .word V2001(0x10440027, 0x10430013) /* beq $v0, $a0, .L00101054 */
     nop
+    addiu $v1, $zero, V2001(0x3, 0x1)
+    .word V2001(0x10430014, 0x10430003) /* beq $v0, $v1, .L00101014 */
+    nop
+#ifndef VERSION_2001
     addiu $v1, $zero, 0x1
     .word 0x10430003 /* beq $v0, $v1, .L00100FDC */
     nop
-    .word 0x1000002C /* b .L00101088 */
+#endif
+    .word V2001(0x1000002C, 0x1000001D) /* b .L00101088 */
     nop
     addiu $v1, $zero, 0x1B
-    .word 0x12030005 /* beq $s0, $v1, .L00100FF8 */
+    .word V2001(0x12030005, 0x12030004) /* beq $s0, $v1, .L00100FF8 */
     nop
     addiu $v1, $zero, 0x1C
-    .word 0x16030026 /* bne $s0, $v1, .L00101088 */
+    .word V2001(0x16030026, 0x16030017) /* bne $s0, $v1, .L00101088 */
+#ifndef VERSION_2001
     nop
     nop
     paddub $a0, $s6, $zero
@@ -333,20 +348,28 @@ asm void func_00100B20(void) {
     addiu $v1, $zero, 0xA
     .word 0x16030016 /* bne $s0, $v1, .L00101088 */
     nop
+#endif
     nop
     paddub $a0, $s6, $zero
     paddub $a1, $s2, $zero
     addiu $a2, $s6, 0x50
     jal shCharacterAnimePartsControl
     nop
-    .word 0x1000000E /* b .L00101088 */
+    .word V2001(0x1000000E, 0x10000010) /* b .L00101088 */
     nop
-    addiu $v1, $zero, 0x15
-    .word 0x12030005 /* beq $s0, $v1, .L00101070 */
+    addiu $v1, $zero, V2001(0x15, 0x8)
+    .word V2001(0x12030005, 0x12030007) /* beq $s0, $v1, .L00101070 */
     nop
-    addiu $v1, $zero, 0x17
+    addiu $v1, $zero, V2001(0x17, 0x9)
+#ifndef VERSION_2001
     .word 0x16030008 /* bne $s0, $v1, .L00101088 */
     nop
+#else
+    .word 0x12030004 /* beq s0,v1,0x4c0 */
+    nop
+    addiu $v1, $zero, 0xA
+    .word 0x16030007 /* bne $s0, $v1, .L00101088 */
+#endif
     nop
     paddub $a0, $s6, $zero
     paddub $a1, $s2, $zero
@@ -362,7 +385,7 @@ asm void func_00100B20(void) {
     lw $s2, 0x0($s2)
     nop
     nop
-    .word 0x1640FEE5 /* bnez $s2, .L00100C40 */
+    .word V2001(0x1640FEE5, 0x1640FF09) /* bnez $s2, .L00100C40 */
     nop
     lq $ra, 0xA0($sp)
     lq $fp, 0x90($sp)

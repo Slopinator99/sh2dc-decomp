@@ -107,13 +107,49 @@ def code_size(code, us_slot, us_size):
     return min(n, len(code)) or us_size
 
 
+DEFINES = {"pal-dc": {"VERSION_PAL"}, "pal-2001": {"VERSION_PAL", "VERSION_2001"}, "ntsc-u-2001": {"VERSION_2001"}}
+
+
+def kept_lines(lines, defines):
+    """indices of the lines the preprocessor keeps; only conditions about the version macros"""
+    out, stack = [], []
+
+    def value(e):
+        e = re.sub(r"defined\s*\(?\s*(\w+)\s*\)?|\b(VERSION_\w+)\b", lambda m: str((m[1] or m[2]) in defines), e)
+        return bool(eval(e.replace("&&", " and ").replace("||", " or ").replace("!", " not ")))
+
+    for i, l in enumerate(lines):
+        if m := re.match(r"\s*#\s*(ifdef|ifndef|if|elif|else|endif)\b(.*)", l):
+            k, e = m[1], re.sub(r"/\*.*?\*/", "", m[2]).strip()
+            if k in ("ifdef", "ifndef", "if"):
+                c = e in defines if k == "ifdef" else e not in defines if k == "ifndef" else value(e)
+                stack.append([c, c])
+            elif k == "elif":
+                c = not stack[-1][1] and value(e)
+                stack[-1] = [c, stack[-1][1] or c]
+            elif k == "else":
+                stack[-1] = [not stack[-1][1], True]
+            else:
+                stack.pop()
+        elif all(c for c, _ in stack):
+            out.append(i)
+    return out
+
+
+def kept(src, defines):
+    if "VERSION" not in src:
+        return src
+    lines = src.split("\n")
+    return "\n".join(lines[i] for i in kept_lines(lines, defines))
+
+
 WORD = re.compile(r"\.word\s+0x([0-9A-Fa-f]{8})\s*/\*[^*\n]*?(?:%(hi|lo)\(([.\w]+)(?:\s*([+-])\s*(0x[0-9A-Fa-f]+|\d+))?\)|\b(?:jal|j)\s+(\w+))")
 
 
 def raw_words(src, address, move):
     """Instructions an asm block spells as `.word` carry fixed addresses; the comment names the symbol. Yields
-    (old word, new word) in source order."""
-    for m in WORD.finditer(src):
+    (old word, new word) in source order; words the version being linked does not have are left out."""
+    for m in WORD.finditer(kept(src, DEFINES[VERSION])):
         old = int(m.group(1), 16)
         name = m.group(3) or m.group(6)
         a = address.get(name)
@@ -203,7 +239,7 @@ def pal_object(o):
     return new
 
 
-def pieces(o, fs, source):
+def pieces(o, fs, source, us, move):
     """Take an object that holds several functions apart, so that each can be placed on its own (a version in progress
     has some of them and not others). Returns ([(NTSC-U address, "object(section)", size)], {rodata section: "object(section)"})."""
     import link
@@ -229,8 +265,18 @@ def pieces(o, fs, source):
         part = ROOT / f"build/{VERSION}/parts" / (new.replace("/", "_"))
         part.parent.mkdir(parents=True, exist_ok=True)
         secs = link.rename_text_sections(ROOT / new, part, at)
+        d = bytearray(part.read_bytes())
+        where = {x[10]: (x[4], x[5]) for x in sections(bytes(d))}
+        for a, sec in secs.items():  # addresses spelled as raw words, as patch() does
+            t = read(source[a]) if a in source else ""
+            p, n = where[sec]
+            for old, word in raw_words(t, us, move) if ".word" in t else ():
+                q = next((q for q in range(p, where[sec][0] + n, 4) if d[q:q + 4] == struct.pack("<I", old)), None)
+                if q is not None:
+                    d[q:q + 4], p = struct.pack("<I", word), q + 4
+        part.write_bytes(d)
         rel = part.relative_to(ROOT).as_posix()
-        size = {x[10]: x[5] for x in sections(part.read_bytes())}
+        size = {name: n for name, (_, n) in where.items()}
         out += [(a, f"{rel}({sec})", size[sec], new != base) for a, sec in secs.items() if a in slot]
         swap[i] = rel, link.RO_SECS[part]
         if not i.endswith(".tx.o") and len(link.RO_SECS[part]) == 1:
@@ -300,7 +346,7 @@ def main():
         if all(s in gone for s, _ in fs):
             continue
         if own and o.endswith(".merged.o") and not ("/link/" in o):
-            ps, ro = pieces(o, fs, source)
+            ps, ro = pieces(o, fs, source, us, move)
             part = []
             for a2, ref, size, variant in ps:
                 keep = a2 not in gone and (variant or a2 not in changed)
@@ -433,6 +479,12 @@ def main():
             continue
         size_of[s] = code_size(rom[a:a + (e - s if s >= US_TEXT_END else move(e) - move(s))], e - s, sizes[s])
 
+    words = []  # what differs, for diffs.txt: offset, ours, theirs
+
+    def note(s, p, size):
+        pairs = [(k, *struct.unpack_from("<I", built, p + k), *struct.unpack_from("<I", rom, p + k)) for k in range(0, size, 4)]
+        words.append(f"{s:08X} " + " ".join(f"+{k:x}:{x:08X}>{y:08X}" for k, x, y in pairs if x != y))
+
     ok = wrong = ok_bytes = 0
     left = {f[0] for f in skipped} - gone
     funcs = [f for f in funcs if f[0] not in gone]
@@ -446,19 +498,24 @@ def main():
         else:
             wrong += len(l)
             n = sum(built[p + k:p + k + 4] != rom[p + k:p + k + 4] for k in range(0, size, 4))
+            note(s, p, size)
             report.append(f"{s:08X} {n} of {size // 4} words (PAL variant)")
     for s, e in funcs:
         if s in left or s in of_variant:
             continue
         p = move(s) - VRAM
+        if own and s in own and not any(rom[p + own[s][1]:p + e - s]):
+            e = s + own[s][1]  # the rest is padding, which our object may not have
         if built[p:p + e - s] == rom[p:p + e - s]:
             ok += 1
             ok_bytes += size_of[s]
         else:
             wrong += 1
             n = sum(built[p + k:p + k + 4] != rom[p + k:p + k + 4] for k in range(0, e - s, 4))
+            note(s, p, e - s)
             report.append(f"{s:08X} {n} of {(e - s) // 4} words")
     (OUT / "report.txt").write_text("\n".join(report + [f"{s:08X} not linked" for s in sorted(left)]) + "\n")
+    (OUT / "diffs.txt").write_text("\n".join(words) + "\n")
     asm = [s for s, _ in funcs if s in source and is_asm(source[s])]
     if own:
         # a version that is not finished: only what matches counts, and functions only it has count towards the total

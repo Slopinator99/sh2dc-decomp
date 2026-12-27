@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckDamage(void);
 void enCheckHuggedPlayer(void);
@@ -32,7 +33,11 @@ asm void func_0015F320(void) {
     paddub $a0, $s0, $zero
     jal func_001614A0
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x144000AE /* bnez $v0, .L0015F6E8 */
+#else
     .word 0x144000E3 /* bnez $v0, .L0015F6E8 */
+#endif
     nop
     lb $a0, 0x3($s0)
     addiu $v1, $zero, 0x3
@@ -96,7 +101,11 @@ asm void func_0015F320(void) {
     nop
     addiu $v1, $zero, 0x2
     sb $v1, 0x3($s0)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1000006E /* b .L0015F6E8 */
+#else
     .word 0x100000A3 /* b .L0015F6E8 */
+#endif
     nop
     paddub $a0, $s0, $zero
     jal func_00161290
@@ -110,7 +119,11 @@ asm void func_0015F320(void) {
     addiu $v1, $zero, 0x4
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x10000060 /* b .L0015F6E8 */
+#else
     .word 0x10000095 /* b .L0015F6E8 */
+#endif
     nop
     lw $v0, 0x20($s0)
     addiu $a2, $v0, 0x20
@@ -136,7 +149,11 @@ asm void func_0015F320(void) {
     nop
     addiu $v1, $zero, 0x2
     sb $v1, 0x3($s0)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x10000046 /* b .L0015F6E8 */
+#else
     .word 0x1000007B /* b .L0015F6E8 */
+#endif
     nop
     sh $zero, 0x32($s0)
     .word 0x10000019 /* b .L0015F56C */
@@ -153,7 +170,11 @@ asm void func_0015F320(void) {
     sb $v0, 0x3($s0)
     .word 0x10000003 /* b .L0015F544 */
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x10000035 /* b .L0015F6E8 */
+#else
     .word 0x1000006A /* b .L0015F6E8 */
+#endif
     nop
     lw $v1, 0x14($s0)
     addiu $v0, $zero, -1
@@ -168,10 +189,13 @@ asm void func_0015F320(void) {
     paddub $a0, $s0, $zero
     jal enPAPMoveAngle
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     lb $v1, 0x3($s0)
     addiu $v0, $zero, 0x3
     .word 0x10620013 /* beq $v1, $v0, .L0015F5D0 */
     nop
+#endif
     lwc1 $f12, 0x28($s0)
     lwc1 $f13, 0x24($s0)
     jal enCalcAngleDifference
@@ -184,6 +208,8 @@ asm void func_0015F320(void) {
     nop
     .word 0x45010007 /* bc1t .L0015F5D0 */
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x1E
     jal func_00161570
@@ -233,6 +259,7 @@ asm void func_0015F320(void) {
     jal shAngleRegulate
     nop
     swc1 $f0, 0x28($s0)
+#endif
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x1E
     jal func_00161570

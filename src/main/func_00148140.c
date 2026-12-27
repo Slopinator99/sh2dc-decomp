@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enARMGetHandPos(void);
 asm void func_00148140(void) {
@@ -13,12 +14,17 @@ asm void func_00148140(void) {
     andi $v1, $v1, 0x2
     .word 0x10600003 /* beqz $v1, .L00148174 */
     nop
-    .word 0x10000028 /* b .L00148210 */
+    .word V2001(0x10000028, 0x10000026) /* b .L00148210 */
     nop
+#ifndef VERSION_2001
     addiu $a1, $a0, 0x20
     addiu $v1, $a0, 0xE0
     lq $t7, 0x0($a1)
     sq $t7, 0x0($v1)
+#else
+    lq $t7, 0x20($a0)
+    sq $t7, 0xE0($a0)
+#endif
     lw $v1, 0x20($s0)
     addiu $a1, $v1, 0x20
     addiu $a0, $sp, 0x20

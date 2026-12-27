@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcMoveAndSetCamera (src/view/vc_util.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0120D8F0[];
@@ -36,13 +37,13 @@ asm void vcMoveAndSetCamera(void) {
     .word 0x3C010110 /* lui $at, %hi(D_011019D0) */
     .word 0x8C2319D0 /* lw $v1, %lo(D_011019D0)($at) */
     addiu $v0, $zero, 0x3
-    .word 0x1062009D /* beq $v1, $v0, .L001A52F0 */
+    .word V2001(0x1062009D, 0x1062008F) /* beq $v1, $v0, .L001A52F0 */
     nop
     addiu $v0, $zero, 0x2
-    .word 0x10620092 /* beq $v1, $v0, .L001A52D0 */
+    .word V2001(0x10620092, 0x10620084) /* beq $v1, $v0, .L001A52D0 */
     nop
     addiu $v0, $zero, 0x1
-    .word 0x10620074 /* beq $v1, $v0, .L001A5264 */
+    .word V2001(0x10620074, 0x10620066) /* beq $v1, $v0, .L001A5264 */
     nop
     .word 0x10600018 /* beqz $v1, .L001A50FC */
     nop
@@ -94,16 +95,21 @@ asm void vcMoveAndSetCamera(void) {
     addiu $a0, $sp, 0xB0
     jal vcMakeHeroHeadPos
     nop
+#ifndef VERSION_2001
     .word 0x3C010123 /* lui $at, %hi(D_012361E0) */
     .word 0x902261E0 /* lbu $v0, %lo(D_012361E0)($at) */
     slti $at, $v0, 0x35
     .word 0x10200009 /* beqz $at, .L001A5194 */
     nop
     lwc1 $f1, 0x4($s1)
+#else
+    lwc1 $f2, 0x4($s1)
+#endif
     lui $v0, (0x446A6000 >> 16)
     ori $v0, $v0, (0x446A6000 & 0xFFFF)
     mtc1 $v0, $f0
     nop
+#ifndef VERSION_2001
     sub.s $f13, $f1, $f0
     .word 0x10000007 /* b .L001A51AC */
     nop
@@ -114,6 +120,9 @@ asm void vcMoveAndSetCamera(void) {
     nop
     sub.s $f13, $f1, $f0
     lwc1 $f2, 0x4($s1)
+#else
+    .word 0x46001341 /* sub.s $f13,$f2,$f0 */
+#endif
     lui $v0, (0xC37A0000 >> 16)
     mtc1 $v0, $f0
     .word 0x3C010110 /* lui $at, %hi(D_011019D8) */
@@ -240,15 +249,27 @@ asm void vcMoveAndSetCamera(void) {
     sqc2 $vf0, 0x0($a1)
     lui $v0, (0xC2960000 >> 16)
     sw $v0, 0x204($sp)
+#ifndef VERSION_2001
     lui $v1, (0x43FA0000 >> 16)
     sw $v1, 0x208($sp)
     lui $v0, (0xC2C80000 >> 16)
     mtc1 $v0, $f14
     mtc1 $v1, $f15
+#else
+    lui $v0, 0x43FA
+    sw $v0, 0x208($sp)
+    mtc1 $v0, $f15
+#endif
     lui $v0, (0x40384E88 >> 16)
     ori $v0, $v0, (0x40384E88 & 0xFFFF)
     mtc1 $v0, $f12
+#ifndef VERSION_2001
     mtc1 $zero, $f13
+#else
+    mtc1 $zero, $f13
+    lui $v0, 0xC2C8
+    mtc1 $v0, $f14
+#endif
     addiu $a0, $sp, 0xC0
     jal vwSetCoordRefAndEntou
     nop

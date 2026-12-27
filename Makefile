@@ -74,7 +74,7 @@ define COMPILE
 @if head -1 $< | grep -q '^/\* CC: ee-gcc'; then \
   opt=$$(sed -n '1s|^/\* CC: ee-gcc \(.*\) \*/.*|\1|p' $<); \
   echo "ee-gcc $$opt $<"; t=$$(mktemp -d); cp $< $$t/in.c; \
-  python3 $(abspath $(TOOLS)/eegcc.py) $$opt $(VDEF) -c $$t/in.c -o $$t/in.o && cp $$t/in.o $@ && rm -rf $$t || exit 1; \
+  python3 $(abspath $(TOOLS)/eegcc.py) $$opt $(VDEF) -I$(abspath include) -c $$t/in.c -o $$t/in.o && cp $$t/in.o $@ && rm -rf $$t || exit 1; \
 else \
   opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
   if [ -n "$(V2001)" ]; then opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//'); fi; \

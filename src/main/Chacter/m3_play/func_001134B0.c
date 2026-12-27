@@ -1,10 +1,11 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shGetJamesFootPos (src/Chacter/m3_play.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D1F00[];
 void func_002BDB88(void);
 asm void shGetJamesFootPos(void) {
-    addiu $sp, $sp, -320
+    addiu $sp, $sp, V2001(-320, -288)
     sq $ra, 0x40($sp)
     sq $s3, 0x30($sp)
     sq $s2, 0x20($sp)
@@ -14,6 +15,7 @@ asm void shGetJamesFootPos(void) {
     paddub $s2, $a1, $zero
     paddub $s1, $a2, $zero
     la $v0, D_002D1F00
+#ifndef VERSION_2001
     addiu $a2, $sp, 0x100
     lq $a1, 0x0($v0)
     lq $a0, 0x10($v0)
@@ -40,12 +42,19 @@ asm void shGetJamesFootPos(void) {
     .word 0x10000008 /* b .L0011355C */
     nop
     addiu $a3, $zero, 0x1A
-    .word 0x10000005 /* b .L0011355C */
+#else
+    addiu $a0, $sp, 0x100
+    lq $v1, 0x0($v0)
+    lq $v0, 0x10($v0)
+    sq $v1, 0x0($a0)
+    sq $v0, 0x10($a0)
+#endif
+    .word V2001(0x10000005, 0x12200004) /* b .L0011355C */
     nop
     addiu $a3, $zero, 0x1A
     .word 0x10000002 /* b .L0011355C */
     nop
-    addiu $a3, $zero, 0x16
+    addiu $a3, $zero, V2001(0x16, 0x1E)
     .word 0x3C010040 /* lui $at, %hi(D_003FF780) */
     .word 0x8C22F780 /* lw $v0, %lo(D_003FF780)($at) */
     addiu $a2, $v0, 0x60
@@ -64,15 +73,17 @@ asm void shGetJamesFootPos(void) {
     .word 0x8C22F780 /* lw $v0, %lo(D_003FF780)($at) */
     lw $s0, 0xA0($v0)
     paddub $v1, $zero, $zero
-    .word 0x10000004 /* b .L001135B8 */
+    .word V2001(0x10000004, 0x10000003) /* b .L001135B8 */
     nop
     lw $s0, 0x0($s0)
     addiu $v1, $v1, 0x1
+#ifndef VERSION_2001
     nop
+#endif
     slt $v0, $v1, $a3
     nop
     nop
-    .word 0x1440FFF9 /* bnez $v0, .L001135AC */
+    .word V2001(0x1440FFF9, 0x1440FFFA) /* bnez $v0, .L001135AC */
     nop
     addiu $a2, $s0, 0x10
     addiu $a1, $sp, 0xC0
@@ -86,9 +97,14 @@ asm void shGetJamesFootPos(void) {
     addiu $a1, $a1, 0x8
     .word 0x1C80FFF8 /* bgtz $a0, .L001135D8 */
     nop
+#ifndef VERSION_2001
     addiu $a0, $sp, 0x50
     addiu $v0, $s0, 0x40
     lq $t7, 0x0($v0)
+#else
+    addiu $a0, $sp, 0x50
+    lq $t7, 0x40($s0)
+#endif
     sq $t7, 0x0($a0)
     sw $zero, 0xF8($sp)
     sw $zero, 0xF4($sp)
@@ -151,7 +167,7 @@ asm void shGetJamesFootPos(void) {
     lq $s2, 0x20($sp)
     lq $s1, 0x10($sp)
     lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x140
+    addiu $sp, $sp, V2001(0x140, 0x120)
     jr $ra
     nop
 }

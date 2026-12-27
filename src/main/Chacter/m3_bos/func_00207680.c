@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shGetEnemyBOSAttackPos (src/Chacter/m3_bos.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003740B0[];
@@ -29,10 +30,10 @@ asm void shGetEnemyBOSAttackPos(void) {
     nop
     lw $s0, 0xA0($a0)
     andi $a0, $a3, 0xFFFF
-    addiu $v1, $zero, 0x44
+    addiu $v1, $zero, V2001(0x44, 0x3E)
     .word 0x10830004 /* beq $a0, $v1, .L00207700 */
     nop
-    addiu $v1, $zero, 0x45
+    addiu $v1, $zero, V2001(0x45, 0x3F)
     .word 0x14830019 /* bne $a0, $v1, .L00207760 */
     nop
     .word 0x3C010040 /* lui $at, %hi(D_003FF780) */

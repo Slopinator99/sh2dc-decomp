@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* ChizuConnectArrowDraw (src/Event/chizu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_00369160[];
@@ -37,8 +38,16 @@ asm void ChizuConnectArrowDraw(void) {
     sh $v1, 0x62($sp)
     addiu $v1, $zero, 0x5
     sh $v1, 0x60($sp)
+#ifndef VERSION_2001
     .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
     .word 0xC42100F0 /* lwc1 $f1, %lo(chz_mrk_dat_hotel_gbb)($at) */
+#elif defined(VERSION_PAL)
+    .word 0x3C010117 /* lui %hi(D_011800F0) */
+    .word 0xC421E0F0 /* lwc1 %lo(D_011800F0) */
+#else
+    .word 0x3C010116 /* lui %hi(D_011800F0) */
+    .word 0xC42173F0 /* lwc1 %lo(D_011800F0) */
+#endif
     lui $v1, (0x3F000000 >> 16)
     mtc1 $v1, $f0
     nop
@@ -70,7 +79,7 @@ asm void ChizuConnectArrowDraw(void) {
     ori $v1, $v1, 0x20
     sh $v1, 0x62($sp)
     paddub $s0, $zero, $zero
-    .word 0x100000B1 /* b .L001D4210 */
+    .word V2001(0x100000B1, 0x100000B7) /* b .L001D4210 */
     nop
     addiu $a1, $zero, 0x3
     .word 0x1205001C /* beq $s0, $a1, .L001D3FC8 */
@@ -106,7 +115,7 @@ asm void ChizuConnectArrowDraw(void) {
     .word 0x8C2400E0 /* lw $a0, %lo(D_011800E0)($at) */
     jal func_001D4230
     nop
-    .word 0x1040008B /* beqz $v0, .L001D4208 */
+    .word V2001(0x1040008B, 0x10400091) /* beqz $v0, .L001D4208 */
     nop
     .word 0x3C010118 /* lui $at, %hi(D_011800E0) */
     .word 0x8C2200E0 /* lw $v0, %lo(D_011800E0)($at) */
@@ -146,8 +155,16 @@ asm void ChizuConnectArrowDraw(void) {
     nop
     lui $v0, (0x40000000 >> 16)
     mtc1 $v0, $f0
+#ifndef VERSION_2001
     .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
     .word 0xC42100F0 /* lwc1 $f1, %lo(chz_mrk_dat_hotel_gbb)($at) */
+#elif defined(VERSION_PAL)
+    .word 0x3C010117 /* lui %hi(D_011800F0) */
+    .word 0xC421E0F0 /* lwc1 %lo(D_011800F0) */
+#else
+    .word 0x3C010116 /* lui %hi(D_011800F0) */
+    .word 0xC42173F0 /* lwc1 %lo(D_011800F0) */
+#endif
     sub.s $f0, $f0, $f1
     div.s $f1, $f1, $f0
     .word 0x3C010118 /* lui $at, %hi(D_01180170) */
@@ -169,6 +186,9 @@ asm void ChizuConnectArrowDraw(void) {
     lbu $v1, 0x0($v1)
     subu $v1, $a0, $v1
     mtc1 $v1, $f2
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f2, $f2
     lui $v1, (0x3F800000 >> 16)
     mtc1 $v1, $f0
@@ -184,25 +204,40 @@ asm void ChizuConnectArrowDraw(void) {
     lbu $v1, 0x0($v1)
     subu $v1, $a0, $v1
     mtc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     mul.s $f0, $f1, $f0
     add.s $f0, $f4, $f0
     mfc1 $v1, $f3
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
     sh $v1, 0x2C($sp)
     mfc1 $v1, $f4
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
     sh $v1, 0x2E($sp)
     mfc1 $v1, $f2
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
     sh $v1, 0x30($sp)
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -239,7 +274,7 @@ asm void ChizuConnectArrowDraw(void) {
     addiu $s0, $s0, 0x1
     nop
     slti $v1, $s0, 0x4
-    .word 0x1460FF4E /* bnez $v1, .L001D3F50 */
+    .word V2001(0x1460FF4E, 0x1460FF48) /* bnez $v1, .L001D3F50 */
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

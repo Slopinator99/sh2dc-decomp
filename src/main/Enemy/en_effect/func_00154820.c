@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enEfctMoveSpray (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shTSKDelTask(void);
@@ -13,26 +14,34 @@ asm void enEfctMoveSpray(void) {
     paddub $s0, $a0, $zero
     lw $a2, 0x14($a0)
     addiu $v1, $zero, 0x2
-    .word 0x10C30083 /* beq $a2, $v1, .L00154A4C */
+    .word V2001(0x10C30083, 0x10C3007E) /* beq $a2, $v1, .L00154A4C */
     nop
     addiu $v1, $zero, 0x1
-    .word 0x10C3003F /* beq $a2, $v1, .L00154948 */
+    .word V2001(0x10C3003F, 0x10C3003B) /* beq $a2, $v1, .L00154948 */
     nop
     .word 0x10C00003 /* beqz $a2, .L00154860 */
     nop
-    .word 0x100000C2 /* b .L00154B64 */
+    .word V2001(0x100000C2, 0x100000BD) /* b .L00154B64 */
     nop
+#ifndef VERSION_2001
     lw $v0, 0x48($s0)
     nop
     mtc1 $v0, $f1
+#else
+    lwc1 $f1, 0x48($s0)
+#endif
     cvt.s.w $f1, $f1
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f0
     nop
     div.s $f2, $f0, $f1
+#ifndef VERSION_2001
     lw $v0, 0x18($s0)
     nop
     mtc1 $v0, $f0
+#else
+    lwc1 $f0, 0x18($s0)
+#endif
     cvt.s.w $f0, $f0
     mul.s $f20, $f2, $f0
     lui $v0, (0x3E99999A >> 16)
@@ -73,16 +82,20 @@ asm void enEfctMoveSpray(void) {
     sw $a0, 0x18($s0)
     lw $v1, 0x48($s0)
     slt $v1, $a0, $v1
-    .word 0x1460008D /* bnez $v1, .L00154B64 */
+    .word V2001(0x1460008D, 0x1460008C) /* bnez $v1, .L00154B64 */
     nop
     lw $v1, 0x14($s0)
     addiu $v1, $v1, 0x1
     sw $v1, 0x14($s0)
-    .word 0x10000088 /* b .L00154B64 */
+    .word V2001(0x10000088, 0x10000087) /* b .L00154B64 */
     nop
+#ifndef VERSION_2001
     lw $v0, 0x4C($s0)
     nop
     mtc1 $v0, $f1
+#else
+    lwc1 $f1, 0x4C($s0)
+#endif
     cvt.s.w $f1, $f1
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f0
@@ -92,6 +105,9 @@ asm void enEfctMoveSpray(void) {
     lw $v0, 0x48($s0)
     subu $v0, $v1, $v0
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     mul.s $f20, $f2, $f0
     lui $v0, (0x3E99999A >> 16)
@@ -145,17 +161,30 @@ asm void enEfctMoveSpray(void) {
     sw $v1, 0x14($s0)
     .word 0x10000047 /* b .L00154B64 */
     nop
+#ifndef VERSION_2001
     lw $v1, 0x44($s0)
     nop
     mtc1 $v1, $f1
+#else
+    lwc1 $f1, 0x44($s0)
+#endif
     cvt.s.w $f1, $f1
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f0
     nop
     div.s $f2, $f0, $f1
+#ifndef VERSION_2001
     lw $v0, 0x18($s0)
     subu $v0, $v0, $v1
+#else
+    lw $v1, 0x18($s0)
+    lw $v0, 0x44($s0)
+    subu $v0, $v1, $v0
+#endif
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     mul.s $f20, $f2, $f0
     lui $v0, (0x3F000000 >> 16)

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* fog_view_screen_fog (src/Fog/fog.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005BA2D0[];
@@ -73,6 +74,9 @@ asm void fog_view_screen_fog(void) {
     .word 0x46001024 /* .word 0x46001024 # cvt.w.s $f0, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     movz $t7, $zero, $v0
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     sub $v0, $v0, $t7
     mtc1 $v0, $f0
     nop
@@ -84,6 +88,9 @@ asm void fog_view_screen_fog(void) {
     .word 0x46000824 /* .word 0x46000824 # cvt.w.s $f0, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     movz $t7, $zero, $v0
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     sub $v0, $v0, $t7
     mtc1 $v0, $f0
     nop

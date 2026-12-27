@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enTYUSetPathV (src/Enemy/en_tyu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCalcAngleDifference(void);
@@ -20,19 +21,35 @@ asm void enTYUSetPathV(void) {
     swc1 $f20, 0x0($sp)
     paddub $s2, $a0, $zero
     addiu $s0, $s2, 0x24
+#ifndef VERSION_2001
     addiu $a0, $sp, 0x60
+#else
+    addiu $a1, $sp, 0x60
+#endif
     vsub.xyzw $vf5, $vf0, $vf0
     vsub.xyzw $vf6, $vf0, $vf0
     vmr32.xyzw $vf4, $vf0
     vaddw.y $vf5, $vf0, $vf0w
     vaddw.x $vf6, $vf0, $vf0w
+#ifndef VERSION_2001
     sqc2 $vf0, 0x30($a0)
     sqc2 $vf4, 0x20($a0)
     sqc2 $vf5, 0x10($a0)
     sqc2 $vf6, 0x0($a0)
     lw $v0, 0x20($s2)
+#else
+    sqc2 $vf0, 0x30($a1)
+    sqc2 $vf4, 0x20($a1)
+    sqc2 $vf5, 0x10($a1)
+    sqc2 $vf6, 0x0($a1)
+    lw $v0, 0x20($a0)
+#endif
     addiu $s1, $v0, 0x30
+#ifndef VERSION_2001
     paddub $a1, $a0, $zero
+#else
+    paddub $a0, $a1, $zero
+#endif
     lwc1 $f12, 0x38($v0)
     jal shRotMatrixZ
     nop
@@ -69,8 +86,10 @@ asm void enTYUSetPathV(void) {
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a1)
     lw $v0, 0x20($s2)
+#ifndef VERSION_2001
     addiu $v0, $v0, 0x30
-    lq $t7, 0x0($v0)
+#endif
+    lq $t7, V2001(0x0, 0x30)($v0)
     sq $t7, 0x0($a2)
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f12

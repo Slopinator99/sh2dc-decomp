@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCollectCharaALL (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2BC0[];
@@ -26,10 +27,10 @@ asm void clCollectCharaALL(void) {
     sq $s0, 0x0($sp)
     paddub $s1, $zero, $zero
     paddub $s2, $zero, $zero
-    .word 0x10000279 /* b .L00136330 */
+    .word V2001(0x10000279, 0x1000027B) /* b .L00136330 */
     nop
     paddub $s0, $zero, $zero
-    .word 0x10000268 /* b .L001362F8 */
+    .word V2001(0x10000268, 0x1000026A) /* b .L001362F8 */
     nop
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C24A0C8 /* lw $a0, %lo(D_004CA0C8)($at) */
@@ -45,10 +46,18 @@ asm void clCollectCharaALL(void) {
     la $v1, D_004C68C0
     addu $v1, $v1, $a2
     addu $v1, $a0, $v1
+#ifndef VERSION_2001
     addiu $a1, $v1, 0x80
     addiu $v1, $s3, 0x10
     lq $t7, 0x0($v1)
     sq $t7, 0x0($a1)
+#elif defined(VERSION_PAL)
+    lq $t7, 0x10($s3)
+    .word 0x7C6F0080 /* sq %lo(D_004C2080) */
+#else
+    lq $t7, 0x10($s3)
+    .word 0x7C6F0080 /* sq %lo(D_004C8E00) */
+#endif
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C25A0C8 /* lw $a1, %lo(D_004CA0C8)($at) */
     sll $v1, $a1, 3
@@ -239,12 +248,17 @@ asm void clCollectCharaALL(void) {
     la $a1, D_004C68C0
     addu $a1, $a1, $a2
     addu $a1, $v1, $a1
+#ifndef VERSION_2001
     addiu $a1, $a1, 0x90
-    lwc1 $f1, 0x0($a1)
-    lwc1 $f8, 0x8($a1)
+#endif
+    lwc1 $f1, V2001(0x0, 0x90)($a1)
+    lwc1 $f8, V2001(0x8, 0x98)($a1)
     mula.s $f1, $f1
     madd.s $f1, $f8, $f8
     .word 0x46010044 /* c1 0x10044 */
+#ifdef VERSION_2001
+    nop
+#endif
     lwc1 $f0, 0x2C($s3)
     c.lt.s $f0, $f1
     nop
@@ -402,9 +416,9 @@ asm void clCollectCharaALL(void) {
     addu $v1, $v1, $a0
     sq $zero, 0xC0($v1)
     paddub $s4, $zero, $zero
-    .word 0x1000008D /* b .L001361F8 */
+    .word V2001(0x1000008D, 0x10000091) /* b .L001361F8 */
     nop
-    .word 0x12140089 /* beq $s0, $s4, .L001361F0 */
+    .word V2001(0x12140089, 0x1214008D) /* beq $s0, $s4, .L001361F0 */
     nop
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C24A0C8 /* lw $a0, %lo(D_004CA0C8)($at) */
@@ -418,7 +432,7 @@ asm void clCollectCharaALL(void) {
     sll $a0, $a0, 5
     addu $a0, $a0, $a1
     lh $a0, 0x0($a0)
-    .word 0x1080007A /* beqz $a0, .L001361F0 */
+    .word V2001(0x1080007A, 0x1080007E) /* beqz $a0, .L001361F0 */
     nop
     la $a0, D_004C6990
     addu $a2, $a0, $v1
@@ -427,7 +441,7 @@ asm void clCollectCharaALL(void) {
     sll $a1, $a0, 5
     addu $a0, $a1, $a2
     lh $a0, 0x0($a0)
-    .word 0x10800070 /* beqz $a0, .L001361F0 */
+    .word V2001(0x10800070, 0x10800074) /* beqz $a0, .L001361F0 */
     nop
     la $v0, D_004C68C0
     addu $v0, $v0, $v1
@@ -437,7 +451,7 @@ asm void clCollectCharaALL(void) {
     addiu $a2, $s3, 0x10
     jal clCheckSubColumnToColumn
     nop
-    .word 0x10400065 /* beqz $v0, .L001361F0 */
+    .word V2001(0x10400065, 0x10400069) /* beqz $v0, .L001361F0 */
     nop
     sw $zero, 0x94($sp)
     addiu $v0, $sp, 0x90
@@ -446,10 +460,17 @@ asm void clCollectCharaALL(void) {
     mula.s $f1, $f1
     madd.s $f1, $f8, $f8
     .word 0x46010044 /* c1 0x10044 */
+#ifdef VERSION_2001
+    nop
+#endif
     lwc1 $f0, 0x2C($s3)
     c.lt.s $f0, $f1
     nop
+#ifndef VERSION_2001
     .word 0x45000009 /* bc1f .L001360B0 */
+#else
+    .word 0x4500000A /* bc1f 0x790 */
+#endif
     nop
     nop
     nop
@@ -459,6 +480,9 @@ asm void clCollectCharaALL(void) {
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($v0)
+#ifdef VERSION_2001
+    nop
+#endif
     addiu $v1, $s3, 0x10
     addiu $v0, $sp, 0x90
     lqc2 $vf4, 0x0($v1)
@@ -507,10 +531,17 @@ asm void clCollectCharaALL(void) {
     mula.s $f1, $f1
     madd.s $f1, $f8, $f8
     .word 0x46010044 /* c1 0x10044 */
+#ifdef VERSION_2001
+    nop
+#endif
     lwc1 $f0, 0x2C($s5)
     c.lt.s $f0, $f1
     nop
+#ifndef VERSION_2001
     .word 0x45000009 /* bc1f .L001361A8 */
+#else
+    .word 0x4500000A /* bc1f 0x890 */
+#endif
     nop
     nop
     nop
@@ -520,6 +551,9 @@ asm void clCollectCharaALL(void) {
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($v1)
+#ifdef VERSION_2001
+    nop
+#endif
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C23A0C8 /* lw $v1, %lo(D_004CA0C8)($at) */
     sll $v0, $v1, 3
@@ -546,7 +580,7 @@ asm void clCollectCharaALL(void) {
     addu $v1, $v1, $a0
     lw $v1, 0x0($v1)
     slt $v1, $s4, $v1
-    .word 0x1460FF6B /* bnez $v1, .L00135FC8 */
+    .word V2001(0x1460FF6B, 0x1460FF67) /* bnez $v1, .L00135FC8 */
     nop
     sll $v1, $a1, 3
     subu $v1, $v1, $a1
@@ -605,14 +639,14 @@ asm void clCollectCharaALL(void) {
     addu $v1, $v1, $a0
     lw $v1, 0x0($v1)
     slt $v1, $s0, $v1
-    .word 0x1460FD90 /* bnez $v1, .L0013595C */
+    .word V2001(0x1460FD90, 0x1460FD8E) /* bnez $v1, .L0013595C */
     nop
     .word 0x12200007 /* beqz $s1, .L00136340 */
     nop
     paddub $s1, $zero, $zero
     addiu $s2, $s2, 0x1
     slti $v1, $s2, 0x3
-    .word 0x1460FD86 /* bnez $v1, .L00135950 */
+    .word V2001(0x1460FD86, 0x1460FD84) /* bnez $v1, .L00135950 */
     nop
     nop
     lq $ra, 0x60($sp)

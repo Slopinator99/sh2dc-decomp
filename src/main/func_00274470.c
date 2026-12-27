@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 x, y, z, w; } V; typedef struct { s8 p0[0x24]; f32 x24; } Sb; typedef struct { Sb *x0; u16 x4; } Ob; f32 func_00276440(void);
 void func_00274470(Ob *p, s32 id, V *v, f32 *r) {
@@ -88,8 +89,10 @@ void func_00274470(Ob *p, s32 id, V *v, f32 *r) {
         v->z = 0.0f;
         *r = -15995.0f;
         break;
+#ifndef VERSION_2001
     case 0x69:
         *r = 2005.0f;
+#endif
         v->x = 0.0f;
         v->y = -10000.0f;
         v->z = 0.0f;

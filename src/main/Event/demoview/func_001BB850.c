@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* DdsPlay (src/Event/demoview.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_01144550[];
@@ -68,8 +69,14 @@ asm void DdsPlay(void) {
     jal func_002C1C60
     nop
     slt $at, $s1, $v0
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x102000AA /* beqz $at, .L001BBBA4 */
+#else
     .word 0x102000C0 /* beqz $at, .L001BBBA4 */
+#endif
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     addiu $s1, $zero, 0x1
     paddub $s2, $zero, $zero
     jal DdsReadShort
@@ -116,11 +123,16 @@ asm void DdsPlay(void) {
     addiu $s1, $zero, 0x1
     .word 0x12200063 /* beqz $s1, .L001BBAE8 */
     nop
+#endif
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
     sra $v0, $v0, 2
     andi $v0, $v0, 0x1
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1040000A /* beqz $v0, .L001BB9A0 */
+#else
     .word 0x1040000B /* beqz $v0, .L001BB9A0 */
+#endif
     nop
     lw $a0, 0x8($s0)
     jal DramaDemoAnimationStart
@@ -131,14 +143,25 @@ asm void DdsPlay(void) {
     and $v0, $v1, $v0
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     nop
+#endif
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
     andi $v0, $v0, 0x1
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1040003A /* beqz $v0, .L001BBAB0 */
+#else
     .word 0x10400040 /* beqz $v0, .L001BBAB0 */
+#endif
     nop
     paddub $s1, $zero, $zero
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1000002C /* b .L001BBA80 */
+#else
     .word 0x10000031 /* b .L001BBA80 */
+#endif
     nop
     sll $a0, $s1, 2
     la $v0, D_01144550
@@ -146,33 +169,59 @@ asm void DdsPlay(void) {
     lw $v0, 0x0($v0)
     lh $v1, 0x10($v0)
     addiu $v0, $zero, 0x100
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x10620019 /* beq $v1, $v0, .L001BBA48 */
+#else
     .word 0x1062001A /* beq $v1, $v0, .L001BBA48 */
+#endif
     nop
     la $v0, D_01144550
     addu $v0, $v0, $a0
     lw $v0, 0x0($v0)
     lh $v1, 0x10($v0)
     addiu $v0, $zero, 0x101
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x10620011 /* beq $v1, $v0, .L001BBA48 */
+#else
     .word 0x10620012 /* beq $v1, $v0, .L001BBA48 */
+#endif
     nop
     la $v0, D_01144550
     addu $v0, $v0, $a0
     lw $v0, 0x0($v0)
     lh $v1, 0x10($v0)
     addiu $v0, $zero, 0x102
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x10620009 /* beq $v1, $v0, .L001BBA48 */
+#else
     .word 0x1062000A /* beq $v1, $v0, .L001BBA48 */
+#endif
     nop
     la $v0, D_01144550
     addu $v0, $v0, $a0
     lw $v0, 0x0($v0)
     lh $v1, 0x10($v0)
     addiu $v0, $zero, 0x103
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x14620009 /* bne $v1, $v0, .L001BBA78 */
+#else
     .word 0x1462000E /* bne $v1, $v0, .L001BBA78 */
+#endif
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    sll $v1, $s1, 2
+#else
     nop
     sll $v1, $s1, 2
+#endif
     la $v0, D_01144550
     addu $v0, $v0, $v1
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x8C440000 /* lw %lo(D_01148D00) */
+    .word 0x0C0A6F70 /* jal func_00279C90 */
+    nop
+    nop
+#else
     lw $v0, 0x0($v0)
     .word 0x3C010114 /* lui $at, %hi(D_011444D8) */
     .word 0xAC2244D8 /* sw $v0, %lo(D_011444D8)($at) */
@@ -181,12 +230,17 @@ asm void DdsPlay(void) {
     ori $v0, $v0, 0x400
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
+#endif
     addiu $s1, $s1, 0x1
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144520) */
     .word 0x8C224520 /* lw $v0, %lo(D_01144520)($at) */
     slt $v0, $s1, $v0
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1440FFD1 /* bnez $v0, .L001BB9C0 */
+#else
     .word 0x1440FFCC /* bnez $v0, .L001BB9C0 */
+#endif
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
@@ -194,6 +248,48 @@ asm void DdsPlay(void) {
     and $v0, $v1, $v0
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x3C010113 /* lui %hi(D_01144FB8) */
+    .word 0x8C23C2B8 /* lw %lo(D_01144FB8) */
+    addiu $v0, $zero, -3
+    .word 0x00621024 /* and v0,v1,v0 */
+    .word 0x3C010113 /* lui %hi(D_01144FB8) */
+    .word 0xAC22C2B8 /* sw %lo(D_01144FB8) */
+    .word 0x0C06E010 /* jal func_001BAB40 */
+    nop
+    andi $a0, $v0, 0xFFFF
+    .word 0x3C010113 /* lui %hi(D_01144548) */
+    .word 0x8C22B840 /* lw %lo(D_01144548) */
+    addiu $v0, $v0, -2
+    .word 0x3C010113 /* lui %hi(D_01144548) */
+    .word 0xAC22B840 /* sw %lo(D_01144548) */
+    .word 0x04800006 /* bltz a0,0x1e0 */
+    nop
+    mtc1 $a0, $f0
+    nop
+    .word 0x468000A0 /* cvt.s.w $f2,$f0 */
+    .word 0x10000008 /* beq zero,zero,0x1fc */
+    nop
+    srl $v1, $a0, 1
+    andi $v0, $a0, 0x1
+    or $v1, $v1, $v0
+    mtc1 $v1, $f0
+    nop
+    .word 0x468000A0 /* cvt.s.w $f2,$f0 */
+    .word 0x46021080 /* add.s $f2,$f2,$f2 */
+    andi $v1, $a0, 0xFFFF
+    ori $v0, $zero, 0xFFFF
+    .word 0x1062003D /* beq v1,v0,0x2fc */
+    nop
+    lui $v0, 0x3F80
+    mtc1 $v0, $f1
+    .word 0x3C010113 /* lui %hi(D_01144FB0) */
+    .word 0xC420C2B0 /* lwc1 %lo(D_01144FB0) */
+    .word 0x46000800 /* add.s $f0,$f1,$f0 */
+    .word 0x46001036 /* c.le.s $f2,$f0 */
+    nop
+    .word 0x45000034 /* bc1f 0x2fc */
+#endif
     nop
     .word 0x3C020114 /* lui $v0, %hi(D_01144C30) */
     .word 0x24444C30 /* addiu $a0, $v0, %lo(D_01144C30) */
@@ -203,10 +299,18 @@ asm void DdsPlay(void) {
     jal func_002984B8
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x8C22B840 /* lw %lo(D_01144548) */
+    .word 0x24420002 /* addiu %lo(D_01148D02) */
+#else
     .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
     addiu $v0, $zero, -3
     and $v0, $v1, $v0
+#endif
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0xAC22B840 /* sw %lo(D_01144548) */
+#else
     .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
     paddub $s1, $zero, $zero
     .word 0x1640002E /* bnez $s2, .L001BBBA4 */
@@ -217,6 +321,7 @@ asm void DdsPlay(void) {
     .word 0x3C010114 /* lui $at, %hi(D_01144548) */
     .word 0xAC224548 /* sw $v0, %lo(D_01144548)($at) */
     nop
+#endif
     .word 0x3C010114 /* lui $at, %hi(D_01144548) */
     .word 0x8C224548 /* lw $v0, %lo(D_01144548)($at) */
     lbu $v1, 0x0($v0)
@@ -224,7 +329,11 @@ asm void DdsPlay(void) {
     .word 0x3C010114 /* lui $at, %hi(D_01144548) */
     .word 0xAC224548 /* sw $v0, %lo(D_01144548)($at) */
     addiu $v0, $zero, 0xFF
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1062FFC3 /* beq $v1, $v0, .L001BB8B0 */
+#else
     .word 0x1062FF62 /* beq $v1, $v0, .L001BB8B0 */
+#endif
     nop
     andi $v1, $v1, 0xFF
     .word 0x14600005 /* bnez $v1, .L001BBB48 */
@@ -261,17 +370,27 @@ asm void DdsPlay(void) {
     addiu $v0, $zero, 0x1
     .word 0x10620006 /* beq $v1, $v0, .L001BBBCC */
     nop
+#ifndef VERSION_2001
     .word 0x3C010114 /* lui $at, %hi(demo_number) */
     .word 0x8C234FA0 /* lw $v1, %lo(demo_number)($at) */
+#elif defined(VERSION_PAL)
+    .word 0x3C010113 /* lui %hi(D_01144FA0) */
+    .word 0x8C232FA0 /* lw %lo(D_01144FA0) */
+#else
+    .word 0x3C010113 /* lui %hi(D_01144FA0) */
+    .word 0x8C23C2A0 /* lw %lo(D_01144FA0) */
+#endif
     addiu $v0, $zero, 0x4D
-    .word 0x1462003E /* bne $v1, $v0, .L001BBCC0 */
+    .word V2001(0x1462003E, 0x1462003C) /* bne $v1, $v0, .L001BBCC0 */
     nop
     lw $v1, 0xC($s0)
-    .word 0x1060003B /* beqz $v1, .L001BBCC0 */
+    .word V2001(0x1060003B, 0x10600039) /* beqz $v1, .L001BBCC0 */
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144500) */
     .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
+#ifndef VERSION_2001
     nop
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $a0, $f0
     .word 0x3C010114 /* lui $at, %hi(D_01144510) */
@@ -297,7 +416,9 @@ asm void DdsPlay(void) {
     .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
     .word 0x3C010114 /* lui $at, %hi(D_01144500) */
     .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
+#ifndef VERSION_2001
     nop
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $a1, $f0
     .word 0x3C010114 /* lui $at, %hi(D_01144510) */
@@ -333,26 +454,34 @@ asm void DdsPlay(void) {
     .word 0x10400004 /* beqz $v0, .L001BBCE0 */
     nop
     mtc1 $zero, $f20
-    .word 0x10000011 /* b .L001BBD20 */
+    .word V2001(0x10000011, 0x1000000A) /* b .L001BBD20 */
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
     .word 0xC4204FB0 /* lwc1 $f0, %lo(D_01144FB0)($at) */
+#ifndef VERSION_2001
     nop
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $v0, $f0
     mtc1 $v0, $f0
     nop
+#endif
     cvt.s.w $f0, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $v0, $f0
+#endif
     .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
     .word 0xC4214FB0 /* lwc1 $f1, %lo(D_01144FB0)($at) */
+#ifndef VERSION_2001
     mtc1 $v0, $f0
     nop
+#endif
     cvt.s.w $f0, $f0
     sub.s $f20, $f1, $f0
     paddub $s1, $zero, $zero
-    .word 0x1000001E /* b .L001BBDA0 */
+    .word V2001(0x1000001E, 0x1000001F) /* b .L001BBDA0 */
     nop
     sll $a0, $s1, 2
     la $v0, D_011448E0
@@ -379,8 +508,11 @@ asm void DdsPlay(void) {
     madd.s $f0, $f0, $f1
     swc1 $f0, 0x60($v1)
     addiu $s1, $s1, 0x1
+#ifdef VERSION_2001
+    nop
+#endif
     slti $v0, $s1, 0x3
-    .word 0x1440FFE1 /* bnez $v0, .L001BBD2C */
+    .word V2001(0x1440FFE1, 0x1440FFE0) /* bnez $v0, .L001BBD2C */
     nop
     lwc1 $f1, 0x20($s0)
     lwc1 $f0, 0x50($sp)
@@ -425,15 +557,16 @@ asm void DdsPlay(void) {
     nop
     jal DramaDemoNumber
     nop
-    addiu $v1, $zero, 0x64
-    .word 0x10430030 /* beq $v0, $v1, .L001BBF20 */
+    addiu $v1, $zero, V2001(0x64, 0x5A)
+    .word V2001(0x10430030, 0x10430021) /* beq $v0, $v1, .L001BBF20 */
     nop
-    addiu $v1, $zero, 0x5A
-    .word 0x10430021 /* beq $v0, $v1, .L001BBEF0 */
+    addiu $v1, $zero, V2001(0x5A, 0x5D)
+    .word V2001(0x10430021, 0x10430012) /* beq $v0, $v1, .L001BBEF0 */
     nop
-    addiu $v1, $zero, 0x5D
-    .word 0x10430012 /* beq $v0, $v1, .L001BBEC0 */
+    addiu $v1, $zero, V2001(0x5D, 0x7)
+    .word V2001(0x10430012, 0x10430003) /* beq $v0, $v1, .L001BBEC0 */
     nop
+#ifndef VERSION_2001
     addiu $v1, $zero, 0x7
     .word 0x10430003 /* beq $v0, $v1, .L001BBE90 */
     nop
@@ -449,7 +582,8 @@ asm void DdsPlay(void) {
     mul.s $f0, $f1, $f0
     .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
     .word 0xE4206C10 /* swc1 $f0, %lo(D_010F6C10)($at) */
-    .word 0x1000002C /* b .L001BBF6C */
+#endif
+    .word V2001(0x1000002C, 0x10000025) /* b .L001BBF6C */
     nop
     lui $v0, (0x3F92D18D >> 16)
     ori $v0, $v0, (0x3F92D18D & 0xFFFF)
@@ -469,7 +603,13 @@ asm void DdsPlay(void) {
     nop
     mul.s $f1, $f0, $f21
     .word 0x3C01002E /* lui $at, %hi(D_002E4594) */
+#ifndef VERSION_2001
     .word 0xC4204594 /* lwc1 $f0, %lo(D_002E4594)($at) */
+#elif defined(VERSION_PAL)
+    .word 0xC4209154 /* lwc1 %lo(D_002E44C4) */
+#else
+    .word 0xC4207244 /* lwc1 %lo(D_002E44C4) */
+#endif
     mul.s $f0, $f1, $f0
     .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
     .word 0xE4206C10 /* swc1 $f0, %lo(D_010F6C10)($at) */
@@ -508,7 +648,7 @@ asm void DdsPlay(void) {
     nop
     paddub $s1, $zero, $zero
     paddub $s2, $zero, $zero
-    .word 0x10000058 /* b .L001BC108 */
+    .word V2001(0x10000058, 0x10000057) /* b .L001BC108 */
     nop
     sll $v0, $s1, 1
     addu $v0, $v0, $s1
@@ -516,10 +656,10 @@ asm void DdsPlay(void) {
     la $v0, D_01144CC0
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
-    .word 0x1040004D /* beqz $v0, .L001BC100 */
+    .word V2001(0x1040004D, 0x1040004C) /* beqz $v0, .L001BC100 */
     nop
     paddub $a0, $zero, $zero
-    .word 0x10000026 /* b .L001BC070 */
+    .word V2001(0x10000026, 0x10000025) /* b .L001BC070 */
     nop
     sll $v0, $s1, 1
     addu $v0, $v0, $s1
@@ -553,9 +693,11 @@ asm void DdsPlay(void) {
     madd.s $f0, $f0, $f1
     swc1 $f0, 0x70($v1)
     addiu $a0, $a0, 0x1
+#ifndef VERSION_2001
     nop
+#endif
     slti $v0, $a0, 0x3
-    .word 0x1440FFD9 /* bnez $v0, .L001BBFDC */
+    .word V2001(0x1440FFD9, 0x1440FFDA) /* bnez $v0, .L001BBFDC */
     nop
     sll $v0, $s1, 1
     addu $v0, $v0, $s1
@@ -591,7 +733,7 @@ asm void DdsPlay(void) {
     .word 0x3C010114 /* lui $at, %hi(D_01144538) */
     .word 0x84224538 /* lh $v0, %lo(D_01144538)($at) */
     slt $v0, $s2, $v0
-    .word 0x1440FFA5 /* bnez $v0, .L001BBFAC */
+    .word V2001(0x1440FFA5, 0x1440FFA6) /* bnez $v0, .L001BBFAC */
     nop
     paddub $s2, $zero, $zero
     .word 0x1000007F /* b .L001BC320 */
@@ -854,6 +996,8 @@ asm void DdsPlay(void) {
     .word 0x1440FFBC /* bnez $v0, .L001BC488 */
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
     sra $v0, $v0, 10
     andi $v0, $v0, 0x1
@@ -870,6 +1014,7 @@ asm void DdsPlay(void) {
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
     .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
+#endif
     .word 0xC4204FB0 /* lwc1 $f0, %lo(D_01144FB0)($at) */
     .word 0x3C010114 /* lui $at, %hi(D_01144C30) */
     .word 0xE4204C30 /* swc1 $f0, %lo(D_01144C30)($at) */
@@ -943,17 +1088,23 @@ asm void DdsPlay(void) {
     .word 0x45010004 /* bc1t .L001BC70C */
     nop
     addiu $v0, $zero, 0x1
-    .word 0x1000004A /* b .L001BC830 */
+    .word V2001(0x1000004A, 0x10000033) /* b .L001BC830 */
     nop
     .word 0x460008A4 /* .word 0x460008A4 # cvt.w.s $f2, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $v0, $f2
     mtc1 $v0, $f0
     nop
     cvt.s.w $f0, $f0
+#else
+    .word 0x46801020 /* cvt.s.w $f0,$f2 */
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $v0, $f0
     mtc1 $v0, $f0
     nop
+#endif
     cvt.s.w $f0, $f0
     sub.s $f1, $f1, $f0
     lui $v0, (0x3F7FF972 >> 16)
@@ -962,17 +1113,33 @@ asm void DdsPlay(void) {
     nop
     c.le.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4501000F /* bc1t .L001BC790 */
     nop
     mfc1 $v0, $f2
     mtc1 $v0, $f0
+#elif defined(VERSION_PAL)
+    .word 0x4501000A /* bc1t 0xeb4 */
+#else
+    .word 0x4501000A /* bc1t 0xe1c */
+#endif
     nop
+#ifndef VERSION_2001
     cvt.s.w $f0, $f0
+#else
+    .word 0x46801020 /* cvt.s.w $f0,$f2 */
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $v1, $f0
+#endif
     lui $v0, (0x3F800000 >> 16)
+#ifndef VERSION_2001
     mtc1 $v0, $f1
     mtc1 $v1, $f0
+#else
+    mtc1 $v0, $f1
+#endif
     nop
     cvt.s.w $f0, $f0
     add.s $f0, $f1, $f0
@@ -980,18 +1147,26 @@ asm void DdsPlay(void) {
     .word 0xE4204FB0 /* swc1 $f0, %lo(D_01144FB0)($at) */
     .word 0x3C010114 /* lui $at, %hi(D_01144500) */
     .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
+#ifndef VERSION_2001
     nop
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $v0, $f0
     mtc1 $v0, $f0
     nop
+#endif
     cvt.s.w $f0, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $v0, $f0
+#endif
     .word 0x3C010114 /* lui $at, %hi(D_01144500) */
     .word 0xC4224500 /* lwc1 $f2, %lo(D_01144500)($at) */
+#ifndef VERSION_2001
     mtc1 $v0, $f0
     nop
+#endif
     cvt.s.w $f0, $f0
     sub.s $f1, $f2, $f0
     lui $v0, (0x3F7FF972 >> 16)
@@ -1000,18 +1175,32 @@ asm void DdsPlay(void) {
     nop
     c.le.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45010010 /* bc1t .L001BC82C */
+#elif defined(VERSION_PAL)
+    .word 0x4501000B /* bc1t 0xf20 */
+#else
+    .word 0x4501000B /* bc1t 0xe88 */
+#endif
     nop
     .word 0x46001024 /* .word 0x46001024 # cvt.w.s $f0, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $v0, $f0
     mtc1 $v0, $f0
     nop
+#endif
     cvt.s.w $f0, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $v1, $f0
+#endif
     lui $v0, (0x3F800000 >> 16)
+#ifndef VERSION_2001
     mtc1 $v0, $f1
     mtc1 $v1, $f0
+#else
+    mtc1 $v0, $f1
+#endif
     nop
     cvt.s.w $f0, $f0
     add.s $f0, $f1, $f0

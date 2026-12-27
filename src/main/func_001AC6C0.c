@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void sh2gde_getspotParams_for_Shadow(void);
 void vwGetViewPosition(void);
@@ -10,20 +11,26 @@ asm void func_001AC6C0(void) {
     .word 0x14400004 /* bnez $v0, .L001AC6E4 */
     nop
     slti $at, $v1, 0x104
-    .word 0x14200061 /* bnez $at, .L001AC864 */
+    .word V2001(0x14200061, 0x14200060) /* bnez $at, .L001AC864 */
     nop
     lhu $v1, 0x4($a0)
     slti $v0, $v1, 0x800
     .word 0x14400004 /* bnez $v0, .L001AC700 */
     nop
-    slti $at, $v1, 0x80B
-    .word 0x1420005A /* bnez $at, .L001AC864 */
+    slti $at, $v1, V2001(0x80B, 0x809)
+    .word V2001(0x1420005A, 0x14200059) /* bnez $at, .L001AC864 */
     nop
     lw $v0, 0x0($a0)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $sp, 0x70
     lq $t7, 0x0($v1)
     sq $t7, 0x0($v0)
+#else
+    addiu $v1, $sp, 0x70
+    lq $t7, 0x20($v0)
+    sq $t7, 0x0($v1)
+#endif
     addiu $a0, $sp, 0x10
     addiu $a1, $sp, 0x20
     addiu $a2, $sp, 0x30

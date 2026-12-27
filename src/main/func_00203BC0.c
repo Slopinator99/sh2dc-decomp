@@ -25,17 +25,17 @@ extern s32 D_003FFC98;
 void func_00203BC0(void) {
     func_00201B40();
     if (D_003FF810 & 1) {
-#if !defined(VERSION_2001) || defined(VERSION_PAL)
         func_001075C0(&D_003FF804, 0x20);
         func_001075C0(&D_003FF804, 0x2000);
-#endif
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
         func_001075C0(&D_003FF800, 0x20);
         func_001075C0(&D_003FF800, 0x2000);
-        if (D_003FFC94 <= D_003FFC98 / 3) {
-#if !defined(VERSION_2001) || defined(VERSION_PAL)
-            func_001075C0(&D_003FF804, 0x4000);
 #endif
+        if (D_003FFC94 <= D_003FFC98 / 3) {
+            func_001075C0(&D_003FF804, 0x4000);
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
             func_001075C0(&D_003FF800, 0x4000);
+#endif
         }
     }
 }

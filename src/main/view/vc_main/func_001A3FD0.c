@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcRenewalBaseCamAngAndAdjustOfsCamAng (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shMulMatrix(void);
@@ -81,9 +82,15 @@ asm void vcRenewalBaseCamAngAndAdjustOfsCamAng(void) {
     addiu $a1, $sp, 0x130
     jal vwMatrixToAngleYXZ
     nop
+#ifndef VERSION_2001
     addiu $v1, $s1, 0x150
+#endif
     lq $t7, 0x0($s0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v1)
+#else
+    sq $t7, 0x150($s1)
+#endif
     lq $ra, 0x20($sp)
     lq $s1, 0x10($sp)
     lq $s0, 0x0($sp)

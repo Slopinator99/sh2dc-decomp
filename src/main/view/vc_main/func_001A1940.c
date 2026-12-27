@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcMakeIdealCamPosForLocusCircleCam (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shAngleRegulate(void);
@@ -187,8 +188,9 @@ asm void vcMakeIdealCamPosForLocusCircleCam(void) {
     lw $v0, -21968($at)
     lwc1 $f0, 0x74($v0)
     swc1 $f0, 0x48($sp)
-    .word 0x10000005 /* b .L001A1C2C */
+    .word V2001(0x10000005, 0x10000004) /* b .L001A1C2C */
     nop
+#ifndef VERSION_2001
     addiu $v1, $sp, 0x40
     addiu $v0, $s0, 0x200
     lq $t7, 0x0($v0)
@@ -197,6 +199,14 @@ asm void vcMakeIdealCamPosForLocusCircleCam(void) {
     addiu $v0, $s0, 0x210
     lq $t7, 0x0($v0)
     sq $t7, 0x0($v1)
+#else
+    addiu $v0, $sp, 0x40
+    lq $t7, 0x200($s0)
+    sq $t7, 0x0($v0)
+    addiu $v0, $sp, 0x50
+    lq $t7, 0x210($s0)
+    sq $t7, 0x0($v0)
+#endif
     lwc1 $f1, 0x1A8($s0)
     lwc1 $f0, 0x48($sp)
     sub.s $f12, $f1, $f0

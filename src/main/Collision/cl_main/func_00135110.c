@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clSetCharaHitColumn (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C68C0[];
@@ -169,13 +170,24 @@ asm void clSetCharaHitColumn(void) {
     la $a2, D_004C68C0
     addu $a2, $a2, $a3
     addu $a2, $t0, $a2
+#ifndef VERSION_2001
     addiu $a3, $a2, 0x80
     addiu $a2, $s3, 0x10
     lqc2 $vf4, 0x0($a2)
+#else
+    addiu $a2, $a2, 0x80
+    addiu $t2, $s3, 0x10
+    lqc2 $vf4, 0x0($t2)
+#endif
     lqc2 $vf5, 0x0($a1)
     vsub.xyzw $vf4, $vf4, $vf5
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($a3)
+#else
+    sqc2 $vf4, 0x0($a2)
+#endif
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
+#ifndef VERSION_2001
     .word 0x8C2AA0C8 /* lw $t2, %lo(D_004CA0C8)($at) */
     sll $t0, $t2, 2
     la $a3, D_004CA0C0
@@ -192,13 +204,65 @@ asm void clSetCharaHitColumn(void) {
     addu $a3, $t1, $a3
     addiu $a3, $a3, 0x10
     lqc2 $vf4, 0x0($a2)
+#elif defined(VERSION_PAL)
+    .word 0x8C2980C8 /* lw %lo(D_004CA0C8) */
+    sll $a3, $t1, 2
+    .word 0x3C06004C /* lui %hi(D_004CA0C0) */
+    .word 0x24C680C0 /* addiu %lo(D_004CA0C0) */
+    addu $a2, $a2, $a3
+    lw $a3, 0x0($a2)
+    sll $a2, $a3, 3
+    subu $a2, $a2, $a3
+    sll $t0, $a2, 5
+    sll $a2, $t1, 3
+    subu $a2, $a2, $t1
+    sll $a3, $a2, 10
+    .word 0x3C06004B /* lui %hi(D_004C68C0) */
+    .word 0x24C648C0 /* addiu %lo(D_004C68C0) */
+    addu $a2, $a2, $a3
+    addu $a2, $t0, $a2
+    addiu $a2, $a2, 0x10
+    lqc2 $vf4, 0x0($t2)
+#else
+    .word 0x8C291348 /* lw %lo(D_004CA0C8) */
+    sll $a3, $t1, 2
+    .word 0x3C06004B /* lui %hi(D_004CA0C0) */
+    .word 0x24C61340 /* addiu %lo(D_004CA0C0) */
+    addu $a2, $a2, $a3
+    lw $a3, 0x0($a2)
+    sll $a2, $a3, 3
+    subu $a2, $a2, $a3
+    sll $t0, $a2, 5
+    sll $a2, $t1, 3
+    subu $a2, $a2, $t1
+    sll $a3, $a2, 10
+    .word 0x3C06004B /* lui %hi(D_004C68C0) */
+    .word 0x24C6DB40 /* addiu %lo(D_004C68C0) */
+    addu $a2, $a2, $a3
+    addu $a2, $t0, $a2
+    addiu $a2, $a2, 0x10
+    lqc2 $vf4, 0x0($t2)
+#endif
     lqc2 $vf5, 0x0($a1)
     vsub.xyzw $vf4, $vf4, $vf5
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($a3)
+#else
+    sqc2 $vf4, 0x0($a2)
+#endif
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
+#ifndef VERSION_2001
     .word 0x8C29A0C8 /* lw $t1, %lo(D_004CA0C8)($at) */
     sll $a3, $t1, 2
+#elif defined(VERSION_PAL)
+    .word 0x8C2880C8 /* lw %lo(D_004CA0C8) */
+    sll $a2, $t0, 2
+#else
+    .word 0x8C281348 /* lw %lo(D_004CA0C8) */
+    sll $a2, $t0, 2
+#endif
     la $a1, D_004CA0C0
+#ifndef VERSION_2001
     addu $a1, $a1, $a3
     lw $a3, 0x0($a1)
     sll $a1, $a3, 3
@@ -207,12 +271,28 @@ asm void clSetCharaHitColumn(void) {
     sll $a1, $t1, 3
     subu $a1, $a1, $t1
     sll $a3, $a1, 10
+#else
+    addu $a1, $a1, $a2
+    lw $a2, 0x0($a1)
+    sll $a1, $a2, 3
+    subu $a1, $a1, $a2
+    sll $a3, $a1, 5
+    sll $a1, $t0, 3
+    subu $a1, $a1, $t0
+    sll $a2, $a1, 10
+#endif
     la $a1, D_004C68C0
+#ifndef VERSION_2001
     addu $a1, $a1, $a3
     addu $a1, $t0, $a1
     addiu $a1, $a1, 0x70
     lq $t7, 0x0($a2)
-    sq $t7, 0x0($a1)
+#else
+    addu $a1, $a1, $a2
+    addu $a1, $a3, $a1
+    lq $t7, 0x10($s3)
+#endif
+    sq $t7, V2001(0x0, 0x70)($a1)
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C28A0C8 /* lw $t0, %lo(D_004CA0C8)($at) */
     sll $a2, $t0, 2
@@ -362,7 +442,13 @@ asm void clSetCharaHitColumn(void) {
     .word 0x16000017 /* bnez $s0, .L00135764 */
     nop
     .word 0x3C030013 /* lui $v1, %hi(clCollectCharaHeightNormal) */
+#ifndef VERSION_2001
     .word 0x24677BD0 /* addiu $a3, $v1, %lo(clCollectCharaHeightNormal) */
+#elif defined(VERSION_PAL)
+    .word 0x24675BA0 /* addiu %lo(D_00137BD0) */
+#else
+    .word 0x246771D0 /* addiu %lo(D_00137BD0) */
+#endif
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C26A0C8 /* lw $a2, %lo(D_004CA0C8)($at) */
     sll $a0, $a2, 2

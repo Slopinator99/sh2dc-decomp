@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* shCharacterSetSaveData (src/Chacter/chara_saveinfo.c, beta debug symbols) */
 typedef struct {
     float v[4];
@@ -100,10 +101,12 @@ void func_002433D0(SaveInfo *s) {
     s->x20 = D_003FFC9C;
     s->x24 = D_003FFCAC;
     s->x28 = D_003FFCBD;
+#ifndef VERSION_2001
     s->x00 = D_003FFC80;
     s->x04 = D_003FFC84;
     s->x08 = D_011C1C7C;
     s->x0C = D_011C1C80;
+#endif
     n = 0;
     for (c = D_00406594; c != 0; c = c->next) {
         switch (c->x10 >> 8) {

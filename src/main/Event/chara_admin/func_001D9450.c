@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -81,7 +82,7 @@ s32 func_001D9450(s16 cond)
       break;
 
     case 0x200:
-      if ((((D_011377B0[2] >> 4) & 1) && (!((D_011377B0[2] >> 6) & 1))) || (!((D_01137C60 >> 18) & 1)))
+      if ((((D_011377B0[2] >> 4) & 1) && (!((D_011377B0[2] >> 6) & 1))) || (!((D_01137C60 >> V2001(18, 15)) & 1)))
       return 0;
       break;
 
@@ -101,7 +102,7 @@ s32 func_001D9450(s16 cond)
       break;
 
     case 0x340:
-      if ((D_01137C64 >> 23) & 1)
+      if ((D_01137C64 >> V2001(23, 20)) & 1)
       return 0;
       break;
 
@@ -150,14 +151,18 @@ s32 func_001D9450(s16 cond)
       return 0;
       break;
 
+#ifndef VERSION_2001
     case 0x5C0:
       if (!((D_011377B0[22] >> 7) & 1))
       return 0;
+#endif
       break;
 
+#ifndef VERSION_2001
     case 0x600:
       if (!((D_011377B0[22] >> 16) & 1))
       return 0;
+#endif
       break;
 
   }

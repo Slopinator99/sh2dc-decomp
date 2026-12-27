@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_001281A0(void);
 void ktVu0ApplyMatrixXYZ0(void);
@@ -62,16 +63,31 @@ asm void func_001319A0(void) {
     jal func_002BDC48
     nop
     addiu $s1, $zero, 0x1
+#ifndef VERSION_2001
     addiu $a0, $s2, 0x20
     addiu $v1, $s0, 0x20
     lwc1 $f20, 0x0($a0)
     lwc1 $f8, 0x0($v1)
     lwc1 $f9, 0x4($a0)
+#else
+    lwc1 $f20, 0x20($s2)
+    lwc1 $f8, 0x20($s0)
+    lwc1 $f9, 0x24($s2)
+#endif
     sub.s $f20, $f20, $f8
+#ifndef VERSION_2001
     lwc1 $f10, 0x4($v1)
+#else
+    lwc1 $f10, 0x24($s0)
+#endif
     mula.s $f20, $f20
+#ifndef VERSION_2001
     lwc1 $f20, 0x8($a0)
     lwc1 $f8, 0x8($v1)
+#else
+    lwc1 $f20, 0x28($s2)
+    lwc1 $f8, 0x28($s0)
+#endif
     sub.s $f9, $f9, $f10
     sub.s $f20, $f20, $f8
     madda.s $f9, $f9
@@ -84,7 +100,13 @@ asm void func_001319A0(void) {
     mtc1 $zero, $f1
     lui $v1, (0x3F800000 >> 16)
     mtc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     max.s $f20, $f20, $f1
+#ifdef VERSION_2001
+    nop
+#endif
     min.s $f20, $f20, $f0
     lh $a0, 0x16($s0)
     addiu $v1, $zero, 0x2
@@ -93,13 +115,13 @@ asm void func_001319A0(void) {
     addiu $v1, $zero, 0x1
     .word 0x10830003 /* beq $a0, $v1, .L00131AFC */
     nop
-    .word 0x10000029 /* b .L00131B9C */
+    .word V2001(0x10000029, 0x1000002C) /* b .L00131B9C */
     nop
     lw $v1, 0x1C($s0)
     addiu $a0, $sp, 0x60
     lq $t7, 0x0($v1)
     sq $t7, 0x0($a0)
-    .word 0x10000024 /* b .L00131BA0 */
+    .word V2001(0x10000024, 0x10000027) /* b .L00131BA0 */
     nop
     lw $s2, 0x1C($s0)
     addiu $a0, $sp, 0x70
@@ -127,8 +149,17 @@ asm void func_001319A0(void) {
     mtc1 $zero, $f2
     lui $v1, (0x3F800000 >> 16)
     mtc1 $v1, $f1
+#ifdef VERSION_2001
+    nop
+#endif
     max.s $f0, $f0, $f2
+#ifdef VERSION_2001
+    nop
+#endif
     min.s $f0, $f0, $f1
+#ifdef VERSION_2001
+    nop
+#endif
     mul.s $f20, $f20, $f0
     addiu $v1, $sp, 0x60
     lq $t7, 0x0($s2)

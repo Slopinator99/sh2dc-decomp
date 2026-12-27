@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enTYUCtrlStraight (src/Enemy/en_tyu.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckDamage(void);
@@ -31,7 +32,7 @@ asm void enTYUCtrlStraight(void) {
     addiu $v1, $zero, 0x7
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x100000E5 /* b .L0016AEE4 */
+    .word V2001(0x100000E5, 0x100000C7) /* b .L0016AEE4 */
     nop
     lb $v0, 0x3($s0)
     .word 0x14400010 /* bnez $v0, .L0016AB9C */
@@ -53,7 +54,7 @@ asm void enTYUCtrlStraight(void) {
     sb $v0, 0x3($s0)
     lb $v1, 0x3($s0)
     addiu $v0, $zero, 0x2
-    .word 0x14620030 /* bne $v1, $v0, .L0016AC68 */
+    .word V2001(0x14620030, 0x1462002E) /* bne $v1, $v0, .L0016AC68 */
     nop
     lw $v0, 0x20($s0)
     addiu $a1, $v0, 0x20
@@ -71,12 +72,19 @@ asm void enTYUCtrlStraight(void) {
     jal shSinCosV_Scale
     nop
     lw $a0, 0x20($s0)
+#ifndef VERSION_2001
     addiu $a1, $a0, 0x20
     addiu $v1, $s0, 0xC0
     lwc1 $f0, 0x0($a1)
     lwc1 $f8, 0x0($v1)
     lwc1 $f9, 0x8($a1)
     lwc1 $f10, 0x8($v1)
+#else
+    lwc1 $f0, 0x20($a0)
+    lwc1 $f8, 0xC0($s0)
+    lwc1 $f9, 0x28($a0)
+    lwc1 $f10, 0xC8($s0)
+#endif
     sub.s $f0, $f0, $f8
     sub.s $f9, $f9, $f10
     mula.s $f0, $f0
@@ -100,7 +108,7 @@ asm void enTYUCtrlStraight(void) {
     addiu $v1, $zero, 0x4
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x100000A0 /* b .L0016AEE4 */
+    .word V2001(0x100000A0, 0x10000084) /* b .L0016AEE4 */
     nop
     lw $v0, 0x20($s0)
     addiu $a1, $v0, 0x20
@@ -113,7 +121,7 @@ asm void enTYUCtrlStraight(void) {
     addiu $v1, $zero, 0x2
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x10000093 /* b .L0016AEE4 */
+    .word V2001(0x10000093, 0x10000077) /* b .L0016AEE4 */
     nop
     jal shRandF
     nop
@@ -161,25 +169,31 @@ asm void enTYUCtrlStraight(void) {
     paddub $a0, $s0, $zero
     jal enSetPath
     nop
-    .word 0x10400012 /* beqz $v0, .L0016ADA0 */
+    .word V2001(0x10400012, 0x10400010) /* beqz $v0, .L0016ADA0 */
     nop
     lb $v1, 0x4($s0)
     addiu $a1, $zero, 0x2
-    .word 0x1465000E /* bne $v1, $a1, .L0016ADA0 */
+    .word V2001(0x1465000E, 0x1465000C) /* bne $v1, $a1, .L0016ADA0 */
     nop
     .word 0x3C030059 /* lui $v1, %hi(D_0058B2F0) */
     .word 0x2466B2F0 /* addiu $a2, $v1, %lo(D_0058B2F0) */
     lw $a0, 0x0($a2)
     addiu $v1, $zero, 0x1
-    .word 0x14830008 /* bne $a0, $v1, .L0016ADA0 */
+    .word V2001(0x14830008, 0x14830006) /* bne $a0, $v1, .L0016ADA0 */
     nop
+#ifndef VERSION_2001
     addiu $a0, $s0, 0xC0
     addiu $v1, $a2, 0x10
     lq $t7, 0x0($v1)
     sq $t7, 0x0($a0)
+#else
+    lq $t7, 0x10($a2)
+    sq $t7, 0xC0($s0)
+#endif
     sb $a1, 0x3($s0)
-    .word 0x10000052 /* b .L0016AEE4 */
+    .word V2001(0x10000052, 0x10000038) /* b .L0016AEE4 */
     nop
+#ifndef VERSION_2001
     lwc1 $f1, 0x9C($s0)
     lui $v0, (0x469C4000 >> 16)
     ori $v0, $v0, (0x469C4000 & 0xFFFF)
@@ -207,6 +221,7 @@ asm void enTYUCtrlStraight(void) {
     swc1 $f0, 0xE8($v0)
     lw $v0, 0x20($s0)
     swc1 $f0, 0x28($v0)
+#endif
     lui $v0, (0x3DB2B8C2 >> 16)
     ori $v0, $v0, (0x3DB2B8C2 & 0xFFFF)
     mtc1 $v0, $f12
@@ -231,13 +246,16 @@ asm void enTYUCtrlStraight(void) {
     addiu $v0, $zero, 0x6
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x10000006 /* b .L0016AE88 */
+    .word V2001(0x10000006, 0x10000007) /* b .L0016AE88 */
     nop
     addiu $v1, $zero, 0x1
-    .word 0x14430003 /* bne $v0, $v1, .L0016AE88 */
+    .word V2001(0x14430003, 0x14430004) /* bne $v0, $v1, .L0016AE88 */
     nop
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifdef VERSION_2001
+    nop
+#endif
     paddub $a0, $s0, $zero
     jal enCheckFinishedByHuman
     nop

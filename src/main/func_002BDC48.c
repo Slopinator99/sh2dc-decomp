@@ -1,4 +1,5 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 asm void func_002BDC48(void) {
     lqc2 $vf4, 0x0($a1)
     vmul.xyz $vf5, $vf4, $vf4
@@ -7,8 +8,10 @@ asm void func_002BDC48(void) {
     .word 0x4A0503BD /* .word 0x4A0503BD # vsqrt $Q, $vf5x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2> */
     vwaitq
     vaddq.x $vf5, $vf0, $Q
+#ifndef VERSION_2001
     vnop
     vnop
+#endif
     vdiv $Q, $vf0w, $vf5x
     vsub.xyzw $vf6, $vf0, $vf0
     vwaitq

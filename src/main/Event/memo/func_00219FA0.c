@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* MemoPictureLayerDrawSafeLock (src/Event/memo.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_011377B0[];
@@ -152,6 +153,9 @@ asm void MemoPictureLayerDrawSafeLock(void) {
     nop
     sub.s $f0, $f0, $f2
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -162,6 +166,9 @@ asm void MemoPictureLayerDrawSafeLock(void) {
     nop
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -169,6 +176,9 @@ asm void MemoPictureLayerDrawSafeLock(void) {
     lwc1 $f0, 0x78($sp)
     sub.s $f0, $f0, $f2
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -176,6 +186,9 @@ asm void MemoPictureLayerDrawSafeLock(void) {
     lwc1 $f0, 0x7C($sp)
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -186,6 +199,9 @@ asm void MemoPictureLayerDrawSafeLock(void) {
     lwc1 $f0, 0x80($sp)
     sub.s $f0, $f0, $f2
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -193,6 +209,9 @@ asm void MemoPictureLayerDrawSafeLock(void) {
     lwc1 $f0, 0x84($sp)
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -200,6 +219,9 @@ asm void MemoPictureLayerDrawSafeLock(void) {
     lwc1 $f0, 0x88($sp)
     sub.s $f0, $f0, $f2
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -207,6 +229,9 @@ asm void MemoPictureLayerDrawSafeLock(void) {
     lwc1 $f0, 0x8C($sp)
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4

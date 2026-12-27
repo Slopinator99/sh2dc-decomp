@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcMakeBasicCamTgtMvVec (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shAtanV(void);
@@ -27,6 +28,11 @@ asm void vcMakeBasicCamTgtMvVec(void) {
     mula.s $f20, $f20
     madd.s $f20, $f8, $f8
     .word 0x46140504 /* c1 0x140504 */
+#ifdef VERSION_2001
+    nop
+    nop
+    nop
+#endif
     jal shAtanV
     nop
     c.lt.s $f20, $f21

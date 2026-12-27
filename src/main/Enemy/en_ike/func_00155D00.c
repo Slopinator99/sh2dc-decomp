@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enIKECtrlMove (src/Enemy/en_ike.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enGetMode(void);
@@ -33,7 +34,7 @@ asm void enIKECtrlMove(void) {
     addiu $v1, $zero, 0x9
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x1000014C /* b .L00156260 */
+    .word V2001(0x1000014C, 0x10000148) /* b .L00156260 */
     nop
     lb $v0, 0x3($s0)
     .word 0x1440000C /* bnez $v0, .L00155D6C */
@@ -57,12 +58,16 @@ asm void enIKECtrlMove(void) {
     nop
     c.lt.s $f0, $f1
     nop
+#ifndef VERSION_2001
     .word 0x45000044 /* bc1f .L00155EA0 */
+#else
+    .word 0x45000042 /* bc1f 0x198 */
+#endif
     nop
     paddub $a0, $s0, $zero
     jal enGetNearOtherEnemy
     nop
-    .word 0x1040003F /* beqz $v0, .L00155EA0 */
+    .word V2001(0x1040003F, 0x1040003D) /* beqz $v0, .L00155EA0 */
     nop
     lw $a1, 0x20($s0)
     lwc1 $f1, 0x20($a1)
@@ -72,14 +77,22 @@ asm void enIKECtrlMove(void) {
     nop
     c.le.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45010035 /* bc1t .L00155EA0 */
+#else
+    .word 0x45010033 /* bc1t 0x198 */
+#endif
     nop
     ori $v1, $v1, (0xC8088600 & 0xFFFF)
     mtc1 $v1, $f0
     nop
     c.lt.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4500002E /* bc1f .L00155EA0 */
+#else
+    .word 0x4500002C /* bc1f 0x198 */
+#endif
     nop
     lwc1 $f1, 0x28($a1)
     lui $v1, (0xC6A0F000 >> 16)
@@ -88,7 +101,11 @@ asm void enIKECtrlMove(void) {
     nop
     c.le.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45010025 /* bc1t .L00155EA0 */
+#else
+    .word 0x45010023 /* bc1t 0x198 */
+#endif
     nop
     lui $v1, (0xC6979000 >> 16)
     ori $v1, $v1, (0xC6979000 & 0xFFFF)
@@ -96,19 +113,39 @@ asm void enIKECtrlMove(void) {
     nop
     c.lt.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4500001D /* bc1f .L00155EA0 */
+#else
+    .word 0x4500001B /* bc1f 0x198 */
+#endif
     nop
+#ifndef VERSION_2001
     addiu $a0, $a1, 0x20
+#endif
     lw $v1, 0x20($v0)
+#ifndef VERSION_2001
     addiu $v1, $v1, 0x20
-    lwc1 $f1, 0x0($v1)
+#endif
+    lwc1 $f1, V2001(0x0, 0x20)($v1)
+#ifndef VERSION_2001
     lwc1 $f8, 0x0($a0)
-    lwc1 $f9, 0x4($v1)
+#else
+    lwc1 $f8, 0x20($a1)
+#endif
+    lwc1 $f9, V2001(0x4, 0x24)($v1)
     sub.s $f1, $f1, $f8
+#ifndef VERSION_2001
     lwc1 $f10, 0x4($a0)
+#else
+    lwc1 $f10, 0x24($a1)
+#endif
     mula.s $f1, $f1
-    lwc1 $f1, 0x8($v1)
+    lwc1 $f1, V2001(0x8, 0x28)($v1)
+#ifndef VERSION_2001
     lwc1 $f8, 0x8($a0)
+#else
+    lwc1 $f8, 0x28($a1)
+#endif
     sub.s $f9, $f9, $f10
     sub.s $f1, $f1, $f8
     madda.s $f9, $f9
@@ -124,12 +161,12 @@ asm void enIKECtrlMove(void) {
     addiu $v1, $zero, 0x5
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x100000F1 /* b .L00156260 */
+    .word V2001(0x100000F1, 0x100000EF) /* b .L00156260 */
     nop
     paddub $a0, $s0, $zero
     jal enIKECheckNearOther
     nop
-    .word 0x1040003B /* beqz $v0, .L00155F9C */
+    .word V2001(0x1040003B, 0x1040003C) /* beqz $v0, .L00155F9C */
     nop
     lw $v1, 0x20($s0)
     addiu $a0, $v1, 0x20
@@ -170,6 +207,9 @@ asm void enIKECtrlMove(void) {
     add.s $f0, $f1, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     andi $v0, $v0, 0x3
     sb $v0, 0xDC($s0)
     lw $v0, 0x20($s0)
@@ -213,9 +253,9 @@ asm void enIKECtrlMove(void) {
     paddub $a0, $s0, $zero
     jal enReduceTimer
     nop
-    .word 0x10000042 /* b .L00156108 */
+    .word V2001(0x10000042, 0x10000040) /* b .L00156108 */
     nop
-    .word 0x10400040 /* beqz $v0, .L00156108 */
+    .word V2001(0x10400040, 0x1040003E) /* beqz $v0, .L00156108 */
     nop
     lwc1 $f1, 0x28($s0)
     lwc1 $f0, 0x24($s0)
@@ -230,7 +270,11 @@ asm void enIKECtrlMove(void) {
     nop
     c.le.s $f2, $f1
     nop
+#ifndef VERSION_2001
     .word 0x45010031 /* bc1t .L00156108 */
+#else
+    .word 0x4501002F /* bc1t 0x3fc */
+#endif
     nop
     mtc1 $zero, $f1
     nop
@@ -240,16 +284,22 @@ asm void enIKECtrlMove(void) {
     nop
     lui $v0, (0xBF800000 >> 16)
     mtc1 $v0, $f1
-    .word 0x10000009 /* b .L00156090 */
+    .word V2001(0x10000009, 0x10000007) /* b .L00156090 */
     nop
     c.le.s $f0, $f1
     nop
+#ifndef VERSION_2001
     .word 0x45010005 /* bc1t .L00156090 */
+#else
+    .word 0x45010003 /* bc1t 0x384 */
+#endif
     nop
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f1
+#ifndef VERSION_2001
     .word 0x10000001 /* b .L00156090 */
     nop
+#endif
     .word 0x46000864 /* .word 0x46000864 # cvt.w.s $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $v1, $f1
     lb $v0, 0xDC($s0)
@@ -323,7 +373,7 @@ asm void enIKECtrlMove(void) {
     addiu $v0, $zero, 0x7
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x10000024 /* b .L00156248 */
+    .word V2001(0x10000024, 0x10000023) /* b .L00156248 */
     nop
     addiu $v1, $zero, 0x2
     .word 0x14430006 /* bne $v0, $v1, .L001561DC */
@@ -331,7 +381,7 @@ asm void enIKECtrlMove(void) {
     addiu $v0, $zero, 0x6
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x1000001C /* b .L00156248 */
+    .word V2001(0x1000001C, 0x1000001B) /* b .L00156248 */
     nop
     addiu $v1, $zero, 0x1
     .word 0x1443000B /* bne $v0, $v1, .L00156210 */
@@ -344,22 +394,24 @@ asm void enIKECtrlMove(void) {
     addiu $v0, $zero, 0x3
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x1000000F /* b .L00156248 */
+    .word V2001(0x1000000F, 0x1000000E) /* b .L00156248 */
     nop
     jal enGetMode
     nop
     slti $v0, $v0, 0x2
-    .word 0x1440000A /* bnez $v0, .L00156248 */
+    .word V2001(0x1440000A, 0x14400009) /* bnez $v0, .L00156248 */
     nop
     paddub $a0, $s0, $zero
     jal enIKECountActive
     nop
-    .word 0x14400005 /* bnez $v0, .L00156248 */
+    .word V2001(0x14400005, 0x14400004) /* bnez $v0, .L00156248 */
     nop
     addiu $v0, $zero, 0x3
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifndef VERSION_2001
     nop
+#endif
     paddub $a0, $s0, $zero
     jal enIKECheckNearPlayer
     nop

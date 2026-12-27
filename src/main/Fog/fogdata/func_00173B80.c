@@ -1,4 +1,5 @@
 /* fogSetCollisionMain (src/Fog/fogdata.c, beta debug symbols, align) */
+#include "version.h"
 extern char D_005A4590[];
 extern char D_005BA330[];
 void fogResetWall(void);
@@ -43,8 +44,10 @@ asm void fogSetCollisionMain(void) {
     div.s $f1, $f20, $f0
     .word 0x46000864 /* .word 0x46000864 # cvt.w.s $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $s7, $f1
+#ifndef VERSION_2001
     nop
     nop
+#endif
     div.s $f0, $f21, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $s5, $f0
@@ -55,8 +58,16 @@ asm void fogSetCollisionMain(void) {
     sq $t7, 0x0($v1)
     jal fogResetWall
     nop
+#ifndef VERSION_2001
     .word 0x3C03005C /* lui $v1, %hi(sh2_attack_list) */
     .word 0x24658310 /* addiu $a1, $v1, %lo(sh2_attack_list) */
+#elif defined(VERSION_PAL)
+    .word 0x3C03005A /* lui %hi(D_005B8310) */
+    .word 0x24656310 /* addiu %lo(D_005B8310) */
+#else
+    .word 0x3C03005A /* lui %hi(D_005B8310) */
+    .word 0x2465F590 /* addiu %lo(D_005B8310) */
+#endif
     paddub $s0, $zero, $zero
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E8) */
     .word 0x8431A3E8 /* lh $s1, %lo(D_005BA3E8)($at) */
@@ -139,43 +150,76 @@ asm void fogSetCollisionMain(void) {
     .word 0x1420004D /* bnez $at, .L00173EC8 */
     nop
     lh $v0, 0x0($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x20($s6)
     swc1 $f0, 0x0($s6)
     lh $v0, 0x4($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x28($s6)
     swc1 $f0, 0x8($s6)
     lh $v0, 0x6($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x30($s6)
     swc1 $f0, 0x10($s6)
     lh $v0, 0xA($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x38($s6)
     swc1 $f0, 0x18($s6)
     lh $v0, 0x2($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x14($s6)
     swc1 $f0, 0x4($s6)
     lh $v0, 0x8($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x34($s6)
     swc1 $f0, 0x24($s6)
     lui $v0, (0x42480000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($s6)
     qmtc2.ni $t7, $vf5
@@ -212,7 +256,9 @@ asm void fogSetCollisionMain(void) {
     nop
     sw $zero, 0xC($fp)
     sw $s3, 0x1C($fp)
+#ifndef VERSION_2001
     nop
+#endif
     addiu $s0, $s0, 0x1
     addiu $s3, $s3, 0xC
     slt $v1, $s0, $s1
@@ -221,7 +267,7 @@ asm void fogSetCollisionMain(void) {
     lw $v1, 0xB0($sp)
     lhu $s1, 0x2($v1)
     paddub $s0, $zero, $zero
-    .word 0x100000A7 /* b .L00174188 */
+    .word V2001(0x100000A7, 0x100000A9) /* b .L00174188 */
     nop
     lh $v1, 0x0($s3)
     subu $v1, $v1, $s7
@@ -277,7 +323,7 @@ asm void fogSetCollisionMain(void) {
     neg $t6, $v1
     movn $v1, $t6, $t7
     slt $at, $s2, $v1
-    .word 0x1420006D /* bnez $at, .L00174180 */
+    .word V2001(0x1420006D, 0x1420006F) /* bnez $at, .L00174180 */
     nop
     lh $v1, 0x16($s3)
     subu $v1, $v1, $s5
@@ -285,70 +331,133 @@ asm void fogSetCollisionMain(void) {
     neg $t6, $v1
     movn $v1, $t6, $t7
     slt $at, $s2, $v1
-    .word 0x14200065 /* bnez $at, .L00174180 */
+    .word V2001(0x14200065, 0x14200067) /* bnez $at, .L00174180 */
     nop
     lh $v0, 0x0($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x0($s6)
     lh $v0, 0x2($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x4($s6)
     lh $v0, 0x4($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x8($s6)
     lh $v0, 0x6($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x10($s6)
     lh $v0, 0x8($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x14($s6)
     lh $v0, 0xA($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x18($s6)
     lh $v0, 0xC($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x20($s6)
     lh $v0, 0xE($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x24($s6)
     lh $v0, 0x10($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x28($s6)
     lh $v0, 0x12($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x30($s6)
     lh $v0, 0x14($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x34($s6)
     lh $v0, 0x16($s3)
-    nop
+#ifdef VERSION_2001
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x38($s6)
     lui $v0, (0x42480000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($s6)
     qmtc2.ni $t7, $vf5
@@ -386,10 +495,13 @@ asm void fogSetCollisionMain(void) {
     addiu $v1, $zero, 0x1
     sw $v1, 0xC($fp)
     sw $s3, 0x1C($fp)
+#ifdef VERSION_2001
+    nop
+#endif
     addiu $s0, $s0, 0x1
     addiu $s3, $s3, 0x18
     slt $v1, $s0, $s1
-    .word 0x1460FF58 /* bnez $v1, .L00173EF0 */
+    .word V2001(0x1460FF58, 0x1460FF56) /* bnez $v1, .L00173EF0 */
     nop
     lw $v1, 0xC0($sp)
     lwc1 $f20, 0x0($v1)

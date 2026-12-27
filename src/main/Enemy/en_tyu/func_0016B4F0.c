@@ -1,4 +1,5 @@
 /* enTYUCtrlOnWall (src/Enemy/en_tyu.c, beta debug symbols, align) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckDamage(void);
 void func_00145A10(void);
@@ -28,10 +29,10 @@ asm void enTYUCtrlOnWall(void) {
     sb $zero, 0x3($s0)
     addiu $v1, $zero, -1
     sb $v1, 0x3($s0)
-    .word 0x100000A0 /* b .L0016B7A8 */
+    .word V2001(0x100000A0, 0x1000009F) /* b .L0016B7A8 */
     nop
     lb $v0, 0x3($s0)
-    .word 0x14400018 /* bnez $v0, .L0016B594 */
+    .word V2001(0x14400018, 0x14400017) /* bnez $v0, .L0016B594 */
     nop
     paddub $a0, $s0, $zero
     addiu $a1, $zero, 0x1
@@ -50,9 +51,11 @@ asm void enTYUCtrlOnWall(void) {
     sb $v1, 0x4($s0)
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x1000008A /* b .L0016B7A8 */
+    .word V2001(0x1000008A, 0x10000089) /* b .L0016B7A8 */
     nop
+#ifndef VERSION_2001
     sw $zero, 0xE4($s0)
+#endif
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
@@ -109,11 +112,20 @@ asm void enTYUCtrlOnWall(void) {
     sb $v0, 0x4($s0)
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifdef VERSION_2001
+    lw $v1, 0x20($s0)
+#endif
     lui $v0, (0x42C80000 >> 16)
     mtc1 $v0, $f13
+#ifndef VERSION_2001
     lw $v0, 0x20($s0)
+#endif
     addiu $a0, $sp, 0x20
+#ifndef VERSION_2001
     lwc1 $f12, 0x34($v0)
+#else
+    lwc1 $f12, 0x34($v1)
+#endif
     jal shSinCosV_Scale
     nop
     lw $v1, 0x20($s0)

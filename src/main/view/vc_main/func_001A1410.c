@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcMakeIdealCamPosForFixAngCam (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shAngleRegulate(void);
@@ -129,17 +130,28 @@ asm void vcMakeIdealCamPosForFixAngCam(void) {
     mtc1 $v0, $f0
     nop
     mul.s $f0, $f0, $f1
+#ifndef VERSION_2001
     addiu $v1, $s0, 0x1A0
     addiu $v0, $s0, 0x70
     lwc1 $f1, 0x0($v1)
     lwc1 $f8, 0x0($v0)
     lwc1 $f9, 0x8($v1)
     lwc1 $f10, 0x8($v0)
+#else
+    lwc1 $f1, 0x1A0($s0)
+    lwc1 $f8, 0x70($s0)
+    lwc1 $f9, 0x1A8($s0)
+    lwc1 $f10, 0x78($s0)
+#endif
     sub.s $f1, $f1, $f8
     sub.s $f9, $f9, $f10
     mula.s $f1, $f1
     madd.s $f1, $f9, $f9
     .word 0x46010044 /* c1 0x10044 */
+#ifdef VERSION_2001
+    nop
+    nop
+#endif
     c.lt.s $f1, $f2
     nop
     .word 0x45010004 /* bc1t .L001A1638 */

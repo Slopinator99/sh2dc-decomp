@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* fogMoveParticle (src/Fog/fog.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005A4590[];
@@ -247,9 +248,19 @@ asm void fogMoveParticle(void) {
     lui $v0, (0x70003FF0 >> 16)
     ori $v1, $v0, (0x70003FF0 & 0xFFFF)
     .word 0x3C01005C /* lui $at, %hi(D_005BA3AC) */
+#ifndef VERSION_2001
     .word 0xC420A3AC /* lwc1 $f0, %lo(D_005BA3AC)($at) */
+#elif defined(VERSION_PAL)
+    .word 0x8C2F83AC /* lw %lo(D_005BA3AC) */
+#else
+    .word 0x8C2F162C /* lw %lo(D_005BA3AC) */
+#endif
     addiu $v0, $s2, 0x10
+#ifndef VERSION_2001
     mfc1 $t7, $f0
+#else
+    nop
+#endif
     lqc2 $vf4, 0x0($v0)
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x

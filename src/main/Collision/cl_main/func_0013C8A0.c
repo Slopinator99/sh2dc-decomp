@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCheckHitEyeVectorBGColumn (src/Collision/cl_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void clCheckSubLineToColumnPlus(void);
@@ -17,7 +18,7 @@ asm void clCheckHitEyeVectorBGColumn(void) {
     paddub $s2, $a3, $zero
     paddub $s1, $t0, $zero
     paddub $s0, $t1, $zero
-    .word 0x1000002F /* b .L0013C998 */
+    .word V2001(0x1000002F, 0x1000002D) /* b .L0013C998 */
     nop
     lw $v1, 0x0($s0)
     sll $v0, $v1, 1
@@ -30,7 +31,7 @@ asm void clCheckHitEyeVectorBGColumn(void) {
     paddub $a2, $s3, $zero
     jal clCheckSubLineToColumnPlus
     nop
-    .word 0x10400020 /* beqz $v0, .L0013C990 */
+    .word V2001(0x10400020, 0x1040001E) /* beqz $v0, .L0013C990 */
     nop
     addiu $a0, $sp, 0x80
     addiu $v1, $sp, 0xBC
@@ -47,14 +48,24 @@ asm void clCheckHitEyeVectorBGColumn(void) {
     lwc1 $f0, 0x0($s2)
     c.lt.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4500000F /* bc1f .L0013C990 */
+#else
+    .word 0x4500000D /* bc1f 0xe8 */
+#endif
     nop
     swc1 $f1, 0x0($s2)
     addiu $v1, $zero, 0x2
     sw $v1, 0x0($s5)
+#ifndef VERSION_2001
     addiu $v1, $s5, 0x10
+#endif
     lq $t7, 0x0($a0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v1)
+#else
+    sq $t7, 0x10($s5)
+#endif
     sq $zero, 0x20($s5)
     lw $a0, 0x0($s0)
     sll $v1, $a0, 1
@@ -62,12 +73,14 @@ asm void clCheckHitEyeVectorBGColumn(void) {
     sll $v1, $v1, 4
     addu $v1, $s1, $v1
     sw $v1, 0x30($s5)
+#ifndef VERSION_2001
     nop
+#endif
     addiu $s0, $s0, 0x4
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, -1
-    .word 0x1483FFCF /* bne $a0, $v1, .L0013C8E0 */
+    .word V2001(0x1483FFCF, 0x1483FFD1) /* bne $a0, $v1, .L0013C8E0 */
     nop
     lq $ra, 0x60($sp)
     lq $s5, 0x50($sp)

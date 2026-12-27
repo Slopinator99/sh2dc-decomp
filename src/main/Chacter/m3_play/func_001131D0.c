@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* PlayerCheckStraightLine (src/Chacter/m3_play.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003FF950[];
@@ -11,9 +12,14 @@ asm void PlayerCheckStraightLine(void) {
     addiu $sp, $sp, -112
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    swc1 $f20, 0x0($sp)
+#else
     swc1 $f21, 0x4($sp)
     swc1 $f20, 0x0($sp)
+#endif
     paddub $s0, $a0, $zero
+#ifndef VERSION_2001
     lh $v1, 0x10($a0)
     addiu $v0, $zero, 0x10E
     .word 0x14620006 /* bne $v1, $v0, .L0011320C */
@@ -25,6 +31,11 @@ asm void PlayerCheckStraightLine(void) {
     nop
     lui $v0, (0x44610000 >> 16)
     mtc1 $v0, $f20
+#elif defined(VERSION_PAL)
+    lui $v0, (0x44610000 >> 16)
+    mtc1 $v0, $f20
+#else
+#endif
     .word 0x3C010040 /* lui $at, %hi(D_003FFA50) */
     .word 0xC420FA50 /* lwc1 $f0, %lo(D_003FFA50)($at) */
     swc1 $f0, 0x30($sp)
@@ -36,23 +47,56 @@ asm void PlayerCheckStraightLine(void) {
     .word 0x14400005 /* bnez $v0, .L0011324C */
     nop
     lwc1 $f0, 0x34($s0)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x460C0500 /* add.s $f20,$f0,$f12 */
+#else
     add.s $f21, $f0, $f12
+#endif
     .word 0x10000002 /* b .L00113250 */
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x46006506 /* mov.s $f20,$f12 */
+#else
     mov.s $f21, $f12
+#endif
     .word 0x3C010040 /* lui $at, %hi(D_003FF7D0) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0xE4346A50 /* swc1 %lo(D_003FF7D0) */
+    .word 0x4600A306 /* mov.s $f12,$f20 */
+#else
     .word 0xE435F7D0 /* swc1 $f21, %lo(D_003FF7D0)($at) */
     mov.s $f12, $f21
+#endif
     jal shSinF
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    lui $v0, 0x4461
+    mtc1 $v0, $f1
+    nop
+    .word 0x46000842 /* mul.s $f1,$f1,$f0 */
+#else
     mul.s $f1, $f20, $f0
+#endif
     lwc1 $f0, 0x30($sp)
     add.s $f0, $f0, $f1
     swc1 $f0, 0x40($sp)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x4600A306 /* mov.s $f12,$f20 */
+#else
     mov.s $f12, $f21
+#endif
     jal shCosF
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
     nop
+    lui $v0, 0x4461
+    mtc1 $v0, $f1
+#endif
+    nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x46000842 /* mul.s $f1,$f1,$f0 */
+#else
     mul.s $f1, $f20, $f0
+#endif
     lwc1 $f0, 0x38($sp)
     add.s $f0, $f0, $f1
     swc1 $f0, 0x48($sp)
@@ -76,8 +120,17 @@ asm void PlayerCheckStraightLine(void) {
     ori $v0, $v0, (0xBF060A92 & 0xFFFF)
     mtc1 $v0, $f12
     jal shSinF
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
     nop
+    lui $v0, 0x4461
+    mtc1 $v0, $f1
+#endif
+    nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x46000D02 /* mul.s $f20,$f1,$f0 */
+#else
     mul.s $f20, $f20, $f0
+#endif
     lui $v0, (0xBF060A92 >> 16)
     ori $v0, $v0, (0xBF060A92 & 0xFFFF)
     mtc1 $v0, $f12
@@ -185,8 +238,12 @@ asm void PlayerCheckStraightLine(void) {
     nop
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    lwc1 $f20, 0x0($sp)
+#else
     lwc1 $f21, 0x4($sp)
     lwc1 $f20, 0x0($sp)
+#endif
     addiu $sp, $sp, 0x70
     jr $ra
     nop

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enTYUCtrlEscape (src/Enemy/en_tyu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckDamage(void);
@@ -26,7 +27,13 @@ asm void enTYUCtrlEscape(void) {
     addiu $v1, $zero, 0x7
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifndef VERSION_2001
     .word 0x1000007E /* b .L0016B4D8 */
+#elif defined(VERSION_PAL)
+    .word 0x1000007C /* b .L0016B4D8 */
+#else
+    .word 0x1000007F /* b .L0016B4D8 */
+#endif
     nop
     lb $v0, 0x3($s0)
     .word 0x14400010 /* bnez $v0, .L0016B32C */
@@ -71,26 +78,35 @@ asm void enTYUCtrlEscape(void) {
     paddub $a0, $s0, $zero
     jal enSetPath
     nop
-    .word 0x10400014 /* beqz $v0, .L0016B3E4 */
+    .word V2001(0x10400014, 0x10400012) /* beqz $v0, .L0016B3E4 */
     nop
     lb $v1, 0x4($s0)
     addiu $a1, $zero, 0x2
-    .word 0x14650010 /* bne $v1, $a1, .L0016B3E4 */
+    .word V2001(0x14650010, 0x1465000E) /* bne $v1, $a1, .L0016B3E4 */
     nop
     .word 0x3C030059 /* lui $v1, %hi(D_0058B2F0) */
     .word 0x2466B2F0 /* addiu $a2, $v1, %lo(D_0058B2F0) */
     lw $a0, 0x0($a2)
     addiu $v1, $zero, 0x1
-    .word 0x1483000A /* bne $a0, $v1, .L0016B3E4 */
+    .word V2001(0x1483000A, 0x14830008) /* bne $a0, $v1, .L0016B3E4 */
     nop
+#ifndef VERSION_2001
     addiu $a0, $s0, 0xC0
     addiu $v1, $a2, 0x10
     lq $t7, 0x0($v1)
     sq $t7, 0x0($a0)
+#else
+    lq $t7, 0x10($a2)
+    sq $t7, 0xC0($s0)
+#endif
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
     sb $a1, 0x3($s0)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x10000041 /* b .L0016B4D8 */
+#else
     .word 0x1000003E /* b .L0016B4D8 */
+#endif
     nop
     lui $v0, (0x3DB2B8C2 >> 16)
     ori $v0, $v0, (0x3DB2B8C2 & 0xFFFF)
@@ -122,7 +138,11 @@ asm void enTYUCtrlEscape(void) {
     nop
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x10000021 /* b .L0016B4D8 */
+#else
     .word 0x1000001E /* b .L0016B4D8 */
+#endif
     nop
     paddub $a0, $s0, $zero
     jal enTYUCanSeePlayer
@@ -147,6 +167,11 @@ asm void enTYUCtrlEscape(void) {
     sq $zero, 0x40($s0)
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    paddub $a0, $s0, $zero
+    .word 0x0C05AED0 /* jal func_0016D390 */
+    nop
+#endif
     paddub $a0, $s0, $zero
     jal enTYUSoundMove
     nop

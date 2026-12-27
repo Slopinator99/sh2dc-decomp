@@ -1,4 +1,5 @@
 /* shGetHumanAttackSprayPos (src/Chacter/sh_character_battle.c, beta debug symbols, align) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shAtan2(void);
 void shSinF(void);
@@ -26,6 +27,10 @@ asm void shGetHumanAttackSprayPos(void) {
     mula.s $f12, $f12
     madd.s $f12, $f8, $f8
     .word 0x460C0304 /* c1 0xC0304 */
+#ifdef VERSION_2001
+    nop
+    nop
+#endif
     lwc1 $f13, 0x4($s3)
     jal shAtan2
     nop

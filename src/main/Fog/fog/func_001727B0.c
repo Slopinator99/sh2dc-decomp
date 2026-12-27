@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* fogSetLocalPosV (src/Fog/fog.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005BA310[];
@@ -22,6 +23,8 @@ asm void fogSetLocalPosV(void) {
     madda.s $f8, $f8
     madd.s $f1, $f9, $f9
     .word 0x46010044 /* c1 0x10044 */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F8) */
     .word 0x9423A3F8 /* lhu $v1, %lo(D_005BA3F8)($at) */
     andi $v1, $v1, 0x20
@@ -34,17 +37,30 @@ asm void fogSetLocalPosV(void) {
     abs.s $f2, $f2
     lwc1 $f0, 0x0($a2)
     div.s $f2, $f0, $f2
+#endif
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F8) */
     .word 0x9423A3F8 /* lhu $v1, %lo(D_005BA3F8)($at) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    andi $v1, $v1, 0x20
+#else
     andi $v1, $v1, 0x800
+#endif
     .word 0x10600009 /* beqz $v1, .L00172860 */
     nop
     la $v1, D_005BA340
     lq $t7, 0x0($v1)
     sq $t7, 0x0($a1)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    lwc1 $f2, 0x8($a2)
+#else
     lwc1 $f2, 0x0($a2)
+#endif
     abs.s $f2, $f2
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    lwc1 $f0, 0x0($a2)
+#else
     lwc1 $f0, 0x8($a2)
+#endif
     div.s $f2, $f0, $f2
     lui $v1, (0x44FA0000 >> 16)
     mtc1 $v1, $f0
@@ -117,6 +133,8 @@ asm void fogSetLocalPosV(void) {
     lwc1 $f0, 0x8($a1)
     .word 0x3C01005C /* lui $at, %hi(D_005BA340 + 0x8) */
     .word 0xE420A348 /* swc1 $f0, %lo(D_005BA340 + 0x8)($at) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F8) */
     .word 0x9423A3F8 /* lhu $v1, %lo(D_005BA3F8)($at) */
     andi $v1, $v1, 0x800
@@ -151,6 +169,7 @@ asm void fogSetLocalPosV(void) {
     add.s $f0, $f0, $f2
     .word 0x3C01005C /* lui $at, %hi(D_005BA340 + 0x8) */
     .word 0xE420A348 /* swc1 $f0, %lo(D_005BA340 + 0x8)($at) */
+#endif
     jr $ra
     nop
 }

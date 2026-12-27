@@ -1,4 +1,5 @@
 /* SpriteLocalRot (src/Effect/ef_common.c, beta debug symbols, exact) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shRotMatrixX(void);
 void shRotMatrixY(void);
@@ -23,7 +24,11 @@ asm void SpriteLocalRot(void) {
     sqc2 $vf5, 0x10($a0)
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
+#ifndef VERSION_2001
     lwc1 $f12, 0x8($s2)
+#else
+    lwc1 $f12, 0x8($a2)
+#endif
     jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0x40

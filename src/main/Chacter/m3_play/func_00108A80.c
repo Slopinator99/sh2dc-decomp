@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* PlayerDamageMotionNo (src/Chacter/m3_play.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shAtan2(void);
@@ -9,8 +10,16 @@ asm void PlayerDamageMotionNo(void) {
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s2, $a0, $zero
+#ifndef VERSION_2001
     .word 0x3C02002D /* lui $v0, %hi(pjames_stage_anim) */
     .word 0x24451A60 /* addiu $a1, $v0, %lo(pjames_stage_anim) */
+#elif defined(VERSION_PAL)
+    .word 0x3C02002C /* lui %hi(D_002D19D0) */
+    .word 0x24456900 /* addiu %lo(D_002D19D0) */
+#else
+    .word 0x3C02002C /* lui %hi(D_002D19D0) */
+    .word 0x24454A00 /* addiu %lo(D_002D19D0) */
+#endif
     addiu $a0, $sp, 0x40
     addiu $v1, $zero, 0xF
     lq $v0, 0x0($a1)
@@ -21,7 +30,7 @@ asm void PlayerDamageMotionNo(void) {
     .word 0x1C60FFFA /* bgtz $v1, .L00108AA8 */
     nop
     lhu $v0, 0x130($s2)
-    addiu $s0, $v0, -42
+    addiu $s0, $v0, V2001(-42, -36)
     .word 0x3C010040 /* lui $at, %hi(D_003FFCB7) */
     .word 0x9031FCB7 /* lbu $s1, %lo(D_003FFCB7)($at) */
     .word 0x3C010040 /* lui $at, %hi(D_003FF780) */

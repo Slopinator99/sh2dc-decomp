@@ -1,4 +1,5 @@
 /* enSetInsect (src/Enemy/en_insect.c, beta debug symbols, align) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0120E340[];
 void func_001445C0(void);
@@ -18,7 +19,7 @@ asm void enSetInsect(void) {
     paddub $s3, $a0, $zero
     paddub $s2, $a1, $zero
     la $v1, D_0120E340
-    .word 0x7A6F0000 /* lq $t7, 0x0($s3) */
+    .word V2001(0x7A6F0000, 0x788F0000) /* lq $t7, 0x0($s3) */
     .word 0x7C6F0000 /* sq $t7, 0x0($v1) */
     .word 0x3C010121 /* lui $at, %hi(D_0120E338) */
     .word 0xA020E338 /* sb $zero, %lo(D_0120E338)($at) */
@@ -46,9 +47,11 @@ asm void enSetInsect(void) {
     lqc2 $vf5, 0x0($v0)
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
+#ifndef VERSION_2001
     addiu $v0, $s4, 0xE0
+#endif
     .word 0x7A6F0000 /* lq $t7, 0x0($s3) */
-    .word 0x7C4F0000 /* sq $t7, 0x0($v0) */
+    .word V2001(0x7C4F0000, 0x7E8F00E0) /* sq $t7, 0x0($v0) */
     sw $s4, 0x20($s0)
     sw $zero, 0x170($s4)
     sb $zero, 0x4($s0)
@@ -70,8 +73,13 @@ asm void enSetInsect(void) {
     mtc1 $v0, $f12
     mtc1 $zero, $f13
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x46006BC6 /* mov.s $f15,$f13 */
+    .word 0x46006B86 /* mov.s $f14,$f13 */
+#else
     mov.s $f14, $f13
     mov.s $f15, $f13
+#endif
     paddub $a0, $s0, $zero
     jal enSetSize
     nop
@@ -107,10 +115,13 @@ asm void enSetInsect(void) {
     nop
     xor $v1, $s4, $v0
     sw $v1, 0xB0($s0)
-    .word 0x16200003 /* bnez $s1, .L0026FB10 */
+    .word V2001(0x16200003, 0x16200004) /* bnez $s1, .L0026FB10 */
     nop
     addiu $v1, $zero, 0x1
     sb $v1, 0x4($s0)
+#ifdef VERSION_2001
+    nop
+#endif
     addiu $s1, $s1, 0x1
     nop
     slt $v1, $s1, $s2

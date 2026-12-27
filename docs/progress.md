@@ -3043,3 +3043,26 @@ Europe 2001: 582 of 602 functions (88.0% of the code bytes), 38 of 54 overlays c
 - The overlays also corrected addresses in the tables of the main programs (`shifts.txt`): strings at `0x003D07xx`-`0x003D35xx`
   and the flag words. The words `0x01137868`-`0x01137870` are listed one word lower than their real distance, because
   the flags read there moved to the word before.
+
+### Third round (2026-12-27)
+
+Europe 2001: 5,032 of 5,336 main functions (94.3%, 81.8% of the code bytes): 4,416 in C, 616 `asm` blocks. USA 2001: 4,969 of
+5,325 (93.3%, 79.0%): 4,354 in C, 615 `asm` blocks. Most of this round's gain (148 of 204 in Europe) is `asm` blocks: matched
+assembly, not C.
+
+- **`tools/version_asm.py`** writes the differences of `asm` block functions: changed constants as `V2001(now, then)`, other instructions in
+  `#ifndef VERSION_2001` blocks. It only writes a function that then equals both releases and leaves v2.01 and the Director's Cut
+  unchanged. It cannot see a wrong call target (`func_0016B2B0`); the link does.
+- **Library functions** (ee-gcc) could not use `version.h`, because their compile step had no include path. Fixed in the Makefile,
+  `version_consts.py` and `diff_func.py`.
+- **`tools/link_pal.py`** ignored version blocks when it moved the addresses in `asm` blocks, and did not move them in files split into
+  single functions. Both fixed. `build/<version>/link/diffs.txt` now lists the words that differ (offset, ours, original).
+- **More removed or renumbered content in 2001:** `func_00124EB0` has 25 weapon attack numbers (31 in v2.01, 25 to 30 were added at the
+  end); `func_00121A40` has no cases `0x809` and `0x80A`; the item menu (`func_001DF180`) knows 75 items instead of 86 and its
+  list of special items has 8 entries in Europe and 2 in the USA, against 10. `func_0017C5A0` has no check through `func_002413B0`.
+- **Movie (IPU) library:** the 2001 version keeps its state in global variables, v2.01 passes a context (`func_002B65F0`, `func_002B7CE8`,
+  `func_002BA088`, `func_002BA658`, `func_002BA748`). These need 2001-only variables and are best done together.
+- `D_PAL_<address>` names are not moved, so a 2001-only variable can be named by its own address (`func_002B00E0`, `func_0018D9F0`).
+
+Left in Europe / USA 2001: 158 / 207 C functions, 83 / 83 ee-gcc (library) functions, 7 / 8 `asm` blocks, 24 / 25 helper functions in
+shared files, 32 / 33 functions without a counterpart, and 20 / 23 overlay functions.

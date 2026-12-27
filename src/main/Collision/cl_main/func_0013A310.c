@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCheckHitSwordWeaponThrust (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2BE0[];
@@ -25,9 +26,17 @@ asm void clCheckHitSwordWeaponThrust(void) {
     sll $a0, $s0, 2
     la $v0, D_002D2BE0
     addu $v0, $v0, $a0
+#ifndef VERSION_2001
     lwc1 $f0, 0x0($v0)
+#else
+    lw $t7, 0x0($v0)
+#endif
     addiu $a1, $sp, 0x70
+#ifndef VERSION_2001
     mfc1 $t7, $f0
+#else
+    nop
+#endif
     lqc2 $vf4, 0x0($s4)
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
@@ -37,9 +46,17 @@ asm void clCheckHitSwordWeaponThrust(void) {
     sll $v1, $v0, 2
     la $v0, D_002D2BE0
     addu $v0, $v0, $v1
+#ifndef VERSION_2001
     lwc1 $f0, 0x0($v0)
+#else
+    lw $t7, 0x0($v0)
+#endif
     addiu $a3, $sp, 0x90
+#ifndef VERSION_2001
     mfc1 $t7, $f0
+#else
+    nop
+#endif
     lqc2 $vf4, 0x0($s2)
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
@@ -50,18 +67,32 @@ asm void clCheckHitSwordWeaponThrust(void) {
     sqc2 $vf4, 0x0($a1)
     la $v0, D_002D2BE0
     addu $v0, $v0, $a0
+#ifndef VERSION_2001
     lwc1 $f0, 0x0($v0)
+#else
+    lw $t7, 0x0($v0)
+#endif
     addiu $a2, $sp, 0x80
+#ifndef VERSION_2001
     mfc1 $t7, $f0
+#else
+    nop
+#endif
     lqc2 $vf4, 0x0($s3)
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($a2)
     la $v0, D_002D2BE0
     addu $v0, $v0, $v1
+#ifndef VERSION_2001
     lwc1 $f0, 0x0($v0)
+#else
+    lw $t7, 0x0($v0)
+#endif
     nop
+#ifndef VERSION_2001
     mfc1 $t7, $f0
+#endif
     lqc2 $vf4, 0x0($s1)
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
@@ -73,9 +104,12 @@ asm void clCheckHitSwordWeaponThrust(void) {
     paddub $a0, $s5, $zero
     jal clCheckHitThrustSwordVector
     nop
-    .word 0x14400006 /* bnez $v0, .L0013A450 */
+    .word V2001(0x14400006, 0x14400007) /* bnez $v0, .L0013A450 */
     nop
     addiu $s0, $s0, 0x1
+#ifdef VERSION_2001
+    nop
+#endif
     slti $v1, $s0, 0x5
     .word 0x1460FFC4 /* bnez $v1, .L0013A358 */
     nop

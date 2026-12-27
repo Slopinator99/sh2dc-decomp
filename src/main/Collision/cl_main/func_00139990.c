@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCheckHitSwordVectorDynamicWallNoThru (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C59B0[];
@@ -25,10 +26,10 @@ asm void clCheckHitSwordVectorDynamicWallNoThru(void) {
     addiu $s2, $zero, 0x1
     movn $s2, $zero, $v1
     paddub $s0, $zero, $zero
-    .word 0x1000009D /* b .L00139C50 */
+    .word V2001(0x1000009D, 0x1000009B) /* b .L00139C50 */
     nop
     paddub $s1, $zero, $zero
-    .word 0x10000088 /* b .L00139C08 */
+    .word V2001(0x10000088, 0x10000086) /* b .L00139C08 */
     nop
     sll $v0, $s2, 5
     addu $v0, $v0, $s2
@@ -99,7 +100,7 @@ asm void clCheckHitSwordVectorDynamicWallNoThru(void) {
     paddub $a2, $s4, $zero
     jal clCheckSubLineToPlane
     nop
-    .word 0x10400037 /* beqz $v0, .L00139C00 */
+    .word V2001(0x10400037, 0x10400035) /* beqz $v0, .L00139C00 */
     nop
     addiu $a0, $sp, 0x90
     addiu $v1, $sp, 0xCC
@@ -116,14 +117,24 @@ asm void clCheckHitSwordVectorDynamicWallNoThru(void) {
     lwc1 $f0, 0x0($s3)
     c.lt.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45000026 /* bc1f .L00139C00 */
+#else
+    .word 0x45000024 /* bc1f 0x268 */
+#endif
     nop
     swc1 $f1, 0x0($s3)
     addiu $v0, $zero, 0x1
     sw $v0, 0x0($s6)
+#ifndef VERSION_2001
     addiu $v0, $s6, 0x10
+#endif
     lq $t7, 0x0($a0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v0)
+#else
+    sq $t7, 0x10($s6)
+#endif
     sll $v0, $s2, 5
     addu $v0, $v0, $s2
     sll $v1, $v0, 2
@@ -152,7 +163,9 @@ asm void clCheckHitSwordVectorDynamicWallNoThru(void) {
     lw $v1, 0x0($a1)
     addu $v1, $v1, $a0
     sw $v1, 0x30($s6)
+#ifndef VERSION_2001
     nop
+#endif
     addiu $s1, $s1, 0x1
     nop
     sll $v1, $s2, 5
@@ -168,7 +181,7 @@ asm void clCheckHitSwordVectorDynamicWallNoThru(void) {
     lw $v1, 0x0($a1)
     addu $v1, $v1, $a0
     lbu $v1, 0x0($v1)
-    .word 0x1460FF6A /* bnez $v1, .L001399EC */
+    .word V2001(0x1460FF6A, 0x1460FF6C) /* bnez $v1, .L001399EC */
     nop
     addiu $s0, $s0, 0x1
     nop
@@ -179,7 +192,7 @@ asm void clCheckHitSwordVectorDynamicWallNoThru(void) {
     addu $v1, $v1, $a0
     lw $v1, 0x0($v1)
     slt $v1, $s0, $v1
-    .word 0x1460FF5B /* bnez $v1, .L001399E0 */
+    .word V2001(0x1460FF5B, 0x1460FF5D) /* bnez $v1, .L001399E0 */
     nop
     lq $ra, 0x70($sp)
     lq $s6, 0x60($sp)

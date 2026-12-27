@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcCamTgtMvVecIsFlipedFromCharaFront (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002E2BE0[];
@@ -43,7 +44,11 @@ asm void vcCamTgtMvVecIsFlipedFromCharaFront(void) {
     nop
     c.le.s $f22, $f0
     nop
+#ifndef VERSION_2001
     .word 0x450100B5 /* bc1t .L001A325C */
+#else
+    .word 0x450100B7 /* bc1t 0x364 */
+#endif
     nop
     lui $v0, (0x437A0000 >> 16)
     mtc1 $v0, $f21
@@ -207,6 +212,10 @@ asm void vcCamTgtMvVecIsFlipedFromCharaFront(void) {
     mula.s $f0, $f0
     madd.s $f0, $f8, $f8
     .word 0x46000004 /* c1 0x4 */
+#ifdef VERSION_2001
+    nop
+    nop
+#endif
     c.le.s $f0, $f20
     nop
     .word 0x4501000E /* bc1t .L001A325C */

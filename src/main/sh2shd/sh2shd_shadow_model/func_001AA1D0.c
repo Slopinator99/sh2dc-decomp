@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* sh2shd_exe_shadow (src/sh2shd/sh2shd_shadow_model.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -35,7 +36,7 @@ M2C_UNK func_00276450();
 extern M2C_UNK D_002C5EB0;
 extern M2C_UNK D_002C8AF0;
 extern M2C_UNK D_002D4AA0;
-extern s16 D_011367E0;
+extern V2001S(s16, s16, s8) D_011367E0;
 extern s16 D_011367E4;
 extern s16 D_011367E6;
 extern s16 D_011367E8;

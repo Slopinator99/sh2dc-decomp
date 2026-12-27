@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enNIKCtrlMain (src/Enemy/en_edb.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2FB0[];
@@ -18,7 +19,7 @@ asm void enNIKCtrlMain(void) {
     paddub $s0, $a0, $zero
     jal enCheckDamage
     nop
-    .word 0x1040001D /* beqz $v0, .L001529B0 */
+    .word V2001(0x1040001D, 0x1040001C) /* beqz $v0, .L001529B0 */
     nop
     lw $v0, 0x20($s0)
     addiu $v0, $v0, 0x120
@@ -32,9 +33,15 @@ asm void enNIKCtrlMain(void) {
     vmulq.xyz $vf4, $vf4, $Q
     sqc2 $vf4, 0x0($v1)
     lw $v0, 0x20($s0)
+#ifndef VERSION_2001
     lwc1 $f0, 0x13C($v0)
+#else
+    lw $t7, 0x13C($v0)
+#endif
     nop
+#ifndef VERSION_2001
     mfc1 $t7, $f0
+#endif
     lqc2 $vf4, 0x0($v1)
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
@@ -129,12 +136,20 @@ asm void enNIKCtrlMain(void) {
     jal vwGetViewPosition
     nop
     lw $v0, 0x20($s0)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $sp, 0x20
     lwc1 $f1, 0x0($v0)
     lwc1 $f8, 0x0($v1)
     lwc1 $f9, 0x8($v0)
     lwc1 $f10, 0x8($v1)
+#else
+    addiu $v1, $sp, 0x20
+    lwc1 $f1, 0x0($v1)
+    lwc1 $f8, 0x20($v0)
+    lwc1 $f9, 0x8($v1)
+    lwc1 $f10, 0x28($v0)
+#endif
     sub.s $f1, $f1, $f8
     sub.s $f9, $f9, $f10
     mula.s $f1, $f1

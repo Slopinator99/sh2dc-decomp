@@ -4,6 +4,9 @@ extern int D_01144FB8;
 int vcRetCamMvSmoothF(void);
 
 #ifdef VERSION_PAL
+#ifdef VERSION_2001
+#define D_PAL_0104D450 D_PAL_0103A950 /* its address in the 2001 release */
+#endif
 extern short D_PAL_0104D450;
 int func_001BDA30(void);
 
@@ -25,9 +28,13 @@ int func_0018D9F0(void) {
 }
 #else
 int func_0018D9F0(void) {
+#ifndef VERSION_2001
     if ((D_01144FB8 & 1) != 0 || vcRetCamMvSmoothF() == 0) {
         return 0;
     }
     return 1;
+#else
+    return !(D_01144FB8 & 1);
+#endif
 }
 #endif

@@ -1,4 +1,5 @@
 /* enBOSCtrlDistance (src/Enemy/en_bos.c, beta debug symbols, align) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enBOSCheckPlayerLastBullet(void);
 void enBOSCanAttackPlayer(void);
@@ -19,24 +20,26 @@ asm void enBOSCtrlDistance(void) {
     paddub $s0, $a0, $zero
     jal enBOSCheckPlayerLastBullet
     nop
-    .word 0x14400058 /* bnez $v0, .L0014291C */
+    .word V2001(0x14400058, 0x14400056) /* bnez $v0, .L0014291C */
     nop
     paddub $a0, $s0, $zero
     jal enBOSCheckDamage
     nop
     addiu $v1, $zero, 0x2
-    .word 0x1043000A /* beq $v0, $v1, .L001427FC */
+    .word V2001(0x1043000A, 0x10430009) /* beq $v0, $v1, .L001427FC */
     nop
     addiu $a1, $zero, 0x1
     .word 0x10450003 /* beq $v0, $a1, .L001427EC */
     nop
-    .word 0x10000007 /* b .L00142804 */
+    .word V2001(0x10000007, 0x10000006) /* b .L00142804 */
     nop
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifndef VERSION_2001
     .word 0x10000049 /* b .L0014291C */
+#endif
     nop
-    .word 0x10000047 /* b .L0014291C */
+    .word V2001(0x10000047, 0x10000046) /* b .L0014291C */
     nop
     lb $v0, 0x3($s0)
     .word 0x10400003 /* beqz $v0, .L00142818 */
@@ -100,11 +103,13 @@ asm void enBOSCtrlDistance(void) {
     paddub $a0, $s0, $zero
     jal enBOSCanAttackPlayer
     nop
-    .word 0x10400004 /* beqz $v0, .L00142910 */
+    .word V2001(0x10400004, 0x10400003) /* beqz $v0, .L00142910 */
     nop
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifndef VERSION_2001
     nop
+#endif
     paddub $a0, $s0, $zero
     jal func_001437C0
     nop

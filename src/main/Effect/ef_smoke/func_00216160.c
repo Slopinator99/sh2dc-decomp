@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -35,8 +36,14 @@ Smoke *func_00216160(void *obj, u8 kind) {
             s->el[i].unk20 = 0;
             clr(&s->el[i]);
             s->el[i].pos.f[0] = func_001758C0(-300.0f, 300.0f);
+
+#ifdef VERSION_2001
+            lo = -80.0f;
+            hi = 80.0f;
+#else
             hi = 80.0f;
             lo = -80.0f;
+#endif
             s->el[i].pos.f[1] = func_001758C0(lo, hi);
             s->el[i].pos.f[2] = func_001758C0(-300.0f, 300.0f);
             func_00216400(&s->el[i]);

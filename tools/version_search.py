@@ -6,7 +6,7 @@
 --asm takes the functions that are `asm` blocks and the ee-gcc (library) functions instead of the others.
 The 2001 releases are older, so most of their functions are the v2.01 source with something missing or another number.
 Starting from the current source, this removes one statement, block, condition, `case` label or stray nop at a time, or
-changes one constant, takes the `case` lists of a switch from the original jump table, or adds missing nops, keeps the step that brings the compiled code closest to the original, and repeats. A source is only
+changes one constant, renumbers event flags, takes the `case` lists of a switch from the original jump table, or adds missing nops, keeps the step that brings the compiled code closest to the original, and repeats. A source is only
 written when its code becomes identical (addresses aside) and the other 2001 release does not lose its match. Unfinished
 functions continue where they stopped in the next run (build/<version>/search.json). `make tracker` proves the result.
 """
@@ -29,6 +29,17 @@ EU = vc.VERSION == "pal-2001"
 STATE = Path(f"build/{vc.VERSION}/search.json")
 BOTH = "#ifndef VERSION_2001"
 ONLY = "#if !defined(VERSION_2001) || " + ("!defined(VERSION_PAL)" if EU else "defined(VERSION_PAL)")
+
+
+def move(a):
+    """address of v2.01 -> address of this version"""
+    if not SHIFTS:
+        SHIFTS.append(L.Shifts(Path(f"config/{vc.VERSION}/shifts.txt")))
+        SHIFTS[0].exact = vc.fm
+    return SHIFTS[0](a)
+
+
+SHIFTS = []
 
 
 def compile_with(text, defs, tables=False):
@@ -379,6 +390,89 @@ def without_pal(t):
             yield apply([c])
 
 
+# Event flags. v2.01 has new ones, so a flag from the word 0x01137868 on had a number 21 lower in 2001 (often in the word
+# before). Some flags in the words before that had a number 3 lower.
+FLAG = r"(\*\(volatile [us](?:32|nsigned int) \*\)\(?0x0?|D_0?)(1137[78][0-9A-F]{2})(\)?(?:\[0\])?)"
+FLAG_SET = re.compile(FLAG + r"( ?(?:\|=|&= ?~|= ?\1\2\3 ?\||= ?\1\2\3 ?& ?~) ?)(0x[0-9A-Fa-f]+|\d+)(?=[uU]?;)")
+FLAG_VIA = re.compile(FLAG + r"( ?= ?(?!V2001)[a-z]\w* ?(?:\| ?|& ?~))(0x[0-9A-Fa-f]+|\d+)(?=[uU]?;)")
+FLAG_SHIFT = re.compile(FLAG + r"( ?>> ?)(0x[0-9A-Fa-f]+|\d+)")
+FLAG_MASK = re.compile(FLAG + r"( ?& ?)(0x[0-9A-Fa-f]+|\d+)")
+FLAG_WORD = 0x01137868
+
+
+def flags(t, shared):
+    for down in ((21, None), (21, 3)):
+        yield from renumber(t, shared, *down)
+
+
+def renumber(t, shared, high, low):
+    base = move(0x01137880) - 0x01137880
+
+    def place(address, bit, down):
+        """the 2001 word (by its v2.01 name) and bit of a flag"""
+        real = address + base if address >= FLAG_WORD else move(address)
+        real, bit = (real, bit - down) if bit >= down else (real - 4, bit - down + 32)
+        return next((n for k in range(-24, 28, 4) if move(n := address + k) == real), None), bit
+
+    edits, declare = [], {}
+    for kind, pattern in ((0, FLAG_SET), (0, FLAG_VIA), (1, FLAG_SHIFT), (2, FLAG_MASK)):
+        for x in pattern.finditer(t):
+            line = t[t.rfind("\n", 0, x.start()) + 1:x.start()]
+            if "V2001" in line[-60:] or line.lstrip().startswith(("extern", "#")):
+                continue
+            address, n = int(x[2], 16), int(x[5], 0)
+            if low is None and address < FLAG_WORD or kind != 1 and (not n or n & n - 1):
+                continue
+            to, bit = place(address, n if kind == 1 else n.bit_length() - 1, high if address >= FLAG_WORD else low)
+            if to is None:
+                continue
+            value = bit if kind == 1 else 1 << bit
+            word = x[1] + f"{to:X}" + x[3]
+            new = word + x[4].replace(x[1] + x[2] + x[3], word) + (f"0x{value:X}" if "0x" in x[5] else str(value))
+            edits.append((x.start(), x.end(), macro(x[0], new, shared)))
+            if x[1].startswith("D_") and to != address:
+                declare[edits[-1]] = (x[1] + x[2], x[1] + f"{to:X}")
+    edits.sort()
+    edits = [e for i, e in enumerate(edits) if not i or e[0] >= edits[i - 1][1]]
+
+    def apply(chosen):
+        out, at = "", 0
+        for e in chosen:
+            out += t[at:e[0]] + e[2]
+            at = e[1]
+        out += t[at:]
+        for old, name in {declare[e] for e in chosen if e in declare}:
+            if not re.search(rf"^extern[^;]*\b{name}\b", out, re.M):
+                out = re.sub(rf"^(extern [^;\n]*)\b{old}\b([^;\n]*;)", lambda q: q[0] + "\n" + q[1] + name + q[2], out, count=1, flags=re.M)
+        return out
+
+    if edits:
+        yield apply(edits)
+    if len(edits) > 1:
+        for e in edits:
+            yield apply([e])
+
+
+def simple(t):
+    """V2001(a, ... V2001(b, c) ...) is V2001(a, ... c ...), V2001(a, a) is a"""
+    at = 0
+    while (at := t.find("V2001(", at)) >= 0:
+        end, depth, cut = closing(t, at + 5), 0, None
+        for i in range(at + 6, end - 1):
+            depth += (t[i] in "([{") - (t[i] in ")]}")
+            if t[i] == "," and not depth:
+                cut = i
+                break
+        if cut and "#define" not in t[t.rfind("\n", 0, at) + 1:at]:
+            now_, then = t[at + 6:cut], t[cut + 1:end - 1].strip()
+            inner = re.sub(r"V2001\([^(),]+, ([^(),]+)\)", r"\1", then)
+            if inner != then or now_ == then:
+                t = t[:at] + (now_ if now_ == inner else f"V2001({now_}, {inner})") + t[end:]
+                continue
+        at += 6
+    return t
+
+
 def numbers(t, changes, shared):
     tokens = vc.tokens(t)
     for a, b in changes:
@@ -423,7 +517,7 @@ def search(s, state, stop, other):
         built = compile_with(text, vc.VD)
         original = struct.unpack_from(f"<{vc.fsz[s] // 4}I", vc.ROM, vc.fm[s] - vc.V)
         nops = original.count(0) - built[0].count(0) if built and cost < 24 else 0
-        for gen in (without_pal(text), numbers(text, changes, shared), relabel(text, s, shared), asm_lines(text, shared, nops), removals(text, shared)):
+        for gen in (flags(text, shared), without_pal(text), numbers(text, changes, shared), relabel(text, s, shared), asm_lines(text, shared, nops), removals(text, shared)):
             for x in gen:
                 if time.time() > stop:
                     complete = False
@@ -444,7 +538,7 @@ def search(s, state, stop, other):
             break
     ok = False
     if not cost:
-        for x in (tidy(text), text):
+        for x in (simple(tidy(text)), text):
             ok = exact(compile_with(x, vc.VD, True), vc.ROM, vc.fm[s], vc.fsz[s])
             if ok and not shared:
                 ok = exact(compile_with(x, OTHER_VD, True), other["rom"], *other["at"][s])

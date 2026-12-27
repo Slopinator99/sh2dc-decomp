@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCheckHitEyeVectorDynamicFloor (src/Collision/cl_main.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C5920[];
@@ -25,10 +26,10 @@ asm void clCheckHitEyeVectorDynamicFloor(void) {
     addiu $s2, $zero, 0x1
     movn $s2, $zero, $v1
     paddub $s0, $zero, $zero
-    .word 0x100000BB /* b .L0013D098 */
+    .word V2001(0x100000BB, 0x100000B9) /* b .L0013D098 */
     nop
     paddub $s1, $zero, $zero
-    .word 0x100000A6 /* b .L0013D050 */
+    .word V2001(0x100000A6, 0x100000A4) /* b .L0013D050 */
     nop
     sll $v1, $s2, 4
     addu $v1, $v1, $s2
@@ -44,7 +45,7 @@ asm void clCheckHitEyeVectorDynamicFloor(void) {
     addu $a2, $v1, $a2
     lw $a3, 0x8($a2)
     addiu $a2, $zero, 0x9
-    .word 0x10E60093 /* beq $a3, $a2, .L0013D048 */
+    .word V2001(0x10E60093, 0x10E60091) /* beq $a3, $a2, .L0013D048 */
     nop
     la $a2, D_004C5924
     addu $a2, $a2, $a1
@@ -53,7 +54,7 @@ asm void clCheckHitEyeVectorDynamicFloor(void) {
     addu $a2, $v1, $a2
     lw $a3, 0x8($a2)
     addiu $a2, $zero, 0xB
-    .word 0x10E60089 /* beq $a3, $a2, .L0013D048 */
+    .word V2001(0x10E60089, 0x10E60087) /* beq $a3, $a2, .L0013D048 */
     nop
     la $a2, D_004C5924
     addu $a2, $a2, $a1
@@ -62,7 +63,7 @@ asm void clCheckHitEyeVectorDynamicFloor(void) {
     addu $a2, $v1, $a2
     lw $a3, 0x8($a2)
     addiu $a2, $zero, 0xC
-    .word 0x10E6007F /* beq $a3, $a2, .L0013D048 */
+    .word V2001(0x10E6007F, 0x10E6007D) /* beq $a3, $a2, .L0013D048 */
     nop
     la $v0, D_004C5924
     addu $v0, $v0, $a1
@@ -126,7 +127,7 @@ asm void clCheckHitEyeVectorDynamicFloor(void) {
     paddub $a2, $s4, $zero
     jal clCheckSubLineToPlane
     nop
-    .word 0x10400037 /* beqz $v0, .L0013D048 */
+    .word V2001(0x10400037, 0x10400035) /* beqz $v0, .L0013D048 */
     nop
     addiu $a0, $sp, 0x90
     addiu $v1, $sp, 0xCC
@@ -143,14 +144,24 @@ asm void clCheckHitEyeVectorDynamicFloor(void) {
     lwc1 $f0, 0x0($s3)
     c.lt.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45000026 /* bc1f .L0013D048 */
+#else
+    .word 0x45000024 /* bc1f 0x2e0 */
+#endif
     nop
     swc1 $f1, 0x0($s3)
     addiu $v0, $zero, 0x1
     sw $v0, 0x0($s6)
+#ifndef VERSION_2001
     addiu $v0, $s6, 0x10
+#endif
     lq $t7, 0x0($a0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v0)
+#else
+    sq $t7, 0x10($s6)
+#endif
     sll $v0, $s2, 4
     addu $v0, $v0, $s2
     sll $v1, $v0, 2
@@ -179,7 +190,9 @@ asm void clCheckHitEyeVectorDynamicFloor(void) {
     lw $v1, 0x0($a1)
     addu $v1, $v1, $a0
     sw $v1, 0x30($s6)
+#ifndef VERSION_2001
     nop
+#endif
     addiu $s1, $s1, 0x1
     nop
     sll $v1, $s2, 4
@@ -195,7 +208,7 @@ asm void clCheckHitEyeVectorDynamicFloor(void) {
     lw $v1, 0x0($a1)
     addu $v1, $v1, $a0
     lbu $v1, 0x0($v1)
-    .word 0x1460FF4C /* bnez $v1, .L0013CDBC */
+    .word V2001(0x1460FF4C, 0x1460FF4E) /* bnez $v1, .L0013CDBC */
     nop
     addiu $s0, $s0, 0x1
     nop
@@ -206,7 +219,7 @@ asm void clCheckHitEyeVectorDynamicFloor(void) {
     addu $v1, $v1, $a0
     lw $v1, 0x0($v1)
     slt $v1, $s0, $v1
-    .word 0x1460FF3D /* bnez $v1, .L0013CDB0 */
+    .word V2001(0x1460FF3D, 0x1460FF3F) /* bnez $v1, .L0013CDB0 */
     nop
     lq $ra, 0x70($sp)
     lq $s6, 0x60($sp)

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* drop_shadow_micro_init (src/sh2shd/sh2shd_shadow_vu1_packet.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void drop_shadow_micro_init(void) {
@@ -14,29 +15,60 @@ asm void drop_shadow_micro_init(void) {
     sqc2 $vf4, 0x20($v1)
     sqc2 $vf5, 0x10($v1)
     sqc2 $vf6, 0x0($v1)
+#ifndef VERSION_2001
     addiu $a2, $a0, 0x40
+#endif
     lq $t6, 0x0($v1)
     lq $t7, 0x10($v1)
+#ifndef VERSION_2001
     sq $t6, 0x0($a2)
     sq $t7, 0x10($a2)
+#else
+    sq $t6, 0x40($a0)
+    sq $t7, 0x50($a0)
+#endif
     lq $t6, 0x20($v1)
     lq $t7, 0x30($v1)
+#ifndef VERSION_2001
     sq $t6, 0x20($a2)
     sq $t7, 0x30($a2)
     addiu $a2, $a0, 0x80
+#else
+    sq $t6, 0x60($a0)
+    sq $t7, 0x70($a0)
+#endif
     lq $t6, 0x0($v1)
     lq $t7, 0x10($v1)
+#ifndef VERSION_2001
     sq $t6, 0x0($a2)
     sq $t7, 0x10($a2)
+#else
+    sq $t6, 0x80($a0)
+    sq $t7, 0x90($a0)
+#endif
     lq $t6, 0x20($v1)
     lq $t7, 0x30($v1)
+#ifndef VERSION_2001
     sq $t6, 0x20($a2)
     sq $t7, 0x30($a2)
     lw $v1, 0xC($a3)
+#else
+    sq $t6, 0xA0($a0)
+    sq $t7, 0xB0($a0)
+    lw $v1, 0xC($a2)
+#endif
     sw $v1, 0xC0($a0)
+#ifndef VERSION_2001
     lw $v1, 0xC($a3)
+#else
+    lw $v1, 0xC($a2)
+#endif
     sw $v1, 0xC4($a0)
+#ifndef VERSION_2001
     lw $v1, 0xC($a3)
+#else
+    lw $v1, 0xC($a2)
+#endif
     sw $v1, 0xC8($a0)
     addiu $v1, $zero, 0x80
     sw $v1, 0xCC($a0)

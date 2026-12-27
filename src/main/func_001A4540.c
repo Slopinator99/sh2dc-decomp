@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shMulMatrix(void);
 void vcCamMatNoise(void);
@@ -105,9 +106,17 @@ asm void func_001A4540(void) {
     addiu $v0, $s3, 0x30
     sqc2 $vf0, 0x0($v0)
     lq $t7, 0x0($s0)
+#ifndef VERSION_2001
     sd $t7, 0x0($v0)
+#else
+    sd $t7, 0x30($s3)
+#endif
     pcpyud $t7, $t7, $zero
+#ifndef VERSION_2001
     sw $t7, 0x8($v0)
+#else
+    sw $t7, 0x38($s3)
+#endif
     paddub $a0, $s4, $zero
     paddub $a1, $s3, $zero
     jal vwMatrixToAngleYXZ

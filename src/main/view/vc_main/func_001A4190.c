@@ -1,4 +1,5 @@
 /* vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT (src/view/vc_main.c, beta debug symbols, align) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void vbApplyMatrixWithoutTr(void);
 void vwVectorToAngle(void);
@@ -22,7 +23,11 @@ asm void vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT(void) {
     lqc2 $vf5, 0x0($s1)
     vsub.xyz $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a0)
+#ifndef VERSION_2001
     lwc1 $f0, 0x4($s1)
+#else
+    lwc1 $f0, 0x4($a3)
+#endif
     sub.s $f0, $f12, $f0
     swc1 $f0, 0x74($sp)
     paddub $a1, $s2, $zero

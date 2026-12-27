@@ -1,4 +1,5 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 extern char D_01137CC0[];
 void shQzero(void);
 void func_001B6B60(void);
@@ -196,6 +197,9 @@ asm void func_001B6D00(void) {
     nop
     sub.s $f0, $f1, $f0
     mfc1 $a1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $a1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a1, $vf4
@@ -206,6 +210,9 @@ asm void func_001B6D00(void) {
     nop
     sub.s $f0, $f1, $f0
     mfc1 $a2, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $a2, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a2, $vf4

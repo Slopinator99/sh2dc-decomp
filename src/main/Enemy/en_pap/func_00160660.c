@@ -209,7 +209,13 @@ void func_00160660(En *dp) {
             func_00161570(dp, 0x17);
             func_001450A0(dp, 50.0f);
             UP
-            { f32 a = 400.0f; f32 b = 650.0f; f32 c = 600.0f; func_00145540(dp, a, b, c, 650.0f); }
+            
+#if defined(VERSION_2001) && defined(VERSION_PAL)
+{ f32 b = 650.0f; f32 a = 400.0f; f32 c = 600.0f; func_00145540(dp, a, b, c, 650.0f); }
+#else
+{ f32 a = 400.0f; f32 b = 650.0f; f32 c = 600.0f; func_00145540(dp, a, b, c, 650.0f); }
+#endif
+
             dp->sub = 2;
         }
         break;

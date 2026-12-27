@@ -1,4 +1,5 @@
 /* UpdateMatrix (src/Chacter/m3_sc.c, beta debug symbols, fill) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shRotMatrixX(void);
 void shRotMatrixY(void);
@@ -26,8 +27,16 @@ asm void UpdateMatrix(void) {
     lui $v0, (0x3F800000 >> 16)
     sw $v0, 0x8C($sp)
     addiu $a0, $s2, 0x60
+#ifndef VERSION_2001
     .word 0x3C02002D /* lui $v0, %hi(kt_unit_matrix) */
     .word 0x24450990 /* addiu $a1, $v0, %lo(kt_unit_matrix) */
+#elif defined(VERSION_PAL)
+    .word 0x3C02002C /* lui %hi(D_002D0990) */
+    .word 0x24455A10 /* addiu %lo(D_002D0990) */
+#else
+    .word 0x3C02002C /* lui %hi(D_002D0990) */
+    .word 0x24453B10 /* addiu %lo(D_002D0990) */
+#endif
     addiu $a2, $sp, 0x80
     jal func_002BE148
     nop
@@ -69,8 +78,16 @@ asm void UpdateMatrix(void) {
     .word 0x10000007 /* b .L0011E970 */
     nop
     addiu $a0, $s2, 0x60
+#ifndef VERSION_2001
     .word 0x3C02002D /* lui $v0, %hi(kt_unit_matrix) */
     .word 0x24450990 /* addiu $a1, $v0, %lo(kt_unit_matrix) */
+#elif defined(VERSION_PAL)
+    .word 0x3C02002C /* lui %hi(D_002D0990) */
+    .word 0x24455A10 /* addiu %lo(D_002D0990) */
+#else
+    .word 0x3C02002C /* lui %hi(D_002D0990) */
+    .word 0x24453B10 /* addiu %lo(D_002D0990) */
+#endif
     paddub $a2, $s1, $zero
     jal func_002BE148
     nop

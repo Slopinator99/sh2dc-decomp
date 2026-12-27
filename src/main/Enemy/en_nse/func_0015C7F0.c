@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* enNSECtrlWander (src/Enemy/en_nse.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckDamage(void);
@@ -27,7 +28,7 @@ asm void enNSECtrlWander(void) {
     addiu $v1, $zero, 0x4
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x100000E0 /* b .L0015CBA4 */
+    .word V2001(0x100000E0, 0x100000E1) /* b .L0015CBA4 */
     nop
     paddub $a0, $s0, $zero
     jal func_0015E0F0
@@ -38,7 +39,7 @@ asm void enNSECtrlWander(void) {
     addiu $v1, $zero, 0x3
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x100000D5 /* b .L0015CBA4 */
+    .word V2001(0x100000D5, 0x100000D6) /* b .L0015CBA4 */
     nop
     addiu $v1, $zero, 0x1
     .word 0x14430006 /* bne $v0, $v1, .L0015C874 */
@@ -46,7 +47,7 @@ asm void enNSECtrlWander(void) {
     addiu $v1, $zero, 0x2
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x100000CD /* b .L0015CBA4 */
+    .word V2001(0x100000CD, 0x100000CE) /* b .L0015CBA4 */
     nop
     addiu $v1, $zero, 0x2
     .word 0x10430006 /* beq $v0, $v1, .L0015C894 */
@@ -59,7 +60,7 @@ asm void enNSECtrlWander(void) {
     addiu $v1, $zero, 0x1
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x100000C0 /* b .L0015CBA4 */
+    .word V2001(0x100000C0, 0x100000C1) /* b .L0015CBA4 */
     nop
     lw $v0, 0x20($s0)
     lwc1 $f20, 0x34($v0)
@@ -182,7 +183,7 @@ asm void enNSECtrlWander(void) {
     sb $v0, 0x3($s0)
     lb $v1, 0x9($s0)
     addiu $v0, $zero, 0x1
-    .word 0x14620024 /* bne $v1, $v0, .L0015CB20 */
+    .word V2001(0x14620024, 0x14620025) /* bne $v1, $v0, .L0015CB20 */
     nop
     lwc1 $f1, 0xC4($s0)
     lwc1 $f0, 0xC0($s0)
@@ -218,6 +219,9 @@ asm void enNSECtrlWander(void) {
     mul.s $f0, $f1, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     sh $v0, 0xC($s0)
     lui $v0, (0x447A0000 >> 16)
     mtc1 $v0, $f13

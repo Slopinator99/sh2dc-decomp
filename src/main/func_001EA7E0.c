@@ -1,4 +1,5 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 extern char D_0036E6E0[];
 extern char D_0036E850[];
 extern char D_0036E852[];
@@ -25,18 +26,36 @@ asm void func_001EA7E0(void) {
     paddub $s0, $zero, $zero
     .word 0x10000012 /* b .L001EA868 */
     nop
+#if defined(VERSION_2001) && defined(VERSION_PAL)
+    sll $a2, $s0, 1
+    addu $v0, $a2, $s0
+    sll $a1, $v0, 1
+#else
     sll $a3, $s0, 1
     addu $v0, $a3, $s0
     sll $a2, $v0, 1
+#endif
     la $v0, D_0036E854
+#if defined(VERSION_2001) && defined(VERSION_PAL)
+    addu $v0, $v0, $a1
+#else
     addu $v0, $v0, $a2
+#endif
     lh $v1, 0x0($v0)
     la $v0, D_0036E850
+#if defined(VERSION_2001) && defined(VERSION_PAL)
+    addu $v0, $v0, $a1
+#else
     addu $v0, $v0, $a2
+#endif
     lh $v0, 0x0($v0)
     subu $v1, $v1, $v0
     la $v0, D_011811F0
+#if defined(VERSION_2001) && defined(VERSION_PAL)
+    addu $v0, $v0, $a2
+#else
     addu $v0, $v0, $a3
+#endif
     sh $v1, 0x0($v0)
     addiu $s0, $s0, 0x1
     slti $v0, $s0, 0x50
@@ -61,6 +80,9 @@ asm void func_001EA7E0(void) {
     nop
     mul.s $f0, $f0, $f20
     mfc1 $s1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $s1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $s1, $vf4

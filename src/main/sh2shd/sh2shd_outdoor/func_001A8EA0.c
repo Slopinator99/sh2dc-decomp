@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* sh2shd_renew_outdoor_man (src/sh2shd/sh2shd_outdoor.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_002BDB88(void);
@@ -129,8 +130,12 @@ asm void sh2shd_renew_outdoor_man(void) {
     .word 0x1460FF91 /* bnez $v1, .L001A8ED0 */
     nop
     addiu $a0, $sp, 0xA0
+#ifndef VERSION_2001
     addiu $v1, $s3, 0x20
     lq $t7, 0x0($v1)
+#else
+    lq $t7, 0x20($s3)
+#endif
     sq $t7, 0x0($a0)
     sw $zero, 0xA4($sp)
     lqc2 $vf4, 0x0($a0)
@@ -143,6 +148,9 @@ asm void sh2shd_renew_outdoor_man(void) {
     sqc2 $vf4, 0x0($a0)
     lui $v1, (0x43960000 >> 16)
     mtc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($a0)
     qmtc2.ni $t7, $vf5
@@ -154,7 +162,11 @@ asm void sh2shd_renew_outdoor_man(void) {
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a0)
     lq $t7, 0x0($a0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v1)
+#else
+    sq $t7, 0x10($s3)
+#endif
     lq $ra, 0x40($sp)
     lq $s3, 0x30($sp)
     lq $s2, 0x20($sp)

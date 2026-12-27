@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -48,7 +49,13 @@ void func_0014D740(En *dp) {
         break;
     }
     func_00144DA0(dp, hp, en.v[mode]);
+#ifndef VERSION_2001
     { f32 b = 850.0f; f32 c = 750.0f; f32 d = 750.0f; f32 a = 200.0f; func_00145510(dp, a, b, c, d); }
+#elif defined(VERSION_PAL)
+    { f32 a = 200.0f; f32 b = 850.0f; f32 c = 750.0f; f32 d = 750.0f; func_00145510(dp, a, b, c, d); }
+#else
+    { f32 b = 850.0f; f32 a = 200.0f; f32 c = 750.0f; f32 d = 750.0f; func_00145510(dp, a, b, c, d); }
+#endif
     dp->u5 = 3;
     func_001513F0(dp);
     XE2 = func_001527A0();

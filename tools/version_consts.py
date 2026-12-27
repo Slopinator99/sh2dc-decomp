@@ -49,7 +49,7 @@ def comp(text,out,cc=None,defs=VD,name='in'):
     try:
         h=text.split('\n',1)[0]
         if m:=re.match(r'/\* CC: ee-gcc (.*?) \*/',h):
-            r=subprocess.run(['python3',f'{ROOT}/tools/eegcc.py',*m[1].split(),*['-D'+d for d in defs],'-c',f,'-o',out],capture_output=True,text=True)
+            r=subprocess.run(['python3',f'{ROOT}/tools/eegcc.py',*m[1].split(),*['-D'+d for d in defs],f'-I{ROOT}/include','-c',f,'-o',out],capture_output=True,text=True)
             return None if r.returncode==0 else r.stderr+r.stdout
         m=re.match(r'/\* CFLAGS: (.*?) \*/',h);o=(m[1] if m else '-O2,p').split()
         if 'VERSION_PAL' in defs and (q:=re.search(r'^/\* PAL CFLAGS: (.*?) \*/',text,re.M)):o=q[1].split()

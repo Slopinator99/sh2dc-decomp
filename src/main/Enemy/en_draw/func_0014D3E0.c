@@ -64,6 +64,9 @@ asm void enDrawBox(void) {
     nop
     add.s $f0, $f4, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -78,6 +81,9 @@ asm void enDrawBox(void) {
     mul.s $f0, $f2, $f0
     add.s $f0, $f4, $f0
     mfc1 $a0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $a0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a0, $vf4
@@ -106,6 +112,9 @@ asm void enDrawBox(void) {
     div.s $f0, $f0, $f1
     add.s $f0, $f4, $f0
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -115,6 +124,9 @@ asm void enDrawBox(void) {
     mul.s $f0, $f2, $f0
     add.s $f0, $f4, $f0
     mfc1 $a0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $a0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a0, $vf4
@@ -143,6 +155,9 @@ asm void enDrawBox(void) {
     div.s $f0, $f0, $f1
     add.s $f0, $f4, $f0
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -152,6 +167,9 @@ asm void enDrawBox(void) {
     mul.s $f0, $f2, $f0
     add.s $f0, $f4, $f0
     mfc1 $a0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $a0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a0, $vf4
@@ -180,6 +198,9 @@ asm void enDrawBox(void) {
     div.s $f0, $f0, $f1
     add.s $f0, $f4, $f0
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -189,6 +210,9 @@ asm void enDrawBox(void) {
     mul.s $f0, $f2, $f0
     add.s $f0, $f4, $f0
     mfc1 $a0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $a0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a0, $vf4

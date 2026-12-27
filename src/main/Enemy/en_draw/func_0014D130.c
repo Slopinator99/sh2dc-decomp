@@ -60,11 +60,16 @@ asm void enDrawTriangle(void) {
     nop
     add.s $f0, $f5, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
     add.s $f0, $f20, $f22
+#ifndef VERSION_2001
     nop
+#endif
     div.s $f0, $f0, $f1
     lui $v0, (PAL(0x3FAAAAAB, 0x3FC30C31) >> 16)
     ori $v0, $v0, (PAL(0x3FAAAAAB, 0x3FC30C31) & 0xFFFF)
@@ -73,6 +78,9 @@ asm void enDrawTriangle(void) {
     mul.s $f0, $f4, $f0
     add.s $f0, $f5, $f0
     mfc1 $a0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $a0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a0, $vf4
@@ -101,6 +109,9 @@ asm void enDrawTriangle(void) {
     div.s $f0, $f0, $f1
     add.s $f0, $f5, $f0
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -110,6 +121,9 @@ asm void enDrawTriangle(void) {
     mul.s $f0, $f4, $f0
     add.s $f0, $f5, $f0
     mfc1 $a0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $a0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a0, $vf4
@@ -137,15 +151,23 @@ asm void enDrawTriangle(void) {
     div.s $f0, $f0, $f1
     add.s $f0, $f5, $f0
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
     add.s $f0, $f21, $f2
+#ifndef VERSION_2001
     nop
+#endif
     div.s $f0, $f0, $f1
     mul.s $f0, $f4, $f0
     add.s $f0, $f5, $f0
     mfc1 $a0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $a0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a0, $vf4

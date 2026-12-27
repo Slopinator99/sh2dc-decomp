@@ -1,3 +1,4 @@
+#include "version.h"
 void func_00104900(char *a0) {
     *(int *)(a0 + 0x2664) = 1;
     *(int *)(a0 + 0x2574) = 1;
@@ -38,6 +39,10 @@ void func_00104900(char *a0) {
     *(int *)(a0 + 0x2C4) = 1;
     *(int *)(a0 + 0x1D4) = 1;
     *(int *)(a0 + 0xE4) = 1;
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     *(int *)(a0 + 0x774) = 0;
+#endif
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     *(int *)(a0 + 0x684) = 0;
+#endif
 }

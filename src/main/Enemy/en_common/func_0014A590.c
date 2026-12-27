@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enSetTrans (src/Enemy/en_common.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2DC0[];
@@ -18,7 +19,11 @@ asm void enSetTrans(void) {
     nop
     c.eq.s $f0, $f1
     nop
+#ifndef VERSION_2001
     .word 0x4501001C /* bc1t .L0014A640 */
+#else
+    .word 0x4501001B /* bc1t 0xac */
+#endif
     nop
     lh $a2, 0x0($s1)
     addiu $a0, $sp, 0x30
@@ -36,9 +41,15 @@ asm void enSetTrans(void) {
     lqc2 $vf5, 0x0($v1)
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a0)
+#ifndef VERSION_2001
     lwc1 $f0, 0x4($s1)
+#else
+    lw $t7, 0x4($s1)
+#endif
     nop
+#ifndef VERSION_2001
     mfc1 $t7, $f0
+#endif
     lqc2 $vf4, 0x0($a0)
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x

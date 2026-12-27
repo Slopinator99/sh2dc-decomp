@@ -27,7 +27,11 @@ asm void enDrawColumn(void) {
     lq $t7, 0x0($v0)
     sq $t7, 0x0($a0)
     lwc1 $f0, 0x60($sp)
+#ifndef VERSION_2001
     sub.s $f0, $f0, $f21
+#else
+    .word 0x460C0001 /* sub.s $f0,$f0,$f12 */
+#endif
     swc1 $f0, 0x60($sp)
     paddub $a1, $a0, $zero
     mov.s $f12, $f20
@@ -42,6 +46,9 @@ asm void enDrawColumn(void) {
     nop
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -56,6 +63,9 @@ asm void enDrawColumn(void) {
     mul.s $f0, $f0, $f1
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -75,7 +85,7 @@ asm void enDrawColumn(void) {
     slt $at, $v1, $at
     .word 0x14200003 /* bnez $at, .L0014CD84 */
     nop
-    .word 0x100000E1 /* b .L0014D104 */
+    .word V2001(0x100000E1, 0x100000E7) /* b .L0014D104 */
     nop
     addiu $v0, $sp, 0x70
     lq $s0, 0x0($v0)
@@ -102,6 +112,9 @@ asm void enDrawColumn(void) {
     nop
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -116,6 +129,9 @@ asm void enDrawColumn(void) {
     mul.s $f0, $f0, $f1
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -135,7 +151,7 @@ asm void enDrawColumn(void) {
     slt $at, $v1, $at
     .word 0x14200003 /* bnez $at, .L0014CE74 */
     nop
-    .word 0x100000A5 /* b .L0014D104 */
+    .word V2001(0x100000A5, 0x100000A9) /* b .L0014D104 */
     nop
     addiu $v0, $sp, 0x70
     lq $s1, 0x0($v0)
@@ -162,6 +178,9 @@ asm void enDrawColumn(void) {
     nop
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -176,6 +195,9 @@ asm void enDrawColumn(void) {
     mul.s $f0, $f0, $f1
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -195,7 +217,7 @@ asm void enDrawColumn(void) {
     slt $at, $v1, $at
     .word 0x14200003 /* bnez $at, .L0014CF64 */
     nop
-    .word 0x10000069 /* b .L0014D104 */
+    .word V2001(0x10000069, 0x1000006B) /* b .L0014D104 */
     nop
     addiu $v0, $sp, 0x70
     lq $s2, 0x0($v0)
@@ -222,6 +244,9 @@ asm void enDrawColumn(void) {
     nop
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -236,6 +261,9 @@ asm void enDrawColumn(void) {
     mul.s $f0, $f0, $f1
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4

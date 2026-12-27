@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* CalcInfluence (src/Chacter_Draw/light_n.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void ktClampFloat(void);
@@ -29,11 +30,11 @@ asm void CalcInfluence(void) {
     nop
     .word 0x10800003 /* beqz $a0, .L00128AAC */
     nop
-    .word 0x1000005D /* b .L00128C1C */
+    .word V2001(0x1000005D, 0x1000005E) /* b .L00128C1C */
     nop
     sw $zero, 0x8($s0)
     sw $zero, 0x10($s0)
-    .word 0x10000059 /* b .L00128C1C */
+    .word V2001(0x10000059, 0x1000005A) /* b .L00128C1C */
     nop
     lui $v1, (0x3E4CCCCD >> 16)
     ori $v1, $v1, (0x3E4CCCCD & 0xFFFF)
@@ -45,7 +46,7 @@ asm void CalcInfluence(void) {
     swc1 $f0, 0x8($s0)
     lwc1 $f0, 0xC($s0)
     swc1 $f0, 0x10($s0)
-    .word 0x1000004D /* b .L00128C1C */
+    .word V2001(0x1000004D, 0x1000004E) /* b .L00128C1C */
     nop
     addiu $a0, $sp, 0x30
     addiu $a2, $s0, 0x20
@@ -84,7 +85,7 @@ asm void CalcInfluence(void) {
     mtc1 $v1, $f20
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x3
-    .word 0x14830020 /* bne $a0, $v1, .L00128C04 */
+    .word V2001(0x14830020, 0x14830021) /* bne $a0, $v1, .L00128C04 */
     nop
     addiu $v1, $sp, 0x30
     lqc2 $vf4, 0x0($v1)
@@ -95,14 +96,28 @@ asm void CalcInfluence(void) {
     vwaitq
     vmulq.xyz $vf4, $vf4, $Q
     sqc2 $vf4, 0x0($v1)
+#ifndef VERSION_2001
     addiu $a0, $s0, 0x40
+#endif
     lwc1 $f2, 0x0($v1)
+#ifndef VERSION_2001
     lwc1 $f8, 0x0($a0)
+#else
+    lwc1 $f8, 0x40($s0)
+#endif
     lwc1 $f9, 0x4($v1)
+#ifndef VERSION_2001
     lwc1 $f10, 0x4($a0)
+#else
+    lwc1 $f10, 0x44($s0)
+#endif
     mula.s $f2, $f8
     lwc1 $f2, 0x8($v1)
+#ifndef VERSION_2001
     lwc1 $f8, 0x8($a0)
+#else
+    lwc1 $f8, 0x48($s0)
+#endif
     madda.s $f9, $f10
     madd.s $f2, $f2, $f8
     lwc1 $f1, 0x8C($s0)
@@ -112,7 +127,13 @@ asm void CalcInfluence(void) {
     mtc1 $zero, $f1
     lui $v1, (0x3F800000 >> 16)
     mtc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     max.s $f2, $f2, $f1
+#ifdef VERSION_2001
+    nop
+#endif
     min.s $f2, $f2, $f0
     lwc1 $f0, 0x18($s0)
     mul.s $f0, $f0, $f2

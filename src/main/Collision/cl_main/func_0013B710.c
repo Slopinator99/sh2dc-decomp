@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clGetHitSectListMOVEOutDoor (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C5AC0[];
@@ -12,7 +13,11 @@ asm void clGetHitSectListMOVEOutDoor(void) {
     paddub $s1, $a0, $zero
     paddub $s0, $zero, $zero
     addiu $v0, $sp, 0x30
+#ifndef VERSION_2001
     lq $t7, 0x0($s1)
+#else
+    lq $t7, 0x0($a0)
+#endif
     sq $t7, 0x0($v0)
     sw $zero, 0x34($sp)
     lui $v0, (0x3F800000 >> 16)

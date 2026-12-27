@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -31,4 +32,4 @@ typedef char *va_list;
 typedef struct { u8 b[4]; } A4; typedef struct { u8 b[64]; } A64; typedef struct { u8 b[252]; } A252; typedef struct { u8 b[324]; } A324;
 #define UNC(p) ((u32)(p) | 0x20000000)
 typedef struct { Hd h; s32 xC, x10; char nm[0x400]; s32 idx; } Pk; extern Pk D_01F1FC00;
-s32 func_002AD1C8(char *n, s32 fl, ...) { VARS s32 i, id, mode; Fl *f; va_list ap; func_002ACE38(0); INIT if (func_002AD100()) { func_002ACE68(); return 0xFFFEFFFC; } f = func_002AC930(); if (!f) { func_002ACE68(); return -19; } va_start(ap, fl); mode = va_arg(ap, s32); CP(p->nm, n) if (i == 0x400) p->nm[0x3FF] = 0; p->xC = fl & 0x6FFFFFFF; p->x10 = mode; id = f - D_01F20CC0; p->idx = id; SEMA SET if CALL(0, 0x418) FAIL(func_002A9030, -11) END(-11) if (ret < 0) { func_002A9060(D_003B1248); f->x4 = 0; func_002A9040(D_003B1248); return ret; } r = id; func_002A9060(D_003B1248); f->x0 = ret; f->x4 |= fl; func_002A9040(D_003B1248); return r; }
+s32 func_002AD1C8(char *n, s32 fl, ...) { VARS s32 i, id, mode; Fl *f; va_list ap; func_002ACE38(0); INIT if (func_002AD100()) { func_002ACE68(); return 0xFFFEFFFC; } f = func_002AC930(); if (!f) { func_002ACE68(); return -19; } va_start(ap, fl); mode = va_arg(ap, s32); CP(p->nm, n) if (i == 0x400) p->nm[0x3FF] = 0; p->xC = fl & V2001(0x6FFFFFFF, 0x0FFFFFFF); p->x10 = mode; id = f - D_01F20CC0; p->idx = id; SEMA SET if CALL(0, 0x418) FAIL(func_002A9030, -11) END(-11) if (ret < 0) { func_002A9060(D_003B1248); f->x4 = 0; func_002A9040(D_003B1248); return ret; } r = id; func_002A9060(D_003B1248); f->x0 = ret; f->x4 |= fl; func_002A9040(D_003B1248); return r; }

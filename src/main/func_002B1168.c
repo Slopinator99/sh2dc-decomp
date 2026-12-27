@@ -1,4 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
+#ifdef VERSION_2001
+#define func_002AB1C8 func_001EA410 /* the 2001 release uses another one here */
+#endif
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;

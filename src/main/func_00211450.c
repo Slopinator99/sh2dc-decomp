@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enGetMode(void);
 void enCheckDamage(void);
@@ -40,7 +41,7 @@ asm void func_00211450(void) {
     paddub $a0, $s1, $zero
     jal func_00213170
     nop
-    .word 0x1440017B /* bnez $v0, .L00211A78 */
+    .word V2001(0x1440017B, 0x14400179) /* bnez $v0, .L00211A78 */
     nop
     paddub $a0, $s1, $zero
     jal enCheckSpray
@@ -50,7 +51,7 @@ asm void func_00211450(void) {
     addiu $v1, $zero, 0x9
     sb $v1, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x10000171 /* b .L00211A78 */
+    .word V2001(0x10000171, 0x1000016F) /* b .L00211A78 */
     nop
     lb $v1, 0x9($s1)
     addiu $v0, $zero, 0x1
@@ -85,7 +86,7 @@ asm void func_00211450(void) {
     jal enMoveAngleToPlayer
     nop
     paddub $a0, $s1, $zero
-    addiu $a1, $zero, 0x37
+    addiu $a1, $zero, V2001(0x37, 0x31)
     jal enAttackCheck
     nop
     lw $a0, 0x14($s1)
@@ -107,7 +108,7 @@ asm void func_00211450(void) {
     sb $zero, 0x3($s1)
     .word 0x10000003 /* b .L0021159C */
     nop
-    .word 0x10000138 /* b .L00211A78 */
+    .word V2001(0x10000138, 0x10000136) /* b .L00211A78 */
     nop
     lwc1 $f1, 0x9C($s1)
     lui $v0, (0x449C4000 >> 16)
@@ -145,7 +146,7 @@ asm void func_00211450(void) {
     nop
     addiu $v1, $zero, 0x4
     sb $v1, 0x3($s1)
-    .word 0x10000112 /* b .L00211A78 */
+    .word V2001(0x10000112, 0x10000110) /* b .L00211A78 */
     nop
     paddub $a0, $s1, $zero
     jal func_00213980
@@ -164,21 +165,21 @@ asm void func_00211450(void) {
     addiu $v1, $zero, 0x1
     sb $v1, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x100000FF /* b .L00211A78 */
+    .word V2001(0x100000FF, 0x100000FD) /* b .L00211A78 */
     nop
     lb $a0, 0x3($s1)
     addiu $v1, $zero, 0x3
-    .word 0x108300E3 /* beq $a0, $v1, .L00211A18 */
+    .word V2001(0x108300E3, 0x108300E1) /* beq $a0, $v1, .L00211A18 */
     nop
     addiu $v1, $zero, 0x2
-    .word 0x108300CA /* beq $a0, $v1, .L002119C0 */
+    .word V2001(0x108300CA, 0x108300C8) /* beq $a0, $v1, .L002119C0 */
     nop
     addiu $v1, $zero, 0x1
     .word 0x10830015 /* beq $a0, $v1, .L002116F8 */
     nop
     .word 0x10800003 /* beqz $a0, .L002116B8 */
     nop
-    .word 0x100000F1 /* b .L00211A78 */
+    .word V2001(0x100000F1, 0x100000EF) /* b .L00211A78 */
     nop
     lw $v0, 0x20($s1)
     addiu $a0, $s1, 0x24
@@ -271,7 +272,7 @@ asm void func_00211450(void) {
     sh $v0, 0xC4($s1)
     dsll32 $v0, $v0, 16
     dsra32 $v0, $v0, 16
-    .word 0x1C40001A /* bgtz $v0, .L00211890 */
+    .word V2001(0x1C40001A, 0x1C400019) /* bgtz $v0, .L00211890 */
     nop
     mtc1 $zero, $f0
     nop
@@ -281,18 +282,27 @@ asm void func_00211450(void) {
     nop
     lui $v0, (0xBF800000 >> 16)
     mtc1 $v0, $f0
-    .word 0x10000009 /* b .L00211874 */
+    .word V2001(0x10000009, 0x10000007) /* b .L00211874 */
     nop
     c.le.s $f20, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45010005 /* bc1t .L00211874 */
+#else
+    .word 0x45010003 /* bc1t 0x41c */
+#endif
     nop
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f0
+#ifndef VERSION_2001
     .word 0x10000001 /* b .L00211874 */
     nop
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     sb $v0, 0xC3($s1)
     addiu $a0, $zero, 0x1E
     jal enCalcTimer
@@ -320,12 +330,20 @@ asm void func_00211450(void) {
     nop
     add.s $f20, $f20, $f0
     lw $v0, 0x20($s1)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $sp, 0x50
     lwc1 $f21, 0x0($v1)
     lwc1 $f8, 0x0($v0)
     lwc1 $f9, 0x8($v1)
     lwc1 $f10, 0x8($v0)
+#else
+    addiu $v1, $sp, 0x50
+    lwc1 $f21, 0x20($v0)
+    lwc1 $f8, 0x0($v1)
+    lwc1 $f9, 0x28($v0)
+    lwc1 $f10, 0x8($v1)
+#endif
     sub.s $f21, $f21, $f8
     sub.s $f9, $f9, $f10
     mula.s $f21, $f21

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* ConnectCharaWorkWeapon (src/Event/chara_admin.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_00369230[];
@@ -28,7 +29,7 @@ asm void ConnectCharaWorkWeapon(void) {
     nop
     addiu $s1, $s1, 0x1
     nop
-    slti $v0, $s1, 0xB
+    slti $v0, $s1, V2001(0xB, 0x9)
     .word 0x1440FFF3 /* bnez $v0, .L001D767C */
     nop
     nop

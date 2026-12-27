@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* clMakeWallHitCollectVector (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C5EC0[];
@@ -31,7 +32,7 @@ asm void clMakeWallHitCollectVector(void) {
     mov.s $f20, $f12
     paddub $s3, $a2, $zero
     paddub $s2, $a3, $zero
-    .word 0x12400246 /* beqz $s2, .L00137658 */
+    .word V2001(0x12400246, 0x12400248) /* beqz $s2, .L00137658 */
     nop
     addiu $v0, $zero, 0x1
     .word 0x12420003 /* beq $s2, $v0, .L00136D58 */
@@ -43,7 +44,7 @@ asm void clMakeWallHitCollectVector(void) {
     .word 0x24455ED0 /* addiu $a1, $v0, %lo(D_004C5ED0) */
     jal clAddWallCollectVector
     nop
-    .word 0x1000023A /* b .L00137658 */
+    .word V2001(0x1000023A, 0x1000023C) /* b .L00137658 */
     nop
     paddub $s0, $zero, $zero
     .word 0x100000C3 /* b .L00137088 */
@@ -319,10 +320,10 @@ asm void clMakeWallHitCollectVector(void) {
     nop
     sw $v0, 0x104($s5)
     lw $v0, 0x104($s5)
-    .word 0x1040005F /* beqz $v0, .L00137390 */
+    .word V2001(0x1040005F, 0x10400061) /* beqz $v0, .L00137390 */
     nop
     paddub $s0, $zero, $zero
-    .word 0x10000056 /* b .L00137378 */
+    .word V2001(0x10000056, 0x10000058) /* b .L00137378 */
     nop
     sll $v0, $s0, 2
     addu $v0, $v0, $s0
@@ -331,7 +332,7 @@ asm void clMakeWallHitCollectVector(void) {
     addu $v0, $v0, $a0
     lw $v1, 0x0($v0)
     addiu $v0, $zero, -1
-    .word 0x1062004A /* beq $v1, $v0, .L00137370 */
+    .word V2001(0x1062004A, 0x1062004C) /* beq $v1, $v0, .L00137370 */
     nop
     la $v0, D_004C5F00
     addu $v0, $v0, $a0
@@ -347,7 +348,11 @@ asm void clMakeWallHitCollectVector(void) {
     nop
     c.lt.s $f21, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45000039 /* bc1f .L00137370 */
+#else
+    .word 0x4500003B /* bc1f 0x678 */
+#endif
     nop
     lui $v0, (0xBFC90FDB >> 16)
     ori $v0, $v0, (0xBFC90FDB & 0xFFFF)
@@ -355,19 +360,30 @@ asm void clMakeWallHitCollectVector(void) {
     nop
     c.le.s $f21, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45010031 /* bc1t .L00137370 */
+#else
+    .word 0x45010033 /* bc1t 0x678 */
+#endif
     nop
     sll $v0, $s0, 2
     addu $v0, $v0, $s0
     sll $v1, $v0, 4
     la $v0, D_004C5EC0
     addu $v0, $v0, $v1
+#ifndef VERSION_2001
     addiu $v0, $v0, 0x10
-    lwc1 $f21, 0x0($v0)
-    lwc1 $f8, 0x8($v0)
+#endif
+    lwc1 $f21, V2001(0x0, 0x10)($v0)
+    lwc1 $f8, V2001(0x8, 0x18)($v0)
     mula.s $f21, $f21
     madd.s $f21, $f8, $f8
     .word 0x46150544 /* c1 0x150544 */
+#ifdef VERSION_2001
+    nop
+    nop
+    nop
+#endif
     jal shGetFPS
     nop
     lui $v0, (0x43FA0000 >> 16)
@@ -405,7 +421,7 @@ asm void clMakeWallHitCollectVector(void) {
     addiu $s0, $s0, 0x1
     nop
     slt $v0, $s0, $s2
-    .word 0x1440FFA9 /* bnez $v0, .L00137224 */
+    .word V2001(0x1440FFA9, 0x1440FFA7) /* bnez $v0, .L00137224 */
     nop
     lw $v0, 0x104($s5)
     addiu $v0, $v0, -1

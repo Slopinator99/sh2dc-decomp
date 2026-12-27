@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcRenewalCamMatAng (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shAngleRegulate(void);
@@ -94,12 +95,20 @@ asm void vcRenewalCamMatAng(void) {
     nop
     lhu $v0, 0x8($s0)
     andi $v0, $v0, 0x8
-    .word 0x10400008 /* beqz $v0, .L001A3B88 */
+    .word V2001(0x10400008, 0x10400007) /* beqz $v0, .L001A3B88 */
     nop
+#ifndef VERSION_2001
     addiu $v1, $s0, 0x130
     addiu $v0, $sp, 0x40
+#else
+    addiu $v0, $sp, 0x40
+#endif
     lq $t7, 0x0($v0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v1)
+#else
+    sq $t7, 0x130($s0)
+#endif
     sq $zero, 0x140($s0)
     .word 0x10000007 /* b .L001A3BA0 */
     nop

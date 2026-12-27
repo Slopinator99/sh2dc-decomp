@@ -1,4 +1,5 @@
 /* fogMakePacket (src/Fog/fog.c, beta debug symbols, gap) */
+#include "version.h"
 extern char D_005BA310[];
 void fog_view_screen_fog(void);
 void fogSetFloorY(void);
@@ -35,7 +36,11 @@ asm void fogMakePacket(void) {
     add.s $f23, $f0, $f1
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E4) */
     .word 0x8423A3E4 /* lh $v1, %lo(D_005BA3E4)($at) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x18600181 /* blez $v1, .L0017225C */
+#else
     .word 0x18600189 /* blez $v1, .L0017225C */
+#endif
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F8) */
     .word 0x9424A3F8 /* lhu $a0, %lo(D_005BA3F8)($at) */
@@ -45,7 +50,11 @@ asm void fogMakePacket(void) {
     andi $v1, $a0, 0xFDFF
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F8) */
     .word 0xA423A3F8 /* sh $v1, %lo(D_005BA3F8)($at) */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x10000177 /* b .L0017225C */
+#else
     .word 0x1000017F /* b .L0017225C */
+#endif
     nop
     andi $v0, $a0, 0x400
     .word 0x1040000B /* beqz $v0, .L00171C98 */
@@ -57,7 +66,11 @@ asm void fogMakePacket(void) {
     la $v1, D_005BA310
     lq $t7, 0x0($v1)
     sq $t7, 0x0($a0)
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1000016A /* b .L0017225C */
+#else
     .word 0x10000172 /* b .L0017225C */
+#endif
     nop
     .word 0x3C01005A /* lui $at, %hi(D_005A4580) */
     .word 0x8C244580 /* lw $a0, %lo(D_005A4580)($at) */
@@ -163,16 +176,22 @@ asm void fogMakePacket(void) {
     lqc2 $vf27, 0x0($t4)
     vwaitq
     vsubq.w $vf8, $vf0, $Q
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     vnop
     vnop
+#endif
     .word 0x4B8803BD /* .word 0x4B8803BD # vsqrt $Q, $vf8w # 00000000 <InstrIdType: R5900_COP2_SPECIAL2> */
     pextlb $t5, $zero, $t5
     pextlh $t5, $zero, $t5
     qmtc2.ni $t5, $vf30
     vwaitq
     vaddq.z $vf7, $vf0, $Q
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     vnop
     vnop
+#endif
     vdiv $Q, $vf0w, $vf7z
     vitof0.xyzw $vf30, $vf30
     vmulw.xyzw $vf30, $vf30, $vf24w
@@ -190,7 +209,11 @@ asm void fogMakePacket(void) {
     lqc2 $vf29, 0x40($t1)
     vaddz.xy $vf8, $vf0, $vf29z
     qmfc2.ni $t4, $vf8
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x198000D0 /* blez $t4, .L001721F8 */
+#else
     .word 0x198000D4 /* blez $t4, .L001721F8 */
+#endif
     nop
     vwaitq
     vmulq.xyz $vf5, $vf5, $Q
@@ -199,7 +222,11 @@ asm void fogMakePacket(void) {
     vsub.xyw $vf9, $vf5, $vf20
     qmfc2.ni $t4, $vf10
     vmulx.z $vf8, $vf20, $vf6x
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x058000C7 /* bltz $t4, .L001721F8 */
+#else
     .word 0x058000CB /* bltz $t4, .L001721F8 */
+#endif
     vabs.xyw $vf9, $vf9
     vsubz.xy $vf9, $vf9, $vf8z
     vsub.xyw $vf8, $vf21, $vf9
@@ -210,7 +237,11 @@ asm void fogMakePacket(void) {
     vnop
     cfc2.ni $t4, $vi16
     andi $t4, $t4, 0x2
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x158000BC /* bnez $t4, .L001721F8 */
+#else
     .word 0x158000C0 /* bnez $t4, .L001721F8 */
+#endif
     nop
     .word 0x5240000E /* beql $s2, $zero, .L00171F38 */
     addi $t3, $zero, 0x80
@@ -225,11 +256,19 @@ asm void fogMakePacket(void) {
     vftoi0.x $vf8, $vf8
     qmfc2.ni $t3, $vf8
     sll $t3, $t3, 0
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x196000AD /* blez $t3, .L001721F8 */
+#else
     .word 0x196000B1 /* blez $t3, .L001721F8 */
+#endif
     nop
     vsub.y $vf8, $vf23, $vf4
     qmfc2.ni $t4, $vf8
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x198000A9 /* blez $t4, .L001721F8 */
+#else
     .word 0x198000AD /* blez $t4, .L001721F8 */
+#endif
     vaddw.xy $vf7, $vf0, $vf0w
     vsuby.x $vf8, $vf22, $vf8y
     qmfc2.ni $t4, $vf8
@@ -274,14 +313,20 @@ asm void fogMakePacket(void) {
     vaddz.x $vf7, $vf0, $vf26z
     vwaitq
     vmulq.x $vf7, $vf7, $Q
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     vnop
     vnop
+#endif
     .word 0x4A0803BD /* .word 0x4A0803BD # vsqrt $Q, $vf8x # 00000000 <InstrIdType: R5900_COP2_SPECIAL2> */
     vaddx.xy $vf9, $vf0, $vf26x
     vwaitq
     vmulq.x $vf9, $vf9, $Q
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     vnop
     vnop
+#endif
     .word 0x4A8803BD /* .word 0x4A8803BD # vsqrt $Q, $vf8y # 00000000 <InstrIdType: R5900_COP2_SPECIAL2> */
     vwaitq
     vmulq.y $vf9, $vf9, $Q
@@ -404,7 +449,11 @@ asm void fogMakePacket(void) {
     sw $t4, 0x0($s3)
     addiu $t2, $t2, 0x90
     addi $t0, $t0, 0x1
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1511FF24 /* bne $t0, $s1, .L00171E80 */
+#else
     .word 0x1511FF20 /* bne $t0, $s1, .L00171E80 */
+#endif
     addiu $t1, $t1, 0x60
     addiu $sp, $sp, -0x10
     sq $a0, 0x0($sp)

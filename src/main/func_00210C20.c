@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckDamage(void);
 void enCheckSpray(void);
@@ -23,7 +24,9 @@ asm void func_00210C20(void) {
     addiu $sp, $sp, -64
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
+#ifndef VERSION_2001
     swc1 $f23, 0xC($sp)
+#endif
     swc1 $f22, 0x8($sp)
     swc1 $f21, 0x4($sp)
     swc1 $f20, 0x0($sp)
@@ -35,7 +38,7 @@ asm void func_00210C20(void) {
     paddub $a0, $s0, $zero
     jal func_00213170
     nop
-    .word 0x144001E5 /* bnez $v0, .L002113F4 */
+    .word V2001(0x144001E5, 0x144001E2) /* bnez $v0, .L002113F4 */
     nop
     paddub $a0, $s0, $zero
     jal enCheckSpray
@@ -45,7 +48,7 @@ asm void func_00210C20(void) {
     addiu $v1, $zero, 0x9
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x100001DB /* b .L002113F4 */
+    .word V2001(0x100001DB, 0x100001D8) /* b .L002113F4 */
     nop
     lb $v1, 0x9($s0)
     addiu $v0, $zero, 0x1
@@ -75,23 +78,29 @@ asm void func_00210C20(void) {
     addiu $v1, $zero, 0x3
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x100001BD /* b .L002113F4 */
+    .word V2001(0x100001BD, 0x100001BA) /* b .L002113F4 */
     nop
     paddub $a0, $s0, $zero
     jal func_00213520
     nop
     addiu $v1, $zero, 0x2
-    .word 0x14430022 /* bne $v0, $v1, .L00210DA0 */
+    .word V2001(0x14430022, 0x1443001F) /* bne $v0, $v1, .L00210DA0 */
     nop
     lw $v1, 0xC8($s0)
+#ifndef VERSION_2001
     lw $v1, 0x20($v1)
     addiu $a0, $v1, 0x20
+#else
+    .word 0x8C640020 /* lw a0,32(v1) */
+#endif
     lw $v1, 0x20($s0)
+#ifndef VERSION_2001
     addiu $v1, $v1, 0x20
-    lwc1 $f1, 0x0($v1)
-    lwc1 $f8, 0x0($a0)
-    lwc1 $f9, 0x8($v1)
-    lwc1 $f10, 0x8($a0)
+#endif
+    lwc1 $f1, V2001(0x0, 0x20)($v1)
+    lwc1 $f8, V2001(0x0, 0x20)($a0)
+    lwc1 $f9, V2001(0x8, 0x28)($v1)
+    lwc1 $f10, V2001(0x8, 0x28)($a0)
     sub.s $f1, $f1, $f8
     sub.s $f9, $f9, $f10
     mula.s $f1, $f1
@@ -108,12 +117,14 @@ asm void func_00210C20(void) {
     addiu $v1, $zero, 0x7
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x10000005 /* b .L00210D98 */
+    .word V2001(0x10000005, 0x10000004) /* b .L00210D98 */
     nop
     addiu $v1, $zero, 0x6
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifndef VERSION_2001
     nop
+#endif
     .word 0x10000196 /* b .L002113F4 */
     nop
     addiu $v1, $zero, 0x4
@@ -216,7 +227,7 @@ asm void func_00210C20(void) {
     sh $v0, 0xC4($s0)
     dsll32 $v0, $v0, 16
     dsra32 $v0, $v0, 16
-    .word 0x1C40001A /* bgtz $v0, .L00210F9C */
+    .word V2001(0x1C40001A, 0x1C400019) /* bgtz $v0, .L00210F9C */
     nop
     mtc1 $zero, $f0
     nop
@@ -226,33 +237,54 @@ asm void func_00210C20(void) {
     nop
     lui $v0, (0xBF800000 >> 16)
     mtc1 $v0, $f0
-    .word 0x10000009 /* b .L00210F80 */
+    .word V2001(0x10000009, 0x10000007) /* b .L00210F80 */
     nop
     c.le.s $f21, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45010005 /* bc1t .L00210F80 */
+#else
+    .word 0x45010003 /* bc1t 0x348 */
+#endif
     nop
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f0
+#ifndef VERSION_2001
     .word 0x10000001 /* b .L00210F80 */
     nop
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     sb $v0, 0xC3($s0)
     addiu $a0, $zero, 0x3C
     jal enCalcTimer
     nop
     sh $v0, 0xC4($s0)
+#ifndef VERSION_2001
     lwc1 $f23, 0x9C($s0)
+#else
+    .word 0xC60D009C /* lwc1 $f13,156(s0) */
+#endif
     lui $v0, (0x451C4000 >> 16)
     ori $v0, $v0, (0x451C4000 & 0xFFFF)
     mtc1 $v0, $f0
     nop
+#ifndef VERSION_2001
     c.le.s $f23, $f0
+#else
+    .word 0x46006836 /* c.le.s $f13,$f0 */
+#endif
     nop
     .word 0x45010002 /* bc1t .L00210FC4 */
     nop
+#ifndef VERSION_2001
     mov.s $f23, $f0
+#else
+    .word 0x46000346 /* mov.s $f13,$f0 */
+#endif
     lb $v0, 0xC3($s0)
     mtc1 $v0, $f0
     nop
@@ -264,7 +296,9 @@ asm void func_00210C20(void) {
     mul.s $f0, $f0, $f1
     sub.s $f12, $f22, $f0
     addiu $a0, $sp, 0x30
+#ifndef VERSION_2001
     mov.s $f13, $f23
+#endif
     jal shSinCosV_Scale
     nop
     paddub $a0, $s0, $zero
@@ -280,18 +314,35 @@ asm void func_00210C20(void) {
     paddub $a0, $s0, $zero
     jal func_001490E0
     nop
+#ifndef VERSION_2001
     mov.s $f23, $f0
+#else
+    .word 0x46000346 /* mov.s $f13,$f0 */
+#endif
     mtc1 $zero, $f1
     nop
+#ifndef VERSION_2001
     c.lt.s $f23, $f1
+#else
+    .word 0x46016834 /* c.lt.s $f13,$f1 */
+#endif
     nop
+#ifndef VERSION_2001
     .word 0x45010029 /* bc1t .L002110EC */
+#else
+    .word 0x4501002B /* bc1t 0x4bc */
+#endif
     nop
     lui $v0, (0x437A0000 >> 16)
     mtc1 $v0, $f0
     nop
+#ifndef VERSION_2001
     sub.s $f23, $f23, $f0
     c.lt.s $f23, $f1
+#else
+    .word 0x46006B41 /* sub.s $f13,$f13,$f0 */
+    .word 0x46016834 /* c.lt.s $f13,$f1 */
+#endif
     nop
     .word 0x45000009 /* bc1f .L0021108C */
     nop
@@ -301,14 +352,20 @@ asm void func_00210C20(void) {
     sh $v0, 0xC4($s0)
     addiu $v0, $zero, 0x3
     sb $v0, 0x3($s0)
-    .word 0x10000019 /* b .L002110EC */
+    .word V2001(0x10000019, 0x1000001B) /* b .L002110EC */
     nop
     lw $v0, 0x20($s0)
     addiu $v0, $v0, 0x20
+#ifndef VERSION_2001
     addiu $a0, $sp, 0x30
     lqc2 $vf4, 0x0($a0)
+#else
+    .word 0x27A30030 /* addiu v1,sp,48 */
+    .word 0xD8640000 /* lqc2 $vf4,0(v1) */
+#endif
     lqc2 $vf5, 0x0($v0)
     vsub.xyz $vf4, $vf4, $vf5
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($a0)
     jal func_00211420
     nop
@@ -316,6 +373,17 @@ asm void func_00210C20(void) {
     nop
     div.s $f0, $f23, $f0
     addiu $v1, $sp, 0x30
+#else
+    .word 0xF8640000 /* sqc2 $vf4,0(v1) */
+    .word 0xC4600000 /* lwc1 $f0,0(v1) */
+    .word 0xC4680004 /* lwc1 $f8,4(v1) */
+    .word 0xC4690008 /* lwc1 $f9,8(v1) */
+    .word 0x4600001A /* mula.s $f0,$f0 */
+    .word 0x4608401E /* madda.s $f8,$f8 */
+    .word 0x4609481C /* madd.s $f0,$f9,$f9 */
+    .word 0x46000004 /* sqrt.s $f0,$f0 */
+    .word 0x46006803 /* div.s $f0,$f13,$f0 */
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($v1)
     qmtc2.ni $t7, $vf5
@@ -523,10 +591,16 @@ asm void func_00210C20(void) {
     sb $v1, 0x3($s0)
     lq $ra, 0x20($sp)
     lq $s0, 0x10($sp)
+#ifndef VERSION_2001
     lwc1 $f23, 0xC($sp)
     lwc1 $f22, 0x8($sp)
     lwc1 $f21, 0x4($sp)
     lwc1 $f20, 0x0($sp)
+#else
+    .word 0xC7B60008 /* lwc1 $f22,8(sp) */
+    .word 0xC7B50004 /* lwc1 $f21,4(sp) */
+    .word 0xC7B40000 /* lwc1 $f20,0(sp) */
+#endif
     addiu $sp, $sp, 0x40
     jr $ra
     nop

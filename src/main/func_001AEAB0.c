@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -58,17 +59,19 @@ s32 func_001AEAB0(s32 arg0) {
     case 0x804:
         return 0x200;
     case 0x805:
-        return 0x100;
+        return V2001S(0x100, 0x100, 0x4C0);
     case 0x806:
         return 0x100;
     case 0x807:
         return 0x5C0;
     case 0x808:
         return 0x1C0;
+#ifndef VERSION_2001
     case 0x809:
         return 0x740;
     case 0x80A:
         return 0x380;
+#endif
     default:
         return 0x2710;
     }

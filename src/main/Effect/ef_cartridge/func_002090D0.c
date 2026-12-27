@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* efCartridgeDischargeDisp (src/Effect/ef_cartridge.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void clCheckHitEyesOnlyFloorThru(void);
@@ -15,12 +16,18 @@ asm void efCartridgeDischargeDisp(void) {
     paddub $s0, $a0, $zero
     lw $v1, 0x88($a0)
     addiu $v0, $zero, 0x1
-    .word 0x14620120 /* bne $v1, $v0, .L0020956C */
+    .word V2001(0x14620120, 0x1462011C) /* bne $v1, $v0, .L0020956C */
     nop
+#ifndef VERSION_2001
     addiu $v1, $sp, 0x30
     addiu $v0, $s0, 0x40
     lq $t7, 0x0($v0)
     sq $t7, 0x0($v1)
+#else
+    addiu $v0, $sp, 0x30
+    lq $t7, 0x40($s0)
+    sq $t7, 0x0($v0)
+#endif
     jal shGetDT
     nop
     addiu $v1, $sp, 0x20
@@ -66,7 +73,7 @@ asm void efCartridgeDischargeDisp(void) {
     nop
     lw $v0, 0x40($sp)
     addiu $a0, $zero, 0x1
-    .word 0x14440040 /* bne $v0, $a0, .L002092B8 */
+    .word V2001(0x14440040, 0x1444003F) /* bne $v0, $a0, .L002092B8 */
     nop
     lwc1 $f1, 0x54($s0)
     abs.s $f1, $f1
@@ -76,12 +83,22 @@ asm void efCartridgeDischargeDisp(void) {
     nop
     c.le.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45010031 /* bc1t .L002092A4 */
+#else
+    .word 0x45010030 /* bc1t 0x1cc */
+#endif
     nop
+#ifndef VERSION_2001
     addiu $v1, $s0, 0x40
+#endif
     addiu $v0, $sp, 0x50
     lq $t7, 0x0($v0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v1)
+#else
+    sq $t7, 0x40($s0)
+#endif
     lui $v0, (0xBE99999A >> 16)
     ori $v0, $v0, (0xBE99999A & 0xFFFF)
     mtc1 $v0, $f1
@@ -138,7 +155,7 @@ asm void efCartridgeDischargeDisp(void) {
     nop
     lw $v1, 0x40($sp)
     addiu $v0, $zero, 0x1
-    .word 0x1462006D /* bne $v1, $v0, .L0020948C */
+    .word V2001(0x1462006D, 0x1462006B) /* bne $v1, $v0, .L0020948C */
     nop
     addiu $v0, $sp, 0x80
     addiu $a0, $sp, 0x60
@@ -156,7 +173,11 @@ asm void efCartridgeDischargeDisp(void) {
     nop
     c.le.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4500002D /* bc1f .L002093D4 */
+#else
+    .word 0x4500002C /* bc1f 0x2f8 */
+#endif
     nop
     lwc1 $f1, 0x54($s0)
     abs.s $f1, $f1
@@ -166,12 +187,22 @@ asm void efCartridgeDischargeDisp(void) {
     nop
     c.le.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4501001C /* bc1t .L002093B8 */
+#else
+    .word 0x4501001B /* bc1t 0x2dc */
+#endif
     nop
+#ifndef VERSION_2001
     addiu $v0, $s0, 0x40
+#endif
     addiu $a1, $sp, 0x50
     lq $t7, 0x0($a1)
+#ifndef VERSION_2001
     sq $t7, 0x0($v0)
+#else
+    sq $t7, 0x40($s0)
+#endif
     lui $v0, (0xBE99999A >> 16)
     ori $v0, $v0, (0xBE99999A & 0xFFFF)
     mtc1 $v0, $f1
@@ -193,14 +224,14 @@ asm void efCartridgeDischargeDisp(void) {
     paddub $a2, $zero, $zero
     jal SeCallPos
     nop
-    .word 0x1000006E /* b .L0020956C */
+    .word V2001(0x1000006E, 0x1000006D) /* b .L0020956C */
     nop
     sq $zero, 0x50($s0)
     sq $zero, 0x70($s0)
     sw $zero, 0x60($s0)
     sw $zero, 0x68($s0)
     sw $zero, 0x88($s0)
-    .word 0x10000067 /* b .L0020956C */
+    .word V2001(0x10000067, 0x10000066) /* b .L0020956C */
     nop
     addiu $v0, $sp, 0x90
     sq $zero, 0x0($v0)
@@ -242,10 +273,16 @@ asm void efCartridgeDischargeDisp(void) {
     swc1 $f0, 0x50($s0)
     lwc1 $f0, 0x98($sp)
     swc1 $f0, 0x58($s0)
+#ifndef VERSION_2001
     addiu $v1, $s0, 0x40
+#endif
     addiu $v0, $sp, 0x50
     lq $t7, 0x0($v0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v1)
+#else
+    sq $t7, 0x40($s0)
+#endif
     .word 0x10000039 /* b .L0020956C */
     nop
     addiu $v0, $zero, 0x2

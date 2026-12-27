@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enSCUCtrlWander (src/Enemy/en_scu.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckDamage(void);
@@ -32,7 +33,7 @@ asm void enSCUCtrlWander(void) {
     addiu $v1, $zero, 0x8
     sb $v1, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x10000170 /* b .L001662E4 */
+    .word V2001(0x10000170, 0x10000164) /* b .L001662E4 */
     nop
     paddub $a0, $s1, $zero
     jal func_001693F0
@@ -42,7 +43,7 @@ asm void enSCUCtrlWander(void) {
     addiu $v1, $zero, 0x4
     sb $v1, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x10000166 /* b .L001662E4 */
+    .word V2001(0x10000166, 0x1000015A) /* b .L001662E4 */
     nop
     lw $v0, 0x20($s1)
     addiu $a1, $v0, 0x20
@@ -59,7 +60,7 @@ asm void enSCUCtrlWander(void) {
     addiu $v1, $zero, 0x1
     sb $v1, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x10000155 /* b .L001662E4 */
+    .word V2001(0x10000155, 0x10000149) /* b .L001662E4 */
     nop
     paddub $a0, $s1, $zero
     jal func_001693A0
@@ -67,23 +68,28 @@ asm void enSCUCtrlWander(void) {
     paddub $s0, $v0, $zero
     lb $v1, 0x3($s1)
     addiu $v0, $zero, 0x3
-    .word 0x10620100 /* beq $v1, $v0, .L001661B0 */
+    .word V2001(0x10620100, 0x106200F5) /* beq $v1, $v0, .L001661B0 */
     nop
     addiu $v0, $zero, 0x2
-    .word 0x106200D7 /* beq $v1, $v0, .L00166118 */
+    .word V2001(0x106200D7, 0x106200D0) /* beq $v1, $v0, .L00166118 */
     nop
     addiu $a1, $zero, 0x1
-    .word 0x10650027 /* beq $v1, $a1, .L00165E64 */
+    .word V2001(0x10650027, 0x10650025) /* beq $v1, $a1, .L00165E64 */
     nop
     .word 0x10600003 /* beqz $v1, .L00165DDC */
     nop
-    .word 0x10000103 /* b .L001661E4 */
+    .word V2001(0x10000103, 0x100000F8) /* b .L001661E4 */
     nop
     lw $v0, 0x20($s1)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $s1, 0xC0
     lq $t7, 0x0($v1)
     sq $t7, 0x0($v0)
+#else
+    lq $t7, 0x20($v0)
+    sq $t7, 0xC0($s1)
+#endif
     paddub $a0, $s1, $zero
     jal func_001697E0
     nop
@@ -114,20 +120,31 @@ asm void enSCUCtrlWander(void) {
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s1)
     lw $v0, 0x20($s1)
+#ifndef VERSION_2001
     addiu $v0, $v0, 0x20
     addiu $v1, $s1, 0xC0
     lwc1 $f12, 0x0($v1)
-    lwc1 $f8, 0x0($v0)
+#else
+    lwc1 $f12, 0xC0($s1)
+#endif
+    lwc1 $f8, V2001(0x0, 0x20)($v0)
+#ifndef VERSION_2001
     lwc1 $f9, 0x8($v1)
-    lwc1 $f10, 0x8($v0)
+#else
+    lwc1 $f9, 0xC8($s1)
+#endif
+    lwc1 $f10, V2001(0x8, 0x28)($v0)
     sub.s $f12, $f12, $f8
     sub.s $f9, $f9, $f10
     mula.s $f12, $f12
     madd.s $f12, $f9, $f9
     .word 0x460C0304 /* c1 0xC0304 */
+#ifdef VERSION_2001
+    nop
+#endif
     lb $v0, 0x4($s1)
     andi $v0, $v0, 0x1
-    .word 0x10400014 /* beqz $v0, .L00165EF0 */
+    .word V2001(0x10400014, 0x10400013) /* beqz $v0, .L00165EF0 */
     nop
     lui $v0, (0x455AC000 >> 16)
     ori $v0, $v0, (0x455AC000 & 0xFFFF)
@@ -135,26 +152,42 @@ asm void enSCUCtrlWander(void) {
     nop
     c.le.s $f12, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4501000C /* bc1t .L00165EF0 */
+#else
+    .word 0x4501000B /* bc1t 0x1f0 */
+#endif
     nop
+#ifndef VERSION_2001
     addiu $v0, $s1, 0xD0
     lq $t7, 0x0($v1)
     sq $t7, 0x0($v0)
+#else
+    lq $t7, 0xC0($s1)
+    sq $t7, 0xD0($s1)
+#endif
     addiu $v0, $zero, 0x2
     sb $v0, 0x3($s1)
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x12C
     jal enSetTimer
     nop
-    .word 0x100000BE /* b .L001661E4 */
+    .word V2001(0x100000BE, 0x100000B7) /* b .L001661E4 */
     nop
     lw $v0, 0x20($s1)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $s1, 0xD0
     lwc1 $f1, 0x0($v0)
     lwc1 $f8, 0x0($v1)
     lwc1 $f9, 0x8($v0)
     lwc1 $f10, 0x8($v1)
+#else
+    lwc1 $f1, 0xD0($s1)
+    lwc1 $f8, 0x20($v0)
+    lwc1 $f9, 0xD8($s1)
+    lwc1 $f10, 0x28($v0)
+#endif
     sub.s $f1, $f1, $f8
     sub.s $f9, $f9, $f10
     mula.s $f1, $f1
@@ -175,7 +208,11 @@ asm void enSCUCtrlWander(void) {
     nop
     c.lt.s $f0, $f1
     nop
+#ifndef VERSION_2001
     .word 0x4500005C /* bc1f .L001660D0 */
+#else
+    .word 0x4500005B /* bc1f 0x3c4 */
+#endif
     nop
     jal shRandF
     nop
@@ -210,13 +247,20 @@ asm void enSCUCtrlWander(void) {
     sqc2 $vf4, 0x0($v1)
     lb $v0, 0x4($s1)
     andi $v0, $v0, 0x1
-    .word 0x1040007E /* beqz $v0, .L001661E4 */
+    .word V2001(0x1040007E, 0x10400079) /* beqz $v0, .L001661E4 */
     nop
+#ifndef VERSION_2001
     addiu $v0, $s1, 0xC0
     lwc1 $f1, 0x0($v1)
     lwc1 $f8, 0x0($v0)
     lwc1 $f9, 0x8($v1)
     lwc1 $f10, 0x8($v0)
+#else
+    lwc1 $f1, 0xD0($s1)
+    lwc1 $f8, 0xC0($s1)
+    lwc1 $f9, 0xD8($s1)
+    lwc1 $f10, 0xC8($s1)
+#endif
     sub.s $f1, $f1, $f8
     sub.s $f9, $f9, $f10
     mula.s $f1, $f1
@@ -228,7 +272,11 @@ asm void enSCUCtrlWander(void) {
     nop
     c.le.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4501006C /* bc1t .L001661E4 */
+#else
+    .word 0x45010068 /* bc1t 0x4c8 */
+#endif
     nop
     jal shRandI
     nop
@@ -266,7 +314,7 @@ asm void enSCUCtrlWander(void) {
     lqc2 $vf5, 0x0($v0)
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
-    .word 0x10000046 /* b .L001661E4 */
+    .word V2001(0x10000046, 0x10000042) /* b .L001661E4 */
     nop
     jal shRandF
     nop
@@ -276,7 +324,11 @@ asm void enSCUCtrlWander(void) {
     nop
     c.lt.s $f0, $f1
     nop
+#ifndef VERSION_2001
     .word 0x4500003C /* bc1f .L001661E4 */
+#else
+    .word 0x45000038 /* bc1f 0x4c8 */
+#endif
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x2
@@ -284,15 +336,22 @@ asm void enSCUCtrlWander(void) {
     nop
     addiu $v0, $zero, 0x3
     sb $v0, 0x3($s1)
-    .word 0x10000034 /* b .L001661E4 */
+    .word V2001(0x10000034, 0x10000030) /* b .L001661E4 */
     nop
     lw $v0, 0x20($s1)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $s1, 0xC0
     lwc1 $f12, 0x0($v0)
     lwc1 $f8, 0x0($v1)
     lwc1 $f9, 0x8($v0)
     lwc1 $f10, 0x8($v1)
+#else
+    lwc1 $f12, 0xC0($s1)
+    lwc1 $f8, 0x20($v0)
+    lwc1 $f9, 0xC8($s1)
+    lwc1 $f10, 0x28($v0)
+#endif
     sub.s $f12, $f12, $f8
     sub.s $f9, $f9, $f10
     mula.s $f12, $f12
@@ -308,18 +367,23 @@ asm void enSCUCtrlWander(void) {
     nop
     addiu $v0, $zero, 0x1
     sb $v0, 0x3($s1)
-    .word 0x1000001C /* b .L001661E4 */
+    .word V2001(0x1000001C, 0x1000001A) /* b .L001661E4 */
     nop
     paddub $a0, $s1, $zero
     jal enReduceTimer
     nop
-    .word 0x1C400017 /* bgtz $v0, .L001661E4 */
+    .word V2001(0x1C400017, 0x1C400015) /* bgtz $v0, .L001661E4 */
     nop
     lw $v0, 0x20($s1)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $s1, 0xC0
     lq $t7, 0x0($v1)
     sq $t7, 0x0($v0)
+#else
+    lq $t7, 0x20($v0)
+    sq $t7, 0xC0($s1)
+#endif
     addiu $v0, $zero, 0x1
     sb $v0, 0x3($s1)
     .word 0x1000000E /* b .L001661E4 */
@@ -380,24 +444,26 @@ asm void enSCUCtrlWander(void) {
     addiu $v0, $zero, 0x1
     .word 0x12020003 /* beq $s0, $v0, .L00166298 */
     nop
-    .word 0x10000011 /* b .L001662D8 */
+    .word V2001(0x10000011, 0x10000010) /* b .L001662D8 */
     nop
     sb $v1, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x1000000D /* b .L001662D8 */
+    .word V2001(0x1000000D, 0x1000000C) /* b .L001662D8 */
     nop
     addiu $v0, $zero, 0x1
     sb $v0, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x10000008 /* b .L001662D8 */
+    .word V2001(0x10000008, 0x10000007) /* b .L001662D8 */
     nop
     lbu $v0, 0xA($s1)
-    .word 0x10400005 /* beqz $v0, .L001662D8 */
+    .word V2001(0x10400005, 0x10400004) /* beqz $v0, .L001662D8 */
     nop
     addiu $v0, $zero, 0x7
     sb $v0, 0x2($s1)
     sb $zero, 0x3($s1)
+#ifndef VERSION_2001
     nop
+#endif
     paddub $a0, $s1, $zero
     jal enSCUSoundLife
     nop

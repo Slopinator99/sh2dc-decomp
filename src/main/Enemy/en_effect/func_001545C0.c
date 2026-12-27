@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enEfctSetSpray (src/Enemy/en_effect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enMultColor(void);
@@ -19,12 +20,18 @@ asm void enEfctSetSpray(void) {
     paddub $s2, $a2, $zero
     paddub $s1, $a3, $zero
     .word 0x3C020015 /* lui $v0, %hi(enEfctMoveSpray) */
+#ifndef VERSION_2001
     .word 0x24444820 /* addiu $a0, $v0, %lo(enEfctMoveSpray) */
+#elif defined(VERSION_PAL)
+    .word 0x24442320 /* addiu %lo(D_00154820) */
+#else
+    .word 0x24443830 /* addiu %lo(D_00154820) */
+#endif
     addiu $a1, $zero, 0x5
     jal shTSKSetTask
     nop
     paddub $s0, $v0, $zero
-    .word 0x1200007A /* beqz $s0, .L001547F0 */
+    .word V2001(0x1200007A, 0x12000079) /* beqz $s0, .L001547F0 */
     nop
     addiu $v0, $zero, 0x1F
     sw $v0, 0x10($s0)
@@ -35,9 +42,15 @@ asm void enEfctSetSpray(void) {
     sw $zero, 0x14($s0)
     sw $zero, 0x18($s0)
     sw $zero, 0x50($s0)
+#ifndef VERSION_2001
     addiu $v0, $s0, 0x30
+#endif
     lq $t7, 0x0($s3)
+#ifndef VERSION_2001
     sq $t7, 0x0($v0)
+#else
+    sq $t7, 0x30($s0)
+#endif
     lui $v0, (0xC2480000 >> 16)
     mtc1 $v0, $f12
     lui $v0, (0x3F800000 >> 16)
@@ -65,15 +78,24 @@ asm void enEfctSetSpray(void) {
     lwc1 $f1, 0x38($s0)
     add.s $f0, $f1, $f0
     swc1 $f0, 0x38($s0)
+#ifndef VERSION_2001
     addiu $v0, $s0, 0x30
     lwc1 $f0, 0x0($v0)
     lwc1 $f8, 0x4($v0)
     lwc1 $f9, 0x8($v0)
+#else
+    lwc1 $f0, 0x30($s0)
+    lwc1 $f8, 0x34($s0)
+    lwc1 $f9, 0x38($s0)
+#endif
     mula.s $f0, $f0
     madda.s $f8, $f8
     madd.s $f0, $f9, $f9
     .word 0x46000004 /* c1 0x4 */
     swc1 $f0, 0x58($s0)
+#ifdef VERSION_2001
+    addiu $v0, $s0, 0x30
+#endif
     lqc2 $vf4, 0x0($v0)
     vmul.xyz $vf5, $vf4, $vf4
     vaddy.x $vf5, $vf5, $vf5y

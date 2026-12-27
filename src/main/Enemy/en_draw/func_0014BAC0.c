@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x3C21A0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -231,9 +232,11 @@ void func_0014BAC0(void) {
             tgt = D_004C68C0[n][i].scp;
             continue;
         }
+#ifndef VERSION_2001
         if (D_0123626C == 1 && kind == 0x10E) {
             continue;
         }
+#endif
         func_0014CC60(D_004C68C0[n][i].v, D_004C68C0[n][i].r, mp, rot);
     }
     func_001760A0();

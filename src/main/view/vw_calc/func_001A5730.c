@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vwRenewalXZVelocityToTargetPos (src/view/vw_calc.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shAtanV(void);
@@ -62,6 +63,10 @@ asm void vwRenewalXZVelocityToTargetPos(void) {
     mula.s $f25, $f25
     madd.s $f25, $f8, $f8
     .word 0x46190644 /* c1 0x190644 */
+#ifdef VERSION_2001
+    nop
+    nop
+#endif
     c.le.s $f25, $f22
     nop
     .word 0x45010015 /* bc1t .L001A5860 */

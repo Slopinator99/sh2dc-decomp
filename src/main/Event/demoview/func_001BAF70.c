@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* DramaDemoInit (src/Event/demoview.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002E3860[];
@@ -276,10 +277,18 @@ asm void DramaDemoInit(void) {
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
     andi $v0, $v0, 0x1
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1040003A /* beqz $v0, .L001BB494 */
+#else
     .word 0x1040003E /* beqz $v0, .L001BB494 */
+#endif
     nop
     paddub $s0, $zero, $zero
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1000002C /* b .L001BB468 */
+#else
     .word 0x10000030 /* b .L001BB468 */
+#endif
     nop
     sll $a0, $s0, 2
     la $v0, D_01144550
@@ -308,11 +317,21 @@ asm void DramaDemoInit(void) {
     lw $v0, 0x0($v0)
     lh $v1, 0x10($v0)
     addiu $v0, $zero, 0x103
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x14620009 /* bne $v1, $v0, .L001BB460 */
+#else
     .word 0x1462000D /* bne $v1, $v0, .L001BB460 */
+#endif
     nop
     sll $v1, $s0, 2
     la $v0, D_01144550
     addu $v0, $v0, $v1
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x8C440000 /* lw %lo(D_01148D00) */
+    .word 0x0C0A6F70 /* jal func_00279C90 */
+    nop
+    nop
+#else
     lw $v0, 0x0($v0)
     .word 0x3C010114 /* lui $at, %hi(D_011444D8) */
     .word 0xAC2244D8 /* sw $v0, %lo(D_011444D8)($at) */
@@ -321,12 +340,17 @@ asm void DramaDemoInit(void) {
     ori $v0, $v0, 0x400
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
+#endif
     addiu $s0, $s0, 0x1
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144520) */
     .word 0x8C224520 /* lw $v0, %lo(D_01144520)($at) */
     slt $v0, $s0, $v0
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    .word 0x1440FFD1 /* bnez $v0, .L001BB3AC */
+#else
     .word 0x1440FFCD /* bnez $v0, .L001BB3AC */
+#endif
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
     .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */

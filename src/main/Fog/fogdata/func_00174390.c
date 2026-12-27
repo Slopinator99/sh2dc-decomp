@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* fogSetCollisionMain2 (src/Fog/fogdata.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005A4590[];
@@ -26,12 +27,16 @@ asm void fogSetCollisionMain2(void) {
     ori $v1, $a0, (0x70003FA0 & 0xFFFF)
     sw $v1, 0xC0($sp)
     ori $s6, $a0, (0x70003FC0 & 0xFFFF)
+#ifndef VERSION_2001
     ori $s4, $a0, (0x70003FB0 & 0xFFFF)
+#else
+    ori $s3, $a0, 0x3FB0
+#endif
     .word 0x3C01005C /* lui $at, %hi(D_005BA40C) */
     .word 0x8C23A40C /* lw $v1, %lo(D_005BA40C)($at) */
     sw $v1, 0xB0($sp)
     lw $v1, 0xB0($sp)
-    .word 0x106001DE /* beqz $v1, .L00174B68 */
+    .word V2001(0x106001DE, 0x106001EC) /* beqz $v1, .L00174B68 */
     nop
     la $v0, D_005BA330
     lq $t7, 0x0($v0)
@@ -55,16 +60,31 @@ asm void fogSetCollisionMain2(void) {
     nop
     div.s $f1, $f20, $f0
     .word 0x46000864 /* .word 0x46000864 # cvt.w.s $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
+#ifndef VERSION_2001
     mfc1 $s7, $f1
+#else
+    mfc1 $s4, $f1
+    .word 0x4600A803 /* div.s $f0,$f21,$f0 */
+#endif
     nop
+#ifndef VERSION_2001
     nop
     div.s $f0, $f21, $f0
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $s5, $f0
     jal fogResetWall
     nop
+#ifndef VERSION_2001
     .word 0x3C03005C /* lui $v1, %hi(sh2_attack_list) */
     .word 0x24658310 /* addiu $a1, $v1, %lo(sh2_attack_list) */
+#elif defined(VERSION_PAL)
+    .word 0x3C03005A /* lui %hi(D_005B8310) */
+    .word 0x24656310 /* addiu %lo(D_005B8310) */
+#else
+    .word 0x3C03005A /* lui %hi(D_005B8310) */
+    .word 0x2465F590 /* addiu %lo(D_005B8310) */
+#endif
     paddub $s0, $zero, $zero
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E8) */
     .word 0x8431A3E8 /* lh $s1, %lo(D_005BA3E8)($at) */
@@ -76,7 +96,7 @@ asm void fogSetCollisionMain2(void) {
     lui $at, (0x13D80 >> 16)
     ori $at, $at, (0x13D80 & 0xFFFF)
     addu $a0, $v1, $at
-    .word 0x10000013 /* b .L001744F8 */
+    .word V2001(0x10000013, 0x10000014) /* b .L001744F8 */
     nop
     ld $v1, 0x28($a1)
     sltiu $v1, $v1, 0x64
@@ -84,7 +104,7 @@ asm void fogSetCollisionMain2(void) {
     nop
     addiu $a0, $a0, -48
     addiu $s1, $s1, -1
-    .word 0x1085000B /* beq $a0, $a1, .L001744F8 */
+    .word V2001(0x1085000B, 0x1085000C) /* beq $a0, $a1, .L001744F8 */
     nop
     lq $t0, 0x0($a0)
     lq $t1, 0x10($a0)
@@ -92,92 +112,179 @@ asm void fogSetCollisionMain2(void) {
     sq $t0, 0x0($a1)
     sq $t1, 0x10($a1)
     sq $t2, 0x20($a1)
-    .word 0x10000003 /* b .L001744F8 */
+    .word V2001(0x10000003, 0x10000004) /* b .L001744F8 */
     nop
     addiu $a1, $a1, 0x30
     addiu $s0, $s0, 0x1
+#ifdef VERSION_2001
+    nop
+#endif
     slt $v1, $s0, $s1
-    .word 0x1460FFEC /* bnez $v1, .L001744B0 */
+    .word V2001(0x1460FFEC, 0x1460FFEB) /* bnez $v1, .L001744B0 */
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E8) */
     .word 0xA431A3E8 /* sh $s1, %lo(D_005BA3E8)($at) */
     lw $v1, 0xB0($sp)
     lhu $s1, 0x0($v1)
+#ifndef VERSION_2001
     addiu $s3, $v1, 0xC
     addiu $s2, $zero, 0x64
+#else
+    addiu $s2, $v1, 0xC
+    addiu $s7, $zero, 0x64
+#endif
     paddub $s0, $zero, $zero
-    .word 0x1000006F /* b .L001746E0 */
+    .word V2001(0x1000006F, 0x10000073) /* b .L001746E0 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0x0($s3)
     subu $v1, $v1, $s7
+#else
+    lh $v1, 0x0($s2)
+    subu $v1, $v1, $s4
+#endif
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
     .word 0x14200009 /* bnez $at, .L00174568 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0x4($s3)
+#else
+    lh $v1, 0x4($s2)
+#endif
     subu $v1, $v1, $s5
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
     .word 0x10200011 /* beqz $at, .L001745A8 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0x6($s3)
     subu $v1, $v1, $s7
+#else
+    lh $v1, 0x6($s2)
+    subu $v1, $v1, $s4
+#endif
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
-    .word 0x14200055 /* bnez $at, .L001746D8 */
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
+    .word V2001(0x14200055, 0x14200059) /* bnez $at, .L001746D8 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0xA($s3)
+#else
+    lh $v1, 0xA($s2)
+#endif
     subu $v1, $v1, $s5
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
-    .word 0x1420004D /* bnez $at, .L001746D8 */
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
+    .word V2001(0x1420004D, 0x14200051) /* bnez $at, .L001746D8 */
     nop
+#ifndef VERSION_2001
     lh $v0, 0x0($s3)
+#else
+    lh $v0, 0x0($s2)
+#endif
     addiu $v0, $v0, -2000
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x20($s6)
     swc1 $f0, 0x0($s6)
+#ifndef VERSION_2001
     lh $v0, 0x4($s3)
+#else
+    lh $v0, 0x4($s2)
+#endif
     addiu $v0, $v0, 0x7D0
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x28($s6)
     swc1 $f0, 0x8($s6)
+#ifndef VERSION_2001
     lh $v0, 0x6($s3)
+#else
+    lh $v0, 0x6($s2)
+#endif
     addiu $v0, $v0, -2000
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x30($s6)
     swc1 $f0, 0x10($s6)
+#ifndef VERSION_2001
     lh $v0, 0xA($s3)
+#else
+    lh $v0, 0xA($s2)
+#endif
     addiu $v0, $v0, 0x7D0
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x38($s6)
     swc1 $f0, 0x18($s6)
+#ifndef VERSION_2001
     lh $v0, 0x2($s3)
-    nop
+#else
+    lh $v0, 0x2($s2)
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x14($s6)
     swc1 $f0, 0x4($s6)
+#ifndef VERSION_2001
     lh $v0, 0x8($s3)
-    nop
+#else
+    lh $v0, 0x8($s2)
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x34($s6)
     swc1 $f0, 0x24($s6)
     lui $v0, (0x42480000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($s6)
     qmtc2.ni $t7, $vf5
@@ -213,144 +320,307 @@ asm void fogSetCollisionMain2(void) {
     jal fogSetWall
     nop
     sw $zero, 0xC($fp)
+#ifndef VERSION_2001
     sw $s3, 0x1C($fp)
     nop
+#else
+    sw $s2, 0x1C($fp)
+#endif
     addiu $s0, $s0, 0x1
+#ifndef VERSION_2001
     addiu $s3, $s3, 0xC
+#else
+    addiu $s2, $s2, 0xC
+#endif
     slt $v1, $s0, $s1
-    .word 0x1460FF90 /* bnez $v1, .L00174528 */
+    .word V2001(0x1460FF90, 0x1460FF8C) /* bnez $v1, .L00174528 */
     nop
     lw $v1, 0xB0($sp)
     lhu $s1, 0x2($v1)
     paddub $s0, $zero, $zero
-    .word 0x100000A7 /* b .L00174998 */
+    .word V2001(0x100000A7, 0x100000B1) /* b .L00174998 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0x0($s3)
     subu $v1, $v1, $s7
+#else
+    lh $v1, 0x0($s2)
+    subu $v1, $v1, $s4
+#endif
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
     .word 0x14200009 /* bnez $at, .L00174740 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0x4($s3)
+#else
+    lh $v1, 0x4($s2)
+#endif
     subu $v1, $v1, $s5
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
     .word 0x10200031 /* beqz $at, .L00174800 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0x6($s3)
     subu $v1, $v1, $s7
+#else
+    lh $v1, 0x6($s2)
+    subu $v1, $v1, $s4
+#endif
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
     .word 0x14200009 /* bnez $at, .L00174780 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0xA($s3)
+#else
+    lh $v1, 0xA($s2)
+#endif
     subu $v1, $v1, $s5
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
     .word 0x10200021 /* beqz $at, .L00174800 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0xC($s3)
     subu $v1, $v1, $s7
+#else
+    lh $v1, 0xC($s2)
+    subu $v1, $v1, $s4
+#endif
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
     .word 0x14200009 /* bnez $at, .L001747C0 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0x10($s3)
+#else
+    lh $v1, 0x10($s2)
+#endif
     subu $v1, $v1, $s5
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
     .word 0x10200011 /* beqz $at, .L00174800 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0x12($s3)
     subu $v1, $v1, $s7
+#else
+    lh $v1, 0x12($s2)
+    subu $v1, $v1, $s4
+#endif
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
-    .word 0x1420006D /* bnez $at, .L00174990 */
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
+    .word V2001(0x1420006D, 0x14200077) /* bnez $at, .L00174990 */
     nop
+#ifndef VERSION_2001
     lh $v1, 0x16($s3)
+#else
+    lh $v1, 0x16($s2)
+#endif
     subu $v1, $v1, $s5
     slt $t7, $v1, $zero
     neg $t6, $v1
     movn $v1, $t6, $t7
+#ifndef VERSION_2001
     slt $at, $s2, $v1
-    .word 0x14200065 /* bnez $at, .L00174990 */
+#else
+    .word 0x02E3082A /* slt at,s7,v1 */
+#endif
+    .word V2001(0x14200065, 0x1420006F) /* bnez $at, .L00174990 */
     nop
+#ifndef VERSION_2001
     lh $v0, 0x0($s3)
+#else
+    lh $v0, 0x0($s2)
+#endif
     addiu $v0, $v0, -2000
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x0($s6)
+#ifndef VERSION_2001
     lh $v0, 0x2($s3)
-    nop
+#else
+    lh $v0, 0x2($s2)
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x4($s6)
+#ifndef VERSION_2001
     lh $v0, 0x4($s3)
+#else
+    lh $v0, 0x4($s2)
+#endif
     addiu $v0, $v0, 0x7D0
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x8($s6)
+#ifndef VERSION_2001
     lh $v0, 0x6($s3)
+#else
+    lh $v0, 0x6($s2)
+#endif
     addiu $v0, $v0, -2000
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x10($s6)
+#ifndef VERSION_2001
     lh $v0, 0x8($s3)
-    nop
+#else
+    lh $v0, 0x8($s2)
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x14($s6)
+#ifndef VERSION_2001
     lh $v0, 0xA($s3)
+#else
+    lh $v0, 0xA($s2)
+#endif
     addiu $v0, $v0, 0x7D0
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x18($s6)
+#ifndef VERSION_2001
     lh $v0, 0xC($s3)
+#else
+    lh $v0, 0xC($s2)
+#endif
     addiu $v0, $v0, -2000
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x20($s6)
+#ifndef VERSION_2001
     lh $v0, 0xE($s3)
-    nop
+#else
+    lh $v0, 0xE($s2)
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x24($s6)
+#ifndef VERSION_2001
     lh $v0, 0x10($s3)
+#else
+    lh $v0, 0x10($s2)
+#endif
     addiu $v0, $v0, 0x7D0
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x28($s6)
+#ifndef VERSION_2001
     lh $v0, 0x12($s3)
+#else
+    lh $v0, 0x12($s2)
+#endif
     addiu $v0, $v0, -2000
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x30($s6)
+#ifndef VERSION_2001
     lh $v0, 0x14($s3)
-    nop
+#else
+    lh $v0, 0x14($s2)
     mtc1 $v0, $f0
+#endif
+    nop
+#ifndef VERSION_2001
+    mtc1 $v0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x34($s6)
+#ifndef VERSION_2001
     lh $v0, 0x16($s3)
+#else
+    lh $v0, 0x16($s2)
+#endif
     addiu $v0, $v0, 0x7D0
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x38($s6)
     lui $v0, (0x42480000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($s6)
     qmtc2.ni $t7, $vf5
@@ -387,11 +657,20 @@ asm void fogSetCollisionMain2(void) {
     nop
     addiu $v1, $zero, 0x1
     sw $v1, 0xC($fp)
+#ifndef VERSION_2001
     sw $s3, 0x1C($fp)
+#else
+    sw $s2, 0x1C($fp)
+    nop
+#endif
     addiu $s0, $s0, 0x1
+#ifndef VERSION_2001
     addiu $s3, $s3, 0x18
+#else
+    addiu $s2, $s2, 0x18
+#endif
     slt $v1, $s0, $s1
-    .word 0x1460FF58 /* bnez $v1, .L00174700 */
+    .word V2001(0x1460FF58, 0x1460FF4E) /* bnez $v1, .L00174700 */
     nop
     lw $v1, 0xC0($sp)
     lwc1 $f20, 0x0($v1)
@@ -404,14 +683,22 @@ asm void fogSetCollisionMain2(void) {
     paddub $s0, $zero, $zero
     .word 0x10000023 /* b .L00174A58 */
     nop
+#ifndef VERSION_2001
     lwc1 $f2, 0x0($s3)
+#else
+    lwc1 $f2, 0x0($s2)
+#endif
     sub.s $f0, $f2, $f20
     abs.s $f0, $f0
     c.le.s $f0, $f22
     nop
     .word 0x4500001A /* bc1f .L00174A50 */
     nop
+#ifndef VERSION_2001
     lwc1 $f0, 0x8($s3)
+#else
+    lwc1 $f0, 0x8($s2)
+#endif
     sub.s $f0, $f0, $f21
     abs.s $f0, $f0
     c.le.s $f0, $f22
@@ -423,21 +710,41 @@ asm void fogSetCollisionMain2(void) {
     mtc1 $v0, $f1
     nop
     sub.s $f0, $f2, $f1
+#ifndef VERSION_2001
     swc1 $f0, 0x0($s4)
     lwc1 $f0, 0x4($s3)
     swc1 $f0, 0x4($s4)
     lwc1 $f0, 0x8($s3)
+#else
+    swc1 $f0, 0x0($s3)
+    lwc1 $f0, 0x4($s2)
+    swc1 $f0, 0x4($s3)
+    lwc1 $f0, 0x8($s2)
+#endif
     add.s $f0, $f1, $f0
+#ifndef VERSION_2001
     swc1 $f0, 0x8($s4)
+#else
+    swc1 $f0, 0x8($s3)
+#endif
     addiu $v0, $s0, 0x64
     dsll32 $a0, $v0, 0
     dsra32 $a0, $a0, 0
+#ifndef VERSION_2001
     paddub $a1, $s4, $zero
     lwc1 $f12, 0xC($s3)
+#else
+    paddub $a1, $s3, $zero
+    lwc1 $f12, 0xC($s2)
+#endif
     jal fogSetObj
     nop
     addiu $s0, $s0, 0x1
+#ifndef VERSION_2001
     addiu $s3, $s3, 0x10
+#else
+    addiu $s2, $s2, 0x10
+#endif
     slt $v1, $s0, $s1
     .word 0x1460FFDC /* bnez $v1, .L001749D0 */
     nop
@@ -446,14 +753,22 @@ asm void fogSetCollisionMain2(void) {
     paddub $s0, $zero, $zero
     .word 0x10000023 /* b .L00174B00 */
     nop
+#ifndef VERSION_2001
     lwc1 $f2, 0x0($s3)
+#else
+    lwc1 $f2, 0x0($s2)
+#endif
     sub.s $f0, $f2, $f20
     abs.s $f0, $f0
     c.le.s $f0, $f22
     nop
     .word 0x4500001A /* bc1f .L00174AF8 */
     nop
+#ifndef VERSION_2001
     lwc1 $f0, 0x8($s3)
+#else
+    lwc1 $f0, 0x8($s2)
+#endif
     sub.s $f0, $f0, $f21
     abs.s $f0, $f0
     c.le.s $f0, $f22
@@ -465,21 +780,41 @@ asm void fogSetCollisionMain2(void) {
     mtc1 $v0, $f1
     nop
     sub.s $f0, $f2, $f1
+#ifndef VERSION_2001
     swc1 $f0, 0x0($s4)
     lwc1 $f0, 0x4($s3)
     swc1 $f0, 0x4($s4)
     lwc1 $f0, 0x8($s3)
+#else
+    swc1 $f0, 0x0($s3)
+    lwc1 $f0, 0x4($s2)
+    swc1 $f0, 0x4($s3)
+    lwc1 $f0, 0x8($s2)
+#endif
     add.s $f0, $f1, $f0
+#ifndef VERSION_2001
     swc1 $f0, 0x8($s4)
+#else
+    swc1 $f0, 0x8($s3)
+#endif
     addiu $v0, $s0, 0x1F4
     dsll32 $a0, $v0, 0
     dsra32 $a0, $a0, 0
+#ifndef VERSION_2001
     paddub $a1, $s4, $zero
     lwc1 $f12, 0xC($s3)
+#else
+    paddub $a1, $s3, $zero
+    lwc1 $f12, 0xC($s2)
+#endif
     jal fogSetObj2
     nop
     addiu $s0, $s0, 0x1
+#ifndef VERSION_2001
     addiu $s3, $s3, 0x10
+#else
+    addiu $s2, $s2, 0x10
+#endif
     slt $v1, $s0, $s1
     .word 0x1460FFDC /* bnez $v1, .L00174A78 */
     nop
@@ -488,7 +823,13 @@ asm void fogSetCollisionMain2(void) {
     .word 0x14600014 /* bnez $v1, .L00174B68 */
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA410) */
+#ifndef VERSION_2001
     .word 0xAC33A410 /* sw $s3, %lo(D_005BA410)($at) */
+#elif defined(VERSION_PAL)
+    .word 0xAC328410 /* sw %lo(D_005BA410) */
+#else
+    .word 0xAC321690 /* sw %lo(D_005BA410) */
+#endif
     lw $v1, 0xB0($sp)
     lhu $v1, 0x8($v1)
     .word 0x3C01005C /* lui $at, %hi(D_005BA3F6) */

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shCharacterAnimeCalcComplement (src/Chacter/anime.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00101120(void);
@@ -10,17 +11,25 @@ asm void shCharacterAnimeCalcComplement(void) {
     sq $ra, 0x10($sp)
     sq $s0, 0x0($sp)
     lw $s0, 0x0($a0)
-    .word 0x10000065 /* b .L00101968 */
+    .word V2001(0x10000065, 0x10000063) /* b .L00101968 */
     nop
     lw $v1, 0xE4($s0)
-    .word 0x14600060 /* bnez $v1, .L00101960 */
+    .word V2001(0x14600060, 0x1460005E) /* bnez $v1, .L00101960 */
     nop
+#ifndef VERSION_2001
     addiu $a0, $sp, 0x20
     addiu $v0, $s0, 0x60
     lq $t0, 0x0($v0)
     lq $t1, 0x10($v0)
     lq $t2, 0x20($v0)
     lq $t3, 0x30($v0)
+#else
+    addiu $a0, $sp, 0x20
+    lq $t0, 0x60($s0)
+    lq $t1, 0x70($s0)
+    lq $t2, 0x80($s0)
+    lq $t3, 0x90($s0)
+#endif
     pextlw $t4, $t1, $t0
     pextuw $t5, $t1, $t0
     pextlw $t6, $t3, $t2
@@ -109,10 +118,12 @@ asm void shCharacterAnimeCalcComplement(void) {
     swc1 $f0, 0xC8($s0)
     lwc1 $f0, 0xE8($sp)
     swc1 $f0, 0xCC($s0)
+#ifndef VERSION_2001
     nop
+#endif
     lw $s0, 0x0($s0)
     nop
-    .word 0x1600FF9B /* bnez $s0, .L001017D8 */
+    .word V2001(0x1600FF9B, 0x1600FF9D) /* bnez $s0, .L001017D8 */
     nop
     lq $ra, 0x10($sp)
     lq $s0, 0x0($sp)

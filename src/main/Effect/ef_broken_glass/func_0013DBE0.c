@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* ConvertLocalToWorld (src/Effect/ef_broken_glass.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004CA140[];
@@ -49,7 +50,11 @@ asm void ConvertLocalToWorld(void) {
     sqc2 $vf5, 0x10($a0)
     sqc2 $vf6, 0x0($a0)
     paddub $a1, $a0, $zero
+#ifndef VERSION_2001
     lwc1 $f12, 0x8($s2)
+#else
+    lwc1 $f12, 0x8($a3)
+#endif
     jal shRotMatrixZ
     nop
     addiu $a0, $sp, 0xB0

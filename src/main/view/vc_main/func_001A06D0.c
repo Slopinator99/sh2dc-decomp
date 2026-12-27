@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcMakeFarWatchTgtPos (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003C3610[];
@@ -18,8 +19,16 @@ asm void vcMakeFarWatchTgtPos(void) {
     swc1 $f20, 0x0($sp)
     paddub $s1, $a0, $zero
     paddub $s0, $a1, $zero
+#ifndef VERSION_2001
     .word 0x3C010113 /* lui $at, %hi(stage) */
     .word 0x8C2277A0 /* lw $v0, %lo(stage)($at) */
+#elif defined(VERSION_PAL)
+    .word 0x3C010112 /* lui %hi(D_011377A0) */
+    .word 0x8C2257A0 /* lw %lo(D_011377A0) */
+#else
+    .word 0x3C010112 /* lui %hi(D_011377A0) */
+    .word 0x8C22EAA0 /* lw %lo(D_011377A0) */
+#endif
     lw $v1, 0x24($v0)
     addiu $v0, $zero, 0x1
     .word 0x14620017 /* bne $v1, $v0, .L001A0768 */
@@ -43,21 +52,31 @@ asm void vcMakeFarWatchTgtPos(void) {
     mtc1 $v0, $f1
     lwc1 $f0, 0x0($v1)
     mul.s $f20, $f1, $f0
-    .word 0x10000029 /* b .L001A0808 */
+    .word V2001(0x10000029, 0x10000026) /* b .L001A0808 */
     nop
+#ifndef VERSION_2001
     .word 0x3C010113 /* lui $at, %hi(stage) */
     .word 0x8C2277A0 /* lw $v0, %lo(stage)($at) */
+#elif defined(VERSION_PAL)
+    .word 0x3C010112 /* lui %hi(D_011377A0) */
+    .word 0x8C2257A0 /* lw %lo(D_011377A0) */
+#else
+    .word 0x3C010112 /* lui %hi(D_011377A0) */
+    .word 0x8C22EAA0 /* lw %lo(D_011377A0) */
+#endif
     lw $v1, 0x24($v0)
+#ifndef VERSION_2001
     addiu $v0, $zero, 0x9
     .word 0x1062000A /* beq $v1, $v0, .L001A07A4 */
     nop
-    addiu $v0, $zero, 0xC
+#endif
+    addiu $v0, $zero, V2001(0xC, 0x9)
     .word 0x10620007 /* beq $v1, $v0, .L001A07A4 */
     nop
-    addiu $v0, $zero, 0xD
+    addiu $v0, $zero, V2001(0xD, 0xC)
     .word 0x10620004 /* beq $v1, $v0, .L001A07A4 */
     nop
-    addiu $v0, $zero, 0x10
+    addiu $v0, $zero, V2001(0x10, 0xD)
     .word 0x14620007 /* bne $v1, $v0, .L001A07BC */
     nop
     paddub $a0, $s0, $zero
@@ -194,12 +213,19 @@ asm void vcMakeFarWatchTgtPos(void) {
     jal shAngleRegulate
     nop
     mov.s $f22, $f0
+#ifndef VERSION_2001
     addiu $v1, $s0, 0x1A0
     addiu $v0, $s0, 0x70
     lwc1 $f0, 0x0($v1)
     lwc1 $f8, 0x0($v0)
     lwc1 $f9, 0x8($v1)
     lwc1 $f10, 0x8($v0)
+#else
+    lwc1 $f0, 0x1A0($s0)
+    lwc1 $f8, 0x70($s0)
+    lwc1 $f9, 0x1A8($s0)
+    lwc1 $f10, 0x78($s0)
+#endif
     sub.s $f0, $f0, $f8
     sub.s $f9, $f9, $f10
     mula.s $f0, $f0
@@ -264,16 +290,27 @@ asm void vcMakeFarWatchTgtPos(void) {
     lwc1 $f0, 0x4($s1)
     sub.s $f0, $f1, $f0
     swc1 $f0, 0x50($sp)
+#ifndef VERSION_2001
     addiu $v0, $s0, 0x70
     lwc1 $f0, 0x0($v0)
+#else
+    lwc1 $f0, 0x70($s0)
+#endif
     lwc1 $f8, 0x0($s1)
+#ifndef VERSION_2001
     lwc1 $f9, 0x8($v0)
+#else
+    lwc1 $f9, 0x78($s0)
+#endif
     lwc1 $f10, 0x8($s1)
     sub.s $f0, $f0, $f8
     sub.s $f9, $f9, $f10
     mula.s $f0, $f0
     madd.s $f0, $f9, $f9
     .word 0x46000004 /* c1 0x4 */
+#ifdef VERSION_2001
+    nop
+#endif
     swc1 $f0, 0x58($sp)
     addiu $a0, $sp, 0x50
     jal shAtanV
@@ -294,36 +331,63 @@ asm void vcMakeFarWatchTgtPos(void) {
     lwc1 $f0, 0x4($s1)
     sub.s $f0, $f1, $f0
     swc1 $f0, 0x50($sp)
+#ifndef VERSION_2001
     addiu $v0, $s0, 0x70
     lwc1 $f0, 0x0($v0)
+#else
+    lwc1 $f0, 0x70($s0)
+#endif
     lwc1 $f8, 0x0($s1)
+#ifndef VERSION_2001
     lwc1 $f9, 0x8($v0)
+#else
+    lwc1 $f9, 0x78($s0)
+#endif
     lwc1 $f10, 0x8($s1)
     sub.s $f0, $f0, $f8
     sub.s $f9, $f9, $f10
     mula.s $f0, $f0
     madd.s $f0, $f9, $f9
     .word 0x46000004 /* c1 0x4 */
+#ifdef VERSION_2001
+    nop
+#endif
     swc1 $f0, 0x58($sp)
     addiu $a0, $sp, 0x50
     jal shAtanV
     nop
     sub.s $f0, $f0, $f20
     swc1 $f21, 0x4($s1)
+#ifndef VERSION_2001
     addiu $v0, $s0, 0x70
     lwc1 $f20, 0x0($v0)
+#else
+    lwc1 $f20, 0x70($s0)
+#endif
     lwc1 $f8, 0x0($s1)
+#ifndef VERSION_2001
     lwc1 $f9, 0x4($v0)
+#else
+    lwc1 $f9, 0x74($s0)
+#endif
     sub.s $f20, $f20, $f8
     lwc1 $f10, 0x4($s1)
     mula.s $f20, $f20
+#ifndef VERSION_2001
     lwc1 $f20, 0x8($v0)
+#else
+    lwc1 $f20, 0x78($s0)
+#endif
     lwc1 $f8, 0x8($s1)
     sub.s $f9, $f9, $f10
     sub.s $f20, $f20, $f8
     madda.s $f9, $f9
     madd.s $f20, $f20, $f20
     .word 0x46140504 /* c1 0x140504 */
+#ifdef VERSION_2001
+    nop
+    nop
+#endif
     mov.s $f12, $f0
     jal shSinF
     nop

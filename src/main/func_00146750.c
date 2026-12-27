@@ -1,4 +1,5 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 extern char D_010F6D50[];
 void shScreenClipF(void);
 asm void func_00146750(void) {
@@ -8,14 +9,28 @@ asm void func_00146750(void) {
     paddub $s0, $a0, $zero
     lw $v0, 0x20($a0)
     addiu $v0, $v0, 0x20
+#ifndef VERSION_2001
     addiu $a0, $sp, 0x20
+#else
+    addiu $v1, $sp, 0x20
+#endif
     lqc2 $vf4, 0x0($v0)
     vmove.w $vf4, $vf0
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($a0)
     lw $v0, 0x20($s0)
     addiu $v1, $v0, 0x20
+#else
+    sqc2 $vf4, 0x0($v1)
+    lw $v0, 0x20($a0)
+    addiu $a0, $v0, 0x20
+#endif
     la $v0, D_010F6D50
+#ifndef VERSION_2001
     lqc2 $vf4, 0x0($v1)
+#else
+    lqc2 $vf4, 0x0($a0)
+#endif
     lqc2 $vf5, 0x0($v0)
     lqc2 $vf6, 0x10($v0)
     vmulax.xyzw $ACC, $vf5, $vf4x
@@ -28,8 +43,15 @@ asm void func_00146750(void) {
     vwaitq
     vmulq.xyz $vf4, $vf4, $Q
     cfc2.ni $t7, $vi22
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($a0)
+#else
+    sqc2 $vf4, 0x0($v1)
+#endif
     mtc1 $t7, $f0
+#ifdef VERSION_2001
+    paddub $a0, $v1, $zero
+#endif
     jal shScreenClipF
     nop
     .word 0x1040002E /* beqz $v0, .L00146888 */

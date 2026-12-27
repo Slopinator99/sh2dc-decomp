@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCheckHitEyeVectorCharacter (src/Collision/cl_main.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_004C68C0[];
@@ -77,9 +78,15 @@ asm void clCheckHitEyeVectorCharacter(void) {
     swc1 $f1, 0x0($s3)
     addiu $v1, $zero, 0x3
     sw $v1, 0x0($s6)
+#ifndef VERSION_2001
     addiu $v1, $s6, 0x20
+#endif
     lq $t7, 0x0($a0)
+#ifndef VERSION_2001
     sq $t7, 0x0($v1)
+#else
+    sq $t7, 0x20($s6)
+#endif
     sll $v1, $s1, 3
     subu $v1, $v1, $s1
     sll $a0, $v1, 10
@@ -91,6 +98,9 @@ asm void clCheckHitEyeVectorCharacter(void) {
     addu $v1, $v1, $a0
     lw $v1, 0x0($v1)
     sw $v1, 0x10($s6)
+#ifdef VERSION_2001
+    nop
+#endif
     addiu $s0, $s0, 0x1
     nop
     sll $a0, $s1, 2

@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -12,4 +13,10 @@ typedef struct { s32 src, dest, size, attr; } Dma;
 Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
 extern s32 D_01F1FB80[];
 struct Ent { int a, b, c, d; }; extern struct Ent D_01F20CC0[]; extern int D_003B1240, D_003B1248; struct Ent *func_002AC930(void);
-int func_002AE9B0(int x) { struct Ent *e; int r; func_002ACE38(9); if (D_003B1240 == 0) func_002ACF38(); func_002ACE68(); e = func_002AC930(); if (e == 0) return -19; r = func_002AE268(x, 9); if (r < 0) { func_002A9060(D_003B1248); e->b = 0; func_002A9040(D_003B1248); return r; } { func_002A9060(D_003B1248); e->a = r; r = e - D_01F20CC0; func_002A9040(D_003B1248); return r; } return r; }
+int func_002AE9B0(int x) { struct Ent *e; int r; 
+#ifndef VERSION_2001
+func_002ACE38(9);
+if (D_003B1240 == 0) func_002ACF38();
+func_002ACE68();
+#endif
+e = func_002AC930(); if (e == 0) return -19; r = func_002AE268(x, 9); if (r < 0) { func_002A9060(D_003B1248); e->b = 0; func_002A9040(D_003B1248); return r; } { func_002A9060(D_003B1248); e->a = r; r = e - D_01F20CC0; func_002A9040(D_003B1248); return r; } return r; }

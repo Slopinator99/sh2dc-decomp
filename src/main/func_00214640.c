@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void clCheckHitEyesOnlyFloorCeil(void);
 void shRotMatrixY(void);
@@ -254,11 +255,13 @@ asm void func_00214640(void) {
     add.s $f0, $f0, $f20
     swc1 $f0, 0x44($v0)
     addiu $a0, $sp, 0x50
+#ifndef VERSION_2001
     addiu $v0, $v0, 0x40
-    lq $t7, 0x0($v0)
+#endif
+    lq $t7, V2001(0x0, 0x40)($v0)
     sq $t7, 0x0($a0)
     addiu $v1, $sp, 0x60
-    lq $t7, 0x0($v0)
+    lq $t7, V2001(0x0, 0x40)($v0)
     sq $t7, 0x0($v1)
     lwc1 $f1, 0x64($sp)
     lui $v0, (0x42C80000 >> 16)
@@ -269,6 +272,9 @@ asm void func_00214640(void) {
     jal efRainDropDrawLINE
     nop
     addiu $s0, $s0, 0x1
+#ifdef VERSION_2001
+    nop
+#endif
     slti $v0, $s0, 0xF
     .word 0x1440FFE9 /* bnez $v0, .L002149DC */
     nop

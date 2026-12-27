@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* fogSetWall (src/Fog/fog.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_005A4590[];
@@ -65,6 +66,9 @@ asm void fogSetWall(void) {
     addiu $v1, $sp, 0x30
     lui $v0, (0x3E800000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($v1)
     qmtc2.ni $t7, $vf5

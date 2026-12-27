@@ -71,10 +71,14 @@ void func_00157340(s8 *dp) {
         func_00157EF0(dp, func_00157B30(dp));
         func_00145440(dp);
         M2C_FIELD(dp, f32 *, 0x60) *= 0.5f;
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        a = 150.0f; c = 400.0f; d = 600.0f; b = 500.0f;
+#else
         b = 500.0f;
         c = 400.0f;
         a = 150.0f;
         d = 600.0f;
+#endif
         func_00145540(dp, a, b, c, d);
         B(3) += 1;
     }
@@ -85,10 +89,14 @@ void func_00157340(s8 *dp) {
     }
     if (M2C_FIELD(dp, s32 *, 0x14) == -1) {
         M2C_FIELD(SC, f32 *, 0x24) = -1640.0f;
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        a = 150.0f; b = 775.0f; d = 600.0f; c = 500.0f;
+#else
         b = V2001(710.0f, 725.0f);
         d = 600.0f;
         a = 150.0f;
         c = 500.0f;
+#endif
         func_00145540(dp, a, b, c, d);
         if (func_00145410(dp) != 0) {
             func_001459D0(dp);

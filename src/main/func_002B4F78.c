@@ -1,3 +1,4 @@
+#include "version.h"
 asm void func_002B4F78(void) {
     pnor $t9, $zero, $zero
     psrlh $t9, $t9, 15
@@ -32,8 +33,15 @@ asm void func_002B4F78(void) {
     lq $t7, 0x10($t6)
     paddh $v0, $v0, $t2
     paddh $v1, $v1, $t7
+#ifndef VERSION_2001
     paddh $t2, $v0, $t9
     psrlh $v0, $t2, 1
+#else
+    .word 0x70405188 /* pcgth a6,v0,zero */
+    .word 0x700A53F6 /* psrlh a6,a6,0xf */
+    .word 0x704A5108 /* paddh a6,v0,a6 */
+    .word 0x700A1076 /* psrlh v0,a6,0x1 */
+#endif
     pcgth $t2, $v1, $zero
     psrlh $t2, $t2, 15
     paddh $t2, $v1, $t2
@@ -42,13 +50,13 @@ asm void func_002B4F78(void) {
     sq $v1, 0x10($t6)
     addu $a1, $a1, $t1
     addu $a2, $a2, $t1
-    .word 0x1CE0FFDF /* bgtz $a3, .L002B4FA4 */
+    .word V2001(0x1CE0FFDF, 0x1CE0FFDD) /* bgtz $a3, .L002B4FA4 */
     addu $t6, $t6, $t0
     addiu $a1, $a1, 0x80
     addiu $a2, $a2, 0x80
     lw $a3, 0xC($a0)
     and $t4, $t3, $a3
-    .word 0x1580FFD9 /* bnez $t4, .L002B4FA4 */
+    .word V2001(0x1580FFD9, 0x1580FFD7) /* bnez $t4, .L002B4FA4 */
     daddu $t3, $zero, $zero
     jr $ra
     nop

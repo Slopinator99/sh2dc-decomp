@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enEDBSetGunFire (src/Enemy/en_edb.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void EFCTSetGunFireEddie(void);
@@ -27,6 +28,9 @@ asm void enEDBSetGunFire(void) {
     sqc2 $vf4, 0x0($a0)
     lui $v0, (0x3F000000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($a0)
     qmtc2.ni $t7, $vf5

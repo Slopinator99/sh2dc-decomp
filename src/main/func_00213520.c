@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -88,6 +89,7 @@ s32 func_00213520(Enemy *arg0) {
         q = e->other;
         if (q != NULL) {
             asm {
+#ifndef VERSION_2001
                 lw v0, 32(q)
                 .word 0x24430020
                 lw v0, 32(e)
@@ -96,11 +98,23 @@ s32 func_00213520(Enemy *arg0) {
                 .word 0xC4680000
                 lwc1 f9, 8(v0)
                 .word 0xC46A0008
+#else
+                lw v1, 32(q)
+                lw v0, 32(e)
+                lwc1 r, 32(v0)
+                lwc1 f8, 32(v1)
+                lwc1 f9, 40(v0)
+                lwc1 f10, 40(v1)
+#endif
                 sub.s r, r, f8
                 sub.s f9, f9, f10
                 mula.s r, r
                 madd.s r, f9, f9
                 .word 0x46020084
+#ifdef VERSION_2001
+                nop
+                nop
+#endif
             }
             if (!(r > 1100.0f)) {
                 goto skip;

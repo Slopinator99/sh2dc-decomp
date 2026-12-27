@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enSCUCtrlAmbush (src/Enemy/en_scu.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enAddHP(void);
@@ -34,7 +35,7 @@ asm void enSCUCtrlAmbush(void) {
     nop
     lb $v1, 0x3($s1)
     addiu $v0, $zero, 0x3
-    .word 0x106200B7 /* beq $v1, $v0, .L00166C34 */
+    .word V2001(0x106200B7, 0x106200B5) /* beq $v1, $v0, .L00166C34 */
     nop
     addiu $v0, $zero, 0x2
     .word 0x10620015 /* beq $v1, $v0, .L001669B8 */
@@ -44,7 +45,7 @@ asm void enSCUCtrlAmbush(void) {
     nop
     .word 0x10600003 /* beqz $v1, .L00166984 */
     nop
-    .word 0x1000010C /* b .L00166DB0 */
+    .word V2001(0x1000010C, 0x1000010B) /* b .L00166DB0 */
     nop
     paddub $a0, $s1, $zero
     jal func_001697E0
@@ -57,7 +58,7 @@ asm void enSCUCtrlAmbush(void) {
     lb $v0, 0x3($s1)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s1)
-    .word 0x100000FF /* b .L00166DB0 */
+    .word V2001(0x100000FF, 0x100000FE) /* b .L00166DB0 */
     nop
     lwc1 $f0, 0x10($s0)
     swc1 $f0, 0x30($sp)
@@ -168,12 +169,20 @@ asm void enSCUCtrlAmbush(void) {
     negu $v0, $v0
     sh $v0, 0xC($s1)
     lw $v0, 0x20($s1)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $sp, 0x30
     lwc1 $f1, 0x0($v0)
     lwc1 $f8, 0x0($v1)
     lwc1 $f9, 0x8($v0)
     lwc1 $f10, 0x8($v1)
+#else
+    addiu $v1, $sp, 0x30
+    lwc1 $f1, 0x0($v1)
+    lwc1 $f8, 0x20($v0)
+    lwc1 $f9, 0x8($v1)
+    lwc1 $f10, 0x28($v0)
+#endif
     sub.s $f1, $f1, $f8
     sub.s $f9, $f9, $f10
     mula.s $f1, $f1
@@ -184,19 +193,33 @@ asm void enSCUCtrlAmbush(void) {
     nop
     c.lt.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45000015 /* bc1f .L00166C04 */
+#else
+    .word 0x45000014 /* bc1f 0x2ec */
+#endif
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x2
     jal func_001697E0
     nop
     lw $v0, 0x20($s1)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $sp, 0x30
     lq $t7, 0x0($v0)
     sd $t7, 0x0($v1)
+#else
+    addiu $v1, $sp, 0x30
+    lq $t7, 0x0($v1)
+    sd $t7, 0x20($v0)
+#endif
     pcpyud $t7, $t7, $zero
+#ifndef VERSION_2001
     sw $t7, 0x8($v1)
+#else
+    sw $t7, 0x28($v0)
+#endif
     lw $v0, 0x20($s1)
     addiu $a0, $s1, 0x24
     lwc1 $f12, 0x34($v0)
@@ -204,7 +227,7 @@ asm void enSCUCtrlAmbush(void) {
     nop
     addiu $v0, $zero, 0x3
     sb $v0, 0x3($s1)
-    .word 0x1000006C /* b .L00166DB0 */
+    .word V2001(0x1000006C, 0x1000006D) /* b .L00166DB0 */
     nop
     lui $v0, (0x449C4000 >> 16)
     ori $v0, $v0, (0x449C4000 & 0xFFFF)
@@ -212,11 +235,15 @@ asm void enSCUCtrlAmbush(void) {
     nop
     c.le.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x45010064 /* bc1t .L00166DB0 */
+#else
+    .word 0x45010065 /* bc1t 0x49c */
+#endif
     nop
     sb $zero, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x10000060 /* b .L00166DB0 */
+    .word V2001(0x10000060, 0x10000061) /* b .L00166DB0 */
     nop
     paddub $a0, $s1, $zero
     jal enGetPlayerDirection
@@ -250,21 +277,34 @@ asm void enSCUCtrlAmbush(void) {
     lui $v1, (0x3CA3D70A >> 16)
     ori $v1, $v1, (0x3CA3D70A & 0xFFFF)
     mtc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($v0)
     qmtc2.ni $t7, $vf5
     vmulx.xyzw $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($a0)
     lwc1 $f0, 0x30($sp)
+#ifndef VERSION_2001
     nop
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     dsll32 $v1, $v1, 16
     dsra32 $v1, $v1, 16
     lwc1 $f0, 0x38($sp)
+#ifndef VERSION_2001
     nop
+#endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $a0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     dsll32 $a0, $a0, 16
     dsra32 $a0, $a0, 16
     mtc1 $v1, $f0
@@ -295,7 +335,7 @@ asm void enSCUCtrlAmbush(void) {
     nop
     sb $zero, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x1000002B /* b .L00166E18 */
+    .word V2001(0x1000002B, 0x1000002C) /* b .L00166E18 */
     nop
     lw $v1, 0x14($s1)
     addiu $v0, $zero, -1
@@ -328,17 +368,20 @@ asm void enSCUCtrlAmbush(void) {
     addiu $v1, $zero, 0x7
     sb $v1, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word 0x1000000A /* b .L00166E18 */
+    .word V2001(0x1000000A, 0x1000000B) /* b .L00166E18 */
     nop
-    .word 0x10400008 /* beqz $v0, .L00166E18 */
+    .word V2001(0x10400008, 0x10400009) /* beqz $v0, .L00166E18 */
     nop
     lb $v1, 0x3($s1)
     slti $at, $v1, 0x3
-    .word 0x10200004 /* beqz $at, .L00166E18 */
+    .word V2001(0x10200004, 0x10200005) /* beqz $at, .L00166E18 */
     nop
     addiu $v1, $zero, 0x2
     sb $v1, 0x2($s1)
     sb $zero, 0x3($s1)
+#ifdef VERSION_2001
+    nop
+#endif
     lq $ra, 0x20($sp)
     lq $s1, 0x10($sp)
     lq $s0, 0x0($sp)

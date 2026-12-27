@@ -1,3 +1,4 @@
+#include "version.h"
 extern char D_002B5400[];
 asm void func_002B5358(void) {
     addiu $t4, $zero, 0x18

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* Shadow-enable check per stage/room (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
     char pad00[0x10];
@@ -97,7 +98,9 @@ int func_00275D70(ShChara *c, int stage, int room) {
             break;
         }
         break;
+#ifndef VERSION_2001
     case 16:
+#endif
         switch (room) {
         case 0x4D:
             if (c->x24 < -10.0f) {

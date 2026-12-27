@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -24,4 +25,8 @@ extern s32 D_003B124C, D_003B11C0[], D_01F20880[], D_01F20890[]; s32 func_002AD1
 #define FCHK if (!f || !f->x4) { func_002ACE68(); return -9; }
 void func_002AB8C0(void *, s32);
 typedef struct { Hd h; s32 xC, x10; u8 d[0x400]; s32 x414, x418, x41C; } Pk; extern Pk D_01F1FC00;
-s32 func_002AE088(s32 fd, s32 a, void *b, u32 n, s32 c, u32 m) { VARS Fl *f = func_002AC9B8(fd); func_002ACE38(26); INIT if (!f || !f->x4) { func_002ACE68(); return -9; } if (n > 0x400 || m > 0x400) { func_002ACE68(); return -22; } if (!b) p->x41C = 0; else func_002984B8(p->d, b, n); p->xC = f->x0; p->x10 = a; p->x41C = n; SEMA p->h.sem = sem; p->h.res = &ret; p->h.n = 4; p->x414 = c; p->x418 = m; func_002AB8C0(&D_01F1FC00, 0x420); if CALL(26, 0x420) FAIL(func_002A9030, -11) END(-11) return ret; }
+s32 func_002AE088(s32 fd, s32 a, void *b, u32 n, s32 c, u32 m) { VARS Fl *f = func_002AC9B8(fd); func_002ACE38(26); INIT if (!f || !f->x4) { func_002ACE68(); return -9; } if (n > 0x400 || m > 0x400) { 
+#ifndef VERSION_2001
+func_002ACE68();
+#endif
+return -22; } if (!b) p->x41C = 0; else func_002984B8(p->d, b, n); p->xC = f->x0; p->x10 = a; p->x41C = n; SEMA p->h.sem = sem; p->h.res = &ret; p->h.n = 4; p->x414 = c; p->x418 = m; func_002AB8C0(&D_01F1FC00, 0x420); if CALL(26, 0x420) FAIL(func_002A9030, -11) END(-11) return ret; }

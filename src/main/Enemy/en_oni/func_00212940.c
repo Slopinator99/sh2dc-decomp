@@ -1,4 +1,5 @@
 /* enONICtrlSuicide (src/Enemy/en_oni.c, beta debug symbols, align) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003745C0[];
 extern char D_003745CC[];
@@ -61,7 +62,7 @@ asm void enONICtrlSuicide(void) {
     .word 0x10000044 /* b .L00212AF8 */
     nop
     paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x37
+    addiu $a1, $zero, V2001(0x37, 0x31)
     jal enAttackCheck
     nop
     jal enONIGetRotSpeed
@@ -75,7 +76,7 @@ asm void enONICtrlSuicide(void) {
     .word 0x14830002 /* bne $a0, $v1, .L00212A28 */
     nop
     sb $zero, 0x3($s0)
-    .word 0x100000BB /* b .L00212D18 */
+    .word V2001(0x100000BB, 0x100000BA) /* b .L00212D18 */
     nop
     lb $v0, 0xC0($s0)
     sll $v1, $v0, 4
@@ -123,18 +124,22 @@ asm void enONICtrlSuicide(void) {
     ori $v1, $v1, 0x8
     .word 0x3C010113 /* lui $at, %hi(D_011377EC) */
     .word 0xAC2377EC /* sw $v1, %lo(D_011377EC)($at) */
-    .word 0x10000089 /* b .L00212D18 */
+    .word V2001(0x10000089, 0x10000088) /* b .L00212D18 */
     nop
+#ifndef VERSION_2001
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
+#else
+    lw $a0, 0x20($s0)
+#endif
     lb $v0, 0xC0($s0)
     sll $v1, $v0, 4
     la $v0, D_003745C0
     addu $v0, $v0, $v1
     lwc1 $f1, 0x0($v0)
-    lwc1 $f8, 0x0($a0)
+    lwc1 $f8, V2001(0x0, 0x20)($a0)
     lwc1 $f9, 0x8($v0)
-    lwc1 $f10, 0x8($a0)
+    lwc1 $f10, V2001(0x8, 0x28)($a0)
     sub.s $f1, $f1, $f8
     sub.s $f9, $f9, $f10
     mula.s $f1, $f1
@@ -155,22 +160,31 @@ asm void enONICtrlSuicide(void) {
     sb $v1, 0x3($s0)
     .word 0x1000006A /* b .L00212D18 */
     nop
+#ifndef VERSION_2001
     lw $v1, 0xC8($s0)
     lw $v0, 0x20($v1)
     addiu $a0, $v0, 0x20
     lb $v0, 0xC0($v1)
+#else
+    lw $v0, 0xC8($s0)
+    lw $a0, 0x20($v0)
+    lb $v0, 0xC0($v0)
+#endif
     sll $v1, $v0, 4
     la $v0, D_003745C0
     addu $v0, $v0, $v1
     lwc1 $f2, 0x0($v0)
-    lwc1 $f8, 0x0($a0)
+    lwc1 $f8, V2001(0x0, 0x20)($a0)
     lwc1 $f9, 0x8($v0)
-    lwc1 $f10, 0x8($a0)
+    lwc1 $f10, V2001(0x8, 0x28)($a0)
     sub.s $f2, $f2, $f8
     sub.s $f9, $f9, $f10
     mula.s $f2, $f2
     madd.s $f2, $f9, $f9
     .word 0x46020084 /* c1 0x20084 */
+#ifdef VERSION_2001
+    nop
+#endif
     add.s $f0, $f0, $f2
     c.le.s $f1, $f0
     nop

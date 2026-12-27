@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enIKETrans (src/Enemy/en_common.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enGetSkeletonVector(void);
@@ -11,13 +12,17 @@ asm void enIKETrans(void) {
     sq $s1, 0x10($sp)
     sq $s0, 0x0($sp)
     paddub $s0, $a0, $zero
-    .word 0x12000051 /* beqz $s0, .L0014811C */
+    .word V2001(0x12000051, 0x1200004F) /* beqz $s0, .L0014811C */
     nop
     lw $v0, 0x20($s0)
+#ifndef VERSION_2001
     addiu $v1, $v0, 0x20
     addiu $v0, $v0, 0xE0
     lq $t7, 0x0($v1)
-    sq $t7, 0x0($v0)
+#else
+    lq $t7, 0x20($v0)
+#endif
+    sq $t7, V2001(0x0, 0xE0)($v0)
     lb $v1, 0x2($s0)
     .word 0x10600008 /* beqz $v1, .L00148018 */
     nop
@@ -36,9 +41,16 @@ asm void enIKETrans(void) {
     .word 0x1000003B /* b .L0014811C */
     nop
     addiu $v0, $sp, 0x30
+#ifndef VERSION_2001
     addiu $a0, $s0, 0xC0
     lq $t7, 0x0($a0)
+#else
+    lq $t7, 0xC0($s0)
+#endif
     sq $t7, 0x0($v0)
+#ifdef VERSION_2001
+    addiu $a0, $s0, 0xC0
+#endif
     paddub $a1, $s0, $zero
     addiu $a2, $zero, 0xC
     jal enGetSkeletonVector

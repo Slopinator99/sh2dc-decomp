@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* clCheckColumn2WallHit (src/Collision/cl_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void clCalcPlaneEquation(void);
@@ -39,7 +40,11 @@ asm void clCheckColumn2WallHit(void) {
     nop
     c.lt.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4501007D /* bc1t .L00137AB4 */
+#else
+    .word 0x4501007A /* bc1t 0x278 */
+#endif
     nop
     addiu $a1, $s1, 0x10
     addiu $a2, $s1, 0x30
@@ -48,8 +53,9 @@ asm void clCheckColumn2WallHit(void) {
     jal clCheckSubWallToColumn
     nop
     addiu $v1, $zero, 0x1
-    .word 0x14430074 /* bne $v0, $v1, .L00137AB4 */
+    .word V2001(0x14430074, 0x14430071) /* bne $v0, $v1, .L00137AB4 */
     nop
+#ifndef VERSION_2001
     addiu $a0, $sp, 0xB0
     addiu $v1, $s1, 0x10
     lq $t7, 0x0($v1)
@@ -61,37 +67,88 @@ asm void clCheckColumn2WallHit(void) {
     addiu $v1, $sp, 0xA0
     lqc2 $vf4, 0x0($a0)
     lqc2 $vf5, 0x0($a1)
+#else
+    addiu $v1, $sp, 0xB0
+    lq $t7, 0x10($s1)
+    sq $t7, 0x0($v1)
+    addiu $a0, $sp, 0xC0
+    lq $t7, 0x30($s1)
+    sq $t7, 0x0($a0)
+    addiu $a1, $sp, 0xA0
+    lqc2 $vf4, 0x0($v1)
+    lqc2 $vf5, 0x0($a0)
+#endif
     vsub.xyzw $vf4, $vf4, $vf5
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($v1)
+#else
+    sqc2 $vf4, 0x0($a1)
+#endif
     sw $zero, 0xA4($sp)
     sw $zero, 0x94($sp)
     addiu $a2, $sp, 0x90
+#ifndef VERSION_2001
     lwc1 $f1, 0x0($v1)
+#else
+    lwc1 $f1, 0x0($a1)
+#endif
     lwc1 $f8, 0x0($a2)
+#ifndef VERSION_2001
     lwc1 $f9, 0x4($v1)
+#else
+    lwc1 $f9, 0x4($a1)
+#endif
     lwc1 $f10, 0x4($a2)
     mula.s $f1, $f8
+#ifndef VERSION_2001
     lwc1 $f1, 0x8($v1)
+#else
+    lwc1 $f1, 0x8($a1)
+#endif
     lwc1 $f8, 0x8($a2)
     madda.s $f9, $f10
     madd.s $f1, $f1, $f8
+#ifndef VERSION_2001
     lqc2 $vf4, 0x0($a1)
     lqc2 $vf5, 0x0($a0)
+#else
+    lqc2 $vf4, 0x0($a0)
+    lqc2 $vf5, 0x0($v1)
+#endif
     vsub.xyzw $vf4, $vf4, $vf5
+#ifndef VERSION_2001
     sqc2 $vf4, 0x0($v1)
     addiu $a1, $s0, 0x10
     lqc2 $vf4, 0x0($a1)
     lqc2 $vf5, 0x0($a0)
+#else
+    sqc2 $vf4, 0x0($a1)
+    addiu $a0, $s0, 0x10
+    lqc2 $vf4, 0x0($a0)
+    lqc2 $vf5, 0x0($v1)
+#endif
     vsub.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a2)
     sw $zero, 0xA4($sp)
     sw $zero, 0x94($sp)
+#ifndef VERSION_2001
     lwc1 $f2, 0x0($v1)
+#else
+    lwc1 $f2, 0x0($a1)
+#endif
     lwc1 $f8, 0x0($a2)
+#ifndef VERSION_2001
     lwc1 $f9, 0x4($v1)
+#else
+    lwc1 $f9, 0x4($a1)
+#endif
     lwc1 $f10, 0x4($a2)
     mula.s $f2, $f8
+#ifndef VERSION_2001
     lwc1 $f2, 0x8($v1)
+#else
+    lwc1 $f2, 0x8($a1)
+#endif
     lwc1 $f8, 0x8($a2)
     madda.s $f9, $f10
     madd.s $f2, $f2, $f8
@@ -161,10 +218,18 @@ asm void clCheckColumn2WallHit(void) {
     addiu $v1, $zero, 0x1
     sw $v1, 0x0($s2)
     sw $s1, 0x30($s2)
+#ifndef VERSION_2001
     addiu $a0, $s2, 0x20
     addiu $v1, $sp, 0x60
+#else
+    addiu $v1, $sp, 0x60
+#endif
     lq $t7, 0x0($v1)
+#ifndef VERSION_2001
     sq $t7, 0x0($a0)
+#else
+    sq $t7, 0x20($s2)
+#endif
     lq $ra, 0x30($sp)
     lq $s2, 0x20($sp)
     lq $s1, 0x10($sp)

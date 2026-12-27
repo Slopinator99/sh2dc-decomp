@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcMixSelfViewEffectToWatchTgtPos (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shAngleRegulate(void);
@@ -43,6 +44,9 @@ asm void vcMixSelfViewEffectToWatchTgtPos(void) {
     mula.s $f12, $f12
     madd.s $f12, $f8, $f8
     .word 0x460C0304 /* c1 0xC0304 */
+#ifdef VERSION_2001
+    nop
+#endif
     lwc1 $f0, 0x84($sp)
     neg.s $f13, $f0
     jal shAtan2

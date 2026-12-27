@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* vcRenewalCamData (src/view/vc_main.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shAtanV(void);
@@ -16,7 +17,7 @@ asm void vcRenewalCamData(void) {
     paddub $s0, $a1, $zero
     lhu $v0, 0x8($a0)
     andi $v0, $v0, 0x4
-    .word 0x10400011 /* beqz $v0, .L001A38EC */
+    .word V2001(0x10400011, 0x1040000F) /* beqz $v0, .L001A38EC */
     nop
     lwc1 $f1, 0x68($s1)
     lwc1 $f0, 0x78($s1)
@@ -27,12 +28,17 @@ asm void vcRenewalCamData(void) {
     jal shAtan2
     nop
     swc1 $f0, 0x80($s1)
+#ifndef VERSION_2001
     addiu $a0, $s1, 0x70
     addiu $v1, $s1, 0x60
     lq $t7, 0x0($v1)
     sq $t7, 0x0($a0)
+#else
+    lq $t7, 0x60($s1)
+    sq $t7, 0x70($s1)
+#endif
     sq $zero, 0x90($s1)
-    .word 0x10000045 /* b .L001A39FC */
+    .word V2001(0x10000045, 0x10000043) /* b .L001A39FC */
     nop
     lui $v0, (0x3ECCCCCD >> 16)
     ori $v0, $v0, (0x3ECCCCCD & 0xFFFF)
@@ -41,12 +47,21 @@ asm void vcRenewalCamData(void) {
     mul.s $f15, $f1, $f0
     lwc1 $f20, 0x4($s0)
     addiu $a1, $sp, 0x40
+#ifndef VERSION_2001
     addiu $v0, $s1, 0x70
     lq $t7, 0x0($v0)
+#else
+    lq $t7, 0x70($s1)
+#endif
     sq $t7, 0x0($a1)
+#ifndef VERSION_2001
     addiu $a2, $sp, 0x50
     addiu $v0, $s1, 0x60
     lq $t7, 0x0($v0)
+#else
+    addiu $a2, $sp, 0x50
+    lq $t7, 0x60($s1)
+#endif
     sq $t7, 0x0($a2)
     lui $v0, (0x43FA0000 >> 16)
     mtc1 $v0, $f1

@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enINSCheckWall (src/Enemy/en_insect.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void clCheckHitEyesOnlyWall(void);
@@ -38,14 +39,24 @@ asm void enINSCheckWall(void) {
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x1
-    .word 0x1483003C /* bne $a0, $v1, .L00270BCC */
+    .word V2001(0x1483003C, 0x1483003B) /* bne $a0, $v1, .L00270BCC */
     nop
     addiu $v1, $sp, 0x30
+#ifndef VERSION_2001
     addiu $a0, $s0, 0x10
+#endif
     lwc1 $f0, 0x0($v1)
+#ifndef VERSION_2001
     lwc1 $f8, 0x0($a0)
+#else
+    lwc1 $f8, 0x10($s0)
+#endif
     lwc1 $f9, 0x8($v1)
+#ifndef VERSION_2001
     lwc1 $f10, 0x8($a0)
+#else
+    lwc1 $f10, 0x18($s0)
+#endif
     sub.s $f0, $f0, $f8
     sub.s $f9, $f9, $f10
     mula.s $f0, $f0
@@ -78,7 +89,12 @@ asm void enINSCheckWall(void) {
     vmulx.xyzw $vf4, $vf4, $vf5x
     sqc2 $vf4, 0x0($v1)
     addiu $a2, $sp, 0x60
+#ifndef VERSION_2001
     lqc2 $vf4, 0x0($a0)
+#else
+    addiu $v0, $s0, 0x10
+    lqc2 $vf4, 0x0($v0)
+#endif
     lqc2 $vf5, 0x0($v1)
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($a2)
@@ -89,15 +105,25 @@ asm void enINSCheckWall(void) {
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x1
-    .word 0x10830009 /* beq $a0, $v1, .L00270BCC */
+    .word V2001(0x10830009, 0x10830008) /* beq $a0, $v1, .L00270BCC */
     nop
     lw $v1, 0x20($s1)
+#ifndef VERSION_2001
     addiu $a0, $v1, 0x20
     addiu $v1, $sp, 0x60
     lq $t7, 0x0($v1)
     sd $t7, 0x0($a0)
+#else
+    addiu $a0, $sp, 0x60
+    lq $t7, 0x0($a0)
+    sd $t7, 0x20($v1)
+#endif
     pcpyud $t7, $t7, $zero
+#ifndef VERSION_2001
     sw $t7, 0x8($a0)
+#else
+    sw $t7, 0x28($v1)
+#endif
     sq $zero, 0x40($s1)
     lq $ra, 0x20($sp)
     lq $s1, 0x10($sp)

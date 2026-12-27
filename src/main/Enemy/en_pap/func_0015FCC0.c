@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enPAPCtrlAttack (src/Enemy/en_pap.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckDamage(void);
@@ -47,13 +48,13 @@ asm void enPAPCtrlAttack(void) {
     nop
     lb $v1, 0x3($s0)
     addiu $v0, $zero, 0x4
-    .word 0x106200DA /* beq $v1, $v0, .L00160090 */
+    .word V2001(0x106200DA, 0x106200DB) /* beq $v1, $v0, .L00160090 */
     nop
     addiu $v0, $zero, 0x3
-    .word 0x106200D0 /* beq $v1, $v0, .L00160074 */
+    .word V2001(0x106200D0, 0x106200D1) /* beq $v1, $v0, .L00160074 */
     nop
     addiu $v0, $zero, 0x2
-    .word 0x106200B4 /* beq $v1, $v0, .L00160010 */
+    .word V2001(0x106200B4, 0x106200B5) /* beq $v1, $v0, .L00160010 */
     nop
     addiu $v0, $zero, 0x1
     .word 0x10620038 /* beq $v1, $v0, .L0015FE2C */
@@ -114,7 +115,7 @@ asm void enPAPCtrlAttack(void) {
     .word 0x100000BE /* b .L00160120 */
     nop
     paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x3F
+    addiu $a1, $zero, V2001(0x3F, 0x39)
     jal enAttackCheck
     nop
     paddub $a0, $s0, $zero
@@ -135,7 +136,7 @@ asm void enPAPCtrlAttack(void) {
     swc1 $f0, 0x34($v0)
     jal enCheckHuggedPlayer
     nop
-    .word 0x1040002F /* beqz $v0, .L0015FF44 */
+    .word V2001(0x1040002F, 0x10400030) /* beqz $v0, .L0015FF44 */
     nop
     lw $v0, 0x10($s0)
     ori $v0, $v0, 0x8
@@ -168,6 +169,9 @@ asm void enPAPCtrlAttack(void) {
     addiu $a0, $s0, 0x40
     lui $v0, (0x40800000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($v1)
     qmtc2.ni $t7, $vf5
@@ -185,7 +189,7 @@ asm void enPAPCtrlAttack(void) {
     nop
     lw $v1, 0x14($s0)
     addiu $v0, $zero, -1
-    .word 0x14620074 /* bne $v1, $v0, .L00160120 */
+    .word V2001(0x14620074, 0x14620073) /* bne $v1, $v0, .L00160120 */
     nop
     lw $v0, 0x10($s0)
     ori $v0, $v0, 0x8000
@@ -232,15 +236,15 @@ asm void enPAPCtrlAttack(void) {
     ori $v0, $v0, (0xFFFF7FFF & 0xFFFF)
     and $v0, $v1, $v0
     sw $v0, 0x10($s0)
-    .word 0x10000045 /* b .L00160120 */
+    .word V2001(0x10000045, 0x10000044) /* b .L00160120 */
     nop
     paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x40
+    addiu $a1, $zero, V2001(0x40, 0x3A)
     jal enAttackCheckHug
     nop
     jal enCheckHuggedPlayer
     nop
-    .word 0x1440003D /* bnez $v0, .L00160120 */
+    .word V2001(0x1440003D, 0x1440003C) /* bnez $v0, .L00160120 */
     nop
     lb $v1, 0x9($s0)
     addiu $v0, $zero, 0x3
@@ -257,19 +261,30 @@ asm void enPAPCtrlAttack(void) {
     lb $v0, 0x3($s0)
     addiu $v0, $v0, 0x1
     sb $v0, 0x3($s0)
-    .word 0x1000002C /* b .L00160120 */
+    .word V2001(0x1000002C, 0x1000002B) /* b .L00160120 */
     nop
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    lw $v1, 0x20($s0)
+#endif
     lui $v0, (0xC3FA0000 >> 16)
     mtc1 $v0, $f13
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#else
     lw $v0, 0x20($s0)
+#endif
     addiu $a0, $s0, 0x40
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    lwc1 $f12, 0x34($v1)
+#else
     lwc1 $f12, 0x34($v0)
+#endif
     jal shSinCosV_Scale
     nop
     lw $v1, 0x14($s0)
     addiu $v0, $zero, -1
-    .word 0x14620021 /* bne $v1, $v0, .L00160120 */
+    .word V2001(0x14620021, 0x14620020) /* bne $v1, $v0, .L00160120 */
     nop
+#ifndef VERSION_2001
     lui $v0, (0x43C80000 >> 16)
     mtc1 $v0, $f12
     lui $v0, (0x44228000 >> 16)
@@ -278,6 +293,25 @@ asm void enPAPCtrlAttack(void) {
     lui $v0, (0x44160000 >> 16)
     mtc1 $v0, $f14
     mov.s $f15, $f13
+#elif defined(VERSION_PAL)
+    lui $v0, 0x4422
+    ori $v0, $v0, 0x8000
+    mtc1 $v0, $f13
+    lui $v0, 0x43C8
+    mtc1 $v0, $f12
+    lui $v0, (0x44160000 >> 16)
+    mtc1 $v0, $f14
+    mov.s $f15, $f13
+#else
+    lui $v0, 0x4416
+    mtc1 $v0, $f14
+    lui $v0, (0x44228000 >> 16)
+    ori $v0, $v0, (0x44228000 & 0xFFFF)
+    mtc1 $v0, $f15
+    lui $v0, 0x43C8
+    mtc1 $v0, $f12
+    .word 0x46007B46 /* mov.s $f13,$f15 */
+#endif
     paddub $a0, $s0, $zero
     jal enSetNewSize
     nop
@@ -296,12 +330,14 @@ asm void enPAPCtrlAttack(void) {
     nop
     sb $zero, 0x2($s0)
     sb $zero, 0x3($s0)
-    .word 0x10000005 /* b .L00160120 */
+    .word V2001(0x10000005, 0x10000004) /* b .L00160120 */
     nop
     addiu $v0, $zero, 0x2
     sb $v0, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifndef VERSION_2001
     nop
+#endif
     paddub $a0, $s0, $zero
     jal enPAPAutoRecovery
     nop

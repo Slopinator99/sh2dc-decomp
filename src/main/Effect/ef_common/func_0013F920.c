@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* EFCTThreeDWork (src/Effect/ef_common.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void shMulMatrix(void);
@@ -53,7 +54,7 @@ asm void EFCTThreeDWork(void) {
     jal shMulMatrix
     nop
     paddub $s0, $zero, $zero
-    .word 0x1000003F /* b .L0013FAE0 */
+    .word V2001(0x1000003F, 0x1000003D) /* b .L0013FAE0 */
     nop
     sll $v0, $s0, 1
     addu $v0, $v0, $s0
@@ -79,19 +80,32 @@ asm void EFCTThreeDWork(void) {
     mtc1 $t7, $f0
     lw $v0, 0x54($s1)
     addu $v0, $v1, $v0
+#ifndef VERSION_2001
     swc1 $f0, 0x48($v0)
     lwc1 $f0, 0xF0($sp)
+#else
+    sw $t7, 0x48($v0)
+    lw $a2, 0xF0($sp)
+#endif
     nop
+#ifndef VERSION_2001
     mfc1 $a2, $f0
+#endif
     qmtc2.ni $a2, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a2, $vf4
     lw $v0, 0x54($s1)
     addu $v0, $v1, $v0
     sw $a2, 0x20($v0)
+#ifndef VERSION_2001
     lwc1 $f0, 0xF4($sp)
+#else
+    lw $a2, 0xF4($sp)
+#endif
     nop
+#ifndef VERSION_2001
     mfc1 $a2, $f0
+#endif
     qmtc2.ni $a2, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $a2, $vf4
@@ -119,7 +133,7 @@ asm void EFCTThreeDWork(void) {
     addiu $s0, $s0, 0x1
     lhu $v1, 0x10($s1)
     slt $v1, $s0, $v1
-    .word 0x1460FFBF /* bnez $v1, .L0013F9E8 */
+    .word V2001(0x1460FFBF, 0x1460FFC1) /* bnez $v1, .L0013F9E8 */
     nop
     lq $ra, 0x20($sp)
     lq $s1, 0x10($sp)

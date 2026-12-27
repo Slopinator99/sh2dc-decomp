@@ -19,7 +19,11 @@ asm void enDrawWall(void) {
     lwc1 $f0, 0x8($a1)
     c.eq.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x450100BB /* bc1t .L0014CC3C */
+#else
+    .word 0x450100BF /* bc1t 0x33c */
+#endif
     nop
     addiu $v0, $sp, 0x50
     sq $zero, 0x0($v0)
@@ -50,6 +54,9 @@ asm void enDrawWall(void) {
     nop
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -64,6 +71,9 @@ asm void enDrawWall(void) {
     mul.s $f0, $f0, $f1
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -83,7 +93,7 @@ asm void enDrawWall(void) {
     slt $at, $v1, $at
     .word 0x14200003 /* bnez $at, .L0014CA54 */
     nop
-    .word 0x1000007B /* b .L0014CC3C */
+    .word V2001(0x1000007B, 0x1000007D) /* b .L0014CC3C */
     nop
     addiu $v0, $sp, 0x50
     lq $s0, 0x0($v0)
@@ -104,6 +114,9 @@ asm void enDrawWall(void) {
     nop
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4
@@ -118,6 +131,9 @@ asm void enDrawWall(void) {
     mul.s $f0, $f0, $f1
     add.s $f0, $f2, $f0
     mfc1 $v1, $f0
+#ifdef VERSION_2001
+    nop
+#endif
     qmtc2.ni $v1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v1, $vf4

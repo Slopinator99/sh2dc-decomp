@@ -1,4 +1,5 @@
 /* enBOSCtrlAttack (src/Enemy/en_bos.c, beta debug symbols, align) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enBOSResetSpeed(void);
 void enBOSCheckDamage(void);
@@ -25,7 +26,11 @@ asm void enBOSCtrlAttack(void) {
     nop
     c.eq.s $f1, $f0
     nop
+#ifndef VERSION_2001
     .word 0x4501001B /* bc1t .L00142DA8 */
+#else
+    .word 0x45010019 /* bc1t 0x90 */
+#endif
     nop
     jal enCheckHuggedPlayer
     nop
@@ -34,23 +39,25 @@ asm void enBOSCtrlAttack(void) {
     paddub $a0, $s0, $zero
     jal enResetDamage
     nop
-    .word 0x10000012 /* b .L00142DA8 */
+    .word V2001(0x10000012, 0x10000010) /* b .L00142DA8 */
     nop
     paddub $a0, $s0, $zero
     jal enBOSCheckDamage
     nop
     addiu $v1, $zero, 0x2
-    .word 0x1043000A /* beq $v0, $v1, .L00142DA0 */
+    .word V2001(0x1043000A, 0x10430008) /* beq $v0, $v1, .L00142DA0 */
     nop
     addiu $v1, $zero, 0x1
     .word 0x10430003 /* beq $v0, $v1, .L00142D90 */
     nop
-    .word 0x10000007 /* b .L00142DA8 */
+    .word V2001(0x10000007, 0x10000005) /* b .L00142DA8 */
     nop
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifndef VERSION_2001
     .word 0x1000009B /* b .L00143008 */
     nop
+#endif
     .word 0x10000099 /* b .L00143008 */
     nop
     lb $a0, 0x3($s0)
@@ -117,7 +124,7 @@ asm void enBOSCtrlAttack(void) {
     sw $zero, 0x4C($s0)
     sw $zero, 0x44($s0)
     paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x41
+    addiu $a1, $zero, V2001(0x41, 0x3B)
     jal enAttackCheck
     nop
     lw $a0, 0x14($s0)
@@ -167,7 +174,7 @@ asm void enBOSCtrlAttack(void) {
     .word 0x10000028 /* b .L00143008 */
     nop
     paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x42
+    addiu $a1, $zero, V2001(0x42, 0x3C)
     jal enAttackCheckHug
     nop
     jal enCheckHuggedPlayer

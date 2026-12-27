@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shBattleAttackByHumanGunshotTypeB (src/Chacter/sh_character_battle.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003C1362[];
@@ -46,7 +47,7 @@ asm void shBattleAttackByHumanGunshotTypeB(void) {
     sq $v1, 0x0($a2)
     andi $a1, $a1, 0xFFFF
     addiu $v1, $zero, 0x5
-    .word 0x10A300E6 /* beq $a1, $v1, .L00122FFC */
+    .word V2001(0x10A300E6, 0x10A300E8) /* beq $a1, $v1, .L00122FFC */
     nop
     jal shCharacterAnimeFrameGet
     nop
@@ -62,15 +63,15 @@ asm void shBattleAttackByHumanGunshotTypeB(void) {
     addu $v1, $v1, $a1
     lbu $s2, 0x0($v1)
     slt $v1, $s1, $a0
-    .word 0x146000CE /* bnez $v1, .L00122FE4 */
+    .word V2001(0x146000CE, 0x146000D0) /* bnez $v1, .L00122FE4 */
     nop
     andi $a0, $s1, 0xFFFF
     andi $v1, $s2, 0xFFFF
     slt $at, $v1, $a0
-    .word 0x142000C9 /* bnez $at, .L00122FE4 */
+    .word V2001(0x142000C9, 0x142000CB) /* bnez $at, .L00122FE4 */
     nop
     lw $v1, 0x140($s4)
-    .word 0x146000C6 /* bnez $v1, .L00122FE4 */
+    .word V2001(0x146000C6, 0x146000C8) /* bnez $v1, .L00122FE4 */
     nop
     addiu $a0, $sp, 0x90
     addiu $a1, $sp, 0xA0
@@ -87,6 +88,10 @@ asm void shBattleAttackByHumanGunshotTypeB(void) {
     mula.s $f12, $f12
     madd.s $f12, $f8, $f8
     .word 0x460C0304 /* c1 0xC0304 */
+#ifdef VERSION_2001
+    nop
+    nop
+#endif
     lwc1 $f13, 0xA4($sp)
     jal shAtan2
     nop
