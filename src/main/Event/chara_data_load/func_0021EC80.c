@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* CharaDataLoadWeapon (src/Event/chara_data_load.c, beta debug symbols) */
+#include "version.h"
 typedef struct {
     short id;       /* 0x00 */
     short kind;     /* 0x02 */
@@ -37,7 +38,10 @@ void func_0021EC80(void) {
     LoadReq req[3];
     int i;
 
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     func_00175B70(req, 0xA8);
+#endif
+#ifndef VERSION_2001
     if (D_0123626C == 1) {
         for (i = 0; D_00375F10[i].id != -1; i++) {
             if (D_01137C89 == D_00375F10[i].id) {
@@ -60,12 +64,17 @@ void func_0021EC80(void) {
             func_0021F950(req, 2, 0);
         }
         return;
-    } else {
+    } else
+#endif
+    {
         for (i = 0; D_00375E40[i].id != -1; i++) {
             if (D_01137C89 == D_00375E40[i].id) {
                 break;
             }
         }
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        func_00175B70(req, 0xA8);
+#endif
         req[0].type = 2;
         if (D_011377A0->x28 == 1) {
             req[0].kind = 0x101;
@@ -79,6 +88,10 @@ void func_0021EC80(void) {
         req[1].x24 = D_00375E40[i].x10;
         if ((D_01101BA4 >> 4) & 1) {
             req[2].type = 4;
+#ifdef VERSION_2001
+            req[2].kind = D_00375E40[i].kind + 0x20;
+            req[2].file = D_00375E40[i].x0C;
+#else
             if (D_0123626C == 0) {
                 req[2].kind = D_00375E40[i].kind + 0x20;
                 req[2].file = D_00375E40[i].x0C;
@@ -86,6 +99,7 @@ void func_0021EC80(void) {
                 req[2].kind = D_00375F10[i].kind + 0x20;
                 req[2].file = D_00375F10[i].x0C;
             }
+#endif
             func_0021F950(req, 3, 0);
         } else {
             func_0021F950(req, 2, 0);

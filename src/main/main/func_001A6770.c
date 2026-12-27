@@ -28,10 +28,20 @@ extern s32 D_01101B9C;
 extern s32 D_01101BA8;
 
 #ifdef VERSION_PAL
+#ifdef VERSION_2001
+extern s32 D_PAL_010EFB70;
+#define D_PAL_01102670 D_PAL_010EFB70
+s32 func_001D1100(s32, s64);
+#else
 extern s32 D_PAL_01102670;
+#endif
 #endif
 
 void func_001A6770(void) {
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    if ((D_01101BA8 != 0) && ((func_00287330() & 0xF) != 1)) {
+        if ((func_001D10A0(0, 8) != 0) && (func_001D10A0(0, 4) != 0) && (func_001D10A0(0, 0x10000) != 0) && (func_001D10A0(0, 0x20000) != 0)) {
+#else
     s32 var_s0;
 
     var_s0 = 0;
@@ -42,18 +52,24 @@ void func_001A6770(void) {
         } else {
             D_PAL_01102670 = 0;
         }
-        if (D_PAL_01102670 >= 75) {
+#ifdef VERSION_2001
+        if ((func_001D10A0(0, 8) != 0) && (func_001D1100(0, 4) != 0)) {
+            D_PAL_01102670 = 10000;
+        }
+#endif
+        if (D_PAL_01102670 >= V2001(75, 50)) {
             var_s0 = 1;
         }
 #endif
         if ((func_001D10A0(0, 8) != 0) && (func_001D10A0(0, 4) != 0) && (func_001D10A0(0, 0x10000) != 0) && (func_001D10A0(0, 0x20000) != 0)
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL) && !defined(VERSION_2001)
             && (func_001D10A0(0, 0x40000) != 0) && (func_001D10A0(0, 0x80000) != 0)
 #endif
            ) {
             var_s0 = 1;
         }
         if (var_s0 != 0) {
+#endif
             D_01101B80 = 2;
             D_01101B84 = 0;
             D_01101B88 = 0;

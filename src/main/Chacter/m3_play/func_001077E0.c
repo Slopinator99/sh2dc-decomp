@@ -1,4 +1,5 @@
 /* PlayerCheckInit (src/Chacter/m3_play.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -13,6 +14,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
+M2C_UNK *func_0010B990();
 M2C_UNK upper_st_set();
 M2C_UNK upper_flg_set();
 M2C_UNK actwithwep_flg_set();
@@ -51,15 +53,25 @@ void PlayerCheckInit(void *arg0) {
     actwithwep_flg_set(0, &D_003FF780);
     D_003FFC08 = 0;
     D_003FFC09 = 0;
+#ifndef VERSION_2001
     D_003FFCB7 = 0;
     D_003FF7E5 = 0;
+#endif
     if (D_003FF7F1 != 0x19) {
         func_00113A90();
         func_00113B40();
         temp_v1 = M2C_FIELD(arg0, s32 *, 4);
         if (temp_v1 & 0x20000) {
+#ifdef VERSION_2001
+            if (temp_v1 & 4) {
+                var_s1 = func_0010B990(20004);
+            } else {
+                var_s1 = &D_003C082C;
+            }
+#else
             D_0120D724 = 1;
             BoatPlayerCheckAnime();
+#endif
             upper_st_set(0, &D_003FF780);
             upper_flg_set(0, &D_003FF780);
         } else {
@@ -68,9 +80,15 @@ void PlayerCheckInit(void *arg0) {
             } else {
                 var_s1 = &D_003C082C;
             }
+#ifdef VERSION_2001
+        }
+        func_001200C0(arg0, 1);
+        james_anim_set_all(var_s1, 0);
+#else
             func_001200C0(arg0, 1);
             james_anim_set_all(var_s1, 0);
         }
+#endif
     }
     shQzero(&D_003FFAAC, 0x20);
 }

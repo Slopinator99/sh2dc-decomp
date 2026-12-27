@@ -1,8 +1,19 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x003C3750 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[8]; u16 f8; s8 pA[0x42]; f32 x4C[4]; s8 p5C[0x14]; f32 x70[4]; s8 p80[0x28]; f32 xA8[4]; s8 pB8[8]; f32 xC0[4]; s8 pD0[0x84]; f32 x154; s8 p158[0x78]; f32 x1D0; s8 p1D4[0xA85C]; f32 *xAA30; } W;
 f32 func_00175220(f32, f32); f32 func_00175200(f32 *); f32 func_001751B0(f32); f32 func_00206960(void); s32 func_002C1C60(f32); s32 func_001A5E00(void *, s32, s32, s32, s32); extern s8 D_002E2AB0[];
+#ifdef VERSION_2001
+static inline void vsub(register f32 *b, register f32 *a, register f32 *d) {
+    asm {
+        lqc2 vf4, 0(a)
+        lqc2 vf5, 0(b)
+        vsub.xyz vf4, vf4, vf5
+        sqc2 vf4, 0(d)
+    }
+}
+#else
 static inline void vsub(register f32 *b, register f32 *a, register f32 *d) {
     asm {
         .set noreorder
@@ -13,6 +24,7 @@ static inline void vsub(register f32 *b, register f32 *a, register f32 *d) {
         .set reorder
     }
 }
+#endif
 static inline void clr(register f32 *d) {
     asm {
         sq zero, 0(d)
@@ -32,6 +44,7 @@ static inline f32 lenxz(register f32 *v) {
         mula.s r, r
         madd.s r, f8, f8
         sqrt.s r, r
+        V2001(, nop)
         .set reorder
     }
     return r;

@@ -8,7 +8,7 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 extern unsigned char D_01236266;
-extern char D_003C8B38[];
+extern char D_003C8B38[], D_PAL_003B96C8[];
 extern char D_003C8B40[];
 extern char D_003C8B48[];
 int func_0029AF08(char *buf, const char *fmt, ...); /* sprintf */
@@ -29,7 +29,7 @@ void func_002345C0(signed char slot) {
         n = 0;
     }
     func_001C1830(0);
-    func_0029AF08(buf, D_003C8B38, D_01236266 ? D_003C8B40 : D_003C8B48, n);
+    func_0029AF08(buf, V2001S(D_003C8B38, D_003C8B38, D_PAL_003B96C8), D_01236266 ? D_003C8B40 : D_003C8B48, n);
     func_001C3D40(0, func_001773F0(buf));
-    func_002343F0(0x48, 0x100, (D_01236266 ? 8 : 0) + 0x1B8);
+    func_002343F0(0x48, 0x100, V2001S((D_01236266 ? 8 : 0) + 0x1B8, (D_01236266 ? 8 : 0) + 0x1B8, 0x1B8));
 }

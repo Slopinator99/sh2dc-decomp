@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* DATA: 0x2D3720 */
 /* RODATA: 0x3C2370 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -25,7 +26,17 @@ void func_001580F0(En *dp) {
     dp->act = 0;
     dp->sub = 0;
     func_00144D60(dp, 0);
+#ifdef VERSION_2001
+    {
+        f32 *p = (f32 *)dp->scp;
+        asm {
+            lq t7, 32(p)
+            sq t7, 192(dp)
+        }
+    }
+#else
     cpv(dp->vC0, dp->scp->pos);
+#endif
     switch (func_00144980()) {
     case 0:
         dp->u4 = 0;
@@ -57,7 +68,7 @@ void func_001580F0(En *dp) {
         dp->act = 11;
         dp->sub = 0;
         func_0015B9B0(dp, 0x1A);
-        { f32 fb = 200.0f; f32 fd = 200.0f; f32 fa = 250.0f; f32 fc = 100.0f; func_00145510(dp, fa, fb, fc, fd); }
+        { V2001S(f32 fb = 200.0f; f32 fd = 200.0f; f32 fa = 250.0f; f32 fc = 100.0f;, f32 fb = 200.0f; f32 fd = 200.0f; f32 fa = 250.0f; f32 fc = 100.0f;, f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f; f32 fa = 250.0f;) func_00145510(dp, fa, fb, fc, fd); }
         break;
     case 5:
         dp->act = 12;
@@ -106,8 +117,13 @@ void func_001580F0(En *dp) {
     }
     func_00144DA0(dp, rate * endu[mode], rate * vita[mode]);
     {
+#ifdef VERSION_2001
+        f32 fa = 1500.0f;
+        f32 fb = 2000.0f;
+#else
         f32 fb = 2000.0f;
         f32 fa = 1500.0f;
+#endif
         func_00145560(dp, fa, fb);
     }
     if (func_001457B0(dp)) {

@@ -23,12 +23,18 @@ s32 func_0028B980(void) {
     u16 sp20[8];
     s32 var_s0;
 
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     var_s0 = 0;
+#endif
     func_001BA7B0(sp20, 0, M2C_FIELD(D_003FF780, f32 *, 0x20), M2C_FIELD(D_003FF780, f32 *, 0x28));
     switch (sp20[0]) {
     case 41:
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        return (D_011377C4 >> 8) & 1;
+#else
         var_s0 = (D_011377C4 >> 8) & 1;
         break;
+#endif
 #ifndef VERSION_2001
     case 13:
     case 14:
@@ -46,5 +52,5 @@ s32 func_0028B980(void) {
         break;
 #endif
     }
-    return var_s0;
+    return V2001S(var_s0, var_s0, 0);
 }

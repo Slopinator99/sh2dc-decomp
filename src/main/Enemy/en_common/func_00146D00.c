@@ -1,4 +1,5 @@
 /* enGetNearOtherEnemy (src/Enemy/en_common.c, beta debug symbols, exact) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -53,22 +54,26 @@ Enemy *enGetNearOtherEnemy(Enemy *self) {
         if (m->flags & 2) {
             continue;
         }
-        b = m->pos;
-        a = self->model->pos;
+        b = V2001(m->pos, (f32 *)m);
+        a = V2001(self->model->pos, (f32 *)self->model);
         asm {
-            lwc1 d, 0(a)
-            lwc1 f8, 0(b)
-            lwc1 f9, 4(a)
+            lwc1 d, V2001(0, 32)(a)
+            lwc1 f8, V2001(0, 32)(b)
+            lwc1 f9, V2001(4, 36)(a)
             sub.s d, d, f8
-            lwc1 f10, 4(b)
+            lwc1 f10, V2001(4, 36)(b)
             mula.s d, d
-            lwc1 d, 8(a)
-            lwc1 f8, 8(b)
+            lwc1 d, V2001(8, 40)(a)
+            lwc1 f8, V2001(8, 40)(b)
             sub.s f9, f9, f10
             sub.s d, d, f8
             madda.s f9, f9
             madd.s d, d, d
             .word 0x46010044
+#ifdef VERSION_2001
+nop
+nop
+#endif
         }
         if (d < bd) {
             best = e;

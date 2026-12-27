@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enREDCtrlChase (src/Enemy/en_red.c, beta debug symbols, align) */
 typedef signed char s8;
 typedef short s16;
@@ -41,10 +42,10 @@ static inline s32 ftoi(register f32 x) {
     register s32 r;
 
     asm {
-        .set noreorder
+        ASM_NOREORDER
         cvt.w.s x, x
         mfc1 r, x
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }
@@ -92,8 +93,10 @@ void enREDCtrlChase(EnLOCAL_DATA *dp) {
         dp->state = 3;
         dp->step = 0;
         dp->step = 5;
+#ifndef VERSION_2001
         /* contrived: only this gives the original's padding nop before the join label */
         asm { nop }
+#endif
     }
     enREDSoundLife(dp);
 }

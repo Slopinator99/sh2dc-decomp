@@ -1,4 +1,5 @@
 /* StgOverlayGetFileID (src/Event/stg_overlay.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -77,6 +78,9 @@ M2C_UNK *StgOverlayGetFileID(s32 arg0) {
     temp_a0 = arg0 & 0xFF;
     switch (temp_a0) {
     case 0x1:
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    default:
+#endif
         return NULL;
     case 0x2:
         return &D_003CC708;
@@ -180,6 +184,7 @@ M2C_UNK *StgOverlayGetFileID(s32 arg0) {
         return &D_003CC890;
     case 0x34:
         return &D_003CC898;
+#ifndef VERSION_2001
     case 0x35:
         return &D_003CC8A0;
     case 0x36:
@@ -192,7 +197,10 @@ M2C_UNK *StgOverlayGetFileID(s32 arg0) {
         return &D_003CC8C0;
     case 0x3A:
         return &D_003CC8C8;
+#endif
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     default:
         return NULL;
+#endif
     }
 }

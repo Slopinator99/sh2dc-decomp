@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef int s32;
 s32 func_00194BF0(s32 n) {
     switch (n) {
     case 22: return 0;
     case 20: return 1;
-    case 8: case 15: return 2;
-    case 7: case 10: return 3;
+    V2001S(case 8: case 15:, case 8: case 15:, case 8:) return 2;
+    V2001S(case 7: case 10:, case 7: case 10:, case 7:) return 3;
     case 5: return 4;
     case 3: return 5;
     case 1: return 6;
@@ -14,7 +15,7 @@ s32 func_00194BF0(s32 n) {
     case 23: return 9;
     case 21: return 10;
     case 29: return 11;
-    case 28: case 31: return 12;
+    V2001S(case 28: case 31:, case 28: case 31:, case 28:) return 12;
     case 32: return 13;
     case 30: return 14;
     case 6: return 15;

@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* enARMCheckNearOther (src/Enemy/en_arm.c, beta debug symbols) */
+#include "version.h"
 typedef struct {
     char pad000[0x20];
     float pos[4];      /* 0x020 */
@@ -28,6 +29,8 @@ int func_00223970(Arm *e) {
     float a;
     register float *s;
     register float *t;
+    register float *sb;
+    register float *tb;
     register float d;
 
     for (p = D_00588F10, i = 0; i < 32; i++, p++) {
@@ -37,29 +40,44 @@ int func_00223970(Arm *e) {
         if (p->type != 10) {
             continue;
         }
+#ifdef VERSION_2001
+        sb = (float *)p->sub;
+        s = sb + 8;
+#else
         s = p->sub->pos;
+#define sb s
+#define tb t
+#endif
+#ifdef VERSION_2001
+        tb = (float *)e->sub;
+#else
         t = e->sub->pos;
+#endif
         asm {
+#ifndef VERSION_2001
             .set noreorder
-            lwc1 d, 0(t)
-            lwc1 f8, 0(s)
-            lwc1 f9, 4(t)
+#endif
+            lwc1 d, V2001(0, 32)(tb)
+            lwc1 f8, V2001(0, 32)(sb)
+            lwc1 f9, V2001(4, 36)(tb)
             sub.s d, d, f8
-            lwc1 f10, 4(s)
+            lwc1 f10, V2001(4, 36)(sb)
             mula.s d, d
-            lwc1 d, 8(t)
-            lwc1 f8, 8(s)
+            lwc1 d, V2001(8, 40)(tb)
+            lwc1 f8, V2001(8, 40)(sb)
             sub.s f9, f9, f10
             sub.s d, d, f8
             madda.s f9, f9
             madd.s d, d, d
             sqrt.s d, d
+#ifndef VERSION_2001
             .set reorder
+#endif
         }
         if (!(d < 1000.0f)) {
             continue;
         }
-        a = func_001751B0(e->sub->rot[1] - func_00146190(s, t));
+        a = func_001751B0(e->sub->rot[1] - func_00146190(s, V2001(t, tb + 8)));
         if (!(fabsf(a) < 1.5707964f)) {
             continue;
         }

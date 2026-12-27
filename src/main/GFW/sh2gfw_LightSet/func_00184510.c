@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 extern f32 D_0; void func_002BDBB8(f32 (*)[4], f32 (*)[4], f32 (*)[4]); void func_002BDB88(f32 *, f32 (*)[4], f32 *); void func_002BDE38(f32 *, f32 *); void func_002BDE80(s32 *, f32 *); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDDA8(f32 *, f32 *, f32 *);
 typedef struct { f32 x0[4]; f32 p10[8]; f32 x30, x34, x38, x3C; } Lv; typedef struct { f32 m0[3][4]; f32 x30[4], x40[4], x50[4], x60[4], x70[4], x80[4], x90[4], xA0[8], xC0[4], xD0[4], xE0[4]; f32 xF0, xF4; s32 xF8, xFC; f32 x100[4], x110[4]; } Sp; typedef struct { s8 p[0xAE0]; f32 xAE0[4][4]; s8 pB20[0x40]; Sp xB60; } Bm; typedef struct { u128 q; } V;
@@ -9,7 +10,7 @@ void func_00184510(void *bm_, Lv *slv, f32 *l0, f32 *c0, f32 *l1, f32 *c1, f32 *
     f32 dir[4];
     f32 pos[4];
     f32 tmp[4];
-    f32 v[4];
+    V2001(f32 v[4];, )
     V g;
     f32 iv[4];
     f32 alpha;
@@ -24,6 +25,7 @@ void func_00184510(void *bm_, Lv *slv, f32 *l0, f32 *c0, f32 *l1, f32 *c1, f32 *
         if (pos[3] != 1.0f) {
             pos[3] = 1.0f;
         }
+#ifndef VERSION_2001
     } else if (func_00241360()) {
         func_002BDE38(D_00E55C80.x0, func_0017BC10());
         func_002BDE38(D_00E55C90, func_0017BBE0());
@@ -33,6 +35,7 @@ void func_00184510(void *bm_, Lv *slv, f32 *l0, f32 *c0, f32 *l1, f32 *c1, f32 *
         D_00E55CB4 = v[0];
         D_00E55CB8 = v[3];
         slv = &D_00E55C80;
+#endif
     }
     sp = &bm->xB60;
     func_0017BB30(work[3]);

@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* CharaDataLoadExecJames (src/Event/chara_data_load.c, beta debug symbols) */
+#include "version.h"
 typedef struct {
     unsigned char ctgry;    /* 0x00 */
     unsigned char x01;      /* 0x01 */
@@ -54,33 +55,39 @@ void func_002200D0(WeaponLoad *w) {
     int f;
 
     k = func_00221FF0(2);
-    if (k == 0x25) {
+    if (k == V2001(0x25, 0x23)) {
         k = func_00221FF0(0);
         D_011F2B40[k].ctgry = 2;
         D_011F2B40[k].x01 = 0;
         D_011F2B40[k].kind = w->req;
         size = 0x138000;
+#ifndef VERSION_2001
         if (D_0123626C == 1) {
             size = 0x10C000;
         }
+#endif
         w->addr0 = func_00221750(size);
         w->load0 = 1;
         D_011F2B40[k].file0 = w->file0;
         D_011F2B40[k].addr0 = w->addr0;
         D_011F2B40[k].size0 = size;
         size = 0xE2000;
+#ifndef VERSION_2001
         if (D_0123626C == 1) {
             size = 0x8E000;
         }
+#endif
         w->addr1 = func_00221750(size);
         w->load1 = 1;
         D_011F2B40[k].file1 = w->file1;
         D_011F2B40[k].addr1 = w->addr1;
         D_011F2B40[k].size1 = size;
         size = 0x4000;
+#ifndef VERSION_2001
         if (D_0123626C == 1) {
             size = 0x4000;
         }
+#endif
         w->addr2 = func_00221750(size);
         w->load2 = 1;
         D_011F2B40[k].file2 = w->file2;
@@ -106,9 +113,12 @@ void func_002200D0(WeaponLoad *w) {
             D_011F2B40[k].file2 = w->file2;
         }
     }
+#ifndef VERSION_2001
     if (D_0123626C == 1) {
         D_011F2730 = 0;
-    } else {
+    } else
+#endif
+    {
         f = D_00376C90[D_012361E0];
         if (f != D_011F2730) {
             D_011F2730 = f;

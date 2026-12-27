@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
 typedef struct { s32 x0, x4; s8 p[0xC88]; } Lt; extern Lt D_00E82D80[];
@@ -46,9 +47,13 @@ void func_00284970(void) {
             }
             func_00283FA0(2);
             func_001849D0(2);
+#ifdef VERSION_2001
+            func_002414A0(0, 1);
+#else
             if (func_00241360() == 0) {
                 func_002414A0(0, 1);
             }
+#endif
             D_003A7EA2 = 1;
             D_003A7EAE = 2;
             D_003A7EAA = 60;
@@ -89,7 +94,14 @@ void func_00284970(void) {
         } else if (fl == 0) {
             if (D_003A7EB2 != 0 && D_003A7EB0 >= D_003A7EB4) {
                 D_003A7EB4 += D_003A7EB2;
+#ifdef VERSION_2001
+                {
+                    f32 z = 0.0f;
+                    g = func_002845D0(r, z, (f32)D_003A7EB0, z, (f32)D_003A7EB4);
+                }
+#else
                 g = func_002845D0(r, 0.0f, (f32)D_003A7EB0, 0.0f, (f32)D_003A7EB4);
+#endif
             } else {
                 D_003A7EB2 = 0;
                 D_003A7EB4 = 0;

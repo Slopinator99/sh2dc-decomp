@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 /* enBOSCheckPlayerLastBullet (src/Enemy/en_bos.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,6 +18,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 s32 func_00145DF0();
 s32 shGetDF();
 extern s32 D_011377EC;
+f32 func_00206960(void);
 
 s32 enBOSCheckPlayerLastBullet(void *arg0) {
     s32 temp_v0;
@@ -25,7 +27,11 @@ s32 enBOSCheckPlayerLastBullet(void *arg0) {
     if (func_00145DF0() == 0) {
         return 0;
     }
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    temp_v0 = (s32)((f32)M2C_FIELD(arg0, s32 *, 0xF0) - func_00206960());
+#else
     temp_v0 = M2C_FIELD(arg0, s32 *, 0xF0) - shGetDF();
+#endif
     M2C_FIELD(arg0, s32 *, 0xF0) = temp_v0;
     if (temp_v0 > 0) {
         return 0;

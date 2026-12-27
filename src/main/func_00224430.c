@@ -1,15 +1,17 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
+#include "mc_2001.h"
 typedef struct {
     signed char x0;           /* 0x0 */
     char pad1[4];
     unsigned char x5;         /* 0x5 */
     short x6;                 /* 0x6 */
-    char pad8[0x14];
+    char pad8[MC_ENTRY - 8];
 } McEvent;
 typedef struct {
     char pad0[0x2900];
     McEvent ev[1];            /* 0x2900 */
-    char pad291C[0x289F4];
+    char pad291C[MC_AT(0x2B310) - 0x2900 - MC_ENTRY];
     short nev;                /* 0x2B310 */
     char pad2B312[0x63];
     signed char x2B375;       /* 0x2B375 */

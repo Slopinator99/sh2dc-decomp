@@ -1,4 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
+#if defined(VERSION_2001) && defined(VERSION_PAL)
+#define EU_TEST
+#else
+#define EU_TEST if (func_001DAA30(1) == 0)
+#endif
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -106,16 +112,16 @@ s32 func_001CA160(void)
   func_001C6C70(D_003C4210);
   fid = func_001C6C70(D_003C4230);
   func_001CA0D0(fid);
-  if (func_001DAA30(1) == 0)
+  EU_TEST
   {
     func_001C6C70(D_003C4250);
     func_001C6C70(D_003C4270);
   }
-  if (func_001DAA30(1) == 0)
+  EU_TEST
   {
     func_001C6C70((D_0058B520) ? (D_003C4290) : (D_003C42B0));
   }
-  if (func_001DAA30(1) == 0)
+  EU_TEST
   {
     func_001C6C70(D_003C42D0);
     func_001C6C70((D_0058B520) ? (D_003C42F0) : (D_003C4310));

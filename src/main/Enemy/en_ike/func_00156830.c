@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -54,7 +55,7 @@ void func_00156830(s8 *dp) {
     rad = 0.017453292f;
     func_00147170(dp + 0x24, rad);
     dist = func_00145AA0(dp);
-    d = dist - 500.0f;
+    d = V2001(dist - 500.0f, 750.0f - dist);
     y = F(0x24);
     M2C_FIELD(SC, f32 *, 0x34) = y;
     func_001755A0(dp + 0x40, y, d);
@@ -67,7 +68,7 @@ void func_00156830(s8 *dp) {
         B(2) = k;
         B(3) = 0;
     } else if (func_00146C30(dp) <= 0) {
-        SET(7);
+        V2001(SET(7), do SET(3) while (0));
     }
     func_00157B00(dp);
     func_00158040(dp);

@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C5F70 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -15,11 +16,17 @@ void func_001F1EA0(char *); s32 func_001ED7A0(s32, s32); void func_001726D0(f32 
 #define NEXT2() D_01101B8C++; D_01101B90 = 0; D_01101B94 = 0; D_01101B98 = 0; D_01101B9C = 0;
 #define MODE2() D_01101B80 = 2; D_01101B84 = 0; D_01101B88 = 0; CL()
 s32 func_001ECCE0(void) { s32 r = 0; func_0027E610(); func_001B41F0(); switch (D_01101B88) {
-case 0: func_00290120(); LOG(D_003C5CD0); func_001EDAB0(); func_001AF6F0(); func_001B7440(); func_001EC060(); func_00237E80(); NEXT() break;
+case 0: func_00290120(); LOG(D_003C5CD0); func_001EDAB0(); func_001AF6F0(); func_001B7440(); V2001S(func_001EC060(), func_001EC060(), ); func_00237E80(); NEXT() break;
 case 1: { s32 a; func_00290120(); LOG(D_003C5CF0); func_001EDAB0(); if ((func_00232F90() != 0) & (func_001EDF50() != 0)) { func_001ED7A0(1, 1); if (!func_001ED7A0(1, 1)) { D_01101BA4 &= ~0x20; NEXT() } } } break;
 case 2: func_00290120(); LOG(D_003C5D10); if (D_01101B8C != 3) { NEXT2() break; } func_001F1E80(); func_001092A0(); if ((D_011377B0[0] >> 15) & 1) func_0020EE20(); NEXT() func_001726D0(D_003FF780->pos); func_00172A40(); break;
 case 3: func_00290120(); LOG(D_003C5D40); if (D_01101B8C == 0) { func_00199650(); NEXT2() break; } if (func_00287330() & 0xF) break; if (func_001C6B10(1, -1) < 0) break; if (D_011377A0->x3C) D_011377A0->x3C(); func_001F0D00(4, 0.0f); NEXT() break;
-case 4: LOG(D_003C5D60); D_01101BA8 = 1; D_01101BA4 &= ~0x100; if (!func_001ED710()) { if (func_001EDA50()) { r = func_0028FA10(0); func_0028FA10(r); if (r == 9) D_01101B88 = 0x10; r = 0; break; } if (func_001D1100(0, 0x80000000000000L)) { D_01101B88 = 0x10; func_0028FA10(2); break; } }
+case 4: LOG(D_003C5D60); D_01101BA8 = 1; D_01101BA4 &= ~0x100; if (!func_001ED710()) { if (func_001EDA50()) 
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+{ r = 0; break; }
+#else
+{ r = func_0028FA10(0); func_0028FA10(r); if (r == 9) D_01101B88 = 0x10; r = 0; break; }
+#endif
+ if (func_001D1100(0, 0x80000000000000L)) { D_01101B88 = 0x10; func_0028FA10(2); break; } }
  if (func_001ED7A0(0, 1)) { func_0028FA10(4); r = 0; break; } LOG(D_003C5D80); func_001B0280(); if (!(D_01101BA4 & 1)) { LOG(D_003C5DB0); func_001A7070(); r = 1; } else { D_01101BA4 &= ~1; func_00134C50(); } if (!((D_01101BA4 >> 6) & 1)) func_00286640(); break;
 case 5: LOG(D_003C5DE0); D_01101BA4 |= 0x100; if (func_001EDA50()) { r = 0; break; } func_001D1C50(); func_00286640(); break;
 case 6: LOG(D_003C5E00); D_01101BA4 |= 0x100; if (func_001EDA50()) { r = 0; break; } func_001DAA70(); func_0018EF10(func_00176A10()); func_00286640(); break;

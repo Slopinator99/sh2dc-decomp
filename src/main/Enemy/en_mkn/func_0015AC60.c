@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C23B0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -34,6 +35,7 @@ static inline f32 itof(register s32 v) {
     asm {
         .set noreorder
         mtc1 v, x
+        V2001(, nop)
         cvt.s.w x, x
         .set reorder
     }
@@ -45,11 +47,23 @@ void func_0015AC60(En *dp) {
         func_001453F0(dp);
         func_00146040(dp);
         func_00145F10(dp);
+#ifdef VERSION_2001
+#ifdef VERSION_2001
+        {
+            f32 d = 200.0f;
+            f32 a = 250.0f;
+            func_00145540(dp, a, 200.0f, 100.0f, d);
+        }
+#else
+        { f32 b = 200.0f; f32 d = 200.0f; f32 a = 250.0f; f32 c = 100.0f; func_00145540(dp, a, b, c, d); }
+#endif
+#else
         if (D_0058B2DC & 0x10) {
             { f32 a = 150.0f; f32 b = 200.0f; f32 c = 100.0f; func_00145540(dp, a, b, c, 200.0f); }
         } else {
             { f32 b = 200.0f; f32 d = 200.0f; f32 a = 250.0f; f32 c = 100.0f; func_00145540(dp, a, b, c, d); }
         }
+#endif
         if (func_00145410(dp)) {
             FALL
         }
@@ -88,7 +102,15 @@ void func_0015AC60(En *dp) {
             }
             func_0015B9B0(dp, dp->u6 + 0x16);
             UP
+#ifdef VERSION_2001
+            {
+                f32 c = 750.0f;
+                f32 a = 150.0f;
+                func_00145540(dp, a, 800.0f, c, 750.0f);
+            }
+#else
             { f32 a = 150.0f; f32 c = 750.0f; f32 b = 800.0f; func_00145540(dp, a, b, c, 750.0f); }
+#endif
             dp->sub = 2;
             break;
         }
@@ -152,7 +174,13 @@ void func_0015AC60(En *dp) {
             }
             func_0015B9B0(dp, dp->u6 + 0x16);
             UP
+#ifndef VERSION_2001
             { f32 a = 150.0f; f32 b = 800.0f; f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
+#elif defined(VERSION_PAL)
+            { f32 b = 800.0f; f32 c = 750.0f; f32 d = 750.0f; func_00145540(dp, 150.0f, b, c, d); }
+#else
+            { f32 a = 150.0f; f32 c = 750.0f; func_00145540(dp, a, 800.0f, c, 750.0f); }
+#endif
             dp->sub = 2;
         }
         break;
@@ -193,7 +221,25 @@ void func_0015AC60(En *dp) {
         if (!func_00145610(dp)) {
             func_0015B9B0(dp, dp->u6 + 0x16);
             UP
+#ifndef VERSION_2001
             { f32 a = 150.0f; f32 b = 800.0f; f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
+#elif defined(VERSION_PAL)
+#ifndef VERSION_2001
+            { f32 c = 750.0f; f32 b = 800.0f; func_00145540(dp, 150.0f, b, c, 750.0f); }
+#elif defined(VERSION_PAL)
+            { f32 a = 150.0f; func_00145540(dp, a, 800.0f, 750.0f, 750.0f); }
+#else
+            { f32 c = 750.0f; f32 b = 800.0f; func_00145540(dp, 150.0f, b, c, 750.0f); }
+#endif
+#else
+#ifndef VERSION_2001
+            { f32 a = 150.0f; f32 b = 800.0f; f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
+#elif defined(VERSION_PAL)
+            { f32 a = 150.0f; f32 b = 800.0f; f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
+#else
+            { f32 c = 750.0f; func_00145540(dp, 150.0f, 800.0f, c, 750.0f); }
+#endif
+#endif
             dp->sub = 2;
         }
         break;

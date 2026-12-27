@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 /* enREDCanSeeCharacter (src/Enemy/en_red.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -60,17 +61,22 @@ s32 func_00164A20(Enemy *arg0, Model *m) {
     if (d >= 0.0f) {
         return 0;
     }
-    q = e->model->pos;
+    q = V2001(e->model->pos, (f32 *)e->model);
     asm {
         lwc1 d, 0(p)
-        lwc1 f8, 0(q)
+        lwc1 f8, V2001(0, 32)(q)
         lwc1 f9, 8(p)
-        lwc1 f10, 8(q)
+        lwc1 f10, V2001(8, 40)(q)
         sub.s d, d, f8
         sub.s f9, f9, f10
         mula.s d, d
         madd.s d, f9, f9
         .word 0x46140504
+#ifdef VERSION_2001
+nop
+nop
+nop
+#endif
     }
     if (d > func_001651A0()) {
         return 0;

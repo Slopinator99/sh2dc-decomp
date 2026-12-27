@@ -23,7 +23,13 @@ typedef struct Chara {
     float xB0;              /* 0x0B0 */
     float xB4;              /* 0x0B4 */
     float xB8;              /* 0x0B8 */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    char pad0BC[0x24];
+    V4 vE0;                 /* 0x0E0 */
+    V4 vF0;                 /* 0x0F0 */
+#else
     char pad0BC[0x44];
+#endif
     int x100;               /* 0x100 */
     char pad104[0x60];
     float x164;             /* 0x164 */
@@ -43,10 +49,15 @@ typedef struct {
     V4 m1;                  /* 0x20 */
     V4 m2;                  /* 0x30 */
     V4 m3;                  /* 0x40 */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    V4 vE0;                 /* 0x50 */
+    V4 vF0;                 /* 0x60 */
+#else
     char pad50[0xC];
     float x5C;              /* 0x5C */
     char pad60[0xC];
     float x6C;              /* 0x6C */
+#endif
     int x70;                /* 0x70 */
     float x74;              /* 0x74 */
     float x78;              /* 0x78 */
@@ -61,10 +72,12 @@ typedef struct {
     char pad9C[4];
 } CharaSave;
 typedef struct {
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     float x00;              /* 0x00 */
     float x04;              /* 0x04 */
     float x08;              /* 0x08 */
     float x0C;              /* 0x0C */
+#endif
     float x10;              /* 0x10 */
     float x14;              /* 0x14 */
     int x18;                /* 0x18 */
@@ -122,8 +135,13 @@ void func_002433D0(SaveInfo *s) {
             s->chara[n].m1 = c->m1;
             s->chara[n].m2 = c->m2;
             s->chara[n].m3 = c->m3;
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+            s->chara[n].vE0 = c->vE0;
+            s->chara[n].vF0 = c->vF0;
+#else
             s->chara[n].x5C = D_011C1C7C;
             s->chara[n].x6C = D_011C1C80;
+#endif
             s->chara[n].x70 = c->x100;
             s->chara[n].x74 = c->xA4;
             s->chara[n].x78 = c->xA8;

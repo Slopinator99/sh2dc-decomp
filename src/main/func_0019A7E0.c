@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C3470 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -17,7 +18,7 @@ case 9: if (F(D_011377B8, 27)) G(9); else G(6); break;
 case 10: if (!F(D_011377BC, 13) && k == 0x24) G(8); else G(0xA); break;
 case 11: G(0xA); break;
 case 12: G(0xC); break;
-case 14: if (F(D_011377FC, 11)) G(0); else if (F(D_011377C0, 23) && !F(D_011377C0, 24)) G(0xD); else G(0xB); break;
+case 14: if (F(D_011377FC, 11)) G(0); V2001(else, ) if (F(D_011377C0, 23) && !F(D_011377C0, 24)) G(0xD); else G(0xB); break;
 case 15: if (!F(D_011377C0, 31)) D_010F6B90 = 1; G(0xE); break;
 case 16: G(0xB); break;
 case 17: G(0xF); break;
@@ -45,8 +46,10 @@ case 43: case 44: if (k == 0xAC) G(0x27); else if (F(D_011377EC, 2)) G(0x2C); el
 case 45: case 46: G(0x28); break;
 case 47: G(0x29); break;
 case 48: case 49: case 50: case 51: G(0x2A); break;
+#ifndef VERSION_2001
 case 53: G(0xF); break;
 case 54: G(0xB); break;
 case 55: case 56: case 57: G(0x2D); break;
 case 58: G(0xA); break;
-case 0: case 1: case 13: case 28: case 52: default: G(0); break; } }
+#endif
+case 0: case 1: case 13: case 28: V2001(case 52:, ) default: G(0); break; } }

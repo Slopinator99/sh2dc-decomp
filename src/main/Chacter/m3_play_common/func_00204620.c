@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* upper_hold (src/Chacter/m3_play_common.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -50,19 +51,29 @@ void func_00204620(s32 arg0) {
         func_001075C0(D_003FF800, 0x10000000);
         if (h->flagA == 0) {
             switch (D_003FFCAC) {
+#ifdef VERSION_2001
+            case 5:
+            case 6:
+            case 8:
+            case 7:
+            case 4:
+#else
             case 4:
             case 5:
             case 6:
             case 7:
             case 8:
             case 10:
+#endif
                 D_003FFC52 = 1;
                 break;
             }
         }
         if (D_003FFC50 == 0) {
             switch (D_003FFCAC) {
+#ifndef VERSION_2001
             case 10:
+#endif
             case 5:
             case 6:
             case 8:

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -37,9 +38,11 @@ s32 func_0011EED0(u16 id) {
     case 0x10D:
         r = 0x190;
         break;
+#ifndef VERSION_2001
     case 0x10E:
         r = 0x1D0;
         break;
+#endif
     case 0x200:
         r = 0x184;
         break;
@@ -107,12 +110,14 @@ s32 func_0011EED0(u16 id) {
     case 0x808:
         r = 0x22;
         break;
+#ifndef VERSION_2001
     case 0x809:
         r = 0x22;
         break;
     case 0x80A:
         r = 0x22;
         break;
+#endif
     case 0x40B:
         r = 0x28;
         break;

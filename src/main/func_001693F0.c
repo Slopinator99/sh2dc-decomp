@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -26,8 +27,8 @@ s32 func_001693F0(s8 *dp) {
     f32 x, z;
     s32 i;
     f32 t[4];
-    register f32 *ta;
-    register s8 *wa;
+    V2001(register f32 *ta;, register s8 *wa;)
+    V2001(register s8 *wa;, register f32 *ta;)
     register f32 d;
 
     if (!(dp[4] & 4) || func_00144AD0() < 3 || n == 0 || b == NULL) {
@@ -53,14 +54,24 @@ s32 func_001693F0(s8 *dp) {
         t[2] = b->cz;
         wa = M2C_FIELD(dp, s8 **, 0x20);
         asm {
+#ifndef VERSION_2001
             addiu a0, wa, 0x20
+#endif
         }
         ta = t;
         asm {
             lwc1 d, 0(ta)
+#ifdef VERSION_2001
+            lwc1 f8, 0x20(wa)
+#else
             .word 0xC4880000 /* lwc1 f8, 0(a0) */
+#endif
             lwc1 f9, 8(ta)
+#ifdef VERSION_2001
+            lwc1 f10, 0x28(wa)
+#else
             .word 0xC48A0008 /* lwc1 f10, 8(a0) */
+#endif
             sub.s d, d, f8
             sub.s f9, f9, f10
             mula.s d, d

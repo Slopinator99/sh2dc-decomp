@@ -1,3 +1,4 @@
+#include "version.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -17,6 +18,25 @@ typedef s64 M2C_UNK64;
 M2C_UNK func_0018E4C0();
 void *Get_NowDrawEnvData();
 s32 *func_002413B0(M2C_UNK, s32);
+#ifdef VERSION_2001
+#ifdef VERSION_PAL
+#define DRAWN D_PAL_0103A9E0
+#else
+#define DRAWN D_PAL_01033CD0
+#endif
+extern s8 DRAWN;
+void func_0017C5A0(void)
+{
+  s8 *q = Get_NowDrawEnvData();
+  if (*(s32 *)q == 0xD0005 || *(s32 *)q == 0xD0009)
+    return;
+  if (q[8] == 0)
+  {
+    q[8] = -1;
+    DRAWN = 0;
+  }
+}
+#else
 void func_0017C5A0(void)
 {
   s32 temp_a1;
@@ -35,3 +55,4 @@ void func_0017C5A0(void)
     func_0018E4C0(1);
   }
 }
+#endif

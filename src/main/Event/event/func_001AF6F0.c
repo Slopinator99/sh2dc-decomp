@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -34,12 +35,14 @@ void func_001AF6F0(void)
   s32 work;
   s32 i;
   func_00175B70(D_011377B0, 0x4A0);
+#ifndef VERSION_2001
   if (D_0123626C == 1)
   {
     D_011377B0[0] |= 0x20;
     D_011377B0[0] |= 0x1000000;
     return;
   }
+#endif
   if ((((D_01236255 == 2) && (D_012361E2 & 1)) && (D_012361E2 & 2)) && (D_012361E2 & 4))
   {
     if (D_012361E2 & 8)
@@ -97,8 +100,10 @@ void func_001AF6F0(void)
     D_011377B0[0] |= 0x400;
     D_011377B0[0] |= 0x1000;
   }
+#ifndef VERSION_2001
   if ((work > 0) && (D_012361E4 & 0x40))
     D_011377B0[22] |= 0x80000;
+#endif
   if ((work == 3) || (D_012361E4 & 8))
     D_011377B0[0] |= 0x800;
   if (((D_012361E2 & 0x80) || ((D_012361E2 & 0x40) && (D_012361E5 >= 2))) || (D_012361E5 >= 3))

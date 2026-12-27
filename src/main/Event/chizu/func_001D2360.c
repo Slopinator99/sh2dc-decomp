@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -21,8 +22,10 @@ case 0x21: if (Y < -855.0f || (Z > -99431.0f && Y < -854.0f)) work = 8; else wor
 case 0x29: if (Y > -950.0f || (Z > -100000.0f && Y > -1200.0f)) work = 0xC; else work = 0xD; break;
 case 0x2A: if (bit(17)) work = 0xC; if (bit(18) || bit(19)) work = 0xD; break;
 case 0x46: if (bit(17)) work = 0xE; if (bit(18) || bit(19)) work = 0xF; break;
-case 0x91: if (Y < -920.0f || (Z < -20020.0f && Y < -874.0f)) work = 0x1D; else work = 0x1C; break;
+case 0x91: V2001(, case 0xAB:) if (Y < -920.0f || (Z < -20020.0f && Y < -874.0f)) work = 0x1D; else work = 0x1C; break;
+#ifndef VERSION_2001
 case 0xAB: if (Y < -920.0f || (Z < -20020.0f && Y < -874.0f)) work = 0x21; else work = 0x20; break;
+#endif
 case 0x47: if (Y >= -1000.0f || (Z > -219978.0f && Y > -1001.0f)) work = 0xE; else work = 0xF; break;
 case 0x48: if (Y < 645.0f) { if (Y > -1000.0f || (Y < -1001.0f && Z > -99992.0f && Y >= -1000.0f)) work = 0xC; else work = 0xF; } break;
 case 0xB8: if (bit(479) == 1) work = 0x18; else work = 0x1A; break;

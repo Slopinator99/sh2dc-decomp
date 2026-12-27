@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C38E0 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -14,5 +15,5 @@ s32 func_001B0BD0(s32 act, s32 use, s32 chk) { Sc *scp; J j; El *el; El *il; s32
  switch (kind) { case 2: case 7: case 10: switch (E(9)) { case 0xB: case 0xC: case 0xD: if (!func_001B1A30(el, &j)) continue; break; default: if (!func_001B1440(el, &j)) continue; break; } break; case 3: case 5: case 8: E(9); if (!func_001B1440(el, &j)) continue; break; case 4: case 6: case 9: E(9); if (!func_001B1A30(el, &j)) continue; break; }
  switch (kind) { case 5: case 6: case 7: case 8: case 9: case 10: if (E(0xB) && !chk) func_001B7760(E(10)); break; } return i; }
  if (chk) return -1; if (!act) return -1; if (D_011377A0->xC == 0) return -1;
- for (i = 0; ; i++) { il = &D_011377A0->xC[i]; kind = T(0); if (kind == 0) break; flag = T(3); if (FG(D_011377B0, flag)) continue; if (FG(D_011377B0, flag + 1)) continue; cond = T(1); if (!func_001B4060(cond, T(2), 1)) continue; if (!func_001B2070(il, &j)) continue;
- if (func_001849B0() && !func_001B3B40() && D_012361E0 != 0x2B && D_012361E0 != 0x2C && D_012361E0 != 0x2D && D_012361E0 != 0x2E && !D_0123626C) { switch (kind) { default: case 0: case 1: kind = 0x703; break; case 2: kind = 0x724; break; case 3: kind = 0x723; break; case 4: kind = 0x700; break; case 5: kind = 0x701; break; case 6: kind = 0x733; break; case 7: kind = 0x749; break; } scp = func_0011ED60(kind, flag); if (!scp) continue; if (!func_00131C70(scp)) continue; } return i + 0x400; } return -1; }
+ for (i = 0; ; i++) { il = &D_011377A0->xC[i]; kind = T(0); if (kind == V2001(0, 7)) break; flag = T(3); if (FG(D_011377B0, flag)) continue; if (FG(D_011377B0, flag + 1)) continue; cond = T(1); if (!func_001B4060(cond, T(2), 1)) continue; if (!func_001B2070(il, &j)) continue;
+ if (func_001849B0() && !func_001B3B40() && D_012361E0 != 0x2B && D_012361E0 != 0x2C && D_012361E0 != 0x2D && D_012361E0 != 0x2E V2001(&& !D_0123626C, )) { switch (kind) { default: case 0: case 1: kind = 0x703; break; case 2: kind = 0x724; break; case 3: kind = 0x723; break; case 4: kind = 0x700; break; case 5: kind = 0x701; break; case 6: kind = 0x733; break; V2001(case 7: kind = 0x749; break;, ) } scp = func_0011ED60(kind, flag); if (!scp) continue; if (!func_00131C70(scp)) continue; } return i + 0x400; } return -1; }

@@ -21,6 +21,27 @@ void func_00280590(u32 *tags, u16 fbp) {
     func_002BC6A8(&pk, 5, PAL(0x74007000, 0x72007000));
     func_002BC6A8(&pk, 3, 0xC002000);
     func_002BC6A8(&pk, 5, PAL(0x8C009000, 0x8E009000));
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    if (func_002819B0()) {
+        func_002BC6A8(&pk, 0, 0x106);
+        func_002BC6A8(&pk, 1, 0x80000000);
+        func_002BC6A8(&pk, 5, 0x170007000LL);
+        func_002BC6A8(&pk, 5, 0x175409000LL);
+        func_002BC6A8(&pk, 0, 0x106);
+        func_002BC6A8(&pk, 1, 0x80000000);
+        func_002BC6A8(&pk, 5, 0x18AC07000LL);
+        func_002BC6A8(&pk, 5, 0x190009000LL);
+    } else {
+        func_002BC6A8(&pk, 0, 0x106);
+        func_002BC6A8(&pk, 1, 0x80000000);
+        func_002BC6A8(&pk, 5, 0x170007000LL);
+        func_002BC6A8(&pk, 5, 0x174009000LL);
+        func_002BC6A8(&pk, 0, 0x106);
+        func_002BC6A8(&pk, 1, 0x80000000);
+        func_002BC6A8(&pk, 5, 0x18C007000LL);
+        func_002BC6A8(&pk, 5, 0x190009000LL);
+    }
+#else
     h = func_002819B0() ? PAL(0x54, 0x34) : PAL(0x40, 0x20);
     func_002BC6A8(&pk, 0, 0x106);
     func_002BC6A8(&pk, 1, 0x80000000);
@@ -30,6 +51,7 @@ void func_00280590(u32 *tags, u16 fbp) {
     func_002BC6A8(&pk, 1, 0x80000000);
     func_002BC6A8(&pk, 5, ((s64)((0x900 - h) << 4) << 16) | 0x100007000LL);
     func_002BC6A8(&pk, 5, 0x190009000LL);
+#endif
     func_002BC600(&pk);
     func_002BC518(&pk);
 }

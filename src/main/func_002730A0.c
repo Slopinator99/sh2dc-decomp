@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -7,12 +8,14 @@ static void tu_context(void) { qd_[2] = qd_[39] | 59283; hi_(qi_[45], 1, 2, 3); 
 typedef struct { u8 p0[0x10]; s16 x10; u8 p1[0xE]; f32 x20, x24, x28; } Pl;
 s32 func_002841A0(void); void func_00276610(void); void func_001A61B0(f32 *); s32 func_001AF010(f32, f32, f32); s32 func_001AEFD0(f32, f32, f32); void func_001ADFE0(void); f32 func_00276440(void);
 void func_002730A0(Pl *pl, s16 *st, f32 *pos, f32 *vec, s32 a4, s32 a5, s32 a6) {
+#ifndef VERSION_2001
     f32 cam[4]; f32 d;
+#endif
     if (a4 == 0) {
         switch (a5) {
         case 9:
             switch (a6) {
-            case 0x40: if (func_002841A0() == 0) { *st = 4; vec[0] = -0.707f; vec[1] = 0.6f; vec[2] = 0.0f; vec[3] = 0.0f; } break;
+            case 0x40: if (func_002841A0() == 0) { *st = 4; vec[0] = -0.707f; vec[1] = 0.6f; V2001(vec[2] = 0.0f; vec[3] = 0.0f;, ) } break;
             case 0x48: *st = 3; break;
             }
             break;
@@ -28,6 +31,7 @@ void func_002730A0(Pl *pl, s16 *st, f32 *pos, f32 *vec, s32 a4, s32 a5, s32 a6) 
             case 0x35: if (func_002841A0() == 0) { *st = 4; vec[0] = 0.0f; vec[1] = 0.866f; vec[2] = 0.7f; func_00276610(); } break;
             }
             break;
+#ifndef VERSION_2001
         case 8: if (a6 == 9) { if (pos[2] < 20350.0f) pos[2] = 20350.0f; } break;
         case 0x10:
             func_001A61B0(cam);
@@ -72,12 +76,16 @@ void func_002730A0(Pl *pl, s16 *st, f32 *pos, f32 *vec, s32 a4, s32 a5, s32 a6) 
                 break;
             }
             break;
+#endif
         }
     } else {
+#ifndef VERSION_2001
         d = func_00276440();
+#endif
         switch (a4) {
         case 0x52: if (pl->x10 == 0x104) { *st = 4; vec[0] = -0.00404023f; vec[1] = 0.6262416f; vec[2] = 0.7796187f; } break;
         case 0x5F: if (func_00276440() >= 3294.0f) *st = 4; break;
+#ifndef VERSION_2001
         case 0x63: if (d < 1439.0f) *st = 9; else { pos[0] = 59500.0f; pos[1] = -1500.0f; pos[2] = 20250.0f; } break;
         case 0x66:
             if (func_001AEFD0(d, 463.0f, 878.0f) && func_001AEFD0(pos[0], -19800.0f, -18700.0f) && func_001AEFD0(pos[2], 19600.0f, 19700.0f)) *st = 9;
@@ -89,6 +97,7 @@ void func_002730A0(Pl *pl, s16 *st, f32 *pos, f32 *vec, s32 a4, s32 a5, s32 a6) 
             else if (d > 5200.0f && d <= 7091.0f) *st = 9;
             else if (d > 7091.0f && pos[0] == -18249.0f && pos[2] == 20875.0f) *st = 9;
             break;
+#endif
         }
     }
 }

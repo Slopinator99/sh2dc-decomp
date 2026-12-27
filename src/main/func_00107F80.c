@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "version.h"
 /* tu_context: stand-in for the function that preceded this one in its original source file (see tools/mwcc_post.py); not original code */
 float ctx_h(float, float);
 static void tu_context(void) { ctx_h(1.0f, 2.0f); ctx_h(2.0f, 3.0f); ctx_h(3.0f, 4.0f); ctx_h(4.0f, 5.0f); ctx_h(5.0f, 6.0f); ctx_h(6.0f, 7.0f); ctx_h(7.0f, 8.0f); ctx_h(8.0f, 9.0f); ctx_h(9.0f, 10.0f); ctx_h(10.0f, 11.0f); ctx_h(11.0f, 12.0f); ctx_h(12.0f, 13.0f); }
@@ -11,11 +12,11 @@ extern In D_003FFAAC[10]; extern f32 D_003FFBF4, D_003FFBF8, D_003FFBEC, D_003FF
 void func_00192710(s32, s32, void *); void func_001C8E50(void *); void func_001C91F0(void *); void func_001C96D0(void *, void *); s32 func_00107E50(u8); s32 func_00107DC0(s32, s32); s32 func_001B0BD0(s32, s32, s32); s32 func_00107AE0(void); s32 func_001079C0(void); s32 func_00107A50(void); s32 func_00107960(void); f32 func_00107B20(void); f32 func_00107C50(void); void func_00117CB0(void *); void func_001B2760(void); s32 func_001D10A0(s32, u64); s32 func_001D1100(s32, u64); void func_00175B70(void *, s32);
 static inline s32 ABS(register s32 x) {
  asm {
- .set noreorder
+ ASM_NOREORDER
  slt t7, x, $0
  neg t6, x
  movn x, t6, t7
- .set reorder
+ ASM_REORDER
  }
  return x;
 }
@@ -25,7 +26,13 @@ static inline s32 B1(s32 x) { if (x) return 1; return 0; }
 #define DZ(F_, n) if (ABS(s->F_) < n) s->F_ = 0;
 #define CL(x) ((x) < 0 ? 0 : (x) > 0x40 ? 0x40 : (x))
 #define LO(a) ((a) < 0x20 ? 0.0f : (f32)(a))
+#ifdef VERSION_2001
+#define ST(F_, g, lo) if (s->F_ >= 0) { f32 x = s->F_; f32 hi = 104.0f; g = func_00107BF0(x, lo, hi); } else { f32 x = -s->F_; f32 hi = 104.0f; g = -func_00107BF0(x, lo, hi); }
+#define STF(F_, g, lo) if (s->F_ >= 0) g = func_00107BF0(s->F_, lo, 104.0f); else g = -func_00107BF0(-s->F_, lo, 104.0f);
+#else
+#define STF ST
 #define ST(F_, g, lo) if (s->F_ >= 0) g = func_00107BF0(s->F_, lo, 104.0f); else g = -func_00107BF0(-s->F_, lo, 104.0f);
+#endif
 #pragma dont_inline on
 static float func_00107BF0(float a0, float a1, float a2) {
     a0 = (a0 < a1) ? a1 : ((a0 > a2) ? a2 : a0);
@@ -39,9 +46,9 @@ if (D_01236254 <= 1) { if (s->x2) { if (s->x0 == 0 || func_001B0BD0(1, 0, 1) == 
 s->x7 = pd.b2_4; if (!(D_003FF780->x4 & 0x2000) && !(D_003FF780->x4 & 0x4000) && D_01236260 == 1 && P(0x20000000)) D_003FF7FD = !D_003FF7FD;
 s->x5 = P(0x40000); s->x8 = P(0x80000); s->a = pd.b0_3; s->b = func_00107AE0(); s->xB = P(0x10000); s->xF = H(0x800) - 0x80; s->xE = H(0x400) - 0x80; s->xD = H(0x20) - 0x80; s->xC = H(0x10) - 0x80;
 DZ(xD, 0x40) DZ(xC, 0x40) DZ(xF, 0x26) DZ(xE, 0x26)
-if (D_01236268 == 0) { b = (s8)(ABS(s->xD) / 2); a = CL((s8)b); b = (s8)(ABS(s->xC) / 2); b = CL((s8)b); if (ABS(s->xD) < (s8)b) s->xD = 0; if (ABS(s->xC) < (s8)a) s->xC = 0; } else { b = 0; a = (s8)b; }
+if (D_01236268 == 0) { b = (s8)(ABS(s->xD) / 2); a = CL((s8)b); b = (s8)(ABS(s->xC) / 2); b = CL((s8)b); if (ABS(s->xD) < V2001((s8)b, b)) s->xD = 0; if (ABS(s->xC) < (s8)a) s->xC = 0; } else { b = 0; a = (s8)b; }
 if (s->xC >= 0) D_003FFBF4 = func_00107BF0(s->xC, LO((s8)a), 104.0f); else D_003FFBF4 = -func_00107BF0(-s->xC, LO((s8)a), 104.0f);
-ST(xD, D_003FFBF8, 0.0f) ST(xE, D_003FFBEC, 38.0f) ST(xF, D_003FFBF0, 38.0f)
+ST(xD, D_003FFBF8, 0.0f) ST(xE, D_003FFBEC, 38.0f) STF(xF, D_003FFBF0, 38.0f)
 s->x10 = buf.xA; s->x11 = buf.xB; s->x12 = buf.x9; s->x13 = buf.x8; if (s->x10 == 0 && s->x11 == 0 && s->x12 == 0 && s->x13 == 0 && (s->xC || s->xD)) D_003FFC0A = 1; else D_003FFC0A = 0;
 switch (D_01236268) { case 0: s->x1A = pd.b1_6; s->x1B = pd.b2_0; s->x1C.c.a = func_001079C0(); s->x1C.c.b = func_00107A50(); s->x18 = func_00107960(); break; case 1: s->x1C.f = func_00107B20(); D_003FFBFC = func_00107C50(); break; }
-if (D_003FF780->x4 & 0x4000) { func_00175B70(s, 0x20); func_00117CB0(D_003FF780); if (D_003FFC1C == 0) { if (P(4) || P(8) || P(0x8000000) || P(0x4000000) || P(1) || P(2) || P(0x10000000) || P(0x200000) || (D_003FFBF4 > 0.0f && D_003FF778 <= 0.0f) || (D_003FFBF4 < 0.0f && D_003FF778 >= 0.0f) || (D_003FFBF8 > 0.0f && D_003FF770 <= 0.0f) || (D_003FFBF8 < 0.0f && D_003FF770 >= 0.0f)) func_001B2760(); } } }
+if (D_003FF780->x4 & 0x4000) { func_00175B70(s, 0x20); V2001(, if (D_01236268 == 1)) func_00117CB0(D_003FF780); if (D_003FFC1C == 0) { if (P(4) || P(8) || P(0x8000000) || P(0x4000000) || P(1) || P(2) || P(0x10000000) || P(0x200000) || (D_003FFBF4 > 0.0f && D_003FF778 <= 0.0f) || (D_003FFBF4 < 0.0f && D_003FF778 >= 0.0f) || (D_003FFBF8 > 0.0f && D_003FF770 <= 0.0f) || (D_003FFBF8 < 0.0f && D_003FF770 >= 0.0f)) func_001B2760(); } } }

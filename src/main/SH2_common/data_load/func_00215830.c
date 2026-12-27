@@ -1,4 +1,5 @@
 /* DataLoadMessage (src/SH2_common/data_load.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -24,6 +25,10 @@ extern M2C_UNK D_003747D0;
 extern M2C_UNK D_003747F0;
 extern M2C_UNK D_00374810;
 extern M2C_UNK D_00374830;
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+extern M2C_UNK D_PAL_0036A590;
+extern M2C_UNK D_PAL_01269480;
+#endif
 extern s32 D_00374850[][6];
 extern s32 D_011C1E50;
 extern s32 D_011C1E58;
@@ -108,6 +113,12 @@ s32 DataLoadMessage(u32 arg0) {
         FcRead((&D_00374810)[D_01236266], &D_0129AA80);
         var_s0 = FcRead((&D_00374830)[D_01236266], &D_0129BA80);
         break;
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    case 9:
+        D_011C1E58 = (&D_PAL_0036A590)[D_01236266];
+        shMemCopy(&D_011C1E80, &D_PAL_01269480, 0x1000);
+        break;
+#endif
     case 10:
         D_011C1E58 = (&D_00374810)[D_01236266];
         shMemCopy(&D_011C1E80, &D_0129AA80, 0x1000);

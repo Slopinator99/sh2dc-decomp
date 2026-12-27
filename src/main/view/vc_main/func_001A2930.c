@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -9,20 +10,30 @@ typedef struct { u8 p0[0x60]; V4 cam; u8 p1[0x34]; f32 xA4; u8 p2[0xF8]; V4 char
 typedef struct { u8 p0[0x24]; s32 x24; } Room; typedef struct { u8 p0[0x20]; f32 x20; } Pl;
 extern Room *D_011377A0; extern Pl *D_003FF780; extern u16 D_010F6DD8; extern f32 D_0120D8EC; extern u8 D_012361E0;
 f32 func_001AF060(Near *, V4 *, V4 *); f32 func_001AF240(Near *, V4 *, V4 *); s32 func_001BAAB0(s32);
-static inline f32 dist_xz(register V4 *b, register V4 *a) {
+#ifdef VERSION_2001
+#define DA 0x1A0
+#define DB 0x60
+#define DTYPE W
+#else
+#define DA 0
+#define DB 0
+#define DTYPE V4
+#endif
+static inline f32 dist_xz(register DTYPE *b, register DTYPE *a) {
     register f32 r;
     asm {
-        .set noreorder
-        lwc1 r, 0(a)
-        lwc1 $f8, 0(b)
-        lwc1 $f9, 8(a)
-        lwc1 $f10, 8(b)
+        ASM_NOREORDER
+        lwc1 r, DA(a)
+        lwc1 $f8, DB(b)
+        lwc1 $f9, DA + 8(a)
+        lwc1 $f10, DB + 8(b)
         sub.s r, r, $f8
         sub.s $f9, $f9, $f10
         mula.s r, r
         madd.s r, $f9, $f9
         sqrt.s r, r
-        .set reorder
+        V2001(, nop)
+        ASM_REORDER
     }
     return r;
 }
@@ -30,7 +41,9 @@ static inline f32 clampf(register f32 v, register f32 hi, register f32 lo) {
     asm {
         .set noreorder
         max.s v, v, lo
+        V2001(, nop)
         min.s v, v, hi
+        V2001(, nop)
         .set reorder
     }
     return v;
@@ -39,7 +52,7 @@ static inline f32 fmax1(register f32 a, register f32 b) { asm { max.s a, a, b } 
 void func_001A2930(V4 *tgt, W *w) {
     f32 dist; f32 near; Rd *rd; f32 min_y, max_y; f32 y; f32 a, b, ofs, cy, d, lo, hi, t;
     rd = w->near.rd;
-    dist = dist_xz(&w->cam, &w->chara);
+    dist = dist_xz(V2001(&w->cam, w), V2001(&w->chara, w));
     if (rd->type == 4 || rd->type == 5) {
         if (w->near.rd->x6C != 4) near = func_001AF060(&w->near, &w->chara, &w->cam);
         else {
@@ -70,13 +83,13 @@ void func_001A2930(V4 *tgt, W *w) {
     case 2: max_y = min_y = rd->min_y * (1.0f - near) + rd->max_y * near; break;
     case 3: min_y = rd->min_y; max_y = rd->max_y; break;
     case 4: {
-        if (func_001BAAB0(0) || D_011377A0->x24 == 5) { if (D_012361E0 <= 0x34) a = -250.0f; else a = -125.0f; } else { if (D_012361E0 <= 0x34) a = 0.0f; else a = 125.0f; }
+        if (func_001BAAB0(0) || D_011377A0->x24 == 5) { V2001(if (D_012361E0 <= 0x34) a = -250.0f; else a = -125.0f, a = -250.0f); } else { V2001(if (D_012361E0 <= 0x34) a = 0.0f; else a = 125.0f, a = 0.0f); }
         b = w->xA4;
         if (w->near.rd->x6C == 0) { a += w->near.rd->x70; b += w->near.rd->x70; }
         min_y = max_y = (1.0f - near) * (a + (rd->max_y + w->chara.y)) + b * near;
         break; }
     case 5: {
-        if (func_001BAAB0(0) || D_011377A0->x24 == 5) { if (D_012361E0 <= 0x34) a = -250.0f; else a = -125.0f; } else { if (D_012361E0 <= 0x34) a = 0.0f; else a = 125.0f; }
+        if (func_001BAAB0(0) || D_011377A0->x24 == 5) { V2001(if (D_012361E0 <= 0x34) a = -250.0f; else a = -125.0f, a = -250.0f); } else { V2001(if (D_012361E0 <= 0x34) a = 0.0f; else a = 125.0f, a = 0.0f); }
         b = w->xA4;
         if (w->near.rd->x6C == 0) { a += w->near.rd->x70; b += w->near.rd->x70; }
         max_y = min_y = (1.0f - near) * (a + (rd->min_y + w->chara.y)) + b * near;

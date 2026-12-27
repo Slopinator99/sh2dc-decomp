@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Water_80 (src/Effect2/hh_class_water_80.c, beta debug symbols, exact) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64;
@@ -128,19 +129,23 @@ u32 func_0028DBF0(void *pBlock, ImpactQueue_Element *pElement) {
         if (pThis->Area_Enable_Table[0] != 0 && pThis->Timer - pThis->Area_WavePostTime[0] > D_003AA260) {
             WaveArea_Infomeation *pInfo = &D_003AA020[0];
             Wave_Element wave_element;
-            u32 post_grid[3][2];
+            u32 post_grid[V2001S(3, 3, 4)][2];
             u32 disable_num;
             u32 wave_type_index;
             u32 x;
             u32 z;
-            disable_num = func_0029A248() % 3;
+            disable_num = func_0029A248() % V2001S(3, 3, 4);
             post_grid[0][0] = 0;
             post_grid[0][1] = func_0029A248() % pInfo->Grid_Index[1];
             post_grid[1][0] = pInfo->Grid_Index[0] - 1;
             post_grid[1][1] = func_0029A248() % pInfo->Grid_Index[1];
             post_grid[2][0] = func_0029A248() % pInfo->Grid_Index[0];
             post_grid[2][1] = 0;
-            for (i = 0; i < 3; i++) {
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+            post_grid[3][0] = func_0029A248() % pInfo->Grid_Index[0];
+            post_grid[3][1] = 0;
+#endif
+            for (i = 0; i < V2001S(3, 3, 4); i++) {
                 x = post_grid[i][0];
                 z = post_grid[i][1];
                 wave_type_index = func_0029A248() % 3;

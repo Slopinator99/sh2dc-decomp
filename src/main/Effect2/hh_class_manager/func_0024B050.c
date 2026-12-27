@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* func_0024B050 (the descriptor ring push), QueueObject_deQueue (func_0024B0E0) and ImpactDescriptor_Post (src/Effect2/hh_class_manager.c). One file
    because func_0024B050 is static: ImpactDescriptor_Post keeps its result in t1 across the call, which mwcc only
    does for a static callee defined earlier in the same file. */
@@ -61,7 +62,7 @@ extern s8 D_003C9050[];
 s32 func_0024B9D0(s8 *mgr, Q64 *e) {
     s32 ret = 0;
 
-    if (*(u32 *)e >= 0x39) {
+    if (*(u32 *)e >= V2001(0x39, 0x38)) {
         func_001EA410(D_003C9050);
         for (;;) {
         }

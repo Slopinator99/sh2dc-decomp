@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
+#include "version.h"
 #pragma fast_fptosi on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -21,11 +22,13 @@ void func_0015F700(En *dp) {
         func_00161570(dp, 1);
         dp->sub = 1;
     }
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     if (func_00145790() && dp->dist < 1000.0f) {
         dp->act = 1;
         dp->sub = 0;
         return;
     }
+#endif
     dp->u28 = func_00145B00(dp);
     dp->ang = dp->scp->ry;
     func_001610A0(dp);

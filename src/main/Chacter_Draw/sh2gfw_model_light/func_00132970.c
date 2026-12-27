@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -28,7 +29,7 @@ void func_00132970(void) {
             break;
         case 2:
             func_001282B0(0);
-            if (func_0017BB80() && ((D_01137C60 >> 18) & 1) && !((D_011377FC >> 17) & 1)) {
+            if (func_0017BB80() && ((D_01137C60 >> V2001(18, 15)) & 1) && !((D_011377FC >> 17) & 1)) {
                 func_002BDDF0(spotdir, spotdir, -1.0f);
                 func_002BDDF0(coltmp, spotcol, 0.075f);
                 {
@@ -44,6 +45,7 @@ void func_00132970(void) {
                 if (func_00283EB0() - 0.075f <= 0.001f) {
                     func_001282B0(1);
                 } else {
+#ifndef VERSION_2001
                     if (D_0123626C == 1) {
                         V4 v = D_002D2A60;
                         f32 m[4][4];
@@ -52,6 +54,7 @@ void func_00132970(void) {
                         func_002BE0A0(m, m, D_003FF780->roty);
                         func_002BDB88(spotdir, m, v.v);
                     }
+#endif
                     func_002BDDF0(spotdir, spotdir, -1.0f);
                     func_002BDDF0(coltmp, spotcol, 0.075f);
                     {
@@ -65,9 +68,12 @@ void func_00132970(void) {
                     func_00128330(1, spotdir, coltmp);
                 }
                 if (func_0017BB80() == 0) {
+#ifndef VERSION_2001
                     if (func_00241360 != 0) {
                         func_00128690(0, func_0017BBB0(), func_0017BBE0(), func_0017BC10(), func_0017BC40());
-                    } else {
+                    } else
+#endif
+                    {
                         func_00128690(0, func_0017BBB0(), func_0017BBE0(), spotcol, decayparms);
                     }
                 } else if (func_00183E20()) {

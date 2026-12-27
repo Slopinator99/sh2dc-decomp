@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 /* CharaAdminPlayableDisplay (src/Event/chara_admin.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -33,8 +34,10 @@ void func_001D9AD0(s32 arg0) {
             break;
         case 0x105:
         case 0x125:
+#ifndef VERSION_2001
         case 0x10E:
         case 0x12E:
+#endif
             if (arg0 & 4) {
                 M2C_FIELD(p, s32 *, 4) |= 0x10;
             } else {
@@ -55,10 +58,12 @@ void func_001D9AD0(s32 arg0) {
         case 0x826:
         case 0x807:
         case 0x827:
+#ifndef VERSION_2001
         case 0x809:
         case 0x829:
         case 0x80A:
         case 0x82A:
+#endif
             if (arg0 & 2) {
                 M2C_FIELD(p, s32 *, 4) |= 0x10;
             } else {

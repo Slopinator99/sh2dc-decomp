@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* Per-stage/room shadow parameters (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
+#include "version.h"
 typedef struct {
     short a;
     short level;        /* 0x02 */
@@ -143,6 +144,7 @@ void func_00271550(ShadowParam *out, ShadowLight *l, int stage, int room) {
             out->level = 999;
         }
         break;
+#ifndef VERSION_2001
     case 16:
         switch (room) {
         case 0x21:
@@ -160,5 +162,6 @@ void func_00271550(ShadowParam *out, ShadowLight *l, int stage, int room) {
             break;
         }
         break;
+#endif
     }
 }

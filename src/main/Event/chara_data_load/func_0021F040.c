@@ -10,7 +10,9 @@ void func_00175B70(void *, s32); void func_0021F950(EL *, s32, s32);
 void func_0021F040(void) {
     EL e[2];
     s32 i;
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     func_00175B70(e, 0x70);
+#endif
 #ifndef VERSION_2001
     if (D_0123626C == 1) {
         for (i = 0; D_00375F10[i].rm != -1; i++) {
@@ -37,6 +39,9 @@ void func_0021F040(void) {
                 break;
             }
         }
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        func_00175B70(e, 0x70);
+#endif
         e[0].kind = 2;
         if (D_011377A0->u28 == 1) {
             e[0].id = 0x101;

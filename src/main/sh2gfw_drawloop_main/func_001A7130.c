@@ -44,9 +44,16 @@ extern Q_WORDDATA D_0064EFB0;
 void Noise_and_FontDraw(s32 arg0) {
     Q_WORDDATA *sp20 __attribute__((aligned(16)));
 
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    if (arg0 != 0) {
+        d1sSync(0, -1);
+    }
+    fjFontDrawExec();
+#else
     if (arg0 == 0) {
         fjFontDrawExec();
     }
+#endif
     if (Noise_Packet != 0) {
         sp20 = &D_0064EFB0;
         if (D_002D6DD0 == 1) {
@@ -56,6 +63,14 @@ void Noise_and_FontDraw(s32 arg0) {
         }
         d1cSend(&D_0064EFB0);
     }
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    if (arg0 != 0) {
+        func_00181A00(0x1FF, 0, 1, 0x1FF);
+        if (DramaDemoNumber() != 0) {
+            func_00181840(0, 0, 0, 0);
+        }
+    }
+#else
     if (arg0 != 0) {
 #ifdef VERSION_PAL
         func_00181A00(0, 0x1FE, 0x1FF, 0x1FF);
@@ -71,4 +86,5 @@ void Noise_and_FontDraw(s32 arg0) {
 #endif
         fjFontDrawExec();
     }
+#endif
 }

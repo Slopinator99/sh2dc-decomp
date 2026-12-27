@@ -54,7 +54,7 @@ def comp(text,out,cc=None,defs=VD,name='in'):
         m=re.match(r'/\* CFLAGS: (.*?) \*/',h);o=(m[1] if m else '-O2,p').split()
         if 'VERSION_PAL' in defs and (q:=re.search(r'^/\* PAL CFLAGS: (.*?) \*/',text,re.M)):o=q[1].split()
         c='tools/mwcps2/mwccps2.exe';post=[]
-        for k,a in(('--mwcc233',None),('--orig-mfc1','--mfc1'),('--asm-mark','--mark'),('--tu-context','--tu-context')):
+        for k,a in(('--mwcc233',None),('--orig-mfc1','--mfc1'),('--asm-mark','--mark'),('--tu-context','--tu-context'),('--tu-callee','--tu-callee')):
             if k in o:
                 o.remove(k)
                 if a:post.append(a)

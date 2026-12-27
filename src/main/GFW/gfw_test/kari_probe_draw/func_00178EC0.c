@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -65,19 +66,38 @@ void func_00178EC0(u64 *res) {
         break;
     case 7:
         ded = func_00241150();
+#ifdef VERSION_2001
+        realsnum = ded->x5; snum = ded->x8;
+        if (snum > 0) realsnum += snum; else snum = 0;
+#else
         snum = ded->x8 + 1; realsnum = ded->x5 + snum;
+#endif
         if (realsnum <= 0) break;
         if (D_002D6DF6 > realsnum) D_002D6DF6 = 0;
         sld = (Sld *)(ded + 1);
+#ifdef VERSION_2001
+        sld = (Sld *)((Pld *)sld + ded->x7);
+        no = D_002D6DF6;
+        if (!(no < ded->x8)) {
+            sld += snum;
+            sld = (Sld *)((Pld *)sld + ded->x6);
+            sld += no - snum;
+        } else {
+            sld += (u8)no;
+        }
+        {
+#else
         no = D_002D6DF6;
         if (no < snum) {
             sld += (u8)no;
+#endif
             func_0029AF08(buf, D_003C26B8, no, sld->f[0], sld->f[1], sld->f[2]); E(8, iy);
             func_0029AF08(buf, D_003C26D0, D_002D6DF6, sld->f[6], 0.02f * sld->f[6]); E(8, iy + 8);
             func_0029AF08(buf, D_003C26F0, D_002D6DF6, sld->f[7], 0.02f * sld->f[7]); E(8, iy + 0x10);
             func_0029AF08(buf, D_003C2710, D_002D6DF6, sld->f[4]); E(8, iy + 0x18);
             func_0029AF08(buf, D_003C2730, sld->f[8], sld->f[9], sld->f[10]); E(8, iy + 0x20);
             func_0029AF08(buf, D_003C2740, sld->f[12], sld->f[13], sld->f[14]); E(8, iy + 0x28);
+#ifndef VERSION_2001
         } else if (ded->x5 > 0) {
             sld += snum;
             sld = (Sld *)((Pld *)sld + (ded->x7 + ded->x6));
@@ -88,6 +108,7 @@ void func_00178EC0(u64 *res) {
             func_0029AF08(buf, D_003C27B0, D_002D6DF6, sld->f[4]); E(8, iy + 0x18);
             func_0029AF08(buf, D_003C2730, sld->f[8], sld->f[9], sld->f[10]); E(8, iy + 0x20);
             func_0029AF08(buf, D_003C2740, sld->f[12], sld->f[13], sld->f[14]); E(8, iy + 0x28);
+#endif
         }
         break;
     case 8:
@@ -123,7 +144,7 @@ void func_00178EC0(u64 *res) {
         ded = func_00241150();
         if (ded->x7 == 0) break;
         pld = (Pld *)(ded + 1);
-        if (ded->x8 >= 0) pld = (Pld *)((Sld *)pld + (ded->x8 + 1));
+        if (V2001S(ded->x8 >= 0, ded->x8 >= 0, ded->x8 > 0)) pld = (Pld *)((Sld *)pld + V2001S((ded->x8 + 1), (ded->x8 + 1), ded->x8));
         no = D_002D6DF5; pld += no;
         func_0029AF08(buf, D_003C2940, (u8)no, pld->f[0], pld->f[1], pld->f[2]); E(8, iy);
         func_0029AF08(buf, D_003C2950, D_002D6DF5, pld->f[4], 0.02f * pld->f[4]); E(8, iy + 8);

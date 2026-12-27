@@ -1,3 +1,4 @@
+#include "version.h"
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -22,16 +23,24 @@ void func_00107720(s32 arg0, s8 *arg1) {
 
     temp_a2 = arg0 & 0xFF;
     M2C_FIELD(arg1, s32 *, 0x94) = *(&D_003C0990[temp_a2]);
+#ifdef VERSION_2001
+    if (temp_a2 == 4) goto flags;
+    if (temp_a2 != 5) return;
+flags:
+#else
     switch (temp_a2) {
     case 4:
     case 5:
     case 0xA:
+#endif
     if (D_003FF7E4 != 0) {
         func_001075E0(arg1 + 0x94, 2, temp_a2);
         func_001075E0(arg1 + 0x94, 8);
         func_001075E0(arg1 + 0x94, 0x20);
         func_001075E0(arg1 + 0x94, 0x80);
     }
+#ifndef VERSION_2001
         break;
     }
+#endif
 }

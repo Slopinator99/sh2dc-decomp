@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -8,7 +9,7 @@ typedef struct { s32 x0; s16 x4; u16 x6, x8; u8 xA; s8 xB; } Inf;
 typedef struct { Skl *x0; s32 x4, x8, xC, x10, x14, x18, x1C, x20; s16 x24, x26, x28, x2A; u16 x2C, x2E; u8 x30; s8 x31; s16 x32; Inf *x34, *x38; u8 p[0x54]; } An;
 s32 func_00206950(void); void func_00100B20(An *, s32, s32, s32); s32 func_001002D0(s32, Skl *, s32, s32 *); void func_001017C0(An *); static inline void ip(register f32 *o, register f32 *p, register f32 *q, register f32 t) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         mfc1 $t7, t
         qmtc2.ni $t7, $vf6
         vsubx.w $vf6, $vf0, $vf6x
@@ -17,7 +18,7 @@ s32 func_00206950(void); void func_00100B20(An *, s32, s32, s32); s32 func_00100
         vmulax.xyzw $ACC, $vf4, $vf6x
         vmaddw.xyzw $vf4, $vf5, $vf6w
         sqc2 $vf4, 0(o)
-        .set reorder
+        ASM_REORDER
     }
 }
 typedef struct Q4 { f32 v[4]; } Q4;
@@ -61,8 +62,8 @@ s32 func_00102020(An *ap, s32 type) {
         t_count = ap->x18;
         if (ap->x38->xA == 1) {
             if (t_count < 0) t_count += (end - start + 1) << 12; else if (t_count >= (end - start + 1) << 12) t_count -= (end - start + 1) << 12;
-        } else if (t_count <= 0) { t_count = 0; ap->x1C = 0; ap->x31 = -1; ap->x2C = start; }
-        else if (t_count >= (end - start) << 12) { t_count = (end - start) << 12; ap->x1C = 0xFFF; ap->x31 = -1; }
+        } else if (t_count <= 0) { t_count = 0; V2001S(ap->x1C = 0;, ap->x1C = 0;, ) ap->x31 = -1; ap->x2C = start; }
+        else if (t_count >= (end - start) << 12) { t_count = (end - start) << 12; V2001S(ap->x1C = 0xFFF;, ap->x1C = 0xFFF;, ) ap->x31 = -1; }
         ap->x18 = t_count;
         } break;
     case 3: case 5: case 7: { s32 inter;
@@ -125,9 +126,13 @@ s32 func_00102020(An *ap, s32 type) {
         for (i1 = 0, t = 0.00024414062f * (f32)ap->x1C, stp = ap->x0; stp != 0; i1++, stp = stp->next) { if (stp->xE4 == 0) func_00100140(&stp->x10, &stp->x10, &backup[i1], t); }
         ap->x31 = 9; } break;
 
-    case 2: ap->x31 = 1; func_00102020(ap, type); break;
+    case 2:
+#ifdef VERSION_2001
+        if (ap->x31 != -1) { ap->x28 = dt * (ap->x38->x4 + ap->x24); ap->x18 += ap->x28; }
+#endif
+        ap->x31 = 1; func_00102020(ap, type); break;
     }
-    if (type == 1) {
+    if (type V2001S(== 1, == 1, != 0)) {
         func_00104850(ap->x0);
         switch (ap[1].x31) {
         case -1: case 0: case 1: case 2: func_00100B20(ap, 1, 2, 1); break;

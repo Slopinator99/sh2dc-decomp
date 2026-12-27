@@ -22,7 +22,12 @@ out of the values that live up to a later helper call (so a value sits in a2 ins
 the earlier function that raised it: it only sets that state, and is dropped the way the original linker dropped
 unused functions. It must not be called by anything. See docs/handmatch-plan.md, "Round 10 lessons".
 
-  mwcc_post.py [--mfc1] [--mark] [--tu-context] in.o out.o      (default: --mfc1)
+`--tu-callee` (opt-in per file) turns every static function named `callee_<name>` into the external symbol `<name>`. When
+a function and its callee were in the same original source file, mwcc knows which registers the callee leaves alone and
+keeps values in them across the call. A file that holds only the caller defines the callee a second time under this
+name; the copy is dropped here, and the call goes to the real function.
+
+  mwcc_post.py [--mfc1] [--mark] [--tu-context] [--tu-callee] in.o out.o      (default: --mfc1)
 
 The object stays a valid relocatable: .text is shrunk in place (other sections keep their file offsets), PC-relative
 branches inside .text are re-aimed, and relocation offsets, R_MIPS_26/R_MIPS_32 addends against .text and .text
@@ -288,6 +293,42 @@ def drop_context(data):
     return bytes(data)
 
 
+def drop_callees(data):
+    """replace every static function `callee_<name>` by the undefined symbol `<name>` and empty its section"""
+    data = bytearray(data)
+    shoff, = struct.unpack_from("<I", data, 0x20)
+    shentsize, shnum = struct.unpack_from("<HH", data, 0x2E)
+    sh = [list(struct.unpack_from("<IIIIIIIIII", data, shoff + i * shentsize)) for i in range(shnum)]
+    sti = next(i for i, s in enumerate(sh) if s[1] == SHT_SYMTAB)
+    st = sh[sti]
+    strs = sh[st[6]]
+    syms = [struct.unpack_from("<IIIBBH", data, st[4] + 16 * n) for n in range(st[5] // 16)]
+    new = {}  # old symbol number -> new one
+    for n, (name, _, _, info, other, shndx) in enumerate(syms):
+        if info & 15 != 2 or not data[strs[4] + name:].startswith(b"callee_"):
+            continue
+        if any(m != n and s[3] & 15 == 2 and s[5] == shndx for m, s in enumerate(syms)):
+            sys.exit("mwcc_post: a callee_ function shares its section with another function")
+        for i in [shndx] + [i for i, s in enumerate(sh) if s[1] == SHT_REL and s[7] == shndx]:
+            sh[i][5] = 0
+        struct.pack_into("<IIB", data, st[4] + 16 * n + 4, 0, 0, 0)  # no longer a function
+        new[n] = len(syms) + len(new)
+    table = data[st[4]:st[4] + st[5]] + b"".join(
+        struct.pack("<IIIBBH", syms[n][0] + len("callee_"), 0, 0, 1 << 4, 0, 0) for n in new)
+    for s in sh:
+        if s[1] == SHT_REL:
+            for r in range(s[4], s[4] + s[5], 8):
+                info, = struct.unpack_from("<I", data, r + 4)
+                if info >> 8 in new:
+                    struct.pack_into("<I", data, r + 4, new[info >> 8] << 8 | info & 0xFF)
+    data += bytes(-len(data) % 16)
+    st[4], st[5] = len(data), len(table)
+    data += table
+    for i, s in enumerate(sh):
+        struct.pack_into("<IIIIIIIIII", data, shoff + i * shentsize, *s)
+    return bytes(data)
+
+
 if __name__ == "__main__":
     opts = [a for a in sys.argv[1:] if a.startswith("--")]
     src, dst = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -297,4 +338,6 @@ if __name__ == "__main__":
         out, n = process(out, mfc1, mark)
     if "--tu-context" in opts:
         out = drop_context(out)
+    if "--tu-callee" in opts:
+        out = drop_callees(out)
     open(dst, "wb").write(out)

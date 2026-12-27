@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C5030 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -10,19 +11,33 @@ static inline void clr(V *v) { asm { sqc2 vf0, 0(v) } }
 static inline s32 bit(s32 n) { return (D_011377B0[n >> 5] >> (n & 0x1F)) & 1; }
 static inline f32 sq(register f32 x) { register f32 r; asm { mul.s r, x, x } return r; }
 static inline s32 near(V *a, V *b, f32 r) { f32 t, dx, dz, rr, dy; dz = a->z - b->z; dz = dz * dz; dx = a->x - b->x; dx = dx * dx; dy = a->y - b->y; dy = dy * dy; rr = sq(r); t = dx + dy; return dz + t < rr; }
+#ifdef VERSION_2001
+#define itof(x) ((f32)(x))
+static inline f32 itoh(register s32 i) { register f32 f; asm {
+ mtc1 i, f
+ nop
+ cvt.s.w f, f
+ } return f; }
+#else
+#define itoh itof
 static inline f32 itof(register s32 i) { register f32 f; asm { .set noreorder
  mtc1 i, f
  cvt.s.w f, f
  .set reorder
  } return f; }
+#endif
 void func_001D82C0(void) { s32 room = func_001B8E10(); V pos, rot; E *e, *nx; Qa *q; Ra *r; Ta *t; clr(&pos); clr(&rot);
  for (e = func_001D1790(); e != 0; e = nx) { s32 k; nx = e->next; k = e->x10 >> 8; if (k == 2) { e->x170 &= ~0x400; e->x4 &= ~0x10; } else if (k == 3 || k == 4 || k == 5 || k == 7) { func_001D16A0(e, 0, 0); } }
  e = func_0011ED60(0x105, 0); if (bit(15)) { if (e == 0) e = func_001D8F40(0x105, 0, &pos, &rot, 0); if (e) e->x4 |= 0x10; } else func_002219D0(0x105);
  for (q = D_011377A0->q; q != 0 && q->x0 != 0; q++) { if (q->x4 && bit(q->x4)) continue; if (q->x6 && !bit(q->x6)) continue; if (room != func_001B8E60(0, q->pos.x, q->pos.z)) continue; e = func_0011ED60(q->x0, q->x2); if (e == 0) e = func_001D8F40(q->x0, q->x2, &q->pos, &q->rot, 0); if (e) e->x4 |= 0x10; }
  clr(&pos); clr(&rot);
- for (r = D_011377A0->r; r != 0; r++) { s32 k = (r->xC >> 29) & 7; s32 n; if (k == 0) break; n = r->xC & 0x3FFF; if (bit(n)) continue; if (bit(n + 1)) continue; if (room != func_001B8E60(0, r->x0, r->x4)) continue; if (func_001B4060((r->xC >> 26) & 7, (r->xC >> 20) & 0x1F, 0) == 0) continue; pos.x = r->x0; pos.y = func_001B1F40(&r->x8); pos.z = r->x4; rot.y = func_001B1F40(&r->xA);
- switch (k) { default: case 0: case 1: k = 0x703; break; case 2: k = 0x724; break; case 3: k = 0x723; break; case 4: k = 0x700; break; case 5: k = 0x701; break; case 6: k = 0x733; break; case 7: k = 0x749; break;  } e = func_0011ED60(k, n); if (e == 0) e = func_001D8F40(k, n, &pos, &rot, 0); if (e) e->x4 |= 0x10; }
- for (t = D_011377A0->t; t != 0 && t->x0 != 0; t++) { if (func_001D9370(t, room) == 0) continue; e = func_0011ED60(t->x0, t->x2); if (e != 0 && near(&D_003FF780->pos, &e->pos, 500.0f)) { func_001D16A0(e, 0, 0); e = 0; } if (e == 0) { pos.x = itof(t->x4); pos.y = itof(t->xC); pos.z = itof(t->x8); rot.y = itof(t->xE) / 4096.0f; e = func_001D8F40(t->x0, t->x2, &pos, &rot, t->x10); } if (e) { e->x170 |= 0x400; e->x4 |= 0x10; } }
+ for (r = D_011377A0->r; r != 0; r++) { s32 k = (r->xC >> 29) & 7; s32 n; if (k == V2001(0, 7)) break; n = r->xC & 0x3FFF; if (bit(n)) continue; if (bit(n + 1)) continue; if (room != func_001B8E60(0, r->x0, r->x4)) continue; if (func_001B4060((r->xC >> 26) & 7, (r->xC >> 20) & 0x1F, 0) == 0) continue; pos.x = r->x0; pos.y = func_001B1F40(&r->x8); pos.z = r->x4; rot.y = func_001B1F40(&r->xA);
+ switch (k) { default: case 0: case 1: k = 0x703; break; case 2: k = 0x724; break; case 3: k = 0x723; break; case 4: k = 0x700; break; case 5: k = 0x701; break; case 6: k = 0x733; break; V2001(case 7: k = 0x749; break;, )  } e = func_0011ED60(k, n); if (e == 0) e = func_001D8F40(k, n, &pos, &rot, 0); if (e) e->x4 |= 0x10; }
+ for (t = D_011377A0->t; t != 0 && t->x0 != 0; t++) { if (func_001D9370(t, room) == 0) continue; e = func_0011ED60(t->x0, t->x2); if (e != 0 && near(&D_003FF780->pos, &e->pos, 500.0f)) { func_001D16A0(e, 0, 0); e = 0; } if (e == 0) { pos.x = itof(t->x4); pos.y = itof(t->xC); pos.z = itof(t->x8); rot.y = itoh(t->xE) / 4096.0f; e = func_001D8F40(t->x0, t->x2, &pos, &rot, t->x10); } if (e) { e->x170 |= 0x400; e->x4 |= 0x10; } }
  if (room == 0x65) { for (e = func_001D1790(); e != 0; e = nx) { nx = e->next; if (e->x10 >> 8 == 2 && room == func_001B8E60(0, e->pos.x, e->pos.z)) { e->x170 |= 0x400; e->x4 |= 0x10; } } }
- func_001D16A0(0, 0x121, 0); func_001D16A0(0, 0x120, 0); func_001D16A0(0, 0x12E, 0);
- if ((D_01101BA4 >> 4) & 1) { clr(&pos); clr(&rot); if (D_0123626C == 1) e = func_001D8F40(0x12E, 0, &pos, &rot, 0); else if (D_011377A0->x28 == 1) e = func_001D8F40(0x121, 0, &pos, &rot, 0); else e = func_001D8F40(0x120, 0, &pos, &rot, 0); if (e) e->x4 |= 0x10; } }
+ func_001D16A0(0, 0x121, 0); func_001D16A0(0, 0x120, 0); V2001(func_001D16A0(0, 0x12E, 0);, )
+ if ((D_01101BA4 >> 4) & 1) { clr(&pos); clr(&rot); 
+#ifndef VERSION_2001
+if (D_0123626C == 1) e = func_001D8F40(0x12E, 0, &pos, &rot, 0); else
+#endif
+if (D_011377A0->x28 == 1) e = func_001D8F40(0x121, 0, &pos, &rot, 0); else e = func_001D8F40(0x120, 0, &pos, &rot, 0); if (e) e->x4 |= 0x10; } }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* EnemyEDBInit and EnemyEDBFunction (src/Chacter/m3_edb.c, beta debug symbols). One file because EnemyEDBInit is
    static: EnemyEDBFunction keeps its argument in a0 across that call, which mwcc only does for a callee defined
    earlier in the same file. */
@@ -53,6 +54,20 @@ void func_001EB280(Chara *arg0) {
     h = arg0;
     switch (arg0->step) {
     case 0:
+#ifdef VERSION_2001
+        d = pos;
+        s = (f32 *)h;
+        asm {
+            lq t7, 0x20(s)
+            sq t7, 0(d)
+        }
+        d = rot;
+        s = (f32 *)h;
+        asm {
+            lq t7, 0x30(s)
+            sq t7, 0(d)
+        }
+#else
         d = pos;
         s = h->pos;
         asm {
@@ -65,6 +80,7 @@ void func_001EB280(Chara *arg0) {
             lq t7, 0(s)
             sq t7, 0(d)
         }
+#endif
         if (func_00279170() == 0) {
             func_001EB270(h);
             func_0011FFC0(h, 1);
@@ -80,6 +96,20 @@ void func_001EB280(Chara *arg0) {
             }
         }
         func_001200C0(h, 1);
+#ifdef VERSION_2001
+        d = (f32 *)h;
+        s = pos;
+        asm {
+            lq t7, 0(s)
+            sq t7, 0x20(d)
+        }
+        d = (f32 *)h;
+        s = rot;
+        asm {
+            lq t7, 0(s)
+            sq t7, 0x30(d)
+        }
+#else
         d = h->pos;
         s = pos;
         asm {
@@ -92,6 +122,7 @@ void func_001EB280(Chara *arg0) {
             lq t7, 0(s)
             sq t7, 0(d)
         }
+#endif
         h->step++;
         break;
     case 1:

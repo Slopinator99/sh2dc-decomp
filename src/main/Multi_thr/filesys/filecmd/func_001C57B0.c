@@ -1,4 +1,6 @@
 /* fsSubCmdCdRead (src/Multi_thr/filesys/filecmd.c, beta debug symbols, gap) */
+#include "version.h"
+#define ARG3 , s32 arg3
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -18,13 +20,13 @@ s32 func_001C7B40();
 s32 func_001C7D30();
 extern s32 D_00366280[2];
 
-s32 func_001C57B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_001C57B0(s32 arg0, s32 arg1, s32 arg2 V2001S(ARG3, ARG3, )) {
     s32 r;
     s32 ok;
 
     for (;;) {
         if (arg2 != 0) {
-            r = func_001C7B40(arg0, arg1, arg2, &D_00366280[arg3 != 0]);
+            r = func_001C7B40(arg0, arg1, arg2, V2001S(&D_00366280[arg3 != 0], &D_00366280[arg3 != 0], &D_00366280[0]));
         } else {
             r = func_001C7D30(arg0);
         }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -2810,6 +2811,11 @@ void shCharacterPlayerWorkInitAtGameStart(void) {
     switch (D_01236254) {
     case 0:
     case 1:
+        
+#ifdef VERSION_2001
+        D_003FFC84 = 200.0f;
+        D_003FFC80 = 200.0f;
+#else
         if (D_0123626C == 0) {
             var_f0 = 200.0f;
         } else {
@@ -2817,9 +2823,15 @@ void shCharacterPlayerWorkInitAtGameStart(void) {
         }
         D_003FFC84 = var_f0;
         D_003FFC80 = var_f0;
+#endif
         break;
     case 2:
     case 3:
+        
+#ifdef VERSION_2001
+        D_003FFC84 = 100.0f;
+        D_003FFC80 = 100.0f;
+#else
         if (D_0123626C == 0) {
             var_f0_2 = 100.0f;
         } else {
@@ -2827,6 +2839,7 @@ void shCharacterPlayerWorkInitAtGameStart(void) {
         }
         D_003FFC84 = var_f0_2;
         D_003FFC80 = var_f0_2;
+#endif
         break;
     }
     D_003FFC98 = 0x258;

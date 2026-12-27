@@ -3,25 +3,33 @@
 /* Memory-card code (src/MC/mc.c). The first four functions are static in the original: their callers keep values in
    the caller-saved registers those leave alone, which mwcc only does for a static callee defined earlier in the
    same file. */
+#include "version.h"
+#include "mc_2001.h"
 typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; typedef unsigned long long u64; typedef short s16; typedef unsigned int u32; typedef int s32;
+/* free clusters a new save file needs */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#define MC_NEED(c) ((c ? 2 : 3) + 0x5D)
+#else
+#define MC_NEED(c) ((c ? 0 : 1) + 0x5D)
+#endif
 typedef struct { s8 job, slot; s16 no; } McJob;
 typedef struct { char p0[8]; u64 date; s32 size; char p14[0xC]; s8 name[0x20]; } McFile;
-typedef struct { s8 p0; u8 no; s8 p2[3]; u8 flag; u16 h6; s32 x8, xC; char p10[0xC]; } McSave;
+typedef struct { s8 p0; u8 no; s8 p2[3]; u8 flag; u16 h6; s32 x8, xC; char p10[MC_ENTRY_PAD]; } McSave;
 typedef struct {
     char pad0[0x20];
     McSave ent[15];           /* 0x20 */
     u8 x1C4;                  /* 0x1C4 */
     char pad1C5[6];
     u8 x1CB;                  /* 0x1CB */
-    char pad1CC[0x8C];
+    char pad1CC[V2001(0x8C, 0x84)];
     u64 x258;                 /* 0x258 */
     s8 x260[0x7A];            /* 0x260 */
     u8 x2DA;                  /* 0x2DA */
-    char pad2DB[0x19];
+    char pad2DB[V2001(0x19, 0x11)];
     s8 x2F4[0x60];            /* 0x2F4 */
     s32 x354;                 /* 0x354 */
     s32 x358;                 /* 0x358 */
-    char pad35C[0x400 - 0x35C];
+    char pad35C[0x400 - V2001(0x35C, 0x2D4)];
     signed char x400[0x2000]; /* 0x400 */
     McFile x2400[20];         /* 0x2400 */
     McSave save[1485];        /* 0x2900 */
@@ -78,15 +86,24 @@ typedef struct {
     s32 x2BA60;               /* 0x2BA60 */
     s32 x2BA64;               /* 0x2BA64 */
     char pad2BA68[0x20];
-    s8 x2BA88[0x94];          /* 0x2BA88 */
-    s8 x2BB1C[0x94];          /* 0x2BB1C */
-    s8 x2BBB0[0x94];          /* 0x2BBB0 */
+    s8 x2BA88[V2001(0x94, 0x8C)];          /* 0x2BA88 */
+    s8 x2BB1C[V2001(0x94, 0x8C)];          /* 0x2BB1C */
+    s8 x2BBB0[V2001(0x94, 0x8C)];          /* 0x2BBB0 */
     s8 x2BC44[0x60];          /* 0x2BC44 */
     s8 x2BCA4[0x60];          /* 0x2BCA4 */
 } McWork;
 extern McWork *D_011F3300;
 typedef struct { s32 flag; s8 p4, slot, slot2, p7; s32 id; s32 fd; } Mj; extern Mj D_011F3310;
 void func_00225480(signed char id);
+
+/* "/<save directory>/*" */
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+s8 *func_0029B580(s8 *, s8 *); void func_0029B178(s8 *, s8 *);
+#define MC_DIR_ALL() { D_011F3300->name[0] = '/'; func_0029B580(&D_011F3300->name[1], D_00377708); func_0029B178(D_011F3300->name, D_003C88C0); }
+#else
+#define MC_DIR_ALL() func_0029AF08(D_011F3300->name, D_003C88B8, D_00377708)
+#endif
+extern s8 D_003C88C0[], D_00377708[];
 
 static int func_00224020(s8 *a0, s8 *a1) {
     while (*a0 == *a1) {
@@ -159,7 +176,7 @@ void func_0022E0E0(void); void func_00225370(void); s32 func_002B2910(s32, s32, 
 void func_00227150(void); void func_00228730(void); void func_002295C0(void); void func_0022F940(void); void func_0022A940(void); void func_0022ACC0(void); void func_0022B010(void); void func_0022B4A0(void); void func_0022BD10(void); void func_0022CB20(void); void func_0022CE90(void); void func_0022D660(void); void func_0022C270(void); void func_0022C6A0(void); void func_0022AC30(void);
 s32 func_0029AF08(s8 *, s8 *, ...); void func_00230660(s8); void func_00230610(s8); void func_00224430(void); s32 func_00230700(void); void *func_002984B8(void *, void *, s32);
 static inline s32 mcQueueEmpty(void) {
-    return D_011F3300->head == D_011F3300->tail;
+    return D_011F3300->head V2001S(==, ==, !=) D_011F3300->tail;
 }
 
 void func_00224760(void) {
@@ -177,7 +194,7 @@ void func_00224760(void) {
     }
     if (D_011F3300->x2B37A == 0) {
         D_011F3300->step = 0;
-        if (!mcQueueEmpty()) {
+        if (V2001S(!, !, )mcQueueEmpty()) {
             D_011F3300->x2B37A = D_011F3300->queue[D_011F3300->head].job;
             D_011F3300->x2B380 = D_011F3300->queue[D_011F3300->head].no;
             slot = D_011F3300->queue[D_011F3300->head].slot;
@@ -239,7 +256,7 @@ void func_00224760(void) {
             } else {
                 D_011F3300->x2B2F0[slot][0] &= ~1;
             }
-            D_011F3300->x2B3AE[slot] = D_011F3300->x2B390[slot] < ((D_011F3300->x2B2F0[slot][0] & 1) ? 0 : 1) + 0x5D ? 3 : 2;
+            D_011F3300->x2B3AE[slot] = D_011F3300->x2B390[slot] < MC_NEED((D_011F3300->x2B2F0[slot][0] & 1)) ? 3 : 2;
             func_00224070();
             break;
         }
@@ -279,7 +296,7 @@ void func_00224760(void) {
                 func_002B35B0(slot, 0, D_003C8838);
                 D_011F3300->step = 2;
             } else {
-                if (D_011F3300->x2B390[slot] < ((D_011F3300->x2B2F0[slot][0] & 1) ? 0 : 1) + 0x5D) st = 3; else st = 2;
+                if (D_011F3300->x2B390[slot] < MC_NEED((D_011F3300->x2B2F0[slot][0] & 1))) st = 3; else st = 2;
             }
         }
         D_011F3300->x2B3AE[slot] = st;
@@ -296,9 +313,11 @@ void func_00224760(void) {
     case 5:
         func_002295C0();
         break;
+#ifndef VERSION_2001
     case 23:
         func_0022F940();
         break;
+#endif
     case 6:
         func_0022A940();
         break;
@@ -421,7 +440,7 @@ void func_00227150(void) {
             func_002241B0();
             break;
         }
-        func_0029AF08(D_011F3300->name, D_003C88B8, D_00377708);
+        MC_DIR_ALL();
         func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
         D_011F3300->step++;
         break;
@@ -442,12 +461,12 @@ void func_00227150(void) {
             }
         }
         if (D_011F3300->res == 0x14) {
-            func_0029AF08(D_011F3300->name, D_003C88B8, D_00377708);
+            MC_DIR_ALL();
             func_002B2BD0(port, 0, D_011F3300->name, 1, 0x14, D_011F3300->x2400);
             break;
         }
         if (D_011F3300->x2B310 == 0) {
-            if (D_011F3300->x2B390[port] >= ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1) + 0x5D) {
+            if (D_011F3300->x2B390[port] >= MC_NEED((D_011F3300->x2B2F0[port][0] & 1))) {
                 v = 2;
             } else {
                 v = 8;
@@ -465,7 +484,7 @@ void func_00227150(void) {
         D_011F3300->x2B310 = 0;
         D_011F3300->step++;
     case 3:
-        if (D_011F3300->x2B390[port] >= ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1) + 0x5D) {
+        if (D_011F3300->x2B390[port] >= MC_NEED((D_011F3300->x2B2F0[port][0] & 1))) {
             v = 2;
         } else {
             v = 8;
@@ -484,7 +503,7 @@ void func_00227150(void) {
         break;
     case 4:
         if (D_011F3300->res == -4) {
-            if (D_011F3300->x2B390[port] >= ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1) + 0x5D) {
+            if (D_011F3300->x2B390[port] >= MC_NEED((D_011F3300->x2B2F0[port][0] & 1))) {
                 D_011F3300->x2B3B1[port][D_011F3300->x2B376] = 2;
             } else {
                 D_011F3300->x2B3B1[port][D_011F3300->x2B376] = 8;
@@ -587,10 +606,10 @@ void func_00227150(void) {
                 if (f == 0 || f->size != 0x2000) {
                     D_011F3300->ent[i].flag = 0x80;
                 }
-                if (D_011F3300->ent[i].flag & 0x7F) {
+                if (D_011F3300->ent[i].flag & V2001(0x7F, 0x1F)) {
                     D_011F3310.flag |= 0x10;
                 }
-                func_002984B8(&D_011F3300->save[idx], &D_011F3300->ent[i], 0x1C);
+                func_002984B8(&D_011F3300->save[idx], &D_011F3300->ent[i], MC_ENTRY);
                 if (port == D_011F3310.slot && D_011F3300->x2B376 == D_011F3310.slot2 && i == D_011F3310.p7 && D_011F3300->x358 == D_011F3310.id) {
                     D_011F3300->x2B502 = idx;
                 }
@@ -629,16 +648,18 @@ void func_00227150(void) {
                     q->p0 = D_011F3300->x2B376;
                     q->no = i;
                     q->flag = 0;
+#ifndef VERSION_2001
                     q->xC = 0;
                     q->x8 = 0;
+#endif
                     q->h6 = 0;
                     break;
                 }
             }
         }
-        if (D_011F3300->x2B390[port] - v < 8) {
+        if (D_011F3300->x2B390[port] - v V2001S(, , - 2) < 8) {
             D_011F3300->x2B3B1[port][D_011F3300->x2B376] = 5;
-        } else if (D_011F3300->x2B390[port] >= ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1) + 0x5D) {
+        } else if (D_011F3300->x2B390[port] >= MC_NEED((D_011F3300->x2B2F0[port][0] & 1))) {
             D_011F3300->x2B3B1[port][D_011F3300->x2B376] = 4;
         } else {
             D_011F3300->x2B3B1[port][D_011F3300->x2B376] = 3;
@@ -648,7 +669,7 @@ void func_00227150(void) {
         if (++D_011F3300->x2B376 < 99) {
             D_011F3300->step = 3;
         } else {
-            func_002984B8(D_011F3300->slotSave[port], D_011F3300->save, D_011F3300->x2B310 * 0x1C);
+            func_002984B8(D_011F3300->slotSave[port], D_011F3300->save, D_011F3300->x2B310 * MC_ENTRY);
             D_011F3300->x2B3A8[port] = D_011F3300->x2B310;
             v = D_011F3300->x2B502;
             if (v != -1) {
@@ -701,7 +722,7 @@ void func_00228730(void) {
         D_011F3300->x2B378 = 0;
         D_011F3300->x2B377 = 0;
         D_011F3300->x2B310 = 0;
-        func_0029AF08(D_011F3300->name, D_003C88B8, D_00377708);
+        MC_DIR_ALL();
         func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
         D_011F3300->step++;
         break;
@@ -722,12 +743,12 @@ void func_00228730(void) {
             }
         }
         if (D_011F3300->res == 0x14) {
-            func_0029AF08(D_011F3300->name, D_003C88B8, D_00377708);
+            MC_DIR_ALL();
             func_002B2BD0(port, 0, D_011F3300->name, 1, 0x14, D_011F3300->x2400);
             break;
         }
         if (D_011F3300->x2B310 == 0) {
-            if (D_011F3300->x2B390[port] >= ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1) + 0x5D) {
+            if (D_011F3300->x2B390[port] >= MC_NEED((D_011F3300->x2B2F0[port][0] & 1))) {
                 v = 2;
             } else {
                 v = 8;
@@ -744,7 +765,7 @@ void func_00228730(void) {
         D_011F3300->x2B310 = 0;
         D_011F3300->step++;
     case 2:
-        if (D_011F3300->x2B390[port] >= ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1) + 0x5D) {
+        if (D_011F3300->x2B390[port] >= MC_NEED((D_011F3300->x2B2F0[port][0] & 1))) {
             v = 2;
         } else {
             v = 8;
@@ -847,7 +868,7 @@ void func_00228730(void) {
                     D_011F3300->ent[v].flag = 0x80;
                 } else if (D_011F3300->x2DA != 0 && v == D_011F3300->x354) {
                     u64 date = f->date;
-                    if (date >= time) {
+                    if (date V2001S(>=, >=, >) time) {
                         time = date;
                         best = v;
                     }
@@ -866,7 +887,7 @@ void func_00228730(void) {
                 if (func_0022A570(D_011F3300->name) == 0) {
                     D_011F3300->ent[i].flag |= 0x80;
                 }
-                func_002984B8(&D_011F3300->save[chk], &D_011F3300->ent[i], 0x1C);
+                func_002984B8(&D_011F3300->save[chk], &D_011F3300->ent[i], MC_ENTRY);
                 if (D_011F3300->ent[i].no == best && !(D_011F3300->ent[i].flag & 0x80)) {
                     D_011F3300->x2BA18 = time;
                     D_011F3300->x2B4FC[0] = chk;
@@ -881,7 +902,7 @@ void func_00228730(void) {
         if (++D_011F3300->x2B376 < 99) {
             D_011F3300->step = 2;
         } else {
-            func_002984B8(D_011F3300->slotSave[port], D_011F3300->save, D_011F3300->x2B310 * 0x1C);
+            func_002984B8(D_011F3300->slotSave[port], D_011F3300->save, D_011F3300->x2B310 * MC_ENTRY);
             D_011F3300->x2B3A8[port] = D_011F3300->x2B310;
             D_011F3300->x2B376 = -1;
             func_00224070();
@@ -913,7 +934,7 @@ void func_002295C0(void) {
         D_011F3300->x2B377 = 0;
         D_011F3300->x2B310 = 0;
         D_011F3300->x2B3A8[port] = 0;
-        func_0029AF08(D_011F3300->name, D_003C88B8, D_00377708);
+        MC_DIR_ALL();
         func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
         D_011F3300->step++;
         break;
@@ -934,12 +955,12 @@ void func_002295C0(void) {
             }
         }
         if (D_011F3300->res == 0x14) {
-            func_0029AF08(D_011F3300->name, D_003C88B8, D_00377708);
+            MC_DIR_ALL();
             func_002B2BD0(port, 0, D_011F3300->name, 1, 0x14, D_011F3300->x2400);
             break;
         }
         if (D_011F3300->x2B310 == 0) {
-            if (D_011F3300->x2B390[port] >= ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1) + 0x5D) { v = 2; } else { v = 8; }
+            if (D_011F3300->x2B390[port] >= MC_NEED((D_011F3300->x2B2F0[port][0] & 1))) { v = 2; } else { v = 8; }
             for (i = 0; i < 99; i++) {
                 D_011F3300->x2B3B1[port][i] = v;
             }
@@ -1011,7 +1032,7 @@ void func_002295C0(void) {
         f = D_011F3300->x2400;
         best = -1;
         chk = 0;
-        if (D_011F3300->x354 < 0 || D_011F3300->x2DA == 0) {
+        if (D_011F3300->x354 < 0 V2001(|| D_011F3300->x2DA == 0, )) {
             time = D_011F3300->x2BA20;
         } else {
             time = D_011F3300->x2BA18;
@@ -1056,7 +1077,7 @@ void func_002295C0(void) {
                         D_011F3300->ent[v].flag = 0x80;
                     } else {
                         u64 date = f->date;
-                        if ((D_011F3300->x354 < 0 || v == D_011F3300->x354) && date >= time) {
+                        if ((D_011F3300->x354 < 0 || v == D_011F3300->x354) && date V2001S(>=, >=, >) time) {
                             time = date;
                             best = v;
                         }
@@ -1076,15 +1097,15 @@ void func_002295C0(void) {
                 if (func_0022A570(D_011F3300->name) == 0) {
                     D_011F3300->ent[i].flag |= 0x80;
                 }
-                func_002984B8(&D_011F3300->save[chk], &D_011F3300->ent[i], 0x1C);
+                func_002984B8(&D_011F3300->save[chk], &D_011F3300->ent[i], MC_ENTRY);
                 if (D_011F3300->ent[i].no == best && !(D_011F3300->ent[i].flag & 0x80)) {
                     if (D_011F3300->x354 >= 0 && D_011F3300->x2DA != 0) {
-                        func_002984B8(D_011F3300->x2BA88, D_011F3300->x260, 0x94);
+                        func_002984B8(D_011F3300->x2BA88, D_011F3300->x260, V2001(0x94, 0x8C));
                         func_002984B8(D_011F3300->x2BC44, D_011F3300->x2F4, 0x60);
                         D_011F3300->x2BA18 = time;
                         D_011F3300->x2B4FC[0] = chk;
                     } else {
-                        func_002984B8(D_011F3300->x2BB1C, D_011F3300->x260, 0x94);
+                        func_002984B8(D_011F3300->x2BB1C, D_011F3300->x260, V2001(0x94, 0x8C));
                         func_002984B8(D_011F3300->x2BCA4, D_011F3300->x2F4, 0x60);
                         D_011F3300->x2BA20 = time;
                         D_011F3300->x2B4FC[1] = chk;
@@ -1097,7 +1118,7 @@ void func_002295C0(void) {
             D_011F3300->x1CB = D_011F3300->x1C4;
         }
         if (D_011F3300->x1CB >= 0xFE && D_011F3300->x2BA28 < D_011F3300->x258) {
-            func_002984B8(D_011F3300->x2BBB0, &D_011F3300->x1C4, 0x94);
+            func_002984B8(D_011F3300->x2BBB0, &D_011F3300->x1C4, V2001(0x94, 0x8C));
             D_011F3300->x2BA28 = D_011F3300->x258;
         }
         D_011F3300->x2B310 = chk;
@@ -1108,7 +1129,7 @@ void func_002295C0(void) {
         if (++D_011F3300->x2B376 < 99) {
             D_011F3300->step = 2;
         } else {
-            func_002984B8(D_011F3300->slotSave[port], D_011F3300->save, D_011F3300->x2B310 * 0x1C);
+            func_002984B8(D_011F3300->slotSave[port], D_011F3300->save, D_011F3300->x2B310 * MC_ENTRY);
             D_011F3300->x2B3A8[port] = D_011F3300->x2B310;
             D_011F3300->x2B376 = -1;
             func_00224070();
@@ -1507,7 +1528,7 @@ void func_0022CE90(void) {
             }
         } else if (D_011F3300->res != -4) {
             func_002241B0();
-        } else if (D_011F3300->x2B390[port] < (((D_011F3300->x2B528 + 0x3FF) & ~0x3FF) / 1024) + 0x55 + ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1)) {
+        } else if (D_011F3300->x2B390[port] < (((D_011F3300->x2B528 + 0x3FF) & ~0x3FF) / 1024) + 0x55 + ((D_011F3300->x2B2F0[port][0] & 1) ? V2001S(0, 0, 2) : V2001S(1, 1, 3))) {
             func_00224140();
         } else {
             func_0022DAC0(D_011F3300->x2B51C);
@@ -1530,8 +1551,8 @@ void func_0022CE90(void) {
             func_002241B0();
         } else {
             D_011F3310.fd = D_011F3300->res;
-            D_00376F50[0xEB] = 0x4F;
-            D_00376F50[0xED] = 0x4F;
+            D_00376F50[V2001(0xEB, 0xE5)] = 0x4F;
+            D_00376F50[V2001(0xED, 0xE7)] = 0x4F;
             func_002B2720(D_011F3310.fd, D_00376F50, 0x3C4);
         }
         break;
@@ -1698,7 +1719,7 @@ void func_0022F940(void) {
             break;
         }
         if (D_011F3300->x2B310 == 0) {
-            if (D_011F3300->x2B390[port] >= ((D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1) + 0x5D) {
+            if (D_011F3300->x2B390[port] >= MC_NEED((D_011F3300->x2B2F0[port][0] & 1))) {
                 st = 2;
             } else {
                 st = 8;

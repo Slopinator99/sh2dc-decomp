@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* Per-stage/room shadow parameters from tables (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
     short room;         /* 0x00 */
@@ -215,6 +216,7 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
             }
         }
         break;
+#ifndef VERSION_2001
     case 14:
     case 15:
         break;
@@ -227,5 +229,6 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
             }
         }
         break;
+#endif
     }
 }

@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* ChizuPossessionCheck (src/Event/chizu.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -107,11 +108,13 @@ static s32 func_001D2D90(u32 arg0) {
             return 1;
         }
         break;
+#ifndef VERSION_2001
     case 36:
         if ((D_01137800 >> 30) & 1) {
             return 1;
         }
         break;
+#endif
     case 0:
         break;
     }
@@ -138,9 +141,11 @@ s32 func_001D4230(s32 stage, s32 kind) {
         n = D_00367A20[stage].d;
         break;
     }
+#ifndef VERSION_2001
     if (D_0123626C == 1 && (u32)kind < 2 && (u32)(n - 1) < 2) {
         n = 0;
     }
+#endif
     if (n == 0) {
         return 0;
     }
@@ -176,6 +181,7 @@ s32 func_001D4230(s32 stage, s32 kind) {
                 return 0;
             }
             break;
+#ifndef VERSION_2001
         case 0x19:
             if (D_011800E0 >= 24 && D_011800E0 < 28) {
                 return 0;
@@ -191,6 +197,7 @@ s32 func_001D4230(s32 stage, s32 kind) {
                 return 0;
             }
             break;
+#endif
         }
         if (func_001D2D90(n)) {
             return n;

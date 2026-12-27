@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -24,6 +25,7 @@ void func_00204DB0(Sc *p) {
         break;
     }
     switch (D_003FFCAC) {
+#ifndef VERSION_2001
     case 10:
         if (D_003FFCB2 == 4 && a_info->x4 > 0) {
             if (frame >= 3 && frame < 9) {
@@ -34,6 +36,7 @@ void func_00204DB0(Sc *p) {
             }
         }
         break;
+#endif
     case 5:
         if (D_003FFCB2 == 4 && a_info->x4 > 0) {
             if (frame >= 4 && frame < 10) {

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -16,6 +17,14 @@ static inline void cpv(register f32 *d, register f32 *s) {
         .set reorder
     }
 }
+#ifdef VERSION_2001
+static inline void get_pos(register f32 *d, register void *s) {
+    asm {
+        lq t7, 0x20(s)
+        sq t7, 0(d)
+    }
+}
+#endif
 static inline f32 lenxz(register f32 *a) {
     register f32 r;
     asm {
@@ -25,6 +34,7 @@ static inline f32 lenxz(register f32 *a) {
         mula.s r, r
         madd.s r, f8, f8
         sqrt.s r, r
+        V2001(, nop; nop)
         .set reorder
     }
     return r;
@@ -57,7 +67,13 @@ void func_0010A670(Sc *p) {
     }
     if (on) {
         if (func_001137E0() == 0) {
-            if (D_003FFC68 != 0) {
+            if (D_003FFC68 != 0 V2001S(, && D_003FFCAC != 4, )) {
+#ifdef VERSION_2001
+                if (D_003FFC64 != 0) {
+                    get_pos(pos, D_003FFC64);
+                    pos[1] = D_003FFC64->xA4;
+                } else {
+#else
                 if (D_003FFC64 != 0) {
                     if (D_003FFCAC != 4) {
                         cpv(pos, D_003FFC64->pos);
@@ -67,8 +83,9 @@ void func_0010A670(Sc *p) {
                         goto end;
                     }
                 } else {
+#endif
                     if (D_003FFCB6 == -1) {
-                        cpv(pos, D_003FFC68->pos);
+                        V2001(cpv(pos, D_003FFC68->pos), get_pos(pos, D_003FFC68));
                         pos[1] = D_003FFC68->xA4;
                     } else {
                         on = 0;
@@ -106,8 +123,40 @@ end:
         D_003FFC34 = 0.0f;
         D_003FFC30 = 0.0f;
     }
+#ifndef VERSION_2001
     func_00113C10(&p->x230, D_003FFC30, -0.4f, 0.5f, 20.0f);
+#elif defined(VERSION_PAL)
+    {
+        f32 b = 0.5f;
+        f32 a = -0.4f;
+        f32 c = 20.0f;
+        func_00113C10(&p->x230, D_003FFC30, a, b, c);
+    }
+#else
+    {
+        f32 b = 0.5f;
+        f32 c = 20.0f;
+        f32 a = -0.4f;
+        func_00113C10(&p->x230, D_003FFC30, a, b, c);
+    }
+#endif
+#ifndef VERSION_2001
     func_00113C10(&p->x234, D_003FFC34, -0.8f, 0.8f, 20.0f);
+#elif defined(VERSION_PAL)
+    {
+        f32 a = -0.8f;
+        f32 b = 0.8f;
+        f32 c = 20.0f;
+        func_00113C10(&p->x234, D_003FFC34, a, b, c);
+    }
+#else
+    {
+        f32 a = -0.8f;
+        f32 b = 0.8f;
+        f32 c = 20.0f;
+        func_00113C10(&p->x234, D_003FFC34, a, b, c);
+    }
+#endif
     p->x250 = 0.2f * p->x230;
     p->x254 = 0.2f * p->x234;
 }

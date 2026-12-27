@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -84,7 +85,7 @@ void func_00205E40(Sc *p) {
         case 0x4E4E: case 0x4E4F: case 0x4E51:
             func_00201420(pos.v[3], 0, 500.0f * (0.5f * D_011C18B0));
             break;
-        case 0x4E58: case 0x4E56:
+        case 0x4E58: case 0x4E56: V2001S(, , case 0x4E57:)
             func_00201420(pos.v[4], 1, 500.0f * (1.5f * D_011C18B0));
             break;
         default:

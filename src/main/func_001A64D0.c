@@ -1,4 +1,6 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
+#define ARGS s32 argc, s8 **argv
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -17,10 +19,26 @@ static inline void set0(s32 n) {
     D_01101B80.a = n;
     set1(0);
 }
-void func_001A64D0(void) {
+V2001S(, , void func_001EA2E0(s32); void func_001EA590(void); void func_001CA6E0(s32, s8 **); extern s32 D_01101B70;)
+void func_001A64D0(V2001S(void, void, ARGS)) {
     s32 a;
     s32 m;
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    if (argc < 2) {
+        func_001EA2E0(1);
+    } else if (argv[1][0] != '-') {
+        argv[1] = argv[0];
+        argc--;
+        argv++;
+        func_001EA2E0(1);
+    } else {
+        func_001EA590();
+    }
+    func_001CA6E0(argc, argv);
+    D_01101B70 = 0x2000000;
+#else
     func_001A6410();
+#endif
     a = func_001DAA30(0x10) != 0;
     func_0021DB60(func_001DAA50(0x10) != 0);
     func_001EB970();

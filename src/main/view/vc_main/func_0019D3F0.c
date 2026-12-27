@@ -1,4 +1,5 @@
 /* vcRetSmoothCamMvF (src/view/vc_main.c, beta debug symbols, exact) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -23,6 +24,9 @@ f32 func_001754F0(f32);
 s32 func_0019D3F0(register f32 *p, register f32 *q, f32 *r, f32 *s) {
     f32 x;
     s32 n;
+#ifdef VERSION_2001
+    s32 m;
+#endif
     register f32 d;
     f32 fn;
     register f32 a;
@@ -38,7 +42,7 @@ s32 func_0019D3F0(register f32 *p, register f32 *q, f32 *r, f32 *s) {
     } else {
         c = x;
     }
-    n = func_002C1C60(c);
+    n = V2001(, m =) func_002C1C60(c);
     asm {
         lwc1 d, 0(q)
         lwc1 f8, 0(p)
@@ -54,7 +58,7 @@ s32 func_0019D3F0(register f32 *p, register f32 *q, f32 *r, f32 *s) {
         madd.s d, d, d
         .word 0x46010044
     }
-    fn = n;
+    fn = V2001(n, m);
     if (d / fn > 100.0f) {
         return 0;
     }

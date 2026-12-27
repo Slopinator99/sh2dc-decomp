@@ -1,3 +1,7 @@
+#include "version.h"
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#define D_003C0C30 D_PAL_003AF460
+#endif
 extern unsigned char D_003C0E08[], D_003C0D18[], D_003C0C30[], D_003C0B50[], D_003C0AA0[];
 unsigned char func_0011EE00(int a0) {
     short c = a0;

@@ -42,10 +42,17 @@ void func_00156FD0(s8 *dp) {
     case 0:
         func_00157EF0(dp, 7);
         func_00145690(dp);
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        b = 600.0f;
+        c = 400.0f;
+        d = b;
+        a = 150.0f;
+#else
         c = 400.0f;
         d = 600.0f;
         a = 150.0f;
-        b = 625.0f;
+        b = V2001S(625.0f, 625.0f, 600.0f);
+#endif
         func_00145540(dp, a, b, c, d);
         func_00145F50(dp);
         B(3) += 1;
@@ -56,7 +63,7 @@ void func_00156FD0(s8 *dp) {
             a = 150.0f;
             c = 400.0f;
             d = 600.0f;
-            b = V2001(710.0f, 725.0f);
+            b = V2001S(710.0f, 725.0f, 775.0f);
             func_00145540(dp, a, b, c, d);
             func_00145F70(dp);
             B(0xDF) = 0;

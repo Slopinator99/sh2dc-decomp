@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* enONICtrlConfuse (src/Enemy/en_oni.c, beta debug symbols) */
+#include "version.h"
 typedef struct {
     char pad00[0x20];
     float pos[4];       /* 0x20 */
@@ -68,12 +69,20 @@ void func_002125B0(Enemy *e) {
         e->x28 = func_00146190(p, e->model->pos);
         func_00147170(&e->x24, func_00213F20());
         e->model->rot = e->x24;
-        func_001456D0(e, 0x37);
+        func_001456D0(e, V2001(0x37, 0x31));
         if (e->x14 == -1) {
             if (++e->x3 < 6) {
                 register float d;
 
                 asm {
+#ifdef VERSION_2001
+                    lw a0, 0x20(e)
+                    lw v1, 0x20(t)
+                    lwc1 d, 0x20(v1)
+                    lwc1 f8, 0x20(a0)
+                    lwc1 f9, 0x28(v1)
+                    lwc1 f10, 0x28(a0)
+#else
                     lw v1, 0x20(e)
                     addiu a0, v1, 0x20
                     lw v1, 0x20(t)
@@ -82,6 +91,7 @@ void func_002125B0(Enemy *e) {
                     lwc1 f8, 0(a0)
                     lwc1 f9, 8(v1)
                     lwc1 f10, 8(a0)
+#endif
                     sub.s d, d, f8
                     sub.s f9, f9, f10
                     mula.s d, d
@@ -100,7 +110,7 @@ void func_002125B0(Enemy *e) {
     done:
         return;
     }
-    if (e->x3 == 1 && (e->x14 == -1 || !(e->xA < 7 - func_00144AD0()))) {
+    if (e->x3 == 1 && (e->x14 == -1 V2001(|| !(e->xA < 7 - func_00144AD0()), ))) {
         {
             t = func_00146D00(e);
             if (t != 0 && func_00145DC0() != 0) {
@@ -116,12 +126,19 @@ void func_002125B0(Enemy *e) {
                 }
                 if (d < 250.0f) {
                     asm {
+#ifdef VERSION_2001
+                        lwc1 d, 0x20(v1)
+                        lwc1 f8, 0x20(a0)
+                        lwc1 f9, 0x28(v1)
+                        lwc1 f10, 0x28(a0)
+#else
                         addiu a0, a0, 0x20
                         addiu v0, v1, 0x20
                         .word 0xC4410000    /* lwc1 d(f1), 0(v0): kept unfolded */
                         lwc1 f8, 0(a0)
                         .word 0xC4490008    /* lwc1 f9, 8(v0) */
                         lwc1 f10, 8(a0)
+#endif
                         sub.s d, d, f8
                         sub.s f9, f9, f10
                         mula.s d, d

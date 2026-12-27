@@ -1,4 +1,5 @@
 /* fsSubCmdRealRead (src/Multi_thr/filesys/filecmd.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -101,7 +102,7 @@ union fsFile
 extern fsFile *D_003CC700;
 extern s32 (*D_00366288)(char *, int, int, void *);
 void func_00191920(void *, s32, s32);
-s32 func_001C57B0(s32, s32, void *, s32);
+s32 func_001C57B0();
 s32 func_001C69C0(char *, char *);
 s32 func_001C6910(char *, char *);
 
@@ -116,7 +117,11 @@ s32 func_001C5CB0(fsFile *f, void *buf, s32 arg2) {
         return 1;
     }
     if (f->cd.number != 0) {
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        return func_001C57B0(f->cd.lsn, (f->cd.size + 0x7FF) / 2048, buf);
+#else
         return func_001C57B0(f->cd.lsn, (f->cd.size + 0x7FF) / 2048, buf, arg2);
+#endif
     }
     t = f->check.type;
     if (t & 0x80) {

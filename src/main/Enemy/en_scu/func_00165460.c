@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C2460 */
 /* DATA: 0x2D4360 */
+#include "version.h"
 #pragma global_optimizer off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -30,8 +31,16 @@ void func_00165460(En *dp) {
     dp->sub = 0;
     func_00144D60(dp, 0);
     {
+#ifdef VERSION_2001
+        f32 *p = (f32 *)dp->scp;
+        asm {
+            lq t7, 32(p)
+            sq t7, 192(dp)
+        }
+#else
         f32 *s = dp->scp->pos;
         cpv((f32 *)&dp->pA0[0x20], s);
+#endif
     }
     switch (func_00144980()) {
     case 0:
@@ -58,10 +67,12 @@ void func_00165460(En *dp) {
         dp->act = 10;
         dp->sub = 0;
         func_001697E0(dp, 0x1A);
-        if (!(D_0058B2DC & 4) && dp->scp->kind != 6) {
-            { f32 fa = 225.0f; f32 fc = 100.0f; f32 fb = 200.0f; f32 fd = 200.0f; func_00145510(dp, fa, fb, fc, fd); }
+        V2001(if (!(D_0058B2DC & 4) && dp->scp->kind != 6), ) {
+            { V2001S(f32 fa = 225.0f; f32 fc = 100.0f; f32 fb = 200.0f; f32 fd = 200.0f;, f32 fa = 225.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f;, f32 fa = 225.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f;) func_00145510(dp, fa, fb, fc, fd); }
+#ifndef VERSION_2001
         } else {
             func_00145510(dp, 150.0f, 200.0f, 100.0f, 200.0f);
+#endif
         }
         break;
     case 5:
@@ -75,8 +86,10 @@ void func_00165460(En *dp) {
         dp->act = 5;
         dp->sub = 0;
         break;
+#ifndef VERSION_2001
     case 18:
         dp->u4 |= 0x20;
+#endif
     case 7:
         rate = 1.0f;
         dp->u4 |= 0x10;
@@ -101,18 +114,18 @@ void func_00165460(En *dp) {
         func_00144DA0(dp, 1.0f, 1.0f);
         return;
     case 16:
-        dp->u4 = 0x40;
+        dp->u4 = V2001(0x40, 0x20);
         rate = 0.8f;
         break;
     case 17:
-        dp->u4 = 0x41;
+        dp->u4 = V2001(0x41, 0x21);
         dp->u1 = 4;
         return;
     case 14:
         func_001697E0(dp, 0x20);
         dp->act = 11;
         dp->sub = 0;
-        func_00144DA0(dp, 0.0f, 0.0f);
+        V2001(func_00144DA0(dp, 0.0f, 0.0f);, { V2001S(, f32 b = 0.0f; f32 a = 0.0f;, f32 a = 0.0f; f32 b = 0.0f;) func_00144DA0(dp, a, b); })
         return;
     case 6:
         dp->u4 &= ~2;

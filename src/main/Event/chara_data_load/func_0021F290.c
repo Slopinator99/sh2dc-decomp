@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 x0; s16 h4; s16 id; s32 p8; void *xC; s32 p10[2]; void *x18; s32 p1C[2]; void *x24; s32 p28[4]; } En;
 typedef struct { s32 id; void *a, *b, *c; } Tb; typedef struct { s16 id; s8 p[0x12]; } Ml; typedef struct { s16 id, h2, h4, h6; s32 p8[2]; f32 x10, x14, x18; s8 p1C[0x14]; } El;
@@ -14,7 +15,7 @@ void func_0021F290(s32 room) {
     s32 n;
     Ml *mp;
     s32 i;
-    En list[37];
+    En list[V2001(37, 35)];
 
     if (D_011377A0->x38 && D_011377A0->x38()) {
         func_00221920(0);
@@ -22,7 +23,7 @@ void func_0021F290(s32 room) {
     func_00221CE0(1);
     n = 0;
     func_00175B70(list, sizeof(list));
-    for (i = 0; i < 0x25; i++) {
+    for (i = 0; i < V2001(0x25, 0x23); i++) {
         if (D_011F2B41[i].st == 1) {
             D_011F2B41[i].st = 3;
         } else if (D_011F2B41[i].st > 1) {
@@ -70,7 +71,7 @@ void func_0021F290(s32 room) {
     {
 
         for (ep = D_011377A0->x10; ep && (j = ep->id) != 0; ep++) {
-            if (D_0123626C == 0 && ((s32)ep->id >> 8) == 3) {
+            if (V2001(D_0123626C == 0 &&, ) ((s32)ep->id >> 8) == 3) {
                 func_002445B0(D_011377A0->x24, ep->x10, ep->x18);
             } else if ((ep->h4 == 0 || !flg(ep->h4)) && room == func_001B8E60(0, ep->x10, ep->x18)) {
             for (i = 0; D_00376050[i].id; i++) {
@@ -105,12 +106,14 @@ void func_0021F290(s32 room) {
         }
         n++;
         D_01101BA4 |= 0x10;
+#ifndef VERSION_2001
     } else if (room == 0xD5) {
         list[n].x0 = 4;
         list[n].id = 0x12E;
         list[n].xC = D_003D3E08;
         n++;
         D_01101BA4 |= 0x10;
+#endif
     } else {
         D_01101BA4 &= ~0x10;
     }

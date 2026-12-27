@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* ChizuMain (src/Event/chizu.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -52,6 +53,9 @@ extern s32 D_01180160;
 extern f32 D_01180168;
 extern f32 D_01180170;
 
+#ifdef VERSION_2001
+#define D_0123626C 0 /* 2001 has one scenario */
+#endif
 void func_001D1C50(void) {
     s32 temp_s0;
     s32 temp_s0_2;
@@ -101,7 +105,9 @@ for (;;) {
             if (D_011800E8 == 0) {
                 func_001F0D00(5, 0.0f);
                 func_001C4030(D_011D1E80, 3);
+#ifndef VERSION_2001
                 D_01180150 = 0;
+#endif
                 D_01101B8C = 4;
             } else {
                 D_01101B8C = 5;

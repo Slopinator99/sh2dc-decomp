@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -15,7 +16,10 @@ static f64 tu_context(f64 a, f64 b) { return a + b; }
 void func_001E6DD0(s32 a) { s32 i; D_01180A7C = func_001E0DA0(2.0f, 0.2f, 1000.0f * D_01180A7C, 1000.0f * D_01180A76); D_01180A7C /= 1000.0f;
  for (i = 0; i < 6; i++) { func_00176040(0x1000000000008000L, 0xE, 0xFFFF0002, 0); PUT(0x30000); PUT(0x47); func_001761E0(0x6400000000008000L, 0x444410); PUT(6);
  PUT(((s64)(D_01180A78 / 2 * (6 - i)) << 8) | ((s64)(D_01180A78 / 4 * (6 - i)) << 16) | 0x20000000);
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
  if (D_01236266 == 3 || D_01236266 == 5 || (D_01236266 == 2 && D_01180D00) || (D_01236266 == 4 && D_01180D00)) {
- PUT(XYZ(i + (26.0f * D_01180A7C + a - 5.0f), 90.0f + i * i / 10)); PUT(XYZ(1.0f + (i + (26.0f * D_01180A7C + a - 5.0f)), 230.0f - i * i / 10)); PUT(XYZ(26.0f * D_01180A7C + a - 5.0f - i, 90.0f + i * i / 10)); PUT(XYZ(26.0f * D_01180A7C + a - 5.0f - i - 1.0f, 230.0f - i * i / 10)); } else {
+ PUT(XYZ(i + (26.0f * D_01180A7C + a - 5.0f), 90.0f + i * i / 10)); PUT(XYZ(1.0f + (i + (26.0f * D_01180A7C + a - 5.0f)), 230.0f - i * i / 10)); PUT(XYZ(26.0f * D_01180A7C + a - 5.0f - i, 90.0f + i * i / 10)); PUT(XYZ(26.0f * D_01180A7C + a - 5.0f - i - 1.0f, 230.0f - i * i / 10)); } else
+#endif
+ {
  PUT(XYZ(i + (26.0f * D_01180A7C + a), 90.0f + i * i / 10)); PUT(XYZ(1.0f + (i + (26.0f * D_01180A7C + a)), 230.0f - i * i / 10)); PUT(XYZ(26.0f * D_01180A7C + a - i, 90.0f + i * i / 10)); PUT(XYZ(26.0f * D_01180A7C + a - i - 1.0f, 230.0f - i * i / 10)); }
  func_001760A0(); } }

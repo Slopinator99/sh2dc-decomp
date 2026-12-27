@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma global_optimizer off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -33,12 +34,19 @@ void func_0015A5D0(En *dp) {
         if (dp->u9 >= 14 && dp->u9 < 22) {
             dp->u6 = func_00149F90(dp->u9);
             v = D_0058B2DC;
+#ifdef VERSION_2001
+            if (v & 4) {
+                { f32 fa = 250.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f; func_00145540(dp, fa, fb, fc, fd); }
+            } else {
+                { f32 fa = 400.0f; f32 fc = 100.0f; f32 fb = 200.0f; f32 fd = 200.0f; func_00145540(dp, fa, fb, fc, fd); }
+#else
             if (v & 0x10) {
                 func_00145540(dp, 150.0f, 200.0f, 100.0f, 200.0f);
             } else if (v & 4) {
                 { f32 fa = 250.0f; f32 fc = 100.0f; func_00145540(dp, fa, 200.0f, fc, 200.0f); }
             } else {
                 func_00145540(dp, 400.0f, 200.0f, 100.0f, 200.0f);
+#endif
             }
             dp->sub = 2;
         } else {

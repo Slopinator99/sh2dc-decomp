@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 h[8]; } Oh; typedef struct { s32 w0; s16 no, n; s32 w8, wC; } Ob; typedef struct { s16 h0, type, h4, h6, h8[4]; } Gh;
 typedef struct { s8 p[0x60]; u32 *ref; s8 p64[8]; s16 no, p6E; } Ent; typedef struct { s8 p0[0x84]; Ent *ent; } Mn; typedef struct { s32 w0; u32 *ref; } Bf;
@@ -37,7 +38,7 @@ void func_00192BF0(Mn *man, Bf *buf, s8 *raw) {
             ob.no = 0x17;
             break;
         case 0x26:
-            ob.no = 0x1D;
+            ob.no = V2001S(0x1D, 0x1D, 0x1D);
             break;
         case 0x29:
             ob.no = 0x20;
@@ -55,7 +56,7 @@ void func_00192BF0(Mn *man, Bf *buf, s8 *raw) {
             ob.no = 0x3;
             break;
         case 0xA:
-            ob.no = 0xA;
+            ob.no = V2001S(0xA, 0xA, 7);
             break;
         case 0x1B:
             ob.no = 0x14;
@@ -64,7 +65,7 @@ void func_00192BF0(Mn *man, Bf *buf, s8 *raw) {
             ob.no = 0x5;
             break;
         case 0xF:
-            ob.no = 0xF;
+            ob.no = V2001S(0xF, 0xF, 8);
             break;
         case 0x1E:
             ob.no = 0x16;

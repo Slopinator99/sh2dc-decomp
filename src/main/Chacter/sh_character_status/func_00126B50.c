@@ -18,6 +18,15 @@ static inline f32 len2(register f32 *a) {
     }
     return r;
 }
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+static inline S *player(void) {
+    S *p;
+    if ((p = func_0011ED60(0x100, -1)) == 0) {
+        p = func_0011ED60(0x101, -1);
+    }
+    return p;
+}
+#endif
 S *func_00126B50(S *s, u32 type) {
     S *p2;
     f32 s2;
@@ -28,11 +37,22 @@ S *func_00126B50(S *s, u32 type) {
 
     switch (type) {
     case 1:
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        return player();
+#else
         return D_003FF780;
+#endif
     case 2:
         return func_0011ED60(0x105, -1);
     default:
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        p1 = func_0011ED60(0x100, -1);
+        if (p1 == 0) {
+            p1 = func_0011ED60(0x101, -1);
+        }
+#else
         p1 = D_003FF780;
+#endif
         p2 = func_0011ED60(0x105, -1);
         if (p1) {
             if (p2) {

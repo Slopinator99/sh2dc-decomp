@@ -55,7 +55,13 @@ void func_0015F970(En *dp) {
     if (func_00146C30(dp) <= 0) {
         dp->act = 2;
         dp->sub = 0;
+#ifndef VERSION_2001
         { f32 fb = 650.0f; f32 fc = 600.0f; func_00145540(dp, 400.0f, fb, fc, 650.0f); }
+#elif defined(VERSION_PAL)
+        { f32 fb = 650.0f; f32 fc = 600.0f; func_00145540(dp, 400.0f, fb, fc, 650.0f); }
+#else
+        { f32 a = 400.0f; f32 c = 600.0f; f32 d = 650.0f; func_00145540(dp, a, 650.0f, c, d); }
+#endif
         return;
     }
     if (dp->sub != 2) {
@@ -71,6 +77,7 @@ void func_0015F970(En *dp) {
             dp->sub = 0;
         }
     }
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     if (func_00145790()) {
         dp->u28 = func_001751B0(3.1415927f + func_00145B00(dp));
         dp->act = 1;
@@ -78,6 +85,7 @@ void func_0015F970(En *dp) {
         func_00161570(dp, 30);
         dp->sub = 3;
     }
+#endif
     func_00161920(dp);
     func_001620D0(dp);
 }

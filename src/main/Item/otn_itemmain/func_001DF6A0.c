@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x003C5300 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
@@ -7,6 +8,7 @@ typedef float f32; typedef double f64;
    calls below by a byte it never initialises, so the order depends on what was compiled earlier in
    the file. The original file's earlier code is not in this unit. These unused inline functions
    emit no code and were found by search (see "Blocker 1" in docs/progress.md). */
+#ifndef VERSION_2001
 float g_(float, float); int h_(int, int, int); extern float q_[]; extern int p_[];
 static inline void n0_(int a) { while (a < 52) a += 17; while (a < 276) a += 10; p_[26] = (int) q_[195]; q_[a] =
     (float) p_[a + 13]; while (a < 178) a += 6; q_[4] = q_[5] * 262.0f; a = a * 98 + p_[35]; q_[a] = (float) p_[a +
@@ -88,7 +90,8 @@ static inline void n4_(int a) { p_[14] = p_[15] & 271; q_[3] = g_(q_[5], 292.0f)
     65) a += 7; h_(p_[37], a - 118, -1); q_[39] = -g_(q_[40], 2.0f) * 59.0f; q_[10] = -g_(q_[11], 2.0f) * 118.0f;
     q_[7] = 135.5f; q_[6] = q_[7] * 254.0f; p_[10] = 52; h_(a + h_(1, 2, 3), 104, p_[27]); p_[h_(9, a, 0)] = 279;
     p_[0] = (int) q_[254]; h_(14, 86, 100); p_[39] = 299; q_[19] = g_(g_(292.0f, q_[19]), 293.0f); }
-typedef int s32; typedef float f32; typedef struct { f32 x, y, z, w; } P4; extern P4 D_01180A90[];
+#endif
+typedef struct { f32 x, y, z, w; } P4; extern P4 D_01180A90[];
 s32 func_001E0DA0(f32, f32, f32, f32);
 
 void func_001DF6A0(s32 step) {

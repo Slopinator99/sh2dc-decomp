@@ -1,4 +1,5 @@
 /* BoatCheckOarStatus (src/Chacter/m3_boat.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -34,8 +35,8 @@ extern s32 D_0120D594;
 
 #pragma peephole off
 void func_00260040(Obj *o) {
-    Node *n;
-    s32 i;
+    V2001(Node *n;, s32 i;)
+    V2001(s32 i;, Node *n;)
     f32 *t;
     register f32 *s;
     register f32 *d;
@@ -45,16 +46,16 @@ void func_00260040(Obj *o) {
         n = n->next;
     }
     d = D_0120D4F0;
-    s = n->pos;
+    s = V2001(n->pos, (f32 *)n);
     asm {
-        lq t7, 0(s)
+        lq t7, V2001(0, 64)(s)
         sq t7, 0(d)
     }
     n = n->next;
     d = D_0120D4E0;
-    s = n->pos;
+    s = V2001(n->pos, (f32 *)n);
     asm {
-        lq t7, 0(s)
+        lq t7, V2001(0, 64)(s)
         sq t7, 0(d)
     }
     t = D_0120D6D0;

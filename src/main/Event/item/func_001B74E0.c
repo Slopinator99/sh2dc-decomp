@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C3B50 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -17,33 +18,35 @@ void func_001B74E0(s32 kind) {
     s32 n;
     D_01137C60[kind >> 5] |= 1 << (kind & 0x1F);
     switch (kind) {
-    case 0x14:
-    case 0x15:
+    case V2001(0x14, 0x11):
+    case V2001(0x15, 0x12):
         break;
-    case 0x10:
+    case V2001(0x10, 0xE):
         func_00286FE0(1);
         break;
-    case 0xC:
+    case V2001(0xC, 0xA):
         func_00286FE0(2);
         break;
-    case 0x19:
+    case V2001(0x19, 0x16):
         func_00286FE0(4);
         break;
-    case 0x4A:
+    case V2001(0x4A, 0x47):
         func_00286FE0(8);
         break;
-    case 0x4B:
+    case V2001(0x4B, 0x48):
         func_00286FE0(0x10);
         break;
-    case 0x4C:
+    case V2001(0x4C, 0x49):
         func_00286FE0(0x20);
         break;
-    case 0x4D:
+    case V2001(0x4D, 0x4A):
         func_00286FE0(0x40);
         break;
+#ifndef VERSION_2001
     case 0x4E:
         func_00286FE0(0x80);
         break;
+#endif
     default:
         func_00286840();
         break;
@@ -61,13 +64,15 @@ void func_001B74E0(s32 kind) {
     case 9:
         n = 4;
         break;
+#ifndef VERSION_2001
     case 10:
         n = 1;
         break;
     case 11:
         n = 10;
         break;
-    case 12:
+#endif
+    case V2001(12, 10):
         n = 8;
         break;
     case 1:
@@ -82,7 +87,9 @@ void func_001B74E0(s32 kind) {
     case 5:
     case 7:
     case 9:
+#ifndef VERSION_2001
     case 11:
+#endif
         n *= D_01236265;
         break;
     }

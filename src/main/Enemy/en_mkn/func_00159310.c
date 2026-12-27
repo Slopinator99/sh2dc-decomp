@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -19,6 +20,14 @@ static inline void cpv(register f32 *d, register f32 *s) {
         .set reorder
     }
 }
+#ifdef VERSION_2001
+static inline void cpp(register Sc *s, register f32 *d) {
+    asm {
+        lq t7, 0x20(s)
+        sq t7, 0(d)
+    }
+}
+#endif
 #define VY (*(f32 *)&dp->pE4[0])
 #define X40 ((f32 *)&dp->p2C[0x14])
 static inline s32 ftoi(register f32 x) {
@@ -27,6 +36,7 @@ static inline s32 ftoi(register f32 x) {
         .set noreorder
         cvt.w.s x, x
         mfc1 r, x
+        V2001(, nop)
         .set reorder
     }
     return r;
@@ -64,6 +74,9 @@ void func_00159310(En *dp) {
             }
         }
         X40[1] = VY;
+#ifdef VERSION_2001
+        { Sc *h1 = dp->scp; f32 *h0 = pos; cpp(h1, h0); }
+#else
         {
             f32 *s = dp->scp->pos;
             {
@@ -72,6 +85,7 @@ void func_00159310(En *dp) {
                 cpv(h0, h1);
             }
         }
+#endif
         if (pos[1] > ppos[1]) {
             pos[1] = ppos[1];
         }
@@ -80,10 +94,10 @@ void func_00159310(En *dp) {
             if (d <= dp->scp->pos[1]) {
                 switch (func_00144A10()) {
                 case 2:
-                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(0x9D3B, q, v); }
+                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(V2001(0x9D3B, 0x9D33), q, v); }
                     break;
                 case 3:
-                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(0x9D46, q, v); }
+                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(V2001(0x9D46, 0x9D3E), q, v); }
                     break;
                 }
                 dp->scp->pos[1] = d;
@@ -102,7 +116,13 @@ void func_00159310(En *dp) {
             func_0015B9B0(dp, 0x17);
             func_00146070(dp);
             func_00145ED0(dp);
+            
+#ifdef VERSION_2001
+            { f32 fa = 150.0f; f32 fb = 800.0f; f32 fc = 750.0f; func_00145540(dp, fa, fb, fc, 750.0f); }
+#else
             { f32 fa = 150.0f; f32 fd = 750.0f; f32 fb = 800.0f; f32 fc = 750.0f; func_00145540(dp, fa, fb, fc, fd); }
+#endif
+
             func_001450A0(dp, 100.0f);
             func_00145FB0(dp);
             dp->sub++;

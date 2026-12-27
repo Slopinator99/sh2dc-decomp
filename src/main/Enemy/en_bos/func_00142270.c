@@ -13,7 +13,11 @@ void func_00142270(En *dp) {
     f32 vit[5] = {1200.0f, 4000.0f, 8000.0f, 20000.0f, 30000.0f};
     mode = func_00144AD0();
     dp->unk1 = 1;
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    { f32 v = vit[mode]; func_00144DA0(dp, v, v); }
+#else
     func_00144DA0(dp, vit[mode], vit[mode]);
+#endif
     func_00145510(dp, 250.0f, 800.0f, 100.0f, -150.0f);
     dp->unk5 = 2;
     dp->unk10 |= 0x402;
@@ -24,16 +28,33 @@ void func_00142270(En *dp) {
     }
     if (dp->scp->kind == 13) {
         func_00143BA0(dp, 9);
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#ifndef VERSION_2001
+        { f32 fa = 350.0f; f32 fc = 75.0f; f32 fb = 150.0f; func_00145510(dp, fa, fb, fc, fb); }
+#elif defined(VERSION_PAL)
+        { f32 fa = 350.0f; f32 fc = 75.0f; f32 fb = 150.0f; func_00145510(dp, fa, fb, fc, fb); }
+#else
+        { f32 a = 350.0f; f32 c = 75.0f; func_00145510(dp, a, 150.0f, c, 150.0f); }
+#endif
+#else
         func_00145510(dp, 350.0f, 150.0f, 75.0f, 150.0f);
+#endif
         dp->unk5 = 4;
         dp->unk10 |= 0x10;
         dp->unk2 = 5;
         dp->unk3 = 0;
         func_0026FB50();
     } else {
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+        dp->unk2 = 0;
+        dp->unk3 = 0;
+        asm { nop }
+    }
+#else
         dp->unk2 = 0;
         dp->unk3 = 0;
     }
+#endif
 #ifndef VERSION_2001
     D_011377FC &= ~0x20000;
 #endif

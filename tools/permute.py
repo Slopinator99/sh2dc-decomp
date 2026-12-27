@@ -59,7 +59,7 @@ def compile_src(text, flag, tmp):
     words = flag.split()
     post = "--orig-mfc1" in words  # tools/mwcc_post.py: drop the hazard nop the original toolchain did not emit
     mark = "--asm-mark" in words  # tools/mwcc_post.py: drop `.word 0x00000040` markers written in asm blocks
-    words = [w for w in words if w not in ("--orig-mfc1", "--asm-mark", "--tu-context")]
+    words = [w for w in words if w not in ("--orig-mfc1", "--asm-mark", "--tu-context", "--tu-callee")]
     # MWCC=path overrides the compiler (to compare builds); the Makefile always uses tools/mwcps2/mwccps2.exe
     subprocess.run(["env", "MWCIncludes=include", "tools/wibo-x86_64", os.environ.get("MWCC", "tools/mwcps2/mwccps2.exe"), *words, "-sym=on,elf",
                     "-sdatathreshold", "0", "-str", "readonly", "-enum", "min", "-d", "DEBUG", "-cwd", "source",

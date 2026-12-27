@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -59,6 +60,7 @@ void func_0011F9D0(s8 *arg0) {
             func_0011E9B0(arg0 + 0x1F0);
         }
         break;
+#ifndef VERSION_2001
     case 0x10E:
         func_00104B40(M2C_FIELD(arg0, s32 *, 0x280));
         func_00102020(arg0 + 0x280, 0);
@@ -68,6 +70,7 @@ void func_0011F9D0(s8 *arg0) {
         func_0011EA20(arg0 + 0x1F0);
         func_00104D20(M2C_FIELD(arg0, s32 *, 0x1F0));
         break;
+#endif
     case 0x105:
         func_00102020(arg0 + 0x280, 0);
         func_00104AA0(M2C_FIELD(arg0, s32 *, 0x280));
@@ -82,7 +85,9 @@ void func_0011F9D0(s8 *arg0) {
     switch (temp_a0) {
     case 0x101:
     case 0x100:
+#ifndef VERSION_2001
     case 0x10E:
+#endif
         if ((temp_v0 = func_0011ED60(((func_00279C70(temp_a0) & 0xFF) + 0x800) & 0xFFFF, -1)) != 0) {
             func_00121BB0(temp_v0, M2C_FIELD(arg0, s16 *, 0x10));
         }

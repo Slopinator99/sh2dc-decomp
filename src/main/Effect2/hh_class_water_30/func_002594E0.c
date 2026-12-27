@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Water_30 (src/Effect2/hh_class_water_30.c, beta debug symbols, exact) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64;
@@ -92,7 +93,7 @@ f32 func_0025D030(f32);
 void func_002BDDA8(f32 *, f32 *, f32 *);
 void func_002BDDC0(f32 *, f32 *, f32 *);
 void func_00258800(HH_Object_Water_30 *);
-u32 func_00258830(HH_Object_Water_30 *);
+u32 func_00258830();
 void func_002588C0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
 u32 func_00258AD0(HH_Object_Water_30 *, f32 *, f32 *, u32, u32);
 s32 func_0029A248(void);
@@ -108,6 +109,13 @@ u32 func_002594E0(void *pBlock, ImpactQueue_Element *pElement) {
 
     switch (pThis->Step) {
     case 0:
+#ifdef VERSION_2001
+        if ((D_011377C0 >> 20) & 1) {
+            pThis->Step = 2;
+        }
+        func_00258830(pThis, pElement);
+        pThis->Step = 1;
+#else
         if (D_0123626C == 1) {
             pThis->Step = 2;
         } else if ((D_011377C0 >> 20) & 1) {
@@ -116,6 +124,7 @@ u32 func_002594E0(void *pBlock, ImpactQueue_Element *pElement) {
             func_00258830(pThis);
             pThis->Step = 1;
         }
+#endif
         break;
     case 1:
         func_00258800(pThis);
@@ -162,7 +171,13 @@ u32 func_002594E0(void *pBlock, ImpactQueue_Element *pElement) {
             pElement->Option.Int_Value[0] = 0;
         }
         for (i = 0; i < 1; i++) {
+#ifdef VERSION_2001
+            if (pThis->Area_Enable_Table[i] != 0) {
+                f32 *post_time = &pThis->Area_WavePostTime[i];
+                if (pThis->Timer - *post_time > D_0039C908) {
+#else
             if (pThis->Area_Enable_Table[i] != 0 && pThis->Timer - pThis->Area_WavePostTime[i] > D_0039C908) {
+#endif
                 WaveArea_Infomeation *pInfo = &D_0039C7A0[i];
                 Wave_Element wave_element;
                 u32 x;
@@ -180,6 +195,9 @@ u32 func_002594E0(void *pBlock, ImpactQueue_Element *pElement) {
                         x = 0;
                     } else {
                         x = pInfo->Grid_Index[0] - 1;
+#ifdef VERSION_2001
+                        asm { nop }
+#endif
                     }
                 }
                 wave_element.Enable = 1;
@@ -193,7 +211,14 @@ u32 func_002594E0(void *pBlock, ImpactQueue_Element *pElement) {
                 wave_element.Verocity = D_0039C930;
                 wave_element.Timer = 0.0f;
                 func_0025A590(pThis->Wave_Info, 20, &wave_element);
+#ifdef VERSION_2001
+                *post_time = pThis->Timer;
+#else
                 pThis->Area_WavePostTime[i] = pThis->Timer;
+#endif
+#ifdef VERSION_2001
+                }
+#endif
             }
         }
         for (i = 0; i < 1; i++) {

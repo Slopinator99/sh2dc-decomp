@@ -1,4 +1,5 @@
 /* enCheckPlayerHitEyes (src/Enemy/en_common.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -51,10 +52,10 @@ f32 enCheckPlayerHitEyes(Enemy *e, register f32 *target) {
     Head *hd;
 
     h = &D_0058B2F0;
-    s = e->model->head->pos;
+    s = V2001(e->model->head->pos, (f32 *)e->model->head);
     pa = a;
     asm {
-        lq t7, 0(s)
+        lq t7, V2001(0, 32)(s)
         sq t7, 0(pa)
     }
     pb = b;
@@ -84,40 +85,49 @@ f32 enCheckPlayerHitEyes(Enemy *e, register f32 *target) {
             madda.s f9, f9
             madd.s d, d, d
             .word 0x46000004
+#ifdef VERSION_2001
+nop
+nop
+#endif
         }
         return -d;
     }
     if (h->hit == 3) {
         pa = a;
-        q = h->p20;
+        q = V2001(h->p20, (f32 *)h);
         asm {
             lwc1 d, 0(pa)
-            lwc1 f8, 0(q)
+            lwc1 f8, V2001(0, 32)(q)
             lwc1 f9, 4(pa)
             sub.s d, d, f8
-            lwc1 f10, 4(q)
+            lwc1 f10, V2001(4, 36)(q)
             mula.s d, d
             lwc1 d, 8(pa)
-            lwc1 f8, 8(q)
+            lwc1 f8, V2001(8, 40)(q)
             sub.s f9, f9, f10
             sub.s d, d, f8
             madda.s f9, f9
             madd.s d, d, d
             .word 0x46000004
+#ifdef VERSION_2001
+nop
+nop
+nop
+#endif
         }
         return d;
     }
     pa = a;
-    q = h->p10;
+    q = V2001(h->p10, (f32 *)h);
     asm {
         lwc1 d, 0(pa)
-        lwc1 f8, 0(q)
+        lwc1 f8, V2001(0, 16)(q)
         lwc1 f9, 4(pa)
         sub.s d, d, f8
-        lwc1 f10, 4(q)
+        lwc1 f10, V2001(4, 20)(q)
         mula.s d, d
         lwc1 d, 8(pa)
-        lwc1 f8, 8(q)
+        lwc1 f8, V2001(8, 24)(q)
         sub.s f9, f9, f10
         sub.s d, d, f8
         madda.s f9, f9

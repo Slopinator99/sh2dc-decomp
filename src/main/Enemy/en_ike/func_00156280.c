@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -18,6 +19,7 @@ static inline s32 ftoi(register f32 x) {
         .set noreorder
         cvt.w.s x, x
         mfc1 r, x
+        V2001(, nop)
         .set reorder
     }
     return r;
@@ -52,7 +54,7 @@ void func_00156280(En *dp) {
         func_00148680(&dp->ang, dp->scp->ry + 3.1415927f * XDC / 2.0f);
         func_00146BD0(dp, 0);
         dp->sub++;
-        XE0 = 0.0f;
+        V2001(XE0 = 0.0f;, )
     }
     a2 = func_001751B0(func_00145B00(dp) - dp->scp->ry);
     a1 = 3.1415927f * XDC / 2.0f;
@@ -71,17 +73,19 @@ void func_00156280(En *dp) {
     }
     if (func_001486C0(dp, func_00145A10(dp), SPOS)) {
         res = &D_0058B2F0;
-        if (func_00145AA0(dp) < 2000.0f && res->type == 3 && func_00144810(res->obj->kind) == 7 && res->obj->x164 <= 0.0f) {
+        if (func_00145AA0(dp) < V2001(2000.0f, 1000.0f) && res->type == 3 && func_00144810(res->obj->kind) == 7 && res->obj->x164 <= 0.0f) {
             ST(4, 0)
-            return;
+            V2001(return;, asm { nop })
         }
     }
+#ifndef VERSION_2001
     if (dp->dist < 2500.0f) {
         if ((XE0 += func_00206960()) > 5.0f - func_00144AD0()) {
             ST(4, 0)
             return;
         }
     }
+#endif
     func_00147170(&dp->ang, 0.017453292f);
     dp->scp->ry = func_001751B0(dp->ang - 3.1415927f * XDC / 2.0f);
     func_001755A0((f32 *)&dp->p2C[0x14], dp->ang, func_00157F60(dp));

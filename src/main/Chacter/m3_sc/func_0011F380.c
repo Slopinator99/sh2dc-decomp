@@ -1,4 +1,5 @@
 /* shCharacterSetHandler (src/Chacter/m3_sc.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -223,7 +224,9 @@ void shCharacterSetHandler(SubCharacter *scp) {
         return;
     case 0x122:
     case 0x123:
+#ifndef VERSION_2001
     case 0x126:
+#endif
         shCharacterSetHumanRDJMSLow(scp);
         return;
     case 0x104:
@@ -256,12 +259,16 @@ void shCharacterSetHandler(SubCharacter *scp) {
     case 0x10D:
         shCharacterSetHumanINULow(scp);
         return;
+#ifndef VERSION_2001
     case 0x10E:
         shCharacterSetPlayer(scp);
         return;
+#endif
+#ifndef VERSION_2001
     case 0x12E:
         shCharacterSetHumanRPJMSLow(scp);
         return;
+#endif
     case 0x200:
         shCharacterSetEnemySCULow(scp);
         return;
@@ -315,7 +322,9 @@ void shCharacterSetHandler(SubCharacter *scp) {
             switch (temp_v1) {
             case 0x443:
             case 0x444:
+#ifndef VERSION_2001
             case 0x460:
+#endif
                 shCharacterSetRObjectLow(scp);
                 return;
             case 0x421:

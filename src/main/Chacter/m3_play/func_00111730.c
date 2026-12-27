@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -12,6 +13,33 @@ static inline void cpv(register f32 *s, register f32 *d) {
         .set reorder
     }
 }
+#ifdef VERSION_2001
+static inline void get_pos(register Sub *s, register f32 *d) {
+    asm {
+        lq t7, 0x20(s)
+        sq t7, 0(d)
+    }
+}
+static inline void get_rot(register Sub *s, register f32 *d) {
+    asm {
+        lq t7, 0x30(s)
+        sq t7, 0(d)
+    }
+}
+static inline void set_pos(register Sub *s, register f32 *d) {
+    asm {
+        lq t7, 0(d)
+        sq t7, 0x20(s)
+    }
+}
+static inline void set_rot(register Sub *s, register f32 *d) {
+    asm {
+        lq t7, 0(d)
+        sq t7, 0x30(s)
+    }
+}
+#define mv(s) func_0010B2D0()
+#else
 static inline void mv(Sub *s) {
     if (s->id == 0x10E) {
         func_00293A70();
@@ -19,17 +47,33 @@ static inline void mv(Sub *s) {
         func_0010B2D0();
     }
 }
+#endif
 void func_00111730(Sub *s) {
     f32 pos[4];
     f32 rot[4];
     switch (s->st) {
     case 0:
+#ifdef VERSION_2001
+        get_pos(s, pos);
+        get_rot(s, rot);
+        func_001077E0(s);
+        set_pos(s, pos);
+        set_rot(s, rot);
+#else
         cpv(s->pos, pos);
         cpv(s->rot, rot);
         func_001077E0(s);
         cpv(pos, s->pos);
         cpv(rot, s->rot);
+#endif
+#ifdef VERSION_2001
+        {
+            f32 *p = s->pos;
+            func_00120FB0(s, p, s->rot[1]);
+        }
+#else
         func_00120FB0(s, s->pos, s->rot[1]);
+#endif
         D_003FF7A4 = s->fD0 = s->pos[1];
         func_0010B280(s);
         func_00117CB0(s);
@@ -59,11 +103,15 @@ void func_00111730(Sub *s) {
             break;
         }
         func_00111560();
+#ifdef VERSION_2001
+        mv(s);
+#else
         if (s->id == 0x10E) {
             func_00293A70();
         } else {
             func_0010B2D0();
         }
+#endif
         switch (D_01236268) {
         case 0:
             func_0011DB50(s);

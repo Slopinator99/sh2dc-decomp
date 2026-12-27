@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -10,7 +11,7 @@ Res *func_00137D10(Sc *, Res *); void func_00122060(f32 *, f32 *, Sc *, Res *); 
 static inline s32 ok(Sc *p) {
     switch (p->id) {
     case 0x100: case 0x101: case 0x10E:
-        if (func_00112B20() || D_003FFCB8) {
+        if (func_00112B20() || V2001S(D_003FFCB8, D_003FFCB8, D_PAL_00126C10())) {
             return 0;
         }
         return 1;
@@ -18,6 +19,7 @@ static inline s32 ok(Sc *p) {
         return 1;
     }
 }
+V2001S(, , s32 D_PAL_00126C10(void);)
 void func_001250C0(Sc *p) {
     Res *r = 0;
     f32 dmg;
@@ -30,35 +32,35 @@ void func_001250C0(Sc *p) {
                 p->x140 = r->x8;
             }
             p->x160 = r->x34;
-            switch (p->id) {
-            case 0x101: case 0x100: case 0x10E:
-                if (D_003FFCC2 < 0x1F) {
+            V2001(switch (p->id) {, )
+                V2001(case 0x101: case 0x100: case 0x10E:, if (p->id < 0x102) {)
+                if (D_003FFCC2 < V2001(0x1F, 0x19)) {
                     switch (D_003FFCAC) {
-                    case 5: case 6: case 8: case 7: case 10:
+                    case 5: case 6: case 8: case 7: V2001(case 10:, )
                         D_003FFC19 = 1;
                         break;
                     }
-                } else if (D_003FFCC2 < 0x29) {
+                } else if (D_003FFCC2 < V2001(0x29, 0x23)) {
                     if (r->x34->id >> 8 == 1) {
                         p->x140 = 0;
                     }
                 }
-                break;
+                V2001(break;, )
             }
             break;
         case 2:
         case 3:
             if (D_003FFAA8 == 0) {
-                switch (p->id) {
-                case 0x101: case 0x100: case 0x10E:
-                    if (D_003FFCC2 < 0x1F) {
+                V2001(switch (p->id) {, )
+                V2001(case 0x101: case 0x100: case 0x10E:, if (p->id < 0x102) {)
+                    if (D_003FFCC2 < V2001(0x1F, 0x19)) {
                         switch (D_003FFCAC) {
-                        case 5: case 6: case 8: case 7: case 10:
+                        case 5: case 6: case 8: case 7: V2001(case 10:, )
                             D_003FFC19 = 4;
                             break;
                         }
                     }
-                    break;
+                    V2001(break;, )
                 }
                 p->x140 = r->x8;
             }
@@ -73,19 +75,23 @@ void func_001250C0(Sc *p) {
             break;
         case 4:
             if (r->x32 & 0xFF00) {
-                if (p->id < 0x12F && (r->x32 & 0xFF) >= 0x1F && (r->x32 & 0xFF) < 0x29) {
+                if (p->id < V2001S(0x12F, 0x12F, 0x12E) && (r->x32 & 0xFF) >= V2001(0x1F, 0x19) && (r->x32 & 0xFF) < V2001(0x29, 0x23)) {
                     break;
                 }
                 func_00122060(&dmg, &shock, p, r);
                 if (dmg >= 0.0f) {
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+                    p->x138 += dmg;
+#else
                     switch ((u8)r->x32) {
-                    case 0x2A: case 8: case 9:
+                    case V2001(0x2A, 0x24): case 8: case 9:
                         p->x138 = dmg;
                         break;
                     default:
                         p->x138 += dmg;
                         break;
                     }
+#endif
                 }
                 if (p->x13C <= shock && p->x130 == 0) {
                     p->x13C = shock;
@@ -95,7 +101,7 @@ void func_001250C0(Sc *p) {
                     p->x132 = r->x30;
                     p->x160 = r->x34;
                 }
-                if (ok(p)) {
+                if (V2001(ok(p), !(p->id < 0x102 && (func_00112B20() || V2001S(D_003FFCB8, D_003FFCB8, D_PAL_00126C10()))))) {
                     if (dmg > 0.0f) {
                         func_00122120(p, r->x10, r->x20, r->x32);
                     }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -420,6 +421,14 @@ s32 func_00149CD0(EnLOCAL_DATA *dp) {
     a = func_001751B0(func_00175200(w + 0x10) - M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34));
     front = (fabsf(a) > 1.5707964f) ? 0 : 1;
     switch (dp->d_count) {
+#ifdef VERSION_2001
+    case 0x2:
+    case 0x1:
+    case 0x24:
+    case 0x33:
+    case 0x40:
+    case 0x41:
+#else
     case 0x2:
     case 0x1:
     case 0x2A:
@@ -428,10 +437,32 @@ s32 func_00149CD0(EnLOCAL_DATA *dp) {
     case 0x47:
     case 0x19:
     case 0x1A:
+#endif
         return 0xE;
+#ifdef VERSION_2001
     case 0x4:
     case 0x6:
+#else
+    case 0x4:
+    case 0x6:
+#endif
         return front + 0xF;
+#ifdef VERSION_2001
+    case 0xC:
+    case 0xD:
+    case 0xF:
+    case 0x10:
+    case 0x13:
+    case 0x14:
+    case 0x17:
+    case 0x26:
+    case 0x27:
+    case 0x28:
+    case 0x2A:
+    case 0x2C:
+    case 0x2E:
+    case 0x32:
+#else
     case 0xC:
     case 0xD:
     case 0xF:
@@ -448,22 +479,39 @@ s32 func_00149CD0(EnLOCAL_DATA *dp) {
     case 0x38:
     case 0x1C:
     case 0x1D:
+#endif
         if (a < 0.0f) {
             return 0x11;
         }
         return 0x12;
+#ifdef VERSION_2001
+    case 0xE:
+    case 0x11:
+    case 0x15:
+    case 0x16:
+    case 0x2D:
+#else
     case 0xE:
     case 0x11:
     case 0x15:
     case 0x16:
     case 0x33:
     case 0x1E:
+#endif
         return 0x13;
+#ifdef VERSION_2001
+    case 0x12:
+    case 0x18:
+    case 0x29:
+    case 0x2B:
+    case 0x31:
+#else
     case 0x12:
     case 0x18:
     case 0x2F:
     case 0x31:
     case 0x37:
+#endif
         r = front + 0x14;
         M2C_FIELD(w, s32 *, 0x2C) = 0;
         dp->tz2 = 0.0f;

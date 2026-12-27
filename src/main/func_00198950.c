@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -33,6 +34,14 @@ void func_00198950(void) {
     s32 var_a0;
     s32 var_a0_2;
 
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    if (func_001DAA30(1) == 0) {
+        func_00287220(0, 0, 0, 0);
+        func_001986D0(3);
+        func_00287580();
+        func_001986D0(3);
+    }
+#endif
     var_a0 = 0;
     while (var_a0 < 4) {
         D_010F1A70[var_a0].a = 0;

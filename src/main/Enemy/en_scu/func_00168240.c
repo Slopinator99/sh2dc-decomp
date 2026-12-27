@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma global_optimizer off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -38,11 +39,15 @@ void func_00168240(En *dp) {
         }
         if (dp->u9 >= 14 && dp->u9 < 22) {
             dp->u6 = func_00149F90(dp->u9);
+#ifdef VERSION_2001
+            { f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f; f32 fa = 225.0f; func_00145540(dp, fa, fb, fc, fd); }
+#else
             if (!(D_0058B2DC & 4) && dp->scp->kind != 6) {
                 { f32 fb = 200.0f; f32 fd = 200.0f; func_00145540(dp, 225.0f, fb, 100.0f, fd); }
             } else {
                 func_00145540(dp, 150.0f, 200.0f, 100.0f, 200.0f);
             }
+#endif
             dp->sub = 2;
         } else {
             dp->sub = 1;
@@ -62,7 +67,7 @@ void func_00168240(En *dp) {
             func_00145010(dp);
         }
         if (dp->time == -1) {
-            if (dp->u4 == 0x40) {
+            if (dp->u4 == V2001(0x40, 0x20)) {
                 dp->scp->f164 = 0.0f;
                 dp->scp->f16C = 0.0f;
                 dp->f50 = 0.0f;
@@ -72,8 +77,15 @@ void func_00168240(En *dp) {
                 dp->act = 11;
                 dp->sub = 0;
             } else {
+#ifdef VERSION_2001
+                do {
+                    dp->act = 10;
+                    dp->sub = 0;
+                } while (0);
+#else
                 dp->act = 10;
                 dp->sub = 0;
+#endif
             }
         }
         break;

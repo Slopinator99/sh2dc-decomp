@@ -52,6 +52,9 @@ static inline s32 isC(void) {
     }
     return r;
 }
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+extern void *D_011377A0;
+#endif
 void func_00143F10(void) {
     void (*tbl[15])(En *) = {func_001658C0, func_00158460, func_0016A910, func_00162410, func_0020FAA0, func_0015C5C0, func_00155810, func_0015ECB0, func_0014D8F0, func_00222C20, func_001423F0, func_00152920, func_0016D880, func_0016DE10, func_0026FDA0};
     f32 d[32];
@@ -115,6 +118,23 @@ void func_00143F10(void) {
     } else {
         D_00588F10.x23CC &= ~8;
     }
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    if (func_001849B0()) {
+        if (D_00588F10.x242C & 1) {
+            if (func_001BAAB0(0)) {
+                D_00588F10.x2428 = 1;
+            } else {
+                D_00588F10.x2428 = 2;
+            }
+        } else if (*(s32 *)((s8 *)D_011377A0 + 0x24) == 13) {
+            D_00588F10.x2428 = 2;
+        } else {
+            D_00588F10.x2428 = 3;
+        }
+    } else {
+        D_00588F10.x2428 = 0;
+    }
+#else
     if (func_001849B0()) {
         if (D_00588F10.x242C & 1) {
             if (func_001BAAB0(0)) {
@@ -132,6 +152,7 @@ void func_00143F10(void) {
         D_00588F10.x23CC |= 8;
         D_00588F10.x2428 = 2;
     }
+#endif
     e = D_00588F10.e;
     for (i = 0; i < 32; i++, e++) {
         if (e->b0 > 0 && e->b0 < 16) {

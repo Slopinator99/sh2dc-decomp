@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C2220 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -21,6 +22,7 @@ void func_00151C90(En *, s32); void func_00151CE0(En *, s32); s32 func_00151220(
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
 #define TURN func_001751B0(func_00145B00(dp) - dp->scp->ry)
 typedef struct { s8 p0[0x10]; s16 kind; } Ob; typedef struct { s32 type; s32 p4[3]; Ob *obj; } Hit; extern Hit D_0058B2F0;
+#define SPE { f32 c = 750.0f; f32 d = 750.0f; f32 a = 200.0f; f32 b = 850.0f; func_00145540(dp, a, b, c, d); }
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
 static inline s32 full(Sc *s) {
     s32 r = *(f32 *)((s32)s + 0x164) == *(f32 *)((s32)s + 0x168);
@@ -81,7 +83,7 @@ void func_0014F4F0(En *dp) {
         }
         func_00147230(dp, func_00152740(dp));
         t = func_00151A60(dp, dp->scp->ry);
-        if (t != 2 && dp->u4 != 0 && (D_0058B2F0.type != 3 || D_0058B2F0.obj->kind >= 0x12F)) {
+        if (t != 2 && dp->u4 != 0 && (D_0058B2F0.type != 3 || D_0058B2F0.obj->kind >= V2001S(0x12F, 0x12F, 0x12E))) {
             func_00145F70(dp);
             SPD(200.0f)
             if (XE4 < 3) {
@@ -95,7 +97,11 @@ void func_0014F4F0(En *dp) {
             break;
         }
         func_00151C90(dp, 7);
+#ifdef VERSION_2001
+        { f32 a = 200.0f; func_00145540(dp, a, 850.0f, 750.0f, 750.0f); }
+#else
         { f32 c = 750.0f; f32 d = 750.0f; f32 a = 200.0f; f32 b = 850.0f; func_00145540(dp, a, b, c, d); }
+#endif
         func_00145690(dp);
         XE4 = 0;
         XDC--;
@@ -103,7 +109,7 @@ void func_0014F4F0(En *dp) {
         break;
     case 3:
         func_00152510(dp);
-        func_001456D0(dp, 0x3A);
+        func_001456D0(dp, V2001(0x3A, 0x34));
         if (dp->time != -1) {
             break;
         }
@@ -158,7 +164,7 @@ void func_0014F4F0(En *dp) {
             }
             func_00145F70(dp);
         } else if (u == 3) {
-            SPD(200.0f)
+            V2001(SPD(200.0f), SPE)
             func_00145F70(dp);
             ST(6, 0)
         }

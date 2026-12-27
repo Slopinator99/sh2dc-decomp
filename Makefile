@@ -83,6 +83,7 @@ else \
   post=; case " $$opt " in *" --orig-mfc1 "*) post="--mfc1"; opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//');; esac; \
   case " $$opt " in *" --asm-mark "*) post="$$post --mark"; opt=$$(echo " $$opt " | sed 's/ --asm-mark / /;s/^ *//;s/ *$$//');; esac; \
   case " $$opt " in *" --tu-context "*) post="$$post --tu-context"; opt=$$(echo " $$opt " | sed 's/ --tu-context / /;s/^ *//;s/ *$$//');; esac; \
+  case " $$opt " in *" --tu-callee "*) post="$$post --tu-callee"; opt=$$(echo " $$opt " | sed 's/ --tu-callee / /;s/^ *//;s/ *$$//');; esac; \
   echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $$cc $$opt $(CC_FLAGS) $(VDEF_MW) -c $< -o $@ || exit 1; \
   if [ -n "$$post" ]; then python3 $(TOOLS)/mwcc_post.py $$post $@ $@ || exit 1; fi; \
 fi

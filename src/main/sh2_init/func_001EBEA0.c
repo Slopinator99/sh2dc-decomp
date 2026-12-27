@@ -76,6 +76,11 @@ void PlayingInfoColdInit(void) {
     D_01236269 = 0;
     D_0123626A = 0;
     D_0123626B = 1;
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    D_01236266 = 1;
+    D_01236267 = 1;
+    PlayingInfoHotInit();
+#else
     temp_a0 = sh2ScfGetDefaultLanguage(2) & 0xFF;
     switch (temp_a0) {
     case 0:
@@ -101,4 +106,5 @@ void PlayingInfoColdInit(void) {
     }
     D_01236267 = 1;
     PlayingInfoHotInit(temp_a0);
+#endif
 }

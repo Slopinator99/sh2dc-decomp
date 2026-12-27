@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C6860 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -34,6 +35,7 @@ void func_00204060(Sc *p) {
         }
         }
         break;
+#ifndef VERSION_2001
     case 10:
         if (a_info->name == 0x52D1 || a_info->name == 0x52D3) {
         if (!(D_003FF810 & 1) && frame >= 2 && frame <= 8) {
@@ -44,20 +46,34 @@ void func_00204060(Sc *p) {
         }
         }
         break;
+#endif
     }
     if ((D_003FF810 & 1) || (a_info->uA != 0 && a_info->name >= 0xC8)) {
         func_001075C0(&D_003FF804, 0x8000000);
         func_001075C0(&D_003FF804, 0x10000000);
         if (a_info->uA == 0) {
             switch (D_003FFCAC) {
+#ifdef VERSION_2001
+#ifdef VERSION_PAL
+            case 5: case 6: case 8: case 4: case 7:
+#else
+            case 5: case 6: case 8: case 4:
+                D_003FFC53 = 1;
+                break;
+            case 7:
+#endif
+#else
             case 4: case 5: case 6: case 7: case 8: case 10:
+#endif
                 D_003FFC53 = 1;
                 break;
             }
         }
         if (D_003FFC51 == 0) {
             switch (D_003FFCAC) {
+#ifndef VERSION_2001
             case 10:
+#endif
             case 5:
             case 6:
             case 8:

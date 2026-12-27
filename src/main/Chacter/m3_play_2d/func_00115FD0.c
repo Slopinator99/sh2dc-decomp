@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -47,9 +48,9 @@ void func_00115FD0(Sc *sc) {
     if (func_00107620(0x2000000)) { if (w->x71 != 0x19) { func_001076A0(0x19, w); func_001076E0(0x19, w); func_001075C0(&w->x8C, 0x40); } return; }
     if (func_00107620(0x80000000)) { if (w->x71 != 0x1F) { func_001076A0(0x1F, w); func_001076E0(0x1F, w); func_001075C0(&w->x8C, 0x40); } return; }
     if (w->x70 == 0x1C) switch (w->x71) {
-    case 9: case 8: case 0xA: case 0xB: switch (D_003FFCAC) { case 1: case 4: case 9: if (func_00107680(0x40) && !func_00107640(0x40)) return; break; default: if (func_00107680(0x40) && (!func_00107640(0x40) || D_003FFC1B)) return; break; } break;
-    case 0xC: case 0xD: case 0xE: case 0xF: case 0x10: switch (D_003FFCAC) { case 1: case 4: case 9: if (func_00107680(0x80) && !func_00107640(0x40)) return; break; default: if (D_003FF7E4 == 0 && func_00107680(0x80) && (!func_00107640(0x40) || D_003FFC1B)) return; break; } break;
-    case 0x1A: case 0x1C: switch (D_003FFCAC) { case 1: case 4: case 9: if (!func_00107660(0x40)) return; break; default: if (!func_00107660(0x40) || D_003FFC1B) return; break; } break;
+    case 9: case 8: case 0xA: case 0xB: V2001(switch (D_003FFCAC) { case 1: case 4: case 9:, if (D_003FFCAC == 1 || D_003FFCAC == 4) {) if (func_00107680(0x40) && !func_00107640(0x40)) return; V2001(break; default:, } else {) if (func_00107680(0x40) && (!func_00107640(0x40) || D_003FFC1B)) return; V2001(break; }, }) break;
+    case 0xC: case 0xD: case 0xE: case 0xF: case 0x10: V2001(switch (D_003FFCAC) { case 1: case 4: case 9:, if (D_003FFCAC == 1 || D_003FFCAC == 4) {) if (func_00107680(0x80) && !func_00107640(0x40)) return; V2001(break; default:, } else {) if (D_003FF7E4 == 0 && func_00107680(0x80) && (!func_00107640(0x40) || D_003FFC1B)) return; V2001(break; }, }) break;
+    case 0x1A: case 0x1C: V2001(switch (D_003FFCAC) { case 1: case 4: case 9:, if (D_003FFCAC == 1 || D_003FFCAC == 4) {) if (!func_00107660(0x40)) return; V2001(break; default:, } else {) if (!func_00107660(0x40) || D_003FFC1B) return; V2001(break; }, }) break;
     }
     if (D_01236254 >= 3 && sc->x190 == 1 && D_003FF7D4 <= -0.85f && D_003FFC78 >= 3.0f && func_00107620(0x20000)) { func_001076A0(0x11, w); func_001076E0(0x11, w); }
     if (D_003FFBFC && p2->x1 <= 1) {

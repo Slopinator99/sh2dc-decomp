@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -10,12 +11,14 @@ void func_00160150(En *dp) {
 
     switch (dp->sub) {
     case 0:
+#ifndef VERSION_2001
         if (func_001453B0(dp) && func_00145DC0() == 2) {
             dp->scp->x16C = 0.0f;
             dp->scp->x164 = 0.0f;
             dp->x50 = 0.0f;
             dp->u8_ = 1;
         }
+#endif
         if (dp->x50 == dp->x54 && !func_00145F90(dp)) {
             func_00145010(dp);
             func_0014A880(dp);

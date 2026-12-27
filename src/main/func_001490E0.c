@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -64,17 +65,22 @@ f32 func_001490E0(Enemy *e, register f32 *p1, register f32 *p2) {
     func_0013BC60(h, a, b);
     if (h->hit == 1) {
         pa = a;
-        q = h->p10;
+        q = V2001(h->p10, (f32 *)h);
         asm {
             lwc1 d, 0(pa)
-            lwc1 f8, 0(q)
+            lwc1 f8, V2001(0, 16)(q)
             lwc1 f9, 8(pa)
-            lwc1 f10, 8(q)
+            lwc1 f10, V2001(8, 24)(q)
             sub.s d, d, f8
             sub.s f9, f9, f10
             mula.s d, d
             madd.s d, f9, f9
             .word 0x46000004
+#ifdef VERSION_2001
+nop
+nop
+nop
+#endif
         }
         return d;
     }

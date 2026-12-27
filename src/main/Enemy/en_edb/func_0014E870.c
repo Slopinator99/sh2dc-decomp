@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C2200 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -40,7 +41,11 @@ void func_0014E870(En *dp) {
     s32 t;
 
     if (func_001451B0(dp) && func_001515F0(dp)) {
+#ifdef VERSION_2001
+        { f32 d = 750.0f; f32 a = 200.0f; f32 b = 850.0f; func_00145540(dp, a, b, 750.0f, d); }
+#else
         SPD(200.0f)
+#endif
         ST(7, 0)
         return;
     }

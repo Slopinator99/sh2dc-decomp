@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x3C21E0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -20,6 +21,25 @@ void func_00151C90(En *, s32); void func_00151CE0(En *, s32); s32 func_00151220(
 #define X40 ((f32 *)&dp->p2C[0x14])
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 d = 750.0f; f32 c = d; func_00145540(dp, a, b, d, c); }
 #define TURN func_001751B0(func_00145B00(dp) - dp->scp->ry)
+#ifdef VERSION_2001
+static inline f32 dxz(register En *a, register void *b) {
+    register f32 r;
+    asm {
+        ASM_NOREORDER
+        lwc1 r, 0xC0(a)
+        lwc1 f8, 0x20(b)
+        lwc1 f9, 0xC8(a)
+        lwc1 f10, 0x28(b)
+        sub.s r, r, f8
+        sub.s f9, f9, f10
+        mula.s r, r
+        madd.s r, f9, f9
+        sqrt.s r, r
+        ASM_REORDER
+    }
+    return r;
+}
+#else
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -37,6 +57,7 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
     }
     return r;
 }
+#endif
 typedef struct { s8 p0[0x30]; f32 pos[4]; } Pt; extern Pt D_002D2FB0[];
 void func_0014E150(En *dp) {
     f32 *npos;
@@ -60,11 +81,15 @@ void func_0014E150(En *dp) {
             ST(6, 0)
             break;
         }
-        if (dxz((f32 *)&dp->pA0[0x20], dp->scp->pos) < 150.0f) {
+        if (dxz(V2001((f32 *)&dp->pA0[0x20], dp), V2001(dp->scp->pos, dp->scp)) < 150.0f) {
             dp->sub = 3;
             break;
         }
+#ifdef VERSION_2001
+        { f32 *q = dp->scp->pos; func_001486C0(dp, (f32 *)&dp->pA0[0x20], q); }
+#else
         func_001486C0(dp, (f32 *)&dp->pA0[0x20], dp->scp->pos);
+#endif
         if (func_00146C30(dp) <= 0) {
             a = func_001751B0(dp->u28 - dp->scp->ry);
             if (a > 0.8726646304130554f) {

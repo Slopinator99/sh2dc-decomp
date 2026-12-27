@@ -65,13 +65,15 @@ typedef union { u64 d; f64 f; } PkU;
 #define NE(a, b) ((a) != (b))
 void func_00234F60(void) { s8 port = W->x2B50B; int fmax = W->x2B3A8[port]; int i, n, s;
 if (W->x2B509 == 0x1B || (W->x2B506 < 2 && (W->x2B507 == 6 || W->x2B507 == 0xB))) MSG(0x1B)
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
 if (W->x2B509 == 0x25) MSG(0x25)
+#endif
 switch (W->x2B3AE[port]) { case 0: case 1: if (W->x2B506 < 2 && W->x2B507 == 3 && W->x2B508 == 2) func_002367C0(0x25); return;
 case 5: W->x2B3A8[port] = 0; W->x2B4F6[port] = 0; W->x2B4FC[port] = 0; MSG(0x1C) case 4: MSG(0x1D) case 6: case 7: MSG(0x1F) case 2: case 3: break; }
 if (W->x2B506 >= 2 && fmax == 0) { for (i = 0; i < 99; i++) if (W->x2B3B1[port][i] <= 1 || W->x2B3B1[port][i] == 9) MSG(0x1B) MSG(0x21) }
 if (W->x2B4DD[port] < 0) MSG(0x1B)
 func_001C1890(0x80, 0x80, 0x60, 0x80); if (W->x2B4FC[port] < fmax) n = SV[W->x2B4FC[port]].p0 + 1; else n = W->x2B4DD[port] + 1;
-if (n > 0 && n < 100 && (D_011F3310 & 0x40)) { D_01169A12 = n / 10 + 0x10; D_01169A14 = n % 10 + 0x10; D_01169A16 = 0xFFFF; D_01169A18 = 0; func_001BEE60(func_001C3FE0(D_011C1E80, PAL(0x9D, 0x40)), 0x24, 0x6E); }
+if (n > 0 && n < 100 && (D_011F3310 & 0x40)) { D_01169A12 = n / 10 + 0x10; D_01169A14 = n % 10 + 0x10; D_01169A16 = 0xFFFF; D_01169A18 = 0; func_001BEE60(func_001C3FE0(D_011C1E80, V2001(PAL(0x9D, 0x40), 0x40)), 0x24, 0x6E); }
 for (n = W->x2B4F6[port], i = 0; i < 5; i++, n++) { if (n > fmax || (n == fmax && W->x2B506 >= 2)) break;
 if (n == 0 || n == fmax || NE(SV[n].p0, SV[n - 1].p0)) { Q(0x797, 0x79D) }
 if (n >= fmax - 1 || NE(SV[n].p0, SV[n + 1].p0)) { Q(0x7BD, 0x7B7) }
@@ -80,8 +82,14 @@ if (n == fmax) { if (W->x2B507 == 6) s = W->x2B50E; else if (W->x2B507 != 4) { s
 if (D_012361E7 == 0xFF && W->x2B507 < 0 && W->x2B506 == 1 && n == W->x2B4FC[port]) { func_001C1830(4); s = 0x50; } else s = D_003777A0[s];
 func_00235D30(s, i * 40 + 0x96); break; }
 if (SV[n].flag & 0x80) { int no = SV[n].p0; if (no < 0 || no >= 99 || W->x2B3B1[port][no] == 7) s = 0x22; else s = 0x2D; }
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
 else if (n == W->x2B4FC[port] && (W->x2B509 == 0x27 || W->x2B509 == 0x2A || W->x2B509 == 0x43)) { func_001C1890(0x80, 0x80, 0x20, 0x80); s = W->x2B509; }
+#endif
 else if (SV[n].h6) { s = SV[n].p2; func_00235EA0(&SV[n], i * 40 + 0x96); if (SV[n].flag & V2001(0x7F, 0x1F)) func_001C1830(4); else func_001C1890(0x80, 0x80, 0x80, 0x80); }
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+else if (W->x2B507 == 4 && n == W->x2B4FC[port]) s = 0x27;
+else if (W->x2B507 == 0xA && n == W->x2B4FC[port]) s = 0x43;
+#endif
 else if (W->x2B507 == 4 || W->x2B507 == 0xA) s = W->x2B50D;
 else if (D_012361E7 == 0xFF && W->x2B507 < 0 && W->x2B506 == 1 && n == W->x2B4FC[port]) { func_001C1830(4); s = 0x50; }
 else { if (W->x2B3B1[port][SV[n].p0] == 3 || W->x2B3B1[port][SV[n].p0] == 4) W->x2B50D = s = 0x23; else W->x2B50D = s = 0x36; }

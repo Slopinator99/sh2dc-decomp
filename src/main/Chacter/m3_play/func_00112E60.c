@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C0D70 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -18,10 +19,10 @@ void func_00112E60(W *w, s32 num) {
     case 0:
         break;
     case 1:
-    case 9:
+V2001(    case 9:, )
         if (D_003FFCAE == 0 && D_003FFCB0 == 0) {
             if (func_001D1100(0, 0x100000000000000)) {
-                func_00198B10(1.0f, w->u52C == 1 ? 0x2B16 : 0x2B16, w->scp->pos, 0);
+                func_00198B10(1.0f, V2001(w->u52C == 1 ? 0x2B16 : 0x2B16, 0x2B16), w->scp->pos, 0);
             }
         } else {
             *atk = w->u527 ? 2 : 1;
@@ -34,8 +35,8 @@ void func_00112E60(W *w, s32 num) {
     case 3:
         if (D_003FFCAE == 0 && D_003FFCB0 == 0) {
             if (func_001D1100(0, 0x100000000000000)) {
-                id = w->u52C == 2 ? 0x2B2C : 0x2B29;
-                func_00198B10(1.0f, id, w->scp->pos, 0);
+                V2001(id = w->u52C == 2 ? 0x2B2C : 0x2B29;, )
+                func_00198B10(1.0f, V2001(id, w->u52C == 2 ? 0x2B2C : 0x2B29), w->scp->pos, 0);
             }
         } else {
             *atk = 2;
@@ -45,7 +46,7 @@ void func_00112E60(W *w, s32 num) {
         *atk = 2;
         break;
     case 5:
-    case 10:
+V2001(    case 10:, )
         if (w->u539) {
             *atk = 3;
         } else {

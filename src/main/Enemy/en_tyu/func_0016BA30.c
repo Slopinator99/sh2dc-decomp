@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma global_optimizer off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -30,7 +31,7 @@ void func_0016BA30(En *dp) {
         func_0014A880(dp);
         if (func_00145410(dp)) {
             if (func_00144AD0() > 0) {
-                { f32 v = 5000.0f; f32 *q = SPOS; func_0014AC60(3, 1, q, 300, v); }
+                { V2001S(f32 v = 5000.0f; f32 *q = SPOS, f32 v = 5000.0f; f32 *q = SPOS, f32 *q = SPOS; f32 v = 5000.0f); func_0014AC60(3, 1, q, 300, v); }
             }
             if (func_001454D0(dp)) {
                 func_001459D0(dp);
@@ -49,7 +50,7 @@ void func_0016BA30(En *dp) {
             func_00145010(dp);
             if (func_00145410(dp)) {
                 if (func_00144AD0() > 0) {
-                    { f32 v = 5000.0f; f32 *q = SPOS; func_0014AC60(3, 1, q, 300, v); }
+                    { V2001S(f32 v = 5000.0f; f32 *q = SPOS, f32 v = 5000.0f; f32 *q = SPOS, f32 *q = SPOS; f32 v = 5000.0f); func_0014AC60(3, 1, q, 300, v); }
                 }
                 if (func_001454D0(dp)) {
                     func_001459D0(dp);

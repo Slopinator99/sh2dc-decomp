@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x3C24B0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -23,6 +24,25 @@ void func_00151C90(En *, s32); void func_00151CE0(En *, s32); s32 func_00151220(
 void func_00146040(En *); void func_001453F0(En *); s32 func_001453B0(En *); void func_00145F10(En *); s32 func_00145410(En *); void func_0014AB10(); void func_00145EF0(En *); s32 func_001455E0(En *); s32 func_001454D0(En *); void func_001459D0(En *); void func_0014A880(En *); void func_00145010(En *); void func_00145440(En *); s32 func_00145610(En *); void func_00146070(En *); void func_00145F30(En *); void func_00145FB0(En *); void func_00145FD0(En *); void func_001450A0(En *, f32); f32 func_001757A0(void); s32 func_00146B90(s32);
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
 #define X60 dp->x60
+#ifdef VERSION_2001
+static inline f32 dxz(register En *a, register void *b) {
+    register f32 r;
+    asm {
+        ASM_NOREORDER
+        lwc1 r, 0xD0(a)
+        lwc1 f8, 0x20(b)
+        lwc1 f9, 0xD8(a)
+        lwc1 f10, 0x28(b)
+        sub.s r, r, f8
+        sub.s f9, f9, f10
+        mula.s r, r
+        madd.s r, f9, f9
+        sqrt.s r, r
+        ASM_REORDER
+    }
+    return r;
+}
+#else
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -40,6 +60,30 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
     }
     return r;
 }
+#endif
+#ifdef VERSION_2001
+static inline f32 dist3(register void *a, register f32 *b) {
+    register f32 r;
+    asm {
+        ASM_NOREORDER
+        lwc1 r, 0x20(a)
+        lwc1 f8, 0(b)
+        lwc1 f9, 0x24(a)
+        sub.s r, r, f8
+        lwc1 f10, 4(b)
+        mula.s r, r
+        lwc1 r, 0x28(a)
+        lwc1 f8, 8(b)
+        sub.s f9, f9, f10
+        sub.s r, r, f8
+        madda.s f9, f9
+        madd.s r, r, r
+        sqrt.s r, r
+        ASM_REORDER
+    }
+    return r;
+}
+#else
 static inline f32 dist3(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -61,6 +105,7 @@ static inline f32 dist3(register f32 *a, register f32 *b) {
     }
     return r;
 }
+#endif
 f32 func_00206960(void); void func_001697E0(En *, s32); s32 func_001693A0(En *); f32 func_001758C0(f32, f32); void func_0016A560(En *); void func_0016A570(En *); s32 func_001695A0(En *); s32 func_00144B00(En *); s32 func_00146750(En *); s32 func_001693F0(En *); f32 func_0016A180(); f32 func_00169E20(En *); void func_00169C90(En *); extern s32 D_0058B2DC;
 static inline void vadd(register f32 *b, register f32 *d, register f32 *a) {
     asm {
@@ -87,6 +132,7 @@ static inline s32 ftoi(register f32 x) {
 #define SA (*(s8 *)&dp->uA)
 #define TM(v) { f32 r = rr(-0.5f, 0.5f); f32 q = 1.0f + r; func_00146BD0(dp, ftoi(v * q)); }
 #define DEAD XF(0x16C) = 0.0f; XF(0x164) = 0.0f; func_001459D0(dp); ST(11, 0)
+#define TMU(v) { f32 y_ = 0.5f; f32 r = func_001758C0(-0.5f, y_); f32 q = 1.0f + r; func_00146BD0(dp, ftoi(v * q)); }
 #define AIM { f32 r = rr(-1.5707964f, 0.5f); f32 t = dp->scp->ry + r; f32 k = 1000.0f; func_001755A0(vec, t, k); } { f32 *q = SPOS; f32 *w = XD0; f32 *e = vec; vadd(e, w, q); }
 #define HURT if (func_00144AD0() == 0 && !(dp->u4 & 8)) { E8 -= func_00206960(); }
 static inline f32 rr(f32 a, f32 b) {
@@ -125,11 +171,15 @@ void func_00166F30(En *dp) {
     case -1:
         func_00145FB0(dp);
         func_001697E0(dp, 0x1D);
+#ifdef VERSION_2001
+        { f32 a = 225.0f; f32 b = 200.0f; f32 c = 100.0f; func_00145540(dp, a, b, c, 200.0f); }
+#else
         if (!(D_0058B2DC & 4) && *(s32 *)((s32)dp->scp + 0x100) != 6) {
             { f32 a = 225.0f; f32 b = 200.0f; f32 c = 100.0f; func_00145540(dp, a, b, c, 200.0f); }
         } else {
             { f32 a = 150.0f; f32 c = 100.0f; f32 b = 200.0f; func_00145540(dp, a, b, c, 200.0f); }
         }
+#endif
         dp->sub--;
         break;
     case -2:
@@ -158,16 +208,16 @@ void func_00166F30(En *dp) {
         dp->sub++;
     case 1:
         if (func_00144AD0() >= 2) {
-            func_001456D0(dp, 0x2B);
+            func_001456D0(dp, V2001(0x2B, 0x25));
             if (!(dp->flags & 4)) {
                 func_00145690(dp);
                 dp->flags |= 0x200;
             }
-        } else if (func_00144AD0() == 0 && !(dp->u4 & 0x18)) {
+        } else if (func_00144AD0() == 0 && !(dp->u4 & V2001S(0x18, 0x18, 8))) {
             E8 -= func_00206960();
         }
         func_0016A570(dp);
-        if (dxz(XD0, dp->scp->pos) < 400.0f || func_001757A0() < 0.002f) {
+        if (dxz(V2001(XD0, dp), V2001(dp->scp->pos, dp->scp)) < 400.0f || func_001757A0() < 0.002f) {
             AIM
         }
         if (func_00145610(dp) && dp->dist < 1000.0f) {
@@ -178,7 +228,7 @@ void func_00166F30(En *dp) {
             break;
         }
         if (func_00146C30(dp) <= 0) {
-            if ((dp->u4 & 0x10) && !(dp->u4 & 0x20) && dp->dist < 2000.0f && !func_001695A0(dp) && (!func_00144B00(dp) || func_00146750(dp))) {
+            if ((dp->u4 & 0x10) V2001(&& !(dp->u4 & 0x20), ) && dp->dist < 2000.0f && !func_001695A0(dp) && (!func_00144B00(dp) || func_00146750(dp))) {
                 if (func_00144B00(dp)) {
                     *(s32 *)&dp->pE4[0] = 0;
                     func_0016A570(dp);
@@ -192,7 +242,7 @@ void func_00166F30(En *dp) {
                 dp->sub = 2;
                 break;
             }
-            if ((t == 3 || func_001757A0() < 0.02f || func_001693F0(dp)) && !(dp->u4 & 0x10) && !(dp->u4 & 0x20) && dp->u4 != -1 && !func_001695A0(dp)) {
+            if ((t == 3 || func_001757A0() < 0.02f || func_001693F0(dp)) && !(dp->u4 & 0x10) V2001(&& !(dp->u4 & 0x20), ) && dp->u4 != -1 && !func_001695A0(dp)) {
                 if (E8 <= 0.0f) {
                     func_001697E0(dp, 0x1A);
                     DEAD
@@ -202,7 +252,7 @@ void func_00166F30(En *dp) {
                 func_00146070(dp);
                 func_00145F30(dp);
                 func_00145FB0(dp);
-                { f32 b = 800.0f; f32 a = 150.0f; f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
+                { V2001S(f32 b = 800.0f; f32 a = 150.0f, f32 a = 150.0f; f32 b = 800.0f, f32 b = 800.0f; f32 a = 150.0f); f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
                 func_001450A0(dp, 10.0f);
                 dp->sub = 2;
                 break;
@@ -225,7 +275,7 @@ void func_00166F30(En *dp) {
             func_001450A0(dp, 10.0f);
             break;
         }
-        if (!(dp->flags & 0x200) && dist3(dp->scp->pos, func_00145A10(dp)) < 600.0f) {
+        if (!(dp->flags & 0x200) && dist3(V2001(dp->scp->pos, dp->scp), func_00145A10(dp)) < 600.0f) {
             dp->u28 = func_00145B00(dp);
         } else if (func_001486C0(dp, XD0, SPOS)) {
             func_001755A0(vec, dp->u28, 1000.0f);
@@ -251,7 +301,7 @@ void func_00166F30(En *dp) {
     case 3:
         HURT
         if (func_00146C30(dp) <= 0 && !func_00145610(dp)) {
-            if ((t >= 2 || XF(0x164) == XF(0x168)) && dp->u4 != -1 && !(dp->u4 & 0x10) && !(dp->u4 & 0x20) && !func_001695A0(dp)) {
+            if ((t >= 2 || XF(0x164) == XF(0x168)) && dp->u4 != -1 && !(dp->u4 & 0x10) V2001(&& !(dp->u4 & 0x20), ) && !func_001695A0(dp)) {
                 dp->u4 &= ~8;
                 if (func_00145610(dp)) {
                     break;
@@ -265,7 +315,11 @@ void func_00166F30(En *dp) {
                 func_00146070(dp);
                 func_00145FB0(dp);
                 func_00145F30(dp);
-                { f32 b = 800.0f; f32 c = 750.0f; f32 a = 150.0f; func_00145540(dp, a, b, c, 750.0f); }
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+                { f32 a = 150.0f; f32 d = 750.0f; f32 b = 800.0f; func_00145540(dp, a, b, 750.0f, d); }
+#else
+                { V2001(f32 b = 800.0f; f32 c = 750.0f; f32 a = 150.0f, f32 a = 150.0f; f32 b = 800.0f; f32 c = 750.0f); func_00145540(dp, a, b, c, 750.0f); }
+#endif
                 func_001450A0(dp, 10.0f);
                 dp->sub = 2;
                 break;
@@ -292,7 +346,7 @@ void func_00166F30(En *dp) {
                 DEAD
                 break;
             }
-            TM(180.0f)
+            V2001S(TM(180.0f), TM(180.0f), TMU(180.0f))
             dp->sub = 3;
         }
         break;

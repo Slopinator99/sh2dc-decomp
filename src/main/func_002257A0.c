@@ -1,24 +1,26 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C88A0 */
+#include "version.h"
+#include "mc_2001.h"
 typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; typedef unsigned long long u64; typedef short s16; typedef unsigned int u32; typedef int s32;
 typedef struct { s8 job, slot; s16 no; } McJob;
 typedef struct { char p0[8]; u64 date; s32 size; char p14[0xC]; s8 name[0x20]; } McFile;
-typedef struct { s8 p0; u8 no; s8 p2[3]; u8 flag; u16 h6; s32 x8, xC; char p10[0xC]; } McSave;
+typedef struct { s8 p0; u8 no; s8 p2[3]; u8 flag; u16 h6; s32 x8, xC; char p10[MC_ENTRY_PAD]; } McSave;
 typedef struct {
     char pad0[0x20];
     McSave ent[15];           /* 0x20 */
     u8 x1C4;                  /* 0x1C4 */
     char pad1C5[6];
     u8 x1CB;                  /* 0x1CB */
-    char pad1CC[0x8C];
+    char pad1CC[V2001(0x8C, 0x84)];
     u64 x258;                 /* 0x258 */
     s8 x260[0x7A];            /* 0x260 */
     u8 x2DA;                  /* 0x2DA */
-    char pad2DB[0x19];
+    char pad2DB[V2001(0x19, 0x11)];
     s8 x2F4[0x60];            /* 0x2F4 */
     s32 x354;                 /* 0x354 */
     s32 x358;                 /* 0x358 */
-    char pad35C[0x400 - 0x35C];
+    char pad35C[0x400 - V2001(0x35C, 0x2D4)];
     signed char x400[0x2000]; /* 0x400 */
     McFile x2400[20];         /* 0x2400 */
     McSave save[1485];        /* 0x2900 */
@@ -81,8 +83,8 @@ typedef struct {
     s32 x2BA60;               /* 0x2BA60 */
     s32 x2BA64;               /* 0x2BA64 */
     char pad2BA68[0x20];
-    s8 x2BA88[2][0x94];       /* 0x2BA88 */
-    u8 x2BBB0[0x94];          /* 0x2BBB0 */
+    s8 x2BA88[2][V2001(0x94, 0x8C)];       /* 0x2BA88 */
+    u8 x2BBB0[V2001(0x94, 0x8C)];          /* 0x2BBB0 */
     s8 x2BC44[2][0x60];       /* 0x2BC44 */
 } McWork;
 extern McWork *D_011F3300;
@@ -153,14 +155,15 @@ s32 func_002257A0(void) {
         }
         if ((a == 2 || a == 3) && !(D_011F3300->x2B509 & 1)) {
             func_002286D0(0);
-            D_011F3300->x2B507 = 5;
+            D_011F3300->x2B507 = V2001(5, 2);
         }
         if ((b == 2 || b == 3) && !(D_011F3300->x2B509 & 2)) {
             func_002286D0(1);
-            D_011F3300->x2B507 = 5;
+            D_011F3300->x2B507 = V2001(5, 2);
         }
         break;
     }
+#ifndef VERSION_2001
     case 5:
         if (D_011F3300->x2B3AE[D_011F3300->x2B375] != 2 && D_011F3300->x2B3AE[D_011F3300->x2B375] != 3) {
             func_00225780();
@@ -168,6 +171,7 @@ s32 func_002257A0(void) {
             D_011F3300->x2B507 = 2;
         }
         break;
+#endif
     case 2:
         if (D_011F3300->x2B3AE[D_011F3300->x2B375] != 2 && D_011F3300->x2B3AE[D_011F3300->x2B375] != 3) {
             func_00225780();
@@ -194,6 +198,7 @@ s32 func_002257A0(void) {
         break;
     case 3:
         if (D_011F3310.flag & 2) {
+#ifndef VERSION_2001
             s32 port = D_011F3300->x2B375;
             s32 t = (D_011F3300->x2B2F0[port][0] & 1) ? 0 : 1; if (D_011F3300->x2B390[port] < t + 0x5D) {
                 D_011F3300->x2B3AE[port] = 3;
@@ -201,6 +206,7 @@ s32 func_002257A0(void) {
                 D_011F3300->x2B3AE[port] = 2;
             }
             D_011F3300->x2B3B1[port][0] = 7;
+#endif
             D_011F3300->x2B4DA[0] = D_011F3300->x2B3AE[0];
             D_011F3300->x2B4DA[1] = D_011F3300->x2B3AE[1];
             D_011F3310.flag |= 8;
@@ -213,7 +219,11 @@ s32 func_002257A0(void) {
         }
         return D_011F3300->x2B375 + 2;
     case 4:
-        if (D_011F3300->x2B4DA[0] != D_011F3300->x2B3AE[0] || D_011F3300->x2B4DA[1] != D_011F3300->x2B3AE[1] || ((D_011F3300->x2B3AE[0] == 2 || D_011F3300->x2B3AE[0] == 3) && D_011F3300->x2B3B1[0][0] == 0) || ((D_011F3300->x2B3AE[1] == 2 || D_011F3300->x2B3AE[1] == 3) && D_011F3300->x2B3B1[1][0] == 0)) {
+        if (D_011F3300->x2B4DA[0] != D_011F3300->x2B3AE[0] || D_011F3300->x2B4DA[1] != D_011F3300->x2B3AE[1]
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
+            || ((D_011F3300->x2B3AE[0] == 2 || D_011F3300->x2B3AE[0] == 3) && D_011F3300->x2B3B1[0][0] == 0) || ((D_011F3300->x2B3AE[1] == 2 || D_011F3300->x2B3AE[1] == 3) && D_011F3300->x2B3B1[1][0] == 0)
+#endif
+            ) {
             func_00225780();
         }
         break;

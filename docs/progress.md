@@ -3086,3 +3086,26 @@ functions that the function lists had merged or missed are now separate.
 
 Not matching yet in the movie library: `func_002B36D0` (2 words), `func_002B3920`, `func_002B4028`, `func_002B7720`, `func_002B85C0`,
 `func_002B8878`, `func_002BA330`, `func_002BA6E8`, and `func_002B69F8` in the USA (5 words: two registers swapped).
+
+### Fifth round (2026-12-27): menus, memory card, removed content
+
+Europe 2001: 5,290 of 5,344 main functions. USA 2001: 5,269 of 5,333.
+
+- **`--tu-callee`** (`tools/mwcc_post.py`): mwcc knows which registers a `static` function of the same file leaves alone, and its caller
+  uses them across the call. A file that holds only the caller defines the callee again as `static … callee_<name>()`; the post step drops
+  that copy and turns the call into the real symbol. Used for `func_00182CC0`, `func_0022AAE0`, `func_0022D9A0`.
+- **No *Born From a Wish* in 2001.** The checks of `D_0123626C`, character 0x10E (Maria), weapons 9 and 10, the map page 36, the shadow map
+  cases 14 to 16 and the stages from 0x35 on are missing. The lists behind them are shorter, so later numbers moved: menu entries
+  10, 11 and 17 do not exist (12 to 16 are 2 lower, 18 and up 3 lower), and several animation numbers are 6 lower.
+- **Memory card:** a save has no date and no play id (0x14 bytes), the directory uses the keys of the system data, and the coder
+  starts at 0. All memory-card functions match in Europe; `func_0022E800` is open in the USA.
+- **The first American release has its own menus.** The options screen (`func_001F2770`, `func_001FF360`) draws the values at fixed
+  places, without text widths or an offset per language, and offers two languages instead of six. The save details
+  (`func_00236880`) count the file number from a table of used slots. The debug messages (`func_0028FC30`) are plain text.
+- **Europe 2001:** the debug quit keys (`func_001A6770`) also react to a second button combination, and wait 50 frames instead of 75.
+  The hidden Japanese option of the Director's Cut (`D_011C18AD`) does not exist yet.
+- `func_00131FB0` is not a function of its own in 2001: its code is part of `func_001324B0`. `func_00131E30` had been paired with the wrong
+  address in the function lists.
+
+Near matches (not counted): `func_00236880` in the USA differs in registers only (18 instructions). `func_001DF6A0`, `func_00160150`
+and `func_00284970` differ only in the order in which float constants are loaded ("Blocker 1").

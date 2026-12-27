@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -30,13 +31,13 @@ void func_00199710(s32 arg0) {
         if (var_s0 == 0) {
             switch (D_012361E0) {
             case 0x0:
-                var_s0 = 0x13A1;
+                var_s0 = V2001(0x13A1, 0x139F);
                 break;
             case 0x5:
                 if ((D_011377CC >> 0x1B) & 1) {
-                    var_s0 = 0x13A3;
+                    var_s0 = V2001(0x13A3, 0x13A1);
                 } else {
-                    var_s0 = 0x13A2;
+                    var_s0 = V2001(0x13A2, 0x13A0);
                 }
                 break;
             case 0xE:
@@ -44,9 +45,9 @@ void func_00199710(s32 arg0) {
             case 0x10:
             case 0x11:
                 if ((D_011377CC >> 0x1B) & 1) {
-                    var_s0 = 0x13A5;
+                    var_s0 = V2001(0x13A5, 0x13A3);
                 } else {
-                    var_s0 = 0x13A4;
+                    var_s0 = V2001(0x13A4, 0x13A2);
                 }
                 break;
             case 0x4:
@@ -89,17 +90,17 @@ void func_00199710(s32 arg0) {
                 }
                 break;
             case 0x1C:
-                var_s0 = 0x13A0;
+                var_s0 = V2001(0x13A0, 0x139E);
                 break;
             case 0x1D:
             case 0x1E:
                 var_s0 = 0x138C;
                 break;
             case 0x1F:
-                var_s0 = 0x139E;
+                var_s0 = V2001(0x139E, 0x139C);
                 break;
             case 0x20:
-                var_s0 = 0x139F;
+                var_s0 = V2001(0x139F, 0x139D);
                 break;
             case 0x22:
                 var_s0 = 0x139A;
@@ -145,6 +146,7 @@ void func_00199710(s32 arg0) {
             case 0x33:
                 var_s0 = 0x138E;
                 break;
+#ifndef VERSION_2001
             case 0x35:
             case 0x36:
             case 0x37:
@@ -153,6 +155,7 @@ void func_00199710(s32 arg0) {
             case 0x3A:
                 var_s0 = 0x139C;
                 break;
+#endif
             }
         }
         if ((var_s0 != 0) && (var_s0 != D_010F18D8)) {

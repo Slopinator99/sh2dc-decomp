@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -17,6 +18,7 @@ static inline f32 lenxz(register f32 *a) {
         mula.s r, r
         madd.s r, f8, f8
         sqrt.s r, r
+        V2001(, nop; nop)
         .set reorder
     }
     return r;
@@ -26,11 +28,11 @@ static inline s32 arm(Sc *p, s32 k) {
     s16 f = func_00120B10(p, k);
 
     switch (a->name) {
-    case 0xCB: case 0x526F:
+    case 0xCB: V2001(case 0x526F:, )
         return f <= 5 ? 0 : 1;
     case 0x12D:
         return f <= 2 ? 0 : 1;
-    case 0xD1: case 0xD2: case 0x5275: case 0x5276: case 0x130:
+    case 0xD1: case 0xD2: V2001(case 0x5275: case 0x5276:, ) case 0x130:
         return 0;
     default:
         return 1;
@@ -46,8 +48,12 @@ void func_0010AB10(Sc *p) {
 
     D_003FFC40 = 0.0f;
     if (D_003FFC64 && D_003FF7F0 >= 0x1A && D_003FF7F0 <= 0x1C) {
+#ifdef VERSION_2001
+        if (D_003FFCAC < 5) {
+#else
         switch (D_003FFCAC) {
         case 1: case 2: case 3: case 9:
+#endif
             if (arm(p, 1)) {
                 pos[0] = D_003FFC64->pos[0];
                 pos[2] = D_003FFC64->pos[2];
@@ -58,17 +64,43 @@ void func_0010AB10(Sc *p) {
                 D_003FFC40 = -func_00175220(lenxz(tmp), tmp[1]);
                 D_003FFC40 = WRAP(D_003FFC40);
             }
+#ifndef VERSION_2001
             break;
+#endif
         }
     }
     if (D_003FFCAC == 3) {
         if (D_003FF7F0 == 0x1A && p->x21C < 10) {
             D_003FFC40 = 0.0f;
         } else {
+#ifdef VERSION_2001
+            {
+#ifdef VERSION_PAL
+                f32 a = -0.8f;
+                f32 b = 0.8f;
+                f32 c = 30.0f;
+#else
+                f32 c = 30.0f;
+                f32 a = -0.8f;
+                f32 b = 0.8f;
+#endif
+                func_00113C10(&p->x240, D_003FFC40, a, b, c);
+            }
+#else
             func_00113C10(&p->x240, D_003FFC40, -0.8f, 0.8f, 30.0f);
+#endif
         }
     } else {
+#ifdef VERSION_2001
+        {
+                f32 a = -1.0f;
+                f32 b = 1.0f;
+                f32 c = 30.0f;
+                func_00113C10(&p->x240, D_003FFC40, a, b, c);
+            }
+#else
         func_00113C10(&p->x240, D_003FFC40, -1.0f, 1.0f, 30.0f);
+#endif
     }
     if (D_003FFCAC == 2) {
         if (D_003FFC40 > 0.2f) {
