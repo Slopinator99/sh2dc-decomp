@@ -3022,5 +3022,5 @@ Europe 2001: 4,828 of 5,336 main functions (90.4%, 72.5% of the code bytes), 4,3
   `func_0011C3D0`, `func_002038D0`), and `ItemDataInit` and `func_0021F040` lack the branch for `D_0123626C == 1`.
 - Addresses of functions now come from `functions.txt` one by one; `shifts.txt` is used for data.
 
-Left in Europe / USA 2001: about 180 / 230 C functions, 150 / 160 `asm` blocks, 95 ee-gcc (library) functions, 24 helper functions in
+Left in Europe / USA 2001: 199 / 252 C functions, 155 / 163 `asm` blocks, 98 ee-gcc (library) functions, 24 / 25 helper functions in
 shared files, 32 / 33 functions without a counterpart, and the overlays.
