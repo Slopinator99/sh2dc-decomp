@@ -2939,3 +2939,24 @@ Changes in the overlays:
   wrong branch or `jr`. The overlay link now lets code win over padding and reports two objects on the same bytes.
 - **Numbers that look like addresses:** the overlay link moves every hexadecimal number between 0x100000 and the end of
   the overlay area. Exceptions such as button masks are in `NOT_ADDRESS`; a wrong guess shows up as a difference.
+
+## The 2001 releases, first comparison (2026-12-27)
+
+The user's discs of the original USA (`SLUS_202.28`, VER 1.20) and European (`SLES_503.82`, VER 1.10) releases are
+confirmed (`config/versions.yaml`). `tools/compare_versions.py` searches every NTSC-U v2.01 function of the main program
+in the other executables, with addresses masked. These are estimates, not matches:
+
+| Main program, 5,448 functions of v2.01 | USA 1.20 | Europe 1.10 |
+| --- | --- | --- |
+| same code | 4,447 (81.6%), 58.1% of bytes | 4,494 (82.5%), 60.1% of bytes |
+| same instructions, other constants or registers | 153 | 164 |
+| at least 90% alike | 583 (29.3% of bytes) | 558 (28.7% of bytes) |
+| 60 to 90% alike | 174 | 155 |
+| no counterpart found | 91 | 77 |
+
+- Up to about 830 of the identical functions (short ones can be chance hits) are out of order compared with v2.01, so the 2001 programs link some files in
+  another order. The Director's Cut method (one list of address shifts) needs an order list on top.
+- Both 2001 discs have 54 overlays instead of 60. Missing: `GX/XAP`, `XHV`, `XMB`, `XMX`, `XMY`, `XTW`. The other 54 have
+  the same names; 43 (USA) and 40 (Europe) have the same size. Their code is not compared per function yet.
+- **Born From a Wish:** six overlays that only the later versions have fit the added scenario, and are the best lead so
+  far. What they do is not checked, so this is not proof.

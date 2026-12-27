@@ -93,20 +93,20 @@ Not started: no disc dump to compare with yet. Code it shares with the versions 
 </details>
 
 <details>
-<summary><b>USA, original 2001 release</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+<summary><b>USA, original 2001 release, disc version 1.20</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
 
-Serial: SLUS-20228 (from public listings, to be confirmed from a disc)
+Serial: `SLUS_202.28`
 
-Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
+Not started, disc confirmed. A first comparison finds the same code for about 82% of the main program's functions (58% of its code bytes). They count here once a build proves them.
 
 </details>
 
 <details>
-<summary><b>Europe, original 2001 release</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+<summary><b>Europe, original 2001 release, disc version 1.10</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
 
-Serial: SLES-50382 (from public listings, to be confirmed from a disc)
+Serial: `SLES_503.82`
 
-Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
+Not started, disc confirmed. A first comparison finds the same code for about 82% of the main program's functions (60% of its code bytes). They count here once a build proves them.
 
 </details>
 

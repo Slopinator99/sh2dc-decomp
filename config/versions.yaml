@@ -22,8 +22,8 @@ versions:
     sha1: 2c5a7afba3a5b4507ccb828811c8add9e5d0e961   # size 3150616
     disc_sha1: TODO
 
-  # Planned: every PS2 release. The serials below are from public listings (not from a disc), so they stay TODO until a
-  # disc confirms them. Reissues only become versions of their own if their executable differs.
+  # Planned: every PS2 release. Serials that are only known from public listings stay TODO until a disc
+  # confirms them. Reissues only become versions of their own if their executable differs.
 
   ntsc-j-saigo:
     role: planned
@@ -39,18 +39,20 @@ versions:
     platform: ps2
     region: NTSC-U
     edition: original 2001 release
-    serial: TODO              # listed as SLUS-20228, the same as v2.01
-    executable: TODO
-    sha1: TODO
+    serial: SLUS_202.28       # from SYSTEM.CNF on the disc (VER 1.20, VMODE NTSC); the same serial as v2.01
+    executable: SLUS_202.28   # file name inside rom/ntsc-u-2001/
+    sha1: ecfd22c67f7712480f52d0674b70964d2a82e648   # size 3045672, dated 2001-08-14
+    disc_sha1: f7fcb40d8c79a6ac622299069a4dc2900c74b200   # from the dump log
 
   pal-2001:
     role: planned
     platform: ps2
     region: PAL
     edition: original 2001 release
-    serial: TODO              # listed as SLES-50382
-    executable: TODO
-    sha1: TODO
+    serial: SLES_503.82       # from SYSTEM.CNF on the disc (VER 1.10, VMODE PAL)
+    executable: SLES_503.82   # file name inside rom/pal-2001/
+    sha1: 8bc367e1b9e7aa5cc5d5fa32048ed97f3fade728   # size 3074200, dated 2001-10-01
+    disc_sha1: 924409de4dc4cabd4a978fae7de94159e57a1c8d   # from the dump log
 
   ntsc-j-2001:
     role: planned

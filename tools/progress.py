@@ -15,12 +15,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DECL = re.compile(r"^nonmatching (func_[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+)")
-# PS2 versions in the README list. MATCHED follows `versions` in main(); serials of PLANNED are from public listings,
-# to be confirmed from the discs.
+# PS2 versions in the README list. MATCHED follows `versions` in main(). PLANNED: title, serial, state (NO_DISC when only
+# public listings name the serial).
 MATCHED = [("USA, disc version 2.01", "`SLUS_202.28`"), ("Europe, Director's Cut, disc version 1.02", "`SLES_511.56`")]
-PLANNED = [("Japan, Saigo no Uta", "SLPM-65098 (from public listings, to be confirmed from a disc)"), ("USA, original 2001 release", "SLUS-20228 (from public listings, to be confirmed from a disc)"),
-           ("Europe, original 2001 release", "SLES-50382 (from public listings, to be confirmed from a disc)"), ("Japan, original 2001 release", "SLPM-65051 (from public listings, to be confirmed from a disc)"),
-           ("Korea", "SLKA-25001 (from public listings, to be confirmed from a disc)")]
+LISTED = " (from public listings, to be confirmed from a disc)"
+NO_DISC = ("Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is "
+           "proven against this version's own files.")
+PLANNED = [
+    ("Japan, Saigo no Uta", "SLPM-65098" + LISTED, NO_DISC),
+    ("USA, original 2001 release, disc version 1.20", "`SLUS_202.28`",
+     "Not started, disc confirmed. A first comparison finds the same code for about 82% of the main program's functions "
+     "(58% of its code bytes). They count here once a build proves them."),
+    ("Europe, original 2001 release, disc version 1.10", "`SLES_503.82`",
+     "Not started, disc confirmed. A first comparison finds the same code for about 82% of the main program's functions "
+     "(60% of its code bytes). They count here once a build proves them."),
+    ("Japan, original 2001 release", "SLPM-65051" + LISTED, NO_DISC),
+    ("Korea", "SLKA-25001" + LISTED, NO_DISC)]
 BUCKET = 0x10000  # report granularity in bytes of address space
 
 
@@ -195,9 +205,8 @@ def main():
         block(title, round(100 * (n[2] - a[1]) / (n[3] + d)),
               [f"Serial: {serial}", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own] + ["", f"| | Main executable | {ov_files} overlays | Total |", "|---|---:|---:|---:|"]
               + [f"| {what} | {' | '.join(cells)} |" for what, cells in rows])
-    for title, serial in PLANNED:
-        block(title, 0, [f"Serial: {serial}", "", "Not started: no disc dump to compare with yet. Code it shares with the "
-                         "versions above will count once it is proven against this version's own files."])
+    for title, serial, state in PLANNED:
+        block(title, 0, [f"Serial: {serial}", "", state])
 
     versioned = {}
     for key, label, done, total in gauges:
