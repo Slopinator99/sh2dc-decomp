@@ -156,15 +156,6 @@ Not started. An estimate, not a match: about 98% of the functions of version 2.0
 
 </details>
 
-<details>
-<summary><b>Japan, trial version (Taikenban), disc version 1.00</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
-
-Serial: `SLPM_610.09`
-
-Not started. An estimate, not a match: about 89% of the functions of version 2.01, and 15 of its 17 overlays, are already the same as in a version above. They count once they are proven against this version's own files.
-
-</details>
-
 <!-- /versions -->
 
 - The **rough percentage** is the share of a version's bytes, code and data together, that comes from real C. A version

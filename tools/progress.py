@@ -26,9 +26,7 @@ def not_started(share, overlays):
 PLANNED = [
     ("Korea, disc version 1.01", "`SLKA_250.01`", not_started("about 99.8%", "59 of its 60 overlays")),
     ("Japan, Saigo no Uta, disc version 1.50", "`SLPM_650.98`", not_started("about 98%", "32 of its 60 overlays")),
-    ("Japan, original 2001 release, disc version 1.50", "`SLPM_650.51`", not_started("about 98%", "51 of its 54 overlays")),
-    ("Japan, trial version (Taikenban), disc version 1.00", "`SLPM_610.09`",
-     not_started("about 89%", "15 of its 17 overlays"))]
+    ("Japan, original 2001 release, disc version 1.50", "`SLPM_650.51`", not_started("about 98%", "51 of its 54 overlays"))]
 BUCKET = 0x10000  # report granularity in bytes of address space
 
 

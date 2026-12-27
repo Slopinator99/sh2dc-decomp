@@ -10,7 +10,6 @@ Share of each version's bytes (code and data) that comes from real C:
 - Korea, disc version 1.01: not started
 - Japan, Saigo no Uta, disc version 1.50: not started
 - Japan, original 2001 release, disc version 1.50: not started
-- Japan, trial version (Taikenban), disc version 1.00: not started
 
 ## USA, disc version 2.01
 

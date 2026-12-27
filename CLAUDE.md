@@ -10,8 +10,8 @@ separate layer on top (platform abstraction for GS/VU/IOP/DMA/memory-card/pad/so
 assumptions) and must never replace the matching build. Original assets stay user-supplied; nothing from the discs is
 shipped.
 
-Scope (decided by the user on 2026-12-26): every PS2 release, from one shared source. Xbox, PC, HD Collection and the
-remake are out of scope, and there is no port work now. Order of work: matching code per version, then real C instead of
+Scope (decided by the user on 2026-12-26): every PS2 release, from one shared source. Trial versions, Xbox, PC, HD Collection
+and the remake are out of scope, and there is no port work now. Order of work: matching code per version, then real C instead of
 `asm` blocks, data in source, readable source (names, structs, types). Never report matching as the whole project's
 completion: matched `asm` blocks are not C, and data is not proven yet.
 
@@ -35,7 +35,7 @@ docs/progress.md       progress notes and findings
 build/                 outputs (git-ignored)
 ```
 
-Versions: `ntsc-u` (main target), `pal-dc` (second build), `pal-2001` and `ntsc-u-2001` (in progress, `make pal-2001`, `make ntsc-u-2001`); `ntsc-k`, `ntsc-j-saigo`, `ntsc-j-2001` and `ntsc-j-trial` are planned (discs identified, not built yet). Names are defined in `config/versions.yaml`.
+Versions: `ntsc-u` (main target), `pal-dc` (second build), `pal-2001` and `ntsc-u-2001` (in progress, `make pal-2001`, `make ntsc-u-2001`); `ntsc-k`, `ntsc-j-saigo` and `ntsc-j-2001` are planned (discs identified, not built yet). Names are defined in `config/versions.yaml`.
 
 ## Workflow
 

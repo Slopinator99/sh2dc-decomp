@@ -73,13 +73,3 @@ versions:
     executable: SLKA_250.01   # file name inside rom/ntsc-k/
     sha1: 279a1b4dbfd43ff7a5920a52d51b153c638d1d6b   # size 3148312, dated 2002-12-09
     disc_sha1: 5a215c62899f4da374b9f6e0e56ca6ca6d0a06cb
-
-  ntsc-j-trial:
-    role: planned
-    platform: ps2
-    region: NTSC-J
-    edition: Taikenban (trial version, 17 of the overlays)
-    serial: SLPM_610.09       # from SYSTEM.CNF on the disc (VER 1.00, VMODE NTSC)
-    executable: SLPM_610.09   # file name inside rom/ntsc-j-trial/
-    sha1: b9cb2e895fc83cd4452dc9a818bf3ca26394adbe   # size 3012776, dated 2001-08-11
-    disc_sha1: 469ddb3e50eefbf2c5bbc39e1fdf6fc039ad502b
