@@ -197,6 +197,57 @@ def pal_object(o):
     return new
 
 
+def pieces(o, fs, source):
+    """Take an object that holds several functions apart, so that each can be placed on its own (a version in progress
+    has some of them and not others). Returns ([(NTSC-U address, "object(section)", size)], {rodata section: "object(section)"})."""
+    import link
+    if o.endswith(".tx.merged.o"):
+        script = (ROOT / o.replace(".merged.o", ".ld")).read_text()
+        text, ro = script.split("    }\n", 1)
+        inputs = dict.fromkeys(re.findall(r"(build/\S+?\.o)\(", text))
+        tables = dict(re.findall(r"(\.rodata_\d+) : \{ (\S+) \}", ro))
+    else:
+        inputs, tables = {o.replace(".merged.o", ".o"): None}, {}
+    slot = {s: e - s for s, e in fs}
+    real = {v: k for k, v in names().items()}
+    out, swap = [], {}
+    for i in inputs:
+        if "/link/chunk_" in i:
+            continue
+        base = i.replace(".tx.o", ".o").replace(".merged.o", ".o")
+        src = ROOT / base.replace("build/ntsc-u/", "", 1).replace(".o", ".c")
+        new = base.replace("build/ntsc-u/", f"build/{VERSION}/", 1) if has_variant(read(src)) else base
+        syms = run([f"{BIN}-objdump", "-t", new])
+        fn = [n for n in re.findall(r"^[0-9a-f]+ [lg]\s+F \.text\s+[0-9a-f]+ (\w+)$", syms, re.M) if n != "tu_context"]
+        at = {n: int(n[5:], 16) if re.fullmatch(r"func_[0-9A-F]{8}", n) else real[n] for n in fn}
+        part = ROOT / f"build/{VERSION}/parts" / (new.replace("/", "_"))
+        part.parent.mkdir(parents=True, exist_ok=True)
+        secs = link.rename_text_sections(ROOT / new, part, at)
+        rel = part.relative_to(ROOT).as_posix()
+        size = {x[10]: x[5] for x in sections(part.read_bytes())}
+        out += [(a, f"{rel}({sec})", size[sec], new != base) for a, sec in secs.items() if a in slot]
+        swap[i] = rel, link.RO_SECS[part]
+        if not i.endswith(".tx.o") and len(link.RO_SECS[part]) == 1:
+            swap[i] = rel, {None: next(iter(link.RO_SECS[part].values()))}
+    ro = {}
+    for name, ref in tables.items():
+        i, sec = ref[:-1].split("(")
+        rel, own = swap[i]
+        ro[name] = f"{rel}({own.get(None, sec)})"
+    if len(swap) == 1 and not tables:  # one object: its sections have their usual names
+        (rel, own), = swap.values()
+        ro = {s: f"{rel}({s})" for s in (".data", ".bss", ".rodata")}
+        if own:
+            ro[".rodata"] = f"{rel}({' '.join(own.values())})"
+    return out, ro
+
+
+def names():
+    """NTSC-U address -> real name, for the functions whose symbol is not func_<address>"""
+    import apply_names
+    return {a: new for a, (_, new) in apply_names.code_names().items()}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     move = Shifts(CFG / "shifts.txt")
@@ -233,13 +284,26 @@ def main():
     for f in main_funcs:
         holds.setdefault(bisect.bisect_right(starts, f[0]) - 1, []).append(f)
 
-    place, objs, skipped, renamed, variants = [], [], [], {}, {}
+    place, objs, skipped, renamed, variants, apart = [], [], [], {}, {}, []
     for i, (a, o) in enumerate(text):
         if i not in holds or "/link/chunk_" in o:
             continue  # padding
         fs = holds[i]
         obj = ROOT / o
         if all(s in gone for s, _ in fs):
+            continue
+        if own and o.endswith(".merged.o") and not ("/link/" in o):
+            ps, ro = pieces(o, fs, source)
+            part = []
+            for a2, ref, size, variant in ps:
+                keep = a2 not in gone and (variant or a2 not in changed)
+                part.append((move(a2), ref, keep))
+                if not keep:
+                    skipped.append((a2, a2 + size))
+                elif variant:
+                    variants[a2] = (ref, size, [a2])
+            objs += dict.fromkeys(r.split("(")[0] for _, r, _ in part)
+            apart.append((part, [(move(a2), ro[s]) for a2, o2, s in layout["sections"] if o2 == o and s in ro]))
             continue
         variant = next((source[s] for s, _ in fs if s in source and has_variant(read(source[s]))), None)
         if variant and not any(s in gone for s, _ in fs):
@@ -311,8 +375,22 @@ def main():
         run([f"{BIN}-ld", "-EL", "--no-check-sections", "-e", "0", "-T", ldf, *(o for _, o in part), "-o", elf])
         return elf
 
+    def link_apart(g):
+        part, ro = apart[g]
+        script = [f"INCLUDE {(OUT / 'syms.ld').as_posix()}", "SECTIONS {"]
+        # .x_: code this version does not have like this; it is only there because the others refer to it
+        script += [f"  .{'t' if keep else 'x'}_{n} {a:#x} : SUBALIGN(1) {{ {ref} }}" for n, (a, ref, keep) in enumerate(part)]
+        script += [f"  .n_{n} {a:#x} (NOLOAD) : {{ {ref} }}" for n, (a, ref) in enumerate(ro)]
+        # data without a known address (its users then count as different)
+        script += ["  .n_rest 0x1FF00000 (NOLOAD) : { *(.data .bss .rodata .ro_*) }"]
+        ldf, elf = OUT / f"apart_{g:02d}.ld", OUT / f"apart_{g:02d}.elf"
+        ldf.write_text("\n".join(script + ["  /DISCARD/ : { *(*) }\n}"]) + "\n")
+        run([f"{BIN}-ld", "-EL", "--no-check-sections", "-e", "0", "-T", ldf,
+             *dict.fromkeys(r.split("(")[0] for _, r, _ in part), "-o", elf])
+        return elf
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        elves = list(pool.map(link, range(len(parts))))
+        elves = list(pool.map(link, range(len(parts)))) + list(pool.map(link_apart, range(len(apart))))
 
     # the island's pointers that splat could not name are plain words in its asm
     literal = {int(m.group(1), 16): int(m.group(2), 16) for m in re.finditer(

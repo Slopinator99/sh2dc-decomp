@@ -1,5 +1,6 @@
 # Every function of the main program of Europe 2001 (SLES_503.82, VER 1.10): address, code size, the NTSC-U v2.01 function
-# it corresponds to (- if none is known), and `changed` if its instructions differ from v2.01. Made by comparing both
+# it corresponds to (- if none is known), and `changed` if its code differs from
+# v2.01 (its source then needs a VERSION_2001 variant). Made by comparing both
 # programs (docs/progress.md, "Europe 2001"); tools/link_pal.py proves the pairs it matches.
 0x001000A8 0x10 0x001000B8
 0x001000C0 0x70 0x001000D0
@@ -1720,7 +1721,7 @@
 0x0018A170 0x26C 0x0018D6E0
 0x0018A3E0 0x4C 0x0018D950
 0x0018A430 0x48 0x0018D9A0
-0x0018A480 0x8C 0x0018D9F0 changed
+0x0018A480 0x8C 0x0018D9F0
 0x0018A510 0xF0 0x0018DA40
 0x0018A600 0x1C0 0x0018DB30
 0x0018A7C0 0x48 0x0018DCF0
@@ -4170,7 +4171,7 @@
 0x0025A110 0xB0 0x00234780
 0x0025A1C0 0x828 0x00234830 changed
 0x0025A9F0 0xEB0 0x00234F60 changed
-0x0025B8A0 0x1C0 0x00235D30 changed
+0x0025B8A0 0x1C0 0x00235D30
 0x0025BA60 0x474 0x00235EA0 changed
 0x0025BEE0 0xBC 0x002367C0 changed
 0x0025BFA0 0xAE4 0x00236880 changed
