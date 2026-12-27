@@ -84,48 +84,48 @@ Serial: `SLES_511.56`
 </details>
 
 <details>
-<summary><b>Europe, original 2001 release, disc version 1.10</b>: <code>███████░░░░░░░░░░░░░</code> about 34%</summary>
+<summary><b>Europe, original 2001 release, disc version 1.10</b>: <code>████████░░░░░░░░░░░░</code> about 41%</summary>
 
 Serial: `SLES_503.82`
 
-In progress. The bars and numbers cover the main program; its 54 overlays are not built yet and count as nothing done in the percentage above.
+In progress.
 
-![Code matched: functions](docs/progress/eu-2001-matched-functions-561f3e60.svg)
-![Code matched: bytes](docs/progress/eu-2001-matched-code-b81990be.svg)
-![Code in C: functions](docs/progress/eu-2001-c-functions-34ea0d5a.svg)
-![Code in C: bytes](docs/progress/eu-2001-c-code-4ae14c35.svg)
-![Data in source: bytes](docs/progress/eu-2001-data-d92bb05d.svg)
+![Code matched: functions](docs/progress/eu-2001-matched-functions-11475451.svg)
+![Code matched: bytes](docs/progress/eu-2001-matched-code-f74be39c.svg)
+![Code in C: functions](docs/progress/eu-2001-c-functions-18b6551e.svg)
+![Code in C: bytes](docs/progress/eu-2001-c-code-1b9fc669.svg)
+![Data in source: bytes](docs/progress/eu-2001-data-2d043daa.svg)
 
-| | Main executable |
-|---|---:|
-| Code matched, functions | 90.4% (4,828 / 5,336) |
-| Code matched, bytes | 72.5% (1,281,220 / 1,766,944) |
-| Code in C, functions | 81.7% (4,360 / 5,336) |
-| Code in C, bytes | 67.5% (1,194,084 / 1,766,944) |
-| Data in source, bytes | 0.0% (0 / 1,302,496) |
+| | Main executable | 54 overlays | Total |
+|---|---:|---:|---:|
+| Code matched, functions | 90.4% (4,828 / 5,336) | 96.6% (582 / 602) | 91.1% (5,410 / 5,938) |
+| Code matched, bytes | 72.5% (1,281,220 / 1,766,944) | 88.0% (253,208 / 287,636) | 74.6% (1,534,428 / 2,054,580) |
+| Code in C, functions | 81.7% (4,360 / 5,336) | 95.6% (576 / 602) | 83.1% (4,936 / 5,938) |
+| Code in C, bytes | 67.5% (1,194,084 / 1,766,944) | 86.5% (249,000 / 287,636) | 70.2% (1,443,084 / 2,054,580) |
+| Data in source, bytes | 0.0% (0 / 1,302,496) | 0.0% (0 / 158,464) | 0.0% (0 / 1,460,960) |
 
 </details>
 
 <details>
-<summary><b>USA, original 2001 release, disc version 1.20</b>: <code>███████░░░░░░░░░░░░░</code> about 33%</summary>
+<summary><b>USA, original 2001 release, disc version 1.20</b>: <code>████████░░░░░░░░░░░░</code> about 40%</summary>
 
 Serial: `SLUS_202.28`
 
-In progress. The bars and numbers cover the main program; its 54 overlays are not built yet and count as nothing done in the percentage above.
+In progress.
 
-![Code matched: functions](docs/progress/us-2001-matched-functions-446a79d3.svg)
-![Code matched: bytes](docs/progress/us-2001-matched-code-aeed9c4e.svg)
-![Code in C: functions](docs/progress/us-2001-c-functions-8e7792f2.svg)
-![Code in C: bytes](docs/progress/us-2001-c-code-498eac2f.svg)
-![Data in source: bytes](docs/progress/us-2001-data-00f644b7.svg)
+![Code matched: functions](docs/progress/us-2001-matched-functions-8f2cc504.svg)
+![Code matched: bytes](docs/progress/us-2001-matched-code-efeef7a0.svg)
+![Code in C: functions](docs/progress/us-2001-c-functions-07c5b50b.svg)
+![Code in C: bytes](docs/progress/us-2001-c-code-f3c378f6.svg)
+![Data in source: bytes](docs/progress/us-2001-data-969d167c.svg)
 
-| | Main executable |
-|---|---:|
-| Code matched, functions | 89.2% (4,754 / 5,325) |
-| Code matched, bytes | 69.7% (1,226,236 / 1,759,096) |
-| Code in C, functions | 80.6% (4,294 / 5,325) |
-| Code in C, bytes | 65.1% (1,145,304 / 1,759,096) |
-| Data in source, bytes | 0.0% (0 / 1,282,312) |
+| | Main executable | 54 overlays | Total |
+|---|---:|---:|---:|
+| Code matched, functions | 89.2% (4,754 / 5,325) | 96.1% (579 / 602) | 89.9% (5,333 / 5,927) |
+| Code matched, bytes | 69.7% (1,226,236 / 1,759,096) | 87.4% (252,144 / 288,188) | 72.2% (1,478,380 / 2,047,284) |
+| Code in C, functions | 80.6% (4,294 / 5,325) | 95.1% (573 / 602) | 82.1% (4,867 / 5,927) |
+| Code in C, bytes | 65.1% (1,145,304 / 1,759,096) | 86.0% (247,936 / 288,188) | 68.0% (1,393,240 / 2,047,284) |
+| Data in source, bytes | 0.0% (0 / 1,282,312) | 0.0% (0 / 158,464) | 0.0% (0 / 1,440,776) |
 
 </details>
 

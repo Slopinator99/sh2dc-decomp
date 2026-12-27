@@ -3024,3 +3024,22 @@ Europe 2001: 4,828 of 5,336 main functions (90.4%, 72.5% of the code bytes), 4,3
 
 Left in Europe / USA 2001: 199 / 252 C functions, 155 / 163 `asm` blocks, 98 ee-gcc (library) functions, 24 / 25 helper functions in
 shared files, 32 / 33 functions without a counterpart, and the overlays.
+
+### Overlays of the 2001 releases (2026-12-27)
+
+Europe 2001: 582 of 602 functions (88.0% of the code bytes), 38 of 54 overlays complete. USA 2001:
+579 of 602 (87.4%), 36 of 54.
+
+- Both discs have 54 overlays. The six `GX/X*` ones (XAP, XHV, XMB, XMX, XMY, XTW) only exist in v2.01 and the Director's Cut.
+- `tools/map_overlays.py` writes `config/<version>/overlay_functions.txt` and `overlay_shifts.txt`: it aligns the code of both files
+  and takes data addresses from instructions at the same place. `tools/link_overlay_pal.py <version> --all` links and compares;
+  it is part of `make tracker`. `tools/overlay_search.py` is `version_search.py` for the overlays.
+- Thirteen v2.01 overlay functions are not in the 2001 files: one in `gx_toi`, four each in `gy_hxw`, `gz_lak` and `gz_rzf`. One 2001
+  function in `gz_rzf` has no v2.01 counterpart.
+- **Renumbering in v2.01.** The first arguments of `func_1B5D30`, `func_1B5980` and `func_1B5C10` were mostly 3 lower in 2001 (80 calls), those of
+  `func_287220` 3 to 13 lower (25 calls), and
+  event flags from the word `0x01137868` on had numbers 21 lower, so a flag is often in the word before. v2.01 thus
+  added entries in the middle of these lists. That they belong to *Born From a Wish* is likely, but not proven.
+- The overlays also corrected addresses in the tables of the main programs (`shifts.txt`): strings at `0x003D07xx`-`0x003D35xx`
+  and the flag words. The words `0x01137868`-`0x01137870` are listed one word lower than their real distance, because
+  the flags read there moved to the word before.
