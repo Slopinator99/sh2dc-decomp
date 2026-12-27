@@ -54,6 +54,9 @@ if [ -f rom/ntsc-u-2001/SLUS_202.28 ]; then
 	"$PYTHON" tools/link_pal.py ntsc-u-2001 || fail "USA 2001 does not link"
 fi
 
+echo "== case labels against the original jump tables"
+"$PYTHON" tools/check_tables.py || fail "a switch has wrong case labels"
+
 [ "$(snapshot)" = "$before" ] || fail "src/ changed during the checks (is a matching run still active?); run again"
 
 echo "== 3/3 tracker"

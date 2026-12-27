@@ -3005,3 +3005,22 @@ Europe 2001 stands at 4,744 of 5,336.
   from its use, not a name from the game.
 - **`case` labels are read from the original jump tables**, as the code bytes of a `switch` only show how many entries it has.
 - **Save card work area:** file entries were 20 bytes (28 in v2.01), a port's list 0x7404 bytes (0xA26C), starting at 0x9D04 (0xCB6C).
+
+### Second round (2026-12-27)
+
+Europe 2001: 4,828 of 5,336 main functions (90.4%, 72.5% of the code bytes), 4,360 in C. USA 2001: 4,754 of 5,325 (89.2%,
+69.7%), 4,294 in C.
+
+- **`tools/version_search.py`** starts from the v2.01 source and removes a statement, block, condition, `case` label or nop at a
+  time, or changes a constant, as the 2001 code is older. It keeps an edit only if the function becomes identical. The link
+  step then checks the names: an edit can give the right instructions with the wrong variable (`D_011377FC` for `D_011377EC`).
+- **`tools/check_tables.py`** compares the `case` labels of every `switch` with the original jump table, in all four versions, and
+  is part of `make tracker`. The builds take jump tables from the original files, so a wrong label was not visible before.
+  It found three in v2.01 (`func_0011A100`, `func_0011AC10`, `func_001D79C0`) and one in the Director's Cut (`func_001EBEA0`,
+  where languages 0 and 1 share a case); all four are fixed. The code bytes were and are identical.
+- **More tied to *Born From a Wish*:** several 2001 functions lack the check for character `0x10E` (`func_00115DF0`,
+  `func_0011C3D0`, `func_002038D0`), and `ItemDataInit` and `func_0021F040` lack the branch for `D_0123626C == 1`.
+- Addresses of functions now come from `functions.txt` one by one; `shifts.txt` is used for data.
+
+Left in Europe / USA 2001: about 180 / 230 C functions, 150 / 160 `asm` blocks, 95 ee-gcc (library) functions, 24 helper functions in
+shared files, 32 / 33 functions without a counterpart, and the overlays.
