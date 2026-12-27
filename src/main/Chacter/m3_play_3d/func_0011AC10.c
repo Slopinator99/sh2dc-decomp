@@ -67,10 +67,9 @@ void func_0011AC10(Sc *p) {
         case 11:
         case 12:
         case 13:
-        case 14:
         case 15:
         case 16:
-            func_00113D90(&p->b8, 0.0f, 4.0f * D_003FFD48);
+            { f32 z = 0.0f; func_00113D90(&p->b8, z, 4.0f * D_003FFD48); }
             break;
         default:
             p->b8 = 0.0f;

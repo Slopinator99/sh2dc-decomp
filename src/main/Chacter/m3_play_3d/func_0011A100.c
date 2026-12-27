@@ -56,7 +56,6 @@ void func_0011A100(Sc *p) {
         case 9:
         case 10:
         case 11:
-        case 12:
         case 13:
         case 14:
         case 15:
