@@ -1,4 +1,5 @@
 /* vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK (src/view/vc_main.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -42,7 +43,9 @@ typedef struct {
 s32 func_001F0F30(void);
 f32 func_00206960(void);
 
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 void vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK(VcWork *w, u8 mode) {
     register DoorCam *d;
     register f32 *s;
@@ -86,6 +89,10 @@ void vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK(VcWork *w, u8 mode) {
             mula.s r, r
             madd.s r, f9, f9
             .word 0x46000004
+#ifdef VERSION_2001
+        nop
+        nop
+#endif
         }
         d->dist = r;
         if (func_001F0F30() != 0) {

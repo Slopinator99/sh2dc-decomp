@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enONICtrlWait (src/Enemy/en_oni.c, beta debug symbols) */
 typedef struct {
     char pad00[0x20];
@@ -49,15 +50,25 @@ void func_00211AA0(Enemy *e) {
     k = func_00213520(e);
     if (k == 2) {
         asm {
+#ifdef VERSION_2001
+            lw v1, 0xC8(e)
+            lw a0, 0x20(v1)
+            lw v1, 0x20(e)
+            lwc1 d, 0x20(v1)
+            lwc1 f8, 0x20(a0)
+            lwc1 f9, 0x28(v1)
+            lwc1 f10, 0x28(a0)
+#else
             lw v1, 0xC8(e)
             lw v1, 0x20(v1)
             addiu a0, v1, 0x20
             lw v1, 0x20(e)
             addiu v1, v1, 0x20
-            lwc1 d, 0(v1)
-            lwc1 f8, 0(a0)
-            lwc1 f9, 8(v1)
-            lwc1 f10, 8(a0)
+            lwc1 d, V2001(0, 32)(v1)
+            lwc1 f8, V2001(0, 32)(a0)
+            lwc1 f9, V2001(8, 40)(v1)
+            lwc1 f10, V2001(8, 40)(a0)
+#endif
             sub.s d, d, f8
             sub.s f9, f9, f10
             mula.s d, d

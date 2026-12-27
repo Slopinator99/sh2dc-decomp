@@ -1,4 +1,5 @@
 /* lower_relax (src/Chacter/m3_play_common.c, beta debug symbols, fill) */
+#include "version.h"
 extern int dt;
 extern char D_003FF804[];
 extern unsigned char D_003FFCAC;
@@ -26,7 +27,10 @@ L00203908:
     c3 = shCharacterAnimeSpeedAdd_(s0, 1, -192);
 L00203944:
     t3 = *(short *)(s0 + 16);
-    if (t3 != 0x10e) goto L0020397C;
+#ifndef VERSION_2001
+    if (t3 != 0x10e)
+#endif
+goto L0020397C;
     c4 = shCharacterAnimeSpeedAdd_(s0, 2, -192);
     c5 = shCharacterAnimeSpeedAdd_(s0, 1, -192);
 L0020397C:

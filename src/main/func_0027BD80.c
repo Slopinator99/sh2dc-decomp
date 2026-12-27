@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -19,11 +20,13 @@ M2C_UNK func_00294450();
 extern s8 *D_003FF780;
 
 void func_0027BD80(void) {
+#ifndef VERSION_2001
     if (M2C_FIELD(D_003FF780, s16 *, 0x10) == 0x10E) {
         func_00293DC0();
         func_00294450();
         return;
     }
+#endif
     func_0027A100();
     func_0027AD30();
 }

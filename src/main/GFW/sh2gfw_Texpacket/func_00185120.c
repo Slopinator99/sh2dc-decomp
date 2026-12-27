@@ -150,7 +150,7 @@ sh2gfw_TexMAN *func_00185120(sh2gfw_ALLTEXSYNC_MAN *pATSM, sh2gfw_TexMAN *pDel) 
     case 0xF000:
         break;
     default:
-        if ((temp_a2 >= 0x100) && (temp_a2 < 0x12F)) {
+        if ((temp_a2 >= 0x100) && (temp_a2 < V2001S(0x12F, 0x12F, 0x12E))) {
             pATSM->human_CHR -= 1;
             pATSM->alltex_CHR -= 1;
         } else if ((temp_a2 >= 0x200) && (temp_a2 < 0x212)) {
@@ -162,10 +162,10 @@ sh2gfw_TexMAN *func_00185120(sh2gfw_ALLTEXSYNC_MAN *pATSM, sh2gfw_TexMAN *pDel) 
         } else if ((temp_a2 >= 0x700) && (temp_a2 < 0x748)) {
             pATSM->x_CHR -= 1;
             pATSM->alltex_CHR -= 1;
-        } else if ((temp_a2 >= 0x800) && (temp_a2 < 0x82D)) {
+        } else if ((temp_a2 >= 0x800) && (temp_a2 < V2001S(0x82D, 0x82D, 0x82B))) {
             pATSM->wp_CHR -= 1;
             pATSM->alltex_CHR -= 1;
-        } else if ((temp_a2 >= 0x500) && (temp_a2 < V2001(0x573, 0x571))) {
+        } else if ((temp_a2 >= 0x500) && (temp_a2 < V2001S(0x573, 0x571, 0x562))) {
             pATSM->oS_CHR -= 1;
             pATSM->alltex_CHR -= 1;
         } else if ((temp_a2 >= 0x400) && (temp_a2 < V2001(0x462, 0x446))) {

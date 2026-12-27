@@ -1,4 +1,5 @@
 /* enREDCanSeePlayer (src/Enemy/en_red.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -51,7 +52,7 @@ s32 func_00164650(Enemy *arg0) {
     f32 *t;
     f32 a;
     s32 n;
-    register f32 *q;
+    register V2001(f32, Model) *q;
     Enemy *e;
     register f32 d;
     register f32 *p;
@@ -76,6 +77,21 @@ s32 func_00164650(Enemy *arg0) {
     if (e->b9 == 1 && e->i14 < 48000) {
         return 1;
     }
+#ifdef VERSION_2001
+    q = e->model;
+    asm {
+        lwc1 d, 0(p)
+        lwc1 f8, 0x20(q)
+        lwc1 f9, 8(p)
+        lwc1 f10, 0x28(q)
+        sub.s d, d, f8
+        sub.s f9, f9, f10
+        mula.s d, d
+        madd.s d, f9, f9
+        .word 0x46150544
+        nop
+    }
+#else
     q = e->model->pos;
     asm {
         lwc1 d, 0(p)
@@ -88,7 +104,8 @@ s32 func_00164650(Enemy *arg0) {
         madd.s d, f9, f9
         .word 0x46150544
     }
-    a = func_001751B0(func_00146190(p, q) - e->model->rot);
+#endif
+    a = func_001751B0(func_00146190(p, V2001(q, (f32 *)((s8 *)q + 0x20))) - e->model->rot);
     asm {
         abs.s b, a
     }

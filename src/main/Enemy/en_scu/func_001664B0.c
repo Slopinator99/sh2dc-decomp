@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enSCUCtrlChase (src/Enemy/en_scu.c, beta debug symbols, align) */
 typedef signed char s8;
 typedef unsigned char u8;
@@ -35,10 +36,10 @@ static inline s32 ftoi(register f32 x) {
     register s32 r;
 
     asm {
-        .set noreorder
+        ASM_NOREORDER
         cvt.w.s x, x
         mfc1 r, x
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }
@@ -102,6 +103,9 @@ void enSCUCtrlChase(EnLOCAL_DATA *dp) {
     } else if ((dp->x4 & 2) && dp->dist < 750.0f && dp->xA && enGetMode() > 0) {
         dp->state = 3;
         dp->step = 0;
+#ifdef VERSION_2001
+        asm { nop }
+#endif
     }
     enSCUSoundLife(dp);
 }

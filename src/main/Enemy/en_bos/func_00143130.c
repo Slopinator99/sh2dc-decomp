@@ -32,14 +32,16 @@ void func_00143130(s8 *dp) {
         if (dp[3] == 1) {
             if (func_00146C30(dp) <= 0) {
                 D_011377EC |= 0x10000000;
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL) && !defined(VERSION_2001)
                 D_011377FC |= 0x20000;
 #endif
             }
             return;
         } else {
             if (func_001451B0(dp)) {
+#ifndef VERSION_2001
                 M2C_FIELD(D_003FF780, f32 *, 0x164) = M2C_FIELD(D_003FF780, f32 *, 0x168);
+#endif
                 func_001459D0(dp);
                 func_0014AB40();
                 func_00146BD0(dp, 0x78);

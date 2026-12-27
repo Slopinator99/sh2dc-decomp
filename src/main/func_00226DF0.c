@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef struct {
-    char pad0[0x2B378];
+    char pad0[V2001(0x2B378, 0x1F9D8)];
     signed char count; /* 0x2B378 */
     char pad2B379;
     signed char mode;  /* 0x2B37A */
@@ -14,8 +15,10 @@ int func_00226DF0(void) {
     if ((m == 4 && w->count > 4) || (m == 5 && w->count > 0) || m == 10) {
         return 1;
     }
+#ifndef VERSION_2001
     if (m == 23 && w->count > 0) {
         return 1;
     }
+#endif
     return 0;
 }

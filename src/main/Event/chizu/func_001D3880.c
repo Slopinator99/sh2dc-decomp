@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* ChizuControl (src/Event/chizu.c, beta debug symbols, align) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -43,9 +44,11 @@ void func_001D3880(void) {
         } else if (func_001D1100(0, 0x02200200) != 0) {
             D_011800E8 = func_001D4230(D_011800E0, 3);
         }
+#ifndef VERSION_2001
         if ((D_0123626C == 1) && (D_011800E8 == 1)) {
             D_011800E8 = 3;
         }
+#endif
     } else if (func_001D1100(0, 0x100000ULL << 32) != 0) {
         if (D_01180160 == 3) {
             D_01180160 = 1;

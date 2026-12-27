@@ -1,4 +1,5 @@
 /* systemHotInit (src/sh2_init.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -102,7 +103,9 @@ s32 func_001EBAD0(void) {
     if (temp_v0 <= 0) {
         if (temp_s2_2 == 0) {
             func_001F1EA0(&D_003C5730);
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
             func_001988E0();
+#endif
             func_00198950();
             func_001C6B10(0, -1);
             func_00208790(0, -1);
@@ -148,7 +151,9 @@ s32 func_001EBAD0(void) {
             func_001F1EA0(&D_003C5840);
             func_001B0210();
             func_00287220(0x3F4, 0, 0, 0);
+#ifndef VERSION_2001
             func_00242730();
+#endif
             break;
         case 6:
             func_001F1EA0(&D_003C5870);

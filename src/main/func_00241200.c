@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef struct {
     int id;      /* 0x00 */
     char pad4[6];
@@ -21,9 +22,11 @@ int func_00241200(void) {
         return 80;
     }
     if (D_011F5C50->sA == -1) {
+#ifndef VERSION_2001
         if (D_0123626C == 1) {
             return 40;
         }
+#endif
         return 80;
     }
     return D_011F5C50->sA;

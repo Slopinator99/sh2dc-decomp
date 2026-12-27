@@ -7,14 +7,14 @@ typedef int u128 __attribute__((mode(TI)));
 extern u32 D_011C1520; extern s32 D_011C1524, D_011C1528; extern f32 D_011C152C;
 /* The Director's Cut has one more argument; no code here uses it but it stays live until the fades are started, so it is
    passed on. Which of them receive it is not known. */
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL) && !defined(VERSION_2001)
 #define FADE(f, time) f(type, time, arg)
 void func_00180EF0(u32, f32, s32); void func_00180FB0(u32, f32, s32); void func_001812D0(u32, f32, s32); void func_00181080(u32, f32, s32); void func_00181200(u32, f32, s32); void func_00181390(u32, f32, s32); void func_00181140(f64); void func_00181450(u32, f32, s32);
 #else
 #define FADE(f, time) f(time)
 void func_00180EF0(f32); void func_00180FB0(f32); void func_001812D0(f32); void func_00181080(f32); void func_00181200(f32); void func_00181390(f32); void func_00181140(f64); void func_00181450(f32);
 #endif
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL) && !defined(VERSION_2001)
 void func_001F0D00(u32 type, f32 time, s32 arg) {
 #else
 void func_001F0D00(u32 type, f32 time) {

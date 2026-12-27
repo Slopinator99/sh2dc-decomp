@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shGetEnemySCUAttackPos (src/Chacter/m3_scu.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D24B0[];
@@ -19,7 +20,7 @@ asm void shGetEnemySCUAttackPos(void) {
     lq $v1, 0x0($v1)
     sq $v1, 0x0($a0)
     andi $a0, $a3, 0xFFFF
-    addiu $v1, $zero, 0x2B
+    addiu $v1, $zero, V2001(0x2B, 0x25)
     .word 0x108300D5 /* beq $a0, $v1, .L001217E4 */
     nop
     lwc1 $f0, 0x20($s0)

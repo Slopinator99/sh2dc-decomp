@@ -1,4 +1,5 @@
 /* pssInit (src/movie/pss_main.c, beta debug symbols, fill) */
+#include "version.h"
 extern int D_003A7E80;
 extern int D_01222EB8;
 extern int D_01222EC4;
@@ -16,8 +17,10 @@ void pssInit(void) {
     int c4;
     int t1;
     int c5;
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     c1 = dbFlag(1);
     if (c1 != 0) goto L00280AD0;
+#endif
     D_003A7E80 = 1;
     goto L00280AD8;
 L00280AD0:

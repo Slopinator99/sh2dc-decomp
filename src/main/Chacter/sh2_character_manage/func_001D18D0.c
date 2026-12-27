@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -49,8 +50,10 @@ s32 func_001D18D0(Info *ch) {
     D_003FFC78 = ch->f14;
     D_003FFCBD = ch->b28;
     D_003FF8B4 = -1;
+#ifndef VERSION_2001
     D_003FFC80 = ch->f0;
     D_003FFC84 = ch->f4;
     D_011C1C7C = ch->f8;
     D_011C1C80 = ch->fC;
-}
+#endif
+    }

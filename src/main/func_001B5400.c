@@ -1,3 +1,4 @@
+#include "version.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -22,7 +23,9 @@ extern u8 D_01236255;
 void func_001B5400(s32 arg0)
 {
   D_012361E4 |= arg0 & 0xFF;
+#ifndef VERSION_2001
   if (arg0 != 0x40)
+#endif
   {
     switch (D_01236254)
     {

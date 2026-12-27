@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x164]; f32 x164, x168; } Pl; typedef struct { s8 p[0x20]; void (*x20)(void); } Mp;
 extern f32 D_01137C8C, D_011C1528, D_011C152C, D_01137BA8, D_01137B9C, D_01137BA0; extern volatile s32 D_011C1520, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 D_01101B88, D_01101BA4, D_01144FA0, D_01137730, D_01137728, D_01137720, D_01137718, D_01137710; extern u32 D_01137C60; extern u8 D_0123626C, D_01137C86, D_01137C4B; extern Pl *D_003FF780; extern Mp *D_011377A0;
@@ -41,7 +42,7 @@ D_01101B9C = 0;
                 func_00181750();
                 func_001F0D00(1, 1.0f);
             } else if (func_00279190(3)) {
-                if (!func_001849B0() || func_001B3B40() || D_0123626C == 1 || func_00131C70(D_003FF780) || func_001B8E10() == 0xAA) {
+                if (!func_001849B0() || func_001B3B40() V2001(|| D_0123626C == 1, ) || func_00131C70(D_003FF780) || func_001B8E10() == 0xAA) {
                     D_01101B88 = 5;
 D_01101B8C = 0;
 D_01101B90 = 0;
@@ -62,7 +63,7 @@ D_01137718 = 0;
 func_001B0830(0);
                 }
             } else if (func_00279190(2)) {
-                if ((D_01137C60 >> 18) & 1) {
+                if ((D_01137C60 >> V2001(18, 15)) & 1) {
                     D_01137C86 ^= 1;
                     func_001B3BD0();
                     if (D_01137C86 && !func_001B3B40()) {

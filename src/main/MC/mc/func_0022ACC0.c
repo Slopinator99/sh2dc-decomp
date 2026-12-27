@@ -13,7 +13,7 @@ typedef struct {
     } x2B380;                 /* 0x2B380 */
     char pad2B382[2];
     int result;               /* 0x2B384 */
-    char pad2B388[0x2B9D4 - 0x2B388];
+    char pad2B388[V2001(0x2B9D4, 0x20034) - V2001(0x2B388, 0x1F9E8)];
     char path[1];             /* 0x2B9D4 */
 } McWork;
 extern McWork *D_011F3300;

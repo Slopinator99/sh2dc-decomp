@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shGetEnemyEDBAttackPos (src/Chacter/m3_edb.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_0036FC50[];
@@ -29,10 +30,10 @@ asm void shGetEnemyEDBAttackPos(void) {
     nop
     lw $s0, 0xA0($a0)
     andi $a0, $a3, 0xFFFF
-    addiu $v1, $zero, 0x3B
+    addiu $v1, $zero, V2001(0x3B, 0x35)
     .word 0x10830075 /* beq $a0, $v1, .L001EB7E4 */
     nop
-    addiu $v1, $zero, 0x3A
+    addiu $v1, $zero, V2001(0x3A, 0x34)
     .word 0x10830003 /* beq $a0, $v1, .L001EB628 */
     nop
     .word 0x100000C9 /* b .L001EB948 */

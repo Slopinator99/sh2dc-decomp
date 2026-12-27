@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shGetEnemyMKNAttackPos (src/Chacter/m3_mkn.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D1980[];
@@ -29,10 +30,10 @@ asm void shGetEnemyMKNAttackPos(void) {
     nop
     lw $s0, 0xA0($a0)
     andi $v1, $a3, 0xFFFF
-    addiu $v0, $zero, 0x2D
+    addiu $v0, $zero, V2001(0x2D, 0x27)
     .word 0x10620009 /* beq $v1, $v0, .L00106E14 */
     nop
-    addiu $v0, $zero, 0x2C
+    addiu $v0, $zero, V2001(0x2C, 0x26)
     .word 0x10620003 /* beq $v1, $v0, .L00106E08 */
     nop
     .word 0x10000005 /* b .L00106E18 */

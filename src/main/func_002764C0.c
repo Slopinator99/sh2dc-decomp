@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 void func_00276450(int *glb_coord, int *map_id);
 
 int func_002764C0(void) {
@@ -26,7 +27,9 @@ int func_002764C0(void) {
             return 4;
         }
         break;
+#ifndef VERSION_2001
     case 16:
+#endif
         if (map_id == 69) {
             return 0;
         }

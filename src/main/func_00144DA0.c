@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -50,6 +51,7 @@ void func_00144DA0(s8 *arg0, f32 fparg0, f32 fparg1) {
         }
     }
     temp_a0_2 = M2C_FIELD(arg0, s8 *, 0);
+#ifndef VERSION_2001
     if ((temp_a0_2 == 1) || (temp_a0_2 == 2) || (temp_a0_2 == 6) || (temp_a0_2 == 0xA)) {
         var_f22 = func_001758C0(-0.5f, 1.0f);
         if ((var_f22 < 0.0f) && (func_00144AD0() >= 2) && (func_00175770() & 0x1000)) {
@@ -62,6 +64,7 @@ void func_00144DA0(s8 *arg0, f32 fparg0, f32 fparg1) {
         }
         var_f20 *= 1.0f + var_f22_2;
     }
+#endif
     M2C_FIELD(temp_s0, f32 *, 0x58) = var_f21;
     M2C_FIELD(temp_s0, f32 *, 0x54) = var_f21;
     M2C_FIELD(temp_s0, f32 *, 0x5C) = 100.0f;

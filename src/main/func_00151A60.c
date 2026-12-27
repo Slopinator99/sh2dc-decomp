@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -24,7 +25,7 @@ typedef struct {
 } Enemy;
 f32 *func_00145A10(Enemy *);
 f32 func_00149050(Enemy *, f32 *, f32 *);
-f32 func_00146190(f32 *);
+V2001(f32 func_00146190(f32 *);, f32 func_00146190(f32 *, f32 *);)
 f32 func_001461D0(f32, f32);
 s32 func_00151C50(Enemy *);
 
@@ -46,6 +47,20 @@ s32 func_00151A60(Enemy *arg0, f32 ang0) {
     if (d >= 0.0f) {
         return 0;
     }
+#ifdef VERSION_2001
+    q = e->model;
+    asm {
+        lwc1 d, 0(p)
+        lwc1 f8, 0x20(q)
+        lwc1 f9, 8(p)
+        lwc1 f10, 0x28(q)
+        sub.s d, d, f8
+        sub.s f9, f9, f10
+        mula.s d, d
+        madd.s d, f9, f9
+        .word 0x46150544
+    }
+#else
     q = e->model;
     asm {
         addiu a1, q, 32
@@ -59,10 +74,15 @@ s32 func_00151A60(Enemy *arg0, f32 ang0) {
         madd.s d, f9, f9
         .word 0x46150544
     }
+#endif
     if (d > 5000.0f) {
         return 0;
     }
+#ifdef VERSION_2001
+    a = func_00146190(p, (f32 *)((s8 *)q + 0x20));
+#else
     a = func_00146190(p);
+#endif
     a = func_001461D0(a, ang);
     if (d < 550.0f && a < 0.5235988f) {
         return 3;

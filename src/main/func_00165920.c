@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enMKNCtrlAutomatic (src/Enemy/en_mkn.c, beta debug symbols, fill) */
 typedef signed char s8; typedef int s32;
 typedef void (*FN)(s8 *);
@@ -33,6 +34,7 @@ void func_00165920(s8 *dp) {
             }
         }
     }
+#ifndef VERSION_2001
     if (func_0014B590()) {
         w = *(s8 **)(dp + 0x20);
         if (*(s32 *)(w + 0x170) & 0x400) {
@@ -42,4 +44,5 @@ void func_00165920(s8 *dp) {
             }
         }
     }
+#endif
 }

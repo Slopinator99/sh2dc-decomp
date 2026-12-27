@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* Per-room shadow parameters, second table (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
     short a;
@@ -176,8 +177,10 @@ void func_00271EC0(ShadowParam *out, ShadowLight *l, int room) {
     case 0x54:
         out->level = 999;
         break;
+#ifndef VERSION_2001
     case 0x63:
         out->level = 999;
+#endif
         break;
     }
 }

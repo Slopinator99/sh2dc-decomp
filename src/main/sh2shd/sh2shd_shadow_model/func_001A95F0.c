@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -18,8 +19,8 @@ void func_0018AFA0();
 void func_001A95F0();
 void func_001AE1C0();
 void func_001AE1D0();
-extern short D_011367E0;
-extern short D_011367E2;
+extern V2001S(short, short, char) D_011367E0;
+extern V2001S(short, short, char) D_011367E2;
 extern short D_011367F8;
 extern char D_011367FC[];
 extern char D_0113683C[];

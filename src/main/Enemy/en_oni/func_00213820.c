@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* enONICanSeeCharacter (src/Enemy/en_oni.c, beta debug symbols, align) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -31,7 +32,9 @@ f32 func_00146190(f32 *, f32 *);
 f32 func_001461D0(f32, f32);
 extern s32 D_0058B2DC;
 
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 s32 func_00213820(Enemy *arg0, Model *m) {
     register f32 *q;
     register f32 *p;
@@ -59,6 +62,11 @@ s32 func_00213820(Enemy *arg0, Model *m) {
         mula.s d, d
         madd.s d, f9, f9
         .word 0x46140504
+#ifdef VERSION_2001
+        nop
+        nop
+        nop
+#endif
     }
     if (d > func_00213EB0()) {
         return 0;

@@ -46,8 +46,11 @@ class Shifts:
         self.r = [[int(x, 0) for x in l.split()[:3]] for l in path.read_text().splitlines() if l[:1] == "0"]
         self.first = [r[0] for r in self.r]
         self.guessed = {}
+        self.exact = {}  # functions whose address is known one by one (functions.txt)
 
     def __call__(self, a):
+        if a in self.exact:
+            return self.exact[a]
         i = bisect.bisect_right(self.first, a) - 1
         if i < 0 or a >= LIMIT:
             return a  # registers, scratchpad, uncached and kernel addresses are the same in both versions
@@ -266,6 +269,7 @@ def main():
         # functions.txt: this version's functions with their NTSC-U counterparts
         rows = [l.split() for l in (CFG / "functions.txt").read_text().splitlines() if l[:1] == "0"]
         own = {int(r[2], 0): (int(r[0], 0), int(r[1], 0)) for r in rows if r[2] != "-"}
+        move.exact = {us: a for us, (a, _) in own.items()}
         changed = {int(r[2], 0) for r in rows if r[3:] == ["changed"]}
         gone = {s for s, _ in funcs} - own.keys()
         extra = [int(r[1], 0) for r in rows if r[2] == "-"]

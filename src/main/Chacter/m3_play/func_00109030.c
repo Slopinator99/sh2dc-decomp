@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -7,17 +8,17 @@ extern H D_003FF980; extern f32 D_003FF7A4; extern u8 D_003FF7F1; extern s8 D_00
 void func_0013BA60(H *, P *, f32 *, f32 *); void func_00120040(P *, s32); f32 func_00206960(void); void func_001075C0(s32 *, s32); f32 func_00175220(f32, f32); f32 func_001751B0(f32);
 static inline void cpv(register f32 *s, register f32 *d) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 static inline f32 absf(register f32 x) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         abs.s x, x
-        .set reorder
+        ASM_REORDER
     }
     return x;
 }
@@ -45,7 +46,9 @@ void func_00109030(P *p) {
         if (D_003FF7A4 > 100.0f + p->pos[1]) {
             func_00120040(p, 1);
             if (D_003FF7A4 > 250.0f + p->pos[1]) {
+#ifndef VERSION_2001
                 D_003FFCB8 = 1;
+#endif
                 if (D_003FF7F1 != 0x18) {
                     func_001075C0(&D_003FF804, 0x1000000);
                     if (absf(func_001751B0(p->ry - func_00175220(p->pos[2] - p->uE0[2], p->pos[0] - p->uE0[0]))) < 1.5707964f) {

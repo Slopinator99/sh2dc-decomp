@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -44,15 +45,24 @@ void func_00162670(s8 *dp) {
         func_00147170((f32 *)(dp + 0x24), func_00165210());
         M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34) = M2C_FIELD(dp, f32 *, 0x24);
         b = M2C_FIELD(dp, s8 **, 0x20);
-        asm {
+        #ifndef VERSION_2001
+asm {
             addiu v1, b, 0x20
         }
+#endif
         a = D_002D3D00;
         asm {
+#ifdef VERSION_2001
+            lwc1 d, 0(a)
+            lwc1 f8, 0x20(b)
+            lwc1 f9, 8(a)
+            lwc1 f10, 0x28(b)
+#else
             lwc1 d, 0(a)
             .word 0xC4680000 /* lwc1 f8, 0(v1) */
             lwc1 f9, 8(a)
             .word 0xC46A0008 /* lwc1 f10, 8(v1) */
+#endif
             sub.s d, d, f8
             sub.s f9, f9, f10
             mula.s d, d

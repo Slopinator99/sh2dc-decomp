@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shGetEnemyREDAttackPos (src/Chacter/m3_red.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D2460[];
@@ -29,19 +30,19 @@ asm void shGetEnemyREDAttackPos(void) {
     nop
     lw $s0, 0xA0($a0)
     andi $v1, $a3, 0xFFFF
-    addiu $v0, $zero, 0x36
+    addiu $v0, $zero, V2001(0x36, 0x30)
     .word 0x10620012 /* beq $v1, $v0, .L0011E3E8 */
     nop
-    addiu $v0, $zero, 0x35
+    addiu $v0, $zero, V2001(0x35, 0x2F)
     .word 0x1062000F /* beq $v1, $v0, .L0011E3E8 */
     nop
-    addiu $v0, $zero, 0x34
+    addiu $v0, $zero, V2001(0x34, 0x2E)
     .word 0x1062000C /* beq $v1, $v0, .L0011E3E8 */
     nop
-    addiu $v0, $zero, 0x33
+    addiu $v0, $zero, V2001(0x33, 0x2D)
     .word 0x10620006 /* beq $v1, $v0, .L0011E3DC */
     nop
-    addiu $v0, $zero, 0x32
+    addiu $v0, $zero, V2001(0x32, 0x2C)
     .word 0x10620003 /* beq $v1, $v0, .L0011E3DC */
     nop
     .word 0x10000005 /* b .L0011E3EC */

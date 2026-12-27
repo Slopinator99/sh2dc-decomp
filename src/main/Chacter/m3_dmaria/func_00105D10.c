@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef struct S {
     char pad[0x280];
     int f280;
@@ -33,12 +34,14 @@ int func_00105D10(S *a0, int a1) {
         p = &D_003BF110[k];
         shCharacterAnimeSet(a0, 0, 2, p, D_002CE640[a1] + shCharacterGetAnimeAdrForDrama(a0, k));
         shCharacterClusterAnimeSet(a0, D_002CE720[a1] + shCharacterGetClusterAnimeAdr(a0));
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
         shCharacterDramaAnimeExecMain(&a0->f280);
         {
             int t = a0->f310;
 
             ClusterAnimeExec(t, &a0->f280, a0);
         }
+#endif
         return 0;
     }
     return -1;

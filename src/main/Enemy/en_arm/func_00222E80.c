@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* enARMCtrlWander (src/Enemy/en_arm.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void enCheckDamage(void);
@@ -192,10 +193,10 @@ asm void enARMCtrlWander(void) {
     addiu $v0, $zero, 0x4
     .word 0x14620004 /* bne $v1, $v0, .L00223148 */
     nop
-    daddiu $v0, $zero, 0x46
+    daddiu $v0, $zero, V2001(0x46, 0x40)
     .word 0x10000002 /* b .L0022314C */
     nop
-    daddiu $v0, $zero, 0x47
+    daddiu $v0, $zero, V2001(0x47, 0x41)
     andi $a1, $v0, 0xFF
     paddub $a0, $s1, $zero
     jal enAttackCheck

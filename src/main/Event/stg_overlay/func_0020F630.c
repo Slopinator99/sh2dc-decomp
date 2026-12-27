@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* StgOverlay (src/Event/stg_overlay.c, beta debug symbols) */
 typedef struct {
     char pad00[0xC];
@@ -26,7 +27,7 @@ void func_0020F630(void) {
     int r;
 
     file = func_0020EE70(D_012361E0);
-    if (D_011C1D90 != file && file != 0) {
+    if (D_011C1D90 != file V2001S(&& file != 0, && file != 0, ) ) {
         D_011C1D90 = file;
         if (file != 0) {
             h = &D_1F25480;

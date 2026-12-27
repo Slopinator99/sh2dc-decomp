@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -43,13 +44,15 @@ void func_00237CB0(void) {
         sq t7, 0(d)
     }
     if (D_011F3320 == 0) {
-        func_002984B8(D_012361E0, D_011F3350, 0x94);
+        func_002984B8(D_012361E0, D_011F3350, V2001(0x94, 0x8C));
     } else {
         func_002984B8(D_012361E0, D_011F3350, D_01236256 - D_012361E0);
+#ifndef VERSION_2001
         D_0123626C = D_011F33DC;
+#endif
     }
     func_002984B8(D_011377B0, D_011F33E4, 0x4A0);
-    func_002984B8(D_01137C60, D_011F3884, 0x3C);
+    func_002984B8(D_01137C60, D_011F3884, V2001(0x3C, 0x38));
     if (D_011F3320 == 0) {
         func_002984B8(D_01180070, D_011F4D00, 0x60);
     }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -14,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 typedef struct {
-    u8 pad0[0x2B4E8];
+    u8 pad0[V2001(0x2B4E8, 0x1FB48)];
     s32 x2B4E8;
     s32 x2B4EC;
     u8 pad1[0x2B506 - 0x2B4F0];
@@ -39,9 +40,12 @@ void func_00237970(void) {
     if (r == -2) {
         D_011F3310 |= 0x40;
     }
+#ifndef VERSION_2001
     if (D_011F3300->x2B506 <= 1 && D_0123626C == 1) {
         D_011F3300->x2B4EC = func_0025D940(D_003D2600, (s8 *)D_0127AA80);
-    } else {
+    } else
+#endif
+{
         D_011F3300->x2B4EC = func_0025D940(D_003D25F8, (s8 *)D_0127AA80);
     }
 }

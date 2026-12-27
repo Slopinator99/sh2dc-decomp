@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shGetEnemyPAPAttackPos (src/Chacter/m3_pap.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D19B0[];
@@ -78,7 +79,7 @@ asm void shGetEnemyPAPAttackPos(void) {
     lq $t7, 0x0($v0)
     sq $t7, 0x0($s3)
     andi $v1, $s1, 0xFFFF
-    addiu $v0, $zero, 0x3F
+    addiu $v0, $zero, V2001(0x3F, 0x39)
     .word 0x14620008 /* bne $v1, $v0, .L001074E4 */
     nop
     addiu $a1, $sp, 0xC0

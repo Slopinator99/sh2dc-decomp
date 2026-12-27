@@ -1,4 +1,5 @@
 /* SeSoundEffect3dLoad (src/sound/sh_sound.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -158,6 +159,7 @@ void func_001999B0(s32 data) {
             case 0x33:
                 var_s0 = 0x24;
                 break;
+#ifndef VERSION_2001
             case 0x35:
             case 0x36:
             case 0x37:
@@ -165,6 +167,7 @@ void func_001999B0(s32 data) {
             case 0x39:
             case 0x3A:
                 var_s0 = 0x25;
+#endif
                 break;
             }
         }

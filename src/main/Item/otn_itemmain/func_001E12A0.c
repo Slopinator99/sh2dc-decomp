@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* examine_main (src/Item/otn_itemmain.c, beta debug symbols, gap) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -50,7 +51,9 @@ extern s16 D_01180D10;
 void func_001E12A0(void) {
     switch (D_01180A72) {
     case 0:
+#ifndef VERSION_2001
         func_001F0D00(4, 0.0f);
+#endif
         func_001BE010();
         D_011803A8 = 0x80;
         func_001B8BE0(func_001EC130(), 0, -1, -1);

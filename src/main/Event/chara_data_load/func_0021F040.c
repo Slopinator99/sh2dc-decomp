@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -10,6 +11,7 @@ void func_0021F040(void) {
     EL e[2];
     s32 i;
     func_00175B70(e, 0x70);
+#ifndef VERSION_2001
     if (D_0123626C == 1) {
         for (i = 0; D_00375F10[i].rm != -1; i++) {
             if (D_01137C89 == D_00375F10[i].rm) {
@@ -27,7 +29,9 @@ void func_0021F040(void) {
         e[1].anm = D_003D3E28;
         e[1].tex = D_00375F10[i].tex;
         func_0021F950(e, 2, 0);
-    } else {
+    } else
+#endif
+{
         for (i = 0; D_00375E40[i].rm != -1; i++) {
             if (D_01137C89 == D_00375E40[i].rm) {
                 break;

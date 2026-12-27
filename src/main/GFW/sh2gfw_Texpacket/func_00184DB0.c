@@ -49,7 +49,7 @@ s32 func_00184DB0(s16 *cnt, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         (*(u16 *)&cnt[0x524])++;
         break;
     default:
-        if (code >= 0x100 && code < 0x12F) {
+        if (code >= 0x100 && code < V2001S(0x12F, 0x12F, 0x12E)) {
             cnt[4]++;
         } else if (code >= 0x200 && code < 0x212) {
             cnt[5]++;
@@ -57,9 +57,9 @@ s32 func_00184DB0(s16 *cnt, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             cnt[6]++;
         } else if (code >= 0x700 && code < 0x748) {
             cnt[7]++;
-        } else if (code >= 0x800 && code < 0x82D) {
+        } else if (code >= 0x800 && code < V2001S(0x82D, 0x82D, 0x82B)) {
             cnt[0xB]++;
-        } else if (code >= 0x500 && code < V2001(0x573, 0x571)) {
+        } else if (code >= 0x500 && code < V2001S(0x573, 0x571, 0x562)) {
             cnt[9]++;
         } else if (code >= 0x400 && code < V2001(0x462, 0x446)) {
             cnt[0xA]++;

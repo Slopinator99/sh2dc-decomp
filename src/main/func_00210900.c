@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -12,10 +13,10 @@ s32 func_001451B0(En *); s32 func_00213170(En *); s32 func_001453B0(En *); void 
 static inline s32 f2i(register f32 x) {
     register s32 r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         cvt.w.s x, x
         mfc1 r, x
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }
@@ -71,6 +72,9 @@ void func_00210900(En *dp) {
             } else {
                 dp->act = 2;
                 dp->sub = 0;
+#ifdef VERSION_2001
+        asm { nop }
+#endif
             }
         }
     }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 extern int D_011F1EB8;
 extern unsigned int D_011377F8;
 extern unsigned int D_011377CC;
@@ -37,8 +38,10 @@ void MemoPictureLayerDraw(void) {
     case 0x35:
         func_0021A9B0();
         break;
+#ifndef VERSION_2001
     case 0x36:
         func_0021B000();
+#endif
         break;
     }
 }
