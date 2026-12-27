@@ -199,28 +199,29 @@ def main():
         block(title, round(100 * (n[2] - a[1]) / (n[3] + d)),
               [f"Serial: {serial}", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own] + ["", f"| | Main executable | {ov_files} overlays | Total |", "|---|---:|---:|---:|"]
               + [f"| {what} | {' | '.join(cells)} |" for what, cells in rows])
-    # the 2001 releases are in progress: tools/link_pal.py links their main programs, their overlays are not built yet
+    # the 2001 releases are in progress: tools/link_pal.py and tools/link_overlay_pal.py count what matches
     for version, prefix, title, serial in (
             ("pal-2001", "eu-2001", "Europe, original 2001 release, disc version 1.10", "SLES_503.82"),
             ("ntsc-u-2001", "us-2001", "USA, original 2001 release, disc version 1.20", "SLUS_202.28")):
-        summary = ROOT / f"build/{version}/link/summary.json"
-        if not summary.exists():
-            sys.exit(f"{summary} is missing: run `make {version}` first (it needs rom/{version})")
-        e = json.loads(summary.read_text())
-        e_over = sum(p.stat().st_size for p in (ROOT / f"rom/{version}/disc").rglob("*.BIN"))
-        c_n, c_b = e["matched"] - e["asm"], e["matched_bytes"] - e["asm_bytes"]
-        own = [(f"{prefix}-matched-functions", "Code matched: functions", e["matched"], e["total"]),
-               (f"{prefix}-matched-code", "Code matched: bytes", e["matched_bytes"], e["total_bytes"]),
-               (f"{prefix}-c-functions", "Code in C: functions", c_n, e["total"]),
-               (f"{prefix}-c-code", "Code in C: bytes", c_b, e["total_bytes"]),
-               (f"{prefix}-data", "Data in source: bytes", 0, e["data_bytes"])]
+        parts = []
+        for what in ("link", "overlays"):
+            summary = ROOT / f"build/{version}/{what}/summary.json"
+            if not summary.exists():
+                sys.exit(f"{summary} is missing: run `make {version}` first (it needs rom/{version})")
+            parts.append(json.loads(summary.read_text()))
+        parts.append({k: parts[0][k] + parts[1][k] for k in parts[0]})
+        measures = (("matched-functions", "Code matched: functions", lambda e: (e["matched"], e["total"])),
+                    ("matched-code", "Code matched: bytes", lambda e: (e["matched_bytes"], e["total_bytes"])),
+                    ("c-functions", "Code in C: functions", lambda e: (e["matched"] - e["asm"], e["total"])),
+                    ("c-code", "Code in C: bytes", lambda e: (e["matched_bytes"] - e["asm_bytes"], e["total_bytes"])),
+                    ("data", "Data in source: bytes", lambda e: (0, e["data_bytes"])))
+        own = [(f"{prefix}-{key}", what, *count(parts[2])) for key, what, count in measures]
         gauges += own
-        block(title, round(100 * c_b / (e["total_bytes"] + e["data_bytes"] + e_over)),
-              [f"Serial: `{serial}`", "", "In progress. The bars and numbers cover the main program; its 54 overlays are not "
-               "built yet and count as nothing done in the percentage above.", ""]
-              + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own]
-              + ["", "| | Main executable |", "|---|---:|"]
-              + [f"| {what.replace(':', ',')} | {share_of(done, total)} |" for _, what, done, total in own])
+        files = sum(1 for _ in (ROOT / f"rom/{version}/disc").rglob("*.BIN"))
+        block(title, round(100 * own[3][2] / (parts[2]["total_bytes"] + parts[2]["data_bytes"])),
+              [f"Serial: `{serial}`", "", "In progress.", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own]
+              + ["", f"| | Main executable | {files} overlays | Total |", "|---|---:|---:|---:|"]
+              + [f"| {what.replace(':', ',')} | {' | '.join(share_of(*count(e)) for e in parts)} |" for _, what, count in measures])
     for title, serial, state in PLANNED:
         block(title, 0, [f"Serial: {serial}", "", state])
 

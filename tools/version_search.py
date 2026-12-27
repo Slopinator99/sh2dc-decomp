@@ -98,7 +98,8 @@ def tidy(t):
     t = re.sub(r"^([ \t]+)(#(?:ifndef|if)\b[^\n]*)\n(?=[^\s#])", r"\2\n\1", t, flags=re.M)
     t = re.sub(r"^(#if[^\n]*\n)([ \t]*)((?:(?!#endif)[^\n]*\n)*#endif\n)(?=[^\s#])", r"\1\2\3\2", t, flags=re.M)
     for g in (BOTH, ONLY):
-        t = t.replace(f"\n#endif\n{g}\n", "\n")
+        while (x := re.sub(rf"(^{re.escape(g)}\n(?:(?!#)[^\n]*\n)*)#endif\n{re.escape(g)}\n", r"\1", t, flags=re.M)) != t:
+            t = x
     return t
 
 
@@ -350,8 +351,8 @@ def without_pal(t):
     if not EU:
         return
     edits = []
-    for x in re.finditer(r"^#(ifdef|ifndef) VERSION_PAL[ \t]*$", t, re.M):
-        new = "#if defined(VERSION_PAL) && !defined(VERSION_2001)" if x[1] == "ifdef" else "#if !defined(VERSION_PAL) || defined(VERSION_2001)"
+    for x in re.finditer(r"^#(ifdef|ifndef|if) VERSION_PAL[ \t]*$", t, re.M):
+        new = "#if defined(VERSION_PAL) && !defined(VERSION_2001)" if x[1] != "ifndef" else "#if !defined(VERSION_PAL) || defined(VERSION_2001)"
         if "tu_context" not in t[x.end():x.end() + 200]:
             edits.append((x.start(), x.end(), new))
     for x in re.finditer(r"\bPAL(_Y)?\(", t):

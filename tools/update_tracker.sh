@@ -3,7 +3,8 @@
 #   1. make link                          main executable is byte-identical
 #   2. tools/link_overlay.py --all        every overlay is byte-identical
 #   3. make pal                           the Director's Cut matches (only if its files are there)
-#   4. tools/link_pal.py pal-2001 and ntsc-u-2001   counts what matches in the 2001 releases (in progress)
+#   4. tools/link_pal.py pal-2001 and ntsc-u-2001   counts what matches in the 2001 releases (in progress),
+#                                         tools/link_overlay_pal.py does the same for their overlays
 #   5. tools/progress.py --write ...      gauges, report and README links
 # If a check fails, nothing is written. Nothing is committed or pushed.
 # Needs `make split` and `make overlays` to have been run.
@@ -45,13 +46,19 @@ fi
 if [ -f rom/pal-2001/SLES_503.82 ]; then
 	echo "== Europe 2001 (in progress)"
 	"$MAKE" pal-2001-objs || fail "the Europe 2001 variants do not compile"
+	"$PYTHON" tools/link_overlay_pal.py pal-2001 --all &
+	overlays=$!
 	"$PYTHON" tools/link_pal.py pal-2001 || fail "Europe 2001 does not link"
+	wait $overlays || fail "the Europe 2001 overlays do not link"
 fi
 
 if [ -f rom/ntsc-u-2001/SLUS_202.28 ]; then
 	echo "== USA 2001 (in progress)"
 	"$MAKE" ntsc-u-2001-objs || fail "the USA 2001 variants do not compile"
+	"$PYTHON" tools/link_overlay_pal.py ntsc-u-2001 --all &
+	overlays=$!
 	"$PYTHON" tools/link_pal.py ntsc-u-2001 || fail "USA 2001 does not link"
+	wait $overlays || fail "the USA 2001 overlays do not link"
 fi
 
 echo "== case labels against the original jump tables"
