@@ -1,4 +1,5 @@
 /* make_chara_reftag_pool_and_kick_packet_for_point (src/sh2shd/sh2shd_shadow_model.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -35,13 +36,13 @@ void func_001AC0A0(void) {
             temp_a0 = *temp_s1;
             if ((temp_a0 != NULL) && (M2C_FIELD(temp_a0, s16 *, 0xA) == 1) && (M2C_FIELD(temp_a0, s16 *, 0xC) == 5)) {
                 temp_a1 = M2C_FIELD(temp_a0, u16 *, 4);
-                if ((temp_a1 >= 0x800) && (temp_a1 < 0x80B)) {
+                if ((temp_a1 >= 0x800) && (temp_a1 < V2001(0x80B, 0x809))) {
                     if (D_01136620 != 0) {
                         goto block_9;
                     }
                 } else {
 block_9:
-                    if ((temp_a1 == 0x105) || (temp_a1 == 0x10E)) {
+                    if (V2001((temp_a1 == 0x105) || (temp_a1 == 0x10E), temp_a1 == 0x105)) {
                         func_00192BF0(temp_a0, &D_0113684C, M2C_FIELD(temp_a0, s32 *, 0x80));
                     } else {
                         func_00192960(temp_a0, &D_0113684C, M2C_FIELD(temp_a0, s32 *, 0x80));

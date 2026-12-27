@@ -3,6 +3,7 @@
 
   tools/link_pal.py             the Director's Cut (run `make link` first: it proves the objects and writes their layout)
   tools/link_pal.py pal-2001    the original European release, built the same way (config/pal-2001)
+  tools/link_pal.py ntsc-u-2001 the original USA release, disc version 1.20 (config/ntsc-u-2001)
 
 config/pal-dc/shifts.txt says how far each part of the program moved. Every object is placed at its Director's Cut
 address and every symbol it uses gets its Director's Cut address, so `ld` recomputes all the references. Functions listed
@@ -155,13 +156,14 @@ def patch(o, fs, source, us, move, one=False):
 
 # The version being linked; select() switches to another one (tools/link_overlay_pal.py uses the Director's Cut).
 VERSION, TITLE = "pal-dc", "PAL Director's Cut"
-VERSIONS = {"pal-2001": ("Europe 2001", "SLES_503.82", 0x2ED600)}
+VERSIONS = {"pal-2001": ("Europe 2001", "SLES_503.82", 0x800, 0x2ED600),
+            "ntsc-u-2001": ("USA 2001", "SLUS_202.28", 0x700, 0x2E6880)}
 
 
 def select(version):
-    global VERSION, TITLE, OUT, CFG, ROM, SIZE
+    global VERSION, TITLE, OUT, CFG, ROM, OFF, SIZE
     VERSION = version
-    TITLE, exe, SIZE = VERSIONS[version]
+    TITLE, exe, OFF, SIZE = VERSIONS[version]
     OUT, CFG, ROM = ROOT / f"build/{version}/link", ROOT / f"config/{version}", ROOT / f"rom/{version}/{exe}"
 
 
@@ -411,7 +413,7 @@ def main():
             struct.pack_into("<I", built, move(a) - VRAM, move(v))
 
     # a piece of assembly between two functions (a pixel copy loop and its mask), which holds its own address once
-    us_rom = (ROOT / "rom/ntsc-u/SLUS_202.28").read_bytes()[OFF:]
+    us_rom = (ROOT / "rom/ntsc-u/SLUS_202.28").read_bytes()[0x800:]
     for a in range(0x2B53B8, 0x2B5418, 4):
         w, = struct.unpack_from("<I", us_rom, a - VRAM)
         if a == 0x2B53C0:  # addiu $t2, $t2, %lo(0x2B5400)

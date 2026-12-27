@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Make functions match in a 2001 release by finding what differs from v2.01 (run `make pal-2001` first).
+"""Make functions match in a 2001 release by finding what differs from v2.01 (run `make pal-2001` or
+`make ntsc-u-2001` first).
 
-  tools/version_consts.py [--apply] [--seconds 65]     try every function that does not match yet
+  tools/version_consts.py [ntsc-u-2001] [--apply] [--seconds 65]     (Europe 2001 by default) try every function that does not match yet
   tools/version_consts.py --show LO HI                 word differences of those left LO to HI words away
 
 For each function it tries the two compiler settings the 2001 releases had (no `.set noreorder` in the inline helpers, the
@@ -29,8 +30,8 @@ import compare_versions as C
 import link_pal as L
 import srcpaths
 
-VERSION = "pal-2001"
-VD = ["VERSION_PAL", "VERSION_2001"]
+VERSION = next((v for v in sys.argv[1:] if v in L.VERSIONS), "pal-2001")
+VD = ["VERSION_2001"] if VERSION.startswith("ntsc") else ["VERSION_PAL", "VERSION_2001"]
 ROOT, V = str(L.ROOT), 0x100000
 os.chdir(ROOT)
 ROM = C.load(*C.vers[VERSION])

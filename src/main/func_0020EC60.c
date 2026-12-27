@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* Maria work-area init (src/Chacter/m3_maria_sub.c, after MariaCheckSound) */
+#include "version.h"
 typedef struct {
     char pad00[0xAC];
     int xAC;
@@ -95,12 +96,14 @@ void func_0020EC60(void) {
         d = D_011C1900.hist[i];
         s = D_011C1900.pos;
         asm {
-            .set noreorder
+            ASM_NOREORDER
             lq t7, 0(s)
             sq t7, 0(d)
-            .set reorder
+            ASM_REORDER
         }
         i++;
+#ifndef VERSION_2001
         asm { nop }
+#endif
     }
 }

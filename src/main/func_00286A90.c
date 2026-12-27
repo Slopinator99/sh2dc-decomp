@@ -1,3 +1,4 @@
+#include "version.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -48,10 +49,13 @@ u32 func_00286A90(void)
   {
     var_v0 += 1;
   }
+
+#ifndef VERSION_2001
   if (D_012361E8 & 0x80)
   {
     var_v0 += 1;
   }
+#endif
   if (var_v0 > (0x10 - 1))
   {
     var_v0 = 0xF;

@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 /* enMKNCtrlChase (src/Enemy/en_mkn.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -65,8 +66,10 @@ void func_00159F30(En *dp) {
         b[2] = 5;
         b[3] = 0;
         /* stray nop: mwcc_post (--orig-mfc1) removes one pad nop after dropping the mfc1 hazard nop */
+#ifndef VERSION_2001
         asm { nop }
         asm { nop }
+#endif
     }
     func_0015C250(dp);
 }

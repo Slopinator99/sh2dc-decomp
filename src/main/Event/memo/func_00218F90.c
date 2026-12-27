@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* MemoSelect (src/Event/memo.c, beta debug symbols) */
+#include "version.h"
 typedef struct {
     short flag;             /* 0x0 */
     short pad2;
@@ -30,7 +31,7 @@ void func_00219D50(short n, int y);         /* MemoSelectBarDraw */
 void func_001C18D0(unsigned char a);        /* fontSetAlpha */
 
 void func_00218F90(void) {
-    MemoItem list[60];
+    MemoItem list[V2001(60, 56)];
     int n;
     int y;
     int i;
@@ -40,7 +41,7 @@ void func_00218F90(void) {
     int a;
 
     n = 0;
-    for (i = 0; i < 0x39; i++) {
+    for (i = 0; i < V2001(0x39, 0x36); i++) {
         if ((D_011377B0[D_00374DE0[i].flag >> 5] >> (D_00374DE0[i].flag & 0x1F)) & 1) {
             list[n].idx = i;
             list[n].name = D_00374DE0[i].name;

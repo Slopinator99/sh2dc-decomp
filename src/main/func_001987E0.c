@@ -1,3 +1,4 @@
+#include "version.h"
 extern char D_003C3240[];
 extern char D_003C3260[];
 extern char D_003C3280[];
@@ -40,7 +41,10 @@ L00198854:
     c8 = verbose(2, D_003C3280);
     c9 = shSdStat();
     c10 = SeForceWait();
+
+#ifndef VERSION_2001
     D_010F1680 = 1;
+#endif
 L001988BC:
     return;
 }

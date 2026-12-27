@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -71,7 +72,7 @@ void func_001ABDB0(void) {
                     func_00192960(*pp, &D_0113684C, (*pp)->f80);
                     func_00193030(*pp, &D_01136854);
                 }
-            } else if ((id >= 0x800) && (id < 0x80B) && (D_01136620 == 1)) {
+            } else if ((id >= 0x800) && (id < V2001(0x80B, 0x809)) && (D_01136620 == 1)) {
                 if (func_001ADFF0((u16)o->type, D_01136620, id) != 0) {
                     o3 = *pp;
                     type = o3->type;
@@ -81,7 +82,7 @@ void func_001ABDB0(void) {
                     }
                 }
             } else if (o->type == 0) {
-                if (id == 0x105 || id == 0x10E) {
+                if (V2001(id == 0x105 || id == 0x10E, id == 0x105)) {
                     func_00192BF0(o, &D_0113684C, o->f80);
                 } else {
                     func_00192960(o, &D_0113684C, o->f80);

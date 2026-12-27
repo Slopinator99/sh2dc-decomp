@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 /* RODATA: 0x3C3BF0 */
+#include "version.h"
 #pragma fast_fptosi on
 #pragma global_optimizer off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
@@ -13,8 +14,10 @@ s32 func_001B8E60(s32 crd, f32 px, f32 pz) {
     s32 a;
 
     x = 16.0f + px / 20000.0f;
+#ifndef VERSION_2001
     asm { nop
  nop }
+#endif
     z = 16.0f + pz / 20000.0f;
     a = z + x * 32;
     if (crd == 0) {

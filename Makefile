@@ -78,7 +78,7 @@ define COMPILE
 else \
   opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
   if [ -n "$(V2001)" ]; then opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//'); fi; \
-  if [ -n "$(VDEF)" ]; then pal=$$(sed -n 's|^/\* PAL CFLAGS: \(.*\) \*/.*|\1|p' $< | head -1); opt=$${pal:-$$opt}; fi; \
+  if [ -n "$(findstring VERSION_PAL,$(VDEF))" ]; then pal=$$(sed -n 's|^/\* PAL CFLAGS: \(.*\) \*/.*|\1|p' $< | head -1); opt=$${pal:-$$opt}; fi; \
   cc="$(MWCC)"; case " $$opt " in *" --mwcc233 "*) cc="$(MWCC233)"; opt=$$(echo " $$opt " | sed 's/ --mwcc233 / /;s/^ *//;s/ *$$//');; esac; \
   post=; case " $$opt " in *" --orig-mfc1 "*) post="--mfc1"; opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//');; esac; \
   case " $$opt " in *" --asm-mark "*) post="$$post --mark"; opt=$$(echo " $$opt " | sed 's/ --asm-mark / /;s/^ *//;s/ *$$//');; esac; \
@@ -109,7 +109,8 @@ pal: link pal-objs
 	python3 $(TOOLS)/link_overlay.py --all | grep -v '^OK' || true
 	python3 $(TOOLS)/link_overlay_pal.py --all
 
-# Europe 2001 (SLES_503.82): not finished; reports how many functions match (needs rom/pal-2001/SLES_503.82). The 2001 code
+# The 2001 releases, Europe (SLES_503.82) and USA (SLUS_202.28, VER 1.20): not finished; they report how many functions match
+# (needs rom/pal-2001/SLES_503.82 or rom/ntsc-u-2001/SLUS_202.28). The 2001 code
 # has the hazard nops our compiler emits, so --orig-mfc1 does not apply to it.
 E01_SRCS := $(sort $(PAL_SRCS) $(shell grep -rl -e '^/\* CFLAGS:.* --orig-mfc1' -e 'asm_mark\.h' src/main --include='*.c'))
 E01_OBJS := $(E01_SRCS:src/%.c=build/pal-2001/src/%.o)
@@ -118,6 +119,18 @@ build/pal-2001/src/%.o: VDEF_MW := -d VERSION_PAL -d VERSION_2001
 build/pal-2001/src/%.o: V2001 := 1
 build/pal-2001/src/%.o: src/%.c include/version.h include/asm_mark.h
 	$(COMPILE)
+
+U01_OBJS := $(E01_SRCS:src/%.c=build/ntsc-u-2001/src/%.o)
+build/ntsc-u-2001/src/%.o: VDEF := -DVERSION_2001
+build/ntsc-u-2001/src/%.o: VDEF_MW := -d VERSION_2001
+build/ntsc-u-2001/src/%.o: V2001 := 1
+build/ntsc-u-2001/src/%.o: src/%.c include/version.h include/asm_mark.h
+	$(COMPILE)
+
+.PHONY: ntsc-u-2001 ntsc-u-2001-objs
+ntsc-u-2001-objs: $(U01_OBJS)
+ntsc-u-2001: link ntsc-u-2001-objs
+	python3 $(TOOLS)/link_pal.py ntsc-u-2001
 
 .PHONY: pal-2001 pal-2001-objs
 pal-2001-objs: $(E01_OBJS)

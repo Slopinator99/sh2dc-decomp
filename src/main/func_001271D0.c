@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32;
 typedef int u128 __attribute__((mode(TI)));
@@ -18,7 +19,10 @@ Node *func_001271D0(s32 n, u8 *types) {
     head = cur;
     prev = 0;
     for (i = 0; i < n; i++, prev = cur, cur = cur->next, types++) {
+
+#ifndef VERSION_2001
         cur->unkC0 = 0;
+#endif
         t = *types;
         if (t == 0xFF) {
             cur->parent = 0;

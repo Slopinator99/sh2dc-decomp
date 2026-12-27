@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* efRainDropDrawSpray (src/Effect/ef_rain.c, beta debug symbols) */
+#include "version.h"
 typedef struct {
     float a[4];             /* 0x00 */
     float b[4];             /* 0x10 */
@@ -28,22 +29,24 @@ int func_00215330(Spray *o) {
         p = &l;
         s = o->pt[i];
         asm {
-            .set noreorder
+            ASM_NOREORDER
             lq t7, 0(s)
             sq t7, 0(p)
-            .set reorder
+            ASM_REORDER
         }
         d = l.b;
         asm {
-            .set noreorder
+            ASM_NOREORDER
             lq t7, 0(s)
             sq t7, 0(d)
-            .set reorder
+            ASM_REORDER
         }
         l.b[1] -= 10.0f;
         func_00215400(p);
         i++;
+#ifndef VERSION_2001
         asm { nop }
+#endif
     }
     if (o->count != 0) {
         o->count--;

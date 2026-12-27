@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -35,10 +36,15 @@ void func_001E0F60(void) {
         case 5:
         case 7:
         case 9:
+
+#ifndef VERSION_2001
         case 0xB:
+#endif
             if (D_01137C6C[t & 0xFF] == 0) {
                 D_011803B0[func_001E1080(t)].flag = 1;
+#ifndef VERSION_2001
                 asm { nop }
+#endif
             }
             break;
         }

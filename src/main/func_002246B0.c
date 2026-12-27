@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -22,8 +23,11 @@ extern M2C_UNK D_0139E280;
 s32 *func_002246B0(void) {
     D_011F3310 &= 0x10000;
     D_011F3300 = &D_0139E280;
-    shQzero(D_011F3300, 0x2BD40);
+    shQzero(D_011F3300, V2001(0x2BD40, 0x20380));
+
+#ifndef VERSION_2001
     func_0022F690();
+#endif
     if (D_011F3310 & 0x10000) {
         func_00225270(0x15, 0, 0);
     } else {

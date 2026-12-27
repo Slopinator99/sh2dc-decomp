@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* Save data range check (1 = invalid); placed by address in src/MC/mc_menu.c */
+#include "version.h"
 typedef struct {
     unsigned char x00;      /* 0x00 */
     char pad01[5];
@@ -40,7 +41,10 @@ typedef struct {
     unsigned short x0E;     /* 0x0E */
     unsigned short x10;     /* 0x10 */
     unsigned short x12;     /* 0x12 */
+
+#ifndef VERSION_2001
     unsigned short x14[2];
+#endif
     unsigned short x18;     /* 0x18 */
 } SaveB;
 extern int D_011F3330;
@@ -54,7 +58,7 @@ int func_00237EB0(void) {
     if (D_011F3330 != 5) {
         return 1;
     }
-    if (a->x00 >= 59) {
+    if (a->x00 >= V2001(59, 53)) {
         return 1;
     }
     if (a->f14[0] < 0.0f || a->f14[1] < 0.0f || a->f14[2] < 0.0f || a->f14[3] < 0.0f || a->f14[4] < 0.0f ||

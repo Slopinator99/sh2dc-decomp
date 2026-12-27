@@ -1,3 +1,4 @@
+#include "version.h"
 extern unsigned char D_003FFCAC, D_003FFC54;
 extern signed char D_003FFCB6;
 extern int D_003FF780;
@@ -9,8 +10,11 @@ void func_00279BA0(int a0) {
     case 0:
     case 1:
     case 4:
+
+#ifndef VERSION_2001
     case 9:
     case 10:
+#endif
         D_003FFC54 = 0;
         break;
     case 2:

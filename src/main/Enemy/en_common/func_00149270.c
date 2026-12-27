@@ -54,7 +54,7 @@ f32 func_00149270(E *dp, f32 *sp, f32 *ep) {
         return -dist3(sp, cp);
     }
     if (res->hit == 3) {
-        if (res->u.p->kind < 0x12F && !(dp->flags & 0x200)) {
+        if (res->u.p->kind < V2001S(0x12F, 0x12F, 0x12E) && !(dp->flags & 0x200)) {
             return -dist3(sp, res->u.p->pos);
         }
         return dist3(sp, res->pos);

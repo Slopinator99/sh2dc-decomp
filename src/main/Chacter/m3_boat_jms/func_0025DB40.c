@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* BoatPlayerCheckControl (src/Chacter/m3_boat_jms.c, beta debug symbols) */
+#include "version.h"
 typedef struct {
     float v[4];
 } Vec4;
@@ -60,6 +61,9 @@ void func_0025DB40(void) {
     D_0120D470[3][3] = 1.0f;
     pl->x230 = -D_003FF780->m[1].v[0];
     pl->x238 = -D_003FF780->m[1].v[2];
+
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     pl->x234 = 0.0f;
+#endif
     shCharacterGetSubCharacter(0x10B, -1);
 }

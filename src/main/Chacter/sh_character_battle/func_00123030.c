@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -40,9 +41,12 @@ void func_00123030(Ch *o, u16 kind) {
     case 22:
     case 23:
     case 24:
+
+#ifndef VERSION_2001
     case 28:
     case 29:
     case 30:
+#endif
         if (t >= lo && t <= ed) {
             jo = 1;
         } else {

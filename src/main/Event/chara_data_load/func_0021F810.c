@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef struct {
     int type;     /* 0x00 */
     short pad4;
@@ -24,7 +25,7 @@ void shQzero(void *p, int n);
 void CharaDataLoadExec(LoadReq *r, int n, int f);
 
 void CharaDataLoadDemo(DemoTbl *t, int f) {
-    LoadReq req[37];
+    LoadReq req[V2001(37, 35)];
     int n = 0;
     int i;
 

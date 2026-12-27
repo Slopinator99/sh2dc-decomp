@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -19,7 +20,7 @@ int sh2gfw_Check_ClipOKChar(void *sp) {
     int r;
 
     switch (id) {
-    case 0x10B: case 0x312: case 0x310: case 0x311: case 0x30F: case 0x313: case 0x30C: case 0x301: case 0x30B: case 0x517: case 0x571:
+    case 0x10B: case 0x312: case 0x310: case 0x311: case 0x30F: case 0x313: case 0x30C: case 0x301: case 0x30B: case 0x517: V2001(case 0x571:, )
         r = 0;
         break;
     default:

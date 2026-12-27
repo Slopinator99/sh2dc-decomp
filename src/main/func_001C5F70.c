@@ -1,3 +1,4 @@
+#include "version.h"
 typedef struct T {
     char c;
     int w4;
@@ -5,7 +6,13 @@ typedef struct T {
     int wC;
 } T;
 
+
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+int ___fsCmdRead(T *, int);
+#else
 int ___fsCmdRead(T *, int, int);
+#endif
+
 
 int func_001C5F70(int a0, int a1, int a2, int a3) {
     T t;
@@ -14,5 +21,11 @@ int func_001C5F70(int a0, int a1, int a2, int a3) {
     t.w4 = a0;
     t.w8 = a2;
     t.wC = a3;
+
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    return ___fsCmdRead(&t, a1);
+#else
     return ___fsCmdRead(&t, a1, 0);
+#endif
+
 }
