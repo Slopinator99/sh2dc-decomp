@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Link the PAL Director's Cut executable from the same objects as the NTSC-U build and compare it with the original.
 
-  tools/link_pal.py        (run `make link` first: it proves the objects and writes their NTSC-U layout)
+  tools/link_pal.py             the Director's Cut (run `make link` first: it proves the objects and writes their layout)
+  tools/link_pal.py pal-2001    the original European release, built the same way (config/pal-2001)
 
 config/pal-dc/shifts.txt says how far each part of the program moved. Every object is placed at its Director's Cut
 address and every symbol it uses gets its Director's Cut address, so `ld` recomputes all the references. Functions listed
@@ -146,28 +147,45 @@ def patch(o, fs, source, us, move, one=False):
                 d = d[:p] + struct.pack("<I", new) + d[p + 4:]
     if d is None or d == orig:
         return o
-    out = ROOT / "build/pal-dc/patched" / o.replace("/", "_")
+    out = ROOT / f"build/{VERSION}/patched" / o.replace("/", "_")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(d)
     return out.relative_to(ROOT).as_posix()
 
 
-# files that mention the version (the Makefile builds the same set)
-PAL_STEMS = {p.stem for p in (ROOT / "src/main").rglob("*.c") if "version.h" in p.read_text(encoding="utf-8",
-                                                                                           errors="replace")}
+# The version being linked; select() switches to another one (tools/link_overlay_pal.py uses the Director's Cut).
+VERSION, TITLE = "pal-dc", "PAL Director's Cut"
+VERSIONS = {"pal-2001": ("Europe 2001", "SLES_503.82", 0x2ED600)}
+
+
+def select(version):
+    global VERSION, TITLE, OUT, CFG, ROM, SIZE
+    VERSION = version
+    TITLE, exe, SIZE = VERSIONS[version]
+    OUT, CFG, ROM = ROOT / f"build/{version}/link", ROOT / f"config/{version}", ROOT / f"rom/{version}/{exe}"
+
+
+def read(p):
+    return p.read_text(encoding="utf-8", errors="replace")
+
+
+def has_variant(src):
+    """whether this version compiles the source again (the Makefile builds the same set)"""
+    return "version.h" in src or VERSION.endswith("2001") and "--orig-mfc1" in src.split("\n", 1)[0]
 
 
 def pal_object(o):
-    """The Director's Cut build of the NTSC-U object o (one that includes version.h)."""
-    new = o.replace("build/ntsc-u/", "build/pal-dc/", 1)
+    """This version's build of the NTSC-U object o (one with a variant)."""
+    new = o.replace("build/ntsc-u/", f"build/{VERSION}/", 1)
     if o.endswith(".tx.merged.o"):
         # several files whose functions interleave (tools/link.py, merge_gapped): the same script, with the PAL builds
         script = (ROOT / o.replace(".merged.o", ".ld")).read_text()
+        stems = {p.stem for p in (ROOT / "src/main").rglob("*.c") if has_variant(read(p))}
 
         def swap(m):
-            pal = m.group(0).replace("build/ntsc-u/", "build/pal-dc/", 1)
+            pal = m.group(0).replace("build/ntsc-u/", f"build/{VERSION}/", 1)
             stem = Path(m.group(0)).stem
-            return pal if stem in PAL_STEMS else m.group(0)
+            return pal if stem in stems else m.group(0)
         script = re.sub(r"build/ntsc-u/src/\S+?\.o(?=\()", swap, script)
         (ROOT / new).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / new).with_suffix(".ld").write_text(script)
@@ -186,8 +204,17 @@ def main():
     (OUT / "rom.bin").write_bytes(rom)
     usbin = (US / "link/main.bin").read_bytes()
     layout = json.loads((US / "link/plan.json").read_text())
-    changed = {int(l.split()[0], 0) for l in (CFG / "changed.txt").read_text().splitlines() if l[:1] == "0"}
     funcs = functions()
+    if VERSION == "pal-dc":
+        changed = {int(l.split()[0], 0) for l in (CFG / "changed.txt").read_text().splitlines() if l[:1] == "0"}
+        gone, own, extra = set(), {}, []
+    else:
+        # functions.txt: this version's functions with their NTSC-U counterparts
+        rows = [l.split() for l in (CFG / "functions.txt").read_text().splitlines() if l[:1] == "0"]
+        own = {int(r[2], 0): (int(r[0], 0), int(r[1], 0)) for r in rows if r[2] != "-"}
+        changed = {int(r[2], 0) for r in rows if r[3:] == ["changed"]}
+        gone = {s for s, _ in funcs} - own.keys()
+        extra = [int(r[1], 0) for r in rows if r[2] == "-"]
     main_funcs = [f for f in funcs if f[0] < US_TEXT_END]
 
     sys.path.insert(0, str(ROOT / "tools"))
@@ -212,9 +239,10 @@ def main():
             continue  # padding
         fs = holds[i]
         obj = ROOT / o
-        variant = next((source[s] for s, _ in fs if s in source and "version.h" in
-                        source[s].read_text(encoding="utf-8", errors="replace")), None)
-        if variant:
+        if all(s in gone for s, _ in fs):
+            continue
+        variant = next((source[s] for s, _ in fs if s in source and has_variant(read(source[s]))), None)
+        if variant and not any(s in gone for s, _ in fs):
             o = pal_object(o)
             size = next(x[5] for x in sections((ROOT / o).read_bytes()) if x[10] == ".text" and x[5])
             place.append((move(fs[0][0]) - (fs[0][0] - a), o))
@@ -225,7 +253,7 @@ def main():
                 place[-1] = (place[-1][0], new)
                 objs[-1] = renamed[text[i][1]] = new
             continue
-        bad = [f for f in fs if f[0] in changed]
+        bad = [f for f in fs if f[0] in changed or f[0] in gone]
         if not bad and len({move(f[0]) - f[0] for f in fs}) != 1:
             bad = fs
         if bad:
@@ -315,10 +343,14 @@ def main():
     size_of = {}
     for s, e in funcs:
         a = move(s) - VRAM
+        if own:
+            size_of[s] = own[s][1] if s in own else 0
+            continue
         size_of[s] = code_size(rom[a:a + (e - s if s >= US_TEXT_END else move(e) - move(s))], e - s, sizes[s])
 
     ok = wrong = ok_bytes = 0
-    left = {f[0] for f in skipped}
+    left = {f[0] for f in skipped} - gone
+    funcs = [f for f in funcs if f[0] not in gone]
     report = []
     of_variant = {s for _, _, l in variants.values() for s in l}
     for s, (o, size, l) in sorted(variants.items()):
@@ -343,6 +375,17 @@ def main():
             report.append(f"{s:08X} {n} of {(e - s) // 4} words")
     (OUT / "report.txt").write_text("\n".join(report + [f"{s:08X} not linked" for s in sorted(left)]) + "\n")
     asm = [s for s, _ in funcs if s in source and is_asm(source[s])]
+    if own:
+        # a version that is not finished: only what matches counts, and functions only it has count towards the total
+        done = own.keys() - left - {int(l[:8], 16) for l in report}
+        asm = [s for s in asm if s in done]
+        code, total = sum(n for _, n in own.values()) + sum(extra), len(own) + len(extra)
+        (OUT / "summary.json").write_text(json.dumps({
+            "matched": ok, "total": total, "matched_bytes": ok_bytes, "total_bytes": code,
+            "asm": len(asm), "asm_bytes": sum(size_of[s] for s in asm), "data_bytes": SIZE - code}) + "\n")
+        print(f"{TITLE}: {ok} of {total} functions match, {wrong} differ, {len(left)} not linked, {len(extra)} only in "
+              f"this version (build/{VERSION}/link/report.txt)")
+        return 0
     (OUT / "summary.json").write_text(json.dumps({
         "matched": ok, "total": len(funcs), "matched_bytes": ok_bytes, "total_bytes": sum(size_of.values()),
         "asm": len(asm), "asm_bytes": sum(size_of[s] for s in asm),
@@ -352,4 +395,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:]:
+        select(sys.argv[1])
     sys.exit(main())

@@ -2,11 +2,19 @@
 #define VERSION_H
 
 /* One source for both executables: PAL(ntsc, pal) picks the value of the version being built. The NTSC-U build defines
-   nothing; `make pal` defines VERSION_PAL (the PAL Director's Cut, SLES_511.56). */
+   nothing; `make pal` defines VERSION_PAL (the PAL Director's Cut, SLES_511.56). `make pal-2001` (the original European
+   release, SLES_503.82) defines VERSION_PAL and VERSION_2001. */
 #ifdef VERSION_PAL
 #define PAL(ntsc, pal) pal
 #else
 #define PAL(ntsc, pal) ntsc
+#endif
+
+/* V2001(now, then): the value in v2.01 and the Director's Cut, and the one in the 2001 releases. */
+#ifdef VERSION_2001
+#define V2001(now, then) then
+#else
+#define V2001(now, then) now
 #endif
 
 /* PAL draws 512 lines instead of 448: heights around the screen centre (2048) grow by 8/7. */

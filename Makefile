@@ -77,6 +77,7 @@ define COMPILE
   python3 $(abspath $(TOOLS)/eegcc.py) $$opt $(VDEF) -c $$t/in.c -o $$t/in.o && cp $$t/in.o $@ && rm -rf $$t || exit 1; \
 else \
   opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
+  if [ -n "$(V2001)" ]; then opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//'); fi; \
   if [ -n "$(VDEF)" ]; then pal=$$(sed -n 's|^/\* PAL CFLAGS: \(.*\) \*/.*|\1|p' $< | head -1); opt=$${pal:-$$opt}; fi; \
   cc="$(MWCC)"; case " $$opt " in *" --mwcc233 "*) cc="$(MWCC233)"; opt=$$(echo " $$opt " | sed 's/ --mwcc233 / /;s/^ *//;s/ *$$//');; esac; \
   post=; case " $$opt " in *" --orig-mfc1 "*) post="--mfc1"; opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//');; esac; \
@@ -107,6 +108,21 @@ pal: link pal-objs
 	python3 $(TOOLS)/link_pal.py
 	python3 $(TOOLS)/link_overlay.py --all | grep -v '^OK' || true
 	python3 $(TOOLS)/link_overlay_pal.py --all
+
+# Europe 2001 (SLES_503.82): not finished; reports how many functions match (needs rom/pal-2001/SLES_503.82). The 2001 code
+# has the hazard nops our compiler emits, so --orig-mfc1 does not apply to it.
+E01_SRCS := $(sort $(PAL_SRCS) $(shell grep -rl -e '^/\* CFLAGS:.* --orig-mfc1' src/main --include='*.c'))
+E01_OBJS := $(E01_SRCS:src/%.c=build/pal-2001/src/%.o)
+build/pal-2001/src/%.o: VDEF := -DVERSION_PAL -DVERSION_2001
+build/pal-2001/src/%.o: VDEF_MW := -d VERSION_PAL -d VERSION_2001
+build/pal-2001/src/%.o: V2001 := 1
+build/pal-2001/src/%.o: src/%.c include/version.h
+	$(COMPILE)
+
+.PHONY: pal-2001 pal-2001-objs
+pal-2001-objs: $(E01_OBJS)
+pal-2001: link pal-2001-objs
+	python3 $(TOOLS)/link_pal.py pal-2001
 
 diff: build
 	@rc=0; for o in $(OBJS); do \
