@@ -3000,7 +3000,7 @@ Europe 2001 stands at 4,744 of 5,336.
   `___fsCmdRead`, a range check in `enMKNAnimeReset`, `D_011367E2` as a short (a byte in USA 1.20), `Check_RevChara`
   limits 0x12F and 0x82C (0x12E and 0x82A). `V2001S(now, eu, us)` in `include/version.h` is for such values.
 - **Tied to *Born From a Wish*.** `D_0123626C`, which later code compares with 1 to tell the scenarios apart, is not read in the
-  2001 versions of `shGetJamesKickStartPos` and `shGetJamesTrampStartPos`, and the save code (`func_00237CB0`) does not store it.
+  2001 versions of `shGetJamesKickStartPos` and `shGetJamesTrampStartPos`, and `func_00237CB0`, which copies saved values back, lacks the line that restores it.
   Kinds 28 to 30 of `func_00123030` (weapon attacks) do not exist in 2001. That the flag means the scenario is an inference
   from its use, not a name from the game.
 - **`case` labels are read from the original jump tables**, as the code bytes of a `switch` only show how many entries it has.
