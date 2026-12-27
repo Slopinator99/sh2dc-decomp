@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -15,6 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 M2C_UNK func_1B5D30();
 
 void func_01F27E80(void) {
-    *(volatile s32 *)0x011378B8 = *(volatile s32 *)0x011378B8 | 2;
-    func_1B5D30(0x30, 0x13);
+    *(volatile s32 *)V2001(0x011378B8, 0x11378B4) = *(volatile s32 *)V2001(0x011378B8, 0x11378B4) | V2001(2, 4096);
+    func_1B5D30(V2001(0x30, 0x2D), 0x13);
 }

@@ -31,7 +31,7 @@ void func_01F269A0(void) {
     f32 v[4];
     f32 x;
 
-    if (func_1BDA30() == 0x5B) {
+    if (func_1BDA30() == V2001S(0x5B, 0x5B, 0x58)) {
         x = *(volatile f32 *)0x01144FB0;
 #if VERSION_PAL
         if (x <= 2048.0f) {

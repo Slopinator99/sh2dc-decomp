@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -44,7 +45,9 @@ extern s32 D_3D2DC8;
 extern volatile u32 D_11377CC;
 extern volatile u32 D_11377B4;
 extern volatile u32 D_1137868;
+extern volatile u32 D_1137858;
 extern volatile u32 D_113786C;
+extern volatile u32 D_113785C;
 void func_1D65F0();
 s32 func_1D66C0();
 
@@ -86,7 +89,7 @@ s32 func_01F259A0(void) {
         if (func_1D1100(0, 0x30000000000000ULL) == 0) {
             break;
         }
-        if (((D_11377CC >> 27) & 1) || ((D_1137868 >> 26) & 1)) {
+        if (((D_11377CC >> 27) & 1) || ((V2001(D_1137868 >> 26, D_113785C >> 5)) & 1)) {
             func_1F0D00(1, 0.0f);
             ST(4);
         } else if ((D_11377B4 >> 15) & 1) {
@@ -95,10 +98,10 @@ s32 func_01F259A0(void) {
         } else {
             ST(0x1F);
         }
-        D_1137868 |= 0x20000;
-        D_1137868 |= 0x100000;
-        D_1137868 |= 0x200000;
-        D_113786C |= 0x100;
+        V2001(D_1137868 |= 0x20000, D_1137858 |= 0x10000000);
+        V2001(D_1137868 |= 0x100000, D_1137858 |= 0x80000000);
+        V2001(D_1137868 |= 0x200000, D_113785C |= 0x1);
+        V2001(D_113786C |= 0x100, D_113785C |= 0x80000);
         break;
     case 0x1F:
         func_1B6990();
@@ -136,9 +139,9 @@ s32 func_01F259A0(void) {
         break;
     case 0xD:
         if (!((D_11377B4 >> 15) & 1)) {
-            D_113786C |= 0x40;
+            V2001(D_113786C |= 0x40, D_113785C |= 0x20000);
         }
-        D_1137868 |= 0x4000000;
+        V2001(D_1137868 |= 0x4000000, D_113785C |= 0x20);
         func_1F0D00(4, 0.0f);
         func_11FF20(PL, 0);
         return 1;

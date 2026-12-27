@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -29,6 +30,8 @@ extern s32 D_3D27B0, D_3D27A8, D_3D31F8, D_3D3200, D_01F264E0, D_01F264B0;
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V4;
 extern V4 D_01F26520;
 extern volatile u32 D_113786C, D_11377CC;
+extern volatile u32 D_113785C, D_11377CC;
+extern volatile u32 D_1137860, D_11377CC;
 void func_11FF20();
 void func_2794A0();
 s32 func_1B6050(s32, s32 *, s32 *);
@@ -140,7 +143,7 @@ s32 func_01F256C0(void) {
         DRAW(0x80);
         func_1B6950();
         func_1B69D0();
-        if (func_1B5C10(0x27, 2) != 0) {
+        if (func_1B5C10(V2001(0x27, 0x24), 2) != 0) {
             D_1137700.i = 0x3F800000;
             ST(0x10);
         }
@@ -203,10 +206,10 @@ s32 func_01F256C0(void) {
         func_19CED0(1);
         q = D_01F26520;
         { f32 k = 0.934029639f; func_120FB0(PL, &q, k); }
-        D_113786C |= 0x100000;
-        D_113786C |= 0x200000;
-        D_113786C |= 0x400;
-        D_113786C |= 0x1000;
+        V2001(D_113786C |= 0x100000, D_113785C |= 0x80000000);
+        V2001(D_113786C |= 0x200000, D_1137860 |= 0x1);
+        V2001(D_113786C |= 0x400, D_113785C |= 0x200000);
+        V2001(D_113786C |= 0x1000, D_113785C |= 0x800000);
         func_1D16A0(0, 0x71B, 0);
         D_11377CC |= 0x8000000;
         return 1;

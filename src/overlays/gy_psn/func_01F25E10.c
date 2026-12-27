@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -66,18 +67,20 @@ s32 func_01F25E10(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        D_11378AC |= 0x400000;
+        V2001(D_11378AC |= 0x400000, D_11378AC |= 0x2);
         func_11FF20(PL, 1);
         func_1F0D00(3, 0.0f);
         func_2794A0(0x4E21);
         func_25D940(&D_3D2CF0, func_1EC130());
         ST(0x1B);
     case 0x1B:
+#ifndef VERSION_2001
         if (D_1137710 != 0) {
             D_1137708 = 0;
             ST(0xD);
             break;
         }
+#endif
         if (func_279410() == 0) {
             break;
         }

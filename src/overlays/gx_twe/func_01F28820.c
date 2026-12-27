@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_01F28820(void) {
     addiu $sp, $sp, -64
@@ -173,10 +174,17 @@ asm void func_01F28820(void) {
     lui $v0, (0x455AC000 >> 16)
     .word 0x3442C000 /* ori $v0, $v0, (0x455AC000 & 0xFFFF) */
     mtc1 $v0, $f14
+#ifdef VERSION_2001
+    lui $v0, (0x45ABE000 >> 16)
+    .word 0x3442E000 /* ori $v0, $v0, (0x45ABE000 & 0xFFFF) */
+    mtc1 $v0, $f12
+    mtc1 $zero, $f15
+#else
     mtc1 $zero, $f15
     lui $v0, (0x45ABE000 >> 16)
     .word 0x3442E000 /* ori $v0, $v0, (0x45ABE000 & 0xFFFF) */
     mtc1 $v0, $f12
+#endif
     mov.s $f16, $f20
     .word 0x0C7CA1FC /* jal func_01F287F0 */
     nop

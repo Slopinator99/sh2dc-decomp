@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -51,6 +52,7 @@ extern s32 D_3D2DA8;
 void func_01F283B0(f32, f32);
 
 s32 func_01F27EC0(void) {
+    V2001(, s32 c;)
     f32 one;
     f32 g;
 
@@ -94,7 +96,8 @@ s32 func_01F27EC0(void) {
         func_01F283B0(one, one);
         func_1B6950();
         func_1B69D0();
-        if (func_1B5C10(0x17, 0x14) == 0) {
+        V2001(, c = 0x14;)
+        if (V2001(func_1B5C10(0x17, 0x14), func_1B5C10(c, c)) == 0) {
             break;
         }
         ST(0x25);
@@ -129,7 +132,7 @@ s32 func_01F27EC0(void) {
         func_01F283B0(0.0f, 1.0f);
         func_1B6950();
         func_1B69D0();
-        if (func_1B5C10(0x46, 0x15) == 0) {
+        if (func_1B5C10(V2001(0x46, 0x43), 0x15) == 0) {
             break;
         }
         ST(0x10);

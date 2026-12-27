@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -130,7 +131,7 @@ s32 func_01F25A60(void) {
                 break;
             }
             D_1F28228[D_01F28220].i = 0x3F800000;
-            func_1B7760(D_01F28220 + 0x32);
+            func_1B7760(D_01F28220 + V2001(0x32, 0x2F));
             ST(0x10);
         } else {
             s32 n;
@@ -143,7 +144,7 @@ s32 func_01F25A60(void) {
             D_1F28228[D_01F28220].i = 0;
             n = D_01F28218 + (D_01F28220 * 5 + 0x7E);
             D_11377B0[n >> 5] &= ~(1 << (n & 0x1F));
-            func_1B74E0(D_01F28220 + 0x32);
+            func_1B74E0(D_01F28220 + V2001(0x32, 0x2F));
             ST(8);
         }
         break;

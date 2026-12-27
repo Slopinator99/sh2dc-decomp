@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -52,9 +53,11 @@ s32 func_01F256D0(void) {
         func_1F0D00(4, 3.0f);
         D_11377D0 |= 0x1000;
         src = &D_01F285E0;
+#ifndef VERSION_2001
         pq = &q;
         *pq = *src;
         func_120FB0(0.0f, PL, pq);
+#endif
         return 1;
     }
     return 0;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -28,6 +29,7 @@ extern volatile u32 D_11377F0;
 extern volatile u32 D_11377B0;
 extern volatile u32 D_1137870;
 extern volatile u32 D_113786C;
+extern volatile u32 D_113785C;
 extern volatile s32 D_01F2EA28, D_01F2EA18, D_01F2E1C4, D_01F2E1F4;
 extern f32 D_12361F4, D_1137BAC;
 extern Q16 D_01F2E220, D_01F2E230, D_01F2E240;
@@ -156,9 +158,9 @@ s32 func_01F26530(void) {
         *(p30 = &q30) = *s;
         func_1D8F40(0x105, 0, p30, p40, 0);
         func_19AFA0(0xB);
-        D_1137870 |= 0x40000;
-        D_113786C |= 2;
-        D_1137870 |= 0x80000;
+        D_1137870 |= V2001(0x40000, 0x20000000);
+        V2001(D_113786C |= 2, D_113785C |= 4096);
+        D_1137870 |= V2001(0x80000, 0x40000000);
         D_11377F0 &= ~0x2000;
         D_11377F0 &= ~0x80;
         D_1137BAC = D_12361F4;

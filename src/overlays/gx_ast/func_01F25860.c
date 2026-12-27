@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -65,12 +66,17 @@ s32 func_01F25860(void) {
         n = func_25D8D0(&D_3D1320);
         *(u8 **)0x01F26C08 = D_127AA80 + ((n + 0x7FF) & ~0x7FF);
         n = func_25D8D0(&D_3D1338);
+#ifdef VERSION_2001
+        *(u8 **)0x01F26C00 = (b = *(u8 **)0x01F26C08) + (((n + 0x7FF) & ~0x7FF) << 4);
+        func_25D940(&D_3D1338, b);
+#else
         *(u8 **)0x01F26C00 = *(u8 **)0x01F26C08 + (((n + 0x7FF) & ~0x7FF) << 4);
         n = func_25D8D0(&D_3D1338);
         m = (n + 0x7FF) & ~0x7FF;
         func_1EA410(&D_01F26B80, *(s32 *)0x01F26C08, *(s32 *)0x01F26C00, m);
         b = *(u8 **)0x01F26C08;
         func_25D940(&D_3D1338, b);
+#endif
         b = *(u8 **)0x01F26C00;
         func_25D940(&D_3D1340, b);
         func_1C6B10(0, -1);
@@ -81,7 +87,7 @@ s32 func_01F25860(void) {
         *(volatile u32 *)0x011377F0 |= 0x20000;
         func_1F0D00(3, 0.0f);
         func_287220(0x3F4, 0, 0, 0);
-        func_287220(0xEA68, 0, 0, 0);
+        func_287220(V2001(0xEA68, 0xEA65), 0, 0, 0);
         ST(0x10);
         break;
     case 0x10:

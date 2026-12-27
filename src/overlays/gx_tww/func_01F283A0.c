@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef int s32; typedef unsigned long long u64; typedef float f32;
 #define NULL ((void *)0)
 #pragma opt_common_subs on
@@ -35,7 +36,7 @@ s32 func_01F283A0(void) {
         func_2794A0(0x65);
         ST(0x1E);
     case 0x1E:
-        if (func_1B5C10(0x4A, 0xA) == 0) {
+        if (func_1B5C10(V2001(0x4A, 0x47), 0xA) == 0) {
             break;
         }
         o = func_11ED60(0x721, 0);

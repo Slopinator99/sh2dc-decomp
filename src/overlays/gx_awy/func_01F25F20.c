@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -70,7 +71,7 @@ void func_01F25F20(s32 a) {
             v = D_1137C30[i];
             if (v + 1 >= 10) {
                 buf[0] = v + 0x58;
-                buf[1] = 0;
+                buf[V2001(1, 2)] = 0;
             } else {
                 buf[0] = v + '1';
                 buf[1] = 0;

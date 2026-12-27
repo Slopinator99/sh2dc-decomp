@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -20,5 +21,5 @@ void func_01F27340(void) {
     Q16 q;
 
     q = D_01F2B0A0;
-    func_1B5980(0x1E, 0x18, 0x4A51, 0, &q, 0x1);
+    func_1B5980(V2001(0x1E, 0x1B), 0x18, 0x4A51, 0, &q, 0x1);
 }

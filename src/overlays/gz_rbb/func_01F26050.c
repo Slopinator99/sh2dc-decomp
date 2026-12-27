@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -29,12 +30,12 @@ void func_01F26050(void) {
         } else {
             *(volatile s32 *)0x01F26B88 = 0;
         }
-        *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x400;
-        *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x80000;
-        *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x100000;
-        *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x200000;
-        *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x400000;
-        *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x800000;
-        *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x02000000;
+        V2001(*(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x400, *(volatile s32 *)0x011378C0 = *(volatile s32 *)0x011378C0 | 0x200000);
+        V2001(*(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x80000, *(volatile s32 *)0x011378C0 = *(volatile s32 *)0x011378C0 | 0x40000000);
+        V2001(*(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x100000, *(volatile s32 *)0x011378C0 = *(volatile s32 *)0x011378C0 | 0x80000000);
+        V2001(*(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x200000, *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x1);
+        V2001(*(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x400000, *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x2);
+        V2001(*(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x800000, *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x4);
+        V2001(*(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x02000000, *(volatile s32 *)0x011378C4 = *(volatile s32 *)0x011378C4 | 0x10);
     }
 }

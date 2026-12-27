@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p --asm-mark */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -68,7 +69,7 @@ s32 func_01F25500(void) {
         done = func_1BACC0(&D_01F276D0);
         a = func_11ED60(0x109, 0);
         b = func_11ED60(0x206, 0);
-        if (!(D_1144FB0 < 2765.0f)) {
+        if (!(D_1144FB0 < V2001S(2765.0f, 2765.0f, 2763.0f))) {
             func_1815C0(0x40);
             t = (D_1144FB0 - 2764.0f) - 1.0f;
             for (i = 0; D_01F27720[i] >= 0; i++) {

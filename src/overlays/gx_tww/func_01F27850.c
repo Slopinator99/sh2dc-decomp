@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 /* Port of gz_ryf 01F26700. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -96,7 +97,7 @@ s32 func_01F27850(void) {
         break;
     case 9:
         func_01F27CE0(0.0f, 1.0f);
-        if (func_1B5980(0x3A, 0x49, 0, 0, 0, 0) == 0) {
+        if (func_1B5980(V2001(0x3A, 0x37), 0x49, 0, 0, 0, 0) == 0) {
             break;
         }
         ST(7);
@@ -117,7 +118,7 @@ s32 func_01F27850(void) {
         break;
     case 0x12:
         func_01F27CE0(1.0f, 1.0f);
-        if (func_1B5C10(0x28, 0x4A) == 0) {
+        if (func_1B5C10(V2001(0x28, 0x25), 0x4A) == 0) {
             break;
         }
         D_1137700.i = 0x3F800000;

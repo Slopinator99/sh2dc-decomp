@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -68,7 +69,11 @@ s32 func_01F25B90(void) {
             f32 f = D_1137700;
             s32 i;
             s32 t;
-            asm { nop; cvt.w.s f, f; mfc1 t, f }
+            asm { 
+#ifndef VERSION_2001
+nop;
+#endif
+cvt.w.s f, f; mfc1 t, f }
             i = D_01F2E9F0;
             if (t > D_01F2DFF0[i].start && !((D_1144FB8 >> 3) & 1)) {
                 func_1C4030(&D_11C1E80, i + 0x61);
@@ -77,7 +82,9 @@ s32 func_01F25B90(void) {
         }
         if (!(D_1137700 <= 750.0f)) {
             ST(0x1F);
+#ifndef VERSION_2001
             asm { nop }
+#endif
         }
         if (func_1D1100(0, 0x40000000000000ULL) != 0) {
             func_19CED0(1);
@@ -101,7 +108,11 @@ s32 func_01F25B90(void) {
             f32 f = D_1137700;
             s32 i;
             s32 t;
-            asm { nop; cvt.w.s f, f; mfc1 t, f }
+            asm { 
+#ifndef VERSION_2001
+nop;
+#endif
+cvt.w.s f, f; mfc1 t, f }
             i = D_01F2E9F0;
             if (t > D_01F2E010[i].start && !((D_1144FB8 >> 3) & 1)) {
                 func_1C4030(&D_11C1E80, i + 0x67);

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -24,6 +25,7 @@ int func_198B10(int sd_no, float volume, float *pos, int status);
 void func_11FF20();
 s32 func_1B57F0();
 extern volatile s32 D_1137884;
+extern volatile s32 D_1137880;
 extern volatile s32 D_1137710;
 extern volatile s32 D_1137708;
 extern f32 D_01F27880;
@@ -39,7 +41,7 @@ s32 func_01F25720(void) {
     switch (temp_v1) {
     case 0:
         func_11FF20(PL, 1);
-        D_1137884 |= 4;
+        V2001(D_1137884, D_1137880) |= V2001(4, 8192);
         func_198B10(0x4A3C, 1.0f, &D_01F27880, 0);
         func_1C4030(&D_11D1E80, 4);
         ST(0x1E);

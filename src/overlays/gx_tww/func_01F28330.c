@@ -1,3 +1,4 @@
+#include "version.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -24,7 +25,7 @@ s32 func_01F28330(void)
   int new_var2;
   int new_var;
   f32 *new_var3;
-  temp_v0 = func_1B5D30(0xE, 0x47);
+  temp_v0 = func_1B5D30(V2001(0xE, 0xC), 0x47);
   if (temp_v0 != 0)
   {
     new_var2 = 0 & 0xFFFFFFFFFFFFFFFF;

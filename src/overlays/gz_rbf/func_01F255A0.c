@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -26,6 +27,7 @@ typedef union { f32 f; s32 i; } FI;
 typedef struct { u8 pad[0x20]; f32 x; s32 y; f32 z; u8 pad2[4]; s32 a, b, c; } Pl;
 #define PLP ((Pl *)D_3FF780)
 extern volatile u32 D_11378B4;
+extern volatile u32 D_11378B0;
 extern volatile FI D_1137700;
 extern FI D_01F26A00;
 extern volatile s32 D_01F26A08;
@@ -68,8 +70,8 @@ s32 func_01F255A0(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        D_11378B4 |= 0x20;
-        D_11378B4 |= 0x40;
+        V2001(D_11378B4 |= 0x20, D_11378B0 |= 0x10000);
+        V2001(D_11378B4 |= 0x40, D_11378B0 |= 0x20000);
         { u8 *b = D_127AA80; func_25D940(&D_3D2FD8, b); }
         D_01F26A08 = (s32)(D_127AA80 + ((func_25D8D0(&D_3D2FD8) + 0x7FF) & ~0x7FF));
         func_25D940(&D_3D2FD0, (u8 *)D_01F26A08);
@@ -196,7 +198,7 @@ s32 func_01F255A0(void) {
         }
         func_1B6950();
         func_1B69D0();
-        if (func_1B5C10(0x47, 9) == 0) {
+        if (func_1B5C10(V2001(0x47, 0x44), 9) == 0) {
             break;
         }
         func_1F0D00(1, 0.0f);

@@ -38,11 +38,13 @@ s32 func_01F28690(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-#if VERSION_PAL
+#ifndef VERSION_2001
+#ifdef VERSION_PAL
         *(volatile u32 *)0x011377FC |= 0x20000;
 #endif
         p = *(f32 * volatile *)0x003FF780;
         p[0x164 / 4] = p[0x168 / 4];
+#endif
         b = &D_127AA80;
         func_25D940(&D_3D34B0, b);
         func_21F810(&D_01F2E5D0, 0);

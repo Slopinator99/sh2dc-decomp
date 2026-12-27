@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -30,7 +31,7 @@ void func_01F269E0(void) {
     f32 v[4];
     f32 x;
 
-    if (func_1BDA30() == 0x60) {
+    if (func_1BDA30() == V2001S(0x60, 0x60, 0x58)) {
         x = *(volatile f32 *)0x01144FB0;
         if (!(x < 30.0f) && x <= 430.0f) {
             func_183A40(D_01F27A50, D_01F27A60);

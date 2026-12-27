@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -47,6 +48,7 @@ extern s32 D_01F29800;
 extern volatile s32 D_11376E8;
 extern volatile s32 D_11376F0;
 extern volatile u32 D_11378C0;
+extern volatile u32 D_11378BC;
 extern volatile u32 D_11377E0;
 void func_01F27090();
 void func_01F27410();
@@ -59,7 +61,7 @@ s32 func_01F26DE0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        D_11378C0 |= 0x800;
+        V2001(D_11378C0 |= 0x800, D_11378BC|= 0x400000);
         func_11FF20(PL, 1);
         func_2794A0(0x65);
         D_11376E8 = 0;
@@ -104,6 +106,9 @@ s32 func_01F26DE0(void) {
             break;
         }
         ST(0xD);
+#ifdef VERSION_2001
+        asm { nop }
+#endif
     case 0xD:
         if ((D_11377E0 >> 29) & 1) {
             func_1D8F40(0x71A, 0, &D_01F297F0, &D_01F29800, 0);

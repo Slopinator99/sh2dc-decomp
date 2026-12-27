@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -22,6 +23,7 @@ extern volatile s32 D_3FF780;
 
 typedef union { f32 f; s32 i; } FI;
 extern volatile u32 D_11378C0;
+extern volatile u32 D_11378BC;
 extern volatile u32 D_11377E0;
 extern f32 D_1137700;
 extern FI D_01F29DA0;
@@ -50,7 +52,7 @@ s32 func_01F276E0(void) {
     switch (st) {
     case 0: {
         s32 b28;
-        D_11378C0 |= 0x800;
+        V2001(D_11378C0 |= 0x800, D_11378BC|= 0x400000);
         func_11FF20(PL, 1);
         func_2794A0(0x65);
         f = D_11377E0;
@@ -102,7 +104,7 @@ s32 func_01F276E0(void) {
         func_1B61C0();
         func_01F27C60();
         func_1B69D0();
-        if (func_1B5980(0x42, 0x11, 0x44C2, 0, 0, 0) == 0) {
+        if (func_1B5980(V2001(0x42, 0x3F), 0x11, 0x44C2, 0, 0, 0) == 0) {
             break;
         }
         ST(0xE);

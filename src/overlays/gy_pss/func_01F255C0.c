@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -22,6 +23,7 @@ extern volatile s32 D_3FF780;
 
 typedef union { f32 f; s32 i; } FI;
 extern volatile u32 D_11378AC;
+extern volatile u32 D_11378A8;
 extern volatile u32 D_11377D4;
 extern u32 D_11377B0[];
 extern s16 D_01F271F0[];
@@ -48,7 +50,7 @@ s32 func_01F255C0(void) {
 
     switch (D_1137720) {
     case 0:
-        D_11378AC |= 0x100000;
+        V2001(D_11378AC |= 0x100000, D_11378A8 |= 0x80000000);
         func_11FF20(PL, 1);
         for (i = 0; i < 3; i++) {
             s16 g = D_01F271F0[i];
@@ -114,7 +116,7 @@ s32 func_01F255C0(void) {
         break;
     case 0x21:
         func_01F25F30();
-        if (func_1B5980(0x3B, 3, 0x4659, 0x1E, 0, 0) != 0) {
+        if (func_1B5980(V2001(0x3B, 0x38), 3, 0x4659, 0x1E, 0, 0) != 0) {
             ST(0x1B);
         }
         break;
@@ -144,7 +146,7 @@ s32 func_01F255C0(void) {
         break;
     case 0x22:
         func_01F25F30();
-        if (func_1B5980(0x3C, 4, 0x4659, 0, 0, 0) != 0) {
+        if (func_1B5980(V2001(0x3C, 0x39), 4, 0x4659, 0, 0, 0) != 0) {
             ST(0x1C);
         }
         break;
@@ -171,7 +173,7 @@ s32 func_01F255C0(void) {
         break;
     case 0x23:
         func_01F25F30();
-        if (func_1B5980(0x3D, 5, 0x4659, -0x1E, 0, 0) != 0) {
+        if (func_1B5980(V2001(0x3D, 0x3A), 5, 0x4659, -0x1E, 0, 0) != 0) {
             ST(0x1D);
         }
         break;

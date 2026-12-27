@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -118,7 +119,11 @@ s32 func_01F25B60(void) {
         D_1137700.f = D_1137700.f + 30.0f * func_206960();
         if (D_1236267 == 1) {
             s32 v0x;
-            { f32 f = D_1137700.f; asm { nop; cvt.w.s f, f; mfc1 v0x, f } }
+            { f32 f = D_1137700.f; asm { 
+#ifndef VERSION_2001
+nop;
+#endif
+cvt.w.s f, f; mfc1 v0x, f } }
             if (v0x > D_01F28080[D_01F29120].end) {
                 func_1BE010();
                 D_01F29120 = D_01F29120 + 1;
@@ -128,7 +133,11 @@ s32 func_01F25B60(void) {
                 f32 f = D_1137700.f;
                 s32 i;
                 s32 t;
-                asm { nop; cvt.w.s f, f; mfc1 t, f }
+                asm { 
+#ifndef VERSION_2001
+nop;
+#endif
+cvt.w.s f, f; mfc1 t, f }
                 i = D_01F29120;
                 if (t > D_01F28080[i].start && !((D_1144FB8 >> 3) & 1)) {
                     func_1C4030(&D_11C1E80, (u16)(i + 0x1A));
@@ -169,7 +178,7 @@ s32 func_01F25B60(void) {
         func_215830(0xB);
         D_1137700.i = 0;
         func_287220(0x3F4, 0, 0, 0);
-        func_287220(0xEAA5, 0, 0, 0);
+        func_287220(V2001(0xEAA5, 0xEA9E), 0, 0, 0);
         ST(0x1F);
     case 0x1F:
         func_1B6990();

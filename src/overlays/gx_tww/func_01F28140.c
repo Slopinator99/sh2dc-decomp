@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -25,6 +26,7 @@ s32 func_1B57F0();
 typedef struct { __int128 v; } Q16;
 extern volatile s32 D_1137800;
 extern volatile s32 D_1137870;
+extern volatile s32 D_1137860;
 extern s32 D_01F2EA28;
 extern s32 D_01F2E4E4;
 extern s32 D_01F2E4E0;
@@ -85,7 +87,7 @@ s32 func_01F28140(void) {
         func_120FB0(-2.51327419f, o, pq2);
         func_19CED0(1);
         func_1D9D50(0x426, 0, 0, &D_01F2E510, &D_01F2E520, 0);
-        D_1137870 |= 2;
+        V2001(D_1137870 |= 2, D_1137860 |= 4096);
         return 1;
     }
     return 0;

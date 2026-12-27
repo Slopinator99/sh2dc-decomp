@@ -1,3 +1,4 @@
+#include "version.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -20,6 +21,6 @@ void func_01F25A00(void)
 {
   if (!(func_287330() & 0xFF))
   {
- do { func_287220(0x3F4, 0, 0, 0); func_287220(0xEAA8, 0, 0, 0); } while (0);
+ do { func_287220(0x3F4, 0, 0, 0); func_287220(V2001(0xEAA8, 0xEAA1), 0, 0, 0); } while (0);
   }
 }
