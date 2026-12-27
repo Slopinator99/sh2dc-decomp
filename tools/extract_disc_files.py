@@ -28,12 +28,16 @@ class Stream:
             self.f = z.open(names[0])
         else:
             self.f = open(path, "rb")
+        self.seekable = not path.lower().endswith(".zip")
         self.pos = 0
 
     def read_at(self, off, n):
         if off < self.pos:
             raise SystemExit("internal error: backwards read")
         left = off - self.pos
+        if self.seekable:
+            self.f.seek(off)
+            left = 0
         while left:
             c = self.f.read(min(left, 1 << 24))
             if not c:
