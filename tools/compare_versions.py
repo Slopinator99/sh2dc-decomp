@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Estimate how much of the matched NTSC-U v2.01 code is already in the other versions of the game.
 
-  tools/compare_versions.py        (reads the user's own executables and overlays in rom/)
+  tools/compare_versions.py [VERSION ...]     (reads the user's own executables and overlays in rom/; default: every other version)
 
 Every NTSC-U function is searched in the other executables with its address parts masked. This is an estimate to plan
 work with, not a match: very short functions can be found by chance, and only a link proves a version.
+"in a version we build" also counts functions that equal the Director's Cut or 2001 variant of the function.
 """
 import collections
 import difflib
+import re
 import struct
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -36,9 +38,31 @@ def norm(ws):
         out.append(w)
     return out
 def words(b): return struct.unpack(f'<{len(b)//4}I',b[:len(b)//4*4])
-def load(p,off,sz): return p.read_bytes()[off:off+sz]
-us=load(R/'ntsc-u/SLUS_202.28',0x800,0x2ff600)
-vers={'ntsc-u-2001':(R/'ntsc-u-2001/SLUS_202.28',0x700,0x2e6880),'pal-2001':(R/'pal-2001/SLES_503.82',0x800,0x2ed600),'pal-dc':(R/'pal-dc/SLES_511.56',0x800,0x300080)}
+def load(p):
+    """the main section of an executable: the first PROGBITS section, loaded at 0x100000"""
+    d=p.read_bytes();o,=struct.unpack_from('<I',d,32);n,=struct.unpack_from('<H',d,48)
+    for i in range(n):
+        _,t,_,a,off,sz=struct.unpack_from('<6I',d,o+40*i)
+        if t==1 and a==0x100000: return d[off:off+sz]
+    raise SystemExit(f'{p}: no section at 0x100000')
+def exe(v): return next(p for p in sorted((R/v).iterdir()) if re.fullmatch(r'S[LC][A-Z]{2}_\d{3}\.\d\d',p.name))
+us=load(exe('ntsc-u'))
+BUILT=('pal-dc','pal-2001','ntsc-u-2001')
+vers={d.name:(exe(d.name),) for d in sorted(R.iterdir()) if d.is_dir() and d.name!='ntsc-u'}
+def variants():
+    """v2.01 address -> code of the function in the other versions we build"""
+    out=collections.defaultdict(list)
+    for v in BUILT:
+        if not (R/v).is_dir(): continue
+        d=load(exe(v))
+        if v=='pal-dc':
+            m=L.Shifts(L.ROOT/'config/pal-dc/shifts.txt')
+            rows=[(m(s),size.get(s,e-s),s) for s,e in fs]
+        else:
+            rows=[l.split('#')[0].split() for l in open(L.ROOT/f'config/{v}/functions.txt')]
+            rows=[(int(x[0],16),int(x[1],16),int(x[2],16)) for x in rows if len(x)>2 and x[2]!='-']
+        for a,n,s in rows: out[s].append(d[a-0x100000:a-0x100000+n])
+    return out
 fs = L.functions()
 size = L.us_sizes(*(L.ROOT / "asm/ntsc-u" / f for f in ("text.s", "text2.s")))
 total = sum(size.get(s, e - s) for s, e in fs)
@@ -58,8 +82,9 @@ def split(o):
             while j<n and o[j]==0:j+=1
             st.add(j)
     return sorted(st)
+ANY='in a version we build'
 def work(v):
-    p,off,sz=vers[v];o=words(load(p,off,sz));ok=key(o);st=split(o)
+    o=words(load(exe(v)));alt=variants();ok=key(o);st=split(o)
     G=collections.defaultdict(list);wsz={}
     for a,b in zip(st,st[1:]):
         if 4<=b-a<8000:
@@ -69,6 +94,12 @@ def work(v):
             wsz[a]=t
             for i in range(0,len(t)-3): G[tuple(t[i:i+4])].append(a)
     r=collections.Counter();rb=collections.Counter();ex=collections.defaultdict(list)
+    def same(f):
+        k=key(f);nf=norm(f);p=ok.find(k);c=0
+        while p>=0 and c<400:
+            if p%4==0 and norm(o[p//4:p//4+len(f)])==nf: return True
+            c+=1;p=ok.find(k,p+1)
+        return False
     for s,e in fs:
         n=size.get(s,e-s);f=words(us[s-0x100000:s-0x100000+n]);k=key(f);nf=norm(f);p=ok.find(k);kind=None;c=0
         while p>=0 and c<400:
@@ -90,10 +121,12 @@ def work(v):
             if n>300: ex[kind].append((hex(s),n,hex(ba*4+0x100000) if ba else None,round(best,3)))
         elif kind=='constants': ex[kind].append((hex(s),n,hex(p) if p>=0 else ''))
         r[kind]+=1;rb[kind]+=n
+        if kind=='same' or any(same(words(x)) for x in alt[s] if len(x)>=8): r[ANY]+=1;rb[ANY]+=n
     return v,{k:(r[k],rb[k]) for k in r},{k:x[:12]+[len(x)] for k,x in ex.items()}
 
 if __name__ == "__main__":
-    with ProcessPoolExecutor(3) as ex:
+    vers = sys.argv[1:] or vers
+    with ProcessPoolExecutor(min(7, len(vers))) as ex:
         for v, r, _ in ex.map(work, vers):
             print(v)
             for k, (n, b) in sorted(r.items(), key=lambda z: -z[1][1]):
@@ -102,3 +135,9 @@ if __name__ == "__main__":
                     for d in (R / "ntsc-u/disc", R / v / "disc"))
             print(f"  overlays: {len(o)} of {len(a)}, {sum(o.get(n) == s for n, s in a.items())} of the same size; "
                   f"missing: {' '.join(sorted(a.keys() - o.keys())) or 'none'}")
+            def masked(p):
+                """an overlay with its address parts and pointers masked"""
+                return [0x100000 if 0x100000 <= w < 0x2000000 else w for w in norm(words(p.read_bytes()))]
+            same = [n for n in o if any((R / b / "disc" / n).exists() and masked(R / v / "disc" / n) == masked(R / b / "disc" / n)
+                                        for b in ("ntsc-u", *BUILT) if b != v)]
+            print(f"  overlays that equal one of a version we build, addresses aside: {len(same)} of {len(o)}")

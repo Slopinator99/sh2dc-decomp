@@ -14,7 +14,7 @@ first; it is the reference the others are compared with. The [Progress](#progres
 
 - Executable hashes and sizes of the versions we work with are in [`config/versions.yaml`](config/versions.yaml), so you
   can check that your dumps are the same ones.
-- Versions that have not been started have a serial from public listings, to be confirmed from a disc. Reissues
+- The serial of every version listed here was read from a disc. Reissues
   (budget lines, for example) only get their own entry if their code turns out to differ.
 - The Xbox, PC and HD Collection versions and the 2024 remake are out of scope.
 
@@ -130,29 +130,38 @@ In progress.
 </details>
 
 <details>
-<summary><b>Japan, Saigo no Uta</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+<summary><b>Korea, disc version 1.01</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
 
-Serial: SLPM-65098 (from public listings, to be confirmed from a disc)
+Serial: `SLKA_250.01`
 
-Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
-
-</details>
-
-<details>
-<summary><b>Japan, original 2001 release</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
-
-Serial: SLPM-65051 (from public listings, to be confirmed from a disc)
-
-Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
+Not started. An estimate, not a match: about 99.8% of the functions of version 2.01, and 59 of its 60 overlays, are already the same as in a version above. They count once they are proven against this version's own files.
 
 </details>
 
 <details>
-<summary><b>Korea</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+<summary><b>Japan, Saigo no Uta, disc version 1.50</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
 
-Serial: SLKA-25001 (from public listings, to be confirmed from a disc)
+Serial: `SLPM_650.98`
 
-Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is proven against this version's own files.
+Not started. An estimate, not a match: about 98% of the functions of version 2.01, and 32 of its 60 overlays, are already the same as in a version above. They count once they are proven against this version's own files.
+
+</details>
+
+<details>
+<summary><b>Japan, original 2001 release, disc version 1.50</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+
+Serial: `SLPM_650.51`
+
+Not started. An estimate, not a match: about 98% of the functions of version 2.01, and 51 of its 54 overlays, are already the same as in a version above. They count once they are proven against this version's own files.
+
+</details>
+
+<details>
+<summary><b>Japan, trial version (Taikenban), disc version 1.00</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
+
+Serial: `SLPM_610.09`
+
+Not started. An estimate, not a match: about 89% of the functions of version 2.01, and 15 of its 17 overlays, are already the same as in a version above. They count once they are proven against this version's own files.
 
 </details>
 

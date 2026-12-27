@@ -22,17 +22,17 @@ versions:
     sha1: 2c5a7afba3a5b4507ccb828811c8add9e5d0e961   # size 3150616
     disc_sha1: TODO
 
-  # Planned: every PS2 release. Serials that are only known from public listings stay TODO until a disc
-  # confirms them. Reissues only become versions of their own if their executable differs.
+  # Planned: every PS2 release. Every serial below was read from a disc. Reissues only become versions of their own if their executable differs.
 
   ntsc-j-saigo:
     role: planned
     platform: ps2
     region: NTSC-J
     edition: Saigo no Uta
-    serial: TODO              # listed as SLPM-65098; reissues listed as SLPM-65341 and SLPM-65631
-    executable: TODO
-    sha1: TODO
+    serial: SLPM_650.98       # from SYSTEM.CNF on the disc (VER 1.50, VMODE NTSC); reissues listed as SLPM-65341 and SLPM-65631
+    executable: SLPM_650.98   # file name inside rom/ntsc-j-saigo/
+    sha1: efa89aa35054a9a547f22673ab601cfb333587de   # size 3147032, dated 2002-02-26
+    disc_sha1: 9bdf3e49f22366b0c27ec9f1ee31721a5106b1b4
 
   ntsc-u-2001:
     role: in progress
@@ -59,15 +59,27 @@ versions:
     platform: ps2
     region: NTSC-J
     edition: original 2001 release
-    serial: TODO              # listed as SLPM-65051
-    executable: TODO
-    sha1: TODO
+    serial: SLPM_650.51       # from SYSTEM.CNF on the disc (VER 1.50, VMODE NTSC)
+    executable: SLPM_650.51   # file name inside rom/ntsc-j-2001/
+    sha1: ed1db66e92fee366b375d5a1993f4609641be6da   # size 3047464, dated 2001-08-22
+    disc_sha1: 6a9c80c3d965ee0e50a4fc131ae0d3d9f2384552
 
   ntsc-k:
     role: planned
     platform: ps2
     region: NTSC-K
     edition: Korean release
-    serial: TODO              # listed as SLKA-25001
-    executable: TODO
-    sha1: TODO
+    serial: SLKA_250.01       # from SYSTEM.CNF on the disc (VER 1.01, VMODE NTSC)
+    executable: SLKA_250.01   # file name inside rom/ntsc-k/
+    sha1: 279a1b4dbfd43ff7a5920a52d51b153c638d1d6b   # size 3148312, dated 2002-12-09
+    disc_sha1: 5a215c62899f4da374b9f6e0e56ca6ca6d0a06cb
+
+  ntsc-j-trial:
+    role: planned
+    platform: ps2
+    region: NTSC-J
+    edition: Taikenban (trial version, 17 of the overlays)
+    serial: SLPM_610.09       # from SYSTEM.CNF on the disc (VER 1.00, VMODE NTSC)
+    executable: SLPM_610.09   # file name inside rom/ntsc-j-trial/
+    sha1: b9cb2e895fc83cd4452dc9a818bf3ca26394adbe   # size 3012776, dated 2001-08-11
+    disc_sha1: 469ddb3e50eefbf2c5bbc39e1fdf6fc039ad502b

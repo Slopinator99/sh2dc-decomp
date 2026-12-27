@@ -7,9 +7,10 @@ Share of each version's bytes (code and data) that comes from real C:
 - Europe, Director's Cut, disc version 1.02: about 53%
 - Europe, original 2001 release, disc version 1.10: about 50%
 - USA, original 2001 release, disc version 1.20: about 50%
-- Japan, Saigo no Uta: not started
-- Japan, original 2001 release: not started
-- Korea: not started
+- Korea, disc version 1.01: not started
+- Japan, Saigo no Uta, disc version 1.50: not started
+- Japan, original 2001 release, disc version 1.50: not started
+- Japan, trial version (Taikenban), disc version 1.00: not started
 
 ## USA, disc version 2.01
 

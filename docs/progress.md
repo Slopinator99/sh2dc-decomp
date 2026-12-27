@@ -3109,3 +3109,24 @@ Europe 2001: 5,290 of 5,344 main functions. USA 2001: 5,269 of 5,333.
 
 Near matches (not counted): `func_00236880` in the USA differs in registers only (18 instructions). `func_001DF6A0`, `func_00160150`
 and `func_00284970` differ only in the order in which float constants are loaded ("Blocker 1").
+
+## The remaining PS2 releases, first comparison (2026-12-27)
+
+The discs of the last four releases are identified; serials, dates and hashes are in `config/versions.yaml`. All four use
+the same compiler version string as the others (MW MIPS C Compiler 2.4.1.01). `tools/compare_versions.py` now takes any
+version and also searches the Director's Cut and 2001 variants of every function. Estimates, not matches:
+
+| Of the 5,448 main functions of v2.01 | Korea 1.01 | Saigo no Uta 1.50 | Japan 2001 1.50 | Trial 1.00 |
+| --- | --- | --- | --- | --- |
+| same as v2.01 | 5,429 (99.7%) | 5,086 (93.4%) | 4,466 (82.0%) | 4,148 (76.1%) |
+| same as any version we build | 5,439 (99.8%), 99.4% of bytes | 5,377 (98.7%), 93.5% of bytes | 5,343 (98.1%), 97.1% of bytes | 4,854 (89.1%), 80.7% of bytes |
+| overlays on the disc | 60 | 60 | 54 | 17 |
+| overlays equal to one we build, addresses aside | 59 | 32 | 51 | 15 |
+
+Functions that exist only in one of these versions are not counted, and short functions can be found by chance.
+
+- **Korea** is v2.01 with very few changes, so it comes first.
+- **Saigo no Uta** (2002-02-26) has all 60 overlays, including the six that only the later versions have (see *Born From a
+  Wish* above). Its differences are small but in large functions.
+- **Japan 2001** (2001-08-22) lies between USA 1.20 (2001-08-14) and Europe 1.10 (2001-10-01) by date and lacks the same six overlays.
+- **The trial version** (2001-08-11) is the oldest code of all, three days before USA 1.20, and has only 17 overlays.

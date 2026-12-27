@@ -15,16 +15,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DECL = re.compile(r"^nonmatching (func_[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+)")
-# PS2 versions in the README list. MATCHED follows `versions` in main(). PLANNED: title, serial, state (NO_DISC when only
-# public listings name the serial).
+# PS2 versions in the README list. MATCHED follows `versions` in main(). PLANNED: title, serial, state
+# (shares from tools/compare_versions.py).
 MATCHED = [("USA, disc version 2.01", "`SLUS_202.28`"), ("Europe, Director's Cut, disc version 1.02", "`SLES_511.56`")]
-LISTED = " (from public listings, to be confirmed from a disc)"
-NO_DISC = ("Not started: no disc dump to compare with yet. Code it shares with the versions above will count once it is "
-           "proven against this version's own files.")
+def not_started(share, overlays):
+    return (f"Not started. An estimate, not a match: {share} of the functions of version 2.01, and {overlays}, are already the "
+            "same as in a version above. They count once they are proven against this version's own files.")
+
+
 PLANNED = [
-    ("Japan, Saigo no Uta", "SLPM-65098" + LISTED, NO_DISC),
-    ("Japan, original 2001 release", "SLPM-65051" + LISTED, NO_DISC),
-    ("Korea", "SLKA-25001" + LISTED, NO_DISC)]
+    ("Korea, disc version 1.01", "`SLKA_250.01`", not_started("about 99.8%", "59 of its 60 overlays")),
+    ("Japan, Saigo no Uta, disc version 1.50", "`SLPM_650.98`", not_started("about 98%", "32 of its 60 overlays")),
+    ("Japan, original 2001 release, disc version 1.50", "`SLPM_650.51`", not_started("about 98%", "51 of its 54 overlays")),
+    ("Japan, trial version (Taikenban), disc version 1.00", "`SLPM_610.09`",
+     not_started("about 89%", "15 of its 17 overlays"))]
 BUCKET = 0x10000  # report granularity in bytes of address space
 
 
