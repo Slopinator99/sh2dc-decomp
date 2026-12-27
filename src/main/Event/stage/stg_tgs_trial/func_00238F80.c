@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma fast_fptosi on
 /* EvProgBoxWithKey (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
 int func_0011FF20();
@@ -65,7 +66,7 @@ int func_00238F80(void) {
         func_001B6950();
         func_00239710();
         func_001B69D0();
-        if (func_001B5980(0x23, 0x17, 0, 0, 0, 0) != 0) {
+        if (func_001B5980(V2001(0x23, 0x20), 0x17, 0, 0, 0, 0) != 0) {
             D_011377C8 |= 2;
             if ((D_011377C8 >> 5) & 1) {
                 ST(12);
@@ -171,7 +172,7 @@ int func_00238F80(void) {
         func_001B61C0();
         func_001B6950();
         func_001B69D0();
-        if (func_001B5C10(0x35, 0x18) != 0) {
+        if (func_001B5C10(V2001(0x35, 0x32), 0x18) != 0) {
             ST(4);
             D_011377C4 |= 0x800;
         }

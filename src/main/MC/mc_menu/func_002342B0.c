@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,s */
+#include "version.h"
 /* mcGetBlinkAlpha (src/MC/mc_menu.c, beta debug symbols, align) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -14,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-typedef struct { s8 pad[0x2B514]; f32 blink; } McWork;
+typedef struct { s8 pad[V2001(0x2B514, 0x1FB74)]; f32 blink; } McWork;
 extern McWork *D_011F3300;
 
 #pragma fast_fptosi on

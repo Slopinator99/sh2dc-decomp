@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -17,7 +18,7 @@ f32 func_00283FD0(void) {
     if ((D_011377FC >> 17) & 1) {
         return D_003A7EF4;
     }
-    if (((D_01137C60 >> 18) & 1) == 0) {
+    if (((D_01137C60 >> V2001(18, 15)) & 1) == 0) {
         return D_003A7EF0;
     }
     return D_003A7EF8;

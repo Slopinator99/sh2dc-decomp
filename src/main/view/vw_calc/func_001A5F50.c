@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 f32 func_00175220(f32, f32);
 static inline void tr(register void *m) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t0, 0(m)
         lq t1, 0x10(m)
         lq t2, 0x20(m)
@@ -20,7 +21,7 @@ static inline void tr(register void *m) {
         sq t1, 0x10(m)
         sq t2, 0x20(m)
         sq t3, 0x30(m)
-        .set reorder
+        ASM_REORDER
     }
 }
 static inline f32 sq(register f32 x) {

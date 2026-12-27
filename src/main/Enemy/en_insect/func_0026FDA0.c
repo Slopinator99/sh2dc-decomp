@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enINSCtrlMain (src/Enemy/en_ins.c, beta debug symbols) */
 typedef struct {
     __int128 v;
@@ -46,18 +47,18 @@ void func_0026FDA0(Insect *e) {
         d = n->pos;
         s = D_0120E340;
         asm {
-            .set noreorder
+            ASM_NOREORDER
             lq t7, 0(s)
             sq t7, 0(d)
-            .set reorder
+            ASM_REORDER
         }
         d = n->xE0;
         s = D_0120E340;
         asm {
-            .set noreorder
+            ASM_NOREORDER
             lq t7, 0(s)
             sq t7, 0(d)
-            .set reorder
+            ASM_REORDER
         }
         n->x30.v = 0;
         e->sub = n;

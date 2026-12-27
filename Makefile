@@ -111,12 +111,12 @@ pal: link pal-objs
 
 # Europe 2001 (SLES_503.82): not finished; reports how many functions match (needs rom/pal-2001/SLES_503.82). The 2001 code
 # has the hazard nops our compiler emits, so --orig-mfc1 does not apply to it.
-E01_SRCS := $(sort $(PAL_SRCS) $(shell grep -rl -e '^/\* CFLAGS:.* --orig-mfc1' src/main --include='*.c'))
+E01_SRCS := $(sort $(PAL_SRCS) $(shell grep -rl -e '^/\* CFLAGS:.* --orig-mfc1' -e 'asm_mark\.h' src/main --include='*.c'))
 E01_OBJS := $(E01_SRCS:src/%.c=build/pal-2001/src/%.o)
 build/pal-2001/src/%.o: VDEF := -DVERSION_PAL -DVERSION_2001
 build/pal-2001/src/%.o: VDEF_MW := -d VERSION_PAL -d VERSION_2001
 build/pal-2001/src/%.o: V2001 := 1
-build/pal-2001/src/%.o: src/%.c include/version.h
+build/pal-2001/src/%.o: src/%.c include/version.h include/asm_mark.h
 	$(COMPILE)
 
 .PHONY: pal-2001 pal-2001-objs

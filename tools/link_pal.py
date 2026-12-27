@@ -171,7 +171,8 @@ def read(p):
 
 def has_variant(src):
     """whether this version compiles the source again (the Makefile builds the same set)"""
-    return "version.h" in src or VERSION.endswith("2001") and "--orig-mfc1" in src.split("\n", 1)[0]
+    return "version.h" in src or VERSION.endswith("2001") and ("--orig-mfc1" in src.split("\n", 1)[0] or
+                                                               '"asm_mark.h"' in src)
 
 
 def pal_object(o):

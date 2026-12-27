@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -8,10 +9,10 @@ typedef struct En { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE
 static inline s32 f2i(register f32 x) {
     register s32 r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         cvt.w.s x, x
         mfc1 r, x
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }

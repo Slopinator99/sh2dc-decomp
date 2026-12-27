@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -30,10 +31,10 @@ f32 func_00206960(void);
 void func_001EA410(void *, ...);
 void func_001BE010(void);
 void func_001C4030(void *, u16);
-static inline s32 ftoi(register f32 f) { register s32 r; asm { .set noreorder
+static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
  cvt.w.s f, f
  mfc1 r, f
- .set reorder
+ ASM_REORDER
  } return r; }
 f32 func_001BDA80(void)
 {

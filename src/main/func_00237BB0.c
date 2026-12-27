@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* Memory-card save: builds the save image (header, player position, option/game/item data). */
 typedef struct {
     char pad0[0x20];
@@ -34,15 +35,15 @@ void func_00237BB0(void) {
     s = D_003FF780->pos;
     d = D_011F3340;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
     D_011F3340[3] = D_003FF780->x34;
-    func_002984B8(D_011F3350, D_012361E0, 0x94);
+    func_002984B8(D_011F3350, D_012361E0, V2001(0x94, 0x8C));
     func_002984B8(D_011F33E4, D_011377B0, 0x4A0);
-    func_002984B8(D_011F3884, D_01137C60, 0x3C);
+    func_002984B8(D_011F3884, D_01137C60, V2001(0x3C, 0x38));
     func_002984B8(D_011F4D00, D_01180070, 0x60);
     func_002433D0(D_011F38C0);
 }

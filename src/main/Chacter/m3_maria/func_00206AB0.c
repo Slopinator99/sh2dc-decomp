@@ -1,13 +1,14 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32;
 typedef int u128 __attribute__((mode(TI)));
 static inline void copy(register void *s, register void *d) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 typedef struct { s32 p0; u32 unk4; s8 p8[0xC]; s32 unk14; s8 p18[8]; f32 unk20[4]; f32 unk30[4]; s8 p40[0xA0]; f32 unkE0[4]; f32 unkF0[4]; } S;

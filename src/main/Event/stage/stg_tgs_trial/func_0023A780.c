@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma fast_fptosi on
 /* EvProgDoctorMemo1st (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
 int func_0011FF20();
@@ -131,7 +132,7 @@ int func_0023A780(void) {
         func_001B6990();
         func_001B61C0();
         func_001B69D0();
-        if (func_001B5C10(0x23, 0x16) != 0) {
+        if (func_001B5C10(V2001(0x23, 0x20), 0x16) != 0) {
             D_01137720 = 4;
             D_01137718 = 0;
         }

@@ -1,4 +1,5 @@
 /* EnemyNSEFunction (src/Chacter/m3_nse.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -35,7 +36,9 @@ void *func_001445C0(s32);
 void func_00144620(void *, Enemy *);
 void func_001200C0(Enemy *, s32);
 
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 void func_001F07C0(Enemy *arg0) {
     Enemy *e;
     f32 p[4] __attribute__((aligned(16)));

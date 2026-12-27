@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enGetSkeletonMatrix (src/Enemy/en_common.c, beta debug symbols, fill) */
 typedef signed char s8;
 typedef int s32;
@@ -33,7 +34,7 @@ static inline void enZeroMatrix(register void *m) {
 
 static inline void enCopyMatrix(register void *dst, register void *src) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t6, 0(src)
         lq t7, 0x10(src)
         sq t6, 0(dst)
@@ -42,7 +43,7 @@ static inline void enCopyMatrix(register void *dst, register void *src) {
         lq t7, 0x30(src)
         sq t6, 0x20(dst)
         sq t7, 0x30(dst)
-        .set reorder
+        ASM_REORDER
     }
 }
 

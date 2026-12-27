@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* MariaCheckNeckAngle (src/Chacter/m3_maria_sub.c, beta debug symbols) */
 typedef struct {
     char pad000[0x20];
@@ -39,10 +40,10 @@ void func_0020D410(Obj *o) {
             s = D_011C1C50->pos;
             d = t;
             asm {
-                .set noreorder
+                ASM_NOREORDER
                 lq t7, 0(s)
                 sq t7, 0(d)
-                .set reorder
+                ASM_REORDER
             }
             t[1] = D_011C1C50->xA4;
             v[0] = t[0] - o->pos[0];
@@ -51,13 +52,13 @@ void func_0020D410(Obj *o) {
             D_011C1C44 = func_00175220(v[2], v[0]) - o->rot[1];
             p = v;
             asm {
-                .set noreorder
+                ASM_NOREORDER
                 lwc1 h, 0(p)
                 lwc1 f8, 8(p)
                 mula.s h, h
                 madd.s h, f8, f8
                 sqrt.s h, h
-                .set reorder
+                ASM_REORDER
             }
             D_011C1C40 = -func_00175220(h, v[1]);
             D_011C1C40 = WRAP(D_011C1C40);

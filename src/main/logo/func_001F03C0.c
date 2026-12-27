@@ -4,7 +4,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
-typedef struct { s8 p0[0x2B50C]; s8 sel; s8 p2B50D[7]; f32 t; } Mc; extern Mc *D_011F3300; extern u64 *D_0064D810;
+typedef struct { s8 p0[V2001(0x2B50C, 0x1FB6C)]; s8 sel; s8 p2B50D[7]; f32 t; } Mc; extern Mc *D_011F3300; extern u64 *D_0064D810;
 f32 func_00206960(void); void func_001C1830(s32); void func_001C01C0(s32); s32 func_001D1100(s32, u64); void func_00198A60(s32, f32, void *); void func_00176040(u64, s32, s32, s32); void func_001760A0(void); s32 func_00176A10(void); void func_0018EF10(s32);
 static inline void pp(register u64 v) {
     register u64 *p = D_0064D810;

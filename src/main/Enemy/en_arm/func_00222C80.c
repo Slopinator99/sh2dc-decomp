@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enARMCtrlAutomatic (src/Enemy/en_arm.c, beta debug symbols) */
 typedef struct {
     char pad000[0x20];
@@ -55,10 +56,10 @@ void func_00222C80(Arm *e) {
     s = e->sub->pos;
     d = e->xD0;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
     if (e->mode < 2) {
         func_00223F80(e);

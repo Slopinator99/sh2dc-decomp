@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef struct {
     signed char kind; /* 0x0 */
     signed char id;   /* 0x1 */
     signed char pad[2];
 } McJob;
 typedef struct {
-    char pad0[0x2B2B0];
+    char pad0[V2001(0x2B2B0, 0x1F910)];
     McJob job[16];            /* 0x2B2B0 */
     char pad2B2F0[0x8A];
     signed char x2B37A;       /* 0x2B37A: kind of the running job */

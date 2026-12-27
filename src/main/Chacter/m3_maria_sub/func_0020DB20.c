@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* MariaCheckDamage (src/Chacter/m3_maria_sub.c, beta debug symbols) */
 typedef struct {
     char pad000[0x20];
@@ -45,23 +46,23 @@ void func_0020DB20(Obj *o) {
     d = o->xE0;
     s = o->pos;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
     d = o->xF0;
     s = o->rot;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
     func_001250C0(o);
     if (o->x138 || func_0020CAD0() != 0) {
         if (D_011C1C8F == 0 && D_011C1C90 == 0) {
-            if (o->x130 >= 0x1F && o->x130 < 0x2A) {
+            if (o->x130 >= V2001(0x1F, 0x19) && o->x130 < V2001(0x2A, 0x24)) {
                 o->x138 = 0.0f;
             } else {
                 D_011C1C8F = 1;
@@ -71,9 +72,9 @@ void func_0020DB20(Obj *o) {
                     func_0020A220(m, D_011C1900);
                 }
                 func_0020A1A0(&D_011C1A3C, 0x100);
-                (void)(o->x130 >= 0x1F && o->x130 < 0x2A);
+                (void)(o->x130 >= V2001(0x1F, 0x19) && o->x130 < V2001(0x2A, 0x24));
                 if (o->x138) {
-                    if (o->x130 >= 8 && o->x130 < 0x1F) {
+                    if (o->x130 >= 8 && o->x130 < V2001(0x1F, 0x19)) {
                         o->x138 *= 0.1f;
                     }
                     o->x164 -= o->x138;
@@ -87,8 +88,8 @@ void func_0020DB20(Obj *o) {
                     case 0x14:
                     case 0x15:
                     case 0x16:
-                    case 0x32:
-                    case 0x33:
+                    case V2001(0x32, 0x2C):
+                    case V2001(0x33, 0x2D):
                         D_011C1C90 = 1;
                         break;
                     }
@@ -102,7 +103,7 @@ void func_0020DB20(Obj *o) {
         }
     }
     if (o->x138) {
-        if (o->x130 >= 8 && o->x130 < 0x1F) {
+        if (o->x130 >= 8 && o->x130 < V2001(0x1F, 0x19)) {
             o->x138 *= 0.1f;
         }
         o->x164 -= o->x138;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -10,7 +11,7 @@ void func_00157EF0(En *); void func_00146BD0(En *, s32); void func_00146160(En *
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lwc1 r, 0(a)
         lwc1 f8, 0(b)
         lwc1 f9, 8(a)
@@ -20,26 +21,26 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
         mula.s r, r
         madd.s r, f9, f9
         sqrt.s r, r
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }
 static inline void cpv(register f32 *d, register f32 *s) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 static inline void cp3(register f32 *s, register f32 *d) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sd t7, 0(d)
         pcpyud t7, t7, zero
         sw t7, 8(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 void func_00155920(En *dp) {

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* func_00106260 (src/Chacter/m3_ike.c, beta debug symbols, gap) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -36,7 +37,9 @@ s32 func_001445C0(s32);
 void func_00144620(s32, Chara *);
 void func_001200C0(Chara *, s32);
 
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 void func_00106260(Chara *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     f32 rot[4] __attribute__((aligned(16)));

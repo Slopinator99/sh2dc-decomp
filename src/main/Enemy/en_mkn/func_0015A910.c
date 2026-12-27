@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -12,7 +13,7 @@ static inline f32 absf(register f32 x) {
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lwc1 r, 0(a)
         lwc1 f8, 0(b)
         lwc1 f9, 8(a)
@@ -22,7 +23,7 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
         mula.s r, r
         madd.s r, f9, f9
         sqrt.s r, r
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }
@@ -31,9 +32,9 @@ static inline f32 dyf(f32 a, f32 b) {
 }
 static inline u8 m1(En *dp) {
     if (dp->u9 == 3) {
-        return 0x2C;
+        return V2001(0x2C, 0x26);
     }
-    return 0x2D;
+    return V2001(0x2D, 0x27);
 }
 static inline u8 m2(En *dp) {
     if (dp->u9 == 3) {

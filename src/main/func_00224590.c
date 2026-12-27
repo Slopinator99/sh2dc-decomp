@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef struct {
-    char pad0[0x2B2F0];
+    char pad0[V2001(0x2B2F0, 0x1F950)];
     int x2B2F0[2][4];         /* 0x2B2F0 */
     char pad2B310[0x98];
     short x2B3A8[2];          /* 0x2B3A8 */

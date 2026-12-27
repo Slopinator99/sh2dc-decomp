@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* MariaUpdateStatusInitial (src/Chacter/m3_maria_sub.c, beta debug symbols) */
 typedef struct {
     char pad00[0x20];
@@ -31,7 +32,7 @@ void func_0020D6C0(Obj *o) {
     a = D_003FF780->pos;
     b = o->pos;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lwc1 d, 0(a)
         lwc1 f8, 0(b)
         lwc1 f9, 4(a)
@@ -45,7 +46,7 @@ void func_0020D6C0(Obj *o) {
         madda.s f9, f9
         madd.s d, d, d
         sqrt.s d, d
-        .set reorder
+        ASM_REORDER
     }
     D_011C1C58 = d;
     if (D_011C1A3A == 7) {

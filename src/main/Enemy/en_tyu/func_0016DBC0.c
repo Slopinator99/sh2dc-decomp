@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -23,10 +24,10 @@ extern s32 D_0058B334; extern En D_00588F10; void *func_001D8F40(s32, s32, f32 *
 #define F(p, o) (*(f32 *)((s32)(p) + o))
 static inline void cpv(register void *d, register void *s) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 void func_0016DBC0(En *dp) {

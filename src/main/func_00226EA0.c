@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef struct {
-    char pad0[0x2B377];
+    char pad0[V2001(0x2B377, 0x1F9D7)];
     signed char x2B377;       /* 0x2B377 */
     char pad2B378[2];
     signed char x2B37A;       /* 0x2B37A: kind of the running job */

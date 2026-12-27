@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enONICtrlEventChase (src/Enemy/en_oni.c, beta debug symbols) */
 typedef struct {
     float x, y, z, w;
@@ -111,7 +112,7 @@ void func_0020FFB0(Enemy *dp) {
         tpos = func_00145A10(dp);
         mp1 = (float *)&dp->model->pos;
         asm {
-            .set noreorder
+            ASM_NOREORDER
             lwc1 q2, 0(tpos)
             lwc1 f8, 0(mp1)
             lwc1 f9, 8(tpos)
@@ -121,10 +122,10 @@ void func_0020FFB0(Enemy *dp) {
             mula.s q2, q2
             madd.s q2, f9, f9
             sqrt.s q2, q2
-            .set reorder
+            ASM_REORDER
         }
         asm {
-            .set noreorder
+            ASM_NOREORDER
             lwc1 q1, 0(cp)
             lwc1 f9, 8(cp)
             sub.s q1, q1, f8
@@ -132,7 +133,7 @@ void func_0020FFB0(Enemy *dp) {
             mula.s q1, q1
             madd.s q1, f9, f9
             sqrt.s q1, q1
-            .set reorder
+            ASM_REORDER
         }
         d2 = q2;
         d1 = q1;
@@ -174,14 +175,14 @@ void func_0020FFB0(Enemy *dp) {
             }
             break;
         }
-        func_001456D0(dp, 0x37);
+        func_001456D0(dp, V2001(0x37, 0x31));
         func_00147230(dp, func_00213F20());
         if (func_001468A0(dp) == 0) {
             func_001755A0(dp->model->rot, 1500.0f, dp->x40);
             mp = (float *)&dp->model->pos;
             cp2 = D_003744D0[dp->xC1];
             asm {
-                .set noreorder
+                ASM_NOREORDER
                 lwc1 q1, 0(cp2)
                 lwc1 f8, 0(mp)
                 lwc1 f9, 8(cp2)
@@ -191,7 +192,7 @@ void func_0020FFB0(Enemy *dp) {
                 mula.s q1, q1
                 madd.s q1, f9, f9
                 sqrt.s q1, q1
-                .set reorder
+                ASM_REORDER
             }
             d1 = q1;
             if (d1 < 500.0f) {

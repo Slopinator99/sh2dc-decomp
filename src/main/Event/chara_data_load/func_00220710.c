@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 st, id, adr; } Op; typedef struct { s8 x0; s8 p1[3]; s16 h4, h6; Op o[4]; } El; typedef struct { s8 *id; s32 adr, size; } Mm; typedef struct { s8 x0, x1; s16 h2; Mm m[4]; } Mp; extern Mp D_011F2B40[0x25];
+typedef struct { s32 st, id, adr; } Op; typedef struct { s8 x0; s8 p1[3]; s16 h4, h6; Op o[4]; } El; typedef struct { s8 *id; s32 adr, size; } Mm; typedef struct { s8 x0, x1; s16 h2; Mm m[4]; } Mp; extern Mp D_011F2B40[V2001(0x25, 0x23)];
 s32 func_00221B00(Mp *, s32); s32 func_0025D8D0(s32); s32 func_00221750(s32); s32 func_00221840(void); void func_00221C60(s32, s32); void func_00220D00(El *, s32 *, s32 *, s32); s32 func_00221FF0(s32);
 void func_00220710(El *list, s32 *no, s32 *eno, s32 status) {
     El *el;
@@ -12,7 +13,7 @@ void func_00220710(El *list, s32 *no, s32 *eno, s32 status) {
     s32 adr;
 
     el = &list[*no];
-    for (i = 0; i < 0x25; i++) {
+    for (i = 0; i < V2001(0x25, 0x23); i++) {
         if (el->h6 == D_011F2B40[i].h2) {
             if (D_011F2B40[i].m[0]  .id != (s8 *)el->o[0].id) {
                 break;
@@ -30,7 +31,7 @@ void func_00220710(El *list, s32 *no, s32 *eno, s32 status) {
             return;
         }
     }
-    if (i == 0x25) {
+    if (i == V2001(0x25, 0x23)) {
         map = 0;
     } else {
         el->h4 = D_011F2B40[i].h2;

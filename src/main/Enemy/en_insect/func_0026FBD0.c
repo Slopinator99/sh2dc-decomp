@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enWaitAllInsect (src/Enemy/en_insect.c, beta debug symbols) */
 typedef struct {
     char pad000[0x20];
@@ -37,10 +38,10 @@ void func_0026FBD0(void) {
                 s = e->sub->pos;
                 d = D_0120E340;
                 asm {
-                    .set noreorder
+                    ASM_NOREORDER
                     lq t7, 0(s)
                     sq t7, 0(d)
-                    .set reorder
+                    ASM_REORDER
                 }
                 D_0120E338 = found = 1;
                 break;

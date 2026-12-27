@@ -1,3 +1,4 @@
+#include "version.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -20,7 +21,7 @@ extern s32 D_011F3310;
 extern s32 D_011F331C;
 void func_0022AB50(s32 arg0)
 {
-  func_002B2270(*(((s8 *) D_011F3300) + 0x2B37B), 0, arg0, 1);
+  func_002B2270(*(((s8 *) D_011F3300) + V2001(0x2B37B, 0x1F9DB)), 0, arg0, 1);
   D_011F331C = -1;
   D_011F3310 |= 0x10000;
 }

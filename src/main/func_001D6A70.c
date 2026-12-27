@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x3C4FF0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -7,12 +8,12 @@ typedef struct { s32 v; u8 b4; s8 p5[3]; } Pt; extern Pt *D_00369210[]; extern s
 static inline f32 i4f(register s32 i) {
     register f32 r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         qmtc2 i, vf4
         vitof4.x vf4, vf4
         qmfc2 t7, vf4
         mtc1 t7, r
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }

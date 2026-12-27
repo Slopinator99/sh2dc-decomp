@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 extern f32 D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C;
 extern u64 *D_0064D810; extern f32 D_010F6D50[], D_010F6C30;
@@ -40,10 +41,10 @@ static inline f32 fclamp(register f32 v) {
     register f32 lo = 0.0f;
     register f32 hi = 255.0f;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         max.s v, v, lo
         min.s v, v, hi
-        .set reorder
+        ASM_REORDER
     }
     return v;
 }
@@ -51,20 +52,20 @@ static inline f32 fclamp1(register f32 v) {
     register f32 lo = 0.0f;
     register f32 hi = 1.0f;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         max.s v, v, lo
         min.s v, v, hi
-        .set reorder
+        ASM_REORDER
     }
     return v;
 }
 static inline f32 fcl(register f32 v, register f32 lo) {
     register f32 hi = 255.0f;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         max.s v, v, lo
         min.s v, v, hi
-        .set reorder
+        ASM_REORDER
     }
     return v;
 }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* enREDAnimeExec (src/Enemy/en_red.c, beta debug symbols, align) */
 typedef signed char s8;
 typedef short s16;
@@ -41,10 +42,10 @@ static inline s32 ftoi(register f32 x) {
     register s32 r;
 
     asm {
-        .set noreorder
+        ASM_NOREORDER
         cvt.w.s x, x
         mfc1 r, x
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }

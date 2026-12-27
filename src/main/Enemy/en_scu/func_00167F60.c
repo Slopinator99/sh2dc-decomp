@@ -1,4 +1,5 @@
 /* enSCUCtrlAttack (src/Enemy/en_scu.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -455,7 +456,7 @@ void enSCUCtrlAttack(EnLOCAL_DATA *dp) {
         break;
     case 1:
         enMoveAngleToPlayer(dp, enSCUGetAimingSpeed());
-        enAttackCheck(dp, 0x2A);
+        enAttackCheck(dp, V2001(0x2A, 0x24));
         if (dp->anim_n == -1) {
             enFlagResetCritical(dp);
             temp_f20_2 = shRandF();

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --asm-mark */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -20,7 +21,7 @@ static inline f32 fmax_(f32 a, f32 b) { f32 r; asm { max.s r, a, b } return r; }
 #define STEPV(V_, T_, D_) if ((T_) > (V_)) { T_ = fmin_(T_, (V_) + func_00206960() / (D_)); V_ = T_; } else if ((T_) < (V_)) { T_ = fmax_(T_, (V_) - func_00206960() / (D_)); V_ = T_; }
 void func_001B41F0(void) {
     f32 t; f32 fv; En *e; Tb *tb; s32 n; s32 cnt; s32 i; s32 j; s32 k; s32 a; En *list[32]; V4 pos; f32 vol[32][4]; f32 ang[32][4];
-    if (D_01101B84 != 0xF || D_01101B88 == 7 || D_01101B88 == 9 || D_01101B88 == 0xB || D_01101B88 == 0xC || (!D_01137C87 && D_01137744 != 3) || (D_01137744 == 0 && !((D_01137C60 >> 19) & 1))) {
+    if (D_01101B84 != 0xF || D_01101B88 == 7 || D_01101B88 == 9 || D_01101B88 == 0xB || D_01101B88 == 0xC || (!D_01137C87 && D_01137744 != 3) || (D_01137744 == 0 && !((D_01137C60 >> V2001(19, 16)) & 1))) {
         if (D_01137740) {
             func_00287220(0x406, 0, 0, 0);
             for (i = 1; i <= 4; i++) func_002876F0(i, 0, 0, 0);

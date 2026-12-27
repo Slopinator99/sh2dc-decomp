@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* MariaSetHeight (src/Chacter/m3_maria_sub.c, beta debug symbols) */
 typedef struct {
     float v[4];
@@ -34,17 +35,17 @@ void func_0020D110(Obj *o) {
     pa = a;
     ps = o->pos;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(ps)
         sq t7, 0(pa)
-        .set reorder
+        ASM_REORDER
     }
     pb = b;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(pa)
         sq t7, 0(pb)
-        .set reorder
+        ASM_REORDER
     }
     if (D_012361E0 == 0xE) {
         a[1] -= 2100.0f;

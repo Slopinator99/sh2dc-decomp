@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x3C23D0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -32,10 +33,10 @@ void func_0015E870(En *); void func_0015E770(En *); void func_0015E1D0(En *, s32
 static inline f32 itof(register s32 v) {
     register f32 x;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         mtc1 v, x
         cvt.s.w x, x
-        .set reorder
+        ASM_REORDER
     }
     return x;
 }

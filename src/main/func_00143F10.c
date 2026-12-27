@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 /* DATA: 0x2D2E90 */
 typedef struct { f32 x, y, z, w; } V; typedef struct { s16 h0[8]; s16 h10; s8 p12[0xE]; V v20; s8 p30[0x100]; s16 h130; s8 p132[0x32]; f32 f164; } Ch;
@@ -11,7 +12,7 @@ static inline f32 dist(register V *a, register V *b) {
     register f32 r;
 
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lwc1 r, 0(a)
         lwc1 $f8, 0(b)
         lwc1 $f9, 4(a)
@@ -25,7 +26,7 @@ static inline f32 dist(register V *a, register V *b) {
         madda.s $f9, $f9
         madd.s r, r, r
         sqrt.s r, r
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }
@@ -38,7 +39,7 @@ static inline s32 isN(void) {
 static inline s32 isB(void) {
     s32 r = 0;
 
-    if (isA() && ((D_01137C60 >> 18) & 1)) {
+    if (isA() && ((D_01137C60 >> V2001(18, 15)) & 1)) {
         r = 1;
     }
     return r;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x3C2260 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -15,7 +16,7 @@ static inline f32 absf(register f32 x) {
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lwc1 r, 0(a)
         lwc1 f8, 0(b)
         lwc1 f9, 8(a)
@@ -25,7 +26,7 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
         mula.s r, r
         madd.s r, f9, f9
         sqrt.s r, r
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }
@@ -79,7 +80,7 @@ void func_00150B80(En *dp) {
     case 2:
         func_00152510(dp);
         func_00147230(dp, 0.05235988f);
-        func_001456D0(dp, 0x3B);
+        func_001456D0(dp, V2001(0x3B, 0x35));
         if (dp->time != -1) {
             break;
         }
@@ -133,7 +134,7 @@ void func_00150B80(En *dp) {
         break;
     case 6:
         func_00152510(dp);
-        func_001456D0(dp, 0x3A);
+        func_001456D0(dp, V2001(0x3A, 0x34));
         if (dp->time != -1) {
             break;
         }

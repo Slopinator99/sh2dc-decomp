@@ -1,3 +1,4 @@
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -32,7 +33,9 @@ s32 func_001451B0(Enemy *);
 void func_0016DBC0(Enemy *);
 void func_001453F0(Enemy *);
 
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 void func_0016D9C0(Enemy *arg0) {
     Enemy *e;
     register f32 *s;

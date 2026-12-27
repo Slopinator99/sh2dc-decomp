@@ -1,4 +1,5 @@
 /* clCheckColumn2ColumnHit (src/Collision/cl_main.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -39,7 +40,9 @@ typedef struct { s8 pad[0x10]; f32 pos[8]; } Col;
 s32 func_00134AC0(WallHit *, f32 *, s8 *);
 extern HitRec D_004C5EC0[];
 
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 void clCheckColumn2ColumnHit(s8 *arg0, s32 *count, Col *cols, s32 *list) {
     WallHit h __attribute__((aligned(16)));
     register f32 *s;

@@ -17,6 +17,15 @@
 #define V2001(now, then) now
 #endif
 
+/* The inline helpers of the 2001 releases let the assembler add its hazard nops and fold addresses; v2.01 turned that off. */
+#ifdef VERSION_2001
+#define ASM_NOREORDER
+#define ASM_REORDER
+#else
+#define ASM_NOREORDER .set noreorder
+#define ASM_REORDER .set reorder
+#endif
+
 /* PAL draws 512 lines instead of 448: heights around the screen centre (2048) grow by 8/7. */
 #define PAL_Y(y) (((y) - 0x800) * 8 / 7 + 0x800)
 

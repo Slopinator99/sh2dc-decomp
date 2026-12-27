@@ -1,13 +1,14 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
 static inline void cpv(register void *d, register void *s) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 typedef union { u128 q; f32 f[4]; } V; typedef struct { s16 idx; s16 p2[3]; f32 w, h; u16 spr; s8 p12[0xE]; V v20, v30, v40; s32 p50; s32 unk54, unk58; } O;

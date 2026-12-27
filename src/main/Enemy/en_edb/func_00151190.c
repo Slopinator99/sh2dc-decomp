@@ -1,4 +1,5 @@
 /* enEDBCheckArriveCorner (src/Enemy/en_edb.c, beta debug symbols, gap) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -24,7 +25,9 @@ typedef struct {
 } Enemy;
 extern f32 D_002D2F50[][4];
 
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 s32 enEDBCheckArriveCorner(Enemy *arg0) {
     u32 i;
     register f32 *a;

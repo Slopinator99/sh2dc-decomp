@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
@@ -12,13 +13,13 @@ extern S *D_003FF780; extern S D_003FFC64; extern s8 D_003FFCB6; S *func_0012696
 static inline f32 vxz(register f32 *a) {
     register f32 r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lwc1 r, 0(a)
         lwc1 f8, 8(a)
         mula.s r, r
         madd.s r, f8, f8
         sqrt.s r, r
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }

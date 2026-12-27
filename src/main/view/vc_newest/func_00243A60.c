@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* vcRetCirRadiusReduction (src/view/vc_newest.c, beta debug symbols) */
 typedef struct {
     char pad00[0x48];
@@ -38,7 +39,7 @@ float func_00243A60(VcWork *vc) {
     a = vc->pos;
     b = vc->tgt;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lwc1 r, 0(a)
         lwc1 f8, 0(b)
         lwc1 f9, 8(a)
@@ -48,7 +49,7 @@ float func_00243A60(VcWork *vc) {
         mula.s r, r
         madd.s r, f9, f9
         sqrt.s r, r
-        .set reorder
+        ASM_REORDER
     }
     r = r / 2.0f;
     ang = func_00175220(vc->tgt[2] - vc->pos[2], vc->tgt[0] - vc->pos[0]);
@@ -56,12 +57,12 @@ float func_00243A60(VcWork *vc) {
     x = r * func_00175440(ang) + k * func_00175440(vc->ang);
     z = r * func_001754F0(ang) + k * func_001754F0(vc->ang);
     asm {
-        .set noreorder
+        ASM_NOREORDER
         mula.s x, x
         madd.s d, z, z
         sqrt.s d, d
         nop
-        .set reorder
+        ASM_REORDER
     }
     {
         float q = fabsf(func_001751B0(vc->ang - ang) / 3.1415927f);

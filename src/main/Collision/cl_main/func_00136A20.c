@@ -1,4 +1,5 @@
 /* clCheckHitWallCollision (src/Collision/cl_main.c, beta debug symbols, fill) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -39,7 +40,9 @@ typedef struct { s8 b[0x50]; } Wall;
 void func_00137830(WallHit *, Wall *, s8 *);
 extern HitRec D_004C5EC0[];
 
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 void clCheckHitWallCollision(s8 *arg0, s32 *count, Wall *walls, s32 *list) {
     WallHit h __attribute__((aligned(16)));
     register f32 *s;

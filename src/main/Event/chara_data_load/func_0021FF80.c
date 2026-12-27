@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* CharaDataLoadExecItem (src/Event/chara_data_load.c, beta debug symbols) */
 typedef struct {
     signed char ctgry;  /* 0x00 */
@@ -29,7 +30,7 @@ void func_0021FF80(CharaItem *it) {
     int size;
 
     k = func_002220F0(it->kind);
-    if (k == 37) {
+    if (k == V2001(37, 35)) {
         k = func_00221FF0(0);
         D_011F2B40[k].ctgry = it->ctgry;
         D_011F2B40[k].x1 = 0;

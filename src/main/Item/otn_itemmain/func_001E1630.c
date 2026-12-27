@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* examine_file_load (src/Item/otn_itemmain.c, beta debug symbols, gap) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -41,46 +42,46 @@ void func_001E1630(void) {
     temp_s0 = (func_0025D8D0(&D_003D26E0) + 0x7FF) & ~0x7FF;
     D_011444C0 = (s32)(func_001EC130() + temp_s0);
     switch (D_01180C92) {
-    case 0x32:
+    case V2001(0x32, 0x2F):
         { s32 b = D_011444C0; func_0025D940(&D_003D3650, b); }
         return;
-    case 0x33:
+    case V2001(0x33, 0x30):
         { s32 b = D_011444C0; func_0025D940(&D_003D3630, b); }
         return;
-    case 0x34:
+    case V2001(0x34, 0x31):
         { s32 b = D_011444C0; func_0025D940(&D_003D3640, b); }
         return;
-    case 0x1C:
+    case V2001(0x1C, 0x19):
         { s32 b = D_011444C0; func_0025D940(&D_003D3660, b); }
         return;
-    case 0x3B:
+    case V2001(0x3B, 0x38):
         { s32 b = D_011444C0; func_0025D940(&D_003D3698, b); }
         return;
-    case 0x3C:
+    case V2001(0x3C, 0x39):
         { s32 b = D_011444C0; func_0025D940(&D_003D36A0, b); }
         return;
-    case 0x3D:
+    case V2001(0x3D, 0x3A):
         { s32 b = D_011444C0; func_0025D940(&D_003D3690, b); }
         return;
-    case 0x1A:
+    case V2001(0x1A, 0x17):
         { s32 b = D_011444C0; func_0025D940(&D_003D3668, b); }
         return;
-    case 0x20:
+    case V2001(0x20, 0x1D):
         { s32 b = D_011444C0; func_0025D940(&D_003D3670, b); }
         return;
-    case 0x24:
+    case V2001(0x24, 0x21):
         { s32 b = D_011444C0; func_0025D940(&D_003D3678, b); }
         return;
-    case 0x29:
+    case V2001(0x29, 0x26):
         { s32 b = D_011444C0; func_0025D940(&D_003D3680, b); }
         return;
-    case 0x39:
+    case V2001(0x39, 0x36):
         { s32 b = D_011444C0; func_0025D940(&D_003D36A8, b); }
         return;
-    case 0x38:
+    case V2001(0x38, 0x35):
         { s32 b = D_011444C0; func_0025D940(&D_003D36B0, b); }
         return;
-    case 0x14:
+    case V2001(0x14, 0x11):
         { s32 b = D_011444C0; func_0025D940(&D_003D3688, b); }
         return;
     }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma global_optimizer off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -10,10 +11,10 @@ s32 func_00145DC0(void);
 static inline f32 i2f(register s32 i) {
     register f32 x;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         mtc1 i, x
         cvt.s.w x, x
-        .set reorder
+        ASM_REORDER
     }
     return x;
 }
@@ -24,7 +25,7 @@ s32 func_001451B0(En *dp) {
         dp->u7 = 0;
         return 0;
     }
-    if ((bi->f60 & 0x40) || bi->k == 0x2B || (bi->k >= 0x1F && bi->k <= 0x28 && !(bi->f60 & 4)) || (dp->u0 == 1 && bi->k == 0x2A) || (dp->u0 == 3 && bi->k == 0x39)) {
+    if ((bi->f60 & 0x40) || bi->k == V2001(0x2B, 0x25) || (bi->k >= V2001(0x1F, 0x19) && bi->k <= V2001(0x28, 0x22) && !(bi->f60 & 4)) || (dp->u0 == 1 && bi->k == V2001(0x2A, 0x24)) || (dp->u0 == 3 && bi->k == V2001(0x39, 0x33))) {
         bi->f28 = 0.0f;
         bi->f2C = 0.0f;
         return 0;

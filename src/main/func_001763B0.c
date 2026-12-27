@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma opt_common_subs off
 #pragma opt_propagation off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
@@ -11,7 +12,9 @@ extern u64 *D_0064D810;
 extern u64 *D_0064D820;
 extern u64 D_0064D828;
 void func_00176920(void);
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 void func_001763B0(void) {
     u64 *t;
     u32 n;

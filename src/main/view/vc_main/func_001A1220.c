@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32;
 typedef int u128 __attribute__((mode(TI)));
@@ -9,10 +10,10 @@ s32 func_001BAAB0(s32); f32 func_00206960(void);
 static inline f32 fabs1(register f32 x) { asm { abs.s x, x } return x; }
 static inline f32 clp(register f32 v, register f32 lo, register f32 hi) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         max.s v, v, lo
         min.s v, v, hi
-        .set reorder
+        ASM_REORDER
     }
     return v;
 }

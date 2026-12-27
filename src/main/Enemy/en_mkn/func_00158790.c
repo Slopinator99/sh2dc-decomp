@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* DATA: 0x2D37B8 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -13,10 +14,10 @@ s32 func_001451B0(En *); void func_00145540(En *, f32, f32, f32, f32); void func
 static inline s32 ftoi(register f32 x) {
     register s32 r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         cvt.w.s x, x
         mfc1 r, x
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }
@@ -60,7 +61,7 @@ void func_00158790(En *dp) {
         }
         return;
     case 4:
-        { u16 k; if (dp->u9 == 3) { k = 0x2C; } else { k = 0x2D; } func_001456D0(dp, k); }
+        { u16 k; if (dp->u9 == 3) { k = V2001(0x2C, 0x26); } else { k = V2001(0x2D, 0x27); } func_001456D0(dp, k); }
         func_00147230(dp, 0.017453292f);
         if (dp->time == -1) {
             { f32 fb = 800.0f; f32 fa = 150.0f; f32 fc = 750.0f; f32 fd = 750.0f; func_00145540(dp, fa, fb, fc, fd); }

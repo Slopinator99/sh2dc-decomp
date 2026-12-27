@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -23,7 +24,9 @@ void func_00175720(s32);
 void func_0013E6F0(V4 *, V4 *);
 u16 func_0013D4F0(V4 *, V4 *, f32, f32, s8 *, f32 *);
 void func_0013D9F0(Ef *);
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 s32 func_0013D390(Ef *ef, s16 type, V4 *pos, V4 *dir, V4 *c) {
     F1 tmp = D_002D2C18;
     s32 i;

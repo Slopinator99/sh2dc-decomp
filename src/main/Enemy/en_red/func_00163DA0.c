@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x3C2430 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -13,7 +14,7 @@ s32 func_00164550(En *); void func_00164CB0(En *, s32); void func_00164D50(En *,
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lwc1 r, 0(a)
         lwc1 f8, 0(b)
         lwc1 f9, 8(a)
@@ -23,7 +24,7 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
         mula.s r, r
         madd.s r, f9, f9
         sqrt.s r, r
-        .set reorder
+        ASM_REORDER
     }
     return r;
 }
@@ -74,7 +75,7 @@ void func_00163DA0(En *dp) {
         func_00146C30(dp);
         func_00147230(dp, func_00165210());
         func_00165120(dp);
-        func_001456D0(dp, 0x32);
+        func_001456D0(dp, V2001(0x32, 0x2C));
         if (dp->time == -1) {
             if (target[2] > -100000.0f && dp->dist < 1500.0f) {
                 func_00164CB0(dp, 4);
@@ -90,7 +91,7 @@ void func_00163DA0(En *dp) {
         func_00146C30(dp);
         func_00147230(dp, func_00165210());
         func_00165120(dp);
-        func_001456D0(dp, 0x33);
+        func_001456D0(dp, V2001(0x33, 0x2D));
         if (dp->time == -1) {
             if (target[2] > -99400.0f && dp->dist < 1500.0f) {
                 func_00164D50(dp, 4);

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* mcJobSaveIconSys (src/MC/mc.c, beta debug symbols) */
 typedef struct {
-    char pad0[0x2B37A];
+    char pad0[V2001(0x2B37A, 0x1F9DA)];
     signed char job;          /* 0x2B37A */
     char pad2B37B;
     signed char step;         /* 0x2B37C */

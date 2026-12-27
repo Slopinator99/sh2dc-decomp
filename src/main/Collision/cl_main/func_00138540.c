@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* clSetOneBattleResult (src/Collision/cl_main.c, beta debug symbols, align) */
 typedef unsigned short u16;
 typedef int s32;
@@ -48,10 +49,10 @@ extern s32 D_004C34F0; /* entries used in D_004C14B0 */
 /* 16-byte copy through t7, as in clSetThrustBattleResult (func_00138990). */
 static inline void copyVec(register Vec *src, register Vec *dst) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(src)
         sq t7, 0(dst)
-        .set reorder
+        ASM_REORDER
     }
 }
 

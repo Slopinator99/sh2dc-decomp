@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -22,7 +23,7 @@ f32 func_00169FA0(s8 *dp) {
     F5 t __attribute__((aligned(16))) = D_002D4460;
     s32 i = func_00144AD0(&t);
 
-    if ((func_001BAAB0(0) != 0 && dp[4] != 0x40) || M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), s32 *, 0x100) == 6) {
+    if ((func_001BAAB0(0) != 0 && dp[4] != V2001(0x40, 0x20)) || M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), s32 *, 0x100) == 6) {
         return 1.0f;
     }
     if (i < 3 && func_00145DF0()) {

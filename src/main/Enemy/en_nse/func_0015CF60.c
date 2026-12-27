@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #pragma global_optimizer off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -44,9 +45,9 @@ void func_0015CF60(En *dp) {
         break;
     case 1:
         if (*(s16 *)&dp->scp->p0[0x10] == 0x207) {
-            func_001456D0(dp, dp->u9 == 3 ? 0x2E : 0x2F);
+            func_001456D0(dp, dp->u9 == 3 ? V2001(0x2E, 0x28) : V2001(0x2F, 0x29));
         } else {
-            func_001456D0(dp, dp->u9 == 3 ? 0x30 : 0x31);
+            func_001456D0(dp, dp->u9 == 3 ? V2001(0x30, 0x2A) : V2001(0x31, 0x2B));
         }
         if (func_00144AD0() >= 3 || dp->u9 == 3) {
             func_00147230(dp, func_0015E6F0());

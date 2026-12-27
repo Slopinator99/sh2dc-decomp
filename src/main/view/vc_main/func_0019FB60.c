@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* RODATA: 0x3C36F0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -9,41 +10,41 @@ extern u8 D_01236268, D_003FF7F1; extern Ev *D_01101800; extern f32 D_0120D8F0[]
 void func_001A06D0(f32 *, W *); void func_0019FD20(f32 *, f32 *, W *, u8, u8); void func_0019FFF0(f32 *, f32 *, f32, W *, f32 *, u8);
 static inline void cpv(register f32 *s, register f32 *d) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 static inline void subv(register f32 *b, register f32 *a, register f32 *d) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lqc2 vf4, 0(a)
         lqc2 vf5, 0(b)
         vsub.xyz vf4, vf4, vf5
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 static inline void mulv(register f32 k, register f32 *a, register f32 *d) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         mfc1 t7, k
         lqc2 vf4, 0(a)
         qmtc2.ni t7, vf5
         vmulx.xyz vf4, vf4, vf5x
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 static inline void addv(register f32 *b, register f32 *a, register f32 *d) {
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lqc2 vf4, 0(a)
         lqc2 vf5, 0(b)
         vadd.xyz vf4, vf4, vf5
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 void func_0019FB60(W *w, u8 type, u8 area, f32 far, f32 self) {

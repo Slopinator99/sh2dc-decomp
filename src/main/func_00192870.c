@@ -1,17 +1,18 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "version.h"
 typedef float f32; typedef double f64; typedef int s32; typedef short s16; typedef signed char s8; typedef struct { s16 h0, h1; s8 b4, b5; s16 h3, h4[4]; } Hd;
 typedef struct { void *x0; s16 x4; s16 x6; s8 x8; s8 x9; s16 xA; s16 xC; s16 xE; f32 q10[4]; f32 q20[4]; f32 q30[2]; f32 f38; f32 f3C; s8 p40[0x40]; Hd *x80; } S; f64 func_002A4470(f64);
 static inline void cpv(register f32 *d, register f32 *s) { asm {
-.set noreorder
+ASM_NOREORDER
 lq t7, 0(s)
 sq t7, 0(d)
-.set reorder
+ASM_REORDER
 } }
 static inline void cpw(register f32 *s, register f32 *d) { asm {
-.set noreorder
+ASM_NOREORDER
 lq t7, 0(s)
 sq t7, 0(d)
-.set reorder
+ASM_REORDER
 } }
 
 static double tu_context(double a, double b) { return a + b; }

@@ -1,4 +1,5 @@
 /* GameMoveDistanceCountUp (src/Chacter/player_result.c, beta debug symbols, align) */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -23,7 +24,9 @@ typedef struct {
 extern f32 D_012361FC;
 extern f32 D_012361F8;
 
+#ifndef VERSION_2001
 #pragma peephole off
+#endif
 void GameMoveDistanceCountUp(Chara *c, s32 type) {
     register f32 *a;
     register f32 *b;

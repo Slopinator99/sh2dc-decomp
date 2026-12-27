@@ -11,15 +11,15 @@ typedef struct { Img *x0; s16 x4, x6, x8, xA, xC, xE; } Tb;
 typedef struct { u16 *x0; s16 x4, x6, x8, xA; f32 xC, x10; Ent e[16]; Tb t[16]; } Sub;
 extern Sub D_0120E160; extern u16 D_0116907E; extern s16 D_01169080; extern s32 D_0116A56C;
 u16 *func_001C3FE0(u16 *, u16); s32 func_001C0280(u16 *, s32, s32, s32, s32); void func_001BE010(void); void func_001BE0B0(s32, s32, s32); s32 func_00195B70(void); void func_00176530(u16); void func_00176580(void *, s16, s16, s16, s16, s16, s16, s16); void func_00176820(void); void func_00176040(u64, s32, s32, u16); void func_001760A0(void); void func_001761E0(u64, s32);
-static inline s32 ftoi(register f32 f) { register s32 r; asm { .set noreorder
+static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
  cvt.w.s f, f
  mfc1 r, f
- .set reorder
+ ASM_REORDER
  } return r; }
-static inline u64 pk3(register s32 z, register s32 x, register s32 y) { register u64 r; asm { .set noreorder
+static inline u64 pk3(register s32 z, register s32 x, register s32 y) { register u64 r; asm { ASM_NOREORDER
  pextlh r, y, x
  pextlw r, z, r
- .set reorder
+ ASM_REORDER
  } return r; }
 #define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #define PK0 { PkU *p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = 0; }

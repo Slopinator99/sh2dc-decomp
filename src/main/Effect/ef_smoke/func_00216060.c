@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* InitEffectObjectSmoke (src/Effect/ef_smoke.c, beta debug symbols) */
 typedef struct {
     __int128 v;
@@ -28,10 +29,10 @@ int func_00216060(Smoke *o, short id, float *pos, int dir) {
     d = o->pos;
     s = pos;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
     if ((unsigned char)dir == 0) {
         o->pos[0] += 125.0f;
