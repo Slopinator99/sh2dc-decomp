@@ -26,7 +26,7 @@ asm void func_001EA7E0(void) {
     paddub $s0, $zero, $zero
     .word 0x10000012 /* b .L001EA868 */
     nop
-#if defined(VERSION_2001) && defined(VERSION_PAL)
+#if (defined(VERSION_2001) && defined(VERSION_PAL)) || defined(VERSION_KR)
     sll $a2, $s0, 1
     addu $v0, $a2, $s0
     sll $a1, $v0, 1
@@ -36,14 +36,14 @@ asm void func_001EA7E0(void) {
     sll $a2, $v0, 1
 #endif
     la $v0, D_0036E854
-#if defined(VERSION_2001) && defined(VERSION_PAL)
+#if (defined(VERSION_2001) && defined(VERSION_PAL)) || defined(VERSION_KR)
     addu $v0, $v0, $a1
 #else
     addu $v0, $v0, $a2
 #endif
     lh $v1, 0x0($v0)
     la $v0, D_0036E850
-#if defined(VERSION_2001) && defined(VERSION_PAL)
+#if (defined(VERSION_2001) && defined(VERSION_PAL)) || defined(VERSION_KR)
     addu $v0, $v0, $a1
 #else
     addu $v0, $v0, $a2
@@ -51,7 +51,7 @@ asm void func_001EA7E0(void) {
     lh $v0, 0x0($v0)
     subu $v1, $v1, $v0
     la $v0, D_011811F0
-#if defined(VERSION_2001) && defined(VERSION_PAL)
+#if (defined(VERSION_2001) && defined(VERSION_PAL)) || defined(VERSION_KR)
     addu $v0, $v0, $a2
 #else
     addu $v0, $v0, $a3

@@ -1,4 +1,5 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 extern char D_0036E820[];
 extern char D_0036EB70[];
 extern char D_0036EB72[];
@@ -25,6 +26,20 @@ asm void func_001EAB40(void) {
     paddub $s0, $zero, $zero
     .word 0x10000012 /* b .L001EABC8 */
     nop
+#ifdef VERSION_KR
+    sll $a2, $s0, 1
+    addu $v0, $a2, $s0
+    sll $a1, $v0, 1
+    la $v0, D_0036EB74
+    addu $v0, $v0, $a1
+    lh $v1, 0x0($v0)
+    la $v0, D_0036EB70
+    addu $v0, $v0, $a1
+    lh $v0, 0x0($v0)
+    subu $v1, $v1, $v0
+    la $v0, D_011811D0
+    addu $v0, $v0, $a2
+#else
     sll $a3, $s0, 1
     addu $v0, $a3, $s0
     sll $a2, $v0, 1
@@ -37,6 +52,7 @@ asm void func_001EAB40(void) {
     subu $v1, $v1, $v0
     la $v0, D_011811D0
     addu $v0, $v0, $a3
+#endif
     sh $v1, 0x0($v0)
     addiu $s0, $s0, 0x1
     slti $v0, $s0, 0xC

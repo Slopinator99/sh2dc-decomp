@@ -7,7 +7,8 @@ Written 2026-11-15. A summary for whoever takes the project over. The detailed s
 
 An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2**. The target is the NTSC-U release
 (`SLUS_202.28`, v2.01). The PAL Director's Cut (`SLES_511.56`) builds from the same source and matches too.
-Since 2026-12-26 the scope is every PS2 release. Korea, Saigo no Uta and Japan 2001 are identified but not built yet
+Since 2026-12-26 the scope is every PS2 release. The Korean release (`SLKA_250.01`, `make ntsc-k`) matches since 2026-12-28:
+5,448 of 5,448 main and 659 of 659 overlay functions. Saigo no Uta and Japan 2001 are identified but not built yet
 (`config/versions.yaml`, end of `docs/progress.md`).
 The 2001 releases are in progress: Europe (`SLES_503.82`, `make pal-2001`) 5,290 of 5,344 main and 582 of 602 overlay
 functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,269 of 5,333 and 579 of 602. Both: end of `docs/progress.md`.
@@ -28,7 +29,7 @@ functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,269 of 5,333 and
   publish anything (source or a port) before doing it.
 - Don't guess facts like hashes, serials, addresses or compiler flags. Take them from the discs or from tool output.
 
-## Current status (updated 2026-12-26)
+## Current status (updated 2026-12-28)
 
 | | Matched | Share |
 |---|---:|---:|
@@ -40,6 +41,8 @@ functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,269 of 5,333 and
 | PAL Director's Cut, main code bytes | 1,819,952 / 1,819,952 | 100% |
 | PAL Director's Cut, overlay functions | 719 / 719 | 100% |
 | PAL Director's Cut, overlay code bytes | 320,336 / 320,336 | 100% |
+| Korea, main functions | 5,448 / 5,448 | 100% |
+| Korea, overlay functions | 659 / 659 | 100% |
 
 This is matching only. Over the shared source, 5,425 of 6,166 functions (87.98%) and 88.65% of the code bytes are real C,
 3,391 of 5,448 main functions have an original name, and data is not proven for any version.

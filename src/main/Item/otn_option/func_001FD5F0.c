@@ -1,4 +1,6 @@
 /* CFLAGS: -O2,p --tu-context */
+/* KR CFLAGS: -O2,p */
+#include "version.h"
 /* */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810;
@@ -17,7 +19,9 @@ static inline void PK(u64 x) {
 extern s16 D_011C17B8, D_011C17B2; extern u8 D_011C17CC, D_011C17B1, D_012361E5; extern f32 D_011C17B4;
 s32 func_001F0F30(void); s32 func_001D1160(s32, s32); s32 func_001D1100(s32, u64); void func_00198A60(f32, s32, s32); s32 func_001FB8D0(f32, f32, f32, f32);
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
+#ifndef VERSION_KR
 static f64 tu_context(f64 a, f64 b) { return a + b; }
+#endif
 void func_001FD5F0(void) {
     s32 i;
     u64 c;

@@ -1,0 +1,5 @@
+# written by tools/map_overlays.py ntsc-k
+# overlay, first NTSC-U v2.01 data address, bytes the data from there on moved (on top of the load address)
+gx_xmy 0x01F26600 0x80
+gx_xmy 0x01F26914 0x10
+gx_xmy 0x01F27280 -0x10

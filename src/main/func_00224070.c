@@ -1551,8 +1551,8 @@ void func_0022CE90(void) {
             func_002241B0();
         } else {
             D_011F3310.fd = D_011F3300->res;
-            D_00376F50[V2001(0xEB, 0xE5)] = 0x4F;
-            D_00376F50[V2001(0xED, 0xE7)] = 0x4F;
+            D_00376F50[KR(V2001(0xEB, 0xE5), 0xE5)] = 0x4F;
+            D_00376F50[KR(V2001(0xED, 0xE7), 0xE7)] = 0x4F;
             func_002B2720(D_011F3310.fd, D_00376F50, 0x3C4);
         }
         break;

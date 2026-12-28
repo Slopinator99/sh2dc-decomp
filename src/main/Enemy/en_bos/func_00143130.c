@@ -32,7 +32,7 @@ void func_00143130(s8 *dp) {
         if (dp[3] == 1) {
             if (func_00146C30(dp) <= 0) {
                 D_011377EC |= 0x10000000;
-#if defined(VERSION_PAL) && !defined(VERSION_2001)
+#if (defined(VERSION_PAL) && !defined(VERSION_2001)) || defined(VERSION_KR)
                 D_011377FC |= 0x20000;
 #endif
             }

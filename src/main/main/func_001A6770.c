@@ -62,7 +62,7 @@ void func_001A6770(void) {
         }
 #endif
         if ((func_001D10A0(0, 8) != 0) && (func_001D10A0(0, 4) != 0) && (func_001D10A0(0, 0x10000) != 0) && (func_001D10A0(0, 0x20000) != 0)
-#if defined(VERSION_PAL) && !defined(VERSION_2001)
+#if (defined(VERSION_PAL) && !defined(VERSION_2001)) || defined(VERSION_KR)
             && (func_001D10A0(0, 0x40000) != 0) && (func_001D10A0(0, 0x80000) != 0)
 #endif
            ) {

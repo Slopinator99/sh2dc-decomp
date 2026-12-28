@@ -34,7 +34,8 @@ VERSION = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in L.VERSIONS else "p
 OLD = VERSION != "pal-dc"
 if OLD:
     L.select(VERSION)
-DEFINES = [d for d, on in (("VERSION_PAL", VERSION.startswith("pal")), ("VERSION_2001", OLD)) if on]
+DEFINES = [d for d, on in (("VERSION_PAL", VERSION.startswith("pal")), ("VERSION_2001", VERSION.endswith("2001")),
+                              ("VERSION_KR", VERSION == "ntsc-k")) if on]
 US, PAL = ROOT / "build/ntsc-u/overlays", ROOT / f"build/{VERSION}/overlays"
 HEADER = 0x40
 move_main = L.Shifts(L.CFG / "shifts.txt")
@@ -61,13 +62,13 @@ def local_shifts():
 
 
 def local_functions():
-    """overlay -> [(address, size, NTSC-U address or None)]"""
+    """overlay -> [(address, size, NTSC-U address, or None if v2.01 lacks it, or the name if the Director's Cut has it)]"""
     r = {}
     if OLD:
         for l in (L.CFG / "overlay_functions.txt").read_text().splitlines():
             if l[:1] == "g":
                 n, a, size, us = l.split()[:4]
-                r.setdefault(n, []).append((int(a, 0), int(size, 0), None if us == "-" else int(us, 0)))
+                r.setdefault(n, []).append((int(a, 0), int(size, 0), None if us == "-" else us if us[0] == "f" else int(us, 0)))
     return r
 
 
@@ -90,7 +91,7 @@ class Overlay:
         self.end = self.base + len(self.us) + self.bss
         self.out.mkdir(parents=True, exist_ok=True)
         self.functions = FUNCTIONS.get(name, [])
-        self.exact = {us: a for a, _, us in self.functions if us}
+        self.exact = {us: a for a, _, us in self.functions if isinstance(us, int)}
         self.first = sorted(self.exact)
 
     def move(self, a):
@@ -151,7 +152,7 @@ class Overlay:
             if "VERSION_PAL" in DEFINES:
                 flag = (m := re.search(r"^/\* PAL CFLAGS: (.*?) \*/", t, re.M)) and m.group(1) or flag
             t = "".join(f"#define {d} 1\n" for d in DEFINES) + t
-        if OLD:
+        if VERSION.endswith("2001"):
             flag = " ".join(w for w in flag.split() if w != "--orig-mfc1")
         with tempfile.TemporaryDirectory(dir=self.out) as d:
             built = P.compile_src(t, flag, Path(d))
@@ -202,9 +203,10 @@ class Overlay:
                 return {}, [], []
             new_at = {int(x[0], 16): x[3] for x in keep}
         place = [(int(a, 16), sub, self.object(o)) for a, sub, o in entries]
-        extra = []  # functions only the Director's Cut has: func_PAL_<address>.c
-        for c in sorted((ROOT / "src/overlays" / self.name).glob("func_PAL_*.c")):
-            extra.append((int(c.stem[-8:], 16), self.object(c)))
+        # functions v2.01 lacks: func_PAL_<Director's Cut address>.c; the function list gives their address in another version
+        src = ROOT / "src/overlays" / self.name
+        extra = [(a, self.object(src / f"{n}.c")) for a, _, n in self.functions if isinstance(n, str)] if OLD else \
+                [(int(c.stem[-8:], 16), self.object(c)) for c in sorted(src.glob("func_PAL_*.c"))]
         objs = [o for _, o in extra] + list(dict.fromkeys(o for _, _, o in place))
         new = {o: n for (_, _, o), (_, _, n) in zip(entries, place)}
         und = {p[1] for l in L.run([f"{L.BIN}-nm", *objs]).splitlines() if len(p := l.split()) == 2 and p[0] == "U"}
@@ -249,7 +251,7 @@ class Overlay:
     def check_old(self):
         code = self.link()[0]
         report, good = [], []
-        source = lambda us: ROOT / f"src/overlays/{self.name}/func_{us:08X}.c"
+        source = lambda us: ROOT / f"src/overlays/{self.name}/{us if isinstance(us, str) else f'func_{us:08X}'}.c"
         for a, size, us in self.functions:
             want = self.pal[a - self.pbase:a - self.pbase + size]
             have = [code.get(k) for k in range(a, a + size)]
@@ -259,7 +261,7 @@ class Overlay:
                 good.append((size, source(us).exists() and L.is_asm(source(us))))
             else:
                 n = sum(have[k:k + 4] != list(want[k:k + 4]) for k in range(0, size, 4))
-                report.append(f"{self.name} {us:08X} {n} of {size // 4} words")
+                report.append(f"{self.name} {source(us).stem[-8:]} {n} of {size // 4} words")
         asm = [n for n, is_asm in good if is_asm]
         return (len(good), len(self.functions), report, sum(n for n, _ in good), sum(f[1] for f in self.functions), len(asm),
                 sum(asm), len(self.pal) - HEADER - self.ptext)

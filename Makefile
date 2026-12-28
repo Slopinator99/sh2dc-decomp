@@ -79,6 +79,7 @@ else \
   opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
   if [ -n "$(V2001)" ]; then opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//'); fi; \
   if [ -n "$(findstring VERSION_PAL,$(VDEF))" ]; then pal=$$(sed -n 's|^/\* PAL CFLAGS: \(.*\) \*/.*|\1|p' $< | head -1); opt=$${pal:-$$opt}; fi; \
+  if [ -n "$(findstring VERSION_KR,$(VDEF))" ]; then pal=$$(sed -n 's|^/\* KR CFLAGS: \(.*\) \*/.*|\1|p' $< | head -1); opt=$${pal:-$$opt}; fi; \
   cc="$(MWCC)"; case " $$opt " in *" --mwcc233 "*) cc="$(MWCC233)"; opt=$$(echo " $$opt " | sed 's/ --mwcc233 / /;s/^ *//;s/ *$$//');; esac; \
   post=; case " $$opt " in *" --orig-mfc1 "*) post="--mfc1"; opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//');; esac; \
   case " $$opt " in *" --asm-mark "*) post="$$post --mark"; opt=$$(echo " $$opt " | sed 's/ --asm-mark / /;s/^ *//;s/ *$$//');; esac; \
@@ -127,6 +128,19 @@ build/ntsc-u-2001/src/%.o: VDEF_MW := -d VERSION_2001
 build/ntsc-u-2001/src/%.o: V2001 := 1
 build/ntsc-u-2001/src/%.o: src/%.c include/version.h include/asm_mark.h
 	$(COMPILE)
+
+# The Korean release (SLKA_250.01, VER 1.01): v2.01 with a few changes and its files linked in another order.
+K_OBJS := $(PAL_SRCS:src/%.c=build/ntsc-k/src/%.o)
+build/ntsc-k/src/%.o: VDEF := -DVERSION_KR
+build/ntsc-k/src/%.o: VDEF_MW := -d VERSION_KR
+build/ntsc-k/src/%.o: src/%.c include/version.h
+	$(COMPILE)
+
+.PHONY: ntsc-k ntsc-k-objs
+ntsc-k-objs: $(K_OBJS)
+ntsc-k: link ntsc-k-objs
+	python3 $(TOOLS)/link_pal.py ntsc-k
+	python3 $(TOOLS)/link_overlay_pal.py ntsc-k --all
 
 .PHONY: ntsc-u-2001 ntsc-u-2001-objs
 ntsc-u-2001-objs: $(U01_OBJS)

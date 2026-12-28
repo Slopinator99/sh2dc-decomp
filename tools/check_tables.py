@@ -41,7 +41,7 @@ def main():
         if "switch" in t and not L.is_asm(p) and "CC: ee-gcc" not in t[:20]:
             sources.append((int(p.stem[5:], 16), p.relative_to(ROOT).with_suffix(".o"), t))
     wrong = 0
-    for v in ("ntsc-u", "pal-dc", "pal-2001", "ntsc-u-2001"):
+    for v in ("ntsc-u", "pal-dc", "pal-2001", "ntsc-u-2001", "ntsc-k"):
         if v != "ntsc-u" and not (ROOT / f"build/{v}/link/report.txt").exists():
             continue
         rom, address, left = version(v)

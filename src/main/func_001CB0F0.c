@@ -5,6 +5,9 @@ extern volatile s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; 
 extern s32 D_0117FB48, D_0117FD00, D_0117FD04, D_0117FD08, D_0117FD10, D_0117FD18[], D_0117FD1C[], D_0117FCE8, D_0117FCE0; extern f32 D_0117FD0C, D_0117FD14;
 extern u8 D_01236254, D_01236255; extern s8 *D_0117FD84, *D_0117FD88; extern s8 D_003C4860[], D_003C4890[], D_003C48C0[], D_003C48F0[], D_003C4920[], D_003C4950[], D_003C4980[], D_003C49B0[], D_003C49E0[], D_003C4A10[], D_003D3ED0[], D_003D2718[];
 s8 *func_001EC130(void); void func_001F0C40(void); void func_001F0D00(s32, f32); s32 func_0025D940(s8 *, s8 *); void func_00225780(void); s32 func_001C6B10(s32, s32); void func_001EA410(s8 *, ...); void func_001CB8A0(void);
+#ifdef VERSION_KR
+extern s8 D_PAL_003C4960[];
+#endif
 #ifdef VERSION_PAL
 extern s8 D_PAL_003C2B98[], D_PAL_003C5260[], D_PAL_003D4910[];
 #endif
@@ -35,6 +38,9 @@ void func_001CB0F0(void) {
         func_001EA410(D_PAL_003C5260);
         D_0117FCE8 = func_0025D940(D_PAL_003D4910, buf = D_0117FD84);
 #else
+#ifdef VERSION_KR
+        func_001EA410(D_PAL_003C4960);
+#endif
         D_0117FCE8 = func_0025D940(D_003D3ED0, buf = D_0117FD84);
 #endif
         D_0117FCE0 = 0;

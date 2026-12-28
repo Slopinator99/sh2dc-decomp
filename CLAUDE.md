@@ -35,7 +35,7 @@ docs/progress.md       progress notes and findings
 build/                 outputs (git-ignored)
 ```
 
-Versions: `ntsc-u` (main target), `pal-dc` (second build), `pal-2001` and `ntsc-u-2001` (in progress, `make pal-2001`, `make ntsc-u-2001`); `ntsc-k`, `ntsc-j-saigo` and `ntsc-j-2001` are planned (discs identified, not built yet). Names are defined in `config/versions.yaml`.
+Versions: `ntsc-u` (main target), `pal-dc` (second build), `ntsc-k` (all code matches, `make ntsc-k`), `pal-2001` and `ntsc-u-2001` (in progress, `make pal-2001`, `make ntsc-u-2001`); `ntsc-j-saigo` and `ntsc-j-2001` are planned (discs identified, not built yet). Names are defined in `config/versions.yaml`.
 
 ## Workflow
 

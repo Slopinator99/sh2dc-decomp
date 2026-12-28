@@ -84,6 +84,29 @@ Serial: `SLES_511.56`
 </details>
 
 <details>
+<summary><b>Korea, disc version 1.01</b>: <code>██████████░░░░░░░░░░</code> about 52%</summary>
+
+Serial: `SLKA_250.01`
+
+All of its code matches.
+
+![Code matched: functions](docs/progress/kr-matched-functions-767d8efb.svg)
+![Code matched: bytes](docs/progress/kr-matched-code-f1e883ab.svg)
+![Code in C: functions](docs/progress/kr-c-functions-8de14778.svg)
+![Code in C: bytes](docs/progress/kr-c-code-97799988.svg)
+![Data in source: bytes](docs/progress/kr-data-058c053a.svg)
+
+| | Main executable | 60 overlays | Total |
+|---|---:|---:|---:|
+| Code matched, functions | 100.0% (5,448 / 5,448) | 100.0% (659 / 659) | 100.0% (6,107 / 6,107) |
+| Code matched, bytes | 100.0% (1,817,536 / 1,817,536) | 100.0% (320,820 / 320,820) | 100.0% (2,138,356 / 2,138,356) |
+| Code in C, functions | 88.5% (4,822 / 5,448) | 97.5% (643 / 659) | 89.4% (5,465 / 6,107) |
+| Code in C, bytes | 87.5% (1,591,592 / 1,817,536) | 94.9% (304,684 / 320,820) | 88.6% (1,896,276 / 2,138,356) |
+| Data in source, bytes | 0.0% (0 / 1,326,016) | 0.0% (0 / 179,456) | 0.0% (0 / 1,505,472) |
+
+</details>
+
+<details>
 <summary><b>Europe, original 2001 release, disc version 1.10</b>: <code>██████████░░░░░░░░░░</code> about 50%</summary>
 
 Serial: `SLES_503.82`
@@ -126,15 +149,6 @@ In progress.
 | Code in C, functions | 87.7% (4,680 / 5,333) | 95.1% (573 / 602) | 88.5% (5,253 / 5,935) |
 | Code in C, bytes | 84.2% (1,481,692 / 1,759,060) | 86.0% (247,936 / 288,188) | 84.4% (1,729,628 / 2,047,248) |
 | Data in source, bytes | 0.0% (0 / 1,282,348) | 0.0% (0 / 158,464) | 0.0% (0 / 1,440,812) |
-
-</details>
-
-<details>
-<summary><b>Korea, disc version 1.01</b>: <code>░░░░░░░░░░░░░░░░░░░░</code> not started</summary>
-
-Serial: `SLKA_250.01`
-
-Not started. An estimate, not a match: about 99.8% of the functions of version 2.01, and 59 of its 60 overlays, are already the same as in a version above. They count once they are proven against this version's own files.
 
 </details>
 

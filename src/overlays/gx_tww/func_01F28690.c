@@ -39,7 +39,7 @@ s32 func_01F28690(void) {
     switch (temp_v1) {
     case 0:
 #ifndef VERSION_2001
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL) || defined(VERSION_KR)
         *(volatile u32 *)0x011377FC |= 0x20000;
 #endif
         p = *(f32 * volatile *)0x003FF780;

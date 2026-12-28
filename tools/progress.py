@@ -24,7 +24,6 @@ def not_started(share, overlays):
 
 
 PLANNED = [
-    ("Korea, disc version 1.01", "`SLKA_250.01`", not_started("about 99.8%", "59 of its 60 overlays")),
     ("Japan, Saigo no Uta, disc version 1.50", "`SLPM_650.98`", not_started("about 98%", "32 of its 60 overlays")),
     ("Japan, original 2001 release, disc version 1.50", "`SLPM_650.51`", not_started("about 98%", "51 of its 54 overlays"))]
 BUCKET = 0x10000  # report granularity in bytes of address space
@@ -201,8 +200,9 @@ def main():
         block(title, round(100 * (n[2] - a[1]) / (n[3] + d)),
               [f"Serial: {serial}", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own] + ["", f"| | Main executable | {ov_files} overlays | Total |", "|---|---:|---:|---:|"]
               + [f"| {what} | {' | '.join(cells)} |" for what, cells in rows])
-    # the 2001 releases are in progress: tools/link_pal.py and tools/link_overlay_pal.py count what matches
+    # Korea matches, the 2001 releases are in progress: tools/link_pal.py and tools/link_overlay_pal.py count what matches
     for version, prefix, title, serial in (
+            ("ntsc-k", "kr", "Korea, disc version 1.01", "SLKA_250.01"),
             ("pal-2001", "eu-2001", "Europe, original 2001 release, disc version 1.10", "SLES_503.82"),
             ("ntsc-u-2001", "us-2001", "USA, original 2001 release, disc version 1.20", "SLUS_202.28")):
         parts = []
@@ -221,7 +221,7 @@ def main():
         gauges += own
         files = sum(1 for _ in (ROOT / f"rom/{version}/disc").rglob("*.BIN"))
         block(title, round(100 * own[3][2] / (parts[2]["total_bytes"] + parts[2]["data_bytes"])),
-              [f"Serial: `{serial}`", "", "In progress.", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own]
+              [f"Serial: `{serial}`", "", "All of its code matches." if parts[2]["matched"] == parts[2]["total"] else "In progress.", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own]
               + ["", f"| | Main executable | {files} overlays | Total |", "|---|---:|---:|---:|"]
               + [f"| {what.replace(':', ',')} | {' | '.join(share_of(*count(e)) for e in parts)} |" for _, what, count in measures])
     for title, serial, state in PLANNED:

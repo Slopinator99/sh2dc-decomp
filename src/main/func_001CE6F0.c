@@ -22,7 +22,7 @@ extern s16 D_003669C8;
 extern s16 D_003669CA;
 extern s32 D_0117FD08;
 
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL) || defined(VERSION_KR)
 void func_001CE6F0(s32 mode) {
 #else
 void func_001CE6F0(void) {
@@ -41,7 +41,7 @@ void func_001CE6F0(void) {
     }
     func_001CD840(var_a0, (D_0117FD08 << 5) + 0x1E, 0xB);
     D_003669CA += 7;
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL) || defined(VERSION_KR)
     if (mode != 2) {
         func_001CD840(-0xB4, 0x3B, 0x13);
     }

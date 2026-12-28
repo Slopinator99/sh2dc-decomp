@@ -4,11 +4,18 @@
 /* One source for both executables: PAL(ntsc, pal) picks the value of the version being built. The NTSC-U build defines
    nothing; `make pal` defines VERSION_PAL (the PAL Director's Cut, SLES_511.56). `make pal-2001` (the original European
    release, SLES_503.82) defines VERSION_PAL and VERSION_2001; `make ntsc-u-2001` (the original USA release, SLUS_202.28,
-   disc version 1.20) defines VERSION_2001. */
+   disc version 1.20) defines VERSION_2001; `make ntsc-k` (the Korean release, SLKA_250.01) defines VERSION_KR. */
 #ifdef VERSION_PAL
 #define PAL(ntsc, pal) pal
 #else
 #define PAL(ntsc, pal) ntsc
+#endif
+
+/* KR(ntsc, kr): the value in the Korean release. */
+#ifdef VERSION_KR
+#define KR(ntsc, kr) kr
+#else
+#define KR(ntsc, kr) ntsc
 #endif
 
 /* V2001(now, then): the value in v2.01 and the Director's Cut, and the one in the 2001 releases. */

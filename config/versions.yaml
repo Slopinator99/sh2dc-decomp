@@ -65,7 +65,7 @@ versions:
     disc_sha1: 6a9c80c3d965ee0e50a4fc131ae0d3d9f2384552
 
   ntsc-k:
-    role: planned
+    role: matching            # all code matches (make ntsc-k)
     platform: ps2
     region: NTSC-K
     edition: Korean release

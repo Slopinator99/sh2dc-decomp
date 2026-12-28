@@ -84,7 +84,7 @@ void PlayingInfoColdInit(void) {
     temp_a0 = sh2ScfGetDefaultLanguage(2) & 0xFF;
     switch (temp_a0) {
     case 0:
-#if !defined(VERSION_PAL) || defined(VERSION_2001)
+#if (!defined(VERSION_PAL) && !defined(VERSION_KR)) || defined(VERSION_2001)
         D_01236266 = 0;
         break;
 #endif

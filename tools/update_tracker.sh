@@ -5,7 +5,8 @@
 #   3. make pal                           the Director's Cut matches (only if its files are there)
 #   4. tools/link_pal.py pal-2001 and ntsc-u-2001   counts what matches in the 2001 releases (in progress),
 #                                         tools/link_overlay_pal.py does the same for their overlays
-#   5. tools/progress.py --write ...      gauges, report and README links
+#   5. the same for ntsc-k              Korea matches
+#   6. tools/progress.py --write ...      gauges, report and README links
 # If a check fails, nothing is written. Nothing is committed or pushed.
 # Needs `make split` and `make overlays` to have been run.
 # Run from the project root inside WSL / Linux:  make tracker
@@ -59,6 +60,17 @@ if [ -f rom/ntsc-u-2001/SLUS_202.28 ]; then
 	overlays=$!
 	"$PYTHON" tools/link_pal.py ntsc-u-2001 || fail "USA 2001 does not link"
 	wait $overlays || fail "the USA 2001 overlays do not link"
+fi
+
+if [ -f rom/ntsc-k/SLKA_250.01 ]; then
+	echo "== Korea"
+	"$MAKE" ntsc-k-objs || fail "the Korean variants do not compile"
+	"$PYTHON" tools/link_overlay_pal.py ntsc-k --all &
+	overlays=$!
+	"$PYTHON" tools/link_pal.py ntsc-k || fail "Korea does not link"
+	wait $overlays || fail "the Korean overlays do not link"
+	# finished: every line of a report is a difference
+	if grep -h . build/ntsc-k/link/report.txt build/ntsc-k/overlays/report.txt; then fail "Korea does not match"; fi
 fi
 
 echo "== case labels against the original jump tables"

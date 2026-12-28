@@ -1,4 +1,6 @@
 /* CFLAGS: -O2,p --tu-context */
+/* KR CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -11,7 +13,9 @@ St *func_00181740(void); f64 func_002A39F0(f64); f64 func_002A36F0(f64); s32 fun
 #define DR(I_, A_, B_) p[I_].d[1] = B_; p[I_].d[0] = A_
 #define D2(I_, A_, B_) p[I_].d[0] = A_; p[I_].d[1] = B_
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
+#ifndef VERSION_KR
 static f64 tu_context(f64 a, f64 b) { return a + b; }
+#endif
 #pragma global_optimizer off
 void func_0017FC50(Q **pp, s32 mode) {
     s32 k; s32 n; s32 base; Q *p; St *st; Q **q_; s32 a; s32 c1; s64 xy1; s32 c0; s64 xy0; s32 d0; s32 d1; s32 d2;

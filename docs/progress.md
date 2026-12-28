@@ -3129,3 +3129,32 @@ Functions that exist only in one of these versions are not counted, and short fu
 - **Saigo no Uta** (2002-02-26) has all 60 overlays, including the six that only the later versions have (see *Born From a
   Wish* above). Its differences are small but in large functions.
 - **Japan 2001** (2001-08-22) lies between USA 1.20 (2001-08-14) and Europe 1.10 (2001-10-01) by date and lacks the same six overlays.
+
+## The Korean build (2026-12-28): all code matches
+
+`make ntsc-k` (`SLKA_250.01`, VER 1.01, macro `VERSION_KR`, `KR(ntsc, kr)` in `include/version.h`): 5,448 of 5,448 main and 659 of
+659 overlay functions are byte-identical. As in the 2001 releases, only code is counted; data comes from the original file.
+The overlay count is 59 lower than the 718 of v2.01 because the 0x40-byte header of each of the 60 files is not counted as a
+function here, and one function is new.
+
+The code is v2.01, but about 20 blocks of source files are linked in another order. So the address of every function is listed
+(`config/ntsc-k/functions.txt`), and `shifts.txt` is for data. A few lines were corrected by hand after `map` output; running a
+generator again would lose them.
+
+| Where | What Korea does differently |
+|---|---|
+| `func_00143130`, `gx_tww` `func_01F28690` | sets flag 0x20000 of `D_011377FC`, like the Director's Cut |
+| `func_001A6770` | the debug quit keys need two more buttons (0x40000, 0x80000), like the Director's Cut, but there is no second combination with a timer |
+| `func_001F2170`, `func_001F2770`, `PlayingInfoColdInit` | Japanese is a hidden language, as in the Director's Cut |
+| `func_001CC420`, `func_001CE6F0` | the menu draws one of its two lines or both, as in the Director's Cut |
+| `func_00235EA0` | the date of a save comes from `func_00243EB0`, as in the Director's Cut |
+| `func_00234F60` | the file number is printed as text (`SILENT HILL 2 File %02d`) instead of digits put into a message |
+| `func_0022ACC0`, `func_0022CE90` | the title in the memory card icon is 6 bytes shorter |
+| `func_001CB0F0` | one more debug message (`title.c:692> xu`) |
+| `func_001C86F0` | expects 25,001 (0x61A9) where v2.01 expects 20,228 |
+| `gx_xmy` `func_PAL_01F26000` | the extra function of the Director's Cut, here at 01F25700 |
+| `func_001EA7E0`, `func_001EAB40` | same code with other registers, as in Europe 2001 |
+
+**Registers.** In `func_0017FC50`, `func_00192870`, `func_001A7E70`, `func_001CEC40`, `func_001D2360`, `func_001FD5F0` and `func_00234F60`, Korea has the
+registers of a file without an earlier user of a double helper: `/* KR CFLAGS: ... */` leaves out `--tu-context`.
+`func_00234F60` also showed that the message number of a save line is a variable of its own; that source matches every version.

@@ -4,6 +4,7 @@
   tools/link_pal.py             the Director's Cut (run `make link` first: it proves the objects and writes their layout)
   tools/link_pal.py pal-2001    the original European release, built the same way (config/pal-2001)
   tools/link_pal.py ntsc-u-2001 the original USA release, disc version 1.20 (config/ntsc-u-2001)
+  tools/link_pal.py ntsc-k      the Korean release (config/ntsc-k)
 
 config/pal-dc/shifts.txt says how far each part of the program moved. Every object is placed at its Director's Cut
 address and every symbol it uses gets its Director's Cut address, so `ld` recomputes all the references. Functions listed
@@ -107,7 +108,8 @@ def code_size(code, us_slot, us_size):
     return min(n, len(code)) or us_size
 
 
-DEFINES = {"pal-dc": {"VERSION_PAL"}, "pal-2001": {"VERSION_PAL", "VERSION_2001"}, "ntsc-u-2001": {"VERSION_2001"}}
+DEFINES = {"pal-dc": {"VERSION_PAL"}, "pal-2001": {"VERSION_PAL", "VERSION_2001"}, "ntsc-u-2001": {"VERSION_2001"},
+           "ntsc-k": {"VERSION_KR"}}
 
 
 def kept_lines(lines, defines):
@@ -196,7 +198,8 @@ def patch(o, fs, source, us, move, one=False):
 # The version being linked; select() switches to another one (tools/link_overlay_pal.py uses the Director's Cut).
 VERSION, TITLE = "pal-dc", "PAL Director's Cut"
 VERSIONS = {"pal-2001": ("Europe 2001", "SLES_503.82", 0x800, 0x2ED600),
-            "ntsc-u-2001": ("USA 2001", "SLUS_202.28", 0x700, 0x2E6880)}
+            "ntsc-u-2001": ("USA 2001", "SLUS_202.28", 0x700, 0x2E6880),
+            "ntsc-k": ("Korea", "SLKA_250.01", 0x800, 0x2FF780)}
 
 
 def select(version):
