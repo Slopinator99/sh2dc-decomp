@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -33,6 +34,7 @@ void func_183A40(s32 *, s32 *);
 void func_01F2AAB0(void) {
     if (D_01F2E9B8 != 0) {
         D_01F2E9B0 = D_01F2E9B0 + 1;
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
         if (D_1144FB0 < 294.0f) {
             if (D_01F2E9B0 >= 2) {
                 D_01F2E9B0 = 1;
@@ -40,6 +42,7 @@ void func_01F2AAB0(void) {
         } else if (D_01F2E9B0 < 2) {
             D_01F2E9B0 = 2;
         }
+#endif
         D_01F2E9B8 = 0;
     } else if (D_1144FB8 & 1) {
         D_01F2E9B8 = 1;
@@ -72,6 +75,8 @@ void func_01F2AAB0(void) {
         D_2D6B38 = D_01F2E910[2];
         break;
     }
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
     D_01F2E9D0 = 0;
     D_01F2E9C8 = 0;
+#endif
 }

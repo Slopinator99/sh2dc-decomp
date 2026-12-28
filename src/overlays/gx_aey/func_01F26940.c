@@ -53,21 +53,21 @@ asm void func_01F26940(void) {
     .word 0x34630020 /* ori $v1, $v1, 0x20 */
     sh $v1, 0xA2($sp)
     paddub $s1, $zero, $zero
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x100000EA /* b .L01F26D88 */
 #else
     .word 0x100000E6 /* b .L01F26D88 */
 #endif
     nop
     addiu $s0, $zero, 0x3
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x12300051 /* beq $s1, $s0, .L01F26B34 */
 #else
     .word 0x1230004E /* beq $s1, $s0, .L01F26B34 */
 #endif
     nop
     addiu $v0, $zero, 0x2
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x12220032 /* beq $s1, $v0, .L01F26AC8 */
 #else
     .word 0x12220030 /* beq $s1, $v0, .L01F26AC8 */
@@ -88,7 +88,7 @@ asm void func_01F26940(void) {
     .word 0x34420FDB /* ori $v0, $v0, (0x3FC90FDB & 0xFFFF) */
     mtc1 $v0, $f24
     addiu $s0, $zero, 0x5
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x10000045 /* b .L01F26B50 */
 #else
     .word 0x10000041 /* b .L01F26B50 */
@@ -111,12 +111,12 @@ asm void func_01F26940(void) {
     nop
     .word 0x00001810 /* mfhi $v1 */
     mtc1 $v1, $f2
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     cvt.s.w $f2, $f2
     mtc1 $v0, $f3
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     cvt.s.w $f3, $f3
@@ -132,7 +132,7 @@ asm void func_01F26940(void) {
     nop
     nop
     addiu $s0, $zero, 0x4
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x10000025 /* b .L01F26B50 */
 #else
     .word 0x10000023 /* b .L01F26B50 */
@@ -149,17 +149,17 @@ asm void func_01F26940(void) {
 #else
     lhu $v0, (0x1137C40 & 0xFFFF)($at)
 #endif
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     mtc1 $v0, $f2
 #endif
     nop
-#ifndef VERSION_SAIGO
+#if !defined(VERSION_SAIGO) && !defined(VERSION_2001)
     mtc1 $v0, $f2
 #endif
     cvt.s.w $f2, $f2
     .word 0x3402B400 /* ori $v0, $zero, 0xB400 */
     mtc1 $v0, $f3
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     cvt.s.w $f3, $f3
@@ -175,7 +175,7 @@ asm void func_01F26940(void) {
     nop
     nop
     nop
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x10000009 /* b .L01F26B50 */
 #else
     .word 0x10000008 /* b .L01F26B50 */
@@ -188,7 +188,7 @@ asm void func_01F26940(void) {
     mov.s $f23, $f21
     mtc1 $zero, $f24
     addiu $s0, $zero, 0x6
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     mov.s $f12, $f24
@@ -232,13 +232,13 @@ asm void func_01F26940(void) {
     mula.s $f20, $f21
     madd.s $f0, $f0, $f23
     swc1 $f0, 0xCC($sp)
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     lw $v0, 0xB0($sp)
 #else
     lwc1 $f0, 0xB0($sp)
 #endif
     nop
-#ifndef VERSION_SAIGO
+#if !defined(VERSION_SAIGO) && !defined(VERSION_2001)
     mfc1 $v0, $f0
 #endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
@@ -251,20 +251,20 @@ asm void func_01F26940(void) {
     nop
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
     sh $v0, 0x6E($sp)
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     lw $v0, 0xB8($sp)
 #else
     lwc1 $f0, 0xB8($sp)
 #endif
     nop
-#ifndef VERSION_SAIGO
+#if !defined(VERSION_SAIGO) && !defined(VERSION_2001)
     mfc1 $v0, $f0
 #endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
@@ -274,7 +274,7 @@ asm void func_01F26940(void) {
     lwc1 $f0, 0xBC($sp)
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
@@ -284,13 +284,13 @@ asm void func_01F26940(void) {
     lh $v0, 0xA2($sp)
     .word 0x34420002 /* ori $v0, $v0, 0x2 */
     sh $v0, 0xA2($sp)
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     lw $v0, 0xC0($sp)
 #else
     lwc1 $f0, 0xC0($sp)
 #endif
     nop
-#ifndef VERSION_SAIGO
+#if !defined(VERSION_SAIGO) && !defined(VERSION_2001)
     mfc1 $v0, $f0
 #endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
@@ -300,20 +300,20 @@ asm void func_01F26940(void) {
     lwc1 $f0, 0xC4($sp)
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
     sh $v0, 0x76($sp)
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     lw $v0, 0xC8($sp)
 #else
     lwc1 $f0, 0xC8($sp)
 #endif
     nop
-#ifndef VERSION_SAIGO
+#if !defined(VERSION_SAIGO) && !defined(VERSION_2001)
     mfc1 $v0, $f0
 #endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
@@ -323,7 +323,7 @@ asm void func_01F26940(void) {
     lwc1 $f0, 0xCC($sp)
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
@@ -370,7 +370,7 @@ asm void func_01F26940(void) {
     nop
     addiu $s1, $s1, 0x1
     slti $v1, $s1, 0x4
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x1460FF15 /* bnez $v1, .L01F269F4 */
 #else
     .word 0x1460FF19 /* bnez $v1, .L01F269F4 */

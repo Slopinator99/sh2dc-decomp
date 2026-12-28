@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -62,6 +63,35 @@ void func_01F284C0(void) {
             func_19A530(0x9CEF, 1.0f, &D_1F29DB0);
         }
     } else if (n == 0x9D) {
+#ifdef VERSION_2001
+        if (!(((D_1137C60 >> 6) & 1) ||
+            ((D_1137C60 >> 8) & 1) ||
+            ((D_1137C60 >> 10) & 1) ||
+            ((D_1137C60 >> 12) & 1) ||
+            ((D_1137C60 >> 13) & 1) ||
+            ((D_1137C60 >> 14) & 1) ||
+            ((D_1137C60 >> 30) & 1) ||
+            ((D_1137C64 >> 8) & 1) ||
+            ((D_1137C64 >> 31) & 1) ||
+            (D_1137C68 & 1) ||
+            ((D_1137C68 >> 1) & 1) ||
+            ((D_1137C68 >> 7) & 1) ||
+            ((D_1137C68 >> 9) & 1) ||
+            ((D_1137C68 >> 10) & 1) ||
+            ((D_1137C60 >> 22) & 1) ||
+            ((D_1137C60 >> 1) & 1) ||
+            ((D_1137C60 >> 2) & 1) ||
+            ((D_1137C60 >> 3) & 1) ||
+            ((D_1137C60 >> 4) & 1) ||
+            ((D_1137C60 >> 5) & 1) ||
+            ((D_1137C60 >> 7) & 1) ||
+            ((D_1137C60 >> 9) & 1) ||
+            ((D_1137C60 >> 11) & 1) ||
+            ((D_1137C60 >> 15) & 1) ||
+            ((D_1137C60 >> 16) & 1) ||
+            ((D_1137C60 >> 19) & 1) ||
+            ((D_1137C60 >> 21) & 1))) {
+#else
         if (!(((D_1137C60 >> 6) & 1) ||
             ((D_1137C60 >> 8) & 1) ||
             ((D_1137C60 >> 12) & 1) ||
@@ -90,6 +120,7 @@ void func_01F284C0(void) {
             ((D_1137C60 >> 22) & 1) ||
             ((D_1137C60 >> 24) & 1) ||
             ((D_1137C68 >> 14) & 1))) {
+#endif
             D_11377E0 |= 0x10000;
             D_11377E0 &= ~0x20000;
         } else {

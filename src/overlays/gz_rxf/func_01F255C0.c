@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -95,7 +96,7 @@ s32 func_01F255C0(void) {
     switch (s) {
     case 0:
         D_01F2A598.i = 0;
-        D_11378B4 |= 0x20000000;
+        D_11378B4 |= V2001(0x20000000, 0x100);
         func_11FF20(PL, 1);
         func_2794A0(0x65);
         if (B(3) || B(6) || B(9)) {
@@ -137,7 +138,7 @@ s32 func_01F255C0(void) {
         }
         break;
     case 0x21:
-        if (func_1B5980(0x45, 0x18, 0, 0, 0, 0) == 0) {
+        if (func_1B5980(V2001(0x45, 0x42), 0x18, 0, 0, 0, 0) == 0) {
             break;
         }
         PIECE(3, 0x8, 0x2000, 0x1000, 0x718, &D_01F2A320, &D_01F2A330, &D_01F2A3B0)
@@ -146,7 +147,7 @@ s32 func_01F255C0(void) {
         ST(6);
         break;
     case 0x22:
-        if (func_1B5980(0x43, 0x19, 0, 0, 0, 0) == 0) {
+        if (func_1B5980(V2001(0x43, 0x40), 0x19, 0, 0, 0, 0) == 0) {
             break;
         }
         PIECE(4, 0x10, 0x4000, 0x1000, 0x719, &D_01F2A320, &D_01F2A330, &D_01F2A3B0)
@@ -155,7 +156,7 @@ s32 func_01F255C0(void) {
         ST(6);
         break;
     case 0x23:
-        if (func_1B5980(0x44, 0x1A, 0, 0, 0, 0) == 0) {
+        if (func_1B5980(V2001(0x44, 0x41), 0x1A, 0, 0, 0, 0) == 0) {
             break;
         }
         PIECE(5, 0x20, 0x8000, 0x1000, 0x71A, &D_01F2A320, &D_01F2A330, &D_01F2A3B0)
@@ -172,7 +173,7 @@ s32 func_01F255C0(void) {
             CLR2(17, 0x20000, 0x10000)
             CLR2(21, 0x200000, 0x100000)
             func_1D16A0(0, 0x718, 0);
-            func_1B74E0(0x45);
+            func_1B74E0(V2001(0x45, 0x42));
             ST(0xD);
         } else {
             ST(6);
@@ -187,7 +188,7 @@ s32 func_01F255C0(void) {
             CLR2(18, 0x40000, 0x10000)
             CLR2(22, 0x400000, 0x100000)
             func_1D16A0(0, 0x719, 0);
-            func_1B74E0(0x43);
+            func_1B74E0(V2001(0x43, 0x40));
             ST(0xD);
         } else {
             ST(6);
@@ -202,7 +203,7 @@ s32 func_01F255C0(void) {
             CLR2(19, 0x80000, 0x10000)
             CLR2(23, 0x800000, 0x100000)
             func_1D16A0(0, 0x71A, 0);
-            func_1B74E0(0x44);
+            func_1B74E0(V2001(0x44, 0x41));
             ST(0xD);
         } else {
             ST(6);
@@ -250,6 +251,7 @@ s32 func_01F255C0(void) {
             func_25D940(&D_3D3500, (s32 *)&D_127AA80);
         }
         ST(0x1A);
+        asm { V2001(, nop) }
     case 0x1A:
         if (func_1B58C0(4) == 0) {
             break;

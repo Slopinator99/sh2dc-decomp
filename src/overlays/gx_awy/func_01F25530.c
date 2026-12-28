@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -71,7 +72,7 @@ void func_01F25530(f32 *p, f32 *q) {
     if (func_1BDA30() == 6) {
         x = p[10];
         if (!(x < 49000.0f)) {
-            { f32 one = 1.0f; r = func_01F25500(0.2f, one, 53000.0f, 49000.0f, x); }
+            V2001({ f32 one = 1.0f; r = func_01F25500(0.2f, one, 53000.0f, 49000.0f, x); }, r = func_01F25500(0.2f, 1.0f, 53000.0f, 49000.0f, x);)
             w = q[3];
             func_2BDDF0(q, q, r);
             q[3] = w;

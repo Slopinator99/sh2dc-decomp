@@ -41,7 +41,7 @@ void func_01F25950(void)
     goto block_5;
   }
 
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#ifdef VERSION_2001
   *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x400000;
   *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x1000000;
   *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x2000000;
@@ -67,10 +67,10 @@ void func_01F25950(void)
     goto block_7;
   }
 
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#ifdef VERSION_2001
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 8;
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x10;
-#ifndef VERSION_JP
+#if !defined(VERSION_JP) && !defined(VERSION_PAL)
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x20;
 #endif
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x40;

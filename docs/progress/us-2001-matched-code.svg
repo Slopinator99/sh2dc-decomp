@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="610" height="28" role="img" aria-label="Code matched: bytes: 96.81%">
-  <title>Code matched: bytes: 96.81% (1,985,960 / 2,051,320)</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="28" role="img" aria-label="Code matched: bytes: 98.26%">
+  <title>Code matched: bytes: 98.26% (2,015,724 / 2,051,320)</title>
   <rect width="610" height="28" rx="4" fill="#24292f"/>
   <text x="10" y="18" fill="#ffffff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12">Code matched: bytes</text>
   <rect x="190" y="8" width="180" height="12" rx="3" fill="#57606a"/>
-  <rect x="190" y="8" width="174.3" height="12" rx="3" fill="#2da44e"/>
-  <text x="440" y="18" fill="#ffffff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" font-weight="bold" text-anchor="end">96.81%</text>
-  <text x="454" y="18" fill="#c9d1d9" font-family="Verdana,DejaVu Sans,sans-serif" font-size="10">1,985,960 / 2,051,320</text>
+  <rect x="190" y="8" width="176.9" height="12" rx="3" fill="#2da44e"/>
+  <text x="440" y="18" fill="#ffffff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" font-weight="bold" text-anchor="end">98.26%</text>
+  <text x="454" y="18" fill="#c9d1d9" font-family="Verdana,DejaVu Sans,sans-serif" font-size="10">2,015,724 / 2,051,320</text>
 </svg>

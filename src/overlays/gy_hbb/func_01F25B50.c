@@ -77,12 +77,17 @@ void func_19CED0();
 s32 func_01F25B50(void) {
     switch (D_1137720) {
     case 0:
+#if defined(VERSION_2001) && defined(VERSION_PAL)
+        D_1144FB8 &= ~8;
+#endif
         func_11FF20(PL, 1);
         func_2794A0(0x65);
         D_11376E8 = 0;
         D_11376F0 = 0;
         D_1137700.i = 0;
+#ifndef VERSION_2001
         D_1144FB8 &= ~8;
+#endif
         ST(2);
     case 2:
         if (func_1B6050(0, &D_3D2788, &D_3D2790) == 0) {
@@ -197,7 +202,7 @@ s32 func_01F25B50(void) {
         ST(0x30);
     case 0x30:
         func_287220(0x3F4, 0, 0, 0);
-        func_287220(0xEABF, 0, 0, 0);
+        func_287220(V2001(0xEABF, 0xEAB7), 0, 0, 0);
         ST(0x31);
     case 0x31:
         if ((func_287330() & 0xF0) != 0x40) {
@@ -230,9 +235,11 @@ s32 func_01F25B50(void) {
             }
         }
         D_1144FB0.f = D_1144FB0.f + 30.0f * func_206960();
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
         if (func_2793D0() != 0) {
             break;
         }
+#endif
         if (!(D_1144FB0.f < 5175.0f)) {
             ST(0x17);
         }

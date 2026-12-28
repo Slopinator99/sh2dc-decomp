@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -14,9 +15,9 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-#define PL (*(volatile s32 *)0x3FF780)
-#define PP (*(f32 * volatile *)0x003FF780)
-#define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
+#define PL (D_3FF780)
+#define PP ((f32 *)D_3FF780)
+#define ST(n) D_1137720 = (n); D_1137718 = 0
 typedef struct { __int128 v; } Q16;
 void func_25D940();
 void func_21F810();
@@ -49,6 +50,16 @@ extern s32 D_01F26490;
 extern s32 D_01F26460;
 extern s32 D_01F26400;
 
+extern volatile s32 D_3FF780;
+extern volatile s32 D_1137720;
+extern volatile s32 D_1137718;
+extern s32 D_01F26580;
+extern volatile u32 D_11378A4;
+extern volatile u32 D_11378A0;
+#define FLAGS V2001(D_11378A4, D_11378A0)
+extern volatile f32 D_1144FB0;
+extern volatile f32 D_1144FA8;
+extern volatile u32 D_11377C8;
 s32 func_01F25500(void) {
     Q16 v;
     Q16 *pv;
@@ -59,13 +70,13 @@ s32 func_01F25500(void) {
     u32 f;
     f32 *o;
 
-    temp_v1 = *(volatile s32 *)0x01137720;
+    temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
         b = &D_127AA80;
         func_25D940(&D_3D1850, b);
         func_21F810(&D_01F26490, 1);
-        *(s32 *)0x01F26580 = func_2215F0(&D_3D1820, 0x100);
+        D_01F26580 = func_2215F0(&D_3D1820, 0x100);
         func_11FF20(PL, 1);
         func_2794A0(0x65);
         ST(0x1E);
@@ -77,7 +88,7 @@ s32 func_01F25500(void) {
             ST(0x17);
         } else {
             func_21F8F0(&D_01F26490);
-            *(volatile u32 *)0x011378A4 |= 0x10;
+            FLAGS |= V2001(0x10, 0x8000);
             ST(0xD);
         }
         break;
@@ -85,37 +96,40 @@ s32 func_01F25500(void) {
         func_21F810(&D_01F26490, 0);
         func_11FEC0(PL, 1);
         func_1D9AD0(0);
-        func_221320(0x40B, &D_3D1820, *(s32 *)0x01F26580, 1);
-        f = *(volatile u32 *)0x011378A4;
-        if ((f >> 4) & 1) {
-            *(volatile u32 *)0x011378A4 = f | 0x20;
+        func_221320(0x40B, &D_3D1820, D_01F26580, 1);
+        f = FLAGS;
+        if ((f >> V2001(4, 15)) & 1) {
+            FLAGS = f | V2001(0x20, 0x10000);
         }
         ST(0x18);
+#ifdef VERSION_2001
+        asm { nop }
+#endif
     case 0x18:
         func_1BACC0(&D_01F26460);
         if (func_1D1100(0, 0x40000000000000ULL) != 0) {
             ST(0x1F);
             break;
         }
-        if (!(*(volatile f32 *)0x01144FB0 <= *(volatile f32 *)0x01144FA8 - 45.0f)) {
+        if (!(D_1144FB0 <= D_1144FA8 - 45.0f)) {
             ST(0x20);
         }
         break;
     case 0x1F:
         func_1BD0F0(&D_01F26460);
-        if (func_1B5C10(0x39, 5) != 0) {
+        if (func_1B5C10(V2001(0x39, 0x36), 5) != 0) {
             ST(6);
         }
         break;
     case 0x20:
-        r = func_1B5C10(0x39, 5);
+        r = func_1B5C10(V2001(0x39, 0x36), 5);
         func_1BACC0(&D_01F26460);
         if (r != 0) {
             ST(6);
         }
         break;
     case 6:
-        func_1B74E0(0x39);
+        func_1B74E0(V2001(0x39, 0x36));
         func_2219D0(0x103);
         func_2219D0(0x106);
         func_2219D0(0x40F);
@@ -133,9 +147,9 @@ s32 func_01F25500(void) {
         pv = &v;
         pv->v = 0;
         d = &D_01F26400;
-        func_104FE0(func_1D9D50(0x40B, 0, 0, d, pv, 0), 0x282F);
+        func_104FE0(func_1D9D50(0x40B, 0, 0, d, pv, 0), V2001(0x282F, 0x280C));
         func_1D9AD0(0xF);
-        *(volatile u32 *)0x011377C8 |= 0x8000000;
+        D_11377C8 |= 0x8000000;
     case 0xD:
         func_221CE0(0);
         func_11FF20(PL, 0);

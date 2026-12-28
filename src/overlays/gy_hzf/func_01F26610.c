@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -108,7 +109,7 @@ s32 func_01F26610(void) {
         func_01F27320();
         func_1B69D0();
         if (B(D_11377C8, 2)) {
-            if (func_1B5980(0x23, 0x12, 0x4A47, 0, 0, 0) == 0) {
+            if (func_1B5980(V2001(0x23, 0x20), 0x12, 0x4A47, 0, 0, 0) == 0) {
                 break;
             }
             D_11377C8 |= 2;
@@ -121,7 +122,7 @@ s32 func_01F26610(void) {
                 ST(7);
             }
         } else {
-            if (func_1B5980(0x24, 0x13, 0x4A4D, 0xA, 0, 0) == 0) {
+            if (func_1B5980(V2001(0x24, 0x21), 0x13, 0x4A4D, 0xA, 0, 0) == 0) {
                 break;
             }
             D_11377C8 |= 8;
@@ -262,7 +263,7 @@ s32 func_01F26610(void) {
         func_1B61C0();
         func_1B6950();
         func_1B69D0();
-        if (func_1B5C10(0x35, 0xE) == 0) {
+        if (func_1B5C10(V2001(0x35, 0x32), 0xE) == 0) {
             break;
         }
         func_1F0D00(1, 0.0f);

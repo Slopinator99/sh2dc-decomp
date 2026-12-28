@@ -22,7 +22,7 @@ asm void func_01F272F0(void) {
     addiu $v1, $zero, 0x4
     .word 0x14430003 /* bne $v0, $v1, .L01F27348 */
     nop
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x1000006D /* b .L01F274F4 */
 #else
     .word 0x1000006C /* b .L01F274F4 */
@@ -160,7 +160,7 @@ asm void func_01F272F0(void) {
     .word 0x90278073 /* lbu $a3, %lo(D_01F28073)($at) */
     .word 0x0C05C93C /* jal func_1724F0 */
     nop
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x1000001F /* b .L01F274F4 */
 #else
     .word 0x1000001E /* b .L01F274F4 */
@@ -169,7 +169,7 @@ asm void func_01F272F0(void) {
     .word 0x0C06CF80 /* jal func_1B3E00 */
     nop
     addiu $v1, $zero, 0x2
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x14430013 /* bne $v0, $v1, .L01F274D8 */
 #else
     .word 0x14430012 /* bne $v0, $v1, .L01F274D8 */
@@ -186,7 +186,7 @@ asm void func_01F272F0(void) {
     mula.s $f12, $f12
     madd.s $f12, $f9, $f9
     .word 0x460C0304 /* c1 0xC0304 */
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     lui $v0, (0x44FA0000 >> 16)

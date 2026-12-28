@@ -3261,3 +3261,25 @@ How the others were found:
 
 Close but open: `func_001E0B30` (the first argument, 20.0f, is loaded first in the original; with `#pragma peephole off` 10 words differ),
 `func_00236880` (USA and Japan), and in the movie library `func_002B36D0` (2 words) and `func_002BA6E8` (7 words).
+
+## 2001 releases: all overlays match (2026-12-28)
+
+602 of 602 overlay functions in all 54 overlays, in Europe, USA and Japan 2001 (before: 584, 582 and 582).
+
+Most differences were event flags that sit in another bit in 2001, and sound, message and room numbers that are a few lower
+(v2.01 added entries in front of them). Differences in behaviour:
+
+| Overlay function | 2001 |
+|---|---|
+| `gx_awx` 01F27130 | hides and shows object 0x57 without the extra steps v2.01 has |
+| `gx_tww` 01F28D00 | seven of the thirteen map cells with their own objects; the other six are missing |
+| `gx_tww` 01F2AAB0 | USA and Japan: the camera number only counts up, without v2.01's limits |
+| `gy_hbb` 01F25B50 | USA and Japan: flag 8 of `D_1144FB8` is not cleared at the start, and the scene does not wait for `func_2793D0`. Europe clears the flag, but before the player is stopped |
+| `gy_psn` 01F25A30 | USA and Japan: also sets bit 29 of `D_11377B0` |
+| `gz_esu` 01F25500 | USA and Japan: a cue at 1974.0 instead of 1976.0 |
+| `gz_ryf` 01F284C0 | the same list of flags in other positions |
+
+Notes:
+- `gz_rzf` 01F26D60 was listed as "only in this version": it is v2.01's function, but first in the file instead of last.
+- An `asm { nop }` in a C function makes mwcc load plain addresses (`*(s32 *)0x01137720`) differently. With named externs the code stays the same.
+- The older compiler of 2001 and of Saigo no Uta leaves the same `nop`s in assembly functions, so those blocks use `V2001A`.

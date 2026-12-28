@@ -59,12 +59,12 @@ void func_01F28D00(void) {
     if ((func_287330() & 0xFF) == 0) {
         if (!((D_1137800 >> 19) & 1) && !(PLF(0x28) <= 40000.0f)) {
             func_287220(0x3F4, 0, 0, 0);
-            func_287220(0xEA89, 0, 0, 0);
+            func_287220(V2001(V2001(V2001(0xEA89, 0xEA85), 0xEA85), 0xEA85), 0, 0, 0);
             V2001A(asm { nop }, )
         }
         if (((D_11377C4 >> 6) & 1) && !((D_1137800 >> 20) & 1) && PLF(0x28) < 2500.0f) {
             func_287220(0x3F4, 0, 0, 0);
-            func_287220(0xEA73, 0, 0, 0);
+            func_287220(V2001(V2001(V2001(0xEA73, 0xEA70), 0xEA70), 0xEA70), 0, 0, 0);
             asm { nop }
         }
     }
@@ -72,7 +72,7 @@ void func_01F28D00(void) {
         func_243010();
         if ((func_287330() & 0xFF) == 0) {
             func_287220(0x3F4, 0, 0, 0);
-            func_287220(0xEA69, 0, 0, 0);
+            func_287220(V2001(V2001(V2001(0xEA69, 0xEA66), 0xEA66), 0xEA66), 0, 0, 0);
             asm { nop }
         }
     }
@@ -102,6 +102,9 @@ void func_01F28D00(void) {
                     func_135880(&D_01F2BA60);
                 }
                 break;
+#ifndef VERSION_2001
+#ifndef VERSION_2001
+#ifndef VERSION_2001
             case 0x211:
                 func_1B7130(&st, 0xB, 0);
                 break;
@@ -126,6 +129,9 @@ void func_01F28D00(void) {
                 func_135880(&D_01F2BBF0);
                 func_135880(&D_01F2BE20);
                 break;
+#endif
+#endif
+#endif
             }
         }
     }
