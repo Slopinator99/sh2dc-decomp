@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p --asm-mark */
 /* ov_auto score 394 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -99,7 +100,7 @@ void func_01F269A0(void) {
                 ITOF_W(n, a);
                 n = 0x20;
                 ITOF(n, b);
-                asm { nop; nop; div.s t, a, b }
+                asm { V2001A(nop; nop;, ) div.s t, a, b }
                 func_19A1B0(0x4DB8, t);
                 func_19A270(0x4DB8, 1);
                 func_214540(1);

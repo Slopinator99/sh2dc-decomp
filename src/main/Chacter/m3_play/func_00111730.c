@@ -13,7 +13,7 @@ static inline void cpv(register f32 *s, register f32 *d) {
         .set reorder
     }
 }
-#ifdef VERSION_2001
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
 static inline void get_pos(register Sub *s, register f32 *d) {
     asm {
         lq t7, 0x20(s)
@@ -38,6 +38,8 @@ static inline void set_rot(register Sub *s, register f32 *d) {
         sq t7, 0x30(s)
     }
 }
+#endif
+#ifdef VERSION_2001
 #define mv(s) func_0010B2D0()
 #else
 static inline void mv(Sub *s) {
@@ -53,7 +55,7 @@ void func_00111730(Sub *s) {
     f32 rot[4];
     switch (s->st) {
     case 0:
-#ifdef VERSION_2001
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
         get_pos(s, pos);
         get_rot(s, rot);
         func_001077E0(s);
@@ -66,7 +68,7 @@ void func_00111730(Sub *s) {
         cpv(pos, s->pos);
         cpv(rot, s->rot);
 #endif
-#ifdef VERSION_2001
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
         {
             f32 *p = s->pos;
             func_00120FB0(s, p, s->rot[1]);

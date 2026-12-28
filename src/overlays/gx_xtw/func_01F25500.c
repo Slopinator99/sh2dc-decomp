@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -119,7 +120,7 @@ s32 func_01F25500(void) {
         D_1137700.f = D_1137700.f + 30.0f * func_206960();
         if (D_1236267 == 1) {
             s32 v;
-            { f32 f = D_1137700.f; asm { nop; cvt.w.s f, f; mfc1 v, f } }
+            { f32 f = D_1137700.f; asm { V2001A(nop;, ) cvt.w.s f, f; mfc1 v, f } }
             if (v > D_01F270E0[D_01F27188].end) {
                 func_1BE010();
                 D_01F27188 = D_01F27188 + 1;
@@ -129,7 +130,7 @@ s32 func_01F25500(void) {
                 f32 f = D_1137700.f;
                 s32 i;
                 s32 t;
-                asm { nop; cvt.w.s f, f; mfc1 t, f }
+                asm { V2001A(nop;, ) cvt.w.s f, f; mfc1 t, f }
                 i = D_01F27188;
                 if (t > D_01F270E0[i].start && !((D_1144FB8 >> 3) & 1)) {
                     func_1C4030(&D_11C1E80, (u16)(i + 1));

@@ -70,7 +70,7 @@ s32 func_01F25B90(void) {
             s32 i;
             s32 t;
             asm { 
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
 nop;
 #endif
 cvt.w.s f, f; mfc1 t, f }
@@ -82,7 +82,7 @@ cvt.w.s f, f; mfc1 t, f }
         }
         if (!(D_1137700 <= 750.0f)) {
             ST(0x1F);
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
             asm { nop }
 #endif
         }
@@ -109,7 +109,7 @@ cvt.w.s f, f; mfc1 t, f }
             s32 i;
             s32 t;
             asm { 
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
 nop;
 #endif
 cvt.w.s f, f; mfc1 t, f }

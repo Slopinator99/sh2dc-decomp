@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G8 */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -14,8 +15,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 f32 HH_ClassWrapper_Float_Clamp(f32 v, f32 lo, f32 hi) {
     register f32 r __asm__("$f12") = v;
-    __asm__("max.s %0, %0, %1" : "+f"(r) : "f"(lo));
-    __asm__("min.s %0, %0, %1" : "+f"(r) : "f"(hi));
+    __asm__("max.s %0, %0, %1" V2001A(, "\n\tnop") : "+f"(r) : "f"(lo));
+    __asm__("min.s %0, %0, %1" V2001A(, "\n\tnop") : "+f"(r) : "f"(hi));
     {
         register f32 o __asm__("$f0");
         __asm__("mov.s %0, %1" : "=f"(o) : "f"(r));

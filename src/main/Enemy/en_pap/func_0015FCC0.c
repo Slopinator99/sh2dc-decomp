@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "saigo_as_e01.h"
 #include "jp_as_eu.h"
 #include "version.h"
 /* enPAPCtrlAttack (src/Enemy/en_pap.c, beta debug symbols, align) */
@@ -116,7 +117,11 @@ asm void enPAPCtrlAttack(void) {
     .word 0x100000BE /* b .L00160120 */
     nop
     paddub $a0, $s0, $zero
+#ifdef VERSION_SAIGO
+    addiu $a1, $zero, 0x3F
+#else
     addiu $a1, $zero, V2001(0x3F, 0x39)
+#endif
     jal enAttackCheck
     nop
     paddub $a0, $s0, $zero
@@ -240,7 +245,11 @@ asm void enPAPCtrlAttack(void) {
     .word V2001(0x10000045, 0x10000044) /* b .L00160120 */
     nop
     paddub $a0, $s0, $zero
+#ifdef VERSION_SAIGO
+    addiu $a1, $zero, 0x40
+#else
     addiu $a1, $zero, V2001(0x40, 0x3A)
+#endif
     jal enAttackCheckHug
     nop
     jal enCheckHuggedPlayer

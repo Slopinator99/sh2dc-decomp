@@ -1,5 +1,6 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 asm void func_01F278F0(void) {
     addiu $sp, $sp, -160
     .word 0x7FBF0010 /* sq $ra, 0x10($sp) */
@@ -9,10 +10,10 @@ asm void func_01F278F0(void) {
     dsll32 $a1, $a1, 0
     .word 0x0C074440 /* jal func_1D1100 */
     nop
-    .word 0x10400149 /* beqz $v0, .L01F27E38 */
+    .word SAIGO(0x10400149, 0x1040014B) /* beqz $v0, .L01F27E38 */
     nop
     paddub $s0, $zero, $zero
-    .word 0x10000042 /* b .L01F27A28 */
+    .word SAIGO(0x10000042, 0x10000046) /* b .L01F27A28 */
     nop
     sll $a0, $s0, 2
     .word 0x3C0301F3 /* lui $v1, %hi(D_01F29A70) */
@@ -21,6 +22,9 @@ asm void func_01F278F0(void) {
     lbu $v1, 0x0($v1)
     negu $v1, $v1
     mtc1 $v1, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     cvt.s.w $f0, $f0
     sll $v1, $s0, 1
     addu $v1, $v1, $s0
@@ -39,6 +43,9 @@ asm void func_01F278F0(void) {
     negu $a1, $a1
     sra $a1, $a1, 1
     mtc1 $a1, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x28($v1)
     .word 0x3C0501F3 /* lui $a1, %hi(D_01F29A72) */
@@ -47,14 +54,22 @@ asm void func_01F278F0(void) {
     lbu $a1, 0x0($a1)
     negu $a1, $a1
     mtc1 $a1, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x30($v1)
     .word 0x3C0501F3 /* lui $a1, %hi(D_01F29A71) */
     .word 0x24A59A71 /* addiu $a1, $a1, %lo(D_01F29A71) */
     addu $a1, $a1, $a0
     lbu $a1, 0x0($a1)
-    nop
+#ifdef VERSION_SAIGO
     mtc1 $a1, $f0
+#endif
+    nop
+#ifndef VERSION_SAIGO
+    mtc1 $a1, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x24($v1)
     .word 0x3C0501F3 /* lui $a1, %hi(D_01F29A71) */
@@ -68,19 +83,27 @@ asm void func_01F278F0(void) {
     addu $a1, $a2, $a1
     sra $a1, $a1, 1
     mtc1 $a1, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x2C($v1)
     .word 0x3C0501F3 /* lui $a1, %hi(D_01F29A73) */
     .word 0x24A59A73 /* addiu $a1, $a1, %lo(D_01F29A73) */
     addu $a0, $a1, $a0
     lbu $a0, 0x0($a0)
-    nop
+#ifdef VERSION_SAIGO
     mtc1 $a0, $f0
+#endif
+    nop
+#ifndef VERSION_SAIGO
+    mtc1 $a0, $f0
+#endif
     cvt.s.w $f0, $f0
     swc1 $f0, 0x34($v1)
     addiu $s0, $s0, 0x1
     slti $v1, $s0, 0x5
-    .word 0x1460FFBD /* bnez $v1, .L01F27924 */
+    .word SAIGO(0x1460FFBD, 0x1460FFB9) /* bnez $v1, .L01F27924 */
     nop
     lui $at, (0x11377C8 >> 16)
     lw $v1, (0x11377C8 & 0xFFFF)($at)
@@ -265,17 +288,19 @@ asm void func_01F278F0(void) {
     lw $v1, (0x11377C8 & 0xFFFF)($at)
     srl $v1, $v1, 6
     andi $v1, $v1, 0x1
-    .word 0x14600049 /* bnez $v1, .L01F27E38 */
+    .word SAIGO(0x14600049, 0x14600047) /* bnez $v1, .L01F27E38 */
     nop
     paddub $s0, $zero, $zero
-    .word 0x10000042 /* b .L01F27E28 */
+    .word SAIGO(0x10000042, 0x10000040) /* b .L01F27E28 */
     nop
     sll $a0, $s0, 2
     .word 0x3C0301F3 /* lui $v1, %hi(D_01F29A90) */
     .word 0x24639A90 /* addiu $v1, $v1, %lo(D_01F29A90) */
     addu $v1, $v1, $a0
     lh $v1, 0x0($v1)
+#ifndef VERSION_SAIGO
     nop
+#endif
     .word 0x48A32000 /* qmtc2.ni $v1, $vf4 */
     vitof4.x $vf4, $vf4
     .word 0x482F2000 /* qmfc2.ni $t7, $vf4 */
@@ -291,7 +316,9 @@ asm void func_01F278F0(void) {
     .word 0x24639A92 /* addiu $v1, $v1, %lo(D_01F29A92) */
     addu $v1, $v1, $a0
     lh $v1, 0x0($v1)
+#ifndef VERSION_SAIGO
     nop
+#endif
     .word 0x48A32000 /* qmtc2.ni $v1, $vf4 */
     vitof4.x $vf4, $vf4
     .word 0x482F2000 /* qmfc2.ni $t7, $vf4 */
@@ -336,7 +363,7 @@ asm void func_01F278F0(void) {
     addiu $s0, $s0, 0x1
     nop
     slti $v1, $s0, 0x9
-    .word 0x1460FFBD /* bnez $v1, .L01F27D24 */
+    .word SAIGO(0x1460FFBD, 0x1460FFBF) /* bnez $v1, .L01F27D24 */
     nop
     nop
     .word 0x7BBF0010 /* lq $ra, 0x10($sp) */

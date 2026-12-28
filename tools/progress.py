@@ -15,16 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DECL = re.compile(r"^nonmatching (func_[0-9A-Fa-f]+), (0x[0-9A-Fa-f]+)")
-# PS2 versions in the README list. MATCHED follows `versions` in main(). PLANNED: title, serial, state
-# (shares from tools/compare_versions.py).
+# PS2 versions in the README list. MATCHED follows `versions` in main().
 MATCHED = [("USA, disc version 2.01", "`SLUS_202.28`"), ("Europe, Director's Cut, disc version 1.02", "`SLES_511.56`")]
-def not_started(share, overlays):
-    return (f"Not started. An estimate, not a match: {share} of the functions of version 2.01, and {overlays}, are already the "
-            "same as in a version above. They count once they are proven against this version's own files.")
-
-
-PLANNED = [
-    ("Japan, Saigo no Uta, disc version 1.50", "`SLPM_650.98`", not_started("about 98%", "32 of its 60 overlays"))]
 BUCKET = 0x10000  # report granularity in bytes of address space
 
 
@@ -202,6 +194,7 @@ def main():
     # Korea matches, the 2001 releases are in progress: tools/link_pal.py and tools/link_overlay_pal.py count what matches
     for version, prefix, title, serial in (
             ("ntsc-k", "kr", "Korea, disc version 1.01", "SLKA_250.01"),
+            ("ntsc-j-saigo", "jp-saigo", "Japan, Saigo no Uta, disc version 1.50", "SLPM_650.98"),
             ("pal-2001", "eu-2001", "Europe, original 2001 release, disc version 1.10", "SLES_503.82"),
             ("ntsc-u-2001", "us-2001", "USA, original 2001 release, disc version 1.20", "SLUS_202.28"),
             ("ntsc-j-2001", "jp-2001", "Japan, original 2001 release, disc version 1.50", "SLPM_650.51")):
@@ -224,8 +217,6 @@ def main():
               [f"Serial: `{serial}`", "", "All of its code matches." if parts[2]["matched"] == parts[2]["total"] else "In progress.", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own]
               + ["", f"| | Main executable | {files} overlays | Total |", "|---|---:|---:|---:|"]
               + [f"| {what.replace(':', ',')} | {' | '.join(share_of(*count(e)) for e in parts)} |" for _, what, count in measures])
-    for title, serial, state in PLANNED:
-        block(title, 0, [f"Serial: {serial}", "", state])
 
     versioned = {}
     for key, label, done, total in gauges:

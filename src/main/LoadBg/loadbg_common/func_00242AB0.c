@@ -1,4 +1,5 @@
 /* FPOSfromBPOS (src/LoadBg/loadbg_common.c, beta debug symbols, align) */
+#include "saigo_as_2001.h"
 #include "version.h"
 int func_002C1C60(float);
 

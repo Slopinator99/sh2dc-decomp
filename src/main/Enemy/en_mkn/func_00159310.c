@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -94,10 +95,10 @@ void func_00159310(En *dp) {
             if (d <= dp->scp->pos[1]) {
                 switch (func_00144A10()) {
                 case 2:
-                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(V2001(0x9D3B, 0x9D33), q, v); }
+                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(V2001N(0x9D3B, 0x9D33), q, v); }
                     break;
                 case 3:
-                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(V2001(0x9D46, 0x9D3E), q, v); }
+                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(V2001N(0x9D46, 0x9D3E), q, v); }
                     break;
                 }
                 dp->scp->pos[1] = d;

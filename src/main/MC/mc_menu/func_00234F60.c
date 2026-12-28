@@ -83,7 +83,7 @@ if (n > 0 && n < 100 && (D_011F3310 & 0x40))
 #ifdef VERSION_KR
 { char buf[32]; func_0029AF08(buf, D_PAL_003CB370, n); func_001BEE60(func_001773F0(buf), 0x24, 0x6E); }
 #else
-{ D_01169A12 = n / 10 + JP(0x10, 0x172); D_01169A14 = n % 10 + JP(0x10, 0x172); D_01169A16 = 0xFFFF; D_01169A18 = 0; func_001BEE60(func_001C3FE0(D_011C1E80, V2001(PAL(0x9D, 0x40), JP(0x40, 0x4D))), 0x24, 0x6E); }
+{ D_01169A12 = n / 10 + JPS(0x10, 0x172); D_01169A14 = n % 10 + JPS(0x10, 0x172); D_01169A16 = 0xFFFF; D_01169A18 = 0; func_001BEE60(func_001C3FE0(D_011C1E80, JPS(V2001(PAL(0x9D, 0x40), 0x40), 0x4D)), 0x24, 0x6E); }
 #endif
 for (n = W->x2B4F6[port], i = 0; i < 5; i++, n++) { if (n > fmax || (n == fmax && W->x2B506 >= 2)) break;
 if (n == 0 || n == fmax || NE(SV[n].p0, SV[n - 1].p0)) { Q(0x797, 0x79D) }

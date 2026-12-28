@@ -1,0 +1,10 @@
+# written by tools/map_overlays.py ntsc-j-saigo
+# overlay, first NTSC-U v2.01 data address, bytes the data from there on moved (on top of the load address)
+gx_tww 0x01F2E6E4 0x10
+gx_tww 0x01F2E720 -0x10
+gx_xmy 0x01F27208 0x4
+gx_xmy 0x01F27234 -0x4
+gx_xtw 0x01F25F00 -0x80
+gy_hxw 0x01F27080 0x80
+gy_hzf 0x01F28B80 0x80
+gz_erc 0x01F26E00 0x80

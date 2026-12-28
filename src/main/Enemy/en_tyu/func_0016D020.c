@@ -1,4 +1,5 @@
 /* enTYUCheckUnderWall (src/Enemy/en_tyu.c, beta debug symbols, fill) */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void clCheckHitEyesOnlyWall(void);
 void func_00145A10(void);
@@ -40,7 +41,11 @@ asm void enTYUCheckUnderWall(void) {
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x1
+#ifdef VERSION_SAIGO
+    .word 0x14830020 /* bne $a0, $v1, .L0016D12C */
+#else
     .word 0x1483001F /* bne $a0, $v1, .L0016D12C */
+#endif
     nop
     addiu $a0, $sp, 0x50
     addiu $v1, $s0, 0x20
@@ -54,6 +59,9 @@ asm void enTYUCheckUnderWall(void) {
     sqc2 $vf4, 0x0($a0)
     lui $v1, (0x42480000 >> 16)
     mtc1 $v1, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($a0)
     qmtc2.ni $t7, $vf5
@@ -70,7 +78,11 @@ asm void enTYUCheckUnderWall(void) {
     lwc1 $f0, 0x58($sp)
     lw $v1, 0x20($s1)
     swc1 $f0, 0x28($v1)
+#ifdef VERSION_SAIGO
+    .word 0x10000047 /* b .L0016D240 */
+#else
     .word 0x10000046 /* b .L0016D240 */
+#endif
     nop
     lw $v0, 0x20($s1)
     addiu $a0, $v0, 0xE0
@@ -100,7 +112,11 @@ asm void enTYUCheckUnderWall(void) {
     addiu $v1, $v1, 0x1
     sw $v1, 0xE4($s1)
     slti $at, $v1, 0x6
+#ifdef VERSION_SAIGO
+    .word 0x14200029 /* bnez $at, .L0016D240 */
+#else
     .word 0x14200028 /* bnez $at, .L0016D240 */
+#endif
     nop
     lw $v0, 0x20($s1)
     addiu $s0, $v0, 0x20
@@ -124,6 +140,9 @@ asm void enTYUCheckUnderWall(void) {
     sqc2 $vf4, 0x0($a0)
     lui $v1, (0x42480000 >> 16)
     mtc1 $v1, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     mfc1 $t7, $f0
     lqc2 $vf4, 0x0($a0)
     qmtc2.ni $t7, $vf5

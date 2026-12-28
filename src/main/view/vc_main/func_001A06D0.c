@@ -213,7 +213,7 @@ asm void vcMakeFarWatchTgtPos(void) {
     jal shAngleRegulate
     nop
     mov.s $f22, $f0
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v1, $s0, 0x1A0
     addiu $v0, $s0, 0x70
     lwc1 $f0, 0x0($v1)
@@ -290,14 +290,14 @@ asm void vcMakeFarWatchTgtPos(void) {
     lwc1 $f0, 0x4($s1)
     sub.s $f0, $f1, $f0
     swc1 $f0, 0x50($sp)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v0, $s0, 0x70
     lwc1 $f0, 0x0($v0)
 #else
     lwc1 $f0, 0x70($s0)
 #endif
     lwc1 $f8, 0x0($s1)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lwc1 $f9, 0x8($v0)
 #else
     lwc1 $f9, 0x78($s0)
@@ -308,7 +308,7 @@ asm void vcMakeFarWatchTgtPos(void) {
     mula.s $f0, $f0
     madd.s $f0, $f9, $f9
     .word 0x46000004 /* c1 0x4 */
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     swc1 $f0, 0x58($sp)
@@ -331,14 +331,14 @@ asm void vcMakeFarWatchTgtPos(void) {
     lwc1 $f0, 0x4($s1)
     sub.s $f0, $f1, $f0
     swc1 $f0, 0x50($sp)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v0, $s0, 0x70
     lwc1 $f0, 0x0($v0)
 #else
     lwc1 $f0, 0x70($s0)
 #endif
     lwc1 $f8, 0x0($s1)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lwc1 $f9, 0x8($v0)
 #else
     lwc1 $f9, 0x78($s0)
@@ -349,7 +349,7 @@ asm void vcMakeFarWatchTgtPos(void) {
     mula.s $f0, $f0
     madd.s $f0, $f9, $f9
     .word 0x46000004 /* c1 0x4 */
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     swc1 $f0, 0x58($sp)
@@ -358,14 +358,14 @@ asm void vcMakeFarWatchTgtPos(void) {
     nop
     sub.s $f0, $f0, $f20
     swc1 $f21, 0x4($s1)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v0, $s0, 0x70
     lwc1 $f20, 0x0($v0)
 #else
     lwc1 $f20, 0x70($s0)
 #endif
     lwc1 $f8, 0x0($s1)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lwc1 $f9, 0x4($v0)
 #else
     lwc1 $f9, 0x74($s0)
@@ -373,7 +373,7 @@ asm void vcMakeFarWatchTgtPos(void) {
     sub.s $f20, $f20, $f8
     lwc1 $f10, 0x4($s1)
     mula.s $f20, $f20
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lwc1 $f20, 0x8($v0)
 #else
     lwc1 $f20, 0x78($s0)
@@ -384,7 +384,7 @@ asm void vcMakeFarWatchTgtPos(void) {
     madda.s $f9, $f9
     madd.s $f20, $f20, $f20
     .word 0x46140504 /* c1 0x140504 */
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
     nop
 #endif

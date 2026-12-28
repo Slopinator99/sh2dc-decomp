@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* Maria work-area init (src/Chacter/m3_maria_sub.c, after MariaCheckSound) */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef struct {
     char pad00[0xAC];

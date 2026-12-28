@@ -35,7 +35,7 @@ asm void shGetJamesWeaponPos(void) {
     addiu $a1, $zero, -1
     jal shCharacterGetSubCharacter
     nop
-    .word V2001(0x10400099, 0x10400096) /* beqz $v0, .L00121FA8 */
+    .word V2001A(0x10400099, 0x10400096) /* beqz $v0, .L00121FA8 */
     nop
     addiu $a3, $v0, 0x60
     addiu $a2, $sp, 0x80
@@ -51,11 +51,11 @@ asm void shGetJamesWeaponPos(void) {
     nop
     lw $s0, 0xA0($v0)
     addiu $v0, $zero, 0x1
-    .word V2001(0x12220017, 0x12220016) /* beq $s1, $v0, .L00121DE0 */
+    .word V2001A(0x12220017, 0x12220016) /* beq $s1, $v0, .L00121DE0 */
     nop
     .word 0x12200003 /* beqz $s1, .L00121D98 */
     nop
-    .word V2001(0x10000025, 0x10000023) /* b .L00121E28 */
+    .word V2001A(0x10000025, 0x10000023) /* b .L00121E28 */
     nop
     addiu $a2, $s0, 0x10
     addiu $a1, $sp, 0xC0
@@ -69,7 +69,7 @@ asm void shGetJamesWeaponPos(void) {
     addiu $a1, $a1, 0x8
     .word 0x1C80FFF8 /* bgtz $a0, .L00121DA4 */
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v1, $sp, 0x50
     addiu $v0, $s0, 0x40
     lq $t7, 0x0($v0)
@@ -79,7 +79,7 @@ asm void shGetJamesWeaponPos(void) {
     lq $t7, 0x40($s0)
     sq $t7, 0x0($v0)
 #endif
-    .word V2001(0x10000013, 0x10000012) /* b .L00121E28 */
+    .word V2001A(0x10000013, 0x10000012) /* b .L00121E28 */
     nop
     lw $v0, 0x0($s0)
     addiu $a2, $v0, 0x10
@@ -95,7 +95,7 @@ asm void shGetJamesWeaponPos(void) {
     .word 0x1C80FFF8 /* bgtz $a0, .L00121DF0 */
     nop
     lw $v0, 0x0($s0)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v1, $v0, 0x40
     addiu $v0, $sp, 0x50
     lq $t7, 0x0($v1)
@@ -119,11 +119,11 @@ asm void shGetJamesWeaponPos(void) {
     lq $t7, 0x0($v0)
     sq $t7, 0x0($s3)
     addiu $v0, $zero, 0x1
-    .word V2001(0x1222001E, 0x1222001D) /* beq $s1, $v0, .L00121EDC */
+    .word V2001A(0x1222001E, 0x1222001D) /* beq $s1, $v0, .L00121EDC */
     nop
     .word 0x12200003 /* beqz $s1, .L00121E78 */
     nop
-    .word V2001(0x10000039, 0x10000038) /* b .L00121F58 */
+    .word V2001A(0x10000039, 0x10000038) /* b .L00121F58 */
     nop
     lw $v0, 0x0($s0)
     addiu $a2, $v0, 0x10
@@ -139,7 +139,7 @@ asm void shGetJamesWeaponPos(void) {
     .word 0x1C80FFF8 /* bgtz $a0, .L00121E88 */
     nop
     lw $v0, 0x0($s0)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v1, $v0, 0x40
     addiu $v0, $sp, 0x60
     lq $t7, 0x0($v1)

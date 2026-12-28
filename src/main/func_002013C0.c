@@ -7,6 +7,6 @@ void func_001F5930();
 void func_001F5880();
 
 void func_002013C0(void) {
-    JP(func_001F5930, func_001F5880)();
+    JPS(func_001F5930, func_001F5880)();
     D_01180070 = D_011C17D0;
 }

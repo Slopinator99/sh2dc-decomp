@@ -1,4 +1,5 @@
 /* Se3dControl (src/sound/sh_sound.c, beta debug symbols, align) */
+#include "saigo_as_2001.h"
 #include "version.h"
 #ifndef VERSION_2001
 #pragma peephole off

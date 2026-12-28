@@ -41,9 +41,9 @@ static inline f32 clampf(register f32 v, register f32 hi, register f32 lo) {
     asm {
         .set noreorder
         max.s v, v, lo
-        V2001(, nop)
+        V2001A(, nop)
         min.s v, v, hi
-        V2001(, nop)
+        V2001A(, nop)
         .set reorder
     }
     return v;

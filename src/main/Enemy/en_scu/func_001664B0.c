@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* enSCUCtrlChase (src/Enemy/en_scu.c, beta debug symbols, align) */
 typedef signed char s8;

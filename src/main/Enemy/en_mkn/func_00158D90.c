@@ -45,17 +45,17 @@ asm void enMKNCtrlWaitFall(void) {
     nop
     lb $a0, 0x3($s1)
     addiu $v1, $zero, 0x3
-    .word V2001(0x1083013A, 0x10830138) /* beq $a0, $v1, .L001592C4 */
+    .word V2001A(0x1083013A, 0x10830138) /* beq $a0, $v1, .L001592C4 */
     nop
     addiu $v1, $zero, 0x2
-    .word V2001(0x1083010B, 0x1083010A) /* beq $a0, $v1, .L00159214 */
+    .word V2001A(0x1083010B, 0x1083010A) /* beq $a0, $v1, .L00159214 */
     nop
     addiu $v1, $zero, 0x1
-    .word V2001(0x1083004B, 0x1083004C) /* beq $a0, $v1, .L00158F20 */
+    .word V2001A(0x1083004B, 0x1083004C) /* beq $a0, $v1, .L00158F20 */
     nop
     .word 0x10800003 /* beqz $a0, .L00158E08 */
     nop
-    .word V2001(0x1000013A, 0x10000138) /* b .L001592EC */
+    .word V2001A(0x1000013A, 0x10000138) /* b .L001592EC */
     nop
     paddub $a0, $s1, $zero
     jal enGetPlayerDistance
@@ -65,7 +65,7 @@ asm void enMKNCtrlWaitFall(void) {
     nop
     c.lt.s $f0, $f1
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     .word 0x45000130 /* bc1f .L001592EC */
 #else
     .word 0x4500012E /* bc1f 0x554 */
@@ -124,7 +124,7 @@ asm void enMKNCtrlWaitFall(void) {
     div.s $f0, $f0, $f20
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
     mfc1 $v1, $f0
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     sh $v1, 0xC($s1)
@@ -132,7 +132,7 @@ asm void enMKNCtrlWaitFall(void) {
     lb $v1, 0x3($s1)
     addiu $v1, $v1, 0x1
     sb $v1, 0x3($s1)
-    .word V2001(0x100000F4, 0x100000F1) /* b .L001592EC */
+    .word V2001A(0x100000F4, 0x100000F1) /* b .L001592EC */
     nop
     paddub $a0, $s1, $zero
     jal func_00145A10
@@ -189,17 +189,17 @@ asm void enMKNCtrlWaitFall(void) {
     nop
     c.lt.s $f1, $f0
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     .word 0x45000006 /* bc1f .L00159018 */
 #else
     .word 0x45000005 /* bc1f 0x288 */
 #endif
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v0, $s1, 0x40
 #endif
     lq $t7, 0x0($a0)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     sq $t7, 0x0($v0)
 #else
     sq $t7, 0x40($s1)
@@ -227,7 +227,7 @@ asm void enMKNCtrlWaitFall(void) {
     swc1 $f0, 0xE4($s1)
     swc1 $f0, 0x44($s1)
     lw $v0, 0x20($s1)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v1, $v0, 0x20
     addiu $v0, $sp, 0x40
     lq $t7, 0x0($v1)
@@ -266,7 +266,7 @@ asm void enMKNCtrlWaitFall(void) {
     lwc1 $f0, 0x24($v1)
     c.le.s $f20, $f0
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     .word 0x4500007E /* bc1f .L001592EC */
 #else
     .word 0x4500007D /* bc1f 0x554 */
@@ -322,7 +322,7 @@ asm void enMKNCtrlWaitFall(void) {
     lb $v1, 0x3($s1)
     addiu $v1, $v1, 0x1
     sb $v1, 0x3($s1)
-    .word V2001(0x1000004A, 0x10000049) /* b .L001592EC */
+    .word V2001A(0x1000004A, 0x10000049) /* b .L001592EC */
     nop
     paddub $a0, $s1, $zero
     jal enGetPlayerDistance
@@ -333,7 +333,7 @@ asm void enMKNCtrlWaitFall(void) {
     nop
     c.lt.s $f0, $f1
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     .word 0x4500003F /* bc1f .L001592EC */
 #else
     .word 0x4500003E /* bc1f 0x554 */
@@ -345,16 +345,16 @@ asm void enMKNCtrlWaitFall(void) {
     lwc1 $f0, 0x48($sp)
     lw $v1, 0x20($s1)
     swc1 $f0, 0x28($v1)
-    .word V2001(0x10000037, 0x10000036) /* b .L001592EC */
+    .word V2001A(0x10000037, 0x10000036) /* b .L001592EC */
     nop
     lw $a0, 0x14($s1)
     addiu $v1, $zero, -1
-    .word V2001(0x14830033, 0x14830032) /* bne $a0, $v1, .L001592EC */
+    .word V2001A(0x14830033, 0x14830032) /* bne $a0, $v1, .L001592EC */
     nop
     paddub $a0, $s1, $zero
     jal enReduceTimer
     nop
-    .word V2001(0x1C40002E, 0x1C40002D) /* bgtz $v0, .L001592EC */
+    .word V2001A(0x1C40002E, 0x1C40002D) /* bgtz $v0, .L001592EC */
     nop
     paddub $a0, $s1, $zero
     addiu $a1, $zero, 0x17
@@ -369,7 +369,7 @@ asm void enMKNCtrlWaitFall(void) {
     lui $v0, (0x443B8000 >> 16)
     ori $v0, $v0, (0x443B8000 & 0xFFFF)
     mtc1 $v0, $f14
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     nop
     mov.s $f15, $f14
 #endif
@@ -377,7 +377,7 @@ asm void enMKNCtrlWaitFall(void) {
     mtc1 $v0, $f12
     lui $v0, (0x44480000 >> 16)
     mtc1 $v0, $f13
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     .word 0x460073C6 /* mov.s $f15,$f14 */
 #endif
     paddub $a0, $s1, $zero

@@ -2,6 +2,7 @@
 """Give `asm` block functions the few instructions that differ in the 2001 releases (run `make pal-2001 ntsc-u-2001` first).
 
   tools/version_asm.py [--apply] [--same 0.55] [--only ADDRESS,...]
+  tools/version_asm.py --saigo [...]    the same for Saigo no Uta alone (#ifdef VERSION_SAIGO blocks)
 
 The compiled block is aligned with the original of each release. Constants become V2001(now, then), other differing
 instructions go into #ifndef VERSION_2001 blocks. A function is only written if both releases have it, at least the share
@@ -16,13 +17,15 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-args, sys.argv = sys.argv[1:], sys.argv[:1]
+args = sys.argv[1:]
+sys.argv = sys.argv[:1] + (["ntsc-j-saigo"] if "--saigo" in args else [])
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import version_consts as vc
 
 L, V = vc.L, vc.V
 DEFS = {"pal-2001": ["VERSION_PAL", "VERSION_2001"], "ntsc-u-2001": ["VERSION_2001"]}
 EVERY = {"now": [], "dc": ["VERSION_PAL"], **DEFS}
+SAIGO = ["VERSION_SAIGO"]
 
 
 class Release:
@@ -67,7 +70,7 @@ def instructions(lines, defs):
         if lines[i].startswith("}"):
             break
         l = re.sub(r"/\*.*?\*/", "", lines[i])
-        l = re.sub(r"\bV2001\(([^,()]*),([^,()]*)\)", r"\2" if "VERSION_2001" in defs else r"\1", l).strip()
+        l = re.sub(r"\bV2001[AN]?\(([^,()]*),([^,()]*)\)", r"\2" if "VERSION_2001" in defs else r"\1", l).strip()
         if l and not l.endswith(":") and not l.startswith(("ASM_", ".set", "//")):
             out.append((i, 2 if re.match(r"(la|li\.s|dla)\b", l) else 1))
     return out
@@ -269,6 +272,38 @@ def merge(lines, a, b):
     return "\n".join(out + lines[k:])
 
 
+def saigo(s, r, limit):
+    """the same for one release, Saigo no Uta: whole lines in #ifdef VERSION_SAIGO"""
+    source = L.read(vc.src[s])
+    why = "no alignment"
+    for mnemonics in (True, False):
+        text, share = source, 0
+        for _ in range(4):  # what moves an instruction can bring back a nop of the assembler
+            lines = text.split("\n")
+            h = re.search(r'#include "saigo_as_(2001|e01)\.h"', text)
+            defs = SAIGO + ([] if not h else ["VERSION_2001"] + (["VERSION_PAL"] if h[1] == "e01" else []))
+            d = differences(lines, defs, r, s, mnemonics) if s in r.at else None
+            if d is None:
+                break
+            share = share or d[1]
+            if d[1] < limit:
+                why = "too different"
+                break
+            if not d[0]:
+                if all(build2(text, e) == build2(source, e) for e in EVERY.values()):
+                    return s, text, share, "identical"
+                why = "changes another version"
+                break
+            why = "still differs"
+            for i, j, new, _ in sorted(d[0], reverse=True):
+                new = [re.sub(r"V2001\([^,()]+, ([^,()]+)\)", r"\1", l) for l in new]
+                old = lines[i:j]
+                block = (["#ifdef VERSION_SAIGO", *new] if new else []) + ((["#else"] if new else ["#ifndef VERSION_SAIGO"]) + old if old else []) + ["#endif"]
+                lines[i:j] = block
+            text = vc.ensure("\n".join(lines))
+    return s, None, share, why
+
+
 def one(s, eu, us, limit):
     r = attempt(s, eu, us, limit, True)
     return r if r[1] else attempt(s, eu, us, limit, False)
@@ -301,10 +336,15 @@ def attempt(s, eu, us, limit, mnemonics):
 def main():
     opt = lambda name, default: args[args.index(name) + 1] if name in args else default
     limit, only = float(opt("--same", "0.55")), {int(a, 16) for a in opt("--only", "").split(",") if a}
-    eu, us = Release("pal-2001"), Release("ntsc-u-2001")
-    todo = [s for s in sorted(eu.left | us.left) if s in vc.src and L.is_asm(vc.src[s]) and (not only or s in only)]
+    if "--saigo" in args:
+        jp = Release("ntsc-j-saigo")
+        left, work = jp.left, lambda s: saigo(s, jp, limit)
+    else:
+        eu, us = Release("pal-2001"), Release("ntsc-u-2001")
+        left, work = eu.left | us.left, lambda s: one(s, eu, us, limit)
+    todo = [s for s in sorted(left) if s in vc.src and L.is_asm(vc.src[s]) and (not only or s in only)]
     with ThreadPoolExecutor(min(14, os.cpu_count() or 4)) as pool:
-        result = list(pool.map(lambda s: one(s, eu, us, limit), todo))
+        result = list(pool.map(work, todo))
     for s, text, share, why in sorted(result, key=lambda r: r[3]):
         print(f"{s:08X} {share:.0%} {why}")
         if text and "--apply" in args and text != L.read(vc.src[s]):

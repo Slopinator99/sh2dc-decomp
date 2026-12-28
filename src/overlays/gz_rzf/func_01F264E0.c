@@ -1,5 +1,6 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 asm void func_01F264E0(void) {
     addiu $sp, $sp, -112
     .word 0x7FBF0010 /* sq $ra, 0x10($sp) */
@@ -87,7 +88,7 @@ asm void func_01F264E0(void) {
     .word 0x0C06E01C /* jal func_1B8070 */
     nop
     lb $v0, 0x5($s0)
-    .word 0x10400072 /* beqz $v0, .L01F26804 */
+    .word SAIGO(0x10400072, 0x10400076) /* beqz $v0, .L01F26804 */
     nop
     addiu $a0, $sp, 0x20
     addiu $a1, $zero, 0x44
@@ -123,7 +124,7 @@ asm void func_01F264E0(void) {
     .word 0x34420020 /* ori $v0, $v0, 0x20 */
     sh $v0, 0x62($sp)
     lb $v0, 0x5($s0)
-    .word 0x14430036 /* bne $v0, $v1, .L01F267A4 */
+    .word SAIGO(0x14430036, 0x14430039) /* bne $v0, $v1, .L01F267A4 */
     nop
     lui $at, (0x1137700 >> 16)
     lwc1 $f1, (0x1137700 & 0xFFFF)($at)
@@ -150,6 +151,7 @@ asm void func_01F264E0(void) {
     nop
     mul.s $f0, $f0, $f1
     mfc1 $v0, $f0
+    V2001A(, nop)
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
@@ -160,6 +162,7 @@ asm void func_01F264E0(void) {
     nop
     mul.s $f0, $f0, $f1
     mfc1 $v0, $f0
+    V2001A(, nop)
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
@@ -169,6 +172,7 @@ asm void func_01F264E0(void) {
     nop
     mul.s $f0, $f0, $f1
     mfc1 $v0, $f0
+    V2001A(, nop)
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
@@ -176,7 +180,7 @@ asm void func_01F264E0(void) {
     lh $v0, 0x62($sp)
     .word 0x34420002 /* ori $v0, $v0, 0x2 */
     sh $v0, 0x62($sp)
-    .word 0x10000016 /* b .L01F267F8 */
+    .word SAIGO(0x10000016, 0x10000017) /* b .L01F267F8 */
     nop
     sw $zero, 0x3C($sp)
     addiu $v0, $zero, 0xD00
@@ -199,6 +203,7 @@ asm void func_01F264E0(void) {
     lh $v0, 0x62($sp)
     .word 0x34420002 /* ori $v0, $v0, 0x2 */
     sh $v0, 0x62($sp)
+    V2001A(, nop)
     addiu $a0, $sp, 0x20
     .word 0x0C06E01C /* jal func_1B8070 */
     nop

@@ -139,6 +139,14 @@ build/ntsc-j-2001/src/%.o: V2001 := 1
 build/ntsc-j-2001/src/%.o: src/%.c include/version.h include/asm_mark.h
 	$(COMPILE)
 
+# Saigo no Uta (SLPM_650.98, VER 1.50): v2.01, but like the 2001 code it has the hazard nops of the assembler.
+S_OBJS := $(E01_SRCS:src/%.c=build/ntsc-j-saigo/src/%.o)
+build/ntsc-j-saigo/src/%.o: VDEF := -DVERSION_SAIGO
+build/ntsc-j-saigo/src/%.o: VDEF_MW := -d VERSION_SAIGO
+build/ntsc-j-saigo/src/%.o: V2001 := 1
+build/ntsc-j-saigo/src/%.o: src/%.c include/version.h include/asm_mark.h
+	$(COMPILE)
+
 # The Korean release (SLKA_250.01, VER 1.01): v2.01 with a few changes and its files linked in another order.
 K_OBJS := $(PAL_SRCS:src/%.c=build/ntsc-k/src/%.o)
 build/ntsc-k/src/%.o: VDEF := -DVERSION_KR
@@ -157,6 +165,12 @@ ntsc-u-2001-objs: $(U01_OBJS)
 ntsc-u-2001: link ntsc-u-2001-objs
 	python3 $(TOOLS)/link_pal.py ntsc-u-2001
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-u-2001 --all
+
+.PHONY: ntsc-j-saigo ntsc-j-saigo-objs
+ntsc-j-saigo-objs: $(S_OBJS)
+ntsc-j-saigo: link ntsc-j-saigo-objs
+	python3 $(TOOLS)/link_pal.py ntsc-j-saigo
+	python3 $(TOOLS)/link_overlay_pal.py ntsc-j-saigo --all
 
 .PHONY: ntsc-j-2001 ntsc-j-2001-objs
 ntsc-j-2001-objs: $(J01_OBJS)

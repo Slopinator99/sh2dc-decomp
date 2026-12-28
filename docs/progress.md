@@ -3198,3 +3198,41 @@ are in Japan but not in USA 2001: 00144CB0, 001988E0, 001A6410, 001C5FB0, 001C6F
   from the five files where Japan showed it.
 
 **Still open** (all but `func_00160150` are also open in USA 2001, and most in Europe): the same list as in "Fifth round".
+
+## The Saigo no Uta build (2026-12-28): one function left
+
+`make ntsc-j-saigo` (`SLPM_650.98`, VER 1.50; macro `VERSION_SAIGO`): 5,443 of 5,444 main and 658 of 658 overlay functions match.
+
+It has the content of v2.01 and the file order of the Korean release (the address table was worked out from Korea's), but it was built with
+the settings of the 2001 releases: the assembler's own hazard nops are there, and the small copy helpers fold their addresses
+(`lq 0x20(s)` instead of an address in a register). That alone explains most of the 370 functions marked as changed from v2.01.
+
+- `V2001A(now, then)`: 2001 and Saigo no Uta agree (settings). `V2001N(now, then)`: Saigo no Uta has the value of v2.01 in a file that is
+  otherwise the 2001 one. `SAIGO(other, saigo)`: its own value. `JPS(other, jp)`: both Japanese releases.
+- A file that is the 2001 one as a whole starts with `#include "saigo_as_2001.h"` (173 files) or `"saigo_as_e01.h"` (10, Europe).
+- `tools/version_asm.py --saigo` writes the differing instructions of `asm` functions. In overlays, do not let it replace a line that holds
+  half of an address: `link_overlay_pal.py` moves those by the pair of lines, and a block between them breaks the Director's Cut.
+
+| Where | What Saigo no Uta does differently from v2.01 |
+|---|---|
+| `func_001C86F0` | expects 65,098 (the disc's serial number) |
+| `func_001F6010`, `func_002013C0` | `func_001F5880` and `func_001F5930` (two sets of button assignments) have changed places |
+| `func_00234F60` | the file number uses other digit characters and message 0x4D, as in Japan 2001 |
+| `func_0022CE90` | the title in the memory card icon is as long as in Korea |
+| `func_00236880` | the message about a save says whether the file is free, as in USA and Japan 2001 |
+| `func_001C3840`, `func_00290120`, `func_001EE2F0` | as in Japan 2001 |
+| `func_002804F0` | calls `func_002A8140` directly; `func_001C8C60` does not exist yet, nor do `func_00153F50` and `func_00155680` |
+| `func_0014AE60`, `func_0015AC60`, `func_00166F30` | the same calls with their float constants loaded in another order |
+
+**Left:** `func_001C4470` (font drawing), which is also open in the three 2001 releases: two values are in registers there that our build
+keeps on the stack.
+
+**What it solved for the 2001 releases**
+- `func_00260040`: a copy helper that takes the object, without `#pragma peephole off`.
+- `func_0014E150`: the position argument written as an offset from the object, not as a member.
+- `func_0025B3D0`: hazard nops. `gz_lrw` `func_01F25940`: a branch offset.
+- In all, 3 main and 2 overlay functions more in each of them: Europe 5,295 of 5,344 and 584 of 602, USA 5,274 of 5,333 and 582 of 602,
+  Japan 5,279 of 5,337 and 582 of 602.
+- Still open there although Saigo no Uta matches: `gx_twe` `func_01F26D80` (3 words), `gx_tww` `func_01F28D00`, `gy_hbb` `func_01F25B50`,
+  and `func_00236880` in USA and Japan (18 words; 9 with the cast below, not applied).
+- A cast that changes nothing, like `(s32)k` on an `s32`, can change the registers mwcc picks (`func_00236880`).

@@ -120,7 +120,7 @@ s32 func_01F25B60(void) {
         if (D_1236267 == 1) {
             s32 v0x;
             { f32 f = D_1137700.f; asm { 
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
 nop;
 #endif
 cvt.w.s f, f; mfc1 v0x, f } }
@@ -134,7 +134,7 @@ cvt.w.s f, f; mfc1 v0x, f } }
                 s32 i;
                 s32 t;
                 asm { 
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
 nop;
 #endif
 cvt.w.s f, f; mfc1 t, f }

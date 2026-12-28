@@ -75,7 +75,7 @@ void func_002125B0(Enemy *e) {
                 register float d;
 
                 asm {
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
                     lw a0, 0x20(e)
                     lw v1, 0x20(t)
                     lwc1 d, 0x20(v1)
@@ -126,7 +126,7 @@ void func_002125B0(Enemy *e) {
                 }
                 if (d < 250.0f) {
                     asm {
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
                         lwc1 d, 0x20(v1)
                         lwc1 f8, 0x20(a0)
                         lwc1 f9, 0x28(v1)

@@ -15,7 +15,7 @@ lq t7, 0(s)
 sq t7, 0(d)
 .set reorder
 } }
-#ifdef VERSION_2001
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
 static inline void get1(register SC *s, register void *d) { asm {
 lq t7, 0x20(s)
 sq t7, 0(d)
@@ -25,4 +25,4 @@ lq t7, 0x30(s)
 sq t7, 0(d)
 } }
 #endif
-void func_002084F0(SC *sc) { s16 fr[11] = {52, 19, 0, 99, 23, 7, 71, 10, 55, 0, 27}; s16 an[11] = {2, 1, 2, 0, 0, 0, 2, 0, 0, 2, 1}; f32 pos[4] __attribute__((aligned(16))); f32 rot[4] __attribute__((aligned(16))); AI *ai; s32 d; char buf[128]; switch (sc->st) { case 0: V2001(cpv(&sc->pos, &pos), get1(sc, &pos)); V2001(cpv(&sc->rot, &rot), get2(sc, &rot)); func_002084E0(sc); func_0011FFC0(sc, 1); ai = &D_003C6E50[an[sc->id] + 1]; func_001202F0(sc, 0, 0, ai, func_0011ECD0(sc)); func_00120C00(sc, ((u16 *)ai)[3] + fr[sc->id]); func_001200C0(sc, 1); if (sc->u4 & 4) { if ((d = func_001445C0(12)) != 0) { sc->u1E4 = d; func_00144620(d, sc); } else { sc->u1E4 = 0; } } sc->st++; break; case 1: if (func_001D0710() == 7) { func_0029AF08(buf, D_003C6E80, sc->u2AC); func_001EB250(buf, 8, (sc->id * 8) + 0xC8); } break; } }
+void func_002084F0(SC *sc) { s16 fr[11] = {52, 19, 0, 99, 23, 7, 71, 10, 55, 0, 27}; s16 an[11] = {2, 1, 2, 0, 0, 0, 2, 0, 0, 2, 1}; f32 pos[4] __attribute__((aligned(16))); f32 rot[4] __attribute__((aligned(16))); AI *ai; s32 d; char buf[128]; switch (sc->st) { case 0: V2001A(cpv(&sc->pos, &pos), get1(sc, &pos)); V2001A(cpv(&sc->rot, &rot), get2(sc, &rot)); func_002084E0(sc); func_0011FFC0(sc, 1); ai = &D_003C6E50[an[sc->id] + 1]; func_001202F0(sc, 0, 0, ai, func_0011ECD0(sc)); func_00120C00(sc, ((u16 *)ai)[3] + fr[sc->id]); func_001200C0(sc, 1); if (sc->u4 & 4) { if ((d = func_001445C0(12)) != 0) { sc->u1E4 = d; func_00144620(d, sc); } else { sc->u1E4 = 0; } } sc->st++; break; case 1: if (func_001D0710() == 7) { func_0029AF08(buf, D_003C6E80, sc->u2AC); func_001EB250(buf, 8, (sc->id * 8) + 0xC8); } break; } }

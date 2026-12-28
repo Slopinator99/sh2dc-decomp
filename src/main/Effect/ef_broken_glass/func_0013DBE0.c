@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* ConvertLocalToWorld (src/Effect/ef_broken_glass.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */

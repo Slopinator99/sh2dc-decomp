@@ -35,7 +35,8 @@ OLD = VERSION != "pal-dc"
 if OLD:
     L.select(VERSION)
 DEFINES = [d for d, on in (("VERSION_PAL", VERSION.startswith("pal")), ("VERSION_2001", VERSION.endswith("2001")),
-                              ("VERSION_KR", VERSION == "ntsc-k"), ("VERSION_JP", VERSION.startswith("ntsc-j"))) if on]
+                              ("VERSION_KR", VERSION == "ntsc-k"), ("VERSION_JP", VERSION == "ntsc-j-2001"),
+                              ("VERSION_SAIGO", VERSION == "ntsc-j-saigo")) if on]
 US, PAL = ROOT / "build/ntsc-u/overlays", ROOT / f"build/{VERSION}/overlays"
 HEADER = 0x40
 move_main = L.Shifts(L.CFG / "shifts.txt")
@@ -152,7 +153,7 @@ class Overlay:
             if "VERSION_PAL" in DEFINES:
                 flag = (m := re.search(r"^/\* PAL CFLAGS: (.*?) \*/", t, re.M)) and m.group(1) or flag
             t = "".join(f"#define {d} 1\n" for d in DEFINES) + t
-        if VERSION.endswith("2001"):
+        if VERSION in L.OLD_ASM:
             flag = " ".join(w for w in flag.split() if w != "--orig-mfc1")
         with tempfile.TemporaryDirectory(dir=self.out) as d:
             built = P.compile_src(t, flag, Path(d))

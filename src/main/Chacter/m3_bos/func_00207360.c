@@ -1,4 +1,5 @@
 /* EnemyBOSFunction (src/Chacter/m3_bos.c, beta debug symbols, fill) */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;

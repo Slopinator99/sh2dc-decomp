@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 /* enDrawTriangle (src/Enemy/en_draw.c, beta debug symbols, gap) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "saigo_as_2001.h"
 #include "version.h"
 void shSinF(void);
 void shCosF(void);

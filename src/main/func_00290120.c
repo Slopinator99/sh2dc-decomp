@@ -18,7 +18,7 @@ extern M2C_UNK D_003C9E70;
 extern M2C_UNK D_003C9E90;
 extern s32 D_01101BA4;
 extern u32 D_011377C8;
-#ifdef VERSION_JP
+#if defined(VERSION_JP) || defined(VERSION_SAIGO)
 extern u32 D_011377B4;
 #endif
 extern u32 D_011377CC;
@@ -33,7 +33,7 @@ void func_00290120(void) {
     if ((((D_011377CC >> 0x18) & 1) && !((D_011377CC >> 0x19) & 1)) || ((D_011377EC >> 0x1C) & 1)) {
         var_s0 = 0x168;
     } else if (
-#ifdef VERSION_JP
+#if defined(VERSION_JP) || defined(VERSION_SAIGO)
         ((D_011377B4 & 1) && !((D_011377B4 >> 1) & 1)) ||
 #endif
         (((D_011377C8 >> 0x17) & 1) && !((D_011377C8 >> 0x16) & 1)) || ((D_01101BA4 >> 8) & 1)) {

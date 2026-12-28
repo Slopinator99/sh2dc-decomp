@@ -1,4 +1,5 @@
 /* vcSetRefPosAndCamPosAngByPad (src/view/vc_util.c, beta debug symbols, gap) */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void vwGetViewPosition(void);

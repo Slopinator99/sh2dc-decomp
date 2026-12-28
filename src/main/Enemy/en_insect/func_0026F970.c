@@ -1,4 +1,5 @@
 /* enSetInsect (src/Enemy/en_insect.c, beta debug symbols, align) */
+#include "saigo_as_e01.h"
 #include "jp_as_eu.h"
 #include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */

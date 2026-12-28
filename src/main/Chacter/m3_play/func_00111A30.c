@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* shGetJamesLightPos_Calc_Chest (src/Chacter/m3_play.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_002D1E60[];
@@ -179,12 +180,28 @@ asm void shGetJamesLightPos_Calc_Chest(void) {
     .word 0xAC20F8A8 /* sw $zero, %lo(D_003FF8A8)($at) */
     .word 0x3C010040 /* lui $at, %hi(D_003FF8AC) */
     .word 0xAC20F8AC /* sw $zero, %lo(D_003FF8AC)($at) */
+#ifdef VERSION_SAIGO
+    lui $v0, 0x4049
+#else
     lui $v0, (0xC0490FDB >> 16)
+#endif
     ori $v0, $v0, (0xC0490FDB & 0xFFFF)
-    mtc1 $v0, $f13
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
+#ifdef VERSION_SAIGO
     mtc1 $v0, $f14
+#else
+    mtc1 $v0, $f13
+#endif
+#ifdef VERSION_SAIGO
+    lui $v0, 0xC049
+#else
+    lui $v0, (0x40490FDB >> 16)
+#endif
+    ori $v0, $v0, (0x40490FDB & 0xFFFF)
+#ifdef VERSION_SAIGO
+    mtc1 $v0, $f13
+#else
+    mtc1 $v0, $f14
+#endif
     lui $v0, (0x41F00000 >> 16)
     mtc1 $v0, $f15
     .word 0x3C020040 /* lui $v0, %hi(D_003FF8A0) */
@@ -193,14 +210,43 @@ asm void shGetJamesLightPos_Calc_Chest(void) {
     .word 0xC42CF8A8 /* lwc1 $f12, %lo(D_003FF8A8)($at) */
     jal close_to_angle_target
     nop
+#ifdef VERSION_SAIGO
+    lui $v0, 0x4049
+#else
     lui $v0, (0xC0490FDB >> 16)
+#endif
     ori $v0, $v0, (0xC0490FDB & 0xFFFF)
-    mtc1 $v0, $f13
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
+#ifdef VERSION_SAIGO
     mtc1 $v0, $f14
-    lui $v0, (0x41F00000 >> 16)
+#else
+    mtc1 $v0, $f13
+#endif
+#ifdef VERSION_SAIGO
+    lui $v0, 0x41F0
+#else
+    lui $v0, (0x40490FDB >> 16)
+#endif
+#ifndef VERSION_SAIGO
+    ori $v0, $v0, (0x40490FDB & 0xFFFF)
+#endif
+#ifdef VERSION_SAIGO
     mtc1 $v0, $f15
+#else
+    mtc1 $v0, $f14
+#endif
+#ifdef VERSION_SAIGO
+    lui $v0, 0xC049
+#else
+    lui $v0, (0x41F00000 >> 16)
+#endif
+#ifdef VERSION_SAIGO
+    ori $v0, $v0, 0xFDB
+#endif
+#ifdef VERSION_SAIGO
+    mtc1 $v0, $f13
+#else
+    mtc1 $v0, $f15
+#endif
     .word 0x3C020040 /* lui $v0, %hi(D_003FF8A4) */
     .word 0x2444F8A4 /* addiu $a0, $v0, %lo(D_003FF8A4) */
     .word 0x3C010040 /* lui $at, %hi(D_003FF8AC) */

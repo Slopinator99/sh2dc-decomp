@@ -18,7 +18,7 @@ static inline void cpv(register f32 *d, register f32 *s) {
         .set reorder
     }
 }
-#ifdef VERSION_2001
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
 static inline void get_pos(register f32 *d, register void *s) {
     asm {
         lq t7, 0x20(s)
@@ -35,7 +35,7 @@ static inline f32 lenxz(register f32 *a) {
         mula.s r, r
         madd.s r, f8, f8
         sqrt.s r, r
-        V2001(, nop; nop)
+        V2001A(, nop; nop)
         .set reorder
     }
     return r;
@@ -77,7 +77,7 @@ void func_0010A670(Sc *p) {
 #else
                 if (D_003FFC64 != 0) {
                     if (D_003FFCAC != 4) {
-                        cpv(pos, D_003FFC64->pos);
+                        V2001A(cpv(pos, D_003FFC64->pos), get_pos(pos, D_003FFC64));
                         pos[1] = D_003FFC64->xA4;
                     } else {
                         on = 0;
@@ -86,7 +86,7 @@ void func_0010A670(Sc *p) {
                 } else {
 #endif
                     if (D_003FFCB6 == -1) {
-                        V2001(cpv(pos, D_003FFC68->pos), get_pos(pos, D_003FFC68));
+                        V2001A(cpv(pos, D_003FFC68->pos), get_pos(pos, D_003FFC68));
                         pos[1] = D_003FFC68->xA4;
                     } else {
                         on = 0;

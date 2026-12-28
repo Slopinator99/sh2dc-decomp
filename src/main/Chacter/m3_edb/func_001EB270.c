@@ -54,7 +54,7 @@ void func_001EB280(Chara *arg0) {
     h = arg0;
     switch (arg0->step) {
     case 0:
-#ifdef VERSION_2001
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
         d = pos;
         s = (f32 *)h;
         asm {
@@ -96,7 +96,7 @@ void func_001EB280(Chara *arg0) {
             }
         }
         func_001200C0(h, 1);
-#ifdef VERSION_2001
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
         d = (f32 *)h;
         s = pos;
         asm {

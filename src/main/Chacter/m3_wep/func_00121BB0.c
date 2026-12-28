@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -29,7 +30,7 @@ void func_00121BB0(SC *sc, s16 kind) {
     if (sc == 0) {
         return;
     }
-    func_001124F0(&mat, V2001(D_003FF780->id == 0x10E ? 0x20 : 0x23, 0x23));
+    func_001124F0(&mat, V2001N(D_003FF780->id == 0x10E ? 0x20 : 0x23, 0x23));
     sc->sk->m = mat;
     *(V4 *)sc->sk->pos = *(V4 *)&mat.v[12];
     if ((o = func_0011ED60(kind, -1)) == 0) {

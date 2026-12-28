@@ -19,7 +19,7 @@ static inline s32 ftoi(register f32 x) {
         .set noreorder
         cvt.w.s x, x
         mfc1 r, x
-        V2001(, nop)
+        V2001A(, nop)
         .set reorder
     }
     return r;

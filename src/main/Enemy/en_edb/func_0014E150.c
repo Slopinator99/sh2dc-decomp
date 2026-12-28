@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* RODATA: 0x3C21E0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
@@ -86,7 +87,7 @@ void func_0014E150(En *dp) {
             break;
         }
 #ifdef VERSION_2001
-        { f32 *q = dp->scp->pos; func_001486C0(dp, (f32 *)&dp->pA0[0x20], q); }
+        func_001486C0(dp, &((f32 *)dp)[0x30], (f32 *)((s8 *)dp->scp + 0x20));
 #else
         func_001486C0(dp, (f32 *)&dp->pA0[0x20], dp->scp->pos);
 #endif

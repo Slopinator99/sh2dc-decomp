@@ -64,7 +64,7 @@ s32 func_01F258D0(void) {
         }
         {
             f32 g = D_01F27998.f;
-            V2001(asm { nop }, )
+            V2001A(asm { nop }, )
             t = g;
         }
         func_1815C0(t);

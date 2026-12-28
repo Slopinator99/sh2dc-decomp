@@ -77,6 +77,9 @@ asm void func_001EAB40(void) {
     nop
     mul.s $f0, $f0, $f20
     mfc1 $s1, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     qmtc2.ni $s1, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $s1, $vf4

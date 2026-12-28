@@ -1,4 +1,5 @@
 /* shadow_set_micro_params (src/sh2shd/sh2shd_shadow_vu1_packet.c, beta debug symbols, align) */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;

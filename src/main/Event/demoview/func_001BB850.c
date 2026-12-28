@@ -381,14 +381,14 @@ asm void DdsPlay(void) {
     .word 0x8C23C2A0 /* lw %lo(D_01144FA0) */
 #endif
     addiu $v0, $zero, 0x4D
-    .word V2001(0x1462003E, 0x1462003C) /* bne $v1, $v0, .L001BBCC0 */
+    .word V2001A(0x1462003E, 0x1462003C) /* bne $v1, $v0, .L001BBCC0 */
     nop
     lw $v1, 0xC($s0)
-    .word V2001(0x1060003B, 0x10600039) /* beqz $v1, .L001BBCC0 */
+    .word V2001A(0x1060003B, 0x10600039) /* beqz $v1, .L001BBCC0 */
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144500) */
     .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     nop
 #endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
@@ -416,7 +416,7 @@ asm void DdsPlay(void) {
     .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
     .word 0x3C010114 /* lui $at, %hi(D_01144500) */
     .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     nop
 #endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
@@ -454,34 +454,34 @@ asm void DdsPlay(void) {
     .word 0x10400004 /* beqz $v0, .L001BBCE0 */
     nop
     mtc1 $zero, $f20
-    .word V2001(0x10000011, 0x1000000A) /* b .L001BBD20 */
+    .word V2001A(0x10000011, 0x1000000A) /* b .L001BBD20 */
     nop
     .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
     .word 0xC4204FB0 /* lwc1 $f0, %lo(D_01144FB0)($at) */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     nop
 #endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v0, $f0
     mtc1 $v0, $f0
     nop
 #endif
     cvt.s.w $f0, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v0, $f0
 #endif
     .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
     .word 0xC4214FB0 /* lwc1 $f1, %lo(D_01144FB0)($at) */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mtc1 $v0, $f0
     nop
 #endif
     cvt.s.w $f0, $f0
     sub.s $f20, $f1, $f0
     paddub $s1, $zero, $zero
-    .word V2001(0x1000001E, 0x1000001F) /* b .L001BBDA0 */
+    .word V2001A(0x1000001E, 0x1000001F) /* b .L001BBDA0 */
     nop
     sll $a0, $s1, 2
     la $v0, D_011448E0
@@ -508,11 +508,11 @@ asm void DdsPlay(void) {
     madd.s $f0, $f0, $f1
     swc1 $f0, 0x60($v1)
     addiu $s1, $s1, 0x1
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     slti $v0, $s1, 0x3
-    .word V2001(0x1440FFE1, 0x1440FFE0) /* bnez $v0, .L001BBD2C */
+    .word V2001A(0x1440FFE1, 0x1440FFE0) /* bnez $v0, .L001BBD2C */
     nop
     lwc1 $f1, 0x20($s0)
     lwc1 $f0, 0x50($sp)
@@ -1100,10 +1100,10 @@ asm void DdsPlay(void) {
     .word 0x45010004 /* bc1t .L001BC70C */
     nop
     addiu $v0, $zero, 0x1
-    .word V2001(0x1000004A, 0x10000033) /* b .L001BC830 */
+    .word V2001A(0x1000004A, 0x10000033) /* b .L001BC830 */
     nop
     .word 0x460008A4 /* .word 0x460008A4 # cvt.w.s $f2, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v0, $f2
     mtc1 $v0, $f0
     nop
@@ -1112,7 +1112,7 @@ asm void DdsPlay(void) {
     .word 0x46801020 /* cvt.s.w $f0,$f2 */
 #endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v0, $f0
     mtc1 $v0, $f0
     nop
@@ -1125,7 +1125,7 @@ asm void DdsPlay(void) {
     nop
     c.le.s $f1, $f0
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     .word 0x4501000F /* bc1t .L001BC790 */
     nop
     mfc1 $v0, $f2
@@ -1136,17 +1136,17 @@ asm void DdsPlay(void) {
     .word 0x4501000A /* bc1t 0xe1c */
 #endif
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     cvt.s.w $f0, $f0
 #else
     .word 0x46801020 /* cvt.s.w $f0,$f2 */
 #endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v1, $f0
 #endif
     lui $v0, (0x3F800000 >> 16)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mtc1 $v0, $f1
     mtc1 $v1, $f0
 #else
@@ -1159,23 +1159,23 @@ asm void DdsPlay(void) {
     .word 0xE4204FB0 /* swc1 $f0, %lo(D_01144FB0)($at) */
     .word 0x3C010114 /* lui $at, %hi(D_01144500) */
     .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     nop
 #endif
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v0, $f0
     mtc1 $v0, $f0
     nop
 #endif
     cvt.s.w $f0, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v0, $f0
 #endif
     .word 0x3C010114 /* lui $at, %hi(D_01144500) */
     .word 0xC4224500 /* lwc1 $f2, %lo(D_01144500)($at) */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mtc1 $v0, $f0
     nop
 #endif
@@ -1187,7 +1187,7 @@ asm void DdsPlay(void) {
     nop
     c.le.s $f1, $f0
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     .word 0x45010010 /* bc1t .L001BC82C */
 #elif defined(VERSION_PAL)
     .word 0x4501000B /* bc1t 0xf20 */
@@ -1196,18 +1196,18 @@ asm void DdsPlay(void) {
 #endif
     nop
     .word 0x46001024 /* .word 0x46001024 # cvt.w.s $f0, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v0, $f0
     mtc1 $v0, $f0
     nop
 #endif
     cvt.s.w $f0, $f0
     .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v1, $f0
 #endif
     lui $v0, (0x3F800000 >> 16)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mtc1 $v0, $f1
     mtc1 $v1, $f0
 #else

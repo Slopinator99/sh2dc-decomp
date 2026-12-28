@@ -97,7 +97,7 @@ asm void shGetJamesFootPos(void) {
     addiu $a1, $a1, 0x8
     .word 0x1C80FFF8 /* bgtz $a0, .L001135D8 */
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $a0, $sp, 0x50
     addiu $v0, $s0, 0x40
     lq $t7, 0x0($v0)

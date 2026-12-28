@@ -31,7 +31,7 @@ import link_pal as L
 import srcpaths
 
 VERSION = next((v for v in sys.argv[1:] if v in L.VERSIONS), "pal-2001")
-VD = ["VERSION_2001", "VERSION_JP"] if VERSION == "ntsc-j-2001" else ["VERSION_2001"] if VERSION.startswith("ntsc") else ["VERSION_PAL", "VERSION_2001"]
+VD = ["VERSION_2001", "VERSION_JP"] if VERSION == "ntsc-j-2001" else ["VERSION_SAIGO"] if VERSION == "ntsc-j-saigo" else ["VERSION_2001"] if VERSION.startswith("ntsc") else ["VERSION_PAL", "VERSION_2001"]
 ROOT, V = str(L.ROOT), 0x100000
 os.chdir(ROOT)
 ROM = C.load(*C.vers[VERSION])

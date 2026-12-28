@@ -1,4 +1,5 @@
 /* fogSetCollisionMain (src/Fog/fogdata.c, beta debug symbols, align) */
+#include "saigo_as_2001.h"
 #include "version.h"
 extern char D_005A4590[];
 extern char D_005BA330[];

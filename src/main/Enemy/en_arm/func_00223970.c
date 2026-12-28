@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* enARMCheckNearOther (src/Enemy/en_arm.c, beta debug symbols) */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef struct {
     char pad000[0x20];

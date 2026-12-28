@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* sh2shd_renew_outdoor_man (src/sh2shd/sh2shd_outdoor.c, beta debug symbols, exact) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */

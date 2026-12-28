@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "saigo_as_e01.h"
 #include "jp_as_eu.h"
 #include "version.h"
 /* enTYUCtrlEscape (src/Enemy/en_tyu.c, beta debug symbols, align) */

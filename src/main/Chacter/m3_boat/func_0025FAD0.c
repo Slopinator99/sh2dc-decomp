@@ -1,4 +1,5 @@
 /* BoatCheckAnimeSpeed (src/Chacter/m3_boat.c, beta debug symbols, fill) */
+#include "saigo_as_2001.h"
 #include "version.h"
 void shCharacterAnimeSpeedAdd(void);
 void shCharacterAnimeFrameGet(void);

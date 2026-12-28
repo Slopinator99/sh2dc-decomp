@@ -3,7 +3,7 @@
 #   1. make link                          main executable is byte-identical
 #   2. tools/link_overlay.py --all        every overlay is byte-identical
 #   3. make pal                           the Director's Cut matches (only if its files are there)
-#   4. tools/link_pal.py pal-2001, ntsc-u-2001 and ntsc-j-2001   counts what matches in the 2001 releases (in progress),
+#   4. tools/link_pal.py pal-2001, ntsc-u-2001, ntsc-j-2001 and ntsc-j-saigo   counts what matches in the 2001 releases (in progress),
 #                                         tools/link_overlay_pal.py does the same for their overlays
 #   5. the same for ntsc-k              Korea matches
 #   6. tools/progress.py --write ...      gauges, report and README links
@@ -69,6 +69,15 @@ if [ -f rom/ntsc-j-2001/SLPM_650.51 ]; then
 	overlays=$!
 	"$PYTHON" tools/link_pal.py ntsc-j-2001 || fail "Japan 2001 does not link"
 	wait $overlays || fail "the Japan 2001 overlays do not link"
+fi
+
+if [ -f rom/ntsc-j-saigo/SLPM_650.98 ]; then
+	echo "== Saigo no Uta (in progress)"
+	"$MAKE" ntsc-j-saigo-objs || fail "the Saigo no Uta variants do not compile"
+	"$PYTHON" tools/link_overlay_pal.py ntsc-j-saigo --all &
+	overlays=$!
+	"$PYTHON" tools/link_pal.py ntsc-j-saigo || fail "Saigo no Uta does not link"
+	wait $overlays || fail "the Saigo no Uta overlays do not link"
 fi
 
 if [ -f rom/ntsc-k/SLKA_250.01 ]; then

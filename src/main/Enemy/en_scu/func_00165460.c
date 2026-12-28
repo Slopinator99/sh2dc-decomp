@@ -32,7 +32,7 @@ void func_00165460(En *dp) {
     dp->sub = 0;
     func_00144D60(dp, 0);
     {
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
         f32 *p = (f32 *)dp->scp;
         asm {
             lq t7, 32(p)

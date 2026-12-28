@@ -47,7 +47,7 @@ def load(p):
     raise SystemExit(f'{p}: no section at 0x100000')
 def exe(v): return next(p for p in sorted((R/v).iterdir()) if re.fullmatch(r'S[LC][A-Z]{2}_\d{3}\.\d\d',p.name))
 us=load(exe('ntsc-u'))
-BUILT=('pal-dc','ntsc-k','pal-2001','ntsc-u-2001','ntsc-j-2001')
+BUILT=('pal-dc','ntsc-k','pal-2001','ntsc-u-2001','ntsc-j-2001','ntsc-j-saigo')
 vers={d.name:(exe(d.name),) for d in sorted(R.iterdir()) if d.is_dir() and d.name!='ntsc-u'}
 def variants():
     """v2.01 address -> code of the function in the other versions we build"""

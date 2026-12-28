@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* enONICtrlWait (src/Enemy/en_oni.c, beta debug symbols) */
 typedef struct {

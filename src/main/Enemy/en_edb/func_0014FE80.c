@@ -46,7 +46,7 @@ void func_0014FE80(En *dp) {
 
     if (func_001451B0(dp)) {
         if (func_001515F0(dp)) {
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
             { f32 a = 200.0f; f32 b = 850.0f; f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
 #else
             { f32 d = 750.0f; f32 a = 200.0f; f32 b = 850.0f; func_00145540(dp, a, b, 750.0f, d); }
@@ -212,7 +212,7 @@ void func_0014FE80(En *dp) {
             break;
         }
         ST(5, 0)
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
         asm { nop }
 #endif
         break;

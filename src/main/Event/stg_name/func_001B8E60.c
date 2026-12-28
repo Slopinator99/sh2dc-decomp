@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 /* RODATA: 0x3C3BF0 */
+#include "saigo_as_2001.h"
 #include "version.h"
 #pragma fast_fptosi on
 #pragma global_optimizer off

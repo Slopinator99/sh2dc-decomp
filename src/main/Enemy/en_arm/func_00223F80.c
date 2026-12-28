@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* enARMSoundSigns (src/Enemy/en_arm.c, beta debug symbols, align) */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef struct {
     char pad0[0x20];

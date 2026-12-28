@@ -76,7 +76,7 @@ asm void enONICtrlSuicide(void) {
     .word 0x14830002 /* bne $a0, $v1, .L00212A28 */
     nop
     sb $zero, 0x3($s0)
-    .word V2001(0x100000BB, 0x100000BA) /* b .L00212D18 */
+    .word V2001A(0x100000BB, 0x100000BA) /* b .L00212D18 */
     nop
     lb $v0, 0xC0($s0)
     sll $v1, $v0, 4
@@ -124,9 +124,9 @@ asm void enONICtrlSuicide(void) {
     ori $v1, $v1, 0x8
     .word 0x3C010113 /* lui $at, %hi(D_011377EC) */
     .word 0xAC2377EC /* sw $v1, %lo(D_011377EC)($at) */
-    .word V2001(0x10000089, 0x10000088) /* b .L00212D18 */
+    .word V2001A(0x10000089, 0x10000088) /* b .L00212D18 */
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lw $v0, 0x20($s0)
     addiu $a0, $v0, 0x20
 #else
@@ -137,9 +137,9 @@ asm void enONICtrlSuicide(void) {
     la $v0, D_003745C0
     addu $v0, $v0, $v1
     lwc1 $f1, 0x0($v0)
-    lwc1 $f8, V2001(0x0, 0x20)($a0)
+    lwc1 $f8, V2001A(0x0, 0x20)($a0)
     lwc1 $f9, 0x8($v0)
-    lwc1 $f10, V2001(0x8, 0x28)($a0)
+    lwc1 $f10, V2001A(0x8, 0x28)($a0)
     sub.s $f1, $f1, $f8
     sub.s $f9, $f9, $f10
     mula.s $f1, $f1
@@ -160,7 +160,7 @@ asm void enONICtrlSuicide(void) {
     sb $v1, 0x3($s0)
     .word 0x1000006A /* b .L00212D18 */
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lw $v1, 0xC8($s0)
     lw $v0, 0x20($v1)
     addiu $a0, $v0, 0x20
@@ -174,15 +174,15 @@ asm void enONICtrlSuicide(void) {
     la $v0, D_003745C0
     addu $v0, $v0, $v1
     lwc1 $f2, 0x0($v0)
-    lwc1 $f8, V2001(0x0, 0x20)($a0)
+    lwc1 $f8, V2001A(0x0, 0x20)($a0)
     lwc1 $f9, 0x8($v0)
-    lwc1 $f10, V2001(0x8, 0x28)($a0)
+    lwc1 $f10, V2001A(0x8, 0x28)($a0)
     sub.s $f2, $f2, $f8
     sub.s $f9, $f9, $f10
     mula.s $f2, $f2
     madd.s $f2, $f9, $f9
     .word 0x46020084 /* c1 0x20084 */
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     add.s $f0, $f0, $f2

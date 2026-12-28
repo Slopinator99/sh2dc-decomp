@@ -1,4 +1,5 @@
 /* vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT (src/view/vc_main.c, beta debug symbols, align) */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void vbApplyMatrixWithoutTr(void);

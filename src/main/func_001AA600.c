@@ -52,11 +52,15 @@ asm void func_001AA600(void) {
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367E4) */
     .word 0x842367E4 /* lh $v1, %lo(D_011367E4)($at) */
-    .word V2001(0x18600193, 0x18600191) /* blez $v1, .L001AACA8 */
+    .word V2001A(0x18600193, 0x18600191) /* blez $v1, .L001AACA8 */
     nop
 #ifndef VERSION_2001
     .word 0x3C020113 /* lui $v0, %hi(shadow_micro_frame_point) */
+#ifdef VERSION_SAIGO
+    .word 0x24446F50 /* addiu %lo(D_01137250) */
+#else
     .word 0x24447250 /* addiu $a0, $v0, %lo(shadow_micro_frame_point) */
+#endif
 #elif defined(VERSION_PAL)
     .word 0x3C020112 /* lui %hi(D_01137250) */
     .word 0x24445250 /* addiu %lo(D_01137250) */
@@ -71,16 +75,16 @@ asm void func_001AA600(void) {
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367F0) */
     .word 0x842367F0 /* lh $v1, %lo(D_011367F0)($at) */
-    .word V2001(0x18600188, 0x18600186) /* blez $v1, .L001AACA8 */
+    .word V2001A(0x18600188, 0x18600186) /* blez $v1, .L001AACA8 */
     nop
     paddub $s0, $zero, $zero
-    .word V2001(0x10000181, 0x1000017F) /* b .L001AAC98 */
+    .word V2001A(0x10000181, 0x1000017F) /* b .L001AAC98 */
     nop
     sll $v1, $s0, 2
     la $a0, D_011367FC
     addu $a0, $a0, $v1
     lw $a0, 0x0($a0)
-    .word V2001(0x10800178, 0x10800176) /* beqz $a0, .L001AAC90 */
+    .word V2001A(0x10800178, 0x10800176) /* beqz $a0, .L001AAC90 */
     nop
     la $a0, D_011367FC
     addu $a0, $a0, $v1
@@ -107,7 +111,7 @@ asm void func_001AA600(void) {
     lw $v1, 0x0($v1)
     lh $a0, 0xC($v1)
     addiu $v1, $zero, 0x8
-    .word V2001(0x14830159, 0x14830157) /* bne $a0, $v1, .L001AAC90 */
+    .word V2001A(0x14830159, 0x14830157) /* bne $a0, $v1, .L001AAC90 */
     nop
     sll $a0, $s0, 2
     la $v0, D_011367FC
@@ -259,14 +263,14 @@ asm void func_001AA600(void) {
     lw $v0, 0x0($v0)
     lh $v0, 0xC($v0)
     slti $v0, $v0, 0x6
-    .word V2001(0x1440006A, 0x14400068) /* bnez $v0, .L001AAB70 */
+    .word V2001A(0x1440006A, 0x14400068) /* bnez $v0, .L001AAB70 */
     nop
     la $v0, D_011367FC
     addu $v0, $v0, $a0
     lw $v0, 0x0($v0)
     lh $v0, 0xC($v0)
     slti $at, $v0, 0x9
-    .word V2001(0x10200062, 0x10200060) /* beqz $at, .L001AAB70 */
+    .word V2001A(0x10200062, 0x10200060) /* beqz $at, .L001AAB70 */
     nop
     la $v0, D_011367FC
     addu $v0, $v0, $a0
@@ -287,14 +291,14 @@ asm void func_001AA600(void) {
     lw $v1, 0x0($v1)
     lhu $v1, 0x4($v1)
     slti $v1, $v1, 0x100
-    .word V2001(0x1460002A, 0x14600029) /* bnez $v1, .L001AAAF0 */
+    .word V2001A(0x1460002A, 0x14600029) /* bnez $v1, .L001AAAF0 */
     nop
     la $v1, D_011367FC
     addu $v1, $v1, $v0
     lw $v1, 0x0($v1)
     lhu $v1, 0x4($v1)
     slti $at, $v1, 0x104
-    .word V2001(0x10200022, 0x10200021) /* beqz $at, .L001AAAF0 */
+    .word V2001A(0x10200022, 0x10200021) /* beqz $at, .L001AAAF0 */
     nop
     la $v1, D_011367FC
     addu $v1, $v1, $v0
@@ -317,18 +321,22 @@ asm void func_001AA600(void) {
     sll $v1, $s0, 2
     la $v0, D_011367FC
     addu $v0, $v0, $v1
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lw $v0, 0x0($v0)
     addiu $v1, $v0, 0x10
 #elif defined(VERSION_PAL)
     .word 0x8C430000 /* lw %lo(D_01132000) */
 #else
+#ifdef VERSION_SAIGO
+    lw $v1, 0x0($v0)
+#else
     .word 0x8C430000 /* lw %lo(D_01138D00) */
 #endif
+#endif
     la $v0, D_01136600
-    lq $t7, V2001(0x0, 0x10)($v1)
+    lq $t7, V2001A(0x0, 0x10)($v1)
     sq $t7, 0x0($v0)
-    .word V2001(0x1000001B, 0x1000001A) /* b .L001AAB58 */
+    .word V2001A(0x1000001B, 0x1000001A) /* b .L001AAB58 */
     nop
     sll $v1, $s0, 2
     la $v0, D_011367FC
@@ -336,28 +344,32 @@ asm void func_001AA600(void) {
     lw $v0, 0x0($v0)
     lhu $v0, 0x4($v0)
     slti $v0, $v0, 0x800
-    .word V2001(0x14400012, 0x14400011) /* bnez $v0, .L001AAB58 */
+    .word V2001A(0x14400012, 0x14400011) /* bnez $v0, .L001AAB58 */
     nop
     la $v0, D_011367FC
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
     lhu $v0, 0x4($v0)
     slti $at, $v0, V2001(0x80B, 0x809)
-    .word V2001(0x1020000A, 0x10200009) /* beqz $at, .L001AAB58 */
+    .word V2001A(0x1020000A, 0x10200009) /* beqz $at, .L001AAB58 */
     nop
     la $v0, D_011367FC
     addu $v0, $v0, $v1
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lw $v0, 0x0($v0)
     addiu $v1, $v0, 0x10
 #elif defined(VERSION_PAL)
     .word 0x8C430000 /* lw %lo(D_01132000) */
 #else
+#ifdef VERSION_SAIGO
+    lw $v1, 0x0($v0)
+#else
     .word 0x8C430000 /* lw %lo(D_01138D00) */
+#endif
 #endif
     la $v0, D_01136600
     lq $t7, 0x0($v0)
-    sq $t7, V2001(0x0, 0x10)($v1)
+    sq $t7, V2001A(0x0, 0x10)($v1)
     addiu $v0, $zero, 0x3E7
     sh $v0, 0x1FA($sp)
     lui $v0, (0x45BB8000 >> 16)
@@ -432,7 +444,7 @@ asm void func_001AA600(void) {
     addiu $s0, $s0, 0x1
     nop
     slti $v1, $s0, 0x10
-    .word V2001(0x1460FE7E, 0x1460FE80) /* bnez $v1, .L001AA698 */
+    .word V2001A(0x1460FE7E, 0x1460FE80) /* bnez $v1, .L001AA698 */
     nop
     nop
     .word 0x3C010113 /* lui $at, %hi(D_011367E6) */
@@ -944,17 +956,17 @@ asm void func_001AA600(void) {
     la $v0, D_011367FC
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v0, $v0, 0x20
     addiu $a1, $sp, 0x190
 #else
     addiu $a1, $sp, 0x190
 #endif
-    lq $t7, V2001(0x0, 0x20)($v0)
+    lq $t7, V2001A(0x0, 0x20)($v0)
     sq $t7, 0x0($a1)
     lui $v0, (0xBF800000 >> 16)
     mtc1 $v0, $f0
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     mfc1 $t7, $f0
@@ -1012,7 +1024,7 @@ asm void func_001AA600(void) {
     lui $v0, (0x461C4000 >> 16)
     ori $v0, $v0, (0x461C4000 & 0xFFFF)
     mtc1 $v0, $f0
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     mfc1 $t7, $f0
@@ -1032,7 +1044,7 @@ asm void func_001AA600(void) {
     paddub $a3, $zero, $zero
     jal shadow_set_micro_params
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     nop
     sll $a1, $s0, 2
 #else
@@ -1041,7 +1053,7 @@ asm void func_001AA600(void) {
     la $v1, D_011367FC
     addu $v1, $v1, $a1
     lw $v1, 0x0($v1)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $a0, $v1, 0x10
     addiu $v1, $sp, 0x180
     lq $t7, 0x0($v1)
@@ -1053,14 +1065,18 @@ asm void func_001AA600(void) {
 #else
     addiu $a0, $sp, 0x180
     lq $t7, 0x0($a0)
+#ifdef VERSION_SAIGO
+    sq $t7, 0x10($v1)
+#else
     .word 0x7C6F0010 /* sq %lo(D_01138D10) */
+#endif
 #endif
     la $v1, D_011367FC
     addu $v1, $v1, $a1
     lw $v1, 0x0($v1)
     lh $a0, 0xC($v1)
     addiu $v1, $zero, 0x4
-    .word V2001(0x1483000C, 0x1483000D) /* bne $a0, $v1, .L001AB6D0 */
+    .word V2001A(0x1483000C, 0x1483000D) /* bne $a0, $v1, .L001AB6D0 */
     nop
     la $v0, D_011367FC
     addu $v1, $v0, $a1
@@ -1070,7 +1086,7 @@ asm void func_001AA600(void) {
     lw $a0, 0x0($v1)
     addiu $a1, $v0, 0x10
     jal sh2shd_renew_char_man_parallel
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     nop
@@ -1107,17 +1123,17 @@ asm void func_001AA600(void) {
     la $v0, D_0113683C
     addu $v0, $v0, $v1
     lw $v0, 0x0($v0)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v0, $v0, 0x20
     addiu $a1, $sp, 0x1E0
 #else
     addiu $a1, $sp, 0x1E0
 #endif
-    lq $t7, V2001(0x0, 0x20)($v0)
+    lq $t7, V2001A(0x0, 0x20)($v0)
     sq $t7, 0x0($a1)
     lui $v0, (0xBF800000 >> 16)
     mtc1 $v0, $f0
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     mfc1 $t7, $f0
@@ -1132,7 +1148,7 @@ asm void func_001AA600(void) {
     lui $v0, (0x461C4000 >> 16)
     ori $v0, $v0, (0x461C4000 & 0xFFFF)
     mtc1 $v0, $f0
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     mfc1 $t7, $f0
@@ -1158,11 +1174,17 @@ asm void func_001AA600(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v0)
     mtc1 $zero, $f12
+#ifdef VERSION_SAIGO
+    nop
+    .word 0x46006386 /* mov.s $f14,$f12 */
+#endif
     lui $v0, (0x3C23D70A >> 16)
     ori $v0, $v0, (0x3C23D70A & 0xFFFF)
     mtc1 $v0, $f13
+#ifndef VERSION_SAIGO
     nop
     mov.s $f14, $f12
+#endif
     addiu $a0, $sp, 0x90
     paddub $a2, $zero, $zero
     jal func_002BE4A0
@@ -1173,7 +1195,7 @@ asm void func_001AA600(void) {
     addiu $a2, $sp, 0x90
     paddub $a3, $zero, $zero
     jal shadow_set_micro_params
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     nop
     nop
     sll $v1, $s0, 2

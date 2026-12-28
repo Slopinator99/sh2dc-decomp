@@ -33,7 +33,11 @@ asm void ChizuMarkerDraw(void) {
     sq $s0, 0x0($sp)
     .word 0x3C010118 /* lui $at, %hi(D_011800E0) */
     .word 0x8C2300E0 /* lw $v1, %lo(D_011800E0)($at) */
+#ifdef VERSION_SAIGO
+    .word 0x1060012D /* beq v1,zero,0x4d4 */
+#else
     .word V2001(0x10600129, 0x10600123) /* beqz $v1, .L001D3864 */
+#endif
     nop
     .word 0x3C010114 /* lui $at, %hi(D_011444C0) */
     .word 0x8C2444C0 /* lw $a0, %lo(D_011444C0)($at) */
@@ -173,18 +177,34 @@ asm void ChizuMarkerDraw(void) {
     sw $v1, 0x88($sp)
     sw $zero, 0x8C($sp)
     paddub $s1, $zero, $zero
+#ifdef VERSION_SAIGO
+    .word 0x1000008D /* beq zero,zero,0x4c8 */
+#else
     .word V2001(0x10000089, 0x1000008C) /* b .L001D3858 */
+#endif
     nop
     sll $v1, $s1, 2
     addu $v1, $v1, $sp
     lw $s0, 0x88($v1)
+#ifdef VERSION_SAIGO
+    .word 0x12000086 /* beq s0,zero,0x4c0 */
+#else
     .word V2001(0x12000082, 0x12000085) /* beqz $s0, .L001D3850 */
+#endif
     nop
     lw $v1, 0x8($s0)
+#ifdef VERSION_SAIGO
+    .word 0x10600083 /* beq v1,zero,0x4c0 */
+#else
     .word V2001(0x1060007F, 0x10600082) /* beqz $v1, .L001D3850 */
+#endif
     nop
     addiu $s2, $zero, 0x1
+#ifdef VERSION_SAIGO
+    .word 0x1000007A /* beq zero,zero,0x4a8 */
+#else
     .word V2001(0x10000076, 0x10000079) /* b .L001D3838 */
+#endif
     nop
     lw $v1, 0x8($s0)
     addu $a1, $s2, $v1
@@ -196,19 +216,23 @@ asm void ChizuMarkerDraw(void) {
     lw $v1, 0x0($v1)
     srlv $v1, $v1, $a0
     andi $v1, $v1, 0x1
+#ifdef VERSION_SAIGO
+    .word 0x1060006B /* beq v1,zero,0x4a0 */
+#else
     .word V2001(0x10600067, 0x1060006A) /* beqz $v1, .L001D3830 */
+#endif
     nop
     sll $v1, $s2, 2
     lw $v0, 0x4($s0)
     addu $v0, $v0, $v1
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $a1, $v0, -4
 #endif
     lw $a0, -4($v0)
     andi $v0, $a0, 0x3F
     sll $v1, $v0, 3
     lw $v0, 0x0($s0)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addu $v0, $v0, $v1
     sra $v1, $a0, 19
     andi $v1, $v1, 0x1FFF
@@ -224,7 +248,7 @@ asm void ChizuMarkerDraw(void) {
     vitof4.x $vf4, $vf4
     qmfc2.ni $t7, $vf4
     mtc1 $t7, $f4
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lw $v1, 0x0($a1)
     sra $v1, $v1, 6
     andi $v1, $v1, 0x1FFF
@@ -239,7 +263,7 @@ asm void ChizuMarkerDraw(void) {
     vitof4.x $vf4, $vf4
     qmfc2.ni $t7, $vf4
     mtc1 $t7, $f5
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lui $v1, (0x40000000 >> 16)
     mtc1 $v1, $f2
     .word 0x3C010118 /* lui $at, %hi(chz_mrk_dat_hotel_gbb) */
@@ -267,7 +291,7 @@ asm void ChizuMarkerDraw(void) {
     sub.s $f0, $f5, $f0
     mul.s $f0, $f1, $f0
     add.s $f5, $f5, $f0
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lh $a0, 0x4($v0)
     lh $v1, 0x0($v0)
     subu $v1, $a0, $v1
@@ -280,7 +304,7 @@ asm void ChizuMarkerDraw(void) {
     nop
 #endif
     cvt.s.w $f3, $f3
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lui $v1, (0x3F800000 >> 16)
     mtc1 $v1, $f0
 #else
@@ -292,7 +316,7 @@ asm void ChizuMarkerDraw(void) {
     mul.s $f0, $f1, $f3
     div.s $f0, $f0, $f2
     add.s $f3, $f4, $f0
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lh $a0, 0x6($v0)
     lh $v1, 0x2($v0)
     subu $v1, $a0, $v1
@@ -306,12 +330,12 @@ asm void ChizuMarkerDraw(void) {
 #endif
     cvt.s.w $f0, $f0
     mul.s $f0, $f1, $f0
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     nop
 #endif
     div.s $f0, $f0, $f2
     add.s $f0, $f5, $f0
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     mfc1 $v1, $f4
     qmtc2.ni $v1, $vf4
 #else
@@ -320,7 +344,7 @@ asm void ChizuMarkerDraw(void) {
     .word 0x48A22000 /* qmtc2 v0,$vf4 */
 #endif
     vftoi4.x $vf4, $vf4
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     qmfc2.ni $v1, $vf4
     sh $v1, 0x4C($sp)
     mfc1 $v1, $f5
@@ -333,7 +357,7 @@ asm void ChizuMarkerDraw(void) {
     .word 0x48A22000 /* qmtc2 v0,$vf4 */
 #endif
     vftoi4.x $vf4, $vf4
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     qmfc2.ni $v1, $vf4
     sh $v1, 0x4E($sp)
     mfc1 $v1, $f3
@@ -346,7 +370,7 @@ asm void ChizuMarkerDraw(void) {
     .word 0x48A22000 /* qmtc2 v0,$vf4 */
 #endif
     vftoi4.x $vf4, $vf4
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     qmfc2.ni $v1, $vf4
     sh $v1, 0x50($sp)
     mfc1 $v1, $f0
@@ -359,7 +383,7 @@ asm void ChizuMarkerDraw(void) {
     .word 0x48A22000 /* qmtc2 v0,$vf4 */
 #endif
     vftoi4.x $vf4, $vf4
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     qmfc2.ni $v1, $vf4
     sh $v1, 0x52($sp)
     lh $v1, 0x82($sp)
@@ -400,18 +424,29 @@ asm void ChizuMarkerDraw(void) {
     addiu $a0, $sp, 0x40
     jal PictureDraw
     nop
+#ifdef VERSION_SAIGO
+    nop
+#endif
     addiu $s2, $s2, 0x1
     nop
     lw $a0, 0xC($s0)
     lw $v1, 0x8($s0)
     subu $v1, $a0, $v1
     slt $v1, $s2, $v1
+#ifdef VERSION_SAIGO
+    .word 0x1460FF82 /* bne v1,zero,0x2c4 */
+#else
     .word V2001(0x1460FF86, 0x1460FF83) /* bnez $v1, .L001D3664 */
+#endif
     nop
     addiu $s1, $s1, 0x1
     nop
     slti $v1, $s1, 0x2
+#ifdef VERSION_SAIGO
+    .word 0x1460FF72 /* bne v1,zero,0x298 */
+#else
     .word V2001(0x1460FF76, 0x1460FF73) /* bnez $v1, .L001D3638 */
+#endif
     nop
     lq $ra, 0x30($sp)
     lq $s2, 0x20($sp)

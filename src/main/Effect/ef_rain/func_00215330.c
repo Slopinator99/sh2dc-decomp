@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* efRainDropDrawSpray (src/Effect/ef_rain.c, beta debug symbols) */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef struct {
     float a[4];             /* 0x00 */

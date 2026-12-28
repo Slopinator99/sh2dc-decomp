@@ -225,7 +225,11 @@ asm void enMoveExec(void) {
     nop
     addiu $v1, $zero, 0x5
 #ifndef VERSION_2001
+#ifdef VERSION_SAIGO
+    .word 0x14830107 /* bne $a0, $v1, .L00147A0C */
+#else
     .word 0x14830109 /* bne $a0, $v1, .L00147A0C */
+#endif
 #elif defined(VERSION_PAL)
     .word 0x148300E1 /* bne $a0, $v1, .L00147A0C */
 #else
@@ -234,23 +238,23 @@ asm void enMoveExec(void) {
     nop
     lb $v1, 0x0($s0)
     addiu $v0, $zero, 0x7
-    .word V2001(0x1062000C, 0x1062000A) /* beq $v1, $v0, .L00147628 */
+    .word V2001A(0x1062000C, 0x1062000A) /* beq $v1, $v0, .L00147628 */
     nop
     addiu $v0, $zero, 0xA
-    .word V2001(0x10620009, 0x10620007) /* beq $v1, $v0, .L00147628 */
+    .word V2001A(0x10620009, 0x10620007) /* beq $v1, $v0, .L00147628 */
     nop
     addiu $v0, $zero, 0xF
-    .word V2001(0x10620006, 0x10620004) /* beq $v1, $v0, .L00147628 */
+    .word V2001A(0x10620006, 0x10620004) /* beq $v1, $v0, .L00147628 */
     nop
     lw $v0, 0x20($s0)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v1, $v0, 0x20
     addiu $v0, $v0, 0xE0
     lq $t7, 0x0($v1)
 #else
     lq $t7, 0x20($v0)
 #endif
-    sq $t7, V2001(0x0, 0xE0)($v0)
+    sq $t7, V2001A(0x0, 0xE0)($v0)
     jal shGetDT
     nop
     addiu $v1, $sp, 0x40
@@ -371,7 +375,7 @@ asm void enMoveExec(void) {
     madda.s $f8, $f8
     madd.s $f22, $f9, $f9
     .word 0x46160584 /* c1 0x160584 */
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     mtc1 $zero, $f0
@@ -379,7 +383,11 @@ asm void enMoveExec(void) {
     c.eq.s $f22, $f0
     nop
 #ifndef VERSION_2001
+#ifdef VERSION_SAIGO
+    .word 0x45010081 /* bc1t 0x764 */
+#else
     .word 0x45010082 /* bc1t .L001479FC */
+#endif
 #elif defined(VERSION_PAL)
     .word 0x4501005B /* bc1t 0x6cc */
 #else
@@ -389,7 +397,11 @@ asm void enMoveExec(void) {
     lw $v0, 0x10($s0)
     andi $v0, $v0, 0x18
 #ifndef VERSION_2001
+#ifdef VERSION_SAIGO
+    .word 0x14400077 /* bnez $v0, .L001479E4 */
+#else
     .word 0x14400078 /* bnez $v0, .L001479E4 */
+#endif
 #elif defined(VERSION_PAL)
     .word 0x14400052 /* bnez $v0, .L001479E4 */
 #else
@@ -399,7 +411,11 @@ asm void enMoveExec(void) {
     nop
     lb $v1, 0x0($s0)
     addiu $v0, $zero, 0x8
+#ifdef VERSION_SAIGO
+    .word 0x10620073 /* beq $v1, $v0, .L001479E4 */
+#else
     .word 0x10620074 /* beq $v1, $v0, .L001479E4 */
+#endif
 #elif defined(VERSION_PAL)
 #else
     nop
@@ -453,7 +469,11 @@ asm void enMoveExec(void) {
     nop
     c.le.s $f0, $f1
     nop
+#ifdef VERSION_SAIGO
+    .word 0x45010040 /* bc1t 0x72c */
+#else
     .word 0x45010041 /* bc1t .L001479C4 */
+#endif
     nop
     lui $v0, (0x40400000 >> 16)
     mtc1 $v0, $f1
@@ -462,12 +482,22 @@ asm void enMoveExec(void) {
     add.s $f1, $f22, $f1
     c.le.s $f0, $f1
     nop
+#ifdef VERSION_SAIGO
+    .word 0x45000037 /* bc1f 0x72c */
+#else
     .word 0x45000038 /* bc1f .L001479C4 */
+#endif
     nop
     lw $v0, 0x20($s0)
+#ifndef VERSION_SAIGO
     addiu $v0, $v0, 0x20
+#endif
     addiu $a1, $sp, 0x70
+#ifdef VERSION_SAIGO
+    lq $t7, 0x20($v0)
+#else
     lq $t7, 0x0($v0)
+#endif
     sq $t7, 0x0($a1)
     lwc1 $f1, 0x74($sp)
     lui $v0, (0x42480000 >> 16)

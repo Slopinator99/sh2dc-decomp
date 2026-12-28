@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* enONICanSeeCharacter (src/Enemy/en_oni.c, beta debug symbols, align) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;

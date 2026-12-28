@@ -32,7 +32,11 @@ asm void enTYUCtrlStraight(void) {
     addiu $v1, $zero, 0x7
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifdef VERSION_SAIGO
+    .word 0x100000E1 /* beq zero,zero,0x3b4 */
+#else
     .word V2001(0x100000E5, 0x100000C7) /* b .L0016AEE4 */
+#endif
     nop
     lb $v0, 0x3($s0)
     .word 0x14400010 /* bnez $v0, .L0016AB9C */
@@ -54,7 +58,7 @@ asm void enTYUCtrlStraight(void) {
     sb $v0, 0x3($s0)
     lb $v1, 0x3($s0)
     addiu $v0, $zero, 0x2
-    .word V2001(0x14620030, 0x1462002E) /* bne $v1, $v0, .L0016AC68 */
+    .word V2001A(0x14620030, 0x1462002E) /* bne $v1, $v0, .L0016AC68 */
     nop
     lw $v0, 0x20($s0)
     addiu $a1, $v0, 0x20
@@ -72,7 +76,7 @@ asm void enTYUCtrlStraight(void) {
     jal shSinCosV_Scale
     nop
     lw $a0, 0x20($s0)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $a1, $a0, 0x20
     addiu $v1, $s0, 0xC0
     lwc1 $f0, 0x0($a1)
@@ -108,7 +112,11 @@ asm void enTYUCtrlStraight(void) {
     addiu $v1, $zero, 0x4
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifdef VERSION_SAIGO
+    .word 0x1000009E /* beq zero,zero,0x3b4 */
+#else
     .word V2001(0x100000A0, 0x10000084) /* b .L0016AEE4 */
+#endif
     nop
     lw $v0, 0x20($s0)
     addiu $a1, $v0, 0x20
@@ -121,7 +129,11 @@ asm void enTYUCtrlStraight(void) {
     addiu $v1, $zero, 0x2
     sb $v1, 0x2($s0)
     sb $zero, 0x3($s0)
+#ifdef VERSION_SAIGO
+    .word 0x10000091 /* beq zero,zero,0x3b4 */
+#else
     .word V2001(0x10000093, 0x10000077) /* b .L0016AEE4 */
+#endif
     nop
     jal shRandF
     nop
@@ -169,19 +181,19 @@ asm void enTYUCtrlStraight(void) {
     paddub $a0, $s0, $zero
     jal enSetPath
     nop
-    .word V2001(0x10400012, 0x10400010) /* beqz $v0, .L0016ADA0 */
+    .word V2001A(0x10400012, 0x10400010) /* beqz $v0, .L0016ADA0 */
     nop
     lb $v1, 0x4($s0)
     addiu $a1, $zero, 0x2
-    .word V2001(0x1465000E, 0x1465000C) /* bne $v1, $a1, .L0016ADA0 */
+    .word V2001A(0x1465000E, 0x1465000C) /* bne $v1, $a1, .L0016ADA0 */
     nop
     .word 0x3C030059 /* lui $v1, %hi(D_0058B2F0) */
     .word 0x2466B2F0 /* addiu $a2, $v1, %lo(D_0058B2F0) */
     lw $a0, 0x0($a2)
     addiu $v1, $zero, 0x1
-    .word V2001(0x14830008, 0x14830006) /* bne $a0, $v1, .L0016ADA0 */
+    .word V2001A(0x14830008, 0x14830006) /* bne $a0, $v1, .L0016ADA0 */
     nop
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $a0, $s0, 0xC0
     addiu $v1, $a2, 0x10
     lq $t7, 0x0($v1)

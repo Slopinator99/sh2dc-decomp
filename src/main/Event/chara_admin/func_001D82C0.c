@@ -11,7 +11,7 @@ static inline void clr(V *v) { asm { sqc2 vf0, 0(v) } }
 static inline s32 bit(s32 n) { return (D_011377B0[n >> 5] >> (n & 0x1F)) & 1; }
 static inline f32 sq(register f32 x) { register f32 r; asm { mul.s r, x, x } return r; }
 static inline s32 near(V *a, V *b, f32 r) { f32 t, dx, dz, rr, dy; dz = a->z - b->z; dz = dz * dz; dx = a->x - b->x; dx = dx * dx; dy = a->y - b->y; dy = dy * dy; rr = sq(r); t = dx + dy; return dz + t < rr; }
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
 #define itof(x) ((f32)(x))
 static inline f32 itoh(register s32 i) { register f32 f; asm {
  mtc1 i, f

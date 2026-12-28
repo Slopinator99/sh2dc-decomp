@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Matching decompilation of Silent Hill 2 (PS2, NTSC-U, SLUS_202.28). The PAL Director's Cut (SLES_511.56) is a second matching build from the same source (`make pal`). The project covers every PS2 release of the game; the others are planned (`config/versions.yaml`). Read this file first in every session.
+Matching decompilation of Silent Hill 2 (PS2, NTSC-U, SLUS_202.28). The PAL Director's Cut (SLES_511.56) is a second matching build from the same source (`make pal`). The project covers every PS2 release of the game; all of them build, some are still in progress (`config/versions.yaml`). Read this file first in every session.
 
 ## Goal
 
@@ -35,7 +35,7 @@ docs/progress.md       progress notes and findings
 build/                 outputs (git-ignored)
 ```
 
-Versions: `ntsc-u` (main target), `pal-dc` (second build), `ntsc-k` (all code matches, `make ntsc-k`), `pal-2001`, `ntsc-u-2001` and `ntsc-j-2001` (in progress, `make <name>`); `ntsc-j-saigo` is planned (disc identified, not built yet). Names are defined in `config/versions.yaml`.
+Versions: `ntsc-u` (main target), `pal-dc` (second build), `ntsc-k` (all code matches, `make ntsc-k`), `ntsc-j-saigo` (Saigo no Uta, one function left), `pal-2001`, `ntsc-u-2001` and `ntsc-j-2001` (in progress, `make <name>`). Names are defined in `config/versions.yaml`.
 
 ## Workflow
 

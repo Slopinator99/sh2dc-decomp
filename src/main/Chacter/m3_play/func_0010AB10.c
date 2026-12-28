@@ -19,7 +19,7 @@ static inline f32 lenxz(register f32 *a) {
         mula.s r, r
         madd.s r, f8, f8
         sqrt.s r, r
-        V2001(, nop; nop)
+        V2001A(, nop; nop)
         .set reorder
     }
     return r;

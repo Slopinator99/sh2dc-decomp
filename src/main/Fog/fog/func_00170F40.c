@@ -1,4 +1,5 @@
 /* fog_set_stay (src/Fog/fog.c, beta debug symbols, gap) */
+#include "saigo_as_2001.h"
 #include "version.h"
 extern char D_005BA340[];
 asm void fog_set_stay(void) {

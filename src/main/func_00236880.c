@@ -2,7 +2,7 @@
 #include "version.h"
 #include "mc_2001.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef struct { u8 p0; u8 no; u8 p2; u8 p3; u8 p4; u8 flag; u16 h6; s32 x8; s32 xC; u8 p10[MC_ENTRY_PAD]; } McSave; typedef struct { u8 pad[MC_START]; McSave save[3][1485]; 
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#if (defined(VERSION_2001) && !defined(VERSION_PAL)) || defined(VERSION_SAIGO)
 u8 pad2[((MC_AT(0x2B3A8) - MC_START) - ((3 * 1485) * MC_ENTRY)) - 0xB8]; u32 used[2][4]; u8 pad3[0x98];
 #else
 u8 pad2[(MC_AT(0x2B3A8) - MC_START) - ((3 * 1485) * MC_ENTRY)];
@@ -41,13 +41,17 @@ void func_00236880(void) { s8 port; s32 x0; s32 n; s32 x; s32 i; s32 idx; char b
  if (((n == 0x25) || (n == 0x27)) || (n == 0x2A)) { func_00234340(0x3F, 0x100, 0x1B8, 1, 1); return; }
  cursor(n); }
 #else
+#ifdef VERSION_SAIGO
+/* the message depends on whether the file is free, as in USA and Japan 2001 */
+static inline s32 is_free(s32 n, s32 k) { return (D_011F3300->used[n][(s32)k / 32] & (1 << ((s32)k & 0x1F))) ? 0 : 1; }
+#endif
 void func_00236880(void) { s8 msg; s32 x; s32 i; s32 idx; s32 n; s8 port; s32 x0; char buf[16]; port = D_011F3300->x2B50B; msg = D_011F3300->x2B509; x = 0; if (((s32) D_01236266) != 0) x = 8; n = msg; if (n == (-2)) { n = port; idx = D_011F3300->x2B4FC[n]; if (idx >= D_011F3300->x2B3A8[n]) { if (D_011F3300->x2B506 <= 1) { if ((D_011F3300->x2B3AE[n] == 2) || (D_011F3300->x2B3AE[n] == 3)) { for (i = 0; i < 99; i++) { if (D_011F3300->x2B3B1[n][i] <= 1) return; } func_002345C0(port); if (func_0022A840(port) <= 1) { func_001C1830(0); 
 #ifdef VERSION_PAL
  func_0029AF08(buf, V2001(D_PAL_003C95A0, D_PAL_003BB850), (D_01236266) ? (D_003C8B40) : (D_003C8B48));
 #else
- func_0029AF08(buf, D_003C8B38, (D_01236266) ? (D_003C8B40) : (D_003C8B48), 0x5E);
+ func_0029AF08(buf, D_003C8B38, (D_01236266) ? (D_003C8B40) : (D_003C8B48), SAIGO(0x5E, ((D_011F3300->used[n][0] & 1) ? 0 : 1) + 0x5D));
 #endif
- func_001C3D40(0, func_001773F0(buf)); func_002343F0(0x47, 0x100, x + 0x188); } } } return; } if (D_011F3300->save[D_011F3300->x2B50B][idx].flag & 0x80) { if (D_011F3300->x2B506 <= 1) { if (D_011800B0 == 8) { func_0029AF08(buf, D_003C8B70, (D_01236266) ? (D_003C8B40) : (D_003C8B48)); } else { switch (D_01236266) { case 0: func_0029AF08(buf, D_003C8B80); break; case 4: case 5: func_0029AF08(buf, D_003C8B88); break; default: func_0029AF08(buf, D_003C8B90); break; } } func_001C1830(0); func_001C3D40(0, func_001773F0(buf)); func_002343F0(0x49, 0x100, 0x1B8); } if (D_011F3300->x2B3B1[n][D_011F3300->save[D_011F3300->x2B50B][idx].p0] != 7) { func_001C1830(0xA); func_001C4300(0x18, 0x24); func_00234340(0x3C, 0x2E, x + 0x18C, 0, 1); func_001C4330(); func_001C43B0(); func_0029AF08(buf, D_003C8B98, D_011F3300->save[D_011F3300->x2B50B][idx].no + 1); func_001BEE60(func_001773F0(buf), 0x9C, x + 0x18C); func_001C4350(); func_001C43D0(); } return; } if (D_011F3300->save[D_011F3300->x2B50B][idx].h6 == 0) { for (i = 0; i < 99; i++) { if (D_011F3300->x2B3B1[n][i] == 0) return; } func_002345C0(port); func_0029AF08(buf, D_003C8B38, (D_01236266) ? (D_003C8B40) : (D_003C8B48), 9); func_001C3D40(0, func_001773F0(buf)); func_002343F0(0x46, 0x100, x + 0x188); return; } func_001C1890(0x60, 0x60, 0x60, 0x80); func_001C1830(0xA); func_001C4300(0x18, 0x24); func_00234340(0x3C, 0x2E, 0x18C, 0, 1); x = func_00234340(0x3E, 0x10A, 0x18C, 0, 1); func_00234340(0x37, 0x2E, 0x1B8, 0, 1); 
+ func_001C3D40(0, func_001773F0(buf)); func_002343F0(0x47, 0x100, x + 0x188); } } } return; } if (D_011F3300->save[D_011F3300->x2B50B][idx].flag & 0x80) { if (D_011F3300->x2B506 <= 1) { if (D_011800B0 == 8) { func_0029AF08(buf, D_003C8B70, (D_01236266) ? (D_003C8B40) : (D_003C8B48)); } else { switch (D_01236266) { case 0: func_0029AF08(buf, D_003C8B80); break; case 4: case 5: func_0029AF08(buf, D_003C8B88); break; default: func_0029AF08(buf, D_003C8B90); break; } } func_001C1830(0); func_001C3D40(0, func_001773F0(buf)); func_002343F0(0x49, 0x100, 0x1B8); } if (D_011F3300->x2B3B1[n][D_011F3300->save[D_011F3300->x2B50B][idx].p0] != 7) { func_001C1830(0xA); func_001C4300(0x18, 0x24); func_00234340(0x3C, 0x2E, x + 0x18C, 0, 1); func_001C4330(); func_001C43B0(); func_0029AF08(buf, D_003C8B98, D_011F3300->save[D_011F3300->x2B50B][idx].no + 1); func_001BEE60(func_001773F0(buf), 0x9C, x + 0x18C); func_001C4350(); func_001C43D0(); } return; } if (D_011F3300->save[D_011F3300->x2B50B][idx].h6 == 0) { for (i = 0; i < 99; i++) { if (D_011F3300->x2B3B1[n][i] == 0) return; } func_002345C0(port); func_0029AF08(buf, D_003C8B38, (D_01236266) ? (D_003C8B40) : (D_003C8B48), SAIGO(9, is_free(n, D_011F3300->save[D_011F3300->x2B50B][idx].p0 + 1) + 8)); func_001C3D40(0, func_001773F0(buf)); func_002343F0(0x46, 0x100, x + 0x188); return; } func_001C1890(0x60, 0x60, 0x60, 0x80); func_001C1830(0xA); func_001C4300(0x18, 0x24); func_00234340(0x3C, 0x2E, 0x18C, 0, 1); x = func_00234340(0x3E, 0x10A, 0x18C, 0, 1); func_00234340(0x37, 0x2E, 0x1B8, 0, 1); 
 #ifdef VERSION_2001
  n = func_00234340(0x38, 0x10A, 0x1B8, 0, 1); 
 #define has_time(n) 1

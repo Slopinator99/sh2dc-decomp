@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "saigo_as_2001.h"
 #include "jp_as_eu.h"
 #include "version.h"
 /* RODATA: 0x3C24B0 */
@@ -172,7 +173,7 @@ void func_00166F30(En *dp) {
     case -1:
         func_00145FB0(dp);
         func_001697E0(dp, 0x1D);
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) && !defined(VERSION_SAIGO)
         { f32 a = 225.0f; f32 b = 200.0f; f32 c = 100.0f; func_00145540(dp, a, b, c, 200.0f); }
 #else
         if (!(D_0058B2DC & 4) && *(s32 *)((s32)dp->scp + 0x100) != 6) {
@@ -209,12 +210,12 @@ void func_00166F30(En *dp) {
         dp->sub++;
     case 1:
         if (func_00144AD0() >= 2) {
-            func_001456D0(dp, V2001(0x2B, 0x25));
+            func_001456D0(dp, V2001N(0x2B, 0x25));
             if (!(dp->flags & 4)) {
                 func_00145690(dp);
                 dp->flags |= 0x200;
             }
-        } else if (func_00144AD0() == 0 && !(dp->u4 & V2001S(0x18, 0x18, 8))) {
+        } else if (func_00144AD0() == 0 && !(dp->u4 & V2001N(0x18, V2001S(0x18, 0x18, 8)))) {
             E8 -= func_00206960();
         }
         func_0016A570(dp);
@@ -229,7 +230,7 @@ void func_00166F30(En *dp) {
             break;
         }
         if (func_00146C30(dp) <= 0) {
-            if ((dp->u4 & 0x10) V2001(&& !(dp->u4 & 0x20), ) && dp->dist < 2000.0f && !func_001695A0(dp) && (!func_00144B00(dp) || func_00146750(dp))) {
+            if ((dp->u4 & 0x10) V2001N(&& !(dp->u4 & 0x20), ) && dp->dist < 2000.0f && !func_001695A0(dp) && (!func_00144B00(dp) || func_00146750(dp))) {
                 if (func_00144B00(dp)) {
                     *(s32 *)&dp->pE4[0] = 0;
                     func_0016A570(dp);
@@ -243,7 +244,7 @@ void func_00166F30(En *dp) {
                 dp->sub = 2;
                 break;
             }
-            if ((t == 3 || func_001757A0() < 0.02f || func_001693F0(dp)) && !(dp->u4 & 0x10) V2001(&& !(dp->u4 & 0x20), ) && dp->u4 != -1 && !func_001695A0(dp)) {
+            if ((t == 3 || func_001757A0() < 0.02f || func_001693F0(dp)) && !(dp->u4 & 0x10) V2001N(&& !(dp->u4 & 0x20), ) && dp->u4 != -1 && !func_001695A0(dp)) {
                 if (E8 <= 0.0f) {
                     func_001697E0(dp, 0x1A);
                     DEAD
@@ -253,14 +254,14 @@ void func_00166F30(En *dp) {
                 func_00146070(dp);
                 func_00145F30(dp);
                 func_00145FB0(dp);
-                { V2001S(f32 b = 800.0f; f32 a = 150.0f, f32 a = 150.0f; f32 b = 800.0f, f32 b = 800.0f; f32 a = 150.0f); f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
+                { SAIGO(V2001S(f32 b = 800.0f; f32 a = 150.0f, f32 a = 150.0f; f32 b = 800.0f, f32 b = 800.0f; f32 a = 150.0f), f32 a = 150.0f; f32 b = 800.0f); f32 c = 750.0f; func_00145540(dp, a, b, c, 750.0f); }
                 func_001450A0(dp, 10.0f);
                 dp->sub = 2;
                 break;
             }
             if (func_001757A0() < 0.1f) {
                 func_001697E0(dp, 0x18);
-                TM(180.0f)
+                SAIGO(TM, TMU)(180.0f)
                 dp->sub = 4;
                 break;
             }
@@ -294,7 +295,9 @@ void func_00166F30(En *dp) {
                 ST(1, 0)
             } else {
                 ST(2, 0)
+#ifndef VERSION_SAIGO
                 asm { nop }
+#endif
             }
             dp->flags &= ~0x200;
         }
@@ -302,7 +305,7 @@ void func_00166F30(En *dp) {
     case 3:
         HURT
         if (func_00146C30(dp) <= 0 && !func_00145610(dp)) {
-            if ((t >= 2 || XF(0x164) == XF(0x168)) && dp->u4 != -1 && !(dp->u4 & 0x10) V2001(&& !(dp->u4 & 0x20), ) && !func_001695A0(dp)) {
+            if ((t >= 2 || XF(0x164) == XF(0x168)) && dp->u4 != -1 && !(dp->u4 & 0x10) V2001N(&& !(dp->u4 & 0x20), ) && !func_001695A0(dp)) {
                 dp->u4 &= ~8;
                 if (func_00145610(dp)) {
                     break;
@@ -316,7 +319,9 @@ void func_00166F30(En *dp) {
                 func_00146070(dp);
                 func_00145FB0(dp);
                 func_00145F30(dp);
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#ifdef VERSION_SAIGO
+                { f32 c = 750.0f; f32 a = 150.0f; f32 b = 800.0f; func_00145540(dp, a, b, c, 750.0f); }
+#elif defined(VERSION_2001) && !defined(VERSION_PAL)
                 { f32 a = 150.0f; f32 d = 750.0f; f32 b = 800.0f; func_00145540(dp, a, b, 750.0f, d); }
 #else
                 { V2001(f32 b = 800.0f; f32 c = 750.0f; f32 a = 150.0f, f32 a = 150.0f; f32 b = 800.0f; f32 c = 750.0f); func_00145540(dp, a, b, c, 750.0f); }

@@ -6,7 +6,11 @@ asm void func_01F28820(void) {
     .word 0x7FBF0010 /* sq $ra, 0x10($sp) */
     swc1 $f20, 0x0($sp)
     lui $at, (0x11377CC >> 16)
+#ifdef VERSION_SAIGO
+    lw $v0, (0x74CC & 0xFFFF)($at)
+#else
     lw $v0, (0x11377CC & 0xFFFF)($at)
+#endif
     srl $v0, $v0, 27
     andi $v0, $v0, 0x1
     .word 0x14400008 /* bnez $v0, .L01F28860 */
@@ -68,7 +72,11 @@ asm void func_01F28820(void) {
     lui $v1, (0x463B8000 >> 16)
     .word 0x34638000 /* ori $v1, $v1, (0x463B8000 & 0xFFFF) */
     lui $at, (0x2D6B38 >> 16)
+#ifdef VERSION_SAIGO
+    sw $v1, (0x6738 & 0xFFFF)($at)
+#else
     sw $v1, (0x2D6B38 & 0xFFFF)($at)
+#endif
     .word 0x10000097 /* b .L01F28B8C */
     nop
     lui $v0, (0x45ABE000 >> 16)
@@ -84,11 +92,19 @@ asm void func_01F28820(void) {
     lui $v1, (0x45EA6000 >> 16)
     .word 0x34636000 /* ori $v1, $v1, (0x45EA6000 & 0xFFFF) */
     lui $at, (0x2D6B38 >> 16)
+#ifdef VERSION_SAIGO
+    sw $v1, (0x6738 & 0xFFFF)($at)
+#else
     sw $v1, (0x2D6B38 & 0xFFFF)($at)
+#endif
     .word 0x10000087 /* b .L01F28B8C */
     nop
     lui $at, (0x1144FB0 >> 16)
+#ifdef VERSION_SAIGO
+    lwc1 $f0, (0x4CB0 & 0xFFFF)($at)
+#else
     lwc1 $f0, (0x1144FB0 & 0xFFFF)($at)
+#endif
     lui $v0, (0x42E60000 >> 16)
     mtc1 $v0, $f20
     nop
@@ -158,7 +174,11 @@ asm void func_01F28820(void) {
     lui $v0, (0x45FD2000 >> 16)
     .word 0x34422000 /* ori $v0, $v0, (0x45FD2000 & 0xFFFF) */
     lui $at, (0x2D6B38 >> 16)
+#ifdef VERSION_SAIGO
+    sw $v0, (0x6738 & 0xFFFF)($at)
+#else
     sw $v0, (0x2D6B38 & 0xFFFF)($at)
+#endif
     lui $v0, (0x455AC000 >> 16)
     .word 0x3442C000 /* ori $v0, $v0, (0x455AC000 & 0xFFFF) */
     mtc1 $v0, $f0
@@ -174,7 +194,7 @@ asm void func_01F28820(void) {
     lui $v0, (0x455AC000 >> 16)
     .word 0x3442C000 /* ori $v0, $v0, (0x455AC000 & 0xFFFF) */
     mtc1 $v0, $f14
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     lui $v0, (0x45ABE000 >> 16)
     .word 0x3442E000 /* ori $v0, $v0, (0x45ABE000 & 0xFFFF) */
     mtc1 $v0, $f12
@@ -209,7 +229,11 @@ asm void func_01F28820(void) {
     .word 0x10000015 /* b .L01F28B8C */
     nop
     lui $at, (0x11377CC >> 16)
+#ifdef VERSION_SAIGO
+    lw $v1, (0x74CC & 0xFFFF)($at)
+#else
     lw $v1, (0x11377CC & 0xFFFF)($at)
+#endif
     srl $v1, $v1, 27
     andi $v1, $v1, 0x1
     .word 0x1460000F /* bnez $v1, .L01F28B8C */
@@ -227,7 +251,11 @@ asm void func_01F28820(void) {
     lui $v1, (0x45EA6000 >> 16)
     .word 0x34636000 /* ori $v1, $v1, (0x45EA6000 & 0xFFFF) */
     lui $at, (0x2D6B38 >> 16)
+#ifdef VERSION_SAIGO
+    sw $v1, (0x6738 & 0xFFFF)($at)
+#else
     sw $v1, (0x2D6B38 & 0xFFFF)($at)
+#endif
     .word 0x7BBF0010 /* lq $ra, 0x10($sp) */
     lwc1 $f20, 0x0($sp)
     addiu $sp, $sp, 0x40

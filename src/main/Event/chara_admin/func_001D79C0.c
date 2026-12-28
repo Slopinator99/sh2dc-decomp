@@ -108,7 +108,7 @@ s32 func_002445D0(s16);
 s32 func_002445F0(s16);
 s32 func_00182210(s16);
 static inline f32 absf(register f32 x) { asm { abs.s x, x } return x; }
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
 #define itof(x) ((f32)(x))
 static inline f32 itoh(register s32 i) { register f32 f; asm {
  mtc1 i, f

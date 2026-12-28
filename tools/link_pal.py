@@ -6,6 +6,7 @@
   tools/link_pal.py ntsc-u-2001 the original USA release, disc version 1.20 (config/ntsc-u-2001)
   tools/link_pal.py ntsc-k      the Korean release (config/ntsc-k)
   tools/link_pal.py ntsc-j-2001 the original Japanese release (config/ntsc-j-2001)
+  tools/link_pal.py ntsc-j-saigo the Japanese release Saigo no Uta (config/ntsc-j-saigo)
 
 config/pal-dc/shifts.txt says how far each part of the program moved. Every object is placed at its Director's Cut
 address and every symbol it uses gets its Director's Cut address, so `ld` recomputes all the references. Functions listed
@@ -110,7 +111,9 @@ def code_size(code, us_slot, us_size):
 
 
 DEFINES = {"pal-dc": {"VERSION_PAL"}, "pal-2001": {"VERSION_PAL", "VERSION_2001"}, "ntsc-u-2001": {"VERSION_2001"},
-           "ntsc-k": {"VERSION_KR"}, "ntsc-j-2001": {"VERSION_2001", "VERSION_JP"}}
+           "ntsc-k": {"VERSION_KR"}, "ntsc-j-2001": {"VERSION_2001", "VERSION_JP"},
+           "ntsc-j-saigo": {"VERSION_SAIGO"}}
+OLD_ASM = ("pal-2001", "ntsc-u-2001", "ntsc-j-2001", "ntsc-j-saigo")  # built with the assembler's own hazard nops
 
 
 def kept_lines(lines, defines):
@@ -155,6 +158,8 @@ def raw_words(src, address, move):
     defines = set(DEFINES[VERSION])
     if "VERSION_JP" in defines and (m := re.search(r'#include "jp_as_(eu|now)\.h"', src)):
         defines = {"VERSION_JP"} | {"eu": {"VERSION_PAL", "VERSION_2001"}, "now": set()}[m[1]]
+    if "VERSION_SAIGO" in defines and (m := re.search(r'#include "saigo_as_(2001|e01)\.h"', src)):
+        defines |= {"VERSION_2001"} | ({"VERSION_PAL"} if m[1] == "e01" else set())
     for m in WORD.finditer(kept(src, defines)):
         old = int(m.group(1), 16)
         name = m.group(3) or m.group(6)
@@ -204,7 +209,8 @@ VERSION, TITLE = "pal-dc", "PAL Director's Cut"
 VERSIONS = {"pal-2001": ("Europe 2001", "SLES_503.82", 0x800, 0x2ED600),
             "ntsc-u-2001": ("USA 2001", "SLUS_202.28", 0x700, 0x2E6880),
             "ntsc-k": ("Korea", "SLKA_250.01", 0x800, 0x2FF780),
-            "ntsc-j-2001": ("Japan 2001", "SLPM_650.51", 0x700, 0x2E6F80)}
+            "ntsc-j-2001": ("Japan 2001", "SLPM_650.51", 0x700, 0x2E6F80),
+            "ntsc-j-saigo": ("Saigo no Uta", "SLPM_650.98", 0x800, 0x2FF280)}
 
 
 def select(version):
@@ -227,7 +233,7 @@ def read(p):
 
 def has_variant(src):
     """whether this version compiles the source again (the Makefile builds the same set)"""
-    return "version.h" in src or VERSION.endswith("2001") and ("--orig-mfc1" in src.split("\n", 1)[0] or
+    return "version.h" in src or VERSION in OLD_ASM and ("--orig-mfc1" in src.split("\n", 1)[0] or
                                                                '"asm_mark.h"' in src)
 
 

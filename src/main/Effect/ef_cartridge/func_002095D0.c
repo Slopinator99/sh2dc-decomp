@@ -51,16 +51,28 @@ asm void efCartridgeDrawCart(void) {
     jal HH_ClassWrapper_SpotLight_EnvironmentParameter_Get
     nop
 #ifndef VERSION_2001
+#ifdef VERSION_SAIGO
+    .word 0x10000035 /* b .L00209720 */
+#else
     .word 0x10000032 /* b .L00209720 */
+#endif
     nop
     .word 0x3C010123 /* lui $at, %hi(D_0123626C) */
     .word 0x9023626C /* lbu $v1, %lo(D_0123626C)($at) */
     addiu $v0, $zero, 0x1
+#ifdef VERSION_SAIGO
+    .word 0x14620030 /* bne $v1, $v0, .L00209720 */
+#else
     .word 0x1462002D /* bne $v1, $v0, .L00209720 */
+#endif
     nop
     jal sh2gfw_Get_NightOrDay
     nop
+#ifdef VERSION_SAIGO
+    .word 0x1040002C /* beqz $v0, .L00209720 */
+#else
     .word 0x10400029 /* beqz $v0, .L00209720 */
+#endif
     nop
     .word 0x3C01011C /* lui $at, %hi(D_011C1CC0) */
     .word 0xC4221CC0 /* lwc1 $f2, %lo(D_011C1CC0)($at) */
@@ -69,19 +81,31 @@ asm void efCartridgeDrawCart(void) {
     nop
     c.lt.s $f2, $f1
     nop
+#ifdef VERSION_SAIGO
+    .word 0x45000023 /* bc1f 0x15c */
+#else
     .word 0x45000020 /* bc1f .L00209720 */
+#endif
     nop
     .word 0x3C01011C /* lui $at, %hi(D_011C1CC4) */
     .word 0xC4201CC4 /* lwc1 $f0, %lo(D_011C1CC4)($at) */
     c.lt.s $f0, $f1
     nop
+#ifdef VERSION_SAIGO
+    .word 0x4500001D /* bc1f 0x15c */
+#else
     .word 0x4500001A /* bc1f .L00209720 */
+#endif
     nop
     .word 0x3C01011C /* lui $at, %hi(D_011C1CC8) */
     .word 0xC4201CC8 /* lwc1 $f0, %lo(D_011C1CC8)($at) */
     c.lt.s $f0, $f1
     nop
+#ifdef VERSION_SAIGO
+    .word 0x45000017 /* bc1f 0x15c */
+#else
     .word 0x45000014 /* bc1f .L00209720 */
+#endif
     nop
     add.s $f0, $f2, $f1
     .word 0x3C01011C /* lui $at, %hi(D_011C1CC0) */
@@ -100,8 +124,17 @@ asm void efCartridgeDrawCart(void) {
     .word 0xC4221CC0 /* lwc1 $f2, %lo(D_011C1CC0)($at) */
     lui $v0, (0x3F800000 >> 16)
     mtc1 $v0, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     max.s $f2, $f2, $f1
+#ifdef VERSION_SAIGO
+    nop
+#endif
     min.s $f2, $f2, $f0
+#endif
+#ifdef VERSION_SAIGO
+    nop
 #endif
     .word 0x3C02011C /* lui $v0, %hi(D_011C1D10) */
     .word 0x24441D10 /* addiu $a0, $v0, %lo(D_011C1D10) */
@@ -286,7 +319,7 @@ asm void efCartridgeDrawCart(void) {
     sq $t7, 0x20($v1)
     sqc2 $vf4, 0x30($v1)
     lw $v0, 0x4C($s1)
-    .word V2001(0x10400020, 0x10400021) /* beqz $v0, .L00209A0C */
+    .word V2001A(0x10400020, 0x10400021) /* beqz $v0, .L00209A0C */
     nop
     addiu $v0, $sp, 0x130
     lq $t6, 0x0($v1)
@@ -304,7 +337,7 @@ asm void efCartridgeDrawCart(void) {
     addiu $v1, $v0, 0x130
     lui $v0, (0xBF800000 >> 16)
     mtc1 $v0, $f2
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     mfc1 $t7, $f2

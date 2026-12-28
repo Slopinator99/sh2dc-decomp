@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* func_00106260 (src/Chacter/m3_ike.c, beta debug symbols, gap) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;

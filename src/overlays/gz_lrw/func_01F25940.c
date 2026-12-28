@@ -855,7 +855,7 @@ asm void func_01F25940(void) {
     .word 0x0C0673B4 /* jal func_19CED0 */
     nop
     addiu $v0, $zero, 0x1
-    .word 0x10000092 /* b .L01F268E0 */
+    .word V2001A(0x10000092, 0x10000093) /* b .L01F268E0 */
     nop
     andi $v0, $s2, 0x1
     .word 0x10400009 /* beqz $v0, .L01F266C8 */
@@ -933,7 +933,7 @@ asm void func_01F25940(void) {
     .word 0x0C048184 /* jal func_120610 */
     nop
     mtc1 $s4, $f1
-    V2001(, nop)
+    V2001A(, nop)
     cvt.s.w $f1, $f1
     lui $at, (0x1F30000 >> 16)
     lwc1 $f0, -26024($at)

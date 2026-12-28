@@ -11,17 +11,17 @@ asm void func_001AC6C0(void) {
     .word 0x14400004 /* bnez $v0, .L001AC6E4 */
     nop
     slti $at, $v1, 0x104
-    .word V2001(0x14200061, 0x14200060) /* bnez $at, .L001AC864 */
+    .word V2001A(0x14200061, 0x14200060) /* bnez $at, .L001AC864 */
     nop
     lhu $v1, 0x4($a0)
     slti $v0, $v1, 0x800
     .word 0x14400004 /* bnez $v0, .L001AC700 */
     nop
     slti $at, $v1, V2001(0x80B, 0x809)
-    .word V2001(0x1420005A, 0x14200059) /* bnez $at, .L001AC864 */
+    .word V2001A(0x1420005A, 0x14200059) /* bnez $at, .L001AC864 */
     nop
     lw $v0, 0x0($a0)
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     addiu $v1, $v0, 0x20
     addiu $v0, $sp, 0x70
     lq $t7, 0x0($v1)

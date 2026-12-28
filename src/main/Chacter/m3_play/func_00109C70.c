@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -84,7 +85,7 @@ void func_00109C70(Sc *p) {
                 func_001075C0(&D_003FF80C, 0x40);
             }
             break;
-        case 7: case 8: V2001(case 10:, )
+        case 7: case 8: V2001N(case 10:, )
             if (p->x140 != 1 && (D_01236254 > 2 || func_00125870()) && D_003FF7F1 == 0x1C && a_info->x4 > 0) {
                 func_001075C0(&D_003FF804, 0x10000000);
                 func_001075C0(&D_003FF80C, 0x40);
@@ -127,7 +128,7 @@ void func_00109C70(Sc *p) {
                 func_001075C0(&D_003FF808, 0x40);
             }
             break;
-        case 7: case 8: V2001(case 10:, )
+        case 7: case 8: V2001N(case 10:, )
             switch (p->x140) {
             case 1:
                 if (D_003FF7F0 == 0x1C && a_info->x4 > 0) {
@@ -138,13 +139,13 @@ void func_00109C70(Sc *p) {
                     case 7:
                         se = 0x2B26;
                         break;
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) || defined(VERSION_SAIGO)
                     case 10:
                         se = 0;
                         break;
 #endif
                     }
-                    V2001(if (se), ) {
+                    V2001N(if (se), ) {
                         func_00198B10(0.8f, se, (f32 *)((s32)p + 0x20), 0);
                     }
                 }
@@ -162,7 +163,7 @@ void func_00109C70(Sc *p) {
                         se = 0x2B30;
                         func_002872C0(0x2B25);
                         break;
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) || defined(VERSION_SAIGO)
                     case 10:
                         se = 0x428B;
                         break;
@@ -191,7 +192,7 @@ void func_00109C70(Sc *p) {
         D_003FFCB6 = -1;
         D_003FFC14 = 0.0f;
         func_001075C0(&D_003FF804, 0x2000000);
-        V2001(if (D_003FF7E5 == 0), ) {
+        V2001N(if (D_003FF7E5 == 0), ) {
             if (D_01236254 == 0) {
                 if (p->x164 < 0.0f) {
                     D_003FFCB7 = 1;
@@ -202,7 +203,7 @@ void func_00109C70(Sc *p) {
                 }
             }
         }
-        D_003FFCC0 = V2001(p->id == 0x10E ? func_00293B40(p) :, ) func_00108A80(p);
+        D_003FFCC0 = V2001N(p->id == 0x10E ? func_00293B40(p) :, ) func_00108A80(p);
         p->x164 -= p->x138;
         func_00286860(p->x138);
         if (D_003FFCB7 == 0) {

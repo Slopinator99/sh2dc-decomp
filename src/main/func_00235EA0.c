@@ -7,10 +7,10 @@ typedef float f32; typedef double f64;
 /* */
 #pragma fast_fptosi on
 typedef struct { u8 x0, x1, x2, x3, x4, x5, x6, x7; u32 x8, xC; f32 x10, x14; } A; typedef struct { u16 a[7]; } S7; extern S7 D_003777B8, D_003777C8; typedef struct { u8 p[MC_AT(0x2B50A)]; s8 x; } Wk; extern Wk *D_011F3300; extern u8 D_01236266; void func_001C4370(void); void func_001C4430(void); void func_001C4450(void); void func_001C4390(void); void func_00234490(s32, s32, s16); void func_001C1890(s32, s32, s32, s32); void func_001BEE60(u16 *, s32, s32);
-static inline s32 ftoi(register f32 f) { register s32 r; asm { .set noreorder
+static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
  cvt.w.s f, f
  mfc1 r, f
- .set reorder
+ ASM_REORDER
  } return r; }
 #if defined(VERSION_PAL) || defined(VERSION_KR)
 s32 func_00243EB0(s8 *, void *);

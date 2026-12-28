@@ -152,7 +152,7 @@ asm void func_01F264A0(void) {
     nop
     sub.s $f0, $f0, $f2
     mfc1 $v0, $f0
-    V2001(, nop)
+    V2001A(, nop)
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -163,7 +163,7 @@ asm void func_01F264A0(void) {
     nop
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
-    V2001(, nop)
+    V2001A(, nop)
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -171,7 +171,7 @@ asm void func_01F264A0(void) {
     lwc1 $f0, 0x78($sp)
     sub.s $f0, $f0, $f2
     mfc1 $v0, $f0
-    V2001(, nop)
+    V2001A(, nop)
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -179,7 +179,7 @@ asm void func_01F264A0(void) {
     lwc1 $f0, 0x7C($sp)
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
-    V2001(, nop)
+    V2001A(, nop)
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -190,7 +190,7 @@ asm void func_01F264A0(void) {
     lwc1 $f0, 0x80($sp)
     sub.s $f0, $f0, $f2
     mfc1 $v0, $f0
-    V2001(, nop)
+    V2001A(, nop)
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -198,7 +198,7 @@ asm void func_01F264A0(void) {
     lwc1 $f0, 0x84($sp)
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
-    V2001(, nop)
+    V2001A(, nop)
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -206,7 +206,7 @@ asm void func_01F264A0(void) {
     lwc1 $f0, 0x88($sp)
     sub.s $f0, $f0, $f2
     mfc1 $v0, $f0
-    V2001(, nop)
+    V2001A(, nop)
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4
@@ -214,7 +214,7 @@ asm void func_01F264A0(void) {
     lwc1 $f0, 0x8C($sp)
     sub.s $f0, $f0, $f1
     mfc1 $v0, $f0
-    V2001(, nop)
+    V2001A(, nop)
     qmtc2.ni $v0, $vf4
     vftoi4.x $vf4, $vf4
     qmfc2.ni $v0, $vf4

@@ -8,11 +8,11 @@ Written 2026-11-15. A summary for whoever takes the project over. The detailed s
 An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2**. The target is the NTSC-U release
 (`SLUS_202.28`, v2.01). The PAL Director's Cut (`SLES_511.56`) builds from the same source and matches too.
 Since 2026-12-26 the scope is every PS2 release. The Korean release (`SLKA_250.01`, `make ntsc-k`) matches since 2026-12-28:
-5,448 of 5,448 main and 659 of 659 overlay functions. Saigo no Uta is identified but not built yet
-(`config/versions.yaml`, end of `docs/progress.md`).
-The 2001 releases are in progress: Europe (`SLES_503.82`, `make pal-2001`) 5,292 of 5,344 main and 582 of 602 overlay
-functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,271 of 5,333 and 580 of 602,
-Japan 1.50 (`SLPM_650.51`, `make ntsc-j-2001`) 5,276 of 5,337 and 580 of 602. All: end of `docs/progress.md`.
+5,448 of 5,448 main and 659 of 659 overlay functions. Saigo no Uta (`SLPM_650.98`, `make ntsc-j-saigo`) has one
+function left: 5,443 of 5,444 main and 658 of 658 overlay functions match (`func_001C4470` is open).
+The 2001 releases are in progress: Europe (`SLES_503.82`, `make pal-2001`) 5,295 of 5,344 main and 584 of 602 overlay
+functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,274 of 5,333 and 582 of 602,
+Japan 1.50 (`SLPM_650.51`, `make ntsc-j-2001`) 5,279 of 5,337 and 582 of 602. All: end of `docs/progress.md`.
 
 - **Matching decomp:** each function is rewritten in C until the original compiler turns it into byte-identical
   machine code. `make link` rebuilds the whole executable segment and checks it against the original.
@@ -44,6 +44,8 @@ Japan 1.50 (`SLPM_650.51`, `make ntsc-j-2001`) 5,276 of 5,337 and 580 of 602. Al
 | PAL Director's Cut, overlay code bytes | 320,336 / 320,336 | 100% |
 | Korea, main functions | 5,448 / 5,448 | 100% |
 | Korea, overlay functions | 659 / 659 | 100% |
+| Saigo no Uta, main functions | 5,443 / 5,444 | 99.98% |
+| Saigo no Uta, overlay functions | 658 / 658 | 100% |
 
 This is matching only. Over the shared source, 5,425 of 6,166 functions (87.98%) and 88.65% of the code bytes are real C,
 3,391 of 5,448 main functions have an original name, and data is not proven for any version.

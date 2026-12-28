@@ -1,5 +1,6 @@
 /* CFLAGS: -O0 */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
 asm void func_01F26280(void) {
     addiu $sp, $sp, -96
     .word 0x7FBF0000 /* sq $ra, 0x0($sp) */
@@ -72,6 +73,9 @@ asm void func_01F26280(void) {
     mul.s $f0, $f0, $f3
     sub.s $f0, $f4, $f0
     mfc1 $v0, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
@@ -84,6 +88,9 @@ asm void func_01F26280(void) {
     mul.s $f1, $f0, $f3
     sub.s $f0, $f2, $f1
     mfc1 $v0, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
@@ -94,12 +101,18 @@ asm void func_01F26280(void) {
     mul.s $f0, $f0, $f3
     add.s $f0, $f4, $f0
     mfc1 $v0, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
     sh $v0, 0x20($sp)
     add.s $f0, $f2, $f1
     mfc1 $v0, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */

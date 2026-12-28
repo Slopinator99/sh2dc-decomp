@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C23B0 */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -47,7 +48,7 @@ void func_0015AC60(En *dp) {
         func_001453F0(dp);
         func_00146040(dp);
         func_00145F10(dp);
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) && !defined(VERSION_SAIGO)
 #ifdef VERSION_2001
         {
             f32 d = 200.0f;
@@ -102,7 +103,7 @@ void func_0015AC60(En *dp) {
             }
             func_0015B9B0(dp, dp->u6 + 0x16);
             UP
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) && !defined(VERSION_SAIGO)
             {
                 f32 c = 750.0f;
                 f32 a = 150.0f;
@@ -179,7 +180,13 @@ void func_0015AC60(En *dp) {
 #elif defined(VERSION_PAL)
             { f32 b = 800.0f; f32 c = 750.0f; f32 d = 750.0f; func_00145540(dp, 150.0f, b, c, d); }
 #else
-            { f32 a = 150.0f; f32 c = 750.0f; func_00145540(dp, a, 800.0f, c, 750.0f); }
+            
+#ifdef VERSION_SAIGO
+{ func_00145540(dp, 150.0f, 800.0f, 750.0f, 750.0f); }
+#else
+{ f32 a = 150.0f; f32 c = 750.0f; func_00145540(dp, a, 800.0f, c, 750.0f); }
+#endif
+
 #endif
             dp->sub = 2;
         }

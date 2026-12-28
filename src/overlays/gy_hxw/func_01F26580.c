@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 asm void func_01F26580(void) {
     addiu $sp, $sp, -128
@@ -27,14 +28,22 @@ asm void func_01F26580(void) {
     .word 0x0C05D6DC /* jal func_175B70 */
     nop
     lui $at, (0x1F279B0 >> 16)
+#ifdef VERSION_SAIGO
+    lw $a0, (0x7730 & 0xFFFF)($at)
+#else
     lw $a0, (0x1F279B0 & 0xFFFF)($at)
+#endif
     paddub $a1, $zero, $zero
     addiu $a2, $zero, -1
     paddub $a3, $a2, $zero
     .word 0x0C06E2F8 /* jal func_1B8BE0 */
     nop
     lui $at, (0x1F279B0 >> 16)
+#ifdef VERSION_SAIGO
+    lw $v0, (0x7730 & 0xFFFF)($at)
+#else
     lw $v0, (0x1F279B0 & 0xFFFF)($at)
+#endif
     sw $v0, 0x30($sp)
     addiu $v0, $zero, -1
     sw $v0, 0x34($sp)
@@ -57,7 +66,11 @@ asm void func_01F26580(void) {
     .word 0x34420020 /* ori $v0, $v0, 0x20 */
     sh $v0, 0x72($sp)
     paddub $s0, $zero, $zero
+#ifdef VERSION_SAIGO
+    .word 0x10000075 /* b .L01F26828 */
+#else
     .word 0x10000071 /* b .L01F26828 */
+#endif
     nop
     .word 0x1200002D /* beqz $s0, .L01F26720 */
     nop
@@ -113,24 +126,36 @@ asm void func_01F26580(void) {
     mtc1 $v0, $f0
     sub.s $f1, $f20, $f0
     mfc1 $v0, $f1
+#ifdef VERSION_SAIGO
+    nop
+#endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
     sh $v0, 0x3C($sp)
     sub.s $f1, $f21, $f0
     mfc1 $v0, $f1
+#ifdef VERSION_SAIGO
+    nop
+#endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
     sh $v0, 0x3E($sp)
     add.s $f1, $f20, $f0
     mfc1 $v0, $f1
+#ifdef VERSION_SAIGO
+    nop
+#endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
     sh $v0, 0x40($sp)
     add.s $f0, $f21, $f0
     mfc1 $v0, $f0
+#ifdef VERSION_SAIGO
+    nop
+#endif
     .word 0x48A22000 /* qmtc2.ni $v0, $vf4 */
     vftoi4.x $vf4, $vf4
     .word 0x48222000 /* qmfc2.ni $v0, $vf4 */
@@ -172,7 +197,11 @@ asm void func_01F26580(void) {
     addiu $s0, $s0, 0x1
     nop
     slti $v0, $s0, 0x4
+#ifdef VERSION_SAIGO
+    .word 0x1440FF8A /* bnez $v0, .L01F26668 */
+#else
     .word 0x1440FF8E /* bnez $v0, .L01F26668 */
+#endif
     nop
     .word 0x0C06DA74 /* jal func_1B69D0 */
     nop

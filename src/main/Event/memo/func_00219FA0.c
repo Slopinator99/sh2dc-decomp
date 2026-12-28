@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 /* MemoPictureLayerDrawSafeLock (src/Event/memo.c, beta debug symbols, align) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */

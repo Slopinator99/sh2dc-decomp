@@ -169,7 +169,7 @@ asm void func_00100B20(void) {
     div.s $f0, $f1, $f0
     mul.s $f0, $f2, $f0
     mfc1 $t7, $f0
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     nop
 #endif
     qmtc2.ni $t7, $vf6
@@ -182,15 +182,15 @@ asm void func_00100B20(void) {
     paddub $a0, $zero, $zero
     lw $a1, 0x4($s2)
     sw $v1, 0x4C($s2)
-    .word V2001(0x14A0003B, 0x14A0003A) /* bnez $a1, .L00100EB4 */
+    .word V2001A(0x14A0003B, 0x14A0003A) /* bnez $a1, .L00100EB4 */
     nop
     lb $a0, 0x30($s6)
     addiu $v1, $zero, 0x1
-    .word V2001(0x1083000E, 0x1083000D) /* beq $a0, $v1, .L00100E10 */
+    .word V2001A(0x1083000E, 0x1083000D) /* beq $a0, $v1, .L00100E10 */
     nop
     addiu $a2, $s2, 0x10
     addiu $a1, $zero, 0x8
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     nop
 #endif
     lw $a0, 0x0($s3)

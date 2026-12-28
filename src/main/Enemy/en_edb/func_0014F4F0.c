@@ -97,7 +97,7 @@ void func_0014F4F0(En *dp) {
             break;
         }
         func_00151C90(dp, 7);
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
         { f32 a = 200.0f; func_00145540(dp, a, 850.0f, 750.0f, 750.0f); }
 #else
         { f32 c = 750.0f; f32 d = 750.0f; f32 a = 200.0f; f32 b = 850.0f; func_00145540(dp, a, b, c, d); }
@@ -164,7 +164,7 @@ void func_0014F4F0(En *dp) {
             }
             func_00145F70(dp);
         } else if (u == 3) {
-            V2001(SPD(200.0f), SPE)
+            V2001A(SPD(200.0f), SPE)
             func_00145F70(dp);
             ST(6, 0)
         }

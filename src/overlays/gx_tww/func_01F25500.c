@@ -77,7 +77,7 @@ s32 func_01F25500(void) {
         }
         {
             f32 g = D_1137700.f;
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
             asm { nop }
 #endif
             t = g;

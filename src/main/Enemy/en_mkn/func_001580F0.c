@@ -27,7 +27,7 @@ void func_001580F0(En *dp) {
     dp->act = 0;
     dp->sub = 0;
     func_00144D60(dp, 0);
-#ifdef VERSION_2001
+#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     {
         f32 *p = (f32 *)dp->scp;
         asm {

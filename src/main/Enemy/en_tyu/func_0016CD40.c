@@ -1,4 +1,5 @@
 /* CFLAGS: -O0 */
+#include "saigo_as_e01.h"
 #include "version.h"
 /* enTYUCheckWall (src/Enemy/en_tyu.c, beta debug symbols, fill) */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */

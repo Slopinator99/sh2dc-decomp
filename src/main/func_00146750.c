@@ -1,4 +1,5 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "saigo_as_2001.h"
 #include "version.h"
 extern char D_010F6D50[];
 void shScreenClipF(void);

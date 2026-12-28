@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+#include "saigo_as_2001.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 extern u8 D_01236259, D_0123625A, D_0123625B, D_0123625C, D_0123625D, D_0123625E, D_0123625F, D_01236260, D_01236261, D_01236262, D_01236264, D_01236265, D_01236266, D_01236267, D_01236268, D_0123626A, D_0123626B, D_01236256;
 extern s8 D_01236257, D_01236258; typedef struct { u8 a; s16 b, c; } Sv;  typedef struct { f32 x, y, z, w; } V4; typedef struct { V4 v[6]; } S60; extern S60 D_01180070;
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#if (defined(VERSION_2001) && !defined(VERSION_PAL)) && !defined(VERSION_SAIGO)
 /* the first American release draws the values at fixed places: no text width, no language offset */
 #define D_011C17A0 D_011C17B0
 #define OPT_POS

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -53,13 +54,13 @@ void func_01F28D00(void) {
     st.n = 0;
     p = (f32 *)D_3FF780;
     x = 16.0f + p[8] / 20000.0f;
-    { f32 f = p[10]; asm { nop } z = 16.0f + f / 20000.0f; }
+    V2001A({ f32 f = p[10]; asm { nop } z = 16.0f + f / 20000.0f; }, z = 16.0f + p[10] / 20000.0f;)
     D_01F2E980 = D_01F2E980 + func_206950();
     if ((func_287330() & 0xFF) == 0) {
         if (!((D_1137800 >> 19) & 1) && !(PLF(0x28) <= 40000.0f)) {
             func_287220(0x3F4, 0, 0, 0);
             func_287220(0xEA89, 0, 0, 0);
-            asm { nop }
+            V2001A(asm { nop }, )
         }
         if (((D_11377C4 >> 6) & 1) && !((D_1137800 >> 20) & 1) && PLF(0x28) < 2500.0f) {
             func_287220(0x3F4, 0, 0, 0);

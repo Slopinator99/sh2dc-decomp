@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -38,7 +39,7 @@ func_001C4370(); ROW(0, 0xA, 0) ROW(1, 0xB, 4) ROW(2, 0xC, 8) ROW(3, 0x14, 0x40)
 if (K(0x4C) == O(0x4C)) COL(0x60, 0x60) else COL(0x60, 0x30) if (D_011C1798 == 0xE && D_011C1788 != 0) PR(0x5D, 0x152, 0x18E) if (D_011C1798 == 0xE && D_011C1788 != 0) PR(0x5C, 0x152, 0x1A7) if (K(0x50) == O(0x50)) COL(0x60, 0x60) else COL(0x60, 0x30)
 if (D_011C1798 == 0xF && D_011C1788 != 0) { PR(0x5C, 0x152, 0x1A7) func_001C4390(); if (O(0x50) == 0) PR(0x46, 0x17A, 0x1A7) else PR(0x47, 0x17A, 0x1A7) } func_001C4390();
 for (m = 0; m < 16; m++) { cnt = 0x15E; for (i = 0; i < 20; i++) { if (m == 0 && (O(0) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 1 && (O(4) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 2 && (O(8) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 3 && (O(64) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 4 && (O(28) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 5 && (O(32) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 6 && (O(36) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 7 && (O(44) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 8 && (O(56) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 9 && (O(52) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 10 && (O(48) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 11 && (O(60) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 12 && (O(68) & (1 << i))) func_001F5510(i, &cnt, m); if (m == 13 && (O(72) & (1 << i))) func_001F5510(i, &cnt, m); D_011C1770[i] = m; } }
-if (D_011C1788 == 0 && B4) { if (D_011C1790 != 0) SE(0x2712) switch (D_011C1790) { case 1: G.xD0 = D_01180070; break; case 2: func_001F5930(); break; case 3: func_001F5880(); break; case 4: func_001F59E0(); break; case 5: func_001F5A90(); break; case 6: func_001F5B30(); break; case 7: func_001F5BE0(); break; case 8: O(0x4C) ^= 1; break; case 9: O(0x50) ^= 1; break; } }
+if (D_011C1788 == 0 && B4) { if (D_011C1790 != 0) SE(0x2712) switch (D_011C1790) { case 1: G.xD0 = D_01180070; break; case 2: SAIGO(func_001F5930, func_001F5880)(); break; case 3: SAIGO(func_001F5880, func_001F5930)(); break; case 4: func_001F59E0(); break; case 5: func_001F5A90(); break; case 6: func_001F5B30(); break; case 7: func_001F5BE0(); break; case 8: O(0x4C) ^= 1; break; case 9: O(0x50) ^= 1; break; } }
 if (D_011C1788 != 0) switch (D_011C1798) { case 0: IN1(0) CNT if (cnt > 5) SE(0x2713) else { func_001F5C20(&m, &O(4), 1); if (m) O(0) = m; FIN } break;
 case 1: IN1(4) CNT if (cnt > 5) SE(0x2713) else { func_001F5C20(&m, &O(0), 1); if (m) O(4) = m; FIN } break;
 case 2: IN2(8) CNT if (cnt > 5) SE(0x2713) else { O(8) = m; FIN } break;

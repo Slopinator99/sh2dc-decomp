@@ -12,7 +12,7 @@ lq t7, 0(s)
 sq t7, 0(d)
 .set reorder
 } }
-#ifdef VERSION_2001
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
 #define SAVE_AT(p, at, d) { register Ch *s_ = p; register f32 *d_ = d; asm { lq t7, at(s_); sq t7, 0(d_) } }
 #define LOAD_AT(p, at, s) { register f32 *s_ = s; register Ch *d_ = p; asm { lq t7, 0(s_); sq t7, at(d_) } }
 #else

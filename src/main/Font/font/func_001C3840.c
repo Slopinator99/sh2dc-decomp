@@ -50,7 +50,7 @@ void func_001C3840(void) {
         if (D_011699F0 != 0) {
             func_001C3B20();
         }
-#ifndef VERSION_JP
+#if !defined(VERSION_JP) && !defined(VERSION_SAIGO)
         else if (D_011699EA < 0x190) {
             func_001BE150(++D_011699F2);
         }

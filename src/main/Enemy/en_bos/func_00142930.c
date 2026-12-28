@@ -35,27 +35,27 @@ asm void enBOSCtrlGenerate(void) {
     jal enBOSCheckDamage
     nop
     addiu $v1, $zero, 0x2
-    .word V2001(0x104300E3, 0x104300DF) /* beq $v0, $v1, .L00142CEC */
+    .word V2001A(0x104300E3, 0x104300DF) /* beq $v0, $v1, .L00142CEC */
     nop
     lw $s0, 0xD0($s1)
     paddub $a0, $s1, $zero
     jal enBOSCheckPlayerLastBullet
     nop
-    .word V2001(0x144000DD, 0x144000D9) /* bnez $v0, .L00142CEC */
+    .word V2001A(0x144000DD, 0x144000D9) /* bnez $v0, .L00142CEC */
     nop
     lb $a0, 0x3($s1)
     addiu $v0, $zero, 0x3
-    .word V2001(0x10820085, 0x10820081) /* beq $a0, $v0, .L00142B9C */
+    .word V2001A(0x10820085, 0x10820081) /* beq $a0, $v0, .L00142B9C */
     nop
     addiu $v1, $zero, 0x2
-    .word V2001(0x10830073, 0x1083006F) /* beq $a0, $v1, .L00142B60 */
+    .word V2001A(0x10830073, 0x1083006F) /* beq $a0, $v1, .L00142B60 */
     nop
     addiu $a1, $zero, 0x1
-    .word V2001(0x10850057, 0x10850053) /* beq $a0, $a1, .L00142AFC */
+    .word V2001A(0x10850057, 0x10850053) /* beq $a0, $a1, .L00142AFC */
     nop
     .word 0x10800003 /* beqz $a0, .L001429B4 */
     nop
-    .word V2001(0x10000090, 0x1000008C) /* b .L00142BF0 */
+    .word V2001A(0x10000090, 0x1000008C) /* b .L00142BF0 */
     nop
     lb $v1, 0x9($s1)
     addiu $v0, $zero, 0x8
@@ -77,22 +77,22 @@ asm void enBOSCtrlGenerate(void) {
     nop
     sb $zero, 0x2($s1)
     sb $zero, 0x3($s1)
-    .word V2001(0x100000B9, 0x100000B5) /* b .L00142CEC */
+    .word V2001A(0x100000B9, 0x100000B5) /* b .L00142CEC */
     nop
     paddub $a0, $s0, $zero
     jal enINSGetSubCharacter
     nop
     paddub $s3, $v0, $zero
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lw $v0, 0x20($s1)
     addiu $v1, $v0, 0x20
     addiu $v0, $s3, 0x20
 #else
     lw $v1, 0x20($s1)
 #endif
-    lq $t7, V2001(0x0, 0x20)($v1)
-    sq $t7, V2001(0x0, 0x20)($v0)
-#ifndef VERSION_2001
+    lq $t7, V2001A(0x0, 0x20)($v1)
+    sq $t7, V2001A(0x0, 0x20)($v0)
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     sq $zero, 0x30($s3)
 #else
     sq $zero, 0x30($v0)
@@ -108,28 +108,28 @@ asm void enBOSCtrlGenerate(void) {
     nop
     sw $s0, 0xD0($s1)
     paddub $s2, $zero, $zero
-    .word V2001(0x10000017, 0x10000015) /* b .L00142AC0 */
+    .word V2001A(0x10000017, 0x10000015) /* b .L00142AC0 */
     nop
     addiu $a0, $zero, 0xF
     jal func_001445C0
     nop
     paddub $s0, $v0, $zero
-    .word V2001(0x10400015, 0x10400013) /* beqz $v0, .L00142AD0 */
+    .word V2001A(0x10400015, 0x10400013) /* beqz $v0, .L00142AD0 */
     nop
     paddub $a0, $s0, $zero
     jal enINSGetSubCharacter
     nop
     paddub $s3, $v0, $zero
-#ifndef VERSION_2001
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     lw $v0, 0x20($s1)
     addiu $v1, $v0, 0x20
     addiu $v0, $s3, 0x20
 #else
     lw $v1, 0x20($s1)
 #endif
-    lq $t7, V2001(0x0, 0x20)($v1)
-    sq $t7, V2001(0x0, 0x20)($v0)
-#ifndef VERSION_2001
+    lq $t7, V2001A(0x0, 0x20)($v1)
+    sq $t7, V2001A(0x0, 0x20)($v0)
+#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
     swc1 $f20, 0x34($s3)
 #else
     swc1 $f20, 0x34($v0)
@@ -141,7 +141,7 @@ asm void enBOSCtrlGenerate(void) {
     addiu $s2, $s2, 0x1
     nop
     slti $v0, $s2, 0x20
-    .word V2001(0x1440FFE8, 0x1440FFEA) /* bnez $v0, .L00142A68 */
+    .word V2001A(0x1440FFE8, 0x1440FFEA) /* bnez $v0, .L00142A68 */
     nop
     nop
     lw $s0, 0xD0($s1)
