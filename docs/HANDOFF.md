@@ -10,9 +10,9 @@ An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2
 Since 2026-12-26 the scope is every PS2 release. The Korean release (`SLKA_250.01`, `make ntsc-k`) matches since 2026-12-28:
 5,448 of 5,448 main and 659 of 659 overlay functions. Saigo no Uta (`SLPM_650.98`, `make ntsc-j-saigo`) has one
 function left: 5,443 of 5,444 main and 658 of 658 overlay functions match (`func_001C4470` is open).
-The 2001 releases are in progress: Europe (`SLES_503.82`, `make pal-2001`) 5,302 of 5,344 main and all 602 overlay
-functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,289 of 5,333 and all 602,
-Japan 1.50 (`SLPM_650.51`, `make ntsc-j-2001`) 5,294 of 5,337 and all 602. All: end of `docs/progress.md`.
+The 2001 releases are in progress: Europe (`SLES_503.82`, `make pal-2001`) 5,321 of 5,341 main and all 602 overlay
+functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,309 of 5,330 and all 602,
+Japan 1.50 (`SLPM_650.51`, `make ntsc-j-2001`) 5,313 of 5,335 and all 602. All: end of `docs/progress.md`.
 
 - **Matching decomp:** each function is rewritten in C until the original compiler turns it into byte-identical
   machine code. `make link` rebuilds the whole executable segment and checks it against the original.
@@ -74,6 +74,7 @@ config/ntsc-u/          overlay configs, symbol_names.txt (real names from the b
 src/main/<dir>/<file>/  matched C, filed by original source file (e.g. Enemy/en_common/)
 src/main/func_*.c       matched C with no known source file
 src/nonmatching/        near-misses for main (516 files)
+src/main_2001/          functions only the 2001 releases have (placed by config/<version>/extra.txt)
 src/overlays/           matched overlay C (gx_*, gy_*, gz_* area code)
 src/overlays_nonmatching/  overlay near-misses
 include/                headers

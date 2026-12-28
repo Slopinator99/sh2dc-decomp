@@ -117,6 +117,8 @@ pal: link pal-objs
 # (needs rom/pal-2001 or rom/ntsc-u-2001: the executable, and disc/ for the overlays). The 2001 code
 # has the hazard nops our compiler emits, so --orig-mfc1 does not apply to it.
 E01_SRCS := $(sort $(PAL_SRCS) $(shell grep -rl -e '^/\* CFLAGS:.* --orig-mfc1' -e 'asm_mark\.h' src/main --include='*.c'))
+# functions only the 2001 releases have (config/<version>/extra.txt)
+O01_SRCS := $(wildcard src/main_2001/*.c)
 E01_OBJS := $(E01_SRCS:src/%.c=build/pal-2001/src/%.o)
 build/pal-2001/src/%.o: VDEF := -DVERSION_PAL -DVERSION_2001
 build/pal-2001/src/%.o: VDEF_MW := -d VERSION_PAL -d VERSION_2001
@@ -161,7 +163,7 @@ ntsc-k: link ntsc-k-objs
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-k --all
 
 .PHONY: ntsc-u-2001 ntsc-u-2001-objs
-ntsc-u-2001-objs: $(U01_OBJS)
+ntsc-u-2001-objs: $(O01_SRCS:src/%.c=build/ntsc-u-2001/src/%.o) $(U01_OBJS)
 ntsc-u-2001: link ntsc-u-2001-objs
 	python3 $(TOOLS)/link_pal.py ntsc-u-2001
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-u-2001 --all
@@ -173,13 +175,13 @@ ntsc-j-saigo: link ntsc-j-saigo-objs
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-j-saigo --all
 
 .PHONY: ntsc-j-2001 ntsc-j-2001-objs
-ntsc-j-2001-objs: $(J01_OBJS)
+ntsc-j-2001-objs: $(O01_SRCS:src/%.c=build/ntsc-j-2001/src/%.o) $(J01_OBJS)
 ntsc-j-2001: link ntsc-j-2001-objs
 	python3 $(TOOLS)/link_pal.py ntsc-j-2001
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-j-2001 --all
 
 .PHONY: pal-2001 pal-2001-objs
-pal-2001-objs: $(E01_OBJS)
+pal-2001-objs: $(O01_SRCS:src/%.c=build/pal-2001/src/%.o) $(E01_OBJS)
 pal-2001: link pal-2001-objs
 	python3 $(TOOLS)/link_pal.py pal-2001
 	python3 $(TOOLS)/link_overlay_pal.py pal-2001 --all

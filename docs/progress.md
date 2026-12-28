@@ -3283,3 +3283,23 @@ Notes:
 - `gz_rzf` 01F26D60 was listed as "only in this version": it is v2.01's function, but first in the file instead of last.
 - An `asm { nop }` in a C function makes mwcc load plain addresses (`*(s32 *)0x01137720`) differently. With named externs the code stays the same.
 - The older compiler of 2001 and of Saigo no Uta leaves the same `nop`s in assembly functions, so those blocks use `V2001A`.
+
+## 2001 releases: the functions v2.01 does not have (2026-12-28)
+
+Main functions now: Europe 5,321 of 5,341, USA 5,309 of 5,330, Japan 5,313 of 5,335. No function is listed as "only in this
+version" without source any more. What they were:
+
+- Three entries (two in Japan) were no functions of their own: the second half of `func_002AB970`, the second half of `func_0025CF90`, and the
+  pixel loop after `func_002B5358`, which v2.01 also has. They are gone from `functions.txt`, so the totals are lower.
+- newlib code that v2.01 no longer links: `abort`, `__assert`, `fiprintf`, the signal functions (`raise`, `signal`, `__sigtramp`,
+  `_init_signal` and their `_r` versions), `_kill_r`, `_getpid_r`, and `vfiprintf` with its two helpers (the source of
+  `func_0029D358` without `FLOATING_POINT`).
+- `func_2001_001F4098` (clears bit 8 of a word and returns it), `func_2001_00200DF0` (calls `func_002B1BC0` for 128 to 255) and,
+  in USA 2001 only, `func_2001_00126C10` (calls `func_00126EA0`).
+
+The sources are in `src/main_2001`, named after the address in USA 2001. `config/<version>/extra.txt` gives the address in each
+release and the address of the constants, which `tools/link_pal.py` compares as well (strings, tables and the switch table).
+
+Tried without success, so nobody repeats it: `func_002BA6E8` (every order of the five stores, with and without named
+values), `func_002B85C0` (pointers and values in variables, 900 forms). `func_002B8878` goes from 27 to 13 differing words
+if `n` is computed after the first call; not applied, since it is not a match.

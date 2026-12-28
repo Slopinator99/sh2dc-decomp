@@ -19,11 +19,11 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code in C: bytes](progress/us-c-code-bf2da1b3.svg)
 ![Data in source: bytes](progress/us-data-0b370ed6.svg)
 ![Original names: main](progress/us-names-bf80302d.svg)
-![Code matched: functions](progress/us-2001-matched-functions-c21ea8b3.svg)
-![Code matched: bytes](progress/us-2001-matched-code-b560ae4b.svg)
-![Code in C: functions](progress/us-2001-c-functions-9dc969b9.svg)
-![Code in C: bytes](progress/us-2001-c-code-c6ae453e.svg)
-![Data in source: bytes](progress/us-2001-data-410d65ea.svg)
+![Code matched: functions](progress/us-2001-matched-functions-3d696e58.svg)
+![Code matched: bytes](progress/us-2001-matched-code-8f63ece7.svg)
+![Code in C: functions](progress/us-2001-c-functions-cc0e870a.svg)
+![Code in C: bytes](progress/us-2001-c-code-bdba1a6f.svg)
+![Data in source: bytes](progress/us-2001-data-df7fdd66.svg)
 
 ## Europe, Director's Cut, disc version 1.02
 

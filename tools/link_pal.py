@@ -339,7 +339,8 @@ def main():
         move.exact = {us: a for us, (a, _) in own.items()}
         changed = {int(r[2], 0) for r in rows if r[3:] == ["changed"]}
         gone = {s for s, _ in funcs} - own.keys()
-        extra = [int(r[1], 0) for r in rows if r[2] == "-"]
+        only = {int(r[0], 0): int(r[1], 0) for r in rows if r[2] == "-"}
+        extra = list(only.values())
     main_funcs = [f for f in funcs if f[0] < US_TEXT_END]
 
     sys.path.insert(0, str(ROOT / "tools"))
@@ -402,6 +403,19 @@ def main():
         place.append((move(fs[0][0]) - (fs[0][0] - a), o))
         objs.append(o)
 
+    # functions v2.01 does not have, src/main_2001: extra.txt gives the address, the name and the address of the constants
+    added, constants = {}, []
+    if own and (CFG / "extra.txt").exists():
+        for l in (CFG / "extra.txt").read_text().splitlines():
+            if l[:1] == "0":
+                a, n, *ro = l.split()
+                added[n] = int(a, 0)
+                o = f"build/{VERSION}/src/main_2001/{n}.o"
+                place.append((added[n], o))
+                objs.append(o)
+                if ro:
+                    constants.append((added[n], int(ro[0], 0), o))
+
     # the code island inside .data (text2)
     isle_at, isle_obj = move(US_ISLE), "build/ntsc-u/asmobj/text2.o"
     objs.append(isle_obj)
@@ -420,6 +434,7 @@ def main():
     for n in sorted(und - us.keys()):
         if m := re.fullmatch(r"(?:D|func)_(PAL_)?([0-9A-F]{8})|\w+_(PAL_)([0-9A-F]{8})", n):
             syms += f"{n} = {fixed(int(m.group(2) or m.group(4), 16)) if m.group(1) or m.group(3) else move(int(m.group(2), 16)):#x};\n"
+    syms += "".join(f"PROVIDE({n} = {a:#x});\n" for n, a in added.items())
     syms += f"_gp = {move(us['_gp']):#x};\n"
     (OUT / "syms.ld").write_text(syms)
     # splat reads some plain numbers in the code island as addresses past the file's data (all its real pointers are to
@@ -440,6 +455,9 @@ def main():
             if l and not l.startswith("#"):
                 f, at = (int(x, 16) for x in l.split()[:2])
                 noload.setdefault(variants[f][0], []).append((at, ".rodata"))
+    loaded = {at for _, at, _ in constants}
+    for _, at, o in constants:
+        noload.setdefault(o, []).append((at, ".rodata"))
     place.sort()
     size = -(-len(place) // GROUPS)
     parts = [place[i:i + size] for i in range(0, len(place), size)] + [[(isle_at, isle_obj)]]
@@ -449,7 +467,7 @@ def main():
         isle = part[0][1].endswith("text2.o")
         script = [f"INCLUDE {(OUT / ('isle.ld' if isle else 'syms.ld')).as_posix()}", "SECTIONS {"]
         script += [f"  .t_{n} {a:#x} : SUBALIGN(1) {{ {o}(.text) }}" for n, (a, o) in enumerate(part)]
-        script += [f"  .n_{n} {a:#x} (NOLOAD) : {{ {o}({s}) }}"
+        script += [f"  .n_{n} {a:#x} {'' if a in loaded else '(NOLOAD) '}: {{ {o}({s}) }}"
                    for n, (o, a, s) in enumerate((o, a, s) for _, o in part for a, s in noload.get(o, []))]
         ldf, elf = OUT / f"link_{g:02d}.ld", OUT / f"main_{g:02d}.elf"
         ldf.write_text("\n".join(script + ["  /DISCARD/ : { *(*) }\n}"]) + "\n")
@@ -472,6 +490,15 @@ def main():
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
         elves = list(pool.map(link, range(len(parts)))) + list(pool.map(link_apart, range(len(apart))))
+
+    # the constants of the functions only this version has are compared too
+    bad_constants = set()
+    for a, at, _ in constants:
+        for elf in elves:
+            d = elf.read_bytes()
+            for s in sections(d):
+                if s[10].startswith(".n_") and s[3] == at and d[s[4]:s[4] + s[5]] != rom[at - VRAM:at - VRAM + s[5]]:
+                    bad_constants.add(a)
 
     # the island's pointers that splat could not name are plain words in its asm
     literal = {int(m.group(1), 16): int(m.group(2), 16) for m in re.finditer(
@@ -542,18 +569,27 @@ def main():
             n = sum(built[p + k:p + k + 4] != rom[p + k:p + k + 4] for k in range(0, e - s, 4))
             note(s, p, e - s)
             report.append(f"{s:08X} {n} of {(e - s) // 4} words")
+    for n, a in added.items():
+        p, size = a - VRAM, only[a]
+        if built[p:p + size] == rom[p:p + size] and a not in bad_constants:
+            ok += 1
+            ok_bytes += size
+        else:
+            wrong += 1
+            note(a, p, size)
+            report.append(f"{n} " + ("constants differ" if a in bad_constants else "differs"))
     (OUT / "report.txt").write_text("\n".join(report + [f"{s:08X} not linked" for s in sorted(left)]) + "\n")
     (OUT / "diffs.txt").write_text("\n".join(words) + "\n")
     asm = [s for s, _ in funcs if s in source and is_asm(source[s])]
     if own:
         # a version that is not finished: only what matches counts, and functions only it has count towards the total
-        done = own.keys() - left - {int(l[:8], 16) for l in report}
+        done = own.keys() - left - {int(l[:8], 16) for l in report if l[:4] != "func"}
         asm = [s for s in asm if s in done]
         code, total = sum(n for _, n in own.values()) + sum(extra), len(own) + len(extra)
         (OUT / "summary.json").write_text(json.dumps({
             "matched": ok, "total": total, "matched_bytes": ok_bytes, "total_bytes": code,
             "asm": len(asm), "asm_bytes": sum(size_of[s] for s in asm), "data_bytes": SIZE - code}) + "\n")
-        print(f"{TITLE}: {ok} of {total} functions match, {wrong} differ, {len(left)} not linked, {len(extra)} only in "
+        print(f"{TITLE}: {ok} of {total} functions match, {wrong} differ, {len(left)} not linked, {len(extra) - len(added)} only in "
               f"this version (build/{VERSION}/link/report.txt)")
         return 0
     (OUT / "summary.json").write_text(json.dumps({
