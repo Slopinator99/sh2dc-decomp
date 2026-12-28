@@ -1,4 +1,4 @@
-/* CC: ee-gcc -O2 -G0 --as296 */
+/* CC: ee-gcc -O2 -fno-strict-aliasing -G0 --as296 */
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
@@ -61,8 +61,7 @@ void func_002B8878(Fr *f)
     while (VI(0x10002010) < 0) ;
     func_002B65F0(0);
     while (VI(0x10002010) < 0) ;
-    mpeg_out_addr = f->x0 & 0xFFFFFFF;
-    mpeg_out_left = n * 24;
+    { u32 q = f->x0 & 0xFFFFFFF; mpeg_out_left = n * 24; mpeg_out_addr = q; }
     if (mpeg_out_left > 0xFFFF) {
         id = func_002A8D30(4, func_002B8770, 0);
         VV(0x1000E010) = 0x10;

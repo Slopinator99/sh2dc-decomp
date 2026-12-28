@@ -41,7 +41,7 @@ asm void enTYUCheckUnderWall(void) {
     nop
     lw $a0, 0x0($s0)
     addiu $v1, $zero, 0x1
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     .word 0x14830020 /* bne $a0, $v1, .L0016D12C */
 #else
     .word 0x1483001F /* bne $a0, $v1, .L0016D12C */
@@ -59,7 +59,7 @@ asm void enTYUCheckUnderWall(void) {
     sqc2 $vf4, 0x0($a0)
     lui $v1, (0x42480000 >> 16)
     mtc1 $v1, $f0
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     mfc1 $t7, $f0
@@ -78,12 +78,15 @@ asm void enTYUCheckUnderWall(void) {
     lwc1 $f0, 0x58($sp)
     lw $v1, 0x20($s1)
     swc1 $f0, 0x28($v1)
-#ifdef VERSION_SAIGO
+#ifdef VERSION_2001
+    .word 0x10000007 /* the 2001 releases give up at once: no pushing back, no sixth try */
+#elif defined(VERSION_SAIGO)
     .word 0x10000047 /* b .L0016D240 */
 #else
     .word 0x10000046 /* b .L0016D240 */
 #endif
     nop
+#ifndef VERSION_2001
     lw $v0, 0x20($s1)
     addiu $a0, $v0, 0xE0
     addiu $v0, $v0, 0x20
@@ -140,7 +143,7 @@ asm void enTYUCheckUnderWall(void) {
     sqc2 $vf4, 0x0($a0)
     lui $v1, (0x42480000 >> 16)
     mtc1 $v1, $f0
-#ifdef VERSION_SAIGO
+#if defined(VERSION_SAIGO) || defined(VERSION_2001)
     nop
 #endif
     mfc1 $t7, $f0
@@ -155,11 +158,15 @@ asm void enTYUCheckUnderWall(void) {
     vadd.xyzw $vf4, $vf4, $vf5
     sqc2 $vf4, 0x0($v1)
     sw $zero, 0xE4($s1)
+#endif
     addiu $v1, $zero, 0x7
     sb $v1, 0x2($s1)
     sb $zero, 0x3($s1)
     addiu $v1, $zero, -1
     sb $v1, 0x3($s1)
+#ifdef VERSION_2001
+    nop
+#endif
     lq $ra, 0x20($sp)
     lq $s1, 0x10($sp)
     lq $s0, 0x0($sp)

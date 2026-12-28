@@ -27,6 +27,7 @@ s32 func_002BA330(s32 *p, s32 a, s32 m)
 {
     s32 *c = (s32 *)p[16];
     s32 skip = 0, r, q;
+    /* NOT MATCHING yet (3 words): the register of mpeg_x174 below. The original starts a new block after func_002B7690. */
     if (m == -1 || a < m) {
         if (c[2] == 0) { p[2] = 0; c[2] = 1; }
         r = func_002B7720(0);
@@ -35,17 +36,13 @@ s32 func_002BA330(s32 *p, s32 a, s32 m)
         r = q;
     } else {
         r = func_002B7720(0);
-        skip = 1;
         func_002BA038(p);
+        skip = 1;
     }
     func_002B7690(mpeg_x118, c[1]);
-    if (!skip && mpeg_x174 != 3)
-        mpeg_x120 = !mpeg_x120;
+    if (mpeg_x174 != 3 && !skip) mpeg_x120 = !mpeg_x120;
     p[2] = mpeg_x118 - c[0x2B];
-    if (!mpeg_x120) {
-        mpeg_x118++;
-        c[1]++;
-    }
+    if (!mpeg_x120) { mpeg_x118++; c[1]++; }
     return r;
 }
 #else

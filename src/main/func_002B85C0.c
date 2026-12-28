@@ -25,7 +25,9 @@ void func_002B85C0(u32 a, s32 n)
 {
     Cb b;
     s32 h;
+    int size;
     mpeg_in_parts = n / 0x3FF + 1;
+    size = 0xFFC0;
     mpeg_in_left = n;
     mpeg_in_addr = (a + 0xFFC00) & 0xFFFFFFF;
     mpeg_dma_err = 0;
@@ -35,7 +37,7 @@ void func_002B85C0(u32 a, s32 n)
     V(0x1000E010) = 8;
     func_002A9C28(3);
     V(0x1000B010) = a & 0xFFFFFFF;
-    V(0x1000B020) = 0xFFC0;
+    V(0x1000B020) = size;
     V(0x1000B000) = 0x100;
     V(0x10002000) = 0x700003FF;
     b.x0 = 4;

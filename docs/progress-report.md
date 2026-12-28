@@ -7,9 +7,9 @@ Share of each version's bytes (code and data) that comes from real C:
 - Europe, Director's Cut, disc version 1.02: about 53%
 - Korea, disc version 1.01: about 52%
 - Japan, Saigo no Uta, disc version 1.50: about 52%
-- Europe, original 2001 release, disc version 1.10: about 51%
-- USA, original 2001 release, disc version 1.20: about 51%
-- Japan, original 2001 release, disc version 1.50: about 51%
+- Europe, original 2001 release, disc version 1.10: about 52%
+- USA, original 2001 release, disc version 1.20: about 52%
+- Japan, original 2001 release, disc version 1.50: about 52%
 
 ## USA, disc version 2.01
 
@@ -19,10 +19,10 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code in C: bytes](progress/us-c-code-bf2da1b3.svg)
 ![Data in source: bytes](progress/us-data-0b370ed6.svg)
 ![Original names: main](progress/us-names-bf80302d.svg)
-![Code matched: functions](progress/us-2001-matched-functions-3d696e58.svg)
-![Code matched: bytes](progress/us-2001-matched-code-8f63ece7.svg)
-![Code in C: functions](progress/us-2001-c-functions-cc0e870a.svg)
-![Code in C: bytes](progress/us-2001-c-code-bdba1a6f.svg)
+![Code matched: functions](progress/us-2001-matched-functions-73c41f89.svg)
+![Code matched: bytes](progress/us-2001-matched-code-c112d7dc.svg)
+![Code in C: functions](progress/us-2001-c-functions-8338cff5.svg)
+![Code in C: bytes](progress/us-2001-c-code-359c553d.svg)
 ![Data in source: bytes](progress/us-2001-data-df7fdd66.svg)
 
 ## Europe, Director's Cut, disc version 1.02

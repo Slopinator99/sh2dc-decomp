@@ -15,14 +15,14 @@ extern char D_PAL_003C95A0[], D_PAL_003BB850[];
 #define ROW(x, y) ((x) | (((u64) ((s64) (y))) << 20))
 #endif
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-/* NOT MATCHING yet (registers only, 18 instructions). The first American release: message lines at fixed places, the file number counted from a table of used slots. */
+/* The first American release: message lines at fixed places, the file number counted from a table of used slots. */
 #define W D_011F3300
 #define SAVE W->save[W->x2B50B][idx]
 #define CARD ((D_01236266) ? (D_003C8B40) : (D_003C8B48))
 extern s8 D_PAL_0036D1F8[];
 extern char D_PAL_003B96C8[], D_PAL_003B9710[], D_PAL_003B9720[], D_PAL_003B9728[];
-static inline void cursor(s32 n) { s32 x; s32 x0; if (D_011F3300->x2B50C) { x0 = (D_011F3300->x2B50C == 1) ? (0xC8) : (0x138); if (n == 0x42) x = 0x1C4; else x = 0x1B8; func_001C01C0(x - 0xE); func_00176040(0x4400000000008000LL, 0x5D10, 0xFFFF0005, 0); { u64 v_; PkU *p_; u64 w_ = v_ = 0x46; p_ = (PkU *) D_0064D810; D_0064D810 = (u64 *) (p_ + 1); p_->d = w_; } { u64 v_; PkU *p_; u64 w_ = v_ = (s64) ((s32) (((func_002342B0() + 0x20) << 24) | 0x208080)); p_ = (PkU *) D_0064D810; D_0064D810 = (u64 *) (p_ + 1); p_->d = w_; } { u64 v_; PkU *p_; u64 w_ = v_ = ROW(((u64) ((x0 + 0x6D8) << 4)), x + 0x6F2); p_ = (PkU *) D_0064D810; D_0064D810 = (u64 *) (p_ + 1); p_->d = w_; } { u64 v_; PkU *p_; u64 w_ = v_ = ROW(((u64) ((x0 + 0x728) << 4)), x + 0x712); p_ = (PkU *) D_0064D810; D_0064D810 = (u64 *) (p_ + 1); p_->d = w_; } func_001760A0(); } }
-static inline s32 is_free(s32 n, s32 k) { return (W->used[n][k / 32] & (1 << (k & 0x1F))) ? 0 : 1; }
+static inline void cursor(s32 n) { s32 x; s32 x0; if (D_011F3300->x2B50C) { x0 = (D_011F3300->x2B50C == 1) ? (0xC8) : (0x138); x = (n == 0x42) ? 0x1C4 : 0x1B8; func_001C01C0(x - 0xE); func_00176040(0x4400000000008000LL, 0x5D10, 0xFFFF0005, 0); { u64 v_; PkU *p_; u64 w_ = v_ = 0x46; p_ = (PkU *) D_0064D810; D_0064D810 = (u64 *) (p_ + 1); p_->d = w_; } { u64 v_; PkU *p_; u64 w_ = v_ = (s64) ((s32) (((func_002342B0() + 0x20) << 24) | 0x208080)); p_ = (PkU *) D_0064D810; D_0064D810 = (u64 *) (p_ + 1); p_->d = w_; } { u64 v_; PkU *p_; u64 w_ = v_ = ROW(((u64) ((x0 + 0x6D8) << 4)), x + 0x6F2); p_ = (PkU *) D_0064D810; D_0064D810 = (u64 *) (p_ + 1); p_->d = w_; } { u64 v_; PkU *p_; u64 w_ = v_ = ROW(((u64) ((x0 + 0x728) << 4)), x + 0x712); p_ = (PkU *) D_0064D810; D_0064D810 = (u64 *) (p_ + 1); p_->d = w_; } func_001760A0(); } }
+static inline s32 is_free(s32 n, s32 k) { return (W->used[n][(s32)k / 32] & (1 << ((s32)k & 0x1F))) ? 0 : 1; }
 void func_00236880(void) { s8 port; s32 x0; s32 n; s32 x; s32 i; s32 idx; char buf[16]; port = W->x2B50B; n = W->x2B509;
  if (n == -2) { n = port; idx = W->x2B4FC[n];
   if (idx >= W->x2B3A8[n]) { if (W->x2B506 <= 1) { if ((W->x2B3AE[n] == 2) || (W->x2B3AE[n] == 3)) { for (i = 0; i < 99; i++) { if (W->x2B3B1[n][i] <= 1) return; } func_002345C0(port);

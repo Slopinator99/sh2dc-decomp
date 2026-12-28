@@ -559,8 +559,9 @@ def main():
         if s in left or s in of_variant:
             continue
         p = move(s) - VRAM
-        if own and s in own and not any(rom[p + own[s][1]:p + e - s]):
-            e = s + own[s][1]  # the rest is padding, which our object may not have
+        if own and s in own and (s >= US_TEXT_END or not any(rom[p + own[s][1]:p + e - s])):
+            # the rest is padding, which our object may not have, or the data after a function of the code island
+            e = s + own[s][1]
         if built[p:p + e - s] == rom[p:p + e - s]:
             ok += 1
             ok_bytes += size_of[s]

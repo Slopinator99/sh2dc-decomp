@@ -25,7 +25,7 @@ versions:
   # Planned: every PS2 release. Every serial below was read from a disc. Reissues only become versions of their own if their executable differs.
 
   ntsc-j-saigo:
-    role: in progress
+    role: matching            # all code matches (make ntsc-j-saigo)
     platform: ps2
     region: NTSC-J
     edition: Saigo no Uta

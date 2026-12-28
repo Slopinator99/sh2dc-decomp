@@ -1,17 +1,30 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 typedef struct { u8 pad[0x20]; f32 x, y, z; } Pl; typedef struct { s32 a; f32 x, y; } Tb; extern Pl *D_003FF780; extern Tb D_00367010[]; extern u32 D_011377DC, D_011377B0; extern s32 D_011800E0; s32 func_001B8E10(void);
 #define P D_003FF780
+#if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
+#define FIRST_USA
+#endif
 #define T D_00367010
 void func_001D4C80(f32 *px, f32 *py) { Pl *p; s32 r; r = func_001B8E10(); p = P; switch (func_001B8E10()) {
-default: case 0: case 90: case 91: case 93: case 94: case 95: case 96: case 97: case 98: case 99: case 100: case 101: case 117: case 118: case 119: case 142: case 143: case 144: case 164: case 170: case 186: case 187: case 188: case 189: case 191: case 192: case 193: case 194: case 195: case 196: case 197: case 198: case 199: case 200: case 201: case 202: case 203: case 204: case 205: case 206: case 207: case 208: case 209: case 210: case 211: case 212: *px = 0.0147700002f * p->x + T[r].x; *py = T[r].y - 0.0196579993f * p->z; switch (func_001B8E10()) { case 0xC0: if (p->y <= -1900.0f) *px += 191.0f; break; case 0xCB: if (p->y <= -1200.0f) *px += 192.0f; break; case 0xCD: if (p->y >= -400.0f) *px += -189.800003f; break; } break;
+#ifndef FIRST_USA
+case 186: case 187: case 188: case 189:
+#endif
+default: case 0: case 90: case 91: case 93: case 94: case 95: case 96: case 97: case 98: case 99: case 100: case 101: case 117: case 118: case 119: case 142: case 143: case 144: case 164: case 170:
+#ifndef VERSION_2001 /* there these rooms fall into case 14, and the rooms of Born From a Wish (from 191 on) do not exist */
+case 191: case 192: case 193: case 194: case 195: case 196: case 197: case 198: case 199: case 200: case 201: case 202: case 203: case 204: case 205: case 206: case 207: case 208: case 209: case 210: case 211: case 212: *px = 0.0147700002f * p->x + T[r].x; *py = T[r].y - 0.0196579993f * p->z; switch (func_001B8E10()) { case 0xC0: if (p->y <= -1900.0f) *px += 191.0f; break; case 0xCB: if (p->y <= -1200.0f) *px += 192.0f; break; case 0xCD: if (p->y >= -400.0f) *px += -189.800003f; break; } break;
 case 213: *px = T[r].x; *py = T[r].y; break;
+#endif
 case 14: if ((D_011377DC >> 29) & 1) { *px = -87.2100677f; *py = -134.064789f; } else if (!((D_011377DC >> 27) & 1)) { *px = -78.4088364f; *py = -178.776855f; } break;
 case 4: *px = 0.00141999999f * p->x + T[r].x; *py = T[r].y - 0.00196000002f * p->z; break;
 case 3: *px = 0.00053 * p->x + T[r].x; *py = T[r].y - 0.00079 * p->z; break;
-case 1: case 2: case 5: case 6: case 9: case 10: case 11: case 12: case 13: case 92: case 190: *px = T[r].x; *py = T[r].y; break;
+#ifndef FIRST_USA /* the first American release stops at room 185 */
+case 190:
+#endif
+case 1: case 2: case 5: case 6: case 9: case 10: case 11: case 12: case 13: case 92: *px = T[r].x; *py = T[r].y; break;
 case 8: if (p->x > 30453.5781f && p->x < 35961.0f && p->z >= -60828.8477f && p->z <= -59016.0f) { *px = 212.461899f; *py = 183.760712f; } else if (p->x >= 40298.0f && p->x <= 79561.0f && p->z >= -60828.8477f && p->z <= -59016.0f) { *px = -217.0f + 0.000709999993f * p->x; *py = 67.0f - 0.00196000002f * p->z; } else { *px = 0.00146000006f * p->x + T[r].x; *py = T[r].y - 0.00196000002f * p->z; } break;
 case 120: case 121: case 122: case 123: case 124: case 125: case 126: case 127: case 128: case 129: case 130: case 131: case 132: case 133: case 134: case 135: case 136: case 137: case 138: case 139: case 140: case 141: *px = 0.0100699998f * p->x + T[r].x; *py = T[r].y - 0.00889999978f * p->z; { f32 t = *px; *px = -*py; *py = t; } break;
 case 102: case 103: case 104: case 105: case 106: case 107: case 108: case 109: case 110: case 111: case 112: case 113: case 115: case 116: *px = 0.0137700001f * p->x + T[r].x; *py = T[r].y - 0.0104080001f * p->z; { f32 t = *px; *px = *py; *py = -t; } break;
@@ -21,8 +34,13 @@ case 37: case 38: *px = 0.00800999999f * p->x + T[r].x; *py = T[r].y - 0.0103700
 case 15: case 16: case 17: case 19: case 20: case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30: *px = 0.00870000012f * p->x + T[r].x; *py = T[r].y - 0.00960000046f * p->z; break;
 case 7: case 18: case 21: case 31: *px = 0.00800999999f * p->x + T[r].x; *py = T[r].y - 0.0103700003f * p->z; break;
 case 146: case 162: case 172: *px = 0.0164000001f * p->x + T[r].x; *py = T[r].y - 0.0208999999f * p->z; break;
+#ifdef FIRST_USA /* room 153 has no scale of its own yet */
+case 153:
+#endif
 case 154: case 159: case 160: case 161: case 163: case 168: case 169: case 173: case 174: case 175: case 177: case 178: case 179: case 180: case 181: case 184: case 185: *px = 0.0160700008f * p->x + T[r].x; *py = T[r].y - 0.0207000002f * p->z; break;
+#ifndef FIRST_USA
 case 153: *px = 0.0159699991f * p->x + T[r].x; *py = T[r].y - 0.0207000002f * p->z; break;
+#endif
 case 145: case 147: case 148: case 149: case 150: case 151: case 152: case 155: case 156: case 157: case 158: case 165: case 166: case 167: case 171: case 176: case 182: case 183: *px = 0.0164000001f * p->x + T[r].x; *py = T[r].y - 0.0187500007f * p->z; break;
 case 43: case 44: case 45: case 46: case 47: case 48: case 49: case 50: case 51: case 52: case 53: case 54: case 55: case 56: case 57: case 58: case 60: case 61: case 62: case 63: case 64: case 65: case 66: case 67: case 68: case 69: case 73: case 74: case 75: case 76: case 77: case 78: case 79: case 80: case 81: case 82: case 83: case 84: case 85: case 86: case 87: case 88: case 89: *px = 0.0147700002f * p->x + T[r].x; *py = T[r].y - 0.0196579993f * p->z; break;
 case 59: *px = 0.0147160003f * p->x + T[r].x; *py = T[r].y - 0.0195829999f * p->z; break;

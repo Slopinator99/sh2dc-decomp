@@ -6,6 +6,13 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[0x164]; f32 x164, x168, x16C; } Sc;
 typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; s8 p28[0x28]; f32 x50, x54; s8 p58[8]; f32 x60; } En;
 s32 func_001453B0(En *); s32 func_00145DC0(void); s32 func_00145F90(En *); f32 func_00145010(En *); void func_0014A880(En *); void func_00145440(En *); void func_00146BD0(En *, s32); void func_00145F70(En *); f32 func_001757A0(void); s32 func_00149CD0(En *); s32 func_001499B0(En *); void func_00161570(En *, s32); void func_0014AB10(void); void func_00145FB0(En *); void func_00145540(En *, f32, f32, f32, f32); s32 func_00144AD0(void); s32 func_001451B0(En *); void func_00145FD0(En *); s32 func_00146C30(En *);
+#if defined(VERSION_2001) && (defined(VERSION_PAL) || defined(VERSION_JP))
+/* n0_ is filler, not game code: mwcc orders the constant arguments of a call below by a byte it never initialises,
+   so the order depends on what was compiled earlier in the file, which is not in this unit. Unused inline functions emit no
+   code. Found by search (docs/handmatch-plan.md). */
+float g_(float, float); int h_(int, int, int); extern float q_[]; extern int p_[];
+static inline void n0_(int a) { a++; q_[a] = (float)p_[a + 3]; while (a < 5) a += 7; p_[34] = h_(1, h_(a, 200, 2), h_(3, a, 2)); h_(p_[14], a - 233, -1); p_[12] = h_(1, h_(a, 216, 2), h_(3, a, 0)); while (a < 91) a += 14; q_[19] = q_[30] * 53.0f; h_(4, 25, 175); if (a == 190) p_[11] = a; g_(240.0f, q_[35]); p_[25] = p_[22] & 246; p_[29] = p_[10] & 55; h_(p_[31], a - 172, -1); h_(1, 38, 40); p_[8] = h_(1, h_(a, 188, 2), h_(3, a, 4)); }
+#endif
 void func_00160150(En *dp) {
     f32 d;
 

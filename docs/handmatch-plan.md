@@ -416,6 +416,9 @@ ten functions matched this round fell out of them.
 - An unused `static inline` function in front emits no code but still changes the heap. 001DF6A0 (80 constant loads)
   matches this way: its real code is plain C, preceded by filler functions found by random search. The filler is marked
   as such in the file; it stands in for earlier code of the original file that is not in this unit.
+- Search it with simulated annealing (many independent chains that also accept slightly worse steps), scored by the number of calls in the
+  right order. Climbing that only accepts improvements gets stuck: 001DF6A0 for Europe 2001 stopped at 70 of 80 that way and reached 80 with
+  annealing.
 - The filler is not a finding about the original source. If the file is ever built as one unit, it should go away.
 
 ### More mwcc recipes
@@ -440,6 +443,10 @@ ten functions matched this round fell out of them.
 
 ### ee-gcc library functions
 
+- Look at which values share a register in the original before trying spellings. One register for two unrelated values usually means one
+  variable in the source (002B3920).
+- Try the compiler options again after every change of the source: with `-fno-strict-aliasing`
+  002B8878 went from 27 differing words to 2.
 - `-fno-strict-aliasing` had never been tried: it solved 002ABF30, 002B6D20 and 002AC120 and brings 002AC1B0 closer.
 - Sibling functions of one library file share flags and habits. "Load both values, then store both" from 002ABF30 also
   gave 002AC120 and 002ABD28.

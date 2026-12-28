@@ -5,6 +5,13 @@ typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
 typedef struct { s32 x0, x4; s8 p[0xC88]; } Lt; extern Lt D_00E82D80[];
 extern V D_003A7F10, D_003A7F20, D_003A7F30, D_003A7F40, D_003A7F50, D_003A7F60; extern s16 D_003A7EA2, D_003A7EAE, D_003A7EA8, D_003A7EB2, D_003A7EBA, D_003A7EB4; extern volatile s16 D_003A7EAA, D_003A7EB0; extern f32 D_003A7EE0, D_003A7EDC, D_003A7F70; extern u32 D_011377FC;
 s32 func_00183CA0(s32); void func_002BDE38(V *, V *); void func_0017B740(V *); f32 func_00285050(V *, V *); void func_00285030(V *, V *, V *); void func_00285000(V *, V *); void func_00284FE0(V *, V *, f32); void func_00284FC0(V *, V *, V *); s32 func_00183AD0(void); s32 func_001BDA30(void); s32 func_001849B0(void); void func_00183A40(V *, V *); void func_002BDDF0(V *, V *, f32); s32 func_0017BB80(void); s32 func_002841A0(void); void func_0017BF60(Lt *, s32); void func_00283FA0(s32); void func_001849D0(s32); s32 func_00241360(void); void func_002414A0(s32, s32); s32 func_00284950(void); void func_002844C0(void); void func_002842D0(void); void func_0018E4A0(s32); void func_00284600(void); void func_00284760(void); f32 func_00283FD0(void); void func_00183AE0(V *, V *, s32); f32 func_002845D0(f32, f32, f32, f32, f32); void func_0017C970(f32); s32 *func_002413B0(void); void func_00285080(void);
+#ifdef VERSION_2001
+/* n0_ is filler, not game code: mwcc orders the constant arguments of a call below by a byte it never initialises,
+   so the order depends on what was compiled earlier in the file, which is not in this unit. Unused inline functions emit no
+   code. Found by search (docs/handmatch-plan.md). */
+float g_(float, float); int h_(int, int, int); extern float q_[]; extern int p_[];
+static inline void n0_(int a) { a = a * 58 + p_[9]; h_(27, 33, 183); q_[17] = g_(q_[6], 156.0f); h_(16, 7, 59); while (a < 108) a += 16; while (a < 136) a += 22; while (a < 153) a += 11; p_[35] = h_(1, h_(a, 207, 2), h_(3, a, 0)); q_[39] = q_[31] * 233.0f; p_[27] = (int)q_[298]; a++; a = a * 229 + p_[35]; p_[32] = p_[33] & 160; a = a * 294 + p_[4]; h_(p_[1], a - 163, -1); q_[32] = g_(q_[2], 142.0f); q_[29] = 17.5f; q_[16] = g_(21.0f, g_(q_[26], 1.0f)); h_(36, 39, 128); a = a * 115 + p_[5]; p_[0] = h_(1, h_(a, 47, 2), h_(3, a, 32)); while (a < 279) a += 21; if (a == 68) p_[10] = a; a = a * 57 + p_[6]; p_[8] = h_(1, h_(a, 189, 2), h_(3, a, 32)); q_[12] = g_(95.0f, g_(q_[36], 1.0f)); g_(177.0f, q_[4]); g_(162.0f, q_[11]); }
+#endif
 void func_00284970(void) {
     s32 fl;
     s32 i;
@@ -94,14 +101,7 @@ void func_00284970(void) {
         } else if (fl == 0) {
             if (D_003A7EB2 != 0 && D_003A7EB0 >= D_003A7EB4) {
                 D_003A7EB4 += D_003A7EB2;
-#ifdef VERSION_2001
-                {
-                    f32 z = 0.0f;
-                    g = func_002845D0(r, z, (f32)D_003A7EB0, z, (f32)D_003A7EB4);
-                }
-#else
                 g = func_002845D0(r, 0.0f, (f32)D_003A7EB0, 0.0f, (f32)D_003A7EB4);
-#endif
             } else {
                 D_003A7EB2 = 0;
                 D_003A7EB4 = 0;

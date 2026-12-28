@@ -3107,8 +3107,7 @@ Europe 2001: 5,290 of 5,344 main functions. USA 2001: 5,269 of 5,333.
 - `func_00131FB0` is not a function of its own in 2001: its code is part of `func_001324B0`. `func_00131E30` had been paired with the wrong
   address in the function lists.
 
-Near matches (not counted): `func_00236880` in the USA differs in registers only (18 instructions). `func_001DF6A0`, `func_00160150`
-and `func_00284970` differ only in the order in which float constants are loaded ("Blocker 1").
+The near matches of this round (`func_00236880`, `func_00160150`, `func_00284970`) match since "2001 releases: the last functions" below.
 
 ## The remaining PS2 releases, first comparison (2026-12-27)
 
@@ -3259,8 +3258,7 @@ How the others were found:
   `599999u`. `func_002594E0`: a divisor in a variable, and the array offset kept in one. `func_002A5590`: a store inside the retry loop
   (GCC gives variables used in a loop the first registers). `func_002A9540`: the pointer set after the call.
 
-Close but open: `func_001E0B30` (the first argument, 20.0f, is loaded first in the original; with `#pragma peephole off` 10 words differ),
-`func_00236880` (USA and Japan), and in the movie library `func_002B36D0` (2 words) and `func_002BA6E8` (7 words).
+Close but open: in the movie library `func_002B36D0` (2 words) and `func_002BA6E8` (7 words).
 
 ## 2001 releases: all overlays match (2026-12-28)
 
@@ -3303,3 +3301,36 @@ release and the address of the constants, which `tools/link_pal.py` compares as 
 Tried without success, so nobody repeats it: `func_002BA6E8` (every order of the five stores, with and without named
 values), `func_002B85C0` (pointers and values in variables, 900 forms). `func_002B8878` goes from 27 to 13 differing words
 if `n` is computed after the first call; not applied, since it is not a match.
+
+## 2001 releases: the last functions (2026-12-28)
+
+Main functions now: Europe 5,338 of 5,341, USA 5,326 of 5,330, Japan 5,331 of 5,335. The full check passes for all seven versions.
+**Saigo no Uta matches completely:** 5,444 of 5,444 main and 658 of 658 overlay functions.
+
+Differences in behaviour found on the way:
+
+| Function | 2001 |
+|---|---|
+| `func_001D4C80` (map position of the player) | the rooms from 191 on, which belong to *Born From a Wish*, do not exist; rooms 0 and 90 to 101 use the case of room 14. USA 1.20 also stops at room 185 and has no scale of its own for room 153 |
+| `func_0016D020` (`en_tyu`) | gives up at once: no pushing back and no sixth try |
+| `func_00131E30` (sound) | every sound without a known kind goes to the last case |
+| `func_002ACA28` (library) | copies the data without checking the result first |
+| `func_001686F0` | always the same four values for the first call; no check of `D_0058B2DC` |
+
+What solved them:
+
+- `func_001C4470` (also the last one of Saigo no Uta): the older releases have no `.set noreorder` / `.set reorder` around the two packing
+  instructions. The missing 16-bit masks in the original showed it. The size variables are declared before the position.
+- `func_002B3920`: look at which values share a register. In 2001 one variable is both the parity of the picture and the field flag.
+- `func_002B8878`: the option `-fno-strict-aliasing`. It gives the same code in every other version, so it is set for all.
+- `func_002B7720`, `func_002B4028`: `?:` with its own variable; the four stores at the end in the order of the original.
+- `func_00241B20`: `--tu-context` is needed in the Director's Cut and in Japan 2001, not in Europe and USA 2001.
+- `func_001E0B30`, `func_00160150`, `func_001686F0`, `func_00284970` and `func_001DF6A0` (Europe) use **filler functions**: unused inline functions
+  in front that emit no code but set the order in which mwcc loads float constants. They are marked in the files, were found by random search
+  (simulated annealing with 14 chains finds most of them in minutes) and say nothing about the original source.
+- `tools/link_pal.py`: the functions of the code island after the main code are compared without the data behind them (`func_003B1078`).
+
+Still open, with the words that differ: `func_002B36D0` (2: one `lui` a step too late), `func_002BA330` (3: the register of `mpeg_x174`; the original starts a new
+block after the call of `func_002B7690`), `func_002BA6E8` (7: order of the stores), and in USA and Japan `func_001DF6A0`
+(only the order of float constants; a filler with 78 of 80 calls right was found, but calls 44 and 46 need a state that few fillers give). Tried in vain for these three: 39 compiler options and several thousand
+orderings and spellings.

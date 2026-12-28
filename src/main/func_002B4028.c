@@ -107,14 +107,13 @@ V2001(    h2 = h >> 1;
         }
     }
     q = (bx2 - bx) * 2 + (by2 - by);
-    b2 = &buf[q];
-    uv->x14 = b2->cb[Y];
-    fl2 = (k << 2) | (hx << 1) | hy;
-    uv->x18 = b2[2].cb[Y];
+    uv->x14 = (buf + q)->cb[Y];
+    uv->x18 = (buf + q + 2)->cb[Y];
     uv->x10 = 8 << fld;
+    fl2 = (k << 2) | (hx << 1) | hy;
+    MPG(b)[MPG(x810)].src[n] = &((Mb *)r->x0)[mb];
     MPG(b)[MPG(x810)].f0[n] = D_003B2098[fl];
-    MPG(b)[MPG(x810)].src[n] = ((Mb *)r->x0) + mb;
-    MPG(b)[MPG(x810)].dst[n] = ((Mb *)r->x0) + (mb + r->x10);
+    MPG(b)[MPG(x810)].dst[n] = &((Mb *)r->x0)[mb + r->x10];
     MPG(b)[MPG(x810)].f1[n] = D_003B20B8[fl2];
     MPG(b)[MPG(x810)].n += 1;
 }
