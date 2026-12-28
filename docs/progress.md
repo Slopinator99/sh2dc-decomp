@@ -3236,3 +3236,28 @@ keeps on the stack.
 - Still open there although Saigo no Uta matches: `gx_twe` `func_01F26D80` (3 words), `gx_tww` `func_01F28D00`, `gy_hbb` `func_01F25B50`,
   and `func_00236880` in USA and Japan (18 words; 9 with the cast below, not applied).
 - A cast that changes nothing, like `(s32)k` on an `s32`, can change the registers mwcc picks (`func_00236880`).
+
+## 2001 releases, next round (2026-12-28)
+
+Main functions now: Europe 5,302 of 5,344 (+7), USA 5,289 of 5,333 (+15), Japan 5,294 of 5,337 (+15). Overlays unchanged.
+
+What the 2001 USA and Japanese releases do differently (Europe is already like v2.01 in all of these):
+
+| Where | 2001 USA and Japan |
+|---|---|
+| `func_001F6010` (options screen) | 14 rows in the right column, 27 apart; the options at 0x4C and 0x50 are entries 8 and 9 of the left column |
+| `func_00117600`, `func_0011DB30` | each character has its own copy of the action function that v2.01 shares (`func_00202960`); 117600 leaves out actions 6, 7, 10, 11, 15, 16 and 18 to 20 |
+| `func_00117620`, `func_0011DE60` | the same for `func_002034B0`: two identical copies |
+| `func_0020B9F0` (`mar_sub_onestep`) | does not clear `D_011C1C8E` |
+| `func_0022E800` | reads the clock itself instead of through `func_0022E7B0` |
+
+How the others were found:
+- `func_0023CE54` and `func_0023DB4C` had wrong addresses in `functions.txt` (only their last 0x30 bytes); the code is that of v2.01.
+- `func_001092D0` exists in two files. The link takes the copy in `func_001098C0.c`, so a version difference has to go there too.
+- `config/<version>/tables.txt`: address of a switch table for a function that has none in v2.01 (read by `tools/link_pal.py`).
+- `func_00112E60`: the position written as an offset from the object, as in `func_0014E150`. `func_00235EA0`: the limit as a signed `q` against
+  `599999u`. `func_002594E0`: a divisor in a variable, and the array offset kept in one. `func_002A5590`: a store inside the retry loop
+  (GCC gives variables used in a loop the first registers). `func_002A9540`: the pointer set after the call.
+
+Close but open: `func_001E0B30` (the first argument, 20.0f, is loaded first in the original; with `#pragma peephole off` 10 words differ),
+`func_00236880` (USA and Japan), and in the movie library `func_002B36D0` (2 words) and `func_002BA6E8` (7 words).

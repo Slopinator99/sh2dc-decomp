@@ -9,10 +9,11 @@ u_long func_002A9540(void)
 {
     volatile int done;
     volatile u_long result;
-    volatile unsigned int *I = (volatile unsigned int *)0x1000F000;
+    volatile unsigned int *I;
     done = 0;
     func_002A9390(&done, &result);
-    *(unsigned int *)0x1000F000 = 4;
+    I = (volatile unsigned int *)0x1000F000;
+    *I = 4;
     while (!(*I & 4) && done == 0)
         ;
     *I = 4;

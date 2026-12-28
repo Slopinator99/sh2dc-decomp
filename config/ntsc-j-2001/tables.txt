@@ -1,0 +1,2 @@
+# switch tables of functions that have none in v2.01 (tools/link_pal.py): function (v2.01 address), table
+0x0011DB30 0x003AFCD0

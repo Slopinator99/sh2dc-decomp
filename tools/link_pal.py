@@ -433,6 +433,13 @@ def main():
     noload = {}
     for a, o, s in layout["sections"]:
         noload.setdefault(renamed.get(o, o), []).append((move(a), s))
+    # switch tables of functions that have none in v2.01: tables.txt gives the address (function, table)
+    tables = ROOT / f"config/{VERSION}/tables.txt"
+    if tables.exists():
+        for l in tables.read_text().splitlines():
+            if l and not l.startswith("#"):
+                f, at = (int(x, 16) for x in l.split()[:2])
+                noload.setdefault(variants[f][0], []).append((at, ".rodata"))
     place.sort()
     size = -(-len(place) // GROUPS)
     parts = [place[i:i + size] for i in range(0, len(place), size)] + [[(isle_at, isle_obj)]]

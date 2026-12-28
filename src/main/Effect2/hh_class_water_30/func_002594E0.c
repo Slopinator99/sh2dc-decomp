@@ -140,7 +140,15 @@ u32 func_002594E0(void *pBlock, ImpactQueue_Element *pElement) {
                 rad += 6.2831855f;
             }
         }
+#ifdef VERSION_2001
+        {
+            f32 st = D_011F6798 + D_0039C8D8 * func_0025D030(rad);
+            f32 size = 512.0f;
+            pThis->ST_Defference[0] = D_011F6790 + st / size;
+        }
+#else
         pThis->ST_Defference[0] = D_011F6790 + (D_011F6798 + D_0039C8D8 * func_0025D030(rad)) / 512.0f;
+#endif
         pThis->ST_Defference[1] = D_011F6790 + (D_011F6798 + D_0039C8D8 * func_0025CFB0(rad)) / 512.0f;
         area = func_0025A570(pElement->Option.Vector[0], D_0039C7A0, 1);
         func_0025A640(pThis->Area_Enable_Table, 1);
@@ -172,16 +180,22 @@ u32 func_002594E0(void *pBlock, ImpactQueue_Element *pElement) {
         }
         for (i = 0; i < 1; i++) {
 #ifdef VERSION_2001
+            WaveArea_Infomeation *pInfo;
+            u32 x;
+            u32 z;
             if (pThis->Area_Enable_Table[i] != 0) {
                 f32 *post_time = &pThis->Area_WavePostTime[i];
-                if (pThis->Timer - *post_time > D_0039C908) {
+                f32 last = *post_time;
+                if (pThis->Timer - last > D_0039C908) {
+                Wave_Element wave_element;
+                pInfo = &D_0039C7A0[i];
 #else
             if (pThis->Area_Enable_Table[i] != 0 && pThis->Timer - pThis->Area_WavePostTime[i] > D_0039C908) {
-#endif
                 WaveArea_Infomeation *pInfo = &D_0039C7A0[i];
                 Wave_Element wave_element;
                 u32 x;
                 u32 z;
+#endif
                 x = func_0029A248() % pInfo->Grid_Index[0];
                 z = func_0029A248() % pInfo->Grid_Index[1];
                 if (func_0029A248() % 3) {
@@ -222,12 +236,19 @@ u32 func_002594E0(void *pBlock, ImpactQueue_Element *pElement) {
             }
         }
         for (i = 0; i < 1; i++) {
+#ifdef VERSION_2001
+            u32 ofs = i * 4;
+#endif
             if (pThis->Area_Enable_Table[i] != 0) {
                 WaveArea_Infomeation *pArea_Info = &D_0039C7A0[i];
                 f32 world_location[4];
                 func_002BDDA8(world_location, pArea_Info->World_Location, pThis->Location_Defference);
                 func_0025A530(pArea_Info, pThis->Wave_Info, 20, i);
+#ifdef VERSION_2001
+                func_00258AD0(pThis, ((f32 **)(ofs + (u32)pThis))[0xBD0 / 4], world_location,
+#else
                 func_00258AD0(pThis, pThis->pArea_Grid_Y_Value_Table[i], world_location,
+#endif
                               pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
             }
         }

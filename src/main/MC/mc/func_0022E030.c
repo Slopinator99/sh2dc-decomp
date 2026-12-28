@@ -328,6 +328,7 @@ extern signed char D_011F4D00[];
 void func_002984B8(void *, void *, int);
 void func_00175B70(void *, int);
 unsigned long long func_0022E7B0(void);
+void func_001C7E30(void *);
 
 #define MC ((McAll *)D_011F3300)
 
@@ -338,6 +339,9 @@ void func_0022E800(signed char file, signed char no, signed char slot) {
     unsigned int mark;
     unsigned char kind;
     unsigned long long date;
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+    unsigned char clock[8];
+#endif
     McNew *e;
     McSave *w;
     int i;
@@ -398,7 +402,14 @@ void func_0022E800(signed char file, signed char no, signed char slot) {
     } else if (*(unsigned char *)&w->x4 != 0) {
         func_002984B8(MC->p1C4, w, 0x8C);
         MC->x1CB = 0xFE;
+#ifdef VERSION_PAL
         MC->x258 = func_0022E7B0();
+#else
+        func_001C7E30(clock);
+        clock[4] = 0;
+        clock[0] = 0;
+        func_002984B8(&MC->x258, clock, 8);
+#endif
     }
 #else
     if (*(unsigned char *)&w->x4 != 0) {

@@ -22,7 +22,7 @@ void func_00112E60(W *w, s32 num) {
 V2001(    case 9:, )
         if (D_003FFCAE == 0 && D_003FFCB0 == 0) {
             if (func_001D1100(0, 0x100000000000000)) {
-                func_00198B10(1.0f, V2001(w->u52C == 1 ? 0x2B16 : 0x2B16, 0x2B16), w->scp->pos, 0);
+                func_00198B10(1.0f, V2001(w->u52C == 1 ? 0x2B16 : 0x2B16, 0x2B16), (f32 *)((s8 *)w->scp + 0x20), 0);
             }
         } else {
             *atk = w->u527 ? 2 : 1;

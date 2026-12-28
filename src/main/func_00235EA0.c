@@ -108,19 +108,17 @@ void func_00235EA0(A1 *a, s32 b)
         k = 0;
     switch (k) {
     case 0: {
-        u32 q = to_int(a->x8) / 60;
-        if (q >= 600000)
-            q = 599999;
-        func_0029AF08(texta, TIME_FORMAT, q / 60, q % 60);
+        s32 q = to_int(a->x8) / 60;
+        if (q > 599999u) q = 599999u;
+        func_0029AF08(texta, TIME_FORMAT, (u32)q / 60, (u32)q % 60);
         func_001BEE60(func_001773F0(texta), 0x13C, (s16)b + 4);
     } break;
     case 1: {
-        u32 q = to_int(a->xC) / 60;
+        s32 q = to_int(a->xC) / 60;
         if (a->x2 == 0x50)
             q = to_int((a->xC - a->x8)) / 60;
-        if (q >= 600000)
-            q = 599999;
-        func_0029AF08(textb, TIME_FORMAT, q / 60, q % 60);
+        if (q > 599999u) q = 599999u;
+        func_0029AF08(textb, TIME_FORMAT, (u32)q / 60, (u32)q % 60);
         func_001C1890(0x60, 0x60, 0x20, 0x80);
         func_001BEE60(func_001773F0(textb), 0x13C, (s16)b + 4);
     } break;

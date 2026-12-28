@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 /* MariaSpeedDownToStand and mar_timer_set .. mar_sub_damage (src/Chacter/m3_maria_sub.c, beta debug symbols).
    One file because MariaSpeedDownToStand and mar_timer_set are static: their callers keep the argument in a1 (and v0
    free) across the calls, which mwcc only does for a static callee defined earlier in the same file. The functions
@@ -338,7 +339,9 @@ void mar_sub_onestep(s8 *p) {
         mar_flg_on(&D_011C1A3C, 1);
         D_011C1A34 = 0;
         D_011C1C64 = 0.0f;
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
         D_011C1C8E = 0;
+#endif
     }
 }
 
