@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "jp_as_eu.h"
 #include "version.h"
 #if defined(VERSION_2001) && defined(VERSION_PAL)
 #define EU_TEST

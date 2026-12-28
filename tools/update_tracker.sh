@@ -3,7 +3,7 @@
 #   1. make link                          main executable is byte-identical
 #   2. tools/link_overlay.py --all        every overlay is byte-identical
 #   3. make pal                           the Director's Cut matches (only if its files are there)
-#   4. tools/link_pal.py pal-2001 and ntsc-u-2001   counts what matches in the 2001 releases (in progress),
+#   4. tools/link_pal.py pal-2001, ntsc-u-2001 and ntsc-j-2001   counts what matches in the 2001 releases (in progress),
 #                                         tools/link_overlay_pal.py does the same for their overlays
 #   5. the same for ntsc-k              Korea matches
 #   6. tools/progress.py --write ...      gauges, report and README links
@@ -60,6 +60,15 @@ if [ -f rom/ntsc-u-2001/SLUS_202.28 ]; then
 	overlays=$!
 	"$PYTHON" tools/link_pal.py ntsc-u-2001 || fail "USA 2001 does not link"
 	wait $overlays || fail "the USA 2001 overlays do not link"
+fi
+
+if [ -f rom/ntsc-j-2001/SLPM_650.51 ]; then
+	echo "== Japan 2001 (in progress)"
+	"$MAKE" ntsc-j-2001-objs || fail "the Japan 2001 variants do not compile"
+	"$PYTHON" tools/link_overlay_pal.py ntsc-j-2001 --all &
+	overlays=$!
+	"$PYTHON" tools/link_pal.py ntsc-j-2001 || fail "Japan 2001 does not link"
+	wait $overlays || fail "the Japan 2001 overlays do not link"
 fi
 
 if [ -f rom/ntsc-k/SLKA_250.01 ]; then

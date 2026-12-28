@@ -77,7 +77,7 @@ void PlayingInfoColdInit(void) {
     D_0123626A = 0;
     D_0123626B = 1;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    D_01236266 = 1;
+    D_01236266 = JP(1, 0); /* English, Japanese */
     D_01236267 = 1;
     PlayingInfoHotInit();
 #else

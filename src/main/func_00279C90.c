@@ -37,10 +37,46 @@ void func_00105720(S *, s64);
 void func_00279AC0();
 void func_0011E860();
 void func_00112420(void);
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
 void func_00279C90(S *s)
 {
   if (s->unk2B1 == 2)
+  {
+    func_001019A0(s->unk280);
+    switch (s->unk10)
+    {
+      case 0x102:
+      case 0x103:
+        func_00105720(s, *s->unk2B8);
+        break;
+      case 0x100:
+      case 0x101:
+        func_00279AC0(s, *s->unk2B8);
+        break;
+    }
+  }
+  func_00112420();
+}
+#elif defined(VERSION_JP)
+void func_00279C90(S *s)
+{
+  if (D_003FF780->unk4 & 0x8000)
+  {
+    s = func_0011ED60(0x418, -1);
+    if (s == 0)
+    {
+      s = func_0011ED60(0x705, -1);
+    }
+    if (s->unk2B1 == 2)
+    {
+      func_001019A0(s->unk280);
+      {
+        u16 h1 = *s->unk2B8;
+        func_00104EF0(s, h1);
+      }
+    }
+  }
+  else if (s->unk2B1 == 2)
   {
     func_001019A0(s->unk280);
     switch (s->unk10)

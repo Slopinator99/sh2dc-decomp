@@ -33,7 +33,7 @@
 #endif
 #define MPEG_DATA __attribute__((section(".data")))
 /* addresses of these globals in the two releases */
-#ifdef VERSION_PAL
+#if defined(VERSION_PAL) && !defined(VERSION_JP)
 #define mpeg_tab D_PAL_00365BE0
 #define mpeg_tags D_PAL_01174BC0
 #define mpeg_copy D_PAL_00365E44
@@ -274,13 +274,14 @@
 #define mpeg_x1DC D_PAL_00363D1C
 #define mpeg_x1E0 D_PAL_00363F4C
 #define mpeg_x1E4 D_PAL_00363D20
-#define mpeg_x818 D_PAL_00363D24
+/* the compiler picks registers by the names of these three: an address alone gives others in func_002B69F8 */
+#define mpeg_x818 mpeg_x818_PAL_00363D24
 #define mpeg_x81C D_PAL_00363CB8
 #define mpeg_x820 D_PAL_00364580
 #define mpeg_x828 D_PAL_00364588
 #define mpeg_x830 D_PAL_00364590
-#define mpeg_x838 D_PAL_00364598
-#define mpeg_x83C D_PAL_0036459C
+#define mpeg_x838 mpeg_x838_PAL_00364598
+#define mpeg_x83C mpeg_x83C_PAL_0036459C
 #define mpeg_x840 D_PAL_003645A0
 #define mpeg_x844 D_PAL_003645A4
 #define mpeg_x848 D_PAL_003645B0

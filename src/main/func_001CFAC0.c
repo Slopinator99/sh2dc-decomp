@@ -182,9 +182,9 @@ asm void func_001CFAC0(void) {
 #ifndef VERSION_2001
     lwc1 $f0, 0x0($a0)
 #elif defined(VERSION_PAL)
-    .word 0x8C840000 /* lw %lo(D_01F1E080) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #else
-    .word 0x8C840000 /* lw %lo(D_01178D00) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #endif
     nop
 #ifndef VERSION_2001
@@ -199,9 +199,9 @@ asm void func_001CFAC0(void) {
 #ifndef VERSION_2001
     lwc1 $f0, 0x0($a0)
 #elif defined(VERSION_PAL)
-    .word 0x8C840000 /* lw %lo(D_01F1E080) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #else
-    .word 0x8C840000 /* lw %lo(D_01178D00) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #endif
     nop
 #ifndef VERSION_2001
@@ -216,9 +216,9 @@ asm void func_001CFAC0(void) {
 #ifndef VERSION_2001
     lwc1 $f0, 0x0($a0)
 #elif defined(VERSION_PAL)
-    .word 0x8C840000 /* lw %lo(D_01F1E080) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #else
-    .word 0x8C840000 /* lw %lo(D_01178D00) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #endif
     nop
 #ifndef VERSION_2001
@@ -233,9 +233,9 @@ asm void func_001CFAC0(void) {
 #ifndef VERSION_2001
     lwc1 $f0, 0x0($a0)
 #elif defined(VERSION_PAL)
-    .word 0x8C840000 /* lw %lo(D_01F1E080) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #else
-    .word 0x8C840000 /* lw %lo(D_01178D00) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #endif
     nop
 #ifndef VERSION_2001
@@ -253,9 +253,9 @@ asm void func_001CFAC0(void) {
 #ifndef VERSION_2001
     lwc1 $f0, 0x0($a0)
 #elif defined(VERSION_PAL)
-    .word 0x8C840000 /* lw %lo(D_01F1E080) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #else
-    .word 0x8C840000 /* lw %lo(D_01178D00) */
+    .word 0x8C840000 /* lw $a0, 0x0($a0) */
 #endif
     nop
 #ifndef VERSION_2001
@@ -285,9 +285,9 @@ asm void func_001CFAC0(void) {
 #ifndef VERSION_2001
     lwc1 $f0, 0x0($v1)
 #elif defined(VERSION_PAL)
-    .word 0x8C630000 /* lw %lo(D_01F1E080) */
+    .word 0x8C630000 /* lw $v1, 0x0($v1) */
 #else
-    .word 0x8C630000 /* lw %lo(D_01178D00) */
+    .word 0x8C630000 /* lw $v1, 0x0($v1) */
 #endif
     nop
 #ifndef VERSION_2001

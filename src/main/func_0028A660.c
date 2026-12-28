@@ -72,7 +72,7 @@ void func_0028A660(void) {
     V2001(if (D_0123626C != 1), ) {
         if (n <= 9) {
             for (i = 0; i < n; i++) buf[i] = 0x138;
-            buf[i] = 0xFFFF; buf[i + 1] = 0; V2001S(func_001C0280(buf, XP, 0x1A0, 0, 0), func_001C0280(buf, XP, 0x1A0, 0, 0), func_00289EA0((char *)buf, XP, 0x1A0, 0));
+            buf[i] = 0xFFFF; buf[i + 1] = 0; V2001J(func_001C0280(buf, XP, 0x1A0, 0, 0), func_001C0280(buf, XP, 0x1A0, 0, 0), func_00289EA0((char *)buf, XP, 0x1A0, 0), func_001C0280(buf, XP, 0x1A0, 0, 0));
         } else {
             for (i = 0; i < n / 10; i++) buf[i] = 0x138;
             buf[i] = 0xFFFF; buf[i + 1] = 0; func_001C4450(); func_001C0280(buf, XP, 0x1A0, 0, 0); func_001C4430();

@@ -53,10 +53,10 @@ asm void clCollectCharaALL(void) {
     sq $t7, 0x0($a1)
 #elif defined(VERSION_PAL)
     lq $t7, 0x10($s3)
-    .word 0x7C6F0080 /* sq %lo(D_004C2080) */
+    .word 0x7C6F0080 /* sq $15, 0x80($3) */
 #else
     lq $t7, 0x10($s3)
-    .word 0x7C6F0080 /* sq %lo(D_004C8E00) */
+    .word 0x7C6F0080 /* sq $15, 0x80($3) */
 #endif
     .word 0x3C01004D /* lui $at, %hi(D_004CA0C8) */
     .word 0x8C25A0C8 /* lw $a1, %lo(D_004CA0C8)($at) */

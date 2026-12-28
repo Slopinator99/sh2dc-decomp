@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "jp_as_eu.h"
 #include "version.h"
 #pragma opt_common_subs on
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;

@@ -11,12 +11,16 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
+#include "version.h"
 #define NULL ((void *)0)
 M2C_UNK func_001D1B60();
 extern M2C_UNK D_003C9E70;
 extern M2C_UNK D_003C9E90;
 extern s32 D_01101BA4;
 extern u32 D_011377C8;
+#ifdef VERSION_JP
+extern u32 D_011377B4;
+#endif
 extern u32 D_011377CC;
 extern u32 D_011377EC;
 extern s32 D_01F1CCA0;
@@ -28,7 +32,11 @@ void func_00290120(void) {
     var_s0 = 0;
     if ((((D_011377CC >> 0x18) & 1) && !((D_011377CC >> 0x19) & 1)) || ((D_011377EC >> 0x1C) & 1)) {
         var_s0 = 0x168;
-    } else if ((((D_011377C8 >> 0x17) & 1) && !((D_011377C8 >> 0x16) & 1)) || ((D_01101BA4 >> 8) & 1)) {
+    } else if (
+#ifdef VERSION_JP
+        ((D_011377B4 & 1) && !((D_011377B4 >> 1) & 1)) ||
+#endif
+        (((D_011377C8 >> 0x17) & 1) && !((D_011377C8 >> 0x16) & 1)) || ((D_01101BA4 >> 8) & 1)) {
         var_s0 = 0xF0;
     }
     if (var_s0 != 0) {

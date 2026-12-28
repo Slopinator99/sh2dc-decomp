@@ -1,4 +1,5 @@
 /* pssInit (src/movie/pss_main.c, beta debug symbols, fill) */
+#include "jp_as_eu.h"
 #include "version.h"
 extern int D_003A7E80;
 extern int D_01222EB8;

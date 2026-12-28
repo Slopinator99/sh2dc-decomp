@@ -1,4 +1,5 @@
 /* fsSubCmdCdRead (src/Multi_thr/filesys/filecmd.c, beta debug symbols, gap) */
+#include "jp_as_eu.h"
 #include "version.h"
 #define ARG3 , s32 arg3
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;

@@ -16,7 +16,7 @@ void func_001F1EA0(char *); s32 func_001ED7A0(s32, s32); void func_001726D0(f32 
 #define NEXT2() D_01101B8C++; D_01101B90 = 0; D_01101B94 = 0; D_01101B98 = 0; D_01101B9C = 0;
 #define MODE2() D_01101B80 = 2; D_01101B84 = 0; D_01101B88 = 0; CL()
 s32 func_001ECCE0(void) { s32 r = 0; func_0027E610(); func_001B41F0(); switch (D_01101B88) {
-case 0: func_00290120(); LOG(D_003C5CD0); func_001EDAB0(); func_001AF6F0(); func_001B7440(); V2001S(func_001EC060(), func_001EC060(), ); func_00237E80(); NEXT() break;
+case 0: func_00290120(); LOG(D_003C5CD0); func_001EDAB0(); func_001AF6F0(); func_001B7440(); V2001J(func_001EC060(), func_001EC060(), , func_001EC060()); func_00237E80(); NEXT() break;
 case 1: { s32 a; func_00290120(); LOG(D_003C5CF0); func_001EDAB0(); if ((func_00232F90() != 0) & (func_001EDF50() != 0)) { func_001ED7A0(1, 1); if (!func_001ED7A0(1, 1)) { D_01101BA4 &= ~0x20; NEXT() } } } break;
 case 2: func_00290120(); LOG(D_003C5D10); if (D_01101B8C != 3) { NEXT2() break; } func_001F1E80(); func_001092A0(); if ((D_011377B0[0] >> 15) & 1) func_0020EE20(); NEXT() func_001726D0(D_003FF780->pos); func_00172A40(); break;
 case 3: func_00290120(); LOG(D_003C5D40); if (D_01101B8C == 0) { func_00199650(); NEXT2() break; } if (func_00287330() & 0xF) break; if (func_001C6B10(1, -1) < 0) break; if (D_011377A0->x3C) D_011377A0->x3C(); func_001F0D00(4, 0.0f); NEXT() break;

@@ -3158,3 +3158,43 @@ generator again would lose them.
 **Registers.** In `func_0017FC50`, `func_00192870`, `func_001A7E70`, `func_001CEC40`, `func_001D2360`, `func_001FD5F0` and `func_00234F60`, Korea has the
 registers of a file without an earlier user of a double helper: `/* KR CFLAGS: ... */` leaves out `--tu-context`.
 `func_00234F60` also showed that the message number of a save line is a variable of its own; that source matches every version.
+
+## The Japan 2001 build (2026-12-28): in progress
+
+`make ntsc-j-2001` (`SLPM_650.51`, VER 1.50; macros `VERSION_2001` and `VERSION_JP`): 5,276 of 5,337 main and 580 of 602
+overlay functions match. By date it lies between USA 1.20 and Europe 1.10, and so does its code: it is USA 2001 with 45
+functions that already have the code of Europe 2001, and a few of its own.
+
+**Addresses.** The function list and the data shifts were worked out from USA 2001: both programs have the same order, with only 53
+shifts between them. Variables that only the 2001 releases have are written in the source with their USA 2001 address
+(`D_PAL_<address>`); for Japan `tools/link_pal.py` moves them with `config/ntsc-j-2001/usa_shifts.txt`.
+
+**Code shared with another version.** `JP(other, jp)` and `V2001J(now, eu, us, jp)` pick single values. A file that has Europe's
+code as a whole starts with `#include "jp_as_eu.h"`, one that has the code of v2.01 with `#include "jp_as_now.h"`. These functions
+are in Japan but not in USA 2001: 00144CB0, 001988E0, 001A6410, 001C5FB0, 001C6FF0, 0025DA40.
+
+| Where | What Japan 2001 does differently |
+|---|---|
+| `func_001EBEA0` | the language starts as 0 (Japanese) instead of 1 (English) |
+| `func_001C86F0` | expects 65,051 (the disc's serial number) where USA expects 20,228 |
+| `func_00234F60` | the file number uses other digit characters (from 0x172) and message 0x4D |
+| `func_0022CE90` | the title in the memory card icon is 10 bytes shorter than in USA 2001 |
+| `func_001C3840` | does not count up `D_011699F2` and call `func_001BE150` |
+| `func_00290120` | also looks at bits 0 and 1 of `D_011377B4` |
+| `func_00279C90` | has the debug branch on bit 15 of `D_003FF780->unk4`, like the later versions |
+| `func_002013C0` | calls `func_001F5880` instead of `func_001F5930` |
+| `func_00144CB0` | checks the room but does not use the result |
+| `func_00228730`, `func_002295C0` | of two saves with the same date, the later one in the list wins, as in v2.01 |
+| `func_001ECCE0`, `func_001EE2F0`, `func_0028A660`, `func_001250C0`, `gx_ast` `func_01F25C90`, `gz_ryb` `func_01F25950` | single calls, constants or flags |
+
+**Found on the way, for the other 2001 releases**
+- The register a compiler picks can depend on the *name* of a variable: with an address as the name, `func_002B69F8` has two registers
+  swapped; with a descriptive name (`mpeg_x818_PAL_<address>`) it matches in USA and Japan. Renaming at random did not help the other
+  open library functions.
+- `func_00126B50` in USA and Japan: `break` out of the switch to one `return` at the end, not an inline helper.
+- `func_001A7E70` and `func_0017FC50` in Europe have the registers of a file without an earlier user of a double helper, as in Korea:
+  `/* E01 CFLAGS: ... */` sets the flags for Europe 2001 only.
+- A generated comment such as `/* lw %lo(D_...) */` on a plain `0(reg)` offset makes the linker move the offset. Those comments are gone
+  from the five files where Japan showed it.
+
+**Still open** (all but `func_00160150` are also open in USA 2001, and most in Europe): the same list as in "Fifth round".

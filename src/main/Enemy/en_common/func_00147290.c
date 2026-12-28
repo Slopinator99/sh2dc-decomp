@@ -547,13 +547,13 @@ asm void enMoveExec(void) {
     sqc2 $vf4, 0x0($v1)
     .word 0x3C020058 /* lui %hi(D_0058B300) */
     .word 0x24429300 /* addiu %lo(D_0058B300) */
-    .word 0xD8440000 /* lqc2 %lo(D_00592000) */
+    .word 0xD8440000 /* lqc2 $vf4, 0x0($2) */
     lqc2 $vf5, 0x0($v1)
 #else
     sqc2 $vf4, 0x0($v1)
     .word 0x3C020057 /* lui %hi(D_0058B300) */
     .word 0x24422580 /* addiu %lo(D_0058B300) */
-    .word 0xD8440000 /* lqc2 %lo(D_00588D80) */
+    .word 0xD8440000 /* lqc2 $vf4, 0x0($2) */
     lqc2 $vf5, 0x0($v1)
 #endif
     vsub.xyzw $vf4, $vf4, $vf5

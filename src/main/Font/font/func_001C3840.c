@@ -13,6 +13,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_ALIGNED memcpy
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
+#include "version.h"
 #define NULL ((void *)0)
 void func_001BE150(u16);
 void func_001C3B20();
@@ -48,9 +49,12 @@ void func_001C3840(void) {
     if (D_01169040 != 0) {
         if (D_011699F0 != 0) {
             func_001C3B20();
-        } else if (D_011699EA < 0x190) {
+        }
+#ifndef VERSION_JP
+        else if (D_011699EA < 0x190) {
             func_001BE150(++D_011699F2);
         }
+#endif
         f = *(s32 *)(D_01148FC0 + (o1 = 0x200AC));
         if (f & 2) {
             D_0116906C &= ~2;

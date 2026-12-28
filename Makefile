@@ -79,7 +79,9 @@ else \
   opt=$$(sed -n '1s|^/\* CFLAGS: \(.*\) \*/.*|\1|p' $<); opt=$${opt:--O2,p}; \
   if [ -n "$(V2001)" ]; then opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//'); fi; \
   if [ -n "$(findstring VERSION_PAL,$(VDEF))" ]; then pal=$$(sed -n 's|^/\* PAL CFLAGS: \(.*\) \*/.*|\1|p' $< | head -1); opt=$${pal:-$$opt}; fi; \
+  if [ "$(filter -DVERSION_PAL -DVERSION_2001,$(VDEF))" = "-DVERSION_PAL -DVERSION_2001" ]; then pal=$$(sed -n 's|^/\* E01 CFLAGS: \(.*\) \*/.*|\1|p' $< | head -1); opt=$${pal:-$$opt}; fi; \
   if [ -n "$(findstring VERSION_KR,$(VDEF))" ]; then pal=$$(sed -n 's|^/\* KR CFLAGS: \(.*\) \*/.*|\1|p' $< | head -1); opt=$${pal:-$$opt}; fi; \
+  if [ -n "$(findstring VERSION_JP,$(VDEF))" ]; then pal=$$(sed -n 's|^/\* JP CFLAGS: \(.*\) \*/.*|\1|p' $< | head -1); opt=$${pal:-$$opt}; fi; \
   cc="$(MWCC)"; case " $$opt " in *" --mwcc233 "*) cc="$(MWCC233)"; opt=$$(echo " $$opt " | sed 's/ --mwcc233 / /;s/^ *//;s/ *$$//');; esac; \
   post=; case " $$opt " in *" --orig-mfc1 "*) post="--mfc1"; opt=$$(echo " $$opt " | sed 's/ --orig-mfc1 / /;s/^ *//;s/ *$$//');; esac; \
   case " $$opt " in *" --asm-mark "*) post="$$post --mark"; opt=$$(echo " $$opt " | sed 's/ --asm-mark / /;s/^ *//;s/ *$$//');; esac; \
@@ -129,6 +131,14 @@ build/ntsc-u-2001/src/%.o: V2001 := 1
 build/ntsc-u-2001/src/%.o: src/%.c include/version.h include/asm_mark.h
 	$(COMPILE)
 
+# Japan 2001 (SLPM_650.51, VER 1.50): nearly USA 2001.
+J01_OBJS := $(E01_SRCS:src/%.c=build/ntsc-j-2001/src/%.o)
+build/ntsc-j-2001/src/%.o: VDEF := -DVERSION_2001 -DVERSION_JP
+build/ntsc-j-2001/src/%.o: VDEF_MW := -d VERSION_2001 -d VERSION_JP
+build/ntsc-j-2001/src/%.o: V2001 := 1
+build/ntsc-j-2001/src/%.o: src/%.c include/version.h include/asm_mark.h
+	$(COMPILE)
+
 # The Korean release (SLKA_250.01, VER 1.01): v2.01 with a few changes and its files linked in another order.
 K_OBJS := $(PAL_SRCS:src/%.c=build/ntsc-k/src/%.o)
 build/ntsc-k/src/%.o: VDEF := -DVERSION_KR
@@ -147,6 +157,12 @@ ntsc-u-2001-objs: $(U01_OBJS)
 ntsc-u-2001: link ntsc-u-2001-objs
 	python3 $(TOOLS)/link_pal.py ntsc-u-2001
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-u-2001 --all
+
+.PHONY: ntsc-j-2001 ntsc-j-2001-objs
+ntsc-j-2001-objs: $(J01_OBJS)
+ntsc-j-2001: link ntsc-j-2001-objs
+	python3 $(TOOLS)/link_pal.py ntsc-j-2001
+	python3 $(TOOLS)/link_overlay_pal.py ntsc-j-2001 --all
 
 .PHONY: pal-2001 pal-2001-objs
 pal-2001-objs: $(E01_OBJS)

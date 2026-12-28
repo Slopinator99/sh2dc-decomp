@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "jp_as_eu.h"
 #include "version.h"
 #include "mc_2001.h"
 typedef signed char s8;

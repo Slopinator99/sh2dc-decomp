@@ -217,7 +217,7 @@ asm void DdsPlay(void) {
     la $v0, D_01144550
     addu $v0, $v0, $v1
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x8C440000 /* lw %lo(D_01148D00) */
+    .word 0x8C440000 /* lw $4, 0x0($2) */
     .word 0x0C0A6F70 /* jal func_00279C90 */
     nop
     nop
@@ -301,7 +301,7 @@ asm void DdsPlay(void) {
     .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
     .word 0x8C22B840 /* lw %lo(D_01144548) */
-    .word 0x24420002 /* addiu %lo(D_01148D02) */
+    .word 0x24420002 /* addiu $2, $2, 0x2 */
 #else
     .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
     addiu $v0, $zero, -3

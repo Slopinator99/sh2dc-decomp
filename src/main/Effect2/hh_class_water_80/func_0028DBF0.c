@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Water_80 (src/Effect2/hh_class_water_80.c, beta debug symbols, exact) */
+#include "jp_as_eu.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;

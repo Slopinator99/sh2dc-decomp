@@ -1,4 +1,5 @@
 /* systemHotInit (src/sh2_init.c, beta debug symbols, fill) */
+#include "jp_as_eu.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;

@@ -327,7 +327,7 @@ asm void DramaDemoInit(void) {
     la $v0, D_01144550
     addu $v0, $v0, $v1
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x8C440000 /* lw %lo(D_01148D00) */
+    .word 0x8C440000 /* lw $4, 0x0($2) */
     .word 0x0C0A6F70 /* jal func_00279C90 */
     nop
     nop

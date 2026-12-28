@@ -57,7 +57,7 @@ s32 func_01F25C90(void) {
     switch (temp_v1) {
     case 0:
         func_11FF20(PL, 1);
-#if !defined(VERSION_2001) || defined(VERSION_PAL)
+#if !defined(VERSION_2001) || defined(VERSION_PAL) || defined(VERSION_JP)
         func_2794A0(0x65);
 #endif
         func_1D9AD0(0);

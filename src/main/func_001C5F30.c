@@ -1,3 +1,4 @@
+#include "jp_as_eu.h"
 #include "version.h"
 extern int D_003CC700;
 

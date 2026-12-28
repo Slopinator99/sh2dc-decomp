@@ -4,7 +4,8 @@
 /* One source for both executables: PAL(ntsc, pal) picks the value of the version being built. The NTSC-U build defines
    nothing; `make pal` defines VERSION_PAL (the PAL Director's Cut, SLES_511.56). `make pal-2001` (the original European
    release, SLES_503.82) defines VERSION_PAL and VERSION_2001; `make ntsc-u-2001` (the original USA release, SLUS_202.28,
-   disc version 1.20) defines VERSION_2001; `make ntsc-k` (the Korean release, SLKA_250.01) defines VERSION_KR. */
+   disc version 1.20) defines VERSION_2001; `make ntsc-k` (the Korean release, SLKA_250.01) defines VERSION_KR;
+   `make ntsc-j-2001` (the original Japanese release, SLPM_650.51, disc version 1.50) defines VERSION_2001 and VERSION_JP. */
 #ifdef VERSION_PAL
 #define PAL(ntsc, pal) pal
 #else
@@ -32,6 +33,20 @@
 #define V2001S(now, eu, us) eu
 #else
 #define V2001S(now, eu, us) us
+#endif
+
+/* V2001J(now, eu, us, jp): the same for a value that Japan 2001 (1.50) does not share with USA 2001. */
+#ifdef VERSION_JP
+#define V2001J(now, eu, us, jp) jp
+#else
+#define V2001J(now, eu, us, jp) V2001S(now, eu, us)
+#endif
+
+/* JP(other, jp): the value in the Japanese releases. */
+#ifdef VERSION_JP
+#define JP(other, jp) jp
+#else
+#define JP(other, jp) other
 #endif
 
 /* The inline helpers of the 2001 releases let the assembler add its hazard nops and fold addresses; v2.01 turned that off. */

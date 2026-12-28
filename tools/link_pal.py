@@ -5,6 +5,7 @@
   tools/link_pal.py pal-2001    the original European release, built the same way (config/pal-2001)
   tools/link_pal.py ntsc-u-2001 the original USA release, disc version 1.20 (config/ntsc-u-2001)
   tools/link_pal.py ntsc-k      the Korean release (config/ntsc-k)
+  tools/link_pal.py ntsc-j-2001 the original Japanese release (config/ntsc-j-2001)
 
 config/pal-dc/shifts.txt says how far each part of the program moved. Every object is placed at its Director's Cut
 address and every symbol it uses gets its Director's Cut address, so `ld` recomputes all the references. Functions listed
@@ -109,7 +110,7 @@ def code_size(code, us_slot, us_size):
 
 
 DEFINES = {"pal-dc": {"VERSION_PAL"}, "pal-2001": {"VERSION_PAL", "VERSION_2001"}, "ntsc-u-2001": {"VERSION_2001"},
-           "ntsc-k": {"VERSION_KR"}}
+           "ntsc-k": {"VERSION_KR"}, "ntsc-j-2001": {"VERSION_2001", "VERSION_JP"}}
 
 
 def kept_lines(lines, defines):
@@ -151,7 +152,10 @@ WORD = re.compile(r"\.word\s+0x([0-9A-Fa-f]{8})\s*/\*[^*\n]*?(?:%(hi|lo)\(([.\w]
 def raw_words(src, address, move):
     """Instructions an asm block spells as `.word` carry fixed addresses; the comment names the symbol. Yields
     (old word, new word) in source order; words the version being linked does not have are left out."""
-    for m in WORD.finditer(kept(src, DEFINES[VERSION])):
+    defines = set(DEFINES[VERSION])
+    if "VERSION_JP" in defines and (m := re.search(r'#include "jp_as_(eu|now)\.h"', src)):
+        defines = {"VERSION_JP"} | {"eu": {"VERSION_PAL", "VERSION_2001"}, "now": set()}[m[1]]
+    for m in WORD.finditer(kept(src, defines)):
         old = int(m.group(1), 16)
         name = m.group(3) or m.group(6)
         a = address.get(name)
@@ -199,7 +203,8 @@ def patch(o, fs, source, us, move, one=False):
 VERSION, TITLE = "pal-dc", "PAL Director's Cut"
 VERSIONS = {"pal-2001": ("Europe 2001", "SLES_503.82", 0x800, 0x2ED600),
             "ntsc-u-2001": ("USA 2001", "SLUS_202.28", 0x700, 0x2E6880),
-            "ntsc-k": ("Korea", "SLKA_250.01", 0x800, 0x2FF780)}
+            "ntsc-k": ("Korea", "SLKA_250.01", 0x800, 0x2FF780),
+            "ntsc-j-2001": ("Japan 2001", "SLPM_650.51", 0x700, 0x2E6F80)}
 
 
 def select(version):
@@ -207,6 +212,13 @@ def select(version):
     VERSION = version
     TITLE, exe, OFF, SIZE = VERSIONS[version]
     OUT, CFG, ROM = ROOT / f"build/{version}/link", ROOT / f"config/{version}", ROOT / f"rom/{version}/{exe}"
+
+
+def fixed(a):
+    """The address a D_PAL_<address> or func_PAL_<address> name stands for in this version: the address itself, except in
+    Japan 2001, where the names it shares with USA 2001 hold the address there."""
+    p = CFG / "usa_shifts.txt"
+    return Shifts(p)(a) if p.exists() else a
 
 
 def read(p):
@@ -400,8 +412,8 @@ def main():
                    for n in sorted(und & us.keys()))
     # variables and functions only the Director's Cut has, and data the NTSC-U code never names
     for n in sorted(und - us.keys()):
-        if m := re.fullmatch(r"(?:D|func)_(PAL_)?([0-9A-F]{8})", n):
-            syms += f"{n} = {int(m.group(2), 16) if m.group(1) else move(int(m.group(2), 16)):#x};\n"
+        if m := re.fullmatch(r"(?:D|func)_(PAL_)?([0-9A-F]{8})|\w+_(PAL_)([0-9A-F]{8})", n):
+            syms += f"{n} = {fixed(int(m.group(2) or m.group(4), 16)) if m.group(1) or m.group(3) else move(int(m.group(2), 16)):#x};\n"
     syms += f"_gp = {move(us['_gp']):#x};\n"
     (OUT / "syms.ld").write_text(syms)
     # splat reads some plain numbers in the code island as addresses past the file's data (all its real pointers are to

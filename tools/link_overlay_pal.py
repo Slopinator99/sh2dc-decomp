@@ -35,7 +35,7 @@ OLD = VERSION != "pal-dc"
 if OLD:
     L.select(VERSION)
 DEFINES = [d for d, on in (("VERSION_PAL", VERSION.startswith("pal")), ("VERSION_2001", VERSION.endswith("2001")),
-                              ("VERSION_KR", VERSION == "ntsc-k")) if on]
+                              ("VERSION_KR", VERSION == "ntsc-k"), ("VERSION_JP", VERSION.startswith("ntsc-j"))) if on]
 US, PAL = ROOT / "build/ntsc-u/overlays", ROOT / f"build/{VERSION}/overlays"
 HEADER = 0x40
 move_main = L.Shifts(L.CFG / "shifts.txt")
@@ -127,8 +127,8 @@ class Overlay:
 
     def symbol_address(self, n, us):
         """Director's Cut address of a symbol: from an address in its name, or the NTSC-U link moved"""
-        if m := re.fullmatch(r"(?:D|func)_PAL_([0-9A-F]{8})", n):
-            return int(m.group(1), 16)
+        if m := re.fullmatch(r"\w+_PAL_([0-9A-F]{8})", n):
+            return L.fixed(int(m.group(1), 16))
         if n in us:
             return self.move_value(us[n])
         if m := re.fullmatch(r"(?:D|func)_([0-9A-F]{5,8})", n):

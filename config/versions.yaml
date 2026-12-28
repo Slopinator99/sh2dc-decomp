@@ -55,7 +55,7 @@ versions:
     disc_sha1: 924409de4dc4cabd4a978fae7de94159e57a1c8d   # from the dump log
 
   ntsc-j-2001:
-    role: planned
+    role: in progress
     platform: ps2
     region: NTSC-J
     edition: original 2001 release

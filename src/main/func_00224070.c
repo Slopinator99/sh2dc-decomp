@@ -868,7 +868,7 @@ void func_00228730(void) {
                     D_011F3300->ent[v].flag = 0x80;
                 } else if (D_011F3300->x2DA != 0 && v == D_011F3300->x354) {
                     u64 date = f->date;
-                    if (date V2001S(>=, >=, >) time) {
+                    if (date V2001J(>=, >=, >, >=) time) {
                         time = date;
                         best = v;
                     }
@@ -1077,7 +1077,7 @@ void func_002295C0(void) {
                         D_011F3300->ent[v].flag = 0x80;
                     } else {
                         u64 date = f->date;
-                        if ((D_011F3300->x354 < 0 || v == D_011F3300->x354) && date V2001S(>=, >=, >) time) {
+                        if ((D_011F3300->x354 < 0 || v == D_011F3300->x354) && date V2001J(>=, >=, >, >=) time) {
                             time = date;
                             best = v;
                         }
@@ -1551,8 +1551,8 @@ void func_0022CE90(void) {
             func_002241B0();
         } else {
             D_011F3310.fd = D_011F3300->res;
-            D_00376F50[KR(V2001(0xEB, 0xE5), 0xE5)] = 0x4F;
-            D_00376F50[KR(V2001(0xED, 0xE7), 0xE7)] = 0x4F;
+            D_00376F50[KR(V2001(0xEB, JP(0xE5, 0xDB)), 0xE5)] = 0x4F;
+            D_00376F50[KR(V2001(0xED, JP(0xE7, 0xDD)), 0xE7)] = 0x4F;
             func_002B2720(D_011F3310.fd, D_00376F50, 0x3C4);
         }
         break;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "jp_as_eu.h"
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
@@ -75,7 +76,7 @@ void func_001250C0(Sc *p) {
             break;
         case 4:
             if (r->x32 & 0xFF00) {
-                if (p->id < V2001S(0x12F, 0x12F, 0x12E) && (r->x32 & 0xFF) >= V2001(0x1F, 0x19) && (r->x32 & 0xFF) < V2001(0x29, 0x23)) {
+                if (p->id < V2001S(0x12F, JP(0x12F, 0x12E), 0x12E) && (r->x32 & 0xFF) >= V2001(0x1F, 0x19) && (r->x32 & 0xFF) < V2001(0x29, 0x23)) {
                     break;
                 }
                 func_00122060(&dmg, &shock, p, r);

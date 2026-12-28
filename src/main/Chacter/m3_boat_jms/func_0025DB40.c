@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* BoatPlayerCheckControl (src/Chacter/m3_boat_jms.c, beta debug symbols) */
+#include "jp_as_eu.h"
 #include "version.h"
 typedef struct {
     float v[4];

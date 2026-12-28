@@ -1,4 +1,4 @@
-
+#include "version.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -41,6 +41,16 @@ void func_01F25950(void)
     goto block_5;
   }
 
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+  *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x400000;
+  *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x1000000;
+  *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x2000000;
+  *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x8000000;
+  *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x10000000;
+  *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x20000000;
+  *((volatile s32 *) 0x011378C8) = (*((volatile s32 *) 0x011378C8)) | 0x80000000;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 1;
+#else
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x800;
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x2000;
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x4000;
@@ -49,6 +59,7 @@ void func_01F25950(void)
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x40000;
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x100000;
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x200000;
+#endif
   return;
   block_5:
   if (temp_v0 != 0xB4)
@@ -56,6 +67,23 @@ void func_01F25950(void)
     goto block_7;
   }
 
+#if defined(VERSION_2001) && !defined(VERSION_PAL)
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 8;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x10;
+#ifndef VERSION_JP
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x20;
+#endif
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x40;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x80;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x200;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x800;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x1000;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x2000;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x8000;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x10000;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x100000;
+  *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x200000;
+#else
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x01000000;
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x02000000;
   *((volatile s32 *) 0x011378CC) = (*((volatile s32 *) 0x011378CC)) | 0x08000000;
@@ -68,6 +96,7 @@ void func_01F25950(void)
   *((volatile s32 *) 0x011378D0) = (*((volatile s32 *) 0x011378D0)) | 0x20;
   *((volatile s32 *) 0x011378D0) = (*((volatile s32 *) 0x011378D0)) | 0x200;
   *((volatile s32 *) 0x011378D0) = (*((volatile s32 *) 0x011378D0)) | 0x400;
+#endif
   block_7:
   return;
 

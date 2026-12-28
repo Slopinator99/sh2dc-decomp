@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "jp_as_eu.h"
 #include "version.h"
 /* pssAudioColdInit (src/movie/pss_audiodec.c, beta debug symbols, gap) */
 

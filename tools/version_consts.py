@@ -31,7 +31,7 @@ import link_pal as L
 import srcpaths
 
 VERSION = next((v for v in sys.argv[1:] if v in L.VERSIONS), "pal-2001")
-VD = ["VERSION_2001"] if VERSION.startswith("ntsc") else ["VERSION_PAL", "VERSION_2001"]
+VD = ["VERSION_2001", "VERSION_JP"] if VERSION == "ntsc-j-2001" else ["VERSION_2001"] if VERSION.startswith("ntsc") else ["VERSION_PAL", "VERSION_2001"]
 ROOT, V = str(L.ROOT), 0x100000
 os.chdir(ROOT)
 ROM = C.load(*C.vers[VERSION])
@@ -53,6 +53,7 @@ def comp(text,out,cc=None,defs=VD,name='in'):
             return None if r.returncode==0 else r.stderr+r.stdout
         m=re.match(r'/\* CFLAGS: (.*?) \*/',h);o=(m[1] if m else '-O2,p').split()
         if 'VERSION_PAL' in defs and (q:=re.search(r'^/\* PAL CFLAGS: (.*?) \*/',text,re.M)):o=q[1].split()
+        if {'VERSION_PAL','VERSION_2001'}<=set(defs) and (q:=re.search(r'^/\* E01 CFLAGS: (.*?) \*/',text,re.M)):o=q[1].split()
         c='tools/mwcps2/mwccps2.exe';post=[]
         for k,a in(('--mwcc233',None),('--orig-mfc1','--mfc1'),('--asm-mark','--mark'),('--tu-context','--tu-context'),('--tu-callee','--tu-callee')):
             if k in o:

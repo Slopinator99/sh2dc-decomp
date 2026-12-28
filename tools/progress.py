@@ -24,8 +24,7 @@ def not_started(share, overlays):
 
 
 PLANNED = [
-    ("Japan, Saigo no Uta, disc version 1.50", "`SLPM_650.98`", not_started("about 98%", "32 of its 60 overlays")),
-    ("Japan, original 2001 release, disc version 1.50", "`SLPM_650.51`", not_started("about 98%", "51 of its 54 overlays"))]
+    ("Japan, Saigo no Uta, disc version 1.50", "`SLPM_650.98`", not_started("about 98%", "32 of its 60 overlays"))]
 BUCKET = 0x10000  # report granularity in bytes of address space
 
 
@@ -204,7 +203,8 @@ def main():
     for version, prefix, title, serial in (
             ("ntsc-k", "kr", "Korea, disc version 1.01", "SLKA_250.01"),
             ("pal-2001", "eu-2001", "Europe, original 2001 release, disc version 1.10", "SLES_503.82"),
-            ("ntsc-u-2001", "us-2001", "USA, original 2001 release, disc version 1.20", "SLUS_202.28")):
+            ("ntsc-u-2001", "us-2001", "USA, original 2001 release, disc version 1.20", "SLUS_202.28"),
+            ("ntsc-j-2001", "jp-2001", "Japan, original 2001 release, disc version 1.50", "SLPM_650.51")):
         parts = []
         for what in ("link", "overlays"):
             summary = ROOT / f"build/{version}/{what}/summary.json"

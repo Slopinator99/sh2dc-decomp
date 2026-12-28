@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C2460 */
 /* DATA: 0x2D4360 */
+#include "jp_as_eu.h"
 #include "version.h"
 #pragma global_optimizer off
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;

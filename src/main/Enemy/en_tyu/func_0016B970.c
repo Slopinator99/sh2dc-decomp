@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "jp_as_eu.h"
 #include "version.h"
 /* enTYUCtrlAttack (src/Enemy/en_tyu.c, beta debug symbols, fill) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;

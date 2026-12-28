@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "jp_as_eu.h"
 #include "version.h"
 /* RODATA: 0x3C23F0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;

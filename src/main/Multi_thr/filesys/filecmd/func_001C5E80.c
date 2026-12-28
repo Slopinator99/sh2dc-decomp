@@ -1,4 +1,5 @@
 /* ___fsCmdRead (src/Multi_thr/filesys/filecmd.c, beta debug symbols, align) */
+#include "jp_as_eu.h"
 #include "version.h"
 #define ARG2 , arg2
 #define PAR2 , s32 arg2
