@@ -1,136 +1,42 @@
-/* CFLAGS: -O0 */
-#include "version.h"
+/* CFLAGS: -O2,p */
 /* PlayerDamageMotionNo (src/Chacter/m3_play.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void shAtan2(void);
-asm void PlayerDamageMotionNo(void) {
-    addiu $sp, $sp, -320
-    sq $ra, 0x30($sp)
-    sq $s2, 0x20($sp)
-    sq $s1, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s2, $a0, $zero
-#ifndef VERSION_2001
-    .word 0x3C02002D /* lui $v0, %hi(pjames_stage_anim) */
-    .word 0x24451A60 /* addiu $a1, $v0, %lo(pjames_stage_anim) */
-#elif defined(VERSION_PAL)
-    .word 0x3C02002C /* lui %hi(D_002D19D0) */
-    .word 0x24456900 /* addiu %lo(D_002D19D0) */
-#else
-    .word 0x3C02002C /* lui %hi(D_002D19D0) */
-    .word 0x24454A00 /* addiu %lo(D_002D19D0) */
-#endif
-    addiu $a0, $sp, 0x40
-    addiu $v1, $zero, 0xF
-    lq $v0, 0x0($a1)
-    addiu $a1, $a1, 0x10
-    addiu $v1, $v1, -1
-    sq $v0, 0x0($a0)
-    addiu $a0, $a0, 0x10
-    .word 0x1C60FFFA /* bgtz $v1, .L00108AA8 */
-    nop
-    lhu $v0, 0x130($s2)
-    addiu $s0, $v0, V2001(-42, -36)
-    .word 0x3C010040 /* lui $at, %hi(D_003FFCB7) */
-    .word 0x9031FCB7 /* lbu $s1, %lo(D_003FFCB7)($at) */
-    .word 0x3C010040 /* lui $at, %hi(D_003FF780) */
-    .word 0x8C22F780 /* lw $v0, %lo(D_003FF780)($at) */
-    lw $a0, 0x160($v0)
-    .word 0x10800008 /* beqz $a0, .L00108B04 */
-    nop
-    lh $v1, 0x10($a0)
-    addiu $v0, $zero, 0x204
-    .word 0x14620004 /* bne $v1, $v0, .L00108B04 */
-    nop
-    lwc1 $f0, 0x34($a0)
-    .word 0x1000000F /* b .L00108B3C */
-    nop
-    addiu $v1, $sp, 0x130
-    addiu $v0, $s2, 0x120
-    lqc2 $vf4, 0x0($v0)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-    sqc2 $vf4, 0x0($v1)
-    lwc1 $f12, 0x138($sp)
-    lwc1 $f13, 0x130($sp)
-    jal shAtan2
-    nop
-    lwc1 $f1, 0x34($s2)
-    sub.s $f1, $f0, $f1
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-    .word 0x45010008 /* bc1t .L00108B80 */
-    nop
-    lui $v0, (0x40C90FDB >> 16)
-    ori $v0, $v0, (0x40C90FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f1, $f1, $f0
-    .word 0x10000010 /* b .L00108BBC */
-    nop
-    lui $v0, (0xC0490FDB >> 16)
-    ori $v0, $v0, (0xC0490FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    c.lt.s $f1, $f0
-    nop
-    .word 0x45000008 /* bc1f .L00108BBC */
-    nop
-    lui $v0, (0x40C90FDB >> 16)
-    ori $v0, $v0, (0x40C90FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f1, $f0, $f1
-    .word 0x10000001 /* b .L00108BBC */
-    nop
-    lui $v0, (0xBFC90FDB >> 16)
-    ori $v0, $v0, (0xBFC90FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    c.lt.s $f1, $f0
-    nop
-    .word 0x4501000E /* bc1t .L00108C10 */
-    nop
-    lui $v0, (0x3FC90FDB >> 16)
-    ori $v0, $v0, (0x3FC90FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    c.lt.s $f1, $f0
-    nop
-    .word 0x45000006 /* bc1f .L00108C10 */
-    nop
-    addiu $v0, $zero, 0x1
-    .word 0x3C010040 /* lui $at, %hi(D_003FFCBB) */
-    .word 0xA022FCBB /* sb $v0, %lo(D_003FFCBB)($at) */
-    .word 0x10000003 /* b .L00108C18 */
-    nop
-    .word 0x3C010040 /* lui $at, %hi(D_003FFCBB) */
-    .word 0xA020FCBB /* sb $zero, %lo(D_003FFCBB)($at) */
-    .word 0x06000002 /* bltz $s0, .L00108C24 */
-    nop
-    slti $at, $s0, 0x1E
-    sll $v0, $s0, 3
-    addu $v1, $v0, $sp
-    sll $v0, $s1, 2
-    addu $v1, $v0, $v1
-    .word 0x3C010040 /* lui $at, %hi(D_003FFCBB) */
-    .word 0x9022FCBB /* lbu $v0, %lo(D_003FFCBB)($at) */
-    sll $v0, $v0, 1
-    addu $v0, $v0, $v1
-    lhu $v0, 0x40($v0)
-    lq $ra, 0x30($sp)
-    lq $s2, 0x20($sp)
-    lq $s1, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x140
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef float f32;
+#define NULL ((void *)0)
+f32 shAtan2(f32, f32);
+extern int D_003FF780;
+extern unsigned char D_003FFCB7;
+extern u8 D_003FFCBB;
+typedef struct { u16 x[30][2][2]; } Anim __attribute__((aligned(16)));
+extern Anim pjames_stage_anim;
+typedef struct { s8 p0[0x34]; f32 x34; s8 p38[0xF8]; u16 x130; } Arg0;
+typedef struct { s8 p0[0x10]; s16 x10; s8 p12[0x22]; f32 x34; } S2;
+u16 PlayerDamageMotionNo(Arg0 *arg0) {
+    Anim sp40 = pjames_stage_anim;
+    VuVec sp130;
+    f32 var_f0;
+    f32 var_f1;
+    s32 temp_s0;
+    s32 temp_s1;
+    S2 *temp_a0;
+
+    temp_s0 = arg0->x130 - V2001(0x2A, 0x24);
+    temp_s1 = D_003FFCB7;
+    temp_a0 = (void *)(*(s8 * *)((s8 *)D_003FF780 + 0x160));
+    if ((temp_a0 != NULL) && (temp_a0->x10 == 0x204)) {
+        var_f0 = temp_a0->x34;
+    } else {
+        vuNormalize(sp130, (s8 *)arg0 + 0x120);
+        var_f0 = shAtan2(sp130[2], sp130[0]);
+    }
+    var_f1 = var_f0 - arg0->x34;
+    var_f1 = (var_f1 > 3.1415927f) ? var_f1 - 6.2831855f : ((var_f1 < -3.1415927f) ? 6.2831855f + var_f1 : var_f1);
+    if (!(var_f1 < -1.5707964f) && (var_f1 < 1.5707964f)) {
+        D_003FFCBB = 1;
+    } else {
+        D_003FFCBB = 0;
+    }
+    (temp_s0 >= 0 && temp_s0 < 30) ? (void)0 : (void)0;
+    return sp40.x[temp_s0][temp_s1][D_003FFCBB];
 }

@@ -1,176 +1,72 @@
-/* enTYUCheckUnderWall (src/Enemy/en_tyu.c, beta debug symbols, fill) */
+/* CFLAGS: -O2,p */
 #include "version.h"
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void clCheckHitEyesOnlyWall(void);
-void func_00145A10(void);
-void shAngleRegulate(void);
-void shSinCosV_Scale(void);
-asm void enTYUCheckUnderWall(void) {
-    addiu $sp, $sp, -96
-    sq $ra, 0x20($sp)
-    sq $s1, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s1, $a0, $zero
-    .word 0x3C020059 /* lui $v0, %hi(D_0058B2F0) */
-    .word 0x2450B2F0 /* addiu $s0, $v0, %lo(D_0058B2F0) */
-    lw $v0, 0x20($a0)
-    lwc1 $f0, 0x38($v0)
-    neg.s $f12, $f0
-    lui $v0, (0x43FA0000 >> 16)
-    mtc1 $v0, $f13
-    addiu $a0, $sp, 0x50
-    jal shSinCosV_Scale
-    nop
-    lw $v0, 0x20($s1)
-    addiu $v0, $v0, 0x20
-    addiu $a1, $sp, 0x30
-    addiu $v1, $sp, 0x50
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a1)
-    lw $v0, 0x20($s1)
-    addiu $v0, $v0, 0x20
-    addiu $a2, $sp, 0x40
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a2)
-    paddub $a0, $s0, $zero
-    jal clCheckHitEyesOnlyWall
-    nop
-    lw $a0, 0x0($s0)
-    addiu $v1, $zero, 0x1
-#if defined(VERSION_SAIGO) || defined(VERSION_2001)
-    .word 0x14830020 /* bne $a0, $v1, .L0016D12C */
-#else
-    .word 0x1483001F /* bne $a0, $v1, .L0016D12C */
-#endif
-    nop
-    addiu $a0, $sp, 0x50
-    addiu $v1, $s0, 0x20
-    lqc2 $vf4, 0x0($v1)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-    sqc2 $vf4, 0x0($a0)
-    lui $v1, (0x42480000 >> 16)
-    mtc1 $v1, $f0
-#if defined(VERSION_SAIGO) || defined(VERSION_2001)
-    nop
-#endif
-    mfc1 $t7, $f0
-    lqc2 $vf4, 0x0($a0)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyzw $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($a0)
-    addiu $v1, $s0, 0x10
-    lqc2 $vf4, 0x0($v1)
-    lqc2 $vf5, 0x0($a0)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a0)
-    lwc1 $f0, 0x50($sp)
-    lw $v1, 0x20($s1)
-    swc1 $f0, 0x20($v1)
-    lwc1 $f0, 0x58($sp)
-    lw $v1, 0x20($s1)
-    swc1 $f0, 0x28($v1)
-#ifdef VERSION_2001
-    .word 0x10000007 /* the 2001 releases give up at once: no pushing back, no sixth try */
-#elif defined(VERSION_SAIGO)
-    .word 0x10000047 /* b .L0016D240 */
-#else
-    .word 0x10000046 /* b .L0016D240 */
-#endif
-    nop
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+f32 clCheckHitEyesOnlyWall(void *, void *, void *);
+f32 * func_00145A10(void *);
+f32 shAngleRegulate(f32);
+f32 shSinCosV_Scale(f32, f32, void *);
+
+
+typedef struct { s32 x0; f32 x4; s8 p8[8]; f32 x10[4]; f32 x20[4]; s8 x30[0x10]; } Hit;
+extern Hit D_0058B2F0;
+typedef struct { s8 p0[0x20]; f32 x20; s8 p24[0x4]; f32 x28; s8 p2C[0xC]; f32 x38; } S1;
+typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 p4[0x1C]; S1 *x20; f32 x24; f32 x28; s8 p2C[0xB8]; s32 xE4; } Arg0;
+void enTYUCheckUnderWall(Arg0 *arg0) {
+    VuVec sp30;
+    VuVec sp40;
+    VuVec sp50;
+    Hit *h = &D_0058B2F0;
+    f32 temp_f0;
+    s32 temp_v1;
+    s8 *temp_s0;
+    s8 *temp_v0_2;
+    s8 *temp_v1_2;
+
+    {
+        S1 *p = arg0->x20;
+
+        shSinCosV_Scale(-p->x38, 500.0f, sp50);
+    }
+    vuSub(sp30, (s8 *)&arg0->x20->x20, sp50);
+    vuAdd(sp40, (s8 *)&arg0->x20->x20, sp50);
+    clCheckHitEyesOnlyWall(h, sp30, sp40);
+    if (h->x0 == 1) {
+        vuNormalize(sp50, h->x20);
+        vuScale(sp50, sp50, 50.0f);
+        vuSub(sp50, h->x10, sp50);
+        arg0->x20->x20 = sp50[0];
+        arg0->x20->x28 = sp50[2];
+        return;
+    }
 #ifndef VERSION_2001
-    lw $v0, 0x20($s1)
-    addiu $a0, $v0, 0xE0
-    addiu $v0, $v0, 0x20
-    addiu $v1, $sp, 0x50
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($a0)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v1)
-    lw $v0, 0x20($s1)
-    addiu $v0, $v0, 0x20
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v0)
-    lwc1 $f1, 0x24($s1)
-    lui $v0, (0x3F860A92 >> 16)
-    ori $v0, $v0, (0x3F860A92 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f12, $f0, $f1
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0x28($s1)
-    swc1 $f0, 0x24($s1)
-    lw $v1, 0xE4($s1)
-    addiu $v1, $v1, 0x1
-    sw $v1, 0xE4($s1)
-    slti $at, $v1, 0x6
-#ifdef VERSION_SAIGO
-    .word 0x14200029 /* bnez $at, .L0016D240 */
+    vuSub(sp50, (s8 *)arg0->x20 + 0x20, (s8 *)arg0->x20 + 0xE0);
+    temp_v0_2 = (s8 *)&arg0->x20->x20;
+    vuSub(temp_v0_2, temp_v0_2, sp50);
+    temp_f0 = shAngleRegulate(1.0471976f + arg0->x24);
+    arg0->x28 = temp_f0;
+    arg0->x24 = temp_f0;
+    temp_v1 = arg0->xE4 + 1;
+    arg0->xE4 = temp_v1;
+    if (temp_v1 > 5) {
+        temp_s0 = (s8 *)&arg0->x20->x20;
+        vuSub(sp50, (s8 *)(func_00145A10(arg0)), temp_s0);
+        sp50[3] = 0.0f;
+        sp50[1] = 0.0f;
+        vuNormalize(sp50, sp50);
+        vuScale(sp50, sp50, 50.0f);
+        temp_v1_2 = (s8 *)&arg0->x20->x20;
+        vuAdd(temp_v1_2, temp_v1_2, sp50);
+        arg0->xE4 = 0;
+        arg0->x2 = 7;
+        arg0->x3 = 0;
+        arg0->x3 = -1;
+    }
 #else
-    .word 0x14200028 /* bnez $at, .L0016D240 */
+    do {
+        arg0->x2 = 7;
+        arg0->x3 = 0;
+        arg0->x3 = -1;
+    } while (0);
 #endif
-    nop
-    lw $v0, 0x20($s1)
-    addiu $s0, $v0, 0x20
-    paddub $a0, $s1, $zero
-    jal func_00145A10
-    nop
-    addiu $a0, $sp, 0x50
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($s0)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a0)
-    sw $zero, 0x5C($sp)
-    sw $zero, 0x54($sp)
-    lqc2 $vf4, 0x0($a0)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-    sqc2 $vf4, 0x0($a0)
-    lui $v1, (0x42480000 >> 16)
-    mtc1 $v1, $f0
-#if defined(VERSION_SAIGO) || defined(VERSION_2001)
-    nop
-#endif
-    mfc1 $t7, $f0
-    lqc2 $vf4, 0x0($a0)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyzw $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($a0)
-    lw $v1, 0x20($s1)
-    addiu $v1, $v1, 0x20
-    lqc2 $vf4, 0x0($v1)
-    lqc2 $vf5, 0x0($a0)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v1)
-    sw $zero, 0xE4($s1)
-#endif
-    addiu $v1, $zero, 0x7
-    sb $v1, 0x2($s1)
-    sb $zero, 0x3($s1)
-    addiu $v1, $zero, -1
-    sb $v1, 0x3($s1)
-#ifdef VERSION_2001
-    nop
-#endif
-    lq $ra, 0x20($sp)
-    lq $s1, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x60
-    jr $ra
-    nop
 }

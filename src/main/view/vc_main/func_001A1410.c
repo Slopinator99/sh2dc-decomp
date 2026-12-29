@@ -1,240 +1,75 @@
-/* CFLAGS: -O0 */
-#include "saigo_as_2001.h"
-#include "version.h"
+/* CFLAGS: -O2,p */
 /* vcMakeIdealCamPosForFixAngCam (src/view/vc_main.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void shAngleRegulate(void);
-void shSinF(void);
-void shCosF(void);
-void vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST(void);
-void vcGetXZSumDistFromLimArea(void);
-void vcTransRotRoadArea(void);
-void vcRotTransRoadArea(void);
-asm void vcMakeIdealCamPosForFixAngCam(void) {
-    addiu $sp, $sp, -144
-    sq $ra, 0x30($sp)
-    sq $s1, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f22, 0x8($sp)
-    swc1 $f21, 0x4($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s1, $a0, $zero
-    paddub $s0, $a1, $zero
-    .word 0x3C01010F /* lui $at, %hi(D_010F6DD8) */
-    .word 0x94226DD8 /* lhu $v0, %lo(D_010F6DD8)($at) */
-    andi $v0, $v0, 0x20
-    .word 0x10400005 /* beqz $v0, .L001A1458 */
-    nop
-    sw $zero, 0x1E8($s0)
-    sw $zero, 0x1EC($s0)
-    sw $zero, 0x1F0($s0)
-    sw $zero, 0x1F4($s0)
-    addiu $v0, $sp, 0x40
-    sqc2 $vf0, 0x0($v0)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lw $v0, -21968($at)
-    lwc1 $f0, 0x70($v0)
-    swc1 $f0, 0x40($sp)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lw $v0, -21968($at)
-    lwc1 $f1, 0x74($v0)
-    lwc1 $f0, 0x1EC($s0)
-    add.s $f12, $f1, $f0
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0x44($sp)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lwc1 $f1, -21944($at)
-    lwc1 $f0, 0x1F0($s0)
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x50($sp)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lwc1 $f1, -21940($at)
-    lwc1 $f0, 0x1F0($s0)
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x54($sp)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lwc1 $f1, -21936($at)
-    lwc1 $f0, 0x1F4($s0)
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x58($sp)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lwc1 $f1, -21932($at)
-    lwc1 $f0, 0x1F4($s0)
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x5C($sp)
-    addiu $a0, $sp, 0x70
-    ori $at, $zero, 0xAA80
-    addu $a1, $s0, $at
-    addiu $a2, $s0, 0x1A0
-    jal vcTransRotRoadArea
-    nop
-    addiu $a0, $sp, 0x88
-    addiu $a1, $sp, 0x8C
-    lwc1 $f12, 0x70($sp)
-    lwc1 $f13, 0x78($sp)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lwc1 $f14, -21944($at)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lwc1 $f15, -21940($at)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lwc1 $f16, -21936($at)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lwc1 $f17, -21932($at)
-    paddub $a2, $zero, $zero
-    jal vcGetXZSumDistFromLimArea
-    nop
-    lwc1 $f0, 0x88($sp)
-    abs.s $f0, $f0
-    swc1 $f0, 0x88($sp)
-    lwc1 $f0, 0x8C($sp)
-    abs.s $f0, $f0
-    swc1 $f0, 0x8C($sp)
-    lwc1 $f1, 0x88($sp)
-    max.s $f1, $f1, $f0
-    lui $v0, (0x40000000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    div.s $f1, $f1, $f0
-    lui $v0, (0x447A0000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    add.s $f20, $f0, $f1
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lw $v1, -21968($at)
-    lui $v0, (0x44FA0000 >> 16)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x7C($v1)
-    div.s $f1, $f0, $f1
-    lui $v0, (0x43AF0000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f21, $f0, $f1
-    lui $v0, (0x455AC000 >> 16)
-    ori $v0, $v0, (0x455AC000 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f2, $f0, $f1
-    lui $v0, (0x443B8000 >> 16)
-    ori $v0, $v0, (0x443B8000 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f1
-#ifndef VERSION_2001
-    addiu $v1, $s0, 0x1A0
-    addiu $v0, $s0, 0x70
-    lwc1 $f1, 0x0($v1)
-    lwc1 $f8, 0x0($v0)
-    lwc1 $f9, 0x8($v1)
-    lwc1 $f10, 0x8($v0)
-#else
-    lwc1 $f1, 0x1A0($s0)
-    lwc1 $f8, 0x70($s0)
-    lwc1 $f9, 0x1A8($s0)
-    lwc1 $f10, 0x78($s0)
-#endif
-    sub.s $f1, $f1, $f8
-    sub.s $f9, $f9, $f10
-    mula.s $f1, $f1
-    madd.s $f1, $f9, $f9
-    .word 0x46010044 /* c1 0x10044 */
-#ifdef VERSION_2001
-    nop
-    nop
-#endif
-    c.lt.s $f1, $f2
-    nop
-    .word 0x45010004 /* bc1t .L001A1638 */
-    nop
-    mtc1 $zero, $f21
-    .word 0x1000000B /* b .L001A1660 */
-    nop
-    c.le.s $f1, $f0
-    nop
-    .word 0x45000003 /* bc1f .L001A1650 */
-    nop
-    .word 0x10000005 /* b .L001A1660 */
-    nop
-    sub.s $f1, $f1, $f2
-    sub.s $f0, $f0, $f2
-    div.s $f0, $f1, $f0
-    mul.s $f21, $f0, $f21
-    lwc1 $f12, 0x1DC($s0)
-    jal shSinF
-    nop
-    mul.s $f1, $f21, $f0
-    lwc1 $f0, 0x1A0($s0)
-    add.s $f22, $f0, $f1
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x44($sp)
-    add.s $f12, $f1, $f0
-    jal shSinF
-    nop
-    mul.s $f0, $f20, $f0
-    add.s $f0, $f22, $f0
-    swc1 $f0, 0x0($s1)
-    lwc1 $f12, 0x1DC($s0)
-    jal shCosF
-    nop
-    mul.s $f1, $f21, $f0
-    lwc1 $f0, 0x1A8($s0)
-    add.s $f21, $f0, $f1
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x44($sp)
-    add.s $f12, $f1, $f0
-    jal shCosF
-    nop
-    mul.s $f0, $f20, $f0
-    add.s $f0, $f21, $f0
-    swc1 $f0, 0x8($s1)
-    lwc1 $f0, 0x1A4($s0)
-    swc1 $f0, 0x4($s1)
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lw $v0, -21968($at)
-    lwc1 $f1, 0x78($v0)
-    lwc1 $f0, 0x1B4($s0)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x1B4($s0)
-    paddub $a0, $s1, $zero
-    ori $at, $zero, 0xAA80
-    addu $a1, $s0, $at
-    paddub $a2, $s1, $zero
-    jal vcTransRotRoadArea
-    nop
-    paddub $a0, $s1, $zero
-    addiu $a1, $s1, 0x8
-    addiu $a2, $sp, 0x50
-    jal vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST
-    nop
-    paddub $a0, $s1, $zero
-    ori $at, $zero, 0xAAC0
-    addu $a1, $s0, $at
-    paddub $a2, $s1, $zero
-    jal vcRotTransRoadArea
-    nop
-    lq $ra, 0x30($sp)
-    lq $s1, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f22, 0x8($sp)
-    lwc1 $f21, 0x4($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x90
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+f32 shAngleRegulate(f32);
+f32 shSinF(f32);
+f32 shCosF(f32);
+f32 vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST(f32 *, f32 *, float *);
+f32 vcGetXZSumDistFromLimArea(f32 *, f32 *, f32, f32, f32, f32, f32, f32, s32);
+f32 vcTransRotRoadArea(float *, float *, float *);
+f32 vcRotTransRoadArea(float *, float *, float *);
+extern unsigned short D_010F6DD8;
+typedef struct { s8 p0[0x70]; f32 x70; f32 x74; f32 x78; f32 x7C; } S1;
+typedef struct { s8 p0[0x70]; float v70[4]; s8 p80[0x120]; float v1A0[3]; s8 p1AC[0x8]; f32 x1B4; s8 p1B8[0x24]; f32 x1DC; s8 p1E0[0x8]; s32 x1E8; f32 x1EC; f32 x1F0; f32 x1F4; s8 p1F8[0xA838]; S1 *xAA30; s8 pAA34[0x14]; f32 xAA48; f32 xAA4C; f32 xAA50; f32 xAA54; s8 pAA58[0x28]; float hAA80[16]; float hAAC0[16]; } Arg1;
+typedef struct { f32 x0; f32 x4; float v8[1]; } Arg0;
+void vcMakeIdealCamPosForFixAngCam(Arg0 *arg0, Arg1 *arg1) {
+    VuVec sp40;
+    float sp50[8] __attribute__((aligned(16)));
+    VuVec sp70;
+    f32 sp88;
+    f32 sp8C;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f2;
+    f32 var_f21;
+    f32 r;
+
+    if (D_010F6DD8 & 0x20) {
+        arg1->x1E8 = 0;
+        arg1->x1EC = 0.0f;
+        arg1->x1F0 = 0.0f;
+        arg1->x1F4 = 0.0f;
+    }
+    vuUnitW(sp40);
+    sp40[0] = arg1->xAA30->x70;
+    sp40[1] = shAngleRegulate(arg1->xAA30->x74 + arg1->x1EC);
+    sp50[0] = arg1->xAA48 + arg1->x1F0;
+    sp50[1] = arg1->xAA4C + arg1->x1F0;
+    sp50[2] = arg1->xAA50 + arg1->x1F4;
+    sp50[3] = arg1->xAA54 + arg1->x1F4;
+    vcTransRotRoadArea(sp70, arg1->hAA80, arg1->v1A0);
+    vcGetXZSumDistFromLimArea((f32 *)(&sp88), (f32 *)(&sp8C), sp70[0], sp70[2], arg1->xAA48, arg1->xAA4C, arg1->xAA50, arg1->xAA54, 0);
+    sp88 = fpAbs(sp88);
+    temp_f0 = fpAbs(sp8C);
+    sp8C = temp_f0;
+    temp_f20 = 1000.0f + (fpMax(sp88, temp_f0) / 2.0f);
+    temp_f1 = arg1->xAA30->x7C / 2000.0f;
+    var_f21 = 350.0f * temp_f1;
+    temp_f2 = 3500.0f * temp_f1;
+    temp_f0_2 = 750.0f * temp_f1;
+    temp_f1_2 = vuDistXZ(arg1->v1A0, arg1->v70);
+    if (!(temp_f1_2 < temp_f2)) {
+        var_f21 = 0.0f;
+    } else if (temp_f1_2 <= temp_f0_2) {
+        var_f21 = var_f21;
+    } else {
+        r = (temp_f1_2 - temp_f2) / (temp_f0_2 - temp_f2);
+        var_f21 = r * var_f21;
+    }
+    temp_f22 = arg1->v1A0[0] + (var_f21 * shSinF(arg1->x1DC));
+    arg0->x0 = temp_f22 + (temp_f20 * shSinF(3.1415927f + sp40[1]));
+    temp_f21 = arg1->v1A0[2] + (var_f21 * shCosF(arg1->x1DC));
+    arg0->v8[0] = temp_f21 + (temp_f20 * shCosF(3.1415927f + sp40[1]));
+    arg0->x4 = arg1->v1A0[1];
+    arg1->x1B4 += arg1->xAA30->x78;
+    vcTransRotRoadArea((float *)arg0, arg1->hAA80, (float *)arg0);
+    vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST((f32 *)(arg0), arg0->v8, sp50);
+    vcRotTransRoadArea((float *)arg0, arg1->hAAC0, (float *)arg0);
 }

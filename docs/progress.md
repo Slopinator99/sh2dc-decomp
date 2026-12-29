@@ -3377,6 +3377,15 @@ Later findings on the same work:
 - `if (f(x) != 0) { }` with an inline `f` leaves the test and an empty branch at the end of a function (`enARMAnimeExec`).
 - The quick per-function check ignores addresses, so two stores in the wrong order to neighbouring globals pass it. Only the
   full link proves a function.
+- `do { a; b; } while (0)` leaves a `nop` after the block. The 2001 enemy code sets its state this way in places where the
+  later versions do not.
+- `if (x != 0)` with a float `x` loads `x` before the zero; `x != 0.0f` loads the zero first.
+- `beq` over an empty branch in float code is a nested `? :` (`MIN`, `CLAMP`), not an `if`.
+- `u8 v; if (c) v = 1; else v = 2; f(v & 0xFF);` gives the 64-bit constants (`daddiu`) before `andi`.
+- An argument written as a real array member (`arg0->xC0`) is set up in order. The same address written as a cast plus an
+  offset is computed before the other arguments.
+- `lw`, `nop`, `mtc1`, `cvt.s.w` is an inline `asm` conversion; a plain `(f32)` cast of a field uses `lwc1`.
+- Tables that m2c types as `s32` but loads with `lwc1` hold floats: an extra `cvt.s.w` in the diff shows it.
 - Values computed before a complicated first argument (`&table[count]`) were in local variables of the loop body.
 
 ### Collision checks
