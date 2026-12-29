@@ -3386,6 +3386,18 @@ Later findings on the same work:
   offset is computed before the other arguments.
 - `lw`, `nop`, `mtc1`, `cvt.s.w` is an inline `asm` conversion; a plain `(f32)` cast of a field uses `lwc1`.
 - Tables that m2c types as `s32` but loads with `lwc1` hold floats: an extra `cvt.s.w` in the diff shows it.
+- Prototypes with mixed pointer types (`f(float *, void *, float *)`) change the order of the argument registers, because
+  an argument that needs a conversion is computed separately. Trying every mix solved 001134B0 and 00121CD0.
+- Copies of 16 or 32 bytes that load everything first are struct assignments; 0xB0 bytes become a loop.
+- `lb` at `sp + index + 0x80` is a small local table (`s8 v[12]`) filled by struct assignment from a constant.
+- `vuCopyMatrix` folds addresses into its offsets; `vuCopyMatrixTo` (source first, `noreorder`) keeps them as `addiu`.
+- `enSetPath` (001486C0) counts 60 ticks per second in NTSC and 50 in PAL.
+- The 2001 versions have two foot points and nine weapon points in the tables of 001134B0 and 00121CD0; the later
+  versions have four and eleven.
+- A float variable that is also passed as a first float argument (`f(d = p->x24, ...)`) lives in f12 everywhere, also where
+  it holds a distance. That explains `vuDistXZ` results in f12 (00159790, 00165CF0).
+- A source whose code differs per version only through a shared header still needs `#include "version.h"`: the version
+  builds use it to decide what to compile again. Without it the function is reported as "not linked".
 - Values computed before a complicated first argument (`&table[count]`) were in local variables of the loop body.
 
 ### Collision checks
