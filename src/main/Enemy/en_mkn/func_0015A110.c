@@ -1,161 +1,65 @@
+/* CFLAGS: -O2,p */
 /* enMKNCtrlAround (src/Enemy/en_mkn.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enCheckDamage(void);
-void func_00145A10(void);
-void enGetPlayerDirection(void);
-void enGetPlayerAngle(void);
-void enMoveAngle(void);
-void enSetPath(void);
-void func_0015B6E0(void);
-void enMKNAnimeSet(void);
-void enMKNAutoRecovery(void);
-void func_0015BDF0(void);
-void enMKNGetRotSpeed(void);
-void enMKNSoundLife(void);
-void shAngleRegulate(void);
-void shSinCosV_Scale(void);
-asm void enMKNCtrlAround(void) {
-    addiu $sp, $sp, -64
-    sq $ra, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s0, $a0, $zero
-    jal enCheckDamage
-    nop
-    .word 0x10400006 /* beqz $v0, .L0015A148 */
-    nop
-    addiu $v1, $zero, 0x9
-    sb $v1, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word 0x1000007C /* b .L0015A334 */
-    nop
-    lb $v0, 0x3($s0)
-    .word 0x1440000B /* bnez $v0, .L0015A17C */
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x1
-    jal enMKNAnimeSet
-    nop
-    paddub $a0, $s0, $zero
-    jal func_0015BDF0
-    nop
-    lb $v0, 0x3($s0)
-    addiu $v0, $v0, 0x1
-    sb $v0, 0x3($s0)
-    paddub $a0, $s0, $zero
-    jal enGetPlayerAngle
-    nop
-    mov.s $f20, $f0
-    paddub $a0, $s0, $zero
-    jal enGetPlayerDirection
-    nop
-    sub.s $f12, $f0, $f20
-    jal shAngleRegulate
-    nop
-    mtc1 $zero, $f1
-    nop
-    c.lt.s $f0, $f1
-    nop
-    .word 0x45000008 /* bc1f .L0015A1D8 */
-    nop
-    lui $v0, (0x40060A92 >> 16)
-    ori $v0, $v0, (0x40060A92 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f20, $f20, $f0
-    .word 0x10000006 /* b .L0015A1EC */
-    nop
-    lui $v0, (0x40060A92 >> 16)
-    ori $v0, $v0, (0x40060A92 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f20, $f20, $f0
-    lui $v0, (0x447A0000 >> 16)
-    mtc1 $v0, $f13
-    addiu $a0, $sp, 0x30
-    mov.s $f12, $f20
-    jal shSinCosV_Scale
-    nop
-    paddub $a0, $s0, $zero
-    jal func_00145A10
-    nop
-    addiu $a1, $sp, 0x30
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($a1)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a1)
-    lw $v0, 0x20($s0)
-    addiu $a2, $v0, 0x20
-    paddub $a0, $s0, $zero
-    jal enSetPath
-    nop
-    lwc1 $f1, 0x2C($s0)
-    abs.s $f1, $f1
-    lui $v0, (0x43FA0000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    c.lt.s $f1, $f0
-    nop
-    .word 0x45000004 /* bc1f .L0015A268 */
-    nop
-    addiu $v0, $zero, 0x6
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    jal enMKNGetRotSpeed
-    nop
-    addiu $a0, $s0, 0x24
-    mov.s $f12, $f0
-    jal enMoveAngle
-    nop
-    lwc1 $f0, 0x24($s0)
-    lw $v0, 0x20($s0)
-    swc1 $f0, 0x34($v0)
-    paddub $a0, $s0, $zero
-    jal enMKNAutoRecovery
-    nop
-    paddub $a0, $s0, $zero
-    jal func_0015B6E0
-    nop
-    addiu $v1, $zero, 0x3
-    .word 0x14430009 /* bne $v0, $v1, .L0015A2D0 */
-    nop
-    lbu $v1, 0xA($s0)
-    .word 0x10600006 /* beqz $v1, .L0015A2D0 */
-    nop
-    addiu $v0, $zero, 0x8
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word 0x10000017 /* b .L0015A328 */
-    nop
-    addiu $v1, $zero, 0x2
-    .word 0x14430006 /* bne $v0, $v1, .L0015A2F0 */
-    nop
-    addiu $v0, $zero, 0x6
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word 0x1000000F /* b .L0015A328 */
-    nop
-    .word 0x1440000D /* bnez $v0, .L0015A328 */
-    nop
-    lwc1 $f1, 0x9C($s0)
-    lui $v0, (0x455AC000 >> 16)
-    ori $v0, $v0, (0x455AC000 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-    .word 0x45010004 /* bc1t .L0015A328 */
-    nop
-    addiu $v0, $zero, 0x4
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    paddub $a0, $s0, $zero
-    jal enMKNSoundLife
-    nop
-    lq $ra, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x40
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef float f32;
+s32 enCheckDamage(void *);
+f32 * func_00145A10(void *);
+f32 enGetPlayerDirection(void *);
+float enGetPlayerAngle(void *);
+f32 enMoveAngle(f32 *, f32);
+s32 enSetPath(void *, f32 *, f32 *);
+s32 func_0015B6E0(void *);
+void enMKNAnimeSet(void *, s32);
+s32 enMKNAutoRecovery(void *);
+f32 func_0015BDF0(void *);
+float enMKNGetRotSpeed(void);
+void enMKNSoundLife(void *);
+f32 shAngleRegulate(f32);
+f32 shSinCosV_Scale(f32, f32, void *);
+typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
+typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 p4[0x6]; u8 xA; s8 pB[0x15]; S1 *x20; f32 x24; s8 p28[0x4]; f32 x2C; s8 p30[0x6C]; f32 x9C; } Arg0;
+void enMKNCtrlAround(Arg0 *arg0) {
+    VuVec sp30;
+    f32 temp_f20;
+    s32 temp_v0;
+
+    if (enCheckDamage(arg0) != 0) {
+        arg0->x2 = 9;
+        arg0->x3 = 0;
+        return;
+    }
+    if (arg0->x3 == 0) {
+        enMKNAnimeSet(arg0, 1);
+        func_0015BDF0(arg0);
+        arg0->x3 += 1;
+    }
+    temp_f20 = enGetPlayerAngle(arg0);
+    if (shAngleRegulate(enGetPlayerDirection(arg0) - temp_f20) < 0.0f) {
+        temp_f20 += 2.0943952f;
+    } else {
+        temp_f20 -= 2.0943952f;
+    }
+    shSinCosV_Scale(temp_f20, 1000.0f, sp30);
+    vuAdd(sp30, (s8 *)(func_00145A10(arg0)), sp30);
+    enSetPath(arg0, sp30, (f32 *)arg0->x20->x20);
+    if (fpAbs(arg0->x2C) < 500.0f) {
+        arg0->x2 = 6;
+        arg0->x3 = 0;
+    }
+    enMoveAngle((f32 *)&arg0->x24, enMKNGetRotSpeed());
+    arg0->x20->x34 = arg0->x24;
+    enMKNAutoRecovery(arg0);
+    temp_v0 = func_0015B6E0(arg0);
+    if ((temp_v0 == 3) && (arg0->xA != 0)) {
+        arg0->x2 = 8;
+        arg0->x3 = 0;
+    } else if (temp_v0 == 2) {
+        arg0->x2 = 6;
+        arg0->x3 = 0;
+    } else if ((temp_v0 == 0) && (arg0->x9C > 3500.0f)) {
+        arg0->x2 = 4;
+        arg0->x3 = 0;
+    }
+    enMKNSoundLife(arg0);
 }

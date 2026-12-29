@@ -3372,6 +3372,11 @@ Later findings on the same work:
   incoming argument register afterwards (`vuDistSq`) must not have it; the maximum and minimum helpers write into their first
   argument (`max.s a, a, b`) and have none either.
 - `__fixunssfsi` (`func_002C1CF0`) is a `(unsigned int)` cast.
+- Scalar helpers that load through a pointer (`vuLength`, `vuDistXZ`) do need `.set noreorder`: without it the compiler folds
+  the address into the loads.
+- `if (f(x) != 0) { }` with an inline `f` leaves the test and an empty branch at the end of a function (`enARMAnimeExec`).
+- The quick per-function check ignores addresses, so two stores in the wrong order to neighbouring globals pass it. Only the
+  full link proves a function.
 - Values computed before a complicated first argument (`&table[count]`) were in local variables of the loop body.
 
 ### Collision checks

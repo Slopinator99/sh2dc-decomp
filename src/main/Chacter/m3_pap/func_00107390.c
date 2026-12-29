@@ -1,146 +1,57 @@
-/* CFLAGS: -O0 */
-#include "version.h"
+/* CFLAGS: -O2,p */
 /* shGetEnemyPAPAttackPos (src/Chacter/m3_pap.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_002D19B0[];
-void func_002BDB88(void);
-asm void shGetEnemyPAPAttackPos(void) {
-    addiu $sp, $sp, -288
-    sq $ra, 0x40($sp)
-    sq $s3, 0x30($sp)
-    sq $s2, 0x20($sp)
-    sq $s1, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s3, $a1, $zero
-    paddub $s2, $a2, $zero
-    paddub $s1, $a3, $zero
-    la $v0, D_002D19B0
-    addiu $a1, $sp, 0x100
-    lq $v1, 0x0($v0)
-    lq $v0, 0x10($v0)
-    sq $v1, 0x0($a1)
-    sq $v0, 0x10($a1)
-    addiu $a3, $a0, 0x60
-    addiu $a2, $sp, 0x80
-    addiu $a1, $zero, 0x8
-    lw $v1, 0x0($a3)
-    lw $v0, 0x4($a3)
-    addiu $a3, $a3, 0x8
-    addiu $a1, $a1, -1
-    sw $v1, 0x0($a2)
-    sw $v0, 0x4($a2)
-    addiu $a2, $a2, 0x8
-    .word 0x1CA0FFF8 /* bgtz $a1, .L001073DC */
-    nop
-    lw $s0, 0xA0($a0)
-    addiu $a0, $zero, 0xE
-    paddub $v1, $zero, $zero
-    .word 0x10000004 /* b .L00107420 */
-    nop
-    lw $s0, 0x0($s0)
-    addiu $v1, $v1, 0x1
-    nop
-    slt $v0, $v1, $a0
-    nop
-    nop
-    .word 0x1440FFF9 /* bnez $v0, .L00107414 */
-    nop
-    addiu $a2, $s0, 0x10
-    addiu $a1, $sp, 0xC0
-    addiu $a0, $zero, 0x8
-    lw $v1, 0x0($a2)
-    lw $v0, 0x4($a2)
-    addiu $a2, $a2, 0x8
-    addiu $a0, $a0, -1
-    sw $v1, 0x0($a1)
-    sw $v0, 0x4($a1)
-    addiu $a1, $a1, 0x8
-    .word 0x1C80FFF8 /* bgtz $a0, .L00107440 */
-    nop
-    lwc1 $f0, 0x40($s0)
-    swc1 $f0, 0x50($sp)
-    lwc1 $f0, 0x44($s0)
-    swc1 $f0, 0x54($sp)
-    lwc1 $f0, 0x48($s0)
-    swc1 $f0, 0x58($sp)
-    lwc1 $f0, 0x4C($s0)
-    swc1 $f0, 0x5C($sp)
-    sw $zero, 0xF8($sp)
-    sw $zero, 0xF4($sp)
-    sw $zero, 0xF0($sp)
-    lui $v0, (0x3F800000 >> 16)
-    sw $v0, 0xFC($sp)
-    addiu $a1, $sp, 0x80
-    addiu $a0, $sp, 0x50
-    paddub $a2, $a0, $zero
-    jal func_002BDB88
-    nop
-    addiu $v0, $sp, 0x50
-    lq $t7, 0x0($v0)
-    sq $t7, 0x0($s3)
-    andi $v1, $s1, 0xFFFF
-    addiu $v0, $zero, V2001(0x3F, 0x39)
-    .word 0x14620008 /* bne $v1, $v0, .L001074E4 */
-    nop
-    addiu $a1, $sp, 0xC0
-    addiu $a0, $sp, 0x60
-    addiu $a2, $sp, 0x100
-    jal func_002BDB88
-    nop
-    .word 0x10000006 /* b .L001074F8 */
-    nop
-    addiu $a1, $sp, 0xC0
-    addiu $a0, $sp, 0x60
-    addiu $a2, $sp, 0x110
-    jal func_002BDB88
-    nop
-    lwc1 $f1, 0x40($s0)
-    lwc1 $f0, 0x60($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x60($sp)
-    lwc1 $f1, 0x44($s0)
-    lwc1 $f0, 0x64($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x64($sp)
-    lwc1 $f1, 0x48($s0)
-    lwc1 $f0, 0x68($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x68($sp)
-    lwc1 $f0, 0x4C($s0)
-    swc1 $f0, 0x6C($sp)
-    addiu $a1, $sp, 0x80
-    addiu $a0, $sp, 0x60
-    paddub $a2, $a0, $zero
-    jal func_002BDB88
-    nop
-    lwc1 $f1, 0x60($sp)
-    lwc1 $f0, 0x50($sp)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x70($sp)
-    lwc1 $f1, 0x64($sp)
-    lwc1 $f0, 0x54($sp)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x74($sp)
-    lwc1 $f1, 0x68($sp)
-    lwc1 $f0, 0x58($sp)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x78($sp)
-    sw $zero, 0x7C($sp)
-    addiu $v1, $sp, 0x70
-    lqc2 $vf4, 0x0($v1)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-    sqc2 $vf4, 0x0($s2)
-    lq $ra, 0x40($sp)
-    lq $s3, 0x30($sp)
-    lq $s2, 0x20($sp)
-    lq $s1, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x120
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+typedef int u128 __attribute__((mode(TI)));
+f32 func_002BDB88(float *, void *, float *);
+typedef int u128 __attribute__((mode(TI)));
+extern s32 D_002D19B0;
+typedef struct { s8 p0[0xA0]; s8 *xA0; } Arg0;
+typedef struct { VuVec v[2]; } Two;
+typedef struct { s8 *x0; s8 p4[0x3C]; f32 x40; f32 x44; f32 x48; f32 x4C; } S2;
+void shGetEnemyPAPAttackPos(Arg0 *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
+    VuVec sp50;
+    VuVec sp60;
+    VuVec sp70;
+    float sp80[16] __attribute__((aligned(16)));
+    float spC0[16] __attribute__((aligned(16)));
+    Two sp100;
+    s32 var_v1;
+    S2 *var_s0;
+    s32 n;
+
+    sp100 = *(Two *)&D_002D19B0;
+    mtxCopy(sp80, (s8 *)arg0 + 0x60);
+    var_s0 = (void *)(arg0->xA0);
+    n = 0xE;
+    for (var_v1 = 0; var_v1 < n; var_v1 += 1) {
+        var_s0 = (void *)(var_s0->x0);
+    }
+    mtxCopy(spC0, (s8 *)var_s0 + 0x10);
+    sp50[0] = var_s0->x40;
+    sp50[1] = var_s0->x44;
+    sp50[2] = var_s0->x48;
+    sp50[3] = var_s0->x4C;
+    spC0[14] = 0.0f;
+    spC0[13] = 0.0f;
+    spC0[12] = 0.0f;
+    spC0[15] = 1.0f;
+    func_002BDB88(sp50, sp80, sp50);
+    vuCopy(arg1, sp50);
+    if ((arg3 & 0xFFFF) == V2001(0x3F, 0x39)) {
+        func_002BDB88(sp60, spC0, sp100.v[0]);
+    } else {
+        func_002BDB88(sp60, spC0, sp100.v[1]);
+    }
+    sp60[0] += var_s0->x40;
+    sp60[1] += var_s0->x44;
+    sp60[2] += var_s0->x48;
+    sp60[3] = var_s0->x4C;
+    func_002BDB88(sp60, sp80, sp60);
+    sp70[0] = sp60[0] - sp50[0];
+    sp70[1] = sp60[1] - sp50[1];
+    sp70[2] = sp60[2] - sp50[2];
+    sp70[3] = 0.0f;
+    vuNormalize(arg2, sp70);
 }

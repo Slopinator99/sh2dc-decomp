@@ -1,220 +1,99 @@
+/* CFLAGS: -O2,p */
 /* enBOSCtrlAttack (src/Enemy/en_bos.c, beta debug symbols, align) */
 #include "version.h"
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enBOSResetSpeed(void);
-void enBOSCheckDamage(void);
-void func_00143BA0(void);
-void enResetDamage(void);
-void enAttackStart(void);
-void enAttackCheck(void);
-void enAttackCheckHug(void);
-void enCheckHuggedPlayer(void);
-void func_00145A10(void);
-void enGetPlayerAngle(void);
-void enCheckDeadPlayer(void);
-void enFlagSetCritical(void);
-void enFlagResetCritical(void);
-void shSinCosV_Scale(void);
-asm void enBOSCtrlAttack(void) {
-    addiu $sp, $sp, -48
-    sq $ra, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    lw $v1, 0x20($a0)
-    lwc1 $f1, 0x138($v1)
-    mtc1 $zero, $f0
-    nop
-    c.eq.s $f1, $f0
-    nop
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef float f32;
+void enBOSResetSpeed(void *);
+s32 enBOSCheckDamage(void *);
+void func_00143BA0(void *, s32);
+void enResetDamage(void *);
+void enAttackStart(void *);
+void enAttackCheck(void *, u8);
+void enAttackCheckHug(void *, s32);
+s32 enCheckHuggedPlayer(void);
+f32 * func_00145A10(void *);
+float enGetPlayerAngle(void *);
+s32 enCheckDeadPlayer(void);
+void enFlagSetCritical(void *);
+void enFlagResetCritical(void *);
+void shSinCosV_Scale(f32 *, f32, f32);
+typedef struct { s8 p0[0x20]; s8 x20[0x118]; f32 x138; } S1;
+typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 p4[0xC]; s32 x10; s32 x14; s8 p18[0x8]; S1 *x20; s8 p24[0x1C]; s8 x40[0x4]; s32 x44; s8 p48[0x4]; s32 x4C; s8 p50[0x9C]; s32 xEC; } Arg0;
+void enBOSCtrlAttack(Arg0 *arg0) {
+    VuVec sp20;
+    s32 temp_v0;
+    s8 temp_a0;
+
+    if (arg0->x20->x138) {
+        if (enCheckHuggedPlayer() != 0) {
+            enResetDamage(arg0);
+        } else {
+            temp_v0 = enBOSCheckDamage(arg0);
+            switch (temp_v0) {
+            case 1:
+                arg0->x2 = 1;
+                arg0->x3 = 0;
 #ifndef VERSION_2001
-    .word 0x4501001B /* bc1t .L00142DA8 */
-#else
-    .word 0x45010019 /* bc1t 0x90 */
+                return;
 #endif
-    nop
-    jal enCheckHuggedPlayer
-    nop
-    .word 0x10400006 /* beqz $v0, .L00142D64 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enResetDamage
-    nop
-    .word V2001(0x10000012, 0x10000010) /* b .L00142DA8 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enBOSCheckDamage
-    nop
-    addiu $v1, $zero, 0x2
-    .word V2001(0x1043000A, 0x10430008) /* beq $v0, $v1, .L00142DA0 */
-    nop
-    addiu $v1, $zero, 0x1
-    .word 0x10430003 /* beq $v0, $v1, .L00142D90 */
-    nop
-    .word V2001(0x10000007, 0x10000005) /* b .L00142DA8 */
-    nop
-    sb $v1, 0x2($s0)
-    sb $zero, 0x3($s0)
-#ifndef VERSION_2001
-    .word 0x1000009B /* b .L00143008 */
-    nop
-#endif
-    .word 0x10000099 /* b .L00143008 */
-    nop
-    lb $a0, 0x3($s0)
-    addiu $a2, $zero, 0x4
-    .word 0x10860083 /* beq $a0, $a2, .L00142FC0 */
-    nop
-    addiu $v1, $zero, 0x3
-    .word 0x1083006B /* beq $a0, $v1, .L00142F6C */
-    nop
-    addiu $a1, $zero, 0x2
-    .word 0x10850056 /* beq $a0, $a1, .L00142F24 */
-    nop
-    addiu $v1, $zero, 0x1
-    .word 0x10830018 /* beq $a0, $v1, .L00142E38 */
-    nop
-    .word 0x10800003 /* beqz $a0, .L00142DEC */
-    nop
-    .word 0x10000088 /* b .L00143008 */
-    nop
-    paddub $a0, $s0, $zero
-    jal func_00143BA0
-    nop
-    paddub $a0, $s0, $zero
-    jal enAttackStart
-    nop
-    lw $v0, 0x10($s0)
-    ori $v0, $v0, 0x8000
-    sw $v0, 0x10($s0)
-    paddub $a0, $s0, $zero
-    jal enFlagSetCritical
-    nop
-    addiu $v1, $zero, 0x2
-    sw $v1, 0xEC($s0)
-    lb $v1, 0x3($s0)
-    addiu $v1, $v1, 0x1
-    sb $v1, 0x3($s0)
-    .word 0x10000075 /* b .L00143008 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enGetPlayerAngle
-    nop
-    lui $v0, (0x44098000 >> 16)
-    ori $v0, $v0, (0x44098000 & 0xFFFF)
-    mtc1 $v0, $f13
-    addiu $a0, $sp, 0x20
-    mov.s $f12, $f0
-    jal shSinCosV_Scale
-    nop
-    paddub $a0, $s0, $zero
-    jal func_00145A10
-    nop
-    addiu $v1, $sp, 0x20
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v1)
-    lw $v0, 0x20($s0)
-    addiu $a0, $v0, 0x20
-    addiu $v0, $s0, 0x40
-    lqc2 $vf4, 0x0($v1)
-    lqc2 $vf5, 0x0($a0)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v0)
-    sw $zero, 0x4C($s0)
-    sw $zero, 0x44($s0)
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, V2001(0x41, 0x3B)
-    jal enAttackCheck
-    nop
-    lw $a0, 0x14($s0)
-    addiu $v1, $zero, -1
-    .word 0x14830052 /* bne $a0, $v1, .L00143008 */
-    nop
-    lw $v0, 0x10($s0)
-    andi $v0, $v0, 0x4
-    .word 0x10400009 /* beqz $v0, .L00142EF4 */
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x6
-    jal func_00143BA0
-    nop
-    addiu $v1, $zero, 0x4
-    sb $v1, 0x3($s0)
-    .word 0x10000046 /* b .L00143008 */
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x3
-    jal func_00143BA0
-    nop
-    paddub $a0, $s0, $zero
-    jal enAttackStart
-    nop
-    lb $v1, 0x3($s0)
-    addiu $v1, $v1, 0x1
-    sb $v1, 0x3($s0)
-    .word 0x1000003A /* b .L00143008 */
-    nop
-    lw $a0, 0x14($s0)
-    addiu $v1, $zero, -1
-    .word 0x14830036 /* bne $a0, $v1, .L00143008 */
-    nop
-    paddub $a0, $s0, $zero
-    paddub $a1, $a2, $zero
-    jal func_00143BA0
-    nop
-    lw $a0, 0x10($s0)
-    lui $v1, (0xFFFF7FFF >> 16)
-    ori $v1, $v1, (0xFFFF7FFF & 0xFFFF)
-    and $v1, $a0, $v1
-    sw $v1, 0x10($s0)
-    lb $v1, 0x3($s0)
-    addiu $v1, $v1, 0x1
-    sb $v1, 0x3($s0)
-    .word 0x10000028 /* b .L00143008 */
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, V2001(0x42, 0x3C)
-    jal enAttackCheckHug
-    nop
-    jal enCheckHuggedPlayer
-    nop
-    .word 0x10400005 /* beqz $v0, .L00142F9C */
-    nop
-    jal enCheckDeadPlayer
-    nop
-    .word 0x1040001C /* beqz $v0, .L00143008 */
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x5
-    jal func_00143BA0
-    nop
-    lb $v1, 0x3($s0)
-    addiu $v1, $v1, 0x1
-    sb $v1, 0x3($s0)
-    .word 0x10000013 /* b .L00143008 */
-    nop
-    lw $a0, 0x14($s0)
-    addiu $v1, $zero, -1
-    .word 0x1483000F /* bne $a0, $v1, .L00143008 */
-    nop
-    addiu $v0, $zero, 0x1
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    lw $v1, 0x10($s0)
-    lui $v0, (0xFFFF7FFF >> 16)
-    ori $v0, $v0, (0xFFFF7FFF & 0xFFFF)
-    and $v0, $v1, $v0
-    sw $v0, 0x10($s0)
-    paddub $a0, $s0, $zero
-    jal enFlagResetCritical
-    nop
-    paddub $a0, $s0, $zero
-    jal enBOSResetSpeed
-    nop
-    lq $ra, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x30
-    jr $ra
-    nop
+            case 2:
+                return;
+            }
+        }
+    }
+    temp_a0 = arg0->x3;
+    switch (temp_a0) {
+    case 0:
+        func_00143BA0(arg0, 2);
+        enAttackStart(arg0);
+        arg0->x10 |= 0x8000;
+        enFlagSetCritical(arg0);
+        arg0->xEC = 2;
+        arg0->x3 += 1;
+        return;
+    case 1:
+        shSinCosV_Scale(sp20, enGetPlayerAngle(arg0), 550.0f);
+        vuAdd(sp20, (s8 *)(func_00145A10(arg0)), sp20);
+        vuSub((s8 *)arg0->x40, sp20, (s8 *)arg0->x20->x20);
+        arg0->x4C = 0;
+        arg0->x44 = 0;
+        enAttackCheck(arg0, V2001(0x41, 0x3B));
+        if (arg0->x14 == -1) {
+            if (arg0->x10 & 4) {
+                func_00143BA0(arg0, 6);
+                arg0->x3 = 4;
+                return;
+            }
+            func_00143BA0(arg0, 3);
+            enAttackStart(arg0);
+            arg0->x3 += 1;
+            return;
+        }
+        break;
+    case 2:
+        if (arg0->x14 == -1) {
+            func_00143BA0(arg0, 4);
+            arg0->x10 &= 0xFFFF7FFF;
+            arg0->x3 += 1;
+            return;
+        }
+        break;
+    case 3:
+        enAttackCheckHug(arg0, V2001(0x42, 0x3C));
+        if ((enCheckHuggedPlayer() == 0) || (enCheckDeadPlayer() != 0)) {
+            func_00143BA0(arg0, 5);
+            arg0->x3 += 1;
+            return;
+        }
+        break;
+    case 4:
+        if (arg0->x14 == -1) {
+            arg0->x2 = 1;
+            arg0->x3 = 0;
+            arg0->x10 &= 0xFFFF7FFF;
+            enFlagResetCritical(arg0);
+            enBOSResetSpeed(arg0);
+        }
+        break;
+    }
 }

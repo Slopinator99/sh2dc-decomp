@@ -1,103 +1,44 @@
+/* CFLAGS: -O2,p */
 /* enARMAnimeExec (src/Enemy/en_arm.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enCheckFloor(void);
-void enAnimeExec(void);
-void enSoundCall(void);
-void enARMGetHandPos(void);
-asm void enARMAnimeExec(void) {
-    addiu $sp, $sp, -48
-    sq $ra, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    .word 0x3C020037 /* lui $v0, %hi(EnARMAnime) */
-    .word 0x24456EA0 /* addiu $a1, $v0, %lo(EnARMAnime) */
-    addiu $a2, $zero, 0x1483
-    jal enAnimeExec
-    nop
-    lb $a0, 0x9($s0)
-    slti $v1, $a0, 0x2
-    .word 0x14600046 /* bnez $v1, .L00223CD8 */
-    nop
-    slti $at, $a0, 0x6
-    .word 0x10200043 /* beqz $at, .L00223CD8 */
-    nop
-    lw $v1, 0x18($s0)
-    .word 0x14600040 /* bnez $v1, .L00223CD8 */
-    nop
-    lw $a0, 0x14($s0)
-    addiu $v1, $zero, -1
-    .word 0x1483003C /* bne $a0, $v1, .L00223CD8 */
-    nop
-    addiu $v1, $zero, 0x1
-    sw $v1, 0x18($s0)
-    lwc1 $f1, 0x9C($s0)
-    lui $v1, (0x459C4000 >> 16)
-    ori $v1, $v1, (0x459C4000 & 0xFFFF)
-    mtc1 $v1, $f0
-    nop
-    c.lt.s $f1, $f0
-    nop
-    .word 0x45010009 /* bc1t .L00223C38 */
-    nop
-    lb $v1, 0xEA($s0)
-    addiu $v1, $v1, 0x1
-    sb $v1, 0xEA($s0)
-    dsll32 $v1, $v1, 24
-    dsra32 $v1, $v1, 24
-    slti $v1, $v1, 0x4
-    .word 0x14600029 /* bnez $v1, .L00223CD8 */
-    nop
-    sb $zero, 0xEA($s0)
-    lb $v0, 0xE8($s0)
-    xori $a2, $v0, 0x1
-    addiu $a0, $sp, 0x20
-    paddub $a1, $s0, $zero
-    jal enARMGetHandPos
-    nop
-    lw $v0, 0x20($s0)
-    addiu $v0, $v0, 0x20
-    addiu $a0, $sp, 0x20
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($a0)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a0)
-    lw $v0, 0x20($s0)
-    lwc1 $f0, 0x24($v0)
-    swc1 $f0, 0x24($sp)
-    jal enCheckFloor
-    nop
-    addiu $v1, $zero, 0x2
-    .word 0x10430003 /* beq $v0, $v1, .L00223C98 */
-    nop
-    .word 0x1000000A /* b .L00223CBC */
-    nop
-    lui $v0, (0x3F4CCCCD >> 16)
-    ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    mtc1 $v0, $f12
-    addiu $a0, $zero, 0x2FDA
-    addiu $a1, $sp, 0x20
-    jal enSoundCall
-    nop
-    .word 0x10000008 /* b .L00223CD8 */
-    nop
-    lui $v0, (0x3F4CCCCD >> 16)
-    ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    mtc1 $v0, $f12
-    addiu $a0, $zero, 0x2FDB
-    addiu $a1, $sp, 0x20
-    jal enSoundCall
-    nop
-    lw $a0, 0x14($s0)
-    addiu $v1, $zero, -1
-    .word 0x10830005 /* beq $a0, $v1, .L00223CF8 */
-    nop
-    lw $v1, 0x10($s0)
-    andi $v1, $v1, 0x1
-    .word 0x10600001 /* beqz $v1, .L00223CF8 */
-    nop
-    lq $ra, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x30
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+s32 enCheckFloor(f32 *);
+void enAnimeExec(void *, void *, s32);
+void enSoundCall(s32, f32, float *);
+f32 enARMGetHandPos(float *, void *, int);
+extern s8 EnARMAnime;
+typedef struct { s8 p0[0x20]; s8 x20[0x4]; f32 x24; } S1;
+typedef struct { s8 p0[0x9]; s8 x9; s8 pA[0x6]; s32 x10; s32 x14; s32 x18; s8 p1C[0x4]; S1 *x20; s8 p24[0x78]; f32 x9C; s8 pA0[0x48]; s8 xE8; s8 pE9[0x1]; s8 xEA; } Arg0;
+static inline void none(Arg0 *p) {
+}
+static inline s32 one(Arg0 *p) {
+    if ((p->x14 != -1) && (p->x10 & 1)) {
+        return 1;
+    }
+    return 0;
+}
+void enARMAnimeExec(Arg0 *arg0) {
+    VuVec sp20;
+
+    enAnimeExec(arg0, (s8 *)(&EnARMAnime), 0x1483);
+    if ((arg0->x9 >= 2) && (arg0->x9 < 6) && (arg0->x18 == 0) && (arg0->x14 == -1)) {
+        arg0->x18 = 1;
+        if ((arg0->x9C < 5000.0f) || (++arg0->xEA >= 4)) {
+            arg0->xEA = 0;
+            enARMGetHandPos(sp20, arg0, arg0->xE8 ^ 1);
+            vuAdd(sp20, arg0->x20->x20, sp20);
+            sp20[1] = arg0->x20->x24;
+            switch (enCheckFloor(sp20)) {
+            case 2:
+                enSoundCall(0x2FDA, 0.8f, sp20);
+                break;
+            default:
+                enSoundCall(0x2FDB, 0.8f, sp20);
+                break;
+            }
+        }
+    }
+    if (one(arg0) != 0) {
+    }
 }

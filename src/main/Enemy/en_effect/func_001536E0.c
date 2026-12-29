@@ -1,274 +1,79 @@
+/* CFLAGS: -O2,p */
 /* enEfctMovePoisonFog (src/Enemy/en_effect.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enCalcTimer(void);
-void shTSKDelTask(void);
-void shGetDF(void);
-void shGetDT(void);
-void func_002C1C60(void);
-asm void enEfctMovePoisonFog(void) {
-    addiu $sp, $sp, -96
-    sq $ra, 0x40($sp)
-    sq $s2, 0x30($sp)
-    sq $s1, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s0, $a0, $zero
-    lw $a0, 0x14($a0)
-    addiu $v1, $zero, 0x2
-    .word 0x10830096 /* beq $a0, $v1, .L00153960 */
-    nop
-    addiu $v1, $zero, 0x1
-    .word 0x10830044 /* beq $a0, $v1, .L00153824 */
-    nop
-    .word 0x10800003 /* beqz $a0, .L00153728 */
-    nop
-    .word 0x100000F0 /* b .L00153AE4 */
-    nop
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f1, $f0
-    lwc1 $f0, 0x18($s0)
-    cvt.s.w $f0, $f0
-    div.s $f20, $f0, $f1
-    nop
-    nop
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f2, $f0
-    lui $v0, (0x3E4CCCCD >> 16)
-    ori $v0, $v0, (0x3E4CCCCD & 0xFFFF)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x4C($s0)
-    mul.s $f0, $f1, $f0
-    div.s $f0, $f0, $f2
-    addiu $v1, $sp, 0x50
-    addiu $v0, $s0, 0x30
-    mfc1 $t7, $f0
-    lqc2 $vf4, 0x0($v0)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyzw $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($v1)
-    addiu $v0, $s0, 0x20
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vadd.xyz $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v0)
-    lui $v0, (0x42000000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f12, $f0, $f20
-    jal func_002C1C60
-    nop
-    sw $v0, 0x44($s0)
-    lui $v0, (0x3F000000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f20
-    swc1 $f0, 0x48($s0)
-    jal shGetDF
-    nop
-    lw $v1, 0x18($s0)
-    addu $s1, $v1, $v0
-    sw $s1, 0x18($s0)
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    slt $v1, $s1, $v0
-    .word 0x146000B6 /* bnez $v1, .L00153AE4 */
-    nop
-    lw $v1, 0x14($s0)
-    addiu $v1, $v1, 0x1
-    sw $v1, 0x14($s0)
-    .word 0x100000B1 /* b .L00153AE4 */
-    nop
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    lw $v1, 0x18($s0)
-    subu $v0, $v1, $v0
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f20, $f0
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f0, $f0
-    div.s $f20, $f20, $f0
-    nop
-    nop
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f2, $f0
-    lui $v0, (0x3E800000 >> 16)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x4C($s0)
-    mul.s $f0, $f1, $f0
-    div.s $f0, $f0, $f2
-    addiu $v1, $sp, 0x50
-    addiu $v0, $s0, 0x30
-    mfc1 $t7, $f0
-    lqc2 $vf4, 0x0($v0)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyzw $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($v1)
-    jal shGetDT
-    nop
-    lui $v0, (0x42C80000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x54($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x54($sp)
-    addiu $v1, $s0, 0x20
-    addiu $v0, $sp, 0x50
-    lqc2 $vf4, 0x0($v1)
-    lqc2 $vf5, 0x0($v0)
-    vadd.xyz $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v1)
-    addiu $v0, $zero, 0x20
-    sw $v0, 0x44($s0)
-    lui $v0, (0x3F000000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f0, $f1, $f20
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x48($s0)
-    jal shGetDF
-    nop
-    lw $v1, 0x18($s0)
-    addu $s2, $v1, $v0
-    sw $s2, 0x18($s0)
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    paddub $s1, $v0, $zero
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    addu $v1, $s1, $v0
-    slt $v1, $s2, $v1
-    .word 0x14600067 /* bnez $v1, .L00153AE4 */
-    nop
-    lw $v1, 0x14($s0)
-    addiu $v1, $v1, 0x1
-    sw $v1, 0x14($s0)
-    .word 0x10000062 /* b .L00153AE4 */
-    nop
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    lw $v1, 0x18($s0)
-    subu $s1, $v1, $v0
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    subu $v0, $s1, $v0
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f20, $f0
-    addiu $a0, $zero, 0xA
-    jal enCalcTimer
-    nop
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f0, $f0
-    div.s $f20, $f20, $f0
-    nop
-    nop
-    addiu $a0, $zero, 0xA
-    jal enCalcTimer
-    nop
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f2, $f0
-    lui $v0, (0x3E99999A >> 16)
-    ori $v0, $v0, (0x3E99999A & 0xFFFF)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x4C($s0)
-    mul.s $f0, $f1, $f0
-    div.s $f0, $f0, $f2
-    addiu $v1, $sp, 0x50
-    addiu $v0, $s0, 0x30
-    mfc1 $t7, $f0
-    lqc2 $vf4, 0x0($v0)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyzw $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($v1)
-    jal shGetDT
-    nop
-    lui $v0, (0x42C80000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x54($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x54($sp)
-    addiu $v1, $s0, 0x20
-    addiu $v0, $sp, 0x50
-    lqc2 $vf4, 0x0($v1)
-    lqc2 $vf5, 0x0($v0)
-    vadd.xyz $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v1)
-    lui $v0, (0x42000000 >> 16)
-    mtc1 $v0, $f1
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f0, $f0, $f20
-    mul.s $f12, $f1, $f0
-    jal func_002C1C60
-    nop
-    sw $v0, 0x44($s0)
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f1
-    lui $v0, (0x3E4CCCCD >> 16)
-    ori $v0, $v0, (0x3E4CCCCD & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f20
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x48($s0)
-    jal shGetDF
-    nop
-    lw $v1, 0x18($s0)
-    addu $s2, $v1, $v0
-    sw $s2, 0x18($s0)
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    paddub $s1, $v0, $zero
-    addiu $a0, $zero, 0x6
-    jal enCalcTimer
-    nop
-    addu $s1, $s1, $v0
-    addiu $a0, $zero, 0xA
-    jal enCalcTimer
-    nop
-    addu $v1, $v0, $s1
-    slt $v1, $s2, $v1
-    .word 0x14600004 /* bnez $v1, .L00153AE4 */
-    nop
-    paddub $a0, $s0, $zero
-    jal shTSKDelTask
-    nop
-    lq $ra, 0x40($sp)
-    lq $s2, 0x30($sp)
-    lq $s1, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x60
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+int enCalcTimer(int);
+void shTSKDelTask(void *);
+int shGetDF(void);
+f32 shGetDT(void);
+s32 func_002C1C60(f32);
+typedef struct { s8 p0[0x14]; s32 x14; s32 x18; s8 p1C[0x4]; s8 x20[0x10]; s8 x30[0x14]; s32 x44; f32 x48; f32 x4C; } Arg0;
+void enEfctMovePoisonFog(Arg0 *arg0) {
+    VuVec sp50;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f20_3;
+    f32 temp_f20_4;
+    f32 temp_f20_5;
+    s32 temp_a0;
+    s32 temp_s1;
+    s32 temp_s1_2;
+    s32 temp_s1_3;
+    s32 temp_s1_4;
+    s32 temp_s1_5;
+    s32 temp_s2;
+    s32 temp_s2_2;
+    s8 *temp_v0;
+    s8 *temp_v1;
+    s8 *temp_v1_2;
+
+    temp_a0 = arg0->x14;
+    switch (temp_a0) {
+    case 0:
+        temp_f20 = (f32) arg0->x18 / (f32) enCalcTimer(6);
+        vuScale(sp50, (s8 *)arg0->x30, (0.2f * arg0->x4C) / (f32) enCalcTimer(6));
+        temp_v0 = (s8 *)arg0->x20;
+        vuAddXYZ(temp_v0, temp_v0, sp50);
+        arg0->x44 = func_002C1C60(32.0f * temp_f20);
+        arg0->x48 = 0.5f * temp_f20;
+        temp_s1 = arg0->x18 + shGetDF();
+        arg0->x18 = temp_s1;
+        if (temp_s1 >= enCalcTimer(6)) {
+            arg0->x14 += 1;
+        }
+        break;
+    case 1:
+        temp_f20_2 = (f32) (arg0->x18 - enCalcTimer(6));
+        temp_f20_3 = temp_f20_2 / (f32) enCalcTimer(6);
+        vuScale(sp50, (s8 *)arg0->x30, (0.25f * arg0->x4C) / (f32) enCalcTimer(6));
+        sp50[1] += 100.0f * shGetDT();
+        temp_v1 = (s8 *)arg0->x20;
+        vuAddXYZ(temp_v1, temp_v1, sp50);
+        arg0->x44 = 0x20;
+        arg0->x48 = 0.5f + (0.5f * temp_f20_3);
+        temp_s2 = arg0->x18 + shGetDF();
+        arg0->x18 = temp_s2;
+        temp_s1_2 = enCalcTimer(6);
+        if (temp_s2 >= (temp_s1_2 + enCalcTimer(6))) {
+            arg0->x14 += 1;
+        }
+        break;
+    case 2:
+        temp_s1_3 = arg0->x18 - enCalcTimer(6);
+        temp_f20_4 = (f32) (temp_s1_3 - enCalcTimer(6));
+        temp_f20_5 = temp_f20_4 / (f32) enCalcTimer(0xA);
+        vuScale(sp50, (s8 *)arg0->x30, (0.3f * arg0->x4C) / (f32) enCalcTimer(0xA));
+        sp50[1] += 100.0f * shGetDT();
+        temp_v1_2 = (s8 *)arg0->x20;
+        vuAddXYZ(temp_v1_2, temp_v1_2, sp50);
+        arg0->x44 = func_002C1C60(32.0f * (1.0f - temp_f20_5));
+        arg0->x48 = 1.0f + (0.2f * temp_f20_5);
+        temp_s2_2 = arg0->x18 + shGetDF();
+        arg0->x18 = temp_s2_2;
+        if (temp_s2_2 >= enCalcTimer(6) + enCalcTimer(6) + enCalcTimer(0xA)) {
+            shTSKDelTask(arg0);
+        }
+        break;
+    }
 }

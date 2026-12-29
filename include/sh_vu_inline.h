@@ -40,11 +40,9 @@ static inline void vuCopyPoint(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
     asm {
-        ASM_NOREORDER
         lqc2 vf4, 0(s)
         vmove.w vf4, vf0
         sqc2 vf4, 0(d)
-        ASM_REORDER
     }
 }
 /* matrix d = matrix s */
@@ -52,7 +50,6 @@ static inline void vuCopyMatrix(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
     asm {
-        ASM_NOREORDER
         lq t6, 0(s)
         lq t7, 0x10(s)
         sq t6, 0(d)
@@ -61,7 +58,6 @@ static inline void vuCopyMatrix(void *d_, void *s_) {
         lq t7, 0x30(s)
         sq t6, 0x20(d)
         sq t7, 0x30(d)
-        ASM_REORDER
     }
 }
 /* d = 0 */
@@ -75,12 +71,10 @@ static inline void vuAdd(void *d_, void *a_, void *b_) {
     register void *a = a_;
     register void *b = b_;
     asm {
-        ASM_NOREORDER
         lqc2 vf4, 0(a)
         lqc2 vf5, 0(b)
         vadd.xyzw vf4, vf4, vf5
         sqc2 vf4, 0(d)
-        ASM_REORDER
     }
 }
 /* d = a + b, w from a */
@@ -89,12 +83,10 @@ static inline void vuAddXYZ(void *d_, void *a_, void *b_) {
     register void *a = a_;
     register void *b = b_;
     asm {
-        ASM_NOREORDER
         lqc2 vf4, 0(a)
         lqc2 vf5, 0(b)
         vadd.xyz vf4, vf4, vf5
         sqc2 vf4, 0(d)
-        ASM_REORDER
     }
 }
 /* d = a - b */
@@ -103,12 +95,10 @@ static inline void vuSub(void *d_, void *a_, void *b_) {
     register void *a = a_;
     register void *b = b_;
     asm {
-        ASM_NOREORDER
         lqc2 vf4, 0(a)
         lqc2 vf5, 0(b)
         vsub.xyzw vf4, vf4, vf5
         sqc2 vf4, 0(d)
-        ASM_REORDER
     }
 }
 /* d = a - b, w from a */
@@ -148,7 +138,6 @@ static inline void vuNormalize(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
     asm {
-        ASM_NOREORDER
         lqc2 vf4, 0(s)
         vmul.xyz vf5, vf4, vf4
         vaddy.x vf5, vf5, vf5y
@@ -157,7 +146,6 @@ static inline void vuNormalize(void *d_, void *s_) {
         vwaitq
         vmulq.xyz vf4, vf4, Q
         sqc2 vf4, 0(d)
-        ASM_REORDER
     }
 }
 /* m = identity */
@@ -183,7 +171,6 @@ static inline float vuInnerProduct(float *a_, float *b_) {
     register float *b = b_;
     register float r;
     asm {
-        ASM_NOREORDER
         lwc1 r, 0(a)
         lwc1 f8, 0(b)
         lwc1 f9, 4(a)
@@ -193,7 +180,6 @@ static inline float vuInnerProduct(float *a_, float *b_) {
         lwc1 f8, 8(b)
         madda.s f9, f10
         madd.s r, r, f8
-        ASM_REORDER
     }
     return r;
 }
@@ -218,13 +204,11 @@ static inline void vuScaleXYZ(void *d_, void *s_, float k_) {
     register void *s = s_;
     register float k = k_;
     asm {
-        ASM_NOREORDER
         mfc1 t7, k
         lqc2 vf4, 0(s)
         qmtc2.ni t7, vf5
         vmulx.xyz vf4, vf4, vf5x
         sqc2 vf4, 0(d)
-        ASM_REORDER
     }
 }
 /* d = m * v */
@@ -233,7 +217,6 @@ static inline void vuApplyMatrix(void *d_, void *m_, void *v_) {
     register void *m = m_;
     register void *v = v_;
     asm {
-        ASM_NOREORDER
         lqc2 vf4, 0(v)
         lqc2 vf5, 0(m)
         lqc2 vf6, 0x10(m)
@@ -244,7 +227,6 @@ static inline void vuApplyMatrix(void *d_, void *m_, void *v_) {
         vmaddaz.xyzw ACC, vf5, vf4z
         vmaddw.xyzw vf4, vf6, vf4w
         sqc2 vf4, 0(d)
-        ASM_REORDER
     }
 }
 /* d = m * v divided by its w; returns 1 / w */
@@ -313,7 +295,6 @@ static inline void vuTransMatrix(void *d_, void *s_, void *v_) {
     register void *s = s_;
     register void *v = v_;
     asm {
-        ASM_NOREORDER
         lqc2 vf5, 0(v)
         lqc2 vf4, 0x30(s)
         lq t7, 0(s)
@@ -324,16 +305,13 @@ static inline void vuTransMatrix(void *d_, void *s_, void *v_) {
         lq t7, 0x20(s)
         sq t7, 0x20(d)
         sqc2 vf4, 0x30(d)
-        ASM_REORDER
     }
 }
 /* d = (0, 0, 0, 1) */
 static inline void vuUnitW(void *d_) {
     register void *d = d_;
     asm {
-        ASM_NOREORDER
         sqc2 vf0, 0(d)
-        ASM_REORDER
     }
 }
 /* d = a x b, w = 0 */
@@ -412,9 +390,7 @@ static inline int mmiMaxW(int a_, int b_) {
     register int b = b_;
     register int r;
     asm {
-        ASM_NOREORDER
         pmaxw r, a, b
-        ASM_REORDER
     }
     return r;
 }
@@ -510,12 +486,10 @@ static inline void vuCopyXYZ(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
     asm {
-        ASM_NOREORDER
         lq t7, 0(s)
         sd t7, 0(d)
         pcpyud t7, t7, zero
         sw t7, 8(d)
-        ASM_REORDER
     }
 }
 /* |x| */

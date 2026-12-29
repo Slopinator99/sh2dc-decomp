@@ -1,346 +1,91 @@
-/* CFLAGS: -O0 */
-#include "version.h"
+/* CFLAGS: -O2,p */
 /* shGetEnemySCUAttackPos (src/Chacter/m3_scu.c, beta debug symbols, fill) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_002D24B0[];
-void shSinF(void);
-void shCosF(void);
-void func_002BDB88(void);
-asm void shGetEnemySCUAttackPos(void) {
-    addiu $sp, $sp, -256
-    sq $ra, 0x30($sp)
-    sq $s2, 0x20($sp)
-    sq $s1, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    paddub $s2, $a1, $zero
-    paddub $s1, $a2, $zero
-    la $v1, D_002D24B0
-    addiu $a0, $sp, 0x70
-    lq $v1, 0x0($v1)
-    sq $v1, 0x0($a0)
-    andi $a0, $a3, 0xFFFF
-    addiu $v1, $zero, V2001(0x2B, 0x25)
-    .word 0x108300D5 /* beq $a0, $v1, .L001217E4 */
-    nop
-    lwc1 $f0, 0x20($s0)
-    swc1 $f0, 0x40($sp)
-    lwc1 $f1, 0x24($s0)
-    lui $v1, (0xC4228000 >> 16)
-    ori $v1, $v1, (0xC4228000 & 0xFFFF)
-    mtc1 $v1, $f0
-    nop
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x44($sp)
-    lwc1 $f0, 0x28($s0)
-    swc1 $f0, 0x48($sp)
-    addiu $v1, $sp, 0x40
-    lq $t7, 0x0($v1)
-    sq $t7, 0x0($s2)
-    addiu $v1, $zero, 0x4
-    .word 0x1083008C /* beq $a0, $v1, .L00121704 */
-    nop
-    addiu $v1, $zero, 0x3
-    .word 0x10830067 /* beq $a0, $v1, .L0012167C */
-    nop
-    addiu $v1, $zero, 0x2
-    .word 0x10830042 /* beq $a0, $v1, .L001215F4 */
-    nop
-    addiu $v1, $zero, 0x1
-    .word 0x1083001D /* beq $a0, $v1, .L0012156C */
-    nop
-    .word 0x10800003 /* beqz $a0, .L0012150C */
-    nop
-    .word 0x1000009F /* b .L00121784 */
-    nop
-    lwc1 $f12, 0x34($s0)
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x40($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x50($sp)
-    lwc1 $f12, 0x34($s0)
-    jal shCosF
-    nop
-    lui $v1, (0x447A0000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x48($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x58($sp)
-    lwc1 $f0, 0x44($sp)
-    swc1 $f0, 0x54($sp)
-    .word 0x10000087 /* b .L00121784 */
-    nop
-    lwc1 $f12, 0x34($s0)
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x40($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x50($sp)
-    lwc1 $f12, 0x34($s0)
-    jal shCosF
-    nop
-    lui $v0, (0x447A0000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x48($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x58($sp)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f12
-    jal shCosF
-    nop
-    lui $v1, (0x44610000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x44($sp)
-    sub.s $f0, $f0, $f1
-    swc1 $f0, 0x54($sp)
-    .word 0x10000065 /* b .L00121784 */
-    nop
-    lwc1 $f1, 0x34($s0)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f12, $f0, $f1
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x40($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x50($sp)
-    lwc1 $f1, 0x34($s0)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f12, $f0, $f1
-    jal shCosF
-    nop
-    lui $v1, (0x447A0000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x48($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x58($sp)
-    lwc1 $f0, 0x44($sp)
-    swc1 $f0, 0x54($sp)
-    .word 0x10000043 /* b .L00121784 */
-    nop
-    lwc1 $f12, 0x34($s0)
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x40($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x50($sp)
-    lwc1 $f12, 0x34($s0)
-    jal shCosF
-    nop
-    lui $v0, (0x447A0000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x48($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x58($sp)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f12
-    jal shCosF
-    nop
-    lui $v1, (0x44610000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x44($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x54($sp)
-    .word 0x10000021 /* b .L00121784 */
-    nop
-    lwc1 $f1, 0x34($s0)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f12, $f1, $f0
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x40($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x50($sp)
-    lwc1 $f1, 0x34($s0)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f12, $f1, $f0
-    jal shCosF
-    nop
-    lui $v1, (0x447A0000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x48($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x58($sp)
-    lwc1 $f0, 0x44($sp)
-    swc1 $f0, 0x54($sp)
-    lwc1 $f1, 0x50($sp)
-    lwc1 $f0, 0x40($sp)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x60($sp)
-    lwc1 $f1, 0x54($sp)
-    lwc1 $f0, 0x44($sp)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x64($sp)
-    lwc1 $f1, 0x58($sp)
-    lwc1 $f0, 0x48($sp)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x68($sp)
-    sw $zero, 0x6C($sp)
-    addiu $v1, $sp, 0x60
-    lqc2 $vf4, 0x0($v1)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-    sqc2 $vf4, 0x0($s1)
-    .word 0x10000066 /* b .L00121978 */
-    nop
-    addiu $a2, $s0, 0x60
-    addiu $a1, $sp, 0x80
-    addiu $a0, $zero, 0x8
-    lw $v1, 0x0($a2)
-    lw $v0, 0x4($a2)
-    addiu $a2, $a2, 0x8
-    addiu $a0, $a0, -1
-    sw $v1, 0x0($a1)
-    sw $v0, 0x4($a1)
-    addiu $a1, $a1, 0x8
-    .word 0x1C80FFF8 /* bgtz $a0, .L001217F0 */
-    nop
-    lw $s0, 0xA0($s0)
-    addiu $a0, $zero, 0x8
-    paddub $v1, $zero, $zero
-    .word 0x10000003 /* b .L00121830 */
-    nop
-    lw $s0, 0x0($s0)
-    addiu $v1, $v1, 0x1
-    slt $v0, $v1, $a0
-    nop
-    nop
-    .word 0x1440FFFA /* bnez $v0, .L00121828 */
-    nop
-    addiu $a2, $s0, 0x10
-    addiu $a1, $sp, 0xC0
-    addiu $a0, $zero, 0x8
-    lw $v1, 0x0($a2)
-    lw $v0, 0x4($a2)
-    addiu $a2, $a2, 0x8
-    addiu $a0, $a0, -1
-    sw $v1, 0x0($a1)
-    sw $v0, 0x4($a1)
-    addiu $a1, $a1, 0x8
-    .word 0x1C80FFF8 /* bgtz $a0, .L00121850 */
-    nop
-    lwc1 $f0, 0x40($s0)
-    swc1 $f0, 0x40($sp)
-    lwc1 $f0, 0x44($s0)
-    swc1 $f0, 0x44($sp)
-    lwc1 $f0, 0x48($s0)
-    swc1 $f0, 0x48($sp)
-    lwc1 $f0, 0x4C($s0)
-    swc1 $f0, 0x4C($sp)
-    sw $zero, 0xF0($sp)
-    lui $v0, (0x3F800000 >> 16)
-    sw $v0, 0xFC($sp)
-    addiu $a1, $sp, 0x80
-    addiu $a0, $sp, 0x40
-    paddub $a2, $a0, $zero
-    jal func_002BDB88
-    nop
-    addiu $v0, $sp, 0x40
-    lq $t7, 0x0($v0)
-    sq $t7, 0x0($s2)
-    addiu $a1, $sp, 0xC0
-    addiu $a0, $sp, 0x50
-    addiu $a2, $sp, 0x70
-    jal func_002BDB88
-    nop
-    lwc1 $f1, 0x40($s0)
-    lwc1 $f0, 0x50($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x50($sp)
-    lwc1 $f1, 0x44($s0)
-    lwc1 $f0, 0x54($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x54($sp)
-    lwc1 $f1, 0x48($s0)
-    lwc1 $f0, 0x58($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x58($sp)
-    lwc1 $f0, 0x4C($s0)
-    swc1 $f0, 0x5C($sp)
-    addiu $a1, $sp, 0x80
-    addiu $a0, $sp, 0x50
-    paddub $a2, $a0, $zero
-    jal func_002BDB88
-    nop
-    lwc1 $f1, 0x50($sp)
-    lwc1 $f0, 0x40($sp)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x60($sp)
-    lwc1 $f1, 0x54($sp)
-    lwc1 $f0, 0x44($sp)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x64($sp)
-    lwc1 $f1, 0x58($sp)
-    lwc1 $f0, 0x48($sp)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x68($sp)
-    sw $zero, 0x6C($sp)
-    addiu $v1, $sp, 0x60
-    lqc2 $vf4, 0x0($v1)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-    sqc2 $vf4, 0x0($s1)
-    lq $ra, 0x30($sp)
-    lq $s2, 0x20($sp)
-    lq $s1, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x100
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+f32 shSinF(f32);
+f32 shCosF(f32);
+f32 func_002BDB88(float *, void *, float *);
+extern s32 D_002D24B0;
+typedef struct { s8 p0[0x20]; f32 x20; f32 x24; f32 x28; s8 p2C[0x8]; f32 x34; s8 p38[0x28]; s8 x60[0x40]; s8 *xA0; } Arg0;
+typedef struct { s8 *x0; s8 p4[0xC]; s8 x10[0x30]; f32 x40; f32 x44; f32 x48; f32 x4C; } S2;
+void shGetEnemySCUAttackPos(Arg0 *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
+    VuVec sp40;
+    VuVec sp50;
+    VuVec sp60;
+    VuVec sp70;
+    float sp80[16] __attribute__((aligned(16)));
+    float spC0[16] __attribute__((aligned(16)));
+    s32 temp_a0;
+    s32 var_v1;
+    S2 *var_s0;
+    s32 n;
+
+    vuInit(sp70, &D_002D24B0);
+    temp_a0 = arg3 & 0xFFFF;
+    if (temp_a0 != V2001(0x2B, 0x25)) {
+        sp40[0] = arg0->x20;
+        sp40[1] = -650.0f + arg0->x24;
+        sp40[2] = arg0->x28;
+        vuCopy(arg1, sp40);
+        switch (temp_a0) {
+        case 0:
+            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->x34));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->x34));
+            sp50[1] = sp40[1];
+            break;
+        case 1:
+            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->x34));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->x34));
+            sp50[1] = sp40[1] - (900.0f * shCosF(0.41887903f));
+            break;
+        case 2:
+            sp50[0] = sp40[0] + (900.0f * shSinF(0.41887903f + arg0->x34));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(0.41887903f + arg0->x34));
+            sp50[1] = sp40[1];
+            break;
+        case 3:
+            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->x34));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->x34));
+            sp50[1] = sp40[1] + (900.0f * shCosF(0.41887903f));
+            break;
+        case 4:
+            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->x34 - 0.41887903f));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->x34 - 0.41887903f));
+            sp50[1] = sp40[1];
+            break;
+        }
+        sp60[0] = sp50[0] - sp40[0];
+        sp60[1] = sp50[1] - sp40[1];
+        sp60[2] = sp50[2] - sp40[2];
+        sp60[3] = 0.0f;
+        vuNormalize(arg2, sp60);
+        return;
+    }
+    mtxCopy(sp80, (s8 *)arg0->x60);
+    var_s0 = (void *)(arg0->xA0);
+    n = 8;
+    for (var_v1 = 0; var_v1 < n; var_v1 += 1) {
+        var_s0 = (void *)(var_s0->x0);
+    }
+    mtxCopy(spC0, (s8 *)var_s0->x10);
+    sp40[0] = var_s0->x40;
+    sp40[1] = var_s0->x44;
+    sp40[2] = var_s0->x48;
+    sp40[3] = var_s0->x4C;
+    spC0[12] = 0.0f;
+    spC0[15] = 1.0f;
+    func_002BDB88(sp40, sp80, sp40);
+    vuCopy(arg1, sp40);
+    func_002BDB88(sp50, spC0, sp70);
+    sp50[0] += var_s0->x40;
+    sp50[1] += var_s0->x44;
+    sp50[2] += var_s0->x48;
+    sp50[3] = var_s0->x4C;
+    func_002BDB88(sp50, sp80, sp50);
+    sp60[0] = sp50[0] - sp40[0];
+    sp60[1] = sp50[1] - sp40[1];
+    sp60[2] = sp50[2] - sp40[2];
+    sp60[3] = 0.0f;
+    vuNormalize(arg2, sp60);
 }

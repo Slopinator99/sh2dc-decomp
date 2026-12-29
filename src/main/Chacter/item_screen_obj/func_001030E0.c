@@ -1,64 +1,32 @@
+/* CFLAGS: -O2,p */
 /* ItemScreenItemFunction (src/Chacter/item_screen_obj.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_002D0210[];
-void shCharacterItemScreenItemInit(void);
-void shCharacterItemScreenObjectSet(void);
-asm void ItemScreenItemFunction(void) {
-    addiu $sp, $sp, -32
-    sq $ra, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    lw $a1, 0x14($a0)
-    addiu $v1, $zero, 0x1
-    .word 0x10A30030 /* beq $a1, $v1, .L001031BC */
-    nop
-    .word 0x10A00003 /* beqz $a1, .L00103110 */
-    nop
-    .word 0x1000002C /* b .L001031BC */
-    nop
-    jal shCharacterItemScreenItemInit
-    nop
-    paddub $a2, $zero, $zero
-    .word 0x1000001C /* b .L00103190 */
-    nop
-    lh $a1, 0x10($s0)
-    sll $a0, $a2, 5
-    la $v1, D_002D0210
-    addu $v1, $v1, $a0
-    lw $v1, 0x0($v1)
-    .word 0x14A30013 /* bne $a1, $v1, .L0010318C */
-    nop
-    la $v0, D_002D0210
-    addu $a1, $v0, $a0
-    paddub $a0, $s0, $zero
-    jal shCharacterItemScreenObjectSet
-    nop
-    addiu $v1, $s0, 0x60
-    vsub.xyzw $vf5, $vf0, $vf0
-    vsub.xyzw $vf6, $vf0, $vf0
-    vmr32.xyzw $vf4, $vf0
-    vaddw.y $vf5, $vf0, $vf0w
-    vaddw.x $vf6, $vf0, $vf0w
-    sqc2 $vf0, 0x30($v1)
-    sqc2 $vf4, 0x20($v1)
-    sqc2 $vf5, 0x10($v1)
-    sqc2 $vf6, 0x0($v1)
-    .word 0x1000000A /* b .L001031B0 */
-    nop
-    addiu $a2, $a2, 0x1
-    sll $a0, $a2, 5
-    la $v1, D_002D0210
-    addu $v1, $v1, $a0
-    lw $v1, 0x0($v1)
-    .word 0x1460FFDF /* bnez $v1, .L00103124 */
-    nop
-    nop
-    lw $v1, 0x14($s0)
-    addiu $v1, $v1, 0x1
-    sw $v1, 0x14($s0)
-    lq $ra, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x20
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef short s16; typedef int s32;
+s32 shCharacterItemScreenItemInit(void *);
+void shCharacterItemScreenObjectSet(void *, void *);
+typedef struct { s32 x0; s8 p4[0x1C]; } Item;
+extern Item D_002D0210[];
+typedef struct { s8 p0[0x10]; s16 x10; s8 p12[0x2]; s32 x14; s8 p18[0x48]; s8 x60[0x10]; } Arg0;
+void ItemScreenItemFunction(Arg0 *arg0) {
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 var_a2;
+
+    temp_a1 = arg0->x14;
+    switch (temp_a1) {
+    case 0:
+        shCharacterItemScreenItemInit(arg0);
+        for (var_a2 = 0; D_002D0210[var_a2].x0 != 0; var_a2++) {
+            if (arg0->x10 == D_002D0210[var_a2].x0) {
+                shCharacterItemScreenObjectSet(arg0, &D_002D0210[var_a2]);
+                vuUnitMatrix(arg0->x60);
+                break;
+            }
+        }
+        arg0->x14 += 1;
+        
+    case 1:
+        return;
+    }
 }
