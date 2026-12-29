@@ -17,17 +17,16 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef s64 M2C_UNK64;
 s32 func_002B75C0();
-M2C_UNK func_002B7690();
 s32 func_002B7720();
 M2C_UNK func_002BA038();
 #ifdef VERSION_2001
+void func_002B7690(s32, s32);
 #define MPEG_CTX void
 #include "mpeg_2001.h"
 s32 func_002BA330(s32 *p, s32 a, s32 m)
 {
     s32 *c = (s32 *)p[16];
     s32 skip = 0, r, q;
-    /* NOT MATCHING yet (3 words): the register of mpeg_x174 below. The original starts a new block after func_002B7690. */
     if (m == -1 || a < m) {
         if (c[2] == 0) { p[2] = 0; c[2] = 1; }
         r = func_002B7720(0);
@@ -46,6 +45,7 @@ s32 func_002BA330(s32 *p, s32 a, s32 m)
     return r;
 }
 #else
+M2C_UNK func_002B7690();
 s32 func_002BA330(s8 *arg0, s32 arg1, s32 arg2)
 {
   s32 var_s2;

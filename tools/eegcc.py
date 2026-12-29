@@ -101,7 +101,8 @@ def run295(args, d295):
     asm296 = "--as296" in flags
     flags = [a for a in flags if a != "--as296"]
     with tempfile.TemporaryDirectory() as d:
-        for cmd in ([GCC, "-E", src, "-o", d + "/in.i"],
+        # the preprocessor needs the include paths and macros, or a file with `#include "version.h"` fails here
+        for cmd in ([GCC, "-E", *(f for f in flags if f[:2] in ("-I", "-D")), src, "-o", d + "/in.i"],
                     [WIBO, str(d295 / "cc1.exe"), "-quiet", *flags, "in.i", "-o", "in.s"],
                     [AS296, "-O2", "-mabi=eabi", "in.s", "-o", obj] if asm296
                     else [WIBO, str(d295 / "as.exe"), "-O2", "-mabi=eabi", "in.s", "-o", "in.o"]):

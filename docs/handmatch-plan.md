@@ -419,6 +419,9 @@ ten functions matched this round fell out of them.
 - Search it with simulated annealing (many independent chains that also accept slightly worse steps), scored by the number of calls in the
   right order. Climbing that only accepts improvements gets stuck: 001DF6A0 for Europe 2001 stopped at 70 of 80 that way and reached 80 with
   annealing.
+- **Better: prefix search.** A filler statement only affects the calls from some point onward. Score by the number of correct calls from the start
+  (then by the total) and keep a pool of the best. 001DF6A0 for USA and Japan stayed at 78 of 80 for hours of annealing; this way it
+  reached 80 in about 8 minutes, starting from that 78.
 - The filler is not a finding about the original source. If the file is ever built as one unit, it should go away.
 
 ### More mwcc recipes
@@ -447,6 +450,10 @@ ten functions matched this round fell out of them.
   variable in the source (002B3920).
 - Try the compiler options again after every change of the source: with `-fno-strict-aliasing`
   002B8878 went from 27 differing words to 2.
+- Only registers or the order of loads and stores differ, and no ordering helps: **check the types first.** A callee declared `int` that returns
+  nothing (002BA330), or a number that is a pointer (002BA6E8, 002B36D0), changes register choice and scheduling. The compiler's own
+  dumps (`cc1 -da`: `.sched`, `.sched2`, `.lreg`) show which instruction waits for which.
+- When a sweep over compilers finds nothing, check that each one really compiled the file.
 - `-fno-strict-aliasing` had never been tried: it solved 002ABF30, 002B6D20 and 002AC120 and brings 002AC1B0 closer.
 - Sibling functions of one library file share flags and habits. "Load both values, then store both" from 002ABF30 also
   gave 002AC120 and 002ABD28.

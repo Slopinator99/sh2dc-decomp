@@ -4,7 +4,7 @@ typedef struct { char pad[0x590]; unsigned int x590, x594; char pad2[0x138]; uns
 void func_002B5418(int);
 #ifdef VERSION_2001
 /* 2001 */
-typedef struct { unsigned int a, b, r[78]; } Mb2;
+typedef struct { char *a, *b; unsigned int r[78]; } Mb2;
 #define MPEG_B Mb2
 #define MPEG_CTX void
 #include "mpeg_2001.h"
@@ -12,10 +12,11 @@ void func_002B5418(int);
 void func_002BA6E8(void)
 {
     func_002B5418(1);
-    mpeg_b[0].b = mpeg_spr + 0x1800;
-    mpeg_b[0].a = mpeg_spr;
-    mpeg_b[1].a = mpeg_spr + 0x1B00;
-    mpeg_b[1].b = mpeg_spr + 0x3300;
+    mpeg_b[0].a = (char *)mpeg_spr;
+    mpeg_b[0].b = (char *)(mpeg_spr + 0x1800);
+    /* the second pair is written as plain numbers: with pointers here too, the stores come out in another order */
+    *(unsigned int *)&mpeg_b[1].a = mpeg_spr + 0x1B00;
+    *(unsigned int *)&mpeg_b[1].b = mpeg_spr + 0x3300;
     mpeg_x810 = 0;
 }
 #else

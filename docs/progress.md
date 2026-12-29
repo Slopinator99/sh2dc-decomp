@@ -3304,7 +3304,8 @@ if `n` is computed after the first call; not applied, since it is not a match.
 
 ## 2001 releases: the last functions (2026-12-28)
 
-Main functions now: Europe 5,338 of 5,341, USA 5,326 of 5,330, Japan 5,331 of 5,335. The full check passes for all seven versions.
+**All three match completely since 2026-12-29:** Europe 5,341 of 5,341, USA 5,330 of 5,330, Japan 5,335 of 5,335 main functions, and
+602 of 602 overlay functions each.
 **Saigo no Uta matches completely:** 5,444 of 5,444 main and 658 of 658 overlay functions.
 
 Differences in behaviour found on the way:
@@ -3330,7 +3331,15 @@ What solved them:
   (simulated annealing with 14 chains finds most of them in minutes) and say nothing about the original source.
 - `tools/link_pal.py`: the functions of the code island after the main code are compared without the data behind them (`func_003B1078`).
 
-Still open, with the words that differ: `func_002B36D0` (2: one `lui` a step too late), `func_002BA330` (3: the register of `mpeg_x174`; the original starts a new
-block after the call of `func_002B7690`), `func_002BA6E8` (7: order of the stores), and in USA and Japan `func_001DF6A0`
-(only the order of float constants; a filler with 78 of 80 calls right was found, but calls 44 and 46 need a state that few fillers give). Tried in vain for these three: 39 compiler options and several thousand
-orderings and spellings.
+The last four (2026-12-29). Three of them had resisted thousands of orderings and spellings because a **type** was wrong, not the order:
+
+- `func_002BA330`: `func_002B7690` returns nothing. Declared as returning an int, the unused result keeps a register busy.
+- `func_002BA6E8`: the addresses of the first IPU buffer are pointers. The scheduler may only move stores of different types past each other
+  (strict aliasing), so pointer or number decides the order of the stores. The second pair is still written as numbers; with pointers
+  for all four the order is wrong, so the original declaration is not fully understood.
+- `func_002B36D0`: the picture address in the same buffer (`pic`) is a pointer.
+- `func_001DF6A0` in USA and Japan: filler functions, like in the other versions, found with the prefix search described in
+  docs/handmatch-plan.md. They say nothing about the original source.
+
+Correction: an earlier note said that all ee-gcc builds had been tried on these. That was wrong. `tools/eegcc.py` did not pass the include paths for
+`--cc295`, `--cc274`, `--cc107`, `--cc114` and `--cc136`, so those runs failed to compile. Fixed; run properly, those builds do not match either.

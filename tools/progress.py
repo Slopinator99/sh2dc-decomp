@@ -191,7 +191,7 @@ def main():
         block(title, round(100 * (n[2] - a[1]) / (n[3] + d)),
               [f"Serial: {serial}", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own] + ["", f"| | Main executable | {ov_files} overlays | Total |", "|---|---:|---:|---:|"]
               + [f"| {what} | {' | '.join(cells)} |" for what, cells in rows])
-    # Korea matches, the 2001 releases are in progress: tools/link_pal.py and tools/link_overlay_pal.py count what matches
+    # All versions match since 2026-12-29: tools/link_pal.py and tools/link_overlay_pal.py count what matches
     for version, prefix, title, serial in (
             ("ntsc-k", "kr", "Korea, disc version 1.01", "SLKA_250.01"),
             ("ntsc-j-saigo", "jp-saigo", "Japan, Saigo no Uta, disc version 1.50", "SLPM_650.98"),

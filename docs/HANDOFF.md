@@ -10,9 +10,10 @@ An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2
 Since 2026-12-26 the scope is every PS2 release. The Korean release (`SLKA_250.01`, `make ntsc-k`) matches since 2026-12-28:
 5,448 of 5,448 main and 659 of 659 overlay functions. Saigo no Uta (`SLPM_650.98`, `make ntsc-j-saigo`) matches too:
 5,444 of 5,444 main and 658 of 658 overlay functions.
-The 2001 releases are in progress: Europe (`SLES_503.82`, `make pal-2001`) 5,338 of 5,341 main and all 602 overlay
-functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,326 of 5,330 and all 602,
-Japan 1.50 (`SLPM_650.51`, `make ntsc-j-2001`) 5,331 of 5,335 and all 602. All: end of `docs/progress.md`.
+The 2001 releases match since 2026-12-29: Europe (`SLES_503.82`, `make pal-2001`) 5,341 of 5,341 main and all 602 overlay
+functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,330 of 5,330 and all 602,
+Japan 1.50 (`SLPM_650.51`, `make ntsc-j-2001`) 5,335 of 5,335 and all 602.
+Matching is not the end: about 11% of the main functions are still `asm` blocks, and data is not proven in any version. All: end of `docs/progress.md`.
 
 - **Matching decomp:** each function is rewritten in C until the original compiler turns it into byte-identical
   machine code. `make link` rebuilds the whole executable segment and checks it against the original.

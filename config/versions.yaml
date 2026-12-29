@@ -35,7 +35,7 @@ versions:
     disc_sha1: 9bdf3e49f22366b0c27ec9f1ee31721a5106b1b4
 
   ntsc-u-2001:
-    role: in progress
+    role: matching            # all code matches (make ntsc-u-2001)
     platform: ps2
     region: NTSC-U
     edition: original 2001 release
@@ -45,7 +45,7 @@ versions:
     disc_sha1: f7fcb40d8c79a6ac622299069a4dc2900c74b200   # from the dump log
 
   pal-2001:
-    role: in progress
+    role: matching            # all code matches (make pal-2001)
     platform: ps2
     region: PAL
     edition: original 2001 release
@@ -55,7 +55,7 @@ versions:
     disc_sha1: 924409de4dc4cabd4a978fae7de94159e57a1c8d   # from the dump log
 
   ntsc-j-2001:
-    role: in progress
+    role: matching            # all code matches (make ntsc-j-2001)
     platform: ps2
     region: NTSC-J
     edition: original 2001 release
