@@ -1,7 +1,7 @@
-/* Not marked hand-written by splat, but no C form reproduced it yet; kept as asm. */
-asm void func_0029A238(void) {
-    .word 0x3C02003B /* lui $v0, %hi(D_003AE98C) */
-    .word 0x8C43E98C /* lw $v1, %lo(D_003AE98C)($v0) */
-    jr $ra
-    sw $a0, 0x58($v1)
+/* CC: ee-gcc -O2 -G0 */
+typedef struct { char pad[0x58]; int x58; } Reent;
+extern Reent *D_003AE98C;
+void func_0029A238(int a)
+{
+    D_003AE98C->x58 = a;
 }

@@ -1,7 +1,7 @@
-/* Not marked hand-written by splat, but no C form reproduced it yet; kept as asm. */
-void func_00297350(void);
-asm void func_00296880(void) {
-    .word 0x3C050029 /* lui $a1, %hi(func_002965D0) */
-    j func_00297350
-    .word 0x24A565D0 /* addiu $a1, $a1, %lo(func_002965D0) */
+/* CC: ee-gcc -O2 -G0 */
+void func_00297350(void *, void (*)(void));
+void func_002965D0(void);
+void func_00296880(void *p)
+{
+    func_00297350(p, func_002965D0);
 }

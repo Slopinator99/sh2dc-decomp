@@ -1,5 +1,5 @@
-/* Not marked hand-written by splat, but no C form reproduced it yet; kept as asm. */
-asm void func_0029AF78(void) {
-    jr $ra
-    daddu $v0, $zero, $zero
+/* CC: ee-gcc -O2 -G0 */
+int func_0029AF78(void)
+{
+    return 0;
 }

@@ -1,6 +1,6 @@
-/* Not marked hand-written by splat, but no C form reproduced it yet; kept as asm. */
+/* CFLAGS: -O4,p */
 void func_001E9FD0(void);
-asm void func_001E9FC0(void) {
-    j func_001E9FD0
-    nop
+void func_001E9FC0(void)
+{
+    func_001E9FD0();
 }
