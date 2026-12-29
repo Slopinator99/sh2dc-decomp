@@ -5,11 +5,29 @@
  * The parameters are copied to register locals: with `register` parameters mwcc evaluates the arguments in another order.
  * All pointers are 16-byte aligned vectors (x, y, z, w) or 4x4 matrices. */
 typedef float VuVec[4] __attribute__((aligned(16)));
+/* a vector that can be assigned: `VuVecS v = D_x;` is how the original fills a local vector from constant data */
+typedef struct { VuVec v; } VuVecS;
+#define vuInit(d, s) (*(VuVecS *)(d) = *(VuVecS *)(s))
+
+/* a matrix that can be assigned; the compiler copies it with a loop of 8-byte steps */
+typedef struct { float m[4][4]; } Mtx44;
+#define mtxCopy(d, s) (*(Mtx44 *)(d) = *(Mtx44 *)(s))
 
 /* d = s */
 static inline void vuCopy(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
+    asm {
+        ASM_NOREORDER
+        lq t7, 0(s)
+        sq t7, 0(d)
+        ASM_REORDER
+    }
+}
+/* the same with the source as first argument */
+static inline void vuCopyTo(void *s_, void *d_) {
+    register void *s = s_;
+    register void *d = d_;
     asm {
         ASM_NOREORDER
         lq t7, 0(s)
@@ -256,14 +274,12 @@ static inline float vuProject(void *d_, void *m_, void *v_) {
     }
     return r;
 }
-/* *out = |a - b| squared, also returned */
-static inline float vuDistSq(float *out_, void *a_, void *b_) {
-    register float *out = out_;
+/* *out = |a - b| squared */
+static inline void vuDistSq(float *out_, void *a_, void *b_) {
     register void *a = a_;
     register void *b = b_;
-    register float r;
+    register float *out = out_;
     asm {
-        ASM_NOREORDER
         lqc2 vf1, 0(a)
         lqc2 vf2, 0(b)
         vsub.xyz vf3, vf1, vf2
@@ -271,31 +287,25 @@ static inline float vuDistSq(float *out_, void *a_, void *b_) {
         vaddz.x vf3, vf3, vf3z
         vaddy.x vf3, vf3, vf3y
         qmfc2.ni t0, vf3
-        mtc1 t0, r
+        mtc1 t0, f12
         sw t0, 0(out)
-        ASM_REORDER
     }
-    return r;
 }
-/* *out = |a - b| squared without y, also returned */
-static inline float vuDistSqXZ(float *out_, void *a_, void *b_) {
-    register float *out = out_;
+/* *out = |a - b| squared without y */
+static inline void vuDistSqXZ(float *out_, void *a_, void *b_) {
     register void *a = a_;
     register void *b = b_;
-    register float r;
+    register float *out = out_;
     asm {
-        ASM_NOREORDER
         lqc2 vf1, 0(a)
         lqc2 vf2, 0(b)
         vsub.xz vf3, vf1, vf2
         vmul.xz vf3, vf3, vf3
         vaddz.x vf3, vf3, vf3z
         qmfc2.ni t0, vf3
-        mtc1 t0, r
+        mtc1 t0, f12
         sw t0, 0(out)
-        ASM_REORDER
     }
-    return r;
 }
 /* matrix d = matrix s moved by v */
 static inline void vuTransMatrix(void *d_, void *s_, void *v_) {
@@ -384,20 +394,8 @@ static inline unsigned long long vuPack2(float a_, float b_) {
     }
     return r;
 }
-/* x cut to an integer */
-static inline int fpTrunc(float x_) {
-    register float x = x_;
-    register int r;
-    asm {
-        ASM_NOREORDER
-        trunc.w.s x, x
-        mfc1 r, x
-        ASM_REORDER
-    }
-    return r;
-}
-/* x rounded to an integer */
-static inline int fpRound(float x_) {
+/* x cut to an integer (cvt.w.s truncates on the EE) */
+static inline int fpToInt(float x_) {
     register float x = x_;
     register int r;
     asm {
@@ -419,5 +417,129 @@ static inline int mmiMaxW(int a_, int b_) {
         ASM_REORDER
     }
     return r;
+}
+/* distance of a and b on the ground (x, z) */
+static inline float vuDistXZ(void *a_, void *b_) {
+    register void *a = a_;
+    register void *b = b_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        lwc1 r, 0(a)
+        lwc1 f8, 0(b)
+        lwc1 f9, 8(a)
+        lwc1 f10, 8(b)
+        sub.s r, r, f8
+        sub.s f9, f9, f10
+        mula.s r, r
+        madd.s r, f9, f9
+        sqrt.s r, r
+        ASM_REORDER
+    }
+    return r;
+}
+/* distance of a and b */
+static inline float vuDist(void *a_, void *b_) {
+    register void *a = a_;
+    register void *b = b_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        lwc1 r, 0(a)
+        lwc1 f8, 0(b)
+        lwc1 f9, 4(a)
+        sub.s r, r, f8
+        lwc1 f10, 4(b)
+        mula.s r, r
+        lwc1 r, 8(a)
+        lwc1 f8, 8(b)
+        sub.s f9, f9, f10
+        sub.s r, r, f8
+        madda.s f9, f9
+        madd.s r, r, r
+        sqrt.s r, r
+        ASM_REORDER
+    }
+    return r;
+}
+/* length of a on the ground (x, z) */
+static inline float vuLengthXZ(void *a_) {
+    register void *a = a_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        lwc1 r, 0(a)
+        lwc1 f8, 8(a)
+        mula.s r, r
+        madd.s r, f8, f8
+        sqrt.s r, r
+        ASM_REORDER
+    }
+    return r;
+}
+/* length of a */
+static inline float vuLength(void *a_) {
+    register void *a = a_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        lwc1 r, 0(a)
+        lwc1 f8, 4(a)
+        lwc1 f9, 8(a)
+        mula.s r, r
+        madda.s f8, f8
+        madd.s r, f9, f9
+        sqrt.s r, r
+        ASM_REORDER
+    }
+    return r;
+}
+/* square root */
+static inline float fpSqrt(float x_) {
+    register float x = x_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        sqrt.s r, x
+        ASM_REORDER
+    }
+    return r;
+}
+/* x, y, z of d = x, y, z of s; w of d stays */
+static inline void vuCopyXYZ(void *d_, void *s_) {
+    register void *d = d_;
+    register void *s = s_;
+    asm {
+        ASM_NOREORDER
+        lq t7, 0(s)
+        sd t7, 0(d)
+        pcpyud t7, t7, zero
+        sw t7, 8(d)
+        ASM_REORDER
+    }
+}
+/* |x| */
+static inline float fpAbs(float x_) {
+    register float x = x_;
+    asm { abs.s x, x }
+    return x;
+}
+/* larger of two numbers */
+static inline float fpMax(float a_, float b_) {
+    register float a = a_;
+    register float b = b_;
+    asm {
+        max.s a, a, b
+    }
+    return a;
+}
+/* smaller of two numbers */
+static inline float fpMin(float a_, float b_) {
+    register float a = a_;
+    register float b = b_;
+    asm {
+        min.s a, a, b
+    }
+    return a;
 }
 #endif

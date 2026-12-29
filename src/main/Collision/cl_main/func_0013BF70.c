@@ -1,160 +1,48 @@
-/* CFLAGS: -O0 */
+/* CFLAGS: -O2,p */
 /* clCheckHitEyeVector (src/Collision/cl_main.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void clGetHitSectListVECHIT(void);
-void clCheckHitEyeVectorWall(void);
-void clCheckHitEyeVectorBGColumn(void);
-void clCheckHitEyeVectorDynamicWall(void);
-void clCheckHitEyeVectorDynamicFloor(void);
-void clCheckHitEyeVectorCharacter(void);
-asm void clCheckHitEyeVector(void) {
-    addiu $sp, $sp, -128
-    sq $ra, 0x60($sp)
-    sq $s5, 0x50($sp)
-    sq $s4, 0x40($sp)
-    sq $s3, 0x30($sp)
-    sq $s2, 0x20($sp)
-    sq $s1, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s5, $a0, $zero
-    paddub $s4, $a1, $zero
-    paddub $s3, $a2, $zero
-    paddub $s2, $a3, $zero
-    addiu $v0, $sp, 0x7C
-    lqc2 $vf1, 0x0($s3)
-    lqc2 $vf2, 0x0($s2)
-    vsub.xyz $vf3, $vf1, $vf2
-    vmul.xyz $vf3, $vf3, $vf3
-    vaddz.x $vf3, $vf3, $vf3z
-    vaddy.x $vf3, $vf3, $vf3y
-    qmfc2.ni $t0, $vf3
-    mtc1 $t0, $f12
-    sw $t0, 0x0($v0)
-    sw $zero, 0x0($a0)
-    paddub $a0, $s3, $zero
-    paddub $a1, $s2, $zero
-    jal clGetHitSectListVECHIT
-    nop
-    paddub $s0, $v0, $zero
-    paddub $s1, $s0, $zero
-    paddub $a0, $s5, $zero
-    paddub $a1, $s3, $zero
-    paddub $a2, $s2, $zero
-    addiu $a3, $sp, 0x7C
-    jal clCheckHitEyeVectorDynamicWall
-    nop
-    paddub $a0, $s5, $zero
-    paddub $a1, $s3, $zero
-    paddub $a2, $s2, $zero
-    addiu $a3, $sp, 0x7C
-    jal clCheckHitEyeVectorDynamicFloor
-    nop
-    lw $v0, 0x0($s0)
-    .word 0x10400059 /* beqz $v0, .L0013C180 */
-    nop
-    .word 0x10000011 /* b .L0013C068 */
-    nop
-    lw $v1, 0x0($s0)
-    lw $v0, 0x160($v1)
-    addu $t0, $v1, $v0
-    lbu $v0, 0x4($s0)
-    sll $v0, $v0, 2
-    addu $v0, $v1, $v0
-    lw $v0, 0x20($v0)
-    addu $t1, $v1, $v0
-    paddub $a0, $s5, $zero
-    paddub $a1, $s3, $zero
-    paddub $a2, $s2, $zero
-    addiu $a3, $sp, 0x7C
-    jal clCheckHitEyeVectorWall
-    nop
-    addiu $s0, $s0, 0x8
-    nop
-    lw $v0, 0x0($s0)
-    .word 0x1440FFEE /* bnez $v0, .L0013C028 */
-    nop
-    paddub $s0, $s1, $zero
-    .word 0x10000011 /* b .L0013C0C0 */
-    nop
-    lw $v1, 0x0($s0)
-    lw $v0, 0x164($v1)
-    addu $t0, $v1, $v0
-    lbu $v0, 0x4($s0)
-    sll $v0, $v0, 2
-    addu $v0, $v1, $v0
-    lw $v0, 0x60($v0)
-    addu $t1, $v1, $v0
-    paddub $a0, $s5, $zero
-    paddub $a1, $s3, $zero
-    paddub $a2, $s2, $zero
-    addiu $a3, $sp, 0x7C
-    jal clCheckHitEyeVectorWall
-    nop
-    addiu $s0, $s0, 0x8
-    nop
-    lw $v0, 0x0($s0)
-    .word 0x1440FFEE /* bnez $v0, .L0013C080 */
-    nop
-    paddub $s0, $s1, $zero
-    .word 0x10000011 /* b .L0013C118 */
-    nop
-    lw $v1, 0x0($s0)
-    lw $v0, 0x168($v1)
-    addu $t0, $v1, $v0
-    lbu $v0, 0x4($s0)
-    sll $v0, $v0, 2
-    addu $v0, $v1, $v0
-    lw $v0, 0xA0($v0)
-    addu $t1, $v1, $v0
-    paddub $a0, $s5, $zero
-    paddub $a1, $s3, $zero
-    paddub $a2, $s2, $zero
-    addiu $a3, $sp, 0x7C
-    jal clCheckHitEyeVectorWall
-    nop
-    addiu $s0, $s0, 0x8
-    nop
-    lw $v0, 0x0($s0)
-    .word 0x1440FFEE /* bnez $v0, .L0013C0D8 */
-    nop
-    paddub $s0, $s1, $zero
-    .word 0x10000011 /* b .L0013C170 */
-    nop
-    lw $v1, 0x0($s0)
-    lw $v0, 0x170($v1)
-    addu $t0, $v1, $v0
-    lbu $v0, 0x4($s0)
-    sll $v0, $v0, 2
-    addu $v0, $v1, $v0
-    lw $v0, 0x120($v0)
-    addu $t1, $v1, $v0
-    paddub $a0, $s5, $zero
-    paddub $a1, $s3, $zero
-    paddub $a2, $s2, $zero
-    addiu $a3, $sp, 0x7C
-    jal clCheckHitEyeVectorBGColumn
-    nop
-    addiu $s0, $s0, 0x8
-    nop
-    lw $v0, 0x0($s0)
-    .word 0x1440FFEE /* bnez $v0, .L0013C130 */
-    nop
-    nop
-    paddub $a0, $s5, $zero
-    paddub $a1, $s3, $zero
-    paddub $a2, $s2, $zero
-    addiu $a3, $sp, 0x7C
-    paddub $t0, $s4, $zero
-    jal clCheckHitEyeVectorCharacter
-    nop
-    lq $ra, 0x60($sp)
-    lq $s5, 0x50($sp)
-    lq $s4, 0x40($sp)
-    lq $s3, 0x30($sp)
-    lq $s2, 0x20($sp)
-    lq $s1, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x80
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+#include "sh_collision.h"
+extern int D_004C5910;
+extern ClHit D_004C4910[];
+ClSect *clGetHitSectListVECHIT(void *, void *);
+void clCheckHitEyeVectorWall(ClHit *, void *, void *, float *, ClPlane *, int *);
+void clCheckHitEyeVectorBGColumn(ClHit *, void *, void *, float *, ClPlane *, int *);
+void clCheckHitEyeVectorDynamicWall(ClHit *, void *, void *, float *);
+void clCheckHitEyeVectorDynamicFloor(ClHit *, void *, void *, float *);
+void clCheckHitEyeVectorCharacter(ClHit *, void *, void *, float *, int);
+void clCheckHitEyeVector(ClHit *out, int chr, void *a, void *b) {
+    float dist;
+    ClSect *s;
+    ClSect *start;
+
+    vuDistSq(&dist, a, b);
+    out->x0 = 0;
+    s = clGetHitSectListVECHIT(a, b);
+    start = s;
+    clCheckHitEyeVectorDynamicWall(out, a, b, &dist);
+    clCheckHitEyeVectorDynamicFloor(out, a, b, &dist);
+    if (s->x0 != 0) {
+        for (; s->x0 != 0; s++) {
+            ClBlock *p = s->x0;
+
+            clCheckHitEyeVectorWall(out, a, b, &dist, CL_PLANES(p, x160), CL_LIST(p, x20, s->x4));
+        }
+        for (s = start; s->x0 != 0; s++) {
+            ClBlock *p = s->x0;
+
+            clCheckHitEyeVectorWall(out, a, b, &dist, CL_PLANES(p, x164), CL_LIST(p, x60, s->x4));
+        }
+        for (s = start; s->x0 != 0; s++) {
+            ClBlock *p = s->x0;
+
+            clCheckHitEyeVectorWall(out, a, b, &dist, CL_PLANES(p, x168), CL_LIST(p, xA0, s->x4));
+        }
+        for (s = start; s->x0 != 0; s++) {
+            ClBlock *p = s->x0;
+
+            clCheckHitEyeVectorBGColumn(out, a, b, &dist, CL_PLANES(p, x170), CL_LIST(p, x120, s->x4));
+        }
+    }
+    clCheckHitEyeVectorCharacter(out, a, b, &dist, chr);
 }

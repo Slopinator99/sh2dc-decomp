@@ -1,29 +1,18 @@
+/* CFLAGS: -O2,p */
 /* fogMoveObj (src/Fog/fog.c, beta debug symbols, gap) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void fogGetObj(void);
-asm void fogMoveObj(void) {
-    addiu $sp, $sp, -32
-    sq $ra, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a1, $zero
-    jal fogGetObj
-    nop
-    .word 0x1040000C /* beqz $v0, .L0017034C */
-    nop
-    lwc1 $f0, 0x1C($v0)
-    addiu $v1, $v0, 0x10
-    lqc2 $vf4, 0x0($s0)
-    lqc2 $vf5, 0x0($v0)
-    vsub.xyz $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v1)
-    swc1 $f0, 0x1C($v0)
-    lq $t7, 0x0($s0)
-    sd $t7, 0x0($v0)
-    pcpyud $t7, $t7, $zero
-    sw $t7, 0x8($v0)
-    lq $ra, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x20
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+s32 fogGetObj(s32);
+void fogMoveObj(s32 arg0, s8 *arg1) {
+    s32 temp_v0;
+    f32 w;
+
+    temp_v0 = fogGetObj(arg0);
+    if (temp_v0 != 0) {
+        w = *(f32 *)((s8 *)temp_v0 + 0x1C);
+        vuSubXYZ((void *)(temp_v0 + 0x10), (void *)arg1, (void *)temp_v0);
+        *(f32 *)((s8 *)temp_v0 + 0x1C) = w;
+        vuCopyXYZ((void *)temp_v0, (void *)arg1);
+    }
 }

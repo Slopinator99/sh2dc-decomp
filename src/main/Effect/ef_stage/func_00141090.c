@@ -1,71 +1,26 @@
+/* CFLAGS: -O2,p */
 /* GunFireLocalRotV (src/Effect/ef_stage.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void shRotMatrixX(void);
-void shRotMatrixY(void);
-void shRotMatrixZ(void);
-void vwVectorToAngle(void);
-asm void GunFireLocalRotV(void) {
-    addiu $sp, $sp, -128
-    sq $ra, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s0, $a0, $zero
-    mov.s $f20, $f12
-    addiu $a0, $sp, 0x70
-    jal vwVectorToAngle
-    nop
-    swc1 $f20, 0x78($sp)
-    addiu $a0, $sp, 0x30
-    vsub.xyzw $vf5, $vf0, $vf0
-    vsub.xyzw $vf6, $vf0, $vf0
-    vmr32.xyzw $vf4, $vf0
-    vaddw.y $vf5, $vf0, $vf0w
-    vaddw.x $vf6, $vf0, $vf0w
-    sqc2 $vf0, 0x30($a0)
-    sqc2 $vf4, 0x20($a0)
-    sqc2 $vf5, 0x10($a0)
-    sqc2 $vf6, 0x0($a0)
-    paddub $a1, $a0, $zero
-    lwc1 $f12, 0x78($sp)
-    jal shRotMatrixZ
-    nop
-    addiu $a0, $sp, 0x30
-    paddub $a1, $a0, $zero
-    lwc1 $f12, 0x70($sp)
-    jal shRotMatrixX
-    nop
-    addiu $a0, $sp, 0x30
-    paddub $a1, $a0, $zero
-    lwc1 $f12, 0x74($sp)
-    jal shRotMatrixY
-    nop
-    paddub $a0, $zero, $zero
-    .word 0x10000012 /* b .L00141168 */
-    nop
-    sll $v1, $a0, 1
-    addu $v1, $v1, $a0
-    sll $v1, $v1, 5
-    addu $a1, $s0, $v1
-    addiu $v1, $sp, 0x30
-    lqc2 $vf4, 0x0($a1)
-    lqc2 $vf5, 0x0($v1)
-    lqc2 $vf6, 0x10($v1)
-    vmulax.xyzw $ACC, $vf5, $vf4x
-    lqc2 $vf5, 0x20($v1)
-    vmadday.xyzw $ACC, $vf6, $vf4y
-    lqc2 $vf6, 0x30($v1)
-    vmaddaz.xyzw $ACC, $vf5, $vf4z
-    vmaddw.xyzw $vf4, $vf6, $vf4w
-    sqc2 $vf4, 0x0($a1)
-    addiu $a0, $a0, 0x1
-    nop
-    slti $v1, $a0, 0x4
-    .word 0x1460FFED /* bnez $v1, .L00141124 */
-    nop
-    lq $ra, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x80
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+f32 shRotMatrixX(void *, void *, f32);
+f32 shRotMatrixY(void *, void *, f32);
+void shRotMatrixZ(void *, void *, f32);
+f32 vwVectorToAngle(f32 *, f32 *);
+void GunFireLocalRotV(s32 arg0, f32 *arg1, f32 fparg0) {
+    float sp30[16] __attribute__((aligned(16)));
+    VuVec sp70;
+    s32 var_a0;
+    s8 *temp_a1;
+
+    vwVectorToAngle(sp70, (f32 *)(arg1));
+    sp70[2] = fparg0;
+    vuUnitMatrix(sp30);
+    shRotMatrixZ(sp30, sp30, sp70[2]);
+    shRotMatrixX(sp30, sp30, sp70[0]);
+    shRotMatrixY(sp30, sp30, sp70[1]);
+    for (var_a0 = 0; var_a0 < 4; var_a0 += 1) {
+        temp_a1 = (signed char *)(arg0 + (var_a0 * 0x60));
+        vuApplyMatrix(temp_a1, sp30, temp_a1);
+    }
 }

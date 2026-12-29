@@ -3358,3 +3358,30 @@ The game's vector functions are C with small inline VU0 helpers, not hand-writte
 - A one-case `switch (dp->x3) { case 0: ... }` gives `beq` + `b` where an `if` gives one `bne`.
 - A vector local whose stack slot is 0x40 bytes is a matrix.
 - `func_001B5590` has two groups of cases without a `break` in the original.
+
+Later findings on the same work:
+
+- Clamp macros read memory again: `x = (x < p->x0) ? p->x0 : ((x > q->x0) ? q->x0 : x)`, without temporaries.
+- `cvt.w.s` comes from an inline helper (`fpToInt`); a plain `(int)` cast calls a library function.
+- A local vector filled from constant data is a struct assignment (`vuInit`); a loop of eight 8-byte steps is a struct
+  assignment of a matrix with 4-byte alignment (`mtxCopy`).
+- The type of a parameter decides which argument is set up first: an argument that needs no conversion and one that does
+  are ordered differently. Mixed `float *` / `void *` prototypes solved several functions (`f(float *, void *, float *)`).
+- A loop limit held in a register is a variable (`n = 24; for (i = 0; i < n; i++)`), declared after the counter.
+- `.set noreorder` inside a helper makes the compiler forget which registers hold the same value. Helpers whose code uses the
+  incoming argument register afterwards (`vuDistSq`) must not have it; the maximum and minimum helpers write into their first
+  argument (`max.s a, a, b`) and have none either.
+- `__fixunssfsi` (`func_002C1CF0`) is a `(unsigned int)` cast.
+- Values computed before a complicated first argument (`&table[count]`) were in local variables of the loop body.
+
+### Collision checks
+
+`include/sh_collision.h` describes the data of the line checks (names from the symbol list, field meanings read from the code):
+
+- `ClPlane` (0x50 bytes): byte 0 is zero at the end of a list, byte 1 selects three or four corners, `x8` is a kind of surface
+  (`0xC` is skipped by the sword check; `9`, `0xB` and `0xC` by the eye check; the "no thru" check skips none), then four corners.
+- `ClHit` (0x40): what was hit (0 nothing, 1 plane, 2 column, 3 character), the point, the plane equation, the plane.
+- `ClBlock`: a piece of the map with lists of plane numbers for 16 cells of 5000 x 5000 units, ended by -1.
+- Moving walls and floors: two tables (`D_004C59B0` with 32 lists, `D_004C5920` with 16), one of the two sets is in use.
+- Characters: `D_004C68C0`, two sets of 32 entries of 0xE0 bytes.
+
