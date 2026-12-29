@@ -1,359 +1,138 @@
-/* CFLAGS: -O0 */
-#include "saigo_as_2001.h"
+/* CFLAGS: -O2,p */
 #include "version.h"
-/* enSetHitColumn (src/Enemy/en_common.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_002D2E40[];
-extern char D_002D2E50[];
-extern char D_00588F10[];
-void clSetCharaHitColumn(void);
-void enGetSkeletonVector(void);
-void fogMoveObj(void);
-void fogSetObj2(void);
-void fogEraseObj(void);
-void fogSetObjSize(void);
-void fogGetObj(void);
-void shRotVectorY(void);
-asm void enSetHitColumn(void) {
-    addiu $sp, $sp, -176
-    sq $ra, 0x30($sp)
-    sq $s1, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f23, 0xC($sp)
-    swc1 $f22, 0x8($sp)
-    swc1 $f21, 0x4($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s1, $a0, $zero
-    lw $v0, 0x10($a0)
-    andi $v0, $v0, 0x8
-    .word 0x14400006 /* bnez $v0, .L00147AF8 */
-    nop
-    lw $v1, 0x20($s1)
-    lw $v0, 0x170($v1)
-    andi $v0, $v0, 0x400
-    .word 0x14400013 /* bnez $v0, .L00147B40 */
-    nop
-    la $v0, D_00588F10
-    subu $v1, $s1, $v0
-    lui $v0, (0x78787879 >> 16)
-    ori $v0, $v0, (0x78787879 & 0xFFFF)
-    mult $zero, $v0, $v1
-    srl $v1, $v1, 31
-    nop
-    mfhi $v0
-    sra $v0, $v0, 7
-    addu $v0, $v0, $v1
-    addiu $v0, $v0, 0xA
-    dsll32 $a0, $v0, 0
-    dsra32 $a0, $a0, 0
-    jal fogEraseObj
-    nop
-    .word V2001(0x10000115, 0x10000116) /* b .L00147F90 */
-    nop
-    addiu $s0, $v1, 0x20
-    lwc1 $f20, 0x7C($s1)
-    lwc1 $f21, 0x84($s1)
-    lwc1 $f22, 0x8C($s1)
-    lwc1 $f23, 0x94($s1)
-    addiu $v0, $zero, 0x1
-    sb $v0, 0x40($sp)
-    addiu $v0, $zero, 0x3
-    sb $v0, 0x41($sp)
-    lbu $v0, 0x5($s1)
-    sw $v0, 0x44($sp)
-    addiu $a0, $zero, 0xC
-    sw $a0, 0x48($sp)
-    addiu $v0, $sp, 0x50
-    lqc2 $vf4, 0x0($s0)
-    vmove.w $vf4, $vf0
-    sqc2 $vf4, 0x0($v0)
-    addiu $v0, $sp, 0x60
-    sq $zero, 0x0($v0)
-    lw $v1, 0x10($s1)
-    andi $v0, $v1, 0x20
-    .word 0x10400010 /* beqz $v0, .L00147BD8 */
-    nop
-    lwc1 $f0, 0x54($sp)
-    add.s $f0, $f0, $f20
-    swc1 $f0, 0x54($sp)
-    lwc1 $f0, 0x4($s0)
-    sub.s $f0, $f0, $f20
-    swc1 $f0, 0x64($sp)
-    swc1 $f21, 0x6C($sp)
-    lwc1 $f0, 0x4($s0)
-    lw $v0, 0x20($s1)
-    swc1 $f0, 0xA8($v0)
-    lwc1 $f0, 0x4($s0)
-    lw $v0, 0x20($s1)
-    swc1 $f0, 0xA4($v0)
-    .word V2001(0x1000008E, 0x1000008F) /* b .L00147E0C */
-    nop
-    andi $v0, $v1, 0x40
-    .word V2001(0x1040004D, 0x1040004E) /* beqz $v0, .L00147D14 */
-    nop
-    andi $v0, $v1, 0x400
-    .word V2001(0x1440002A, 0x1440002B) /* bnez $v0, .L00147C94 */
-    nop
-    lb $v0, 0xB($s1)
-    slti $v0, $v0, 0xA
-    .word V2001(0x14400026, 0x14400027) /* bnez $v0, .L00147C94 */
-    nop
-    lb $v1, 0x0($s1)
-    .word V2001(0x1464000D, 0x1464000E) /* bne $v1, $a0, .L00147C3C */
-    nop
-    addiu $a0, $sp, 0xA0
-    addiu $v1, $s1, 0xC0
-    lui $v0, (0x3F4CCCCD >> 16)
-    ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    mtc1 $v0, $f0
-#ifdef VERSION_2001
-    nop
-#endif
-    mfc1 $t7, $f0
-    lqc2 $vf4, 0x0($v1)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyzw $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($a0)
-    .word 0x1000000F /* b .L00147C74 */
-    nop
-    la $v0, D_002D2E40
-    addu $v0, $v0, $v1
-    lb $a2, 0x0($v0)
-    addiu $a0, $sp, 0xA0
-    paddub $a1, $s1, $zero
-    jal enGetSkeletonVector
-    nop
-    lw $v0, 0x20($s1)
-    addiu $a0, $sp, 0xA0
-    paddub $a1, $a0, $zero
-    lwc1 $f12, 0x34($v0)
-    jal shRotVectorY
-    nop
-    lwc1 $f1, 0x50($sp)
-    lwc1 $f0, 0xA0($sp)
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x50($sp)
-    lwc1 $f1, 0x58($sp)
-    lwc1 $f0, 0xA8($sp)
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x58($sp)
-    lb $v1, 0x0($s1)
-    addiu $v0, $zero, 0xA
-    .word 0x1462000D /* bne $v1, $v0, .L00147CD4 */
-    nop
-    lwc1 $f0, 0x4($s0)
-    lui $v0, (0x43FA0000 >> 16)
-    mtc1 $v0, $f2
-    nop
-    add.s $f0, $f2, $f0
-    swc1 $f0, 0x64($sp)
-    lwc1 $f1, 0x54($sp)
-    add.s $f0, $f2, $f21
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x54($sp)
-    .word 0x10000006 /* b .L00147CE8 */
-    nop
-    lwc1 $f0, 0x4($s0)
-    swc1 $f0, 0x64($sp)
-    lwc1 $f0, 0x54($sp)
-    add.s $f0, $f0, $f21
-    swc1 $f0, 0x54($sp)
-    swc1 $f20, 0x6C($sp)
-    lwc1 $f0, 0x4($s0)
-    add.s $f0, $f0, $f22
-    lw $v0, 0x20($s1)
-    swc1 $f0, 0xA8($v0)
-    lwc1 $f0, 0x4($s0)
-    add.s $f0, $f0, $f23
-    lw $v0, 0x20($s1)
-    swc1 $f0, 0xA4($v0)
-    .word 0x1000003F /* b .L00147E0C */
-    nop
-    andi $v0, $v1, 0x400
-    .word 0x1440001C /* bnez $v0, .L00147D8C */
-    nop
-    lb $v0, 0xB($s1)
-    slti $v0, $v0, 0xA
-    .word 0x14400018 /* bnez $v0, .L00147D8C */
-    nop
-    lb $v1, 0x0($s1)
-    la $v0, D_002D2E40
-    addu $v0, $v0, $v1
-    lb $a2, 0x0($v0)
-    addiu $a0, $sp, 0xA0
-    paddub $a1, $s1, $zero
-    jal enGetSkeletonVector
-    nop
-    lw $v0, 0x20($s1)
-    addiu $a0, $sp, 0xA0
-    paddub $a1, $a0, $zero
-    lwc1 $f12, 0x34($v0)
-    jal shRotVectorY
-    nop
-    lwc1 $f1, 0x50($sp)
-    lwc1 $f0, 0xA0($sp)
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x50($sp)
-    lwc1 $f1, 0x58($sp)
-    lwc1 $f0, 0xA8($sp)
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x58($sp)
-    lb $v1, 0x0($s1)
-    addiu $v0, $zero, 0xB
-    .word 0x14620011 /* bne $v1, $v0, .L00147DDC */
-    nop
-    lb $v0, 0x2($s1)
-    slti $at, $v0, 0x5
-    .word 0x1020000D /* beqz $at, .L00147DDC */
-    nop
-    lwc1 $f0, 0x4($s0)
-    lui $v0, (0x43C80000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x54($sp)
-    lwc1 $f0, 0x4($s0)
-    sub.s $f0, $f0, $f21
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x64($sp)
-    .word 0x10000004 /* b .L00147DE8 */
-    nop
-    lwc1 $f0, 0x4($s0)
-    sub.s $f0, $f0, $f21
-    swc1 $f0, 0x64($sp)
-    swc1 $f20, 0x6C($sp)
-    lwc1 $f0, 0x4($s0)
-    sub.s $f0, $f0, $f22
-    lw $v0, 0x20($s1)
-    swc1 $f0, 0xA8($v0)
-    lwc1 $f0, 0x4($s0)
-    sub.s $f0, $f0, $f23
-    lw $v0, 0x20($s1)
-    swc1 $f0, 0xA4($v0)
-    addiu $v0, $sp, 0x40
-    addiu $a1, $sp, 0x70
-    lq $a0, 0x0($v0)
-    lq $v1, 0x10($v0)
-    lq $v0, 0x20($v0)
-    sq $a0, 0x0($a1)
-    sq $v1, 0x10($a1)
-    sq $v0, 0x20($a1)
-    lb $v0, 0x0($s1)
-    sll $v1, $v0, 2
-    la $v0, D_002D2E50
-    addu $v0, $v0, $v1
-    lwc1 $f1, 0x9C($sp)
-    lwc1 $f0, 0x0($v0)
-    mul.s $f0, $f1, $f0
-    swc1 $f0, 0x9C($sp)
-    lw $v0, 0x20($s1)
-    lw $v0, 0x170($v0)
-    andi $v0, $v0, 0x4
-    .word 0x10400006 /* beqz $v0, .L00147E78 */
-    nop
-    lui $v0, (0x3FC00000 >> 16)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x9C($sp)
-    mul.s $f0, $f0, $f1
-    swc1 $f0, 0x9C($sp)
-    lw $v0, 0x10($s1)
-    andi $v0, $v0, 0x10
-    .word 0x10400002 /* beqz $v0, .L00147E8C */
-    nop
-    sw $zero, 0x6C($sp)
-    lw $v0, 0x10($s1)
-    andi $v0, $v0, 0x2
-    .word 0x1040000A /* beqz $v0, .L00147EC0 */
-    nop
-    addiu $a0, $sp, 0x40
-    addiu $a1, $sp, 0x70
-    lw $a2, 0x20($s1)
-#ifndef VERSION_2001
-    .word 0x3C020015 /* lui $v0, %hi(enFlyingFunc) */
-    .word 0x24478640 /* addiu $a3, $v0, %lo(enFlyingFunc) */
-#elif defined(VERSION_PAL)
-    .word 0x3C020014 /* lui %hi(D_00148640) */
-    .word 0x24476340 /* addiu %lo(D_00148640) */
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef long long s64; typedef float f32;
+typedef int u128 __attribute__((mode(TI)));
+#define NULL ((void *)0)
+f32 clSetCharaHitColumn(void *, void *, void *, void *);
+f32 enGetSkeletonVector(float *, void *, s32);
+void fogMoveObj(s64, void *);
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
+void fogSetObj2(s64, void *, f32);
 #else
-    .word 0x3C020014 /* lui %hi(D_00148640) */
-    .word 0x24477890 /* addiu %lo(D_00148640) */
+void fogSetObj2(f32, s64, void *);
 #endif
-    jal clSetCharaHitColumn
-    nop
-    .word 0x10000035 /* b .L00147F90 */
-    nop
-    addiu $a0, $sp, 0x40
-    addiu $a1, $sp, 0x70
-    lw $a2, 0x20($s1)
-    paddub $a3, $zero, $zero
-    jal clSetCharaHitColumn
-    nop
-    la $v0, D_00588F10
-    subu $v1, $s1, $v0
-    lui $v0, (0x78787879 >> 16)
-    ori $v0, $v0, (0x78787879 & 0xFFFF)
-    mult $zero, $v0, $v1
-    srl $v1, $v1, 31
-    nop
-    mfhi $v0
-    sra $v0, $v0, 7
-    addu $v0, $v0, $v1
-    addiu $s0, $v0, 0xA
-    dsll32 $a0, $s0, 0
-    dsra32 $a0, $a0, 0
-    jal fogGetObj
-    nop
-    lwc1 $f0, 0x64($sp)
-    swc1 $f0, 0x54($sp)
-    .word 0x10400011 /* beqz $v0, .L00147F68 */
-    nop
-    dsll32 $a0, $s0, 0
-    dsra32 $a0, $a0, 0
-    addiu $a1, $sp, 0x50
-    jal fogMoveObj
-    nop
-#ifdef VERSION_2001
-    .word 0x0010203C /* dsll32 a0,s0,0x0 */
-    .word 0x0004203F /* dsra32 a0,a0,0x0 */
+s32 fogEraseObj(s64);
+void fogSetObjSize(s64, f32);
+s32 fogGetObj(s64);
+f32 shRotVectorY(f32, void *, void *);
+
+typedef int u128 __attribute__((mode(TI)));
+extern s8 D_002D2E40[];
+extern f32 D_002D2E50;
+extern s32 enFlyingFunc;
+
+typedef struct { s8 p0[0x34]; f32 x34; s8 p38[0x6C]; f32 xA4; f32 xA8; s8 pAC[0xC4]; s32 x170; } S1;
+typedef struct { s8 x0; s8 p1[0x1]; s8 x2; s8 p3[0x2]; u8 x5; s8 p6[0x5]; s8 xB; s8 pC[0x4]; s32 x10; s8 p14[0xC]; S1 *x20; s8 p24[0x58]; f32 x7C; s8 p80[0x4]; f32 x84; s8 p88[0x4]; f32 x8C; s8 p90[0x4]; f32 x94; s8 p98[0x78]; } Arg0;
+typedef struct { s8 x0; s8 x1; s8 p2[2]; s32 x4; s32 x8; s32 xC; float x10[4]; float x20[4]; } Que __attribute__((aligned(16)));
+typedef struct { s8 p0[0x20]; s8 x20[0x150]; s32 x170; } S3;
+typedef struct { s8 p0[0x4]; f32 x4; } S4;
+extern Arg0 D_00588F10[];
+#define ENO(p) ((p) - D_00588F10)
+void enSetHitColumn(Arg0 *arg0) {
+    Que sp40;
+    Que sp70;
+    VuVec spA0;
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f23;
+    s32 temp_v0_2;
+    s32 temp_v1_2;
+    s32 temp_s0_2;
+    s32 temp_v1_3;
+    S4 *temp_s0;
+    S3 *temp_v1;
+
+    if ((arg0->x10 & 8) || (temp_v1 = (void *)(arg0->x20), ((temp_v1->x170 & 0x400) == 0))) {
+        fogEraseObj(ENO(arg0) + 10);
+        return;
+    }
+    temp_s0 = (void *)temp_v1->x20;
+    temp_f20 = arg0->x7C;
+    temp_f21 = arg0->x84;
+    temp_f22 = arg0->x8C;
+    temp_f23 = arg0->x94;
+    sp40.x0 = 1;
+    sp40.x1 = 3;
+    sp40.x4 = arg0->x5;
+    sp40.x8 = 0xC;
+    vuCopyPoint(sp40.x10, temp_s0);
+    vuZero(sp40.x20);
+    temp_v1_2 = arg0->x10;
+    if (temp_v1_2 & 0x20) {
+        sp40.x10[1] += temp_f20;
+        sp40.x20[1] = temp_s0->x4 - temp_f20;
+        sp40.x20[3] = temp_f21;
+        arg0->x20->xA8 = temp_s0->x4;
+        arg0->x20->xA4 = temp_s0->x4;
+    } else if (temp_v1_2 & 0x40) {
+        if (!(temp_v1_2 & 0x400) && (arg0->xB >= 0xA)) {
+            temp_v1_3 = arg0->x0;
+            if (temp_v1_3 == 0xC) {
+                vuScale(spA0, (s8 *)arg0 + 0xC0, 0.8f);
+            } else {
+                enGetSkeletonVector(spA0, arg0, D_002D2E40[temp_v1_3]);
+                shRotVectorY(arg0->x20->x34, spA0, spA0);
+            }
+            sp40.x10[0] += spA0[0];
+            sp40.x10[2] += spA0[2];
+        }
+        if (arg0->x0 == 0xA) {
+            sp40.x20[1] = 500.0f + temp_s0->x4;
+            sp40.x10[1] += 500.0f + temp_f21;
+        } else {
+            sp40.x20[1] = temp_s0->x4;
+            sp40.x10[1] += temp_f21;
+        }
+        sp40.x20[3] = temp_f20;
+        arg0->x20->xA8 = temp_s0->x4 + temp_f22;
+        arg0->x20->xA4 = temp_s0->x4 + temp_f23;
+    } else {
+        if (!(temp_v1_2 & 0x400) && (arg0->xB >= 0xA)) {
+            enGetSkeletonVector(spA0, arg0, D_002D2E40[arg0->x0]);
+            shRotVectorY(arg0->x20->x34, spA0, spA0);
+            sp40.x10[0] += spA0[0];
+            sp40.x10[2] += spA0[2];
+        }
+        if ((arg0->x0 == 0xB) && (arg0->x2 < 5)) {
+            sp40.x10[1] = 400.0f + temp_s0->x4;
+            sp40.x20[1] = 400.0f + (temp_s0->x4 - temp_f21);
+        } else {
+            sp40.x20[1] = temp_s0->x4 - temp_f21;
+        }
+        sp40.x20[3] = temp_f20;
+        arg0->x20->xA8 = temp_s0->x4 - temp_f22;
+        arg0->x20->xA4 = temp_s0->x4 - temp_f23;
+    }
+    sp70 = sp40;
+    sp70.x20[3] *= *(f32 *)((s8 *)&D_002D2E50 + (arg0->x0 * 4));
+    if (arg0->x20->x170 & 4) {
+        sp70.x20[3] *= 1.5f;
+    }
+    if (arg0->x10 & 0x10) {
+        sp40.x20[3] = 0.0f;
+    }
+    if (arg0->x10 & 2) {
+        clSetCharaHitColumn(&sp40, &sp70, (s8 *)(arg0->x20), (s8 *)(&enFlyingFunc));
+        return;
+    }
+    clSetCharaHitColumn(&sp40, &sp70, (s8 *)(arg0->x20), NULL);
+    temp_s0_2 = ENO(arg0) + 10;
+    temp_v0_2 = fogGetObj(temp_s0_2);
+    sp40.x10[1] = sp40.x20[1];
+    if (temp_v0_2 != 0) {
+        fogMoveObj(temp_s0_2, sp40.x10);
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
+        fogSetObjSize((s64)temp_s0_2, 0.8f * sp40.x20[3]);
+#else
+        fogSetObjSize(temp_s0_2, 0.8f * sp40.x20[3]);
 #endif
-    lui $v0, (0x3F4CCCCD >> 16)
-    ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x6C($sp)
-    mul.s $f12, $f1, $f0
-#ifndef VERSION_2001
-    dsll32 $a0, $s0, 0
-    dsra32 $a0, $a0, 0
+        return;
+    }
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
+    fogSetObj2(temp_s0_2, sp40.x10, 0.8f * sp40.x20[3]);
+#else
+    fogSetObj2(0.8f * sp40.x20[3], temp_s0_2, sp40.x10);
 #endif
-    jal fogSetObjSize
-    nop
-    .word 0x1000000B /* b .L00147F90 */
-    nop
-#ifdef VERSION_2001
-    .word 0x0010203C /* dsll32 a0,s0,0x0 */
-    .word 0x0004203F /* dsra32 a0,a0,0x0 */
-    addiu $a1, $sp, 0x50
-#endif
-    lui $v0, (0x3F4CCCCD >> 16)
-    ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x6C($sp)
-    mul.s $f12, $f1, $f0
-#ifndef VERSION_2001
-    dsll32 $a0, $s0, 0
-    dsra32 $a0, $a0, 0
-    addiu $a1, $sp, 0x50
-#endif
-    jal fogSetObj2
-    nop
-    lq $ra, 0x30($sp)
-    lq $s1, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f23, 0xC($sp)
-    lwc1 $f22, 0x8($sp)
-    lwc1 $f21, 0x4($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0xB0
-    jr $ra
-    nop
 }

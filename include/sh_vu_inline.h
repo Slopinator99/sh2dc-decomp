@@ -509,6 +509,19 @@ static inline void vuCopyXYZ(void *d_, void *s_) {
         sw t7, 8(d)
     }
 }
+/* the same, addresses not folded into the offsets */
+static inline void vuCopyXYZN(void *d_, void *s_) {
+    register void *d = d_;
+    register void *s = s_;
+    asm {
+        ASM_NOREORDER
+        lq t7, 0(s)
+        sd t7, 0(d)
+        pcpyud t7, t7, zero
+        sw t7, 8(d)
+        ASM_REORDER
+    }
+}
 /* |x| */
 static inline float fpAbs(float x_) {
     register float x = x_;

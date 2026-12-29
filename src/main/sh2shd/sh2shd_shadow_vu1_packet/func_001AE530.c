@@ -1,133 +1,48 @@
-/* CFLAGS: -O0 */
-#include "saigo_as_2001.h"
+/* CFLAGS: -O2,p */
 #include "version.h"
-/* drop_shadow_micro_init (src/sh2shd/sh2shd_shadow_vu1_packet.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void drop_shadow_micro_init(void) {
-    addiu $sp, $sp, -64
-    paddub $a3, $a2, $zero
-    addiu $v1, $sp, 0x0
-    vsub.xyzw $vf5, $vf0, $vf0
-    vsub.xyzw $vf6, $vf0, $vf0
-    vmr32.xyzw $vf4, $vf0
-    vaddw.y $vf5, $vf0, $vf0w
-    vaddw.x $vf6, $vf0, $vf0w
-    sqc2 $vf0, 0x30($v1)
-    sqc2 $vf4, 0x20($v1)
-    sqc2 $vf5, 0x10($v1)
-    sqc2 $vf6, 0x0($v1)
-#ifndef VERSION_2001
-    addiu $a2, $a0, 0x40
-#endif
-    lq $t6, 0x0($v1)
-    lq $t7, 0x10($v1)
-#ifndef VERSION_2001
-    sq $t6, 0x0($a2)
-    sq $t7, 0x10($a2)
-#else
-    sq $t6, 0x40($a0)
-    sq $t7, 0x50($a0)
-#endif
-    lq $t6, 0x20($v1)
-    lq $t7, 0x30($v1)
-#ifndef VERSION_2001
-    sq $t6, 0x20($a2)
-    sq $t7, 0x30($a2)
-    addiu $a2, $a0, 0x80
-#else
-    sq $t6, 0x60($a0)
-    sq $t7, 0x70($a0)
-#endif
-    lq $t6, 0x0($v1)
-    lq $t7, 0x10($v1)
-#ifndef VERSION_2001
-    sq $t6, 0x0($a2)
-    sq $t7, 0x10($a2)
-#else
-    sq $t6, 0x80($a0)
-    sq $t7, 0x90($a0)
-#endif
-    lq $t6, 0x20($v1)
-    lq $t7, 0x30($v1)
-#ifndef VERSION_2001
-    sq $t6, 0x20($a2)
-    sq $t7, 0x30($a2)
-    lw $v1, 0xC($a3)
-#else
-    sq $t6, 0xA0($a0)
-    sq $t7, 0xB0($a0)
-    lw $v1, 0xC($a2)
-#endif
-    sw $v1, 0xC0($a0)
-#ifndef VERSION_2001
-    lw $v1, 0xC($a3)
-#else
-    lw $v1, 0xC($a2)
-#endif
-    sw $v1, 0xC4($a0)
-#ifndef VERSION_2001
-    lw $v1, 0xC($a3)
-#else
-    lw $v1, 0xC($a2)
-#endif
-    sw $v1, 0xC8($a0)
-    addiu $v1, $zero, 0x80
-    sw $v1, 0xCC($a0)
-    lui $v1, (0x10000000 >> 16)
-    dsll32 $v1, $v1, 0
-    ori $v1, $v1, 0x1
-    sd $v1, 0xD0($a0)
-    addiu $v1, $zero, 0x1
-    sd $v1, 0xD8($a0)
-    ori $v1, $zero, 0x8000
-    sd $v1, 0xE0($a0)
-    sd $zero, 0xE8($a0)
-    lui $v1, (0x20224000 >> 16)
-    ori $v1, $v1, (0x20224000 & 0xFFFF)
-    dsll32 $v1, $v1, 0
-    ori $v1, $v1, 0x8000
-    sd $v1, 0xF0($a0)
-    addiu $v1, $zero, 0x41
-    sd $v1, 0xF8($a0)
-    .word 0x3C01002D /* lui $at, %hi(D_002D6E10) */
-    .word 0xC4236E10 /* lwc1 $f3, %lo(D_002D6E10)($at) */
-    .word 0x3C01002D /* lui $at, %hi(D_002D6E18) */
-    .word 0xC4206E18 /* lwc1 $f0, %lo(D_002D6E18)($at) */
-    mula.s $f3, $f0
-    .word 0x3C01002D /* lui $at, %hi(D_002D6E14) */
-    .word 0xC4226E14 /* lwc1 $f2, %lo(D_002D6E14)($at) */
-    .word 0x3C01002D /* lui $at, %hi(D_002D6E1C) */
-    .word 0xC4206E1C /* lwc1 $f0, %lo(D_002D6E1C)($at) */
-    msub.s $f1, $f2, $f0
-    sub.s $f0, $f3, $f2
-    div.s $f0, $f1, $f0
-    swc1 $f0, 0x108($a0)
-    .word 0x3C01002D /* lui $at, %hi(D_002D6E10) */
-    .word 0xC4246E10 /* lwc1 $f4, %lo(D_002D6E10)($at) */
-    .word 0x3C01002D /* lui $at, %hi(D_002D6E14) */
-    .word 0xC4236E14 /* lwc1 $f3, %lo(D_002D6E14)($at) */
-    mul.s $f2, $f4, $f3
-    .word 0x3C01002D /* lui $at, %hi(D_002D6E1C) */
-    .word 0xC4216E1C /* lwc1 $f1, %lo(D_002D6E1C)($at) */
-    .word 0x3C01002D /* lui $at, %hi(D_002D6E18) */
-    .word 0xC4206E18 /* lwc1 $f0, %lo(D_002D6E18)($at) */
-    sub.s $f0, $f1, $f0
-    mul.s $f1, $f2, $f0
-    sub.s $f0, $f4, $f3
-    div.s $f0, $f1, $f0
-    swc1 $f0, 0x10C($a0)
-    lq $a2, 0x1B20($a1)
-    sq $a2, 0x110($a0)
-    lwc1 $f0, 0x4($a3)
-    swc1 $f0, 0x120($a0)
-    lwc1 $f0, 0x8($a3)
-    swc1 $f0, 0x124($a0)
-    sw $zero, 0x128($a0)
-    sw $zero, 0x12C($a0)
-    sw $zero, 0x130($a0)
-    sw $zero, 0x140($a0)
-    sw $zero, 0x144($a0)
-    addiu $sp, $sp, 0x40
-    jr $ra
-    nop
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef long long s64; typedef float f32;
+typedef int u128 __attribute__((mode(TI)));
+extern float D_002D6E10;
+extern float D_002D6E14;
+extern float D_002D6E18;
+extern float D_002D6E1C;
+
+typedef int u128 __attribute__((mode(TI)));
+typedef struct { s8 p0[0x40]; s8 x40[0x80]; s32 xC0; s32 xC4; s32 xC8; s32 xCC; s64 xD0; s64 xD8; s64 xE0; s64 xE8; s64 xF0; s64 xF8; s8 p100[0x8]; f32 x108; f32 x10C; u128 x110; f32 x120; f32 x124; s32 x128; s32 x12C; s32 x130; s8 p134[0xC]; s32 x140; s32 x144; } Arg0;
+typedef struct { s8 p0[0x4]; f32 x4; f32 x8; s32 xC; } Arg2;
+typedef struct { s8 p0[0x1B20]; u128 x1B20; } Arg1;
+static inline void copyQwA2(void *d_, void *s_) {
+    register void *d = d_;
+    register void *s = s_;
+    asm {
+        lq a2, 0(s)
+        sq a2, 0(d)
+    }
+}
+void drop_shadow_micro_init(Arg0 *arg0, Arg1 *arg1, Arg2 *arg2) {
+    float sp0[16] __attribute__((aligned(16)));
+    vuUnitMatrix(sp0);
+    vuCopyMatrixTo(sp0, (s8 *)arg0->x40);
+    vuCopyMatrixTo(sp0, (s8 *)arg0 + 0x80);
+    arg0->xC0 = arg2->xC;
+    arg0->xC4 = arg2->xC;
+    arg0->xC8 = arg2->xC;
+    arg0->xCC = 0x80;
+    arg0->xD0 = 0x1000000000000001L;
+    arg0->xD8 = 1;
+    arg0->xE0 = 0x8000;
+    arg0->xE8 = 0;
+    arg0->xF0 = 0x2022400000008000L;
+    arg0->xF8 = 0x41;
+    arg0->x108 = ((D_002D6E10 * D_002D6E18) - (D_002D6E14 * D_002D6E1C)) / (D_002D6E10 - D_002D6E14);
+    arg0->x10C = (D_002D6E10 * D_002D6E14 * (D_002D6E1C - D_002D6E18)) / (D_002D6E10 - D_002D6E14);
+    copyQwA2(&arg0->x110, &arg1->x1B20);
+    arg0->x120 = arg2->x4;
+    arg0->x124 = arg2->x8;
+    arg0->x128 = 0;
+    arg0->x12C = 0;
+    arg0->x130 = 0;
+    arg0->x140 = 0;
+    arg0->x144 = 0;
 }

@@ -3399,6 +3399,19 @@ Later findings on the same work:
 - A source whose code differs per version only through a shared header still needs `#include "version.h"`: the version
   builds use it to decide what to compile again. Without it the function is reported as "not linked".
 - Values computed before a complicated first argument (`&table[count]`) were in local variables of the loop body.
+- A register written by name inside an inline `asm` (`lq a2, 0(s)`) moves an argument that lives there to another register.
+  A stray `paddub a3,a2` at the start of a function points to this (001AE530).
+- Tests whose result is not used still compile to branches: `(n >= 0) && (n < 16);` as a statement, and
+  `d = (d > PI) ? d : ((d < -PI) ? d : d);`. The original probably had range checks there that were turned off (0020C870).
+- Table index casts such as `(p - table) + 10` passed to a `long long` parameter show as `dsll32`/`dsra32`. The parameter
+  list of the called function decides this, also for a call where the pair comes before the other arguments (00147AB0).
+- The load order of several float constants in one call (`enSetNewSize`, `vcCamMatNoise`) depends on what comes before the
+  call in the function and on whether a constant is written as a number or as an expression. Solve it from the top down.
+- `(u32)f` compiles to a call of 002C1CF0, a compiler helper; 0013FB10 and 00154820 (near-matches) keep `a0`/`a1` free around
+  such calls, reason unknown.
+- `MariaDamageMotionNo` (0020C870): the 2001 versions have a table of 24 entries instead of 30, and other limits (0x23/0x24
+  instead of 0x29/0x2A).
+- `enTYUCheckWall` (0016CD40): the 2001 versions check the second line from a different buffer and do not compare distances.
 
 ### Collision checks
 
