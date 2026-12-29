@@ -1,128 +1,34 @@
-/* CFLAGS: -O0 */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enSetTimer(void);
-void enReduceTimer(void);
-void shAngleRegulate(void);
-void shSway1f(void);
-asm void func_0016E0B0(void) {
-    addiu $sp, $sp, -48
-    sq $ra, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    lb $v1, 0x8($a0)
-    addiu $v0, $zero, 0x8
-    .word 0x10620004 /* beq $v1, $v0, .L0016E0DC */
-    nop
-    addiu $v0, $zero, 0x9
-    .word 0x14620007 /* bne $v1, $v0, .L0016E0F4 */
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x3C
-    jal enSetTimer
-    nop
-    .word 0x1000004A /* b .L0016E218 */
-    nop
-    jal enReduceTimer
-    nop
-    .word 0x1C400046 /* bgtz $v0, .L0016E218 */
-    nop
-    lui $v0, (0xC0A00000 >> 16)
-    mtc1 $v0, $f12
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f13
-    jal shSway1f
-    nop
-    lwc1 $f1, 0xD8($s0)
-    adda.s $f1, $f0
-    lui $v0, (0x3D4CCCCD >> 16)
-    ori $v0, $v0, (0x3D4CCCCD & 0xFFFF)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0xD0($s0)
-    msub.s $f1, $f1, $f0
-    lui $v0, (0x3F733333 >> 16)
-    ori $v0, $v0, (0x3F733333 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f1
-    swc1 $f0, 0xD8($s0)
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f13
-    lui $v0, (0xC0A00000 >> 16)
-    mtc1 $v0, $f12
-    jal shSway1f
-    nop
-    lwc1 $f1, 0xDC($s0)
-    adda.s $f1, $f0
-    lui $v0, (0x3D4CCCCD >> 16)
-    ori $v0, $v0, (0x3D4CCCCD & 0xFFFF)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0xD4($s0)
-    msub.s $f1, $f1, $f0
-    lui $v0, (0x3F733333 >> 16)
-    ori $v0, $v0, (0x3F733333 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f1
-    swc1 $f0, 0xDC($s0)
-    lwc1 $f1, 0xD8($s0)
-    lwc1 $f0, 0xD0($s0)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0xD0($s0)
-    lwc1 $f0, 0xD4($s0)
-    add.s $f0, $f0, $f0
-    swc1 $f0, 0xD4($s0)
-    lui $v0, (0xBC8EFA35 >> 16)
-    ori $v0, $v0, (0xBC8EFA35 & 0xFFFF)
-    mtc1 $v0, $f12
-    lui $v0, (0x3DCCCCCD >> 16)
-    ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
-    mtc1 $v0, $f13
-    jal shSway1f
-    nop
-    lwc1 $f1, 0xE8($s0)
-    add.s $f1, $f1, $f0
-    lui $v0, (0x3F666666 >> 16)
-    ori $v0, $v0, (0x3F666666 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f1
-    swc1 $f0, 0xE8($s0)
-    lw $v0, 0x20($s0)
-    lwc1 $f1, 0x34($v0)
-    lwc1 $f0, 0xE8($s0)
-    add.s $f12, $f1, $f0
-    jal shAngleRegulate
-    nop
-    lw $v1, 0x20($s0)
-    swc1 $f0, 0x34($v1)
-    addiu $a0, $sp, 0x20
-    sq $zero, 0x0($a0)
-    lwc1 $f0, 0xD0($s0)
-    swc1 $f0, 0x20($sp)
-    lwc1 $f0, 0xD4($s0)
-    swc1 $f0, 0x28($sp)
-    lw $v1, 0x20($s0)
-    addiu $v1, $v1, 0x60
-    lqc2 $vf4, 0x0($a0)
-    lqc2 $vf5, 0x0($v1)
-    lqc2 $vf6, 0x10($v1)
-    vmulax.xyzw $ACC, $vf5, $vf4x
-    lqc2 $vf5, 0x20($v1)
-    vmadday.xyzw $ACC, $vf6, $vf4y
-    lqc2 $vf6, 0x30($v1)
-    vmaddaz.xyzw $ACC, $vf5, $vf4z
-    vmaddw.xyzw $vf4, $vf6, $vf4w
-    sqc2 $vf4, 0x0($a0)
-    lw $v1, 0x20($s0)
-    addiu $a1, $v1, 0x20
-    addiu $v1, $s0, 0xC0
-    lqc2 $vf4, 0x0($v1)
-    lqc2 $vf5, 0x0($a0)
-    vadd.xyz $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a1)
-    lq $ra, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x30
-    jr $ra
-    nop
+/* CFLAGS: -O2,p */
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+void enSetTimer(void *, s32);
+s32 enReduceTimer(void *);
+f32 shAngleRegulate(f32);
+f32 shSway1f(f32, f32);
+typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; s8 p38[0x28]; s8 x60[0x10]; } S1;
+typedef struct { s8 p0[0x8]; s8 x8; s8 p9[0x17]; S1 *x20; s8 p24[0x9C]; s8 xC0[0x10]; f32 xD0; f32 xD4; f32 xD8; f32 xDC; s8 pE0[0x8]; f32 xE8; } Arg0;
+void func_0016E0B0(Arg0 *arg0) {
+    VuVec sp20;
+    s32 temp_v1;
+
+    temp_v1 = arg0->x8;
+    if ((temp_v1 == 8) || (temp_v1 == 9)) {
+        enSetTimer(arg0, 0x3C);
+    } else if (enReduceTimer(arg0) <= 0) {
+        {
+            f32 k0 = -5.0f;
+            arg0->xD8 = 0.95f * ((arg0->xD8 + shSway1f(k0, 1.0f)) - (0.05f * arg0->xD0));
+        }
+        arg0->xDC = 0.95f * ((arg0->xDC + shSway1f(-5.0f, 1.0f)) - (0.05f * arg0->xD4));
+        arg0->xD0 += arg0->xD8;
+        arg0->xD4 += arg0->xD4;
+        arg0->xE8 = 0.9f * (arg0->xE8 + shSway1f(-0.017453292f, 0.1f));
+        arg0->x20->x34 = shAngleRegulate(arg0->x20->x34 + arg0->xE8);
+    }
+    vuZero(sp20);
+    sp20[0] = arg0->xD0;
+    sp20[2] = arg0->xD4;
+    vuApplyMatrix(sp20, (s8 *)arg0->x20->x60, sp20);
+    vuAddXYZ((s8 *)arg0->x20->x20, (s8 *)arg0->xC0, sp20);
 }

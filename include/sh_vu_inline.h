@@ -1,5 +1,6 @@
 #ifndef SH_VU_INLINE_H
 #define SH_VU_INLINE_H
+#include "version.h"
 /* Inline vector helpers that the game's C code uses (VU0 macro mode). They stand for the original's own inline functions; the names are ours.
  * The parameters are copied to register locals: with `register` parameters mwcc evaluates the arguments in another order.
  * All pointers are 16-byte aligned vectors (x, y, z, w) or 4x4 matrices. */
@@ -10,10 +11,10 @@ static inline void vuCopy(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t7, 0(s)
         sq t7, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* d = (s.x, s.y, s.z, 1) */
@@ -21,11 +22,11 @@ static inline void vuCopyPoint(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lqc2 vf4, 0(s)
         vmove.w vf4, vf0
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* matrix d = matrix s */
@@ -33,7 +34,7 @@ static inline void vuCopyMatrix(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lq t6, 0(s)
         lq t7, 0x10(s)
         sq t6, 0(d)
@@ -42,7 +43,7 @@ static inline void vuCopyMatrix(void *d_, void *s_) {
         lq t7, 0x30(s)
         sq t6, 0x20(d)
         sq t7, 0x30(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* d = 0 */
@@ -56,12 +57,12 @@ static inline void vuAdd(void *d_, void *a_, void *b_) {
     register void *a = a_;
     register void *b = b_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lqc2 vf4, 0(a)
         lqc2 vf5, 0(b)
         vadd.xyzw vf4, vf4, vf5
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* d = a + b, w from a */
@@ -70,12 +71,12 @@ static inline void vuAddXYZ(void *d_, void *a_, void *b_) {
     register void *a = a_;
     register void *b = b_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lqc2 vf4, 0(a)
         lqc2 vf5, 0(b)
         vadd.xyz vf4, vf4, vf5
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* d = a - b */
@@ -84,12 +85,12 @@ static inline void vuSub(void *d_, void *a_, void *b_) {
     register void *a = a_;
     register void *b = b_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lqc2 vf4, 0(a)
         lqc2 vf5, 0(b)
         vsub.xyzw vf4, vf4, vf5
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* d = a - b, w from a */
@@ -98,12 +99,12 @@ static inline void vuSubXYZ(void *d_, void *a_, void *b_) {
     register void *a = a_;
     register void *b = b_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lqc2 vf4, 0(a)
         lqc2 vf5, 0(b)
         vsub.xyz vf4, vf4, vf5
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* d = s / k, w from s */
@@ -112,22 +113,16 @@ static inline void vuDivXYZ(void *d_, void *s_, float k_) {
     register void *s = s_;
     register float k = k_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lui t7, 0x3F80
         mtc1 t7, f8
-#if defined(VERSION_2001) || defined(VERSION_SAIGO)
-        nop
-#endif
         div.s f8, f8, k
         lqc2 vf4, 0(s)
         mfc1 t7, f8
-#if defined(VERSION_2001) || defined(VERSION_SAIGO)
-        nop
-#endif
         qmtc2.ni t7, vf5
         vmulx.xyz vf4, vf4, vf5x
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* d = s / |s| */
@@ -135,7 +130,7 @@ static inline void vuNormalize(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lqc2 vf4, 0(s)
         vmul.xyz vf5, vf4, vf4
         vaddy.x vf5, vf5, vf5y
@@ -144,14 +139,14 @@ static inline void vuNormalize(void *d_, void *s_) {
         vwaitq
         vmulq.xyz vf4, vf4, Q
         sqc2 vf4, 0(d)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* m = identity */
 static inline void vuUnitMatrix(void *m_) {
     register void *m = m_;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         vsub.xyzw vf5, vf0, vf0
         vsub.xyzw vf6, vf0, vf0
         vmr32.xyzw vf4, vf0
@@ -161,7 +156,7 @@ static inline void vuUnitMatrix(void *m_) {
         sqc2 vf4, 0x20(m)
         sqc2 vf5, 0x10(m)
         sqc2 vf6, 0(m)
-        .set reorder
+        ASM_REORDER
     }
 }
 /* a.x * b.x + a.y * b.y + a.z * b.z */
@@ -170,7 +165,7 @@ static inline float vuInnerProduct(float *a_, float *b_) {
     register float *b = b_;
     register float r;
     asm {
-        .set noreorder
+        ASM_NOREORDER
         lwc1 r, 0(a)
         lwc1 f8, 0(b)
         lwc1 f9, 4(a)
@@ -180,7 +175,248 @@ static inline float vuInnerProduct(float *a_, float *b_) {
         lwc1 f8, 8(b)
         madda.s f9, f10
         madd.s r, r, f8
-        .set reorder
+        ASM_REORDER
+    }
+    return r;
+}
+/* d = s * k */
+static inline void vuScale(void *d_, void *s_, float k_) {
+    register void *d = d_;
+    register void *s = s_;
+    register float k = k_;
+    asm {
+        ASM_NOREORDER
+        mfc1 t7, k
+        lqc2 vf4, 0(s)
+        qmtc2.ni t7, vf5
+        vmulx.xyzw vf4, vf4, vf5x
+        sqc2 vf4, 0(d)
+        ASM_REORDER
+    }
+}
+/* d = s * k, w from s */
+static inline void vuScaleXYZ(void *d_, void *s_, float k_) {
+    register void *d = d_;
+    register void *s = s_;
+    register float k = k_;
+    asm {
+        ASM_NOREORDER
+        mfc1 t7, k
+        lqc2 vf4, 0(s)
+        qmtc2.ni t7, vf5
+        vmulx.xyz vf4, vf4, vf5x
+        sqc2 vf4, 0(d)
+        ASM_REORDER
+    }
+}
+/* d = m * v */
+static inline void vuApplyMatrix(void *d_, void *m_, void *v_) {
+    register void *d = d_;
+    register void *m = m_;
+    register void *v = v_;
+    asm {
+        ASM_NOREORDER
+        lqc2 vf4, 0(v)
+        lqc2 vf5, 0(m)
+        lqc2 vf6, 0x10(m)
+        vmulax.xyzw ACC, vf5, vf4x
+        lqc2 vf5, 0x20(m)
+        vmadday.xyzw ACC, vf6, vf4y
+        lqc2 vf6, 0x30(m)
+        vmaddaz.xyzw ACC, vf5, vf4z
+        vmaddw.xyzw vf4, vf6, vf4w
+        sqc2 vf4, 0(d)
+        ASM_REORDER
+    }
+}
+/* d = m * v divided by its w; returns 1 / w */
+static inline float vuProject(void *d_, void *m_, void *v_) {
+    register void *d = d_;
+    register void *m = m_;
+    register void *v = v_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        lqc2 vf4, 0(v)
+        lqc2 vf5, 0(m)
+        lqc2 vf6, 0x10(m)
+        vmulax.xyzw ACC, vf5, vf4x
+        vmadday.xyzw ACC, vf6, vf4y
+        lqc2 vf5, 0x20(m)
+        lqc2 vf6, 0x30(m)
+        vmaddaz.xyzw ACC, vf5, vf4z
+        vmaddw.xyzw vf4, vf6, vf4w
+        vdiv Q, vf0w, vf4w
+        vwaitq
+        vmulq.xyz vf4, vf4, Q
+        cfc2.ni t7, vi22
+        sqc2 vf4, 0(d)
+        mtc1 t7, r
+        ASM_REORDER
+    }
+    return r;
+}
+/* *out = |a - b| squared, also returned */
+static inline float vuDistSq(float *out_, void *a_, void *b_) {
+    register float *out = out_;
+    register void *a = a_;
+    register void *b = b_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        lqc2 vf1, 0(a)
+        lqc2 vf2, 0(b)
+        vsub.xyz vf3, vf1, vf2
+        vmul.xyz vf3, vf3, vf3
+        vaddz.x vf3, vf3, vf3z
+        vaddy.x vf3, vf3, vf3y
+        qmfc2.ni t0, vf3
+        mtc1 t0, r
+        sw t0, 0(out)
+        ASM_REORDER
+    }
+    return r;
+}
+/* *out = |a - b| squared without y, also returned */
+static inline float vuDistSqXZ(float *out_, void *a_, void *b_) {
+    register float *out = out_;
+    register void *a = a_;
+    register void *b = b_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        lqc2 vf1, 0(a)
+        lqc2 vf2, 0(b)
+        vsub.xz vf3, vf1, vf2
+        vmul.xz vf3, vf3, vf3
+        vaddz.x vf3, vf3, vf3z
+        qmfc2.ni t0, vf3
+        mtc1 t0, r
+        sw t0, 0(out)
+        ASM_REORDER
+    }
+    return r;
+}
+/* matrix d = matrix s moved by v */
+static inline void vuTransMatrix(void *d_, void *s_, void *v_) {
+    register void *d = d_;
+    register void *s = s_;
+    register void *v = v_;
+    asm {
+        ASM_NOREORDER
+        lqc2 vf5, 0(v)
+        lqc2 vf4, 0x30(s)
+        lq t7, 0(s)
+        lq t6, 0x10(s)
+        sq t7, 0(d)
+        vadd.xyz vf4, vf4, vf5
+        sq t6, 0x10(d)
+        lq t7, 0x20(s)
+        sq t7, 0x20(d)
+        sqc2 vf4, 0x30(d)
+        ASM_REORDER
+    }
+}
+/* d = (0, 0, 0, 1) */
+static inline void vuUnitW(void *d_) {
+    register void *d = d_;
+    asm {
+        ASM_NOREORDER
+        sqc2 vf0, 0(d)
+        ASM_REORDER
+    }
+}
+/* d = a x b, w = 0 */
+static inline void vuOuterProduct(void *d_, void *a_, void *b_) {
+    register void *d = d_;
+    register void *a = a_;
+    register void *b = b_;
+    asm {
+        ASM_NOREORDER
+        lqc2 vf5, 0(a)
+        lqc2 vf6, 0(b)
+        vsub.w vf4, vf0, vf0
+        vopmula.xyz ACC, vf5, vf6
+        vopmsub.xyz vf4, vf6, vf5
+        sqc2 vf4, 0(d)
+        ASM_REORDER
+    }
+}
+/* x in 28.4 fixed point */
+static inline int vuFtoi4(float x_) {
+    register float x = x_;
+    register int r;
+    asm {
+        ASM_NOREORDER
+        mfc1 r, x
+        qmtc2.ni r, vf4
+        vftoi4.x vf4, vf4
+        qmfc2.ni r, vf4
+        ASM_REORDER
+    }
+    return r;
+}
+/* 28.4 fixed point to float */
+static inline float vuItof4(int x_) {
+    register int x = x_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        qmtc2.ni x, vf4
+        vitof4.x vf4, vf4
+        qmfc2.ni t7, vf4
+        mtc1 t7, r
+        ASM_REORDER
+    }
+    return r;
+}
+/* two floats packed into 64 bits, a in the low half */
+static inline unsigned long long vuPack2(float a_, float b_) {
+    register float a = a_;
+    register float b = b_;
+    register unsigned long long r;
+    asm {
+        ASM_NOREORDER
+        mfc1 r, a
+        mfc1 t7, b
+        pextlw r, t7, r
+        ASM_REORDER
+    }
+    return r;
+}
+/* x cut to an integer */
+static inline int fpTrunc(float x_) {
+    register float x = x_;
+    register int r;
+    asm {
+        ASM_NOREORDER
+        trunc.w.s x, x
+        mfc1 r, x
+        ASM_REORDER
+    }
+    return r;
+}
+/* x rounded to an integer */
+static inline int fpRound(float x_) {
+    register float x = x_;
+    register int r;
+    asm {
+        ASM_NOREORDER
+        cvt.w.s x, x
+        mfc1 r, x
+        ASM_REORDER
+    }
+    return r;
+}
+/* larger of two integers (four words at once) */
+static inline int mmiMaxW(int a_, int b_) {
+    register int a = a_;
+    register int b = b_;
+    register int r;
+    asm {
+        ASM_NOREORDER
+        pmaxw r, a, b
+        ASM_REORDER
     }
     return r;
 }

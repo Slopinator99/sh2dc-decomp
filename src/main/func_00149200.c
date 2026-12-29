@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "version.h"
 #include "sh_vu_inline.h"
 void enMakeRotVector(void *, void *);
 int enCheckHitEyes(void *, void *, void *);

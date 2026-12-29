@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* vcMakeOfsCamTgtAng (src/view/vc_main.c, beta debug symbols, align) */
+#include "version.h"
 #include "sh_vu_inline.h"
 void vbApplyMatrixWithoutTr(float *, void *, float *);
 void vwVectorToAngle(float *, float *);

@@ -1,116 +1,57 @@
+/* CFLAGS: -O2,p */
 /* enREDCtrlWander (src/Enemy/en_red.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enCheckDamage(void);
-void enCheckSpray(void);
-void enMoveAngle(void);
-void enInitPath(void);
-void enSetPath(void);
-void enREDSetDamage(void);
-void enREDCanSeePlayer(void);
-void enREDAnimeSet(void);
-void enREDGetWalkSpeed(void);
-void enREDGetRotSpeed(void);
-void enREDSoundLife(void);
-void shSinCosV_Scale(void);
-asm void enREDCtrlWander(void) {
-    addiu $sp, $sp, -48
-    sq $ra, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    jal enCheckDamage
-    nop
-    .word 0x10400015 /* beqz $v0, .L00162860 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enREDSetDamage
-    nop
-    .word 0x10400006 /* beqz $v0, .L00162838 */
-    nop
-    addiu $v1, $zero, 0x7
-    sb $v1, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word 0x1000004E /* b .L0016296C */
-    nop
-    paddub $a0, $s0, $zero
-    jal enCheckSpray
-    nop
-    .word 0x10400006 /* beqz $v0, .L00162860 */
-    nop
-    addiu $v1, $zero, 0x6
-    sb $v1, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word 0x10000044 /* b .L0016296C */
-    nop
-    lb $v0, 0x3($s0)
-    .word 0x1440000D /* bnez $v0, .L0016289C */
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x1
-    jal enREDAnimeSet
-    nop
-    lw $v0, 0x20($s0)
-    addiu $a0, $s0, 0x24
-    lwc1 $f12, 0x34($v0)
-    jal enInitPath
-    nop
-    lb $v0, 0x3($s0)
-    addiu $v0, $v0, 0x1
-    sb $v0, 0x3($s0)
-    paddub $a0, $s0, $zero
-    jal enREDGetWalkSpeed
-    nop
-    lw $v1, 0x20($s0)
-    lui $v0, (0x44BB8000 >> 16)
-    ori $v0, $v0, (0x44BB8000 & 0xFFFF)
-    mtc1 $v0, $f13
-    addiu $a0, $sp, 0x20
-    lwc1 $f12, 0x34($v1)
-    jal shSinCosV_Scale
-    nop
-    lw $v0, 0x20($s0)
-    addiu $v0, $v0, 0x20
-    addiu $a1, $sp, 0x20
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($a1)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a1)
-    lw $v0, 0x20($s0)
-    addiu $a2, $v0, 0x20
-    paddub $a0, $s0, $zero
-    jal enSetPath
-    nop
-    jal enREDGetRotSpeed
-    nop
-    addiu $a0, $s0, 0x24
-    mov.s $f12, $f0
-    jal enMoveAngle
-    nop
-    lwc1 $f0, 0x24($s0)
-    lw $v0, 0x20($s0)
-    swc1 $f0, 0x34($v0)
-    paddub $a0, $s0, $zero
-    jal enREDCanSeePlayer
-    nop
-    slti $v1, $v0, 0x2
-    .word 0x14600006 /* bnez $v1, .L00162948 */
-    nop
-    addiu $v0, $zero, 0x4
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word 0x10000007 /* b .L00162960 */
-    nop
-    addiu $v1, $zero, 0x1
-    .word 0x14430004 /* bne $v0, $v1, .L00162960 */
-    nop
-    sb $v1, 0x2($s0)
-    sb $zero, 0x3($s0)
-    nop
-    paddub $a0, $s0, $zero
-    jal enREDSoundLife
-    nop
-    lq $ra, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x30
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+s32 enCheckDamage(void *);
+s32 enCheckSpray(void *);
+void enMoveAngle(f32 *, f32);
+void enInitPath(f32, f32 *);
+s32 enSetPath(void *, f32 *, f32 *);
+s32 enREDSetDamage(void *);
+s32 enREDCanSeePlayer(void *);
+void enREDAnimeSet(void *, s32);
+void enREDGetWalkSpeed(void *);
+float enREDGetRotSpeed(void);
+void enREDSoundLife(void *);
+void shSinCosV_Scale(f32 *, f32, f32);
+typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
+typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 p4[0x1C]; S1 *x20; f32 x24; } Arg0;
+void enREDCtrlWander(Arg0 *arg0) {
+    VuVec sp20;
+    s32 temp_v0;
+
+    if (enCheckDamage(arg0) != 0) {
+        if (enREDSetDamage(arg0) != 0) {
+            arg0->x2 = 7;
+            arg0->x3 = 0;
+            return;
+        }
+        if (enCheckSpray(arg0) != 0) {
+            arg0->x2 = 6;
+            arg0->x3 = 0;
+            return;
+        }
+    }
+    if (arg0->x3 == 0) {
+        enREDAnimeSet(arg0, 1);
+        enInitPath(arg0->x20->x34, (f32 *)&arg0->x24);
+        arg0->x3 += 1;
+    }
+    enREDGetWalkSpeed(arg0);
+    shSinCosV_Scale(sp20, arg0->x20->x34, 1500.0f);
+    vuAdd(sp20, (s8 *)arg0->x20 + 0x20, sp20);
+    enSetPath(arg0, sp20, (f32 *)arg0->x20->x20);
+    enMoveAngle((f32 *)&arg0->x24, enREDGetRotSpeed());
+    arg0->x20->x34 = arg0->x24;
+    temp_v0 = enREDCanSeePlayer(arg0);
+    if (temp_v0 >= 2) {
+        arg0->x2 = 4;
+        arg0->x3 = 0;
+    } else if (temp_v0 == 1) {
+        arg0->x2 = 1;
+        arg0->x3 = 0;
+        asm { nop }
+    }
+    enREDSoundLife(arg0);
 }

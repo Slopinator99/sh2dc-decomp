@@ -1,11 +1,9 @@
+/* CFLAGS: -O2,p */
 /* fogSetStayPoint (src/Fog/fog.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8;
 extern char D_005BA390[];
-asm void fogSetStayPoint(void) {
-    la $v1, D_005BA390
-    lqc2 $vf4, 0x0($a0)
-    vmove.w $vf4, $vf0
-    sqc2 $vf4, 0x0($v1)
-    jr $ra
-    nop
+void fogSetStayPoint(s8 *arg0) {
+    vuCopyPoint(D_005BA390, arg0);
 }

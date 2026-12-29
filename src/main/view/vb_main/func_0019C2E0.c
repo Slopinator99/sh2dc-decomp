@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* vbInitCoordinate (src/view/vb_main.c, beta debug symbols, exact) */
+#include "version.h"
 #include "sh_vu_inline.h"
 void vbInitCoordinate(int parent, int *c)
 {

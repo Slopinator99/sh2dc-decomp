@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* enEDBSetCartridge (src/Enemy/en_edb.c, beta debug symbols, align) */
+#include "version.h"
 #include "sh_vu_inline.h"
 typedef struct { char p0[0x20]; char *x20; } Obj;
 void enGetSkeletonVector(float *, void *, int);

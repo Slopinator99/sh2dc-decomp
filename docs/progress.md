@@ -3343,3 +3343,18 @@ The last four (2026-12-29). Three of them had resisted thousands of orderings an
 
 Correction: an earlier note said that all ee-gcc builds had been tried on these. That was wrong. `tools/eegcc.py` did not pass the include paths for
 `--cc295`, `--cc274`, `--cc107`, `--cc114` and `--cc136`, so those runs failed to compile. Fixed; run properly, those builds do not match either.
+
+## Inline vector code to C (2026-12-29)
+
+The game's vector functions are C with small inline VU0 helpers, not hand-written assembly. `include/sh_vu_inline.h` has those helpers (our names).
+
+- Helpers take plain parameters and copy them to `register` locals. With `register` parameters mwcc evaluates the arguments in another order.
+- The 2001 releases and Saigo no Uta assembled the helpers in reorder mode (`ASM_NOREORDER` is empty there), which gives their extra hazard `nop`s and
+  folded addresses. With that macro most functions match in every version without version code.
+- Argument order depends on the prototype: the place of the `f32` parameters among the pointers, `f32 *` against `void *`, or no prototype at all.
+- 2001 often loads a float constant before the other arguments: `{ f32 r = 100.0f; f(x, y, r); }`.
+- `slti at` means the source has `<=` or `>`; `slti v0` means `<` or `>=`.
+- A stray `nop` at the end of a block is `asm { nop }`, as in earlier notes. In the enemy state functions it follows `x2 = ...; x3 = ...`.
+- A one-case `switch (dp->x3) { case 0: ... }` gives `beq` + `b` where an `if` gives one `bne`.
+- A vector local whose stack slot is 0x40 bytes is a matrix.
+- `func_001B5590` has two groups of cases without a `break` in the original.

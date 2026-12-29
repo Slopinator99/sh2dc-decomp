@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* vcMakeHeroHeadPos (src/view/vc_util.c, beta debug symbols, exact) */
+#include "version.h"
 #include "sh_vu_inline.h"
 extern char D_0120D970[];
 void vbApplyMatrixWithoutTr(void *, void *, void *);

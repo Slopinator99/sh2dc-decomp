@@ -27,8 +27,7 @@ Matching is not the end: about 11% of the main functions are still `asm` blocks,
 
 - **No game data in the repo.** No ISOs, ELFs, assets, or full disassembly. `rom/`, `build/` and `asm/ntsc-u/` are
   git-ignored. Everyone supplies their own disc dumps.
-- The C is derived from Konami's code. The repo is kept local, and commits are **never pushed**. Settle whether to
-  publish anything (source or a port) before doing it.
+- The C is derived from Konami's code. Commits stay local until the user asks for a push to the project's GitHub repo.
 - Don't guess facts like hashes, serials, addresses or compiler flags. Take them from the discs or from tool output.
 
 ## Current status (updated 2026-12-28)
@@ -48,12 +47,12 @@ Matching is not the end: about 11% of the main functions are still `asm` blocks,
 | Saigo no Uta, main functions | 5,444 / 5,444 | 100% |
 | Saigo no Uta, overlay functions | 658 / 658 | 100% |
 
-This is matching only. Over the shared source, 5,425 of 6,166 functions (87.98%) and 88.65% of the code bytes are real C,
+This is matching only. Over the shared source, 5,532 of 6,166 functions (89.72%) are real C,
 3,391 of 5,448 main functions have an original name, and data is not proven for any version.
 The README lists each version with a rough percentage (share of its code and data bytes that comes from real C, about
 52% for both) that opens to show the exact numbers.
 
-Of the main matches, 4,783 are C and 665 are `asm` blocks. The asm blocks are assembly transcribed from the
+Of the main matches, 4,890 are C and 558 are `asm` blocks. The asm blocks are assembly transcribed from the
 original, not decompiled C. Most use VU0, MMI, 128-bit or kernel instructions, and some of those were certainly assembly
 in the original too, but about 80 contain nothing special and may have been ordinary C. A port has to rewrite all of them. No function is left: the game code and the
 Sony library and kernel code linked into the executable all match.

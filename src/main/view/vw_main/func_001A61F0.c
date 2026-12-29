@@ -1,103 +1,37 @@
+/* CFLAGS: -O2,p */
 /* vwSetCoordRefAndEntou (src/view/vw_main.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_01101A20[];
-void shAngleRegulate(void);
-void shAtan2(void);
-void shSinF(void);
-void shCosF(void);
-void vwRotMatrixYXZ(void);
-asm void vwSetCoordRefAndEntou(void) {
-    addiu $sp, $sp, -64
-    sq $ra, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f23, 0xC($sp)
-    swc1 $f22, 0x8($sp)
-    swc1 $f21, 0x4($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s0, $a1, $zero
-    mov.s $f22, $f12
-    mov.s $f23, $f13
-    mov.s $f21, $f14
-    mov.s $f20, $f15
-    .word 0x3C010110 /* lui $at, %hi(D_01101A10) */
-    .word 0xAC201A10 /* sw $zero, %lo(D_01101A10)($at) */
-    .word 0x3C010110 /* lui $at, %hi(D_01101AA4) */
-    .word 0xAC241AA4 /* sw $a0, %lo(D_01101AA4)($at) */
-    neg.s $f13, $f21
-    mov.s $f12, $f20
-    jal shAtan2
-    nop
-    swc1 $f0, 0x30($sp)
-    swc1 $f22, 0x34($sp)
-    swc1 $f23, 0x38($sp)
-    lui $v0, (0x3F800000 >> 16)
-    sw $v0, 0x3C($sp)
-    lui $v0, (0xBF800000 >> 16)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x30($sp)
-    mul.s $f0, $f0, $f1
-    swc1 $f0, 0x30($sp)
-    lwc1 $f1, 0x34($sp)
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x34($sp)
-    lwc1 $f12, 0x30($sp)
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0x30($sp)
-    lwc1 $f12, 0x34($sp)
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0x34($sp)
-    lwc1 $f12, 0x38($sp)
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0x38($sp)
-    la $v0, D_01101A20
-    vsub.xyzw $vf5, $vf0, $vf0
-    vsub.xyzw $vf6, $vf0, $vf0
-    vmr32.xyzw $vf4, $vf0
-    vaddw.y $vf5, $vf0, $vf0w
-    vaddw.x $vf6, $vf0, $vf0w
-    sqc2 $vf0, 0x30($v0)
-    sqc2 $vf4, 0x20($v0)
-    sqc2 $vf5, 0x10($v0)
-    sqc2 $vf6, 0x0($v0)
-    addiu $a0, $sp, 0x30
-    .word 0x3C020110 /* lui $v0, %hi(D_01101A20) */
-    .word 0x24451A20 /* addiu $a1, $v0, %lo(D_01101A20) */
-    jal vwRotMatrixYXZ
-    nop
-    mov.s $f12, $f22
-    jal shSinF
-    nop
-    mul.s $f1, $f20, $f0
-    lwc1 $f0, 0x0($s0)
-    add.s $f0, $f0, $f1
-    .word 0x3C010110 /* lui $at, %hi(D_01101A50) */
-    .word 0xE4201A50 /* swc1 $f0, %lo(D_01101A50)($at) */
-    lwc1 $f0, 0x4($s0)
-    add.s $f0, $f0, $f21
-    .word 0x3C010110 /* lui $at, %hi(D_01101A54) */
-    .word 0xE4201A54 /* swc1 $f0, %lo(D_01101A54)($at) */
-    mov.s $f12, $f22
-    jal shCosF
-    nop
-    mul.s $f1, $f20, $f0
-    lwc1 $f0, 0x8($s0)
-    add.s $f0, $f0, $f1
-    .word 0x3C010110 /* lui $at, %hi(D_01101A58) */
-    .word 0xE4201A58 /* swc1 $f0, %lo(D_01101A58)($at) */
-    lq $ra, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f23, 0xC($sp)
-    lwc1 $f22, 0x8($sp)
-    lwc1 $f21, 0x4($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x40
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+f32 shAngleRegulate(f32);
+f32 shAtan2(f32, f32);
+f32 shSinF(f32);
+f32 shCosF(f32);
+s32 vwRotMatrixYXZ();
+extern s32 D_01101A10;
+extern s32 D_01101AA4;
+extern s32 D_01101A20;
+extern f32 D_01101A50;
+extern f32 D_01101A54;
+extern f32 D_01101A58;
+typedef struct { f32 x0; f32 x4; f32 x8; } Arg1;
+void vwSetCoordRefAndEntou(s32 arg0, Arg1 *arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
+    VuVec sp30;
+
+    D_01101A10 = 0;
+    D_01101AA4 = arg0;
+    sp30[0] = shAtan2(fparg3, -fparg2);
+    sp30[1] = fparg0;
+    sp30[2] = fparg1;
+    sp30[3] = 1.0f;
+    sp30[0] *= -1.0f;
+    sp30[1] += 3.1415927f;
+    sp30[0] = shAngleRegulate(sp30[0]);
+    sp30[1] = shAngleRegulate(sp30[1]);
+    sp30[2] = shAngleRegulate(sp30[2]);
+    vuUnitMatrix((s8 *)(&D_01101A20));
+    vwRotMatrixYXZ(sp30, &D_01101A20);
+    D_01101A50 = arg1->x0 + (fparg3 * shSinF(fparg0));
+    D_01101A54 = arg1->x4 + fparg2;
+    D_01101A58 = arg1->x8 + (fparg3 * shCosF(fparg0));
 }

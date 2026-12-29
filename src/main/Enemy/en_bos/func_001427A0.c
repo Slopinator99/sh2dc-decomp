@@ -1,121 +1,63 @@
+/* CFLAGS: -O2,p */
 /* enBOSCtrlDistance (src/Enemy/en_bos.c, beta debug symbols, align) */
 #include "version.h"
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enBOSCheckPlayerLastBullet(void);
-void enBOSCanAttackPlayer(void);
-void enBOSCheckDamage(void);
-void func_001437C0(void);
-void func_00143BA0(void);
-void func_00145A10(void);
-void enGetPlayerDirection(void);
-void enCalcDirection(void);
-void enSetTimer(void);
-void enReduceTimer(void);
-void shAngleRegulate(void);
-void shSinCosV_Scale(void);
-asm void enBOSCtrlDistance(void) {
-    addiu $sp, $sp, -64
-    sq $ra, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    jal enBOSCheckPlayerLastBullet
-    nop
-    .word V2001(0x14400058, 0x14400056) /* bnez $v0, .L0014291C */
-    nop
-    paddub $a0, $s0, $zero
-    jal enBOSCheckDamage
-    nop
-    addiu $v1, $zero, 0x2
-    .word V2001(0x1043000A, 0x10430009) /* beq $v0, $v1, .L001427FC */
-    nop
-    addiu $a1, $zero, 0x1
-    .word 0x10450003 /* beq $v0, $a1, .L001427EC */
-    nop
-    .word V2001(0x10000007, 0x10000006) /* b .L00142804 */
-    nop
-    sb $zero, 0x2($s0)
-    sb $zero, 0x3($s0)
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+s32 enBOSCheckPlayerLastBullet(void *);
+s32 enBOSCanAttackPlayer(void *);
+s32 enBOSCheckDamage(void *);
+void func_001437C0(void *);
+void func_00143BA0(void *, int);
+f32 * func_00145A10(void *);
+f32 enGetPlayerDirection(void *);
+f32 enCalcDirection(f32 *, f32 *);
+void enSetTimer(void *, s32);
+s32 enReduceTimer(void *);
+f32 shAngleRegulate(f32);
+void shSinCosV_Scale(f32 *, f32, f32);
+typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 p4[0x5]; s8 x9; s8 pA[0x16]; s32 x20; f32 x24; s8 p28[0xBC]; f32 xE4; } Arg0;
+void enBOSCtrlDistance(Arg0 *arg0) {
+    VuVec sp20;
+    VuVec sp30;
+    s32 temp_v0;
+    s32 temp_v1;
+
+    if (enBOSCheckPlayerLastBullet(arg0) == 0) {
+        temp_v0 = enBOSCheckDamage(arg0);
+        switch (temp_v0) {
+        case 1:
+            arg0->x2 = 0;
+            arg0->x3 = 0;
 #ifndef VERSION_2001
-    .word 0x10000049 /* b .L0014291C */
+            return;
+#else
+            asm { nop }
 #endif
-    nop
-    .word V2001(0x10000047, 0x10000046) /* b .L0014291C */
-    nop
-    lb $v0, 0x3($s0)
-    .word 0x10400003 /* beqz $v0, .L00142818 */
-    nop
-    .word 0x10000011 /* b .L00142858 */
-    nop
-    lb $v1, 0x9($s0)
-    addiu $v0, $zero, 0x8
-    .word 0x10620006 /* beq $v1, $v0, .L0014283C */
-    nop
-    .word 0x10650004 /* beq $v1, $a1, .L0014283C */
-    nop
-    paddub $a0, $s0, $zero
-    jal func_00143BA0
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x78
-    jal enSetTimer
-    nop
-    lb $v0, 0x3($s0)
-    addiu $v0, $v0, 0x1
-    sb $v0, 0x3($s0)
-    paddub $a0, $s0, $zero
-    jal enGetPlayerDirection
-    nop
-    lui $v0, (0x44BB8000 >> 16)
-    ori $v0, $v0, (0x44BB8000 & 0xFFFF)
-    mtc1 $v0, $f13
-    addiu $a0, $sp, 0x30
-    mov.s $f12, $f0
-    jal shSinCosV_Scale
-    nop
-    paddub $a0, $s0, $zero
-    jal func_00145A10
-    nop
-    addiu $a0, $sp, 0x20
-    addiu $v1, $sp, 0x30
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a0)
-    lw $v0, 0x20($s0)
-    addiu $a1, $v0, 0x20
-    jal enCalcDirection
-    nop
-    lwc1 $f1, 0x24($s0)
-    sub.s $f12, $f0, $f1
-    jal shAngleRegulate
-    nop
-    lui $v0, (0x3D4CCCCD >> 16)
-    ori $v0, $v0, (0x3D4CCCCD & 0xFFFF)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f0, $f1, $f0
-    swc1 $f0, 0xE4($s0)
-    paddub $a0, $s0, $zero
-    jal enReduceTimer
-    nop
-    .word 0x18400006 /* blez $v0, .L00142904 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enBOSCanAttackPlayer
-    nop
-    .word V2001(0x10400004, 0x10400003) /* beqz $v0, .L00142910 */
-    nop
-    sb $zero, 0x2($s0)
-    sb $zero, 0x3($s0)
+        case 2:
+            return;
+        default:
+            switch (arg0->x3) {
+            case 0:
+                temp_v1 = arg0->x9;
+                if ((temp_v1 != 8) && (temp_v1 != 1)) {
+                    func_00143BA0(arg0, 1);
+                }
+                enSetTimer(arg0, 0x78);
+                arg0->x3 += 1;
+                break;
+            }
+            shSinCosV_Scale(sp30, enGetPlayerDirection(arg0), 1500.0f);
+            vuSub(sp20, (s8 *)(func_00145A10(arg0)), sp30);
+            arg0->xE4 = 0.05f * shAngleRegulate(enCalcDirection(sp20, (f32 *)(arg0->x20 + 0x20)) - arg0->x24);
+            if ((enReduceTimer(arg0) <= 0) || (enBOSCanAttackPlayer(arg0) != 0)) {
+                arg0->x2 = 0;
+                arg0->x3 = 0;
 #ifndef VERSION_2001
-    nop
+                asm { nop }
 #endif
-    paddub $a0, $s0, $zero
-    jal func_001437C0
-    nop
-    lq $ra, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x40
-    jr $ra
-    nop
+            }
+            func_001437C0(arg0);
+            break;
+        }
+    }
 }

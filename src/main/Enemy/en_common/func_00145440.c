@@ -1,58 +1,28 @@
+/* CFLAGS: -O2,p */
 /* enSetHitBack (src/Enemy/en_common.c, beta debug symbols, gap) */
 #include "version.h"
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void enSetHitBack(void) {
-    addiu $sp, $sp, -16
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+typedef struct { s8 p0[0x20]; s8 *x20; s8 p24[0x34]; f32 x58; f32 x5C; f32 x60; } Arg0;
+typedef struct { s8 p0[0x100]; s32 x100; s8 p104[0xC]; s8 x110[0x10]; } S2;
+typedef struct { s8 p0[0x10]; s8 x10[0x1C]; f32 x2C; } S3;
+void enSetHitBack(Arg0 *arg0) {
+    VuVec sp0;
+    S3 *temp_a2;
+    S2 *temp_v1;
+
+    temp_v1 = (void *)(arg0->x20);
+    temp_a2 = (void *)temp_v1->x110;
 #ifndef VERSION_2001
-    lw $v1, 0x20($a0)
-    addiu $a2, $v1, 0x110
-    lw $a1, 0x100($v1)
-    addiu $v1, $zero, 0x6
-    .word 0x14A30005 /* bne $a1, $v1, .L0014546C */
-    nop
-    sw $zero, 0x60($a0)
-    sw $zero, 0x2C($a2)
-    .word 0x10000015 /* b .L001454BC */
-    nop
-    addiu $a1, $sp, 0x0
-    addiu $v1, $a2, 0x10
-#else
-    lw $a1, 0x20($a0)
-    addiu $v1, $a1, 0x110
-    addiu $a2, $sp, 0x0
-    addiu $v1, $v1, 0x10
+    if (temp_v1->x100 == 6) {
+        arg0->x60 = 0.0f;
+        temp_a2->x2C = 0.0f;
+        return;
+    }
 #endif
-    lqc2 $vf4, 0x0($v1)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-#ifndef VERSION_2001
-    sqc2 $vf4, 0x0($a1)
-#else
-    sqc2 $vf4, 0x0($a2)
-#endif
-    lwc1 $f0, 0x0($sp)
-    swc1 $f0, 0x58($a0)
-    lwc1 $f0, 0x8($sp)
-    swc1 $f0, 0x5C($a0)
-    lui $v1, (0x40000000 >> 16)
-    mtc1 $v1, $f1
-#ifndef VERSION_2001
-    lwc1 $f0, 0x2C($a2)
-#else
-    lwc1 $f0, 0x13C($a1)
-#endif
-    mul.s $f0, $f1, $f0
-    swc1 $f0, 0x60($a0)
-#ifndef VERSION_2001
-    sw $zero, 0x2C($a2)
-#else
-    sw $zero, 0x13C($a1)
-#endif
-    addiu $sp, $sp, 0x10
-    jr $ra
-    nop
+    vuNormalize(sp0, (s8 *)temp_a2->x10);
+    arg0->x58 = sp0[0];
+    arg0->x5C = sp0[2];
+    arg0->x60 = 2.0f * temp_a2->x2C;
+    temp_a2->x2C = 0.0f;
 }

@@ -1,159 +1,54 @@
-/* CFLAGS: -O0 */
-#include "saigo_as_2001.h"
-#include "version.h"
+/* CFLAGS: -O2,p */
 /* vcRenewalCamMatAng (src/view/vc_main.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void shAngleRegulate(void);
-void vbTransposeMatrixWithoutTr(void);
-void vcMakeNewBaseCamAng(void);
-void vcRenewalBaseCamAngAndAdjustOfsCamAng(void);
-void vcMakeOfsCamTgtAng(void);
-void vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT(void);
-void vcAdjCamOfsAngByCharaInScreen(void);
-void vcAdjCamOfsAngByOfsAngSpd(void);
-void func_001A4540(void);
-void vwRotMatrixYXZ(void);
-void vcCorrectCamMatAngForcibly(void);
-asm void vcRenewalCamMatAng(void) {
-    addiu $sp, $sp, -192
-    sq $ra, 0x30($sp)
-    sq $s2, 0x20($sp)
-    sq $s1, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    paddub $s2, $a1, $zero
-    paddub $s1, $a3, $zero
-    addiu $a0, $sp, 0x50
-    paddub $a1, $a2, $zero
-    paddub $a2, $s0, $zero
-    jal vcMakeNewBaseCamAng
-    nop
-    lwc1 $f1, 0x150($s0)
-    lwc1 $f0, 0x50($sp)
-    c.eq.s $f0, $f1
-    nop
-    .word 0x4500000D /* bc1f .L001A3A9C */
-    nop
-    lwc1 $f1, 0x154($s0)
-    lwc1 $f0, 0x54($sp)
-    c.eq.s $f0, $f1
-    nop
-    .word 0x45000007 /* bc1f .L001A3A9C */
-    nop
-    lwc1 $f1, 0x158($s0)
-    lwc1 $f0, 0x58($sp)
-    c.eq.s $f0, $f1
-    nop
-    .word 0x45010005 /* bc1t .L001A3AAC */
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $sp, 0x50
-    jal vcRenewalBaseCamAngAndAdjustOfsCamAng
-    nop
-    addiu $a1, $sp, 0x60
-    vsub.xyzw $vf5, $vf0, $vf0
-    vsub.xyzw $vf6, $vf0, $vf0
-    vmr32.xyzw $vf4, $vf0
-    vaddw.y $vf5, $vf0, $vf0w
-    vaddw.x $vf6, $vf0, $vf0w
-    sqc2 $vf0, 0x30($a1)
-    sqc2 $vf4, 0x20($a1)
-    sqc2 $vf5, 0x10($a1)
-    sqc2 $vf6, 0x0($a1)
-    addiu $a0, $s0, 0x150
-    jal vwRotMatrixYXZ
-    nop
-    addiu $a0, $sp, 0x60
-    paddub $a1, $a0, $zero
-    jal vbTransposeMatrixWithoutTr
-    nop
-    addiu $a0, $sp, 0x40
-    addiu $a1, $sp, 0x60
-    paddub $a2, $s0, $zero
-    jal vcMakeOfsCamTgtAng
-    nop
-    .word 0x12200015 /* beqz $s1, .L001A3B5C */
-    nop
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lw $v0, -21968($at)
-    lwc1 $f1, 0x58($v0)
-    lwc1 $f0, 0x1B0($s0)
-    add.s $f12, $f0, $f1
-    addiu $a0, $sp, 0xA0
-    addiu $a1, $sp, 0xB0
-    addiu $a2, $sp, 0x60
-    addiu $a3, $s0, 0x70
-    addiu $t0, $s0, 0x1A0
-    lwc1 $f13, 0x1B4($s0)
-    jal vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT
-    nop
-    addiu $a0, $sp, 0x40
-    addiu $a1, $sp, 0xA0
-    addiu $a2, $sp, 0xB0
-    paddub $a3, $s0, $zero
-    jal vcAdjCamOfsAngByCharaInScreen
-    nop
-    lhu $v0, 0x8($s0)
-    andi $v0, $v0, 0x8
-    .word V2001(0x10400008, 0x10400007) /* beqz $v0, .L001A3B88 */
-    nop
-#ifndef VERSION_2001
-    addiu $v1, $s0, 0x130
-    addiu $v0, $sp, 0x40
-#else
-    addiu $v0, $sp, 0x40
-#endif
-    lq $t7, 0x0($v0)
-#ifndef VERSION_2001
-    sq $t7, 0x0($v1)
-#else
-    sq $t7, 0x130($s0)
-#endif
-    sq $zero, 0x140($s0)
-    .word 0x10000007 /* b .L001A3BA0 */
-    nop
-    addiu $a0, $s0, 0x130
-    addiu $a1, $s0, 0x140
-    addiu $a2, $sp, 0x40
-    paddub $a3, $s2, $zero
-    jal vcAdjCamOfsAngByOfsAngSpd
-    nop
-    .word 0x3C01010F /* lui $at, %hi(D_010F6DD8) */
-    .word 0x94226DD8 /* lhu $v0, %lo(D_010F6DD8)($at) */
-    andi $v0, $v0, 0x3
-    .word 0x14400007 /* bnez $v0, .L001A3BCC */
-    nop
-    addiu $a0, $s0, 0x130
-    lui $at, (0x10000 >> 16)
-    addu $at, $s0, $at
-    lw $a1, -21968($at)
-    jal vcCorrectCamMatAngForcibly
-    nop
-    addiu $a0, $s0, 0xE0
-    addiu $a1, $s0, 0xF0
-    addiu $a2, $sp, 0x50
-    addiu $a3, $s0, 0x130
-    addiu $t0, $s0, 0x70
-    jal func_001A4540
-    nop
-    lwc1 $f12, 0x130($s0)
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0x130($s0)
-    lwc1 $f12, 0x134($s0)
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0x134($s0)
-    lwc1 $f12, 0x138($s0)
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0x138($s0)
-    lq $ra, 0x30($sp)
-    lq $s2, 0x20($sp)
-    lq $s1, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0xC0
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef float f32;
+typedef int u128 __attribute__((mode(TI)));
+f32 shAngleRegulate(f32);
+void vcMakeNewBaseCamAng(void *, u8, void *);
+void vcMakeOfsCamTgtAng(void *, void *, void *);
+void vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT(f32, f32, void *, void *, void *, void *, void *);
+void vcAdjCamOfsAngByCharaInScreen(void *, void *, void *, void *);
+s32 vwRotMatrixYXZ();
+s32 vcCorrectCamMatAngForcibly();
+extern unsigned short D_010F6DD8;
+typedef int u128 __attribute__((mode(TI)));
+s32 vbTransposeMatrixWithoutTr();
+s32 vcRenewalBaseCamAngAndAdjustOfsCamAng();
+s32 vcAdjCamOfsAngByOfsAngSpd();
+s32 func_001A4540();
+typedef struct { s8 p0[0x58]; f32 x58; } S1;
+typedef struct { s8 p0[0x8]; u16 x8; s8 pA[0x126]; f32 x130; f32 x134; f32 x138; s8 p13C[0x4]; u128 x140; f32 x150; f32 x154; f32 x158; s8 p15C[0x54]; f32 x1B0; f32 x1B4; s8 p1B8[0xA878]; S1 *xAA30; } Arg0;
+void vcRenewalCamMatAng(Arg0 *arg0, s32 arg1, u8 arg2, s32 arg3) {
+    VuVec sp40;
+    VuVec sp50;
+    float sp60[16] __attribute__((aligned(16)));
+    VuVec spA0;
+    VuVec spB0;
+
+    vcMakeNewBaseCamAng(sp50, arg2, arg0);
+    if ((sp50[0] != arg0->x150) || (sp50[1] != arg0->x154) || (sp50[2] != arg0->x158)) {
+        vcRenewalBaseCamAngAndAdjustOfsCamAng(arg0, sp50);
+    }
+    vuUnitMatrix(sp60);
+    vwRotMatrixYXZ((void *)((s8 *)arg0 + 0x150), sp60);
+    vbTransposeMatrixWithoutTr(sp60, sp60);
+    vcMakeOfsCamTgtAng(sp40, sp60, arg0);
+    if (arg3 != 0) {
+        vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT(arg0->x1B0 + arg0->xAA30->x58, arg0->x1B4, spA0, spB0, sp60, (s8 *)arg0 + 0x70, (s8 *)arg0 + 0x1A0);
+        vcAdjCamOfsAngByCharaInScreen(sp40, spA0, spB0, arg0);
+    }
+    if (arg0->x8 & 8) {
+        vuCopy((s8 *)arg0 + 0x130, sp40);
+        arg0->x140 = 0;
+    } else {
+        vcAdjCamOfsAngByOfsAngSpd((s8 *)arg0 + 0x130, (s8 *)arg0 + 0x140, sp40, arg1);
+    }
+    if (!(D_010F6DD8 & 3)) {
+        vcCorrectCamMatAngForcibly((void *)((s8 *)arg0 + 0x130), arg0->xAA30);
+    }
+    func_001A4540((s8 *)arg0 + 0xE0, (s8 *)arg0 + 0xF0, sp50, (s8 *)arg0 + 0x130, (s8 *)arg0 + 0x70);
+    arg0->x130 = shAngleRegulate(arg0->x130);
+    arg0->x134 = shAngleRegulate(arg0->x134);
+    arg0->x138 = shAngleRegulate(arg0->x138);
 }

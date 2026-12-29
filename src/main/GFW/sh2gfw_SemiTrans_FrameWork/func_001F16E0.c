@@ -1,7 +1,7 @@
+/* CFLAGS: -O2,p */
 /* type (src/GFW/sh2gfw_SemiTrans_FrameWork.c, beta debug symbols, exact) */
-/* Not marked hand-written by splat, but no C form reproduced it yet; kept as asm. */
-asm void func_001F16E0(void) {
-    pmaxw $v0, $a0, $a1
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+int func_001F16E0(int arg0, int arg1) {
+    return mmiMaxW(arg0, arg1);
 }

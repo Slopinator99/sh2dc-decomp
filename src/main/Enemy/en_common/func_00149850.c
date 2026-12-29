@@ -1,51 +1,34 @@
+/* CFLAGS: -O2,p */
 /* enGetSkeletonVector (src/Enemy/en_common.c, beta debug symbols, fill) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void enGetSkeletonVector(void) {
-    lw $v1, 0x20($a1)
-    lw $a3, 0xA0($v1)
-    .word 0x10E00005 /* beqz $a3, .L00149870 */
-    nop
-    lw $v1, 0x4($v1)
-    andi $v1, $v1, 0x10
-    .word 0x14600004 /* bnez $v1, .L0014987C */
-    nop
-    sq $zero, 0x0($a0)
-    .word 0x10000023 /* b .L00149904 */
-    nop
-    paddub $t0, $zero, $zero
-    .word 0x10000003 /* b .L00149890 */
-    nop
-    lw $a3, 0x0($a3)
-    addiu $t0, $t0, 0x1
-    slt $at, $t0, $a2
-    .word 0x10200004 /* beqz $at, .L001498A8 */
-    nop
-    lw $v1, 0x0($a3)
-    .word 0x1460FFF9 /* bnez $v1, .L00149888 */
-    nop
-    addiu $v1, $a3, 0x10
-    addiu $v1, $v1, 0x30
-    lqc2 $vf4, 0x0($v1)
-    vmove.w $vf4, $vf0
-    sqc2 $vf4, 0x0($a0)
-    lb $v1, 0xB($a1)
-    slti $at, $v1, 0xA
-    .word 0x1020000F /* beqz $at, .L00149904 */
-    nop
-    sw $zero, 0x8($a0)
-    sw $zero, 0x0($a0)
-    lwc1 $f1, 0x4($a0)
-    lwc1 $f0, 0x84($a1)
-    c.le.s $f1, $f0
-    nop
-    .word 0x45000006 /* bc1f .L00149900 */
-    nop
-    neg.s $f0, $f0
-    c.lt.s $f1, $f0
-    nop
-    .word 0x45000002 /* bc1f .L00149904 */
-    nop
-    sw $zero, 0x4($a0)
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+#define NULL ((void *)0)
+typedef struct { s8 p0[0xB]; s8 xB; s8 pC[0x14]; s8 *x20; s8 p24[0x60]; f32 x84; } Arg1;
+typedef struct { s8 p0[0x4]; s32 x4; s8 p8[0x98]; s32 *xA0; } S2;
+typedef struct { s32 x0; f32 x4; s32 x8; } Arg0;
+void enGetSkeletonVector(Arg0 *arg0, Arg1 *arg1, s32 arg2) {
+    s32 *var_a3;
+    f32 temp_f0;
+    f32 temp_f1;
+    s32 var_a4;
+    S2 *temp_v1;
+
+    temp_v1 = (void *)(arg1->x20);
+    var_a3 = temp_v1->xA0;
+    if ((var_a3 == NULL) || !(temp_v1->x4 & 0x10)) {
+        vuZero(arg0);
+        return;
+    }
+    for (var_a4 = 0; (var_a4 < arg2) && (*var_a3 != 0); var_a4 += 1) {
+        var_a3 = (int *)(*var_a3);
+    }
+    vuCopyPoint(arg0, (s8 *)(var_a3 + 4) + 0x30);
+    if (arg1->xB < 0xA) {
+        arg0->x8 = 0;
+        arg0->x0 = 0;
+        if ((arg0->x4 > arg1->x84) || (arg0->x4 < -arg1->x84)) {
+            arg0->x4 = 0.0f;
+        }
+    }
 }
