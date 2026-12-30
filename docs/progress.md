@@ -3407,11 +3407,26 @@ Later findings on the same work:
   list of the called function decides this, also for a call where the pair comes before the other arguments (00147AB0).
 - The load order of several float constants in one call (`enSetNewSize`, `vcCamMatNoise`) depends on what comes before the
   call in the function and on whether a constant is written as a number or as an expression. Solve it from the top down.
-- `(u32)f` compiles to a call of 002C1CF0, a compiler helper; 0013FB10 and 00154820 (near-matches) keep `a0`/`a1` free around
-  such calls, reason unknown.
+- `(u32)f` compiles to a call of 002C1CF0, `(s32)f` to 002C1C60, compiler helpers. `fpToInt()` gives `trunc.w.s` instead.
+  0013FB10, 0013F920, 00154820, 00219FA0, 001EA7E0 and 001EAB40 keep `a0`/`a1` free around such calls: the file needs an earlier user of a
+  64-bit helper, so `--tu-context` (docs/handmatch-plan.md) is the answer. Korea and Europe 2001 do without it in 001EA7E0, Korea in 001EAB40.
 - `MariaDamageMotionNo` (0020C870): the 2001 versions have a table of 24 entries instead of 30, and other limits (0x23/0x24
   instead of 0x29/0x2A).
 - `enTYUCheckWall` (0016CD40): the 2001 versions check the second line from a different buffer and do not compare distances.
+
+### Third batch (2026-12-30)
+
+- Pictures: `include/sh_picture.h` has the 0x44 bytes `PictureDraw` takes. Each `flags |= n` on the `short` field loads and stores again.
+- An argument that is loaded before the ones in front of it (`a1` before `a0`, `f14` before `f12`) goes through an inline helper that copies its
+  parameters to locals in that order (`applyMatrix`, `setSize`), or through block locals. The order of the locals is the load order. The helpers are ours.
+- One variable used for two purposes decides `f0`/`f1` and `f21`/`f22` swaps: merging two of the draft's temporaries solved 0015C7F0 and 001A2F00.
+- `shGetEnemy{ARM,MKN,RED,EDB}AttackPos` are one function with other bone numbers. The attack numbers are 6 lower in the 2001 versions.
+- `struct` assignment of 0x40 bytes with 16-byte alignment gives four `lq` then four `sq` (00103E90); a larger one gives a loop (00293B40).
+- An inline `asm` that follows a load may need its own `.set noreorder`/`reorder` or not: v2.01 has a hazard `nop` in 0025FAD0, 001A3880 and 001A4420.
+- `func_001D4630` tests fewer maps in USA 2001. `func_001D33A0` case 1 runs on into the default case in the original.
+- A quick test for what is left: an `asm` function with useful instructions in its branch delay slots was probably written by hand (fog
+  particles, `fontPut`, the pixel loops at 0023C758 to 0023DB4C) and stays `asm`. With only `nop` there it is probably compiler output.
+- Near-matches: 0026F970 (`enSetInsect`) matches everywhere except USA 2001 (order of two zero arguments); 00101440 differs in three registers.
 
 ### Collision checks
 

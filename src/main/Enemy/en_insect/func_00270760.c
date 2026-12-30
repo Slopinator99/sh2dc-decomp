@@ -1,199 +1,58 @@
+/* CFLAGS: -O2,p */
 /* enINSMove (src/Enemy/en_insect.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enCalcDirection(void);
-void enMoveAngle(void);
-void shAngleRegulate(void);
-void shSinCosV_Scale(void);
-void shSway1f(void);
-void shGetDT(void);
-void enINSCheckWall(void);
-asm void enINSMove(void) {
-    addiu $sp, $sp, -80
-    sq $ra, 0x30($sp)
-    sq $s1, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f22, 0x8($sp)
-    swc1 $f21, 0x4($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s1, $a0, $zero
-    paddub $s0, $a1, $zero
-    mov.s $f22, $f12
-    mov.s $f21, $f13
-    mov.s $f20, $f14
-    lui $v0, (0xC37A0000 >> 16)
-    mtc1 $v0, $f12
-    lui $v0, (0x3DCCCCCD >> 16)
-    ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
-    mtc1 $v0, $f13
-    jal shSway1f
-    nop
-    lwc1 $f1, 0xF4($s1)
-    adda.s $f1, $f0
-    lw $v0, 0x20($s1)
-    lwc1 $f1, 0x24($v0)
-    lwc1 $f0, 0x4($s0)
-    sub.s $f1, $f1, $f0
-    lui $v0, (0x3D4CCCCD >> 16)
-    ori $v0, $v0, (0x3D4CCCCD & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    msub.s $f1, $f0, $f1
-    lui $v0, (0x3F733333 >> 16)
-    ori $v0, $v0, (0x3F733333 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f1
-    swc1 $f0, 0xF4($s1)
-    lw $v0, 0x20($s1)
-    addiu $a1, $v0, 0x20
-    paddub $a0, $s0, $zero
-    jal enCalcDirection
-    nop
-    lwc1 $f1, 0x24($s1)
-    sub.s $f12, $f0, $f1
-    jal shAngleRegulate
-    nop
-    lwc1 $f1, 0xF0($s1)
-    mula.s $f1, $f22
-    lui $v0, (0x3DCCCCCD >> 16)
-    ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
-    mtc1 $v0, $f1
-    nop
-    madd.s $f0, $f1, $f0
-    swc1 $f0, 0xF0($s1)
-    lwc1 $f1, 0x24($s1)
-    lwc1 $f0, 0xF0($s1)
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x28($s1)
-    addiu $a0, $s1, 0x24
-    mov.s $f12, $f21
-    jal enMoveAngle
-    nop
-    lui $v0, (0xC37A0000 >> 16)
-    mtc1 $v0, $f12
-    lui $v0, (0x3DCCCCCD >> 16)
-    ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
-    mtc1 $v0, $f13
-    jal shSway1f
-    nop
-    lwc1 $f1, 0xEC($s1)
-    adda.s $f1, $f0
-    lwc1 $f0, 0xE8($s1)
-    sub.s $f1, $f0, $f20
-    lui $v0, (0x3DCCCCCD >> 16)
-    ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    msub.s $f1, $f0, $f1
-    lui $v0, (0x3F7AE148 >> 16)
-    ori $v0, $v0, (0x3F7AE148 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    swc1 $f1, 0xEC($s1)
-    lwc1 $f0, 0xE8($s1)
-    add.s $f1, $f0, $f1
-    swc1 $f1, 0xE8($s1)
-    lui $v0, (0x3F000000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f20
-    c.lt.s $f1, $f0
-    nop
-    .word 0x45000005 /* bc1f .L002708E8 */
-    nop
-    swc1 $f0, 0xE8($s1)
-    sw $zero, 0xEC($s1)
-    .word 0x1000000C /* b .L00270914 */
-    nop
-    lwc1 $f1, 0xE8($s1)
-    lui $v0, (0x40000000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f20
-    c.le.s $f1, $f0
-    nop
-    .word 0x45010003 /* bc1t .L00270914 */
-    nop
-    swc1 $f0, 0xE8($s1)
-    sw $zero, 0xEC($s1)
-    lwc1 $f12, 0x24($s1)
-    lw $v0, 0x20($s1)
-    swc1 $f12, 0x34($v0)
-    addiu $a0, $s1, 0x40
-    lwc1 $f13, 0xE8($s1)
-    jal shSinCosV_Scale
-    nop
-    lwc1 $f0, 0xF4($s1)
-    swc1 $f0, 0x44($s1)
-    jal shGetDT
-    nop
-    addiu $v1, $sp, 0x40
-    addiu $v0, $s1, 0xD0
-    mfc1 $t7, $f0
-    lqc2 $vf4, 0x0($v0)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyzw $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($v1)
-    addiu $v0, $s1, 0xC0
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v1)
-    lwc1 $f12, 0x40($sp)
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0xC0($s1)
-    lwc1 $f12, 0x44($sp)
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0xC4($s1)
-    lwc1 $f12, 0x48($sp)
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0xC8($s1)
-    lui $v0, (0xC0A00000 >> 16)
-    mtc1 $v0, $f12
-    lui $v0, (0x3DCCCCCD >> 16)
-    ori $v0, $v0, (0x3DCCCCCD & 0xFFFF)
-    mtc1 $v0, $f13
-    jal shSway1f
-    nop
-    lwc1 $f1, 0xFC($s1)
-    adda.s $f1, $f0
-    lwc1 $f1, 0xF8($s1)
-    lui $v1, (0x41C80000 >> 16)
-    mtc1 $v1, $f0
-    nop
-    sub.s $f1, $f1, $f0
-    lui $v1, (0x3D4CCCCD >> 16)
-    ori $v1, $v1, (0x3D4CCCCD & 0xFFFF)
-    mtc1 $v1, $f0
-    nop
-    msub.s $f1, $f0, $f1
-    lui $v1, (0x3F733333 >> 16)
-    ori $v1, $v1, (0x3F733333 & 0xFFFF)
-    mtc1 $v1, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    swc1 $f1, 0xFC($s1)
-    lwc1 $f0, 0xF8($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0xF8($s1)
-    lb $a0, 0x2($s1)
-    addiu $v1, $zero, 0x4
-    .word 0x14830004 /* bne $a0, $v1, .L00270A2C */
-    nop
-    paddub $a0, $s1, $zero
-    jal enINSCheckWall
-    nop
-    lq $ra, 0x30($sp)
-    lq $s1, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f22, 0x8($sp)
-    lwc1 $f21, 0x4($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x50
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef float f32;
+typedef struct { s8 p0[0x20]; f32 x20[4]; s8 p30[4]; f32 x34; s8 p38[0xA8]; f32 xE0[4]; s8 pF0[0x80]; s32 x170; } Sub;
+typedef struct {
+    s8 x0; s8 x1; s8 x2; s8 x3; s8 x4; s8 p5[7]; s16 xC; s16 xE; s32 x10; s32 x14; s8 p18[8]; Sub *x20; f32 x24; f32 x28; s8 p2C[0x14];
+    f32 x40[4]; s8 p50[0x60]; s32 xB0; s8 pB4[0xC]; f32 xC0[4]; f32 xD0[4]; s8 pE0[8]; f32 xE8; f32 xEC; f32 xF0; f32 xF4; f32 xF8; f32 xFC;
+} Enemy;
+f32 enCalcDirection(f32 *, f32 *);
+void enMoveAngle(f32 *, f32);
+f32 shAngleRegulate(f32);
+void shSinCosV_Scale(f32 *, f32, f32);
+f32 shSway1f(f32, f32);
+f32 shGetDT(void);
+void enINSCheckWall(Enemy *);
+
+static inline f32 enCalcDirection_0(f32 *a_, f32 *b_) {
+    f32 *a = a_;
+    f32 *b = b_;
+
+    return enCalcDirection(a, b);
+}
+void enINSMove(Enemy *p, f32 *pos, f32 k, f32 rot, f32 spd) {
+    VuVec v;
+    f32 ang;
+    f32 dir;
+
+    p->xF4 = 0.95f * ((p->xF4 + shSway1f(-250.0f, 0.1f)) - 0.05f * (p->x20->x20[1] - pos[1]));
+    ang = shAngleRegulate(enCalcDirection_0(pos, p->x20->x20) - p->x24);
+    p->xF0 = p->xF0 * k + 0.1f * ang;
+    p->x28 = p->x24 + p->xF0;
+    enMoveAngle(&p->x24, rot);
+    p->xEC = 0.98f * ((p->xEC + shSway1f(-250.0f, 0.1f)) - 0.1f * (p->xE8 - spd));
+    p->xE8 += p->xEC;
+    if (p->xE8 < 0.5f * spd) {
+        p->xE8 = 0.5f * spd;
+        p->xEC = 0.0f;
+    } else if (p->xE8 > 2.0f * spd) {
+        p->xE8 = 2.0f * spd;
+        p->xEC = 0.0f;
+    }
+    dir = p->x24;
+    p->x20->x34 = dir;
+    shSinCosV_Scale(p->x40, dir, p->xE8);
+    p->x40[1] = p->xF4;
+    vuScale(v, p->xD0, shGetDT());
+    vuAdd(v, p->xC0, v);
+    p->xC0[0] = shAngleRegulate(v[0]);
+    p->xC0[1] = shAngleRegulate(v[1]);
+    p->xC0[2] = shAngleRegulate(v[2]);
+    p->xFC = 0.95f * ((p->xFC + shSway1f(-5.0f, 0.1f)) - 0.05f * (p->xF8 - 25.0f));
+    p->xF8 += p->xFC;
+    if (p->x2 == 4) {
+        enINSCheckWall(p);
+    }
 }

@@ -1,69 +1,44 @@
-/* CFLAGS: -O0 */
+/* CFLAGS: -O2,p */
 /* getRmat (src/Chacter/item_screen_obj.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_002D0950[];
-void shRotMatrixX(void);
-void shRotMatrixY(void);
-void shRotMatrixZ(void);
-asm void getRmat(void) {
-    addiu $sp, $sp, -96
-    sq $ra, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    la $v0, D_002D0950
-    addiu $a3, $sp, 0x20
-    lq $a2, 0x0($v0)
-    lq $a1, 0x10($v0)
-    lq $v1, 0x20($v0)
-    lq $v0, 0x30($v0)
-    sq $a2, 0x0($a3)
-    sq $a1, 0x10($a3)
-    sq $v1, 0x20($a3)
-    sq $v0, 0x30($a3)
-    vsub.xyzw $vf5, $vf0, $vf0
-    vsub.xyzw $vf6, $vf0, $vf0
-    vmr32.xyzw $vf4, $vf0
-    vaddw.y $vf5, $vf0, $vf0w
-    vaddw.x $vf6, $vf0, $vf0w
-    sqc2 $vf0, 0x30($s0)
-    sqc2 $vf4, 0x20($s0)
-    sqc2 $vf5, 0x10($s0)
-    sqc2 $vf6, 0x0($s0)
-    paddub $a1, $s0, $zero
-    lwc1 $f12, 0x8($a3)
-    jal shRotMatrixZ
-    nop
-    addiu $v0, $sp, 0x20
-    paddub $a0, $s0, $zero
-    paddub $a1, $s0, $zero
-    lwc1 $f12, 0x4($v0)
-    jal shRotMatrixY
-    nop
-    addiu $v0, $sp, 0x20
-    paddub $a0, $s0, $zero
-    paddub $a1, $s0, $zero
-    lwc1 $f12, 0x0($v0)
-    jal shRotMatrixX
-    nop
-    lq $t0, 0x0($s0)
-    lq $t1, 0x10($s0)
-    lq $t2, 0x20($s0)
-    lq $t3, 0x30($s0)
-    pextlw $t4, $t1, $t0
-    pextuw $t5, $t1, $t0
-    pextlw $t6, $t3, $t2
-    pextuw $t7, $t3, $t2
-    pcpyld $t0, $t6, $t4
-    pcpyud $t1, $t4, $t6
-    pcpyld $t2, $t7, $t5
-    pcpyud $t3, $t5, $t7
-    sq $t0, 0x0($s0)
-    sq $t1, 0x10($s0)
-    sq $t2, 0x20($s0)
-    sq $t3, 0x30($s0)
-    lq $ra, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x60
-    jr $ra
-    nop
+#include "sh_vu_inline.h"
+typedef float f32;
+typedef union { int q[4] __attribute__((aligned(16))); f32 v[4]; __int128 t; } Q;
+typedef struct { __int128 r[4]; } Mtx;
+f32 shRotMatrixX(void *, void *, f32);
+f32 shRotMatrixY(void *, void *, f32);
+void shRotMatrixZ(void *, void *, f32);
+extern Mtx D_002D0950;
+
+static inline void mtxTranspose(void *d_, void *s_) {
+    register void *d = d_;
+    register void *s = s_;
+    asm {
+        ASM_NOREORDER
+        lq t0, 0(s)
+        lq t1, 0x10(s)
+        lq t2, 0x20(s)
+        lq t3, 0x30(s)
+        pextlw t4, t1, t0
+        pextuw t5, t1, t0
+        pextlw t6, t3, t2
+        pextuw t7, t3, t2
+        pcpyld t0, t6, t4
+        pcpyud t1, t4, t6
+        pcpyld t2, t7, t5
+        pcpyud t3, t5, t7
+        sq t0, 0(d)
+        sq t1, 0x10(d)
+        sq t2, 0x20(d)
+        sq t3, 0x30(d)
+        ASM_REORDER
+    }
+}
+void getRmat(void *m) {
+    Mtx rot = D_002D0950;
+
+    vuUnitMatrix(m);
+    shRotMatrixZ(m, m, ((f32 *)&rot)[2]);
+    shRotMatrixY(m, m, ((f32 *)&rot)[1]);
+    shRotMatrixX(m, m, ((f32 *)&rot)[0]);
+    mtxTranspose(m, m);
 }
