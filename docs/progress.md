@@ -3447,7 +3447,9 @@ Later findings on the same work:
 - All overlay functions that contain code are C now (16 functions, among them the large puzzle room `func_01F25940` of `gz_lrw`). They were
   compiled with `-O2,p`. The 60 overlay blocks left as `asm` are a single `nop` each, so there is nothing to write as C.
 - `include/sh_picture.h` describes the structure these functions fill for `func_1B8070`; most are screens with rotated or scaled pictures.
-- The 16 `SpecularRGBA_Calculator` copies share `vuSpecularAdd` in `include/sh_vu_inline.h`. They are thin C around the original vector code.
+- 11 of the 16 `SpecularRGBA_Calculator` copies share `vuSpecularAdd` in `include/sh_vu_inline.h`, thin C around the original vector code. The other
+  five (water 00, 11, 13, 14 and 00255910) stay `asm`: as C they match themselves, but the `Object_Draw` after them then loads three float
+  constants in another order. Compare whole files, not only the changed function, when a file holds several.
 - `mtc1` followed directly by `cvt.s.w` on the same register is an inline helper in the original, not a plain conversion (that has a `nop`).
 - `a > b` compiles to a negated `c.le.s`, `b < a` to `c.lt.s`: the way round matters.
 - The load order of float constants in a call follows locals set before it. Saigo no Uta and the 2001 versions sometimes have another order.
