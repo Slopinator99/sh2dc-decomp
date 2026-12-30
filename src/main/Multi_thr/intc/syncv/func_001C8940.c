@@ -1,16 +1,18 @@
+/* CFLAGS: -O2,p */
 /* shSyncVHandler2 (src/Multi_thr/intc/syncv.c, beta debug symbols, exact) */
-void func_001E9FC0(void);
-asm void shSyncVHandler2(void) {
-    addiu $sp, $sp, -0x10
-    sq $ra, 0x0($sp)
-    paddub $a0, $a1, $zero
-    jal func_001E9FC0
-    nop
-    sync
-    ei
-    addiu $v0, $zero, 0x1
-    lq $ra, 0x0($sp)
-    addiu $sp, $sp, 0x10
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+s32 func_001E9FC0(s32);
+static inline void exitHandler(void) {
+    asm {
+        sync
+        ei
+    }
+}
+
+s32 shSyncVHandler2(s32 a, s32 b) {
+    func_001E9FC0(b);
+    exitHandler();
+    return 1;
 }

@@ -1,269 +1,50 @@
+/* CFLAGS: -O2,p */
 /* shGetHumanAttackSprayPos (src/Chacter/sh_character_battle.c, beta debug symbols, align) */
-#include "saigo_as_2001.h"
 #include "version.h"
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void shAtan2(void);
-void shSinF(void);
-void shCosF(void);
-asm void shGetHumanAttackSprayPos(void) {
-    addiu $sp, $sp, -128
-    sq $ra, 0x50($sp)
-    sq $s3, 0x40($sp)
-    sq $s2, 0x30($sp)
-    sq $s1, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f21, 0x4($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s2, $a0, $zero
-    paddub $s1, $a1, $zero
-    paddub $s3, $a2, $zero
-    paddub $s0, $a3, $zero
-    lwc1 $f12, 0x8($a2)
-    lwc1 $f13, 0x0($a2)
-    jal shAtan2
-    nop
-    mov.s $f21, $f0
-    lwc1 $f12, 0x0($s3)
-    lwc1 $f8, 0x8($s3)
-    mula.s $f12, $f12
-    madd.s $f12, $f8, $f8
-    .word 0x460C0304 /* c1 0xC0304 */
-#ifdef VERSION_2001
-    nop
-    nop
-#endif
-    lwc1 $f13, 0x4($s3)
-    jal shAtan2
-    nop
-    mov.s $f20, $f0
-    addiu $v1, $zero, 0x4
-    .word 0x1243009E /* beq $s2, $v1, .L001235D8 */
-    nop
-    addiu $v1, $zero, 0x3
-    .word 0x12430077 /* beq $s2, $v1, .L00123548 */
-    nop
-    addiu $v1, $zero, 0x2
-    .word 0x1243004C /* beq $s2, $v1, .L001234A8 */
-    nop
-    addiu $v1, $zero, 0x1
-    .word 0x12430025 /* beq $s2, $v1, .L00123418 */
-    nop
-    .word 0x12400003 /* beqz $s2, .L00123398 */
-    nop
-    .word 0x100000B7 /* b .L00123670 */
-    nop
-    mov.s $f12, $f21
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x0($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x60($sp)
-    mov.s $f12, $f21
-    jal shCosF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x8($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x68($sp)
-    mov.s $f12, $f20
-    jal shSinF
-    nop
-    lui $v1, (0x44610000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x4($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x64($sp)
-    .word 0x10000097 /* b .L00123670 */
-    nop
-    mov.s $f12, $f21
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x0($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x60($sp)
-    mov.s $f12, $f21
-    jal shCosF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x8($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x68($sp)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f12, $f0, $f20
-    jal shSinF
-    nop
-    lui $v1, (0x44610000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x4($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x64($sp)
-    .word 0x10000073 /* b .L00123670 */
-    nop
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f12, $f0, $f21
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x0($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x60($sp)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f12, $f0, $f21
-    jal shCosF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x8($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x68($sp)
-    mov.s $f12, $f20
-    jal shSinF
-    nop
-    lui $v1, (0x44610000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x4($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x64($sp)
-    .word 0x1000004B /* b .L00123670 */
-    nop
-    mov.s $f12, $f21
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x0($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x60($sp)
-    mov.s $f12, $f21
-    jal shCosF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x8($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x68($sp)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f12, $f20, $f0
-    jal shSinF
-    nop
-    lui $v1, (0x44610000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x4($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x64($sp)
-    .word 0x10000027 /* b .L00123670 */
-    nop
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f12, $f21, $f0
-    jal shSinF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x0($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x60($sp)
-    lui $v0, (0x3ED67750 >> 16)
-    ori $v0, $v0, (0x3ED67750 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f12, $f21, $f0
-    jal shCosF
-    nop
-    lui $v0, (0x44610000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x8($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x68($sp)
-    mov.s $f12, $f20
-    jal shSinF
-    nop
-    lui $v1, (0x44610000 >> 16)
-    mtc1 $v1, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x4($s1)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x64($sp)
-    lwc1 $f1, 0x60($sp)
-    lwc1 $f0, 0x0($s1)
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x70($sp)
-    lwc1 $f1, 0x4($s1)
-    lwc1 $f0, 0x64($sp)
-    sub.s $f0, $f0, $f1
-    swc1 $f0, 0x74($sp)
-    lwc1 $f1, 0x8($s1)
-    lwc1 $f0, 0x68($sp)
-    sub.s $f0, $f0, $f1
-    swc1 $f0, 0x78($sp)
-    sw $zero, 0x7C($sp)
-    addiu $v1, $sp, 0x70
-    lqc2 $vf4, 0x0($v1)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-    sqc2 $vf4, 0x0($s0)
-    lq $ra, 0x50($sp)
-    lq $s3, 0x40($sp)
-    lq $s2, 0x30($sp)
-    lq $s1, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f21, 0x4($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x80
-    jr $ra
-    nop
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+f32 shAtan2(f32, f32);
+f32 shSinF(f32);
+f32 shCosF(f32);
+
+void shGetHumanAttackSprayPos(s32 kind, f32 *pos, f32 *dir, f32 *out) {
+    VuVec v;
+    VuVec d;
+    f32 b;
+    f32 a;
+
+    a = shAtan2(dir[2], dir[0]);
+    b = shAtan2(vuLengthXZ(dir), dir[1]);
+    switch (kind) {
+    case 0:
+        v[0] = pos[0] + 900.0f * shSinF(a);
+        v[2] = pos[2] + 900.0f * shCosF(a);
+        v[1] = pos[1] + 900.0f * shSinF(b);
+        break;
+    case 1:
+        v[0] = pos[0] + 900.0f * shSinF(a);
+        v[2] = pos[2] + 900.0f * shCosF(a);
+        v[1] = pos[1] + 900.0f * shSinF(0.41887903f + b);
+        break;
+    case 2:
+        v[0] = pos[0] + 900.0f * shSinF(0.41887903f + a);
+        v[2] = pos[2] + 900.0f * shCosF(0.41887903f + a);
+        v[1] = pos[1] + 900.0f * shSinF(b);
+        break;
+    case 3:
+        v[0] = pos[0] + 900.0f * shSinF(a);
+        v[2] = pos[2] + 900.0f * shCosF(a);
+        v[1] = pos[1] + 900.0f * shSinF(b - 0.41887903f);
+        break;
+    case 4:
+        v[0] = pos[0] + 900.0f * shSinF(a - 0.41887903f);
+        v[2] = pos[2] + 900.0f * shCosF(a - 0.41887903f);
+        v[1] = pos[1] + 900.0f * shSinF(b);
+        break;
+    }
+    d[0] = v[0] - pos[0];
+    d[1] = v[1] - pos[1];
+    d[2] = v[2] - pos[2];
+    d[3] = 0.0f;
+    vuNormalize(out, d);
 }

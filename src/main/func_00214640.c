@@ -1,335 +1,118 @@
-/* CFLAGS: -O0 */
-#include "saigo_as_2001.h"
+/* CFLAGS: -O2,p */
 #include "version.h"
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void clCheckHitEyesOnlyFloorCeil(void);
-void shRotMatrixY(void);
-void shRandF(void);
-void shMulMatrix(void);
-void spkOpenDGiftag(void);
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+typedef unsigned long long u64;
+typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; void *x30; } __attribute__((aligned(16))) ClHit;
+typedef struct { s8 p0[0x40]; f32 x40[15][4]; } Drops;
+typedef struct { s8 p0[0xC]; s32 xC; s8 p10[0x30]; Drops x40; } Rain;
+extern u64 *D_0064D810;
+extern f32 D_010F6CD0[4][4];
+extern f32 D_00E829E0[4][4];
+extern s32 D_011C1DB0;
+extern f32 D_011C1DC0[4];
+extern f32 D_011C1DD0[4];
+extern f32 D_011C1DE0[4];
+extern f32 D_011C1DF0[4];
+extern f32 D_011C1E00[4];
+extern f32 D_011C1E10[4][4];
+void vcGetNowCamPos(f32 *);
+void vwGetViewAngle(f32 *);
+void HH_ClassWrapper_AmbientColor_Get(f32 *);
+s32 func_0025B420(void);
+void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(f32 *, f32 *, f32 *, f32 *);
+void func_002BDE48(void *, void *);
+void shMulMatrix(void *, void *, void *);
+void shRotMatrixY(void *, void *, f32);
+void spkOpenDGiftag(u64, u64, s32, s32);
 void spkCloseGiftag(void);
-void vcGetNowCamPos(void);
-void vwGetViewAngle(void);
-void shGetFPS(void);
-void func_00215180(void);
-void efRainDropDrawSpray(void);
-void efRainDropDrawLINE(void);
-void HH_ClassWrapper_AmbientColor_Get(void);
-void func_0025B420(void);
-void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(void);
-void func_002BDE48(void);
-asm void func_00214640(void) {
-    addiu $sp, $sp, -304
-    sq $ra, 0x40($sp)
-    sq $s2, 0x30($sp)
-    sq $s1, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s2, $a0, $zero
-    addiu $s1, $s2, 0x40
-    addiu $a0, $sp, 0x80
-    jal vcGetNowCamPos
-    nop
-    addiu $v0, $zero, 0x80
-    sb $v0, 0x70($sp)
-    sb $v0, 0x71($sp)
-    sb $v0, 0x72($sp)
-    sb $v0, 0x73($sp)
-    .word 0x3C02011C /* lui $v0, %hi(D_011C1DC0) */
-    .word 0x24441DC0 /* addiu $a0, $v0, %lo(D_011C1DC0) */
-    jal HH_ClassWrapper_AmbientColor_Get
-    nop
-    jal func_0025B420
-    nop
-    .word 0x3C01011C /* lui $at, %hi(D_011C1DB0) */
-    .word 0xAC221DB0 /* sw $v0, %lo(D_011C1DB0)($at) */
-    .word 0x3C01011C /* lui $at, %hi(D_011C1DB0) */
-    .word 0x8C221DB0 /* lw $v0, %lo(D_011C1DB0)($at) */
-    .word 0x1040000B /* beqz $v0, .L002146D8 */
-    nop
-    .word 0x3C02011C /* lui $v0, %hi(D_011C1DD0) */
-    .word 0x24441DD0 /* addiu $a0, $v0, %lo(D_011C1DD0) */
-    .word 0x3C02011C /* lui $v0, %hi(D_011C1DE0) */
-    .word 0x24451DE0 /* addiu $a1, $v0, %lo(D_011C1DE0) */
-    .word 0x3C02011C /* lui $v0, %hi(D_011C1DF0) */
-    .word 0x24461DF0 /* addiu $a2, $v0, %lo(D_011C1DF0) */
-    .word 0x3C02011C /* lui $v0, %hi(D_011C1E00) */
-    .word 0x24471E00 /* addiu $a3, $v0, %lo(D_011C1E00) */
-    jal HH_ClassWrapper_SpotLight_EnvironmentParameter_Get
-    nop
-    .word 0x3C02011C /* lui $v0, %hi(D_011C1E10) */
-    .word 0x24441E10 /* addiu $a0, $v0, %lo(D_011C1E10) */
-    .word 0x3C0200E8 /* lui $v0, %hi(D_00E829E0) */
-    .word 0x244529E0 /* addiu $a1, $v0, %lo(D_00E829E0) */
-    jal func_002BDE48
-    nop
-    .word 0x3C02011C /* lui $v0, %hi(D_011C1E10) */
-    .word 0x24441E10 /* addiu $a0, $v0, %lo(D_011C1E10) */
-    .word 0x3C02011C /* lui $v0, %hi(D_011C1E10) */
-    .word 0x24451E10 /* addiu $a1, $v0, %lo(D_011C1E10) */
-    .word 0x3C02010F /* lui $v0, %hi(D_010F6CD0) */
-    .word 0x24466CD0 /* addiu $a2, $v0, %lo(D_010F6CD0) */
-    jal shMulMatrix
-    nop
-    lui $a0, (0x10000000 >> 16)
-    dsll32 $a0, $a0, 0
-    ori $a0, $a0, 0x8000
-    addiu $a1, $zero, 0xE
-    lui $a2, (0xFFFF0000 >> 16)
-    paddub $a3, $zero, $zero
-    jal spkOpenDGiftag
-    nop
-    addiu $a0, $zero, 0x80
-    dsll32 $a0, $a0, 0
-    ori $a0, $a0, 0x44
-    .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
-    .word 0x8C23D810 /* lw $v1, %lo(D_0064D810)($at) */
-    addiu $v0, $v1, 0x8
-    .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
-    .word 0xAC22D810 /* sw $v0, %lo(D_0064D810)($at) */
-    sd $a0, 0x0($v1)
-    addiu $a0, $zero, 0x42
-    .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
-    .word 0x8C23D810 /* lw $v1, %lo(D_0064D810)($at) */
-    addiu $v0, $v1, 0x8
-    .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
-    .word 0xAC22D810 /* sw $v0, %lo(D_0064D810)($at) */
-    sd $a0, 0x0($v1)
-    lui $v0, (0x70003 >> 16)
-    ori $a0, $v0, (0x70003 & 0xFFFF)
-    .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
-    .word 0x8C23D810 /* lw $v1, %lo(D_0064D810)($at) */
-    addiu $v0, $v1, 0x8
-    .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
-    .word 0xAC22D810 /* sw $v0, %lo(D_0064D810)($at) */
-    sd $a0, 0x0($v1)
-    addiu $a0, $zero, 0x47
-    .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
-    .word 0x8C23D810 /* lw $v1, %lo(D_0064D810)($at) */
-    addiu $v0, $v1, 0x8
-    .word 0x3C010065 /* lui $at, %hi(D_0064D810) */
-    .word 0xAC22D810 /* sw $v0, %lo(D_0064D810)($at) */
-    sd $a0, 0x0($v1)
-    lw $v1, 0xC($s2)
-    addiu $v0, $zero, 0x2
-    .word 0x106200C6 /* beq $v1, $v0, .L00214AD0 */
-    nop
-    addiu $v0, $zero, 0x1
-    .word 0x1062007B /* beq $v1, $v0, .L002149B0 */
-    nop
-    .word 0x10600003 /* beqz $v1, .L002147D8 */
-    nop
-    .word 0x100000C5 /* b .L00214AE8 */
-    nop
-    addiu $v0, $sp, 0xE0
-    sqc2 $vf0, 0x0($v0)
-    lui $v0, (0x447A0000 >> 16)
-    sw $v0, 0xE8($sp)
-    addiu $a0, $sp, 0xD0
-    jal vwGetViewAngle
-    nop
-    addiu $a0, $sp, 0xF0
-    vsub.xyzw $vf5, $vf0, $vf0
-    vsub.xyzw $vf6, $vf0, $vf0
-    vmr32.xyzw $vf4, $vf0
-    vaddw.y $vf5, $vf0, $vf0w
-    vaddw.x $vf6, $vf0, $vf0w
-    sqc2 $vf0, 0x30($a0)
-    sqc2 $vf4, 0x20($a0)
-    sqc2 $vf5, 0x10($a0)
-    sqc2 $vf6, 0x0($a0)
-    paddub $a1, $a0, $zero
-    lwc1 $f12, 0xD4($sp)
-    jal shRotMatrixY
-    nop
-    addiu $v1, $sp, 0xE0
-    addiu $v0, $sp, 0xF0
-    lqc2 $vf4, 0x0($v1)
-    lqc2 $vf5, 0x0($v0)
-    lqc2 $vf6, 0x10($v0)
-    vmulax.xyzw $ACC, $vf5, $vf4x
-    lqc2 $vf5, 0x20($v0)
-    vmadday.xyzw $ACC, $vf6, $vf4y
-    lqc2 $vf6, 0x30($v0)
-    vmaddaz.xyzw $ACC, $vf5, $vf4z
-    vmaddw.xyzw $vf4, $vf6, $vf4w
-    sqc2 $vf4, 0x0($v1)
-    addiu $v0, $sp, 0x80
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v0)
-    paddub $s0, $zero, $zero
-    .word 0x10000046 /* b .L00214990 */
-    nop
-    jal shRandF
-    nop
-    lui $v0, (0x3F000000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    sub.s $f1, $f0, $f1
-    lui $v0, (0x40A00000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    lui $v0, (0x43FA0000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    lwc1 $f0, 0x80($sp)
-    add.s $f0, $f0, $f1
-    sll $v0, $s0, 4
-    addu $v0, $v0, $s1
-    swc1 $f0, 0x40($v0)
-    jal shRandF
-    nop
-    lui $v0, (0x3F000000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    sub.s $f1, $f0, $f1
-    lui $v0, (0x41000000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    lui $v0, (0x43FA0000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    lui $v0, (0xBF800000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    lwc1 $f0, 0x84($sp)
-    add.s $f1, $f0, $f1
-    lui $v0, (0x447A0000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f0, $f1, $f0
-    sll $v0, $s0, 4
-    addu $v0, $v0, $s1
-    swc1 $f0, 0x44($v0)
-    jal shRandF
-    nop
-    lui $v0, (0x3F000000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    sub.s $f1, $f0, $f1
-    lui $v0, (0x40A00000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    lui $v0, (0x43FA0000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    lwc1 $f0, 0x88($sp)
-    add.s $f0, $f0, $f1
-    sll $v0, $s0, 4
-    addu $v1, $v0, $s1
-    swc1 $f0, 0x48($v1)
-    lui $v0, (0x3F800000 >> 16)
-    sw $v0, 0x4C($v1)
-    addiu $s0, $s0, 0x1
-    nop
-    slti $v0, $s0, 0xF
-    .word 0x1440FFB9 /* bnez $v0, .L0021487C */
-    nop
-    lw $v0, 0xC($s2)
-    addiu $v0, $v0, 0x1
-    sw $v0, 0xC($s2)
-    .word 0x1000004F /* b .L00214AE8 */
-    nop
-    jal shGetFPS
-    nop
-    lui $v0, (0x457A0000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    div.s $f20, $f1, $f0
-    nop
-    nop
-    paddub $s0, $zero, $zero
-    .word 0x10000016 /* b .L00214A30 */
-    nop
-    sll $v0, $s0, 4
-    addu $v0, $v0, $s1
-    lwc1 $f0, 0x44($v0)
-    add.s $f0, $f0, $f20
-    swc1 $f0, 0x44($v0)
-    addiu $a0, $sp, 0x50
-#ifndef VERSION_2001
-    addiu $v0, $v0, 0x40
-#endif
-    lq $t7, V2001(0x0, 0x40)($v0)
-    sq $t7, 0x0($a0)
-    addiu $v1, $sp, 0x60
-    lq $t7, V2001(0x0, 0x40)($v0)
-    sq $t7, 0x0($v1)
-    lwc1 $f1, 0x64($sp)
-    lui $v0, (0x42C80000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x64($sp)
-    jal efRainDropDrawLINE
-    nop
-    addiu $s0, $s0, 0x1
-#ifdef VERSION_2001
-    nop
-#endif
-    slti $v0, $s0, 0xF
-    .word 0x1440FFE9 /* bnez $v0, .L002149DC */
-    nop
-    lwc1 $f1, 0x54($sp)
-    lui $v0, (0x437A0000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f0, $f1, $f0
-    swc1 $f0, 0x54($sp)
-    addiu $a0, $sp, 0x90
-    addiu $a1, $sp, 0x50
-    addiu $a2, $sp, 0x60
-    jal clCheckHitEyesOnlyFloorCeil
-    nop
-    lw $v1, 0x90($sp)
-    addiu $v0, $zero, 0x1
-    .word 0x1462000A /* bne $v1, $v0, .L00214A9C */
-    nop
-    paddub $a0, $s1, $zero
-    addiu $a1, $sp, 0xA0
-    jal func_00215180
-    nop
-    lw $v0, 0xC($s2)
-    addiu $v0, $v0, 0x1
-    sw $v0, 0xC($s2)
-    .word 0x10000014 /* b .L00214AE8 */
-    nop
-    lwc1 $f2, 0x64($sp)
-    lui $v0, (0x451C4000 >> 16)
-    ori $v0, $v0, (0x451C4000 & 0xFFFF)
-    mtc1 $v0, $f1
-    lwc1 $f0, 0x84($sp)
-    add.s $f0, $f1, $f0
-    c.lt.s $f2, $f0
-    nop
-    .word 0x4501000A /* bc1t .L00214AE8 */
-    nop
-    sw $zero, 0xC($s2)
-    .word 0x10000007 /* b .L00214AE8 */
-    nop
-    paddub $a0, $s1, $zero
-    jal efRainDropDrawSpray
-    nop
-    .word 0x10400002 /* beqz $v0, .L00214AE8 */
-    nop
-    sw $zero, 0xC($s2)
-    jal spkCloseGiftag
-    nop
-    lq $ra, 0x40($sp)
-    lq $s2, 0x30($sp)
-    lq $s1, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x130
-    jr $ra
-    nop
+f32 shRandF(void);
+f32 shGetFPS(void);
+void efRainDropDrawLINE(f32 *);
+s32 efRainDropDrawSpray(Drops *);
+void func_00215180(Drops *, f32 *);
+void clCheckHitEyesOnlyFloorCeil(ClHit *, f32 *, f32 *);
+static inline void gsPush(u64 v) {
+    register u64 a = v;
+    u64 *p = D_0064D810;
+
+    D_0064D810 = p + 1;
+    *p = a;
+}
+
+void func_00214640(Rain *p) {
+    VuVec a;
+    VuVec b;
+    u8 col[4] __attribute__((aligned(16)));
+    VuVec cam;
+    ClHit hit;
+    s32 i;
+    Drops *q;
+    f32 d;
+
+    q = &p->x40;
+    vcGetNowCamPos(cam);
+    col[0] = 0x80;
+    col[1] = 0x80;
+    col[2] = 0x80;
+    col[3] = 0x80;
+    HH_ClassWrapper_AmbientColor_Get(D_011C1DC0);
+    D_011C1DB0 = func_0025B420();
+    if (D_011C1DB0 != 0) {
+        HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(D_011C1DD0, D_011C1DE0, D_011C1DF0, D_011C1E00);
+    }
+    func_002BDE48(D_011C1E10, D_00E829E0);
+    shMulMatrix(D_011C1E10, D_011C1E10, D_010F6CD0);
+    spkOpenDGiftag(0x1000000000008000, 0xE, -0x10000, 0);
+    gsPush(0x8000000044);
+    gsPush(0x42);
+    gsPush(0x70003);
+    gsPush(0x47);
+    switch (p->xC) {
+    case 0: {
+        VuVec ang;
+        VuVec v;
+        float m[4][4] __attribute__((aligned(16)));
+
+        vuUnitW(v);
+        v[2] = 1000.0f;
+        vwGetViewAngle(ang);
+        vuUnitMatrix(m);
+        shRotMatrixY(m, m, ang[1]);
+        vuApplyMatrix(v, m, v);
+        vuAdd(cam, cam, v);
+        for (i = 0; i < 15; i++) {
+            q->x40[i][0] = cam[0] + 500.0f * (5.0f * (shRandF() - 0.5f));
+            q->x40[i][1] = cam[1] + -1.0f * (500.0f * (8.0f * (shRandF() - 0.5f))) - 1000.0f;
+            q->x40[i][2] = cam[2] + 500.0f * (5.0f * (shRandF() - 0.5f));
+            q->x40[i][3] = 1.0f;
+        }
+        p->xC++;
+        break;
+    }
+    case 1:
+        d = 4000.0f / shGetFPS();
+        for (i = 0; i < 15; i++) {
+            q->x40[i][1] += d;
+            vuCopy(a, q->x40[i]);
+            vuCopy(b, q->x40[i]);
+            b[1] += 100.0f;
+            efRainDropDrawLINE(a);
+        }
+        a[1] -= 250.0f;
+        clCheckHitEyesOnlyFloorCeil(&hit, a, b);
+        if (hit.x0 == 1) {
+            func_00215180(q, hit.x10);
+            p->xC++;
+        } else if (b[1] >= 2500.0f + cam[1]) {
+            p->xC = 0;
+        }
+        break;
+    case 2:
+        if (efRainDropDrawSpray(q)) {
+            p->xC = 0;
+        }
+        break;
+    }
+    spkCloseGiftag();
 }

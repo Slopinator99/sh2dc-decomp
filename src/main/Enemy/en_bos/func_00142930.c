@@ -1,291 +1,132 @@
-/* CFLAGS: -O0 */
-#include "version.h"
+/* CFLAGS: -O2,p --tu-context */
 /* enBOSCtrlGenerate (src/Enemy/en_bos.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enBOSCheckPlayerLastBullet(void);
-void enBOSCanAttackPlayer(void);
-void enBOSCheckDamage(void);
-void enBOSCheckFloor(void);
-void func_001437C0(void);
-void func_00143BA0(void);
-void func_001445C0(void);
-void func_00144620(void);
-void enAttackStart(void);
-void enAttackCheck(void);
-void enAttackCheckHug(void);
-void enCheckHuggedPlayer(void);
-void func_00145A10(void);
-void enGetPlayerDirection(void);
-void enGetPlayerAngle(void);
-void enCalcDirection(void);
-void enCheckPlayerHitEyes(void);
-void shAngleRegulate(void);
-void shSinCosV_Scale(void);
-void enKillAllInsect(void);
-void enINSGetSubCharacter(void);
-asm void enBOSCtrlGenerate(void) {
-    addiu $sp, $sp, -128
-    sq $ra, 0x50($sp)
-    sq $s3, 0x40($sp)
-    sq $s2, 0x30($sp)
-    sq $s1, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s1, $a0, $zero
-    jal enBOSCheckDamage
-    nop
-    addiu $v1, $zero, 0x2
-    .word V2001A(0x104300E3, 0x104300DF) /* beq $v0, $v1, .L00142CEC */
-    nop
-    lw $s0, 0xD0($s1)
-    paddub $a0, $s1, $zero
-    jal enBOSCheckPlayerLastBullet
-    nop
-    .word V2001A(0x144000DD, 0x144000D9) /* bnez $v0, .L00142CEC */
-    nop
-    lb $a0, 0x3($s1)
-    addiu $v0, $zero, 0x3
-    .word V2001A(0x10820085, 0x10820081) /* beq $a0, $v0, .L00142B9C */
-    nop
-    addiu $v1, $zero, 0x2
-    .word V2001A(0x10830073, 0x1083006F) /* beq $a0, $v1, .L00142B60 */
-    nop
-    addiu $a1, $zero, 0x1
-    .word V2001A(0x10850057, 0x10850053) /* beq $a0, $a1, .L00142AFC */
-    nop
-    .word 0x10800003 /* beqz $a0, .L001429B4 */
-    nop
-    .word V2001A(0x10000090, 0x1000008C) /* b .L00142BF0 */
-    nop
-    lb $v1, 0x9($s1)
-    addiu $v0, $zero, 0x8
-    .word 0x10620006 /* beq $v1, $v0, .L001429D8 */
-    nop
-    .word 0x10650004 /* beq $v1, $a1, .L001429D8 */
-    nop
-    paddub $a0, $s1, $zero
-    jal func_00143BA0
-    nop
-    paddub $a0, $s1, $zero
-    jal enKillAllInsect
-    nop
-    addiu $a0, $zero, 0xF
-    jal func_001445C0
-    nop
-    paddub $s0, $v0, $zero
-    .word 0x14400005 /* bnez $v0, .L00142A0C */
-    nop
-    sb $zero, 0x2($s1)
-    sb $zero, 0x3($s1)
-    .word V2001A(0x100000B9, 0x100000B5) /* b .L00142CEC */
-    nop
-    paddub $a0, $s0, $zero
-    jal enINSGetSubCharacter
-    nop
-    paddub $s3, $v0, $zero
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    lw $v0, 0x20($s1)
-    addiu $v1, $v0, 0x20
-    addiu $v0, $s3, 0x20
-#else
-    lw $v1, 0x20($s1)
-#endif
-    lq $t7, V2001A(0x0, 0x20)($v1)
-    sq $t7, V2001A(0x0, 0x20)($v0)
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    sq $zero, 0x30($s3)
-#else
-    sq $zero, 0x30($v0)
-#endif
-    paddub $a0, $s1, $zero
-    jal enGetPlayerDirection
-    nop
-    mov.s $f20, $f0
-    swc1 $f0, 0x34($s3)
-    paddub $a0, $s0, $zero
-    paddub $a1, $s3, $zero
-    jal func_00144620
-    nop
-    sw $s0, 0xD0($s1)
-    paddub $s2, $zero, $zero
-    .word V2001A(0x10000017, 0x10000015) /* b .L00142AC0 */
-    nop
-    addiu $a0, $zero, 0xF
-    jal func_001445C0
-    nop
-    paddub $s0, $v0, $zero
-    .word V2001A(0x10400015, 0x10400013) /* beqz $v0, .L00142AD0 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enINSGetSubCharacter
-    nop
-    paddub $s3, $v0, $zero
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    lw $v0, 0x20($s1)
-    addiu $v1, $v0, 0x20
-    addiu $v0, $s3, 0x20
-#else
-    lw $v1, 0x20($s1)
-#endif
-    lq $t7, V2001A(0x0, 0x20)($v1)
-    sq $t7, V2001A(0x0, 0x20)($v0)
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    swc1 $f20, 0x34($s3)
-#else
-    swc1 $f20, 0x34($v0)
-#endif
-    paddub $a0, $s0, $zero
-    paddub $a1, $s3, $zero
-    jal func_00144620
-    nop
-    addiu $s2, $s2, 0x1
-    nop
-    slti $v0, $s2, 0x20
-    .word V2001A(0x1440FFE8, 0x1440FFEA) /* bnez $v0, .L00142A68 */
-    nop
-    nop
-    lw $s0, 0xD0($s1)
-    addiu $v0, $zero, 0x1
-    sw $v0, 0xEC($s1)
-    paddub $a0, $s1, $zero
-    jal enAttackStart
-    nop
-    lb $v0, 0x3($s1)
-    addiu $v0, $v0, 0x1
-    sb $v0, 0x3($s1)
-    .word 0x1000003E /* b .L00142BF0 */
-    nop
-    lb $v0, 0x2($s0)
-    .word 0x14450011 /* bne $v0, $a1, .L00142B48 */
-    nop
-    paddub $a0, $s1, $zero
-    addiu $a1, $zero, V2001(0x44, 0x3E)
-    jal enAttackCheck
-    nop
-    lw $v0, 0x10($s1)
-    andi $v0, $v0, 0x4
-    .word 0x14400033 /* bnez $v0, .L00142BF0 */
-    nop
-    paddub $a0, $s1, $zero
-    jal enAttackStart
-    nop
-    lb $v0, 0x3($s1)
-    addiu $v0, $v0, 0x1
-    sb $v0, 0x3($s1)
-    .word 0x1000002B /* b .L00142BF0 */
-    nop
-    .word 0x14430029 /* bne $v0, $v1, .L00142BF0 */
-    nop
-    sb $a1, 0x2($s1)
-    sb $zero, 0x3($s1)
-    .word 0x10000025 /* b .L00142BF0 */
-    nop
-    paddub $a0, $s1, $zero
-    addiu $a1, $zero, V2001(0x45, 0x3F)
-    jal enAttackCheckHug
-    nop
-    jal enCheckHuggedPlayer
-    nop
-    .word 0x1440001D /* bnez $v0, .L00142BF0 */
-    nop
-    addiu $v0, $zero, 0x2
-    sb $v0, 0x2($s0)
-    lb $v0, 0x3($s1)
-    addiu $v0, $v0, 0x1
-    sb $v0, 0x3($s1)
-    .word 0x10000016 /* b .L00142BF0 */
-    nop
-    paddub $a0, $s1, $zero
-    jal enBOSCanAttackPlayer
-    nop
-    addiu $v1, $zero, 0x2
-    .word 0x14430010 /* bne $v0, $v1, .L00142BF0 */
-    nop
-    paddub $a0, $s1, $zero
-    jal enBOSCheckFloor
-    nop
-    .word 0x14400006 /* bnez $v0, .L00142BDC */
-    nop
-    addiu $v1, $zero, 0x3
-    sb $v1, 0x2($s1)
-    sb $zero, 0x3($s1)
-    .word 0x10000004 /* b .L00142BE8 */
-    nop
-    addiu $v1, $zero, 0x4
-    sb $v1, 0x2($s1)
-    sb $zero, 0x3($s1)
-    .word 0x10000040 /* b .L00142CEC */
-    nop
-    paddub $a0, $s1, $zero
-    jal enGetPlayerAngle
-    nop
-    lui $v0, (0x44098000 >> 16)
-    ori $v0, $v0, (0x44098000 & 0xFFFF)
-    mtc1 $v0, $f13
-    addiu $a0, $sp, 0x70
-    mov.s $f12, $f0
-    jal shSinCosV_Scale
-    nop
-    paddub $a0, $s1, $zero
-    jal func_00145A10
-    nop
-    addiu $a1, $sp, 0x60
-    addiu $v1, $sp, 0x70
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a1)
-    paddub $a0, $s1, $zero
-    jal enCheckPlayerHitEyes
-    nop
-    mtc1 $zero, $f1
-    nop
-    c.lt.s $f0, $f1
-    nop
-    .word 0x4501000A /* bc1t .L00142C84 */
-    nop
-    paddub $a0, $s1, $zero
-    jal func_00145A10
-    nop
-    addiu $a0, $sp, 0x60
-    addiu $v1, $sp, 0x70
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($v1)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a0)
-    lw $v0, 0x20($s1)
-    addiu $a1, $v0, 0x20
-    addiu $a0, $sp, 0x60
-    jal enCalcDirection
-    nop
-    lwc1 $f1, 0x24($s1)
-    sub.s $f12, $f0, $f1
-    jal shAngleRegulate
-    nop
-    mov.s $f20, $f0
-    lui $v0, (0x3BC49BA6 >> 16)
-    ori $v0, $v0, (0x3BC49BA6 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f20
-    swc1 $f0, 0xE4($s1)
-    lb $v0, 0x0($s0)
-    .word 0x14400005 /* bnez $v0, .L00142CE0 */
-    nop
-    sb $zero, 0x2($s1)
-    sb $zero, 0x3($s1)
-    sw $zero, 0xEC($s1)
-    sw $zero, 0xD0($s1)
-    paddub $a0, $s1, $zero
-    jal func_001437C0
-    nop
-    lq $ra, 0x50($sp)
-    lq $s3, 0x40($sp)
-    lq $s2, 0x30($sp)
-    lq $s1, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x80
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+typedef struct { s8 p0[0x20]; f32 x20[4]; f32 x30; f32 x34; } Chr;
+typedef struct { s8 x0; s8 x1; s8 x2; } Insect;
+typedef struct { s8 p0[2]; s8 x2; s8 x3; s8 p4[5]; s8 x9; s8 pA[6]; s32 x10; s8 p14[0xC]; Chr *x20; f32 x24; s8 p28[0xA8]; Insect *xD0; s8 pD4[0x10]; f32 xE4; s32 xE8; s32 xEC; } Boss;
+s32 enBOSCheckDamage(Boss *);
+s32 enBOSCheckPlayerLastBullet(Boss *);
+void func_00143BA0(Boss *, s32);
+void func_001437C0(Boss *);
+void enKillAllInsect(Boss *);
+Insect *func_001445C0(s32);
+Chr *enINSGetSubCharacter(Insect *);
+f32 enGetPlayerDirection(Boss *);
+void func_00144620(Insect *, Chr *);
+void enAttackStart(Boss *);
+void enAttackCheck(Boss *, s32);
+void enAttackCheckHug(Boss *, s32);
+s32 enCheckHuggedPlayer(void);
+s32 enBOSCanAttackPlayer(Boss *);
+s32 enBOSCheckFloor(Boss *);
+f32 enGetPlayerAngle(Boss *);
+void shSinCosV_Scale(f32 *, f32, f32);
+f32 *func_00145A10(Boss *);
+f32 enCheckPlayerHitEyes(Boss *, f32 *);
+f32 enCalcDirection(f32 *, f32 *);
+f32 shAngleRegulate(f32);
+
+static inline f32 calcDirection(f32 *a_, f32 *b_) {
+    f32 *a = a_;
+    f32 *b = b_;
+
+    return enCalcDirection(a, b);
+}
+/* an earlier double user of the original file; dropped after compiling (mwcc_post.py) */
+static double tu_context(double a, double b) { return a + b; }
+void enBOSCtrlGenerate(Boss *p) {
+    s32 i;
+    f32 ang;
+    Chr *c;
+    VuVec v;
+    Insect *ins;
+    VuVec w;
+
+    if (enBOSCheckDamage(p) == 2) {
+        return;
+    }
+    ins = p->xD0;
+    if (enBOSCheckPlayerLastBullet(p)) {
+        return;
+    }
+    switch (p->x3) {
+    case 0:
+        if (p->x9 != 8 && p->x9 != 1) {
+            func_00143BA0(p, 1);
+        }
+        enKillAllInsect(p);
+        if ((ins = func_001445C0(0xF)) == 0) {
+            p->x2 = 0;
+            p->x3 = 0;
+            return;
+        }
+        c = enINSGetSubCharacter(ins);
+        vuCopy(c->x20, p->x20->x20);
+        vuZero(&c->x30);
+        ang = enGetPlayerDirection(p);
+        c->x34 = ang;
+        func_00144620(ins, c);
+        p->xD0 = ins;
+        for (i = 0; i < 0x20; i++) {
+            if ((ins = func_001445C0(0xF)) == 0) {
+                break;
+            }
+            c = enINSGetSubCharacter(ins);
+            vuCopy(c->x20, p->x20->x20);
+            c->x34 = ang;
+            func_00144620(ins, c);
+        }
+        ins = p->xD0;
+        p->xEC = 1;
+        enAttackStart(p);
+        p->x3++;
+        break;
+    case 1:
+        if (ins->x2 == 1) {
+            enAttackCheck(p, V2001(0x44, 0x3E));
+            if (!(p->x10 & 4)) {
+                enAttackStart(p);
+                p->x3++;
+            }
+        } else if (ins->x2 == 2) {
+            p->x2 = 1;
+            p->x3 = 0;
+        }
+        break;
+    case 2:
+        enAttackCheckHug(p, V2001(0x45, 0x3F));
+        if (!enCheckHuggedPlayer()) {
+            ins->x2 = 2;
+            p->x3++;
+        }
+        break;
+    case 3:
+        if (enBOSCanAttackPlayer(p) == 2) {
+            if (!enBOSCheckFloor(p)) {
+                p->x2 = 3;
+                p->x3 = 0;
+            } else {
+                p->x2 = 4;
+                p->x3 = 0;
+            }
+            return;
+        }
+        break;
+    }
+    shSinCosV_Scale(w, enGetPlayerAngle(p), 550.0f);
+    vuAdd(v, func_00145A10(p), w);
+    if (enCheckPlayerHitEyes(p, v) >= 0.0f) {
+        vuSub(v, func_00145A10(p), w);
+    }
+    ang = shAngleRegulate(calcDirection(v, p->x20->x20) - p->x24);
+    p->xE4 = 0.006f * ang;
+    if (ins->x0 == 0) {
+        p->x2 = 0;
+        p->x3 = 0;
+        p->xEC = 0;
+        p->xD0 = 0;
+    }
+    func_001437C0(p);
 }

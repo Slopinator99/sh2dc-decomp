@@ -200,6 +200,26 @@ static inline float vuInnerProduct(float *a_, float *b_) {
     }
     return r;
 }
+/* the same; the compiler leaves the address calculations of the arguments alone */
+static inline float vuInnerProductN(float *a_, float *b_) {
+    register float *a = a_;
+    register float *b = b_;
+    register float r;
+    asm {
+        ASM_NOREORDER
+        lwc1 r, 0(a)
+        lwc1 f8, 0(b)
+        lwc1 f9, 4(a)
+        lwc1 f10, 4(b)
+        mula.s r, f8
+        lwc1 r, 8(a)
+        lwc1 f8, 8(b)
+        madda.s f9, f10
+        madd.s r, r, f8
+        ASM_REORDER
+    }
+    return r;
+}
 /* d = s * k */
 static inline void vuScale(void *d_, void *s_, float k_) {
     register void *d = d_;

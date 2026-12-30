@@ -1,427 +1,110 @@
-/* CFLAGS: -O0 */
-#include "saigo_as_2001.h"
-#include "version.h"
+/* CFLAGS: -O2,p */
 /* enIKECtrlMove (src/Enemy/en_ike.c, beta debug symbols, gap) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enGetMode(void);
-void enCheckDamage(void);
-void enCalcDirection(void);
-void enSetTimer(void);
-void enReduceTimer(void);
-void enGetNearOtherEnemy(void);
-void enMoveAngle(void);
-void enInitPath(void);
-void enSetPath(void);
-void enIKECountActive(void);
-void enIKECheckOther(void);
-void enIKECheckNearOther(void);
-void enIKECheckNearPlayer(void);
-void enIKECanSeePlayer(void);
-void func_00157EF0(void);
-void enIKEGetMoveSpeed(void);
-void enIKESoundSigns(void);
-void shAngleRegulate(void);
-void shSinCosV_Scale(void);
-void shRandF(void);
-asm void enIKECtrlMove(void) {
-    addiu $sp, $sp, -48
-    sq $ra, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s0, $a0, $zero
-    jal enCheckDamage
-    nop
-    .word 0x10400006 /* beqz $v0, .L00155D34 */
-    nop
-    addiu $v1, $zero, 0x9
-    sb $v1, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word V2001(0x1000014C, 0x10000148) /* b .L00156260 */
-    nop
-    lb $v0, 0x3($s0)
-    .word 0x1440000C /* bnez $v0, .L00155D6C */
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0x1
-    jal func_00157EF0
-    nop
-    paddub $a0, $s0, $zero
-    paddub $a1, $zero, $zero
-    jal enSetTimer
-    nop
-    lb $v0, 0x3($s0)
-    addiu $v0, $v0, 0x1
-    sb $v0, 0x3($s0)
-    jal shRandF
-    nop
-    lui $v0, (0x3B449BA6 >> 16)
-    ori $v0, $v0, (0x3B449BA6 & 0xFFFF)
-    mtc1 $v0, $f1
-    nop
-    c.lt.s $f0, $f1
-    nop
-#ifndef VERSION_2001
-    .word 0x45000044 /* bc1f .L00155EA0 */
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+typedef struct { s8 p0[0x20]; f32 x20[4]; f32 x30; f32 x34; } Chr;
+typedef struct Enemy { s8 p0[2]; s8 x2; s8 x3; s8 p4[0x1C]; Chr *x20; f32 x24; f32 x28; s8 p2C[0x14]; f32 x40[4]; s8 p50[0x58]; s32 xA8; s8 pAC[0x30]; s8 xDC; } Enemy;
+s32 enCheckDamage(Enemy *);
+void func_00157EF0(Enemy *, s32);
+void enSetTimer(Enemy *, s32);
+void enReduceTimer(Enemy *);
+f32 shRandF(void);
+Enemy *enGetNearOtherEnemy(Enemy *);
+f32 *enIKECheckNearOther(Enemy *);
+f32 enCalcDirection(f32 *, f32 *);
+f32 shAngleRegulate(f32);
+void enInitPath(f32 *, f32);
+void shSinCosV_Scale(f32 *, f32, f32);
+s32 enSetPath(Enemy *, f32 *, f32 *);
+void enMoveAngle(f32 *, f32);
+f32 enIKEGetMoveSpeed(Enemy *);
+s32 enIKECanSeePlayer(Enemy *);
+s32 enIKECheckOther(Enemy *);
+s32 enGetMode(void);
+s32 enIKECountActive(Enemy *);
+void enIKECheckNearPlayer(Enemy *);
+void enIKESoundSigns(Enemy *);
+static inline f32 sign(f32 x) {
+    f32 s = 0.0f;
+
+    if (x < s) {
+        s = -1.0f;
+    } else if (x > s) {
+        s = 1.0f;
+    }
+    return s;
+}
+
+void enIKECtrlMove(Enemy *p) {
+    VuVec v;
+    f32 *q;
+    Enemy *o;
+    f32 *t;
+    s32 r;
+    s32 n;
+    f32 a;
+
+    if (enCheckDamage(p)) {
+        p->x2 = 9;
+        p->x3 = 0;
+        return;
+    }
+    if (p->x3 == 0) {
+        func_00157EF0(p, 1);
+        enSetTimer(p, 0);
+        p->x3++;
+    }
+    if (shRandF() < 0.003f && (o = enGetNearOtherEnemy(p)) != 0 && p->x20->x20[0] > -140200.0f && p->x20->x20[0] < -139800.0f && p->x20->x20[2] > -20600.0f && p->x20->x20[2] < -19400.0f && vuDist(o->x20->x20, p->x20->x20) > 1000.0f) {
+        p->x2 = 5;
+        p->x3 = 0;
+        return;
+    }
+    t = enIKECheckNearOther(p);
+    if (t != 0) {
+        a = shAngleRegulate(enCalcDirection(p->x20->x20, t) - p->x20->x34);
+        p->xDC = fpToInt(2.0f * (a / 3.1415927f) + sign(a) / 2.0f) & 3;
+        enInitPath(&p->x24, p->x20->x34 + 3.1415927f * p->xDC / 2.0f);
+        enSetTimer(p, 15);
+    }
+    shSinCosV_Scale(v, p->x24, 1000.0f);
+    vuAdd(v, p->x20->x20, v);
+    q = p->x20->x20;
+    r = enSetPath(p, v, q);
+    if (p->xA8 != 0) {
+        enReduceTimer(p);
+    } else if (r != 0) {
+        a = shAngleRegulate(p->x28 - p->x24);
+        if (fpAbs(a) > 0.7853982f) {
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
+            p->xDC = (p->xDC + fpToInt(sign(a))) & 3;
 #else
-    .word 0x45000042 /* bc1f 0x198 */
+            p->xDC = (p->xDC + fpToInt(a < 0.0f ? -1.0f : (a > 0.0f ? 1.0f : 0.0f))) & 3;
 #endif
-    nop
-    paddub $a0, $s0, $zero
-    jal enGetNearOtherEnemy
-    nop
-    .word V2001(0x1040003F, 0x1040003D) /* beqz $v0, .L00155EA0 */
-    nop
-    lw $a1, 0x20($s0)
-    lwc1 $f1, 0x20($a1)
-    lui $v1, (0xC8088600 >> 16)
-    ori $a0, $v1, (0xC808EA00 & 0xFFFF)
-    mtc1 $a0, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-#ifndef VERSION_2001
-    .word 0x45010035 /* bc1t .L00155EA0 */
-#else
-    .word 0x45010033 /* bc1t 0x198 */
+            enInitPath(&p->x24, p->x20->x34 + 3.1415927f * p->xDC / 2.0f);
+            enSetTimer(p, 15);
+        }
+    }
+    enMoveAngle(&p->x24, 0.008726646f);
+    p->x20->x34 = shAngleRegulate(p->x24 - 3.1415927f * p->xDC / 2.0f);
+    shSinCosV_Scale(p->x40, p->x24, enIKEGetMoveSpeed(p));
+    n = enIKECanSeePlayer(p);
+    if (n == 3) {
+        p->x2 = 7;
+        p->x3 = 0;
+    } else if (n == 2) {
+        p->x2 = 6;
+        p->x3 = 0;
+    } else if (n == 1 && !enIKECheckOther(p)) {
+        p->x2 = 3;
+        p->x3 = 0;
+    } else if (enGetMode() >= 2 && !enIKECountActive(p)) {
+        p->x2 = 3;
+        p->x3 = 0;
+#if !defined(VERSION_2001) && !defined(VERSION_SAIGO)
+        asm { nop }
 #endif
-    nop
-    ori $v1, $v1, (0xC8088600 & 0xFFFF)
-    mtc1 $v1, $f0
-    nop
-    c.lt.s $f1, $f0
-    nop
-#ifndef VERSION_2001
-    .word 0x4500002E /* bc1f .L00155EA0 */
-#else
-    .word 0x4500002C /* bc1f 0x198 */
-#endif
-    nop
-    lwc1 $f1, 0x28($a1)
-    lui $v1, (0xC6A0F000 >> 16)
-    ori $v1, $v1, (0xC6A0F000 & 0xFFFF)
-    mtc1 $v1, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-#ifndef VERSION_2001
-    .word 0x45010025 /* bc1t .L00155EA0 */
-#else
-    .word 0x45010023 /* bc1t 0x198 */
-#endif
-    nop
-    lui $v1, (0xC6979000 >> 16)
-    ori $v1, $v1, (0xC6979000 & 0xFFFF)
-    mtc1 $v1, $f0
-    nop
-    c.lt.s $f1, $f0
-    nop
-#ifndef VERSION_2001
-    .word 0x4500001D /* bc1f .L00155EA0 */
-#else
-    .word 0x4500001B /* bc1f 0x198 */
-#endif
-    nop
-#ifndef VERSION_2001
-    addiu $a0, $a1, 0x20
-#endif
-    lw $v1, 0x20($v0)
-#ifndef VERSION_2001
-    addiu $v1, $v1, 0x20
-#endif
-    lwc1 $f1, V2001(0x0, 0x20)($v1)
-#ifndef VERSION_2001
-    lwc1 $f8, 0x0($a0)
-#else
-    lwc1 $f8, 0x20($a1)
-#endif
-    lwc1 $f9, V2001(0x4, 0x24)($v1)
-    sub.s $f1, $f1, $f8
-#ifndef VERSION_2001
-    lwc1 $f10, 0x4($a0)
-#else
-    lwc1 $f10, 0x24($a1)
-#endif
-    mula.s $f1, $f1
-    lwc1 $f1, V2001(0x8, 0x28)($v1)
-#ifndef VERSION_2001
-    lwc1 $f8, 0x8($a0)
-#else
-    lwc1 $f8, 0x28($a1)
-#endif
-    sub.s $f9, $f9, $f10
-    sub.s $f1, $f1, $f8
-    madda.s $f9, $f9
-    madd.s $f1, $f1, $f1
-    .word 0x46010044 /* c1 0x10044 */
-    lui $v1, (0x447A0000 >> 16)
-    mtc1 $v1, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-    .word 0x45010006 /* bc1t .L00155EA0 */
-    nop
-    addiu $v1, $zero, 0x5
-    sb $v1, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word V2001(0x100000F1, 0x100000EF) /* b .L00156260 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enIKECheckNearOther
-    nop
-    .word V2001(0x1040003B, 0x1040003C) /* beqz $v0, .L00155F9C */
-    nop
-    lw $v1, 0x20($s0)
-    addiu $a0, $v1, 0x20
-    paddub $a1, $v0, $zero
-    jal enCalcDirection
-    nop
-    lw $v0, 0x20($s0)
-    lwc1 $f1, 0x34($v0)
-    sub.s $f12, $f0, $f1
-    jal shAngleRegulate
-    nop
-    mtc1 $zero, $f4
-    nop
-    c.lt.s $f0, $f4
-    nop
-    .word 0x45000005 /* bc1f .L00155F04 */
-    nop
-    lui $v0, (0xBF800000 >> 16)
-    mtc1 $v0, $f4
-    .word 0x10000007 /* b .L00155F1C */
-    nop
-    c.le.s $f0, $f4
-    nop
-    .word 0x45010003 /* bc1t .L00155F1C */
-    nop
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f4
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f3
-    nop
-    div.s $f0, $f0, $f3
-    lui $v0, (0x40000000 >> 16)
-    mtc1 $v0, $f2
-    nop
-    mul.s $f1, $f2, $f0
-    div.s $f0, $f4, $f2
-    add.s $f0, $f1, $f0
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-    mfc1 $v0, $f0
-#ifdef VERSION_2001
-    nop
-#endif
-    andi $v0, $v0, 0x3
-    sb $v0, 0xDC($s0)
-    lw $v0, 0x20($s0)
-    lwc1 $f1, 0x34($v0)
-    lb $v0, 0xDC($s0)
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f0, $f0
-    mul.s $f0, $f3, $f0
-    div.s $f0, $f0, $f2
-    nop
-    add.s $f12, $f1, $f0
-    addiu $a0, $s0, 0x24
-    jal enInitPath
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0xF
-    jal enSetTimer
-    nop
-    lui $v0, (0x447A0000 >> 16)
-    mtc1 $v0, $f13
-    addiu $a0, $sp, 0x20
-    lwc1 $f12, 0x24($s0)
-    jal shSinCosV_Scale
-    nop
-    lw $v0, 0x20($s0)
-    addiu $v0, $v0, 0x20
-    addiu $a1, $sp, 0x20
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($a1)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a1)
-    lw $v0, 0x20($s0)
-    addiu $a2, $v0, 0x20
-    paddub $a0, $s0, $zero
-    jal enSetPath
-    nop
-    lw $v1, 0xA8($s0)
-    .word 0x10600006 /* beqz $v1, .L00156004 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enReduceTimer
-    nop
-    .word V2001(0x10000042, 0x10000040) /* b .L00156108 */
-    nop
-    .word V2001(0x10400040, 0x1040003E) /* beqz $v0, .L00156108 */
-    nop
-    lwc1 $f1, 0x28($s0)
-    lwc1 $f0, 0x24($s0)
-    sub.s $f12, $f1, $f0
-    jal shAngleRegulate
-    nop
-    mov.s $f2, $f0
-    abs.s $f2, $f2
-    lui $v0, (0x3F490FDB >> 16)
-    ori $v0, $v0, (0x3F490FDB & 0xFFFF)
-    mtc1 $v0, $f1
-    nop
-    c.le.s $f2, $f1
-    nop
-#ifndef VERSION_2001
-    .word 0x45010031 /* bc1t .L00156108 */
-#else
-    .word 0x4501002F /* bc1t 0x3fc */
-#endif
-    nop
-    mtc1 $zero, $f1
-    nop
-    c.lt.s $f0, $f1
-    nop
-    .word 0x45000005 /* bc1f .L00156070 */
-    nop
-    lui $v0, (0xBF800000 >> 16)
-    mtc1 $v0, $f1
-    .word V2001(0x10000009, 0x10000007) /* b .L00156090 */
-    nop
-    c.le.s $f0, $f1
-    nop
-#ifndef VERSION_2001
-    .word 0x45010005 /* bc1t .L00156090 */
-#else
-    .word 0x45010003 /* bc1t 0x384 */
-#endif
-    nop
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f1
-#ifndef VERSION_2001
-    .word 0x10000001 /* b .L00156090 */
-    nop
-#endif
-    .word 0x46000864 /* .word 0x46000864 # cvt.w.s $f1, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-    mfc1 $v1, $f1
-    lb $v0, 0xDC($s0)
-    addu $v0, $v0, $v1
-    andi $v0, $v0, 0x3
-    sb $v0, 0xDC($s0)
-    lw $v0, 0x20($s0)
-    lwc1 $f2, 0x34($v0)
-    lb $v0, 0xDC($s0)
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f1, $f0
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    lui $v0, (0x40000000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    div.s $f0, $f1, $f0
-    nop
-    add.s $f12, $f2, $f0
-    addiu $a0, $s0, 0x24
-    jal enInitPath
-    nop
-    paddub $a0, $s0, $zero
-    addiu $a1, $zero, 0xF
-    jal enSetTimer
-    nop
-    lui $v0, (0x3C0EFA35 >> 16)
-    ori $v0, $v0, (0x3C0EFA35 & 0xFFFF)
-    mtc1 $v0, $f12
-    addiu $a0, $s0, 0x24
-    jal enMoveAngle
-    nop
-    lb $v0, 0xDC($s0)
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f1, $f0
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f1
-    lui $v0, (0x40000000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    div.s $f1, $f1, $f0
-    nop
-    lwc1 $f0, 0x24($s0)
-    sub.s $f12, $f0, $f1
-    jal shAngleRegulate
-    nop
-    lw $v0, 0x20($s0)
-    swc1 $f0, 0x34($v0)
-    paddub $a0, $s0, $zero
-    jal enIKEGetMoveSpeed
-    nop
-    addiu $a0, $s0, 0x40
-    lwc1 $f12, 0x24($s0)
-    mov.s $f13, $f0
-    jal shSinCosV_Scale
-    nop
-    paddub $a0, $s0, $zero
-    jal enIKECanSeePlayer
-    nop
-    addiu $v1, $zero, 0x3
-    .word 0x14430006 /* bne $v0, $v1, .L001561BC */
-    nop
-    addiu $v0, $zero, 0x7
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word V2001(0x10000024, 0x10000023) /* b .L00156248 */
-    nop
-    addiu $v1, $zero, 0x2
-    .word 0x14430006 /* bne $v0, $v1, .L001561DC */
-    nop
-    addiu $v0, $zero, 0x6
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word V2001(0x1000001C, 0x1000001B) /* b .L00156248 */
-    nop
-    addiu $v1, $zero, 0x1
-    .word 0x1443000B /* bne $v0, $v1, .L00156210 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enIKECheckOther
-    nop
-    .word 0x14400006 /* bnez $v0, .L00156210 */
-    nop
-    addiu $v0, $zero, 0x3
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    .word V2001(0x1000000F, 0x1000000E) /* b .L00156248 */
-    nop
-    jal enGetMode
-    nop
-    slti $v0, $v0, 0x2
-    .word V2001(0x1440000A, 0x14400009) /* bnez $v0, .L00156248 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enIKECountActive
-    nop
-    .word V2001(0x14400005, 0x14400004) /* bnez $v0, .L00156248 */
-    nop
-    addiu $v0, $zero, 0x3
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-#ifndef VERSION_2001
-    nop
-#endif
-    paddub $a0, $s0, $zero
-    jal enIKECheckNearPlayer
-    nop
-    paddub $a0, $s0, $zero
-    jal enIKESoundSigns
-    nop
-    lq $ra, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x30
-    jr $ra
-    nop
+    }
+    enIKECheckNearPlayer(p);
+    enIKESoundSigns(p);
 }

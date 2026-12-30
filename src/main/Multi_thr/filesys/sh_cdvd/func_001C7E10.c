@@ -1,10 +1,17 @@
+/* CFLAGS: -O2,p */
 /* shCdReadClockRecover (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
-asm void shCdReadClockRecover(void) {
-    addiu $v1, $zero, 0x1
-    .word 0x3C010036 /* lui $at, %hi(D_003663BC) */
-    .word 0xAC2363BC /* sw $v1, %lo(D_003663BC)($at) */
-    sync
-    ei
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+extern s32 D_003663BC;
+static inline void exitHandler(void) {
+    asm {
+        sync
+        ei
+    }
+}
+
+void shCdReadClockRecover(void) {
+    D_003663BC = 1;
+    exitHandler();
 }

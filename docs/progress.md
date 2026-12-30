@@ -3428,6 +3428,20 @@ Later findings on the same work:
   particles, `fontPut`, the pixel loops at 0023C758 to 0023DB4C) and stays `asm`. With only `nop` there it is probably compiler output.
 - Near-matches: 0026F970 (`enSetInsect`) matches everywhere except USA 2001 (order of two zero arguments); 00101440 differs in three registers.
 
+### Fourth batch (2026-12-30)
+
+29 functions, among them `func_00134D00`, `func_0013B710`, `func_00137830`, `func_0015F320` and `func_001BAF70`.
+
+- The order of the `register` declarations in an inline vector helper, apart from the order of the assignments, decides which registers it gets.
+- The order of the local variables decides many small register differences; try it before changing the code.
+- `x > 0xFFFF` gives `lui at; slt at`; `x >= 0x10000` does not.
+- A last argument that is computed first (`f(p, v, p->x20->x20)`) needs a local of its own.
+- A constant 1 already in `a1` after a `switch` compare chain means that the called function takes a second argument 1.
+- GS packet writes load the value first, then the write pointer, advance the pointer, then store.
+- The European aspect ratio constant is `1.5238096f`, against `1.3333334f` elsewhere.
+- `func_0015F320` (Pyramid Head) turns away from a hugging player nearer than 1000 units in every version except USA 2001.
+- Inline wrappers of ours must not be named `func_XXXXXXXX_0`: the tracker reads that as a missing function.
+
 ### Collision checks
 
 `include/sh_collision.h` describes the data of the line checks (names from the symbol list, field meanings read from the code):

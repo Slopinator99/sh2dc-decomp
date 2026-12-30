@@ -1,392 +1,120 @@
-/* CFLAGS: -O0 */
-#include "saigo_as_2001.h"
-#include "version.h"
+/* CFLAGS: -O2,p */
 /* enSCUCtrlAmbush (src/Enemy/en_scu.c, beta debug symbols, align) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void enAddHP(void);
-void enCheckDamage(void);
-void func_00145A10(void);
-void enGetPlayerDirection(void);
-void enCalcAngleDifference(void);
-void enMoveAngle(void);
-void enInitPath(void);
-void enSetPath(void);
-void func_001693A0(void);
-void func_001697E0(void);
-void func_001698E0(void);
-void enSCUAutoRecovery(void);
-void func_00169D00(void);
-void enSCUGetRotSpeed(void);
-void shAngleRegulate(void);
-asm void enSCUCtrlAmbush(void) {
-    addiu $sp, $sp, -64
-    sq $ra, 0x20($sp)
-    sq $s1, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s1, $a0, $zero
-    lw $s0, 0xE0($a0)
-    jal enCheckDamage
-    nop
-    .word 0x10400006 /* beqz $v0, .L0016694C */
-    nop
-    addiu $v1, $zero, 0x8
-    sb $v1, 0x2($s1)
-    sb $zero, 0x3($s1)
-    .word 0x10000134 /* b .L00166E18 */
-    nop
-    lb $v1, 0x3($s1)
-    addiu $v0, $zero, 0x3
-    .word V2001(0x106200B7, 0x106200B5) /* beq $v1, $v0, .L00166C34 */
-    nop
-    addiu $v0, $zero, 0x2
-    .word 0x10620015 /* beq $v1, $v0, .L001669B8 */
-    nop
-    addiu $a1, $zero, 0x1
-    .word 0x10650012 /* beq $v1, $a1, .L001669B8 */
-    nop
-    .word 0x10600003 /* beqz $v1, .L00166984 */
-    nop
-    .word V2001(0x1000010C, 0x1000010B) /* b .L00166DB0 */
-    nop
-    paddub $a0, $s1, $zero
-    jal func_001697E0
-    nop
-    lw $v0, 0x20($s1)
-    addiu $a0, $s1, 0x24
-    lwc1 $f12, 0x34($v0)
-    jal enInitPath
-    nop
-    lb $v0, 0x3($s1)
-    addiu $v0, $v0, 0x1
-    sb $v0, 0x3($s1)
-    .word V2001(0x100000FF, 0x100000FE) /* b .L00166DB0 */
-    nop
-    lwc1 $f0, 0x10($s0)
-    swc1 $f0, 0x30($sp)
-    lwc1 $f0, 0x14($s0)
-    swc1 $f0, 0x38($sp)
-    lw $v0, 0x20($s1)
-    lwc1 $f0, 0x24($v0)
-    swc1 $f0, 0x34($sp)
-    lw $v0, 0x20($s1)
-    addiu $a2, $v0, 0x20
-    paddub $a0, $s1, $zero
-    addiu $a1, $sp, 0x30
-    jal enSetPath
-    nop
-    lb $v0, 0x4($s1)
-    andi $v0, $v0, 0x2
-    .word 0x1040003A /* beqz $v0, .L00166AE0 */
-    nop
-    lb $v1, 0x3($s1)
-    addiu $v0, $zero, 0x1
-    .word 0x1462001C /* bne $v1, $v0, .L00166A78 */
-    nop
-    lw $v0, 0x20($s1)
-    lwc1 $f12, 0x28($s1)
-    lwc1 $f13, 0x34($v0)
-    jal enCalcAngleDifference
-    nop
-    lui $v0, (0x3FC90FDB >> 16)
-    ori $v0, $v0, (0x3FC90FDB & 0xFFFF)
-    mtc1 $v0, $f1
-    nop
-    c.le.s $f0, $f1
-    nop
-    .word 0x4501000F /* bc1t .L00166A78 */
-    nop
-    lw $v0, 0x20($s1)
-    lwc1 $f1, 0x34($v0)
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f12, $f0, $f1
-    addiu $a0, $s1, 0x24
-    jal enInitPath
-    nop
-    addiu $v1, $zero, 0x2
-    sb $v1, 0x3($s1)
-    .word 0x100000E9 /* b .L00166E18 */
-    nop
-    lb $v1, 0x3($s1)
-    addiu $v0, $zero, 0x2
-    .word 0x14620017 /* bne $v1, $v0, .L00166AE0 */
-    nop
-    lw $v0, 0x20($s1)
-    lwc1 $f12, 0x28($s1)
-    lwc1 $f13, 0x34($v0)
-    jal enCalcAngleDifference
-    nop
-    lui $v0, (0x3FC90FDB >> 16)
-    ori $v0, $v0, (0x3FC90FDB & 0xFFFF)
-    mtc1 $v0, $f1
-    nop
-    c.lt.s $f0, $f1
-    nop
-    .word 0x4500000A /* bc1f .L00166AE0 */
-    nop
-    lw $v0, 0x20($s1)
-    addiu $a0, $s1, 0x24
-    lwc1 $f12, 0x34($v0)
-    jal enInitPath
-    nop
-    addiu $v1, $zero, 0x1
-    sb $v1, 0x3($s1)
-    .word 0x100000CF /* b .L00166E18 */
-    nop
-    jal enSCUGetRotSpeed
-    nop
-    addiu $a0, $s1, 0x24
-    mov.s $f12, $f0
-    jal enMoveAngle
-    nop
-    lwc1 $f1, 0x24($s1)
-    lb $v1, 0x3($s1)
-    addiu $v0, $zero, 0x1
-    .word 0x14620005 /* bne $v1, $v0, .L00166B1C */
-    nop
-    lw $v0, 0x20($s1)
-    swc1 $f1, 0x34($v0)
-    .word 0x1000000A /* b .L00166B40 */
-    nop
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f12, $f0, $f1
-    jal shAngleRegulate
-    nop
-    lw $v0, 0x20($s1)
-    swc1 $f0, 0x34($v0)
-    paddub $a0, $s1, $zero
-    jal func_00169D00
-    nop
-    lb $v1, 0x3($s1)
-    addiu $v0, $zero, 0x2
-    .word 0x14620004 /* bne $v1, $v0, .L00166B68 */
-    nop
-    lh $v0, 0xC($s1)
-    negu $v0, $v0
-    sh $v0, 0xC($s1)
-    lw $v0, 0x20($s1)
-#ifndef VERSION_2001
-    addiu $v1, $v0, 0x20
-    addiu $v0, $sp, 0x30
-    lwc1 $f1, 0x0($v0)
-    lwc1 $f8, 0x0($v1)
-    lwc1 $f9, 0x8($v0)
-    lwc1 $f10, 0x8($v1)
-#else
-    addiu $v1, $sp, 0x30
-    lwc1 $f1, 0x0($v1)
-    lwc1 $f8, 0x20($v0)
-    lwc1 $f9, 0x8($v1)
-    lwc1 $f10, 0x28($v0)
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+typedef struct { s8 p0[0x20]; f32 x20[4]; f32 x30; f32 x34; } Chr;
+typedef struct { f32 x0; f32 x4; f32 x8; f32 xC; f32 x10; f32 x14; f32 x18; } Area;
+typedef struct { s8 p0[2]; s8 x2; s8 x3; s8 x4; s8 p5[5]; u8 xA; s8 xB; s16 xC; s8 pE[6]; s32 x14; s8 p18[8]; Chr *x20; f32 x24; f32 x28; s8 p2C[0xB4]; Area *xE0; } Enemy;
+s32 enCheckDamage(Enemy *);
+void func_001697E0(Enemy *, s32);
+void func_001698E0(Enemy *, s32);
+void func_00169D00(Enemy *);
+s32 func_001693A0(Enemy *);
+void enInitPath(f32 *, f32);
+s32 enSetPath(Enemy *, f32 *, f32 *);
+f32 enCalcAngleDifference(f32, f32);
+f32 enSCUGetRotSpeed(void);
+void enMoveAngle(f32 *, f32);
+f32 shAngleRegulate(f32);
+f32 enGetPlayerDirection(Enemy *);
+f32 *func_00145A10(Enemy *);
+void enAddHP(Enemy *, f32);
+void enSCUAutoRecovery(Enemy *);
+
+void enSCUCtrlAmbush(Enemy *p) {
+    VuVec v;
+    f32 *q;
+    Area *w;
+    f32 d;
+    s16 x;
+    s16 z;
+    s32 n;
+
+    w = p->xE0;
+    if (enCheckDamage(p)) {
+        p->x2 = 8;
+        p->x3 = 0;
+        return;
+    }
+    switch (p->x3) {
+    case 0:
+        func_001697E0(p, 1);
+        enInitPath(&p->x24, p->x20->x34);
+        p->x3++;
+        break;
+    case 1:
+    case 2:
+        v[0] = w->x10;
+        v[2] = w->x14;
+        v[1] = p->x20->x20[1];
+        q = p->x20->x20;
+        enSetPath(p, v, q);
+        if (p->x4 & 2) {
+            if (p->x3 == 1 && enCalcAngleDifference(p->x28, p->x20->x34) > 1.5707964f) {
+                enInitPath(&p->x24, 3.1415927f + p->x20->x34);
+                p->x3 = 2;
+                return;
+            }
+            if (p->x3 == 2 && enCalcAngleDifference(p->x28, p->x20->x34) < 1.5707964f) {
+                enInitPath(&p->x24, p->x20->x34);
+                p->x3 = 1;
+                return;
+            }
+        }
+        enMoveAngle(&p->x24, enSCUGetRotSpeed());
+        d = p->x24;
+        if (p->x3 == 1) {
+            p->x20->x34 = d;
+        } else {
+            p->x20->x34 = shAngleRegulate(3.1415927f + d);
+        }
+        func_00169D00(p);
+        if (p->x3 == 2) {
+            p->xC = -p->xC;
+        }
+        d = vuDistXZ(v, p->x20->x20);
+        if (d < 50.0f) {
+            func_001697E0(p, 2);
+            vuCopyXYZN(p->x20->x20, v);
+            enInitPath(&p->x24, p->x20->x34);
+            p->x3 = 3;
+        } else if (d > 1250.0f) {
+            p->x2 = 0;
+            p->x3 = 0;
+        }
+        break;
+    case 3:
+        p->x28 = shAngleRegulate(w->x18 + 0.5f * shAngleRegulate(enGetPlayerDirection(p) - w->x18));
+        enMoveAngle(&p->x24, enSCUGetRotSpeed());
+        p->x20->x34 = p->x24;
+        vuScale(v, func_00145A10(p), 0.02f);
+        x = fpToInt(v[0]);
+        z = fpToInt(v[2]);
+        if (x < w->x0 || z < w->x4 || x > w->x8 || z > w->xC) {
+            p->x2 = 0;
+            p->x3 = 0;
+            return;
+        }
+        if (p->x14 == -1) {
+            func_001698E0(p, 2);
+            enAddHP(p, 10.0f);
+            p->xA++;
+        }
+        break;
+    }
+    enSCUAutoRecovery(p);
+    n = func_001693A0(p);
+    if (n == 3 && p->xA != 0) {
+        p->x2 = 7;
+        p->x3 = 0;
+        return;
+    }
+    if (n != 0 && p->x3 <= 2) {
+        p->x2 = 2;
+        p->x3 = 0;
+#if defined(VERSION_2001) || defined(VERSION_SAIGO)
+        asm { nop }
 #endif
-    sub.s $f1, $f1, $f8
-    sub.s $f9, $f9, $f10
-    mula.s $f1, $f1
-    madd.s $f1, $f9, $f9
-    .word 0x46010044 /* c1 0x10044 */
-    lui $v0, (0x42480000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    c.lt.s $f1, $f0
-    nop
-#ifndef VERSION_2001
-    .word 0x45000015 /* bc1f .L00166C04 */
-#else
-    .word 0x45000014 /* bc1f 0x2ec */
-#endif
-    nop
-    paddub $a0, $s1, $zero
-    addiu $a1, $zero, 0x2
-    jal func_001697E0
-    nop
-    lw $v0, 0x20($s1)
-#ifndef VERSION_2001
-    addiu $v1, $v0, 0x20
-    addiu $v0, $sp, 0x30
-    lq $t7, 0x0($v0)
-    sd $t7, 0x0($v1)
-#else
-    addiu $v1, $sp, 0x30
-    lq $t7, 0x0($v1)
-    sd $t7, 0x20($v0)
-#endif
-    pcpyud $t7, $t7, $zero
-#ifndef VERSION_2001
-    sw $t7, 0x8($v1)
-#else
-    sw $t7, 0x28($v0)
-#endif
-    lw $v0, 0x20($s1)
-    addiu $a0, $s1, 0x24
-    lwc1 $f12, 0x34($v0)
-    jal enInitPath
-    nop
-    addiu $v0, $zero, 0x3
-    sb $v0, 0x3($s1)
-    .word V2001(0x1000006C, 0x1000006D) /* b .L00166DB0 */
-    nop
-    lui $v0, (0x449C4000 >> 16)
-    ori $v0, $v0, (0x449C4000 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-#ifndef VERSION_2001
-    .word 0x45010064 /* bc1t .L00166DB0 */
-#else
-    .word 0x45010065 /* bc1t 0x49c */
-#endif
-    nop
-    sb $zero, 0x2($s1)
-    sb $zero, 0x3($s1)
-    .word V2001(0x10000060, 0x10000061) /* b .L00166DB0 */
-    nop
-    paddub $a0, $s1, $zero
-    jal enGetPlayerDirection
-    nop
-    lwc1 $f1, 0x18($s0)
-    sub.s $f12, $f0, $f1
-    jal shAngleRegulate
-    nop
-    lui $v0, (0x3F000000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    lwc1 $f0, 0x18($s0)
-    add.s $f12, $f0, $f1
-    jal shAngleRegulate
-    nop
-    swc1 $f0, 0x28($s1)
-    jal enSCUGetRotSpeed
-    nop
-    addiu $a0, $s1, 0x24
-    mov.s $f12, $f0
-    jal enMoveAngle
-    nop
-    lwc1 $f0, 0x24($s1)
-    lw $v0, 0x20($s1)
-    swc1 $f0, 0x34($v0)
-    paddub $a0, $s1, $zero
-    jal func_00145A10
-    nop
-    addiu $a0, $sp, 0x30
-    lui $v1, (0x3CA3D70A >> 16)
-    ori $v1, $v1, (0x3CA3D70A & 0xFFFF)
-    mtc1 $v1, $f0
-#ifdef VERSION_2001
-    nop
-#endif
-    mfc1 $t7, $f0
-    lqc2 $vf4, 0x0($v0)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyzw $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($a0)
-    lwc1 $f0, 0x30($sp)
-#ifndef VERSION_2001
-    nop
-#endif
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-    mfc1 $v1, $f0
-#ifdef VERSION_2001
-    nop
-#endif
-    dsll32 $v1, $v1, 16
-    dsra32 $v1, $v1, 16
-    lwc1 $f0, 0x38($sp)
-#ifndef VERSION_2001
-    nop
-#endif
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-    mfc1 $a0, $f0
-#ifdef VERSION_2001
-    nop
-#endif
-    dsll32 $a0, $a0, 16
-    dsra32 $a0, $a0, 16
-    mtc1 $v1, $f0
-    nop
-    cvt.s.w $f2, $f0
-    lwc1 $f0, 0x0($s0)
-    c.lt.s $f2, $f0
-    nop
-    .word 0x45010013 /* bc1t .L00166D60 */
-    nop
-    mtc1 $a0, $f0
-    nop
-    cvt.s.w $f1, $f0
-    lwc1 $f0, 0x4($s0)
-    c.lt.s $f1, $f0
-    nop
-    .word 0x4501000B /* bc1t .L00166D60 */
-    nop
-    lwc1 $f0, 0x8($s0)
-    c.le.s $f2, $f0
-    nop
-    .word 0x45000006 /* bc1f .L00166D60 */
-    nop
-    lwc1 $f0, 0xC($s0)
-    c.le.s $f1, $f0
-    nop
-    .word 0x45010005 /* bc1t .L00166D70 */
-    nop
-    sb $zero, 0x2($s1)
-    sb $zero, 0x3($s1)
-    .word V2001(0x1000002B, 0x1000002C) /* b .L00166E18 */
-    nop
-    lw $v1, 0x14($s1)
-    addiu $v0, $zero, -1
-    .word 0x1462000D /* bne $v1, $v0, .L00166DB0 */
-    nop
-    paddub $a0, $s1, $zero
-    addiu $a1, $zero, 0x2
-    jal func_001698E0
-    nop
-    lui $v0, (0x41200000 >> 16)
-    mtc1 $v0, $f12
-    paddub $a0, $s1, $zero
-    jal enAddHP
-    nop
-    lbu $v0, 0xA($s1)
-    addiu $v0, $v0, 0x1
-    sb $v0, 0xA($s1)
-    paddub $a0, $s1, $zero
-    jal enSCUAutoRecovery
-    nop
-    paddub $a0, $s1, $zero
-    jal func_001693A0
-    nop
-    addiu $v1, $zero, 0x3
-    .word 0x14430009 /* bne $v0, $v1, .L00166DF4 */
-    nop
-    lbu $v1, 0xA($s1)
-    .word 0x10600006 /* beqz $v1, .L00166DF4 */
-    nop
-    addiu $v1, $zero, 0x7
-    sb $v1, 0x2($s1)
-    sb $zero, 0x3($s1)
-    .word V2001(0x1000000A, 0x1000000B) /* b .L00166E18 */
-    nop
-    .word V2001(0x10400008, 0x10400009) /* beqz $v0, .L00166E18 */
-    nop
-    lb $v1, 0x3($s1)
-    slti $at, $v1, 0x3
-    .word V2001(0x10200004, 0x10200005) /* beqz $at, .L00166E18 */
-    nop
-    addiu $v1, $zero, 0x2
-    sb $v1, 0x2($s1)
-    sb $zero, 0x3($s1)
-#ifdef VERSION_2001
-    nop
-#endif
-    lq $ra, 0x20($sp)
-    lq $s1, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x40
-    jr $ra
-    nop
+    }
 }

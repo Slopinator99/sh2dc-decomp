@@ -1,149 +1,87 @@
-/* CFLAGS: -O0 */
-#include "saigo_as_2001.h"
+/* CFLAGS: -O2,p */
 #include "version.h"
-/* clGetHitSectListMOVEOutDoor (src/Collision/cl_main.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_004C5AC0[];
-extern char D_004C5AC4[];
-void loadBgCLD_GetLoadedDataAddrList(void);
-asm void clGetHitSectListMOVEOutDoor(void) {
-    addiu $sp, $sp, -112
-    sq $ra, 0x20($sp)
-    sq $s1, 0x10($sp)
-    sq $s0, 0x0($sp)
-    paddub $s1, $a0, $zero
-    paddub $s0, $zero, $zero
-    addiu $v0, $sp, 0x30
-#ifndef VERSION_2001
-    lq $t7, 0x0($s1)
-#else
-    lq $t7, 0x0($a0)
-#endif
-    sq $t7, 0x0($v0)
-    sw $zero, 0x34($sp)
-    lui $v0, (0x3F800000 >> 16)
-    sw $v0, 0x3C($sp)
-    addiu $v0, $sp, 0x40
-    sq $zero, 0x0($v0)
-    .word 0x3C01004D /* lui $at, %hi(D_004CA0D0) */
-    .word 0x8C22A0D0 /* lw $v0, %lo(D_004CA0D0)($at) */
-    .word 0x1040006D /* beqz $v0, .L0013B908 */
-    nop
-    jal loadBgCLD_GetLoadedDataAddrList
-    nop
-    .word 0x10000065 /* b .L0013B8F8 */
-    nop
-    lw $a0, 0x1C($v1)
-    .word 0x14800060 /* bnez $a0, .L0013B8F0 */
-    nop
-    lwc1 $f0, 0x0($v1)
-    swc1 $f0, 0x40($sp)
-    lwc1 $f0, 0x4($v1)
-    swc1 $f0, 0x48($sp)
-    addiu $a0, $sp, 0x50
-    addiu $a1, $sp, 0x40
-    lq $t7, 0x0($a1)
-    sq $t7, 0x0($a0)
-    addiu $a0, $sp, 0x6C
-    lqc2 $vf1, 0x0($s1)
-    lqc2 $vf2, 0x0($a1)
-    vsub.xz $vf3, $vf1, $vf2
-    vmul.xz $vf3, $vf3, $vf3
-    vaddz.x $vf3, $vf3, $vf3z
-    qmfc2.ni $t0, $vf3
-    mtc1 $t0, $f12
-    sw $t0, 0x0($a0)
-    lwc1 $f1, 0x6C($sp)
-    lui $a0, (0x4E5693A4 >> 16)
-    ori $a0, $a0, (0x4E5693A4 & 0xFFFF)
-    mtc1 $a0, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-    .word 0x45000046 /* bc1f .L0013B8F0 */
-    nop
-    paddub $a3, $zero, $zero
-    .word 0x1000003F /* b .L0013B8E0 */
-    nop
-    paddub $t1, $zero, $zero
-    .word 0x10000038 /* b .L0013B8D0 */
-    nop
-    lwc1 $f1, 0x48($sp)
-    lui $a0, (0x459C4000 >> 16)
-    ori $a0, $a0, (0x459C4000 & 0xFFFF)
-    mtc1 $a0, $f2
-    mtc1 $a3, $f0
-    nop
-    cvt.s.w $f0, $f0
-    mul.s $f0, $f2, $f0
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x48($sp)
-    lwc1 $f1, 0x40($sp)
-    mtc1 $t1, $f0
-    nop
-    cvt.s.w $f0, $f0
-    mul.s $f0, $f2, $f0
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x40($sp)
-    addiu $a0, $sp, 0x30
-    addiu $a1, $sp, 0x40
-    addiu $a2, $sp, 0x6C
-    lqc2 $vf1, 0x0($a0)
-    lqc2 $vf2, 0x0($a1)
-    vsub.xz $vf3, $vf1, $vf2
-    vmul.xz $vf3, $vf3, $vf3
-    vaddz.x $vf3, $vf3, $vf3z
-    qmfc2.ni $t0, $vf3
-    mtc1 $t0, $f12
-    sw $t0, 0x0($a2)
-    lwc1 $f1, 0x6C($sp)
-    lui $a0, (0x4C742400 >> 16)
-    ori $a0, $a0, (0x4C742400 & 0xFFFF)
-    mtc1 $a0, $f0
-    nop
-    c.lt.s $f1, $f0
-    nop
-    .word 0x4500000D /* bc1f .L0013B8B8 */
-    nop
-    sll $a2, $s0, 3
-    la $a0, D_004C5AC0
-    addu $a0, $a0, $a2
-    sw $v1, 0x0($a0)
-    sll $a0, $a3, 2
-    addu $a1, $t1, $a0
-    la $a0, D_004C5AC4
-    addu $a0, $a0, $a2
-    sb $a1, 0x0($a0)
-    addiu $s0, $s0, 0x1
-    addiu $a1, $sp, 0x40
-    addiu $a0, $sp, 0x50
-    lq $t7, 0x0($a0)
-    sq $t7, 0x0($a1)
-    addiu $t1, $t1, 0x1
-    nop
-    slti $a0, $t1, 0x4
-    .word 0x1480FFC7 /* bnez $a0, .L0013B7F4 */
-    nop
-    addiu $a3, $a3, 0x1
-    slti $a0, $a3, 0x4
-    .word 0x1480FFC0 /* bnez $a0, .L0013B7E8 */
-    nop
-    nop
-    addiu $v0, $v0, 0x4
-    nop
-    lw $v1, 0x0($v0)
-    .word 0x1460FF9A /* bnez $v1, .L0013B768 */
-    nop
-    nop
-    sll $v1, $s0, 3
-    la $v0, D_004C5AC0
-    addu $v0, $v0, $v1
-    sw $zero, 0x0($v0)
-    la $v0, D_004C5AC0
-    lq $ra, 0x20($sp)
-    lq $s1, 0x10($sp)
-    lq $s0, 0x0($sp)
-    addiu $sp, $sp, 0x70
-    jr $ra
-    nop
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+typedef struct { f32 x0; f32 x4; s8 p8[0x14]; s32 x1C; } Sect;
+typedef struct { Sect *x0; u8 x4; } HitSect;
+extern HitSect D_004C5AC0[];
+extern s32 D_004CA0D0;
+Sect **loadBgCLD_GetLoadedDataAddrList(void);
+
+static inline void distSqXZ(float *out_, void *a_, void *b_) {
+    register float *out;
+    register void *b;
+    register void *a;
+
+    a = a_;
+    b = b_;
+    out = out_;
+    asm {
+        lqc2 vf1, 0(a)
+        lqc2 vf2, 0(b)
+        vsub.xz vf3, vf1, vf2
+        vmul.xz vf3, vf3, vf3
+        vaddz.x vf3, vf3, vf3z
+        qmfc2.ni t0, vf3
+        mtc1 t0, f12
+        sw t0, 0(out)
+    }
+}
+static inline void copy2(void *d_, void *s_) {
+    register void *s;
+    register void *d;
+
+    d = d_;
+    s = s_;
+    asm {
+        ASM_NOREORDER
+        lq t7, 0(s)
+        sq t7, 0(d)
+        ASM_REORDER
+    }
+}
+
+HitSect *clGetHitSectListMOVEOutDoor(f32 *pos) {
+    VuVec p;
+    VuVec q;
+    VuVec base;
+    f32 d;
+    Sect **list;
+    s32 n;
+    s32 i;
+    Sect *s;
+    s32 j;
+
+    n = 0;
+    vuCopy(p, pos);
+    p[1] = 0.0f;
+    p[3] = 1.0f;
+    vuZero(q);
+    if (D_004CA0D0 != 0) {
+        for (list = loadBgCLD_GetLoadedDataAddrList(); (s = *list) != 0; list++) {
+            if (s->x1C == 0) {
+                q[0] = s->x0;
+                q[2] = s->x4;
+                copy2(base, q);
+                distSqXZ(&d, pos, q);
+                if (d <= 9e8f) {
+                    for (i = 0; i < 4; i++) {
+                        for (j = 0; j < 4; j++) {
+                            q[2] += 5000.0f * i;
+                            q[0] += 5000.0f * j;
+                            distSqXZ(&d, p, q);
+                            if (d < 6.4e7f) {
+                                D_004C5AC0[n].x0 = s;
+                                D_004C5AC0[n].x4 = j + i * 4;
+                                n++;
+                            }
+                            vuCopy(q, base);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    D_004C5AC0[n].x0 = 0;
+    return D_004C5AC0;
 }
