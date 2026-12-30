@@ -1,15 +1,26 @@
+/* CFLAGS: -O2,p */
 /* fogSetWorldViewM (src/Fog/fog.c, beta debug symbols, exact) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_005BA2D0[];
-asm void fogSetWorldViewM(void) {
-    la $v1, D_005BA2D0
-    lq $t7, 0x0($a0)
-    lq $t6, 0x10($a0)
-    sq $t7, 0x0($v1)
-    sq $t6, 0x10($v1)
-    lq $t7, 0x20($a0)
-    sqc2 $vf0, 0x30($v1)
-    sq $t7, 0x20($v1)
-    jr $ra
-    nop
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+extern f32 D_005BA2D0[4][4];
+/* the rotation part of a matrix, with 0, 0, 0, 1 as its last row */
+static inline void copyRotation(void *d_, void *s_) {
+    register void *d = d_;
+    register void *s = s_;
+    asm {
+        ASM_NOREORDER
+        lq t7, 0(s)
+        lq t6, 0x10(s)
+        sq t7, 0(d)
+        sq t6, 0x10(d)
+        lq t7, 0x20(s)
+        sqc2 vf0, 0x30(d)
+        sq t7, 0x20(d)
+        ASM_REORDER
+    }
+}
+
+void fogSetWorldViewM(void *m) {
+    copyRotation(D_005BA2D0, m);
 }

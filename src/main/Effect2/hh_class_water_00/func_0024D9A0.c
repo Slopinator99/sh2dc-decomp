@@ -2,6 +2,7 @@
 /* src/Effect2/hh_class_water_00.c from Free_WaveElement_Search to Object_Draw, in address order (beta debug symbols).
  * One file: Object_Draw's float-argument load order only comes out right after its real predecessors. */
 /* DATA: 0x0039B200 */
+#include "sh_vu_inline.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64;
@@ -183,23 +184,8 @@ f32 func_0024DD40(f32 *view_dir, f32 *dir, f32 *n0) {
 }
 
 /* SpecularRGBA_Calculator */
-asm void func_0024DE80(s32 *a, f32 *b, f32 *c, f32 d) {
-    lui $v1, (0x437F0000 >> 16)
-    mtc1 $v1, $f0
-    lqc2 $vf30, 0x0($a1)
-    lqc2 $vf31, 0x0($a2)
-    mfc1 $t0, $f12
-    mfc1 $t1, $f0
-    qmtc2.ni $t0, $vf29
-    ctc2.ni $t1, $vi21
-    vmulx.xyzw $vf31, $vf31, $vf29x
-    vadd.xyzw $vf31, $vf30, $vf31
-    vmaxx.xyzw $vf31, $vf31, $vf0x
-    vminii.xyzw $vf31, $vf31, $I
-    vftoi0.xyzw $vf31, $vf31
-    sqc2 $vf31, 0x0($a0)
-    jr $ra
-    nop
+void func_0024DE80(int *out, float *base, float *spec, float ratio) {
+    vuSpecularAdd(out, base, spec, ratio);
 }
 
 /* Object_Draw */

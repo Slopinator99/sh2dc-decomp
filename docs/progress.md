@@ -3442,6 +3442,17 @@ Later findings on the same work:
 - `func_0015F320` (Pyramid Head) turns away from a hugging player nearer than 1000 units in every version except USA 2001.
 - Inline wrappers of ours must not be named `func_XXXXXXXX_0`: the tracker reads that as a missing function.
 
+### Fifth batch (2026-12-30): overlay functions and small helpers
+
+- All overlay functions that contain code are C now (16 functions, among them the large puzzle room `func_01F25940` of `gz_lrw`). They were
+  compiled with `-O2,p`. The 60 overlay blocks left as `asm` are a single `nop` each, so there is nothing to write as C.
+- `include/sh_picture.h` describes the structure these functions fill for `func_1B8070`; most are screens with rotated or scaled pictures.
+- The 16 `SpecularRGBA_Calculator` copies share `vuSpecularAdd` in `include/sh_vu_inline.h`. They are thin C around the original vector code.
+- `mtc1` followed directly by `cvt.s.w` on the same register is an inline helper in the original, not a plain conversion (that has a `nop`).
+- `a > b` compiles to a negated `c.le.s`, `b < a` to `c.lt.s`: the way round matters.
+- The load order of float constants in a call follows locals set before it. Saigo no Uta and the 2001 versions sometimes have another order.
+- `func_01F26580` of `gy_hxw` has a `nop` after four loads. An `asm { nop }` reproduces it; the original source for that is not known.
+
 ### Collision checks
 
 `include/sh_collision.h` describes the data of the line checks (names from the symbol list, field meanings read from the code):

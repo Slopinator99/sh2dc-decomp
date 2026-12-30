@@ -1,244 +1,68 @@
-/* CFLAGS: -O1,p */
+/* CFLAGS: -O2,p --tu-context */
 #include "version.h"
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_11377B0[];
-void func_175440(void);
-void func_1754F0(void);
-void func_175B70(void);
-void func_1B8070(void);
-void func_1B8BE0(void);
-void func_2C0A28(void);
-void func_2C0CD0(void);
-void func_2C0FA0(void);
-void func_2C11F8(void);
-asm void func_01F264A0(void) {
-    addiu $sp, $sp, -144
-    sq $ra, 0x10($sp)
-    swc1 $f21, 0x4($sp)
-    swc1 $f20, 0x0($sp)
-    .word 0x3C010114 /* lui $at, %hi(D_11444C0) */
-    .word 0x8C2444C0 /* lw $a0, %lo(D_11444C0)($at) */
-    addiu $a1, $zero, 0x2
-    addiu $a2, $zero, -1
-    paddub $a3, $a2, $zero
-    jal func_1B8BE0
-    nop
-    addiu $a0, $sp, 0x20
-    addiu $a1, $zero, 0x44
-    jal func_175B70
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_11444C0) */
-    .word 0x8C2244C0 /* lw $v0, %lo(D_11444C0)($at) */
-    sw $v0, 0x20($sp)
-    addiu $v0, $zero, -1
-    sw $v0, 0x24($sp)
-    sw $v0, 0x28($sp)
-    lh $v0, 0x62($sp)
-    ori $v0, $v0, 0x1
-    sh $v0, 0x62($sp)
-    addiu $v1, $zero, 0x80
-    sb $v1, 0x4F($sp)
-    sb $zero, 0x50($sp)
-    addiu $v0, $zero, 0x1
-    sb $v0, 0x51($sp)
-    sb $zero, 0x52($sp)
-    sb $v0, 0x53($sp)
-    sb $v1, 0x54($sp)
-    lh $v0, 0x62($sp)
-    ori $v0, $v0, 0x20
-    sh $v0, 0x62($sp)
-    paddub $a2, $zero, $zero
-    paddub $a3, $zero, $zero
-    .word 0x10000012 /* b .L0021A080 */
-    nop
-    addiu $a0, $a3, 0x67
-    sra $v0, $a0, 5
-    sll $v1, $v0, 2
-    la $v0, D_11377B0
-    addu $v0, $v0, $v1
-    andi $v1, $a0, 0x1F
-    lw $v0, 0x0($v0)
-    srlv $v0, $v0, $v1
-    andi $v0, $v0, 0x1
-    .word 0x10400004 /* beqz $v0, .L0021A078 */
-    nop
-    addiu $v0, $zero, 0x1
-    sllv $v0, $v0, $a3
-    addu $a2, $a2, $v0
-    addiu $a3, $a3, 0x1
-    nop
-    slti $v0, $a3, 0x5
-    .word 0x1440FFED /* bnez $v0, .L0021A03C */
-    nop
-    addiu $a0, $a2, 0x1
-    jal func_2C0FA0
-    nop
-    lui $a0, (0x40000000 >> 16)
-    dsll32 $a0, $a0, 0
-    paddub $a1, $v0, $zero
-    jal func_2C0A28
-    nop
-    lui $a0, (0x400921FB >> 16)
-    ori $a0, $a0, (0x400921FB & 0xFFFF)
-    dsll $a0, $a0, 16
-    ori $a0, $a0, 0x6000
-    dsll $a0, $a0, 16
-    paddub $a1, $v0, $zero
-    jal func_2C0A28
-    nop
-    lui $a1, (0x40340000 >> 16)
-    dsll32 $a1, $a1, 0
-    paddub $a0, $v0, $zero
-    jal func_2C0CD0
-    nop
-    paddub $a0, $v0, $zero
-    jal func_2C11F8
-    nop
-    mov.s $f21, $f0
-    neg.s $f12, $f21
-    jal func_175440
-    nop
-    mov.s $f20, $f0
-    neg.s $f12, $f21
-    jal func_1754F0
-    nop
-    lui $v0, (0xC2A00000 >> 16)
-    mtc1 $v0, $f5
-    nop
-    mula.s $f5, $f0
-    lui $v0, (0xC2800000 >> 16)
-    mtc1 $v0, $f2
-    nop
-    msub.s $f1, $f2, $f20
-    lui $v0, (0x3F4CCCCD >> 16)
-    ori $v0, $v0, (0x3F4CCCCD & 0xFFFF)
-    mtc1 $v0, $f4
-    nop
-    mul.s $f1, $f4, $f1
-    swc1 $f1, 0x70($sp)
-    mula.s $f5, $f20
-    madd.s $f1, $f2, $f0
-    swc1 $f1, 0x74($sp)
-    lui $v0, (0x42A00000 >> 16)
-    mtc1 $v0, $f3
-    nop
-    mula.s $f3, $f0
-    msub.s $f1, $f2, $f20
-    mul.s $f1, $f4, $f1
-    swc1 $f1, 0x78($sp)
-    mula.s $f3, $f20
-    madd.s $f1, $f2, $f0
-    swc1 $f1, 0x7C($sp)
-    mula.s $f5, $f0
-    lui $v0, (0x42800000 >> 16)
-    mtc1 $v0, $f2
-    nop
-    msub.s $f1, $f2, $f20
-    mul.s $f1, $f4, $f1
-    swc1 $f1, 0x80($sp)
-    mula.s $f5, $f20
-    madd.s $f1, $f2, $f0
-    swc1 $f1, 0x84($sp)
-    mula.s $f3, $f0
-    msub.s $f1, $f2, $f20
-    mul.s $f1, $f4, $f1
-    swc1 $f1, 0x88($sp)
-    mula.s $f3, $f20
-    madd.s $f0, $f2, $f0
-    swc1 $f0, 0x8C($sp)
-    lwc1 $f0, 0x70($sp)
-    lui $v0, (0x41680000 >> 16)
-    mtc1 $v0, $f2
-    nop
-    sub.s $f0, $f0, $f2
-    mfc1 $v0, $f0
-    V2001A(, nop)
-    qmtc2.ni $v0, $vf4
-    vftoi4.x $vf4, $vf4
-    qmfc2.ni $v0, $vf4
-    sh $v0, 0x2C($sp)
-    lwc1 $f0, 0x74($sp)
-    lui $v0, (0x40980000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    sub.s $f0, $f0, $f1
-    mfc1 $v0, $f0
-    V2001A(, nop)
-    qmtc2.ni $v0, $vf4
-    vftoi4.x $vf4, $vf4
-    qmfc2.ni $v0, $vf4
-    sh $v0, 0x2E($sp)
-    lwc1 $f0, 0x78($sp)
-    sub.s $f0, $f0, $f2
-    mfc1 $v0, $f0
-    V2001A(, nop)
-    qmtc2.ni $v0, $vf4
-    vftoi4.x $vf4, $vf4
-    qmfc2.ni $v0, $vf4
-    sh $v0, 0x30($sp)
-    lwc1 $f0, 0x7C($sp)
-    sub.s $f0, $f0, $f1
-    mfc1 $v0, $f0
-    V2001A(, nop)
-    qmtc2.ni $v0, $vf4
-    vftoi4.x $vf4, $vf4
-    qmfc2.ni $v0, $vf4
-    sh $v0, 0x32($sp)
-    lh $v0, 0x62($sp)
-    ori $v0, $v0, 0x2
-    sh $v0, 0x62($sp)
-    lwc1 $f0, 0x80($sp)
-    sub.s $f0, $f0, $f2
-    mfc1 $v0, $f0
-    V2001A(, nop)
-    qmtc2.ni $v0, $vf4
-    vftoi4.x $vf4, $vf4
-    qmfc2.ni $v0, $vf4
-    sh $v0, 0x34($sp)
-    lwc1 $f0, 0x84($sp)
-    sub.s $f0, $f0, $f1
-    mfc1 $v0, $f0
-    V2001A(, nop)
-    qmtc2.ni $v0, $vf4
-    vftoi4.x $vf4, $vf4
-    qmfc2.ni $v0, $vf4
-    sh $v0, 0x36($sp)
-    lwc1 $f0, 0x88($sp)
-    sub.s $f0, $f0, $f2
-    mfc1 $v0, $f0
-    V2001A(, nop)
-    qmtc2.ni $v0, $vf4
-    vftoi4.x $vf4, $vf4
-    qmfc2.ni $v0, $vf4
-    sh $v0, 0x38($sp)
-    lwc1 $f0, 0x8C($sp)
-    sub.s $f0, $f0, $f1
-    mfc1 $v0, $f0
-    V2001A(, nop)
-    qmtc2.ni $v0, $vf4
-    vftoi4.x $vf4, $vf4
-    qmfc2.ni $v0, $vf4
-    sh $v0, 0x3A($sp)
-    lh $v0, 0x62($sp)
-    ori $v0, $v0, 0x80
-    sh $v0, 0x62($sp)
-    sw $zero, 0x3C($sp)
-    sw $zero, 0x40($sp)
-    addiu $v0, $zero, 0x7F0
-    sw $v0, 0x44($sp)
-    sw $v0, 0x48($sp)
-    lh $v0, 0x62($sp)
-    ori $v0, $v0, 0x4
-    sh $v0, 0x62($sp)
-    addiu $v0, $zero, 0x3
-    sh $v0, 0x60($sp)
-    addiu $a0, $sp, 0x20
-    jal func_1B8070
-    nop
-    lq $ra, 0x10($sp)
-    lwc1 $f21, 0x4($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x90
-    jr $ra
-    nop
+#include "sh_vu_inline.h"
+#include "sh_picture.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+#define SET_TEX(p, t) (p).tex = (t); (p).x4 = -1; (p).x8 = -1; (p).flags |= 1
+#define SET_ALPHA(p, n) (p).a = (n); (p).x30 = 0; (p).x31 = 1; (p).x32 = 0; (p).x33 = 1; (p).x34 = 0x80; (p).flags |= 0x20
+void func_175B70(void *, s32);
+void func_1B6990(void);
+void func_1B69D0(void);
+void func_1B8070(Picture *);
+void func_1B8BE0(s32, s32, s32, s32);
+f32 func_175440(f32);
+f32 func_1754F0(f32);
+f32 func_1757A0(void);
+extern s32 D_11444C0;
+extern u32 D_11377B0[];
+
+/* an earlier double user of the original file; dropped after compiling (mwcc_post.py) */
+static double tu_context(double a, double b) { return a + b; }
+void func_01F264A0(void) {
+    Picture p;
+    f32 v[4][2];
+    f32 angle;
+    f32 s;
+    f32 c;
+    s32 n;
+    s32 i;
+
+    func_1B8BE0(D_11444C0, 2, -1, -1);
+    func_175B70(&p, sizeof(p));
+    SET_TEX(p, D_11444C0);
+    SET_ALPHA(p, 0x80);
+    n = 0;
+    for (i = 0; i < 5; i++) {
+        if ((D_11377B0[(i + 0x67) >> 5] >> ((i + 0x67) & 0x1F)) & 1) {
+            n += 1 << i;
+        }
+    }
+    angle = 3.1415927f * (2.0 * (n + 1)) / 20.0;
+    s = func_175440(-angle);
+    c = func_1754F0(-angle);
+    v[0][0] = 0.8f * (-80.0f * c - -64.0f * s);
+    v[0][1] = -80.0f * s + -64.0f * c;
+    v[1][0] = 0.8f * (80.0f * c - -64.0f * s);
+    v[1][1] = 80.0f * s + -64.0f * c;
+    v[2][0] = 0.8f * (-80.0f * c - 64.0f * s);
+    v[2][1] = -80.0f * s + 64.0f * c;
+    v[3][0] = 0.8f * (80.0f * c - 64.0f * s);
+    v[3][1] = 80.0f * s + 64.0f * c;
+    p.pos[0][0] = vuFtoi4(v[0][0] - 14.5f);
+    p.pos[0][1] = vuFtoi4(v[0][1] - 4.75f);
+    p.pos[1][0] = vuFtoi4(v[1][0] - 14.5f);
+    p.pos[1][1] = vuFtoi4(v[1][1] - 4.75f);
+    p.flags |= 2;
+    p.pos[2][0] = vuFtoi4(v[2][0] - 14.5f);
+    p.pos[2][1] = vuFtoi4(v[2][1] - 4.75f);
+    p.pos[3][0] = vuFtoi4(v[3][0] - 14.5f);
+    p.pos[3][1] = vuFtoi4(v[3][1] - 4.75f);
+    p.flags |= 0x80;
+    p.u0 = 0;
+    p.v0 = 0;
+    p.u1 = 0x7F0;
+    p.v1 = 0x7F0;
+    p.flags |= 4;
+    p.x40 = 3;
+    func_1B8070(&p);
 }

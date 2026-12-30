@@ -3,6 +3,7 @@
  * One file: Object_Draw's code depends on its real predecessors (float-argument order, $a0 kept across the asm helper). */
 /* DATA: 0x0039C8A0 */
 /* BSS: 0x011F6770 */
+#include "sh_vu_inline.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64;
@@ -85,23 +86,8 @@ static f32 func_00258960(f32 *view_dir, f32 *dir, f32 *n0) {
 }
 
 /* SpecularRGBA_Calculator */
-static asm void func_00258A90(s32 *a, f32 *b, f32 *c, f32 d) {
-    lui $v1, (0x437F0000 >> 16)
-    mtc1 $v1, $f0
-    lqc2 $vf30, 0x0($a1)
-    lqc2 $vf31, 0x0($a2)
-    mfc1 $t0, $f12
-    mfc1 $t1, $f0
-    qmtc2.ni $t0, $vf29
-    ctc2.ni $t1, $vi21
-    vmulx.xyzw $vf31, $vf31, $vf29x
-    vadd.xyzw $vf31, $vf30, $vf31
-    vmaxx.xyzw $vf31, $vf31, $vf0x
-    vminii.xyzw $vf31, $vf31, $I
-    vftoi0.xyzw $vf31, $vf31
-    sqc2 $vf31, 0x0($a0)
-    jr $ra
-    nop
+static void func_00258A90(int *out, float *base, float *spec, float ratio) {
+    vuSpecularAdd(out, base, spec, ratio);
 }
 
 /* Object_Draw */

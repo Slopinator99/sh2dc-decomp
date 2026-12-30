@@ -566,4 +566,29 @@ static inline float fpMin(float a_, float b_) {
     }
     return a;
 }
+/* base + spec * ratio, held between 0 and 255 and rounded down to integers */
+static inline void vuSpecularAdd(int *out_, float *base_, float *spec_, float ratio_) {
+    register float max = 255.0f;
+    register int *out = out_;
+    register float *base = base_;
+    register float *spec = spec_;
+    register float ratio = ratio_;
+    asm {
+        ASM_NOREORDER
+        lqc2 vf30, 0(base)
+        lqc2 vf31, 0(spec)
+        mfc1 t0, ratio
+        mfc1 t1, max
+        qmtc2.ni t0, vf29
+        ctc2.ni t1, vi21
+        vmulx.xyzw vf31, vf31, vf29x
+        vadd.xyzw vf31, vf30, vf31
+        vmaxx.xyzw vf31, vf31, vf0x
+        vminii.xyzw vf31, vf31, I
+        vftoi0.xyzw vf31, vf31
+        sqc2 vf31, 0(out)
+        ASM_REORDER
+    }
+}
+
 #endif

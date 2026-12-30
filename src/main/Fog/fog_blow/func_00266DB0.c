@@ -1,61 +1,58 @@
+/* CFLAGS: -O2,p */
 /* fog_part_blow (src/Fog/fog_blow.c, beta debug symbols, exact) */
 #include "saigo_as_2001.h"
 #include "version.h"
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void fog_part_blow(void) {
-    lui $v1, (0x70003FF0 >> 16)
-    ori $a2, $v1, (0x70003F00 & 0xFFFF)
-    ori $a1, $v1, (0x70003FF0 & 0xFFFF)
-    lwc1 $f1, 0x14($a2)
-    .word 0x3C010121 /* lui $at, %hi(D_0120E090) */
-    .word 0xC420E090 /* lwc1 $f0, %lo(D_0120E090)($at) */
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0x14($a2)
-    lwc1 $f1, 0x20($a2)
-    .word 0x3C010121 /* lui $at, %hi(D_0120E094) */
-    .word 0xC420E094 /* lwc1 $f0, %lo(D_0120E094)($at) */
-    add.s $f1, $f1, $f0
-    swc1 $f1, 0x20($a2)
-    .word 0x3C01005C /* lui $at, %hi(D_005BA3D0) */
-    .word 0xC420A3D0 /* lwc1 $f0, %lo(D_005BA3D0)($at) */
-    c.le.s $f1, $f0
-    nop
-    .word 0x45010002 /* bc1t .L00266E00 */
-    nop
-    swc1 $f0, 0x20($a2)
-    addiu $a0, $a2, 0x10
-    lui $v1, (0x3F733333 >> 16)
-    ori $v1, $v1, (0x3F733333 & 0xFFFF)
-    mtc1 $v1, $f0
-#ifdef VERSION_2001
-    nop
-#endif
-    mfc1 $t7, $f0
-    lqc2 $vf4, 0x0($a0)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyz $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($a0)
-    .word 0x3C01005C /* lui $at, %hi(D_005BA3AC) */
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef int s32; typedef float f32;
+typedef struct { f32 x0[4]; f32 x10[4]; f32 x20; s8 p24[0x34]; s32 x58; } Part;
+extern f32 D_0120E090;
+extern f32 D_0120E094;
+extern f32 D_005BA3AC;
+extern f32 D_005BA3D0;
 #ifndef VERSION_2001
-    .word 0xC420A3AC /* lwc1 $f0, %lo(D_005BA3AC)($at) */
-#elif defined(VERSION_PAL)
-    .word 0x8C2F83AC /* lw %lo(D_005BA3AC) */
+#define scaleTime(d, s) vuScale(d, s, D_005BA3AC)
 #else
-    .word 0x8C2F162C /* lw %lo(D_005BA3AC) */
+/* d = s * D_005BA3AC */
+static inline void scaleTime(void *d_, void *s_) {
+    register void *d = d_;
+    register void *s = s_;
+    asm {
+        lw t7, D_005BA3AC
+        nop
+        lqc2 vf4, 0(s)
+        qmtc2.ni t7, vf5
+        vmulx.xyzw vf4, vf4, vf5x
+        sqc2 vf4, 0(d)
+    }
+}
 #endif
-    nop
-#ifndef VERSION_2001
-    mfc1 $t7, $f0
-#endif
-    lqc2 $vf4, 0x0($a0)
-    qmtc2.ni $t7, $vf5
-    vmulx.xyzw $vf4, $vf4, $vf5x
-    sqc2 $vf4, 0x0($a1)
-    lqc2 $vf4, 0x0($a2)
-    lqc2 $vf5, 0x0($a1)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a2)
-    sw $zero, 0x58($a2)
-    jr $ra
-    nop
+
+static inline void scaleXYZ(void *d_, void *s_, float k_) {
+    register void *d = d_;
+    register void *s = s_;
+    register float k = k_;
+    asm {
+        ASM_NOREORDER
+        mfc1 t7, k
+        lqc2 vf4, 0(s)
+        qmtc2.ni t7, vf5
+        vmulx.xyz vf4, vf4, vf5x
+        sqc2 vf4, 0(d)
+        ASM_REORDER
+    }
+}
+
+void fog_part_blow(void) {
+    Part *p = (Part *)0x70003F00;
+    f32 *v = (f32 *)0x70003FF0;
+
+    p->x10[1] += D_0120E090;
+    p->x20 += D_0120E094;
+    if (p->x20 > D_005BA3D0) {
+        p->x20 = D_005BA3D0;
+    }
+    scaleXYZ(p->x10, p->x10, 0.95f);
+    scaleTime(v, p->x10);
+    vuAdd(p->x0, p->x0, v);
+    p->x58 = 0;
 }
