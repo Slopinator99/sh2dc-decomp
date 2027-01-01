@@ -3499,3 +3499,6 @@ Later findings on the same work:
   by the difference of the weights.
 - `clMakeWallHitCollectVector` (136D00) drops wall hits the character moves away from (within 75 or 89 degrees), walls in the same direction as a
   better hit, and pairs of opposite walls (more than 120 degrees apart) for `x170` 1 or 2, then adds up the rest.
+- `func_001AA600` renews all shadow lights of a frame: lights on characters (`D_011367FC`, 16 entries) and on the map (`D_0113683C`, 4 entries), one
+  part per kind of light. The length passed to `sh2shd_renew_char_man_for_spot` is never set. The 2001 releases have no exception for stage 0x10 and
+  test the character ids 0x800 to 0x808 instead of 0x80A.
