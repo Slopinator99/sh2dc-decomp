@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
-typedef unsigned int u128 __attribute__((mode(TI))); typedef struct { u8 p[0x24]; s32 x24; } Mp; typedef struct { u8 p[0x20]; f32 x20[4]; } Pl;
-extern Mp *D_011377A0; extern Pl *D_003FF780; extern u32 D_011377EC;
+typedef unsigned int u128 __attribute__((mode(TI))); typedef struct { u8 p[0x24]; s32 x24; } Mp; 
+extern Mp *D_011377A0; extern SubCharacter *D_003FF780; extern u32 D_011377EC;
 extern f32 D_005BA330[4], D_005BA340[4], D_005BA350[4]; extern u128 D_005BA370[]; extern s16 D_005BA3F0; extern s8 D_005BA3F3, D_005BA3F4; extern s16 D_005BA3F6; extern u16 D_005BA3F8; extern s32 D_005BA404; extern void *D_005BA40C; extern s32 D_005BA410; extern u8 D_005BA440[];
 extern u8 D_003CD270[], D_003CD920[], D_003CE280[], D_003CE348[], D_003D2AF0[], D_003CE2A0[], D_003CE298[], D_003CFC30[], D_003D01F8[], D_003D3CD0[], D_002D4820[];
 void func_0016F380(void); void func_00172530(s32); s32 func_001BDA30(void); s32 func_001B8E10(void); s32 func_001C6B10(s32, s32); void func_00174390(void); void func_00173B80(void); void func_001700D0(void); void func_00170220(void); void func_0016EE10(void *); s32 func_0025D940(void *, void *); void func_001724F0(s32, s32, s32, s32); void func_00175B70(void *, s32); void func_001726D0(f32 *); void func_001727B0(void);
@@ -66,7 +67,7 @@ case 0x28: glb = 0x69; if (D_005BA3F3 == 2) D_005BA3F3 = 0; break;
     else if (glb == 0xD) {
 switch (func_001B8E10()) {
 case 0xB0: glb = 0x6B; if (D_005BA3F3 == 2) D_005BA3F3 = 0; break;
-case 0xBB: if (D_003FF780->x20[1] < -12450.0f) { glb = 0x6D; if (D_005BA3F3 == 2) D_005BA3F3 = 0; } break;
+case 0xBB: if (D_003FF780->pos.y < -12450.0f) { glb = 0x6D; if (D_005BA3F3 == 2) D_005BA3F3 = 0; } break;
 }
 }
     else if (glb == 0xE) {
@@ -117,7 +118,7 @@ case 0xD4: glb = 0x76; if (D_005BA3F3 == 2) D_005BA3F3 = 0; break;
         return;
     }
     switch (D_005BA3F4) {
-    case 5: func_001726D0(D_003FF780->x20); func_001727B0(); D_005BA340[1] = 1000.0f; D_005BA340[2] = 7000.0f; break;
+    case 5: func_001726D0((f32 *)(ShVec4 *)&D_003FF780->pos); func_001727B0(); D_005BA340[1] = 1000.0f; D_005BA340[2] = 7000.0f; break;
 case 0x69: D_005BA330[0] = D_005BA340[0] = 16000.0f; D_005BA330[1] = D_005BA340[1] = 0.0f; D_005BA330[2] = D_005BA340[2] = -99000.0f; break;
 case 0x67: D_005BA330[0] = D_005BA340[0] = 100000.0f; D_005BA330[1] = D_005BA340[1] = 0.0f; D_005BA330[2] = D_005BA340[2] = -100000.0f; break;
 case 0x6A: D_005BA330[0] = D_005BA340[0] = -60000.0f; D_005BA330[1] = D_005BA340[1] = 0.0f; D_005BA330[2] = D_005BA340[2] = 56400.0f; break;
@@ -139,7 +140,7 @@ case 0x71: D_005BA330[0] = D_005BA340[0] = 100500.0f; D_005BA330[1] = D_005BA340
 case 0x72: D_005BA330[0] = D_005BA340[0] = 20400.0f; D_005BA330[1] = D_005BA340[1] = -1300.0f; D_005BA330[2] = D_005BA340[2] = -61300.0f; break;
 #endif
 #ifndef VERSION_2001
-    case 0x73: func_001726D0(D_003FF780->x20); func_001727B0(); D_005BA340[0] = 62000.0f; D_005BA340[1] = 0.0f; D_005BA3F8 |= 0x800; break;
+    case 0x73: func_001726D0((f32 *)(ShVec4 *)&D_003FF780->pos); func_001727B0(); D_005BA340[0] = 62000.0f; D_005BA340[1] = 0.0f; D_005BA3F8 |= 0x800; break;
 #endif
 #ifndef VERSION_2001
 case 0x74: D_005BA330[0] = D_005BA340[0] = -66100.0f; D_005BA330[1] = D_005BA340[1] = 0.0f; D_005BA330[2] = D_005BA340[2] = 55200.0f; break;

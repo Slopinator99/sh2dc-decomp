@@ -1,6 +1,7 @@
 /* BoatCheckOarStatus (src/Chacter/m3_boat.c, beta debug symbols, align) */
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -21,10 +22,6 @@ typedef struct Node {
     s8 pad4[0x3C];
     f32 pos[4];
 } Node;
-typedef struct {
-    s8 pad0[0xA0];
-    Node *list;
-} Obj;
 void func_002BDB88(f32 *, f32 *, f32 *);
 extern f32 D_0120D4E0[4];
 extern f32 D_0120D4F0[4];
@@ -44,7 +41,7 @@ static inline void get_pos(register f32 *d, register Node *s) {
 #else
 #pragma peephole off
 #endif
-void func_00260040(Obj *o) {
+void func_00260040(SubCharacter *o) {
     Node *n;
     s32 i;
     f32 *t;
@@ -54,7 +51,7 @@ void func_00260040(Obj *o) {
 #endif
 
 #ifdef VERSION_2001
-    n = o->list;
+    n = (Node *)o->sk_top;
     for (i = 0; i < 3; i++) {
         n = n->next;
     }
@@ -62,7 +59,7 @@ void func_00260040(Obj *o) {
     n = n->next;
     get_pos(D_0120D4E0, n);
 #else
-    n = o->list;
+    n = (Node *)o->sk_top;
     for (i = 0; i < 3; i++) {
         n = n->next;
     }

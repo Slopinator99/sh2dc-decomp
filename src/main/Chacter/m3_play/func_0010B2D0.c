@@ -1,22 +1,22 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 /* RODATA: 0x3C0AC0 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
-typedef struct Sc { u16 x0, x2; s32 x4; s8 p8[8]; s16 id; s8 p12[0xE]; f32 pos[4], rx, roty; s8 p38[0x6C]; f32 xA4; s8 pA8[0x68]; f32 x110[4], x120[4]; u16 x130, x132; s8 p134[4]; f32 x138, x13C; s32 x140; s8 p144[0x1C]; struct Sc *x160; s8 p164[0xCC]; f32 x230, x234; s8 p238[0x18]; f32 x250, x254; s8 p258[0x60]; Ai *x2B8; } Sc;
-extern Sc *D_003FF780; extern volatile u8 D_003FFCAC; extern u8 D_003FF7F0, D_003FFCB2; extern u32 D_01137C60; extern s32 D_003FFC58, D_003FFC5C, D_003FFC60;
-Ai *func_00120DE0(Sc *, s32); s32 func_00120B10(Sc *, s32); Sc *func_0011ED60(u16, s32); s32 func_00279170(void); void func_0012A200(Sc *, s32, s32, s32);
+extern SubCharacter *D_003FF780; extern volatile u8 D_003FFCAC; extern u8 D_003FF7F0, D_003FFCB2; extern u32 D_01137C60; extern s32 D_003FFC58, D_003FFC5C, D_003FFC60;
+Ai *func_00120DE0(SubCharacter *, s32); s32 func_00120B10(SubCharacter *, s32); SubCharacter *func_0011ED60(u16, s32); s32 func_00279170(void); void func_0012A200(SubCharacter *, s32, s32, s32);
 void func_0010B2D0(void) {
     Ai *a_info;
     s16 frame;
     s32 status;
-    Sc *o;
+    SubCharacter *o;
 
     a_info = func_00120DE0(D_003FF780, 1);
     frame = func_00120B10(D_003FF780, 1);
-    if ((D_003FF780->x4 & 0x8000) || !((D_01137C60 >> V2001(18, 15)) & 1)) {
+    if ((D_003FF780->status & 0x8000) || !((D_01137C60 >> V2001(18, 15)) & 1)) {
         D_003FFC58 = 0;
     } else {
         D_003FFC58 = 0x15;
@@ -50,7 +50,7 @@ void func_0010B2D0(void) {
         status = 0;
         break;
     }
-    if (func_0011ED60(0x10B, -1) && (D_003FF780->x4 & 0x20000)) {
+    if (func_0011ED60(0x10B, -1) && (D_003FF780->status & 0x20000)) {
         D_003FFC5C = 5;
         D_003FFC60 = 0x10;
     } else {
@@ -135,7 +135,7 @@ void func_0010B2D0(void) {
             break;
         }
     }
-    if (func_00279170() && (o = func_0011ED60(D_003FFCAC + 0x800, -1)) && !(o->x4 & 0x10)) {
+    if (func_00279170() && (o = func_0011ED60(D_003FFCAC + 0x800, -1)) && !(o->status & 0x10)) {
         D_003FFC5C = 3;
         D_003FFC60 = 0xE;
     }

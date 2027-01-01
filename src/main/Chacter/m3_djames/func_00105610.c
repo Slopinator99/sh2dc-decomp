@@ -1,6 +1,7 @@
 /* DemoPlayerSetHeight (src/Chacter/m3_djames.c, beta debug symbols, align) */
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -18,13 +19,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct {
-    s8 pad0[0x20];
-    f32 pos[4];
-    s8 pad30[0x90];
-    V4 nrm;
-    f32 h;
-} Chara;
-typedef struct {
     s8 pad0[0xC0];
     s32 nrm[4];
     s32 h;
@@ -37,10 +31,10 @@ typedef struct {
     V4 nrm;
     s8 pad30[0x10];
 } Hit;
-void func_0013BA60(Hit *, Chara *, f32 *, f32 *);
+void func_0013BA60(Hit *, SubCharacter *, f32 *, f32 *);
 
 #pragma peephole off
-void DemoPlayerSetHeight(Chara *c) {
+void DemoPlayerSetHeight(SubCharacter *c) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     Hit h;
@@ -50,7 +44,7 @@ void DemoPlayerSetHeight(Chara *c) {
 
     pa = a;
     #ifndef VERSION_2001
-V2001(s = c->pos;, )
+V2001(s = (f32 *)&c->pos;, )
 #endif
     asm {
         lq t7, V2001(0(s), 0x20(a0))
@@ -65,7 +59,7 @@ V2001(s = c->pos;, )
     b[1] += 1500.0f;
     func_0013BA60(&h, c, pa, pb);
     if (h.hit == 1) {
-        c->h = h.y;
+        c->grnd_height = h.y;
         {
             V4 *n = &h.nrm;
             f32 x = n->x;
@@ -73,10 +67,10 @@ V2001(s = c->pos;, )
             f32 z = n->z;
             f32 w = n->w;
 
-            c->nrm.x = x;
-            c->nrm.y = y;
-            c->nrm.z = z;
-            c->nrm.w = w;
+            c->grnd_normal[0] = x;
+            c->grnd_normal[1] = y;
+            c->grnd_normal[2] = z;
+            c->grnd_normal[3] = w;
         }
     } else {
         ((CharaI *)c)->h = 0;

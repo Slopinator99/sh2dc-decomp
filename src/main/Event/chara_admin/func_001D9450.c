@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -14,12 +15,7 @@ extern u32 D_011377B0[];
 extern u32 D_01137C60;
 extern u32 D_01137C64;
 extern u8 D_01236254;
-typedef struct 
-{
-  u8 p[0x20];
-  f32 x;
-} Pl;
-extern Pl *D_003FF780;
+extern SubCharacter *D_003FF780;
 s32 func_001D9450(s16 cond)
 {
   if ((D_01236254 == 0) || (D_01236254 == 1))
@@ -112,7 +108,7 @@ s32 func_001D9450(s16 cond)
       break;
 
     case 0x280:
-      if ((!((D_011377B0[11] >> 13) & 1)) || (D_003FF780->x < 58600.0f))
+      if ((!((D_011377B0[11] >> 13) & 1)) || (D_003FF780->pos.x < 58600.0f))
       return 0;
       break;
 
@@ -147,7 +143,7 @@ s32 func_001D9450(s16 cond)
       break;
 
     case 0x580:
-      if (D_003FF780->x < (-24600.0f))
+      if (D_003FF780->pos.x < (-24600.0f))
       return 0;
       break;
 

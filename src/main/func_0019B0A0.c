@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32;
 /* one track of the music: 0 off, 1 fading in, 2 on, 3 fading out */
 typedef struct {
@@ -23,12 +24,8 @@ typedef struct {
     Area area[8];
     s8 p10C[0x14];
 } Sound;
-typedef struct {
-    s8 p0[0x20];
-    f32 pos[4];
-} Chara;
 
-extern Chara *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern s32 D_002E1ED0[];
 extern f32 D_002E1EF0[];
 extern Sound D_010F1690;
@@ -91,9 +88,9 @@ void func_0019B0A0(void) {
         if (D_003FF780 == 0) {
             vuUnitW(D_010F17B0.pos);
         } else {
-            D_010F17B0.pos[0] = D_003FF780->pos[0];
-            D_010F17B0.pos[1] = D_003FF780->pos[1];
-            D_010F17B0.pos[2] = D_003FF780->pos[2];
+            D_010F17B0.pos[0] = D_003FF780->pos.x;
+            D_010F17B0.pos[1] = D_003FF780->pos.y;
+            D_010F17B0.pos[2] = D_003FF780->pos.z;
             D_010F17B0.pos[3] = 1.0f;
         }
         D_010F17B0.range = 50.0f;
@@ -133,9 +130,9 @@ void func_0019B0A0(void) {
         if (D_003FF780 == 0) {
             vuUnitW(D_010F1690.pos);
         } else {
-            D_010F1690.pos[0] = D_003FF780->pos[0];
-            D_010F1690.pos[1] = D_003FF780->pos[1];
-            D_010F1690.pos[2] = D_003FF780->pos[2];
+            D_010F1690.pos[0] = D_003FF780->pos.x;
+            D_010F1690.pos[1] = D_003FF780->pos.y;
+            D_010F1690.pos[2] = D_003FF780->pos.z;
             D_010F1690.pos[3] = 1.0f;
         }
         D_010F1690.range = 50.0f;

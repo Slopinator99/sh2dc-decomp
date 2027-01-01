@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -16,14 +17,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 #pragma opt_common_subs on
 
-typedef struct Obj {
-    u8 pad0[0x10];
-    s16 h10;
-    u8 pad12[0x170 - 0x12];
-    u32 w170;
-    u8 pad174[0x1DC - 0x174];
-    struct Obj *next;
-} Obj;
 typedef struct { s32 a; s32 pad[3]; } Req;
 extern volatile s32 D_3FF780;
 extern volatile u32 D_11377E0;
@@ -36,7 +29,7 @@ f32 func_19A270(s32, s32);
 f32 func_1751B0(f32);
 f32 func_1754F0(f32);
 void func_19A1B0(f32, s32);
-Obj *func_1D1790(void);
+SubCharacter *func_1D1790(void);
 f32 func_1757A0(void);
 int func_198B10(int sd_no, float volume, float *pos, int status);
 
@@ -45,7 +38,7 @@ void func_01F25DF0(void) {
     Req r;
     s32 v;
     f32 *px;
-    Obj *o;
+    SubCharacter *o;
     f32 *p;
     f32 g, h;
 
@@ -77,7 +70,7 @@ void func_01F25DF0(void) {
         if (!((D_11377F4 >> 5) & 1) && !(D_11377E0 & 1) && !(*px <= -15455.0f)) {
             o = func_1D1790();
             while (o != NULL) {
-                if ((o->h10 >> 8) == 2 && ((o->w170 >> 10) & 1) && !((o->w170 >> 1) & 1)) {
+                if ((o->kind >> 8) == 2 && ((o->battle.status >> 10) & 1) && !((o->battle.status >> 1) & 1)) {
                     break;
                 }
                 o = o->next;

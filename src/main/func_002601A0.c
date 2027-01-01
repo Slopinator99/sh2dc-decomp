@@ -1,16 +1,13 @@
 /* CFLAGS: -O2,p */
 /* Boat oar sounds (src/Chacter/m3_boat.c, after BoatCheckOarStatus) */
-typedef struct {
-    char pad00[0x30];
-    float rot[4];           /* 0x30 */
-} Obj;
-void func_00120700(Obj *o);
+#include "sub_character.h"
+void func_00120700(SubCharacter *o);
 float func_00175440(float a); /* shSinF */
 float func_001754F0(float a); /* shCosF */
 void func_0024CE70(float *p, int a);
 void func_00198B10(int id, float vol, float *pos, int a); /* SeCallPos */
 void func_00198FA0(int id, float vol, float *pos, int a); /* SeCallPosChange */
-extern Obj *D_0120D710;
+extern SubCharacter *D_0120D710;
 extern short D_0120D72C;
 extern int D_0120D588;
 extern int D_0120D58C;
@@ -64,10 +61,10 @@ void func_002601A0(void) {
         sq t7, 0(d)
         .set reorder
     }
-    l[0] = D_0120D4E0[0] + 5000.0f * func_00175440(1.5707964f + D_0120D710->rot[1]);
-    l[2] = D_0120D4E0[2] + 5000.0f * func_001754F0(1.5707964f + D_0120D710->rot[1]);
-    r[0] = D_0120D4F0[0] + 5000.0f * func_00175440(D_0120D710->rot[1] - 1.5707964f);
-    r[2] = D_0120D4F0[2] + 5000.0f * func_001754F0(D_0120D710->rot[1] - 1.5707964f);
+    l[0] = D_0120D4E0[0] + 5000.0f * func_00175440(1.5707964f + D_0120D710->rot.y);
+    l[2] = D_0120D4E0[2] + 5000.0f * func_001754F0(1.5707964f + D_0120D710->rot.y);
+    r[0] = D_0120D4F0[0] + 5000.0f * func_00175440(D_0120D710->rot.y - 1.5707964f);
+    r[2] = D_0120D4F0[2] + 5000.0f * func_001754F0(D_0120D710->rot.y - 1.5707964f);
     if (sl != -1) {
         func_0024CE70(D_0120D4E0, sl);
         if (sl == 0) {

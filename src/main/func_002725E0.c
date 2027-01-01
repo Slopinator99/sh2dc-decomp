@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* Per-stage/room shadow light setup (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
+#include "sub_character.h"
 typedef struct {
     float v[4];
 } __attribute__((aligned(16))) Vec4;
@@ -9,11 +10,7 @@ typedef struct {
     float x8;           /* 0x08 */
     float xC;           /* 0x0C */
 } ShadowMode;
-typedef struct {
-    char pad00[0x20];
-    float pos[4];       /* 0x20 */
-} ShModel;
-extern ShModel *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern Vec4 D_003A2750;
 extern Vec4 D_003A2760;
 void func_00276450(int *stage, int *room);  /* get_map_id */
@@ -29,7 +26,7 @@ void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
     Vec4 v2;
     int stage;
     int room;
-    ShModel *m;
+    SubCharacter *m;
     float x;
     float z;
 
@@ -51,9 +48,9 @@ void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
         switch (room) {
         case 0xE6:
             m = D_003FF780;
-            x = m->pos[0];
-            if ((!(x < 15800.0f) && x <= 20200.0f && !((z = m->pos[2]) < -256000.0f) && z <= -252150.0f) ||
-                (!((z = m->pos[2]) < -252150.0f) && z <= -251000.0f && x <= 18800.0f && !(x < 18000.0f))) {
+            x = m->pos.x;
+            if ((!(x < 15800.0f) && x <= 20200.0f && !((z = m->pos.z) < -256000.0f) && z <= -252150.0f) ||
+                (!((z = m->pos.z) < -252150.0f) && z <= -251000.0f && x <= 18800.0f && !(x < 18000.0f))) {
                 out->mode = 5;
                 pos[0] = 18000.0f;
                 pos[1] = -2227.0f;
@@ -117,8 +114,8 @@ void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
             break;
         case 0x1D:
             m = D_003FF780;
-            if (m->pos[0] < -58800.0f && !(m->pos[0] <= -61370.0f) && m->pos[2] < 20980.0f &&
-                !(m->pos[2] <= 18430.0f)) {
+            if (m->pos.x < -58800.0f && !(m->pos.x <= -61370.0f) && m->pos.z < 20980.0f &&
+                !(m->pos.z <= 18430.0f)) {
                 out->mode = 5;
             }
             break;

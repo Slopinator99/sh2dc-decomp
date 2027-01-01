@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,7 +18,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 
 typedef struct { s32 n; s32 pad[7]; } SL;
 typedef struct { f32 x, y, z; } V3;
-typedef struct { u8 pad[0x20]; f32 x, y, z; u8 pad2[8]; f32 rot; } Obj;
 extern u32 D_11377D4;
 extern u32 D_11377D8;
 extern V3 D_01F29910;
@@ -27,9 +27,9 @@ void func_135880(void *);
 void func_1358D0(void *);
 void func_1B7130(SL *, s32, s32);
 void func_1B71B0(SL *);
-Obj *func_11ED60(s32, s32);
-s32 func_120A10(Obj *);
-void func_105E30(Obj *, s32);
+SubCharacter *func_11ED60(s32, s32);
+s32 func_120A10(SubCharacter *);
+void func_105E30(SubCharacter *, s32);
 f32 func_206960(void);
 f32 func_1751B0(f32);
 void func_01F27940(void);
@@ -38,7 +38,7 @@ void func_1ADBD0(s32, s32);
 
 void func_01F274F0(void) {
     SL st;
-    Obj *o;
+    SubCharacter *o;
     s32 a;
     s32 b;
 
@@ -48,9 +48,9 @@ void func_01F274F0(void) {
         if (((D_11377D8 >> 7) & 1) && !((D_11377D8 >> 8) & 1)) {
             o = func_11ED60(0x106, 0);
             if (func_120A10(o) != 0) {
-                o->x = D_01F29910.x;
-                o->y = D_01F29910.y;
-                o->z = D_01F29910.z;
+                o->pos.x = D_01F29910.x;
+                o->pos.y = D_01F29910.y;
+                o->pos.z = D_01F29910.z;
                 func_105E30(o, 0xD4B);
                 D_11377D8 |= 0x100;
             }
@@ -59,7 +59,7 @@ void func_01F274F0(void) {
         break;
     case 0x88:
         o = func_11ED60(0x523, 0);
-        o->rot = func_1751B0(o->rot + 3.1415927f * func_206960());
+        o->rot.y = func_1751B0(o->rot.y + 3.1415927f * func_206960());
         break;
     case 0x84:
         if ((D_11377D8 >> 10) & 1) {

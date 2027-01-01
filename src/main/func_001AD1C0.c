@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
 #include "sh_vu_inline2.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
 typedef struct { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(16))) Vec;
 typedef struct {
@@ -15,10 +16,9 @@ typedef struct {
     Vec plane;
     f32 mtx[4][4];
 } Saved;
-typedef struct { s8 p0[0x20]; f32 x20; s8 p24[4]; f32 x28; } Work;
 
 extern Vec D_002E2D50;
-extern Work *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern s16 D_011367F0;
 extern Shadow *D_011367FC[16];
 extern s8 D_01136880[];
@@ -60,7 +60,7 @@ void func_001AD1C0(void *params, s32 kind, s32 id) {
             if (demo != 0) {
                 func_00274470(D_011367FC[i], demo, &light, &height);
             } else {
-                func_00274390(D_011367FC[i], &light, &height, kind, id, D_003FF780->x20, D_003FF780->x28);
+                func_00274390(D_011367FC[i], &light, &height, kind, id, D_003FF780->pos.x, D_003FF780->pos.z);
             }
             pos.y = height - 10.0f;
             sh2shd_make_drop_shadow_plane(&plane, &pos, &dir);

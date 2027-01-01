@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x34]; f32 ry; } P;
 extern u8 D_003FFCA7, D_003FFC0A, D_003FFAAD; extern s8 D_003FFAC4; extern f32 D_003FFBF4, D_003FFD48;
-void func_00204060(P *);
+void func_00204060(SubCharacter *);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -18,7 +18,7 @@ static inline f32 norm(f32 x) {
     }
     return x;
 }
-void func_0011BE20(P *p) {
+void func_0011BE20(SubCharacter *p) {
     f32 spd;
     f32 x;
     func_00204060(p);
@@ -41,7 +41,7 @@ void func_0011BE20(P *p) {
         }
         break;
     }
-    x = p->ry + spd * D_003FFD48;
+    x = p->rot.y + spd * D_003FFD48;
     x = x > 3.1415927f ? x - 6.2831855f : (x < -3.1415927f ? 6.2831855f + x : x);
-    p->ry = x;
+    p->rot.y = x;
 }

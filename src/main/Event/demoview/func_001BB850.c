@@ -2,6 +2,7 @@
 /* DdsPlay (src/Event/demoview.c, beta debug symbols, gap) */
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
 typedef struct {
     f32 pos[4];
@@ -32,16 +33,6 @@ typedef struct {
     CharaPos chara[7];
 } Frame;
 typedef struct {
-    s8 p0[0x10];
-    s16 kind;
-    s8 p12[0xE];
-    f32 x20;
-    f32 x24;
-    f32 x28;
-    s8 p2C[8];
-    f32 x34;
-} Obj;
-typedef struct {
     u16 start;
     u16 end;
 } Message;
@@ -59,7 +50,7 @@ extern f32 D_002E4590;
 extern f32 D_002E4594;
 extern f32 D_002E4598;
 extern f32 D_010F6C10;
-extern Obj *D_011444D8;
+extern SubCharacter *D_011444D8;
 extern f32 D_01144500; /* time of the messages */
 extern u16 D_01144510; /* number of the message */
 extern s32 D_01144520;
@@ -68,7 +59,7 @@ extern s16 D_01144530;
 extern s16 D_01144538;
 extern s16 D_01144540;
 extern u8 *D_01144548;
-extern Obj *D_01144550[];
+extern SubCharacter *D_01144550[];
 extern Frame D_011448D0;
 extern Frame D_01144C30;
 extern s32 D_01144F98;
@@ -89,7 +80,7 @@ s32 DramaDemoNumber(void);
 void fontClear(void);
 void fontMessageNum(s32 *, u16);
 void func_00183D20(s32, f32 *, f32 *, f32, f32);
-void func_00279C90(Obj *);
+void func_00279C90(SubCharacter *);
 void *func_002984B8(void *, void *, u32);
 s32 func_002C1C60(f32);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
@@ -341,10 +332,10 @@ s32 DdsPlay(Demo *o) {
         i++;
     }
     for (i = 0; i < D_01144520; i++) {
-        D_01144550[i]->x20 = o->x20 + CUR.chara[i].pos[0] * t + PREV.chara[i].pos[0] * (1.0f - t);
-        D_01144550[i]->x24 = MIX(chara[i].pos[1]);
-        D_01144550[i]->x28 = o->x24 + CUR.chara[i].pos[2] * t + PREV.chara[i].pos[2] * (1.0f - t);
-        D_01144550[i]->x34 = 3.1415927f;
+        D_01144550[i]->pos.x = o->x20 + CUR.chara[i].pos[0] * t + PREV.chara[i].pos[0] * (1.0f - t);
+        D_01144550[i]->pos.y = MIX(chara[i].pos[1]);
+        D_01144550[i]->pos.z = o->x24 + CUR.chara[i].pos[2] * t + PREV.chara[i].pos[2] * (1.0f - t);
+        D_01144550[i]->rot.y = 3.1415927f;
     }
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
     if ((D_01144FB8 >> 10) & 1) {

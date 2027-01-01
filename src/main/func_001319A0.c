@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef struct { f32 x0[4]; s8 p10[0x10]; f32 x20[4]; f32 x30[4]; } Obj;
-typedef struct { s32 x0; s8 p4[0x12]; s16 x16; s32 x18; Obj *x1C; f32 x20[4]; s8 p30[0x10]; f32 x40[4]; f32 x50[4]; f32 x60[4]; s8 p70[0x10]; f32 x80; f32 x84; f32 x88; f32 x8C; } Lit;
-extern Obj *D_0064FD94;
+typedef struct { s32 x0; s8 p4[0x12]; s16 x16; s32 x18; SubCharacter *x1C; f32 x20[4]; s8 p30[0x10]; f32 x40[4]; f32 x50[4]; f32 x60[4]; s8 p70[0x10]; f32 x80; f32 x84; f32 x88; f32 x8C; } Lit;
+extern SubCharacter *D_0064FD94;
 extern s32 D_010F6CD0;
 Lit *func_001281A0(void);
 void func_002BDDC0(f32 *, f32 *, f32 *);
@@ -60,12 +60,12 @@ void func_001319A0(void) {
     VuVec sq;
     float m[4][4] __attribute__((aligned(16)));
     f32 d;
-    Obj *o;
+    SubCharacter *o;
 
     p = func_001281A0();
     flat = 0;
     o = D_0064FD94;
-    subVector(dir, o->x20, p->x20);
+    subVector(dir, &o->pos.x, p->x20);
     func_002BDC48(p->x40, dir);
     if (p->x16 == 2) {
         vuSquareXYZ(sq, dir);
@@ -78,19 +78,19 @@ void func_001319A0(void) {
             flat = 1;
         }
     }
-    d = vuDist(o->x20, p->x20);
+    d = vuDist(&o->pos.x, p->x20);
     d = clampMM(p->x84 + p->x80 * d, 0.0f, 1.0f);
     switch (p->x16) {
     case 1:
         {
-            Obj *q = p->x1C;
+            SubCharacter *q = p->x1C;
 
-            vuCopy(col, q->x0);
+            vuCopy(col, (f32 *)&q->index);
         }
         break;
     case 2:
         o = p->x1C;
-        func_002BDE38(v, o->x30);
+        func_002BDE38(v, &o->rot.x);
         if (flat) {
             v[2] = 0.0f;
         } else {
@@ -100,7 +100,7 @@ void func_001319A0(void) {
         e = func_002BDC20(dir, v);
         e = p->x8C + p->x88 * e;
         d *= clampMM(e, 0.0f, 1.0f);
-        vuCopy(col, o->x0);
+        vuCopy(col, (f32 *)&o->index);
         break;
     default:
         d = 0.0f;

@@ -2,15 +2,12 @@
 /* Maria work-area init (src/Chacter/m3_maria_sub.c, after MariaCheckSound) */
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "sub_character.h"
 typedef struct {
     char pad00[0xAC];
     int xAC;
     int xB0;
 } MObj;
-typedef struct {
-    char pad00[0x20];
-    float pos[4];
-} Player;
 typedef struct {
     MObj *obj;              /* 0x000 */
     char pad004[0x5C];
@@ -51,11 +48,11 @@ void func_0020A1A0(int *p, int n);
 void func_0020A240(int a, MariaWork *w);
 void func_0020A260(int a, MariaWork *w);
 extern MariaWork D_011C1900;
-extern Player *D_003FF780;
+extern SubCharacter *D_003FF780;
 
 void func_0020EC60(void) {
     int i;
-    Player *p;
+    SubCharacter *p;
     register float *d;
     register float *s;
 
@@ -88,10 +85,10 @@ void func_0020EC60(void) {
     func_0020A1A0(&D_011C1900.x140, 0x40);
     D_011C1900.x393 = 1;
     p = D_003FF780;
-    D_011C1900.pos[0] = p->pos[0];
-    D_011C1900.pos[1] = p->pos[1];
-    D_011C1900.pos[2] = p->pos[2];
-    D_011C1900.pos[3] = p->pos[3];
+    D_011C1900.pos[0] = p->pos.x;
+    D_011C1900.pos[1] = p->pos.y;
+    D_011C1900.pos[2] = p->pos.z;
+    D_011C1900.pos[3] = p->pos.w;
     i = 0;
     while (i < 12) {
         d = D_011C1900.hist[i];

@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
 static inline f32 fpFromInt(s32 x_) {
     register s32 x = x_;
@@ -13,9 +14,8 @@ static inline f32 fpFromInt(s32 x_) {
     }
     return r;
 }
-typedef struct { s8 p0[0x20]; f32 x20; f32 x24; f32 x28; f32 x2C; f32 x30; f32 x34; } Obj;
 typedef float V4[4];
-extern Obj *D_3FF780;
+extern SubCharacter *D_3FF780;
 extern f32 D_10F6C10;
 extern s32 D_1137718;
 extern s32 D_1137720;
@@ -25,10 +25,10 @@ extern u8 D_01F29670[4][4];
 extern V4 D_01F296C0, D_01F296D0;
 extern f32 D_01F296E0, D_01F296E8;
 extern f32 D_01F29A30, D_01F29A38, D_01F29A40, D_01F29A48, D_01F29A50, D_01F29A58;
-Obj *func_11ED60(s32, s32);
-void func_11FF20(Obj *, s32);
-void func_120610(Obj *, s32, f32 *, f32 *);
-void func_120670(Obj *, s32, f32 *, f32 *);
+SubCharacter *func_11ED60(s32, s32);
+void func_11FF20(SubCharacter *, s32);
+void func_120610(SubCharacter *, s32, f32 *, f32 *);
+void func_120670(SubCharacter *, s32, f32 *, f32 *);
 f32 func_1751B0(f32);
 void func_198A60(s32, s32, f32);
 void func_19C250(void);
@@ -46,8 +46,8 @@ void func_2794A0(s32);
 s32 func_01F25940(void) {
     VuVec pos;
     VuVec rot;
-    Obj *side;
-    Obj *cube;
+    SubCharacter *side;
+    SubCharacter *cube;
     s32 row;
     s32 column;
     s32 old;
@@ -63,8 +63,8 @@ s32 func_01F25940(void) {
     case 0:
         func_11FF20(D_3FF780, 1);
         func_2794A0(0x65);
-        D_01F29A50 = side->x34;
-        D_01F29A48 = cube->x34;
+        D_01F29A50 = side->rot.y;
+        D_01F29A48 = cube->rot.y;
         D_01F29A58 = row;
         func_1A5020(0, 0, 0, 0, 0, 0, 0, 0);
         func_1F0D00(1, 0.3f);
@@ -72,12 +72,12 @@ s32 func_01F25940(void) {
         break;
     case 3:
         if (func_1F0F30()) {
-            D_01F29A40 = D_3FF780->x20;
-            D_01F29A38 = D_3FF780->x28;
-            D_01F29A30 = D_3FF780->x34;
-            D_3FF780->x20 = 20270.0f;
-            D_3FF780->x28 = -22600.0f;
-            D_3FF780->x34 = -3.1415927f;
+            D_01F29A40 = D_3FF780->pos.x;
+            D_01F29A38 = D_3FF780->pos.z;
+            D_01F29A30 = D_3FF780->rot.y;
+            D_3FF780->pos.x = 20270.0f;
+            D_3FF780->pos.z = -22600.0f;
+            D_3FF780->rot.y = -3.1415927f;
             func_1F0D00(4, 0.3f);
             func_1A4BE0(D_01F296C0, 0, D_01F296D0, 0, D_01F296E0, 1);
             D_10F6C10 = D_01F296E8;
@@ -87,19 +87,19 @@ s32 func_01F25940(void) {
         break;
     case 8:
         if (func_1D10A0(0, 0x1100100) || func_1D10A0(0, 0x40) > 0xC0) {
-            if (D_01F29A50 == side->x34) {
+            if (D_01F29A50 == side->rot.y) {
                 column++;
-                D_01F29A50 = func_1751B0(1.5707964f + side->x34);
-                D_01F29A48 = func_1751B0(1.5707964f + cube->x34);
+                D_01F29A50 = func_1751B0(1.5707964f + side->rot.y);
+                D_01F29A48 = func_1751B0(1.5707964f + cube->rot.y);
                 func_198A60(0x4971, 0, 1.0f);
                 func_198A60(0x4972, 0, 1.0f);
             }
         }
         if (func_1D10A0(0, 0x2200200) || func_1D10A0(0, 0x40) < 0x40) {
-            if (D_01F29A50 == side->x34) {
+            if (D_01F29A50 == side->rot.y) {
                 column--;
-                D_01F29A50 = func_1751B0(side->x34 - 1.5707964f);
-                D_01F29A48 = func_1751B0(cube->x34 - 1.5707964f);
+                D_01F29A50 = func_1751B0(side->rot.y - 1.5707964f);
+                D_01F29A48 = func_1751B0(cube->rot.y - 1.5707964f);
                 func_198A60(0x4971, 0, 1.0f);
                 func_198A60(0x4972, 0, 1.0f);
             }
@@ -107,7 +107,7 @@ s32 func_01F25940(void) {
         if (func_1D10A0(0, 0x4400400) || func_1D10A0(0, 0x80) < 0x40) {
             if (D_01F29A58 == row) {
                 row++;
-                side->x30 = func_1751B0(1.5707964f + side->x30);
+                side->rot.x = func_1751B0(1.5707964f + side->rot.x);
                 func_198A60(0x4970, 0, 1.0f);
                 func_198A60(0x4972, 0, 1.0f);
             }
@@ -115,53 +115,53 @@ s32 func_01F25940(void) {
         if (func_1D10A0(0, 0x8800800) || func_1D10A0(0, 0x80) > 0xC0) {
             if (D_01F29A58 == row) {
                 row--;
-                side->x30 = func_1751B0(side->x30 - 1.5707964f);
+                side->rot.x = func_1751B0(side->rot.x - 1.5707964f);
                 func_198A60(0x4970, 0, 1.0f);
                 func_198A60(0x4972, 0, 1.0f);
             }
         }
         column &= 3;
         row &= 3;
-        if (D_01F29A50 < side->x34 && 3.1415927f + D_01F29A50 > side->x34) {
-            side->x34 -= 3.0f * func_206960();
-            if (D_01F29A50 >= side->x34) {
-                side->x34 = D_01F29A50;
+        if (D_01F29A50 < side->rot.y && 3.1415927f + D_01F29A50 > side->rot.y) {
+            side->rot.y -= 3.0f * func_206960();
+            if (D_01F29A50 >= side->rot.y) {
+                side->rot.y = D_01F29A50;
             }
-        } else if (D_01F29A50 > side->x34 && D_01F29A50 - 3.1415927f < side->x34) {
-            side->x34 += 3.0f * func_206960();
-            if (D_01F29A50 <= side->x34) {
-                side->x34 = D_01F29A50;
+        } else if (D_01F29A50 > side->rot.y && D_01F29A50 - 3.1415927f < side->rot.y) {
+            side->rot.y += 3.0f * func_206960();
+            if (D_01F29A50 <= side->rot.y) {
+                side->rot.y = D_01F29A50;
             }
-        } else if (D_01F29A50 < side->x34) {
-            side->x34 += 3.0f * func_206960();
-            if (side->x34 > 3.1415927f) {
-                side->x34 = -3.1415927f;
+        } else if (D_01F29A50 < side->rot.y) {
+            side->rot.y += 3.0f * func_206960();
+            if (side->rot.y > 3.1415927f) {
+                side->rot.y = -3.1415927f;
             }
-        } else if (D_01F29A50 > side->x34) {
-            side->x34 -= 3.0f * func_206960();
-            if (side->x34 < -3.1415927f) {
-                side->x34 = 3.1415927f;
+        } else if (D_01F29A50 > side->rot.y) {
+            side->rot.y -= 3.0f * func_206960();
+            if (side->rot.y < -3.1415927f) {
+                side->rot.y = 3.1415927f;
             }
         }
-        if (D_01F29A48 < cube->x34 && 3.1415927f + D_01F29A48 > cube->x34) {
-            cube->x34 -= 3.0f * func_206960();
-            if (D_01F29A48 >= cube->x34) {
-                cube->x34 = D_01F29A48;
+        if (D_01F29A48 < cube->rot.y && 3.1415927f + D_01F29A48 > cube->rot.y) {
+            cube->rot.y -= 3.0f * func_206960();
+            if (D_01F29A48 >= cube->rot.y) {
+                cube->rot.y = D_01F29A48;
             }
-        } else if (D_01F29A48 > cube->x34 && D_01F29A48 - 3.1415927f < cube->x34) {
-            cube->x34 += 3.0f * func_206960();
-            if (D_01F29A48 <= cube->x34) {
-                cube->x34 = D_01F29A48;
+        } else if (D_01F29A48 > cube->rot.y && D_01F29A48 - 3.1415927f < cube->rot.y) {
+            cube->rot.y += 3.0f * func_206960();
+            if (D_01F29A48 <= cube->rot.y) {
+                cube->rot.y = D_01F29A48;
             }
-        } else if (D_01F29A48 < cube->x34) {
-            cube->x34 += 3.0f * func_206960();
-            if (cube->x34 > 3.1415927f) {
-                cube->x34 = -3.1415927f;
+        } else if (D_01F29A48 < cube->rot.y) {
+            cube->rot.y += 3.0f * func_206960();
+            if (cube->rot.y > 3.1415927f) {
+                cube->rot.y = -3.1415927f;
             }
-        } else if (D_01F29A48 > cube->x34) {
-            cube->x34 -= 3.0f * func_206960();
-            if (cube->x34 < -3.1415927f) {
-                cube->x34 = 3.1415927f;
+        } else if (D_01F29A48 > cube->rot.y) {
+            cube->rot.y -= 3.0f * func_206960();
+            if (cube->rot.y < -3.1415927f) {
+                cube->rot.y = 3.1415927f;
             }
         }
         if (D_01F29A58 < row && 1.0f + D_01F29A58 >= row) {
@@ -186,16 +186,16 @@ s32 func_01F25940(void) {
             }
         }
         if (func_1D1100(0, 1LL << 53)) {
-            if (D_01F29A48 == cube->x34 && D_01F29A58 == row) {
+            if (D_01F29A48 == cube->rot.y && D_01F29A58 == row) {
                 func_1F0D00(1, 0.3f);
                 SET_STATE(4);
             }
         }
         break;
     case 4:
-        D_3FF780->x20 = D_01F29A40;
-        D_3FF780->x28 = D_01F29A38;
-        D_3FF780->x34 = D_01F29A30;
+        D_3FF780->pos.x = D_01F29A40;
+        D_3FF780->pos.z = D_01F29A38;
+        D_3FF780->rot.y = D_01F29A30;
         if (func_1F0F30()) {
             func_1F0D00(4, 0.3f);
             SET_STATE(0xD);

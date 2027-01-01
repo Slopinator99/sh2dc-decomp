@@ -1,20 +1,21 @@
 /* CFLAGS: -O2,p --tu-context */
 /* KR CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 /* */
-typedef struct { u8 p[0x20]; f32 x, y, z; } Sc; typedef struct { s32 x0, x4, x8; } Rm; extern Sc *D_003FF780; extern Rm D_00367010[]; extern u32 D_011377B0[]; s32 func_001B8E60(s32, f32, f32);
+typedef struct { s32 x0, x4, x8; } Rm; extern SubCharacter *D_003FF780; extern Rm D_00367010[]; extern u32 D_011377B0[]; s32 func_001B8E60(s32, f32, f32);
 #define bit(n) ((D_011377B0[(n) >> 5] >> ((n) & 31)) & 1)
-#define X jms->x
-#define Y jms->y
-#define Z jms->z
+#define X jms->pos.x
+#define Y jms->pos.y
+#define Z jms->pos.z
 /* the last double user before this function in the original file; dropped after compiling (mwcc_post.py) */
 #ifndef VERSION_KR
 static f64 tu_context(f64 a, f64 b) { return a + b; }
 #endif
-s32 func_001D2360(void) { Sc *jms = D_003FF780; s32 room = func_001B8E60(0, jms->x, jms->z); s32 work = D_00367010[room].x0; switch (room) {
+s32 func_001D2360(void) { SubCharacter *jms = D_003FF780; s32 room = func_001B8E60(0, jms->pos.x, jms->pos.z); s32 work = D_00367010[room].x0; switch (room) {
 case 0xE: if (bit(381)) work = 1; else if (!bit(379)) work = 3; else work = 1; break;
 case 0xF: if (Y > -750.0 || (X < -60000.0f && Y > -1000.0f)) work = 4; else if (Y > -2350.0 || (X < -60000.0f && Y > -2600.0f)) work = 5; else work = 6; break;
 case 0x10: if (Y > -900.0 || (Z > -19300.0f && Y > -1150.0f)) work = 4; else if (Y > -2700.0 || (Z > -19300.0f && Y > -3450.0f)) work = 5; else work = 6; break;

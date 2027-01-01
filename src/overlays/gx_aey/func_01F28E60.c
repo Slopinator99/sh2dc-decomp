@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 #include "asm_mark.h"
+#include "sub_character.h"
 #pragma opt_common_subs on
 typedef struct { s32 a; s32 pad[7]; } Req;
 typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
-typedef struct { u8 pad[0x20]; f32 x, y, z; } Pl;
 extern volatile u32 D_1137C60;
 extern volatile u32 D_11377B0;
 extern volatile u32 D_11377B8;
 extern volatile u16 D_1137C40;
-extern Pl * volatile D_3FF780;
+extern SubCharacter * volatile D_3FF780;
 extern u8 D_01F2B310[][2];
 extern u8 D_01F2B320[][2];
 extern s8 D_01F2A370[], D_01F2A7D0[], D_01F2A550[], D_01F2A910[], D_01F2A6E0[], D_01F2A9B0[];
@@ -52,7 +52,7 @@ void func_01F28E60(void) {
     s32 n;
     f32 x;
     f32 v;
-    Pl *p;
+    SubCharacter *p;
     u32 f;
     s32 k;
 
@@ -105,8 +105,8 @@ void func_01F28E60(void) {
         func_120670(o, 3, &pos, &rot);
         v = func_1994B0(D_01F2ADF0);
         p = D_3FF780;
-        if (!(p->x <= -59750.0f) && !(p->z <= 21300.0f)) {
-            v *= 1.0f - (59750.0f + p->x) / 4000.0f;
+        if (!(p->pos.x <= -59750.0f) && !(p->pos.z <= 21300.0f)) {
+            v *= 1.0f - (59750.0f + p->pos.x) / 4000.0f;
         }
         func_19A1B0(0x3E80, 0.4f * v);
     }

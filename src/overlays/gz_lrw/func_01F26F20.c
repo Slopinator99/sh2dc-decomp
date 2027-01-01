@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -16,7 +17,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #pragma opt_common_subs off
 
 typedef union { __int128 q; f32 f[4]; } V;
-typedef struct { u8 pad[0x30]; f32 a; f32 b; } Obj;
 extern volatile u32 D_11377D4;
 extern volatile u32 D_11377D8;
 extern volatile u32 D_11377DC;
@@ -28,20 +28,20 @@ extern u8 D_01F29670[][4];
 extern s32 D_01F298A0, D_01F298D0;
 s32 func_1B8E10(void);
 void func_21F810();
-Obj *func_1D8F40();
-void func_105E30(Obj *, s32);
+SubCharacter *func_1D8F40();
+void func_105E30(SubCharacter *, s32);
 void func_17C2B0(s32);
-Obj *func_11ED60(s32, s32);
+SubCharacter *func_11ED60(s32, s32);
 f32 func_1751B0(f32);
-void func_120610(Obj *, s32, V *, V *);
-void func_120670(Obj *, s32, V *, V *);
+void func_120610(SubCharacter *, s32, V *, V *);
+void func_120670(SubCharacter *, s32, V *, V *);
 
 void func_01F26F20(void) {
     V q60;
     V q70;
     s32 n;
     u32 f;
-    Obj *o;
+    SubCharacter *o;
     V *p;
     s32 a, c, b, d;
 
@@ -81,10 +81,10 @@ void func_01F26F20(void) {
         { s32 x = (((D_11377D8 >> 2) & 1) ? 2 : 0); s32 y = ((D_11377D8 >> 1) & 1); s32 u; asm { beq y, zero, @zc; addiu u, zero, 1; b @ec; @zc: paddub u, zero, zero; @ec: } c = u + x; }
         { s32 x = (((D_11377D8 >> 4) & 1) ? 2 : 0); s32 y = ((D_11377D8 >> 3) & 1); s32 u; asm { beq y, zero, @zd; addiu u, zero, 1; b @ed; @zd: paddub u, zero, zero; @ed: } d = u + x; }
         o = func_11ED60(0x521, 0);
-        o->a = func_1751B0(o->a + 3.1415927f * a / 2.0f);
-        o->b = func_1751B0(o->b + 3.1415927f * b / 2.0f);
+        o->rot.x = func_1751B0(o->rot.x + 3.1415927f * a / 2.0f);
+        o->rot.y = func_1751B0(o->rot.y + 3.1415927f * b / 2.0f);
         o = func_11ED60(0x522, 0);
-        o->b = func_1751B0(o->b + 3.1415927f * (b + d) / 2.0f);
+        o->rot.y = func_1751B0(o->rot.y + 3.1415927f * (b + d) / 2.0f);
         func_120610(o, 1, &q60, &q70);
         q70.f[0] = q70.f[0] + func_1751B0(3.1415927f * (a - c) / 2.0f);
         func_120670(o, 1, &q60, &q70);

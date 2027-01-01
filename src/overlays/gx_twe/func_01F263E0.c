@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -19,8 +20,7 @@ extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); D_1137718 = 0
-typedef struct { s32 x0; u32 x4; } Obj;
-Obj *func_11ED60();
+SubCharacter *func_11ED60();
 void func_11FEC0();
 void func_120EC0();
 void func_120FB0(s32, s32 *, f32);
@@ -39,7 +39,7 @@ extern f32 D_01F2C5C0;
 
 s32 func_01F263E0(void) {
     s32 temp_v1;
-    Obj *o;
+    SubCharacter *o;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {
@@ -49,7 +49,7 @@ s32 func_01F263E0(void) {
         func_11FEC0(PL, 1);
         o = func_11ED60(0x200, 4);
         if (o != NULL) {
-            o->x4 &= ~0x10;
+            o->status &= ~0x10;
         }
         ST(0x18);
         asm { nop }
@@ -61,7 +61,7 @@ s32 func_01F263E0(void) {
     case 0xD:
         o = func_11ED60(0x200, 4);
         if (o != NULL) {
-            o->x4 &= ~0x10;
+            o->status &= ~0x10;
         }
         func_2219D0(0x103);
         func_2219D0(0x403);

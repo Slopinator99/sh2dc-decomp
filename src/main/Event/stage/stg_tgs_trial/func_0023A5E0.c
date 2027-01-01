@@ -1,10 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 /* EvProgFishKey (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-typedef struct {
-    int x0;
-    unsigned int flags; /* 0x4 */
-} Chara;
 int func_0011FEC0();
 int func_001D9AD0();
 int func_0021F810();
@@ -13,7 +10,7 @@ int func_001BD0F0();
 int func_001B5C10();
 int func_002219D0();
 int func_0019CED0();
-extern Chara *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern int D_01137718;
 extern int D_01137720;
 extern char D_0037E8A0[];
@@ -22,7 +19,7 @@ extern char D_0037E870[];
 int func_0023A5E0(void) {
     switch (D_01137720) {
     case 0:
-        D_003FF780->flags &= ~0x10;
+        D_003FF780->status &= ~0x10;
         func_0011FEC0(D_003FF780, 1);
         func_001D9AD0(0);
         func_0021F810(D_0037E8A0, 0);
@@ -45,7 +42,7 @@ int func_0023A5E0(void) {
         func_002219D0(0x103);
         func_002219D0(0x41D);
         func_002219D0(0x41E);
-        D_003FF780->flags |= 0x10;
+        D_003FF780->status |= 0x10;
         func_001D9AD0(1);
         func_0011FEC0(D_003FF780, 0);
         func_0019CED0(1);

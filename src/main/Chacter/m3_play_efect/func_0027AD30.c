@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 typedef struct { f32 vol; s8 fr; s8 p[3]; } Si; typedef struct { Si s[4]; } Si4 __attribute__((aligned(16)));
 typedef struct { s32 p[2]; u32 x8; } Mt;
-typedef struct { u8 p0[0x20]; f32 x20[4]; u8 p1[0x100]; u16 x130; u8 p2[0x8E]; Mt *x1C0; } Pl;
 typedef struct { u16 x0, x2; s16 x4; } An;
-extern Pl *D_003FF780; extern Si4 D_003A6960; extern u8 D_003FF7F0, D_003FFCAC, D_003FFCB2, D_003FFCB7, D_003FFCB9, D_003FFCBC, D_003FFC0C[]; extern s8 D_003FFCB6; extern s32 D_003FF808, D_003FFA00, D_003FF9C0, D_003FF8B4; extern Mt *D_003FFA30, *D_003FF9F0; extern u16 D_003FFCAE; extern f32 D_003FFC14, D_003FFC90;
-An *func_00120DE0(Pl *, s32); s32 func_00120B10(Pl *, s32); void func_0027A0B0(Pl *, u16, f32, s32); void func_00198FA0(s32, f32, f32 *, s32); void func_002872C0(s32); s32 func_00175770(void); f32 func_001757A0(void);
+extern SubCharacter *D_003FF780; extern Si4 D_003A6960; extern u8 D_003FF7F0, D_003FFCAC, D_003FFCB2, D_003FFCB7, D_003FFCB9, D_003FFCBC, D_003FFC0C[]; extern s8 D_003FFCB6; extern s32 D_003FF808, D_003FFA00, D_003FF9C0, D_003FF8B4; extern Mt *D_003FFA30, *D_003FF9F0; extern u16 D_003FFCAE; extern f32 D_003FFC14, D_003FFC90;
+An *func_00120DE0(SubCharacter *, s32); s32 func_00120B10(SubCharacter *, s32); void func_0027A0B0(SubCharacter *, u16, f32, s32); void func_00198FA0(s32, f32, f32 *, s32); void func_002872C0(s32); s32 func_00175770(void); f32 func_001757A0(void);
 #define FR(a, b) si.s[0].fr = a; si.s[1].fr = b
 static inline s32 ne(f32 a, f32 b) { return a != b; }
 static inline s32 le(f32 a, f32 b) { return a <= b; }
@@ -57,16 +57,16 @@ void func_0027AD30(void) {
         break;
     case 0x1D: if (D_003FF808 == 0) se = 0x2B0D; break;
     case 0x11:
-        mat = D_003FF780->x1C0->x8;
+        mat = ((Mt *)D_003FF780->eye.hobj.wall.pd)->x8;
         switch (mat) { case 0: case 5: case 12: se = 0x2B1A; break; case 9: case 11: se = 0x2B1C; break; case 7: se = 0x2B1B; break; case 1: case 2: case 3: case 4: case 6: case 8: case 10: default: se = 0x2B1A; break; }
         break;
     case 2: if (D_003FFCAC == 7) se = 0x2B11; break;
     case 3: se = 0x2B09; break;
     case 0x19:
-        if (D_003FFCB7 != 0) { se = 0x2B10; switch (D_003FF780->x130) { case V2001(0x33, 0x2D): se2 = 0x3EF8; break; case V2001(0x37, 0x31): se2 = 0x3EFA; break; } }
+        if (D_003FFCB7 != 0) { se = 0x2B10; switch (D_003FF780->battle.id) { case V2001(0x33, 0x2D): se2 = 0x3EF8; break; case V2001(0x37, 0x31): se2 = 0x3EFA; break; } }
         else {
             switch (func_00175770() % 3) { case 0: se = 0x2B0C; break; case 1: se = 0x2B0D; break; case 2: se = 0x2B0E; break; }
-            switch (D_003FF780->x130) {
+            switch (D_003FF780->battle.id) {
             case V2001(0x2C, 0x26): case V2001(0x2D, 0x27): case V2001(0x2E, 0x28): case V2001(0x2F, 0x29): case V2001(0x30, 0x2A): case V2001(0x31, 0x2B): case V2001(0x43, 0x3D): se2 = 0x2B3D; break;
             case V2001(0x32, 0x2C): se2 = 0x3EF9; break;
             case V2001(0x38, 0x32): se2 = 0x3EFB; break;
@@ -126,7 +126,7 @@ void func_0027AD30(void) {
         if (D_003FFCB6 == -1) {
             if (D_003FFC14) {
                 D_003FFC14 -= 0.07f;
-                { f32 *q = D_003FF780->x20; func_00198FA0(0x2B24, D_003FFC14, q, 0); }; { f32 *q = D_003FF780->x20; func_00198FA0(0x2B25, D_003FFC14, q, 0); };
+                { f32 *q = (f32 *)(ShVec4 *)&D_003FF780->pos; func_00198FA0(0x2B24, D_003FFC14, q, 0); }; { f32 *q = (f32 *)(ShVec4 *)&D_003FF780->pos; func_00198FA0(0x2B25, D_003FFC14, q, 0); };
                 if (D_003FFC14 <= 0.0f) D_003FFC14 = 0.0f;
             } else { func_002872C0(0x2B24); func_002872C0(0x2B25); }
         }
@@ -134,6 +134,6 @@ void func_0027AD30(void) {
     }
     if (D_003FFCAC == 4) {
         if (D_003FFCB6 == -1 || D_003FFCAE == 0) { func_002872C0(0x2B27); D_003FFC14 = 0.0f; }
-        else { f32 v; s32 b; b = ge(D_003FFC90, 10.0f); if (b) v = 0.5f; else v = 0.1f * (0.5f * D_003FFC90); { f32 *q = D_003FF780->x20; func_00198FA0(0x2B27, v, q, 0); }; }
+        else { f32 v; s32 b; b = ge(D_003FFC90, 10.0f); if (b) v = 0.5f; else v = 0.1f * (0.5f * D_003FFC90); { f32 *q = (f32 *)(ShVec4 *)&D_003FF780->pos; func_00198FA0(0x2B27, v, q, 0); }; }
     }
 }

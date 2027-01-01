@@ -1,19 +1,15 @@
 /* shCharacterSetPlayerLow (src/Chacter/m3_play.c, beta debug symbols, align) */
-typedef struct W {
-    char pad[0x164];
-    float a;
-    float b;
-} W;
 
-extern volatile W *D_003FF780;
+#include "sub_character.h"
+extern volatile SubCharacter *D_003FF780;
 extern volatile float D_003FFC80;
 extern volatile float D_003FFC84;
 void PlayerFunction();
 void shCharacterSetFunction();
 
-void shCharacterSetPlayerLow(W *a0) {
+void shCharacterSetPlayerLow(SubCharacter *a0) {
     shCharacterSetFunction(a0, PlayerFunction);
     D_003FF780 = a0;
-    D_003FF780->a = D_003FFC80;
-    D_003FF780->b = D_003FFC84;
+    D_003FF780->battle.hp = D_003FFC80;
+    D_003FF780->battle.hp_max = D_003FFC84;
 }

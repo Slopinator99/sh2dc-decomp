@@ -1,13 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct Sc { s8 p0[0x10]; s16 kind; s8 p12[0x1CA]; struct Sc *next; } Sc;
-Sc *func_001D1790(void); void func_001D16A0(Sc *, s32, s32);
+SubCharacter *func_001D1790(void); void func_001D16A0(SubCharacter *, s32, s32);
 void func_001D8A60(void) {
-    Sc *next;
-    Sc *scp;
+    SubCharacter *next;
+    SubCharacter *scp;
     for (scp = func_001D1790(); scp != 0; scp = next) {
         next = scp->next;
         switch (scp->kind) {

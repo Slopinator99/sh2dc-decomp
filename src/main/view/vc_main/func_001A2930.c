@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -7,8 +8,8 @@ typedef struct { f32 x, y, z, w; } V4;
 typedef struct { u8 p0[0x38]; f32 max_y, min_y; u8 p1[0x10]; s32 type; u8 p2[0x18]; s32 x6C; f32 x70; s32 x74; f32 x78; } Rd;
 typedef struct { Rd *rd; u8 p[0xEC]; } Near;
 typedef struct { u8 p0[0x60]; V4 cam; u8 p1[0x34]; f32 xA4; u8 p2[0xF8]; V4 chara; f32 x1B0, x1B4; u8 p3[0x48]; V4 cir; u8 p4[0xA820]; Near near; } W;
-typedef struct { u8 p0[0x24]; s32 x24; } Room; typedef struct { u8 p0[0x20]; f32 x20; } Pl;
-extern Room *D_011377A0; extern Pl *D_003FF780; extern u16 D_010F6DD8; extern f32 D_0120D8EC; extern u8 D_012361E0;
+typedef struct { u8 p0[0x24]; s32 x24; } Room; 
+extern Room *D_011377A0; extern SubCharacter *D_003FF780; extern u16 D_010F6DD8; extern f32 D_0120D8EC; extern u8 D_012361E0;
 f32 func_001AF060(Near *, V4 *, V4 *); f32 func_001AF240(Near *, V4 *, V4 *); s32 func_001BAAB0(s32);
 #ifdef VERSION_2001
 #define DA 0x1A0
@@ -71,7 +72,7 @@ void func_001A2930(V4 *tgt, W *w) {
     case 0: {
         ofs = 0.0f;
         ofs = fmax1(ofs, (dist - 150.0f) / 4.0f);
-        if (D_011377A0->x24 == 1 && D_003FF780->x20 >= -20000.0f) {
+        if (D_011377A0->x24 == 1 && D_003FF780->pos.x >= -20000.0f) {
             cy = w->x1B4;
             max_y = -750.0f + (ofs + cy); min_y = -750.0f + (-ofs + cy);
         } else {

@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -41,7 +42,6 @@ void func_1B6970();
 s32 func_1C6B10();
 void func_198A60(s32, f32, s32);
 extern volatile u32 D_11377D0;
-typedef struct { s32 x0; u32 x4; } Obj;
 extern volatile u32 D_11377B0;
 extern volatile f32 D_1144FA8;
 extern volatile f32 D_1144FB0;
@@ -50,7 +50,7 @@ extern s32 D_01F26A14, D_01F26A44;
 extern s32 D_01F26A10, D_01F26A40;
 void func_1D9AD0();
 void func_11FEC0();
-Obj *func_11ED60();
+SubCharacter *func_11ED60();
 s32 func_1BACC0();
 void func_1BD0F0();
 s32 func_1B5C10();
@@ -71,7 +71,7 @@ s32 func_01F25AC0(void) {
         func_1D9AD0(0);
         func_11FEC0(PL, 1);
         D_01F26A44 = D_01F26A14 = D_01F26B80;
-        func_11ED60(0x727, 0)->x4 &= ~0x10;
+        func_11ED60(0x727, 0)->status &= ~0x10;
         ST(0x16);
     case 0x16:
         func_1BACC0(SEL);
@@ -96,7 +96,7 @@ s32 func_01F25AC0(void) {
         }
         break;
     case 0xD:
-        func_11ED60(0x727, 0)->x4 |= 0x10;
+        func_11ED60(0x727, 0)->status |= 0x10;
         func_2219D0(0x103);
         func_2219D0(0x106);
         func_2219D0(0x405);

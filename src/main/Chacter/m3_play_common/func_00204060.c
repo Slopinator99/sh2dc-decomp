@@ -1,14 +1,15 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C6860 */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x10]; s16 id; s8 p12[0x22]; f32 roty; s8 p38[8]; f32 v40[3]; s8 p4C[0x60]; f32 spd, f0, fB4, b8; s8 pBC[0x84]; s32 x140; } Sc; typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
+typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
 extern u8 D_003FFCAC, D_003FFCA7, D_003FFCB2, D_003FFCB3, D_003FFCB4, D_003FFCB5, D_003FFCB9, D_003FFCBD, D_003FF7F0, D_003FF7F1, D_003FF7F8, D_003FFAB2, D_003FFC1B, D_003FFC51, D_003FFC53, D_003FFC55, D_003FFC56, D_01236268; extern s8 D_003FFCB6; extern u16 D_003FFCAE, D_003FFCB0, D_003FFCC2;
-extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, D_003FF810, D_003FF8C0, D_003FF900, D_003FFC64; extern f32 D_011C18B0, D_003FFC90; extern Sc *D_003FF780;
-void func_001075C0(s32 *, s32); void func_001075E0(s32 *, s32); Ai *func_00120DE0(Sc *, s32); u16 func_00120B10(Sc *, s32); void func_00201B40(Sc *); s32 func_00113790(u8); void func_00201D80(Sc *, s32); void func_00120970(Sc *, s32); void func_001208D0(Sc *, s32); s32 func_00124EB0(u16, u16); void func_00112E60(Sc **, s32); void func_001B7B70(s32, s32); void func_00124E60(Sc *, u8, u16);
-void func_00204060(Sc *p) {
+extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, D_003FF810, D_003FF8C0, D_003FF900, D_003FFC64; extern f32 D_011C18B0, D_003FFC90; extern SubCharacter *D_003FF780;
+void func_001075C0(s32 *, s32); void func_001075E0(s32 *, s32); Ai *func_00120DE0(SubCharacter *, s32); u16 func_00120B10(SubCharacter *, s32); void func_00201B40(SubCharacter *); s32 func_00113790(u8); void func_00201D80(SubCharacter *, s32); void func_00120970(SubCharacter *, s32); void func_001208D0(SubCharacter *, s32); s32 func_00124EB0(u16, u16); void func_00112E60(SubCharacter **, s32); void func_001B7B70(s32, s32); void func_00124E60(SubCharacter *, u8, u16);
+void func_00204060(SubCharacter *p) {
     Ai *a_info;
     s16 frame;
     s32 check;
@@ -20,18 +21,18 @@ void func_00204060(Sc *p) {
     case 3:
         if (!(D_003FF810 & 1) && (check = frame) >= 4 && check <= 14) {
             if (D_01236268 == 0) {
-                p->b8 = 0.0f;
+                p->spd_roty = 0.0f;
             }
-            p->f0 = p->spd = 25.0 * D_011C18B0;
+            p->spd_org = p->spd = 25.0 * D_011C18B0;
         }
         break;
     case 5:
         if (a_info->name == 0x15F || a_info->name == 0x161) {
         if (!(D_003FF810 & 1) && frame >= 2 && frame <= 8) {
             if (D_01236268 == 0) {
-                p->b8 = 0.0f;
+                p->spd_roty = 0.0f;
             }
-            p->f0 = p->spd = 20.0 * D_011C18B0;
+            p->spd_org = p->spd = 20.0 * D_011C18B0;
         }
         }
         break;
@@ -40,9 +41,9 @@ void func_00204060(Sc *p) {
         if (a_info->name == 0x52D1 || a_info->name == 0x52D3) {
         if (!(D_003FF810 & 1) && frame >= 2 && frame <= 8) {
             if (D_01236268 == 0) {
-                p->b8 = 0.0f;
+                p->spd_roty = 0.0f;
             }
-            p->f0 = p->spd = 25.0 * D_011C18B0;
+            p->spd_org = p->spd = 25.0 * D_011C18B0;
         }
         }
         break;

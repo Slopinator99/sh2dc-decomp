@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef struct { s8 p0[0x20]; f32 x20; f32 x24; f32 x28; s8 p2C[8]; f32 x34; } Obj;
 typedef struct { f32 x0[4]; f32 x10[4]; f32 x20[4]; f32 x30[4]; f32 x40; f32 x44; f32 x48; f32 x4C; s8 p50[0x10]; } Light;
 typedef struct { s32 x0; s8 p4[0x5C]; } LightHead;
 typedef struct { f32 x; f32 y; f32 z; s8 pC[0x14]; } CharaPos;
@@ -15,7 +15,7 @@ extern s16 D_01144530;
 extern s16 D_01144538;
 extern s16 D_01144540;
 extern u8 *D_01144548;
-extern Obj *D_01144550[];
+extern SubCharacter *D_01144550[];
 extern s8 D_011448D0[];
 extern LightHead D_01144960[];
 extern f32 D_01144C30;
@@ -153,10 +153,10 @@ void func_001BD0F0(Demo *demo) {
         }
     }
     for (i = 0; i < D_01144520; i++) {
-        D_01144550[i]->x20 = D_01144EB0[i].x;
-        D_01144550[i]->x24 = D_01144EB0[i].y;
-        D_01144550[i]->x28 = D_01144EB0[i].z;
-        D_01144550[i]->x34 = 3.1415927f;
+        D_01144550[i]->pos.x = D_01144EB0[i].x;
+        D_01144550[i]->pos.y = D_01144EB0[i].y;
+        D_01144550[i]->pos.z = D_01144EB0[i].z;
+        D_01144550[i]->rot.y = 3.1415927f;
     }
     D_01144C30 = D_01144FB0;
 }

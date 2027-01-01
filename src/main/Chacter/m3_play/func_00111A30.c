@@ -2,6 +2,7 @@
 /* shGetJamesLightPos_Calc_Chest (src/Chacter/m3_play.c, beta debug symbols, exact) */
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 typedef signed char s8; typedef int s32; typedef float f32;
 typedef struct {
     f32 x;
@@ -17,19 +18,9 @@ typedef struct Part {
     s8 p4[0xC];
     Mtx x10;
 } Part;
-typedef struct {
-    s8 p0[4];
-    s32 x4;
-    s8 p8[0x18];
-    f32 x20[4];
-    f32 x30[4];
-    s8 p40[0x20];
-    Mtx x60;
-    Part *xA0;
-} Chara;
 
 extern Vec D_002D1E60;
-extern Chara *D_003FF780;
+extern SubCharacter *D_003FF780;
 typedef struct {
     f32 x18;
     s32 x1C;
@@ -50,7 +41,7 @@ s32 PlayerSearchVIewButtonCheck(void);
 f32 PlayerGetNeckAngleX(void);
 f32 PlayerGetNeckAngleY(void);
 void close_to_angle_target(f32 *, f32, f32, f32, f32);
-Chara *shCharacterGetSubCharacter(s32, s32);
+SubCharacter *shCharacterGetSubCharacter(s32, s32);
 f32 shCosF(f32);
 f32 shGetDT(void);
 void shRotMatrixX(void *, void *, f32);
@@ -65,7 +56,7 @@ void shGetJamesLightPos_Calc_Chest(void) {
     Mtx chest;
     f32 pos[4] __attribute__((aligned(16)));
     f32 target[4] __attribute__((aligned(16)));
-    Chara *chara;
+    SubCharacter *chara;
     Part *part;
     s32 i;
     f32 hi;
@@ -75,7 +66,7 @@ void shGetJamesLightPos_Calc_Chest(void) {
 #endif
 
     chara = D_003FF780;
-    if (chara->x4 & 0x2000) {
+    if (chara->status & 0x2000) {
         chara = shCharacterGetSubCharacter(0x103, -1);
         if (chara == 0) {
             chara = shCharacterGetSubCharacter(0x102, -1);
@@ -87,8 +78,8 @@ void shGetJamesLightPos_Calc_Chest(void) {
     if (chara == 0) {
         return;
     }
-    part = chara->xA0;
-    world = chara->x60;
+    part = (Part *)chara->sk_top;
+    world = (*(Mtx *)(ShMtx4 *)&chara->mat);
     for (i = 0; i < 3; i++) {
         part = part->x0;
     }
@@ -160,21 +151,21 @@ void shGetJamesLightPos_Calc_Chest(void) {
         D_003FF850[2] -= D_003FF840[2];
         func_002BDC48(D_003FF850, D_003FF850);
         GetPlayerPartsWorldMatrix(parts, 8);
-        if (D_003FF780->x4 & 0x2000) {
-            px = chara->x20[0];
-            pz = chara->x20[2];
+        if (D_003FF780->status & 0x2000) {
+            px = chara->pos.x;
+            pz = chara->pos.z;
             vuCopy(dir, D_003FF850);
         } else {
             px = D_003FFA50[0];
             pz = D_003FFA50[2];
-            dir[0] = shSinF(chara->x30[1]);
-            dir[2] = shCosF(chara->x30[1]);
+            dir[0] = shSinF(chara->rot.y);
+            dir[2] = shCosF(chara->rot.y);
             dir[1] = D_003FF850[1];
             dir[3] = 0.0f;
             vuNormalize(dir, dir);
         }
-        D_003FF818.x20[0] = px + 149.99998f * shSinF(3.1415927f + chara->x30[1]);
-        D_003FF818.x20[2] = pz + 149.99998f * shCosF(3.1415927f + chara->x30[1]);
+        D_003FF818.x20[0] = px + 149.99998f * shSinF(3.1415927f + chara->rot.y);
+        D_003FF818.x20[2] = pz + 149.99998f * shCosF(3.1415927f + chara->rot.y);
         D_003FF818.x20[1] = 50.0 + parts[3][1];
         D_003FF818.x20[3] = 1.0f;
         if (D_003FFCB6 == -1) {

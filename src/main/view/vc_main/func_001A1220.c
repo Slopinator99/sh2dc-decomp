@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32;
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x1D0]; f32 spd; s32 p1D4; f32 acc; } W; typedef struct { f32 a, b, max; } C;
-typedef struct { s32 p0; u32 flag; } P; typedef struct { s32 p[9]; s32 stage; } G;
-extern G *D_011377A0; extern P *D_003FF780;
+typedef struct { s32 p[9]; s32 stage; } G;
+extern G *D_011377A0; extern SubCharacter *D_003FF780;
 s32 func_001BAAB0(s32); f32 func_00206960(void);
 static inline f32 fabs1(register f32 x) { asm { abs.s x, x } return x; }
 static inline f32 clp(register f32 v, register f32 lo, register f32 hi) {
@@ -24,7 +25,7 @@ f32 func_001A1220(W *w, C *c) {
     f32 m;
     m = 500.0f + w->spd + fabs1(8.0f * w->acc);
     if (func_001BAAB0(0) || D_011377A0->stage == 5) {
-        if (!(D_003FF780->flag & 0x20000)) {
+        if (!(D_003FF780->status & 0x20000)) {
             stg = 1980.0f;
         } else {
             stg = 2244.0f;

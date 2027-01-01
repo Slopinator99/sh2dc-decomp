@@ -2,15 +2,14 @@
 /* DramaDemoInit (src/Event/demoview.c, beta debug symbols, gap) */
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef struct { s32 x0; u32 x4; s32 x8; s32 xC; s16 x10; } Chr;
 typedef struct { s8 name[0x20]; s16 x20; s16 x22; s32 x24; } DemoChr;
-typedef struct { s8 p0[0x20]; f32 x20[4]; } Player;
 typedef struct { s32 x0; s8 *x4; void *x8; } Demo;
-extern Player *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern DemoChr D_002E3860[];
 extern s8 D_003C3C50[];
-extern Chr *D_011444D8;
+extern SubCharacter *D_011444D8;
 extern s32 D_01144500;
 extern s16 D_01144508;
 extern s16 D_01144510;
@@ -21,7 +20,7 @@ extern s16 D_01144530;
 extern s16 D_01144538;
 extern s16 D_01144540;
 extern s8 *D_01144548;
-extern Chr *D_01144550[];
+extern SubCharacter *D_01144550[];
 extern s8 D_01144570[0x360];
 extern s8 D_011448D0[0x360];
 extern s8 D_01144C30[0x360];
@@ -29,8 +28,8 @@ extern s32 D_01144F98;
 extern f32 D_01144FA8;
 extern s32 D_01144FB0;
 extern s32 D_01144FB8;
-Chr *shCharacterGetSubCharacter(u16, s16);
-Chr *CharaWorkCreate(s16, s16, f32 *, f32 *, s32);
+SubCharacter *shCharacterGetSubCharacter(u16, s16);
+SubCharacter *CharaWorkCreate(s16, s16, f32 *, f32 *, s32);
 void shQzero(void *, s32);
 s16 DdsReadShort(void);
 void DramaDemoAnimationStart(void *);
@@ -42,7 +41,7 @@ void func_002984B8(void *, void *, u32);
 s32 func_0029B438(s8 *, s8 *);
 void func_0029B7D0(s8 *, s8 *, s32);
 void func_0029B988(s8 *, s8 *, s32);
-void func_00279C90(Chr *);
+void func_00279C90(SubCharacter *);
 
 static inline void copyName(s8 *a_, s8 *b_, s32 c_) {
     s8 *a = a_;
@@ -59,9 +58,9 @@ s32 DramaDemoInit(Demo *demo) {
     s32 j;
     u8 c;
 
-    pos[0] = D_003FF780->x20[0];
-    pos[1] = D_003FF780->x20[1];
-    pos[2] = D_003FF780->x20[2];
+    pos[0] = D_003FF780->pos.x;
+    pos[1] = D_003FF780->pos.y;
+    pos[2] = D_003FF780->pos.z;
     pos[3] = 1.0f;
     vuUnitW(rot);
     D_01144548 = demo->x4;
@@ -83,7 +82,7 @@ s32 DramaDemoInit(Demo *demo) {
                 if (D_01144550[i] == 0) {
                     D_01144550[i] = CharaWorkCreate(D_002E3860[j].x20, D_002E3860[j].x22, pos, rot, 0);
                 }
-                D_01144550[i]->x4 |= 0x10;
+                D_01144550[i]->status |= 0x10;
                 break;
             }
         }
@@ -121,7 +120,7 @@ s32 DramaDemoInit(Demo *demo) {
     }
     if (D_01144FB8 & 1) {
         for (i = 0; i < D_01144520; i++) {
-            if (D_01144550[i]->x10 == 0x100 || D_01144550[i]->x10 == 0x101 || D_01144550[i]->x10 == 0x102 || D_01144550[i]->x10 == 0x103) {
+            if (D_01144550[i]->kind == 0x100 || D_01144550[i]->kind == 0x101 || D_01144550[i]->kind == 0x102 || D_01144550[i]->kind == 0x103) {
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
                 func_00279C90(D_01144550[i]);
 #else

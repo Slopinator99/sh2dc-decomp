@@ -1,18 +1,15 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 /* MariaUpdateStatusInitial (src/Chacter/m3_maria_sub.c, beta debug symbols) */
-typedef struct {
-    char pad00[0x20];
-    float pos[4];           /* 0x20 */
-} Obj;
-int func_00125F80(Obj *o);
-Obj *func_00126850(Obj *o, int a);
-extern Obj *D_011C1900;
-extern Obj *D_003FF780;
+int func_00125F80(SubCharacter *o);
+SubCharacter *func_00126850(SubCharacter *o, int a);
+extern SubCharacter *D_011C1900;
+extern SubCharacter *D_003FF780;
 extern unsigned char D_011C1C92;
 extern unsigned char D_011C1C91;
 extern unsigned char D_003FFCA4;
-extern Obj *D_011C1C50;
+extern SubCharacter *D_011C1C50;
 extern float D_011C1C58;
 extern unsigned char D_011C1A3A;
 extern int D_011C1C84;
@@ -21,7 +18,7 @@ extern int D_011C1D88;
 extern float D_011C1C6C;
 extern float D_011C1D80;
 
-void func_0020D6C0(Obj *o) {
+void func_0020D6C0(SubCharacter *o) {
     register float *b;
     register float *a;
     register float d;
@@ -29,8 +26,8 @@ void func_0020D6C0(Obj *o) {
     D_011C1C92 = func_00125F80(D_011C1900);
     D_011C1C91 = D_003FFCA4;
     D_011C1C50 = func_00126850(D_011C1900, 0);
-    a = D_003FF780->pos;
-    b = o->pos;
+    a = &D_003FF780->pos.x;
+    b = &o->pos.x;
     asm {
         ASM_NOREORDER
         lwc1 d, 0(a)

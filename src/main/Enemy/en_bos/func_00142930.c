@@ -2,19 +2,19 @@
 /* enBOSCtrlGenerate (src/Enemy/en_bos.c, beta debug symbols, align) */
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef struct { s8 p0[0x20]; f32 x20[4]; f32 x30; f32 x34; } Chr;
 typedef struct { s8 x0; s8 x1; s8 x2; } Insect;
-typedef struct { s8 p0[2]; s8 x2; s8 x3; s8 p4[5]; s8 x9; s8 pA[6]; s32 x10; s8 p14[0xC]; Chr *x20; f32 x24; s8 p28[0xA8]; Insect *xD0; s8 pD4[0x10]; f32 xE4; s32 xE8; s32 xEC; } Boss;
+typedef struct { s8 p0[2]; s8 x2; s8 x3; s8 p4[5]; s8 x9; s8 pA[6]; s32 x10; s8 p14[0xC]; SubCharacter *x20; f32 x24; s8 p28[0xA8]; Insect *xD0; s8 pD4[0x10]; f32 xE4; s32 xE8; s32 xEC; } Boss;
 s32 enBOSCheckDamage(Boss *);
 s32 enBOSCheckPlayerLastBullet(Boss *);
 void func_00143BA0(Boss *, s32);
 void func_001437C0(Boss *);
 void enKillAllInsect(Boss *);
 Insect *func_001445C0(s32);
-Chr *enINSGetSubCharacter(Insect *);
+SubCharacter *enINSGetSubCharacter(Insect *);
 f32 enGetPlayerDirection(Boss *);
-void func_00144620(Insect *, Chr *);
+void func_00144620(Insect *, SubCharacter *);
 void enAttackStart(Boss *);
 void enAttackCheck(Boss *, s32);
 void enAttackCheckHug(Boss *, s32);
@@ -39,7 +39,7 @@ static double tu_context(double a, double b) { return a + b; }
 void enBOSCtrlGenerate(Boss *p) {
     s32 i;
     f32 ang;
-    Chr *c;
+    SubCharacter *c;
     VuVec v;
     Insect *ins;
     VuVec w;
@@ -63,10 +63,10 @@ void enBOSCtrlGenerate(Boss *p) {
             return;
         }
         c = enINSGetSubCharacter(ins);
-        vuCopy(c->x20, p->x20->x20);
-        vuZero(&c->x30);
+        vuCopy((f32 *)(ShVec4 *)&c->pos, (f32 *)(ShVec4 *)&p->x20->pos);
+        vuZero(&c->rot.x);
         ang = enGetPlayerDirection(p);
-        c->x34 = ang;
+        c->rot.y = ang;
         func_00144620(ins, c);
         p->xD0 = ins;
         for (i = 0; i < 0x20; i++) {
@@ -74,8 +74,8 @@ void enBOSCtrlGenerate(Boss *p) {
                 break;
             }
             c = enINSGetSubCharacter(ins);
-            vuCopy(c->x20, p->x20->x20);
-            c->x34 = ang;
+            vuCopy((f32 *)(ShVec4 *)&c->pos, (f32 *)(ShVec4 *)&p->x20->pos);
+            c->rot.y = ang;
             func_00144620(ins, c);
         }
         ins = p->xD0;
@@ -120,7 +120,7 @@ void enBOSCtrlGenerate(Boss *p) {
     if (enCheckPlayerHitEyes(p, v) >= 0.0f) {
         vuSub(v, func_00145A10(p), w);
     }
-    ang = shAngleRegulate(calcDirection(v, p->x20->x20) - p->x24);
+    ang = shAngleRegulate(calcDirection(v, (f32 *)(ShVec4 *)&p->x20->pos) - p->x24);
     p->xE4 = 0.006f * ang;
     if (ins->x0 == 0) {
         p->x2 = 0;

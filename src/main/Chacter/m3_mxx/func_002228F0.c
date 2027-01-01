@@ -1,16 +1,13 @@
 /* CFLAGS: -O2,p */
 /* HumanMXXFunction (src/Chacter/m3_mxx.c, beta debug symbols, exact) */
-typedef struct {
-    char pad0[0x14];
-    int step; /* 0x14 */
-} MXX;
+#include "sub_character.h"
 extern char D_003C877C[];
-short shCharacterGetModelID(MXX *m);
-void HumanMXXInit(MXX *m);
-int shCharacterGetAnimeAdrForDrama(MXX *m, int n);
-void shCharacterAnimeSet(MXX *, int, int, void *, int);
+short shCharacterGetModelID(SubCharacter *m);
+void HumanMXXInit(SubCharacter *m);
+int shCharacterGetAnimeAdrForDrama(SubCharacter *m, int n);
+void shCharacterAnimeSet(SubCharacter *, int, int, void *, int);
 
-void HumanMXXFunction(MXX *m) {
+void HumanMXXFunction(SubCharacter *m) {
     switch (m->step) {
     case 0:
         if (shCharacterGetModelID(m) == 0x10A) {

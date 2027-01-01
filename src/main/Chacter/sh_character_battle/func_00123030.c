@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 p0, h2; s8 p4[8]; f32 fC, f10; s8 p14[0xC]; u8 lo, hi; u16 p22; } Wp; typedef struct { s8 p[0x140]; s32 hit; s8 p144[0xC]; f32 v[4]; } Ch; typedef struct { u16 pw, kind; Ch *o; s32 p8[2]; f32 a[4], b[4], c[4], d[4]; } Hi;
-extern Wp D_003C1360[]; extern s8 D_003FFAA8; u16 func_00120B10(Ch *, s32); void func_00121FD0(f32 *, f32 *); void func_00137CB0(Hi *); void func_002BDE38(f32 *, f32 *);
-void func_00123030(Ch *o, u16 kind) {
+typedef struct { u16 p0, h2; s8 p4[8]; f32 fC, f10; s8 p14[0xC]; u8 lo, hi; u16 p22; } Wp; typedef struct { u16 pw, kind; SubCharacter *o; s32 p8[2]; f32 a[4], b[4], c[4], d[4]; } Hi;
+extern Wp D_003C1360[]; extern s8 D_003FFAA8; u16 func_00120B10(SubCharacter *, s32); void func_00121FD0(f32 *, f32 *); void func_00137CB0(Hi *); void func_002BDE38(f32 *, f32 *);
+void func_00123030(SubCharacter *o, u16 kind) {
     s32 jo;
     f32 p[4];
     f32 d[4];
@@ -29,7 +30,7 @@ void func_00123030(Ch *o, u16 kind) {
     case 16:
     case 17:
     case 18:
-        if (t >= lo && t <= ed && o->hit == 0) {
+        if (t >= lo && t <= ed && o->battle.atk_result == 0) {
             jo = 1;
         } else {
             jo = 0;
@@ -66,19 +67,19 @@ void func_00123030(Ch *o, u16 kind) {
         hi.c[1] = hi.a[1] = p[1] + d[1] * D_003C1360[kind].fC;
         hi.c[2] = hi.a[2] = p[2] + d[2] * D_003C1360[kind].fC;
         hi.a[3] = hi.c[3] = 1.0f;
-        hi.b[0] = o->v[0];
-        hi.b[1] = o->v[1];
-        hi.b[2] = o->v[2];
+        hi.b[0] = o->battle.prev_atk_pos[0];
+        hi.b[1] = o->battle.prev_atk_pos[1];
+        hi.b[2] = o->battle.prev_atk_pos[2];
         hi.b[3] = 1.0f;
         hi.kind = kind + 0x100;
         hi.pw = D_003C1360[kind].h2;
         hi.o = o;
-        if (o->v[3]) {
+        if (o->battle.prev_atk_pos[3]) {
             func_00137CB0(&hi);
         }
     }
-    func_002BDE38(o->v, hi.d);
+    func_002BDE38((f32 *)&o->battle.prev_atk_pos, hi.d);
     if (t > ed) {
-        o->hit = 0;
+        o->battle.atk_result = 0;
     }
 }

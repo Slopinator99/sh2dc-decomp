@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x20]; f32 pos[4]; s8 p30[0xB0]; f32 xE0[4]; } Sc;
-typedef struct { Sc *scp; s8 p4[0x5C]; f32 x60[4]; f32 root[12][4]; s8 p130[6]; u8 x136, x137; s8 p138[0x224]; f32 x35C; s8 p360[0x18]; f32 x378; s8 p37C[0x17]; u8 x393; s8 p394[0xEC]; f32 x480; } Maria;
-extern Maria D_011C1900; extern Sc *D_003FF780; extern s32 D_003FF8B4;
+typedef struct { SubCharacter *scp; s8 p4[0x5C]; f32 x60[4]; f32 root[12][4]; s8 p130[6]; u8 x136, x137; s8 p138[0x224]; f32 x35C; s8 p360[0x18]; f32 x378; s8 p37C[0x17]; u8 x393; s8 p394[0xEC]; f32 x480; } Maria;
+extern Maria D_011C1900; extern SubCharacter *D_003FF780; extern s32 D_003FF8B4;
 s32 func_0020C120(f32 *, f32 *); s32 func_0020C1A0(f32 *, f32 *); s32 func_0020C210(f32 *, f32 *); s32 func_0020C290(f32 *, f32 *);
 static inline f32 dist3(register f32 *b, register f32 *a) {
     register f32 r;
@@ -36,22 +36,22 @@ static inline void cpv(register f32 *s, register f32 *d) {
         ASM_REORDER
     }
 }
-void func_0020C300(Sc *p) {
+void func_0020C300(SubCharacter *p) {
     f32 sp0[4];
     f32 sp1[4];
     f32 ep0[4];
     s32 i;
     s32 r;
 
-    sp0[0] = D_011C1900.scp->pos[0];
-    sp0[2] = D_011C1900.scp->pos[2];
-    sp0[1] = D_011C1900.scp->pos[1] - 150.0f;
-    sp1[0] = D_003FF780->pos[0];
-    sp1[2] = D_003FF780->pos[2];
-    sp1[1] = D_003FF780->pos[1] - 150.0f;
-    ep0[0] = D_003FF780->xE0[0];
-    ep0[2] = D_003FF780->xE0[2];
-    ep0[1] = D_003FF780->xE0[1] - 150.0f;
+    sp0[0] = D_011C1900.scp->pos.x;
+    sp0[2] = D_011C1900.scp->pos.z;
+    sp0[1] = D_011C1900.scp->pos.y - 150.0f;
+    sp1[0] = D_003FF780->pos.x;
+    sp1[2] = D_003FF780->pos.z;
+    sp1[1] = D_003FF780->pos.y - 150.0f;
+    ep0[0] = D_003FF780->b_pos.x;
+    ep0[2] = D_003FF780->b_pos.z;
+    ep0[1] = D_003FF780->b_pos.y - 150.0f;
     sp0[3] = sp1[3] = ep0[3] = 1.0f;
     switch (D_003FF8B4) {
     case 0x29:
@@ -124,9 +124,9 @@ void func_0020C300(Sc *p) {
             D_011C1900.x136 = 1;
             i--;
         }
-        D_011C1900.x35C = dist3(p->pos, D_011C1900.root[i]);
+        D_011C1900.x35C = dist3((f32 *)(ShVec4 *)&p->pos, D_011C1900.root[i]);
         if (D_011C1900.x35C < 150.0f) {
-            cpv(D_011C1900.root[i], D_011C1900.scp->pos);
+            cpv(D_011C1900.root[i], (f32 *)(ShVec4 *)&D_011C1900.scp->pos);
             D_011C1900.x137 = 1;
         }
         cpv(D_011C1900.root[i], D_011C1900.x60);

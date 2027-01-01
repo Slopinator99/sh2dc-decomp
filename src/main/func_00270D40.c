@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 /* Per-stage/room shadow parameters from tables (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
     short room;         /* 0x00 */
@@ -9,12 +10,6 @@ typedef struct {
 typedef struct {
     short v[8];
 } MapIds;
-typedef struct {
-    char pad00[0x20];
-    float pos[4];       /* 0x20 */
-    float x30;
-    float x34;          /* 0x34 */
-} ShModel;
 typedef struct {
     char pad00[0x10];
     float pos[4];       /* 0x10 */
@@ -35,7 +30,7 @@ extern ShadowParam D_003A26A0[];
 extern ShadowParam D_003A26C0[];
 extern ShadowParam D_003A26F0[];
 extern ShadowParam D_003A2740[];
-extern ShModel *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern unsigned int D_01137808;
 int func_001B3E00(void);                    /* EventProgressCheck */
 int func_002841A0(void);                    /* sh2gfw_Check_JmsSpotOnOff */
@@ -46,7 +41,7 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
     MapIds ids;
     Vec4f v;
     unsigned int i;
-    ShModel *m;
+    SubCharacter *m;
 
     ids = *l->ids;
     *out = D_003A2650;
@@ -69,7 +64,7 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
                 break;
             }
         }
-        if (ids.v[1] == 0x35 && D_003FF780->pos[0] < -84320.0f) {
+        if (ids.v[1] == 0x35 && D_003FF780->pos.x < -84320.0f) {
             out->level = 666;
         }
         break;
@@ -154,7 +149,7 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
             out->range = 8000.0f;
             break;
         case 0x96:
-            if (!(D_003FF780->pos[2] <= -222800.0f)) {
+            if (!(D_003FF780->pos.z <= -222800.0f)) {
                 out->level = 999;
             }
             out->range = 8000.0f;
@@ -190,8 +185,8 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
         }
         if (ids.v[1] == 0x11) {
             m = D_003FF780;
-            if (!(m->pos[0] <= -64500.0f) && m->pos[0] < -59800.0f && m->pos[2] < -63500.0f &&
-                !(m->pos[2] <= -64600.0f) && m->x34 < 0.0f) {
+            if (!(m->pos.x <= -64500.0f) && m->pos.x < -59800.0f && m->pos.z < -63500.0f &&
+                !(m->pos.z <= -64600.0f) && m->rot.y < 0.0f) {
                 out->level = 666;
             }
         } else if (ids.v[1] == 0x19) {

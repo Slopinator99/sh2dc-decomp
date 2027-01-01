@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* HumanRAGLFunction (src/Chacter/m3_angela.c, beta debug symbols, exact) */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -15,56 +16,47 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-typedef struct {
-    s8 pad0[0x10];
-    s16 type;
-    s8 pad12[2];
-    s32 state;
-    s8 pad18[8];
-    f32 x, y, z, w;
-    f32 r0, r1, r2;
-} Obj;
 extern s32 D_003FF720;
 extern f32 D_003FF728;
-void func_00104470(Obj *);
-Obj *func_0011ED60(s32, s32);
-void func_00104510(Obj *p) {
-    Obj *o;
+void func_00104470(SubCharacter *);
+SubCharacter *func_0011ED60(s32, s32);
+void func_00104510(SubCharacter *p) {
+    SubCharacter *o;
     f32 r;
 
-    switch (p->state) {
+    switch (p->step) {
     case 0:
         func_00104470(p);
-        p->state++;
+        p->step++;
         break;
     case 1:
-        o = func_0011ED60((u16)(p->type - 0x20), -1);
+        o = func_0011ED60((u16)(p->kind - 0x20), -1);
         if (o == NULL) {
             break;
         }
         switch (D_003FF720) {
         case 0:
-            p->x = D_003FF728 + (D_003FF728 - o->x);
-            p->y = o->y;
-            p->z = o->z;
-            p->r1 = -o->r1;
+            p->pos.x = D_003FF728 + (D_003FF728 - o->pos.x);
+            p->pos.y = o->pos.y;
+            p->pos.z = o->pos.z;
+            p->rot.y = -o->rot.y;
             break;
         case 1:
-            p->x = o->x;
-            p->y = D_003FF728 + (D_003FF728 - o->y);
-            p->z = o->z;
-            p->r1 = o->r1;
-            p->r2 = 3.1415927f;
+            p->pos.x = o->pos.x;
+            p->pos.y = D_003FF728 + (D_003FF728 - o->pos.y);
+            p->pos.z = o->pos.z;
+            p->rot.y = o->rot.y;
+            p->rot.z = 3.1415927f;
             break;
         case 2:
-            p->x = o->x;
-            p->y = o->y;
-            p->z = D_003FF728 + (D_003FF728 - o->z);
-            r = o->r1;
+            p->pos.x = o->pos.x;
+            p->pos.y = o->pos.y;
+            p->pos.z = D_003FF728 + (D_003FF728 - o->pos.z);
+            r = o->rot.y;
             if (!(r < 0.0f)) {
-                p->r1 = 3.1415927f - r;
+                p->rot.y = 3.1415927f - r;
             } else {
-                p->r1 = -3.1415927f - r;
+                p->rot.y = -3.1415927f - r;
             }
             break;
         }

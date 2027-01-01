@@ -1,44 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 /* shCharacterSetSaveData (src/Chacter/chara_saveinfo.c, beta debug symbols) */
 typedef struct {
     float v[4];
 } V4;
-typedef struct Chara {
-    char pad000[4];
-    int x04;                /* 0x004 */
-    int x08;                /* 0x008 */
-    int x0C;                /* 0x00C */
-    short x10;              /* 0x010 */
-    short x12;              /* 0x012 */
-    char pad014[0xC];
-    V4 m0;                  /* 0x020 */
-    V4 m1;                  /* 0x030 */
-    V4 m2;                  /* 0x040 */
-    V4 m3;                  /* 0x050 */
-    char pad060[0x44];
-    float xA4;              /* 0x0A4 */
-    float xA8;              /* 0x0A8 */
-    float xAC;              /* 0x0AC */
-    float xB0;              /* 0x0B0 */
-    float xB4;              /* 0x0B4 */
-    float xB8;              /* 0x0B8 */
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    char pad0BC[0x24];
-    V4 vE0;                 /* 0x0E0 */
-    V4 vF0;                 /* 0x0F0 */
-#else
-    char pad0BC[0x44];
-#endif
-    int x100;               /* 0x100 */
-    char pad104[0x60];
-    float x164;             /* 0x164 */
-    float x168;             /* 0x168 */
-    float x16C;             /* 0x16C */
-    int x170;               /* 0x170 */
-    char pad174[0x68];
-    struct Chara *next;     /* 0x1DC */
-} Chara;
 typedef struct {
     int x04;                /* 0x00 */
     int x08;                /* 0x04 */
@@ -100,11 +66,11 @@ extern float D_003FFC80;
 extern float D_003FFC84;
 extern float D_011C1C7C;
 extern float D_011C1C80;
-extern Chara *D_00406594;
-void func_0011FF20(Chara *c, int a);
+extern SubCharacter *D_00406594;
+void func_0011FF20(SubCharacter *c, int a);
 
 void func_002433D0(SaveInfo *s) {
-    Chara *c;
+    SubCharacter *c;
     int n;
 
     s->x10 = D_003FFC90;
@@ -122,37 +88,37 @@ void func_002433D0(SaveInfo *s) {
 #endif
     n = 0;
     for (c = D_00406594; c != 0; c = c->next) {
-        switch (c->x10 >> 8) {
+        switch (c->kind >> 8) {
         case 1:
         case 2:
             func_0011FF20(c, 0);
-            s->chara[n].x04 = c->x04;
-            s->chara[n].x08 = c->x08;
-            s->chara[n].x0C = c->x0C;
-            s->chara[n].x10 = c->x10;
-            s->chara[n].x12 = c->x12;
-            s->chara[n].m0 = c->m0;
-            s->chara[n].m1 = c->m1;
-            s->chara[n].m2 = c->m2;
-            s->chara[n].m3 = c->m3;
+            s->chara[n].x04 = c->status;
+            s->chara[n].x08 = c->sub_status;
+            s->chara[n].x0C = c->sub_st;
+            s->chara[n].x10 = c->kind;
+            s->chara[n].x12 = c->id;
+            s->chara[n].m0 = (*(V4 *)(ShVec4 *)&c->pos);
+            s->chara[n].m1 = (*(V4 *)(ShVec4 *)&c->rot);
+            s->chara[n].m2 = (*(V4 *)(ShVec4 *)&c->pos_spd);
+            s->chara[n].m3 = (*(V4 *)(ShVec4 *)&c->rot_spd);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-            s->chara[n].vE0 = c->vE0;
-            s->chara[n].vF0 = c->vF0;
+            s->chara[n].vE0 = (*(V4 *)(ShVec4 *)&c->b_pos);
+            s->chara[n].vF0 = (*(V4 *)(ShVec4 *)&c->b_rot);
 #else
             s->chara[n].x5C = D_011C1C7C;
             s->chara[n].x6C = D_011C1C80;
 #endif
-            s->chara[n].x70 = c->x100;
-            s->chara[n].x74 = c->xA4;
-            s->chara[n].x78 = c->xA8;
-            s->chara[n].x7C = c->xAC;
-            s->chara[n].x80 = c->xB0;
-            s->chara[n].x84 = c->xB4;
-            s->chara[n].x88 = c->xB8;
-            s->chara[n].x8C = c->x164;
-            s->chara[n].x90 = c->x168;
-            s->chara[n].x94 = c->x16C;
-            s->chara[n].x98 = c->x170;
+            s->chara[n].x70 = c->en_first_status;
+            s->chara[n].x74 = c->eye_y;
+            s->chara[n].x78 = c->center_y;
+            s->chara[n].x7C = c->spd;
+            s->chara[n].x80 = c->spd_org;
+            s->chara[n].x84 = c->spd_y;
+            s->chara[n].x88 = c->spd_roty;
+            s->chara[n].x8C = c->battle.hp;
+            s->chara[n].x90 = c->battle.hp_max;
+            s->chara[n].x94 = c->battle.hp_rate;
+            s->chara[n].x98 = c->battle.status;
             n++;
             break;
         }

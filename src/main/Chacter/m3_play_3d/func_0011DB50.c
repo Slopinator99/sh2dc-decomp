@@ -1,14 +1,15 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct Sc { s8 p[0x10]; s16 x10; s8 p12[0x22]; f32 f34; s8 p38[8]; f32 v40[4]; s8 p50[0x60]; f32 fB0, fB4, fB8; } Sc; typedef void (*Fn)(Sc *); extern Fn D_002D2340[], D_002D23C0[]; extern u8 D_003FF7F1, D_003FF7F0; extern f32 D_003FFD48; typedef struct { f32 x, y, z; } V3; extern V3 D_003FF9E0, D_003FF7B0; s32 func_00113E10(void); f32 func_00175440(f32); f32 func_001754F0(f32);
+typedef void (*Fn)(SubCharacter *); extern Fn D_002D2340[], D_002D23C0[]; extern u8 D_003FF7F1, D_003FF7F0; extern f32 D_003FFD48; typedef struct { f32 x, y, z; } V3; extern V3 D_003FF9E0, D_003FF7B0; s32 func_00113E10(void); f32 func_00175440(f32); f32 func_001754F0(f32);
 static inline f32 norm(f32 x) {
     x = ((x > 3.1415927f) != 0) ? x - 6.2831855f : (x < -3.1415927f ? 6.2831855f + x : x);
     return x;
 }
-void func_0011DB50(Sc *p) {
+void func_0011DB50(SubCharacter *p) {
     s32 up;
     s32 lo;
     Fn uf;
@@ -30,23 +31,23 @@ void func_0011DB50(Sc *p) {
     lf = D_002D23C0[D_003FF7F0];
     lf(p);
     if (func_00113E10()) {
-        p->fB0 *= 0.65f;
+        p->spd_org *= 0.65f;
     }
 #ifndef VERSION_2001
-    if (p->x10 == 0x10E) {
-        p->fB0 *= 0.8f;
+    if (p->kind == 0x10E) {
+        p->spd_org *= 0.8f;
     }
 #endif
-    p->v40[0] = p->fB0 * D_003FFD48 * (func_00175440(norm(p->f34 + p->fB8)));
-    p->v40[2] = p->fB0 * D_003FFD48 * (func_001754F0(norm(p->f34 + p->fB8)));
-    p->v40[1] = p->fB4;
+    p->pos_spd.x = p->spd_org * D_003FFD48 * (func_00175440(norm(p->rot.y + p->spd_roty)));
+    p->pos_spd.z = p->spd_org * D_003FFD48 * (func_001754F0(norm(p->rot.y + p->spd_roty)));
+    p->pos_spd.y = p->spd_y;
     cx = func_001754F0(D_003FF9E0.x);
     cz = func_001754F0(D_003FF9E0.z);
-    p->v40[0] = cx * (p->v40[0] * cx);
-    p->v40[2] = cz * (p->v40[2] * cz);
-    D_003FF7B0.x = p->v40[0];
-    D_003FF7B0.y = p->v40[1];
-    D_003FF7B0.z = p->v40[2];
+    p->pos_spd.x = cx * (p->pos_spd.x * cx);
+    p->pos_spd.z = cz * (p->pos_spd.z * cz);
+    D_003FF7B0.x = p->pos_spd.x;
+    D_003FF7B0.y = p->pos_spd.y;
+    D_003FF7B0.z = p->pos_spd.z;
     D_003FF7B0.x = 500.0f * D_003FF7B0.x;
     D_003FF7B0.y = 500.0f * D_003FF7B0.y;
     D_003FF7B0.z = 500.0f * D_003FF7B0.z;

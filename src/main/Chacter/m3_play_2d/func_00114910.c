@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0xAC]; f32 spd, f0; } Sc; extern u8 D_003FFC0A, D_003FF7F9, D_003FFAAD; extern f32 D_003FFD10, D_003FFBFC; void func_001207B0(Sc *, s32, s32); void func_00201C60(void);
-void func_00114910(Sc *p) {
+extern u8 D_003FFC0A, D_003FF7F9, D_003FFAAD; extern f32 D_003FFD10, D_003FFBFC; void func_001207B0(SubCharacter *, s32, s32); void func_00201C60(void);
+void func_00114910(SubCharacter *p) {
     s16 ana;
     f32 z = 0.0f;
     switch (D_003FFC0A) {
@@ -25,9 +26,9 @@ void func_00114910(Sc *p) {
         func_001207B0(p, 2, ana);
         break;
     }
-    p->f0 = p->spd;
+    p->spd_org = p->spd;
     if (D_003FFAAD) {
-        p->f0 = 1.5f * p->spd;
+        p->spd_org = 1.5f * p->spd;
         switch (D_003FFC0A) {
         case 0:
             func_001207B0(p, 2, 0x200);
@@ -36,7 +37,7 @@ void func_00114910(Sc *p) {
             func_001207B0(p, 2, ana + 512.0f * D_003FFBFC);
             break;
         }
-        p->f0 = (p->f0 > 1.9499999f) ? 1.9499999f : p->f0;
+        p->spd_org = (p->spd_org > 1.9499999f) ? 1.9499999f : p->spd_org;
     }
     func_00201C60();
 }

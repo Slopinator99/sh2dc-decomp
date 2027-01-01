@@ -16,19 +16,18 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 #include "asm_mark.h"
+#include "sub_character.h"
 #pragma opt_common_subs on
 typedef struct { s32 a; s32 pad[3]; } Req;
 typedef struct { f32 x, y, z; s32 w; } V3;
-typedef struct { u8 pad[0x10]; s16 id; u8 pad12[0x164 - 0x12]; f32 f164; f32 f168; u8 p16C[4]; u32 f170; u8 pad174[0x1DC - 0x174]; void *next; } Obj;
-typedef struct { u8 pad[0x20]; f32 x, y, z; } Pl;
 extern volatile s32 D_01F27980;
 typedef union { f32 f; s32 i; } FI;
 extern FI D_01F27988;
 #define FD D_01F27988.f
 extern f32 D_01F27990;
 extern volatile u32 D_11377C8;
-extern Pl * volatile D_3FF780;
-Obj *func_11ED60();
+extern SubCharacter * volatile D_3FF780;
+SubCharacter *func_11ED60();
 f32 func_175440(f32);
 f32 func_1754F0(f32);
 f32 func_1757A0(void);
@@ -41,7 +40,7 @@ void func_1ADBD0();
 void func_1B7130();
 void func_1B71B0();
 s32 func_1B8E10(void);
-Obj *func_1D1790(void);
+SubCharacter *func_1D1790(void);
 f32 func_206960(void);
 void func_214540();
 
@@ -52,10 +51,10 @@ void func_01F269A0(void) {
     f32 a, b;
     f32 s;
     s32 n;
-    Obj *o;
+    SubCharacter *o;
     u32 f;
     s32 k;
-    Pl *p;
+    SubCharacter *p;
 
     r.a = 0;
     k = func_1B8E10();
@@ -76,11 +75,11 @@ void func_01F269A0(void) {
             func_198FA0(0x2716, FD, 0, 0);
         } else if ((f >> 17) & 1) {
             o = func_11ED60(0x203, 0xA);
-            t = o->f164 / o->f168;
+            t = o->battle.hp / o->battle.hp_max;
             o = func_11ED60(0x203, 0xB);
-            t += o->f164 / o->f168;
+            t += o->battle.hp / o->battle.hp_max;
             o = func_11ED60(0x203, 0xC);
-            t += o->f164 / o->f168;
+            t += o->battle.hp / o->battle.hp_max;
             t = (3.0f - t) / 6.0f;
             FD += func_206960() / 4.0f;
             if (t < FD) {
@@ -117,7 +116,7 @@ void func_01F269A0(void) {
         }
     } else if (k == 0x4C) {
         for (o = func_1D1790(); o != NULL; o = o->next) {
-            if ((o->id >> 8) == 2 && ((o->f170 >> 10) & 1) && !((o->f170 >> 1) & 1)) {
+            if ((o->kind >> 8) == 2 && ((o->battle.status >> 10) & 1) && !((o->battle.status >> 1) & 1)) {
                 break;
             }
         }
@@ -127,9 +126,9 @@ void func_01F269A0(void) {
                 t = 3.1415927f * (2.0f * func_1757A0());
                 s = 2000.0f * func_1754F0(t);
                 p = D_3FF780;
-                pos.x = p->x + s;
-                pos.y = p->y - 750.0f;
-                pos.z = D_3FF780->z + 2000.0f * func_175440(t);
+                pos.x = p->pos.x + s;
+                pos.y = p->pos.y - 750.0f;
+                pos.z = D_3FF780->pos.z + 2000.0f * func_175440(t);
                 pos.w = 0;
                 func_198B10(0x9C8A, 1.0f, &pos, 6);
                 D_01F27990 = 20.0f * func_1757A0();

@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x10]; s16 h10; s8 p12[0xE]; f32 pos[4]; } Ch; typedef struct { s8 p0[0x10]; f32 f10, f14, f18, f1C; f32 p[4]; f32 q[4]; } Wd; typedef struct { Ch *ch; Wd *w; s16 kind; s8 p[6]; } Tb; extern Tb D_004C1284[]; extern Ch *D_0064FD94; extern u8 D_0123626C; s32 func_001849B0(void); f32 *func_002412C0(s32 *); void func_002BDE38(f32 *, f32 *); void func_0017B990(f32 *, f32 *, f32 *, f32 *, s32); s32 func_0017BB80(void); void func_001119D0(f32 *, f32 *); f32 *func_0017BBB0(void); f32 *func_0017BBE0(void); void func_002BDDC0(f32 *, f32 *, f32 *); void func_002BDC48(f32 *, f32 *);
-s32 func_00131FB0(s32 no, f32 *a, f32 *b, f32 *r, Ch *c) {
-    Ch *ch;
+typedef struct { s8 p0[0x10]; f32 f10, f14, f18, f1C; f32 p[4]; f32 q[4]; } Wd; typedef struct { SubCharacter *ch; Wd *w; s16 kind; s8 p[6]; } Tb; extern Tb D_004C1284[]; extern SubCharacter *D_0064FD94; extern u8 D_0123626C; s32 func_001849B0(void); f32 *func_002412C0(s32 *); void func_002BDE38(f32 *, f32 *); void func_0017B990(f32 *, f32 *, f32 *, f32 *, s32); s32 func_0017BB80(void); void func_001119D0(f32 *, f32 *); f32 *func_0017BBB0(void); f32 *func_0017BBE0(void); void func_002BDDC0(f32 *, f32 *, f32 *); void func_002BDC48(f32 *, f32 *);
+s32 func_00131FB0(s32 no, f32 *a, f32 *b, f32 *r, SubCharacter *c) {
+    SubCharacter *ch;
     f32 v1[4];
     f32 v2[4];
     s32 v;
@@ -12,7 +13,7 @@ s32 func_00131FB0(s32 no, f32 *a, f32 *b, f32 *r, Ch *c) {
     f32 *q;
     if (func_001849B0() == 0) {
         ch = D_0064FD94;
-        if (ch->h10 >= 0x100 && ch->h10 < 0x212) {
+        if (ch->kind >= 0x100 && ch->kind < 0x212) {
             return 0;
         }
         return -1;

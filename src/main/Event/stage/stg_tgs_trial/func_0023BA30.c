@@ -1,11 +1,6 @@
 /* CFLAGS: -O2,p */
 /* EvAllTimeFunc (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-typedef struct {
-    char pad00[0x20];
-    float pos[4];           /* 0x20 */
-    char pad30[0x7C];
-    float xAC;              /* 0xAC */
-} Obj;
+#include "sub_character.h"
 int func_001B8E10(void);            /* RoomNameJms */
 void func_001E9AE0(void);           /* flyMove */
 void func_001E9DC0(float *pos);     /* flyGetPos */
@@ -17,7 +12,7 @@ float func_001754F0(float a);       /* shCosF */
 float func_001757A0(void);          /* shRandF */
 float func_00206960(void);          /* shGetDT */
 extern unsigned int D_011377B0;
-extern Obj *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern float D_011F5308;
 extern float D_011F5300;
 extern float D_011F52F8;
@@ -40,13 +35,13 @@ void func_0023BA30(void) {
         break;
     case 0x3C:
         if (!((D_011377B0 >> 4) & 1)) {
-            Obj *p = D_003FF780;
-            float *pos = p->pos;
-            if (p->pos[0] < -55600.0f && p->xAC < 1.8f) {
+            SubCharacter *p = D_003FF780;
+            float *pos = &p->pos.x;
+            if (p->pos.x < -55600.0f && p->spd < 1.8f) {
                 D_011377B0 |= 0x10;
                 v[0] = pos[0] - 2000.0f;
                 v[1] = 0.0f;
-                v[2] = p->pos[2];
+                v[2] = p->pos.z;
                 func_00198B10(0, 1.0f, v, 2);
             }
         }

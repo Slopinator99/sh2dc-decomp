@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -15,7 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 #pragma opt_common_subs on
 typedef union { f32 f; s32 i; } FI;
-typedef struct { s32 w0; u32 w4; u8 pad[0x28]; f32 rot; } Obj;
 extern volatile s32 D_1137718;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
@@ -47,7 +47,7 @@ void func_198A60(s32, f32, s32);
 void func_01F27100(f32, f32);
 f32 func_206960(void);
 void func_1D8F40();
-Obj *func_11ED60();
+SubCharacter *func_11ED60();
 s32 func_1C42C0();
 void func_1B74E0();
 void func_1D16A0();
@@ -127,7 +127,7 @@ s32 func_01F25920(void) {
         break;
     }
     case 0x11: {
-        Obj *o;
+        SubCharacter *o;
         func_1B6990();
         func_1B61C0();
         func_01F27100(0.0f, 1.0f);
@@ -157,7 +157,7 @@ s32 func_01F25920(void) {
             }
             }
         } else if (func_1C42C0() == 1) {
-            o->rot -= HALF_PI;
+            o->rot.x -= HALF_PI;
             {
             u32 f = D_1137804;
             if (B(f, 6)) {
@@ -169,7 +169,7 @@ s32 func_01F25920(void) {
             }
             }
         } else if (func_1C42C0() == 2) {
-            o->rot += PI;
+            o->rot.x += PI;
             {
             u32 f = D_1137804;
             if (B(f, 6)) {
@@ -181,7 +181,7 @@ s32 func_01F25920(void) {
             }
             }
         } else {
-            o->rot += HALF_PI;
+            o->rot.x += HALF_PI;
             {
             u32 f = D_1137804;
             if (B(f, 6)) {

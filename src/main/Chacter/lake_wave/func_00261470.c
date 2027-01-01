@@ -1,13 +1,13 @@
 /* CFLAGS: -O2,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef struct { f32 r, w, amp, t; s8 next; s8 p11[3]; } Wv;
-typedef struct { s8 p[0x20]; f32 x, y, z; } Sc;
 extern Wv D_0120D750[]; extern s32 D_0120D740, D_0120D8E0; extern f32 D_003C9260[4];
 f32 func_00206960(void); f32 func_002A4380(f32); f32 func_002A4EF0(f32); f32 func_002A4278(f32); f32 func_002A4190(f32); f32 func_002A4780(f32, f32);
 static inline void chk(s32 i) {
     i >= 0 && i < 20;
 }
-Wv *func_00261470(Sc *scp) {
+Wv *func_00261470(SubCharacter *scp) {
     s32 i;
     s32 n;
     s32 st;
@@ -32,8 +32,8 @@ Wv *func_00261470(Sc *scp) {
         }
     }
     chk(D_0120D740);
-    px = scp->x / 500.0f - D_003C9260[0];
-    pz = scp->z / 500.0f - D_003C9260[2];
+    px = scp->pos.x / 500.0f - D_003C9260[0];
+    pz = scp->pos.z / 500.0f - D_003C9260[2];
     dist = func_002A4EF0(px * px + pz * pz);
     i = st = D_0120D740;
     chk(st);

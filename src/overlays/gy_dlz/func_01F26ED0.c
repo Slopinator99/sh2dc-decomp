@@ -28,6 +28,7 @@ void func_1B6950();
 s32 func_1D1100(s32, u64);
 
 #include "asm_mark.h"
+#include "sub_character.h"
 #pragma opt_common_subs on
 extern volatile s32 D_1137718;
 extern volatile s32 D_1137720;
@@ -39,10 +40,9 @@ extern volatile u32 D_11377D0;
 extern volatile u8 D_1137C86;
 typedef struct { s16 id; s16 sub; s32 x; s32 z; s16 y; s16 rot; s16 arg; s16 pad; } Spawn;
 typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
-typedef struct { u8 pad[4]; u32 f4; u8 pad8[0x170 - 8]; u32 f170; } Obj;
 extern Spawn D_01F283D0[];
-Obj *func_11ED60();
-Obj *func_1D8F40();
+SubCharacter *func_11ED60();
+SubCharacter *func_1D8F40();
 void func_198B10(s32, f32, s32, s32);
 s32 func_1B5980();
 void func_2841B0();
@@ -51,7 +51,7 @@ s32 func_01F26ED0(void) {
     V pos;
     V rot;
     Spawn *p;
-    Obj *o;
+    SubCharacter *o;
     s32 n;
     s32 a;
     f32 f;
@@ -83,8 +83,8 @@ s32 func_01F26ED0(void) {
                     o = func_1D8F40(p->id, p->sub, &pos, &rot, a);
                 }
                 if (o != NULL) {
-                    o->f170 |= 0x400;
-                    o->f4 |= 0x10;
+                    o->battle.status |= 0x400;
+                    o->status |= 0x10;
                 }
             }
         }

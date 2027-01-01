@@ -1,11 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
-typedef struct Sc { u16 x0, x2; s32 x4; s8 p8[8]; s16 id; s8 p12[0xE]; f32 pos[4], rx, roty; s8 p38[0x6C]; f32 xA4; s8 pA8[0x68]; f32 x110[4], x120[4]; u16 x130, x132; s8 p134[4]; f32 x138, x13C; s32 x140; s8 p144[0x1C]; struct Sc *x160; s8 p164[0xCC]; f32 x230, x234; s8 p238[0x18]; f32 x250, x254; s8 p258[0x60]; Ai *x2B8; } Sc;
-typedef struct { f32 v[4]; } V4 __attribute__((aligned(16))); extern u16 D_002D6DD0; extern Sc *D_0064FD94; extern s32 D_004C1050, D_004C1058; extern u32 D_01137C60, D_011377FC; extern u8 D_0123626C; extern Sc *D_003FF780;
+typedef struct { f32 v[4]; } V4 __attribute__((aligned(16))); extern u16 D_002D6DD0; extern SubCharacter *D_0064FD94; extern s32 D_004C1050, D_004C1058; extern u32 D_01137C60, D_011377FC; extern u8 D_0123626C; extern SubCharacter *D_003FF780;
 extern V4 D_002D2A50, D_002D2A60, D_002D2A70, D_002D2AB0, D_002D2AC0, D_002D2AD0;
 void func_0017B990(f32 *, f32 *, f32 *, f32 *, s32); void func_00132850(void); void func_001282B0(s32); s32 func_0017BB80(void); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDDA8(f32 *, f32 *, f32 *); f32 func_00283EB0(void);
 void func_00128330(s32, f32 *, f32 *); void func_002BDEB0(f32 (*)[4]); void func_002BE0A0(f32 (*)[4], f32 (*)[4], f32); void func_002BDB88(f32 *, f32 (*)[4], f32 *); f32 *func_0017BBB0(void); f32 *func_0017BBE0(void); f32 *func_0017BC10(void); f32 *func_0017BC40(void);
@@ -20,7 +19,7 @@ void func_00132970(void) {
 
     l_mode = D_002D6DD0;
     func_0017B990(spotpos, spotdir, spotcol, decayparms, 1);
-    if (!(D_0064FD94->id & 0x20)) {
+    if (!(D_0064FD94->kind & 0x20)) {
         if (D_004C1050) {
             func_00132850();
         }
@@ -51,7 +50,7 @@ void func_00132970(void) {
                         f32 m[4][4];
 
                         func_002BDEB0(m);
-                        func_002BE0A0(m, m, D_003FF780->roty);
+                        func_002BE0A0(m, m, D_003FF780->rot.y);
                         func_002BDB88(spotdir, m, v.v);
                     }
 #endif

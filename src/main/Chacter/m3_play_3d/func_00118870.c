@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C0DA0 */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x34]; f32 roty; s8 p38[0x74]; f32 spd, f0, fB4, b8; } Sc;
 extern u8 D_003FF7E4, D_003FF7F0, D_003FF7F9, D_003FFC0A, D_003FFAAD, D_003FFCA7, D_003FFCA9, D_003FFCAC, D_01236261; extern s8 D_003FFAC4;
 extern f32 D_003FFBF4, D_003FFBF8, D_003FFD20, D_003FFD28, D_003FFD48; extern s32 D_003FFC94, D_003FFD50; extern s32 D_003FF804;
-void func_00201C60(void); void func_00201CF0(void); void func_00118030(Sc *); void func_00118120(Sc *); void func_001207B0(Sc *, s32, s16); void func_00113D90(f32 *, f32, f32); f32 func_001B7E90(void); void func_001075C0(s32 *, s32);
+void func_00201C60(void); void func_00201CF0(void); void func_00118030(SubCharacter *); void func_00118120(SubCharacter *); void func_001207B0(SubCharacter *, s32, s16); void func_00113D90(f32 *, f32, f32); f32 func_001B7E90(void); void func_001075C0(s32 *, s32);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 #define PI 3.1415927f
@@ -20,7 +20,7 @@ static inline f32 dt(f32 x) {
     y = D_003FFD48 * y;
     return D_003FFAC4 * y;
 }
-void func_00118870(Sc *p) {
+void func_00118870(SubCharacter *p) {
     s32 n;
     f32 rot;
     s32 spd = 0;
@@ -53,7 +53,7 @@ void func_00118870(Sc *p) {
         }
     }
     if (D_003FFCA7 != 0 && D_003FFAAD != 0) {
-        p->f0 = 1.5f * p->spd;
+        p->spd_org = 1.5f * p->spd;
         switch (D_003FFC0A) {
         case 0:
             func_001207B0(p, 2, n = 0x200);
@@ -63,11 +63,11 @@ void func_00118870(Sc *p) {
             func_001207B0(p, 2, spd + (s32)(512.0f * (1.0f - t)));
             break;
         }
-        p->f0 = MIN(p->f0, 2.25f);
+        p->spd_org = MIN(p->spd_org, 2.25f);
     } else {
-        p->f0 = p->spd;
+        p->spd_org = p->spd;
     }
-    if (p->b8 != 0.0f) {
+    if (p->spd_roty != 0.0f) {
         switch (D_003FF7F9) {
         case 10:
         case 11:
@@ -76,10 +76,10 @@ void func_00118870(Sc *p) {
         case 14:
         case 15:
         case 16:
-            func_00113D90(&p->b8, 0.0f, 2.0f * D_003FFD48);
+            func_00113D90(&p->spd_roty, 0.0f, 2.0f * D_003FFD48);
             break;
         default:
-            p->b8 = 0.0f;
+            p->spd_roty = 0.0f;
             break;
         }
     }
@@ -103,7 +103,7 @@ void func_00118870(Sc *p) {
         if (D_003FF7E4 == 2) {
             rot *= 1.3f;
         }
-        p->roty = WRAP(p->roty + rot);
+        p->rot.y = WRAP(p->rot.y + rot);
     }
     func_00201C60();
 }

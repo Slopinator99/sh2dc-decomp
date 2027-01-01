@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s16 a, b, lo, hi; s8 nm[32]; } Da; extern Da D_002E3880[]; typedef struct { s8 p[0x10]; s16 h10, h12; } Ob; extern Ob *D_01144550[]; extern u16 D_01144518; extern s32 D_01144520;
-#define F(x) void func_##x(Ob *, s32);
+typedef struct { s16 a, b, lo, hi; s8 nm[32]; } Da; extern Da D_002E3880[]; extern SubCharacter *D_01144550[]; extern u16 D_01144518; extern s32 D_01144520;
+#define F(x) void func_##x(SubCharacter *, s32);
 F(00105720) F(00279AC0) F(00105D10) F(00206CF0) F(00106870) F(00104220) F(00106010) F(002226C0) F(002229D0) F(00261910) F(00261090) F(00121280) F(001071C0) F(0011E150) F(00106BB0) F(001063B0) F(00207A50) F(001EB3D0) F(002074B0) F(00104EF0)
 void func_001BB4D0(s16 *adr) {
     s32 i;
@@ -21,7 +22,7 @@ void func_001BB4D0(s16 *adr) {
                 }
             }
             for (k = 0;; k++) {
-                if (D_01144550[k]->h10 == D_002E3880[j].a && D_01144550[k]->h12 == D_002E3880[j].b) {
+                if (D_01144550[k]->kind == D_002E3880[j].a && D_01144550[k]->id == D_002E3880[j].b) {
                     break;
                 }
             }

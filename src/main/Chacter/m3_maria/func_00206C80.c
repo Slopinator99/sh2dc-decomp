@@ -1,19 +1,15 @@
 /* shCharacterSetHumanMARLow (src/Chacter/m3_maria.c, beta debug symbols, exact) */
-typedef struct W {
-    char pad[0x164];
-    float a;
-    float b;
-} W;
 
-extern volatile W *pmaria_sub_status_flag;
+#include "sub_character.h"
+extern volatile SubCharacter *pmaria_sub_status_flag;
 extern volatile float D_011C1C7C;
 extern volatile float D_011C1C80;
 void HumanMARFunction();
 void shCharacterSetFunction();
 
-void shCharacterSetHumanMARLow(W *a0) {
+void shCharacterSetHumanMARLow(SubCharacter *a0) {
     shCharacterSetFunction(a0, HumanMARFunction);
     pmaria_sub_status_flag = a0;
-    pmaria_sub_status_flag->a = D_011C1C7C;
-    pmaria_sub_status_flag->b = D_011C1C80;
+    pmaria_sub_status_flag->battle.hp = D_011C1C7C;
+    pmaria_sub_status_flag->battle.hp_max = D_011C1C80;
 }

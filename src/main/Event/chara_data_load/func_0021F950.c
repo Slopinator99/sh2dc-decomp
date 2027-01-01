@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 /* CharaDataLoadExec (src/Event/chara_data_load.c, beta debug symbols) */
 typedef struct {
     int file;               /* 0x0 */
@@ -36,10 +37,6 @@ typedef struct {
     int x0C;                /* 0x0C */
     int x10;                /* 0x10 */
 } ModelParam;
-typedef struct Chara {
-    char pad000[0x1DC];
-    struct Chara *next;     /* 0x1DC */
-} Chara;
 extern MemAdmin D_011F2B40[];
 void func_0021FF80(LoadReq *r);
 void func_002200D0(LoadReq *r);             /* CharaDataLoadExecJames */
@@ -53,15 +50,15 @@ void func_001822D0(ModelParam *p, char **a, char **b, char **c, char **d);
 void func_00182560(void);                   /* sh2gfw_LOAD_CharaModelData */
 int func_001C6B10(int a, int h);            /* fsSync */
 void func_00182710(void);                   /* sh2gfw_SyncInit_ChacterModelData */
-Chara *func_001D1790(void);
-void func_001D17A0(Chara *c);
+SubCharacter *func_001D1790(void);
+void func_001D17A0(SubCharacter *c);
 
 void func_0021F950(LoadReq *req, int n, int mode) {
     ModelParam param[32];
     int i;
     int k;
     int m;
-    Chara *c;
+    SubCharacter *c;
 
     for (i = 0; i < n; i++) {
         for (k = 0; k < V2001(0x25, 0x23); k++) {

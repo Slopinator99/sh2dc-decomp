@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
@@ -71,8 +72,7 @@ void func_01F29FD0(f32 t) {
     func_17BED0(D_2D6E30[0], D_2D6E30[1], D_2D6E30[2], D_2D6E30[3]);
     func_17BE90(D_2D6E00[0], D_2D6E00[1], D_2D6E00[2]);
 }
-typedef struct { u8 p[0x20]; f32 x, y, z; } Pl;
-extern Pl *D_3FF780;
+extern SubCharacter *D_3FF780;
 extern f32 D_12361F4, D_1137BAC, D_1144FB0;
 extern volatile u32 D_11377C0, D_11377C4, D_11377CC;
 extern s32 D_01F2E9B0, D_01F2E9B8;
@@ -106,10 +106,10 @@ void func_01F2A380(void) {
         t = 0.0f;
     }
     if (func_1BDA30() == 0) {
-        if (D_3FF780->x >= 21000.0f && D_3FF780->x <= 25000.0f && !((D_11377C0 >> 22) & 1)) {
-            if (D_3FF780->z >= 40000.0f && D_3FF780->z <= 45500.0f) {
-                f32 fa = func_01F29FA0(6000.0f, D_01F2E820, 45500.0f, 40000.0f, D_3FF780->z);
-                f32 ne = func_01F29FA0(3500.0f, D_01F2E824, 45500.0f, 40000.0f, D_3FF780->z);
+        if (D_3FF780->pos.x >= 21000.0f && D_3FF780->pos.x <= 25000.0f && !((D_11377C0 >> 22) & 1)) {
+            if (D_3FF780->pos.z >= 40000.0f && D_3FF780->pos.z <= 45500.0f) {
+                f32 fa = func_01F29FA0(6000.0f, D_01F2E820, 45500.0f, 40000.0f, D_3FF780->pos.z);
+                f32 ne = func_01F29FA0(3500.0f, D_01F2E824, 45500.0f, 40000.0f, D_3FF780->pos.z);
                 func_17C350(fa);
                 func_17C360(ne);
             }
@@ -120,7 +120,7 @@ void func_01F2A380(void) {
     } else {
         switch (func_1BDA30()) {
         case 0x15:
-            { f32 km = 12000.0f; if (pos[0] <= km && D_3FF780->x <= km) {
+            { f32 km = 12000.0f; if (pos[0] <= km && D_3FF780->pos.x <= km) {
                 func_01F2AAB0();
                 func_183AE0(D_01F2E850, D_01F2E860, 1);
             } }

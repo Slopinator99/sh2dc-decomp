@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 #include "asm_mark.h"
+#include "sub_character.h"
 #pragma opt_common_subs on
-typedef struct { u8 pad[0x20]; f32 x, y, z; s32 pad2C; f32 r; } Obj;
 extern volatile s32 D_1137718;
 extern volatile s32 D_1137720;
 extern volatile s32 D_10F6B90;
@@ -31,7 +31,7 @@ extern s32 D_01F27F00, D_01F27F04;
 extern s8 D_01F27F30[], D_01F27F40[], D_3D0730[];
 extern s8 D_01F27F50[], D_01F27F90[];
 extern f32 D_01F27FA0, D_01F27FA8, D_01F27FB0;
-Obj *func_11ED60();
+SubCharacter *func_11ED60();
 void func_11FEC0();
 void func_120EC0();
 void func_1815C0();
@@ -46,8 +46,8 @@ void func_2219D0();
 
 s32 func_01F25500(void) {
 
-    Obj *a;
-    Obj *b;
+    SubCharacter *a;
+    SubCharacter *b;
     s32 done;
     f32 t;
     s32 i;
@@ -79,11 +79,11 @@ s32 func_01F25500(void) {
                 if (t < x) break;
             }
             if (D_01F27F50[i] >= 0) {
-                b->y += 50000.0f;
+                b->pos.y += 50000.0f;
             } else {
-                b->y += -10.0f;
-                b->z += -2.5f;
-                a->y += 50000.0f;
+                b->pos.y += -10.0f;
+                b->pos.z += -2.5f;
+                a->pos.y += 50000.0f;
             }
             for (i = 0; D_01F27F90[i] >= 0; i++) {
                 n = D_01F27F90[i] + 0xA1;
@@ -94,12 +94,12 @@ s32 func_01F25500(void) {
                 if (t < x) break;
             }
             if (D_01F27F90[i] >= 0) {
-                b->x += D_01F27FA0;
-                b->y += D_01F27FA8;
-                b->z += D_01F27FB0;
-                b->r = 3.1415927f;
+                b->pos.x += D_01F27FA0;
+                b->pos.y += D_01F27FA8;
+                b->pos.z += D_01F27FB0;
+                b->rot.x = 3.1415927f;
             } else {
-                b->r = 0.0f;
+                b->rot.x = 0.0f;
             }
         }
         if (done) {

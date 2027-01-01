@@ -1,12 +1,13 @@
 /* CFLAGS: -O2,p */
 /* DATA: 0x2D1E70 */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 m[4][4]; } M; typedef union { M i; f32 m[4][4]; } Mu; typedef struct { f32 x, y, z, w; } F4;
-typedef struct { s8 p[0x10]; M m; } Sk; typedef struct { s8 p[0x60]; M m; Sk *top; } Sub;
+typedef struct { s8 p[0x10]; M m; } Sk; 
 extern f32 D_003FF760, D_003FF768, D_002D1E80; extern F4 D_003FF840, D_003FF850;
-s32 func_001D0710(void); Sub *func_0011ED60(s32, s64); void func_002BDB88(F4 *, Mu *, F4 *); void func_002BDC48(F4 *, F4 *);
+s32 func_001D0710(void); SubCharacter *func_0011ED60(s32, s64); void func_002BDB88(F4 *, Mu *, F4 *); void func_002BDC48(F4 *, F4 *);
 static inline void cpv(register F4 *s, register F4 *d) {
     asm {
         .set noreorder
@@ -19,7 +20,7 @@ void func_00112180(void) {
     f32 xv;
     f32 yv;
     f32 zv;
-    Sub *p;
+    SubCharacter *p;
     Sk *top;
     Mu lw;
     Mu lm;
@@ -35,8 +36,8 @@ void func_00112180(void) {
         p = func_0011ED60(0x705, -1);
     }
     if (p) {
-        top = p->top;
-        lw.i = p->m;
+        top = (Sk *)p->sk_top;
+        lw.i = (*(M *)(ShMtx4 *)&p->mat);
         lm.i = top->m;
         lm.m[3][0] = lm.m[3][1] = lm.m[3][2] = 0.0f;
         lm.m[3][3] = 1.0f;

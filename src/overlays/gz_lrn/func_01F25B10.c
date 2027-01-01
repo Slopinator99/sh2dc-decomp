@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -20,7 +21,6 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); D_1137718 = 0
 
-typedef struct { s32 w0; u32 w4; u8 pad[0x1C]; f32 f24; } Obj;
 typedef struct { f32 x, y; } V2;
 extern volatile u16 D_1137C48;
 extern u32 D_11377B0[];
@@ -38,7 +38,7 @@ void func_21F8F0();
 s32 func_1C6B10();
 void func_1D9AD0();
 void func_11FEC0();
-Obj *func_11ED60(s32, s16);
+SubCharacter *func_11ED60(s32, s16);
 s32 func_1BACC0();
 void func_2219D0();
 void func_1D16A0();
@@ -50,7 +50,7 @@ s32 func_01F25B10(void) {
     s32 st;
     s32 n;
     s32 i;
-    Obj *o;
+    SubCharacter *o;
 
     st = D_1137720;
     switch (st) {
@@ -84,7 +84,7 @@ s32 func_01F25B10(void) {
             }
         }
         o = func_11ED60(0x41C, i);
-        o->w4 &= ~0x10;
+        o->status &= ~0x10;
         D_01F291D0 = D_01F29210[i].x;
         D_01F291D4 = D_01F29210[i].y;
         ST(0x16);
@@ -104,12 +104,12 @@ s32 func_01F25B10(void) {
         n = D_1137C48;
         for (i = 0; i < 6; i++) {
             o = func_11ED60(0x41C, i);
-            o->f24 = 0.0f;
+            o->pos.y = 0.0f;
             D_11377B0[(i + 0x157) >> 5] &= ~(1 << ((i + 0x157) & 0x1F));
             if (BIT(D_11377B0, i + 0x15D)) {
                 D_11377B0[(i + 0x163) >> 5] |= 1 << ((i + 0x163) & 0x1F);
-                o->w4 |= 0x10;
-                o->f24 += 155.5f;
+                o->status |= 0x10;
+                o->pos.y += 155.5f;
                 if (n % 6 == 5) {
                     D_11377B0[(i + 0x157) >> 5] |= 1 << ((i + 0x157) & 0x1F);
                 }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+#include "sub_character.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -9,24 +10,14 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
-typedef struct Sc Sc;
-struct Sc
-{
-  u8 p[0x10];
-  s16 kind;
-  s16 id;
-  u8 p14[0x1C8];
-  Sc *next;
-  u8 p1E0[4];
-  s32 x1E4;
-};
-extern Sc *D_00406594;
+typedef SubCharacter SubCharacter;
+extern SubCharacter *D_00406594;
 void func_00144790(s32);
-void func_0011F8E0(Sc *);
-s32 func_001D16A0(Sc *scp, s16 kind, s16 id)
+void func_0011F8E0(SubCharacter *);
+s32 func_001D16A0(SubCharacter *scp, s16 kind, s16 id)
 {
   s32 delete_on;
-  Sc *del_scp;
+  SubCharacter *del_scp;
   delete_on = 0;
   if (scp)
   {
@@ -50,7 +41,7 @@ s32 func_001D16A0(Sc *scp, s16 kind, s16 id)
     return 0;
   if (((del_scp->kind >> 8) == 2) || (del_scp->kind == 0x421))
   {
-    func_00144790(del_scp->x1E4);
+    func_00144790((*(s32 *)&del_scp->enemy_p));
   }
   func_0011F8E0(del_scp);
   return 1;

@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct Ch { s8 p0[0x34]; f32 ry; s8 p38[0xF8]; u16 h130; s8 p132[0x2E]; struct Ch *t; } Ch; extern Ch *D_003FF780; extern u8 D_003FFC57, D_01236254, D_003FF7F0; s32 func_00125880(void); s32 func_001D10A0(s32, u64); s32 func_001D1100(s32, u64);
+extern SubCharacter *D_003FF780; extern u8 D_003FFC57, D_01236254, D_003FF7F0; s32 func_00125880(void); s32 func_001D10A0(s32, u64); s32 func_001D1100(s32, u64);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -51,8 +52,8 @@ s32 func_00112B20(void) {
         }
         break;
     }
-    if (D_003FF780->t && D_003FFC57 && D_003FF7F0 < 20 && D_003FF7F0 != 17) {
-        switch (D_003FF780->h130) {
+    if (D_003FF780->battle.target && D_003FFC57 && D_003FF7F0 < 20 && D_003FF7F0 != 17) {
+        switch (D_003FF780->battle.id) {
         case V2001(0x2A, 0x24):
             switch (ac) {
             case 1:
@@ -78,7 +79,7 @@ s32 func_00112B20(void) {
         }
     }
     if (guard) {
-        roty = norm(D_003FF780->t->ry - D_003FF780->ry);
+        roty = norm(D_003FF780->battle.target->rot.y - D_003FF780->rot.y);
         if (absf(roty) > 1.5707964f) {
             return 1;
         }

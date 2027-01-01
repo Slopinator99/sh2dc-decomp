@@ -3720,3 +3720,14 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - 2001: the second built-in font (24x16) is at 0x31B0A0 / 0x3191A0 / 0x319820 (Europe, USA, Japan).
 - Small `static const` numbers in six math functions were not in the original data: they are `#define` now.
 - `gx_xmy`: 0x1F26DE0 is the list of its 13 event functions (14 in the Director's Cut and Korea).
+
+## Readable source: one struct for the characters (2027-01-01)
+
+- `include/sub_character.h` has `SubCharacter` with the developers' own names (beta debug information, in git-ignored
+  `build/refs`). 222 files, 26 of them in overlays, had their own copy of it under names like `Obj`, `S` or `Chara`; they use
+  the shared one now. Code is unchanged in every version.
+- Sixteen-byte vectors start at multiples of 16 in the retail versions: `pos` is at 0x20, not 0x1C.
+- Not converted yet: files whose character is followed by more data (0x1F0 and up: what each kind of character adds), and a few where
+  the shared type changes the code the compiler makes.
+- How it is checked: every object file is compared before and after in all versions (code, data, relocations); a file that
+  differs keeps its old text. The debug section does differ, because it names the types.
