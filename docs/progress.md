@@ -3645,3 +3645,18 @@ the tracker. Zero bytes that only align the next proven object are counted with 
   angle. 0x3C1384: 71 shapes of 36 bytes.
 - An `extern` with a count (`WaveArea_Infomeation D_...[7]`) is trusted over the labels of the disassembly, which also
   lie inside objects.
+
+## Overlay data (2027-01-01)
+
+- `tools/check_data.py` checks overlays as well: every overlay is seen in memory behind the main executable of its version.
+  `src/data/overlays/<name>.c` holds the data; 174 KB of 179 KB match in the versions of today, 154 KB of 158 KB in 2001.
+- `include/stage_data.h`: every overlay has one `Stage_Data` (name and fields from the beta symbols) with pointers to its
+  events, places, items, models, enemies, animations and functions. `StgOverlayGetStageData` gives its address. The packed
+  words of events and items are written with macros that follow `EventListElement` and `ItemListElement`.
+- The list of items ends with kind 0, in 2001 with kind 7 (kind 7 became a real item later). Event, item and message flags
+  have other numbers in 2001.
+- `include/demo.h`: what `DramaDemoMain` gets for a cutscene. `include/hit_plane.h`: walls that are only there at times.
+- `gx_tww` has 47 variables that the 2001 releases do not have (`config/<version>/overlay_data_addresses.txt`);
+  `gx_xmy` has one more event in the Director's Cut and in Korea.
+- An object that no code names got a label of its own, so some tables may really be the end of the one before.
+- Still open: 0.6 KB (the function list of `gx_xmy`, a few mixed tables) and 4.4 KB of zeros between objects.

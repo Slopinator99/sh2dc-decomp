@@ -227,6 +227,67 @@ class Check:
                 self.skipped.append((None, file, name))
 
 
+class Overlay(Check):
+    """One overlay of a version, seen in memory: the main executable, zeros, and the overlay file at its load address."""
+
+    def __init__(self, main, name):
+        self.version, self.name, self.main = main.version, name, main
+        self.claims, self.errors, self.skipped, self.placed, self.bad = [], [], [], {}, []
+        self.files, self.data = main.files, main.data
+        cfg = (ROOT / f"config/ntsc-u/overlays/{name}.yaml").read_text()
+        path = ROOT / re.search(r"target_path: (\S+)", cfg).group(1)
+        us = path.read_bytes()
+        mine = Path(str(path).replace("ntsc-u", self.version)).read_bytes()
+        _, _, self.base, text, _, bss = struct.unpack("<6I", us[:24])
+        _, _, self.at, mine_text, _, _ = struct.unpack("<6I", mine[:24])
+        self.text, self.end = self.base + 0x40 + text, self.base + len(us) + bss
+        self.lo, self.hi = self.at + 0x40 + mine_text, self.at + len(mine)  # the data of the overlay
+        self.rom = main.rom + bytes(self.at - VRAM - len(main.rom)) + mine
+        self.shifts, self.exact, self.gone = [], {}, set(main.gone)
+        if self.version != "ntsc-u":
+            rows = lambda f: [l.split() for l in f.read_text().splitlines() if l.split()[:1] == [name]] if f.exists() else []
+            cfg = ROOT / f"config/{self.version}"
+            self.shifts = [(int(r[1], 0), int(r[2], 0)) for r in rows(cfg / "overlay_shifts.txt")]
+            self.exact = {int(r[3], 0): int(r[1], 0) for r in rows(cfg / "overlay_functions.txt") if r[3][:2] == "0x"}
+            self.data = {**main.data, **{int(r[1], 0): None if r[2] == "-" else int(r[2], 0) for r in rows(cfg / "overlay_data_addresses.txt")}}
+        self.first = sorted(self.exact)
+
+    def move(self, a):
+        if self.first and self.first[0] <= a < self.text:
+            f = self.first[bisect.bisect_right(self.first, a) - 1]
+            return self.exact[f] + a - f
+        if self.base <= a <= self.end:
+            return a + self.at - self.base + sum(d for s, d in self.shifts if a >= s)
+        return self.main.move(a)
+
+
+def overlay_names(version):
+    """overlays this version has (the 2001 releases lack the six GX/X*)"""
+    out = []
+    for cfg in sorted((ROOT / "config/ntsc-u/overlays").glob("g[xyz]_*.yaml")):
+        path = ROOT / re.search(r"target_path: (\S+)", cfg.read_text()).group(1)
+        if Path(str(path).replace("ntsc-u", version)).exists():
+            out.append(cfg.stem)
+    return out
+
+
+def check_overlay(main, name):
+    """the data of one overlay: what its functions and src/data/overlays/<name>.c define"""
+    c = Overlay(main, name)
+    for src in sorted((ROOT / "src/overlays" / name).glob("func_[0-9A-F]*.c")):
+        f = int(src.stem[5:], 16)
+        if c.exact and f not in c.exact:
+            continue
+        o = ROOT / f"build/{c.version}/overlays/{name}/{src.stem}.o"
+        o = o if o.exists() else ROOT / f"build/ntsc-u/overlays/{name}/{src.stem}.o"
+        if o.exists():
+            c.run(o, src.relative_to(ROOT).as_posix())
+    src = ROOT / f"src/data/overlays/{name}.c"
+    if src.exists():
+        c.run(object_of(c.version, src, src.read_text()), src.relative_to(ROOT).as_posix())
+    return c
+
+
 def spans(claims, rom):
     """the claimed ranges joined; zero bytes that align the next object (less than 16) belong to it"""
     out = []
@@ -282,7 +343,7 @@ def setup():
         NAMES[new] = a
     FUNCS = link_pal.functions()
     SOURCES = [(p, p.read_text(encoding="utf-8", errors="replace")) for p in
-               (*sorted(srcpaths.matched().values()), *sorted((ROOT / "src/data").rglob("*.c")))]
+               (*sorted(srcpaths.matched().values()), *(p for p in sorted((ROOT / "src/data").rglob("*.c")) if p.parent.name != "overlays"))]
 
 
 def report(version):
@@ -302,6 +363,12 @@ def report(version):
     per = {"data": (covered(sp, VRAM, ro), ro - VRAM - code), "constants": (covered(sp, ro, end), end - ro)}
     res = {"proven": covered(sp, VRAM, 1 << 32), "extracted": covered(ex, VRAM, 1 << 32), "total": len(c.rom) - code, "sections": per,
            "differ": len(c.errors), "not_placed": len(c.skipped)}
+    proven = total = 0
+    for name in overlay_names(version):
+        o = check_overlay(c, name)
+        proven, total = proven + covered(spans(o.claims, o.rom), o.lo, o.hi), total + o.hi - o.lo
+        c.errors += [f"{name}: {e}" for e in o.errors]
+    res["overlays"], res["differ"] = (proven, total), len(c.errors)
     out = ROOT / f"build/{version}/data.json"
     out.write_text(json.dumps({**res, "spans": sp}))
     return version, res, c.errors, c.skipped
@@ -315,7 +382,7 @@ def main():
         for version, res, errors, skipped in pool.map(report, versions):
             print(f"{version}: {res['proven']:,} of {res['total']:,} bytes of data match from source ("
                   + ", ".join(f"{n} {a:,} / {b:,}" for n, (a, b) in res["sections"].items())
-                  + f"), {res['extracted']:,} more extracted, {len(errors)} objects differ, {len(skipped)} not placed")
+                  + f"), overlays {res['overlays'][0]:,} / {res['overlays'][1]:,}, {res['extracted']:,} more extracted, {len(errors)} objects differ, {len(skipped)} not placed")
             for e in errors[:None if "-v" in sys.argv else 8]:
                 print("   DIFFERS", e)
             for s in skipped if "-v" in sys.argv else ():
