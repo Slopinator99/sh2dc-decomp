@@ -4,9 +4,9 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
 typedef struct { s8 name[0x20]; s16 x20; s16 x22; s32 x24; } DemoChr;
-typedef struct { s32 x0; s8 *x4; void *x8; } Demo;
 extern SubCharacter *D_003FF780;
 extern DemoChr D_002E3860[];
 extern s8 D_003C3C50[];
@@ -51,7 +51,7 @@ static inline void copyName(s8 *a_, s8 *b_, s32 c_) {
 
     func_0029B988(a, b, c);
 }
-s32 DramaDemoInit(Demo *demo) {
+s32 DramaDemoInit(DramaDemo_PlayInfo *demo) {
     VuVec pos;
     VuVec rot;
     s8 name[0x20] __attribute__((aligned(16)));
@@ -64,7 +64,7 @@ s32 DramaDemoInit(Demo *demo) {
     pos[2] = D_003FF780->pos.z;
     pos[3] = 1.0f;
     vuUnitW(rot);
-    D_01144548 = demo->x4;
+    D_01144548 = (s8 *)demo->adr_dds_top;
     func_0029B7D0(D_01144548, D_003C3C50, 3);
     D_01144548 += 0x10;
     D_01144FA8 = DdsReadShort();
@@ -116,7 +116,7 @@ s32 DramaDemoInit(Demo *demo) {
         }
     }
     if ((D_01144FB8 >> 2) & 1) {
-        DramaDemoAnimationStart(demo->x8);
+        DramaDemoAnimationStart(demo->adr_anim);
         D_01144FB8 &= ~4;
     }
     if (D_01144FB8 & 1) {

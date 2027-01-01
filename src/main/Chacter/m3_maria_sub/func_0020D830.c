@@ -1,10 +1,10 @@
 /* MariaUpdateStatusExecPhase1 (src/Chacter/m3_maria_sub.c, beta debug symbols, fill) */
 #include "types.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 mar_main_st_set();
 extern u8 D_003FF7F1;
-extern void *pmaria_sub_status_flag;
+extern SubCharacter *pmaria_sub_status_flag;
 extern s16 D_011C1A34;
 extern u8 D_011C1A36;
 extern f32 D_011C1C58;
@@ -27,7 +27,7 @@ void MariaUpdateStatusExecPhase1(void) {
                 mar_main_st_set(7, &pmaria_sub_status_flag);
                 return;
             }
-            if ((D_011C1C84 >= 0x190) || (M2C_FIELD(pmaria_sub_status_flag, f32 *, 0x16C) < 50.0f)) {
+            if ((D_011C1C84 >= 0x190) || (pmaria_sub_status_flag->battle.hp_rate < 50.0f)) {
                 mar_main_st_set(4, &pmaria_sub_status_flag);
                 return;
             }

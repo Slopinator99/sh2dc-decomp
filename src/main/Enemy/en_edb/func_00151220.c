@@ -3,6 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
 
 f32 * func_00145A10(void *);
 f32 enCalcDirection(f32 *, f32 *);
@@ -12,8 +13,7 @@ s32 enEDBCheckMark(void *, s32);
 void shSinCosV_Scale(f32 *, f32, f32);
 typedef struct { s8 p0[0x30]; VuVec x30; } E40;
 extern E40 D_002D2FB0[];
-typedef struct { s8 p0[0x20]; s32 x20; s8 p24[0x9C]; s8 xC0[0x10]; } Arg0;
-s32 enEDBGetNearMeat(Arg0 *arg0) {
+s32 enEDBGetNearMeat(EnLOCAL_DATA *arg0) {
     VuVec sp70;
     VuVec sp80;
     VuVec sp90;
@@ -34,7 +34,7 @@ s32 enEDBGetNearMeat(Arg0 *arg0) {
             vuCopy(sp70, D_002D2FB0[var_s0].x30);
             shSinCosV_Scale(sp90, enCalcDirection(sp70, (f32 *)(temp_s3)), 500.0f);
             vuAdd(sp70, sp70, sp90);
-            temp_f0 = enCheckPath(arg0, sp70, (f32 *)(arg0->x20 + 0x20));
+            temp_f0 = enCheckPath(arg0, sp70, (f32 *)((s32)arg0->scp + 0x20));
             if ((temp_f0 < 0.0f) && !(vuDistXZ(sp70, temp_s3) < 2000.0f)) {
                 temp_f0_2 = -temp_f0;
                 if (temp_f0_2 < var_f20) {
@@ -46,7 +46,7 @@ s32 enEDBGetNearMeat(Arg0 *arg0) {
         }
     }
     if (var_s2 != -1) {
-        vuCopy((s8 *)arg0->xC0, sp80);
+        vuCopy((s8 *)(s8 *)&arg0->u, sp80);
         enEDBSetMark(arg0, var_s2);
     }
     return var_s2;

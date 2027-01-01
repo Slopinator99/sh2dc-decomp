@@ -1,18 +1,12 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "sh2_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
 
-typedef struct {
-    s32 a, b, c;
-    u8 pad[0x40 - 0xC];
-    s16 s40;
-    s16 s42;
-    u8 pad44[4];
-} Msg;
 typedef struct { u8 pad[0x164]; f32 hp; f32 max; } Pl;
 typedef union { f32 f; s32 i; } FI;
 extern FI D_1137700;
@@ -36,8 +30,8 @@ void shSdCall(s32, s32, s32, s32);
 s32 shSdStat(void);
 void EvSubPictureStart();
 void func_1B69D0();
-void shQzero(Msg *, s32);
-void PictureDraw(Msg *);
+void shQzero(PicDraw_Data *, s32);
+void PictureDraw(PicDraw_Data *);
 void func_242590();
 void func_242730();
 void ScreenEffectFadeStart(s32, f32);
@@ -51,7 +45,7 @@ void func_19AFA0();
 /* Loads 26 files into consecutive 2 KB-aligned buffers, then the opening states. func_242730 takes the 1 the
    switch compare left in a0. */
 s32 func_01F25D70(void) {
-    Msg m;
+    PicDraw_Data m;
     s32 i;
 
     if (D_1137720 != 0 && func_1D1100(0, 0x40000000000000ULL) != 0) {
@@ -88,7 +82,7 @@ s32 func_01F25D70(void) {
     case 1:
         EvSubPictureStart();
         shQzero(&m, 0x44);
-        m.s40 = 0;
+        m.otp = 0;
         PictureDraw(&m);
         func_1B69D0();
         if ((shSdStat() & 0xF0) != 0x40 && (shSdStat() & 0xF0) != 0x50) {

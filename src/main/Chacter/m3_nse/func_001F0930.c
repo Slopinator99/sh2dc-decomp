@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 /* shCharacterEnemyNSEAnimeSetP (src/Chacter/m3_nse.c, beta debug symbols, fill) */
 #include "sub_character.h"
-typedef struct { int v[3]; } Ent12;
+#include "sh2_types.h"
 short shCharacterGetModelID(SubCharacter *);
 int shCharacterGetAnimeAdrForPlay(SubCharacter *);
-void shCharacterAnimeSet(SubCharacter *, int, signed char, Ent12 *, int);
-extern Ent12 nse_anim[];
+void shCharacterAnimeSet(SubCharacter *, int, signed char, _AnimeInfo *, int);
+extern _AnimeInfo nse_anim[];
 
 int shCharacterEnemyNSEAnimeSetP(SubCharacter *arg0, int arg1, int arg2) {
-    Ent12 *e;
+    _AnimeInfo *e;
 
     if (shCharacterGetModelID(arg0) == 0x207 || shCharacterGetModelID(arg0) == 0x20B) {
         e = &nse_anim[arg1 - 0x157C];

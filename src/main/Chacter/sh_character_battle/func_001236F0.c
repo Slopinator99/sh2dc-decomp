@@ -3,19 +3,21 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
+#include "sh2_types.h"
 
 s32 PlayerNowItemName(s32);
-s32 shCharacterAnimeFrameGet_(void *, s32);
+s32 shCharacterAnimeFrameGet_(SubCharacter *, s32);
 s32 shGetJamesWeaponEndPos();
 s32 func_00122850();
 f32 shGetHumanAttackSprayPos(s32, float *, float *, float *);
-void clBattleAddQue(void *);
+void clBattleAddQue(_CL_BATTLE_QUE *);
 void SeCallPos(s32, f32, f32 *, s32);
 s32 ItemWeaponShoot(s32, s32);
 f32 shGetDT(void);
 void GameJamesDamagedCountUp(s32);
 s32 func_002C1DF0(f32);
-extern int D_003FF780;
+extern SubCharacter *D_003FF780;
 extern int D_003FF8B4;
 extern f32 D_003FFC14;
 extern f32 D_003FFC90;
@@ -27,10 +29,9 @@ extern s32 D_003C136C;
 extern s32 D_003C1370;
 extern f32 D_004065D0;
 extern f32 sh2_battle_wall_hit;
-typedef struct { s8 p0[0x184]; u8 x184; } Arg0;
 typedef struct { s16 x0; s16 x2; void *x4; s8 p8[8]; f32 x10[4]; f32 x20[4]; s8 x30[0x20]; } Que __attribute__((aligned(16)));
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-void shBattleAttackByHumanFog(Arg0 *arg0, u16 arg1) {
+void shBattleAttackByHumanFog(SubCharacter *arg0, u16 arg1) {
     VuVec sp50;
     VuVec sp60;
     VuVec sp70;
@@ -49,7 +50,7 @@ void shBattleAttackByHumanFog(Arg0 *arg0, u16 arg1) {
 
     temp_a1 = arg1 & 0xFFFF;
     if ((temp_a1 == 0xA) || (temp_a1 == 0xB)) {
-        arg0->x184 = 0;
+        arg0->battle.se = 0;
         return;
     }
     if (D_003FFC90 == 0.0f) {
@@ -86,7 +87,7 @@ void shBattleAttackByHumanFog(Arg0 *arg0, u16 arg1) {
         spA0.x2 = (s16)arg1 + 0x100;
         spA0.x0 = *(u16 *)((s8 *)&D_003C1362 + ((arg1 & 0xFFFF) * 0x24));
         spA0.x4 = arg0;
-        clBattleAddQue(&spA0);
+        clBattleAddQue((_CL_BATTLE_QUE *)&spA0);
         if (var_s0 == 0) {
             sh2_battle_wall_hit += 150.0f;
             spA0.x20[0] = sp50[0] + (sp70[0] * sh2_battle_wall_hit);
@@ -113,18 +114,18 @@ void shBattleAttackByHumanFog(Arg0 *arg0, u16 arg1) {
         }
         func_00122850(arg0, sp80, sp90, var_s1);
     }
-    if (arg0->x184 == 0) {
+    if (arg0->battle.se == 0) {
         if (!D_003FFC14) {
             D_003FFC14 = 0.7f;
             SeCallPos(0x2B27, D_003FFC14, sp50, 0);
         }
-        arg0->x184 = 1;
+        arg0->battle.se = 1;
     }
     D_003FFC90 -= shGetDT();
     if (D_01236254 >= 2) {
-        *(f32 *)((s8 *)D_003FF780 + 0x164) = *(f32 *)((s8 *)D_003FF780 + 0x164) - shGetDT();
+        D_003FF780->battle.hp = D_003FF780->battle.hp - shGetDT();
         GameJamesDamagedCountUp(func_002C1DF0(shGetDT()));
-        *(f32 *)((s8 *)D_003FF780 + 0x164) = CLAMP(*(f32 *)((s8 *)D_003FF780 + 0x164), 0.0f, *(f32 *)((s8 *)D_003FF780 + 0x168));
+        D_003FF780->battle.hp = CLAMP(D_003FF780->battle.hp, 0.0f, D_003FF780->battle.hp_max);
     }
     if (D_003FFC90 <= 0.0f) {
         temp_s0_2 = PlayerNowItemName(D_003FFCAC);

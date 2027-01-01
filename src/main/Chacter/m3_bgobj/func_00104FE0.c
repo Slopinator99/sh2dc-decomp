@@ -1,27 +1,28 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sh2_types.h"
+#include "sub_character.h"
 
-typedef struct { s32 v[3]; } Ent12;
-s32 shCharacterGetAnimeAdrForPlay(s8 *);
+s32 shCharacterGetAnimeAdrForPlay(SubCharacter *);
 s16 shCharacterGetModelID(void);
-void SCAnimeTypeSwitch(s8 *, s32);
-void SCStayModelSwitch(s8 *, s32);
-void shCharacterAnimeSet(s8 *, s32, s32, Ent12 *, s32);
-extern Ent12 D_003BE7C0[];
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void SCStayModelSwitch(SubCharacter *, s32);
+void shCharacterAnimeSet(SubCharacter *, s32, s32, _AnimeInfo *, s32);
+extern _AnimeInfo D_003BE7C0[];
 
-s32 shCharacterObjectAnimeSetP(s8 *arg0, s32 arg1) {
+s32 shCharacterObjectAnimeSetP(SubCharacter *arg0, s32 arg1) {
     s16 r;
-    Ent12 *e;
+    _AnimeInfo *e;
 
     r = shCharacterGetModelID();
     SCAnimeTypeSwitch(arg0, 1);
     SCStayModelSwitch(arg0, 0);
     SCStayModelSwitch(arg0, 0);
-    if (*(s16 *)(arg0 + 0x10) == 0x40B) {
-        *(s32 *)(arg0 + 0x38) = 0;
-        *(s32 *)(arg0 + 0x30) = 0;
-        *(s32 *)(arg0 + 0x34) = 0x40490FDB;
+    if (arg0->kind == 0x40B) {
+        *(s32 *)((s8 *)arg0 + 0x38) = 0;
+        *(s32 *)((s8 *)arg0 + 0x30) = 0;
+        *(s32 *)((s8 *)arg0 + 0x34) = 0x40490FDB;
     }
     if ((r >> 8) == 4) {
         e = &D_003BE7C0[arg1 - V2001(0x282A, 0x2807)];

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 int sh2gfw_Get_ChrClip_FLG(void);
 s32 sh2gfw_Check_ClipOKChar(void *);
@@ -14,8 +15,7 @@ extern s32 D_004C1020;
 extern f32 chr_clip_cos;
 extern f32 D_004C103C;
 extern f32 D_004C1044;
-typedef struct { s8 p0[0x10]; s16 x10; s8 p12[0xE]; s8 x20[0x10]; } Arg0;
-s32 Check_Draw_Chara(Arg0 *arg0) {
+s32 Check_Draw_Chara(SubCharacter *arg0) {
     VuVec sp30;
     VuVec sp40;
     VuVec sp50;
@@ -31,13 +31,13 @@ s32 Check_Draw_Chara(Arg0 *arg0) {
     if (sh2gfw_Check_ClipOKChar(arg0) == 0) {
         return 1;
     }
-    vuSub(sp30, (s8 *)arg0->x20, (s8 *)(&D_004C1010));
+    vuSub(sp30, (s8 *)(s8 *)&arg0->pos, (s8 *)(&D_004C1010));
     temp_f2 = vuLength(sp30);
     if (!(temp_f2 <= (500.0f + chr_clip_cos))) {
         return 0;
     }
-    if (arg0->x10 < V2001S(0x12F, 0x12F, 0x12E)) {
-        if ((arg0->x10 <= 0x103) || (arg0->x10 == 0x105)) {
+    if (arg0->kind < V2001S(0x12F, 0x12F, 0x12E)) {
+        if ((arg0->kind <= 0x103) || (arg0->kind == 0x105)) {
             D_002D2A40 = 0.15f;
         } else {
             D_002D2A40 = 0.342f;
@@ -51,7 +51,7 @@ s32 Check_Draw_Chara(Arg0 *arg0) {
         }
         goto block_24;
     }
-    if ((arg0->x10 >= 0x300) && (arg0->x10 < 0x30D)) {
+    if ((arg0->kind >= 0x300) && (arg0->kind < 0x30D)) {
         if (temp_f2 < 3500.0f) {
             return 1;
         }

@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 LoadProgram_Vu0();
 s32 MakeData0();
 s32 MakeCalcPartPacket();
@@ -10,14 +10,14 @@ s32 TransferToSPR();
 s32 PrepareSort();
 s32 DrawPart0();
 
-void DrawParts0(s32 arg0, s8 *arg1, s32 arg2) {
+void DrawParts0(ktVif1Ot2 *arg0, Model *arg1, ModelWork *arg2) {
     s32 temp_s2;
     s32 *var_s3;
     s32 var_s4;
     s32 *temp_s5;
 
-    temp_s2 = M2C_FIELD(arg1, s32 *, 0x28);
-    var_s3 = (int *)(arg1 + M2C_FIELD(arg1, s32 *, 0x2C));
+    temp_s2 = arg1->n_vu0_parts;
+    var_s3 = (int *)((s8 *)arg1 + arg1->vu0_parts_offset);
     if (temp_s2 != 0) {
         LoadProgram_Vu0();
         MakeData0();

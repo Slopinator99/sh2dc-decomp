@@ -79,8 +79,9 @@ Can run next to stage 2, because typing a table usually settles its struct.
 1. **Shared structs:** one header each for the types that many files define again (characters, enemies, collision, shadow
    lights, effects). Start with the ones used most.
    State 2027-01-01: characters done (`include/sub_character.h`) and monsters' work data (`include/enemy_work.h`),
-   about 300 files.
+   about 300 files. State 2027-01-02: 184 more types from the beta (`include/sh2_types.h` and `include/<Dir>/`).
 2. **Raw offsets to fields** in the files that use `M2C_FIELD`.
+   State 2027-01-02: 244 files left.
 3. **Names:** 2,057 main functions have no original name. Use the beta symbols where they fit; any name of our own is marked as ours.
    State 2027-01-02: every name the beta gives is used in the code.
 4. **Overlay duplicates:** functions that are the same in several overlays come from one shared file where the match allows it.

@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 /* MariaSpeedDownToStand and mar_timer_set .. mar_sub_damage (src/Chacter/m3_maria_sub.c, beta debug symbols).
    One file because MariaSpeedDownToStand and mar_timer_set are static: their callers keep the argument in a1 (and v0
    free) across the calls, which mwcc only does for a static callee defined earlier in the same file. The functions
@@ -54,18 +55,18 @@ extern s32 D_011C1D88;
 
 extern u8 D_011C1A3B;
 
-static void MariaSpeedDownToStand(s8 *p) {
+static void MariaSpeedDownToStand(SubCharacter *p) {
     switch (D_011C1A3B) {
     case 7:
-        *(f32 *)(p + 0xAC) -= 10.0f * D_011C1D80;
+        p->spd -= 10.0f * D_011C1D80;
         break;
     default:
-        *(f32 *)(p + 0xAC) -= 8.0f * D_011C1D80;
+        p->spd -= 8.0f * D_011C1D80;
         break;
     }
     {
-        f32 v = *(f32 *)(p + 0xAC);
-        *(f32 *)(p + 0xAC) = (v > 0.0f) ? v : 0.0f;
+        f32 v = p->spd;
+        p->spd = (v > 0.0f) ? v : 0.0f;
     }
 }
 
@@ -233,13 +234,13 @@ void func_0020B560(void) {
 void func_0020B5A0(s8 *p) {
     mar_timer_set(0, p);
     D_011C1C84 -= D_011C1D88;
-    MariaSpeedDownToStand(p);
+    MariaSpeedDownToStand((SubCharacter *)p);
 }
 
 void mar_sub_relax(s8 *p) {
     mar_timer_set(3, p);
     D_011C1C84 -= D_011C1D88;
-    MariaSpeedDownToStand(p);
+    MariaSpeedDownToStand((SubCharacter *)p);
     switch (D_011C1C8E) {
     case 0:
         if (D_011C1A44 & 1) {
@@ -269,7 +270,7 @@ void mar_sub_relax(s8 *p) {
 
 void mar_sub_relax_off(s8 *p) {
     mar_timer_set(0, p);
-    MariaSpeedDownToStand(p);
+    MariaSpeedDownToStand((SubCharacter *)p);
     if (D_011C1A44 & 1) {
         mar_flg_off(&D_011C1A3C, 4);
         mar_flg_on(&D_011C1A3C, 1);
@@ -280,7 +281,7 @@ void mar_sub_afraid(s8 *p) {
     shCharacterAnimeFrameGet();
     mar_timer_set(2);
     D_011C1C84 -= D_011C1D88;
-    MariaSpeedDownToStand(p);
+    MariaSpeedDownToStand((SubCharacter *)p);
     if (D_011C1A44 & 1) {
         mar_flg_off(&D_011C1A3C, 8);
         mar_flg_on(&D_011C1A3C, 1);
@@ -297,7 +298,7 @@ void mar_sub_tired(s8 *p) {
     *(f32 *)(p + 0x164) = t;
     *(f32 *)(p + 0x164) = (t < 0.0f) ? 0.0f : ((t > *(f32 *)(p + 0x168)) ? *(f32 *)(p + 0x168) : t);
     *(f32 *)(p + 0x16C) = (100.0f * *(f32 *)(p + 0x164)) / *(f32 *)(p + 0x168);
-    MariaSpeedDownToStand(p);
+    MariaSpeedDownToStand((SubCharacter *)p);
     if ((D_011C1C84 < (D_011C1C88 >> 1) && !(*(f32 *)(pmaria_sub_status_flag.p0 + 0x16C) < 50.0f)) || !(D_011C1C58 < 1000.0f)) {
         mar_flg_off(&D_011C1A3C, 0x10);
         mar_flg_on(&D_011C1A3C, 1);
@@ -309,7 +310,7 @@ void mar_sub_onestep(s8 *p) {
 
     mar_timer_set(1);
     D_011C1C84 -= D_011C1D88;
-    MariaSpeedDownToStand(p);
+    MariaSpeedDownToStand((SubCharacter *)p);
     f = shCharacterAnimeFrameGet();
     if (D_011C1A34 == 1) {
         *(f32 *)(p + 0xB8) = 0.0f;
@@ -406,7 +407,7 @@ void mar_sub_damage(s8 *p) {
 
     info = shCharacterAnimeGetInfo();
     mar_timer_set(4);
-    MariaSpeedDownToStand(p);
+    MariaSpeedDownToStand((SubCharacter *)p);
     f = shCharacterAnimeFrameGet();
     if (*(u16 *)(p + 0x130) != 0) {
         *(f32 *)(p + 0xB8) = shAngleRegulate(shAtan2(*(f32 *)(p + 0x128), *(f32 *)(p + 0x120)) - *(f32 *)(p + 0x34));

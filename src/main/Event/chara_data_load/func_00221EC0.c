@@ -1,10 +1,7 @@
 /* CFLAGS: -O2,p */
 /* CharaDataBackInit (src/Event/chara_data_load.c, beta debug symbols) */
 #include "sub_character.h"
-typedef struct {
-    int id;
-    char pad4[0x10];
-} CharaItem;
+#include "sh2_types.h"
 typedef struct {
     signed char ctgry;
     char pad1[7];
@@ -24,23 +21,23 @@ SubCharacter *shCharacter_Manage_GetCharacterList(void);         /* shCharacter_
 void shCharacter_Manage_SetDataAdresss(SubCharacter *c);       /* shCharacter_Manage_SetDataAdresss */
 extern MemAdmin D_011F2B40[];
 
-void CharaDataBackInit(CharaItem *list) {
+void CharaDataBackInit(CharaData_DemoList *list) {
     int i;
-    CharaItem *p;
+    CharaData_DemoList *p;
     int k;
     SubCharacter *c;
     int id;
 
     i = 0;
-    while (list != 0 && (id = (p = &list[i])->id) != 0) {
+    while (list != 0 && (id = (p = &list[i])->kind) != 0) {
         k = SeekMemAdminKind(id);
-        sh2gfw_Delete_Model_from_CharaID(p->id);
+        sh2gfw_Delete_Model_from_CharaID(p->kind);
         {
             int a1 = D_011F2B40[k].x08;
             int a2 = D_011F2B40[k].x14;
             int a3 = D_011F2B40[k].x2C;
             int t0 = D_011F2B40[k].x20;
-            sh2gfw_ModelDrawInit_for_BackgroundLoad(p->id, a1, a2, a3, t0);
+            sh2gfw_ModelDrawInit_for_BackgroundLoad(p->kind, a1, a2, a3, t0);
         }
         i++;
         asm { nop }

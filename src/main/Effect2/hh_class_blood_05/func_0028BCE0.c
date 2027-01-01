@@ -1,19 +1,20 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "Effect2/hh_class_blood_05.h"
+#include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 rand();
 extern f32 D_003A9C10;
 
-s32 func_0028BCE0(s8 *arg0, s8 *arg1) {
+s32 func_0028BCE0(HH_Object_Blood_05 *arg0, ImpactQueue_Element *arg1) {
     f32 k1 = 0.5494505f;
     f32 k2 = 1.098901f;
 
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, f32 *, 0x20) = M2C_FIELD(arg1, f32 *, 0x20) * k1;
-    M2C_FIELD(arg0, f32 *, 0x24) = M2C_FIELD(arg1, f32 *, 0x24) * k2;
-    M2C_FIELD(arg0, f32 *, 0x28) = M2C_FIELD(arg1, f32 *, 0x28) * k1;
-    M2C_FIELD(arg0, f32 *, 0x2C) = 2450.0f * D_003A9C10 * k2;
-    M2C_FIELD(arg1, s32 *, 0x3C) = rand() & 7;
+    arg0->x14[1] = 0;
+    arg0->Verocity_0[0] = arg1->Option.Vector[2][0] * k1;
+    arg0->Verocity_0[1] = arg1->Option.Vector[2][1] * k2;
+    arg0->Verocity_0[2] = arg1->Option.Vector[3][0] * k1;
+    arg0->Verocity_0[3] = 2450.0f * D_003A9C10 * k2;
+    arg1->Option.Int_Value[1] = rand() & 7;
     return 0;
 }

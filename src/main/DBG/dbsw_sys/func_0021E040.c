@@ -5,16 +5,10 @@
    mwcc only does for a static callee defined earlier in the same file. The functions in between stay in their own
    files or in asm; tools/link.py merges them in. */
 #include "types.h"
+#include "sh2_types.h"
 
 #define NULL ((void *)0)
 
-typedef struct CmdServStat {
-    int qsize;
-    int qlen;
-    int id;
-    int last_id;
-    int clen;
-} CmdServStat;
 
 void func_001D1510();
 void dbScrPrintThreAll();

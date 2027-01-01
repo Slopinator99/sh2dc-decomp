@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
 /* DATA: 0x00373FA0 */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0xC]; s16 unkC, unkE, unk10, unk12; s8 p14[8]; s32 unk1C, unk20, unk24, unk28; u8 unk2C, unk2D, unk2E; s8 p2F[0x11]; s16 unk40; s16 unk42; } Sp;
-extern Sp D_011C1720;
-void PictureDraw(Sp *);
+extern PicDraw_Data D_011C1720;
+void PictureDraw(PicDraw_Data *);
 void func_001FF1C0(s32 n, s32 x, s32 y) {
     u8 t[15][2] = {
         { 1, 2 },
@@ -25,22 +25,22 @@ void func_001FF1C0(s32 n, s32 x, s32 y) {
         { 131, 196 },
     };
     s32 u, v;
-    D_011C1720.unkC = (x - 0x100) << 4;
-    D_011C1720.unkE = (y - 0x100) << 4;
-    D_011C1720.unk10 = (x - 0xE8) << 4;
-    D_011C1720.unk12 = (y - 0xE8) << 4;
-    D_011C1720.unk42 |= 2;
+    D_011C1720.x0 = (x - 0x100) << 4;
+    D_011C1720.y0 = (y - 0x100) << 4;
+    D_011C1720.x1 = (x - 0xE8) << 4;
+    D_011C1720.y1 = (y - 0xE8) << 4;
+    D_011C1720.status |= 2;
     u = t[n][0] << 4;
-    D_011C1720.unk1C = u;
+    D_011C1720.us0 = u;
     v = t[n][1] << 4;
-    D_011C1720.unk20 = v;
-    D_011C1720.unk24 = u + 0x3C0;
-    D_011C1720.unk28 = v + 0x3C0;
-    D_011C1720.unk42 |= 4;
-    D_011C1720.unk2C = 0x80;
-    D_011C1720.unk2D = 0x80;
-    D_011C1720.unk2E = 0x80;
-    D_011C1720.unk42 |= 0x10;
-    D_011C1720.unk40 = 1;
+    D_011C1720.vt0 = v;
+    D_011C1720.us1 = u + 0x3C0;
+    D_011C1720.vt1 = v + 0x3C0;
+    D_011C1720.status |= 4;
+    D_011C1720.r = 0x80;
+    D_011C1720.g = 0x80;
+    D_011C1720.b = 0x80;
+    D_011C1720.status |= 0x10;
+    D_011C1720.otp = 1;
     PictureDraw(&D_011C1720);
 }

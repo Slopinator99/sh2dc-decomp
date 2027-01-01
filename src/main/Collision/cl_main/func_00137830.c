@@ -3,11 +3,10 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sh2_types.h"
 
-typedef struct { s8 p0[0x10]; f32 x10[4]; f32 x20[4]; f32 x30[4]; } Wall;
-typedef struct { s8 p0[0x10]; f32 x10[4]; f32 x20[4]; } Column;
-typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; Wall *x30; } __attribute__((aligned(16))) Hit;
-void clCalcPlaneEquation(Wall *, f32 *);
+typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; _CL_HITPOLY_PLANE *x30; } __attribute__((aligned(16))) Hit;
+void clCalcPlaneEquation(_CL_HITPOLY_PLANE *, f32 *);
 s32 clCheckSubWallToColumn(Hit *, f32 *, f32 *, f32 *);
 static inline void columnPush(void *c_, void *l_, void *d_) {
     register void *d;
@@ -76,7 +75,7 @@ static inline s32 checkSubWall(Hit *a_, f32 *b_, f32 *c_, f32 *d_) {
 
     return clCheckSubWallToColumn(a, b, c, d);
 }
-void clCheckColumn2WallHit(Hit *out, Wall *wall, Column *col) {
+void clCheckColumn2WallHit(Hit *out, _CL_HITPOLY_PLANE *wall, _CL_HITPOLY_COLUMN *col) {
     Hit hit;
     VuVec plane;
     VuVec d;
@@ -86,25 +85,25 @@ void clCheckColumn2WallHit(Hit *out, Wall *wall, Column *col) {
     f32 t1;
 
     out->x0 = 0;
-    vuSub(d, col->x10, wall->x30);
+    vuSub(d, (f32 *)&col->p, wall->p[2]);
     clCalcPlaneEquation(wall, plane);
     if (vuInnerProduct(plane, d) < 0.0f) {
         return;
     }
-    if (checkSubWall(&hit, wall->x10, wall->x30, col->x10) == 1) {
-        vuCopy(line[0], wall->x10);
-        vuCopy(line[1], wall->x30);
+    if (checkSubWall(&hit, wall->p[0], wall->p[2], (f32 *)&col->p) == 1) {
+        vuCopy(line[0], wall->p[0]);
+        vuCopy(line[1], wall->p[2]);
         vuSub(e, line[0], line[1]);
         e[1] = 0.0f;
         d[1] = 0.0f;
         t0 = vuInnerProduct(e, d);
         vuSub(e, line[1], line[0]);
-        vuSub(d, col->x10, line[0]);
+        vuSub(d, (f32 *)&col->p, line[0]);
         e[1] = 0.0f;
         d[1] = 0.0f;
         t1 = vuInnerProduct(e, d);
         if ((t0 < 0.0f && t1 >= 0.0f) || (t0 >= 0.0f && t1 < 0.0f)) {
-            columnPush(col->x10, line, hit.x20);
+            columnPush((f32 *)&col->p, line, hit.x20);
             out->x0 = 2;
         } else {
             out->x0 = 1;

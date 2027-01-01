@@ -1,30 +1,24 @@
 /* enBOSCtrlAttack2 (src/Enemy/en_bos.c, beta debug symbols, align) */
 #include "version.h"
-typedef struct S {
-    char pad[2];
-    char b2;
-    char b3;
-    char pad2[0x10];
-    int f14;
-} S;
+#include "enemy_work.h"
 
 int enCheckDamage();
-int enBOSCheckDamage(S *);
-void func_00143BA0(S *, int);
-void enAttackStart(S *);
-void enFlagSetCritical(S *);
-void enAttackCheck(S *, int);
-void enFlagResetCritical(S *);
-void func_001437C0(S *);
+int enBOSCheckDamage(EnLOCAL_DATA *);
+void func_00143BA0(EnLOCAL_DATA *, int);
+void enAttackStart(EnLOCAL_DATA *);
+void enFlagSetCritical(EnLOCAL_DATA *);
+void enAttackCheck(EnLOCAL_DATA *, int);
+void enFlagResetCritical(EnLOCAL_DATA *);
+void func_001437C0(EnLOCAL_DATA *);
 
-void enBOSCtrlAttack2(S *a0) {
+void enBOSCtrlAttack2(EnLOCAL_DATA *a0) {
     if (enCheckDamage() != 0) {
         switch (enBOSCheckDamage(a0)) {
 #ifdef VERSION_2001
         case 1:
             do {
-                a0->b2 = 1;
-                a0->b3 = 0;
+                a0->mlv = 1;
+                a0->slv = 0;
             } while (0);
         case 2:
             return;
@@ -32,25 +26,25 @@ void enBOSCtrlAttack2(S *a0) {
     }
 #else
         case 1:
-            a0->b2 = 1;
-            a0->b3 = 0;
+            a0->mlv = 1;
+            a0->slv = 0;
             return;
         case 2:
             return;
         }
     }
 #endif
-    switch (a0->b3) {
+    switch (a0->slv) {
     case 0:
         func_00143BA0(a0, 7);
         enAttackStart(a0);
         enFlagSetCritical(a0);
-        a0->b3++;
+        a0->slv++;
     case 1:
         enAttackCheck(a0, V2001(0x43, 0x3D));
-        if (a0->f14 == -1) {
-            a0->b2 = 0;
-            a0->b3 = 0;
+        if (a0->anim_n == -1) {
+            a0->mlv = 0;
+            a0->slv = 0;
             enFlagResetCritical(a0);
         }
     }

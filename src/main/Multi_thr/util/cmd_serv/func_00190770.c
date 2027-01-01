@@ -1,11 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct 
-{
-  void *f;
-  s32 p[3];
-} Q;
 typedef struct 
 {
   s32 sem;
@@ -44,12 +40,12 @@ s32 CmdQueuePut0(void *work, void *func)
     if (func)
   {
     qnext = serv->qnext;
-    queue[qnext].f = func;
+    (*(void * *)&queue[qnext].u32[0]) = func;
     qnext++;
     while (qnext >= qsize)
       qnext -= qsize;
 
-    queue[qnext].f = 0;
+    (*(void * *)&queue[qnext].u32[0]) = 0;
     qnext++;
     while (qnext >= qsize)
       qnext -= qsize;

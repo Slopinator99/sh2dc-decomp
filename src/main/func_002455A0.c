@@ -1,18 +1,12 @@
 /* CFLAGS: -O2,p */
 /* Object_Draw (src/Effect2/hh_class_blood_01.c, beta debug symbols) */
 #include "types.h"
+#include "Effect2/hh_class_blood_01.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct {
     u128 *pCurrent;
 } _anon0;
-typedef struct {
-    u8 Header[0x14];
-    u32 Vertex_Kind;        /* 0x14 */
-    u8 pad18[0x18];
-    f32 Alpha;              /* 0x30 */
-    f32 Scale;              /* 0x34 */
-} HH_Object_Blood_01;
 typedef struct {
     f32 *pVertex;
     u32 pad[3];
@@ -55,7 +49,7 @@ u32 func_002455A0(HH_Object_Blood_01 *pThis, u8 *pElement, f32 *Current_Position
     f32 Rgba[4];
 
     pPk = HH_Vif1Packet_Current_Get();
-    pVertex = D_00399EB0[pThis->Vertex_Kind].pVertex;
+    pVertex = D_00399EB0[pThis->x14[0]].pVertex;
     pStq = D_00399EC0[*(u32 *)(pElement + 0x3C)];
     {
         f32 *base = D_00399F70;

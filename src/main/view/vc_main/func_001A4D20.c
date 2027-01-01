@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 f32 shAtan2(f32, f32);
 s32 vbCalcViewScreenMatrix();
 extern f32 D_010F6C10;
@@ -12,7 +12,7 @@ extern f32 D_010F6D94;
 extern f32 D_010F6D98;
 extern s32 D_010F6D9C;
 
-void vcChangeProjectionValue(s8 *arg0) {
+void vcChangeProjectionValue(_VC_WORK *arg0) {
     f32 var_f1;
 
     if (D_010F6D9C != 0) {
@@ -33,7 +33,7 @@ void vcChangeProjectionValue(s8 *arg0) {
         }
         D_010F6C10 = var_f1;
         vbCalcViewScreenMatrix();
-        M2C_FIELD(arg0, f32 *, 0x48) = shAtan2(D_010F6C10, D_010F6C14) / 2.0f;
-        M2C_FIELD(arg0, f32 *, 0x44) = shAtan2(D_010F6C10, D_010F6C18) / 2.0f;
+        arg0->user_cam_mv_prm.accel_xz = shAtan2(D_010F6C10, D_010F6C14) / 2.0f;
+        arg0->scr_half_ang_wx = shAtan2(D_010F6C10, D_010F6C18) / 2.0f;
     }
 }

@@ -1,8 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 void shCharacterGetPartsMatrixForShadow(float mat[4], unsigned short kind, unsigned short id, unsigned int parts_name);
 void vwGetViewPosition(float* pos);
 int sh2shd_add_map_to_shadow_off_work();
@@ -13,7 +13,7 @@ int sh2shd_off_char_all_parts();
 void sh2shd_del_jms_upper_body();
 int func_001AEFD0(float x, float lo, float hi);
 float get_demo_frame(void);
-extern int D_003FF780;
+extern SubCharacter *D_003FF780;
 
 void func_00274850(s32 arg0) {
     f32 sp30[4];
@@ -108,7 +108,7 @@ void func_00274850(s32 arg0) {
         }
         break;
     case 0x32:
-        if (!(M2C_FIELD(D_003FF780, f32 *, 0x28) <= -222800.0f)) {
+        if (!(D_003FF780->pos.z <= -222800.0f)) {
             sh2shd_add_map_to_shadow_off_work(0x96);
             sh2shd_off_obj(0x96, 8);
             return;

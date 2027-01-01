@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
+#include "sub_character.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct _anon_anime_0 _anon_anime_0;
@@ -51,8 +52,8 @@ s32 enGetDownMotion(EnLOCAL_DATA *dp) {
     s32 front;
     s32 r;
 
-    w = M2C_FIELD(dp, s8 **, 0x20) + 0x110;
-    a = shAngleRegulate(shAtanV(w + 0x10) - M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34));
+    w = (s8 *)dp->scp + 0x110;
+    a = shAngleRegulate(shAtanV(w + 0x10) - dp->scp->rot.y);
     front = (fabsf(a) > 1.5707964f) ? 0 : 1;
     switch (dp->last_atk) {
 #ifdef VERSION_2001

@@ -1,10 +1,10 @@
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
-void enCheckHitEyes2(s8 *, f32 *, f32 *);
+void enCheckHitEyes2(EnLOCAL_DATA *, f32 *, f32 *);
 
-void func_00149050(s8 *arg0, register f32 *arg1, register f32 *arg2) {
+void func_00149050(EnLOCAL_DATA *arg0, register f32 *arg1, register f32 *arg2) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     register f32 *p;
@@ -20,12 +20,12 @@ void func_00149050(s8 *arg0, register f32 *arg1, register f32 *arg2) {
         lq t7, 0(arg1)
         sq t7, 0(p)
     }
-    if (M2C_FIELD(arg0, s32 *, 0x10) & 0x40) {
-        y = M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x24) + M2C_FIELD(arg0, f32 *, 0x94);
+    if (arg0->flag & 0x40) {
+        y = arg0->scp->pos.y + arg0->eye_y;
         b[1] = y;
         a[1] = y;
     } else {
-        y = M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x24) - M2C_FIELD(arg0, f32 *, 0x94);
+        y = arg0->scp->pos.y - arg0->eye_y;
         b[1] = y;
         a[1] = y;
     }

@@ -3,16 +3,18 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_picture.h"
+#include "sh2_types.h"
+#include "sub_character.h"
 
-void shQzero(void *, s32);
-void PictureDraw(void *);
-void PictureLoadImage(void *, int, int, int);
+void shQzero(PicDraw_Data *, s32);
+void PictureDraw(PicDraw_Data *);
+void PictureLoadImage(sh2gfw_AREA_HEAD *, int, int, int);
 f32 shSinF(f32);
 f32 shCosF(f32);
 s32 RoomNameJms(void);
 void func_001D4C80(f32 *, f32 *);
 typedef struct { s16 u0; s16 v0; s16 u1; s16 v1; } MarkRect;
-extern s8 *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern s32 D_01137CC0;
 extern u32 D_011377B0[];
 extern s32 D_011800E0;
@@ -62,19 +64,19 @@ void func_001D4630(void) {
 #else
     if ((D_011800E0 == 16) || (D_011800E0 == 17) || (map == 1) || (map == 5)) {
 #endif
-            s = shSinF(*(f32 *)(D_003FF780 + 0x34) - 1.5707964f);
-            c = shCosF(*(f32 *)(D_003FF780 + 0x34) - 1.5707964f);
+            s = shSinF(D_003FF780->rot.y - 1.5707964f);
+            c = shCosF(D_003FF780->rot.y - 1.5707964f);
     } else if ((D_011800E0 == 18) || (D_011800E0 == 19)) {
-            s = shSinF(1.5707964f + *(f32 *)(D_003FF780 + 0x34));
-            c = shCosF(1.5707964f + *(f32 *)(D_003FF780 + 0x34));
+            s = shSinF(1.5707964f + D_003FF780->rot.y);
+            c = shCosF(1.5707964f + D_003FF780->rot.y);
 #if !(defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP))
     } else if ((map == 10) || (map == 9) || (map == 11) || (map == 92)) {
-            s = shSinF(*(f32 *)(D_003FF780 + 0x34) - 3.1415927f);
-            c = shCosF(*(f32 *)(D_003FF780 + 0x34) - 3.1415927f);
+            s = shSinF(D_003FF780->rot.y - 3.1415927f);
+            c = shCosF(D_003FF780->rot.y - 3.1415927f);
 #endif
     } else {
-            s = shSinF(*(f32 *)(D_003FF780 + 0x34));
-            c = shCosF(*(f32 *)(D_003FF780 + 0x34));
+            s = shSinF(D_003FF780->rot.y);
+            c = shCosF(D_003FF780->rot.y);
     }
     q[0][0][0] = (-10.0f * c) - (-16.0f * s);
     q[0][0][1] = (-10.0f * s) + (-16.0f * c);
@@ -98,8 +100,8 @@ void func_001D4630(void) {
             q[i][j][1] += k * (q[i][j][1] - D_01180168);
         }
     }
-    PictureLoadImage(&D_01137CC0, 6, -1, -1);
-    shQzero(&pic, 0x44);
+    PictureLoadImage((sh2gfw_AREA_HEAD *)&D_01137CC0, 6, -1, -1);
+    shQzero((PicDraw_Data *)&pic, 0x44);
     pic.tex = (s32)&D_01137CC0;
     pic.x4 = -1;
     pic.x8 = -1;
@@ -128,6 +130,6 @@ void func_001D4630(void) {
         pic.u1 = D_00369190[i].u1;
         pic.v1 = D_00369190[i].v1;
         pic.flags |= 4;
-        PictureDraw(&pic);
+        PictureDraw((PicDraw_Data *)&pic);
     }
 }

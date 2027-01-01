@@ -1,13 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sh2_types.h"
 /* RODATA: 0x3C36F0 */
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0xC0]; f32 tgt[4]; f32 unkD0; f32 unkD4; s8 pD8[0xC8]; f32 pos1A0[4]; f32 unk1B0, unk1B4; } W;
 typedef struct { s8 p[0x6C]; s32 unk6C; } Ev;
 extern u8 D_01236268, D_003FF7F1; extern Ev *D_01101800; extern f32 D_0120D8F0[];
-void vcMakeFarWatchTgtPos(f32 *, W *); void vcMakeNormalWatchTgtPos(f32 *, f32 *, W *, u8, u8); void vcMixSelfViewEffectToWatchTgtPos(f32 *, f32 *, f32, W *, f32 *, u8);
+void vcMakeFarWatchTgtPos(f32 *, _VC_WORK *); void vcMakeNormalWatchTgtPos(f32 *, f32 *, _VC_WORK *, u8, u8); void vcMixSelfViewEffectToWatchTgtPos(f32 *, f32 *, f32, _VC_WORK *, f32 *, u8);
 static inline void cpv(register f32 *s, register f32 *d) {
     asm {
         ASM_NOREORDER
@@ -47,7 +47,7 @@ static inline void addv(register f32 *b, register f32 *a, register f32 *d) {
         ASM_REORDER
     }
 }
-void vcAutoRenewalWatchTgtPosAndAngZ(W *w, u8 type, u8 area, f32 far, f32 self) {
+void vcAutoRenewalWatchTgtPosAndAngZ(_VC_WORK *w, u8 type, u8 area, f32 far, f32 self) {
     f32 fpos[4];
     f32 vec[4];
     u8 t;
@@ -60,24 +60,24 @@ void vcAutoRenewalWatchTgtPosAndAngZ(W *w, u8 type, u8 area, f32 far, f32 self) 
     case 4:
     case 5:
     default:
-        vcMakeNormalWatchTgtPos(w->tgt, &w->unkD4, w, type, area);
+        vcMakeNormalWatchTgtPos(w->watch_tgt_pos, &w->watch_tgt_ang_z, w, type, area);
         if (0.0f != far) {
             if (D_01236268 == 1 && (D_01101800->unk6C == 0 || D_01101800->unk6C == 4)) {
-                cpv(w->pos1A0, w->tgt);
-                w->tgt[1] = 225.0f + w->unk1B4;
+                cpv(w->chara_pos, w->watch_tgt_pos);
+                w->watch_tgt_pos[1] = 225.0f + w->chara_top_y;
             }
-            subv(w->tgt, fpos, vec);
+            subv(w->watch_tgt_pos, fpos, vec);
             mulv(far, vec, vec);
-            addv(vec, w->tgt, w->tgt);
+            addv(vec, w->watch_tgt_pos, w->watch_tgt_pos);
         }
         break;
     case 3:
-        cpv(fpos, w->tgt);
+        cpv(fpos, w->watch_tgt_pos);
         break;
     }
     t = D_003FF7F1;
-    vcMixSelfViewEffectToWatchTgtPos(w->tgt, &w->unkD4, self, w, D_0120D8F0, t);
-    if (w->tgt[1] > w->unkD0) {
-        w->tgt[1] = w->unkD0;
+    vcMixSelfViewEffectToWatchTgtPos(w->watch_tgt_pos, &w->watch_tgt_ang_z, self, w, D_0120D8F0, t);
+    if (w->watch_tgt_pos[1] > w->watch_tgt_max_y) {
+        w->watch_tgt_pos[1] = w->watch_tgt_max_y;
     }
 }

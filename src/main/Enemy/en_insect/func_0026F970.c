@@ -5,23 +5,20 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "enemy_work.h"
 
-typedef struct {
-    s8 x0; s8 x1; s8 x2; s8 x3; s8 x4; s8 p5[7]; s16 xC; s16 xE; s32 x10; s32 x14; s8 p18[8]; SubCharacter *x20; f32 x24; f32 x28; s8 p2C[0x14];
-    f32 x40[4]; s8 p50[0x60]; s32 xB0; s8 pB4[0xC]; f32 xC0[4]; f32 xD0[4]; s8 pE0[8]; f32 xE8; f32 xEC; f32 xF0; f32 xF4; f32 xF8; f32 xFC;
-} Enemy;
-Enemy *func_001445C0(s32);
-void func_00144DA0(Enemy *, f32, f32);
-void enSetSize(Enemy *, f32, f32, f32, f32);
+EnLOCAL_DATA *func_001445C0(s32);
+void func_00144DA0(EnLOCAL_DATA *, f32, f32);
+void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
 s32 shRandI(void);
 void shRandV_Scale(f32 *, f32);
-SubCharacter *enINSGetSubCharacter(Enemy *);
+SubCharacter *enINSGetSubCharacter(EnLOCAL_DATA *);
 extern f32 D_0120E340[4];
 extern s8 D_0120E338;
 
 void enSetInsect(f32 *pos, s32 n) {
     VuVec v;
-    Enemy *p;
+    EnLOCAL_DATA *p;
     s32 i;
     SubCharacter *sub;
     s32 seed;
@@ -37,14 +34,14 @@ void enSetInsect(f32 *pos, s32 n) {
         shRandV_Scale(v, 500.0f);
         vuAdd((f32 *)(ShVec4 *)&sub->pos, pos, v);
         vuCopy((f32 *)(ShVec4 *)&sub->b_pos, pos);
-        p->x20 = sub;
+        p->scp = sub;
         sub->battle.status = 0;
-        p->x4 = 0;
+        p->sslv = 0;
         func_00144DA0(p, 1.0f, 1.0f);
-        p->x1 = 1;
-        p->x2 = 4;
-        p->x3 = 0;
-        p->x10 = 0xA;
+        p->kind2 = 1;
+        p->mlv = 4;
+        p->slv = 0;
+        p->flag = 0xA;
         r = 50.0f;
         x = 0.0f;
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
@@ -55,15 +52,15 @@ void enSetInsect(f32 *pos, s32 n) {
         z = 0.0f;
 #endif
         enSetSize(p, r, x, y, z);
-        p->x14 = (shRandI() >> 4) % 9600;
-        p->xC = 0x400;
-        shRandV_Scale(p->xC0, 3.1415927f);
-        shRandV_Scale(p->xD0, 12.566371f);
-        p->xF8 = 25.0f;
+        p->anim_n = (shRandI() >> 4) % 9600;
+        p->anim_s = 0x400;
+        shRandV_Scale(p->u.ins.view_rot, 3.1415927f);
+        shRandV_Scale(p->u.ins.rot_add, 12.566371f);
+        p->u.ins.twin_dist = 25.0f;
         seed = shRandI();
-        p->xB0 = seed ^ shRandI();
+        p->randseed = seed ^ shRandI();
         if (i == 0) {
-            p->x4 = 1;
+            p->sslv = 1;
         }
     }
 }

@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "stage_data.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s16 unk0, unk2; s32 unk4, unk8; s8 p[6]; s16 unk12; } P;
 extern u32 D_01137BB0[];
 s32 RoomName(s32, f32, f32);
 s32 CharaAdminEnemyEntryCondition(s16);
@@ -20,14 +20,14 @@ static inline f32 itf(register s32 x) {
     }
     return f;
 }
-s32 CharaAdminEnemyEntryCheck(P *p, s32 q) {
-    if (flg(p->unk2)) {
+s32 CharaAdminEnemyEntryCheck(Enemy_List *p, s32 q) {
+    if (flg(p->id)) {
         return 0;
     }
-    if (q != 0 && q != RoomName(0, itf(p->unk4), itf(p->unk8))) {
+    if (q != 0 && q != RoomName(0, itf(p->pos_x), itf(p->pos_z))) {
         return 0;
     }
-    if (CharaAdminEnemyEntryCondition(p->unk12) == 0) {
+    if (CharaAdminEnemyEntryCondition(p->condition) == 0) {
         return 0;
     }
     return 1;

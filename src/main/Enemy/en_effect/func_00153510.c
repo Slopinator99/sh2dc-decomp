@@ -3,9 +3,11 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
 #define NULL ((void *)0)
-s32 enCheckDarkOrBright(void *);
+s32 enCheckDarkOrBright(SubCharacter *);
 f32 shRandF(void);
 f32 shSway1f(f32, f32);
 extern int D_0058B338;
@@ -26,7 +28,7 @@ static inline float fpLength(void *v_) {
     return r;
 }
 s8 *shTSKSetTask(s32 *, s32);
-extern s8 *D_0058B2E0;
+extern EnLOCAL_DATA *D_0058B2E0;
 extern s32 enEfctMovePoisonFog;
 typedef struct { s8 p0[0x10]; s32 x10; s32 x14; s32 x18; s8 p1C[0x14]; f32 x30; f32 x34; f32 x38; s8 p3C[0x4]; s32 x40; s32 x44; s8 p48[0x4]; f32 x4C; f32 x50; f32 x54; } S1;
 void enEfctSetPoisonFog(s8 *arg0, s8 *arg1) {
@@ -49,7 +51,7 @@ void enEfctSetPoisonFog(s8 *arg0, s8 *arg1) {
         temp_v0->x54 = shRandF();
         switch (D_0058B338) {
         case 3:
-            if ((D_0058B2E0 != NULL) && (enCheckDarkOrBright((s8 *)(*(s8 * *)((s8 *)D_0058B2E0 + 0x20))) != 0)) {
+            if ((D_0058B2E0 != NULL) && (enCheckDarkOrBright((SubCharacter *)((s8 *)(D_0058B2E0->scp))) != 0)) {
                 temp_v0->x40 = 0x303030;
             } else {
                 temp_v0->x40 = 0x181818;

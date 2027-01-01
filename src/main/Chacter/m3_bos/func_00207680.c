@@ -3,15 +3,15 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 f32 func_002BDB88(float *, void *, float *);
-extern int D_003FF780;
+extern SubCharacter *D_003FF780;
 extern s32 D_003740B0;
-typedef struct { s8 p0[0xA0]; s8 *xA0; } Arg0;
 typedef struct { f32 x0; f32 x4; f32 x8; s32 xC; } Arg1;
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } Arg2;
 typedef struct { s8 *x0; s8 p4[0x3C]; f32 x40; f32 x44; f32 x48; f32 x4C; } S4;
-void shGetEnemyBOSAttackPos(Arg0 *arg0, Arg1 *arg1, Arg2 *arg2, s32 arg3) {
+void shGetEnemyBOSAttackPos(SubCharacter *arg0, Arg1 *arg1, Arg2 *arg2, s32 arg3) {
     VuVec sp40;
     VuVec sp50;
     VuVec sp60;
@@ -25,12 +25,12 @@ void shGetEnemyBOSAttackPos(Arg0 *arg0, Arg1 *arg1, Arg2 *arg2, s32 arg3) {
 
     vuInit(spF0, &D_003740B0);
     mtxCopy(sp70, (s8 *)arg0 + 0x60);
-    var_s0 = (void *)(arg0->xA0);
+    var_s0 = (void *)((s8 *)arg0->sk_top);
     temp_a0 = arg3 & 0xFFFF;
     if ((temp_a0 == V2001(0x44, 0x3E)) || (temp_a0 == V2001(0x45, 0x3F))) {
-        arg1->x0 = *(f32 *)((s8 *)D_003FF780 + 0x20);
-        arg1->x4 = *(f32 *)((s8 *)D_003FF780 + 0x24) - 1000.0f;
-        arg1->x8 = *(f32 *)((s8 *)D_003FF780 + 0x28);
+        arg1->x0 = D_003FF780->pos.x;
+        arg1->x4 = D_003FF780->pos.y - 1000.0f;
+        arg1->x8 = D_003FF780->pos.z;
         arg1->xC = 0x3F800000;
         arg2->x0 = 0;
         arg2->x4 = 0x3F800000;

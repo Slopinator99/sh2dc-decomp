@@ -1,16 +1,16 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enGetPlayerWeapon();
 s32 enFlagSetNoDamage();
 s32 enFlagResetNoDamage();
 
-void enREDCheckPlayerWeapon(s8 *arg0) {
+void enREDCheckPlayerWeapon(EnLOCAL_DATA *arg0) {
     s32 temp_v0;
     s8 temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, s8 *, 4);
+    temp_a0 = arg0->sslv;
     if (temp_a0 != 2) {
         temp_v0 = enGetPlayerWeapon(temp_a0);
         switch (temp_v0) {

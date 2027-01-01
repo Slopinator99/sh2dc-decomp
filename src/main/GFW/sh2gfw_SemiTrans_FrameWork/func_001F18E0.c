@@ -1,17 +1,17 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct T { s32 unk0; union { s32 w; u16 h; } unk4; struct T *unk8; s32 unkC; } T;
-typedef struct { s32 unk0; u8 *unk4; } O;
 extern T *D_011C16B8;
 extern T *D_011C16C0;
 s32 Check_ViewClip();
-s32 CheckGeom(O *o) {
+s32 CheckGeom(sh2gfw_BLOCK_MAN *o) {
     T *t;
     s32 k;
     t = D_011C16C0;
-    k = o->unk4[0x2E];
+    k = ((u8 *)o->pB_H)[0x2E];
     while (Check_ViewClip(o, t->unk4.h, k) == 0) {
         t = t->unk8;
         if (t->unk0 == -1) {

@@ -1,30 +1,19 @@
 /* UpdateFParam (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 
-typedef struct P
+#include "sh2_types.h"
+void UpdateFParam(Light *p)
 {
-  char pad[0x70];
-  float a;
-  float b;
-  char pad2[8];
-  float c;
-  float d;
-  char pad3[8];
-  float e;
-  float f;
-} P;
-void UpdateFParam(P *p)
-{
-  float a = p->a;
-  float b = p->b;
+  float a = p->f_start;
+  float b = p->f_end;
   float one = 1.0f;
-  P *new_var;
+  Light *new_var;
   float t = one / (a - b);
   float d = -(t * b);
-  p->c = t;
-  p->d = d;
-  d = p->a / (p->a - p->b);
+  p->f_a = t;
+  p->f_b = d;
+  d = p->f_start / (p->f_start - p->f_end);
   t = d;
   new_var = p;
-  p->f = t;
-  p->e = (-t) * new_var->b;
+  p->f_rb = t;
+  p->f_ra = (-t) * new_var->f_end;
 }

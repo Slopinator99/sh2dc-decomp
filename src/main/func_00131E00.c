@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 /* One file: func_00131E00 is static, and func_00131E30 keeps values in argument registers across the calls to it. */
 
 typedef struct { s32 p; s32 a; s16 s; u8 b, c; f32 f; } Ls;
-extern struct { s32 n; Ls l[32]; } D_004C1280; extern s8 *D_0064FD94; extern u8 D_0123626C; s32 func_002412C0(s32 *);
+extern struct { s32 n; Ls l[32]; } D_004C1280; extern SubCharacter *D_0064FD94; extern u8 D_0123626C; s32 func_002412C0(s32 *);
 typedef struct { union { s16 h; s32 w; } x0; s32 x4; f32 x8; s32 xC[4]; s32 x1C; } Src;
 #ifdef VERSION_2001
 /* 2001: every sound without a known kind goes to the last case */
@@ -15,7 +16,7 @@ void func_00131E30(Src *s) {
 
     r = func_002412C0(&v);
     n = D_004C1280.n;
-    if (n < 32 && *(s16 *)(D_0064FD94 + 0x10) != 0x202) {
+    if (n < 32 && D_0064FD94->kind != 0x202) {
         if (r == 0 || v == 4) {
             D_004C1280.l[n].p = (s32)D_0064FD94;
             D_004C1280.l[n].a = s->x1C;
@@ -47,7 +48,7 @@ void func_00131E30(Src *s) {
 
     r = func_002412C0(&v);
     n = D_004C1280.n;
-    if (n < 32 && *(s16 *)(D_0064FD94 + 0x10) != 0x202) {
+    if (n < 32 && D_0064FD94->kind != 0x202) {
         if (r == 0 || v == 4) {
             D_004C1280.l[n].p = (s32)D_0064FD94;
             D_004C1280.l[n].a = s->x1C;

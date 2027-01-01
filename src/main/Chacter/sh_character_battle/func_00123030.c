@@ -2,10 +2,11 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 p0, h2; s8 p4[8]; f32 fC, f10; s8 p14[0xC]; u8 lo, hi; u16 p22; } Wp; typedef struct { u16 pw, kind; SubCharacter *o; s32 p8[2]; f32 a[4], b[4], c[4], d[4]; } Hi;
-extern Wp D_003C1360[]; extern s8 D_003FFAA8; u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void shGetJamesWeaponStartPos(f32 *, f32 *); void clBattleAddQue(Hi *); void func_002BDE38(f32 *, f32 *);
+typedef struct { u16 p0, h2; s8 p4[8]; f32 fC, f10; s8 p14[0xC]; u8 lo, hi; u16 p22; } Wp; 
+extern Wp D_003C1360[]; extern s8 D_003FFAA8; u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void shGetJamesWeaponStartPos(f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void func_002BDE38(f32 *, f32 *);
 void shBattleAttackByHumanFightType(SubCharacter *o, u16 kind) {
     s32 jo;
     f32 p[4];
@@ -13,15 +14,15 @@ void shBattleAttackByHumanFightType(SubCharacter *o, u16 kind) {
     u16 t;
     u16 lo;
     u16 ed;
-    Hi hi;
+    _CL_BATTLE_QUE hi;
     t = shCharacterAnimeFrameGet_(o, 1);
     lo = D_003C1360[kind].lo;
     ed = D_003C1360[kind].hi;
     shGetJamesWeaponStartPos(p, d);
-    hi.d[0] = p[0] + d[0] * D_003C1360[kind].f10;
-    hi.d[1] = p[1] + d[1] * D_003C1360[kind].f10;
-    hi.d[2] = p[2] + d[2] * D_003C1360[kind].f10;
-    hi.d[3] = 1.0f;
+    hi.eve[0] = p[0] + d[0] * D_003C1360[kind].f10;
+    hi.eve[1] = p[1] + d[1] * D_003C1360[kind].f10;
+    hi.eve[2] = p[2] + d[2] * D_003C1360[kind].f10;
+    hi.eve[3] = 1.0f;
     switch (kind) {
     case 12:
     case 13:
@@ -63,22 +64,22 @@ void shBattleAttackByHumanFightType(SubCharacter *o, u16 kind) {
         D_003FFAA8 = 0;
     }
     if (jo) {
-        hi.c[0] = hi.a[0] = p[0] + d[0] * D_003C1360[kind].fC;
-        hi.c[1] = hi.a[1] = p[1] + d[1] * D_003C1360[kind].fC;
-        hi.c[2] = hi.a[2] = p[2] + d[2] * D_003C1360[kind].fC;
-        hi.a[3] = hi.c[3] = 1.0f;
-        hi.b[0] = o->battle.prev_atk_pos[0];
-        hi.b[1] = o->battle.prev_atk_pos[1];
-        hi.b[2] = o->battle.prev_atk_pos[2];
-        hi.b[3] = 1.0f;
-        hi.kind = kind + 0x100;
-        hi.pw = D_003C1360[kind].h2;
-        hi.o = o;
+        hi.evs[0] = hi.svs[0] = p[0] + d[0] * D_003C1360[kind].fC;
+        hi.evs[1] = hi.svs[1] = p[1] + d[1] * D_003C1360[kind].fC;
+        hi.evs[2] = hi.svs[2] = p[2] + d[2] * D_003C1360[kind].fC;
+        hi.svs[3] = hi.evs[3] = 1.0f;
+        hi.sve[0] = o->battle.prev_atk_pos[0];
+        hi.sve[1] = o->battle.prev_atk_pos[1];
+        hi.sve[2] = o->battle.prev_atk_pos[2];
+        hi.sve[3] = 1.0f;
+        hi.btlid = kind + 0x100;
+        hi.kind = D_003C1360[kind].h2;
+        hi.sc = o;
         if (o->battle.prev_atk_pos[3]) {
             clBattleAddQue(&hi);
         }
     }
-    func_002BDE38((f32 *)&o->battle.prev_atk_pos, hi.d);
+    func_002BDE38((f32 *)&o->battle.prev_atk_pos, hi.eve);
     if (t > ed) {
         o->battle.atk_result = 0;
     }

@@ -1,32 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct sh2gfw_GIFTAG_HEAD sh2gfw_GIFTAG_HEAD;
-typedef struct sh2gfw_VU_HEAD sh2gfw_VU_HEAD;
-struct sh2gfw_GIFTAG_HEAD
-{
-	unsigned short gsregs_amount;
-	unsigned char trans_flg;
-	unsigned char eop_flg;
-	unsigned int toNextGIFHEAD;
-	unsigned short id;
-	unsigned char tcc;
-	unsigned char tfx;
-	unsigned char abe;
-	unsigned char pad1;
-	unsigned char pad2;
-	unsigned char pad3;
-};
-struct sh2gfw_VU_HEAD
-{
-	unsigned short vuparm[10];
-	unsigned char vukind;
-	unsigned char vuamount;
-	unsigned char eop_flg;
-	unsigned char padc;
-	unsigned int vupartsize;
-	unsigned int toNextVUPART;
-};
 int sh2gfw_get_VUmode();
 int verbose();
 extern s16 D_002D6FF0[][8][16];

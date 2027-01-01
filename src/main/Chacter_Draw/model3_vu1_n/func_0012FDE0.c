@@ -1,17 +1,17 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 next; s8 p4[0x3E]; u8 id; } Pt; typedef struct { s8 p[0x24]; s32 parts; } M;
 typedef struct { u32 cur, top; s32 a[6]; } K;
 extern s32 D_00453800, D_00453808;
-s32 ktVif1PkBufNext(void); void MakeData1(void); void func_002BCA00(K *, s32); s32 sh2gfw_get_Charaid(void); void func_0012E9D0(K *, s32); s32 sh2gfw_get_TBChangeVU1num(void); s32 sh2gfw_get_ModelChangeTB(s32); s32 Model3WorkEquipmentFlag(void *, s32); void DrawPart1(Pt *, K *);
+s32 ktVif1PkBufNext(void); void MakeData1(void); void func_002BCA00(K *, s32); s32 sh2gfw_get_Charaid(void); void func_0012E9D0(K *, s32); s32 sh2gfw_get_TBChangeVU1num(void); s32 sh2gfw_get_ModelChangeTB(s32); s32 Model3WorkEquipmentFlag(void *, s32); void DrawPart1(Part *, K *);
 void func_002BCBD8(K *, s32); void func_002BCE10(K *, s32); s32 sh2gfw_get_ModelIndexTB(s32); void sh2gfw_Thr_Chracter_d1d2SyncKick(u32, s32); void TiniEnv(K *); void func_002BCA20(K *); s32 d1cSend(s32); void sh2gfw_set_CharaD1CID(s32);
-void DrawParts1(M *model, void *work) {
+void DrawParts1(sh_Model *model, void *work) {
     u32 pb;
     K packet;
     K *pk;
-    Pt *part;
+    Part *part;
     s32 i;
     u32 top;
     s32 st;
@@ -19,7 +19,7 @@ void DrawParts1(M *model, void *work) {
 
     pb = ktVif1PkBufNext();
     pk = &packet;
-    part = (Pt *)((s8 *)model + model->parts);
+    part = (Part *)((s8 *)model + model->vu1_parts_offset);
     D_00453800 = 1;
     D_00453808 = 0x1F0;
     MakeData1();
@@ -29,8 +29,8 @@ void DrawParts1(M *model, void *work) {
     for (i = 0; i < sh2gfw_get_TBChangeVU1num(); i++) {
         st = sh2gfw_get_ModelChangeTB(i);
         en = sh2gfw_get_ModelChangeTB(i + 1);
-        for (; st < en; st++, part = (Pt *)((s8 *)part + part->next)) {
-            s32 id = part->id;
+        for (; st < en; st++, part = (Part *)((s8 *)part + part->size)) {
+            s32 id = part->equipment_id;
 
             if (Model3WorkEquipmentFlag(work, id)) {
                 DrawPart1(part, pk);

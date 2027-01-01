@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 /* utilHeapMalloc (src/Heap/utilheap.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
 #define NULL ((void *)0)
 typedef struct Blk {
@@ -9,14 +10,8 @@ typedef struct Blk {
     struct Blk *next;
     struct Blk *prev;
 } Blk;
-typedef struct {
-    u32 size;
-    s32 free;
-    Blk *first;
-    Blk *last;
-} Heap;
 
-void *utilHeapMalloc(Heap *h, u32 size) {
+void *utilHeapMalloc(utilHeapCtrl *h, u32 size) {
     Blk *b;
     u32 bs;
     Blk *v;
@@ -29,7 +24,7 @@ void *utilHeapMalloc(Heap *h, u32 size) {
     if (h->size < size) {
         return NULL;
     }
-    for (b = h->first; b != NULL; b = b->next) {
+    for (b = h->head; b != NULL; b = b->next) {
         if (b->heap == 0) {
             bs = b->size;
             if (bs >= size) {
@@ -47,7 +42,7 @@ void *utilHeapMalloc(Heap *h, u32 size) {
                     if (v != NULL) {
                         v->prev = n;
                     } else {
-                        h->last = n;
+                        h->tail = n;
                     }
                 }
                 b->heap = (s32)h;

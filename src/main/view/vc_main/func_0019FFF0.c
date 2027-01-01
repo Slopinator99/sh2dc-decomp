@@ -3,13 +3,8 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sh2_types.h"
 
-typedef struct {
-    s8 p0[0x70];
-    f32 x70[4];
-    s8 p80[0xAB00];
-    s32 xAB80;
-} VcWork;
 typedef struct { s8 p0[0x14]; f32 x14; } CharaWork;
 
 extern CharaWork D_01101980;
@@ -25,7 +20,7 @@ static inline f32 limitRange(f32 x, f32 lo, f32 hi) {
     return x < lo ? lo : (x > hi ? hi : x);
 }
 
-void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, VcWork *w, void *mtx, s32 kind) {
+void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, _VC_WORK *w, void *mtx, s32 kind) {
     VuVec ang;
     VuVec ofs;
     VuVec self;
@@ -38,7 +33,7 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, VcWork *w, 
     f32 diff;
     s32 step;
 
-    vuSubXYZ(ofs, tgt, w->x70);
+    vuSubXYZ(ofs, tgt, w->cam_pos);
     dist = vuLength(ofs);
     pitch = shAtan2(vuLengthXZ(ofs), -ofs[1]);
     pitch = limitRange(pitch, -1.2217305f, 1.2217305f);
@@ -51,7 +46,7 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, VcWork *w, 
     case 14:
         break;
     case 1:
-        if (w->xAB80 != 0) {
+        if ((s32)w->nearest_enemy_p != 0) {
             ang[2] = 0.0f;
         }
         break;
@@ -66,7 +61,7 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, VcWork *w, 
         ang[1] = D_01101980.x14;
         break;
     case 1:
-        if (w->xAB80 != 0) {
+        if ((s32)w->nearest_enemy_p != 0) {
             ang[1] = D_01101980.x14;
         } else {
             ang[1] += 0.5235988f;
@@ -101,7 +96,7 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, VcWork *w, 
         ang[0] += -0.13962634f;
         break;
     case 1:
-        if (w->xAB80 != 0) {
+        if ((s32)w->nearest_enemy_p != 0) {
             ang[0] = -0.12217305f;
         } else {
             ang[0] += -0.13962634f;
@@ -142,9 +137,9 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, VcWork *w, 
     ang[0] = limitRange(ang[0], -1.3962634f, 1.3962634f);
     diff = shAngleRegulate(ang[2] - roll[0]);
     roll[0] = roll[0] + diff * rate;
-    self[0] = w->x70[0] + shCosF(ang[0]) * (dist * shSinF(ang[1]));
-    self[2] = w->x70[2] + shCosF(ang[0]) * (dist * shCosF(ang[1]));
-    self[1] = w->x70[1] - dist * shSinF(ang[0]);
+    self[0] = w->cam_pos[0] + shCosF(ang[0]) * (dist * shSinF(ang[1]));
+    self[2] = w->cam_pos[2] + shCosF(ang[0]) * (dist * shCosF(ang[1]));
+    self[1] = w->cam_pos[1] - dist * shSinF(ang[0]);
     vuSubXYZ(self, self, tgt);
     vuScaleXYZ(self, self, rate);
     vuAddXYZ(tgt, tgt, self);

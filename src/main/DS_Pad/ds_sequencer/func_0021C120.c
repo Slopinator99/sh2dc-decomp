@@ -5,53 +5,15 @@
  * static are only called from this file. func_0021C950/970/A00/A40/AD0 have no name in the beta symbols.
  * See docs/progress.md, "Whole-file matching: ds_sequencer.c". */
 #include "common.h"
+#include "DS_Pad/ds_sequencer.h"
 
 #define NULL ((void *)0)
 
-typedef struct DS_Object_Info DS_Object_Info;
-typedef struct DS_Record DS_Record;
-typedef struct DS_Record_Edit DS_Record_Edit;
-typedef struct EntryRecord EntryRecord;
-typedef struct Record_Info Record_Info;
 
-struct DS_Object_Info {
-    unsigned int Offset;
-    unsigned int DataNode_num;
-    unsigned short Type;
-    unsigned short ID;
-    unsigned short Attribute;
-    unsigned short Permission;
-};
 
-struct DS_Record {
-    float Time;
-    unsigned char Actuater_LV;
-    unsigned char Complement_Enable;
-    unsigned char Reserved[2];
-};
 
-struct DS_Record_Edit {
-    DS_Record Record;
-    DS_Record_Edit *pPrev;
-    DS_Record_Edit *pNext;
-};
 
-struct Record_Info {
-    DS_Object_Info *pObject;
-    void *pAddress;
-};
 
-struct EntryRecord {
-    unsigned short Enable;
-    unsigned short Controller_ID;
-    unsigned int Handle;
-    unsigned int Group_Handle;
-    unsigned int Condition;
-    float Time_Count;
-    float Time_Max;
-    float Ratio;
-    Record_Info Info;
-};
 
 /* Field names after 0x10 are not in the beta symbols. */
 typedef struct {
@@ -203,7 +165,7 @@ void Sequencer_Type_Hispeed(EntryRecord *pER) {
     float t;
     float end;
 
-    pInfo = &pER->Info;
+    pInfo = (Record_Info *)&pER->Info;
     now = pER->Time_Count;
     i = Node_Current_Search(pInfo, now);
     j = Node_Next_Search(pInfo, now);
@@ -232,7 +194,7 @@ void Sequencer_Type_Lowspeed(EntryRecord *pER) {
     DS_Record *pNode;
     float lv;
 
-    pInfo = &pER->Info;
+    pInfo = (Record_Info *)&pER->Info;
     now = pER->Time_Count;
     i = Node_Current_Search(pInfo, now);
     j = Node_Next_Search(pInfo, now);
@@ -255,16 +217,16 @@ void Sequencer_Type_Hispeed_Edit(EntryRecord *pER) {
     float end;
 
     now = pER->Time_Count;
-    pNode = EditNode_Current_Search(&pER->Info, now);
+    pNode = EditNode_Current_Search((Record_Info *)&pER->Info, now);
     if (pNode != NULL && pNode->pNext != NULL) {
         on = 0;
-        if (pNode->Record.Complement_Enable != 0) {
-            on = pNode->Record.Actuater_LV ? 1 : 0;
+        if ((*(DS_Record *)&pNode->Record).Complement_Enable != 0) {
+            on = (*(DS_Record *)&pNode->Record).Actuater_LV ? 1 : 0;
         } else {
-            t = pNode->Record.Time;
+            t = (*(DS_Record *)&pNode->Record).Time;
             end = t + Sequence_Different_Time_Get();
             if (t <= now && now < end) {
-                on = pNode->Record.Actuater_LV ? 1 : 0;
+                on = (*(DS_Record *)&pNode->Record).Actuater_LV ? 1 : 0;
             }
         }
         on = on * (pER->Ratio > 0.0f ? 1 : 0);
@@ -278,10 +240,10 @@ void Sequencer_Type_Lowspeed_Edit(EntryRecord *pER) {
     float lv;
 
     now = pER->Time_Count;
-    pNode = EditNode_Current_Search(&pER->Info, now);
+    pNode = EditNode_Current_Search((Record_Info *)&pER->Info, now);
     if (pNode != NULL && pNode->pNext != NULL) {
         lv = 0.0f;
-        if (pNode->Record.Complement_Enable != 0) {
+        if ((*(DS_Record *)&pNode->Record).Complement_Enable != 0) {
             lv = ActuaterLV_Complement_Edit(pNode, now);
         }
         lv = lv * pER->Ratio;
@@ -303,15 +265,15 @@ int EntryRecord_TimeOver_Check(EntryRecord *pER) {
 }
 
 int EntryRecord_Type_Get(EntryRecord *pER) {
-    return pER->Info.pObject->Type;
+    return (*(Record_Info *)&pER->Info).pObject->Type;
 }
 
 static int EntryRecord_ID_Get(EntryRecord *pER) {
-    return pER->Info.pObject->ID;
+    return (*(Record_Info *)&pER->Info).pObject->ID;
 }
 
 static int EntryRecord_Attribute_Get(EntryRecord *pER) {
-    return pER->Info.pObject->Attribute;
+    return (*(Record_Info *)&pER->Info).pObject->Attribute;
 }
 
 int EntryRecord_Condition_Get(EntryRecord *pER) {
@@ -507,9 +469,9 @@ int EntryRecord_Entry(unsigned int *pHandle, DSR_Header *pDSR, unsigned short Co
                     pER->Controller_ID = ControllerID;
                     pER->Handle = EntryRecord_Handle_Create();
                     pER->Ratio = Ratio;
-                    pER->Info.pObject = pObj;
-                    pER->Info.pAddress = (char *)pDSR + pObj->Offset;
-                    pER->Time_Max = ((DS_Record *)pER->Info.pAddress)[pER->Info.pObject->DataNode_num - 1].Time;
+                    (*(Record_Info *)&pER->Info).pObject = pObj;
+                    (*(Record_Info *)&pER->Info).pAddress = (char *)pDSR + pObj->Offset;
+                    pER->Time_Max = ((DS_Record *)(*(Record_Info *)&pER->Info).pAddress)[(*(Record_Info *)&pER->Info).pObject->DataNode_num - 1].Time;
                     if (pHandle != NULL) {
                         pHandle[i] = pER->Handle;
                     }
@@ -524,13 +486,13 @@ int EntryRecord_Entry(unsigned int *pHandle, DSR_Header *pDSR, unsigned short Co
                     pER->Controller_ID = ControllerID;
                     pER->Handle = EntryRecord_Handle_Create();
                     pER->Ratio = Ratio;
-                    pER->Info.pObject = pObj;
-                    pER->Info.pAddress = (void *)pObj->Offset;
-                    pNode = pER->Info.pAddress;
+                    (*(Record_Info *)&pER->Info).pObject = pObj;
+                    (*(Record_Info *)&pER->Info).pAddress = (void *)pObj->Offset;
+                    pNode = (*(Record_Info *)&pER->Info).pAddress;
                     while (pNode->pNext != NULL) {
                         pNode = pNode->pNext;
                     }
-                    pER->Time_Max = pNode->Record.Time;
+                    pER->Time_Max = (*(DS_Record *)&pNode->Record).Time;
                     if (pHandle != NULL) {
                         pHandle[i] = pER->Handle;
                     }
@@ -626,11 +588,11 @@ float ActuaterLV_Complement(DS_Record *pDSR, float Time) {
 float ActuaterLV_Complement_Edit(DS_Record_Edit *pDSR, float Time) {
     float ratio;
     float a, b;
-    float t0 = pDSR->Record.Time, t1 = pDSR->pNext->Record.Time;
+    float t0 = (*(DS_Record *)&pDSR->Record).Time, t1 = (*(DS_Record *)&pDSR->pNext->Record).Time;
 
     ratio = (Time - t0) / (t1 - t0);
-    a = (unsigned int)pDSR->Record.Actuater_LV;
-    b = (unsigned int)pDSR->pNext->Record.Actuater_LV;
+    a = (unsigned int)(*(DS_Record *)&pDSR->Record).Actuater_LV;
+    b = (unsigned int)(*(DS_Record *)&pDSR->pNext->Record).Actuater_LV;
     return b * ratio + a * (1.0f - ratio);
 }
 
@@ -670,7 +632,7 @@ DS_Record_Edit *EditNode_Current_Search(Record_Info *pInfo, float Time) {
     DS_Record_Edit *pNode = pInfo->pAddress;
 
     while (pNode != NULL) {
-        if (Time < pNode->Record.Time) {
+        if (Time < (*(DS_Record *)&pNode->Record).Time) {
             r = pNode->pPrev;
             break;
         }

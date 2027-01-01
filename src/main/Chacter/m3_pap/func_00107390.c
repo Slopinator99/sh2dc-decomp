@@ -3,15 +3,15 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 f32 func_002BDB88(float *, void *, float *);
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_002D19B0;
-typedef struct { s8 p0[0xA0]; s8 *xA0; } Arg0;
 typedef struct { VuVec v[2]; } Two;
 typedef struct { s8 *x0; s8 p4[0x3C]; f32 x40; f32 x44; f32 x48; f32 x4C; } S2;
-void shGetEnemyPAPAttackPos(Arg0 *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
+void shGetEnemyPAPAttackPos(SubCharacter *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
     VuVec sp50;
     VuVec sp60;
     VuVec sp70;
@@ -24,7 +24,7 @@ void shGetEnemyPAPAttackPos(Arg0 *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
 
     sp100 = *(Two *)&D_002D19B0;
     mtxCopy(sp80, (s8 *)arg0 + 0x60);
-    var_s0 = (void *)(arg0->xA0);
+    var_s0 = (void *)((s8 *)arg0->sk_top);
     n = 0xE;
     for (var_v1 = 0; var_v1 < n; var_v1 += 1) {
         var_s0 = (void *)(var_s0->x0);

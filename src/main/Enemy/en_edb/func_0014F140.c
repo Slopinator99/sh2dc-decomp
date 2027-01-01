@@ -4,6 +4,8 @@
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
 s32 enGetMode(void);
 s32 enCheckDamage(void *);
@@ -24,9 +26,7 @@ int enEDBGetPunchLimit(void);
 void shSinCosV_Scale(f32, f32, f32 *);
 f32 shRandF(void);
 f32 shSway1f(f32, f32);
-typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
-typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 p4[0x1C]; S1 *x20; f32 x24; s8 p28[0xA]; s16 x32; s8 p34[0xC]; s8 x40[0x5C]; f32 x9C; s8 pA0[0x8]; s32 xA8; s8 pAC[0x24]; f32 xD0; f32 xD4; s8 pD8[0xC]; s8 xE4; } Arg0;
-void enEDBCtrlSearch(Arg0 *arg0) {
+void enEDBCtrlSearch(EnLOCAL_DATA *arg0) {
     VuVec sp30;
     f32 temp_f12;
     f32 temp_f1;
@@ -36,85 +36,85 @@ void enEDBCtrlSearch(Arg0 *arg0) {
 
     if (enCheckDamage(arg0) != 0) {
         if (func_001515F0(arg0) != 0) {
-            arg0->x2 = 7;
-            arg0->x3 = 0;
+            arg0->mlv = 7;
+            arg0->slv = 0;
             return;
         }
-        if (!(arg0->x9C <= 750.0f) && (enGetMode() >= 2) && !(enCalcAngleDifference(arg0->x20->x34, enGetPlayerDirection(arg0)) <= 1.5707964f)) {
-            arg0->x2 = 5;
-            arg0->x3 = 0;
+        if (!(arg0->p_dist <= 750.0f) && (enGetMode() >= 2) && !(enCalcAngleDifference(arg0->scp->rot.y, enGetPlayerDirection(arg0)) <= 1.5707964f)) {
+            arg0->mlv = 5;
+            arg0->slv = 0;
             return;
         }
     }
-    if (arg0->x3 == 0) {
+    if (arg0->slv == 0) {
         func_00151C90(arg0, 2);
-        enInitPath(arg0->x20->x34, (f32 *)&arg0->x24);
+        enInitPath(arg0->scp->rot.y, (f32 *)&arg0->path.angle);
         enSetTimer(arg0, 0x258);
         enEDBClearMark(arg0);
-        arg0->xD4 = 0.0f;
-        arg0->xD0 = 0.0f;
-        arg0->xE4 = 0;
-        arg0->x3 += 1;
+        arg0->u.edb.arot = 0.0f;
+        arg0->u.edb.rot = 0.0f;
+        arg0->u.edb.pcount = 0;
+        arg0->slv += 1;
     }
-    temp_v0 = func_00151A60(arg0, arg0->x20->x34);
+    temp_v0 = func_00151A60(arg0, arg0->scp->rot.y);
     switch (temp_v0) {
     case 3:
-        arg0->x2 = 6;
-        arg0->x3 = 0;
+        arg0->mlv = 6;
+        arg0->slv = 0;
         return;
     case 2:
-        arg0->x2 = 5;
-        arg0->x3 = 0;
+        arg0->mlv = 5;
+        arg0->slv = 0;
         return;
     case 1:
-        temp_s1 = arg0->xE4;
+        temp_s1 = arg0->u.edb.pcount;
         if (temp_s1 < enEDBGetPunchLimit()) {
-            arg0->x2 = 6;
-            arg0->x3 = 0;
+            arg0->mlv = 6;
+            arg0->slv = 0;
             return;
         }
     default:
         if (shRandF() < 0.001f) {
-            arg0->x2 = 5;
-            arg0->x3 = 0;
+            arg0->mlv = 5;
+            arg0->slv = 0;
             return;
         }
-        if (arg0->x9C < 1500.0f) {
-            temp_s1_2 = arg0->xA8;
+        if (arg0->p_dist < 1500.0f) {
+            temp_s1_2 = arg0->sound_wait;
             if (temp_s1_2 < enCalcTimer(0x1C2)) {
-                arg0->x2 = 6;
-                arg0->x3 = 0;
+                arg0->mlv = 6;
+                arg0->slv = 0;
                 return;
             }
         }
-        shSinCosV_Scale(arg0->x20->x34 + arg0->xD0, 1000.0f, sp30);
-        vuAdd(sp30, (s8 *)arg0->x20 + 0x20, sp30);
-        if (enSetPath(arg0, sp30, (f32 *)arg0->x20->x20) != 0) {
-            arg0->x32 = 0;
-            arg0->xD4 = 0.0f;
-            arg0->xD0 = 0.0f;
+        shSinCosV_Scale(arg0->scp->rot.y + arg0->u.edb.rot, 1000.0f, sp30);
+        vuAdd(sp30, (s8 *)arg0->scp + 0x20, sp30);
+        if (enSetPath(arg0, sp30, (f32 *)(s8 *)&arg0->scp->pos) != 0) {
+            arg0->path.timer = 0;
+            arg0->u.edb.arot = 0.0f;
+            arg0->u.edb.rot = 0.0f;
         } else {
-            temp_f1 = 0.9f * ((arg0->xD4 + shSway1f(-0.017453292f, 0.02f)) - (0.001f * arg0->xD0));
-            arg0->xD4 = temp_f1;
-            arg0->xD0 += temp_f1;
+            temp_f1 = 0.9f * ((arg0->u.edb.arot + shSway1f(-0.017453292f, 0.02f)) - (0.001f * arg0->u.edb.rot));
+            arg0->u.edb.arot = temp_f1;
+            arg0->u.edb.rot += temp_f1;
         }
-        enMoveAngle(0.05235988f, (f32 *)&arg0->x24);
+        enMoveAngle(0.05235988f, (f32 *)&arg0->path.angle);
 #ifndef VERSION_2001
-        temp_f12 = arg0->x24;
-        arg0->x20->x34 = temp_f12;
-        shSinCosV_Scale(temp_f12, 1000.0f, (f32 *)arg0->x40);
+        temp_f12 = arg0->path.angle;
+        arg0->scp->rot.y = temp_f12;
+        shSinCosV_Scale(temp_f12, 1000.0f, (f32 *)(s8 *)&arg0->vec);
 #else
         {
             f32 r = 1000.0f;
 
-            temp_f12 = arg0->x24;
-            arg0->x20->x34 = temp_f12;
-            shSinCosV_Scale(temp_f12, r, (f32 *)arg0->x40);
+            temp_f12 = arg0->path.angle;
+            arg0->scp->rot.y = temp_f12;
+            shSinCosV_Scale(temp_f12, r, (f32 *)(s8 *)&arg0->vec);
         }
 #endif
         if (enReduceTimer(arg0) <= 0) {
-            arg0->x2 = 6;
-            arg0->x3 = 0;
+            arg0->mlv = 6;
+            arg0->slv = 0;
         }
         enEDBAutoRecovery(arg0);
         return;

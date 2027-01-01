@@ -1,14 +1,12 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u32 w[4]; u64 d[2]; u16 h[8]; u8 b[16]; } Qw __attribute__((aligned(16)));
-typedef union { u32 w[4]; u16 h[8]; u8 b[16]; } Gm;
-typedef struct { u32 w[4]; } Vh;
-typedef struct { u32 w[4]; } Gf;
-typedef struct { u8 p[0xC0]; Qw m[1][3]; } Mx; typedef struct { u8 p0[0x20]; Gm *geom[4][16]; s16 ofs[4][16][8]; s8 p520[0x20]; u8 num[4]; u8 vn[4][16]; s8 p584[0x400]; s16 x984; s16 p986[5]; Mx *x990[4]; Qw *x9A0[4]; s32 x9B0[4]; } Bm __attribute__((aligned(16)));
+typedef struct { u8 p[0xC0]; Qw m[1][3]; } Mx; typedef struct { u8 p0[0x20]; sh2gfw_GIFTAG_HEAD *geom[4][16]; s16 ofs[4][16][8]; s8 p520[0x20]; u8 num[4]; u8 vn[4][16]; s8 p584[0x400]; s16 x984; s16 p986[5]; Mx *x990[4]; Qw *x9A0[4]; s32 x9B0[4]; } Bm __attribute__((aligned(16)));
  typedef struct { u8 p[0x50]; Mx *x50; u8 p54[12]; } Am __attribute__((aligned(16)));
 extern s32 D_00E878E0, D_00E878E8;
-void PacketGIF_Pre(Mx *, Gm *, Qw **); s32 sh2gfw_set_VuSend(Mx *, Gm *, Vh *, s32 *, Qw **); s32 TransFormTileNo(u16); void sh2gfw_Geom_MakePacket(Vh *, Gf *, s32, s32, s32, Qw **); void PacketGIF_Post(Gm *, Qw **);
+void PacketGIF_Pre(Mx *, sh2gfw_GIFTAG_HEAD *, Qw **); s32 sh2gfw_set_VuSend(Mx *, sh2gfw_GIFTAG_HEAD *, sh2gfw_VU_HEAD *, s32 *, Qw **); s32 TransFormTileNo(u16); void sh2gfw_Geom_MakePacket(sh2gfw_VU_HEAD *, sh2gfw_GEOM_HEAD *, s32, s32, s32, Qw **); void PacketGIF_Post(sh2gfw_GIFTAG_HEAD *, Qw **);
 void func_00186FE0(s32, s32);
 s32 sh2gfw_packet_Poly_LocalTexUsing(Bm *man, s32 a1, Qw *b_p, Qw *g_p) {
     s32 itex;
@@ -23,9 +21,9 @@ s32 sh2gfw_packet_Poly_LocalTexUsing(Bm *man, s32 a1, Qw *b_p, Qw *g_p) {
     u32 j;
     s32 ex;
     s32 ivv;
-    Gm *geom;
-    Vh *vu;
-    Gf *gif;
+    sh2gfw_GIFTAG_HEAD *geom;
+    sh2gfw_VU_HEAD *vu;
+    sh2gfw_GEOM_HEAD *gif;
 
     b_pack = b_p;
     g_pack = g_p;
@@ -39,7 +37,7 @@ s32 sh2gfw_packet_Poly_LocalTexUsing(Bm *man, s32 a1, Qw *b_p, Qw *g_p) {
         geom = man->geom[itex][i];
         d_pt = (Qw *)geom;
             b_pack->w[0] = 0x30000002;
-            b_pack->w[1] = (u32)tm->m[geom->h[4]];
+            b_pack->w[1] = (u32)tm->m[geom->id];
             b_pack->w[2] = 0x11000000;
             b_pack->w[3] = 0x50000002;
             b_pack++;
@@ -60,12 +58,12 @@ s32 sh2gfw_packet_Poly_LocalTexUsing(Bm *man, s32 a1, Qw *b_p, Qw *g_p) {
             d_pt++;
             vunum = man->vn[itex][i];
             for (j = 0; j < vunum; j++) {
-                vu = (Vh *)d_pt;
+                vu = (sh2gfw_VU_HEAD *)d_pt;
                 man->ofs[itex][i][++ivv] = b_pack - man->x9A0[itex];
                 ex = sh2gfw_set_VuSend(man->x990[itex], geom, vu, &tslmax, &b_pack);
                 d_pt += 2;
                 do {
-                    gif = (Gf *)d_pt;
+                    gif = (sh2gfw_GEOM_HEAD *)d_pt;
                     if (d_pt->h[1] & 0x8000) {
                         b_pack->w[0] = (TransFormTileNo(d_pt->h[1]) << 16) | 0x20000000;
                         b_pack->w[1] = (u32)g_pack;
@@ -83,8 +81,8 @@ s32 sh2gfw_packet_Poly_LocalTexUsing(Bm *man, s32 a1, Qw *b_p, Qw *g_p) {
                     g_pack[-1].w[0] = 0x20000000;
                     g_pack[-1].w[1] = (u32)b_pack;
                     g_pack[-1].d[1] = 0;
-                    d_pt += gif->w[1] >> 4;
-                } while (gif->w[2]);
+                    d_pt += gif->datasize >> 4;
+                } while (gif->toNextGEOM);
             }
             PacketGIF_Post(geom, &b_pack);
     }

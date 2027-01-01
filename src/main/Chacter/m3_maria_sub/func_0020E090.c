@@ -1,8 +1,6 @@
 /* CFLAGS: -O2,p */
 /* MariaCheckAnime (src/Chacter/m3_maria_sub.c, beta debug symbols) */
-typedef struct {
-    char pad[0xC];
-} AnimTbl;
+#include "sh2_types.h"
 typedef struct {
     char pad000[0x2B1];
     signed char x2B1;       /* 0x2B1 */
@@ -21,19 +19,19 @@ extern unsigned int D_011C1D70;
 extern unsigned char D_011C1C8E;
 extern unsigned short D_011C1C8C;
 extern short D_011C1A34;
-extern AnimTbl D_003C6E90[];
-extern AnimTbl D_003C6E9C;
-extern AnimTbl D_003C6EA8;
-extern AnimTbl D_003C6EB4;
-extern AnimTbl D_003C6EC0;
-extern AnimTbl D_003C6ECC;
-extern AnimTbl D_003C6EE4;
-extern AnimTbl D_003C7058;
-extern AnimTbl D_003C7064;
+extern _AnimeInfo D_003C6E90[];
+extern _AnimeInfo D_003C6E9C;
+extern _AnimeInfo D_003C6EA8;
+extern _AnimeInfo D_003C6EB4;
+extern _AnimeInfo D_003C6EC0;
+extern _AnimeInfo D_003C6ECC;
+extern _AnimeInfo D_003C6EE4;
+extern _AnimeInfo D_003C7058;
+extern _AnimeInfo D_003C7064;
 int mar_anime_flg_on(int f);                   /* mar_anime_flg_on */
 void mar_flg_on(int *p, int f);          /* mar_flg_on */
 void mar_flg_off(int *p, int f);          /* mar_flg_off */
-void maria_anim_set_all(AnimTbl *a, int n);      /* maria_anim_set_all */
+void maria_anim_set_all(_AnimeInfo *a, int n);      /* maria_anim_set_all */
 
 void MariaCheckAnime(void) {
     MariaWork *w = &pmaria_sub_status_flag;
@@ -45,7 +43,7 @@ void MariaCheckAnime(void) {
         switch (w->x13A) {
         case 0:
             p = (int)&D_003C6E9C;
-            maria_anim_set_all((AnimTbl *)p, 4);
+            maria_anim_set_all((_AnimeInfo *)p, 4);
             mar_flg_on(&w->x140, 2);
             break;
         case 1:
@@ -61,22 +59,22 @@ void MariaCheckAnime(void) {
                 break;
             }
             p = (int)&D_003C6E90[p - 10];
-            maria_anim_set_all((AnimTbl *)p, 4);
+            maria_anim_set_all((_AnimeInfo *)p, 4);
             mar_flg_on(&w->x140, 2);
             break;
         case 2:
             p = (int)&D_003C6EE4;
-            maria_anim_set_all((AnimTbl *)p, 4);
+            maria_anim_set_all((_AnimeInfo *)p, 4);
             mar_flg_on(&w->x140, 2);
             break;
         case 3:
             p = (int)&D_003C6ECC;
-            maria_anim_set_all((AnimTbl *)p, 4);
+            maria_anim_set_all((_AnimeInfo *)p, 4);
             mar_flg_on(&w->x140, 2);
             break;
         case 4:
             p = (int)&D_003C6EC0;
-            maria_anim_set_all((AnimTbl *)p, 4);
+            maria_anim_set_all((_AnimeInfo *)p, 4);
             mar_flg_on(&w->x140, 2);
             break;
         case 5:
@@ -89,7 +87,7 @@ void MariaCheckAnime(void) {
                 break;
             }
             if (D_011C1A34 != 0) {
-                maria_anim_set_all((AnimTbl *)p, 4);
+                maria_anim_set_all((_AnimeInfo *)p, 4);
                 mar_flg_on(&w->x140, 2);
             }
             break;
@@ -108,7 +106,7 @@ void MariaCheckAnime(void) {
                 break;
             }
             p = (int)&D_003C6EA8;
-            maria_anim_set_all((AnimTbl *)p, n);
+            maria_anim_set_all((_AnimeInfo *)p, n);
             break;
         case 7:
             if (w->x13B == 6) {
@@ -119,11 +117,11 @@ void MariaCheckAnime(void) {
                 mar_flg_on(&w->x140, 2);
             }
             p = (int)&D_003C6EB4;
-            maria_anim_set_all((AnimTbl *)p, n);
+            maria_anim_set_all((_AnimeInfo *)p, n);
             break;
         case 8:
             p = (int)&D_003C6E90[D_011C1C8C - 10];
-            maria_anim_set_all((AnimTbl *)p, 4);
+            maria_anim_set_all((_AnimeInfo *)p, 4);
             mar_flg_on(&w->x140, 2);
             break;
         }

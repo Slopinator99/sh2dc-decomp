@@ -1,35 +1,29 @@
 /* CFLAGS: -O2,p */
 /* DrawSmoke (src/Effect/ef_smoke.c, beta debug symbols, fill) */
-typedef struct {
-    char pad0[4];
-    unsigned char use; /* 0x04 */
-} SmokeObj;
-typedef struct {
-    char pad0[0x14];
-    void *id; /* 0x14 */
-} EffTask;
-SmokeObj *GetSmokeObject(void *id);
-void RenewSmokeRGBA(void *id, SmokeObj *s);
-void DiffuseSmoke(void *id, SmokeObj *s);
+#include "Effect/ef_smoke.h"
+#include "sh2_types.h"
+EFCTSmokeObject *GetSmokeObject(void *id);
+void RenewSmokeRGBA(void *id, EFCTSmokeObject *s);
+void DiffuseSmoke(void *id, EFCTSmokeObject *s);
 void EFCTTinyThreeDWork(void *id);
 void ClipEffectObject(void *id);
 void DrawPrimitive(void *id);
-void CountSmokeDiffusionTimer(SmokeObj *s);
-int IsFinishSmoke(SmokeObj *s);
-void EFCTCutEffectTask(EffTask *t);
+void CountSmokeDiffusionTimer(EFCTSmokeObject *s);
+int IsFinishSmoke(EFCTSmokeObject *s);
+void EFCTCutEffectTask(EFCTTask *t);
 
 void DrawSmoke(void *task) {
-    EffTask *t = task;
-    SmokeObj *s;
+    EFCTTask *t = task;
+    EFCTSmokeObject *s;
 
     if (t != 0) {
-        s = GetSmokeObject(t->id);
+        s = GetSmokeObject(t->pObj);
         if (s != 0) {
-            RenewSmokeRGBA(t->id, s);
-            DiffuseSmoke(t->id, s);
-            EFCTTinyThreeDWork(t->id);
-            ClipEffectObject(t->id);
-            DrawPrimitive(t->id);
+            RenewSmokeRGBA(t->pObj, s);
+            DiffuseSmoke(t->pObj, s);
+            EFCTTinyThreeDWork(t->pObj);
+            ClipEffectObject(t->pObj);
+            DrawPrimitive(t->pObj);
             CountSmokeDiffusionTimer(s);
             if (IsFinishSmoke(s) == 1) {
                 s->use = 0;

@@ -2,10 +2,10 @@
 /* BoatCheckAnimeSpeed (src/Chacter/m3_boat.c, beta debug symbols, fill) */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
-typedef struct { s8 p0[0xAC]; f32 xAC; } Sc;
-void shCharacterAnimeSpeedAdd(Sc *, s16);
-s16 shCharacterAnimeFrameGet(Sc *);
+void shCharacterAnimeSpeedAdd(SubCharacter *, s16);
+s16 shCharacterAnimeFrameGet(SubCharacter *);
 extern s16 D_0120D500, D_0120D508, D_0120D72C;
 extern f32 D_0120D5E8, D_0120D5F0;
 extern u8 D_0120D725;
@@ -43,7 +43,7 @@ static void callee_func_0025DE10(short *now, short tgt, short mov) {
     }
 }
 
-void BoatCheckAnimeSpeed(Sc *p) {
+void BoatCheckAnimeSpeed(SubCharacter *p) {
     s16 way;
     s16 rot;
     s16 frame;
@@ -76,7 +76,7 @@ void BoatCheckAnimeSpeed(Sc *p) {
     if ((D_0120D5B8 & 2) && (D_0120D5C0 & 2)) {
         frame = shCharacterAnimeFrameGet(p);
         if (frame < 0x28 || frame > 0x2A) {
-            if (p->xAC >= 0.0f) {
+            if (p->spd >= 0.0f) {
                 shCharacterAnimeSpeedAdd(p, 0x400);
             } else {
                 shCharacterAnimeSpeedAdd(p, -0x400);

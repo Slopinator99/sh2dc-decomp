@@ -1,29 +1,9 @@
 /* MemoryPool_AllClear (src/Effect2/hh_effect_object_def.c, beta debug symbols, exact) */
 #include "types.h"
+#include "Effect2/hh_effect_object_def.h"
+#include "sh2_types.h"
 
 #define NULL ((void *)0)
-typedef struct MemoryPool_AssociationInfomeation MemoryPool_AssociationInfomeation;
-typedef struct Object_DataBlock_Header Object_DataBlock_Header;
-typedef struct Object_DataPool_Infomeation Object_DataPool_Infomeation;
-struct Object_DataBlock_Header
-{
-	unsigned int Enable;
-	Object_DataBlock_Header* pNext;
-};
-struct Object_DataPool_Infomeation
-{
-	unsigned int Block_Size;
-	unsigned int Block_Index_Max;
-	void* pBlock_Table;
-	Object_DataBlock_Header* pFreeBlock_List;
-};
-struct MemoryPool_AssociationInfomeation
-{
-	unsigned int Existent;
-	Object_DataPool_Infomeation DataPool_Info;
-	unsigned int LinkList_Max;
-	int* pLinkList;
-};
 unsigned int MemoryPool_AllClear();
 s32 memset();
 

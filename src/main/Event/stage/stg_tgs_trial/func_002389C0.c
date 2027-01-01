@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 tex, x4, x8; s16 x0, y0, x1, y1; s32 p14[2]; s32 u0, v0, u1, v1; u8 p2C[3], a; u8 b, c, d, e, f, p35[11]; s16 kind, flg; } Sp;
 typedef struct { s16 x, y; } P2; typedef struct { s16 x0, y0, x1, y1; } P4;
 extern s32 D_01137720, ev_s_step, D_01137710, D_01137708, D_003FF780, D_011444C0; extern u32 D_011377C8; extern s8 D_003D2730[], D_003D2738[], D_01137C38[]; extern P2 D_0037E650[][4]; extern P4 D_0037E530[][4];
-void func_0011FF20(s32, s32); s32 func_001B57F0(s32); s32 EvSubFileLoadAndFadeOut(s32, s8 *, s8 *); void EvSubPictureStart(void); void EvSubPictureDisplayOnly(void); void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(Sp *); void EvSubPictureFilter(void); void func_001B69D0(void); s32 func_001D1100(s32, s64); s32 ScreenEffectFadeCheck(void);
+void func_0011FF20(s32, s32); s32 func_001B57F0(s32); s32 EvSubFileLoadAndFadeOut(s32, s8 *, s8 *); void EvSubPictureStart(void); void EvSubPictureDisplayOnly(void); void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PicDraw_Data *); void EvSubPictureFilter(void); void func_001B69D0(void); s32 func_001D1100(s32, s64); s32 ScreenEffectFadeCheck(void);
 static inline void set(s32 n) {
     D_01137720 = n;
     ev_s_step = 0;
@@ -12,7 +12,7 @@ static inline void set(s32 n) {
 s32 EvProgGuruguruNumber(void) {
     s32 i;
     s32 no;
-    Sp s;
+    PicDraw_Data s;
 
     switch (D_01137720) {
     case 0:
@@ -45,30 +45,30 @@ s32 EvProgGuruguruNumber(void) {
         EvSubPictureDisplayOnly();
         PictureLoadImage(D_011444C0, 2, -1, -1);
         shQzero(&s, 0x44);
-        s.tex = D_011444C0;
-        s.x4 = -1;
-        s.x8 = -1;
-        s.flg |= 1;
-        s.kind = 3;
+        s.ap = (struct sh2gfw_AREA_HEAD *)D_011444C0;
+        s.tex = -1;
+        s.clut = -1;
+        s.status |= 1;
+        s.otp = 3;
         s.a = 0x80;
-        s.b = 0;
-        s.c = 1;
-        s.d = 0;
-        s.e = 1;
-        s.f = 0x80;
-        s.flg |= 0x20;
+        s.alpha_a = 0;
+        s.alpha_b = 1;
+        s.alpha_c = 0;
+        s.alpha_d = 1;
+        s.alpha_fix = 0x80;
+        s.status |= 0x20;
         for (i = 0; i < 4; i++) {
             no = D_01137C38[i];
             s.x0 = D_0037E650[no][i].x;
             s.y0 = D_0037E650[no][i].y;
             s.x1 = D_0037E650[no][i].x + ((D_0037E530[no][i].x1 - D_0037E530[no][i].x0) << 4);
             s.y1 = D_0037E650[no][i].y + ((D_0037E530[no][i].y1 - D_0037E530[no][i].y0) << 4);
-            s.flg |= 2;
-            s.u0 = D_0037E530[no][i].x0 << 4;
-            s.v0 = D_0037E530[no][i].y0 << 4;
-            s.u1 = (D_0037E530[no][i].x1 - 1) << 4;
-            s.v1 = (D_0037E530[no][i].y1 - 1) << 4;
-            s.flg |= 4;
+            s.status |= 2;
+            s.us0 = D_0037E530[no][i].x0 << 4;
+            s.vt0 = D_0037E530[no][i].y0 << 4;
+            s.us1 = (D_0037E530[no][i].x1 - 1) << 4;
+            s.vt1 = (D_0037E530[no][i].y1 - 1) << 4;
+            s.status |= 4;
             PictureDraw(&s);
         }
         if (D_01137720 == 7) {

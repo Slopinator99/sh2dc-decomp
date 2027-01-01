@@ -1,15 +1,15 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { s32 v[3]; } Ent12;
 s32 shCharacterGetAnimeAdrForPlay(s8 *);
 s16 shCharacterGetModelID(s8 *);
 void SCAnimeTypeSwitch(s8 *, s32);
-void shCharacterAnimeSet(s8 *, s32, s32, Ent12 *, s32);
-extern Ent12 pmary_anim[];
+void shCharacterAnimeSet(s8 *, s32, s32, _AnimeInfo *, s32);
+extern _AnimeInfo pmary_anim[];
 
 s32 shCharacterHumanMRYAnimeSetP(s8 * arg0, s32 arg1) {
-    Ent12 *e;
+    _AnimeInfo *e;
 
     SCAnimeTypeSwitch(arg0, 1);
     if (shCharacterGetModelID(arg0) == 0x109) {

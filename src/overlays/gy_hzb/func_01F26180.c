@@ -1,34 +1,10 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "sh2_types.h"
 
 #pragma opt_common_subs on
 #pragma opt_common_subs on
 
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s16 r0;
-    s16 r1;
-    s16 r2;
-    s16 r3;
-    u8 pad14[0x1C - 0x14];
-    s32 w1C;
-    s32 w20;
-    s32 w24;
-    s32 w28;
-    u8 pad2C[0x2F - 0x2C];
-    u8 x2F;
-    u8 x30;
-    u8 x31;
-    u8 x32;
-    u8 x33;
-    u8 x34;
-    u8 pad35[0x40 - 0x35];
-    s16 s40;
-    s16 s42;
-    u8 pad44[4];
-} Msg;
 typedef struct { s32 u, v, x, y; } E;
 typedef struct { E e[9]; } __attribute__((aligned(16))) Tab;
 extern volatile s32 D_11444C0;
@@ -40,8 +16,8 @@ extern Tab D_01F27B20;
 extern f32 D_11376F0;
 extern f32 D_11376E8;
 void PictureLoadImage(s32, s32, s32, s32);
-void shQzero(Msg *, s32);
-void PictureDraw(Msg *);
+void shQzero(PicDraw_Data *, s32);
+void PictureDraw(PicDraw_Data *);
 void SeCall(s32, f32, s32);
 void ScreenEffectFadeStart(s32, f32);
 s32 func_1D1100(s32, u64);
@@ -64,25 +40,25 @@ s32 func_2C1C60(f32);
     }
 
 void func_01F26180(void) {
-    Msg m;
+    PicDraw_Data m;
     Tab t;
     s32 i;
 
     t = D_01F27B20;
     PictureLoadImage(D_11444C0, 2, -1, -1);
     shQzero(&m, 0x44);
-    m.a = D_11444C0;
-    m.b = -1;
-    m.c = -1;
-    m.s42 |= 1;
-    m.x2F = 0x80;
-    m.x30 = 0;
-    m.x31 = 1;
-    m.x32 = 0;
-    m.x33 = 1;
-    m.x34 = 0x80;
-    m.s42 |= 0x20;
-    m.s40 = 3;
+    m.ap = (struct sh2gfw_AREA_HEAD *)D_11444C0;
+    m.tex = -1;
+    m.clut = -1;
+    m.status |= 1;
+    m.a = 0x80;
+    m.alpha_a = 0;
+    m.alpha_b = 1;
+    m.alpha_c = 0;
+    m.alpha_d = 1;
+    m.alpha_fix = 0x80;
+    m.status |= 0x20;
+    m.otp = 3;
     if (B(10) && B(11) && B(12) && !B(13) && B(14) && B(15)) {
         D_01F27C20 = 1;
         D_11377CC |= 0x200;
@@ -112,32 +88,32 @@ void func_01F26180(void) {
 
     PictureLoadImage(D_11444C0, 2, -1, -1);
     shQzero(&m, 0x44);
-    m.a = D_11444C0;
-    m.b = -1;
-    m.c = -1;
-    m.s42 |= 1;
-    m.x2F = 0x80;
-    m.x30 = 0;
-    m.x31 = 1;
-    m.x32 = 0;
-    m.x33 = 1;
-    m.x34 = 0x80;
-    m.s42 |= 0x20;
-    m.s40 = 3;
+    m.ap = (struct sh2gfw_AREA_HEAD *)D_11444C0;
+    m.tex = -1;
+    m.clut = -1;
+    m.status |= 1;
+    m.a = 0x80;
+    m.alpha_a = 0;
+    m.alpha_b = 1;
+    m.alpha_c = 0;
+    m.alpha_d = 1;
+    m.alpha_fix = 0x80;
+    m.status |= 0x20;
+    m.otp = 3;
     for (i = 0; i < 9; i++) {
         if ((B(10) && !B(11) && i == 0) || (!B(10) && B(11) && i == 1) || (B(10) && B(11) && i == 2) ||
             (B(12) && !B(13) && i == 3) || (!B(12) && B(13) && i == 4) || (B(12) && B(13) && i == 5) ||
             (B(14) && !B(15) && i == 6) || (!B(14) && B(15) && i == 7) || (B(14) && B(15) && i == 8)) {
-            m.r0 = t.e[i].x;
-            m.r1 = t.e[i].y;
-            m.r2 = t.e[i].x + 0x1E0;
-            m.r3 = t.e[i].y + 0x1E0;
-            m.s42 |= 2;
-            m.w1C = t.e[i].u;
-            m.w20 = t.e[i].v;
-            m.w24 = t.e[i].u + 0x1E0;
-            m.w28 = t.e[i].v + 0x1E0;
-            m.s42 |= 4;
+            m.x0 = t.e[i].x;
+            m.y0 = t.e[i].y;
+            m.x1 = t.e[i].x + 0x1E0;
+            m.y1 = t.e[i].y + 0x1E0;
+            m.status |= 2;
+            m.us0 = t.e[i].u;
+            m.vt0 = t.e[i].v;
+            m.us1 = t.e[i].u + 0x1E0;
+            m.vt1 = t.e[i].v + 0x1E0;
+            m.status |= 4;
             PictureDraw(&m);
         }
     }

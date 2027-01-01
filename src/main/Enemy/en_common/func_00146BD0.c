@@ -1,12 +1,13 @@
+#include "enemy_work.h"
 /* enSetTimer (src/Enemy/en_common.c, beta debug symbols, exact) */
 int enCalcTimer();
 
-void enSetTimer(char *a0, int a1) {
+void enSetTimer(EnLOCAL_DATA *a0, int a1) {
     int v = enCalcTimer(a1) - 1;
 
-    *(int *)(a0 + 0xA8) = v;
+    a0->sound_wait = v;
     if (v < 0) {
-        *(int *)(a0 + 0xA8) = 0;
+        a0->sound_wait = 0;
     }
-    *(int *)(a0 + 0x10) &= ~0x2000;
+    a0->flag &= ~0x2000;
 }

@@ -2,8 +2,8 @@
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
+#include "sh2_types.h"
 
-typedef struct EnANIME_DATA EnANIME_DATA;
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
@@ -24,11 +24,6 @@ struct _anon_bg_chara_2
 	float y;
 	float z;
 	float w;
-};
-struct EnANIME_DATA
-{
-	unsigned short Anime;
-	unsigned char Loop;
 };
 struct _anon_anime_1
 {

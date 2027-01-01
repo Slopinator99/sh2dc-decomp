@@ -1,13 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct 
-{
-  s32 x0;
-  u8 p4[0x14];
-  s32 x18;
-  f32 x1C;
-} In;
 extern s32 ev_s_step;
 extern s32 D_01101BA4;
 extern s32 demo_number;
@@ -21,10 +15,10 @@ void func_001EA410(void *, ...);
 f32 shResetDF(void);
 f32 shGetDTreal(void);
 void shSetDFZero(void);
-s32 DdsPlay(In *);
+s32 DdsPlay(DramaDemo_PlayInfo *);
 s32 func_001D1100(s32, u64);
 void fontClear(void);
-s32 DramaDemoMain(In *info)
+s32 DramaDemoMain(DramaDemo_PlayInfo *info)
 {
   f32 stop_counter;
   s32 ret;
@@ -34,8 +28,8 @@ s32 DramaDemoMain(In *info)
     ev_s_step = 1;
   }
   D_01101BA4 |= 0x40;
-  demo_number = info->x0;
-  if (info->x18)
+  demo_number = info->demo_no;
+  if (info->stream_no)
   {
     if (!((D_01144FB8 >> 7) & 1))
     {
@@ -43,7 +37,7 @@ s32 DramaDemoMain(In *info)
       {
         func_001EA410("stream\n");
         shSdCall(0x3F4, 0, 0, 0);
-        shSdCall(info->x18, 0, 0, 0);
+        shSdCall(info->stream_no, 0, 0, 0);
       }
       else
       {
@@ -55,7 +49,7 @@ s32 DramaDemoMain(In *info)
     else
       if (!((D_01144FB8 >> 8) & 1))
     {
-      if (!(D_01144FB0 < info->x1C))
+      if (!(D_01144FB0 < info->stream_start))
       {
         if ((shSdStat() & 0xF0) == 0x10)
         {

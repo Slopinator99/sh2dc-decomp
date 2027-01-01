@@ -1,21 +1,9 @@
 /* CFLAGS: -O1,p --orig-mfc1 */
 #include "types.h"
+#include "sh2_types.h"
 
 #pragma opt_common_subs on
 #pragma fast_fptosi on
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s16 r0, r1, r2, r3, r4, r5, r6, r7;
-    s32 w1C, w20, w24, w28;
-    u8 pad2C[0x2F - 0x2C];
-    u8 x2F, x30, x31, x32, x33, x34;
-    u8 pad35[0x40 - 0x35];
-    s16 s40;
-    s16 s42;
-    u8 pad44[4];
-} Msg;
 extern volatile s32 D_11444C0;
 extern volatile u32 D_1137808;
 extern volatile u32 D_1137804;
@@ -23,69 +11,69 @@ extern u16 D_01F299A0[4][4];
 extern s16 D_01F299C0[4];
 extern s16 D_01F299C8[4];
 void PictureLoadImage(s32, s32, s32, s32);
-void shQzero(Msg *, s32);
-void PictureDraw(Msg *);
+void shQzero(PicDraw_Data *, s32);
+void PictureDraw(PicDraw_Data *);
 #define B(f, n) (((f) >> (n)) & 1)
 #define F D_1137804
 
 void func_01F27100(f32 a, f32 b) {
     u32 f;
-    volatile Msg m;
+    volatile PicDraw_Data m;
     volatile s32 x[4];
     volatile s32 y[4];
     s32 i;
     s32 v;
 
     PictureLoadImage(D_11444C0, 2, -1, -1);
-    shQzero((Msg *)&m, 0x44);
-    m.a = D_11444C0;
-    m.b = -1;
-    m.c = -1;
-    m.s42 |= 1;
-    m.s40 = 3;
+    shQzero((PicDraw_Data *)&m, 0x44);
+    m.ap = (struct sh2gfw_AREA_HEAD *)D_11444C0;
+    m.tex = -1;
+    m.clut = -1;
+    m.status |= 1;
+    m.otp = 3;
     if (!(D_1137808 & 1)) {
-        m.x2F = (s32)(128.0f * b);
-        m.x30 = 0;
-        m.x31 = 1;
-        m.x32 = 0;
-        m.x33 = 1;
-        m.x34 = 0x80;
-        m.s42 |= 0x20;
-        m.r0 = D_01F299C8[0];
-        m.r1 = D_01F299C8[1];
-        m.r2 = D_01F299C8[2];
-        m.r3 = D_01F299C8[3];
-        m.s42 |= 2;
-        m.w1C = D_01F299A0[3][0];
-        m.w20 = D_01F299A0[3][1];
-        m.w24 = D_01F299A0[3][2];
-        m.w28 = D_01F299A0[3][3];
-        m.s42 |= 4;
-        PictureDraw((Msg *)&m);
+        m.a = (s32)(128.0f * b);
+        m.alpha_a = 0;
+        m.alpha_b = 1;
+        m.alpha_c = 0;
+        m.alpha_d = 1;
+        m.alpha_fix = 0x80;
+        m.status |= 0x20;
+        m.x0 = D_01F299C8[0];
+        m.y0 = D_01F299C8[1];
+        m.x1 = D_01F299C8[2];
+        m.y1 = D_01F299C8[3];
+        m.status |= 2;
+        m.us0 = D_01F299A0[3][0];
+        m.vt0 = D_01F299A0[3][1];
+        m.us1 = D_01F299A0[3][2];
+        m.vt1 = D_01F299A0[3][3];
+        m.status |= 4;
+        PictureDraw((PicDraw_Data *)&m);
     }
 
     f = F;
     if (B(f, 7)) i = 0; else if (B(f, 16)) i = 1; else if (B(f, 25)) i = 2; else return;
     f = F;
     if (B(f, 8) || B(f, 17) || B(f, 26)) v = 0x80; else v = (s32)(128.0f * a);
-    m.x2F = v;
-    m.x30 = 0;
-    m.x31 = 1;
-    m.x32 = 0;
-    m.x33 = 1;
-    m.x34 = 0x80;
-    m.s42 |= 0x20;
-    m.r0 = D_01F299C0[0];
-    m.r1 = D_01F299C0[1];
-    m.r2 = D_01F299C0[2];
-    m.r3 = D_01F299C0[3];
-    m.s42 |= 2;
-    m.w1C = D_01F299A0[i][0];
-    m.w20 = D_01F299A0[i][1];
-    m.w24 = D_01F299A0[i][2];
-    m.w28 = D_01F299A0[i][3];
-    m.s42 |= 4;
-    PictureDraw((Msg *)&m);
+    m.a = v;
+    m.alpha_a = 0;
+    m.alpha_b = 1;
+    m.alpha_c = 0;
+    m.alpha_d = 1;
+    m.alpha_fix = 0x80;
+    m.status |= 0x20;
+    m.x0 = D_01F299C0[0];
+    m.y0 = D_01F299C0[1];
+    m.x1 = D_01F299C0[2];
+    m.y1 = D_01F299C0[3];
+    m.status |= 2;
+    m.us0 = D_01F299A0[i][0];
+    m.vt0 = D_01F299A0[i][1];
+    m.us1 = D_01F299A0[i][2];
+    m.vt1 = D_01F299A0[i][3];
+    m.status |= 4;
+    PictureDraw((PicDraw_Data *)&m);
 
 #define CORNERS()                                                                                       \
     if ((i == 0 && B(F, 10)) || (i == 1 && B(F, 19)) || (i == 2 && B(F, 28))) {                           \
@@ -102,47 +90,47 @@ void func_01F27100(f32 a, f32 b) {
         x[2] = D_01F299C0[2]; y[2] = D_01F299C0[3]; x[3] = D_01F299C0[2]; y[3] = D_01F299C0[1];         \
     }
 #define QUAD(n)                    \
-    m.s40 = n;                     \
-    m.r0 = x[0];                   \
-    m.r1 = y[0];                   \
-    m.r2 = x[1];                   \
-    m.r3 = y[1];                   \
-    m.s42 |= 2;                    \
-    m.r4 = x[2];                   \
-    m.r5 = y[2];                   \
-    m.r6 = x[3];                   \
-    m.r7 = y[3];                   \
-    m.s42 |= 0x80;                 \
-    m.w1C = D_01F299A0[i][0];      \
-    m.w20 = D_01F299A0[i][1];      \
-    m.w24 = D_01F299A0[i][2];      \
-    m.w28 = D_01F299A0[i][3];      \
-    m.s42 |= 4;                    \
-    PictureDraw((Msg *)&m);
+    m.otp = n;                     \
+    m.x0 = x[0];                   \
+    m.y0 = y[0];                   \
+    m.x1 = x[1];                   \
+    m.y1 = y[1];                   \
+    m.status |= 2;                    \
+    m.x2 = x[2];                   \
+    m.y2 = y[2];                   \
+    m.x3 = x[3];                   \
+    m.y3 = y[3];                   \
+    m.status |= 0x80;                 \
+    m.us0 = D_01F299A0[i][0];      \
+    m.vt0 = D_01F299A0[i][1];      \
+    m.us1 = D_01F299A0[i][2];      \
+    m.vt1 = D_01F299A0[i][3];      \
+    m.status |= 4;                    \
+    PictureDraw((PicDraw_Data *)&m);
 
     f = F;
     if (B(f, 8)) i = 0; else if (B(f, 17)) i = 1; else if (B(f, 26)) i = 2; else return;
     CORNERS()
     f = F;
     if (B(f, 9) || B(f, 18) || B(f, 27)) v = 0x80; else v = (s32)(128.0f * a);
-    m.x2F = v;
-    m.x30 = 0;
-    m.x31 = 1;
-    m.x32 = 0;
-    m.x33 = 1;
-    m.x34 = 0x80;
-    m.s42 |= 0x20;
+    m.a = v;
+    m.alpha_a = 0;
+    m.alpha_b = 1;
+    m.alpha_c = 0;
+    m.alpha_d = 1;
+    m.alpha_fix = 0x80;
+    m.status |= 0x20;
     QUAD(4)
 
     f = F;
     if (B(f, 9)) i = 0; else if (B(f, 18)) i = 1; else if (B(f, 27)) i = 2; else return;
     CORNERS()
-    m.x2F = (s32)(128.0f * a);
-    m.x30 = 0;
-    m.x31 = 1;
-    m.x32 = 0;
-    m.x33 = 1;
-    m.x34 = 0x80;
-    m.s42 |= 0x20;
+    m.a = (s32)(128.0f * a);
+    m.alpha_a = 0;
+    m.alpha_b = 1;
+    m.alpha_c = 0;
+    m.alpha_d = 1;
+    m.alpha_fix = 0x80;
+    m.status |= 0x20;
     QUAD(5)
 }

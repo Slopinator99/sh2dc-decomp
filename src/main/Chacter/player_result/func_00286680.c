@@ -2,26 +2,21 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "sub_character.h"
 
-typedef struct {
-    s8 pad0[0x20];
-    f32 pos[4];
-    s8 pad30[0xB0];
-    f32 prev[4];
-} Chara;
 extern f32 D_012361FC;
 extern f32 D_012361F8;
 
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void GameMoveDistanceCountUp(Chara *c, s32 type) {
+void GameMoveDistanceCountUp(SubCharacter *c, s32 type) {
     register f32 *a;
     register f32 *b;
     register f32 d;
 
-    a = c->pos;
-    b = c->prev;
+    a = &c->pos.x;
+    b = &c->b_pos.x;
     asm {
         lwc1 d, 0(a)
         lwc1 f8, 0(b)

@@ -1,19 +1,14 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "sub_character.h"
+#include "stage_data.h"
 
-typedef struct Enemy_List Enemy_List;
-typedef struct Event_List Event_List;
-typedef struct Item_List Item_List;
-typedef struct Model_List Model_List;
-typedef struct Stage_Data Stage_Data;
-typedef struct _AnimeInfo _AnimeInfo;
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
 typedef struct _anon_bg_chara_2 _anon_bg_chara_2;
 typedef struct _anon_bg_chara_5 _anon_bg_chara_5;
-typedef struct _anon_m3_play_common_0 _anon_m3_play_common_0;
+typedef Stage_Draw Stage_Draw;
 union _anon_bg_chara_1
 {
 	_CL_VHIT_WALL wall;
@@ -30,61 +25,6 @@ struct _anon_bg_chara_2
 	float z;
 	float w;
 };
-struct Enemy_List
-{
-	short kind;
-	short id;
-	int pos_x;
-	int pos_z;
-	short pos_y;
-	short rot_y;
-	short status;
-	unsigned short condition;
-};
-struct Event_List
-{
-	int flag;
-	int cond;
-	int rslt0;
-	int rslt1;
-};
-struct Item_List
-{
-	float pos_x;
-	float pos_z;
-	unsigned short pos_y;
-	unsigned short rot_y;
-	unsigned int st;
-};
-struct Model_List
-{
-	short kind;
-	short id;
-	short flag_off;
-	short flag_on;
-	float pos[4];
-	float rot[4];
-};
-struct Stage_Data
-{
-	Event_List* ev_list;
-	unsigned char* ev_pos;
-	int(*ev_prog)();
-	Item_List* gi_list;
-	Model_List* mdl_list;
-	Enemy_List* en_list;
-	void(*stage_init)();
-	void(*room_init)();
-	void(*alltime_func)();
-	int glb_crd;
-	int pc_model;
-	_AnimeInfo* stg_anim_info;
-	int(*bgm_control)();
-	_anon_m3_play_common_0* gfw_func;
-	int(*chara_data_clear)();
-	void(*sound_call_after_load)();
-	int reserve_11;
-};
 struct _anon_anime_1
 {
 	float x;
@@ -92,26 +32,9 @@ struct _anon_anime_1
 	float z;
 	float w;
 };
-struct _AnimeInfo
-{
-	unsigned short name;
-	unsigned short frame;
-	short speed;
-	unsigned short start;
-	unsigned short end;
-	unsigned char loop;
-	char pad;
-};
 struct _anon_anime_0
 {
 	float d[4][4];
-};
-struct _anon_m3_play_common_0
-{
-	void(*SpecDraw)();
-	void(*PreDraw)();
-	void(*PostDraw)();
-	void(*CharaDraw_Hook)();
 };
 int l_anime_flg_on();
 void shCharacterAnimeSpeedAdd();

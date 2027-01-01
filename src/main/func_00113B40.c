@@ -1,3 +1,4 @@
+#include "sub_character.h"
 extern char D_003FFCB6;
 extern char D_003FFCA7;
 extern char D_003FFCA8;
@@ -10,7 +11,7 @@ extern char D_003FFCB2;
 extern char D_003FFCB3;
 extern char D_003FFCB4;
 extern int D_003FFC14;
-extern char *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern char D_003FFC09;
 extern unsigned char D_003FFC55;
 extern unsigned char D_003FFC56;
@@ -33,7 +34,7 @@ void func_00113B40(void) {
     D_003FFCB3 = 0;
     D_003FFCB4 = 0;
     D_003FFC14 = 0;
-    *(int *)(D_003FF780 + 0x140) = 0;
+    D_003FF780->battle.atk_result = 0;
     D_003FFC09 = 0;
     D_003FFC56 = D_003FFC55;
     dt = 0;

@@ -2,11 +2,12 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 #define NULL ((void *)0)
-void shCharacter_Manage_Delete(void *, s32, s32);
+void shCharacter_Manage_Delete(SubCharacter *, s32, s32);
 s8 * CharaWorkCreate(s32, s32, f32 *, f32 *, s32);
-extern int D_003FF780;
+extern SubCharacter *D_003FF780;
 extern void * stage;
 extern f32 D_011C1460;
 extern f32 D_011C1464;
@@ -39,7 +40,7 @@ void func_001D74D0(void) {
         CharaWorkCreate(0x100, 0, sp10, sp20, 0);
         return;
     }
-    if (*(s16 *)((s8 *)D_003FF780 + 0x10) == 0x100) {
+    if (D_003FF780->kind == 0x100) {
         if (*(s32 *)((s8 *)stage + 0x28) == 1) {
             shCharacter_Manage_Delete(NULL, 0x100, 0);
             CharaWorkCreate(0x101, 0, sp10, sp20, 0);

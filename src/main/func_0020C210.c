@@ -1,11 +1,11 @@
-typedef struct { int a; int p[3]; int b; int q[11]; } R;
+#include "sub_character.h"
 extern int pmaria_sub_status_flag;
 extern int D_003FF780;
-void clCheckHitEyes(R *, int, int, int, int);
+void clCheckHitEyes(_CL_VHIT_RESULT *, int, int, int, int);
 int func_0020C210(int a0, int a1) {
-    R r;
+    _CL_VHIT_RESULT r;
     int g = pmaria_sub_status_flag;
     clCheckHitEyes(&r, g, a0, a1, 2);
-    if (r.a == 0 || (r.a == 3 && r.b == D_003FF780)) return 1;
+    if (r.kind == 0 || (r.kind == 3 && (int)r.hobj.chara.sc == D_003FF780)) return 1;
     return 0;
 }

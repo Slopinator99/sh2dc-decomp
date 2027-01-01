@@ -1,19 +1,20 @@
 /* CFLAGS: -O1,p */
 /* NON_MATCHING: masked score 4 (was 24); switch labels reversed; li v0,1 scheduled after c.lt.s in the original */
 #include "types.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 RoomName(s32, f32, f32);
 
-s32 func_00144B00(s8 *arg0) {
+s32 func_00144B00(EnLOCAL_DATA *arg0) {
     f32 var_f20;
     s32 temp_v0_2;
     s32 var_v0;
-    s8 *temp_v0;
+    SubCharacter *temp_v0;
 
     var_f20 = 3.4028235e38f;
-    temp_v0 = M2C_FIELD(arg0, s8 **, 0x20);
-    temp_v0_2 = RoomName(0, M2C_FIELD(temp_v0, f32 *, 0x20), M2C_FIELD(temp_v0, f32 *, 0x28));
+    temp_v0 = arg0->scp;
+    temp_v0_2 = RoomName(0, temp_v0->pos.x, temp_v0->pos.z);
     switch (temp_v0_2) {
     case 0x63:
     case 0x62:
@@ -49,7 +50,7 @@ s32 func_00144B00(s8 *arg0) {
         break;
     }
     {
-    f32 y = M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x24);
+    f32 y = arg0->scp->pos.y;
     var_v0 = y >= var_f20;
     }
     return var_v0;

@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* Model3UpdateMatrices (src/Chacter_Draw/model3_sub_n.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
@@ -11,7 +12,7 @@ extern s8 *D_0046FE80;
 void func_002BDE48(M4 *, M4 *);
 void func_002BDBB8(void *, M4 *, void *);
 void shMulMatrix(void *, M4 *, void *);
-void Model3UpdateMatrices(s8 *a, s8 *b, s8 *c, s32 flag) {
+void Model3UpdateMatrices(Model *a, ModelWork *b, s8 *c, s32 flag) {
     s32 n;
     s8 *mats;
     M4 t0;
@@ -21,7 +22,7 @@ void Model3UpdateMatrices(s8 *a, s8 *b, s8 *c, s32 flag) {
     s8 *d;
     s8 *s;
 
-    n = M2C_FIELD(a, s32 *, 0xC);
+    n = a->n_skeletons;
     mats = M2C_FIELD(b, s8 **, 8);
     k = D_002D2880;
     func_002BDE48(&t0, &D_00451760);

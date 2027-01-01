@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "Effect/ef_broken_glass.h"
 
 typedef int u128 __attribute__((mode(TI)));
 #define F(e, t, o) (*(t *)((s8 *)(e) + (o)))
-typedef struct Obj { s8 pad0[0x80]; f32 x; f32 y; f32 z; s8 pad8C[0x4]; f32 vx; f32 vy; f32 vz; s8 pad9C[0x8]; f32 y0; f32 b; f32 t0; } Obj;
 f32 shRandF(void);
 static inline f32 sq(f32 x) {
     x *= x;
@@ -13,20 +13,20 @@ static inline f32 asq(register f32 x) {
     asm { mul.s x, x, x }
     return x;
 }
-void GetParticleTrans(Obj *o, f32 t) {
+void GetParticleTrans(EfctBrokenGlassParticle *o, f32 t) {
     f32 d;
-    o->x = o->vx * t;
-    o->z = o->vz * t;
-    if (o->y0 == 0.0f) {
-        o->y = o->vy * t + 1225.0f * asq(t);
-        if (o->vy + 2450.0f * t >= 0.0f) {
-            o->y0 = o->y;
-            o->b = 0.05f + 0.45f * shRandF();
-            o->t0 = t;
+    o->trans[0] = o->spd[0] * t;
+    o->trans[2] = o->spd[2] * t;
+    if (o->top == 0.0f) {
+        o->trans[1] = o->spd[1] * t + 1225.0f * asq(t);
+        if (o->spd[1] + 2450.0f * t >= 0.0f) {
+            o->top = o->trans[1];
+            o->falling_param = 0.05f + 0.45f * shRandF();
+            o->top_time = t;
         }
     } else {
-        d = t - o->t0;
+        d = t - o->top_time;
         d *= d;
-        o->y = o->y0 + 4900.0f * (0.5f * o->b) * d;
+        o->trans[1] = o->top + 4900.0f * (0.5f * o->falling_param) * d;
     }
 }

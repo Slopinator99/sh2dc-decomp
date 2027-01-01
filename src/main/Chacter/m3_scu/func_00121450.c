@@ -3,14 +3,14 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 f32 shSinF(f32);
 f32 shCosF(f32);
 f32 func_002BDB88(float *, void *, float *);
 extern s32 D_002D24B0;
-typedef struct { s8 p0[0x20]; f32 x20; f32 x24; f32 x28; s8 p2C[0x8]; f32 x34; s8 p38[0x28]; s8 x60[0x40]; s8 *xA0; } Arg0;
 typedef struct { s8 *x0; s8 p4[0xC]; s8 x10[0x30]; f32 x40; f32 x44; f32 x48; f32 x4C; } S2;
-void shGetEnemySCUAttackPos(Arg0 *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
+void shGetEnemySCUAttackPos(SubCharacter *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
     VuVec sp40;
     VuVec sp50;
     VuVec sp60;
@@ -25,34 +25,34 @@ void shGetEnemySCUAttackPos(Arg0 *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
     vuInit(sp70, &D_002D24B0);
     temp_a0 = arg3 & 0xFFFF;
     if (temp_a0 != V2001(0x2B, 0x25)) {
-        sp40[0] = arg0->x20;
-        sp40[1] = -650.0f + arg0->x24;
-        sp40[2] = arg0->x28;
+        sp40[0] = arg0->pos.x;
+        sp40[1] = -650.0f + arg0->pos.y;
+        sp40[2] = arg0->pos.z;
         vuCopy(arg1, sp40);
         switch (temp_a0) {
         case 0:
-            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->x34));
-            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->x34));
+            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->rot.y));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->rot.y));
             sp50[1] = sp40[1];
             break;
         case 1:
-            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->x34));
-            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->x34));
+            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->rot.y));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->rot.y));
             sp50[1] = sp40[1] - (900.0f * shCosF(0.41887903f));
             break;
         case 2:
-            sp50[0] = sp40[0] + (900.0f * shSinF(0.41887903f + arg0->x34));
-            sp50[2] = sp40[2] + (1000.0f * shCosF(0.41887903f + arg0->x34));
+            sp50[0] = sp40[0] + (900.0f * shSinF(0.41887903f + arg0->rot.y));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(0.41887903f + arg0->rot.y));
             sp50[1] = sp40[1];
             break;
         case 3:
-            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->x34));
-            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->x34));
+            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->rot.y));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->rot.y));
             sp50[1] = sp40[1] + (900.0f * shCosF(0.41887903f));
             break;
         case 4:
-            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->x34 - 0.41887903f));
-            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->x34 - 0.41887903f));
+            sp50[0] = sp40[0] + (900.0f * shSinF(arg0->rot.y - 0.41887903f));
+            sp50[2] = sp40[2] + (1000.0f * shCosF(arg0->rot.y - 0.41887903f));
             sp50[1] = sp40[1];
             break;
         }
@@ -63,8 +63,8 @@ void shGetEnemySCUAttackPos(Arg0 *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
         vuNormalize(arg2, sp60);
         return;
     }
-    mtxCopy(sp80, (s8 *)arg0->x60);
-    var_s0 = (void *)(arg0->xA0);
+    mtxCopy(sp80, (s8 *)(s8 *)&arg0->mat);
+    var_s0 = (void *)((s8 *)arg0->sk_top);
     n = 8;
     for (var_v1 = 0; var_v1 < n; var_v1 += 1) {
         var_s0 = (void *)(var_s0->x0);

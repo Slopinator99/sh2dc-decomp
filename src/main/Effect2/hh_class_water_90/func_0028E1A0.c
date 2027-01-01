@@ -2,6 +2,7 @@
 /* DATA: 0x3AA3A0 */
 /* tu_context: stand-in for the function that preceded this one in its original source file (see tools/mwcc_post.py); not original code */
 #include "types.h"
+#include "Effect2/hh_class_water_90.h"
 extern float ctx_x[];
 static void tu_context(void) { ctx_x[0] = ctx_x[1] * 3.0f; ctx_x[1] = ctx_x[2] * 3.0f; ctx_x[2] = ctx_x[3] * 3.0f; ctx_x[3] = ctx_x[4] * 3.0f; ctx_x[4] = ctx_x[5] * 3.0f; ctx_x[5] = ctx_x[6] * 3.0f; ctx_x[6] = ctx_x[7] * 3.0f; ctx_x[7] = ctx_x[8] * 3.0f; ctx_x[8] = ctx_x[9] * 3.0f; ctx_x[9] = ctx_x[10] * 3.0f; ctx_x[10] = ctx_x[11] * 3.0f; ctx_x[11] = ctx_x[12] * 3.0f; ctx_x[12] = ctx_x[13] * 3.0f; ctx_x[13] = ctx_x[14] * 3.0f; ctx_x[14] = ctx_x[15] * 3.0f; ctx_x[15] = ctx_x[16] * 3.0f; ctx_x[16] = ctx_x[17] * 3.0f; ctx_x[17] = ctx_x[18] * 3.0f; ctx_x[18] = ctx_x[19] * 3.0f; ctx_x[19] = ctx_x[20] * 3.0f; }
 
@@ -17,14 +18,6 @@ typedef struct
   u32 pad12;
   u32 pad13;
 } _anon0;
-typedef struct 
-{
-  u8 Header[0x10];
-  u8 Step;
-  u8 Motion_Step;
-  f32 Timer;
-  f32 ST_Defference[4] __attribute__((aligned(16)));
-} HH_Object_Water_01;
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void func_0025B290();
 void HH_ClassWrapper_AmbientColor_Get();
@@ -69,7 +62,7 @@ extern f32 D_003AA388;
 extern f32 D_003AA390;
 extern f32 D_003AA3D0;
 extern f32 D_003AA3D8;
-u32 func_0028E1A0(HH_Object_Water_01 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocation, u32 Grid_X_Max, u32 Grid_Z_Max)
+u32 func_0028E1A0(HH_Object_Water_90 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocation, u32 Grid_X_Max, u32 Grid_Z_Max)
 {
   _anon0 *pPk;
   u32 x_grid_max;
@@ -145,8 +138,8 @@ u32 func_0028E1A0(HH_Object_Water_01 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocat
       stq0[0] = (stq1[0] = 0.25f * (Grid_Vertex0[0] / (300.0f * D_003AA3D0)));
       stq0[1] = Grid_Vertex0[2] * base;
       stq1[1] = Grid_Vertex1[2] * base;
-      func_002BDDA8(stq0, stq0, pThis->ST_Defference);
-      func_002BDDA8(stq1, stq1, pThis->ST_Defference);
+      func_002BDDA8(stq0, stq0, pThis->Location_Defference);
+      func_002BDDA8(stq1, stq1, pThis->Location_Defference);
       func_002BDDC0(vec0, Grid_Vertex2, Grid_Vertex0);
       func_002BDDC0(vec1, Grid_Vertex1, Grid_Vertex0);
       func_002BDC48(vec0, vec0);

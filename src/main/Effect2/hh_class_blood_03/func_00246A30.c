@@ -1,20 +1,12 @@
 /* CFLAGS: -O2,p */
 /* Object_Draw (src/Effect2/hh_class_blood_03.c, beta debug symbols, exact) */
 #include "types.h"
+#include "Effect2/hh_class_blood_03.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct {
     u128 *pCurrent;
 } _anon0;
-typedef struct {
-    u8 Header[0x10];
-    u32 Step;
-    u32 Vertex_Kind;
-    f32 Timer;
-    f32 Verocity_0[4] __attribute__((aligned(16)));
-    f32 Scale;
-    f32 Alpha;
-} HH_Object_Blood_03;
 
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
@@ -48,7 +40,7 @@ u32 func_00246A30(HH_Object_Blood_03 *pThis, u8 *pElement, f32 *Current_Position
 
     pPk = HH_Vif1Packet_Current_Get();
     pVertex = D_0039A6B0;
-    pStq = D_0039A6A0[pThis->Vertex_Kind];
+    pStq = D_0039A6A0[pThis->x14[0]];
     {
         f32 *base = D_0039A710;
         func_002BDE38(Rgba, base);

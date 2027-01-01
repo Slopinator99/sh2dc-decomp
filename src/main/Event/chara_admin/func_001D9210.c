@@ -3,10 +3,11 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
-void shCharacter_Manage_Delete(void *, s32, s32);
+void shCharacter_Manage_Delete(SubCharacter *, s32, s32);
 int shCharacter_Manage_GetCharacterList(void);
-extern int D_003FF780;
+extern SubCharacter *D_003FF780;
 extern s32 D_01137BB0[];
 void DeleteEnemyWorkOut(void) {
     VuVec sp30;
@@ -22,8 +23,8 @@ void DeleteEnemyWorkOut(void) {
     var_v0 = shCharacter_Manage_GetCharacterList();
     for (; var_v0 != 0; ) {
         if ((*(s16 *)((s8 *)var_v0 + 0x10) >> 8) == 2) {
-            sp30[0] = *(f32 *)((s8 *)var_v0 + 0x20) - *(f32 *)((s8 *)D_003FF780 + 0x20);
-            sp30[2] = *(f32 *)((s8 *)var_v0 + 0x28) - *(f32 *)((s8 *)D_003FF780 + 0x28);
+            sp30[0] = *(f32 *)((s8 *)var_v0 + 0x20) - D_003FF780->pos.x;
+            sp30[2] = *(f32 *)((s8 *)var_v0 + 0x28) - D_003FF780->pos.z;
             var_f2 = vuLengthXZ(sp30);
             if (*(f32 *)((s8 *)var_v0 + 0x164) <= 0.0f) {
                 var_f2 += 32000.0f;

@@ -3,6 +3,8 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
 s32 enCheckDamage(void *);
 f32 * func_00145A10(void *);
@@ -18,22 +20,20 @@ float enMKNGetRotSpeed(void);
 void enMKNSoundLife(void *);
 f32 shAngleRegulate(f32);
 f32 shSinCosV_Scale(f32, f32, void *);
-typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
-typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 p4[0x6]; u8 xA; s8 pB[0x15]; S1 *x20; f32 x24; s8 p28[0x4]; f32 x2C; s8 p30[0x6C]; f32 x9C; } Arg0;
-void enMKNCtrlAround(Arg0 *arg0) {
+void enMKNCtrlAround(EnLOCAL_DATA *arg0) {
     VuVec sp30;
     f32 temp_f20;
     s32 temp_v0;
 
     if (enCheckDamage(arg0) != 0) {
-        arg0->x2 = 9;
-        arg0->x3 = 0;
+        arg0->mlv = 9;
+        arg0->slv = 0;
         return;
     }
-    if (arg0->x3 == 0) {
+    if (arg0->slv == 0) {
         enMKNAnimeSet(arg0, 1);
         func_0015BDF0(arg0);
-        arg0->x3 += 1;
+        arg0->slv += 1;
     }
     temp_f20 = enGetPlayerAngle(arg0);
     if (shAngleRegulate(enGetPlayerDirection(arg0) - temp_f20) < 0.0f) {
@@ -43,24 +43,24 @@ void enMKNCtrlAround(Arg0 *arg0) {
     }
     shSinCosV_Scale(temp_f20, 1000.0f, sp30);
     vuAdd(sp30, (s8 *)(func_00145A10(arg0)), sp30);
-    enSetPath(arg0, sp30, (f32 *)arg0->x20->x20);
-    if (fpAbs(arg0->x2C) < 500.0f) {
-        arg0->x2 = 6;
-        arg0->x3 = 0;
+    enSetPath(arg0, sp30, (f32 *)(s8 *)&arg0->scp->pos);
+    if (fpAbs(arg0->path.dist) < 500.0f) {
+        arg0->mlv = 6;
+        arg0->slv = 0;
     }
-    enMoveAngle((f32 *)&arg0->x24, enMKNGetRotSpeed());
-    arg0->x20->x34 = arg0->x24;
+    enMoveAngle((f32 *)&arg0->path.angle, enMKNGetRotSpeed());
+    arg0->scp->rot.y = arg0->path.angle;
     enMKNAutoRecovery(arg0);
     temp_v0 = func_0015B6E0(arg0);
-    if ((temp_v0 == 3) && (arg0->xA != 0)) {
-        arg0->x2 = 8;
-        arg0->x3 = 0;
+    if ((temp_v0 == 3) && (arg0->anim_loop != 0)) {
+        arg0->mlv = 8;
+        arg0->slv = 0;
     } else if (temp_v0 == 2) {
-        arg0->x2 = 6;
-        arg0->x3 = 0;
-    } else if ((temp_v0 == 0) && (arg0->x9C > 3500.0f)) {
-        arg0->x2 = 4;
-        arg0->x3 = 0;
+        arg0->mlv = 6;
+        arg0->slv = 0;
+    } else if ((temp_v0 == 0) && (arg0->p_dist > 3500.0f)) {
+        arg0->mlv = 4;
+        arg0->slv = 0;
     }
     enMKNSoundLife(arg0);
 }

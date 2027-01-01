@@ -3,12 +3,9 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
-typedef struct {
-    s8 p0[0x20];
-    f32 x20[4];
-    f32 x30[4];
-} Chara;
 typedef struct {
     f32 x0;
     f32 x4;
@@ -16,14 +13,9 @@ typedef struct {
     s8 xC;
     s8 xD;
 } PathV;
-typedef struct {
-    s8 p0[0x20];
-    Chara *x20;
-    PathV x24;
-} Enemy;
 
 f32 enCalcAngleDifference(f32, f32);
-f32 func_00149200(Enemy *, f32 *, f32 *, f32);
+f32 func_00149200(EnLOCAL_DATA *, f32 *, f32 *, f32);
 f32 shAngleRegulate(f32);
 void shRotMatrixX(void *, void *, f32);
 void shRotMatrixY(void *, void *, f32);
@@ -40,7 +32,7 @@ static inline f32 getSign(f32 x) {
     return sign;
 }
 
-s32 enTYUSetPathV(Enemy *en) {
+s32 enTYUSetPathV(EnLOCAL_DATA *en) {
     f32 m[4][4] __attribute__((aligned(16)));
     VuVec from;
     VuVec rot;
@@ -54,17 +46,17 @@ s32 enTYUSetPathV(Enemy *en) {
     f32 b;
     f32 distB;
 
-    path = &en->x24;
+    path = (PathV *)&en->path;
     vuUnitMatrix(m);
-    ang = en->x20->x30;
+    ang = &en->scp->rot.x;
     shRotMatrixZ(m, m, ang[2]);
     shRotMatrixY(m, m, ang[1]);
     shRotMatrixX(m, m, ang[0]);
     vuZero(rot);
     rot[1] = 60.0f;
     vuApplyMatrix(rot, m, rot);
-    vuSub(from, en->x20->x20, rot);
-    vuCopy(rot, en->x20->x30);
+    vuSub(from, &en->scp->pos.x, rot);
+    vuCopy(rot, &en->scp->rot.x);
     dist = func_00149200(en, from, rot, 500.0f);
     dir = path->x4;
     if (dist < 0.0f) {

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 s32 PlayerNowItemName(s32);
 u16 shCharacterAnimeFrameGet(void *);
@@ -29,9 +30,8 @@ extern s32 D_003C1380;
 extern s32 D_003C1381;
 extern s32 D_004065B0;
 extern s32 D_004065C0;
-typedef struct { s8 p0[0x140]; s32 x140; } Arg0;
 typedef struct { s16 x0; s16 x2; void *x4; s8 p8[8]; f32 x10[4]; f32 x20[4]; s8 x30[0x20]; } Que __attribute__((aligned(16)));
-void shBattleAttackByHumanGunshotTypeB(Arg0 *arg0, u16 arg1) {
+void shBattleAttackByHumanGunshotTypeB(SubCharacter *arg0, u16 arg1) {
     VuVec sp70;
     VuVec sp80;
     VuVec sp90;
@@ -57,7 +57,7 @@ void shBattleAttackByHumanGunshotTypeB(Arg0 *arg0, u16 arg1) {
         temp_a1 = (arg1 & 0xFFFF) * 0x24;
         st = *(u8 *)((s8 *)&D_003C1380 + temp_a1);
         temp_s2 = *(u8 *)((s8 *)&D_003C1381 + temp_a1);
-        if ((temp_s1 >= st) && (temp_s1 <= temp_s2) && (arg0->x140 == 0)) {
+        if ((temp_s1 >= st) && (temp_s1 <= temp_s2) && (arg0->battle.atk_result == 0)) {
             shGetJamesWeaponEndPos(sp90, spA0);
             sp80[1] = shAtan2(spA0[2], spA0[0]);
             sp80[0] = -shAtan2(vuLengthXZ(spA0), spA0[1]);
@@ -88,7 +88,7 @@ void shBattleAttackByHumanGunshotTypeB(Arg0 *arg0, u16 arg1) {
                 sp130.x4 = arg0;
                 clBattleAddQue(&sp130);
             }
-            arg0->x140 = 1;
+            arg0->battle.atk_result = 1;
             func_00122820(arg0, sp90, spA0);
             SeCallPos(0x2B2B, sp90, 0, 1.0f);
             ItemWeaponShoot(PlayerNowItemName(D_003FFCAC), 1);
@@ -96,7 +96,7 @@ void shBattleAttackByHumanGunshotTypeB(Arg0 *arg0, u16 arg1) {
             D_003FFC19 = 4;
         }
         if (temp_s1 > temp_s2) {
-            arg0->x140 = 0;
+            arg0->battle.atk_result = 0;
         }
     }
 }

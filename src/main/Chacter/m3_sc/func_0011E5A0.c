@@ -1,12 +1,9 @@
 /* AddFreeList (src/Chacter/m3_sc.c, beta debug symbols, exact) */
-typedef struct Node {
-    char pad[0x1DC];
-    struct Node *next;
-} Node;
 
-extern Node *D_00406590;
+#include "sub_character.h"
+extern SubCharacter *D_00406590;
 
-void AddFreeList(Node *n) {
+void AddFreeList(SubCharacter *n) {
     n->next = D_00406590;
     D_00406590 = n;
 }

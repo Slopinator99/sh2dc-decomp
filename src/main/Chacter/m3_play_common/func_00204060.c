@@ -3,14 +3,14 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
 extern u8 D_003FFCAC, D_003FFCA7, D_003FFCB2, D_003FFCB3, D_003FFCB4, D_003FFCB5, D_003FFCB9, D_003FFCBD, D_003FF7F0, D_003FF7F1, D_003FF7F8, D_003FFAB2, D_003FFC1B, D_003FFC51, D_003FFC53, D_003FFC55, D_003FFC56, D_01236268; extern s8 D_003FFCB6; extern u16 D_003FFCAE, D_003FFCB0, D_003FFCC2;
 extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, dt, D_003FF8C0, D_003FF900, D_003FFC64; extern f32 D_011C18B0, D_003FFC90; extern SubCharacter *D_003FF780;
-void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); Ai *shCharacterAnimeGetInfo_(SubCharacter *, s32); u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void PlayerSpeedDownToStand(SubCharacter *); s32 PlayerNowItemName(u8); void PlayerCheckAimingToEnemy(SubCharacter *, s32); void shCharacterAnimeRestart_(SubCharacter *, s32); void shCharacterAnimePause_(SubCharacter *, s32); s32 shBattleRequestNextAttackIsOk(u16, u16); void PlayerRequestAttack(SubCharacter **, s32); void ItemWeaponReload(s32, s32); void shBattleAttackHitCheckToEnemy(SubCharacter *, u8, u16);
+void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); _AnimeInfo *shCharacterAnimeGetInfo_(SubCharacter *, s32); u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void PlayerSpeedDownToStand(SubCharacter *); s32 PlayerNowItemName(u8); void PlayerCheckAimingToEnemy(SubCharacter *, s32); void shCharacterAnimeRestart_(SubCharacter *, s32); void shCharacterAnimePause_(SubCharacter *, s32); s32 shBattleRequestNextAttackIsOk(u16, u16); void PlayerRequestAttack(SubCharacter **, s32); void ItemWeaponReload(s32, s32); void shBattleAttackHitCheckToEnemy(SubCharacter *, u8, u16);
 void lower_hold(SubCharacter *p) {
-    Ai *a_info;
+    _AnimeInfo *a_info;
     s16 frame;
     s32 check;
 
@@ -49,10 +49,10 @@ void lower_hold(SubCharacter *p) {
         break;
 #endif
     }
-    if ((dt & 1) || (a_info->uA != 0 && a_info->name >= 0xC8)) {
+    if ((dt & 1) || (a_info->loop != 0 && a_info->name >= 0xC8)) {
         player_flg_on(&D_003FF804, 0x8000000);
         player_flg_on(&D_003FF804, 0x10000000);
-        if (a_info->uA == 0) {
+        if (a_info->loop == 0) {
             switch (D_003FFCAC) {
 #ifdef VERSION_2001
 #ifdef VERSION_PAL

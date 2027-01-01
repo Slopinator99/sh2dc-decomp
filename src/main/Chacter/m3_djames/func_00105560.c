@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
-typedef struct _AnimeInfo _AnimeInfo;
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
@@ -30,16 +30,6 @@ struct _anon_anime_1
 	float y;
 	float z;
 	float w;
-};
-struct _AnimeInfo
-{
-	unsigned short name;
-	unsigned short frame;
-	short speed;
-	unsigned short start;
-	unsigned short end;
-	unsigned char loop;
-	char pad;
 };
 struct _anon_anime_0
 {

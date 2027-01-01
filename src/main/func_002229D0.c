@@ -1,17 +1,17 @@
 /* CFLAGS: -O2,p */
 /* AnimeSet variant (same shape as shCharacterHumanMRYAnimeSet) */
-typedef struct { int v[3]; } Ent12;
+#include "sh2_types.h"
 short shCharacterGetModelID(int);
 int shCharacterGetAnimeAdrForDrama(int, int);
 int shCharacterGetClusterAnimeAdr(int);
 void shCharacterClusterAnimeSet(int, int);
-void shCharacterAnimeSet(int, int, signed char, Ent12 *, int);
-extern Ent12 D_003C8770[];
+void shCharacterAnimeSet(int, int, signed char, _AnimeInfo *, int);
+extern _AnimeInfo D_003C8770[];
 extern int D_00372E30[];
 extern int D_00372E60[];
 
 int func_002229D0(int arg0, int arg1) {
-    Ent12 *e;
+    _AnimeInfo *e;
     int i;
 
     if (shCharacterGetModelID(arg0) == 0x10A) {

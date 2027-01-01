@@ -3,12 +3,12 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sh2_types.h"
 
 void shCharacterGetPartsMatrixForShadow(float *, unsigned short, unsigned short, unsigned int);
 void func_002BDB88(void *, void *, void *);
 extern s32 D_002DF850;
-typedef struct { s8 p0[0x4]; f32 x4; f32 x8; f32 xC; } Arg3;
-void sh2shd_calc_light_position_for_self(s8 *arg0, u16 arg1, s32 arg2, Arg3 *arg3, f32 fparg0) {
+void sh2shd_calc_light_position_for_self(s8 *arg0, u16 arg1, s32 arg2, JMS_SHADOW_ENV *arg3, f32 fparg0) {
     VuVec sp50;
     VuVec sp60;
     float sp70[16] __attribute__((aligned(16)));
@@ -18,9 +18,9 @@ void sh2shd_calc_light_position_for_self(s8 *arg0, u16 arg1, s32 arg2, Arg3 *arg
     f32 var_f1;
 
     vuInit(sp60, &D_002DF850);
-    temp_f21 = arg3->x8;
-    temp_f22 = arg3->x4;
-    temp_f23 = arg3->xC;
+    temp_f21 = arg3->height_revision;
+    temp_f22 = arg3->bias;
+    temp_f23 = arg3->scale;
     shCharacterGetPartsMatrixForShadow(sp70, arg1, arg2 & 0xFFFF, 0);
     sp70[14] = 0.0f;
     sp70[13] = 0.0f;

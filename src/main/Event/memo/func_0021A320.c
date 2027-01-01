@@ -1,29 +1,29 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 no, p4, p8; s16 x0, y0, x1, y1; s32 p14[2]; s32 u0, v0, u1, v1; s8 p2C[3]; u8 a, b, c, d, e, f; s8 p35[11]; s16 lay; s16 fl; } PD;
-extern s32 D_011444C0; extern s8 D_01137C38[]; typedef struct { s16 x, y; } P2; typedef struct { s16 x0, y0, x1, y1; } P4; extern P2 D_00375290[][4]; extern P4 D_00375170[][4]; void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PD *);
+extern s32 D_011444C0; extern s8 D_01137C38[]; typedef struct { s16 x, y; } P2; typedef struct { s16 x0, y0, x1, y1; } P4; extern P2 D_00375290[][4]; extern P4 D_00375170[][4]; void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PicDraw_Data *);
 void MemoPictureLayerDrawGuruguru(void) {
-    PD pic;
+    PicDraw_Data pic;
     s32 i;
     s32 no;
     s16 x;
     s16 y;
     PictureLoadImage(D_011444C0, 2, -1, -1);
     shQzero(&pic, 0x44);
-    pic.no = D_011444C0;
-    pic.p4 = -1;
-    pic.p8 = -1;
-    pic.fl |= 1;
-    pic.lay = 3;
+    pic.ap = (struct sh2gfw_AREA_HEAD *)D_011444C0;
+    pic.tex = -1;
+    pic.clut = -1;
+    pic.status |= 1;
+    pic.otp = 3;
     pic.a = 0x80;
-    pic.b = 0;
-    pic.c = 1;
-    pic.d = 0;
-    pic.e = 1;
-    pic.f = 0x80;
-    pic.fl |= 0x20;
+    pic.alpha_a = 0;
+    pic.alpha_b = 1;
+    pic.alpha_c = 0;
+    pic.alpha_d = 1;
+    pic.alpha_fix = 0x80;
+    pic.status |= 0x20;
     for (i = 0; i < 4; i++) {
         no = D_01137C38[i];
         x = D_00375290[no][i].x;
@@ -32,12 +32,12 @@ void MemoPictureLayerDrawGuruguru(void) {
         pic.y0 = y;
         pic.x1 = x + (D_00375170[no][i].x1 - D_00375170[no][i].x0) * 16;
         pic.y1 = y + (D_00375170[no][i].y1 - D_00375170[no][i].y0) * 16;
-        pic.fl |= 2;
-        pic.u0 = D_00375170[no][i].x0 * 16;
-        pic.v0 = D_00375170[no][i].y0 * 16;
-        pic.u1 = (D_00375170[no][i].x1 - 1) * 16;
-        pic.v1 = (D_00375170[no][i].y1 - 1) * 16;
-        pic.fl |= 4;
+        pic.status |= 2;
+        pic.us0 = D_00375170[no][i].x0 * 16;
+        pic.vt0 = D_00375170[no][i].y0 * 16;
+        pic.us1 = (D_00375170[no][i].x1 - 1) * 16;
+        pic.vt1 = (D_00375170[no][i].y1 - 1) * 16;
+        pic.status |= 4;
         PictureDraw(&pic);
     }
 }

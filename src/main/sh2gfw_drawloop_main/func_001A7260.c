@@ -1,21 +1,8 @@
 /* CFLAGS: -O1,p */
 /* GSFilterExec4NextLoop (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { long long lo; long long hi; } Q128;
-typedef union Q_WORDDATA Q_WORDDATA;
-union Q_WORDDATA
-{
-	unsigned int ui32[4];
-	unsigned short us16[8];
-	float fl32[4];
-	unsigned char uc8[16];
-	int si32[4];
-	short ss16[8];
-	char sc8[16];
-	unsigned long long ul64[2];
-	Q128 ul128;
-};
 int sh2gfw_Get_FilterCommand();
 int func_001817E0();
 Q_WORDDATA* sh2gfw_setEND_gsctl();

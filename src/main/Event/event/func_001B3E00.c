@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 /* EventProgressCheck (src/Event/event.c, beta debug symbols, align) */
 #include "types.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 RoomNameJms(void);
 extern s32 *stage;
 extern u32 D_011377B4;
@@ -10,7 +10,7 @@ extern u32 D_011377B8;
 extern u32 D_011377C0;
 extern u32 D_011377C4;
 extern u32 D_011377DC;
-extern s8 *D_003FF780;
+extern SubCharacter *D_003FF780;
 
 s32 EventProgressCheck(void) {
     s32 room;
@@ -22,7 +22,7 @@ s32 EventProgressCheck(void) {
     if (crd == 6 && !(D_011377B4 & 1)) {
         return 1;
     }
-    if (crd == 1 && !((D_011377B4 >> 4) & 1) && !(M2C_FIELD(D_003FF780, f32 *, 0x20) <= -20000.0f) && !(M2C_FIELD(D_003FF780, f32 *, 0x28) <= -20000.0f)) {
+    if (crd == 1 && !((D_011377B4 >> 4) & 1) && !(D_003FF780->pos.x <= -20000.0f) && !(D_003FF780->pos.z <= -20000.0f)) {
         return 2;
     }
     if (crd == 2 && !((D_011377B4 >> 0xB) & 1)) {

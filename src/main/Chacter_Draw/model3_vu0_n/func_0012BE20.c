@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x48]; f32 x48, x4C; s8 p50[0x10]; f32 x60[4], x70[4]; } Pt; typedef struct { s32 x[9]; } Pk; typedef struct { s32 type; } Li;
+typedef struct { s32 x[9]; } Pk; typedef struct { s32 type; } Li;
 extern s32 D_00452548, D_003B4CC0, D_003B5160, D_003B59C0, D_003B4BC0; extern union { u16 h; s32 w; } D_00452540; extern s8 D_003B4C00[], D_003B4FC0[], D_003B5840[], D_003B4AC0[]; extern s8 *D_00451900;
 s32 LightNValidParallelMatrices(void); s32 LightNValidExtras(void); Li *func_001299B0(s32); f32 LightReflectionBrightness(void); void func_002BDE38(f32 *, f32 *);
 void func_002BC738(Pk *, s32); void func_002BC908(Pk *, u32); void func_002BC938(Pk *, u32, s8 *, u32, u32); void func_002BC790(Pk *, void *, s32, s32, s32, s32); f32 *func_002BC8F0(Pk *, s32);
@@ -12,7 +13,7 @@ static inline void flip80(void) {
 static inline void flip8(void) {
     D_00452548 ^= 8;
 }
-void func_0012BE20(Pt *part, Pk *pk) {
+void func_0012BE20(Part *part, Pk *pk) {
     s32 n_parallels;
     s32 n_extras;
     s32 i;
@@ -64,12 +65,12 @@ void func_0012BE20(Pt *part, Pk *pk) {
     func_002BC908(pk, 0x1000101);
     func_002BC908(pk, (D_00452548 + 1) | 0x6C030000);
     v = func_002BC8F0(pk, 12);
-    func_002BDE38(v, part->x60);
+    func_002BDE38(v, part->diffuse);
     v[3] = 1.0f;
-    func_002BDE38(v + 4, part->x70);
+    func_002BDE38(v + 4, part->ambient);
     v[7] = 1.0f;
-    v[10] = part->x48 * brightness;
-    v[11] = part->x4C * brightness;
+    v[10] = part->phong_param_a * brightness;
+    v[11] = part->phong_param_b * brightness;
     func_002BC908(pk, D_00452548 | 0x4000000);
     func_002BC908(pk, (D_00452540.w + 2) | 0x14000000);
     flip8();

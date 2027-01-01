@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s64 pts, dts; s32 pos, len; } Ts; typedef struct { s32 w[4]; } Q; typedef struct { s8 b[2048]; } Blk;
+typedef struct { s64 pts, dts; s32 pos, len; } Ts; typedef struct { s8 b[2048]; } Blk;
 typedef struct { Blk *data; Q *tag; s32 n, unkC, unk10, unk14; s32 p18[11]; s32 unk44; s32 p48[2]; Ts *ts; s32 tsn, count, wt; } F;
 void scTag2(void *, u32, s32, s32); void setD4_CHCR(s32);
 static inline u32 ad(void *p) {

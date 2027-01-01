@@ -1,15 +1,15 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { s32 v[3]; } Ent12;
 s32 shCharacterGetAnimeAdrForPlay(s32);
 s16 shCharacterGetModelID(s32);
 void SCAnimeTypeSwitch(s32, s32);
-void shCharacterAnimeSet(s32, s32, s32, Ent12 *, s32);
-extern Ent12 plaura_anim[];
+void shCharacterAnimeSet(s32, s32, s32, _AnimeInfo *, s32);
+extern _AnimeInfo plaura_anim[];
 
 s32 shCharacterHumanLAUAnimeSetP(s32 arg0, s32 arg1) {
-    Ent12 *e;
+    _AnimeInfo *e;
 
     SCAnimeTypeSwitch(arg0, 1);
     if (shCharacterGetModelID(arg0) == 0x104) {

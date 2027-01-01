@@ -2,16 +2,12 @@
 /* upper_hold (src/Chacter/m3_play_common.c, beta debug symbols, align) */
 #include "types.h"
 #include "version.h"
+#include "sh2_types.h"
 
-typedef struct {
-    u16 id;
-    s8 pad2[8];
-    u8 flagA;
-} HoldInfo;
 
 void player_flg_on(void *, s32);
 void player_flg_off(void *, s32);
-HoldInfo *shCharacterAnimeGetInfo_(s32, s32);
+_AnimeInfo *shCharacterAnimeGetInfo_(s32, s32);
 void PlayerCheckAimingToEnemy(s32, s32);
 extern s32 D_003FF800[];
 extern s32 D_003FF808[];
@@ -27,17 +23,17 @@ extern u8 D_003FFCAC;
 extern s8 D_003FFCB6;
 
 void upper_hold(s32 arg0) {
-    HoldInfo *h;
+    _AnimeInfo *h;
     s32 hit;
 
     h = shCharacterAnimeGetInfo_(arg0, 1);
     if (D_003FFCA7 != 0) {
         PlayerCheckAimingToEnemy(arg0, D_003FFC64);
     }
-    if ((dt & 2) || (h->flagA != 0 && h->id >= 0xC8)) {
+    if ((dt & 2) || (h->loop != 0 && h->name >= 0xC8)) {
         player_flg_on(D_003FF800, 0x08000000);
         player_flg_on(D_003FF800, 0x10000000);
-        if (h->flagA == 0) {
+        if (h->loop == 0) {
             switch (D_003FFCAC) {
 #ifdef VERSION_2001
             case 5:
@@ -92,7 +88,7 @@ void upper_hold(s32 arg0) {
     }
     if (D_003FFCAC == 2 && (dt & 2)) {
         hit = 0;
-        switch (h->id) {
+        switch (h->name) {
         case 0xFB:
         case 0xFD:
         case 0x100:

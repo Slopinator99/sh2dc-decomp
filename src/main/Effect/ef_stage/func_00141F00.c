@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 shRandI(void);
-void SetGunSmokeSTValue(s8 *dp) {
+void SetGunSmokeSTValue(EFCTObject *dp) {
     s32 u, v;
     f32 b, a, c, d;
     f32 k;
@@ -25,15 +26,15 @@ void SetGunSmokeSTValue(s8 *dp) {
     }
     k = 0.125f;
     a = k * u;
-    M2C_FIELD(M2C_FIELD(dp, s8 **, 0x54), f32 *, 0x40) = a;
+    dp->pVertex->stq[0] = a;
     b = k * v;
-    M2C_FIELD(M2C_FIELD(dp, s8 **, 0x54), f32 *, 0x44) = b;
+    dp->pVertex->stq[1] = b;
     c = k * (u + 1);
-    M2C_FIELD(M2C_FIELD(dp, s8 **, 0x54), f32 *, 0xA0) = c;
-    M2C_FIELD(M2C_FIELD(dp, s8 **, 0x54), f32 *, 0xA4) = b;
-    M2C_FIELD(M2C_FIELD(dp, s8 **, 0x54), f32 *, 0x100) = a;
+    M2C_FIELD(dp->pVertex, f32 *, 0xA0) = c;
+    M2C_FIELD(dp->pVertex, f32 *, 0xA4) = b;
+    M2C_FIELD(dp->pVertex, f32 *, 0x100) = a;
     d = k * (v + 1);
-    M2C_FIELD(M2C_FIELD(dp, s8 **, 0x54), f32 *, 0x104) = d;
-    M2C_FIELD(M2C_FIELD(dp, s8 **, 0x54), f32 *, 0x160) = c;
-    M2C_FIELD(M2C_FIELD(dp, s8 **, 0x54), f32 *, 0x164) = d;
+    M2C_FIELD(dp->pVertex, f32 *, 0x104) = d;
+    M2C_FIELD(dp->pVertex, f32 *, 0x160) = c;
+    M2C_FIELD(dp->pVertex, f32 *, 0x164) = d;
 }

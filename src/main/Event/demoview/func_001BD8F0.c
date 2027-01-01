@@ -1,41 +1,41 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 unk0, unk4, unk8; s16 unkC, unkE, unk10, unk12; s8 p14[0x18]; s8 unk2C, unk2D, unk2E, unk2F, unk30, unk31, unk32, unk33, unk34, unk35, unk36, unk37, unk38, unk39, unk3A, unk3B, unk3C, unk3D; s8 p3E[2]; s16 unk40; s16 unk42; } Sp;
 void shQzero(void *, s32);
-void PictureDraw(Sp *);
+void PictureDraw(PicDraw_Data *);
 s32 func_001817E0(void);
 void DramaDemoFade(void) {
-    Sp s __attribute__((aligned(16)));
+    PicDraw_Data s __attribute__((aligned(16)));
     if (func_001817E0() == 0) {
         shQzero(&s, 0x44);
-        s.unk2C = 0;
-        s.unk2D = 0;
-        s.unk2E = 0;
-        s.unk42 |= 0x10;
-        s.unk35 = 0;
-        s.unk36 = 0;
-        s.unk37 = 0;
-        s.unk38 = 0;
-        s.unk39 = 0;
-        s.unk3A = 0;
-        s.unk3B = 1;
-        s.unk3C = 1;
-        s.unk42 |= 0x40;
-        s.unkC = -0x1000;
-        s.unkE = -0x1000;
-        s.unk10 = 0x1000;
-        s.unk12 = -0xC00;
-        s.unk42 |= 2;
+        s.r = 0;
+        s.g = 0;
+        s.b = 0;
+        s.status |= 0x10;
+        s.test_ate = 0;
+        s.test_atst = 0;
+        s.test_aref = 0;
+        s.test_afail = 0;
+        s.test_date = 0;
+        s.test_datm = 0;
+        s.test_zte = 1;
+        s.test_ztst = 1;
+        s.status |= 0x40;
+        s.x0 = -0x1000;
+        s.y0 = -0x1000;
+        s.x1 = 0x1000;
+        s.y1 = -0xC00;
+        s.status |= 2;
         PictureDraw(&s);
-        s.unkC = -0x1000;
-        s.unkE = 0xC00;
-        s.unk10 = 0x1000;
-        s.unk12 = 0x1000;
-        s.unk42 |= 2;
-        s.unk3D = 0;
-        s.unk42 |= 0x100;
+        s.x0 = -0x1000;
+        s.y0 = 0xC00;
+        s.x1 = 0x1000;
+        s.y1 = 0x1000;
+        s.status |= 2;
+        s.pad[0] = 0;
+        s.status |= 0x100;
         PictureDraw(&s);
     }
 }

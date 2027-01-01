@@ -3769,3 +3769,17 @@ the tracker. Zero bytes that only align the next proven object are counted with 
   a system call with several wrappers or a number whose use is not public.
 - 170 functions have an original name that several files share (`Object_Draw`, `Object_Initialize`, ...: `static` in the original).
   The name is in the comment of the file; the code keeps the address, because it needs one name per function.
+
+## Readable source: types of the beta for parameters and fields (2027-01-02)
+
+- 184 more types in 49 headers (`include/sh2_types.h` for the ones several parts of the game use, `include/<Dir>/<file>.h` for the
+  rest). Names of types and fields come from the beta's debug information. Only types that the source uses are in there.
+- The sizes and offsets were checked against the retail code only where the code uses them: a file keeps a type only if all
+  seven versions still compile to the same bytes. A field that no code touches can still differ from the retail versions.
+- The beta lists offsets, not alignment. Vectors and matrices (`float[4]`, `{x, y, z, w}`, `float[4][4]`) start at multiples of 16 in the
+  retail versions.
+- About 180 files where the beta's type did not fit without changes to the code keep their own local struct. Some are only
+  clashes in C (a macro or a cast that reaches into the old struct), others can be real differences between beta and retail. Not sorted yet.
+- Fields named `xNN` are fillers of ours. In several `HH_Object_*` types the code does use them (`x14[0]`, `x14[1]`): the
+  beta has no name for that place.
+- Files that still use `M2C_FIELD`: 244 (from about 300). What is left is mostly local variables, packets and the movie library.

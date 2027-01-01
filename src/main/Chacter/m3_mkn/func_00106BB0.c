@@ -1,17 +1,17 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { s32 v[3]; } Ent12;
 s32 shCharacterGetAnimeAdrForDrama(s32, s32);
 s16 shCharacterGetModelID(void);
 void SCAnimeTypeSwitch(s32, s32);
-void shCharacterAnimeSet(s32, s32, s32, Ent12 *, s32);
-extern Ent12 d_mkn_anim[];
+void shCharacterAnimeSet(s32, s32, s32, _AnimeInfo *, s32);
+extern _AnimeInfo d_mkn_anim[];
 extern s32 D_002CBA10[];
 
 s32 shCharacterEnemyMKNAnimeSet(s32 arg0, s32 arg1) {
     s32 i;
-    Ent12 *e;
+    _AnimeInfo *e;
 
     if (shCharacterGetModelID() == 0x201) {
         SCAnimeTypeSwitch(arg0, 0);

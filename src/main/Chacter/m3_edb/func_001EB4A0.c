@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 /* shCharacterEnemyEDBAnimeSetP (src/Chacter/m3_edb.c, beta debug symbols, fill) */
 #include "sub_character.h"
-typedef struct { int v[3]; } Ent12;
+#include "sh2_types.h"
 short shCharacterGetModelID(SubCharacter *);
 int shCharacterGetAnimeAdrForPlay(SubCharacter *);
-void shCharacterAnimeSet(SubCharacter *, int, signed char, Ent12 *, int);
-extern Ent12 edb_anim[];
+void shCharacterAnimeSet(SubCharacter *, int, signed char, _AnimeInfo *, int);
+extern _AnimeInfo edb_anim[];
 
 int shCharacterEnemyEDBAnimeSetP(SubCharacter *arg0, int arg1, int arg2) {
-    Ent12 *e;
+    _AnimeInfo *e;
 
     if (shCharacterGetModelID(arg0) == 0x205) {
         e = &edb_anim[arg1 - 0x170C];

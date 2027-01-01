@@ -3,6 +3,7 @@
 #include "version.h"
 /* vcMakeIdealCamPosForLocusCircleCam (src/view/vc_main.c, beta debug symbols, align) */
 #include "sh_vu_inline.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 /* camera area, see vcSetNearRoadAryByCharaPos */
@@ -18,24 +19,6 @@ typedef struct {
     f32 x78;
     f32 x7C;
 } Road;
-typedef struct {
-    s8 p0[0xA4];
-    f32 xA4;
-    s8 pA8[0xF8];
-    f32 x1A0;
-    f32 x1A4;
-    f32 x1A8;
-    s8 p1AC[0x54];
-    f32 x200[4];
-    f32 x210[4];
-    s8 p220[0xA810];
-    Road *xAA30;
-    s8 pAA34[0x2C];
-    f32 xAA60;
-    f32 xAA64;
-    f32 xAA68;
-    f32 xAA6C;
-} Work;
 typedef struct { f32 x; f32 y; f32 z; } Pos;
 
 f32 shAngleRegulate(f32);
@@ -44,42 +27,42 @@ f32 shSinF(f32);
 f32 shCosF(f32);
 extern u16 D_010F6DD8;
 
-void vcMakeIdealCamPosForLocusCircleCam(Pos *out, Work *w) {
+void vcMakeIdealCamPosForLocusCircleCam(Pos *out, _VC_WORK *w) {
     VuVec center;
     VuVec radius;
     f32 diff;
     f32 ang;
     f32 k;
 
-    ang = shAngleRegulate(w->xAA30->x78);
-    k = w->xAA30->x7C;
+    ang = shAngleRegulate(((Road *)w->cur_near_road.road_p)->x78);
+    k = ((Road *)w->cur_near_road.road_p)->x7C;
     if (D_010F6DD8 & 0x20) {
-        *(u128 *)w->x210 = 0;
-        vuUnitW(w->x200);
-        w->x210[0] = fpAbs(w->xAA64 - w->xAA60);
-        w->x210[2] = fpAbs(w->xAA6C - w->xAA68);
+        *(u128 *)w->cir_man.sw_l = 0;
+        vuUnitW(w->cir_man.origin);
+        w->cir_man.sw_l[0] = fpAbs(w->cur_near_road.sw.max_hx - w->cur_near_road.sw.min_hx);
+        w->cir_man.sw_l[2] = fpAbs(w->cur_near_road.sw.max_hz - w->cur_near_road.sw.min_hz);
         if ((-3.1415927f <= ang) && (ang < -1.5707964f)) {
-            w->x200[0] = fpMax(w->xAA30->x0, w->xAA30->x10);
-            w->x200[2] = fpMax(w->xAA30->x4, w->xAA30->x14);
+            w->cir_man.origin[0] = fpMax(((Road *)w->cur_near_road.road_p)->x0, ((Road *)w->cur_near_road.road_p)->x10);
+            w->cir_man.origin[2] = fpMax(((Road *)w->cur_near_road.road_p)->x4, ((Road *)w->cur_near_road.road_p)->x14);
         } else if ((-1.5707964f <= ang) && (ang < 0.0f)) {
-            w->x200[0] = fpMax(w->xAA30->x0, w->xAA30->x10);
-            w->x200[2] = fpMin(w->xAA30->x4, w->xAA30->x14);
+            w->cir_man.origin[0] = fpMax(((Road *)w->cur_near_road.road_p)->x0, ((Road *)w->cur_near_road.road_p)->x10);
+            w->cir_man.origin[2] = fpMin(((Road *)w->cur_near_road.road_p)->x4, ((Road *)w->cur_near_road.road_p)->x14);
         } else if ((0.0f <= ang) && (ang < 1.5707964f)) {
-            w->x200[0] = fpMin(w->xAA30->x0, w->xAA30->x10);
-            w->x200[2] = fpMin(w->xAA30->x4, w->xAA30->x14);
+            w->cir_man.origin[0] = fpMin(((Road *)w->cur_near_road.road_p)->x0, ((Road *)w->cur_near_road.road_p)->x10);
+            w->cir_man.origin[2] = fpMin(((Road *)w->cur_near_road.road_p)->x4, ((Road *)w->cur_near_road.road_p)->x14);
         } else {
-            w->x200[0] = fpMin(w->xAA30->x0, w->xAA30->x10);
-            w->x200[2] = fpMax(w->xAA30->x4, w->xAA30->x14);
+            w->cir_man.origin[0] = fpMin(((Road *)w->cur_near_road.road_p)->x0, ((Road *)w->cur_near_road.road_p)->x10);
+            w->cir_man.origin[2] = fpMax(((Road *)w->cur_near_road.road_p)->x4, ((Road *)w->cur_near_road.road_p)->x14);
         }
     }
-    if ((w->xAA30->x70 != 0.0f) && (w->xAA30->x74 != 0.0f)) {
-        center[0] = w->xAA30->x70;
-        center[2] = w->xAA30->x74;
+    if ((((Road *)w->cur_near_road.road_p)->x70 != 0.0f) && (((Road *)w->cur_near_road.road_p)->x74 != 0.0f)) {
+        center[0] = ((Road *)w->cur_near_road.road_p)->x70;
+        center[2] = ((Road *)w->cur_near_road.road_p)->x74;
     } else {
-        vuCopy(center, w->x200);
+        vuCopy(center, w->cir_man.origin);
     }
-    vuCopy(radius, w->x210);
-    diff = shAtan2(w->x1A8 - center[2], w->x1A0 - center[0]) - ang;
+    vuCopy(radius, w->cir_man.sw_l);
+    diff = shAtan2(w->chara_pos[2] - center[2], w->chara_pos[0] - center[0]) - ang;
     diff *= 2.0f;
     if ((-3.1415927f <= ang) && (ang < -1.5707964f)) {
         if (diff > 0.0f) {
@@ -124,5 +107,5 @@ void vcMakeIdealCamPosForLocusCircleCam(Pos *out, Work *w) {
         out->x = center[0] + radius[0];
         out->z = center[2] - radius[2];
     }
-    out->y = w->xA4;
+    out->y = w->ideal_cam_pos_h;
 }

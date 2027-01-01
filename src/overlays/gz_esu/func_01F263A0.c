@@ -1,12 +1,7 @@
 #include "types.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
-typedef struct 
-{
-  long long lo;
-  long long hi;
-} Q128;
-typedef struct CharaData_DemoList CharaData_DemoList;
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
@@ -14,21 +9,6 @@ typedef struct _anon_bg_chara_2 _anon_bg_chara_2;
 typedef struct _anon_bg_chara_5 _anon_bg_chara_5;
 typedef struct _anon_data_bg_0 _anon_data_bg_0;
 typedef struct _anon_data_bg_1 _anon_data_bg_1;
-typedef struct fsCdFile fsCdFile;
-typedef union fsFile fsFile;
-typedef union fsFileIndex fsFileIndex;
-typedef struct fsHdFile fsHdFile;
-typedef struct fsMgcFile fsMgcFile;
-typedef struct fsMgfFile fsMgfFile;
-typedef struct fsMgpFile fsMgpFile;
-struct CharaData_DemoList
-{
-  int kind;
-  fsFileIndex *model;
-  fsFileIndex *animation;
-  fsFileIndex *shadow;
-  fsFileIndex *cluster;
-};
 union _anon_bg_chara_1
 {
   _CL_VHIT_WALL wall;
@@ -71,76 +51,6 @@ struct _anon_data_bg_1
 {
   fsFile *fp;
   char *name;
-};
-struct fsCdFile
-{
-  struct 
-  {
-    int type : 8;
-    int number : 24;
-  };
-  char *name;
-  int lsn;
-  int size;
-};
-struct fsMgpFile
-{
-  struct 
-  {
-    int type : 8;
-    int padding : 24;
-  };
-  fsFile *file;
-  fsMgcFile *start;
-  fsMgcFile *end;
-};
-struct fsHdFile
-{
-  struct 
-  {
-    int type : 8;
-    int padding : 24;
-  };
-  char *name;
-  int offset;
-  int size;
-};
-struct fsMgfFile
-{
-  struct 
-  {
-    int type : 8;
-    int padding : 24;
-  };
-  fsFile *parent;
-  int offset;
-  int size;
-};
-struct fsMgcFile
-{
-  struct 
-  {
-    int type : 8;
-    int padding : 24;
-  };
-  fsFile *parent;
-  char *start;
-  char *end;
-};
-union fsFile
-{
-  _anon_data_bg_0 check;
-  Q128 pack;
-  fsCdFile cd;
-  fsHdFile hd;
-  fsMgcFile mgc;
-  fsMgfFile mgf;
-  fsMgpFile mgp;
-};
-union fsFileIndex
-{
-  _anon_data_bg_1 index;
-  unsigned long long pack;
 };
 int fsSync(int mode, int fid);
 SubCharacter *CharaWorkCreate(short kind, short id, float *pos, float *rot, unsigned int status);

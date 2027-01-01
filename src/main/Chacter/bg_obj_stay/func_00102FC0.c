@@ -1,22 +1,14 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sub_character.h"
 
-typedef struct Obj {
-    u8 pad0[0x14];
-    s32 state;
-    u8 pad18[0xC];
-    f32 y;
-    u8 pad28[0x7C];
-    f32 a4;
-    f32 a8;
-} Obj;
 
 float GetSF(unsigned short *a0);
 void shCharacterStayModelExecItem();
 void shCharacterAnimeSetSkelton();
 void SCStayModelSwitch(int, int);
 
-int shCharacterStayObjectInit(Obj *a0);
+int shCharacterStayObjectInit(SubCharacter *a0);
 void shCharacterSetStayObjectLow();
 int shCharacterItemScreenItemInit();
 int shCharacterWorldScreenItemInit();
@@ -2758,19 +2750,19 @@ extern s32 * D_01F22668;
 extern s32 * D_01F2266C;
 extern s32 * D_01F22670;
 extern s32 D_01F25434;
-void shCharacterWorldScreenObjectSetNew(Obj *, f32);
+void shCharacterWorldScreenObjectSetNew(SubCharacter *, f32);
 
-void StayObjectFunction(Obj *arg0, s32 state) {
+void StayObjectFunction(SubCharacter *arg0, s32 state) {
     f32 t;
 
-    switch (state = arg0->state) {
+    switch (state = arg0->step) {
     case 0:
         shCharacterStayObjectInit(arg0);
         shCharacterWorldScreenObjectSetNew(arg0, 1.0f);
-        t = arg0->y - 150.0f;
-        arg0->a8 = t;
-        arg0->a4 = t;
-        arg0->state++;
+        t = arg0->pos.y - 150.0f;
+        arg0->center_y = t;
+        arg0->eye_y = t;
+        arg0->step++;
     case 1:
         return;
     }

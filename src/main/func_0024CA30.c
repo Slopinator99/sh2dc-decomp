@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* Ground impact post placed by address before HH_Effect_Object_Ground_Impact_Post_forEnemy (src/Effect2/hh_class_object_execute.c) */
+#include "sub_character.h"
 typedef struct {
     float v[4];
 } __attribute__((aligned(16))) Vec4;
@@ -15,19 +16,13 @@ typedef struct {
     int x38;      /* 0x38 */
     int x3C;      /* 0x3C */
 } Desc;
-typedef struct {
-    int hit;      /* 0x00 */
-    int pad04[4];
-    float y;      /* 0x14 */
-    int pad18[10];
-} HitInfo;
 void func_002BDE38(float *dst, float *src);
 void *HH_Effect_Object_Infomeation_Get(void);
 void ImpactDescriptor_Post(void *mgr, Desc *desc);
 int RoomNameJms(void);
 void memset(void *p, int c, int n);              /* memset */
 void func_002BDDA8(Vec4 *d, Vec4 *a, float *b);         /* add */
-void clCheckHitEyesOnlyFloor(HitInfo *h, int a, float *from, Vec4 *to);
+void clCheckHitEyesOnlyFloor(_CL_VHIT_RESULT *h, int a, float *from, Vec4 *to);
 extern unsigned int D_011377EC;
 extern Vec4 D_0039B110;
 
@@ -37,7 +32,7 @@ void func_0024CA30(float *p0, float *p1, int x, int y) {
     int ground;
     int other;
     Desc d;
-    HitInfo hit;
+    _CL_VHIT_RESULT hit;
     Vec4 to;
 
     room = RoomNameJms();
@@ -92,8 +87,8 @@ void func_0024CA30(float *p0, float *p1, int x, int y) {
         post = 1;
         func_002BDDA8(&to, &to, d.v0);
         clCheckHitEyesOnlyFloor(&hit, 0, d.v0, &to);
-        if (hit.hit == 1) {
-            d.v0[1] = d.v1[1] = hit.y;
+        if (hit.kind == 1) {
+            d.v0[1] = d.v1[1] = hit.hobj.wall.cp[1];
         }
         d.kind = 1;
     }

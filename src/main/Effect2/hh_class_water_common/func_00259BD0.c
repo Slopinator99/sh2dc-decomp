@@ -1,19 +1,13 @@
 /* CFLAGS: -O2,p */
-typedef struct {
-    char pad0[0x44];
-    float phase;   /* 0x44 */
-    float amp;     /* 0x48 */
-    float freq;    /* 0x4C */
-    float period;  /* 0x50 */
-} Wave;
+#include "sh2_types.h"
 float fmodf(float x, float y);
 float HH_MathWrapper_Sinf(float a);
 
-float Wave_Calculator(Wave *w, float t, float scale) {
+float Wave_Calculator(Wave_Element *w, float t, float scale) {
     float a;
     float r;
 
-    a = w->freq * (w->phase + t / w->period);
+    a = w->Omega * (w->Timer + t / w->Verocity);
     if (a > 0.0f) {
         r = fmodf(a, 6.2831855f);
         if (r > 3.1415927f) {
@@ -25,5 +19,5 @@ float Wave_Calculator(Wave *w, float t, float scale) {
             r += 6.2831855f;
         }
     }
-    return scale * w->amp * HH_MathWrapper_Sinf(r);
+    return scale * w->Arrival * HH_MathWrapper_Sinf(r);
 }

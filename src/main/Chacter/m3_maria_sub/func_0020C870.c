@@ -2,10 +2,11 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 f32 shAngleRegulate(f32);
 f32 shAtan2(f32, f32);
-extern s8 *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern u8 D_011C1C90;
 extern u8 D_011C1C97;
 extern s32 D_011C1D78;
@@ -27,7 +28,7 @@ u16 MariaDamageMotionNo(Arg0 *arg0) {
     s32 n;
 
     if (arg0->x130 == 0) {
-        ang = shAngleRegulate(*(f32 *)(D_003FF780 + 0x34) + *(f32 *)(D_003FF780 + 0xB8));
+        ang = shAngleRegulate(D_003FF780->rot.y + D_003FF780->spd_roty);
     } else {
         vuNormalize(dir, arg0->x120);
         ang = shAtan2(dir[2], dir[0]);

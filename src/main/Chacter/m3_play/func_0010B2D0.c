@@ -2,14 +2,14 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 /* RODATA: 0x3C0AC0 */
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
 extern SubCharacter *D_003FF780; extern volatile u8 D_003FFCAC; extern u8 D_003FF7F0, D_003FFCB2; extern u32 D_01137C60; extern s32 D_003FFC58, D_003FFC5C, D_003FFC60;
-Ai *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); SubCharacter *shCharacterGetSubCharacter(u16, s32); s32 PlayerNowDemoEventMode(void); void sh2gfw_Set_JMSequip(SubCharacter *, s32, s32, s32);
+_AnimeInfo *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); SubCharacter *shCharacterGetSubCharacter(u16, s32); s32 PlayerNowDemoEventMode(void); void sh2gfw_Set_JMSequip(SubCharacter *, s32, s32, s32);
 void PlayerCheckModelParts(void) {
-    Ai *a_info;
+    _AnimeInfo *a_info;
     s16 frame;
     s32 status;
     SubCharacter *o;

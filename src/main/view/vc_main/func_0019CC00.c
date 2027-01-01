@@ -1,16 +1,16 @@
 /* vcUserWatchTarget (src/view/vc_main.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
 #define NULL ((void *)0)
 
-typedef struct { f32 x, y, z, w; } V4;
 extern u16 D_010F6DD8;
 extern s32 D_010F6E90[4];
 extern f32 vcSelfViewTimer;
 extern f32 D_003C3560[4];
 extern f32 D_010F6E78[4];
 
-void vcUserWatchTarget(register s32 *arg0, V4 *arg1, s32 arg2, f32 f) {
+void vcUserWatchTarget(register s32 *arg0, _VC_WATCH_MV_PARAM *arg1, s32 arg2, f32 f) {
     register s32 *s;
 
     D_010F6DD8 &= 0xFF7D;
@@ -25,8 +25,8 @@ void vcUserWatchTarget(register s32 *arg0, V4 *arg1, s32 arg2, f32 f) {
     }
     vcSelfViewTimer = f;
     if (arg1 == NULL) {
-        *(V4 *)D_010F6E78 = *(V4 *)D_003C3560;
+        *(_VC_WATCH_MV_PARAM *)D_010F6E78 = *(_VC_WATCH_MV_PARAM *)D_003C3560;
     } else {
-        *(V4 *)D_010F6E78 = *arg1;
+        *(_VC_WATCH_MV_PARAM *)D_010F6E78 = *arg1;
     }
 }

@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 /* shCharacterEnemyTYUAnimeSetP (src/Chacter/m3_tyu.c, beta debug symbols, fill) */
 #include "sub_character.h"
-typedef struct { int v[3]; } Ent12;
+#include "sh2_types.h"
 short shCharacterGetModelID(SubCharacter *);
 int shCharacterGetAnimeAdrForPlay(SubCharacter *);
-void shCharacterAnimeSet(SubCharacter *, int, signed char, Ent12 *, int);
-extern Ent12 D_003C6B60[];
+void shCharacterAnimeSet(SubCharacter *, int, signed char, _AnimeInfo *, int);
+extern _AnimeInfo D_003C6B60[];
 
 int shCharacterEnemyTYUAnimeSetP(SubCharacter *arg0, int arg1, int arg2) {
-    Ent12 *e;
+    _AnimeInfo *e;
 
     if (shCharacterGetModelID(arg0) == 0x202) {
         e = &D_003C6B60[arg1 - 0x1450];

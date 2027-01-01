@@ -44,7 +44,7 @@ void enNSECtrlDamage(EnLOCAL_DATA *dp) {
         enSetHitBack(dp);
         break;
     case 1:
-        if (dp->anim_n == -1 && 0.0f == *(f32 *)((s8 *)dp + 0x60)) {
+        if (dp->anim_n == -1 && 0.0f == dp->hb_s) {
             dp->mlv = 1;
             dp->slv = 0;
         } else if (enCheckDamage(dp)) {

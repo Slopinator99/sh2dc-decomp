@@ -3,13 +3,13 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
 extern u64 *D_0064D810;
 void spkOpenDGiftag(u64, s32, s32, s32);
 void spkCloseGiftag(void);
 
-typedef struct { s32 x0; s32 x4; s8 p8[0x18]; f32 x20[4]; f32 x30; f32 x34; } Chr;
-typedef struct { s8 p0[0x20]; Chr *x20; } Enemy;
 extern s32 D_0058B2DC;
 extern s32 D_00E82A20;
 void func_002BDE48(void *, void *);
@@ -54,7 +54,7 @@ static inline u64 projectPack(void *d_, void *m_, void *v_) {
     return r;
 }
 
-void enPAPDrawBoad(Enemy *p) {
+void enPAPDrawBoad(EnLOCAL_DATA *p) {
     float v[4][4] __attribute__((aligned(16)));
     VuVec va;
     s32 i;
@@ -67,22 +67,22 @@ void enPAPDrawBoad(Enemy *p) {
     s32 xyz[4] __attribute__((aligned(16)));
     u64 pk[4];
 
-    if (!(p->x20->x4 & 0x10) || (D_0058B2DC & 2)) {
+    if (!(p->scp->status & 0x10) || (D_0058B2DC & 2)) {
         return;
     }
     func_002BDE48(m, &D_00E82A20);
     r = 495.0f;
-    shSinCosV_Scale(va, p->x20->x34, r);
-    ang = 1.5707964f + p->x20->x34;
+    shSinCosV_Scale(va, p->scp->rot.y, r);
+    ang = 1.5707964f + p->scp->rot.y;
     shSinCosV_Scale(vb, ang, 195.0f);
-    vuAdd(v[0], p->x20->x20, va);
+    vuAdd(v[0], &p->scp->pos.x, va);
     vuAdd(v[0], v[0], vb);
-    vuAdd(v[1], p->x20->x20, va);
+    vuAdd(v[1], &p->scp->pos.x, va);
     vuSub(v[1], v[1], vb);
-    shSinCosV_Scale(va, p->x20->x34, 315.0f);
-    vuSub(v[2], p->x20->x20, va);
+    shSinCosV_Scale(va, p->scp->rot.y, 315.0f);
+    vuSub(v[2], &p->scp->pos.x, va);
     vuAdd(v[2], v[2], vb);
-    vuSub(v[3], p->x20->x20, va);
+    vuSub(v[3], &p->scp->pos.x, va);
     vuSub(v[3], v[3], vb);
     z = 0;
     n = 0;

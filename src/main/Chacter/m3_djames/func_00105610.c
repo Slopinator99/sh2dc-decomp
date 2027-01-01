@@ -10,21 +10,13 @@ typedef struct {
     s32 nrm[4];
     s32 h;
 } CharaI;
-typedef struct {
-    s32 hit;
-    s8 pad4[0x10];
-    f32 y;
-    s8 pad18[8];
-    V4 nrm;
-    s8 pad30[0x10];
-} Hit;
-void clCheckHitEyesOnlyFloor(Hit *, SubCharacter *, f32 *, f32 *);
+void clCheckHitEyesOnlyFloor(_CL_VHIT_RESULT *, SubCharacter *, f32 *, f32 *);
 
 #pragma peephole off
 void DemoPlayerSetHeight(SubCharacter *c) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    Hit h;
+    _CL_VHIT_RESULT h;
     register f32 *pa;
     register f32 *pb;
     register f32 *s;
@@ -45,10 +37,10 @@ V2001(s = (f32 *)&c->pos;, )
     a[1] -= 250.0f;
     b[1] += 1500.0f;
     clCheckHitEyesOnlyFloor(&h, c, pa, pb);
-    if (h.hit == 1) {
-        c->grnd_height = h.y;
+    if (h.kind == 1) {
+        c->grnd_height = h.hobj.wall.cp[1];
         {
-            V4 *n = &h.nrm;
+            V4 *n = (V4 *)&h.hobj.wall.nl;
             f32 x = n->x;
             f32 y = n->y;
             f32 z = n->z;

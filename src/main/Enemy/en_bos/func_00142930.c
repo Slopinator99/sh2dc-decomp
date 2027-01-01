@@ -4,28 +4,27 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "enemy_work.h"
 
-typedef struct { s8 x0; s8 x1; s8 x2; } Insect;
-typedef struct { s8 p0[2]; s8 x2; s8 x3; s8 p4[5]; s8 x9; s8 pA[6]; s32 x10; s8 p14[0xC]; SubCharacter *x20; f32 x24; s8 p28[0xA8]; Insect *xD0; s8 pD4[0x10]; f32 xE4; s32 xE8; s32 xEC; } Boss;
-s32 enBOSCheckDamage(Boss *);
-s32 enBOSCheckPlayerLastBullet(Boss *);
-void func_00143BA0(Boss *, s32);
-void func_001437C0(Boss *);
-void enKillAllInsect(Boss *);
-Insect *func_001445C0(s32);
-SubCharacter *enINSGetSubCharacter(Insect *);
-f32 enGetPlayerDirection(Boss *);
-void func_00144620(Insect *, SubCharacter *);
-void enAttackStart(Boss *);
-void enAttackCheck(Boss *, s32);
-void enAttackCheckHug(Boss *, s32);
+s32 enBOSCheckDamage(EnLOCAL_DATA *);
+s32 enBOSCheckPlayerLastBullet(EnLOCAL_DATA *);
+void func_00143BA0(EnLOCAL_DATA *, s32);
+void func_001437C0(EnLOCAL_DATA *);
+void enKillAllInsect(EnLOCAL_DATA *);
+EnLOCAL_DATA *func_001445C0(s32);
+SubCharacter *enINSGetSubCharacter(EnLOCAL_DATA *);
+f32 enGetPlayerDirection(EnLOCAL_DATA *);
+void func_00144620(EnLOCAL_DATA *, SubCharacter *);
+void enAttackStart(EnLOCAL_DATA *);
+void enAttackCheck(EnLOCAL_DATA *, s32);
+void enAttackCheckHug(EnLOCAL_DATA *, s32);
 s32 enCheckHuggedPlayer(void);
-s32 enBOSCanAttackPlayer(Boss *);
-s32 enBOSCheckFloor(Boss *);
-f32 enGetPlayerAngle(Boss *);
+s32 enBOSCanAttackPlayer(EnLOCAL_DATA *);
+s32 enBOSCheckFloor(EnLOCAL_DATA *);
+f32 enGetPlayerAngle(EnLOCAL_DATA *);
 void shSinCosV_Scale(f32 *, f32, f32);
-f32 *func_00145A10(Boss *);
-f32 enCheckPlayerHitEyes(Boss *, f32 *);
+f32 *func_00145A10(EnLOCAL_DATA *);
+f32 enCheckPlayerHitEyes(EnLOCAL_DATA *, f32 *);
 f32 enCalcDirection(f32 *, f32 *);
 f32 shAngleRegulate(f32);
 
@@ -37,80 +36,80 @@ static inline f32 calcDirection(f32 *a_, f32 *b_) {
 }
 /* an earlier double user of the original file; dropped after compiling (mwcc_post.py) */
 static double tu_context(double a, double b) { return a + b; }
-void enBOSCtrlGenerate(Boss *p) {
+void enBOSCtrlGenerate(EnLOCAL_DATA *p) {
     s32 i;
     f32 ang;
     SubCharacter *c;
     VuVec v;
-    Insect *ins;
+    EnLOCAL_DATA *ins;
     VuVec w;
 
     if (enBOSCheckDamage(p) == 2) {
         return;
     }
-    ins = p->xD0;
+    ins = p->u.bos.insect_dp;
     if (enBOSCheckPlayerLastBullet(p)) {
         return;
     }
-    switch (p->x3) {
+    switch (p->slv) {
     case 0:
-        if (p->x9 != 8 && p->x9 != 1) {
+        if (p->anim != 8 && p->anim != 1) {
             func_00143BA0(p, 1);
         }
         enKillAllInsect(p);
         if ((ins = func_001445C0(0xF)) == 0) {
-            p->x2 = 0;
-            p->x3 = 0;
+            p->mlv = 0;
+            p->slv = 0;
             return;
         }
         c = enINSGetSubCharacter(ins);
-        vuCopy((f32 *)(ShVec4 *)&c->pos, (f32 *)(ShVec4 *)&p->x20->pos);
+        vuCopy((f32 *)(ShVec4 *)&c->pos, (f32 *)(ShVec4 *)&p->scp->pos);
         vuZero(&c->rot.x);
         ang = enGetPlayerDirection(p);
         c->rot.y = ang;
         func_00144620(ins, c);
-        p->xD0 = ins;
+        p->u.bos.insect_dp = ins;
         for (i = 0; i < 0x20; i++) {
             if ((ins = func_001445C0(0xF)) == 0) {
                 break;
             }
             c = enINSGetSubCharacter(ins);
-            vuCopy((f32 *)(ShVec4 *)&c->pos, (f32 *)(ShVec4 *)&p->x20->pos);
+            vuCopy((f32 *)(ShVec4 *)&c->pos, (f32 *)(ShVec4 *)&p->scp->pos);
             c->rot.y = ang;
             func_00144620(ins, c);
         }
-        ins = p->xD0;
-        p->xEC = 1;
+        ins = p->u.bos.insect_dp;
+        p->u.bos.mode = 1;
         enAttackStart(p);
-        p->x3++;
+        p->slv++;
         break;
     case 1:
-        if (ins->x2 == 1) {
+        if (ins->mlv == 1) {
             enAttackCheck(p, V2001(0x44, 0x3E));
-            if (!(p->x10 & 4)) {
+            if (!(p->flag & 4)) {
                 enAttackStart(p);
-                p->x3++;
+                p->slv++;
             }
-        } else if (ins->x2 == 2) {
-            p->x2 = 1;
-            p->x3 = 0;
+        } else if (ins->mlv == 2) {
+            p->mlv = 1;
+            p->slv = 0;
         }
         break;
     case 2:
         enAttackCheckHug(p, V2001(0x45, 0x3F));
         if (!enCheckHuggedPlayer()) {
-            ins->x2 = 2;
-            p->x3++;
+            ins->mlv = 2;
+            p->slv++;
         }
         break;
     case 3:
         if (enBOSCanAttackPlayer(p) == 2) {
             if (!enBOSCheckFloor(p)) {
-                p->x2 = 3;
-                p->x3 = 0;
+                p->mlv = 3;
+                p->slv = 0;
             } else {
-                p->x2 = 4;
-                p->x3 = 0;
+                p->mlv = 4;
+                p->slv = 0;
             }
             return;
         }
@@ -121,13 +120,13 @@ void enBOSCtrlGenerate(Boss *p) {
     if (enCheckPlayerHitEyes(p, v) >= 0.0f) {
         vuSub(v, func_00145A10(p), w);
     }
-    ang = shAngleRegulate(calcDirection(v, (f32 *)(ShVec4 *)&p->x20->pos) - p->x24);
-    p->xE4 = 0.006f * ang;
-    if (ins->x0 == 0) {
-        p->x2 = 0;
-        p->x3 = 0;
-        p->xEC = 0;
-        p->xD0 = 0;
+    ang = shAngleRegulate(calcDirection(v, (f32 *)(ShVec4 *)&p->scp->pos) - p->path.angle);
+    p->u.bos.rot_add = 0.006f * ang;
+    if (ins->kind == 0) {
+        p->mlv = 0;
+        p->slv = 0;
+        p->u.bos.mode = 0;
+        p->u.bos.insect_dp = 0;
     }
     func_001437C0(p);
 }

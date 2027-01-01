@@ -1,17 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-typedef struct EFCTVertexData EFCTVertexData;
-struct EFCTVertexData
-{
-	float LocalPos[4];
-	float WorldPos[4];
-	int ScreenPos[4];
-	unsigned char rgba[4];
-	float stq[4];
-	short is_valid;
-};
 void SetGlassVertex(float width, float height, EFCTVertexData* VertexData);
 float shRandF(void);
 

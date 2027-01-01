@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "sh2_types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 LightNValidParallelMatrices();
@@ -14,7 +15,7 @@ s32 func_002BDE38();
 extern s32 D_004527C0;
 extern s32 D_00453808;
 
-void func_0012EDA0(s8 *arg0, s32 arg1) {
+void func_0012EDA0(Part *arg0, s32 arg1) {
     f32 scale;
     s32 *kind;
     s32 n;
@@ -56,12 +57,12 @@ void func_0012EDA0(s8 *arg0, s32 arg1) {
     func_002BCE10(arg1, 0x01000101);
     func_002BCE10(arg1, (D_00453808 + 0xA) | 0x6C030000);
     q = func_002BCD78(arg1, 0xC);
-    func_002BDE38(q, arg0 + 0x60);
+    func_002BDE38(q, (s8 *)arg0 + 0x60);
     M2C_FIELD(q, s32 *, 0xC) = 0x3F800000;
-    func_002BDE38(q + 0x10, arg0 + 0x70);
+    func_002BDE38(q + 0x10, (s8 *)arg0 + 0x70);
     M2C_FIELD(q, s32 *, 0x1C) = 0x3F800000;
-    M2C_FIELD(q, f32 *, 0x28) = M2C_FIELD(arg0, f32 *, 0x48) * scale;
-    M2C_FIELD(q, f32 *, 0x2C) = M2C_FIELD(arg0, f32 *, 0x4C) * scale;
+    M2C_FIELD(q, f32 *, 0x28) = arg0->phong_param_a * scale;
+    M2C_FIELD(q, f32 *, 0x2C) = arg0->phong_param_b * scale;
     func_002BCE10(arg1, D_00453808 | 0x04000000);
     func_002BCE10(arg1, 0x1400000E);
     D_00453808 ^= 0x200;

@@ -1,23 +1,13 @@
 /* Object_Motion_00 (src/Effect2/hh_class_blood_05.c, beta debug symbols, exact) */
 #include "types.h"
+#include "Effect2/hh_class_blood_05.h"
+#include "sh2_types.h"
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Key;
-typedef struct {
-    u8 pad0[0x18];
-    f32 t;
-    s8 pad1C[0x14];
-    f32 o30;
-    f32 o34;
-    u32 n;
-} Anim;
-typedef struct {
-    u8 pad0[0x38];
-    s32 idx;
-} Def;
 extern f32 D_003A9EE0[];
 extern volatile f32 D_003A9EE8[];
 extern volatile f32 D_003A9F78[];
@@ -25,7 +15,7 @@ extern f32 D_003A9F80[];
 extern Key *D_003A9FC8[];
 
 #pragma usefloatacc on
-u32 func_0028BE00(Anim *a, Def *def) {
+u32 func_0028BE00(HH_Object_Blood_05 *a, ImpactQueue_Element *def) {
     f32 a0;
     f32 b1;
     f32 a1;
@@ -42,14 +32,14 @@ u32 func_0028BE00(Anim *a, Def *def) {
     s32 idx;
     f32 s0;
 
-    idx = def->idx;
+    idx = def->Option.Int_Value[0];
     a0 = D_003A9EE0[idx];
     a1 = D_003A9EE8[idx];
     b0 = D_003A9F78[idx];
     b1 = D_003A9F80[idx];
     s2 = s1 = s0 = 0.0f;
     k = D_003A9FC8[idx];
-    n = a->n;
+    n = a->Motion_Step;
     m = n;
     if (n > 1) {
         m = 1;
@@ -67,23 +57,23 @@ u32 func_0028BE00(Anim *a, Def *def) {
     nz = s2 + k[i].z;
     switch (n) {
     case 0:
-        if (a->t > nx) {
-            a->n++;
+        if ((*(f32 *)&a->x14[1]) > nx) {
+            a->Motion_Step++;
         }
         break;
     case 1:
-        if (a->t > nx) {
-            a->n++;
+        if ((*(f32 *)&a->x14[1]) > nx) {
+            a->Motion_Step++;
         }
         break;
     }
-    {f32 d = a->t - s0; nx = d / (nx - s0);}
+    {f32 d = (*(f32 *)&a->x14[1]) - s0; nx = d / (nx - s0);}
     if (nx > 1.0f) {
         nx = 1.0f;
     }
     s1 = s1 + nx * (ny - s1);
     nx = s2 + nx * (nz - s2);
-    a->o34 = b1 * s1 + b0 * (1.0f - s1);
-    a->o30 = a1 * nx + a0 * (1.0f - nx);
+    a->Scale = b1 * s1 + b0 * (1.0f - s1);
+    a->Alpha = a1 * nx + a0 * (1.0f - nx);
     return 0;
 }

@@ -3,13 +3,13 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
 s32 EFCTSetGunFireEddie(void *, void *);
 void enGetSkeletonVector(void *, void *, s32);
 void shRotVectorY(f32 *, f32 *, f32);
-typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
-typedef struct { s8 p0[0x20]; S1 *x20; } Arg0;
-void enEDBSetGunFire(Arg0 *arg0) {
+void enEDBSetGunFire(EnLOCAL_DATA *arg0) {
     VuVec sp20;
     VuVec sp30;
 
@@ -19,9 +19,9 @@ void enEDBSetGunFire(Arg0 *arg0) {
     vuScale(sp20, sp20, 0.5f);
     sp20[2] += 225.0f;
     sp20[1] -= 75.0f;
-    shRotVectorY(sp20, sp20, arg0->x20->x34);
+    shRotVectorY(sp20, sp20, arg0->scp->rot.y);
     vuCopy(sp30, sp20);
-    vuAddXYZ(sp20, (s8 *)arg0->x20->x20, sp20);
+    vuAddXYZ(sp20, (s8 *)(s8 *)&arg0->scp->pos, sp20);
     sp30[1] = 0.0f;
     vuNormalize(sp30, sp30);
     EFCTSetGunFireEddie(sp20, sp30);

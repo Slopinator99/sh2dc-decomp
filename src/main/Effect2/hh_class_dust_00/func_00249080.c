@@ -1,23 +1,12 @@
 /* Object_Motion_00 (src/Effect2/hh_class_dust_00.c, beta debug symbols, exact) */
 #include "types.h"
+#include "Effect2/hh_class_dust_00.h"
 
 typedef struct {
     f32 x;
     f32 y;
     f32 z;
 } Key;
-typedef struct {
-    u8 pad0[0x18];
-    f32 t;
-    s8 pad1C[0x14];
-    f32 o30;
-    f32 o34;
-    u32 n;
-} Anim;
-typedef struct {
-    u8 pad0[0x38];
-    s32 idx;
-} Def;
 extern f32 D_0039AC00;
 extern f32 D_0039AC08;
 extern f32 D_0039AC10;
@@ -25,7 +14,7 @@ extern f32 D_0039AC18;
 extern Key D_0039AC20[];
 
 #pragma usefloatacc on
-u32 func_00249080(Anim *a) {
+u32 func_00249080(HH_Object_Dust_00 *a) {
     f32 a0;
     f32 b1;
     f32 a1;
@@ -47,7 +36,7 @@ u32 func_00249080(Anim *a) {
     b1 = D_0039AC18;
     s2 = s1 = s0 = 0.0f;
     k = D_0039AC20;
-    n = a->n;
+    n = a->Motion_Step;
     m = n;
     if (n > 2) {
         m = 2;
@@ -64,28 +53,28 @@ u32 func_00249080(Anim *a) {
     nz = s2 + k[i].z;
     switch (n) {
     case 0:
-        if (a->t > nx) {
-            a->n++;
+        if ((*(f32 *)&a->x14[1]) > nx) {
+            a->Motion_Step++;
         }
         break;
     case 1:
-        if (a->t > nx) {
-            a->n++;
+        if ((*(f32 *)&a->x14[1]) > nx) {
+            a->Motion_Step++;
         }
         break;
     case 2:
-        if (a->t > nx) {
-            a->n++;
+        if ((*(f32 *)&a->x14[1]) > nx) {
+            a->Motion_Step++;
         }
         break;
     }
-    {f32 d = a->t - s0; nx = d / (nx - s0);}
+    {f32 d = (*(f32 *)&a->x14[1]) - s0; nx = d / (nx - s0);}
     if (nx > 1.0f) {
         nx = 1.0f;
     }
     s1 = s1 + nx * (ny - s1);
     nx = s2 + nx * (nz - s2);
-    a->o30 = b1 * s1 + b0 * (1.0f - s1);
-    a->o34 = a1 * nx + a0 * (1.0f - nx);
+    a->Scale = b1 * s1 + b0 * (1.0f - s1);
+    a->Alpha = a1 * nx + a0 * (1.0f - nx);
     return 0;
 }

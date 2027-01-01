@@ -1,11 +1,11 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 shGetDF();
-s32 enReduceTimer(s8 *dp) {
-    s32 t = M2C_FIELD(dp, s32 *, 0xA8);
+s32 enReduceTimer(EnLOCAL_DATA *dp) {
+    s32 t = dp->sound_wait;
     s32 old = t / PAL(60, 50);
 
     t -= shGetDF();
@@ -13,10 +13,10 @@ s32 enReduceTimer(s8 *dp) {
         t = 0;
     }
     if (t / PAL(60, 50) < old) {
-        M2C_FIELD(dp, s32 *, 0x10) |= 0x2000;
+        dp->flag |= 0x2000;
     } else {
-        M2C_FIELD(dp, s32 *, 0x10) &= ~0x2000;
+        dp->flag &= ~0x2000;
     }
-    M2C_FIELD(dp, s32 *, 0xA8) = t;
+    dp->sound_wait = t;
     return t;
 }

@@ -4,24 +4,15 @@
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sh2_types.h"
 
-typedef struct {
-    s8 p0[0xB0];
-    f32 xB0[4][4];
-} Coord;
-typedef struct {
-    f32 x0[4];
-    f32 x10[4];
-    f32 x20;
-    Coord *x24;
-} RefView;
 
 extern f32 D_010F6CD0[4][4];
 f32 shCosF(f32);
 f32 shSinF(f32);
 void shMulMatrix(void *, void *, void *);
 void vbApplyMatrixWithoutTr(void *, void *, void *);
-void vbGetLw(Coord *, s32);
+void vbGetLw(_VbCOORDINATE *, s32);
 void vbSetWorldScreenMatrix(void);
 
 /* every component of s squared */
@@ -95,7 +86,7 @@ static inline void vuScaleXYZN(void *d_, void *s_, f32 k_) {
     }
 }
 
-s32 vbSetRefView(RefView *ref) {
+s32 vbSetRefView(_VbRVIEW *ref) {
     f32 a[4][4] __attribute__((aligned(16)));
     f32 b[4][4] __attribute__((aligned(16)));
     f32 c[4][4] __attribute__((aligned(16)));
@@ -105,7 +96,7 @@ s32 vbSetRefView(RefView *ref) {
     f32 lenXZ;
     f32 roll;
 
-    vuSub(d, ref->x10, ref->x0);
+    vuSub(d, ref->vr, ref->vp);
     vuSquare(sq, d);
     len = sq[2] + (sq[0] + sq[1]);
     len = sqrtf(len);
@@ -114,7 +105,7 @@ s32 vbSetRefView(RefView *ref) {
     }
     lenXZ = sq[0] + sq[2];
     lenXZ = sqrtf(lenXZ);
-    roll = ref->x20;
+    roll = ref->rz;
     vuUnitMatrix(a);
     vuUnitMatrix(c);
     if (roll != 0.0f) {
@@ -139,12 +130,12 @@ s32 vbSetRefView(RefView *ref) {
         shMulMatrix(c, b, a);
         vuCopyMatrix(b, c);
     }
-    vuScaleXYZN(d, ref->x0, -1.0f);
+    vuScaleXYZN(d, ref->vp, -1.0f);
     d[3] = 1.0f;
     vbApplyMatrixWithoutTr(b[3], b, d);
-    if (ref->x24 != 0) {
-        vbGetLw(ref->x24, 1);
-        vuInverseMatrix(a, ref->x24->xB0);
+    if (ref->super != 0) {
+        vbGetLw(ref->super, 1);
+        vuInverseMatrix(a, ref->super->lw);
         shMulMatrix(c, a, b);
         vuCopyMatrix(D_010F6CD0, c);
     } else {

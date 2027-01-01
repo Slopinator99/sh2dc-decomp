@@ -3,10 +3,11 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 #define NULL ((void *)0)
 f32 shAtan2(f32, f32);
-extern int D_003FF780;
+extern SubCharacter *D_003FF780;
 extern unsigned char D_003FFCB7;
 extern u8 D_003FFCBB;
 typedef struct { u16 x[30][2][2]; } Anim __attribute__((aligned(16)));
@@ -24,7 +25,7 @@ u16 PlayerDamageMotionNo(Arg0 *arg0) {
 
     temp_s0 = arg0->x130 - V2001(0x2A, 0x24);
     temp_s1 = D_003FFCB7;
-    temp_a0 = (void *)(*(s8 * *)((s8 *)D_003FF780 + 0x160));
+    temp_a0 = (void *)(D_003FF780->battle.target);
     if ((temp_a0 != NULL) && (temp_a0->x10 == 0x204)) {
         var_f0 = temp_a0->x34;
     } else {

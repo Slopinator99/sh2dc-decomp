@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 shCharacterPlayingAnimeExecMain();
@@ -22,55 +23,55 @@ s8 *shCharacterGetSubCharacter(s32, s64);
 void shUpdateWeaponMatrixAfterAnime(s8 *, s32);
 s32 enIKETrans();
 s32 func_00148140();
-void shLensFlareExec(s8 *, s32, f32);
+void shLensFlareExec(SubCharacter *, s32, f32);
 s32 shGetJamesLightPos_Calc_Reverse();
 void func_00261230(s32);
 s32 func_00279C70(s32);
 
-void shCharacterPlayingExecAnimeOne(s8 *arg0) {
+void shCharacterPlayingExecAnimeOne(SubCharacter *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_v1;
     s8 *temp_v0;
 
-    temp_v1 = M2C_FIELD(arg0, s16 *, 0x10);
+    temp_v1 = arg0->kind;
     switch (temp_v1) {
     case 0x100:
     case 0x101:
         func_001046F0(M2C_FIELD(arg0, s32 *, 0x280));
-        shCharacterPlayingAnimeExecMain(arg0 + 0x280, 0);
+        shCharacterPlayingAnimeExecMain((s8 *)arg0 + 0x280, 0);
         func_001047A0(M2C_FIELD(arg0, s32 *, 0x1F0));
-        shCharacterPlayingAnimeExecMain(arg0 + 0x1F0, 1);
+        shCharacterPlayingAnimeExecMain((s8 *)arg0 + 0x1F0, 1);
         func_00104900(M2C_FIELD(arg0, s32 *, 0x1F0));
-        shCharacterKneeAngleExec(arg0 + 0x1F0);
+        shCharacterKneeAngleExec((s8 *)arg0 + 0x1F0);
         func_001049B0(M2C_FIELD(arg0, s32 *, 0x1F0));
-        if (M2C_FIELD(arg0, s32 *, 4) & 0x20000) {
+        if (arg0->status & 0x20000) {
             func_001047A0(M2C_FIELD(arg0, s32 *, 0x1F0));
-            shCharacterNeckAngleExec(arg0 + 0x1F0);
+            shCharacterNeckAngleExec((s8 *)arg0 + 0x1F0);
         }
         break;
 #ifndef VERSION_2001
     case 0x10E:
         mizSetUntouchWithoutKnee(M2C_FIELD(arg0, s32 *, 0x280));
-        shCharacterPlayingAnimeExecMain(arg0 + 0x280, 0);
+        shCharacterPlayingAnimeExecMain((s8 *)arg0 + 0x280, 0);
         mizResetUntouchWithoutKnee(M2C_FIELD(arg0, s32 *, 0x1F0));
-        shCharacterPlayingAnimeExecMain(arg0 + 0x1F0, 4);
+        shCharacterPlayingAnimeExecMain((s8 *)arg0 + 0x1F0, 4);
         func_00104C80(M2C_FIELD(arg0, s32 *, 0x1F0));
-        shCharacterKneeAngleExec(arg0 + 0x1F0);
+        shCharacterKneeAngleExec((s8 *)arg0 + 0x1F0);
         func_00104D20(M2C_FIELD(arg0, s32 *, 0x1F0));
         break;
 #endif
     case 0x105:
-        shCharacterPlayingAnimeExecMain(arg0 + 0x280, 0);
+        shCharacterPlayingAnimeExecMain((s8 *)arg0 + 0x280, 0);
         func_00104AA0(M2C_FIELD(arg0, s32 *, 0x280));
-        shCharacterNeckAngleExec(arg0 + 0x280);
+        shCharacterNeckAngleExec((s8 *)arg0 + 0x280);
         sh_PJMS_ResetUntouchUnder(M2C_FIELD(arg0, s32 *, 0x280));
         break;
     default:
-        shCharacterPlayingAnimeExecMain(arg0 + 0x280, 0);
+        shCharacterPlayingAnimeExecMain((s8 *)arg0 + 0x280, 0);
         break;
     }
-    temp_a0 = M2C_FIELD(arg0, s16 *, 0x10);
+    temp_a0 = arg0->kind;
     switch (temp_a0) {
     case 0x101:
     case 0x100:
@@ -78,7 +79,7 @@ void shCharacterPlayingExecAnimeOne(s8 *arg0) {
     case 0x10E:
 #endif
         if ((temp_v0 = shCharacterGetSubCharacter(((func_00279C70(temp_a0) & 0xFF) + 0x800) & 0xFFFF, -1)) != 0) {
-            shUpdateWeaponMatrixAfterAnime(temp_v0, M2C_FIELD(arg0, s16 *, 0x10));
+            shUpdateWeaponMatrixAfterAnime(temp_v0, arg0->kind);
         }
         break;
     case 0x10B:
@@ -91,7 +92,7 @@ void shCharacterPlayingExecAnimeOne(s8 *arg0) {
         func_00148140(M2C_FIELD(arg0, s32 *, 0x1E4));
         break;
     }
-    temp_a0_2 = M2C_FIELD(arg0, s16 *, 0x10);
+    temp_a0_2 = arg0->kind;
     switch (temp_a0_2) {
     case 0x101:
     case 0x100:

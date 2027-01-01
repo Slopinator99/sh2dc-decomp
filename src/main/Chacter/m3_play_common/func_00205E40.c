@@ -3,15 +3,15 @@
 #include "jp_as_eu.h"
 #include "version.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 name, n; s16 x4, x6, x8; s8 xA, xB; } Ai;
 extern u8 D_003FFCAC, D_003FFCB2, D_003FFCB3, D_003FFCB4, D_003FFCB5, D_003FFCB7, D_003FFCB8, D_003FF7E5, D_003FF7F0, D_003FF7F1, D_003FF7F9, D_003FFAB2, D_003FFC19, D_003FFC1B, D_003FFC54, D_01236254, D_01236268; extern s8 D_003FFCB6; extern volatile u8 D_003FFCBA; extern u16 D_003FFCC0;
 extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, dt, D_003FFC94, D_003FFC98; extern f32 D_011C18B0, D_003FFC14, D_003FFC74, D_003FFC80, D_003FFC84; extern SubCharacter *D_003FF780;
-void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); Ai *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
-typedef struct { f32 v[5][4]; } P5 __attribute__((aligned(16))); extern P5 D_00373FC0; s32 l_anime_flg_on(s32); void func_00201420(f32 *, s32, f32); Ai *shCharacterAnimeGetInfo(SubCharacter *); void func_00201930(void); void func_00113B40(void);
+void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); _AnimeInfo *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
+typedef struct { f32 v[5][4]; } P5 __attribute__((aligned(16))); extern P5 D_00373FC0; s32 l_anime_flg_on(s32); void func_00201420(f32 *, s32, f32); _AnimeInfo *shCharacterAnimeGetInfo(SubCharacter *); void func_00201930(void); void func_00113B40(void);
 void lower_damage(SubCharacter *p) {
-    Ai *a_info;
+    _AnimeInfo *a_info;
     f32 damage_angle;
     u16 frame;
 
@@ -99,7 +99,7 @@ void lower_damage(SubCharacter *p) {
         switch (D_003FFCBA) {
         case 1:
             a_info = shCharacterAnimeGetInfo(D_003FF780->battle.target);
-            if ((dt & 1) || a_info->xB == -2) {
+            if ((dt & 1) || a_info->pad == -2) {
                 player_flg_on(&D_003FF80C, 0x40);
                 player_flg_on(&D_003FF808, 0x40);
                 D_003FFCBA = 2;

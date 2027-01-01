@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p --tu-callee */
 #include "types.h"
 #include "version.h"
+#include "sh2_types.h"
 /* sh2gfw_init_CharaModel_TextureData (src/GFW/sh2gfw_Init_ModelDrawData.c, beta debug symbols, gap) */
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
@@ -26,10 +27,10 @@ static int callee_Check_RevChara(int a0) {
     return 0;
 }
 
-void sh2gfw_init_CharaModel_TextureData(void *arg0) {
+void sh2gfw_init_CharaModel_TextureData(sh2gfw_ModelDraw_MAN *arg0) {
     void *temp_s1;
 
-    temp_s1 = M2C_FIELD(arg0, void **, 8);
+    temp_s1 = arg0->Model_Head;
     if (M2C_FIELD(temp_s1, u8 *, 0) != 0) {
         func_001EA410("NoTex Character" V2001(" %d", "") "\n");
         Init_WithoutCharaTex(&D_00E56400, arg0);
@@ -43,11 +44,11 @@ void sh2gfw_init_CharaModel_TextureData(void *arg0) {
     }
 }
 #else
-void sh2gfw_init_CharaModel_TextureData(void *arg0) {
+void sh2gfw_init_CharaModel_TextureData(sh2gfw_ModelDraw_MAN *arg0) {
     s32 temp_a1;
     void *temp_s1;
 
-    temp_s1 = M2C_FIELD(arg0, void **, 8);
+    temp_s1 = arg0->Model_Head;
     func_001EA410("chara_id = %X\n", M2C_FIELD(temp_s1, s32 *, 4));
     if (M2C_FIELD(temp_s1, u8 *, 0) != 0) {
         func_001EA410("NoTex Character" V2001(" %d", "") "\n", M2C_FIELD(temp_s1, s32 *, 4));

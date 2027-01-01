@@ -1,12 +1,12 @@
 /* CFLAGS: -O1,p */
 #pragma opt_common_subs on
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { s8 b[0x60]; } E60;
 typedef union { __int128 q; f32 f[4]; } V4;
-void fog_init_part_sub(E60 *);
+void fog_init_part_sub(FOG_PART_DATA *);
 f32 shRandF(void);
-extern E60 D_005A4590[];
+extern FOG_PART_DATA D_005A4590[];
 extern V4 D_005BA3B0;
 extern f32 D_005BA3C0;
 extern f32 D_005BA3C4;
@@ -14,7 +14,7 @@ extern s16 D_005BA3E4;
 
 void fogInitParticle(void) {
     s32 n;
-    E60 *p;
+    FOG_PART_DATA *p;
 
     p = D_005A4590;
     n = D_005BA3E4;

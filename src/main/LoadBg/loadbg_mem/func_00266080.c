@@ -1,11 +1,12 @@
 /* loadBgMem_CheckRequest (src/LoadBg/loadbg_mem.c, beta debug symbols, fill) */
 #include "types.h"
+#include "sh2_types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s32 _loadBgMem_CmpUnitLR();
 
-s32 loadBgMem_CheckRequest(s8 *arg0, s32 *arg1) {
+s32 loadBgMem_CheckRequest(_loadBgMem_LoadCtrl *arg0, s32 *arg1) {
     s32 temp_v0;
     s32 var_s0;
     s32 var_s1;
@@ -19,7 +20,7 @@ s32 loadBgMem_CheckRequest(s8 *arg0, s32 *arg1) {
         }
         return 1;
     }
-    var_s2 = M2C_FIELD(arg0, s32 *, 4);
+    var_s2 = arg0->Units;
     var_s0 = M2C_FIELD(arg0, s32 *, 0xC);
     var_s1 = M2C_FIELD(arg0, s32 *, 0x10);
     var_s3 = 0;

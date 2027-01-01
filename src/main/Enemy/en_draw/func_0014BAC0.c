@@ -124,12 +124,12 @@ void enDrawRadar(void) {
     spkCloseGiftag();
     dp = D_00588F10;
     for (i = 0; i < 32; i++, dp++) {
-        if (dp->kind != 0 && (*(s32 *)((s32)dp->scp + 4) & 0x10)) {
+        if (dp->kind != 0 && (dp->scp->status & 0x10)) {
             { f32 *q = SPOS; vsub(q, mp, vec); }
             if (NEAR) {
                 shRotVectorY(vec, vec, rot);
                 pr = dp->scp->rot.y + rot;
-                if (*(s32 *)((s32)dp->scp + 0x170) & 2) {
+                if (dp->scp->battle.status & 2) {
                     c = 0x60101010;
                 } else {
                     c = 0x4030FF30;

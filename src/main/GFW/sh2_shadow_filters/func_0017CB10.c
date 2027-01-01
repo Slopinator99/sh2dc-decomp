@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 extern s8 D_002D4AA0[];
-typedef struct { u128 q; } Q;
 extern Q D_0064DE00, D_0064DDF0;
 s32 sh2gfw_GetFilterFBP(s8 *, s32);
 u128 *func_0017C880(void);

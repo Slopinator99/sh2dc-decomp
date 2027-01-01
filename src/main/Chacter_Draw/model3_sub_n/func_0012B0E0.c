@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef f32 Mt[4][4];
 typedef struct 
@@ -7,13 +8,6 @@ typedef struct
   u8 parent;
   u8 child;
 } Sp;
-typedef struct 
-{
-  u8 p[0x14];
-  s32 n;
-  s32 pairs;
-  s32 pcms;
-} Model;
 extern Mt *D_0046FE80;
 void shMulMatrix(void *, void *, void *);
 void Model3UpdateEnvelopeMatrices(Model *model)
@@ -24,10 +18,10 @@ void Model3UpdateEnvelopeMatrices(Model *model)
   Sp *pairs;
   Mt *envelope_matrices;
   s32 i;
-  n_pairs = model->n;
-  default_pcms = (Mt *) (((s32) model) + model->pcms);
+  n_pairs = model->n_skeleton_pairs;
+  default_pcms = (Mt *) (((s32) model) + model->default_pcms_offset);
   skeleton_matrices = D_0046FE80;
-  pairs = (Sp *) (((s32) model) + model->pairs);
+  pairs = (Sp *) (((s32) model) + model->skeleton_pairs_offset);
   envelope_matrices = skeleton_matrices + 0x80;
   for (i = 0; i < n_pairs; i++)
   {

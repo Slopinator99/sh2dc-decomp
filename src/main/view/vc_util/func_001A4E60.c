@@ -1,52 +1,8 @@
 /* vcInitCamera (src/view/vc_util.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct _VC_CHASE_CAM_PARAM _VC_CHASE_CAM_PARAM;
-typedef struct _VC_FIX_ANG_CAM_PARAM _VC_FIX_ANG_CAM_PARAM;
-typedef struct _VC_LOCUS_CIRCLE_CAM_PARAM _VC_LOCUS_CIRCLE_CAM_PARAM;
-typedef struct _VC_ROAD_AREA _VC_ROAD_AREA;
-typedef struct _VC_ROAD_DATA _VC_ROAD_DATA;
-typedef struct _VC_SETTLE_CAM_PARAM _VC_SETTLE_CAM_PARAM;
 typedef union _anon_hh_class_wrapper_3 _anon_hh_class_wrapper_3;
-struct _VC_CHASE_CAM_PARAM
-{
-	float ofs_hy;
-	float ratio_r_xz;
-	float lr_lim_ang_y;
-	float rr_lim_ang_y;
-};
-struct _VC_FIX_ANG_CAM_PARAM
-{
-	float ang_x;
-	float ang_y;
-	float ofs_hy;
-	float cam2wth_dist;
-};
-struct _VC_LOCUS_CIRCLE_CAM_PARAM
-{
-	float origin_x;
-	float origin_z;
-	float ang_y;
-	float radius;
-};
-struct _VC_ROAD_AREA
-{
-	float x0;
-	float z0;
-	float x1;
-	float z1;
-	float x2;
-	float z2;
-	float min_hy;
-	float max_hy;
-};
-struct _VC_SETTLE_CAM_PARAM
-{
-	float sta_base_ang_y;
-	float end_base_ang_y;
-	float lr_lim_ang_y;
-	float rr_lim_ang_y;
-};
 union _anon_hh_class_wrapper_3
 {
 	unsigned char data[16];
@@ -54,24 +10,6 @@ union _anon_hh_class_wrapper_3
 	_VC_SETTLE_CAM_PARAM stl;
 	_VC_FIX_ANG_CAM_PARAM fix;
 	_VC_LOCUS_CIRCLE_CAM_PARAM cir;
-};
-struct _VC_ROAD_DATA
-{
-	_VC_ROAD_AREA lim_sw;
-	_VC_ROAD_AREA lim_rd;
-	int kind_id;
-	int flags;
-	int area_size_type;
-	int rd_type;
-	int mv_y_type;
-	float ofs_watch_hy;
-	float trace_btm_hy;
-	int rd_dir_type;
-	float projection;
-	float proj_volume;
-	float proj_sec;
-	int cam_mv_type;
-	_anon_hh_class_wrapper_3 tmp;
 };
 void vcInitVCSystem();
 void vcStartCameraSystem();

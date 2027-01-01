@@ -1,43 +1,43 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x40]; s32 u40; s32 flags; s8 p48[0xC]; f32 u54, u58; s8 p5C[4]; f32 u60; s8 p64[8]; s32 kind; f32 u70; s8 p74[0xC]; } R;
-void vcConvertCamFile(R *p) {
+void vcConvertCamFile(_VC_ROAD_DATA *p) {
     for (; !(p->flags & 1); p++) {
-        p->u40 <<= 16;
-        p->u40 >>= 16;
-        if (p->u54 == 10000.0f) {
-            p->u54 = -300.0f;
-        } else if (p->u54 == 10001.0f) {
-            p->u54 = -375.0f;
-        } else if (p->u54 == 10002.0f) {
-            p->u54 = -600.0f;
+        p->kind_id <<= 16;
+        p->kind_id >>= 16;
+        if (p->ofs_watch_hy == 10000.0f) {
+            p->ofs_watch_hy = -300.0f;
+        } else if (p->ofs_watch_hy == 10001.0f) {
+            p->ofs_watch_hy = -375.0f;
+        } else if (p->ofs_watch_hy == 10002.0f) {
+            p->ofs_watch_hy = -600.0f;
         }
-        if (!p->u60) {
-            p->u60 = 448.0f;
-        } else if (p->u60 == 10001.0f) {
-            p->u60 = 384.0f;
+        if (!p->projection) {
+            p->projection = 448.0f;
+        } else if (p->projection == 10001.0f) {
+            p->projection = 384.0f;
         }
-        if (p->u58 == 10000.0f) {
-            p->u58 = -300.0f;
-        } else if (p->u58 == 10001.0f) {
-            p->u58 = -150.0f;
-        } else if (p->u58 == 10002.0f) {
-            p->u58 = 150.0f;
+        if (p->trace_btm_hy == 10000.0f) {
+            p->trace_btm_hy = -300.0f;
+        } else if (p->trace_btm_hy == 10001.0f) {
+            p->trace_btm_hy = -150.0f;
+        } else if (p->trace_btm_hy == 10002.0f) {
+            p->trace_btm_hy = 150.0f;
         }
-        switch (p->kind) {
+        switch (p->cam_mv_type) {
         case 0:
-            if (p->u70 == 10000.0f) {
-                p->u70 = -500.0f;
+            if (p->tmp.chs.ofs_hy == 10000.0f) {
+                p->tmp.chs.ofs_hy = -500.0f;
             }
-            if (p->u70 == 10001.0f) {
-                p->u70 = -125.0f;
+            if (p->tmp.chs.ofs_hy == 10001.0f) {
+                p->tmp.chs.ofs_hy = -125.0f;
             }
             break;
         case 2:
-            if (p->u70 == 10000.0f) {
-                p->u70 = -0.5235988f;
+            if (p->tmp.chs.ofs_hy == 10000.0f) {
+                p->tmp.chs.ofs_hy = -0.5235988f;
             }
             break;
         }

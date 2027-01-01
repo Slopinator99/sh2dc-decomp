@@ -2,14 +2,15 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "sub_character.h"
 
-extern s8 *D_003FF780;
+extern SubCharacter *D_003FF780;
 
 void shBattleSetJamesDamage(s32 arg0, register s32 *arg1, f32 f) {
-    register s8 *s;
+    register SubCharacter *s;
 
-    *(f32 *)(D_003FF780 + 0x138) = f;
-    *(s16 *)(D_003FF780 + 0x130) = arg0;
+    D_003FF780->battle.damage = f;
+    D_003FF780->battle.id = arg0;
     s = D_003FF780;
     asm {
 #ifdef VERSION_2001

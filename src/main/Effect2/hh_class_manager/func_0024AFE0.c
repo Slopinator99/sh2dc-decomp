@@ -1,100 +1,17 @@
 /* InstanceCreateSuppressEnvironment_Initialize (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct ImpactQueue_Element ImpactQueue_Element;
-typedef struct ImpactQueue_ElementOption ImpactQueue_ElementOption;
-typedef struct ImpactQueue_Object ImpactQueue_Object;
-typedef struct Object_Class Object_Class;
-typedef struct Object_Class_Association_Infomeation Object_Class_Association_Infomeation;
-typedef struct Object_DataBlock_Header Object_DataBlock_Header;
-typedef struct Object_DataPool_Infomeation Object_DataPool_Infomeation;
-typedef struct Object_Group_Infomeation Object_Group_Infomeation;
-typedef struct Object_Instance Object_Instance;
-typedef struct Object_InstanceTable_Infomeation Object_InstanceTable_Infomeation;
-struct Object_DataBlock_Header
-{
-	unsigned int Enable;
-	Object_DataBlock_Header* pNext;
-};
-struct ImpactQueue_ElementOption
-{
-	float Vector[4][2];
-	float Float_Value[2];
-	int Int_Value[2];
-};
-struct ImpactQueue_Element
-{
-	unsigned int Class_Descriptor;
-	unsigned int hInstance;
-	unsigned int* pResultHandle_Address;
-	unsigned int Reserved[1];
-	ImpactQueue_ElementOption Option;
-};
-struct ImpactQueue_Object
-{
-	unsigned int enQueue;
-	unsigned int deQueue;
-	unsigned int Length_Current;
-	unsigned int Length_Max;
-	ImpactQueue_Element* pElement;
-};
-struct Object_DataPool_Infomeation
-{
-	unsigned int Block_Size;
-	unsigned int Block_Index_Max;
-	void* pBlock_Table;
-	Object_DataBlock_Header* pFreeBlock_List;
-};
-struct Object_Class
-{
-	unsigned int(*pPrefix)(void*, unsigned int);
-	unsigned int(*pMain)(void*, ImpactQueue_Element*);
-	unsigned int(*pSuffix)(void*, unsigned int);
-	unsigned int Disable;
-};
-struct Object_Class_Association_Infomeation
-{
-	Object_Class* pClass_List;
-	Object_DataPool_Infomeation* pDataPool_Info;
-	unsigned int* pClass_Priority_List;
-	unsigned int Class_Max;
-};
-struct Object_InstanceTable_Infomeation
-{
-	Object_Instance* pInstanceTable;
-	unsigned int Instance_Max;
-	unsigned int hInstance_History;
-	Object_Instance** pHierarchyTable;
-	Object_Instance* pFreeTable;
-};
-struct Object_Group_Infomeation
-{
-	Object_Class_Association_Infomeation Association_Info;
-	Object_InstanceTable_Infomeation InstanceTable_Info;
-	ImpactQueue_Object Queue_Info;
-	unsigned int Enable;
-	unsigned int Step;
-};
-struct Object_Instance
-{
-	ImpactQueue_Element Element;
-	unsigned int Enable;
-	unsigned int hInstance;
-	void* pBlock;
-	float Timer;
-	Object_Instance* pPrev;
-	Object_Instance* pNext;
-};
 unsigned int InstanceCreateSuppressEnvironment_Initialize();
 
 u32 InstanceCreateSuppressEnvironment_Initialize(Object_Group_Infomeation *pInfo) {
     u32 var_a1;
 
     var_a1 = 1;
-    while (var_a1 < pInfo->Association_Info.Class_Max) {
-        pInfo->Association_Info.pClass_List[var_a1].Disable = 0;
+    while (var_a1 < (*(Object_Class_Association_Infomeation *)&pInfo->Association_Info).Class_Max) {
+        (*(Object_Class_Association_Infomeation *)&pInfo->Association_Info).pClass_List[var_a1].Disable = 0;
         var_a1 += 1;
     }
-    pInfo->Association_Info.pClass_List->Disable = 1;
+    (*(Object_Class_Association_Infomeation *)&pInfo->Association_Info).pClass_List->Disable = 1;
     return 0;
 }

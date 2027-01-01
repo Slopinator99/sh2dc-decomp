@@ -2,13 +2,13 @@
 /* enGetPlayerDirection (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef struct { char p0[0x20]; char *x20; } Obj;
-void *func_00145A10(Obj *);
+#include "enemy_work.h"
+void *func_00145A10(EnLOCAL_DATA *);
 float shAtanV(void *);
-float enGetPlayerDirection(Obj *o)
+float enGetPlayerDirection(EnLOCAL_DATA *o)
 {
     VuVec v;
-    char *p = o->x20 + 0x20;
+    char *p = (char *)o->scp + 0x20;
     vuSub(v, func_00145A10(o), p);
     return shAtanV(v);
 }

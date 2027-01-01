@@ -1,19 +1,12 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "sh2_types.h"
 
 #pragma opt_common_subs off
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
 
-typedef struct {
-    s32 a, b, c;
-    s16 r0, r1, r2, r3;
-    u8 pad14[0x40 - 0x14];
-    s16 s40;
-    s16 s42;
-    u8 pad44[4];
-} Msg;
 extern f32 D_1137700;
 extern volatile s32 D_01F27550, D_01F27548, D_01F27540, D_01F27538;
 extern volatile f32 D_01F27530, D_01F27528, D_01F27520, D_01F27518;
@@ -27,8 +20,8 @@ void shSdCall(s32, s32, s32, s32);
 s32 shSdStat(void);
 void EvSubPictureStart();
 void func_1B69D0();
-void shQzero(Msg *, s32);
-void PictureDraw(Msg *);
+void shQzero(PicDraw_Data *, s32);
+void PictureDraw(PicDraw_Data *);
 void func_242590();
 void func_242730();
 void ScreenEffectFadeStart(s32, f32);
@@ -39,7 +32,7 @@ void func_01F26610(void);
 s32 func_1D1100(s32, u64);
 
 s32 func_01F25B40(void) {
-    Msg m;
+    PicDraw_Data m;
 
     switch (D_1137720) {
     case 0:
@@ -60,7 +53,7 @@ s32 func_01F25B40(void) {
     case 1:
         EvSubPictureStart();
         shQzero(&m, 0x44);
-        m.s40 = 0;
+        m.otp = 0;
         PictureDraw(&m);
         func_1B69D0();
         if ((shSdStat() & 0xF0) != 0x40 && (shSdStat() & 0xF0) != 0x50) {

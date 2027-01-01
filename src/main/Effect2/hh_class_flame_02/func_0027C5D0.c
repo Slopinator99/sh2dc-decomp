@@ -1,32 +1,32 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "Effect2/hh_class_flame_02.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x2C]; f32 alpha, time, scale, unk38, life; } P;
-typedef struct { s8 p[0x14]; f32 unk14, p18, unk1C, unk20; } I;
-void func_0027C330(P *, I *, f32 *); void func_0027C730(P *, f32 *);
-void func_0027C5D0(P *p, I *i, f32 *pos) {
+void func_0027C330(HH_Object_Flame_02_Particle *, Flame_Initialize_Parameter *, f32 *); void func_0027C730(HH_Object_Flame_02_Particle *, f32 *);
+void func_0027C5D0(HH_Object_Flame_02_Particle *p, Flame_Initialize_Parameter *i, f32 *pos) {
     f32 pre;
     f32 alpha;
     f32 scale;
     f32 rev;
 
-    if (p->time > p->life) {
+    if (p->Time > p->Life_Time) {
         func_0027C330(p, i, pos);
     }
-    pre = 0.25f * p->life;
-    rev = 1.0f / p->life;
-    scale = 1.0f - p->time * rev;
-    if (p->time < pre) {
-        alpha = p->time / pre;
+    pre = 0.25f * p->Life_Time;
+    rev = 1.0f / p->Life_Time;
+    scale = 1.0f - p->Time * rev;
+    if (p->Time < pre) {
+        alpha = p->Time / pre;
     } else {
-        alpha = 1.0f - 1.3333334f * (rev * (p->time - pre));
+        alpha = 1.0f - 1.3333334f * (rev * (p->Time - pre));
     }
     func_0027C730(p, pos);
-    if (p->unk38 > 0.0f) {
-        p->unk38 += i->unk14;
+    if (p->Convergence_Coff > 0.0f) {
+        p->Convergence_Coff += i->Convergence_Coff_Sub;
     }
-    p->time += 1.0f / 30.0f;
-    p->alpha = i->unk1C * alpha;
-    p->scale = i->unk20 * scale;
+    p->Time += 1.0f / 30.0f;
+    p->RGBA[3] = i->Base_Alpha * alpha;
+    p->Scale = i->Base_Scale * scale;
 }

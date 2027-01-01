@@ -1,34 +1,7 @@
 #include "types.h"
+#include "sh2_types.h"
+#include "GFW/sh2_shadow_filters.h"
 
-typedef struct { long long lo; long long hi; } Q128;
-typedef union Q_WORDDATA Q_WORDDATA;
-typedef struct Shadow_Filter_Work Shadow_Filter_Work;
-union Q_WORDDATA
-{
-	unsigned int ui32[4];
-	unsigned short us16[8];
-	float fl32[4];
-	unsigned char uc8[16];
-	int si32[4];
-	short ss16[8];
-	char sc8[16];
-	unsigned long long ul64[2];
-	Q128 ul128;
-};
-struct Shadow_Filter_Work
-{
-	short NightOrDay;
-	short Test_Mode;
-	short ShadowType;
-	short JmsLight;
-	short pads0;
-	short pads1;
-	float factor;
-	Q_WORDDATA GsAlpha;
-	Q_WORDDATA GsTest;
-	Q_WORDDATA ShadowColor;
-	Q_WORDDATA ShadowNowColor;
-};
 Q_WORDDATA* shdw_Composite_Shadow();
 Q_WORDDATA* shdw_fill_Work();
 Q_WORDDATA* shdw_clear();

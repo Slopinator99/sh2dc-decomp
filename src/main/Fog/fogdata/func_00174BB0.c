@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 #include "version.h"
+#include "sh2_types.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 /* */
-typedef struct { s16 x0, z0, x1, z1; u16 id; } Lr; typedef struct { u8 p[8]; u16 n; } Lh; typedef struct { u8 p[0x18]; } Lt; typedef struct { f32 x, y, z, w; } V;
-extern u16 D_005BA3F8; extern s32 D_01101BA4; extern Lt D_002D4840, D_002D4860, D_002D4880, D_002D4820; extern Lt *D_005BA414; extern V D_005BA340, D_005BA330; typedef struct { u8 p[8]; f32 z; } Cz; extern f32 D_01144FB0; extern u32 D_011377EC; extern Lh *D_005BA40C; extern Lr *D_005BA410; extern s8 D_005BA3F4; s32 DramaDemoNumber(void); void fogSetEnvironment(Lt *); void fogSetPartNum(s32);
+typedef struct { s16 x0, z0, x1, z1; u16 id; } Lr; typedef struct { u8 p[8]; u16 n; } Lh; typedef struct { f32 x, y, z, w; } V;
+extern u16 D_005BA3F8; extern s32 D_01101BA4; extern FOG_ENV_DATA D_002D4840, D_002D4860, D_002D4880, D_002D4820; extern FOG_ENV_DATA *D_005BA414; extern V D_005BA340, D_005BA330; extern f32 D_01144FB0; extern u32 D_011377EC; extern Lh *D_005BA40C; extern Lr *D_005BA410; extern s8 D_005BA3F4; s32 DramaDemoNumber(void); void fogSetEnvironment(FOG_ENV_DATA *); void fogSetPartNum(s32);
 static inline s32 ftoi(register f32 f) { register s32 r; asm { cvt.w.s f, f
  mfc1 r, f } return r; }
 void fogSetAreaEnvironment(void) { s32 i, n; s16 x, z; Lr *r; D_005BA3F8 &= ~0x400; if ((D_01101BA4 >> 6) & 1) { switch (DramaDemoNumber()) { case 3: case 4: fogSetEnvironment(&D_002D4840); return; case 0x10: fogSetPartNum(0); return;

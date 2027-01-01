@@ -130,7 +130,7 @@ void enREDCtrlBattleEnd(EnLOCAL_DATA *dp) {
             f32 * h0 = &dp->path.angle;
             enMoveAngle(&dp->path.angle, enREDGetRotSpeed());
         }
-        dp->scp->rot.y = *(f32 *)((s32)dp + 0x24);
+        dp->scp->rot.y = dp->path.angle;
         if (dp->slv >= 9) {
             dp->vec[1] = 500.0f;
         }

@@ -1,39 +1,40 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "Effect2/hh_class_flame_03.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 pos[4], vel[3], g; f32 col[4]; f32 f30, f34, f38, f3C; s32 x40; } P; typedef struct { s32 x0, x4, x8, xC; f32 f10, f14, f18, f1C, f20, f24, f28, f2C; s32 v[4]; s32 r[4]; f32 col[4]; } I;
 s32 rand(void); void func_002BDE38(f32 *, f32 *); f32 func_002BDC20(f32 *, f32 *);
 #define rnd(n) (rand() % (n) - ((n) >> 1))
-void func_00289410(P *p, I *q) {
+void func_00289410(HH_Object_Flame_03_Particle *p, Flame_Initialize_Parameter *q) {
     f32 len;
     f32 ra;
-    len = 0.5f * (q->r[0] + q->r[2]);
-    if (q->x4) {
-        len = q->r[0];
+    len = 0.5f * (q->Length_Max[0] + q->Length_Max[2]);
+    if (q->Flag[0]) {
+        len = q->Length_Max[0];
     }
-    if (q->x8) {
-        len = q->r[1];
+    if (q->Flag[1]) {
+        len = q->Length_Max[1];
     }
-    if (q->xC) {
-        len = q->r[2];
+    if (q->Flag[2]) {
+        len = q->Length_Max[2];
     }
     len *= len;
-    p->pos[0] = rnd(q->r[0]);
-    p->pos[1] = rnd(q->r[1]);
-    p->pos[2] = rnd(q->r[2]);
-    p->vel[0] = rnd(q->v[0]);
-    p->vel[1] = rnd(q->v[1]);
-    p->vel[2] = rnd(q->v[2]);
-    p->g = -2450.0f * q->f18;
-    func_002BDE38(p->col, q->col);
-    p->f30 = 0.0f;
-    p->f34 = q->f20;
-    p->f38 = q->f10;
-    p->x40 = rand() & 0x3F;
-    ra = func_002BDC20(p->pos, p->pos) / len;
+    p->Location[0] = rnd(q->Length_Max[0]);
+    p->Location[1] = rnd(q->Length_Max[1]);
+    p->Location[2] = rnd(q->Length_Max[2]);
+    p->Verocity_0[0] = rnd(q->Verocity_0[0]);
+    p->Verocity_0[1] = rnd(q->Verocity_0[1]);
+    p->Verocity_0[2] = rnd(q->Verocity_0[2]);
+    p->Verocity_0[3] = -2450.0f * q->Gravity_Suppress_Coff;
+    func_002BDE38(p->RGBA, q->RGBA);
+    p->Time = 0.0f;
+    p->Scale = q->Base_Scale;
+    p->Convergence_Coff = q->Convergence_Coff;
+    p->Texture_Kind = rand() & 0x3F;
+    ra = func_002BDC20(p->Location, p->Location) / len;
     if (ra > 1.0f) {
         ra = 1.0f;
     }
-    p->f3C = q->f24 + q->f28 * (1.0f - ra);
+    p->Life_Time = q->Base_Time + q->Rand_Time_Width * (1.0f - ra);
 }

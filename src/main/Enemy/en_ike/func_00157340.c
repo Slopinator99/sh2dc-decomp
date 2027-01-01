@@ -2,6 +2,7 @@
 #include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
+#include "enemy_work.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enReduceHP();
@@ -9,7 +10,7 @@ s32 enCheckDamage();
 s32 enCheckSpray();
 s32 enCheckDeath();
 s32 enSetHitBack();
-void enSetNewSize(void *, f32, f32, f32, f32);
+void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32);
 s32 func_001459D0();
 s32 enIKECheckNearPlayer();
 s32 enIKEGetDamageMotion();
@@ -17,7 +18,7 @@ s32 func_00157EF0();
 
 #define B(o) M2C_FIELD(dp, s8 *, o)
 #define SC M2C_FIELD(dp, s8 **, 0x20)
-void enIKECtrlDamage(s8 *dp) {
+void enIKECtrlDamage(EnLOCAL_DATA *dp) {
     s8 *sc;
     s32 k;
     f32 a;
@@ -60,7 +61,7 @@ void enIKECtrlDamage(s8 *dp) {
         }
         func_00157EF0(dp, enIKEGetDamageMotion(dp));
         enSetHitBack(dp);
-        M2C_FIELD(dp, f32 *, 0x60) *= 0.5f;
+        dp->hb_s *= 0.5f;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
         a = 150.0f; c = 400.0f; d = 600.0f; b = 500.0f;
 #else
@@ -75,9 +76,9 @@ void enIKECtrlDamage(s8 *dp) {
     if (enCheckDamage(dp) != 0) {
         enReduceHP(dp);
         enSetHitBack(dp);
-        M2C_FIELD(dp, f32 *, 0x60) *= 0.5f;
+        dp->hb_s *= 0.5f;
     }
-    if (M2C_FIELD(dp, s32 *, 0x14) == -1) {
+    if (dp->anim_n == -1) {
         M2C_FIELD(SC, f32 *, 0x24) = -1640.0f;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
         a = 150.0f; b = 775.0f; d = 600.0f; c = 500.0f;

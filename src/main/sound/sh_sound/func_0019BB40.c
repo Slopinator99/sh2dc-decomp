@@ -1,9 +1,10 @@
 #include "types.h"
+#include "sub_character.h"
 
 #define NULL ((void *)0)
 f32 shBattleGetJamesHP_Rate();
 s8 *shCharacter_Manage_GetCharacterList();
-extern s8 *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern u32 D_01101B88;
 extern s8 *stage;
 
@@ -37,9 +38,9 @@ s32 BgmPageSet(void) {
         if ((f >> 1) & 1) {
             continue;
         }
-        dx = *(f32 *)(p + 0x20) - *(f32 *)(D_003FF780 + 0x20);
+        dx = *(f32 *)(p + 0x20) - D_003FF780->pos.x;
         dx = dx * dx;
-        dz = *(f32 *)(p + 0x28) - *(f32 *)(D_003FF780 + 0x28);
+        dz = *(f32 *)(p + 0x28) - D_003FF780->pos.z;
         dz = dz * dz;
         if (dx + dz < 3.6e7f) {
             break;

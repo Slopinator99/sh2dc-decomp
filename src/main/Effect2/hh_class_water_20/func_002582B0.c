@@ -2,6 +2,7 @@
 /* Object_Draw (src/Effect2/hh_class_water_20.c, beta debug symbols, exact) */
 /* DATA: 0x0039C780 */
 #include "types.h"
+#include "Effect2/hh_class_water_20.h"
 
 typedef int u128 __attribute__((mode(TI)));
 
@@ -9,16 +10,6 @@ typedef struct {
     u128 *pCurrent;
 } _anon0;
 
-typedef struct {
-    u8 Header[0x10];
-    u32 Step;
-    u32 Vertex_Kind;
-    f32 Timer;
-    f32 Verocity_0[4] __attribute__((aligned(16)));
-    f32 Scale;
-    f32 Alpha;
-    u32 Motion_Step;
-} HH_Object_Water_20;
 
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
@@ -57,7 +48,7 @@ u32 func_002582B0(HH_Object_Water_20 *pThis, u8 *pElement, f32 *Current_Position
 
     pPk = HH_Vif1Packet_Current_Get();
     pVertex = D_0039C720;
-    pStq = D_0039C710[pThis->Vertex_Kind];
+    pStq = D_0039C710[pThis->x14[0]];
     HH_ClassWrapper_WorldScreenMatrix_Get(lsm);
     HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(lwm);
     func_002BDDF0(lwm[0], lwm[0], pThis->Scale);

@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { u8 b[16]; } Q;
 extern Q *D_011C16B8, *D_011C16C0; extern s32 D_011C1580; extern u32 D_011C1540[]; void Vu0Kick(void *);
 s32 Change_Vu0CalcMode(void) {
     Q *q;
@@ -10,14 +10,14 @@ s32 Change_Vu0CalcMode(void) {
     q = D_011C16B8;
     D_011C16B8++;
     D_011C16C0 = q;
-    if (D_011C1580 == q->b[2]) {
+    if (D_011C1580 == q->u8[2]) {
         return 1;
     }
     p = (u32 *)((u32)D_011C1540 | 0x20000000);
     p[0] = 0x70000000;
     p[1] = 0;
     p[2] = 0x1000202;
-    switch (q->b[2]) {
+    switch (q->u8[2]) {
     case 8:
         p[3] = 0x14000006;
         D_011C1580 = 8;

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "sh_vu_inline.h"
 
-typedef union { int q[4] __attribute__((aligned(16))); f32 v[4]; __int128 t; } Q;
 typedef struct { __int128 r[4]; } Mtx;
 f32 shRotMatrixX(void *, void *, f32);
 f32 shRotMatrixY(void *, void *, f32);

@@ -32,14 +32,14 @@ static inline void cpv(register void *d, register void *s) {
 void enTY2CheckCreateCharacter(EnLOCAL_DATA *dp) {
     EnLOCAL_DATA *tp;
     s32 i;
-    void *scp;
+    SubCharacter *scp;
 
     if (D_0058B334 >= 12) {
         tp = &D_00588F10;
         for (i = 0; i < 32; i++) {
             if (tp->kind == 3) {
                 F(tp->scp, 0x138) = F(dp->scp, 0x138);
-                *(u16 *)((s32)tp->scp + 0x130) = *(u16 *)((s32)dp->scp + 0x130);
+                tp->scp->battle.id = dp->scp->battle.id;
                 F(tp->scp, 0x13C) = F(dp->scp, 0x13C);
                 cpv((s8 *)tp->scp + 0x120, (s8 *)dp->scp + 0x120);
                 break;
@@ -49,11 +49,11 @@ void enTY2CheckCreateCharacter(EnLOCAL_DATA *dp) {
         {
             f32 * h2 = SPOS;
             f32 * h3 = (f32 *)((s32)dp->scp + 0x30);
-            s32 h4 = *(s32 *)((s32)dp->scp + 0x100);
+            s32 h4 = dp->scp->en_first_status;
             scp = CharaWorkCreate(0x202, -1, h2, h3, h4);
         }
         if (scp) {
-            tp = *(EnLOCAL_DATA **)((s32)scp + 0x1E4);
+            tp = (EnLOCAL_DATA *)scp->enemy_p;
             tp->mlv = 7;
             switch (tp->sslv) {
             case 1:

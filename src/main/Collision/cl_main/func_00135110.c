@@ -3,24 +3,15 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sh2_types.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct {
-    f32 x0[4];
-    f32 x10[4];
-    f32 x20[4];
-} Column;
-typedef struct {
-    s8 p0[0x20];
-    f32 x20[4];
-    s8 p30[0xB0];
-    f32 xE0[4];
-} Chara;
 /* a character in the collision checks: two columns, its movement and how it reacts */
 typedef struct {
-    Column x0;
-    Column x30;
-    Chara *x60;
+    _CL_HITPOLY_COLUMN x0;
+    _CL_HITPOLY_COLUMN x30;
+    SubCharacter *x60;
     s8 p64[0xC];
     f32 x70[4];
     f32 x80[4];
@@ -44,27 +35,27 @@ f32 shAtan2(f32, f32);
 void *func_002984B8(void *, const void *, u32);
 #define HIT D_004C68C0[D_004CA0C8][D_004CA0C0[D_004CA0C8]]
 
-void clSetCharaHitColumn(Column *a, Column *b, Chara *chara, void *func) {
+void clSetCharaHitColumn(_CL_HITPOLY_COLUMN *a, _CL_HITPOLY_COLUMN *b, SubCharacter *chara, void *func) {
     VuVec move;
 
-    if (a->x20[3] == 0.0f) {
+    if (a->p[3][1] == 0.0f) {
         HIT.xD0 = 0;
     } else {
         HIT.xD0 = 1;
     }
-    if (b->x20[3] == 0.0f) {
+    if (b->p[3][1] == 0.0f) {
         HIT.xD2 = 0;
     } else {
         HIT.xD2 = 1;
     }
-    func_002984B8(&HIT.x0, a, sizeof(Column));
-    func_002984B8(&HIT.x30, b, sizeof(Column));
-    vuSub(move, chara->x20, chara->xE0);
-    vuSub(HIT.x80, a->x10, move);
-    vuSub(HIT.x0.x10, a->x10, move);
-    vuCopy(HIT.x70, a->x10);
+    func_002984B8(&HIT.x0, a, sizeof(_CL_HITPOLY_COLUMN));
+    func_002984B8(&HIT.x30, b, sizeof(_CL_HITPOLY_COLUMN));
+    vuSub(move, &chara->pos.x, &chara->b_pos.x);
+    vuSub(HIT.x80, (f32 *)&a->p, move);
+    vuSub((f32 *)&HIT.x0.p, (f32 *)&a->p, move);
+    vuCopy(HIT.x70, (f32 *)&a->p);
     HIT.x60 = chara;
-    vuSub(HIT.x90, chara->x20, chara->xE0);
+    vuSub(HIT.x90, &chara->pos.x, &chara->b_pos.x);
     if (HIT.x90[0] == 0.0f && HIT.x90[2] == 0.0f) {
         HIT.xB0 = 3.4028235e38f;
     } else {

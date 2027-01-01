@@ -5,19 +5,16 @@
    its second argument in t0 across the second, which mwcc only does for a static callee defined earlier in the same
    file. The functions in between stay in their own files or in asm; tools/link.py merges them in. */
 #include "types.h"
+#include "sub_character.h"
 
-typedef struct Node {
-    char pad[0x1DC];
-    struct Node *next;
-} Node;
 
-extern Node *D_00406590;
+extern SubCharacter *D_00406590;
 extern s8 D_0040659C; /* number of characters created */
 
 void shCharacterSetHandler();
 
-static Node *shCharacterGetFreeList(void) {
-    Node *n = D_00406590;
+static SubCharacter *shCharacterGetFreeList(void) {
+    SubCharacter *n = D_00406590;
 
     if (n != 0) {
         D_00406590 = n->next;
@@ -139,11 +136,11 @@ void shCharacterInitialize(shCharacter *c, u32 id, s32 model) {
     c->f1D0 = c->f1E0 = 0;
 }
 
-Node *shCharacterCreate(u32 id, s32 model, s32 anime, s32 clani, s32 chr_id) {
-    Node *sc;
+SubCharacter *shCharacterCreate(u32 id, s32 model, s32 anime, s32 clani, s32 chr_id) {
+    SubCharacter *sc;
 
     sc = shCharacterGetFreeList();
-    *(s16 *)((s8 *)sc + 0x10) = chr_id;
+    sc->kind = chr_id;
     shCharacterInitialize((shCharacter *)sc, id, model);
     *(s32 *)((s8 *)sc + 0x328) = model;
     *(s32 *)((s8 *)sc + 0x32C) = anime;

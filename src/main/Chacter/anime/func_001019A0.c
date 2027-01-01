@@ -1,136 +1,136 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 x, y, z, w; } V4; typedef struct { f32 m[4][4]; } M4;
-typedef struct Sk { struct Sk *next; s32 type; s32 p8[2]; M4 m10; V4 pos; M4 m60; V4 pos2; s8 pB0[0x34]; s32 xE4; } Sk;
 typedef struct { u16 x0, x2; s16 x4; u16 x6, x8; u8 xA; } Inf;
-typedef struct { Sk *x0; s32 x4; void *x8; s8 pC[0xC]; s32 x18, x1C; s8 p20[4]; s16 x24, x26, x28, x2A; u16 x2C, x2E; s8 x30, x31; Inf *x34, *x38; } An;
-extern s32 D_01144FB8; s32 shGetDF(void); void func_00100B20(An *, s32, s32, s32); void *shExec(void *, Sk *, s32, s32 *); void shCharacterAnimeCalcComplement(An *);
-s32 shCharacterDramaAnimeExecMain(An *ap) {
+extern s32 D_01144FB8; s32 shGetDF(void); void func_00100B20(shAnime3d *, s32, s32, s32); void *shExec(void *, shSkelton *, s32, s32 *); void shCharacterAnimeCalcComplement(shAnime3d *);
+s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
     s32 result;
     s32 dt;
     s32 inter;
     s32 frame;
     s16 des_frame;
     void *adr;
-    Sk *stp;
+    shSkelton *stp;
 
     dt = shGetDF();
     result = 0;
     inter = 0;
-    switch (ap->x31) {
+    switch (ap->comp_type) {
     case -1:
-        inter = ap->x2E - ap->x2C;
+        inter = ap->cur_frame.y - ap->cur_frame.x;
         inter = inter ? inter : 1;
         func_00100B20(ap, 1, 0, inter);
         break;
     case 0:
-        adr = ap->x8;
-        shExec(adr, ap->x0, 0, &result);
-        shExec(adr, ap->x0, 1, &result);
-        ap->x31 = -1;
+        adr = ap->frame_top;
+        shExec(adr, ap->top, 0, &result);
+        shExec(adr, ap->top, 1, &result);
+        ap->comp_type = -1;
         break;
     case 1:
-{ u16 src = ap->x2C; u16 d = ap->x2E; des_frame = d; frame = src == d ? 1 : 0; }
-        ap->x28 = dt * (ap->x38->x4 + ap->x24);
-        ap->x1C += ap->x28;
-        inter = ap->x2E - ap->x2C;
+{ u16 src = ap->cur_frame.x; u16 d = ap->cur_frame.y; des_frame = d; frame = src == d ? 1 : 0; }
+        ap->total_speed.x = dt * (((Inf *)ap->anim_b)->x4 + ap->c_speed.x);
+        ap->c_count.x += ap->total_speed.x;
+        inter = ap->cur_frame.y - ap->cur_frame.x;
         inter = inter ? inter : 1;
-        while (ap->x1C >= inter << 12) {
-            ap->x2C += (u16)inter;
-            ap->x1C -= inter << 12;
+        while (ap->c_count.x >= inter << 12) {
+            ap->cur_frame.x += (u16)inter;
+            ap->c_count.x -= inter << 12;
             frame = 1;
         }
-        ap->x18 += ap->x28;
-        if (ap->x2C >= ap->x38->x8) {
-            ap->x2C = ap->x38->x8;
-            ap->x18 = ap->x2C << 12;
-            ap->x1C = 0;
-            ap->x31 = -1;
+        ap->total_count += ap->total_speed.x;
+        if (ap->cur_frame.x >= ((Inf *)ap->anim_b)->x8) {
+            ap->cur_frame.x = ((Inf *)ap->anim_b)->x8;
+            ap->total_count = ap->cur_frame.x << 12;
+            ap->c_count.x = 0;
+            ap->comp_type = -1;
         }
         if ((D_01144FB8 >> 6) & 1) {
-            ap->x2C = ap->x38->x8;
+            ap->cur_frame.x = ((Inf *)ap->anim_b)->x8;
             frame = 1;
         }
-        if (ap->x38->xA == 1) {
-            ap->x18 %= ap->x38->x2 << 12;
+        if (((Inf *)ap->anim_b)->xA == 1) {
+            ap->total_count %= ((Inf *)ap->anim_b)->x2 << 12;
         } else {
-            ap->x18 = ap->x18 > ap->x38->x8 << 12 ? ap->x38->x8 << 12 : ap->x18;
-            if (ap->x18 == ap->x38->x8 << 12) {
-                ap->x1C = 0;
-                ap->x2C = ap->x38->x8;
+            ap->total_count = ap->total_count > ((Inf *)ap->anim_b)->x8 << 12 ? ((Inf *)ap->anim_b)->x8 << 12 : ap->total_count;
+            if (ap->total_count == ((Inf *)ap->anim_b)->x8 << 12) {
+                ap->c_count.x = 0;
+                ap->cur_frame.x = ((Inf *)ap->anim_b)->x8;
             }
         }
         if (frame) {
-            ap->x2C %= (u32)ap->x38->x2;
-            if (des_frame != ap->x2C) {
-                for (stp = ap->x0; stp != 0; stp = stp->next) {
-                    if (stp->xE4 == 0) {
-                        stp->m10 = stp->m60;
-                        stp->pos = stp->pos2;
+            ap->cur_frame.x %= (u32)((Inf *)ap->anim_b)->x2;
+            if (des_frame != ap->cur_frame.x) {
+                for (stp = ap->top; stp != 0; stp = stp->next) {
+                    if ((s32)stp->untouchable == 0) {
+                        (*(M4 *)&stp->src_m) = (*(M4 *)&stp->des_m);
+                        (*(V4 *)&stp->src_t) = (*(V4 *)&stp->des_t);
                     }
                 }
-                adr = ap->x8;
-                while (ap->x2E != ap->x2C) {
-                    adr = shExec(adr, ap->x0, 0, &result);
-                    ap->x2E++;
+                adr = ap->frame_top;
+                while (ap->cur_frame.y != ap->cur_frame.x) {
+                    adr = shExec(adr, ap->top, 0, &result);
+                    ap->cur_frame.y++;
                 }
-                ap->x8 = adr;
-                for (stp = ap->x0; stp != 0; stp = stp->next) {
-                    if (stp->xE4 == 0) {
-                        stp->m60 = stp->m10;
-                        stp->pos2 = stp->pos;
+                ap->frame_top = adr;
+                for (stp = ap->top; stp != 0; stp = stp->next) {
+                    if ((s32)stp->untouchable == 0) {
+                        (*(M4 *)&stp->des_m) = (*(M4 *)&stp->src_m);
+                        (*(V4 *)&stp->des_t) = (*(V4 *)&stp->src_t);
                     }
                 }
             } else {
-                for (stp = ap->x0; stp != 0; stp = stp->next) {
-                    if (stp->xE4 == 0) {
-                        stp->m10 = stp->m60;
-                        stp->pos = stp->pos2;
+                for (stp = ap->top; stp != 0; stp = stp->next) {
+                    if ((s32)stp->untouchable == 0) {
+                        (*(M4 *)&stp->src_m) = (*(M4 *)&stp->des_m);
+                        (*(V4 *)&stp->src_t) = (*(V4 *)&stp->des_t);
                     }
                 }
             }
-            adr = ap->x8;
+            adr = ap->frame_top;
             result = 0;
             inter = 0;
             while (result == 0) {
-                if (ap->x2E >= ap->x38->x8) {
+                if (ap->cur_frame.y >= ((Inf *)ap->anim_b)->x8) {
                     break;
                 }
-                adr = shExec(adr, ap->x0, 1, &result);
-                ap->x2E++;
+                adr = shExec(adr, ap->top, 1, &result);
+                ap->cur_frame.y++;
                 inter++;
             }
-            if (ap->x38->xA == 1) {
-                ap->x2E %= (u32)ap->x38->x2;
+            if (((Inf *)ap->anim_b)->xA == 1) {
+                ap->cur_frame.y %= (u32)((Inf *)ap->anim_b)->x2;
             } else {
-                if (ap->x2C == ap->x34->x2 - 1) {
-                    ap->x31 = -1;
+                if (ap->cur_frame.x == ((Inf *)ap->anim_a)->x2 - 1) {
+                    ap->comp_type = -1;
                 }
-                if (ap->x2E == ap->x38->x2) {
-                    ap->x2E--;
+                if (ap->cur_frame.y == ((Inf *)ap->anim_b)->x2) {
+                    ap->cur_frame.y--;
                 }
             }
-            ap->x8 = adr;
+            ap->frame_top = adr;
             shCharacterAnimeCalcComplement(ap);
         }
         func_00100B20(ap, 1, 0, inter);
         break;
     case 2:
-        adr = ap->x8;
-        ap->x8 = shExec(adr, ap->x0, 0, &result);
+        adr = ap->frame_top;
+        ap->frame_top = shExec(adr, ap->top, 0, &result);
         result = 0;
         while (result == 0) {
-            adr = shExec(adr, ap->x0, 1, &result);
+            adr = shExec(adr, ap->top, 1, &result);
             inter++;
-            if (ap->x38->x8 == inter) {
+            if (((Inf *)ap->anim_b)->x8 == inter) {
                 break;
             }
         }
-        ap->x8 = adr;
-        ap->x2E += (u16)inter;
-        ap->x31 = 1;
+        ap->frame_top = adr;
+        ap->cur_frame.y += (u16)inter;
+        ap->comp_type = 1;
         shCharacterAnimeCalcComplement(ap);
         func_00100B20(ap, 1, 0, inter);
         if ((D_01144FB8 >> 6) & 1) {

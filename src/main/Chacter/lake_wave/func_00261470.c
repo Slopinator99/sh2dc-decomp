@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
-typedef struct { f32 r, w, amp, t; s8 next; s8 p11[3]; } Wv;
-extern Wv D_0120D750[]; extern s32 D_0120D740, D_0120D8E0; extern f32 D_003C9260[4];
+extern _shLakeWaveInfo D_0120D750[]; extern s32 D_0120D740, D_0120D8E0; extern f32 D_003C9260[4];
 f32 shGetDT(void); f32 sinf(f32); f32 sqrtf(f32); f32 fabsf(f32); f32 func_002A4190(f32); f32 atan2f(f32, f32);
 static inline void chk(s32 i) {
     i >= 0 && i < 20;
 }
-Wv *mizTestLakeWaveMain(SubCharacter *scp) {
+_shLakeWaveInfo *mizTestLakeWaveMain(SubCharacter *scp) {
     s32 i;
     s32 n;
     s32 st;
@@ -20,16 +20,16 @@ Wv *mizTestLakeWaveMain(SubCharacter *scp) {
 
     chk(D_0120D740);
     for (i = 0; i < 20; i++) {
-        D_0120D750[i].t += shGetDT();
-        D_0120D750[i].r = 3.0f * D_0120D750[i].t;
-        D_0120D750[i].w = 3.0f + 0.03f * D_0120D750[i].t;
-        D_0120D750[i].amp -= 0.015f * shGetDT();
-        if (D_0120D750[i].r >= 240.0f) {
+        D_0120D750[i].timer += shGetDT();
+        D_0120D750[i].distance[0] = 3.0f * D_0120D750[i].timer;
+        D_0120D750[i].distance[1] = 3.0f + 0.03f * D_0120D750[i].timer;
+        D_0120D750[i].energy -= 0.015f * shGetDT();
+        if (D_0120D750[i].distance[0] >= 240.0f) {
             D_0120D740 = i;
-            D_0120D750[i].r = 0.0f;
-            D_0120D750[i].w = 3.0f;
-            D_0120D750[i].t = 0.0f;
-            D_0120D750[i].amp = 0.5f + 0.25f * sinf(3.1415927f * D_0120D8E0 / 180.0);
+            D_0120D750[i].distance[0] = 0.0f;
+            D_0120D750[i].distance[1] = 3.0f;
+            D_0120D750[i].timer = 0.0f;
+            D_0120D750[i].energy = 0.5f + 0.25f * sinf(3.1415927f * D_0120D8E0 / 180.0);
         }
     }
     chk(D_0120D740);
@@ -38,12 +38,12 @@ Wv *mizTestLakeWaveMain(SubCharacter *scp) {
     dist = sqrtf(px * px + pz * pz);
     i = st = D_0120D740;
     chk(st);
-    while (st != (n = D_0120D750[i].next)) {
-        if (D_0120D750[i].r - D_0120D750[i].w < dist && dist <= D_0120D750[i].r + D_0120D750[i].w) {
-            ang = 3.1415927f * (fabsf(D_0120D750[i].r - dist) / D_0120D750[i].w);
-            a = D_0120D750[i].amp;
-            D_0120D750[i].r = a + a * func_002A4190(ang);
-            D_0120D750[i].w = atan2f(px, pz);
+    while (st != (n = D_0120D750[i].prev)) {
+        if (D_0120D750[i].distance[0] - D_0120D750[i].distance[1] < dist && dist <= D_0120D750[i].distance[0] + D_0120D750[i].distance[1]) {
+            ang = 3.1415927f * (fabsf(D_0120D750[i].distance[0] - dist) / D_0120D750[i].distance[1]);
+            a = D_0120D750[i].energy;
+            D_0120D750[i].distance[0] = a + a * func_002A4190(ang);
+            D_0120D750[i].distance[1] = atan2f(px, pz);
             D_0120D8E0++;
             chk(D_0120D740);
             return &D_0120D750[i];

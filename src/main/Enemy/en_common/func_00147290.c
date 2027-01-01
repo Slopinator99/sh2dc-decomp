@@ -3,55 +3,21 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct {
-    s8 p0[0x20];
-    f32 x20[4];
-    f32 x30[4];
-    s8 p40[0xA0];
-    f32 xE0[4];
-    s8 pF0[0x80];
-    s32 x170;
-} Chara;
-typedef struct {
-    s8 x0;
-    s8 p1[0xF];
-    s32 x10;
-    s8 p14[0xC];
-    Chara *x20;
-    s8 p24[0x1C];
-    f32 x40[4];
-    s8 p50[8];
-    f32 x58;
-    f32 x5C;
-    f32 x60;
-    f32 x64;
-    f32 x68;
-    f32 x6C;
-    f32 x70;
-    f32 x74;
-    f32 x78;
-    f32 x7C;
-    f32 x80;
-    f32 x84;
-    f32 x88;
-    f32 x8C;
-    f32 x90;
-    f32 x94;
-    f32 x98;
-} Enemy;
 
 extern f32 D_0058B300[4];
 void enCheckForbiddenArea(f32 *, f32 *, f32);
-void enSetHitColumn(Enemy *);
-void enSetRotFloor(Enemy *);
-f32 func_001490E0(Enemy *, f32 *, f32 *);
+void enSetHitColumn(EnLOCAL_DATA *);
+void enSetRotFloor(EnLOCAL_DATA *);
+f32 func_001490E0(EnLOCAL_DATA *, f32 *, f32 *);
 f32 shAngleRegulate(f32);
 f32 shGetDT(void);
 void shRotVectorY(f32 *, f32 *, f32);
 
-void enMoveExec(Enemy *o) {
+void enMoveExec(EnLOCAL_DATA *o) {
     VuVec next;
     VuVec d;
     VuVec to;
@@ -77,12 +43,12 @@ void enMoveExec(Enemy *o) {
     f32 diff4;
 
     frames = 30.0f * shGetDT();
-    if (o->x10 & 0x800) {
+    if (o->flag & 0x800) {
         enSetRotFloor(o);
     }
-    radius = o->x74;
+    radius = o->trx;
     {
-        f32 *rot = o->x20->x30;
+        f32 *rot = &o->scp->rot.x;
         f32 turn;
         f32 step;
 
@@ -95,9 +61,9 @@ void enMoveExec(Enemy *o) {
         }
         *rot = shAngleRegulate(radius);
     }
-    radius = o->x78;
+    radius = o->trz;
     {
-        f32 *rot = (f32 *)((s8 *)o->x20->x30 + 8);
+        f32 *rot = (f32 *)((s8 *)&o->scp->rot.x + 8);
         f32 turn;
         f32 step;
 
@@ -110,8 +76,8 @@ void enMoveExec(Enemy *o) {
         }
         *rot = shAngleRegulate(radius);
     }
-    radius = o->x7C;
-    goal1 = o->x80;
+    radius = o->size;
+    goal1 = o->new_size;
     if (goal1 != radius) {
         diff1 = goal1 - radius;
         if (diff1 < -25.0f) {
@@ -121,10 +87,10 @@ void enMoveExec(Enemy *o) {
         } else {
             radius = goal1;
         }
-        o->x7C = radius;
+        o->size = radius;
     }
-    v = o->x84;
-    goal2 = o->x88;
+    v = o->tall;
+    goal2 = o->new_tall;
     if (goal2 != v) {
         diff2 = goal2 - v;
         step2 = 20.0f * frames;
@@ -135,10 +101,10 @@ void enMoveExec(Enemy *o) {
         } else {
             v = goal2;
         }
-        o->x84 = v;
+        o->tall = v;
     }
-    k = o->x8C;
-    goal3 = o->x90;
+    k = o->center_y;
+    goal3 = o->new_center;
     if (goal3 != k) {
         diff3 = goal3 - k;
         step3 = 20.0f * frames;
@@ -149,10 +115,10 @@ void enMoveExec(Enemy *o) {
         } else {
             k = goal3;
         }
-        o->x8C = k;
+        o->center_y = k;
     }
-    len = o->x94;
-    goal4 = o->x98;
+    len = o->eye_y;
+    goal4 = o->new_eye;
     if (goal4 != len) {
         diff4 = goal4 - len;
         step4 = 20.0f * frames;
@@ -163,70 +129,70 @@ void enMoveExec(Enemy *o) {
         } else {
             len = goal4;
         }
-        o->x94 = len;
+        o->eye_y = len;
     }
-    if (!(o->x20->x170 & 2) || o->x0 == 7 || o->x0 == 0xC || o->x0 == 5) {
-        if (o->x0 != 7 && o->x0 != 0xA && o->x0 != 0xF) {
-            vuCopy(o->x20->xE0, o->x20->x20);
+    if (!(o->scp->battle.status & 2) || o->kind == 7 || o->kind == 0xC || o->kind == 5) {
+        if (o->kind != 7 && o->kind != 0xA && o->kind != 0xF) {
+            vuCopy(&o->scp->b_pos.x, &o->scp->pos.x);
         }
-        vuScale(next, o->x40, shGetDT());
-        if (o->x64 != o->x6C || o->x68 != o->x70) {
+        vuScale(next, o->vec, shGetDT());
+        if (o->tx != o->tx2 || o->tz != o->tz2) {
             *(u128 *)d = 0;
-            d[0] = o->x6C - o->x64;
-            d[2] = o->x70 - o->x68;
-            o->x6C = o->x64;
-            o->x70 = o->x68;
-            shRotVectorY(d, d, o->x20->x30[1]);
+            d[0] = o->tx2 - o->tx;
+            d[2] = o->tz2 - o->tz;
+            o->tx2 = o->tx;
+            o->tz2 = o->tz;
+            shRotVectorY(d, d, o->scp->rot.y);
             vuAddXYZ(next, next, d);
         }
-        if (o->x60) {
+        if (o->hb_s) {
             *(u128 *)d = 0;
-            d[0] = o->x58;
-            d[2] = o->x5C;
-            k = o->x60 *= 0.5f;
+            d[0] = o->hb_x;
+            d[2] = o->hb_z;
+            k = o->hb_s *= 0.5f;
             vuScale(d, d, k);
             vuAddXYZ(next, next, d);
-            if (o->x60 < 1.0f) {
-                o->x60 = 0.0f;
+            if (o->hb_s < 1.0f) {
+                o->hb_s = 0.0f;
             }
         }
-        vuAddXYZ(next, o->x20->x20, next);
-        enCheckForbiddenArea(o->x20->x20, next, radius);
-        vuSub(d, next, o->x20->x20);
+        vuAddXYZ(next, &o->scp->pos.x, next);
+        enCheckForbiddenArea(&o->scp->pos.x, next, radius);
+        vuSub(d, next, &o->scp->pos.x);
         len = vuLength(d);
         if (len) {
 #ifndef VERSION_2001
-            if (!(o->x10 & 0x18) && o->x0 != 8) {
+            if (!(o->flag & 0x18) && o->kind != 8) {
                 vuScale(d, d, (len + 2.0f * radius) / len);
-                vuAdd(to, o->x20->x20, d);
-                vuSub(from, o->x20->x20, d);
+                vuAdd(to, &o->scp->pos.x, d);
+                vuSub(from, &o->scp->pos.x, d);
                 to[1] -= 50.0f;
                 from[1] -= 50.0f;
                 k = func_001490E0(o, to, from);
                 if (k > 0.0f && k <= len + 3.0f * radius) {
-                    vuCopy(from, o->x20->x20);
+                    vuCopy(from, &o->scp->pos.x);
                     from[1] -= 50.0f;
                     vuCopy(hit, D_0058B300);
                     if (func_001490E0(o, from, to) < 0.0f) {
                         k = 0.5f * (radius / (len + radius));
                         vuScale(d, d, k);
                         vuSub(d, hit, d);
-                        o->x20->x20[0] = d[0];
-                        o->x20->x20[1] = next[1];
-                        o->x20->x20[2] = d[2];
+                        o->scp->pos.x = d[0];
+                        o->scp->pos.y = next[1];
+                        o->scp->pos.z = d[2];
                     }
                 } else {
-                    vuCopyPoint(o->x20->x20, next);
+                    vuCopyPoint(&o->scp->pos.x, next);
                 }
 #else
-            if (!(o->x10 & 0x18)) {
+            if (!(o->flag & 0x18)) {
 #ifdef VERSION_PAL
                 vuScale(d, d, (len + 2.0f * radius) / len);
 #else
                 vuScale(d, d, (len + radius) / len);
 #endif
-                vuAdd(to, o->x20->x20, d);
-                vuSub(from, o->x20->x20, d);
+                vuAdd(to, &o->scp->pos.x, d);
+                vuSub(from, &o->scp->pos.x, d);
                 k = func_001490E0(o, to, from);
 #ifdef VERSION_PAL
                 if (k > 0.0f && k <= len + 3.0f * radius) {
@@ -236,18 +202,18 @@ void enMoveExec(Enemy *o) {
                     k = 0.5f * (radius / (len + radius));
                     vuScale(d, d, k);
                     vuSub(d, D_0058B300, d);
-                    o->x20->x20[0] = d[0];
-                    o->x20->x20[1] = next[1];
-                    o->x20->x20[2] = d[2];
+                    o->scp->pos.x = d[0];
+                    o->scp->pos.y = next[1];
+                    o->scp->pos.z = d[2];
                 } else {
-                    vuCopyPoint(o->x20->x20, next);
+                    vuCopyPoint(&o->scp->pos.x, next);
                 }
 #endif
             } else {
-                vuCopyPoint(o->x20->x20, next);
+                vuCopyPoint(&o->scp->pos.x, next);
             }
         }
-        *(u128 *)o->x40 = 0;
+        *(u128 *)o->vec = 0;
         enSetHitColumn(o);
     }
 }

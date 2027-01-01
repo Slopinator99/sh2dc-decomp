@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "sh2_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -11,14 +12,6 @@ extern volatile s32 D_3FF780;
 
 typedef union { f32 f; s32 i; } FI;
 typedef struct { u16 start, end; } Span;
-typedef struct {
-    s32 a, b, c;
-    u8 pad[0x2C - 0xC];
-    u8 b2C, b2D, b2E;
-    u8 pad2[0x42 - 0x2F];
-    s16 s42;
-    u8 pad44[4];
-} Msg;
 extern volatile FI D_1137700;
 extern volatile s32 D_1144FB8;
 extern f32 D_1144FB0, D_1144FA8;
@@ -39,8 +32,8 @@ s32 DramaDemoMain();
 s32 func_1D1100(s32, u64);
 void EvSubPictureStart();
 void func_1B69D0();
-void shQzero(Msg *, s32);
-void PictureDraw(Msg *);
+void shQzero(PicDraw_Data *, s32);
+void PictureDraw(PicDraw_Data *);
 f32 shGetDT(void);
 void fontClear();
 void fontMessageNum();
@@ -62,7 +55,7 @@ void func_19AFA0();
 s32 func_01F25B60(void) {
     s32 st;
     s32 r;
-    Msg m;
+    PicDraw_Data m;
 
     st = D_1137720;
     switch (st) {
@@ -98,10 +91,10 @@ s32 func_01F25B60(void) {
     case 0xA:
         EvSubPictureStart();
         shQzero(&m, 0x44);
-        m.b2C = 0;
-        m.b2D = 0;
-        m.b2E = 0;
-        m.s42 |= 0x10;
+        m.r = 0;
+        m.g = 0;
+        m.b = 0;
+        m.status |= 0x10;
         PictureDraw(&m);
         func_1B69D0();
         D_1137700.f = D_1137700.f + 30.0f * shGetDT();
@@ -171,10 +164,10 @@ cvt.w.s f, f; mfc1 t, f }
     case 0x1F:
         EvSubPictureStart();
         shQzero(&m, 0x44);
-        m.b2C = 0;
-        m.b2D = 0;
-        m.b2E = 0;
-        m.s42 |= 0x10;
+        m.r = 0;
+        m.g = 0;
+        m.b = 0;
+        m.status |= 0x10;
         PictureDraw(&m);
         func_1B69D0();
         func_26EBD0(16.5f * shGetDT());

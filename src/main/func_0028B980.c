@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 BlockNumber(void *, s32, f32, f32);
-extern s8 *D_003FF780;
+extern SubCharacter *D_003FF780;
 extern u32 D_011377C4;
 extern u32 D_01137800;
 
@@ -15,7 +15,7 @@ s32 func_0028B980(void) {
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
     var_s0 = 0;
 #endif
-    BlockNumber(sp20, 0, M2C_FIELD(D_003FF780, f32 *, 0x20), M2C_FIELD(D_003FF780, f32 *, 0x28));
+    BlockNumber(sp20, 0, D_003FF780->pos.x, D_003FF780->pos.z);
     switch (sp20[0]) {
     case 41:
 #if defined(VERSION_2001) && !defined(VERSION_PAL)

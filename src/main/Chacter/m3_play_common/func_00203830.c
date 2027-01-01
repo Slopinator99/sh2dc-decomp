@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 player_flg_on();
 extern s32 D_003FF800;
 extern s32 D_003FFC94;
 extern s32 D_003FFC98;
 
-void upper_stand(s8 *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0xAC) < 0.1f) {
+void upper_stand(SubCharacter *arg0) {
+    if (arg0->spd < 0.1f) {
         player_flg_on(&D_003FF800, 0x10);
     }
     if (D_003FFC94 > D_003FFC98 / 3) {

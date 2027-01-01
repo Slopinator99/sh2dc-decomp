@@ -2,15 +2,15 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 f32 func_002BDB88(void *, void *, void *);
 
 extern s32 D_0036FC50;
 
-typedef struct { s8 p0[0x60]; s8 x60[0x40]; s8 *xA0; } Arg0;
 typedef struct { s8 *x0; s8 p4[0xC]; s8 x10[0x30]; f32 x40; f32 x44; f32 x48; f32 x4C; } S2;
 typedef struct { f32 x0; f32 x4; f32 x8; } Arg2;
-void shGetEnemyEDBAttackPos(Arg0 *arg0, Arg2 *arg1, Arg2 *arg2, s32 arg3) {
+void shGetEnemyEDBAttackPos(SubCharacter *arg0, Arg2 *arg1, Arg2 *arg2, s32 arg3) {
     VuVec sp40;
     VuVec sp50;
     VuVec sp60;
@@ -24,8 +24,8 @@ void shGetEnemyEDBAttackPos(Arg0 *arg0, Arg2 *arg1, Arg2 *arg2, s32 arg3) {
     s32 n;
 
     vuInit(spF0, &D_0036FC50);
-    mtxCopy(sp70, (s8 *)arg0->x60);
-    var_s0 = (void *)(arg0->xA0);
+    mtxCopy(sp70, (s8 *)(s8 *)&arg0->mat);
+    var_s0 = (void *)((s8 *)arg0->sk_top);
     temp_a0 = arg3 & 0xFFFF;
     switch (temp_a0) {
     case V2001(0x3A, 0x34):

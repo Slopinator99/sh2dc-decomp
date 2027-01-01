@@ -1,18 +1,7 @@
 /* CFLAGS: -O2,p */
-typedef struct {
-    float *src;          /* 0x00 */
-    float *dst;          /* 0x04 */
-    int mode;            /* 0x08 */
-    unsigned int num;    /* 0x0C */
-    int sx;              /* 0x10 */
-    int sy;              /* 0x14 */
-    int bx;              /* 0x18 */
-    int by;              /* 0x1C */
-    int ix;              /* 0x20 */
-    int iy;              /* 0x24 */
-} GridLink;
 
-int WaveArea_GridLink_Y_Value_Calculator(GridLink *g) {
+#include "sh2_types.h"
+int WaveArea_GridLink_Y_Value_Calculator(WaveArea_GridLink_Infomeation *g) {
     unsigned int i;
     int a;
     int b;
@@ -20,18 +9,18 @@ int WaveArea_GridLink_Y_Value_Calculator(GridLink *g) {
     int dy = 1;
     float v;
 
-    switch (g->mode) {
+    switch (g->Vertical_Horizontal_Flag) {
     case 0:
-        dx = g->sx;
-        dy = g->sy;
+        dx = g->X_Index_Max[0];
+        dy = g->X_Index_Max[1];
         break;
     case 1:
         break;
     }
-    a = g->bx + g->sx * g->ix;
-    b = g->by + g->sy * g->iy;
-    for (i = 0; i < g->num; i++, a += dx, b += dy) {
-        g->src[a] = g->dst[b] = g->src[a] + g->dst[b];
+    a = g->X_Index_Start[0] + g->X_Index_Max[0] * g->Z_Index_Start[0];
+    b = g->X_Index_Start[1] + g->X_Index_Max[1] * g->Z_Index_Start[1];
+    for (i = 0; i < g->Length; i++, a += dx, b += dy) {
+        g->pGrid_Y_Value_Link[0][a] = g->pGrid_Y_Value_Link[1][b] = g->pGrid_Y_Value_Link[0][a] + g->pGrid_Y_Value_Link[1][b];
     }
     return 1;
 }

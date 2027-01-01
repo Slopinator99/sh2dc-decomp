@@ -1,14 +1,8 @@
 /* enCheckDeath (src/Enemy/en_common.c, beta debug symbols, exact) */
-typedef struct P {
-    char pad[0x164];
-    float f164;
-} P;
 
-typedef struct S {
-    char pad[0x20];
-    P *p20;
-} S;
 
-int enCheckDeath(S *a0) {
-    return a0->p20->f164 <= 0.0f;
+#include "enemy_work.h"
+#include "sub_character.h"
+int enCheckDeath(EnLOCAL_DATA *a0) {
+    return a0->scp->battle.hp <= 0.0f;
 }

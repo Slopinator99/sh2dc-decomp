@@ -1,27 +1,29 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "Effect2/hh_class_glass_piece_00.h"
+#include "sh2_types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 rand();
 
-s32 func_0024A140(s8 *arg0, s8 *arg1) {
+s32 func_0024A140(HH_Object_GlassPiece_00 *arg0, ImpactQueue_Element *arg1) {
     f32 temp_f0;
     f32 temp_f20;
 
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x20) = M2C_FIELD(arg1, f32 *, 0x20);
-    M2C_FIELD(arg0, f32 *, 0x24) = M2C_FIELD(arg1, f32 *, 0x24);
-    M2C_FIELD(arg0, f32 *, 0x28) = M2C_FIELD(arg1, f32 *, 0x28);
+    arg0->x18[1] = 0;
+    arg0->Verocity_0[0] = arg1->Option.Vector[2][0];
+    arg0->Verocity_0[1] = arg1->Option.Vector[2][1];
+    arg0->Verocity_0[2] = arg1->Option.Vector[3][0];
     M2C_FIELD(arg0, s32 *, 0x2C) = 0x45192000;
-    if (M2C_FIELD(arg1, s32 *, 0x38) == 0) {
+    if (arg1->Option.Int_Value[0] == 0) {
         temp_f20 = (0.017453292f * (rand() % 360)) - 3.1415927f;
         temp_f0 = (0.017453292f * (rand() % 360)) - 3.1415927f;
         temp_f20 *= 15.0f;
         temp_f0 *= 15.0f;
-        M2C_FIELD(arg0, f32 *, 0x30) = temp_f20;
-        M2C_FIELD(arg0, f32 *, 0x34) = temp_f0;
+        arg0->Rotate[0] = temp_f20;
+        arg0->Rotate[1] = temp_f0;
         M2C_FIELD(arg0, s32 *, 0x14) = rand() & 1;
-        M2C_FIELD(arg0, u32 *, 0x18) = (u32)rand() % 9;
+        arg0->x18[0] = (u32)rand() % 9;
     }
     return 0;
 }

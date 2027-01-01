@@ -1,18 +1,12 @@
 /* enCheckPlayerSound (src/Enemy/en_common.c, beta debug symbols, exact) */
-typedef struct P {
-    char pad[0x160];
-    int w160;
-} P;
 
-typedef struct S {
-    char pad[0x20];
-    P *p20;
-} S;
 
-void shBattleListenHumanSound(P *, int);
+#include "enemy_work.h"
+#include "sub_character.h"
+void shBattleListenHumanSound(SubCharacter *, int);
 
-void enCheckPlayerSound(S *a0) {
-    P *p = a0->p20;
+void enCheckPlayerSound(EnLOCAL_DATA *a0) {
+    SubCharacter *p = a0->scp;
 
-    shBattleListenHumanSound(p, p->w160);
+    shBattleListenHumanSound(p, (int)p->battle.target);
 }

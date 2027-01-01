@@ -29,7 +29,7 @@ void enREDInitData(EnLOCAL_DATA *dp) {
         ep = 0.3f * end[mode];
         {
             s16 tim[5] = { 20, 90, 180, 300, 600 };
-            *(s32 *)((s8 *)dp + 0xC4) = enCalcTimer(tim[enGetMode()] * 60);
+            dp->u.red.boss_timer = enCalcTimer(tim[enGetMode()] * 60);
         }
         break;
     case 12:
@@ -51,7 +51,7 @@ void enREDInitData(EnLOCAL_DATA *dp) {
         hp = 1000000.0f;
         ep = end[mode];
         enFlagSetMoved(dp);
-        *(s32 *)((s8 *)dp + 0xC0) = 2;
+        dp->u.red.attack_count = 2;
         break;
     }
     dp->kind2 = 1;

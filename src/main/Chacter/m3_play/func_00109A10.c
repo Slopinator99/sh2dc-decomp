@@ -2,14 +2,14 @@
 /* DATA: 0x2D1C90 */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x10]; s16 kind; } P;
 extern s32 D_003FF8B4; extern u8 D_01236254;
-void SCLightOnNowSwitch(P *, s32); s32 sh2gfw_Get_NightOrDay(void); s32 func_001B3B40(void); void shBattleSetLookArea(P *, f32, f32); void shBattleSetFeelArea(P *, f32, f32);
+void SCLightOnNowSwitch(SubCharacter *, s32); s32 sh2gfw_Get_NightOrDay(void); s32 func_001B3B40(void); void shBattleSetLookArea(SubCharacter *, f32, f32); void shBattleSetFeelArea(SubCharacter *, f32, f32);
 #define ROWS V2001(4, 3)
 #define ROW(...) __VA_ARGS__
-void PlayerSetSearchArea(P *p) {
+void PlayerSetSearchArea(SubCharacter *p) {
     s32 env;
     f32 lf[ROWS][5] = {
         { 7.0f, 7.0f, 6.0f, 4.5f, 4.0f }, { 5.0f, 5.0f, 3.8f, 3.0f, 2.8f }, { 3.0f, 3.0f, 1.8f, 1.5f, 1.3f }, V2001(ROW({ 6.0f, 6.0f, 5.0f, 4.0f, 3.0f }), ) };

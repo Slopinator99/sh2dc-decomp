@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sub_character.h"
 
 #define NULL ((void *)0)
 
@@ -24,15 +25,15 @@ extern volatile s32 D_3FF780;
     shCharacterStayObjectNthPartsSet(o, id, pos, rot);
 
 void func_01F26200(void) {
-    s8 *o;
+    SubCharacter *o;
     f32 pos[4];
     f32 rot[4];
     f32 *py;
-    s8 *pl;
+    SubCharacter *pl;
     f32 *py1;
     f32 tt;
 
-    o = shCharacterGetSubCharacter(0x517, 0);
+    o = (SubCharacter *)shCharacterGetSubCharacter(0x517, 0);
     if (o == NULL) {
         return;
     }
@@ -50,14 +51,14 @@ void func_01F26200(void) {
         BONE(0x3E, EMR_T2)
         BONE(0x3F, EMR_T2)
     }
-    pl = (s8 *)D_3FF780;
-    py = (f32 *)(pl + 0x24);
+    pl = (SubCharacter *)D_3FF780;
+    py = (f32 *)((s8 *)pl + 0x24);
     if (*py < -11200.0f) {
         EMR_FLAGS |= 0x800000;
     }
     if (*py < -16000.0f) {
-        if (*(f32 *)(pl + 0x20) < 61400.0f || !(*(f32 *)(pl + 0x20) <= 62700.0f) ||
-            !(*(f32 *)(pl + 0x28) <= 56250.0f) || *(f32 *)(pl + 0x28) < 55000.0f) {
+        if (pl->pos.x < 61400.0f || !(pl->pos.x <= 62700.0f) ||
+            !(pl->pos.z <= 56250.0f) || pl->pos.z < 55000.0f) {
             EMR_FLAGS |= 0x1000000;
         }
     }

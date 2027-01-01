@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 /* shCharacterEnemyARMAnimeSetP (src/Chacter/m3_arm.c, beta debug symbols, exact) */
 #include "sub_character.h"
-typedef struct { int v[3]; } Ent12;
+#include "sh2_types.h"
 short shCharacterGetModelID(SubCharacter *);
 int shCharacterGetAnimeAdrForPlay(SubCharacter *);
-void shCharacterAnimeSet(SubCharacter *, int, signed char, Ent12 *, int);
-extern Ent12 arm_anim[];
+void shCharacterAnimeSet(SubCharacter *, int, signed char, _AnimeInfo *, int);
+extern _AnimeInfo arm_anim[];
 
 int shCharacterEnemyARMAnimeSetP(SubCharacter *arg0, int arg1, int arg2) {
-    Ent12 *e;
+    _AnimeInfo *e;
 
     if (shCharacterGetModelID(arg0) == 0x20A) {
         e = &arm_anim[arg1 - 0x1482];

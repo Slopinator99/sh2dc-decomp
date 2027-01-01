@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Flame_02 (src/Effect2/hh_class_flame_02.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef struct {
     float v[4];
@@ -16,19 +17,13 @@ typedef struct {
     char pad11[3];
     f32 Timer;          /* 0x14 */
 } Object;
-typedef struct {
-    char pad0[0x10];
-    Vec4 pos;           /* 0x10 */
-    char pad20[0x10];
-    f32 Life;           /* 0x30 */
-} HH_Flame_Arg;
 
-void func_0027C210(Object *p, HH_Flame_Arg *a);
+void func_0027C210(Object *p, ImpactQueue_Element *a);
 void func_0025B150(Mat4 *m);
 int HH_ClassWrapper_Point_Clip_Judge(Mat4 *m, Vec4 *v, int n);
-void func_0027C7B0(Object *p, HH_Flame_Arg *a);
+void func_0027C7B0(Object *p, ImpactQueue_Element *a);
 
-unsigned int HH_Class_Flame_02(void *pBlock, HH_Flame_Arg *a) {
+unsigned int HH_Class_Flame_02(void *pBlock, ImpactQueue_Element *a) {
     unsigned int result = 1;
     Object *pThis = pBlock;
     Mat4 m;
@@ -36,14 +31,14 @@ unsigned int HH_Class_Flame_02(void *pBlock, HH_Flame_Arg *a) {
     switch (pThis->Step) {
     case 0:
         func_0027C210(pThis, a);
-        if (a->Life == 0.0f) {
+        if (a->Option.Float_Value[0] == 0.0f) {
             pThis->Step = 2;
         } else {
             pThis->Step = 1;
         }
         break;
     case 1:
-        if (pThis->Timer > a->Life) {
+        if (pThis->Timer > a->Option.Float_Value[0]) {
             pThis->Step = 3;
         }
     case 2:

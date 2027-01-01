@@ -3,20 +3,20 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sh2_types.h"
 
 f32 shAtanV(void *);
 f32 shSinCosV(void *, f32);
 f32 shGetDT(void);
 extern unsigned short D_010F6DD8;
 typedef struct { s8 p0[0x4]; f32 x4; } Arg0;
-typedef struct { s8 p0[0x60]; s8 x60[0x4]; f32 x64; } Arg2;
-void vcMakeBasicCamTgtMvVec(Arg0 *arg0, Arg0 *arg1, Arg2 *arg2, f32 fparg0) {
+void vcMakeBasicCamTgtMvVec(Arg0 *arg0, Arg0 *arg1, _VC_WORK *arg2, f32 fparg0) {
     VuVec sp50;
     VuVec sp60;
     f32 temp_f0;
     f32 temp_f20;
 
-    vuSubXYZ(sp50, arg1, (s8 *)arg2->x60);
+    vuSubXYZ(sp50, arg1, (s8 *)(s8 *)&arg2->cam_tgt_pos);
     temp_f20 = vuLengthXZ(sp50);
     temp_f0 = shAtanV(sp50);
     if (temp_f20 < fparg0) {
@@ -29,5 +29,5 @@ void vcMakeBasicCamTgtMvVec(Arg0 *arg0, Arg0 *arg1, Arg2 *arg2, f32 fparg0) {
         arg0->x4 = 0.0f;
         return;
     }
-    arg0->x4 = arg1->x4 - arg2->x64;
+    arg0->x4 = arg1->x4 - arg2->cam_tgt_pos[1];
 }

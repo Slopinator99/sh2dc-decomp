@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* MakeNormalPacket (src/Chacter_Draw/model3_vu1_n.c, beta debug symbols, align) */
 #include "types.h"
+#include "sh2_types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 extern s32 D_00453808;
@@ -11,7 +12,7 @@ extern s8 *D_002D2940;
 s32 *func_002BCD78(void *, s32);
 s8 *func_002A69D8(s32);
 void func_002A6E00(void *, u64, s32);
-void MakeNormalPacket(u8 *m, void *pk) {
+void MakeNormalPacket(Part *m, void *pk) {
     s32 n;
     u16 *ix;
     u64 *tex;
@@ -24,11 +25,11 @@ void MakeNormalPacket(u8 *m, void *pk) {
     s8 *b;
     s32 *v;
 
-    n = M2C_FIELD(m, s32 *, 0x34);
-    ix = (u16 *)(m + M2C_FIELD(m, s32 *, 0x38));
+    n = m->n_textures;
+    ix = (u16 *)((u8 *)m + m->text_pos_indices_offset);
     tex = (u64 *)(D_0046FE80 + 0xE0A0);
-    src = (u64 *)(m + M2C_FIELD(m, s32 *, 0x3C));
-    r = (u8)(m[0x44] == 0 ? 0x16 : 0x18);
+    src = (u64 *)((u8 *)m + m->texture_params_offset);
+    r = (u8)(((u8 *)m)[0x44] == 0 ? 0x16 : 0x18);
     d = func_002A69D8(8);
     i = 0;
     while (i < n) {

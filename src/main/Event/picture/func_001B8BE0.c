@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 /* PictureLoadImage (src/Event/picture.c, beta debug symbols, gap) */
 #include "types.h"
+#include "sh2_types.h"
 
 void spkOpenDGiftag(u64, s32, s32, s32);
 void spkCloseGiftag(u64);
@@ -10,7 +11,7 @@ void spkEndEnvLoadImage(void);
 s32 sh2gfw_Get_BaseTBP0for2D(void);
 extern u64 *D_0064D810;
 
-void PictureLoadImage(u8 *data, s32 y, s32 tbp, s32 cbp) {
+void PictureLoadImage(sh2gfw_AREA_HEAD *data, s32 y, s32 tbp, s32 cbp) {
     u8 *tex;
     u8 *clut;
     s32 w;
@@ -21,8 +22,8 @@ void PictureLoadImage(u8 *data, s32 y, s32 tbp, s32 cbp) {
     u64 *p;
     u64 v;
 
-    tex = data + *(s32 *)(data + 4);
-    clut = data + *(s32 *)(data + 8);
+    tex = (u8 *)data + data->toGlobalTexHead;
+    clut = (u8 *)data + data->toGlobalClutsHead;
     w = *(u16 *)(tex + 8) >> tex[0x1A];
     rem = *(u32 *)(tex + 0x10) >> 2;
     if (tbp == -1) {

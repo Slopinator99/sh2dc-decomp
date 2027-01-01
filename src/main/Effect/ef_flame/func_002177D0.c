@@ -1,20 +1,17 @@
 /* CFLAGS: -O2,p */
 /* SetFlameTexKind (src/Effect/ef_flame.c, beta debug symbols, exact) */
-typedef struct {
-    char pad0[0x40];
-    float kind; /* 0x40 */
-} FlameTex;
+#include "Effect/ef_flame.h"
 int shRandI(void);
 
-void SetFlameTexKind(unsigned char type, FlameTex *f) {
+void SetFlameTexKind(unsigned char type, EFCTFlamePlane *f) {
     int r;
 
     if (type == 0 || type == 1) {
         do {
             r = shRandI() % 5;
         } while (r == 1);
-        f->kind = r + 2;
+        f->s_index = r + 2;
     } else {
-        f->kind = shRandI() % 4 + 4;
+        f->s_index = shRandI() % 4 + 4;
     }
 }

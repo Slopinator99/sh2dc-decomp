@@ -1,15 +1,16 @@
 /* enGetPlayerDistance (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "types.h"
+#include "enemy_work.h"
 
 f32 *func_00145A10(s8 *);
 
-f32 enGetPlayerDistance(s8 *arg0) {
+f32 enGetPlayerDistance(EnLOCAL_DATA *arg0) {
     register f32 *a;
     register f32 *b;
     register f32 r;
 
-    b = (f32 *)(*(s8 **)(arg0 + 0x20) + 0x20);
-    a = func_00145A10(arg0);
+    b = (f32 *)((s8 *)arg0->scp + 0x20);
+    a = func_00145A10((s8 *)arg0);
     asm {
         lwc1 r, 0(a)
         lwc1 f8, 0(b)

@@ -1,17 +1,18 @@
+#include "sub_character.h"
 typedef void (*F)(void *, int, int, int);
-void shGetEnemyIKEAttackPos(void *, int, int, int);
-void shGetEnemyMKNAttackPos(void *, int, int, int);
-void shGetEnemyPAPAttackPos(void *, int, int, int);
-void shGetEnemyREDAttackPos(void *, int, int, int);
-void shGetEnemySCUAttackPos(void *, int, int, int);
-void shGetEnemyEDBAttackPos(void *, int, int, int);
-void shGetEnemyNSEAttackPos(void *, int, int, int);
-void shGetEnemyTYUAttackPos(void *, int, int, int);
-void shGetEnemyBOSAttackPos(void *, int, int, int);
-void shGetEnemyONIAttackPos(void *, int, int, int);
-void shGetEnemyARMAttackPos(void *, int, int, int);
-void shGetEnemyAttackStartPos(char *a0, int a1, int a2, int a3) {
-    switch (*(short *)(a0 + 0x10)) {
+void shGetEnemyIKEAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyMKNAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyPAPAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyREDAttackPos(SubCharacter *, int, int, int);
+void shGetEnemySCUAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyEDBAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyNSEAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyTYUAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyBOSAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyONIAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyARMAttackPos(SubCharacter *, int, int, int);
+void shGetEnemyAttackStartPos(SubCharacter *a0, int a1, int a2, int a3) {
+    switch (a0->kind) {
     case 0x200:
         shGetEnemySCUAttackPos(a0, a2, a3, a1);
         break;

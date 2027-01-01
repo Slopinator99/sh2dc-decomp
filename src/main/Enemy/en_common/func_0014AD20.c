@@ -2,25 +2,19 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "enemy_work.h"
 
 #define NULL ((void *)0)
 
-typedef struct {
-    f32 pos[4];
-    s32 a0;
-    s32 a1;
-    s32 id;
-    f32 f;
-} Comm;
-extern Comm D_0058B110[8];
+extern EnCOMMUNICATION D_0058B110[8];
 extern s32 D_0058B2D0;
 
-Comm *enCommunicateTribe(s32 arg0, register f32 *pos) {
+EnCOMMUNICATION *enCommunicateTribe(s32 arg0, register f32 *pos) {
     s32 i;
-    register Comm *c;
+    register EnCOMMUNICATION *c;
     f32 bd;
     register f32 d;
-    Comm *best;
+    EnCOMMUNICATION *best;
 
     best = NULL;
     c = D_0058B110;
@@ -29,7 +23,7 @@ Comm *enCommunicateTribe(s32 arg0, register f32 *pos) {
     }
     bd = 3.4028235e38f;
     for (i = 0; i < 8; i++, c++) {
-        if (c->a0 == arg0) {
+        if (c->kind == arg0) {
             asm {
                 lwc1 d, 0(pos)
                 lwc1 f8, 0(c)
@@ -48,7 +42,7 @@ Comm *enCommunicateTribe(s32 arg0, register f32 *pos) {
 nop
 #endif
             }
-            if ((d < c->f) && (d < bd)) {
+            if ((d < c->dist) && (d < bd)) {
                 bd = d;
                 best = c;
             }

@@ -1,11 +1,11 @@
 #include "types.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 s32 GetPlayerPartsWorldMatrix();
 s32 func_0024CA30();
-extern s8 *D_003FF780;
+extern SubCharacter *D_003FF780;
 
 void shJamesEffectFoot(s32 arg0) {
     sceVu0FMATRIX m0;
@@ -22,5 +22,5 @@ void shJamesEffectFoot(s32 arg0) {
     }
     GetPlayerPartsWorldMatrix(m0, var_a1);
     GetPlayerPartsWorldMatrix(m1, var_s0);
-    func_0024CA30(m0[3], m1[3], arg0, M2C_FIELD(D_003FF780, s16 *, 0x12));
+    func_0024CA30(m0[3], m1[3], arg0, D_003FF780->id);
 }

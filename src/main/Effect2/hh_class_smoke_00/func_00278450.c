@@ -1,6 +1,9 @@
 /* CFLAGS: -O2,p */
 /* Object_Draw (src/Effect2/hh_class_smoke_00.c, beta debug symbols, exact) */
 #include "types.h"
+#include "Effect2/hh_class_smoke_00.h"
+#include "sh2_types.h"
+#include "Chacter_Draw/clani.h"
 
 typedef int u128 __attribute__((mode(TI)));
 
@@ -43,12 +46,12 @@ void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void);
 void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(void *, void *, void *, void *, void *, s32);
 void func_002BCCD0(_anon0 *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
-void func_002782F0(Particle *p, ParticleCfg *c, void *o);
+void func_002782F0(HH_Object_Smoke_00_Particle *p, Smoke_Initialize_Parameter *c, void *o);
 extern ParticleCfg D_003A6170[];
 extern f32 D_003A5C20[];
 extern u128 *D_003A6120[];
 
-u32 func_00278450(HH_Object_Smoke *pThis, u8 *pElement) {
+u32 func_00278450(HH_Object_Smoke *pThis, ImpactQueue_Element *pElement) {
     _anon0 *pPk;
     f32 *pVertex;
     u128 *pStq;
@@ -65,7 +68,7 @@ u32 func_00278450(HH_Object_Smoke *pThis, u8 *pElement) {
     f32 offset[4];
     f32 stq_dummy[4];
 
-    pCfg = &D_003A6170[*(u32 *)(pElement + 0x38)];
+    pCfg = &D_003A6170[pElement->Option.Int_Value[0]];
     pPk = HH_Vif1Packet_Current_Get();
     pVertex = D_003A5C20;
     HH_ClassWrapper_WorldScreenMatrix_Get(lsm);
@@ -73,12 +76,12 @@ u32 func_00278450(HH_Object_Smoke *pThis, u8 *pElement) {
     HH_Vif1PacketBuffer_GifTag_Open();
     for (i = 0; i < pCfg->Count; i++) {
         p = &pThis->Particles[i];
-        func_002782F0(p, pCfg, offset);
+        func_002782F0((HH_Object_Smoke_00_Particle *)p, (Smoke_Initialize_Parameter *)pCfg, offset);
         HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(lwm);
         func_002BDDF0(lwm[0], lwm[0], p->Scale);
         func_002BDDF0(lwm[1], lwm[1], p->Scale);
         func_002BDDF0(lwm[2], lwm[2], p->Scale);
-        func_002BDE08(lwm, lwm, pElement + 0x10);
+        func_002BDE08(lwm, lwm, (u8 *)pElement + 0x10);
         func_002BDE08(lwm, lwm, (u8 *)p);
         func_002BDE08(lwm, lwm, (u8 *)offset);
         func_002BDBB8(lsm_p, lsm, lwm);

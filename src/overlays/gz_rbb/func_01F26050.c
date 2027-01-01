@@ -1,20 +1,20 @@
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 void *shCharacterGetSubCharacter(s32, s32);
 s32 RoomNameJms();
 
 void func_01F26050(void) {
-            void *temp_v0;
+            SubCharacter *temp_v0;
 
     if (RoomNameJms() == 0xB8) {
         if (!((*(volatile u32 *)0x011377E8 >> 0x1F) & 1)) {
             temp_v0 = shCharacterGetSubCharacter(0x200, 0xE5);
             if (temp_v0 != NULL) {
-                M2C_FIELD(temp_v0, s32 *, 4) = M2C_FIELD(temp_v0, s32 *, 4) & ~0x10;
-                M2C_FIELD(temp_v0, s32 *, 0x170) = M2C_FIELD(temp_v0, s32 *, 0x170) & ~0x400;
+                temp_v0->status = temp_v0->status & ~0x10;
+                temp_v0->battle.status = temp_v0->battle.status & ~0x400;
             }
             *(volatile u32 *)0x01F26B88 = 0x437A0000;
         } else {

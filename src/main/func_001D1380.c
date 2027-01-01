@@ -1,31 +1,6 @@
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct shGameKeyAssign shGameKeyAssign;
-struct shGameKeyAssign
-{
-	unsigned short type;
-	unsigned char DIR_AX;
-	unsigned char DIR_AY;
-	unsigned char DIR_BX;
-	unsigned char DIR_BY;
-	unsigned char DIR_CX;
-	unsigned char DIR_CY;
-	unsigned short DRINK;
-	unsigned short RADIO;
-	unsigned short LIGHT;
-	unsigned short ITEM;
-	unsigned short MAP;
-	unsigned short DECIDE;
-	unsigned short CANCEL;
-	unsigned short SKIP;
-	unsigned short PAUSE;
-	unsigned short ACTION;
-	unsigned short DASH;
-	unsigned short LSLIDE;
-	unsigned short RSLIDE;
-	unsigned short READY;
-	unsigned short VIEW;
-};
 void shGameKeyGetAssign();
 void shGameKeySetAssign();
 u16 func_001D11C0();

@@ -2,8 +2,8 @@
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
@@ -46,7 +46,7 @@ void enFlagResetCritical();
 void enSetTimer();
 int shRandI();
 void func_00213A60();
-float enONIGetAttackSpeed(EnLOCAL_DATA* dp);
+float enONIGetAttackSpeed(EnLOCAL_DATA *dp);
 s32 func_00213170();
 
 void enONICtrlAttack3(EnLOCAL_DATA *dp) {
@@ -76,7 +76,7 @@ block_4:
         case 1:
             if (dp->anim_n == -1) {
                 func_00213A60(dp, 4);
-                M2C_FIELD(dp, s16 *, 0xC4) = ((shRandI() >> 0xC) & 3) + 2;
+                dp->u.oni.timer2 = ((shRandI() >> 0xC) & 3) + 2;
                 dp->slv += 1;
             }
             break;
@@ -86,7 +86,7 @@ block_4:
             }
             enAttackCheck(dp, V2001(0x38, 0x32));
             temp_v1_2 = dp->anim_loop;
-            if ((temp_v1_2 >= M2C_FIELD(dp, s16 *, 0xC4)) || !(dp->flag & 4) || (!(*(f32 *)(int *)&dp->p_dist <= 2500.0f) && (temp_v1_2 > 0) && (dp->anim_n < 0xBB80)) || (dp->anim_step > 0)) {
+            if ((temp_v1_2 >= dp->u.oni.timer2) || !(dp->flag & 4) || (!(*(f32 *)(int *)&dp->p_dist <= 2500.0f) && (temp_v1_2 > 0) && (dp->anim_n < 0xBB80)) || (dp->anim_step > 0)) {
                 func_00213A60(dp, 6);
                 dp->slv += 1;
             }

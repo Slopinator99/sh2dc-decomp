@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 /* shCharacterEnemyBOSAnimeSetP (src/Chacter/m3_bos.c, beta debug symbols, fill) */
 #include "sub_character.h"
-typedef struct { int v[3]; } Ent12;
+#include "sh2_types.h"
 short shCharacterGetModelID(SubCharacter *);
 int shCharacterGetAnimeAdrForPlay(SubCharacter *);
-void shCharacterAnimeSet(SubCharacter *, int, signed char, Ent12 *, int);
-extern Ent12 bos_anim[];
+void shCharacterAnimeSet(SubCharacter *, int, signed char, _AnimeInfo *, int);
+extern _AnimeInfo bos_anim[];
 
 int shCharacterEnemyBOSAnimeSetP(SubCharacter *arg0, int arg1, int arg2) {
-    Ent12 *e;
+    _AnimeInfo *e;
 
     if (shCharacterGetModelID(arg0) == 0x206) {
         e = &bos_anim[arg1 - 0x16A8];

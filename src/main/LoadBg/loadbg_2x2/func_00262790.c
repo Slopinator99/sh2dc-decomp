@@ -1,4 +1,5 @@
 /* loadBg2x2_SetRequestIndoor (src/LoadBg/loadbg_2x2.c, beta debug symbols) */
+#include "sh2_types.h"
 typedef struct {
     int file;           /* 0x0 */
     int x4;
@@ -15,12 +16,6 @@ typedef struct {
     char x13;  /* 0x13 */
 } BgSlot;
 typedef struct {
-    int x0;
-    int x4;
-    int x8;
-    int xC;
-} BgBlock;
-typedef struct {
     int enable;             /* 0x000 */
     int x4;
     BgSlot islots[2];       /* 0x008 */
@@ -32,7 +27,7 @@ typedef struct {
 int loadBg2x2_CheckLoadBufferIndoor(int room);                /* loadBg2x2_CheckLoadBufferIndoor */
 int loadBg2x2_GetIndoorRoomSection(int room);                /* loadBg2x2_GetIndoorRoomSection */
 void BgIsOut(int a);                  /* BgIsOut */
-BgBlock *FilesGetBgBlock(int a, int b);       /* FilesGetBgBlock */
+FilesBgBlock *FilesGetBgBlock(int a, int b);       /* FilesGetBgBlock */
 int FcGetFileSize(int file);                /* FcGetFileSize */
 extern LoadBgWork D_0120D9C0;
 
@@ -43,7 +38,7 @@ int loadBg2x2_SetRequestIndoor(int room, int *ids) {
     unsigned int file;
     int id;
     int size;
-    BgBlock *blk;
+    FilesBgBlock *blk;
     int mask;
     BgFile *files;
     int n;
@@ -81,13 +76,13 @@ int loadBg2x2_SetRequestIndoor(int room, int *ids) {
             hi = (id >> 16) & (mask = 0xFFFF);
             BgIsOut(hi);
             blk = FilesGetBgBlock(hi & 0xFF, id & 0xFFFF);
-            t = blk->x8;
+            t = (int)blk->cam;
             ((BgFile *)((char *)files + ((n + 0) << 4)))->file = t;
-            t = blk->x4;
+            t = (int)blk->cld;
             ((BgFile *)((char *)files + ((n + 1) << 4)))->file = t;
-            t = blk->xC;
+            t = (int)blk->kg2;
             ((BgFile *)((char *)files + ((n + 2) << 4)))->file = t;
-            t = blk->x0;
+            t = (int)blk->map;
             ((BgFile *)((char *)files + ((n + 3) << 4)))->file = t;
             n += 4;
         } else {

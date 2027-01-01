@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p --orig-mfc1 */
 /* volatile Msg with CSE on: the field addresses are not kept in registers. */
 #include "types.h"
+#include "sh2_types.h"
 
 void func_11FF20();
 void func_2794A0();
@@ -30,14 +31,6 @@ void SeCall(s32, f32, s32);
 extern volatile u32 layer_adr;
 #pragma fast_fptosi on
 typedef union { f32 f; s32 i; } FI;
-typedef struct {
-    u8 pad0[0x2C];
-    u8 c[9];
-    u8 pad35[0x40 - 0x35];
-    s16 s40;
-    s16 s42;
-    u8 pad44[4];
-} Msg;
 extern FI D_1137700;
 extern volatile s32 D_10F6B90;
 extern s32 D_127AA80, D_3D2E80, D_01F26490, D_01F26460;
@@ -46,8 +39,8 @@ void CharaAdminPlayableDisplay();
 void func_11FEC0();
 s32 DramaDemoMain();
 f32 shGetDT();
-void shQzero(Msg *, s32);
-void PictureDraw(Msg *);
+void shQzero(PicDraw_Data *, s32);
+void PictureDraw(PicDraw_Data *);
 s32 shSdStat();
 void fontClear();
 void shCharacter_Manage_Delete();
@@ -57,7 +50,7 @@ void vcReturnPreAutoCamWork();
 s32 func_01F25500(void) {
     s32 temp_v1;
     s32 r;
-    volatile Msg m;
+    volatile PicDraw_Data m;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {
@@ -82,20 +75,20 @@ s32 func_01F25500(void) {
         if (!(D_1137700.f <= 1.0f)) {
             D_1137700.i = 0x3F800000;
         }
-        shQzero((Msg *)&m, 0x44);
-        m.c[0] = 0xFF;
-        m.c[1] = 0xFF;
-        m.c[2] = 0xFF;
-        m.s42 |= 0x10;
-        m.c[3] = (s32)(128.0f * D_1137700.f);
-        m.c[4] = 2;
-        m.c[5] = 0;
-        m.c[6] = 0;
-        m.c[7] = 1;
-        m.c[8] = 0x80;
-        m.s42 |= 0x20;
-        m.s40 = 0;
-        PictureDraw((Msg *)&m);
+        shQzero((PicDraw_Data *)&m, 0x44);
+        m.r = 0xFF;
+        m.g = 0xFF;
+        m.b = 0xFF;
+        m.status |= 0x10;
+        m.a = (s32)(128.0f * D_1137700.f);
+        m.alpha_a = 2;
+        m.alpha_b = 0;
+        m.alpha_c = 0;
+        m.alpha_d = 1;
+        m.alpha_fix = 0x80;
+        m.status |= 0x20;
+        m.otp = 0;
+        PictureDraw((PicDraw_Data *)&m);
         if (!(shSdStat() & 0xF0)) {
             ScreenEffectFadeStart(1, 0.0f);
             ST(0xD);

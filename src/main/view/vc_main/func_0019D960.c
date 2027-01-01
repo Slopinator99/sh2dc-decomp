@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x70]; f32 a[4]; s8 p80[0x140]; f32 b[4]; s8 p1D0[0xA9B4]; f32 unkAB84; } W;
 static inline f32 dist3(register f32 *b, register f32 *a) {
     register f32 d;
     asm {
@@ -28,7 +28,7 @@ static inline f32 dist3(register f32 *b, register f32 *a) {
 static inline f32 clampf(f32 v, f32 lo, f32 hi) {
     return v < lo ? lo : (v > hi ? hi : v);
 }
-f32 vcRetSelfViewEffectRate(u8 type, W *w) {
+f32 vcRetSelfViewEffectRate(u8 type, _VC_WORK *w) {
     f32 mul;
     f32 max;
     f32 d;
@@ -42,7 +42,7 @@ f32 vcRetSelfViewEffectRate(u8 type, W *w) {
     } else {
         max = 0.35f;
     }
-    d = dist3(w->b, w->a);
+    d = dist3(w->chara_head_pos, w->cam_pos);
     if (d < 250.0f) {
         r = max;
     } else if (d > 600.0f) {
@@ -50,12 +50,12 @@ f32 vcRetSelfViewEffectRate(u8 type, W *w) {
     } else {
         r = max * (600.0f - d) / 350.0f;
     }
-    if (w->unkAB84 > 2000.0f) {
+    if (w->nearest_enemy_xz_dist > 2000.0f) {
         mul = 1.0f;
-    } else if (w->unkAB84 < 1000.0f) {
+    } else if (w->nearest_enemy_xz_dist < 1000.0f) {
         mul = 0.0f;
     } else {
-        mul = (w->unkAB84 - 1000.0f) / 1000.0f;
+        mul = (w->nearest_enemy_xz_dist - 1000.0f) / 1000.0f;
     }
     r *= mul;
     r = clampf(r, 0.0f, max);

@@ -1,8 +1,9 @@
+#include "sh2_types.h"
 /* InitSmokeTexEnv (src/Effect/ef_smoke.c, beta debug symbols, exact) */
 
 
-void InitSmokeTexEnv(int a0) {
-    *(short *)(a0 + 2) = 0;
-    *(short *)(a0 + 4) = 2;
-    *(short *)(a0 + 0) = 1;
+void InitSmokeTexEnv(EFCTTexEnvInfo *a0) {
+    a0->tfx = 0;
+    a0->transparency = 2;
+    a0->clut_id = 1;
 }

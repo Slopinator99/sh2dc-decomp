@@ -2,6 +2,8 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 f32 clCheckHitEyesOnlyWall(void *, float *, float *);
@@ -13,9 +15,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 x0; s8 p4[0xC]; float x10[4]; float x20[4]; } Hit;
 extern Hit D_0058B2F0;
 
-typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
-typedef struct { s8 p0[0x10]; s32 x10; s8 p14[0xC]; S1 *x20; s8 x24[0x1C]; u128 x40; } Arg0;
-void enTYUCheckWall(Arg0 *arg0) {
+void enTYUCheckWall(EnLOCAL_DATA *arg0) {
     VuVec sp40;
     VuVec sp50;
     VuVec sp60;
@@ -29,11 +29,11 @@ void enTYUCheckWall(Arg0 *arg0) {
 
     {
         f32 k0 = 500.0f;
-        shSinCosV_Scale(arg0->x20->x34, k0, sp60);
+        shSinCosV_Scale(arg0->scp->rot.y, k0, sp60);
     }
-    vuSub(sp40, (s8 *)arg0->x20->x20, sp60);
-    vuAdd(sp50, (s8 *)arg0->x20->x20, sp60);
-    if (arg0->x10 & 0x40) {
+    vuSub(sp40, (s8 *)(s8 *)&arg0->scp->pos, sp60);
+    vuAdd(sp50, (s8 *)(s8 *)&arg0->scp->pos, sp60);
+    if (arg0->flag & 0x40) {
         sp40[1] += 50.0f;
         sp50[1] += 50.0f;
     } else {
@@ -49,8 +49,8 @@ void enTYUCheckWall(Arg0 *arg0) {
             vuAdd(sp70, hit->x10, sp60);
             temp_f21 = shAtanV(hit->x20);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-            vuCopy(sp40, (s8 *)arg0->x20->x20);
-            if (arg0->x10 & 0x40) {
+            vuCopy(sp40, (s8 *)(s8 *)&arg0->scp->pos);
+            if (arg0->flag & 0x40) {
                 sp40[1] += 50.0f;
             } else {
                 sp40[1] -= 50.0f;
@@ -58,8 +58,8 @@ void enTYUCheckWall(Arg0 *arg0) {
             clCheckHitEyesOnlyWall(hit, sp40, sp70);
             if (hit->x0 != 1) {
 #else
-            vuCopy(sp50, (s8 *)arg0->x20->x20);
-            if (arg0->x10 & 0x40) {
+            vuCopy(sp50, (s8 *)(s8 *)&arg0->scp->pos);
+            if (arg0->flag & 0x40) {
                 sp50[1] += 50.0f;
             } else {
                 sp50[1] -= 50.0f;
@@ -67,15 +67,15 @@ void enTYUCheckWall(Arg0 *arg0) {
             clCheckHitEyesOnlyWall(hit, sp50, sp40);
             if ((hit->x0 != 1) || (vuDistXZ(sp40, hit->x10) < temp_f20)) {
 #endif
-                vuCopyXYZN((s8 *)arg0->x20->x20, sp70);
-                temp_v0 = (void *)(arg0->x20);
+                vuCopyXYZN((s8 *)(s8 *)&arg0->scp->pos, sp70);
+                temp_v0 = (void *)(arg0->scp);
                 {
                     s8 *src = (void *)((s8 *)(temp_v0 + 0x20));
                     vuCopy((s8 *)(temp_v0 + 0xE0), src);
                 }
-                arg0->x40 = 0;
-                arg0->x20->x34 = temp_f21;
-                enInitPath((f32 *)arg0->x24, temp_f21);
+                (*(u128 *)&arg0->vec) = 0;
+                arg0->scp->rot.y = temp_f21;
+                enInitPath((f32 *)(s8 *)&arg0->path, temp_f21);
             }
         }
     }

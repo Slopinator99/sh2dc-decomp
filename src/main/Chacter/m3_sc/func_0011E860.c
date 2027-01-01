@@ -3,6 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 f32 shRotMatrixX(void *, void *, f32);
 f32 shRotMatrixY(void *, void *, f32);
@@ -10,16 +11,15 @@ void shRotMatrixZ(void *, void *, f32);
 void func_002BE0A0(void *, void *, f32);
 f32 func_002BE148(void *, void *, void *);
 extern f32 kt_unit_matrix[4][4];
-typedef struct { s8 p0[0x4]; s32 x4; s8 p8[0x88]; f32 x90; f32 x94; f32 x98; s32 x9C; } Arg0;
 typedef struct { f32 x0; f32 x4; f32 x8; } Arg1;
-void UpdateMatrix(Arg0 *arg0, Arg1 *arg1, Arg1 *arg2) {
+void UpdateMatrix(SubCharacter *arg0, Arg1 *arg1, Arg1 *arg2) {
     float sp40[16] __attribute__((aligned(16)));
     VuVec sp80;
     s32 temp_v1;
     s8 *temp_a0;
     s8 *temp_a0_2;
 
-    temp_v1 = arg0->x4;
+    temp_v1 = arg0->status;
     if (temp_v1 & 0x80) {
         sp80[0] = arg1->x0;
         sp80[1] = 0.0f;
@@ -38,8 +38,8 @@ void UpdateMatrix(Arg0 *arg0, Arg1 *arg1, Arg1 *arg2) {
     } else {
         func_002BE148((s8 *)arg0 + 0x60, kt_unit_matrix, arg1);
     }
-    arg0->x90 = arg2->x0;
-    arg0->x94 = arg2->x4;
-    arg0->x98 = arg2->x8;
-    arg0->x9C = 0x3F800000;
+    arg0->mat.d[3][0] = arg2->x0;
+    arg0->mat.d[3][1] = arg2->x4;
+    arg0->mat.d[3][2] = arg2->x8;
+    (*(s32 *)&arg0->mat.d[3][3]) = 0x3F800000;
 }

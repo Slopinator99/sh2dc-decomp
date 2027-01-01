@@ -1,33 +1,9 @@
 /* CFLAGS: -O1,p --orig-mfc1 */
 #include "types.h"
+#include "sh2_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s16 r0;
-    s16 r1;
-    s16 r2;
-    s16 r3;
-    u8 pad14[0x1C - 0x14];
-    s32 w1C;
-    s32 w20;
-    s32 w24;
-    s32 w28;
-    u8 pad2C[0x2F - 0x2C];
-    u8 x2F;
-    u8 x30;
-    u8 x31;
-    u8 x32;
-    u8 x33;
-    u8 x34;
-    u8 pad35[0x40 - 0x35];
-    s16 s40;
-    s16 s42;
-    u8 pad44[4];
-} Msg;
 extern volatile s32 D_11444C0;
 typedef union { s32 i; s16 h; } U;
 typedef struct { U x0, y0, x1, y1; } R4;
@@ -40,8 +16,8 @@ extern volatile s32 D_11444C0;
 extern volatile R4 D_01F27E30[];
 extern volatile P2 D_01F27E70[];
 void PictureLoadImage(s32, s32, s32, s32);
-void shQzero(Msg *, s32);
-void PictureDraw(Msg *);
+void shQzero(PicDraw_Data *, s32);
+void PictureDraw(PicDraw_Data *);
 
 /* Byte offsets i*8 / i*16 as variables: mwcc colours the newest vreg first (LIFO from simplifygraph), so declaring
    k16 before k8 gives the original's v1 = i*8, v0 = i*16. Field offset is folded into the symbol, as in the original. */
@@ -49,7 +25,7 @@ void PictureDraw(Msg *);
 #define A0(f) (*(volatile U *)((s8 *)&D_01F27E30[0].f + k16))
 
 s32 func_01F26A40(void) {
-    volatile Msg m;
+    volatile PicDraw_Data m;
     s32 i;
     s32 k16;
     s32 k8;
@@ -81,31 +57,31 @@ s32 func_01F26A40(void) {
     }
     a = 128.0f * D_1137700.f;
     PictureLoadImage(D_11444C0, 2, -1, -1);
-    shQzero((Msg *)&m, 0x44);
-    m.a = D_11444C0;
-    m.b = -1;
-    m.c = -1;
-    m.s42 |= 1;
+    shQzero((PicDraw_Data *)&m, 0x44);
+    m.ap = (struct sh2gfw_AREA_HEAD *)D_11444C0;
+    m.tex = -1;
+    m.clut = -1;
+    m.status |= 1;
     k8 = i * 8;
-    m.r0 = E0(x).h;
-    m.r1 = E0(y).h;
+    m.x0 = E0(x).h;
+    m.y0 = E0(y).h;
     k16 = i * 16;
-    m.r2 = E0(x).h + (A0(x1).h - A0(x0).h) * 16;
-    m.r3 = E0(y).h + (A0(y1).h - A0(y0).h) * 16;
-    m.s42 |= 2;
-    m.w1C = A0(x0).i * 16;
-    m.w20 = A0(y0).i * 16;
-    m.w24 = (A0(x1).i - 1) * 16;
-    m.w28 = (A0(y1).i - 1) * 16;
-    m.s42 |= 4;
-    m.s40 = 3;
-    m.x2F = a;
-    m.x30 = 0;
-    m.x31 = 1;
-    m.x32 = 0;
-    m.x33 = 1;
-    m.x34 = 0x80;
-    m.s42 |= 0x20;
-    PictureDraw((Msg *)&m);
+    m.x1 = E0(x).h + (A0(x1).h - A0(x0).h) * 16;
+    m.y1 = E0(y).h + (A0(y1).h - A0(y0).h) * 16;
+    m.status |= 2;
+    m.us0 = A0(x0).i * 16;
+    m.vt0 = A0(y0).i * 16;
+    m.us1 = (A0(x1).i - 1) * 16;
+    m.vt1 = (A0(y1).i - 1) * 16;
+    m.status |= 4;
+    m.otp = 3;
+    m.a = a;
+    m.alpha_a = 0;
+    m.alpha_b = 1;
+    m.alpha_c = 0;
+    m.alpha_d = 1;
+    m.alpha_fix = 0x80;
+    m.status |= 0x20;
+    PictureDraw((PicDraw_Data *)&m);
     return 1;
 }

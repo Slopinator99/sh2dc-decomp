@@ -2,9 +2,9 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x1A0]; f32 cx, cy, cz; s8 p1AC[0xAB80 - 0x1AC]; SubCharacter *sc; f32 dist; s32 p88; s32 a; f32 b; } W;
 extern SubCharacter *D_003FF780; SubCharacter *shCameraGetNearTarget(s32, s32);
 static inline f32 fabs1(register f32 x) { asm { abs.s x, x } return x; }
 static inline f32 len2(register f32 *a) {
@@ -20,7 +20,7 @@ static inline f32 len2(register f32 *a) {
     }
     return r;
 }
-void vcSetNearestItemDataInVC_WORK(W *w) {
+void vcSetNearestItemDataInVC_WORK(_VC_WORK *w) {
     f32 d;
     f32 ofs[4];
     s32 i;
@@ -30,8 +30,8 @@ void vcSetNearestItemDataInVC_WORK(W *w) {
     msc = 0;
     md = 5000.0f;
     if (D_003FF780->battle.status & 0x20) {
-        w->a = 0;
-        w->b = 5000.0f;
+        w->nearest_item_p = (SubCharacter *)0;
+        w->nearest_item_xz_dist = 5000.0f;
         return;
     }
     for (i = 0; i < 20; i++) {
@@ -39,8 +39,8 @@ void vcSetNearestItemDataInVC_WORK(W *w) {
         if (sc == 0) {
             break;
         }
-        ofs[0] = sc->pos.x - w->cx;
-        ofs[2] = sc->pos.z - w->cz;
+        ofs[0] = sc->pos.x - w->chara_pos[0];
+        ofs[2] = sc->pos.z - w->chara_pos[2];
         if (fabs1(ofs[0]) < 5000.0f && fabs1(ofs[2]) < 5000.0f) {
             d = len2(ofs);
             if (d < md) {
@@ -49,6 +49,6 @@ void vcSetNearestItemDataInVC_WORK(W *w) {
             }
         }
     }
-    w->sc = msc;
-    w->dist = md;
+    w->nearest_enemy_p = msc;
+    w->nearest_enemy_xz_dist = md;
 }

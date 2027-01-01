@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
 
 f32 enCalcAngleDifference(f32, f32);
 f32 enCheckPath(void *, f32 *, f32 *);
@@ -16,8 +17,7 @@ typedef struct { s8 v[12]; } Tb;
 extern Tb D_002D2F28;
 
 typedef struct { f32 x0; f32 x4; f32 x8; s8 xC; s8 xD; s16 xE; } S1;
-typedef struct { s8 x0; s8 p1[0x23]; f32 x24; } Arg0;
-s32 enSetPath(Arg0 *arg0, f32 *arg1, f32 *arg2) {
+s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
     S1 *temp_s0;
     VuVec sp70;
     Tb sp80;
@@ -40,7 +40,7 @@ s32 enSetPath(Arg0 *arg0, f32 *arg1, f32 *arg2) {
     f32 var_f2_2;
     s32 temp_s1;
 
-    temp_s0 = (void *)&arg0->x24;
+    temp_s0 = (void *)&arg0->path.angle;
     sp80 = D_002D2F28;
     temp_f20 = enCheckPath(arg0, (f32 *)(arg1), (f32 *)(arg2));
     vuSub(sp70, arg1, arg2);
@@ -104,7 +104,7 @@ s32 enSetPath(Arg0 *arg0, f32 *arg1, f32 *arg2) {
         var_f23 = enCheckPath(arg0, sp70, (f32 *)(arg2));
         if (var_f23 < 0.0f) {
             var_f21 = var_f22;
-            temp_f20_3 = (f32) (sp80.v[arg0->x0] * PAL(60, 50)) / 60.0f;
+            temp_f20_3 = (f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f;
             {
                 f32 k0 = 0.5f;
                 temp_s0->xE = func_002C1C60(temp_f20_3 * (1.0f + shSway1f(-0.5f, k0)));
@@ -114,7 +114,7 @@ s32 enSetPath(Arg0 *arg0, f32 *arg1, f32 *arg2) {
             vuAdd(sp70, arg2, sp70);
             temp_f0_2 = enCheckPath(arg0, sp70, (f32 *)(arg2));
             if (temp_f0_2 < 0.0f) {
-                temp_s0->xE = func_002C1C60((f32) (sp80.v[arg0->x0] * PAL(60, 50)) / 60.0f);
+                temp_s0->xE = func_002C1C60((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
             } else {
                 if (var_f23 < temp_f0_2) {
                     var_f22 = var_f21;
@@ -131,10 +131,10 @@ s32 enSetPath(Arg0 *arg0, f32 *arg1, f32 *arg2) {
                 vuAdd(sp70, arg2, sp70);
                 if (enCheckPath(arg0, sp70, (f32 *)(arg2)) < 0.0f) {
                     var_f21 = temp_f24;
-                    temp_s0->xE = func_002C1C60((f32) (sp80.v[arg0->x0] * PAL(60, 50)) / 60.0f);
+                    temp_s0->xE = func_002C1C60((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
                 } else if (var_f23 < 0.0f) {
                     var_f21 = var_f22;
-                    temp_s0->xE = func_002C1C60((f32) (sp80.v[arg0->x0] * PAL(60, 50)) / 60.0f);
+                    temp_s0->xE = func_002C1C60((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
                 } else {
                     var_f21 = var_f22;
                     temp_s0->xC = 2;

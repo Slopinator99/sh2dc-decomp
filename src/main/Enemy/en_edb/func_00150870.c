@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "enemy_work.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enGetMode();
@@ -18,7 +19,7 @@ s32 func_00151CE0();
 
 #define B(o) M2C_FIELD(dp, s8 *, o)
 #define SET(m) { B(2) = m; B(3) = 0; }
-void enEDBCtrlDamage(s8 *dp, s32 state) {
+void enEDBCtrlDamage(EnLOCAL_DATA *dp, s32 state) {
     s32 r;
     f32 one;
 
@@ -29,11 +30,11 @@ void enEDBCtrlDamage(s8 *dp, s32 state) {
             return;
         }
         func_00151CE0(dp, enEDBGetDamageMotion(dp));
-        if (M2C_FIELD(dp, f32 *, 0x50) <= 0.0f) {
-            M2C_FIELD(dp, f32 *, 0x50) = M2C_FIELD(dp, f32 *, 0x54);
+        if (dp->endurance <= 0.0f) {
+            dp->endurance = dp->endurance_max;
         }
         enFlagResetCritical(dp);
-        M2C_FIELD(dp, f32 *, 0xD8) = 1.0f;
+        dp->u.edb.speed = 1.0f;
         B(3) += 1;
         return;
     case 1:
@@ -46,12 +47,12 @@ void enEDBCtrlDamage(s8 *dp, s32 state) {
             enSoundStop(0x471D);
             enSoundStop(0x471E);
             one = 1.0f;
-            enSoundCall(0x471F, M2C_FIELD(dp, s8 **, 0x20) + 0x20, one);
+            enSoundCall(0x471F, (s8 *)dp->scp + 0x20, one);
             func_001459D0(dp);
             SET(9);
             return;
         }
-        if (M2C_FIELD(dp, s32 *, 0x14) != -1) {
+        if (dp->anim_n != -1) {
             return;
         }
         if (B(4) == 0) {
@@ -75,7 +76,7 @@ void enEDBCtrlDamage(s8 *dp, s32 state) {
             SET(2);
             return;
         }
-        if ((M2C_FIELD(dp, f32 *, 0x9C) < 1500.0f) && ((enGetPlayerWeapon() != 6) || (enGetMode() < 2))) {
+        if ((dp->p_dist < 1500.0f) && ((enGetPlayerWeapon() != 6) || (enGetMode() < 2))) {
             SET(6);
             return;
         }

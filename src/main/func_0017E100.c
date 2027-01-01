@@ -1,19 +1,6 @@
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { long long lo; long long hi; } Q128;
-typedef union Q_WORDDATA Q_WORDDATA;
-union Q_WORDDATA
-{
-	unsigned int ui32[4];
-	unsigned short us16[8];
-	float fl32[4];
-	unsigned char uc8[16];
-	int si32[4];
-	short ss16[8];
-	char sc8[16];
-	unsigned long long ul64[2];
-	Q128 ul128;
-};
 void sh2gfw_SendDraw_Noise();
 int d1cSend();
 void func_002427F0();

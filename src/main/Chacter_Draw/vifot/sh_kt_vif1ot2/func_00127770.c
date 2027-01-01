@@ -1,4 +1,5 @@
 /* Init2ndOT (src/Chacter_Draw/vifot/sh_kt_vif1ot2.c, beta debug symbols, exact) */
+#include "sh2_types.h"
 typedef struct N {
     int p0;
     struct N *next;
@@ -6,19 +7,13 @@ typedef struct N {
     int pC;
 } N;
 
-typedef struct S {
-    int p0;
-    N *list;
-    char pad[0xC];
-    unsigned int n;
-} S;
 
 extern N term;
 
-void Init2ndOT(S *a0) {
+void Init2ndOT(ktVif1Ot2 *a0) {
     unsigned int i;
-    unsigned int n = a0->n;
-    N *p = a0->list;
+    unsigned int n = a0->length_2;
+    N *p = (N *)a0->top_2;
 
     for (i = 0; i < n - 1; i++, p++) {
         p->next = p + 1;

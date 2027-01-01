@@ -1,27 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct _sceDmaTag _sceDmaTag;
-typedef struct ktVif1Ot2 ktVif1Ot2;
-struct _sceDmaTag
-{
-	unsigned short qwc;
-	unsigned char mark;
-	unsigned char id;
-	_sceDmaTag* next;
-	unsigned int p[2];
-};
-struct ktVif1Ot2
-{
-	_sceDmaTag* top_1;
-	_sceDmaTag* top_2;
-	unsigned int n_bits_1;
-	unsigned int n_bits_2;
-	unsigned int length_1;
-	unsigned int length_2;
-	unsigned int mask_1;
-	unsigned int mask_2;
-};
 void ktVif1Ot2Init();
 void ktVif1Ot2Reset();
 s32 memset();

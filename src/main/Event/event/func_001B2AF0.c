@@ -1,16 +1,16 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "stage_data.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 p[4]; } Ev;
-typedef struct { Ev *unk0; s32 unk4; s32 (**unk8)(void); } St;
+typedef struct { Event_List *unk0; s32 unk4; s32 (**unk8)(void); } St;
 extern St *stage;
 extern s32 D_011376E0, D_01137708, ev_s_step, D_01137720, D_01137728;
 extern u32 D_011377B0[];
-void EventExecSubFlagSet(Ev *);
-s32 EventListElement(Ev *, s32);
+void EventExecSubFlagSet(Event_List *);
+s32 EventListElement(Event_List *, s32);
 s32 EventExecProgram(void) {
-    Ev *e = &stage->unk0[D_011376E0];
+    Event_List *e = &stage->unk0[D_011376E0];
     s32 k;
     if (D_01137728 == 0) {
         EventExecSubFlagSet(e);

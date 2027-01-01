@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u128 q; } Q;
 extern Q D_002D2C90, D_002D2CA0;
 void EFCTGetGiftag(s16, Q *);
 void func_002BCCB8(void *, u128);

@@ -1,14 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
-typedef struct { s16 h0, h2, h4, h6, h8, hA, hC, hE; u8 x10, x11, x12, x13; f32 f14; } Ed;
-typedef Ed *Edp;
-typedef struct { s8 p[0x15E38]; f32 x38; s8 p3C[0x24]; s16 x60; s8 p62[0x26]; Ed *x88; } Fg;
-extern s8 D_005A4590[]; extern Ed *fog_asm_data_p; extern s32 D_005BA408; extern s16 D_005BA3F0, D_005BA3E4, D_005BA3EE, D_005BA3F8; extern s8 D_005BA3F4, D_005BA3F2;
+typedef FOG_ENV_DATA *Edp;
+extern s8 D_005A4590[]; extern FOG_ENV_DATA *fog_asm_data_p; extern s32 D_005BA408; extern s16 D_005BA3F0, D_005BA3E4, D_005BA3EE, D_005BA3F8; extern s8 D_005BA3F4, D_005BA3F2;
 extern f32 D_005BA3C8, D_005BA3D0, D_005BA3D8, D_005BA3E0, D_005BA3A8, D_005BA3A0, D_005BA3A4, D_005BA3DC, D_002D4730, D_002D4734, D_002D4738, D_002D473C, D_002D47F0, D_002D46F0, D_002D46F4, D_002D4780, D_002D478C, D_002D4700, D_002D4704, D_002D4794, D_002D4744, D_002D47FC, D_002D474C, D_002D4750, D_002D4754, D_002D4758, D_002D475C, D_002D4748, D_002D4710;
 s32 shGetDF(void); void fogChangeWind(s16); void fogInitWind(s16); s32 sh2gfw_Get_NightOrDay(void); void fogSetPartNum(s32); void fogInitParticle(void);
-void fogSetEnvironment(Ed *e) {
+void fogSetEnvironment(FOG_ENV_DATA *e) {
     f32 d;
     f32 m;
     u8 fl;
@@ -34,8 +33,8 @@ void fogSetEnvironment(Ed *e) {
         fog_asm_data_p = 0;
         return;
     }
-    fl = e->x11;
-    d = (f32)e->h2;
+    fl = e->Flag;
+    d = (f32)e->MaxPos;
     dbl = 0;
     if (d > 2000.0f + *(f32 *)&D_005A4590[o1 = 0x15E38]) {
         dbl = 1;
@@ -47,22 +46,22 @@ void fogSetEnvironment(Ed *e) {
     D_002D4738 = 4.0f / d;
     D_002D473C = 2.0f / d;
     D_002D47F0 = d;
-    x = (f32)e->h4;
+    x = (f32)e->PartSize;
     D_005BA3D0 = x;
     D_002D46F0 = x;
     D_002D46F4 = 10.0f + x;
     D_002D4780 = x;
     D_002D478C = 1.0f / x;
-    x = (f32)e->h6;
+    x = (f32)e->EscapeRange;
     D_005BA3D8 = x;
     D_002D4700 = x;
     D_002D4704 = 1.0f / x;
-    x = (f32)e->h8;
+    x = (f32)e->FloorY;
     D_005BA3E0 = x;
     D_002D4794 = x;
-    D_005BA3A8 = (f32)e->hE;
+    D_005BA3A8 = (f32)e->WaterY;
     old = *(s16 *)&D_005A4590[o2 = 0x15E60];
-    D_005BA3F0 = e->x10;
+    D_005BA3F0 = e->WindDef;
     if (D_005BA3F0 != old) {
         if (D_005BA3F4 == 4 || D_005BA3F4 == 5) {
             fogInitWind(D_005BA3F0);
@@ -71,13 +70,13 @@ void fogSetEnvironment(Ed *e) {
         }
     }
     if (fl & 1) {
-        D_005BA3A0 = (f32)e->hA;
-        D_005BA3A4 = (f32)(e->hA - e->hC);
-        D_002D4744 = 1.0f / (f32)e->hC;
+        D_005BA3A0 = (f32)e->LimitY;
+        D_005BA3A4 = (f32)(e->LimitY - e->LimitHeight);
+        D_002D4744 = 1.0f / (f32)e->LimitHeight;
     } else {
         D_005BA3A0 = -3.4028235e+38f;
     }
-    n = D_005BA3F2 = e->x12;
+    n = D_005BA3F2 = e->Double;
     if (n > 1) {
         g = (f32)(1 << (n - 1));
         D_002D47FC = 1.0f / g;
@@ -91,15 +90,15 @@ void fogSetEnvironment(Ed *e) {
     D_002D4754 = n == 0 ? d : 0.0f;
     D_002D4758 = n == 0 ? m : q;
     D_002D475C = 2.0f * (n < 2 ? d : q);
-    D_005BA3EE = e->x13;
-    x = (f32)(u32)e->x13;
+    D_005BA3EE = e->Alpha;
+    x = (f32)(u32)e->Alpha;
     D_002D4748 = x;
     D_002D4710 = -x / 32.0f;
-    D_005BA3DC = e->f14;
+    D_005BA3DC = e->GridRate;
     if (sh2gfw_Get_NightOrDay() && D_005BA3F4 < 5) {
-        fogSetPartNum(e->h0 / 2);
+        fogSetPartNum(e->PartNum / 2);
     } else {
-        fogSetPartNum(e->h0);
+        fogSetPartNum(e->PartNum);
     }
     D_005BA3F8 = (D_005BA3F8 & 0xFF00) | fl;
     if (dbl) {

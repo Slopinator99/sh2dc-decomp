@@ -3,19 +3,8 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
-typedef struct {
-    s8 p0[4];
-    s32 x4;
-    s8 p8[0x18];
-    f32 x20[4];
-    s8 p30[0xB0];
-    f32 xE0[4];
-    s8 pF0[0x14];
-    s32 x104; /* frames left with a limited push */
-    s8 p108[0x68];
-    s32 x170;
-} Obj;
 typedef struct {
     s32 kind; /* 1 and 2 wall, 3 column, -1 dropped, -2 opposite walls */
     s8 p4[0xC];
@@ -37,7 +26,7 @@ f32 shAtan2(f32, f32);
 f32 shGetFPS(void);
 
 /* adds up the pushes of all walls that were hit, without the ones that do not count */
-s32 clMakeWallHitCollectVector(Obj *o, f32 *out, f32 angle, s32 *flag, s32 n) {
+s32 clMakeWallHitCollectVector(SubCharacter *o, f32 *out, f32 angle, s32 *flag, s32 n) {
     VuVec move;
     s32 i;
     s32 j;
@@ -59,8 +48,8 @@ s32 clMakeWallHitCollectVector(Obj *o, f32 *out, f32 angle, s32 *flag, s32 n) {
                     if (D_004C5EC0[i].kind == 2) {
                         for (j = 0; j < n; j++) {
                             if (i != j && D_004C5EC0[j].kind == 1) {
-                                vuAdd(move, D_004C5EC0[j].push, o->x20);
-                                vuSub(move, move, o->xE0);
+                                vuAdd(move, D_004C5EC0[j].push, &o->pos.x);
+                                vuSub(move, move, &o->b_pos.x);
                                 e = shAtan2(move[0], move[2]);
                                 d = D_004C5EC0[i].angle - e;
                                 d = shAngleRegulate(d);
@@ -95,10 +84,10 @@ s32 clMakeWallHitCollectVector(Obj *o, f32 *out, f32 angle, s32 *flag, s32 n) {
                 }
             }
         }
-        if (o->x4 & 0x10000) {
-            o->x104 = func_002C1058(func_002C1DF0(shGetFPS()));
+        if (o->status & 0x10000) {
+            o->colis_fall_timer = func_002C1058(func_002C1DF0(shGetFPS()));
         }
-        if (o->x104 != 0) {
+        if (o->colis_fall_timer != 0) {
             for (i = 0; i < n; i++) {
                 if (D_004C5EC0[i].kind != -1) {
                     d = D_004C5EC0[i].angle - angle;
@@ -114,9 +103,9 @@ s32 clMakeWallHitCollectVector(Obj *o, f32 *out, f32 angle, s32 *flag, s32 n) {
                     }
                 }
             }
-            o->x104--;
+            o->colis_fall_timer--;
         }
-        if (o->x170 == 1 || o->x170 == 2) {
+        if (o->battle.status == 1 || o->battle.status == 2) {
             for (i = 0; i < n - 1; i++) {
                 if (D_004C5EC0[i].kind != -1) {
                     for (j = i + 1; j < n; j++) {

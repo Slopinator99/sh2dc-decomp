@@ -1,8 +1,8 @@
 /* CFLAGS: -O1,p */
 #pragma opt_common_subs on
 #include "types.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s8 *shCharacterGetSubCharacter(s32, s32);
 extern s8 *D_003FF780;
@@ -16,21 +16,21 @@ void GetPlayerPartsLocalMatrix(s8 *arg0, s32 arg1) {
     s32 var_a1_2;
     s8 *var_a2;
     s32 *var_a1;
-    s8 *var_a0;
+    SubCharacter *var_a0;
 
     var_s0 = arg0;
-    var_a0 = D_003FF780;
-    if (M2C_FIELD(var_a0, s32 *, 4) & 0x2000) {
-        var_a0 = shCharacterGetSubCharacter(0x103, -1);
+    var_a0 = (SubCharacter *)D_003FF780;
+    if (var_a0->status & 0x2000) {
+        var_a0 = (SubCharacter *)shCharacterGetSubCharacter(0x103, -1);
         if (var_a0 == NULL) {
-            var_a0 = shCharacterGetSubCharacter(0x102, -1);
+            var_a0 = (SubCharacter *)shCharacterGetSubCharacter(0x102, -1);
         }
         if (var_a0 == NULL) {
-            var_a0 = D_003FF780;
+            var_a0 = (SubCharacter *)D_003FF780;
         }
     }
     if (var_a0 != NULL) {
-        var_a1 = M2C_FIELD(var_a0, s32 **, 0xA0);
+        var_a1 = (s32 *)var_a0->sk_top;
         var_a0_2 = 0;
         while (var_a0_2 < arg1) {
             var_a1 = (int *)(*var_a1);

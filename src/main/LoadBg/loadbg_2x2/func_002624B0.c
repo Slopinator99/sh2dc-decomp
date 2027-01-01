@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* loadBg2x2_SetRequestOutdoor (src/LoadBg/loadbg_2x2.c, beta debug symbols) */
+#include "sh2_types.h"
 typedef struct {
     int file;           /* 0x0 */
     int x4;
@@ -16,12 +17,6 @@ typedef struct {
     unsigned char x13;  /* 0x13 */
 } BgSlot;
 typedef struct {
-    int x0;
-    int x4;
-    int x8;
-    int xC;
-} BgBlock;
-typedef struct {
     int enable;             /* 0x000 */
     char pad004[0x2C];
     BgSlot slots[1];        /* 0x030 */
@@ -32,7 +27,7 @@ typedef struct {
 int loadBg2x2_CheckLoadBufferOutdoor(int x, int z);            /* loadBg2x2_CheckLoadBufferOutdoor */
 int loadBg2x2_GetSlotOutdoor(int x, int z);            /* loadBg2x2_GetSlotOutdoor */
 void BgIsOut(int a);                  /* BgIsOut */
-BgBlock *FilesGetBgBlock(int a, int b);       /* FilesGetBgBlock */
+FilesBgBlock *FilesGetBgBlock(int a, int b);       /* FilesGetBgBlock */
 int FcGetFileSize(int file);                /* FcGetFileSize */
 extern LoadBgWork D_0120D9C0;
 
@@ -49,7 +44,7 @@ int loadBg2x2_SetRequestOutdoor(int a0, int a1, int x, int z, int id) {
     int i;
     BgFile *f;
     int off;
-    BgBlock *blk;
+    FilesBgBlock *blk;
     int n;
 
     if (D_0120D9C0.enable == 0) {
@@ -68,13 +63,13 @@ int loadBg2x2_SetRequestOutdoor(int a0, int a1, int x, int z, int id) {
             BgIsOut(hi);
         }
         blk = FilesGetBgBlock(hi & 0xFF, id & 0xFFFF);
-        t = blk->x8;
+        t = (int)blk->cam;
         files[0].file = t;
-        t = blk->x4;
+        t = (int)blk->cld;
         files[1].file = t;
-        t = blk->xC;
+        t = (int)blk->kg2;
         files[2].file = t;
-        t = blk->x0;
+        t = (int)blk->map;
         files[3].file = t;
         n += 4;
     } else {

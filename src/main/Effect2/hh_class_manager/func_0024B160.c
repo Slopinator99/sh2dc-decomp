@@ -4,14 +4,8 @@
  * (src/Effect2/hh_class_manager.c, beta debug symbols): the caller keeps $t1 and its third argument in $a2 across
  * both calls, which mwcc only does when the callee is a static function defined earlier in the same file. */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct Inst {
-    char pad0[8];
-    int *p8;
-    char padC[0x3C];
-    int blk;      /* 0x48 */
-    char pad4C[0];
-} Inst;
 
 typedef struct Ent {
     char pad0[0x44];
@@ -33,7 +27,7 @@ typedef struct {
 } Mgr;
 
 int FreeDataBlock_Stack_Push(char *a0, int a1);
-int InstanceHierarchyTable_Discard(int *a0, Inst *a1);
+int InstanceHierarchyTable_Discard(int *a0, Object_Instance *a1);
 int FreeInstance_Stack_Push(int *a0);
 
 static int Instance_Search_from_InstanceHandle(int a0, int *a1) {
@@ -72,13 +66,13 @@ int Exception_Handling_Instance_Create(Mgr *m, int one, u32 idx) {
     int h = Instance_OldestEntry_Search(m, one, idx);
 
     if (h != 0) {
-        Inst *ins = (Inst *)Instance_Search_from_InstanceHandle((int)m, (int *)h);
+        Object_Instance *ins = (Object_Instance *)Instance_Search_from_InstanceHandle((int)m, (int *)h);
         char *b = m->blocks + idx * 16;
 
-        if (ins->p8 != 0) {
-            *ins->p8 = 0;
+        if ((int *)ins->Element.pResultHandle_Address != 0) {
+            *(int *)ins->Element.pResultHandle_Address = 0;
         }
-        FreeDataBlock_Stack_Push(b, ins->blk);
+        FreeDataBlock_Stack_Push(b, (int)ins->pBlock);
         InstanceHierarchyTable_Discard(&m->stack, ins);
         FreeInstance_Stack_Push(&m->stack);
         r = 1;
@@ -98,10 +92,10 @@ int ObjectInstance_Element_Get(int a0, int *a1) {
 
 int ObjectInstance_DataBlock_Get(int a0, int *a1) {
     int r = 0;
-    Inst *p;
+    Object_Instance *p;
 
-    if ((p = (Inst *)Instance_Search_from_InstanceHandle(a0, a1)) != 0) {
-        r = p->blk;
+    if ((p = (Object_Instance *)Instance_Search_from_InstanceHandle(a0, a1)) != 0) {
+        r = (int)p->pBlock;
     }
     return r;
 }

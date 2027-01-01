@@ -3,7 +3,6 @@
 #include "types.h"
 #include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
@@ -48,7 +47,7 @@ void fontMessageNum();
 int fontGetStatus();
 int shCharacter_Manage_Delete();
 int PlayerEventAnimeSuccessFrame();
-extern int D_003FF780;
+extern SubCharacter *D_003FF780;
 extern int D_01137710;
 extern int ev_s_step;
 extern char D_011C1E80[];
@@ -64,7 +63,7 @@ s32 EvSubItemGetAndAnim(s32 kind, s32 message) {
     switch (ev_s_step) {
     case 0:
         func_0011FF20(D_003FF780, 1);
-        D_01137C58 = M2C_FIELD(D_003FF780, f32 *, 0x24);
+        D_01137C58 = D_003FF780->pos.y;
         c = shCharacterGetSubCharacter(D_002E30D0[kind], 0);
         if ((c != NULL) && ((D_01137C58 - c->pos.y) < 100.0f)) {
             func_002794A0(0x4E21);

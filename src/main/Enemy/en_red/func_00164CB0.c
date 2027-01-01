@@ -1,14 +1,14 @@
 /* enREDAnimeSet (src/Enemy/en_red.c, beta debug symbols, fill) */
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enAnimeSet();
 s32 enAnimeRestart();
 s32 enREDSetMoveCount();
 extern s32 D_002D3C40;
 
-void enREDAnimeSet(void *arg0, s32 arg1) {
-    if (arg1 == M2C_FIELD(arg0, s8 *, 9)) {
+void enREDAnimeSet(EnLOCAL_DATA *arg0, s32 arg1) {
+    if (arg1 == arg0->anim) {
         enAnimeRestart();
         if (arg1 == 2) {
             enREDSetMoveCount(arg0);

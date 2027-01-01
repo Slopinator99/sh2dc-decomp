@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { s8 p[0x30]; u8 r, g, b, a; s8 p34[0x1C]; s16 on; s8 p52[0xE]; } Vt;
-void EfctFree(Vt *); Vt *EfctMalloc(s32); void SetEffectVertexSpriteXY(f32, f32, Vt *); void SetEffectVertexSpriteXZ(f32, f32, Vt *); void SpriteLocalRot(Vt *, s32, f32 *);
-u32 InitEffectVertexSprite(f32 w, f32 h, s32 no, u16 kind, Vt **pV, f32 *rot, u8 *rgba) {
+void EfctFree(EFCTVertexData *); EFCTVertexData *EfctMalloc(s32); void SetEffectVertexSpriteXY(f32, f32, EFCTVertexData *); void SetEffectVertexSpriteXZ(f32, f32, EFCTVertexData *); void SpriteLocalRot(EFCTVertexData *, s32, f32 *);
+u32 InitEffectVertexSprite(f32 w, f32 h, s32 no, u16 kind, EFCTVertexData **pV, f32 *rot, u8 *rgba) {
     s32 i;
 
     if (*pV) {
@@ -21,11 +21,11 @@ u32 InitEffectVertexSprite(f32 w, f32 h, s32 no, u16 kind, Vt **pV, f32 *rot, u8
     }
     SpriteLocalRot(*pV, 4, rot);
     for (i = 0; i < 4; i++) {
-        (*pV)[i].r = rgba[0];
-        (*pV)[i].g = rgba[1];
-        (*pV)[i].b = rgba[2];
-        (*pV)[i].a = rgba[3];
-        (*pV)[i].on = 1;
+        (*pV)[i].rgba[0] = rgba[0];
+        (*pV)[i].rgba[1] = rgba[1];
+        (*pV)[i].rgba[2] = rgba[2];
+        (*pV)[i].rgba[3] = rgba[3];
+        (*pV)[i].is_valid = 1;
     }
     return 4;
 }

@@ -2,21 +2,22 @@
 #include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
+#include "enemy_work.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enCheckDamage();
-void enSetNewSize(s8 *, f32, f32, f32, f32);
+void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32);
 void func_00157EF0(s8 *, s32);
-void enAttackStart(s8 *);
-void enFlagSetCritical(s8 *);
-void enFlagResetCritical(s8 *);
-void enAttackCheck(s8 *, s32);
+void enAttackStart(EnLOCAL_DATA *);
+void enFlagSetCritical(EnLOCAL_DATA *);
+void enFlagResetCritical(EnLOCAL_DATA *);
+void enAttackCheck(EnLOCAL_DATA *, s32);
 void enIKECheckNearPlayer();
-void enIKESoundSigns(s8 *);
+void enIKESoundSigns(EnLOCAL_DATA *);
 
 #define B(o) M2C_FIELD(dp, s8 *, o)
 #define SET(m) { B(2) = m; B(3) = 0; }
-void enIKECtrlAttack2(s8 *dp) {
+void enIKECtrlAttack2(EnLOCAL_DATA *dp) {
     f32 a, b, c, d;
 
     if (enCheckDamage() != 0) {
@@ -30,7 +31,7 @@ void enIKECtrlAttack2(s8 *dp) {
     }
     switch (B(3)) {
     case 0:
-        func_00157EF0(dp, 7);
+        func_00157EF0((s8 *)dp, 7);
         enAttackStart(dp);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
         b = 600.0f;
@@ -48,7 +49,7 @@ void enIKECtrlAttack2(s8 *dp) {
         B(3) += 1;
     case 1:
         enAttackCheck(dp, V2001(0x3E, 0x38));
-        if (M2C_FIELD(dp, s32 *, 0x14) == -1) {
+        if (dp->anim_n == -1) {
             SET(2);
             a = 150.0f;
             c = 400.0f;

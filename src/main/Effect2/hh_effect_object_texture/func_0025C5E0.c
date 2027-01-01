@@ -1,42 +1,6 @@
 #include "types.h"
+#include "Effect2/hh_effect_object_texture.h"
 
-typedef struct { long long lo; long long hi; } Q128;
-typedef struct HH_Local_TextureContext HH_Local_TextureContext;
-typedef struct HH_Local_TextureInfomeation HH_Local_TextureInfomeation;
-typedef struct sh2gfw_Effect_Man sh2gfw_Effect_Man;
-struct sh2gfw_Effect_Man
-{
-	unsigned short effectid;
-	unsigned short vifmark;
-	unsigned short valid_id;
-	unsigned short pads;
-	int thr_cid;
-	int thr_sid;
-	Q128 Tex0Data;
-	Q128 Alpha;
-	void* pTexMAN;
-	void* pTexHead;
-	void* pTop;
-	void* pPad;
-};
-struct HH_Local_TextureContext
-{
-	unsigned int Enable;
-	int Buffer_Index;
-	unsigned int Entry_Level;
-	HH_Local_TextureInfomeation* pTexture_Infomeation;
-	sh2gfw_Effect_Man EffectTexture_Management;
-};
-struct HH_Local_TextureInfomeation
-{
-	unsigned int Register_Texture_ID;
-	void* pFileID;
-	unsigned int Entry_Level;
-	unsigned int Transport_Priority;
-	unsigned int LinkList_Max;
-	int* pLinkList;
-	int(*pException_Judge)();
-};
 int fsSync();
 unsigned int AlwaysTexture_Context_Entry();
 unsigned int TextureBinary_DesignateTexture_Load_toAlwaysBuffer();

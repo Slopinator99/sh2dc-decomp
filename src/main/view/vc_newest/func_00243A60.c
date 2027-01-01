@@ -1,20 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sh2_types.h"
 /* vcRetCirRadiusReduction (src/view/vc_newest.c, beta debug symbols) */
 typedef struct {
     char pad00[0x48];
     int x48;            /* 0x48 */
 } VcRoad;
-typedef struct {
-    char pad0000[0x70];
-    float pos[4];       /* 0x0070 */
-    char pad0080[0x120];
-    float tgt[4];       /* 0x01A0 */
-    char pad01B0[0x2C];
-    float ang;          /* 0x01DC */
-    char pad01E0[0xA850];
-    VcRoad *road;       /* 0xAA30 */
-} VcWork;
 float shAtan2(float y, float x);  /* shAtan2 */
 float shSinF(float a);           /* shSinF */
 float shCosF(float a);           /* shCosF */
@@ -26,7 +17,7 @@ inline float fabsf(register float x) {
     return x;
 }
 
-float vcRetCirRadiusReduction(VcWork *vc) {
+float vcRetCirRadiusReduction(_VC_WORK *vc) {
     float k;
     float ang;
     register float d;
@@ -36,8 +27,8 @@ float vcRetCirRadiusReduction(VcWork *vc) {
     register float *b;
     register float *a;
 
-    a = vc->pos;
-    b = vc->tgt;
+    a = vc->cam_pos;
+    b = vc->chara_pos;
     asm {
         ASM_NOREORDER
         lwc1 r, 0(a)
@@ -52,10 +43,10 @@ float vcRetCirRadiusReduction(VcWork *vc) {
         ASM_REORDER
     }
     r = r / 2.0f;
-    ang = shAtan2(vc->tgt[2] - vc->pos[2], vc->tgt[0] - vc->pos[0]);
-    k = D_003C8ED0[vc->road->x48];
-    x = r * shSinF(ang) + k * shSinF(vc->ang);
-    z = r * shCosF(ang) + k * shCosF(vc->ang);
+    ang = shAtan2(vc->chara_pos[2] - vc->cam_pos[2], vc->chara_pos[0] - vc->cam_pos[0]);
+    k = D_003C8ED0[((VcRoad *)vc->cur_near_road.road_p)->x48];
+    x = r * shSinF(ang) + k * shSinF(vc->chara_eye_ang_y);
+    z = r * shCosF(ang) + k * shCosF(vc->chara_eye_ang_y);
     asm {
         ASM_NOREORDER
         mula.s x, x
@@ -65,7 +56,7 @@ float vcRetCirRadiusReduction(VcWork *vc) {
         ASM_REORDER
     }
     {
-        float q = fabsf(shAngleRegulate(vc->ang - ang) / 3.1415927f);
+        float q = fabsf(shAngleRegulate(vc->chara_eye_ang_y - ang) / 3.1415927f);
         q = 1.0f - q;
         return d * q;
     }

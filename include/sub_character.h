@@ -13,6 +13,25 @@ typedef struct SubCharacter SubCharacter;
 typedef struct shSkelton shSkelton;
 typedef struct _CL_HITPOLY_HEAD _CL_HITPOLY_HEAD;
 
+/* a bone */
+struct shSkelton {
+    /* 0x00 */ shSkelton *next;
+    /* 0x04 */ shSkelton *parent;
+    int x08[2];
+    /* 0x10 */ ShMtx4 src_m;
+    /* 0x50 */ ShVec4 src_t;
+    /* 0x60 */ ShMtx4 des_m;
+    /* 0xA0 */ ShVec4 des_t;
+    /* 0xB0 */ ShVec4 axis;
+    /* 0xC0 */ float theta;
+    /* 0xC4 */ float xx, yy, zz, xy, yz, zx;
+    /* 0xDC */ unsigned short c_count;
+    /* 0xDE */ unsigned short c_speed;
+    /* 0xE0 */ char change, reserved, is_key, pad;
+    /* 0xE4 */ void *untouchable;
+    int xE8[2];
+}; /* 0xF0 */
+
 typedef struct { float center; float radius; } shBattleArea;
 
 typedef struct shBattleInfo {

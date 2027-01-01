@@ -2,18 +2,10 @@
 /* enAnimeExec (src/Enemy/en_common.c, beta debug symbols, align) */
 #include "types.h"
 #include "enemy_work.h"
+#include "sh2_types.h"
 
-typedef struct {
-    u16 anime;
-    u8 loop;
-} EnAnimeData;
-typedef struct {
-    u16 x0;
-    u16 frames;
-    s16 speed;
-} AnimeInfo;
 
-AnimeInfo *shCharacterAnimeGetInfo(SubCharacter *);
+_AnimeInfo *shCharacterAnimeGetInfo(SubCharacter *);
 s16 shCharacterAnimeFrameGet(SubCharacter *);
 s32 shCharacterAnimeIsEnd(SubCharacter *);
 void shCharacterAnimeSpeedAdd(SubCharacter *, s16);
@@ -42,8 +34,8 @@ static inline s32 iabs(register s32 x) {
     return x;
 }
 
-void enAnimeExec(EnLOCAL_DATA *dp, EnAnimeData *data, s32 id) {
-    AnimeInfo *info;
+void enAnimeExec(EnLOCAL_DATA *dp, EnANIME_DATA *data, s32 id) {
+    _AnimeInfo *info;
     s32 time;
     s32 frames;
     s32 speed;
@@ -57,10 +49,10 @@ void enAnimeExec(EnLOCAL_DATA *dp, EnAnimeData *data, s32 id) {
     }
     data += dp->anim;
     info = shCharacterAnimeGetInfo(dp->scp);
-    frames = info->frames;
+    frames = info->frame;
     speed = info->speed;
     /* contrived: the original keeps this compare and a branch with an empty body */
-    if (data->anime != (s16)id) {
+    if (data->Anime != (s16)id) {
         asm { .set reorder }
     } else {
         asm { .set reorder }
@@ -90,7 +82,7 @@ void enAnimeExec(EnLOCAL_DATA *dp, EnAnimeData *data, s32 id) {
                 dp->anim_loop++;
             }
         }
-    } else if (!data->loop && data->anime != (s16)id) {
+    } else if (!data->Loop && data->Anime != (s16)id) {
         if (start == 0) {
             dp->flag |= 0x4000;
         } else if (time >= 24000 && shCharacterAnimeIsEnd(dp->scp)) {
@@ -98,7 +90,7 @@ void enAnimeExec(EnLOCAL_DATA *dp, EnAnimeData *data, s32 id) {
         }
     } else if (dp->anim_s > 0) {
         if (time >= frames * 2400) {
-            if (data->loop) {
+            if (data->Loop) {
                 time = 0;
                 dp->flag |= 0x4000;
                 dp->anim_loop++;
@@ -107,7 +99,7 @@ void enAnimeExec(EnLOCAL_DATA *dp, EnAnimeData *data, s32 id) {
             }
         }
     } else if (time <= 0) {
-        if (data->loop) {
+        if (data->Loop) {
             time = 0;
             dp->flag |= 0x4000;
         } else {

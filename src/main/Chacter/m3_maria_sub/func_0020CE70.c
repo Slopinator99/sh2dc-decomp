@@ -1,29 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-typedef struct _AnimeInfo _AnimeInfo;
-typedef struct _CL_HITPOLY_COLUMN _CL_HITPOLY_COLUMN;
-struct _AnimeInfo
-{
-	unsigned short name;
-	unsigned short frame;
-	short speed;
-	unsigned short start;
-	unsigned short end;
-	unsigned char loop;
-	char pad;
-};
-struct _CL_HITPOLY_COLUMN
-{
-	unsigned char kind;
-	unsigned char shape;
-	unsigned short pad;
-	unsigned int weight;
-	unsigned int material;
-	int flg;
-	float p[4][2];
-};
 _AnimeInfo* shCharacterAnimeGetInfo();
 int clPermitColumnExpansion();
 void MariaSetColumn_SetTarget(_CL_HITPOLY_COLUMN* mov, _CL_HITPOLY_COLUMN* atk, float* mov_z, float* atk_z);

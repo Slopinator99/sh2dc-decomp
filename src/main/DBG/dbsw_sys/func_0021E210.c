@@ -1,15 +1,7 @@
 /* printR_fileserv (src/DBG/dbsw_sys.c, beta debug symbols, align) */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct CmdServStat CmdServStat;
-struct CmdServStat
-{
-	int qsize;
-	int qlen;
-	int id;
-	int last_id;
-	int clen;
-};
 int fsGetStat();
 void printR_cmdserv();
 void printR_fileserv();
