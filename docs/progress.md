@@ -3484,3 +3484,5 @@ Later findings on the same work:
 - `vbSetRefView` (19C530) builds the camera matrix from eye point, target and roll; the matrix of an object can be taken off as a third step.
 - An argument such as `&p->x40` is computed after plain register arguments when the prototype gives its exact pointer type, and before them with `void *`.
 - `if (!(n > 0))` stored in a variable keeps the `sltu`/`xori` pair.
+- `func_0019B0A0` fades the seven music tracks of a room in and out. Its unused test `in == 0 || (in != 0 && out != 0)` is an assertion that does
+  nothing: `c ? (void)0 : (void)0` still compiles the condition, an empty `if` does not.
