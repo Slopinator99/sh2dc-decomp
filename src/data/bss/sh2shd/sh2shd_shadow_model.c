@@ -21,7 +21,15 @@ char D_01136782[2];
 char D_01136784[2];
 char D_01136786[90];
 
-unsigned char D_011367E0[0x1]; /* type not known */
+#ifdef VERSION_2001
+#ifdef VERSION_PAL
+short D_011367E0;
+#else
+char D_011367E0;
+#endif
+#else
+short D_011367E0;
+#endif
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 char D_011367E2;

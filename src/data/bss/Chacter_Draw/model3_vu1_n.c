@@ -4,7 +4,8 @@ int D_00452568;
 s32 D_00452570;
 s32 D_00452578;
 
-unsigned char D_00452580[0x240]; /* type not known */
+typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
+QWord D_00452580[36]; /* packet; size: room up to the next variable */
 
 typedef struct { s8 p0[0x80]; } Pl;
 typedef struct { f32 x0[4]; f32 x10[4]; f32 x20[4]; f32 x30; f32 x34; f32 x38; f32 x3C; } El;
@@ -13,7 +14,7 @@ D1 *D_004527C0;
 s32 D_004527C8;
 D1 D_00452800[1];
 
-unsigned char D_00453000[0x800]; /* type not known */
+unsigned char D_00453000[0x800]; /* set up by InitAllDataOne; size: room up to the next variable */
 
 s32 D_00453800;
 s32 D_00453808;

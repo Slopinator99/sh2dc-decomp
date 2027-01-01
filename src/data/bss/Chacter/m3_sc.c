@@ -7,7 +7,8 @@ QVec D_003FFD60;
 QVec D_003FFD70;
 QVec D_003FFD80;
 
-unsigned char D_003FFD90[0x6800]; /* type not known */
+typedef struct Chr340 { int id; unsigned char pad4[0x1D8]; struct Chr340 *next; unsigned char pad1E0[0x340 - 0x1E0]; } Chr340;
+Chr340 D_003FFD90[32];
 
 typedef struct { char pad[0x1DC]; void *next; } Node;
 Node *D_00406590;

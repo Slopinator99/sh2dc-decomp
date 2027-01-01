@@ -3691,8 +3691,12 @@ the tracker. Zero bytes that only align the next proven object are counted with 
   and that none reaches into the next. This does not prove a size: a declared size is as good as its declaration, and an
   array declared without a count gets the room up to the next variable, which is an upper limit. That is the case for 436
   arrays with 25.0 of the 28.3 MB.
-- 83 variables are only bytes ("type not known"); 1.1 MB of them, at 0x1E08890, lie where the dummy overlays XXX, YYY and
-  ZZZ are loaded (0x1E08700). About 0.1 MB behind 93 variables is not described.
+- Buffers the code only passes on are bytes, with a comment that names the function that uses them. 1.1 MB at 0x1E08890 lie
+  where the dummy overlays XXX, YYY and ZZZ are loaded (0x1E08700). About 0.1 MB behind 98 variables is not described.
+- `src/data/bss/overlays/`: 222 variables of the overlays (NTSC-U), checked the same way against the memory the overlay header
+  asks for (word 5). That is 28.8 KB, of which the code names 0.9 KB. Part of the rest is filling up to 128 bytes; GX/AEE,
+  GX/TWE, GZ/EMR, GZ/ERB, GZ/ERC and GZ/ESU each have about 3.3 KB that no code names. What it was for is not known.
+- `gx_tww`: USA and Japan 2001 do not have 0x1F2E9C8 and 0x1F2E9D0.
 - The file a variable belongs to follows from who uses it. 713 are used by several files and are in `unknown_file.c`.
 - 2001: 102 variables are not used there. Eight more pairs of our names are one variable in 2001 and are defined once.
   0x11367E2 is a single byte in USA and Japan 2001.

@@ -50,4 +50,4 @@ unsigned char D_01236267;
 u8 D_01236268;
 u8 D_01236269;
 unsigned char D_0123626A;
-unsigned char D_0123626B;
+u8 D_0123626B[V2001(1, 280581)];

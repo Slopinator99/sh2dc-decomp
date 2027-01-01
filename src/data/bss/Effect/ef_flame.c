@@ -9,4 +9,5 @@ Vec4 D_011DD0A0;
 float D_011DD0B0[12];
 f32 D_011DD0E0[12][4];
 
-unsigned char D_011DD1A0[0x14d00]; /* type not known */
+typedef struct { unsigned char use; char pad1[0xF]; void *id; char pad14[0x940 - 0x14]; } FlameObj;
+FlameObj D_011DD1A0[36];

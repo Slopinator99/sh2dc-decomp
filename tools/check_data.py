@@ -273,7 +273,7 @@ class Overlay(Check):
         us = path.read_bytes()
         mine = Path(str(path).replace("ntsc-u", self.version)).read_bytes()
         _, _, self.base, text, _, bss = struct.unpack("<6I", us[:24])
-        _, _, self.at, mine_text, _, _ = struct.unpack("<6I", mine[:24])
+        _, _, self.at, mine_text, _, self.own_bss = struct.unpack("<6I", mine[:24])
         self.text, self.end = self.base + 0x40 + text, self.base + len(us) + bss
         self.lo, self.hi = self.at + 0x40 + mine_text, self.at + len(mine)  # the data of the overlay
         self.rom = main.rom + bytes(self.at - VRAM - len(main.rom)) + mine
@@ -317,7 +317,7 @@ def check_overlay(main, name):
         o = o if o.exists() else ROOT / f"build/ntsc-u/overlays/{name}/{src.stem}.o"
         if o.exists():
             c.run(o, src.relative_to(ROOT).as_posix())
-    for src in (ROOT / f"src/data/overlays/{name}.c", ROOT / f"src/data/untyped/overlays/{name}.c"):
+    for src in (ROOT / f"src/data/{d}{name}.c" for d in ("overlays/", "untyped/overlays/", "bss/overlays/")):
         if src.exists():
             c.run(object_of(c.version, src, src.read_text()), src.relative_to(ROOT).as_posix())
     # an overlay file is filled up with zeros to a multiple of 128 bytes
@@ -388,16 +388,23 @@ def setup():
 
 def variables(c):
     """Variables without a start value have no bytes to compare. What can be checked in every version: each one lies between
-    the end of the data and the first overlay, and none reaches into the next. Returns (bytes described, bytes in all)."""
+    the end of the data and the first overlay, and none reaches into the next; for an overlay, inside the memory its header
+    asks for. Returns (bytes described, bytes in all)."""
+    if isinstance(c, Overlay):
+        return inside(c, c.hi, c.hi + c.own_bss)
     lo, name = VRAM + len(c.rom), overlay_names(c.version)[0]
     path = ROOT / re.search(r"target_path: (\S+)", (ROOT / f"config/ntsc-u/overlays/{name}.yaml").read_text()).group(1)
     hi = struct.unpack_from("<I", Path(str(path).replace("ntsc-u", c.version)).read_bytes(), 8)[0]
+    return inside(c, lo, hi)
+
+
+def inside(c, lo, hi):
     last = (lo, "", "the data")
     for s, e, file, sym in sorted(c.bss):
         if s < last[0]:
             c.errors.append(f"{file}: {sym} at {s:#x} lies inside {last[2]} (up to {last[0]:#x})")
         if e > hi:
-            c.errors.append(f"{file}: {sym} ends at {e:#x}, behind the end of the memory of the main executable ({hi:#x})")
+            c.errors.append(f"{file}: {sym} ends at {e:#x}, behind the end of this memory ({hi:#x})")
         last = max(last, (e, file, sym))
     return sum(e - s for s, e, *_ in c.bss), hi - lo
 
@@ -428,11 +435,13 @@ def report(version):
     res = {"open": len(c.rom) - covered(every, VRAM, end), "proven": covered(sp, VRAM, 1 << 32), "extracted": covered(ex, VRAM, 1 << 32), "total": len(c.rom) - code, "sections": per,
            "differ": len(c.errors), "not_placed": len(c.skipped)}
     proven = total = 0
+    over = [0, 0, 0]
     for name in overlay_names(version):
         o = check_overlay(c, name)
+        over = [x + y for x, y in zip(over, (*variables(o), len(o.bss)))]
         proven, total = proven + covered(spans(o.claims, o.rom), o.lo, o.hi), total + o.hi - o.lo
         c.errors += [f"{name}: {e}" for e in o.errors]
-    res["variables"] = (*bss, len(c.bss))
+    res["variables"], res["overlay_variables"] = (*bss, len(c.bss)), over
     res["overlays"], res["differ"] = (proven, total), len(c.errors)
     out = ROOT / f"build/{version}/data.json"
     out.write_text(json.dumps({**res, "spans": sp}))

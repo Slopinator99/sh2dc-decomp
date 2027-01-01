@@ -4,9 +4,9 @@ s32 D_00E55E70;
 s32 D_00E55E80;
 s32 D_00E55E84;
 
-unsigned char D_00E56110[0x4]; /* type not known */
+int D_00E56110; /* first of a field in entries of 0x90 bytes */
 
-unsigned char D_00E56114[0x4]; /* type not known */
+int D_00E56114; /* first of a field in entries of 0x90 bytes */
 
 typedef struct { int x8; char pad[0x8C]; } Ent90;
 Ent90 D_00E56118[5];

@@ -26,7 +26,8 @@ s32 D_010F6E30[4];
 float D_010F6E40[4];
 s32 D_010F6E50;
 
-unsigned char D_010F6E60[0x10]; /* type not known */
+typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
+QWord D_010F6E60; /* written word by word by func_0019CB00 */
 
 #ifndef VERSION_2001
 float D_010F6E70;
@@ -39,11 +40,11 @@ f32 D_010F6EA4;
 char D_010F6EB0[4];
 f32 D_010F6EB4;
 
-unsigned char D_010F6F10[0x30]; /* type not known */
+QWord D_010F6F10[3]; /* written word by word by func_0019CB00 */
 
 f32 D_010F6F40;
 
-unsigned char D_010F6F50[0x14]; /* type not known */
+QWord D_010F6F50; /* written word by word by func_0019CB00 */
 
 s32 D_010F6F64;
 s32 D_010F6F70[4];

@@ -1,8 +1,9 @@
 /* Variables without a start value of src/DBG/shDBG_fontHandle.c (which file they belong to follows from who uses them). Sorted by address. */
 typedef int s32;
 
-unsigned char D_01181300[0x100]; /* type not known */
+typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
+QWord D_01181300[16]; /* packet */
 
-unsigned char D_01181400[0x40]; /* type not known */
+QWord D_01181400[4]; /* packet */
 
 s32 D_01181440[65536];

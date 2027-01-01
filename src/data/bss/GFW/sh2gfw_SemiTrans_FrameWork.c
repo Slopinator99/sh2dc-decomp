@@ -8,9 +8,10 @@ s32 D_011C1538;
 u32 D_011C1540[16];
 s32 D_011C1580;
 
-unsigned char D_011C1590[0x80]; /* type not known */
+typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
+QWord D_011C1590[8]; /* draw settings for VU0 */
 
-unsigned char D_011C1610[0x80]; /* type not known */
+QWord D_011C1610[8]; /* draw settings for VU0 */
 
 s32 D_011C1690;
 s32 D_011C1694;

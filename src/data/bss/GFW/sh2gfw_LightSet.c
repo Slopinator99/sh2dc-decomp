@@ -24,15 +24,16 @@ short D_00E55CDA;
 short D_00E55CDC;
 f32 D_00E55CE0;
 
-unsigned char D_00E55CF0[0x10]; /* type not known */
+typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
+QWord D_00E55CF0; /* written by func_002BDE38 */
 
 f32 D_00E55D00;
 
-unsigned char D_00E55D10[0x10]; /* type not known */
+QWord D_00E55D10; /* written by func_002BDE38 */
 
 f32 D_00E55D20;
 
-unsigned char D_00E55D30[0x10]; /* type not known */
+QWord D_00E55D30; /* written by func_002BDE38 */
 
 char D_00E55D40[64];
 s32 D_00E55D80[4];

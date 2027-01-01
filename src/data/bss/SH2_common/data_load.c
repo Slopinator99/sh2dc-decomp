@@ -8,6 +8,6 @@ u16 D_011D1E80[2048];
 u8 D_0128AA80[4096];
 u8 D_0128BA80[61440];
 
-unsigned char D_0129AA80[0x1000]; /* type not known */
+unsigned char D_0129AA80[0x1000]; /* file read by func_00215830, 0x1000 bytes are copied */
 
-unsigned char D_0129BA80[0x2f000]; /* type not known */
+unsigned char D_0129BA80[0x2f000]; /* file read by func_00215830; size: room up to the next variable */

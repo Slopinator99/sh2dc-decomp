@@ -2,6 +2,6 @@
 typedef unsigned int u32;
 u32 D_011F68B0;
 
-unsigned char D_011F68C0[0x28]; /* type not known */
+char D_011F68C0[0x28]; /* text made by func_0025BA10 */
 
 int D_011F68E8;

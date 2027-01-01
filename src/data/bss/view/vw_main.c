@@ -5,10 +5,10 @@ typedef struct { f32 x, y, z, w; } V;
 V D_011019E0;
 V D_011019F0;
 s32 D_01101A00;
-
-unsigned char D_01101A04[0xc]; /* type not known */
-
 s32 D_01101A10;
+
+void *D_01101A04; /* points to D_01101A10 */
+
 char D_01101A20[48];
 f32 D_01101A50;
 f32 D_01101A54;

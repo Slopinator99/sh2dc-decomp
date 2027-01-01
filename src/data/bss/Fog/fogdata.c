@@ -10,7 +10,7 @@ unsigned short D_005BA3F8;
 unsigned int D_005BA3FC;
 
 #ifndef VERSION_2001
-unsigned char D_005BA400[0x4]; /* type not known */
+int D_005BA400;
 #endif
 
 s32 D_005BA404;

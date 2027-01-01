@@ -9,4 +9,4 @@ s32 D_011F2730;
 unsigned char D_011F2740[1024];
 s32 D_011F2B40[5];
 
-unsigned char D_011F2B54[0x70c]; /* type not known */
+unsigned char D_011F2B54[0x70c]; /* part of the table func_00221570 looks up, entries not known */

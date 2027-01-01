@@ -32,8 +32,8 @@ u8 D_003FFAAD;
 unsigned char D_003FFAB1;
 unsigned char D_003FFAB4;
 
-unsigned char D_003FFAB5[0x2]; /* type not known */
-
+typedef struct { unsigned char lo : 4; unsigned char hi : 4; } Nibbles;
+Nibbles D_003FFAB5;
 unsigned char D_003FFAB7;
 s8 D_003FFAB8;
 s8 D_003FFAB9;
@@ -204,17 +204,18 @@ u8 D_0058B528[8];
 u8 D_0058B530[8];
 
 #ifndef VERSION_2001
-unsigned char D_005BA334[0xc]; /* type not known */
+float D_005BA334[3]; /* the first one is read by func_00171BC0 */
 #endif
 
 u8 D_005BA360[16];
 
+typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
 #ifndef VERSION_2001
-unsigned char D_005BA380[0x10]; /* type not known */
+QWord D_005BA380;
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_005BA39C[0x4]; /* type not known */
+float D_005BA39C;
 #endif
 
 int D_005BD440;
@@ -240,11 +241,11 @@ int D_0064DE24;
 int D_0064DE28;
 int D_0064DE2C;
 
-unsigned char D_0064EE30[0x80]; /* type not known */
+QWord D_0064EE30[8]; /* packet */
 
-unsigned char D_0064EEB0[0x100]; /* type not known */
+QWord D_0064EEB0[16]; /* packet */
 
-unsigned char D_0064EFB0[0xa00]; /* type not known */
+QWord D_0064EFB0[160]; /* packet; size: room up to the next variable */
 
 int D_0064F9B0;
 int D_0064F9B8;
@@ -629,7 +630,7 @@ s8 D_011C1790;
 s8 D_011C1798;
 
 #ifndef VERSION_2001 /* the same variable as the one at 0x11C17B0 there */
-unsigned char D_011C17A0[0x10]; /* type not known */
+int D_011C17A0[4]; /* start of the struct Opt of func_001F6010 */
 #endif
 
 char D_011C17B0;
@@ -761,9 +762,7 @@ u8 D_011F33DC;
 
 s8 D_011F33E4[1184];
 s8 D_011F3884[12];
-
-unsigned char D_011F3890[0x30]; /* type not known */
-
+unsigned short D_011F3890[13];
 s8 D_011F38C0[EACH(5184, 5184, 5184, 5184, 5184, 5168, 5168)];
 s8 D_011F4D00[EACH(1520, 1520, 1520, 1520, 1520, 1536, 1536)];
 s32 D_011F5318;
@@ -797,7 +796,7 @@ int D_011F5C58;
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_011F5C60[0x90]; /* type not known */
+QWord D_011F5C60[9]; /* packet */
 #endif
 
 int D_011F5CF0[4];
@@ -889,7 +888,12 @@ unsigned char D_0123625F;
 unsigned char D_01236260;
 unsigned char D_01236261;
 unsigned char D_01236262;
-char D_0123626C[V2001(280596, 1)];
+char D_0123626C[V2001(20, 1)];
+
+#ifndef VERSION_2001
+u8 D_01236280[280576];
+#endif
+
 u8 D_0127AA80[12288];
 u8 D_0127DA80[4096];
 u8 D_0127EA80[16384];
@@ -897,16 +901,16 @@ u8 D_01282A80[32768];
 s8 D_0137AE80[81920];
 s8 D_0138EE80[54272];
 
-unsigned char D_0139E280[0x1c800]; /* type not known */
+unsigned char D_0139E280[0x1c800]; /* work memory of the save menu, D_011F3300 points to it; size: room up to the next variable */
 
 char D_013BAA80[65536];
 
 #ifndef VERSION_2001
-unsigned char D_01E08800[0x40]; /* type not known */
+unsigned char D_01E08800[0x40]; /* memory the dummy overlays XXX, YYY and ZZZ are loaded into */
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_01E08840[0x40]; /* type not known */
+unsigned char D_01E08840[0x40]; /* the same */
 #endif
 
 #ifndef VERSION_2001
@@ -914,7 +918,7 @@ u8 D_01E08880[16];
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_01E08890[0x1141f0]; /* type not known */
+unsigned char D_01E08890[0x1141f0]; /* the same; size: room up to the next variable */
 #endif
 
 int D_01F1CA80;
@@ -1057,34 +1061,35 @@ typedef struct { s32 p[9]; s32 x24; } Cd_01F21340;
 Cd_01F21340 D_01F21340;
 A4 D_01F21368[6];
 
-unsigned char D_01F21380[0x80]; /* type not known */
+typedef struct { unsigned int ps : 8, ds : 24; unsigned int x4; unsigned int x8, xC; int x10, x14; char x18[0x50]; } PadReply;
+PadReply D_01F21380;
 
 #ifndef VERSION_2001
-unsigned char D_01F22400[0x200]; /* type not known */
+int D_01F22400[0x80]; /* registers saved by the library function func_002B1780 */
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_01F22600[0x8]; /* type not known */
+unsigned long long D_01F22600; /* register saved by the library function func_002B1780 */
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_01F22608[0x8]; /* type not known */
+unsigned long long D_01F22608; /* register saved by the library function func_002B1780 */
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_01F22610[0x8]; /* type not known */
+unsigned long long D_01F22610; /* register saved by the library function func_002B1780 */
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_01F22618[0x8]; /* type not known */
+unsigned long long D_01F22618; /* register saved by the library function func_002B1780 */
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_01F22620[0x8]; /* type not known */
+unsigned long long D_01F22620; /* register saved by the library function func_002B1780 */
 #endif
 
 #ifndef VERSION_2001
-unsigned char D_01F22628[0x18]; /* type not known */
+int D_01F22628[6]; /* for func_002B1780; it writes the first word */
 #endif
 
 typedef struct { s32 p[9]; s32 x24; } Cd_01F22640;
@@ -1125,7 +1130,7 @@ Q_01F23F80 D_01F23F80[2][4];
 typedef struct { int cmd, port, slot, a, b, c; int pad[26]; } Buf_01F24080;
 Buf_01F24080 D_01F24080;
 
-unsigned char D_01F24100[0x140]; /* type not known */
+int D_01F24100[0x50]; /* for the library function func_002BD6E0; size: room up to the next variable */
 
 s32 D_01F24240[16];
 
@@ -1133,11 +1138,13 @@ typedef struct { s32 p[9]; s32 x24; } Cd_01F24280;
 Cd_01F24280 D_01F24280;
 u8 D_01F242C0[4352];
 
-unsigned char D_01F253C0[0x40]; /* type not known */
+unsigned char D_01F253C0[0x40]; /* receive buffer of a library call (func_002BDA40) */
 
-unsigned char D_01F25400[0x18]; /* type not known */
+typedef struct { int class_; unsigned int sign; int normal_exp; unsigned long long fraction; } NanDouble;
+NanDouble D_01F25400; /* __thenan_df of the compiler library, all zeros */
 
-unsigned char D_01F25418[0x10]; /* type not known */
+typedef struct { int class_; unsigned int sign; int normal_exp; unsigned int fraction; } NanFloat;
+NanFloat D_01F25418; /* __thenan_sf of the compiler library, all zeros */
 
 s32 D_01F25428;
 s32 D_01F2542C;

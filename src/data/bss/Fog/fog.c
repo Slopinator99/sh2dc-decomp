@@ -27,8 +27,8 @@ f32 D_005BA3A4;
 f32 D_005BA3A8;
 float D_005BA3AC;
 
-unsigned char D_005BA3B0[0x10]; /* type not known */
-
+typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
+QWord D_005BA3B0;
 f32 D_005BA3C0;
 f32 D_005BA3C4;
 f32 D_005BA3C8;
@@ -43,7 +43,7 @@ short D_005BA3E8;
 char D_005BA3EA[V2001(2, 4)];
 
 #ifndef VERSION_2001
-unsigned char D_005BA3EC[0x2]; /* type not known */
+short D_005BA3EC;
 #endif
 
 s16 D_005BA3EE;

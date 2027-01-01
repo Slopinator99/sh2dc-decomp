@@ -1,7 +1,9 @@
 /* Variables without a start value of src/LoadBg/loadbg_2x2.c (which file they belong to follows from who uses them). Sorted by address. */
 typedef int s32;
 
-unsigned char D_0120D9C4[0x54c]; /* type not known */
+unsigned char D_012356E0[0x20]; /* list that func_00265B80 sets up */
+
+void *D_0120D9C4; /* points to D_012356E0 */
 
 typedef struct { s32 p[3]; void *f; } Se;
 Se *D_0120DF10;
@@ -14,12 +16,11 @@ s32 D_0120DF5C;
 s32 D_0120DF60;
 s32 D_0120DF64;
 
-unsigned char D_012356E0[0x20]; /* type not known */
+unsigned char D_01235700[0x20]; /* list that func_00265AF0 sets up */
 
-unsigned char D_01235700[0x20]; /* type not known */
+typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
+QWord D_01235720[6]; /* six entries for func_00265B80 */
 
-unsigned char D_01235720[0x60]; /* type not known */
+QWord D_01235780[80]; /* 0x50 entries for func_00265AF0 */
 
-unsigned char D_01235780[0x500]; /* type not known */
-
-unsigned char D_01235C80[0x520]; /* type not known */
+QWord D_01235C80[82]; /* for func_00265AF0; size: room up to the next variable */

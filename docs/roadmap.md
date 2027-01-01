@@ -43,7 +43,7 @@ The reasons are evidence, not proof, except for newlib. The 60 `asm` functions o
 
 The share of C stays below 100%, because part of the original was never C.
 
-## Stage 2: data in source
+## Stage 2: data in source (done; types of 33 KB and some sizes stay open)
 
 The biggest open piece. Code is proven byte by byte; strings, tables and variables still come from the original files.
 
@@ -62,9 +62,10 @@ That is a statement about bytes, not about meaning. `src/data/untyped` holds wha
 them zeros) and 89 with 2 KB in the overlays. Their layout is read off the values only. Typing it is
 stage 3 work.
 
-Step 5: `src/data/bss` defines 2,116 variables (NTSC-U) that describe 99.6% of the 28 MB of memory without start values; they
-fit without overlap in every version. There are no bytes to compare, so sizes are not proven: 83 of them (2.9 MB, mostly
-buffers) have no type yet, and the size of open arrays (436, 25 MB) is only what fits before the next variable.
+Step 5: `src/data/bss` defines 2,117 variables (NTSC-U) that describe 99.6% of the 28 MB of memory without start values, and
+222 variables of the overlays. They fit without overlap in every version. There are no bytes to compare, so this is weaker
+than the rest: the size of 436 open arrays (25 MB) is only what fits before the next variable, and a few large buffers are
+plain bytes with a note on what uses them. Of the 28.8 KB the overlays ask for, the code names only 0.9 KB.
 
 Large blocks that are really assets (models, textures, sound, text of the game) are not written into the source: they
 are extracted from the user's own files at build time.
