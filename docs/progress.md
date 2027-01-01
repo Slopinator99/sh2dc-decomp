@@ -3551,3 +3551,23 @@ an entry is no longer an `asm` block. Four are open: 00101440, 00153FC0, 001551B
   without a flags line, a return address in a temporary register in none.
 - `func_00211420` (`asm f32`) was counted as C until now, because the tools only looked for `asm void`. In five water
   files the C function was counted as the `asm` one instead of the helper in the same file. Both are fixed.
+
+## Data in source: the check and the first two files (2027-01-01)
+
+`tools/check_data.py` (`make data`, also part of `make tracker`) compares every variable, table and string that the
+compiler makes from source with the original file, in all seven versions. A named variable has its address in its name; for
+a string or a jump table without a name, the original code that points to it says where it lies. Addresses inside the data
+are filled in for the version first. A wrong value, a variable without an address, or two references that disagree, stops
+the tracker. Zero bytes that only align the next proven object are counted with it.
+
+- It found two mistakes that matching code could not show. In the save routine (`func_0022CE90`) step 10 went to the code of
+  step 11, so our C would have skipped making the file name; and the sound table of `func_0020ADE0` has -1 in a byte that
+  no code reads.
+- Data that does not come with a function is in `src/data/`, one file per original source file. First two:
+  `SH2_common/data_load.c` (message files per menu and stage) and `Event/stg_name.c` (map blocks per room).
+- Differences between the versions in these two: the 2001 releases have `item_msg`, `memo_msg` and `m_card_msg` where the
+  later ones have `item_x_msg` and so on; USA and Japan 2001 have two languages instead of six, no stages 53 to 58 (*Born
+  From a Wish*) and one more letter file (`letter_w0_msg`), and room 213 there loads blocks 13 to 16 instead of 9 to 12.
+- The table of files (3,894 names with container, offset and size, about 207 KB of the 270 KB of constants) describes the
+  disc, so it is to be extracted, not written. Source refers to an entry by its path: `F_data_etc_message_...`; the check
+  looks the path up in the table of each version (`include/file_entry.h`).

@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Compare the data that comes from source with the original files, per section and per version.
+
+  tools/check_data.py                all versions whose files and objects are there
+  tools/check_data.py pal-dc ...     only these
+
+Reads the objects of the last build. Two kinds of data come from source:
+  - what a function's own file brings along (jump tables, strings, templates of local arrays, static tables);
+  - src/data/**/*.c, data that belongs to a source file or to several functions.
+A variable has its address in its name (D_<NTSC-U address>, or config/ntsc-u/symbol_names.txt), moved to the version with
+its shifts.txt. The compiler's own objects (@123) have no name: the original code or table that points to one tells where
+it is. The bytes, with every address in them filled in, must be equal to the user's file there.
+
+Nothing here counts as proven because it was copied: only bytes the compiler made from source are compared.
+Writes build/<version>/data.json. Exit status 1 if any byte differs.
+"""
+import bisect
+import concurrent.futures
+import json
+import re
+import struct
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import apply_names
+import link_pal
+import srcpaths
+
+VRAM = 0x100000
+ALL = ("ntsc-u", "pal-dc", "ntsc-k", "ntsc-j-saigo", "pal-2001", "ntsc-u-2001", "ntsc-j-2001")
+RODATA = 0x3BD800  # constants from here to the end of the file (NTSC-U v2.01), variables with a start value before it
+HI, LO, W32, J26 = 5, 6, 2, 4
+
+
+class Obj:
+    """What the check needs from an ELF object."""
+
+    def __init__(self, path):
+        d = path.read_bytes()
+        sh = link_pal.sections(d)
+        self.data = [d[s[4]:s[4] + s[5]] if s[1] != 8 else bytes(s[5]) for s in sh]
+        self.kind = [s[10] for s in sh]
+        self.nobits = [s[1] == 8 for s in sh]
+        self.syms, self.rel = [], {}
+        for s in sh:
+            if s[1] == 2:
+                names = self.data[s[6]]
+                for o in range(s[4], s[4] + s[5], 16):
+                    n, v, size, info, _, sec = struct.unpack_from("<IIIBBH", d, o)
+                    self.syms.append((names[n:names.index(b"\0", n)].decode("latin-1"), v, size, info & 15, sec))
+        for s in sh:
+            if s[1] == 9:
+                self.rel[s[7]] = [(o, i >> 8, i & 255) for o, i in struct.iter_unpack("<II", d[s[4]:s[4] + s[5]])]
+
+
+OBJS = {}
+
+
+def load(path):
+    if path not in OBJS:
+        OBJS[path] = Obj(path)
+    return OBJS[path]
+
+
+def s16(x):
+    return (x & 0xFFFF) - ((x & 0x8000) << 1)
+
+
+class Check:
+    def __init__(self, version):
+        self.version = version
+        self.claims, self.errors, self.skipped = [], [], []  # claims: (start, end, file)
+        if version == "ntsc-u":
+            self.rom = (ROOT / "rom/ntsc-u/SLUS_202.28").read_bytes()[0x800:0x800 + 0x2FF600]
+            self.move, self.gone = (lambda a: a), set()
+        else:
+            if version != "pal-dc":
+                link_pal.select(version)
+            self.rom = link_pal.ROM.read_bytes()[link_pal.OFF:link_pal.OFF + link_pal.SIZE]
+            self.move, self.gone = link_pal.Shifts(link_pal.CFG / "shifts.txt"), set()
+            f = link_pal.CFG / "functions.txt"
+            if f.exists():
+                rows = [l.split() for l in f.read_text().splitlines() if l[:1] == "0"]
+                self.move.exact = {int(r[2], 0): int(r[0], 0) for r in rows if r[2] != "-"}
+                self.gone = {s for s, _ in FUNCS} - self.move.exact.keys()
+
+        self.files = self.file_table()
+
+    def file_table(self):
+        """symbol name (F_path) -> address of its entry in this version's table of files: { place, path }"""
+        name = re.search(rb"data/etc/message/common_msg_\w*\.mes\0", self.rom)
+        if not name:
+            return {}
+        at = self.rom.find(struct.pack("<I", name.start() + VRAM)) - 4
+
+        def path(entry):
+            p = struct.unpack_from("<I", self.rom, entry + 4)[0] - VRAM
+            m = re.compile(rb"[\x21-\x7e]+[./][\x21-\x7e]*\0").match(self.rom, p) if 0 <= p < len(self.rom) else None
+            return m and m[0][:-1].decode()
+
+        while path(at - 8):
+            at -= 8
+        out = {}
+        while p := path(at):
+            out.setdefault("F_" + re.sub(r"\W", "_", p), at + VRAM)
+            at += 8
+        return out
+
+    def word(self, a):
+        return struct.unpack_from("<I", self.rom, a - VRAM)[0]
+
+    def address(self, name):
+        """original address of a named symbol in this version, or None"""
+        if name in NAMES:
+            return self.move(NAMES[name])
+        if name[:2] == "F_":
+            return self.files.get(name)
+        if m := re.fullmatch(r"(?:D|func|jtbl)_(PAL_)?([0-9A-F]{8})", name):
+            a = int(m[2], 16)
+            return link_pal.fixed(a) if m[1] else self.move(a)
+        return None
+
+    def run(self, path, file, functions=True):
+        """every data object of the object file `path`"""
+        o = load(path)
+        at = {}  # (section, offset) -> address
+        # named symbols first: functions (their code is proven by the link) and variables
+        for name, v, size, kind, sec in o.syms:
+            if kind in (1, 2) and 0 < sec < 0xFF00 and (a := self.address(name)) is not None:
+                if kind == 2 and not functions or kind == 2 and NAMES.get(name, int(name[-8:], 16) if name[:5] == "func_" else 0) in self.gone:
+                    continue
+                at[sec, v] = a
+        objects = {(s[4], s[1]): (s[0], s[2]) for s in o.syms if s[3] == 1 and 0 < s[4] < 0xFF00}
+        done, todo = set(), [k for k in at]
+        where = {}
+
+        def found(sec, v, a, by):
+            """the object at (sec, v) lies at a, says the original"""
+            if where.setdefault((sec, v), a) != a:
+                self.errors.append(f"{file}: {objects.get((sec, v), ('?',))[0]} at {where[sec, v]:#x} and {a:#x} ({by})")
+            elif (sec, v) not in at:
+                at[sec, v] = a
+                todo.append((sec, v))
+
+        def resolve(i, addend):
+            """(section, offset of the object, offset in it) for a reference to symbol i"""
+            name, v, size, kind, sec = o.syms[i]
+            if not 0 < sec < 0xFF00:
+                return None
+            if kind == 3:  # section symbol: the object that holds the address
+                starts = sorted(x for s, x in objects if s == sec)
+                n = bisect.bisect_right(starts, v + addend) - 1
+                return (sec, starts[n], v + addend - starts[n]) if n >= 0 else None
+            return sec, v, addend
+
+        while todo:
+            sec, v = todo.pop()
+            if (sec, v) in done:
+                continue
+            done.add((sec, v))
+            base = at[sec, v]
+            sym = next((s for s in o.syms if s[4] == sec and s[1] == v and s[3] in (1, 2)), None)
+            if sym is None:
+                continue
+            size, code = sym[2], sym[3] == 2
+            rel = [r for r in o.rel.get(sec, ()) if v <= r[0] < v + size]
+            mine = bytearray(o.data[sec][v:v + size])
+            if not base - VRAM + size <= len(self.rom) or base < VRAM:
+                if not o.nobits[sec]:
+                    self.skipped.append((base, file, sym[0]))
+                continue
+            his = {}
+            for off, i, t in rel:
+                p = off - v
+                if t == HI:
+                    his.setdefault(i, []).append((off, struct.unpack_from("<I", mine, p)[0]))
+                elif t == LO and code:
+                    if o.syms[i][4] == 0 or o.syms[i][4] >= 0xFF00 or o.syms[i][0][:5] == "func_":
+                        continue
+                    hs = [h for h in his.get(i, ()) if h[0] < off] or his.get(i, ())
+                    if not hs:
+                        continue
+                    ho, hw = hs[-1]
+                    lw = struct.unpack_from("<I", mine, p)[0]
+                    addend = ((hw & 0xFFFF) << 16) + s16(lw)
+                    real = ((self.word(base + ho - v) & 0xFFFF) << 16) + s16(self.word(base + p))
+                    if (r := resolve(i, addend)) and not o.nobits[r[0]]:
+                        found(r[0], r[1], real - r[2], f"code at {base + p:#x}")
+                elif t == W32 and not code:
+                    val = struct.unpack_from("<I", mine, p)[0]
+                    target = self.address(o.syms[i][0])
+                    if target is None:
+                        r = resolve(i, val - (1 << 32 if val >> 31 else 0))
+                        if r is None:
+                            self.errors.append(f"{file}: no address for {o.syms[i][0]}")
+                            continue
+                        if (r[0], r[1]) not in at:
+                            found(r[0], r[1], self.word(base + p) - r[2], f"table at {base + p:#x}")
+                        target, val = at[r[0], r[1]] + r[2], 0
+                    struct.pack_into("<I", mine, p, target + val & 0xFFFFFFFF)
+            if code or o.nobits[sec]:
+                continue
+            real = self.rom[base - VRAM:base - VRAM + size]
+            if mine == real:
+                self.claims.append((base, base + size, file, bytes(mine)))
+            else:
+                p = next(i for i in range(size) if mine[i] != real[i])
+                self.errors.append(f"{file}: {sym[0]} differs at {base + p:#x} (+{p:#x}): {mine[p:p + 8].hex()} is {real[p:p + 8].hex()}")
+        for (sec, v), (name, size) in objects.items():
+            if (sec, v) not in done and not o.nobits[sec] and size:
+                if file.startswith("src/data/"):
+                    self.errors.append(f"{file}: {name} has no address in this version")
+                self.skipped.append((None, file, name))
+
+
+def spans(claims, rom):
+    """the claimed ranges joined; zero bytes that align the next object (less than 16) belong to it"""
+    out = []
+    for s, e, *_ in sorted(claims):
+        if out and s - out[-1][1] < 16 and not any(rom[out[-1][1] - VRAM:max(s, out[-1][1]) - VRAM]):
+            out[-1][1] = max(out[-1][1], e)
+        else:
+            out.append([s, e])
+    return out
+
+
+def covered(sp, lo, hi):
+    return sum(max(0, min(e, hi) - max(s, lo)) for s, e in sp)
+
+
+def object_of(version, src, text):
+    """the object of a source file in this version"""
+    rel = src.relative_to(ROOT).with_suffix(".o").as_posix()
+    own = f"build/{version}/{rel}"
+    if version == "ntsc-u" or link_pal.has_variant(text):
+        return ROOT / own
+    return ROOT / f"build/ntsc-u/{rel}"
+
+
+def check(version):
+    c = Check(version)
+    for src, text in SOURCES:
+        if "src/main/" in src.as_posix():
+            if text[:600].find("asm") >= 0 and re.search(r"^asm \w+ ", text, re.M) and not re.search(r"^(?!asm|static|extern|typedef)[\w ]+[ *]+\w+\([^;{]*\)\s*\{", text, re.M):
+                continue
+            if int(src.stem[5:], 16) in c.gone or int(src.stem[5:], 16) >= 0x3B0000:
+                continue
+        p = object_of(version, src, text)
+        if not p.exists():
+            sys.exit(f"{p} is missing: build {version} first")
+        c.run(p, src.relative_to(ROOT).as_posix())
+    return c
+
+
+def setup():
+    global NAMES, FUNCS, SOURCES
+    NAMES = {}
+    for l in (ROOT / "config/ntsc-u/symbol_names.txt").read_text().splitlines():
+        if m := re.match(r"(0x[0-9A-Fa-f]{8}) (\w+)", l):
+            NAMES.setdefault(m[2], int(m[1], 16))
+    for a, (_, new) in apply_names.code_names().items():
+        NAMES[new] = a
+    FUNCS = link_pal.functions()
+    SOURCES = [(p, p.read_text(encoding="utf-8", errors="replace")) for p in
+               (*sorted(srcpaths.matched().values()), *sorted((ROOT / "src/data").rglob("*.c")))]
+
+
+def report(version):
+    c = check(version)
+    sp = spans(c.claims, c.rom)
+    code = sum(e - s for s, e in FUNCS)
+    if version != "ntsc-u":
+        summary = ROOT / f"build/{version}/link/summary.json"
+        code = len(c.rom) - json.loads(summary.read_text())["data_bytes"] if summary.exists() else code
+    ro, end = c.move(RODATA), VRAM + len(c.rom)
+    per = {"data": (covered(sp, VRAM, ro), ro - VRAM - code), "constants": (covered(sp, ro, end), end - ro)}
+    res = {"proven": covered(sp, VRAM, 1 << 32), "total": len(c.rom) - code, "sections": per,
+           "differ": len(c.errors), "not_placed": len(c.skipped)}
+    out = ROOT / f"build/{version}/data.json"
+    out.write_text(json.dumps({**res, "spans": sp}))
+    return version, res, c.errors, c.skipped
+
+
+def main():
+    versions = [a for a in sys.argv[1:] if a[0] != "-"] or [v for v in ALL if (ROOT / f"build/{v}/link").exists()]
+    setup()
+    bad = False
+    with concurrent.futures.ProcessPoolExecutor(4) as pool:
+        for version, res, errors, skipped in pool.map(report, versions):
+            print(f"{version}: {res['proven']:,} of {res['total']:,} bytes of data match from source ("
+                  + ", ".join(f"{n} {a:,} / {b:,}" for n, (a, b) in res["sections"].items())
+                  + f"), {len(errors)} objects differ, {len(skipped)} not placed")
+            for e in errors[:None if "-v" in sys.argv else 8]:
+                print("   DIFFERS", e)
+            for s in skipped if "-v" in sys.argv else ():
+                print("   no place", *s[1:])
+            bad |= bool(errors)
+    return bad
+
+
+if __name__ == "__main__":
+    sys.exit(main())

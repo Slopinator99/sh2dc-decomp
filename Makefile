@@ -64,7 +64,8 @@ test-cc:
 	MWCIncludes=build $(WIBO) $(MWCC) -O2,p $(CC_FLAGS) -c build/test.c -o build/test.o
 	$(BINUTILS)-objdump -d build/test.o
 
-SRCS := $(shell find src/main -name '*.c')
+# functions (src/main) and the data that does not come with a function (src/data, checked by tools/check_data.py)
+SRCS := $(shell find src/main src/data -name '*.c')
 OBJS := $(SRCS:src/%.c=build/ntsc-u/src/%.o)
 
 build: $(OBJS)
@@ -96,7 +97,7 @@ build/ntsc-u/src/%.o: src/%.c
 	$(COMPILE)
 
 # PAL Director's Cut (SLES_511.56): the same source; only files that mention the version are compiled again.
-PAL_SRCS := $(shell grep -rl 'version\.h' src/main --include='*.c')
+PAL_SRCS := $(shell grep -rl 'version\.h' src/main src/data --include='*.c')
 PAL_OBJS := $(PAL_SRCS:src/%.c=build/pal-dc/src/%.o)
 
 build/pal-dc/src/%.o: VDEF := -DVERSION_PAL
@@ -202,6 +203,11 @@ report:
 
 clean:
 	rm -rf build asm/ntsc-u
+
+# make data: compare the data that comes from source with the original, in every version that is built
+.PHONY: data
+data: build
+	python3 $(TOOLS)/check_data.py
 
 # make tracker: prove the matched code (main and overlays), then update the progress numbers; see the script.
 .PHONY: tracker

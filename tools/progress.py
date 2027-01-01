@@ -162,7 +162,7 @@ def main():
     gauges = []
 
     # One line per version for the README, which opens to show the exact numbers. The rough percentage is the share of the
-    # version's bytes, code and data together, that comes from real C; the data all still comes from the original files.
+    # version's bytes, code and data together, that comes from real C.
     import link_pal
     data = [link_pal.US_FILE_END - link_pal.VRAM - sum(e - s for s, e in link_pal.functions()), 0]
     for cfg in (ROOT / "config/ntsc-u/overlays").glob("g[xyz]_*.yaml"):
@@ -172,6 +172,13 @@ def main():
     detail = [list(zip((main_, over), asm_part, data)) for _, _, _, main_, over in versions[:1]]
     if pal:
         detail.append(list(zip(versions[1][3:], [(p["asm"], p["asm_bytes"]) for p in pal], [p["data_bytes"] for p in pal])))
+
+    # bytes of data made from source that are equal to the original, per version: tools/check_data.py (main executable only)
+    def from_source(version):
+        p = ROOT / f"build/{version}/data.json"
+        if not p.exists():
+            sys.exit(f"{p} is missing: run tools/check_data.py first")
+        return json.loads(p.read_text())["proven"]
 
     def share_of(n, m):
         return f"{pct(n, m).strip()} ({n:,} / {m:,})"
@@ -186,6 +193,7 @@ def main():
                       f"</summary>\n\n" + "\n".join(body) + "\n\n</details>\n")
 
     for (prefix, *_), parts, (title, serial) in zip(versions, detail, MATCHED):
+        src = from_source("pal-dc" if prefix else "ntsc-u")
         both = [tuple(map(sum, zip(*x))) if isinstance(x[0], tuple) else sum(x) for x in zip(*parts)]
         rows = [("Code matched, functions", [share_of(n[0], n[1]) for n, _, _ in (*parts, both)]),
                 ("Code matched, bytes", [share_of(n[2], n[3]) for n, _, _ in (*parts, both)]),
@@ -193,15 +201,15 @@ def main():
                 ("Code in C, bytes", [share_of(n[2] - a[1], n[3]) for n, a, _ in (*parts, both)]),
                 ("Original assembly, functions", [share_of(a[0] - o, n[1]) for (n, a, _), o in zip((*parts, both), OPEN)]),
                 ("Still open, functions", [share_of(o, n[1]) for (n, _, _), o in zip((*parts, both), OPEN)]),
-                ("Data in source, bytes", [share_of(0, d) for _, _, d in (*parts, both)]),
+                ("Data in source, bytes", [share_of(s, d) for (_, _, d), s in zip((*parts, both), (src, 0, src))]),
                 ("Functions with their original name", [share_of(named, tot_n), "not counted", "-"])]
         n, a, d = both
         own = [(f"{prefix or 'us-'}{key}", what, done, total) for key, what, done, total in (
             ("matched-functions", "Code matched: functions", n[0], n[1]), ("matched-code", "Code matched: bytes", n[2], n[3]),
             ("c-functions", "Code in C: functions", n[0] - a[0], n[1]), ("c-code", "Code in C: bytes", n[2] - a[1], n[3]),
-            ("data", "Data in source: bytes", 0, d), ("names", "Original names: main", named, tot_n))]
+            ("data", "Data in source: bytes", src, d), ("names", "Original names: main", named, tot_n))]
         gauges += own
-        block(title, round(100 * (n[2] - a[1]) / (n[3] + d)),
+        block(title, round(100 * (n[2] - a[1] + src) / (n[3] + d)),
               [f"Serial: {serial}", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own] + ["", f"| | Main executable | {ov_files} overlays | Total |", "|---|---:|---:|---:|"]
               + [f"| {what} | {' | '.join(cells)} |" for what, cells in rows])
     # All versions match since 2026-12-29: tools/link_pal.py and tools/link_overlay_pal.py count what matches
@@ -217,16 +225,17 @@ def main():
             if not summary.exists():
                 sys.exit(f"{summary} is missing: run `make {version}` first (it needs rom/{version})")
             parts.append(json.loads(summary.read_text()))
+        parts[0]["data_source"], parts[1]["data_source"] = from_source(version), 0
         parts.append({k: parts[0][k] + parts[1][k] for k in parts[0]})
         measures = (("matched-functions", "Code matched: functions", lambda e: (e["matched"], e["total"])),
                     ("matched-code", "Code matched: bytes", lambda e: (e["matched_bytes"], e["total_bytes"])),
                     ("c-functions", "Code in C: functions", lambda e: (e["matched"] - e["asm"], e["total"])),
                     ("c-code", "Code in C: bytes", lambda e: (e["matched_bytes"] - e["asm_bytes"], e["total_bytes"])),
-                    ("data", "Data in source: bytes", lambda e: (0, e["data_bytes"])))
+                    ("data", "Data in source: bytes", lambda e: (e["data_source"], e["data_bytes"])))
         own = [(f"{prefix}-{key}", what, *count(parts[2])) for key, what, count in measures]
         gauges += own
         files = sum(1 for _ in (ROOT / f"rom/{version}/disc").rglob("*.BIN"))
-        block(title, round(100 * own[3][2] / (parts[2]["total_bytes"] + parts[2]["data_bytes"])),
+        block(title, round(100 * (own[3][2] + own[4][2]) / (parts[2]["total_bytes"] + parts[2]["data_bytes"])),
               [f"Serial: `{serial}`", "", "All of its code matches." if parts[2]["matched"] == parts[2]["total"] else "In progress.", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own]
               + ["", f"| | Main executable | {files} overlays | Total |", "|---|---:|---:|---:|"]
               + [f"| {what.replace(':', ',')} | {' | '.join(share_of(*count(e)) for e in parts)} |" for _, what, count in measures[:-1]]
@@ -277,7 +286,7 @@ def main():
         for part, n in (("main executable", main_), (f"{ov_files} overlays", over)):
             lines.append(f"| {name} | {part} | {n[0]} / {n[1]} ({pct(n[0], n[1]).strip()}) | "
                          f"{n[2]:,} / {n[3]:,} ({pct(n[2], n[3]).strip()}) |")
-    lines += ["", "All versions are built from the same source. Only code is proven: data (tables, text, variables) still comes from the original files.",
+    lines += ["", "All versions are built from the same source. All code is proven. Of the data (tables, text, variables) only the part in source is proven (`tools/check_data.py`); the rest still comes from the original files.",
               f"{named} of the {tot_n} main functions have an original name from the beta's debug symbols; those mapped by position are likely, not certain.",
               "The rest of this page is about the USA version (NTSC-U).", ""]
     lines.append(f"Main executable (SLUS_202.28): **{m_n} / {tot_n} functions ({pct(m_n, tot_n).strip()})**, "

@@ -1592,13 +1592,13 @@ void func_0022CE90(void) {
     case 9:
         if (D_011F3300->res < 0) {
             func_002241B0();
-        } else {
-            D_011F3300->step++;
-            func_0022DB10(D_011F3300->x2B51C);
-            func_0022AAE0(D_011F3300->name);
+            break;
         }
-        break;
+        D_011F3300->step++;
     case 10:
+        func_0022DB10(D_011F3300->x2B51C);
+        func_0022AAE0(D_011F3300->name);
+        break;
     case 11:
         if (D_011F3300->res < 0) {
             D_011F3310.fd = -1;

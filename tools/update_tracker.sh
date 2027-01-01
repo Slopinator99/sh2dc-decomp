@@ -6,7 +6,8 @@
 #   4. tools/link_pal.py pal-2001, ntsc-u-2001, ntsc-j-2001 and ntsc-j-saigo   counts what matches in the 2001 releases (in progress),
 #                                         tools/link_overlay_pal.py does the same for their overlays
 #   5. the same for ntsc-k              Korea matches
-#   6. tools/progress.py --write ...      gauges, report and README links
+#   6. tools/check_data.py               data made from source is equal to the original, in every version
+#   7. tools/progress.py --write ...      gauges, report and README links
 # If a check fails, nothing is written. Nothing is committed or pushed.
 # Needs `make split` and `make overlays` to have been run.
 # Run from the project root inside WSL / Linux:  make tracker
@@ -93,6 +94,9 @@ fi
 
 echo "== case labels against the original jump tables"
 "$PYTHON" tools/check_tables.py || fail "a switch has wrong case labels"
+
+echo "== data from source against the original, every version"
+"$PYTHON" tools/check_data.py || fail "data from source does not match"
 
 [ "$(snapshot)" = "$before" ] || fail "src/ changed during the checks (is a matching run still active?); run again"
 
