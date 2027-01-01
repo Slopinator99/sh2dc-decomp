@@ -11,35 +11,37 @@ as a patched game file.
 | Goal | State |
 |---|---|
 | Code matches the original, all seven versions | done |
-| Code written in C | 5,751 of 6,166 functions (93.3%); 97.35% of the code bytes (USA v2.01) |
+| Code written in C | 5,759 of 6,166 functions (93.4%); 97.8% of the code bytes (USA v2.01) |
+| Assembly in the original too, reason recorded | 403 functions (343 main, 60 overlay padding) |
+| Still open | 4 functions |
 | Functions with their original name (main) | 3,391 of 5,448 (62.2%) |
 | Data in source | 0%, in every version |
 | Files that still use raw offsets (`M2C_FIELD`) | 1,811 of about 6,000 |
 
-## What the 415 `asm` functions are
+## Stage 1: finish the C code (done, except four near-matches)
 
-| Group | Count | What to do |
-|---|---:|---|
-| Overlays: a single `nop` each | 60 | nothing to write; treat as padding |
-| Library: system call stubs (4 instructions each) | 162 | leave as `asm`; C has no system call instruction |
-| Library: other system code (interrupts, cache, control registers) | 21 | leave as `asm` |
-| Library: everything else | 69 | check each: some may be C from another compiler |
-| Game code | 103 | see stage 1 |
+Every function that is still an `asm` block now has a recorded reason in `config/original_asm.txt`, and the trackers show
+C, original assembly and open functions separately. Main executable, 347 `asm` functions:
 
-"Library" means the addresses from 0x282000 on. The groups come from an instruction search, not from reading every function.
+| Group | Count |
+|---|---:|
+| System call stubs | 165 |
+| Arithmetic that traps on overflow, rare in the game's C | 53 |
+| Instructions moved into delay slots | 45 |
+| Nothing but vector instructions | 23 |
+| Kernel side of the CPU (interrupts, cache, status register) | 20 |
+| Return address kept in a temporary register | 14 |
+| newlib assembly files (source is public) | 12 |
+| Branch-likely instructions | 8 |
+| Padding, and one float function | 3 |
+| **Still open** (C exists, does not match yet) | 4 |
 
-## Stage 1: finish the C code
+The reasons are evidence, not proof, except for newlib. The 60 `asm` functions of the overlays are a single `nop` each.
 
-1. **Likely C, not written yet:** `DdsPlay` (1BB850), the biggest one left.
-2. **Near-matches:** 1A06D0, 1551B0, 101440 (a few registers or words), then 1A4720, 153FC0, 26F970. Each has had many
-   tries, so give each a fixed number of new ideas and then park it.
-3. **Undecided:** the two big fog functions (173B80, 174390), the group at 0x23C758 to 0x23DB4C, the `hh_class_wrapper`
-   clip functions, `fontPut`, and the small functions without a source file. Decide for each: C or hand-written.
-4. **Probably hand-written, leave:** `SH2_common/sh_vu0` (26; several names end in `_asm`), most of `Fog`, `Collision/cl_calc2`.
-5. **Record the verdict.** Mark every function that stays `asm` with the reason, and show "C", "original assembly" and
-   "open" separately in the trackers.
+**Open near-matches,** parked after a fixed number of tries; only register numbers differ: 00101440 (3 words),
+001A06D0 (5), 001551B0 (8), 00153FC0 (8). The original bytes are linked for these, so every build still matches.
 
-Done when no function is "open". The share of C will then stay below 100%, because part of the original was never C.
+The share of C stays below 100%, because part of the original was never C.
 
 ## Stage 2: data in source
 

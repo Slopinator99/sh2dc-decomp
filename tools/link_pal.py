@@ -94,7 +94,7 @@ def us_sizes(*files):
 
 def is_asm(path):
     """a source file whose function is an `asm` block, not C"""
-    return bool(re.search(r"^asm void ", Path(path).read_text(encoding="utf-8", errors="replace"), re.M))
+    return bool(re.search(r"^asm \w+ ", Path(path).read_text(encoding="utf-8", errors="replace"), re.M))
 
 
 def code_size(code, us_slot, us_size):

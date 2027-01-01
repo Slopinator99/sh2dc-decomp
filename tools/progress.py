@@ -97,7 +97,17 @@ def main():
         defs = re.findall(r"^[^\s#/][^\n(]*?\b(\w+)\([^;{}\n]*\)[^{}\n]*\n?\{", t, re.M)
         if len(defs) > 1:
             matched.update(real.get(d, d) for d in defs if d.startswith("func_") or d in real)
-    asm_blocks = {p.stem for p in (ROOT / "src/main").rglob("func_*.c") if re.search(r"^asm void ", p.read_text(errors="replace"), re.M)}
+    asm_blocks = set()
+    for p in (ROOT / "src/main").rglob("func_*.c"):
+        t = p.read_text(errors="replace")
+        for d in re.findall(r"^asm \w+ \**(\w+)\(", t, re.M):  # a C file may hold an `asm` helper with an address of its own
+            asm_blocks.add(d if d.startswith("func_") else real.get(d, p.stem))
+    # `asm` functions with a reason to stay assembly; the others are still open
+    reasons = dict(re.findall(r"^0x([0-9A-F]{8}) +(\S+)", (ROOT / "config/original_asm.txt").read_text(), re.M))
+    still_open = sorted(a for a in asm_blocks if a[5:] not in reasons)
+    stale = sorted(r for r in reasons if f"func_{r}" not in asm_blocks)
+    if stale:
+        sys.exit(f"config/original_asm.txt lists functions that are not `asm` blocks any more: {', '.join(stale)}")
     unknown = matched - {f[0] for f in funcs}
 
     tot_n, tot_b = len(funcs), sum(f[2] for f in funcs)
@@ -142,7 +152,7 @@ def main():
     for p in sorted((asm / "overlays").glob("*/text.s")):
         size = {f[0]: f[2] for f in functions(p)}
         for c in (ROOT / "src/overlays" / p.parent.name).glob("func_[0-9A-F]*.c"):
-            if re.search(r"^asm void ", c.read_text(errors="replace"), re.M):
+            if re.search(r"^asm \w+ ", c.read_text(errors="replace"), re.M):
                 ov_asm += 1
                 ov_asm_b += size.get(c.stem, 0)
     a_n = len(asm_blocks & {f[0] for f in funcs})
@@ -167,6 +177,7 @@ def main():
         return f"{pct(n, m).strip()} ({n:,} / {m:,})"
 
     blocks, shares = [], []
+    OPEN = (len(still_open), 0, len(still_open))  # main executable, overlays (their `asm` functions are padding), total
 
     def block(title, share, body):
         filled, label = round(share / 5), f"about {share}%" if share else "not started"
@@ -180,6 +191,8 @@ def main():
                 ("Code matched, bytes", [share_of(n[2], n[3]) for n, _, _ in (*parts, both)]),
                 ("Code in C, functions", [share_of(n[0] - a[0], n[1]) for n, a, _ in (*parts, both)]),
                 ("Code in C, bytes", [share_of(n[2] - a[1], n[3]) for n, a, _ in (*parts, both)]),
+                ("Original assembly, functions", [share_of(a[0] - o, n[1]) for (n, a, _), o in zip((*parts, both), OPEN)]),
+                ("Still open, functions", [share_of(o, n[1]) for (n, _, _), o in zip((*parts, both), OPEN)]),
                 ("Data in source, bytes", [share_of(0, d) for _, _, d in (*parts, both)]),
                 ("Functions with their original name", [share_of(named, tot_n), "not counted", "-"])]
         n, a, d = both
@@ -216,7 +229,10 @@ def main():
         block(title, round(100 * own[3][2] / (parts[2]["total_bytes"] + parts[2]["data_bytes"])),
               [f"Serial: `{serial}`", "", "All of its code matches." if parts[2]["matched"] == parts[2]["total"] else "In progress.", ""] + [f"![{what}](docs/progress/{key}.svg)" for key, what, _, _ in own]
               + ["", f"| | Main executable | {files} overlays | Total |", "|---|---:|---:|---:|"]
-              + [f"| {what.replace(':', ',')} | {' | '.join(share_of(*count(e)) for e in parts)} |" for _, what, count in measures])
+              + [f"| {what.replace(':', ',')} | {' | '.join(share_of(*count(e)) for e in parts)} |" for _, what, count in measures[:-1]]
+              + [f"| Original assembly, functions | {' | '.join(share_of(e['asm'] - o, e['total']) for e, o in zip(parts, OPEN))} |",
+                 f"| Still open, functions | {' | '.join(share_of(o, e['total']) for e, o in zip(parts, OPEN))} |",
+                 f"| Data in source, bytes | {' | '.join(share_of(*measures[-1][2](e)) for e in parts)} |"])
 
     versioned = {}
     for key, label, done, total in gauges:
@@ -270,6 +286,13 @@ def main():
         lines.append(f"WARNING: no matching asm function for: {', '.join(sorted(unknown))}")
 
     lines.append(f"Of these, {m_n - a_n} are written in C and {a_n} are `asm` blocks (assembly transcribed from the original; most use VU0, MMI, 128-bit or kernel instructions).")
+    kinds = {}
+    for r in reasons.values():
+        kinds[r] = kinds.get(r, 0) + 1
+    lines.append(f"{len(reasons)} of the `asm` blocks are taken to be assembly in the original too ("
+                 + ", ".join(f"{k} {n}" for k, n in sorted(kinds.items(), key=lambda q: -q[1]))
+                 + "; `config/original_asm.txt` explains the words). "
+                 + f"{len(still_open)} are still open, C that does not match yet: {', '.join(still_open)}.")
     lines.append(f"Overlays: {ov_files} files, {ov_funcs} functions, {ov_done} matched ({pct(ov_done, ov_funcs).strip()}), {ov_asm} of them `asm` blocks; `tools/link_overlay.py --all` proves them.")
     if pal:
         lines.append(f"PAL Director's Cut (SLES_511.56), same source: {pal[0]['matched']} / {pal[0]['total']} main functions and "

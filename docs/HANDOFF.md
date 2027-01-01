@@ -47,12 +47,12 @@ Matching is not the end: about 6.5% of the main functions are still `asm` blocks
 | Saigo no Uta, main functions | 5,444 / 5,444 | 100% |
 | Saigo no Uta, overlay functions | 658 / 658 | 100% |
 
-This is matching only. Over the shared source, 5,760 of 6,166 functions (93.42%) are real C,
+This is matching only. Over the shared source, 5,759 of 6,166 functions (93.40%) are real C,
 3,391 of 5,448 main functions have an original name, and data is not proven for any version.
 The README lists each version with a rough percentage (share of its code and data bytes that comes from real C, about
 52% for both) that opens to show the exact numbers.
 
-Of the main matches, 5,102 are C and 346 are `asm` blocks. The asm blocks are assembly transcribed from the
+Of the main matches, 5,101 are C and 347 are `asm` blocks. The asm blocks are assembly transcribed from the
 original, not decompiled C. Most use VU0, MMI, 128-bit or kernel instructions, and some of those were certainly assembly
 in the original too, but about 80 contain nothing special and may have been ordinary C. A port has to rewrite all of them. No function is left: the game code and the
 Sony library and kernel code linked into the executable all match.
@@ -174,4 +174,4 @@ across with the repo, or move the useful scripts into `tools/` and commit them.
 
 ## Suggested next steps
 
-See `docs/roadmap.md`: finish and sort the `asm` functions, then data in source, then readable source.
+See `docs/roadmap.md`: stage 1 (C code) is done except four parked near-matches; next is data in source, then readable source.

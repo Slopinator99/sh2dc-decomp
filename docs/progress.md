@@ -3540,3 +3540,14 @@ of a map (`D_005BA40C`) and hand the walls and poles near the fog centre to the 
   lower register than ours; 88 forms of `addPacket` and the packing helper, and the order of the scalar declarations
   (408 and 780 tries), did not change that.
 
+## Which functions stay assembly (2027-01-01)
+
+`config/original_asm.txt` lists the 343 `asm` functions of the main executable that are taken to be assembly in the
+original, each with a reason. `tools/progress.py` counts an `asm` function without an entry as "still open", and stops if
+an entry is no longer an `asm` block. Four are open: 00101440, 00153FC0, 001551B0, 001A06D0.
+
+- How strong the reasons are, measured on 3,129 game functions that are C without any inline assembly: `addi`/`add` occur
+  in 25 of them (at most three times), branch-likely in 8, filled delay slots only in files built with `-O3`/`-O4` or
+  without a flags line, a return address in a temporary register in none.
+- `func_00211420` (`asm f32`) was counted as C until now, because the tools only looked for `asm void`. In five water
+  files the C function was counted as the `asm` one instead of the helper in the same file. Both are fixed.
