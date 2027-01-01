@@ -3490,3 +3490,7 @@ Later findings on the same work:
   two flags whether a column has a radius, and the function called on a hit. `D_004CA0C0` counts the entries, `D_004CA0C8` is the set in use.
 - `D_003FF818` to `D_003FF830` (strength, position and direction of the chest light) belong to one struct: the compiler reloads the strength after
   each store. Saigo no Uta passes the same limits to `close_to_angle_target` but loads them in another order.
+- `enTYUCheckNearWall` (16C7F0) tests the lines through the enemy along and across its path, 500 units each way, and puts the enemy 50 units in front
+  of the nearest wall, lying against it.
+- `efCartridgeDrawCart` (2095D0) draws a cartridge as an eight-sided tube, coloured step by step, and a second time mirrored at a plane when asked.
+  Kind 9 (radius 1.5) and the brighter ambient light are only in the newer versions; they limit the ambient red to 0.5..1.0 and drop the result.
