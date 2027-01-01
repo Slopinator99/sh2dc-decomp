@@ -85,6 +85,7 @@ class Check:
     def __init__(self, version):
         self.version = version
         self.claims, self.errors, self.skipped = [], [], []  # claims: (start, end, file)
+        self.bss = []  # variables without a start value: (start, end, file, name)
         if version == "ntsc-u":
             self.rom = (ROOT / "rom/ntsc-u/SLUS_202.28").read_bytes()[0x800:0x800 + 0x2FF600]
             self.move, self.gone = (lambda a: a), set()
@@ -177,6 +178,8 @@ class Check:
             rel = [r for r in o.rel.get(sec, ()) if v <= r[0] < v + size]
             mine = bytearray(o.data[sec][v:v + size])
             if not base - VRAM + size <= len(self.rom) or base < VRAM:
+                if o.nobits[sec] and file.startswith("src/data/"):
+                    self.bss.append((base, base + size, file, sym[0]))
                 if not o.nobits[sec]:
                     self.skipped.append((base, file, sym[0]))
                 continue
@@ -346,8 +349,25 @@ def setup():
                (*sorted(srcpaths.matched().values()), *(p for p in sorted((ROOT / "src/data").rglob("*.c")) if p.parent.name != "overlays"))]
 
 
+def variables(c):
+    """Variables without a start value have no bytes to compare. What can be checked in every version: each one lies between
+    the end of the data and the first overlay, and none reaches into the next. Returns (bytes described, bytes in all)."""
+    lo, name = VRAM + len(c.rom), overlay_names(c.version)[0]
+    path = ROOT / re.search(r"target_path: (\S+)", (ROOT / f"config/ntsc-u/overlays/{name}.yaml").read_text()).group(1)
+    hi = struct.unpack_from("<I", Path(str(path).replace("ntsc-u", c.version)).read_bytes(), 8)[0]
+    last = (lo, "", "the data")
+    for s, e, file, sym in sorted(c.bss):
+        if s < last[0]:
+            c.errors.append(f"{file}: {sym} at {s:#x} lies inside {last[2]} (up to {last[0]:#x})")
+        if e > hi:
+            c.errors.append(f"{file}: {sym} ends at {e:#x}, behind the end of the memory of the main executable ({hi:#x})")
+        last = max(last, (e, file, sym))
+    return sum(e - s for s, e, *_ in c.bss), hi - lo
+
+
 def report(version):
     c = check(version)
+    bss = variables(c)
     sp = spans(c.claims, c.rom)
     lo, hi, _ = file_table.extract(c.rom, ROOT / f"build/{version}/files.txt")
     assets = extract_assets.extract(c, c.move(DATA), c.move(RODATA))
@@ -368,6 +388,7 @@ def report(version):
         o = check_overlay(c, name)
         proven, total = proven + covered(spans(o.claims, o.rom), o.lo, o.hi), total + o.hi - o.lo
         c.errors += [f"{name}: {e}" for e in o.errors]
+    res["variables"] = (*bss, len(c.bss))
     res["overlays"], res["differ"] = (proven, total), len(c.errors)
     out = ROOT / f"build/{version}/data.json"
     out.write_text(json.dumps({**res, "spans": sp}))
@@ -382,7 +403,8 @@ def main():
         for version, res, errors, skipped in pool.map(report, versions):
             print(f"{version}: {res['proven']:,} of {res['total']:,} bytes of data match from source ("
                   + ", ".join(f"{n} {a:,} / {b:,}" for n, (a, b) in res["sections"].items())
-                  + f"), overlays {res['overlays'][0]:,} / {res['overlays'][1]:,}, {res['extracted']:,} more extracted, {len(errors)} objects differ, {len(skipped)} not placed")
+                  + f"), overlays {res['overlays'][0]:,} / {res['overlays'][1]:,}, {res['extracted']:,} more extracted, {len(errors)} objects differ, {len(skipped)} not placed; "
+                  f"{res['variables'][2]:,} variables without a start value describe {res['variables'][0]:,} of {res['variables'][1]:,} bytes")
             for e in errors[:None if "-v" in sys.argv else 8]:
                 print("   DIFFERS", e)
             for s in skipped if "-v" in sys.argv else ():

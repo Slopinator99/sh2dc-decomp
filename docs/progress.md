@@ -3683,3 +3683,18 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - 0x36E4C0: 132 pointers to the file lists of the rooms. 0x39CDE0: the 2001 releases lack row 45 of the effect definitions.
 - "The same bytes occur once" is no proof of an address for a table of pointers: the same numbers can mean other places in
   another version. `data_addresses.txt` of Korea and Japan 2001 had such entries; they are replaced.
+
+## Variables without a start value (2027-01-01)
+
+- `src/data/bss/<source file>.c` defines the variables between the data and the overlays (0x3FF600 to 0x1F25480 in NTSC-U),
+  sorted by address. Types come from the `extern` lines of the code.
+- There are no bytes to compare. `tools/check_data.py` checks in every version that each variable lies inside that memory
+  and that none reaches into the next. This does not prove a size: a declared size is as good as its declaration, and an
+  array declared without a count gets the room up to the next variable, which is an upper limit. That is the case for 436
+  arrays with 25.0 of the 28.3 MB.
+- 83 variables are only bytes ("type not known"); 1.1 MB of them, at 0x1E08890, lie where the dummy overlays XXX, YYY and
+  ZZZ are loaded (0x1E08700). About 0.1 MB behind 93 variables is not described.
+- The file a variable belongs to follows from who uses it. 713 are used by several files and are in `unknown_file.c`.
+- 2001: 102 variables are not used there. Eight more pairs of our names are one variable in 2001 and are defined once.
+  0x11367E2 is a single byte in USA and Japan 2001.
+- A few variables lie in another order in Korea, Saigo no Uta and 2001.

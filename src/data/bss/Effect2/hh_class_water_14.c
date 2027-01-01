@@ -1,0 +1,9 @@
+/* Variables without a start value of src/Effect2/hh_class_water_14.c (which file they belong to follows from who uses them). Sorted by address. */
+typedef float f32;
+
+unsigned char D_011F66B0[0x10]; /* type not known */
+
+f32 D_011F6710;
+
+typedef struct { f32 v[4]; } V4;
+V4 D_011F6720;

@@ -181,6 +181,11 @@ def main():
         d = json.loads(p.read_text())
         return d["proven"], d["extracted"], d["overlays"][0]
 
+    def variables(version):
+        """share of the memory of variables without a start value that src/data/bss describes (main executable)"""
+        done, total, number = json.loads((ROOT / f"build/{version}/data.json").read_text())["variables"]
+        return f"{share_of(done, total)}, {number:,} variables"
+
     def share_of(n, m):
         return f"{pct(n, m).strip()} ({n:,} / {m:,})"
 
@@ -205,6 +210,7 @@ def main():
                 ("Still open, functions", [share_of(o, n[1]) for (n, _, _), o in zip((*parts, both), OPEN)]),
                 ("Data in source, bytes", [share_of(s, d) for (_, _, d), s in zip((*parts, both), (in_main, in_overlays, src))]),
                 ("Data extracted from your files, bytes", [share_of(s, d) for (_, _, d), s in zip((*parts, both), (extracted, 0, extracted))]),
+                ("Variables without a start value, bytes", [variables("pal-dc" if prefix else "ntsc-u"), "not counted", "-"]),
                 ("Functions with their original name", [share_of(named, tot_n), "not counted", "-"])]
         n, a, d = both
         own = [(f"{prefix or 'us-'}{key}", what, done, total) for key, what, done, total in (
@@ -245,7 +251,8 @@ def main():
               + [f"| Original assembly, functions | {' | '.join(share_of(e['asm'] - o, e['total']) for e, o in zip(parts, OPEN))} |",
                  f"| Still open, functions | {' | '.join(share_of(o, e['total']) for e, o in zip(parts, OPEN))} |",
                  f"| Data in source, bytes | {' | '.join(share_of(*measures[-1][2](e)) for e in parts)} |",
-                 f"| Data extracted from your files, bytes | {' | '.join(share_of(e['extracted'], e['data_bytes']) for e in parts)} |"])
+                 f"| Data extracted from your files, bytes | {' | '.join(share_of(e['extracted'], e['data_bytes']) for e in parts)} |",
+                 f"| Variables without a start value, bytes | {variables(version)} | not counted | - |"])
 
     versioned = {}
     for key, label, done, total in gauges:

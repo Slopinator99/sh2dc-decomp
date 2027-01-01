@@ -57,7 +57,9 @@ The biggest open piece. Code is proven byte by byte; strings, tables and variabl
 State on 2027-01-01, main executable of NTSC-U v2.01 (`make data` prints every version): steps 1 and 2 done, 3 nearly
 done, 4 mostly done. 304 KB of the 1,295 KB come from source and 958 KB are extracted (files of the disc, fonts, textures,
 VU programs); 33 KB are still open (23 KB of them zeros between objects). Step 6 is nearly done: 174 KB of the 179 KB of overlay data come from source. Step 5
-has not been started.
+has a first version: `src/data/bss` defines 2,116 variables (NTSC-U) that describe 99.6% of the 28 MB of memory without start
+values; they fit without overlap in every version. 83 of them (2.9 MB, mostly buffers) have no type yet, and the size of
+open arrays (436, 25 MB) is only what fits before the next variable. Variables of the overlays are not done.
 
 Open in step 4: 10 KB in about 140 small places, mostly mixed tables whose type is not clear yet, zeros without a type, jump tables of library functions that are still `asm`, and about 90 small math constants
 of the library that the check cannot place.

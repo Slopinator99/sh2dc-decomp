@@ -59,6 +59,7 @@ Serial: `SLUS_202.28`
 | Still open, functions | 0.0% (4 / 5,448) | 0.0% (0 / 718) | 0.0% (4 / 6,166) |
 | Data in source, bytes | 23.4% (303,851 / 1,294,984) | 97.1% (174,423 / 179,456) | 32.4% (478,274 / 1,474,440) |
 | Data extracted from your files, bytes | 73.9% (958,022 / 1,294,984) | 0.0% (0 / 179,456) | 64.9% (958,022 / 1,474,440) |
+| Variables without a start value, bytes | 99.5% (28,348,718 / 28,466,816), 2,116 variables | not counted | - |
 | Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
 
 </details>
@@ -85,6 +86,7 @@ Serial: `SLES_511.56`
 | Still open, functions | 0.0% (4 / 5,448) | 0.0% (0 / 719) | 0.0% (4 / 6,167) |
 | Data in source, bytes | 23.4% (303,859 / 1,295,048) | 97.2% (174,439 / 179,456) | 32.4% (478,298 / 1,474,504) |
 | Data extracted from your files, bytes | 73.9% (958,022 / 1,295,048) | 0.0% (0 / 179,456) | 64.9% (958,022 / 1,474,504) |
+| Variables without a start value, bytes | 99.5% (28,348,854 / 28,466,944), 2,116 variables | not counted | - |
 | Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
 
 </details>
@@ -112,6 +114,7 @@ All of its code matches.
 | Still open, functions | 0.0% (4 / 5,448) | 0.0% (0 / 659) | 0.0% (4 / 6,107) |
 | Data in source, bytes | 22.9% (303,809 / 1,326,016) | 97.2% (174,439 / 179,456) | 31.7% (478,248 / 1,505,472) |
 | Data extracted from your files, bytes | 72.2% (958,022 / 1,326,016) | 0.0% (0 / 179,456) | 63.6% (958,022 / 1,505,472) |
+| Variables without a start value, bytes | 99.5% (28,348,862 / 28,466,944), 2,116 variables | not counted | - |
 
 </details>
 
@@ -138,6 +141,7 @@ All of its code matches.
 | Still open, functions | 0.0% (4 / 5,444) | 0.0% (0 / 658) | 0.0% (4 / 6,102) |
 | Data in source, bytes | 22.9% (303,822 / 1,325,788) | 97.1% (174,423 / 179,456) | 31.7% (478,245 / 1,505,244) |
 | Data extracted from your files, bytes | 72.2% (958,014 / 1,325,788) | 0.0% (0 / 179,456) | 63.6% (958,014 / 1,505,244) |
+| Variables without a start value, bytes | 99.5% (28,348,862 / 28,466,944), 2,116 variables | not counted | - |
 
 </details>
 
@@ -164,6 +168,7 @@ All of its code matches.
 | Still open, functions | 0.0% (4 / 5,341) | 0.0% (0 / 602) | 0.0% (4 / 5,943) |
 | Data in source, bytes | 21.6% (281,632 / 1,298,988) | 97.2% (154,071 / 158,464) | 29.8% (435,703 / 1,457,452) |
 | Data extracted from your files, bytes | 72.9% (947,703 / 1,298,988) | 0.0% (0 / 158,464) | 65.0% (947,703 / 1,457,452) |
+| Variables without a start value, bytes | 98.5% (28,064,497 / 28,463,872), 2,006 variables | not counted | - |
 
 </details>
 
@@ -190,6 +195,7 @@ All of its code matches.
 | Still open, functions | 0.0% (4 / 5,330) | 0.0% (0 / 602) | 0.0% (4 / 5,932) |
 | Data in source, bytes | 21.9% (281,095 / 1,278,804) | 97.2% (154,103 / 158,464) | 30.2% (435,198 / 1,437,268) |
 | Data extracted from your files, bytes | 72.5% (928,127 / 1,278,804) | 0.0% (0 / 158,464) | 64.5% (928,127 / 1,437,268) |
+| Variables without a start value, bytes | 98.5% (28,064,616 / 28,464,000), 2,006 variables | not counted | - |
 
 </details>
 
@@ -216,6 +222,7 @@ All of its code matches.
 | Still open, functions | 0.0% (4 / 5,335) | 0.0% (0 / 602) | 0.0% (4 / 5,937) |
 | Data in source, bytes | 21.9% (281,183 / 1,278,928) | 97.2% (154,103 / 158,464) | 30.2% (435,286 / 1,437,392) |
 | Data extracted from your files, bytes | 72.5% (928,119 / 1,278,928) | 0.0% (0 / 158,464) | 64.5% (928,119 / 1,437,392) |
+| Variables without a start value, bytes | 98.5% (28,064,616 / 28,464,000), 2,006 variables | not counted | - |
 
 </details>
 
