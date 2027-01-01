@@ -3660,3 +3660,17 @@ the tracker. Zero bytes that only align the next proven object are counted with 
   `gx_xmy` has one more event in the Director's Cut and in Korea.
 - An object that no code names got a label of its own, so some tables may really be the end of the one before.
 - Still open: 0.6 KB (the function list of `gx_xmy`, a few mixed tables) and 4.4 KB of zeros between objects.
+
+## Maps, menu sprites and the save icon (2027-01-01)
+
+- 0x368DE0: for every room of the in-game maps its rectangles (four shorts), its packed outline words and the first and
+  last message number. The lists themselves are at 0x367B40-0x368DE0. What the bits of the outline words mean is open.
+- 0x36701C: map marks (kind, x, y), several lists one after the other. The 2001 releases have fewer rows behind row 189,
+  so that tail (0x3678F8, 0.3 KB) is not typed yet.
+- 0x376F50 and 0x377320: the two `icon.sys` headers of the save files ("PS2D", colours, lights, title, file names).
+- 0x366860 / 0x366B00: menu sprites and lines. 0x39CDE0: effect definitions of 48 bytes. 0x3A2770: fire sources.
+  0x3A6170: smoke settings. 0x2E4280: names of cutscene files with their numbers.
+- 0x36EA30, 0x2E1D60: item and message numbers, lower by a few in 2001. Lists that only differ by rows the 2001 releases lack
+  are merged with `#ifdef VERSION_2001`.
+- Three VU0 programs at 0x3B4040, 0x3B4880 and 0x3B4D00 are extracted, not written as source.
+- Jump tables that only library functions in assembly use are written as function plus offset.

@@ -1,7 +1,5 @@
 /* Data of src/Effect2/hh_class_blood_05.c. */
-typedef float f32; typedef signed char s8; typedef unsigned char u8;
-
-extern u8 D_003A9F30[];
+typedef float f32; typedef signed char s8;
 
 f32 D_003A9C10 = 2.0f;
 f32 D_003A9C18 = 1.0f;
@@ -56,11 +54,17 @@ void *D_003A9EC0[8] = {
 };
 f32 D_003A9EE0[2] = { 80.0f, 128.0f };
 f32 D_003A9EE8[2] = { 0.0f, 128.0f };
+
+f32 D_003A9EF0[15] = {
+    40.0f, 255.0f, 230.0f, 0.0f, 180.0f, 4.0f, 150.0f, 0.0f, 24.0f, 230.0f, 23.0f, 0.0f, 194.0f, 210.0f, 180.0f,
+};
+
+f32 D_003A9F30[15] = {
+    40.0f, 255.0f, 230.0f, 0.0f, 180.0f, 4.0f, 150.0f, 0.0f, 24.0f, 230.0f, 23.0f, 0.0f, 194.0f, 210.0f, 180.0f,
+};
 s8 *D_003A9F70 = (void *)D_003A9F30;
 f32 D_003A9F78[2] = { 0.8f, 0.8f };
 f32 D_003A9F80[4] = { 7.0f, 2.0f, 0.0f, 0.0f };
-
-typedef struct { f32 x; f32 y; f32 z; } Key;
-Key D_003A9F90[2] = { { 0.0f, 0.0f, 0.0f }, { 0.375f, 1.0f, 1.0f } };
-Key D_003A9FB0[2] = { { 0.0f, 0.0f, 0.0f }, { 0.6f, 1.0f, 1.0f } };
+f32 D_003A9F90[6] = { 0.0f, 0.0f, 0.0f, 0.375f, 1.0f, 1.0f };
+f32 D_003A9FB0[6] = { 0.0f, 0.0f, 0.0f, 0.6f, 1.0f, 1.0f };
 void *D_003A9FC8[3] = { (void *)D_003A9F90, (void *)D_003A9FB0, 0 };

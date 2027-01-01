@@ -3,13 +3,13 @@
 
 Share of each version's bytes (code and data) that comes from real C:
 
-- USA, disc version 2.01: about 70%
-- Europe, Director's Cut, disc version 1.02: about 70%
-- Korea, disc version 1.01: about 69%
-- Japan, Saigo no Uta, disc version 1.50: about 69%
-- Europe, original 2001 release, disc version 1.10: about 68%
-- USA, original 2001 release, disc version 1.20: about 69%
-- Japan, original 2001 release, disc version 1.50: about 69%
+- USA, disc version 2.01: about 71%
+- Europe, Director's Cut, disc version 1.02: about 71%
+- Korea, disc version 1.01: about 70%
+- Japan, Saigo no Uta, disc version 1.50: about 70%
+- Europe, original 2001 release, disc version 1.10: about 69%
+- USA, original 2001 release, disc version 1.20: about 70%
+- Japan, original 2001 release, disc version 1.50: about 70%
 
 ## USA, disc version 2.01
 
@@ -17,13 +17,13 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code matched: bytes](progress/us-matched-code-82357e33.svg)
 ![Code in C: functions](progress/us-c-functions-a075a5ae.svg)
 ![Code in C: bytes](progress/us-c-code-08e8fd86.svg)
-![Data in source: bytes](progress/us-data-b85d3652.svg)
+![Data in source: bytes](progress/us-data-dbd2c08f.svg)
 ![Original names: main](progress/us-names-bf80302d.svg)
 ![Code matched: functions](progress/us-2001-matched-functions-31d6bef6.svg)
 ![Code matched: bytes](progress/us-2001-matched-code-e599b291.svg)
 ![Code in C: functions](progress/us-2001-c-functions-870e4868.svg)
 ![Code in C: bytes](progress/us-2001-c-code-fb14f68b.svg)
-![Data in source: bytes](progress/us-2001-data-fcf0ff89.svg)
+![Data in source: bytes](progress/us-2001-data-efc3aa43.svg)
 
 ## Europe, Director's Cut, disc version 1.02
 
@@ -31,7 +31,7 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code matched: bytes](progress/pal-matched-code-3cd251c4.svg)
 ![Code in C: functions](progress/pal-c-functions-39b219d4.svg)
 ![Code in C: bytes](progress/pal-c-code-c4ee457b.svg)
-![Data in source: bytes](progress/pal-data-ea926427.svg)
+![Data in source: bytes](progress/pal-data-aebf1159.svg)
 ![Original names: main](progress/pal-names-bf80302d.svg)
 
 ## Matched code in detail

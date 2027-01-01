@@ -1,5 +1,5 @@
 /* Data of src/Chacter/m3_play_efect.c. */
-typedef float f32; typedef signed char s8;
+typedef float f32; typedef short s16; typedef signed char s8;
 
 typedef struct { f32 vol; s8 frame, foot; } JSI;
 typedef struct { JSI a[4]; } __attribute__((aligned(16))) JSI4;
@@ -14,3 +14,4 @@ V4 D_003A6920 = { { 60000.0f, 0.0f, -19420.0f, 0.0f } };
 V4 D_003A6930 = { { 62000.0f, 0.0f, -18000.0f, 0.0f } };
 V4 D_003A6940 = { { 16000.0f, 0.0f, 20000.0f, 0.0f } };
 V4 D_003A6950 = { { 16800.0f, 0.0f, 21500.0f, 0.0f } };
+s16 D_003A6960[15] = { 0, 0, -1, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, 0, -1 };

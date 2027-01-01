@@ -55,8 +55,8 @@ The biggest open piece. Code is proven byte by byte; strings, tables and variabl
 6. **Overlays,** the same way.
 
 State on 2027-01-01, main executable of NTSC-U v2.01 (`make data` prints every version): steps 1 and 2 done, 3 nearly
-done, 4 mostly done. 255 KB of the 1,295 KB come from source and 957 KB are extracted (files of the disc, fonts, textures,
-VU programs); 83 KB are still open. Step 6 is nearly done: 174 KB of the 179 KB of overlay data come from source. Step 5
+done, 4 mostly done. 294 KB of the 1,295 KB come from source and 958 KB are extracted (files of the disc, fonts, textures,
+VU programs); 42 KB are still open (23 KB of them zeros between objects). Step 6 is nearly done: 174 KB of the 179 KB of overlay data come from source. Step 5
 has not been started.
 
 Open in step 4: mixed tables whose type is not clear yet (menus and map at 0x366D34 to 0x368DD0, the effect classes at

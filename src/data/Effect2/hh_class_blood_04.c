@@ -1,7 +1,5 @@
 /* Data of src/Effect2/hh_class_blood_04.c. */
-typedef float f32; typedef unsigned char u8;
-
-extern u8 D_003A84C0[];
+typedef float f32;
 
 f32 D_003A82D8 = 0.000182f;
 f32 D_003A82E0 = 1.0e-8f;
@@ -42,6 +40,10 @@ f32 D_003A8450[4][4] = {
 void *D_003A8490[4] = { (void *)D_003A8390, (void *)D_003A83D0, (void *)D_003A8410, (void *)D_003A8450 };
 f32 D_003A84B0 = 0.0f;
 f32 D_003A84B8 = 120.0f;
+
+f32 D_003A84C0[15] = {
+    60.0f, 255.0f, 230.0f, 0.0f, 180.0f, 4.0f, 150.0f, 0.0f, 24.0f, 230.0f, 23.0f, 0.0f, 194.0f, 210.0f, 180.0f,
+};
 char *D_003A8500 = (void *)D_003A84C0;
 f32 D_003A8508 = 0.1f;
 f32 D_003A8510 = 1.0f;

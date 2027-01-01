@@ -29,6 +29,11 @@ s8 D_002D3660[128] = {
     0, 0, 6, 20, 1, 0, 5, 20, 1, 0, 14, 20, 0, 0, 13, 20, 0, 0, 9, 20, 0, 0, 10, 20, 0, 0, 11, 20, 0, 0, 12, 20, 0, 0,
 };
 
+f32 D_002D36E0[14] = {
+    5000.0f, 3000.0f, 3000.0f, 900.0f, 1.0471976f, 0.0f, 750.0f, 1000.0f, 1500.0f, 1500.0f, 1100.0f, 0.0f, 0.0f,
+    0.2617994f,
+};
+
 typedef struct { void (*f[7])(s8 *); } Tbl;
 Tbl D_002D3760 = { { (void *)enDummyCtrl, (void *)enMKNCtrlAutomatic, (void *)enMKNCtrlSleep, (void *)enMKNCtrlGoPlayable, (void *)enMKNCtrlEvent, (void *)enMKNCtrlHand, (void *)enWaitRegenerate } };
 
@@ -49,3 +54,8 @@ F5 D_002D3860 = { { 0.5f, 0.8f, 1.0f, 1.2f, 1.5f } };
 
 typedef struct { short s[5]; } H5;
 H5 D_002D3878 = { { 900, 500, 400, 300, 240 } };
+
+f32 D_002D3900[15] = {
+    4000.0f, 4000.0f, 3000.0f, 1000.0f, 1.3962634f, 500.0f, 750.0f, 1200.0f, 1500.0f, 1500.0f, 1500.0f, 900.0f, 0.0f,
+    0.08726646f, 0.5235988f,
+};

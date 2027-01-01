@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="610" height="28" role="img" aria-label="Data in source: bytes: 27.22%">
-  <title>Data in source: bytes: 27.22% (391,240 / 1,437,268)</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="28" role="img" aria-label="Data in source: bytes: 29.63%">
+  <title>Data in source: bytes: 29.63% (425,897 / 1,437,268)</title>
   <rect width="610" height="28" rx="4" fill="#24292f"/>
   <text x="10" y="18" fill="#ffffff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12">Data in source: bytes</text>
   <rect x="190" y="8" width="180" height="12" rx="3" fill="#57606a"/>
-  <rect x="190" y="8" width="49.0" height="12" rx="3" fill="#2da44e"/>
-  <text x="440" y="18" fill="#ffffff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" font-weight="bold" text-anchor="end">27.22%</text>
-  <text x="454" y="18" fill="#c9d1d9" font-family="Verdana,DejaVu Sans,sans-serif" font-size="10">391,240 / 1,437,268</text>
+  <rect x="190" y="8" width="53.3" height="12" rx="3" fill="#2da44e"/>
+  <text x="440" y="18" fill="#ffffff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" font-weight="bold" text-anchor="end">29.63%</text>
+  <text x="454" y="18" fill="#c9d1d9" font-family="Verdana,DejaVu Sans,sans-serif" font-size="10">425,897 / 1,437,268</text>
 </svg>

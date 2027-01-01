@@ -1,5 +1,5 @@
 /* Data of src/Effect2/hh_class_water_01.c. */
-typedef float f32; typedef unsigned int u32; typedef unsigned long long u64; typedef unsigned char u8;
+typedef float f32; typedef short s16; typedef unsigned int u32; typedef unsigned long long u64; typedef unsigned char u8;
 
 extern u8 D_0039B230[];
 extern u8 D_0039B240[];
@@ -26,9 +26,13 @@ WaveArea_Infomeation D_0039B280[5] = {
       0.0f }, 0 },
 };
 void *D_0039B550 = 0;
+s16 D_0039B554[15] = { 0, 0, 1, 0, 7, 0, 31, 0, 7, 0, 24, 0, 0, 0, 6 };
 void *D_0039B580 = 0;
+s16 D_0039B584[15] = { 0, 0, 1, 0, 7, 0, 7, 0, 17, 0, 0, 0, 10, 0, 24 };
 void *D_0039B5B0 = 0;
+s16 D_0039B5B4[13] = { 0, 0, 0, 0, 7, 0, 17, 0, 7, 0, 0, 0, 6 };
 void *D_0039B5E0 = 0;
+s16 D_0039B5E4[15] = { 0, 0, 0, 0, 7, 0, 7, 0, 7, 0, 0, 0, 6, 0, 6 };
 f32 D_0039B608 = 0.965925f;
 u64 D_0039B610[2] = { 0x1000000000000000, 14 };
 u64 D_0039B620[2] = { 0x302E400000000000, 1042 };

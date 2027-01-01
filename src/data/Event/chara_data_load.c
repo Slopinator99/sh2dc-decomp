@@ -224,9 +224,42 @@ extern FileEntry F_data_chr_item_x_wp_sp_kg1;
 extern FileEntry F_data_chr_item_x_wp_sp_mdl;
 extern FileEntry F_data_chr_item_xag_kg1;
 extern FileEntry F_data_chr_item_xag_mdl;
+extern FileEntry F_data_chr_jms_jms_wpcsaw_anm;
+extern FileEntry F_data_chr_jms_jms_wphand_anm;
+extern FileEntry F_data_chr_jms_jms_wpkaku_anm;
+extern FileEntry F_data_chr_jms_jms_wpnata_anm;
+extern FileEntry F_data_chr_jms_jms_wpnone_anm;
+extern FileEntry F_data_chr_jms_jms_wppipe_anm;
+extern FileEntry F_data_chr_jms_jms_wprifl_anm;
+extern FileEntry F_data_chr_jms_jms_wpshot_anm;
+extern FileEntry F_data_chr_jms_jms_wpsp_anm;
 extern FileEntry F_data_chr_scu_scu_anm;
 extern FileEntry F_data_chr_scu_scu_kg1;
 extern FileEntry F_data_chr_scu_scu_mdl;
+extern FileEntry F_data_chr_wp_rwp_csaw_mdl;
+extern FileEntry F_data_chr_wp_rwp_handgun_mdl;
+extern FileEntry F_data_chr_wp_rwp_kakuzai_mdl;
+extern FileEntry F_data_chr_wp_rwp_nata_mdl;
+extern FileEntry F_data_chr_wp_rwp_pipe_mdl;
+extern FileEntry F_data_chr_wp_rwp_riflgun_mdl;
+extern FileEntry F_data_chr_wp_rwp_shotgun_mdl;
+extern FileEntry F_data_chr_wp_rwp_sp_mdl;
+extern FileEntry F_data_chr_wp_wp_csaw_kg1;
+extern FileEntry F_data_chr_wp_wp_csaw_mdl;
+extern FileEntry F_data_chr_wp_wp_handgun_kg1;
+extern FileEntry F_data_chr_wp_wp_handgun_mdl;
+extern FileEntry F_data_chr_wp_wp_kakuzai_kg1;
+extern FileEntry F_data_chr_wp_wp_kakuzai_mdl;
+extern FileEntry F_data_chr_wp_wp_nata_kg1;
+extern FileEntry F_data_chr_wp_wp_nata_mdl;
+extern FileEntry F_data_chr_wp_wp_pipe_kg1;
+extern FileEntry F_data_chr_wp_wp_pipe_mdl;
+extern FileEntry F_data_chr_wp_wp_riflgun_kg1;
+extern FileEntry F_data_chr_wp_wp_riflgun_mdl;
+extern FileEntry F_data_chr_wp_wp_shotgun_kg1;
+extern FileEntry F_data_chr_wp_wp_shotgun_mdl;
+extern FileEntry F_data_chr_wp_wp_sp_kg1;
+extern FileEntry F_data_chr_wp_wp_sp_mdl;
 extern FileEntry F_data_demo_bp_edi_2_b_bol_anm;
 extern FileEntry F_data_demo_bp_edi_2_b_d08_anm;
 extern FileEntry F_data_demo_bp_edi_2_b_piz_anm;
@@ -287,13 +320,29 @@ extern u8 D_003D10A8[];
 extern u8 D_003D10B0[];
 extern u8 D_003D10B8[];
 extern u8 D_003D10C0[];
-extern u8 D_003D10E8[];
-extern u8 D_003D1240[];
-extern u8 D_003D1290[];
-extern u8 D_003D1298[];
 
-typedef struct { short id; short kind; int x04; int x08; int x0C; int x10; } WeaponTbl;
-WeaponTbl D_00375E40[1] = { { 0, 2048, (s32)D_003D10E8, (s32)D_003D1298, (s32)D_003D1240, (s32)D_003D1290 } };
+typedef struct { short no, id; void *file[4]; } WeaponFile;
+WeaponFile D_00375E40[10] = {
+    { 0, 2048, { (void *)&F_data_chr_jms_jms_wpnone_anm, (void *)&F_data_chr_wp_wp_kakuzai_mdl, (void
+      *)&F_data_chr_wp_rwp_kakuzai_mdl, (void *)&F_data_chr_wp_wp_kakuzai_kg1 } },
+    { 4, 2049, { (void *)&F_data_chr_jms_jms_wphand_anm, (void *)&F_data_chr_wp_wp_handgun_mdl, (void
+      *)&F_data_chr_wp_rwp_handgun_mdl, (void *)&F_data_chr_wp_wp_handgun_kg1 } },
+    { 6, 2050, { (void *)&F_data_chr_jms_jms_wpshot_anm, (void *)&F_data_chr_wp_wp_shotgun_mdl, (void
+      *)&F_data_chr_wp_rwp_shotgun_mdl, (void *)&F_data_chr_wp_wp_shotgun_kg1 } },
+    { 8, 2051, { (void *)&F_data_chr_jms_jms_wprifl_anm, (void *)&F_data_chr_wp_wp_riflgun_mdl, (void
+      *)&F_data_chr_wp_rwp_riflgun_mdl, (void *)&F_data_chr_wp_wp_riflgun_kg1 } },
+    { V2001(12, 10), 2052, { (void *)&F_data_chr_jms_jms_wpsp_anm, (void *)&F_data_chr_wp_wp_sp_mdl, (void
+      *)&F_data_chr_wp_rwp_sp_mdl, (void *)&F_data_chr_wp_wp_sp_kg1 } },
+    { V2001(13, 11), 2053, { (void *)&F_data_chr_jms_jms_wpkaku_anm, (void *)&F_data_chr_wp_wp_kakuzai_mdl, (void
+      *)&F_data_chr_wp_rwp_kakuzai_mdl, (void *)&F_data_chr_wp_wp_kakuzai_kg1 } },
+    { V2001(14, 12), 2054, { (void *)&F_data_chr_jms_jms_wppipe_anm, (void *)&F_data_chr_wp_wp_pipe_mdl, (void
+      *)&F_data_chr_wp_rwp_pipe_mdl, (void *)&F_data_chr_wp_wp_pipe_kg1 } },
+    { V2001(16, 14), 2055, { (void *)&F_data_chr_jms_jms_wpcsaw_anm, (void *)&F_data_chr_wp_wp_csaw_mdl, (void
+      *)&F_data_chr_wp_rwp_csaw_mdl, (void *)&F_data_chr_wp_wp_csaw_kg1 } },
+    { V2001(15, 13), 2056, { (void *)&F_data_chr_jms_jms_wpnata_anm, (void *)&F_data_chr_wp_wp_nata_mdl, (void
+      *)&F_data_chr_wp_rwp_nata_mdl, (void *)&F_data_chr_wp_wp_nata_kg1 } },
+    { -1, 0, { 0, 0, 0, 0 } },
+};
 
 typedef struct { s32 id; void *a, *b, *c; } Tb;
 Tb D_00375F60[1] = {
