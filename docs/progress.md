@@ -3486,3 +3486,7 @@ Later findings on the same work:
 - `if (!(n > 0))` stored in a variable keeps the `sltu`/`xori` pair.
 - `func_0019B0A0` fades the seven music tracks of a room in and out. Its unused test `in == 0 || (in != 0 && out != 0)` is an assertion that does
   nothing: `c ? (void)0 : (void)0` still compiles the condition, an empty `if` does not.
+- `D_004C68C0` is `Hit[2][32]`, 0xE0 bytes per character: two columns (0x30 each), the character, positions and movement, the direction (`xB0`),
+  two flags whether a column has a radius, and the function called on a hit. `D_004CA0C0` counts the entries, `D_004CA0C8` is the set in use.
+- `D_003FF818` to `D_003FF830` (strength, position and direction of the chest light) belong to one struct: the compiler reloads the strength after
+  each store. Saigo no Uta passes the same limits to `close_to_angle_target` but loads them in another order.
