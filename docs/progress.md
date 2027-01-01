@@ -3479,3 +3479,8 @@ Later findings on the same work:
   and Saigo no Uta need that form, the later ones accept it too.
 - Near-matches in the same file, both still `asm`: `func_001551B0` (registers differ in 6 places in v2.01 and 8 in USA 2001) and
   `enEfctDrawInsect` (153FC0, 8 words in v2.01 and 78 in USA 2001). The instructions are the same, the register choice is not.
+- `func_00100B20` blends the parts of a character towards an animation frame: a rotation matrix from axis and angle, a mixed position, then the
+  parent's matrix. Only the newer versions have extra corrections for state 4 and for `func_00279C70() == 9`.
+- `vbSetRefView` (19C530) builds the camera matrix from eye point, target and roll; the matrix of an object can be taken off as a third step.
+- An argument such as `&p->x40` is computed after plain register arguments when the prototype gives its exact pointer type, and before them with `void *`.
+- `if (!(n > 0))` stored in a variable keeps the `sltu`/`xori` pair.
