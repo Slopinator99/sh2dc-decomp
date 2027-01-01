@@ -34,7 +34,8 @@ def code_names():
     """address -> (old symbol, real name) for the names used in code: unique in the map, valid C identifiers,
     not keywords or prelude names. Shared by the renaming below and by tools/link.py's aliases."""
     p = ROOT / "config/ntsc-u/symbol_names.txt"
-    rows = [l.split() for l in p.read_text(encoding="utf-8").split("\n") if l.startswith("0x")]
+    rows = [l.split() for f in (p, p.with_name("library_names.txt")) for l in f.read_text(encoding="utf-8").split("\n")
+            if l.startswith("0x")]
     count = {}
     for r in rows:
         count[r[1]] = count.get(r[1], 0) + 1

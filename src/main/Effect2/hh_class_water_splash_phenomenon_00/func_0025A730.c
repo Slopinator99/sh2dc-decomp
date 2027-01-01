@@ -36,8 +36,8 @@ typedef struct {
 void func_0025A680(SplashObj *o, SplashElem *e);    /* Object_Initialize */
 float func_002BDC20(Vec4 *a, Vec4 *b);              /* dot */
 float HH_MathWrapper_Sqrtf(float f);                       /* HH_MathWrapper_Sqrtf */
-unsigned int func_0029A248(void);                   /* rand */
-float func_002A48A8(float a, float b);              /* fmodf */
+unsigned int rand(void);                   /* rand */
+float fmodf(float a, float b);              /* fmodf */
 void func_002BDEB0(Mat4 *m);                        /* unit matrix */
 void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
 void func_002BDFF8(Mat4 *d, Mat4 *s, float a);      /* rotate X */
@@ -51,12 +51,12 @@ static inline float Wrap(float rad_omega) {
     float rad;
 
     if (!(rad_omega <= 0.0f)) {
-        rad = func_002A48A8(rad_omega, 6.2831855f);
+        rad = fmodf(rad_omega, 6.2831855f);
         if (!(rad <= 3.1415927f)) {
             rad -= 6.2831855f;
         }
     } else {
-        rad = func_002A48A8(rad_omega, -6.2831855f);
+        rad = fmodf(rad_omega, -6.2831855f);
         if (rad < -3.1415927f) {
             rad += 6.2831855f;
         }
@@ -86,9 +86,9 @@ unsigned int HH_Class_Water_Splash_Phenomenon_00(void *pBlock, SplashElem *pE) {
         speed = func_002BDC20(&pE->dir, &pE->dir);
         speed = HH_MathWrapper_Sqrtf(speed);
         for (i = 0; i < 6; i++) {
-            yaw = Wrap(0.017453292f * ((int)func_0029A248() % 360));
-            pitch = 0.017453292f * ((int)func_0029A248() % 10) - 0.08726646f;
-            len = 10.0f + (float)((int)func_0029A248() % 30);
+            yaw = Wrap(0.017453292f * ((int)rand() % 360));
+            pitch = 0.017453292f * ((int)rand() % 10) - 0.08726646f;
+            len = 10.0f + (float)((int)rand() % 30);
             pitch = Wrap(o->rot + pitch);
             v1 = D_0039C940;
             v1.v[2] = len;

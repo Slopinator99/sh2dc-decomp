@@ -25,7 +25,7 @@ struct MemoryPool_AssociationInfomeation
 	int* pLinkList;
 };
 unsigned int MemoryPool_AllClear();
-s32 func_00298670();
+s32 memset();
 
 u32 MemoryPool_AllClear(Object_DataPool_Infomeation *pPool_Info_Table, MemoryPool_AssociationInfomeation *pAssoci_Info_Table, u32 Class_Kind_Max) {
     Object_DataPool_Infomeation *temp_a1;
@@ -39,7 +39,7 @@ u32 MemoryPool_AllClear(Object_DataPool_Infomeation *pPool_Info_Table, MemoryPoo
         temp_a1 = &pPool_Info_Table[var_s0];
         temp_a0 = temp_a1->pBlock_Table;
         if (temp_a0 != NULL) {
-            func_00298670(temp_a0, 0, temp_a1->Block_Size * temp_a1->Block_Index_Max);
+            memset(temp_a0, 0, temp_a1->Block_Size * temp_a1->Block_Index_Max);
             var_v0 = 1;
         }
         var_s0 += 1;

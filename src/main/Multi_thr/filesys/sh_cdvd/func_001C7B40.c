@@ -9,7 +9,7 @@ void SignalExec(void);
 void func_002A9918(s32, s32);
 void func_002A9A58(s32, s32);
 s32 shCdRead(s32, s32, s32, s32);
-void func_002A9060(s32);
+void WaitSema(s32);
 s32 shCdGetError(void);
 s32 ___shCdDiskReady(s32);
 
@@ -32,7 +32,7 @@ s32 shCdReadW(s32 lsn, s32 nsec, s32 buf, s32 mode) {
         r = shCdRead(lsn, nsec, buf, mode);
         if (r != 0) {
             D_0116A5E0 = 5;
-            func_002A9060(D_003663B0);
+            WaitSema(D_003663B0);
             D_0116A5E0 = 6;
             r = shCdGetError();
             break;

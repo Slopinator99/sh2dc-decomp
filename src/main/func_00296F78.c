@@ -52,14 +52,14 @@ void func_002968A0(struct _reent *); /* __sinit */
 #define BUFSIZ 1024
 struct __siov { const void *iov_base; u32 iov_len; };
 struct __suio { struct __siov *uio_iov; s32 uio_iovcnt; s32 uio_resid; };
-s32 func_002965D0(FILE *);                    /* fflush */
-void *func_00298340(const void *, s32, u32);  /* memchr */
+s32 fflush(FILE *);                    /* fflush */
+void *memchr(const void *, s32, u32);  /* memchr */
 void *func_00298568(void *, const void *, u32); /* memmove */
-s32 func_0029F7C8(FILE *);                    /* __swsetup */
-#define fflush func_002965D0
-#define memchr func_00298340
+s32 __swsetup(FILE *);                    /* __swsetup */
+#define fflush fflush
+#define memchr memchr
 #define memmove func_00298568
-#define __swsetup func_0029F7C8
+#define __swsetup __swsetup
 #define cantwrite(fp) \
   ((((fp)->_flags & __SWR) == 0 || (fp)->_bf._base == NULL) && \
    __swsetup(fp))
@@ -77,7 +77,7 @@ s32 func_0029F7C8(FILE *);                    /* __swsetup */
     }
 
 /* newlib __sfvwrite (fvwrite.c) */
-s32 func_00296F78(register FILE *fp, register struct __suio *uio)
+s32 __sfvwrite(register FILE *fp, register struct __suio *uio)
 {
   register u32 len;
   register const char *p;

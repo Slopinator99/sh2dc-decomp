@@ -5,10 +5,10 @@ union double_union { f64 d; u32 i[2]; };
 #define word0(x) (x.i[1])
 #define Sign_bit 0x80000000
 #define ALT 0x001
-char *func_002953F0(void *, f64, s32, s32, s32 *, s32 *, char **); /* _dtoa_r */
+char *_dtoa_r(void *, f64, s32, s32, s32 *, s32 *, char **); /* _dtoa_r */
 
 /* newlib vfprintf.c cvt */
-char *func_0029E870(void *data, f64 value, s32 ndigits, s32 flags, char *sign, s32 *decpt, s32 ch, s32 *length)
+char *cvt(void *data, f64 value, s32 ndigits, s32 flags, char *sign, s32 *decpt, s32 ch, s32 *length)
 {
   s32 mode, dsgn;
   char *digits, *bp, *rve;
@@ -39,7 +39,7 @@ char *func_0029E870(void *data, f64 value, s32 ndigits, s32 flags, char *sign, s
     }
   else
     *sign = '\000';
-  digits = func_002953F0 (data, value, mode, ndigits, decpt, &dsgn, &rve);
+  digits = _dtoa_r (data, value, mode, ndigits, decpt, &dsgn, &rve);
   if ((ch != 'g' && ch != 'G') || flags & ALT)
     {				/* Print trailing zeros */
       bp = digits + ndigits;

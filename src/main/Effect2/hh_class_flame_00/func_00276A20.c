@@ -3,7 +3,7 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_00276B40();
-s32 func_0029A248();
+s32 rand();
 extern s32 D_003A44E0;
 
 s32 func_00276A20(s8 *arg0, s8 *arg1) {
@@ -25,7 +25,7 @@ s32 func_00276A20(s8 *arg0, s8 *arg1) {
     while (var_s0 < *temp_s1) {
         temp_s3 = arg0 + (var_s0 * 0x50) + 0x30;
         func_00276B40(temp_s3, temp_s1);
-        M2C_FIELD(temp_s3, f32 *, 0x30) = M2C_FIELD(temp_s3, f32 *, 0x3C) * (0.01f * (func_0029A248() % 100));
+        M2C_FIELD(temp_s3, f32 *, 0x30) = M2C_FIELD(temp_s3, f32 *, 0x3C) * (0.01f * (rand() % 100));
         var_s0 += 1;
     }
     M2C_FIELD(arg0, s32 *, 0x18) = 0x64;

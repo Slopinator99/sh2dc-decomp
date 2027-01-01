@@ -4,7 +4,7 @@
 s32 func_002A97D8(s32, s32);
 extern s32 D_01F25434;
 
-s32 func_00296F18(s32 *arg0, s32 arg1, s32 arg2) {
+s32 _fstat_r(s32 *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
     D_01F25434 = 0;

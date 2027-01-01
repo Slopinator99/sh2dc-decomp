@@ -8,7 +8,7 @@ typedef struct { s32 x0; f32 x4; f32 x8; f32 xC; f32 x10; s32 x14; f32 x18; s32 
 extern void *D_0064FD94;
 void func_002BDDC0(f32 *, f32 *, f32 *);
 f32 func_002BDC20(f32 *, f32 *);
-f32 func_002A4EF0(f32);
+f32 sqrtf(f32);
 f32 ktClampFloat(f32, f32, f32);
 s32 sh2gfw_Get_ChrClip_FLG(void);
 s32 sh2gfw_Check_ClipOKChar(void *);
@@ -44,7 +44,7 @@ void CalcInfluence(Light *p, f32 *pos, f32 r) {
     case 2:
     case 3:
         func_002BDDC0(v, pos, p->x20);
-        d = func_002A4EF0(func_002BDC20(v, v)) - r;
+        d = sqrtf(func_002BDC20(v, v)) - r;
         k = ktClampFloat(p->x84 + p->x80 * d, 0.0f, 1.0f);
         p->x18 = k;
         if (sh2gfw_Get_ChrClip_FLG() == 0 || sh2gfw_Check_ClipOKChar(D_0064FD94) == 0) {

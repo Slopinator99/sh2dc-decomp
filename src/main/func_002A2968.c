@@ -21,7 +21,7 @@ S5  = -2.50507602534068634195e-08, /* 0xBE5AE5E6, 0x8A2B9CEB */
 S6  =  1.58969099521155010221e-10; /* 0x3DE5D93A, 0x5ACFD57C */
 
 /* newlib __kernel_sin (k_sin.c) */
-f64 func_002A2968(f64 x, f64 y, int iy)
+f64 __kernel_sin(f64 x, f64 y, int iy)
 {
 	double z,r,v;
 	__int32_t ix;

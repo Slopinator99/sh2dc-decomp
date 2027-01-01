@@ -1,4 +1,4 @@
-asm void func_002A8D20(void) {
+asm void RemoveIntcHandler(void) {
     addiu $v1, $zero, 0x11
     syscall 0
     jr $ra

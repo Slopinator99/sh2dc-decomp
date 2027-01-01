@@ -48,17 +48,17 @@ void func_002968A0(struct _reent *); /* __sinit */
     if (!(fp)->_data->__sdidinit) \
       func_002968A0 ((fp)->_data); \
   } while (0)
-void func_00296A88(struct _reent *, void *); /* _free_r */
-void func_002977A8(FILE *);                  /* __smakebuf */
+void _free_r(struct _reent *, void *); /* _free_r */
+void __smakebuf(FILE *);                  /* __smakebuf */
 #define HASUB(fp) ((fp)->_ub._base != NULL)
 #define FREEUB(fp) { \
   if ((fp)->_ub._base != (fp)->_ubuf) \
-    func_00296A88 ((fp)->_data, (char *) (fp)->_ub._base); \
+    _free_r ((fp)->_data, (char *) (fp)->_ub._base); \
   (fp)->_ub._base = NULL; \
 }
 
 /* newlib __swsetup (wsetup.c) */
-s32 func_0029F7C8(FILE *fp)
+s32 __swsetup(FILE *fp)
 {
   /* Make sure stdio is set up.  */
 
@@ -88,7 +88,7 @@ s32 func_0029F7C8(FILE *fp)
    * Make a buffer if necessary, then set _w.
    */
   if (fp->_bf._base == NULL)
-    func_002977A8 (fp);
+    __smakebuf (fp);
   if (fp->_flags & __SLBF)
     {
       /*

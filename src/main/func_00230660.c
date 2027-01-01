@@ -1,7 +1,7 @@
 /* mcJoinDirName (src/MC/mc.c, beta debug symbols, fill) */
 #include "types.h"
 
-s32 func_0029AF08();
+s32 sprintf();
 extern s8 D_00377760;
 extern s8 *D_011F3300;
 
@@ -20,5 +20,5 @@ void func_00230660(s64 arg0) {
         var_a1++;
         var_v1++;
     }
-    func_0029AF08(var_v1, "%d", (s8)arg0 + 1);
+    sprintf(var_v1, "%d", (s8)arg0 + 1);
 }

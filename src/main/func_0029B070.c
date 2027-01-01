@@ -3,7 +3,7 @@
 
 s32 func_00297748();
 s64 func_0029F768();
-volatile int func_0029B070(s8 *arg0, s32 arg1, s32 arg2)
+volatile int __swrite(s8 *arg0, s32 arg1, s32 arg2)
 {
   s8 *new_var;
   new_var = arg0;

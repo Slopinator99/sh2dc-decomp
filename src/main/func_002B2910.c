@@ -5,7 +5,7 @@ extern int D_01F23C00[];
 extern int D_003B2090, D_003B2094;
 int func_002AC3A0(struct Cl *);
 void func_002B28C8(int);
-void func_002A9040(int);
+void SignalSema(int);
 int func_002B2910(int mode, int *cmd, int *result)
 {
     int r;
@@ -25,7 +25,7 @@ int func_002B2910(int mode, int *cmd, int *result)
         D_003B2090 = 0;
         if (result)
             *result = D_01F23C00[0];
-        func_002A9040(D_003B2094);
+        SignalSema(D_003B2094);
     }
     return r;
 }

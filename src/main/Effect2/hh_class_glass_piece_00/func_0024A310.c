@@ -33,7 +33,7 @@ typedef struct {
 void *HH_Vif1Packet_Current_Get(void);                          /* HH_Vif1Packet_Current_Get */
 void HH_ClassWrapper_WorldScreenMatrix_Get(Mat4 *m);                        /* HH_ClassWrapper_WorldScreenMatrix_Get */
 void func_002BDEB0(Mat4 *m);                        /* unit matrix */
-float func_002A48A8(float a, float b);              /* fmodf */
+float fmodf(float a, float b);              /* fmodf */
 void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
 void func_002BDFF8(Mat4 *d, Mat4 *s, float a);      /* rotate X */
 void func_002BDE08(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
@@ -54,12 +54,12 @@ static inline float Wrap(float rad_omega) {
     float rad;
 
     if (!(rad_omega <= 0.0f)) {
-        rad = func_002A48A8(rad_omega, 6.2831855f);
+        rad = fmodf(rad_omega, 6.2831855f);
         if (!(rad <= 3.1415927f)) {
             rad -= 6.2831855f;
         }
     } else {
-        rad = func_002A48A8(rad_omega, -6.2831855f);
+        rad = fmodf(rad_omega, -6.2831855f);
         if (rad < -3.1415927f) {
             rad += 6.2831855f;
         }

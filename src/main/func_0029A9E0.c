@@ -9,7 +9,7 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define SET_FLOAT_WORD(d,i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 
 /* newlib copysign (s_copysign.c) */
-f64 func_0029A9E0(f64 x, f64 y)
+f64 copysign(f64 x, f64 y)
 {
   u32 hx, hy;
 

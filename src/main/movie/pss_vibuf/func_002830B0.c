@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s64 pts, dts; s32 pos, len; } Ts;
 typedef struct { u8 *data; s32 p4; s32 n; s32 pC[11]; u32 unk38; s32 p3C; s32 sema; s32 p44[3]; Ts *ts; s32 tsn, count, wt; } F;
-void func_002A9060(s32); void func_001E9DF0(s32);
+void WaitSema(s32); void func_001E9DF0(s32);
 static inline s32 ck(s32 p, s32 l, s32 a, s32 n) {
     return (a + n - p) % n < l;
 }
@@ -31,7 +31,7 @@ s32 viBufGetTs(F *f, Ts *ts) {
     d4madr_next = d4madr - ((fp + ifc) << 4);
     datasize = f->n << 11;
     isEnd = 0;
-    func_002A9060(f->sema);
+    WaitSema(f->sema);
     ts->pts = -1;
     ts->dts = -1;
     stop = (datasize + (d4madr_next + (bp >> 3)) - (u32)f->data) % datasize;

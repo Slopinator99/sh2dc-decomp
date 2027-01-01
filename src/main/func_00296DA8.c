@@ -29,11 +29,11 @@ typedef struct malloc_chunk* mbinptr;
 #define check_chunk(P)
 #define check_inuse_chunk(P)
 #define malloc_getpagesize (4096)
-#define MORECORE(size) func_0029AC60(reent_ptr, (size))
+#define MORECORE(size) _sbrk_r(reent_ptr, (size))
 #define MORECORE_FAILURE -1
 #define MALLOC_LOCK func_00298730(reent_ptr)
 #define MALLOC_UNLOCK func_00298738(reent_ptr)
-void *func_0029AC60(struct _reent *, s32); /* _sbrk_r (ptrdiff_t increment) */
+void *_sbrk_r(struct _reent *, s32); /* _sbrk_r (ptrdiff_t increment) */
 void func_00298730(struct _reent *);        /* __malloc_lock */
 void func_00298738(struct _reent *);        /* __malloc_unlock */
 
@@ -49,7 +49,7 @@ extern struct mallinfo D_003AEDD8; /* __malloc_current_mallinfo */
 #define sbrked_mem (current_mallinfo.arena)
 
 /* newlib malloc_trim (mallocr.c) */
-s32 func_00296DA8(RARG size_t pad)
+s32 malloc_trim(RARG size_t pad)
 {
   long  top_size;        /* Amount of top-most memory */
   long  extra;           /* Amount to release */

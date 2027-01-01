@@ -2,7 +2,7 @@
 #include "types.h"
 
 /* newlib abs */
-s32 func_00295050(s32 i)
+s32 abs(s32 i)
 {
   return (i < 0) ? -i : i;
 }

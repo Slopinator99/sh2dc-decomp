@@ -14,7 +14,7 @@ typedef s32 __int32_t; typedef u32 __uint32_t;
 static const double huge = 1.0e300;
 
 /* newlib ceil (s_ceil.c) */
-f64 func_002A36F0(f64 x)
+f64 ceil(f64 x)
 {
 	__int32_t i0,i1,j0;
 	__uint32_t i,j;

@@ -22,7 +22,7 @@ typedef struct
   u8 p30[8];
   s32 kick;
 } Wk;
-void func_002A9060(s32);
+void WaitSema(s32);
 void func_001E9DF0(s32);
 s32 CmdQueuePut0(void *work, void *func)
 {
@@ -36,7 +36,7 @@ s32 CmdQueuePut0(void *work, void *func)
   serv = work;
   qsize = serv->qsize;
   queue = serv->queue;
-  func_002A9060(serv->sem);
+  WaitSema(serv->sem);
   qlen = serv->qlen;
   kick_req = 0;
   id = -1;

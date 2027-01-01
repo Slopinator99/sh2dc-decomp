@@ -8,7 +8,7 @@ typedef struct { s32 x0, x4; s32 x8; f32 xC; f32 x10; f32 x14, x18; V3 *x1C; } P
 extern s32 D_003FF5D0, D_003FF5D4, D_003FF5D8[2], D_003FF5E0, D_003FF5E0;
 extern s16 *D_003FF5E8[2], *D_003FF5F0[2], *D_003FF5F8[2]; extern Buf *D_003FF600[2]; extern Mx D_011F5C30;
 extern Vc *D_011F5830[2][32]; extern Wk *D_011F5730[2][32]; extern Buf *D_011F5930[2][32]; extern Pm *D_011F5A30[2][32]; extern Fx *D_011F5B30[2][32]; extern s32 D_00389F70[2][32]; extern u8 D_011F5330[], D_011F5530[], D_00387170[]; extern s16 D_0037E970[][91][2][64], D_00384470[][91][2][64];
-void func_0023C758(s32, s32); void func_0023C6E8(Vc *); void func_00295088(void *, s32); void func_0023C820(Mx *); void func_00240DC0(Mx *); s32 func_00240C88(Buf *, s32); s32 func_002978F8(s32);
+void func_0023C758(s32, s32); void func_0023C6E8(Vc *); void bzero(void *, s32); void func_0023C820(Mx *); void func_00240DC0(Mx *); s32 func_00240C88(Buf *, s32); s32 func_002978F8(s32);
 
 void func_0023C788(Vc *); void func_0023D678(Vc *); void func_0023C900(s32, Buf *, Wk *); s32 func_00240B18(s32 *, Buf *, Pm *, Wk *, Vc *, s32);
 void func_0023C710(s32); void func_0023CA60(Vc *);
@@ -26,7 +26,7 @@ s32 func_00240450(s32 port, s32 n) { s32 i; s32 seen; s32 nm = 0; s16 *cur, *sta
   if (p == 0) { fx = D_011F5B30[port][i]; if (fx != 0) goto effect; continue; }
   { Vc *v = D_011F5830[port][i]; Wk *w = D_011F5730[port][i]; s32 *st = &D_00389F70[port][i];
    v->xE4 = cur; if (b->x8 >= b->x4) b->x8 = 0;
-   if (!(b->xC & 3)) { if (*st == 0) { func_0023C6E8(v); func_00295088(v->x80, 0x10); func_00295088(v->xD0, 0x10); v->x98 = 0; w->x14 = 0; w->x18 = 0; *st = 1; v->xC4 = 0.0f; v->xC8 = 0.0f; } continue; }
+   if (!(b->xC & 3)) { if (*st == 0) { func_0023C6E8(v); bzero(v->x80, 0x10); bzero(v->xD0, 0x10); v->x98 = 0; w->x14 = 0; w->x18 = 0; *st = 1; v->xC4 = 0.0f; v->xC8 = 0.0f; } continue; }
    { s32 az, el; *st = 0; out->x8 = pos; out->xC = flags; if (p->x8 & 4) any++; 
    if (p->x8 & 1) { if (p->x1C->x == 0.0f && p->x1C->y == 0.0f && p->x1C->z == 0.0f) { v->xA4 = v->xA0 = (s16 *)D_00387170; goto vol; }
     if (p->x1C->x == 0.0f) el = 0; else el = (s32)(func_002A4780(-p->x1C->y, __builtin_fabsf(p->x1C->x)) * 0.0f + 0.0f); if (p->x1C->z == 0.0f) az = 45; else az = (s32)(func_002A4780(sqrtf_(p->x1C->x * p->x1C->x + p->x1C->y * p->x1C->y), p->x1C->z) * D_003FF510 + 0.5f); if (p->x1C->x > 0.0f) az = -az; }

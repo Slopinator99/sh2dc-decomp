@@ -29,11 +29,11 @@ typedef struct malloc_chunk* mbinptr;
 #define check_chunk(P)
 #define check_inuse_chunk(P)
 #define malloc_getpagesize (4096)
-#define MORECORE(size) func_0029AC60(reent_ptr, (size))
+#define MORECORE(size) _sbrk_r(reent_ptr, (size))
 #define MORECORE_FAILURE -1
 #define MALLOC_LOCK func_00298730(reent_ptr)
 #define MALLOC_UNLOCK func_00298738(reent_ptr)
-void *func_0029AC60(struct _reent *, s32); /* _sbrk_r (ptrdiff_t increment) */
+void *_sbrk_r(struct _reent *, s32); /* _sbrk_r (ptrdiff_t increment) */
 void func_00298730(struct _reent *);        /* __malloc_lock */
 void func_00298738(struct _reent *);        /* __malloc_unlock */
 
@@ -58,11 +58,11 @@ extern unsigned long D_003AEDC8; /* __malloc_max_sbrked_mem */
 extern unsigned long D_003AEDD0; /* __malloc_max_total_mem */
 #define max_sbrked_mem D_003AEDC8
 #define max_total_mem D_003AEDD0
-void func_00296A88(struct _reent *, void *); /* _free_r */
-#define fREe func_00296A88
+void _free_r(struct _reent *, void *); /* _free_r */
+#define fREe _free_r
 
 /* newlib mallocr.c malloc_extend_top */
-void func_00297930(RARG INTERNAL_SIZE_T nb)
+void malloc_extend_top(RARG INTERNAL_SIZE_T nb)
 {
   char*     brk;                  /* return value from sbrk */
   INTERNAL_SIZE_T front_misalign; /* unusable bytes at front of sbrked space */

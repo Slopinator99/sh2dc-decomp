@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-int func_0029AF08(char *buf, const char *fmt, ...); /* sprintf */
+int sprintf(char *buf, const char *fmt, ...); /* sprintf */
 unsigned short *dicSetStr(char *s);            /* dicSetStr */
 void fontPrintStr(unsigned short *s, short x, short y); /* fontPrintStr */
 
@@ -12,7 +12,7 @@ void func_00234490(int t, int x, int y) {
     if (t > 599999) {
         t = 599999;
     }
-    func_0029AF08(buf, "%4d:%02d", t / 60, t % 60);
+    sprintf(buf, "%4d:%02d", t / 60, t % 60);
     s = dicSetStr(buf);
     d = str;
     while (*s != 0xFFFF) {

@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G8 */
 #include "types.h"
 
-s32 func_0029D2E0();
+s32 vfprintf();
 
 typedef char *va_list;
 /* mwccps2 va_start: varargs registers are spilled below __builtin_next_arg; args_info(1) = named int arg regs */
@@ -12,6 +12,6 @@ void func_00296930(s32 a, s32 b, ...) {
     va_list ap;
 
     va_start(ap, b);
-    func_0029D2E0(a, b, ap);
+    vfprintf(a, b, ap);
     va_end(ap);
 }

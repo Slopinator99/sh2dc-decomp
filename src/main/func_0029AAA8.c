@@ -8,8 +8,8 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define GET_FLOAT_WORD(i,d) do { ieee_float_shape_type gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 #define SET_FLOAT_WORD(d,i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 #define EXTRACT_WORDS(ix0,ix1,d) do { ieee_double_shape_type ew_u; ew_u.value = (d); (ix0) = ew_u.parts.msw; (ix1) = ew_u.parts.lsw; } while (0)
-f64 func_0029A9E0(f64, f64); /* copysign */
-#define copysign func_0029A9E0
+f64 copysign(f64, f64); /* copysign */
+#define copysign copysign
 extern const f64 D_003CA330; /* tiny 1.0e-300 */
 extern const f64 D_003CA338; /* huge 1.0e+300 */
 #define tiny D_003CA330
@@ -19,7 +19,7 @@ two54   =  1.80143985094819840000e+16, /* 0x43500000, 0x00000000 */
 twom54  =  5.55111512312578270212e-17; /* 0x3C900000, 0x00000000 */
 
 /* newlib scalbn (s_scalbn.c) */
-f64 func_0029AAA8(f64 x, s32 n)
+f64 scalbn(f64 x, s32 n)
 {
 	s32 k,hx,lx;
 	EXTRACT_WORDS(hx,lx,x);

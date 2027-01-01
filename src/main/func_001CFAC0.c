@@ -10,7 +10,7 @@ void PictureLoadImage(int, int, int, int);
 s32 spkDmaKick(void);
 void d1cSend(s32);
 s32 func_001EC130(void);
-s32 func_0029A248(void);
+s32 rand(void);
 void func_001D0040(void);
 typedef struct { f32 u0; f32 u1; f32 v0; f32 v1; f32 x0; f32 y0; f32 x1; f32 y1; s8 p20[0x14]; } Strip;
 extern Strip D_0117FB60;
@@ -67,7 +67,7 @@ s32 func_001CFAC0(void) {
     pic.x34 = 0x80;
     pic.flags |= 0x20;
     for (i = 0; i < 6; i++) {
-        dy = (func_0029A248() % 30) - 15;
+        dy = (rand() % 30) - 15;
         if (D_0117FB90[1] >= 2) {
             pic.r = D_0117FB90[0];
             pic.g = D_0117FB90[0];

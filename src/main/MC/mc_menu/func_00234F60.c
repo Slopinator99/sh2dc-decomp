@@ -51,7 +51,7 @@ extern McWork *D_011F3300; extern u32 D_011F3310; extern u16 D_01169A12, D_01169
 void func_002367C0(int); void fontSetColorDirect(int, int, int, int); u16 *fontGetMesAdr(u16 *, s32); void fontPrintStr(u16 *, int, int); void func_001C1830(s32); int func_0022A840(signed char); s32 mcGetBlinkAlpha(void); void mcDrawPlace(s16, s16); void func_00235EA0(McSave *, s16);
 void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); 
 #ifdef VERSION_KR
-extern char D_PAL_003CB370[]; s32 func_0029AF08(char *, char *, ...); u16 *dicSetStr(char *);
+extern char D_PAL_003CB370[]; s32 sprintf(char *, char *, ...); u16 *dicSetStr(char *);
 #endif
 typedef union { u64 d; f64 f; } PkU;
 #ifdef VERSION_PAL
@@ -81,7 +81,7 @@ if (W->x2B4DD[port] < 0) MSG(0x1B)
 fontSetColorDirect(0x80, 0x80, 0x60, 0x80); if (W->x2B4FC[port] < fmax) n = SV[W->x2B4FC[port]].p0 + 1; else n = W->x2B4DD[port] + 1;
 if (n > 0 && n < 100 && (D_011F3310 & 0x40))
 #ifdef VERSION_KR
-{ char buf[32]; func_0029AF08(buf, D_PAL_003CB370, n); fontPrintStr(dicSetStr(buf), 0x24, 0x6E); }
+{ char buf[32]; sprintf(buf, D_PAL_003CB370, n); fontPrintStr(dicSetStr(buf), 0x24, 0x6E); }
 #else
 { D_01169A12 = n / 10 + JPS(0x10, 0x172); D_01169A14 = n % 10 + JPS(0x10, 0x172); D_01169A16 = 0xFFFF; D_01169A18 = 0; fontPrintStr(fontGetMesAdr(D_011C1E80, JPS(V2001(PAL(0x9D, 0x40), 0x40), 0x4D)), 0x24, 0x6E); }
 #endif

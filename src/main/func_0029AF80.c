@@ -49,15 +49,15 @@ void func_002968A0(struct _reent *); /* __sinit */
       func_002968A0 ((fp)->_data); \
   } while (0)
 typedef char *va_list;
-u32 func_0029B698(const char *);                     /* strlen */
+u32 strlen(const char *);                     /* strlen */
 s32 func_0029AF78(void *, char *, s32);              /* eofread */
-s32 func_0029EB00(FILE *, const char *, va_list);    /* __svfscanf */
+s32 __svfscanf(FILE *, const char *, va_list);    /* __svfscanf */
 /* gcc EE varargs: unnamed arg registers are spilled below __builtin_next_arg; args_info(1) = named int arg regs */
 #define va_start(ap, last) ((ap) = (va_list)__builtin_next_arg(last) - (8 - __builtin_args_info(1)) * 8)
 #define va_end(ap)
 
 /* newlib sscanf */
-s32 func_0029AF80(const char *str, const char *fmt, ...)
+s32 sscanf(const char *str, const char *fmt, ...)
 {
   s32 ret;
   va_list ap;
@@ -65,13 +65,13 @@ s32 func_0029AF80(const char *str, const char *fmt, ...)
 
   f._flags = __SRD;
   f._bf._base = f._p = (u8 *) str;
-  f._bf._size = f._r = func_0029B698 (str);
+  f._bf._size = f._r = strlen (str);
   f._read = func_0029AF78;
   f._ub._base = NULL;
   f._lb._base = NULL;
   f._data = _REENT;
   va_start (ap, fmt);
-  ret = func_0029EB00 (&f, fmt, ap);
+  ret = __svfscanf (&f, fmt, ap);
   va_end (ap);
   return ret;
 }

@@ -4,7 +4,7 @@
 
 typedef struct { f32 r, w, amp, t; s8 next; s8 p11[3]; } Wv;
 extern Wv D_0120D750[]; extern s32 D_0120D740, D_0120D8E0; extern f32 D_003C9260[4];
-f32 shGetDT(void); f32 func_002A4380(f32); f32 func_002A4EF0(f32); f32 func_002A4278(f32); f32 func_002A4190(f32); f32 func_002A4780(f32, f32);
+f32 shGetDT(void); f32 sinf(f32); f32 sqrtf(f32); f32 fabsf(f32); f32 func_002A4190(f32); f32 atan2f(f32, f32);
 static inline void chk(s32 i) {
     i >= 0 && i < 20;
 }
@@ -29,21 +29,21 @@ Wv *mizTestLakeWaveMain(SubCharacter *scp) {
             D_0120D750[i].r = 0.0f;
             D_0120D750[i].w = 3.0f;
             D_0120D750[i].t = 0.0f;
-            D_0120D750[i].amp = 0.5f + 0.25f * func_002A4380(3.1415927f * D_0120D8E0 / 180.0);
+            D_0120D750[i].amp = 0.5f + 0.25f * sinf(3.1415927f * D_0120D8E0 / 180.0);
         }
     }
     chk(D_0120D740);
     px = scp->pos.x / 500.0f - D_003C9260[0];
     pz = scp->pos.z / 500.0f - D_003C9260[2];
-    dist = func_002A4EF0(px * px + pz * pz);
+    dist = sqrtf(px * px + pz * pz);
     i = st = D_0120D740;
     chk(st);
     while (st != (n = D_0120D750[i].next)) {
         if (D_0120D750[i].r - D_0120D750[i].w < dist && dist <= D_0120D750[i].r + D_0120D750[i].w) {
-            ang = 3.1415927f * (func_002A4278(D_0120D750[i].r - dist) / D_0120D750[i].w);
+            ang = 3.1415927f * (fabsf(D_0120D750[i].r - dist) / D_0120D750[i].w);
             a = D_0120D750[i].amp;
             D_0120D750[i].r = a + a * func_002A4190(ang);
-            D_0120D750[i].w = func_002A4780(px, pz);
+            D_0120D750[i].w = atan2f(px, pz);
             D_0120D8E0++;
             chk(D_0120D740);
             return &D_0120D750[i];

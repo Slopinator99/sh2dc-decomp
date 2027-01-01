@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0029A248();
+s32 rand();
 inline float inline_fn(s8 *arg0, float arg1)
 {
   return (*((f32 *) arg0)) * arg1;
@@ -10,7 +10,7 @@ s32 func_00291C50(s8 *arg0, s8 *arg1)
 {
   s8 *new_var;
   *((s32 *) (((s8 *) arg0) + 0x18)) = 0;
-  *((s32 *) (((s8 *) arg0) + 0x14)) = func_0029A248() & 1;
+  *((s32 *) (((s8 *) arg0) + 0x14)) = rand() & 1;
   *((f32 *) (((s8 *) arg0) + 0x20)) = inline_fn(((s8 *) arg1) + 0x20, 0.05494505f);
   *((f32 *) (((s8 *) arg0) + 0x24)) = inline_fn(((s8 *) arg1) + 0x24, 0.16483516f);
   *((f32 *) (((s8 *) arg0) + 0x28)) = inline_fn(((s8 *) arg1) + 0x28, 0.05494505f);

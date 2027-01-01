@@ -25,7 +25,7 @@ void func_002BDE38(float *dst, float *src);
 void *HH_Effect_Object_Infomeation_Get(void);
 void ImpactDescriptor_Post(void *mgr, Desc *desc);
 int RoomNameJms(void);
-void func_00298670(void *p, int c, int n);              /* memset */
+void memset(void *p, int c, int n);              /* memset */
 void func_002BDDA8(Vec4 *d, Vec4 *a, float *b);         /* add */
 void clCheckHitEyesOnlyFloor(HitInfo *h, int a, float *from, Vec4 *to);
 extern unsigned int D_011377EC;
@@ -88,7 +88,7 @@ void func_0024CA30(float *p0, float *p1, int x, int y) {
     }
     if (other) {
         to = D_0039B110;
-        func_00298670(&hit, 0, sizeof(hit));
+        memset(&hit, 0, sizeof(hit));
         post = 1;
         func_002BDDA8(&to, &to, d.v0);
         clCheckHitEyesOnlyFloor(&hit, 0, d.v0, &to);

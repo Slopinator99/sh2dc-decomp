@@ -9,7 +9,7 @@ typedef struct {
     int bss_size;           /* 0x14 */
 } OvlHeader;
 int StgOverlayGetFileID(int stage);       /* StgOverlayGetFileID */
-void func_002A92A0(int a);
+void FlushCache(int a);
 int FcRead(int file, void *buf); /* FcRead */
 void shSyncVEnd(int a);          /* shSyncVEnd */
 int fsSync(int a, int b);    /* fsSync */
@@ -31,7 +31,7 @@ void StgOverlay(void) {
         D_011C1D90 = file;
         if (file != 0) {
             h = &D_1F25480;
-            func_002A92A0(2);
+            FlushCache(2);
             while (1) {
                 r = FcRead(file, h);
                 if (r != -1) {

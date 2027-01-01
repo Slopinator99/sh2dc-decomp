@@ -51,7 +51,7 @@ void func_002968A0(struct _reent *); /* __sinit */
 long func_00297748(struct _reent *, s32, long, s32); /* _lseek_r */
 
 /* newlib __sseek (stdio.c) */
-long func_0029B0F0(void *cookie, long offset, s32 whence)
+long __sseek(void *cookie, long offset, s32 whence)
 {
   register FILE *fp = (FILE *) cookie;
   register long ret;

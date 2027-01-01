@@ -44,7 +44,7 @@ void HH_ClassWrapper_MemoryCopy128Align_DesignateCycle(u32 *, u32 *, u32, u32, u
 void func_002BDDA8();
 void func_002BDC00();
 f32 HH_ClassWrapper_SpecularRatio0_Calculator(f32 *, f32 *, f32 *, f32);
-f32 func_002A48A8(f32, f32);
+f32 fmodf(f32, f32);
 f32 HH_MathWrapper_Cosf(f32);
 f32 func_002BDC20(f32 *, f32 *);
 extern u32 D_011F6670;      /* flag */
@@ -72,12 +72,12 @@ extern f32 D_0039BA68;      /* ty */
 static inline f32 Radian_Wrap(f32 a) {
     f32 r;
     if (a > 0.0f) {
-        r = func_002A48A8(a, 6.2831855f);
+        r = fmodf(a, 6.2831855f);
         if (r > 3.1415927f) {
             r -= 6.2831855f;
         }
     } else {
-        r = func_002A48A8(a, -6.2831855f);
+        r = fmodf(a, -6.2831855f);
         if (r < -3.1415927f) {
             r += 6.2831855f;
         }

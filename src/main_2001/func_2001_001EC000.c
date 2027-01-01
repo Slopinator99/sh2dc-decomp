@@ -11,13 +11,13 @@ typedef void (*_sig_func_ptr)(s32);
 #define EINVAL 22
 #define NULL 0
 
-void *func_00297B88(struct _reent *, u32); /* _malloc_r */
+void *_malloc_r(struct _reent *, u32); /* _malloc_r */
 
 s32 func_2001_001EC000(struct _reent *ptr) {
     s32 i;
 
     if (ptr->_sig_func == NULL) {
-        ptr->_sig_func = (_sig_func_ptr *)func_00297B88(ptr, sizeof(_sig_func_ptr) * NSIG);
+        ptr->_sig_func = (_sig_func_ptr *)_malloc_r(ptr, sizeof(_sig_func_ptr) * NSIG);
         if (ptr->_sig_func == NULL)
             return -1;
         for (i = 0; i < NSIG; i++)

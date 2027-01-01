@@ -2,7 +2,7 @@
 extern int D_003663B8;
 extern int D_0116A5F0;
 int func_001E9E20();
-int func_002A9060();
+int WaitSema();
 
 void WaitCmd(void) {
     int a0;
@@ -13,7 +13,7 @@ void WaitCmd(void) {
     t1 = D_003663B8;
     a0 = t1;
     if (t1 == -1) goto L001C728C;
-    c1 = func_002A9060(a0);
+    c1 = WaitSema(a0);
     goto L001C72A8;
 L001C728C:
     c2 = func_001E9E20(0, 1, 0);

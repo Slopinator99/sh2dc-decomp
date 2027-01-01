@@ -4,7 +4,7 @@ extern int D_003B0000;
 extern int D_003AEE2C;
 int func_002A5C10(int);
 int func_002AC1B0(void *, int, int, void *, int, void *, int, void *, void *);
-void func_002A9040(int);
+void SignalSema(int);
 int func_002A65D0(void)
 {
     int r;
@@ -12,10 +12,10 @@ int func_002A65D0(void)
     if (func_002A5C10(1) == 0)
         return 0;
     if (func_002AC1B0(D_003B0848, 3, 0, 0, 0, &D_003B0000, 4, 0, 0) < 0) {
-        func_002A9040(D_003AEE2C);
+        SignalSema(D_003AEE2C);
         return 0;
     }
     r = *(int *)((unsigned int)&D_003B0000 | 0x20000000);
-    func_002A9040(D_003AEE2C);
+    SignalSema(D_003AEE2C);
     return r;
 }

@@ -3,7 +3,7 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 st; void *entry, *stack; s32 size; void *gp; s32 pri, cur; s32 attr, opt; } Th; typedef struct { s32 f0, f4, f8; s8 pC[0x34]; s8 x40[0x3000]; u32 f3040; s8 p3044[0x3C]; s8 x3080[0xC000]; s32 fF080, fF084, fF088; s8 pF08C[0x34]; s8 stF0C0[0x800]; s8 stF8C0[0x4000]; } G; extern G *D_01222F00; typedef struct { s32 a, b; s8 p[0x38]; } Sb; extern Sb D_01224500[]; extern s8 D_01223400[], D_012234C0[], audioDec[], D_01223360[], D_004074F0[]; extern s32 D_003A7E80; void videoCallback(void); void pcmCallback(void); void defMain(void); void func_002835F0(void); void readBufCreate(s32); void func_002B9B08(void); void videoDecCreate(s8 *, s32, s32, s32, s8 *, s32, s8 *, s32); void audioDecCreate(s8 *, s8 *, s32, s32); void videoDecSetStream(s8 *, s32, s32, s32, s32); void voBufCreate(s8 *, u32, s32, Sb *, s32, s32, s32); s32 func_002A8E20(Th *); void func_002A8E40(s32, void *); void switchThread(void); s32 strFileOpen(s32 *);
+typedef struct { s32 st; void *entry, *stack; s32 size; void *gp; s32 pri, cur; s32 attr, opt; } Th; typedef struct { s32 f0, f4, f8; s8 pC[0x34]; s8 x40[0x3000]; u32 f3040; s8 p3044[0x3C]; s8 x3080[0xC000]; s32 fF080, fF084, fF088; s8 pF08C[0x34]; s8 stF0C0[0x800]; s8 stF8C0[0x4000]; } G; extern G *D_01222F00; typedef struct { s32 a, b; s8 p[0x38]; } Sb; extern Sb D_01224500[]; extern s8 D_01223400[], D_012234C0[], audioDec[], D_01223360[], D_004074F0[]; extern s32 D_003A7E80; void videoCallback(void); void pcmCallback(void); void defMain(void); void func_002835F0(void); void readBufCreate(s32); void func_002B9B08(void); void videoDecCreate(s8 *, s32, s32, s32, s8 *, s32, s8 *, s32); void audioDecCreate(s8 *, s8 *, s32, s32); void videoDecSetStream(s8 *, s32, s32, s32, s32); void voBufCreate(s8 *, u32, s32, Sb *, s32, s32, s32); s32 CreateThread(Th *); void StartThread(s32, void *); void switchThread(void); s32 strFileOpen(s32 *);
 s32 initAll(s32 *id) {
     Th th;
     s32 i;
@@ -39,16 +39,16 @@ s32 initAll(s32 *id) {
     th.pri = 0x20;
     th.gp = D_004074F0;
     th.opt = 0;
-    D_01222F00->fF088 = func_002A8E20(&th);
-    func_002A8E40(D_01222F00->fF088, 0);
+    D_01222F00->fF088 = CreateThread(&th);
+    StartThread(D_01222F00->fF088, 0);
     th.entry = func_002835F0;
     th.stack = D_01222F00->stF8C0;
     th.size = 0x4000;
     th.pri = 0x20;
     th.gp = D_004074F0;
     th.opt = 0;
-    D_01222F00->fF084 = func_002A8E20(&th);
-    func_002A8E40(D_01222F00->fF084, D_01223400);
+    D_01222F00->fF084 = CreateThread(&th);
+    StartThread(D_01222F00->fF084, D_01223400);
     switchThread();
     while (strFileOpen(id) == 0) {
     }

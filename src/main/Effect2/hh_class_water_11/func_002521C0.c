@@ -9,10 +9,10 @@ typedef int u128 __attribute__((mode(TI)));
 #define NULL ((void *)0)
 
 /* Grid_Work_Initialize */
-extern void func_00298670(int, int, int);
+extern void memset(int, int, int);
 
 void func_002521C0(int p0) {
-    func_00298670(p0 + 0x6C0, 0, 0xE74);
+    memset(p0 + 0x6C0, 0, 0xE74);
 }
 
 /* Object_Initialize */

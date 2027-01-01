@@ -21,7 +21,7 @@ TWO52[2]={
 };
 
 /* newlib rint (s_rint.c) */
-f64 func_002A3BF0(f64 x)
+f64 rint(f64 x)
 {
 	__int32_t i0,j0,sx;
 	__uint32_t i,i1;

@@ -7,7 +7,7 @@ typedef struct {
     f32 x20, x24, x28;
 } Unk003FF780;
 
-extern f32 func_002A4278(f32); /* fabsf */
+extern f32 fabsf(f32); /* fabsf */
 extern Unk003FF780 *D_003FF780;
 
 /* truncation in the source register, which the compiler's own conversion does not do */
@@ -29,8 +29,8 @@ s32 LoadBgCharaIsMapEdge(void) {
 
     x = D_003FF780->x20;
     z = D_003FF780->x28;
-    x = func_002A4278(x);
-    z = func_002A4278(z);
+    x = fabsf(x);
+    z = fabsf(z);
     ix = ftoi(x);
     iz = ftoi(z);
     ix %= 20000;

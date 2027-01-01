@@ -4,7 +4,7 @@
 /* newlib isnan */
 typedef union { f64 value; struct { u32 lsw; u32 msw; } parts; } ieee_double_shape_type;
 
-s32 func_0029AA70(f64 x)
+s32 isnan(f64 x)
 {
   s32 hx, lx;
 

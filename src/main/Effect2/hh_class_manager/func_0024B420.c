@@ -1,5 +1,5 @@
 /* FreeInstance_Stack_Push (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
-int func_00298670();
+int memset();
 
 int FreeInstance_Stack_Push(int a0, int a1) {
     int s0;
@@ -8,7 +8,7 @@ int FreeInstance_Stack_Push(int a0, int a1) {
     int c1;
     int t1;
     int t2;
-    c1 = func_00298670(a1, 0, 96);
+    c1 = memset(a1, 0, 96);
     t1 = *(int *)(a0 + 16);
     s1 = a0;
     s0 = a1;

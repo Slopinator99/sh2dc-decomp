@@ -14,5 +14,5 @@ typedef struct { u64 NLOOP:15, EOP:1, p:30, PRE:1, PRIM:11, FLG:2, NREG:4; u64 R
 
 struct Hdr { s16 x0, x2, x4; s8 x6, x7; s32 x8; }; struct S { volatile int id; volatile int x4, x8, xC; struct Hdr *x10; void *x14; int x18; }; extern struct S D_01F1DDD0; extern char D_01F1DE00[], D_01F1DF40[]; void func_002AA438(void);
 void * func_002AA1B0();
-int func_002AA7F0(void) { struct Hdr *h; func_002A92A0(0); D_01F1DDD0.id = func_002AA1B0(0x210, &D_01F1DDD0, func_002AA438); if (D_01F1DDD0.id < 0) return 0;
+int func_002AA7F0(void) { struct Hdr *h; FlushCache(0); D_01F1DDD0.id = func_002AA1B0(0x210, &D_01F1DDD0, func_002AA438); if (D_01F1DDD0.id < 0) return 0;
 D_01F1DDD0.xC = 0; D_01F1DDD0.x4 = 0; D_01F1DDD0.x14 = (void *)((u32)D_01F1DF40 | 0x20000000); h = (struct Hdr *)((u32)D_01F1DE00 | 0x20000000); D_01F1DDD0.x8 = 0; D_01F1DDD0.x10 = h; h->x4 = 0x210; h->x6 = 0x45; h->x2 = 0; h->x7 = 0x48; h->x8 = 0; D_01F1DDD0.x18 = func_002AA390(0x100); return 1; }

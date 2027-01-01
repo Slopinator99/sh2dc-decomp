@@ -33,8 +33,8 @@ typedef struct {
     int x3C;                /* 0x3C */
 } ImpactDesc;
 void func_00247540(BloodObj *o, BloodElem *e);      /* Object_Initialize */
-unsigned int func_0029A248(void);                   /* rand */
-float func_002A48A8(float a, float b);              /* fmodf */
+unsigned int rand(void);                   /* rand */
+float fmodf(float a, float b);              /* fmodf */
 void func_002BDEB0(Mat4 *m);                        /* unit matrix */
 void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
 void func_002BDE08(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
@@ -48,12 +48,12 @@ static inline float Wrap(float rad_omega) {
     float rad;
 
     if (!(rad_omega <= 0.0f)) {
-        rad = func_002A48A8(rad_omega, 6.2831855f);
+        rad = fmodf(rad_omega, 6.2831855f);
         if (!(rad <= 3.1415927f)) {
             rad -= 6.2831855f;
         }
     } else {
-        rad = func_002A48A8(rad_omega, -6.2831855f);
+        rad = fmodf(rad_omega, -6.2831855f);
         if (rad < -3.1415927f) {
             rad += 6.2831855f;
         }
@@ -82,8 +82,8 @@ unsigned int func_00247590(void *pBlock, BloodElem *pE) {
             Mat4 m;
             ImpactDesc d;
 
-            yaw = Wrap(0.017453292f * ((int)func_0029A248() % 360));
-            len = 50.0f + (float)((int)func_0029A248() % 150);
+            yaw = Wrap(0.017453292f * ((int)rand() % 360));
+            len = 50.0f + (float)((int)rand() % 150);
             v = D_0039A9D0;
             v.v[0] = len;
             func_002BDEB0(&m);
@@ -108,8 +108,8 @@ unsigned int func_00247590(void *pBlock, BloodElem *pE) {
             Mat4 m;
             ImpactDesc d;
 
-            yaw = Wrap(0.017453292f * ((int)func_0029A248() % 360));
-            len = 50.0f + (float)((int)func_0029A248() % 150);
+            yaw = Wrap(0.017453292f * ((int)rand() % 360));
+            len = 50.0f + (float)((int)rand() % 150);
             v = D_0039A9E0;
             v.v[0] = len;
             func_002BDEB0(&m);

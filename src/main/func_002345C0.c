@@ -10,7 +10,7 @@ extern McWork *D_011F3300;
 extern unsigned char D_01236266;
 extern char D_PAL_003B96C8[];
 extern char D_003C8B48[];
-int func_0029AF08(char *buf, const char *fmt, ...); /* sprintf */
+int sprintf(char *buf, const char *fmt, ...); /* sprintf */
 unsigned short *dicSetStr(char *s);            /* dicSetStr */
 void func_001C1830(int a);
 void fontSetMes(int a, unsigned short *s);       /* fontSetMes */
@@ -28,7 +28,7 @@ void func_002345C0(signed char slot) {
         n = 0;
     }
     func_001C1830(0);
-    func_0029AF08(buf, V2001S("%s%d", "%s%d", D_PAL_003B96C8), D_01236266 ? "\\h" : D_003C8B48, n);
+    sprintf(buf, V2001S("%s%d", "%s%d", D_PAL_003B96C8), D_01236266 ? "\\h" : D_003C8B48, n);
     fontSetMes(0, dicSetStr(buf));
     func_002343F0(0x48, 0x100, V2001S((D_01236266 ? 8 : 0) + 0x1B8, (D_01236266 ? 8 : 0) + 0x1B8, 0x1B8));
 }

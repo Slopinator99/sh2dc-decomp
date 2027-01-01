@@ -3,23 +3,23 @@
 
 typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
 struct _reent { u8 pad0[0x48]; struct _Bigint *_p5s; struct _Bigint **_freelist; };
-_Bigint *func_00298740(struct _reent *ptr, s32 k);            /* _Balloc */
+_Bigint *_Balloc(struct _reent *ptr, s32 k);            /* _Balloc */
 void func_002987E8(struct _reent *ptr, _Bigint *v);           /* _Bfree */
-_Bigint *func_00298818(struct _reent *, _Bigint *, s32, s32); /* __multadd */
-_Bigint *func_00298BC0(struct _reent *, s32);                 /* __i2b */
-_Bigint *func_00298BF8(struct _reent *, _Bigint *, _Bigint *); /* __multiply */
-s32 func_002990A0(_Bigint *a, _Bigint *b);                    /* __mcmp */
-s32 func_00298A78(u32);                                       /* __hi0bits */
-s32 func_00298B00(u32 *);                                     /* __lo0bits */
+_Bigint *__multadd(struct _reent *, _Bigint *, s32, s32); /* __multadd */
+_Bigint *__i2b(struct _reent *, s32);                 /* __i2b */
+_Bigint *__multiply(struct _reent *, _Bigint *, _Bigint *); /* __multiply */
+s32 __mcmp(_Bigint *a, _Bigint *b);                    /* __mcmp */
+s32 __hi0bits(u32);                                       /* __hi0bits */
+s32 __lo0bits(u32 *);                                     /* __lo0bits */
 void *func_002984B8(void *, const void *, u32);               /* memcpy */
-#define Balloc func_00298740
+#define Balloc _Balloc
 #define Bfree func_002987E8
-#define multadd func_00298818
-#define i2b func_00298BC0
-#define mult func_00298BF8
-#define cmp func_002990A0
-#define hi0bits func_00298A78
-#define lo0bits func_00298B00
+#define multadd __multadd
+#define i2b __i2b
+#define mult __multiply
+#define cmp __mcmp
+#define hi0bits __hi0bits
+#define lo0bits __lo0bits
 #define Bcopy(x,y) func_002984B8((char *)&x->_sign, (char *)&y->_sign, y->_wds*sizeof(s32) + 2*sizeof(s32))
 #define Storeinc(a,b,c) (((u16 *)a)[1] = (u16)b, ((u16 *)a)[0] = (u16)c, a++)
 #define Sign_Extend(a,b)
@@ -32,16 +32,16 @@ union double_union { f64 d; u32 i[2]; };
 #define P_ 53
 #define Exp_1 0x3ff00000
 #define Ebits 11
-f64 func_00299330(_Bigint *a, s32 *e); /* __b2d */
+f64 __b2d(_Bigint *a, s32 *e); /* __b2d */
 
 /* newlib __ratio (mprec.c) */
-f64 func_00299630(_Bigint *a, _Bigint *b)
+f64 __ratio(_Bigint *a, _Bigint *b)
 {
   union double_union da, db;
   s32 k, ka, kb;
 
-  da.d = func_00299330 (a, &ka);
-  db.d = func_00299330 (b, &kb);
+  da.d = __b2d (a, &ka);
+  db.d = __b2d (b, &kb);
   k = ka - kb + 32 * (a->_wds - b->_wds);
   if (k > 0)
     word0 (da) += k * Exp_msk1;

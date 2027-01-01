@@ -47,10 +47,10 @@ void func_002968A0(struct _reent *); /* __sinit */
     if (!(fp)->_data->__sdidinit) \
       func_002968A0 ((fp)->_data); \
   } while (0)
-char *func_00297658(struct _reent *, s32, const char *); /* _setlocale_r */
+char *_setlocale_r(struct _reent *, s32, const char *); /* _setlocale_r */
 
 /* newlib setlocale */
-char *func_002976F0(s32 category, const char *locale)
+char *setlocale(s32 category, const char *locale)
 {
-  return func_00297658 (_REENT, category, locale);
+  return _setlocale_r (_REENT, category, locale);
 }

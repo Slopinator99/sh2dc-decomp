@@ -1,5 +1,5 @@
-void func_002A8F60(void);
-void func_002A9050(void);
+void _iWakeupThread(void);
+void iSignalSema(void);
 asm void func_002AA000(void) {
     addiu $sp, $sp, -0x20
     sd $ra, 0x10($sp)
@@ -9,7 +9,7 @@ asm void func_002AA000(void) {
     daddu $s0, $v0, $zero
     .word 0x12040005 /* beq $s0, $a0, .L002AA030 */
     sltiu $v0, $s0, 0x100
-    jal func_002A8F60
+    jal _iWakeupThread
     nop
     .word 0x10000017 /* b .L002AA088 */
     ld $ra, 0x10($sp)
@@ -31,7 +31,7 @@ asm void func_002AA000(void) {
     sw $v0, 0x4($v1)
     daddu $v1, $a1, $zero
     sb $zero, 0x8($a1)
-    jal func_002A9050
+    jal iSignalSema
     sb $s0, 0x9($v1)
     daddu $v0, $s0, $zero
     ld $ra, 0x10($sp)

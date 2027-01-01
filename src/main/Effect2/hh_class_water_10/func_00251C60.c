@@ -82,12 +82,12 @@ void func_002510E0(HH_Object_Water_10 *);
 u32 func_00251110(HH_Object_Water_10 *, ImpactQueue_Element *);
 void func_00267590(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
 u32 func_00251190(HH_Object_Water_10 *, f32 *, f32 *, u32, u32);
-s32 func_0029A248(void);
+s32 rand(void);
 extern u32 D_011377EC;
 void func_0025B8F0(f32 *);
 u32 HH_DBG_Wrapper_T0_COUNT_Get(void);
 u32 HH_DBG_Wrapper_T0_COUNT_Delta(void);
-f32 func_002A48A8(f32, f32);
+f32 fmodf(f32, f32);
 
 u32 HH_Class_Water_10(void *pBlock, ImpactQueue_Element *pElement) {
     u32 result = 1;
@@ -107,12 +107,12 @@ u32 HH_Class_Water_10(void *pBlock, ImpactQueue_Element *pElement) {
         func_002510E0(pThis);
         rad_omega = 0.017453292f * D_0039BA70 * pThis->Timer;
         if (rad_omega > 0.0f) {
-            rad = func_002A48A8(rad_omega, 6.2831855f);
+            rad = fmodf(rad_omega, 6.2831855f);
             if (rad > 3.1415927f) {
                 rad -= 6.2831855f;
             }
         } else {
-            rad = func_002A48A8(rad_omega, -6.2831855f);
+            rad = fmodf(rad_omega, -6.2831855f);
             if (rad < -3.1415927f) {
                 rad += 6.2831855f;
             }
@@ -136,16 +136,16 @@ u32 HH_Class_Water_10(void *pBlock, ImpactQueue_Element *pElement) {
                 Wave_Element wave_element;
                 u32 x;
                 u32 z;
-                x = func_0029A248() % pInfo->Grid_Index[0];
-                z = func_0029A248() % pInfo->Grid_Index[1];
-                if (func_0029A248() % 3) {
-                    if (func_0029A248() % 3) {
+                x = rand() % pInfo->Grid_Index[0];
+                z = rand() % pInfo->Grid_Index[1];
+                if (rand() % 3) {
+                    if (rand() % 3) {
                         z = 0;
                     } else {
                         z = pInfo->Grid_Index[1] - 1;
                     }
                 } else {
-                    if (func_0029A248() % 3) {
+                    if (rand() % 3) {
                         x = 0;
                     } else {
                         x = pInfo->Grid_Index[0] - 1;

@@ -1,4 +1,4 @@
-asm void func_002A8E80(void) {
+asm void iTerminateThread(void) {
     addiu $v1, $zero, -0x26
     syscall 0
     jr $ra

@@ -5,8 +5,8 @@
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_001E9E10();
 s32 func_001E9E20();
-s32 func_002A8E40();
-s32 func_002A9030();
+s32 StartThread();
+s32 DeleteSema();
 extern s32 func_00190120;
 
 s32 CmdServInit(s8 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
@@ -53,18 +53,18 @@ s32 CmdServInit(s8 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
     M2C_FIELD(s, s32 *, 0x24) = 0;
     M2C_FIELD(s, s32 *, 0x30) = 0;
     M2C_FIELD(s, s32 *, 0x34) = 0;
-    if (func_002A8E40(th, s) != -1) {
+    if (StartThread(th, s) != -1) {
         return 1;
     }
 fail:
     if (sem0 != -1) {
-        func_002A9030(sem0);
+        DeleteSema(sem0);
     }
     if (sem1 != -1) {
-        func_002A9030(sem1);
+        DeleteSema(sem1);
     }
     if (sem2 != -1) {
-        func_002A9030(sem2);
+        DeleteSema(sem2);
     }
     return 0;
 }

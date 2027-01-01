@@ -3,7 +3,7 @@
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.
    Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is
    preserved. */
-asm void func_0029B438(void) {
+asm void strcmp(void) {
     .set noreorder
     or t0, a0, a1
     andi v0, t0, 0x7

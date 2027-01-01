@@ -1,5 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
-/* 2001 releases only. newlib vfiprintf.c __sbprintf: a second copy of func_0029D228 */
+/* 2001 releases only. newlib vfiprintf.c __sbprintf: a second copy of __sbprintf */
 #include "types.h"
 
 /* newlib reent.h / stdio.h (layout as used by this executable) */
@@ -51,7 +51,7 @@ void func_002968A0(struct _reent *); /* __sinit */
 typedef char *va_list;
 #define BUFSIZ 1024
 s32 func_2001_001EE810(FILE *, const char *, va_list); /* vfprintf */
-s32 func_002965D0(FILE *);                        /* fflush */
+s32 fflush(FILE *);                        /* fflush */
 
 /* newlib vfprintf.c __sbprintf */
 s32 func_2001_001EE758(register FILE *fp, const char *fmt, va_list ap)
@@ -74,7 +74,7 @@ s32 func_2001_001EE758(register FILE *fp, const char *fmt, va_list ap)
 
   /* do the work, then copy any error status */
   ret = func_2001_001EE810 (&fake, fmt, ap);
-  if (ret >= 0 && func_002965D0 (&fake))
+  if (ret >= 0 && fflush (&fake))
     ret = EOF;
   if (fake._flags & __SERR)
     fp->_flags |= __SERR;

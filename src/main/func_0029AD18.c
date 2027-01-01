@@ -9,7 +9,7 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define SET_FLOAT_WORD(d,i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 
 /* newlib isnanf (sf_isnan.c) */
-s32 func_0029AD18(f32 x)
+s32 isnanf(f32 x)
 {
   s32 ix;
 

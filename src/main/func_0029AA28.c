@@ -4,7 +4,7 @@
 /* newlib isinf */
 typedef union { f64 value; struct { u32 lsw; u32 msw; } parts; } ieee_double_shape_type;
 
-s32 func_0029AA28(f64 x)
+s32 isinf(f64 x)
 {
   s32 hx, lx;
 

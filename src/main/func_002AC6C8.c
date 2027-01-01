@@ -14,4 +14,4 @@ void func_002AC6C8(Sd *s) { Dma d[2]; s32 n, i, size; Pkt *p; void *r; size = 0;
  if (s->size > 0) func_002AB8C0(s->buf, s->size); if (size > 0) func_002AB8C0(r, size); func_002B1AE0();
  if (s->x34 & 4) p = func_002ABC30(D_01F1FB80, (u32)s->x34 >> 16); else p = func_002ABC00(D_01F1FB80); func_002B1B28(); p->x20 = 0x8000000A; p->cd = s->x1C;
  if (s->x30) { while (func_002AB718(0x80000008, p, 64, r, s->x28, size) == 0) ; } else { p->rpcid = 0; p->rec = 0; n = 0; if (size > 0) { d[0].src = (s32)r; d[0].dest = s->x28; d[0].size = size; d[0].attr = 0; n = 1; }
- d[n].src = (s32)p; d[n].dest = s->x20; d[n].size = 64; d[n].attr = 0; n++; { s32 q; do { q = func_002A93E0(d, n); if (q == 0) { s32 j = 0x100000; while (--j != -1) ; } } while (q == 0); } } }
+ d[n].src = (s32)p; d[n].dest = s->x20; d[n].size = 64; d[n].attr = 0; n++; { s32 q; do { q = sceSifSetDma(d, n); if (q == 0) { s32 j = 0x100000; while (--j != -1) ; } } while (q == 0); } } }

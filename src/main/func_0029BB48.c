@@ -5,35 +5,35 @@
 /* newlib strtod.c (David M. Gay), IEEE_8087, Pack_32, no Sudden_Underflow, no Avoid_Underflow */
 typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
 struct _reent { s32 _errno; };
-_Bigint *func_00298740(struct _reent *ptr, s32 k);                       /* _Balloc */
+_Bigint *_Balloc(struct _reent *ptr, s32 k);                       /* _Balloc */
 void func_002987E8(struct _reent *ptr, _Bigint *v);                      /* _Bfree */
-_Bigint *func_00298930(struct _reent *, const char *, s32, s32, u32);    /* __s2b */
-_Bigint *func_00298BC0(struct _reent *, s32);                            /* __i2b */
-_Bigint *func_00298BF8(struct _reent *, _Bigint *, _Bigint *);           /* __multiply */
-_Bigint *func_00298E28(struct _reent *, _Bigint *, s32);                 /* __pow5mult */
-_Bigint *func_00298F28(struct _reent *, _Bigint *, s32);                 /* __lshift */
-s32 func_002990A0(_Bigint *a, _Bigint *b);                               /* __mcmp */
-_Bigint *func_00299108(struct _reent *, _Bigint *, _Bigint *);           /* __mdiff */
-f64 func_00299298(f64);                                                  /* __ulp */
-_Bigint *func_002994B0(struct _reent *, f64, s32 *, s32 *);              /* __d2b */
-f64 func_00299630(_Bigint *, _Bigint *);                                 /* __ratio */
+_Bigint *__s2b(struct _reent *, const char *, s32, s32, u32);    /* __s2b */
+_Bigint *__i2b(struct _reent *, s32);                            /* __i2b */
+_Bigint *__multiply(struct _reent *, _Bigint *, _Bigint *);           /* __multiply */
+_Bigint *__pow5mult(struct _reent *, _Bigint *, s32);                 /* __pow5mult */
+_Bigint *__lshift(struct _reent *, _Bigint *, s32);                 /* __lshift */
+s32 __mcmp(_Bigint *a, _Bigint *b);                               /* __mcmp */
+_Bigint *__mdiff(struct _reent *, _Bigint *, _Bigint *);           /* __mdiff */
+f64 __ulp(f64);                                                  /* __ulp */
+_Bigint *__d2b(struct _reent *, f64, s32 *, s32 *);              /* __d2b */
+f64 __ratio(_Bigint *, _Bigint *);                                 /* __ratio */
 void *func_002984B8(void *, const void *, u32);                          /* memcpy */
 extern const f64 D_003CA1E8[]; /* __mprec_tens */
 extern const f64 D_003CA2B0[]; /* __mprec_bigtens */
 extern const f64 D_003CA2D8[]; /* __mprec_tinytens */
 extern const f64 D_003CA308[]; /* __infinity */
-#define Balloc func_00298740
+#define Balloc _Balloc
 #define Bfree func_002987E8
-#define s2b func_00298930
-#define i2b func_00298BC0
-#define mult func_00298BF8
-#define pow5mult func_00298E28
-#define lshift func_00298F28
-#define cmp func_002990A0
-#define diff func_00299108
-#define ulp func_00299298
-#define d2b func_002994B0
-#define ratio func_00299630
+#define s2b __s2b
+#define i2b __i2b
+#define mult __multiply
+#define pow5mult __pow5mult
+#define lshift __lshift
+#define cmp __mcmp
+#define diff __mdiff
+#define ulp __ulp
+#define d2b __d2b
+#define ratio __ratio
 #define tens D_003CA1E8
 #define bigtens D_003CA2B0
 #define tinytens D_003CA2D8
@@ -81,7 +81,7 @@ union double_union { f64 d; u32 i[2]; };
 #define rounded_product(a,b) a *= b
 #define rounded_quotient(a,b) a /= b
 
-f64 func_0029BB48(struct _reent *ptr, const char *s00, char **se)
+f64 _strtod_r(struct _reent *ptr, const char *s00, char **se)
 {
   int bb2, bb5, bbe, bd2, bd5, bbbits, bs2, c, dsign, e1, esign, i, j,
     k, nd, nd0, nf, nz, nz0, sign;

@@ -1,18 +1,18 @@
 /* CFLAGS: -O3,p */
 #include "types.h"
 
-s32 func_002A9050();
-s32 func_002A90A0(s32, void *);
+s32 iSignalSema();
+s32 iReferSemaStatus(s32, void *);
 
 s32 func_001E9FD0(s32 arg0) {
     struct { s32 f30; u8 p34[8]; s32 f3C; u8 padZ0[0x10]; } sp30_s;
     s32 n;
 
-    if (func_002A90A0(arg0, &sp30_s.f30) != -1) {
+    if (iReferSemaStatus(arg0, &sp30_s.f30) != -1) {
         n = sp30_s.f3C;
         if (n > 0) {
             do {
-                if (func_002A9050(arg0) == -1) {
+                if (iSignalSema(arg0) == -1) {
                     break;
                 }
             } while (--n > 0);

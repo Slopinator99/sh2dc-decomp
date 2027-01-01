@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_001EA410();
-s32 func_00298670();
+s32 memset();
 s32 func_002AFF68();
 s32 func_002AFFF0();
 s32 func_002BD6E0();
@@ -21,7 +21,7 @@ s32 Sd3dMalloc(void) {
     }
     D_010F0F88 = D_010F0FA0;
     D_010F0F8C = D_010F0F88 + 0x4000;
-    func_00298670(&D_0104CDA0, 0, 0x4000);
+    memset(&D_0104CDA0, 0, 0x4000);
     func_002BD6E0(&D_0104CDA0, D_010F0F88, 0x4000, 1);
     func_002BD6E0(&D_0104CDA0, D_010F0F8C, 0x4000, 1);
     return 1;

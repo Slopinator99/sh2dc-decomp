@@ -48,15 +48,15 @@ void func_002968A0(struct _reent *); /* __sinit */
       func_002968A0 ((fp)->_data); \
   } while (0)
 #define __SOFF 0x1000
-long func_0029A278(struct _reent *, s32, char *, s32); /* _read_r */
+long _read_r(struct _reent *, s32, char *, s32); /* _read_r */
 
 /* newlib __sread (stdio.c) */
-s32 func_0029B008(void *cookie, char *buf, s32 n)
+s32 __sread(void *cookie, char *buf, s32 n)
 {
   register FILE *fp = (FILE *) cookie;
   register s32 ret;
 
-  ret = func_0029A278 (fp->_data, fp->_file, buf, n);
+  ret = _read_r (fp->_data, fp->_file, buf, n);
 
   /* If the read succeeded, update the current offset.  */
 

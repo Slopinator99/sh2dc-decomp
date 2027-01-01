@@ -5,7 +5,7 @@ s32 shDmaVif1Wait();
 s32 verbose();
 s32 func_001E9DE0();
 s32 func_001E9DF0();
-s32 func_002A9060();
+s32 WaitSema();
 extern s32 D_002DF770;
 extern s32 D_002DF778;
 extern s32 D_002DF780;
@@ -17,7 +17,7 @@ s32 shDmaVif1Send(s32 arg0) {
 
     if (D_002DF780 != -1) {
         D_0104CAC0 = 1;
-        func_002A9060(D_002DF770);
+        WaitSema(D_002DF770);
         D_0104CAC0 = 2;
         *(volatile s32 *)0x10009030 = arg0;
         *(volatile s32 *)0x10009020 = 0;
@@ -25,7 +25,7 @@ s32 shDmaVif1Send(s32 arg0) {
         func_001E9DE0(D_002DF778);
         *(volatile s32 *)0x10009000 = (temp_s0 & ~0xD) | 0x105;
         D_0104CAC0 = 3;
-        func_002A9060(D_002DF778);
+        WaitSema(D_002DF778);
         D_0104CAC0 = 4;
         if (shDmaVif1Wait() > 0) {
             verbose(3, "sh_dma1.c:163> why wait for stop DMA-1 ?\n");

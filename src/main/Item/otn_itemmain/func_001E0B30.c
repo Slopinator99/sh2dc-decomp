@@ -3,7 +3,7 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern s16 D_01180A74; extern s8 D_01180A87; s32 func_001E0DA0(f32, f32, f32, f32); f64 func_002A3DF0(f64); f64 func_002A38B0(f64);
+extern s16 D_01180A74; extern s8 D_01180A87; s32 func_001E0DA0(f32, f32, f32, f32); f64 sin(f64); f64 cos(f64);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 /* n0_ is filler, not game code: mwcc orders the constant arguments of a call below by a byte it never initialises,
    so the order depends on what was compiled earlier in the file, which is not in this unit. Unused inline functions emit no
@@ -26,8 +26,8 @@ void item_position(f32 *f0, f32 *f1, s32 count, f32 *r) {
     if (d > 1.5f || d < -1.5f) {
         *r = count;
     }
-    *f0 = 1500.0 * func_002A3DF0(3.1415927f * (*r - 5.0f) / 5.0f / 1.6f);
-    *f1 = 1000.0 * -func_002A38B0(3.1415927f * (*r - 5.0f) / 5.0f / 1.6f);
+    *f0 = 1500.0 * sin(3.1415927f * (*r - 5.0f) / 5.0f / 1.6f);
+    *f1 = 1000.0 * -cos(3.1415927f * (*r - 5.0f) / 5.0f / 1.6f);
     if (count == *r && count == 5) {
         D_01180A87 = 0;
     }

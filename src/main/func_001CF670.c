@@ -4,11 +4,11 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 on; f32 f[12]; } T;
 extern T D_0117FBA0[6], D_0117FB60;
-void func_00295088(void *, s32);
+void bzero(void *, s32);
 void func_001CF670(void) {
     s32 i;
-    func_00295088(D_0117FBA0, 0x138);
-    func_00295088(&D_0117FB60, 0x34);
+    bzero(D_0117FBA0, 0x138);
+    bzero(&D_0117FB60, 0x34);
     for (i = 0; i < 2; i++) {
         D_0117FBA0[i].on = 0;
         D_0117FBA0[i].f[0] = 160.0f;

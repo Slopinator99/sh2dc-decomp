@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 x0; s8 p4[0xC]; s32 x10; f32 f14; s32 x18, x1C; f32 f20, f24; } O; extern f32 D_003AE1C0[4], D_003AE1D0[4], D_003AE1E0, D_003AE1E8, D_003AE1F0, D_003AE1F8, D_003AE200; s32 func_0029A248(void); void func_00292C20(O *, s32); void HH_ClassWrapper_ViewDirection_Get(f32 *); void func_002BDDC0(f32 *, f32 *, f32 *); f32 func_002BDC20(f32 *, f32 *); f32 HH_MathWrapper_Sqrtf(f32); void func_00292C40(O *, s32, f32 *);
+typedef struct { s32 x0; s8 p4[0xC]; s32 x10; f32 f14; s32 x18, x1C; f32 f20, f24; } O; extern f32 D_003AE1C0[4], D_003AE1D0[4], D_003AE1E0, D_003AE1E8, D_003AE1F0, D_003AE1F8, D_003AE200; s32 rand(void); void func_00292C20(O *, s32); void HH_ClassWrapper_ViewDirection_Get(f32 *); void func_002BDDC0(f32 *, f32 *, f32 *); f32 func_002BDC20(f32 *, f32 *); f32 HH_MathWrapper_Sqrtf(f32); void func_00292C40(O *, s32, f32 *);
 s32 func_002931C0(void *pp, s32 b) {
     f32 t;
     f32 v2[4];
@@ -14,14 +14,14 @@ s32 func_002931C0(void *pp, s32 b) {
     f32 r;
     ret = 1;
     p = pp;
-    func_0029A248();
+    rand();
     switch (p->x10) {
     case 0:
         func_00292C20(p, b);
         p->x10 = 1;
         break;
     case 1:
-        func_0029A248();
+        rand();
         p->x18 = 0;
         HH_ClassWrapper_ViewDirection_Get(v1);
         func_002BDDC0(v2, D_003AE1C0, D_003AE1D0);

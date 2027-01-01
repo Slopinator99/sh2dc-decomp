@@ -50,15 +50,15 @@ void func_002968A0(struct _reent *); /* __sinit */
 struct __siov { const void *iov_base; u32 iov_len; };
 struct __suio { struct __siov *uio_iov; s32 uio_iovcnt; s32 uio_resid; };
 struct _reent_std { s32 _errno; FILE *_stdin, *_stdout, *_stderr; };
-s32 func_00296F78(FILE *, struct __suio *); /* __sfvwrite */
-u32 func_0029B698(const char *);            /* strlen */
+s32 __sfvwrite(FILE *, struct __suio *); /* __sfvwrite */
+u32 strlen(const char *);            /* strlen */
              /* "\n" */
 #define _stdout_r(x) (((struct _reent_std *)(x))->_stdout)
 
 /* newlib _puts_r (puts.c) */
-s32 func_00299760(struct _reent *ptr, const char *s)
+s32 _puts_r(struct _reent *ptr, const char *s)
 {
-  u32 c = func_0029B698 (s);
+  u32 c = strlen (s);
   struct __suio uio;
   struct __siov iov[2];
 
@@ -69,5 +69,5 @@ s32 func_00299760(struct _reent *ptr, const char *s)
   uio.uio_resid = c + 1;
   uio.uio_iov = &iov[0];
   uio.uio_iovcnt = 2;
-  return (func_00296F78 (_stdout_r (ptr), &uio) ? EOF : '\n');
+  return (__sfvwrite (_stdout_r (ptr), &uio) ? EOF : '\n');
 }

@@ -11,4 +11,4 @@ typedef struct { s32 src, dest, size, attr; } Dma;
 Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
 extern s32 D_01F1FB80[];
 void func_002ABC70(Pkt *q) { Cd *c; switch ((u32)q->x20) { case 0x8000000A: if (q->cd->end) q->cd->end(q->cd->arg); break; case 0x80000009: q->cd->x24 = q->x24; q->cd->x14 = q->x28; q->cd->x18 = q->x2C; break; case 0x8000000C: break; }
- c = q->cd; if (c->sema >= 0) func_002A9050(c->sema); func_002ABBE0(c->x0); c->x0 = 0; }
+ c = q->cd; if (c->sema >= 0) iSignalSema(c->sema); func_002ABBE0(c->x0); c->x0 = 0; }

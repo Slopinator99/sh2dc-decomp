@@ -1,4 +1,4 @@
-asm void func_002A93F0(void) {
+asm void isceSifSetDma(void) {
     addiu $v1, $zero, -0x77
     syscall 0
     jr $ra

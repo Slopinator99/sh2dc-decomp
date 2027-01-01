@@ -29,11 +29,11 @@ typedef struct malloc_chunk* mbinptr;
 #define check_chunk(P)
 #define check_inuse_chunk(P)
 #define malloc_getpagesize (4096)
-#define MORECORE(size) func_0029AC60(reent_ptr, (size))
+#define MORECORE(size) _sbrk_r(reent_ptr, (size))
 #define MORECORE_FAILURE -1
 #define MALLOC_LOCK func_00298730(reent_ptr)
 #define MALLOC_UNLOCK func_00298738(reent_ptr)
-void *func_0029AC60(struct _reent *, s32); /* _sbrk_r (ptrdiff_t increment) */
+void *_sbrk_r(struct _reent *, s32); /* _sbrk_r (ptrdiff_t increment) */
 void func_00298730(struct _reent *);        /* __malloc_lock */
 void func_00298738(struct _reent *);        /* __malloc_unlock */
 
@@ -84,13 +84,13 @@ do {                                                                          \
                                      *mcdst   = *mcsrc  ;                     \
   } else func_002984B8(dest, src, mcsz);                                      \
 } while(0)
-void *func_00297B88(struct _reent *, size_t);   /* _malloc_r */
-void func_00296A88(struct _reent *, void *);    /* _free_r */
-#define mALLOc func_00297B88
-#define fREe func_00296A88
+void *_malloc_r(struct _reent *, size_t);   /* _malloc_r */
+void _free_r(struct _reent *, void *);    /* _free_r */
+#define mALLOc _malloc_r
+#define fREe _free_r
 
 /* newlib _realloc_r (mallocr.c rEALLOc) */
-void *func_0029A2D8(RARG void* oldmem, size_t bytes)
+void *_realloc_r(RARG void* oldmem, size_t bytes)
 {
   INTERNAL_SIZE_T    nb;      /* padded request size */
 

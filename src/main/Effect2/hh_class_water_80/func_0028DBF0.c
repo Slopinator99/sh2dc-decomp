@@ -91,8 +91,8 @@ void func_002BDDA8(f32 *, f32 *, f32 *);
 void func_0028D220(HH_Object_Water_80 *);
 u32 func_0028D250(HH_Object_Water_80 *);
 u32 func_0028D2E0(HH_Object_Water_80 *, f32 *, f32 *, u32, u32);
-u32 func_0029A248(void);
-f32 func_002A48A8(f32, f32);
+u32 rand(void);
+f32 fmodf(f32, f32);
 
 u32 HH_Class_Water_80(void *pBlock, ImpactQueue_Element *pElement) {
     u32 result = 1;
@@ -133,21 +133,21 @@ u32 HH_Class_Water_80(void *pBlock, ImpactQueue_Element *pElement) {
             u32 wave_type_index;
             u32 x;
             u32 z;
-            disable_num = func_0029A248() % V2001S(3, 3, 4);
+            disable_num = rand() % V2001S(3, 3, 4);
             post_grid[0][0] = 0;
-            post_grid[0][1] = func_0029A248() % pInfo->Grid_Index[1];
+            post_grid[0][1] = rand() % pInfo->Grid_Index[1];
             post_grid[1][0] = pInfo->Grid_Index[0] - 1;
-            post_grid[1][1] = func_0029A248() % pInfo->Grid_Index[1];
-            post_grid[2][0] = func_0029A248() % pInfo->Grid_Index[0];
+            post_grid[1][1] = rand() % pInfo->Grid_Index[1];
+            post_grid[2][0] = rand() % pInfo->Grid_Index[0];
             post_grid[2][1] = 0;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-            post_grid[3][0] = func_0029A248() % pInfo->Grid_Index[0];
+            post_grid[3][0] = rand() % pInfo->Grid_Index[0];
             post_grid[3][1] = 0;
 #endif
             for (i = 0; i < V2001S(3, 3, 4); i++) {
                 x = post_grid[i][0];
                 z = post_grid[i][1];
-                wave_type_index = func_0029A248() % 3;
+                wave_type_index = rand() % 3;
                 if (disable_num != i) {
                     wave_element = _wave_element_list[wave_type_index];
                     wave_element.Impact_Grid_Index[0] = x;

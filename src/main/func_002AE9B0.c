@@ -18,4 +18,4 @@ func_002ACE38(9);
 if (D_003B1240 == 0) func_002ACF38();
 func_002ACE68();
 #endif
-e = func_002AC930(); if (e == 0) return -19; r = func_002AE268(x, 9); if (r < 0) { func_002A9060(D_003B1248); e->b = 0; func_002A9040(D_003B1248); return r; } { func_002A9060(D_003B1248); e->a = r; r = e - D_01F20CC0; func_002A9040(D_003B1248); return r; } return r; }
+e = func_002AC930(); if (e == 0) return -19; r = func_002AE268(x, 9); if (r < 0) { WaitSema(D_003B1248); e->b = 0; SignalSema(D_003B1248); return r; } { WaitSema(D_003B1248); e->a = r; r = e - D_01F20CC0; SignalSema(D_003B1248); return r; } return r; }

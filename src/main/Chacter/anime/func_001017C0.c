@@ -8,7 +8,7 @@ typedef struct Bone { struct Bone *x0; s8 p4[0xC]; f32 x10[4][4]; s8 p50[0x10]; 
 void shMulMatrix(void *, void *, void *);
 void func_00101120(f32 (*)[4], f32 *);
 void func_00101440(f32 *, f32 (*)[4]);
-f32 func_002A4780(f32, f32);
+f32 atan2f(f32, f32);
 static inline void mtxTranspose(void *d_, void *s_) {
     register void *d = d_;
     register void *s = s_;
@@ -77,7 +77,7 @@ void shCharacterAnimeCalcComplement(Bone **list) {
             mtxTranspose(t, n);
             shMulMatrix(m, t, m);
             shMulMatrix(m, m, n);
-            b->xC0 = -func_002A4780(m[1][2], m[1][1]);
+            b->xC0 = -atan2f(m[1][2], m[1][1]);
             quatStore(b->xB0, q);
             b->xD0 = q[0] * q[1];
             b->xD4 = q[1] * q[2];

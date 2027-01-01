@@ -18,7 +18,7 @@ struct _reent { s32 _errno; };
 #define ULONG_MAX 0xffffffffffffffffUL
 
 /* newlib _strtoul_r (strtoul.c) */
-unsigned long func_0029CD10(struct _reent *rptr, const char *nptr, char **endptr, s32 base)
+unsigned long _strtoul_r(struct _reent *rptr, const char *nptr, char **endptr, s32 base)
 {
 	register const char *s = nptr;
 	register unsigned long acc;

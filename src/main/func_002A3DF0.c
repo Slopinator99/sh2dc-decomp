@@ -10,15 +10,15 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define EXTRACT_WORDS(ix0,ix1,d) do { ieee_double_shape_type ew_u; ew_u.value = (d); (ix0) = ew_u.parts.msw; (ix1) = ew_u.parts.lsw; } while (0)
 #define INSERT_WORDS(d,ix0,ix1) do { ieee_double_shape_type iw_u; iw_u.parts.msw = (ix0); iw_u.parts.lsw = (ix1); (d) = iw_u.value; } while (0)
 typedef s32 __int32_t; typedef u32 __uint32_t;
-f64 func_002A1BB0(f64, f64);       /* __kernel_cos */
-f64 func_002A2968(f64, f64, int);  /* __kernel_sin */
-s32 func_0029F8D8(f64, f64 *);     /* __ieee754_rem_pio2 */
-#define __kernel_cos func_002A1BB0
-#define __kernel_sin func_002A2968
-#define __ieee754_rem_pio2 func_0029F8D8
+f64 __kernel_cos(f64, f64);       /* __kernel_cos */
+f64 __kernel_sin(f64, f64, int);  /* __kernel_sin */
+s32 __ieee754_rem_pio2(f64, f64 *);     /* __ieee754_rem_pio2 */
+#define __kernel_cos __kernel_cos
+#define __kernel_sin __kernel_sin
+#define __ieee754_rem_pio2 __ieee754_rem_pio2
 
 /* newlib sin (s_sin.c) */
-f64 func_002A3DF0(f64 x)
+f64 sin(f64 x)
 {
 	double y[2],z=0.0;
 	__int32_t n,ix;

@@ -6,7 +6,7 @@ typedef struct {
     float freq;    /* 0x4C */
     float period;  /* 0x50 */
 } Wave;
-float func_002A48A8(float x, float y);
+float fmodf(float x, float y);
 float HH_MathWrapper_Sinf(float a);
 
 float Wave_Calculator(Wave *w, float t, float scale) {
@@ -15,12 +15,12 @@ float Wave_Calculator(Wave *w, float t, float scale) {
 
     a = w->freq * (w->phase + t / w->period);
     if (a > 0.0f) {
-        r = func_002A48A8(a, 6.2831855f);
+        r = fmodf(a, 6.2831855f);
         if (r > 3.1415927f) {
             r -= 6.2831855f;
         }
     } else {
-        r = func_002A48A8(a, -6.2831855f);
+        r = fmodf(a, -6.2831855f);
         if (r < -3.1415927f) {
             r += 6.2831855f;
         }

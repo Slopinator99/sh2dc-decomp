@@ -2,7 +2,7 @@
 #include "types.h"
 
 /* newlib bzero */
-void func_00295088(void *b, u32 length)
+void bzero(void *b, u32 length)
 {
   char *ptr = (char *) b;
 

@@ -3758,3 +3758,14 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - `tools/link_overlay.py` knows those names now. `func_<address>` still works everywhere.
 - How sure a name is stands in the fourth column of that file: `align` and `fill` are likely, not certain.
 - Files where a name clashes with a local variable or a type (`stage`, `pad`, `d`, ...) keep the address.
+
+## Readable source: names of library functions (2027-01-02)
+
+- `config/ntsc-u/library_names.txt`: about 200 names of newlib, libm and kernel functions that are not in the beta's debug
+  information. Written by hand, read by `tools/apply_names.py` next to the generated `symbol_names.txt`. Evidence `library` means
+  that the function matches the public source of that name (or hands that name to `matherr`), `syscall` that it only makes the
+  system call with that number.
+- Not named there: the soft-float and 64-bit helpers of the compiler, which have their names in `manual_syms.txt`, and
+  a system call with several wrappers or a number whose use is not public.
+- 170 functions have an original name that several files share (`Object_Draw`, `Object_Initialize`, ...: `static` in the original).
+  The name is in the comment of the file; the code keeps the address, because it needs one name per function.

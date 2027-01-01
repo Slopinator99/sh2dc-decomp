@@ -5,7 +5,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 type, x04, x08, pad0C; f32 pos[4], dir[4]; f32 x30; s32 x34, x38, x3C; } Desc __attribute__((aligned(16)));
 typedef struct { s8 p[0x10]; f32 pos[4], dir[4]; } Elem; typedef struct { s32 enable, p4[3], step; f32 time; } Obj;
 typedef struct { s32 x0, x4, x8; } Hp; typedef struct { s8 p0[0x30]; Hp *p; s32 x34[3]; } Hit __attribute__((aligned(16)));
-void func_0027CCC0(Obj *, Elem *); s32 RoomNameJms(void); void func_00298670(void *, s32, s32); void func_002BDDA8(f32 *, f32 *, f32 *); void clCheckHitEyesOnlyFloor(Hit *, s32, f32 *, f32 *);
+void func_0027CCC0(Obj *, Elem *); s32 RoomNameJms(void); void memset(void *, s32, s32); void func_002BDDA8(f32 *, f32 *, f32 *); void clCheckHitEyesOnlyFloor(Hit *, s32, f32 *, f32 *);
 void func_002BDE38(f32 *, f32 *); void HH_Effect_Object_Impact_Post(Desc *); s32 HH_Effect_Object_Infomeation_Get(void); u32 ObjectInstance_DesignateClassDescriptorAttach_Count(s32, u32); s32 ObjectInstanceHandle_Get_from_ClassDescriptor_and_AttachCount(s32, u32, u32);
 extern f32 D_003A7DC0[], D_003A7DD0[], D_003A7DE0[], D_003A7DF0, D_003A7E00[], D_003A7E10[], D_003A7E20[];
 u32 HH_Class_Plural_Phenomenon_01(void *pBlock, Elem *pE) {
@@ -35,7 +35,7 @@ u32 HH_Class_Plural_Phenomenon_01(void *pBlock, Elem *pE) {
                 Hit hit_result;
                 f32 e_pos[4];
 
-            func_00298670(&hit_result, 0, 0x40);
+            memset(&hit_result, 0, 0x40);
             func_002BDDA8(e_pos, pE->pos, D_003A7DD0);
             clCheckHitEyesOnlyFloor(&hit_result, 0, pE->pos, e_pos);
             if (hit_result.p != 0 && hit_result.p->x8 != 6) {
@@ -103,7 +103,7 @@ u32 HH_Class_Plural_Phenomenon_01(void *pBlock, Elem *pE) {
 
                 cls = 0x1B;
                 check1 = 0;
-            func_00298670(&hit_result, 0, 0x40);
+            memset(&hit_result, 0, 0x40);
             func_002BDDA8(e_pos, pE->pos, D_003A7E00);
             clCheckHitEyesOnlyFloor(&hit_result, 0, pE->pos, e_pos);
             if (hit_result.p != 0 && hit_result.p->x8 != 6) {

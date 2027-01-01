@@ -30,28 +30,28 @@ extern struct _reent *D_003AE98C; /* _impure_ptr */
 extern s32 D_003AE990;            /* __mb_cur_max */
 #define _REENT D_003AE98C
 #define MB_CUR_MAX D_003AE990
-struct lconv *func_00297720(void);                                        /* localeconv */
-s32 func_00298300(struct _reent *, wchar_t *, const char *, u32, s32 *);  /* _mbtowc_r */
-void *func_00298340(const void *, s32, u32);                              /* memchr */
-s32 func_0029AA28(f64);                                                   /* isinf */
-s32 func_0029AA70(f64);                                                   /* isnan */
-u32 func_0029B698(const char *);                                          /* strlen */
-s32 func_0029D1E0(FILE *, struct __suio *);                               /* __sprint */
-s32 func_0029D228(FILE *, const char *, va_list);                         /* __sbprintf */
-char *func_0029E870(struct _reent *, f64, s32, s32, char *, s32 *, s32, s32 *); /* cvt */
-s32 func_0029EA20(char *, s32, s32);                                      /* exponent */
-s32 func_0029F7C8(FILE *);                                                /* __swsetup */
-#define localeconv func_00297720
-#define _mbtowc_r func_00298300
-#define memchr func_00298340
-#define isinf func_0029AA28
-#define isnan func_0029AA70
-#define strlen func_0029B698
-#define __sprint func_0029D1E0
-#define __sbprintf func_0029D228
-#define cvt func_0029E870
-#define exponent func_0029EA20
-#define __swsetup func_0029F7C8
+struct lconv *localeconv(void);                                        /* localeconv */
+s32 _mbtowc_r(struct _reent *, wchar_t *, const char *, u32, s32 *);  /* _mbtowc_r */
+void *memchr(const void *, s32, u32);                              /* memchr */
+s32 isinf(f64);                                                   /* isinf */
+s32 isnan(f64);                                                   /* isnan */
+u32 strlen(const char *);                                          /* strlen */
+s32 __sprint(FILE *, struct __suio *);                               /* __sprint */
+s32 __sbprintf(FILE *, const char *, va_list);                         /* __sbprintf */
+char *cvt(struct _reent *, f64, s32, s32, char *, s32 *, s32, s32 *); /* cvt */
+s32 exponent(char *, s32, s32);                                      /* exponent */
+s32 __swsetup(FILE *);                                                /* __swsetup */
+#define localeconv localeconv
+#define _mbtowc_r _mbtowc_r
+#define memchr memchr
+#define isinf isinf
+#define isnan isnan
+#define strlen strlen
+#define __sprint __sprint
+#define __sbprintf __sbprintf
+#define cvt cvt
+#define exponent exponent
+#define __swsetup __swsetup
 #define cantwrite(fp) \
 	((((fp)->_flags & __SWR) == 0 || (fp)->_bf._base == NULL) && __swsetup(fp))
 #define __sferror(p) (((p)->_flags & __SERR) != 0)
@@ -81,7 +81,7 @@ s32 func_0029F7C8(FILE *);                                                /* __s
 #define u_short unsigned short
 #define u_int unsigned int
 
-s32 func_0029D358(struct _reent *data, FILE *fp, const char *fmt0, va_list ap)
+s32 _vfprintf_r(struct _reent *data, FILE *fp, const char *fmt0, va_list ap)
 {
 	register char *fmt;	/* format string */
 	register int ch;	/* character from fmt */

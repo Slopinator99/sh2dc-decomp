@@ -18,7 +18,7 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code in C: functions](progress/us-c-functions-a075a5ae.svg)
 ![Code in C: bytes](progress/us-c-code-08e8fd86.svg)
 ![Data in source: bytes](progress/us-data-6c892a04.svg)
-![Original names: main](progress/us-names-bf80302d.svg)
+![Original names: main](progress/us-names-b29a228a.svg)
 ![Code matched: functions](progress/us-2001-matched-functions-31d6bef6.svg)
 ![Code matched: bytes](progress/us-2001-matched-code-e599b291.svg)
 ![Code in C: functions](progress/us-2001-c-functions-870e4868.svg)
@@ -32,7 +32,7 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code in C: functions](progress/pal-c-functions-39b219d4.svg)
 ![Code in C: bytes](progress/pal-c-code-c4ee457b.svg)
 ![Data in source: bytes](progress/pal-data-af5477bb.svg)
-![Original names: main](progress/pal-names-bf80302d.svg)
+![Original names: main](progress/pal-names-b29a228a.svg)
 
 ## Matched code in detail
 
@@ -44,7 +44,7 @@ Share of each version's bytes (code and data) that comes from real C:
 | PAL Director's Cut (SLES_511.56) | 60 overlays | 719 / 719 (100.0%) | 320,336 / 320,336 (100.0%) |
 
 All versions are built from the same source. All code is proven. Of the data (tables, text, variables) only the part in source is proven (`tools/check_data.py`); the rest still comes from the original files.
-3391 of the 5448 main functions have an original name from the beta's debug symbols; those mapped by position are likely, not certain.
+3593 of the 5448 main functions have an original name from the beta's debug symbols; those mapped by position are likely, not certain.
 The rest of this page is about the USA version (NTSC-U).
 
 Main executable (SLUS_202.28): **5448 / 5448 functions (100.0%)**, 0x1bbb00 / 0x1bbb00 bytes of code (100.0%).

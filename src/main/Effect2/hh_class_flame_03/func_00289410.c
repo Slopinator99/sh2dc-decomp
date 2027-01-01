@@ -3,8 +3,8 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 pos[4], vel[3], g; f32 col[4]; f32 f30, f34, f38, f3C; s32 x40; } P; typedef struct { s32 x0, x4, x8, xC; f32 f10, f14, f18, f1C, f20, f24, f28, f2C; s32 v[4]; s32 r[4]; f32 col[4]; } I;
-s32 func_0029A248(void); void func_002BDE38(f32 *, f32 *); f32 func_002BDC20(f32 *, f32 *);
-#define rnd(n) (func_0029A248() % (n) - ((n) >> 1))
+s32 rand(void); void func_002BDE38(f32 *, f32 *); f32 func_002BDC20(f32 *, f32 *);
+#define rnd(n) (rand() % (n) - ((n) >> 1))
 void func_00289410(P *p, I *q) {
     f32 len;
     f32 ra;
@@ -30,7 +30,7 @@ void func_00289410(P *p, I *q) {
     p->f30 = 0.0f;
     p->f34 = q->f20;
     p->f38 = q->f10;
-    p->x40 = func_0029A248() & 0x3F;
+    p->x40 = rand() & 0x3F;
     ra = func_002BDC20(p->pos, p->pos) / len;
     if (ra > 1.0f) {
         ra = 1.0f;

@@ -11,10 +11,10 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define EXTRACT_WORDS(ix0,ix1,d) do { ieee_double_shape_type ew_u; ew_u.value = (d); (ix0) = ew_u.parts.msw; (ix1) = ew_u.parts.lsw; } while (0)
 #define INSERT_WORDS(d,ix0,ix1) do { ieee_double_shape_type iw_u; iw_u.parts.msw = (ix0); iw_u.parts.lsw = (ix1); (d) = iw_u.value; } while (0)
 typedef s32 __int32_t; typedef u32 __uint32_t;
-f64 func_0029AAA8(f64, s32);   /* scalbn */
-f64 func_002A39F0(f64);        /* floor */
-#define scalbn func_0029AAA8
-#define floor func_002A39F0
+f64 scalbn(f64, s32);   /* scalbn */
+f64 floor(f64);        /* floor */
+#define scalbn scalbn
+#define floor floor
 
 static const int init_jk[] = {2,3,4,6}; /* initial value for jk */
 
@@ -36,7 +36,7 @@ two24   =  1.67772160000000000000e+07, /* 0x41700000, 0x00000000 */
 twon24  =  5.96046447753906250000e-08; /* 0x3E700000, 0x00000000 */
 
 /* newlib __kernel_rem_pio2 (k_rem_pio2.c) */
-int func_002A1E00(double *x, double *y, int e0, int nx, int prec, const __int32_t *ipio2)
+int __kernel_rem_pio2(double *x, double *y, int e0, int nx, int prec, const __int32_t *ipio2)
 {
 	__int32_t jz,jx,jv,jp,jk,carry,n,iq[20],i,j,k,m,q0,ih;
 	double z,fw,f[20],fq[20],q[20];

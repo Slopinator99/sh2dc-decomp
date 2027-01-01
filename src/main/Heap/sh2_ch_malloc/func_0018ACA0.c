@@ -3,7 +3,7 @@
 
 s32 utilHeapMalloc();
 s32 func_001EA410();
-s32 func_00298670();
+s32 memset();
 extern s32 D_00FC7908;
 
 s32 shCh_ASC_Malloc(s32 size) {
@@ -39,6 +39,6 @@ s32 shCh_ASC_Malloc(s32 size) {
         while (1) {
         }
     }
-    func_00298670(p, 0, size);
+    memset(p, 0, size);
     return p;
 }

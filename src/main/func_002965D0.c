@@ -51,13 +51,13 @@ void func_002968A0(struct _reent *); /* __sinit */
 s32 func_00297350(struct _reent *, s32 (*)(FILE *)); /* _fwalk */
 
 /* newlib fflush (fflush.c) */
-s32 func_002965D0(register FILE *fp)
+s32 fflush(register FILE *fp)
 {
   register u8 *p;
   register s32 n, t;
 
   if (fp == NULL)
-    return (func_00297350 (_REENT, func_002965D0));
+    return (func_00297350 (_REENT, fflush));
 
   CHECK_INIT (fp);
 

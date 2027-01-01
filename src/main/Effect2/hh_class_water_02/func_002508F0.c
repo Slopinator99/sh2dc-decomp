@@ -71,7 +71,7 @@ extern f32 D_0039B8D0, D_0039B8D8, D_0039B8E0, D_0039B8E8, D_0039B8F0, D_0039B8F
 extern u32 D_011F6600;
 extern char D_011F6610[];
 s32 func_002C1DF0(f32);
-s32 func_0029AF08(char *, const char *, ...);
+s32 sprintf(char *, const char *, ...);
 void HH_DBG_Wrapper_Printf(s32, s32, char *);
 s32 func_0025B950(s32, s32, u32);
 u32 HH_DBG_Wrapper_T0_COUNT_Delta(void);
@@ -89,8 +89,8 @@ void func_0024FC00(HH_Object_Water_02 *);
 u32 func_0024FC30(HH_Object_Water_02 *);
 void func_0024FCA0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
 u32 func_0024FEB0(HH_Object_Water_02 *, f32 *, f32 *, u32, u32);
-s32 func_0029A248(void);
-f32 func_002A48A8(f32, f32);
+s32 rand(void);
+f32 fmodf(f32, f32);
 
 u32 HH_Class_Water_02(void *pBlock, ImpactQueue_Element *pElement) {
     u32 result = 1;
@@ -110,12 +110,12 @@ u32 HH_Class_Water_02(void *pBlock, ImpactQueue_Element *pElement) {
         func_0024FC00(pThis);
         rad_omega = 0.017453292f * D_0039B898 * pThis->Timer;
         if (rad_omega > 0.0f) {
-            rad = func_002A48A8(rad_omega, 6.2831855f);
+            rad = fmodf(rad_omega, 6.2831855f);
             if (rad > 3.1415927f) {
                 rad -= 6.2831855f;
             }
         } else {
-            rad = func_002A48A8(rad_omega, -6.2831855f);
+            rad = fmodf(rad_omega, -6.2831855f);
             if (rad < -3.1415927f) {
                 rad += 6.2831855f;
             }
@@ -157,8 +157,8 @@ u32 HH_Class_Water_02(void *pBlock, ImpactQueue_Element *pElement) {
                 Wave_Element wave_element;
                 u32 x;
                 u32 z;
-                x = func_0029A248() % pInfo->Grid_Index[0];
-                z = func_0029A248() % pInfo->Grid_Index[1];
+                x = rand() % pInfo->Grid_Index[0];
+                z = rand() % pInfo->Grid_Index[1];
                 wave_element.Enable = 1;
                 wave_element.Area = i;
                 wave_element.Impact_Grid_Index[0] = x;
@@ -189,13 +189,13 @@ u32 HH_Class_Water_02(void *pBlock, ImpactQueue_Element *pElement) {
         HH_DBG_Wrapper_T0_COUNT_Delta();
         {
             WaveArea_Infomeation *pArea_Info = &D_0039B740[D_011F6600];
-            func_0029AF08(D_011F6610, "x = %f\n", func_002C1DF0(pArea_Info->World_Location[0]));
+            sprintf(D_011F6610, "x = %f\n", func_002C1DF0(pArea_Info->World_Location[0]));
             HH_DBG_Wrapper_Printf(0x100, 0xE8, (char *)D_011F6610);
-            func_0029AF08(D_011F6610, "y = %f\n", func_002C1DF0(pArea_Info->World_Location[1]));
+            sprintf(D_011F6610, "y = %f\n", func_002C1DF0(pArea_Info->World_Location[1]));
             HH_DBG_Wrapper_Printf(0x100, 0xF0, (char *)D_011F6610);
-            func_0029AF08(D_011F6610, "z = %f\n", func_002C1DF0(pArea_Info->World_Location[2]));
+            sprintf(D_011F6610, "z = %f\n", func_002C1DF0(pArea_Info->World_Location[2]));
             HH_DBG_Wrapper_Printf(0x100, 0xF8, (char *)D_011F6610);
-            func_0029AF08(D_011F6610, "i = %d\n", D_011F6600);
+            sprintf(D_011F6610, "i = %d\n", D_011F6600);
             HH_DBG_Wrapper_Printf(0x100, 0x100, (char *)D_011F6610);
             if (func_0025B950(1, 0, 0x1000)) {
                 D_011F6600 = 0;

@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 sema, sema2; s32 p8[2]; s32 qsize; u128 *queue; s32 p18; s32 qlen; s32 p20; s32 qnext; s32 p28; s32 id; s32 p30[2]; s32 kick; } Serv;
-s32 func_002A9060(s32); s32 func_001E9DF0(s32);
+s32 WaitSema(s32); s32 func_001E9DF0(s32);
 #define PUT(t, v) *(t *)&queue[qnext] = v; qnext++; while (qnext >= qsize) qnext -= qsize
 s32 CmdQueuePut2(void *work, s32 (*func)(), u128 a0, u128 a1) {
     Serv *serv;
@@ -16,7 +16,7 @@ s32 CmdQueuePut2(void *work, s32 (*func)(), u128 a0, u128 a1) {
     serv = work;
     qsize = serv->qsize;
     queue = serv->queue;
-    func_002A9060(serv->sema);
+    WaitSema(serv->sema);
     qlen = serv->qlen;
     kick = 0;
     id = -1;

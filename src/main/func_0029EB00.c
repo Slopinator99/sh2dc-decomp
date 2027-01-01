@@ -19,20 +19,20 @@ extern const char D_003C9FD9[]; /* _ctype_ + 1 */
 #define _S 010
 #define isupper(c) ((D_003C9FD9)[(int)(c)]&_U)
 #define isspace(c) ((D_003C9FD9)[(int)(c)]&_S)
-f64 func_00295068(const char *);                       /* atof */
-size_t func_00296968(void *, size_t, size_t, FILE *);  /* fread */
+f64 atof(const char *);                       /* atof */
+size_t fread(void *, size_t, size_t, FILE *);  /* fread */
 s32 func_0029A868(FILE *);                             /* __srefill */
 unsigned long func_0029CCD8();                         /* strtol */
 unsigned long func_0029CF30();                         /* strtoul */
-s32 func_0029D058(s32, FILE *);                        /* ungetc */
-u8 *func_0029F608(char *, u8 *);                       /* __sccl */
-#define atof func_00295068
-#define fread func_00296968
+s32 ungetc(s32, FILE *);                        /* ungetc */
+u8 *__sccl(char *, u8 *);                       /* __sccl */
+#define atof atof
+#define fread fread
 #define __srefill func_0029A868
 #define strtol func_0029CCD8
 #define strtoul func_0029CF30
-#define ungetc func_0029D058
-#define __sccl func_0029F608
+#define ungetc ungetc
+#define __sccl __sccl
 
 #define	MAXEXP		308
 #define	MAXFRACT	39
@@ -64,7 +64,7 @@ u8 *func_0029F608(char *, u8 *);                       /* __sccl */
 #define BufferEmpty (fp->_r <= 0 && __srefill(fp))
 #define u_long unsigned long
 
-s32 func_0029EB00(register FILE *fp, char const *fmt0, va_list ap)
+s32 __svfscanf(register FILE *fp, char const *fmt0, va_list ap)
 {
 	register char *fmt = (char *)fmt0;
 	register int c;		/* character from format, or conversion */

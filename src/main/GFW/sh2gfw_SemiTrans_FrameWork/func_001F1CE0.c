@@ -11,7 +11,7 @@ s32 sh2gfw_Init_NoSortPkbuf();
 s32 Init_Vu04SemiTrans();
 s32 sh2gfw_Draw_SemiTexUsing();
 s32 Check_UseTransTex();
-s32 func_0029AF08();
+s32 sprintf();
 extern s32 D_00E754A0;
 extern s32 D_00E82D78;
 extern s32 D_00E82D80;
@@ -34,7 +34,7 @@ s32 sh2gfw_Draw_SemiTransBG(void) {
         if (D_00E82D78 != 0) {
             sh2gfw_EnQue_spkTexture(D_00E82D78, sp48, sp4C);
         } else if ((func_001D0710(D_00E82D78) == 2) || (func_001D0710() == 3)) {
-            func_0029AF08(sp30, "%s", "No SemiTex!");
+            sprintf(sp30, "%s", "No SemiTex!");
             func_001EB250(sp30, 8, 0x42);
         }
     }

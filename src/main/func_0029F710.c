@@ -20,10 +20,10 @@ typedef struct {
     u8 pad58[0x08];
 } FILE;
 
-s32 func_0029D2E0(FILE *fp, const char *fmt, va_list ap); /* vfprintf */
+s32 vfprintf(FILE *fp, const char *fmt, va_list ap); /* vfprintf */
 extern void *D_003AE98C[]; /* _impure_ptr; unknown size keeps it out of gp-relative addressing */
 
-s32 func_0029F710(char *str, const char *fmt, va_list ap) {
+s32 vsprintf(char *str, const char *fmt, va_list ap) {
     s32 ret;
     FILE f;
 
@@ -31,7 +31,7 @@ s32 func_0029F710(char *str, const char *fmt, va_list ap) {
     f._base = f._p = (u8 *)str;
     f._size = f._w = 0x7FFFFFFF;
     f._data = D_003AE98C[0];
-    ret = func_0029D2E0(&f, fmt, ap);
+    ret = vfprintf(&f, fmt, ap);
     *f._p = 0;
     return ret;
 }

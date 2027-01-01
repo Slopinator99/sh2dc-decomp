@@ -2,7 +2,7 @@
 #include "types.h"
 
 /* newlib _mbtowc_r (single-byte locale) */
-s32 func_00298300(void *r, s32 *pwc, const char *s, u32 n, s32 *state)
+s32 _mbtowc_r(void *r, s32 *pwc, const char *s, u32 n, s32 *state)
 {
   s32 dummy;
   const u8 *t = (const u8 *)s;

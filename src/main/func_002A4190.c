@@ -13,24 +13,18 @@ typedef s32 __int32_t; typedef u32 __uint32_t;
 #define FLT_UWORD_IS_INFINITE(x) ((x)==0x7f800000L)
 #define FLT_UWORD_IS_ZERO(x) ((x)==0)
 #define FLT_UWORD_IS_SUBNORMAL(x) ((x)<0x00800000L)
-f32 func_002A1A78(f32);  /* __ieee754_sqrtf */
-s32 func_002A1698(f32, f32 *);  /* __ieee754_rem_pio2f */
-f32 func_002A2B40(f32, f32);  /* __kernel_cosf */
-s32 func_002A2C98(f32 *, f32 *, s32, s32, s32, const s32 *);  /* __kernel_rem_pio2f */
-f32 func_002A35E8(f32, f32, s32);  /* __kernel_sinf */
-f32 func_002A3EE8(f32);  /* atanf */
-f32 func_002A4278(f32);  /* fabsf */
-f32 func_002A4298(f32);  /* floorf */
-f32 func_0029AD40(f32, s32);  /* scalbnf */
-#define __ieee754_sqrtf func_002A1A78
-#define __ieee754_rem_pio2f func_002A1698
-#define __kernel_cosf func_002A2B40
-#define __kernel_rem_pio2f func_002A2C98
-#define __kernel_sinf func_002A35E8
-#define atanf func_002A3EE8
-#define fabsf func_002A4278
-#define floorf func_002A4298
-#define scalbnf func_0029AD40
+f32 __ieee754_sqrtf(f32);  /* __ieee754_sqrtf */
+s32 __ieee754_rem_pio2f(f32, f32 *);  /* __ieee754_rem_pio2f */
+f32 __kernel_cosf(f32, f32);  /* __kernel_cosf */
+s32 __kernel_rem_pio2f(f32 *, f32 *, s32, s32, s32, const s32 *);  /* __kernel_rem_pio2f */
+f32 __kernel_sinf(f32, f32, s32);  /* __kernel_sinf */
+f32 atanf(f32);  /* atanf */
+f32 fabsf(f32);  /* fabsf */
+f32 floorf(f32);  /* floorf */
+f32 scalbnf(f32, s32);  /* scalbnf */
+#define __ieee754_rem_pio2f __ieee754_rem_pio2f
+#define __kernel_cosf __kernel_cosf
+#define __kernel_sinf __kernel_sinf
 
 /* newlib cosf (sf_cos.c) */
 float func_002A4190(float x)

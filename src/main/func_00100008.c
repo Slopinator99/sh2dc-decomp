@@ -1,6 +1,6 @@
 extern char D_01181080[];
 void func_001A64D0(void);
-void func_002A92A0(void);
+void FlushCache(void);
 void func_002B1C40(void);
 void func_002B1EB0(void);
 asm void func_00100008(void) {
@@ -37,7 +37,7 @@ asm void func_00100008(void) {
     syscall 0
     jal func_002B1C40
     nop
-    jal func_002A92A0
+    jal FlushCache
     .word 0x00002025 /* or $a0, $zero, $zero */
     ei
     la $v0, D_01181080

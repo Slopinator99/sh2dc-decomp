@@ -3,7 +3,7 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_001E9DF0();
-s32 func_002A9060();
+s32 WaitSema();
 
 void viBufBeginPut(s8 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
     s32 temp_v1;
@@ -16,7 +16,7 @@ void viBufBeginPut(s8 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
     s32 tx, ty;
 
     temp_s0 = arg4;
-    func_002A9060(M2C_FIELD(arg0, s32 *, 0x40));
+    WaitSema(M2C_FIELD(arg0, s32 *, 0x40));
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     tx = (M2C_FIELD(arg0, s32 *, 0xC) + temp_v1) << 0xB;
     temp_a2 = ((M2C_FIELD(arg0, s32 *, 8) - 2) - temp_v1) << 0xB;

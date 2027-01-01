@@ -8,12 +8,12 @@ extern struct Q2 D_01F1D868;
 extern char D_01F1D460[];
 extern char D_004074F0[];
 void func_002A9E50();
-int func_002A9020(struct SP *);
-int func_002A9030(int);
-int func_002A8E20(struct TP *);
-int func_002A8E40(int, void *);
-int func_002A8F10(void);
-int func_002A8EB0(int, int);
+int CreateSema(struct SP *);
+int DeleteSema(int);
+int CreateThread(struct TP *);
+int StartThread(int, void *);
+int GetThreadId(void);
+int ChangeThreadPriority(int, int);
 int func_002A9F28(void)
 {
     struct TP tp;
@@ -23,7 +23,7 @@ int func_002A9F28(void)
         return -1;
     sp.init = 0;
     sp.max = 0xFF;
-    D_01F1D860 = func_002A9020(&sp);
+    D_01F1D860 = CreateSema(&sp);
     if (D_01F1D860 < 0)
         return -1;
     tp.func = func_002A9E50;
@@ -31,14 +31,14 @@ int func_002A9F28(void)
     tp.stackSize = 0x400;
     tp.gp = D_004074F0;
     tp.prio = 0;
-    D_003B11A0 = func_002A8E20(&tp);
+    D_003B11A0 = CreateThread(&tp);
     if (D_003B11A0 < 0) {
-        func_002A9030(D_01F1D860);
+        DeleteSema(D_01F1D860);
         return -1;
     }
     D_01F1D868.a = 0;
     D_01F1D868.b = 0;
-    func_002A8E40(D_003B11A0, &D_01F1D868);
-    func_002A8EB0(func_002A8F10(), 1);
+    StartThread(D_003B11A0, &D_01F1D868);
+    ChangeThreadPriority(GetThreadId(), 1);
     return D_003B11A0;
 }

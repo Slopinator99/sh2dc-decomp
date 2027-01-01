@@ -5,7 +5,7 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 LocalWrapper_TextureTransport_Entry_Delete();
-s32 func_00298670();
+s32 memset();
 extern s32 D_0039DE20;
 extern s32 D_0120CC20;
 extern s32 D_0120CC40[];
@@ -25,7 +25,7 @@ s32 TextureContext_DesignateEntryLevel_AllClear(s32 arg0) {
             *((s32 *)((s8 *)(s32 *)((s8 *)&D_0039DE20 + (temp_a1)))) = 0;
             *((s32 *)((s8 *)&D_0120CC20 + ((M2C_FIELD(temp_s1, s32 *, 4) * 4)))) = 0;
             LocalWrapper_TextureTransport_Entry_Delete(temp_s1 + 0x10, temp_a1);
-            func_00298670(temp_s1, 0, 0x50);
+            memset(temp_s1, 0, 0x50);
             var_v0 = 1;
         }
         var_s0 += 1;

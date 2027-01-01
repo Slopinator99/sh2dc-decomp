@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef struct { s32 q[4]; } Qw;
-typedef struct { Qw *data, *tag; s32 n, dmaStart, dmaN; s32 p14[2]; u32 madr, tadr, qwc, chcr; s32 x2C, x30, x34; u32 bp; s32 ctrl, sema, x44; } Vb; void func_002A9060(s32); s32 getFIFOindex(Vb *, s32); void setD3_CHCR(s32); void setD4_CHCR(u32); void func_001E9DF0(s32);
+typedef struct { Qw *data, *tag; s32 n, dmaStart, dmaN; s32 p14[2]; u32 madr, tadr, qwc, chcr; s32 x2C, x30, x34; u32 bp; s32 ctrl, sema, x44; } Vb; void WaitSema(s32); s32 getFIFOindex(Vb *, s32); void setD3_CHCR(s32); void setD4_CHCR(u32); void func_001E9DF0(s32);
 static inline void *DmaAddr(void *val) {
     return (void *)((u32)val & 0x0FFFFFFF);
 }
@@ -18,7 +18,7 @@ s32 viBufRestartDMA(Vb *f) {
     s32 next;
     s32 id;
     s32 d;
-    func_002A9060(f->sema);
+    WaitSema(f->sema);
     if (madr < (u32)f->data) {
         qwc = ((u32)f->data - madr) >> 4;
         madr += f->n * 2048;

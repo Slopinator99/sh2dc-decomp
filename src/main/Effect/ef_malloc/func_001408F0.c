@@ -3,7 +3,7 @@
 
 s32 utilHeapMalloc();
 s32 func_001EA410();
-s32 func_00298670();
+s32 memset();
 extern s32 EfctCtrl;
 
 s32 EfctMalloc(s32 arg0) {
@@ -16,7 +16,7 @@ s32 EfctMalloc(s32 arg0) {
     if (temp_v0 == 0) {
         func_001EA410("ef_malloc.c:36> can't allocated.\n");
     } else {
-        func_00298670(temp_v0, 0, arg0);
+        memset(temp_v0, 0, arg0);
     }
     return temp_v0;
 }

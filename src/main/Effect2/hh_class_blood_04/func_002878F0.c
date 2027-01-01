@@ -2,7 +2,7 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_0029A248();
+s32 rand();
 extern f32 D_003A82D8;
 extern f32 D_003A82E0;
 extern f32 D_003A82E8;
@@ -16,7 +16,7 @@ s32 func_002878F0(s8 *arg0, s8 *arg1) {
     f32 temp_f1;
 
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = func_0029A248() & 3;
+    M2C_FIELD(arg0, s32 *, 0x14) = rand() & 3;
     temp_f3 = D_003A82E0 / (D_003A82D8 * D_003A82E8);
     temp_f2 = D_003A8300 * temp_f3;
     temp_f1 = D_003A82F0 * (3.0f * temp_f3);

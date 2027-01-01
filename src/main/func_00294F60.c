@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 unk0; s32 p4[3]; s32 unk10, p14, unk18, p1C, p20; f32 unk24; } S;
 extern u32 D_01137808; extern s32 D_003AE680[];
-void func_00294BC0(S *, void *); s32 func_0029A248(void); void func_00294BF0(S *, void *, s32 *);
+void func_00294BC0(S *, void *); s32 rand(void); void func_00294BF0(S *, void *, s32 *);
 s32 func_00294F60(void *b, void *e) {
     s32 r;
     S *s;
@@ -17,7 +17,7 @@ s32 func_00294F60(void *b, void *e) {
         break;
     case 1:
         if ((D_01137808 >> 6) & 1) {
-            s->unk18 = func_0029A248() & 7;
+            s->unk18 = rand() & 7;
             func_00294BF0(s, e, D_003AE680);
         }
         s->unk24 += 1.0f / 60.0f;

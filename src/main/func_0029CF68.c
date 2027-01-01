@@ -50,14 +50,14 @@ void func_002968A0(struct _reent *); /* __sinit */
   } while (0)
 #define BUFSIZ 1024
 #define HASUB(fp) ((fp)->_ub._base != NULL)
-void *func_00297B88(struct _reent *, u32);          /* _malloc_r */
-void *func_0029A2D8(struct _reent *, void *, u32);  /* _realloc_r */
+void *_malloc_r(struct _reent *, u32);          /* _malloc_r */
+void *_realloc_r(struct _reent *, void *, u32);  /* _realloc_r */
 void *func_002984B8(void *, const void *, u32);     /* memcpy */
-s32 func_0029CF68(FILE *);                          /* __submore */
-s32 func_002965D0(FILE *);                          /* fflush */
+s32 __submore(FILE *);                          /* __submore */
+s32 fflush(FILE *);                          /* fflush */
 
 /* newlib ungetc.c __submore */
-s32 func_0029CF68(register FILE *fp)
+s32 __submore(register FILE *fp)
 {
   register s32 i;
   register u8 *p;
@@ -67,7 +67,7 @@ s32 func_0029CF68(register FILE *fp)
       /*
        * Get a new buffer (rather than expanding the old one).
        */
-      if ((p = (u8 *) func_00297B88 (fp->_data, (u32) BUFSIZ)) == NULL)
+      if ((p = (u8 *) _malloc_r (fp->_data, (u32) BUFSIZ)) == NULL)
         return EOF;
       fp->_ub._base = p;
       fp->_ub._size = BUFSIZ;
@@ -78,7 +78,7 @@ s32 func_0029CF68(register FILE *fp)
       return 0;
     }
   i = fp->_ub._size;
-  p = (u8 *) func_0029A2D8 (fp->_data, (void *) (fp->_ub._base), i << 1);
+  p = (u8 *) _realloc_r (fp->_data, (void *) (fp->_ub._base), i << 1);
   if (p == NULL)
     return EOF;
   (void) func_002984B8 ((void *) (p + i), (void *) p, (u32) i);

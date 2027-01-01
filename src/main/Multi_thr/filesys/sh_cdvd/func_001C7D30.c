@@ -7,7 +7,7 @@ s32 shCdSeek();
 s32 ___shCdDiskReady();
 s32 shCdGetError();
 s32 verbose();
-s32 func_002A9060();
+s32 WaitSema();
 extern s32 D_003663B0;
 
 s32 shCdSeekW(s32 a) {
@@ -20,7 +20,7 @@ s32 shCdSeekW(s32 a) {
     do {
         r = shCdSeek(a);
         if (r != 0) {
-            func_002A9060(D_003663B0);
+            WaitSema(D_003663B0);
             r = shCdGetError();
             break;
         }

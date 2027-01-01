@@ -51,7 +51,7 @@ void *func_002984B8(void *, const void *, u32); /* memcpy */
 s32 func_0029A868(FILE *);                      /* __srefill */
 
 /* newlib fread */
-u32 func_00296968(void *buf, u32 size, u32 count, FILE *fp)
+u32 fread(void *buf, u32 size, u32 count, FILE *fp)
 {
   register u32 resid;
   register char *p;

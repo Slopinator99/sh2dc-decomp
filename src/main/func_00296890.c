@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 extern void *D_003AE98C;
-void func_00296880(void *);
+void _cleanup_r(void *);
 void func_00296890(void)
 {
-    func_00296880(D_003AE98C);
+    _cleanup_r(D_003AE98C);
 }

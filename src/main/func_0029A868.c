@@ -50,14 +50,14 @@ void func_002968A0(struct _reent *); /* __sinit */
   } while (0)
 #define __SMOD 0x2000
 #define HASUB(fp) ((fp)->_ub._base != NULL)
-void func_00296A88(struct _reent *, void *); /* _free_r */
+void _free_r(struct _reent *, void *); /* _free_r */
 #define FREEUB(fp) { \
   if ((fp)->_ub._base != (fp)->_ubuf) \
-    func_00296A88 ((fp)->_data, (char *) (fp)->_ub._base); \
+    _free_r ((fp)->_data, (char *) (fp)->_ub._base); \
   (fp)->_ub._base = NULL; \
 }
-s32 func_002965D0(FILE *);                                   /* fflush */
-void func_002977A8(FILE *);                                  /* __smakebuf */
+s32 fflush(FILE *);                                   /* fflush */
+void __smakebuf(FILE *);                                  /* __smakebuf */
 s32 func_00297350(struct _reent *, s32 (*)(FILE *));         /* _fwalk */
 s32 func_0029A848(FILE *);                                   /* lflush */
 
@@ -82,7 +82,7 @@ s32 func_0029A868(register FILE *fp)
       /* switch to reading */
       if (fp->_flags & __SWR)
         {
-          if (func_002965D0 (fp))
+          if (fflush (fp))
             return EOF;
           fp->_flags &= ~__SWR;
           fp->_w = 0;
@@ -110,7 +110,7 @@ s32 func_0029A868(register FILE *fp)
     }
 
   if (fp->_bf._base == NULL)
-    func_002977A8 (fp);
+    __smakebuf (fp);
 
   /*
    * Before reading from a line buffered or unbuffered file,

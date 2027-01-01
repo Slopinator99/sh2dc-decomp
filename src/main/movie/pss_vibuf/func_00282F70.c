@@ -4,10 +4,10 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s64 pts, dts; s32 pos, len; } Ts;
 typedef struct { s8 p[0x40]; s32 sema; s8 p44[0xC]; Ts *ts; s32 n, count, wt; } F;
-void func_002A9060(s32); void viBufModifyPts(F *, Ts *); void func_001E9DF0(s32);
+void WaitSema(s32); void viBufModifyPts(F *, Ts *); void func_001E9DF0(s32);
 s32 viBufPutTs(F *f, Ts *ts) {
     s32 ret = 0;
-    func_002A9060(f->sema);
+    WaitSema(f->sema);
     if (f->count < f->n) {
         viBufModifyPts(f, ts);
         if (ts->pts >= 0 || ts->dts >= 0) {

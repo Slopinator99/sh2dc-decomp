@@ -5,8 +5,8 @@ s32 shDmaGifWait();
 s32 verbose();
 s32 func_001E9DE0();
 s32 func_001E9DF0();
-s32 func_002A9060();
-s32 func_002A92A0();
+s32 WaitSema();
+s32 FlushCache();
 extern s32 D_002DF788;
 extern s32 D_002DF790;
 extern s32 D_002DF798;
@@ -17,16 +17,16 @@ s32 shDmaGifSend(s32 arg0) {
 
     if (D_002DF798 != -1) {
         D_0104CAC8 = 1;
-        func_002A9060(D_002DF788);
+        WaitSema(D_002DF788);
         D_0104CAC8 = 2;
         *(volatile s32 *)0x1000A030 = arg0;
         *(volatile s32 *)0x1000A020 = 0;
         temp_s0 = *(volatile s32 *)0x1000A000;
-        func_002A92A0(0);
+        FlushCache(0);
         func_001E9DE0(D_002DF790);
         *(volatile s32 *)0x1000A000 = (temp_s0 & ~0xD) | 0x105;
         D_0104CAC8 = 3;
-        func_002A9060(D_002DF790);
+        WaitSema(D_002DF790);
         D_0104CAC8 = 4;
         if (shDmaGifWait() > 0) {
             verbose(3, "why wait for stop DMA-2 ?\n");

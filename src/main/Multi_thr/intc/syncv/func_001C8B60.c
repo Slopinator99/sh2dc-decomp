@@ -2,7 +2,7 @@
 #include "types.h"
 
 void verbose(s32, char *, ...);
-void func_002A9060(s32);
+void WaitSema(s32);
 
 s32 shSyncVSub(s32 measure, s32 sema) {
     u16 t;
@@ -13,9 +13,9 @@ s32 shSyncVSub(s32 measure, s32 sema) {
     }
     if (measure != 0) {
         t = *(volatile u16 *)0x10001800;
-        func_002A9060(sema);
+        WaitSema(sema);
         return (u16)(*(volatile u16 *)0x10001800 - t);
     }
-    func_002A9060(sema);
+    WaitSema(sema);
     return 0;
 }

@@ -12,7 +12,7 @@ Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void 
 extern s32 D_01F1FB80[];
 s32 func_002ABD88(Cd *c, s32 src, s32 dst, s32 size, s32 mode) { Sema s; Pkt *p = func_002ABB38(D_01F1FB80); if (p == 0) return -1;
  c->x0 = p; c->x4 = p->rpcid; p->x20 = src; p->x24 = dst; p->x28 = size; p->pkt = (s32)p; p->cd = c;
- if (!(mode & 1)) {  s.max = 1; s.init = 0; c->sema = func_002A9020(&s); if (c->sema < 0) { func_002ABBE0(p); return -3; }
- if (func_002AB718(0x8000000C, p, 64, 0, 0, 0) == 0) { func_002ABBE0(p); func_002A9030(c->sema); return -2; }
- func_002A9060(c->sema); func_002A9030(c->sema); return 0; }
+ if (!(mode & 1)) {  s.max = 1; s.init = 0; c->sema = CreateSema(&s); if (c->sema < 0) { func_002ABBE0(p); return -3; }
+ if (func_002AB718(0x8000000C, p, 64, 0, 0, 0) == 0) { func_002ABBE0(p); DeleteSema(c->sema); return -2; }
+ WaitSema(c->sema); DeleteSema(c->sema); return 0; }
  c->sema = -1; if (func_002AB718(0x8000000C, p, 64, 0, 0, 0) == 0) { func_002ABBE0(p); return -2; } return 0; }

@@ -49,11 +49,11 @@ void func_002968A0(struct _reent *); /* __sinit */
   } while (0)
 typedef char *va_list;
 #define BUFSIZ 1024
-s32 func_0029D2E0(FILE *, const char *, va_list); /* vfprintf */
-s32 func_002965D0(FILE *);                        /* fflush */
+s32 vfprintf(FILE *, const char *, va_list); /* vfprintf */
+s32 fflush(FILE *);                        /* fflush */
 
 /* newlib vfprintf.c __sbprintf */
-s32 func_0029D228(register FILE *fp, const char *fmt, va_list ap)
+s32 __sbprintf(register FILE *fp, const char *fmt, va_list ap)
 {
   s32 ret;
   FILE fake;
@@ -72,8 +72,8 @@ s32 func_0029D228(register FILE *fp, const char *fmt, va_list ap)
   fake._lbfsize = 0;		/* not actually used, but Just In Case */
 
   /* do the work, then copy any error status */
-  ret = func_0029D2E0 (&fake, fmt, ap);
-  if (ret >= 0 && func_002965D0 (&fake))
+  ret = vfprintf (&fake, fmt, ap);
+  if (ret >= 0 && fflush (&fake))
     ret = EOF;
   if (fake._flags & __SERR)
     fp->_flags |= __SERR;

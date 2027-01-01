@@ -2,7 +2,7 @@
 #include "types.h"
 
 /* newlib __lo0bits (mprec.c) */
-s32 func_00298B00(u32 *y)
+s32 __lo0bits(u32 *y)
 {
   s32 k;
   u32 x = *y;

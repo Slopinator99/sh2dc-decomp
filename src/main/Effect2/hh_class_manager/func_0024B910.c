@@ -3,7 +3,7 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-s32 func_00298670(void *, s32, s32);
+s32 memset(void *, s32, s32);
 
 s32 InstanceTable_All_Initialize(s8 *arg0) {
     s32 var_v0;
@@ -14,9 +14,9 @@ s32 InstanceTable_All_Initialize(s8 *arg0) {
     var_v0 = 0;
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x18) = 0;
-        func_00298670((s8 *)(M2C_FIELD(arg0, s8 **, 0x10)), 0, M2C_FIELD(arg0, u32 *, 0x14) * 0x60);
+        memset((s8 *)(M2C_FIELD(arg0, s8 **, 0x10)), 0, M2C_FIELD(arg0, u32 *, 0x14) * 0x60);
         M2C_FIELD(arg0, s8 **, 0x20) = M2C_FIELD(arg0, s8 **, 0x10);
-        func_00298670(M2C_FIELD(arg0, s8 **, 0x1C), 0, M2C_FIELD(arg0, s32 *, 0xC) * 4);
+        memset(M2C_FIELD(arg0, s8 **, 0x1C), 0, M2C_FIELD(arg0, s32 *, 0xC) * 4);
         var_a0 = M2C_FIELD(arg0, s8 **, 0x10);
         var_a1 = NULL;
         var_v1 = 0;

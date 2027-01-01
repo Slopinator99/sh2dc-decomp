@@ -14,7 +14,7 @@ typedef s32 __int32_t; typedef u32 __uint32_t;
 static const double huge = 1.0e300;
 
 /* newlib floor (s_floor.c) */
-f64 func_002A39F0(f64 x)
+f64 floor(f64 x)
 {
 	__int32_t i0,i1,j0;
 	__uint32_t i,j;

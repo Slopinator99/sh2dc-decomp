@@ -52,12 +52,12 @@ void func_002968A0(struct _reent *); /* __sinit */
 #define ENOMEM 12
 struct _glue { struct _glue *_next; s32 _niobs; FILE *_iobs; };
 struct _reent_g { s32 _errno; u8 pad4[0x1D8 - 4]; struct _glue __sglue; };
-void *func_00297B88(struct _reent *, u32);    /* _malloc_r */
-void *func_00298670(void *, s32, u32);        /* memset */
-struct _glue *func_00296730(struct _reent *, s32); /* __sfmoreglue */
+void *_malloc_r(struct _reent *, u32);    /* _malloc_r */
+void *memset(void *, s32, u32);        /* memset */
+struct _glue *__sfmoreglue(struct _reent *, s32); /* __sfmoreglue */
 
 /* newlib __sfp (findfp.c) */
-FILE *func_002967A0(struct _reent *d)
+FILE *__sfp(struct _reent *d)
 {
   FILE *fp;
   s32 n;
@@ -71,7 +71,7 @@ FILE *func_002967A0(struct _reent *d)
         if (fp->_flags == 0)
           goto found;
       if (g->_next == NULL &&
-          (g->_next = func_00296730 (d, NDYNAMIC)) == NULL)
+          (g->_next = __sfmoreglue (d, NDYNAMIC)) == NULL)
         break;
     }
   ((struct _reent_g *)d)->_errno = ENOMEM;

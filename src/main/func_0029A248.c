@@ -51,7 +51,7 @@ struct _reent_rand { u8 pad0[0x58]; u32 _next; };
 #define RAND_MAX 0x7fffffff
 
 /* newlib rand */
-s32 func_0029A248(void)
+s32 rand(void)
 {
   ((struct _reent_rand *)_REENT)->_next = ((struct _reent_rand *)_REENT)->_next * 1103515245 + 12345;
   return (((struct _reent_rand *)_REENT)->_next & RAND_MAX);

@@ -5,7 +5,7 @@
 
 extern s32 D_00366568;
 void verbose(s32, char *, ...);
-s32 func_002A9060(s32);
+s32 WaitSema(s32);
 void func_001E9DF0(s32);
 void func_00191CD0(void);
 void func_00191D00(void);
@@ -31,7 +31,7 @@ void ThreadPad(s32 sema) {
 
     if (sema != -1) {
         verbose(2, "th_pad.c:" EACH("46", "46", "46", "46", "46", "42", "46") "> wait by semaphore(mtapman.irx).\n");
-        func_001E9DF0(func_002A9060(sema));
+        func_001E9DF0(WaitSema(sema));
     }
     verbose(2, "th_pad.c:" EACH("51", "51", "51", "51", "51", "47", "51") "> going to init pad.\n");
     func_00191CD0();

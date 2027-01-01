@@ -13,24 +13,15 @@ typedef s32 __int32_t; typedef u32 __uint32_t;
 #define FLT_UWORD_IS_INFINITE(x) ((x)==0x7f800000L)
 #define FLT_UWORD_IS_ZERO(x) ((x)==0)
 #define FLT_UWORD_IS_SUBNORMAL(x) ((x)<0x00800000L)
-f32 func_002A1A78(f32);  /* __ieee754_sqrtf */
-s32 func_002A1698(f32, f32 *);  /* __ieee754_rem_pio2f */
-f32 func_002A2B40(f32, f32);  /* __kernel_cosf */
-s32 func_002A2C98(f32 *, f32 *, s32, s32, s32, const s32 *);  /* __kernel_rem_pio2f */
-f32 func_002A35E8(f32, f32, s32);  /* __kernel_sinf */
-f32 func_002A3EE8(f32);  /* atanf */
-f32 func_002A4278(f32);  /* fabsf */
-f32 func_002A4298(f32);  /* floorf */
-f32 func_0029AD40(f32, s32);  /* scalbnf */
-#define __ieee754_sqrtf func_002A1A78
-#define __ieee754_rem_pio2f func_002A1698
-#define __kernel_cosf func_002A2B40
-#define __kernel_rem_pio2f func_002A2C98
-#define __kernel_sinf func_002A35E8
-#define atanf func_002A3EE8
-#define fabsf func_002A4278
-#define floorf func_002A4298
-#define scalbnf func_0029AD40
+f32 __ieee754_sqrtf(f32);  /* __ieee754_sqrtf */
+s32 __ieee754_rem_pio2f(f32, f32 *);  /* __ieee754_rem_pio2f */
+f32 __kernel_cosf(f32, f32);  /* __kernel_cosf */
+s32 __kernel_rem_pio2f(f32 *, f32 *, s32, s32, s32, const s32 *);  /* __kernel_rem_pio2f */
+f32 __kernel_sinf(f32, f32, s32);  /* __kernel_sinf */
+f32 atanf(f32);  /* atanf */
+f32 fabsf(f32);  /* fabsf */
+f32 floorf(f32);  /* floorf */
+f32 scalbnf(f32, s32);  /* scalbnf */
 #define FDIV(a,b) ((a)/(b))
 typedef float FM[4][4]; void func_002BDEB0(FM); void func_002BDBB8(FM, FM, FM);
 void func_002BE398(FM m, float scrz, float ax, float ay, float cx, float cy, float zmin, float zmax, float nearz, float farz) { FM mt; float az, cz; cz = FDIV(-zmax * nearz + zmin * farz, -nearz + farz); az = FDIV(farz * nearz * (-zmin + zmax), -nearz + farz); func_002BDEB0(m); m[0][0] = scrz; m[1][1] = scrz; m[2][2] = 0.0f; m[3][3] = 0.0f; m[3][2] = 1.0f; m[2][3] = 1.0f; func_002BDEB0(mt); mt[0][0] = ax; mt[1][1] = ay; mt[2][2] = az; mt[3][0] = cx; mt[3][1] = cy; mt[3][2] = cz; func_002BDBB8(m, mt, m); }

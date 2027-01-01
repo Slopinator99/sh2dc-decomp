@@ -3,7 +3,7 @@
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.
    Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is
    preserved. */
-asm void func_00298670(void) {
+asm void memset(void) {
     .set noreorder
     sltiu v0, a2, 0x8
     bnez v0, L002986F0

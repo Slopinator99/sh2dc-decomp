@@ -1,4 +1,4 @@
-asm void func_002A8E90(void) {
+asm void DisableDispatchThread(void) {
     addiu $v1, $zero, 0x27
     syscall 0
     jr $ra

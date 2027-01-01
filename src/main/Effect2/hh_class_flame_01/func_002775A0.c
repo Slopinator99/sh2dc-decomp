@@ -2,7 +2,7 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_0029A248();
+s32 rand();
 f32 func_002BDC20();
 s32 func_002BDE38();
 
@@ -32,23 +32,23 @@ void func_002775A0(s8 *arg0, s8 *arg1) {
     }
     var_f20 *= var_f20;
     temp_s2 = M2C_FIELD(arg1, s32 *, 0x40);
-    M2C_FIELD(arg0, f32 *, 0) = (func_0029A248(temp_a0) % temp_s2) - (temp_s2 >> 1);
+    M2C_FIELD(arg0, f32 *, 0) = (rand(temp_a0) % temp_s2) - (temp_s2 >> 1);
     temp_s2_2 = M2C_FIELD(arg1, s32 *, 0x44);
-    M2C_FIELD(arg0, f32 *, 4) = (func_0029A248() % temp_s2_2) - (temp_s2_2 >> 1);
+    M2C_FIELD(arg0, f32 *, 4) = (rand() % temp_s2_2) - (temp_s2_2 >> 1);
     temp_s2_3 = M2C_FIELD(arg1, s32 *, 0x48);
-    M2C_FIELD(arg0, f32 *, 8) = (func_0029A248() % temp_s2_3) - (temp_s2_3 >> 1);
+    M2C_FIELD(arg0, f32 *, 8) = (rand() % temp_s2_3) - (temp_s2_3 >> 1);
     temp_s2_4 = M2C_FIELD(arg1, s32 *, 0x30);
-    M2C_FIELD(arg0, f32 *, 0x10) = (func_0029A248() % temp_s2_4) - (temp_s2_4 >> 1);
+    M2C_FIELD(arg0, f32 *, 0x10) = (rand() % temp_s2_4) - (temp_s2_4 >> 1);
     temp_s2_5 = M2C_FIELD(arg1, s32 *, 0x34);
-    M2C_FIELD(arg0, f32 *, 0x14) = (func_0029A248() % temp_s2_5) - (temp_s2_5 >> 1);
+    M2C_FIELD(arg0, f32 *, 0x14) = (rand() % temp_s2_5) - (temp_s2_5 >> 1);
     temp_s2_6 = M2C_FIELD(arg1, s32 *, 0x38);
-    M2C_FIELD(arg0, f32 *, 0x18) = (func_0029A248() % temp_s2_6) - (temp_s2_6 >> 1);
+    M2C_FIELD(arg0, f32 *, 0x18) = (rand() % temp_s2_6) - (temp_s2_6 >> 1);
     M2C_FIELD(arg0, f32 *, 0x1C) = -2450.0f * M2C_FIELD(arg1, f32 *, 0x18);
     func_002BDE38(arg0 + 0x20, arg1 + 0x50);
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg1, f32 *, 0x20);
     M2C_FIELD(arg0, f32 *, 0x38) = M2C_FIELD(arg1, f32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x40) = func_0029A248() & 0x3F;
+    M2C_FIELD(arg0, s32 *, 0x40) = rand() & 0x3F;
     var_f1 = func_002BDC20(arg0, arg0) / var_f20;
     {
         f32 one = 1.0f;

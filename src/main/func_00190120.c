@@ -3,7 +3,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w; u128 q; } Qw; typedef s32 (*Fn)();
 typedef struct { s32 s0, x4, s8, xC, size; Qw *buf; s32 x18, x1C, x20, x24, x28, x2C, x30; Fn x34; s32 x38, p3C[2], st, p48[5], x5C; } T;
- void func_001E9DF0(s32); void func_002A9060(s32); void func_001EA410(void *, ...);
+ void func_001E9DF0(s32); void WaitSema(s32); void func_001EA410(void *, ...);
 void func_00190120(T *t) {
     s32 size = t->size;
     s32 sem;
@@ -24,7 +24,7 @@ void func_00190120(T *t) {
     func_001E9DF0(t->s8);
     for (;;) {
         t->st = 3;
-        func_002A9060(t->s0);
+        WaitSema(t->s0);
         t->st = 4;
         n = t->x1C;
         if (n <= 0) {
@@ -32,7 +32,7 @@ void func_00190120(T *t) {
             t->st = 5;
             func_001E9DF0(t->s0);
             t->st = 6;
-            func_002A9060(sem);
+            WaitSema(sem);
             t->st = 7;
             continue;
         }
@@ -50,7 +50,7 @@ void func_00190120(T *t) {
         t->st = 8;
         func_001E9DF0(t->s0);
         t->st = 9;
-        func_002A9060(t->s8);
+        WaitSema(t->s8);
         if (cnt <= 0) {
             ret = fn();
         } else {
@@ -107,7 +107,7 @@ void func_00190120(T *t) {
             }
         }
         t->st = 10;
-        func_002A9060(t->s0);
+        WaitSema(t->s0);
         t->st = 11;
         t->x30 = ret;
         t->x34 = fn;

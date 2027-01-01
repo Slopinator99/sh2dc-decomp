@@ -6,7 +6,7 @@ typedef char *va_list;
 #define va_start(ap, last) \
     ((ap) = (char *)__builtin_next_arg(last) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8))
 
-extern int func_0029F710(char *, const char *, va_list); /* vsprintf */
+extern int vsprintf(char *, const char *, va_list); /* vsprintf */
 extern void func_001EA410(char *, char *); /* format, string */
 extern int execEnv_verbose_level;
 
@@ -22,7 +22,7 @@ void verbose(int level, char *fmt, ...) {
         level = 9;
     }
     if (level <= execEnv_verbose_level) {
-        if (func_0029F710(buf, fmt, ap) >= sizeof(buf)) {
+        if (vsprintf(buf, fmt, ap) >= sizeof(buf)) {
             func_001EA410("verbose.c:28> verbose strbuf overflow!!\nverbose.c:29> %sverbose.c:30> halted by error\n", buf);
             for (;;) {
             }

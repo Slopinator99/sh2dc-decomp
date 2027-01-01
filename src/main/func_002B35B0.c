@@ -13,9 +13,9 @@ extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
 typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd D_01F22640; extern s32 D_01F23C00[3], D_003B2094, D_003B2090, D_01F22668, D_01F2266C, D_01F22670; extern u8 D_01F22B40[], D_01F22C00[]; extern char D_01F22680[];
 typedef struct { s32 x0, x4, x8, xC, x10, x14; void *x18, *x1C; u8 x20[16]; } Ca; typedef struct { s32 x0, x4, x8, xC; void *x10; char name[0x400]; } Cn; extern Ca D_01F226C0; extern Cn D_01F226F0;
-#define HEAD if (func_002A9070(D_003B2094) < 0) return -200; if (!D_01F22640.x24) { func_002A9040(D_003B2094); return -100; }
-#define NAME(c) if (c) { func_002A9040(D_003B2094); return -210; }
-#define CALL(fn, buf, sz, cb, arg, id) r = func_002AC1B0(&D_01F22640, fn, 1, &buf, sz, D_01F23C00, 4, cb, arg); if (r == 0) D_003B2090 = id; else func_002A9040(D_003B2094); return r;
+#define HEAD if (PollSema(D_003B2094) < 0) return -200; if (!D_01F22640.x24) { SignalSema(D_003B2094); return -100; }
+#define NAME(c) if (c) { SignalSema(D_003B2094); return -210; }
+#define CALL(fn, buf, sz, cb, arg, id) r = func_002AC1B0(&D_01F22640, fn, 1, &buf, sz, D_01F23C00, 4, cb, arg); if (r == 0) D_003B2090 = id; else SignalSema(D_003B2094); return r;
 #define SN func_0029B988(D_01F226F0.name, name, 0x3FF);
 #define SZ D_01F226F0.name[0x3FF] = 0;
 s32 func_002B35B0(s32 port, s32 slot, char *name) { s32 r; HEAD NAME(!name || !*name) D_01F226F0.x0 = port; D_01F226F0.x4 = slot; SN SZ CALL(18, D_01F226F0, 0x414, 0, 0, 18) }

@@ -1,9 +1,9 @@
 /* CC: ee-gcc -O2 -G8 */
 #include "types.h"
 
-s32 *func_002965C0();
+s32 *__errno();
 
 s32 func_002A9820(void) {
-    *func_002965C0() = 5;
+    *__errno() = 5;
     return -1;
 }

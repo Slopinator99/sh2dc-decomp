@@ -13,17 +13,17 @@ static inline void ma(f32 *p, f32 k, f32 b) {
     *p += b;
 } typedef struct { s8 p0[0x14]; f32 x14; s32 x18; s32 x1C; f32 x20; } Ob; typedef struct { u128 *p; } Pk;
 extern f32 D_003AE0E0[4][4]; extern u128 *D_003AE160[]; extern Vq D_003AE170; extern f32 D_003AE180, D_003AE188, D_003AE190, D_003AE198, D_003AE1A0, D_003AE1B0[], D_003AE1BC;
-Pk *HH_Vif1Packet_Current_Get(void); void HH_ClassWrapper_WorldViewMatrix_Get(f32 (*)[4]); void HH_ClassWrapper_ViewScreenMatrix_Get(f32 (*)[4]); void func_002BDEB0(f32 (*)[4]); void func_002BDE08(f32 (*)[4], f32 (*)[4], f32 *); void HH_ClassWrapper_ViewFrustum_Primitive_ClipMatrix_Get(f32 (*)[4]); void func_002BE198(f32 *, f32 *, f32, f32); void func_0025B2B0(f32 *); f32 func_002A48A8(f32, f32); void func_002BDF50(f32 (*)[4], f32 (*)[4], f32); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, s32 *, f32 (*)[4], f32 (*)[4], u128 *, s32); void HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open(void); void func_002BDE70(s32 *, f32 *); void func_002BCCD0(Pk *); void HH_Vif1PacketBuffer_GifTag_Close(void);
+Pk *HH_Vif1Packet_Current_Get(void); void HH_ClassWrapper_WorldViewMatrix_Get(f32 (*)[4]); void HH_ClassWrapper_ViewScreenMatrix_Get(f32 (*)[4]); void func_002BDEB0(f32 (*)[4]); void func_002BDE08(f32 (*)[4], f32 (*)[4], f32 *); void HH_ClassWrapper_ViewFrustum_Primitive_ClipMatrix_Get(f32 (*)[4]); void func_002BE198(f32 *, f32 *, f32, f32); void func_0025B2B0(f32 *); f32 fmodf(f32, f32); void func_002BDF50(f32 (*)[4], f32 (*)[4], f32); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, s32 *, f32 (*)[4], f32 (*)[4], u128 *, s32); void HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open(void); void func_002BDE70(s32 *, f32 *); void func_002BCCD0(Pk *); void HH_Vif1PacketBuffer_GifTag_Close(void);
 static inline f32 norm(f32 x) {
     f32 r;
 
     if (x > 0.0f) {
-        r = func_002A48A8(x, 6.2831855f);
+        r = fmodf(x, 6.2831855f);
         if (r > 3.1415927f) {
             r -= 6.2831855f;
         }
     } else {
-        r = func_002A48A8(x, -6.2831855f);
+        r = fmodf(x, -6.2831855f);
         if (r < -3.1415927f) {
             r += 6.2831855f;
         }

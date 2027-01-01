@@ -10,26 +10,26 @@ typedef struct {
     int x18;            /* 0x18 */
     float rot;          /* 0x1C */
 } PoolObj;
-unsigned int func_0029A248(void);
-float func_002A48A8(float x, float y);
+unsigned int rand(void);
+float fmodf(float x, float y);
 
 int func_002788F0(PoolObj *o) {
     float a;
     float r;
 
-    o->c12 = (unsigned int)(unsigned char)func_0029A248() & 0xF;
-    o->c13 = func_0029A248() % 3;
-    func_0029A248();
+    o->c12 = (unsigned int)(unsigned char)rand() & 0xF;
+    o->c13 = rand() % 3;
+    rand();
     o->c14 = 0;
     o->x18 = 0;
-    a = 0.017453292f * (float)((int)func_0029A248() % 360);
+    a = 0.017453292f * (float)((int)rand() % 360);
     if (a > 0.0f) {
-        r = func_002A48A8(a, 6.2831855f);
+        r = fmodf(a, 6.2831855f);
         if (r > 3.1415927f) {
             r -= 6.2831855f;
         }
     } else {
-        r = func_002A48A8(a, -6.2831855f);
+        r = fmodf(a, -6.2831855f);
         if (r < -3.1415927f) {
             r += 6.2831855f;
         }

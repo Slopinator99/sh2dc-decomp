@@ -8,7 +8,7 @@ int func_002A58F8(int);
 void func_002AB8C0(void *, int);
 void func_002A50F0(void *);
 int func_002AC1B0(void *, int, int, void *, int, void *, int, void (*)(void *), void *);
-void func_002A9040(int);
+void SignalSema(int);
 int func_002A6500(int x)
 {
     int *p = &D_003AEF00;
@@ -24,7 +24,7 @@ int func_002A6500(int x)
     if (func_002AC1B0(D_003AFFD0, 5, 1, p, 4, 0, 0, func_002A50F0, (void *)&ev_p_step) < 0) {
         ev_p_step = 0;
         D_003AEE30 = 0;
-        func_002A9040(D_003AEE28);
+        SignalSema(D_003AEE28);
         return 0;
     }
     return 1;

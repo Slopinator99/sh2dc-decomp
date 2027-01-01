@@ -16,4 +16,4 @@ typedef struct { s32 pid; void *x4; s32 x8, xC, x10; void *x14; s32 x18; void *x
 void func_002AB970(void) { func_002B1AE0(); if (D_003B11B8) { func_002B1B28(); return; } D_003B11B8 = 1; func_002B1B28(); func_002AB2A0(); func_002B1AE0();
  RP.x8 = 32; RP.x4 = (void *)((u32)D_01F1E380 | 0x20000000); RP.xC = 0; RP.x14 = (void *)((u32)D_01F1EB80 | 0x20000000); RP.x10 = 0; RP.x18 = 32; RP.x1C = (void *)((u32)D_01F1F380 | 0x20000000); RP.x20 = 32; RP.x24 = 0; RP.pid = 1;
  func_002AB588(0x80000008, func_002ABC70, &RP); func_002AB588(0x80000009, func_002ABF30, &RP); func_002AB588(0x8000000A, func_002AC120, &RP); func_002AB588(0x8000000C, func_002ABD28, &RP); func_002B1B28();
- if (func_002A9430(0x80000002) != 0) return; { s32 *q = D_01F1E380 + 16; q[3] = 1; func_002AB718(0x80000002, q, 16, 0, 0, 0); } while (func_002AB258(0) == 0) ; func_002A9420(0x80000002, 1); }
+ if (sceSifGetReg(0x80000002) != 0) return; { s32 *q = D_01F1E380 + 16; q[3] = 1; func_002AB718(0x80000002, q, 16, 0, 0, 0); } while (func_002AB258(0) == 0) ; sceSifSetReg(0x80000002, 1); }

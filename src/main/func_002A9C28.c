@@ -1,4 +1,4 @@
-void func_002A8D80(void);
+void _EnableDmac(void);
 void func_002B1AE0(void);
 void func_002B1B28(void);
 asm void func_002A9C28(void) {
@@ -14,7 +14,7 @@ asm void func_002A9C28(void) {
     nop
     jal func_002B1AE0
     nop
-    jal func_002A8D80
+    jal _EnableDmac
     daddu $a0, $s1, $zero
     daddu $s1, $v0, $zero
     sync

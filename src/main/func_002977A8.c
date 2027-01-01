@@ -56,14 +56,14 @@ void func_002968A0(struct _reent *); /* __sinit */
 #define S_IFCHR 0020000
 #define S_IFREG 0100000
 struct stat { s16 st_dev; u16 st_ino; u32 st_mode; u8 pad8[0x70 - 8]; };
-s32 func_00296F18(struct _reent *, s32, struct stat *); /* _fstat_r */
-void *func_00297B88(struct _reent *, u32);             /* _malloc_r */
-s32 func_0029B0F0(void *, s32, s32);                   /* __sseek */
-void func_00296880(struct _reent *);                   /* _cleanup_r */
-s32 func_002A97D0(s32);                                /* isatty */
+s32 _fstat_r(struct _reent *, s32, struct stat *); /* _fstat_r */
+void *_malloc_r(struct _reent *, u32);             /* _malloc_r */
+s32 __sseek(void *, s32, s32);                   /* __sseek */
+void _cleanup_r(struct _reent *);                   /* _cleanup_r */
+s32 isatty(s32);                                /* isatty */
 
 /* newlib __smakebuf (makebuf.c), without HAVE_BLKSIZE */
-void func_002977A8(register FILE *fp)
+void __smakebuf(register FILE *fp)
 {
   register u32 size, couldbetty;
   register void *p;
@@ -75,7 +75,7 @@ void func_002977A8(register FILE *fp)
       fp->_bf._size = 1;
       return;
     }
-  if (fp->_file < 0 || func_00296F18 (fp->_data, fp->_file, &st) < 0)
+  if (fp->_file < 0 || _fstat_r (fp->_data, fp->_file, &st) < 0)
     {
       couldbetty = 0;
       size = BUFSIZ;
@@ -90,7 +90,7 @@ void func_002977A8(register FILE *fp)
        * Optimize fseek() only if it is a regular file.
        * (The test for __sseek is mainly paranoia.)
        */
-      if ((st.st_mode & S_IFMT) == S_IFREG && fp->_seek == func_0029B0F0)
+      if ((st.st_mode & S_IFMT) == S_IFREG && fp->_seek == __sseek)
         {
           fp->_flags |= __SOPT;
           fp->_blksize = 1024;
@@ -98,7 +98,7 @@ void func_002977A8(register FILE *fp)
       else
         fp->_flags |= __SNPT;
     }
-  if ((p = func_00297B88 (fp->_data, size)) == NULL)
+  if ((p = _malloc_r (fp->_data, size)) == NULL)
     {
       fp->_flags |= __SNBF;
       fp->_bf._base = fp->_p = fp->_nbuf;
@@ -106,11 +106,11 @@ void func_002977A8(register FILE *fp)
     }
   else
     {
-      fp->_data->__cleanup = func_00296880;
+      fp->_data->__cleanup = _cleanup_r;
       fp->_flags |= __SMBF;
       fp->_bf._base = fp->_p = (u8 *) p;
       fp->_bf._size = size;
-      if (couldbetty && func_002A97D0 (fp->_file))
+      if (couldbetty && isatty (fp->_file))
         fp->_flags |= __SLBF;
     }
 }

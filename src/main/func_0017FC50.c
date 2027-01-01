@@ -8,7 +8,7 @@ typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u32 w[4]; u64 d[2]; u128 q; } Q;
 typedef struct { s32 x0; s16 x4; s16 x6; s8 x8; } St;
-St *sh2gfw_Get_FilterCommandParams(void); f64 func_002A39F0(f64); f64 func_002A36F0(f64); s32 sh2gfw_GetNowDispFBP(void *); extern u8 D_002D4AA0[]; extern u128 D_002D60D0;
+St *sh2gfw_Get_FilterCommandParams(void); f64 floor(f64); f64 ceil(f64); s32 sh2gfw_GetNowDispFBP(void *); extern u8 D_002D4AA0[]; extern u128 D_002D60D0;
 #define TAG(I_) p[I_].w[0] = 0x10000007; p[I_].w[1] = 0; p[I_].w[2] = 0; p[I_].w[3] = 0x50000007
 #define W4(I_, A_, B_, C_, D_) p[I_].w[0] = A_; p[I_].w[1] = B_; p[I_].w[2] = C_; p[I_].w[3] = D_
 #define DR(I_, A_, B_) p[I_].d[1] = B_; p[I_].d[0] = A_
@@ -25,8 +25,8 @@ void func_0017FC50(Q **pp, s32 mode) {
     base = 0;
     p = *pp;
     k = st->x8; if (k > 0) {
-        if (st->x4 % 2) a = (s32)func_002A39F0(1280.0f / (30.0f * k));
-        else a = (s32)func_002A36F0(1280.0f / (30.0f * k));
+        if (st->x4 % 2) a = (s32)floor(1280.0f / (30.0f * k));
+        else a = (s32)ceil(1280.0f / (30.0f * k));
     } else a = 0x80;
     TAG(0);
     p[1].w[3] = 0; p[1].w[2] = 0xE; p[1].w[1] = 0x10000000; p[1].w[0] = 0x8006;

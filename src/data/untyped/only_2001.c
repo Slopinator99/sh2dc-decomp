@@ -138,7 +138,7 @@ void func_002930C0();
 void func_00293150();
 void func_002931C0();
 void func_00293520();
-void func_0029D058();
+void ungetc();
 void func_002B7020();
 void func_002B7370();
 void func_002B7438();
@@ -780,36 +780,36 @@ Mix_E01_003B5E80 D_E01_003B5E80 = {
     { 0x20677562, 0x76206E69, 0x69727066 },
     0.0008791153f,
     { 0x64616220, 0x73616220, 101, 0, 0, 0 },
-    { (char *)func_0029D058 + 0x4b4, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x4c8, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x4d0, (char *)func_0029D058 + 0x4f0, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x4e8, (char *)func_0029D058 + 0x500, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x57c, (char *)func_0029D058 + 0x584, (char
-        *)func_0029D058 + 0x584, (char *)func_0029D058 + 0x584, (char *)func_0029D058 + 0x584, (char
-        *)func_0029D058 + 0x584, (char *)func_0029D058 + 0x584, (char *)func_0029D058 + 0x584, (char
-        *)func_0029D058 + 0x584, (char *)func_0029D058 + 0x584, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x60c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x6a0, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x76c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x7a4, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x5e4, (char *)func_0029D058 + 0x610, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x5b8, (char *)func_0029D058 + 0x610, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x5c0, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x654, (char *)func_0029D058 + 0x6a4, (char *)func_0029D058 + 0x6d8, (char
-        *)func_0029D058 + 0x5d4, (char *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x6fc, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x770, (char *)func_0029D058 + 0x98c, (char
-        *)func_0029D058 + 0x98c, (char *)func_0029D058 + 0x7b0, 0, 0, 0 }
+    { (char *)ungetc + 0x4b4, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x4c8, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x4d0, (char *)ungetc + 0x4f0, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x4e8, (char *)ungetc + 0x500, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x57c, (char *)ungetc + 0x584, (char
+        *)ungetc + 0x584, (char *)ungetc + 0x584, (char *)ungetc + 0x584, (char
+        *)ungetc + 0x584, (char *)ungetc + 0x584, (char *)ungetc + 0x584, (char
+        *)ungetc + 0x584, (char *)ungetc + 0x584, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x60c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x6a0, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x76c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x7a4, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x5e4, (char *)ungetc + 0x610, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x5b8, (char *)ungetc + 0x610, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x5c0, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x654, (char *)ungetc + 0x6a4, (char *)ungetc + 0x6d8, (char
+        *)ungetc + 0x5d4, (char *)ungetc + 0x98c, (char *)ungetc + 0x6fc, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x770, (char *)ungetc + 0x98c, (char
+        *)ungetc + 0x98c, (char *)ungetc + 0x7b0, 0, 0, 0 }
 };
 
 unsigned char D_E01_003B6715[3] = { 0 };

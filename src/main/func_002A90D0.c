@@ -1,4 +1,4 @@
-asm void func_002A90D0(void) {
+asm void GetOsdConfigParam(void) {
     addiu $v1, $zero, 0x4B
     syscall 0
     jr $ra

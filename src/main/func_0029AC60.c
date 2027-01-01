@@ -4,7 +4,7 @@
 s32 func_002A9720(s32);
 extern s32 D_01F25434;
 
-s32 func_0029AC60(s32 *arg0, s32 arg1) {
+s32 _sbrk_r(s32 *arg0, s32 arg1) {
     s32 temp_v0;
 
     D_01F25434 = 0;

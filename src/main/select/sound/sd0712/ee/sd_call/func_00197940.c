@@ -12,7 +12,7 @@ extern SifClient D_010F13E0;
 void func_002AB970(s32);
 s32 func_002ABFE0(SifClient *, s32, s32);
 void func_001EA410(char *);
-void func_002A92A0(s32);
+void FlushCache(s32);
 
 s32 SdSifInit(void) {
     s32 i;
@@ -31,6 +31,6 @@ s32 SdSifInit(void) {
         while (i--) {
         }
     }
-    func_002A92A0(0);
+    FlushCache(0);
     return 0;
 }

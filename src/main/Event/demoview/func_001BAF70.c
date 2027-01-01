@@ -39,7 +39,7 @@ void DdsPlayCamera(void);
 void DdsPlayLight(s32);
 void DdsPlayCharacter(s32);
 void func_002984B8(void *, void *, u32);
-s32 func_0029B438(s8 *, s8 *);
+s32 strcmp(s8 *, s8 *);
 void func_0029B7D0(s8 *, s8 *, s32);
 void func_0029B988(s8 *, s8 *, s32);
 void func_00279C90(SubCharacter *);
@@ -78,7 +78,7 @@ s32 DramaDemoInit(Demo *demo) {
         copyName(name, D_01144548, 0x10);
         D_01144548 += 0x10;
         for (j = 0;; j++) {
-            if (func_0029B438(name, D_002E3860[j].name) == 0) {
+            if (strcmp(name, D_002E3860[j].name) == 0) {
                 D_01144550[i] = shCharacterGetSubCharacter(D_002E3860[j].x20, D_002E3860[j].x22);
                 if (D_01144550[i] == 0) {
                     D_01144550[i] = CharaWorkCreate(D_002E3860[j].x20, D_002E3860[j].x22, pos, rot, 0);

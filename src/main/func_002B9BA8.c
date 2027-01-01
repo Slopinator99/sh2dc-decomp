@@ -5,18 +5,18 @@
 typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *func_002AC9B8(s32); extern Fl D_01F20CC0[32];
 typedef struct { s32 sem; s32 *res; s32 n; } Hd;
 #define INIT if (!D_003B1240) func_002ACF38();
-#define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = func_002A9020(&s);
+#define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;
 #define CALL(fn, size) (func_002AC1B0(&trunk_drum, fn, 0, &D_01F1FC00, size, D_01F20840, 4, 0, 0) < 0)
 #define FAIL(D, e) { D(sem); func_002ACE68(); return e; }
-#define END(e) r = *(s32 *)((u32)D_01F20840 | 0x20000000); func_002ACE68(); if (r == 0) { func_002A9030(sem); return e; } func_002A9060(sem); func_002A9030(sem);
+#define END(e) r = *(s32 *)((u32)D_01F20840 | 0x20000000); func_002ACE68(); if (r == 0) { DeleteSema(sem); return e; } WaitSema(sem); DeleteSema(sem);
 #define CP(d, s) for (i = 0; i < 0x400; i++) if ((d[i] = s[i]) == 0) break;
 #define VARS Pk *p = &D_01F1FC00; Sm s; s32 ret; s32 sem, r;
 
 #define SETD D_01F1FC00.h.sem = sem; p->h.res = &ret; p->h.n = 4;
 
 extern s32 D_003B124C, D_003B11C0_[], D_01F20880[], D_01F20890[]; s32 func_002AD100(void); Fl *func_002AC930(void);
-#define ASYNC func_002A9060(D_003B124C); for (i = 0; i < 32; i++) if (D_003B11C0[i] == -1) { D_003B11C0[i] = p->h.sem; p->h.sem = -p->h.sem; break; } func_002A9040(D_003B124C);
+#define ASYNC WaitSema(D_003B124C); for (i = 0; i < 32; i++) if (D_003B11C0[i] == -1) { D_003B11C0[i] = p->h.sem; p->h.sem = -p->h.sem; break; } SignalSema(D_003B124C);
 #define CALL2(fn, size) (func_002AC1B0(&trunk_drum, fn, 0, p, size, D_01F20840, 4, 0, 0) < 0)
 #define CHK if (!D_003B1240) { func_002ACE68(); return -1; }
 #define FCHK if (!f || !f->x4) { func_002ACE68(); return -9; }
@@ -38,7 +38,7 @@ s32 func_002B9F68();
 s64 func_002BA6E8();
 s32 func_002B9F18();
 void * func_002BA850();
-s32 func_00298670();
+s32 memset();
 s64 func_002BA100();
 s32 func_002BA138();
 #ifdef VERSION_2001
@@ -76,5 +76,5 @@ s32 func_002B9BA8(QM *q, u8 *p, s32 n)
     func_002BA118((char *)c + 0x108);
 }
 #else
-s32 func_002B9BA8(QM *q, u8 *p, s32 n) { s32 m; CM *c; func_00298670(p, 0, n); c = (CM *)(((u32)(p + 3) >> 2) << 2); m = n - ((u8 *)c - p); if ((u32)m < 0x10C0) { func_002BA850(c, "The size of work area is too small"); return 0; } q->x40 = c; func_002BA100((char *)c + 0x108, (char *)c + 0x10C0, m - 0x10C0); q->x0 = 0; q->x4 = 0; q->x10 = -1; q->x18 = -1; q->x20 = 0; q->x8 = 0; c->xB4 = 0; q->x28 = -1; c->xB8 = 0; q->x30 = -1; q->x38 = 0; c->xBC = 0; c->xC0 = 0; c->xC4 = 0; c->xC8 = 0; c->xCC = 0; c->xD0 = 0; c->xD4 = 0; c->xD8 = 0; c->xDC = 0; c->xE0 = 0; c->xF0 = -1; c->xE4 = 0; c->xE8 = 0; c->xF8 = 0; c->xC = 0; c->x14 = 0; c->x2C = 0; c->x1C = (s32)func_002BB140; c->x34 = 0; c->x3C = 0; c->x24 = (s32)func_002BB150; c->x44 = func_002BA138(c, (char *)c + 0x108, 0x600, 8); c->x48 = 0; c->xFC = 0; c->x100 = 0; c->x104 = 0; c->x70 = 0; c->x78 = 0; c->x80 = -1; c->x88 = 0; c->x90 = 0; c->xAC = 0; c->x94 = -1; c->x98 = -1; c->xB0 = 1; c->x9C = -1; c->x858 = q; func_002BA6E8(c); func_002B9F18(q); func_002B9F68(q); c->x1B8 = (char *)c + 0x1E8; c->x1BC = (char *)c + 0x250; c->x1C4 = (char *)c + 0x2B8; c->x1C8 = (char *)c + 0x320; c->x1CC = (char *)c + 0x388; c->x1D4 = (char *)c + 0x3F0; c->x1D8 = (char *)c + 0x458; c->x1DC = (char *)c + 0x4C0; c->x1E4 = (char *)c + 0x528; func_002BA118((char *)c + 0x108); c->x81C = 0x70003600; c->x850 = -1; c->x84C = 0; c->x854 = 0; }
+s32 func_002B9BA8(QM *q, u8 *p, s32 n) { s32 m; CM *c; memset(p, 0, n); c = (CM *)(((u32)(p + 3) >> 2) << 2); m = n - ((u8 *)c - p); if ((u32)m < 0x10C0) { func_002BA850(c, "The size of work area is too small"); return 0; } q->x40 = c; func_002BA100((char *)c + 0x108, (char *)c + 0x10C0, m - 0x10C0); q->x0 = 0; q->x4 = 0; q->x10 = -1; q->x18 = -1; q->x20 = 0; q->x8 = 0; c->xB4 = 0; q->x28 = -1; c->xB8 = 0; q->x30 = -1; q->x38 = 0; c->xBC = 0; c->xC0 = 0; c->xC4 = 0; c->xC8 = 0; c->xCC = 0; c->xD0 = 0; c->xD4 = 0; c->xD8 = 0; c->xDC = 0; c->xE0 = 0; c->xF0 = -1; c->xE4 = 0; c->xE8 = 0; c->xF8 = 0; c->xC = 0; c->x14 = 0; c->x2C = 0; c->x1C = (s32)func_002BB140; c->x34 = 0; c->x3C = 0; c->x24 = (s32)func_002BB150; c->x44 = func_002BA138(c, (char *)c + 0x108, 0x600, 8); c->x48 = 0; c->xFC = 0; c->x100 = 0; c->x104 = 0; c->x70 = 0; c->x78 = 0; c->x80 = -1; c->x88 = 0; c->x90 = 0; c->xAC = 0; c->x94 = -1; c->x98 = -1; c->xB0 = 1; c->x9C = -1; c->x858 = q; func_002BA6E8(c); func_002B9F18(q); func_002B9F68(q); c->x1B8 = (char *)c + 0x1E8; c->x1BC = (char *)c + 0x250; c->x1C4 = (char *)c + 0x2B8; c->x1C8 = (char *)c + 0x320; c->x1CC = (char *)c + 0x388; c->x1D4 = (char *)c + 0x3F0; c->x1D8 = (char *)c + 0x458; c->x1DC = (char *)c + 0x4C0; c->x1E4 = (char *)c + 0x528; func_002BA118((char *)c + 0x108); c->x81C = 0x70003600; c->x850 = -1; c->x84C = 0; c->x854 = 0; }
 #endif

@@ -16,7 +16,7 @@ f32 func_0029ACC0(f32, f32); /* copysignf */
 #define tiny ((float)1.0e-30)
 
 /* newlib scalbnf (sf_scalbn.c) */
-f32 func_0029AD40(f32 x, s32 n)
+f32 scalbnf(f32 x, s32 n)
 {
 	s32  k,ix;
 	GET_FLOAT_WORD(ix,x);

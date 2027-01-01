@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 #include "version.h"
 typedef unsigned long u_long;
-void func_002A9390(volatile int *, volatile u_long *);
+void SetVSyncFlag(volatile int *, volatile u_long *);
 int func_002B1AE0(void);
 void func_002B1B28(void);
 #ifdef VERSION_2001
@@ -11,7 +11,7 @@ u_long func_002A9540(void)
     volatile u_long result;
     volatile unsigned int *I;
     done = 0;
-    func_002A9390(&done, &result);
+    SetVSyncFlag(&done, &result);
     I = (volatile unsigned int *)0x1000F000;
     *I = 4;
     while (!(*I & 4) && done == 0)
@@ -27,7 +27,7 @@ u_long func_002A9540(void)
     int s;
 
     done = 0;
-    func_002A9390(&done, &result);
+    SetVSyncFlag(&done, &result);
     s = func_002B1AE0();
     *(volatile unsigned int *)0x1000F000 = 4;
     __asm__ volatile("sync.l");

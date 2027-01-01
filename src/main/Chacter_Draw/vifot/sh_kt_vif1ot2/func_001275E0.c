@@ -24,8 +24,8 @@ struct ktVif1Ot2
 };
 void ktVif1Ot2Init();
 void ktVif1Ot2Reset();
-s32 func_00298670();
-s32 func_002A92A0();
+s32 memset();
+s32 FlushCache();
 
 void ktVif1Ot2Init(ktVif1Ot2 *ot, u32 n_bits_1, _sceDmaTag *top_1, u32 n_bits_2, _sceDmaTag *top_2) {
     _sceDmaTag *var_v1;
@@ -41,7 +41,7 @@ void ktVif1Ot2Init(ktVif1Ot2 *ot, u32 n_bits_1, _sceDmaTag *top_1, u32 n_bits_2,
     ot->length_2 = 1 << n_bits_2;
     ot->mask_1 = temp_a2 - 1;
     ot->mask_2 = ((1 << (n_bits_1 + n_bits_2)) - 1) - ot->mask_1;
-    func_00298670(ot->top_2, 0, ot->length_2 * 0x10);
+    memset(ot->top_2, 0, ot->length_2 * 0x10);
     var_a0 = 0;
     var_v1 = ot->top_2;
     while (var_a0 < ot->length_2) {
@@ -50,5 +50,5 @@ void ktVif1Ot2Init(ktVif1Ot2 *ot, u32 n_bits_1, _sceDmaTag *top_1, u32 n_bits_2,
         var_v1 += 1;
     }
     ktVif1Ot2Reset(ot);
-    func_002A92A0(0);
+    FlushCache(0);
 }

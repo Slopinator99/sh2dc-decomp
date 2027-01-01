@@ -47,10 +47,10 @@ void func_002968A0(struct _reent *); /* __sinit */
     if (!(fp)->_data->__sdidinit) \
       func_002968A0 ((fp)->_data); \
   } while (0)
-f64 func_0029BB48(struct _reent *, const char *, char **); /* _strtod_r */
+f64 _strtod_r(struct _reent *, const char *, char **); /* _strtod_r */
 
 /* newlib strtod */
-f64 func_0029CA48(const char *s00, char **se)
+f64 strtod(const char *s00, char **se)
 {
-  return func_0029BB48 (_REENT, s00, se);
+  return _strtod_r (_REENT, s00, se);
 }

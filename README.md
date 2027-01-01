@@ -47,7 +47,7 @@ Serial: `SLUS_202.28`
 ![Code in C: functions](docs/progress/us-c-functions-a075a5ae.svg)
 ![Code in C: bytes](docs/progress/us-c-code-08e8fd86.svg)
 ![Data in source: bytes](docs/progress/us-data-6c892a04.svg)
-![Original names: main](docs/progress/us-names-bf80302d.svg)
+![Original names: main](docs/progress/us-names-b29a228a.svg)
 
 | | Main executable | 60 overlays | Total |
 |---|---:|---:|---:|
@@ -60,7 +60,7 @@ Serial: `SLUS_202.28`
 | Data in source, bytes | 25.9% (335,958 / 1,294,984) | 100.0% (179,456 / 179,456) | 34.9% (515,414 / 1,474,440) |
 | Data extracted from your files, bytes | 74.0% (958,596 / 1,294,984) | 0.0% (0 / 179,456) | 65.0% (958,596 / 1,474,440) |
 | Variables without a start value, bytes | 99.5% (28,347,164 / 28,466,816), 2,117 variables | 3.0% (882 / 28,800), 222 variables | - |
-| Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
+| Functions with their original name | 65.9% (3,593 / 5,448) | not counted | - |
 
 </details>
 
@@ -74,7 +74,7 @@ Serial: `SLES_511.56`
 ![Code in C: functions](docs/progress/pal-c-functions-39b219d4.svg)
 ![Code in C: bytes](docs/progress/pal-c-code-c4ee457b.svg)
 ![Data in source: bytes](docs/progress/pal-data-af5477bb.svg)
-![Original names: main](docs/progress/pal-names-bf80302d.svg)
+![Original names: main](docs/progress/pal-names-b29a228a.svg)
 
 | | Main executable | 60 overlays | Total |
 |---|---:|---:|---:|
@@ -87,7 +87,7 @@ Serial: `SLES_511.56`
 | Data in source, bytes | 25.9% (335,958 / 1,295,048) | 100.0% (179,456 / 179,456) | 34.9% (515,414 / 1,474,504) |
 | Data extracted from your files, bytes | 74.0% (958,596 / 1,295,048) | 0.0% (0 / 179,456) | 65.0% (958,596 / 1,474,504) |
 | Variables without a start value, bytes | 99.5% (28,347,300 / 28,466,944), 2,117 variables | 3.0% (882 / 28,800), 222 variables | - |
-| Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
+| Functions with their original name | 65.9% (3,593 / 5,448) | not counted | - |
 
 </details>
 

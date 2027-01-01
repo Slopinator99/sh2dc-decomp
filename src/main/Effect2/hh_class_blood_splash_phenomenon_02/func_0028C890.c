@@ -5,7 +5,7 @@ typedef struct { f32 v[4]; } Vec4; typedef struct { f32 m[4][4]; } Mat4;
 typedef struct { s32 enable; s32 p4[3]; s32 step; f32 time, phai, phai_range, x20, theta_range, x28[3], v0, next[2]; u16 count[2]; } Glass;
 typedef struct { s8 p[0x10]; f32 pos[4], dir[4]; } Elem;
 typedef struct { s32 type, x04, x08, pad0C; f32 pos[4], dir[4], p30[2]; s32 kind, p3C; } Desc;
-void func_002497C0(Glass *, Elem *); u32 func_0029A248(void); f32 func_002A48A8(f32, f32); f32 func_002A4380(f32); u32 func_002C1CF0(f32); f64 func_002C1DF0(f32);
+void func_002497C0(Glass *, Elem *); u32 rand(void); f32 fmodf(f32, f32); f32 sinf(f32); u32 func_002C1CF0(f32); f64 func_002C1DF0(f32);
 void func_002BDE38(f32 *, f32 *); void func_002BDEB0(Mat4 *); void func_002BE0A0(Mat4 *, Mat4 *, f32); void func_002BDFF8(Mat4 *, Mat4 *, f32); void func_002BDB88(f32 *, Mat4 *, f32 *);
 void HH_Effect_Object_Impact_Post(Desc *); void func_001EA410(s8 *, f64);
 static inline f32 deg(f32 x) {
@@ -15,18 +15,18 @@ static inline f32 deg2(f32 x) {
     return x * 57.295776f;
 }
 static inline f32 rr(u32 n, f32 w) {
-    return 0.017453292f * (func_0029A248() % n) - 0.5f * w;
+    return 0.017453292f * (rand() % n) - 0.5f * w;
 }
 static inline f32 Wrap(f32 rad_omega) {
     f32 rad;
 
     if (!(rad_omega <= 0.0f)) {
-        rad = func_002A48A8(rad_omega, 6.2831855f);
+        rad = fmodf(rad_omega, 6.2831855f);
         if (!(rad <= 3.1415927f)) {
             rad -= 6.2831855f;
         }
     } else {
-        rad = func_002A48A8(rad_omega, -6.2831855f);
+        rad = fmodf(rad_omega, -6.2831855f);
         if (rad < -3.1415927f) {
             rad += 6.2831855f;
         }
@@ -54,16 +54,16 @@ void func_0028C890(Glass *o, f32 *src_location, f32 *src_direction, u32 Kind) {
     phai_range = deg(o->phai_range);
     theta_range = 57.295776f * (2.0f * o->theta_range);
     v0_range = o->v0;
-    v0_plus = func_0029A248() % (u32)v0_range;
-    ratio = o->v0 * func_002A4380(o->phai);
+    v0_plus = rand() % (u32)v0_range;
+    ratio = o->v0 * sinf(o->phai);
     theta = phai = 0.0f;
     dst_location = d.pos;
     dst_direction = d.dir;
     if (phai_range != 0.0f) {
-        phai = 0.017453292f * (func_0029A248() % phai_range) - 0.5f * o->phai_range;
+        phai = 0.017453292f * (rand() % phai_range) - 0.5f * o->phai_range;
     }
     if (theta_range != 0.0f) {
-        theta = 0.017453292f * (func_0029A248() % theta_range) - o->theta_range;
+        theta = 0.017453292f * (rand() % theta_range) - o->theta_range;
     }
     if (ratio < 0.0f) {
         ratio *= -1.0f;
@@ -85,13 +85,13 @@ void func_0028C890(Glass *o, f32 *src_location, f32 *src_direction, u32 Kind) {
         if (vx0_range < 0.0f) {
             vx0_range = -vx0_range;
         }
-        vx0_plus = func_0029A248() % (u32)vx0_range - 0.5f * vx0_range;
+        vx0_plus = rand() % (u32)vx0_range - 0.5f * vx0_range;
     }
     if (vz0_range != 0.0f) {
         if (dst_direction[2] < 0.0f) {
             vz0_range = -vz0_range;
         }
-        vz0_plus = func_0029A248() % (u32)vz0_range - 0.5f * vz0_range;
+        vz0_plus = rand() % (u32)vz0_range - 0.5f * vz0_range;
     }
     dst_direction[0] += vx0_plus;
     dst_direction[2] += vz0_plus;

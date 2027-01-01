@@ -10,7 +10,7 @@ typedef struct { u8 b[8][8]; u8 p[0xC50]; } Pad;
 extern u8 D_002D6DF0, D_002D6DE0, D_002D6EB0, D_002D6EB1, D_002D6EB2, D_002D6EB3, D_002D6E00, D_002D6E30, D_002D6EA0, D_002D6EA1, D_002D6EA2, D_002D6EA3, D_002D6EA5, D_002D6DF6, D_002D6DF5; extern s8 D_002D6EB6, D_002D6EB7; extern s32 D_002D6EB4, D_002D6E20, D_002D6E24, D_002D6E28, D_002D6E2C;
 extern f32 D_002D6AD0, D_002D6AD4, D_002D6AD8, D_002D6B20, D_002D6B28, D_002D6B2C, D_002D6B30, D_002D6B34, D_002D6B38, D_002D6C30, D_002D6C34, D_002D6C38, D_002D6C3C, D_002D6C40, D_002D6C44, D_002D6C48, D_002D6C50, D_002D6C54, D_002D6C58, D_002D6C60, D_002D6C64, D_002D6C68, D_002D6C98, D_002D6C9C, D_002D6CC0, D_002D6CC8, D_002D6CCC, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C;
 extern Lp D_002D6BD0[]; extern Sbb D_002D4930; extern Pad noise_clut[]; extern u8 D_00E8379F[];
-s32 func_0029AF08(char *, char *, ...); void func_001EB250(char *, s32, s32); Ded *Get_NowDrawEnvData(void); void sh2gde_Get_EyeDir(f32 *); void vwGetViewPosition(f32 *); s32 func_001D0710(void); s32 sh2gfw_Get_FilterCommand(void); Pfp *sh2gfw_Get_FilterCommandParams(void);
+s32 sprintf(char *, char *, ...); void func_001EB250(char *, s32, s32); Ded *Get_NowDrawEnvData(void); void sh2gde_Get_EyeDir(f32 *); void vwGetViewPosition(f32 *); s32 func_001D0710(void); s32 sh2gfw_Get_FilterCommand(void); Pfp *sh2gfw_Get_FilterCommandParams(void);
 #define E(X_, Y_) func_001EB250(buf, X_, Y_)
 
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
@@ -20,15 +20,15 @@ void kari_DBG_print_junbi(u64 *res) {
     iy = 0x38;
     padport = func_001D0710();
     if (!(D_002D6DF0 - 4)) return;
-    if (padport != 2 && padport != 3) { func_0029AF08(buf, "pad_x=%d lines=%d ", padport, *res); E(8, 0x28); return; }
+    if (padport != 2 && padport != 3) { sprintf(buf, "pad_x=%d lines=%d ", padport, *res); E(8, 0x28); return; }
     sh2gde_Get_EyeDir(svt);
-    func_0029AF08(buf, "padx=%d %d %f %f %f", padport, *res, svt[0], svt[1], svt[2]); E(8, 0x28);
-    func_0029AF08(buf, "X=%f Y=%f Z=%f", D_002D6AD0, D_002D6AD4, D_002D6AD8); E(8, 0x30);
+    sprintf(buf, "padx=%d %d %f %f %f", padport, *res, svt[0], svt[1], svt[2]); E(8, 0x28);
+    sprintf(buf, "X=%f Y=%f Z=%f", D_002D6AD0, D_002D6AD4, D_002D6AD8); E(8, 0x30);
     vwGetViewPosition(svt);
     k1 = D_002D6DE0;
     switch (k1) {
     case 1:
-        func_0029AF08(buf, "X=%f Y=%f Z=%f", D_002D6B20, D_002D6B2C, D_002D6B28); E(8, 0x38);
+        sprintf(buf, "X=%f Y=%f Z=%f", D_002D6B20, D_002D6B2C, D_002D6B28); E(8, 0x38);
         iy += 8;
         for (ih = 0; ih < 2; ih++) {
             for (iz = 0; iz < 2; iz++) {
@@ -38,7 +38,7 @@ void kari_DBG_print_junbi(u64 *res) {
                         ix[kx] = noise_clut[ih * 2 + iz].b[iyy][kx] >> 4;
                         if (kx + iyy * 8 == D_00E8379F[(ih * 2 + iz) * 0xC90]) ix[kx] = 0;
                     }
-                    func_0029AF08(buf, "%1s%1s%1s%1s%1s%1s%1s%1s", sbb.s[ix[0]], sbb.s[ix[1]], sbb.s[ix[2]], sbb.s[ix[3]], sbb.s[ix[4]], sbb.s[ix[5]], sbb.s[ix[6]], sbb.s[ix[7]]);
+                    sprintf(buf, "%1s%1s%1s%1s%1s%1s%1s%1s", sbb.s[ix[0]], sbb.s[ix[1]], sbb.s[ix[2]], sbb.s[ix[3]], sbb.s[ix[4]], sbb.s[ix[5]], sbb.s[ix[6]], sbb.s[ix[7]]);
                     E(iz * 0x50 + 8, ky + 0x50 - ih * 0xA0);
                 }
             }
@@ -47,21 +47,21 @@ void kari_DBG_print_junbi(u64 *res) {
         break;
     case 5: break;
     case 6:
-        func_0029AF08(buf, "%d %f %f %f", k1, D_002D6B38, D_002D6B30, D_002D6B34); E(8, 0x38);
+        sprintf(buf, "%d %f %f %f", k1, D_002D6B38, D_002D6B30, D_002D6B34); E(8, 0x38);
         iy += 8;
         break;
     }
     k1 = D_002D6DF0;
     switch (k1) {
-    case 0: func_0029AF08(buf, "%d %7.2f %7.2f %f %7.3f %7.3f", k1, D_002D6CC0, D_002D6CC8, D_002D6CCC, D_002D6C98, D_002D6C9C); E(8, iy); break;
-    case 1: func_0029AF08(buf, "%d %f %f %f %f", k1, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C); E(8, iy); break;
-    case 2: func_0029AF08(buf, "CPF m%d %02X %02X %02X %02X %2d %2d", D_002D6EB4, D_002D6EB0, D_002D6EB1, D_002D6EB2, D_002D6EB3, D_002D6EB6, D_002D6EB7); E(8, iy); break;
-    case 3: func_0029AF08(buf, "%d %f %f %d %d", k1, D_002D6C30, D_002D6C3C, D_002D6E00, D_002D6E30); E(8, iy); break;
-    case 5: func_0029AF08(buf, "NS %d %d %d %d %d", D_002D6EA0, D_002D6EA1, D_002D6EA2, D_002D6EA3, D_002D6EA5); E(8, iy); break;
+    case 0: sprintf(buf, "%d %7.2f %7.2f %f %7.3f %7.3f", k1, D_002D6CC0, D_002D6CC8, D_002D6CCC, D_002D6C98, D_002D6C9C); E(8, iy); break;
+    case 1: sprintf(buf, "%d %f %f %f %f", k1, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C); E(8, iy); break;
+    case 2: sprintf(buf, "CPF m%d %02X %02X %02X %02X %2d %2d", D_002D6EB4, D_002D6EB0, D_002D6EB1, D_002D6EB2, D_002D6EB3, D_002D6EB6, D_002D6EB7); E(8, iy); break;
+    case 3: sprintf(buf, "%d %f %f %d %d", k1, D_002D6C30, D_002D6C3C, D_002D6E00, D_002D6E30); E(8, iy); break;
+    case 5: sprintf(buf, "NS %d %d %d %d %d", D_002D6EA0, D_002D6EA1, D_002D6EA2, D_002D6EA3, D_002D6EA5); E(8, iy); break;
     case 6:
         k1 = D_002D6DF6; lp = (Lp *)((s32)D_002D6BD0 + k1 * 16);
-        func_0029AF08(buf, "P%d %f %f %f", k1, lp->f[0], lp->f[1], lp->f[2], lp->f[12]); E(8, iy);
-        func_0029AF08(buf, "C%d %f %f %f", k1, lp->f[12], lp->f[13], lp->f[14]); E(8, iy + 8);
+        sprintf(buf, "P%d %f %f %f", k1, lp->f[0], lp->f[1], lp->f[2], lp->f[12]); E(8, iy);
+        sprintf(buf, "C%d %f %f %f", k1, lp->f[12], lp->f[13], lp->f[14]); E(8, iy + 8);
         break;
     case 7:
         ded = Get_NowDrawEnvData();
@@ -90,53 +90,53 @@ void kari_DBG_print_junbi(u64 *res) {
         if (no < snum) {
             sld += (u8)no;
 #endif
-            func_0029AF08(buf, "SL%d %f %f %f", no, sld->f[0], sld->f[1], sld->f[2]); E(8, iy);
-            func_0029AF08(buf, "SL%d FallStart = %f %f ", D_002D6DF6, sld->f[6], 0.02f * sld->f[6]); E(8, iy + 8);
-            func_0029AF08(buf, "SL%d FallEnd = %f %f ", D_002D6DF6, sld->f[7], 0.02f * sld->f[7]); E(8, iy + 0x10);
-            func_0029AF08(buf, "SL%d SpreadEnd = (cos)%f ", D_002D6DF6, sld->f[4]); E(8, iy + 0x18);
-            func_0029AF08(buf, "Pos = %f %f %f", sld->f[8], sld->f[9], sld->f[10]); E(8, iy + 0x20);
-            func_0029AF08(buf, "Dir = %f %f %f", sld->f[12], sld->f[13], sld->f[14]); E(8, iy + 0x28);
+            sprintf(buf, "SL%d %f %f %f", no, sld->f[0], sld->f[1], sld->f[2]); E(8, iy);
+            sprintf(buf, "SL%d FallStart = %f %f ", D_002D6DF6, sld->f[6], 0.02f * sld->f[6]); E(8, iy + 8);
+            sprintf(buf, "SL%d FallEnd = %f %f ", D_002D6DF6, sld->f[7], 0.02f * sld->f[7]); E(8, iy + 0x10);
+            sprintf(buf, "SL%d SpreadEnd = (cos)%f ", D_002D6DF6, sld->f[4]); E(8, iy + 0x18);
+            sprintf(buf, "Pos = %f %f %f", sld->f[8], sld->f[9], sld->f[10]); E(8, iy + 0x20);
+            sprintf(buf, "Dir = %f %f %f", sld->f[12], sld->f[13], sld->f[14]); E(8, iy + 0x28);
 #ifndef VERSION_2001
         } else if (ded->x5 > 0) {
             sld += snum;
             sld = (Sld *)((Pld *)sld + (ded->x7 + ded->x6));
             sld += no - snum;
-            func_0029AF08(buf, "ESE_SL%d %f %f %f", no, sld->f[0], sld->f[1], sld->f[2]); E(8, iy);
-            func_0029AF08(buf, "ESE_SL%d FallStart = %f %f ", D_002D6DF6, sld->f[6], 0.02f * sld->f[6]); E(8, iy + 8);
-            func_0029AF08(buf, "ESE_SL%d FallEnd = %f %f ", D_002D6DF6, sld->f[7], 0.02f * sld->f[7]); E(8, iy + 0x10);
-            func_0029AF08(buf, "ESE_SL%d SpreadEnd = (cos)%f ", D_002D6DF6, sld->f[4]); E(8, iy + 0x18);
-            func_0029AF08(buf, "Pos = %f %f %f", sld->f[8], sld->f[9], sld->f[10]); E(8, iy + 0x20);
-            func_0029AF08(buf, "Dir = %f %f %f", sld->f[12], sld->f[13], sld->f[14]); E(8, iy + 0x28);
+            sprintf(buf, "ESE_SL%d %f %f %f", no, sld->f[0], sld->f[1], sld->f[2]); E(8, iy);
+            sprintf(buf, "ESE_SL%d FallStart = %f %f ", D_002D6DF6, sld->f[6], 0.02f * sld->f[6]); E(8, iy + 8);
+            sprintf(buf, "ESE_SL%d FallEnd = %f %f ", D_002D6DF6, sld->f[7], 0.02f * sld->f[7]); E(8, iy + 0x10);
+            sprintf(buf, "ESE_SL%d SpreadEnd = (cos)%f ", D_002D6DF6, sld->f[4]); E(8, iy + 0x18);
+            sprintf(buf, "Pos = %f %f %f", sld->f[8], sld->f[9], sld->f[10]); E(8, iy + 0x20);
+            sprintf(buf, "Dir = %f %f %f", sld->f[12], sld->f[13], sld->f[14]); E(8, iy + 0x28);
 #endif
         }
         break;
     case 8:
-        func_0029AF08(buf, "BC %f %f %f", D_002D6C60, D_002D6C64, D_002D6C68); E(8, iy + 2);
-        func_0029AF08(buf, "BA %f %f %f", D_002D6C50, D_002D6C54, D_002D6C58); E(8, iy + 0xC);
-        func_0029AF08(buf, "VA %f %f %f", D_002D6C40, D_002D6C44, D_002D6C48); E(8, iy + 0x16);
-        func_0029AF08(buf, "AM %f %f %f", D_002D6C30, D_002D6C34, D_002D6C38); E(8, iy + 0x20);
+        sprintf(buf, "BC %f %f %f", D_002D6C60, D_002D6C64, D_002D6C68); E(8, iy + 2);
+        sprintf(buf, "BA %f %f %f", D_002D6C50, D_002D6C54, D_002D6C58); E(8, iy + 0xC);
+        sprintf(buf, "VA %f %f %f", D_002D6C40, D_002D6C44, D_002D6C48); E(8, iy + 0x16);
+        sprintf(buf, "AM %f %f %f", D_002D6C30, D_002D6C34, D_002D6C38); E(8, iy + 0x20);
         break;
-    case 9: func_0029AF08(buf, "FOG %d %d %d %d", D_002D6E20, D_002D6E24, D_002D6E28, D_002D6E2C); E(8, iy); break;
+    case 9: sprintf(buf, "FOG %d %d %d %d", D_002D6E20, D_002D6E24, D_002D6E28, D_002D6E2C); E(8, iy); break;
     case 10:
-        func_0029AF08(buf, "Filter %d", sh2gfw_Get_FilterCommand()); E(8, iy);
+        sprintf(buf, "Filter %d", sh2gfw_Get_FilterCommand()); E(8, iy);
         pfp = sh2gfw_Get_FilterCommandParams();
         switch (sh2gfw_Get_FilterCommand()) {
-        case 5: func_0029AF08(buf, "SF I=%d A=%d C=%d Shift=%d", pfp->x10, pfp->x12, pfp->x11, pfp->x14); E(0x58, iy); break;
+        case 5: sprintf(buf, "SF I=%d A=%d C=%d Shift=%d", pfp->x10, pfp->x12, pfp->x11, pfp->x14); E(0x58, iy); break;
         case 8: case 9: case 10:
-            func_0029AF08(buf, "DF Z = %d  KeyA=%d  TAA=%d", pfp->x20, pfp->x24, pfp->x15); E(0x58, iy);
-            func_0029AF08(buf, "S1IT=%d S1A=%d S1sh=%d S1ba=%d", pfp->x26, pfp->x27, pfp->x28, pfp->x29); E(0x58, iy + 0xA);
-            func_0029AF08(buf, "S2IT=%d S2A=%d S2sh=%d S2ba=%d", pfp->x2A, pfp->x2B, pfp->x2C, pfp->x2D); E(0x58, iy + 0x14);
+            sprintf(buf, "DF Z = %d  KeyA=%d  TAA=%d", pfp->x20, pfp->x24, pfp->x15); E(0x58, iy);
+            sprintf(buf, "S1IT=%d S1A=%d S1sh=%d S1ba=%d", pfp->x26, pfp->x27, pfp->x28, pfp->x29); E(0x58, iy + 0xA);
+            sprintf(buf, "S2IT=%d S2A=%d S2sh=%d S2ba=%d", pfp->x2A, pfp->x2B, pfp->x2C, pfp->x2D); E(0x58, iy + 0x14);
             break;
         case 6: case 7:
-            func_0029AF08(buf, "SGD I=%d A=%d C=%d", pfp->x10, pfp->x12, pfp->x11); E(0x58, iy);
-            func_0029AF08(buf, "SGD Ix=%d Iy=%d Shift=%d", pfp->x0, pfp->x0, pfp->x14); E(0x58, iy + 8);
+            sprintf(buf, "SGD I=%d A=%d C=%d", pfp->x10, pfp->x12, pfp->x11); E(0x58, iy);
+            sprintf(buf, "SGD Ix=%d Iy=%d Shift=%d", pfp->x0, pfp->x0, pfp->x14); E(0x58, iy + 8);
             break;
         case 0: case 1:
-            func_0029AF08(buf, "%d %d", pfp->x0 - 4, pfp->x2 - 4); E(0x58, iy);
-            func_0029AF08(buf, "%d %d %d %d", pfp->x1A, pfp->x1C, pfp->x16, pfp->x18); E(0x58, iy + 8);
+            sprintf(buf, "%d %d", pfp->x0 - 4, pfp->x2 - 4); E(0x58, iy);
+            sprintf(buf, "%d %d %d %d", pfp->x1A, pfp->x1C, pfp->x16, pfp->x18); E(0x58, iy + 8);
             break;
-        case 2: func_0029AF08(buf, "%d %d BR=%d", pfp->x0 - 4, pfp->x2 - 4, pfp->xB); E(0x58, iy); break;
-        case 3: case 4: default: func_0029AF08(buf, "%d %d BR=%d LA=%d GA=%d T=%d", pfp->x0 - 4, pfp->x2 - 4, pfp->xB, pfp->xC + 0x7F, pfp->xD + 0xE0, pfp->x4); E(0x58, iy); break;
+        case 2: sprintf(buf, "%d %d BR=%d", pfp->x0 - 4, pfp->x2 - 4, pfp->xB); E(0x58, iy); break;
+        case 3: case 4: default: sprintf(buf, "%d %d BR=%d LA=%d GA=%d T=%d", pfp->x0 - 4, pfp->x2 - 4, pfp->xB, pfp->xC + 0x7F, pfp->xD + 0xE0, pfp->x4); E(0x58, iy); break;
         }
         break;
     case 11:
@@ -145,10 +145,10 @@ void kari_DBG_print_junbi(u64 *res) {
         pld = (Pld *)(ded + 1);
         if (V2001S(ded->x8 >= 0, ded->x8 >= 0, ded->x8 > 0)) pld = (Pld *)((Sld *)pld + V2001S((ded->x8 + 1), (ded->x8 + 1), ded->x8));
         no = D_002D6DF5; pld += no;
-        func_0029AF08(buf, "PL%d %f %f %f", (u8)no, pld->f[0], pld->f[1], pld->f[2]); E(8, iy);
-        func_0029AF08(buf, "PL%d FallStart = %f %f ", D_002D6DF5, pld->f[4], 0.02f * pld->f[4]); E(8, iy + 8);
-        func_0029AF08(buf, "PL%d FallEnd = %f %f ", D_002D6DF5, pld->f[5], 0.02f * pld->f[5]); E(8, iy + 0x10);
-        func_0029AF08(buf, "Pos = %f %f %f", pld->f[8], pld->f[9], pld->f[10]); E(8, iy + 0x18);
+        sprintf(buf, "PL%d %f %f %f", (u8)no, pld->f[0], pld->f[1], pld->f[2]); E(8, iy);
+        sprintf(buf, "PL%d FallStart = %f %f ", D_002D6DF5, pld->f[4], 0.02f * pld->f[4]); E(8, iy + 8);
+        sprintf(buf, "PL%d FallEnd = %f %f ", D_002D6DF5, pld->f[5], 0.02f * pld->f[5]); E(8, iy + 0x10);
+        sprintf(buf, "Pos = %f %f %f", pld->f[8], pld->f[9], pld->f[10]); E(8, iy + 0x18);
         break;
     }
     

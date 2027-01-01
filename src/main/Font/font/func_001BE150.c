@@ -4,7 +4,7 @@ typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned lo
 typedef float f32; typedef double f64;
 typedef struct { s16 w, h; } FontSize; typedef struct { s16 top, count; } FontList;
 extern int D_01169048, oddeven; extern FontList MFontData; extern u16 D_01169088[400]; extern s16 D_011693A8[400], D_011696C8[400]; extern u8 D_01148FC0[];
-extern FontSize D_002E45A0[2]; extern u8 *D_002E45A8[2]; void *func_00298670(void *, int, u32); void fontGetData(void);
+extern FontSize D_002E45A0[2]; extern u8 *D_002E45A8[2]; void *memset(void *, int, u32); void fontGetData(void);
 int fontLoad(u16 code) { u16 c2; u16 *adr_p; u16 adr; u32 n; s32 y; u16 *f_code; s16 *f_upper; s16 *f_lower; u8 *fontdata; u8 *b; s32 fw; s32 fh; s32 num; s32 nbak; f_code = D_01169088; f_upper = D_011693A8; f_lower = D_011696C8; c2 = code + (D_01169048 << 13); nbak = 0; num = MFontData.top;
  while (num != -1) { if (f_code[num] == c2) { if (num == MFontData.top) return num;
    if (f_upper[num] != -1) f_lower[f_upper[num]] = f_lower[num];
@@ -16,7 +16,7 @@ int fontLoad(u16 code) { u16 c2; u16 *adr_p; u16 adr; u32 n; s32 y; u16 *f_code;
  fontdata = D_002E45A8[D_01169048]; n = 0; adr_p = (u16 *)fontdata; while ((adr = *adr_p++) != 0) { if (adr <= code) n++; }
  adr = ((u16 *)(fontdata + 0xF0))[code]; b = D_01148FC0 + (num % 25 * 20 + num / 25 * 15 * 1024) / 2 + 0x80;
  if (code < 0xE0) fw = fontdata[code + 0x10]; else fw = D_002E45A0[D_01169048].w; fh = D_002E45A0[D_01169048].h;
- for (y = 0; y < 30; y++) func_00298670(b + y * 256, 0, 10);
+ for (y = 0; y < 30; y++) memset(b + y * 256, 0, 10);
  if (adr == 0 || fw == 0) return num;
  { u8 *src = fontdata + adr * 4 + (n << 18);  asm {
   .set noreorder

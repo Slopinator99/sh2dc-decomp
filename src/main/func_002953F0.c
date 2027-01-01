@@ -4,33 +4,33 @@
 /* newlib dtoa.c (David M. Gay), IEEE_8087, Pack_32, no Sudden_Underflow */
 typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
 struct _reent { u8 pad0[0x40]; struct _Bigint *_result; s32 _result_k; };
-_Bigint *func_00298740(struct _reent *ptr, s32 k);                       /* _Balloc */
+_Bigint *_Balloc(struct _reent *ptr, s32 k);                       /* _Balloc */
 void func_002987E8(struct _reent *ptr, _Bigint *v);                      /* _Bfree */
-_Bigint *func_00298818(struct _reent *, _Bigint *, s32, s32);            /* __multadd */
-s32 func_00298A78(u32);                                                  /* __hi0bits */
-_Bigint *func_00298BC0(struct _reent *, s32);                            /* __i2b */
-_Bigint *func_00298BF8(struct _reent *, _Bigint *, _Bigint *);           /* __multiply */
-_Bigint *func_00298E28(struct _reent *, _Bigint *, s32);                 /* __pow5mult */
-_Bigint *func_00298F28(struct _reent *, _Bigint *, s32);                 /* __lshift */
-s32 func_002990A0(_Bigint *a, _Bigint *b);                               /* __mcmp */
-_Bigint *func_00299108(struct _reent *, _Bigint *, _Bigint *);           /* __mdiff */
-_Bigint *func_002994B0(struct _reent *, f64, s32 *, s32 *);              /* __d2b */
-s32 func_002951D8(_Bigint *, _Bigint *);                                 /* quorem */
+_Bigint *__multadd(struct _reent *, _Bigint *, s32, s32);            /* __multadd */
+s32 __hi0bits(u32);                                                  /* __hi0bits */
+_Bigint *__i2b(struct _reent *, s32);                            /* __i2b */
+_Bigint *__multiply(struct _reent *, _Bigint *, _Bigint *);           /* __multiply */
+_Bigint *__pow5mult(struct _reent *, _Bigint *, s32);                 /* __pow5mult */
+_Bigint *__lshift(struct _reent *, _Bigint *, s32);                 /* __lshift */
+s32 __mcmp(_Bigint *a, _Bigint *b);                               /* __mcmp */
+_Bigint *__mdiff(struct _reent *, _Bigint *, _Bigint *);           /* __mdiff */
+_Bigint *__d2b(struct _reent *, f64, s32 *, s32 *);              /* __d2b */
+s32 quorem(_Bigint *, _Bigint *);                                 /* quorem */
 void *func_002984B8(void *, const void *, u32);                          /* memcpy */
 extern const f64 D_003CA1E8[]; /* __mprec_tens */
 extern const f64 D_003CA2B0[]; /* __mprec_bigtens */
-#define Balloc func_00298740
+#define Balloc _Balloc
 #define Bfree func_002987E8
-#define multadd func_00298818
-#define hi0bits func_00298A78
-#define i2b func_00298BC0
-#define mult func_00298BF8
-#define pow5mult func_00298E28
-#define lshift func_00298F28
-#define cmp func_002990A0
-#define diff func_00299108
-#define d2b func_002994B0
-#define quorem func_002951D8
+#define multadd __multadd
+#define hi0bits __hi0bits
+#define i2b __i2b
+#define mult __multiply
+#define pow5mult __pow5mult
+#define lshift __lshift
+#define cmp __mcmp
+#define diff __mdiff
+#define d2b __d2b
+#define quorem quorem
 #define tens D_003CA1E8
 #define bigtens D_003CA2B0
 #define Bcopy(x,y) func_002984B8((char *)&x->_sign, (char *)&y->_sign, y->_wds*sizeof(s32) + 2*sizeof(s32))
@@ -62,7 +62,7 @@ union double_union { f64 d; u32 i[2]; };
 #define Int_max 14
 #define n_bigtens 5
 
-char *func_002953F0(struct _reent *ptr, f64 _d, s32 mode, s32 ndigits, s32 *decpt, s32 *sign, char **rve)
+char *_dtoa_r(struct _reent *ptr, f64 _d, s32 mode, s32 ndigits, s32 *decpt, s32 *sign, char **rve)
 {
   int bbits, b2, b5, be, dig, i, ieps, ilim, ilim0, ilim1, j, j1, k, k0,
     k_check, leftright, m2, m5, s2, s5, spec_case, try_quick;

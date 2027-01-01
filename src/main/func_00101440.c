@@ -1,6 +1,6 @@
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 void func_00101410(void);
-void func_002A4278(void);
+void fabsf(void);
 asm void func_00101440(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x20($sp)
@@ -19,22 +19,22 @@ asm void func_00101440(void) {
     lwc1 $f0, 0x58($sp)
     swc1 $f0, 0x8($s0)
     lwc1 $f12, 0x54($sp)
-    jal func_002A4278
+    jal fabsf
     nop
     mov.s $f20, $f0
     lwc1 $f12, 0x50($sp)
-    jal func_002A4278
+    jal fabsf
     nop
     c.le.s $f20, $f0
     nop
     .word 0x4501004E /* bc1t .L001015E0 */
     nop
     lwc1 $f12, 0x50($sp)
-    jal func_002A4278
+    jal fabsf
     nop
     mov.s $f20, $f0
     lwc1 $f12, 0x58($sp)
-    jal func_002A4278
+    jal fabsf
     nop
     c.le.s $f20, $f0
     nop
@@ -107,11 +107,11 @@ asm void func_00101440(void) {
     .word 0x1000004C /* b .L0010170C */
     nop
     lwc1 $f12, 0x54($sp)
-    jal func_002A4278
+    jal fabsf
     nop
     mov.s $f20, $f0
     lwc1 $f12, 0x58($sp)
-    jal func_002A4278
+    jal fabsf
     nop
     c.le.s $f20, $f0
     nop

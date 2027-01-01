@@ -3,7 +3,7 @@
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.
    Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is
    preserved. */
-asm void func_0029B698(void) {
+asm void strlen(void) {
     .set noreorder
     andi v0, a0, 0x7
     bnez v0, L0029B7AC

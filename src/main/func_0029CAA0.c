@@ -18,7 +18,7 @@ struct _reent { s32 _errno; };
 #define ULONG_MAX 0xffffffffffffffffUL
 
 /* newlib _strtol_r (strtol.c) */
-long func_0029CAA0(struct _reent *rptr, const char *nptr, char **endptr, s32 base)
+long _strtol_r(struct _reent *rptr, const char *nptr, char **endptr, s32 base)
 {
 	register const char *s = nptr;
 	register unsigned long acc;

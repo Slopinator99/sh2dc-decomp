@@ -1,5 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
-/* 2001 releases only. newlib vfiprintf: a second copy of func_0029D2E0 */
+/* 2001 releases only. newlib vfiprintf: a second copy of vfprintf */
 #include "types.h"
 
 /* newlib vfprintf */

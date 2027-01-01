@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G8 */
 
-void func_002A8DD0();
+void _iDisableIntc();
 void func_002A9CB0(void) {
-    func_002A8DD0();
+    _iDisableIntc();
     __asm__ volatile ("sync");
 }

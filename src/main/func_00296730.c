@@ -52,23 +52,23 @@ void func_002968A0(struct _reent *); /* __sinit */
 #define ENOMEM 12
 struct _glue { struct _glue *_next; s32 _niobs; FILE *_iobs; };
 struct _reent_g { s32 _errno; u8 pad4[0x1D8 - 4]; struct _glue __sglue; };
-void *func_00297B88(struct _reent *, u32);    /* _malloc_r */
-void *func_00298670(void *, s32, u32);        /* memset */
-struct _glue *func_00296730(struct _reent *, s32); /* __sfmoreglue */
+void *_malloc_r(struct _reent *, u32);    /* _malloc_r */
+void *memset(void *, s32, u32);        /* memset */
+struct _glue *__sfmoreglue(struct _reent *, s32); /* __sfmoreglue */
 
 /* newlib __sfmoreglue (findfp.c) */
-struct _glue *func_00296730(struct _reent *d, register s32 n)
+struct _glue *__sfmoreglue(struct _reent *d, register s32 n)
 {
   struct _glue *g;
   FILE *p;
 
-  g = (struct _glue *) func_00297B88 (d, sizeof (*g) + n * sizeof (FILE));
+  g = (struct _glue *) _malloc_r (d, sizeof (*g) + n * sizeof (FILE));
   if (g == NULL)
     return NULL;
   p = (FILE *) (g + 1);
   g->_next = NULL;
   g->_niobs = n;
   g->_iobs = p;
-  func_00298670 (p, 0, n * sizeof (FILE));
+  memset (p, 0, n * sizeof (FILE));
   return g;
 }

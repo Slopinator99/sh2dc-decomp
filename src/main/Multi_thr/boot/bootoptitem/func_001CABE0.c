@@ -1,7 +1,7 @@
 /* getopt_int (src/Multi_thr/boot/bootoptitem.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_0029AF80();
+s32 sscanf();
 
 s32 getopt_int(s8 *arg0, s32 arg1) {
     s32 sp3C;
@@ -17,7 +17,7 @@ s32 getopt_int(s8 *arg0, s32 arg1) {
     } else {
         var_a0 += 1;
     }
-    func_0029AF80(var_a0, "%i", &sp3C);
+    sscanf(var_a0, "%i", &sp3C);
     switch (var_s0) {
     case 0x3D:
     default:

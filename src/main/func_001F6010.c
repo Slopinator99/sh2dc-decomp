@@ -9,7 +9,7 @@ typedef struct { s32 k[24]; } S60; typedef struct { u8 a; s16 b, c; } Sv; typede
 #endif
  u8 xB0, xB1; s16 xB2, xB4, xB6, xB8; u8 xBA, xBB; u8 q[0x10]; u8 xCC, xCD, xCE, xCF; S60 xD0; } Opt; extern Opt D_011C17A0;
 extern S60 D_01180070; extern u8 D_01236268; extern s8 D_011C1770[], D_011C1788, D_011C1790, D_011C1798; extern u16 D_011C1E80[];
-s32 func_001D1100(s32, u64); s32 func_001D1160(s32, u64); s32 SeCall(s32, f32, s32); void fade_in(void); void func_001D1380(void); void func_00237E80(void); s32 fade_out(s32); s32 ScreenEffectFadeCheck(void); s32 func_0029AF08(char *, char *, ...); u16 *dicSetStr(char *); void fontSetMes(s32, u16 *); void KeyConfigPitureStart(void); void func_001FF1C0(s32, s32, s32); void fontSetColorDirect(s32, s32, s32, s32); void fontPrintStrNum(u16 *, u16, s32, s32); void fontAllCenter2On(void); void fontAllCenter2Off(void); void func_001F5DF0(s32, u16 *, s32, s32, s32); void func_001F5F00(s32, u16 *, s32, s32, s32); void print_config(s32, s32 *, s32); void func_001F5930(void); void func_001F5880(void); void func_001F59E0(void); void func_001F5A90(void); void func_001F5B30(void); void func_001F5BE0(void); s32 key_check(void); void func_001F5C20(s32 *, s32 *, s32); void func_001F5C70(s32, s32 *);
+s32 func_001D1100(s32, u64); s32 func_001D1160(s32, u64); s32 SeCall(s32, f32, s32); void fade_in(void); void func_001D1380(void); void func_00237E80(void); s32 fade_out(s32); s32 ScreenEffectFadeCheck(void); s32 sprintf(char *, char *, ...); u16 *dicSetStr(char *); void fontSetMes(s32, u16 *); void KeyConfigPitureStart(void); void func_001FF1C0(s32, s32, s32); void fontSetColorDirect(s32, s32, s32, s32); void fontPrintStrNum(u16 *, u16, s32, s32); void fontAllCenter2On(void); void fontAllCenter2Off(void); void func_001F5DF0(s32, u16 *, s32, s32, s32); void func_001F5F00(s32, u16 *, s32, s32, s32); void print_config(s32, s32 *, s32); void func_001F5930(void); void func_001F5880(void); void func_001F59E0(void); void func_001F5A90(void); void func_001F5B30(void); void func_001F5BE0(void); s32 key_check(void); void func_001F5C20(s32 *, s32 *, s32); void func_001F5C70(s32, s32 *);
 #define G D_011C17A0
 #define TRIG(m) func_001D1100(0, m)
 #define T10 TRIG(0x10000000000000LL)
@@ -22,7 +22,7 @@ s32 func_001D1100(s32, u64); s32 func_001D1160(s32, u64); s32 SeCall(s32, f32, s
 #define K(a) D_01180070.k[(a) / 4]
 #define COL(a, b) fontSetColorDirect(a, a, b, 0xFF);
 #define PR(n, x, y) fontPrintStrNum(D_011C1E80, n, x, y);
-#define MES(s) func_0029AF08(buf, s); fontSetMes(0, dicSetStr(buf));
+#define MES(s) sprintf(buf, s); fontSetMes(0, dicSetStr(buf));
 /* USA and Japan 2001: two of the options are in the left column, so the right one has 14 rows */
 #define US(a, b) V2001S(a, a, b)
 #define ROW(n, id, a) if (K(a) == O(a)) func_001F5DF0(n, D_011C1E80, id, US(0x154, 0x168), US(0x32 + 25 * n, 0x3E + 27 * n)); else func_001F5F00(n, D_011C1E80, id, US(0x154, 0x168), US(0x32 + 25 * n, 0x3E + 27 * n));

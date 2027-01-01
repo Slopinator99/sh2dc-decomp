@@ -16,4 +16,4 @@ typedef struct { s32 x0, x4, x8, xC, x10; } Dm;
 #define MPEG_CTX C
 #define MPEG_HANDLE struct Q *
 #include "mpeg_2001.h"
-s32 func_002B79D8(MPEG_P_ Dm *p) { MPEG_LOCAL char s[0x100]; s32 r; if (c->xE0) r = c->xDC >= p->x4 && c->xE0 >= p->x8; else r = c->xE4 >= p->xC * p->x10; if (!r) { func_0029AF08(s, "Too small buffer size for %dx%d picture\n", p->x4, p->x8); func_002BA850(MPEG_A_ s); } return r; }
+s32 func_002B79D8(MPEG_P_ Dm *p) { MPEG_LOCAL char s[0x100]; s32 r; if (c->xE0) r = c->xDC >= p->x4 && c->xE0 >= p->x8; else r = c->xE4 >= p->xC * p->x10; if (!r) { sprintf(s, "Too small buffer size for %dx%d picture\n", p->x4, p->x8); func_002BA850(MPEG_A_ s); } return r; }

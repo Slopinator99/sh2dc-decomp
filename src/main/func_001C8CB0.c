@@ -4,14 +4,14 @@ s32 fsSync();
 s32 shSyncVEnd();
 s32 func_001E9DF0();
 s32 func_001EA040();
-s32 func_002A9060();
+s32 WaitSema();
 extern s32 D_00366408;
 
 void func_001C8CB0(s32 arg0) {
     s32 var_s0;
 
     if (arg0 != -1) {
-        func_001E9DF0(func_002A9060());
+        func_001E9DF0(WaitSema());
     }
     func_001EA040(D_00366408);
     var_s0 = 0;

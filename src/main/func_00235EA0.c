@@ -94,7 +94,7 @@ void func_00235EA0(A1 *a, s32 b)
 typedef struct { u16 a[5]; } S5;
 extern S5 MARKS;
 extern char TIME_FORMAT[];
-void func_0029AF08();
+void sprintf();
 u16 *dicSetStr(char *);
 static inline s32 to_int(f32 f) { return (s32)f; }
 void func_00235EA0(A1 *a, s32 b)
@@ -110,7 +110,7 @@ void func_00235EA0(A1 *a, s32 b)
     case 0: {
         s32 q = to_int(a->x8) / 60;
         if (q > 599999u) q = 599999u;
-        func_0029AF08(texta, TIME_FORMAT, (u32)q / 60, (u32)q % 60);
+        sprintf(texta, TIME_FORMAT, (u32)q / 60, (u32)q % 60);
         fontPrintStr(dicSetStr(texta), 0x13C, (s16)b + 4);
     } break;
     case 1: {
@@ -118,7 +118,7 @@ void func_00235EA0(A1 *a, s32 b)
         if (a->x2 == 0x50)
             q = to_int((a->xC - a->x8)) / 60;
         if (q > 599999u) q = 599999u;
-        func_0029AF08(textb, TIME_FORMAT, (u32)q / 60, (u32)q % 60);
+        sprintf(textb, TIME_FORMAT, (u32)q / 60, (u32)q % 60);
         fontSetColorDirect(0x60, 0x60, 0x20, 0x80);
         fontPrintStr(dicSetStr(textb), 0x13C, (s16)b + 4);
     } break;

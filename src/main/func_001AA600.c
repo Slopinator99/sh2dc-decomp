@@ -67,7 +67,7 @@ void func_00270D40(Env *, MapMan *);
 void func_00271550(Env *, CharMan *, s32, s32);
 void func_00271BE0(Env *, MapMan *, s32);
 void func_00271EC0(Env *, CharMan *, s32);
-f32 func_002A4EF0(f32);
+f32 sqrtf(f32);
 void func_002BE4A0(f32 (*)[4], f32 *, f32, f32, f32, s32);
 void get_map_id(s32 *, s32 *);
 f32 get_spot_camera_angle(f32 *, f32 *, f32 *, f32 *);
@@ -216,7 +216,7 @@ void func_001AA600(void *view, s32 stage, s32 area) {
                         target[3] = 1.0f;
                         vuSub(diff, target, D_011367FC[i]->pos);
                         d = vuInnerProduct(diff, diff);
-                        d = 0.3f * func_002A4EF0(d);
+                        d = 0.3f * sqrtf(d);
 #ifndef VERSION_2001
                         if ((stage != 9 || area != 0x1E) && stage != 0x10) {
 #else

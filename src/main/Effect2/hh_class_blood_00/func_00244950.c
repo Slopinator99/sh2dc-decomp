@@ -10,25 +10,25 @@ typedef struct {
     float time;          /* 0x18 */
     float rot;           /* 0x1C */
 } HH_Object;
-unsigned int func_0029A248(void);   /* rand */
-float func_002A48A8(float a, float b);  /* fmodf */
+unsigned int rand(void);   /* rand */
+float fmodf(float a, float b);  /* fmodf */
 
 int func_00244950(HH_Object *o) {
     float rad_omega;
     float rad;
 
-    o->x12 = func_0029A248() % 5;
-    o->x13 = func_0029A248() % 5;
+    o->x12 = rand() % 5;
+    o->x13 = rand() % 5;
     o->time = 0.0f;
     o->x15 = 0;
-    rad_omega = 0.017453292f * ((int)func_0029A248() % 360);
+    rad_omega = 0.017453292f * ((int)rand() % 360);
     if (!(rad_omega <= 0.0f)) {
-        rad = func_002A48A8(rad_omega, 6.2831855f);
+        rad = fmodf(rad_omega, 6.2831855f);
         if (!(rad <= 3.1415927f)) {
             rad -= 6.2831855f;
         }
     } else {
-        rad = func_002A48A8(rad_omega, -6.2831855f);
+        rad = fmodf(rad_omega, -6.2831855f);
         if (rad < -3.1415927f) {
             rad += 6.2831855f;
         }

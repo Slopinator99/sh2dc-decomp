@@ -1,5 +1,5 @@
-void func_002A8FA0(void);
-void func_002A9050(void);
+void _iSuspendThread(void);
+void iSignalSema(void);
 asm void func_002AA118(void) {
     addiu $sp, $sp, -0x20
     sd $ra, 0x10($sp)
@@ -9,7 +9,7 @@ asm void func_002AA118(void) {
     daddu $s0, $v0, $zero
     .word 0x12040005 /* beq $s0, $a0, .L002AA148 */
     sltiu $v0, $s0, 0x100
-    jal func_002A8FA0
+    jal _iSuspendThread
     nop
     .word 0x10000018 /* b .L002AA1A4 */
     ld $ra, 0x10($sp)
@@ -32,7 +32,7 @@ asm void func_002AA118(void) {
     sw $v0, 0x4($v1)
     sb $a3, 0x8($a1)
     daddu $v1, $a1, $zero
-    jal func_002A9050
+    jal iSignalSema
     sb $s0, 0x9($v1)
     daddu $v0, $s0, $zero
     ld $ra, 0x10($sp)

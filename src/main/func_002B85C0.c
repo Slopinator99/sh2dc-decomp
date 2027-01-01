@@ -19,7 +19,7 @@ typedef struct { volatile s32 x0; s32 x4, x8; u32 xC; s32 x10; } Cp; typedef str
 #include "mpeg_2001.h"
 #ifdef VERSION_2001
 /* 2001 */
-s32 func_002A8D30(s32, s32 (*)(s32), s32);
+s32 AddDmacHandler(s32, s32 (*)(s32), s32);
 void func_002B85C0(u32 a, s32 n)
 {
     Cb b;
@@ -32,7 +32,7 @@ void func_002B85C0(u32 a, s32 n)
     mpeg_dma_err = 0;
     mpeg_in_no = 0;
     while (VS(0x10002010) < 0) ;
-    h = func_002A8D30(3, func_002B8448, 0);
+    h = AddDmacHandler(3, func_002B8448, 0);
     V(0x1000E010) = 8;
     func_002A9C28(3);
     V(0x1000B010) = a & 0xFFFFFFF;
@@ -45,8 +45,8 @@ void func_002B85C0(u32 a, s32 n)
     if (mpeg_dma_err) func_002BA850("CSC handler error\n");
     while (VS(0x10002010) < 0) ;
     func_002A9BC0(3);
-    func_002A8D50(3, h);
+    RemoveDmacHandler(3, h);
 }
 #else
-void func_002B85C0(MPEG_P_ u32 a, s32 n) { Cb b; Cp p; s32 h, e; volatile u32 *r0, *r1, *r2; u32 w0, w1, w2; p.x10 = n / 0x3FF + 1; p.xC = (a + 0xFFC00) & 0xFFFFFFF; p.x8 = n; p.x4 = 0; p.x0 = 0; while (VS(0x10002010) < 0) ; h = func_002A8D40(3, func_002B8448, 0, &p); V(0x1000E010) = 8; func_002A9C28(3); V2001(func_002B1AE0();, ) r0 = (volatile u32 *)0x1000B010; w0 = a & 0xFFFFFFF; *r0 = w0; r1 = (volatile u32 *)0x1000B020; r2 = (volatile u32 *)0x1000B000; w1 = 0xFFC0; *r1 = w1; w2 = 0x100; *r2 = w2; V2001(func_002B1B28();, ) V(0x10002000) = 0x700003FF; b.x0 = 4; func_002B9FE8(MPEG_H, &b); while (p.x0 < p.x10) ; if (p.x4) func_002BA850(MPEG_A_ "CSC handler error\n"); while (VS(0x10002010) < 0) ; func_002A9BC0(3); func_002A8D50(3, h); }
+void func_002B85C0(MPEG_P_ u32 a, s32 n) { Cb b; Cp p; s32 h, e; volatile u32 *r0, *r1, *r2; u32 w0, w1, w2; p.x10 = n / 0x3FF + 1; p.xC = (a + 0xFFC00) & 0xFFFFFFF; p.x8 = n; p.x4 = 0; p.x0 = 0; while (VS(0x10002010) < 0) ; h = func_002A8D40(3, func_002B8448, 0, &p); V(0x1000E010) = 8; func_002A9C28(3); V2001(func_002B1AE0();, ) r0 = (volatile u32 *)0x1000B010; w0 = a & 0xFFFFFFF; *r0 = w0; r1 = (volatile u32 *)0x1000B020; r2 = (volatile u32 *)0x1000B000; w1 = 0xFFC0; *r1 = w1; w2 = 0x100; *r2 = w2; V2001(func_002B1B28();, ) V(0x10002000) = 0x700003FF; b.x0 = 4; func_002B9FE8(MPEG_H, &b); while (p.x0 < p.x10) ; if (p.x4) func_002BA850(MPEG_A_ "CSC handler error\n"); while (VS(0x10002010) < 0) ; func_002A9BC0(3); RemoveDmacHandler(3, h); }
 #endif

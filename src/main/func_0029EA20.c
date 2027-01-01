@@ -5,7 +5,7 @@
 #define to_char(n) ((n) + '0')
 
 /* newlib vfprintf.c exponent */
-s32 func_0029EA20(char *p0, s32 exp, s32 fmtch)
+s32 exponent(char *p0, s32 exp, s32 fmtch)
 {
   register char *p, *t;
   char expbuf[MAXEXP];

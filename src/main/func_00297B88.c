@@ -32,11 +32,11 @@ typedef struct malloc_chunk* mbinptr;
 #define check_chunk(P)
 #define check_inuse_chunk(P)
 #define malloc_getpagesize (4096)
-#define MORECORE(size) func_0029AC60(reent_ptr, (size))
+#define MORECORE(size) _sbrk_r(reent_ptr, (size))
 #define MORECORE_FAILURE -1
 #define MALLOC_LOCK func_00298730(reent_ptr)
 #define MALLOC_UNLOCK func_00298738(reent_ptr)
-void *func_0029AC60(struct _reent *, s32); /* _sbrk_r (ptrdiff_t increment) */
+void *_sbrk_r(struct _reent *, s32); /* _sbrk_r (ptrdiff_t increment) */
 void func_00298730(struct _reent *);        /* __malloc_lock */
 void func_00298738(struct _reent *);        /* __malloc_unlock */
 
@@ -119,11 +119,11 @@ extern struct mallinfo D_003AEDD8; /* __malloc_current_mallinfo */
 #define long_sub_size_t(x, y) ((long)(x) - (long)(y))
 #endif
 #define check_malloced_chunk(P,N)
-void func_00297930(struct _reent *, INTERNAL_SIZE_T); /* malloc_extend_top */
-#define malloc_extend_top func_00297930
+void malloc_extend_top(struct _reent *, INTERNAL_SIZE_T); /* malloc_extend_top */
+#define malloc_extend_top malloc_extend_top
 
 /* newlib _malloc_r (mallocr.c mALLOc) */
-void *func_00297B88(RARG size_t bytes)
+void *_malloc_r(RARG size_t bytes)
 {
   mchunkptr victim;                  /* inspected/selected chunk */
   INTERNAL_SIZE_T victim_size;       /* its size */

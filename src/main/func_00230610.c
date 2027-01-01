@@ -1580,7 +1580,7 @@ int func_00293D80(int p0, int p1);
 int func_00294BC0(int a0);
 void func_002966D8(int a0, int a1, int a2, int a3);
 void func_002968A0(void *arg0);
-void func_00297720(void);
+void localeconv(void);
 void func_002978F8(s32 arg0);
 void func_00298730(void);
 void func_00298738(void);
@@ -1589,7 +1589,7 @@ void func_002997E8(s32 arg0);
 short func_0029A848(void);
 void func_0029B158(void *arg0);
 void func_0029CA78(void);
-s32 func_002A3BC8(void *arg0);
+s32 matherr(void *arg0);
 void func_002A5460(void);
 s32 func_002A54E0(s32 arg0, s32 arg1);
 s32 func_002A5590(void);
@@ -2745,9 +2745,9 @@ extern s32 * D_01F22668;
 extern s32 * D_01F2266C;
 extern s32 * D_01F22670;
 extern s32 D_01F25434;
-s32 func_0029AF08();
+s32 sprintf();
 extern s32 D_00377760;
 
 void func_00230610(s32 arg0) {
-    func_0029AF08(D_011F3300 + 0x2B9D4, "/%s%d/", &D_00377760, (s8)arg0 + 1);
+    sprintf(D_011F3300 + 0x2B9D4, "/%s%d/", &D_00377760, (s8)arg0 + 1);
 }

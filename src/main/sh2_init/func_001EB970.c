@@ -25,7 +25,7 @@ void sh2ScfInit(void);
 void FcRead(char *, void *);
 void MovieInit(void);
 int shSdStat(void);
-void func_002A9060(int);
+void WaitSema(int);
 void func_002B1F10(void);
 extern char data_pic_etc_carsol_tex[];
 extern char D_00E56400[];
@@ -45,7 +45,7 @@ void systemColdInit(void) {
     init_sh2_dmac();
     spkInit();
     fontInit();
-    func_002A9060(v);
+    WaitSema(v);
     func_001D0250();
     func_002B1F10();
     shCdReadClock(clk);

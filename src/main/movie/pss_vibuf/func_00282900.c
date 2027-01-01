@@ -5,10 +5,10 @@
 s32 func_001E9DF0();
 s32 setD3_CHCR();
 s32 setD4_CHCR();
-s32 func_002A9060();
+s32 WaitSema();
 
 s32 viBufStopDMA(s8 *arg0) {
-    func_002A9060(M2C_FIELD(arg0, s32 *, 0x40));
+    WaitSema(M2C_FIELD(arg0, s32 *, 0x40));
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     setD4_CHCR(5);
     M2C_FIELD(arg0, s32 *, 0x1C) = *(volatile s32 *)0x1000B410;

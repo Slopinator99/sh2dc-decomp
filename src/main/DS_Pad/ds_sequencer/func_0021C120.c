@@ -83,7 +83,7 @@ extern EntryRecord D_011F1ED0[];
 extern EventMessage D_011F1EC0;
 extern EventMessage _EventQueue[];
 
-void func_00298670(void *, int, int);
+void memset(void *, int, int);
 int func_002C1CF0(float);
 float DSS_Wrapper_AllVibrationRatio_Get(void);
 int DSS_Wrapper_ActuaterData_Send(unsigned int, unsigned int, int);
@@ -327,7 +327,7 @@ static int EntryRecord_Handle_Get(EntryRecord *pER) {
 }
 
 void EntryRecord_Initialize(EntryRecord *pER) {
-    func_00298670(pER, 0, sizeof(EntryRecord));
+    memset(pER, 0, sizeof(EntryRecord));
 }
 
 int EntryRecord_EntryCount_Get(void) {

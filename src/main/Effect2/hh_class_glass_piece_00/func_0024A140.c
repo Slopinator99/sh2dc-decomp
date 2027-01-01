@@ -2,7 +2,7 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_0029A248();
+s32 rand();
 
 s32 func_0024A140(s8 *arg0, s8 *arg1) {
     f32 temp_f0;
@@ -14,14 +14,14 @@ s32 func_0024A140(s8 *arg0, s8 *arg1) {
     M2C_FIELD(arg0, f32 *, 0x28) = M2C_FIELD(arg1, f32 *, 0x28);
     M2C_FIELD(arg0, s32 *, 0x2C) = 0x45192000;
     if (M2C_FIELD(arg1, s32 *, 0x38) == 0) {
-        temp_f20 = (0.017453292f * (func_0029A248() % 360)) - 3.1415927f;
-        temp_f0 = (0.017453292f * (func_0029A248() % 360)) - 3.1415927f;
+        temp_f20 = (0.017453292f * (rand() % 360)) - 3.1415927f;
+        temp_f0 = (0.017453292f * (rand() % 360)) - 3.1415927f;
         temp_f20 *= 15.0f;
         temp_f0 *= 15.0f;
         M2C_FIELD(arg0, f32 *, 0x30) = temp_f20;
         M2C_FIELD(arg0, f32 *, 0x34) = temp_f0;
-        M2C_FIELD(arg0, s32 *, 0x14) = func_0029A248() & 1;
-        M2C_FIELD(arg0, u32 *, 0x18) = (u32)func_0029A248() % 9;
+        M2C_FIELD(arg0, s32 *, 0x14) = rand() & 1;
+        M2C_FIELD(arg0, u32 *, 0x18) = (u32)rand() % 9;
     }
     return 0;
 }

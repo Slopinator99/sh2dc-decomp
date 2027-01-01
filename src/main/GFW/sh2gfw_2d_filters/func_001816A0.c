@@ -9,7 +9,7 @@ extern int D_0064F9B0;
 extern int D_0064F9B8;
 
 S *sh2gfw_Get_FilterCommandParams(void);
-void func_00298670(int *, int, int);
+void memset(int *, int, int);
 
 void sh2gfw_Reset_FilterCommand(void) {
     int s0 = D_0064F9BC;
@@ -19,7 +19,7 @@ void sh2gfw_Reset_FilterCommand(void) {
 
     s2 = p->bE;
 
-    func_00298670(&D_0064F9B0, 0, 0xA0);
+    memset(&D_0064F9B0, 0, 0xA0);
     D_0064F9BC = s0;
     D_0064F9B8 = s1;
     p->bE = s2;

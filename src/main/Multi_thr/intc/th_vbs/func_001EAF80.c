@@ -3,7 +3,7 @@
 
 s32 func_001E9E10();
 s32 func_001E9E20();
-s32 func_002A8E40();
+s32 StartThread();
 extern s32 D_0036EBF0;
 extern s32 D_0036EBF8;
 extern s32 ThreadVbs;
@@ -17,7 +17,7 @@ s32 ThreadVbsStart(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if ((D_0036EBF0 != -1) && (D_0036EBF8 == -1)) {
         D_0036EBF8 = func_001E9E10(&ThreadVbs, arg0, arg1, arg2, arg3);
         if (D_0036EBF8 != -1) {
-            func_002A8E40(D_0036EBF8, arg4);
+            StartThread(D_0036EBF8, arg4);
         }
     }
     if (D_0036EBF8 != -1) {

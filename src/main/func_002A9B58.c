@@ -1,4 +1,4 @@
-void func_002A8D60(void);
+void _EnableIntc(void);
 void func_002B1AE0(void);
 void func_002B1B28(void);
 asm void func_002A9B58(void) {
@@ -14,7 +14,7 @@ asm void func_002A9B58(void) {
     nop
     jal func_002B1AE0
     nop
-    jal func_002A8D60
+    jal _EnableIntc
     daddu $a0, $s1, $zero
     daddu $s1, $v0, $zero
     sync

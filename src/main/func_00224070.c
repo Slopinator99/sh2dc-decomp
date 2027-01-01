@@ -104,7 +104,7 @@ s8 *func_0029B580(s8 *, s8 *); void func_0029B178(s8 *, s8 *);
 extern s8 D_003C88C0[];
 #define MC_DIR_ALL() { D_011F3300->name[0] = '/'; func_0029B580(&D_011F3300->name[1], D_00377708); func_0029B178(D_011F3300->name, D_003C88C0); }
 #else
-#define MC_DIR_ALL() func_0029AF08(D_011F3300->name, (s8 *)"/%s*", D_00377708)
+#define MC_DIR_ALL() sprintf(D_011F3300->name, (s8 *)"/%s*", D_00377708)
 #endif
 extern s8 D_00377708[];
 
@@ -177,7 +177,7 @@ typedef struct { char p0[0x14]; McEnt e[15]; char p140[0x10]; u8 x150; char p151
 extern McHead *D_011F32D0; extern s8 D_003C8838[], D_00377778[];
 void func_0022E0E0(void); void func_00225370(void); s32 func_002B2910(s32, s32, s32 *); s32 func_002B2A48(s32, s32, s32 *, s32 *, s32 *); void func_00224590(signed char); void func_002B35B0(s32, s32, s8 *); s32 func_002B2F00(s32, s32);
 void func_00227150(void); void func_00228730(void); void func_002295C0(void); void func_0022F940(void); void func_0022A940(void); void mcJobSaveIconSys(void); void mcJobSaveIcon(void); void mcJobSaveData(void); void mcJobLoadData(void); void mcJobSaveSystemData(void); void mcJobSaveExtraData(void); void mcJobLoadExtraData(void); void mcJobDeleteData(void); void mcJobDeleteDir(void); void func_0022AC30(void);
-s32 func_0029AF08(s8 *, s8 *, ...); void func_00230660(s8); void func_00230610(s8); void func_00224430(void); s32 func_00230700(void); void *func_002984B8(void *, void *, s32);
+s32 sprintf(s8 *, s8 *, ...); void func_00230660(s8); void func_00230610(s8); void func_00224430(void); s32 func_00230700(void); void *func_002984B8(void *, void *, s32);
 static inline s32 mcQueueEmpty(void) {
     return D_011F3300->head V2001S(==, ==, !=) D_011F3300->tail;
 }
@@ -1695,7 +1695,7 @@ void func_0022F940(void) {
         D_011F3300->x2B377 = 0;
         D_011F3300->x2B310 = 0;
         D_011F3300->x2B3A8[port] = 0;
-        func_0029AF08(D_011F3300->name, (s8 *)"/%s*", D_00377778);
+        sprintf(D_011F3300->name, (s8 *)"/%s*", D_00377778);
         func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
         D_011F3300->step++;
         break;
@@ -1716,7 +1716,7 @@ void func_0022F940(void) {
             }
         }
         if (D_011F3300->res == 0x14) {
-            func_0029AF08(D_011F3300->name, (s8 *)"/%s*", D_00377778);
+            sprintf(D_011F3300->name, (s8 *)"/%s*", D_00377778);
             func_002B2BD0(port, 0, D_011F3300->name, 1, 0x14, D_011F3300->x2400);
             break;
         }

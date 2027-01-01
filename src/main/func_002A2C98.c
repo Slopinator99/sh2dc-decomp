@@ -14,24 +14,17 @@ typedef s32 __int32_t; typedef u32 __uint32_t;
 #define FLT_UWORD_IS_INFINITE(x) ((x)==0x7f800000L)
 #define FLT_UWORD_IS_ZERO(x) ((x)==0)
 #define FLT_UWORD_IS_SUBNORMAL(x) ((x)<0x00800000L)
-f32 func_002A1A78(f32);  /* __ieee754_sqrtf */
-s32 func_002A1698(f32, f32 *);  /* __ieee754_rem_pio2f */
-f32 func_002A2B40(f32, f32);  /* __kernel_cosf */
-s32 func_002A2C98(f32 *, f32 *, s32, s32, s32, const s32 *);  /* __kernel_rem_pio2f */
-f32 func_002A35E8(f32, f32, s32);  /* __kernel_sinf */
-f32 func_002A3EE8(f32);  /* atanf */
-f32 func_002A4278(f32);  /* fabsf */
-f32 func_002A4298(f32);  /* floorf */
-f32 func_0029AD40(f32, s32);  /* scalbnf */
-#define __ieee754_sqrtf func_002A1A78
-#define __ieee754_rem_pio2f func_002A1698
-#define __kernel_cosf func_002A2B40
-#define __kernel_rem_pio2f func_002A2C98
-#define __kernel_sinf func_002A35E8
-#define atanf func_002A3EE8
-#define fabsf func_002A4278
-#define floorf func_002A4298
-#define scalbnf func_0029AD40
+f32 __ieee754_sqrtf(f32);  /* __ieee754_sqrtf */
+s32 __ieee754_rem_pio2f(f32, f32 *);  /* __ieee754_rem_pio2f */
+f32 __kernel_cosf(f32, f32);  /* __kernel_cosf */
+s32 __kernel_rem_pio2f(f32 *, f32 *, s32, s32, s32, const s32 *);  /* __kernel_rem_pio2f */
+f32 __kernel_sinf(f32, f32, s32);  /* __kernel_sinf */
+f32 atanf(f32);  /* atanf */
+f32 fabsf(f32);  /* fabsf */
+f32 floorf(f32);  /* floorf */
+f32 scalbnf(f32, s32);  /* scalbnf */
+#define floorf floorf
+#define scalbnf scalbnf
 /* Sony's ee-gcc emitted float division as `nop; nop; div.s` (an R5900 workaround) and never put it in a delay
    slot; written as inline asm, gcc counts it as three instructions and keeps it out of delay slots too. */
 #define FDIV(a,b) ({ float __q; __asm__ ("nop
@@ -61,7 +54,7 @@ two8   =  2.5600000000e+02, /* 0x43800000 */
 twon8  =  3.9062500000e-03; /* 0x3b800000 */
 
 /* newlib __kernel_rem_pio2f (kf_rem_pio2.c) */
-int func_002A2C98(float *x, float *y, int e0, int nx, int prec, const __int32_t *ipio2)
+int __kernel_rem_pio2f(float *x, float *y, int e0, int nx, int prec, const __int32_t *ipio2)
 {
 	__int32_t jz,jx,jv,jp,jk,carry,n,iq[20],i,j,k,m,q0,ih;
 	float z,fw,f[20],fq[20],q[20];

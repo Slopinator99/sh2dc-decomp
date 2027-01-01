@@ -54,7 +54,7 @@ extern f32 D_003FF6D0[4];
 extern Mtx D_003FF6E0;
 s32 func_00279C70(void);
 f32 func_002A4190(f32);
-f32 func_002A4380(f32);
+f32 sinf(f32);
 void func_001010F0(f32 *, void *, f32 *);
 void func_002BDBB8(void *, void *, void *);
 void shCharacterAnimePartsControl(Anim *, Part *, Vec *);
@@ -139,7 +139,7 @@ void func_00100B20(Anim *anim, s32 mode, s32 kind, u32 frames) {
             mtx = &D_003FF690;
             ang = 1.0f / (f32)length * (part->xC0 * (f32)(s32)((frames << 12) - rest));
             c = func_002A4190(ang);
-            s = func_002A4380(ang);
+            s = sinf(ang);
             k = 1.0f - c;
             m[0][0] = c + k * part->xC4;
             m[1][1] = c + k * part->xC8;

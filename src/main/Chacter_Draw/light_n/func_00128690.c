@@ -8,7 +8,7 @@ void sh_Kari_LightSetSpot(int n, float* pos, float* dir, float* color, float* sv
 void LightSetPos(int n, float* pos);
 void LightSetDir(int n, float* dir);
 void LightSetColor(int n, float* color);
-s32 func_00298670();
+s32 memset();
 
 void sh_Kari_LightSetSpot(s32 n, f32 *pos, f32 *dir, f32 *color, f32 *sv) {
     f32 temp_f0;
@@ -20,7 +20,7 @@ void sh_Kari_LightSetSpot(s32 n, f32 *pos, f32 *dir, f32 *color, f32 *sv) {
 
     temp_s1 = (s8 *)sv;
     temp_v0 = (signed char *)(func_001281A0(n));
-    func_00298670(temp_v0, 0, 0xA0);
+    memset(temp_v0, 0, 0xA0);
     M2C_FIELD(temp_v0, s32 *, 0) = 3;
     LightSetPos(n, pos);
     LightSetDir(n, dir);

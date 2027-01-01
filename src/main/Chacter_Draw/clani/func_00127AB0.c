@@ -12,7 +12,7 @@ typedef struct
   u16 n;
   El e[1];
 } Cl;
-s32 func_00295050(s32);
+s32 abs(s32);
 f32 Calc1(Cl *cp, s32 frame, s32 nf, s16 fc)
 {
   f32 t;
@@ -72,7 +72,7 @@ f32 Calc1(Cl *cp, s32 frame, s32 nf, s16 fc)
     d = ep[mid2].frame - f;
     q = d;
     t = (frame - f) / q;
-    k = 1.0f / func_00295050(d);
+    k = 1.0f / abs(d);
     t += k * (0.00024414062f * fc);
   }
   {

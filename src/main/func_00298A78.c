@@ -2,7 +2,7 @@
 #include "types.h"
 
 /* newlib __hi0bits (mprec.c) */
-s32 func_00298A78(u32 x)
+s32 __hi0bits(u32 x)
 {
   s32 k = 0;
 

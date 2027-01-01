@@ -5,7 +5,7 @@ int ThreadPadStart();
 int func_001E9DF0();
 int func_001E9E20();
 int func_001EA040();
-int func_002A9060();
+int WaitSema();
 
 int init_sh2_devsys(void) {
     int r1;
@@ -16,7 +16,7 @@ int init_sh2_devsys(void) {
     fsSync(0, -1);
     r3 = ThreadPadStart(D_01174640, 0x2000, 6, 0, r1);
     func_001EA040(r1);
-    r5 = func_002A9060(r3);
+    r5 = WaitSema(r3);
     func_001E9DF0(r5);
     return r3;
 }

@@ -1,5 +1,5 @@
-void func_002965C0(void);
-void func_002A9000(void);
+void __errno(void);
+void EndOfHeap(void);
 asm void func_002A9720(void) {
     addiu $sp, $sp, -0x40
     sd $ra, 0x30($sp)
@@ -21,12 +21,12 @@ asm void func_002A9720(void) {
     .word 0x10000002 /* b .L002A9770 */
     .word 0x8E4209F4 /* lw $v0, %lo(D_003B09F4)($s2) */
     .word 0x8E4209F4 /* lw $v0, %lo(D_003B09F4)($s2) */
-    jal func_002A9000
+    jal EndOfHeap
     addu $s0, $v0, $a0
     sltu $v0, $v0, $s0
     .word 0x1040000A /* beqz $v0, .L002A97A8 */
     .word 0x8E4209F4 /* lw $v0, %lo(D_003B09F4)($s2) */
-    jal func_002965C0
+    jal __errno
     nop
     addiu $v1, $zero, 0xC
     .word 0x12200002 /* beqz $s1, .L002A979C */

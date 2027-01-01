@@ -91,8 +91,8 @@ void func_0026C420(HH_Object_Water_08 *);
 u32 func_0026C4D0(HH_Object_Water_08 *, ImpactQueue_Element *);
 void func_0026C630(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
 u32 func_0026C840(HH_Object_Water_08 *, f32 *, f32 *, u32, u32);
-s32 func_0029A248(void);
-f32 func_002A48A8(f32, f32);
+s32 rand(void);
+f32 fmodf(f32, f32);
 
 u32 HH_Class_Water_08(void *pBlock, ImpactQueue_Element *pElement) {
     u32 result = 1;
@@ -112,12 +112,12 @@ u32 HH_Class_Water_08(void *pBlock, ImpactQueue_Element *pElement) {
         func_0026C420(pThis);
         rad_omega = 0.017453292f * D_003A21E0 * pThis->Timer;
         if (rad_omega > 0.0f) {
-            rad = func_002A48A8(rad_omega, 6.2831855f);
+            rad = fmodf(rad_omega, 6.2831855f);
             if (rad > 3.1415927f) {
                 rad -= 6.2831855f;
             }
         } else {
-            rad = func_002A48A8(rad_omega, -6.2831855f);
+            rad = fmodf(rad_omega, -6.2831855f);
             if (rad < -3.1415927f) {
                 rad += 6.2831855f;
             }
@@ -157,16 +157,16 @@ u32 HH_Class_Water_08(void *pBlock, ImpactQueue_Element *pElement) {
                 Wave_Element wave_element;
                 u32 x;
                 u32 z;
-                x = func_0029A248() % pInfo->Grid_Index[0];
-                z = func_0029A248() % pInfo->Grid_Index[1];
-                if (func_0029A248() % 3) {
-                    if (func_0029A248() % 3) {
+                x = rand() % pInfo->Grid_Index[0];
+                z = rand() % pInfo->Grid_Index[1];
+                if (rand() % 3) {
+                    if (rand() % 3) {
                         z = 0;
                     } else {
                         z = pInfo->Grid_Index[1] - 1;
                     }
                 } else {
-                    if (func_0029A248() % 3) {
+                    if (rand() % 3) {
                         x = 0;
                     } else {
                         x = pInfo->Grid_Index[0] - 1;

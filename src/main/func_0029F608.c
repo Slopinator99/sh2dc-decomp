@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 
 /* newlib vfscanf.c __sccl (4.4BSD): fill the %[...] scanset table */
-char *func_0029F608(register char *tab, register char *fmt)
+char *__sccl(register char *tab, register char *fmt)
 {
 	register int c, n, v;
 

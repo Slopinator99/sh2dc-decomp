@@ -11,8 +11,8 @@ typedef struct { s32 src, dest, size, attr; } Dma;
 Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
 extern s32 D_01F1FB80[];
 
-extern s32 D_01F1E1E0; extern s32 func_002A93F0(); extern s32 func_002A93E0();
+extern s32 D_01F1E1E0; extern s32 isceSifSetDma(); extern s32 sceSifSetDma();
 void func_002AB8C0();
 s32 func_002AB5E0(u32 cid, s32 mode, Pkt *p, s32 size, u32 src, u32 dst, s32 dsize) { Dma d[2]; s32 n; if ((u32)(size - 16) > 0x60) return 0; n = 0;
  if (dsize > 0) { d[0].src = src; n = 1; p->dsize = dsize; d[0].dest = dst; p->dest = dst; d[0].size = dsize; d[0].attr = 0; if (4 & mode) func_002AB8C0(src, dsize); } else { p->dest = 0; p->dsize = 0; }
- d[n].src = (s32)p; d[n].dest = D_01F1E1E0; p->psize = size; d[n].size = size; d[n].attr = 0x44; p->cid = cid; func_002AB8C0(p, size); n++; if (mode & 1) return func_002A93F0(d, n); return func_002A93E0(d, n); }
+ d[n].src = (s32)p; d[n].dest = D_01F1E1E0; p->psize = size; d[n].size = size; d[n].attr = 0x44; p->cid = cid; func_002AB8C0(p, size); n++; if (mode & 1) return isceSifSetDma(d, n); return sceSifSetDma(d, n); }

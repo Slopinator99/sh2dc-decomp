@@ -15,8 +15,8 @@ extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
 typedef struct { u32 ps:8, ds:24; u32 x4; u32 x8, xC; s32 x10, x14; char x18[0x50]; } Rp __attribute__((aligned(16))); extern Rp D_01F21380; typedef struct { void *s; u32 d; s32 n; u32 m; } Sd;
-s32 func_002B0FC8(char *s, s32 m) { Sd sd; s32 i, r; func_002A92F0(); r = func_002A9430(0x80000000); D_01F21380.x14 = m; for (i = 0; s[i]; i++) D_01F21380.x18[i] = s[i]; D_01F21380.x4 = 0; D_01F21380.ds = 0; D_01F21380.ps = 0x68; D_01F21380.x10 = i; D_01F21380.x8 = 0x80000003; sd.s = &D_01F21380; sd.d = r; sd.n = 0x68; sd.m = 0x44; func_002AB8C0(&D_01F21380, 0x68); 
+s32 func_002B0FC8(char *s, s32 m) { Sd sd; s32 i, r; func_002A92F0(); r = sceSifGetReg(0x80000000); D_01F21380.x14 = m; for (i = 0; s[i]; i++) D_01F21380.x18[i] = s[i]; D_01F21380.x4 = 0; D_01F21380.ds = 0; D_01F21380.ps = 0x68; D_01F21380.x10 = i; D_01F21380.x8 = 0x80000003; sd.s = &D_01F21380; sd.d = r; sd.n = 0x68; sd.m = 0x44; func_002AB8C0(&D_01F21380, 0x68); 
 #ifndef VERSION_2001
-func_002A9420(4, 0x40000);
+sceSifSetReg(4, 0x40000);
 #endif
-if (func_002A93E0(&sd, 1)) { func_002A9420(4, 0x10000); func_002A9420(4, 0x20000); func_002A9420(0x80000002, 0); func_002A9420(0x80000000, 0); return 1; } return 0; }
+if (sceSifSetDma(&sd, 1)) { sceSifSetReg(4, 0x10000); sceSifSetReg(4, 0x20000); sceSifSetReg(0x80000002, 0); sceSifSetReg(0x80000000, 0); return 1; } return 0; }

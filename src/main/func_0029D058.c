@@ -50,14 +50,14 @@ void func_002968A0(struct _reent *); /* __sinit */
   } while (0)
 #define BUFSIZ 1024
 #define HASUB(fp) ((fp)->_ub._base != NULL)
-void *func_00297B88(struct _reent *, u32);          /* _malloc_r */
-void *func_0029A2D8(struct _reent *, void *, u32);  /* _realloc_r */
+void *_malloc_r(struct _reent *, u32);          /* _malloc_r */
+void *_realloc_r(struct _reent *, void *, u32);  /* _realloc_r */
 void *func_002984B8(void *, const void *, u32);     /* memcpy */
-s32 func_0029CF68(FILE *);                          /* __submore */
-s32 func_002965D0(FILE *);                          /* fflush */
+s32 __submore(FILE *);                          /* __submore */
+s32 fflush(FILE *);                          /* fflush */
 
 /* newlib ungetc */
-s32 func_0029D058(s32 c, register FILE *fp)
+s32 ungetc(s32 c, register FILE *fp)
 {
   if (c == EOF)
     return (EOF);
@@ -81,7 +81,7 @@ s32 func_0029D058(s32 c, register FILE *fp)
         return EOF;
       if (fp->_flags & __SWR)
         {
-          if (func_002965D0 (fp))
+          if (fflush (fp))
             return EOF;
           fp->_flags &= ~__SWR;
           fp->_w = 0;
@@ -98,7 +98,7 @@ s32 func_0029D058(s32 c, register FILE *fp)
 
   if (HASUB (fp))
     {
-      if (fp->_r >= fp->_ub._size && func_0029CF68 (fp))
+      if (fp->_r >= fp->_ub._size && __submore (fp))
         return EOF;
       *--fp->_p = c;
       fp->_r++;

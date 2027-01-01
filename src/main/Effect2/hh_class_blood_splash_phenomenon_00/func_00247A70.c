@@ -28,7 +28,7 @@ typedef struct {
 } SplashDesc;
 float func_002BDC20(float *a, float *b);
 float HH_MathWrapper_Sqrtf(float x);           /* HH_MathWrapper_Sqrtf */
-float func_002A4680(float x);
+float asinf(float x);
 void func_002BDE38(float *dst, float *src);
 void func_002BDC48(float *dst, float *src);
 extern float D_0039AA00[];
@@ -50,7 +50,7 @@ int func_00247A70(SplashWork *w, SplashDesc *d) {
     dir = d->dir;
     len = HH_MathWrapper_Sqrtf(func_002BDC20(dir, dir));
     w->x34 = len;
-    w->x18 = func_002A4680(dir[1] / len);
+    w->x18 = asinf(dir[1] / len);
     t = 4.0f * w->x18;
     t = 0.17453292f + t;
     w->x1C = t;

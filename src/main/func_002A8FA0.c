@@ -1,4 +1,4 @@
-asm void func_002A8FA0(void) {
+asm void _iSuspendThread(void) {
     addiu $v1, $zero, -0x38
     syscall 0
     jr $ra

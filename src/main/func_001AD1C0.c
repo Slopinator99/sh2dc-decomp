@@ -27,7 +27,7 @@ s32 DramaDemoNumber(void);
 void drop_shadow_set_micro_params(void *, void *);
 void func_00274390(Shadow *, Vec *, f32 *, s32, s32, f32, f32);
 void func_00274470(Shadow *, s32, Vec *, f32 *);
-f32 func_002A4EF0(f32);
+f32 sqrtf(f32);
 void func_002BE4A0(void *, Vec *, f32, f32, f32, s32);
 void sh2shd_make_drop_shadow_plane(Vec *, Vec *, Vec *);
 void sh2shd_renew_char_man_for_drop(Shadow *, Vec *, f32);
@@ -68,7 +68,7 @@ void func_001AD1C0(void *params, s32 kind, s32 id) {
             vwGetViewPosition(&view);
             vuSub(&dir, &view, &pos);
             dist = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
-            dist = func_002A4EF0(dist);
+            dist = sqrtf(dist);
             if (dist > 10000.0f) {
                 scale = 0.1f - (dist - 5000.0f) / 50000.0f;
                 if (scale < 0.0f) {

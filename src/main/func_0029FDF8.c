@@ -15,7 +15,7 @@ typedef s32 __int32_t; typedef u32 __uint32_t;
 #define tiny ((double)1.0e-300)
 
 /* newlib __ieee754_sqrt (e_sqrt.c) */
-f64 func_0029FDF8(f64 x)
+f64 __ieee754_sqrt(f64 x)
 {
 	double z;
 	__int32_t sign = (int)0x80000000; 

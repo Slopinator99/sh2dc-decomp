@@ -12,7 +12,7 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 typedef s32 __int32_t; typedef u32 __uint32_t;
 
 /* newlib fabs (s_fabs.c) */
-f64 func_002A39B8(f64 x)
+f64 fabs(f64 x)
 {
 	__uint32_t high;
 	GET_HIGH_WORD(high,x);

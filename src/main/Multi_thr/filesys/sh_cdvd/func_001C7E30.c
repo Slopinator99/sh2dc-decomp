@@ -6,7 +6,7 @@
 s32 WaitCmd();
 s32 SignalCmd();
 s32 func_002A67B8();
-s32 func_002A8DA0();
+s32 _SetAlarm();
 extern s32 D_003663BC;
 extern s32 D_0116A5E8;
 extern s32 shCdReadClockRecover;
@@ -39,7 +39,7 @@ s32 shCdReadClock(s8 *arg0) {
             M2C_FIELD(var_a1, s8 *, 1) = temp_v0;
             var_a1 += 2;
         } while (var_a0 > 0);
-        func_002A8DA0(PAL(0x1275, 0xF61), &shCdReadClockRecover, 0);
+        _SetAlarm(PAL(0x1275, 0xF61), &shCdReadClockRecover, 0);
     } else {
         var_s0 = 0;
         var_a1_2 = (s8 *)&D_0116A5E8;
