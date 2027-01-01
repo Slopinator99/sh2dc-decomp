@@ -1,0 +1,3 @@
+# Data whose address does not follow from shifts.txt: NTSC-U address, address in this version (- : not found here).
+# Taken from the pointers to it in this version, or from the same bytes occurring once.
+0x003C2510 -

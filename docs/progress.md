@@ -3603,3 +3603,19 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - The table of files on the disc is counted in its own column, "extracted", never as source.
 - The largest block of data, 530,904 bytes at 0x2E4820, is the two built-in fonts (30x20 and 24x16; `D_002E45A8` points to
   them, `D_002E45A0` has the sizes). The 2001 releases have 3,775 (0xEBF) in the first field, the later ones 3,771.
+
+## Assets inside the executable, and tables that only tables point to (2027-01-01)
+
+- `tools/extract_assets.py` cuts the assets out of the user's own executable into `build/<version>/assets/` and
+  `make data` counts them as extracted: the two fonts, two textures with their upload header (0x2D7660, 0x3AA600), two
+  filter tables `s16 [91][2][64]` (0x37E970, 0x384470), listed in `config/extracted_data.txt`, and 22 VU program packets.
+  A packet is found by its own structure: DMA length, VIF codes, MPG uploads, and the codes must end exactly where the
+  length says. Every version has the same 28 pieces, about 717 KB. An asset that overlaps data from source is an error.
+- `include/anime_info.h`: the 12-byte animation entries (id, frames, speed, start, end, loop). `frames` is
+  `end - start + 1`; the few entries where it is not are mistakes of the original (2504 in Europe and USA 2001). The PAL
+  versions have another speed (factor 1.2), nothing else.
+- Data that the code never names is reached through pointers. Its type comes from the pointer that leads to it, and a word
+  counts as a pointer only if it moves like an address in all seven versions.
+- `shifts.txt` is made from addresses in code, so for such data it is a guess. `config/<version>/data_addresses.txt`
+  has the addresses read from the pointers of that version; `-` means not found there (then `#ifndef VERSION_2001`).
+- The 2001 releases keep the later stages under `data/bg/` and not `data/bg2/`.

@@ -11,7 +11,8 @@ A variable has its address in its name (D_<NTSC-U address>, or config/ntsc-u/sym
 its shifts.txt. The compiler's own objects (@123) have no name: the original code or table that points to one tells where
 it is. The bytes, with every address in them filled in, must be equal to the user's file there.
 
-The table of files on the disc is made from the user's executable by tools/file_table.py and counted apart ("extracted").
+The table of files on the disc (tools/file_table.py) and the assets inside the executable (tools/extract_assets.py) are made
+from the user's own file and counted apart ("extracted").
 Nothing here counts as proven because it was copied: only bytes the compiler made from source are compared.
 Writes build/<version>/data.json. Exit status 1 if any byte differs.
 """
@@ -26,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import apply_names
+import extract_assets
 import file_table
 import link_pal
 import literals
@@ -33,6 +35,7 @@ import srcpaths
 
 VRAM = 0x100000
 ALL = ("ntsc-u", "pal-dc", "ntsc-k", "ntsc-j-saigo", "pal-2001", "ntsc-u-2001", "ntsc-j-2001")
+DATA = 0x2C1E30
 RODATA = 0x3BD800  # constants from here to the end of the file (NTSC-U v2.01), variables with a start value before it
 HI, LO, W32, J26 = 5, 6, 2, 4
 
@@ -96,6 +99,11 @@ class Check:
                 self.move.exact = {int(r[2], 0): int(r[0], 0) for r in rows if r[2] != "-"}
                 self.gone = {s for s, _ in FUNCS} - self.move.exact.keys()
 
+        self.data = {}  # address of data that shifts.txt does not give; None: not in this version
+        f = ROOT / f"config/{version}/data_addresses.txt"
+        if f.exists():
+            rows = [l.split() for l in f.read_text().splitlines() if l[:1] == "0"]
+            self.data = {int(r[0], 0): None if r[1] == "-" else int(r[1], 0) for r in rows}
         self.placed = {}  # name of a literal (tools/literals.py) -> address
         self.bad = []  # (file, our bytes, address) of what differs, for scripts
         self.files = self.file_table()
@@ -109,6 +117,9 @@ class Check:
     def word(self, a):
         return struct.unpack_from("<I", self.rom, a - VRAM)[0]
 
+    def data_address(self, a):
+        return self.data[a] if a in self.data else self.move(a)
+
     def address(self, name):
         """original address of a named symbol in this version, or None"""
         if name in NAMES:
@@ -117,7 +128,7 @@ class Check:
             return self.files.get(name)
         if m := re.fullmatch(r"(?:D|func|jtbl)_(PAL_)?([0-9A-F]{8})", name):
             a = int(m[2], 16)
-            return link_pal.fixed(a) if m[1] else self.move(a)
+            return link_pal.fixed(a) if m[1] else self.data_address(a)
         return None
 
     def run(self, path, file, functions=True):
@@ -278,7 +289,11 @@ def report(version):
     c = check(version)
     sp = spans(c.claims, c.rom)
     lo, hi, _ = file_table.extract(c.rom, ROOT / f"build/{version}/files.txt")
-    ex = spans([(lo, hi)], c.rom)  # data made from the user's own files by a tool: counted apart from the source
+    assets = extract_assets.extract(c, c.move(DATA), c.move(RODATA))
+    for name, a, e in assets:
+        if covered(sp, a, e):
+            c.errors.append(f"{name} ({a:#x} to {e:#x}) is extracted, but part of it also comes from source")
+    ex = spans([(lo, hi), *((a, e) for _, a, e in assets)], c.rom)  # from the user's own files: counted apart from the source
     code = sum(e - s for s, e in FUNCS)
     if version != "ntsc-u":
         summary = ROOT / f"build/{version}/link/summary.json"

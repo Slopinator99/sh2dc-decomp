@@ -6,6 +6,7 @@ extern u8 D_003A83D0[];
 extern u8 D_003A8410[];
 extern u8 D_003A8450[];
 extern u8 D_003A84C0[];
+
 f32 D_003A82D8 = 0.000182f;
 f32 D_003A82E0 = 1.0e-8f;
 f32 D_003A82E8 = 0.001f;

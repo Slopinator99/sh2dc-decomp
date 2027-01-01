@@ -1,5 +1,6 @@
 /* Data of src/GFW/gfw_test/kari_probe_draw.c. */
 typedef float f32; typedef int s32; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned char u8;
+
 int D_002D48F0 = 0x10181818;
 
 typedef struct { char *s[3]; } Sbb;
@@ -7,6 +8,7 @@ Sbb D_002D4930 = { { "@", "-", "O" } };
 f32 D_002D6AD0 = 0.0f;
 f32 D_002D6AD4 = -1000.0f;
 f32 D_002D6AD8 = -9000.0f;
+f32 D_002D6B20 = 1000.0f;
 f32 D_002D6B28 = 448.0f;
 f32 D_002D6B2C = 100.0f;
 f32 D_002D6B30 = 0.88f;
@@ -21,10 +23,13 @@ f32 D_002D6C38 = 0.15f;
 f32 D_002D6C3C = 31.5f;
 f32 D_002D6C40[1] = { 4.0f };
 f32 D_002D6C44 = 4.0f;
+f32 D_002D6C48 = 4.0f;
 f32 D_002D6C50[1] = { 0.045f };
 f32 D_002D6C54 = 0.045f;
+f32 D_002D6C58 = 0.045f;
 f32 D_002D6C60[1] = { 22.4f };
 f32 D_002D6C64 = 22.4f;
+f32 D_002D6C68 = 22.4f;
 f32 D_002D6C90 = 0.0f;
 f32 D_002D6C94 = 0.0f;
 f32 D_002D6C98 = 0.0f;
@@ -34,6 +39,8 @@ char D_002D6CB0[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0 };
 f32 D_002D6CC0 = 0.0f;
 f32 D_002D6CC4 = 0.0f;
 f32 D_002D6CC8 = 0.0f;
+f32 D_002D6CCC = 0.0f;
+f32 D_002D6D30 = 0.5f;
 unsigned short D_002D6DD0 = 2;
 u16 D_002D6DD8 = 0;
 u8 D_002D6DE0 = 0;

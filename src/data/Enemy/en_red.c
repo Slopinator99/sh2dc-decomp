@@ -16,6 +16,12 @@ void enREDCtrlSeize();
 void enREDCtrlSleep();
 void enREDCtrlStair();
 void enREDCtrlWander();
+
+typedef struct { unsigned short a; unsigned short b; } E;
+E D_002D3C40[12] = {
+    { 5301, 0 }, { 5302, 1 }, { 5310, 1 }, { 5303, 0 }, { 5304, 0 }, { 5305, 0 }, { 5306, 0 }, { 5307, 0 },
+    { 5308, 0 }, { 5309, 0 }, { 5311, 1 }, { 0, 0 },
+};
 f32 D_002D3C70[4] = { 100000.0f, -1700.0f, -101000.0f, 1.0f };
 f32 D_002D3C80[4] = { 98850.0f, -1700.0f, -99400.0f, 1.0f };
 f32 D_002D3C90[4] = { 99200.0f, -1700.0f, -99000.0f, 1.0f };

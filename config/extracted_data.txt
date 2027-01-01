@@ -1,0 +1,12 @@
+# Assets inside the executable: extracted from the user's own file at build time, not written into the source.
+# name   start   size, or the object that follows   # what it is and how that is known
+#
+# D_<address> is the NTSC-U address, moved for the other versions; *D_... is the address stored there.
+# VU programs are not listed: tools/extract_assets.py finds them by their own structure.
+
+font_30x20       *D_002E45A8          *D_002E45AC   # built-in font 0; sizes in D_002E45A0, widths at +0x10 (Font/font, func_001C1410)
+font_24x16       *D_002E45AC          D_00366200    # built-in font 1
+texture_2D7660   D_002D7660           0x80B0        # 128x128, 16 bits per pixel, with its upload header (func_0018E3F0)
+texture_3AA600   D_003AA600           0x2060        # 64x64, 16 bits per pixel, with its upload header (func_00290480)
+filter_37E970    D_0037E970           0x5B00        # s16 [91][2][64], first table (func_00240450)
+filter_384470    D_00384470           0x5B00        # s16 [91][2][64], second table (func_00240450)

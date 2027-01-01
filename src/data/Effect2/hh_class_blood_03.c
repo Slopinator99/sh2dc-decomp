@@ -4,6 +4,7 @@ typedef float f32; typedef unsigned char u8;
 extern u8 D_0039A620[];
 extern u8 D_0039A660[];
 extern u8 D_0039A6D0[];
+
 void *D_0039A6A0[4] = { (void *)D_0039A620, (void *)D_0039A660, 0, 0 };
 f32 D_0039A6C0 = 128.0f;
 f32 D_0039A6C8 = 0.1f;

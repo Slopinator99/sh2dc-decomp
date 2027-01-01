@@ -15,6 +15,7 @@ void enEDBCtrlHidden();
 void enEDBCtrlPunch();
 void enEDBCtrlSearch();
 void enEDBCtrlShoot();
+
 f32 D_002D2F40[4] = { 100000.0f, 0.0f, -99100.0f, 0.0f };
 
 f32 D_002D2F50[6][4] = {

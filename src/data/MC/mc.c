@@ -1,5 +1,6 @@
 /* Data of src/MC/mc.c. */
 typedef signed char s8;
+
 s8 *D_00377718 = (s8 *)"icon.sys";
 
 s8 D_00377740[32] = {

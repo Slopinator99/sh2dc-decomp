@@ -1,25 +1,2510 @@
 /* Data that several source files use; which one it belongs to is not known. */
 #include "version.h"
+#include "each.h"
+#include "anime_info.h"
+#include "file_entry.h"
 typedef float f32; typedef double f64; typedef short s16; typedef int s32; typedef long long s64; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned long long u64; typedef unsigned char u8;
 
-extern u8 D_002D3F20[];
-extern u8 D_002D4020[];
-extern u8 D_002D4120[];
-extern u8 D_002D4220[];
-extern u8 D_002D4290[];
+extern FileEntry F_data_bg2_ma_ma01_cam;
+extern FileEntry F_data_bg2_ma_ma01_cld;
+extern FileEntry F_data_bg2_ma_ma01_kg2;
+extern FileEntry F_data_bg2_ma_ma01_map;
+extern FileEntry F_data_bg2_ma_ma02_map;
+extern FileEntry F_data_bg2_ma_ma03_map;
+extern FileEntry F_data_bg2_ma_ma04TR_tex;
+extern FileEntry F_data_bg2_ma_ma04_map;
+extern FileEntry F_data_bg2_ma_ma05_cld;
+extern FileEntry F_data_bg2_ma_ma05_kg2;
+extern FileEntry F_data_bg2_ma_ma05_map;
+extern FileEntry F_data_bg2_ma_ma06_map;
+extern FileEntry F_data_bg2_ma_ma07_map;
+extern FileEntry F_data_bg2_ma_ma08TR_tex;
+extern FileEntry F_data_bg2_ma_ma08_map;
+extern FileEntry F_data_bg2_ma_ma09TR_tex;
+extern FileEntry F_data_bg2_ma_ma09_cam;
+extern FileEntry F_data_bg2_ma_ma09_cld;
+extern FileEntry F_data_bg2_ma_ma09_kg2;
+extern FileEntry F_data_bg2_ma_ma09_map;
+extern FileEntry F_data_bg2_ma_ma10_map;
+extern FileEntry F_data_bg2_ma_ma11_map;
+extern FileEntry F_data_bg2_ma_ma13_cam;
+extern FileEntry F_data_bg2_ma_ma13_cld;
+extern FileEntry F_data_bg2_ma_ma13_kg2;
+extern FileEntry F_data_bg2_ma_ma13_map;
+extern FileEntry F_data_bg2_ma_ma14_map;
+extern FileEntry F_data_bg2_ma_ma15_map;
+extern FileEntry F_data_bg2_ma_ma16TR_tex;
+extern FileEntry F_data_bg2_ma_ma16_map;
+extern FileEntry F_data_bg2_ma_ma17_cam;
+extern FileEntry F_data_bg2_ma_ma17_cld;
+extern FileEntry F_data_bg2_ma_ma17_kg2;
+extern FileEntry F_data_bg2_ma_ma17_map;
+extern FileEntry F_data_bg2_ma_ma18_map;
+extern FileEntry F_data_bg2_ma_ma19_map;
+extern FileEntry F_data_bg2_ma_ma20TR_tex;
+extern FileEntry F_data_bg2_ma_ma20_map;
+extern FileEntry F_data_bg2_ma_ma21_cam;
+extern FileEntry F_data_bg2_ma_ma21_cld;
+extern FileEntry F_data_bg2_ma_ma21_kg2;
+extern FileEntry F_data_bg2_ma_ma21_map;
+extern FileEntry F_data_bg2_ma_ma22_map;
+extern FileEntry F_data_bg2_ma_ma23_map;
+extern FileEntry F_data_bg2_ma_ma24TR_tex;
+extern FileEntry F_data_bg2_ma_ma24_map;
+extern FileEntry F_data_bg2_ma_ma25_cam;
+extern FileEntry F_data_bg2_ma_ma25_cld;
+extern FileEntry F_data_bg2_ma_ma25_kg2;
+extern FileEntry F_data_bg2_ma_ma25_map;
+extern FileEntry F_data_bg2_ma_ma26_map;
+extern FileEntry F_data_bg2_ma_ma27_map;
+extern FileEntry F_data_bg2_ma_ma28TR_tex;
+extern FileEntry F_data_bg2_ma_ma28_map;
+extern FileEntry F_data_bg2_ma_ma29_cam;
+extern FileEntry F_data_bg2_ma_ma29_cld;
+extern FileEntry F_data_bg2_ma_ma29_kg2;
+extern FileEntry F_data_bg2_ma_ma29_map;
+extern FileEntry F_data_bg2_ma_ma30_map;
+extern FileEntry F_data_bg2_ma_ma31_map;
+extern FileEntry F_data_bg2_ma_ma32TR_tex;
+extern FileEntry F_data_bg2_ma_ma32_map;
+extern FileEntry F_data_bg2_ma_ma33_cam;
+extern FileEntry F_data_bg2_ma_ma33_cld;
+extern FileEntry F_data_bg2_ma_ma33_kg2;
+extern FileEntry F_data_bg2_ma_ma33_map;
+extern FileEntry F_data_bg2_ma_ma34_map;
+extern FileEntry F_data_bg2_ma_ma35_map;
+extern FileEntry F_data_bg2_ma_ma36TR_tex;
+extern FileEntry F_data_bg2_ma_ma36_map;
+extern FileEntry F_data_bg2_ma_ma37_cam;
+extern FileEntry F_data_bg2_ma_ma37_cld;
+extern FileEntry F_data_bg2_ma_ma37_kg2;
+extern FileEntry F_data_bg2_ma_ma37_map;
+extern FileEntry F_data_bg2_ma_ma38_map;
+extern FileEntry F_data_bg2_ma_ma39_map;
+extern FileEntry F_data_bg2_ma_ma40TR_tex;
+extern FileEntry F_data_bg2_ma_ma40_map;
+extern FileEntry F_data_bg2_ma_ma41_cam;
+extern FileEntry F_data_bg2_ma_ma41_cld;
+extern FileEntry F_data_bg2_ma_ma41_kg2;
+extern FileEntry F_data_bg2_ma_ma41_map;
+extern FileEntry F_data_bg2_ma_ma42_map;
+extern FileEntry F_data_bg2_ma_ma43_map;
+extern FileEntry F_data_bg2_ma_ma44TR_tex;
+extern FileEntry F_data_bg2_ma_ma44_map;
+extern FileEntry F_data_bg2_ma_ma45_cam;
+extern FileEntry F_data_bg2_ma_ma45_cld;
+extern FileEntry F_data_bg2_ma_ma45_kg2;
+extern FileEntry F_data_bg2_ma_ma45_map;
+extern FileEntry F_data_bg2_ma_ma46_map;
+extern FileEntry F_data_bg2_ma_ma47_map;
+extern FileEntry F_data_bg2_ma_ma48TR_tex;
+extern FileEntry F_data_bg2_ma_ma48_map;
+extern FileEntry F_data_bg2_ma_ma49_cam;
+extern FileEntry F_data_bg2_ma_ma49_cld;
+extern FileEntry F_data_bg2_ma_ma49_kg2;
+extern FileEntry F_data_bg2_ma_ma49_map;
+extern FileEntry F_data_bg2_ma_ma50_map;
+extern FileEntry F_data_bg2_ma_ma51_map;
+extern FileEntry F_data_bg2_ma_ma52TR_tex;
+extern FileEntry F_data_bg2_ma_ma52_map;
+extern FileEntry F_data_bg2_ma_ma53_cam;
+extern FileEntry F_data_bg2_ma_ma53_cld;
+extern FileEntry F_data_bg2_ma_ma53_kg2;
+extern FileEntry F_data_bg2_ma_ma53_map;
+extern FileEntry F_data_bg2_ma_ma54_map;
+extern FileEntry F_data_bg2_ma_ma55_map;
+extern FileEntry F_data_bg2_ma_ma56TR_tex;
+extern FileEntry F_data_bg2_ma_ma56_map;
+extern FileEntry F_data_bg2_ma_ma57_cam;
+extern FileEntry F_data_bg2_ma_ma57_cld;
+extern FileEntry F_data_bg2_ma_ma57_kg2;
+extern FileEntry F_data_bg2_ma_ma57_map;
+extern FileEntry F_data_bg2_ma_ma58_map;
+extern FileEntry F_data_bg2_ma_ma59_map;
+extern FileEntry F_data_bg2_ma_ma60TR_tex;
+extern FileEntry F_data_bg2_ma_ma60_map;
+extern FileEntry F_data_bg2_ma_ma61_cam;
+extern FileEntry F_data_bg2_ma_ma61_cld;
+extern FileEntry F_data_bg2_ma_ma61_kg2;
+extern FileEntry F_data_bg2_ma_ma61_map;
+extern FileEntry F_data_bg2_ma_ma62_map;
+extern FileEntry F_data_bg2_ma_ma63_map;
+extern FileEntry F_data_bg2_ma_ma64TR_tex;
+extern FileEntry F_data_bg2_ma_ma64_map;
+extern FileEntry F_data_bg2_ma_ma65_cam;
+extern FileEntry F_data_bg2_ma_ma65_cld;
+extern FileEntry F_data_bg2_ma_ma65_kg2;
+extern FileEntry F_data_bg2_ma_ma65_map;
+extern FileEntry F_data_bg2_ma_ma66_map;
+extern FileEntry F_data_bg2_ma_ma67_map;
+extern FileEntry F_data_bg2_ma_ma68TR_tex;
+extern FileEntry F_data_bg2_ma_ma68_map;
+extern FileEntry F_data_bg2_ma_ma69_cam;
+extern FileEntry F_data_bg2_ma_ma69_cld;
+extern FileEntry F_data_bg2_ma_ma69_kg2;
+extern FileEntry F_data_bg2_ma_ma69_map;
+extern FileEntry F_data_bg2_ma_ma70_map;
+extern FileEntry F_data_bg2_ma_ma71_map;
+extern FileEntry F_data_bg2_ma_ma72TR_tex;
+extern FileEntry F_data_bg2_ma_ma72_map;
+extern FileEntry F_data_bg2_ma_ma73_cam;
+extern FileEntry F_data_bg2_ma_ma73_cld;
+extern FileEntry F_data_bg2_ma_ma73_kg2;
+extern FileEntry F_data_bg2_ma_ma73_map;
+extern FileEntry F_data_bg2_ma_ma74_map;
+extern FileEntry F_data_bg2_ma_ma75_map;
+extern FileEntry F_data_bg2_ma_ma76TR_tex;
+extern FileEntry F_data_bg2_ma_ma76_map;
+extern FileEntry F_data_bg2_ma_ma77_cam;
+extern FileEntry F_data_bg2_ma_ma77_cld;
+extern FileEntry F_data_bg2_ma_ma77_kg2;
+extern FileEntry F_data_bg2_ma_ma77_map;
+extern FileEntry F_data_bg2_ma_ma78_map;
+extern FileEntry F_data_bg2_ma_ma79_map;
+extern FileEntry F_data_bg2_ma_ma80TR_tex;
+extern FileEntry F_data_bg2_ma_ma80_map;
+extern FileEntry F_data_bg2_ma_ma81_cam;
+extern FileEntry F_data_bg2_ma_ma81_cld;
+extern FileEntry F_data_bg2_ma_ma81_map;
+extern FileEntry F_data_bg2_ma_ma82_map;
+extern FileEntry F_data_bg2_ma_ma83_map;
+extern FileEntry F_data_bg2_ma_ma84TR_tex;
+extern FileEntry F_data_bg2_ma_ma84_map;
+extern FileEntry F_data_bg2_ma_ma85_cam;
+extern FileEntry F_data_bg2_ma_ma85_cld;
+extern FileEntry F_data_bg2_ma_ma85_map;
+extern FileEntry F_data_bg2_ma_ma86_map;
+extern FileEntry F_data_bg2_ma_ma87_map;
+extern FileEntry F_data_bg2_ma_ma88TR_tex;
+extern FileEntry F_data_bg2_ma_ma88_map;
+extern FileEntry F_data_bg2_ma_maGB_tex;
+extern FileEntry F_data_bg_ap_ap01_cam;
+extern FileEntry F_data_bg_ap_ap01_cld;
+extern FileEntry F_data_bg_ap_ap01_kg2;
+extern FileEntry F_data_bg_ap_ap01_map;
+extern FileEntry F_data_bg_ap_ap02_map;
+extern FileEntry F_data_bg_ap_ap03_map;
+extern FileEntry F_data_bg_ap_ap04TR_tex;
+extern FileEntry F_data_bg_ap_ap04_map;
+extern FileEntry F_data_bg_ap_ap06_cam;
+extern FileEntry F_data_bg_ap_ap06_cld;
+extern FileEntry F_data_bg_ap_ap06_kg2;
+extern FileEntry F_data_bg_ap_ap06_map;
+extern FileEntry F_data_bg_ap_ap07_kg2;
+extern FileEntry F_data_bg_ap_ap07_map;
+extern FileEntry F_data_bg_ap_ap08_map;
+extern FileEntry F_data_bg_ap_ap09TR_tex;
+extern FileEntry F_data_bg_ap_ap09_map;
+extern FileEntry F_data_bg_ap_ap100_cam;
+extern FileEntry F_data_bg_ap_ap100_cld;
+extern FileEntry F_data_bg_ap_ap100_kg2;
+extern FileEntry F_data_bg_ap_ap100_map;
+extern FileEntry F_data_bg_ap_ap101_map;
+extern FileEntry F_data_bg_ap_ap102_map;
+extern FileEntry F_data_bg_ap_ap103TR_tex;
+extern FileEntry F_data_bg_ap_ap103_map;
+extern FileEntry F_data_bg_ap_ap104_cam;
+extern FileEntry F_data_bg_ap_ap104_cld;
+extern FileEntry F_data_bg_ap_ap104_kg2;
+extern FileEntry F_data_bg_ap_ap104_map;
+extern FileEntry F_data_bg_ap_ap105_map;
+extern FileEntry F_data_bg_ap_ap106_map;
+extern FileEntry F_data_bg_ap_ap107TR_tex;
+extern FileEntry F_data_bg_ap_ap107_map;
+extern FileEntry F_data_bg_ap_ap108TR_tex;
+extern FileEntry F_data_bg_ap_ap108_cam;
+extern FileEntry F_data_bg_ap_ap108_cld;
+extern FileEntry F_data_bg_ap_ap108_kg2;
+extern FileEntry F_data_bg_ap_ap108_map;
+extern FileEntry F_data_bg_ap_ap109_map;
+extern FileEntry F_data_bg_ap_ap10_cam;
+extern FileEntry F_data_bg_ap_ap10_cld;
+extern FileEntry F_data_bg_ap_ap10_kg2;
+extern FileEntry F_data_bg_ap_ap10_map;
+extern FileEntry F_data_bg_ap_ap110_map;
+extern FileEntry F_data_bg_ap_ap111_map;
+extern FileEntry F_data_bg_ap_ap11_map;
+extern FileEntry F_data_bg_ap_ap12_map;
+extern FileEntry F_data_bg_ap_ap13TR_tex;
+extern FileEntry F_data_bg_ap_ap13_map;
+extern FileEntry F_data_bg_ap_ap14_cam;
+extern FileEntry F_data_bg_ap_ap14_cld;
+extern FileEntry F_data_bg_ap_ap14_kg2;
+extern FileEntry F_data_bg_ap_ap14_map;
+extern FileEntry F_data_bg_ap_ap15_map;
+extern FileEntry F_data_bg_ap_ap16_map;
+extern FileEntry F_data_bg_ap_ap17TR_tex;
+extern FileEntry F_data_bg_ap_ap17_map;
+extern FileEntry F_data_bg_ap_ap18_cam;
+extern FileEntry F_data_bg_ap_ap18_cld;
+extern FileEntry F_data_bg_ap_ap18_kg2;
+extern FileEntry F_data_bg_ap_ap18_map;
+extern FileEntry F_data_bg_ap_ap19_map;
+extern FileEntry F_data_bg_ap_ap20_map;
+extern FileEntry F_data_bg_ap_ap21TR_tex;
+extern FileEntry F_data_bg_ap_ap21_map;
+extern FileEntry F_data_bg_ap_ap22_cam;
+extern FileEntry F_data_bg_ap_ap22_cld;
+extern FileEntry F_data_bg_ap_ap22_kg2;
+extern FileEntry F_data_bg_ap_ap22_map;
+extern FileEntry F_data_bg_ap_ap23_map;
+extern FileEntry F_data_bg_ap_ap24_map;
+extern FileEntry F_data_bg_ap_ap25TR_tex;
+extern FileEntry F_data_bg_ap_ap25_map;
+extern FileEntry F_data_bg_ap_ap26_cam;
+extern FileEntry F_data_bg_ap_ap26_cld;
+extern FileEntry F_data_bg_ap_ap26_kg2;
+extern FileEntry F_data_bg_ap_ap26_map;
+extern FileEntry F_data_bg_ap_ap27_map;
+extern FileEntry F_data_bg_ap_ap28_map;
+extern FileEntry F_data_bg_ap_ap29TR_tex;
+extern FileEntry F_data_bg_ap_ap29_map;
+extern FileEntry F_data_bg_ap_ap30_cam;
+extern FileEntry F_data_bg_ap_ap30_cld;
+extern FileEntry F_data_bg_ap_ap30_kg2;
+extern FileEntry F_data_bg_ap_ap30_map;
+extern FileEntry F_data_bg_ap_ap31_map;
+extern FileEntry F_data_bg_ap_ap32_map;
+extern FileEntry F_data_bg_ap_ap33TR_tex;
+extern FileEntry F_data_bg_ap_ap33_map;
+extern FileEntry F_data_bg_ap_ap34_cam;
+extern FileEntry F_data_bg_ap_ap34_cld;
+extern FileEntry F_data_bg_ap_ap34_kg2;
+extern FileEntry F_data_bg_ap_ap34_map;
+extern FileEntry F_data_bg_ap_ap35_map;
+extern FileEntry F_data_bg_ap_ap36_map;
+extern FileEntry F_data_bg_ap_ap37TR_tex;
+extern FileEntry F_data_bg_ap_ap37_map;
+extern FileEntry F_data_bg_ap_ap38_cam;
+extern FileEntry F_data_bg_ap_ap38_cld;
+extern FileEntry F_data_bg_ap_ap38_kg2;
+extern FileEntry F_data_bg_ap_ap38_map;
+extern FileEntry F_data_bg_ap_ap39_map;
+extern FileEntry F_data_bg_ap_ap40_map;
+extern FileEntry F_data_bg_ap_ap41TR_tex;
+extern FileEntry F_data_bg_ap_ap41_map;
+extern FileEntry F_data_bg_ap_ap42_cam;
+extern FileEntry F_data_bg_ap_ap42_cld;
+extern FileEntry F_data_bg_ap_ap42_kg2;
+extern FileEntry F_data_bg_ap_ap42_map;
+extern FileEntry F_data_bg_ap_ap43_map;
+extern FileEntry F_data_bg_ap_ap44_map;
+extern FileEntry F_data_bg_ap_ap45TR_tex;
+extern FileEntry F_data_bg_ap_ap45_map;
+extern FileEntry F_data_bg_ap_ap46_cam;
+extern FileEntry F_data_bg_ap_ap46_cld;
+extern FileEntry F_data_bg_ap_ap46_kg2;
+extern FileEntry F_data_bg_ap_ap46_map;
+extern FileEntry F_data_bg_ap_ap47_map;
+extern FileEntry F_data_bg_ap_ap48_map;
+extern FileEntry F_data_bg_ap_ap49TR_tex;
+extern FileEntry F_data_bg_ap_ap49_map;
+extern FileEntry F_data_bg_ap_ap50_cam;
+extern FileEntry F_data_bg_ap_ap50_cld;
+extern FileEntry F_data_bg_ap_ap50_kg2;
+extern FileEntry F_data_bg_ap_ap50_map;
+extern FileEntry F_data_bg_ap_ap51_map;
+extern FileEntry F_data_bg_ap_ap52_map;
+extern FileEntry F_data_bg_ap_ap53TR_tex;
+extern FileEntry F_data_bg_ap_ap53_map;
+extern FileEntry F_data_bg_ap_ap54_cam;
+extern FileEntry F_data_bg_ap_ap54_cld;
+extern FileEntry F_data_bg_ap_ap54_kg2;
+extern FileEntry F_data_bg_ap_ap54_map;
+extern FileEntry F_data_bg_ap_ap55_map;
+extern FileEntry F_data_bg_ap_ap56_map;
+extern FileEntry F_data_bg_ap_ap57TR_tex;
+extern FileEntry F_data_bg_ap_ap57_map;
+extern FileEntry F_data_bg_ap_ap58_cam;
+extern FileEntry F_data_bg_ap_ap58_cld;
+extern FileEntry F_data_bg_ap_ap58_kg2;
+extern FileEntry F_data_bg_ap_ap58_map;
+extern FileEntry F_data_bg_ap_ap59_map;
+extern FileEntry F_data_bg_ap_ap60_map;
+extern FileEntry F_data_bg_ap_ap61TR_tex;
+extern FileEntry F_data_bg_ap_ap61_map;
+extern FileEntry F_data_bg_ap_ap63_map;
+extern FileEntry F_data_bg_ap_ap64_cam;
+extern FileEntry F_data_bg_ap_ap64_cld;
+extern FileEntry F_data_bg_ap_ap64_kg2;
+extern FileEntry F_data_bg_ap_ap64_map;
+extern FileEntry F_data_bg_ap_ap65_map;
+extern FileEntry F_data_bg_ap_ap66_map;
+extern FileEntry F_data_bg_ap_ap67TR_tex;
+extern FileEntry F_data_bg_ap_ap67_map;
+extern FileEntry F_data_bg_ap_ap72_cam;
+extern FileEntry F_data_bg_ap_ap72_cld;
+extern FileEntry F_data_bg_ap_ap72_kg2;
+extern FileEntry F_data_bg_ap_ap72_map;
+extern FileEntry F_data_bg_ap_ap73_map;
+extern FileEntry F_data_bg_ap_ap74_map;
+extern FileEntry F_data_bg_ap_ap75TR_tex;
+extern FileEntry F_data_bg_ap_ap75_map;
+extern FileEntry F_data_bg_ap_ap76_cam;
+extern FileEntry F_data_bg_ap_ap76_cld;
+extern FileEntry F_data_bg_ap_ap76_kg2;
+extern FileEntry F_data_bg_ap_ap76_map;
+extern FileEntry F_data_bg_ap_ap77_map;
+extern FileEntry F_data_bg_ap_ap78_map;
+extern FileEntry F_data_bg_ap_ap79TR_tex;
+extern FileEntry F_data_bg_ap_ap79_map;
+extern FileEntry F_data_bg_ap_ap80_cam;
+extern FileEntry F_data_bg_ap_ap80_cld;
+extern FileEntry F_data_bg_ap_ap80_kg2;
+extern FileEntry F_data_bg_ap_ap80_map;
+extern FileEntry F_data_bg_ap_ap81_map;
+extern FileEntry F_data_bg_ap_ap82_map;
+extern FileEntry F_data_bg_ap_ap83TR_tex;
+extern FileEntry F_data_bg_ap_ap83_map;
+extern FileEntry F_data_bg_ap_ap84_cam;
+extern FileEntry F_data_bg_ap_ap84_cld;
+extern FileEntry F_data_bg_ap_ap84_kg2;
+extern FileEntry F_data_bg_ap_ap84_map;
+extern FileEntry F_data_bg_ap_ap85_map;
+extern FileEntry F_data_bg_ap_ap86_map;
+extern FileEntry F_data_bg_ap_ap87TR_tex;
+extern FileEntry F_data_bg_ap_ap87_map;
+extern FileEntry F_data_bg_ap_ap88_cam;
+extern FileEntry F_data_bg_ap_ap88_cld;
+extern FileEntry F_data_bg_ap_ap88_kg2;
+extern FileEntry F_data_bg_ap_ap88_map;
+extern FileEntry F_data_bg_ap_ap89_map;
+extern FileEntry F_data_bg_ap_ap90_map;
+extern FileEntry F_data_bg_ap_ap91TR_tex;
+extern FileEntry F_data_bg_ap_ap91_map;
+extern FileEntry F_data_bg_ap_ap92_cam;
+extern FileEntry F_data_bg_ap_ap92_cld;
+extern FileEntry F_data_bg_ap_ap92_kg2;
+extern FileEntry F_data_bg_ap_ap92_map;
+extern FileEntry F_data_bg_ap_ap93_map;
+extern FileEntry F_data_bg_ap_ap94_map;
+extern FileEntry F_data_bg_ap_ap95TR_tex;
+extern FileEntry F_data_bg_ap_ap95_map;
+extern FileEntry F_data_bg_ap_ap96_cam;
+extern FileEntry F_data_bg_ap_ap96_cld;
+extern FileEntry F_data_bg_ap_ap96_kg2;
+extern FileEntry F_data_bg_ap_ap96_map;
+extern FileEntry F_data_bg_ap_ap97_map;
+extern FileEntry F_data_bg_ap_ap98_map;
+extern FileEntry F_data_bg_ap_ap99TR_tex;
+extern FileEntry F_data_bg_ap_ap99_map;
+extern FileEntry F_data_bg_ap_apGB_tex;
+extern FileEntry F_data_bg_bw_bw01TR_tex;
+extern FileEntry F_data_bg_bw_bw01_cam;
+extern FileEntry F_data_bg_bw_bw01_cld;
+extern FileEntry F_data_bg_bw_bw01_kg2;
+extern FileEntry F_data_bg_bw_bw01_map;
+extern FileEntry F_data_bg_bw_bw02_map;
+extern FileEntry F_data_bg_bw_bw03_map;
+extern FileEntry F_data_bg_bw_bw04_map;
+extern FileEntry F_data_bg_bw_bw05TR_tex;
+extern FileEntry F_data_bg_bw_bw05_cam;
+extern FileEntry F_data_bg_bw_bw05_cld;
+extern FileEntry F_data_bg_bw_bw05_kg2;
+extern FileEntry F_data_bg_bw_bw05_map;
+extern FileEntry F_data_bg_bw_bw06_map;
+extern FileEntry F_data_bg_bw_bw07_map;
+extern FileEntry F_data_bg_bw_bw08_map;
+extern FileEntry F_data_bg_bw_bw09TR_tex;
+extern FileEntry F_data_bg_bw_bw09_cam;
+extern FileEntry F_data_bg_bw_bw09_cld;
+extern FileEntry F_data_bg_bw_bw09_kg2;
+extern FileEntry F_data_bg_bw_bw09_map;
+extern FileEntry F_data_bg_bw_bw10_map;
+extern FileEntry F_data_bg_bw_bw11_map;
+extern FileEntry F_data_bg_bw_bw12_map;
+extern FileEntry F_data_bg_bw_bwGB_tex;
+extern FileEntry F_data_bg_ca_ca01TR_tex;
+extern FileEntry F_data_bg_ca_ca03_cam;
+extern FileEntry F_data_bg_ca_ca03_cld;
+extern FileEntry F_data_bg_ca_ca03_map;
+extern FileEntry F_data_bg_ca_ca04_cam;
+extern FileEntry F_data_bg_ca_ca04_cld;
+extern FileEntry F_data_bg_ca_ca04_map;
+extern FileEntry F_data_bg_ca_ca08_cam;
+extern FileEntry F_data_bg_ca_ca08_cld;
+extern FileEntry F_data_bg_ca_ca08_map;
+extern FileEntry F_data_bg_ca_ca09_cam;
+extern FileEntry F_data_bg_ca_ca09_cld;
+extern FileEntry F_data_bg_ca_ca09_map;
+extern FileEntry F_data_bg_ca_ca10_cam;
+extern FileEntry F_data_bg_ca_ca10_cld;
+extern FileEntry F_data_bg_ca_ca10_map;
+extern FileEntry F_data_bg_ca_ca11_cam;
+extern FileEntry F_data_bg_ca_ca11_cld;
+extern FileEntry F_data_bg_ca_ca11_map;
+extern FileEntry F_data_bg_ca_ca12_cam;
+extern FileEntry F_data_bg_ca_ca12_cld;
+extern FileEntry F_data_bg_ca_ca12_map;
+extern FileEntry F_data_bg_ca_ca13_cam;
+extern FileEntry F_data_bg_ca_ca13_cld;
+extern FileEntry F_data_bg_ca_ca13_map;
+extern FileEntry F_data_bg_ca_ca14_cam;
+extern FileEntry F_data_bg_ca_ca14_cld;
+extern FileEntry F_data_bg_ca_ca14_map;
+extern FileEntry F_data_bg_ca_ca15_cam;
+extern FileEntry F_data_bg_ca_ca15_cld;
+extern FileEntry F_data_bg_ca_ca15_map;
+extern FileEntry F_data_bg_ca_ca16_cam;
+extern FileEntry F_data_bg_ca_ca16_cld;
+extern FileEntry F_data_bg_ca_ca16_map;
+extern FileEntry F_data_bg_ca_ca17_cam;
+extern FileEntry F_data_bg_ca_ca17_cld;
+extern FileEntry F_data_bg_ca_ca17_map;
+extern FileEntry F_data_bg_ca_ca18_cam;
+extern FileEntry F_data_bg_ca_ca18_cld;
+extern FileEntry F_data_bg_ca_ca18_map;
+extern FileEntry F_data_bg_ca_ca19_cam;
+extern FileEntry F_data_bg_ca_ca19_cld;
+extern FileEntry F_data_bg_ca_ca19_map;
+extern FileEntry F_data_bg_ca_ca20_cam;
+extern FileEntry F_data_bg_ca_ca20_cld;
+extern FileEntry F_data_bg_ca_ca20_map;
+extern FileEntry F_data_bg_ca_ca21_cam;
+extern FileEntry F_data_bg_ca_ca21_cld;
+extern FileEntry F_data_bg_ca_ca21_map;
+extern FileEntry F_data_bg_ca_ca22_cam;
+extern FileEntry F_data_bg_ca_ca22_cld;
+extern FileEntry F_data_bg_ca_ca22_map;
+extern FileEntry F_data_bg_ca_ca23_cam;
+extern FileEntry F_data_bg_ca_ca23_cld;
+extern FileEntry F_data_bg_ca_ca23_map;
+extern FileEntry F_data_bg_ca_ca24_cam;
+extern FileEntry F_data_bg_ca_ca24_cld;
+extern FileEntry F_data_bg_ca_ca24_map;
+extern FileEntry F_data_bg_ca_ca25_cam;
+extern FileEntry F_data_bg_ca_ca25_cld;
+extern FileEntry F_data_bg_ca_ca25_map;
+extern FileEntry F_data_bg_ca_ca26_cam;
+extern FileEntry F_data_bg_ca_ca26_cld;
+extern FileEntry F_data_bg_ca_ca26_map;
+extern FileEntry F_data_bg_ca_ca27_cam;
+extern FileEntry F_data_bg_ca_ca27_cld;
+extern FileEntry F_data_bg_ca_ca27_map;
+extern FileEntry F_data_bg_ca_ca28_cam;
+extern FileEntry F_data_bg_ca_ca28_cld;
+extern FileEntry F_data_bg_ca_ca28_map;
+extern FileEntry F_data_bg_ca_caGB_cam;
+extern FileEntry F_data_bg_ca_caGB_tex;
+extern FileEntry F_data_bg_cb_cb01TR_tex;
+extern FileEntry F_data_bg_cb_cb02_cam;
+extern FileEntry F_data_bg_cb_cb02_cld;
+extern FileEntry F_data_bg_cb_cb02_kg2;
+extern FileEntry F_data_bg_cb_cb02_map;
+extern FileEntry F_data_bg_cb_cb03_cam;
+extern FileEntry F_data_bg_cb_cb03_cld;
+extern FileEntry F_data_bg_cb_cb03_kg2;
+extern FileEntry F_data_bg_cb_cb03_map;
+extern FileEntry F_data_bg_cb_cb04_cam;
+extern FileEntry F_data_bg_cb_cb04_cld;
+extern FileEntry F_data_bg_cb_cb04_kg2;
+extern FileEntry F_data_bg_cb_cb04_map;
+extern FileEntry F_data_bg_cb_cb05_cam;
+extern FileEntry F_data_bg_cb_cb05_cld;
+extern FileEntry F_data_bg_cb_cb05_kg2;
+extern FileEntry F_data_bg_cb_cb05_map;
+extern FileEntry F_data_bg_cb_cb07_cam;
+extern FileEntry F_data_bg_cb_cb07_cld;
+extern FileEntry F_data_bg_cb_cb07_kg2;
+extern FileEntry F_data_bg_cb_cb07_map;
+extern FileEntry F_data_bg_cb_cb10_cam;
+extern FileEntry F_data_bg_cb_cb10_cld;
+extern FileEntry F_data_bg_cb_cb10_kg2;
+extern FileEntry F_data_bg_cb_cb10_map;
+extern FileEntry F_data_bg_cb_cb11_cam;
+extern FileEntry F_data_bg_cb_cb11_cld;
+extern FileEntry F_data_bg_cb_cb11_kg2;
+extern FileEntry F_data_bg_cb_cb11_map;
+extern FileEntry F_data_bg_cb_cb12_cam;
+extern FileEntry F_data_bg_cb_cb12_cld;
+extern FileEntry F_data_bg_cb_cb12_kg2;
+extern FileEntry F_data_bg_cb_cb12_map;
+extern FileEntry F_data_bg_cb_cb13_cam;
+extern FileEntry F_data_bg_cb_cb13_cld;
+extern FileEntry F_data_bg_cb_cb13_kg2;
+extern FileEntry F_data_bg_cb_cb13_map;
+extern FileEntry F_data_bg_cb_cb14_cam;
+extern FileEntry F_data_bg_cb_cb14_cld;
+extern FileEntry F_data_bg_cb_cb14_kg2;
+extern FileEntry F_data_bg_cb_cb14_map;
+extern FileEntry F_data_bg_cb_cb18_cam;
+extern FileEntry F_data_bg_cb_cb18_cld;
+extern FileEntry F_data_bg_cb_cb18_kg2;
+extern FileEntry F_data_bg_cb_cb18_map;
+extern FileEntry F_data_bg_cb_cb19_cam;
+extern FileEntry F_data_bg_cb_cb19_cld;
+extern FileEntry F_data_bg_cb_cb19_kg2;
+extern FileEntry F_data_bg_cb_cb19_map;
+extern FileEntry F_data_bg_cb_cb20_cam;
+extern FileEntry F_data_bg_cb_cb20_cld;
+extern FileEntry F_data_bg_cb_cb20_kg2;
+extern FileEntry F_data_bg_cb_cb20_map;
+extern FileEntry F_data_bg_cb_cb21_cam;
+extern FileEntry F_data_bg_cb_cb21_cld;
+extern FileEntry F_data_bg_cb_cb21_kg2;
+extern FileEntry F_data_bg_cb_cb21_map;
+extern FileEntry F_data_bg_cb_cb22_cam;
+extern FileEntry F_data_bg_cb_cb22_cld;
+extern FileEntry F_data_bg_cb_cb22_kg2;
+extern FileEntry F_data_bg_cb_cb22_map;
+extern FileEntry F_data_bg_cb_cb25_cam;
+extern FileEntry F_data_bg_cb_cb25_cld;
+extern FileEntry F_data_bg_cb_cb25_kg2;
+extern FileEntry F_data_bg_cb_cb25_map;
+extern FileEntry F_data_bg_cb_cb26_cam;
+extern FileEntry F_data_bg_cb_cb26_cld;
+extern FileEntry F_data_bg_cb_cb26_kg2;
+extern FileEntry F_data_bg_cb_cb26_map;
+extern FileEntry F_data_bg_cb_cb27_cam;
+extern FileEntry F_data_bg_cb_cb27_cld;
+extern FileEntry F_data_bg_cb_cb27_kg2;
+extern FileEntry F_data_bg_cb_cb27_map;
+extern FileEntry F_data_bg_cb_cb28_cam;
+extern FileEntry F_data_bg_cb_cb28_cld;
+extern FileEntry F_data_bg_cb_cb28_kg2;
+extern FileEntry F_data_bg_cb_cb28_map;
+extern FileEntry F_data_bg_cb_cb29_cam;
+extern FileEntry F_data_bg_cb_cb29_cld;
+extern FileEntry F_data_bg_cb_cb29_kg2;
+extern FileEntry F_data_bg_cb_cb29_map;
+extern FileEntry F_data_bg_cb_cb30_cam;
+extern FileEntry F_data_bg_cb_cb30_cld;
+extern FileEntry F_data_bg_cb_cb30_kg2;
+extern FileEntry F_data_bg_cb_cb30_map;
+extern FileEntry F_data_bg_cb_cb31_cam;
+extern FileEntry F_data_bg_cb_cb31_cld;
+extern FileEntry F_data_bg_cb_cb31_kg2;
+extern FileEntry F_data_bg_cb_cb31_map;
+extern FileEntry F_data_bg_cb_cb33_cam;
+extern FileEntry F_data_bg_cb_cb33_cld;
+extern FileEntry F_data_bg_cb_cb33_kg2;
+extern FileEntry F_data_bg_cb_cb33_map;
+extern FileEntry F_data_bg_cb_cb34_cam;
+extern FileEntry F_data_bg_cb_cb34_cld;
+extern FileEntry F_data_bg_cb_cb34_kg2;
+extern FileEntry F_data_bg_cb_cb34_map;
+extern FileEntry F_data_bg_cb_cb35_cam;
+extern FileEntry F_data_bg_cb_cb35_cld;
+extern FileEntry F_data_bg_cb_cb35_kg2;
+extern FileEntry F_data_bg_cb_cb35_map;
+extern FileEntry F_data_bg_cb_cb36_cam;
+extern FileEntry F_data_bg_cb_cb36_cld;
+extern FileEntry F_data_bg_cb_cb36_kg2;
+extern FileEntry F_data_bg_cb_cb36_map;
+extern FileEntry F_data_bg_cb_cb37_cam;
+extern FileEntry F_data_bg_cb_cb37_cld;
+extern FileEntry F_data_bg_cb_cb37_kg2;
+extern FileEntry F_data_bg_cb_cb37_map;
+extern FileEntry F_data_bg_cb_cb38_cam;
+extern FileEntry F_data_bg_cb_cb38_cld;
+extern FileEntry F_data_bg_cb_cb38_kg2;
+extern FileEntry F_data_bg_cb_cb38_map;
+extern FileEntry F_data_bg_cb_cb39_cam;
+extern FileEntry F_data_bg_cb_cb39_cld;
+extern FileEntry F_data_bg_cb_cb39_kg2;
+extern FileEntry F_data_bg_cb_cb39_map;
+extern FileEntry F_data_bg_cb_cb41_cam;
+extern FileEntry F_data_bg_cb_cb41_cld;
+extern FileEntry F_data_bg_cb_cb41_kg2;
+extern FileEntry F_data_bg_cb_cb41_map;
+extern FileEntry F_data_bg_cb_cb42_cam;
+extern FileEntry F_data_bg_cb_cb42_cld;
+extern FileEntry F_data_bg_cb_cb42_kg2;
+extern FileEntry F_data_bg_cb_cb42_map;
+extern FileEntry F_data_bg_cb_cb44_cam;
+extern FileEntry F_data_bg_cb_cb44_cld;
+extern FileEntry F_data_bg_cb_cb44_kg2;
+extern FileEntry F_data_bg_cb_cb44_map;
+extern FileEntry F_data_bg_cb_cb45_cam;
+extern FileEntry F_data_bg_cb_cb45_cld;
+extern FileEntry F_data_bg_cb_cb45_kg2;
+extern FileEntry F_data_bg_cb_cb45_map;
+extern FileEntry F_data_bg_cb_cb46_cam;
+extern FileEntry F_data_bg_cb_cb46_cld;
+extern FileEntry F_data_bg_cb_cb46_kg2;
+extern FileEntry F_data_bg_cb_cb46_map;
+extern FileEntry F_data_bg_cb_cb47_cam;
+extern FileEntry F_data_bg_cb_cb47_cld;
+extern FileEntry F_data_bg_cb_cb47_kg2;
+extern FileEntry F_data_bg_cb_cb47_map;
+extern FileEntry F_data_bg_cb_cb49_cam;
+extern FileEntry F_data_bg_cb_cb49_cld;
+extern FileEntry F_data_bg_cb_cb49_kg2;
+extern FileEntry F_data_bg_cb_cb49_map;
+extern FileEntry F_data_bg_cb_cb50_cam;
+extern FileEntry F_data_bg_cb_cb50_cld;
+extern FileEntry F_data_bg_cb_cb50_kg2;
+extern FileEntry F_data_bg_cb_cb50_map;
+extern FileEntry F_data_bg_cb_cb51_cam;
+extern FileEntry F_data_bg_cb_cb51_cld;
+extern FileEntry F_data_bg_cb_cb51_kg2;
+extern FileEntry F_data_bg_cb_cb51_map;
+extern FileEntry F_data_bg_cb_cb52_cam;
+extern FileEntry F_data_bg_cb_cb52_cld;
+extern FileEntry F_data_bg_cb_cb52_kg2;
+extern FileEntry F_data_bg_cb_cb52_map;
+extern FileEntry F_data_bg_cb_cb53_cam;
+extern FileEntry F_data_bg_cb_cb53_cld;
+extern FileEntry F_data_bg_cb_cb53_kg2;
+extern FileEntry F_data_bg_cb_cb53_map;
+extern FileEntry F_data_bg_cb_cb54TR_tex;
+extern FileEntry F_data_bg_cb_cb54_cam;
+extern FileEntry F_data_bg_cb_cb54_cld;
+extern FileEntry F_data_bg_cb_cb54_kg2;
+extern FileEntry F_data_bg_cb_cb54_map;
+extern FileEntry F_data_bg_cb_cb55_cam;
+extern FileEntry F_data_bg_cb_cb55_cld;
+extern FileEntry F_data_bg_cb_cb55_kg2;
+extern FileEntry F_data_bg_cb_cb55_map;
+extern FileEntry F_data_bg_cb_cb57_cam;
+extern FileEntry F_data_bg_cb_cb57_cld;
+extern FileEntry F_data_bg_cb_cb57_kg2;
+extern FileEntry F_data_bg_cb_cb57_map;
+extern FileEntry F_data_bg_cb_cb58_cam;
+extern FileEntry F_data_bg_cb_cb58_cld;
+extern FileEntry F_data_bg_cb_cb58_kg2;
+extern FileEntry F_data_bg_cb_cb58_map;
+extern FileEntry F_data_bg_cb_cb59_cam;
+extern FileEntry F_data_bg_cb_cb59_cld;
+extern FileEntry F_data_bg_cb_cb59_kg2;
+extern FileEntry F_data_bg_cb_cb59_map;
+extern FileEntry F_data_bg_cb_cb60_cam;
+extern FileEntry F_data_bg_cb_cb60_cld;
+extern FileEntry F_data_bg_cb_cb60_map;
+extern FileEntry F_data_bg_cb_cb61_cam;
+extern FileEntry F_data_bg_cb_cb61_cld;
+extern FileEntry F_data_bg_cb_cb61_map;
+extern FileEntry F_data_bg_cb_cb62_cam;
+extern FileEntry F_data_bg_cb_cb62_cld;
+extern FileEntry F_data_bg_cb_cb62_map;
+extern FileEntry F_data_bg_cb_cb63_cam;
+extern FileEntry F_data_bg_cb_cb63_cld;
+extern FileEntry F_data_bg_cb_cb63_map;
+extern FileEntry F_data_bg_cb_cb64_cam;
+extern FileEntry F_data_bg_cb_cb64_cld;
+extern FileEntry F_data_bg_cb_cb64_kg2;
+extern FileEntry F_data_bg_cb_cb64_map;
+extern FileEntry F_data_bg_cb_cb65_cam;
+extern FileEntry F_data_bg_cb_cb65_map;
+extern FileEntry F_data_bg_cb_cb66_cam;
+extern FileEntry F_data_bg_cb_cb66_map;
+extern FileEntry F_data_bg_cb_cb67_cam;
+extern FileEntry F_data_bg_cb_cb67_cld;
+extern FileEntry F_data_bg_cb_cb67_kg2;
+extern FileEntry F_data_bg_cb_cb67_map;
+extern FileEntry F_data_bg_cb_cb68_cam;
+extern FileEntry F_data_bg_cb_cb68_cld;
+extern FileEntry F_data_bg_cb_cb68_map;
+extern FileEntry F_data_bg_cb_cb69_cam;
+extern FileEntry F_data_bg_cb_cb69_map;
+extern FileEntry F_data_bg_cb_cbGB_cam;
+extern FileEntry F_data_bg_cb_cbGB_tex;
+extern FileEntry F_data_bg_cc_cc01TR_tex;
+extern FileEntry F_data_bg_cc_cc01_cam;
+extern FileEntry F_data_bg_cc_cc01_cld;
+extern FileEntry F_data_bg_cc_cc01_kg2;
+extern FileEntry F_data_bg_cc_cc01_map;
+extern FileEntry F_data_bg_cc_cc02_cam;
+extern FileEntry F_data_bg_cc_cc02_cld;
+extern FileEntry F_data_bg_cc_cc02_kg2;
+extern FileEntry F_data_bg_cc_cc02_map;
+extern FileEntry F_data_bg_cc_cc03_cam;
+extern FileEntry F_data_bg_cc_cc03_cld;
+extern FileEntry F_data_bg_cc_cc03_kg2;
+extern FileEntry F_data_bg_cc_cc03_map;
+extern FileEntry F_data_bg_cc_cc04_cam;
+extern FileEntry F_data_bg_cc_cc04_cld;
+extern FileEntry F_data_bg_cc_cc04_kg2;
+extern FileEntry F_data_bg_cc_cc04_map;
+extern FileEntry F_data_bg_cc_cc05_cam;
+extern FileEntry F_data_bg_cc_cc05_cld;
+extern FileEntry F_data_bg_cc_cc05_kg2;
+extern FileEntry F_data_bg_cc_cc05_map;
+extern FileEntry F_data_bg_cc_cc06_cam;
+extern FileEntry F_data_bg_cc_cc06_cld;
+extern FileEntry F_data_bg_cc_cc06_kg2;
+extern FileEntry F_data_bg_cc_cc06_map;
+extern FileEntry F_data_bg_cc_cc07_cam;
+extern FileEntry F_data_bg_cc_cc07_cld;
+extern FileEntry F_data_bg_cc_cc07_kg2;
+extern FileEntry F_data_bg_cc_cc07_map;
+extern FileEntry F_data_bg_cc_cc08_cam;
+extern FileEntry F_data_bg_cc_cc08_cld;
+extern FileEntry F_data_bg_cc_cc08_kg2;
+extern FileEntry F_data_bg_cc_cc08_map;
+extern FileEntry F_data_bg_cc_cc09_cam;
+extern FileEntry F_data_bg_cc_cc09_cld;
+extern FileEntry F_data_bg_cc_cc09_kg2;
+extern FileEntry F_data_bg_cc_cc09_map;
+extern FileEntry F_data_bg_cc_cc10_cam;
+extern FileEntry F_data_bg_cc_cc10_cld;
+extern FileEntry F_data_bg_cc_cc10_kg2;
+extern FileEntry F_data_bg_cc_cc10_map;
+extern FileEntry F_data_bg_cc_cc11_cam;
+extern FileEntry F_data_bg_cc_cc11_cld;
+extern FileEntry F_data_bg_cc_cc11_kg2;
+extern FileEntry F_data_bg_cc_cc11_map;
+extern FileEntry F_data_bg_cc_cc12_cam;
+extern FileEntry F_data_bg_cc_cc12_cld;
+extern FileEntry F_data_bg_cc_cc12_kg2;
+extern FileEntry F_data_bg_cc_cc12_map;
+extern FileEntry F_data_bg_cc_cc13_cam;
+extern FileEntry F_data_bg_cc_cc13_cld;
+extern FileEntry F_data_bg_cc_cc13_kg2;
+extern FileEntry F_data_bg_cc_cc13_map;
+extern FileEntry F_data_bg_cc_cc14_cam;
+extern FileEntry F_data_bg_cc_cc14_cld;
+extern FileEntry F_data_bg_cc_cc14_kg2;
+extern FileEntry F_data_bg_cc_cc14_map;
+extern FileEntry F_data_bg_cc_cc15_cam;
+extern FileEntry F_data_bg_cc_cc15_cld;
+extern FileEntry F_data_bg_cc_cc15_kg2;
+extern FileEntry F_data_bg_cc_cc15_map;
+extern FileEntry F_data_bg_cc_cc16_cam;
+extern FileEntry F_data_bg_cc_cc16_cld;
+extern FileEntry F_data_bg_cc_cc16_kg2;
+extern FileEntry F_data_bg_cc_cc16_map;
+extern FileEntry F_data_bg_cc_cc17_cam;
+extern FileEntry F_data_bg_cc_cc17_cld;
+extern FileEntry F_data_bg_cc_cc17_kg2;
+extern FileEntry F_data_bg_cc_cc17_map;
+extern FileEntry F_data_bg_cc_cc18_cam;
+extern FileEntry F_data_bg_cc_cc18_cld;
+extern FileEntry F_data_bg_cc_cc18_kg2;
+extern FileEntry F_data_bg_cc_cc18_map;
+extern FileEntry F_data_bg_cc_cc19_cam;
+extern FileEntry F_data_bg_cc_cc19_cld;
+extern FileEntry F_data_bg_cc_cc19_kg2;
+extern FileEntry F_data_bg_cc_cc19_map;
+extern FileEntry F_data_bg_cc_cc20_cam;
+extern FileEntry F_data_bg_cc_cc20_cld;
+extern FileEntry F_data_bg_cc_cc20_kg2;
+extern FileEntry F_data_bg_cc_cc20_map;
+extern FileEntry F_data_bg_cc_cc21_cam;
+extern FileEntry F_data_bg_cc_cc21_cld;
+extern FileEntry F_data_bg_cc_cc21_kg2;
+extern FileEntry F_data_bg_cc_cc21_map;
+extern FileEntry F_data_bg_cc_cc22_cam;
+extern FileEntry F_data_bg_cc_cc22_cld;
+extern FileEntry F_data_bg_cc_cc22_kg2;
+extern FileEntry F_data_bg_cc_cc22_map;
+extern FileEntry F_data_bg_cc_cc23_cam;
+extern FileEntry F_data_bg_cc_cc23_cld;
+extern FileEntry F_data_bg_cc_cc23_kg2;
+extern FileEntry F_data_bg_cc_cc23_map;
+extern FileEntry F_data_bg_cc_cc24_cam;
+extern FileEntry F_data_bg_cc_cc24_cld;
+extern FileEntry F_data_bg_cc_cc24_kg2;
+extern FileEntry F_data_bg_cc_cc24_map;
+extern FileEntry F_data_bg_cc_cc25_cam;
+extern FileEntry F_data_bg_cc_cc25_cld;
+extern FileEntry F_data_bg_cc_cc25_kg2;
+extern FileEntry F_data_bg_cc_cc25_map;
+extern FileEntry F_data_bg_cc_cc26_cam;
+extern FileEntry F_data_bg_cc_cc26_cld;
+extern FileEntry F_data_bg_cc_cc26_kg2;
+extern FileEntry F_data_bg_cc_cc26_map;
+extern FileEntry F_data_bg_cc_cc27_cam;
+extern FileEntry F_data_bg_cc_cc27_cld;
+extern FileEntry F_data_bg_cc_cc27_kg2;
+extern FileEntry F_data_bg_cc_cc27_map;
+extern FileEntry F_data_bg_cc_cc28_cam;
+extern FileEntry F_data_bg_cc_cc28_cld;
+extern FileEntry F_data_bg_cc_cc28_kg2;
+extern FileEntry F_data_bg_cc_cc28_map;
+extern FileEntry F_data_bg_cc_cc29_cam;
+extern FileEntry F_data_bg_cc_cc29_cld;
+extern FileEntry F_data_bg_cc_cc29_kg2;
+extern FileEntry F_data_bg_cc_cc29_map;
+extern FileEntry F_data_bg_cc_cc30_cam;
+extern FileEntry F_data_bg_cc_cc30_cld;
+extern FileEntry F_data_bg_cc_cc30_kg2;
+extern FileEntry F_data_bg_cc_cc30_map;
+extern FileEntry F_data_bg_cc_cc31_cam;
+extern FileEntry F_data_bg_cc_cc31_cld;
+extern FileEntry F_data_bg_cc_cc31_kg2;
+extern FileEntry F_data_bg_cc_cc31_map;
+extern FileEntry F_data_bg_cc_cc32_cam;
+extern FileEntry F_data_bg_cc_cc32_cld;
+extern FileEntry F_data_bg_cc_cc32_kg2;
+extern FileEntry F_data_bg_cc_cc32_map;
+extern FileEntry F_data_bg_cc_cc33_cam;
+extern FileEntry F_data_bg_cc_cc33_cld;
+extern FileEntry F_data_bg_cc_cc33_kg2;
+extern FileEntry F_data_bg_cc_cc33_map;
+extern FileEntry F_data_bg_cc_cc34_cam;
+extern FileEntry F_data_bg_cc_cc34_cld;
+extern FileEntry F_data_bg_cc_cc34_kg2;
+extern FileEntry F_data_bg_cc_cc34_map;
+extern FileEntry F_data_bg_cc_cc35_cam;
+extern FileEntry F_data_bg_cc_cc35_cld;
+extern FileEntry F_data_bg_cc_cc35_kg2;
+extern FileEntry F_data_bg_cc_cc35_map;
+extern FileEntry F_data_bg_cc_cc36_cam;
+extern FileEntry F_data_bg_cc_cc36_cld;
+extern FileEntry F_data_bg_cc_cc36_kg2;
+extern FileEntry F_data_bg_cc_cc36_map;
+extern FileEntry F_data_bg_cc_cc37_cam;
+extern FileEntry F_data_bg_cc_cc37_cld;
+extern FileEntry F_data_bg_cc_cc37_kg2;
+extern FileEntry F_data_bg_cc_cc37_map;
+extern FileEntry F_data_bg_cc_cc38_cam;
+extern FileEntry F_data_bg_cc_cc38_cld;
+extern FileEntry F_data_bg_cc_cc38_kg2;
+extern FileEntry F_data_bg_cc_cc38_map;
+extern FileEntry F_data_bg_cc_cc39_cam;
+extern FileEntry F_data_bg_cc_cc39_cld;
+extern FileEntry F_data_bg_cc_cc39_kg2;
+extern FileEntry F_data_bg_cc_cc39_map;
+extern FileEntry F_data_bg_cc_cc40_cam;
+extern FileEntry F_data_bg_cc_cc40_cld;
+extern FileEntry F_data_bg_cc_cc40_kg2;
+extern FileEntry F_data_bg_cc_cc40_map;
+extern FileEntry F_data_bg_cc_cc41_cam;
+extern FileEntry F_data_bg_cc_cc41_cld;
+extern FileEntry F_data_bg_cc_cc41_kg2;
+extern FileEntry F_data_bg_cc_cc41_map;
+extern FileEntry F_data_bg_cc_cc42_cam;
+extern FileEntry F_data_bg_cc_cc42_cld;
+extern FileEntry F_data_bg_cc_cc42_kg2;
+extern FileEntry F_data_bg_cc_cc42_map;
+extern FileEntry F_data_bg_cc_cc43_cam;
+extern FileEntry F_data_bg_cc_cc43_cld;
+extern FileEntry F_data_bg_cc_cc43_kg2;
+extern FileEntry F_data_bg_cc_cc43_map;
+extern FileEntry F_data_bg_cc_cc44_cam;
+extern FileEntry F_data_bg_cc_cc44_cld;
+extern FileEntry F_data_bg_cc_cc44_kg2;
+extern FileEntry F_data_bg_cc_cc44_map;
+extern FileEntry F_data_bg_cc_cc45_cam;
+extern FileEntry F_data_bg_cc_cc45_cld;
+extern FileEntry F_data_bg_cc_cc45_kg2;
+extern FileEntry F_data_bg_cc_cc45_map;
+extern FileEntry F_data_bg_cc_cc46_cam;
+extern FileEntry F_data_bg_cc_cc46_cld;
+extern FileEntry F_data_bg_cc_cc46_kg2;
+extern FileEntry F_data_bg_cc_cc46_map;
+extern FileEntry F_data_bg_cc_cc47_cam;
+extern FileEntry F_data_bg_cc_cc47_cld;
+extern FileEntry F_data_bg_cc_cc47_kg2;
+extern FileEntry F_data_bg_cc_cc47_map;
+extern FileEntry F_data_bg_cc_cc48_cam;
+extern FileEntry F_data_bg_cc_cc48_cld;
+extern FileEntry F_data_bg_cc_cc48_kg2;
+extern FileEntry F_data_bg_cc_cc48_map;
+extern FileEntry F_data_bg_cc_cc49_cam;
+extern FileEntry F_data_bg_cc_cc49_cld;
+extern FileEntry F_data_bg_cc_cc49_kg2;
+extern FileEntry F_data_bg_cc_cc49_map;
+extern FileEntry F_data_bg_cc_cc50_cam;
+extern FileEntry F_data_bg_cc_cc50_cld;
+extern FileEntry F_data_bg_cc_cc50_kg2;
+extern FileEntry F_data_bg_cc_cc50_map;
+extern FileEntry F_data_bg_cc_cc51_cam;
+extern FileEntry F_data_bg_cc_cc51_cld;
+extern FileEntry F_data_bg_cc_cc51_kg2;
+extern FileEntry F_data_bg_cc_cc51_map;
+extern FileEntry F_data_bg_cc_cc52_cam;
+extern FileEntry F_data_bg_cc_cc52_cld;
+extern FileEntry F_data_bg_cc_cc52_kg2;
+extern FileEntry F_data_bg_cc_cc52_map;
+extern FileEntry F_data_bg_cc_cc53_cam;
+extern FileEntry F_data_bg_cc_cc53_cld;
+extern FileEntry F_data_bg_cc_cc53_kg2;
+extern FileEntry F_data_bg_cc_cc53_map;
+extern FileEntry F_data_bg_cc_cc54_cam;
+extern FileEntry F_data_bg_cc_cc54_cld;
+extern FileEntry F_data_bg_cc_cc54_kg2;
+extern FileEntry F_data_bg_cc_cc54_map;
+extern FileEntry F_data_bg_cc_cc55_cam;
+extern FileEntry F_data_bg_cc_cc55_cld;
+extern FileEntry F_data_bg_cc_cc55_kg2;
+extern FileEntry F_data_bg_cc_cc55_map;
+extern FileEntry F_data_bg_cc_cc56_cam;
+extern FileEntry F_data_bg_cc_cc56_cld;
+extern FileEntry F_data_bg_cc_cc56_kg2;
+extern FileEntry F_data_bg_cc_cc56_map;
+extern FileEntry F_data_bg_cc_cc57_cam;
+extern FileEntry F_data_bg_cc_cc57_cld;
+extern FileEntry F_data_bg_cc_cc57_kg2;
+extern FileEntry F_data_bg_cc_cc57_map;
+extern FileEntry F_data_bg_cc_cc60_cam;
+extern FileEntry F_data_bg_cc_cc60_cld;
+extern FileEntry F_data_bg_cc_cc60_kg2;
+extern FileEntry F_data_bg_cc_cc60_map;
+extern FileEntry F_data_bg_cc_cc61_cam;
+extern FileEntry F_data_bg_cc_cc61_map;
+extern FileEntry F_data_bg_cc_cc62_cam;
+extern FileEntry F_data_bg_cc_cc62_cld;
+extern FileEntry F_data_bg_cc_cc62_kg2;
+extern FileEntry F_data_bg_cc_cc62_map;
+extern FileEntry F_data_bg_cc_cc63_cam;
+extern FileEntry F_data_bg_cc_cc63_cld;
+extern FileEntry F_data_bg_cc_cc63_kg2;
+extern FileEntry F_data_bg_cc_cc63_map;
+extern FileEntry F_data_bg_cc_cc64_cam;
+extern FileEntry F_data_bg_cc_cc64_cld;
+extern FileEntry F_data_bg_cc_cc64_kg2;
+extern FileEntry F_data_bg_cc_cc64_map;
+extern FileEntry F_data_bg_cc_cc65_cam;
+extern FileEntry F_data_bg_cc_cc65_cld;
+extern FileEntry F_data_bg_cc_cc65_kg2;
+extern FileEntry F_data_bg_cc_cc65_map;
+extern FileEntry F_data_bg_cc_cc66_cam;
+extern FileEntry F_data_bg_cc_cc66_cld;
+extern FileEntry F_data_bg_cc_cc66_kg2;
+extern FileEntry F_data_bg_cc_cc66_map;
+extern FileEntry F_data_bg_cc_cc67_cam;
+extern FileEntry F_data_bg_cc_cc67_cld;
+extern FileEntry F_data_bg_cc_cc67_kg2;
+extern FileEntry F_data_bg_cc_cc67_map;
+extern FileEntry F_data_bg_cc_cc68_cam;
+extern FileEntry F_data_bg_cc_cc68_cld;
+extern FileEntry F_data_bg_cc_cc68_kg2;
+extern FileEntry F_data_bg_cc_cc68_map;
+extern FileEntry F_data_bg_cc_cc69_cam;
+extern FileEntry F_data_bg_cc_cc69_cld;
+extern FileEntry F_data_bg_cc_cc69_kg2;
+extern FileEntry F_data_bg_cc_cc69_map;
+extern FileEntry F_data_bg_cc_cc70_cam;
+extern FileEntry F_data_bg_cc_cc70_cld;
+extern FileEntry F_data_bg_cc_cc70_kg2;
+extern FileEntry F_data_bg_cc_cc70_map;
+extern FileEntry F_data_bg_cc_cc71_cam;
+extern FileEntry F_data_bg_cc_cc71_cld;
+extern FileEntry F_data_bg_cc_cc71_kg2;
+extern FileEntry F_data_bg_cc_cc71_map;
+extern FileEntry F_data_bg_cc_cc72_cam;
+extern FileEntry F_data_bg_cc_cc72_cld;
+extern FileEntry F_data_bg_cc_cc72_kg2;
+extern FileEntry F_data_bg_cc_cc72_map;
+extern FileEntry F_data_bg_cc_cc73_cam;
+extern FileEntry F_data_bg_cc_cc73_map;
+extern FileEntry F_data_bg_cc_cc74_cam;
+extern FileEntry F_data_bg_cc_cc74_cld;
+extern FileEntry F_data_bg_cc_cc74_kg2;
+extern FileEntry F_data_bg_cc_cc74_map;
+extern FileEntry F_data_bg_cc_cc75_cam;
+extern FileEntry F_data_bg_cc_cc75_cld;
+extern FileEntry F_data_bg_cc_cc75_kg2;
+extern FileEntry F_data_bg_cc_cc75_map;
+extern FileEntry F_data_bg_cc_cc76_cam;
+extern FileEntry F_data_bg_cc_cc76_cld;
+extern FileEntry F_data_bg_cc_cc76_kg2;
+extern FileEntry F_data_bg_cc_cc76_map;
+extern FileEntry F_data_bg_cc_cc77_cam;
+extern FileEntry F_data_bg_cc_cc77_cld;
+extern FileEntry F_data_bg_cc_cc77_kg2;
+extern FileEntry F_data_bg_cc_cc77_map;
+extern FileEntry F_data_bg_cc_ccGB_cam;
+extern FileEntry F_data_bg_cc_ccGB_tex;
+extern FileEntry F_data_bg_cc_ccTR_tex;
+extern FileEntry F_data_bg_cd_cd01TR_tex;
+extern FileEntry F_data_bg_cd_cd01_cam;
+extern FileEntry F_data_bg_cd_cd01_cld;
+extern FileEntry F_data_bg_cd_cd01_map;
+extern FileEntry F_data_bg_cd_cd02_cam;
+extern FileEntry F_data_bg_cd_cd02_cld;
+extern FileEntry F_data_bg_cd_cd02_map;
+extern FileEntry F_data_bg_cd_cd04_cam;
+extern FileEntry F_data_bg_cd_cd04_map;
+extern FileEntry F_data_bg_cd_cd05_cam;
+extern FileEntry F_data_bg_cd_cd05_cld;
+extern FileEntry F_data_bg_cd_cd05_map;
+extern FileEntry F_data_bg_cd_cd06_cam;
+extern FileEntry F_data_bg_cd_cd06_cld;
+extern FileEntry F_data_bg_cd_cd06_map;
+extern FileEntry F_data_bg_cd_cd10_cam;
+extern FileEntry F_data_bg_cd_cd10_map;
+extern FileEntry F_data_bg_cd_cd11_cam;
+extern FileEntry F_data_bg_cd_cd11_map;
+extern FileEntry F_data_bg_cd_cdGB_cam;
+extern FileEntry F_data_bg_cd_cdGB_tex;
+extern FileEntry F_data_bg_er_er01TR_tex;
+extern FileEntry F_data_bg_er_er01_cam;
+extern FileEntry F_data_bg_er_er01_cld;
+extern FileEntry F_data_bg_er_er01_map;
+extern FileEntry F_data_bg_er_er02_map;
+extern FileEntry F_data_bg_er_er03_map;
+extern FileEntry F_data_bg_er_er04_map;
+extern FileEntry F_data_bg_er_er05_cam;
+extern FileEntry F_data_bg_er_er05_cld;
+extern FileEntry F_data_bg_er_er05_kg2;
+extern FileEntry F_data_bg_er_er05_map;
+extern FileEntry F_data_bg_er_er06_map;
+extern FileEntry F_data_bg_er_er09TR_tex;
+extern FileEntry F_data_bg_er_er09_cam;
+extern FileEntry F_data_bg_er_er09_cld;
+extern FileEntry F_data_bg_er_er09_kg2;
+extern FileEntry F_data_bg_er_er09_map;
+extern FileEntry F_data_bg_er_er10_map;
+extern FileEntry F_data_bg_er_er11_map;
+extern FileEntry F_data_bg_er_er12_map;
+extern FileEntry F_data_bg_er_er13TR_tex;
+extern FileEntry F_data_bg_er_er13_cam;
+extern FileEntry F_data_bg_er_er13_cld;
+extern FileEntry F_data_bg_er_er13_kg2;
+extern FileEntry F_data_bg_er_er13_map;
+extern FileEntry F_data_bg_er_er14_map;
+extern FileEntry F_data_bg_er_er15_map;
+extern FileEntry F_data_bg_er_er16_map;
+extern FileEntry F_data_bg_hp_hp01_cam;
+extern FileEntry F_data_bg_hp_hp01_cld;
+extern FileEntry F_data_bg_hp_hp01_kg2;
+extern FileEntry F_data_bg_hp_hp01_map;
+extern FileEntry F_data_bg_hp_hp02_map;
+extern FileEntry F_data_bg_hp_hp03_map;
+extern FileEntry F_data_bg_hp_hp04_map;
+extern FileEntry F_data_bg_hp_hp05TR_tex;
+extern FileEntry F_data_bg_hp_hp05_cam;
+extern FileEntry F_data_bg_hp_hp05_cld;
+extern FileEntry F_data_bg_hp_hp05_kg2;
+extern FileEntry F_data_bg_hp_hp05_map;
+extern FileEntry F_data_bg_hp_hp06_map;
+extern FileEntry F_data_bg_hp_hp07_map;
+extern FileEntry F_data_bg_hp_hp08_map;
+extern FileEntry F_data_bg_hp_hp09_cam;
+extern FileEntry F_data_bg_hp_hp09_cld;
+extern FileEntry F_data_bg_hp_hp09_kg2;
+extern FileEntry F_data_bg_hp_hp09_map;
+extern FileEntry F_data_bg_hp_hp101_cam;
+extern FileEntry F_data_bg_hp_hp101_cld;
+extern FileEntry F_data_bg_hp_hp101_kg2;
+extern FileEntry F_data_bg_hp_hp101_map;
+extern FileEntry F_data_bg_hp_hp102_map;
+extern FileEntry F_data_bg_hp_hp103_map;
+extern FileEntry F_data_bg_hp_hp104_map;
+extern FileEntry F_data_bg_hp_hp105TR_tex;
+extern FileEntry F_data_bg_hp_hp105_cam;
+extern FileEntry F_data_bg_hp_hp105_cld;
+extern FileEntry F_data_bg_hp_hp105_kg2;
+extern FileEntry F_data_bg_hp_hp105_map;
+extern FileEntry F_data_bg_hp_hp106_map;
+extern FileEntry F_data_bg_hp_hp107_map;
+extern FileEntry F_data_bg_hp_hp108_map;
+extern FileEntry F_data_bg_hp_hp109_cam;
+extern FileEntry F_data_bg_hp_hp109_cld;
+extern FileEntry F_data_bg_hp_hp109_kg2;
+extern FileEntry F_data_bg_hp_hp109_map;
+extern FileEntry F_data_bg_hp_hp10_map;
+extern FileEntry F_data_bg_hp_hp110_map;
+extern FileEntry F_data_bg_hp_hp111_map;
+extern FileEntry F_data_bg_hp_hp112_map;
+extern FileEntry F_data_bg_hp_hp113TR_tex;
+extern FileEntry F_data_bg_hp_hp113_cam;
+extern FileEntry F_data_bg_hp_hp113_cld;
+extern FileEntry F_data_bg_hp_hp113_kg2;
+extern FileEntry F_data_bg_hp_hp113_map;
+extern FileEntry F_data_bg_hp_hp114_map;
+extern FileEntry F_data_bg_hp_hp115_map;
+extern FileEntry F_data_bg_hp_hp116TR_tex;
+extern FileEntry F_data_bg_hp_hp116_map;
+extern FileEntry F_data_bg_hp_hp11_map;
+extern FileEntry F_data_bg_hp_hp121_cam;
+extern FileEntry F_data_bg_hp_hp121_cld;
+extern FileEntry F_data_bg_hp_hp121_kg2;
+extern FileEntry F_data_bg_hp_hp121_map;
+extern FileEntry F_data_bg_hp_hp122_map;
+extern FileEntry F_data_bg_hp_hp123_map;
+extern FileEntry F_data_bg_hp_hp124TR_tex;
+extern FileEntry F_data_bg_hp_hp124_map;
+extern FileEntry F_data_bg_hp_hp125_cam;
+extern FileEntry F_data_bg_hp_hp125_cld;
+extern FileEntry F_data_bg_hp_hp125_kg2;
+extern FileEntry F_data_bg_hp_hp125_map;
+extern FileEntry F_data_bg_hp_hp126_map;
+extern FileEntry F_data_bg_hp_hp127_map;
+extern FileEntry F_data_bg_hp_hp128TR_tex;
+extern FileEntry F_data_bg_hp_hp128_map;
+extern FileEntry F_data_bg_hp_hp12TR_tex;
+extern FileEntry F_data_bg_hp_hp12_map;
+extern FileEntry F_data_bg_hp_hp133TR_tex;
+extern FileEntry F_data_bg_hp_hp133_cam;
+extern FileEntry F_data_bg_hp_hp133_cld;
+extern FileEntry F_data_bg_hp_hp133_kg2;
+extern FileEntry F_data_bg_hp_hp133_map;
+extern FileEntry F_data_bg_hp_hp134_map;
+extern FileEntry F_data_bg_hp_hp135_map;
+extern FileEntry F_data_bg_hp_hp136_map;
+extern FileEntry F_data_bg_hp_hp137_cam;
+extern FileEntry F_data_bg_hp_hp137_cld;
+extern FileEntry F_data_bg_hp_hp137_kg2;
+extern FileEntry F_data_bg_hp_hp137_map;
+extern FileEntry F_data_bg_hp_hp138_map;
+extern FileEntry F_data_bg_hp_hp139_map;
+extern FileEntry F_data_bg_hp_hp13_cam;
+extern FileEntry F_data_bg_hp_hp13_cld;
+extern FileEntry F_data_bg_hp_hp13_kg2;
+extern FileEntry F_data_bg_hp_hp13_map;
+extern FileEntry F_data_bg_hp_hp140TR_tex;
+extern FileEntry F_data_bg_hp_hp140_map;
+extern FileEntry F_data_bg_hp_hp145_cam;
+extern FileEntry F_data_bg_hp_hp145_cld;
+extern FileEntry F_data_bg_hp_hp145_kg2;
+extern FileEntry F_data_bg_hp_hp145_map;
+extern FileEntry F_data_bg_hp_hp146_map;
+extern FileEntry F_data_bg_hp_hp147_map;
+extern FileEntry F_data_bg_hp_hp148TR_tex;
+extern FileEntry F_data_bg_hp_hp148_map;
+extern FileEntry F_data_bg_hp_hp14_map;
+extern FileEntry F_data_bg_hp_hp150_cam;
+extern FileEntry F_data_bg_hp_hp150_cld;
+extern FileEntry F_data_bg_hp_hp150_kg2;
+extern FileEntry F_data_bg_hp_hp150_map;
+extern FileEntry F_data_bg_hp_hp151_map;
+extern FileEntry F_data_bg_hp_hp152_map;
+extern FileEntry F_data_bg_hp_hp153_map;
+extern FileEntry F_data_bg_hp_hp154TR_tex;
+extern FileEntry F_data_bg_hp_hp154_cam;
+extern FileEntry F_data_bg_hp_hp154_cld;
+extern FileEntry F_data_bg_hp_hp154_kg2;
+extern FileEntry F_data_bg_hp_hp154_map;
+extern FileEntry F_data_bg_hp_hp155_map;
+extern FileEntry F_data_bg_hp_hp156_map;
+extern FileEntry F_data_bg_hp_hp157TR_tex;
+extern FileEntry F_data_bg_hp_hp157_map;
+extern FileEntry F_data_bg_hp_hp158_cam;
+extern FileEntry F_data_bg_hp_hp158_cld;
+extern FileEntry F_data_bg_hp_hp158_map;
+extern FileEntry F_data_bg_hp_hp159_map;
+extern FileEntry F_data_bg_hp_hp15_map;
+extern FileEntry F_data_bg_hp_hp160_map;
+extern FileEntry F_data_bg_hp_hp162TR_tex;
+extern FileEntry F_data_bg_hp_hp162_cam;
+extern FileEntry F_data_bg_hp_hp162_cld;
+extern FileEntry F_data_bg_hp_hp162_kg2;
+extern FileEntry F_data_bg_hp_hp162_map;
+extern FileEntry F_data_bg_hp_hp163_map;
+extern FileEntry F_data_bg_hp_hp164_map;
+extern FileEntry F_data_bg_hp_hp165TR_tex;
+extern FileEntry F_data_bg_hp_hp165_map;
+extern FileEntry F_data_bg_hp_hp166_cam;
+extern FileEntry F_data_bg_hp_hp166_map;
+extern FileEntry F_data_bg_hp_hp167_map;
+extern FileEntry F_data_bg_hp_hp168_map;
+extern FileEntry F_data_bg_hp_hp16_map;
+extern FileEntry F_data_bg_hp_hp170TR_tex;
+extern FileEntry F_data_bg_hp_hp170_cam;
+extern FileEntry F_data_bg_hp_hp170_cld;
+extern FileEntry F_data_bg_hp_hp170_kg2;
+extern FileEntry F_data_bg_hp_hp170_map;
+extern FileEntry F_data_bg_hp_hp171_map;
+extern FileEntry F_data_bg_hp_hp172_map;
+extern FileEntry F_data_bg_hp_hp173_map;
+extern FileEntry F_data_bg_hp_hp174TR_tex;
+extern FileEntry F_data_bg_hp_hp174_cam;
+extern FileEntry F_data_bg_hp_hp174_cld;
+extern FileEntry F_data_bg_hp_hp174_kg2;
+extern FileEntry F_data_bg_hp_hp174_map;
+extern FileEntry F_data_bg_hp_hp175_map;
+extern FileEntry F_data_bg_hp_hp176TR_tex;
+extern FileEntry F_data_bg_hp_hp176_map;
+extern FileEntry F_data_bg_hp_hp178TR_tex;
+extern FileEntry F_data_bg_hp_hp178_cam;
+extern FileEntry F_data_bg_hp_hp178_cld;
+extern FileEntry F_data_bg_hp_hp178_kg2;
+extern FileEntry F_data_bg_hp_hp178_map;
+extern FileEntry F_data_bg_hp_hp179_map;
+extern FileEntry F_data_bg_hp_hp17_cam;
+extern FileEntry F_data_bg_hp_hp17_cld;
+extern FileEntry F_data_bg_hp_hp17_kg2;
+extern FileEntry F_data_bg_hp_hp17_map;
+extern FileEntry F_data_bg_hp_hp180_map;
+extern FileEntry F_data_bg_hp_hp181_map;
+extern FileEntry F_data_bg_hp_hp182TR_tex;
+extern FileEntry F_data_bg_hp_hp182_cam;
+extern FileEntry F_data_bg_hp_hp182_cld;
+extern FileEntry F_data_bg_hp_hp182_kg2;
+extern FileEntry F_data_bg_hp_hp182_map;
+extern FileEntry F_data_bg_hp_hp183_map;
+extern FileEntry F_data_bg_hp_hp184_map;
+extern FileEntry F_data_bg_hp_hp186_cam;
+extern FileEntry F_data_bg_hp_hp186_cld;
+extern FileEntry F_data_bg_hp_hp186_kg2;
+extern FileEntry F_data_bg_hp_hp186_map;
+extern FileEntry F_data_bg_hp_hp187_map;
+extern FileEntry F_data_bg_hp_hp188_map;
+extern FileEntry F_data_bg_hp_hp189TR_tex;
+extern FileEntry F_data_bg_hp_hp189_map;
+extern FileEntry F_data_bg_hp_hp18_map;
+extern FileEntry F_data_bg_hp_hp190_cam;
+extern FileEntry F_data_bg_hp_hp190_cld;
+extern FileEntry F_data_bg_hp_hp190_kg2;
+extern FileEntry F_data_bg_hp_hp190_map;
+extern FileEntry F_data_bg_hp_hp191_map;
+extern FileEntry F_data_bg_hp_hp192_map;
+extern FileEntry F_data_bg_hp_hp193TR_tex;
+extern FileEntry F_data_bg_hp_hp193_map;
+extern FileEntry F_data_bg_hp_hp194_cam;
+extern FileEntry F_data_bg_hp_hp194_cld;
+extern FileEntry F_data_bg_hp_hp194_kg2;
+extern FileEntry F_data_bg_hp_hp194_map;
+extern FileEntry F_data_bg_hp_hp195_map;
+extern FileEntry F_data_bg_hp_hp196_map;
+extern FileEntry F_data_bg_hp_hp197TR_tex;
+extern FileEntry F_data_bg_hp_hp197_map;
+extern FileEntry F_data_bg_hp_hp198_cam;
+extern FileEntry F_data_bg_hp_hp198_cld;
+extern FileEntry F_data_bg_hp_hp198_kg2;
+extern FileEntry F_data_bg_hp_hp198_map;
+extern FileEntry F_data_bg_hp_hp199_map;
+extern FileEntry F_data_bg_hp_hp19_map;
+extern FileEntry F_data_bg_hp_hp200_map;
+extern FileEntry F_data_bg_hp_hp201TR_tex;
+extern FileEntry F_data_bg_hp_hp201_map;
+extern FileEntry F_data_bg_hp_hp202TR_tex;
+extern FileEntry F_data_bg_hp_hp202_cam;
+extern FileEntry F_data_bg_hp_hp202_cld;
+extern FileEntry F_data_bg_hp_hp202_kg2;
+extern FileEntry F_data_bg_hp_hp202_map;
+extern FileEntry F_data_bg_hp_hp203_map;
+extern FileEntry F_data_bg_hp_hp204_map;
+extern FileEntry F_data_bg_hp_hp205TR_tex;
+extern FileEntry F_data_bg_hp_hp205_map;
+extern FileEntry F_data_bg_hp_hp206TR_tex;
+extern FileEntry F_data_bg_hp_hp206_cam;
+extern FileEntry F_data_bg_hp_hp206_cld;
+extern FileEntry F_data_bg_hp_hp206_kg2;
+extern FileEntry F_data_bg_hp_hp206_map;
+extern FileEntry F_data_bg_hp_hp207_map;
+extern FileEntry F_data_bg_hp_hp208TR_tex;
+extern FileEntry F_data_bg_hp_hp208_map;
+extern FileEntry F_data_bg_hp_hp20TR_tex;
+extern FileEntry F_data_bg_hp_hp20_map;
+extern FileEntry F_data_bg_hp_hp210TR_tex;
+extern FileEntry F_data_bg_hp_hp210_cam;
+extern FileEntry F_data_bg_hp_hp210_cld;
+extern FileEntry F_data_bg_hp_hp210_kg2;
+extern FileEntry F_data_bg_hp_hp210_map;
+extern FileEntry F_data_bg_hp_hp211_map;
+extern FileEntry F_data_bg_hp_hp212_map;
+extern FileEntry F_data_bg_hp_hp213_map;
+extern FileEntry F_data_bg_hp_hp214TR_tex;
+extern FileEntry F_data_bg_hp_hp214_cam;
+extern FileEntry F_data_bg_hp_hp214_cld;
+extern FileEntry F_data_bg_hp_hp214_kg2;
+extern FileEntry F_data_bg_hp_hp214_map;
+extern FileEntry F_data_bg_hp_hp215_map;
+extern FileEntry F_data_bg_hp_hp216_map;
+extern FileEntry F_data_bg_hp_hp217TR_tex;
+extern FileEntry F_data_bg_hp_hp217_map;
+extern FileEntry F_data_bg_hp_hp218_cam;
+extern FileEntry F_data_bg_hp_hp218_cld;
+extern FileEntry F_data_bg_hp_hp218_kg2;
+extern FileEntry F_data_bg_hp_hp218_map;
+extern FileEntry F_data_bg_hp_hp219_map;
+extern FileEntry F_data_bg_hp_hp21_cam;
+extern FileEntry F_data_bg_hp_hp21_cld;
+extern FileEntry F_data_bg_hp_hp21_kg2;
+extern FileEntry F_data_bg_hp_hp21_map;
+extern FileEntry F_data_bg_hp_hp220_map;
+extern FileEntry F_data_bg_hp_hp221TR_tex;
+extern FileEntry F_data_bg_hp_hp221_map;
+extern FileEntry F_data_bg_hp_hp222_cam;
+extern FileEntry F_data_bg_hp_hp222_cld;
+extern FileEntry F_data_bg_hp_hp222_kg2;
+extern FileEntry F_data_bg_hp_hp222_map;
+extern FileEntry F_data_bg_hp_hp223_map;
+extern FileEntry F_data_bg_hp_hp224_map;
+extern FileEntry F_data_bg_hp_hp225TR_tex;
+extern FileEntry F_data_bg_hp_hp225_map;
+extern FileEntry F_data_bg_hp_hp226_cam;
+extern FileEntry F_data_bg_hp_hp226_cld;
+extern FileEntry F_data_bg_hp_hp226_kg2;
+extern FileEntry F_data_bg_hp_hp226_map;
+extern FileEntry F_data_bg_hp_hp227_map;
+extern FileEntry F_data_bg_hp_hp228_map;
+extern FileEntry F_data_bg_hp_hp229_map;
+extern FileEntry F_data_bg_hp_hp22_map;
+extern FileEntry F_data_bg_hp_hp230TR_tex;
+extern FileEntry F_data_bg_hp_hp230_cam;
+extern FileEntry F_data_bg_hp_hp230_cld;
+extern FileEntry F_data_bg_hp_hp230_kg2;
+extern FileEntry F_data_bg_hp_hp230_map;
+extern FileEntry F_data_bg_hp_hp231_map;
+extern FileEntry F_data_bg_hp_hp232_map;
+extern FileEntry F_data_bg_hp_hp233_map;
+extern FileEntry F_data_bg_hp_hp234_cam;
+extern FileEntry F_data_bg_hp_hp234_cld;
+extern FileEntry F_data_bg_hp_hp234_kg2;
+extern FileEntry F_data_bg_hp_hp234_map;
+extern FileEntry F_data_bg_hp_hp235_map;
+extern FileEntry F_data_bg_hp_hp236_map;
+extern FileEntry F_data_bg_hp_hp237TR_tex;
+extern FileEntry F_data_bg_hp_hp237_map;
+extern FileEntry F_data_bg_hp_hp23_map;
+extern FileEntry F_data_bg_hp_hp24_map;
+extern FileEntry F_data_bg_hp_hp25_cam;
+extern FileEntry F_data_bg_hp_hp25_cld;
+extern FileEntry F_data_bg_hp_hp25_map;
+extern FileEntry F_data_bg_hp_hp26_kg2;
+extern FileEntry F_data_bg_hp_hp26_map;
+extern FileEntry F_data_bg_hp_hp27_map;
+extern FileEntry F_data_bg_hp_hp29_cam;
+extern FileEntry F_data_bg_hp_hp29_cld;
+extern FileEntry F_data_bg_hp_hp29_kg2;
+extern FileEntry F_data_bg_hp_hp29_map;
+extern FileEntry F_data_bg_hp_hp30_map;
+extern FileEntry F_data_bg_hp_hp31_map;
+extern FileEntry F_data_bg_hp_hp32_map;
+extern FileEntry F_data_bg_hp_hp34TR_tex;
+extern FileEntry F_data_bg_hp_hp37_cam;
+extern FileEntry F_data_bg_hp_hp37_cld;
+extern FileEntry F_data_bg_hp_hp37_kg2;
+extern FileEntry F_data_bg_hp_hp37_map;
+extern FileEntry F_data_bg_hp_hp38_map;
+extern FileEntry F_data_bg_hp_hp39_map;
+extern FileEntry F_data_bg_hp_hp40_map;
+extern FileEntry F_data_bg_hp_hp41_cam;
+extern FileEntry F_data_bg_hp_hp41_cld;
+extern FileEntry F_data_bg_hp_hp41_kg2;
+extern FileEntry F_data_bg_hp_hp41_map;
+extern FileEntry F_data_bg_hp_hp42_map;
+extern FileEntry F_data_bg_hp_hp43_map;
+extern FileEntry F_data_bg_hp_hp44TR_tex;
+extern FileEntry F_data_bg_hp_hp44_map;
+extern FileEntry F_data_bg_hp_hp45_cam;
+extern FileEntry F_data_bg_hp_hp45_cld;
+extern FileEntry F_data_bg_hp_hp45_kg2;
+extern FileEntry F_data_bg_hp_hp45_map;
+extern FileEntry F_data_bg_hp_hp46_map;
+extern FileEntry F_data_bg_hp_hp47_map;
+extern FileEntry F_data_bg_hp_hp48TR_tex;
+extern FileEntry F_data_bg_hp_hp48_map;
+extern FileEntry F_data_bg_hp_hp49_cam;
+extern FileEntry F_data_bg_hp_hp49_cld;
+extern FileEntry F_data_bg_hp_hp49_kg2;
+extern FileEntry F_data_bg_hp_hp49_map;
+extern FileEntry F_data_bg_hp_hp50_map;
+extern FileEntry F_data_bg_hp_hp51_map;
+extern FileEntry F_data_bg_hp_hp52_map;
+extern FileEntry F_data_bg_hp_hp53_cam;
+extern FileEntry F_data_bg_hp_hp53_cld;
+extern FileEntry F_data_bg_hp_hp53_kg2;
+extern FileEntry F_data_bg_hp_hp53_map;
+extern FileEntry F_data_bg_hp_hp54_map;
+extern FileEntry F_data_bg_hp_hp55_map;
+extern FileEntry F_data_bg_hp_hp56_map;
+extern FileEntry F_data_bg_hp_hp61_cam;
+extern FileEntry F_data_bg_hp_hp61_cld;
+extern FileEntry F_data_bg_hp_hp61_kg2;
+extern FileEntry F_data_bg_hp_hp61_map;
+extern FileEntry F_data_bg_hp_hp62_map;
+extern FileEntry F_data_bg_hp_hp63_map;
+extern FileEntry F_data_bg_hp_hp64TR_tex;
+extern FileEntry F_data_bg_hp_hp64_map;
+extern FileEntry F_data_bg_hp_hp65TR_tex;
+extern FileEntry F_data_bg_hp_hp65_cam;
+extern FileEntry F_data_bg_hp_hp65_cld;
+extern FileEntry F_data_bg_hp_hp65_kg2;
+extern FileEntry F_data_bg_hp_hp65_map;
+extern FileEntry F_data_bg_hp_hp66_map;
+extern FileEntry F_data_bg_hp_hp67_map;
+extern FileEntry F_data_bg_hp_hp68_map;
+extern FileEntry F_data_bg_hp_hp69_cam;
+extern FileEntry F_data_bg_hp_hp69_cld;
+extern FileEntry F_data_bg_hp_hp69_kg2;
+extern FileEntry F_data_bg_hp_hp69_map;
+extern FileEntry F_data_bg_hp_hp70_map;
+extern FileEntry F_data_bg_hp_hp71_map;
+extern FileEntry F_data_bg_hp_hp72_map;
+extern FileEntry F_data_bg_hp_hp73TR_tex;
+extern FileEntry F_data_bg_hp_hp73_cam;
+extern FileEntry F_data_bg_hp_hp73_cld;
+extern FileEntry F_data_bg_hp_hp73_kg2;
+extern FileEntry F_data_bg_hp_hp73_map;
+extern FileEntry F_data_bg_hp_hp74_map;
+extern FileEntry F_data_bg_hp_hp75_map;
+extern FileEntry F_data_bg_hp_hp76TR_tex;
+extern FileEntry F_data_bg_hp_hp76_map;
+extern FileEntry F_data_bg_hp_hp77_cam;
+extern FileEntry F_data_bg_hp_hp77_cld;
+extern FileEntry F_data_bg_hp_hp77_kg2;
+extern FileEntry F_data_bg_hp_hp77_map;
+extern FileEntry F_data_bg_hp_hp78_map;
+extern FileEntry F_data_bg_hp_hp79_map;
+extern FileEntry F_data_bg_hp_hp80TR_tex;
+extern FileEntry F_data_bg_hp_hp80_map;
+extern FileEntry F_data_bg_hp_hp85_cam;
+extern FileEntry F_data_bg_hp_hp85_cld;
+extern FileEntry F_data_bg_hp_hp85_kg2;
+extern FileEntry F_data_bg_hp_hp85_map;
+extern FileEntry F_data_bg_hp_hp86_map;
+extern FileEntry F_data_bg_hp_hp87_map;
+extern FileEntry F_data_bg_hp_hp88TR_tex;
+extern FileEntry F_data_bg_hp_hp88_map;
+extern FileEntry F_data_bg_hp_hp89_cam;
+extern FileEntry F_data_bg_hp_hp89_cld;
+extern FileEntry F_data_bg_hp_hp89_kg2;
+extern FileEntry F_data_bg_hp_hp89_map;
+extern FileEntry F_data_bg_hp_hp90_map;
+extern FileEntry F_data_bg_hp_hp91_map;
+extern FileEntry F_data_bg_hp_hp92TR_tex;
+extern FileEntry F_data_bg_hp_hp92_map;
+extern FileEntry F_data_bg_hp_hp97_cam;
+extern FileEntry F_data_bg_hp_hp97_cld;
+extern FileEntry F_data_bg_hp_hp97_map;
+extern FileEntry F_data_bg_hp_hp98_map;
+extern FileEntry F_data_bg_hp_hpGB_tex;
+extern FileEntry F_data_bg_ma_ma01_cld;
+extern FileEntry F_data_bg_ma_ma01_kg2;
+extern FileEntry F_data_bg_ma_ma01_map;
+extern FileEntry F_data_bg_ma_ma02_map;
+extern FileEntry F_data_bg_ma_ma03_map;
+extern FileEntry F_data_bg_ma_ma04TR_tex;
+extern FileEntry F_data_bg_ma_ma04_map;
+extern FileEntry F_data_bg_ma_ma05_cld;
+extern FileEntry F_data_bg_ma_ma05_kg2;
+extern FileEntry F_data_bg_ma_ma05_map;
+extern FileEntry F_data_bg_ma_ma06_map;
+extern FileEntry F_data_bg_ma_ma07_map;
+extern FileEntry F_data_bg_ma_ma08TR_tex;
+extern FileEntry F_data_bg_ma_ma08_map;
+extern FileEntry F_data_bg_ma_ma09_cld;
+extern FileEntry F_data_bg_ma_ma09_kg2;
+extern FileEntry F_data_bg_ma_ma09_map;
+extern FileEntry F_data_bg_ma_ma10_map;
+extern FileEntry F_data_bg_ma_ma11_map;
+extern FileEntry F_data_bg_ma_ma13_cld;
+extern FileEntry F_data_bg_ma_ma13_kg2;
+extern FileEntry F_data_bg_ma_ma13_map;
+extern FileEntry F_data_bg_ma_ma14_map;
+extern FileEntry F_data_bg_ma_ma15_map;
+extern FileEntry F_data_bg_ma_ma16TR_tex;
+extern FileEntry F_data_bg_ma_ma16_map;
+extern FileEntry F_data_bg_ma_ma17_cld;
+extern FileEntry F_data_bg_ma_ma17_kg2;
+extern FileEntry F_data_bg_ma_ma17_map;
+extern FileEntry F_data_bg_ma_ma18_map;
+extern FileEntry F_data_bg_ma_ma19_map;
+extern FileEntry F_data_bg_ma_ma20TR_tex;
+extern FileEntry F_data_bg_ma_ma20_map;
+extern FileEntry F_data_bg_ma_ma21_cld;
+extern FileEntry F_data_bg_ma_ma21_kg2;
+extern FileEntry F_data_bg_ma_ma21_map;
+extern FileEntry F_data_bg_ma_ma22_map;
+extern FileEntry F_data_bg_ma_ma23_map;
+extern FileEntry F_data_bg_ma_ma24TR_tex;
+extern FileEntry F_data_bg_ma_ma24_map;
+extern FileEntry F_data_bg_ma_ma25_cld;
+extern FileEntry F_data_bg_ma_ma25_kg2;
+extern FileEntry F_data_bg_ma_ma25_map;
+extern FileEntry F_data_bg_ma_ma26_map;
+extern FileEntry F_data_bg_ma_ma27_map;
+extern FileEntry F_data_bg_ma_ma28TR_tex;
+extern FileEntry F_data_bg_ma_ma28_map;
+extern FileEntry F_data_bg_ma_ma29_cld;
+extern FileEntry F_data_bg_ma_ma29_kg2;
+extern FileEntry F_data_bg_ma_ma29_map;
+extern FileEntry F_data_bg_ma_ma30_map;
+extern FileEntry F_data_bg_ma_ma31_map;
+extern FileEntry F_data_bg_ma_ma32TR_tex;
+extern FileEntry F_data_bg_ma_ma32_map;
+extern FileEntry F_data_bg_ma_ma33_cld;
+extern FileEntry F_data_bg_ma_ma33_kg2;
+extern FileEntry F_data_bg_ma_ma33_map;
+extern FileEntry F_data_bg_ma_ma34_map;
+extern FileEntry F_data_bg_ma_ma35_map;
+extern FileEntry F_data_bg_ma_ma36TR_tex;
+extern FileEntry F_data_bg_ma_ma36_map;
+extern FileEntry F_data_bg_ma_ma37_cld;
+extern FileEntry F_data_bg_ma_ma37_kg2;
+extern FileEntry F_data_bg_ma_ma37_map;
+extern FileEntry F_data_bg_ma_ma38_map;
+extern FileEntry F_data_bg_ma_ma39_map;
+extern FileEntry F_data_bg_ma_ma40TR_tex;
+extern FileEntry F_data_bg_ma_ma40_map;
+extern FileEntry F_data_bg_ma_ma41_cld;
+extern FileEntry F_data_bg_ma_ma41_kg2;
+extern FileEntry F_data_bg_ma_ma41_map;
+extern FileEntry F_data_bg_ma_ma42_map;
+extern FileEntry F_data_bg_ma_ma43_map;
+extern FileEntry F_data_bg_ma_ma44TR_tex;
+extern FileEntry F_data_bg_ma_ma44_map;
+extern FileEntry F_data_bg_ma_ma45_cld;
+extern FileEntry F_data_bg_ma_ma45_kg2;
+extern FileEntry F_data_bg_ma_ma45_map;
+extern FileEntry F_data_bg_ma_ma46_map;
+extern FileEntry F_data_bg_ma_ma47_map;
+extern FileEntry F_data_bg_ma_ma48TR_tex;
+extern FileEntry F_data_bg_ma_ma48_map;
+extern FileEntry F_data_bg_ma_ma49_cld;
+extern FileEntry F_data_bg_ma_ma49_kg2;
+extern FileEntry F_data_bg_ma_ma49_map;
+extern FileEntry F_data_bg_ma_ma50_map;
+extern FileEntry F_data_bg_ma_ma51_map;
+extern FileEntry F_data_bg_ma_ma52TR_tex;
+extern FileEntry F_data_bg_ma_ma52_map;
+extern FileEntry F_data_bg_ma_ma53_cld;
+extern FileEntry F_data_bg_ma_ma53_kg2;
+extern FileEntry F_data_bg_ma_ma53_map;
+extern FileEntry F_data_bg_ma_ma54_map;
+extern FileEntry F_data_bg_ma_ma55_map;
+extern FileEntry F_data_bg_ma_ma56TR_tex;
+extern FileEntry F_data_bg_ma_ma56_map;
+extern FileEntry F_data_bg_ma_ma57_cld;
+extern FileEntry F_data_bg_ma_ma57_kg2;
+extern FileEntry F_data_bg_ma_ma57_map;
+extern FileEntry F_data_bg_ma_ma58_map;
+extern FileEntry F_data_bg_ma_ma59_map;
+extern FileEntry F_data_bg_ma_ma60TR_tex;
+extern FileEntry F_data_bg_ma_ma60_map;
+extern FileEntry F_data_bg_ma_ma61_cld;
+extern FileEntry F_data_bg_ma_ma61_kg2;
+extern FileEntry F_data_bg_ma_ma61_map;
+extern FileEntry F_data_bg_ma_ma62_map;
+extern FileEntry F_data_bg_ma_ma63_map;
+extern FileEntry F_data_bg_ma_ma64TR_tex;
+extern FileEntry F_data_bg_ma_ma64_map;
+extern FileEntry F_data_bg_ma_ma65_cld;
+extern FileEntry F_data_bg_ma_ma65_kg2;
+extern FileEntry F_data_bg_ma_ma65_map;
+extern FileEntry F_data_bg_ma_ma66_map;
+extern FileEntry F_data_bg_ma_ma67_map;
+extern FileEntry F_data_bg_ma_ma68TR_tex;
+extern FileEntry F_data_bg_ma_ma68_map;
+extern FileEntry F_data_bg_ma_ma69_cld;
+extern FileEntry F_data_bg_ma_ma69_kg2;
+extern FileEntry F_data_bg_ma_ma69_map;
+extern FileEntry F_data_bg_ma_ma70_map;
+extern FileEntry F_data_bg_ma_ma71_map;
+extern FileEntry F_data_bg_ma_ma72TR_tex;
+extern FileEntry F_data_bg_ma_ma72_map;
+extern FileEntry F_data_bg_ma_ma73_cld;
+extern FileEntry F_data_bg_ma_ma73_kg2;
+extern FileEntry F_data_bg_ma_ma73_map;
+extern FileEntry F_data_bg_ma_ma74_map;
+extern FileEntry F_data_bg_ma_ma75_map;
+extern FileEntry F_data_bg_ma_ma76TR_tex;
+extern FileEntry F_data_bg_ma_ma76_map;
+extern FileEntry F_data_bg_ma_ma77_cld;
+extern FileEntry F_data_bg_ma_ma77_kg2;
+extern FileEntry F_data_bg_ma_ma77_map;
+extern FileEntry F_data_bg_ma_ma78_map;
+extern FileEntry F_data_bg_ma_ma79_map;
+extern FileEntry F_data_bg_ma_ma80TR_tex;
+extern FileEntry F_data_bg_ma_ma80_map;
+extern FileEntry F_data_bg_ma_ma82_map;
+extern FileEntry F_data_bg_ma_ma83_map;
+extern FileEntry F_data_bg_ma_ma84TR_tex;
+extern FileEntry F_data_bg_ma_ma84_map;
+extern FileEntry F_data_bg_ma_ma86_map;
+extern FileEntry F_data_bg_ma_ma87_map;
+extern FileEntry F_data_bg_ma_ma88TR_tex;
+extern FileEntry F_data_bg_ma_ma88_map;
+extern FileEntry F_data_bg_ma_maGB_tex;
+extern FileEntry F_data_bg_ob_ob01TR_tex;
+extern FileEntry F_data_bg_ob_ob01_cam;
+extern FileEntry F_data_bg_ob_ob01_cld;
+extern FileEntry F_data_bg_ob_ob01_map;
+extern FileEntry F_data_bg_ob_ob02_map;
+extern FileEntry F_data_bg_ob_ob03_map;
+extern FileEntry F_data_bg_ob_ob04_map;
+extern FileEntry F_data_bg_ob_ob05_map;
+extern FileEntry F_data_bg_ob_obGB_tex;
+extern FileEntry F_data_bg_ps_ps01TR_tex;
+extern FileEntry F_data_bg_ps_ps01_cam;
+extern FileEntry F_data_bg_ps_ps01_cld;
+extern FileEntry F_data_bg_ps_ps01_kg2;
+extern FileEntry F_data_bg_ps_ps01_map;
+extern FileEntry F_data_bg_ps_ps02_map;
+extern FileEntry F_data_bg_ps_ps03_map;
+extern FileEntry F_data_bg_ps_ps04_map;
+extern FileEntry F_data_bg_ps_ps05TR_tex;
+extern FileEntry F_data_bg_ps_ps05_cam;
+extern FileEntry F_data_bg_ps_ps05_cld;
+extern FileEntry F_data_bg_ps_ps05_kg2;
+extern FileEntry F_data_bg_ps_ps05_map;
+extern FileEntry F_data_bg_ps_ps06_map;
+extern FileEntry F_data_bg_ps_ps07_map;
+extern FileEntry F_data_bg_ps_ps08_map;
+extern FileEntry F_data_bg_ps_ps09TR_tex;
+extern FileEntry F_data_bg_ps_ps09_cam;
+extern FileEntry F_data_bg_ps_ps09_cld;
+extern FileEntry F_data_bg_ps_ps09_kg2;
+extern FileEntry F_data_bg_ps_ps09_map;
+extern FileEntry F_data_bg_ps_ps100_map;
+extern FileEntry F_data_bg_ps_ps101TR_tex;
+extern FileEntry F_data_bg_ps_ps101_cam;
+extern FileEntry F_data_bg_ps_ps101_cld;
+extern FileEntry F_data_bg_ps_ps101_kg2;
+extern FileEntry F_data_bg_ps_ps101_map;
+extern FileEntry F_data_bg_ps_ps102_map;
+extern FileEntry F_data_bg_ps_ps103_map;
+extern FileEntry F_data_bg_ps_ps105_cam;
+extern FileEntry F_data_bg_ps_ps105_cld;
+extern FileEntry F_data_bg_ps_ps105_kg2;
+extern FileEntry F_data_bg_ps_ps105_map;
+extern FileEntry F_data_bg_ps_ps106_map;
+extern FileEntry F_data_bg_ps_ps107_map;
+extern FileEntry F_data_bg_ps_ps108_map;
+extern FileEntry F_data_bg_ps_ps109TR_tex;
+extern FileEntry F_data_bg_ps_ps109_cam;
+extern FileEntry F_data_bg_ps_ps109_cld;
+extern FileEntry F_data_bg_ps_ps109_kg2;
+extern FileEntry F_data_bg_ps_ps109_map;
+extern FileEntry F_data_bg_ps_ps10_map;
+extern FileEntry F_data_bg_ps_ps110_map;
+extern FileEntry F_data_bg_ps_ps111_map;
+extern FileEntry F_data_bg_ps_ps112_map;
+extern FileEntry F_data_bg_ps_ps113TR_tex;
+extern FileEntry F_data_bg_ps_ps113_cam;
+extern FileEntry F_data_bg_ps_ps113_cld;
+extern FileEntry F_data_bg_ps_ps113_kg2;
+extern FileEntry F_data_bg_ps_ps113_map;
+extern FileEntry F_data_bg_ps_ps114_map;
+extern FileEntry F_data_bg_ps_ps115_map;
+extern FileEntry F_data_bg_ps_ps116_map;
+extern FileEntry F_data_bg_ps_ps11_map;
+extern FileEntry F_data_bg_ps_ps121_cam;
+extern FileEntry F_data_bg_ps_ps121_cld;
+extern FileEntry F_data_bg_ps_ps121_kg2;
+extern FileEntry F_data_bg_ps_ps121_map;
+extern FileEntry F_data_bg_ps_ps122_map;
+extern FileEntry F_data_bg_ps_ps123_map;
+extern FileEntry F_data_bg_ps_ps124_map;
+extern FileEntry F_data_bg_ps_ps125TR_tex;
+extern FileEntry F_data_bg_ps_ps125_cam;
+extern FileEntry F_data_bg_ps_ps125_cld;
+extern FileEntry F_data_bg_ps_ps125_kg2;
+extern FileEntry F_data_bg_ps_ps125_map;
+extern FileEntry F_data_bg_ps_ps126_map;
+extern FileEntry F_data_bg_ps_ps127_map;
+extern FileEntry F_data_bg_ps_ps128_map;
+extern FileEntry F_data_bg_ps_ps12_map;
+extern FileEntry F_data_bg_ps_ps137TR_tex;
+extern FileEntry F_data_bg_ps_ps137_cam;
+extern FileEntry F_data_bg_ps_ps137_cld;
+extern FileEntry F_data_bg_ps_ps137_kg2;
+extern FileEntry F_data_bg_ps_ps137_map;
+extern FileEntry F_data_bg_ps_ps138_map;
+extern FileEntry F_data_bg_ps_ps139_map;
+extern FileEntry F_data_bg_ps_ps13TR_tex;
+extern FileEntry F_data_bg_ps_ps13_cam;
+extern FileEntry F_data_bg_ps_ps13_cld;
+extern FileEntry F_data_bg_ps_ps13_kg2;
+extern FileEntry F_data_bg_ps_ps13_map;
+extern FileEntry F_data_bg_ps_ps140_map;
+extern FileEntry F_data_bg_ps_ps141TR_tex;
+extern FileEntry F_data_bg_ps_ps141_cam;
+extern FileEntry F_data_bg_ps_ps141_cld;
+extern FileEntry F_data_bg_ps_ps141_kg2;
+extern FileEntry F_data_bg_ps_ps141_map;
+extern FileEntry F_data_bg_ps_ps142_map;
+extern FileEntry F_data_bg_ps_ps143_map;
+extern FileEntry F_data_bg_ps_ps144_map;
+extern FileEntry F_data_bg_ps_ps145TR_tex;
+extern FileEntry F_data_bg_ps_ps145_cam;
+extern FileEntry F_data_bg_ps_ps145_cld;
+extern FileEntry F_data_bg_ps_ps145_kg2;
+extern FileEntry F_data_bg_ps_ps145_map;
+extern FileEntry F_data_bg_ps_ps146_map;
+extern FileEntry F_data_bg_ps_ps147_map;
+extern FileEntry F_data_bg_ps_ps148TR_tex;
+extern FileEntry F_data_bg_ps_ps148_map;
+extern FileEntry F_data_bg_ps_ps149TR_tex;
+extern FileEntry F_data_bg_ps_ps149_cam;
+extern FileEntry F_data_bg_ps_ps149_cld;
+extern FileEntry F_data_bg_ps_ps149_kg2;
+extern FileEntry F_data_bg_ps_ps149_map;
+extern FileEntry F_data_bg_ps_ps14_map;
+extern FileEntry F_data_bg_ps_ps150_map;
+extern FileEntry F_data_bg_ps_ps151_map;
+extern FileEntry F_data_bg_ps_ps152_map;
+extern FileEntry F_data_bg_ps_ps153_cam;
+extern FileEntry F_data_bg_ps_ps153_cld;
+extern FileEntry F_data_bg_ps_ps153_kg2;
+extern FileEntry F_data_bg_ps_ps153_map;
+extern FileEntry F_data_bg_ps_ps154_map;
+extern FileEntry F_data_bg_ps_ps155_map;
+extern FileEntry F_data_bg_ps_ps156_map;
+extern FileEntry F_data_bg_ps_ps157_cam;
+extern FileEntry F_data_bg_ps_ps157_cld;
+extern FileEntry F_data_bg_ps_ps157_kg2;
+extern FileEntry F_data_bg_ps_ps157_map;
+extern FileEntry F_data_bg_ps_ps158_map;
+extern FileEntry F_data_bg_ps_ps159_map;
+extern FileEntry F_data_bg_ps_ps15TR_tex;
+extern FileEntry F_data_bg_ps_ps15_cam;
+extern FileEntry F_data_bg_ps_ps15_cld;
+extern FileEntry F_data_bg_ps_ps15_kg2;
+extern FileEntry F_data_bg_ps_ps15_map;
+extern FileEntry F_data_bg_ps_ps160_map;
+extern FileEntry F_data_bg_ps_ps161_cam;
+extern FileEntry F_data_bg_ps_ps161_cld;
+extern FileEntry F_data_bg_ps_ps161_kg2;
+extern FileEntry F_data_bg_ps_ps161_map;
+extern FileEntry F_data_bg_ps_ps162_map;
+extern FileEntry F_data_bg_ps_ps163_map;
+extern FileEntry F_data_bg_ps_ps164TR_tex;
+extern FileEntry F_data_bg_ps_ps164_map;
+extern FileEntry F_data_bg_ps_ps169_cam;
+extern FileEntry F_data_bg_ps_ps169_cld;
+extern FileEntry F_data_bg_ps_ps169_map;
+extern FileEntry F_data_bg_ps_ps16_map;
+extern FileEntry F_data_bg_ps_ps170_map;
+extern FileEntry F_data_bg_ps_ps171_map;
+extern FileEntry F_data_bg_ps_ps172_map;
+extern FileEntry F_data_bg_ps_ps173_cam;
+extern FileEntry F_data_bg_ps_ps173_cld;
+extern FileEntry F_data_bg_ps_ps173_kg2;
+extern FileEntry F_data_bg_ps_ps173_map;
+extern FileEntry F_data_bg_ps_ps174_map;
+extern FileEntry F_data_bg_ps_ps175_map;
+extern FileEntry F_data_bg_ps_ps176_map;
+extern FileEntry F_data_bg_ps_ps177_cam;
+extern FileEntry F_data_bg_ps_ps177_cld;
+extern FileEntry F_data_bg_ps_ps177_kg2;
+extern FileEntry F_data_bg_ps_ps177_map;
+extern FileEntry F_data_bg_ps_ps178_map;
+extern FileEntry F_data_bg_ps_ps179_map;
+extern FileEntry F_data_bg_ps_ps17TR_tex;
+extern FileEntry F_data_bg_ps_ps17_cam;
+extern FileEntry F_data_bg_ps_ps17_cld;
+extern FileEntry F_data_bg_ps_ps17_kg2;
+extern FileEntry F_data_bg_ps_ps17_map;
+extern FileEntry F_data_bg_ps_ps180_map;
+extern FileEntry F_data_bg_ps_ps181_cam;
+extern FileEntry F_data_bg_ps_ps181_cld;
+extern FileEntry F_data_bg_ps_ps181_kg2;
+extern FileEntry F_data_bg_ps_ps181_map;
+extern FileEntry F_data_bg_ps_ps182_map;
+extern FileEntry F_data_bg_ps_ps183_map;
+extern FileEntry F_data_bg_ps_ps184_map;
+extern FileEntry F_data_bg_ps_ps185TR_tex;
+extern FileEntry F_data_bg_ps_ps185_cam;
+extern FileEntry F_data_bg_ps_ps185_cld;
+extern FileEntry F_data_bg_ps_ps185_kg2;
+extern FileEntry F_data_bg_ps_ps185_map;
+extern FileEntry F_data_bg_ps_ps186_map;
+extern FileEntry F_data_bg_ps_ps187_map;
+extern FileEntry F_data_bg_ps_ps188_map;
+extern FileEntry F_data_bg_ps_ps189TR_tex;
+extern FileEntry F_data_bg_ps_ps189_cam;
+extern FileEntry F_data_bg_ps_ps189_cld;
+extern FileEntry F_data_bg_ps_ps189_kg2;
+extern FileEntry F_data_bg_ps_ps189_map;
+extern FileEntry F_data_bg_ps_ps18_map;
+extern FileEntry F_data_bg_ps_ps190_map;
+extern FileEntry F_data_bg_ps_ps191_map;
+extern FileEntry F_data_bg_ps_ps192_map;
+extern FileEntry F_data_bg_ps_ps193TR_tex;
+extern FileEntry F_data_bg_ps_ps193_cam;
+extern FileEntry F_data_bg_ps_ps193_cld;
+extern FileEntry F_data_bg_ps_ps193_kg2;
+extern FileEntry F_data_bg_ps_ps193_map;
+extern FileEntry F_data_bg_ps_ps194_map;
+extern FileEntry F_data_bg_ps_ps195_map;
+extern FileEntry F_data_bg_ps_ps196_map;
+extern FileEntry F_data_bg_ps_ps19TR_tex;
+extern FileEntry F_data_bg_ps_ps19_cam;
+extern FileEntry F_data_bg_ps_ps19_cld;
+extern FileEntry F_data_bg_ps_ps19_kg2;
+extern FileEntry F_data_bg_ps_ps19_map;
+extern FileEntry F_data_bg_ps_ps20_map;
+extern FileEntry F_data_bg_ps_ps21TR_tex;
+extern FileEntry F_data_bg_ps_ps21_cam;
+extern FileEntry F_data_bg_ps_ps21_cld;
+extern FileEntry F_data_bg_ps_ps21_kg2;
+extern FileEntry F_data_bg_ps_ps21_map;
+extern FileEntry F_data_bg_ps_ps22_map;
+extern FileEntry F_data_bg_ps_ps23_map;
+extern FileEntry F_data_bg_ps_ps24_map;
+extern FileEntry F_data_bg_ps_ps25TR_tex;
+extern FileEntry F_data_bg_ps_ps25_cam;
+extern FileEntry F_data_bg_ps_ps25_cld;
+extern FileEntry F_data_bg_ps_ps25_kg2;
+extern FileEntry F_data_bg_ps_ps25_map;
+extern FileEntry F_data_bg_ps_ps26_map;
+extern FileEntry F_data_bg_ps_ps27_map;
+extern FileEntry F_data_bg_ps_ps28_map;
+extern FileEntry F_data_bg_ps_ps29TR_tex;
+extern FileEntry F_data_bg_ps_ps29_cam;
+extern FileEntry F_data_bg_ps_ps29_cld;
+extern FileEntry F_data_bg_ps_ps29_kg2;
+extern FileEntry F_data_bg_ps_ps29_map;
+extern FileEntry F_data_bg_ps_ps30_map;
+extern FileEntry F_data_bg_ps_ps31_map;
+extern FileEntry F_data_bg_ps_ps32_map;
+extern FileEntry F_data_bg_ps_ps33TR_tex;
+extern FileEntry F_data_bg_ps_ps33_cam;
+extern FileEntry F_data_bg_ps_ps33_cld;
+extern FileEntry F_data_bg_ps_ps33_kg2;
+extern FileEntry F_data_bg_ps_ps33_map;
+extern FileEntry F_data_bg_ps_ps34_map;
+extern FileEntry F_data_bg_ps_ps35_map;
+extern FileEntry F_data_bg_ps_ps36_map;
+extern FileEntry F_data_bg_ps_ps37TR_tex;
+extern FileEntry F_data_bg_ps_ps37_cam;
+extern FileEntry F_data_bg_ps_ps37_cld;
+extern FileEntry F_data_bg_ps_ps37_kg2;
+extern FileEntry F_data_bg_ps_ps37_map;
+extern FileEntry F_data_bg_ps_ps38_map;
+extern FileEntry F_data_bg_ps_ps39_cam;
+extern FileEntry F_data_bg_ps_ps39_cld;
+extern FileEntry F_data_bg_ps_ps39_map;
+extern FileEntry F_data_bg_ps_ps40TR_tex;
+extern FileEntry F_data_bg_ps_ps40_cam;
+extern FileEntry F_data_bg_ps_ps40_cld;
+extern FileEntry F_data_bg_ps_ps40_kg2;
+extern FileEntry F_data_bg_ps_ps40_map;
+extern FileEntry F_data_bg_ps_ps41_map;
+extern FileEntry F_data_bg_ps_ps42_map;
+extern FileEntry F_data_bg_ps_ps43TR_tex;
+extern FileEntry F_data_bg_ps_ps43_cam;
+extern FileEntry F_data_bg_ps_ps43_cld;
+extern FileEntry F_data_bg_ps_ps43_kg2;
+extern FileEntry F_data_bg_ps_ps43_map;
+extern FileEntry F_data_bg_ps_ps44_map;
+extern FileEntry F_data_bg_ps_ps45TR_tex;
+extern FileEntry F_data_bg_ps_ps45_cam;
+extern FileEntry F_data_bg_ps_ps45_cld;
+extern FileEntry F_data_bg_ps_ps45_kg2;
+extern FileEntry F_data_bg_ps_ps45_map;
+extern FileEntry F_data_bg_ps_ps46_map;
+extern FileEntry F_data_bg_ps_ps47TR_tex;
+extern FileEntry F_data_bg_ps_ps47_cam;
+extern FileEntry F_data_bg_ps_ps47_cld;
+extern FileEntry F_data_bg_ps_ps47_kg2;
+extern FileEntry F_data_bg_ps_ps47_map;
+extern FileEntry F_data_bg_ps_ps48_map;
+extern FileEntry F_data_bg_ps_ps49TR_tex;
+extern FileEntry F_data_bg_ps_ps49_cam;
+extern FileEntry F_data_bg_ps_ps49_cld;
+extern FileEntry F_data_bg_ps_ps49_kg2;
+extern FileEntry F_data_bg_ps_ps49_map;
+extern FileEntry F_data_bg_ps_ps50_map;
+extern FileEntry F_data_bg_ps_ps51TR_tex;
+extern FileEntry F_data_bg_ps_ps51_cam;
+extern FileEntry F_data_bg_ps_ps51_cld;
+extern FileEntry F_data_bg_ps_ps51_kg2;
+extern FileEntry F_data_bg_ps_ps51_map;
+extern FileEntry F_data_bg_ps_ps52_map;
+extern FileEntry F_data_bg_ps_ps53TR_tex;
+extern FileEntry F_data_bg_ps_ps53_cam;
+extern FileEntry F_data_bg_ps_ps53_cld;
+extern FileEntry F_data_bg_ps_ps53_kg2;
+extern FileEntry F_data_bg_ps_ps53_map;
+extern FileEntry F_data_bg_ps_ps54_map;
+extern FileEntry F_data_bg_ps_ps55TR_tex;
+extern FileEntry F_data_bg_ps_ps55_cam;
+extern FileEntry F_data_bg_ps_ps55_cld;
+extern FileEntry F_data_bg_ps_ps55_map;
+extern FileEntry F_data_bg_ps_ps56TR_tex;
+extern FileEntry F_data_bg_ps_ps56_cam;
+extern FileEntry F_data_bg_ps_ps56_cld;
+extern FileEntry F_data_bg_ps_ps56_kg2;
+extern FileEntry F_data_bg_ps_ps56_map;
+extern FileEntry F_data_bg_ps_ps57TR_tex;
+extern FileEntry F_data_bg_ps_ps57_cam;
+extern FileEntry F_data_bg_ps_ps57_cld;
+extern FileEntry F_data_bg_ps_ps57_kg2;
+extern FileEntry F_data_bg_ps_ps57_map;
+extern FileEntry F_data_bg_ps_ps58_map;
+extern FileEntry F_data_bg_ps_ps59TR_tex;
+extern FileEntry F_data_bg_ps_ps59_cam;
+extern FileEntry F_data_bg_ps_ps59_cld;
+extern FileEntry F_data_bg_ps_ps59_kg2;
+extern FileEntry F_data_bg_ps_ps59_map;
+extern FileEntry F_data_bg_ps_ps60_map;
+extern FileEntry F_data_bg_ps_ps61TR_tex;
+extern FileEntry F_data_bg_ps_ps61_cam;
+extern FileEntry F_data_bg_ps_ps61_cld;
+extern FileEntry F_data_bg_ps_ps61_kg2;
+extern FileEntry F_data_bg_ps_ps61_map;
+extern FileEntry F_data_bg_ps_ps62_map;
+extern FileEntry F_data_bg_ps_ps63TR_tex;
+extern FileEntry F_data_bg_ps_ps63_cam;
+extern FileEntry F_data_bg_ps_ps63_cld;
+extern FileEntry F_data_bg_ps_ps63_kg2;
+extern FileEntry F_data_bg_ps_ps63_map;
+extern FileEntry F_data_bg_ps_ps64_map;
+extern FileEntry F_data_bg_ps_ps65_map;
+extern FileEntry F_data_bg_ps_ps66TR_tex;
+extern FileEntry F_data_bg_ps_ps66_cam;
+extern FileEntry F_data_bg_ps_ps66_cld;
+extern FileEntry F_data_bg_ps_ps66_kg2;
+extern FileEntry F_data_bg_ps_ps66_map;
+extern FileEntry F_data_bg_ps_ps67_map;
+extern FileEntry F_data_bg_ps_ps68_map;
+extern FileEntry F_data_bg_ps_ps69_map;
+extern FileEntry F_data_bg_ps_ps70TR_tex;
+extern FileEntry F_data_bg_ps_ps70_cam;
+extern FileEntry F_data_bg_ps_ps70_cld;
+extern FileEntry F_data_bg_ps_ps70_kg2;
+extern FileEntry F_data_bg_ps_ps70_map;
+extern FileEntry F_data_bg_ps_ps71_map;
+extern FileEntry F_data_bg_ps_ps72TR_tex;
+extern FileEntry F_data_bg_ps_ps72_cam;
+extern FileEntry F_data_bg_ps_ps72_cld;
+extern FileEntry F_data_bg_ps_ps72_kg2;
+extern FileEntry F_data_bg_ps_ps72_map;
+extern FileEntry F_data_bg_ps_ps73_map;
+extern FileEntry F_data_bg_ps_ps74_map;
+extern FileEntry F_data_bg_ps_ps75_map;
+extern FileEntry F_data_bg_ps_ps85TR_tex;
+extern FileEntry F_data_bg_ps_ps85_cam;
+extern FileEntry F_data_bg_ps_ps85_cld;
+extern FileEntry F_data_bg_ps_ps85_kg2;
+extern FileEntry F_data_bg_ps_ps85_map;
+extern FileEntry F_data_bg_ps_ps86_map;
+extern FileEntry F_data_bg_ps_ps87_map;
+extern FileEntry F_data_bg_ps_ps88_map;
+extern FileEntry F_data_bg_ps_ps89_cam;
+extern FileEntry F_data_bg_ps_ps89_cld;
+extern FileEntry F_data_bg_ps_ps89_kg2;
+extern FileEntry F_data_bg_ps_ps89_map;
+extern FileEntry F_data_bg_ps_ps90_map;
+extern FileEntry F_data_bg_ps_ps91_map;
+extern FileEntry F_data_bg_ps_ps92_map;
+extern FileEntry F_data_bg_ps_ps93_cam;
+extern FileEntry F_data_bg_ps_ps93_cld;
+extern FileEntry F_data_bg_ps_ps93_kg2;
+extern FileEntry F_data_bg_ps_ps93_map;
+extern FileEntry F_data_bg_ps_ps94_map;
+extern FileEntry F_data_bg_ps_ps95_map;
+extern FileEntry F_data_bg_ps_ps96_map;
+extern FileEntry F_data_bg_ps_ps97_cam;
+extern FileEntry F_data_bg_ps_ps97_cld;
+extern FileEntry F_data_bg_ps_ps97_kg2;
+extern FileEntry F_data_bg_ps_ps97_map;
+extern FileEntry F_data_bg_ps_ps98_map;
+extern FileEntry F_data_bg_ps_ps99_map;
+extern FileEntry F_data_bg_ps_psGB_tex;
+extern FileEntry F_data_bg_qp_qp01TR_tex;
+extern FileEntry F_data_bg_qp_qp01_cam;
+extern FileEntry F_data_bg_qp_qp01_map;
+extern FileEntry F_data_bg_qp_qp02_map;
+extern FileEntry F_data_bg_qp_qp03_map;
+extern FileEntry F_data_bg_qp_qp04_map;
+extern FileEntry F_data_bg_qp_qp05_cam;
+extern FileEntry F_data_bg_qp_qp05_map;
+extern FileEntry F_data_bg_qp_qp06_map;
+extern FileEntry F_data_bg_qp_qp07_map;
+extern FileEntry F_data_bg_qt_qt01TR_tex;
+extern FileEntry F_data_bg_qt_qt01_cam;
+extern FileEntry F_data_bg_qt_qt01_map;
+extern FileEntry F_data_bg_qt_qt02_map;
+extern FileEntry F_data_bg_qt_qt03_map;
+extern FileEntry F_data_bg_qt_qt04_map;
+extern FileEntry F_data_bg_qt_qt05_cam;
+extern FileEntry F_data_bg_qt_qt05_map;
+extern FileEntry F_data_bg_qt_qt06_map;
+extern FileEntry F_data_bg_qt_qt07_map;
+extern FileEntry F_data_bg_rr_rr01_cam;
+extern FileEntry F_data_bg_rr_rr01_cld;
+extern FileEntry F_data_bg_rr_rr01_kg2;
+extern FileEntry F_data_bg_rr_rr01_map;
+extern FileEntry F_data_bg_rr_rr02_map;
+extern FileEntry F_data_bg_rr_rr03_map;
+extern FileEntry F_data_bg_rr_rr04_map;
+extern FileEntry F_data_bg_rr_rr05_cam;
+extern FileEntry F_data_bg_rr_rr05_cld;
+extern FileEntry F_data_bg_rr_rr05_kg2;
+extern FileEntry F_data_bg_rr_rr05_map;
+extern FileEntry F_data_bg_rr_rr06_map;
+extern FileEntry F_data_bg_rr_rr07_map;
+extern FileEntry F_data_bg_rr_rr08_map;
+extern FileEntry F_data_bg_rr_rr09_cam;
+extern FileEntry F_data_bg_rr_rr09_cld;
+extern FileEntry F_data_bg_rr_rr09_kg2;
+extern FileEntry F_data_bg_rr_rr09_map;
+extern FileEntry F_data_bg_rr_rr10_map;
+extern FileEntry F_data_bg_rr_rr11_map;
+extern FileEntry F_data_bg_rr_rr12_map;
+extern FileEntry F_data_bg_rr_rr13_cam;
+extern FileEntry F_data_bg_rr_rr13_cld;
+extern FileEntry F_data_bg_rr_rr13_kg2;
+extern FileEntry F_data_bg_rr_rr13_map;
+extern FileEntry F_data_bg_rr_rr14_map;
+extern FileEntry F_data_bg_rr_rr15_map;
+extern FileEntry F_data_bg_rr_rr16_map;
+extern FileEntry F_data_bg_rr_rr17_cam;
+extern FileEntry F_data_bg_rr_rr17_cld;
+extern FileEntry F_data_bg_rr_rr17_kg2;
+extern FileEntry F_data_bg_rr_rr17_map;
+extern FileEntry F_data_bg_rr_rr18_map;
+extern FileEntry F_data_bg_rr_rr19_map;
+extern FileEntry F_data_bg_rr_rr21_cam;
+extern FileEntry F_data_bg_rr_rr21_cld;
+extern FileEntry F_data_bg_rr_rr21_kg2;
+extern FileEntry F_data_bg_rr_rr21_map;
+extern FileEntry F_data_bg_rr_rr22_map;
+extern FileEntry F_data_bg_rr_rr23_map;
+extern FileEntry F_data_bg_rr_rr24_map;
+extern FileEntry F_data_bg_rr_rr25_cam;
+extern FileEntry F_data_bg_rr_rr25_cld;
+extern FileEntry F_data_bg_rr_rr25_kg2;
+extern FileEntry F_data_bg_rr_rr25_map;
+extern FileEntry F_data_bg_rr_rr26_map;
+extern FileEntry F_data_bg_rr_rr27_map;
+extern FileEntry F_data_bg_rr_rr28TR_tex;
+extern FileEntry F_data_bg_rr_rr28_map;
+extern FileEntry F_data_bg_rr_rr29_cam;
+extern FileEntry F_data_bg_rr_rr29_cld;
+extern FileEntry F_data_bg_rr_rr29_kg2;
+extern FileEntry F_data_bg_rr_rr29_map;
+extern FileEntry F_data_bg_rr_rr30_map;
+extern FileEntry F_data_bg_rr_rr31_map;
+extern FileEntry F_data_bg_rr_rr32_map;
+extern FileEntry F_data_bg_rr_rr33_cam;
+extern FileEntry F_data_bg_rr_rr33_cld;
+extern FileEntry F_data_bg_rr_rr33_kg2;
+extern FileEntry F_data_bg_rr_rr33_map;
+extern FileEntry F_data_bg_rr_rr34_map;
+extern FileEntry F_data_bg_rr_rr35_map;
+extern FileEntry F_data_bg_rr_rr36TR_tex;
+extern FileEntry F_data_bg_rr_rr36_map;
+extern FileEntry F_data_bg_rr_rr37_cam;
+extern FileEntry F_data_bg_rr_rr37_cld;
+extern FileEntry F_data_bg_rr_rr37_kg2;
+extern FileEntry F_data_bg_rr_rr37_map;
+extern FileEntry F_data_bg_rr_rr38_map;
+extern FileEntry F_data_bg_rr_rr39_map;
+extern FileEntry F_data_bg_rr_rr40TR_tex;
+extern FileEntry F_data_bg_rr_rr40_map;
+extern FileEntry F_data_bg_rr_rr41_cam;
+extern FileEntry F_data_bg_rr_rr41_cld;
+extern FileEntry F_data_bg_rr_rr41_map;
+extern FileEntry F_data_bg_rr_rr42_map;
+extern FileEntry F_data_bg_rr_rr43_map;
+extern FileEntry F_data_bg_rr_rr44TR_tex;
+extern FileEntry F_data_bg_rr_rr44_map;
+extern FileEntry F_data_bg_rr_rr45_cam;
+extern FileEntry F_data_bg_rr_rr45_cld;
+extern FileEntry F_data_bg_rr_rr45_map;
+extern FileEntry F_data_bg_rr_rr46_map;
+extern FileEntry F_data_bg_rr_rr47_map;
+extern FileEntry F_data_bg_rr_rr48TR_tex;
+extern FileEntry F_data_bg_rr_rr48_map;
+extern FileEntry F_data_bg_rr_rr49_cam;
+extern FileEntry F_data_bg_rr_rr49_cld;
+extern FileEntry F_data_bg_rr_rr49_map;
+extern FileEntry F_data_bg_rr_rr50_map;
+extern FileEntry F_data_bg_rr_rr51_cam;
+extern FileEntry F_data_bg_rr_rr51_cld;
+extern FileEntry F_data_bg_rr_rr51_kg2;
+extern FileEntry F_data_bg_rr_rr51_map;
+extern FileEntry F_data_bg_rr_rr52_map;
+extern FileEntry F_data_bg_rr_rr53_map;
+extern FileEntry F_data_bg_rr_rr54TR_tex;
+extern FileEntry F_data_bg_rr_rr54_map;
+extern FileEntry F_data_bg_rr_rr55_cam;
+extern FileEntry F_data_bg_rr_rr55_cld;
+extern FileEntry F_data_bg_rr_rr55_kg2;
+extern FileEntry F_data_bg_rr_rr55_map;
+extern FileEntry F_data_bg_rr_rr56_map;
+extern FileEntry F_data_bg_rr_rr57_map;
+extern FileEntry F_data_bg_rr_rr58_map;
+extern FileEntry F_data_bg_rr_rr59_cam;
+extern FileEntry F_data_bg_rr_rr59_cld;
+extern FileEntry F_data_bg_rr_rr59_kg2;
+extern FileEntry F_data_bg_rr_rr59_map;
+extern FileEntry F_data_bg_rr_rr60_map;
+extern FileEntry F_data_bg_rr_rr61_map;
+extern FileEntry F_data_bg_rr_rr62_map;
+extern FileEntry F_data_bg_rr_rr63_cam;
+extern FileEntry F_data_bg_rr_rr63_cld;
+extern FileEntry F_data_bg_rr_rr63_kg2;
+extern FileEntry F_data_bg_rr_rr63_map;
+extern FileEntry F_data_bg_rr_rr64_map;
+extern FileEntry F_data_bg_rr_rr65_map;
+extern FileEntry F_data_bg_rr_rr66TR_tex;
+extern FileEntry F_data_bg_rr_rr66_map;
+extern FileEntry F_data_bg_rr_rr67_cam;
+extern FileEntry F_data_bg_rr_rr67_cld;
+extern FileEntry F_data_bg_rr_rr67_kg2;
+extern FileEntry F_data_bg_rr_rr67_map;
+extern FileEntry F_data_bg_rr_rr69_map;
+extern FileEntry F_data_bg_rr_rr70_map;
+extern FileEntry F_data_bg_rr_rr71_cam;
+extern FileEntry F_data_bg_rr_rr71_cld;
+extern FileEntry F_data_bg_rr_rr71_kg2;
+extern FileEntry F_data_bg_rr_rr71_map;
+extern FileEntry F_data_bg_rr_rr72_map;
+extern FileEntry F_data_bg_rr_rr73_map;
+extern FileEntry F_data_bg_rr_rr74TR_tex;
+extern FileEntry F_data_bg_rr_rr74_map;
+extern FileEntry F_data_bg_rr_rr75_cam;
+extern FileEntry F_data_bg_rr_rr75_cld;
+extern FileEntry F_data_bg_rr_rr75_kg2;
+extern FileEntry F_data_bg_rr_rr75_map;
+extern FileEntry F_data_bg_rr_rr76_map;
+extern FileEntry F_data_bg_rr_rr77_map;
+extern FileEntry F_data_bg_rr_rr78_map;
+extern FileEntry F_data_bg_rr_rr79_cam;
+extern FileEntry F_data_bg_rr_rr79_cld;
+extern FileEntry F_data_bg_rr_rr79_kg2;
+extern FileEntry F_data_bg_rr_rr79_map;
+extern FileEntry F_data_bg_rr_rr80_map;
+extern FileEntry F_data_bg_rr_rr81_map;
+extern FileEntry F_data_bg_rr_rr82_map;
+extern FileEntry F_data_bg_rr_rr83_cam;
+extern FileEntry F_data_bg_rr_rr83_cld;
+extern FileEntry F_data_bg_rr_rr83_kg2;
+extern FileEntry F_data_bg_rr_rr83_map;
+extern FileEntry F_data_bg_rr_rr84_map;
+extern FileEntry F_data_bg_rr_rr85_map;
+extern FileEntry F_data_bg_rr_rr86TR_tex;
+extern FileEntry F_data_bg_rr_rr86_map;
+extern FileEntry F_data_bg_rr_rr87_cam;
+extern FileEntry F_data_bg_rr_rr87_cld;
+extern FileEntry F_data_bg_rr_rr87_kg2;
+extern FileEntry F_data_bg_rr_rr87_map;
+extern FileEntry F_data_bg_rr_rr88_map;
+extern FileEntry F_data_bg_rr_rr89_map;
+extern FileEntry F_data_bg_rr_rr90TR_tex;
+extern FileEntry F_data_bg_rr_rr90_map;
+extern FileEntry F_data_bg_rr_rr91_cam;
+extern FileEntry F_data_bg_rr_rr91_cld;
+extern FileEntry F_data_bg_rr_rr91_kg2;
+extern FileEntry F_data_bg_rr_rr91_map;
+extern FileEntry F_data_bg_rr_rr92_map;
+extern FileEntry F_data_bg_rr_rr93_map;
+extern FileEntry F_data_bg_rr_rr94TR_tex;
+extern FileEntry F_data_bg_rr_rr94_map;
+extern FileEntry F_data_bg_rr_rr95_cam;
+extern FileEntry F_data_bg_rr_rrGB_tex;
+extern FileEntry F_data_bg_ru_ru01_cam;
+extern FileEntry F_data_bg_ru_ru01_cld;
+extern FileEntry F_data_bg_ru_ru01_kg2;
+extern FileEntry F_data_bg_ru_ru01_map;
+extern FileEntry F_data_bg_ru_ru02_map;
+extern FileEntry F_data_bg_ru_ru03_map;
+extern FileEntry F_data_bg_ru_ru05_cam;
+extern FileEntry F_data_bg_ru_ru05_cld;
+extern FileEntry F_data_bg_ru_ru05_kg2;
+extern FileEntry F_data_bg_ru_ru05_map;
+extern FileEntry F_data_bg_ru_ru06_map;
+extern FileEntry F_data_bg_ru_ru07_map;
+extern FileEntry F_data_bg_ru_ru08_map;
+extern FileEntry F_data_bg_ru_ru13_cam;
+extern FileEntry F_data_bg_ru_ru13_cld;
+extern FileEntry F_data_bg_ru_ru13_kg2;
+extern FileEntry F_data_bg_ru_ru13_map;
+extern FileEntry F_data_bg_ru_ru14_map;
+extern FileEntry F_data_bg_ru_ru15_map;
+extern FileEntry F_data_bg_ru_ru16_map;
+extern FileEntry F_data_bg_ru_ru17_cam;
+extern FileEntry F_data_bg_ru_ru17_cld;
+extern FileEntry F_data_bg_ru_ru17_kg2;
+extern FileEntry F_data_bg_ru_ru17_map;
+extern FileEntry F_data_bg_ru_ru18_map;
+extern FileEntry F_data_bg_ru_ru19_map;
+extern FileEntry F_data_bg_ru_ru21_cam;
+extern FileEntry F_data_bg_ru_ru21_cld;
+extern FileEntry F_data_bg_ru_ru21_map;
+extern FileEntry F_data_bg_ru_ru22_map;
+extern FileEntry F_data_bg_ru_ru23_map;
+extern FileEntry F_data_bg_ru_ru24_map;
+extern FileEntry F_data_bg_ru_ru25_cam;
+extern FileEntry F_data_bg_ru_ru25_cld;
+extern FileEntry F_data_bg_ru_ru25_map;
+extern FileEntry F_data_bg_ru_ru26_map;
+extern FileEntry F_data_bg_ru_ru27_map;
+extern FileEntry F_data_bg_ru_ru28_map;
+extern FileEntry F_data_bg_ru_ru29_cam;
+extern FileEntry F_data_bg_ru_ru29_cld;
+extern FileEntry F_data_bg_ru_ru29_kg2;
+extern FileEntry F_data_bg_ru_ru29_map;
+extern FileEntry F_data_bg_ru_ru30_map;
+extern FileEntry F_data_bg_ru_ru31_map;
+extern FileEntry F_data_bg_ru_ru32TR_tex;
+extern FileEntry F_data_bg_ru_ru32_map;
+extern FileEntry F_data_bg_ru_ru33_cam;
+extern FileEntry F_data_bg_ru_ru33_cld;
+extern FileEntry F_data_bg_ru_ru33_kg2;
+extern FileEntry F_data_bg_ru_ru33_map;
+extern FileEntry F_data_bg_ru_ru34_map;
+extern FileEntry F_data_bg_ru_ru35_map;
+extern FileEntry F_data_bg_ru_ru36TR_tex;
+extern FileEntry F_data_bg_ru_ru36_map;
+extern FileEntry F_data_bg_ru_ru37_cam;
+extern FileEntry F_data_bg_ru_ru37_cld;
+extern FileEntry F_data_bg_ru_ru37_kg2;
+extern FileEntry F_data_bg_ru_ru37_map;
+extern FileEntry F_data_bg_ru_ru38_map;
+extern FileEntry F_data_bg_ru_ru39_map;
+extern FileEntry F_data_bg_ru_ru40_map;
+extern FileEntry F_data_bg_ru_ru41_cam;
+extern FileEntry F_data_bg_ru_ru41_cld;
+extern FileEntry F_data_bg_ru_ru41_kg2;
+extern FileEntry F_data_bg_ru_ru41_map;
+extern FileEntry F_data_bg_ru_ru42_map;
+extern FileEntry F_data_bg_ru_ru43_map;
+extern FileEntry F_data_bg_ru_ru44_map;
+extern FileEntry F_data_bg_ru_ru45_cam;
+extern FileEntry F_data_bg_ru_ru45_cld;
+extern FileEntry F_data_bg_ru_ru45_kg2;
+extern FileEntry F_data_bg_ru_ru45_map;
+extern FileEntry F_data_bg_ru_ru46_map;
+extern FileEntry F_data_bg_ru_ru47_map;
+extern FileEntry F_data_bg_ru_ru48TR_tex;
+extern FileEntry F_data_bg_ru_ru48_map;
+extern FileEntry F_data_bg_ru_ru49_cam;
+extern FileEntry F_data_bg_ru_ru49_cld;
+extern FileEntry F_data_bg_ru_ru49_kg2;
+extern FileEntry F_data_bg_ru_ru49_map;
+extern FileEntry F_data_bg_ru_ru50_map;
+extern FileEntry F_data_bg_ru_ru51_map;
+extern FileEntry F_data_bg_ru_ru52_map;
+extern FileEntry F_data_bg_ru_ru53_cam;
+extern FileEntry F_data_bg_ru_ru53_cld;
+extern FileEntry F_data_bg_ru_ru53_kg2;
+extern FileEntry F_data_bg_ru_ru53_map;
+extern FileEntry F_data_bg_ru_ru54_map;
+extern FileEntry F_data_bg_ru_ru55_map;
+extern FileEntry F_data_bg_ru_ru56TR_tex;
+extern FileEntry F_data_bg_ru_ru56_map;
+extern FileEntry F_data_bg_ru_ru57_cam;
+extern FileEntry F_data_bg_ru_ru57_cld;
+extern FileEntry F_data_bg_ru_ru57_kg2;
+extern FileEntry F_data_bg_ru_ru57_map;
+extern FileEntry F_data_bg_ru_ru58_map;
+extern FileEntry F_data_bg_ru_ru59_map;
+extern FileEntry F_data_bg_ru_ru60_map;
+extern FileEntry F_data_bg_ru_ru61_cam;
+extern FileEntry F_data_bg_ru_ru61_cld;
+extern FileEntry F_data_bg_ru_ru61_kg2;
+extern FileEntry F_data_bg_ru_ru61_map;
+extern FileEntry F_data_bg_ru_ru62_map;
+extern FileEntry F_data_bg_ru_ru63_map;
+extern FileEntry F_data_bg_ru_ru64TR_tex;
+extern FileEntry F_data_bg_ru_ru64_map;
+extern FileEntry F_data_bg_ru_ru65_map;
+extern FileEntry F_data_bg_ru_ru67_map;
+extern FileEntry F_data_bg_ru_ru69_cam;
+extern FileEntry F_data_bg_ru_ru69_cld;
+extern FileEntry F_data_bg_ru_ru69_kg2;
+extern FileEntry F_data_bg_ru_ru69_map;
+extern FileEntry F_data_bg_ru_ru70_map;
+extern FileEntry F_data_bg_ru_ru71_map;
+extern FileEntry F_data_bg_ru_ru72_map;
+extern FileEntry F_data_bg_ru_ru73_cam;
+extern FileEntry F_data_bg_ru_ru73_cld;
+extern FileEntry F_data_bg_ru_ru73_kg2;
+extern FileEntry F_data_bg_ru_ru73_map;
+extern FileEntry F_data_bg_ru_ru74_map;
+extern FileEntry F_data_bg_ru_ru75_map;
+extern FileEntry F_data_bg_ru_ru76TR_tex;
+extern FileEntry F_data_bg_ru_ru76_map;
+extern FileEntry F_data_bg_ru_ruGB_tex;
+extern FileEntry F_data_bg_th_th01TR_tex;
+extern FileEntry F_data_bg_th_th01_cam;
+extern FileEntry F_data_bg_th_th01_cld;
+extern FileEntry F_data_bg_th_th01_kg2;
+extern FileEntry F_data_bg_th_th01_map;
+extern FileEntry F_data_bg_th_th02_map;
+extern FileEntry F_data_bg_th_th03_map;
+extern FileEntry F_data_bg_th_th04_map;
+extern FileEntry F_data_bg_th_th05TR_tex;
+extern FileEntry F_data_bg_th_th05_cam;
+extern FileEntry F_data_bg_th_th05_cld;
+extern FileEntry F_data_bg_th_th05_kg2;
+extern FileEntry F_data_bg_th_th05_map;
+extern FileEntry F_data_bg_th_th06_map;
+extern FileEntry F_data_bg_th_th07_map;
+extern FileEntry F_data_bg_th_th08_map;
+extern FileEntry F_data_bg_th_th09_cam;
+extern FileEntry F_data_bg_th_th09_cld;
+extern FileEntry F_data_bg_th_th09_map;
+extern FileEntry F_data_bg_th_th10_map;
+extern FileEntry F_data_bg_th_th11_map;
+extern FileEntry F_data_bg_th_th12TR_tex;
+extern FileEntry F_data_bg_th_th12_map;
+extern FileEntry F_data_bg_th_th13_map;
+extern FileEntry F_data_bg_th_th14_map;
+extern FileEntry F_data_bg_th_th15_map;
+extern FileEntry F_data_bg_th_th16TR_tex;
+extern FileEntry F_data_bg_th_th16_map;
+extern FileEntry F_data_chr_item_c1b_mdl;
+extern FileEntry F_data_chr_item_c2b_mdl;
+extern FileEntry F_data_chr_item_c3b_mdl;
+extern FileEntry F_data_chr_item_c4b_mdl;
+extern FileEntry F_data_chr_item_c5b_mdl;
+extern FileEntry F_data_chr_item_c6b_mdl;
+extern FileEntry F_data_chr_item_c7b_mdl;
+extern FileEntry F_data_chr_item_c8b_mdl;
+extern FileEntry F_data_chr_item_c9b_mdl;
+extern FileEntry F_data_chr_item_cab_mdl;
+extern FileEntry F_data_chr_item_cbb_mdl;
+extern FileEntry F_data_chr_item_ccb_mdl;
+extern FileEntry F_data_chr_item_dhb_mdl;
+extern FileEntry F_data_chr_item_dhv_mdl;
+extern FileEntry F_data_chr_item_kab_mdl;
+extern FileEntry F_data_chr_item_tlr_mdl;
+extern FileEntry F_data_chr_item_ura0_mdl;
+extern FileEntry F_data_chr_item_ura1_mdl;
+extern FileEntry F_data_chr_item_ura2_mdl;
+extern FileEntry F_data_chr_item_ura3_mdl;
+extern u8 D_003699A0[];
+extern u8 D_00369A40[];
+extern u8 D_00369A80[];
+extern u8 D_00369AA0[];
+extern u8 D_00369D40[];
+extern u8 D_00369D60[];
+extern u8 D_00369D80[];
+extern u8 D_00369DA0[];
+extern u8 D_0036A040[];
+extern u8 D_0036A060[];
+extern u8 D_0036A080[];
+extern u8 D_0036A0A0[];
+extern u8 D_0036A1C0[];
+extern u8 D_0036A1E0[];
+extern u8 D_0036A200[];
+extern u8 D_0036A220[];
+extern u8 D_0036A280[];
+extern u8 D_0036A2A0[];
+extern u8 D_0036A4C0[];
+extern u8 D_0036A4E0[];
+extern u8 D_0036A500[];
+extern u8 D_0036A520[];
+extern u8 D_0036A640[];
+extern u8 D_0036A660[];
+extern u8 D_0036A680[];
+extern u8 D_0036A6A0[];
+extern u8 D_0036A7C0[];
+extern u8 D_0036A7E0[];
+extern u8 D_0036A800[];
+extern u8 D_0036A820[];
+extern u8 D_0036A8C0[];
+extern u8 D_0036AA40[];
+extern u8 D_0036AB40[];
+extern u8 D_0036AC40[];
+extern u8 D_0036AD40[];
+extern u8 D_0036B040[];
+extern u8 D_0036B3E0[];
+extern u8 D_0036B400[];
+extern u8 D_0036B420[];
+extern u8 D_0036B440[];
+extern u8 D_0036C8A0[];
+extern u8 D_0036C8B0[];
+extern u8 D_0036E3A0[];
+extern u8 D_0036E3B0[];
+extern u8 D_0036FCD0[];
+extern u8 D_0036FD30[];
+extern u8 D_0036FD50[];
+extern u8 D_0036FD70[];
+extern u8 D_00370030[];
+extern u8 D_00370050[];
+extern u8 D_00370070[];
+extern u8 D_003701C0[];
+extern u8 D_00370200[];
+extern u8 D_00370220[];
+extern u8 D_003702E0[];
+extern u8 D_00370300[];
+extern u8 D_003703E0[];
+extern u8 D_00370400[];
+extern u8 D_00370500[];
+extern u8 D_00370600[];
+extern u8 D_00370660[];
+extern u8 D_00370700[];
+extern u8 D_00370800[];
+extern u8 D_003709C0[];
+extern u8 D_003709E0[];
+extern u8 D_00370A00[];
+extern u8 D_00370A20[];
+extern u8 D_00370A40[];
+extern u8 D_00370A60[];
+extern u8 D_00370A80[];
+extern u8 D_00370AA0[];
+extern u8 D_00370AC0[];
+extern u8 D_00370AE0[];
+extern u8 D_00370B00[];
+extern u8 D_00370B20[];
+extern u8 D_003713C0[];
+extern u8 D_003713E0[];
+extern u8 D_00371640[];
+extern u8 D_00371660[];
+extern u8 D_00371680[];
+extern u8 D_003716A0[];
+extern u8 D_00371860[];
+extern u8 D_003718E0[];
+extern u8 D_00371900[];
+extern u8 D_00371920[];
+extern u8 D_00371980[];
+extern u8 D_003719A0[];
+extern u8 D_003719C0[];
+extern u8 D_003719E0[];
+extern u8 D_00371A00[];
+extern u8 D_00371A20[];
+extern u8 D_00371A40[];
+extern u8 D_00371A60[];
+extern u8 D_00371A80[];
+extern u8 D_00371AA0[];
+extern u8 D_00371B10[];
+extern u8 D_00371BF0[];
+extern u8 D_00371C10[];
+extern u8 D_00371D30[];
+extern u8 D_00371D50[];
+extern u8 D_00371D70[];
+extern u8 D_00371D90[];
+extern u8 D_00371DB0[];
+extern u8 D_00371E20[];
+extern u8 D_00371F20[];
+extern u8 D_00371F40[];
+extern u8 D_00371F60[];
+extern u8 D_00371F80[];
+extern u8 D_00372240[];
+extern u8 D_00372840[];
+extern u8 D_00372BC0[];
+extern u8 D_00372BE0[];
+extern u8 D_00372C00[];
+extern u8 D_00372C20[];
+extern u8 D_00372C40[];
+extern u8 D_00373800[];
+extern u8 D_00373810[];
+extern u8 D_00373E10[];
+extern u8 D_00373E30[];
+extern u8 D_00373E50[];
+extern u8 D_00373E70[];
+extern u8 D_00373E90[];
+extern u8 D_00373EB0[];
+extern u8 D_00373ED0[];
+extern u8 D_00373EF0[];
+extern u8 D_00373F10[];
 extern u8 D_003997E0[];
 extern u8 D_00399820[];
 extern u8 D_00399860[];
 extern u8 D_003998A0[];
 extern u8 D_003998E0[];
 extern u8 D_0039A770[];
-extern u8 D_0039A8B0[];
-extern u8 D_0039A8C0[];
+extern u8 D_0039A7B0[];
+extern u8 D_0039A7F0[];
+extern u8 D_0039A830[];
+extern u8 D_0039A870[];
 extern u8 D_0039A910[];
+extern u8 D_0039F160[];
+extern u8 D_0039F170[];
+extern u8 D_003A9A50[];
+extern u8 D_003A9B50[];
+extern u8 D_003A9B70[];
+extern u8 D_003A9B90[];
+extern u8 D_003A9BB0[];
 extern u8 D_003AC930[];
 extern u8 D_003AC970[];
-extern u8 D_003AC9F0[];
-extern u8 D_003ACA20[];
+extern u8 D_003ACA90[];
+extern u8 D_003ACAC0[];
+extern u8 D_003ACAF0[];
+extern u8 D_003ACB20[];
+extern u8 D_003ACB50[];
+extern u8 D_003ACB80[];
+extern u8 D_003ACBB0[];
+extern u8 D_003ACBE0[];
+extern u8 D_003ACC10[];
+extern u8 D_003ACC40[];
+extern u8 D_003ACC70[];
+extern u8 D_003ACCA0[];
+extern u8 D_003ACCD0[];
+extern u8 D_003ACD00[];
+extern u8 D_003ACD30[];
+extern u8 D_003ACD60[];
+extern u8 D_003ACDF0[];
+extern u8 D_003ACE20[];
+extern u8 D_003ACE50[];
+extern u8 D_003ACE90[];
+extern u8 D_003ACEC0[];
+extern u8 D_003ACEF0[];
 extern u8 D_003ACFA0[];
 extern u8 D_003ACFE0[];
 extern u8 D_003AD020[];
@@ -85,17 +2570,32 @@ extern u8 D_003ADEE0[];
 extern u8 D_003ADF20[];
 extern u8 D_003ADF60[];
 extern u8 D_003AE120[];
-extern u8 D_003AE430[];
-extern u8 D_003AE470[];
-extern u8 D_003AE4B0[];
-extern u8 D_003AE4F0[];
-extern u8 D_003AE530[];
-extern u8 D_003AE570[];
-extern u8 D_003AE5B0[];
-extern u8 D_003AE5F0[];
 extern u8 D_003AE6A0[];
+extern u8 D_003AE9A8[];
+extern u8 D_0116A600[];
 extern u8 D_011F21A0[];
 extern u8 D_011F21C0[];
+void EvProgBoxWithKey();
+void EvProgDoctorMemo1st();
+void EvProgDoctorMemo2nd();
+void EvProgElevatorButton();
+void EvProgEmptyBox();
+void EvProgFishKey();
+void EvProgGetHospitalMap();
+void EvProgGetNeedle();
+void EvProgGuruguruNumber();
+void EvProgInShowerDrain();
+void EvProgLouiseTakecare();
+void EvProgOnlyHair();
+void EvProgOnlyNeedle();
+void EvProgTrialEnd();
+void EvProgTrialStartSet();
+void EvProgUseElevatorKey();
+void SortTriangleNormal();
+void SortTriangleNormalEnviron();
+void SortTriangleNormalEnvironSpecular();
+void SortTriangleNormalSpecular();
+void SortTriangleSpecularNormal();
 void enARMCtrlAutomatic();
 void enARMCtrlEvent();
 void enARMCtrlGoPlayable();
@@ -105,6 +2605,7 @@ void enDummyCtrl();
 void enTY2CtrlCeiling();
 void enTY2CtrlDead();
 void enWaitRegenerate();
+void fsSubCmdHdError();
 void func_0016D960();
 void func_0016D9C0();
 void func_0016DF00();
@@ -126,12 +2627,38 @@ void func_002B4F78();
 void func_002B5050();
 void func_002B5120();
 void func_002B5240();
+void shCharacterEnemyARMAnimeSetP();
+void shCharacterEnemyBOSAnimeSetP();
+void shCharacterEnemyEDBAnimeSetP();
+void shCharacterEnemyIKEAnimeSetP();
+void shCharacterEnemyMKNAnimeSetP();
+void shCharacterEnemyNSEAnimeSetP();
+void shCharacterEnemyONIAnimeSetP();
+void shCharacterEnemyPAPAnimeSetP();
+void shCharacterEnemyREDAnimeSetP();
+void shCharacterEnemySCUAnimeSetP();
+void shCharacterEnemyTYUAnimeSetP();
+
+typedef struct { u8 v[8]; } B8;
+B8 D_002D16D8 = { { 36, 42, 46, 50, 55, 60, 65, 70 } };
+
+typedef struct { f32 v[24]; } __attribute__((aligned(16))) F24;
+F24 D_002D1F70 = { { 0.9f, 1.05f, 0.45f, 0.25f, 0.3f, 0.9f, 1.05f, 1.2f, 1.425f, 1.5f, 1.425f, 1.35f, 0.975f, 0.6f, 0.25f, 0.15f, 0.3f, 0.6f, 0.9f, 0.975f, 1.05f, 1.2f, 1.35f, 1.05f } };
+
+typedef struct { s16 v[24]; } __attribute__((aligned(16))) S24;
+S24 D_002D1FD0 = { { -256, -256, -512, -512, -512, -256, -256, -256, -256, -256, -256, -256, -256, -384, -512, -512, -384, -256, -256, -256, -256, -256, -256, -256 } };
 char D_002D2460[16] = { 0, 0, -6, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 char D_002D24B0[16] = { 0, 0, -84, 67, 0, 0, -26, -61, 0, 0, 67, 67, 0, 0, 0, 0 };
 char D_002D2570[16] = { 0, 0, -94, 66, 0, 0, -6, 67, 0, 0, 0, 0, 0, 0, -128, 63 };
 
 typedef struct { u64 d[22]; } T;
+T D_002D2680 = { { 0x20000006, 0x5000000600000000, 0x1000000000008005, 14, 0x50003, 71, 0x8000000080, 59, 0, 74, 68, 66, 0, 61, 0x20000003, 0x5000000300000000, 0x1000000000008002, 14, 0, 74, 5, 8 } };
 T D_002D2740 = { { 0x20000006, 0x5000000600000000, 0x1000000000008005, 14, 0x50003, 71, 0x8000000080, 59, 1, 74, 68, 66, 0, 61, 0x20000003, 0x5000000300000000, 0x1000000000008002, 14, 0, 74, 5, 8 } };
+
+void *D_002D2920[8] = {
+    (void *)SortTriangleNormal, (void *)SortTriangleNormalEnviron, (void *)SortTriangleNormalSpecular,
+    (void *)SortTriangleNormalEnvironSpecular, 0, 0, (void *)SortTriangleSpecularNormal, 0,
+};
 
 s8 D_002D2980[64] = {
     3, -128, 0, 0, 0, 0, 0, 16, 14, 0, 0, 0, 0, 0, 0, 0, 13, 0, 5, 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -151,6 +2678,66 @@ char D_002D2C00[24] = { 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
 
 typedef struct { float f[5]; } F5;
 F5 D_002D2D70 = { { 0.6f, 0.8f, 1.0f, 3.0f, 4.0f } };
+
+void *D_002D2D90[12] = {
+    0, (void *)shCharacterEnemySCUAnimeSetP, (void *)shCharacterEnemyMKNAnimeSetP,
+    (void *)shCharacterEnemyTYUAnimeSetP, (void *)shCharacterEnemyREDAnimeSetP, (void *)shCharacterEnemyONIAnimeSetP,
+    (void *)shCharacterEnemyNSEAnimeSetP, (void *)shCharacterEnemyIKEAnimeSetP, (void *)shCharacterEnemyPAPAnimeSetP,
+    (void *)shCharacterEnemyEDBAnimeSetP, (void *)shCharacterEnemyARMAnimeSetP, (void *)shCharacterEnemyBOSAnimeSetP,
+};
+f32 D_002D3F08 = 1500.0f;
+
+typedef struct { f32 x0, z0, x1, z1, cx, cz; s32 pad; } Box;
+Box D_002D3F20[9] = {
+    { 56200.0f, 10800.0f, 64000.0f, 12000.0f, 60400.0f, 12600.0f, 0x40490FDB },
+    { 56200.0f, 10800.0f, 60000.0f, 12000.0f, 56800.0f, 10000.0f, 0 },
+    { 99600.0f, -20000.0f, 100800.0f, -15000.0f, 98900.0f, -17700.0f, 0x3FC90FDB },
+    { -106000.0f, 10800.0f, -100000.0f, 12000.0f, -103000.0f, 10300.0f, 0 },
+    { -102500.0f, 10800.0f, -96000.0f, 12000.0f, -99400.0f, 12800.0f, 0x40490FDB },
+    { -84000.0f, 10800.0f, -80200.0f, 12000.0f, -80600.0f, 13000.0f, 0x40490FDB },
+    { 99600.0f, -20000.0f, 100800.0f, -15000.0f, 99000.0f, -17600.0f, 0x3FC90FDB },
+    { 99600.0f, -61500.0f, 100800.0f, -56000.0f, 99000.0f, -58800.0f, 0x3FC90FDB },
+    { -50600.0f, -65000.0f, -49400.0f, -57000.0f, -48700.0f, -60800.0f, -0x4036F025 },
+};
+
+Box D_002D4020[9] = {
+    { -18000.0f, -24000.0f, -16800.0f, -16800.0f, -18500.0f, -22250.0f, 0x3FC90FDB },
+    { -25500.0f, -24000.0f, -16800.0f, -22800.0f, -18500.0f, -22250.0f, 0x40490FDB },
+    { 54000.0f, 59600.0f, 63000.0f, 60800.0f, 58500.0f, 61300.0f, 0x40490FDB },
+    { -66000.0f, 99600.0f, -56000.0f, 100800.0f, -61600.0f, 101300.0f, 0x40490FDB },
+    { -64000.0f, -140800.0f, -56000.0f, -139600.0f, -60000.0f, -139100.0f, 0x40490FDB },
+    { 18500.0f, -181200.0f, 23200.0f, -178800.0f, 22300.0f, -181750.0f, 0 },
+    { 56000.0f, -180800.0f, 65000.0f, -179600.0f, 60000.0f, -179200.0f, 0x40490FDB },
+    { -24000.0f, -224000.0f, -16800.0f, -222800.0f, -18800.0f, -222200.0f, 0x40490FDB },
+    { -18000.0f, -224000.0f, -16800.0f, -216800.0f, -18500.0f, -222000.0f, 0x3FC90FDB },
+};
+
+Box D_002D4120[9] = {
+    { 58400.0f, 107200.0f, 108400.0f, 65200.0f, 62150.0f, 106500.0f, 0 },
+    { 61600.0f, 99200.0f, 62800.0f, 108400.0f, 63500.0f, 103800.0f, -0x4036F025 },
+    { 139600.0f, 97200.0f, 140800.0f, 103600.0f, 141300.0f, 98000.0f, -0x4036F025 },
+    { 56000.0f, 60400.0f, 63600.0f, 61600.0f, 62850.0f, 59900.0f, 0 },
+    { 142000.0f, 54200.0f, 143200.0f, 66200.0f, 141500.0f, 60400.0f, 0x3FC90FDB },
+    { 138000.0f, 65000.0f, 143200.0f, 66200.0f, 140200.0f, 66750.0f, 0x40490FDB },
+    { 59200.0f, 17200.0f, 60400.0f, 28000.0f, 61000.0f, 21800.0f, -0x4036F025 },
+    { 137600.0f, 16800.0f, 142400.0f, 19200.0f, 139200.0f, 18600.0f, -0x4036F025 },
+    { 137600.0f, 18150.0f, 144400.0f, 20400.0f, 138300.0f, 19600.0f, 0x40490FDB },
+};
+
+Box D_002D4220[4] = {
+    { -18800.0f, 98800.0f, -16800.0f, 107600.0f, -16250.0f, 102400.0f, -0x4036F025 },
+    { -18800.0f, 98800.0f, -16800.0f, 107600.0f, -16250.0f, 99600.0f, -0x4036F025 },
+    { -60400.0f, -64800.0f, -59600.0f, -59600.0f, -60700.0f, -64400.0f, 0x3FC90FDB },
+    { -60400.0f, -64800.0f, -59600.0f, -59600.0f, -59300.0f, -63200.0f, -0x4036F025 },
+};
+
+Box D_002D4290[5] = {
+    { -22400.0f, 60400.0f, -12400.0f, 61200.0f, -12800.0f, 60000.0f, 0 },
+    { -17000.0f, 58800.0f, -22400.0f, 61200.0f, -22900.0f, 59300.0f, 0x3FC90FDB },
+    { -102350.0f, 20650.0f, -98750.0f, 23850.0f, -101900.0f, 22300.0f, 0x40490FDB },
+    { -102350.0f, 17450.0f, -98750.0f, 23050.0f, -101150.0f, 21400.0f, -0x4036F025 },
+    { -63200.0f, -64800.0f, -59600.0f, -59600.0f, -59150.0f, -63150.0f, -0x4036F025 },
+};
 
 void *D_002D4320[8] = {
     0, (void *)D_002D3F20, (void *)D_002D4020, (void *)D_002D4120, (void *)D_002D4220, (void *)D_002D4290, 0, 0,
@@ -183,10 +2770,15 @@ s32 D_002D4920 = 0x10181818;
 s32 D_002D4924 = 0x10000000;
 s32 D_002D4928 = 0x10000000;
 s32 D_002D492C = 0x10181818;
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
+typedef struct { V4 m[4]; } M4;
+M4 D_002D4950 = { { { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } };
 f32 D_002D49A0 = 3000.0f;
 f32 D_002D49A4 = 6500.0f;
 f32 D_002D49A8 = 2000.0f;
 s32 D_002D49B0 = 1;
+char D_002D4AA0[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 s32 D_002D4AA8 = 0;
 
 char D_002D60B0[32] = {
@@ -196,6 +2788,9 @@ char D_002D60B0[32] = {
 typedef struct { f32 v[4]; } V;
 V D_002D6BE0 = { { 0.0f, 0.0f, 1.0f, 0.0f } };
 V D_002D6BF0 = { { -0.87f, 0.35f, -0.345523f, 0.0f } };
+V D_002D6C00 = { { 0.1f, 0.1f, 0.1f, 0.0f } };
+V D_002D6C10 = { { 0.01f, 0.01f, 0.01f, 0.0f } };
+V D_002D6C20 = { { 0.05f, 0.05f, 0.05f, 0.0f } };
 u8 D_002D6E31 = 0;
 u8 D_002D6E32[14] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 u8 D_002D6E50 = 1;
@@ -251,6 +2846,7 @@ s32 D_002E3184[1] = { V2001(35, 32) };
 s32 D_002E3188[1] = { V2001(36, 33) };
 char D_002E3882[] = "";
 f32 D_002E4580 = 1.15f;
+void *D_00366288[2] = { (void *)fsSubCmdHdError, 0 };
 s32 D_003663B0 = -1;
 s32 D_003663B4 = -1;
 s32 D_003663B8 = -1;
@@ -259,16 +2855,2280 @@ s32 D_003663C0 = -1;
 s32 D_003663C4 = -1;
 s32 D_003663C8 = 0;
 s32 D_003663CC = -1;
+void *D_003663E0[2] = { (void *)D_0116A600, 0 };
 char D_003663E8[8] = { -1, -1, -1, -1, 0, 0, 0, 0 };
 char D_003663F8[8] = { -1, -1, -1, -1, 0, 0, 0, 0 };
+FileEntry *D_00369620[8] = { &F_data_bg_hp_hpGB_tex, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00369640[8] = {
+    &F_data_bg_hp_hp01_map, &F_data_bg_hp_hp01_cld, &F_data_bg_hp_hp01_cam, &F_data_bg_hp_hp01_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369660[8] = { &F_data_bg_hp_hp02_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369680[8] = { &F_data_bg_hp_hp03_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003696A0[8] = { &F_data_bg_hp_hp04_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003696C0[8] = {
+    &F_data_bg_hp_hp05_map, &F_data_bg_hp_hp05_cld, &F_data_bg_hp_hp05_cam, &F_data_bg_hp_hp05_kg2,
+    &F_data_bg_hp_hp05TR_tex, 0, 0, 0,
+};
+FileEntry *D_003696E0[8] = { &F_data_bg_hp_hp06_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369700[8] = { &F_data_bg_hp_hp07_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369720[8] = { &F_data_bg_hp_hp08_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00369740[8] = {
+    &F_data_bg_hp_hp09_map, &F_data_bg_hp_hp09_cld, &F_data_bg_hp_hp09_cam, &F_data_bg_hp_hp09_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369760[8] = { &F_data_bg_hp_hp10_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369780[8] = { &F_data_bg_hp_hp11_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003697A0[8] = { &F_data_bg_hp_hp12_map, 0, 0, 0, &F_data_bg_hp_hp12TR_tex, 0, 0, 0 };
+
+FileEntry *D_003697C0[8] = {
+    &F_data_bg_hp_hp13_map, &F_data_bg_hp_hp13_cld, &F_data_bg_hp_hp13_cam, &F_data_bg_hp_hp13_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003697E0[8] = { &F_data_bg_hp_hp14_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369800[8] = { &F_data_bg_hp_hp15_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369820[8] = { &F_data_bg_hp_hp16_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00369840[8] = {
+    &F_data_bg_hp_hp17_map, &F_data_bg_hp_hp17_cld, &F_data_bg_hp_hp17_cam, &F_data_bg_hp_hp17_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369860[8] = { &F_data_bg_hp_hp18_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369880[8] = { &F_data_bg_hp_hp19_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003698A0[8] = { &F_data_bg_hp_hp20_map, 0, 0, 0, &F_data_bg_hp_hp20TR_tex, 0, 0, 0 };
+
+FileEntry *D_003698C0[8] = {
+    &F_data_bg_hp_hp21_map, &F_data_bg_hp_hp21_cld, &F_data_bg_hp_hp21_cam, &F_data_bg_hp_hp21_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003698E0[8] = { &F_data_bg_hp_hp22_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369900[8] = { &F_data_bg_hp_hp23_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369920[8] = { &F_data_bg_hp_hp24_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00369940[8] = {
+    &F_data_bg_hp_hp25_map, &F_data_bg_hp_hp25_cld, &F_data_bg_hp_hp25_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_00369960[8] = { &F_data_bg_hp_hp26_map, 0, 0, &F_data_bg_hp_hp26_kg2, 0, 0, 0, 0 };
+FileEntry *D_00369980[8] = { &F_data_bg_hp_hp27_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003699C0[8] = {
+    &F_data_bg_hp_hp29_map, &F_data_bg_hp_hp29_cld, &F_data_bg_hp_hp29_cam, &F_data_bg_hp_hp29_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003699E0[8] = { &F_data_bg_hp_hp30_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369A00[8] = { &F_data_bg_hp_hp31_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369A20[8] = { &F_data_bg_hp_hp32_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369A60[8] = { 0, 0, 0, 0, &F_data_bg_hp_hp34TR_tex, 0, 0, 0 };
+
+FileEntry *D_00369AC0[8] = {
+    &F_data_bg_hp_hp37_map, &F_data_bg_hp_hp37_cld, &F_data_bg_hp_hp37_cam, &F_data_bg_hp_hp37_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369AE0[8] = { &F_data_bg_hp_hp38_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369B00[8] = { &F_data_bg_hp_hp39_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369B20[8] = { &F_data_bg_hp_hp40_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00369B40[8] = {
+    &F_data_bg_hp_hp41_map, &F_data_bg_hp_hp41_cld, &F_data_bg_hp_hp41_cam, &F_data_bg_hp_hp41_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369B60[8] = { &F_data_bg_hp_hp42_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369B80[8] = { &F_data_bg_hp_hp43_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369BA0[8] = { &F_data_bg_hp_hp44_map, 0, 0, 0, &F_data_bg_hp_hp44TR_tex, 0, 0, 0 };
+
+FileEntry *D_00369BC0[8] = {
+    &F_data_bg_hp_hp45_map, &F_data_bg_hp_hp45_cld, &F_data_bg_hp_hp45_cam, &F_data_bg_hp_hp45_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369BE0[8] = { &F_data_bg_hp_hp46_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369C00[8] = { &F_data_bg_hp_hp47_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369C20[8] = { &F_data_bg_hp_hp48_map, 0, 0, 0, &F_data_bg_hp_hp48TR_tex, 0, 0, 0 };
+
+FileEntry *D_00369C40[8] = {
+    &F_data_bg_hp_hp49_map, &F_data_bg_hp_hp49_cld, &F_data_bg_hp_hp49_cam, &F_data_bg_hp_hp49_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369C60[8] = { &F_data_bg_hp_hp50_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369C80[8] = { &F_data_bg_hp_hp51_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369CA0[8] = { &F_data_bg_hp_hp52_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00369CC0[8] = {
+    &F_data_bg_hp_hp53_map, &F_data_bg_hp_hp53_cld, &F_data_bg_hp_hp53_cam, &F_data_bg_hp_hp53_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369CE0[8] = { &F_data_bg_hp_hp54_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369D00[8] = { &F_data_bg_hp_hp55_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369D20[8] = { &F_data_bg_hp_hp56_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00369DC0[8] = {
+    &F_data_bg_hp_hp61_map, &F_data_bg_hp_hp61_cld, &F_data_bg_hp_hp61_cam, &F_data_bg_hp_hp61_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369DE0[8] = { &F_data_bg_hp_hp62_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369E00[8] = { &F_data_bg_hp_hp63_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369E20[8] = { &F_data_bg_hp_hp64_map, 0, 0, 0, &F_data_bg_hp_hp64TR_tex, 0, 0, 0 };
+
+FileEntry *D_00369E40[8] = {
+    &F_data_bg_hp_hp65_map, &F_data_bg_hp_hp65_cld, &F_data_bg_hp_hp65_cam, &F_data_bg_hp_hp65_kg2,
+    &F_data_bg_hp_hp65TR_tex, 0, 0, 0,
+};
+FileEntry *D_00369E60[8] = { &F_data_bg_hp_hp66_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369E80[8] = { &F_data_bg_hp_hp67_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369EA0[8] = { &F_data_bg_hp_hp68_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00369EC0[8] = {
+    &F_data_bg_hp_hp69_map, &F_data_bg_hp_hp69_cld, &F_data_bg_hp_hp69_cam, &F_data_bg_hp_hp69_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369EE0[8] = { &F_data_bg_hp_hp70_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369F00[8] = { &F_data_bg_hp_hp71_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369F20[8] = { &F_data_bg_hp_hp72_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00369F40[8] = {
+    &F_data_bg_hp_hp73_map, &F_data_bg_hp_hp73_cld, &F_data_bg_hp_hp73_cam, &F_data_bg_hp_hp73_kg2,
+    &F_data_bg_hp_hp73TR_tex, 0, 0, 0,
+};
+FileEntry *D_00369F60[8] = { &F_data_bg_hp_hp74_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369F80[8] = { &F_data_bg_hp_hp75_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369FA0[8] = { &F_data_bg_hp_hp76_map, 0, 0, 0, &F_data_bg_hp_hp76TR_tex, 0, 0, 0 };
+
+FileEntry *D_00369FC0[8] = {
+    &F_data_bg_hp_hp77_map, &F_data_bg_hp_hp77_cld, &F_data_bg_hp_hp77_cam, &F_data_bg_hp_hp77_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00369FE0[8] = { &F_data_bg_hp_hp78_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A000[8] = { &F_data_bg_hp_hp79_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A020[8] = { &F_data_bg_hp_hp80_map, 0, 0, 0, &F_data_bg_hp_hp80TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036A0C0[8] = {
+    &F_data_bg_hp_hp85_map, &F_data_bg_hp_hp85_cld, &F_data_bg_hp_hp85_cam, &F_data_bg_hp_hp85_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036A0E0[8] = { &F_data_bg_hp_hp86_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A100[8] = { &F_data_bg_hp_hp87_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A120[8] = { &F_data_bg_hp_hp88_map, 0, 0, 0, &F_data_bg_hp_hp88TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036A140[8] = {
+    &F_data_bg_hp_hp89_map, &F_data_bg_hp_hp89_cld, &F_data_bg_hp_hp89_cam, &F_data_bg_hp_hp89_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036A160[8] = { &F_data_bg_hp_hp90_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A180[8] = { &F_data_bg_hp_hp91_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A1A0[8] = { &F_data_bg_hp_hp92_map, 0, 0, 0, &F_data_bg_hp_hp92TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036A240[8] = {
+    &F_data_bg_hp_hp97_map, &F_data_bg_hp_hp97_cld, &F_data_bg_hp_hp97_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_0036A260[8] = { &F_data_bg_hp_hp98_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036A2C0[8] = {
+    &F_data_bg_hp_hp101_map, &F_data_bg_hp_hp101_cld, &F_data_bg_hp_hp101_cam, &F_data_bg_hp_hp101_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036A2E0[8] = { &F_data_bg_hp_hp102_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A300[8] = { &F_data_bg_hp_hp103_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A320[8] = { &F_data_bg_hp_hp104_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036A340[8] = {
+    &F_data_bg_hp_hp105_map, &F_data_bg_hp_hp105_cld, &F_data_bg_hp_hp105_cam, &F_data_bg_hp_hp105_kg2,
+    &F_data_bg_hp_hp105TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036A360[8] = { &F_data_bg_hp_hp106_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A380[8] = { &F_data_bg_hp_hp107_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A3A0[8] = { &F_data_bg_hp_hp108_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036A3C0[8] = {
+    &F_data_bg_hp_hp109_map, &F_data_bg_hp_hp109_cld, &F_data_bg_hp_hp109_cam, &F_data_bg_hp_hp109_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036A3E0[8] = { &F_data_bg_hp_hp110_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A400[8] = { &F_data_bg_hp_hp111_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A420[8] = { &F_data_bg_hp_hp112_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036A440[8] = {
+    &F_data_bg_hp_hp113_map, &F_data_bg_hp_hp113_cld, &F_data_bg_hp_hp113_cam, &F_data_bg_hp_hp113_kg2,
+    &F_data_bg_hp_hp113TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036A460[8] = { &F_data_bg_hp_hp114_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A480[8] = { &F_data_bg_hp_hp115_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A4A0[8] = { &F_data_bg_hp_hp116_map, 0, 0, 0, &F_data_bg_hp_hp116TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036A540[8] = {
+    &F_data_bg_hp_hp121_map, &F_data_bg_hp_hp121_cld, &F_data_bg_hp_hp121_cam, &F_data_bg_hp_hp121_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036A560[8] = { &F_data_bg_hp_hp122_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A580[8] = { &F_data_bg_hp_hp123_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A5A0[8] = { &F_data_bg_hp_hp124_map, 0, 0, 0, &F_data_bg_hp_hp124TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036A5C0[8] = {
+    &F_data_bg_hp_hp125_map, &F_data_bg_hp_hp125_cld, &F_data_bg_hp_hp125_cam, &F_data_bg_hp_hp125_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036A5E0[8] = { &F_data_bg_hp_hp126_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A600[8] = { &F_data_bg_hp_hp127_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A620[8] = { &F_data_bg_hp_hp128_map, 0, 0, 0, &F_data_bg_hp_hp128TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036A6C0[8] = {
+    &F_data_bg_hp_hp133_map, &F_data_bg_hp_hp133_cld, &F_data_bg_hp_hp133_cam, &F_data_bg_hp_hp133_kg2,
+    &F_data_bg_hp_hp133TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036A6E0[8] = { &F_data_bg_hp_hp134_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A700[8] = { &F_data_bg_hp_hp135_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A720[8] = { &F_data_bg_hp_hp136_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036A740[8] = {
+    &F_data_bg_hp_hp137_map, &F_data_bg_hp_hp137_cld, &F_data_bg_hp_hp137_cam, &F_data_bg_hp_hp137_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036A760[8] = { &F_data_bg_hp_hp138_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A780[8] = { &F_data_bg_hp_hp139_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A7A0[8] = { &F_data_bg_hp_hp140_map, 0, 0, 0, &F_data_bg_hp_hp140TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036A840[8] = {
+    &F_data_bg_hp_hp145_map, &F_data_bg_hp_hp145_cld, &F_data_bg_hp_hp145_cam, &F_data_bg_hp_hp145_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036A860[8] = { &F_data_bg_hp_hp146_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A880[8] = { &F_data_bg_hp_hp147_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A8A0[8] = { &F_data_bg_hp_hp148_map, 0, 0, 0, &F_data_bg_hp_hp148TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036A8E0[8] = {
+    &F_data_bg_hp_hp150_map, &F_data_bg_hp_hp150_cld, &F_data_bg_hp_hp150_cam, &F_data_bg_hp_hp150_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036A900[8] = { &F_data_bg_hp_hp151_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A920[8] = { &F_data_bg_hp_hp152_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A940[8] = { &F_data_bg_hp_hp153_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036A960[8] = {
+    &F_data_bg_hp_hp154_map, &F_data_bg_hp_hp154_cld, &F_data_bg_hp_hp154_cam, &F_data_bg_hp_hp154_kg2,
+    &F_data_bg_hp_hp154TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036A980[8] = { &F_data_bg_hp_hp155_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A9A0[8] = { &F_data_bg_hp_hp156_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036A9C0[8] = { &F_data_bg_hp_hp157_map, 0, 0, 0, &F_data_bg_hp_hp157TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036A9E0[8] = {
+    &F_data_bg_hp_hp158_map, &F_data_bg_hp_hp158_cld, &F_data_bg_hp_hp158_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_0036AA00[8] = { &F_data_bg_hp_hp159_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AA20[8] = { &F_data_bg_hp_hp160_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036AA60[8] = {
+    &F_data_bg_hp_hp162_map, &F_data_bg_hp_hp162_cld, &F_data_bg_hp_hp162_cam, &F_data_bg_hp_hp162_kg2,
+    &F_data_bg_hp_hp162TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036AA80[8] = { &F_data_bg_hp_hp163_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AAA0[8] = { &F_data_bg_hp_hp164_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AAC0[8] = { &F_data_bg_hp_hp165_map, 0, 0, 0, &F_data_bg_hp_hp165TR_tex, 0, 0, 0 };
+FileEntry *D_0036AAE0[8] = { &F_data_bg_hp_hp166_map, 0, &F_data_bg_hp_hp166_cam, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AB00[8] = { &F_data_bg_hp_hp167_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AB20[8] = { &F_data_bg_hp_hp168_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036AB60[8] = {
+    &F_data_bg_hp_hp170_map, &F_data_bg_hp_hp170_cld, &F_data_bg_hp_hp170_cam, &F_data_bg_hp_hp170_kg2,
+    &F_data_bg_hp_hp170TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036AB80[8] = { &F_data_bg_hp_hp171_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036ABA0[8] = { &F_data_bg_hp_hp172_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036ABC0[8] = { &F_data_bg_hp_hp173_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036ABE0[8] = {
+    &F_data_bg_hp_hp174_map, &F_data_bg_hp_hp174_cld, &F_data_bg_hp_hp174_cam, &F_data_bg_hp_hp174_kg2,
+    &F_data_bg_hp_hp174TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036AC00[8] = { &F_data_bg_hp_hp175_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AC20[8] = { &F_data_bg_hp_hp176_map, 0, 0, 0, &F_data_bg_hp_hp176TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036AC60[8] = {
+    &F_data_bg_hp_hp178_map, &F_data_bg_hp_hp178_cld, &F_data_bg_hp_hp178_cam, &F_data_bg_hp_hp178_kg2,
+    &F_data_bg_hp_hp178TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036AC80[8] = { &F_data_bg_hp_hp179_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036ACA0[8] = { &F_data_bg_hp_hp180_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036ACC0[8] = { &F_data_bg_hp_hp181_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036ACE0[8] = {
+    &F_data_bg_hp_hp182_map, &F_data_bg_hp_hp182_cld, &F_data_bg_hp_hp182_cam, &F_data_bg_hp_hp182_kg2,
+    &F_data_bg_hp_hp182TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036AD00[8] = { &F_data_bg_hp_hp183_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AD20[8] = { &F_data_bg_hp_hp184_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036AD60[8] = {
+    &F_data_bg_hp_hp186_map, &F_data_bg_hp_hp186_cld, &F_data_bg_hp_hp186_cam, &F_data_bg_hp_hp186_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036AD80[8] = { &F_data_bg_hp_hp187_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036ADA0[8] = { &F_data_bg_hp_hp188_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036ADC0[8] = { &F_data_bg_hp_hp189_map, 0, 0, 0, &F_data_bg_hp_hp189TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036ADE0[8] = {
+    &F_data_bg_hp_hp190_map, &F_data_bg_hp_hp190_cld, &F_data_bg_hp_hp190_cam, &F_data_bg_hp_hp190_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036AE00[8] = { &F_data_bg_hp_hp191_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AE20[8] = { &F_data_bg_hp_hp192_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AE40[8] = { &F_data_bg_hp_hp193_map, 0, 0, 0, &F_data_bg_hp_hp193TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036AE60[8] = {
+    &F_data_bg_hp_hp194_map, &F_data_bg_hp_hp194_cld, &F_data_bg_hp_hp194_cam, &F_data_bg_hp_hp194_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036AE80[8] = { &F_data_bg_hp_hp195_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AEA0[8] = { &F_data_bg_hp_hp196_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AEC0[8] = { &F_data_bg_hp_hp197_map, 0, 0, 0, &F_data_bg_hp_hp197TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036AEE0[8] = {
+    &F_data_bg_hp_hp198_map, &F_data_bg_hp_hp198_cld, &F_data_bg_hp_hp198_cam, &F_data_bg_hp_hp198_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036AF00[8] = { &F_data_bg_hp_hp199_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AF20[8] = { &F_data_bg_hp_hp200_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AF40[8] = { &F_data_bg_hp_hp201_map, 0, 0, 0, &F_data_bg_hp_hp201TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036AF60[8] = {
+    &F_data_bg_hp_hp202_map, &F_data_bg_hp_hp202_cld, &F_data_bg_hp_hp202_cam, &F_data_bg_hp_hp202_kg2,
+    &F_data_bg_hp_hp202TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036AF80[8] = { &F_data_bg_hp_hp203_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AFA0[8] = { &F_data_bg_hp_hp204_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036AFC0[8] = { &F_data_bg_hp_hp205_map, 0, 0, 0, &F_data_bg_hp_hp205TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036AFE0[8] = {
+    &F_data_bg_hp_hp206_map, &F_data_bg_hp_hp206_cld, &F_data_bg_hp_hp206_cam, &F_data_bg_hp_hp206_kg2,
+    &F_data_bg_hp_hp206TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036B000[8] = { &F_data_bg_hp_hp207_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B020[8] = { &F_data_bg_hp_hp208_map, 0, 0, 0, &F_data_bg_hp_hp208TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036B060[8] = {
+    &F_data_bg_hp_hp210_map, &F_data_bg_hp_hp210_cld, &F_data_bg_hp_hp210_cam, &F_data_bg_hp_hp210_kg2,
+    &F_data_bg_hp_hp210TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036B080[8] = { &F_data_bg_hp_hp211_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B0A0[8] = { &F_data_bg_hp_hp212_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B0C0[8] = { &F_data_bg_hp_hp213_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036B0E0[8] = {
+    &F_data_bg_hp_hp214_map, &F_data_bg_hp_hp214_cld, &F_data_bg_hp_hp214_cam, &F_data_bg_hp_hp214_kg2,
+    &F_data_bg_hp_hp214TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036B100[8] = { &F_data_bg_hp_hp215_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B120[8] = { &F_data_bg_hp_hp216_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B140[8] = { &F_data_bg_hp_hp217_map, 0, 0, 0, &F_data_bg_hp_hp217TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036B160[8] = {
+    &F_data_bg_hp_hp218_map, &F_data_bg_hp_hp218_cld, &F_data_bg_hp_hp218_cam, &F_data_bg_hp_hp218_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036B180[8] = { &F_data_bg_hp_hp219_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B1A0[8] = { &F_data_bg_hp_hp220_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B1C0[8] = { &F_data_bg_hp_hp221_map, 0, 0, 0, &F_data_bg_hp_hp221TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036B1E0[8] = {
+    &F_data_bg_hp_hp222_map, &F_data_bg_hp_hp222_cld, &F_data_bg_hp_hp222_cam, &F_data_bg_hp_hp222_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036B200[8] = { &F_data_bg_hp_hp223_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B220[8] = { &F_data_bg_hp_hp224_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B240[8] = { &F_data_bg_hp_hp225_map, 0, 0, 0, &F_data_bg_hp_hp225TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036B260[8] = {
+    &F_data_bg_hp_hp226_map, &F_data_bg_hp_hp226_cld, &F_data_bg_hp_hp226_cam, &F_data_bg_hp_hp226_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036B280[8] = { &F_data_bg_hp_hp227_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B2A0[8] = { &F_data_bg_hp_hp228_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B2C0[8] = { &F_data_bg_hp_hp229_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036B2E0[8] = {
+    &F_data_bg_hp_hp230_map, &F_data_bg_hp_hp230_cld, &F_data_bg_hp_hp230_cam, &F_data_bg_hp_hp230_kg2,
+    &F_data_bg_hp_hp230TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036B300[8] = { &F_data_bg_hp_hp231_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B320[8] = { &F_data_bg_hp_hp232_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B340[8] = { &F_data_bg_hp_hp233_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036B360[8] = {
+    &F_data_bg_hp_hp234_map, &F_data_bg_hp_hp234_cld, &F_data_bg_hp_hp234_cam, &F_data_bg_hp_hp234_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036B380[8] = { &F_data_bg_hp_hp235_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B3A0[8] = { &F_data_bg_hp_hp236_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B3C0[8] = { &F_data_bg_hp_hp237_map, 0, 0, 0, &F_data_bg_hp_hp237TR_tex, 0, 0, 0 };
+
+void *D_0036B450[242] = {
+    (void *)D_00369620, (void *)D_00369640, (void *)D_00369660, (void *)D_00369680, (void *)D_003696A0,
+    (void *)D_003696C0, (void *)D_003696E0, (void *)D_00369700, (void *)D_00369720, (void *)D_00369740,
+    (void *)D_00369760, (void *)D_00369780, (void *)D_003697A0, (void *)D_003697C0, (void *)D_003697E0,
+    (void *)D_00369800, (void *)D_00369820, (void *)D_00369840, (void *)D_00369860, (void *)D_00369880,
+    (void *)D_003698A0, (void *)D_003698C0, (void *)D_003698E0, (void *)D_00369900, (void *)D_00369920,
+    (void *)D_00369940, (void *)D_00369960, (void *)D_00369980, (void *)D_003699A0, (void *)D_003699C0,
+    (void *)D_003699E0, (void *)D_00369A00, (void *)D_00369A20, (void *)D_00369A40, (void *)D_00369A60,
+    (void *)D_00369A80, (void *)D_00369AA0, (void *)D_00369AC0, (void *)D_00369AE0, (void *)D_00369B00,
+    (void *)D_00369B20, (void *)D_00369B40, (void *)D_00369B60, (void *)D_00369B80, (void *)D_00369BA0,
+    (void *)D_00369BC0, (void *)D_00369BE0, (void *)D_00369C00, (void *)D_00369C20, (void *)D_00369C40,
+    (void *)D_00369C60, (void *)D_00369C80, (void *)D_00369CA0, (void *)D_00369CC0, (void *)D_00369CE0,
+    (void *)D_00369D00, (void *)D_00369D20, (void *)D_00369D40, (void *)D_00369D60, (void *)D_00369D80,
+    (void *)D_00369DA0, (void *)D_00369DC0, (void *)D_00369DE0, (void *)D_00369E00, (void *)D_00369E20,
+    (void *)D_00369E40, (void *)D_00369E60, (void *)D_00369E80, (void *)D_00369EA0, (void *)D_00369EC0,
+    (void *)D_00369EE0, (void *)D_00369F00, (void *)D_00369F20, (void *)D_00369F40, (void *)D_00369F60,
+    (void *)D_00369F80, (void *)D_00369FA0, (void *)D_00369FC0, (void *)D_00369FE0, (void *)D_0036A000,
+    (void *)D_0036A020, (void *)D_0036A040, (void *)D_0036A060, (void *)D_0036A080, (void *)D_0036A0A0,
+    (void *)D_0036A0C0, (void *)D_0036A0E0, (void *)D_0036A100, (void *)D_0036A120, (void *)D_0036A140,
+    (void *)D_0036A160, (void *)D_0036A180, (void *)D_0036A1A0, (void *)D_0036A1C0, (void *)D_0036A1E0,
+    (void *)D_0036A200, (void *)D_0036A220, (void *)D_0036A240, (void *)D_0036A260, (void *)D_0036A280,
+    (void *)D_0036A2A0, (void *)D_0036A2C0, (void *)D_0036A2E0, (void *)D_0036A300, (void *)D_0036A320,
+    (void *)D_0036A340, (void *)D_0036A360, (void *)D_0036A380, (void *)D_0036A3A0, (void *)D_0036A3C0,
+    (void *)D_0036A3E0, (void *)D_0036A400, (void *)D_0036A420, (void *)D_0036A440, (void *)D_0036A460,
+    (void *)D_0036A480, (void *)D_0036A4A0, (void *)D_0036A4C0, (void *)D_0036A4E0, (void *)D_0036A500,
+    (void *)D_0036A520, (void *)D_0036A540, (void *)D_0036A560, (void *)D_0036A580, (void *)D_0036A5A0,
+    (void *)D_0036A5C0, (void *)D_0036A5E0, (void *)D_0036A600, (void *)D_0036A620, (void *)D_0036A640,
+    (void *)D_0036A660, (void *)D_0036A680, (void *)D_0036A6A0, (void *)D_0036A6C0, (void *)D_0036A6E0,
+    (void *)D_0036A700, (void *)D_0036A720, (void *)D_0036A740, (void *)D_0036A760, (void *)D_0036A780,
+    (void *)D_0036A7A0, (void *)D_0036A7C0, (void *)D_0036A7E0, (void *)D_0036A800, (void *)D_0036A820,
+    (void *)D_0036A840, (void *)D_0036A860, (void *)D_0036A880, (void *)D_0036A8A0, (void *)D_0036A8C0,
+    (void *)D_0036A8E0, (void *)D_0036A900, (void *)D_0036A920, (void *)D_0036A940, (void *)D_0036A960,
+    (void *)D_0036A980, (void *)D_0036A9A0, (void *)D_0036A9C0, (void *)D_0036A9E0, (void *)D_0036AA00,
+    (void *)D_0036AA20, (void *)D_0036AA40, (void *)D_0036AA60, (void *)D_0036AA80, (void *)D_0036AAA0,
+    (void *)D_0036AAC0, (void *)D_0036AAE0, (void *)D_0036AB00, (void *)D_0036AB20, (void *)D_0036AB40,
+    (void *)D_0036AB60, (void *)D_0036AB80, (void *)D_0036ABA0, (void *)D_0036ABC0, (void *)D_0036ABE0,
+    (void *)D_0036AC00, (void *)D_0036AC20, (void *)D_0036AC40, (void *)D_0036AC60, (void *)D_0036AC80,
+    (void *)D_0036ACA0, (void *)D_0036ACC0, (void *)D_0036ACE0, (void *)D_0036AD00, (void *)D_0036AD20,
+    (void *)D_0036AD40, (void *)D_0036AD60, (void *)D_0036AD80, (void *)D_0036ADA0, (void *)D_0036ADC0,
+    (void *)D_0036ADE0, (void *)D_0036AE00, (void *)D_0036AE20, (void *)D_0036AE40, (void *)D_0036AE60,
+    (void *)D_0036AE80, (void *)D_0036AEA0, (void *)D_0036AEC0, (void *)D_0036AEE0, (void *)D_0036AF00,
+    (void *)D_0036AF20, (void *)D_0036AF40, (void *)D_0036AF60, (void *)D_0036AF80, (void *)D_0036AFA0,
+    (void *)D_0036AFC0, (void *)D_0036AFE0, (void *)D_0036B000, (void *)D_0036B020, (void *)D_0036B040,
+    (void *)D_0036B060, (void *)D_0036B080, (void *)D_0036B0A0, (void *)D_0036B0C0, (void *)D_0036B0E0,
+    (void *)D_0036B100, (void *)D_0036B120, (void *)D_0036B140, (void *)D_0036B160, (void *)D_0036B180,
+    (void *)D_0036B1A0, (void *)D_0036B1C0, (void *)D_0036B1E0, (void *)D_0036B200, (void *)D_0036B220,
+    (void *)D_0036B240, (void *)D_0036B260, (void *)D_0036B280, (void *)D_0036B2A0, (void *)D_0036B2C0,
+    (void *)D_0036B2E0, (void *)D_0036B300, (void *)D_0036B320, (void *)D_0036B340, (void *)D_0036B360,
+    (void *)D_0036B380, (void *)D_0036B3A0, (void *)D_0036B3C0, (void *)D_0036B3E0, (void *)D_0036B400,
+    (void *)D_0036B420, 0,
+};
+void *D_0036B830[4] = { (void *)D_0036C8B0, (void *)D_0036C8A0, 0, 0 };
+FileEntry *D_00373C70[8] = { &F_data_bg_bw_bwGB_tex, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373C90[8] = {
+    &F_data_bg_bw_bw01_map, &F_data_bg_bw_bw01_cld, &F_data_bg_bw_bw01_cam, &F_data_bg_bw_bw01_kg2,
+    &F_data_bg_bw_bw01TR_tex, 0, 0, 0,
+};
+FileEntry *D_00373CB0[8] = { &F_data_bg_bw_bw02_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373CD0[8] = { &F_data_bg_bw_bw03_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373CF0[8] = { &F_data_bg_bw_bw04_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373D10[8] = {
+    &F_data_bg_bw_bw05_map, &F_data_bg_bw_bw05_cld, &F_data_bg_bw_bw05_cam, &F_data_bg_bw_bw05_kg2,
+    &F_data_bg_bw_bw05TR_tex, 0, 0, 0,
+};
+FileEntry *D_00373D30[8] = { &F_data_bg_bw_bw06_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373D50[8] = { &F_data_bg_bw_bw07_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373D70[8] = { &F_data_bg_bw_bw08_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373D90[8] = {
+    &F_data_bg_bw_bw09_map, &F_data_bg_bw_bw09_cld, &F_data_bg_bw_bw09_cam, &F_data_bg_bw_bw09_kg2,
+    &F_data_bg_bw_bw09TR_tex, 0, 0, 0,
+};
+FileEntry *D_00373DB0[8] = { &F_data_bg_bw_bw10_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373DD0[8] = { &F_data_bg_bw_bw11_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373DF0[8] = { &F_data_bg_bw_bw12_map, 0, 0, 0, 0, 0, 0, 0 };
+
+void *D_00373F20[24] = {
+    (void *)D_00373C70, (void *)D_00373C90, (void *)D_00373CB0, (void *)D_00373CD0, (void *)D_00373CF0,
+    (void *)D_00373D10, (void *)D_00373D30, (void *)D_00373D50, (void *)D_00373D70, (void *)D_00373D90,
+    (void *)D_00373DB0, (void *)D_00373DD0, (void *)D_00373DF0, (void *)D_00373E10, (void *)D_00373E30,
+    (void *)D_00373E50, (void *)D_00373E70, (void *)D_00373E90, (void *)D_00373EB0, (void *)D_00373ED0,
+    (void *)D_00373EF0, 0, 0, 0,
+};
+void *D_0036B840[4] = { (void *)D_00373F20, (void *)D_00373F10, 0, 0 };
+FileEntry *D_0036FC90[8] = { &F_data_bg_ca_caGB_tex, 0, &F_data_bg_ca_caGB_cam, 0, 0, 0, 0, 0 };
+FileEntry *D_0036FCB0[8] = { 0, 0, 0, 0, &F_data_bg_ca_ca01TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036FCF0[8] = {
+    &F_data_bg_ca_ca03_map, &F_data_bg_ca_ca03_cld, &F_data_bg_ca_ca03_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FD10[8] = {
+    &F_data_bg_ca_ca04_map, &F_data_bg_ca_ca04_cld, &F_data_bg_ca_ca04_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FD90[8] = {
+    &F_data_bg_ca_ca08_map, &F_data_bg_ca_ca08_cld, &F_data_bg_ca_ca08_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FDB0[8] = {
+    &F_data_bg_ca_ca09_map, &F_data_bg_ca_ca09_cld, &F_data_bg_ca_ca09_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FDD0[8] = {
+    &F_data_bg_ca_ca10_map, &F_data_bg_ca_ca10_cld, &F_data_bg_ca_ca10_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FDF0[8] = {
+    &F_data_bg_ca_ca11_map, &F_data_bg_ca_ca11_cld, &F_data_bg_ca_ca11_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FE10[8] = {
+    &F_data_bg_ca_ca12_map, &F_data_bg_ca_ca12_cld, &F_data_bg_ca_ca12_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_0036FE30 = &F_data_bg_ca_ca13_map;
+
+FileEntry *D_0036FE50[8] = {
+    &F_data_bg_ca_ca14_map, &F_data_bg_ca_ca14_cld, &F_data_bg_ca_ca14_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FE70[8] = {
+    &F_data_bg_ca_ca15_map, &F_data_bg_ca_ca15_cld, &F_data_bg_ca_ca15_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FE90[8] = {
+    &F_data_bg_ca_ca16_map, &F_data_bg_ca_ca16_cld, &F_data_bg_ca_ca16_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FEB0[8] = {
+    &F_data_bg_ca_ca17_map, &F_data_bg_ca_ca17_cld, &F_data_bg_ca_ca17_cam, 0, 0, &F_data_chr_item_c4b_mdl, 0, 0,
+};
+
+FileEntry *D_0036FED0[8] = {
+    &F_data_bg_ca_ca18_map, &F_data_bg_ca_ca18_cld, &F_data_bg_ca_ca18_cam, 0, 0, &F_data_chr_item_c4b_mdl, 0, 0,
+};
+
+FileEntry *D_0036FEF0[8] = {
+    &F_data_bg_ca_ca19_map, &F_data_bg_ca_ca19_cld, &F_data_bg_ca_ca19_cam, 0, 0, &F_data_chr_item_c1b_mdl, 0, 0,
+};
+FileEntry *D_0036FF10[2] = { &F_data_bg_ca_ca20_map, &F_data_bg_ca_ca20_cld };
+
+FileEntry *D_0036FF30[8] = {
+    &F_data_bg_ca_ca21_map, &F_data_bg_ca_ca21_cld, &F_data_bg_ca_ca21_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FF50[8] = {
+    &F_data_bg_ca_ca22_map, &F_data_bg_ca_ca22_cld, &F_data_bg_ca_ca22_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FF70[8] = {
+    &F_data_bg_ca_ca23_map, &F_data_bg_ca_ca23_cld, &F_data_bg_ca_ca23_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FF90[8] = {
+    &F_data_bg_ca_ca24_map, &F_data_bg_ca_ca24_cld, &F_data_bg_ca_ca24_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036FFB0[8] = {
+    &F_data_bg_ca_ca25_map, &F_data_bg_ca_ca25_cld, &F_data_bg_ca_ca25_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_0036FFD0[5] = { &F_data_bg_ca_ca26_map, &F_data_bg_ca_ca26_cld, &F_data_bg_ca_ca26_cam, 0, 0 };
+FileEntry *D_0036FFF0[4] = { &F_data_bg_ca_ca27_map, &F_data_bg_ca_ca27_cld, &F_data_bg_ca_ca27_cam, 0 };
+FileEntry *D_00370010 = &F_data_bg_ca_ca28_map;
+
+void *D_00370080[32] = {
+    (void *)D_0036FC90, (void *)D_0036FCB0, (void *)D_0036FCD0, (void *)D_0036FCF0, (void *)D_0036FD10,
+    (void *)D_0036FD30, (void *)D_0036FD50, (void *)D_0036FD70, (void *)D_0036FD90, (void *)D_0036FDB0,
+    (void *)D_0036FDD0, (void *)D_0036FDF0, (void *)D_0036FE10, (void *)&D_0036FE30, (void *)D_0036FE50,
+    (void *)D_0036FE70, (void *)D_0036FE90, (void *)D_0036FEB0, (void *)D_0036FED0, (void *)D_0036FEF0,
+    (void *)D_0036FF10, (void *)D_0036FF30, (void *)D_0036FF50, (void *)D_0036FF70, (void *)D_0036FF90,
+    (void *)D_0036FFB0, (void *)D_0036FFD0, (void *)D_0036FFF0, (void *)&D_00370010, (void *)D_00370030,
+    (void *)D_00370050, 0,
+};
+void *D_0036B850[4] = { (void *)D_00370080, (void *)D_00370070, 0, 0 };
+FileEntry *D_00370100[8] = { &F_data_bg_cb_cbGB_tex, 0, &F_data_bg_cb_cbGB_cam, 0, 0, 0, 0, 0 };
+FileEntry *D_00370120[8] = { 0, 0, 0, 0, &F_data_bg_cb_cb01TR_tex, 0, 0, 0 };
+
+FileEntry *D_00370140[8] = {
+    &F_data_bg_cb_cb02_map, &F_data_bg_cb_cb02_cld, &F_data_bg_cb_cb02_cam, &F_data_bg_cb_cb02_kg2, 0,
+    &F_data_chr_item_c9b_mdl, 0, 0,
+};
+
+FileEntry *D_00370160[8] = {
+    &F_data_bg_cb_cb03_map, &F_data_bg_cb_cb03_cld, &F_data_bg_cb_cb03_cam, &F_data_bg_cb_cb03_kg2, 0,
+    &F_data_chr_item_c9b_mdl, 0, 0,
+};
+
+FileEntry *D_00370180[8] = {
+    &F_data_bg_cb_cb04_map, &F_data_bg_cb_cb04_cld, &F_data_bg_cb_cb04_cam, &F_data_bg_cb_cb04_kg2, 0,
+    &F_data_chr_item_c1b_mdl, 0, 0,
+};
+
+FileEntry *D_003701A0[8] = {
+    &F_data_bg_cb_cb05_map, &F_data_bg_cb_cb05_cld, &F_data_bg_cb_cb05_cam, &F_data_bg_cb_cb05_kg2, 0,
+    &F_data_chr_item_c4b_mdl, &F_data_chr_item_cab_mdl, 0,
+};
+
+FileEntry *D_003701E0[8] = {
+    &F_data_bg_cb_cb07_map, &F_data_bg_cb_cb07_cld, &F_data_bg_cb_cb07_cam, &F_data_bg_cb_cb07_kg2, 0,
+    &F_data_chr_item_ura2_mdl, &F_data_chr_item_ura2_mdl, 0,
+};
+
+FileEntry *D_00370240[8] = {
+    &F_data_bg_cb_cb10_map, &F_data_bg_cb_cb10_cld, &F_data_bg_cb_cb10_cam, &F_data_bg_cb_cb10_kg2, 0,
+    &F_data_chr_item_c9b_mdl, 0, 0,
+};
+
+FileEntry *D_00370260[8] = {
+    &F_data_bg_cb_cb11_map, &F_data_bg_cb_cb11_cld, &F_data_bg_cb_cb11_cam, &F_data_bg_cb_cb11_kg2, 0,
+    &F_data_chr_item_c9b_mdl, &F_data_chr_item_c7b_mdl, 0,
+};
+
+FileEntry *D_00370280[8] = {
+    &F_data_bg_cb_cb12_map, &F_data_bg_cb_cb12_cld, &F_data_bg_cb_cb12_cam, &F_data_bg_cb_cb12_kg2, 0,
+    &F_data_chr_item_c7b_mdl, &F_data_chr_item_c1b_mdl, 0,
+};
+
+FileEntry *D_003702A0[8] = {
+    &F_data_bg_cb_cb13_map, &F_data_bg_cb_cb13_cld, &F_data_bg_cb_cb13_cam, &F_data_bg_cb_cb13_kg2, 0,
+    &F_data_chr_item_cab_mdl, &F_data_chr_item_c4b_mdl, 0,
+};
+
+FileEntry *D_003702C0[8] = {
+    &F_data_bg_cb_cb14_map, &F_data_bg_cb_cb14_cld, &F_data_bg_cb_cb14_cam, &F_data_bg_cb_cb14_kg2, 0,
+    &F_data_chr_item_ura2_mdl, &F_data_chr_item_ura2_mdl, 0,
+};
+FileEntry *D_00370320[8] = { 0, 0, 0, 0, 0, &F_data_chr_item_c1b_mdl, &F_data_chr_item_dhv_mdl, 0 };
+
+FileEntry *D_00370340[8] = {
+    &F_data_bg_cb_cb18_map, &F_data_bg_cb_cb18_cld, &F_data_bg_cb_cb18_cam, &F_data_bg_cb_cb18_kg2, 0,
+    &F_data_chr_item_dhv_mdl, &F_data_chr_item_c1b_mdl, 0,
+};
+
+FileEntry *D_00370360[8] = {
+    &F_data_bg_cb_cb19_map, &F_data_bg_cb_cb19_cld, &F_data_bg_cb_cb19_cam, &F_data_bg_cb_cb19_kg2, 0,
+    &F_data_chr_item_cab_mdl, &F_data_chr_item_ura3_mdl, 0,
+};
+
+FileEntry *D_00370380[8] = {
+    &F_data_bg_cb_cb20_map, &F_data_bg_cb_cb20_cld, &F_data_bg_cb_cb20_cam, &F_data_bg_cb_cb20_kg2, 0,
+    &F_data_chr_item_c6b_mdl, &F_data_chr_item_ura3_mdl, 0,
+};
+
+FileEntry *D_003703A0[8] = {
+    &F_data_bg_cb_cb21_map, &F_data_bg_cb_cb21_cld, &F_data_bg_cb_cb21_cam, &F_data_bg_cb_cb21_kg2, 0,
+    &F_data_chr_item_cbb_mdl, &F_data_chr_item_c3b_mdl, 0,
+};
+
+FileEntry *D_003703C0[8] = {
+    &F_data_bg_cb_cb22_map, &F_data_bg_cb_cb22_cld, &F_data_bg_cb_cb22_cam, &F_data_bg_cb_cb22_kg2, 0,
+    &F_data_chr_item_c3b_mdl, &F_data_chr_item_cbb_mdl, 0,
+};
+
+FileEntry *D_00370420[8] = {
+    &F_data_bg_cb_cb25_map, &F_data_bg_cb_cb25_cld, &F_data_bg_cb_cb25_cam, &F_data_bg_cb_cb25_kg2, 0,
+    &F_data_chr_item_dhb_mdl, &F_data_chr_item_c7b_mdl, 0,
+};
+
+FileEntry *D_00370440[8] = {
+    &F_data_bg_cb_cb26_map, &F_data_bg_cb_cb26_cld, &F_data_bg_cb_cb26_cam, &F_data_bg_cb_cb26_kg2, 0,
+    &F_data_chr_item_dhb_mdl, &F_data_chr_item_c7b_mdl, 0,
+};
+
+FileEntry *D_00370460[8] = {
+    &F_data_bg_cb_cb27_map, &F_data_bg_cb_cb27_cld, &F_data_bg_cb_cb27_cam, &F_data_bg_cb_cb27_kg2, 0,
+    &F_data_chr_item_c1b_mdl, &F_data_chr_item_cbb_mdl, 0,
+};
+
+FileEntry *D_00370480[8] = {
+    &F_data_bg_cb_cb28_map, &F_data_bg_cb_cb28_cld, &F_data_bg_cb_cb28_cam, &F_data_bg_cb_cb28_kg2, 0,
+    &F_data_chr_item_cbb_mdl, &F_data_chr_item_c8b_mdl, 0,
+};
+
+FileEntry *D_003704A0[8] = {
+    &F_data_bg_cb_cb29_map, &F_data_bg_cb_cb29_cld, &F_data_bg_cb_cb29_cam, &F_data_bg_cb_cb29_kg2, 0,
+    &F_data_chr_item_cab_mdl, &F_data_chr_item_dhb_mdl, 0,
+};
+
+FileEntry *D_003704C0[8] = {
+    &F_data_bg_cb_cb30_map, &F_data_bg_cb_cb30_cld, &F_data_bg_cb_cb30_cam, &F_data_bg_cb_cb30_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_003704E0[8] = {
+    &F_data_bg_cb_cb31_map, &F_data_bg_cb_cb31_cld, &F_data_bg_cb_cb31_cam, &F_data_bg_cb_cb31_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370520[8] = {
+    &F_data_bg_cb_cb33_map, &F_data_bg_cb_cb33_cld, &F_data_bg_cb_cb33_cam, &F_data_bg_cb_cb33_kg2, 0,
+    &F_data_chr_item_dhb_mdl, &F_data_chr_item_c7b_mdl, 0,
+};
+
+FileEntry *D_00370540[8] = {
+    &F_data_bg_cb_cb34_map, &F_data_bg_cb_cb34_cld, &F_data_bg_cb_cb34_cam, &F_data_bg_cb_cb34_kg2, 0,
+    &F_data_chr_item_dhb_mdl, &F_data_chr_item_c7b_mdl, 0,
+};
+
+FileEntry *D_00370560[8] = {
+    &F_data_bg_cb_cb35_map, &F_data_bg_cb_cb35_cld, &F_data_bg_cb_cb35_cam, &F_data_bg_cb_cb35_kg2, 0,
+    &F_data_chr_item_c3b_mdl, &F_data_chr_item_c1b_mdl, 0,
+};
+
+FileEntry *D_00370580[8] = {
+    &F_data_bg_cb_cb36_map, &F_data_bg_cb_cb36_cld, &F_data_bg_cb_cb36_cam, &F_data_bg_cb_cb36_kg2, 0,
+    &F_data_chr_item_c3b_mdl, &F_data_chr_item_c8b_mdl, 0,
+};
+
+FileEntry *D_003705A0[8] = {
+    &F_data_bg_cb_cb37_map, &F_data_bg_cb_cb37_cld, &F_data_bg_cb_cb37_cam, &F_data_bg_cb_cb37_kg2, 0,
+    &F_data_chr_item_cab_mdl, &F_data_chr_item_dhb_mdl, 0,
+};
+
+FileEntry *D_003705C0[8] = {
+    &F_data_bg_cb_cb38_map, &F_data_bg_cb_cb38_cld, &F_data_bg_cb_cb38_cam, &F_data_bg_cb_cb38_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_003705E0[8] = {
+    &F_data_bg_cb_cb39_map, &F_data_bg_cb_cb39_cld, &F_data_bg_cb_cb39_cam, &F_data_bg_cb_cb39_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370620[8] = {
+    &F_data_bg_cb_cb41_map, &F_data_bg_cb_cb41_cld, &F_data_bg_cb_cb41_cam, &F_data_bg_cb_cb41_kg2, 0,
+    &F_data_chr_item_c6b_mdl, &F_data_chr_item_c5b_mdl, 0,
+};
+
+FileEntry *D_00370640[8] = {
+    &F_data_bg_cb_cb42_map, &F_data_bg_cb_cb42_cld, &F_data_bg_cb_cb42_cam, &F_data_bg_cb_cb42_kg2, 0,
+    &F_data_chr_item_c6b_mdl, &F_data_chr_item_c5b_mdl, 0,
+};
+
+FileEntry *D_00370680[8] = {
+    &F_data_bg_cb_cb44_map, &F_data_bg_cb_cb44_cld, &F_data_bg_cb_cb44_cam, &F_data_bg_cb_cb44_kg2, 0,
+    &F_data_chr_item_c5b_mdl, &F_data_chr_item_ccb_mdl, 0,
+};
+
+FileEntry *D_003706A0[8] = {
+    &F_data_bg_cb_cb45_map, &F_data_bg_cb_cb45_cld, &F_data_bg_cb_cb45_cam, &F_data_bg_cb_cb45_kg2, 0,
+    &F_data_chr_item_kab_mdl, &F_data_chr_item_kab_mdl, 0,
+};
+
+FileEntry *D_003706C0[8] = {
+    &F_data_bg_cb_cb46_map, &F_data_bg_cb_cb46_cld, &F_data_bg_cb_cb46_cam, &F_data_bg_cb_cb46_kg2, 0,
+    &F_data_chr_item_kab_mdl, &F_data_chr_item_kab_mdl, 0,
+};
+
+FileEntry *D_003706E0[8] = {
+    &F_data_bg_cb_cb47_map, &F_data_bg_cb_cb47_cld, &F_data_bg_cb_cb47_cam, &F_data_bg_cb_cb47_kg2, 0,
+    &F_data_chr_item_c5b_mdl, &F_data_chr_item_ccb_mdl, 0,
+};
+
+FileEntry *D_00370720[8] = {
+    &F_data_bg_cb_cb49_map, &F_data_bg_cb_cb49_cld, &F_data_bg_cb_cb49_cam, &F_data_bg_cb_cb49_kg2, 0,
+    &F_data_chr_item_c2b_mdl, 0, 0,
+};
+
+FileEntry *D_00370740[8] = {
+    &F_data_bg_cb_cb50_map, &F_data_bg_cb_cb50_cld, &F_data_bg_cb_cb50_cam, &F_data_bg_cb_cb50_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370760[8] = {
+    &F_data_bg_cb_cb51_map, &F_data_bg_cb_cb51_cld, &F_data_bg_cb_cb51_cam, &F_data_bg_cb_cb51_kg2, 0,
+    &F_data_chr_item_c4b_mdl, 0, 0,
+};
+
+FileEntry *D_00370780[8] = {
+    &F_data_bg_cb_cb52_map, &F_data_bg_cb_cb52_cld, &F_data_bg_cb_cb52_cam, &F_data_bg_cb_cb52_kg2, 0,
+    &F_data_chr_item_c8b_mdl, &F_data_chr_item_c4b_mdl, 0,
+};
+
+FileEntry *D_003707A0[8] = {
+    &F_data_bg_cb_cb53_map, &F_data_bg_cb_cb53_cld, &F_data_bg_cb_cb53_cam, &F_data_bg_cb_cb53_kg2, 0,
+    &F_data_chr_item_c4b_mdl, &F_data_chr_item_c8b_mdl, 0,
+};
+
+FileEntry *D_003707C0[8] = {
+    &F_data_bg_cb_cb54_map, &F_data_bg_cb_cb54_cld, &F_data_bg_cb_cb54_cam, &F_data_bg_cb_cb54_kg2,
+    &F_data_bg_cb_cb54TR_tex, &F_data_chr_item_c2b_mdl, 0, 0,
+};
+
+FileEntry *D_003707E0[8] = {
+    &F_data_bg_cb_cb55_map, &F_data_bg_cb_cb55_cld, &F_data_bg_cb_cb55_cam, &F_data_bg_cb_cb55_kg2, 0,
+    &F_data_chr_item_c2b_mdl, 0, 0,
+};
+
+FileEntry *D_00370820[8] = {
+    &F_data_bg_cb_cb57_map, &F_data_bg_cb_cb57_cld, &F_data_bg_cb_cb57_cam, &F_data_bg_cb_cb57_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370840[8] = {
+    &F_data_bg_cb_cb58_map, &F_data_bg_cb_cb58_cld, &F_data_bg_cb_cb58_cam, &F_data_bg_cb_cb58_kg2, 0,
+    &F_data_chr_item_c6b_mdl, &F_data_chr_item_c8b_mdl, 0,
+};
+
+FileEntry *D_00370860[8] = {
+    &F_data_bg_cb_cb59_map, &F_data_bg_cb_cb59_cld, &F_data_bg_cb_cb59_cam, &F_data_bg_cb_cb59_kg2, 0,
+    &F_data_chr_item_c6b_mdl, &F_data_chr_item_c8b_mdl, 0,
+};
+
+FileEntry *D_00370880[8] = {
+    &F_data_bg_cb_cb60_map, &F_data_bg_cb_cb60_cld, &F_data_bg_cb_cb60_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_003708A0[8] = {
+    &F_data_bg_cb_cb61_map, &F_data_bg_cb_cb61_cld, &F_data_bg_cb_cb61_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_003708C0[8] = {
+    &F_data_bg_cb_cb62_map, &F_data_bg_cb_cb62_cld, &F_data_bg_cb_cb62_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_003708E0[8] = {
+    &F_data_bg_cb_cb63_map, &F_data_bg_cb_cb63_cld, &F_data_bg_cb_cb63_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370900[8] = {
+    &F_data_bg_cb_cb64_map, &F_data_bg_cb_cb64_cld, &F_data_bg_cb_cb64_cam, &F_data_bg_cb_cb64_kg2, 0,
+    &F_data_chr_item_c8b_mdl, 0, 0,
+};
+FileEntry *D_00370920[8] = { &F_data_bg_cb_cb65_map, 0, &F_data_bg_cb_cb65_cam, 0, 0, 0, 0, 0 };
+FileEntry *D_00370940[8] = { &F_data_bg_cb_cb66_map, 0, &F_data_bg_cb_cb66_cam, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00370960[8] = {
+    &F_data_bg_cb_cb67_map, &F_data_bg_cb_cb67_cld, &F_data_bg_cb_cb67_cam, &F_data_bg_cb_cb67_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370980[8] = {
+    &F_data_bg_cb_cb68_map, &F_data_bg_cb_cb68_cld, &F_data_bg_cb_cb68_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_003709A0[8] = { &F_data_bg_cb_cb69_map, 0, &F_data_bg_cb_cb69_cam, 0, 0, 0, 0, 0 };
+
+void *D_00370B30[84] = {
+    (void *)D_00370100, (void *)D_00370120, (void *)D_00370140, (void *)D_00370160, (void *)D_00370180,
+    (void *)D_003701A0, (void *)D_003701C0, (void *)D_003701E0, (void *)D_00370200, (void *)D_00370220,
+    (void *)D_00370240, (void *)D_00370260, (void *)D_00370280, (void *)D_003702A0, (void *)D_003702C0,
+    (void *)D_003702E0, (void *)D_00370300, (void *)D_00370320, (void *)D_00370340, (void *)D_00370360,
+    (void *)D_00370380, (void *)D_003703A0, (void *)D_003703C0, (void *)D_003703E0, (void *)D_00370400,
+    (void *)D_00370420, (void *)D_00370440, (void *)D_00370460, (void *)D_00370480, (void *)D_003704A0,
+    (void *)D_003704C0, (void *)D_003704E0, (void *)D_00370500, (void *)D_00370520, (void *)D_00370540,
+    (void *)D_00370560, (void *)D_00370580, (void *)D_003705A0, (void *)D_003705C0, (void *)D_003705E0,
+    (void *)D_00370600, (void *)D_00370620, (void *)D_00370640, (void *)D_00370660, (void *)D_00370680,
+    (void *)D_003706A0, (void *)D_003706C0, (void *)D_003706E0, (void *)D_00370700, (void *)D_00370720,
+    (void *)D_00370740, (void *)D_00370760, (void *)D_00370780, (void *)D_003707A0, (void *)D_003707C0,
+    (void *)D_003707E0, (void *)D_00370800, (void *)D_00370820, (void *)D_00370840, (void *)D_00370860,
+    (void *)D_00370880, (void *)D_003708A0, (void *)D_003708C0, (void *)D_003708E0, (void *)D_00370900,
+    (void *)D_00370920, (void *)D_00370940, (void *)D_00370960, (void *)D_00370980, (void *)D_003709A0,
+    (void *)D_003709C0, (void *)D_003709E0, (void *)D_00370A00, (void *)D_00370A20, (void *)D_00370A40,
+    (void *)D_00370A60, (void *)D_00370A80, (void *)D_00370AA0, (void *)D_00370AC0, (void *)D_00370AE0,
+    (void *)D_00370B00, 0, 0, 0,
+};
+void *D_0036B860[4] = { (void *)D_00370B30, (void *)D_00370B20, 0, 0 };
+
+FileEntry *D_00370C80[8] = {
+    &F_data_bg_cc_ccGB_tex, 0, &F_data_bg_cc_ccGB_cam, 0, &F_data_bg_cc_ccTR_tex, 0, 0, 0,
+};
+
+FileEntry *D_00370CA0[8] = {
+    &F_data_bg_cc_cc01_map, &F_data_bg_cc_cc01_cld, &F_data_bg_cc_cc01_cam, &F_data_bg_cc_cc01_kg2,
+    &F_data_bg_cc_cc01TR_tex, 0, 0, 0,
+};
+
+FileEntry *D_00370CC0[8] = {
+    &F_data_bg_cc_cc02_map, &F_data_bg_cc_cc02_cld, &F_data_bg_cc_cc02_cam, &F_data_bg_cc_cc02_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370CE0[8] = {
+    &F_data_bg_cc_cc03_map, &F_data_bg_cc_cc03_cld, &F_data_bg_cc_cc03_cam, &F_data_bg_cc_cc03_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370D00[8] = {
+    &F_data_bg_cc_cc04_map, &F_data_bg_cc_cc04_cld, &F_data_bg_cc_cc04_cam, &F_data_bg_cc_cc04_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370D20[8] = {
+    &F_data_bg_cc_cc05_map, &F_data_bg_cc_cc05_cld, &F_data_bg_cc_cc05_cam, &F_data_bg_cc_cc05_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370D40[8] = {
+    &F_data_bg_cc_cc06_map, &F_data_bg_cc_cc06_cld, &F_data_bg_cc_cc06_cam, &F_data_bg_cc_cc06_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370D60[8] = {
+    &F_data_bg_cc_cc07_map, &F_data_bg_cc_cc07_cld, &F_data_bg_cc_cc07_cam, &F_data_bg_cc_cc07_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370D80[8] = {
+    &F_data_bg_cc_cc08_map, &F_data_bg_cc_cc08_cld, &F_data_bg_cc_cc08_cam, &F_data_bg_cc_cc08_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370DA0[8] = {
+    &F_data_bg_cc_cc09_map, &F_data_bg_cc_cc09_cld, &F_data_bg_cc_cc09_cam, &F_data_bg_cc_cc09_kg2, 0,
+    &F_data_chr_item_c8b_mdl, &F_data_chr_item_c6b_mdl, 0,
+};
+
+FileEntry *D_00370DC0[8] = {
+    &F_data_bg_cc_cc10_map, &F_data_bg_cc_cc10_cld, &F_data_bg_cc_cc10_cam, &F_data_bg_cc_cc10_kg2, 0,
+    &F_data_chr_item_c8b_mdl, &F_data_chr_item_c6b_mdl, 0,
+};
+
+FileEntry *D_00370DE0[8] = {
+    &F_data_bg_cc_cc11_map, &F_data_bg_cc_cc11_cld, &F_data_bg_cc_cc11_cam, &F_data_bg_cc_cc11_kg2, 0,
+    &F_data_chr_item_c4b_mdl, &F_data_chr_item_cab_mdl, 0,
+};
+
+FileEntry *D_00370E00[8] = {
+    &F_data_bg_cc_cc12_map, &F_data_bg_cc_cc12_cld, &F_data_bg_cc_cc12_cam, &F_data_bg_cc_cc12_kg2, 0,
+    &F_data_chr_item_ura0_mdl, &F_data_chr_item_c7b_mdl, 0,
+};
+
+FileEntry *D_00370E20[8] = {
+    &F_data_bg_cc_cc13_map, &F_data_bg_cc_cc13_cld, &F_data_bg_cc_cc13_cam, &F_data_bg_cc_cc13_kg2, 0,
+    &F_data_chr_item_c5b_mdl, &F_data_chr_item_ura1_mdl, 0,
+};
+
+FileEntry *D_00370E40[8] = {
+    &F_data_bg_cc_cc14_map, &F_data_bg_cc_cc14_cld, &F_data_bg_cc_cc14_cam, &F_data_bg_cc_cc14_kg2, 0,
+    &F_data_chr_item_c5b_mdl, &F_data_chr_item_ura1_mdl, 0,
+};
+
+FileEntry *D_00370E60[8] = {
+    &F_data_bg_cc_cc15_map, &F_data_bg_cc_cc15_cld, &F_data_bg_cc_cc15_cam, &F_data_bg_cc_cc15_kg2, 0,
+    &F_data_chr_item_c5b_mdl, &F_data_chr_item_c6b_mdl, 0,
+};
+
+FileEntry *D_00370E80[8] = {
+    &F_data_bg_cc_cc16_map, &F_data_bg_cc_cc16_cld, &F_data_bg_cc_cc16_cam, &F_data_bg_cc_cc16_kg2, 0,
+    &F_data_chr_item_c6b_mdl, 0, 0,
+};
+
+FileEntry *D_00370EA0[8] = {
+    &F_data_bg_cc_cc17_map, &F_data_bg_cc_cc17_cld, &F_data_bg_cc_cc17_cam, &F_data_bg_cc_cc17_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370EC0[8] = {
+    &F_data_bg_cc_cc18_map, &F_data_bg_cc_cc18_cld, &F_data_bg_cc_cc18_cam, &F_data_bg_cc_cc18_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00370EE0[8] = {
+    &F_data_bg_cc_cc19_map, &F_data_bg_cc_cc19_cld, &F_data_bg_cc_cc19_cam, &F_data_bg_cc_cc19_kg2, 0,
+    &F_data_chr_item_c8b_mdl, &F_data_chr_item_c6b_mdl, 0,
+};
+
+FileEntry *D_00370F00[8] = {
+    &F_data_bg_cc_cc20_map, &F_data_bg_cc_cc20_cld, &F_data_bg_cc_cc20_cam, &F_data_bg_cc_cc20_kg2, 0,
+    &F_data_chr_item_c8b_mdl, &F_data_chr_item_c6b_mdl, 0,
+};
+
+FileEntry *D_00370F20[8] = {
+    &F_data_bg_cc_cc21_map, &F_data_bg_cc_cc21_cld, &F_data_bg_cc_cc21_cam, &F_data_bg_cc_cc21_kg2, 0,
+    &F_data_chr_item_c4b_mdl, &F_data_chr_item_cab_mdl, 0,
+};
+
+FileEntry *D_00370F40[8] = {
+    &F_data_bg_cc_cc22_map, &F_data_bg_cc_cc22_cld, &F_data_bg_cc_cc22_cam, &F_data_bg_cc_cc22_kg2, 0,
+    &F_data_chr_item_c9b_mdl, &F_data_chr_item_c7b_mdl, 0,
+};
+
+FileEntry *D_00370F60[8] = {
+    &F_data_bg_cc_cc23_map, &F_data_bg_cc_cc23_cld, &F_data_bg_cc_cc23_cam, &F_data_bg_cc_cc23_kg2, 0,
+    &F_data_chr_item_c9b_mdl, &F_data_chr_item_ura1_mdl, 0,
+};
+
+FileEntry *D_00370F80[8] = {
+    &F_data_bg_cc_cc24_map, &F_data_bg_cc_cc24_cld, &F_data_bg_cc_cc24_cam, &F_data_bg_cc_cc24_kg2, 0,
+    &F_data_chr_item_ura0_mdl, &F_data_chr_item_ura1_mdl, 0,
+};
+
+FileEntry *D_00370FA0[8] = {
+    &F_data_bg_cc_cc25_map, &F_data_bg_cc_cc25_cld, &F_data_bg_cc_cc25_cam, &F_data_bg_cc_cc25_kg2, 0,
+    &F_data_chr_item_c5b_mdl, &F_data_chr_item_c6b_mdl, 0,
+};
+
+FileEntry *D_00370FC0[8] = {
+    &F_data_bg_cc_cc26_map, &F_data_bg_cc_cc26_cld, &F_data_bg_cc_cc26_cam, &F_data_bg_cc_cc26_kg2, 0,
+    &F_data_chr_item_c6b_mdl, 0, 0,
+};
+
+FileEntry *D_00370FE0[8] = {
+    &F_data_bg_cc_cc27_map, &F_data_bg_cc_cc27_cld, &F_data_bg_cc_cc27_cam, &F_data_bg_cc_cc27_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00371000[8] = {
+    &F_data_bg_cc_cc28_map, &F_data_bg_cc_cc28_cld, &F_data_bg_cc_cc28_cam, &F_data_bg_cc_cc28_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00371020[8] = {
+    &F_data_bg_cc_cc29_map, &F_data_bg_cc_cc29_cld, &F_data_bg_cc_cc29_cam, &F_data_bg_cc_cc29_kg2, 0,
+    &F_data_chr_item_c9b_mdl, &F_data_chr_item_cbb_mdl, 0,
+};
+
+FileEntry *D_00371040[8] = {
+    &F_data_bg_cc_cc30_map, &F_data_bg_cc_cc30_cld, &F_data_bg_cc_cc30_cam, &F_data_bg_cc_cc30_kg2, 0,
+    &F_data_chr_item_c9b_mdl, &F_data_chr_item_cbb_mdl, 0,
+};
+
+FileEntry *D_00371060[8] = {
+    &F_data_bg_cc_cc31_map, &F_data_bg_cc_cc31_cld, &F_data_bg_cc_cc31_cam, &F_data_bg_cc_cc31_kg2, 0,
+    &F_data_chr_item_c6b_mdl, &F_data_chr_item_c3b_mdl, 0,
+};
+
+FileEntry *D_00371080[8] = {
+    &F_data_bg_cc_cc32_map, &F_data_bg_cc_cc32_cld, &F_data_bg_cc_cc32_cam, &F_data_bg_cc_cc32_kg2, 0,
+    &F_data_chr_item_c6b_mdl, &F_data_chr_item_c3b_mdl, 0,
+};
+
+FileEntry *D_003710A0[8] = {
+    &F_data_bg_cc_cc33_map, &F_data_bg_cc_cc33_cld, &F_data_bg_cc_cc33_cam, &F_data_bg_cc_cc33_kg2, 0,
+    &F_data_chr_item_c2b_mdl, 0, 0,
+};
+
+FileEntry *D_003710C0[8] = {
+    &F_data_bg_cc_cc34_map, &F_data_bg_cc_cc34_cld, &F_data_bg_cc_cc34_cam, &F_data_bg_cc_cc34_kg2, 0,
+    &F_data_chr_item_c2b_mdl, 0, 0,
+};
+
+FileEntry *D_003710E0[8] = {
+    &F_data_bg_cc_cc35_map, &F_data_bg_cc_cc35_cld, &F_data_bg_cc_cc35_cam, &F_data_bg_cc_cc35_kg2, 0,
+    &F_data_chr_item_c3b_mdl, &F_data_chr_item_c1b_mdl, 0,
+};
+
+FileEntry *D_00371100[8] = {
+    &F_data_bg_cc_cc36_map, &F_data_bg_cc_cc36_cld, &F_data_bg_cc_cc36_cam, &F_data_bg_cc_cc36_kg2, 0,
+    &F_data_chr_item_c3b_mdl, &F_data_chr_item_c1b_mdl, 0,
+};
+
+FileEntry *D_00371120[8] = {
+    &F_data_bg_cc_cc37_map, &F_data_bg_cc_cc37_cld, &F_data_bg_cc_cc37_cam, &F_data_bg_cc_cc37_kg2, 0,
+    &F_data_chr_item_cbb_mdl, &F_data_chr_item_c5b_mdl, 0,
+};
+
+FileEntry *D_00371140[8] = {
+    &F_data_bg_cc_cc38_map, &F_data_bg_cc_cc38_cld, &F_data_bg_cc_cc38_cam, &F_data_bg_cc_cc38_kg2, 0,
+    &F_data_chr_item_cbb_mdl, &F_data_chr_item_c5b_mdl, 0,
+};
+
+FileEntry *D_00371160[8] = {
+    &F_data_bg_cc_cc39_map, &F_data_bg_cc_cc39_cld, &F_data_bg_cc_cc39_cam, &F_data_bg_cc_cc39_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00371180[8] = {
+    &F_data_bg_cc_cc40_map, &F_data_bg_cc_cc40_cld, &F_data_bg_cc_cc40_cam, &F_data_bg_cc_cc40_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_003711A0[8] = {
+    &F_data_bg_cc_cc41_map, &F_data_bg_cc_cc41_cld, &F_data_bg_cc_cc41_cam, &F_data_bg_cc_cc41_kg2, 0,
+    &F_data_chr_item_c2b_mdl, &F_data_chr_item_c5b_mdl, 0,
+};
+
+FileEntry *D_003711C0[8] = {
+    &F_data_bg_cc_cc42_map, &F_data_bg_cc_cc42_cld, &F_data_bg_cc_cc42_cam, &F_data_bg_cc_cc42_kg2, 0,
+    &F_data_chr_item_c2b_mdl, &F_data_chr_item_c5b_mdl, 0,
+};
+
+FileEntry *D_003711E0[8] = {
+    &F_data_bg_cc_cc43_map, &F_data_bg_cc_cc43_cld, &F_data_bg_cc_cc43_cam, &F_data_bg_cc_cc43_kg2, 0,
+    &F_data_chr_item_cab_mdl, &F_data_chr_item_c3b_mdl, 0,
+};
+
+FileEntry *D_00371200[8] = {
+    &F_data_bg_cc_cc44_map, &F_data_bg_cc_cc44_cld, &F_data_bg_cc_cc44_cam, &F_data_bg_cc_cc44_kg2, 0,
+    &F_data_chr_item_tlr_mdl, 0, 0,
+};
+
+FileEntry *D_00371220[8] = {
+    &F_data_bg_cc_cc45_map, &F_data_bg_cc_cc45_cld, &F_data_bg_cc_cc45_cam, &F_data_bg_cc_cc45_kg2, 0,
+    &F_data_chr_item_tlr_mdl, 0, 0,
+};
+
+FileEntry *D_00371240[8] = {
+    &F_data_bg_cc_cc46_map, &F_data_bg_cc_cc46_cld, &F_data_bg_cc_cc46_cam, &F_data_bg_cc_cc46_kg2, 0,
+    &F_data_chr_item_c1b_mdl, &F_data_chr_item_c4b_mdl, 0,
+};
+
+FileEntry *D_00371260[8] = {
+    &F_data_bg_cc_cc47_map, &F_data_bg_cc_cc47_cld, &F_data_bg_cc_cc47_cam, &F_data_bg_cc_cc47_kg2, 0,
+    &F_data_chr_item_c4b_mdl, 0, 0,
+};
+
+FileEntry *D_00371280[8] = {
+    &F_data_bg_cc_cc48_map, &F_data_bg_cc_cc48_cld, &F_data_bg_cc_cc48_cam, &F_data_bg_cc_cc48_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_003712A0[8] = {
+    &F_data_bg_cc_cc49_map, &F_data_bg_cc_cc49_cld, &F_data_bg_cc_cc49_cam, &F_data_bg_cc_cc49_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_003712C0[8] = {
+    &F_data_bg_cc_cc50_map, &F_data_bg_cc_cc50_cld, &F_data_bg_cc_cc50_cam, &F_data_bg_cc_cc50_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_003712E0[8] = {
+    &F_data_bg_cc_cc51_map, &F_data_bg_cc_cc51_cld, &F_data_bg_cc_cc51_cam, &F_data_bg_cc_cc51_kg2, 0,
+    &F_data_chr_item_cab_mdl, &F_data_chr_item_c3b_mdl, 0,
+};
+
+FileEntry *D_00371300[8] = {
+    &F_data_bg_cc_cc52_map, &F_data_bg_cc_cc52_cld, &F_data_bg_cc_cc52_cam, &F_data_bg_cc_cc52_kg2, 0,
+    &F_data_chr_item_tlr_mdl, 0, 0,
+};
+
+FileEntry *D_00371320[8] = {
+    &F_data_bg_cc_cc53_map, &F_data_bg_cc_cc53_cld, &F_data_bg_cc_cc53_cam, &F_data_bg_cc_cc53_kg2, 0,
+    &F_data_chr_item_tlr_mdl, 0, 0,
+};
+
+FileEntry *D_00371340[8] = {
+    &F_data_bg_cc_cc54_map, &F_data_bg_cc_cc54_cld, &F_data_bg_cc_cc54_cam, &F_data_bg_cc_cc54_kg2, 0,
+    &F_data_chr_item_c1b_mdl, &F_data_chr_item_c8b_mdl, 0,
+};
+
+FileEntry *D_00371360[8] = {
+    &F_data_bg_cc_cc55_map, &F_data_bg_cc_cc55_cld, &F_data_bg_cc_cc55_cam, &F_data_bg_cc_cc55_kg2, 0,
+    &F_data_chr_item_c8b_mdl, 0, 0,
+};
+
+FileEntry *D_00371380[8] = {
+    &F_data_bg_cc_cc56_map, &F_data_bg_cc_cc56_cld, &F_data_bg_cc_cc56_cam, &F_data_bg_cc_cc56_kg2, 0,
+    &F_data_chr_item_c8b_mdl, &F_data_chr_item_c7b_mdl, 0,
+};
+
+FileEntry *D_003713A0[8] = {
+    &F_data_bg_cc_cc57_map, &F_data_bg_cc_cc57_cld, &F_data_bg_cc_cc57_cam, &F_data_bg_cc_cc57_kg2, 0,
+    &F_data_chr_item_c8b_mdl, &F_data_chr_item_c7b_mdl, 0,
+};
+
+FileEntry *D_00371400[8] = {
+    &F_data_bg_cc_cc60_map, &F_data_bg_cc_cc60_cld, &F_data_bg_cc_cc60_cam, &F_data_bg_cc_cc60_kg2, 0,
+    &F_data_chr_item_cab_mdl, 0, 0,
+};
+
+FileEntry *D_00371420[8] = {
+    &F_data_bg_cc_cc61_map, 0, &F_data_bg_cc_cc61_cam, 0, 0, &F_data_chr_item_cab_mdl, 0, 0,
+};
+
+FileEntry *D_00371440[8] = {
+    &F_data_bg_cc_cc62_map, &F_data_bg_cc_cc62_cld, &F_data_bg_cc_cc62_cam, &F_data_bg_cc_cc62_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00371460[8] = {
+    &F_data_bg_cc_cc63_map, &F_data_bg_cc_cc63_cld, &F_data_bg_cc_cc63_cam, &F_data_bg_cc_cc63_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00371480[8] = {
+    &F_data_bg_cc_cc64_map, &F_data_bg_cc_cc64_cld, &F_data_bg_cc_cc64_cam, &F_data_bg_cc_cc64_kg2, 0,
+    &F_data_chr_item_cbb_mdl, &F_data_chr_item_c8b_mdl, 0,
+};
+
+FileEntry *D_003714A0[8] = {
+    &F_data_bg_cc_cc65_map, &F_data_bg_cc_cc65_cld, &F_data_bg_cc_cc65_cam, &F_data_bg_cc_cc65_kg2, 0,
+    &F_data_chr_item_cbb_mdl, &F_data_chr_item_c8b_mdl, 0,
+};
+
+FileEntry *D_003714C0[8] = {
+    &F_data_bg_cc_cc66_map, &F_data_bg_cc_cc66_cld, &F_data_bg_cc_cc66_cam, &F_data_bg_cc_cc66_kg2, 0,
+    &F_data_chr_item_c9b_mdl, 0, 0,
+};
+
+FileEntry *D_003714E0[8] = {
+    &F_data_bg_cc_cc67_map, &F_data_bg_cc_cc67_cld, &F_data_bg_cc_cc67_cam, &F_data_bg_cc_cc67_kg2, 0,
+    &F_data_chr_item_c9b_mdl, 0, 0,
+};
+
+FileEntry *D_00371500[8] = {
+    &F_data_bg_cc_cc68_map, &F_data_bg_cc_cc68_cld, &F_data_bg_cc_cc68_cam, &F_data_bg_cc_cc68_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00371520[8] = {
+    &F_data_bg_cc_cc69_map, &F_data_bg_cc_cc69_cld, &F_data_bg_cc_cc69_cam, &F_data_bg_cc_cc69_kg2, 0,
+    &F_data_chr_item_dhb_mdl, 0, 0,
+};
+
+FileEntry *D_00371540[8] = {
+    &F_data_bg_cc_cc70_map, &F_data_bg_cc_cc70_cld, &F_data_bg_cc_cc70_cam, &F_data_bg_cc_cc70_kg2, 0,
+    &F_data_chr_item_dhb_mdl, 0, 0,
+};
+
+FileEntry *D_00371560[8] = {
+    &F_data_bg_cc_cc71_map, &F_data_bg_cc_cc71_cld, &F_data_bg_cc_cc71_cam, &F_data_bg_cc_cc71_kg2, 0,
+    &F_data_chr_item_dhb_mdl, 0, 0,
+};
+
+FileEntry *D_00371580[8] = {
+    &F_data_bg_cc_cc72_map, &F_data_bg_cc_cc72_cld, &F_data_bg_cc_cc72_cam, &F_data_bg_cc_cc72_kg2, 0,
+    &F_data_chr_item_dhb_mdl, 0, 0,
+};
+
+FileEntry *D_003715A0[8] = {
+    &F_data_bg_cc_cc73_map, 0, &F_data_bg_cc_cc73_cam, 0, 0, &F_data_chr_item_cab_mdl, 0, 0,
+};
+
+FileEntry *D_003715C0[8] = {
+    &F_data_bg_cc_cc74_map, &F_data_bg_cc_cc74_cld, &F_data_bg_cc_cc74_cam, &F_data_bg_cc_cc74_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_003715E0[8] = {
+    &F_data_bg_cc_cc75_map, &F_data_bg_cc_cc75_cld, &F_data_bg_cc_cc75_cam, &F_data_bg_cc_cc75_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00371600[8] = {
+    &F_data_bg_cc_cc76_map, &F_data_bg_cc_cc76_cld, &F_data_bg_cc_cc76_cam, &F_data_bg_cc_cc76_kg2, 0, 0, 0, 0,
+};
+
+FileEntry *D_00371620[8] = {
+    &F_data_bg_cc_cc77_map, &F_data_bg_cc_cc77_cld, &F_data_bg_cc_cc77_cam, &F_data_bg_cc_cc77_kg2, 0, 0, 0, 0,
+};
+
+void *D_003716B0[84] = {
+    (void *)D_00370C80, (void *)D_00370CA0, (void *)D_00370CC0, (void *)D_00370CE0, (void *)D_00370D00,
+    (void *)D_00370D20, (void *)D_00370D40, (void *)D_00370D60, (void *)D_00370D80, (void *)D_00370DA0,
+    (void *)D_00370DC0, (void *)D_00370DE0, (void *)D_00370E00, (void *)D_00370E20, (void *)D_00370E40,
+    (void *)D_00370E60, (void *)D_00370E80, (void *)D_00370EA0, (void *)D_00370EC0, (void *)D_00370EE0,
+    (void *)D_00370F00, (void *)D_00370F20, (void *)D_00370F40, (void *)D_00370F60, (void *)D_00370F80,
+    (void *)D_00370FA0, (void *)D_00370FC0, (void *)D_00370FE0, (void *)D_00371000, (void *)D_00371020,
+    (void *)D_00371040, (void *)D_00371060, (void *)D_00371080, (void *)D_003710A0, (void *)D_003710C0,
+    (void *)D_003710E0, (void *)D_00371100, (void *)D_00371120, (void *)D_00371140, (void *)D_00371160,
+    (void *)D_00371180, (void *)D_003711A0, (void *)D_003711C0, (void *)D_003711E0, (void *)D_00371200,
+    (void *)D_00371220, (void *)D_00371240, (void *)D_00371260, (void *)D_00371280, (void *)D_003712A0,
+    (void *)D_003712C0, (void *)D_003712E0, (void *)D_00371300, (void *)D_00371320, (void *)D_00371340,
+    (void *)D_00371360, (void *)D_00371380, (void *)D_003713A0, (void *)D_003713C0, (void *)D_003713E0,
+    (void *)D_00371400, (void *)D_00371420, (void *)D_00371440, (void *)D_00371460, (void *)D_00371480,
+    (void *)D_003714A0, (void *)D_003714C0, (void *)D_003714E0, (void *)D_00371500, (void *)D_00371520,
+    (void *)D_00371540, (void *)D_00371560, (void *)D_00371580, (void *)D_003715A0, (void *)D_003715C0,
+    (void *)D_003715E0, (void *)D_00371600, (void *)D_00371620, (void *)D_00371640, (void *)D_00371660,
+    (void *)D_00371680, 0, 0, 0,
+};
+void *D_0036B870[4] = { (void *)D_003716B0, (void *)D_003716A0, 0, 0 };
+FileEntry *D_00371800[8] = { &F_data_bg_cd_cdGB_tex, 0, &F_data_bg_cd_cdGB_cam, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00371820[8] = {
+    &F_data_bg_cd_cd01_map, &F_data_bg_cd_cd01_cld, &F_data_bg_cd_cd01_cam, 0, &F_data_bg_cd_cd01TR_tex, 0, 0, 0,
+};
+
+FileEntry *D_00371840[8] = {
+    &F_data_bg_cd_cd02_map, &F_data_bg_cd_cd02_cld, &F_data_bg_cd_cd02_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_00371880[8] = { &F_data_bg_cd_cd04_map, 0, &F_data_bg_cd_cd04_cam, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003718A0[8] = {
+    &F_data_bg_cd_cd05_map, &F_data_bg_cd_cd05_cld, &F_data_bg_cd_cd05_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_003718C0[8] = {
+    &F_data_bg_cd_cd06_map, &F_data_bg_cd_cd06_cld, &F_data_bg_cd_cd06_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_00371940[8] = { &F_data_bg_cd_cd10_map, 0, &F_data_bg_cd_cd10_cam, 0, 0, 0, 0, 0 };
+FileEntry *D_00371960[8] = { &F_data_bg_cd_cd11_map, 0, &F_data_bg_cd_cd11_cam, 0, 0, 0, 0, 0 };
+
+void *D_00371AB0[24] = {
+    (void *)D_00371800, (void *)D_00371820, (void *)D_00371840, (void *)D_00371860, (void *)D_00371880,
+    (void *)D_003718A0, (void *)D_003718C0, (void *)D_003718E0, (void *)D_00371900, (void *)D_00371920,
+    (void *)D_00371940, (void *)D_00371960, (void *)D_00371980, (void *)D_003719A0, (void *)D_003719C0,
+    (void *)D_003719E0, (void *)D_00371A00, (void *)D_00371A20, (void *)D_00371A40, (void *)D_00371A60,
+    (void *)D_00371A80, 0, 0, 0,
+};
+void *D_0036B880[4] = { (void *)D_00371AB0, (void *)D_00371AA0, 0, 0 };
+
+FileEntry *D_00371B30[8] = {
+    &F_data_bg_er_er01_map, &F_data_bg_er_er01_cld, &F_data_bg_er_er01_cam, 0, &F_data_bg_er_er01TR_tex, 0, 0, 0,
+};
+FileEntry *D_00371B50[8] = { &F_data_bg_er_er02_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371B70[8] = { &F_data_bg_er_er03_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371B90[8] = { &F_data_bg_er_er04_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00371BB0[8] = {
+    &F_data_bg_er_er05_map, &F_data_bg_er_er05_cld, &F_data_bg_er_er05_cam, &F_data_bg_er_er05_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00371BD0[8] = { &F_data_bg_er_er06_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00371C30[8] = {
+    &F_data_bg_er_er09_map, &F_data_bg_er_er09_cld, &F_data_bg_er_er09_cam, &F_data_bg_er_er09_kg2,
+    &F_data_bg_er_er09TR_tex, 0, 0, 0,
+};
+FileEntry *D_00371C50[8] = { &F_data_bg_er_er10_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371C70[8] = { &F_data_bg_er_er11_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371C90[8] = { &F_data_bg_er_er12_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00371CB0[8] = {
+    &F_data_bg_er_er13_map, &F_data_bg_er_er13_cld, &F_data_bg_er_er13_cam, &F_data_bg_er_er13_kg2,
+    &F_data_bg_er_er13TR_tex, 0, 0, 0,
+};
+FileEntry *D_00371CD0[8] = { &F_data_bg_er_er14_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371CF0[8] = { &F_data_bg_er_er15_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371D10[8] = { &F_data_bg_er_er16_map, 0, 0, 0, 0, 0, 0, 0 };
+
+void *D_00371DC0[24] = {
+    (void *)D_00371B10, (void *)D_00371B30, (void *)D_00371B50, (void *)D_00371B70, (void *)D_00371B90,
+    (void *)D_00371BB0, (void *)D_00371BD0, (void *)D_00371BF0, (void *)D_00371C10, (void *)D_00371C30,
+    (void *)D_00371C50, (void *)D_00371C70, (void *)D_00371C90, (void *)D_00371CB0, (void *)D_00371CD0,
+    (void *)D_00371CF0, (void *)D_00371D10, (void *)D_00371D30, (void *)D_00371D50, (void *)D_00371D70,
+    (void *)D_00371D90, 0, 0, 0,
+};
+void *D_0036B890[4] = { (void *)D_00371DC0, (void *)D_00371DB0, 0, 0 };
+void *D_0036B8A0[4] = { (void *)D_0036B450, (void *)D_0036B440, 0, 0 };
+void *D_0036B8B0[4] = { (void *)D_0036E3B0, (void *)D_0036E3A0, 0, 0 };
+
+FileEntry *D_00371E40[8] = {
+    &F_data_bg_qp_qp01_map, 0, &F_data_bg_qp_qp01_cam, 0, &F_data_bg_qp_qp01TR_tex, 0, 0, 0,
+};
+FileEntry *D_00371E60[8] = { &F_data_bg_qp_qp02_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371E80[8] = { &F_data_bg_qp_qp03_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371EA0[8] = { &F_data_bg_qp_qp04_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371EC0[8] = { &F_data_bg_qp_qp05_map, 0, &F_data_bg_qp_qp05_cam, 0, 0, 0, 0, 0 };
+FileEntry *D_00371EE0[8] = { &F_data_bg_qp_qp06_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00371F00[8] = { &F_data_bg_qp_qp07_map, 0, 0, 0, 0, 0, 0, 0 };
+
+void *D_00371F90[12] = {
+    (void *)D_00371E20, (void *)D_00371E40, (void *)D_00371E60, (void *)D_00371E80, (void *)D_00371EA0,
+    (void *)D_00371EC0, (void *)D_00371EE0, (void *)D_00371F00, (void *)D_00371F20, (void *)D_00371F40,
+    (void *)D_00371F60, 0,
+};
+void *D_0036B8C0[4] = { (void *)D_00371F90, (void *)D_00371F80, 0, 0 };
+
+FileEntry *D_003A9A70[8] = {
+    &F_data_bg_qt_qt01_map, 0, &F_data_bg_qt_qt01_cam, 0, &F_data_bg_qt_qt01TR_tex, 0, 0, 0,
+};
+FileEntry *D_003A9A90[8] = { &F_data_bg_qt_qt02_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003A9AB0[8] = { &F_data_bg_qt_qt03_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003A9AD0[8] = { &F_data_bg_qt_qt04_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003A9AF0[8] = { &F_data_bg_qt_qt05_map, 0, &F_data_bg_qt_qt05_cam, 0, 0, 0, 0, 0 };
+FileEntry *D_003A9B10[8] = { &F_data_bg_qt_qt06_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003A9B30[8] = { &F_data_bg_qt_qt07_map, 0, 0, 0, 0, 0, 0, 0 };
+
+void *D_003A9BC0[12] = {
+    (void *)D_003A9A50, (void *)D_003A9A70, (void *)D_003A9A90, (void *)D_003A9AB0, (void *)D_003A9AD0,
+    (void *)D_003A9AF0, (void *)D_003A9B10, (void *)D_003A9B30, (void *)D_003A9B50, (void *)D_003A9B70,
+    (void *)D_003A9B90, 0,
+};
+void *D_0036B8D0[4] = { (void *)D_003A9BC0, (void *)D_003A9BB0, 0, 0 };
+FileEntry *D_00371FC0[8] = { &F_data_bg_rr_rrGB_tex, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00371FE0[8] = {
+    &F_data_bg_rr_rr01_map, &F_data_bg_rr_rr01_cld, &F_data_bg_rr_rr01_cam, &F_data_bg_rr_rr01_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372000[8] = { &F_data_bg_rr_rr02_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372020[8] = { &F_data_bg_rr_rr03_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372040[8] = { &F_data_bg_rr_rr04_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00372060[8] = {
+    &F_data_bg_rr_rr05_map, &F_data_bg_rr_rr05_cld, &F_data_bg_rr_rr05_cam, &F_data_bg_rr_rr05_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372080[8] = { &F_data_bg_rr_rr06_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003720A0[8] = { &F_data_bg_rr_rr07_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003720C0[8] = { &F_data_bg_rr_rr08_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003720E0[8] = {
+    &F_data_bg_rr_rr09_map, &F_data_bg_rr_rr09_cld, &F_data_bg_rr_rr09_cam, &F_data_bg_rr_rr09_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372100[8] = { &F_data_bg_rr_rr10_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372120[8] = { &F_data_bg_rr_rr11_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372140[8] = { &F_data_bg_rr_rr12_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00372160[8] = {
+    &F_data_bg_rr_rr13_map, &F_data_bg_rr_rr13_cld, &F_data_bg_rr_rr13_cam, &F_data_bg_rr_rr13_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372180[8] = { &F_data_bg_rr_rr14_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003721A0[8] = { &F_data_bg_rr_rr15_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003721C0[8] = { &F_data_bg_rr_rr16_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003721E0[8] = {
+    &F_data_bg_rr_rr17_map, &F_data_bg_rr_rr17_cld, &F_data_bg_rr_rr17_cam, &F_data_bg_rr_rr17_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372200[8] = { &F_data_bg_rr_rr18_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372220[8] = { &F_data_bg_rr_rr19_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00372260[8] = {
+    &F_data_bg_rr_rr21_map, &F_data_bg_rr_rr21_cld, &F_data_bg_rr_rr21_cam, &F_data_bg_rr_rr21_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372280[8] = { &F_data_bg_rr_rr22_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003722A0[8] = { &F_data_bg_rr_rr23_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003722C0[8] = { &F_data_bg_rr_rr24_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003722E0[8] = {
+    &F_data_bg_rr_rr25_map, &F_data_bg_rr_rr25_cld, &F_data_bg_rr_rr25_cam, &F_data_bg_rr_rr25_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372300[8] = { &F_data_bg_rr_rr26_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372320[8] = { &F_data_bg_rr_rr27_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372340[8] = { &F_data_bg_rr_rr28_map, 0, 0, 0, &F_data_bg_rr_rr28TR_tex, 0, 0, 0 };
+
+FileEntry *D_00372360[8] = {
+    &F_data_bg_rr_rr29_map, &F_data_bg_rr_rr29_cld, &F_data_bg_rr_rr29_cam, &F_data_bg_rr_rr29_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372380[8] = { &F_data_bg_rr_rr30_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003723A0[8] = { &F_data_bg_rr_rr31_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003723C0[8] = { &F_data_bg_rr_rr32_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003723E0[8] = {
+    &F_data_bg_rr_rr33_map, &F_data_bg_rr_rr33_cld, &F_data_bg_rr_rr33_cam, &F_data_bg_rr_rr33_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372400[8] = { &F_data_bg_rr_rr34_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372420[8] = { &F_data_bg_rr_rr35_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372440[8] = { &F_data_bg_rr_rr36_map, 0, 0, 0, &F_data_bg_rr_rr36TR_tex, 0, 0, 0 };
+
+FileEntry *D_00372460[8] = {
+    &F_data_bg_rr_rr37_map, &F_data_bg_rr_rr37_cld, &F_data_bg_rr_rr37_cam, &F_data_bg_rr_rr37_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372480[8] = { &F_data_bg_rr_rr38_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003724A0[8] = { &F_data_bg_rr_rr39_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003724C0[8] = { &F_data_bg_rr_rr40_map, 0, 0, 0, &F_data_bg_rr_rr40TR_tex, 0, 0, 0 };
+
+FileEntry *D_003724E0[8] = {
+    &F_data_bg_rr_rr41_map, &F_data_bg_rr_rr41_cld, &F_data_bg_rr_rr41_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_00372500[8] = { &F_data_bg_rr_rr42_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372520[8] = { &F_data_bg_rr_rr43_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372540[8] = { &F_data_bg_rr_rr44_map, 0, 0, 0, &F_data_bg_rr_rr44TR_tex, 0, 0, 0 };
+
+FileEntry *D_00372560[8] = {
+    &F_data_bg_rr_rr45_map, &F_data_bg_rr_rr45_cld, &F_data_bg_rr_rr45_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_00372580[8] = { &F_data_bg_rr_rr46_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003725A0[8] = { &F_data_bg_rr_rr47_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003725C0[8] = { &F_data_bg_rr_rr48_map, 0, 0, 0, &F_data_bg_rr_rr48TR_tex, 0, 0, 0 };
+
+FileEntry *D_003725E0[8] = {
+    &F_data_bg_rr_rr49_map, &F_data_bg_rr_rr49_cld, &F_data_bg_rr_rr49_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_00372600[8] = { &F_data_bg_rr_rr50_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00372620[8] = {
+    &F_data_bg_rr_rr51_map, &F_data_bg_rr_rr51_cld, &F_data_bg_rr_rr51_cam, &F_data_bg_rr_rr51_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372640[8] = { &F_data_bg_rr_rr52_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372660[8] = { &F_data_bg_rr_rr53_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372680[8] = { &F_data_bg_rr_rr54_map, 0, 0, 0, &F_data_bg_rr_rr54TR_tex, 0, 0, 0 };
+
+FileEntry *D_003726A0[8] = {
+    &F_data_bg_rr_rr55_map, &F_data_bg_rr_rr55_cld, &F_data_bg_rr_rr55_cam, &F_data_bg_rr_rr55_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003726C0[8] = { &F_data_bg_rr_rr56_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003726E0[8] = { &F_data_bg_rr_rr57_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372700[8] = { &F_data_bg_rr_rr58_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00372720[8] = {
+    &F_data_bg_rr_rr59_map, &F_data_bg_rr_rr59_cld, &F_data_bg_rr_rr59_cam, &F_data_bg_rr_rr59_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372740[8] = { &F_data_bg_rr_rr60_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372760[8] = { &F_data_bg_rr_rr61_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372780[8] = { &F_data_bg_rr_rr62_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003727A0[8] = {
+    &F_data_bg_rr_rr63_map, &F_data_bg_rr_rr63_cld, &F_data_bg_rr_rr63_cam, &F_data_bg_rr_rr63_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003727C0[8] = { &F_data_bg_rr_rr64_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003727E0[8] = { &F_data_bg_rr_rr65_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372800[8] = { &F_data_bg_rr_rr66_map, 0, 0, 0, &F_data_bg_rr_rr66TR_tex, 0, 0, 0 };
+
+FileEntry *D_00372820[8] = {
+    &F_data_bg_rr_rr67_map, &F_data_bg_rr_rr67_cld, &F_data_bg_rr_rr67_cam, &F_data_bg_rr_rr67_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372860[8] = { &F_data_bg_rr_rr69_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372880[8] = { &F_data_bg_rr_rr70_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003728A0[8] = {
+    &F_data_bg_rr_rr71_map, &F_data_bg_rr_rr71_cld, &F_data_bg_rr_rr71_cam, &F_data_bg_rr_rr71_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003728C0[8] = { &F_data_bg_rr_rr72_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003728E0[8] = { &F_data_bg_rr_rr73_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372900[8] = { &F_data_bg_rr_rr74_map, 0, 0, 0, &F_data_bg_rr_rr74TR_tex, 0, 0, 0 };
+
+FileEntry *D_00372920[8] = {
+    &F_data_bg_rr_rr75_map, &F_data_bg_rr_rr75_cld, &F_data_bg_rr_rr75_cam, &F_data_bg_rr_rr75_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372940[8] = { &F_data_bg_rr_rr76_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372960[8] = { &F_data_bg_rr_rr77_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372980[8] = { &F_data_bg_rr_rr78_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_003729A0[8] = {
+    &F_data_bg_rr_rr79_map, &F_data_bg_rr_rr79_cld, &F_data_bg_rr_rr79_cam, &F_data_bg_rr_rr79_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003729C0[8] = { &F_data_bg_rr_rr80_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003729E0[8] = { &F_data_bg_rr_rr81_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372A00[8] = { &F_data_bg_rr_rr82_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00372A20[8] = {
+    &F_data_bg_rr_rr83_map, &F_data_bg_rr_rr83_cld, &F_data_bg_rr_rr83_cam, &F_data_bg_rr_rr83_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372A40[8] = { &F_data_bg_rr_rr84_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372A60[8] = { &F_data_bg_rr_rr85_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372A80[8] = { &F_data_bg_rr_rr86_map, 0, 0, 0, &F_data_bg_rr_rr86TR_tex, 0, 0, 0 };
+
+FileEntry *D_00372AA0[8] = {
+    &F_data_bg_rr_rr87_map, &F_data_bg_rr_rr87_cld, &F_data_bg_rr_rr87_cam, &F_data_bg_rr_rr87_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372AC0[8] = { &F_data_bg_rr_rr88_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372AE0[8] = { &F_data_bg_rr_rr89_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372B00[8] = { &F_data_bg_rr_rr90_map, 0, 0, 0, &F_data_bg_rr_rr90TR_tex, 0, 0, 0 };
+
+FileEntry *D_00372B20[8] = {
+    &F_data_bg_rr_rr91_map, &F_data_bg_rr_rr91_cld, &F_data_bg_rr_rr91_cam, &F_data_bg_rr_rr91_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372B40[8] = { &F_data_bg_rr_rr92_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372B60[8] = { &F_data_bg_rr_rr93_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372B80[8] = { &F_data_bg_rr_rr94_map, 0, 0, 0, &F_data_bg_rr_rr94TR_tex, 0, 0, 0 };
+FileEntry *D_00372BA0[8] = { 0, 0, &F_data_bg_rr_rr95_cam, 0, 0, 0, 0, 0 };
+
+void *D_00372C50[100] = {
+    (void *)D_00371FC0, (void *)D_00371FE0, (void *)D_00372000, (void *)D_00372020, (void *)D_00372040,
+    (void *)D_00372060, (void *)D_00372080, (void *)D_003720A0, (void *)D_003720C0, (void *)D_003720E0,
+    (void *)D_00372100, (void *)D_00372120, (void *)D_00372140, (void *)D_00372160, (void *)D_00372180,
+    (void *)D_003721A0, (void *)D_003721C0, (void *)D_003721E0, (void *)D_00372200, (void *)D_00372220,
+    (void *)D_00372240, (void *)D_00372260, (void *)D_00372280, (void *)D_003722A0, (void *)D_003722C0,
+    (void *)D_003722E0, (void *)D_00372300, (void *)D_00372320, (void *)D_00372340, (void *)D_00372360,
+    (void *)D_00372380, (void *)D_003723A0, (void *)D_003723C0, (void *)D_003723E0, (void *)D_00372400,
+    (void *)D_00372420, (void *)D_00372440, (void *)D_00372460, (void *)D_00372480, (void *)D_003724A0,
+    (void *)D_003724C0, (void *)D_003724E0, (void *)D_00372500, (void *)D_00372520, (void *)D_00372540,
+    (void *)D_00372560, (void *)D_00372580, (void *)D_003725A0, (void *)D_003725C0, (void *)D_003725E0,
+    (void *)D_00372600, (void *)D_00372620, (void *)D_00372640, (void *)D_00372660, (void *)D_00372680,
+    (void *)D_003726A0, (void *)D_003726C0, (void *)D_003726E0, (void *)D_00372700, (void *)D_00372720,
+    (void *)D_00372740, (void *)D_00372760, (void *)D_00372780, (void *)D_003727A0, (void *)D_003727C0,
+    (void *)D_003727E0, (void *)D_00372800, (void *)D_00372820, (void *)D_00372840, (void *)D_00372860,
+    (void *)D_00372880, (void *)D_003728A0, (void *)D_003728C0, (void *)D_003728E0, (void *)D_00372900,
+    (void *)D_00372920, (void *)D_00372940, (void *)D_00372960, (void *)D_00372980, (void *)D_003729A0,
+    (void *)D_003729C0, (void *)D_003729E0, (void *)D_00372A00, (void *)D_00372A20, (void *)D_00372A40,
+    (void *)D_00372A60, (void *)D_00372A80, (void *)D_00372AA0, (void *)D_00372AC0, (void *)D_00372AE0,
+    (void *)D_00372B00, (void *)D_00372B20, (void *)D_00372B40, (void *)D_00372B60, (void *)D_00372B80,
+    (void *)D_00372BA0, (void *)D_00372BC0, (void *)D_00372BE0, (void *)D_00372C00, (void *)D_00372C20,
+};
+void *D_0036B8E0[4] = { (void *)D_00372C50, (void *)D_00372C40, 0, 0 };
+void *D_0036B8F0[4] = { (void *)D_00373810, (void *)D_00373800, 0, 0 };
+void *D_0036B920[4] = { (void *)D_0039F170, (void *)D_0039F160, 0, 0 };
+FileEntry *D_0036B980[8] = { &F_data_bg_ap_apGB_tex, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036B9A0[8] = {
+    &F_data_bg_ap_ap01_map, &F_data_bg_ap_ap01_cld, &F_data_bg_ap_ap01_cam, &F_data_bg_ap_ap01_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036B9C0[8] = { &F_data_bg_ap_ap02_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036B9E0[8] = { &F_data_bg_ap_ap03_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BA00[8] = { &F_data_bg_ap_ap04_map, 0, 0, 0, &F_data_bg_ap_ap04TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BA40[8] = {
+    &F_data_bg_ap_ap06_map, &F_data_bg_ap_ap06_cld, &F_data_bg_ap_ap06_cam, &F_data_bg_ap_ap06_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BA60[8] = { &F_data_bg_ap_ap07_map, 0, 0, &F_data_bg_ap_ap07_kg2, 0, 0, 0, 0 };
+FileEntry *D_0036BA80[8] = { &F_data_bg_ap_ap08_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BAA0[8] = { &F_data_bg_ap_ap09_map, 0, 0, 0, &F_data_bg_ap_ap09TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BAC0[8] = {
+    &F_data_bg_ap_ap10_map, &F_data_bg_ap_ap10_cld, &F_data_bg_ap_ap10_cam, &F_data_bg_ap_ap10_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BAE0[8] = { &F_data_bg_ap_ap11_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BB00[8] = { &F_data_bg_ap_ap12_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BB20[8] = { &F_data_bg_ap_ap13_map, 0, 0, 0, &F_data_bg_ap_ap13TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BB40[8] = {
+    &F_data_bg_ap_ap14_map, &F_data_bg_ap_ap14_cld, &F_data_bg_ap_ap14_cam, &F_data_bg_ap_ap14_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BB60[8] = { &F_data_bg_ap_ap15_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BB80[8] = { &F_data_bg_ap_ap16_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BBA0[8] = { &F_data_bg_ap_ap17_map, 0, 0, 0, &F_data_bg_ap_ap17TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BBC0[8] = {
+    &F_data_bg_ap_ap18_map, &F_data_bg_ap_ap18_cld, &F_data_bg_ap_ap18_cam, &F_data_bg_ap_ap18_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BBE0[8] = { &F_data_bg_ap_ap19_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BC00[8] = { &F_data_bg_ap_ap20_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BC20[8] = { &F_data_bg_ap_ap21_map, 0, 0, 0, &F_data_bg_ap_ap21TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BC40[8] = {
+    &F_data_bg_ap_ap22_map, &F_data_bg_ap_ap22_cld, &F_data_bg_ap_ap22_cam, &F_data_bg_ap_ap22_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BC60[8] = { &F_data_bg_ap_ap23_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BC80[8] = { &F_data_bg_ap_ap24_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BCA0[8] = { &F_data_bg_ap_ap25_map, 0, 0, 0, &F_data_bg_ap_ap25TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BCC0[8] = {
+    &F_data_bg_ap_ap26_map, &F_data_bg_ap_ap26_cld, &F_data_bg_ap_ap26_cam, &F_data_bg_ap_ap26_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BCE0[8] = { &F_data_bg_ap_ap27_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BD00[8] = { &F_data_bg_ap_ap28_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BD20[8] = { &F_data_bg_ap_ap29_map, 0, 0, 0, &F_data_bg_ap_ap29TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BD40[8] = {
+    &F_data_bg_ap_ap30_map, &F_data_bg_ap_ap30_cld, &F_data_bg_ap_ap30_cam, &F_data_bg_ap_ap30_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BD60[8] = { &F_data_bg_ap_ap31_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BD80[8] = { &F_data_bg_ap_ap32_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BDA0[8] = { &F_data_bg_ap_ap33_map, 0, 0, 0, &F_data_bg_ap_ap33TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BDC0[8] = {
+    &F_data_bg_ap_ap34_map, &F_data_bg_ap_ap34_cld, &F_data_bg_ap_ap34_cam, &F_data_bg_ap_ap34_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BDE0[8] = { &F_data_bg_ap_ap35_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BE00[8] = { &F_data_bg_ap_ap36_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BE20[8] = { &F_data_bg_ap_ap37_map, 0, 0, 0, &F_data_bg_ap_ap37TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BE40[8] = {
+    &F_data_bg_ap_ap38_map, &F_data_bg_ap_ap38_cld, &F_data_bg_ap_ap38_cam, &F_data_bg_ap_ap38_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BE60[8] = { &F_data_bg_ap_ap39_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BE80[8] = { &F_data_bg_ap_ap40_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BEA0[8] = { &F_data_bg_ap_ap41_map, 0, 0, 0, &F_data_bg_ap_ap41TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BEC0[8] = {
+    &F_data_bg_ap_ap42_map, &F_data_bg_ap_ap42_cld, &F_data_bg_ap_ap42_cam, &F_data_bg_ap_ap42_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BEE0[8] = { &F_data_bg_ap_ap43_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BF00[8] = { &F_data_bg_ap_ap44_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BF20[8] = { &F_data_bg_ap_ap45_map, 0, 0, 0, &F_data_bg_ap_ap45TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BF40[8] = {
+    &F_data_bg_ap_ap46_map, &F_data_bg_ap_ap46_cld, &F_data_bg_ap_ap46_cam, &F_data_bg_ap_ap46_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BF60[8] = { &F_data_bg_ap_ap47_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BF80[8] = { &F_data_bg_ap_ap48_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036BFA0[8] = { &F_data_bg_ap_ap49_map, 0, 0, 0, &F_data_bg_ap_ap49TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036BFC0[8] = {
+    &F_data_bg_ap_ap50_map, &F_data_bg_ap_ap50_cld, &F_data_bg_ap_ap50_cam, &F_data_bg_ap_ap50_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036BFE0[8] = { &F_data_bg_ap_ap51_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C000[8] = { &F_data_bg_ap_ap52_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C020[8] = { &F_data_bg_ap_ap53_map, 0, 0, 0, &F_data_bg_ap_ap53TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C040[8] = {
+    &F_data_bg_ap_ap54_map, &F_data_bg_ap_ap54_cld, &F_data_bg_ap_ap54_cam, &F_data_bg_ap_ap54_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C060[8] = { &F_data_bg_ap_ap55_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C080[8] = { &F_data_bg_ap_ap56_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C0A0[8] = { &F_data_bg_ap_ap57_map, 0, 0, 0, &F_data_bg_ap_ap57TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C0C0[8] = {
+    &F_data_bg_ap_ap58_map, &F_data_bg_ap_ap58_cld, &F_data_bg_ap_ap58_cam, &F_data_bg_ap_ap58_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C0E0[8] = { &F_data_bg_ap_ap59_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C100[8] = { &F_data_bg_ap_ap60_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C120[8] = { &F_data_bg_ap_ap61_map, 0, 0, 0, &F_data_bg_ap_ap61TR_tex, 0, 0, 0 };
+FileEntry *D_0036C160[8] = { &F_data_bg_ap_ap63_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036C180[8] = {
+    &F_data_bg_ap_ap64_map, &F_data_bg_ap_ap64_cld, &F_data_bg_ap_ap64_cam, &F_data_bg_ap_ap64_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C1A0[8] = { &F_data_bg_ap_ap65_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C1C0[8] = { &F_data_bg_ap_ap66_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C1E0[8] = { &F_data_bg_ap_ap67_map, 0, 0, 0, &F_data_bg_ap_ap67TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C280[8] = {
+    &F_data_bg_ap_ap72_map, &F_data_bg_ap_ap72_cld, &F_data_bg_ap_ap72_cam, &F_data_bg_ap_ap72_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C2A0[8] = { &F_data_bg_ap_ap73_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C2C0[8] = { &F_data_bg_ap_ap74_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C2E0[8] = { &F_data_bg_ap_ap75_map, 0, 0, 0, &F_data_bg_ap_ap75TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C300[8] = {
+    &F_data_bg_ap_ap76_map, &F_data_bg_ap_ap76_cld, &F_data_bg_ap_ap76_cam, &F_data_bg_ap_ap76_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C320[8] = { &F_data_bg_ap_ap77_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C340[8] = { &F_data_bg_ap_ap78_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C360[8] = { &F_data_bg_ap_ap79_map, 0, 0, 0, &F_data_bg_ap_ap79TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C380[8] = {
+    &F_data_bg_ap_ap80_map, &F_data_bg_ap_ap80_cld, &F_data_bg_ap_ap80_cam, &F_data_bg_ap_ap80_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C3A0[8] = { &F_data_bg_ap_ap81_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C3C0[8] = { &F_data_bg_ap_ap82_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C3E0[8] = { &F_data_bg_ap_ap83_map, 0, 0, 0, &F_data_bg_ap_ap83TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C400[8] = {
+    &F_data_bg_ap_ap84_map, &F_data_bg_ap_ap84_cld, &F_data_bg_ap_ap84_cam, &F_data_bg_ap_ap84_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C420[8] = { &F_data_bg_ap_ap85_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C440[8] = { &F_data_bg_ap_ap86_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C460[8] = { &F_data_bg_ap_ap87_map, 0, 0, 0, &F_data_bg_ap_ap87TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C480[8] = {
+    &F_data_bg_ap_ap88_map, &F_data_bg_ap_ap88_cld, &F_data_bg_ap_ap88_cam, &F_data_bg_ap_ap88_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C4A0[8] = { &F_data_bg_ap_ap89_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C4C0[8] = { &F_data_bg_ap_ap90_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C4E0[8] = { &F_data_bg_ap_ap91_map, 0, 0, 0, &F_data_bg_ap_ap91TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C500[8] = {
+    &F_data_bg_ap_ap92_map, &F_data_bg_ap_ap92_cld, &F_data_bg_ap_ap92_cam, &F_data_bg_ap_ap92_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C520[8] = { &F_data_bg_ap_ap93_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C540[8] = { &F_data_bg_ap_ap94_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C560[8] = { &F_data_bg_ap_ap95_map, 0, 0, 0, &F_data_bg_ap_ap95TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C580[8] = {
+    &F_data_bg_ap_ap96_map, &F_data_bg_ap_ap96_cld, &F_data_bg_ap_ap96_cam, &F_data_bg_ap_ap96_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C5A0[8] = { &F_data_bg_ap_ap97_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C5C0[8] = { &F_data_bg_ap_ap98_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C5E0[8] = { &F_data_bg_ap_ap99_map, 0, 0, 0, &F_data_bg_ap_ap99TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C600[8] = {
+    &F_data_bg_ap_ap100_map, &F_data_bg_ap_ap100_cld, &F_data_bg_ap_ap100_cam, &F_data_bg_ap_ap100_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C620[8] = { &F_data_bg_ap_ap101_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C640[8] = { &F_data_bg_ap_ap102_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C660[8] = { &F_data_bg_ap_ap103_map, 0, 0, 0, &F_data_bg_ap_ap103TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C680[8] = {
+    &F_data_bg_ap_ap104_map, &F_data_bg_ap_ap104_cld, &F_data_bg_ap_ap104_cam, &F_data_bg_ap_ap104_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036C6A0[8] = { &F_data_bg_ap_ap105_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C6C0[8] = { &F_data_bg_ap_ap106_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C6E0[8] = { &F_data_bg_ap_ap107_map, 0, 0, 0, &F_data_bg_ap_ap107TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036C700[8] = {
+    &F_data_bg_ap_ap108_map, &F_data_bg_ap_ap108_cld, &F_data_bg_ap_ap108_cam, &F_data_bg_ap_ap108_kg2,
+    &F_data_bg_ap_ap108TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036C720[8] = { &F_data_bg_ap_ap109_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C740[8] = { &F_data_bg_ap_ap110_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036C760[8] = { &F_data_bg_ap_ap111_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CAA0[8] = { &F_data_bg_ps_psGB_tex, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CAC0[8] = {
+    &F_data_bg_ps_ps01_map, &F_data_bg_ps_ps01_cld, &F_data_bg_ps_ps01_cam, &F_data_bg_ps_ps01_kg2,
+    &F_data_bg_ps_ps01TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CAE0[8] = { &F_data_bg_ps_ps02_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CB00[8] = { &F_data_bg_ps_ps03_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CB20[8] = { &F_data_bg_ps_ps04_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CB40[8] = {
+    &F_data_bg_ps_ps05_map, &F_data_bg_ps_ps05_cld, &F_data_bg_ps_ps05_cam, &F_data_bg_ps_ps05_kg2,
+    &F_data_bg_ps_ps05TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CB60[8] = { &F_data_bg_ps_ps06_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CB80[8] = { &F_data_bg_ps_ps07_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CBA0[8] = { &F_data_bg_ps_ps08_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CBC0[8] = {
+    &F_data_bg_ps_ps09_map, &F_data_bg_ps_ps09_cld, &F_data_bg_ps_ps09_cam, &F_data_bg_ps_ps09_kg2,
+    &F_data_bg_ps_ps09TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CBE0[8] = { &F_data_bg_ps_ps10_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CC00[8] = { &F_data_bg_ps_ps11_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CC20[8] = { &F_data_bg_ps_ps12_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CC40[8] = {
+    &F_data_bg_ps_ps13_map, &F_data_bg_ps_ps13_cld, &F_data_bg_ps_ps13_cam, &F_data_bg_ps_ps13_kg2,
+    &F_data_bg_ps_ps13TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CC60[8] = { &F_data_bg_ps_ps14_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CC80[8] = {
+    &F_data_bg_ps_ps15_map, &F_data_bg_ps_ps15_cld, &F_data_bg_ps_ps15_cam, &F_data_bg_ps_ps15_kg2,
+    &F_data_bg_ps_ps15TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CCA0[8] = { &F_data_bg_ps_ps16_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CCC0[8] = {
+    &F_data_bg_ps_ps17_map, &F_data_bg_ps_ps17_cld, &F_data_bg_ps_ps17_cam, &F_data_bg_ps_ps17_kg2,
+    &F_data_bg_ps_ps17TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CCE0[8] = { &F_data_bg_ps_ps18_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CD00[8] = {
+    &F_data_bg_ps_ps19_map, &F_data_bg_ps_ps19_cld, &F_data_bg_ps_ps19_cam, &F_data_bg_ps_ps19_kg2,
+    &F_data_bg_ps_ps19TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CD20[8] = { &F_data_bg_ps_ps20_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CD40[8] = {
+    &F_data_bg_ps_ps21_map, &F_data_bg_ps_ps21_cld, &F_data_bg_ps_ps21_cam, &F_data_bg_ps_ps21_kg2,
+    &F_data_bg_ps_ps21TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CD60[8] = { &F_data_bg_ps_ps22_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CD80[8] = { &F_data_bg_ps_ps23_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CDA0[8] = { &F_data_bg_ps_ps24_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CDC0[8] = {
+    &F_data_bg_ps_ps25_map, &F_data_bg_ps_ps25_cld, &F_data_bg_ps_ps25_cam, &F_data_bg_ps_ps25_kg2,
+    &F_data_bg_ps_ps25TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CDE0[8] = { &F_data_bg_ps_ps26_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CE00[8] = { &F_data_bg_ps_ps27_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CE20[8] = { &F_data_bg_ps_ps28_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CE40[8] = {
+    &F_data_bg_ps_ps29_map, &F_data_bg_ps_ps29_cld, &F_data_bg_ps_ps29_cam, &F_data_bg_ps_ps29_kg2,
+    &F_data_bg_ps_ps29TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CE60[8] = { &F_data_bg_ps_ps30_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CE80[8] = { &F_data_bg_ps_ps31_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CEA0[8] = { &F_data_bg_ps_ps32_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CEC0[8] = {
+    &F_data_bg_ps_ps33_map, &F_data_bg_ps_ps33_cld, &F_data_bg_ps_ps33_cam, &F_data_bg_ps_ps33_kg2,
+    &F_data_bg_ps_ps33TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CEE0[8] = { &F_data_bg_ps_ps34_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CF00[8] = { &F_data_bg_ps_ps35_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CF20[8] = { &F_data_bg_ps_ps36_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CF40[8] = {
+    &F_data_bg_ps_ps37_map, &F_data_bg_ps_ps37_cld, &F_data_bg_ps_ps37_cam, &F_data_bg_ps_ps37_kg2,
+    &F_data_bg_ps_ps37TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CF60[8] = { &F_data_bg_ps_ps38_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036CF80[8] = {
+    &F_data_bg_ps_ps39_map, &F_data_bg_ps_ps39_cld, &F_data_bg_ps_ps39_cam, 0, 0, 0, 0, 0,
+};
+
+FileEntry *D_0036CFA0[8] = {
+    &F_data_bg_ps_ps40_map, &F_data_bg_ps_ps40_cld, &F_data_bg_ps_ps40_cam, &F_data_bg_ps_ps40_kg2,
+    &F_data_bg_ps_ps40TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036CFC0[8] = { &F_data_bg_ps_ps41_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036CFE0[8] = { &F_data_bg_ps_ps42_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D000[8] = {
+    &F_data_bg_ps_ps43_map, &F_data_bg_ps_ps43_cld, &F_data_bg_ps_ps43_cam, &F_data_bg_ps_ps43_kg2,
+    &F_data_bg_ps_ps43TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D020[8] = { &F_data_bg_ps_ps44_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D040[8] = {
+    &F_data_bg_ps_ps45_map, &F_data_bg_ps_ps45_cld, &F_data_bg_ps_ps45_cam, &F_data_bg_ps_ps45_kg2,
+    &F_data_bg_ps_ps45TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D060[8] = { &F_data_bg_ps_ps46_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D080[8] = {
+    &F_data_bg_ps_ps47_map, &F_data_bg_ps_ps47_cld, &F_data_bg_ps_ps47_cam, &F_data_bg_ps_ps47_kg2,
+    &F_data_bg_ps_ps47TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D0A0[8] = { &F_data_bg_ps_ps48_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D0C0[8] = {
+    &F_data_bg_ps_ps49_map, &F_data_bg_ps_ps49_cld, &F_data_bg_ps_ps49_cam, &F_data_bg_ps_ps49_kg2,
+    &F_data_bg_ps_ps49TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D0E0[8] = { &F_data_bg_ps_ps50_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D100[8] = {
+    &F_data_bg_ps_ps51_map, &F_data_bg_ps_ps51_cld, &F_data_bg_ps_ps51_cam, &F_data_bg_ps_ps51_kg2,
+    &F_data_bg_ps_ps51TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D120[8] = { &F_data_bg_ps_ps52_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D140[8] = {
+    &F_data_bg_ps_ps53_map, &F_data_bg_ps_ps53_cld, &F_data_bg_ps_ps53_cam, &F_data_bg_ps_ps53_kg2,
+    &F_data_bg_ps_ps53TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D160[8] = { &F_data_bg_ps_ps54_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D180[8] = {
+    &F_data_bg_ps_ps55_map, &F_data_bg_ps_ps55_cld, &F_data_bg_ps_ps55_cam, 0, &F_data_bg_ps_ps55TR_tex, 0, 0, 0,
+};
+
+FileEntry *D_0036D1A0[8] = {
+    &F_data_bg_ps_ps56_map, &F_data_bg_ps_ps56_cld, &F_data_bg_ps_ps56_cam, &F_data_bg_ps_ps56_kg2,
+    &F_data_bg_ps_ps56TR_tex, 0, 0, 0,
+};
+
+FileEntry *D_0036D1C0[8] = {
+    &F_data_bg_ps_ps57_map, &F_data_bg_ps_ps57_cld, &F_data_bg_ps_ps57_cam, &F_data_bg_ps_ps57_kg2,
+    &F_data_bg_ps_ps57TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D1E0[8] = { &F_data_bg_ps_ps58_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D200[8] = {
+    &F_data_bg_ps_ps59_map, &F_data_bg_ps_ps59_cld, &F_data_bg_ps_ps59_cam, &F_data_bg_ps_ps59_kg2,
+    &F_data_bg_ps_ps59TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D220[8] = { &F_data_bg_ps_ps60_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D240[8] = {
+    &F_data_bg_ps_ps61_map, &F_data_bg_ps_ps61_cld, &F_data_bg_ps_ps61_cam, &F_data_bg_ps_ps61_kg2,
+    &F_data_bg_ps_ps61TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D260[8] = { &F_data_bg_ps_ps62_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D280[8] = {
+    &F_data_bg_ps_ps63_map, &F_data_bg_ps_ps63_cld, &F_data_bg_ps_ps63_cam, &F_data_bg_ps_ps63_kg2,
+    &F_data_bg_ps_ps63TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D2A0[8] = { &F_data_bg_ps_ps64_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D2C0[8] = { &F_data_bg_ps_ps65_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D2E0[8] = {
+    &F_data_bg_ps_ps66_map, &F_data_bg_ps_ps66_cld, &F_data_bg_ps_ps66_cam, &F_data_bg_ps_ps66_kg2,
+    &F_data_bg_ps_ps66TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D300[8] = { &F_data_bg_ps_ps67_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D320[8] = { &F_data_bg_ps_ps68_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D340[8] = { &F_data_bg_ps_ps69_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D360[8] = {
+    &F_data_bg_ps_ps70_map, &F_data_bg_ps_ps70_cld, &F_data_bg_ps_ps70_cam, &F_data_bg_ps_ps70_kg2,
+    &F_data_bg_ps_ps70TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D380[8] = { &F_data_bg_ps_ps71_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D3A0[8] = {
+    &F_data_bg_ps_ps72_map, &F_data_bg_ps_ps72_cld, &F_data_bg_ps_ps72_cam, &F_data_bg_ps_ps72_kg2,
+    &F_data_bg_ps_ps72TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D3C0[8] = { &F_data_bg_ps_ps73_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D3E0[8] = { &F_data_bg_ps_ps74_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D400[8] = { &F_data_bg_ps_ps75_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D540[8] = {
+    &F_data_bg_ps_ps85_map, &F_data_bg_ps_ps85_cld, &F_data_bg_ps_ps85_cam, &F_data_bg_ps_ps85_kg2,
+    &F_data_bg_ps_ps85TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D560[8] = { &F_data_bg_ps_ps86_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D580[8] = { &F_data_bg_ps_ps87_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D5A0[8] = { &F_data_bg_ps_ps88_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D5C0[8] = {
+    &F_data_bg_ps_ps89_map, &F_data_bg_ps_ps89_cld, &F_data_bg_ps_ps89_cam, &F_data_bg_ps_ps89_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036D5E0[8] = { &F_data_bg_ps_ps90_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D600[8] = { &F_data_bg_ps_ps91_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D620[8] = { &F_data_bg_ps_ps92_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D640[8] = {
+    &F_data_bg_ps_ps93_map, &F_data_bg_ps_ps93_cld, &F_data_bg_ps_ps93_cam, &F_data_bg_ps_ps93_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036D660[8] = { &F_data_bg_ps_ps94_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D680[8] = { &F_data_bg_ps_ps95_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D6A0[8] = { &F_data_bg_ps_ps96_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D6C0[8] = {
+    &F_data_bg_ps_ps97_map, &F_data_bg_ps_ps97_cld, &F_data_bg_ps_ps97_cam, &F_data_bg_ps_ps97_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036D6E0[8] = { &F_data_bg_ps_ps98_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D700[8] = { &F_data_bg_ps_ps99_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D720[8] = { &F_data_bg_ps_ps100_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D740[8] = {
+    &F_data_bg_ps_ps101_map, &F_data_bg_ps_ps101_cld, &F_data_bg_ps_ps101_cam, &F_data_bg_ps_ps101_kg2,
+    &F_data_bg_ps_ps101TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D760[8] = { &F_data_bg_ps_ps102_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D780[8] = { &F_data_bg_ps_ps103_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D7C0[8] = {
+    &F_data_bg_ps_ps105_map, &F_data_bg_ps_ps105_cld, &F_data_bg_ps_ps105_cam, &F_data_bg_ps_ps105_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036D7E0[8] = { &F_data_bg_ps_ps106_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D800[8] = { &F_data_bg_ps_ps107_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D820[8] = { &F_data_bg_ps_ps108_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D840[8] = {
+    &F_data_bg_ps_ps109_map, &F_data_bg_ps_ps109_cld, &F_data_bg_ps_ps109_cam, &F_data_bg_ps_ps109_kg2,
+    &F_data_bg_ps_ps109TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D860[8] = { &F_data_bg_ps_ps110_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D880[8] = { &F_data_bg_ps_ps111_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D8A0[8] = { &F_data_bg_ps_ps112_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D8C0[8] = {
+    &F_data_bg_ps_ps113_map, &F_data_bg_ps_ps113_cld, &F_data_bg_ps_ps113_cam, &F_data_bg_ps_ps113_kg2,
+    &F_data_bg_ps_ps113TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036D8E0[8] = { &F_data_bg_ps_ps114_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D900[8] = { &F_data_bg_ps_ps115_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036D920[8] = { &F_data_bg_ps_ps116_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036D9C0[8] = {
+    &F_data_bg_ps_ps121_map, &F_data_bg_ps_ps121_cld, &F_data_bg_ps_ps121_cam, &F_data_bg_ps_ps121_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036D9E0[8] = { &F_data_bg_ps_ps122_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DA00[8] = { &F_data_bg_ps_ps123_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DA20[8] = { &F_data_bg_ps_ps124_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036DA40[8] = {
+    &F_data_bg_ps_ps125_map, &F_data_bg_ps_ps125_cld, &F_data_bg_ps_ps125_cam, &F_data_bg_ps_ps125_kg2,
+    &F_data_bg_ps_ps125TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036DA60[8] = { &F_data_bg_ps_ps126_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DA80[8] = { &F_data_bg_ps_ps127_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DAA0[8] = { &F_data_bg_ps_ps128_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036DBC0[8] = {
+    &F_data_bg_ps_ps137_map, &F_data_bg_ps_ps137_cld, &F_data_bg_ps_ps137_cam, &F_data_bg_ps_ps137_kg2,
+    &F_data_bg_ps_ps137TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036DBE0[8] = { &F_data_bg_ps_ps138_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DC00[8] = { &F_data_bg_ps_ps139_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DC20[8] = { &F_data_bg_ps_ps140_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036DC40[8] = {
+    &F_data_bg_ps_ps141_map, &F_data_bg_ps_ps141_cld, &F_data_bg_ps_ps141_cam, &F_data_bg_ps_ps141_kg2,
+    &F_data_bg_ps_ps141TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036DC60[8] = { &F_data_bg_ps_ps142_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DC80[8] = { &F_data_bg_ps_ps143_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DCA0[8] = { &F_data_bg_ps_ps144_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036DCC0[8] = {
+    &F_data_bg_ps_ps145_map, &F_data_bg_ps_ps145_cld, &F_data_bg_ps_ps145_cam, &F_data_bg_ps_ps145_kg2,
+    &F_data_bg_ps_ps145TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036DCE0[8] = { &F_data_bg_ps_ps146_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DD00[8] = { &F_data_bg_ps_ps147_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DD20[8] = { &F_data_bg_ps_ps148_map, 0, 0, 0, &F_data_bg_ps_ps148TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036DD40[8] = {
+    &F_data_bg_ps_ps149_map, &F_data_bg_ps_ps149_cld, &F_data_bg_ps_ps149_cam, &F_data_bg_ps_ps149_kg2,
+    &F_data_bg_ps_ps149TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036DD60[8] = { &F_data_bg_ps_ps150_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DD80[2] = { &F_data_bg_ps_ps151_map, 0 };
+FileEntry *D_0036DDA0[8] = { &F_data_bg_ps_ps152_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036DDC0[8] = {
+    &F_data_bg_ps_ps153_map, &F_data_bg_ps_ps153_cld, &F_data_bg_ps_ps153_cam, &F_data_bg_ps_ps153_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036DDE0[8] = { &F_data_bg_ps_ps154_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DE00[8] = { &F_data_bg_ps_ps155_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DE20[8] = { &F_data_bg_ps_ps156_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036DE40[8] = {
+    &F_data_bg_ps_ps157_map, &F_data_bg_ps_ps157_cld, &F_data_bg_ps_ps157_cam, &F_data_bg_ps_ps157_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036DE60[8] = { &F_data_bg_ps_ps158_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DE80[8] = { &F_data_bg_ps_ps159_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DEA0[8] = { &F_data_bg_ps_ps160_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036DEC0[8] = {
+    &F_data_bg_ps_ps161_map, &F_data_bg_ps_ps161_cld, &F_data_bg_ps_ps161_cam, &F_data_bg_ps_ps161_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036DEE0[8] = { &F_data_bg_ps_ps162_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DF00[8] = { &F_data_bg_ps_ps163_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036DF20[8] = { &F_data_bg_ps_ps164_map, 0, 0, 0, &F_data_bg_ps_ps164TR_tex, 0, 0, 0 };
+
+FileEntry *D_0036DFC0[8] = {
+    &F_data_bg_ps_ps169_map, &F_data_bg_ps_ps169_cld, &F_data_bg_ps_ps169_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_0036DFE0[8] = { &F_data_bg_ps_ps170_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E000[8] = { &F_data_bg_ps_ps171_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E020[8] = { &F_data_bg_ps_ps172_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036E040[8] = {
+    &F_data_bg_ps_ps173_map, &F_data_bg_ps_ps173_cld, &F_data_bg_ps_ps173_cam, &F_data_bg_ps_ps173_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036E060[8] = { &F_data_bg_ps_ps174_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E080[8] = { &F_data_bg_ps_ps175_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E0A0[8] = { &F_data_bg_ps_ps176_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036E0C0[8] = {
+    &F_data_bg_ps_ps177_map, &F_data_bg_ps_ps177_cld, &F_data_bg_ps_ps177_cam, &F_data_bg_ps_ps177_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036E0E0[8] = { &F_data_bg_ps_ps178_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E100[8] = { &F_data_bg_ps_ps179_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E120[8] = { &F_data_bg_ps_ps180_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036E140[8] = {
+    &F_data_bg_ps_ps181_map, &F_data_bg_ps_ps181_cld, &F_data_bg_ps_ps181_cam, &F_data_bg_ps_ps181_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_0036E160[8] = { &F_data_bg_ps_ps182_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E180[8] = { &F_data_bg_ps_ps183_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E1A0[8] = { &F_data_bg_ps_ps184_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036E1C0[8] = {
+    &F_data_bg_ps_ps185_map, &F_data_bg_ps_ps185_cld, &F_data_bg_ps_ps185_cam, &F_data_bg_ps_ps185_kg2,
+    &F_data_bg_ps_ps185TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036E1E0[8] = { &F_data_bg_ps_ps186_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E200[8] = { &F_data_bg_ps_ps187_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E220[8] = { &F_data_bg_ps_ps188_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036E240[8] = {
+    &F_data_bg_ps_ps189_map, &F_data_bg_ps_ps189_cld, &F_data_bg_ps_ps189_cam, &F_data_bg_ps_ps189_kg2,
+    &F_data_bg_ps_ps189TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036E260[8] = { &F_data_bg_ps_ps190_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E280[8] = { &F_data_bg_ps_ps191_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E2A0[8] = { &F_data_bg_ps_ps192_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0036E2C0[8] = {
+    &F_data_bg_ps_ps193_map, &F_data_bg_ps_ps193_cld, &F_data_bg_ps_ps193_cam, &F_data_bg_ps_ps193_kg2,
+    &F_data_bg_ps_ps193TR_tex, 0, 0, 0,
+};
+FileEntry *D_0036E2E0[8] = { &F_data_bg_ps_ps194_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E300[8] = { &F_data_bg_ps_ps195_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036E320[8] = { &F_data_bg_ps_ps196_map, 0, 0, 0, 0, 0, 0, 0 };
 s32 D_0036E6D0 = -1;
+
+char D_0036E820[48] = {
+    0, 0, -128, 63, V2001(0, 51), V2001(0, 51), V2001(-128, -77), 63, V2001(0, -51), V2001(0, -52), V2001(-128, -52),
+    63, V2001(0, 102), V2001(0, 102), V2001(-128, 6), V2001(63, 64), V2001(0, -51), V2001(0, -52), V2001(-128, -52),
+    63, V2001(0, 102), V2001(0, 102), V2001(-128, -90), 63, V2001(0, 102), V2001(0, 102), V2001(-128, -90), 63,
+    V2001(0, -51), V2001(0, -52), V2001(-128, -116), 63, V2001(0, -51), V2001(0, -52), V2001(-128, -52), 63,
+    V2001(0, -51), V2001(0, -52), V2001(-128, -116), 63, V2001(0, -51), V2001(0, -52), V2001(-128, -116), 63,
+    V2001(0, 102), V2001(0, 102), V2001(-128, 102), 63,
+};
 char D_0036E850[2] = { 20, 0 };
 char D_0036E852[] = "";
+char D_0036EB70[2] = { V2001(10, 20), 0 };
 char D_0036EB72[] = "";
+
+char D_0036EBC0[48] = {
+    V2001(84, 10), 0, 0, 0, V2001(11, 6), 0, 0, 0, V2001(10, 8), 0, 0, 0, V2001(17, 12), 0, 0, 0, V2001(79, 13), 0, 0,
+    0, V2001(81, 14), 0, 0, 0, V2001(80, 4), 0, 0, 0, V2001(83, 21), 0, 0, 0, V2001(82, 11), 0, 0, 0, V2001(2, 0), 0,
+    0, 0, V2001(1, 5), 0, 0, 0, V2001(85, 7), 0, 0, 0,
+};
 char D_0036FC50[16] = { 0, 0, -6, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 f32 D_0036FC60 = 2.0f;
 f32 D_0036FC68 = 1.0f;
 char D_0036FC70[16] = { 0, 0, -6, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0036FE34[7] = { &F_data_bg_ca_ca13_cld, &F_data_bg_ca_ca13_cam, 0, 0, 0, 0, 0 };
+FileEntry *D_0036FF18[6] = { &F_data_bg_ca_ca20_cam, 0, 0, &F_data_chr_item_c1b_mdl, 0, 0 };
+
+FileEntry *D_00370014[7] = {
+    KR(&F_data_bg_ca_ca28_cld, &F_data_bg_ca_ca12_cld), KR(&F_data_bg_ca_ca28_cam, &F_data_bg_ca_ca12_cam), 0, 0, 0,
+    0, 0,
+};
+FileEntry *D_00372DE0[8] = { &F_data_bg_ru_ruGB_tex, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00372E00[8] = {
+    &F_data_bg_ru_ru01_map, &F_data_bg_ru_ru01_cld, &F_data_bg_ru_ru01_cam, &F_data_bg_ru_ru01_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372E20[4] = { &F_data_bg_ru_ru02_map, 0, 0, 0 };
+FileEntry *D_00372E40[8] = { &F_data_bg_ru_ru03_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00372E80[8] = {
+    &F_data_bg_ru_ru05_map, &F_data_bg_ru_ru05_cld, &F_data_bg_ru_ru05_cam, &F_data_bg_ru_ru05_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372EA0[8] = { &F_data_bg_ru_ru06_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372EC0[8] = { &F_data_bg_ru_ru07_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372EE0[8] = { &F_data_bg_ru_ru08_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00372F80[8] = {
+    &F_data_bg_ru_ru13_map, &F_data_bg_ru_ru13_cld, &F_data_bg_ru_ru13_cam, &F_data_bg_ru_ru13_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00372FA0[8] = { &F_data_bg_ru_ru14_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372FC0[8] = { &F_data_bg_ru_ru15_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00372FE0[8] = { &F_data_bg_ru_ru16_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373000[8] = {
+    &F_data_bg_ru_ru17_map, &F_data_bg_ru_ru17_cld, &F_data_bg_ru_ru17_cam, &F_data_bg_ru_ru17_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00373020[8] = { &F_data_bg_ru_ru18_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373040[8] = { &F_data_bg_ru_ru19_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373080[8] = {
+    &F_data_bg_ru_ru21_map, &F_data_bg_ru_ru21_cld, &F_data_bg_ru_ru21_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_003730A0[8] = { &F_data_bg_ru_ru22_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003730C0[8] = { &F_data_bg_ru_ru23_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003730E0[8] = { &F_data_bg_ru_ru24_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373100[8] = {
+    &F_data_bg_ru_ru25_map, &F_data_bg_ru_ru25_cld, &F_data_bg_ru_ru25_cam, 0, 0, 0, 0, 0,
+};
+FileEntry *D_00373120[8] = { &F_data_bg_ru_ru26_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373140[8] = { &F_data_bg_ru_ru27_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373160[8] = { &F_data_bg_ru_ru28_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373180[8] = {
+    &F_data_bg_ru_ru29_map, &F_data_bg_ru_ru29_cld, &F_data_bg_ru_ru29_cam, &F_data_bg_ru_ru29_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003731A0[8] = { &F_data_bg_ru_ru30_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003731C0[8] = { &F_data_bg_ru_ru31_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003731E0[8] = { &F_data_bg_ru_ru32_map, 0, 0, 0, &F_data_bg_ru_ru32TR_tex, 0, 0, 0 };
+
+FileEntry *D_00373200[8] = {
+    &F_data_bg_ru_ru33_map, &F_data_bg_ru_ru33_cld, &F_data_bg_ru_ru33_cam, &F_data_bg_ru_ru33_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00373220[8] = { &F_data_bg_ru_ru34_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373240[8] = { &F_data_bg_ru_ru35_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373260[8] = { &F_data_bg_ru_ru36_map, 0, 0, 0, &F_data_bg_ru_ru36TR_tex, 0, 0, 0 };
+
+FileEntry *D_00373280[8] = {
+    &F_data_bg_ru_ru37_map, &F_data_bg_ru_ru37_cld, &F_data_bg_ru_ru37_cam, &F_data_bg_ru_ru37_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003732A0[8] = { &F_data_bg_ru_ru38_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003732C0[8] = { &F_data_bg_ru_ru39_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003732E0[8] = { &F_data_bg_ru_ru40_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373300[8] = {
+    &F_data_bg_ru_ru41_map, &F_data_bg_ru_ru41_cld, &F_data_bg_ru_ru41_cam, &F_data_bg_ru_ru41_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00373320[8] = { &F_data_bg_ru_ru42_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373340[8] = { &F_data_bg_ru_ru43_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373360[8] = { &F_data_bg_ru_ru44_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373380[8] = {
+    &F_data_bg_ru_ru45_map, &F_data_bg_ru_ru45_cld, &F_data_bg_ru_ru45_cam, &F_data_bg_ru_ru45_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003733A0[8] = { &F_data_bg_ru_ru46_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003733C0[8] = { &F_data_bg_ru_ru47_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003733E0[8] = { &F_data_bg_ru_ru48_map, 0, 0, 0, &F_data_bg_ru_ru48TR_tex, 0, 0, 0 };
+
+FileEntry *D_00373400[8] = {
+    &F_data_bg_ru_ru49_map, &F_data_bg_ru_ru49_cld, &F_data_bg_ru_ru49_cam, &F_data_bg_ru_ru49_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00373420[8] = { &F_data_bg_ru_ru50_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373440[8] = { &F_data_bg_ru_ru51_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373460[8] = { &F_data_bg_ru_ru52_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373480[8] = {
+    &F_data_bg_ru_ru53_map, &F_data_bg_ru_ru53_cld, &F_data_bg_ru_ru53_cam, &F_data_bg_ru_ru53_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003734A0[8] = { &F_data_bg_ru_ru54_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003734C0[8] = { &F_data_bg_ru_ru55_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003734E0[8] = { &F_data_bg_ru_ru56_map, 0, 0, 0, &F_data_bg_ru_ru56TR_tex, 0, 0, 0 };
+
+FileEntry *D_00373500[8] = {
+    &F_data_bg_ru_ru57_map, &F_data_bg_ru_ru57_cld, &F_data_bg_ru_ru57_cam, &F_data_bg_ru_ru57_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00373520[8] = { &F_data_bg_ru_ru58_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373540[8] = { &F_data_bg_ru_ru59_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373560[8] = { &F_data_bg_ru_ru60_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373580[8] = {
+    &F_data_bg_ru_ru61_map, &F_data_bg_ru_ru61_cld, &F_data_bg_ru_ru61_cam, &F_data_bg_ru_ru61_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003735A0[8] = { &F_data_bg_ru_ru62_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003735C0[8] = { &F_data_bg_ru_ru63_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003735E0[8] = { &F_data_bg_ru_ru64_map, 0, 0, 0, &F_data_bg_ru_ru64TR_tex, 0, 0, 0 };
+FileEntry *D_00373600[8] = { &F_data_bg_ru_ru65_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373640[8] = { &F_data_bg_ru_ru67_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373680[8] = {
+    &F_data_bg_ru_ru69_map, &F_data_bg_ru_ru69_cld, &F_data_bg_ru_ru69_cam, &F_data_bg_ru_ru69_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_003736A0[8] = { &F_data_bg_ru_ru70_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003736C0[8] = { &F_data_bg_ru_ru71_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003736E0[8] = { &F_data_bg_ru_ru72_map, 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_00373700[8] = {
+    &F_data_bg_ru_ru73_map, &F_data_bg_ru_ru73_cld, &F_data_bg_ru_ru73_cam, &F_data_bg_ru_ru73_kg2, 0, 0, 0, 0,
+};
+FileEntry *D_00373720[8] = { &F_data_bg_ru_ru74_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373740[8] = { &F_data_bg_ru_ru75_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00373760[8] = { &F_data_bg_ru_ru76_map, 0, 0, 0, &F_data_bg_ru_ru76TR_tex, 0, 0, 0 };
+
+#ifndef VERSION_2001
+FileEntry *D_00373980[8] = {
+    &F_data_bg_th_th01_map, &F_data_bg_th_th01_cld, &F_data_bg_th_th01_cam, &F_data_bg_th_th01_kg2,
+    &F_data_bg_th_th01TR_tex, 0, 0, 0,
+};
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_003739A0[8] = { &F_data_bg_th_th02_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_003739C0[8] = { &F_data_bg_th_th03_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_003739E0[8] = { &F_data_bg_th_th04_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373A00[8] = {
+    &F_data_bg_th_th05_map, &F_data_bg_th_th05_cld, &F_data_bg_th_th05_cam, &F_data_bg_th_th05_kg2,
+    &F_data_bg_th_th05TR_tex, 0, 0, 0,
+};
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373A20[8] = { &F_data_bg_th_th06_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373A40[8] = { &F_data_bg_th_th07_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373A60[8] = { &F_data_bg_th_th08_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373A80[8] = {
+    &F_data_bg_th_th09_map, &F_data_bg_th_th09_cld, &F_data_bg_th_th09_cam, 0, 0, 0, 0, 0,
+};
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373AA0[8] = { &F_data_bg_th_th10_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373AC0[8] = { &F_data_bg_th_th11_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373AE0[8] = { &F_data_bg_th_th12_map, 0, 0, 0, &F_data_bg_th_th12TR_tex, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373B00[8] = { &F_data_bg_th_th13_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373B20[8] = { &F_data_bg_th_th14_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373B40[8] = { &F_data_bg_th_th15_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00373B60[8] = { &F_data_bg_th_th16_map, 0, 0, 0, &F_data_bg_th_th16TR_tex, 0, 0, 0 };
+#endif
+
 s32 D_00373F88 = 0;
 char D_00374040[24] = { 0, 0, -6, -61, 0, 0, 72, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 84, -79, 3, 0 };
 
@@ -279,6 +5139,33 @@ char D_00374490[64] = {
 s32 D_00374720 = -1;
 s8 D_00375500[] = "opendamnhelltowndarkmamadownlovelockmistlucklosedoseoverdusttimehelpkillnull";
 s8 D_00375550[] = "acdehiklmnoprstuvwx";
+
+#ifndef VERSION_2001
+FileEntry *D_003755A0[8] = { &F_data_bg_ob_obGB_tex, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_003755C0[8] = {
+    &F_data_bg_ob_ob01_map, &F_data_bg_ob_ob01_cld, &F_data_bg_ob_ob01_cam, 0, &F_data_bg_ob_ob01TR_tex, 0, 0, 0,
+};
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_003755E0[8] = { &F_data_bg_ob_ob02_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00375600[8] = { &F_data_bg_ob_ob03_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00375620[8] = { &F_data_bg_ob_ob04_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
+#ifndef VERSION_2001
+FileEntry *D_00375640[8] = { &F_data_bg_ob_ob05_map, 0, 0, 0, 0, 0, 0, 0 };
+#endif
+
 char *D_00375DC0 = (void *)D_011F21C0;
 int D_00375DC8 = (s32)D_011F21A0;
 u8 D_00375DD0[16] = { 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0 };
@@ -303,20 +5190,12 @@ typedef struct { void (*f[7])(void *); } FuncTbl;
 FuncTbl D_00376F00 = { { (void *)enDummyCtrl, (void *)enARMCtrlAutomatic, (void *)enARMCtrlSleep, (void *)enARMCtrlGoPlayable, (void *)enARMCtrlEvent, (void *)enARMCtrlHand, (void *)enWaitRegenerate } };
 s8 D_003777A8[] = "O9:;";
 
-u8 D_0037E970[128] = {
-    251, 255, 239, 254, 97, 0, 2, 254, 176, 3, 191, 7, 235, 30, 25, 255, 201, 0, 29, 255, 201, 0, 255, 255, 212, 254,
-    114, 9, 120, 3, 172, 0, 46, 1, 126, 0, 203, 255, 57, 5, 69, 253, 248, 249, 240, 254, 96, 255, 181, 0, 8, 254, 50,
-    255, 192, 255, 200, 252, 196, 242, 183, 0, 115, 0, 20, 1, 7, 254, 211, 0, 42, 254, 128, 255, 247, 252, 214, 254,
-    174, 255, 209, 0, 200, 254, 111, 1, 104, 5, 5, 1, 164, 27, 203, 0, 50, 0, 241, 254, 39, 255, 172, 1, 89, 255, 38,
-    244, 152, 3, 233, 254, 241, 255, 251, 254, 230, 255, 93, 3, 244, 250, 132, 243, 27, 2, 193, 0, 248, 255,
-};
-
-u8 D_00384470[128] = {
-    170, 255, 92, 0, 8, 254, 92, 2, 14, 1, 198, 222, 151, 29, 151, 255, 144, 0, 109, 255, 83, 254, 43, 0, 104, 8, 254,
-    204, 201, 2, 32, 0, 209, 0, 246, 254, 21, 255, 220, 253, 108, 15, 132, 209, 54, 255, 208, 255, 154, 0, 141, 255,
-    110, 255, 221, 251, 16, 19, 100, 245, 230, 255, 35, 0, 121, 0, 203, 0, 117, 254, 8, 250, 157, 21, 239, 27, 51,
-    255, 238, 255, 174, 0, 106, 0, 1, 255, 115, 249, 194, 17, 74, 46, 221, 255, 16, 0, 144, 0, 219, 254, 87, 1, 168,
-    247, 3, 1, 242, 41, 87, 255, 250, 255, 157, 0, 232, 253, 21, 3, 62, 249, 8, 239, 2, 42, 253, 255, 249, 255,
+void *D_0037E360[20] = {
+    0, (void *)EvProgTrialStartSet, (void *)EvProgGetHospitalMap, (void *)EvProgGetNeedle,
+    (void *)EvProgGuruguruNumber, (void *)EvProgLouiseTakecare, (void *)EvProgBoxWithKey, (void *)EvProgEmptyBox,
+    (void *)EvProgOnlyNeedle, (void *)EvProgOnlyHair, (void *)EvProgInShowerDrain, (void *)EvProgFishKey,
+    (void *)EvProgDoctorMemo1st, (void *)EvProgDoctorMemo2nd, (void *)EvProgUseElevatorKey,
+    (void *)EvProgElevatorButton, (void *)EvProgTrialEnd, 0, 0, 0,
 };
 
 s32 D_00389F70[2][32] = {
@@ -324,6 +5203,7 @@ s32 D_00389F70[2][32] = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 f32 D_003996E4 = 0.0f;
+f32 D_003996E8 = 0.0f;
 s32 D_00399798 = 0;
 s32 D_003997A0 = 0;
 s32 D_003997A8 = 0;
@@ -409,6 +5289,8 @@ f32 D_0039A598 = 255.0f;
 f32 D_0039A758 = 1.0f;
 f32 D_0039A760 = 1.0f;
 f32 D_0039A768 = 1.0f;
+void *D_0039A8B0[4] = { (void *)D_0039A7B0, (void *)D_0039A7F0, 0, 0 };
+void *D_0039A8C0[4] = { (void *)D_0039A830, (void *)D_0039A870, 0, 0 };
 f32 *D_0039A950 = (void *)D_0039A910;
 
 typedef struct { void *pVertex; u32 x04; void **pStqTable; u32 Count; u32 x10; } VertexEntry;
@@ -416,8 +5298,12 @@ VertexEntry D_0039A960[2] = {
     { (void *)D_0039A770, 0, (void *)D_0039A8B0, 4, 4 }, { (void *)D_0039A770, 0, (void *)D_0039A8C0, 4, 4 },
 };
 
-typedef struct { float v[4]; } Vec4;
-Vec4 D_0039B060 = { { 0.0f, 2000.0f, 0.0f, 0.0f } };
+typedef struct { float v[4]; } __attribute__((aligned(16))) Vec4;
+Vec4 D_0039A9D0 = { { 0.0f, 0.0f, 0.0f, 1.0f } };
+Vec4 D_0039A9E0 = { { 0.0f, 0.0f, 0.0f, 1.0f } };
+
+typedef struct { float v[4]; } Vec4_0039B060;
+Vec4_0039B060 D_0039B060 = { { 0.0f, 2000.0f, 0.0f, 0.0f } };
 f32 D_0039B070 = 700.0f;
 f32 D_0039B078 = 500.0f;
 f32 D_0039B080 = 2000.0f;
@@ -438,6 +5324,7 @@ f32 D_0039B0F0 = 1000.0f;
 f32 D_0039B0F8 = 600.0f;
 f32 D_0039B100 = 800.0f;
 f32 D_0039B108 = 500.0f;
+Vec4 D_0039B110 = { { 0.0f, 100.0f, 0.0f, 0.0f } };
 f32 D_0039B120[4] = { 0.0f, -1500.0f, 0.0f, 1.0f };
 f32 D_0039B130[4] = { 0.0f, -1500.0f, 0.0f, 1.0f };
 f32 D_0039B140 = 3500.0f;
@@ -455,6 +5342,271 @@ f32 D_0039BFE0 = 10.0f;
 f32 D_0039BFE8 = 40.0f;
 f32 D_0039BFF0 = 612.0f;
 f32 D_0039BFF8 = 1200.0f;
+FileEntry *D_0039E600[8] = { V2001(&F_data_bg2_ma_maGB_tex, &F_data_bg_ma_maGB_tex), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039E620[8] = {
+    V2001(&F_data_bg2_ma_ma01_map, &F_data_bg_ma_ma01_map), V2001(&F_data_bg2_ma_ma01_cld, &F_data_bg_ma_ma01_cld),
+    V2001(&F_data_bg2_ma_ma01_cam, 0), V2001(&F_data_bg2_ma_ma01_kg2, &F_data_bg_ma_ma01_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039E640[8] = { V2001(&F_data_bg2_ma_ma02_map, &F_data_bg_ma_ma02_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039E660[8] = { V2001(&F_data_bg2_ma_ma03_map, &F_data_bg_ma_ma03_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039E680[8] = {
+    V2001(&F_data_bg2_ma_ma04_map, &F_data_bg_ma_ma04_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma04TR_tex, &F_data_bg_ma_ma04TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039E6A0[8] = {
+    V2001(&F_data_bg2_ma_ma05_map, &F_data_bg_ma_ma05_map), V2001(&F_data_bg2_ma_ma05_cld, &F_data_bg_ma_ma05_cld), 0,
+    V2001(&F_data_bg2_ma_ma05_kg2, &F_data_bg_ma_ma05_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039E6C0[8] = { V2001(&F_data_bg2_ma_ma06_map, &F_data_bg_ma_ma06_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039E6E0[8] = { V2001(&F_data_bg2_ma_ma07_map, &F_data_bg_ma_ma07_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039E700[8] = {
+    V2001(&F_data_bg2_ma_ma08_map, &F_data_bg_ma_ma08_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma08TR_tex, &F_data_bg_ma_ma08TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039E720[8] = {
+    V2001(&F_data_bg2_ma_ma09_map, &F_data_bg_ma_ma09_map), V2001(&F_data_bg2_ma_ma09_cld, &F_data_bg_ma_ma09_cld),
+    V2001(&F_data_bg2_ma_ma09_cam, 0), V2001(&F_data_bg2_ma_ma09_kg2, &F_data_bg_ma_ma09_kg2),
+    V2001(&F_data_bg2_ma_ma09TR_tex, 0), 0, 0, 0,
+};
+FileEntry *D_0039E740[8] = { V2001(&F_data_bg2_ma_ma10_map, &F_data_bg_ma_ma10_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039E760[8] = { V2001(&F_data_bg2_ma_ma11_map, &F_data_bg_ma_ma11_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039E7A0[8] = {
+    V2001(&F_data_bg2_ma_ma13_map, &F_data_bg_ma_ma13_map), V2001(&F_data_bg2_ma_ma13_cld, &F_data_bg_ma_ma13_cld),
+    V2001(&F_data_bg2_ma_ma13_cam, 0), V2001(&F_data_bg2_ma_ma13_kg2, &F_data_bg_ma_ma13_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039E7C0[8] = { V2001(&F_data_bg2_ma_ma14_map, &F_data_bg_ma_ma14_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039E7E0[8] = { V2001(&F_data_bg2_ma_ma15_map, &F_data_bg_ma_ma15_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039E800[8] = {
+    V2001(&F_data_bg2_ma_ma16_map, &F_data_bg_ma_ma16_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma16TR_tex, &F_data_bg_ma_ma16TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039E820[8] = {
+    V2001(&F_data_bg2_ma_ma17_map, &F_data_bg_ma_ma17_map), V2001(&F_data_bg2_ma_ma17_cld, &F_data_bg_ma_ma17_cld),
+    V2001(&F_data_bg2_ma_ma17_cam, 0), V2001(&F_data_bg2_ma_ma17_kg2, &F_data_bg_ma_ma17_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039E840[8] = { V2001(&F_data_bg2_ma_ma18_map, &F_data_bg_ma_ma18_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039E860[8] = { V2001(&F_data_bg2_ma_ma19_map, &F_data_bg_ma_ma19_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039E880[8] = {
+    V2001(&F_data_bg2_ma_ma20_map, &F_data_bg_ma_ma20_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma20TR_tex, &F_data_bg_ma_ma20TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039E8A0[8] = {
+    V2001(&F_data_bg2_ma_ma21_map, &F_data_bg_ma_ma21_map), V2001(&F_data_bg2_ma_ma21_cld, &F_data_bg_ma_ma21_cld),
+    V2001(&F_data_bg2_ma_ma21_cam, 0), V2001(&F_data_bg2_ma_ma21_kg2, &F_data_bg_ma_ma21_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039E8C0[8] = { V2001(&F_data_bg2_ma_ma22_map, &F_data_bg_ma_ma22_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039E8E0[8] = { V2001(&F_data_bg2_ma_ma23_map, &F_data_bg_ma_ma23_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039E900[8] = {
+    V2001(&F_data_bg2_ma_ma24_map, &F_data_bg_ma_ma24_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma24TR_tex, &F_data_bg_ma_ma24TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039E920[8] = {
+    V2001(&F_data_bg2_ma_ma25_map, &F_data_bg_ma_ma25_map), V2001(&F_data_bg2_ma_ma25_cld, &F_data_bg_ma_ma25_cld),
+    V2001(&F_data_bg2_ma_ma25_cam, 0), V2001(&F_data_bg2_ma_ma25_kg2, &F_data_bg_ma_ma25_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039E940[8] = { V2001(&F_data_bg2_ma_ma26_map, &F_data_bg_ma_ma26_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039E960[8] = { V2001(&F_data_bg2_ma_ma27_map, &F_data_bg_ma_ma27_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039E980[8] = {
+    V2001(&F_data_bg2_ma_ma28_map, &F_data_bg_ma_ma28_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma28TR_tex, &F_data_bg_ma_ma28TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039E9A0[8] = {
+    V2001(&F_data_bg2_ma_ma29_map, &F_data_bg_ma_ma29_map), V2001(&F_data_bg2_ma_ma29_cld, &F_data_bg_ma_ma29_cld),
+    V2001(&F_data_bg2_ma_ma29_cam, 0), V2001(&F_data_bg2_ma_ma29_kg2, &F_data_bg_ma_ma29_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039E9C0[8] = { V2001(&F_data_bg2_ma_ma30_map, &F_data_bg_ma_ma30_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039E9E0[8] = { V2001(&F_data_bg2_ma_ma31_map, &F_data_bg_ma_ma31_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EA00[8] = {
+    V2001(&F_data_bg2_ma_ma32_map, &F_data_bg_ma_ma32_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma32TR_tex, &F_data_bg_ma_ma32TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EA20[8] = {
+    V2001(&F_data_bg2_ma_ma33_map, &F_data_bg_ma_ma33_map), V2001(&F_data_bg2_ma_ma33_cld, &F_data_bg_ma_ma33_cld),
+    V2001(&F_data_bg2_ma_ma33_cam, 0), V2001(&F_data_bg2_ma_ma33_kg2, &F_data_bg_ma_ma33_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EA40[8] = { V2001(&F_data_bg2_ma_ma34_map, &F_data_bg_ma_ma34_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EA60[8] = { V2001(&F_data_bg2_ma_ma35_map, &F_data_bg_ma_ma35_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EA80[8] = {
+    V2001(&F_data_bg2_ma_ma36_map, &F_data_bg_ma_ma36_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma36TR_tex, &F_data_bg_ma_ma36TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EAA0[8] = {
+    V2001(&F_data_bg2_ma_ma37_map, &F_data_bg_ma_ma37_map), V2001(&F_data_bg2_ma_ma37_cld, &F_data_bg_ma_ma37_cld),
+    V2001(&F_data_bg2_ma_ma37_cam, 0), V2001(&F_data_bg2_ma_ma37_kg2, &F_data_bg_ma_ma37_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EAC0[8] = { V2001(&F_data_bg2_ma_ma38_map, &F_data_bg_ma_ma38_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EAE0[8] = { V2001(&F_data_bg2_ma_ma39_map, &F_data_bg_ma_ma39_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EB00[8] = {
+    V2001(&F_data_bg2_ma_ma40_map, &F_data_bg_ma_ma40_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma40TR_tex, &F_data_bg_ma_ma40TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EB20[8] = {
+    V2001(&F_data_bg2_ma_ma41_map, &F_data_bg_ma_ma41_map), V2001(&F_data_bg2_ma_ma41_cld, &F_data_bg_ma_ma41_cld),
+    V2001(&F_data_bg2_ma_ma41_cam, 0), V2001(&F_data_bg2_ma_ma41_kg2, &F_data_bg_ma_ma41_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EB40[8] = { V2001(&F_data_bg2_ma_ma42_map, &F_data_bg_ma_ma42_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EB60[8] = { V2001(&F_data_bg2_ma_ma43_map, &F_data_bg_ma_ma43_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EB80[8] = {
+    V2001(&F_data_bg2_ma_ma44_map, &F_data_bg_ma_ma44_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma44TR_tex, &F_data_bg_ma_ma44TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EBA0[8] = {
+    V2001(&F_data_bg2_ma_ma45_map, &F_data_bg_ma_ma45_map), V2001(&F_data_bg2_ma_ma45_cld, &F_data_bg_ma_ma45_cld),
+    V2001(&F_data_bg2_ma_ma45_cam, 0), V2001(&F_data_bg2_ma_ma45_kg2, &F_data_bg_ma_ma45_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EBC0[8] = { V2001(&F_data_bg2_ma_ma46_map, &F_data_bg_ma_ma46_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EBE0[8] = { V2001(&F_data_bg2_ma_ma47_map, &F_data_bg_ma_ma47_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EC00[8] = {
+    V2001(&F_data_bg2_ma_ma48_map, &F_data_bg_ma_ma48_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma48TR_tex, &F_data_bg_ma_ma48TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EC20[8] = {
+    V2001(&F_data_bg2_ma_ma49_map, &F_data_bg_ma_ma49_map), V2001(&F_data_bg2_ma_ma49_cld, &F_data_bg_ma_ma49_cld),
+    V2001(&F_data_bg2_ma_ma49_cam, 0), V2001(&F_data_bg2_ma_ma49_kg2, &F_data_bg_ma_ma49_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EC40[8] = { V2001(&F_data_bg2_ma_ma50_map, &F_data_bg_ma_ma50_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EC60[8] = { V2001(&F_data_bg2_ma_ma51_map, &F_data_bg_ma_ma51_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EC80[8] = {
+    V2001(&F_data_bg2_ma_ma52_map, &F_data_bg_ma_ma52_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma52TR_tex, &F_data_bg_ma_ma52TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039ECA0[8] = {
+    V2001(&F_data_bg2_ma_ma53_map, &F_data_bg_ma_ma53_map), V2001(&F_data_bg2_ma_ma53_cld, &F_data_bg_ma_ma53_cld),
+    V2001(&F_data_bg2_ma_ma53_cam, 0), V2001(&F_data_bg2_ma_ma53_kg2, &F_data_bg_ma_ma53_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039ECC0[8] = { V2001(&F_data_bg2_ma_ma54_map, &F_data_bg_ma_ma54_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039ECE0[8] = { V2001(&F_data_bg2_ma_ma55_map, &F_data_bg_ma_ma55_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039ED00[8] = {
+    V2001(&F_data_bg2_ma_ma56_map, &F_data_bg_ma_ma56_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma56TR_tex, &F_data_bg_ma_ma56TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039ED20[8] = {
+    V2001(&F_data_bg2_ma_ma57_map, &F_data_bg_ma_ma57_map), V2001(&F_data_bg2_ma_ma57_cld, &F_data_bg_ma_ma57_cld),
+    V2001(&F_data_bg2_ma_ma57_cam, 0), V2001(&F_data_bg2_ma_ma57_kg2, &F_data_bg_ma_ma57_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039ED40[8] = { V2001(&F_data_bg2_ma_ma58_map, &F_data_bg_ma_ma58_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039ED60[8] = { V2001(&F_data_bg2_ma_ma59_map, &F_data_bg_ma_ma59_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039ED80[8] = {
+    V2001(&F_data_bg2_ma_ma60_map, &F_data_bg_ma_ma60_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma60TR_tex, &F_data_bg_ma_ma60TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EDA0[8] = {
+    V2001(&F_data_bg2_ma_ma61_map, &F_data_bg_ma_ma61_map), V2001(&F_data_bg2_ma_ma61_cld, &F_data_bg_ma_ma61_cld),
+    V2001(&F_data_bg2_ma_ma61_cam, 0), V2001(&F_data_bg2_ma_ma61_kg2, &F_data_bg_ma_ma61_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EDC0[8] = { V2001(&F_data_bg2_ma_ma62_map, &F_data_bg_ma_ma62_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EDE0[8] = { V2001(&F_data_bg2_ma_ma63_map, &F_data_bg_ma_ma63_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EE00[8] = {
+    V2001(&F_data_bg2_ma_ma64_map, &F_data_bg_ma_ma64_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma64TR_tex, &F_data_bg_ma_ma64TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EE20[8] = {
+    V2001(&F_data_bg2_ma_ma65_map, &F_data_bg_ma_ma65_map), V2001(&F_data_bg2_ma_ma65_cld, &F_data_bg_ma_ma65_cld),
+    V2001(&F_data_bg2_ma_ma65_cam, 0), V2001(&F_data_bg2_ma_ma65_kg2, &F_data_bg_ma_ma65_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EE40[8] = { V2001(&F_data_bg2_ma_ma66_map, &F_data_bg_ma_ma66_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EE60[8] = { V2001(&F_data_bg2_ma_ma67_map, &F_data_bg_ma_ma67_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EE80[8] = {
+    V2001(&F_data_bg2_ma_ma68_map, &F_data_bg_ma_ma68_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma68TR_tex, &F_data_bg_ma_ma68TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EEA0[8] = {
+    V2001(&F_data_bg2_ma_ma69_map, &F_data_bg_ma_ma69_map), V2001(&F_data_bg2_ma_ma69_cld, &F_data_bg_ma_ma69_cld),
+    V2001(&F_data_bg2_ma_ma69_cam, 0), V2001(&F_data_bg2_ma_ma69_kg2, &F_data_bg_ma_ma69_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EEC0[8] = { V2001(&F_data_bg2_ma_ma70_map, &F_data_bg_ma_ma70_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EEE0[8] = { V2001(&F_data_bg2_ma_ma71_map, &F_data_bg_ma_ma71_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EF00[8] = {
+    V2001(&F_data_bg2_ma_ma72_map, &F_data_bg_ma_ma72_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma72TR_tex, &F_data_bg_ma_ma72TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EF20[8] = {
+    V2001(&F_data_bg2_ma_ma73_map, &F_data_bg_ma_ma73_map), V2001(&F_data_bg2_ma_ma73_cld, &F_data_bg_ma_ma73_cld),
+    V2001(&F_data_bg2_ma_ma73_cam, 0), V2001(&F_data_bg2_ma_ma73_kg2, &F_data_bg_ma_ma73_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EF40[8] = { V2001(&F_data_bg2_ma_ma74_map, &F_data_bg_ma_ma74_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EF60[8] = { V2001(&F_data_bg2_ma_ma75_map, &F_data_bg_ma_ma75_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039EF80[8] = {
+    V2001(&F_data_bg2_ma_ma76_map, &F_data_bg_ma_ma76_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma76TR_tex, &F_data_bg_ma_ma76TR_tex), 0, 0, 0,
+};
+
+FileEntry *D_0039EFA0[8] = {
+    V2001(&F_data_bg2_ma_ma77_map, &F_data_bg_ma_ma77_map), V2001(&F_data_bg2_ma_ma77_cld, &F_data_bg_ma_ma77_cld),
+    V2001(&F_data_bg2_ma_ma77_cam, 0), V2001(&F_data_bg2_ma_ma77_kg2, &F_data_bg_ma_ma77_kg2), 0, 0, 0, 0,
+};
+FileEntry *D_0039EFC0[8] = { V2001(&F_data_bg2_ma_ma78_map, &F_data_bg_ma_ma78_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039EFE0[8] = { V2001(&F_data_bg2_ma_ma79_map, &F_data_bg_ma_ma79_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039F000[8] = {
+    V2001(&F_data_bg2_ma_ma80_map, &F_data_bg_ma_ma80_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma80TR_tex, &F_data_bg_ma_ma80TR_tex), 0, 0, 0,
+};
+
+#ifndef VERSION_2001
+FileEntry *D_0039F020[8] = {
+    &F_data_bg2_ma_ma81_map, &F_data_bg2_ma_ma81_cld, &F_data_bg2_ma_ma81_cam, 0, 0, 0, 0, 0,
+};
+#endif
+
+FileEntry *D_0039F040[8] = { V2001(&F_data_bg2_ma_ma82_map, &F_data_bg_ma_ma82_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039F060[8] = { V2001(&F_data_bg2_ma_ma83_map, &F_data_bg_ma_ma83_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039F080[8] = {
+    V2001(&F_data_bg2_ma_ma84_map, &F_data_bg_ma_ma84_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma84TR_tex, &F_data_bg_ma_ma84TR_tex), 0, 0, 0,
+};
+
+#ifndef VERSION_2001
+FileEntry *D_0039F0A0[8] = {
+    &F_data_bg2_ma_ma85_map, &F_data_bg2_ma_ma85_cld, &F_data_bg2_ma_ma85_cam, 0, 0, 0, 0, 0,
+};
+#endif
+
+FileEntry *D_0039F0C0[8] = { V2001(&F_data_bg2_ma_ma86_map, &F_data_bg_ma_ma86_map), 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_0039F0E0[8] = { V2001(&F_data_bg2_ma_ma87_map, &F_data_bg_ma_ma87_map), 0, 0, 0, 0, 0, 0, 0 };
+
+FileEntry *D_0039F100[8] = {
+    V2001(&F_data_bg2_ma_ma88_map, &F_data_bg_ma_ma88_map), 0, 0, 0,
+    V2001(&F_data_bg2_ma_ma88TR_tex, &F_data_bg_ma_ma88TR_tex), 0, 0, 0,
+};
 
 typedef struct { int f[5]; } T5;
 T5 D_003A2600 = { { 300, 300, 300, 400, 600 } };
@@ -487,6 +5639,24 @@ ShadowParam D_003A26F0[10] = {
 ShadowParam D_003A2740[2] = { { 61, 999, 6000.0f }, { 0, 0, 0.0f } };
 s32 D_003A7E30 = -1;
 s32 D_003A7E80 = 1;
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003A7F10;
+V_003A7F10 D_003A7F10 = { 0.3f, 0.3f, 0.3f, 0.0f };
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003A7F20;
+V_003A7F20 D_003A7F20 = { 1.0f, 1.0f, 1.0f, 0.0f };
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003A7F30;
+V_003A7F30 D_003A7F30 = { 0.0f, 0.0f, 0.0f, 0.0f };
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003A7F40;
+V_003A7F40 D_003A7F40 = { 0.0f, 0.0f, 0.0f, 0.0f };
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003A7F50;
+V_003A7F50 D_003A7F50 = { 1.0f, 0.0f, 0.0f, 0.0f };
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003A7F60;
+V_003A7F60 D_003A7F60 = { 1.0f, 0.0f, 0.0f, 0.0f };
 f32 D_003A7F70 = 8.0f;
 f32 D_003A7F80[3] = { 110.0f, 120.0f, 130.0f };
 f32 D_003A7F8C = 180.0f;
@@ -503,7 +5673,31 @@ s8 D_003AA5A0[] = "\\c\\hDisc tray open";
 s8 D_003AA5C0[] = "\\c\\hNow loading";
 s8 D_003AA5D0[] = "\\c\\hPlease wait";
 s8 D_003AA5E0[] = "\\c\\hChecking disc";
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003AC670;
+V_003AC670 D_003AC670[4] = {
+    { -1.0f, -1.0f, 0.0f, 1.0f }, { -1.0f, 1.0f, 0.0f, 1.0f }, { 1.0f, -1.0f, 0.0f, 1.0f },
+    { 1.0f, 1.0f, 0.0f, 1.0f },
+};
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003AC6B0;
+V_003AC6B0 D_003AC6B0 = { -256.0f, -256.0f, 0.0f, 0.0f };
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003AC6C0;
+V_003AC6C0 D_003AC6C0 = { 0.0f, 0.0f, 0.0f, 0.0f };
 f32 D_003AC6D0 = 30.0f;
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003AC700;
+V_003AC700 D_003AC700[4] = {
+    { 0.046875f, 0.046875f, 1.0f, 0.0f }, { 0.046875f, 0.953125f, 1.0f, 0.0f }, { 0.953125f, 0.046875f, 1.0f, 0.0f },
+    { 0.953125f, 0.953125f, 1.0f, 0.0f },
+};
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003AC740;
+V_003AC740 D_003AC740[4] = {
+    { 0.953125f, 0.046875f, 1.0f, 0.0f }, { 0.953125f, 0.953125f, 1.0f, 0.0f }, { 0.046875f, 0.046875f, 1.0f, 0.0f },
+    { 0.046875f, 0.953125f, 1.0f, 0.0f },
+};
 
 f32 D_003AC780[6][4] = {
     { 100.0f, 0.0f, -1790.0f, 1.0f }, { 100.0f, 150.0f, -1590.0f, 1.0f }, { 100.0f, -150.0f, -1590.0f, 1.0f },
@@ -517,6 +5711,12 @@ s32 D_003AC808 = -1;
 s32 D_003AC810 = -1;
 f32 D_003AC820[4] = { 1.0f, 0.0f, 0.0f, 1.0f };
 f32 D_003AC830[4] = { 0.0f, 0.0f, 1.0f, 1.0f };
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003AC840;
+V_003AC840 D_003AC840 = { 0.0f, 0.0f, 0.0f, 1.0f };
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003AC850;
+V_003AC850 D_003AC850 = { 0.0f, 0.0f, 0.0f, 1.0f };
 f32 D_003AC860 = 1.5f;
 f32 D_003AC870[4] = { -70900.0f, -100.0f, 61700.0f, 0.0f };
 f32 D_003AC880[4] = { 0.0f, 2000.0f, 4000.0f, 1.0f };
@@ -528,10 +5728,31 @@ f32 D_003AC9D0 = 0.0f;
 f32 D_003AC9D8 = 120.0f;
 f32 D_003AC9E0 = 0.1f;
 f32 D_003AC9E8 = 1.0f;
+
+typedef struct { f32 x; f32 y; f32 z; } Key;
+Key D_003AC9F0[4] = {
+    { 0.0f, 0.0f, 0.0f }, { 1.0f, 0.8f, 1.0f }, { 3.5f, 2.8f, -1.0f }, { 0.0f, 0.0f, 0.0f },
+};
+Key D_003ACA20[3] = { { 0.0f, 0.0f, 0.0f }, { 0.3f, 0.8f, 1.0f }, { 0.9f, 2.8f, -1.0f } };
 void *D_003ACA48[2] = { (void *)D_003AC9F0, (void *)D_003ACA20 };
+
+typedef struct { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(16))) V_003ACA50;
+V_003ACA50 D_003ACA50[2] = { { 110.0f, 110.0f, 110.0f, 0.0f }, { 25.0f, 22.0f, 10.0f, 0.0f } };
 f32 D_003ACA70 = 4.0f;
 f32 D_003ACA78 = 1.0f;
 f32 D_003ACA80 = 1.0f;
+
+void *D_003ACD90[12] = {
+    (void *)D_003ACA90, (void *)D_003ACAC0, (void *)D_003ACAF0, (void *)D_003ACB20, (void *)D_003ACB50,
+    (void *)D_003ACB80, (void *)D_003ACBB0, (void *)D_003ACBE0, 0, 0, 0, 0,
+};
+
+void *D_003ACDC0[8] = {
+    (void *)D_003ACC10, (void *)D_003ACC40, (void *)D_003ACC70, (void *)D_003ACCA0, (void *)D_003ACCD0, 0, 0, 0,
+};
+void *D_003ACDE0[4] = { (void *)D_003ACD00, (void *)D_003ACD30, (void *)D_003ACD60, 0 };
+void *D_003ACE80[4] = { (void *)D_003ACDF0, (void *)D_003ACE20, (void *)D_003ACE50, 0 };
+void *D_003ACF20[4] = { (void *)D_003ACE90, (void *)D_003ACEC0, (void *)D_003ACEF0, 0 };
 
 f32 D_003ACF60[3][4] = {
     { -50.0f, -50.0f, 0.0f, 1.0f }, { -50.0f, 50.0f, 0.0f, 1.0f }, { 50.0f, -50.0f, 0.0f, 1.0f },
@@ -585,9 +5806,19 @@ f32 D_003AE238 = 180.0f;
 f32 D_003AE240 = 9000.0f;
 s32 D_003AE248 = 4;
 
-void *D_003AE630[8] = {
-    (void *)D_003AE430, (void *)D_003AE470, (void *)D_003AE4B0, (void *)D_003AE4F0, (void *)D_003AE530,
-    (void *)D_003AE570, (void *)D_003AE5B0, (void *)D_003AE5F0,
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V_003AE250;
+V_003AE250 D_003AE250[4] = {
+    { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -2000.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, -1700.0f, 1.0f },
+    { 0.0f, -2000.0f, -1700.0f, 1.0f },
+};
+
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) V_003AE2B0;
+V_003AE2B0 D_003AE2B0 = { 0.0f, 0.0f, 1.0f, 0.0f };
+
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003AE3F0;
+V_003AE3F0 D_003AE3F0[3] = {
+    { -50.0f, V2001(-100.0f, -50.0f), 0.0f, 1.0f }, { -50.0f, V2001(0.0f, 50.0f), 0.0f, 1.0f },
+    { 50.0f, V2001(-100.0f, -50.0f), 0.0f, 1.0f },
 };
 s32 D_003AE660 = 10;
 s32 D_003AE690 = 1;
@@ -595,6 +5826,136 @@ s32 D_003AE694 = 1;
 char D_003CA138[] = "";
 char *D_003AE698 = (void *)D_003CA138;
 s32 D_003AE98C = (s32)D_003AE6A0;
+void *D_003AE9B0[2] = { (void *)D_003AE9A8, (void *)D_003AE9A8 };
+void *D_003AE9B8[2] = { (void *)D_003AE9B0, (void *)D_003AE9B0 };
+void *D_003AE9C0[2] = { (void *)D_003AE9B8, (void *)D_003AE9B8 };
+void *D_003AE9C8[2] = { (void *)D_003AE9C0, (void *)D_003AE9C0 };
+void *D_003AE9D0[2] = { (void *)D_003AE9C8, (void *)D_003AE9C8 };
+void *D_003AE9D8[2] = { (void *)D_003AE9D0, (void *)D_003AE9D0 };
+void *D_003AE9E0[2] = { (void *)D_003AE9D8, (void *)D_003AE9D8 };
+void *D_003AE9E8[2] = { (void *)D_003AE9E0, (void *)D_003AE9E0 };
+void *D_003AE9F0[2] = { (void *)D_003AE9E8, (void *)D_003AE9E8 };
+void *D_003AE9F8[2] = { (void *)D_003AE9F0, (void *)D_003AE9F0 };
+void *D_003AEA00[2] = { (void *)D_003AE9F8, (void *)D_003AE9F8 };
+void *D_003AEA08[2] = { (void *)D_003AEA00, (void *)D_003AEA00 };
+void *D_003AEA10[2] = { (void *)D_003AEA08, (void *)D_003AEA08 };
+void *D_003AEA18[2] = { (void *)D_003AEA10, (void *)D_003AEA10 };
+void *D_003AEA20[2] = { (void *)D_003AEA18, (void *)D_003AEA18 };
+void *D_003AEA28[2] = { (void *)D_003AEA20, (void *)D_003AEA20 };
+void *D_003AEA30[2] = { (void *)D_003AEA28, (void *)D_003AEA28 };
+void *D_003AEA38[2] = { (void *)D_003AEA30, (void *)D_003AEA30 };
+void *D_003AEA40[2] = { (void *)D_003AEA38, (void *)D_003AEA38 };
+void *D_003AEA48[2] = { (void *)D_003AEA40, (void *)D_003AEA40 };
+void *D_003AEA50[2] = { (void *)D_003AEA48, (void *)D_003AEA48 };
+void *D_003AEA58[2] = { (void *)D_003AEA50, (void *)D_003AEA50 };
+void *D_003AEA60[2] = { (void *)D_003AEA58, (void *)D_003AEA58 };
+void *D_003AEA68[2] = { (void *)D_003AEA60, (void *)D_003AEA60 };
+void *D_003AEA70[2] = { (void *)D_003AEA68, (void *)D_003AEA68 };
+void *D_003AEA78[2] = { (void *)D_003AEA70, (void *)D_003AEA70 };
+void *D_003AEA80[2] = { (void *)D_003AEA78, (void *)D_003AEA78 };
+void *D_003AEA88[2] = { (void *)D_003AEA80, (void *)D_003AEA80 };
+void *D_003AEA90[2] = { (void *)D_003AEA88, (void *)D_003AEA88 };
+void *D_003AEA98[2] = { (void *)D_003AEA90, (void *)D_003AEA90 };
+void *D_003AEAA0[2] = { (void *)D_003AEA98, (void *)D_003AEA98 };
+void *D_003AEAA8[2] = { (void *)D_003AEAA0, (void *)D_003AEAA0 };
+void *D_003AEAB0[2] = { (void *)D_003AEAA8, (void *)D_003AEAA8 };
+void *D_003AEAB8[2] = { (void *)D_003AEAB0, (void *)D_003AEAB0 };
+void *D_003AEAC0[2] = { (void *)D_003AEAB8, (void *)D_003AEAB8 };
+void *D_003AEAC8[2] = { (void *)D_003AEAC0, (void *)D_003AEAC0 };
+void *D_003AEAD0[2] = { (void *)D_003AEAC8, (void *)D_003AEAC8 };
+void *D_003AEAD8[2] = { (void *)D_003AEAD0, (void *)D_003AEAD0 };
+void *D_003AEAE0[2] = { (void *)D_003AEAD8, (void *)D_003AEAD8 };
+void *D_003AEAE8[2] = { (void *)D_003AEAE0, (void *)D_003AEAE0 };
+void *D_003AEAF0[2] = { (void *)D_003AEAE8, (void *)D_003AEAE8 };
+void *D_003AEAF8[2] = { (void *)D_003AEAF0, (void *)D_003AEAF0 };
+void *D_003AEB00[2] = { (void *)D_003AEAF8, (void *)D_003AEAF8 };
+void *D_003AEB08[2] = { (void *)D_003AEB00, (void *)D_003AEB00 };
+void *D_003AEB10[2] = { (void *)D_003AEB08, (void *)D_003AEB08 };
+void *D_003AEB18[2] = { (void *)D_003AEB10, (void *)D_003AEB10 };
+void *D_003AEB20[2] = { (void *)D_003AEB18, (void *)D_003AEB18 };
+void *D_003AEB28[2] = { (void *)D_003AEB20, (void *)D_003AEB20 };
+void *D_003AEB30[2] = { (void *)D_003AEB28, (void *)D_003AEB28 };
+void *D_003AEB38[2] = { (void *)D_003AEB30, (void *)D_003AEB30 };
+void *D_003AEB40[2] = { (void *)D_003AEB38, (void *)D_003AEB38 };
+void *D_003AEB48[2] = { (void *)D_003AEB40, (void *)D_003AEB40 };
+void *D_003AEB50[2] = { (void *)D_003AEB48, (void *)D_003AEB48 };
+void *D_003AEB58[2] = { (void *)D_003AEB50, (void *)D_003AEB50 };
+void *D_003AEB60[2] = { (void *)D_003AEB58, (void *)D_003AEB58 };
+void *D_003AEB68[2] = { (void *)D_003AEB60, (void *)D_003AEB60 };
+void *D_003AEB70[2] = { (void *)D_003AEB68, (void *)D_003AEB68 };
+void *D_003AEB78[2] = { (void *)D_003AEB70, (void *)D_003AEB70 };
+void *D_003AEB80[2] = { (void *)D_003AEB78, (void *)D_003AEB78 };
+void *D_003AEB88[2] = { (void *)D_003AEB80, (void *)D_003AEB80 };
+void *D_003AEB90[2] = { (void *)D_003AEB88, (void *)D_003AEB88 };
+void *D_003AEB98[2] = { (void *)D_003AEB90, (void *)D_003AEB90 };
+void *D_003AEBA0[2] = { (void *)D_003AEB98, (void *)D_003AEB98 };
+void *D_003AEBA8[2] = { (void *)D_003AEBA0, (void *)D_003AEBA0 };
+void *D_003AEBB0[2] = { (void *)D_003AEBA8, (void *)D_003AEBA8 };
+void *D_003AEBB8[2] = { (void *)D_003AEBB0, (void *)D_003AEBB0 };
+void *D_003AEBC0[2] = { (void *)D_003AEBB8, (void *)D_003AEBB8 };
+void *D_003AEBC8[2] = { (void *)D_003AEBC0, (void *)D_003AEBC0 };
+void *D_003AEBD0[2] = { (void *)D_003AEBC8, (void *)D_003AEBC8 };
+void *D_003AEBD8[2] = { (void *)D_003AEBD0, (void *)D_003AEBD0 };
+void *D_003AEBE0[2] = { (void *)D_003AEBD8, (void *)D_003AEBD8 };
+void *D_003AEBE8[2] = { (void *)D_003AEBE0, (void *)D_003AEBE0 };
+void *D_003AEBF0[2] = { (void *)D_003AEBE8, (void *)D_003AEBE8 };
+void *D_003AEBF8[2] = { (void *)D_003AEBF0, (void *)D_003AEBF0 };
+void *D_003AEC00[2] = { (void *)D_003AEBF8, (void *)D_003AEBF8 };
+void *D_003AEC08[2] = { (void *)D_003AEC00, (void *)D_003AEC00 };
+void *D_003AEC10[2] = { (void *)D_003AEC08, (void *)D_003AEC08 };
+void *D_003AEC18[2] = { (void *)D_003AEC10, (void *)D_003AEC10 };
+void *D_003AEC20[2] = { (void *)D_003AEC18, (void *)D_003AEC18 };
+void *D_003AEC28[2] = { (void *)D_003AEC20, (void *)D_003AEC20 };
+void *D_003AEC30[2] = { (void *)D_003AEC28, (void *)D_003AEC28 };
+void *D_003AEC38[2] = { (void *)D_003AEC30, (void *)D_003AEC30 };
+void *D_003AEC40[2] = { (void *)D_003AEC38, (void *)D_003AEC38 };
+void *D_003AEC48[2] = { (void *)D_003AEC40, (void *)D_003AEC40 };
+void *D_003AEC50[2] = { (void *)D_003AEC48, (void *)D_003AEC48 };
+void *D_003AEC58[2] = { (void *)D_003AEC50, (void *)D_003AEC50 };
+void *D_003AEC60[2] = { (void *)D_003AEC58, (void *)D_003AEC58 };
+void *D_003AEC68[2] = { (void *)D_003AEC60, (void *)D_003AEC60 };
+void *D_003AEC70[2] = { (void *)D_003AEC68, (void *)D_003AEC68 };
+void *D_003AEC78[2] = { (void *)D_003AEC70, (void *)D_003AEC70 };
+void *D_003AEC80[2] = { (void *)D_003AEC78, (void *)D_003AEC78 };
+void *D_003AEC88[2] = { (void *)D_003AEC80, (void *)D_003AEC80 };
+void *D_003AEC90[2] = { (void *)D_003AEC88, (void *)D_003AEC88 };
+void *D_003AEC98[2] = { (void *)D_003AEC90, (void *)D_003AEC90 };
+void *D_003AECA0[2] = { (void *)D_003AEC98, (void *)D_003AEC98 };
+void *D_003AECA8[2] = { (void *)D_003AECA0, (void *)D_003AECA0 };
+void *D_003AECB0[2] = { (void *)D_003AECA8, (void *)D_003AECA8 };
+void *D_003AECB8[2] = { (void *)D_003AECB0, (void *)D_003AECB0 };
+void *D_003AECC0[2] = { (void *)D_003AECB8, (void *)D_003AECB8 };
+void *D_003AECC8[2] = { (void *)D_003AECC0, (void *)D_003AECC0 };
+void *D_003AECD0[2] = { (void *)D_003AECC8, (void *)D_003AECC8 };
+void *D_003AECD8[2] = { (void *)D_003AECD0, (void *)D_003AECD0 };
+void *D_003AECE0[2] = { (void *)D_003AECD8, (void *)D_003AECD8 };
+void *D_003AECE8[2] = { (void *)D_003AECE0, (void *)D_003AECE0 };
+void *D_003AECF0[2] = { (void *)D_003AECE8, (void *)D_003AECE8 };
+void *D_003AECF8[2] = { (void *)D_003AECF0, (void *)D_003AECF0 };
+void *D_003AED00[2] = { (void *)D_003AECF8, (void *)D_003AECF8 };
+void *D_003AED08[2] = { (void *)D_003AED00, (void *)D_003AED00 };
+void *D_003AED10[2] = { (void *)D_003AED08, (void *)D_003AED08 };
+void *D_003AED18[2] = { (void *)D_003AED10, (void *)D_003AED10 };
+void *D_003AED20[2] = { (void *)D_003AED18, (void *)D_003AED18 };
+void *D_003AED28[2] = { (void *)D_003AED20, (void *)D_003AED20 };
+void *D_003AED30[2] = { (void *)D_003AED28, (void *)D_003AED28 };
+void *D_003AED38[2] = { (void *)D_003AED30, (void *)D_003AED30 };
+void *D_003AED40[2] = { (void *)D_003AED38, (void *)D_003AED38 };
+void *D_003AED48[2] = { (void *)D_003AED40, (void *)D_003AED40 };
+void *D_003AED50[2] = { (void *)D_003AED48, (void *)D_003AED48 };
+void *D_003AED58[2] = { (void *)D_003AED50, (void *)D_003AED50 };
+void *D_003AED60[2] = { (void *)D_003AED58, (void *)D_003AED58 };
+void *D_003AED68[2] = { (void *)D_003AED60, (void *)D_003AED60 };
+void *D_003AED70[2] = { (void *)D_003AED68, (void *)D_003AED68 };
+void *D_003AED78[2] = { (void *)D_003AED70, (void *)D_003AED70 };
+void *D_003AED80[2] = { (void *)D_003AED78, (void *)D_003AED78 };
+void *D_003AED88[2] = { (void *)D_003AED80, (void *)D_003AED80 };
+void *D_003AED90[2] = { (void *)D_003AED88, (void *)D_003AED88 };
+void *D_003AED98[2] = { (void *)D_003AED90, (void *)D_003AED90 };
+void *D_003AEDA0[4] = { (void *)D_003AED98, (void *)D_003AED98, (void *)D_003AEDA0, (void *)D_003AEDA0 };
+
+typedef struct { int arena, ordblks, smblks, hblks, hblkhd, usmblks, fsmblks, uordblks, fordblks, keepcost; } mallinfo;
+mallinfo D_003AEDD8 = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 s32 D_003AEE10 = 0;
 s32 D_003AEE14 = 0;
 s32 D_003AEE18 = 0;
@@ -618,10 +5979,18 @@ s32 D_003AFFC0 = 0;
 typedef struct { s32 p[9]; s32 x24; } Cd;
 Cd D_003AFFD0 = { { 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0 };
 s32 D_003B0000[4] = { 0, 0, 0, 0 };
+
+char D_003B0848[40] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0,
+};
 s32 D_003B08B0[10] = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
 u8 D_003B08D8[16] = { 0, 0, 0, 3, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0 };
 u8 D_003B08E8[16] = { 0, 1, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 u8 D_003B08F8[16] = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+typedef struct { u8 sts, std, mfd, rcycle; u16 express, notify, sqwc, tqwc; void *rbor; u32 rbsr; } Env;
+Env D_003B0908 = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 s32 D_003B0930[4] = { 0x20001, 0x30001, 0, 0 };
 s32 D_003B09F0 = 0;
 s32 D_003B2090 = 0;
@@ -667,9 +6036,131 @@ s32 D_003B2320 = 0;
 s32 D_003B2324 = 0;
 s32 D_003B2328 = 0;
 
+AnimeInfo D_003BF530[4] = {
+    { 0, 0, 0, 0, 0, 0 },
+    { 4801, 72, PAL(512, 614), 0, 71, 1 },
+    { 4802, 71, PAL(512, 614), 0, 70, 1 },
+    { 4803, 2, PAL(2048, 2457), 0, 1, 1 },
+};
+
 typedef struct { u8 p[12]; } An;
 An D_003BFCE0[1] = { { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } } };
-An D_003BFFE0[1] = { { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } } };
+
+AnimeInfo D_003BFD10[7] = {
+    { 104, 24, PAL(1408, 1689), 51, 74, 1 },
+    { 105, 24, PAL(1536, 1843), 75, 98, 1 },
+    { 106, 24, PAL(1536, 1843), 99, 122, 1 },
+    { 107, 24, PAL(1792, 2150), 123, 146, 1 },
+    { 108, 24, PAL(2048, 2457), 147, 170, 1 },
+    { 109, 20, PAL(2048, 2457), 171, 190, 0 },
+    { 110, 20, PAL(2048, 2457), 191, 210, 0 },
+};
+
+AnimeInfo D_003BFDF4[5] = {
+    { 123, 17, PAL(1536, 1843), 486, 502, 0 },
+    { 124, 24, PAL(1536, 1843), 516, 539, 1 },
+    { 125, 24, PAL(1536, 1843), 540, 563, 1 },
+    { 126, 24, PAL(2048, 2457), 564, 587, 1 },
+    { 127, 24, PAL(2048, 2457), 588, 611, 1 },
+};
+
+AnimeInfo D_003BFEC8[3] = {
+    { 206, 15, PAL(-2048, -2457), 757, 771, 0 },
+    { 207, 15, PAL(1792, 2150), 772, 786, 0 },
+    { 208, 30, PAL(1792, 2150), 757, 786, 0 },
+};
+
+AnimeInfo D_003BFF10[3] = {
+    { 0, 0, 0, 0, 0, 0 },
+    { 251, 15, PAL(2048, 2457), 722, 736, 0 },
+    { 252, 15, PAL(-1792, -2150), 722, 736, 0 },
+};
+
+AnimeInfo D_003BFFE0[5] = {
+    { 0, 0, 0, 0, 0, 0 },
+    { 301, 20, PAL(2048, 2457), 722, 741, 0 },
+    { 302, 20, PAL(-1792, -2150), 722, 741, 0 },
+    { 303, 31, PAL(1280, 1536), 741, 771, 0 },
+    { 304, 40, PAL(1536, 1843), 772, 811, 0 },
+};
+
+AnimeInfo D_003C0020[3] = {
+    { 0, 0, 0, 0, 0, 0 },
+    { 501, 10, PAL(1280, 1536), 722, 731, 0 },
+    { 502, 10, PAL(-1280, -1536), 722, 731, 0 },
+};
+
+AnimeInfo D_003C00F0[5] = {
+    { 0, 0, 0, 0, 0, 0 },
+    { 351, 12, PAL(2048, 2457), 722, 733, 0 },
+    { 352, 12, PAL(-1794, -2152), 722, 733, 0 },
+    { 353, 12, PAL(2048, 2457), 734, 745, 0 },
+    { 354, 12, PAL(-1794, -2152), 734, 745, 0 },
+};
+
+AnimeInfo D_003C0280[33] = {
+    { 0, 0, 0, 0, 0, 0 },
+    { 401, 10, PAL(2048, 2457), 722, 731, 0 },
+    { 402, 10, PAL(-2048, -2457), 722, 731, 0 },
+    { 403, 10, PAL(2048, 2457), 732, 741, 0 },
+    { 404, 10, PAL(-2048, -2457), 732, 741, 0 },
+    { 405, 10, PAL(256, 307), 742, 751, 1 },
+    { 406, 10, PAL(256, 307), 752, 761, 1 },
+    { 407, 10, PAL(2048, 2457), 762, 771, 0 },
+    { 408, 10, PAL(-2048, -2457), 762, 771, 0 },
+    { 409, 24, PAL(1536, 1843), 772, 795, 0 },
+    { 410, 24, PAL(-768, -921), 772, 795, 0 },
+    { 411, 18, PAL(1536, 1843), 778, 795, 0 },
+    { 412, 18, PAL(-768, -921), 778, 795, 0 },
+    { 413, 11, PAL(1536, 1843), 796, 806, 0 },
+    { 414, 11, PAL(-1024, -1228), 796, 806, 0 },
+    { 415, 24, PAL(1536, 1843), 807, 830, 0 },
+    { 416, 24, PAL(-768, -921), 807, 830, 0 },
+    { 417, 18, PAL(1536, 1843), 813, 830, 0 },
+    { 418, 18, PAL(-768, -921), 813, 830, 0 },
+    { 419, 11, PAL(1536, 1843), 831, 841, 0 },
+    { 420, 11, PAL(-1024, -1228), 831, 841, 0 },
+    { 421, 35, PAL(1792, 2150), 842, 876, 0 },
+    { 422, 35, PAL(-1536, -1843), 842, 876, 0 },
+    { 423, 35, PAL(1792, 2150), 842, 876, 0 },
+    { 424, 35, PAL(-1536, -1843), 842, 876, 0 },
+    { 425, 35, PAL(1792, 2150), 877, 911, 0 },
+    { 426, 35, PAL(-1536, -1843), 877, 911, 0 },
+    { 427, 35, PAL(1792, 2150), 877, 911, 0 },
+    { 428, 35, PAL(-1536, -1843), 877, 911, 0 },
+    { 429, 30, PAL(1024, 1228), 912, 941, 0 },
+    { 430, 30, PAL(-896, -1075), 912, 941, 0 },
+    { 431, 30, PAL(1024, 1228), 942, 971, 0 },
+    { 432, 30, PAL(-896, -1075), 942, 971, 0 },
+};
+
+AnimeInfo D_003C0410[17] = {
+    { 0, 0, 0, 0, 0, 0 },
+    { 451, 20, PAL(1024, 1228), 722, 741, 0 },
+    { 452, 20, PAL(-1024, -1228), 722, 741, 0 },
+    { 453, 12, PAL(1024, 1228), 742, 753, 0 },
+    { 454, 12, PAL(-1024, -1228), 742, 753, 0 },
+    { 455, 20, PAL(1024, 1228), 754, 773, 0 },
+    { 456, 20, PAL(-1024, -1228), 754, 773, 0 },
+    { 457, 10, PAL(256, 307), 774, 783, 1 },
+    { 458, 10, PAL(256, 307), 784, 793, 1 },
+    { 459, 35, PAL(768, 921), 794, 828, 0 },
+    { 460, 35, PAL(-768, -921), 794, 828, 0 },
+    { 461, 35, PAL(768, 921), 829, 863, 0 },
+    { 462, 35, PAL(-768, -921), 829, 863, 0 },
+    { 463, 40, PAL(768, 921), 864, 903, 0 },
+    { 464, 40, PAL(-768, -921), 864, 903, 0 },
+    { 465, 40, PAL(768, 921), 904, 943, 0 },
+    { 466, 40, PAL(-768, -921), 904, 943, 0 },
+};
+
+AnimeInfo D_003C0690[5] = {
+    { 0, 0, 0, 0, 0, 0 },
+    { V2001(21201, 251), V2001(12, 15), PAL(2048, 2457), 722, V2001(733, 736), 0 },
+    { V2001(21202, 252), V2001(12, 15), EACH(-1794, -2152, -1794, -1794, -2150, -1792, -1792), 722, V2001(733, 736), 0 },
+    { V2001(21203, 253), V2001(12, 50), EACH(2048, 2457, 2048, 2048, 2150, 1792, 1792), V2001(734, 736), V2001(745, 786), 0 },
+    { V2001(21204, 254), V2001(12, 15), EACH(-1794, -2152, -1794, -1794, 2457, 2048, 2048), V2001(734, 787), V2001(745, 801), 0 },
+};
 u8 D_003C3090[16] = { 0, 1, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 char D_003C3DE0[] = "";
 
@@ -679,6 +6170,13 @@ s8 D_003C8838[8] = { 47, 0, 0, 0, 0, 0, 0, 0 };
 
 typedef struct { s32 v[3]; } Ent12_003C91F0;
 Ent12_003C91F0 D_003C91F0[1] = { { { 0, 0, 0 } } };
+
+AnimeInfo D_003C9230[4] = {
+    { 0, 0, 0, 0, 0, 0 },
+    { 56, 1078, PAL(2048, 2457), 0, 1077, 0 },
+    { 57, 1896, PAL(2048, 2457), 0, 1895, 0 },
+    { 58, 3000, PAL(2048, 2457), 0, 2999, 0 },
+};
 char D_003CA1C0[] = "";
 s32 D_003CA1D8[4] = { 5, 25, 125, 0 };
 
@@ -694,4 +6192,37 @@ f64 D_003CA338 = 1e+300;
 s32 D_003CB310 = 1;
 f32 D_003CB328[3] = { 0.4636476f, 0.7853981f, 0.9827937f };
 f32 D_003CB338[3] = { 5.0121582e-9f, 3.7748947e-8f, 3.4473217e-8f };
+
+typedef struct { u8 b[16]; } A16;
+A16 D_003CBE98 = { { V2001(0, 112), V2001(16, 97), V2001(8, 99), V2001(24, 107), V2001(8, 95), V2001(24, 104), V2001(16, 101), V2001(32, 97), V2001(24, 100), V2001(40, 101), V2001(32, 114), V2001(48, 95), V2001(32, 102), V2001(48, 105), V2001(40, 101), V2001(56, 108) } };
 char D_003CBF28[] = "image buffer needs to be aligned to 64byte boundary(0x%08x)";
+
+u8 D_003CC2E8[256] = {
+    0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+};
+
+u8 D_003CC3E8[256] = {
+    0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+};
+
+u8 D_003CC4E8[256] = {
+    0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+};

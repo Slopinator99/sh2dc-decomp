@@ -1,5 +1,6 @@
 /* Data of src/Effect2/hh_class_water_08.c. */
 typedef float f32; typedef unsigned long long u64;
+
 void *D_003A1FE0 = 0;
 void *D_003A2010 = 0;
 void *D_003A2040 = 0;

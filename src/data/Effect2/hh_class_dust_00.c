@@ -5,6 +5,7 @@ extern u8 D_0039AAE0[];
 extern u8 D_0039AB20[];
 extern u8 D_0039AB60[];
 extern u8 D_0039ABA0[];
+
 void *D_0039ABE0[4] = { (void *)D_0039AAE0, (void *)D_0039AB20, (void *)D_0039AB60, (void *)D_0039ABA0 };
 f32 D_0039AC00 = 0.0f;
 f32 D_0039AC08 = 120.0f;

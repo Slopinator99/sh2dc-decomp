@@ -16,6 +16,7 @@ void enTY3InitData();
 void enTYUInitData();
 void func_00222AC0();
 void func_0026F800();
+
 char D_002D2DC0[2] = { 0, 0 };
 
 s16 D_002D2DC2[63] = {

@@ -1,5 +1,6 @@
 /* Data of src/Effect2/hh_class_water_12.c. */
 typedef float f32;
+
 f32 D_0039BDD0 = 40.0f;
 f32 D_0039BDD8 = 8.0f;
 f32 D_0039BDE0 = 1200.0f;

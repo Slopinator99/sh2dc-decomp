@@ -1,5 +1,6 @@
 /* Data of src/LoadBg/loadbg_map.c. */
 typedef int s32;
+
 s32 D_0039F560[1] = { 0 };
 s32 D_0039F564 = 0;
 char D_0039F568[] = "";

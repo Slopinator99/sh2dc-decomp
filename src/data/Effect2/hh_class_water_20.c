@@ -3,6 +3,7 @@ typedef float f32; typedef unsigned char u8;
 
 extern u8 D_0039C690[];
 extern u8 D_0039C6D0[];
+
 void *D_0039C710[4] = { (void *)D_0039C690, (void *)D_0039C6D0, 0, 0 };
 f32 D_0039C730[2] = { 102.0f, 102.0f };
 f32 D_0039C738[2] = { 10.0f, 10.0f };

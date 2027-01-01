@@ -1,6 +1,19 @@
 /* Data of src/Event/chara_data_load.c. */
+#include "version.h"
+#include "each.h"
+#include "file_entry.h"
 typedef int s32; typedef unsigned char u8;
 
+extern FileEntry F_data_chr2_mar_xmar_wpnone_anm;
+extern FileEntry F_data_chr2_wp_rwp_colt_mdl;
+extern FileEntry F_data_chr2_wp_wp_colt_mdl;
+extern FileEntry F_data_chr_item_b_ami_mdl;
+extern FileEntry F_data_chr_jms_jms_wpnone_anm;
+extern FileEntry F_data_chr_scu_scu_anm;
+extern FileEntry F_data_chr_scu_scu_kg1;
+extern FileEntry F_data_chr_scu_scu_mdl;
+extern FileEntry F_data_chr_wp_rwp_kakuzai_mdl;
+extern FileEntry F_data_chr_wp_wp_kakuzai_mdl;
 extern u8 D_003D0730[];
 extern u8 D_003D0738[];
 extern u8 D_003D0740[];
@@ -89,6 +102,13 @@ extern u8 D_003D2BB8[];
 extern u8 D_003D3330[];
 extern u8 D_003D3338[];
 extern u8 D_003D3340[];
+
+FileEntry *D_00375E44 = &F_data_chr_jms_jms_wpnone_anm;
+FileEntry *D_00375E48 = &F_data_chr_wp_wp_kakuzai_mdl;
+FileEntry *D_00375E4C = &F_data_chr_wp_rwp_kakuzai_mdl;
+FileEntry *D_00375F14 = EACH(&F_data_chr2_mar_xmar_wpnone_anm, &F_data_chr2_mar_xmar_wpnone_anm, &F_data_chr2_mar_xmar_wpnone_anm, &F_data_chr2_mar_xmar_wpnone_anm, &F_data_chr_scu_scu_mdl, &F_data_chr_jms_jms_wpnone_anm, &F_data_chr_jms_jms_wpnone_anm);
+FileEntry *D_00375F18 = EACH(&F_data_chr2_wp_wp_colt_mdl, &F_data_chr2_wp_wp_colt_mdl, &F_data_chr2_wp_wp_colt_mdl, &F_data_chr2_wp_wp_colt_mdl, &F_data_chr_scu_scu_anm, &F_data_chr_wp_wp_kakuzai_mdl, &F_data_chr_wp_wp_kakuzai_mdl);
+FileEntry *D_00375F1C = EACH(&F_data_chr2_wp_rwp_colt_mdl, &F_data_chr2_wp_rwp_colt_mdl, &F_data_chr2_wp_rwp_colt_mdl, &F_data_chr2_wp_rwp_colt_mdl, &F_data_chr_scu_scu_kg1, &F_data_chr_wp_rwp_kakuzai_mdl, &F_data_chr_wp_rwp_kakuzai_mdl);
 s32 D_00375F64[1] = { (s32)D_003D1210 };
 s32 D_00375F68[1] = { (s32)D_003D1200 };
 
@@ -102,6 +122,7 @@ s32 D_00375F6C[57] = {
     0, 0,
 };
 char D_00376050[4] = { 20, 4, 0, 0 };
+FileEntry *D_00376054 = &F_data_chr_item_b_ami_mdl;
 char D_00376058[] = "";
 
 s32 D_00376C90[56] = {
