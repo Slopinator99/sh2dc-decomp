@@ -11,11 +11,11 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define SET_FLOAT_WORD(d,i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 f32 func_0029ACC0(f32, f32); /* copysignf */
 #define copysignf func_0029ACC0
-static const float
-two25   =  3.355443200e+07,	/* 0x4c000000 */
-twom25  =  2.9802322388e-08,	/* 0x33000000 */
-huge   = 1.0e+30,
-tiny   = 1.0e-30;
+/* macros, not constants: the original has no such table in its data */
+#define two25 ((float)3.355443200e+07)
+#define twom25 ((float)2.9802322388e-08)
+#define huge ((float)1.0e+30)
+#define tiny ((float)1.0e-30)
 
 /* newlib scalbnf (sf_scalbn.c) */
 f32 func_0029AD40(f32 x, s32 n)

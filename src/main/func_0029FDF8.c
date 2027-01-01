@@ -12,7 +12,9 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define EXTRACT_WORDS(ix0,ix1,d) do { ieee_double_shape_type ew_u; ew_u.value = (d); (ix0) = ew_u.parts.msw; (ix1) = ew_u.parts.lsw; } while (0)
 #define INSERT_WORDS(d,ix0,ix1) do { ieee_double_shape_type iw_u; iw_u.parts.msw = (ix0); iw_u.parts.lsw = (ix1); (d) = iw_u.value; } while (0)
 typedef s32 __int32_t; typedef u32 __uint32_t;
-static	const double	one	= 1.0, tiny=1.0e-300;
+/* macros, not constants: the original has no such table in its data */
+#define one ((double)1.0)
+#define tiny ((double)1.0e-300)
 
 /* newlib __ieee754_sqrt (e_sqrt.c) */
 f64 func_0029FDF8(f64 x)

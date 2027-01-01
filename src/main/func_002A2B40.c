@@ -34,14 +34,14 @@ f32 func_0029AD40(f32, s32);  /* scalbnf */
 #define floorf func_002A4298
 #define scalbnf func_0029AD40
 
-static const float
-one =  1.0000000000e+00, /* 0x3f800000 */
-C1  =  4.1666667908e-02, /* 0x3d2aaaab */
-C2  = -1.3888889225e-03, /* 0xbab60b61 */
-C3  =  2.4801587642e-05, /* 0x37d00d01 */
-C4  = -2.7557314297e-07, /* 0xb493f27c */
-C5  =  2.0875723372e-09, /* 0x310f74f6 */
-C6  = -1.1359647598e-11; /* 0xad47d74e */
+/* macros, not constants: the original has no such table in its data */
+#define one ((float)1.0000000000e+00)
+#define C1 ((float)4.1666667908e-02)
+#define C2 ((float)-1.3888889225e-03)
+#define C3 ((float)2.4801587642e-05)
+#define C4 ((float)-2.7557314297e-07)
+#define C5 ((float)2.0875723372e-09)
+#define C6 ((float)-1.1359647598e-11)
 
 /* newlib __kernel_cosf (kf_cos.c) */
 float func_002A2B40(float x, float y)

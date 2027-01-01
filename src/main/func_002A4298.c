@@ -34,7 +34,8 @@ f32 func_0029AD40(f32, s32);  /* scalbnf */
 #define floorf func_002A4298
 #define scalbnf func_0029AD40
 
-static const float huge = 1.0e30;
+/* macros, not constants: the original has no such table in its data */
+#define huge ((float)1.0e30)
 
 /* newlib floorf (sf_floor.c, older fdlibm form) */
 float func_002A4298(float x)

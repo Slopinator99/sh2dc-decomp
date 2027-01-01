@@ -235,6 +235,7 @@ def main():
                 sys.exit(f"{summary} is missing: run `make {version}` first (it needs rom/{version})")
             parts.append(json.loads(summary.read_text()))
         (parts[0]["data_source"], parts[0]["extracted"], parts[1]["data_source"]), parts[1]["extracted"] = from_source(version), 0
+        parts[0]["data_bytes"] = json.loads((ROOT / f"build/{version}/data.json").read_text())["total"]
         parts.append({k: parts[0][k] + parts[1][k] for k in parts[0]})
         measures = (("matched-functions", "Code matched: functions", lambda e: (e["matched"], e["total"])),
                     ("matched-code", "Code matched: bytes", lambda e: (e["matched_bytes"], e["total_bytes"])),

@@ -54,15 +54,17 @@ The biggest open piece. Code is proven byte by byte; strings, tables and variabl
 5. **Variables without a start value:** names, sizes and order.
 6. **Overlays,** the same way.
 
-State on 2027-01-01, main executable of NTSC-U v2.01 (`make data` prints every version): steps 1 and 2 done, 3 nearly
-done, 4 mostly done. 304 KB of the 1,295 KB come from source and 958 KB are extracted (files of the disc, fonts, textures,
-VU programs); 33 KB are still open (23 KB of them zeros between objects). Step 6 is nearly done: 174 KB of the 179 KB of overlay data come from source. Step 5
-has a first version: `src/data/bss` defines 2,116 variables (NTSC-U) that describe 99.6% of the 28 MB of memory without start
-values; they fit without overlap in every version. 83 of them (2.9 MB, mostly buffers) have no type yet, and the size of
-open arrays (436, 25 MB) is only what fits before the next variable. Variables of the overlays are not done.
+State on 2027-01-01: **every data byte is accounted for, in all seven versions** (`make data` prints them: 0 open, 0 objects
+differ). Main executable of NTSC-U v2.01: 336 KB of the 1,295 KB come from source and 959 KB are extracted (files of the
+disc, fonts, textures, VU programs). Overlays: all 179 KB come from source. Steps 1 to 4 and 6 are done.
 
-Open in step 4: 10 KB in about 140 small places, mostly mixed tables whose type is not clear yet, zeros without a type, jump tables of library functions that are still `asm`, and about 90 small math constants
-of the library that the check cannot place.
+That is a statement about bytes, not about meaning. `src/data/untyped` holds what has no real type yet: 643 objects with 31 KB in the main executable (22.5 KB of
+them zeros) and 89 with 2 KB in the overlays. Their layout is read off the values only. Typing it is
+stage 3 work.
+
+Step 5: `src/data/bss` defines 2,116 variables (NTSC-U) that describe 99.6% of the 28 MB of memory without start values; they
+fit without overlap in every version. There are no bytes to compare, so sizes are not proven: 83 of them (2.9 MB, mostly
+buffers) have no type yet, and the size of open arrays (436, 25 MB) is only what fits before the next variable.
 
 Large blocks that are really assets (models, textures, sound, text of the game) are not written into the source: they
 are extracted from the user's own files at build time.

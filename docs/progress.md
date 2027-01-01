@@ -3659,7 +3659,6 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - `gx_tww` has 47 variables that the 2001 releases do not have (`config/<version>/overlay_data_addresses.txt`);
   `gx_xmy` has one more event in the Director's Cut and in Korea.
 - An object that no code names got a label of its own, so some tables may really be the end of the one before.
-- Still open: 0.6 KB (the function list of `gx_xmy`, a few mixed tables) and 4.4 KB of zeros between objects.
 
 ## Maps, menu sprites and the save icon (2027-01-01)
 
@@ -3698,3 +3697,22 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - 2001: 102 variables are not used there. Eight more pairs of our names are one variable in 2001 and are defined once.
   0x11367E2 is a single byte in USA and Japan 2001.
 - A few variables lie in another order in Korea, Saigo no Uta and 2001.
+
+## The last open places of the data (2027-01-01)
+
+- No byte is open any more, in any version: everything comes from source or is extracted from the user's files.
+  `tools/check_data.py` counts the open bytes itself ("0 open") instead of leaving them to a subtraction.
+- `src/data/untyped/` holds what nobody has given a type: zeros between objects, and mixed tables as structs `Mix_<address>`
+  whose members follow from the values (pointer, number, float, text). The bytes are proven, the meaning is not. A table
+  that gets a real type moves out of this folder.
+- A number that moves with the addresses between the versions is an address and is written as a name, per version where the
+  versions point to different things.
+- `untyped/only_*.c`: data that only one release, or only the three of 2001, have in that form: 10 KB in 2001 (shorter or
+  other lists), about 0.5 KB in Korea and in Saigo no Uta. `config/<version>/own_data.txt` has their addresses.
+- What counts as filling: less than 16 zero bytes between objects, less than 128 in front of an object at a multiple of 64,
+  and the zeros up to a multiple of 128 at the end of an overlay file.
+- The data part starts right behind the last function of each version. It was taken from NTSC-U before, which made the totals
+  of Korea, Saigo no Uta and 2001 too large (Korea: 1,326,016 bytes, really 1,295,176).
+- 2001: the second built-in font (24x16) is at 0x31B0A0 / 0x3191A0 / 0x319820 (Europe, USA, Japan).
+- Small `static const` numbers in six math functions were not in the original data: they are `#define` now.
+- `gx_xmy`: 0x1F26DE0 is the list of its 13 event functions (14 in the Director's Cut and Korea).

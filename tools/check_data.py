@@ -101,6 +101,10 @@ class Check:
                 self.gone = {s for s, _ in FUNCS} - self.move.exact.keys()
 
         self.data = {}  # address of data that shifts.txt does not give; None: not in this version
+        own = ROOT / f"config/{version}/own_data.txt"  # data other releases do not have in this form
+        rows = [r for r in map(str.split, own.read_text().splitlines()) if r and r[0][0] != "#"] if own.exists() else []
+        self.own = {r[0]: int(r[1], 0) for r in rows if len(r) == 2}
+        self.own_overlay = {(r[0], r[1]): int(r[2], 0) for r in rows if len(r) == 3}
         f = ROOT / f"config/{version}/data_addresses.txt"
         if f.exists():
             rows = [l.split() for l in f.read_text().splitlines() if l[:1] == "0"]
@@ -123,6 +127,8 @@ class Check:
 
     def address(self, name):
         """original address of a named symbol in this version, or None"""
+        if name in self.own:
+            return self.own[name]
         if name in NAMES:
             return self.move(NAMES[name])
         if name[:2] == "F_":
@@ -223,7 +229,31 @@ class Check:
                 self.bad.append((file, bytes(mine), base))
                 p = next(i for i in range(size) if mine[i] != real[i])
                 self.errors.append(f"{file}: {sym[0]} differs at {base + p:#x} (+{p:#x}): {mine[p:p + 8].hex()} is {real[p:p + 8].hex()}")
+        # constants the code never names (the compiler put their values into the code): the whole section of the file, when
+        # its bytes occur exactly once in the original
+        for sec in {s for s, v in objects if (s, v) not in done and not o.nobits[s] and s not in o.rel}:
+            d = bytes(o.data[sec])
+            p = self.rom.find(d, DATA - VRAM) if len(d) >= 16 and len(set(d)) > 3 else -1
+            if p < 0 or p % 4 or self.rom.find(d, p + 1) >= 0 or any(at.get((s, v), VRAM + p + v) != VRAM + p + v for s, v in objects if s == sec):
+                continue
+            for (s, v), (name, size) in objects.items():
+                if s == sec and (s, v) not in done:
+                    done.add((s, v))
+                    self.claims.append((VRAM + p + v, VRAM + p + v + size, file, d[v:v + size]))
+        # one that lies beside constants whose place is known, in the same section
         for (sec, v), (name, size) in objects.items():
+            if (sec, v) in done or o.nobits[sec] or not size or any(v <= r[0] < v + size for r in o.rel.get(sec, ())):
+                continue
+            base = {a - w for (s, w), a in at.items() if s == sec and (s, w) in done}
+            if len(base) == 1 and self.rom[(p := base.pop() + v - VRAM):p + size] == bytes(o.data[sec][v:v + size]):
+                done.add((sec, v))
+                self.claims.append((VRAM + p, VRAM + p + size, file, bytes(o.data[sec][v:v + size])))
+        # functions of the file that this version does not have: what only they name is not in the original either
+        lost = {s[4] for s in o.syms if s[3] == 2 and s[4] and (m := re.fullmatch(r"func_([0-9A-F]{8})", s[0])) and int(m[1], 16) in self.gone}
+        for (sec, v), (name, size) in objects.items():
+            users = {s for s, rs in o.rel.items() for r in rs if o.syms[r[1]][4] == sec and o.syms[r[1]][1] == v}
+            if users and users <= lost:
+                continue
             if (sec, v) not in done and not o.nobits[sec] and size:
                 if file.startswith("src/data/"):
                     self.errors.append(f"{file}: {name} has no address in this version")
@@ -236,7 +266,8 @@ class Overlay(Check):
     def __init__(self, main, name):
         self.version, self.name, self.main = main.version, name, main
         self.claims, self.errors, self.skipped, self.placed, self.bad = [], [], [], {}, []
-        self.files, self.data = main.files, main.data
+        self.files, self.data, self.bss = main.files, main.data, []
+        self.own = {n: a for (o, n), a in main.own_overlay.items() if o == name}
         cfg = (ROOT / f"config/ntsc-u/overlays/{name}.yaml").read_text()
         path = ROOT / re.search(r"target_path: (\S+)", cfg).group(1)
         us = path.read_bytes()
@@ -252,6 +283,7 @@ class Overlay(Check):
             cfg = ROOT / f"config/{self.version}"
             self.shifts = [(int(r[1], 0), int(r[2], 0)) for r in rows(cfg / "overlay_shifts.txt")]
             self.exact = {int(r[3], 0): int(r[1], 0) for r in rows(cfg / "overlay_functions.txt") if r[3][:2] == "0x"}
+            self.own.update({r[3]: int(r[1], 0) for r in rows(cfg / "overlay_functions.txt") if r[3][:5] == "func_"})
             self.data = {**main.data, **{int(r[1], 0): None if r[2] == "-" else int(r[2], 0) for r in rows(cfg / "overlay_data_addresses.txt")}}
         self.first = sorted(self.exact)
 
@@ -285,17 +317,22 @@ def check_overlay(main, name):
         o = o if o.exists() else ROOT / f"build/ntsc-u/overlays/{name}/{src.stem}.o"
         if o.exists():
             c.run(o, src.relative_to(ROOT).as_posix())
-    src = ROOT / f"src/data/overlays/{name}.c"
-    if src.exists():
-        c.run(object_of(c.version, src, src.read_text()), src.relative_to(ROOT).as_posix())
+    for src in (ROOT / f"src/data/overlays/{name}.c", ROOT / f"src/data/untyped/overlays/{name}.c"):
+        if src.exists():
+            c.run(object_of(c.version, src, src.read_text()), src.relative_to(ROOT).as_posix())
+    # an overlay file is filled up with zeros to a multiple of 128 bytes
+    end = max((e for _, e, *_ in c.claims if e <= c.hi), default=c.hi)
+    if 0 < c.hi - end < 128 and not any(c.rom[end - VRAM:c.hi - VRAM]):
+        c.claims.append((end, c.hi, "the end of the file", "", 0))
     return c
 
 
 def spans(claims, rom):
-    """the claimed ranges joined; zero bytes that align the next object (less than 16) belong to it"""
+    """the claimed ranges joined; zero bytes that align the next object belong to it: less than 16, or less than 128 in front
+    of an object whose address is a multiple of 64 or 128 (packets for the graphics hardware)"""
     out = []
     for s, e, *_ in sorted(claims):
-        if out and s - out[-1][1] < 16 and not any(rom[out[-1][1] - VRAM:max(s, out[-1][1]) - VRAM]):
+        if out and s - out[-1][1] < max(16, min(s & -s, 128) if not s & 63 else 0) and not any(rom[out[-1][1] - VRAM:max(s, out[-1][1]) - VRAM]):
             out[-1][1] = max(out[-1][1], e)
         else:
             out.append([s, e])
@@ -365,23 +402,30 @@ def variables(c):
     return sum(e - s for s, e, *_ in c.bss), hi - lo
 
 
+def code_ranges(c):
+    """where the code of this version lies: the main part, and the few library functions between the data"""
+    exact = getattr(c.move, "exact", None)
+    at = [(s, exact[s] if exact else c.move(s), e - s) for s, e in FUNCS if s not in c.gone]
+    island = [(a, a + n) for s, a, n in at if s > DATA]
+    return [(VRAM, max(a + n for s, a, n in at if s < DATA)), (min(island)[0], max(island)[1])]
+
+
 def report(version):
     c = check(version)
+    code = code_ranges(c)
     bss = variables(c)
     sp = spans(c.claims, c.rom)
     lo, hi, _ = file_table.extract(c.rom, ROOT / f"build/{version}/files.txt")
-    assets = extract_assets.extract(c, c.move(DATA), c.move(RODATA))
+    assets = extract_assets.extract(c, code[0][1], c.move(RODATA))
     for name, a, e in assets:
         if covered(sp, a, e):
             c.errors.append(f"{name} ({a:#x} to {e:#x}) is extracted, but part of it also comes from source")
     ex = spans([(lo, hi), *((a, e) for _, a, e in assets)], c.rom)  # from the user's own files: counted apart from the source
-    code = sum(e - s for s, e in FUNCS)
-    if version != "ntsc-u":
-        summary = ROOT / f"build/{version}/link/summary.json"
-        code = len(c.rom) - json.loads(summary.read_text())["data_bytes"] if summary.exists() else code
+    code = sum(e - s for s, e in code)
     ro, end = c.move(RODATA), VRAM + len(c.rom)
     per = {"data": (covered(sp, VRAM, ro), ro - VRAM - code), "constants": (covered(sp, ro, end), end - ro)}
-    res = {"proven": covered(sp, VRAM, 1 << 32), "extracted": covered(ex, VRAM, 1 << 32), "total": len(c.rom) - code, "sections": per,
+    every = spans([*c.claims, (lo, hi), *((a, e) for _, a, e in assets), *code_ranges(c)], c.rom)
+    res = {"open": len(c.rom) - covered(every, VRAM, end), "proven": covered(sp, VRAM, 1 << 32), "extracted": covered(ex, VRAM, 1 << 32), "total": len(c.rom) - code, "sections": per,
            "differ": len(c.errors), "not_placed": len(c.skipped)}
     proven = total = 0
     for name in overlay_names(version):
@@ -403,7 +447,7 @@ def main():
         for version, res, errors, skipped in pool.map(report, versions):
             print(f"{version}: {res['proven']:,} of {res['total']:,} bytes of data match from source ("
                   + ", ".join(f"{n} {a:,} / {b:,}" for n, (a, b) in res["sections"].items())
-                  + f"), overlays {res['overlays'][0]:,} / {res['overlays'][1]:,}, {res['extracted']:,} more extracted, {len(errors)} objects differ, {len(skipped)} not placed; "
+                  + f"), overlays {res['overlays'][0]:,} / {res['overlays'][1]:,}, {res['extracted']:,} more extracted, {res['open']:,} open, {len(errors)} objects differ, {len(skipped)} not placed; "
                   f"{res['variables'][2]:,} variables without a start value describe {res['variables'][0]:,} of {res['variables'][1]:,} bytes")
             for e in errors[:None if "-v" in sys.argv else 8]:
                 print("   DIFFERS", e)

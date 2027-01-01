@@ -2521,9 +2521,6 @@ extern u8 D_003AE9A8[];
 extern u8 D_0116A600[];
 extern u8 D_011F21A0[];
 extern u8 D_011F21C0[];
-extern u8 D_10000000[];
-extern u8 D_10303030[];
-extern u8 D_47699800[];
 void EvProgBoxWithKey();
 void EvProgDoctorMemo1st();
 void EvProgDoctorMemo2nd();
@@ -3088,7 +3085,7 @@ char D_003663F8[8] = { -1, -1, -1, -1, 0, 0, 0, 0 };
 
 /* ---- lies between the data of Event/title and Event/chizu ---- */
 
-void *D_00366FC8 = V2001((void *)D_47699800, 0);
+f32 D_00366FC8[1] = { V2001(59800.0f, 0.0f) };
 
 s32 D_00366FD8[2] = {
     EACH(53, 53, 53, 53, 0x1C83C0, 0x1C9000, 0x1C9370), EACH(157, 157, 157, 157, 0x1C8A90, 0x1C96D0, 0x1C9A40),
@@ -6051,8 +6048,6 @@ s32 D_00389F70[2][32] = {
 
 typedef struct { void *tbl[17]; } LightTbl;
 LightTbl D_00399680 = { { 0, (void *)D_0038A070, (void *)D_0038A450, (void *)D_0038A830, (void *)D_0038B1E0, (void *)D_0038B3D0, (void *)D_0038B5C0, (void *)D_0038BF70, (void *)D_0038C350, (void *)D_0038CB10, (void *)D_0038EDF0, (void *)D_0038F990, (void *)D_00391E60, (void *)D_00394710, (void *)D_00396800, (void *)D_00396800, V2001((void *)D_00396BE0, (void *)D_00396800) } };
-void *D_003996C8[2] = { V2001((void *)D_10303030, 0), 0 };
-void *D_003996D0[4] = { V2001((void *)D_10000000, 0), 0, 0, 0 };
 
 typedef struct { s32 map; f32 x; f32 z; f32 fx; f32 fz; s32 ix; s32 iz; s32 x0; s32 z0; s32 r; s32 cur; s32 b2C[4]; s32 b3C[5][5]; s32 xA0; s8 pA4[0x10]; s32 xB4; s32 xB8; s32 xBC; s32 xC0; s32 xC4; s32 xC8; s32 xCC; s32 xD0; s32 xD4; s32 xD8; } Gm;
 Gm D_003996E0 = { 0, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, { 0, 0, 0, 0 }, { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 } }, 0, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };

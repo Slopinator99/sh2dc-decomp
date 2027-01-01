@@ -39,7 +39,9 @@ f32 func_0029AD40(f32, s32);  /* scalbnf */
 	nop
 	div.s	%0,%1,%2" : "=f" (__q) : "f" (a), "f" (b)); __q; })
 
-static	const float	one	= 1.0, tiny=1.0e-30;
+/* macros, not constants: the original has no such table in its data */
+#define one ((float)1.0)
+#define tiny ((float)1.0e-30)
 
 /* newlib __ieee754_sqrtf (ef_sqrt.c, older fdlibm form) */
 float func_002A1A78(float x)
