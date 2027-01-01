@@ -1,13 +1,12 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 f[4]; } V4;
-typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
-typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x50]; f32 dist; s8 pA0[0x40]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
-extern f32 D_002D3560[][4]; extern En D_00588F10[];
-void func_00157EF0(En *); void func_00146BD0(En *, s32); void func_00146160(En *); s32 func_00157860(En *, s32); s32 func_00146C30(En *); f32 *func_00145A10(En *); void func_00146130(En *);
+extern f32 D_002D3560[][4]; extern EnLOCAL_DATA D_00588F10[];
+void func_00157EF0(EnLOCAL_DATA *); void func_00146BD0(EnLOCAL_DATA *, s32); void func_00146160(EnLOCAL_DATA *); s32 func_00157860(EnLOCAL_DATA *, s32); s32 func_00146C30(EnLOCAL_DATA *); f32 *func_00145A10(EnLOCAL_DATA *); void func_00146130(EnLOCAL_DATA *);
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -43,22 +42,22 @@ static inline void cp3(register f32 *s, register f32 *d) {
         ASM_REORDER
     }
 }
-void func_00155920(En *dp) {
+void func_00155920(EnLOCAL_DATA *dp) {
     f32 *ppos;
     s32 i;
     s32 j;
     f32 d;
     f32 dm;
-    En *tp;
+    EnLOCAL_DATA *tp;
     s32 n;
 
-    switch (dp->sub) {
+    switch (dp->slv) {
     case 0:
         func_00157EF0(dp);
         func_00146BD0(dp, 0x2A30);
-        dp->flags |= 8;
+        dp->flag |= 8;
         func_00146160(dp);
-        dp->sub++;
+        dp->slv++;
         break;
     case 1:
         n = func_00157860(dp, 1);
@@ -70,7 +69,7 @@ void func_00155920(En *dp) {
         for (i = 0; i < 7U; i++) {
             tp = D_00588F10;
             for (j = 0; j < 32; j++, tp++) {
-                if (tp != dp && tp->u0 == 7 && dxz(D_002D3560[i], tp->scp->pos) < 1000.0f) {
+                if (tp != dp && tp->kind == 7 && dxz(D_002D3560[i], &tp->scp->pos.x) < 1000.0f) {
                     j = -1;
                     break;
                 }
@@ -84,11 +83,11 @@ void func_00155920(En *dp) {
                 n = i;
             }
         }
-        cp3(D_002D3560[n], dp->scp->pos);
-        cpv((f32 *)((s8 *)dp->scp + 0xE0), dp->scp->pos);
-        dp->scp->ry = D_002D3560[n][3];
-        dp->act = 1;
-        dp->sub = 0;
+        cp3(D_002D3560[n], &dp->scp->pos.x);
+        cpv((f32 *)((s8 *)dp->scp + 0xE0), &dp->scp->pos.x);
+        dp->scp->rot.y = D_002D3560[n][3];
+        dp->mlv = 1;
+        dp->slv = 0;
         func_00146130(dp);
         break;
     }

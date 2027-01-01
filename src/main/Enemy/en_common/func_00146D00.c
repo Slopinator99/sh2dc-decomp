@@ -1,6 +1,8 @@
 /* enGetNearOtherEnemy (src/Enemy/en_common.c, beta debug symbols, exact) */
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -16,27 +18,15 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-typedef struct {
-    s8 pad0[0x20];
-    f32 pos[4];
-    s8 pad30[0x140];
-    s32 flags;
-} Model;
-typedef struct {
-    s8 active;
-    s8 pad1[0x1F];
-    Model *model;
-    s8 pad24[0xEC];
-} Enemy;
-extern Enemy D_00588F10[0x20];
+extern EnLOCAL_DATA D_00588F10[0x20];
 
 #pragma peephole off
-Enemy *enGetNearOtherEnemy(Enemy *self) {
-    Enemy *best;
+EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *self) {
+    EnLOCAL_DATA *best;
     s32 i;
     f32 bd;
-    Model *m;
-    register Enemy *e;
+    SubCharacter *m;
+    register EnLOCAL_DATA *e;
     register f32 d;
     register f32 *b;
     register f32 *a;
@@ -45,18 +35,18 @@ Enemy *enGetNearOtherEnemy(Enemy *self) {
     best = NULL;
     bd = 3.4028235e38f;
     for (i = 0; i < 0x20; i++, e++) {
-        if (!e->active) {
+        if (!e->kind) {
             continue;
         }
         if (e == self) {
             continue;
         }
-        m = e->model;
-        if (m->flags & 2) {
+        m = e->scp;
+        if (m->battle.status & 2) {
             continue;
         }
-        b = V2001(m->pos, (f32 *)m);
-        a = V2001(self->model->pos, (f32 *)self->model);
+        b = V2001(&m->pos.x, (f32 *)m);
+        a = V2001(&self->scp->pos.x, (f32 *)self->scp);
         asm {
             lwc1 d, V2001(0, 32)(a)
             lwc1 f8, V2001(0, 32)(b)

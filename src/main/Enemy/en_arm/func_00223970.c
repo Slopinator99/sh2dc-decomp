@@ -2,30 +2,19 @@
 /* enARMCheckNearOther (src/Enemy/en_arm.c, beta debug symbols) */
 #include "saigo_as_2001.h"
 #include "version.h"
-typedef struct {
-    char pad000[0x20];
-    float pos[4];      /* 0x020 */
-    float rot[4];      /* 0x030 */
-} Sub;
-typedef struct Arm {
-    signed char type;  /* 0x00 */
-    char pad1[0x1F];
-    Sub *sub;          /* 0x20 */
-    char pad24[0xC9];
-    signed char xED;   /* 0xED */
-    char padEE[0x22];
-} Arm;
+#include "enemy_work.h"
+#include "sub_character.h"
 float func_00146190(float *from, float *to); /* enCalcDirection */
 float func_001751B0(float a);                /* shAngleRegulate */
-extern Arm D_00588F10[];
+extern EnLOCAL_DATA D_00588F10[];
 
 inline float fabsf(register float x) {
     asm { abs.s x, x }
     return x;
 }
 
-int func_00223970(Arm *e) {
-    Arm *p;
+int func_00223970(EnLOCAL_DATA *e) {
+    EnLOCAL_DATA *p;
     int i;
     float a;
     register float *s;
@@ -38,21 +27,21 @@ int func_00223970(Arm *e) {
         if (p == e) {
             continue;
         }
-        if (p->type != 10) {
+        if (p->kind != 10) {
             continue;
         }
 #ifdef VERSION_2001
-        sb = (float *)p->sub;
+        sb = (float *)p->scp;
         s = sb + 8;
 #else
-        s = p->sub->pos;
+        s = &p->scp->pos.x;
 #define sb s
 #define tb t
 #endif
 #ifdef VERSION_2001
-        tb = (float *)e->sub;
+        tb = (float *)e->scp;
 #else
-        t = e->sub->pos;
+        t = &e->scp->pos.x;
 #endif
         asm {
 #ifndef VERSION_2001
@@ -78,14 +67,14 @@ int func_00223970(Arm *e) {
         if (!(d < 1000.0f)) {
             continue;
         }
-        a = func_001751B0(e->sub->rot[1] - func_00146190(s, V2001(t, tb + 8)));
+        a = func_001751B0(e->scp->rot.y - func_00146190(s, V2001(t, tb + 8)));
         if (!(fabsf(a) < 1.5707964f)) {
             continue;
         }
         if (!(a < 0.0f)) {
-            e->xED = 1;
+            e->u.arm.dir = 1;
         } else {
-            e->xED = -1;
+            e->u.arm.dir = -1;
         }
         return 1;
         asm { nop }

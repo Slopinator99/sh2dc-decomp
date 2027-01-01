@@ -1,3 +1,5 @@
+#include "enemy_work.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -14,37 +16,25 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 
 typedef struct {
-    s8 pad0[0x20];
-    f32 pos[4];
-} Model;
-typedef struct {
-    s8 pad0[0x20];
-    Model *model;
-    s8 pad24[0x78];
-    f32 dist;
-    s8 padA0[4];
-    f32 fA4;
-} Enemy;
-typedef struct {
     f32 range[4];
     f32 ang;
     f32 far[5];
     f32 r[3];
     f32 a[3];
 } Tbl;
-f32 *func_00145A10(Enemy *);
-f32 func_00149050(Enemy *, f32 *, f32 *);
+f32 *func_00145A10(EnLOCAL_DATA *);
+f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
 f32 func_00146190(f32 *, f32 *);
 f32 func_001461D0(f32, f32);
-s32 func_00145640(Enemy *);
-s32 func_00145580(Enemy *);
-void func_00146690(Enemy *);
-void func_001466F0(Enemy *);
-s32 func_00144AD0(Enemy *);
+s32 func_00145640(EnLOCAL_DATA *);
+s32 func_00145580(EnLOCAL_DATA *);
+void func_00146690(EnLOCAL_DATA *);
+void func_001466F0(EnLOCAL_DATA *);
+s32 func_00144AD0(EnLOCAL_DATA *);
 extern s32 D_0058B2DC;
 extern s32 D_0058B338;
 
-s32 func_00146350(Enemy *e, Tbl *t, f32 ang) {
+s32 func_00146350(EnLOCAL_DATA *e, Tbl *t, f32 ang) {
     f32 d;
     f32 *u;
     s32 i;
@@ -54,13 +44,13 @@ s32 func_00146350(Enemy *e, Tbl *t, f32 ang) {
     f32 *p;
 
     p = func_00145A10(e);
-    m = e->model->pos;
+    m = &e->scp->pos.x;
     d = func_00149050(e, p, m);
-    u = e->model->pos;
+    u = &e->scp->pos.x;
     a = func_001461D0(func_00146190(p, u), ang);
     d = -d;
     if (D_0058B2DC & 1) {
-        e->fA4 = 0.0f;
+        (*(f32 *)&e->timer) = 0.0f;
         if (d <= 0.0f || func_00145640(e)) {
             return 0;
         }
@@ -77,7 +67,7 @@ s32 func_00146350(Enemy *e, Tbl *t, f32 ang) {
             func_00146690(e);
             goto check;
         }
-        if (!e->fA4) {
+        if (!(*(f32 *)&e->timer)) {
             goto check;
         }
         func_001466F0(e);
@@ -88,7 +78,7 @@ s32 func_00146350(Enemy *e, Tbl *t, f32 ang) {
         goto check;
     }
     func_001466F0(e);
-    if (e->dist > t->far[func_00144AD0(e)]) {
+    if (e->p_dist > t->far[func_00144AD0(e)]) {
         return 0;
     }
     r = 2;

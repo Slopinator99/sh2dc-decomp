@@ -1,38 +1,23 @@
 /* CFLAGS: -O2,p */
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 /* enONICtrlWait (src/Enemy/en_oni.c, beta debug symbols) */
-typedef struct {
-    char pad00[0x20];
-    float pos[4];       /* 0x20 */
-    char pad30[4];
-    float rot;          /* 0x34 */
-} Model;
-typedef struct Enemy {
-    char pad00[2];
-    signed char x2;     /* 0x02 */
-    signed char x3;     /* 0x03 */
-    char pad04[0x1C];
-    Model *model;       /* 0x20 */
-    char x24[0x78];     /* 0x24 */
-    float x9C;          /* 0x9C */
-    char padA0[0x28];
-    struct Enemy *xC8;  /* 0xC8 */
-} Enemy;
-int func_001451B0(Enemy *e);        /* enCheckDamage */
-int func_00213170(Enemy *e);
-int func_001453B0(Enemy *e);
-void func_00213D60(Enemy *e);
-int func_00213520(Enemy *e);
-float func_00145B00(Enemy *e);
+int func_001451B0(EnLOCAL_DATA *e);        /* enCheckDamage */
+int func_00213170(EnLOCAL_DATA *e);
+int func_001453B0(EnLOCAL_DATA *e);
+void func_00213D60(EnLOCAL_DATA *e);
+int func_00213520(EnLOCAL_DATA *e);
+float func_00145B00(EnLOCAL_DATA *e);
 float func_001461D0(float a, float b);
-int func_00213980(Enemy *e);
-void func_00213A60(Enemy *e, int m);
+int func_00213980(EnLOCAL_DATA *e);
+void func_00213A60(EnLOCAL_DATA *e, int m);
 void func_00148680(float r, void *p);
 float func_00213F20(void);
-void func_00147230(Enemy *e, float s);
+void func_00147230(EnLOCAL_DATA *e, float s);
 
-void func_00211AA0(Enemy *e) {
+void func_00211AA0(EnLOCAL_DATA *e) {
     register float d;
     float a;
     int k;
@@ -42,8 +27,8 @@ void func_00211AA0(Enemy *e) {
             return;
         }
         if (func_001453B0(e) != 0) {
-            e->x2 = 9;
-            e->x3 = 0;
+            e->mlv = 9;
+            e->slv = 0;
             return;
         }
     }
@@ -77,40 +62,40 @@ void func_00211AA0(Enemy *e) {
             .word 0x46010044
         }
         if (!(d <= 750.0f)) {
-            e->x2 = 7;
-            e->x3 = 0;
+            e->mlv = 7;
+            e->slv = 0;
         } else {
-            e->x2 = 6;
-            e->x3 = 0;
+            e->mlv = 6;
+            e->slv = 0;
             asm { nop }
         }
         return;
     }
     if (k == 4) {
-        e->x2 = 7;
-        e->x3 = 0;
+        e->mlv = 7;
+        e->slv = 0;
         return;
     }
-    if (!(e->x9C <= 2500.0f)) {
-        e->x2 = 1;
-        e->x3 = 0;
+    if (!(e->p_dist <= 2500.0f)) {
+        e->mlv = 1;
+        e->slv = 0;
         return;
     }
     a = func_00145B00(e);
-    if (func_001461D0(a, func_00145B00(e->xC8)) < 1.7453293f) {
+    if (func_001461D0(a, func_00145B00(e->u.oni.other)) < 1.7453293f) {
         if (func_00213980(e) != 0) {
-            e->x2 = 3;
-            e->x3 = 0;
+            e->mlv = 3;
+            e->slv = 0;
         } else {
-            e->x2 = 2;
-            e->x3 = 0;
+            e->mlv = 2;
+            e->slv = 0;
         }
         return;
     }
-    if (e->x3 == 0) {
+    if (e->slv == 0) {
         func_00213A60(e, 2);
-        func_00148680(e->model->rot, e->x24);
-        e->x3++;
+        func_00148680(e->scp->rot.y, (char *)&e->path);
+        e->slv++;
     }
     func_00147230(e, func_00213F20());
 }

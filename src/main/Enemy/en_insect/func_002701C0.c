@@ -2,27 +2,15 @@
 /* enINSCtrlEscape (src/Enemy/en_insect.c, beta debug symbols) */
 #include "saigo_as_2001.h"
 #include "version.h"
-typedef struct {
-    char pad000[0x20];
-    float pos[4];      /* 0x020 */
-} Sub;
-typedef struct Insect {
-    signed char type;  /* 0x0 */
-    char pad1;
-    signed char mode;  /* 0x2 */
-    signed char x3;    /* 0x3 */
-    signed char x4;    /* 0x4 */
-    char pad5[0x1B];
-    Sub *sub;          /* 0x20 */
-    char pad24[0xEC];
-} Insect;
-float *func_00145A10(Insect *e);
-void func_00270760(Insect *e, float *pos, float a, float b, float c);
+#include "enemy_work.h"
+#include "sub_character.h"
+float *func_00145A10(EnLOCAL_DATA *e);
+void func_00270760(EnLOCAL_DATA *e, float *pos, float a, float b, float c);
 void func_00198FA0(int id, float *pos, int a, float vol); /* SeCallPosChange */
-void func_00144790(Insect *e); /* enDeleteEnemy */
+void func_00144790(EnLOCAL_DATA *e); /* enDeleteEnemy */
 void func_0014ABF0(int id);    /* enSoundStop */
 extern float D_003A25B0[3][4];
-extern Insect D_00588F10[];
+extern EnLOCAL_DATA D_00588F10[];
 
 #ifdef VERSION_2001
 #define DIST(d, a, b)                \
@@ -62,7 +50,7 @@ extern Insect D_00588F10[];
     }
 #endif
 
-void func_002701C0(Insect *e) {
+void func_002701C0(EnLOCAL_DATA *e) {
     float tmp[4];
 #ifdef VERSION_2001
     register float *b;
@@ -71,13 +59,13 @@ void func_002701C0(Insect *e) {
     register float *c;
     float best;
     int j;
-    Insect *p;
+    EnLOCAL_DATA *p;
     register float d;
 #else
     unsigned int i;
     float best;
     int j;
-    Insect *p;
+    EnLOCAL_DATA *p;
     register float d;
     register float *b;
     register float *c;
@@ -88,11 +76,11 @@ void func_002701C0(Insect *e) {
     register float *src;
 
     func_00145A10(e);
-    if (e->x3 == 0) {
+    if (e->slv == 0) {
         best = 0.0f;
         i = 0;
         while (i < 3) {
-            b = V2001(e->sub->pos, (float *)e->sub);
+            b = V2001(&e->scp->pos.x, (float *)e->scp);
             c = D_003A25B0[i];
             DIST(d, c, b);
 #ifdef VERSION_2001
@@ -101,7 +89,7 @@ void func_002701C0(Insect *e) {
 #endif
             if (!(d <= best)) {
                 best = d;
-                e->x4 = i;
+                e->sslv = i;
 #ifndef VERSION_2001
                 asm { nop }
 #endif
@@ -111,9 +99,9 @@ void func_002701C0(Insect *e) {
             asm { nop }
 #endif
         }
-        e->x3++;
+        e->slv++;
     }
-    src = D_003A25B0[e->x4];
+    src = D_003A25B0[e->sslv];
     dst = tmp;
     asm {
         .set noreorder
@@ -121,25 +109,25 @@ void func_002701C0(Insect *e) {
         sq t7, 0(dst)
         .set reorder
     }
-    if (e->x3 == 2) {
+    if (e->slv == 2) {
         tmp[1] = -15000.0f;
     }
     func_00270760(e, tmp, 0.8f, 0.08726646f, 2500.0f);
     {
         float v = 0.7f;
-        float *q = e->sub->pos;
+        float *q = &e->scp->pos.x;
         func_00198FA0(0x49B2, q, 0, v);
     }
-    if (e->x3 == 1) {
-        b2 = V2001(e->sub->pos, (float *)e->sub);
+    if (e->slv == 1) {
+        b2 = V2001(&e->scp->pos.x, (float *)e->scp);
         a = tmp;
         DIST(d, a, b2);
         if (d < 1500.0f) {
-            e->x3++;
+            e->slv++;
         }
-    } else if (!(e->sub->pos[1] <= -15500.0f)) {
+    } else if (!(e->scp->pos.y <= -15500.0f)) {
         for (p = D_00588F10, j = 0; j < 32; j++, p++) {
-            if (p->type == 0xF) {
+            if (p->kind == 0xF) {
                 func_00144790(p);
 #ifndef VERSION_2001
                 asm { nop }

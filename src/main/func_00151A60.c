@@ -1,6 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -16,40 +18,32 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-typedef struct {
-    s8 pad0[0x20];
-    f32 pos[4];
-} Model;
-typedef struct {
-    s8 pad0[0x20];
-    Model *model;
-} Enemy;
-f32 *func_00145A10(Enemy *);
-f32 func_00149050(Enemy *, f32 *, f32 *);
+f32 *func_00145A10(EnLOCAL_DATA *);
+f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
 V2001(f32 func_00146190(f32 *);, f32 func_00146190(f32 *, f32 *);)
 f32 func_001461D0(f32, f32);
-s32 func_00151C50(Enemy *);
+s32 func_00151C50(EnLOCAL_DATA *);
 
 #pragma peephole off
-s32 func_00151A60(Enemy *arg0, f32 ang0) {
+s32 func_00151A60(EnLOCAL_DATA *arg0, f32 ang0) {
     f32 a;
-    Enemy *e;
+    EnLOCAL_DATA *e;
     register f32 *p;
     register f32 d;
-    register Model *q;
+    register SubCharacter *q;
     f32 *t;
     f32 ang;
 
     e = arg0;
     ang = ang0;
     p = func_00145A10(arg0);
-    t = e->model->pos;
+    t = &e->scp->pos.x;
     d = func_00149050(e, p, t);
     if (d >= 0.0f) {
         return 0;
     }
 #ifdef VERSION_2001
-    q = e->model;
+    q = e->scp;
     asm {
         lwc1 d, 0(p)
         lwc1 f8, 0x20(q)
@@ -62,7 +56,7 @@ s32 func_00151A60(Enemy *arg0, f32 ang0) {
         .word 0x46150544
     }
 #else
-    q = e->model;
+    q = e->scp;
     asm {
         addiu a1, q, 32
         lwc1 d, 0(p)

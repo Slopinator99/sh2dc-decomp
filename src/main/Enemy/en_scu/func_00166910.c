@@ -2,27 +2,27 @@
 /* enSCUCtrlAmbush (src/Enemy/en_scu.c, beta debug symbols, align) */
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef struct { s8 p0[0x20]; f32 x20[4]; f32 x30; f32 x34; } Chr;
 typedef struct { f32 x0; f32 x4; f32 x8; f32 xC; f32 x10; f32 x14; f32 x18; } Area;
-typedef struct { s8 p0[2]; s8 x2; s8 x3; s8 x4; s8 p5[5]; u8 xA; s8 xB; s16 xC; s8 pE[6]; s32 x14; s8 p18[8]; Chr *x20; f32 x24; f32 x28; s8 p2C[0xB4]; Area *xE0; } Enemy;
-s32 enCheckDamage(Enemy *);
-void func_001697E0(Enemy *, s32);
-void func_001698E0(Enemy *, s32);
-void func_00169D00(Enemy *);
-s32 func_001693A0(Enemy *);
+s32 enCheckDamage(EnLOCAL_DATA *);
+void func_001697E0(EnLOCAL_DATA *, s32);
+void func_001698E0(EnLOCAL_DATA *, s32);
+void func_00169D00(EnLOCAL_DATA *);
+s32 func_001693A0(EnLOCAL_DATA *);
 void enInitPath(f32 *, f32);
-s32 enSetPath(Enemy *, f32 *, f32 *);
+s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
 f32 enCalcAngleDifference(f32, f32);
 f32 enSCUGetRotSpeed(void);
 void enMoveAngle(f32 *, f32);
 f32 shAngleRegulate(f32);
-f32 enGetPlayerDirection(Enemy *);
-f32 *func_00145A10(Enemy *);
-void enAddHP(Enemy *, f32);
-void enSCUAutoRecovery(Enemy *);
+f32 enGetPlayerDirection(EnLOCAL_DATA *);
+f32 *func_00145A10(EnLOCAL_DATA *);
+void enAddHP(EnLOCAL_DATA *, f32);
+void enSCUAutoRecovery(EnLOCAL_DATA *);
 
-void enSCUCtrlAmbush(Enemy *p) {
+void enSCUCtrlAmbush(EnLOCAL_DATA *p) {
     VuVec v;
     f32 *q;
     Area *w;
@@ -31,88 +31,88 @@ void enSCUCtrlAmbush(Enemy *p) {
     s16 z;
     s32 n;
 
-    w = p->xE0;
+    w = (Area *)p->u.scu.ambush;
     if (enCheckDamage(p)) {
-        p->x2 = 8;
-        p->x3 = 0;
+        p->mlv = 8;
+        p->slv = 0;
         return;
     }
-    switch (p->x3) {
+    switch (p->slv) {
     case 0:
         func_001697E0(p, 1);
-        enInitPath(&p->x24, p->x20->x34);
-        p->x3++;
+        enInitPath(&p->path.angle, p->scp->rot.y);
+        p->slv++;
         break;
     case 1:
     case 2:
         v[0] = w->x10;
         v[2] = w->x14;
-        v[1] = p->x20->x20[1];
-        q = p->x20->x20;
+        v[1] = p->scp->pos.y;
+        q = &p->scp->pos.x;
         enSetPath(p, v, q);
-        if (p->x4 & 2) {
-            if (p->x3 == 1 && enCalcAngleDifference(p->x28, p->x20->x34) > 1.5707964f) {
-                enInitPath(&p->x24, 3.1415927f + p->x20->x34);
-                p->x3 = 2;
+        if (p->sslv & 2) {
+            if (p->slv == 1 && enCalcAngleDifference(p->path.markangle, p->scp->rot.y) > 1.5707964f) {
+                enInitPath(&p->path.angle, 3.1415927f + p->scp->rot.y);
+                p->slv = 2;
                 return;
             }
-            if (p->x3 == 2 && enCalcAngleDifference(p->x28, p->x20->x34) < 1.5707964f) {
-                enInitPath(&p->x24, p->x20->x34);
-                p->x3 = 1;
+            if (p->slv == 2 && enCalcAngleDifference(p->path.markangle, p->scp->rot.y) < 1.5707964f) {
+                enInitPath(&p->path.angle, p->scp->rot.y);
+                p->slv = 1;
                 return;
             }
         }
-        enMoveAngle(&p->x24, enSCUGetRotSpeed());
-        d = p->x24;
-        if (p->x3 == 1) {
-            p->x20->x34 = d;
+        enMoveAngle(&p->path.angle, enSCUGetRotSpeed());
+        d = p->path.angle;
+        if (p->slv == 1) {
+            p->scp->rot.y = d;
         } else {
-            p->x20->x34 = shAngleRegulate(3.1415927f + d);
+            p->scp->rot.y = shAngleRegulate(3.1415927f + d);
         }
         func_00169D00(p);
-        if (p->x3 == 2) {
-            p->xC = -p->xC;
+        if (p->slv == 2) {
+            p->anim_s = -p->anim_s;
         }
-        d = vuDistXZ(v, p->x20->x20);
+        d = vuDistXZ(v, &p->scp->pos.x);
         if (d < 50.0f) {
             func_001697E0(p, 2);
-            vuCopyXYZN(p->x20->x20, v);
-            enInitPath(&p->x24, p->x20->x34);
-            p->x3 = 3;
+            vuCopyXYZN(&p->scp->pos.x, v);
+            enInitPath(&p->path.angle, p->scp->rot.y);
+            p->slv = 3;
         } else if (d > 1250.0f) {
-            p->x2 = 0;
-            p->x3 = 0;
+            p->mlv = 0;
+            p->slv = 0;
         }
         break;
     case 3:
-        p->x28 = shAngleRegulate(w->x18 + 0.5f * shAngleRegulate(enGetPlayerDirection(p) - w->x18));
-        enMoveAngle(&p->x24, enSCUGetRotSpeed());
-        p->x20->x34 = p->x24;
+        p->path.markangle = shAngleRegulate(w->x18 + 0.5f * shAngleRegulate(enGetPlayerDirection(p) - w->x18));
+        enMoveAngle(&p->path.angle, enSCUGetRotSpeed());
+        p->scp->rot.y = p->path.angle;
         vuScale(v, func_00145A10(p), 0.02f);
         x = fpToInt(v[0]);
         z = fpToInt(v[2]);
         if (x < w->x0 || z < w->x4 || x > w->x8 || z > w->xC) {
-            p->x2 = 0;
-            p->x3 = 0;
+            p->mlv = 0;
+            p->slv = 0;
             return;
         }
-        if (p->x14 == -1) {
+        if (p->anim_n == -1) {
             func_001698E0(p, 2);
             enAddHP(p, 10.0f);
-            p->xA++;
+            p->anim_loop++;
         }
         break;
     }
     enSCUAutoRecovery(p);
     n = func_001693A0(p);
-    if (n == 3 && p->xA != 0) {
-        p->x2 = 7;
-        p->x3 = 0;
+    if (n == 3 && p->anim_loop != 0) {
+        p->mlv = 7;
+        p->slv = 0;
         return;
     }
-    if (n != 0 && p->x3 <= 2) {
-        p->x2 = 2;
-        p->x3 = 0;
+    if (n != 0 && p->slv <= 2) {
+        p->mlv = 2;
+        p->slv = 0;
 #if defined(VERSION_2001) || defined(VERSION_SAIGO)
         asm { nop }
 #endif

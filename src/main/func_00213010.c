@@ -1,16 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef struct {
-    char pad000[0x30];
-    float rot[4];      /* 0x030 */
-    char pad040[0xE0];
-    float x120[4];     /* 0x120 */
-} Sub;
-typedef struct Enemy {
-    char pad0[8];
-    signed char x8;    /* 0x08 */
-    char pad9[0x17];
-    Sub *sub;          /* 0x20 */
-} Enemy;
+#include "enemy_work.h"
+#include "sub_character.h"
 float func_00175200(float *v);  /* shAtanV */
 float func_001751B0(float a);   /* shAngleRegulate */
 
@@ -19,17 +9,17 @@ inline float fabsf(register float x) {
     return x;
 }
 
-int func_00213010(Enemy *e) {
+int func_00213010(EnLOCAL_DATA *e) {
     float a;
     int front;
 
-    a = func_001751B0(func_00175200(e->sub->x120) - e->sub->rot[1]);
+    a = func_001751B0(func_00175200(e->scp->battle.vec) - e->scp->rot.y);
     if (!(fabsf(a) <= 1.5707964f)) {
         front = 0;
     } else {
         front = 1;
     }
-    switch (e->x8) {
+    switch (e->last_atk) {
     case 4:
     case 6:
         return front + 7;

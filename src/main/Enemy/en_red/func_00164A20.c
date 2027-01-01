@@ -2,6 +2,8 @@
 /* enREDCanSeeCharacter (src/Enemy/en_red.c, beta debug symbols, align) */
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,17 +19,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-typedef struct {
-    s8 pad0[0x20];
-    f32 pos[4];
-    s8 pad30[4];
-    f32 rot;
-} Model;
-typedef struct {
-    s8 pad0[0x20];
-    Model *model;
-} Enemy;
-f32 func_00149050(Enemy *, f32 *, f32 *);
+f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
 f32 func_001651A0(void);
 f32 func_001751B0(f32);
 f32 func_00146190(f32 *, f32 *);
@@ -41,14 +33,14 @@ extern Rect D_0058B210[];
 extern s32 D_0058B2D4;
 
 #pragma peephole off
-s32 func_00164A20(Enemy *arg0, Model *m) {
+s32 func_00164A20(EnLOCAL_DATA *arg0, SubCharacter *m) {
     s32 i;
     register f32 *p;
     register f32 d;
     f32 z;
     f32 a;
     f32 x;
-    Enemy *e;
+    EnLOCAL_DATA *e;
     register f32 *q;
     Rect *r;
     f32 *u;
@@ -56,13 +48,13 @@ s32 func_00164A20(Enemy *arg0, Model *m) {
     register f32 b;
 
     e = arg0;
-    p = m->pos;
-    t = arg0->model->pos;
+    p = &m->pos.x;
+    t = &arg0->scp->pos.x;
     d = func_00149050(arg0, p, t);
     if (d >= 0.0f) {
         return 0;
     }
-    q = V2001(e->model->pos, (f32 *)e->model);
+    q = V2001(&e->scp->pos.x, (f32 *)e->scp);
     asm {
         lwc1 d, 0(p)
         lwc1 f8, V2001(0, 32)(q)
@@ -82,9 +74,9 @@ nop
     if (d > func_001651A0()) {
         return 0;
     }
-    u = e->model->pos;
+    u = &e->scp->pos.x;
     a = func_00146190(p, u);
-    a = func_001751B0(a - e->model->rot);
+    a = func_001751B0(a - e->scp->rot.y);
     b = a;
     asm {
         abs.s a, a

@@ -1,6 +1,8 @@
 /* enREDCanSeePlayer (src/Enemy/en_red.c, beta debug symbols, fill) */
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -16,52 +18,32 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-typedef struct {
-    s8 pad0[0x20];
-    f32 pos[4];
-    s8 pad30[4];
-    f32 rot;
-} Model;
-typedef struct {
-    s8 pad0[4];
-    s8 b4;
-    s8 pad5[4];
-    s8 b9;
-    s8 padA[0xA];
-    s32 i14;
-    s8 pad18[8];
-    Model *model;
-    s8 pad24[0x78];
-    f32 dist;
-    s8 padA0[0x20];
-    s32 iC0;
-} Enemy;
-f32 *func_00145A10(Enemy *);
-f32 func_00149050(Enemy *, f32 *, f32 *);
-s32 func_00145580(Enemy *);
+f32 *func_00145A10(EnLOCAL_DATA *);
+f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
+s32 func_00145580(EnLOCAL_DATA *);
 f32 func_001651A0(void);
-s32 func_00146750(Enemy *);
+s32 func_00146750(EnLOCAL_DATA *);
 f32 func_00146190(f32 *, f32 *);
 f32 func_001751B0(f32);
-s32 func_00145640(Enemy *);
+s32 func_00145640(EnLOCAL_DATA *);
 f32 func_001757A0(void);
 extern s32 D_0058B338;
 extern s32 D_0058B2DC;
 
-s32 func_00164650(Enemy *arg0) {
+s32 func_00164650(EnLOCAL_DATA *arg0) {
     register f32 b;
     f32 *t;
     f32 a;
     s32 n;
-    register V2001(f32, Model) *q;
-    Enemy *e;
+    register V2001(f32, SubCharacter) *q;
+    EnLOCAL_DATA *e;
     register f32 d;
     register f32 *p;
 
     e = arg0;
     p = func_00145A10(arg0);
     n = D_0058B338;
-    t = e->model->pos;
+    t = &e->scp->pos.x;
     d = func_00149050(e, p, t);
     if (d >= 0.0f) {
         if (n > 0 && func_00145580(e)) {
@@ -69,17 +51,17 @@ s32 func_00164650(Enemy *arg0) {
         }
         return 0;
     }
-    if (e->dist > func_001651A0()) {
+    if (e->p_dist > func_001651A0()) {
         return 0;
     }
     if (func_00146750(e) == 0) {
         return 1;
     }
-    if (e->b9 == 1 && e->i14 < 48000) {
+    if (e->anim == 1 && e->anim_n < 48000) {
         return 1;
     }
 #ifdef VERSION_2001
-    q = e->model;
+    q = e->scp;
     asm {
         lwc1 d, 0(p)
         lwc1 f8, 0x20(q)
@@ -93,7 +75,7 @@ s32 func_00164650(Enemy *arg0) {
         nop
     }
 #else
-    q = e->model->pos;
+    q = &e->scp->pos.x;
     asm {
         lwc1 d, 0(p)
         .word 0xC4A80000
@@ -106,7 +88,7 @@ s32 func_00164650(Enemy *arg0) {
         .word 0x46150544
     }
 #endif
-    a = func_001751B0(func_00146190(p, V2001(q, (f32 *)((s8 *)q + 0x20))) - e->model->rot);
+    a = func_001751B0(func_00146190(p, V2001(q, (f32 *)((s8 *)q + 0x20))) - e->scp->rot.y);
     asm {
         abs.s b, a
     }
@@ -116,10 +98,10 @@ s32 func_00164650(Enemy *arg0) {
         }
         return 1;
     }
-    if (e->b4 == 2 && d < 500.0f && b < 0.5235988f) {
+    if (e->sslv == 2 && d < 500.0f && b < 0.5235988f) {
         return 5;
     }
-    if (e->iC0 >= 3 && d < 1500.0f && b < 0.12217305f) {
+    if (e->u.red.attack_count >= 3 && d < 1500.0f && b < 0.12217305f) {
         return 3;
     }
     if (d < 900.0f && b < 0.17453292f) {

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p --orig-mfc1 */
+#include "enemy_work.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -20,28 +21,27 @@ s16 func_00146B90(s32);
 f32 func_001757A0(void);
 void func_0014AB90(s32, f32, s8 *);
 void func_0014ABC0(s32, f32, s8 *);
-typedef struct { s8 pad[0x10]; s32 flags; s8 pad14[0xC]; s8 *w; s8 pad24[0xEC - 0x24]; s16 tm; s8 last; } En;
-void func_0016D5C0(En *dp) {
+void func_0016D5C0(EnLOCAL_DATA *dp) {
     s8 k;
     s16 d = func_00206950();
 
-    if ((dp->tm -= d) > 0) {
+    if ((dp->u.tyu.count -= d) > 0) {
         return;
     }
-    dp->tm = func_00146B90(20);
-    if (dp->flags & 0x1000) {
+    dp->u.tyu.count = func_00146B90(20);
+    if (dp->flag & 0x1000) {
         do {
             k = 2.0f * func_001757A0();
-        } while (k == dp->last);
-        func_0014AB90(k + 0x2FA8, 0.1f, dp->w + 0x20);
-        func_0014ABC0(k + 0x2FA8, 0.2f, dp->w + 0x20);
+        } while (k == dp->u.tyu.moves);
+        func_0014AB90(k + 0x2FA8, 0.1f, (s8 *)dp->scp + 0x20);
+        func_0014ABC0(k + 0x2FA8, 0.2f, (s8 *)dp->scp + 0x20);
     } else {
         do {
             k = 8.0f * func_001757A0();
-        } while (k == dp->last);
+        } while (k == dp->u.tyu.moves);
         if (!(D_0058B2DC & 2)) {
-            func_0014AB90(k + 0x2FA8, 0.1f, dp->w + 0x20);
+            func_0014AB90(k + 0x2FA8, 0.1f, (s8 *)dp->scp + 0x20);
         }
     }
-    dp->last = k;
+    dp->u.tyu.moves = k;
 }

@@ -1,6 +1,8 @@
 /* enCheckPlayerHitEyes (src/Enemy/en_common.c, beta debug symbols, align) */
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -17,30 +19,16 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 
 typedef struct {
-    s8 pad0[0x20];
-    f32 pos[4];
-    s8 pad30[0x74];
-    f32 eye;
-} Head;
-typedef struct {
-    s8 pad0[0x160];
-    Head *head;
-} Model;
-typedef struct {
-    s8 pad0[0x20];
-    Model *model;
-} Enemy;
-typedef struct {
     s32 hit;
     s8 pad4[0xC];
     f32 p10[4];
     f32 p20[4];
 } EyeHit;
-void func_0013B9F0(EyeHit *, Head *, f32 *, f32 *, s32);
+void func_0013B9F0(EyeHit *, SubCharacter *, f32 *, f32 *, s32);
 extern EyeHit D_0058B2F0;
 
 #pragma peephole off
-f32 enCheckPlayerHitEyes(Enemy *e, register f32 *target) {
+f32 enCheckPlayerHitEyes(EnLOCAL_DATA *e, register f32 *target) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     EyeHit *h;
@@ -50,10 +38,10 @@ f32 enCheckPlayerHitEyes(Enemy *e, register f32 *target) {
     register f32 *q;
     register f32 d;
     f32 y;
-    Head *hd;
+    SubCharacter *hd;
 
     h = &D_0058B2F0;
-    s = V2001(e->model->head->pos, (f32 *)e->model->head);
+    s = V2001(&e->scp->battle.target->pos.x, (f32 *)e->scp->battle.target);
     pa = a;
     asm {
         lq t7, V2001(0, 32)(s)
@@ -64,10 +52,10 @@ f32 enCheckPlayerHitEyes(Enemy *e, register f32 *target) {
         lq t7, 0(target)
         sq t7, 0(pb)
     }
-    y = e->model->head->eye;
+    y = e->scp->battle.target->eye_y;
     a[1] = y;
     b[1] = y;
-    hd = e->model->head;
+    hd = e->scp->battle.target;
     func_0013B9F0(h, hd, pa, pb, 0);
     if (h->hit == 0) {
         pa = a;
