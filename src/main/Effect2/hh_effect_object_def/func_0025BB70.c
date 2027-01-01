@@ -18,7 +18,6 @@ char *func_002887B0(int a);
 char *func_002887D0(char *p, int size, int align);
 int func_001B8E10(void);        /* RoomNameJms */
 void func_001EA410(const char *fmt, ...);
-extern char D_003C90E0[];
 
 int func_0025BB70(MemoryPool *pools, MemoryPoolDesc *desc, unsigned int n) {
     unsigned int i;
@@ -65,6 +64,6 @@ int func_0025BB70(MemoryPool *pools, MemoryPoolDesc *desc, unsigned int n) {
         i++;
         asm { nop }
     }
-    func_001EA410(D_003C90E0, (unsigned int)(p - start) >> 10);
+    func_001EA410("Object Work Allocate Size = %d kB\n", (unsigned int)(p - start) >> 10);
     return r;
 }

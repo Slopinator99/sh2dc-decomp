@@ -11,11 +11,10 @@ typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x4
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
-extern char D_003CBE50[];
 typedef struct { s32 x0, x4, x8, xC, x10; } Dm;
 #define MPEG_CTX C
 #define MPEG_HANDLE struct Q *
 #include "mpeg_2001.h"
-s32 func_002B79D8(MPEG_P_ Dm *p) { MPEG_LOCAL char s[0x100]; s32 r; if (c->xE0) r = c->xDC >= p->x4 && c->xE0 >= p->x8; else r = c->xE4 >= p->xC * p->x10; if (!r) { func_0029AF08(s, D_003CBE50, p->x4, p->x8); func_002BA850(MPEG_A_ s); } return r; }
+s32 func_002B79D8(MPEG_P_ Dm *p) { MPEG_LOCAL char s[0x100]; s32 r; if (c->xE0) r = c->xDC >= p->x4 && c->xE0 >= p->x8; else r = c->xE4 >= p->xC * p->x10; if (!r) { func_0029AF08(s, "Too small buffer size for %dx%d picture\n", p->x4, p->x8); func_002BA850(MPEG_A_ s); } return r; }

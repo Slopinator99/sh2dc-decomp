@@ -73,7 +73,6 @@ extern f32 D_0039B898, D_0039B8A0, D_0039B8A8, D_0039B8B0, D_0039B8B8, D_0039B8C
 extern f32 D_0039B8D0, D_0039B8D8, D_0039B8E0, D_0039B8E8, D_0039B8F0, D_0039B8F8;
 extern u32 D_011F6600;
 extern char D_011F6610[];
-extern char D_003C9080[], D_003C9088[], D_003C9090[], D_003C9098[];
 s32 func_002C1DF0(f32);
 s32 func_0029AF08(char *, const char *, ...);
 void func_0025B9E0(s32, s32, char *);
@@ -193,13 +192,13 @@ u32 func_002508F0(void *pBlock, ImpactQueue_Element *pElement) {
         func_0025BA10();
         {
             WaveArea_Infomeation *pArea_Info = &D_0039B740[D_011F6600];
-            func_0029AF08(D_011F6610, D_003C9080, func_002C1DF0(pArea_Info->World_Location[0]));
+            func_0029AF08(D_011F6610, "x = %f\n", func_002C1DF0(pArea_Info->World_Location[0]));
             func_0025B9E0(0x100, 0xE8, (char *)D_011F6610);
-            func_0029AF08(D_011F6610, D_003C9088, func_002C1DF0(pArea_Info->World_Location[1]));
+            func_0029AF08(D_011F6610, "y = %f\n", func_002C1DF0(pArea_Info->World_Location[1]));
             func_0025B9E0(0x100, 0xF0, (char *)D_011F6610);
-            func_0029AF08(D_011F6610, D_003C9090, func_002C1DF0(pArea_Info->World_Location[2]));
+            func_0029AF08(D_011F6610, "z = %f\n", func_002C1DF0(pArea_Info->World_Location[2]));
             func_0025B9E0(0x100, 0xF8, (char *)D_011F6610);
-            func_0029AF08(D_011F6610, D_003C9098, D_011F6600);
+            func_0029AF08(D_011F6610, "i = %d\n", D_011F6600);
             func_0025B9E0(0x100, 0x100, (char *)D_011F6610);
             if (func_0025B950(1, 0, 0x1000)) {
                 D_011F6600 = 0;

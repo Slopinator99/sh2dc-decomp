@@ -1,7 +1,4 @@
 #include "version.h"
-extern char D_003C3240[];
-extern char D_003C3260[];
-extern char D_003C3280[];
 extern int D_010F1680;
 int sd_setpath();
 int SeForceWait();
@@ -30,15 +27,15 @@ void func_001987E0(int a0, int a1, int a2) {
     s1 = a1;
     s0 = a2;
     if (c1 != 0) goto L001988BC;
-    c2 = verbose(2, D_003C3240);
-    c3 = verbose(2, D_003C3260, s2);
+    c2 = verbose(2, "sh_sound.c:" V2001("185", "184") "> ==========1\n");
+    c3 = verbose(2, "sh_sound.c:" V2001("187", "186") "> sector: %d\n", s2);
     if (s0 == 0) goto L00198854;
     c4 = sd_setpath(s0);
 L00198854:
     c5 = shSdInit();
     c6 = shSdCall(0x3e8, s2, s1, 0);
     c7 = shSdCall(0x411, 0, 0, 0);
-    c8 = verbose(2, D_003C3280);
+    c8 = verbose(2, "sh_sound.c:" V2001("197", "196") "> ==========2\n");
     c9 = shSdStat();
     c10 = SeForceWait();
 

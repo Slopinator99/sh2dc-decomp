@@ -16,9 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 int func_001D1B60();
 int func_00264180();
 int func_00264370();
-extern s8 D_003C9318;
-extern s8 D_003C9330;
-extern s8 D_003C9360;
 
 s32 func_00264370(s32 slot, s32 mapid, s8 *addr, s32 size) {
     s32 temp_v0;
@@ -26,13 +23,13 @@ s32 func_00264370(s32 slot, s32 mapid, s8 *addr, s32 size) {
     temp_v0 = func_00264180(slot + 1, mapid, addr, size);
     switch (temp_v0) {
     case 1:
-        func_001D1B60(1, &D_003C9318, slot);
+        func_001D1B60(1, "- cam(%d)\n", slot);
         break;
     case 2:
-        func_001D1B60(1, &D_003C9330, slot, mapid, addr, size);
+        func_001D1B60(1, " +cam(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
         break;
     case 3:
-        func_001D1B60(1, &D_003C9360, slot, mapid, addr, size);
+        func_001D1B60(1, "-+cam(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
         break;
     }
     return temp_v0;

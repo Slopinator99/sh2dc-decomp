@@ -24,7 +24,6 @@ s32 func_00206950(void); void func_00100B20(An *, s32, s32, s32); s32 func_00100
 typedef struct Q4 { f32 v[4]; } Q4;
 static void func_00100140(Mat *a, Mat *b, Mat *c, f32 t) { s32 i; for (i = 0; i < 4; i++) { Q4 p = ((Q4 *)b)[i]; Q4 q = ((Q4 *)c)[i]; ip((f32 *)&((Q4 *)a)[i], (f32 *)&p, (f32 *)&q, t); } }
  void func_00104850(Skl *); void func_001EA410(char *, ...);
-extern char D_003BD848[];
 s32 func_00102020(An *, s32);
 #define CALC0(P_) func_001002D0(P_, ap->x0, 0, &adr)
 #define CALC1(P_) func_001002D0(P_, ap->x0, 1, &adr)
@@ -139,6 +138,6 @@ s32 func_00102020(An *ap, s32 type) {
         case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: func_00100B20(ap, 3, 2, 1); break;
         }
     }
-    if (ap->x18 < 0) func_001EA410(D_003BD848, ap->x18, ap->x31);
+    if (ap->x18 < 0) func_001EA410("%d %d \n", ap->x18, ap->x31);
     return 0;
 }

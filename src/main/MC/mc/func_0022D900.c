@@ -16,7 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 M2C_UNK func_0029AF08();
 extern s8 D_003776F0;
-extern M2C_UNK D_003C8A40;
 extern s8 *D_011F3300;
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
@@ -61,6 +60,6 @@ void func_0022D900(s64 arg0) {
         var_a1++;
         var_v1++;
     }
-    func_0029AF08(var_v1, &D_003C8A40, (s8)arg0 + 1);
+    func_0029AF08(var_v1, "%d", (s8)arg0 + 1);
 }
 #endif

@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import apply_names
 import link_pal
+import literals
 import srcpaths
 
 VRAM = 0x100000
@@ -38,7 +39,8 @@ class Obj:
     """What the check needs from an ELF object."""
 
     def __init__(self, path):
-        d = path.read_bytes()
+        raw = path.with_suffix(".raw.o")  # as compiled: tools/literals.py
+        d = (raw if raw.exists() else path).read_bytes()
         sh = link_pal.sections(d)
         self.data = [d[s[4]:s[4] + s[5]] if s[1] != 8 else bytes(s[5]) for s in sh]
         self.kind = [s[10] for s in sh]
@@ -53,6 +55,12 @@ class Obj:
         for s in sh:
             if s[1] == 9:
                 self.rel[s[7]] = [(o, i >> 8, i & 255) for o, i in struct.iter_unpack("<II", d[s[4]:s[4] + s[5]])]
+
+
+        self.literals = literals.literals(d, path.stem)[0]
+        for (sec, v), (_, size) in self.literals.items():
+            if not any(s[4] == sec and s[1] == v and s[3] == 1 for s in self.syms):
+                self.syms.append((f"string+{v:#x}", v, size, 1, sec))
 
 
 OBJS = {}
@@ -86,6 +94,8 @@ class Check:
                 self.move.exact = {int(r[2], 0): int(r[0], 0) for r in rows if r[2] != "-"}
                 self.gone = {s for s, _ in FUNCS} - self.move.exact.keys()
 
+        self.placed = {}  # name of a literal (tools/literals.py) -> address
+        self.bad = []  # (file, our bytes, address) of what differs, for scripts
         self.files = self.file_table()
 
     def file_table(self):
@@ -205,7 +215,10 @@ class Check:
             real = self.rom[base - VRAM:base - VRAM + size]
             if mine == real:
                 self.claims.append((base, base + size, file, bytes(mine)))
+                if (sec, v) in o.literals:
+                    self.placed[o.literals[sec, v][0]] = base
             else:
+                self.bad.append((file, bytes(mine), base))
                 p = next(i for i in range(size) if mine[i] != real[i])
                 self.errors.append(f"{file}: {sym[0]} differs at {base + p:#x} (+{p:#x}): {mine[p:p + 8].hex()} is {real[p:p + 8].hex()}")
         for (sec, v), (name, size) in objects.items():
@@ -252,6 +265,12 @@ def check(version):
             sys.exit(f"{p} is missing: build {version} first")
         c.run(p, src.relative_to(ROOT).as_posix())
     return c
+
+
+def placed(version):
+    """name -> address of every literal proven in this version, for the link"""
+    setup()
+    return check(version).placed
 
 
 def setup():

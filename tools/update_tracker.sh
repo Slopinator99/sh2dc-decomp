@@ -2,12 +2,11 @@
 # Updates the progress tracker only if the matched code is proven:
 #   1. make link                          main executable is byte-identical
 #   2. tools/link_overlay.py --all        every overlay is byte-identical
-#   3. make pal                           the Director's Cut matches (only if its files are there)
-#   4. tools/link_pal.py pal-2001, ntsc-u-2001, ntsc-j-2001 and ntsc-j-saigo   counts what matches in the 2001 releases (in progress),
-#                                         tools/link_overlay_pal.py does the same for their overlays
-#   5. the same for ntsc-k              Korea matches
-#   6. tools/check_data.py               data made from source is equal to the original, in every version
-#   7. tools/progress.py --write ...      gauges, report and README links
+#   3. tools/link_pal.py and tools/link_overlay_pal.py   every other version whose files are there matches, main
+#                                         executable and overlays (three versions at a time)
+#   4. tools/check_tables.py              case labels against the original jump tables
+#   5. tools/check_data.py               data made from source is equal to the original, in every version
+#   6. tools/progress.py --write ...      gauges, report and README links
 # If a check fails, nothing is written. Nothing is committed or pushed.
 # Needs `make split` and `make overlays` to have been run.
 # Run from the project root inside WSL / Linux:  make tracker
@@ -29,68 +28,45 @@ before=$(snapshot)
 echo "== 1/3 main executable, 2/3 overlays (at the same time)"
 "$PYTHON" tools/link_overlay.py --all > build/tracker-overlays.log 2>&1 &
 overlays=$!
-"$MAKE" link || fail "make link failed"
+"$MAKE" -j"$(nproc)" link || fail "make link failed"
 wait $overlays || { cat build/tracker-overlays.log >&2; fail "an overlay does not match"; }
 echo "OK: $(grep -c '^OK' build/tracker-overlays.log) overlays are byte-identical to the original"
 
 # the tracker counts whatever is in src/ now, so it must be what was just linked
-if [ -f rom/pal-dc/SLES_511.56 ] && [ -d rom/pal-dc/disc ]; then
-	echo "== Director's Cut"
-	"$MAKE" pal-objs || fail "the Director's Cut variants do not compile"
-	"$PYTHON" tools/link_overlay_pal.py --all &
-	overlays=$!
-	"$PYTHON" tools/link_pal.py || fail "the Director's Cut does not match"
-	wait $overlays || fail "a Director's Cut overlay does not match"
-else
-	echo "no Director's Cut files in rom/pal-dc: its gauge is left as it was"
-fi
+here() { [ -f "rom/$1/$2" ] && [ -d "rom/$1/disc" ]; }
+versions=
+here pal-dc SLES_511.56 && versions="$versions pal-dc" || echo "no Director's Cut files in rom/pal-dc: its gauge is left as it was"
+here pal-2001 SLES_503.82 && versions="$versions pal-2001"
+here ntsc-u-2001 SLUS_202.28 && versions="$versions ntsc-u-2001"
+here ntsc-j-2001 SLPM_650.51 && versions="$versions ntsc-j-2001"
+here ntsc-j-saigo SLPM_650.98 && versions="$versions ntsc-j-saigo"
+here ntsc-k SLKA_250.01 && versions="$versions ntsc-k"
 
-if [ -f rom/pal-2001/SLES_503.82 ]; then
-	echo "== Europe 2001 (in progress)"
-	"$MAKE" pal-2001-objs || fail "the Europe 2001 variants do not compile"
-	"$PYTHON" tools/link_overlay_pal.py pal-2001 --all &
-	overlays=$!
-	"$PYTHON" tools/link_pal.py pal-2001 || fail "Europe 2001 does not link"
-	wait $overlays || fail "the Europe 2001 overlays do not link"
-fi
+echo "== the other versions:$versions"
+targets=$(for v in $versions; do [ $v = pal-dc ] && echo pal-objs || echo $v-objs; done)
+"$MAKE" -j"$(nproc)" $targets || fail "a version does not compile"
 
-if [ -f rom/ntsc-u-2001/SLUS_202.28 ]; then
-	echo "== USA 2001 (in progress)"
-	"$MAKE" ntsc-u-2001-objs || fail "the USA 2001 variants do not compile"
-	"$PYTHON" tools/link_overlay_pal.py ntsc-u-2001 --all &
-	overlays=$!
-	"$PYTHON" tools/link_pal.py ntsc-u-2001 || fail "USA 2001 does not link"
-	wait $overlays || fail "the USA 2001 overlays do not link"
-fi
-
-if [ -f rom/ntsc-j-2001/SLPM_650.51 ]; then
-	echo "== Japan 2001 (in progress)"
-	"$MAKE" ntsc-j-2001-objs || fail "the Japan 2001 variants do not compile"
-	"$PYTHON" tools/link_overlay_pal.py ntsc-j-2001 --all &
-	overlays=$!
-	"$PYTHON" tools/link_pal.py ntsc-j-2001 || fail "Japan 2001 does not link"
-	wait $overlays || fail "the Japan 2001 overlays do not link"
-fi
-
-if [ -f rom/ntsc-j-saigo/SLPM_650.98 ]; then
-	echo "== Saigo no Uta (in progress)"
-	"$MAKE" ntsc-j-saigo-objs || fail "the Saigo no Uta variants do not compile"
-	"$PYTHON" tools/link_overlay_pal.py ntsc-j-saigo --all &
-	overlays=$!
-	"$PYTHON" tools/link_pal.py ntsc-j-saigo || fail "Saigo no Uta does not link"
-	wait $overlays || fail "the Saigo no Uta overlays do not link"
-fi
-
-if [ -f rom/ntsc-k/SLKA_250.01 ]; then
-	echo "== Korea"
-	"$MAKE" ntsc-k-objs || fail "the Korean variants do not compile"
-	"$PYTHON" tools/link_overlay_pal.py ntsc-k --all &
-	overlays=$!
-	"$PYTHON" tools/link_pal.py ntsc-k || fail "Korea does not link"
-	wait $overlays || fail "the Korean overlays do not link"
-	# finished: every line of a report is a difference
-	if grep -h . build/ntsc-k/link/report.txt build/ntsc-k/overlays/report.txt; then fail "Korea does not match"; fi
-fi
+# one version: the main executable and its overlays; every line of a report is a difference
+version() {
+	arg=$1; [ $1 = pal-dc ] && arg=
+	"$PYTHON" tools/link_overlay_pal.py $arg --all && "$PYTHON" tools/link_pal.py $arg || return 1
+	! grep -H . build/$1/link/report.txt build/$1/overlays/report.txt
+}
+# three at a time: each of them uses several processes itself
+set -- $versions
+while [ $# -gt 0 ]; do
+	running=
+	for v in $1 ${2:-} ${3:-}; do
+		version $v > build/tracker-$v.log 2>&1 &
+		running="$running $v:$!"
+		shift
+	done
+	for r in $running; do
+		wait ${r#*:} && ok=1 || ok=0
+		cat build/tracker-${r%%:*}.log
+		[ $ok = 1 ] || fail "${r%%:*} does not match"
+	done
+done
 
 echo "== case labels against the original jump tables"
 "$PYTHON" tools/check_tables.py || fail "a switch has wrong case labels"

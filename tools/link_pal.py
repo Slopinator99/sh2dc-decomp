@@ -435,6 +435,11 @@ def main():
         if m := re.fullmatch(r"(?:D|func)_(PAL_)?([0-9A-F]{8})|\w+_(PAL_)([0-9A-F]{8})", n):
             syms += f"{n} = {fixed(int(m.group(2) or m.group(4), 16)) if m.group(1) or m.group(3) else move(int(m.group(2), 16)):#x};\n"
     syms += "".join(f"PROVIDE({n} = {a:#x});\n" for n, a in added.items())
+    # string literals: tools/check_data.py compared them with the original and knows where they are in this version
+    import check_data
+    at = check_data.placed(VERSION)
+    # a function this version does not have is linked when a kept one of its file needs it: nothing is compared there
+    syms += "".join(f"{n} = {at.get(n, 0x1FF00000):#x};\n" for n in sorted(und) if n[:2] == "L_")
     syms += f"_gp = {move(us['_gp']):#x};\n"
     (OUT / "syms.ld").write_text(syms)
     # splat reads some plain numbers in the code island as addresses past the file's data (all its real pointers are to

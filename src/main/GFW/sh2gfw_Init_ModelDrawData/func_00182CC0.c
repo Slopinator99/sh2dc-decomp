@@ -20,9 +20,6 @@ M2C_UNK init_CharaTex();
 M2C_UNK init_ReverseCharaTex();
 M2C_UNK Init_WithoutCharaTex();
 M2C_UNK func_001EA410();
-extern M2C_UNK D_003C2A70;
-extern M2C_UNK D_003C2A80;
-extern M2C_UNK D_003C2AA0;
 extern M2C_UNK D_00E56400;
 
 #ifdef VERSION_2001
@@ -45,12 +42,12 @@ void sh2gfw_init_CharaModel_TextureData(void *arg0) {
 
     temp_s1 = M2C_FIELD(arg0, void **, 8);
     if (M2C_FIELD(temp_s1, u8 *, 0) != 0) {
-        func_001EA410(&D_003C2A80);
+        func_001EA410("NoTex Character" V2001(" %d", "") "\n");
         Init_WithoutCharaTex(&D_00E56400, arg0);
     } else if (callee_Check_RevChara(M2C_FIELD(temp_s1, s32 *, 4)) == 0) {
         init_CharaTex(&D_00E56400, arg0);
     } else if (M2C_FIELD(temp_s1, s32 *, 4) & 0x20) {
-        func_001EA410(&D_003C2AA0);
+        func_001EA410("Mirror Character!" V2001(" %d ", "") "\n");
         init_ReverseCharaTex(&D_00E56400, arg0);
     } else {
         init_CharaTex(&D_00E56400, arg0);
@@ -62,9 +59,9 @@ void sh2gfw_init_CharaModel_TextureData(void *arg0) {
     void *temp_s1;
 
     temp_s1 = M2C_FIELD(arg0, void **, 8);
-    func_001EA410(&D_003C2A70, M2C_FIELD(temp_s1, s32 *, 4));
+    func_001EA410("chara_id = %X\n", M2C_FIELD(temp_s1, s32 *, 4));
     if (M2C_FIELD(temp_s1, u8 *, 0) != 0) {
-        func_001EA410(&D_003C2A80, M2C_FIELD(temp_s1, s32 *, 4));
+        func_001EA410("NoTex Character" V2001(" %d", "") "\n", M2C_FIELD(temp_s1, s32 *, 4));
         Init_WithoutCharaTex(&D_00E56400, arg0);
         return;
     }
@@ -74,7 +71,7 @@ void sh2gfw_init_CharaModel_TextureData(void *arg0) {
     }
     temp_a1 = M2C_FIELD(temp_s1, s32 *, 4);
     if (temp_a1 & 0x20) {
-        func_001EA410(&D_003C2AA0, temp_a1);
+        func_001EA410("Mirror Character!" V2001(" %d ", "") "\n", temp_a1);
         init_ReverseCharaTex(&D_00E56400, arg0);
         return;
     }

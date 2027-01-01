@@ -3571,3 +3571,21 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - The table of files (3,894 names with container, offset and size, about 207 KB of the 270 KB of constants) describes the
   disc, so it is to be extracted, not written. Source refers to an entry by its path: `F_data_etc_message_...`; the check
   looks the path up in the table of each version (`include/file_entry.h`).
+
+## Strings as literals, and objects that were too old (2027-01-01)
+
+- 530 strings that the code named by address (`D_003C....`) are now ordinary literals in 263 files. Each was kept only if
+  the code of the function stays the same in every version. 74 of them differ between the versions, nearly always a line
+  number in an error message (`"filecmd.c:" EACH("1327", ...) "> %s"`, `include/each.h`).
+- The strings of one function do not lie together in the original, so `tools/literals.py` names every literal after
+  compiling (`L_<file>_...`), `tools/check_data.py` finds and proves its address in each version, and the links use that.
+- In `func_00224070` one string stays a variable: with a literal there, USA and Japan 2001 load the arguments in another
+  order.
+- **The Makefile did not know which headers a file includes.** Four functions (`0016E0B0`, `enPAPCtrlAttack` 0015FCC0,
+  `enINSMove` 00270760 and 001A4540) still had an object from before `sh_vu_inline.h` changed on 2026-12-29/30, so
+  the checks passed here, but a build from scratch of the commits since `3260d477` would have differed in these four. Now
+  `tools/deps.py` gives every object its headers, the overlay tools look at them too, and the full check was run with
+  every file compiled again.
+- Why they differed: the compiler's register choice depends on all helpers a file includes, also unused ones. New vector
+  helpers therefore go to `sh_vu_inline2.h` or into the file itself, never into `sh_vu_inline.h`.
+- `make tracker` checks three versions at a time: 1.5 minutes with everything compiled again, 4 minutes before.

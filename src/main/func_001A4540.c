@@ -32,6 +32,6 @@ void func_001A4540(s8 *arg0, void *arg1, Arg2 *arg2, f32 *arg3, s8 *arg4) {
     shMulMatrix(arg1, sp60, spA0);
     temp_v0 = (s8 *)arg1 + 0x30;
     vuUnitW(temp_v0);
-    vuCopyXYZ(temp_v0, arg4);
+    vuCopyXYZN(temp_v0, arg4);
     vwMatrixToAngleYXZ(arg0, arg1);
 }

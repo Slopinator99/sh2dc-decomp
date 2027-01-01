@@ -10,11 +10,11 @@ typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x4
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
 
 
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
-extern Cd D_01F24280; extern char D_003CC278[]; void func_002A92A0(s32);
-s32 func_002BD620(void) { s32 n; func_002AB970(0); do { if (func_002ABFE0(&D_01F24280, 0x80000701, 0) < 0) { func_001EA410(D_003CC278); for (;;) ; } n = 10000; do ; while (--n != -1); } while (D_01F24280.x24 == 0); func_002A92A0(0); return 1; }
+extern Cd D_01F24280; void func_002A92A0(s32);
+s32 func_002BD620(void) { s32 n; func_002AB970(0); do { if (func_002ABFE0(&D_01F24280, 0x80000701, 0) < 0) { func_001EA410("error \n"); for (;;) ; } n = 10000; do ; while (--n != -1); } while (D_01F24280.x24 == 0); func_002A92A0(0); return 1; }

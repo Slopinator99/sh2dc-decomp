@@ -1,6 +1,7 @@
 /* fsSubCmdRead (src/Multi_thr/filesys/filecmd.c, beta debug symbols, fill) */
 #include "jp_as_eu.h"
 #include "version.h"
+#include "each.h"
 #define ARG2 , arg2
 #define PAR2 , s32 arg2
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
@@ -105,7 +106,6 @@ fsFile* func_001C4C50();
 int func_001C5CB0();
 int func_001C5DF0();
 int func_001D1B60();
-extern s8 D_003C3D00;
 
 s32 func_001C5DF0(fsFile *fp, s8 *buf V2001S(PAR2, PAR2, )) {
     fsFile sp30;
@@ -115,6 +115,6 @@ s32 func_001C5DF0(fsFile *fp, s8 *buf V2001S(PAR2, PAR2, )) {
         return 0;
     }
     temp_s0 = func_001C5CB0(&sp30, buf V2001S(ARG2, ARG2, ));
-    func_001D1B60(3, &D_003C3D00, sp30.cd.name);
+    func_001D1B60(3, "filecmd.c:" EACH("1327", "1327", "1327", "1327", "1327", "1324", "1327") "> %s", sp30.cd.name);
     return temp_s0;
 }

@@ -16,7 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 s32 utilHeapMalloc();
 M2C_UNK func_001EA410();
 M2C_UNK func_00298670();
-extern M2C_UNK D_003C2100;
 extern s32 EfctCtrl;
 
 s32 EfctMalloc(s32 arg0) {
@@ -27,7 +26,7 @@ s32 EfctMalloc(s32 arg0) {
     }
     temp_v0 = utilHeapMalloc(EfctCtrl, arg0);
     if (temp_v0 == 0) {
-        func_001EA410(&D_003C2100);
+        func_001EA410("ef_malloc.c:36> can't allocated.\n");
     } else {
         func_00298670(temp_v0, 0, arg0);
     }

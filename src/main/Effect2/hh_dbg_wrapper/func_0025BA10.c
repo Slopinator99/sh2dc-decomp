@@ -16,8 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 s32 func_0025B950();
 M2C_UNK func_0025B9E0(s32, s32, void *);
 M2C_UNK func_0029AF08();
-extern M2C_UNK D_003C90A0;
-extern M2C_UNK D_003C90C0;
 extern u32 D_011F68B0;
 extern M2C_UNK D_011F68C0;
 extern s32 D_011F68E8;
@@ -32,8 +30,8 @@ void func_0025BA10(void) {
     if (func_0025B950(0, 0, 0x8000) != 0) {
         D_011F68B0 = 0;
     }
-    func_0029AF08(&D_011F68C0, &D_003C90A0, temp_s0);
+    func_0029AF08(&D_011F68C0, "T0_COUNT Delta = %d\n", temp_s0);
     func_0025B9E0(0x100, 0xE0, &D_011F68C0);
-    func_0029AF08(&D_011F68C0, &D_003C90C0, D_011F68B0);
+    func_0029AF08(&D_011F68C0, "T0_COUNT Max   = %d\n", D_011F68B0);
     func_0025B9E0(0x100, 0xD8, &D_011F68C0);
 }

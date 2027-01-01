@@ -2,8 +2,8 @@
 /* shCh_ASC_InitHead (src/Heap/sh2_ch_malloc.c, beta debug symbols, exact) */
 int utilHeapInit(int, int);
 void func_001EA410(char *);
-extern char D_003C2CF0[]; /* "sh2_ch_malloc.c:52> heap init error" */
-extern char D_003C2D20[]; /* "ASC-address mismatch." */
+ /* "sh2_ch_malloc.c:52> heap init error" */
+ /* "ASC-address mismatch." */
 extern int D_00FC7908;
 
 /* Probably not the original signature: the float return type (with no return statement) is only there because it
@@ -23,13 +23,13 @@ float shCh_ASC_InitHead(int addr, int size) {
         addr += 0x20;
         break;
     default:
-        func_001EA410(D_003C2CF0);
+        func_001EA410("sh2_ch_malloc.c:52> heap init error\n");
         while (1) {
         }
     }
     D_00FC7908 = utilHeapInit(addr, size);
     if (addr != D_00FC7908) {
-        func_001EA410(D_003C2D20);
+        func_001EA410("ASC-address mismatch.\n");
         while (1) {
         }
     }

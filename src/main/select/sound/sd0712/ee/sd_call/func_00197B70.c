@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 a, b, c, d; } Bd; typedef struct { s32 w0, w1, w2; f32 f3, f4, f5, f6; s32 w7; } Vx;
-extern s32 D_010F0F98, D_010F0F90, D_010F0FA0; extern s8 D_0104CDA0[]; extern volatile s8 D_01050DC0[]; extern s8 D_01050DC1[], D_003C31A0[]; extern Bd D_010F0E50, D_010F0DC0, D_010F0DD0[]; extern Vx D_010F0E60, D_010F0E80[];
+extern s32 D_010F0F98, D_010F0F90, D_010F0FA0; extern s8 D_0104CDA0[]; extern volatile s8 D_01050DC0[]; extern s8 D_01050DC1[]; extern Bd D_010F0E50, D_010F0DC0, D_010F0DD0[]; extern Vx D_010F0E60, D_010F0E80[];
 void func_002A8140(s32); void func_00197F80(s32); s32 func_0023F410(void); s32 func_0023F4C8(s32, Bd *); s32 func_002978F8(s32); void func_00240D38(s32, s32, s32); void func_0023F548(s32, Bd *, Vx *, s32); void func_002BD620(void); void func_002BD968(s32); s32 func_00197FB0(void); void func_001EA410(void *); void func_002BD760(s32, s32, ...); void func_00198090(void); void func_00197F90(s32); void func_00198110(s32);
 static inline void mk(s32 *p, s32 n) {
     *p = func_002978F8(n);
@@ -54,7 +54,7 @@ s32 func_00197B70(void) {
     func_002BD620();
     func_002BD968(5);
     if (func_00197FB0() < 0) {
-        func_001EA410(D_003C31A0);
+        func_001EA410("Sd3dMalloc Error\n");
         return -1;
     }
     func_002BD760(1, 0x8000, 0);

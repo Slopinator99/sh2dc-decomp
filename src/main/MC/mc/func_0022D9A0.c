@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 extern s8 *D_011F3300;    /* memory-card work area */
-extern s8 D_003C8A48[];   /* file name suffix */
+   /* file name suffix */
 void func_0022D8B0(s32);  /* mcSetDirName */
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
@@ -52,7 +52,7 @@ void func_0022D9A0(s32 dir, s8 n)
     s8 *d;
     s8 *s;
     d = D_011F3300 + 0x20034;
-    s = D_003C8A48;
+    s = (s8 *)"DATA-";
     callee_func_0022D8B0(dir);
     while (*d != 0)
         d++;
@@ -78,7 +78,7 @@ void func_0022D9A0(s32 dir, s8 n) {
     s8 *s;
 
     d = D_011F3300 + V2001(0x2B9D4, 0x20034);
-    s = D_003C8A48;
+    s = (s8 *)"DATA-";
     func_0022D8B0(dir);
     while (*d != 0) {
         d++;

@@ -14,7 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 M2C_UNK func_0029AF80();
-extern M2C_UNK D_003C4850;
 
 s32 func_001CABE0(s8 *arg0, s32 arg1) {
     s32 sp3C;
@@ -30,7 +29,7 @@ s32 func_001CABE0(s8 *arg0, s32 arg1) {
     } else {
         var_a0 += 1;
     }
-    func_0029AF80(var_a0, &D_003C4850, &sp3C);
+    func_0029AF80(var_a0, "%i", &sp3C);
     switch (var_s0) {
     case 0x3D:
     default:

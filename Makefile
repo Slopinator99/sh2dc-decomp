@@ -70,6 +70,10 @@ OBJS := $(SRCS:src/%.c=build/ntsc-u/src/%.o)
 
 build: $(OBJS)
 
+# the headers each object depends on, worked out again on every run
+$(shell python3 $(TOOLS)/deps.py)
+-include build/deps.mk
+
 define COMPILE
 @mkdir -p $(dir $@)
 @if head -1 $< | grep -q '^/\* CC: ee-gcc'; then \
@@ -91,6 +95,7 @@ else \
   echo "mwccps2 $$opt $<"; MWCIncludes=include $(WIBO) $$cc $$opt $(CC_FLAGS) $(VDEF_MW) -c $< -o $@ || exit 1; \
   if [ -n "$$post" ]; then python3 $(TOOLS)/mwcc_post.py $$post $@ $@ || exit 1; fi; \
 fi
+@case $@ in */src/main/*) if grep -q '"' $<; then python3 $(TOOLS)/literals.py $@; else rm -f $(@:.o=.raw.o); fi;; esac
 endef
 
 build/ntsc-u/src/%.o: src/%.c

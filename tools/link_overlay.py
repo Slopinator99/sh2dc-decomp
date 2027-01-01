@@ -18,6 +18,7 @@ AS_FLAGS = ["-EL", "-march=r5900", "-mabi=eabi", "-G=0", f"-I{ROOT / 'include'}"
 HEADER = 0x40
 sys.path.insert(0, str(ROOT / "tools"))
 import permute as P
+import deps
 
 
 def run(cmd):
@@ -40,7 +41,7 @@ def link(name):
     matched = {}
     for c in sorted((ROOT / f"src/overlays/{name}").glob("func_[0-9A-F]*.c")) if (ROOT / f"src/overlays/{name}").exists() else []:
         obj = out / (c.stem + ".o")
-        if not obj.exists() or obj.stat().st_mtime < c.stat().st_mtime:
+        if not obj.exists() or obj.stat().st_mtime < deps.newest(c):
             text = c.read_text()
             m = re.match(r"/\* CFLAGS: (.*?) \*/", text)
             built = P.compile_src(text, m.group(1) if m else "-O2,p", out)

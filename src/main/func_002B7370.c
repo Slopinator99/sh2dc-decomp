@@ -22,8 +22,6 @@ M2C_UNK func_002B6620();
 s32 func_002B6AE8();
 #endif
 M2C_UNK func_002BA850();
-extern M2C_UNK D_003CBDB8;
-extern M2C_UNK D_003CBDE0;
 
 void func_002B7370(V2001(void *arg0, void)) {
     s32 temp_v0;
@@ -54,9 +52,9 @@ void func_002B7370(V2001(void *arg0, void)) {
         func_002B6620(V2001(arg0, ));
     }
     if (func_002B6AE8(V2001(arg0 MPEG_COMMA, ) 1) != 0) {
-        func_002BA850(V2001(arg0 MPEG_COMMA, ) &D_003CBDB8);
+        func_002BA850(V2001(arg0 MPEG_COMMA, ) "load_chroma_intra_quantizer_matrix == 1");
     }
     if (func_002B6AE8(V2001(arg0 MPEG_COMMA, ) 1) != 0) {
-        func_002BA850(V2001(arg0 MPEG_COMMA, ) &D_003CBDE0);
+        func_002BA850(V2001(arg0 MPEG_COMMA, ) "load_chroma_non_intra_quantizer_matrix == 1");
     }
 }

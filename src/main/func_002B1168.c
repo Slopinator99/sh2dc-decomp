@@ -14,16 +14,15 @@ typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x4
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
 
 
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
 
-extern char D_003CBAA0[], D_003CBAB0[];
 
 s32 func_002AB970();
 void func_002ABB10();
 s32 func_002B0FC8();
-s32 func_002B1168(char *s) { char buf[0x50], *d, *p; u32 n, m; char *t = D_003CBAA0; for (p = s; *p; p++) ;  if ((u32)(p + 11 - s) > 0x50) { func_002AB1C8(D_003CBAB0, s); return 0; } func_002AB970(0); func_002ABB10(); d = buf; while (*t) *d++ = *t++; while (*s) *d++ = *s++; *d = 0; return func_002B0FC8(buf, 0); }
+s32 func_002B1168(char *s) { char buf[0x50], *d, *p; u32 n, m; char *t = "rom0:UDNL "; for (p = s; *p; p++) ;  if ((u32)(p + 11 - s) > 0x50) { func_002AB1C8("too long parameter '%s'\n", s); return 0; } func_002AB970(0); func_002ABB10(); d = buf; while (*t) *d++ = *t++; while (*s) *d++ = *s++; *d = 0; return func_002B0FC8(buf, 0); }

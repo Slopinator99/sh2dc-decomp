@@ -22,8 +22,6 @@ extern s32 D_01144FA0;
 extern s32 D_01144FB8;
 extern f32 D_01144FB0;
 extern f32 D_011444D0;
-extern u8 D_003C3C38[];
-extern u8 D_003C3C40[];
 void func_001BAF70(void);
 s32 func_00287330(void);
 void func_00287220(s32, s32, s32, s32);
@@ -51,13 +49,13 @@ s32 func_001BACC0(In *info)
     {
       if (((func_00287330() & 0xF0) != 0x20) && ((func_00287330() & 0xF0) != 0x40))
       {
-        func_001EA410(D_003C3C38);
+        func_001EA410("stream\n");
         func_00287220(0x3F4, 0, 0, 0);
         func_00287220(info->x18, 0, 0, 0);
       }
       else
       {
-        func_001EA410(D_003C3C40, func_00287330());
+        func_001EA410("stat %d\n", func_00287330());
       }
       func_00206980();
       D_01144FB8 |= 0x80;

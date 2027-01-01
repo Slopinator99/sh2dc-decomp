@@ -3,7 +3,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 w, h, cnt, pC; s64 p10[2]; u64 fl; } Mp; typedef struct { s8 p[4]; s32 a; s8 p8[0x38]; } Tg; typedef struct { s32 data; Tg *tag; } Vo;
-extern Mp D_01224640; extern Vo D_01223360; extern s32 D_01223340; extern char D_003C9C10[];
+extern Mp D_01224640; extern Vo D_01223360; extern s32 D_01223340;
 s32 func_00283490(void *); void func_00281460(void); void *func_00283C10(Vo *); s32 func_00282690(void *); void func_0027E610(void); s32 func_002B9E28(Mp *, s32, s32); void func_0027E690(void); void func_00281A90(char *); void func_0027F8C0(s32, s32, s32, s32, s32); void func_00283B90(Vo *); s32 func_002B9EF8(Mp *); void func_002B9F18(Mp *);
 s32 func_00283680(void *vd) {
     s32 r;
@@ -39,7 +39,7 @@ s32 func_00283680(void *vd) {
             D_01223340 = (mp->fl & 0x180) ? 2 : 0;
         }
         if (r < 0) {
-            func_00281A90(D_003C9C10);
+            func_00281A90("sceMpegGetPicture() decode error");
         }
         if (mp->cnt == 0) {
             for (i = 0; i < 5; i++) {

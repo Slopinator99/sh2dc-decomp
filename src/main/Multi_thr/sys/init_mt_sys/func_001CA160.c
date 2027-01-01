@@ -26,23 +26,10 @@ extern s32 D_0058B520;
 extern s32 D_0058B500;
 extern s32 D_0058B508;
 extern s32 D_0058B510;
-extern u8 D_003C41B0[];
 extern u8 D_0117D640[];
 extern u8 D_0116F640[];
 extern u8 D_01179640[];
 extern u8 D_0116EE40[];
-extern u8 D_003C41D0[];
-extern u8 D_003C41F0[];
-extern u8 D_003C4210[];
-extern u8 D_003C4230[];
-extern u8 D_003C4250[];
-extern u8 D_003C4270[];
-extern u8 D_003C4290[];
-extern u8 D_003C42B0[];
-extern u8 D_003C42D0[];
-extern u8 D_003C42F0[];
-extern u8 D_003C4310[];
-extern u8 D_003C4330[];
 extern u8 D_01173640[];
 extern u8 D_0117B640[];
 extern u8 D_01176640[];
@@ -100,7 +87,7 @@ s32 func_001CA160(void)
   if (D_0058B4E8 == 0)
   {
     func_001C7660();
-    func_001C7080(D_003C41B0);
+    func_001C7080("iop/modules/ioprp" V2001("242", "") ".img");
     D_0058B4E8 = 1;
     func_001C7540(0, mmode);
   }
@@ -108,24 +95,24 @@ s32 func_001CA160(void)
   func_001C6AA0(0x1C, D_0117D640, 0x2000, D_0116F640, 0x2000);
   func_00208720(0x1E, D_01179640, 0x2000, D_0116EE40, 0x800);
   func_001C6BE0();
-  func_001C6C70(D_003C41D0);
-  func_001C6C70(D_003C41F0);
-  func_001C6C70(D_003C4210);
-  fid = func_001C6C70(D_003C4230);
+  func_001C6C70("iop/modules/sio2man.irx");
+  func_001C6C70("iop/modules/padman.irx");
+  func_001C6C70("iop/modules/mcman.irx");
+  fid = func_001C6C70("iop/modules/mcserv.irx");
   func_001CA0D0(fid);
   EU_TEST
   {
-    func_001C6C70(D_003C4250);
-    func_001C6C70(D_003C4270);
+    func_001C6C70("iop/modules/libsd.irx");
+    func_001C6C70("iop/modules/sdrdrv.irx");
   }
   EU_TEST
   {
-    func_001C6C70((D_0058B520) ? (D_003C4290) : (D_003C42B0));
+    func_001C6C70((D_0058B520) ? ("iop/sound/sd_hd.irx") : ("iop/sound/sd_cd.irx"));
   }
   EU_TEST
   {
-    func_001C6C70(D_003C42D0);
-    func_001C6C70((D_0058B520) ? (D_003C42F0) : (D_003C4310));
+    func_001C6C70("iop/sound/sdstr.irx");
+    func_001C6C70((D_0058B520) ? ("iop/sound/soundhd.irx") : ("iop/sound/soundcd.irx"));
   }
   func_001C6D70(1);
   func_001C6DB0(D_0058B500 & 3);
@@ -135,7 +122,7 @@ s32 func_001CA160(void)
   if (func_001DAA30(1) == 0)
   {
     buf = D_00366580;
-    func_001C6830(&buf, D_003C4330);
+    func_001C6830(&buf, "iop/sound/sound.dat");
     if (D_0058B520 == 0)
     {
       func_001C7F80(fp, &buf);

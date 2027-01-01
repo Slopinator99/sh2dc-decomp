@@ -18,8 +18,6 @@ M2C_UNK func_001EA2F0();
 M2C_UNK func_002A9040();
 M2C_UNK func_002A9060();
 extern s32 D_0036E6D0;
-extern M2C_UNK D_003C5530;
-extern M2C_UNK D_003C5580;
 extern s32 D_01181020;
 extern s32 D_01181030;
 
@@ -33,9 +31,9 @@ void func_001EA380(void) {
     func_002A9040(D_0036E6D0);
     if ((temp_s0 != NULL) && (*temp_s0 != 0)) {
         if (D_01181030 != 0) {
-            var_a0 = &D_003C5530;
+            var_a0 = (M2C_UNK *)"== pre printf begin ==\n%s== pre printf end ==\nwprtfsrc.c> enable printf.\n";
         } else {
-            var_a0 = &D_003C5580;
+            var_a0 = (M2C_UNK *)"%swprtfsrc.c> enable printf.\n";
         }
         func_001EA2F0(var_a0, temp_s0);
     }

@@ -17,7 +17,6 @@ M2C_UNK func_0018EF10();
 M2C_UNK func_001EA410();
 extern M2C_UNK D_003B7CC0;
 extern s32 D_003B9E30;
-extern M2C_UNK D_003C1F90;
 extern s32 D_00452570;
 extern M2C_UNK D_00452580;
 
@@ -30,7 +29,7 @@ void func_0012E0E0(void) {
         M2C_FIELD(temp_s0, M2C_UNK **, 4) = &D_003B7CC0;
         M2C_FIELD(temp_s0, s32 *, 8) = 0x11000000;
         M2C_FIELD(temp_s0, s32 *, 0xC) = 0;
-        func_001EA410(&D_003C1F90, D_003B9E30);
+        func_001EA410("Model3:MPG1: %x\n", D_003B9E30);
         M2C_FIELD(temp_s0, s32 *, 0x10) = 0x70000000;
         M2C_FIELD(temp_s0, s32 *, 0x14) = 0;
         M2C_FIELD(temp_s0, s64 *, 0x18) = 0;

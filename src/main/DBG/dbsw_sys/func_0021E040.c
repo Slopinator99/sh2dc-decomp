@@ -33,8 +33,6 @@ typedef struct {
 } Spin;
 
 extern Spin D_00375DE0; /* "|/-\" spinner */
-extern s8 D_003C8380[];
-extern s8 D_003C83A8[];
 
 static int func_0021E040(int sw) {
     return 0;
@@ -55,7 +53,7 @@ void func_0021E0E0(CmdServStat *st, s8 *name, s32 *cnt) {
             *cnt = 0;
         }
     }
-    func_001D1510(func_0021E040(7) ? D_003C8380 : D_003C83A8, name, st->clen % 1000, c, st->id % 1000,
+    func_001D1510(func_0021E040(7) ? "%s: %3d%1c(%03d-%03d) (%3d/%3d)\n" : "%s: %3d%1c\n", name, st->clen % 1000, c, st->id % 1000,
                   st->last_id % 1000, st->qlen % 1000, st->qsize % 1000);
 }
 

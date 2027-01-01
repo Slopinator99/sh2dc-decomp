@@ -8,13 +8,10 @@ typedef struct {
     signed char g0 : 4, g1 : 4;
     unsigned short h;
 } KeyData;
-extern char D_003C8420[];
-extern char D_003C8480[];
-extern char D_003C84E0[];
 void func_001D1510(char *fmt, ...);
 
 void printR_keydata(KeyData *k) {
-    func_001D1510(D_003C8420, k->b0, k->b1, k->b2, k->b3, k->b4, k->b5, k->b6, k->b7);
-    func_001D1510(D_003C8480, k->c0, k->b7, k->c2, k->c3, k->c4, k->d0, k->d1, k->d2);
-    func_001D1510(D_003C84E0, k->e0, k->e1, k->f0, k->f1, k->f2, k->g0, k->h);
+    func_001D1510("type:%1d  DRINK:%1d\nRADIO:%1d  LIGHT:%1d\nITEM:%1d    MAP:%1d\nDECIDE:%1d CANCEL:%1d\n", k->b0, k->b1, k->b2, k->b3, k->b4, k->b5, k->b6, k->b7);
+    func_001D1510("SKIP:%1d  PAUSE:%1d\nACTION:%1d   DASH:%1d\nLSLIDE:%1d RSLIDE:%1d\nREADY:%1d   VIEW:%1d\n", k->c0, k->b7, k->c2, k->c3, k->c4, k->d0, k->d1, k->d2);
+    func_001D1510("A(X,Y):(%+1d,%+1d)\nB(X,Y):(%+1d,%+1d)\nC(X,Y):(%+1d,%+1d)\nlen:%5d\n", k->e0, k->e1, k->f0, k->f1, k->f2, k->g0, k->h);
 }

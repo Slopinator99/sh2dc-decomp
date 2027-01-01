@@ -8,7 +8,6 @@ typedef struct {
 } SifClient;
 
 extern SifClient D_010F13E0;
-extern char D_003C3180[];
 
 void func_002AB970(s32);
 s32 func_002ABFE0(SifClient *, s32, s32);
@@ -21,7 +20,7 @@ s32 SdSifInit(void) {
     func_002AB970(0);
     for (;;) {
         if (func_002ABFE0(&D_010F13E0, 0x15, 0) < 0) {
-            func_001EA410(D_003C3180);
+            func_001EA410("SoundDrv. bind error\n");
             for (;;) {
             }
         }

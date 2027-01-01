@@ -3,7 +3,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 b[2048]; } El; typedef struct { El *data; s8 *tag; s32 n; s32 st; s32 dn; s32 rb; s8 p18[0x28]; s32 sema; s32 act; } Vb;
-extern char D_003C9BF0[]; void func_002A9060(s32); void func_00281A90(char *); void func_00282270(s32); s32 func_002821A0(Vb *, s32); void func_002822F0(s8 *, s8 *, s32, s32); void func_001E9DF0(s32);
+ void func_002A9060(s32); void func_00281A90(char *); void func_00282270(s32); s32 func_002821A0(Vb *, s32); void func_002822F0(s8 *, s8 *, s32, s32); void func_001E9DF0(s32);
 s32 func_00282690(Vb *f) {
     s32 i;
     s32 idx;
@@ -17,7 +17,7 @@ s32 func_00282690(Vb *f) {
     nw = 0;
     func_002A9060(f->sema);
     if (f->act == 0) {
-        func_00281A90(D_003C9BF0);
+        func_00281A90("DMA ADD not active\n");
         return 0;
     }
     func_00282270(5);

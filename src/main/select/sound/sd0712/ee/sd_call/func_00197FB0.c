@@ -18,7 +18,6 @@ M2C_UNK func_00298670();
 M2C_UNK func_002AFF68();
 s32 func_002AFFF0();
 M2C_UNK func_002BD6E0();
-extern M2C_UNK D_003C31C0;
 extern M2C_UNK D_0104CDA0;
 extern s32 D_010F0F88;
 extern s32 D_010F0F8C;
@@ -28,7 +27,7 @@ s32 func_00197FB0(void) {
     func_002AFF68();
     D_010F0FA0 = func_002AFFF0(0x8000);
     if (D_010F0FA0 < 0) {
-        func_001EA410(&D_003C31C0);
+        func_001EA410("\nCan't alloc heap \n");
         return -1;
         asm { nop }
     }

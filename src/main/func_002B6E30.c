@@ -14,6 +14,6 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #include "mpeg_2001.h"
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
 void func_002B6E30(MPEG_P) { V2001(s32 t, mpeg_temporal) = func_002B6AE8(MPEG_A_ 10); MPG(x150) = func_002B6AE8(MPEG_A_ 3); V2001(, mpeg_delay =) func_002B6AE8(MPEG_A_ 16); if (MPG(x150) == 2 || MPG(x150) == 3) { MPG(x154) = func_002B6AE8(MPEG_A_ 1); MPG(x158) = func_002B6AE8(MPEG_A_ 3); } if (MPG(x150) == 3) { MPG(x15C) = func_002B6AE8(MPEG_A_ 1); MPG(x160) = func_002B6AE8(MPEG_A_ 3); } func_002B7210(MPEG_A); func_002B6EF8(MPEG_A); V2001(func_002B7258(c, t), func_002B7258()); }

@@ -14,8 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #include "version.h"
 #define NULL ((void *)0)
 M2C_UNK func_001D1B60();
-extern M2C_UNK D_003C9E70;
-extern M2C_UNK D_003C9E90;
 extern s32 D_01101BA4;
 extern u32 D_011377C8;
 #if defined(VERSION_JP) || defined(VERSION_SAIGO)
@@ -41,11 +39,11 @@ void func_00290120(void) {
     }
     if (var_s0 != 0) {
         if (D_01F1CCB0 == 0) {
-            func_001D1B60(1, &D_003C9E70);
+            func_001D1B60(1, "now_loading.c:56> now loading\n");
         }
         D_01F1CCB0 += 1;
         if (D_01F1CCB0 == var_s0) {
-            func_001D1B60(1, &D_003C9E90);
+            func_001D1B60(1, "now_loading.c:60> inhibit time over\n");
         } else if (var_s0 < D_01F1CCB0) {
             D_01F1CCB0 = var_s0;
         }

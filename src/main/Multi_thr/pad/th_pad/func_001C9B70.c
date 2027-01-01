@@ -1,4 +1,6 @@
 /* ThreadPad (src/Multi_thr/pad/th_pad.c, beta debug symbols, align) */
+#include "version.h"
+#include "each.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
 typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
@@ -14,9 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-extern char D_003C4060[];
-extern char D_003C4090[];
-extern char D_003C40C0[];
 extern s32 D_00366568;
 void func_001D1B60(s32, char *, ...);
 s32 func_002A9060(s32);
@@ -44,10 +43,10 @@ void func_001C9B70(s32 sema) {
     s32 b;
 
     if (sema != -1) {
-        func_001D1B60(2, D_003C4060);
+        func_001D1B60(2, "th_pad.c:" EACH("46", "46", "46", "46", "46", "42", "46") "> wait by semaphore(mtapman.irx).\n");
         func_001E9DF0(func_002A9060(sema));
     }
-    func_001D1B60(2, D_003C4090);
+    func_001D1B60(2, "th_pad.c:" EACH("51", "51", "51", "51", "51", "47", "51") "> going to init pad.\n");
     func_00191CD0();
     func_00191D00();
     func_00191D30();
@@ -57,7 +56,7 @@ void func_001C9B70(s32 sema) {
     func_00191D90(0, 0);
     func_00191D90(1, 0);
     func_00191DE0(0, 0, 1, 1, 1, 1);
-    func_001D1B60(2, D_003C40C0);
+    func_001D1B60(2, "th_pad.c:" EACH("107", "107", "107", "107", "107", "103", "107") "> finished to init pad.\n");
     func_001EA040(D_00366568);
     for (;;) {
         func_001C8C30(0);

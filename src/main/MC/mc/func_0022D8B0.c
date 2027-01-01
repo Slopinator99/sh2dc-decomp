@@ -1956,47 +1956,17 @@ extern char D_003C136C[];
 extern char D_003C1370[];
 extern char D_003C1380[];
 extern char D_003C1381[];
-extern char D_003C20D0[];
-extern char D_003C3240[];
-extern char D_003C3260[];
-extern char D_003C3280[];
 extern char D_003C35F0[];
 extern char D_003C3600[];
 extern char D_003C3610[];
 extern char D_003C3620[];
 extern char D_003C3630[];
 extern char D_003C3640[];
-extern char D_003C3DB0[];
 extern char D_003C3DE0[];
-extern char D_003C3DF0[];
-extern char D_003C3F10[];
-extern char D_003C3F40[];
-extern char D_003C3F70[];
-extern char D_003C3FA0[];
-extern char D_003C3FC0[];
-extern char D_003C3FF0[];
-extern char D_003C4010[];
-extern char D_003C40F0[];
-extern char D_003C4130[];
-extern char D_003C4150[];
 extern char D_003C4168[];
-extern char D_003C4808[];
-extern char D_003C4858[];
 extern int D_003C7BD0[];
-extern char D_003C83D0[];
-extern char D_003C8A50[];
-extern char D_003C8A58[];
 extern char d[];
-extern char D_003C9180[];
-extern char D_003C9190[];
-extern char D_003C91A8[];
 extern char execEnv_hd_merge_file[];
-extern char D_003C96F0[];
-extern char D_003C9720[];
-extern char D_003C9750[];
-extern char D_003C9C38[];
-extern char D_003C9C48[];
-extern char D_003C9C58[];
 extern int D_003CC700;
 extern char D_003CC8D0[];
 extern char D_003D0708[];
@@ -2792,7 +2762,6 @@ extern s32 * D_01F22670;
 extern s32 D_01F25434;
 M2C_UNK func_0029AF08();
 extern M2C_UNK D_003776F0;
-extern M2C_UNK D_003C8A38;
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 /* the American release of 2001 writes the name character by character */
@@ -2824,6 +2793,6 @@ void mcSetDirName(s32 a0)
 }
 #else
 void mcSetDirName(s32 arg0) {
-    func_0029AF08(D_011F3300 + V2001(0x2B9D4, 0x20034), &D_003C8A38, &D_003776F0, (s8)arg0 + 1);
+    func_0029AF08(D_011F3300 + V2001(0x2B9D4, 0x20034), "/%s%d/", &D_003776F0, (s8)arg0 + 1);
 }
 #endif

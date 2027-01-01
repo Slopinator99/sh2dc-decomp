@@ -14,8 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-extern char D_003C3E20[];
-extern char D_003C3E40[];
 void func_001D1B60(s32, char *, ...);
 s32 func_001C7880(s32);
 s32 func_001C76E0(void);
@@ -28,7 +26,7 @@ s32 func_001C78E0(s32 arg0) {
     retry = 20;
     while (func_001C7880(arg0) == 0) {
         if (retry-- < 0) {
-            func_001D1B60(1, D_003C3E20);
+            func_001D1B60(1, "sh_cdvd.c:345> %s: can't reboot");
             retry = 20;
         }
         for (i = 60; i > 0; i--) {
@@ -38,7 +36,7 @@ s32 func_001C78E0(s32 arg0) {
     retry = 5;
     while (func_001C76E0() == 0) {
         if (retry-- < 0) {
-            func_001D1B60(1, D_003C3E40);
+            func_001D1B60(1, "sh_cdvd.c:356> %s: can't sync iop");
             retry = 5;
         }
         for (i = 60; i > 0; i--) {

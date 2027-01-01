@@ -14,6 +14,6 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #include "mpeg_2001.h"
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
 void func_002B7FB0(MPEG_P_ Pt *p, Pt *q) { MPEG_LOCAL Pt *t, *u; s32 k = 0; if (MPG(x174) == 2) { t = p; u = q; k = 64; } else { t = q; u = p; } func_002B7D10(MPEG_A_ t, &MPEG_H->x10, &MPEG_H->x18, &MPEG_H->x20); c->x80 = MPEG_H->x10; c->x88 = 1; func_002B7D10(MPEG_A_ u, &MPEG_H->x28, &MPEG_H->x30, &MPEG_H->x38); c->x80 = MPEG_H->x28; c->x88 = 1; MPEG_H->x20 |= k; MPEG_H->x38 |= k; c->xCC = t->x5C; c->xD0 = t->x60; c->xB4 = t->x44; c->xB8 = u->x48; c->xC0 = t->x50; c->xC4 = u->x54; if (func_002B79D8(MPEG_A_ p) && p->x28 == 1 && q->x28 == 1) { p->x10 <<= 1; if (c->xB0) func_002B8878(MPEG_A_ p); else func_002B7A78(MPEG_A_ p); p->x10 >>= 1; func_002B7CE8(MPEG_A); } }

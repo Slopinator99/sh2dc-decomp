@@ -7,7 +7,7 @@ typedef struct { s8 p[0x10]; f32 pos[4], dir[4]; } Elem;
 typedef struct { s32 type, x04, x08, pad0C; f32 pos[4], dir[4], p30[2]; s32 kind, p3C; } Desc;
 void func_002497C0(Glass *, Elem *); u32 func_0029A248(void); f32 func_002A48A8(f32, f32); f32 func_002A4380(f32); u32 func_002C1CF0(f32); f64 func_002C1DF0(f32);
 void func_002BDE38(f32 *, f32 *); void func_002BDEB0(Mat4 *); void func_002BE0A0(Mat4 *, Mat4 *, f32); void func_002BDFF8(Mat4 *, Mat4 *, f32); void func_002BDB88(f32 *, Mat4 *, f32 *);
-void func_0025BF20(Desc *); void func_001EA410(s8 *, f64); extern s8 D_003C9030[];
+void func_0025BF20(Desc *); void func_001EA410(s8 *, f64);
 static inline f32 deg(f32 x) {
     return 57.295776f * x;
 }

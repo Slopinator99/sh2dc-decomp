@@ -12,23 +12,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-extern M2C_UNK D_003C8C30;
-extern M2C_UNK D_003C8C50;
-extern M2C_UNK D_003C8C70;
-extern M2C_UNK D_003C8C90;
-extern M2C_UNK D_003C8CB0;
-extern M2C_UNK D_003C8CD0;
-extern M2C_UNK D_003C8CF0;
-extern M2C_UNK D_003C8D20;
-extern M2C_UNK D_003C8D50;
-extern M2C_UNK D_003C8D80;
-extern M2C_UNK D_003C8DA0;
-extern M2C_UNK D_003C8DC0;
-extern M2C_UNK D_003C8DE0;
-extern M2C_UNK D_003C8E00;
-extern M2C_UNK D_003C8E20;
-extern M2C_UNK D_003C8E40;
-extern M2C_UNK D_003C8E60;
 
 M2C_UNK *func_00243090(u32 arg0) {
     M2C_UNK *var_v0;
@@ -36,39 +19,39 @@ M2C_UNK *func_00243090(u32 arg0) {
     var_v0 = NULL;
     switch (arg0) {
     case 0:
-        return &D_003C8C30;
+        return (M2C_UNK *)"display map-info.";
     case 2:
-        return &D_003C8C50;
+        return (M2C_UNK *)"display map-global-id.";
     case 3:
-        return &D_003C8C70;
+        return (M2C_UNK *)"display ref-pos.";
     case 4:
-        return &D_003C8C90;
+        return (M2C_UNK *)"display room-name.";
     case 5:
-        return &D_003C8CB0;
+        return (M2C_UNK *)"display room-info.";
     case 6:
-        return &D_003C8CD0;
+        return (M2C_UNK *)"display map-block.";
     case 7:
-        return &D_003C8CF0;
+        return (M2C_UNK *)"wide-screen for display map-block.";
     case 8:
-        return &D_003C8D20;
+        return (M2C_UNK *)"full-screen for display map-block.";
     case 9:
-        return &D_003C8D50;
+        return (M2C_UNK *)"display current position marker on map-block.";
     case 10:
-        return &D_003C8D80;
+        return (M2C_UNK *)"init map 0 if no clear-flag.";
     case 11:
-        return &D_003C8DA0;
+        return (M2C_UNK *)"map 0 clear-flag.";
     case 12:
-        return &D_003C8DC0;
+        return (M2C_UNK *)"init map 1 if no clear-flag.";
     case 13:
-        return &D_003C8DE0;
+        return (M2C_UNK *)"map 1 clear-flag.";
     case 14:
-        return &D_003C8E00;
+        return (M2C_UNK *)"init map 2 if no clear-flag.";
     case 15:
-        return &D_003C8E20;
+        return (M2C_UNK *)"map 2 clear-flag.";
     case 16:
-        return &D_003C8E40;
+        return (M2C_UNK *)"init map 3 if no clear-flag.";
     case 17:
-        var_v0 = &D_003C8E60;
+        var_v0 = (M2C_UNK *)"map 3 clear-flag.";
         
     default:
         return var_v0;

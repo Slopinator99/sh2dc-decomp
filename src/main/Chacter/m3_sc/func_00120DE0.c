@@ -14,7 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 M2C_UNK func_001EA410();
-extern M2C_UNK D_003C1068;
 
 s32 func_00120DE0(s32 arg0, s32 arg1) {
     s8 *p;
@@ -28,7 +27,7 @@ s32 func_00120DE0(s32 arg0, s32 arg1) {
         p = (s8 *)(arg0 + 0x1F0);
         break;
     default:
-        func_001EA410(&D_003C1068);
+        func_001EA410("error\n");
         return 0;
     }
     return M2C_FIELD(p, s32 *, 0x38);

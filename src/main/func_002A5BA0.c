@@ -19,12 +19,11 @@ M2C_UNK func_002AB1C8(void *);
 s32 func_002AC3A0(void *);
 extern s32 D_003AEE10;
 extern M2C_UNK D_003B0848;
-extern M2C_UNK D_003CB4D0;
 
 s32 func_002A5BA0(s32 arg0) {
     if (arg0 == 0) {
         if (D_003AEE10 > 0) {
-            func_002AB1C8(&D_003CB4D0);
+            func_002AB1C8("S cmd wait\n");
         }
         while (func_002AC3A0(&D_003B0848) != 0) {
             func_002A5030(0x3C);

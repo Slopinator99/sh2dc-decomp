@@ -55,7 +55,7 @@ struct __suio { struct __siov *uio_iov; s32 uio_iovcnt; s32 uio_resid; };
 struct _reent_std { s32 _errno; FILE *_stdin, *_stdout, *_stderr; };
 s32 func_00296F78(FILE *, struct __suio *); /* __sfvwrite */
 u32 func_0029B698(const char *);            /* strlen */
-extern const char D_003CA300[];             /* "\n" */
+             /* "\n" */
 #define _stdout_r(x) (((struct _reent_std *)(x))->_stdout)
 
 /* newlib _puts_r (puts.c) */
@@ -67,7 +67,7 @@ s32 func_00299760(struct _reent *ptr, const char *s)
 
   iov[0].iov_base = s;
   iov[0].iov_len = c;
-  iov[1].iov_base = D_003CA300;
+  iov[1].iov_base = "\n";
   iov[1].iov_len = 1;
   uio.uio_resid = c + 1;
   uio.uio_iov = &iov[0];

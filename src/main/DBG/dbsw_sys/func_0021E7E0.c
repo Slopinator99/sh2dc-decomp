@@ -14,13 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define NULL ((void *)0)
 M2C_UNK func_001D1510();
 s32 func_00243D40();
-extern M2C_UNK D_003C8528;
-extern M2C_UNK D_003C8530;
-extern M2C_UNK D_003C8538;
-extern M2C_UNK D_003C8540;
-extern M2C_UNK D_003C8548;
-extern M2C_UNK D_003C8550;
-extern M2C_UNK D_003C8558;
 
 void func_0021E7E0(void) {
     M2C_UNK saved_reg_s0;
@@ -31,23 +24,23 @@ void func_0021E7E0(void) {
     temp_a0 = func_00243D40() & 0xFF;
     switch (temp_a0) {
     case 0:
-        var_s0 = &D_003C8528;
+        var_s0 = (M2C_UNK *)"JPN";
         break;
     case 1:
-        var_s0 = &D_003C8530;
+        var_s0 = (M2C_UNK *)"ENG";
         break;
     case 2:
-        var_s0 = &D_003C8538;
+        var_s0 = (M2C_UNK *)"FRN";
         break;
     case 3:
-        var_s0 = &D_003C8540;
+        var_s0 = (M2C_UNK *)"GER";
         break;
     case 4:
-        var_s0 = &D_003C8548;
+        var_s0 = (M2C_UNK *)"ITA";
         break;
     case 5:
-        var_s0 = &D_003C8550;
+        var_s0 = (M2C_UNK *)"SPN";
         break;
     }
-    func_001D1510(&D_003C8558, var_s0);
+    func_001D1510((M2C_UNK *)"lang:%s\n", var_s0);
 }

@@ -16,19 +16,17 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 int func_00243E00();
 M2C_UNK func_0029AF08();
 extern u8 D_003997C3;
-extern M2C_UNK D_003C8F00;
-extern M2C_UNK D_003C8F10;
 
 s32 func_00243E00(s8 *datestr, u32 year, u32 month, u32 day) {
     switch (D_003997C3) {
     case 0:
-        func_0029AF08(datestr, &D_003C8F00, year, month, day);
+        func_0029AF08(datestr, "%04d/%02d/%02d", year, month, day);
         break;
     case 1:
-        func_0029AF08(datestr, &D_003C8F10, month, day, year);
+        func_0029AF08(datestr, "%02d/%02d/%04d", month, day, year);
         break;
     case 2:
-        func_0029AF08(datestr, &D_003C8F10, day, month, year);
+        func_0029AF08(datestr, "%02d/%02d/%04d", day, month, year);
         break;
     }
     return 10;

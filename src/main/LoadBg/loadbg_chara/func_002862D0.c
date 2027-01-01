@@ -12,8 +12,6 @@ extern s32 FcGetFileSize(Chara *file);
 extern s32 BgCharaGetBlockSize(Chara *chara);
 extern void func_001EA410();
 extern Slot D_003A8274[2];
-extern char D_003C9CA0[];
-extern char D_003C9CC0[];
 
 /* puts the two requested characters into the two slots; one of block size 2 also empties the other slot */
 void setslot(Request *req) {
@@ -35,10 +33,10 @@ void setslot(Request *req) {
             func_002861B0(chara[0], slot);
             D_003A8274[slot].x0 = chara[0];
             D_003A8274[slot].x8 = FcGetFileSize(chara[0]);
-            func_001EA410(D_003C9CA0, slot, chara[0]->x4);
+            func_001EA410("slot%d(%s) load start\n", slot, chara[0]->x4);
             if (BgCharaGetBlockSize(chara[0]) == 2) {
                 other = slot ? 0 : 1;
-                func_001EA410(D_003C9CC0, other);
+                func_001EA410("big block slot%d clear\n", other);
                 func_002861B0(chara[0], other);
                 D_003A8274[other].x0 = 0;
                 D_003A8274[other].x8 = 0;
@@ -49,7 +47,7 @@ void setslot(Request *req) {
             func_002861B0(chara[1], slot);
             D_003A8274[slot].x0 = chara[1];
             D_003A8274[slot].x8 = FcGetFileSize(chara[1]);
-            func_001EA410(D_003C9CA0, slot, chara[1]->x4);
+            func_001EA410("slot%d(%s) load start\n", slot, chara[1]->x4);
         }
     }
 }

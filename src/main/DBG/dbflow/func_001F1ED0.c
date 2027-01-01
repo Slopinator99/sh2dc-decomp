@@ -14,9 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 M2C_UNK func_001EA410();
-extern M2C_UNK D_003C6530;
-extern M2C_UNK D_003C6540;
-extern M2C_UNK D_003C6570;
 extern M2C_UNK *D_011C16D0;
 extern s64 D_011C16D8;
 extern s64 D_011C16E0;
@@ -37,9 +34,9 @@ s32 dbFlowCheck(void) {
                 D_011C16F0 = temp_v0;
                 if (temp_v0 >= 0x78) {
                     if (var_a1 == NULL) {
-                        var_a1 = &D_003C6530;
+                        var_a1 = (M2C_UNK *)"(unknown)";
                     }
-                    func_001EA410(&D_003C6540, var_a1);
+                    func_001EA410((M2C_UNK *)"dbflow.c:54> warning!! flow stopped after `%s'\n", var_a1);
                     D_011C16E8 = D_011C16D8;
                 }
             }
@@ -47,9 +44,9 @@ s32 dbFlowCheck(void) {
         } else {
             if (D_011C16E0 == D_011C16E8) {
                 if (var_a1 == NULL) {
-                    var_a1 = &D_003C6530;
+                    var_a1 = (M2C_UNK *)"(unknown)";
                 }
-                func_001EA410(&D_003C6570, var_a1);
+                func_001EA410((M2C_UNK *)"dbflow.c:76> reach at `%s'\n", var_a1);
             }
             D_011C16F0 = 0;
         }

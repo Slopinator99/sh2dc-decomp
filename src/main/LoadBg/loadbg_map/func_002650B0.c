@@ -20,10 +20,6 @@ M2C_UNK func_001EA410();
 extern s32 D_0039F560;
 extern s32 D_0039F57C;
 extern s32 D_0039F598;
-extern M2C_UNK D_003C9550;
-extern M2C_UNK D_003C9580;
-extern M2C_UNK D_003C95C0;
-extern M2C_UNK D_003C95F0;
 
 s32 func_002650B0(s32 arg0) {
     s32 addr;
@@ -37,16 +33,16 @@ s32 func_002650B0(s32 arg0) {
         if ((id != 0) && (addr != 0)) {
             if (size > 0x40000) {
                 func_00188D20(addr, size);
-                func_001D1B60(1, &D_003C9550);
+                func_001D1B60(1, "loadbg_map.c:165> GB tex: registed\n");
             } else {
-                func_001EA410(&D_003C9580, size);
+                func_001EA410("loadbg_map.c:167> GB tex: probably, illegal size(%d)!!\n", size);
             }
         } else {
-            func_001EA410(&D_003C95C0, size);
+            func_001EA410("loadbg_map.c:170> GB tex: not exist!!\n", size);
         }
     } else {
         func_00188D80();
-        func_001D1B60(1, &D_003C95F0);
+        func_001D1B60(1, "loadbg_map.c:177> GB tex: removed\n");
     }
     return 1;
 }

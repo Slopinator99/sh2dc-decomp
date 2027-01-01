@@ -4,7 +4,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
 typedef union Q { u8 b[16]; u16 h[8]; s32 w[4]; u32 u[4]; u128 q; } Q; typedef struct { s8 p[0x20]; Q *x20[0x148]; u8 x540[4]; u8 x544[0x44C]; s32 x990; s8 p994[0x7C]; Q *xA10, *xA14; s16 xA18, xA1A; s32 pA1C; Q *xA20[4]; } Bm;
-s32 func_00187680(u16); void func_001866E0(Q *, s32, Q *, Q **); void func_001EA410(s8 *); extern s8 D_003C2C00[];
+s32 func_00187680(u16); void func_001866E0(Q *, s32, Q *, Q **); void func_001EA410(s8 *);
 s32 func_001880A0(Bm *pB, Q *bp) {
     s32 i;
     s32 j;
@@ -78,7 +78,7 @@ s32 func_001880A0(Bm *pB, Q *bp) {
         pB->xA14 = b2;
     }
     if ((s32)hd.p - (s32)bp >= 0x200000) {
-        func_001EA410(D_003C2C00);
+        func_001EA410((s8 *)"Hantoumei_Over!\n");
     }
     return hd.p - bp;
 }

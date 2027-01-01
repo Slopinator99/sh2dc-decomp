@@ -16,9 +16,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 s32 func_0018AEA0();
 M2C_UNK func_001EA410();
 M2C_UNK func_00298670();
-extern M2C_UNK D_003C2D40;
-extern M2C_UNK D_003C2D60;
-extern M2C_UNK D_003C2D80;
 extern s32 D_00FC7908;
 
 s32 func_0018ACA0(s32 size) {
@@ -39,18 +36,18 @@ s32 func_0018ACA0(s32 size) {
     case 0x30:
         break;
     default:
-        func_001EA410(&D_003C2D40);
+        func_001EA410("sh2_ch_malloc.c:90> halted!\n");
         while (1) {
         }
     }
     p = func_0018AEA0(D_00FC7908, size);
     if (p & 0x3F) {
-        func_001EA410(&D_003C2D60);
+        func_001EA410("allocate buffer align error.\n");
         while (1) {
         }
     }
     if (p == 0) {
-        func_001EA410(&D_003C2D80);
+        func_001EA410("ASC-can't allocated.\n");
         while (1) {
         }
     }

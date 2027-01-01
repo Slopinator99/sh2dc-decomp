@@ -10,7 +10,7 @@ typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x4
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
 typedef struct { u8 *x0; s32 *x4; s32 x8, xC, x10, x14, x18; } U; extern U D_01F23E90[][4]; extern s32 D_003B2294, D_003B2290; typedef struct { s32 *s; s32 d, n, m; } Sd;
 u8 *func_002BB778(s32 a, s32 b) { u8 *p = D_01F23E90[a][b].x0; func_002A9918(p, p + 0x100); return p + ({ s32 f = *(s32 *)(p + 0x58) < *(s32 *)(p + 0xD8); f << 7; }); }

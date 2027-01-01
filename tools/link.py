@@ -414,6 +414,9 @@ def main():
     if not pat.search(base):
         sys.exit("ld/ntsc-u.ld: .text_main block not found")
     script = pat.sub(lambda m: sections, base)
+    # string literals: tools/check_data.py compared them with the original and knows where they are
+    import check_data
+    defsyms += [f"--defsym={n}={a:#x}" for n, a in check_data.placed("ntsc-u").items()]
     jt = "".join(f"    .jt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}({sec}) }}\n"
                  for n, (addr, obj, sec) in enumerate(rodata_at))
     jt += "".join(f"    .dt_{n:04d} {addr:#x} (NOLOAD) : {{ {obj.relative_to(ROOT).as_posix()}({sec}) }}\n"

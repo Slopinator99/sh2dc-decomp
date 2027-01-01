@@ -15,8 +15,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 M2C_UNK func_001EA410();
-extern M2C_UNK D_003C2DA0;
-extern M2C_UNK D_003C2DE0;
 
 typedef struct Blk {
     s32 size;
@@ -38,13 +36,13 @@ void func_0018AFA0(Blk *n) {
 
     if (n != NULL) {
         if ((s32)n & 0xF) {
-            func_001EA410(&D_003C2DA0);
+            func_001EA410("utilheap.c:191> illegal address error in utilHeapFree().\n");
             return;
         }
         b = n - 1;
         h = (Heap *)b->heap;
         if ((u32)h < 0x100000) {
-            func_001EA410(&D_003C2DE0, b, h);
+            func_001EA410("utilheap.c:201> illegal address error in utilHeapFree().\n", b, h);
             return;
         }
         b->heap = 0;

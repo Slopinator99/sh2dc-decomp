@@ -14,6 +14,6 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #include "mpeg_2001.h"
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
-s32 func_002B59F0(MPEG_P_ s32 n, s32 *mba, s32 *inc, s32 pmv[2][2][2]) { s32 code, q, v; MPG(x11C) = 0; func_002B6C38(MPEG_A); code = func_002B68F0(MPEG_A_ 32); if ((u32)(code - 0x101) >= 0xAF) { func_002BA818(MPEG_A_ D_003CBCD0, code); return 2; } func_002B69F8(MPEG_A_ 32); q = func_002B6CB8(MPEG_A); v = *inc = func_002B57D8(MPEG_A); if (MPG(x11C)) { func_002BA850(MPEG_A_ D_003CBCF8); return 1; } *mba = ((q << 7) + (code & 0xFF) - 1) * MPG(x12C) + v - 1; *inc = 1; MPG(x1B0) = 1; pmv[0][0][0] = pmv[0][0][1] = pmv[1][0][0] = pmv[1][0][1] = 0; pmv[0][1][0] = pmv[0][1][1] = pmv[1][1][0] = pmv[1][1][1] = 0; return 0; }
+s32 func_002B59F0(MPEG_P_ s32 n, s32 *mba, s32 *inc, s32 pmv[2][2][2]) { s32 code, q, v; MPG(x11C) = 0; func_002B6C38(MPEG_A); code = func_002B68F0(MPEG_A_ 32); if ((u32)(code - 0x101) >= 0xAF) { func_002BA818(MPEG_A_ "slice_start_code(0x%08x) out of range", code); return 2; } func_002B69F8(MPEG_A_ 32); q = func_002B6CB8(MPEG_A); v = *inc = func_002B57D8(MPEG_A); if (MPG(x11C)) { func_002BA850(MPEG_A_ "_sliceA0(): error happens"); return 1; } *mba = ((q << 7) + (code & 0xFF) - 1) * MPG(x12C) + v - 1; *inc = 1; MPG(x1B0) = 1; pmv[0][0][0] = pmv[0][0][1] = pmv[1][0][0] = pmv[1][0][1] = 0; pmv[0][1][0] = pmv[0][1][1] = pmv[1][1][0] = pmv[1][1][1] = 0; return 0; }

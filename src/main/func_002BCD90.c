@@ -10,6 +10,6 @@ typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x4
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
 void func_002BCD90(u32 **k, s32 a, s32 n) { u32 m, e, c; a = (a + 2) & 31; m = 0xFFFFFFFFu >> (32 - a); c = (u32)*k; e = (c & ~m) + (n << 2); if (e < c) { u32 t = e + 1; e = t + m; } while ((u32)*k < e) *(*k)++ = 0; }

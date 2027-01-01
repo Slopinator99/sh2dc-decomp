@@ -58,9 +58,6 @@ static s32 func_00264620(s32 idx, s32 a, void *b, void *c) {
 }
 
 int func_001D1B60();
-extern s8 D_003C9388[];
-extern s8 D_003C93A0[];
-extern s8 D_003C93D0[];
 
 s32 func_002646E0(s32 slot, s32 mapid, void *addr, void *size) {
     s32 r;
@@ -68,13 +65,13 @@ s32 func_002646E0(s32 slot, s32 mapid, void *addr, void *size) {
     r = func_00264620(slot, mapid, addr, size);
     switch (r) {
     case 1:
-        func_001D1B60(1, D_003C9388, slot);
+        func_001D1B60(1, "- cld(%d)\n", slot);
         break;
     case 2:
-        func_001D1B60(1, D_003C93A0, slot, mapid, addr, size);
+        func_001D1B60(1, " +cld(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
         break;
     case 3:
-        func_001D1B60(1, D_003C93D0, slot, mapid, addr, size);
+        func_001D1B60(1, "-+cld(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
         break;
     }
     return r;

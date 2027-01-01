@@ -55,7 +55,6 @@ unsigned int func_0025C5E0();
 int func_0025D940();
 void* func_002887B0();
 M2C_UNK func_001EA410();
-extern M2C_UNK D_003C9110;
 extern HH_Local_TextureContext D_0120CC40[];
 
 u32 func_0025C5E0(HH_Local_TextureInfomeation *pTex_Info) {
@@ -77,7 +76,7 @@ u32 func_0025C5E0(HH_Local_TextureInfomeation *pTex_Info) {
             var_s0 = 1;
         }
     } else {
-        func_001EA410(&D_003C9110);
+        func_001EA410("Texture Context Already Regist: Multiple Regist!!\n");
     }
     return var_s0;
 }

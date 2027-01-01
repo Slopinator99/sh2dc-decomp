@@ -10,8 +10,8 @@ typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x4
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
 typedef struct { u8 *x0; s32 *x4; s32 x8, xC, x10, x14, x18; } U; extern U D_01F23E90[][4]; extern s32 D_003B2294, D_003B2290; typedef struct { s32 *s; s32 d, n, m; } Sd;
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd D_01F23E40[2]; extern char D_003CC118[], D_003CC140[];
-s32 func_002BB278(s32 a) { s32 v, n, m; D_003B2290 = 1; for (;;) { func_002ABFE0(&D_01F23E40[0], 0x80000100, 0); if (D_01F23E40[0].x24) break; n = 0x10000; do ; while (--n != -1); } for (;;) { func_002ABFE0(&D_01F23E40[1], 0x80000101, 0); if (D_01F23E40[1].x24) break; n = 0x10000; do ; while (--n != -1); } v = func_002BC428(); m = v >> 8; if (m != 4) { if (D_003B2294) { func_001EA410(D_003CC118); func_001EA410(D_003CC140, 4, 0, m, v & 0xFF); } return 0; } return func_002BB3B8(a); }
+typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd D_01F23E40[2];
+s32 func_002BB278(s32 a) { s32 v, n, m; D_003B2290 = 1; for (;;) { func_002ABFE0(&D_01F23E40[0], 0x80000100, 0); if (D_01F23E40[0].x24) break; n = 0x10000; do ; while (--n != -1); } for (;;) { func_002ABFE0(&D_01F23E40[1], 0x80000101, 0); if (D_01F23E40[1].x24) break; n = 0x10000; do ; while (--n != -1); } v = func_002BC428(); m = v >> 8; if (m != 4) { if (D_003B2294) { func_001EA410("libpad: Module version mismatch "); func_001EA410("[libpad.a = %d.%d, padman.irx = %d.%d]\n", 4, 0, m, v & 0xFF); } return 0; } return func_002BB3B8(a); }

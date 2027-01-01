@@ -42,9 +42,6 @@ struct sh2gfw_VU_HEAD
 int func_00186DC0();
 int func_001D1B60();
 extern s16 D_002D6FF0[][8][16];
-extern s8 D_003C2B40;
-extern s8 D_003C2B50;
-extern s8 D_003C2B60;
 
 s32 func_00186DC0(s32 light_mode, s32 tfx, sh2gfw_GIFTAG_HEAD *pGIF_H, sh2gfw_VU_HEAD *pVU_H) {
     u8 temp_a0;
@@ -54,12 +51,12 @@ s32 func_00186DC0(s32 light_mode, s32 tfx, sh2gfw_GIFTAG_HEAD *pGIF_H, sh2gfw_VU
     }
     temp_a0 = pVU_H->vukind;
     if (temp_a0 == 3) {
-        func_001D1B60(1, &D_003C2B40);
+        func_001D1B60(1, "EnvMap!\n");
     } else if (pGIF_H->abe == 5) {
-        func_001D1B60(1, &D_003C2B50);
+        func_001D1B60(1, "BlinnEV!\n");
         pVU_H->vukind = 2;
     } else if (temp_a0 == 2) {
-        func_001D1B60(1, &D_003C2B60);
+        func_001D1B60(1, "M-Blinn!\n");
     }
     return D_002D6FF0[light_mode][pGIF_H->abe][pVU_H->vukind];
 }

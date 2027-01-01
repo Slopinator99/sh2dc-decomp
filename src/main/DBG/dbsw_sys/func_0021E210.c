@@ -26,11 +26,10 @@ int func_001C6B90();
 void func_0021E0E0();
 void func_0021E210();
 extern s32 D_00375DE8;
-extern s8 D_003C83B8;
 
 void func_0021E210(void) {
     CmdServStat sp10;
 
     func_001C6B90(&sp10);
-    func_0021E0E0(&sp10, &D_003C83B8, &D_00375DE8);
+    func_0021E0E0(&sp10, "fs", &D_00375DE8);
 }

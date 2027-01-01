@@ -10,7 +10,7 @@ typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x4
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
 typedef struct { u32 x0, x4, x8, xC; } Pk;
 s32 func_002B9398(void *p, Pk *q) { u32 a, b, d, n, i; func_002B8BE0(p, 34); a = func_002B8BE0(p, 3); func_002B8C30(p); b = func_002B8BE0(p, 15); func_002B8C30(p); d = func_002B8BE0(p, 15); func_002B8C30(p); q->x0 = func_002B8BE0(p, 9); func_002B8BE0(p, 30); n = func_002B8BE0(p, 3); q->x4 = (a << 30) | (b << 15) | d; q->x8 = (a >> 2) & 1; for (i = 0; i < n; i++) func_002B8BE0(p, 8); if (func_002B8B28(p, 32) == 0x1BB) { q->xC = 1; func_002B94E8(p, q); } else q->xC = 0; return 1; }

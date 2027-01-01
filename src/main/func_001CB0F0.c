@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "each.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
 extern volatile s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 D_01101B80, D_01101B84, D_01101B88, D_01101BA8;
 extern s32 D_0117FB48, D_0117FD00, D_0117FD04, D_0117FD08, D_0117FD10, D_0117FD18[], D_0117FD1C[], D_0117FCE8, D_0117FCE0; extern f32 D_0117FD0C, D_0117FD14;
-extern u8 D_01236254, D_01236255; extern s8 *D_0117FD84, *D_0117FD88; extern s8 D_003C4860[], D_003C4890[], D_003C48C0[], D_003C48F0[], D_003C4920[], D_003C4950[], D_003C4980[], D_003C49B0[], D_003C49E0[], D_003C4A10[], D_003D3ED0[], D_003D2718[];
+extern u8 D_01236254, D_01236255; extern s8 *D_0117FD84, *D_0117FD88; extern s8 D_003C4860[], D_003C48C0[], D_003C48F0[], D_003C4950[], D_003C49B0[], D_003C49E0[], D_003D3ED0[], D_003D2718[];
 s8 *func_001EC130(void); void func_001F0C40(void); void func_001F0D00(s32, f32); s32 func_0025D940(s8 *, s8 *); void func_00225780(void); s32 func_001C6B10(s32, s32); void func_001EA410(s8 *, ...); void func_001CB8A0(void);
 #ifdef VERSION_KR
 extern s8 D_PAL_003C4960[];
@@ -63,7 +64,7 @@ void func_001CB0F0(void) {
             D_01101B9C = 0;
             break;
         case 0:
-            func_001EA410(D_003C4890, D_0117FCE8);
+            func_001EA410((s8 *)"title.c:" EACH("709", "726", "726", "705", "663", "663", "663") "> !!! illegal fid=%d\n", D_0117FCE8);
             break;
         case -1:
             if (D_0117FCE0 % 60 == 0) {
@@ -76,7 +77,7 @@ void func_001CB0F0(void) {
             }
             break;
         default:
-            func_001EA410(D_003C4920);
+            func_001EA410((s8 *)"title.c:" EACH("722", "739", "739", "718", "676", "676", "676") "> illegal return value\n");
             break;
         }
         break;
@@ -103,7 +104,7 @@ void func_001CB0F0(void) {
             D_01101B9C = 0;
             break;
         case 0:
-            func_001EA410(D_003C4980, D_0117FCE8);
+            func_001EA410((s8 *)"title.c:" EACH("750", "767", "767", "746", "704", "704", "704") "> !!! illegal fid=%d\n", D_0117FCE8);
             break;
         case -1:
             if (D_0117FCE0 % 60 == 0) {
@@ -116,7 +117,7 @@ void func_001CB0F0(void) {
             }
             break;
         default:
-            func_001EA410(D_003C4A10);
+            func_001EA410((s8 *)"title.c:" EACH("763", "780", "780", "759", "717", "717", "717") "> illegal return value\n");
             break;
         }
         break;

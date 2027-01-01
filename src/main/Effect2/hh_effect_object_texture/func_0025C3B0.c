@@ -44,7 +44,6 @@ extern HH_Local_TextureInfomeation D_0039DB00[];
 extern int D_0120CC20[4];
 extern HH_Local_TextureContext D_0120CC40[];
 extern char *D_0039DE20[];
-extern char D_003C9110[];
 
 unsigned int func_0025C3B0(unsigned int level) {
     unsigned int r = 0;
@@ -87,7 +86,7 @@ unsigned int func_0025C3B0(unsigned int level) {
                         D_0039DE20[info->Register_Texture_ID] = buf;
                     }
                 } else {
-                    func_001EA410(D_003C9110);
+                    func_001EA410("Texture Context Already Regist: Multiple Regist!!\n");
                 }
             }
         }

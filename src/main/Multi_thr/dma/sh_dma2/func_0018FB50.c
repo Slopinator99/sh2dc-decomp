@@ -15,7 +15,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 M2C_UNK func_001D1B60();
-extern M2C_UNK D_003C2F30;
 
 s32 func_0018FB50(void) {
     s32 n = 0;
@@ -27,7 +26,7 @@ s32 func_0018FB50(void) {
         if (prev != c) {
             n++;
             if (n % 263 == 0) {
-                func_001D1B60(3, &D_003C2F30);
+                func_001D1B60(3, "sh_dma2.c:83> DMA-2 busy...\n");
             }
         }
     }

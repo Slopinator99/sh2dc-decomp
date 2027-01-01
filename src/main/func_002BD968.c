@@ -10,11 +10,11 @@ typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x4
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
 
 
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
-extern s32 D_003B2308, D_003B230C, D_003B2310, D_003B2314, D_003B2318, D_003B231C, D_003B2320, D_003B2324, D_003B2328; extern u8 D_01F242C0[], D_004074F0[]; extern char D_003CC280[]; void func_002BDA40(void); typedef struct { s32 x0; void *x4, *x8; s32 xC; void *x10; s32 x14; s32 p[2]; } Th;
-s32 func_002BD968(s32 pr) {  struct { Th t; s32 id, p[3]; } z;  D_003B2308 = 0; D_003B230C = 0; D_003B2310 = 0; D_003B2314 = 0; D_003B2318 = 0; D_003B231C = 0; D_003B2320 = 0; D_003B2324 = 0; D_003B2328 = 0; func_002BD760(1, 0xE620); z.t.x4 = (void *)func_002BDA40; z.t.x8 = D_01F242C0; z.t.xC = 0x1000; z.t.x14 = pr; z.t.x10 = D_004074F0; z.id = func_002A8E20(&z.t); if (func_002A8E40(z.id, 0) < 0) { func_001EA410(D_003CC280); return -1; } return z.id; }
+extern s32 D_003B2308, D_003B230C, D_003B2310, D_003B2314, D_003B2318, D_003B231C, D_003B2320, D_003B2324, D_003B2328; extern u8 D_01F242C0[], D_004074F0[]; void func_002BDA40(void); typedef struct { s32 x0; void *x4, *x8; s32 xC; void *x10; s32 x14; s32 p[2]; } Th;
+s32 func_002BD968(s32 pr) {  struct { Th t; s32 id, p[3]; } z;  D_003B2308 = 0; D_003B230C = 0; D_003B2310 = 0; D_003B2314 = 0; D_003B2318 = 0; D_003B231C = 0; D_003B2320 = 0; D_003B2324 = 0; D_003B2328 = 0; func_002BD760(1, 0xE620); z.t.x4 = (void *)func_002BDA40; z.t.x8 = D_01F242C0; z.t.xC = 0x1000; z.t.x14 = pr; z.t.x10 = D_004074F0; z.id = func_002A8E20(&z.t); if (func_002A8E40(z.id, 0) < 0) { func_001EA410("Can't start thread for streaming.\n"); return -1; } return z.id; }

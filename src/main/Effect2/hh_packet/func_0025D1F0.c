@@ -9,7 +9,6 @@ extern Vif1Packet D_0120D450;
 extern void *D_0120D454;
 extern QueueItem D_0120D418;
 extern void *D_0039DF00;
-extern char D_003C9150[];
 void *HH_MemoryManager_AllocateMemoryBlock_Get(int n);
 void func_002BCA00(Vif1Packet *p, void *buf);
 void func_0025D0B0(void *q);
@@ -30,7 +29,7 @@ void HH_Vif1PacketBuffer_Initialize(void) {
     item = D_0120D418;
     item.p = D_0120D454;
     if (func_0025D0D0(D_0039DF00, &item) == 0) {
-        func_001EA410(D_003C9150);
+        func_001EA410("----------Send Address Queue Over\n");
     }
     func_002BCA78(pkt, 0);
     func_002BCC30(pkt, 0);

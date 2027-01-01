@@ -24,9 +24,6 @@ M2C_UNK func_001F1120();
 M2C_UNK func_001F1B10();
 s32 func_001F1C40();
 M2C_UNK func_0029AF08();
-extern M2C_UNK D_003C6500;
-extern M2C_UNK D_003C6518;
-extern M2C_UNK D_003C6520;
 extern s32 D_00E754A0;
 extern s32 D_00E82D78;
 extern M2C_UNK D_00E82D80;
@@ -42,14 +39,14 @@ s32 func_001F1CE0(void) {
 
     temp_v0 = func_001F1C40();
     if (temp_v0 & 1) {
-        func_001EA410(&D_003C6500);
+        func_001EA410("Global_Semitrans Used!\n");
         func_001D9F60(D_00E754A0, sp48, sp4C);
     }
     if (temp_v0 & 2) {
         if (D_00E82D78 != 0) {
             func_001D9F60(D_00E82D78, sp48, sp4C);
         } else if ((func_001D0710(D_00E82D78) == 2) || (func_001D0710() == 3)) {
-            func_0029AF08(sp30, &D_003C6518, &D_003C6520);
+            func_0029AF08(sp30, "%s", "No SemiTex!");
             func_001EB250(sp30, 8, 0x42);
         }
     }

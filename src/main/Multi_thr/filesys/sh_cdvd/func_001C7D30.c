@@ -21,7 +21,6 @@ s32 func_001C81F0();
 M2C_UNK func_001D1B60();
 M2C_UNK func_002A9060();
 extern s32 D_003663B0;
-extern M2C_UNK D_003C3EF0;
 
 s32 func_001C7D30(s32 a) {
     s32 r;
@@ -40,6 +39,6 @@ s32 func_001C7D30(s32 a) {
         r = 0x31;
     } while (func_001C80E0(1) == 2);
     func_001C7220();
-    func_001D1B60(2, &D_003C3EF0, (u16)(*(volatile u16 *)0x10001800 - t));
+    func_001D1B60(2, "sh_cdvd.c:522> cd seek time:%d\n", (u16)(*(volatile u16 *)0x10001800 - t));
     return r;
 }

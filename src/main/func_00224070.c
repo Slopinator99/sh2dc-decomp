@@ -99,11 +99,13 @@ void func_00225480(signed char id);
 /* "/<save directory>/*" */
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 s8 *func_0029B580(s8 *, s8 *); void func_0029B178(s8 *, s8 *);
+/* not a literal here: USA and Japan 2001 load the arguments in another order then */
+extern s8 D_003C88C0[];
 #define MC_DIR_ALL() { D_011F3300->name[0] = '/'; func_0029B580(&D_011F3300->name[1], D_00377708); func_0029B178(D_011F3300->name, D_003C88C0); }
 #else
-#define MC_DIR_ALL() func_0029AF08(D_011F3300->name, D_003C88B8, D_00377708)
+#define MC_DIR_ALL() func_0029AF08(D_011F3300->name, (s8 *)"/%s*", D_00377708)
 #endif
-extern s8 D_003C88C0[], D_00377708[];
+extern s8 D_00377708[];
 
 static int func_00224020(s8 *a0, s8 *a1) {
     while (*a0 == *a1) {
@@ -171,7 +173,7 @@ void func_00224320(void) {
 
 typedef struct { char p0[0x11]; u8 f11; u16 h12; } McEnt;
 typedef struct { char p0[0x14]; McEnt e[15]; char p140[0x10]; u8 x150; char p151[0x87]; u64 x1D8; char p1E0[0x2B0]; u64 x490; char p498[4]; u8 x49C; } McHead;
-extern McHead *D_011F32D0; extern s8 D_003C8838[], D_003C88B8[], D_00377778[];
+extern McHead *D_011F32D0; extern s8 D_003C8838[], D_00377778[];
 void func_0022E0E0(void); void func_00225370(void); s32 func_002B2910(s32, s32, s32 *); s32 func_002B2A48(s32, s32, s32 *, s32 *, s32 *); void func_00224590(signed char); void func_002B35B0(s32, s32, s8 *); s32 func_002B2F00(s32, s32);
 void func_00227150(void); void func_00228730(void); void func_002295C0(void); void func_0022F940(void); void func_0022A940(void); void func_0022ACC0(void); void func_0022B010(void); void func_0022B4A0(void); void func_0022BD10(void); void func_0022CB20(void); void func_0022CE90(void); void func_0022D660(void); void func_0022C270(void); void func_0022C6A0(void); void func_0022AC30(void);
 s32 func_0029AF08(s8 *, s8 *, ...); void func_00230660(s8); void func_00230610(s8); void func_00224430(void); s32 func_00230700(void); void *func_002984B8(void *, void *, s32);
@@ -382,7 +384,7 @@ void func_00224760(void) {
 void func_0022D9A0(s8, s8); void func_0022AB50(s8 *); void func_0022DF50(void); void func_0022E050(void);
 void func_002B23A8(s32, s32, s8 *); void func_0022DB10(s8 *); void func_002B2BD0(s32, s32, s8 *, s32, s32, McFile *);
 
-extern unsigned char D_012361E7; extern s8 D_003C88C0[], D_00377424[], D_00377708[], D_00376F50[], *D_00377718;
+extern unsigned char D_012361E7; extern s8 D_00377424[], D_00377708[], D_00376F50[], *D_00377718;
 void func_00175B70(void *, s32); void func_0022E800(s8, s8, s8); void func_0022DB70(void); void func_00226FF0(s8); void func_0022DAC0(s8 *); 
 void func_0022D8B0(s8);
 
@@ -497,7 +499,7 @@ void func_00227150(void) {
             }
         }
         func_0022D8B0(D_011F3300->x2B376);
-        func_0029B178(D_011F3300->name, D_003C88C0);
+        func_0029B178(D_011F3300->name, (s8 *)"*");
         func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
         D_011F3300->step++;
         break;
@@ -814,7 +816,7 @@ void func_00228730(void) {
             func_002241B0();
         } else {
             func_0022D8B0(D_011F3300->x2B376);
-            func_0029B178(D_011F3300->name, D_003C88C0);
+            func_0029B178(D_011F3300->name, (s8 *)"*");
             func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
             D_011F3300->step++;
         }
@@ -1018,7 +1020,7 @@ void func_002295C0(void) {
             func_002241B0();
         } else {
             func_0022D8B0(D_011F3300->x2B376);
-            func_0029B178(D_011F3300->name, D_003C88C0);
+            func_0029B178(D_011F3300->name, (s8 *)"*");
             func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
             D_011F3300->step++;
         }
@@ -1492,7 +1494,7 @@ void func_0022CE90(void) {
             func_002241B0();
         } else {
             func_0022DAC0(D_011F3300->x2B51C);
-            func_0029B178(D_011F3300->name, D_003C88C0);
+            func_0029B178(D_011F3300->name, (s8 *)"*");
             func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
         }
         break;
@@ -1693,7 +1695,7 @@ void func_0022F940(void) {
         D_011F3300->x2B377 = 0;
         D_011F3300->x2B310 = 0;
         D_011F3300->x2B3A8[port] = 0;
-        func_0029AF08(D_011F3300->name, D_003C88B8, D_00377778);
+        func_0029AF08(D_011F3300->name, (s8 *)"/%s*", D_00377778);
         func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
         D_011F3300->step++;
         break;
@@ -1714,7 +1716,7 @@ void func_0022F940(void) {
             }
         }
         if (D_011F3300->res == 0x14) {
-            func_0029AF08(D_011F3300->name, D_003C88B8, D_00377778);
+            func_0029AF08(D_011F3300->name, (s8 *)"/%s*", D_00377778);
             func_002B2BD0(port, 0, D_011F3300->name, 1, 0x14, D_011F3300->x2400);
             break;
         }
@@ -1781,7 +1783,7 @@ void func_0022F940(void) {
             func_002241B0();
         } else {
             func_00230610(D_011F3300->x2B376);
-            func_0029B178(D_011F3300->name, D_003C88C0);
+            func_0029B178(D_011F3300->name, (s8 *)"*");
             func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
             D_011F3300->step++;
         }

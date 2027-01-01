@@ -11,7 +11,7 @@ typedef struct { u8 _0[0x10]; s32 x10; u8 _1[0x14]; s32 x28; u8 _2[0x18]; s32 x4
 typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
-extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern char D_003CBCB0[], D_003CBCD0[], D_003CBCF8[], D_003CBD18[]; extern u32 D_01F23C40[];
+extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
 
 
@@ -20,5 +20,5 @@ typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x
 #define MPEG_CTX C
 #define MPEG_HANDLE struct Q *
 #include "mpeg_2001.h"
-extern char D_003CBC58[]; void func_002B6620(MPEG_T); 
-s32 func_002B5440(MPEG_P) { s32 r = 1; Cb b, d; s64 top; u32 bp; func_002B6620(MPEG_A); while (V(0x1000B020) && !(V(0x10002010) & 0x4000)) { if (V(0x1000B420) == 0 && !(V(0x1000B400) & 0x100)) { b.x0 = 1; func_002B9FE8(MPEG_H, &b); } } bp = V(0x10002020); top = *(s64 *)0x10002030; MPG(x838) = top; if (top < 0) MPG(x83C) = (bp & 31) ? 32 - (bp & 31) : 0; else MPG(x83C) = 32; if (V(0x10002010) & 0x4000) { func_002BA850(MPEG_A_ D_003CBC58); r = 0; d.x0 = 2; func_002B9FE8(MPEG_H, &d); V(0x10002010) = 0x40000000; d.x0 = 3; func_002B9FE8(MPEG_H, &d); func_002B1AE0(); V(0x1000F590) = V(0x1000F520) | 0x10000; V(0x1000B000) = 0; V(0x1000F590) = V(0x1000F520) & ~0x10000; func_002B1B28(); V(0x1000B020) = 0; } return r; }
+ void func_002B6620(MPEG_T); 
+s32 func_002B5440(MPEG_P) { s32 r = 1; Cb b, d; s64 top; u32 bp; func_002B6620(MPEG_A); while (V(0x1000B020) && !(V(0x10002010) & 0x4000)) { if (V(0x1000B420) == 0 && !(V(0x1000B400) & 0x100)) { b.x0 = 1; func_002B9FE8(MPEG_H, &b); } } bp = V(0x10002020); top = *(s64 *)0x10002030; MPG(x838) = top; if (top < 0) MPG(x83C) = (bp & 31) ? 32 - (bp & 31) : 0; else MPG(x83C) = 32; if (V(0x10002010) & 0x4000) { func_002BA850(MPEG_A_ "Error code detected(BDEC)"); r = 0; d.x0 = 2; func_002B9FE8(MPEG_H, &d); V(0x10002010) = 0x40000000; d.x0 = 3; func_002B9FE8(MPEG_H, &d); func_002B1AE0(); V(0x1000F590) = V(0x1000F520) | 0x10000; V(0x1000B000) = 0; V(0x1000F590) = V(0x1000F520) & ~0x10000; func_002B1B28(); V(0x1000B020) = 0; } return r; }

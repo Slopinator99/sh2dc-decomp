@@ -1,26 +1,5 @@
 /* CFLAGS: -O2,p */
 /* Name string for an id (placed by address after the en_* range, called from func_0021DBB8) */
-extern char D_003C8090[];
-extern char D_003C80B0[];
-extern char D_003C80D0[];
-extern char D_003C8100[];
-extern char D_003C8120[];
-extern char D_003C8130[];
-extern char D_003C8150[];
-extern char D_003C8180[];
-extern char D_003C81B0[];
-extern char D_003C81F0[];
-extern char D_003C8220[];
-extern char D_003C8240[];
-extern char D_003C8260[];
-extern char D_003C8280[];
-extern char D_003C82A0[];
-extern char D_003C82C0[];
-extern char D_003C82E0[];
-extern char D_003C8300[];
-extern char D_003C8320[];
-extern char D_003C8338[];
-extern char D_003C8350[];
 
 char *func_0021DDE0(int id) {
     char *s;
@@ -28,67 +7,67 @@ char *func_0021DDE0(int id) {
     s = 0;
     switch (id) {
     case 0x0:
-        s = D_003C8090;
+        s = "display this help";
         break;
     case 0x1:
-        s = D_003C80B0;
+        s = "enable pad port for debug";
         break;
     case 0x2:
-        s = D_003C80D0;
+        s = "display switch indicator not-only port 1";
         break;
     case 0x3:
-        s = D_003C8100;
+        s = "display all switch pages";
         break;
     case 0x4:
-        s = D_003C8120;
+        s = "display RTC";
         break;
     case 0x5:
-        s = D_003C8130;
+        s = "display File Server status";
         break;
     case 0x6:
-        s = D_003C8150;
+        s = "display Load and Init command Server status";
         break;
     case 0x7:
-        s = D_003C8180;
+        s = "verbose at command server status";
         break;
     case 0x8:
-        s = D_003C81B0;
+        s = "display default language by ps2 system configuration";
         break;
     case 0x13:
-        s = D_003C81F0;
+        s = "diaplay special characters(0x20-0x9F)";
         break;
     case 0x9:
-        s = D_003C8220;
+        s = "display allinfo at pad(0,0)";
         break;
     case 0xA:
-        s = D_003C8240;
+        s = "display pad step at pad(0,0).";
         break;
     case 0xB:
-        s = D_003C8260;
+        s = "display paddata at pad(0,0).";
         break;
     case 0xC:
-        s = D_003C8280;
+        s = "display keydata at pad(0,0).";
         break;
     case 0xD:
-        s = D_003C82A0;
+        s = "display allinfo at pad(1,0).";
         break;
     case 0xE:
-        s = D_003C82C0;
+        s = "display pad step at pad(1,0).";
         break;
     case 0xF:
-        s = D_003C82E0;
+        s = "display paddata at pad(1,0).";
         break;
     case 0x10:
-        s = D_003C8300;
+        s = "display keydata at pad(1,0).";
         break;
     case 0x11:
-        s = D_003C8320;
+        s = "semaphore param.";
         break;
     case 0x12:
-        s = D_003C8338;
+        s = "thread param.";
         break;
     case 0x1F:
-        s = D_003C8350;
+        s = "debug menu from soft reset.";
         break;
     }
     return s;

@@ -14,8 +14,6 @@ void func_001F1EA0(const char *name);   /* ___dbFlowSetCheckPoint */
 void func_00192710(int port, int a, void *p);
 void func_001C8E50(PadWork *p);         /* shSysKeyNormalize */
 extern unsigned int D_011C1DA0;
-extern char D_003C7F60[];
-extern char D_003C7F80[];
 
 void func_002143B0(void) {
     PadWork pad;
@@ -23,7 +21,7 @@ void func_002143B0(void) {
 
     if (func_001D0710() == 1) {
         do {
-            func_001F1EA0(D_003C7F60);
+            func_001F1EA0("`dbfreeze loop'(dbfreeze.c:14)");
             func_00192710(1, 0, (PadWork *)&pad);
             func_001C8E50(&pad);
             cont = 1;
@@ -64,6 +62,6 @@ void func_002143B0(void) {
                 break;
             }
         } while (cont);
-        func_001F1EA0(D_003C7F80);
+        func_001F1EA0("`exit dbfreeze'(dbfreeze.c:44)");
     }
 }

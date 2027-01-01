@@ -14,7 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 s32 func_001E9E20(s32, s32, s8 *);
-extern M2C_UNK D_003C3030;
 
 typedef struct {
     s32 used;
@@ -30,7 +29,7 @@ s32 func_0018FEB0(void) {
 
     for (i = 0; i < 5; i++) {
         if (D_002DF7A0[i].used == 0) {
-            v = func_001E9E20(1, 1, (s8 *)&D_003C3030);
+            v = func_001E9E20(1, 1, (s8 *)"for exclusively using one of tex slots");
             if (v != -1) {
                 D_002DF7A0[i].id = v;
                 D_002DF7A0[i].used = 1;

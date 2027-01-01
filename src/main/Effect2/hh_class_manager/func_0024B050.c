@@ -57,13 +57,12 @@ s32 func_0024B0E0(Ring *r, Q64 *e) {
 }
 
 void func_001EA410();
-extern s8 D_003C9050[];
 
 s32 func_0024B9D0(s8 *mgr, Q64 *e) {
     s32 ret = 0;
 
     if (*(u32 *)e >= V2001(0x39, 0x38)) {
-        func_001EA410(D_003C9050);
+        func_001EA410("--------------------Class_Descriptor Over!!");
         for (;;) {
         }
     }

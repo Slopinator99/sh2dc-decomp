@@ -14,11 +14,10 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 M2C_UNK func_001EA410();
-extern M2C_UNK D_003C3E70;
 
 void func_001C7A10(s32 arg0) {
     if (arg0 & 0x3F) {
-        func_001EA410(&D_003C3E70, arg0);
+        func_001EA410("sh_cdvd.c:400> buffer alignment error! 0x%08x\n", arg0);
 loop_2:
         goto loop_2;
     }

@@ -6,8 +6,6 @@
 
 void ClearWeights(void *p);
 void func_001EA410();
-extern char D_003C1F20[];
-extern char D_003C1F40[];
 
 static int DataId(void *p) { return S32(p, 0); }
 
@@ -42,12 +40,12 @@ void ClusterAnimeSet(void *ca, void *data) {
     }
     id = DataId(data);
     if (id != 0x29843918 && id != 0x29853918) {
-        func_001EA410(D_003C1F20);
+        func_001EA410("ClusterAnimeSet: illegal data\n");
         return;
     }
     id = NClusters(data);
     if (id != U8(ca, 5)) {
-        func_001EA410(D_003C1F40);
+        func_001EA410("ClusterAnimeSet: n_clusters mismatch\n");
         return;
     }
     S32(ca, 0) = (int)data;

@@ -12,9 +12,9 @@ typedef struct { u64 pmode, smode2, dispfb, display, bg; } Disp;
 typedef struct { u64 FBP:9, p:55; } Fb;
 typedef struct { u64 NLOOP:15, EOP:1, p:30, PRE:1, PRIM:11, FLG:2, NREG:4; u64 REGS0:4, REGS1:60; } Tag;
 #define CHCR(a) (*(volatile u32 *)(a))
-struct Hdr { u16 x0; s16 x2, x4; s8 x6, x7; s32 x8; }; struct S { volatile s32 id; volatile s32 x4, x8, xC; u8 *x10; u8 *x14; struct { s32 p[3]; u8 *c; } *x18; }; extern char D_003CB848[], D_003CB870[], D_003CB888[], D_003CB8A0[];
+struct Hdr { u16 x0; s16 x2, x4; s8 x6, x7; s32 x8; }; struct S { volatile s32 id; volatile s32 x4, x8, xC; u8 *x10; u8 *x14; struct { s32 p[3]; u8 *c; } *x18; };
 void func_002AA3B8(void *);
 void func_002AA438(s32 code, s32 n, struct S *s) { s32 r; struct Hdr *h; switch (code) {
- case 1: case 2: if (n) { if ((u32)(s->x8 + n) > 0x140) func_002AB190(D_003CB848); n = func_002AA278(s->id, s->x14 + s->x8, n & 0xFFFF); if (n < 0) func_002AB190(D_003CB870); s->x8 += n; } else { h = (struct Hdr *)s->x14; for (n = 12; n < h->x0; n++) { *s->x18->c = s->x14[n]; func_002AA3B8(s->x18); } s->x8 = 0; } break;
- case 3: r = func_002AA2B0(s->id, s->x10, s->x4 & 0xFFFF); if (r < 0) { func_002AB190(D_003CB888, r); s->xC = 0; } else { s->x10 += r; s->x4 -= r; } break;
- case 4: if (s->x4) func_002AB190(D_003CB8A0, s->x4); s->xC = 0; break; } }
+ case 1: case 2: if (n) { if ((u32)(s->x8 + n) > 0x140) func_002AB190("TTY: packet size larger than expect\n"); n = func_002AA278(s->id, s->x14 + s->x8, n & 0xFFFF); if (n < 0) func_002AB190("TTY: receive error"); s->x8 += n; } else { h = (struct Hdr *)s->x14; for (n = 12; n < h->x0; n++) { *s->x18->c = s->x14[n]; func_002AA3B8(s->x18); } s->x8 = 0; } break;
+ case 3: r = func_002AA2B0(s->id, s->x10, s->x4 & 0xFFFF); if (r < 0) { func_002AB190("TTY: send err %d\n", r); s->xC = 0; } else { s->x10 += r; s->x4 -= r; } break;
+ case 4: if (s->x4) func_002AB190("TTY: err ti->wlen=%08x\n", s->x4); s->xC = 0; break; } }

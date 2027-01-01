@@ -21,7 +21,6 @@ s32 func_00285E50();
 typedef struct { s32 x0; s32 x4; } Q;
 typedef struct { s32 a; s8 pad[8]; Q *b; } E;
 extern E D_003A8274[];
-extern M2C_UNK D_003C9C70;
 
 void func_002861B0(s32 arg0, s32 arg1) {
     Q *p;
@@ -32,7 +31,7 @@ void func_002861B0(s32 arg0, s32 arg1) {
         if ((t != 0) && (t != arg0)) {
             p = D_003A8274[arg1].b;
             if (p->x4 != 0) {
-                func_001EA410(&D_003C9C70, arg1, p->x4);
+                func_001EA410("slot%d(%d) clear\n", arg1, p->x4);
                 func_00182BC0(p->x4);
                 func_00285B80(p->x4);
                 func_002448D0(arg1);

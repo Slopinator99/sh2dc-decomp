@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "each.h"
 /* StgOverlay (src/Event/stg_overlay.c, beta debug symbols) */
 typedef struct {
     char pad00[0xC];
@@ -19,7 +20,6 @@ extern unsigned char D_012361E0;
 extern int D_011C1D90;
 extern int D_011377A0;
 extern OvlHeader D_1F25480;
-extern char D_003C7F20[];
 
 void func_0020F630(void) {
     int file;
@@ -52,7 +52,7 @@ void func_0020F630(void) {
             }
         }
     } else {
-        func_001D1B60(3, D_003C7F20);
+        func_001D1B60(3, "stg_overlay.c:" EACH("380", "380", "380", "380", "380", "350", "350") "> stage data is already loaded.\n");
     }
     D_011377A0 = func_0020F250(D_012361E0);
 }

@@ -4,7 +4,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 extern u8 D_0123626C, D_01236266, D_01236254, D_01236255, D_012361E4, D_012361E8, D_003A9BF0[], D_003A9C00[], D_003A9C08[]; extern u32 D_011377FC, D_01137808; extern u16 D_012361EA, D_012361EE, D_012361F0, D_012361F2; extern f32 D_012361F4, D_012361F8, D_012361FC, D_01236200, D_01236204, D_01236208;
-extern char D_003C9D38[], D_003C9D48[], D_003C9D50[], D_003C9D60[], D_003C9D78[], D_003C9D88[], D_003C9D90[], D_003C9D98[], D_003C9DB0[], D_003C9DD0[], D_003C9DE8[], D_003C9DF8[], D_003C9E00[], D_003C9E08[]; extern s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C;
+extern char D_003C9E00[]; extern s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C;
 void func_001C1830(s32); void func_00289E30(s32, s32, s32, s32); void func_00289EA0(char *, s32, s32, s32, ...); void func_001C4430(void); void func_001C4450(void); void func_0028A010(void); void func_0028A040(void); void func_001C0280(u16 *, s32, s32, s32, s32); s32 func_001D1100(s32, u64); void func_001F0D00(s32, f32);
 u32 func_002869E0(void); u32 func_00286A40(void); u32 func_00286950(void); u32 func_002868D0(void); u32 func_00286C00(void); u32 func_00286A90(void); u32 func_00286B60(void); u32 func_00286BB0(void); u32 func_00286CE0(void); u32 func_00286DB0(void); s32 func_00286E90(void);
 static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
@@ -46,27 +46,27 @@ void func_0028A660(void) {
         if (D_012361E4 & 0x20) n++;
         if (D_012361E4 & 0x40) n++;
 #endif
-        if (V2001(n != 0, D_012361E4 & 0x10)) func_00289EA0(D_003C9D38, XP, 0x98, 0, m V2001S(NM, , )); else func_00289EA0(D_003C9D48, XP, 0x98, 0, m);
+        if (V2001(n != 0, D_012361E4 & 0x10)) func_00289EA0("\\h%d/4(+" V2001("%d", "1") ")", XP, 0x98, 0, m V2001S(NM, , )); else func_00289EA0("\\h%d/4", XP, 0x98, 0, m);
     }
-    COL(func_002868D0, 5) func_00289EA0(D_003C9D50, XP, 0xB0, 0, D_012361EA);
-    COL(func_00286C00, 10) m = ftoi(D_012361F4); func_00289EA0(D_003C9D60, XP, 0xC8, 0, m / 3600, m / 60 % 60, m % 60);
+    COL(func_002868D0, 5) func_00289EA0("\\h%d", XP, 0xB0, 0, D_012361EA);
+    COL(func_00286C00, 10) m = ftoi(D_012361F4); func_00289EA0("\\h%dh %02dm %02ds", XP, 0xC8, 0, m / 3600, m / 60 % 60, m % 60);
     func_0028A010();
-    func_00289EA0(D_003C9D78, XP, 0xE0, 0, D_012361F8 / 500.0f / 1000.0f);
-    func_00289EA0(D_003C9D78, XP, 0xF8, 0, D_012361FC / 500.0f / 1000.0f);
+    func_00289EA0("\\h%.2fkm", XP, 0xE0, 0, D_012361F8 / 500.0f / 1000.0f);
+    func_00289EA0("\\h%.2fkm", XP, 0xF8, 0, D_012361FC / 500.0f / 1000.0f);
     COL(func_00286A90, 15)
     n = 0;
     V2001(if (D_0123626C != 1), ) for (i = 0; i < V2001(8, 7); i++) if (D_012361E8 & (1 << i)) n++;
-    if (n != 0) func_00289EA0(D_003C9D98, XP, 0x110, 0, D_012361EE, n >= V2001(8, 7) ? D_003C9D88 : D_003C9D90, n); else func_00289EA0(D_003C9D50, XP, 0x110, 0, D_012361EE);
-    COL(func_00286B60, 15) func_00289EA0(D_003C9D50, XP, 0x128, 0, D_012361F0);
-    COL(func_00286BB0, 15) func_00289EA0(D_003C9D50, XP, 0x140, 0, D_012361F2);
+    if (n != 0) func_00289EA0("\\h%d%s(+%d)", XP, 0x110, 0, D_012361EE, n >= V2001(8, 7) ? "\\4" : "\\0", n); else func_00289EA0("\\h%d", XP, 0x110, 0, D_012361EE);
+    COL(func_00286B60, 15) func_00289EA0("\\h%d", XP, 0x128, 0, D_012361F0);
+    COL(func_00286BB0, 15) func_00289EA0("\\h%d", XP, 0x140, 0, D_012361F2);
     COL(func_00286CE0, 5) m = ftoi(D_01236200);
     V2001(if (D_0123626C != 1), ) {
-        if (m >= 3600) func_00289EA0(D_003C9DB0, XP, 0x158, 0, m / 3600, m / 60 % 60, m % 60, ftoi(100.0f * D_01236200) - m * 100);
-        else func_00289EA0(D_003C9DD0, XP, 0x158, 0, m / 60 % 60, m % 60, ftoi(100.0f * D_01236200) - m * 100);
+        if (m >= 3600) func_00289EA0("\\h%dh %02dm %02ds %02d", XP, 0x158, 0, m / 3600, m / 60 % 60, m % 60, ftoi(100.0f * D_01236200) - m * 100);
+        else func_00289EA0("\\h%dm %02ds %02d", XP, 0x158, 0, m / 60 % 60, m % 60, ftoi(100.0f * D_01236200) - m * 100);
     }
     func_0028A010();
-    V2001(if (D_0123626C != 1), ) func_00289EA0(D_003C9DE8, XP, 0x170, 0, D_01236204);
-    COL(func_00286DB0, 5) func_00289EA0(D_003C9E08, XP, 0x188, 0, ftoi(D_01236208), D_01236208 >= 2.0f ? D_003C9DF8 : D_003C9E00);
+    V2001(if (D_0123626C != 1), ) func_00289EA0("\\h%.2fm/s", XP, 0x170, 0, D_01236204);
+    COL(func_00286DB0, 5) func_00289EA0("\\h%d pt%s", XP, 0x188, 0, ftoi(D_01236208), D_01236208 >= 2.0f ? "s" : D_003C9E00);
     n = func_00286E90();
     if (n <= 99) func_0028A010(); else func_001C1830(4);
     V2001(if (D_0123626C != 1), ) {

@@ -14,8 +14,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-extern char D_003C3EA0[];
-extern char D_003C3ED0[];
 extern s32 D_0116A5E0;
 extern s32 D_003663B0;
 void func_001D1B60(s32, char *, ...);
@@ -34,7 +32,7 @@ s32 func_001C7B40(s32 lsn, s32 nsec, s32 buf, s32 mode) {
     s32 end;
 
     t = *(volatile u16 *)0x10001800;
-    func_001D1B60(2, D_003C3EA0);
+    func_001D1B60(2, "sh_cdvd.c:458> now CD reading...\n");
     D_0116A5E0 = 1;
     func_001C71E0();
     D_0116A5E0 = 2;
@@ -61,6 +59,6 @@ s32 func_001C7B40(s32 lsn, s32 nsec, s32 buf, s32 mode) {
     D_0116A5E0 = 9;
     func_001C7220();
     D_0116A5E0 = 10;
-    func_001D1B60(2, D_003C3ED0, (u16)(*(volatile u16 *)0x10001800 - t));
+    func_001D1B60(2, "sh_cdvd.c:495> cd read time:%d\n", (u16)(*(volatile u16 *)0x10001800 - t));
     return r;
 }

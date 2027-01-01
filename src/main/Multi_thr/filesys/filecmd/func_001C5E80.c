@@ -20,9 +20,6 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 s32 fsCmdFixFile();
 s32 fsSubCmdRead();
 M2C_UNK verbose();
-extern M2C_UNK D_003C3D18;
-extern M2C_UNK D_003C3D28;
-extern M2C_UNK D_003C3D38;
 
 s32 ___fsCmdRead(s32 arg0, s32 arg1 V2001S(PAR2, PAR2, )) {
     M2C_UNK *var_a2;
@@ -33,10 +30,10 @@ s32 ___fsCmdRead(s32 arg0, s32 arg1 V2001S(PAR2, PAR2, )) {
     }
     temp_v0 = fsSubCmdRead(arg0, arg1 V2001S(ARG2, ARG2, ));
     if (temp_v0 != 0) {
-        var_a2 = &D_003C3D28;
+        var_a2 = (M2C_UNK *)"finished";
     } else {
-        var_a2 = &D_003C3D38;
+        var_a2 = (M2C_UNK *)"failed";
     }
-    verbose(3, &D_003C3D18, var_a2);
+    verbose(3, ": read %s.\n", var_a2);
     return temp_v0;
 }

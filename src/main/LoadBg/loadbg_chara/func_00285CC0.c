@@ -9,7 +9,6 @@ extern void initwork();
 extern void func_00265AF0();
 extern void func_00265B80();
 extern void BgCharaManInit();
-extern char D_003C9C88[];
 extern char D_003A7F90[];
 extern char D_003A7FA8[];
 extern char D_003A80A8[];
@@ -27,7 +26,7 @@ void LoadBgCharaInit(void) {
     char *buf2;
     s32 size;
 
-    func_001EA410(D_003C9C88);
+    func_001EA410("init bg chara\n");
     MemShareGetBgCharaWorkAddr();
     buf = MemShareGetBgCharaWorkAddr();
     buf2 = buf + 0x80000;

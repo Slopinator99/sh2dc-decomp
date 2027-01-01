@@ -22,7 +22,6 @@ extern u8 D_0117FDB0[2][64];
 extern u8 D_0117FE30[2][64];
 extern f32 D_0117FDA0[2];
 extern s32 D_0117FD98;
-extern char D_003C4A60[];
 f32 func_00206960(void);
 void func_00192710(u32, s32, u8 *);
 void func_001C8E50(u8 *);
@@ -136,6 +135,6 @@ void func_001D0380(void) {
         if (D_0117FD98 > 12) {
             D_0117FD98 = 1;
         }
-        func_001EA410(D_003C4A60, D_0117FD98);
+        func_001EA410("Contoroler 2 port change : %d\n", D_0117FD98);
     }
 }

@@ -52,7 +52,7 @@ void func_002968A0(struct _reent *); /* __sinit */
   } while (0)
 struct _reent_loc { u8 pad0[0x30]; s32 _current_category; const char *_current_locale; };
 s32 func_0029B438(const char *, const char *); /* strcmp */
-extern const char D_003CA1D0[];                /* "C" */
+                /* "C" */
 extern const char D_003CA1C0[];                /* "" */
 
 /* newlib _setlocale_r (locale.c, "C" only) */
@@ -60,10 +60,10 @@ char *func_00297658(struct _reent *p, s32 category, const char *locale)
 {
   if (locale)
     {
-      if (func_0029B438 (locale, D_003CA1D0) && func_0029B438 (locale, D_003CA1C0))
+      if (func_0029B438 (locale, "C") && func_0029B438 (locale, D_003CA1C0))
         return 0;
       ((struct _reent_loc *)p)->_current_category = category;
       ((struct _reent_loc *)p)->_current_locale = locale;
     }
-  return (char *)D_003CA1D0;
+  return (char *)"C";
 }

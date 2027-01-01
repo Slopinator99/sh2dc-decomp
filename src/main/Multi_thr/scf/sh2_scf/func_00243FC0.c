@@ -16,14 +16,12 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 int func_00243FC0();
 M2C_UNK func_0029AF08();
 extern u8 D_003997C7;
-extern M2C_UNK D_003C8F20;
-extern M2C_UNK D_003C8F30;
 
 s32 func_00243FC0(s8 *timestr, u32 hour24, u32 minute, u32 second) {
     if (D_003997C7 == 0) {
-        func_0029AF08(timestr, &D_003C8F20, hour24, minute, second);
+        func_0029AF08(timestr, "%02d:%02d:%02d", hour24, minute, second);
         return 8;
     }
-    func_0029AF08(timestr, &D_003C8F30, (hour24 + 11) % 12 + 1, minute, second, hour24 < 12 ? 'A' : 'P');
+    func_0029AF08(timestr, "%2d:%02d:%02d %cM", (hour24 + 11) % 12 + 1, minute, second, hour24 < 12 ? 'A' : 'P');
     return 12;
 }

@@ -9,8 +9,6 @@ typedef char *va_list;
 extern int func_0029F710(char *, const char *, va_list); /* vsprintf */
 extern void func_001EA410(char *, char *); /* format, string */
 extern int execEnv_verbose_level;
-extern char D_003C4B40[];
-extern char D_003C4B98[];
 
 void verbose(int level, char *fmt, ...) {
     char buf[0x400];
@@ -25,10 +23,10 @@ void verbose(int level, char *fmt, ...) {
     }
     if (level <= execEnv_verbose_level) {
         if (func_0029F710(buf, fmt, ap) >= sizeof(buf)) {
-            func_001EA410(D_003C4B40, buf);
+            func_001EA410("verbose.c:28> verbose strbuf overflow!!\nverbose.c:29> %sverbose.c:30> halted by error\n", buf);
             for (;;) {
             }
         }
-        func_001EA410(D_003C4B98, buf);
+        func_001EA410("%s", buf);
     }
 }

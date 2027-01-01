@@ -23,7 +23,6 @@ extern f32 D_011444C8;
 extern f32 D_011444E8;
 extern u8 D_01236267;
 extern Sb *D_011444F8;
-extern u8 D_003C3CC0[];
 extern u8 D_011C1E80[];
 s32 func_00287330(void);
 void func_00287220(s32, s32, s32, s32);
@@ -59,7 +58,7 @@ f32 func_001BDA80(void)
     D_011444E8 += func_00206960();
     if (((func_00287330() & 0xF0) != 0x40) && ((func_00287330() & 0xF0) != 0x50))
       return 0.0f;
-    func_001EA410(D_003C3CC0, D_011444E8);
+    func_001EA410("%f\n", D_011444E8);
     func_00287220(0x3F7, 0, 0, 0);
   }
   D_011444C8 += 30.0f * func_00206960();
