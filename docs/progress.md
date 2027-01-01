@@ -3628,3 +3628,12 @@ the tracker. Zero bytes that only align the next proven object are counted with 
   normal float. Zeros and mixed words without a type are left out and count as not done.
 - `src/data/unknown_file.c` says between which source files each group lies; the original order of the files is the order
   of the addresses.
+
+## Sound, memo and animation tables (2027-01-01)
+
+- Tables that have other rows in the 2001 releases are one table in source, with the differing rows behind
+  `VERSION_2001`: the sound streams at 0x2DF888 (offset, size, sample rate; each offset is the end of the one before,
+  rounded up to 16), the sound ids at 0x2E1F18 and the long animation table at 0x3BDA80 (282 entries, 2001: 247).
+- VU0 programs without a DMA packet (`func_002BC938` uploads them, the word behind each is its length) and the 128x64
+  test texture of `GFW/gfw_test/kari_probe_draw` are extracted as well.
+- Names of structs and fields in `src/data` are ours unless the code already had them.

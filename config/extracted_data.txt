@@ -11,3 +11,16 @@ texture_3AA600   D_003AA600           0x2060        # 64x64, 16 bits per pixel, 
 filter_37E970    D_0037E970           0x5B00        # s16 [91][2][64], first table (func_00240450)
 filter_384470    D_00384470           0x5B00        # s16 [91][2][64], second table (func_00240450)
 dds_378540       D_00378540           D_0037E360    # a file with the mark "dds"; D_0037E868 points to it (Event/stage/stg_tgs_trial)
+texture_36EC00   D_0036EC00           0x1000        # 128x64, 4 bits per pixel (GFW/gfw_test/kari_probe_draw)
+#
+# VU0 programs without a packet: func_002BC938 uploads them; the word after each is its length in units of 16 bytes
+vu0_3B4180       D_003B4180           0x1F0
+vu0_3B4380       D_003B4380           0x210
+vu0_3B45C0       D_003B45C0           0x160
+vu0_3B4AC0       D_003B4AC0           0x100
+vu0_3B4C00       D_003B4C00           0xC0
+vu0_3B4E40       D_003B4E40           0x140
+vu0_3B4FC0       D_003B4FC0           0x1A0
+vu0_3B5700       D_003B5700           0x110
+vu0_3B5840       D_003B5840           0x180
+vu0_3B5A00       D_003B5A00           0x200
