@@ -45,6 +45,7 @@ T5 D_002D39C0 = { { 0.7f, 0.8f, 1.0f, 1.2f, 1.5f } };
 
 typedef struct { float f[5]; } F5;
 F5 D_002D39E0 = { { 0.1f, 0.5f, 0.7f, 0.9f, 1.0f } };
+f32 D_002D3A00[8] = { 0.5f, 0.8f, 1.0f, 1.1f, 1.2f, 0.0f, 0.0f, 0.0f };
 F5 D_002D3A20 = { { 0.5f, 0.8f, 1.0f, 1.2f, 1.5f } };
 
 typedef struct { short s[5]; } H5;

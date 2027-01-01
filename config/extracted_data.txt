@@ -10,3 +10,4 @@ texture_2D7660   D_002D7660           0x80B0        # 128x128, 16 bits per pixel
 texture_3AA600   D_003AA600           0x2060        # 64x64, 16 bits per pixel, with its upload header (func_00290480)
 filter_37E970    D_0037E970           0x5B00        # s16 [91][2][64], first table (func_00240450)
 filter_384470    D_00384470           0x5B00        # s16 [91][2][64], second table (func_00240450)
+dds_378540       D_00378540           D_0037E360    # a file with the mark "dds"; D_0037E868 points to it (Event/stage/stg_tgs_trial)

@@ -2463,16 +2463,6 @@ extern u8 D_00373EB0[];
 extern u8 D_00373ED0[];
 extern u8 D_00373EF0[];
 extern u8 D_00373F10[];
-extern u8 D_003997E0[];
-extern u8 D_00399820[];
-extern u8 D_00399860[];
-extern u8 D_003998A0[];
-extern u8 D_003998E0[];
-extern u8 D_0039A770[];
-extern u8 D_0039A7B0[];
-extern u8 D_0039A7F0[];
-extern u8 D_0039A830[];
-extern u8 D_0039A870[];
 extern u8 D_0039A910[];
 extern u8 D_0039F160[];
 extern u8 D_0039F170[];
@@ -2481,95 +2471,10 @@ extern u8 D_003A9B50[];
 extern u8 D_003A9B70[];
 extern u8 D_003A9B90[];
 extern u8 D_003A9BB0[];
-extern u8 D_003AC930[];
-extern u8 D_003AC970[];
-extern u8 D_003ACA90[];
-extern u8 D_003ACAC0[];
-extern u8 D_003ACAF0[];
-extern u8 D_003ACB20[];
-extern u8 D_003ACB50[];
-extern u8 D_003ACB80[];
-extern u8 D_003ACBB0[];
-extern u8 D_003ACBE0[];
-extern u8 D_003ACC10[];
-extern u8 D_003ACC40[];
-extern u8 D_003ACC70[];
-extern u8 D_003ACCA0[];
-extern u8 D_003ACCD0[];
-extern u8 D_003ACD00[];
-extern u8 D_003ACD30[];
-extern u8 D_003ACD60[];
 extern u8 D_003ACDF0[];
 extern u8 D_003ACE20[];
 extern u8 D_003ACE50[];
 extern u8 D_003ACE90[];
-extern u8 D_003ACEC0[];
-extern u8 D_003ACEF0[];
-extern u8 D_003ACFA0[];
-extern u8 D_003ACFE0[];
-extern u8 D_003AD020[];
-extern u8 D_003AD060[];
-extern u8 D_003AD0A0[];
-extern u8 D_003AD0E0[];
-extern u8 D_003AD120[];
-extern u8 D_003AD160[];
-extern u8 D_003AD1A0[];
-extern u8 D_003AD1E0[];
-extern u8 D_003AD220[];
-extern u8 D_003AD260[];
-extern u8 D_003AD2A0[];
-extern u8 D_003AD2E0[];
-extern u8 D_003AD320[];
-extern u8 D_003AD360[];
-extern u8 D_003AD3A0[];
-extern u8 D_003AD3E0[];
-extern u8 D_003AD420[];
-extern u8 D_003AD460[];
-extern u8 D_003AD4A0[];
-extern u8 D_003AD4E0[];
-extern u8 D_003AD520[];
-extern u8 D_003AD560[];
-extern u8 D_003AD5A0[];
-extern u8 D_003AD5E0[];
-extern u8 D_003AD620[];
-extern u8 D_003AD660[];
-extern u8 D_003AD6A0[];
-extern u8 D_003AD6E0[];
-extern u8 D_003AD720[];
-extern u8 D_003AD760[];
-extern u8 D_003AD7A0[];
-extern u8 D_003AD7E0[];
-extern u8 D_003AD820[];
-extern u8 D_003AD860[];
-extern u8 D_003AD8A0[];
-extern u8 D_003AD8E0[];
-extern u8 D_003AD920[];
-extern u8 D_003AD960[];
-extern u8 D_003AD9A0[];
-extern u8 D_003AD9E0[];
-extern u8 D_003ADA20[];
-extern u8 D_003ADA60[];
-extern u8 D_003ADAA0[];
-extern u8 D_003ADAE0[];
-extern u8 D_003ADB20[];
-extern u8 D_003ADB60[];
-extern u8 D_003ADBA0[];
-extern u8 D_003ADBE0[];
-extern u8 D_003ADC20[];
-extern u8 D_003ADC60[];
-extern u8 D_003ADCA0[];
-extern u8 D_003ADCE0[];
-extern u8 D_003ADD20[];
-extern u8 D_003ADD60[];
-extern u8 D_003ADDA0[];
-extern u8 D_003ADDE0[];
-extern u8 D_003ADE20[];
-extern u8 D_003ADE60[];
-extern u8 D_003ADEA0[];
-extern u8 D_003ADEE0[];
-extern u8 D_003ADF20[];
-extern u8 D_003ADF60[];
-extern u8 D_003AE120[];
 extern u8 D_003AE6A0[];
 extern u8 D_003AE9A8[];
 extern u8 D_0116A600[];
@@ -2639,26 +2544,48 @@ void shCharacterEnemyREDAnimeSetP();
 void shCharacterEnemySCUAnimeSetP();
 void shCharacterEnemyTYUAnimeSetP();
 
+/* ---- lies between the data of Chacter/m3_djames and Chacter/m3_play ---- */
+
+typedef struct { f32 m[4][4]; } __attribute__((aligned(16))) M4;
+M4 D_002D0990 = { { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } };
+
 typedef struct { u8 v[8]; } B8;
 B8 D_002D16D8 = { { 36, 42, 46, 50, 55, 60, 65, 70 } };
+
+/* ---- lies between the data of Chacter/m3_play and Chacter/m3_play_2d ---- */
 
 typedef struct { f32 v[24]; } __attribute__((aligned(16))) F24;
 F24 D_002D1F70 = { { 0.9f, 1.05f, 0.45f, 0.25f, 0.3f, 0.9f, 1.05f, 1.2f, 1.425f, 1.5f, 1.425f, 1.35f, 0.975f, 0.6f, 0.25f, 0.15f, 0.3f, 0.6f, 0.9f, 0.975f, 1.05f, 1.2f, 1.35f, 1.05f } };
 
 typedef struct { s16 v[24]; } __attribute__((aligned(16))) S24;
 S24 D_002D1FD0 = { { -256, -256, -512, -512, -512, -256, -256, -256, -256, -256, -256, -256, -256, -384, -512, -512, -384, -256, -256, -256, -256, -256, -256, -256 } };
+
+/* ---- lies between the data of Chacter/m3_play_3d and Chacter/m3_sc ---- */
+
 char D_002D2460[16] = { 0, 0, -6, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+/* ---- lies between the data of Chacter/m3_sc and Chacter/m3_wep ---- */
+
 char D_002D24B0[16] = { 0, 0, -84, 67, 0, 0, -26, -61, 0, 0, 67, 67, 0, 0, 0, 0 };
+
+/* ---- lies between the data of Chacter/m3_wep and Chacter_Draw/light_n ---- */
+
 char D_002D2570[16] = { 0, 0, -94, 66, 0, 0, -6, 67, 0, 0, 0, 0, 0, 0, -128, 63 };
+
+/* ---- lies between the data of Chacter_Draw/light_n and Chacter_Draw/model3_sub_n ---- */
 
 typedef struct { u64 d[22]; } T;
 T D_002D2680 = { { 0x20000006, 0x5000000600000000, 0x1000000000008005, 14, 0x50003, 71, 0x8000000080, 59, 0, 74, 68, 66, 0, 61, 0x20000003, 0x5000000300000000, 0x1000000000008002, 14, 0, 74, 5, 8 } };
 T D_002D2740 = { { 0x20000006, 0x5000000600000000, 0x1000000000008005, 14, 0x50003, 71, 0x8000000080, 59, 1, 74, 68, 66, 0, 61, 0x20000003, 0x5000000300000000, 0x1000000000008002, 14, 0, 74, 5, 8 } };
 
+/* ---- lies between the data of Chacter_Draw/model3_vu0_n and Chacter_Draw/model3_vu1_n ---- */
+
 void *D_002D2920[8] = {
     (void *)SortTriangleNormal, (void *)SortTriangleNormalEnviron, (void *)SortTriangleNormalSpecular,
     (void *)SortTriangleNormalEnvironSpecular, 0, 0, (void *)SortTriangleSpecularNormal, 0,
 };
+
+/* ---- lies between the data of Chacter_Draw/model3_vu1_n and Chacter_Draw/sh2gfw_Draw_Character ---- */
 
 s8 D_002D2980[64] = {
     3, -128, 0, 0, 0, 0, 0, 16, 14, 0, 0, 0, 0, 0, 0, 0, 13, 0, 5, 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -2669,12 +2596,19 @@ s8 D_002D29C0[64] = {
     3, -128, 0, 0, 0, 0, 0, 16, 14, 0, 0, 0, 0, 0, 0, 0, 13, 0, 5, 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
     0, 0, 0, 0, 74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0,
 };
+
+/* ---- lies between the data of Chacter_Draw/sh2gfw_Draw_Character and Chacter_Draw/sh2gfw_model_light ---- */
+
 f32 D_002D2A48 = 0.1f;
+
+/* ---- lies between the data of Chacter_Draw/sh2gfw_model_light and Effect/ef_broken_glass ---- */
 
 char D_002D2BE0[32] = {
     0, 0, -128, 63, 51, 51, 51, 63, 0, 0, 0, 63, -102, -103, -103, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 char D_002D2C00[24] = { 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+/* ---- lies between the data of Enemy/en_bos and Enemy/en_common ---- */
 
 typedef struct { float f[5]; } F5;
 F5 D_002D2D70 = { { 0.6f, 0.8f, 1.0f, 3.0f, 4.0f } };
@@ -2685,64 +2619,70 @@ void *D_002D2D90[12] = {
     (void *)shCharacterEnemyNSEAnimeSetP, (void *)shCharacterEnemyIKEAnimeSetP, (void *)shCharacterEnemyPAPAnimeSetP,
     (void *)shCharacterEnemyEDBAnimeSetP, (void *)shCharacterEnemyARMAnimeSetP, (void *)shCharacterEnemyBOSAnimeSetP,
 };
+
+/* ---- lies between the data of Enemy/en_effect and Enemy/en_ike ---- */
+
+f32 D_002D34C0[16] = {
+    0.0f, 0.3826834f, 0.7071068f, 0.9238795f, 1.0f, 0.9238795f, 0.7071068f, 0.3826834f, -0.0f, -0.3826834f,
+    -0.7071068f, -0.9238795f, -1.0f, -0.9238795f, -0.7071068f, -0.3826834f,
+};
+
+/* ---- lies between the data of Enemy/en_ike and Enemy/en_mkn ---- */
+
+f32 D_002D3640[8] = { 0.5f, 0.8f, 1.0f, 1.2f, 1.5f, 0.0f, 0.0f, 0.0f };
+
+/* ---- lies between the data of Enemy/en_red and Enemy/en_scu ---- */
+
 f32 D_002D3F08 = 1500.0f;
 
-typedef struct { f32 x0, z0, x1, z1, cx, cz; s32 pad; } Box;
-Box D_002D3F20[9] = {
-    { 56200.0f, 10800.0f, 64000.0f, 12000.0f, 60400.0f, 12600.0f, 0x40490FDB },
-    { 56200.0f, 10800.0f, 60000.0f, 12000.0f, 56800.0f, 10000.0f, 0 },
-    { 99600.0f, -20000.0f, 100800.0f, -15000.0f, 98900.0f, -17700.0f, 0x3FC90FDB },
-    { -106000.0f, 10800.0f, -100000.0f, 12000.0f, -103000.0f, 10300.0f, 0 },
-    { -102500.0f, 10800.0f, -96000.0f, 12000.0f, -99400.0f, 12800.0f, 0x40490FDB },
-    { -84000.0f, 10800.0f, -80200.0f, 12000.0f, -80600.0f, 13000.0f, 0x40490FDB },
-    { 99600.0f, -20000.0f, 100800.0f, -15000.0f, 99000.0f, -17600.0f, 0x3FC90FDB },
-    { 99600.0f, -61500.0f, 100800.0f, -56000.0f, 99000.0f, -58800.0f, 0x3FC90FDB },
-    { -50600.0f, -65000.0f, -49400.0f, -57000.0f, -48700.0f, -60800.0f, -0x4036F025 },
+f32 D_002D3F20[64] = {
+    56200.0f, 10800.0f, 64000.0f, 12000.0f, 60400.0f, 12600.0f, 3.1415927f, 56200.0f, 10800.0f, 60000.0f, 12000.0f,
+    56800.0f, 10000.0f, 0.0f, 99600.0f, -20000.0f, 100800.0f, -15000.0f, 98900.0f, -17700.0f, 1.5707964f, -106000.0f,
+    10800.0f, -100000.0f, 12000.0f, -103000.0f, 10300.0f, 0.0f, -102500.0f, 10800.0f, -96000.0f, 12000.0f, -99400.0f,
+    12800.0f, 3.1415927f, -84000.0f, 10800.0f, -80200.0f, 12000.0f, -80600.0f, 13000.0f, 3.1415927f, 99600.0f,
+    -20000.0f, 100800.0f, -15000.0f, 99000.0f, -17600.0f, 1.5707964f, 99600.0f, -61500.0f, 100800.0f, -56000.0f,
+    99000.0f, -58800.0f, 1.5707964f, -50600.0f, -65000.0f, -49400.0f, -57000.0f, -48700.0f, -60800.0f, -1.5707964f,
+    0.0f,
 };
 
-Box D_002D4020[9] = {
-    { -18000.0f, -24000.0f, -16800.0f, -16800.0f, -18500.0f, -22250.0f, 0x3FC90FDB },
-    { -25500.0f, -24000.0f, -16800.0f, -22800.0f, -18500.0f, -22250.0f, 0x40490FDB },
-    { 54000.0f, 59600.0f, 63000.0f, 60800.0f, 58500.0f, 61300.0f, 0x40490FDB },
-    { -66000.0f, 99600.0f, -56000.0f, 100800.0f, -61600.0f, 101300.0f, 0x40490FDB },
-    { -64000.0f, -140800.0f, -56000.0f, -139600.0f, -60000.0f, -139100.0f, 0x40490FDB },
-    { 18500.0f, -181200.0f, 23200.0f, -178800.0f, 22300.0f, -181750.0f, 0 },
-    { 56000.0f, -180800.0f, 65000.0f, -179600.0f, 60000.0f, -179200.0f, 0x40490FDB },
-    { -24000.0f, -224000.0f, -16800.0f, -222800.0f, -18800.0f, -222200.0f, 0x40490FDB },
-    { -18000.0f, -224000.0f, -16800.0f, -216800.0f, -18500.0f, -222000.0f, 0x3FC90FDB },
+f32 D_002D4020[64] = {
+    -18000.0f, -24000.0f, -16800.0f, -16800.0f, -18500.0f, -22250.0f, 1.5707964f, -25500.0f, -24000.0f, -16800.0f,
+    -22800.0f, -18500.0f, -22250.0f, 3.1415927f, 54000.0f, 59600.0f, 63000.0f, 60800.0f, 58500.0f, 61300.0f,
+    3.1415927f, -66000.0f, 99600.0f, -56000.0f, 100800.0f, -61600.0f, 101300.0f, 3.1415927f, -64000.0f, -140800.0f,
+    -56000.0f, -139600.0f, -60000.0f, -139100.0f, 3.1415927f, 18500.0f, -181200.0f, 23200.0f, -178800.0f, 22300.0f,
+    -181750.0f, 0.0f, 56000.0f, -180800.0f, 65000.0f, -179600.0f, 60000.0f, -179200.0f, 3.1415927f, -24000.0f,
+    -224000.0f, -16800.0f, -222800.0f, -18800.0f, -222200.0f, 3.1415927f, -18000.0f, -224000.0f, -16800.0f,
+    -216800.0f, -18500.0f, -222000.0f, 1.5707964f, 0.0f,
 };
 
-Box D_002D4120[9] = {
-    { 58400.0f, 107200.0f, 108400.0f, 65200.0f, 62150.0f, 106500.0f, 0 },
-    { 61600.0f, 99200.0f, 62800.0f, 108400.0f, 63500.0f, 103800.0f, -0x4036F025 },
-    { 139600.0f, 97200.0f, 140800.0f, 103600.0f, 141300.0f, 98000.0f, -0x4036F025 },
-    { 56000.0f, 60400.0f, 63600.0f, 61600.0f, 62850.0f, 59900.0f, 0 },
-    { 142000.0f, 54200.0f, 143200.0f, 66200.0f, 141500.0f, 60400.0f, 0x3FC90FDB },
-    { 138000.0f, 65000.0f, 143200.0f, 66200.0f, 140200.0f, 66750.0f, 0x40490FDB },
-    { 59200.0f, 17200.0f, 60400.0f, 28000.0f, 61000.0f, 21800.0f, -0x4036F025 },
-    { 137600.0f, 16800.0f, 142400.0f, 19200.0f, 139200.0f, 18600.0f, -0x4036F025 },
-    { 137600.0f, 18150.0f, 144400.0f, 20400.0f, 138300.0f, 19600.0f, 0x40490FDB },
+f32 D_002D4120[64] = {
+    58400.0f, 107200.0f, 108400.0f, 65200.0f, 62150.0f, 106500.0f, 0.0f, 61600.0f, 99200.0f, 62800.0f, 108400.0f,
+    63500.0f, 103800.0f, -1.5707964f, 139600.0f, 97200.0f, 140800.0f, 103600.0f, 141300.0f, 98000.0f, -1.5707964f,
+    56000.0f, 60400.0f, 63600.0f, 61600.0f, 62850.0f, 59900.0f, 0.0f, 142000.0f, 54200.0f, 143200.0f, 66200.0f,
+    141500.0f, 60400.0f, 1.5707964f, 138000.0f, 65000.0f, 143200.0f, 66200.0f, 140200.0f, 66750.0f, 3.1415927f,
+    59200.0f, 17200.0f, 60400.0f, 28000.0f, 61000.0f, 21800.0f, -1.5707964f, 137600.0f, 16800.0f, 142400.0f, 19200.0f,
+    139200.0f, 18600.0f, -1.5707964f, 137600.0f, 18150.0f, 144400.0f, 20400.0f, 138300.0f, 19600.0f, 3.1415927f, 0.0f,
 };
 
-Box D_002D4220[4] = {
-    { -18800.0f, 98800.0f, -16800.0f, 107600.0f, -16250.0f, 102400.0f, -0x4036F025 },
-    { -18800.0f, 98800.0f, -16800.0f, 107600.0f, -16250.0f, 99600.0f, -0x4036F025 },
-    { -60400.0f, -64800.0f, -59600.0f, -59600.0f, -60700.0f, -64400.0f, 0x3FC90FDB },
-    { -60400.0f, -64800.0f, -59600.0f, -59600.0f, -59300.0f, -63200.0f, -0x4036F025 },
+f32 D_002D4220[28] = {
+    -18800.0f, 98800.0f, -16800.0f, 107600.0f, -16250.0f, 102400.0f, -1.5707964f, -18800.0f, 98800.0f, -16800.0f,
+    107600.0f, -16250.0f, 99600.0f, -1.5707964f, -60400.0f, -64800.0f, -59600.0f, -59600.0f, -60700.0f, -64400.0f,
+    1.5707964f, -60400.0f, -64800.0f, -59600.0f, -59600.0f, -59300.0f, -63200.0f, -1.5707964f,
 };
 
-Box D_002D4290[5] = {
-    { -22400.0f, 60400.0f, -12400.0f, 61200.0f, -12800.0f, 60000.0f, 0 },
-    { -17000.0f, 58800.0f, -22400.0f, 61200.0f, -22900.0f, 59300.0f, 0x3FC90FDB },
-    { -102350.0f, 20650.0f, -98750.0f, 23850.0f, -101900.0f, 22300.0f, 0x40490FDB },
-    { -102350.0f, 17450.0f, -98750.0f, 23050.0f, -101150.0f, 21400.0f, -0x4036F025 },
-    { -63200.0f, -64800.0f, -59600.0f, -59600.0f, -59150.0f, -63150.0f, -0x4036F025 },
+f32 D_002D4290[36] = {
+    -22400.0f, 60400.0f, -12400.0f, 61200.0f, -12800.0f, 60000.0f, 0.0f, -17000.0f, 58800.0f, -22400.0f, 61200.0f,
+    -22900.0f, 59300.0f, 1.5707964f, -102350.0f, 20650.0f, -98750.0f, 23850.0f, -101900.0f, 22300.0f, 3.1415927f,
+    -102350.0f, 17450.0f, -98750.0f, 23050.0f, -101150.0f, 21400.0f, -1.5707964f, -63200.0f, -64800.0f, -59600.0f,
+    -59600.0f, -59150.0f, -63150.0f, -1.5707964f, 0.0f,
 };
 
 void *D_002D4320[8] = {
     0, (void *)D_002D3F20, (void *)D_002D4020, (void *)D_002D4120, (void *)D_002D4220, (void *)D_002D4290, 0, 0,
 };
 s32 D_002D4340[8] = { 0, 9, 9, 9, 4, 5, 0, 0 };
+
+/* ---- lies between the data of Enemy/en_tyu and Multi_thr/filesys/filepath ---- */
 
 typedef struct { void (*f[4])(s8 *); } Tbl;
 Tbl D_002D4650 = { { (void *)func_0016D960, (void *)func_0016D9C0, (void *)enTY2CtrlCeiling, (void *)enTY2CtrlDead } };
@@ -2754,6 +2694,9 @@ typedef struct { s16 v[5]; } S16x5;
 S16x5 D_002D46A8 = { { 0, 10, 20, 50, 100 } };
 s32 D_002D46C0 = PAL(60, 50);
 s32 D_002D46C8 = PAL(448, 512);
+
+/* ---- lies between the data of Fog/fogdata and GFW/gfw_test/kari_probe_draw ---- */
+
 int D_002D4898 = 1;
 s32 D_002D48F4 = 0x10000000;
 s32 D_002D48F8 = 0x10181818;
@@ -2771,19 +2714,31 @@ s32 D_002D4924 = 0x10000000;
 s32 D_002D4928 = 0x10000000;
 s32 D_002D492C = 0x10181818;
 
+/* ---- lies between the data of GFW/gfw_test/sh2gfw_shcamtest and GFW/sh2_set_drawenv ---- */
+
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 m[4]; } M4;
-M4 D_002D4950 = { { { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } };
+typedef struct { V4 m[4]; } M4_002D4950;
+M4_002D4950 D_002D4950 = { { { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } };
+
+/* ---- lies between the data of GFW/sh2_set_drawenv and GFW/sh2gfw_2d_filters ---- */
+
 f32 D_002D49A0 = 3000.0f;
 f32 D_002D49A4 = 6500.0f;
 f32 D_002D49A8 = 2000.0f;
 s32 D_002D49B0 = 1;
+
+/* ---- lies between the data of GFW/sh2gfw_LightSet and movie/pss_disp ---- */
+
 char D_002D4AA0[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 s32 D_002D4AA8 = 0;
+
+/* ---- lies between the data of movie/pss_disp and GFW/sh2_set_drawenv ---- */
 
 char D_002D60B0[32] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
+
+/* ---- lies between the data of GFW/sh2gfw_viewclip and GFW/gfw_test/kari_probe_draw ---- */
 
 typedef struct { f32 v[4]; } V;
 V D_002D6BE0 = { { 0.0f, 0.0f, 1.0f, 0.0f } };
@@ -2791,6 +2746,9 @@ V D_002D6BF0 = { { -0.87f, 0.35f, -0.345523f, 0.0f } };
 V D_002D6C00 = { { 0.1f, 0.1f, 0.1f, 0.0f } };
 V D_002D6C10 = { { 0.01f, 0.01f, 0.01f, 0.0f } };
 V D_002D6C20 = { { 0.05f, 0.05f, 0.05f, 0.0f } };
+
+/* ---- lies between the data of GFW/gfw_test/kari_probe_draw and GFW/sh2_shadow_filters ---- */
+
 u8 D_002D6E31 = 0;
 u8 D_002D6E32[14] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 u8 D_002D6E50 = 1;
@@ -2799,16 +2757,25 @@ s64 D_002D6E68 = 0;
 s64 D_002D6E70 = 0x8000000080;
 s64 D_002D6E78 = 0x6000000080;
 s32 D_002D6E8C = 80;
+
+/* ---- lies between the data of GFW/gfw_test/kari_probe_draw and GFW/sh2gfw_packetVU ---- */
+
 f32 D_002D6EC0[1] = { 2047.0f };
 int D_002D6ED0 = 0;
 s32 D_002D6ED4 = 0;
 s32 D_002D6ED8 = 0;
+
+/* ---- lies between the data of Lens/lens_th_draw and Multi_thr/dma/texslot ---- */
+
 s32 D_002DF770 = -1;
 s32 D_002DF778 = -1;
 s32 D_002DF780 = -1;
 s32 D_002DF788 = -1;
 s32 D_002DF790 = -1;
 s32 D_002DF798 = -1;
+
+/* ---- lies between the data of Multi_thr/dma/texslot and shGs/sh2gfw_GS_NewLoopEnv ---- */
+
 s32 D_002DF7F0 = -1;
 void *D_002DF800 = 0;
 void *D_002DF810 = 0;
@@ -2818,6 +2785,8 @@ void *D_002DF840 = 0;
 char D_002DF850[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -128, 63, 0, 0, 0, 0 };
 char D_002DF860[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -128, 63, 0, 0, 0, 0 };
 
+/* ---- lies between the data of sound/sh_sound and view/vc_main ---- */
+
 char D_002E1ED0[32] = {
     0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
@@ -2825,8 +2794,23 @@ char D_002E1ED0[32] = {
 char D_002E1EF0[32] = {
     0, 0, 0, 0, 0, 0, 64, 64, 0, 0, -64, 63, 0, 0, -64, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
+
+/* ---- lies between the data of view/vc_main and sh2gfw_drawloop_main ---- */
+
+f32 D_002E2C04[75] = {
+    2000000.0f, 2000000.0f, -2000000.0f, -2000000.0f, 2000000.0f, -2000000.0f, 2000000.0f, 2000000.0f, -2000000.0f,
+    0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f,
+    0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+};
+
+/* ---- lies between the data of sh2gfw_drawloop_main and Event/event ---- */
+
 char D_002E2D40[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -128, 63, 0, 0, 0, 0 };
 char D_002E2D50[16] = { 0, 0, 122, 68, 0, 64, 28, -58, 0, 0, 122, 68, 0, 0, -128, 63 };
+
+/* ---- lies between the data of Event/event and Event/event_sub ---- */
 
 typedef struct { f32 v[4], d[4]; } Tb;
 Tb D_002E2ED0[1] = { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } };
@@ -2841,12 +2825,24 @@ f32 D_002E2EF0[120] = {
     0.0f, 0.0f, 0.5f, 0.2f, 0.5f, 0.0f, 7500.0f, 1500.0f, 2500.0f, 0.0f, 0.5f, 0.2f, 0.5f, 0.0f, 7500.0f, 1500.0f,
     2500.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };
+
+/* ---- lies between the data of Event/event_sub and Event/stg_name ---- */
+
 s32 D_002E3180[1] = { 0 };
 s32 D_002E3184[1] = { V2001(35, 32) };
 s32 D_002E3188[1] = { V2001(36, 33) };
+
+/* ---- lies between the data of Event/stg_name and Event/demoview ---- */
+
 char D_002E3882[] = "";
 f32 D_002E4580 = 1.15f;
+
+/* ---- lies between the data of Multi_thr/filesys/filecmd and Multi_thr/filesys/filepath ---- */
+
 void *D_00366288[2] = { (void *)fsSubCmdHdError, 0 };
+
+/* ---- lies between the data of Multi_thr/filesys/filepath and Multi_thr/intc/th_vbe ---- */
+
 s32 D_003663B0 = -1;
 s32 D_003663B4 = -1;
 s32 D_003663B8 = -1;
@@ -2858,6 +2854,9 @@ s32 D_003663CC = -1;
 void *D_003663E0[2] = { (void *)D_0116A600, 0 };
 char D_003663E8[8] = { -1, -1, -1, -1, 0, 0, 0, 0 };
 char D_003663F8[8] = { -1, -1, -1, -1, 0, 0, 0, 0 };
+
+/* ---- lies between the data of DBG/dbflag and Item/otn_itemmain ---- */
+
 FileEntry *D_00369620[8] = { &F_data_bg_hp_hpGB_tex, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_00369640[8] = {
@@ -3282,7 +3281,13 @@ void *D_0036B450[242] = {
     (void *)D_0036B380, (void *)D_0036B3A0, (void *)D_0036B3C0, (void *)D_0036B3E0, (void *)D_0036B400,
     (void *)D_0036B420, 0,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B830[4] = { (void *)D_0036C8B0, (void *)D_0036C8A0, 0, 0 };
+
+/* ---- lies between the data of Chacter/m3_mary and Chacter/m3_maria ---- */
+
 FileEntry *D_00373C70[8] = { &F_data_bg_bw_bwGB_tex, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_00373C90[8] = {
@@ -3316,7 +3321,13 @@ void *D_00373F20[24] = {
     (void *)D_00373E50, (void *)D_00373E70, (void *)D_00373E90, (void *)D_00373EB0, (void *)D_00373ED0,
     (void *)D_00373EF0, 0, 0, 0,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B840[4] = { (void *)D_00373F20, (void *)D_00373F10, 0, 0 };
+
+/* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
+
 FileEntry *D_0036FC90[8] = { &F_data_bg_ca_caGB_tex, 0, &F_data_bg_ca_caGB_cam, 0, 0, 0, 0, 0 };
 FileEntry *D_0036FCB0[8] = { 0, 0, 0, 0, &F_data_bg_ca_ca01TR_tex, 0, 0, 0 };
 
@@ -3406,7 +3417,13 @@ void *D_00370080[32] = {
     (void *)D_0036FFB0, (void *)D_0036FFD0, (void *)D_0036FFF0, (void *)&D_00370010, (void *)D_00370030,
     (void *)D_00370050, 0,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B850[4] = { (void *)D_00370080, (void *)D_00370070, 0, 0 };
+
+/* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
+
 FileEntry *D_00370100[8] = { &F_data_bg_cb_cbGB_tex, 0, &F_data_bg_cb_cbGB_cam, 0, 0, 0, 0, 0 };
 FileEntry *D_00370120[8] = { 0, 0, 0, 0, &F_data_bg_cb_cb01TR_tex, 0, 0, 0 };
 
@@ -3681,7 +3698,12 @@ void *D_00370B30[84] = {
     (void *)D_00370A60, (void *)D_00370A80, (void *)D_00370AA0, (void *)D_00370AC0, (void *)D_00370AE0,
     (void *)D_00370B00, 0, 0, 0,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B860[4] = { (void *)D_00370B30, (void *)D_00370B20, 0, 0 };
+
+/* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
 
 FileEntry *D_00370C80[8] = {
     &F_data_bg_cc_ccGB_tex, 0, &F_data_bg_cc_ccGB_cam, 0, &F_data_bg_cc_ccTR_tex, 0, 0, 0,
@@ -4056,7 +4078,13 @@ void *D_003716B0[84] = {
     (void *)D_003715E0, (void *)D_00371600, (void *)D_00371620, (void *)D_00371640, (void *)D_00371660,
     (void *)D_00371680, 0, 0, 0,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B870[4] = { (void *)D_003716B0, (void *)D_003716A0, 0, 0 };
+
+/* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
+
 FileEntry *D_00371800[8] = { &F_data_bg_cd_cdGB_tex, 0, &F_data_bg_cd_cdGB_cam, 0, 0, 0, 0, 0 };
 
 FileEntry *D_00371820[8] = {
@@ -4085,7 +4113,12 @@ void *D_00371AB0[24] = {
     (void *)D_003719E0, (void *)D_00371A00, (void *)D_00371A20, (void *)D_00371A40, (void *)D_00371A60,
     (void *)D_00371A80, 0, 0, 0,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B880[4] = { (void *)D_00371AB0, (void *)D_00371AA0, 0, 0 };
+
+/* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
 
 FileEntry *D_00371B30[8] = {
     &F_data_bg_er_er01_map, &F_data_bg_er_er01_cld, &F_data_bg_er_er01_cam, 0, &F_data_bg_er_er01TR_tex, 0, 0, 0,
@@ -4122,9 +4155,14 @@ void *D_00371DC0[24] = {
     (void *)D_00371CF0, (void *)D_00371D10, (void *)D_00371D30, (void *)D_00371D50, (void *)D_00371D70,
     (void *)D_00371D90, 0, 0, 0,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B890[4] = { (void *)D_00371DC0, (void *)D_00371DB0, 0, 0 };
 void *D_0036B8A0[4] = { (void *)D_0036B450, (void *)D_0036B440, 0, 0 };
 void *D_0036B8B0[4] = { (void *)D_0036E3B0, (void *)D_0036E3A0, 0, 0 };
+
+/* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
 
 FileEntry *D_00371E40[8] = {
     &F_data_bg_qp_qp01_map, 0, &F_data_bg_qp_qp01_cam, 0, &F_data_bg_qp_qp01TR_tex, 0, 0, 0,
@@ -4141,7 +4179,12 @@ void *D_00371F90[12] = {
     (void *)D_00371EC0, (void *)D_00371EE0, (void *)D_00371F00, (void *)D_00371F20, (void *)D_00371F40,
     (void *)D_00371F60, 0,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B8C0[4] = { (void *)D_00371F90, (void *)D_00371F80, 0, 0 };
+
+/* ---- lies between the data of Effect2/hh_class_flame_03 and Effect2/hh_class_blood_05 ---- */
 
 FileEntry *D_003A9A70[8] = {
     &F_data_bg_qt_qt01_map, 0, &F_data_bg_qt_qt01_cam, 0, &F_data_bg_qt_qt01TR_tex, 0, 0, 0,
@@ -4158,7 +4201,13 @@ void *D_003A9BC0[12] = {
     (void *)D_003A9AF0, (void *)D_003A9B10, (void *)D_003A9B30, (void *)D_003A9B50, (void *)D_003A9B70,
     (void *)D_003A9B90, 0,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B8D0[4] = { (void *)D_003A9BC0, (void *)D_003A9BB0, 0, 0 };
+
+/* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
+
 FileEntry *D_00371FC0[8] = { &F_data_bg_rr_rrGB_tex, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_00371FE0[8] = {
@@ -4348,9 +4397,15 @@ void *D_00372C50[100] = {
     (void *)D_00372B00, (void *)D_00372B20, (void *)D_00372B40, (void *)D_00372B60, (void *)D_00372B80,
     (void *)D_00372BA0, (void *)D_00372BC0, (void *)D_00372BE0, (void *)D_00372C00, (void *)D_00372C20,
 };
+
+/* ---- lies between the data of Item/otn_itemmain and FilesList/fileslist_bg ---- */
+
 void *D_0036B8E0[4] = { (void *)D_00372C50, (void *)D_00372C40, 0, 0 };
 void *D_0036B8F0[4] = { (void *)D_00373810, (void *)D_00373800, 0, 0 };
 void *D_0036B920[4] = { (void *)D_0039F170, (void *)D_0039F160, 0, 0 };
+
+/* ---- lies between the data of FilesList/fileslist_bg and Chacter/m3_bos ---- */
+
 FileEntry *D_0036B980[8] = { &F_data_bg_ap_apGB_tex, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_0036B9A0[8] = {
@@ -4763,6 +4818,8 @@ FileEntry *D_0036D740[8] = {
 FileEntry *D_0036D760[8] = { &F_data_bg_ps_ps102_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036D780[8] = { &F_data_bg_ps_ps103_map, 0, 0, 0, 0, 0, 0, 0 };
 
+/* ---- lies between the data of Chacter/m3_bos and Chacter/m3_oni ---- */
+
 FileEntry *D_0036D7C0[8] = {
     &F_data_bg_ps_ps105_map, &F_data_bg_ps_ps105_cld, &F_data_bg_ps_ps105_cam, &F_data_bg_ps_ps105_kg2, 0, 0, 0, 0,
 };
@@ -4831,6 +4888,9 @@ FileEntry *D_0036DD40[8] = {
 };
 FileEntry *D_0036DD60[8] = { &F_data_bg_ps_ps150_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036DD80[2] = { &F_data_bg_ps_ps151_map, 0 };
+
+/* ---- lies between the data of Chacter/m3_oni and Multi_thr/intc/th_vbs ---- */
+
 FileEntry *D_0036DDA0[8] = { &F_data_bg_ps_ps152_map, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_0036DDC0[8] = {
@@ -4925,10 +4985,16 @@ char D_0036EBC0[48] = {
     0, V2001(81, 14), 0, 0, 0, V2001(80, 4), 0, 0, 0, V2001(83, 21), 0, 0, 0, V2001(82, 11), 0, 0, 0, V2001(2, 0), 0,
     0, 0, V2001(1, 5), 0, 0, 0, V2001(85, 7), 0, 0, 0,
 };
+
+/* ---- lies between the data of GFW/gfw_test/kari_probe_draw and GFW/sh2gfw_SemiTrans_FrameWork ---- */
+
 char D_0036FC50[16] = { 0, 0, -6, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 f32 D_0036FC60 = 2.0f;
 f32 D_0036FC68 = 1.0f;
 char D_0036FC70[16] = { 0, 0, -6, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+/* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
+
 FileEntry *D_0036FE34[7] = { &F_data_bg_ca_ca13_cld, &F_data_bg_ca_ca13_cam, 0, 0, 0, 0, 0 };
 FileEntry *D_0036FF18[6] = { &F_data_bg_ca_ca20_cam, 0, 0, &F_data_chr_item_c1b_mdl, 0, 0 };
 
@@ -4950,6 +5016,8 @@ FileEntry *D_00372E80[8] = {
 FileEntry *D_00372EA0[8] = { &F_data_bg_ru_ru06_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00372EC0[8] = { &F_data_bg_ru_ru07_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00372EE0[8] = { &F_data_bg_ru_ru08_map, 0, 0, 0, 0, 0, 0, 0 };
+
+/* ---- lies between the data of Chacter/m3_mary and Chacter/m3_maria ---- */
 
 FileEntry *D_00372F80[8] = {
     &F_data_bg_ru_ru13_map, &F_data_bg_ru_ru13_cld, &F_data_bg_ru_ru13_cam, &F_data_bg_ru_ru13_kg2, 0, 0, 0, 0,
@@ -5129,14 +5197,27 @@ FileEntry *D_00373B40[8] = { &F_data_bg_th_th15_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00373B60[8] = { &F_data_bg_th_th16_map, 0, 0, 0, &F_data_bg_th_th16TR_tex, 0, 0, 0 };
 #endif
 
+/* ---- lies between the data of Chacter/m3_maria and DBG/dbflow ---- */
+
 s32 D_00373F88 = 0;
+
+/* ---- lies between the data of Chacter/m3_play_common and sound/snd_select ---- */
+
 char D_00374040[24] = { 0, 0, -6, -61, 0, 0, 72, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 84, -79, 3, 0 };
+
+/* ---- lies between the data of Chacter/m3_maria_sub and Enemy/en_oni ---- */
 
 char D_00374490[64] = {
     25, 21, 0, 0, 26, 21, 1, 0, 25, 21, 1, 0, 27, 21, 0, 0, 34, 21, 1, 0, 33, 21, 0, 0, 35, 21, 0, 0, 28, 21, 0, 0,
     29, 21, 0, 0, 30, 21, 0, 0, 31, 21, 0, 0, 32, 21, 0, 0, 36, 21, 0, 0, 37, 21, 0, 0, 38, 21, 0, 0, 39, 21, 0, 0,
 };
+
+/* ---- lies between the data of Enemy/en_oni and SH2_common/data_load ---- */
+
 s32 D_00374720 = -1;
+
+/* ---- lies between the data of Event/memo and Chacter/m3_play_efect ---- */
+
 s8 D_00375500[] = "opendamnhelltowndarkmamadownlovelockmistlucklosedoseoverdusttimehelpkillnull";
 s8 D_00375550[] = "acdehiklmnoprstuvwx";
 
@@ -5166,9 +5247,13 @@ FileEntry *D_00375620[8] = { &F_data_bg_ob_ob04_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00375640[8] = { &F_data_bg_ob_ob05_map, 0, 0, 0, 0, 0, 0, 0 };
 #endif
 
+/* ---- lies between the data of Chacter/m3_play_efect and DBG/dbsw_sys ---- */
+
 char *D_00375DC0 = (void *)D_011F21C0;
 int D_00375DC8 = (s32)D_011F21A0;
 u8 D_00375DD0[16] = { 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 0 };
+
+/* ---- lies between the data of Event/chara_data_load and Enemy/en_arm ---- */
 
 char D_00376D70[304] = {
     0, 0, -6, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 13, 1, 0, 16, 17, 2, 0, 116, 126, 3,
@@ -5188,6 +5273,9 @@ T5F D_00376EE0 = { { 300.0f, 800.0f, 1200.0f, 2500.0f, 4000.0f } };
 
 typedef struct { void (*f[7])(void *); } FuncTbl;
 FuncTbl D_00376F00 = { { (void *)enDummyCtrl, (void *)enARMCtrlAutomatic, (void *)enARMCtrlSleep, (void *)enARMCtrlGoPlayable, (void *)enARMCtrlEvent, (void *)enARMCtrlHand, (void *)enWaitRegenerate } };
+
+/* ---- lies between the data of MC/mc_menu and Event/stg_overlay ---- */
+
 s8 D_003777A8[] = "O9:;";
 
 void *D_0037E360[20] = {
@@ -5198,10 +5286,15 @@ void *D_0037E360[20] = {
     (void *)EvProgElevatorButton, (void *)EvProgTrialEnd, 0, 0, 0,
 };
 
+/* ---- lies between the data of Event/stage/stg_tgs_trial and stage_light ---- */
+
 s32 D_00389F70[2][32] = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
+
+/* ---- lies between the data of stage_light and Multi_thr/scf/sh2_scf ---- */
+
 f32 D_003996E4 = 0.0f;
 f32 D_003996E8 = 0.0f;
 s32 D_00399798 = 0;
@@ -5210,13 +5303,43 @@ s32 D_003997A8 = 0;
 s32 D_003997B0 = 0;
 s32 D_003997B4 = 0;
 s32 D_003997B8 = 0;
+
+/* ---- lies between the data of Multi_thr/scf/sh2_scf and Chacter/m3_inu ---- */
+
 f32 D_003997C8 = 1.0f;
 f32 D_003997D0 = 1.0f;
 f32 D_003997D8 = 1.0f;
 
+f32 D_003997E0[4][4] = {
+    { 1.0f, 0.0f, 1.0f, 1.0f }, { 1.0f, 0.0f, -1.0f, 1.0f }, { -1.0f, 0.0f, 1.0f, 1.0f },
+    { -1.0f, 0.0f, -1.0f, 1.0f },
+};
+
+f32 D_00399820[4][4] = {
+    { 1.5f, 0.0f, 1.5f, 1.0f }, { 1.0f, 0.0f, -1.0f, 1.0f }, { -1.0f, 0.0f, 1.0f, 1.0f },
+    { -1.0f, 0.0f, -1.0f, 1.0f },
+};
+
+f32 D_00399860[4][4] = {
+    { 1.0f, 0.0f, 1.0f, 1.0f }, { 1.5f, 0.0f, -1.5f, 1.0f }, { -1.0f, 0.0f, 1.0f, 1.0f },
+    { -1.0f, 0.0f, -1.0f, 1.0f },
+};
+
+f32 D_003998A0[4][4] = {
+    { 1.0f, 0.0f, 1.0f, 1.0f }, { 1.0f, 0.0f, -1.0f, 1.0f }, { -1.5f, 0.0f, 1.5f, 1.0f },
+    { -1.0f, 0.0f, -1.0f, 1.0f },
+};
+
+f32 D_003998E0[4][4] = {
+    { 1.0f, 0.0f, 1.0f, 1.0f }, { 1.0f, 0.0f, -1.0f, 1.0f }, { -1.0f, 0.0f, 1.0f, 1.0f },
+    { -1.5f, 0.0f, -1.5f, 1.0f },
+};
+
 void *D_00399920[8] = {
     (void *)D_003997E0, (void *)D_00399820, (void *)D_00399860, (void *)D_003998A0, (void *)D_003998E0, 0, 0, 0,
 };
+
+/* ---- lies between the data of Chacter/m3_inu and Effect2/hh_class_blood_00 ---- */
 
 s8 D_00399980[64] = {
     0, 0, -128, 66, 0, 0, 52, 67, 0, 0, 22, 67, 0, 0, 0, 67, 0, 0, 52, 67, 0, 0, -128, 64, 0, 0, 22, 67, 0, 0, 0, 67,
@@ -5250,9 +5373,49 @@ s8 D_00399AC0[64] = {
     67, 0, 0, -64, 65, 0, 0, 102, 67, 0, 0, -72, 65, 0, 0, 0, 67, 0, 0, 98, 67, 0, 0, 127, 67, 0, 0, 102, 67, 0, 0, 0,
     67,
 };
+
+/* ---- lies between the data of Effect2/hh_class_blood_01 and Effect2/hh_class_blood_02 ---- */
+
 f32 D_00399FD0 = 1.0f;
 f32 D_00399FD8 = 1.0f;
 f32 D_00399FE0 = 1.0f;
+
+f32 D_00399FF0[4][4] = {
+    { 1.0f, 0.0f, 1.0f, 1.0f }, { 1.0f, 0.0f, -1.0f, 1.0f }, { -1.0f, 0.0f, 1.0f, 1.0f },
+    { -1.0f, 0.0f, -1.0f, 1.0f },
+};
+
+f32 D_0039A030[4][4] = {
+    { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 1.0f, 1.0f, 0.0f }, { 1.0f, 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 1.0f, 0.0f },
+};
+
+f32 D_0039A070[10][4] = {
+    { 0.0f, 0.0f, 0.0f, 1.0f }, { 1.0f, 0.0f, 0.0f, 1.0f }, { 0.707107f, 0.0f, 0.707107f, 1.0f },
+    { -0.0f, 0.0f, 1.0f, 1.0f }, { -0.707107f, 0.0f, 0.707107f, 1.0f }, { -1.0f, 0.0f, -0.0f, 1.0f },
+    { -0.707107f, 0.0f, -0.707107f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f }, { 0.707107f, 0.0f, -0.707107f, 1.0f },
+    { 1.0f, 0.0f, 0.0f, 1.0f },
+};
+
+f32 D_0039A110[10][4] = {
+    { 0.5f, 0.5f, 1.0f, 0.0f }, { 1.0f, 0.5f, 1.0f, 0.0f }, { 0.853553f, 0.853553f, 1.0f, 0.0f },
+    { 0.5f, 1.0f, 1.0f, 0.0f }, { 0.146447f, 0.853553f, 1.0f, 0.0f }, { 0.0f, 0.5f, 1.0f, 0.0f },
+    { 0.146447f, 0.146447f, 1.0f, 0.0f }, { 0.5f, 0.0f, 1.0f, 0.0f }, { 0.853554f, 0.146447f, 1.0f, 0.0f },
+    { 1.0f, 0.5f, 1.0f, 0.0f },
+};
+
+f32 D_0039A1B0[10][4] = {
+    { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.8f, 0.0f, 0.0f, 1.0f }, { 1.007627f, 0.0f, 1.007627f, 1.0f },
+    { -0.0f, 0.0f, 1.675f, 1.0f }, { -1.096016f, 0.0f, 1.096016f, 1.0f }, { -0.925f, 0.0f, -0.0f, 1.0f },
+    { -0.919239f, 0.0f, -0.919239f, 1.0f }, { 0.0f, 0.0f, -1.3f, 1.0f }, { 0.565686f, 0.0f, -0.565685f, 1.0f },
+    { 0.8f, 0.0f, 0.0f, 1.0f },
+};
+
+f32 D_0039A250[10][4] = {
+    { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.4f, 0.0f, 0.0f, 1.0f }, { 0.724784f, 0.0f, 0.724784f, 1.0f },
+    { -0.0f, 0.0f, 1.275f, 1.0f }, { -0.813173f, 0.0f, 0.813173f, 1.0f }, { -0.525f, 0.0f, -0.0f, 1.0f },
+    { -0.636396f, 0.0f, -0.636396f, 1.0f }, { 0.0f, 0.0f, -0.9f, 1.0f }, { 0.282843f, 0.0f, -0.282843f, 1.0f },
+    { 0.4f, 0.0f, 0.0f, 1.0f },
+};
 
 s8 D_0039A330[64] = {
     0, 0, 48, 65, 0, 0, -16, 65, 0, 0, -16, 65, 0, 0, 0, 67, 0, 0, 52, 67, 0, 0, -128, 64, 0, 0, 22, 67, 0, 0, 0, 67,
@@ -5284,11 +5447,62 @@ s8 D_0039A470[64] = {
     67, 0, 0, -64, 65, 0, 0, 102, 67, 0, 0, -72, 65, 0, 0, 0, 67, 0, 0, 98, 67, 0, 0, 127, 67, 0, 0, 102, 67, 0, 0, 0,
     67,
 };
+
+/* ---- lies between the data of Effect2/hh_class_blood_02 and Effect2/hh_class_blood_03 ---- */
+
 f32 D_0039A590 = 255.0f;
 f32 D_0039A598 = 255.0f;
+
+f32 D_0039A5A0[4][4] = {
+    { -100.0f, -100.0f, 0.0f, 1.0f }, { -100.0f, 100.0f, 0.0f, 1.0f }, { 100.0f, -100.0f, 0.0f, 1.0f },
+    { 100.0f, 100.0f, 0.0f, 1.0f },
+};
+
+f32 D_0039A5E0[4][4] = {
+    { 0.0f, 0.0f, -1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f },
+    { 0.0f, 0.0f, -1.0f, 1.0f },
+};
+
+f32 D_0039A620[4][4] = {
+    { 1.0f, 0.0f, 1.0f, 0.0f }, { 1.0f, 0.99609375f, 1.0f, 0.0f }, { 1.9960938f, 0.0f, 1.0f, 0.0f },
+    { 1.9960938f, 0.99609375f, 1.0f, 0.0f },
+};
+
+f32 D_0039A660[4][4] = {
+    { 1.0f, 0.0f, 1.0f, 0.0f }, { 1.9960938f, 0.0f, 1.0f, 0.0f }, { 1.0f, 0.99609375f, 1.0f, 0.0f },
+    { 1.9960938f, 0.99609375f, 1.0f, 0.0f },
+};
+
+/* ---- lies between the data of Effect2/hh_class_blood_03 and Effect2/hh_class_blood_splash_phenomenon_00 ---- */
+
 f32 D_0039A758 = 1.0f;
 f32 D_0039A760 = 1.0f;
 f32 D_0039A768 = 1.0f;
+
+f32 D_0039A770[4][4] = {
+    { -110.0f, 0.0f, 120.0f, 1.0f }, { -110.0f, 0.0f, -120.0f, 1.0f }, { 110.0f, 0.0f, 120.0f, 1.0f },
+    { 110.0f, 0.0f, -120.0f, 1.0f },
+};
+
+f32 D_0039A7B0[4][4] = {
+    { 0.125f, 0.75f, 1.0f, 0.0f }, { 0.125f, 0.875f, 1.0f, 0.0f }, { 0.25f, 0.75f, 1.0f, 0.0f },
+    { 0.25f, 0.875f, 1.0f, 0.0f },
+};
+
+f32 D_0039A7F0[4][4] = {
+    { 0.125f, 0.875f, 1.0f, 0.0f }, { 0.125f, 1.0f, 1.0f, 0.0f }, { 0.25f, 0.875f, 1.0f, 0.0f },
+    { 0.25f, 1.0f, 1.0f, 0.0f },
+};
+
+f32 D_0039A830[4][4] = {
+    { 0.0f, 0.75f, 1.0f, 0.0f }, { 0.0f, 0.875f, 1.0f, 0.0f }, { 0.125f, 0.75f, 1.0f, 0.0f },
+    { 0.125f, 0.875f, 1.0f, 0.0f },
+};
+
+f32 D_0039A870[4][4] = {
+    { 0.0f, 0.875f, 1.0f, 0.0f }, { 0.0f, 1.0f, 1.0f, 0.0f }, { 0.125f, 0.875f, 1.0f, 0.0f },
+    { 0.125f, 1.0f, 1.0f, 0.0f },
+};
 void *D_0039A8B0[4] = { (void *)D_0039A7B0, (void *)D_0039A7F0, 0, 0 };
 void *D_0039A8C0[4] = { (void *)D_0039A830, (void *)D_0039A870, 0, 0 };
 f32 *D_0039A950 = (void *)D_0039A910;
@@ -5301,6 +5515,40 @@ VertexEntry D_0039A960[2] = {
 typedef struct { float v[4]; } __attribute__((aligned(16))) Vec4;
 Vec4 D_0039A9D0 = { { 0.0f, 0.0f, 0.0f, 1.0f } };
 Vec4 D_0039A9E0 = { { 0.0f, 0.0f, 0.0f, 1.0f } };
+
+/* ---- lies between the data of Effect2/hh_class_blood_stick_00 and Effect2/hh_class_dust_00 ---- */
+
+f32 D_0039AA60[4][4] = {
+    { -200.0f, -200.0f, 0.0f, 1.0f }, { -200.0f, 200.0f, 0.0f, 1.0f }, { 200.0f, -200.0f, 0.0f, 1.0f },
+    { 200.0f, 200.0f, 0.0f, 1.0f },
+};
+
+f32 D_0039AAA0[4][4] = {
+    { 0.0f, 0.0f, -1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f },
+    { 0.0f, 0.0f, -1.0f, 1.0f },
+};
+
+f32 D_0039AAE0[4][4] = {
+    { 0.5f, 0.5f, 1.0f, 0.0f }, { 0.5f, 0.7480469f, 1.0f, 0.0f }, { 0.7480469f, 0.5f, 1.0f, 0.0f },
+    { 0.7480469f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_0039AB20[4][4] = {
+    { 0.75f, 0.5f, 1.0f, 0.0f }, { 0.75f, 0.7480469f, 1.0f, 0.0f }, { 0.9980469f, 0.5f, 1.0f, 0.0f },
+    { 0.9980469f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_0039AB60[4][4] = {
+    { 0.5f, 0.75f, 1.0f, 0.0f }, { 0.5f, 0.9980469f, 1.0f, 0.0f }, { 0.7480469f, 0.75f, 1.0f, 0.0f },
+    { 0.7480469f, 0.9980469f, 1.0f, 0.0f },
+};
+
+f32 D_0039ABA0[4][4] = {
+    { 0.75f, 0.75f, 1.0f, 0.0f }, { 0.75f, 0.9980469f, 1.0f, 0.0f }, { 0.9980469f, 0.75f, 1.0f, 0.0f },
+    { 0.9980469f, 0.9980469f, 1.0f, 0.0f },
+};
+
+/* ---- lies between the data of Effect2/hh_class_glass_piece_00 and Effect2/hh_class_plural_phenomenon_00 ---- */
 
 typedef struct { float v[4]; } Vec4_0039B060;
 Vec4_0039B060 D_0039B060 = { { 0.0f, 2000.0f, 0.0f, 0.0f } };
@@ -5328,6 +5576,9 @@ Vec4 D_0039B110 = { { 0.0f, 100.0f, 0.0f, 0.0f } };
 f32 D_0039B120[4] = { 0.0f, -1500.0f, 0.0f, 1.0f };
 f32 D_0039B130[4] = { 0.0f, -1500.0f, 0.0f, 1.0f };
 f32 D_0039B140 = 3500.0f;
+
+/* ---- lies between the data of Effect2/hh_class_water_13 and Effect2/hh_class_water_14 ---- */
+
 f32 D_0039BF90 = 40.0f;
 f32 D_0039BF98 = 8.0f;
 f32 D_0039BFA0 = -1.0f;
@@ -5342,6 +5593,31 @@ f32 D_0039BFE0 = 10.0f;
 f32 D_0039BFE8 = 40.0f;
 f32 D_0039BFF0 = 612.0f;
 f32 D_0039BFF8 = 1200.0f;
+
+/* ---- lies between the data of Effect2/hh_class_water_15 and Effect2/hh_class_water_20 ---- */
+
+f32 D_0039C610[4][4] = {
+    { -50.0f, -50.0f, 0.0f, 1.0f }, { -50.0f, 50.0f, 0.0f, 1.0f }, { 50.0f, -50.0f, 0.0f, 1.0f },
+    { 50.0f, 50.0f, 0.0f, 1.0f },
+};
+
+f32 D_0039C650[4][4] = {
+    { 0.0f, 0.0f, -1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f },
+    { 0.0f, 0.0f, -1.0f, 1.0f },
+};
+
+f32 D_0039C690[4][4] = {
+    { 1.0f, 0.0f, 1.0f, 0.0f }, { 1.0f, 0.99609375f, 1.0f, 0.0f }, { 1.9960938f, 0.0f, 1.0f, 0.0f },
+    { 1.9960938f, 0.99609375f, 1.0f, 0.0f },
+};
+
+f32 D_0039C6D0[4][4] = {
+    { 1.0f, 0.0f, 1.0f, 0.0f }, { 1.9960938f, 0.0f, 1.0f, 0.0f }, { 1.0f, 0.99609375f, 1.0f, 0.0f },
+    { 1.9960938f, 0.99609375f, 1.0f, 0.0f },
+};
+
+/* ---- lies between the data of Chacter/m3_boat and LoadBg/loadbg_cam ---- */
+
 FileEntry *D_0039E600[8] = { V2001(&F_data_bg2_ma_maGB_tex, &F_data_bg_ma_maGB_tex), 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_0039E620[8] = {
@@ -5608,6 +5884,8 @@ FileEntry *D_0039F100[8] = {
     V2001(&F_data_bg2_ma_ma88TR_tex, &F_data_bg_ma_ma88TR_tex), 0, 0, 0,
 };
 
+/* ---- lies between the data of Enemy/en_insect and Effect2/hh_class_fire_phenomenon_00 ---- */
+
 typedef struct { int f[5]; } T5;
 T5 D_003A2600 = { { 300, 300, 300, 400, 600 } };
 
@@ -5637,8 +5915,16 @@ ShadowParam D_003A26F0[10] = {
     { 37, 999, 6000.0f }, { 51, 999, 6000.0f }, { 67, 0, 6000.0f }, { 71, 999, 6000.0f }, { 87, 999, 6000.0f },
 };
 ShadowParam D_003A2740[2] = { { 61, 999, 6000.0f }, { 0, 0, 0.0f } };
+
+/* ---- lies between the data of Effect2/hh_class_plural_phenomenon_01 and movie/pss_cscvu1 ---- */
+
 s32 D_003A7E30 = -1;
+
+/* ---- lies between the data of movie/pss_disp and movie/pss_strfile ---- */
+
 s32 D_003A7E80 = 1;
+
+/* ---- lies between the data of Chacter_Draw/sh2_JmsSpot_Man and LoadBg/loadbg_chara ---- */
 
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V_003A7F10;
 V_003A7F10 D_003A7F10 = { 0.3f, 0.3f, 0.3f, 0.0f };
@@ -5660,11 +5946,23 @@ V_003A7F60 D_003A7F60 = { 1.0f, 0.0f, 0.0f, 0.0f };
 f32 D_003A7F70 = 8.0f;
 f32 D_003A7F80[3] = { 110.0f, 120.0f, 130.0f };
 f32 D_003A7F8C = 180.0f;
+
+/* ---- lies between the data of LoadBg/loadbg_chara and Effect2/hh_class_blood_04 ---- */
+
 s32 D_003A82D0 = -1;
+
+/* ---- lies between the data of Effect2/hh_class_flame_03 and Effect2/hh_class_blood_05 ---- */
+
 u8 D_003A9BF0[16] = { 1, 2, 6, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0 };
 u8 D_003A9C00[8] = { 25, 3, 4, 5, 0, 0, 0, 0 };
 u8 D_003A9C08[8] = { 3, 4, 5, 24, 0, 0, 0, 0 };
+
+/* ---- lies between the data of Effect2/hh_class_blood_05 and Effect2/hh_class_blood_splash_phenomenon_02 ---- */
+
 f32 D_003A9FD4 = -100.0f;
+
+/* ---- lies between the data of Effect2/hh_class_boatmask and Chacter_Draw/model3_vu0_n ---- */
+
 s8 D_003AA510[] = "\\c\\hPlease insert SILENT HILL 2 disc";
 s8 D_003AA538[] = "\\c\\hPaused";
 s8 D_003AA568[] = "\\c\\hWrong disc";
@@ -5723,17 +6021,33 @@ f32 D_003AC880[4] = { 0.0f, 2000.0f, 4000.0f, 1.0f };
 f32 D_003AC890 = 0.5f;
 f32 D_003AC898 = 45.0f;
 f32 D_003AC8A0 = 9000.0f;
+
+f32 D_003AC8B0[4][4] = {
+    { -200.0f, -400.0f, 0.0f, 1.0f }, { -200.0f, 0.0f, 0.0f, 1.0f }, { 200.0f, -400.0f, 0.0f, 1.0f },
+    { 200.0f, 0.0f, 0.0f, 1.0f },
+};
+
+f32 D_003AC8F0[4][4] = {
+    { 0.0f, 0.0f, -1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f }, { 0.0f, 0.0f, -1.0f, 1.0f },
+    { 0.0f, 0.0f, -1.0f, 1.0f },
+};
+
+f32 D_003AC930[4][4] = {
+    { 0.5f, 0.5f, 1.0f, 0.0f }, { 0.5f, 0.7480469f, 1.0f, 0.0f }, { 0.7480469f, 0.5f, 1.0f, 0.0f },
+    { 0.7480469f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_003AC970[4][4] = {
+    { 0.75f, 0.5f, 1.0f, 0.0f }, { 0.75f, 0.7480469f, 1.0f, 0.0f }, { 0.9980469f, 0.5f, 1.0f, 0.0f },
+    { 0.9980469f, 0.7480469f, 1.0f, 0.0f },
+};
 void *D_003AC9B0[4] = { (void *)D_003AC930, (void *)D_003AC970, 0, 0 };
 f32 D_003AC9D0 = 0.0f;
 f32 D_003AC9D8 = 120.0f;
 f32 D_003AC9E0 = 0.1f;
 f32 D_003AC9E8 = 1.0f;
-
-typedef struct { f32 x; f32 y; f32 z; } Key;
-Key D_003AC9F0[4] = {
-    { 0.0f, 0.0f, 0.0f }, { 1.0f, 0.8f, 1.0f }, { 3.5f, 2.8f, -1.0f }, { 0.0f, 0.0f, 0.0f },
-};
-Key D_003ACA20[3] = { { 0.0f, 0.0f, 0.0f }, { 0.3f, 0.8f, 1.0f }, { 0.9f, 2.8f, -1.0f } };
+f32 D_003AC9F0[12] = { 0.0f, 0.0f, 0.0f, 1.0f, 0.8f, 1.0f, 3.5f, 2.8f, -1.0f, 0.0f, 0.0f, 0.0f };
+f32 D_003ACA20[10] = { 0.0f, 0.0f, 0.0f, 0.3f, 0.8f, 1.0f, 0.9f, 2.8f, -1.0f, 0.0f };
 void *D_003ACA48[2] = { (void *)D_003AC9F0, (void *)D_003ACA20 };
 
 typedef struct { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(16))) V_003ACA50;
@@ -5741,6 +6055,70 @@ V_003ACA50 D_003ACA50[2] = { { 110.0f, 110.0f, 110.0f, 0.0f }, { 25.0f, 22.0f, 1
 f32 D_003ACA70 = 4.0f;
 f32 D_003ACA78 = 1.0f;
 f32 D_003ACA80 = 1.0f;
+
+f32 D_003ACA90[3][4] = {
+    { -23400.0f, 0.0f, 99300.0f, 0.0f }, { 3100.0f, 0.0f, 2200.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACAC0[3][4] = {
+    { -23400.0f, 0.0f, 95500.0f, 0.0f }, { 3100.0f, 0.0f, 1500.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACAF0[3][4] = {
+    { -23400.0f, 0.0f, 91400.0f, 0.0f }, { 3100.0f, 0.0f, 1500.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACB20[3][4] = {
+    { -23400.0f, 0.0f, 87400.0f, 0.0f }, { 3100.0f, 0.0f, 1500.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACB50[3][4] = {
+    { -23400.0f, 0.0f, 83400.0f, 0.0f }, { 3100.0f, 0.0f, 1500.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACB80[3][4] = {
+    { -23400.0f, 0.0f, 79300.0f, 0.0f }, { 3100.0f, 0.0f, 1500.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACBB0[3][4] = {
+    { -21200.0f, 0.0f, 93700.0f, 0.0f }, { 1900.0f, 0.0f, 2300.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACBE0[3][4] = {
+    { -21200.0f, 0.0f, 81700.0f, 0.0f }, { 2500.0f, 0.0f, 2300.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACC10[3][4] = {
+    { -10600.0f, 0.0f, 101700.0f, 0.0f }, { 1600.0f, 0.0f, 1500.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACC40[3][4] = {
+    { -15400.0f, 0.0f, 91800.0f, 0.0f }, { 3000.0f, 0.0f, 1900.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACC70[3][4] = {
+    { -15400.0f, 0.0f, 84700.0f, 0.0f }, { 3000.0f, 0.0f, 1900.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACCA0[3][4] = {
+    { 12500.0f, 0.0f, 91800.0f, 0.0f }, { 3000.0f, 0.0f, 1900.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACCD0[3][4] = {
+    { 12500.0f, 0.0f, 84700.0f, 0.0f }, { 3000.0f, 0.0f, 1900.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACD00[3][4] = {
+    { 20800.0f, 0.0f, 98800.0f, 0.0f }, { 3100.0f, 0.0f, 2200.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACD30[3][4] = {
+    { 19500.0f, 0.0f, 95800.0f, 0.0f }, { 2500.0f, 0.0f, 2300.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACD60[3][4] = {
+    { 19500.0f, 0.0f, 81700.0f, 0.0f }, { 2500.0f, 0.0f, 2300.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
 
 void *D_003ACD90[12] = {
     (void *)D_003ACA90, (void *)D_003ACAC0, (void *)D_003ACAF0, (void *)D_003ACB20, (void *)D_003ACB50,
@@ -5752,10 +6130,338 @@ void *D_003ACDC0[8] = {
 };
 void *D_003ACDE0[4] = { (void *)D_003ACD00, (void *)D_003ACD30, (void *)D_003ACD60, 0 };
 void *D_003ACE80[4] = { (void *)D_003ACDF0, (void *)D_003ACE20, (void *)D_003ACE50, 0 };
+
+f32 D_003ACEC0[3][4] = {
+    { 10000.0f, 0.0f, 27600.0f, 0.0f }, { 11000.0f, 0.0f, 4600.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
+
+f32 D_003ACEF0[3][4] = {
+    { -38000.0f, 0.0f, -6500.0f, 0.0f }, { 19000.0f, 0.0f, 13000.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
+};
 void *D_003ACF20[4] = { (void *)D_003ACE90, (void *)D_003ACEC0, (void *)D_003ACEF0, 0 };
 
 f32 D_003ACF60[3][4] = {
     { -50.0f, -50.0f, 0.0f, 1.0f }, { -50.0f, 50.0f, 0.0f, 1.0f }, { 50.0f, -50.0f, 0.0f, 1.0f },
+};
+
+f32 D_003ACFA0[4][4] = {
+    { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.24804688f, 1.0f, 0.0f }, { 0.24804688f, 0.0f, 1.0f, 0.0f },
+    { 0.24804688f, 0.24804688f, 1.0f, 0.0f },
+};
+
+f32 D_003ACFE0[4][4] = {
+    { 0.0f, 0.25f, 1.0f, 0.0f }, { 0.0f, 0.49804688f, 1.0f, 0.0f }, { 0.24804688f, 0.25f, 1.0f, 0.0f },
+    { 0.24804688f, 0.49804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD020[4][4] = {
+    { 0.0f, 0.5f, 1.0f, 0.0f }, { 0.0f, 0.7480469f, 1.0f, 0.0f }, { 0.24804688f, 0.5f, 1.0f, 0.0f },
+    { 0.24804688f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD060[4][4] = {
+    { 0.0f, 0.75f, 1.0f, 0.0f }, { 0.0f, 0.9980469f, 1.0f, 0.0f }, { 0.24804688f, 0.75f, 1.0f, 0.0f },
+    { 0.24804688f, 0.9980469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD0A0[4][4] = {
+    { 0.25f, 0.0f, 1.0f, 0.0f }, { 0.25f, 0.24804688f, 1.0f, 0.0f }, { 0.49804688f, 0.0f, 1.0f, 0.0f },
+    { 0.49804688f, 0.24804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD0E0[4][4] = {
+    { 0.25f, 0.25f, 1.0f, 0.0f }, { 0.25f, 0.49804688f, 1.0f, 0.0f }, { 0.49804688f, 0.25f, 1.0f, 0.0f },
+    { 0.49804688f, 0.49804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD120[4][4] = {
+    { 0.25f, 0.5f, 1.0f, 0.0f }, { 0.25f, 0.7480469f, 1.0f, 0.0f }, { 0.49804688f, 0.5f, 1.0f, 0.0f },
+    { 0.49804688f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD160[4][4] = {
+    { 0.25f, 0.75f, 1.0f, 0.0f }, { 0.25f, 0.9980469f, 1.0f, 0.0f }, { 0.49804688f, 0.75f, 1.0f, 0.0f },
+    { 0.49804688f, 0.9980469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD1A0[4][4] = {
+    { 0.5f, 0.0f, 1.0f, 0.0f }, { 0.5f, 0.24804688f, 1.0f, 0.0f }, { 0.7480469f, 0.0f, 1.0f, 0.0f },
+    { 0.7480469f, 0.24804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD1E0[4][4] = {
+    { 0.5f, 0.25f, 1.0f, 0.0f }, { 0.5f, 0.49804688f, 1.0f, 0.0f }, { 0.7480469f, 0.25f, 1.0f, 0.0f },
+    { 0.7480469f, 0.49804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD220[4][4] = {
+    { 0.5f, 0.5f, 1.0f, 0.0f }, { 0.5f, 0.7480469f, 1.0f, 0.0f }, { 0.7480469f, 0.5f, 1.0f, 0.0f },
+    { 0.7480469f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD260[4][4] = {
+    { 0.5f, 0.75f, 1.0f, 0.0f }, { 0.5f, 0.9980469f, 1.0f, 0.0f }, { 0.7480469f, 0.75f, 1.0f, 0.0f },
+    { 0.7480469f, 0.9980469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD2A0[4][4] = {
+    { 0.75f, 0.0f, 1.0f, 0.0f }, { 0.75f, 0.24804688f, 1.0f, 0.0f }, { 0.9980469f, 0.0f, 1.0f, 0.0f },
+    { 0.9980469f, 0.24804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD2E0[4][4] = {
+    { 0.75f, 0.25f, 1.0f, 0.0f }, { 0.75f, 0.49804688f, 1.0f, 0.0f }, { 0.9980469f, 0.25f, 1.0f, 0.0f },
+    { 0.9980469f, 0.49804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD320[4][4] = {
+    { 0.75f, 0.5f, 1.0f, 0.0f }, { 0.75f, 0.7480469f, 1.0f, 0.0f }, { 0.9980469f, 0.5f, 1.0f, 0.0f },
+    { 0.9980469f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD360[4][4] = {
+    { 0.75f, 0.75f, 1.0f, 0.0f }, { 0.75f, 0.9980469f, 1.0f, 0.0f }, { 0.9980469f, 0.75f, 1.0f, 0.0f },
+    { 0.9980469f, 0.9980469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD3A0[4][4] = {
+    { 0.0f, 0.24804688f, 1.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.24804688f, 0.24804688f, 1.0f, 0.0f },
+    { 0.24804688f, 0.0f, 1.0f, 0.0f },
+};
+
+f32 D_003AD3E0[4][4] = {
+    { 0.0f, 0.49804688f, 1.0f, 0.0f }, { 0.0f, 0.25f, 1.0f, 0.0f }, { 0.24804688f, 0.49804688f, 1.0f, 0.0f },
+    { 0.24804688f, 0.25f, 1.0f, 0.0f },
+};
+
+f32 D_003AD420[4][4] = {
+    { 0.0f, 0.7480469f, 1.0f, 0.0f }, { 0.0f, 0.5f, 1.0f, 0.0f }, { 0.24804688f, 0.7480469f, 1.0f, 0.0f },
+    { 0.24804688f, 0.5f, 1.0f, 0.0f },
+};
+
+f32 D_003AD460[4][4] = {
+    { 0.0f, 0.9980469f, 1.0f, 0.0f }, { 0.0f, 0.75f, 1.0f, 0.0f }, { 0.24804688f, 0.9980469f, 1.0f, 0.0f },
+    { 0.24804688f, 0.75f, 1.0f, 0.0f },
+};
+
+f32 D_003AD4A0[4][4] = {
+    { 0.25f, 0.24804688f, 1.0f, 0.0f }, { 0.25f, 0.0f, 1.0f, 0.0f }, { 0.49804688f, 0.24804688f, 1.0f, 0.0f },
+    { 0.49804688f, 0.0f, 1.0f, 0.0f },
+};
+
+f32 D_003AD4E0[4][4] = {
+    { 0.25f, 0.49804688f, 1.0f, 0.0f }, { 0.25f, 0.25f, 1.0f, 0.0f }, { 0.49804688f, 0.49804688f, 1.0f, 0.0f },
+    { 0.49804688f, 0.25f, 1.0f, 0.0f },
+};
+
+f32 D_003AD520[4][4] = {
+    { 0.25f, 0.7480469f, 1.0f, 0.0f }, { 0.25f, 0.5f, 1.0f, 0.0f }, { 0.49804688f, 0.7480469f, 1.0f, 0.0f },
+    { 0.49804688f, 0.5f, 1.0f, 0.0f },
+};
+
+f32 D_003AD560[4][4] = {
+    { 0.25f, 0.9980469f, 1.0f, 0.0f }, { 0.25f, 0.75f, 1.0f, 0.0f }, { 0.49804688f, 0.9980469f, 1.0f, 0.0f },
+    { 0.49804688f, 0.75f, 1.0f, 0.0f },
+};
+
+f32 D_003AD5A0[4][4] = {
+    { 0.5f, 0.24804688f, 1.0f, 0.0f }, { 0.5f, 0.0f, 1.0f, 0.0f }, { 0.7480469f, 0.24804688f, 1.0f, 0.0f },
+    { 0.7480469f, 0.0f, 1.0f, 0.0f },
+};
+
+f32 D_003AD5E0[4][4] = {
+    { 0.5f, 0.49804688f, 1.0f, 0.0f }, { 0.5f, 0.25f, 1.0f, 0.0f }, { 0.7480469f, 0.49804688f, 1.0f, 0.0f },
+    { 0.7480469f, 0.25f, 1.0f, 0.0f },
+};
+
+f32 D_003AD620[4][4] = {
+    { 0.5f, 0.7480469f, 1.0f, 0.0f }, { 0.5f, 0.5f, 1.0f, 0.0f }, { 0.7480469f, 0.7480469f, 1.0f, 0.0f },
+    { 0.7480469f, 0.5f, 1.0f, 0.0f },
+};
+
+f32 D_003AD660[4][4] = {
+    { 0.5f, 0.9980469f, 1.0f, 0.0f }, { 0.5f, 0.75f, 1.0f, 0.0f }, { 0.7480469f, 0.9980469f, 1.0f, 0.0f },
+    { 0.7480469f, 0.75f, 1.0f, 0.0f },
+};
+
+f32 D_003AD6A0[4][4] = {
+    { 0.75f, 0.24804688f, 1.0f, 0.0f }, { 0.75f, 0.0f, 1.0f, 0.0f }, { 0.9980469f, 0.24804688f, 1.0f, 0.0f },
+    { 0.9980469f, 0.0f, 1.0f, 0.0f },
+};
+
+f32 D_003AD6E0[4][4] = {
+    { 0.75f, 0.49804688f, 1.0f, 0.0f }, { 0.75f, 0.25f, 1.0f, 0.0f }, { 0.9980469f, 0.49804688f, 1.0f, 0.0f },
+    { 0.9980469f, 0.25f, 1.0f, 0.0f },
+};
+
+f32 D_003AD720[4][4] = {
+    { 0.75f, 0.7480469f, 1.0f, 0.0f }, { 0.75f, 0.5f, 1.0f, 0.0f }, { 0.9980469f, 0.7480469f, 1.0f, 0.0f },
+    { 0.9980469f, 0.5f, 1.0f, 0.0f },
+};
+
+f32 D_003AD760[4][4] = {
+    { 0.75f, 0.9980469f, 1.0f, 0.0f }, { 0.75f, 0.75f, 1.0f, 0.0f }, { 0.9980469f, 0.9980469f, 1.0f, 0.0f },
+    { 0.9980469f, 0.75f, 1.0f, 0.0f },
+};
+
+f32 D_003AD7A0[4][4] = {
+    { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.24804688f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.24804688f, 1.0f, 0.0f },
+    { 0.24804688f, 0.24804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD7E0[4][4] = {
+    { 0.0f, 0.25f, 1.0f, 0.0f }, { 0.24804688f, 0.25f, 1.0f, 0.0f }, { 0.0f, 0.49804688f, 1.0f, 0.0f },
+    { 0.24804688f, 0.49804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD820[4][4] = {
+    { 0.0f, 0.5f, 1.0f, 0.0f }, { 0.24804688f, 0.5f, 1.0f, 0.0f }, { 0.0f, 0.7480469f, 1.0f, 0.0f },
+    { 0.24804688f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD860[4][4] = {
+    { 0.0f, 0.75f, 1.0f, 0.0f }, { 0.24804688f, 0.75f, 1.0f, 0.0f }, { 0.0f, 0.9980469f, 1.0f, 0.0f },
+    { 0.24804688f, 0.9980469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD8A0[4][4] = {
+    { 0.25f, 0.0f, 1.0f, 0.0f }, { 0.49804688f, 0.0f, 1.0f, 0.0f }, { 0.25f, 0.24804688f, 1.0f, 0.0f },
+    { 0.49804688f, 0.24804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD8E0[4][4] = {
+    { 0.25f, 0.25f, 1.0f, 0.0f }, { 0.49804688f, 0.25f, 1.0f, 0.0f }, { 0.25f, 0.49804688f, 1.0f, 0.0f },
+    { 0.49804688f, 0.49804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD920[4][4] = {
+    { 0.25f, 0.5f, 1.0f, 0.0f }, { 0.49804688f, 0.5f, 1.0f, 0.0f }, { 0.25f, 0.7480469f, 1.0f, 0.0f },
+    { 0.49804688f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD960[4][4] = {
+    { 0.25f, 0.75f, 1.0f, 0.0f }, { 0.49804688f, 0.75f, 1.0f, 0.0f }, { 0.25f, 0.9980469f, 1.0f, 0.0f },
+    { 0.49804688f, 0.9980469f, 1.0f, 0.0f },
+};
+
+f32 D_003AD9A0[4][4] = {
+    { 0.5f, 0.0f, 1.0f, 0.0f }, { 0.7480469f, 0.0f, 1.0f, 0.0f }, { 0.5f, 0.24804688f, 1.0f, 0.0f },
+    { 0.7480469f, 0.24804688f, 1.0f, 0.0f },
+};
+
+f32 D_003AD9E0[4][4] = {
+    { 0.5f, 0.25f, 1.0f, 0.0f }, { 0.7480469f, 0.25f, 1.0f, 0.0f }, { 0.5f, 0.49804688f, 1.0f, 0.0f },
+    { 0.7480469f, 0.49804688f, 1.0f, 0.0f },
+};
+
+f32 D_003ADA20[4][4] = {
+    { 0.5f, 0.5f, 1.0f, 0.0f }, { 0.7480469f, 0.5f, 1.0f, 0.0f }, { 0.5f, 0.7480469f, 1.0f, 0.0f },
+    { 0.7480469f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_003ADA60[4][4] = {
+    { 0.5f, 0.75f, 1.0f, 0.0f }, { 0.7480469f, 0.75f, 1.0f, 0.0f }, { 0.5f, 0.9980469f, 1.0f, 0.0f },
+    { 0.7480469f, 0.9980469f, 1.0f, 0.0f },
+};
+
+f32 D_003ADAA0[4][4] = {
+    { 0.75f, 0.0f, 1.0f, 0.0f }, { 0.9980469f, 0.0f, 1.0f, 0.0f }, { 0.75f, 0.24804688f, 1.0f, 0.0f },
+    { 0.9980469f, 0.24804688f, 1.0f, 0.0f },
+};
+
+f32 D_003ADAE0[4][4] = {
+    { 0.75f, 0.25f, 1.0f, 0.0f }, { 0.9980469f, 0.25f, 1.0f, 0.0f }, { 0.75f, 0.49804688f, 1.0f, 0.0f },
+    { 0.9980469f, 0.49804688f, 1.0f, 0.0f },
+};
+
+f32 D_003ADB20[4][4] = {
+    { 0.75f, 0.5f, 1.0f, 0.0f }, { 0.9980469f, 0.5f, 1.0f, 0.0f }, { 0.75f, 0.7480469f, 1.0f, 0.0f },
+    { 0.9980469f, 0.7480469f, 1.0f, 0.0f },
+};
+
+f32 D_003ADB60[4][4] = {
+    { 0.75f, 0.75f, 1.0f, 0.0f }, { 0.9980469f, 0.75f, 1.0f, 0.0f }, { 0.75f, 0.9980469f, 1.0f, 0.0f },
+    { 0.9980469f, 0.9980469f, 1.0f, 0.0f },
+};
+
+f32 D_003ADBA0[4][4] = {
+    { 0.24804688f, 0.24804688f, 1.0f, 0.0f }, { 0.0f, 0.24804688f, 1.0f, 0.0f }, { 0.24804688f, 0.0f, 1.0f, 0.0f },
+    { 0.0f, 0.0f, 1.0f, 0.0f },
+};
+
+f32 D_003ADBE0[4][4] = {
+    { 0.24804688f, 0.49804688f, 1.0f, 0.0f }, { 0.0f, 0.49804688f, 1.0f, 0.0f }, { 0.24804688f, 0.25f, 1.0f, 0.0f },
+    { 0.0f, 0.25f, 1.0f, 0.0f },
+};
+
+f32 D_003ADC20[4][4] = {
+    { 0.24804688f, 0.7480469f, 1.0f, 0.0f }, { 0.0f, 0.7480469f, 1.0f, 0.0f }, { 0.24804688f, 0.5f, 1.0f, 0.0f },
+    { 0.0f, 0.5f, 1.0f, 0.0f },
+};
+
+f32 D_003ADC60[4][4] = {
+    { 0.24804688f, 0.9980469f, 1.0f, 0.0f }, { 0.0f, 0.9980469f, 1.0f, 0.0f }, { 0.24804688f, 0.75f, 1.0f, 0.0f },
+    { 0.0f, 0.75f, 1.0f, 0.0f },
+};
+
+f32 D_003ADCA0[4][4] = {
+    { 0.49804688f, 0.24804688f, 1.0f, 0.0f }, { 0.25f, 0.24804688f, 1.0f, 0.0f }, { 0.49804688f, 0.0f, 1.0f, 0.0f },
+    { 0.25f, 0.0f, 1.0f, 0.0f },
+};
+
+f32 D_003ADCE0[4][4] = {
+    { 0.49804688f, 0.49804688f, 1.0f, 0.0f }, { 0.25f, 0.49804688f, 1.0f, 0.0f }, { 0.49804688f, 0.25f, 1.0f, 0.0f },
+    { 0.25f, 0.25f, 1.0f, 0.0f },
+};
+
+f32 D_003ADD20[4][4] = {
+    { 0.49804688f, 0.7480469f, 1.0f, 0.0f }, { 0.25f, 0.7480469f, 1.0f, 0.0f }, { 0.49804688f, 0.5f, 1.0f, 0.0f },
+    { 0.25f, 0.5f, 1.0f, 0.0f },
+};
+
+f32 D_003ADD60[4][4] = {
+    { 0.49804688f, 0.9980469f, 1.0f, 0.0f }, { 0.25f, 0.9980469f, 1.0f, 0.0f }, { 0.49804688f, 0.75f, 1.0f, 0.0f },
+    { 0.25f, 0.75f, 1.0f, 0.0f },
+};
+
+f32 D_003ADDA0[4][4] = {
+    { 0.7480469f, 0.24804688f, 1.0f, 0.0f }, { 0.5f, 0.24804688f, 1.0f, 0.0f }, { 0.7480469f, 0.0f, 1.0f, 0.0f },
+    { 0.5f, 0.0f, 1.0f, 0.0f },
+};
+
+f32 D_003ADDE0[4][4] = {
+    { 0.7480469f, 0.49804688f, 1.0f, 0.0f }, { 0.5f, 0.49804688f, 1.0f, 0.0f }, { 0.7480469f, 0.25f, 1.0f, 0.0f },
+    { 0.5f, 0.25f, 1.0f, 0.0f },
+};
+
+f32 D_003ADE20[4][4] = {
+    { 0.7480469f, 0.7480469f, 1.0f, 0.0f }, { 0.5f, 0.7480469f, 1.0f, 0.0f }, { 0.7480469f, 0.5f, 1.0f, 0.0f },
+    { 0.5f, 0.5f, 1.0f, 0.0f },
+};
+
+f32 D_003ADE60[4][4] = {
+    { 0.7480469f, 0.9980469f, 1.0f, 0.0f }, { 0.5f, 0.9980469f, 1.0f, 0.0f }, { 0.7480469f, 0.75f, 1.0f, 0.0f },
+    { 0.5f, 0.75f, 1.0f, 0.0f },
+};
+
+f32 D_003ADEA0[4][4] = {
+    { 0.9980469f, 0.24804688f, 1.0f, 0.0f }, { 0.75f, 0.24804688f, 1.0f, 0.0f }, { 0.9980469f, 0.0f, 1.0f, 0.0f },
+    { 0.75f, 0.0f, 1.0f, 0.0f },
+};
+
+f32 D_003ADEE0[4][4] = {
+    { 0.9980469f, 0.49804688f, 1.0f, 0.0f }, { 0.75f, 0.49804688f, 1.0f, 0.0f }, { 0.9980469f, 0.25f, 1.0f, 0.0f },
+    { 0.75f, 0.25f, 1.0f, 0.0f },
+};
+
+f32 D_003ADF20[4][4] = {
+    { 0.9980469f, 0.7480469f, 1.0f, 0.0f }, { 0.75f, 0.7480469f, 1.0f, 0.0f }, { 0.9980469f, 0.5f, 1.0f, 0.0f },
+    { 0.75f, 0.5f, 1.0f, 0.0f },
+};
+
+f32 D_003ADF60[4][4] = {
+    { 0.9980469f, 0.9980469f, 1.0f, 0.0f }, { 0.75f, 0.9980469f, 1.0f, 0.0f }, { 0.9980469f, 0.75f, 1.0f, 0.0f },
+    { 0.75f, 0.75f, 1.0f, 0.0f },
 };
 
 void *D_003ADFA0[64] = {
@@ -5781,6 +6487,10 @@ u32 D_003AE0C0 = 7;
 f32 D_003AE0E0[4][4] = {
     { -10.0f, -10.0f, 0.0f, 1.0f }, { -10.0f, 10.0f, 0.0f, 1.0f }, { 10.0f, -10.0f, 0.0f, 1.0f },
     { 10.0f, 10.0f, 0.0f, 1.0f },
+};
+
+f32 D_003AE120[4][4] = {
+    { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 1.0f, 1.0f, 0.0f }, { 1.0f, 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 1.0f, 0.0f },
 };
 void *D_003AE160[2] = { (void *)D_003AE120, 0 };
 f32 D_003AE168 = 2.2f;
@@ -5820,10 +6530,69 @@ V_003AE3F0 D_003AE3F0[3] = {
     { -50.0f, V2001(-100.0f, -50.0f), 0.0f, 1.0f }, { -50.0f, V2001(0.0f, 50.0f), 0.0f, 1.0f },
     { 50.0f, V2001(-100.0f, -50.0f), 0.0f, 1.0f },
 };
+
+f32 D_003AE430[4][4] = {
+    { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.24804688f, 1.0f, 0.0f }, { 0.24804688f, 0.0f, 1.0f, 0.0f },
+    { 0.24804688f, 0.24804688f, 1.0f, 0.0f },
+};
+
+#ifndef VERSION_2001
+f32 D_003AE470[4][4] = {
+    { 0.25f, 0.0f, 1.0f, 0.0f }, { 0.25f, 0.24804688f, 1.0f, 0.0f }, { 0.49804688f, 0.0f, 1.0f, 0.0f },
+    { 0.49804688f, 0.24804688f, 1.0f, 0.0f },
+};
+#endif
+
+#ifndef VERSION_2001
+f32 D_003AE4B0[4][4] = {
+    { 0.5f, 0.0f, 1.0f, 0.0f }, { 0.5f, 0.24804688f, 1.0f, 0.0f }, { 0.7480469f, 0.0f, 1.0f, 0.0f },
+    { 0.7480469f, 0.24804688f, 1.0f, 0.0f },
+};
+#endif
+
+#ifndef VERSION_2001
+f32 D_003AE4F0[4][4] = {
+    { 0.75f, 0.0f, 1.0f, 0.0f }, { 0.75f, 0.24804688f, 1.0f, 0.0f }, { 0.9980469f, 0.0f, 1.0f, 0.0f },
+    { 0.9980469f, 0.24804688f, 1.0f, 0.0f },
+};
+#endif
+
+#ifndef VERSION_2001
+f32 D_003AE530[4][4] = {
+    { 0.0f, 0.25f, 1.0f, 0.0f }, { 0.0f, 0.49804688f, 1.0f, 0.0f }, { 0.24804688f, 0.25f, 1.0f, 0.0f },
+    { 0.24804688f, 0.49804688f, 1.0f, 0.0f },
+};
+#endif
+
+f32 D_003AE570[4][4] = {
+    { 0.25f, 0.25f, 1.0f, 0.0f }, { 0.25f, 0.49804688f, 1.0f, 0.0f }, { 0.49804688f, 0.25f, 1.0f, 0.0f },
+    { 0.49804688f, 0.49804688f, 1.0f, 0.0f },
+};
+
+#ifndef VERSION_2001
+f32 D_003AE5B0[4][4] = {
+    { 0.5f, 0.25f, 1.0f, 0.0f }, { 0.5f, 0.49804688f, 1.0f, 0.0f }, { 0.7480469f, 0.25f, 1.0f, 0.0f },
+    { 0.7480469f, 0.49804688f, 1.0f, 0.0f },
+};
+#endif
+
+#ifndef VERSION_2001
+f32 D_003AE5F0[4][4] = {
+    { 0.75f, 0.25f, 1.0f, 0.0f }, { 0.75f, 0.49804688f, 1.0f, 0.0f }, { 0.9980469f, 0.25f, 1.0f, 0.0f },
+    { 0.9980469f, 0.49804688f, 1.0f, 0.0f },
+};
+#endif
+
 s32 D_003AE660 = 10;
 s32 D_003AE690 = 1;
 s32 D_003AE694 = 1;
+
+/* ---- lies between the data of Chacter/m3_play_event and Event/stg_overlay ---- */
+
 char D_003CA138[] = "";
+
+/* ---- lies between the data of Effect2/hh_class_boatmask and Chacter_Draw/model3_vu0_n ---- */
+
 char *D_003AE698 = (void *)D_003CA138;
 s32 D_003AE98C = (s32)D_003AE6A0;
 void *D_003AE9B0[2] = { (void *)D_003AE9A8, (void *)D_003AE9A8 };
@@ -5974,6 +6743,9 @@ s32 D_003AEE48 = -1;
 s32 D_003AEE4C = -1;
 s32 D_003AEE50 = 0;
 s32 D_003AEE54 = 0;
+
+typedef struct { s32 lsn, sec; void *buf; u8 m[4]; void *x10, *x14; } Rd;
+Rd D_003AEF00 = { 0, 0, 0, { 0, 0, 0, 0 }, 0, 0 };
 s32 D_003AFFC0 = 0;
 
 typedef struct { s32 p[9]; s32 x24; } Cd;
@@ -6015,7 +6787,12 @@ u8 D_003B2200[64] = {
 };
 s32 D_003B2290 = 0;
 s32 D_003B2294 = 1;
+
+/* ---- lies between the data of Chacter/m3_play_event and Event/stg_overlay ---- */
+
 char D_003CC1F0[] = "";
+
+/* ---- lies between the data of Effect2/hh_class_boatmask and Chacter_Draw/model3_vu0_n ---- */
 
 char *D_003B2298[8] = {
     "DISCONNECT", (void *)D_003CC1F0, "FINDCTP1", (void *)D_003CC1F0, (void *)D_003CC1F0, "EXECCMD", "STABLE",
@@ -6036,12 +6813,16 @@ s32 D_003B2320 = 0;
 s32 D_003B2324 = 0;
 s32 D_003B2328 = 0;
 
+/* ---- lies between the data of Chacter/m3_eddie and Chacter/m3_ike ---- */
+
 AnimeInfo D_003BF530[4] = {
     { 0, 0, 0, 0, 0, 0 },
     { 4801, 72, PAL(512, 614), 0, 71, 1 },
     { 4802, 71, PAL(512, 614), 0, 70, 1 },
     { 4803, 2, PAL(2048, 2457), 0, 1, 1 },
 };
+
+/* ---- lies between the data of Chacter/m3_pap and Chacter/m3_play ---- */
 
 typedef struct { u8 p[12]; } An;
 An D_003BFCE0[1] = { { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } } };
@@ -6161,15 +6942,61 @@ AnimeInfo D_003C0690[5] = {
     { V2001(21203, 253), V2001(12, 50), EACH(2048, 2457, 2048, 2048, 2150, 1792, 1792), V2001(734, 736), V2001(745, 786), 0 },
     { V2001(21204, 254), V2001(12, 15), EACH(-1794, -2152, -1794, -1794, 2457, 2048, 2048), V2001(734, 787), V2001(745, 801), 0 },
 };
+
+/* ---- lies between the data of Multi_thr/util/utilstr and view/vc_main ---- */
+
 u8 D_003C3090[16] = { 0, 1, 255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+/* ---- lies between the data of Event/demoview and Multi_thr/filesys/filepath ---- */
+
+char D_003C3D98[] = "cdrom0:";
+char D_003C3DA0[] = "host0:";
+
+/* ---- lies between the data of Multi_thr/filesys/filepath and Multi_thr/filesys/sh_cdvd ---- */
+
 char D_003C3DE0[] = "";
+
+/* ---- lies between the data of Multi_thr/filesys/sh_cdvd and DBG/dbflag ---- */
+
+char D_003C4350[] = "\tprint this Help.\n";
+char D_003C4370[] = "\tQuick boot(skip title)\n\t(not supported yet)\n";
+char D_003C43A0[] = "\tskip load Iop modules\n";
+char D_003C43C0[] = "\tskip Cd check(for use hd only)\n";
+char D_003C43F0[] = "\tno-use Merge files\n";
+char D_003C4410[] = "\tself-Reboot flag(reserved)\n\t(not supported yet)\n";
+char D_003C4450[] = " {0-9}\n\tVerbose level for verbose(level,format,...);\n";
+char D_003C4490[] = "\tcd/dvd media Select\n";
+char D_003C44B0[] = "\tload 'sound.dat' from hd\n";
+char D_003C44D0[] = "<timeout>\n\teXit if sleeping while <timeout> sec.\n";
+char D_003C4510[] = " {0x00000000-0xffffffff}\n\truntime Debug flag\n";
+char D_003C4540[] = " {0|1}\n\tVideo mode\n\t0: NTSC (frame rate 60,disp height 448)\n\t1: PAL  (frame rate 50,disp height 512)\n\t(not supported yet)\n";
+char D_003C45C0[] = " {0|1|2}\n\tFile load mode\n\t0:use CD always\n\t1:use CD, but use HD if not exist CD\n\t2:use HD, but use CD if not exist HD\n";
+char D_003C4640[] = " {0|1|2}\n\teXec path mode(\".bin\",\".cnf\")\n\t0:same as File load mode(-F)\n\t1:use CD always\n\t2:use HD always\n";
+char D_003C46B0[] = " <directory>\n\tHost directory (prefix for all files)\n";
+char D_003C46F0[] = " <directory>\n\tdataBase(merge file) directory (prefix for all merge files)\n";
+char D_003C4740[] = " <directory>\n\tData files directory (prefix for all data files)\n";
+char D_003C4780[] = " <directory>\n\tIop modules directory for hd(prefix for all iop modules)\n";
+char D_003C47D0[] = " <elf-file>\n\tReboot by elf-file\n\t(not supported yet)\n";
+
+/* ---- lies between the data of Chacter/m3_mary and Chacter/m3_mxx ---- */
 
 typedef struct { int v[3]; } Ent12;
 Ent12 D_003C8770[1] = { { { 0, 0, 0 } } };
+
+/* ---- lies between the data of Chacter/m3_mxx and view/vc_newest ---- */
+
+char D_003C8828[] = "icon.sys";
 s8 D_003C8838[8] = { 47, 0, 0, 0, 0, 0, 0, 0 };
+
+/* ---- lies between the data of view/vc_newest and Chacter/m3_boat ---- */
+
+char D_003C8FC0[] = "bg_chara.c:Cant't set character address.";
+char D_003C91C0[] = "fcread.c:20> WARNING! file entry is none! %x\n";
 
 typedef struct { s32 v[3]; } Ent12_003C91F0;
 Ent12_003C91F0 D_003C91F0[1] = { { { 0, 0, 0 } } };
+
+/* ---- lies between the data of Chacter/m3_boat and Chacter/lake_wave ---- */
 
 AnimeInfo D_003C9230[4] = {
     { 0, 0, 0, 0, 0, 0 },
@@ -6177,6 +7004,9 @@ AnimeInfo D_003C9230[4] = {
     { 57, 1896, PAL(2048, 2457), 0, 1895, 0 },
     { 58, 3000, PAL(2048, 2457), 0, 2999, 0 },
 };
+
+/* ---- lies between the data of Chacter/m3_play_event and Event/stg_overlay ---- */
+
 char D_003CA1C0[] = "";
 s32 D_003CA1D8[4] = { 5, 25, 125, 0 };
 
@@ -6196,6 +7026,14 @@ f32 D_003CB338[3] = { 5.0121582e-9f, 3.7748947e-8f, 3.4473217e-8f };
 typedef struct { u8 b[16]; } A16;
 A16 D_003CBE98 = { { V2001(0, 112), V2001(16, 97), V2001(8, 99), V2001(24, 107), V2001(8, 95), V2001(24, 104), V2001(16, 101), V2001(32, 97), V2001(24, 100), V2001(40, 101), V2001(32, 114), V2001(48, 95), V2001(32, 102), V2001(48, 105), V2001(40, 101), V2001(56, 108) } };
 char D_003CBF28[] = "image buffer needs to be aligned to 64byte boundary(0x%08x)";
+char D_003CC1C8[] = "ERROR";
+char D_003CC1D0[] = "STABLE";
+char D_003CC1D8[] = "EXECCMD";
+char D_003CC1E0[] = "FINDCTP1";
+char D_003CC1F8[] = "DISCONNECT";
+char D_003CC208[] = "BUSY";
+char D_003CC210[] = "FAILED";
+char D_003CC218[] = "COMPLETE";
 
 u8 D_003CC2E8[256] = {
     0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6,

@@ -3619,3 +3619,12 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - `shifts.txt` is made from addresses in code, so for such data it is a guess. `config/<version>/data_addresses.txt`
   has the addresses read from the pointers of that version; `-` means not found there (then `#ifndef VERSION_2001`).
 - The 2001 releases keep the later stages under `data/bg/` and not `data/bg2/`.
+
+## Stage lights and data without a declaration (2027-01-01)
+
+- `include/stage_light.h`: the largest real table, 127 entries of 0x1F0 bytes at 0x38A070 (63 KB). `D_00399680` points to
+  the part of each stage, `func_002414A0` picks an entry by block and mode.
+- Data that no code declares gets a type only when its contents show it: text, or rows in which every word is zero or a
+  normal float. Zeros and mixed words without a type are left out and count as not done.
+- `src/data/unknown_file.c` says between which source files each group lies; the original order of the files is the order
+  of the addresses.

@@ -69,6 +69,9 @@ Tbl D_002D3350 = { { (void *)enEDBCtrlApproach, (void *)enEDBCtrlAway, (void *)e
 
 typedef struct { s16 v[5]; } S16x5;
 S16x5 D_002D3410 = { { 10, 50, 70, 100, 150 } };
+f32 D_002D3420[8] = { 0.7f, 0.8f, 1.0f, 1.2f, 1.5f, 0.0f, 0.0f, 0.0f };
+f32 D_002D3440[8] = { 0.7f, 0.8f, 1.0f, 1.4f, 1.5f, 0.0f, 0.0f, 0.0f };
+f32 D_002D3460[8] = { 0.5f, 0.6f, 0.72f, 1.2f, 1.5f, 0.0f, 0.0f, 0.0f };
 
 typedef struct { float f[5]; } F5_002D3480;
 F5_002D3480 D_002D3480 = { { 0.5f, 0.6f, 0.85f, 1.2f, 1.5f } };

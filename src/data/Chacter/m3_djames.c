@@ -1,4 +1,6 @@
 /* Data of src/Chacter/m3_djames.c. */
+#include "version.h"
+#include "anime_info.h"
 
 char D_002D0950[64] = {
     0, 0, 0, 0, -37, 15, 73, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -16,3 +18,6 @@ char D_002D19B0[32] = {
 
 typedef struct { int a, b, c; } E;
 E D_003BE810[1] = { { 0, 0, 0 } };
+
+typedef struct { unsigned short name; unsigned short frame; short speed; unsigned short start; unsigned short end; unsigned char loop; char pad; } _AnimeInfo;
+_AnimeInfo D_003BE81C = { 1001, 51, PAL(2048, 2457), 0, 0, 1, 0 };
