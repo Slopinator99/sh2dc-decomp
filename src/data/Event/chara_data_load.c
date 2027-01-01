@@ -31,6 +31,17 @@ extern FileEntry F_data_chr2_item_x_present_mdl;
 extern FileEntry F_data_chr2_item_x_sekihi_black_mdl;
 extern FileEntry F_data_chr2_item_x_sekihi_red_mdl;
 extern FileEntry F_data_chr2_item_x_sekihi_white_mdl;
+extern FileEntry F_data_chr_arm_arm_anm;
+extern FileEntry F_data_chr_arm_arm_kg1;
+extern FileEntry F_data_chr_arm_arm_mdl;
+extern FileEntry F_data_chr_bos_bos_anm;
+extern FileEntry F_data_chr_bos_bos_mdl;
+extern FileEntry F_data_chr_edi_hhh_edi_kg1;
+extern FileEntry F_data_chr_edi_lll_edi_anm;
+extern FileEntry F_data_chr_edi_lll_edi_mdl;
+extern FileEntry F_data_chr_ike_ike_anm;
+extern FileEntry F_data_chr_ike_ike_kg1;
+extern FileEntry F_data_chr_ike_ike_mdl;
 extern FileEntry F_data_chr_item_3sk_mdl;
 extern FileEntry F_data_chr_item_b_ami_mdl;
 extern FileEntry F_data_chr_item_b_bol_kg1;
@@ -156,6 +167,8 @@ extern FileEntry F_data_chr_item_tlr_mdl;
 extern FileEntry F_data_chr_item_tom_mdl;
 extern FileEntry F_data_chr_item_tvc_kg1;
 extern FileEntry F_data_chr_item_tvc_mdl;
+extern FileEntry F_data_chr_item_ty2_mdl;
+extern FileEntry F_data_chr_item_ty3_mdl;
 extern FileEntry F_data_chr_item_ura0_mdl;
 extern FileEntry F_data_chr_item_ura1_mdl;
 extern FileEntry F_data_chr_item_ura2_mdl;
@@ -233,9 +246,26 @@ extern FileEntry F_data_chr_jms_jms_wppipe_anm;
 extern FileEntry F_data_chr_jms_jms_wprifl_anm;
 extern FileEntry F_data_chr_jms_jms_wpshot_anm;
 extern FileEntry F_data_chr_jms_jms_wpsp_anm;
+extern FileEntry F_data_chr_mkn_mkn_anm;
+extern FileEntry F_data_chr_mkn_mkn_kg1;
+extern FileEntry F_data_chr_mkn_mkn_mdl;
+extern FileEntry F_data_chr_nse_nse_anm;
+extern FileEntry F_data_chr_nse_nse_kg1;
+extern FileEntry F_data_chr_nse_nse_mdl;
+extern FileEntry F_data_chr_oni_oni_anm;
+extern FileEntry F_data_chr_oni_oni_kg1;
+extern FileEntry F_data_chr_oni_oni_mdl;
+extern FileEntry F_data_chr_pap_pap_anm;
+extern FileEntry F_data_chr_pap_pap_kg1;
+extern FileEntry F_data_chr_pap_pap_mdl;
+extern FileEntry F_data_chr_red_red_anm;
+extern FileEntry F_data_chr_red_red_kg1;
+extern FileEntry F_data_chr_red_red_mdl;
 extern FileEntry F_data_chr_scu_scu_anm;
 extern FileEntry F_data_chr_scu_scu_kg1;
 extern FileEntry F_data_chr_scu_scu_mdl;
+extern FileEntry F_data_chr_tyu_tyu_anm;
+extern FileEntry F_data_chr_tyu_tyu_mdl;
 extern FileEntry F_data_chr_wp_rwp_csaw_mdl;
 extern FileEntry F_data_chr_wp_rwp_handgun_mdl;
 extern FileEntry F_data_chr_wp_rwp_kakuzai_mdl;
@@ -260,6 +290,9 @@ extern FileEntry F_data_chr_wp_wp_shotgun_kg1;
 extern FileEntry F_data_chr_wp_wp_shotgun_mdl;
 extern FileEntry F_data_chr_wp_wp_sp_kg1;
 extern FileEntry F_data_chr_wp_wp_sp_mdl;
+extern FileEntry F_data_chr_xoo_xoo_anm;
+extern FileEntry F_data_chr_xoo_xoo_kg1;
+extern FileEntry F_data_chr_xoo_xoo_mdl;
 extern FileEntry F_data_demo_bp_edi_2_b_bol_anm;
 extern FileEntry F_data_demo_bp_edi_2_b_d08_anm;
 extern FileEntry F_data_demo_bp_edi_2_b_piz_anm;
@@ -347,6 +380,24 @@ WeaponFile D_00375E40[10] = {
 typedef struct { s32 id; void *a, *b, *c; } Tb;
 Tb D_00375F60[1] = {
     { 512, (void *)&F_data_chr_scu_scu_mdl, (void *)&F_data_chr_scu_scu_anm, (void *)&F_data_chr_scu_scu_kg1 },
+};
+
+typedef struct { int id; void *file[3]; } ItemFile;
+ItemFile D_00375F70[14] = {
+    { 513, { (void *)&F_data_chr_mkn_mkn_mdl, (void *)&F_data_chr_mkn_mkn_anm, (void *)&F_data_chr_mkn_mkn_kg1 } },
+    { 514, { (void *)&F_data_chr_tyu_tyu_mdl, (void *)&F_data_chr_tyu_tyu_anm, 0 } },
+    { 524, { (void *)&F_data_chr_item_ty2_mdl, 0, 0 } }, { 525, { (void *)&F_data_chr_item_ty3_mdl, 0, 0 } },
+    { 515, { (void *)&F_data_chr_ike_ike_mdl, (void *)&F_data_chr_ike_ike_anm, (void *)&F_data_chr_ike_ike_kg1 } },
+    { 516, { (void *)&F_data_chr_pap_pap_mdl, (void *)&F_data_chr_pap_pap_anm, (void *)&F_data_chr_pap_pap_kg1 } },
+    { 517, { (void *)&F_data_chr_edi_lll_edi_mdl, (void *)&F_data_chr_edi_lll_edi_anm, (void
+      *)&F_data_chr_edi_hhh_edi_kg1 } },
+    { 518, { (void *)&F_data_chr_bos_bos_mdl, (void *)&F_data_chr_bos_bos_anm, 0 } },
+    { 519, { (void *)&F_data_chr_nse_nse_mdl, (void *)&F_data_chr_nse_nse_anm, (void *)&F_data_chr_nse_nse_kg1 } },
+    { 523, { (void *)&F_data_chr_xoo_xoo_mdl, (void *)&F_data_chr_xoo_xoo_anm, (void *)&F_data_chr_xoo_xoo_kg1 } },
+    { 520, { (void *)&F_data_chr_red_red_mdl, (void *)&F_data_chr_red_red_anm, (void *)&F_data_chr_red_red_kg1 } },
+    { 521, { (void *)&F_data_chr_oni_oni_mdl, (void *)&F_data_chr_oni_oni_anm, (void *)&F_data_chr_oni_oni_kg1 } },
+    { 522, { (void *)&F_data_chr_arm_arm_mdl, (void *)&F_data_chr_arm_arm_anm, (void *)&F_data_chr_arm_arm_kg1 } },
+    { 0, { 0, 0, 0 } },
 };
 
 typedef struct { int id; FileEntry *file[3]; } FileSet;

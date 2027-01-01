@@ -3674,3 +3674,12 @@ the tracker. Zero bytes that only align the next proven object are counted with 
   are merged with `#ifdef VERSION_2001`.
 - Three VU0 programs at 0x3B4040, 0x3B4880 and 0x3B4D00 are extracted, not written as source.
 - Jump tables that only library functions in assembly use are written as function plus offset.
+
+## Vibration patterns and moved tables (2027-01-01)
+
+- 0x375740-0x375DC0: 17 controller vibration patterns: word 8 is the offset of the keys (0x30), word 9 their number, then
+  pairs of time and on/off. `D_00375740` is the same pattern in every version: an older note in `func_0027BDE0` that 2001 uses
+  another one came from a wrong address and is gone (`shifts.txt` of the 2001 releases corrected).
+- 0x36E4C0: 132 pointers to the file lists of the rooms. 0x39CDE0: the 2001 releases lack row 45 of the effect definitions.
+- "The same bytes occur once" is no proof of an address for a table of pointers: the same numbers can mean other places in
+  another version. `data_addresses.txt` of Korea and Japan 2001 had such entries; they are replaced.

@@ -1,4 +1,6 @@
 /* Data of src/Effect2/hh_class_water_80.c. */
+#include "version.h"
+#include "each.h"
 typedef float f32; typedef unsigned int u32; typedef unsigned long long u64; typedef unsigned char u8;
 
 extern u8 D_003AA010[];
@@ -8,6 +10,16 @@ WaveArea_Infomeation D_003AA020[1] = {
     { { 0.0f, 0.0f, 0.0f, 1.0f }, { 13500.0f, 0.0f, 13500.0f, 300.0f }, { 45, 45 }, (void *)D_003AA010, 1, 0, {
       0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f },
       0 },
+};
+
+typedef struct { int on, x04[14]; float x3C, x40; int x44; float x48, x4C, x50; } WaveInit;
+WaveInit D_003AA0B0[3] = {
+    { 1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 28800.0f, 60.0f, 0, EACH(55.0f, 55.0f, 55.0f, 55.0f, 55.0f,
+      40.0f, 55.0f), 100.0f, 400.0f },
+    { 1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 28800.0f, 60.0f, 0, EACH(35.0f, 35.0f, 35.0f, 35.0f, 35.0f,
+      25.0f, 35.0f), 200.0f, 900.0f },
+    { 1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 28800.0f, 60.0f, 0, EACH(55.0f, 55.0f, 55.0f, 55.0f, 55.0f,
+      45.0f, 55.0f), 150.0f, 500.0f },
 };
 u64 D_003AA1B0[2] = { 0x1000000000000000, 14 };
 u64 D_003AA1C0[2] = { 0x2016400000000000, 65 };

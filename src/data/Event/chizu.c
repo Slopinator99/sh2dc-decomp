@@ -2,7 +2,7 @@
 #include "version.h"
 #include "each.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned int u32;
+typedef float f32; typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned int u32; typedef unsigned char u8;
 
 extern FileEntry F_data_pic_add_mapboldwin_tex;
 extern FileEntry F_data_pic_map_apartmape1f_tex;
@@ -34,6 +34,7 @@ extern FileEntry F_data_pic_map_prisonmap02mark_tex;
 extern FileEntry F_data_pic_map_prisonmap03_tex;
 extern FileEntry F_data_pic_map_prisonmap03mark_tex;
 extern FileEntry F_data_pic_map_prisonmap_tex;
+extern u8 D_003D3EA0[];
 
 typedef struct { s32 a; f32 x, y; } Tb;
 Tb D_00367010[1] = { { 0, 0.0f, 0.0f } };
@@ -310,6 +311,84 @@ u32 D_00368D00[52] = {
 #endif
 
 char D_00368DD0[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+typedef struct { short *rect; unsigned int *line; int first, last; } MapDraw;
+MapDraw D_00368DE0[] = {
+#ifndef VERSION_2001
+    { (void *)D_00368AF0, (void *)D_00368B78, 1552, 1556 },
+    { (void *)D_00368AF0, (void *)D_00368B90, 1485, 1517 },
+    { (void *)D_00368AF0, (void *)D_00368C10, 1519, 1546 },
+    { (void *)D_00367EB0, (void *)D_00368000, 1562, 1585 },
+    { (void *)D_00367EB0, (void *)D_00368060, 1592, 1628 },
+    { (void *)D_00367EB0, (void *)D_003680F0, 1634, 1657 },
+    { (void *)D_00367EB0, (void *)D_00368150, 1663, 1683 },
+    { (void *)D_00367EB0, (void *)D_003681A0, 1688, 1709 },
+    { (void *)D_00367EB0, (void *)D_003681F0, 1663, 1683 },
+    { (void *)D_00367EB0, (void *)D_00368240, 1688, 1709 },
+    { (void *)D_00367EB0, (void *)D_003680F0, 1634, 1657 },
+    { (void *)D_00367AC0, (void *)D_00367B40, 1715, 1761 },
+    { (void *)D_00367AC0, (void *)D_00367C00, 1769, 1841 },
+    { (void *)D_00367AC0, (void *)D_00367D20, 1850, 1897 },
+    { (void *)D_00367AC0, (void *)D_00367DE0, 1905, 1958 },
+    { (void *)D_00368920, (void *)D_003689A0, 1967, 2044 },
+    { (void *)D_00368920, (void *)D_00368AD0, 2052, 2060 },
+    { (void *)D_003686E0, (void *)D_003687A0, 2335, 2360 },
+    { (void *)D_00368800, (void *)D_003688C0, 2368, 2393 },
+    { (void *)D_00368290, (void *)D_003683B0, 2065, 2071 },
+    { (void *)D_00368290, (void *)D_00368400, 2093, 2114 },
+    { (void *)D_00368290, (void *)D_003684C0, 2157, 2192 },
+    { (void *)D_00368290, (void *)D_00368550, 2199, 2210 },
+    { (void *)D_00368290, (void *)D_00368578, 2216, 2220 },
+    { (void *)D_00368290, (void *)D_003685C0, 2240, 2250 },
+    { (void *)D_00368290, (void *)D_00368630, 2279, 2315 },
+    { (void *)D_00368290, (void *)D_003686C0, 2322, 2330 },
+    { (void *)D_00368290, (void *)D_003683D0, 2075, 2087 },
+    { (void *)D_00368290, (void *)D_00368450, 2121, 2149 },
+    { (void *)D_00368290, (void *)D_003684C0, 2157, 2192 },
+    { (void *)D_00368290, (void *)D_00368550, 2199, 2210 },
+    { (void *)D_00368290, (void *)D_00368590, 2224, 2234 },
+    { (void *)D_00368290, (void *)D_003685F0, 2256, 2273 },
+    { (void *)D_00368290, (void *)D_00368630, 2279, 2315 },
+    { (void *)D_00368290, (void *)D_003686C0, 2322, 2330 },
+    { (void *)D_00368C80, (void *)D_00368D00, 2398, 2451 },
+#else
+    { (void *)D_00368AF0, (void *)D_00368B78, 1435, 1439 },
+    { (void *)D_00368AF0, (void *)D_00368B90, 1368, 1400 },
+    { (void *)D_00368AF0, (void *)D_00368C10, 1402, 1426 },
+    { (void *)D_00367EB0, (void *)D_00368000, 1445, 1468 },
+    { (void *)D_00367EB0, (void *)D_00368060, 1475, 1511 },
+    { (void *)D_00367EB0, (void *)D_003680F0, 1517, 1540 },
+    { (void *)D_00367EB0, (void *)D_00368150, 1546, 1565 },
+    { (void *)D_00367EB0, (void *)D_003681A0, 1571, 1592 },
+    { (void *)D_00367EB0, (void *)D_003681F0, 1546, 1565 },
+    { (void *)D_00367EB0, (void *)D_00368240, 1571, 1592 },
+    { (void *)D_00367EB0, (void *)D_003680F0, 1517, 1540 },
+    { (void *)D_00367AC0, (void *)D_00367B40, 1598, 1644 },
+    { (void *)D_00367AC0, (void *)D_00367C00, 1652, 1724 },
+    { (void *)D_00367AC0, (void *)D_00367D20, 1733, 1780 },
+    { (void *)D_00367AC0, (void *)D_00367DE0, 1788, 1841 },
+    { (void *)D_00368920, (void *)D_003689A0, 1850, 1927 },
+    { (void *)D_00368920, (void *)D_00368AD0, 1935, 1943 },
+    { (void *)D_003686E0, (void *)D_003687A0, 2218, 2243 },
+    { (void *)D_00368800, (void *)D_003688C0, 2251, 2276 },
+    { (void *)D_00368290, (void *)D_003683B0, 1948, 1954 },
+    { (void *)D_00368290, (void *)D_00368400, 1976, 1997 },
+    { (void *)D_00368290, (void *)D_003684C0, 2040, 2075 },
+    { (void *)D_00368290, (void *)D_00368550, 2082, 2093 },
+    { (void *)D_00368290, (void *)D_00368578, 2099, 2103 },
+    { (void *)D_00368290, (void *)D_003685C0, 2123, 2133 },
+    { (void *)D_00368290, (void *)D_00368630, 2162, 2198 },
+    { (void *)D_00368290, (void *)D_003686C0, 2205, 2213 },
+    { (void *)D_00368290, (void *)D_003683D0, 1958, 1970 },
+    { (void *)D_00368290, (void *)D_00368450, 2004, 2032 },
+    { (void *)D_00368290, (void *)D_003684C0, 2040, 2075 },
+    { (void *)D_00368290, (void *)D_00368550, 2082, 2093 },
+    { (void *)D_00368290, (void *)D_00368590, 2107, 2117 },
+    { (void *)D_00368290, (void *)D_003685F0, 2139, 2156 },
+    { (void *)D_00368290, (void *)D_00368630, 2162, 2198 },
+    { (void *)D_00368290, (void *)D_003686C0, 2205, 2213 },
+#endif
+};
 
 FileEntry *D_00369020[37] = {
     0, &F_data_pic_map_outmap_tex, &F_data_pic_map_outmape_tex, &F_data_pic_map_outmapw_tex,

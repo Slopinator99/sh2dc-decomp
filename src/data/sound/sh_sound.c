@@ -2,7 +2,7 @@
 #include "version.h"
 #include "each.h"
 #include "file_entry.h"
-typedef float f32; typedef int s32; typedef long long s64;
+typedef float f32; typedef int s32; typedef long long s64; typedef unsigned char u8;
 
 extern FileEntry F_data_sound_s_force_apart_e1f_sfc;
 extern FileEntry F_data_sound_s_force_apart_e2f_sfc;
@@ -98,6 +98,8 @@ extern FileEntry F_data_sound_snd_data_x_mansion_1f_sdb;
 extern FileEntry F_data_sound_snd_data_x_mansion_2f_sdb;
 extern FileEntry F_data_sound_snd_data_x_mansion_bf_sdb;
 extern FileEntry F_data_sound_snd_data_x_town_sdb;
+extern u8 D_003D2A28[];
+extern u8 D_003D2A80[];
 
 typedef struct { s64 offset; s64 size; int rate; int pad[3]; } SoundEntry;
 SoundEntry D_002DF888[] = {

@@ -1,5 +1,6 @@
 # Data whose address does not follow from shifts.txt: NTSC-U address, address in this version (- : not found here).
 # Taken from the pointers to it in this version, or from the same bytes occurring once.
+0x0036D7A0 0x0036D3A0
 0x0036D7C0 0x0036D3C0
 0x0036D7E0 0x0036D3E0
 0x0036D800 0x0036D400
@@ -97,5 +98,8 @@
 0x0036E380 0x0036DF80
 0x0036E3A0 0x0036DFA0
 0x0036E3B0 0x0036DFB0
+0x0036E4C0 0x0036E0C0
+0x0036E4E0 0x0036E0E0
+0x0036E550 0x0036E150
 0x003C2510 -
 0x003C55D0 -

@@ -1,6 +1,14 @@
 /* Data of src/Chacter/m3_wep.c. */
-typedef short s16;
+#include "version.h"
+typedef short s16; typedef int s32;
 
+s32 D_002D24C0[] = {
+    0, 0, 0, 0, 0x43FA0000, 0, 0, 0, 0x43FA0000, 0, 0, 0, 0x43FA0000, 0, 0, 0, 0x43FA0000, 0, 0, 0, 0, 0x43FA0000,
+    0, 0, 0, 0x43FA0000, 0, 0, 0, 0x43FA0000, 0, 0, 0, 0x43FA0000, 0, 0,
+#ifndef VERSION_2001
+    0x43FA0000, 0, 0, 0, 0, 0x43FA0000, 0, 0,
+#endif
+};
 s16 D_003C12B8[5] = { 7002, 1, 0, 1, 1 };
 s16 D_003C12C4[5] = { 7003, 1, 0, 2, 2 };
 s16 D_003C12D0[5] = { 7004, 1, 0, 3, 3 };

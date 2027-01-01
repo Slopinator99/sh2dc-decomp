@@ -1,6 +1,11 @@
 /* Data of src/Chacter/m3_bos.c. */
 #include "version.h"
 #include "anime_info.h"
+typedef int s32; typedef unsigned char u8;
+
+extern u8 D_003CF198[];
+
+s32 D_0036D7A0[8] = { (s32)D_003CF198, 0, 0, 0, 0, 0, 0, 0 };
 
 AnimeInfo D_003C6B90[10] = {
     { 0, 0, 0, 0, 0, 0 },
