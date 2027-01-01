@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT (src/view/vc_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef float f32;
+
 void vbApplyMatrixWithoutTr(void *, void *, f32 *);
 f32 vwVectorToAngle(f32 *, f32 *);
 typedef struct { s8 p0[0x4]; f32 x4; } Arg3;

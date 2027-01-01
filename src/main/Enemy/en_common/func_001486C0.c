@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef long long s64; typedef float f32;
+
 f32 enCalcAngleDifference(f32, f32);
 f32 enCheckPath(void *, f32 *, f32 *);
 f32 shAngleRegulate(f32);

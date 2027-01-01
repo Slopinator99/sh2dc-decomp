@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p --tu-context */
 /* enEfctSetSpray (src/Enemy/en_effect.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct {
     s8 p0[0x10]; s32 x10; s32 x14; s32 x18; s32 x1C;
     f32 pos[4]; f32 dir[4];

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+typedef int u128 __attribute__((mode(TI)));
 /* DATA: 0x2D2E90 */
 typedef struct { f32 x, y, z, w; } V; 
 typedef struct En_ { s8 b0; s8 p1[0xF]; s32 x10; s8 p14[0xC]; SubCharacter *x20; s8 p24[0x78]; f32 f9C; s8 pA0[0x10]; s32 xB0; s8 pB4[0x5C]; } En;

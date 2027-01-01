@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #ifndef VERSION_2001
 #pragma opt_common_subs off
 #endif
 #pragma opt_propagation off
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u64 d[2]; } Q; extern Q *D_0064D810;
 void func_00176580(s32 addr, s16 bp, s16 bw, s16 psm, s16 x, s16 y, s16 w, s16 h) {

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enARMAnimeExec (src/Enemy/en_arm.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 s32 enCheckFloor(f32 *);
 void enAnimeExec(void *, void *, s32);
 void enSoundCall(s32, f32, float *);

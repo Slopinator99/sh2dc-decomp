@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* sh2shd_make_stencil_drop_shadow_plane (src/sh2shd/sh2shd_shadow_model.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 int _dpfne(void);
 s32 func_002C1DF0(f32);
 typedef struct { f32 x0; f32 x4; f32 x8; } Arg1;

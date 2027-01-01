@@ -1,5 +1,5 @@
 /* Data of src/GFW/gfw_test/sh2gfw_shcamtest.c. */
-typedef float f32; typedef signed char s8;
+#include "types.h"
 
 f32 D_002D4940 = 10.0f;
 f32 D_002D6ADC[9] = { 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 0.0f, 1.0f };

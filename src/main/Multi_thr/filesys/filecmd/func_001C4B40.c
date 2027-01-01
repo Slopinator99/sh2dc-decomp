@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
+#include "types.h"
+
 typedef struct { long long lo; long long hi; } Q128;
 typedef struct _anon_data_bg_0 _anon_data_bg_0;
 typedef struct fsCdFile fsCdFile;

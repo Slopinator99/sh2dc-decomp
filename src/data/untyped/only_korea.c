@@ -2,8 +2,6 @@
    from the values only. config/<version>/own_data.txt has the addresses. */
 #include "version.h"
 #if defined(VERSION_KR)
-typedef unsigned char u8;
-
 
 unsigned char D_KR_002C1EF0[16] = { 0 };
 

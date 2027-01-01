@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 /* shGetJamesLightPos_Calc_Chest (src/Chacter/m3_play.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef struct {
     f32 x;
     f32 y;

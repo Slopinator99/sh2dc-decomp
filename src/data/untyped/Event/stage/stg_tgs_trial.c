@@ -1,7 +1,7 @@
 /* Data whose meaning is not known yet, near the data of src/Event/stage/stg_tgs_trial.c. The types follow from the values only. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
-typedef unsigned char u8;
 
 extern u8 D_00378540[];
 extern u8 D_E01_0036F2C0[];

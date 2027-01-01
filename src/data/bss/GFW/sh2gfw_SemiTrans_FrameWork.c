@@ -1,5 +1,6 @@
 /* Variables without a start value of src/GFW/sh2gfw_SemiTrans_FrameWork.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef short s16; typedef int s32; typedef unsigned int u32; typedef unsigned char u8;
+#include "types.h"
+
 s32 D_00E82730[40];
 char D_00E82D84[2580];
 s16 D_00E83798;

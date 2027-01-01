@@ -1,8 +1,8 @@
 /* Data of the overlay GX/HVN.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "stage_data.h"
-typedef unsigned char u8;
 
 extern u8 D_01F257E0[];
 

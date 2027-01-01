@@ -1,5 +1,5 @@
 /* Data of src/GFW/sh2gfw_viewclip.c. */
-typedef float f32; typedef short s16; typedef int s32; typedef unsigned char u8;
+#include "types.h"
 
 f32 D_002D6B04 = 0.0f;
 u8 D_002D6B80[20] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };

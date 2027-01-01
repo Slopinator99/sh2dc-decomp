@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p --tu-context */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 extern s32 qi_[]; extern f32 qf_[]; extern u64 qd_[]; s32 hi_(s32, s32, s32, s32); f32 hf_(f32, f32, f32, f32); void hv_(void);
 static void tu_context(void) { qi_[50] = qi_[29] + 79; hf_(qf_[2], qf_[27], 1.0f, 2.0f); qi_[13] = 10565; qd_[15] = qd_[44] | 26956; qd_[51] = qd_[47] | 627; if (qi_[28]) hv_(); hi_(qi_[6], 1, 2, 3); qf_[21] = qf_[46] * 11121.0f; qf_[35] = 9777.0f; qi_[30] = 30241; hv_(); qf_[56] = qf_[31] * 58651.0f; qd_[58] = qd_[27] | 10012; qf_[21] = qf_[53] * 41381.0f; hi_(qi_[4], 1, 2, 3); if (qi_[29]) hv_(); qi_[25] = qi_[43] + 18; qf_[27] = 52783.0f; qi_[33] = 28450; hf_(qf_[14], qf_[48], 1.0f, 2.0f); qi_[9] = 38520; qf_[16] = 45386.0f; qd_[12] = qd_[61] | 1225; hf_(3341.0f, 3363.0f, 3344.0f, -3341.0f); qf_[43] = qf_[32] * 36052.0f; qd_[40] = qd_[54] | 2492; qi_[39] = 3442; }
 typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));

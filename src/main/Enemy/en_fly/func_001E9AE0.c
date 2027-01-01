@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 enMoveAngle(f32, f32 *);
 s32 enSetPath(void *, f32 *, f32 *);
 f32 shSinCosV_Scale(f32, f32, void *);

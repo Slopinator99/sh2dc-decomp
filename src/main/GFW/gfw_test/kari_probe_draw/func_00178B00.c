@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; extern s8 D_002D48F0[], D_0036FC00[], D_0036EC00[]; void func_002A9BC0(s32); void func_002A92A0(s32); void func_002A81D8(s32, s32); void func_002A9C28(s32);
 #define BLK(b, bb, w, h, n, qn, ad) \

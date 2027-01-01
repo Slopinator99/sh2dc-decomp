@@ -1,5 +1,5 @@
 /* Data of src/SH2_common/mem_share.c. */
-typedef int s32;
+#include "types.h"
 
 s32 D_003A8580 = -1;
 s32 D_003A8584 = -1;

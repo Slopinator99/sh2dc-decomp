@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #pragma global_optimizer off
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u64 d[2]; u128 q; } Q; typedef struct { s16 a, b, c; } F;
 extern s8 D_002D4AA0[]; F *func_00181740(void); s32 func_00195B00(s8 *);
@@ -11,7 +11,6 @@ void func_001801A0(Q **pp) {
     Q *q;
     F *f;
     s32 c;
-
 
     f = func_00181740();
     id = 0;

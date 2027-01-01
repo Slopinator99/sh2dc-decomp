@@ -1,8 +1,8 @@
 /* Data of the overlay GZ/RYF.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "stage_data.h"
-typedef float f32; typedef short s16; typedef signed char s8;
 
 void func_01F25500();
 void func_01F25700();

@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
 /* GetStageEffectLayerNum (src/Effect/ef_stage.c, beta debug symbols, exact) */
-typedef unsigned short u16;
+#include "types.h"
 
 u16 GetStageEffectLayerNum(short kind) {
     u16 num;

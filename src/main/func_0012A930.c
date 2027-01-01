@@ -1,9 +1,9 @@
 /* CFLAGS: -O1,p */
 /* */
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x18]; void *unk18; s8 p1C[0x2F4]; void *unk310; } A; typedef struct { s8 p[0x4C]; s32 unk4C; } B;
 extern SubCharacter *D_0064FD94; extern s32 D_0045186C; extern volatile u32 D_10000000;
@@ -44,6 +44,5 @@ void func_0012A930(A *a_, B *b_, void *c_, void *d_) { A *a; void *d; B *b; void
     }
     D_10000000;
 }
-
 
  }

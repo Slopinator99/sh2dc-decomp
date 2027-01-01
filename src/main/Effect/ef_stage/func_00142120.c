@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* EFCTDecreaseAlpha (src/Effect/ef_stage.c, beta debug symbols, exact) */
-typedef unsigned char u8; typedef unsigned short u16; typedef float f32;
+#include "types.h"
+
 typedef struct { struct { char p0[0x33]; u8 a; char p34[0x2C]; } v[4]; } G;
 typedef struct { char p0[0x10]; u16 nv; char p12[0x42]; G *g; } O;
 

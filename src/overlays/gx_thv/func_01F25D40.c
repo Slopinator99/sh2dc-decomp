@@ -1,8 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
-#define NULL ((void *)0)
+#include "types.h"
 
 extern f32 D_12361F4;
 extern f32 D_1137BAC;
@@ -30,7 +27,6 @@ void func_183AE0(f32 *, f32 *, s32);
 void func_1724F0(s32, s32, s32, s32);
 void func_17BED0(s32, s32, s32, s32);
 void func_17BE90(s32, s32, s32);
-
 
 static f32 func_01F25D10(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4) {
     return fparg1 + (((fparg0 - fparg1) * (fparg4 - fparg3)) / (fparg2 - fparg3));

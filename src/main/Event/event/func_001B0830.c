@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x003C3880 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+#include "types.h"
+typedef int u128 __attribute__((mode(TI)));
 extern s32 D_01137730, D_01137728, D_01137720, D_01137718, D_01137710, D_011376E0; extern u16 D_01137C90, D_01137C92, D_01137C94; typedef struct { s8 b[16]; } El; extern struct { El *l; } *D_011377A0;
 s32 func_001B7F50(u16, u16, u16); s32 func_001B0BD0(s32, s32, s32); u32 func_001B1D50(void *, s32); s32 func_001B28E0(void); s32 func_001B29B0(void); s32 func_001B2AF0(void); s32 func_001B2C10(void); s32 func_001B2F50(void); s32 func_001B3370(void); s32 func_001B38A0(void); s32 func_001B3C80(void); s32 func_001B3D40(void);
 static inline void set(s32 n) {

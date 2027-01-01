@@ -1,9 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef unsigned int size_t;
-#define NULL 0
 
 /* newlib mallocr.c (as configured for this executable: 32-bit size_t, 64-bit long) */
 #define RARG struct _reent *reent_ptr,
@@ -181,7 +179,6 @@ void func_00296A88(RARG void* mem)
     else
       unlink(next, bck, fwd);
   }
-
 
   set_head(p, sz | PREV_INUSE);
   set_foot(p, sz);

@@ -1,14 +1,6 @@
 /* CFLAGS: -O2,p --tu-context */
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
+#include "types.h"
+
 extern u8 D_011C17BA;
 extern u8 D_011C17CC;
 extern u8 D_011C17CD;
@@ -126,7 +118,6 @@ void func_001F4EA0(void)
       c_ = 0xFF00000000000000LL;
       P(a_ | c_);
     }
-    ;
     P(((((s64) func_00201360(x)) | (((s64) func_00201370(150)) << 16)) | (((s64) func_00201360(0)) << 32)) | 0xFF00000000000000LL);
     func_001760A0();
   }

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef int s32; typedef float f32;
+
 #define NULL ((void *)0)
 void shCharacter_Manage_Delete(void *, s32, s32);
 s8 * CharaWorkCreate(s32, s32, f32 *, f32 *, s32);

@@ -1,7 +1,7 @@
 /* Data of src/Event/stage/stg_tgs_trial.c. */
+#include "types.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef int s32;
 
 extern FileEntry F_data_chr_item_i_keyelevator_mdl;
 extern FileEntry F_data_chr_item_i_needle_mdl;

@@ -1,5 +1,5 @@
 /* Data whose meaning is not known yet, near the data of src/LoadBg/loadbg_chara.c. The types follow from the values only. */
-typedef int s32;
+#include "types.h"
 
 unsigned char D_003A7FA9[3] = { 0 }; /* zeros behind the object before, type not known */
 

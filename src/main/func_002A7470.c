@@ -1,8 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+
 typedef struct { s16 a, b, c; u16 v; s32 f, g; } Gp; Gp *func_002A7600();
 void func_002A7470(s16 mode, s16 inter, s16 omode, s16 ff) { Gp *g;
  switch (mode) {

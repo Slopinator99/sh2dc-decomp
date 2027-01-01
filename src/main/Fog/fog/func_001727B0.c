@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* fogSetLocalPosV (src/Fog/fog.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned short u16; typedef float f32;
+
 extern f32 D_005BA310[4];
 extern f32 D_005BA330[4];
 extern f32 D_005BA340[4];

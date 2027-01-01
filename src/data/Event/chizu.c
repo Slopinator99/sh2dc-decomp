@@ -1,8 +1,8 @@
 /* Data of src/Event/chizu.c. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned int u32; typedef unsigned char u8;
 
 extern FileEntry F_data_pic_add_mapboldwin_tex;
 extern FileEntry F_data_pic_map_apartmape1f_tex;

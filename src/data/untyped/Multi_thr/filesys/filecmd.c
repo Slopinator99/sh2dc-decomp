@@ -1,5 +1,5 @@
 /* Data whose meaning is not known yet, near the data of src/Multi_thr/filesys/filecmd.c. The types follow from the values only. */
-typedef int s32; typedef unsigned char u8;
+#include "types.h"
 
 extern u8 D_00366238[];
 

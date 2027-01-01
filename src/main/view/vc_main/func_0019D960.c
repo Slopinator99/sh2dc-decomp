@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[0x70]; f32 a[4]; s8 p80[0x140]; f32 b[4]; s8 p1D0[0xA9B4]; f32 unkAB84; } W;
 static inline f32 dist3(register f32 *b, register f32 *a) {

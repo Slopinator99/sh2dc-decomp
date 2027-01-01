@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef float V4[4];
 extern s32 *func_2413B0(void);
 s32 func_1BDA30(void);

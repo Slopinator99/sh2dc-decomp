@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 /* LoadBgCharaIsMapEdge (src/LoadBg/loadbg_chara.c, beta debug symbols, align) */
-typedef int s32;
-typedef float f32;
+#include "types.h"
+
 typedef struct {
     char x0[0x20];
     f32 x20, x24, x28;

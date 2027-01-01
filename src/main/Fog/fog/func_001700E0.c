@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* fogSetWall (src/Fog/fog.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef float f32;
+
 extern char D_005A4590[];
 extern short D_005BA3E6;
 s32 shCreateNormal();

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
 /* DATA: 0x00374250 */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI))); typedef struct { s16 a[6]; } AI; typedef struct { f32 v[4]; } Vc __attribute__((aligned(16))); typedef struct { s32 p0; s32 u4; s32 p8[2]; s16 p10; s16 id; s32 st; s32 p18[2]; u128 pos; u128 rot; s8 p40[0x1A4]; s32 u1E4; s8 p1E8[0xC4]; u16 u2AC; } SC; extern AI D_003C6E50[]; extern s8 D_003C6E80[]; void func_0011FFC0(SC *, s32); s32 func_0011ECD0(SC *); void func_001202F0(SC *, s32, s32, AI *, s32); void func_00120C00(SC *, u16); void func_001200C0(SC *, s32); s32 func_001445C0(s32); void func_00144620(s32, SC *); s32 func_001D0710(void); void func_0029AF08(char *, s8 *, s32); void func_001EB250(char *, s32, s32);
+typedef int u128 __attribute__((mode(TI))); typedef struct { s16 a[6]; } AI; typedef struct { f32 v[4]; } Vc __attribute__((aligned(16))); typedef struct { s32 p0; s32 u4; s32 p8[2]; s16 p10; s16 id; s32 st; s32 p18[2]; u128 pos; u128 rot; s8 p40[0x1A4]; s32 u1E4; s8 p1E8[0xC4]; u16 u2AC; } SC; extern AI D_003C6E50[]; extern s8 D_003C6E80[]; void func_0011FFC0(SC *, s32); s32 func_0011ECD0(SC *); void func_001202F0(SC *, s32, s32, AI *, s32); void func_00120C00(SC *, u16); void func_001200C0(SC *, s32); s32 func_001445C0(s32); void func_00144620(s32, SC *); s32 func_001D0710(void); void func_0029AF08(char *, s8 *, s32); void func_001EB250(char *, s32, s32);
 static s32 func_002084E0(SC *sc) { return 0; }
 static inline void cpv(register void *s, register void *d) { asm {
 .set noreorder

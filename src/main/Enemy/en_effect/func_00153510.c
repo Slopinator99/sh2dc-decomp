@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enEfctSetPoisonFog (src/Enemy/en_effect.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 #define NULL ((void *)0)
 s32 enCheckDarkOrBright(void *);
 f32 shRandF(void);

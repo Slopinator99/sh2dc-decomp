@@ -1,5 +1,5 @@
 /* Data of src/Chacter/m3_play_efect.c. */
-typedef float f32; typedef short s16; typedef signed char s8;
+#include "types.h"
 
 typedef struct { float time; int on; } VibKey;
 typedef struct { int x00[8]; int ofs, num; int x28[2]; VibKey key[8]; } Vib8;

@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64; typedef unsigned char u8;
+#include "types.h"
+
 typedef struct { s16 a, b, c; volatile u16 v; s32 f, g; } __attribute__((aligned(8))) Gp; s32 func_002A7600(void);
 typedef struct { s64 pmode, smode2, dispfb, display, bg; } Disp; void func_001EA410();
 void func_002A7678(Disp *d, s16 psm, s16 w, s16 h, s16 dx, s16 dy)

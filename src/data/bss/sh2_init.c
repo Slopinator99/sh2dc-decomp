@@ -1,6 +1,7 @@
 /* Variables without a start value of src/sh2_init.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef int s32; typedef signed char s8; typedef unsigned char u8;
+
 s32 D_011C1440;
 s8 D_012361E1;
 char D_012361E3;

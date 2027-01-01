@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* PlayerCheckStraightLine (src/Chacter/m3_play.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef int s32; typedef float f32;
+
 void player_flg_off(void *, s32);
 void clCheckHitEyes(void *, void *, f32 *, f32 *, s32);
 f32 shSinF(f32);

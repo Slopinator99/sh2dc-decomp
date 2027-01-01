@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 u0, kind; s8 p4[8]; f32 len, len2; s8 p14[0xC]; u8 st, ed; s8 p22[2]; } T;
 typedef struct { u16 kind, atk; SubCharacter *scp; s32 p8[2]; f32 b[4], c[4], d[4], e[4]; } Q;
@@ -15,7 +15,6 @@ void func_00124070(SubCharacter *p, u16 atk) {
     u16 st;
     Q que;
     u16 ed;
-
 
     cur = func_00120AE0(p);
     st = D_003C1360[atk].st;

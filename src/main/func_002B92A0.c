@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef unsigned long u64;
+#include "types.h"
+
 struct Ent { u64 key; u64 x; int val; int y; };
 struct Tab { char pad[0x44]; struct Ent *e; int n; };
 struct Obj { char pad[0x40]; struct Tab *t; };

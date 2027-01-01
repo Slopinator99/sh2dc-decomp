@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+#include "types.h"
+typedef int u128 __attribute__((mode(TI)));
 extern f32 D_0; void func_002BDBB8(f32 (*)[4], f32 (*)[4], f32 (*)[4]); void func_002BDB88(f32 *, f32 (*)[4], f32 *); void func_002BDE38(f32 *, f32 *); void func_002BDE80(s32 *, f32 *); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDDA8(f32 *, f32 *, f32 *);
 typedef struct { s32 v[4]; } Iv; typedef struct { u128 q; } Vq; static inline void mulf(f32 *p, f32 k) {
     *p *= k;

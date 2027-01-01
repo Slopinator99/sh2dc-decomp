@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+#include "types.h"
 #include "version.h"
-typedef unsigned long u64; typedef unsigned int u32; typedef int s32; typedef long s64;
+
 #define W(a, v) { volatile u32 *r = (volatile u32 *)(a); *r = (v); }
 #ifdef VERSION_2001
 #define MPEG_CTX void

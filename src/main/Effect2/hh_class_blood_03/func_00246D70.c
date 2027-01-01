@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Blood_03 (src/Effect2/hh_class_blood_03.c, beta debug symbols, exact) */
-typedef float f32;
+#include "types.h"
+
 typedef struct {
     float v[4];
 } Vec4;

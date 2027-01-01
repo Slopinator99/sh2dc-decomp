@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Dust_00 (src/Effect2/hh_class_dust_00.c, beta debug symbols, exact) */
-typedef float f32;
+#include "types.h"
+
 typedef struct {
     float v[4];
 } Vec4;

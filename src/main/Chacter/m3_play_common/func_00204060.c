@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C6860 */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
 extern u8 D_003FFCAC, D_003FFCA7, D_003FFCB2, D_003FFCB3, D_003FFCB4, D_003FFCB5, D_003FFCB9, D_003FFCBD, D_003FF7F0, D_003FF7F1, D_003FF7F8, D_003FFAB2, D_003FFC1B, D_003FFC51, D_003FFC53, D_003FFC55, D_003FFC56, D_01236268; extern s8 D_003FFCB6; extern u16 D_003FFCAE, D_003FFCB0, D_003FFCC2;

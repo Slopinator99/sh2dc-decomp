@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 /* enINSMove (src/Enemy/en_insect.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef float f32;
+
 f32 enCalcDirection(f32 *, f32 *);
 void enMoveAngle(f32 *, f32);
 f32 shAngleRegulate(f32);

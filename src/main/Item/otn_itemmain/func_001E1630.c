@@ -1,38 +1,26 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* examine_file_load (src/Item/otn_itemmain.c, beta debug symbols, gap) */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
+
 char *func_001EC130(void);
 s32 func_0025D8D0();
-M2C_UNK func_0025D940();
-extern M2C_UNK D_003D26E0;
-extern M2C_UNK D_003D3630;
-extern M2C_UNK D_003D3640;
-extern M2C_UNK D_003D3650;
-extern M2C_UNK D_003D3660;
-extern M2C_UNK D_003D3668;
-extern M2C_UNK D_003D3670;
-extern M2C_UNK D_003D3678;
-extern M2C_UNK D_003D3680;
-extern M2C_UNK D_003D3688;
-extern M2C_UNK D_003D3690;
-extern M2C_UNK D_003D3698;
-extern M2C_UNK D_003D36A0;
-extern M2C_UNK D_003D36A8;
-extern M2C_UNK D_003D36B0;
+s32 func_0025D940();
+extern s32 D_003D26E0;
+extern s32 D_003D3630;
+extern s32 D_003D3640;
+extern s32 D_003D3650;
+extern s32 D_003D3660;
+extern s32 D_003D3668;
+extern s32 D_003D3670;
+extern s32 D_003D3678;
+extern s32 D_003D3680;
+extern s32 D_003D3688;
+extern s32 D_003D3690;
+extern s32 D_003D3698;
+extern s32 D_003D36A0;
+extern s32 D_003D36A8;
+extern s32 D_003D36B0;
 extern s32 D_011444C0;
 extern s16 D_01180C92;
 

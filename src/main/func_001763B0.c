@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #pragma opt_common_subs off
 #pragma opt_propagation off
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 unk0; s16 unk2; u32 unk4; s32 unk8; u16 unkC; } Dma;
 extern Dma *D_0064D804;

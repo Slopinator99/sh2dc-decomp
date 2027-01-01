@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 void vwGetViewAngle(void *);
 void func_002BDB88(void *, void *, void *);

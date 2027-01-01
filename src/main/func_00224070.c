@@ -3,9 +3,10 @@
 /* Memory-card code (src/MC/mc.c). The first four functions are static in the original: their callers keep values in
    the caller-saved registers those leave alone, which mwcc only does for a static callee defined earlier in the
    same file. */
+#include "types.h"
 #include "version.h"
 #include "mc_2001.h"
-typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; typedef unsigned long long u64; typedef short s16; typedef unsigned int u32; typedef int s32;
+
 /* free clusters a new save file needs */
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 #define MC_NEED(c) ((c ? 2 : 3) + 0x5D)
@@ -379,7 +380,6 @@ void func_00224760(void) {
         break;
     }
 }
-
 
 void func_0022D9A0(s8, s8); void func_0022AB50(s8 *); void func_0022DF50(void); void func_0022E050(void);
 void func_002B23A8(s32, s32, s8 *); void func_0022DB10(s8 *); void func_002B2BD0(s32, s32, s8 *, s32, s32, McFile *);

@@ -1,5 +1,6 @@
 /* enMKNCtrlAutomatic (src/Enemy/en_mkn.c, beta debug symbols, fill) */
-typedef signed char s8; typedef int s32;
+#include "types.h"
+
 typedef void (*FN)(s8 *);
 typedef struct { FN f[13]; } TB;
 extern TB D_002D3780;

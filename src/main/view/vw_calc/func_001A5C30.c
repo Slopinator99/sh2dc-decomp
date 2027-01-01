@@ -1,14 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
+#include "types.h"
+
 f32 func_001751B0(f32);
 f32 func_001A5B20(f32, f32, f32, f32, f32, f32);
 f32 func_001A5C30(f32 spd, f32 now, f32 tgt, f32 accel, f32 total, f32 dec)

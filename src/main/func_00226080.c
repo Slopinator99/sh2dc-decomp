@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "mc_2001.h"
-typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; typedef unsigned long long u64; typedef short s16; typedef unsigned int u32; typedef int s32;
+
 typedef struct { s8 job, slot; s16 no; } McJob;
 typedef struct { char p0[8]; u64 date; s32 size; char p14[0xC]; s8 name[0x20]; } McFile;
 typedef struct { s8 p0; u8 no; s8 p2[3]; u8 flag; u16 h6; s32 x8, xC; char p10[MC_ENTRY_PAD]; } McSave;

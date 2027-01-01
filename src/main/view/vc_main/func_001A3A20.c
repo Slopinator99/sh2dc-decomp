@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* vcRenewalCamMatAng (src/view/vc_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 f32 shAngleRegulate(f32);
 void vcMakeNewBaseCamAng(void *, u8, void *);

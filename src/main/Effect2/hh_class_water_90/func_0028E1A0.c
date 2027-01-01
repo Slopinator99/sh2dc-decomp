@@ -1,18 +1,10 @@
 /* CFLAGS: -O2,p --tu-context */
 /* DATA: 0x3AA3A0 */
 /* tu_context: stand-in for the function that preceded this one in its original source file (see tools/mwcc_post.py); not original code */
+#include "types.h"
 extern float ctx_x[];
 static void tu_context(void) { ctx_x[0] = ctx_x[1] * 3.0f; ctx_x[1] = ctx_x[2] * 3.0f; ctx_x[2] = ctx_x[3] * 3.0f; ctx_x[3] = ctx_x[4] * 3.0f; ctx_x[4] = ctx_x[5] * 3.0f; ctx_x[5] = ctx_x[6] * 3.0f; ctx_x[6] = ctx_x[7] * 3.0f; ctx_x[7] = ctx_x[8] * 3.0f; ctx_x[8] = ctx_x[9] * 3.0f; ctx_x[9] = ctx_x[10] * 3.0f; ctx_x[10] = ctx_x[11] * 3.0f; ctx_x[11] = ctx_x[12] * 3.0f; ctx_x[12] = ctx_x[13] * 3.0f; ctx_x[13] = ctx_x[14] * 3.0f; ctx_x[14] = ctx_x[15] * 3.0f; ctx_x[15] = ctx_x[16] * 3.0f; ctx_x[16] = ctx_x[17] * 3.0f; ctx_x[17] = ctx_x[18] * 3.0f; ctx_x[18] = ctx_x[19] * 3.0f; ctx_x[19] = ctx_x[20] * 3.0f; }
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct 
 {
@@ -248,5 +240,4 @@ u32 func_0028E1A0(HH_Object_Water_01 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocat
   func_0025D4E0();
   return 0;
 }
-
 

@@ -1,8 +1,8 @@
 /* Data of the overlay GY/HZB.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "stage_data.h"
-typedef float f32; typedef int s32;
 
 void func_01F25500();
 void func_01F25E40();

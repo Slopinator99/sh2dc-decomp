@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enNIKCtrlMain (src/Enemy/en_edb.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef float f32;
+
 s32 enCheckDamage(void *);
 f32 enResetDamage(void *);
 void enFlagSetDisplay(void *);

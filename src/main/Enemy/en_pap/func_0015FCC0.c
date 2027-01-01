@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef float f32;
+
 s32 enCheckDamage(void *);
 f32 enResetDamage(void *);
 void enSetNewSize(f32, f32, f32, float *, f32);

@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 /* enIKETrans (src/Enemy/en_common.c, beta debug symbols, align) */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef struct {
     s8 p0[0x20];
     f32 x20[4];

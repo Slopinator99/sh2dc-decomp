@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* CalcInfluence (src/Chacter_Draw/light_n.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { s32 x0; f32 x4; f32 x8; f32 xC; f32 x10; s32 x14; f32 x18; s32 x1C; f32 x20[4]; f32 x30[4]; f32 x40[4]; s8 p50[0x14]; f32 x64; s8 p68[0x18]; f32 x80; f32 x84; f32 x88; f32 x8C; } Light;
 extern void *D_0064FD94;
 void func_002BDDC0(f32 *, f32 *, f32 *);

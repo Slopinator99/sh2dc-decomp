@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p --tu-context */
 /* */
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810; void func_00176040(u64, s32, s32, s32); void func_001761E0(u64, s32); void func_001760A0(void); s32 func_00201360(s32); s32 func_00201370(s32);
 static inline void PP(register u64 x) {
@@ -29,9 +29,6 @@ void func_001E9480(s32 num) {
     s32 j;
     s32 y;
     s32 x;
-
-
-
 
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 8; j++) {

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { f32 x0; f32 x4; s8 p8[0x14]; s32 x1C; } Sect;
 typedef struct { Sect *x0; u8 x4; } HitSect;
 extern HitSect D_004C5AC0[];

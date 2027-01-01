@@ -1,6 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
 /* 2001 releases only. newlib __assert. */
-typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
+#include "types.h"
 
 struct _reent { s32 _errno; void *_stdin, *_stdout, *_stderr; };
 extern struct _reent *D_003AE98C; /* _impure_ptr */

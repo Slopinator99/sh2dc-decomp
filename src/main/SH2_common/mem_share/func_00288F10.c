@@ -1,7 +1,6 @@
 /* CFLAGS: -O2,p */
 /* ___MemShareReleaseMovie (src/SH2_common/mem_share.c, beta debug symbols, align) */
-typedef signed char s8;
-typedef int s32;
+#include "types.h"
 
 extern void MemShareClearWorkAddr();
 extern s8 *D_003A85A0;

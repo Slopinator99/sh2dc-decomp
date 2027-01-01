@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef float f32;
+#include "types.h"
+
 typedef struct {
     unsigned int Enable;
     void *pNext;

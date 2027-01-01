@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
+#include "types.h"
 #include "version.h"
 /* */
 #pragma global_optimizer off
 /* CFLAGS: -O2,p --orig-mfc1 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
 extern s32 D_0117FB48, D_0117FD00, D_0117FD04, D_0117FD08, D_0117FD10, D_0117FD84, D_0117FD88, D_0117FCE8, D_0117FCE0; extern f32 D_0117FD0C, D_0117FD14;
 typedef struct { s32 a[8]; } T8; typedef struct { s32 a[12]; } T12; extern volatile s32 D_0117FD18[], D_0117FD1C[]; extern T8 D_00366870[]; extern T12 D_00366B00[]; extern s32 D_0036689C, D_003668BC; extern s16 D_003669C8[]; typedef struct { s8 p[V2001(0x2B514, 0x1FB74)]; f32 t; } Wk; extern Wk *volatile D_011F3300;

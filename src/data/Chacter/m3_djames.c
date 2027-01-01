@@ -1,8 +1,8 @@
 /* Data of src/Chacter/m3_djames.c. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
 #include "anime_info.h"
-typedef float f32; typedef int s32;
 
 f32 D_002D0200[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 

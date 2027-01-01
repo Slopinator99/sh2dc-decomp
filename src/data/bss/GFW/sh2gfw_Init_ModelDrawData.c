@@ -1,5 +1,6 @@
 /* Variables without a start value of src/GFW/sh2gfw_Init_ModelDrawData.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32;
+#include "types.h"
+
 s32 D_0064FA50;
 int D_0064FA60;
 int D_0064FA64;

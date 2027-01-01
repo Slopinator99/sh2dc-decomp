@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+#include "types.h"
+typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
 extern volatile s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 D_01101B80, D_01101B84, D_01101B88, D_01101BA8;
 typedef struct { s16 h0, h2, h4; u16 h6; s32 x8, xC; } Me; extern Me D_00374DE0[]; extern s32 D_011F1EB8; extern f32 D_011F1EA0; extern struct { s8 p[2]; union { u16 h; s8 b; } u; } D_01137C40; extern s8 D_011C1E80[], D_003D2708[];

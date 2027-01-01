@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* SeCallPosDirection (src/sound/sh_sound.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 extern s32 D_010F6CD0;
 s32 SeCallPosDirection(s8 *arg0) {
     VuVec sp0;

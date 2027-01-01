@@ -1,8 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* MemShareAllocateEventMovie (src/SH2_common/mem_share.c, beta debug symbols, fill) */
-typedef signed char s8;
-typedef int s32;
 
 extern void fsSync();
 extern void ___MemShareRemove();

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* vcMakeNormalWatchTgtPos (src/view/vc_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 shAngleRegulate(f32);
 void vcSetWatchTgtXzPos(float *, float *, float *, float, float, float);
 void vcSetWatchTgtYParam(void *, void *, int, float);

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
 /* getRmat (src/Chacter/item_screen_obj.c, beta debug symbols, exact) */
+#include "types.h"
 #include "sh_vu_inline.h"
-typedef float f32;
+
 typedef union { int q[4] __attribute__((aligned(16))); f32 v[4]; __int128 t; } Q;
 typedef struct { __int128 r[4]; } Mtx;
 f32 shRotMatrixX(void *, void *, f32);

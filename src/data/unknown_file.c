@@ -1,9 +1,9 @@
 /* Data that several source files use; which one it belongs to is not known. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
 #include "anime_info.h"
 #include "file_entry.h"
-typedef float f32; typedef double f64; typedef short s16; typedef int s32; typedef long long s64; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned long long u64; typedef unsigned char u8;
 
 extern FileEntry F_data_bg2_ma_ma01_cam;
 extern FileEntry F_data_bg2_ma_ma01_cld;

@@ -1,6 +1,6 @@
 /* Data of src/Chacter/m3_boat.c. */
+#include "types.h"
 #include "version.h"
-typedef short s16; typedef int s32; typedef signed char s8;
 
 void boat_both();
 void boat_left();

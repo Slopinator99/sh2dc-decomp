@@ -1,5 +1,5 @@
 /* Variables without a start value of src/Enemy/en_common.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef int s32; typedef signed char s8;
+#include "types.h"
 
 typedef struct { s8 active; s8 pad1[0x1F]; void *model; s8 pad24[0xEC]; } Enemy;
 Enemy D_00588F10[32];

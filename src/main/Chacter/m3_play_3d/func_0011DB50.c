@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef void (*Fn)(SubCharacter *); extern Fn D_002D2340[], D_002D23C0[]; extern u8 D_003FF7F1, D_003FF7F0; extern f32 D_003FFD48; typedef struct { f32 x, y, z; } V3; extern V3 D_003FF9E0, D_003FF7B0; s32 func_00113E10(void); f32 func_00175440(f32); f32 func_001754F0(f32);
 static inline f32 norm(f32 x) {

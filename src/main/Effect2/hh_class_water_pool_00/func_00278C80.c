@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 /* Object_Draw (src/Effect2/hh_class_water_pool_00.c, beta debug symbols) */
-typedef unsigned long long u64;
-typedef long long s64;
+#include "types.h"
+
 typedef struct {
     float v[4];
 } __attribute__((aligned(16))) Vec4;

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* vwRenewalXZVelocityToTargetPos (src/view/vw_calc.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef float f32;
+
 f32 shAtanV(void *);
 f32 shAtan2(f32, f32);
 f32 shSinF(f32);

@@ -1,7 +1,7 @@
 /* Data of src/Chacter/m3_edb.c. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
-typedef int s32;
 
 AnimeInfo D_003C55E0[22] = {
     { 0, 0, 0, 0, 0, 0 },

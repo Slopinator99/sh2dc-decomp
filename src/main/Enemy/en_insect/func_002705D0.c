@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 /* enINSCtrlStay (src/Enemy/en_insect.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef float f32;
+
 f32 *func_00145A10(EnLOCAL_DATA *);
 f32 enGetPlayerAngle(EnLOCAL_DATA *);
 void enInitPath(f32 *, f32);

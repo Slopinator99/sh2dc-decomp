@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 /* EFCTCutEffectTask (src/Effect/ef_common.c) */
-typedef short s16; typedef int s32;
+#include "types.h"
+
 typedef struct { s16 f0; s16 state; char pad[0x50]; void *p54; void *p58; } EfHead;
 typedef struct { char pad[0x14]; EfHead *head; } EfTask;
 void func_00140980(void *);

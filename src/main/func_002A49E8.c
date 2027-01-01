@@ -1,8 +1,7 @@
 /* CC: ee-gcc -O2 -G0 --orig-nops --orig-fdiv -Wa,-mips4 */
 /* RODATA: 0x3CB3B8 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 /* */
 struct Exc { s32 type; char *name; double arg1, arg2, retval; s32 err; };
 extern const s32 D_003CB310; extern const double D_003CA308[];

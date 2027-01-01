@@ -1,5 +1,5 @@
 /* Data of src/Fog/fogdata.c. */
-typedef unsigned char u8;
+#include "types.h"
 
 u8 D_002D4820[32] = {
     244, 1, 208, 7, 44, 1, 100, 0, 0, 0, 0, 0, 0, 0, 16, 39, 0, 0, 1, 16, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0,

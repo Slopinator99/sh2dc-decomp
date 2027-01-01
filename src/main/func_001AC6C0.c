@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned short u16; typedef int s32; typedef float f32;
+
 void sh2gde_getspotParams_for_Shadow(f32 *, f32 *, f32 *);
 void vwGetViewPosition(void *);
 typedef struct { s32 x0; u16 x4; } Arg0;

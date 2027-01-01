@@ -1,9 +1,9 @@
 /* Data whose meaning is not known yet and that no single source file owns. The types follow from the values only. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
 #include "file_entry.h"
 #include "file_entry.h"
-typedef float f32; typedef int s32; typedef long long s64; typedef unsigned short u16; typedef unsigned char u8;
 
 extern u8 D_00369200[];
 extern u8 D_00373C00[];

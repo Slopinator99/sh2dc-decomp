@@ -1,7 +1,8 @@
 /* Variables without a start value of src/GFW/sh2gfw_parse_and_packet.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
-typedef int s32;
+
 s32 D_00E878E0;
 s32 D_00E878E8;
 char D_00E87900[8192];

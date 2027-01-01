@@ -1,8 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 /* 2001 releases only. newlib vfiprintf: a second copy of func_0029D2E0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 /* newlib vfprintf */
 typedef char *va_list;
 struct _reent { u8 pad0[0x38]; s32 __sdidinit; };

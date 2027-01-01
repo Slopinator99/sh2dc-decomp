@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* vcMakeIdealCamPosForLocusCircleCam (src/view/vc_main.c, beta debug symbols, align) */
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned short u16; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 /* camera area, see vcSetNearRoadAryByCharaPos */
 typedef struct {

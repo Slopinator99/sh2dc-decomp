@@ -1,5 +1,5 @@
 /* Data of src/GFW/gfw_test/kari_probe_draw.c. */
-typedef float f32; typedef int s32; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned char u8;
+#include "types.h"
 
 int D_002D48F0 = 0x10181818;
 

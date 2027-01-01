@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p --tu-context */
 /* enBOSCtrlGenerate (src/Enemy/en_bos.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { s8 x0; s8 x1; s8 x2; } Insect;
 typedef struct { s8 p0[2]; s8 x2; s8 x3; s8 p4[5]; s8 x9; s8 pA[6]; s32 x10; s8 p14[0xC]; SubCharacter *x20; f32 x24; s8 p28[0xA8]; Insect *xD0; s8 pD4[0x10]; f32 xE4; s32 xE8; s32 xEC; } Boss;
 s32 enBOSCheckDamage(Boss *);

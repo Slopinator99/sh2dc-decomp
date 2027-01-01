@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* sh2gfw_AllInit_CharacterOT (src/Chacter_Draw/sh2gfw_CharacterOT.c, beta debug symbols, exact) */
-typedef signed char s8; typedef int s32;
+#include "types.h"
+
 typedef struct {
     s8 ot0[0x400];
     s8 ot1[0x400];

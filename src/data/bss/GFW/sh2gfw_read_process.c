@@ -1,5 +1,5 @@
 /* Variables without a start value of src/GFW/sh2gfw_read_process.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32;
+#include "types.h"
 
 typedef struct { s32 on; s32 p[15]; } M;
 M D_00E82B30[9];

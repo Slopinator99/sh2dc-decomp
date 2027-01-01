@@ -1,7 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef struct { s32 p[9]; s32 x24; } Cd;
 extern volatile s32 D_003AEE28, D_003AEE2C; extern s32 D_003AEE10, D_003AEE18, D_003AEE1C, D_003AEE20, D_003AEE24, D_003AEE30, D_003AEE34, D_003AEE38, D_003AEE3C, D_003AEE40, D_003AEE44, D_003AEE48, D_003AEE4C, D_003AEE50, D_003AEE54, D_01F1D1D0, D_01F1D1D8[], D_01F1D450, D_01F1D440, D_003AFFC0, D_01F1D380[], D_003B0000[]; void func_002AB970(s32); void func_002AB1C8(); extern Cd D_003AFFD0, D_01F1D410, D_01F1D3E8, D_01F1D3C0;
 #define DLY n = 0x100000; do ; while (--n != -1);

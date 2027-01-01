@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
 #pragma global_optimizer off
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_0058B2DC; void func_0014AC60(s32, s32, s32, s32, f32); f32 func_00145010(EnLOCAL_DATA *); s32 func_001453B0(EnLOCAL_DATA *); s32 func_00145DC0(void); f32 func_001757A0(void); s32 func_00149CD0(EnLOCAL_DATA *); void func_0015B9B0(EnLOCAL_DATA *, s32); s32 func_001499B0(EnLOCAL_DATA *); void func_0015BA90(EnLOCAL_DATA *, s32); s32 func_00149F90(s32); void func_00145540(EnLOCAL_DATA *, f32, f32, f32, f32); void func_00145440(EnLOCAL_DATA *); s32 func_001451B0(EnLOCAL_DATA *); void func_00145FD0(EnLOCAL_DATA *);
 void func_0015A5D0(EnLOCAL_DATA *dp) {

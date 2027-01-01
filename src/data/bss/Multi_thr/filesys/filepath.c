@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Multi_thr/filesys/filepath.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef signed char s8;
+#include "types.h"
+
 unsigned char *D_0058B538;
 s8 *D_0058B540;
 

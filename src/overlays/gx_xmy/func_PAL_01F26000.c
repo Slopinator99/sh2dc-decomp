@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
+#include "types.h"
 #include "version.h"
 #if defined(VERSION_PAL) || defined(VERSION_KR)
-typedef int s32; typedef float f32;
 
 /* Only in the Director's Cut and the Korean release: an extra entry in this overlay's function table. */
 void func_1F0D00(s32, f32);

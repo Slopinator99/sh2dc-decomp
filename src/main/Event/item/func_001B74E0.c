@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C3B50 */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_01137C60[]; extern u16 D_01137C6C[]; extern u8 D_01236265;
 void func_00286FE0(s32); void func_00286840(void);

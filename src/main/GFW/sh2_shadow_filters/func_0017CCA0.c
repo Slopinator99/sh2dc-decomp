@@ -1,5 +1,6 @@
+#include "types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef unsigned long long u64;
+
 char *func_0017CCA0(u128 *a0, int a1, char *p) {
     *(u128 *)p = 0;
     *(int *)p = 0x1000000B;

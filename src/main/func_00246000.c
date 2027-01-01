@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* Object_Draw (src/Effect2/hh_class_blood_02.c, beta debug symbols) */
-typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 
 typedef struct {

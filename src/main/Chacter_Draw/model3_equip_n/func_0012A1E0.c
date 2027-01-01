@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { s8 p0[0x10]; __int128 x10; } Work;
 /* the bits of mask come from flags, the others stay */
 static inline void setFlagBits(Work *w_, __int128 mask_, __int128 flags_) {

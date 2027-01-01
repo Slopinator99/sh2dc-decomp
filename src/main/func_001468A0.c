@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 clCheckHitEyes(void *, s32, f32 *, f32 *, s32);
 int func_00146750(void *);
 f32 vwGetViewPosition(void *);

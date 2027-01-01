@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 /* enTYUCheckNearWall (src/Enemy/en_tyu.c, beta debug symbols, align) */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_collision.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef struct {
     s8 p0[0x20];
     f32 x20[4];

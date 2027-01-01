@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32;
+
 void shMulMatrix(void *, void *, void *);
 extern s32 D_010F6C40;
 typedef struct Co { s32 x0; s8 p4[0xC]; float x10[4][4]; s8 p50[0x44]; struct Co *x94; s8 p98[0x18]; float xB0[4][4]; } Co;

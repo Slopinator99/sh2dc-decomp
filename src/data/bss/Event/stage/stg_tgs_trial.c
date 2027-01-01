@@ -1,6 +1,7 @@
 /* Variables without a start value of src/Event/stage/stg_tgs_trial.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef int s32;
+
 float D_011376E8;
 float D_011376F0;
 float D_01137700;

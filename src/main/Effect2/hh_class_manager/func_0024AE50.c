@@ -1,7 +1,6 @@
 /* CFLAGS: -O2,p */
 /* InstanceManager (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
-typedef unsigned int u32;
-typedef float f32;
+#include "types.h"
 
 typedef struct Inst {
     char pad0[0x48];

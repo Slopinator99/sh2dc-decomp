@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enSetHitBack (src/Enemy/en_common.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef struct { s8 p0[0x20]; s8 *x20; s8 p24[0x34]; f32 x58; f32 x5C; f32 x60; } Arg0;
 typedef struct { s8 p0[0x100]; s32 x100; s8 p104[0xC]; s8 x110[0x10]; } S2;
 typedef struct { s8 p0[0x10]; s8 x10[0x1C]; f32 x2C; } S3;

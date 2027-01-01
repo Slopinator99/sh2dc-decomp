@@ -1,8 +1,8 @@
 /* Data of src/Event/stg_overlay.c. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "stage_data.h"
-typedef unsigned char u8;
 
 extern u8 D_0037E360[];
 void EvAllTimeFunc();

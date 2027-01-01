@@ -4,8 +4,7 @@
    shCharacterCreate keeps its first and fifth arguments in t1/t0 across the first call, and shCharacterInitialize
    its second argument in t0 across the second, which mwcc only does for a static callee defined earlier in the same
    file. The functions in between stay in their own files or in asm; tools/link.py merges them in. */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
+#include "types.h"
 
 typedef struct Node {
     char pad[0x1DC];

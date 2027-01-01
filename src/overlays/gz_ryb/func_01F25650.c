@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
+#include "types.h"
 #include "version.h"
-typedef int s32; typedef unsigned long long u64; typedef float f32;
-#define NULL ((void *)0)
+
 #pragma opt_common_subs on
 extern volatile s32 D_1137718;
 extern volatile s32 D_1137720;

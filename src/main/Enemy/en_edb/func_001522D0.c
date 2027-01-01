@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enEDBSetGunFire (src/Enemy/en_edb.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 s32 EFCTSetGunFireEddie(void *, void *);
 void enGetSkeletonVector(void *, void *, s32);
 void shRotVectorY(f32 *, f32 *, f32);

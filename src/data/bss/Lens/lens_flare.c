@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Lens/lens_flare.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef int s32; typedef signed char s8;
+#include "types.h"
+
 s32 D_0104C950;
 f32 D_0104C958;
 s32 D_0104C960[1];

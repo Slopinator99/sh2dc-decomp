@@ -1,5 +1,5 @@
 /* Data of src/DBG/dbsw_sys.c. */
-typedef int s32; typedef signed char s8;
+#include "types.h"
 
 typedef struct { s8 c[4]; } Spin;
 Spin D_00375DE0 = { { 124, 47, 45, -127 } };

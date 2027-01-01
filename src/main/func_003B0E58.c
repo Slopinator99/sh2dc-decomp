@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
-typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
+#include "types.h"
+
 typedef struct { u16 target; u16 start; s32 id; void *func; void *arg; s32 gp; } Alarm;
 typedef struct { s32 id; void *func; } Entry;
 extern s32 D_80076700; extern u64 D_80076708; extern Entry D_80076710[6]; extern Alarm D_80076740[64];

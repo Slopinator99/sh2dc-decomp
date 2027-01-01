@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* RODATA: 0x003C9E20 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+typedef int u128 __attribute__((mode(TI)));
 extern s8 D_01F1CB10[], D_002D4AA0[], D_011D1E80[], D_003AA538[], D_003AA548[], D_003AA558[], D_003AA5D0[], D_003AA5C0[], D_003AA510[], D_003AA5A0[], D_003AA580[], D_003AA5E0[], D_003AA568[]; extern s32 D_01F1CB00, D_01F1CAF8; extern u8 D_01F1CAF0, D_01236266;
 void func_00181600(void); void func_001A6E40(void); void func_0028FBF0(s8 *, s32, s32, s32, s32); void func_00195990(s8 *); void func_001C1890(u8, u8, u8, u8); void func_001C4430(void); s32 func_001C3FE0(s8 *, u16); void func_001C0280(s32, s32, s32, s32, s32); void func_001C4450(void); s32 func_001773F0(s8 *); void func_001BEE60(s32, s32, s32); void func_001DA6E0(void); void func_001BE010(void); void func_001959E0(s8 *); void func_00181650(void);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)

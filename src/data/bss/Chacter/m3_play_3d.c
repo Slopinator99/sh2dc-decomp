@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Chacter/m3_play_3d.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32;
+#include "types.h"
+
 f32 D_003FF794;
 f32 D_003FF79C;
 f32 D_003FF7B0[1];

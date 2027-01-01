@@ -1,7 +1,6 @@
 /* Data of the overlay GX/XMY.BIN whose meaning is not known yet. The types follow from the values only. */
 #include "version.h"
 #include "each.h"
-typedef unsigned char u8;
 
 void func_01F25500();
 void func_01F25690();

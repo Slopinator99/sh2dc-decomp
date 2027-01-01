@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enSetTrans (src/Enemy/en_common.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef float f32;
+
 void enGetSkeletonVector(f32 *, void *, s32);
 extern char D_002D2DC0[];
 typedef struct { s8 x0; s8 p1[0x63]; f32 x64; f32 x68; } Arg0;

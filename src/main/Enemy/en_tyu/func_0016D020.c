@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 clCheckHitEyesOnlyWall(void *, void *, void *);
 f32 * func_00145A10(void *);
 f32 shAngleRegulate(f32);
 f32 shSinCosV_Scale(f32, f32, void *);
-
 
 typedef struct { s32 x0; f32 x4; s8 p8[8]; f32 x10[4]; f32 x20[4]; s8 x30[0x10]; } Hit;
 extern Hit D_0058B2F0;

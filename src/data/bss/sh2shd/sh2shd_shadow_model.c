@@ -1,6 +1,7 @@
 /* Variables without a start value of src/sh2shd/sh2shd_shadow_model.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef short s16; typedef signed char s8; typedef unsigned short u16;
+
 void *D_01101DE0;
 s8 D_01101DF0[102400];
 s8 D_0111ADF0[10256];

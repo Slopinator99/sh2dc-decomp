@@ -1,5 +1,5 @@
 /* Data of src/Effect2/hh_class_water_00.c. */
-typedef float f32; typedef unsigned long long u64;
+#include "types.h"
 
 f32 D_0039B180 = 2.0f;
 f32 D_0039B188 = 16.0f;

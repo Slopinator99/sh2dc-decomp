@@ -3,7 +3,7 @@
  * EFCTFlameChangeCamera. The first two are static: func_00218A20 keeps its second argument in $a1 across the call,
  * which mwcc only does when the callee is a static function defined earlier in the same file. DrawFlame (still asm)
  * also calls func_002189D0; tools/link.py gives static helpers an address symbol for such callers. */
-typedef float f32;
+#include "types.h"
 
 extern unsigned short D_011DD088;
 extern unsigned short D_011DD090;

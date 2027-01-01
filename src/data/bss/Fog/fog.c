@@ -1,6 +1,7 @@
 /* Variables without a start value of src/Fog/fog.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned long long u64; typedef unsigned char u8;
+
 s8 D_0058B580[102400];
 s8 *D_005A4580;
 

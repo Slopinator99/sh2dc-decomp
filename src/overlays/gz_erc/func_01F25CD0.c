@@ -1,7 +1,6 @@
+#include "types.h"
 #include "sub_character.h"
-typedef int s32;
-typedef float f32;
-typedef s32 M2C_UNK;
+
 typedef struct 
 {
   long long lo;
@@ -148,15 +147,15 @@ SubCharacter *func_1D8F40(short kind, short id, float *pos, float *rot, unsigned
 int func_214540(int lev);
 void func_21F810(CharaData_DemoList *dlp, int status);
 s32 func_2215F0();
-M2C_UNK func_2227C0();
+s32 func_2227C0();
 extern CharaData_DemoList D_01F27A20;
 extern f32 D_01F27A90;
 extern f32 D_01F27AB0;
 extern f32 D_01F27AC0;
 extern f32 D_01F27AD0;
-extern M2C_UNK D_3D0730;
-extern M2C_UNK D_3D32D8;
-extern M2C_UNK D_3D34F8;
+extern s32 D_3D0730;
+extern s32 D_3D32D8;
+extern s32 D_3D34F8;
 
 inline volatile s32 *inline_fn(int arg0)
 {
@@ -167,7 +166,7 @@ void func_01F25CD0(void)
 {
   SubCharacter *temp_v0;
   int new_var2;
-  M2C_UNK *new_var;
+  s32 *new_var;
   if (!((((*((volatile s32 *) 0x011377EC)) & 0xFFFFFFFF) >> 0x19) & 1))
   {
     new_var = &D_3D34F8;

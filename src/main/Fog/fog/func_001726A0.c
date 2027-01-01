@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* fogSetWorldViewM (src/Fog/fog.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 extern f32 D_005BA2D0[4][4];
 /* the rotation part of a matrix, with 0, 0, 0, 1 as its last row */
 static inline void copyRotation(void *d_, void *s_) {

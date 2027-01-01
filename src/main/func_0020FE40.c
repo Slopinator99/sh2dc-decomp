@@ -1,4 +1,5 @@
-typedef signed char s8; typedef int s32; typedef float f32;
+#include "types.h"
+
 typedef struct {
     s8 b0, mode, st, sub;
     char pad4[0x4C];

@@ -1,6 +1,7 @@
 /* Variables without a start value of src/Chacter_Draw/light_n.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef int s32;
+
 char D_00450C80[1920];
 int D_00451400;
 s32 D_00451404;

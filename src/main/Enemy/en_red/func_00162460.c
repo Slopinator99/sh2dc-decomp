@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* enREDCtrlAutomatic (src/Enemy/en_red.c, beta debug symbols, align) */
-typedef signed char s8; typedef int s32;
+#include "types.h"
+
 typedef void (*FN)(s8 *);
 typedef struct { FN f[9]; } TB;
 extern TB D_002D3D80;

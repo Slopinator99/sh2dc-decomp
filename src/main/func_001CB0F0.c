@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "each.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+typedef int u128 __attribute__((mode(TI)));
 extern volatile s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 D_01101B80, D_01101B84, D_01101B88, D_01101BA8;
 extern s32 D_0117FB48, D_0117FD00, D_0117FD04, D_0117FD08, D_0117FD10, D_0117FD18[], D_0117FD1C[], D_0117FCE8, D_0117FCE0; extern f32 D_0117FD0C, D_0117FD14;
 extern u8 D_01236254, D_01236255; extern s8 *D_0117FD84, *D_0117FD88; extern s8 D_003C4860[], D_003C48C0[], D_003C48F0[], D_003C4950[], D_003C49B0[], D_003C49E0[], D_003D3ED0[], D_003D2718[];

@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Multi_thr/sys/init_mt_sys.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef unsigned char u8;
+#include "types.h"
+
 u8 D_0058B4E8[8];
 u8 D_0058B4F8[8];
 u8 D_0058B500[8];

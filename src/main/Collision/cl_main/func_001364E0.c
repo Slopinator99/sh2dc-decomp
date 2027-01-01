@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* clCheckBg2Chara (src/Collision/cl_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 #include "sh_collision.h"
 typedef struct { s8 p0[0x20]; f32 x20[4]; s8 p30[0xB0]; f32 xE0[4]; } Obj;
 typedef struct {

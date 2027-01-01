@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* vcRenewalBaseCamAngAndAdjustOfsCamAng (src/view/vc_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 void shMulMatrix(void *, void *, void *);
 s32 vwRotMatrixYXZ();
 void vwMatrixToAngleYXZ(void *, void *);

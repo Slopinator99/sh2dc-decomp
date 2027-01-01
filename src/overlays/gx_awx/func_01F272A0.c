@@ -1,5 +1,5 @@
 /* CFLAGS: -O1,p */
-typedef unsigned char u8;
+#include "types.h"
 
 /* The cases set a dead local, which keeps each case's block (and its branch to the end) in the output. */
 void func_01F272A0(void) {

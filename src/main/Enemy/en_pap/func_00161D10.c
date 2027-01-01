@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enPAPDrawBoad (src/Enemy/en_pap.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef unsigned long long u64; typedef long long s64;
+
 extern u64 *D_0064D810;
 void spkOpenDGiftag(u64, s32, s32, s32);
 void spkCloseGiftag(void);

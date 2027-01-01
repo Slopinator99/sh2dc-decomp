@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4; typedef struct { s32 v[16]; } M; typedef struct { s8 p0[0x10]; M m; f32 pos[4]; } Sk;
 typedef struct { s8 p0[0x10]; s16 id; s8 p12[0xE]; f32 pos[4]; s8 p30[0x30]; M m; Sk *sk; } SC;

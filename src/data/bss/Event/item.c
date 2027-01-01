@@ -1,6 +1,7 @@
 /* Variables without a start value of src/Event/item.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef unsigned short u16; typedef unsigned int u32;
+
 f32 D_01137BA4;
 u32 D_01137C60[1];
 u32 D_01137C64;

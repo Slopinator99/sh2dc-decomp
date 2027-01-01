@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
 typedef struct { s8 p0[V2001(0x2B50C, 0x1FB6C)]; s8 sel; s8 p2B50D[7]; f32 t; } Mc; extern Mc *D_011F3300; extern u64 *D_0064D810;
@@ -16,7 +16,6 @@ s32 func_001F03C0(void) {
     s32 y;
     s32 a;
     s32 n;
-
 
     if ((D_011F3300->t += func_00206960()) > 1.0f) {
         D_011F3300->t -= 1.0f;

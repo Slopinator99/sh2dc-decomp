@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 /* enIKECtrlMove (src/Enemy/en_ike.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 s32 enCheckDamage(EnLOCAL_DATA *);
 void func_00157EF0(EnLOCAL_DATA *, s32);
 void enSetTimer(EnLOCAL_DATA *, s32);

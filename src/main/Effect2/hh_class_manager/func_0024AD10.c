@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* ImpactManager (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
-typedef unsigned int u32;
+#include "types.h"
+
 typedef struct { __int128 v[3]; } Opt;
 
 typedef struct {

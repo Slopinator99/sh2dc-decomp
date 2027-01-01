@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* sh2gfw_set_objclip_matrix (src/GFW/sh2gfw_viewclip.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef float f32;
+
 s32 sh2gde_Get_EyeDir(void *);
 f32 vwGetViewPosition(void *);
 f32 func_002BDBB8(void *, void *, void *);

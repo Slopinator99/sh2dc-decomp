@@ -1,7 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef struct { s16 a, b, c; u16 v; s32 f, g; } Gp; Gp *func_002A7600(void);
 typedef u32 Q __attribute__((mode(TI)));
 typedef struct { u64 FBP:9, p0:7, FBW:6, p1:2, PSM:6, p2:2, FBMSK:32; } Fr;

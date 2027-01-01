@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 s32 shScreenClipF(float *);
 extern float D_010F6D50[4][4];
 typedef struct { s8 p0[0x20]; float x20[4]; } Chara;

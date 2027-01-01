@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* Check_Draw_Chara (src/Chacter_Draw/sh2gfw_Draw_Character.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef float f32;
+
 int sh2gfw_Get_ChrClip_FLG(void);
 s32 sh2gfw_Check_ClipOKChar(void *);
 s32 BgIsOut(s32);

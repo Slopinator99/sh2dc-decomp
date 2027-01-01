@@ -1,7 +1,7 @@
 /* Data of src/Effect2/hh_effect_object_texture.c. */
+#include "types.h"
 #include "version.h"
 #include "file_entry.h"
-typedef int s32; typedef unsigned char u8;
 
 extern FileEntry F_data_pic_effect_apstair00_tbn2;
 extern FileEntry F_data_pic_effect_bar00_tbn2;

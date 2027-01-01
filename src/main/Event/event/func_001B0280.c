@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x20]; void (*x20)(void); } Mp;
 extern f32 D_01137C8C, D_011C1528, D_011C152C, D_01137BA8, D_01137B9C, D_01137BA0; extern volatile s32 D_011C1520, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 D_01101B88, D_01101BA4, D_01144FA0, D_01137730, D_01137728, D_01137720, D_01137718, D_01137710; extern u32 D_01137C60; extern u8 D_0123626C, D_01137C86, D_01137C4B; extern SubCharacter *D_003FF780; extern Mp *D_011377A0;
 f32 func_00206960(void); s32 func_001BAAB0(s32); void func_001D79C0(s32); s32 func_00279390(void); s32 func_002793D0(void); s32 func_00279190(s32); void func_00181750(void); void func_001F0D00(s32, f32); s32 func_001849B0(void); s32 func_001B3B40(void); s32 func_00131C70(SubCharacter *); s32 func_001B8E10(void); void func_001B0830(s32); void func_001B3BD0(void); void func_001E9830(void); f32 func_00175440(f32); f32 func_00279C80(void); s32 func_00206EE0(void); void func_001ADA00(void); s32 func_00279370(void); void func_001BE010(void); void func_00287220(s32, s32, s32, s32);

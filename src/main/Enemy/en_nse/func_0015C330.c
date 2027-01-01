@@ -1,7 +1,8 @@
 /* enNSEInitData (src/Enemy/en_nse.c, beta debug symbols, align) */
+#include "types.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef float f32;
+
 typedef struct { s16 v[5]; } T5S;
 typedef struct { f32 v[5]; } T5F;
 extern T5S D_002D3940;

@@ -1,6 +1,7 @@
 /* Variables without a start value of src/Chacter/m3_maria_sub.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned int u32; typedef unsigned char u8;
+
 float D_011C1924;
 float D_011C1930;
 float D_011C1934;

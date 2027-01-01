@@ -1,6 +1,6 @@
 /* Data of src/Event/event_sub.c. */
+#include "types.h"
 #include "version.h"
-typedef short s16;
 
 s16 D_002E30D0[] = {
     0, 1792, 1793, 1843, 1794, 1795, 1859, 1828, 1851, 1827,

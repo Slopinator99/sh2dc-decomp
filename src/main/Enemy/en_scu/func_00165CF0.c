@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef float f32;
+
 s32 enCheckDamage(void *);
 s32 enCheckPlayerSound(void *);
 void enSetTimer(void *, s32);

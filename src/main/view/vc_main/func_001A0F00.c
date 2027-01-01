@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI))); static inline void cpv(register f32 *s, register f32 *d) { asm {
+typedef int u128 __attribute__((mode(TI))); static inline void cpv(register f32 *s, register f32 *d) { asm {
 ASM_NOREORDER
 lq t7, 0(s)
 sq t7, 0(d)

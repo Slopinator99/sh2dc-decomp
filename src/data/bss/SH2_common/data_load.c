@@ -1,5 +1,6 @@
 /* Variables without a start value of src/SH2_common/data_load.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
+#include "types.h"
+
 s32 D_011C1E50;
 s32 D_011C1E58;
 int D_011C1E60;

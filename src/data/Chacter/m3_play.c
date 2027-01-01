@@ -1,7 +1,7 @@
 /* Data of src/Chacter/m3_play.c. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
-typedef float f32; typedef int s32;
 
 f32 D_002D1B50[] = {
     0.35f, 0.05f, 0.29999998f, 0.05f, 0.55f, 0.23f, 0.45f, 0.23f, 0.45f, 0.05f, 0.4f, 0.05f, 0.55f, 0.05f, 0.45f,

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enREDCtrlBerserk (src/Enemy/en_red.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 s32 enCheckDamage(void *);
 s32 enCheckSpray(void *);
 s32 enGetNearCharacter(void *);

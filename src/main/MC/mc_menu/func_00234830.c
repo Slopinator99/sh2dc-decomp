@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "mc_2001.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef struct { s8 x; s8 y; } P2; extern P2 D_00377788[]; extern P2 D_00377798[]; extern s8 *D_011F3300; extern u8 D_0123626C; extern u64 *D_0064D810; void func_00176040(u64, s32, s32, s32); void func_001761E0(u64, s32); void func_001760A0(void); void func_001C4430(void); void func_001C4450(void); void func_001C1890(u8, u8, u8, u8); void func_00234340(s32, s32, s32, s32, s32); typedef union { u64 d; f64 f; } PkU;
+typedef struct { s8 x; s8 y; } P2; extern P2 D_00377788[]; extern P2 D_00377798[]; extern s8 *D_011F3300; extern u8 D_0123626C; extern u64 *D_0064D810; void func_00176040(u64, s32, s32, s32); void func_001761E0(u64, s32); void func_001760A0(void); void func_001C4430(void); void func_001C4450(void); void func_001C1890(u8, u8, u8, u8); void func_00234340(s32, s32, s32, s32, s32); typedef union { u64 d; f64 f; } PkU;
 #define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
  #define PAL_ROW(y) PAL((y), PAL_Y(y))
 void func_00234830(void) { s32 g = (D_011F3300[MC_AT(0x2B50B)] == 0) ? (-1) : (1); s32 i; func_00176040(0x2400000000000000LL, 0x10, 0x80000002, 0); PK(0x44) 

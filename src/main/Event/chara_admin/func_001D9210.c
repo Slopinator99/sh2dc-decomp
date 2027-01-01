@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* DeleteEnemyWorkOut (src/Event/chara_admin.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef float f32;
+
 void shCharacter_Manage_Delete(void *, s32, s32);
 int shCharacter_Manage_GetCharacterList(void);
 extern int D_003FF780;

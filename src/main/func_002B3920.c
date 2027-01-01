@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "types.h"
 #include "version.h"
-typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
+
 typedef struct Rf Rf; typedef struct { u8 _0[0x12C]; s32 n; u8 _130[0x10]; } B;
 typedef struct { u8 _0[0x120]; s32 x120; u8 _124[0x2C]; s32 x150; u8 _154[0x20]; s32 x174; u8 _178[0x40]; Rf *x1B8, *x1BC; u8 _1C0[8]; Rf *a[2], *x1D0, *x1D4, *d[2]; u8 _1E0[0x3B0]; B b[2]; s32 x810; } C;
 #define MPEG_B B

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 void shTSKDelTask(void *);
 int shGetDF(void);
 f32 shGetDT(void);

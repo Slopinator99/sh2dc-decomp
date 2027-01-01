@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* clAddWallCollectVector (src/Collision/cl_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef struct { f32 x0; s8 p4[0x4]; f32 x8; } Arg0;
 void clAddWallCollectVector(Arg0 *arg0, Arg0 *arg1, s32 *arg2) {
     VuVec sp0;

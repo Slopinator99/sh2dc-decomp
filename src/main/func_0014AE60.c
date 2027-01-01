@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef struct { u8 p[0x24]; s32 x24; } W; extern W *D_011377A0; extern u32 D_0058B2DC; extern s32 D_0058B334; s32 func_0014AE00(f32, f32, f32, f32); s32 func_001B8E10(void); s32 func_0013D2B0(void); void func_0014AE60(void) { u32 f; f = 0; switch (D_011377A0->x24) { case 3: 
+typedef struct { u8 p[0x24]; s32 x24; } W; extern W *D_011377A0; extern u32 D_0058B2DC; extern s32 D_0058B334; s32 func_0014AE00(f32, f32, f32, f32); s32 func_001B8E10(void); s32 func_0013D2B0(void); void func_0014AE60(void) { u32 f; f = 0; switch (D_011377A0->x24) { case 3: 
 #ifndef VERSION_2001
 { f32 fd = 92500.0f; f32 fa = -20500.0f; f32 fb = 86000.0f; f32 fc = -15000.0f; func_0014AE00(fa, fb, fc, fd); }
 #endif

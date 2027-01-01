@@ -1,7 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 
 #define NO_DENORMALS
 #define V_QNAN1
@@ -66,7 +64,6 @@ typedef u32 USItype;
 typedef s32 SItype;
 typedef s64 DItype;
 #define MAX_SI_INT ((SItype) ((unsigned) (~0)>>1))
-
 
 /* fp-bit.c __make_dp */
 FLO_type func_002C11C8(fp_class_type class, unsigned int sign, int exp, UDItype frac)

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* sh2shd_renew_outdoor_man (src/sh2shd/sh2shd_outdoor.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef int s32; typedef float f32;
+
 f32 func_002BDB88(void *, void *, void *);
 void func_002BDCD0(float *, void *);
 typedef struct { s16 a; s16 b; } Pair;

@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 /* clCollectCharaALL (src/Collision/cl_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_collision.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct {
     s32 x0;

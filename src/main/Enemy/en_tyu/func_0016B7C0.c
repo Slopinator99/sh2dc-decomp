@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enTYUCtrlOnCeiling (src/Enemy/en_tyu.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 s32 enCheckDamage(void *);
 void enMoveAngle(f32, f32 *);
 void enInitPath(f32, f32 *);

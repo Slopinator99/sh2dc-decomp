@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; extern s32 D_0058B2DC; void func_001697E0(EnLOCAL_DATA *, s32); void func_00145510(EnLOCAL_DATA *, f32, f32, f32, f32); void func_00146090(EnLOCAL_DATA *); 
+extern s32 D_0058B2DC; void func_001697E0(EnLOCAL_DATA *, s32); void func_00145510(EnLOCAL_DATA *, f32, f32, f32, f32); void func_00146090(EnLOCAL_DATA *); 
 #pragma global_optimizer off
 void func_00165B40(EnLOCAL_DATA *e) { e->kind2 = 1; if (e->sslv != -1) { if (e->sslv & 8) { func_001697E0(e, 0x1A); e->mlv = 5; e->slv = 0; } else if (e->sslv & 0x10) { 
 #ifdef VERSION_2001

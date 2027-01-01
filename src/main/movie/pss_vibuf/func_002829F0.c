@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
+#include "types.h"
+
 typedef struct { s32 q[4]; } Qw;
 typedef struct { Qw *data, *tag; s32 n, dmaStart, dmaN; s32 p14[2]; u32 madr, tadr, qwc, chcr; s32 x2C, x30, x34; u32 bp; s32 ctrl, sema, x44; } Vb; void func_002A9060(s32); s32 func_002821A0(Vb *, s32); void func_002821F0(s32); void func_00282270(u32); void func_001E9DF0(s32);
 static inline void *DmaAddr(void *val) {

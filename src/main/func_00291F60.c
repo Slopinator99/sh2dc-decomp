@@ -1,17 +1,9 @@
 /* CFLAGS: -O2,p --tu-context */
 /* tu_context: stand-in for the function that preceded this one in its original source file (see tools/mwcc_post.py); not original code */
+#include "types.h"
 extern int ctx_i[]; void ctx_f(void);
 static void tu_context(void) { if (ctx_i[0]) ctx_f(); if (ctx_i[1]) ctx_f(); }
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct 
 {
@@ -155,5 +147,4 @@ s32 func_00291F60(A *a, B *b, V *v)
   func_0025D4E0();
   return 0;
 }
-
 

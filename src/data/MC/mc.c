@@ -1,7 +1,7 @@
 /* Data of src/MC/mc.c. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
-typedef signed char s8;
 
 typedef struct { char Head[4]; unsigned short Reserv1, OffsLF; unsigned int Reserv2, TransRate; int BgColor[4][4]; float LightDir[3][4], LightColor[3][4], Ambient[4]; unsigned char TitleName[68]; char FnameView[64], FnameCopy[64], FnameDel[64]; unsigned char Reserve3[512]; } McIconSys;
 McIconSys D_00376F50[1] = {

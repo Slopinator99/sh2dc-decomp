@@ -1,5 +1,5 @@
 /* Data of src/GFW/sh2gfw_packetVU.c. */
-typedef short s16;
+#include "types.h"
 
 char D_002D6A60[32] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

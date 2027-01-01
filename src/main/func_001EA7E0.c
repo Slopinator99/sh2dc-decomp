@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p --tu-context */
 /* KR CFLAGS: -O2,p */
 /* E01 CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_picture.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef int s32; typedef float f32;
+
 typedef struct { s16 u0; s16 v0; s16 u1; } GlyphRect;
 void PictureDraw(void *);
 extern f32 D_0036E6E0[];

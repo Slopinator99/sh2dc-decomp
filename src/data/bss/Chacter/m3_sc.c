@@ -1,5 +1,5 @@
 /* Variables without a start value of src/Chacter/m3_sc.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef short s16; typedef int s32; typedef unsigned char u8;
+#include "types.h"
 
 typedef struct { float x, y, z, w; } Vec;
 typedef struct { Vec v; } __attribute__((aligned(16))) QVec;

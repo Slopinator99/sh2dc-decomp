@@ -2,8 +2,8 @@
    because Kick_Vu0TransCalcPacket is static: Exec_Calc_Sort keeps its argument in a2 across the call, which mwcc only
    does for a static callee defined earlier in the same file. The functions in between stay in their own files or in
    asm; tools/link.py merges them in. */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
+#include "types.h"
+
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
 extern s32 D_011C1530; /* double-buffer index */

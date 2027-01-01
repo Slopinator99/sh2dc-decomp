@@ -1,7 +1,6 @@
 /* CFLAGS: -O2,p */
 /* shTSKInitTaskList (src/taskman/shtskman.c, beta debug symbols, exact) */
-typedef int s32;
-typedef unsigned int u32;
+#include "types.h"
 
 #define TASK_LINES 8
 

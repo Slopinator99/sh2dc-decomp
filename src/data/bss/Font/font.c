@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Font/font.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef short s16; typedef int s32; typedef long long s64; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned long long u64; typedef unsigned char u8;
+#include "types.h"
+
 u8 D_01144FC0[16384];
 char D_01148FC0[48];
 u32 D_01149020[8];

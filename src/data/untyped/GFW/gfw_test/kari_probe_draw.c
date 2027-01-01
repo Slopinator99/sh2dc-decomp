@@ -1,5 +1,5 @@
 /* Data whose meaning is not known yet, near the data of src/GFW/gfw_test/kari_probe_draw.c. The types follow from the values only. */
-typedef float f32; typedef unsigned short u16; typedef unsigned char u8;
+#include "types.h"
 
 unsigned char D_002D6AD0[4] = { 0 }; /* zeros, type not known */
 

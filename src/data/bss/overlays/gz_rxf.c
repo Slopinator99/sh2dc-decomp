@@ -1,5 +1,6 @@
 /* Variables of the overlay GZ/RXF.BIN without a start value, sorted by address. */
-typedef float f32; typedef int s32;
+#include "types.h"
+
 s32 D_01F2A580;
 s32 D_01F2A588;
 s32 D_01F2A590;

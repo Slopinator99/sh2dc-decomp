@@ -1,23 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* MariaSpeedDownToStand and mar_timer_set .. mar_sub_damage (src/Chacter/m3_maria_sub.c, beta debug symbols).
    One file because MariaSpeedDownToStand and mar_timer_set are static: their callers keep the argument in a1 (and v0
    free) across the calls, which mwcc only does for a static callee defined earlier in the same file. The functions
    between 0020A4A0 and 0020B040 are still asm; tools/link.py merges them in. */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
 
 int mar_sub_flg_on();
 int mar_sub_flg_check();

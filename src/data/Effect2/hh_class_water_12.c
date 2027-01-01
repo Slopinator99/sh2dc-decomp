@@ -1,5 +1,5 @@
 /* Data of src/Effect2/hh_class_water_12.c. */
-typedef float f32; typedef unsigned int u32; typedef unsigned char u8;
+#include "types.h"
 
 extern u8 D_0039BC78[];
 

@@ -3,7 +3,7 @@
  * ObjectInstance_Element_Get and ObjectInstance_DataBlock_Get
  * (src/Effect2/hh_class_manager.c, beta debug symbols): the caller keeps $t1 and its third argument in $a2 across
  * both calls, which mwcc only does when the callee is a static function defined earlier in the same file. */
-typedef unsigned int u32;
+#include "types.h"
 
 typedef struct Inst {
     char pad0[8];

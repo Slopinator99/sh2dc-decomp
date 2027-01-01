@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enPAPMoveAngle (src/Enemy/en_pap.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 void enMoveAngle(f32 *, f32);
 f32 enCheckPath(void *, f32 *, f32 *);
 float enPAPGetRotSpeed(void);

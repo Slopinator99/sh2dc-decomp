@@ -1,6 +1,6 @@
 /* Variables of the overlay GZ/RZF.BIN without a start value, sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef int s32; typedef unsigned char u8;
 
 #ifndef VERSION_2001
 s32 D_01F281C0;

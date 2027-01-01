@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 /* enONICtrlSuicide (src/Enemy/en_oni.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { f32 x0[3]; f32 xC; } Place;
 extern Place D_003745C0[];
 extern s32 D_011377EC;

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* clMakeWallHitCollectVector (src/Collision/cl_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef struct {
     s8 p0[4];
     s32 x4;

@@ -1,5 +1,6 @@
 /* Variables without a start value of src/GFW/sh2gfw_Texpacket.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32;
+#include "types.h"
+
 s32 D_00E55E70;
 s32 D_00E55E80;
 s32 D_00E55E84;

@@ -1,9 +1,9 @@
 /* Data of the overlay GZ/RBB.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "hit_plane.h"
 #include "stage_data.h"
-typedef float f32;
 
 void func_01F25500();
 void func_01F26020();

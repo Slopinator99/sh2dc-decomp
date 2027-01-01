@@ -1,4 +1,5 @@
-typedef unsigned int u32;
+#include "types.h"
+
 typedef struct { int w[11]; } Pkt;
 void func_002BC6D0(void *, u32);
 void func_002BC790(void *, int, u32, u32, u32, int);

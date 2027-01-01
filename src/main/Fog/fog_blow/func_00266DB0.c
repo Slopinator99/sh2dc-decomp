@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 /* fog_part_blow (src/Fog/fog_blow.c, beta debug symbols, exact) */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef struct { f32 x0[4]; f32 x10[4]; f32 x20; s8 p24[0x34]; s32 x58; } Part;
 extern f32 D_0120E090;
 extern f32 D_0120E094;

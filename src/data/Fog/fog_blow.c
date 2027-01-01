@@ -1,5 +1,5 @@
 /* Data of src/Fog/fog_blow.c. */
-typedef float f32;
+#include "types.h"
 
 f32 D_0039F5C0[112] = {
     87700.0f, -300.0f, -59400.0f, 0.0f, 0.0f, 1.0f, -3.0f, 10.0f, 90100.0f, -300.0f, -59400.0f, 0.0f, 0.0f, 1.0f,

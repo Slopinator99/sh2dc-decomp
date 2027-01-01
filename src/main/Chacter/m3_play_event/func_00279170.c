@@ -3,12 +3,10 @@
  * event_jms_walk and event_jms_run only match compiled after the functions before them, and with the
  * angle-limit constants passed through locals assigned in the original's load order (docs/progress.md,
  * "Whole-file matching: m3_play_event.c"). */
+#include "types.h"
 #include "common.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK;
+
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define NULL ((void *)0)
 typedef struct {
     char pad0[0x20];
     f32 x;
@@ -27,7 +25,7 @@ extern unsigned char D_003FFCB7;
 extern int pmaria_sub_status_flag;
 extern unsigned char D_011C1C90;
 s64 func_00120B10();
-s8 *func_00120DE0(s32, M2C_UNK);
+s8 *func_00120DE0(s32, s32);
 extern void PlayerSpeedDownToStand(int);
 extern u8 D_01236268;
 f32 func_00206960(void);

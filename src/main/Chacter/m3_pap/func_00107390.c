@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* shGetEnemyPAPAttackPos (src/Chacter/m3_pap.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 f32 func_002BDB88(float *, void *, float *);
 typedef int u128 __attribute__((mode(TI)));

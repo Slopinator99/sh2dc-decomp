@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enARMCtrlWander (src/Enemy/en_arm.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef long long s64; typedef float f32;
+
 s32 enCheckDamage(void *);
 void enAttackStart(void *);
 void enAttackCheck(void *, u8);

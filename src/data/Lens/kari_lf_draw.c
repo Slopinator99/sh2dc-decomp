@@ -1,5 +1,5 @@
 /* Data of src/Lens/kari_lf_draw.c. */
-typedef float f32; typedef int s32; typedef unsigned long long u64;
+#include "types.h"
 
 typedef struct { int w[4]; } __attribute__((aligned(16))) Q;
 Q D_002D7420 = { { 32768, 0x10000000, 14, 0 } };

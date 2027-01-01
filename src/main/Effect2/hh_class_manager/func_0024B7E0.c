@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
 /* InstanceTable_DesignateClassDescriptorAttach_Initialize (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
-typedef unsigned int u32;
+#include "types.h"
 
 typedef struct Inst {
     char pad0[8];

@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 extern SubCharacter *D_003FF780; extern u32 D_011377B4, D_011377C0, D_011377BC, D_011377CC;
 void func_001BA7B0(u16 *, s32, f32, f32);

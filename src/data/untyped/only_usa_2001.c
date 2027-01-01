@@ -2,7 +2,6 @@
    from the values only. config/<version>/own_data.txt has the addresses. */
 #include "version.h"
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
-typedef unsigned char u8;
 
 void func_003B1078();
 

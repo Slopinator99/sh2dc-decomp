@@ -2,8 +2,7 @@
 /* func_00261F10 (clear a buffer of 16-byte blocks) and loadBg2x2_ResetSectionAll (src/LoadBg/loadbg_2x2.c, beta
    debug symbols). One file because func_00261F10 is static: loadBg2x2_ResetSectionAll keeps the work pointer and its
    counters in a3/t0-t3 across the calls, which mwcc only does for a static callee defined earlier in the same file. */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
+#include "types.h"
 
 typedef struct {
     s32 start;     /* 0x00 */

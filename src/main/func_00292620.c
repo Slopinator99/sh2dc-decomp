@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 /* func_00292620 (static) and func_00292690: the caller keeps $t0/$a1-$a3 live across the call, which mwcc only
  * does when the callee is a static function defined earlier in the same file. */
-typedef float f32;
+#include "types.h"
 
 typedef struct Box {
     f32 x;

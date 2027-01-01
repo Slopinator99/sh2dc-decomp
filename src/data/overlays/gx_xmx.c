@@ -1,8 +1,8 @@
 /* Data of the overlay GX/XMX.BIN. */
+#include "types.h"
 #include "demo.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef int s32; typedef unsigned short u16;
 
 extern FileEntry F_data_chr2_item_b_d1x_mdl;
 extern FileEntry F_data_chr2_item_bdcard_mdl;

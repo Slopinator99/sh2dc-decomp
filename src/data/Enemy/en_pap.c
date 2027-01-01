@@ -1,5 +1,5 @@
 /* Data of src/Enemy/en_pap.c. */
-typedef float f32; typedef short s16; typedef signed char s8;
+#include "types.h"
 
 void enDummyCtrl();
 void enPAPCtrlAttack();

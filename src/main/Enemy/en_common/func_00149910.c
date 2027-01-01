@@ -1,9 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* enGetSkeletonMatrix (src/Enemy/en_common.c, beta debug symbols, fill) */
-typedef signed char s8;
-typedef int s32;
-typedef float f32;
+
 typedef struct shSkelton shSkelton;
 struct shSkelton {
     shSkelton *next;

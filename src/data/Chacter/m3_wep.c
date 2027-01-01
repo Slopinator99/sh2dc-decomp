@@ -1,6 +1,6 @@
 /* Data of src/Chacter/m3_wep.c. */
+#include "types.h"
 #include "version.h"
-typedef short s16; typedef int s32;
 
 s32 D_002D24C0[] = {
     0, 0, 0, 0, 0x43FA0000, 0, 0, 0, 0x43FA0000, 0, 0, 0, 0x43FA0000, 0, 0, 0, 0x43FA0000, 0, 0, 0, 0, 0x43FA0000,

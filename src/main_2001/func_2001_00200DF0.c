@@ -1,6 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
 /* 2001 releases only. Calls func_002B1BC0 for 128 to 255; func_002B1C40 uses it. */
-typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
+#include "types.h"
 
 void func_002B1BC0(s32, s32);
 

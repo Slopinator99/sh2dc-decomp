@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enONICtrlWander (src/Enemy/en_oni.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 s32 enCheckDamage(void *);
 s32 enCheckSpray(void *);
 void enMoveAngle(f32 *, f32);

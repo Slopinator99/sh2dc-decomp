@@ -1,5 +1,5 @@
 /* Data of src/Enemy/en_common.c. */
-typedef short s16; typedef signed char s8;
+#include "types.h"
 
 void enBOSInitData();
 void enEDBInitData();

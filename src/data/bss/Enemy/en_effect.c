@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Enemy/en_effect.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef signed char s8; typedef unsigned char u8;
+#include "types.h"
+
 u8 D_0058B350[16];
 char D_0058B360[80];
 u8 D_0058B3B0[16];

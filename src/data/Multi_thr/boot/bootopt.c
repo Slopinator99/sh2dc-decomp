@@ -1,5 +1,5 @@
 /* Data of src/Multi_thr/boot/bootopt.c. */
-typedef int s32; typedef unsigned char u8;
+#include "types.h"
 
 extern u8 D_002D46B8[];
 extern u8 D_002D46D0[];

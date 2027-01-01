@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Chacter/m3_play.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned char u8;
+#include "types.h"
+
 f32 D_003FF760;
 f32 D_003FF768;
 f32 D_003FF7A4;

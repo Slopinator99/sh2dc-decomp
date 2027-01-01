@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* EFCTTinyThreeDWorkFlame (src/Effect/ef_flame.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 f32 shMulMatrix(void *, void *, void *);
 s32 HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(void *, f32 *, f32 *, f32 *, f32 *);
 void func_002BDCD0(void *, void *);

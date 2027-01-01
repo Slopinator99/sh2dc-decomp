@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* handler_endimage (src/movie/pss_disp.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { s32 x0; } VoBuf;
 extern s32 D_01222F18;
 extern s32 D_01222EBC;

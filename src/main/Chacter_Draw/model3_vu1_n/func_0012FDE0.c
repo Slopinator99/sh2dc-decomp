@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 next; s8 p4[0x3E]; u8 id; } Pt; typedef struct { s8 p[0x24]; s32 parts; } M;
 typedef struct { u32 cur, top; s32 a[6]; } K;
@@ -16,7 +16,6 @@ void func_0012FDE0(M *model, void *work) {
     u32 top;
     s32 st;
     s32 en;
-
 
     pb = func_00127A20();
     pk = &packet;

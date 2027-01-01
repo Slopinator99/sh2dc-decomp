@@ -1,5 +1,5 @@
 /* Data of src/Effect2/hh_class_glass_piece_00.c. */
-typedef float f32;
+#include "types.h"
 
 typedef struct { float v[4]; } __attribute__((aligned(16))) Vec4;
 Vec4 D_0039AC80 = { { 1.0f, -0.8f, 1.0f, 1.0f } };

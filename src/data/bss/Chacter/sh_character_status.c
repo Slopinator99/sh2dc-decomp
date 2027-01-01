@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Chacter/sh_character_status.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32; typedef signed char s8;
+#include "types.h"
+
 int D_00406688;
 int D_00406690;
 s32 D_004066A0[60];

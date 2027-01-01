@@ -1,5 +1,6 @@
 /* Variables of the overlay GX/TWE.BIN without a start value, sorted by address. */
-typedef float f32; typedef int s32; typedef unsigned char u8;
+#include "types.h"
+
 s32 D_01F2C800;
 s32 D_01F2C808;
 s32 D_01F2C810;

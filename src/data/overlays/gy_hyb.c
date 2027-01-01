@@ -1,10 +1,10 @@
 /* Data of the overlay GY/HYB.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "demo.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef unsigned char u8;
 
 extern FileEntry F_data_chr_item_i_lring_mdl;
 extern FileEntry F_data_chr_jms_hhh_jms_kg1;

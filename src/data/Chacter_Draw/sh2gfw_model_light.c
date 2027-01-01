@@ -1,6 +1,6 @@
 /* Data of src/Chacter_Draw/sh2gfw_model_light.c. */
+#include "types.h"
 #include "version.h"
-typedef float f32;
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V4;
 V4 D_002D2A50 = { { 7.0f, 7.0f, 7.0f, 1.0f } };

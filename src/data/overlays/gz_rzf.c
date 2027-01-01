@@ -1,10 +1,10 @@
 /* Data of the overlay GZ/RZF.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "demo.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef signed char s8; typedef unsigned char u8;
 
 extern FileEntry F_data_chr_item_b_d02_mdl;
 extern FileEntry F_data_chr_item_i_radio_mdl;

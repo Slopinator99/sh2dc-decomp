@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-typedef float f32;
+#include "types.h"
 
 f32 HH_MathWrapper_Sqrtf(f32 x) {
     asm {

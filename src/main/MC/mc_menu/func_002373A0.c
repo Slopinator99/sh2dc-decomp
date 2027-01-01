@@ -1,7 +1,8 @@
 /* CFLAGS: -O1,p */
 /* mcDrawBG (src/MC/mc_menu.c) */
+#include "types.h"
 #include "version.h"
-typedef unsigned long long u64;
+
 void func_00176040(u64, int, int, int);     /* spkOpenDGiftag */
 void func_001760A0(u64);                    /* spkCloseGiftag */
 void func_001761E0(u64, int);               /* spkCloseOpenDGiftag */

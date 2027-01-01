@@ -1,5 +1,5 @@
 /* Variables without a start value of src/sh2gfw_drawloop_main.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef int s32; typedef long long s64; typedef signed char s8;
+#include "types.h"
 
 typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
 QWord D_00E764C0[768]; /* packet; size: room up to the next variable */

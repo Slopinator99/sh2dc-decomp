@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 /* enSetInsect (src/Enemy/en_insect.c, beta debug symbols, align) */
 /* enSetInsect (src/Enemy/en_insect.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef float f32;
+
 typedef struct {
     s8 x0; s8 x1; s8 x2; s8 x3; s8 x4; s8 p5[7]; s16 xC; s16 xE; s32 x10; s32 x14; s8 p18[8]; SubCharacter *x20; f32 x24; f32 x28; s8 p2C[0x14];
     f32 x40[4]; s8 p50[0x60]; s32 xB0; s8 pB4[0xC]; f32 xC0[4]; f32 xD0[4]; s8 pE0[8]; f32 xE8; f32 xEC; f32 xF0; f32 xF4; f32 xF8; f32 xFC;

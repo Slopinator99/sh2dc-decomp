@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+#include "types.h"
+typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
 typedef struct { s16 h0, h2, h4, h6, h8, hA, hC, hE; u8 x10, x11, x12, x13; f32 f14; } Ed;
 typedef Ed *Edp;

@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef int u128 __attribute__((mode(TI))); typedef struct { s64 pts; s64 dts; s32 pos; s32 len; } Ts; typedef struct { s32 p0[2]; s32 n; s32 pC[17]; Ts *ts; s32 tsn; s32 count; s32 wt; } F; 
+#include "types.h"
+typedef int u128 __attribute__((mode(TI))); typedef struct { s64 pts; s64 dts; s32 pos; s32 len; } Ts; typedef struct { s32 p0[2]; s32 n; s32 pC[17]; Ts *ts; s32 tsn; s32 count; s32 wt; } F; 
 #define MN(a, b) ((a) < (b) ? (a) : (b))
 static inline s32 mn(s32 a, s32 b) { return a < b ? a : b; }
 static inline s32 in(s32 p, s32 s, s32 l, s32 z) { return (p + z - s) % z < l; }

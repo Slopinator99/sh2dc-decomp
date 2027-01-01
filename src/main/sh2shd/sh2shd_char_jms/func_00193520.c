@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* sh2shd_calc_light_position_for_self (src/sh2shd/sh2shd_char_jms.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned short u16; typedef int s32; typedef float f32;
+
 void shCharacterGetPartsMatrixForShadow(float *, unsigned short, unsigned short, unsigned int);
 void func_002BDB88(void *, void *, void *);
 extern s32 D_002DF850;

@@ -1,11 +1,11 @@
 /* Data of the overlay GY/PSN.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "demo.h"
 #include "hit_plane.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef int s32; typedef unsigned char u8;
 
 extern FileEntry F_data_chr_edi_hhh_edi_kg1;
 extern FileEntry F_data_chr_edi_hhh_edi_mdl;

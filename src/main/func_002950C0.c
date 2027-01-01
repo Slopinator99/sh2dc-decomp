@@ -1,7 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 void *func_00297B88(void *ptr, u32 bytes); /* _malloc_r */
 void *func_00298670(void *s, s32 c, u32 n); /* memset */
 

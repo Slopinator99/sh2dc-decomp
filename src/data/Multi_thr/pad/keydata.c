@@ -1,7 +1,7 @@
 /* Data of src/Multi_thr/pad/keydata.c. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
-typedef short s16; typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
 
 u8 D_00366420[16] = { 127, 127, 127, 127, 127, 127, 127, 127, 191, 191, 191, 191, 191, 191, 255, 255 };
 u8 D_00366430[16] = { 127, 127, 127, 127, 127, 127, 127, 127, 191, 191, 191, 191, 191, 191, 255, 255 };

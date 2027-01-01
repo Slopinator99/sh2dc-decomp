@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 /* enSCUCtrlAmbush (src/Enemy/en_scu.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { f32 x0; f32 x4; f32 x8; f32 xC; f32 x10; f32 x14; f32 x18; } Area;
 s32 enCheckDamage(EnLOCAL_DATA *);
 void func_001697E0(EnLOCAL_DATA *, s32);

@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 /* EFCTDeleteOldTask (src/Effect/ef_common.c) */
-typedef short s16; typedef int s32;
+#include "types.h"
+
 typedef struct { s32 f0; s32 f4; } TaskHead;
 extern TaskHead *D_010F6C00;
 void *func_0019C180(s32, s32, s32);

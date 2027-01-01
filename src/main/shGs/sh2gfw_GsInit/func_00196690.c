@@ -1,9 +1,6 @@
 /* CFLAGS: -O2,p */
 /* shGsSetDefTBuffDrawEnv (src/shGs/sh2gfw_GsInit.c, beta debug symbols, exact) */
-typedef short s16;
-typedef int s32;
-typedef unsigned int u32;
-typedef unsigned long long u64;
+#include "types.h"
 
 typedef struct {
     u64 b0 : 1;

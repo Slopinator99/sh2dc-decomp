@@ -1,8 +1,6 @@
 /* CC: ee-gcc -O2 -G0 --cc01 */
 /* newlib _strtod_r (strtod.c). The older 2.9-991111-01 build gives the original's nops before the far branches. */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 
 /* newlib strtod.c (David M. Gay), IEEE_8087, Pack_32, no Sudden_Underflow, no Avoid_Underflow */
 typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;

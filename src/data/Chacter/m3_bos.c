@@ -1,7 +1,7 @@
 /* Data of src/Chacter/m3_bos.c. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
-typedef int s32; typedef unsigned char u8;
 
 extern u8 D_003CF198[];
 

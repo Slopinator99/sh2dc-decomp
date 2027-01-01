@@ -1,9 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* clSetOneBattleResult (src/Collision/cl_main.c, beta debug symbols, align) */
-typedef unsigned short u16;
-typedef int s32;
-typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 
 typedef union { u128 q; f32 f[4]; } Vec;

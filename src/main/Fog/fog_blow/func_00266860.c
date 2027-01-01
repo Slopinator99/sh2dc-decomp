@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* fogBlow (src/Fog/fog_blow.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { f32 x0[4]; f32 x10[4]; f32 x20[4]; f32 x30[4]; f32 x40[4]; f32 x50[4]; } FogPart;
 extern FogPart D_005A4590[];
 extern f32 D_005BA340[4];

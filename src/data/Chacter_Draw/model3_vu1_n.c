@@ -1,5 +1,5 @@
 /* Data of src/Chacter_Draw/model3_vu1_n.c. */
-typedef float f32; typedef int s32;
+#include "types.h"
 
 s32 D_002D2940 = 0x70000100;
 f32 D_002D2950[4] = { 0.125f, 0.125f, 0.125f, 0.125f };

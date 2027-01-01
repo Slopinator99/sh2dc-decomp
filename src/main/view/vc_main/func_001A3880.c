@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* vcRenewalCamData (src/view/vc_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef float f32;
+
 static inline void vuAddScaled(void *d_, void *a_, float k_, void *b_) {
     register void *d = d_;
     register void *a = a_;

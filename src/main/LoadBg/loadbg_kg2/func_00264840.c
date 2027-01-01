@@ -2,8 +2,7 @@
 /* _loadBgKG2_Delete, _loadBgKG2_Regist and _loadBgKG2_Replace (src/LoadBg/loadbg_kg2.c, beta debug symbols).
    One file because the two helpers are static: _loadBgKG2_Replace keeps its arguments in a2/a3 (and t0-t2)
    across the calls, which mwcc only does for a static callee defined earlier in the same file. */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
+#include "types.h"
 
 extern s32 D_0039F510[];
 extern void *D_0039F520[];

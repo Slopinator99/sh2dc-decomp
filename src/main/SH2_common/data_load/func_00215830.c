@@ -1,44 +1,32 @@
 /* DataLoadMessage (src/SH2_common/data_load.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
-M2C_UNK shMemCopy();
+
+s32 shMemCopy();
 s32 FcRead();
-extern M2C_UNK D_00374730;
-extern M2C_UNK D_00374750;
-extern M2C_UNK D_00374770;
-extern M2C_UNK D_00374790;
-extern M2C_UNK D_003747B0;
-extern M2C_UNK D_003747D0;
-extern M2C_UNK D_003747F0;
-extern M2C_UNK D_00374810;
-extern M2C_UNK D_00374830;
+extern s32 D_00374730;
+extern s32 D_00374750;
+extern s32 D_00374770;
+extern s32 D_00374790;
+extern s32 D_003747B0;
+extern s32 D_003747D0;
+extern s32 D_003747F0;
+extern s32 D_00374810;
+extern s32 D_00374830;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-extern M2C_UNK D_PAL_0036A590;
-extern M2C_UNK D_PAL_01269480;
+extern s32 D_PAL_0036A590;
+extern s32 D_PAL_01269480;
 #endif
 extern s32 D_00374850[][6];
 extern s32 D_011C1E50;
 extern s32 D_011C1E58;
-extern M2C_UNK D_011C1E80;
-extern M2C_UNK D_011D1E80;
+extern s32 D_011C1E80;
+extern s32 D_011D1E80;
 extern u8 D_012361E0;
 extern u8 D_01236266;
-extern M2C_UNK D_0128AA80;
-extern M2C_UNK D_0129AA80;
-extern M2C_UNK D_0129BA80;
+extern s32 D_0128AA80;
+extern s32 D_0129AA80;
+extern s32 D_0129BA80;
 
 s32 DataLoadMessage(u32 arg0) {
     s32 temp_a0;

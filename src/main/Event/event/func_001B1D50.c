@@ -4,20 +4,9 @@
  * $a1 = 1 they passed), which mwcc only does when the callee is a static function defined earlier in the same file.
  * EventListElement is still called from asm and other files through the address symbols tools/link.py gives it. */
 /* EventListElement (src/Event/event.c, beta debug symbols, exact) */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
+#include "types.h"
+
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
 static s32 EventListElement(s8 *arg0, u32 arg1) {
     switch (arg1) {
     case 1:
@@ -83,9 +72,9 @@ static s32 ItemListElement(s8 *arg0, s32 arg1) {
     }
 }
 
-M2C_UNK func_0011FF20();
-M2C_UNK func_001BE010();
-M2C_UNK func_001C4030();
+s32 func_0011FF20();
+s32 func_001BE010();
+s32 func_001C4030();
 s32 func_001C42C0();
 extern s32 D_003FF780;
 extern s32 D_011376E0;
@@ -95,8 +84,7 @@ extern s32 D_01137720;
 extern s32 D_01137728;
 extern s32 *D_011377A0;
 extern s32 D_011377B0[];
-extern M2C_UNK D_011C1E80;
-
+extern s32 D_011C1E80;
 
 void EventExecSubFlagSet(s8 *e) {
     s32 n = EventListElement(e, 3);
@@ -232,13 +220,13 @@ typedef struct {
 extern EventItemTable D_002E2E90[];
 extern f32 D_011376B0;
 f32 CharToFloat2(char *a0);
-M2C_UNK func_002794A0();
+s32 func_002794A0();
 s32 func_00279410(void);
-M2C_UNK func_001208A0();
-M2C_UNK func_00120940();
+s32 func_001208A0();
+s32 func_00120940();
 s32 func_00120A10();
-M2C_UNK func_001B74E0();
-M2C_UNK func_001D16A0();
+s32 func_001B74E0();
+s32 func_001D16A0();
 s32 func_00198A60(s32 sd_no, f32 volume, s32 stereo);
 
 s32 EventExecItem(void) {

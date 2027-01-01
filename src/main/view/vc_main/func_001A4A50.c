@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 static inline f32 fmax1(register f32 a, register f32 b) { asm { max.s a, a, b } return a; }
 f32 func_001A4A50(f32 *ox, f32 *oz, f32 x, f32 z, f32 minx, f32 maxx, f32 minz, f32 maxz, s32 minus) {

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enARMCanSeePlayer (src/Enemy/en_arm.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 enGetPlayerDirection(void *);
 f32 enCalcAngleDifference(f32, f32);
 s32 enCheckFloor(f32 *);

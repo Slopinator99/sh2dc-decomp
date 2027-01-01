@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { s8 p0[0x20]; f32 x20[4]; f32 x30; f32 x34; } Chr;
 typedef struct { s8 p0[2]; s8 x2; s8 x3; s8 p4[0x10]; s32 x14; s8 p18[8]; Chr *x20; f32 x24; f32 x28; s8 p2C[6]; s16 x32; s8 p34[0x68]; f32 x9C; s8 pA0[0x20]; f32 xC0[4]; } Enemy;
 s32 enCheckDamage(Enemy *);

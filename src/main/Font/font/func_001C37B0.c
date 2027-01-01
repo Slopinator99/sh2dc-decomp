@@ -1,4 +1,5 @@
-typedef long long s64;
+#include "types.h"
+
 extern s64 D_002E45E0, D_002E4660, D_01169040;
 extern char D_002E45C0[];
 char *func_001C37B0(int a0, int a1) {

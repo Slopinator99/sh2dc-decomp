@@ -1,5 +1,5 @@
 /* Data of src/Enemy/en_nse.c. */
-typedef float f32; typedef short s16;
+#include "types.h"
 
 void enDummyCtrl();
 void enNSECtrlAttack();

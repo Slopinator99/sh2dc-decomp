@@ -1,8 +1,8 @@
 /* Data of the overlay GY/SOC.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "stage_data.h"
-typedef float f32;
 
 void func_01F25500();
 void func_01F25530();

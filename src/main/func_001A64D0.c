@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
 #include "each.h"
 #define ARGS s32 argc, s8 **argv
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 a, b, c, d, e, f, g, h; } Sq; extern Sq D_01101B80; extern s32 D_01101BAC;
 void func_001A6410(void); s32 func_001DAA30(s32); s32 func_001DAA50(s32); void func_0021DB60(s32); void func_001EB970(void); void func_001F1FE0(s32); void func_001F1EA0(char *); s32 func_001EBAD0(void); void func_00208850(s32); void func_001A6DC0(void); void func_002143B0(void); void func_001EC140(void); void func_0021DC60(void); void func_001A6F20(void); void func_001A6770(void);

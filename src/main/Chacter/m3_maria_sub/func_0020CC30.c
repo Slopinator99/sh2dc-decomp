@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* MariaCheckFootLine (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 clCheckHitEyesOnlyFloor(void *, s32, f32 *, f32 *);
 s32 GetMariaPartsWorldMatrix(void *, s32);
 extern s32 obj_outdoor_skelton;

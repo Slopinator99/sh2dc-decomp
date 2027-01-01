@@ -1,5 +1,5 @@
 /* Data of src/view/vc_main.c. */
-typedef float f32; typedef signed char s8; typedef unsigned char u8;
+#include "types.h"
 
 extern u8 D_002E2AD0[];
 

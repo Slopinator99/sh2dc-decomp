@@ -1,5 +1,6 @@
 /* Variables without a start value of src/movie/pss_main.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned short u16;
+#include "types.h"
+
 int D_01222E80;
 int D_01222E84;
 void *D_01222E88;

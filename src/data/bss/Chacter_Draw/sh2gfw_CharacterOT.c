@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Chacter_Draw/sh2gfw_CharacterOT.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32; typedef signed char s8;
+#include "types.h"
+
 int D_00453818;
 char D_00453880[116224];
 s32 D_0046FE88;

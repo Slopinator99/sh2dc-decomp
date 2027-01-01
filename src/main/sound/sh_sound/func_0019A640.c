@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
 /* SeStop (src/sound/sh_sound.c, beta debug symbols, align) */
-typedef int s32;
+#include "types.h"
 
 typedef struct {
     s32 id;

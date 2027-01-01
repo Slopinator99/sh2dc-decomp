@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* vcMoveAndSetCamera (src/view/vc_util.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct {
     f32 x0[4];
     s8 p10[4];

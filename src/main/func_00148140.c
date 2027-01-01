@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 #define NULL ((void *)0)
 void enARMGetHandPos(void *, void *, int);
 typedef struct { s8 p0[0x20]; f32 x20; s8 p24[0x4]; f32 x28; } S1;

@@ -1,7 +1,8 @@
 /* Variables without a start value that several source files use; which one they belong to is not known. Sorted by address. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
-typedef float f32; typedef short s16; typedef int s32; typedef long long s64; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned long long u64; typedef unsigned char u8;
+
 int D_003FF600[2];
 
 typedef struct { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(16))) Vec;

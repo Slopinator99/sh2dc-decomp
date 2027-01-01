@@ -1,5 +1,5 @@
 /* Data of src/Effect2/hh_class_blood_00.c. */
-typedef float f32; typedef signed char s8; typedef unsigned char u8;
+#include "types.h"
 
 extern u8 D_00399980[];
 extern u8 D_003999C0[];

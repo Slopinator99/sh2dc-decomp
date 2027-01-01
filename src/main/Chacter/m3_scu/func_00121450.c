@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* shGetEnemySCUAttackPos (src/Chacter/m3_scu.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 shSinF(f32);
 f32 shCosF(f32);
 f32 func_002BDB88(float *, void *, float *);

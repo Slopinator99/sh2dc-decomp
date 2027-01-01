@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 /* DATA: 0x002D2CF0 */
 extern u32 D_011377FC; s32 func_00144AD0(void); void func_00144DA0(EnLOCAL_DATA *, f32, f32); void func_00145510(EnLOCAL_DATA *, f32, f32, f32, f32); void func_00143BA0(EnLOCAL_DATA *, s32); void func_0026FB50(void);

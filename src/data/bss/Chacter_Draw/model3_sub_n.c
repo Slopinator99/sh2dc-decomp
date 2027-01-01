@@ -1,5 +1,5 @@
 /* Variables without a start value of src/Chacter_Draw/model3_sub_n.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32;
+#include "types.h"
 
 typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
 QWord D_004516C0; /* written by func_002BDE38 */

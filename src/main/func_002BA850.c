@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "types.h"
 #include "version.h"
-typedef int s32;
+
 typedef struct { s32 a; s32 b; } Pair;
 typedef struct { char pad0[0xC]; s32 fC; char pad10[0x848]; s32 h858; } Ctx;
 void func_002B9FE8(s32, Pair *);

@@ -1,7 +1,6 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 /* BPOSfromFPOS (src/LoadBg/loadbg_common.c, beta debug symbols, align) */
-typedef int s32;
-typedef float f32;
+#include "types.h"
 
 /* float to int rounding down: one less than the truncated value when the sign bit is set. The trapping
  * addi/sub and the fixed $t7 show this was inline assembly in the original. */

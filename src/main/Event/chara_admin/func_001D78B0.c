@@ -1,24 +1,11 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 
 #pragma opt_common_subs on
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-M2C_UNK func_00143ED0();
-M2C_UNK func_001D16A0();
+
+s32 func_00143ED0();
+s32 func_001D16A0();
 s8 *func_001D1790();
 extern s32 D_01137BB0[];
 void func_001D78B0(void)
@@ -38,7 +25,6 @@ void func_001D78B0(void)
     {
       if (((temp_a1 >> 8) == 2) && ((*((f32 *) (((s8 *) var_a0) + 0x164))) == 0.0f))
       {
-        ;
         D_01137BB0[(*((s16 *) (((s8 *) var_a0) + 0x12))) >> 5] |= 1 << ((*((s16 *) (((s8 *) var_a0) + 0x12))) & 0x1F);
       }
       func_001D16A0(var_a0, 0, 0);

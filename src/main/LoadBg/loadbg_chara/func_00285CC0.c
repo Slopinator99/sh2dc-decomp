@@ -1,6 +1,6 @@
 /* CFLAGS: -O1,p */
 /* LoadBgCharaInit (src/LoadBg/loadbg_chara.c, beta debug symbols, fill) */
-typedef int s32;
+#include "types.h"
 
 extern void func_001EA410();
 extern char *MemShareGetBgCharaWorkAddr();

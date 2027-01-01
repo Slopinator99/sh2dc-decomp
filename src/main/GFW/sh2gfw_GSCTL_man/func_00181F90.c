@@ -1,4 +1,5 @@
-typedef unsigned int u32; typedef unsigned short u16;
+#include "types.h"
+
 extern u32 *D_00E754B4;
 void func_00181F90(short *a0) {
     u32 *p = D_00E754B4;

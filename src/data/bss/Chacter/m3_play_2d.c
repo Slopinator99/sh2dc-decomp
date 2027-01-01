@@ -1,5 +1,5 @@
 /* Variables without a start value of src/Chacter/m3_play_2d.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef signed char s8; typedef unsigned char u8;
+#include "types.h"
 
 typedef struct { u8 x0, x1, x2, x3; } P3;
 P3 D_003FFAC4[5];

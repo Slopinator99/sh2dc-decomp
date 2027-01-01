@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 /* shGs_InitDefaultRegsEnv (src/shGs/sh2gfw_GsInit.c, beta debug symbols, exact) */
-typedef unsigned int u32;
-typedef unsigned long long u64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 
 /* one quadword of an A+D packet: the GIF tag (w) or a register value and its address (d) */

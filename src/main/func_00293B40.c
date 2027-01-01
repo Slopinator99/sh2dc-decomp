@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { u16 v[30][2][2]; } __attribute__((aligned(16))) Tbl;
 extern const Tbl D_003AE2C0;
 extern u8 D_003FFCB7;

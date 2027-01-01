@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
 /* vcRetCurCamMvType (src/view/vc_main.c, beta debug symbols, exact) */
-typedef signed char s8; typedef unsigned char u8; typedef int s32;
+#include "types.h"
 
 typedef struct VC_CAM_DATA {
     s8 pad0[0x6C];

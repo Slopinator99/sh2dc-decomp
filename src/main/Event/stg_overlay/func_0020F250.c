@@ -1,79 +1,68 @@
+#include "types.h"
 #include "version.h"
 /* StgOverlayGetStageData (src/Event/stg_overlay.c, beta debug symbols, fill) */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
+
 #define NULL ((void *)0)
-extern M2C_UNK D_0037E4C0;
-extern M2C_UNK D_1F257E0;
-extern M2C_UNK D_1F258B0;
-extern M2C_UNK D_1F25990;
-extern M2C_UNK D_1F25AA0;
-extern M2C_UNK D_1F25AF0;
-extern M2C_UNK D_1F25B20;
-extern M2C_UNK D_1F25C50;
-extern M2C_UNK D_1F25CC0;
-extern M2C_UNK D_1F25D40;
-extern M2C_UNK D_1F25DD0;
-extern M2C_UNK D_1F25EF0;
-extern M2C_UNK D_1F262F0;
-extern M2C_UNK D_1F26310;
-extern M2C_UNK D_1F263B0;
-extern M2C_UNK D_1F263C0;
-extern M2C_UNK D_1F264F0;
-extern M2C_UNK D_1F26500;
-extern M2C_UNK D_1F265B0;
-extern M2C_UNK D_1F26610;
-extern M2C_UNK D_1F26740;
-extern M2C_UNK D_1F26770;
-extern M2C_UNK D_1F267B0;
-extern M2C_UNK D_1F268B0;
-extern M2C_UNK D_1F26970;
-extern M2C_UNK D_1F26980;
-extern M2C_UNK D_1F26A30;
-extern M2C_UNK D_1F26F10;
-extern M2C_UNK D_1F27000;
-extern M2C_UNK D_1F27010;
-extern M2C_UNK D_1F27120;
-extern M2C_UNK D_1F271E0;
-extern M2C_UNK D_1F27330;
-extern M2C_UNK D_1F274B0;
-extern M2C_UNK D_1F27500;
-extern M2C_UNK D_1F27620;
-extern M2C_UNK D_1F276A0;
-extern M2C_UNK D_1F27770;
-extern M2C_UNK D_1F27830;
-extern M2C_UNK D_1F27A60;
-extern M2C_UNK D_1F27AC0;
-extern M2C_UNK D_1F27B30;
-extern M2C_UNK D_1F27C80;
-extern M2C_UNK D_1F27D20;
-extern M2C_UNK D_1F27E50;
-extern M2C_UNK D_1F28540;
-extern M2C_UNK D_1F29160;
-extern M2C_UNK D_1F294E0;
-extern M2C_UNK D_1F29600;
-extern M2C_UNK D_1F29630;
-extern M2C_UNK D_1F29890;
-extern M2C_UNK D_1F2A2D0;
-extern M2C_UNK D_1F2ADA0;
-extern M2C_UNK D_1F2C300;
-extern M2C_UNK D_1F2DE20;
+extern s32 D_0037E4C0;
+extern s32 D_1F257E0;
+extern s32 D_1F258B0;
+extern s32 D_1F25990;
+extern s32 D_1F25AA0;
+extern s32 D_1F25AF0;
+extern s32 D_1F25B20;
+extern s32 D_1F25C50;
+extern s32 D_1F25CC0;
+extern s32 D_1F25D40;
+extern s32 D_1F25DD0;
+extern s32 D_1F25EF0;
+extern s32 D_1F262F0;
+extern s32 D_1F26310;
+extern s32 D_1F263B0;
+extern s32 D_1F263C0;
+extern s32 D_1F264F0;
+extern s32 D_1F26500;
+extern s32 D_1F265B0;
+extern s32 D_1F26610;
+extern s32 D_1F26740;
+extern s32 D_1F26770;
+extern s32 D_1F267B0;
+extern s32 D_1F268B0;
+extern s32 D_1F26970;
+extern s32 D_1F26980;
+extern s32 D_1F26A30;
+extern s32 D_1F26F10;
+extern s32 D_1F27000;
+extern s32 D_1F27010;
+extern s32 D_1F27120;
+extern s32 D_1F271E0;
+extern s32 D_1F27330;
+extern s32 D_1F274B0;
+extern s32 D_1F27500;
+extern s32 D_1F27620;
+extern s32 D_1F276A0;
+extern s32 D_1F27770;
+extern s32 D_1F27830;
+extern s32 D_1F27A60;
+extern s32 D_1F27AC0;
+extern s32 D_1F27B30;
+extern s32 D_1F27C80;
+extern s32 D_1F27D20;
+extern s32 D_1F27E50;
+extern s32 D_1F28540;
+extern s32 D_1F29160;
+extern s32 D_1F294E0;
+extern s32 D_1F29600;
+extern s32 D_1F29630;
+extern s32 D_1F29890;
+extern s32 D_1F2A2D0;
+extern s32 D_1F2ADA0;
+extern s32 D_1F2C300;
+extern s32 D_1F2DE20;
 
 /* every stage is an overlay of its own, so its data moved on its own between the releases */
 #define STAGE(now, eu, us) V2001S(now, eu, us)
 #ifdef VERSION_2001
-extern M2C_UNK D_PAL_00373EF0, D_PAL_00375EB0, D_PAL_01F0BF60, D_PAL_01F0C030, D_PAL_01F0C090, D_PAL_01F0C220,
+extern s32 D_PAL_00373EF0, D_PAL_00375EB0, D_PAL_01F0BF60, D_PAL_01F0C030, D_PAL_01F0C090, D_PAL_01F0C220,
     D_PAL_01F0C270, D_PAL_01F0C440, D_PAL_01F0C4C0, D_PAL_01F0C670, D_PAL_01F0CA70, D_PAL_01F0CA90,
     D_PAL_01F0CAD0, D_PAL_01F0CB30, D_PAL_01F0CB40, D_PAL_01F0CC60, D_PAL_01F0CC70, D_PAL_01F0CC80,
     D_PAL_01F0CD90, D_PAL_01F0CEC0, D_PAL_01F0CEF0, D_PAL_01F0CF30, D_PAL_01F0D030, D_PAL_01F0D070,
@@ -91,7 +80,7 @@ extern M2C_UNK D_PAL_00373EF0, D_PAL_00375EB0, D_PAL_01F0BF60, D_PAL_01F0C030, D
     D_PAL_01F15150, D_PAL_01F15940, D_PAL_01F165E0, D_PAL_01F169E0, D_PAL_01F16A80, D_PAL_01F16AB0,
     D_PAL_01F17750, D_PAL_01F18220, D_PAL_01F19780, D_PAL_01F1A520;
 #endif
-M2C_UNK *StgOverlayGetStageData(s32 arg0) {
+s32 *StgOverlayGetStageData(s32 arg0) {
     u32 temp_a0;
 
     temp_a0 = arg0 & 0xFF;

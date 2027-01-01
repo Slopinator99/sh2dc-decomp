@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 /* 2001 releases only. newlib signal.c __sigtramp_r. */
-typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
+#include "types.h"
+
 struct _reent { s32 _errno; u8 pad4[0x1D0]; void (**_sig_func)(s32); }; /* _sig_func at 0x1D4 */
 typedef void (*_sig_func_ptr)(s32);
 #define SIG_DFL ((_sig_func_ptr)0)

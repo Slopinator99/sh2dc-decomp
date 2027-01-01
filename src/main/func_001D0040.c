@@ -1,14 +1,6 @@
 /* CFLAGS: -O2,p --tu-context */
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810;
 void func_00176040(u64, s32, s32, s32);
@@ -61,7 +53,6 @@ void func_001D0040(void)
         D_0064D810 = (u64 *) (p_ + 1);
         p_->d = w_;
       }
-      ;
       {
         u64 v_;
         PkU *p_;
@@ -70,7 +61,6 @@ void func_001D0040(void)
         D_0064D810 = (u64 *) (p_ + 1);
         p_->d = w_;
       }
-      ;
       func_001761E0(0x4400000000008000, 0x4410);
       {
         u64 v_;
@@ -80,7 +70,6 @@ void func_001D0040(void)
         D_0064D810 = (u64 *) (p_ + 1);
         p_->d = w_;
       }
-      ;
       {
         u64 v_;
         PkU *p_;
@@ -89,7 +78,6 @@ void func_001D0040(void)
         D_0064D810 = (u64 *) (p_ + 1);
         p_->d = w_;
       }
-      ;
       {
         u64 a_;
         u64 c_;

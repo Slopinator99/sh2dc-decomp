@@ -1,5 +1,5 @@
 /* Data of src/Chacter_Draw/sh2_JmsSpot_Man.c. */
-typedef float f32; typedef short s16; typedef int s32;
+#include "types.h"
 
 s16 D_003A7EA0 = 0;
 s16 D_003A7EA2 = 0;

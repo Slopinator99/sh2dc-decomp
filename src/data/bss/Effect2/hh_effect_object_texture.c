@@ -1,6 +1,7 @@
 /* Variables without a start value of src/Effect2/hh_effect_object_texture.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef int s32;
+
 int D_0120CC00;
 int D_0120CC08;
 int D_0120CC10;

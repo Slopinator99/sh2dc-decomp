@@ -1,36 +1,25 @@
 /* CFLAGS: -O1,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
+
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
-M2C_UNK func_00145010();
+s32 func_00145010();
 s32 func_001451B0();
-M2C_UNK func_001453F0();
+s32 func_001453F0();
 void func_00145540(void *, f32, f32, f32, f32);
-M2C_UNK func_00145690();
-M2C_UNK func_001456D0();
-M2C_UNK func_00145750();
+s32 func_00145690();
+s32 func_001456D0();
+s32 func_00145750();
 s32 func_00145790();
 f32 func_00145B00();
 s32 func_00145EA0();
-M2C_UNK func_00145F50();
-M2C_UNK func_00145F70();
+s32 func_00145F50();
+s32 func_00145F70();
 void func_00147170(void *, f32);
 void func_00148680(void *, f32);
 s32 func_00164550();
-M2C_UNK func_00164650();
-M2C_UNK func_00164CB0();
+s32 func_00164650();
+s32 func_00164CB0();
 
 void func_00163670(s8 *arg0) {
     s32 temp_a0_2;

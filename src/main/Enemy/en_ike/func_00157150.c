@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 extern EnLOCAL_DATA D_00588F10[];
 void func_00148680(f32 *, f32); void func_0014A880(EnLOCAL_DATA *); void func_00145750(EnLOCAL_DATA *, s32); void func_00147170(f32 *, f32); void func_00145EB0(void);

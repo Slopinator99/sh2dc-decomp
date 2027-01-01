@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* fogMoveObj (src/Fog/fog.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 s32 fogGetObj(s32);
 void fogMoveObj(s32 arg0, s8 *arg1) {
     s32 temp_v0;

@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Chacter_Draw/model3_vu1_n.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef int s32; typedef signed char s8;
+#include "types.h"
+
 int D_00452568;
 s32 D_00452570;
 s32 D_00452578;

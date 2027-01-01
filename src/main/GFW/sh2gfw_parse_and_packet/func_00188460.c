@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 #define REF(p, n, ad, vc) { (p)[0] = 0x30000000 | (n); (p)[1] = (ad); (p)[2] = 0; (p)[3] = 0; (p)[2] = 0x1000101; (p)[3] = (vc); }
 extern u64 D_002D7390, D_002D7398, D_002D73A0; extern u32 D_002D7370[], D_002D73B0[]; u64 func_001315F0(void); s8 *func_001857B0(void *, s32, s32);
 void func_00188460(void *pt, u16 *pG, u32 **pp) {

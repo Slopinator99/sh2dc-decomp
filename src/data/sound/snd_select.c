@@ -1,5 +1,5 @@
 /* Data of src/sound/snd_select.c. */
-typedef int s32;
+#include "types.h"
 
 char D_003740B0[64] = {
     0, 0, -6, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 64, -99, 0, 0, 0, 0, 0, 0,

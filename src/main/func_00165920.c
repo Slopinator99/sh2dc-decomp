@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* enMKNCtrlAutomatic (src/Enemy/en_mkn.c, beta debug symbols, fill) */
-typedef signed char s8; typedef int s32;
+
 typedef void (*FN)(s8 *);
 typedef struct { FN f[12]; } TB;
 extern TB D_002D43C0;

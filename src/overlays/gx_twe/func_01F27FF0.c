@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
-typedef int s32; typedef unsigned int u32;
+#include "types.h"
+
 #pragma opt_common_subs on
 
 void func_1B7130();

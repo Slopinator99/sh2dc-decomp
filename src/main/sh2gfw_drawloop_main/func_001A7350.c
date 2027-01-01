@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
 /* Calc_Set_Matrix (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
-typedef float f32;
+
 typedef f32 Mtx[4][4];
 
 void func_0017B610(void);

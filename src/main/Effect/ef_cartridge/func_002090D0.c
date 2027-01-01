@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* efCartridgeDischargeDisp (src/Effect/ef_cartridge.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { s8 p0[8]; s32 x8; s8 pC[4]; f32 x10[4]; } HitObj;
 typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; HitObj *x30; } __attribute__((aligned(16))) ClHit;
 typedef struct { s8 p0[0xC]; s32 xC; s8 p10[0x30]; f32 x40[4]; f32 x50[4]; f32 x60[4]; f32 x70[4]; s32 x80; s32 x84; s32 x88; } Cartridge;

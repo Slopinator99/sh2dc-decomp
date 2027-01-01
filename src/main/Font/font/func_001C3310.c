@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0116A564; extern u16 D_011699F8, D_011699FA, D_011699FC[], D_01169A04[]; extern s16 D_01169A0E; extern s32 D_0116A568, D_0116A56C, D_0116A570; extern f32 D_0116A560;
 void func_001C18F0(void);

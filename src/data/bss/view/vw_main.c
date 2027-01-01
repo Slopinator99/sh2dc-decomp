@@ -1,5 +1,5 @@
 /* Variables without a start value of src/view/vw_main.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef int s32;
+#include "types.h"
 
 typedef struct { f32 x, y, z, w; } V;
 V D_011019E0;

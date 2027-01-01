@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32;
+
 s32 func_0024C060();
 
 typedef struct { s8 p0[0x20]; s32 x20; } Arg0;

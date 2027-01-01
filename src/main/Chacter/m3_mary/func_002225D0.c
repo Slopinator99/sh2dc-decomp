@@ -2,7 +2,7 @@
 /* HumanMRYInit and HumanMRYFunction (src/Chacter/m3_mary.c, beta debug symbols). One file because HumanMRYInit is
    static: HumanMRYFunction keeps the character pointer in a0 across the call, which mwcc only does for a static
    callee defined earlier in the same file. */
-typedef signed char s8; typedef short s16; typedef int s32;
+#include "types.h"
 
 s16 func_0011ED50();     /* shCharacterGetModelID */
 s32 func_0011ECC0();     /* shCharacterGetAnimeAdrForDrama */

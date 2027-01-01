@@ -1,78 +1,67 @@
 /* StgOverlayGetFileID (src/Event/stg_overlay.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
-extern M2C_UNK D_003CC708;
-extern M2C_UNK D_003CC710;
-extern M2C_UNK D_003CC718;
-extern M2C_UNK D_003CC720;
-extern M2C_UNK D_003CC728;
-extern M2C_UNK D_003CC730;
-extern M2C_UNK D_003CC738;
-extern M2C_UNK D_003CC740;
-extern M2C_UNK D_003CC748;
-extern M2C_UNK D_003CC750;
-extern M2C_UNK D_003CC758;
-extern M2C_UNK D_003CC760;
-extern M2C_UNK D_003CC768;
-extern M2C_UNK D_003CC770;
-extern M2C_UNK D_003CC778;
-extern M2C_UNK D_003CC780;
-extern M2C_UNK D_003CC788;
-extern M2C_UNK D_003CC790;
-extern M2C_UNK D_003CC798;
-extern M2C_UNK D_003CC7A0;
-extern M2C_UNK D_003CC7A8;
-extern M2C_UNK D_003CC7B0;
-extern M2C_UNK D_003CC7B8;
-extern M2C_UNK D_003CC7C0;
-extern M2C_UNK D_003CC7C8;
-extern M2C_UNK D_003CC7D0;
-extern M2C_UNK D_003CC7D8;
-extern M2C_UNK D_003CC7E0;
-extern M2C_UNK D_003CC7E8;
-extern M2C_UNK D_003CC7F0;
-extern M2C_UNK D_003CC7F8;
-extern M2C_UNK D_003CC800;
-extern M2C_UNK D_003CC808;
-extern M2C_UNK D_003CC810;
-extern M2C_UNK D_003CC818;
-extern M2C_UNK D_003CC820;
-extern M2C_UNK D_003CC828;
-extern M2C_UNK D_003CC830;
-extern M2C_UNK D_003CC838;
-extern M2C_UNK D_003CC840;
-extern M2C_UNK D_003CC848;
-extern M2C_UNK D_003CC850;
-extern M2C_UNK D_003CC858;
-extern M2C_UNK D_003CC860;
-extern M2C_UNK D_003CC868;
-extern M2C_UNK D_003CC870;
-extern M2C_UNK D_003CC878;
-extern M2C_UNK D_003CC880;
-extern M2C_UNK D_003CC888;
-extern M2C_UNK D_003CC890;
-extern M2C_UNK D_003CC898;
-extern M2C_UNK D_003CC8A0;
-extern M2C_UNK D_003CC8A8;
-extern M2C_UNK D_003CC8B0;
-extern M2C_UNK D_003CC8B8;
-extern M2C_UNK D_003CC8C0;
-extern M2C_UNK D_003CC8C8;
 
-M2C_UNK *StgOverlayGetFileID(s32 arg0) {
+#define NULL ((void *)0)
+extern s32 D_003CC708;
+extern s32 D_003CC710;
+extern s32 D_003CC718;
+extern s32 D_003CC720;
+extern s32 D_003CC728;
+extern s32 D_003CC730;
+extern s32 D_003CC738;
+extern s32 D_003CC740;
+extern s32 D_003CC748;
+extern s32 D_003CC750;
+extern s32 D_003CC758;
+extern s32 D_003CC760;
+extern s32 D_003CC768;
+extern s32 D_003CC770;
+extern s32 D_003CC778;
+extern s32 D_003CC780;
+extern s32 D_003CC788;
+extern s32 D_003CC790;
+extern s32 D_003CC798;
+extern s32 D_003CC7A0;
+extern s32 D_003CC7A8;
+extern s32 D_003CC7B0;
+extern s32 D_003CC7B8;
+extern s32 D_003CC7C0;
+extern s32 D_003CC7C8;
+extern s32 D_003CC7D0;
+extern s32 D_003CC7D8;
+extern s32 D_003CC7E0;
+extern s32 D_003CC7E8;
+extern s32 D_003CC7F0;
+extern s32 D_003CC7F8;
+extern s32 D_003CC800;
+extern s32 D_003CC808;
+extern s32 D_003CC810;
+extern s32 D_003CC818;
+extern s32 D_003CC820;
+extern s32 D_003CC828;
+extern s32 D_003CC830;
+extern s32 D_003CC838;
+extern s32 D_003CC840;
+extern s32 D_003CC848;
+extern s32 D_003CC850;
+extern s32 D_003CC858;
+extern s32 D_003CC860;
+extern s32 D_003CC868;
+extern s32 D_003CC870;
+extern s32 D_003CC878;
+extern s32 D_003CC880;
+extern s32 D_003CC888;
+extern s32 D_003CC890;
+extern s32 D_003CC898;
+extern s32 D_003CC8A0;
+extern s32 D_003CC8A8;
+extern s32 D_003CC8B0;
+extern s32 D_003CC8B8;
+extern s32 D_003CC8C0;
+extern s32 D_003CC8C8;
+
+s32 *StgOverlayGetFileID(s32 arg0) {
     u32 temp_a0;
 
     temp_a0 = arg0 & 0xFF;

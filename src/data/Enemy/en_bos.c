@@ -1,5 +1,5 @@
 /* Data of src/Enemy/en_bos.c. */
-typedef float f32; typedef signed char s8;
+#include "types.h"
 
 void enBOSCtrlApproach();
 void enBOSCtrlAttack();

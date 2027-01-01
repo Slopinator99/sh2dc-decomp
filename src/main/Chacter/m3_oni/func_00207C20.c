@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* shGetEnemyONIAttackPos (src/Chacter/m3_oni.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 func_002BDB88(float *, void *, float *);
 extern s32 D_003740F0;
 typedef struct { s8 p0[0x60]; s8 x60[0x40]; s8 *xA0; } Arg0;

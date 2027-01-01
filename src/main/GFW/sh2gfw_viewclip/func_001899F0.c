@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p --tu-context */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI))); void func_002BDDC0(f32 *, f32 *, f32 *); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDE80(s32 *, f32 *); s32 func_00295050(s32); static inline void sw(s32 *a, s32 *b) { s32 t; if (*a < *b) { t = *a; *a = *b; *b = t; } }
+#include "types.h"
+typedef int u128 __attribute__((mode(TI))); void func_002BDDC0(f32 *, f32 *, f32 *); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDE80(s32 *, f32 *); s32 func_00295050(s32); static inline void sw(s32 *a, s32 *b) { s32 t; if (*a < *b) { t = *a; *a = *b; *b = t; } }
 static inline s32 abs_(s32 a) { return func_00295050(a); }
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }

@@ -1,8 +1,8 @@
 /* Data of the overlay GX/XHV.BIN. */
+#include "types.h"
 #include "demo.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef unsigned char u8;
 
 extern FileEntry F_data_chr2_item_i_revo_mdl;
 extern FileEntry F_data_chr2_item_ri_revo_notex_mdl;

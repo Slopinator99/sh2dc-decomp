@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* flyInit (src/Enemy/en_fly.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 void enInitPath(f32 *, f32);
 f32 shRandF(void);
 void shQzero(void *, s32);

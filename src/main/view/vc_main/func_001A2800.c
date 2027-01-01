@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* vcMakeBasicCamTgtMvVec (src/view/vc_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef float f32;
+
 f32 shAtanV(void *);
 f32 shSinCosV(void *, f32);
 f32 shGetDT(void);

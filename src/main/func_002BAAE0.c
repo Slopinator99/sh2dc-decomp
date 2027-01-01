@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "types.h"
 #include "version.h"
-typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
+
 typedef struct { s32 p[26]; } F; typedef struct { u8 _0[0xFC]; s32 xFC, x100, x104; F x108; u8 _170[0x4]; } C0;
 typedef struct { u8 _0[0xFC]; s32 xFC, x100, x104; s32 x108[7]; s32 x124, x128, x12C, x130, x134, x138, x13C, x140, x144, x148[11]; s32 x174, x178, x17C, x180, x184, x188; s32 x18C[23]; F r[9]; u8 _590[0x848 - 0x1E8 - 9 * 0x68]; s32 x848; } CM; typedef struct { s32 x0, x4; u8 _8[0x38]; CM *x40; } QM;
 void func_002BA128(void *);  void func_002BAD88(); void func_002BA998(F *, s32, s32);

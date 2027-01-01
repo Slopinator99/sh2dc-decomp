@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "mc_2001.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef struct { u8 p0; u8 no; u8 p2; u8 p3; u8 p4; u8 flag; u16 h6; s32 x8; s32 xC; u8 p10[MC_ENTRY_PAD]; } McSave; typedef struct { u8 pad[MC_START]; McSave save[3][1485]; 
+typedef struct { u8 p0; u8 no; u8 p2; u8 p3; u8 p4; u8 flag; u16 h6; s32 x8; s32 xC; u8 p10[MC_ENTRY_PAD]; } McSave; typedef struct { u8 pad[MC_START]; McSave save[3][1485]; 
 #if (defined(VERSION_2001) && !defined(VERSION_PAL)) || defined(VERSION_SAIGO)
 u8 pad2[((MC_AT(0x2B3A8) - MC_START) - ((3 * 1485) * MC_ENTRY)) - 0xB8]; u32 used[2][4]; u8 pad3[0x98];
 #else

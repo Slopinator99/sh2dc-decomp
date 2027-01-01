@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Blood_02 (src/Effect2/hh_class_blood_02.c, beta debug symbols, exact) */
-typedef float f32;
+#include "types.h"
+
 typedef struct {
     unsigned int Enable;
     void *pNext;

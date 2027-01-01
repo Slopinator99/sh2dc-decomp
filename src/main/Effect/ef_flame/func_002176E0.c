@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* FlameLocalRot (src/Effect/ef_flame.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 shRotMatrixX(void *, void *, f32);
 f32 shRotMatrixY(void *, void *, f32);
 void shRotMatrixZ(void *, void *, f32);

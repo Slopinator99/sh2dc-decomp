@@ -1,5 +1,5 @@
 /* Data whose meaning is not known yet, near the data of src/SH2_common/mem_share.c. The types follow from the values only. */
-typedef int s32;
+#include "types.h"
 
 unsigned char D_003A8588[4] = { 0 }; /* zeros, type not known */
 

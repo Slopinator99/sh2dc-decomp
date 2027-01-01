@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 s32 shGetJamesWeaponStartPos();
 s32 shGetJamesWeaponEndPos();

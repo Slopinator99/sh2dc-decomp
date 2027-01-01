@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 /* RODATA: 0x3C3BF0 */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #pragma fast_fptosi on
 #pragma global_optimizer off
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x24]; s32 crd; } S; extern S *D_011377A0;
 s32 func_001B90D0(s32); s32 func_001B9030(s32); s32 func_001B9140(s32); s32 func_001B91C0(s32); s32 func_001B9240(s32); s32 func_001B9540(s32); s32 func_001B9A40(s32); s32 func_001BA080(s32); s32 func_001BA320(s32); s32 func_001BA510(s32); s32 func_001BA580(s32);

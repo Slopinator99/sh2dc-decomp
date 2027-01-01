@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enEDBGetNearMeat (src/Enemy/en_edb.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 * func_00145A10(void *);
 f32 enCalcDirection(f32 *, f32 *);
 f32 enCheckPath(void *, f32 *, f32 *);

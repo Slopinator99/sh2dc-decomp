@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enEfctMovePoisonFog (src/Enemy/en_effect.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 int enCalcTimer(int);
 void shTSKDelTask(void *);
 int shGetDF(void);

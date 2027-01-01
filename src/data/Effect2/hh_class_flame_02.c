@@ -1,5 +1,5 @@
 /* Data of src/Effect2/hh_class_flame_02.c. */
-typedef float f32;
+#include "types.h"
 
 f32 D_003A6980[4][4] = {
     { -1.0f, -2.0f, 0.0f, 1.0f }, { -1.0f, 0.0f, 0.0f, 1.0f }, { 1.0f, -2.0f, 0.0f, 1.0f },

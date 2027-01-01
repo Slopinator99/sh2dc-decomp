@@ -1,5 +1,5 @@
 /* Variables without a start value of src/Fog/fog_blow.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef short s16; typedef int s32;
+#include "types.h"
 
 typedef struct { float x00[4]; float x10[4]; float x20[4]; float x30[4]; float x40[4]; float x50; float x54; int x58; int x5C; } Part;
 Part D_005B0110[200];

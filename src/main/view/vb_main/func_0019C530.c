@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 /* vbSetRefView (src/view/vb_main.c, beta debug symbols, gap) */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef struct {
     s8 p0[0xB0];
     f32 xB0[4][4];

@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef unsigned long long u64;
+
 typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; void *x30; } __attribute__((aligned(16))) ClHit;
 typedef struct { s32 x0; s32 x4; s32 x8; s8 pC[0x34]; f32 x40[3][4]; } Drops;
 typedef struct { s8 p0[0xC]; s32 xC; s8 p10[0x30]; Drops x40; } Rain;

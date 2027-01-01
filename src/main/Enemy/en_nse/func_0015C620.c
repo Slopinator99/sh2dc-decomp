@@ -1,5 +1,6 @@
 /* enNSECtrlAutomatic (src/Enemy/en_nse.c, beta debug symbols, fill) */
-typedef signed char s8; typedef int s32;
+#include "types.h"
+
 typedef void (*FN)(s8 *);
 typedef struct { FN f[8]; } TB;
 extern TB D_002D3990;

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enTYUCtrlOnWall (src/Enemy/en_tyu.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 s32 enCheckDamage(void *);
 f32 * func_00145A10(void *);
 void enFlagSetRotFloor(void *);

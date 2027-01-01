@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
 /* setslot (src/LoadBg/loadbg_chara.c, beta debug symbols, align) */
 /* BSS: 0x1236180 */
-typedef int s32;
+#include "types.h"
+
 typedef struct { s32 x0; s32 x4; } Chara;
 typedef struct { Chara *x0; s32 x4; s32 x8; s32 xC; } Slot;
 typedef struct { char x0[0x14]; Chara *x14; Chara *x18; } Request;

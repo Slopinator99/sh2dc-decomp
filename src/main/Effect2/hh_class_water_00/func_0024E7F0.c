@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Water_00 (src/Effect2/hh_class_water_00.c, beta debug symbols, exact) */
-typedef unsigned char u8; typedef unsigned int u32; typedef float f32;
+#include "types.h"
 
 typedef struct Object_DataBlock_Header {
     u32 Enable;

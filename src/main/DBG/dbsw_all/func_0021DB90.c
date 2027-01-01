@@ -1,27 +1,13 @@
 /* dbSwitchHelpPrint (src/DBG/dbsw_all.c, beta debug symbols, fill) */
+#include "types.h"
 
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-M2C_UNK func_001D1510();
-M2C_UNK *func_0021DDE0();
-M2C_UNK *func_00243090();
+s32 func_001D1510();
+s32 *func_0021DDE0();
+s32 *func_00243090();
 void dbSwitchHelpPrint(s32 arg0)
 {
-  M2C_UNK *var_v0;
-  M2C_UNK *new_var;
+  s32 *var_v0;
+  s32 *new_var;
   var_v0 = (void *) 0;
   switch (arg0)
   {
@@ -37,7 +23,7 @@ void dbSwitchHelpPrint(s32 arg0)
 
   if (var_v0 == ((void *) 0))
   {
-    var_v0 = (M2C_UNK *)"(NO HELP)";
+    var_v0 = (s32 *)"(NO HELP)";
   }
-  func_001D1510("%s:%s\n", var_v0, new_var = (M2C_UNK *)"OFF");
+  func_001D1510("%s:%s\n", var_v0, new_var = (s32 *)"OFF");
 }

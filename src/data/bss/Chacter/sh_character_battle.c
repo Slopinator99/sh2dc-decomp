@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Chacter/sh_character_battle.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef signed char s8;
+#include "types.h"
+
 s8 D_003FFAA8;
 int D_004065A0;
 int D_004065A8;

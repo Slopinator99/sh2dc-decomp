@@ -1,6 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 extern void (*D_003B11AC)(s32); void func_002AAA60(f64);
 #define va_arg(a, t) (*(t *)((a += 8) - 8))
 #define OUT(c) D_003B11AC(c)

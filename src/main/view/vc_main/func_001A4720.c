@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 /* vcSetDataToVwSystem (src/view/vc_main.c, beta debug symbols, exact) */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline2.h" /* for the register choice of the 2001 releases; only helpers of sh_vu_inline.h are used */
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 shMulMatrix(void *, void *, void *);
 f32 vcCamMatNoise(f32, f32, f32);
 s32 vwRotMatrixYXZ(void *, float *);

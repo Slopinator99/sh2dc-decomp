@@ -1,6 +1,7 @@
 /* Variables without a start value of src/Item/otn_itemmain.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned char u8;
+
 u32 D_011377E4;
 
 #ifndef VERSION_2001

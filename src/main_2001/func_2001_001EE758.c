@@ -1,8 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
 /* 2001 releases only. newlib vfiprintf.c __sbprintf: a second copy of func_0029D228 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 
 /* newlib reent.h / stdio.h (layout as used by this executable) */
 struct _reent { u8 pad0[0x38]; s32 __sdidinit; void (*__cleanup)(struct _reent *); };
@@ -39,7 +37,6 @@ typedef struct __sFILE {
 #define __SEOF 0x0020
 #define __SERR 0x0040
 #define EOF (-1)
-#define NULL 0
 
 extern struct _reent *D_003AE98C; /* _impure_ptr */
 #define _REENT D_003AE98C

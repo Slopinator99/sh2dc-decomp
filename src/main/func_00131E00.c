@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* One file: func_00131E00 is static, and func_00131E30 keeps values in argument registers across the calls to it. */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef struct { s32 p; s32 a; s16 s; u8 b, c; f32 f; } Ls;
 extern struct { s32 n; Ls l[32]; } D_004C1280; extern s8 *D_0064FD94; extern u8 D_0123626C; s32 func_002412C0(s32 *);
 typedef struct { union { s16 h; s32 w; } x0; s32 x4; f32 x8; s32 xC[4]; s32 x1C; } Src;

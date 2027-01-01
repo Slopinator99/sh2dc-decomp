@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* Specular_Calculator (src/Effect2/hh_class_water_06.c, beta debug symbols, exact) */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
-#define NULL ((void *)0)
 
 void func_002BDDC0();
 f32 func_002BDC20(f32 *, f32 *);

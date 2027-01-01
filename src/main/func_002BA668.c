@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "types.h"
 #include "version.h"
-typedef int s32; typedef unsigned int u32;
+
 typedef struct { char p[0x118]; s32 x118; s32 p1; s32 x120; char p2[0x50]; s32 x174; char p3[0x44]; void *x1BC; char p4[12]; void *x1CC; char p5[12]; void *x1DC; } C;
 #define MPEG_CTX C
 #include "mpeg_2001.h"

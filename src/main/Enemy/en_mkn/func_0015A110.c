@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enMKNCtrlAround (src/Enemy/en_mkn.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef float f32;
+
 s32 enCheckDamage(void *);
 f32 * func_00145A10(void *);
 f32 enGetPlayerDirection(void *);

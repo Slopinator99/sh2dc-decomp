@@ -1,5 +1,5 @@
 /* Data of src/Effect2/hh_class_water_pool_00.c. */
-typedef float f32;
+#include "types.h"
 
 typedef struct { float v[4]; } __attribute__((aligned(16))) Vec4;
 Vec4 D_003A62F0[4] = {

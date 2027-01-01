@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 #pragma fast_fptosi on
+#include "types.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 s32 func_001451B0(EnLOCAL_DATA *); void func_00145510(EnLOCAL_DATA *, f32, f32, f32, f32); s32 func_0015E0F0(EnLOCAL_DATA *); void func_0015E120(EnLOCAL_DATA *, s32); void func_00146BD0(EnLOCAL_DATA *, s32); void *func_00145A10(EnLOCAL_DATA *); void func_001486C0(EnLOCAL_DATA *, void *, void *); f32 func_00146200(void *, f32, void *);
 f32 func_0015E4F0(EnLOCAL_DATA *); f32 func_0015E6F0(void); void func_00147170(f32 *, f32); void func_0015E480(EnLOCAL_DATA *);

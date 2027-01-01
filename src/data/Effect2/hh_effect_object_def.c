@@ -1,6 +1,6 @@
 /* Data of src/Effect2/hh_effect_object_def.c. */
+#include "types.h"
 #include "version.h"
-typedef short s16; typedef int s32;
 
 void HH_Class_Blood_02();
 void HH_Class_Blood_03();

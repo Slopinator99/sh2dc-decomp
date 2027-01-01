@@ -1,6 +1,7 @@
 /* Variables of the overlay GZ/LAK.BIN without a start value, sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef int s32; typedef unsigned char u8;
+
 s32 D_01F27500;
 s32 D_01F27508;
 u8 D_01F27510;

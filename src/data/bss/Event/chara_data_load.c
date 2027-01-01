@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Event/chara_data_load.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32; typedef signed char s8;
+#include "types.h"
+
 s8 *D_011F26C0;
 s8 *D_011F26C8;
 

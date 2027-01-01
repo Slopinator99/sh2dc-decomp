@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* shGetHumanAttackSprayPos (src/Chacter/sh_character_battle.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 f32 shAtan2(f32, f32);
 f32 shSinF(f32);
 f32 shCosF(f32);

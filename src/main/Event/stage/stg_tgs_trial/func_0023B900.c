@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* EvRoomInit (src/Event/stage/stg_tgs_trial.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef int s32; typedef float f32;
+
 f32 shRandF(void);
 void SeCallPos(s32, f32 *, s32, f32);
 int Se3dPlayCheck(int);

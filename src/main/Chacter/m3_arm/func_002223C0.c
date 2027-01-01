@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* shGetEnemyARMAttackPos (src/Chacter/m3_arm.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 func_002BDB88(void *, void *, void *);
 
 extern s32 D_00376D70;

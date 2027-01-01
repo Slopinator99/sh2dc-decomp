@@ -1,5 +1,5 @@
 /* Data of src/Chacter_Draw/light_n.c. */
-typedef float f32;
+#include "types.h"
 
 f32 D_002D2590[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 f32 D_002D25A0[4] = { 0.0f, 1.0f, 0.0f, 0.0f };

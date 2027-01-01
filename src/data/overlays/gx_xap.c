@@ -1,6 +1,6 @@
 /* Data of the overlay GX/XAP.BIN. */
+#include "types.h"
 #include "stage_data.h"
-typedef float f32;
 
 void func_01F25500();
 void func_01F25530();

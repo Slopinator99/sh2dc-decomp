@@ -1,5 +1,5 @@
 /* Data whose meaning is not known yet, near the data of src/Effect2/hh_class_blood_03.c. The types follow from the values only. */
-typedef unsigned char u8;
+#include "types.h"
 
 extern u8 D_0039A5A0[];
 extern u8 D_0039A5E0[];

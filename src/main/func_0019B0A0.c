@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 /* one track of the music: 0 off, 1 fading in, 2 on, 3 fading out */
 typedef struct {
     u8 state;

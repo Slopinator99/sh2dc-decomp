@@ -1,10 +1,10 @@
 /* Data of the overlay GY/HPS.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "demo.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16;
 
 extern FileEntry F_data_chr_item_b_d05_kg1;
 extern FileEntry F_data_chr_item_b_d05_mdl;

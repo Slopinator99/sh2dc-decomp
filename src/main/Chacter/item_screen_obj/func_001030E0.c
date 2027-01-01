@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* ItemScreenItemFunction (src/Chacter/item_screen_obj.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef int s32;
+
 s32 shCharacterItemScreenItemInit(void *);
 void shCharacterItemScreenObjectSet(void *, void *);
 typedef struct { s32 x0; s8 p4[0x1C]; } Item;

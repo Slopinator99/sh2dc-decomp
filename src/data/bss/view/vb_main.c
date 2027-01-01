@@ -1,6 +1,7 @@
 /* Variables without a start value of src/view/vb_main.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef int s32;
+
 float D_010F6C14;
 float D_010F6C18;
 float D_010F6C1C;

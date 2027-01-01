@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enMoveExec (src/Enemy/en_common.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct {
     s8 p0[0x20];

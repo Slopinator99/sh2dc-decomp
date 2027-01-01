@@ -1,5 +1,5 @@
 /* Data of src/Effect/ef_common.c. */
-typedef float f32; typedef int s32;
+#include "types.h"
 
 void DrawBloodDrop();
 void DrawBloodPool();

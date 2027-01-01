@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Effect/ef_flame.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32;
+#include "types.h"
+
 unsigned short D_011DD080;
 unsigned short D_011DD088;
 unsigned short D_011DD090;

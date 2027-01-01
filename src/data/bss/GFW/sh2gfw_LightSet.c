@@ -1,6 +1,6 @@
 /* Variables without a start value of src/GFW/sh2gfw_LightSet.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef short s16; typedef int s32;
 
 typedef struct { f32 x0[4]; f32 p10[8]; f32 x30, x34, x38, x3C; } Lv;
 #ifndef VERSION_2001

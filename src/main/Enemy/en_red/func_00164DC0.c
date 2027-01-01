@@ -1,13 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
 /* enREDAnimeExec (src/Enemy/en_red.c, beta debug symbols, align) */
-typedef signed char s8;
-typedef short s16;
-typedef int s32;
-typedef float f32;
-
 
 extern char D_002D3C40[];
 

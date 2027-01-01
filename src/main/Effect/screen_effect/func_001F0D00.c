@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C6480 */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 extern u32 D_011C1520; extern s32 D_011C1524, D_011C1528; extern f32 D_011C152C;
 /* The Director's Cut has one more argument; no code here uses it but it stays live until the fades are started, so it is

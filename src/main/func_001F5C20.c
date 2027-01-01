@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* One file: func_001F5C20 is static, and func_001F5C70 keeps its arguments in registers across the calls to it. */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 static void func_001F5C20(u32 *a, volatile u32 *b, s32 c) {
     u32 aa;
     u32 m;

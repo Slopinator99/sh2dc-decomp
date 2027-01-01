@@ -1,4 +1,4 @@
 /* Data of src/DBG/dbflow.c. */
-typedef long long s64;
+#include "types.h"
 
 s64 D_00373F98 = 119;

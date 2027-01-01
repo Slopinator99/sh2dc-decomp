@@ -1,56 +1,44 @@
 /* systemHotInit (src/sh2_init.c, beta debug symbols, fill) */
+#include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
 #include "each.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64; typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-#define M2C_BITWISE(t, e) ((t)(e))
-#define M2C_ERROR(d) (0)
-#define M2C_SYNC() (0)
-#define M2C_BREAK() (0)
-#define M2C_TRAP_IF(c) (0)
-#define M2C_MEMCPY_ALIGNED memcpy
-#define M2C_MEMCPY_UNALIGNED memcpy
-#define M2C_STRUCT_COPY memcpy
-#define NULL ((void *)0)
-M2C_UNK func_00112600();
-M2C_UNK func_00112630();
-M2C_UNK func_0011F2C0();
-M2C_UNK func_00127080();
-M2C_UNK func_00127D00();
-M2C_UNK func_00143ED0();
-M2C_UNK func_00182120();
-M2C_UNK func_0018ADF0();
-M2C_UNK func_001988E0();
-M2C_UNK func_00198950();
-M2C_UNK func_00199650();
-M2C_UNK func_00199CC0();
+
+s32 func_00112600();
+s32 func_00112630();
+s32 func_0011F2C0();
+s32 func_00127080();
+s32 func_00127D00();
+s32 func_00143ED0();
+s32 func_00182120();
+s32 func_0018ADF0();
+s32 func_001988E0();
+s32 func_00198950();
+s32 func_00199650();
+s32 func_00199CC0();
 s32 func_0019B080();
-M2C_UNK func_001A6980();
-M2C_UNK func_001A6CE0();
-M2C_UNK func_001A6DC0();
-M2C_UNK func_001A6F20();
-M2C_UNK func_001B0210();
-M2C_UNK func_001BE010();
+s32 func_001A6980();
+s32 func_001A6CE0();
+s32 func_001A6DC0();
+s32 func_001A6F20();
+s32 func_001B0210();
+s32 func_001BE010();
 s32 func_001C6B10();
-M2C_UNK func_001D14E0();
+s32 func_001D14E0();
 s32 func_001DAA30();
-M2C_UNK func_001EC060();
-M2C_UNK func_001F0C40();
-M2C_UNK func_001F1EA0();
-M2C_UNK func_00206DC0();
-M2C_UNK func_00206DF0();
-M2C_UNK func_00208790();
-M2C_UNK func_0021EBE0();
-M2C_UNK func_00221920();
-M2C_UNK func_002246B0();
-M2C_UNK func_002381B0();
-M2C_UNK func_00242730();
-M2C_UNK func_00287220();
-M2C_UNK func_002890C0();
+s32 func_001EC060();
+s32 func_001F0C40();
+s32 func_001F1EA0();
+s32 func_00206DC0();
+s32 func_00206DF0();
+s32 func_00208790();
+s32 func_0021EBE0();
+s32 func_00221920();
+s32 func_002246B0();
+s32 func_002381B0();
+s32 func_00242730();
+s32 func_00287220();
+s32 func_002890C0();
 extern union { u8 b; s32 w; } D_01101B84;
 extern s32 D_01101B88;
 extern s32 D_01101B8C;

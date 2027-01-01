@@ -1,5 +1,5 @@
 /* Data of src/Effect2/hh_class_blood_01.c. */
-typedef float f32;
+#include "types.h"
 
 f32 D_00399C10 = 2.0f;
 f32 D_00399C18 = 1.0f;

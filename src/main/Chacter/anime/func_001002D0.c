@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3BD800 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef float f32;
+#include "types.h"
+
 typedef struct { f32 v[4]; } V4 __attribute__((aligned(16))); typedef struct { f32 m[4][4]; } M4 __attribute__((aligned(16)));
 typedef struct Sk { struct Sk *next; s32 type; s32 p8[2]; M4 m10; f32 pos[4]; M4 m60; f32 pos2[4]; V4 xB0; s8 pC0[0x20]; s8 xE0, xE1, xE2, xE3; s32 xE4; s8 pE8[8]; } Sk;
 f32 func_001000D0(u16 *); void func_002BE148(M4 *, M4 *, V4 *); void func_002BDC88(M4 *, M4 *); extern M4 D_002D0990;

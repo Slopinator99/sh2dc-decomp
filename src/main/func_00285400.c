@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* func_00285680 with its static helpers (it keeps a1 and a3 live across the calls). */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef struct { s32 a; s8 pad[12]; } E;
 extern E D_0123509C[]; extern s8 D_012246C0[]; extern s32 D_01234730[];
 #pragma opt_common_subs on

@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p --asm-mark */
 /* enONIInitData (src/Enemy/en_oni.c, beta debug symbols) */
+#include "types.h"
 #include "asm_mark.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef float f32;
+
 typedef struct { s16 v[5]; } T5S;
 typedef struct { f32 v[5]; } T5F;
 extern T5F D_003745E0;

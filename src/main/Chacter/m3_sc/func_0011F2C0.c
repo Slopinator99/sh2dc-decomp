@@ -1,7 +1,6 @@
 /* CFLAGS: -O1,p */
+#include "types.h"
 #include "common.h"
-typedef int s32;
-typedef unsigned char u8;
 
 typedef struct Chr340 {
     s32 id;

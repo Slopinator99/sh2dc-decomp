@@ -37,7 +37,7 @@ int func_0025D8D0(int file);                /* FcGetFileSize */
 extern LoadBgWork D_0120D9C0;
 
 int func_00262790(int room, int *ids) {
-            int k;
+    int k;
     LoadBgWork *w = &D_0120D9C0;
     BgSlot *slot;
     unsigned int file;

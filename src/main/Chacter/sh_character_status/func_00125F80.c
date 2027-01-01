@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 static inline f32 dist3(register f32 *b, register f32 *a) {
     register f32 r;
@@ -35,7 +35,6 @@ s32 func_00125F80(SubCharacter *scp) {
     s32 j;
     SubCharacter *tgt;
     f32 look[4];
-
 
     feel[0] = scp->pos.x + scp->battle.look.center * func_00175440(scp->rot.y);
     feel[1] = scp->eye_y;

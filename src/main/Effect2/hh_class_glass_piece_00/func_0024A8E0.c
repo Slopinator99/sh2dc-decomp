@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* SpecularRGBA_Calculator (src/Effect2/hh_class_glass_piece_00.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 f32 func_0024A790(f32 *n);
 /* rgba = base + spec * ratio, only the alpha of spec is scaled */
 static inline void addSpecular(s32 *out_, f32 *base_, f32 *spec_, f32 ratio_) {

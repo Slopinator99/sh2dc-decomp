@@ -1,8 +1,8 @@
 /* Data of src/Chacter/m3_laura.c. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
 #include "anime_info.h"
-typedef int s32;
 
 typedef struct { int a, b, c; } E;
 E D_003BF6F0[1] = { { 0, 0, 0 } };

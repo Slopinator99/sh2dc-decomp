@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 typedef f32 Mat[4][4]; void func_002BDE38(f32 *, f32 *); void func_0025B240(Mat); void func_0025B1B0(Mat); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDE08(Mat, Mat, f32 *); void func_002BDBB8(Mat, Mat, Mat); void func_0025B150(Mat); void func_0025D480(void); void func_0025D640(void); void func_002BDE80(s32 *, f32 *); void func_0025AFE0(s32 *, f32 *, Mat, Mat, f32 *, s32); void func_0025D4E0(void); typedef struct { u128 *cur; } Pk; void func_002BCCD0(Pk *); Pk *func_0025D1E0(void);
 typedef struct { s8 p[0x14]; s32 uv; s8 p18[0x18]; f32 al, sc; } O; typedef struct { s8 p[0x10]; f32 pos[4]; s8 p20[0x1C]; s32 no; } El; typedef struct { f32 (*vt)[4]; s32 p[3]; } VT; extern VT D_003A9EB0[]; extern u128 *D_003A9EC0[]; extern f32 *D_003A9F70; extern f32 D_003A9C18, D_003A9C20, D_003A9C28; f32 func_0025B330(void); f32 func_0025B380(void); f32 func_0025B3D0(f32, f32, f32);

@@ -1,6 +1,6 @@
 /* Data of src/Fog/fog.c. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef unsigned char u8;
 
 extern u8 D_0058B580[];
 extern u8 D_005A4590[];

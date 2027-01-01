@@ -1,9 +1,9 @@
 /* Data of the overlay GX/XTW.BIN. */
+#include "types.h"
 #include "demo.h"
 #include "hit_plane.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef unsigned short u16; typedef unsigned char u8;
 
 extern FileEntry F_data_chr2_item_i_revo_mdl;
 extern FileEntry F_data_chr_mar_hhh_mar_kg1;

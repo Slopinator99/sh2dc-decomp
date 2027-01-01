@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; extern f32 D_002D6E10; extern f32 D_002D6E14; extern f32 D_002D6E18; extern f32 D_002D6E1C; extern u64 *D_0064D810; extern f32 D_010F6D50[]; extern f32 D_010F6C30; s32 func_0025AEA0(s32 *, f32 *, f32 *, f32 *, f32 *); f32 func_0025B4E0(f32 *, f32 *, f32 *, f32, f32); static inline s32 clamp(s32 v) { s32 lo = 0; s32 hi = 0xFF; asm {
+extern f32 D_002D6E10; extern f32 D_002D6E14; extern f32 D_002D6E18; extern f32 D_002D6E1C; extern u64 *D_0064D810; extern f32 D_010F6D50[]; extern f32 D_010F6C30; s32 func_0025AEA0(s32 *, f32 *, f32 *, f32 *, f32 *); f32 func_0025B4E0(f32 *, f32 *, f32 *, f32, f32); static inline s32 clamp(s32 v) { s32 lo = 0; s32 hi = 0xFF; asm {
 slt t6, v, lo
 slt t7, hi, v
 movn v, lo, t6

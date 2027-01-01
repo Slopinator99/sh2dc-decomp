@@ -1,7 +1,7 @@
 /* Data of src/Chacter/m3_maria_sub.c. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
-typedef float f32; typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned short u16;
 
 void func_0020B420();
 void func_0020B490();

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* EFCTSetDischargeCartridgeEddie (src/Effect/ef_cartridge.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 #define NULL ((void *)0)
 f32 shRandF(void);
 f32 vwVectorToAngle(f32 *, f32 *);

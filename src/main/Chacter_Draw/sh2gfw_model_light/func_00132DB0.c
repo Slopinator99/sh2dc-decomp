@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
 /* DATA: 0x2D2A80 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 extern SubCharacter *D_0064FD94; extern u16 D_002D6DD0; extern s32 D_004C1058; extern u32 D_01137C60; s32 func_00183E20(void); void func_0017B990(f32 *, f32 *, f32 *, f32 *, s32); void func_00128690(s32, f32 *, f32 *, f32 *, f32 *); void func_00128660(s32, void *); void func_00129820(void); void func_00183AD0(void); void func_001282B0(s32); void func_00128330(s32, f32 *, f32 *); s32 func_0017BB80(void); f32 func_00283EB0(void); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDDA8(f32 *, f32 *, f32 *); f32 *func_0017BBB0(void); f32 *func_0017BBE0(void); void func_002BDE38(f32 *, f32 *); s32 func_002841A0(void); s32 func_002411C0(void);
 void func_00132DB0(void) {

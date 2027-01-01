@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p --asm-mark */
 /* clCheckColumn2WallHit (src/Collision/cl_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { s8 p0[0x10]; f32 x10[4]; f32 x20[4]; f32 x30[4]; } Wall;
 typedef struct { s8 p0[0x10]; f32 x10[4]; f32 x20[4]; } Column;
 typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; Wall *x30; } __attribute__((aligned(16))) Hit;

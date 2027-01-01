@@ -1,5 +1,5 @@
 /* Data of src/Enemy/en_red.c. */
-typedef float f32;
+#include "types.h"
 
 void enDummyCtrl();
 void enREDCtrlAttack();

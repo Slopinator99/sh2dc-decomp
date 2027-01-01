@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 static inline void cpv(register void *s, register void *d) {
     asm {
@@ -21,8 +21,6 @@ void func_00174FA0(void) {
     V4 v1;
     f32 m0[4][4];
     void *p;
-
-
 
     p = func_001125E0();
     cpv(p, pos);

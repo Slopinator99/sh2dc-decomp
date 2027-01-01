@@ -1,11 +1,9 @@
 /* CC: ee-gcc -O2 -G0 --cc01 */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-/* */
-/* */
 
+/* */
+/* */
 
 typedef struct { s32 x0; s32 pad[3]; s32 x10; } Pic; typedef struct { s32 x0, x4, x8, xC, x10; s32 pad[0x4B]; } Ent;
 typedef struct { u8 p0[0x11C]; s32 x11C; u8 p1[0xC]; s32 x12C; u8 p2[0x44]; s32 x174; u8 p3[0x48]; Pic *x1C0; u8 p4[0xC]; Pic *x1D0; u8 p5[0xC]; Pic *x1E0; u8 p6[0x4D4]; Ent e[1]; u8 p7[0x18]; s32 x810; } Mp;

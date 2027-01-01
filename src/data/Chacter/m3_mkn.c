@@ -1,8 +1,8 @@
 /* Data of src/Chacter/m3_mkn.c. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
 #include "anime_info.h"
-typedef int s32;
 
 AnimeInfo D_003BF910[35] = {
     { 0, 0, 0, 0, 0, 0 },

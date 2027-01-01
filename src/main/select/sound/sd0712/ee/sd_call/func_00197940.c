@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
 /* SdSifInit (select/sound/sd0712/ee/sd_call.c, beta debug symbols, exact) */
-typedef int s32;
+#include "types.h"
 
 typedef struct {
     char x0[0x24];

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x003C52C0 */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI)));
+typedef int u128 __attribute__((mode(TI)));
 typedef struct { u8 b0, b1, b2, p3[9]; s32 xC, x10; } El; typedef struct { s32 w[16]; } Hs;
 extern volatile u8 D_01180A71; extern u8 D_01180A70, D_01180A72, D_01180A84, D_01180A85, D_01180CC0, D_01180D0C, D_01180D0D; extern s16 D_01180A74, D_01180A76, D_01180A78, D_01180A80, D_01180A82, D_01180C90, D_01180C92, D_01180CB4, D_01180CF0, D_01180CEE, D_01180CEC; extern volatile s16 D_01180C94; extern s32 D_01180A7C, D_01180C98, D_01180CB8, D_01180CBC; extern f32 D_01180C9C, D_01180CA0, D_01180CA4, D_01180CA8, D_01180CC4[], D_01180D08; extern El D_011803B0[]; extern Hs D_01180A90[]; extern u32 D_01137C60[]; extern u8 D_01137C98, D_01137C89; extern u16 D_01137C96;
 void func_001DF6A0(u8); void func_001E0A60(void); s32 func_00218CF0(void); void func_0026FBD0(void);

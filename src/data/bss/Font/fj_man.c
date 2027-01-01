@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Font/fj_man.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32; typedef signed char s8; typedef unsigned short u16;
+#include "types.h"
+
 s8 D_01148FF0[48];
 s32 D_01180280[16];
 

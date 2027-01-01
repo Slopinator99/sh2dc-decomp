@@ -1,6 +1,5 @@
 /* Data of the overlay GZ/RYF.BIN whose meaning is not known yet. The types follow from the values only. */
 #include "version.h"
-typedef unsigned char u8;
 
 typedef struct { short x00[56]; int x70; } Mix_01F296F4;
 Mix_01F296F4 D_01F296F4 = {

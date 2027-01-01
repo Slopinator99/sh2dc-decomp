@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Event/memo.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32;
+#include "types.h"
+
 unsigned int D_011377D4;
 unsigned int D_011377F8;
 f32 D_011F1EA0;

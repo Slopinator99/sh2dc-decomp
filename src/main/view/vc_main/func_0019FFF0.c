@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* vcMixSelfViewEffectToWatchTgtPos (src/view/vc_main.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct {
     s8 p0[0x70];
     f32 x70[4];

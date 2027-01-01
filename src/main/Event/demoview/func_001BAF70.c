@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 /* DramaDemoInit (src/Event/demoview.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { s8 name[0x20]; s16 x20; s16 x22; s32 x24; } DemoChr;
 typedef struct { s32 x0; s8 *x4; void *x8; } Demo;
 extern SubCharacter *D_003FF780;

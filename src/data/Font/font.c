@@ -1,5 +1,5 @@
 /* Data of src/Font/font.c. */
-typedef unsigned short u16; typedef unsigned long long u64;
+#include "types.h"
 
 typedef struct { u16 w, h; } Fs;
 Fs D_002E45A0[1] = { { 20, 30 } };

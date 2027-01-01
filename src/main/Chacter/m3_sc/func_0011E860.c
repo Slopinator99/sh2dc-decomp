@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* UpdateMatrix (src/Chacter/m3_sc.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 shRotMatrixX(void *, void *, f32);
 f32 shRotMatrixY(void *, void *, f32);
 void shRotMatrixZ(void *, void *, f32);

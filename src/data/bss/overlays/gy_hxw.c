@@ -1,6 +1,7 @@
 /* Variables of the overlay GY/HXW.BIN without a start value, sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef int s32;
+
 s32 D_01F27980;
 
 typedef union { float f; int i; } FI;

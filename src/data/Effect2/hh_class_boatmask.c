@@ -1,5 +1,5 @@
 /* Data of src/Effect2/hh_class_boatmask.c. */
-typedef float f32; typedef unsigned int u32;
+#include "types.h"
 
 f32 D_003AA430[4][4] = {
     { 275.0f, -392.0f, -2005.0f, 1.0f }, { 245.0f, -392.0f, 1990.0f, 1.0f }, { 275.0f, 392.0f, -2005.0f, 1.0f },

@@ -1,8 +1,8 @@
 /* Data of src/Chacter/m3_mary.c. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "file_entry.h"
-typedef int s32;
 
 extern FileEntry F_data_bg_ru_ru10_map;
 extern FileEntry F_data_bg_ru_ru11_map;

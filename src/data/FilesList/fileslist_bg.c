@@ -1,5 +1,5 @@
 /* Data of src/FilesList/fileslist_bg.c. */
-typedef int s32; typedef unsigned char u8;
+#include "types.h"
 
 extern u8 D_0036B830[];
 extern u8 D_0036B840[];

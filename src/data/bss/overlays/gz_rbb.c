@@ -1,5 +1,5 @@
 /* Variables of the overlay GZ/RBB.BIN without a start value, sorted by address. */
-typedef float f32; typedef int s32;
+#include "types.h"
 
 typedef union { float f; int i; } FI;
 FI D_01F26B80;

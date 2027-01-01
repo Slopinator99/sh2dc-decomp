@@ -1,5 +1,6 @@
 /* Variables of the overlay GX/THV.BIN without a start value, sorted by address. */
-typedef float f32; typedef int s32;
+#include "types.h"
+
 s32 D_01F26600;
 s32 D_01F26608;
 s32 D_01F26610;

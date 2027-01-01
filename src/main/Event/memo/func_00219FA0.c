@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_picture.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef unsigned long long u64; typedef float f32;
+
 f32 shSinF(f32);
 f32 shCosF(f32);
 void shQzero(void *, s32);

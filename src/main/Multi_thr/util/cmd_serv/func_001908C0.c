@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 sema, sema2; s32 p8[2]; s32 qsize; u128 *queue; s32 p18; s32 qlen; s32 p20; s32 qnext; s32 p28; s32 id; s32 p30[2]; s32 kick; } Serv;
 s32 func_002A9060(s32); s32 func_001E9DF0(s32);

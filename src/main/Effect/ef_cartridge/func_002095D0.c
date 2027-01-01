@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 /* efCartridgeDrawCart (src/Effect/ef_cartridge.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef int s32; typedef float f32;
-typedef long long s64; typedef unsigned long long u64;
+
 typedef struct {
     f32 pos[4];
     s8 p10[0x10];

@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST (src/view/vc_main.c, beta debug symbols, align) */
-typedef float f32;
+#include "types.h"
+
 typedef struct { f32 min_x; f32 max_x; f32 min_z; f32 max_z; } LimArea;
 f32 func_001AF440(void);
 

@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 st; void *entry, *stack; s32 size; void *gp; s32 pri, cur; s32 attr, opt; } Th; typedef struct { s32 f0, f4, f8; s8 pC[0x34]; s8 x40[0x3000]; u32 f3040; s8 p3044[0x3C]; s8 x3080[0xC000]; s32 fF080, fF084, fF088; s8 pF08C[0x34]; s8 stF0C0[0x800]; s8 stF8C0[0x4000]; } G; extern G *D_01222F00; typedef struct { s32 a, b; s8 p[0x38]; } Sb; extern Sb D_01224500[]; extern s8 D_01223400[], D_012234C0[], D_01223380[], D_01223360[], D_004074F0[]; extern s32 D_003A7E80; void func_00281AD0(void); void func_00281C20(void); void func_00281970(void); void func_002835F0(void); void func_00281E90(s32); void func_002B9B08(void); void func_00283280(s8 *, s32, s32, s32, s8 *, s32, s8 *, s32); void func_0027DC70(s8 *, s8 *, s32, s32); void func_002833D0(s8 *, s32, s32, s32, s32); void func_00283B00(s8 *, u32, s32, Sb *, s32, s32, s32); s32 func_002A8E20(Th *); void func_002A8E40(s32, void *); void func_00281460(void); s32 func_00282040(s32 *);
 s32 func_002814E0(s32 *id) {

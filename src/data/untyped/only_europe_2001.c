@@ -3,7 +3,6 @@
 #include "version.h"
 #include "file_entry.h"
 #if defined(VERSION_2001) && defined(VERSION_PAL)
-typedef unsigned char u8;
 
 extern FileEntry F_data_sound_snd_data_null_sdb;
 void func_003B1078();

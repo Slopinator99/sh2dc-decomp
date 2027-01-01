@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef int s32;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 u128 *func_0025B7B0(void);
 u128 **func_0025D1E0(void);

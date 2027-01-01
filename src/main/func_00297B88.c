@@ -1,12 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
+#include "types.h"
 #define V_A16
 #define V_NONEXT
 #define V_LSUB2
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+
 typedef unsigned int size_t;
-#define NULL 0
 
 /* newlib mallocr.c (as configured for this executable: 32-bit size_t, 64-bit long) */
 #define RARG struct _reent *reent_ptr,
@@ -346,7 +344,6 @@ void *func_00297B88(RARG size_t bytes)
         break;
     }
   }
-
 
   /* Try to use top chunk */
 

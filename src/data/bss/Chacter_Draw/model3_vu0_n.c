@@ -1,5 +1,5 @@
 /* Variables without a start value of src/Chacter_Draw/model3_vu0_n.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef int s32; typedef signed char s8; typedef unsigned char u8;
+#include "types.h"
 
 typedef struct { s8 p0[0x18]; s32 x18, x1C; } Ph;
 Ph *D_00451860;

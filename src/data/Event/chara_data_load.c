@@ -1,7 +1,7 @@
 /* Data of src/Event/chara_data_load.c. */
+#include "types.h"
 #include "version.h"
 #include "file_entry.h"
-typedef int s32; typedef unsigned char u8;
 
 extern FileEntry F_data_chr2_item_b_d1x_mdl;
 extern FileEntry F_data_chr2_item_b_d2x_mdl;

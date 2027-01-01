@@ -1,5 +1,5 @@
 /* Data of src/Event/chara_admin.c. */
-typedef short s16;
+#include "types.h"
 
 char D_00369230[2] = { 0, 0 };
 

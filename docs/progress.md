@@ -3731,3 +3731,22 @@ the tracker. Zero bytes that only align the next proven object are counted with 
   the shared type changes the code the compiler makes.
 - How it is checked: every object file is compared before and after in all versions (code, data, relocations); a file that
   differs keeps its old text. The debug section does differ, because it names the types.
+
+## Readable source: the monsters' work data (2027-01-01)
+
+- `include/enemy_work.h` has `EnLOCAL_DATA` (0x110 bytes per monster, `D_00588F10[32]`) with the parts each kind of monster
+  adds (`u.scu`, `u.mkn`, ...), names from the beta.
+- The retail struct differs from the beta: `scp` is at 0x20, not 0x1C; `lie`, `d_count`, `last_atk`, `anim`, `anim_loop` are one
+  byte earlier, so `weight` is gone or moved; there is a new number at 0xAC or 0xB0; the part per monster starts at 0xC0,
+  and `tyu` has 16 more bytes in front of `tcomm`. The order and types of all accesses fit this reading. Which
+  of 0x1C and 0x14 is the new one, and what 0x0B is (used as `< 10`), is not proven.
+- About 24 enemy files still have their own copy: other types on the same place, or code shared by several kinds of monster.
+
+## Readable source: boilerplate out (2027-01-01)
+
+- `include/types.h` has the basic types; 3,568 files no longer define them on their own. Library files (ee-gcc) get `long`
+  for the 64-bit types there, as before.
+- The helper macros of the first conversion (`M2C_ERROR`, `M2C_BITWISE`, ...) are gone where nothing used them. Of the 1,767 files that
+  mentioned `M2C_FIELD`, only about 300 really use it.
+- `M2C_UNK` was only another name for `s32` and is written that way now. A function declared as `s32 f();` without
+  parameters in a caller can therefore still be one whose real type is not written there.

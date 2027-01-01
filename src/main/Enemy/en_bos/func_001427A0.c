@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enBOSCtrlDistance (src/Enemy/en_bos.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 s32 enBOSCheckPlayerLastBullet(void *);
 s32 enBOSCanAttackPlayer(void *);
 s32 enBOSCheckDamage(void *);

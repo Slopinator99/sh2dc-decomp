@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 /* enEDBCtrlSearch (src/Enemy/en_edb.c, beta debug symbols, gap) */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef int s32; typedef float f32;
+
 s32 enGetMode(void);
 s32 enCheckDamage(void *);
 f32 enGetPlayerDirection(void *);

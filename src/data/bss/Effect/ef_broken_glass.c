@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Effect/ef_broken_glass.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef short s16; typedef int s32; typedef signed char s8;
+#include "types.h"
+
 s32 D_004CA130;
 char D_004CA140[16];
 char D_004CA150[16];

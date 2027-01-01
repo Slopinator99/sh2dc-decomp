@@ -1,6 +1,6 @@
 /* Data of the overlay GX/XXX.BIN. */
+#include "types.h"
 #include "stage_data.h"
-typedef unsigned char u8;
 
 extern u8 D_01E08880[];
 

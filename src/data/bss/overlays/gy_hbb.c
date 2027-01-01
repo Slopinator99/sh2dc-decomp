@@ -1,5 +1,6 @@
 /* Variables of the overlay GY/HBB.BIN without a start value, sorted by address. */
-typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
+#include "types.h"
+
 s32 D_01F27F00;
 
 typedef union { float f; int i; } FI;

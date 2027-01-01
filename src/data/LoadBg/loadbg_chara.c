@@ -1,5 +1,5 @@
 /* Data of src/LoadBg/loadbg_chara.c. */
-typedef int s32; typedef signed char s8;
+#include "types.h"
 
 char D_003A7F90[24] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 char D_003A7FA8[] = "";

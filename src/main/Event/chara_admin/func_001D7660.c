@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 /* ConnectCharaWorkWeapon (src/Event/chara_admin.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { s16 a; s16 b; } WeaponId;
 extern WeaponId D_00369230[];
 extern u8 D_01137C89;

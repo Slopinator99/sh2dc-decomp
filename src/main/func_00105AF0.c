@@ -3,7 +3,7 @@
    they sit between shCharacterSetHumanRDJMSLow and shCharacterSetHumanDMARLow). One file because func_00105AF0 is
    static: func_00105C10 keeps the character pointer in a0 across the call, which mwcc only does for a static callee
    defined earlier in the same file. func_00105B10 in between stays in asm. */
-typedef signed char s8; typedef short s16; typedef int s32;
+#include "types.h"
 
 s16 func_0011ED50();     /* shCharacterGetModelID */
 s32 func_0011ECC0();     /* shCharacterGetAnimeAdrForDrama */

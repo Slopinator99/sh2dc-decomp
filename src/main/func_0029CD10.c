@@ -1,7 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 
 /* newlib ctype.h: _ctype_ table, indexed at +1 */
 extern const char D_003C9FD9[]; /* _ctype_ + 1 */

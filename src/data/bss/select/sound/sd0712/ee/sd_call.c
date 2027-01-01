@@ -1,6 +1,7 @@
 /* Variables without a start value of src/select/sound/sd0712/ee/sd_call.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef int s32; typedef signed char s8;
+
 int D_0104CD90;
 s32 D_0104CD98;
 char D_0104CDA0[16416];

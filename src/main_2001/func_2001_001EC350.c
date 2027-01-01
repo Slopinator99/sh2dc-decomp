@@ -1,6 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
 /* 2001 releases only. newlib signalr.c _kill_r. */
-typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
+#include "types.h"
 
 s32 func_002A97F8(s32, s32); /* _kill */
 extern s32 D_01F25434; /* errno */

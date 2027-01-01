@@ -1,10 +1,10 @@
 /* Data that lies or looks different in every release; only the releases of 2001 have it. The number in a name is the address in Europe 2001, the types follow
    from the values only. config/<version>/own_data.txt has the addresses. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
 #include "file_entry.h"
 #if defined(VERSION_2001)
-typedef unsigned char u8;
 
 extern FileEntry F_data_bg_ma_ma81_map;
 extern FileEntry F_data_bg_ma_ma85_map;

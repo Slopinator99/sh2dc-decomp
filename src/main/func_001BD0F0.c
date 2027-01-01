@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct { f32 x0[4]; f32 x10[4]; f32 x20[4]; f32 x30[4]; f32 x40; f32 x44; f32 x48; f32 x4C; s8 p50[0x10]; } Light;
 typedef struct { s32 x0; s8 p4[0x5C]; } LightHead;
 typedef struct { f32 x; f32 y; f32 z; s8 pC[0x14]; } CharaPos;

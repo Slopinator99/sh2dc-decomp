@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 /* four bytes and a float in one register */
 static inline __int128 packBytes(__int128 r_, __int128 g_, __int128 b_, __int128 a_, f32 q_) {
     register __int128 r = r_;

@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef int s32;
+#include "types.h"
+
 s32 func_00195290(s32 n) {
     switch (n) {
     case 12: return 0;

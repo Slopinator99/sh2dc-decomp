@@ -1,5 +1,5 @@
 /* Data of src/Enemy/en_insect.c. */
-typedef float f32;
+#include "types.h"
 
 void enINSCtrlApproach();
 void enINSCtrlAttack();

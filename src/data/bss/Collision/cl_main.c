@@ -1,6 +1,6 @@
 /* Variables without a start value of src/Collision/cl_main.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef int s32; typedef signed char s8; typedef unsigned short u16;
 
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
 typedef struct { s32 kind, que, type, pC; V4 pos; V4 vec; u16 h30, h32; s32 x34; s32 p38[2]; } Re;

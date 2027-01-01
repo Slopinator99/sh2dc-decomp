@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 extern u64 *D_0064D80C; extern volatile u32 D_0064D7F4; extern u32 D_0064D7F0, D_0064D7F8, D_0064D7E8, D_0064D834; extern s32 D_0064D7EC;
 void func_001772A0(s32); void func_001771D0(void); u64 *func_00176B80(void);
 u64 *func_00176A10(void) {

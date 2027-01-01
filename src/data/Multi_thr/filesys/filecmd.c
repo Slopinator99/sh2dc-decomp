@@ -1,5 +1,5 @@
 /* Data of src/Multi_thr/filesys/filecmd.c. */
-typedef int s32; typedef unsigned int u32;
+#include "types.h"
 
 void ___fsSubCmdCd1stFixFile();
 void ___fsSubCmdCdFixFile();

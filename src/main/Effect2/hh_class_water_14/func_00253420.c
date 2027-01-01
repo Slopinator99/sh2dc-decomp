@@ -3,9 +3,8 @@
  * map files this Object_Draw by guess, the helpers it calls sit right before it). Same source as hh_class_water_11:
  * Object_Draw only matches compiled after the functions before it (docs/progress.md, "Object_Draw siblings"). */
 /* DATA: 0x0039BD90 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 #define NULL ((void *)0)
 

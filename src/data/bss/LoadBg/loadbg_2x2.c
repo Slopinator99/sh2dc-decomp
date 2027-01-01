@@ -1,5 +1,5 @@
 /* Variables without a start value of src/LoadBg/loadbg_2x2.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32;
+#include "types.h"
 
 unsigned char D_012356E0[0x20]; /* list that func_00265B80 sets up */
 

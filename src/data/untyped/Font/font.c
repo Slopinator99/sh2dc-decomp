@@ -1,8 +1,8 @@
 /* Data whose meaning is not known yet, near the data of src/Font/font.c. The types follow from the values only. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
 
-typedef unsigned char u8;
 extern u8 D_002E4820[];
 extern u8 D_00326578[];
 

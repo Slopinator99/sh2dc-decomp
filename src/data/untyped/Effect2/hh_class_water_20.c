@@ -1,5 +1,5 @@
 /* Data whose meaning is not known yet, near the data of src/Effect2/hh_class_water_20.c. The types follow from the values only. */
-typedef unsigned char u8;
+#include "types.h"
 
 extern u8 D_0039C610[];
 extern u8 D_0039C650[];

@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* Object_Draw-style packet builder placed by address between HH_Class_Blood_03 and the blood_footmark_00 suffix */
-typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 
 typedef struct {

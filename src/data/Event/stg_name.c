@@ -1,6 +1,7 @@
 /* Data of src/Event/stg_name.c. */
+#include "types.h"
 #include "version.h"
-typedef unsigned char u8; typedef short s16;
+
 typedef struct {
     s16 xz; /* map square: x * 32 + z */
     s16 no; /* block number */

@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "mc_2001.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u8 p0[2]; u8 t; u8 p3[2]; u8 fl; u16 n; u32 lo, hi; s32 p10[MC_ENTRY_PAD / 4]; } En; typedef struct { En e[15]; s8 p[MC_LIST - 15 * MC_ENTRY]; } Bk;
 typedef struct { s8 p0[MC_AT(0x2B3A8)]; s16 cnt[170]; s16 top[5]; s8 u2B506, u2B507; s8 p1; s8 u2B509; s8 p2; s8 k; s8 p3[4]; f32 r; } M; typedef struct { s8 p[MC_START]; Bk b[2]; } M2;

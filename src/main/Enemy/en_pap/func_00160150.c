@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 s32 func_001453B0(EnLOCAL_DATA *); s32 func_00145DC0(void); s32 func_00145F90(EnLOCAL_DATA *); f32 func_00145010(EnLOCAL_DATA *); void func_0014A880(EnLOCAL_DATA *); void func_00145440(EnLOCAL_DATA *); void func_00146BD0(EnLOCAL_DATA *, s32); void func_00145F70(EnLOCAL_DATA *); f32 func_001757A0(void); s32 func_00149CD0(EnLOCAL_DATA *); s32 func_001499B0(EnLOCAL_DATA *); void func_00161570(EnLOCAL_DATA *, s32); void func_0014AB10(void); void func_00145FB0(EnLOCAL_DATA *); void func_00145540(EnLOCAL_DATA *, f32, f32, f32, f32); s32 func_00144AD0(void); s32 func_001451B0(EnLOCAL_DATA *); void func_00145FD0(EnLOCAL_DATA *); s32 func_00146C30(EnLOCAL_DATA *);
 #if defined(VERSION_2001) && (defined(VERSION_PAL) || defined(VERSION_JP))

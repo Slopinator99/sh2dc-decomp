@@ -1,7 +1,6 @@
 /* CC: ee-gcc -O2 -G0 --orig-nops -Wa,-mips4 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef u32 Q __attribute__((mode(TI)));
 typedef struct { s32 type; char *name; f64 a1, a2, r; s32 err; } Ex;
 extern const s32 D_003CB310; extern const f64 D_003CB3E0, D_003CB3B0, D_003CB388;

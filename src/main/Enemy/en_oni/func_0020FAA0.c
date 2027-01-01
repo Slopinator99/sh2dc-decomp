@@ -1,4 +1,5 @@
-typedef signed char s8;
+#include "types.h"
+
 typedef void (*FN)(s8 *);
 typedef struct { FN f[6]; } TB;
 extern TB D_00374630;

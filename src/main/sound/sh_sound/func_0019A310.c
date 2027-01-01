@@ -2,8 +2,7 @@
 /* Se3dManager (src/sound/sh_sound.c, beta debug symbols, align) */
 #pragma fast_fptosi on
 #pragma global_optimizer off
-typedef int s32;
-typedef float f32;
+#include "types.h"
 
 typedef struct {
     s32 w[4];

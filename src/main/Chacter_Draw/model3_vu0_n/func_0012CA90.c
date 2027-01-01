@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#include "types.h"
+
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u128 q; } Q; typedef struct { u128 a, b, c, d; } Nd; typedef struct { s8 p0[0x18]; s32 x18, x1C; s8 p20[0x18]; s32 x38, x3C; } Hd; typedef struct { s8 p[0x20]; u64 x20; u64 x28; u64 x30; u64 x38; u128 v[9]; } Pk; typedef struct { s8 p[0x80]; Pk *x80; } Ch; typedef struct { s8 p[0xE0A0]; u64 t[1]; } Tx;
 extern Pk *D_002D28F0; extern Tx *D_0046FE80; extern Hd *D_00451860; extern s32 D_00451890, D_00452560, D_00451888; Ch *func_002A69D8(s32); void *func_00130310(s32); s32 func_002A7278(Ch *, s32, s32); void func_00127730(void *, s32, void *, Pk *); void func_002A6E00(Ch *, void *, s32);

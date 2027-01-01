@@ -1,5 +1,5 @@
 /* Data of src/DBG/dbflag.c. */
-typedef signed char s8;
+#include "types.h"
 
 s8 *D_003695A0[32] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* fog_set_stay (src/Fog/fog.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 extern f32 D_005BA390[4];
 extern f32 D_005BA340[4];
 extern f32 D_005BA3C8;

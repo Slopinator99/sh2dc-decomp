@@ -1,5 +1,6 @@
 /* Variables without a start value of src/Enemy/en_fly.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef int s32; typedef signed char s8;
+#include "types.h"
+
 char D_01180D20[32];
 s32 D_01180D40[5];
 f32 D_01180D54;

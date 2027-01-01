@@ -1,14 +1,10 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
 /* enREDCtrlChase (src/Enemy/en_red.c, beta debug symbols, align) */
-typedef signed char s8;
-typedef short s16;
-typedef int s32;
-typedef float f32;
-
 
 s32 enCheckDamage();
 s32 enREDSetDamage(EnLOCAL_DATA *);

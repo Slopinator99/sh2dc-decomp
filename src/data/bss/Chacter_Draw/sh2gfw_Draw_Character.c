@@ -1,6 +1,7 @@
 /* Variables without a start value of src/Chacter_Draw/sh2gfw_Draw_Character.c (which file they belong to follows from who uses them). Sorted by address. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef short s16; typedef int s32; typedef signed char s8; typedef unsigned int u32;
+
 u32 D_004C0FC0[V2001(16, 17)];
 
 #ifndef VERSION_2001

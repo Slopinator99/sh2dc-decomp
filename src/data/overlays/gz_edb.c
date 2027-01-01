@@ -1,10 +1,10 @@
 /* Data of the overlay GZ/EDB.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "demo.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef unsigned char u8;
 
 extern FileEntry F_data_chr_edi_hhh_edi_kg1;
 extern FileEntry F_data_chr_edi_hhh_edi_mdl;

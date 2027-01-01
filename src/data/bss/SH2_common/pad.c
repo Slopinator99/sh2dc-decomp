@@ -1,5 +1,6 @@
 /* Variables without a start value of src/SH2_common/pad.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef unsigned char u8;
+#include "types.h"
+
 int D_0117FD98;
 f32 D_0117FDA0[2];
 u8 D_0117FDB0[2][64];

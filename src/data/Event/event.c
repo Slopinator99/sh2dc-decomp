@@ -1,6 +1,6 @@
 /* Data of src/Event/event.c. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef short s16; typedef int s32; typedef unsigned short u16;
 
 typedef struct { s16 snd, snd2; f32 unk4, unk8; } EventStageSound;
 EventStageSound D_002E2D60[1] = { { 0, 0, 0.0f, 0.0f } };

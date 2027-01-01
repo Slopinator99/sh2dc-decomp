@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G8 */
-typedef int s32;
+#include "types.h"
+
 void func_002B8F88();
 void func_002B9280(s32 a0, s32 a1, s32 a2) {
     s32 *p = &a0;

@@ -3,10 +3,9 @@
  * One file: Object_Draw's code depends on its real predecessors (float-argument order, $a0 kept across the asm helper). */
 /* DATA: 0x0039C8A0 */
 /* BSS: 0x011F6770 */
+#include "types.h"
 #include "sh_vu_inline2.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
-typedef float f32; typedef double f64;
+
 typedef int u128 __attribute__((mode(TI)));
 #define NULL ((void *)0)
 
@@ -101,7 +100,6 @@ typedef struct {
     u32 pad12;
     u32 pad13;
 } _anon0;
-
 
 _anon0 *func_0025D1E0(void);
 void func_0025B290();

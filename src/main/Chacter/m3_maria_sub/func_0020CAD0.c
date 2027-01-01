@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* MariaTouchJamesCheck (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 f32 shSinF(f32);
 f32 shCosF(f32);
 extern int D_003FF780;

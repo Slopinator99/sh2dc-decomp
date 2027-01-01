@@ -1,5 +1,5 @@
 /* Variables without a start value of src/Effect2/hh_packet.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef unsigned char u8;
+#include "types.h"
 
 typedef struct { void *p; } QueueItem;
 QueueItem D_0120D418;

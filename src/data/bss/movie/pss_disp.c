@@ -1,5 +1,6 @@
 /* Variables without a start value of src/movie/pss_disp.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef int s32; typedef signed char s8;
+#include "types.h"
+
 int D_01222EC8;
 s8 *D_01222F00;
 int D_01222F08;

@@ -1,5 +1,5 @@
 /* Data of src/Chacter/m3_play_3d.c. */
-typedef float f32; typedef short s16;
+#include "types.h"
 
 void func_0011C290();
 void lower_alert_3d();

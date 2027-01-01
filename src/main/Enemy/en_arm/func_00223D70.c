@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enARMGetHandPos (src/Enemy/en_arm.c, beta debug symbols, exact) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
+
 void enGetSkeletonMatrix(f32 *, void *, s32);
 f32 shRotMatrixY(f32, void *, void *);
 typedef struct { s8 p0[0x34]; f32 x34; } S1;

@@ -1,10 +1,10 @@
 /* Data of the overlay GZ/RYB.BIN. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
 #include "demo.h"
 #include "stage_data.h"
 #include "file_entry.h"
-typedef float f32; typedef short s16; typedef int s32;
 
 extern FileEntry F_data_chr_item_i_headphone_mdl;
 extern FileEntry F_data_chr_jms_hhh_jms_kg1;

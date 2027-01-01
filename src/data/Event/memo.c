@@ -1,7 +1,7 @@
 /* Data of src/Event/memo.c. */
+#include "types.h"
 #include "version.h"
 #include "each.h"
-typedef short s16;
 
 typedef struct { short flag; short v[7]; } MemoCmd;
 MemoCmd D_00374DE0[] = {

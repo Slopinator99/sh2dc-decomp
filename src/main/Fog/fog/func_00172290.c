@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 /* fog_view_screen_fog (src/Fog/fog.c, beta debug symbols, gap) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef unsigned long long u64;
+
 typedef struct { s8 p0[0x18]; u64 x18; f32 x20[4]; f32 x30[4]; } Packet;
 extern f32 D_005BA2D0[4][4];
 extern f32 D_005BA310[4];

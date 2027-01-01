@@ -1,5 +1,6 @@
 /* Variables of the overlay GZ/LRW.BIN without a start value, sorted by address. */
-typedef float f32; typedef int s32;
+#include "types.h"
+
 f32 D_01F29A00;
 f32 D_01F29A08;
 f32 D_01F29A10;

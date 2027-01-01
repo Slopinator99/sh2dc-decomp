@@ -1,25 +1,11 @@
 /* MemShareAllocateTitleMovie (src/SH2_common/mem_share.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
 
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-M2C_UNK func_001C6B10();
-M2C_UNK func_00288B40();
-M2C_UNK func_00288BD0();
-M2C_UNK func_002890C0();
+s32 func_001C6B10();
+s32 func_00288B40();
+s32 func_00288BD0();
+s32 func_002890C0();
 extern s32 D_003A8584;
 extern s8 *D_003A8588;
 extern s8 *D_003A858C;

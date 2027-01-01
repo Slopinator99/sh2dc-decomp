@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
 /* fogSetCollisionMain (src/Fog/fogdata.c, beta debug symbols, align) */
 /* fogSetCollisionMain (src/Fog/fogdata.c, beta debug symbols, align) */
+#include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef short s16; typedef unsigned short u16; typedef int s32;
-typedef long long s64; typedef unsigned long long u64; typedef float f32;
+
 typedef int u128 __attribute__((mode(TI)));
 
 typedef f32 Vec4[4];

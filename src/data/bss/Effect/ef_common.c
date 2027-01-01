@@ -1,5 +1,5 @@
 /* Variables without a start value of src/Effect/ef_common.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef short s16; typedef signed char s8;
+#include "types.h"
 
 typedef struct { s16 h[3]; } S8290;
 S8290 D_004D8290[13];

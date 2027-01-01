@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* shCharacterAnimeCalcComplement (src/Chacter/anime.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 typedef struct Bone { struct Bone *x0; s8 p4[0xC]; f32 x10[4][4]; s8 p50[0x10]; f32 x60[4][4]; s8 pA0[0x10]; f32 xB0[4]; f32 xC0; f32 xC4; f32 xC8; f32 xCC; f32 xD0; f32 xD4; f32 xD8; s8 pDC[8]; s32 xE4; } Bone;
 void shMulMatrix(void *, void *, void *);
 void func_00101120(f32 (*)[4], f32 *);

@@ -1,6 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
 /* 2001 releases only. newlib signal.c raise. */
-typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
+#include "types.h"
 
 struct _reent;
 extern struct _reent *D_003AE98C; /* _impure_ptr */

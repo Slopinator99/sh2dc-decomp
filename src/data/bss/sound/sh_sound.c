@@ -1,5 +1,5 @@
 /* Variables without a start value of src/sound/sh_sound.c (which file they belong to follows from who uses them). Sorted by address. */
-typedef float f32; typedef short s16; typedef int s32; typedef unsigned char u8;
+#include "types.h"
 
 typedef struct { s32 v; char x4[0x2C]; } S30Int;
 S30Int D_010F18F4[7];

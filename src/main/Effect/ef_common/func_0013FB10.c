@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+
 f32 shMulMatrix(void *, void *, void *);
 void func_002BDCD0(void *, void *);
 f32 func_002BDE48(void *, void *);

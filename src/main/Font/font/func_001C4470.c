@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64; typedef int u128 __attribute__((mode(TI))); typedef struct { s16 x; s16 y; u16 u; u16 v; } Gl; extern u32 D_0116906C; extern u32 D_0116A544; extern s16 D_0116A536; extern s16 D_0116A550; extern s16 D_0116A554; extern u16 D_0116A538; extern u16 D_0116A53C; extern s32 D_0116A540; extern s8 *D_0064D818; extern Gl *D_01169F28; extern u64 *D_0064D80C; extern u64 D_01169040; void func_00177250(s32); void func_001772A0(s32); void func_002A9918(u32, s8 *); void func_002A9A58(u32, s8 *); void func_00177370(s32, s32, s32); 
+typedef int u128 __attribute__((mode(TI))); typedef struct { s16 x; s16 y; u16 u; u16 v; } Gl; extern u32 D_0116906C; extern u32 D_0116A544; extern s16 D_0116A536; extern s16 D_0116A550; extern s16 D_0116A554; extern u16 D_0116A538; extern u16 D_0116A53C; extern s32 D_0116A540; extern s8 *D_0064D818; extern Gl *D_01169F28; extern u64 *D_0064D80C; extern u64 D_01169040; void func_00177250(s32); void func_001772A0(s32); void func_002A9918(u32, s8 *); void func_002A9A58(u32, s8 *); void func_00177370(s32, s32, s32); 
 #if defined(VERSION_2001) || defined(VERSION_SAIGO)
 /* the older releases have no `.set` lines around these two instructions, so mwcc keeps optimising after them */
 #define LOCALS u16 w; u16 h; u16 x0; u16 y0; u16 x; u16 y; u16 u; u16 v;

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
 /* SetBloodSprayGravityParam, SetBloodSprayObjectPos (src/Effect/ef_stage.c, beta debug symbols, exact) */
 /* One file: SetBloodSprayObjectPos's float-argument load order only comes out right after its real predecessor. */
-typedef short s16; typedef unsigned short u16; typedef float f32;
+#include "types.h"
+
 typedef struct { s16 u0, u2; s16 p4[4]; s16 uC; } D;
 typedef struct { u16 kind; char p2[0x1E]; f32 pos[4]; char p30[0x28]; D *d; } O;
 

@@ -1,6 +1,6 @@
 /* Data of src/Event/demoview.c. */
+#include "types.h"
 #include "version.h"
-typedef float f32; typedef signed char s8;
 
 char D_002E3860[32] = {
     104, 104, 104, 95, 106, 109, 115, 95, 112, 111, 115, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

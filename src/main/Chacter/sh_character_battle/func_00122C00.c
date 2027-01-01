@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* shBattleAttackByHumanGunshotTypeB (src/Chacter/sh_character_battle.c, beta debug symbols, align) */
+#include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef long long s64; typedef float f32;
+
 s32 PlayerNowItemName(s32);
 u16 shCharacterAnimeFrameGet(void *);
 s32 shGetJamesWeaponEndPos();

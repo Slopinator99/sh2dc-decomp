@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef int s32; typedef unsigned int u32; typedef struct Pkt Pkt; typedef struct Cd Cd;
+#include "types.h"
+typedef struct Pkt Pkt; typedef struct Cd Cd;
 struct Cd { volatile s32 x0; volatile s32 x4; s32 sema; u32 xC, x10; s32 x14; s32 x18; volatile s32 end; volatile s32 arg; volatile s32 x24; };
 struct Pkt { s32 h[4], x10; s32 x14; s32 x18; s32 x1C; s32 x20; s32 x24; s32 x28; s32 x2C; s32 x30; s32 x34; };
 typedef struct { s32 cur, max, init, wait; u32 attr, opt; } Sema; Pkt *func_002ABB38(); extern s32 D_01F1FB80[]; s32 func_002AB8C0(); s32 func_002AB718(); s32 func_002A9020(); void func_002ABBE0(), func_002A9030(), func_002A9060();

@@ -1,7 +1,7 @@
 /* Data of src/Chacter/m3_nik.c. */
+#include "types.h"
 #include "version.h"
 #include "anime_info.h"
-typedef signed char s8;
 
 AnimeInfo D_003C6E50[4] = {
     { 0, 0, 0, 0, 0, 0 },

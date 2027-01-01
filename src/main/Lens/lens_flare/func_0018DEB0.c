@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef float f32; typedef int s32; typedef signed char s8;
+#include "types.h"
+
 typedef struct { s8 p[0x18]; f32 dist; s8 p1[8]; f32 ang; } W; extern f32 D_002DF710[]; extern f32 D_002DF720[]; extern f32 D_002DF740[]; f32 func_0018DD70(f32 *, s32, f32, f32, f32);
 
 #pragma global_optimizer off

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p --tu-callee */
 /* BoatCheckAnimeSpeed (src/Chacter/m3_boat.c, beta debug symbols, fill) */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef float f32;
+
 typedef struct { s8 p0[0xAC]; f32 xAC; } Sc;
 void shCharacterAnimeSpeedAdd(Sc *, s16);
 s16 shCharacterAnimeFrameGet(Sc *);

@@ -1,7 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+
 /* */
 typedef struct Pkt Pkt; typedef struct Cd Cd; typedef struct Sd Sd; typedef struct Qd Qd;
 struct Pkt { u32 psize:8, dsize:24; s32 dest; s32 cid; u32 opt; s32 rec; s32 pkt; s32 rpcid; Cd *cd; s32 x20, x24, x28, x2C, x30; Sd *x34; s32 x38, x3C; };
@@ -12,7 +11,6 @@ typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
 typedef struct { s32 src, dest, size, attr; } Dma;
 Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
 extern s32 D_01F1FB80[];
-
 
 typedef struct { void (*f)(void *, void *); void *arg; } Hd; typedef struct { void *x0, *x4; s32 x8; Hd *xC; s32 x10; Hd *x14; s32 x18; } Cm; typedef u32 T __attribute__((mode(TI))); extern Cm D_01F1E1D8;
 static __inline__ void call(void *b, Hd *t, s32 n) { if (t[n].f) t[n].f(b, t[n].arg); }
