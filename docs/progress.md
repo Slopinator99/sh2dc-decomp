@@ -3515,3 +3515,15 @@ as elsewhere, so these were C functions around inline assembly, not assembly fil
 - The comparison of single functions hides address words, and it also hid a wrong branch target here. Only the
   linked build showed it. A single difference on an address line must not be taken as harmless before the full check.
 
+## The two fog collision functions as C (2027-01-01)
+
+`fogSetCollisionMain` (00173B80) and `fogSetCollisionMain2` (00174390) are C in all seven versions. They read the fog data
+of a map (`D_005BA40C`) and hand the walls and poles near the fog centre to the fog.
+
+- Head of the fog data: five `u16` counts (line walls, quad walls, poles, second poles, extra entries) and a spare one.
+  Then follow the lists: line walls (two corners, `s16`, 12 bytes), quad walls (four corners, 24 bytes), poles (x, y, z,
+  radius as floats), second poles, and 10-byte extra entries. Wall corners are in units of 50.
+- `fogSetCollisionMain2` is the same for a map that lies 100000 units away from its fog data (x +, z -).
+- `D_005A4590` is the fog's work memory: walls of 0x40 bytes at 0x10E80, hit entries of 0x30 bytes at 0x13D80
+  (`sh2_attack_list` is that second address, not an object of its own).
+
