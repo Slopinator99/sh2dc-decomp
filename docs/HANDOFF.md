@@ -13,7 +13,7 @@ Since 2026-12-26 the scope is every PS2 release. The Korean release (`SLKA_250.0
 The 2001 releases match since 2026-12-29: Europe (`SLES_503.82`, `make pal-2001`) 5,341 of 5,341 main and all 602 overlay
 functions match, USA 1.20 (`SLUS_202.28`, `make ntsc-u-2001`) 5,330 of 5,330 and all 602,
 Japan 1.50 (`SLPM_650.51`, `make ntsc-j-2001`) 5,335 of 5,335 and all 602.
-Matching is not the end: about 11% of the main functions are still `asm` blocks, and data is not proven in any version. All: end of `docs/progress.md`.
+Matching is not the end: about 6.5% of the main functions are still `asm` blocks, and data is not proven in any version. All: end of `docs/progress.md`.
 
 - **Matching decomp:** each function is rewritten in C until the original compiler turns it into byte-identical
   machine code. `make link` rebuilds the whole executable segment and checks it against the original.
@@ -174,8 +174,4 @@ across with the repo, or move the useful scripts into `tools/` and commit them.
 
 ## Suggested next steps
 
-1. Bring the helper scripts under version control (see the warning above).
-2. Keep running `tools/auto_round.py` between hand-matching sessions; it takes the register-order near-misses.
-3. Apply the newest recipes from `docs/progress.md` across `src/nonmatching/` and the overlays.
-4. Hand-match the large M1/M2 functions (boot, main loop, files, pad, memory card, sound), since a port boots on
-   those.
+See `docs/roadmap.md`: finish and sort the `asm` functions, then data in source, then readable source.

@@ -1,18 +1,96 @@
-# Roadmap: matching decomp to PC port
+# Roadmap
 
-> **Scope since 2026-12-26:** every PS2 release of Silent Hill 2 from one shared source; no port work now. All code of
-> the USA v2.01 and the Director's Cut matches. Next, in this order:
->
-> 1. The other PS2 versions (`config/versions.yaml`), the one closest to the existing builds first. Each needs a disc
->    dump from its owner. For each: hash and split the files, build the shared source at its addresses, then put what
->    differs behind a version define.
-> 2. Alongside: `asm` blocks to C, data in source (proven per version), names, structs and types.
->
-> **Provide your own:** the project never ships game data, only the means to use what you own. That holds for anything
-> built on top as well: a tool may read or convert files from a user's own disc, and a fix is shipped as a patch, never
-> as a patched game file.
->
-> The rest of this page is the older plan from when the port was the goal; its numbers are out of date.
+Updated 2027-01-01. Scope: every PS2 release of Silent Hill 2 from one shared source. No port work now.
+
+**Provide your own:** the project never ships game data, only the means to use what you own. That holds for anything
+built on top as well: a tool may read or convert files from a user's own disc, and a fix is shipped as a patch, never
+as a patched game file.
+
+## Where we are
+
+| Goal | State |
+|---|---|
+| Code matches the original, all seven versions | done |
+| Code written in C | 5,751 of 6,166 functions (93.3%); 97.35% of the code bytes (USA v2.01) |
+| Functions with their original name (main) | 3,391 of 5,448 (62.2%) |
+| Data in source | 0%, in every version |
+| Files that still use raw offsets (`M2C_FIELD`) | 1,811 of about 6,000 |
+
+## What the 415 `asm` functions are
+
+| Group | Count | What to do |
+|---|---:|---|
+| Overlays: a single `nop` each | 60 | nothing to write; treat as padding |
+| Library: system call stubs (4 instructions each) | 162 | leave as `asm`; C has no system call instruction |
+| Library: other system code (interrupts, cache, control registers) | 21 | leave as `asm` |
+| Library: everything else | 69 | check each: some may be C from another compiler |
+| Game code | 103 | see stage 1 |
+
+"Library" means the addresses from 0x282000 on. The groups come from an instruction search, not from reading every function.
+
+## Stage 1: finish the C code
+
+1. **Likely C, not written yet:** `DdsPlay` (1BB850), the biggest one left.
+2. **Near-matches:** 1A06D0, 1551B0, 101440 (a few registers or words), then 1A4720, 153FC0, 26F970. Each has had many
+   tries, so give each a fixed number of new ideas and then park it.
+3. **Undecided:** the two big fog functions (173B80, 174390), the group at 0x23C758 to 0x23DB4C, the `hh_class_wrapper`
+   clip functions, `fontPut`, and the small functions without a source file. Decide for each: C or hand-written.
+4. **Probably hand-written, leave:** `SH2_common/sh_vu0` (26; several names end in `_asm`), most of `Fog`, `Collision/cl_calc2`.
+5. **Record the verdict.** Mark every function that stays `asm` with the reason, and show "C", "original assembly" and
+   "open" separately in the trackers.
+
+Done when no function is "open". The share of C will then stay below 100%, because part of the original was never C.
+
+## Stage 2: data in source
+
+The biggest open piece. Code is proven byte by byte; strings, tables and variables still come from the original files.
+
+1. **Check first:** a build step that links data from source and compares it with the original, per section and per version.
+2. **Pilot:** one source file with a few strings and tables, proven in all seven versions. It shows what the rest costs.
+3. **Strings and constants** that belong to one function or file.
+4. **Tables and initialised variables,** with their real types, file by file.
+5. **Variables without a start value:** names, sizes and order.
+6. **Overlays,** the same way.
+
+Large blocks that are really assets (models, textures, sound, text of the game) are not written into the source: they
+are extracted from the user's own files at build time.
+
+Done when every data byte comes from source or from a listed extraction, in every version.
+
+## Stage 3: readable source
+
+Can run next to stage 2, because typing a table usually settles its struct.
+
+1. **Shared structs:** one header each for the types that many files define again (characters, enemies, collision, shadow
+   lights, effects). Start with the ones used most.
+2. **Raw offsets to fields** in the files that use `M2C_FIELD`.
+3. **Names:** 2,057 main functions have no original name. Use the beta symbols where they fit; any name of our own is marked as ours.
+4. **Overlay duplicates:** functions that are the same in several overlays come from one shared file where the match allows it.
+
+Done when no file needs `M2C_FIELD` and every function has an original name, or one of ours, or a note that its purpose is unknown.
+
+## Stage 4: complete and verifiable
+
+1. Build all versions from a clean checkout with only the discs, following the README word for word.
+2. Confirm in the files that *Born From a Wish* is in both owned versions. Best lead: six `GX/X*` overlays that the 2001 discs do not have.
+3. Bring `HANDOFF.md`, the README and this page to the final state.
+
+## Rules for every step
+
+- All seven versions stay byte-identical; the full check runs before every commit.
+- Near-matches are reported as near-matches. C code, matching and data are three separate numbers.
+
+## Open decisions (for the user)
+
+- Is library code that is really assembly accepted as final, and counted separately? (Assumed above.)
+- Does data come before readable names, or the other way round? (Assumed: data first.)
+- Whether and when a port starts, after stage 4 or earlier.
+
+---
+
+# Older plan: from matching decomp to PC port
+
+Kept for the port phases. Its status numbers and phase 1 are from November 2026 and out of date.
 
 Status at 2026-11-08:
 
