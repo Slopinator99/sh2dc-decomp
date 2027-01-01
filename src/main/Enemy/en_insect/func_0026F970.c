@@ -1,141 +1,68 @@
+/* CFLAGS: -O2,p */
 /* enSetInsect (src/Enemy/en_insect.c, beta debug symbols, align) */
-#include "saigo_as_e01.h"
-#include "jp_as_eu.h"
+/* enSetInsect (src/Enemy/en_insect.c, beta debug symbols, align) */
 #include "version.h"
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_0120E340[];
-void func_001445C0(void);
-void func_00144DA0(void);
-void enSetSize(void);
-void shRandI(void);
-void shRandV_Scale(void);
-void enINSGetSubCharacter(void);
-asm void enSetInsect(void) {
-    addiu $sp, $sp, -112
-    .word 0x7FBF0050 /* sq $ra, 0x50($sp) */
-    .word 0x7FB40040 /* sq $s4, 0x40($sp) */
-    .word 0x7FB30030 /* sq $s3, 0x30($sp) */
-    .word 0x7FB20020 /* sq $s2, 0x20($sp) */
-    .word 0x7FB10010 /* sq $s1, 0x10($sp) */
-    .word 0x7FB00000 /* sq $s0, 0x0($sp) */
-    paddub $s3, $a0, $zero
-    paddub $s2, $a1, $zero
-    la $v1, D_0120E340
-    .word V2001(0x7A6F0000, 0x788F0000) /* lq $t7, 0x0($s3) */
-    .word 0x7C6F0000 /* sq $t7, 0x0($v1) */
-    .word 0x3C010121 /* lui $at, %hi(D_0120E338) */
-    .word 0xA020E338 /* sb $zero, %lo(D_0120E338)($at) */
-    paddub $s1, $zero, $zero
-    .word 0x10000059 /* b .L0026FB18 */
-    nop
-    addiu $a0, $zero, 0xF
-    jal func_001445C0
-    nop
-    paddub $s0, $v0, $zero
-    .word 0x10400056 /* beqz $v0, .L0026FB24 */
-    nop
-    paddub $a0, $s0, $zero
-    jal enINSGetSubCharacter
-    nop
-    paddub $s4, $v0, $zero
-    lui $v0, (0x43FA0000 >> 16)
-    mtc1 $v0, $f12
-    addiu $a0, $sp, 0x60
-    jal shRandV_Scale
-    nop
-    addiu $v1, $s4, 0x20
-    addiu $v0, $sp, 0x60
-    lqc2 $vf4, 0x0($s3)
-    lqc2 $vf5, 0x0($v0)
-    vadd.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($v1)
-#ifndef VERSION_2001
-    addiu $v0, $s4, 0xE0
-#endif
-    .word 0x7A6F0000 /* lq $t7, 0x0($s3) */
-    .word V2001(0x7C4F0000, 0x7E8F00E0) /* sq $t7, 0x0($v0) */
-    sw $s4, 0x20($s0)
-    sw $zero, 0x170($s4)
-    sb $zero, 0x4($s0)
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f12
-    nop
-    mov.s $f13, $f12
-    paddub $a0, $s0, $zero
-    jal func_00144DA0
-    nop
-    addiu $v0, $zero, 0x1
-    sb $v0, 0x1($s0)
-    addiu $v0, $zero, 0x4
-    sb $v0, 0x2($s0)
-    sb $zero, 0x3($s0)
-    addiu $v0, $zero, 0xA
-    sw $v0, 0x10($s0)
-    lui $v0, (0x42480000 >> 16)
-    mtc1 $v0, $f12
-    mtc1 $zero, $f13
-    nop
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x46006BC6 /* mov.s $f15,$f13 */
-    .word 0x46006B86 /* mov.s $f14,$f13 */
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef float f32;
+typedef struct { s8 p0[0x20]; f32 x20[4]; s8 p30[4]; f32 x34; s8 p38[0xA8]; f32 xE0[4]; s8 pF0[0x80]; s32 x170; } Sub;
+typedef struct {
+    s8 x0; s8 x1; s8 x2; s8 x3; s8 x4; s8 p5[7]; s16 xC; s16 xE; s32 x10; s32 x14; s8 p18[8]; Sub *x20; f32 x24; f32 x28; s8 p2C[0x14];
+    f32 x40[4]; s8 p50[0x60]; s32 xB0; s8 pB4[0xC]; f32 xC0[4]; f32 xD0[4]; s8 pE0[8]; f32 xE8; f32 xEC; f32 xF0; f32 xF4; f32 xF8; f32 xFC;
+} Enemy;
+Enemy *func_001445C0(s32);
+void func_00144DA0(Enemy *, f32, f32);
+void enSetSize(Enemy *, f32, f32, f32, f32);
+s32 shRandI(void);
+void shRandV_Scale(f32 *, f32);
+Sub *enINSGetSubCharacter(Enemy *);
+extern f32 D_0120E340[4];
+extern s8 D_0120E338;
+
+void enSetInsect(f32 *pos, s32 n) {
+    VuVec v;
+    Enemy *p;
+    s32 i;
+    Sub *sub;
+    s32 seed;
+    f32 r, x, y, z;
+
+    vuCopy(D_0120E340, pos);
+    D_0120E338 = 0;
+    for (i = 0; i < n; i++) {
+        if ((p = func_001445C0(0xF)) == 0) {
+            return;
+        }
+        sub = enINSGetSubCharacter(p);
+        shRandV_Scale(v, 500.0f);
+        vuAdd(sub->x20, pos, v);
+        vuCopy(sub->xE0, pos);
+        p->x20 = sub;
+        sub->x170 = 0;
+        p->x4 = 0;
+        func_00144DA0(p, 1.0f, 1.0f);
+        p->x1 = 1;
+        p->x2 = 4;
+        p->x3 = 0;
+        p->x10 = 0xA;
+        r = 50.0f;
+        x = 0.0f;
+#if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
+        z = 0.0f;
+        y = 0.0f;
 #else
-    mov.s $f14, $f13
-    mov.s $f15, $f13
+        y = 0.0f;
+        z = 0.0f;
 #endif
-    paddub $a0, $s0, $zero
-    jal enSetSize
-    nop
-    jal shRandI
-    nop
-    sra $v1, $v0, 4
-    addiu $v0, $zero, 0x2580
-    .word 0x0062001A /* div $zero, $v1, $v0 */
-    nop
-    nop
-    .word 0x00001010 /* mfhi $v0 */
-    sw $v0, 0x14($s0)
-    addiu $v0, $zero, 0x400
-    sh $v0, 0xC($s0)
-    lui $v0, (0x40490FDB >> 16)
-    ori $v0, $v0, (0x40490FDB & 0xFFFF)
-    mtc1 $v0, $f12
-    addiu $a0, $s0, 0xC0
-    jal shRandV_Scale
-    nop
-    lui $v0, (0x41490FDB >> 16)
-    ori $v0, $v0, (0x41490FDB & 0xFFFF)
-    mtc1 $v0, $f12
-    addiu $a0, $s0, 0xD0
-    jal shRandV_Scale
-    nop
-    lui $v0, (0x41C80000 >> 16)
-    sw $v0, 0xF8($s0)
-    jal shRandI
-    nop
-    paddub $s4, $v0, $zero
-    jal shRandI
-    nop
-    xor $v1, $s4, $v0
-    sw $v1, 0xB0($s0)
-    .word V2001(0x16200003, 0x16200004) /* bnez $s1, .L0026FB10 */
-    nop
-    addiu $v1, $zero, 0x1
-    sb $v1, 0x4($s0)
-#ifdef VERSION_2001
-    nop
-#endif
-    addiu $s1, $s1, 0x1
-    nop
-    slt $v1, $s1, $s2
-    .word 0x1460FFA6 /* bnez $v1, .L0026F9B8 */
-    nop
-    .word 0x7BBF0050 /* lq $ra, 0x50($sp) */
-    .word 0x7BB40040 /* lq $s4, 0x40($sp) */
-    .word 0x7BB30030 /* lq $s3, 0x30($sp) */
-    .word 0x7BB20020 /* lq $s2, 0x20($sp) */
-    .word 0x7BB10010 /* lq $s1, 0x10($sp) */
-    .word 0x7BB00000 /* lq $s0, 0x0($sp) */
-    addiu $sp, $sp, 0x70
-    jr $ra
-    nop
+        enSetSize(p, r, x, y, z);
+        p->x14 = (shRandI() >> 4) % 9600;
+        p->xC = 0x400;
+        shRandV_Scale(p->xC0, 3.1415927f);
+        shRandV_Scale(p->xD0, 12.566371f);
+        p->xF8 = 25.0f;
+        seed = shRandI();
+        p->xB0 = seed ^ shRandI();
+        if (i == 0) {
+            p->x4 = 1;
+        }
+    }
 }

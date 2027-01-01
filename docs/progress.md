@@ -3527,3 +3527,16 @@ of a map (`D_005BA40C`) and hand the walls and poles near the fog centre to the 
 - `D_005A4590` is the fog's work memory: walls of 0x40 bytes at 0x10E80, hit entries of 0x30 bytes at 0x13D80
   (`sh2_attack_list` is that second address, not an object of its own).
 
+## Two near-matches solved by the order of the arguments (2027-01-01)
+
+`enSetInsect` (0026F970) and `vcSetDataToVwSystem` (001A4720) are C in all seven versions.
+
+- Both differed only in the order in which constant float arguments are loaded. A literal in the call is loaded in the
+  compiler's order; a value assigned to a variable before the call is loaded in the order of the assignments. Trying
+  every ordered choice of "which arguments go through a variable", call by call, finds the original order.
+- USA 2001 sets two of the zeros in `enSetInsect` in the other order than every other version, Japan 2001 included.
+- Parked as near-matches after this pass: 00101440 (3 words), `vcMakeFarWatchTgtPos` 001A06D0 (5), 001551B0 (8) and
+  `enEfctDrawInsect` 00153FC0 (8). Only register numbers differ. In the last two the value given to `addPacket` takes a
+  lower register than ours; 88 forms of `addPacket` and the packing helper, and the order of the scalar declarations
+  (408 and 780 tries), did not change that.
+

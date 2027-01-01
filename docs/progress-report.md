@@ -8,29 +8,29 @@ Share of each version's bytes (code and data) that comes from real C:
 - Korea, disc version 1.01: about 57%
 - Japan, Saigo no Uta, disc version 1.50: about 57%
 - Europe, original 2001 release, disc version 1.10: about 57%
-- USA, original 2001 release, disc version 1.20: about 57%
-- Japan, original 2001 release, disc version 1.50: about 57%
+- USA, original 2001 release, disc version 1.20: about 58%
+- Japan, original 2001 release, disc version 1.50: about 58%
 
 ## USA, disc version 2.01
 
 ![Code matched: functions](progress/us-matched-functions-e21e172d.svg)
 ![Code matched: bytes](progress/us-matched-code-82357e33.svg)
-![Code in C: functions](progress/us-c-functions-b6248210.svg)
-![Code in C: bytes](progress/us-c-code-174e6b05.svg)
+![Code in C: functions](progress/us-c-functions-a2f8fc3e.svg)
+![Code in C: bytes](progress/us-c-code-9425964d.svg)
 ![Data in source: bytes](progress/us-data-0b370ed6.svg)
 ![Original names: main](progress/us-names-bf80302d.svg)
 ![Code matched: functions](progress/us-2001-matched-functions-31d6bef6.svg)
 ![Code matched: bytes](progress/us-2001-matched-code-e599b291.svg)
-![Code in C: functions](progress/us-2001-c-functions-a35c6a7f.svg)
-![Code in C: bytes](progress/us-2001-c-code-e914c440.svg)
+![Code in C: functions](progress/us-2001-c-functions-870e4868.svg)
+![Code in C: bytes](progress/us-2001-c-code-fb14f68b.svg)
 ![Data in source: bytes](progress/us-2001-data-df7fdd66.svg)
 
 ## Europe, Director's Cut, disc version 1.02
 
 ![Code matched: functions](progress/pal-matched-functions-c15ec113.svg)
 ![Code matched: bytes](progress/pal-matched-code-3cd251c4.svg)
-![Code in C: functions](progress/pal-c-functions-5f7763e4.svg)
-![Code in C: bytes](progress/pal-c-code-c3d25387.svg)
+![Code in C: functions](progress/pal-c-functions-543f5926.svg)
+![Code in C: bytes](progress/pal-c-code-6cc6d4ba.svg)
 ![Data in source: bytes](progress/pal-data-5aa6caa1.svg)
 ![Original names: main](progress/pal-names-bf80302d.svg)
 
@@ -48,7 +48,7 @@ All versions are built from the same source. Only code is proven: data (tables, 
 The rest of this page is about the USA version (NTSC-U).
 
 Main executable (SLUS_202.28): **5448 / 5448 functions (100.0%)**, 0x1bbb00 / 0x1bbb00 bytes of code (100.0%).
-Of these, 5100 are written in C and 348 are `asm` blocks (assembly transcribed from the original; most use VU0, MMI, 128-bit or kernel instructions).
+Of these, 5102 are written in C and 346 are `asm` blocks (assembly transcribed from the original; most use VU0, MMI, 128-bit or kernel instructions).
 Overlays: 60 files, 718 functions, 718 matched (100.0%), 60 of them `asm` blocks; `tools/link_overlay.py --all` proves them.
 PAL Director's Cut (SLES_511.56), same source: 5448 / 5448 main functions and 719 / 719 overlay functions; `make pal` proves them.
 
