@@ -3494,3 +3494,8 @@ Later findings on the same work:
   of the nearest wall, lying against it.
 - `efCartridgeDrawCart` (2095D0) draws a cartridge as an eight-sided tube, coloured step by step, and a second time mirrored at a plane when asked.
   Kind 9 (radius 1.5) and the brighter ambient light are only in the newer versions; they limit the ambient red to 0.5..1.0 and drop the result.
+- `clCollectCharaALL` (135920) moves each character by its wanted movement, limits the step to the character's radius (`x20[3]`), pushes it out of the
+  map and then out of the other characters, and repeats that at most three times. The table `D_002D2BC0` says how much of a push the other one takes,
+  by the difference of the weights.
+- `clMakeWallHitCollectVector` (136D00) drops wall hits the character moves away from (within 75 or 89 degrees), walls in the same direction as a
+  better hit, and pairs of opposite walls (more than 120 degrees apart) for `x170` 1 or 2, then adds up the rest.
