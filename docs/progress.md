@@ -3466,3 +3466,12 @@ Later findings on the same work:
 - Moving walls and floors: two tables (`D_004C59B0` with 32 lists, `D_004C5920` with 16), one of the two sets is in use.
 - Characters: `D_004C68C0`, two sets of 32 entries of 0xE0 bytes.
 
+
+### Camera, enemy and shadow functions (2027-01-01)
+
+- mwcc substitutes a temporary that is assigned once into its use. A variable that the function reuses stays separate, so a stray `mov.s` or an
+  argument computed out of order points to one variable used several times (`dx`, `dz`, a squared length and its root), not to other compiler flags.
+- A nested loop keeps both jumps to its tests when the inner pointer is its own variable: `while ((area = *list++) != 0) { for (road = area; ...`.
+- `x = c ? a : (d ? b : x)` leaves a jump at the end that `if`/`else if` does not have.
+- `slti at` with `beq` in a range test is `<= 0x80A`, not `< 0x80B`.
+- `vcMakeFarWatchTgtPos` (1A06D0) is a near-match: five words differ (registers of a squared distance).

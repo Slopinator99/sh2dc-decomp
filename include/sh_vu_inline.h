@@ -77,6 +77,23 @@ static inline void vuCopyMatrixTo(void *s_, void *d_) {
         ASM_REORDER
     }
 }
+/* matrix d = matrix s; addresses are not folded into the offsets */
+static inline void vuCopyMatrixN(void *d_, void *s_) {
+    register void *d = d_;
+    register void *s = s_;
+    asm {
+        ASM_NOREORDER
+        lq t6, 0(s)
+        lq t7, 0x10(s)
+        sq t6, 0(d)
+        sq t7, 0x10(d)
+        lq t6, 0x20(s)
+        lq t7, 0x30(s)
+        sq t6, 0x20(d)
+        sq t7, 0x30(d)
+        ASM_REORDER
+    }
+}
 /* d = 0 */
 static inline void vuZero(void *d_) {
     register void *d = d_;

@@ -1,290 +1,128 @@
-/* CFLAGS: -O0 */
-#include "version.h"
+/* CFLAGS: -O2,p */
 /* vcMoveAndSetCamera (src/view/vc_util.c, beta debug symbols, gap) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_0120D8F0[];
-extern char pjames_rg_anim[];
-extern char D_0120D970[];
-void vcSetFirstCamWork(void);
-void vcSetSubjChara(void);
-void vcExecCamera(void);
-void vcMakeHeroHeadPos(void);
-void vcSetRefPosAndSysRef2CamParam(void);
-void vcSetRefPosAndCamPosAngByPad(void);
-void vwSetCoordRefAndEntou(void);
-void vwSetViewInfo(void);
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+typedef struct {
+    f32 x0[4];
+    s8 p10[4];
+    f32 x14;
+    s8 p18[0xC];
+    f32 x24;
+    s8 p28[0xC];
+    f32 x34;
+    f32 x38;
+} CharaWork;
+typedef struct { f32 x0; f32 x4; f32 x8; f32 xC; } RefParam;
+typedef struct {
+    f32 x0[4];
+    f32 x10[4][4];
+    f32 x50[4][4];
+    s8 p90[0x20];
+    f32 xB0[4][4];
+    s8 pF0[0x50];
+} View;
+
+extern u16 D_010F6DD8;
+extern RefParam D_01101970;
+extern CharaWork D_01101980;
+extern f32 D_011019C0[4];
+extern s32 D_011019D0;
+extern s32 D_011019D4;
+extern f32 D_011019D8;
+extern u8 D_012361E0;
+extern f32 D_0120D8F0[4][4];
+extern f32 pjames_rg_anim[4][4];
+extern f32 D_0120D970[4][4];
 void func_00261AB0(void);
-asm void vcMoveAndSetCamera(void) {
-    addiu $sp, $sp, -528
-    sq $ra, 0x90($sp)
-    sq $s6, 0x80($sp)
-    sq $s5, 0x70($sp)
-    sq $s4, 0x60($sp)
-    sq $s3, 0x50($sp)
-    sq $s2, 0x40($sp)
-    sq $s1, 0x30($sp)
-    sq $s0, 0x20($sp)
-    swc1 $f20, 0x10($sp)
-    paddub $s0, $a0, $zero
-    paddub $s6, $a2, $zero
-    paddub $s5, $a3, $zero
-    paddub $s4, $t0, $zero
-    paddub $s3, $t1, $zero
-    paddub $s2, $t2, $zero
-    paddub $s1, $t3, $zero
-    jal func_00261AB0
-    nop
-    .word 0x3C010110 /* lui $at, %hi(D_011019D0) */
-    .word 0x8C2319D0 /* lw $v1, %lo(D_011019D0)($at) */
-    addiu $v0, $zero, 0x3
-    .word V2001(0x1062009D, 0x1062008F) /* beq $v1, $v0, .L001A52F0 */
-    nop
-    addiu $v0, $zero, 0x2
-    .word V2001(0x10620092, 0x10620084) /* beq $v1, $v0, .L001A52D0 */
-    nop
-    addiu $v0, $zero, 0x1
-    .word V2001(0x10620074, 0x10620066) /* beq $v1, $v0, .L001A5264 */
-    nop
-    .word 0x10600018 /* beqz $v1, .L001A50FC */
-    nop
-    .word 0x3C010110 /* lui $at, %hi(D_011019D0) */
-    .word 0xAC2019D0 /* sw $zero, %lo(D_011019D0)($at) */
-    lui $v0, (0x455AC000 >> 16)
-    ori $v0, $v0, (0x455AC000 & 0xFFFF)
-    mtc1 $v0, $f1
-    .word 0x3C010110 /* lui $at, %hi(D_01101980) */
-    .word 0xC4201980 /* lwc1 $f0, %lo(D_01101980)($at) */
-    add.s $f0, $f1, $f0
-    swc1 $f0, 0xA0($sp)
-    lui $v0, (0xC4898000 >> 16)
-    ori $v0, $v0, (0xC4898000 & 0xFFFF)
-    sw $v0, 0xA4($sp)
-    .word 0x3C010110 /* lui $at, %hi(D_01101988) */
-    .word 0xC4201988 /* lwc1 $f0, %lo(D_01101988)($at) */
-    swc1 $f0, 0xA8($sp)
-    lui $v0, (0x3F800000 >> 16)
-    sw $v0, 0xAC($sp)
-    addiu $a0, $sp, 0xA0
-    .word 0x3C010110 /* lui $at, %hi(D_01101994) */
-    .word 0xC42C1994 /* lwc1 $f12, %lo(D_01101994)($at) */
-    paddub $a1, $zero, $zero
-    jal vcSetFirstCamWork
-    nop
-    .word 0x3C020110 /* lui $v0, %hi(D_01101980) */
-    .word 0x24511980 /* addiu $s1, $v0, %lo(D_01101980) */
-    .word 0x12000012 /* beqz $s0, .L001A5150 */
-    nop
-    lwc1 $f0, 0x0($s1)
-    swc1 $f0, 0xB0($sp)
-    lwc1 $f1, 0x4($s1)
-    lui $v0, (0xC46D8000 >> 16)
-    ori $v0, $v0, (0xC46D8000 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0xB4($sp)
-    lwc1 $f0, 0x8($s1)
-    swc1 $f0, 0xB8($sp)
-    lui $v0, (0x3F800000 >> 16)
-    sw $v0, 0xBC($sp)
-    lui $v0, (0xC0000000 >> 16)
-    mtc1 $v0, $f20
-    .word 0x10000005 /* b .L001A5160 */
-    nop
-    lwc1 $f20, 0x4($s1)
-    addiu $a0, $sp, 0xB0
-    jal vcMakeHeroHeadPos
-    nop
+s32 vcExecCamera(void);
+void vcMakeHeroHeadPos(f32 *);
+void vcSetFirstCamWork(f32 *, f32, s32);
+void vcSetRefPosAndCamPosAngByPad(f32 *, RefParam *);
+void vcSetRefPosAndSysRef2CamParam(f32 *, RefParam *, s32, s32, s32, s32, s32, s32);
+void vcSetSubjChara(CharaWork *, f32, f32, f32, f32 *, f32, f32, f32, f32, f32, f32);
+void vwSetCoordRefAndEntou(void *, f32 *, f32, f32, f32, f32);
+void vwSetViewInfo(void);
+
+void vcMoveAndSetCamera(s32 demo, s32 unused, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    VuVec first;
+    VuVec head;
+    View view __attribute__((aligned(16)));
+    VuVec ofs;
+    CharaWork *chara;
+    f32 foot;
+    f32 low;
+    f32 high;
+
+    func_00261AB0();
+    switch (D_011019D0) {
+    default:
+        D_011019D0 = 0;
+        first[0] = 3500.0f + D_01101980.x0[0];
+        first[1] = -1100.0f;
+        first[2] = D_01101980.x0[2];
+        first[3] = 1.0f;
+        vcSetFirstCamWork(first, D_01101980.x14, 0);
+        /* fallthrough */
+    case 0:
+        chara = &D_01101980;
+        if (demo != 0) {
+            head[0] = chara->x0[0];
+            head[1] = -950.0f + chara->x0[1];
+            head[2] = chara->x0[2];
+            head[3] = 1.0f;
+            foot = -2.0f;
+        } else {
+            foot = chara->x0[1];
+            vcMakeHeroHeadPos(head);
+        }
 #ifndef VERSION_2001
-    .word 0x3C010123 /* lui $at, %hi(D_012361E0) */
-    .word 0x902261E0 /* lbu $v0, %lo(D_012361E0)($at) */
-    slti $at, $v0, 0x35
-    .word 0x10200009 /* beqz $at, .L001A5194 */
-    nop
-    lwc1 $f1, 0x4($s1)
+        if (D_012361E0 < 0x35) {
+            low = chara->x0[1] - 937.5f;
+        } else {
+            low = chara->x0[1] - 812.5f;
+        }
 #else
-    lwc1 $f2, 0x4($s1)
+        low = chara->x0[1] - 937.5f;
 #endif
-    lui $v0, (0x446A6000 >> 16)
-    ori $v0, $v0, (0x446A6000 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
+        high = chara->x0[1] + -250.0f * D_011019D8;
+        if (D_011019D8 > 0.0f) {
+            D_010F6DD8 |= 0x100;
+        } else {
+            D_010F6DD8 &= ~0x100;
+        }
+        vcSetSubjChara(chara, high, low, foot, head, chara->x34, chara->x38, chara->x24, chara->x14, 2.0943952f, 5500.0f);
+        D_011019D4 = vcExecCamera();
+        break;
+    case 1:
+        vcSetRefPosAndSysRef2CamParam(D_011019C0, &D_01101970, a, b, c, d, e, f);
+        vwSetCoordRefAndEntou(0, D_011019C0, D_01101970.x0, D_01101970.x4, D_01101970.xC, D_01101970.x8);
+        break;
+    case 2:
+        vcSetRefPosAndCamPosAngByPad(D_011019C0, &D_01101970);
+        break;
+    case 3:
+        vcSetRefPosAndSysRef2CamParam(D_011019C0, &D_01101970, a, b, c, d, e, f);
+        vuCopyMatrix(view.x50, D_0120D8F0);
+        vuCopyMatrix(view.x10, pjames_rg_anim);
+        vuCopyMatrix(view.xB0, D_0120D970);
+        vuUnitW(ofs);
+        ofs[1] = -75.0f;
+        ofs[2] = 500.0f;
+        {
 #ifndef VERSION_2001
-    sub.s $f13, $f1, $f0
-    .word 0x10000007 /* b .L001A51AC */
-    nop
-    lwc1 $f1, 0x4($s1)
-    lui $v0, (0x444B2000 >> 16)
-    ori $v0, $v0, (0x444B2000 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f13, $f1, $f0
-    lwc1 $f2, 0x4($s1)
-#else
-    .word 0x46001341 /* sub.s $f13,$f2,$f0 */
+            f32 height = -100.0f;
 #endif
-    lui $v0, (0xC37A0000 >> 16)
-    mtc1 $v0, $f0
-    .word 0x3C010110 /* lui $at, %hi(D_011019D8) */
-    .word 0xC42119D8 /* lwc1 $f1, %lo(D_011019D8)($at) */
-    mul.s $f0, $f0, $f1
-    add.s $f12, $f2, $f0
-    mtc1 $zero, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-    .word 0x45010008 /* bc1t .L001A51FC */
-    nop
-    .word 0x3C01010F /* lui $at, %hi(D_010F6DD8) */
-    .word 0x94226DD8 /* lhu $v0, %lo(D_010F6DD8)($at) */
-    ori $v0, $v0, 0x100
-    .word 0x3C01010F /* lui $at, %hi(D_010F6DD8) */
-    .word 0xA4226DD8 /* sh $v0, %lo(D_010F6DD8)($at) */
-    .word 0x10000006 /* b .L001A5210 */
-    nop
-    .word 0x3C01010F /* lui $at, %hi(D_010F6DD8) */
-    .word 0x94226DD8 /* lhu $v0, %lo(D_010F6DD8)($at) */
-    andi $v0, $v0, 0xFEFF
-    .word 0x3C01010F /* lui $at, %hi(D_010F6DD8) */
-    .word 0xA4226DD8 /* sh $v0, %lo(D_010F6DD8)($at) */
-    lui $v0, (0x45ABE000 >> 16)
-    ori $v0, $v0, (0x45ABE000 & 0xFFFF)
-    sw $v0, 0x0($sp)
-    lui $v0, (0x40060A92 >> 16)
-    ori $v0, $v0, (0x40060A92 & 0xFFFF)
-    mtc1 $v0, $f19
-    paddub $a0, $s1, $zero
-    mov.s $f14, $f20
-    addiu $a1, $sp, 0xB0
-    lwc1 $f15, 0x34($s1)
-    lwc1 $f16, 0x38($s1)
-    lwc1 $f17, 0x24($s1)
-    lwc1 $f18, 0x14($s1)
-    jal vcSetSubjChara
-    nop
-    jal vcExecCamera
-    nop
-    .word 0x3C010110 /* lui $at, %hi(D_011019D4) */
-    .word 0xAC2219D4 /* sw $v0, %lo(D_011019D4)($at) */
-    .word 0x10000061 /* b .L001A53E4 */
-    nop
-    .word 0x3C020110 /* lui $v0, %hi(D_011019C0) */
-    .word 0x244419C0 /* addiu $a0, $v0, %lo(D_011019C0) */
-    .word 0x3C020110 /* lui $v0, %hi(D_01101970) */
-    .word 0x24451970 /* addiu $a1, $v0, %lo(D_01101970) */
-    paddub $a2, $s6, $zero
-    paddub $a3, $s5, $zero
-    paddub $t0, $s4, $zero
-    paddub $t1, $s3, $zero
-    paddub $t2, $s2, $zero
-    paddub $t3, $s1, $zero
-    jal vcSetRefPosAndSysRef2CamParam
-    nop
-    paddub $a0, $zero, $zero
-    .word 0x3C020110 /* lui $v0, %hi(D_011019C0) */
-    .word 0x244519C0 /* addiu $a1, $v0, %lo(D_011019C0) */
-    .word 0x3C010110 /* lui $at, %hi(D_01101970) */
-    .word 0xC42C1970 /* lwc1 $f12, %lo(D_01101970)($at) */
-    .word 0x3C010110 /* lui $at, %hi(D_01101974) */
-    .word 0xC42D1974 /* lwc1 $f13, %lo(D_01101974)($at) */
-    .word 0x3C010110 /* lui $at, %hi(D_0110197C) */
-    .word 0xC42E197C /* lwc1 $f14, %lo(D_0110197C)($at) */
-    .word 0x3C010110 /* lui $at, %hi(D_01101978) */
-    .word 0xC42F1978 /* lwc1 $f15, %lo(D_01101978)($at) */
-    jal vwSetCoordRefAndEntou
-    nop
-    .word 0x10000046 /* b .L001A53E4 */
-    nop
-    .word 0x3C020110 /* lui $v0, %hi(D_011019C0) */
-    .word 0x244419C0 /* addiu $a0, $v0, %lo(D_011019C0) */
-    .word 0x3C020110 /* lui $v0, %hi(D_01101970) */
-    .word 0x24451970 /* addiu $a1, $v0, %lo(D_01101970) */
-    jal vcSetRefPosAndCamPosAngByPad
-    nop
-    .word 0x1000003E /* b .L001A53E4 */
-    nop
-    .word 0x3C020110 /* lui $v0, %hi(D_011019C0) */
-    .word 0x244419C0 /* addiu $a0, $v0, %lo(D_011019C0) */
-    .word 0x3C020110 /* lui $v0, %hi(D_01101970) */
-    .word 0x24451970 /* addiu $a1, $v0, %lo(D_01101970) */
-    paddub $a2, $s6, $zero
-    paddub $a3, $s5, $zero
-    paddub $t0, $s4, $zero
-    paddub $t1, $s3, $zero
-    paddub $t2, $s2, $zero
-    paddub $t3, $s1, $zero
-    jal vcSetRefPosAndSysRef2CamParam
-    nop
-    addiu $v1, $sp, 0x110
-    la $v0, D_0120D8F0
-    lq $t6, 0x0($v0)
-    lq $t7, 0x10($v0)
-    sq $t6, 0x0($v1)
-    sq $t7, 0x10($v1)
-    lq $t6, 0x20($v0)
-    lq $t7, 0x30($v0)
-    sq $t6, 0x20($v1)
-    sq $t7, 0x30($v1)
-    addiu $v1, $sp, 0xD0
-    la $v0, pjames_rg_anim
-    lq $t6, 0x0($v0)
-    lq $t7, 0x10($v0)
-    sq $t6, 0x0($v1)
-    sq $t7, 0x10($v1)
-    lq $t6, 0x20($v0)
-    lq $t7, 0x30($v0)
-    sq $t6, 0x20($v1)
-    sq $t7, 0x30($v1)
-    addiu $v1, $sp, 0x170
-    la $v0, D_0120D970
-    lq $t6, 0x0($v0)
-    lq $t7, 0x10($v0)
-    sq $t6, 0x0($v1)
-    sq $t7, 0x10($v1)
-    lq $t6, 0x20($v0)
-    lq $t7, 0x30($v0)
-    sq $t6, 0x20($v1)
-    sq $t7, 0x30($v1)
-    addiu $a1, $sp, 0x200
-    sqc2 $vf0, 0x0($a1)
-    lui $v0, (0xC2960000 >> 16)
-    sw $v0, 0x204($sp)
-#ifndef VERSION_2001
-    lui $v1, (0x43FA0000 >> 16)
-    sw $v1, 0x208($sp)
-    lui $v0, (0xC2C80000 >> 16)
-    mtc1 $v0, $f14
-    mtc1 $v1, $f15
-#else
-    lui $v0, 0x43FA
-    sw $v0, 0x208($sp)
-    mtc1 $v0, $f15
+            f32 dist = 500.0f;
+            f32 ang = 2.8797932f;
+            f32 tilt = 0.0f;
+#ifdef VERSION_2001
+            f32 height = -100.0f;
 #endif
-    lui $v0, (0x40384E88 >> 16)
-    ori $v0, $v0, (0x40384E88 & 0xFFFF)
-    mtc1 $v0, $f12
-#ifndef VERSION_2001
-    mtc1 $zero, $f13
-#else
-    mtc1 $zero, $f13
-    lui $v0, 0xC2C8
-    mtc1 $v0, $f14
-#endif
-    addiu $a0, $sp, 0xC0
-    jal vwSetCoordRefAndEntou
-    nop
-    jal vwSetViewInfo
-    nop
-    lq $ra, 0x90($sp)
-    lq $s6, 0x80($sp)
-    lq $s5, 0x70($sp)
-    lq $s4, 0x60($sp)
-    lq $s3, 0x50($sp)
-    lq $s2, 0x40($sp)
-    lq $s1, 0x30($sp)
-    lq $s0, 0x20($sp)
-    lwc1 $f20, 0x10($sp)
-    addiu $sp, $sp, 0x210
-    jr $ra
-    nop
+
+            vwSetCoordRefAndEntou(&view, ofs, ang, tilt, height, dist);
+        }
+        break;
+    }
+    vwSetViewInfo();
 }
