@@ -15,22 +15,22 @@ Share of each version's bytes (code and data) that comes from real C:
 
 ![Code matched: functions](progress/us-matched-functions-e21e172d.svg)
 ![Code matched: bytes](progress/us-matched-code-82357e33.svg)
-![Code in C: functions](progress/us-c-functions-c11b43d9.svg)
-![Code in C: bytes](progress/us-c-code-0b65c5e7.svg)
+![Code in C: functions](progress/us-c-functions-17779661.svg)
+![Code in C: bytes](progress/us-c-code-1915a684.svg)
 ![Data in source: bytes](progress/us-data-0b370ed6.svg)
 ![Original names: main](progress/us-names-bf80302d.svg)
 ![Code matched: functions](progress/us-2001-matched-functions-31d6bef6.svg)
 ![Code matched: bytes](progress/us-2001-matched-code-e599b291.svg)
-![Code in C: functions](progress/us-2001-c-functions-88337b07.svg)
-![Code in C: bytes](progress/us-2001-c-code-714cac16.svg)
+![Code in C: functions](progress/us-2001-c-functions-d91a83ab.svg)
+![Code in C: bytes](progress/us-2001-c-code-8f7c397d.svg)
 ![Data in source: bytes](progress/us-2001-data-df7fdd66.svg)
 
 ## Europe, Director's Cut, disc version 1.02
 
 ![Code matched: functions](progress/pal-matched-functions-c15ec113.svg)
 ![Code matched: bytes](progress/pal-matched-code-3cd251c4.svg)
-![Code in C: functions](progress/pal-c-functions-f173841c.svg)
-![Code in C: bytes](progress/pal-c-code-3b802ce3.svg)
+![Code in C: functions](progress/pal-c-functions-a9481e8b.svg)
+![Code in C: bytes](progress/pal-c-code-32eddc83.svg)
 ![Data in source: bytes](progress/pal-data-5aa6caa1.svg)
 ![Original names: main](progress/pal-names-bf80302d.svg)
 
@@ -48,7 +48,7 @@ All versions are built from the same source. Only code is proven: data (tables, 
 The rest of this page is about the USA version (NTSC-U).
 
 Main executable (SLUS_202.28): **5448 / 5448 functions (100.0%)**, 0x1bbb00 / 0x1bbb00 bytes of code (100.0%).
-Of these, 5093 are written in C and 355 are `asm` blocks (assembly transcribed from the original; most use VU0, MMI, 128-bit or kernel instructions).
+Of these, 5098 are written in C and 350 are `asm` blocks (assembly transcribed from the original; most use VU0, MMI, 128-bit or kernel instructions).
 Overlays: 60 files, 718 functions, 718 matched (100.0%), 60 of them `asm` blocks; `tools/link_overlay.py --all` proves them.
 PAL Director's Cut (SLES_511.56), same source: 5448 / 5448 main functions and 719 / 719 overlay functions; `make pal` proves them.
 

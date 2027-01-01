@@ -1,1231 +1,375 @@
-/* CFLAGS: -O0 */
-#include "version.h"
+/* CFLAGS: -O2,p */
 /* DdsPlay (src/Event/demoview.c, beta debug symbols, gap) */
-/* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-extern char D_01144550[];
-extern char D_011448E0[];
-extern char D_011448F0[];
-extern char D_01144910[];
-extern char D_01144920[];
-extern char D_01144940[];
-extern char D_01144950[];
-extern char D_01144954[];
-extern char D_01144958[];
-extern char D_01144B50[];
-extern char D_01144B54[];
-extern char D_01144B58[];
-extern char D_01144C40[];
-extern char D_01144C50[];
-extern char D_01144C70[];
-extern char D_01144C80[];
-extern char D_01144CA0[];
-extern char D_01144CB0[];
-extern char D_01144CB4[];
-extern char D_01144CB8[];
-extern char D_01144CC0[];
-extern char D_01144EB0[];
-extern char D_01144EB4[];
-extern char D_01144EB8[];
-void sh2gfw_Set_PallarelLight(void);
-void func_00183D20(void);
-void sh2gfw_Set_SpotLight(void);
-void vbCalcViewScreenMatrix(void);
-void vcSetEventCamParamRefView(void);
-void vcMoveAndSetCamera(void);
-void DdsReadShort(void);
-void DramaDemoAnimationStart(void);
-void DdsPlayKey(void);
+#include "version.h"
+#include "sh_vu_inline.h"
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+typedef struct {
+    f32 pos[4];
+    f32 target[4];
+    s8 p20[0x10];
+    f32 color[4];
+    f32 x40;
+    f32 x44;
+    f32 x48;
+    s8 p4C[4];
+    s32 on;
+    s8 p54[0xC];
+} Light;
+typedef struct {
+    f32 pos[3];
+    s8 pC[0x14];
+} CharaPos;
+/* the state of a cutscene at one key */
+typedef struct {
+    f32 time;
+    s8 p4[0xC];
+    f32 eye[4];
+    f32 target[4];
+    f32 roll;
+    f32 fov;
+    s8 p38[8];
+    Light light[6];
+    CharaPos chara[7];
+} Frame;
+typedef struct {
+    s8 p0[0x10];
+    s16 kind;
+    s8 p12[0xE];
+    f32 x20;
+    f32 x24;
+    f32 x28;
+    s8 p2C[8];
+    f32 x34;
+} Obj;
+typedef struct {
+    u16 start;
+    u16 end;
+} Message;
+typedef struct {
+    s8 p0[8];
+    s16 *x8;
+    Message *message;
+    s16 firstMessage;
+    s8 p12[0xE];
+    f32 x20; /* origin of the scene */
+    f32 x24;
+} Demo;
+
+extern f32 D_002E4590;
+extern f32 D_002E4594;
+extern f32 D_002E4598;
+extern f32 D_010F6C10;
+extern Obj *D_011444D8;
+extern f32 D_01144500; /* time of the messages */
+extern u16 D_01144510; /* number of the message */
+extern s32 D_01144520;
+extern s16 D_01144528;
+extern s16 D_01144530;
+extern s16 D_01144538;
+extern s16 D_01144540;
+extern u8 *D_01144548;
+extern Obj *D_01144550[];
+extern Frame D_011448D0;
+extern Frame D_01144C30;
+extern s32 D_01144F98;
+extern s32 D_01144FA0;
+extern f32 D_01144FA8;
+extern f32 D_01144FB0;
+extern s32 D_01144FB8;
+extern s32 D_011C1E80[];
+extern u8 D_01236267;
 void DdsPlayCamera(void);
-void DdsPlayLight(void);
-void DdsPlayCharacter(void);
-void DramaDemoFade(void);
-void DramaDemoNumber(void);
+void DdsPlayCharacter(s32);
+void DdsPlayKey(void);
+void DdsPlayLight(s32);
+s16 DdsReadShort(void);
+void DramaDemoAnimationStart(s16 *);
+f32 DramaDemoFade(void);
+s32 DramaDemoNumber(void);
 void fontClear(void);
-void fontMessageNum(void);
-void shGetDT(void);
+void fontMessageNum(s32 *, u16);
+void func_00183D20(s32, f32 *, f32 *, f32, f32);
+void func_00279C90(Obj *);
+void *func_002984B8(void *, void *, u32);
+s32 func_002C1C60(f32);
+void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
+void sh2gfw_Set_SpotLight(f32 *, f32 *, f32 *, f32, f32, f32, s32);
+f32 shGetDT(void);
 void shResetDF(void);
-void func_00279C90(void);
-void shSdStat(void);
-void func_002984B8(void);
-void func_002C1C60(void);
-asm void DdsPlay(void) {
-    addiu $sp, $sp, -144
-    sq $ra, 0x40($sp)
-    sq $s2, 0x30($sp)
-    sq $s1, 0x20($sp)
-    sq $s0, 0x10($sp)
-    swc1 $f21, 0x4($sp)
-    swc1 $f20, 0x0($sp)
-    paddub $s0, $a0, $zero
-    jal DramaDemoFade
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144C30) */
-    .word 0xC42C4C30 /* lwc1 $f12, %lo(D_01144C30)($at) */
-    jal func_002C1C60
-    nop
-    paddub $s1, $v0, $zero
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-    .word 0xC42C4FB0 /* lwc1 $f12, %lo(D_01144FB0)($at) */
-    jal func_002C1C60
-    nop
-    slt $at, $s1, $v0
+s32 shSdStat(void);
+void vbCalcViewScreenMatrix(void);
+void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
+void vcSetEventCamParamRefView(f32 *, void *, f32 *, void *, f32, s32);
+
+#pragma fast_fptosi on
+#define CUR D_011448D0
+#define PREV D_01144C30
+#define MIX(field) (CUR.field * t + PREV.field * (1.0f - t))
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x102000AA /* beqz $at, .L001BBBA4 */
+#define LIGHT_ON(i) (CUR.light[i].on != 0)
 #else
-    .word 0x102000C0 /* beqz $at, .L001BBBA4 */
+#define LIGHT_ON(i) (PREV.light[i].on != 0)
 #endif
-    nop
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
+#define FLOOR(x) ((f32)fpToInt(x)) /* used twice in a row in the original */
+
+/* the next byte of the script */
+static inline u8 next(void) {
+    u8 *p = D_01144548;
+    u8 c = *p;
+
+    D_01144548 = p + 1;
+    return c;
+}
+
+/* plays one picture of a cutscene; 1 when it is over */
+s32 DdsPlay(Demo *o) {
+    VuVec a;
+    VuVec b;
+    VuVec color;
+    VuVec dir;
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 prev;
+    u16 key;
+    u8 c;
+    f32 time;
+    f32 t;
+    f32 fov;
+    f32 x;
+    f32 y;
+    f32 z;
+
+    DramaDemoFade();
+    prev = func_002C1C60(PREV.time);
+    if (func_002C1C60(D_01144FB0) > prev) {
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
+        s32 step;
+        s32 done;
+
+        step = 1;
+        done = 0;
+        for (;;) {
+            key = DdsReadShort();
+            D_01144548 -= 2;
+            time = key;
+            if (key == 0xFFFF) {
+                done = 1;
+            } else if (time > 1.0f + D_01144FB0) {
+                done = 1;
+            } else {
+                step = 1;
+            }
+            if (step != 0) {
+                if ((D_01144FB8 >> 2) & 1) {
+                    DramaDemoAnimationStart(o->x8);
+                    D_01144FB8 &= ~4;
+                }
+                if (D_01144FB8 & 1) {
+                    for (i = 0; i < D_01144520; i++) {
+                        if (D_01144550[i]->kind == 0x100 || D_01144550[i]->kind == 0x101 || D_01144550[i]->kind == 0x102 || D_01144550[i]->kind == 0x103) {
+                            D_011444D8 = D_01144550[i];
+                                            D_01144FB8 |= 0x400;
+                        }
+                    }
+                    D_01144FB8 &= ~1;
+                }
+                func_002984B8(&PREV, &CUR, sizeof(Frame));
+                D_01144FB8 &= ~2;
+                step = 0;
+            }
+            if (done != 0) {
+                break;
+            }
+            D_01144548 += 2;
+            for (;;) {
+                c = next();
+                if (c == 0xFF) {
+                    break;
+                }
+                if (c == 0) {
+                    DdsPlayKey();
+                } else if (c == 1) {
+                    DdsPlayCamera();
+                } else if (c - 2 < D_01144540) {
+                    DdsPlayLight(c - 2);
+                } else {
+                    DdsPlayCharacter(c - D_01144540 - 2);
+                }
+            }
+        }
 #else
-    addiu $s1, $zero, 0x1
-    paddub $s2, $zero, $zero
-    jal DdsReadShort
-    nop
-    andi $a0, $v0, 0xFFFF
-    .word 0x3C010114 /* lui $at, %hi(D_01144548) */
-    .word 0x8C224548 /* lw $v0, %lo(D_01144548)($at) */
-    addiu $v0, $v0, -2
-    .word 0x3C010114 /* lui $at, %hi(D_01144548) */
-    .word 0xAC224548 /* sw $v0, %lo(D_01144548)($at) */
-    .word 0x04800006 /* bltz $a0, .L001BB8EC */
-    nop
-    mtc1 $a0, $f0
-    nop
-    cvt.s.w $f2, $f0
-    .word 0x10000008 /* b .L001BB908 */
-    nop
-    srl $v1, $a0, 1
-    andi $v0, $a0, 0x1
-    .word 0x00621825 /* or $v1, $v1, $v0 */
-    mtc1 $v1, $f0
-    nop
-    cvt.s.w $f2, $f0
-    add.s $f2, $f2, $f2
-    andi $v1, $a0, 0xFFFF
-    ori $v0, $zero, 0xFFFF
-    .word 0x14620004 /* bne $v1, $v0, .L001BB924 */
-    nop
-    addiu $s2, $zero, 0x1
-    .word 0x1000000E /* b .L001BB958 */
-    nop
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f1
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-    .word 0xC4204FB0 /* lwc1 $f0, %lo(D_01144FB0)($at) */
-    add.s $f0, $f1, $f0
-    c.le.s $f2, $f0
-    nop
-    .word 0x45010004 /* bc1t .L001BB954 */
-    nop
-    addiu $s2, $zero, 0x1
-    .word 0x10000002 /* b .L001BB958 */
-    nop
-    addiu $s1, $zero, 0x1
-    .word 0x12200063 /* beqz $s1, .L001BBAE8 */
-    nop
+        if ((D_01144FB8 >> 2) & 1) {
+            DramaDemoAnimationStart(o->x8);
+            D_01144FB8 &= ~4;
+        }
+        if (D_01144FB8 & 1) {
+            for (i = 0; i < D_01144520; i++) {
+                if (D_01144550[i]->kind == 0x100 || D_01144550[i]->kind == 0x101 || D_01144550[i]->kind == 0x102 || D_01144550[i]->kind == 0x103) {
+                    func_00279C90(D_01144550[i]);
+                }
+            }
+            D_01144FB8 &= ~1;
+        }
+        for (;;) {
+            D_01144FB8 &= ~2;
+            key = DdsReadShort();
+            D_01144548 -= 2;
+            time = key;
+            if (key == 0xFFFF || time > 1.0f + D_01144FB0) {
+                break;
+            }
+            func_002984B8(&PREV, &CUR, sizeof(Frame));
+            D_01144548 += 2;
+            for (;;) {
+                c = next();
+                if (c == 0xFF) {
+                    break;
+                }
+                if (c == 0) {
+                    DdsPlayKey();
+                } else if (c == 1) {
+                    DdsPlayCamera();
+                } else if (c - 2 < D_01144540) {
+                    DdsPlayLight(c - 2);
+                } else {
+                    DdsPlayCharacter(c - D_01144540 - 2);
+                }
+            }
+        }
 #endif
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
-    sra $v0, $v0, 2
-    andi $v0, $v0, 0x1
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x1040000A /* beqz $v0, .L001BB9A0 */
-#else
-    .word 0x1040000B /* beqz $v0, .L001BB9A0 */
-#endif
-    nop
-    lw $a0, 0x8($s0)
-    jal DramaDemoAnimationStart
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
-    addiu $v0, $zero, -5
-    and $v0, $v1, $v0
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-#else
-    nop
-#endif
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
-    andi $v0, $v0, 0x1
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x1040003A /* beqz $v0, .L001BBAB0 */
-#else
-    .word 0x10400040 /* beqz $v0, .L001BBAB0 */
-#endif
-    nop
-    paddub $s1, $zero, $zero
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x1000002C /* b .L001BBA80 */
-#else
-    .word 0x10000031 /* b .L001BBA80 */
-#endif
-    nop
-    sll $a0, $s1, 2
-    la $v0, D_01144550
-    addu $v0, $v0, $a0
-    lw $v0, 0x0($v0)
-    lh $v1, 0x10($v0)
-    addiu $v0, $zero, 0x100
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x10620019 /* beq $v1, $v0, .L001BBA48 */
-#else
-    .word 0x1062001A /* beq $v1, $v0, .L001BBA48 */
-#endif
-    nop
-    la $v0, D_01144550
-    addu $v0, $v0, $a0
-    lw $v0, 0x0($v0)
-    lh $v1, 0x10($v0)
-    addiu $v0, $zero, 0x101
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x10620011 /* beq $v1, $v0, .L001BBA48 */
-#else
-    .word 0x10620012 /* beq $v1, $v0, .L001BBA48 */
-#endif
-    nop
-    la $v0, D_01144550
-    addu $v0, $v0, $a0
-    lw $v0, 0x0($v0)
-    lh $v1, 0x10($v0)
-    addiu $v0, $zero, 0x102
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x10620009 /* beq $v1, $v0, .L001BBA48 */
-#else
-    .word 0x1062000A /* beq $v1, $v0, .L001BBA48 */
-#endif
-    nop
-    la $v0, D_01144550
-    addu $v0, $v0, $a0
-    lw $v0, 0x0($v0)
-    lh $v1, 0x10($v0)
-    addiu $v0, $zero, 0x103
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x14620009 /* bne $v1, $v0, .L001BBA78 */
-#else
-    .word 0x1462000E /* bne $v1, $v0, .L001BBA78 */
-#endif
-    nop
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    sll $v1, $s1, 2
-#else
-    nop
-    sll $v1, $s1, 2
-#endif
-    la $v0, D_01144550
-    addu $v0, $v0, $v1
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x8C440000 /* lw $4, 0x0($2) */
-    .word 0x0C0A6F70 /* jal func_00279C90 */
-    nop
-    nop
-#else
-    lw $v0, 0x0($v0)
-    .word 0x3C010114 /* lui $at, %hi(D_011444D8) */
-    .word 0xAC2244D8 /* sw $v0, %lo(D_011444D8)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
-    ori $v0, $v0, 0x400
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
-#endif
-    addiu $s1, $s1, 0x1
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144520) */
-    .word 0x8C224520 /* lw $v0, %lo(D_01144520)($at) */
-    slt $v0, $s1, $v0
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x1440FFD1 /* bnez $v0, .L001BB9C0 */
-#else
-    .word 0x1440FFCC /* bnez $v0, .L001BB9C0 */
-#endif
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
-    addiu $v0, $zero, -2
-    and $v0, $v1, $v0
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x3C010113 /* lui %hi(D_01144FB8) */
-    .word 0x8C23C2B8 /* lw %lo(D_01144FB8) */
-    addiu $v0, $zero, -3
-    .word 0x00621024 /* and v0,v1,v0 */
-    .word 0x3C010113 /* lui %hi(D_01144FB8) */
-    .word 0xAC22C2B8 /* sw %lo(D_01144FB8) */
-    .word 0x0C06E010 /* jal func_001BAB40 */
-    nop
-    andi $a0, $v0, 0xFFFF
-    .word 0x3C010113 /* lui %hi(D_01144548) */
-    .word 0x8C22B840 /* lw %lo(D_01144548) */
-    addiu $v0, $v0, -2
-    .word 0x3C010113 /* lui %hi(D_01144548) */
-    .word 0xAC22B840 /* sw %lo(D_01144548) */
-    .word 0x04800006 /* bltz a0,0x1e0 */
-    nop
-    mtc1 $a0, $f0
-    nop
-    .word 0x468000A0 /* cvt.s.w $f2,$f0 */
-    .word 0x10000008 /* beq zero,zero,0x1fc */
-    nop
-    srl $v1, $a0, 1
-    andi $v0, $a0, 0x1
-    or $v1, $v1, $v0
-    mtc1 $v1, $f0
-    nop
-    .word 0x468000A0 /* cvt.s.w $f2,$f0 */
-    .word 0x46021080 /* add.s $f2,$f2,$f2 */
-    andi $v1, $a0, 0xFFFF
-    ori $v0, $zero, 0xFFFF
-    .word 0x1062003D /* beq v1,v0,0x2fc */
-    nop
-    lui $v0, 0x3F80
-    mtc1 $v0, $f1
-    .word 0x3C010113 /* lui %hi(D_01144FB0) */
-    .word 0xC420C2B0 /* lwc1 %lo(D_01144FB0) */
-    .word 0x46000800 /* add.s $f0,$f1,$f0 */
-    .word 0x46001036 /* c.le.s $f2,$f0 */
-    nop
-    .word 0x45000034 /* bc1f 0x2fc */
-#endif
-    nop
-    .word 0x3C020114 /* lui $v0, %hi(D_01144C30) */
-    .word 0x24444C30 /* addiu $a0, $v0, %lo(D_01144C30) */
-    .word 0x3C020114 /* lui $v0, %hi(D_011448D0) */
-    .word 0x244548D0 /* addiu $a1, $v0, %lo(D_011448D0) */
-    addiu $a2, $zero, 0x360
-    jal func_002984B8
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x8C22B840 /* lw %lo(D_01144548) */
-    .word 0x24420002 /* addiu $2, $2, 0x2 */
-#else
-    .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
-    addiu $v0, $zero, -3
-    and $v0, $v1, $v0
-#endif
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0xAC22B840 /* sw %lo(D_01144548) */
-#else
-    .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
-    paddub $s1, $zero, $zero
-    .word 0x1640002E /* bnez $s2, .L001BBBA4 */
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144548) */
-    .word 0x8C224548 /* lw $v0, %lo(D_01144548)($at) */
-    addiu $v0, $v0, 0x2
-    .word 0x3C010114 /* lui $at, %hi(D_01144548) */
-    .word 0xAC224548 /* sw $v0, %lo(D_01144548)($at) */
-    nop
-#endif
-    .word 0x3C010114 /* lui $at, %hi(D_01144548) */
-    .word 0x8C224548 /* lw $v0, %lo(D_01144548)($at) */
-    lbu $v1, 0x0($v0)
-    addiu $v0, $v0, 0x1
-    .word 0x3C010114 /* lui $at, %hi(D_01144548) */
-    .word 0xAC224548 /* sw $v0, %lo(D_01144548)($at) */
-    addiu $v0, $zero, 0xFF
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    .word 0x1062FFC3 /* beq $v1, $v0, .L001BB8B0 */
-#else
-    .word 0x1062FF62 /* beq $v1, $v0, .L001BB8B0 */
-#endif
-    nop
-    andi $v1, $v1, 0xFF
-    .word 0x14600005 /* bnez $v1, .L001BBB48 */
-    nop
-    jal DdsPlayKey
-    nop
-    .word 0x1000FFF1 /* b .L001BBB08 */
-    nop
-    addiu $v0, $zero, 0x1
-    .word 0x14620005 /* bne $v1, $v0, .L001BBB64 */
-    nop
-    jal DdsPlayCamera
-    nop
-    .word 0x1000FFEA /* b .L001BBB08 */
-    nop
-    addiu $a0, $v1, -2
-    .word 0x3C010114 /* lui $at, %hi(D_01144540) */
-    .word 0x84224540 /* lh $v0, %lo(D_01144540)($at) */
-    slt $at, $a0, $v0
-    .word 0x10200005 /* beqz $at, .L001BBB8C */
-    nop
-    jal DdsPlayLight
-    nop
-    .word 0x1000FFE0 /* b .L001BBB08 */
-    nop
-    subu $v0, $v1, $v0
-    addiu $a0, $v0, -2
-    jal DdsPlayCharacter
-    nop
-    .word 0x1000FFDA /* b .L001BBB08 */
-    nop
-    .word 0x3C010123 /* lui $at, %hi(D_01236267) */
-    .word 0x90236267 /* lbu $v1, %lo(D_01236267)($at) */
-    addiu $v0, $zero, 0x1
-    .word 0x10620006 /* beq $v1, $v0, .L001BBBCC */
-    nop
+    }
+    if (D_01236267 == 1 || D_01144FA0 == 0x4D) {
+        if (o->message != 0) {
+            if (fpToInt(D_01144500) > o->message[D_01144510].end) {
+                fontClear();
+                D_01144510++;
+                D_01144FB8 &= ~8;
+            }
+            if (fpToInt(D_01144500) > o->message[D_01144510].start && !((D_01144FB8 >> 3) & 1)) {
+                fontMessageNum(D_011C1E80, o->firstMessage + D_01144510);
+                D_01144FB8 |= 8;
+            }
+        }
+    }
+    if (D_01144FB8 & 1) {
+        t = 0.0f;
+    } else {
+        t = D_01144FB0 - FLOOR(FLOOR(D_01144FB0));
+    }
+    for (i = 0; i < 3; i++) {
+        a[i] = MIX(eye[i]);
+        b[i] = MIX(target[i]);
+    }
+    a[0] += o->x20;
+    a[2] += o->x24;
+    b[0] += o->x20;
+    b[2] += o->x24;
+    a[3] = b[3] = 1.0f;
+    {
+        f32 roll;
+
+        roll = MIX(roll);
+        fov = MIX(fov);
+        vcSetEventCamParamRefView(a, 0, b, 0, roll, 1);
+    }
+    /* the 2001 releases have one value less in this table */
+    switch (DramaDemoNumber()) {
+    case 7:
+        D_010F6C10 = 1.14702f * fov * V2001(D_002E4590, D_002E4594);
+        break;
+    case 0x5D:
+        D_010F6C10 = 1.14702f * fov * V2001(D_002E4594, D_002E4598);
+        break;
+    case 0x5A:
+        D_010F6C10 = 1.14702f * fov * V2001(D_002E4594, D_002E4598);
+        break;
 #ifndef VERSION_2001
-    .word 0x3C010114 /* lui $at, %hi(demo_number) */
-    .word 0x8C234FA0 /* lw $v1, %lo(demo_number)($at) */
-#elif defined(VERSION_PAL)
-    .word 0x3C010113 /* lui %hi(D_01144FA0) */
-    .word 0x8C232FA0 /* lw %lo(D_01144FA0) */
-#else
-    .word 0x3C010113 /* lui %hi(D_01144FA0) */
-    .word 0x8C23C2A0 /* lw %lo(D_01144FA0) */
+    case 0x64:
+        D_010F6C10 = 1.14702f * fov * D_002E4598;
+        break;
 #endif
-    addiu $v0, $zero, 0x4D
-    .word V2001A(0x1462003E, 0x1462003C) /* bne $v1, $v0, .L001BBCC0 */
-    nop
-    lw $v1, 0xC($s0)
-    .word V2001A(0x1060003B, 0x10600039) /* beqz $v1, .L001BBCC0 */
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144500) */
-    .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    nop
+    default:
+        D_010F6C10 = 1.14702f * fov;
+        break;
+    }
+    vbCalcViewScreenMatrix();
+    vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
+    i = 0;
+    for (n = 0; n < D_01144538; n++) {
+        if (LIGHT_ON(i)) {
+            for (j = 0; j < 3; j++) {
+                a[j] = MIX(light[i].pos[j]);
+                color[j] = MIX(light[i].color[j]);
+            }
+            x = MIX(light[i].x40);
+            y = MIX(light[i].x44);
+            func_00183D20(n, a, color, x, y);
+        }
+        i++;
+    }
+    for (n = 0; n < D_01144530; n++) {
+        if (LIGHT_ON(i)) {
+            for (j = 0; j < 3; j++) {
+                a[j] = MIX(light[i].pos[j]);
+                b[j] = MIX(light[i].target[j]);
+                color[j] = MIX(light[i].color[j]);
+            }
+            vuSub(dir, b, a);
+            vuNormalize(dir, dir);
+            x = MIX(light[i].x40);
+            y = MIX(light[i].x44);
+            z = MIX(light[i].x48);
+            a[3] = 1.0f;
+            dir[3] = 0.0f;
+            sh2gfw_Set_SpotLight(dir, a, color, x, y, z, 0);
+        }
+        i++;
+    }
+    for (n = 0; n < D_01144528; n++) {
+        if (LIGHT_ON(i)) {
+            for (j = 0; j < 3; j++) {
+                a[j] = MIX(light[i].pos[j]);
+                color[j] = MIX(light[i].color[j]);
+            }
+            vuZero(dir);
+            vuSub(dir, dir, a);
+            vuNormalize(dir, dir);
+            dir[3] = 0.0f;
+            sh2gfw_Set_PallarelLight(dir, color, n + 1);
+        }
+        i++;
+    }
+    for (i = 0; i < D_01144520; i++) {
+        D_01144550[i]->x20 = o->x20 + CUR.chara[i].pos[0] * t + PREV.chara[i].pos[0] * (1.0f - t);
+        D_01144550[i]->x24 = MIX(chara[i].pos[1]);
+        D_01144550[i]->x28 = o->x24 + CUR.chara[i].pos[2] * t + PREV.chara[i].pos[2] * (1.0f - t);
+        D_01144550[i]->x34 = 3.1415927f;
+    }
+#if !defined(VERSION_2001) || defined(VERSION_PAL)
+    if ((D_01144FB8 >> 10) & 1) {
+        func_00279C90(D_011444D8);
+        D_01144FB8 &= ~0x400;
+    }
 #endif
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-    mfc1 $a0, $f0
-    .word 0x3C010114 /* lui $at, %hi(D_01144510) */
-    .word 0x94224510 /* lhu $v0, %lo(D_01144510)($at) */
-    sll $v0, $v0, 2
-    addu $v0, $v0, $v1
-    lhu $v0, 0x2($v0)
-    slt $at, $v0, $a0
-    .word 0x1020000E /* beqz $at, .L001BBC40 */
-    nop
-    jal fontClear
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144510) */
-    .word 0x94224510 /* lhu $v0, %lo(D_01144510)($at) */
-    addiu $v0, $v0, 0x1
-    .word 0x3C010114 /* lui $at, %hi(D_01144510) */
-    .word 0xA4224510 /* sh $v0, %lo(D_01144510)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
-    addiu $v0, $zero, -9
-    and $v0, $v1, $v0
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144500) */
-    .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    nop
-#endif
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-    mfc1 $a1, $f0
-    .word 0x3C010114 /* lui $at, %hi(D_01144510) */
-    .word 0x94244510 /* lhu $a0, %lo(D_01144510)($at) */
-    sll $v1, $a0, 2
-    lw $v0, 0xC($s0)
-    addu $v0, $v0, $v1
-    lhu $v0, 0x0($v0)
-    slt $at, $v0, $a1
-    .word 0x10200013 /* beqz $at, .L001BBCC0 */
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
-    sra $v0, $v0, 3
-    andi $v0, $v0, 0x1
-    .word 0x1440000D /* bnez $v0, .L001BBCC0 */
-    nop
-    lh $v0, 0x10($s0)
-    addu $v0, $v0, $a0
-    andi $a1, $v0, 0xFFFF
-    .word 0x3C02011C /* lui $v0, %hi(D_011C1E80) */
-    .word 0x24441E80 /* addiu $a0, $v0, %lo(D_011C1E80) */
-    jal fontMessageNum
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
-    ori $v0, $v0, 0x8
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
-    andi $v0, $v0, 0x1
-    .word 0x10400004 /* beqz $v0, .L001BBCE0 */
-    nop
-    mtc1 $zero, $f20
-    .word V2001A(0x10000011, 0x1000000A) /* b .L001BBD20 */
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-    .word 0xC4204FB0 /* lwc1 $f0, %lo(D_01144FB0)($at) */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    nop
-#endif
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mfc1 $v0, $f0
-    mtc1 $v0, $f0
-    nop
-#endif
-    cvt.s.w $f0, $f0
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mfc1 $v0, $f0
-#endif
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-    .word 0xC4214FB0 /* lwc1 $f1, %lo(D_01144FB0)($at) */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mtc1 $v0, $f0
-    nop
-#endif
-    cvt.s.w $f0, $f0
-    sub.s $f20, $f1, $f0
-    paddub $s1, $zero, $zero
-    .word V2001A(0x1000001E, 0x1000001F) /* b .L001BBDA0 */
-    nop
-    sll $a0, $s1, 2
-    la $v0, D_011448E0
-    addu $v0, $v0, $a0
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144C40
-    addu $v1, $v0, $a0
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f1, $f0, $f20
-    lwc1 $f0, 0x0($v1)
-    madd.s $f0, $f0, $f1
-    addu $v1, $a0, $sp
-    swc1 $f0, 0x50($v1)
-    la $v0, D_011448F0
-    addu $v0, $v0, $a0
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144C50
-    addu $v0, $v0, $a0
-    lwc1 $f0, 0x0($v0)
-    madd.s $f0, $f0, $f1
-    swc1 $f0, 0x60($v1)
-    addiu $s1, $s1, 0x1
-#if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
-    nop
-#endif
-    slti $v0, $s1, 0x3
-    .word V2001A(0x1440FFE1, 0x1440FFE0) /* bnez $v0, .L001BBD2C */
-    nop
-    lwc1 $f1, 0x20($s0)
-    lwc1 $f0, 0x50($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x50($sp)
-    lwc1 $f1, 0x24($s0)
-    lwc1 $f0, 0x58($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x58($sp)
-    lwc1 $f1, 0x20($s0)
-    lwc1 $f0, 0x60($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x60($sp)
-    lwc1 $f1, 0x24($s0)
-    lwc1 $f0, 0x68($sp)
-    add.s $f0, $f0, $f1
-    swc1 $f0, 0x68($sp)
-    lui $v0, (0x3F800000 >> 16)
-    sw $v0, 0x6C($sp)
-    sw $v0, 0x5C($sp)
-    .word 0x3C010114 /* lui $at, %hi(D_01144900) */
-    .word 0xC4204900 /* lwc1 $f0, %lo(D_01144900)($at) */
-    mula.s $f0, $f20
-    mtc1 $v0, $f0
-    nop
-    sub.s $f1, $f0, $f20
-    .word 0x3C010114 /* lui $at, %hi(D_01144C60) */
-    .word 0xC4204C60 /* lwc1 $f0, %lo(D_01144C60)($at) */
-    madd.s $f12, $f0, $f1
-    .word 0x3C010114 /* lui $at, %hi(D_01144904) */
-    .word 0xC4204904 /* lwc1 $f0, %lo(D_01144904)($at) */
-    mula.s $f0, $f20
-    .word 0x3C010114 /* lui $at, %hi(D_01144C64) */
-    .word 0xC4204C64 /* lwc1 $f0, %lo(D_01144C64)($at) */
-    madd.s $f21, $f0, $f1
-    addiu $a0, $sp, 0x50
-    paddub $a1, $zero, $zero
-    addiu $a2, $sp, 0x60
-    paddub $a3, $zero, $zero
-    addiu $t0, $zero, 0x1
-    jal vcSetEventCamParamRefView
-    nop
-    jal DramaDemoNumber
-    nop
-    addiu $v1, $zero, V2001(0x64, 0x5A)
-    .word V2001(0x10430030, 0x10430021) /* beq $v0, $v1, .L001BBF20 */
-    nop
-    addiu $v1, $zero, V2001(0x5A, 0x5D)
-    .word V2001(0x10430021, 0x10430012) /* beq $v0, $v1, .L001BBEF0 */
-    nop
-    addiu $v1, $zero, V2001(0x5D, 0x7)
-    .word V2001(0x10430012, 0x10430003) /* beq $v0, $v1, .L001BBEC0 */
-    nop
-#ifndef VERSION_2001
-    addiu $v1, $zero, 0x7
-    .word 0x10430003 /* beq $v0, $v1, .L001BBE90 */
-    nop
-    .word 0x10000031 /* b .L001BBF50 */
-    nop
-    lui $v0, (0x3F92D18D >> 16)
-    ori $v0, $v0, (0x3F92D18D & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f21
-    .word 0x3C01002E /* lui $at, %hi(D_002E4590) */
-    .word 0xC4204590 /* lwc1 $f0, %lo(D_002E4590)($at) */
-    mul.s $f0, $f1, $f0
-    .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
-    .word 0xE4206C10 /* swc1 $f0, %lo(D_010F6C10)($at) */
-#endif
-    .word V2001(0x1000002C, 0x10000025) /* b .L001BBF6C */
-    nop
-    lui $v0, (0x3F92D18D >> 16)
-    ori $v0, $v0, (0x3F92D18D & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f21
-    .word 0x3C01002E /* lui $at, %hi(D_002E4594) */
-    .word 0xC4204594 /* lwc1 $f0, %lo(D_002E4594)($at) */
-    mul.s $f0, $f1, $f0
-    .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
-    .word 0xE4206C10 /* swc1 $f0, %lo(D_010F6C10)($at) */
-    .word 0x10000020 /* b .L001BBF6C */
-    nop
-    lui $v0, (0x3F92D18D >> 16)
-    ori $v0, $v0, (0x3F92D18D & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f21
-    .word 0x3C01002E /* lui $at, %hi(D_002E4594) */
-#ifndef VERSION_2001
-    .word 0xC4204594 /* lwc1 $f0, %lo(D_002E4594)($at) */
-#elif defined(VERSION_PAL)
-    .word 0xC4209154 /* lwc1 %lo(D_002E44C4) */
-#else
-    .word 0xC4207244 /* lwc1 %lo(D_002E44C4) */
-#endif
-    mul.s $f0, $f1, $f0
-    .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
-    .word 0xE4206C10 /* swc1 $f0, %lo(D_010F6C10)($at) */
-    .word 0x10000014 /* b .L001BBF6C */
-    nop
-    lui $v0, (0x3F92D18D >> 16)
-    ori $v0, $v0, (0x3F92D18D & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f1, $f0, $f21
-    .word 0x3C01002E /* lui $at, %hi(D_002E4598) */
-    .word 0xC4204598 /* lwc1 $f0, %lo(D_002E4598)($at) */
-    mul.s $f0, $f1, $f0
-    .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
-    .word 0xE4206C10 /* swc1 $f0, %lo(D_010F6C10)($at) */
-    .word 0x10000008 /* b .L001BBF6C */
-    nop
-    lui $v0, (0x3F92D18D >> 16)
-    ori $v0, $v0, (0x3F92D18D & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    mul.s $f0, $f0, $f21
-    .word 0x3C01010F /* lui $at, %hi(D_010F6C10) */
-    .word 0xE4206C10 /* swc1 $f0, %lo(D_010F6C10)($at) */
-    jal vbCalcViewScreenMatrix
-    nop
-    paddub $a0, $zero, $zero
-    paddub $a1, $zero, $zero
-    paddub $a2, $zero, $zero
-    paddub $a3, $zero, $zero
-    paddub $t0, $zero, $zero
-    paddub $t1, $zero, $zero
-    paddub $t2, $zero, $zero
-    paddub $t3, $zero, $zero
-    jal vcMoveAndSetCamera
-    nop
-    paddub $s1, $zero, $zero
-    paddub $s2, $zero, $zero
-    .word V2001(0x10000058, 0x10000057) /* b .L001BC108 */
-    nop
-    sll $v0, $s1, 1
-    addu $v0, $v0, $s1
-    sll $v1, $v0, 5
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    la $v0, D_01144950 + 0x10
-#else
-    la $v0, D_01144CC0
-#endif
-    addu $v0, $v0, $v1
-    lw $v0, 0x0($v0)
-    .word V2001(0x1040004D, 0x1040004C) /* beqz $v0, .L001BC100 */
-    nop
-    paddub $a0, $zero, $zero
-    .word V2001(0x10000026, 0x10000025) /* b .L001BC070 */
-    nop
-    sll $v0, $s1, 1
-    addu $v0, $v0, $s1
-    sll $a2, $v0, 5
-    la $v0, D_01144910
-    addu $v0, $v0, $a2
-    sll $a1, $a0, 2
-    addu $v0, $a1, $v0
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144C70
-    addu $v0, $v0, $a2
-    addu $v1, $a1, $v0
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f1, $f0, $f20
-    lwc1 $f0, 0x0($v1)
-    madd.s $f0, $f0, $f1
-    addu $v1, $a1, $sp
-    swc1 $f0, 0x50($v1)
-    la $v0, D_01144940
-    addu $v0, $v0, $a2
-    addu $v0, $a1, $v0
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144CA0
-    addu $v0, $v0, $a2
-    addu $v0, $a1, $v0
-    lwc1 $f0, 0x0($v0)
-    madd.s $f0, $f0, $f1
-    swc1 $f0, 0x70($v1)
-    addiu $a0, $a0, 0x1
-#ifndef VERSION_2001
-    nop
-#endif
-    slti $v0, $a0, 0x3
-    .word V2001(0x1440FFD9, 0x1440FFDA) /* bnez $v0, .L001BBFDC */
-    nop
-    sll $v0, $s1, 1
-    addu $v0, $v0, $s1
-    sll $a0, $v0, 5
-    la $v0, D_01144950
-    addu $v0, $v0, $a0
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144CB0
-    addu $v1, $v0, $a0
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f1, $f0, $f20
-    lwc1 $f0, 0x0($v1)
-    madd.s $f12, $f0, $f1
-    la $v0, D_01144954
-    addu $v0, $v0, $a0
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144CB4
-    addu $v0, $v0, $a0
-    lwc1 $f0, 0x0($v0)
-    madd.s $f13, $f0, $f1
-    paddub $a0, $s2, $zero
-    addiu $a1, $sp, 0x50
-    addiu $a2, $sp, 0x70
-    jal func_00183D20
-    nop
-    nop
-    addiu $s1, $s1, 0x1
-    addiu $s2, $s2, 0x1
-    .word 0x3C010114 /* lui $at, %hi(D_01144538) */
-    .word 0x84224538 /* lh $v0, %lo(D_01144538)($at) */
-    slt $v0, $s2, $v0
-    .word V2001(0x1440FFA5, 0x1440FFA6) /* bnez $v0, .L001BBFAC */
-    nop
-    paddub $s2, $zero, $zero
-    .word 0x1000007F /* b .L001BC320 */
-    nop
-    sll $v0, $s1, 1
-    addu $v0, $v0, $s1
-    sll $v1, $v0, 5
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    la $v0, D_01144950 + 0x10
-#else
-    la $v0, D_01144CC0
-#endif
-    addu $v0, $v0, $v1
-    lw $v0, 0x0($v0)
-    .word 0x10400074 /* beqz $v0, .L001BC318 */
-    nop
-    paddub $a0, $zero, $zero
-    .word 0x10000033 /* b .L001BC220 */
-    nop
-    sll $v0, $s1, 1
-    addu $v0, $v0, $s1
-    sll $v1, $v0, 5
-    la $v0, D_01144910
-    addu $a1, $v0, $v1
-    sll $v0, $a0, 2
-    addu $a1, $v0, $a1
-    lwc1 $f0, 0x0($a1)
-    mula.s $f0, $f20
-    la $a1, D_01144C70
-    addu $a1, $a1, $v1
-    addu $a2, $v0, $a1
-    lui $a1, (0x3F800000 >> 16)
-    mtc1 $a1, $f0
-    nop
-    sub.s $f1, $f0, $f20
-    lwc1 $f0, 0x0($a2)
-    madd.s $f0, $f0, $f1
-    addu $a2, $v0, $sp
-    swc1 $f0, 0x50($a2)
-    la $a1, D_01144920
-    addu $a1, $a1, $v1
-    addu $a1, $v0, $a1
-    lwc1 $f0, 0x0($a1)
-    mula.s $f0, $f20
-    la $a1, D_01144C80
-    addu $a1, $a1, $v1
-    addu $a1, $v0, $a1
-    lwc1 $f0, 0x0($a1)
-    madd.s $f0, $f0, $f1
-    swc1 $f0, 0x60($a2)
-    la $a1, D_01144940
-    addu $a1, $a1, $v1
-    addu $a1, $v0, $a1
-    lwc1 $f0, 0x0($a1)
-    mula.s $f0, $f20
-    la $a1, D_01144CA0
-    addu $v1, $a1, $v1
-    addu $v0, $v0, $v1
-    lwc1 $f0, 0x0($v0)
-    madd.s $f0, $f0, $f1
-    swc1 $f0, 0x70($a2)
-    addiu $a0, $a0, 0x1
-    nop
-    slti $v0, $a0, 0x3
-    .word 0x1440FFCC /* bnez $v0, .L001BC158 */
-    nop
-    addiu $a0, $sp, 0x80
-    addiu $v0, $sp, 0x60
-    addiu $a1, $sp, 0x50
-    lqc2 $vf4, 0x0($v0)
-    lqc2 $vf5, 0x0($a1)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a0)
-    lqc2 $vf4, 0x0($a0)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-    sqc2 $vf4, 0x0($a0)
-    sll $v0, $s1, 1
-    addu $v0, $v0, $s1
-    sll $a2, $v0, 5
-    la $v0, D_01144950
-    addu $v0, $v0, $a2
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144CB0
-    addu $v0, $v0, $a2
-    lui $v1, (0x3F800000 >> 16)
-    mtc1 $v1, $f0
-    nop
-    sub.s $f1, $f0, $f20
-    lwc1 $f0, 0x0($v0)
-    madd.s $f12, $f0, $f1
-    la $v0, D_01144954
-    addu $v0, $v0, $a2
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144CB4
-    addu $v0, $v0, $a2
-    lwc1 $f0, 0x0($v0)
-    madd.s $f13, $f0, $f1
-    la $v0, D_01144958
-    addu $v0, $v0, $a2
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144CB8
-    addu $v0, $v0, $a2
-    lwc1 $f0, 0x0($v0)
-    madd.s $f14, $f0, $f1
-    sw $v1, 0x5C($sp)
-    sw $zero, 0x8C($sp)
-    addiu $a2, $sp, 0x70
-    paddub $a3, $zero, $zero
-    jal sh2gfw_Set_SpotLight
-    nop
-    nop
-    addiu $s1, $s1, 0x1
-    addiu $s2, $s2, 0x1
-    .word 0x3C010114 /* lui $at, %hi(D_01144530) */
-    .word 0x84224530 /* lh $v0, %lo(D_01144530)($at) */
-    slt $v0, $s2, $v0
-    .word 0x1440FF7E /* bnez $v0, .L001BC128 */
-    nop
-    paddub $s2, $zero, $zero
-    .word 0x1000004B /* b .L001BC468 */
-    nop
-    sll $v0, $s1, 1
-    addu $v0, $v0, $s1
-    sll $v1, $v0, 5
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-    la $v0, D_01144950 + 0x10
-#else
-    la $v0, D_01144CC0
-#endif
-    addu $v0, $v0, $v1
-    lw $v0, 0x0($v0)
-    .word 0x10400040 /* beqz $v0, .L001BC460 */
-    nop
-    paddub $a0, $zero, $zero
-    .word 0x10000025 /* b .L001BC400 */
-    nop
-    sll $v0, $s1, 1
-    addu $v0, $v0, $s1
-    sll $a2, $v0, 5
-    la $v0, D_01144910
-    addu $v0, $v0, $a2
-    sll $a1, $a0, 2
-    addu $v0, $a1, $v0
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144C70
-    addu $v0, $v0, $a2
-    addu $v1, $a1, $v0
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f1, $f0, $f20
-    lwc1 $f0, 0x0($v1)
-    madd.s $f0, $f0, $f1
-    addu $v1, $a1, $sp
-    swc1 $f0, 0x50($v1)
-    la $v0, D_01144940
-    addu $v0, $v0, $a2
-    addu $v0, $a1, $v0
-    lwc1 $f0, 0x0($v0)
-    mula.s $f0, $f20
-    la $v0, D_01144CA0
-    addu $v0, $v0, $a2
-    addu $v0, $a1, $v0
-    lwc1 $f0, 0x0($v0)
-    madd.s $f0, $f0, $f1
-    swc1 $f0, 0x70($v1)
-    addiu $a0, $a0, 0x1
-    slti $v0, $a0, 0x3
-    .word 0x1440FFDA /* bnez $v0, .L001BC370 */
-    nop
-    addiu $a0, $sp, 0x80
-    sq $zero, 0x0($a0)
-    addiu $v0, $sp, 0x50
-    lqc2 $vf4, 0x0($a0)
-    lqc2 $vf5, 0x0($v0)
-    vsub.xyzw $vf4, $vf4, $vf5
-    sqc2 $vf4, 0x0($a0)
-    lqc2 $vf4, 0x0($a0)
-    vmul.xyz $vf5, $vf4, $vf4
-    vaddy.x $vf5, $vf5, $vf5y
-    vaddz.x $vf5, $vf5, $vf5z
-    vrsqrt $Q, $vf0w, $vf5x
-    vwaitq
-    vmulq.xyz $vf4, $vf4, $Q
-    sqc2 $vf4, 0x0($a0)
-    sw $zero, 0x8C($sp)
-    addiu $a2, $s2, 0x1
-    addiu $a1, $sp, 0x70
-    jal sh2gfw_Set_PallarelLight
-    nop
-    nop
-    addiu $s1, $s1, 0x1
-    addiu $s2, $s2, 0x1
-    .word 0x3C010114 /* lui $at, %hi(D_01144528) */
-    .word 0x84224528 /* lh $v0, %lo(D_01144528)($at) */
-    slt $v0, $s2, $v0
-    .word 0x1440FFB2 /* bnez $v0, .L001BC340 */
-    nop
-    paddub $s1, $zero, $zero
-    .word 0x10000041 /* b .L001BC588 */
-    nop
-    sll $v1, $s1, 5
-    la $v0, D_01144B50
-    addu $v0, $v0, $v1
-    lwc1 $f0, 0x0($v0)
-    mul.s $f1, $f0, $f20
-    lwc1 $f0, 0x20($s0)
-    adda.s $f0, $f1
-    la $v0, D_01144EB0
-    addu $a0, $v0, $v1
-    lui $v0, (0x3F800000 >> 16)
-    mtc1 $v0, $f0
-    nop
-    sub.s $f2, $f0, $f20
-    lwc1 $f0, 0x0($a0)
-    madd.s $f0, $f0, $f2
-    sll $v0, $s1, 2
-    la $a0, D_01144550
-    addu $a0, $a0, $v0
-    lw $a0, 0x0($a0)
-    swc1 $f0, 0x20($a0)
-    la $a0, D_01144B54
-    addu $a0, $a0, $v1
-    lwc1 $f0, 0x0($a0)
-    mula.s $f0, $f20
-    la $a0, D_01144EB4
-    addu $a0, $a0, $v1
-    lwc1 $f0, 0x0($a0)
-    madd.s $f0, $f0, $f2
-    la $a0, D_01144550
-    addu $a0, $a0, $v0
-    lw $a0, 0x0($a0)
-    swc1 $f0, 0x24($a0)
-    la $a0, D_01144B58
-    addu $a0, $a0, $v1
-    lwc1 $f0, 0x0($a0)
-    mul.s $f1, $f0, $f20
-    lwc1 $f0, 0x24($s0)
-    adda.s $f0, $f1
-    la $a0, D_01144EB8
-    addu $v1, $a0, $v1
-    lwc1 $f0, 0x0($v1)
-    madd.s $f0, $f0, $f2
-    la $v1, D_01144550
-    addu $v1, $v1, $v0
-    lw $v1, 0x0($v1)
-    swc1 $f0, 0x28($v1)
-    lui $v1, (0x40490FDB >> 16)
-    ori $a0, $v1, (0x40490FDB & 0xFFFF)
-    la $v1, D_01144550
-    addu $v0, $v1, $v0
-    lw $v0, 0x0($v0)
-    sw $a0, 0x34($v0)
-    addiu $s1, $s1, 0x1
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144520) */
-    .word 0x8C224520 /* lw $v0, %lo(D_01144520)($at) */
-    slt $v0, $s1, $v0
-    .word 0x1440FFBC /* bnez $v0, .L001BC488 */
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-#if defined(VERSION_2001) && !defined(VERSION_PAL)
-#else
-    .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
-    sra $v0, $v0, 10
-    andi $v0, $v0, 0x1
-    .word 0x1040000B /* beqz $v0, .L001BC5DC */
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_011444D8) */
-    .word 0x8C2444D8 /* lw $a0, %lo(D_011444D8)($at) */
-    jal func_00279C90
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
-    addiu $v0, $zero, -1025
-    and $v0, $v1, $v0
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-#endif
-    .word 0xC4204FB0 /* lwc1 $f0, %lo(D_01144FB0)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144C30) */
-    .word 0xE4204C30 /* swc1 $f0, %lo(D_01144C30)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C224FB8 /* lw $v0, %lo(D_01144FB8)($at) */
-    sra $v0, $v0, 5
-    andi $v0, $v0, 0x1
-    .word 0x10400015 /* beqz $v0, .L001BC654 */
-    nop
-    jal shSdStat
-    nop
-    andi $v1, $v0, 0xF0
-    addiu $v0, $zero, 0x10
-    .word 0x10620007 /* beq $v1, $v0, .L001BC634 */
-    nop
-    jal shSdStat
-    nop
-    andi $v1, $v0, 0xF0
-    addiu $v0, $zero, 0x50
-    .word 0x14620009 /* bne $v1, $v0, .L001BC654 */
-    nop
-    jal shResetDF
-    nop
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0x8C234FB8 /* lw $v1, %lo(D_01144FB8)($at) */
-    addiu $v0, $zero, -33
-    and $v0, $v1, $v0
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB8) */
-    .word 0xAC224FB8 /* sw $v0, %lo(D_01144FB8)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-    .word 0xC4214FB0 /* lwc1 $f1, %lo(D_01144FB0)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144FA8) */
-    .word 0xC4204FA8 /* lwc1 $f0, %lo(D_01144FA8)($at) */
-    c.lt.s $f1, $f0
-    nop
-    .word 0x45000011 /* bc1f .L001BC6B4 */
-    nop
-    jal shGetDT
-    nop
-    lui $v0, (0x41F00000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-    .word 0xC4204FB0 /* lwc1 $f0, %lo(D_01144FB0)($at) */
-    add.s $f0, $f0, $f1
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-    .word 0xE4204FB0 /* swc1 $f0, %lo(D_01144FB0)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144F98) */
-    .word 0x8C224F98 /* lw $v0, %lo(D_01144F98)($at) */
-    addiu $v0, $v0, 0x1
-    .word 0x3C010114 /* lui $at, %hi(D_01144F98) */
-    .word 0xAC224F98 /* sw $v0, %lo(D_01144F98)($at) */
-    jal shGetDT
-    nop
-    lui $v0, (0x41F00000 >> 16)
-    mtc1 $v0, $f1
-    nop
-    mul.s $f1, $f1, $f0
-    .word 0x3C010114 /* lui $at, %hi(D_01144500) */
-    .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
-    add.s $f0, $f0, $f1
-    .word 0x3C010114 /* lui $at, %hi(D_01144500) */
-    .word 0xE4204500 /* swc1 $f0, %lo(D_01144500)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-    .word 0xC4214FB0 /* lwc1 $f1, %lo(D_01144FB0)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144FA8) */
-    .word 0xC4204FA8 /* lwc1 $f0, %lo(D_01144FA8)($at) */
-    c.lt.s $f1, $f0
-    nop
-    .word 0x45010004 /* bc1t .L001BC70C */
-    nop
-    addiu $v0, $zero, 0x1
-    .word V2001A(0x1000004A, 0x10000033) /* b .L001BC830 */
-    nop
-    .word 0x460008A4 /* .word 0x460008A4 # cvt.w.s $f2, $f1 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mfc1 $v0, $f2
-    mtc1 $v0, $f0
-    nop
-    cvt.s.w $f0, $f0
-#else
-    .word 0x46801020 /* cvt.s.w $f0,$f2 */
-#endif
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mfc1 $v0, $f0
-    mtc1 $v0, $f0
-    nop
-#endif
-    cvt.s.w $f0, $f0
-    sub.s $f1, $f1, $f0
-    lui $v0, (0x3F7FF972 >> 16)
-    ori $v0, $v0, (0x3F7FF972 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    .word 0x4501000F /* bc1t .L001BC790 */
-    nop
-    mfc1 $v0, $f2
-    mtc1 $v0, $f0
-#elif defined(VERSION_PAL)
-    .word 0x4501000A /* bc1t 0xeb4 */
-#else
-    .word 0x4501000A /* bc1t 0xe1c */
-#endif
-    nop
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    cvt.s.w $f0, $f0
-#else
-    .word 0x46801020 /* cvt.s.w $f0,$f2 */
-#endif
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mfc1 $v1, $f0
-#endif
-    lui $v0, (0x3F800000 >> 16)
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mtc1 $v0, $f1
-    mtc1 $v1, $f0
-#else
-    mtc1 $v0, $f1
-#endif
-    nop
-    cvt.s.w $f0, $f0
-    add.s $f0, $f1, $f0
-    .word 0x3C010114 /* lui $at, %hi(D_01144FB0) */
-    .word 0xE4204FB0 /* swc1 $f0, %lo(D_01144FB0)($at) */
-    .word 0x3C010114 /* lui $at, %hi(D_01144500) */
-    .word 0xC4204500 /* lwc1 $f0, %lo(D_01144500)($at) */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    nop
-#endif
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mfc1 $v0, $f0
-    mtc1 $v0, $f0
-    nop
-#endif
-    cvt.s.w $f0, $f0
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mfc1 $v0, $f0
-#endif
-    .word 0x3C010114 /* lui $at, %hi(D_01144500) */
-    .word 0xC4224500 /* lwc1 $f2, %lo(D_01144500)($at) */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mtc1 $v0, $f0
-    nop
-#endif
-    cvt.s.w $f0, $f0
-    sub.s $f1, $f2, $f0
-    lui $v0, (0x3F7FF972 >> 16)
-    ori $v0, $v0, (0x3F7FF972 & 0xFFFF)
-    mtc1 $v0, $f0
-    nop
-    c.le.s $f1, $f0
-    nop
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    .word 0x45010010 /* bc1t .L001BC82C */
-#elif defined(VERSION_PAL)
-    .word 0x4501000B /* bc1t 0xf20 */
-#else
-    .word 0x4501000B /* bc1t 0xe88 */
-#endif
-    nop
-    .word 0x46001024 /* .word 0x46001024 # cvt.w.s $f0, $f2 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mfc1 $v0, $f0
-    mtc1 $v0, $f0
-    nop
-#endif
-    cvt.s.w $f0, $f0
-    .word 0x46000024 /* .word 0x46000024 # cvt.w.s $f0, $f0 # 00000000 <InstrIdType: CPU_COP1_FPUS> */
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mfc1 $v1, $f0
-#endif
-    lui $v0, (0x3F800000 >> 16)
-#if (!defined(VERSION_2001)) && !defined(VERSION_SAIGO)
-    mtc1 $v0, $f1
-    mtc1 $v1, $f0
-#else
-    mtc1 $v0, $f1
-#endif
-    nop
-    cvt.s.w $f0, $f0
-    add.s $f0, $f1, $f0
-    .word 0x3C010114 /* lui $at, %hi(D_01144500) */
-    .word 0xE4204500 /* swc1 $f0, %lo(D_01144500)($at) */
-    paddub $v0, $zero, $zero
-    lq $ra, 0x40($sp)
-    lq $s2, 0x30($sp)
-    lq $s1, 0x20($sp)
-    lq $s0, 0x10($sp)
-    lwc1 $f21, 0x4($sp)
-    lwc1 $f20, 0x0($sp)
-    addiu $sp, $sp, 0x90
-    jr $ra
-    nop
+    PREV.time = D_01144FB0;
+    if (((D_01144FB8 >> 5) & 1) && ((shSdStat() & 0xF0) == 0x10 || (shSdStat() & 0xF0) == 0x50)) {
+        shResetDF();
+        D_01144FB8 &= ~0x20;
+    }
+    if (D_01144FB0 < D_01144FA8) {
+        D_01144FB0 += 30.0f * shGetDT();
+        D_01144F98++;
+    }
+    D_01144500 += 30.0f * shGetDT();
+    if (!(D_01144FB0 < D_01144FA8)) {
+        return 1;
+    }
+    if (D_01144FB0 - FLOOR(FLOOR(D_01144FB0)) > 0.9999f) {
+        D_01144FB0 = 1.0f + FLOOR(FLOOR(D_01144FB0));
+    }
+    if (D_01144500 - FLOOR(FLOOR(D_01144500)) > 0.9999f) {
+        D_01144500 = 1.0f + FLOOR(FLOOR(D_01144500));
+    }
+    return 0;
 }

@@ -3502,3 +3502,16 @@ Later findings on the same work:
 - `func_001AA600` renews all shadow lights of a frame: lights on characters (`D_011367FC`, 16 entries) and on the map (`D_0113683C`, 4 entries), one
   part per kind of light. The length passed to `sh2shd_renew_char_man_for_spot` is never set. The 2001 releases have no exception for stage 0x10 and
   test the character ids 0x800 to 0x808 instead of 0x80A.
+
+## DdsPlay and six vector functions as C (2027-01-01)
+
+`DdsPlay` (001BB850, the player of the drama demo data) is C in all seven versions, as are 00125ED0, 00284FC0, 00284FE0,
+00285000, 00285030 and 00285050 (distance, add, scale, normalise, cross and dot product; the same inline VU0 helpers
+as elsewhere, so these were C functions around inline assembly, not assembly files).
+
+- USA and Japan 2001 run the start-of-scene part of `DdsPlay` (start the animation, free the remains of killed
+  characters) once per call, before the loop over the key frames. Europe 2001 and later do it again on every key frame.
+- USA and Japan 2001 look at the light switches of the current frame, later versions at those of the previous frame.
+- The comparison of single functions hides address words, and it also hid a wrong branch target here. Only the
+  linked build showed it. A single difference on an address line must not be taken as harmless before the full check.
+
