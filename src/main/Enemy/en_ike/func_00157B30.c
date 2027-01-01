@@ -4,7 +4,6 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
@@ -47,12 +46,11 @@ inline float fabsf(register float x) {
     return x;
 }
 
-#define SC M2C_FIELD(dp, s8 **, 0x20)
 s32 enIKEGetDamageMotion(EnLOCAL_DATA *dp) {
     s32 n;
     f32 v[4] __attribute__((aligned(16)));
 
-    n = (fabsf(shAngleRegulate(shAtanV(SC + 0x120) - M2C_FIELD(SC, f32 *, 0x34))) > 1.5707964f) ? 0 : 1;
+    n = (fabsf(shAngleRegulate(shAtanV((s8 *)dp->scp + 0x120) - dp->scp->rot.y)) > 1.5707964f) ? 0 : 1;
     enGetSkeletonVector(v, dp, 0xC);
     if (v[1] < -150.0f) {
         n += 2;

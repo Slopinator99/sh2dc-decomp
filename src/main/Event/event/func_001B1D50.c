@@ -5,68 +5,74 @@
  * EventListElement is still called from asm and other files through the address symbols tools/link.py gives it. */
 /* EventListElement (src/Event/event.c, beta debug symbols, exact) */
 #include "types.h"
+#include "stage_data.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 static s32 EventListElement(s8 *arg0, u32 arg1) {
     switch (arg1) {
     case 1:
-        return (M2C_FIELD(arg0, s32 *, 0) >> 0x1F) & 1;
+        return (((Event_List *)arg0)->flag >> 0x1F) & 1;
     case 2:
-        return (M2C_FIELD(arg0, s32 *, 0) >> 0x1E) & 1;
+        return (((Event_List *)arg0)->flag >> 0x1E) & 1;
     case 3:
-        return (M2C_FIELD(arg0, s32 *, 0) >> 0x10) & 0x3FFF;
+        return (((Event_List *)arg0)->flag >> 0x10) & 0x3FFF;
     case 4:
-        return (M2C_FIELD(arg0, s32 *, 0) >> 0xF) & 1;
+        return (((Event_List *)arg0)->flag >> 0xF) & 1;
     case 5:
-        return (M2C_FIELD(arg0, s32 *, 0) >> 0xE) & 1;
+        return (((Event_List *)arg0)->flag >> 0xE) & 1;
     case 6:
-        return M2C_FIELD(arg0, s32 *, 0) & 0x3FFF;
+        return ((Event_List *)arg0)->flag & 0x3FFF;
     case 7:
-        return (M2C_FIELD(arg0, s32 *, 4) >> 0x1C) & 0xF;
+        return (((Event_List *)arg0)->cond >> 0x1C) & 0xF;
     case 8:
-        return (M2C_FIELD(arg0, s32 *, 4) >> 0x10) & 0xFFF;
+        return (((Event_List *)arg0)->cond >> 0x10) & 0xFFF;
     case 9:
-        return (M2C_FIELD(arg0, s32 *, 4) >> 0xC) & 0xF;
+        return (((Event_List *)arg0)->cond >> 0xC) & 0xF;
     case 10:
-        return (M2C_FIELD(arg0, s32 *, 4) >> 4) & 0xFF;
+        return (((Event_List *)arg0)->cond >> 4) & 0xFF;
     case 11:
-        return (M2C_FIELD(arg0, s32 *, 4) >> 3) & 1;
+        return (((Event_List *)arg0)->cond >> 3) & 1;
     case 12:
-        return (M2C_FIELD(arg0, s32 *, 4) >> 2) & 1;
+        return (((Event_List *)arg0)->cond >> 2) & 1;
     case 13:
-        return (M2C_FIELD(arg0, s32 *, 8) >> 0x1C) & 0xF;
+        return (((Event_List *)arg0)->rslt0 >> 0x1C) & 0xF;
     case 14:
-        return (M2C_FIELD(arg0, s32 *, 8) >> 0x10) & 0xFFF;
+        return (((Event_List *)arg0)->rslt0 >> 0x10) & 0xFFF;
     case 15:
-        return (M2C_FIELD(arg0, s32 *, 8) >> 0xC) & 0xF;
+        return (((Event_List *)arg0)->rslt0 >> 0xC) & 0xF;
     case 16:
-        return (M2C_FIELD(arg0, s32 *, 8) >> 5) & 0x7F;
+        return (((Event_List *)arg0)->rslt0 >> 5) & 0x7F;
     case 17:
-        return (M2C_FIELD(arg0, s32 *, 8) >> 4) & 1;
+        return (((Event_List *)arg0)->rslt0 >> 4) & 1;
     case 18:
-        return (M2C_FIELD(arg0, s32 *, 0xC) >> 0x16) & 0x3F;
+        return (((Event_List *)arg0)->rslt1 >> 0x16) & 0x3F;
     case 19:
-        return (M2C_FIELD(arg0, s32 *, 0xC) >> 0xE) & 0x7F;
+        return (((Event_List *)arg0)->rslt1 >> 0xE) & 0x7F;
     case 20:
-        return (M2C_FIELD(arg0, s32 *, 0xC) >> 0xE) & 0xFF;
+        return (((Event_List *)arg0)->rslt1 >> 0xE) & 0xFF;
     case 21:
-        return (M2C_FIELD(arg0, s32 *, 0xC) >> 0xE) & 0xFF;
+        return (((Event_List *)arg0)->rslt1 >> 0xE) & 0xFF;
     case 22:
-        return M2C_FIELD(arg0, s32 *, 0xC) & 0x3FFF;
+        return ((Event_List *)arg0)->rslt1 & 0x3FFF;
     default:
         return 0;
     }
 }
-static s32 ItemListElement(s8 *arg0, s32 arg1) {
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0xC];
+    /* 0x0C */ u32 x0C;
+} Unk1B1D50;
+static s32 ItemListElement(Unk1B1D50 *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
-        return (M2C_FIELD(arg0, u32 *, 0xC) >> 0x1D) & 7;
+        return (arg0->x0C >> 0x1D) & 7;
     case 1:
-        return (M2C_FIELD(arg0, u32 *, 0xC) >> 0x1A) & 7;
+        return (arg0->x0C >> 0x1A) & 7;
     case 2:
-        return (M2C_FIELD(arg0, u32 *, 0xC) >> 0x14) & 0x1F;
+        return (arg0->x0C >> 0x14) & 0x1F;
     case 3:
-        return M2C_FIELD(arg0, u32 *, 0xC) & 0x3FFF;
+        return arg0->x0C & 0x3FFF;
     default:
         return 0;
     }
@@ -237,7 +243,7 @@ s32 EventExecItem(void) {
     case 0:
         e = D_011377A0[3] + ((D_011376E0 - 0x400) * 0x10);
         func_0011FF20(D_003FF780, 1);
-        D_011376B0 = M2C_FIELD(D_003FF780, f32 *, 0x24);
+        D_011376B0 = ((SubCharacter *)D_003FF780)->pos.y;
         if (D_011376B0 - CharToFloat2((char *)e + 8) < 100.0f) {
             func_002794A0(0x4E21);
             D_01137728 = 4;
@@ -264,8 +270,8 @@ s32 EventExecItem(void) {
         break;
     case 1:
         e = D_011377A0[3] + ((D_011376E0 - 0x400) * 0x10);
-        a = ItemListElement((s8 *)e, 0);
-        D_011377B0[(ItemListElement((s8 *)e, 3) + 1) >> 5] |= 1 << ((ItemListElement((s8 *)e, 3) + 1) & 0x1F);
+        a = ItemListElement((Unk1B1D50 *)e, 0);
+        D_011377B0[(ItemListElement((Unk1B1D50 *)e, 3) + 1) >> 5] |= 1 << ((ItemListElement((Unk1B1D50 *)e, 3) + 1) & 0x1F);
         func_001B74E0(D_002E2E90[a].a);
         func_001C4030(&D_011D1E80, D_002E2E90[a].b);
         func_00198A60(0x2B21, 1.0f, 0);
@@ -277,7 +283,7 @@ s32 EventExecItem(void) {
         e = D_011377A0[3] + ((D_011376E0 - 0x400) * 0x10);
         if ((func_001C42C0() == -2) || (D_01137710 != 0)) {
             func_001BE010();
-            func_001D16A0(0, D_002E2E90[ItemListElement((s8 *)e, 0)].c, ItemListElement((s8 *)e, 3));
+            func_001D16A0(0, D_002E2E90[ItemListElement((Unk1B1D50 *)e, 0)].c, ItemListElement((Unk1B1D50 *)e, 3));
             D_01137728 = 6;
             D_01137720 = 0;
             D_01137718 = 0;
@@ -404,7 +410,7 @@ void EventResultMovePosition(s32 n) {
     pos[0] = func_001B1FA0(e);
     pos[1] = func_001B1F40(e + 4);
     pos[2] = func_001B1FA0(e + 6);
-    rot = M2C_FIELD(D_003FF780, f32 *, 0x34);
+    rot = ((SubCharacter *)D_003FF780)->rot.y;
     switch (dir) {
     case 0:
         break;

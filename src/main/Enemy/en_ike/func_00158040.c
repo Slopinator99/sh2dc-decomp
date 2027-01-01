@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define M2C_BITWISE(t, e) ((t)(e))
 #define M2C_ERROR(d) (0)
 #define M2C_SYNC() (0)
@@ -12,7 +12,6 @@
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define M2C_BITWISE(t, e) ((t)(e))
 #define M2C_ERROR(d) (0)
 #define M2C_SYNC() (0)
@@ -40,6 +39,6 @@ void enIKESoundSigns(s8 *dp) {
         } while (r == dp[0xDD]);
         dp[0xDD] = r;
 
-        enSoundCall(r + 0x4850, 1.0f, M2C_FIELD(dp, s8 **, 0x20) + 0x20);
+        enSoundCall(r + 0x4850, 1.0f, (s8 *)((EnLOCAL_DATA *)dp)->scp + 0x20);
     }
 }

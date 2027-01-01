@@ -3,7 +3,6 @@
 #include "types.h"
 #include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define M2C_BITWISE(t, e) ((t)(e))
 void enSoundCall(s32, f32, s32);
 f32 shRandF();
@@ -19,7 +18,7 @@ void enONISoundLife(EnLOCAL_DATA *arg0) {
         return;
     }
     if ((arg0->anim == 2) || (temp_f20 = shRandF(), (temp_f20 < (0.2f * shGetDT())))) {
-        enSoundCall(M2C_BITWISE(s32, (2.0f * shRandF())) + 0x3EF6, 1.0f, M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
+        enSoundCall(M2C_BITWISE(s32, (2.0f * shRandF())) + 0x3EF6, 1.0f, *(s32 *)&arg0->scp + 0x20);
         arg0->xAC = 0;
     }
 }

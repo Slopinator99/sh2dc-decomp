@@ -4,15 +4,26 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-static void InitTriangleNormal(void *arg0) {
-    M2C_FIELD(arg0, s64 *, 0) = 0x2000000C;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0x5000000C;
-    M2C_FIELD(arg0, s64 *, 0x10) = 0xB03DC00000008001ULL;
-    M2C_FIELD(arg0, s64 *, 0x18) = 0x0412412412EEULL;
-    M2C_FIELD(arg0, s64 *, 0x28) = 6;
-    M2C_FIELD(arg0, s64 *, 0x38) = 8;
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    /* 0x00 */ s64 x00;
+    /* 0x08 */ s32 x08;
+    /* 0x0C */ s32 x0C;
+    /* 0x10 */ s64 x10;
+    /* 0x18 */ s64 x18;
+    s8 p20[0x8];
+    /* 0x28 */ s64 x28;
+    s8 p30[0x8];
+    /* 0x38 */ s64 x38;
+} Unk12B2C0;
+static void InitTriangleNormal(Unk12B2C0 *arg0) {
+    arg0->x00 = 0x2000000C;
+    arg0->x08 = 0;
+    arg0->x0C = 0x5000000C;
+    arg0->x10 = 0xB03DC00000008001ULL;
+    arg0->x18 = 0x0412412412EEULL;
+    arg0->x28 = 6;
+    arg0->x38 = 8;
 }
 
 static void InitTriangleNormalEnviron(u64 *p) {

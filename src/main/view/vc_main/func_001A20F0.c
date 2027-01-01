@@ -3,6 +3,7 @@
 #include "sh_vu_inline.h"
 #include "sh2_types.h"
 #include "sub_character.h"
+#include "stage_data.h"
 
 f32 shAngleRegulate(f32);
 f32 shSinF(f32);
@@ -12,7 +13,7 @@ f32 vwRet3DLength(f32, f32, f32);
 f32 vcTransRotRoadArea(void *, void *, void *);
 f32 vcRotTransRoadArea(void *, void *, void *);
 extern SubCharacter *D_003FF780;
-extern void * stage;
+extern Stage_Data *stage;
 extern u8 D_01236268;
 
 extern f32 D_003C3620;
@@ -57,7 +58,7 @@ void vcMakeIdealCamPosUseVC_ROAD_DATA(Arg0 *arg0, _VC_WORK *arg1, s32 arg2) {
     } else {
         arg1->cam_chara2ideal_ang_y = shAngleRegulate(var_f0 + temp_f20);
     }
-    if ((*(s32 *)((s8 *)stage + 0x24) == 1) && !(D_003FF780->pos.x < -20000.0f)) {
+    if ((stage->glb_crd == 1) && !(D_003FF780->pos.x < -20000.0f)) {
         var_f20 = 1.75f * *(f32 *)((s8 *)&D_003C3620 + ((arg2 & 0xFF) * 4));
     } else if (D_003FF780->status & 0x20000) {
         var_f20 = 2550.0f;
@@ -94,7 +95,7 @@ void vcMakeIdealCamPosUseVC_ROAD_DATA(Arg0 *arg0, _VC_WORK *arg1, s32 arg2) {
     sp78 = sp60[0];
     sp7C = sp60[2];
     temp_f0_2 = vwRet3DLength(sp78 - arg1->chara_pos[0], temp_f21, sp7C - arg1->chara_pos[2]);
-    if ((*(s32 *)((s8 *)stage + 0x24) == 1) && !(D_003FF780->pos.x < -20000.0f)) {
+    if ((stage->glb_crd == 1) && !(D_003FF780->pos.x < -20000.0f)) {
         temp_a0_2 = (arg2 & 0xFF) * 4;
         var_f3 = 1.75f * *(f32 *)((s8 *)&D_003C3630 + temp_a0_2);
         var_f2 = 1.75f * *(f32 *)((s8 *)&D_003C3640 + temp_a0_2);

@@ -1,26 +1,35 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "Effect2/hh_class_water_90.h"
+#include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_002BDE38(void *, void *);
+s32 func_002BDE38(void *, WaveArea_Infomeation *);
 extern s8 *D_003AA2C0;
 
 typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
 extern V D_01F1CAC0;
 extern V D_01F1CAD0;
 
-s32 func_0028E110(s8 *arg0) {
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x11];
+    /* 0x11 */ s8 x11;
+    s8 p12[0x225E];
+    /* 0x2270 */ s8 *x2270;
+    /* 0x2274 */ s32 x2274;
+} Unk28E110;
+s32 func_0028E110(HH_Object_Water_90 *arg0) {
     V a;
     V b;
 
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s8 *, 0x11) = 0;
+    *(s32 *)&arg0->ST_Defference[1] = 0;
+    ((Unk28E110 *)arg0)->x11 = 0;
     a = D_01F1CAC0;
-    func_002BDE38(arg0 + 0x20, &a);
+    func_002BDE38((s8 *)arg0 + 0x20, (WaveArea_Infomeation *)&a);
     b = D_01F1CAD0;
-    func_002BDE38(arg0 + 0x30, &b);
-    M2C_FIELD(arg0, s32 *, 0x2274) = 0;
-    M2C_FIELD(arg0, s8 **, 0x2270) = arg0 + 0x6D0;
-    D_003AA2C0 = arg0 + 0x6D0;
+    func_002BDE38((s8 *)arg0 + 0x30, (WaveArea_Infomeation *)&b);
+    ((Unk28E110 *)arg0)->x2274 = 0;
+    ((Unk28E110 *)arg0)->x2270 = (s8 *)arg0 + 0x6D0;
+    D_003AA2C0 = (s8 *)arg0 + 0x6D0;
     return 1;
 }

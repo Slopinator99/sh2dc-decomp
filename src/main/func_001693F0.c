@@ -2,16 +2,21 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 typedef struct { f32 x0, z0, x1, z1, cx, cz; s32 pad; } Box;
 extern Box *D_002D4320[];
 extern s32 D_002D4340[];
 s32 enGetPlace(void);
 s32 enGetMode(void);
-f32 *func_00145A10(s8 *);
-s32 func_001693F0(s8 *dp) {
+f32 *func_00145A10(EnLOCAL_DATA *);
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0xE0];
+    /* 0xE0 */ Box *xE0;
+} Unk1693F0;
+s32 func_001693F0(EnLOCAL_DATA *dp) {
     Box *b = D_002D4320[enGetPlace()];
     s32 n = D_002D4340[enGetPlace()];
     f32 *p;
@@ -22,7 +27,7 @@ s32 func_001693F0(s8 *dp) {
     V2001(register s8 *wa;, register f32 *ta;)
     register f32 d;
 
-    if (!(dp[4] & 4) || enGetMode() < 3 || n == 0 || b == NULL) {
+    if (!(((s8 *)dp)[4] & 4) || enGetMode() < 3 || n == 0 || b == NULL) {
         return 0;
     }
     p = func_00145A10(dp);
@@ -43,7 +48,7 @@ s32 func_001693F0(s8 *dp) {
         }
         t[0] = b->cx;
         t[2] = b->cz;
-        wa = M2C_FIELD(dp, s8 **, 0x20);
+        wa = (s8 *)dp->scp;
         asm {
 #ifndef VERSION_2001
             addiu a0, wa, 0x20
@@ -70,7 +75,7 @@ s32 func_001693F0(s8 *dp) {
             .word 0x460300C4 /* sqrt.s f3, f3 */
         }
         if (d <= 1250.0f) {
-            M2C_FIELD(dp, Box **, 0xE0) = b;
+            ((Unk1693F0 *)dp)->xE0 = b;
             return 1;
         }
     }

@@ -2,13 +2,21 @@
 /* viBufEndPut (src/movie/pss_vibuf.c, beta debug symbols, exact) */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_001E9DF0();
 s32 WaitSema();
 
-void viBufEndPut(s8 *arg0, s32 arg1) {
-    WaitSema(M2C_FIELD(arg0, s32 *, 0x40));
-    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x14) + arg1;
-    M2C_FIELD(arg0, s64 *, 0x48) = M2C_FIELD(arg0, s64 *, 0x48) + (s32)arg1;
-    func_001E9DF0(M2C_FIELD(arg0, s32 *, 0x40));
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x14];
+    /* 0x14 */ s32 x14;
+    s8 p18[0x28];
+    /* 0x40 */ s32 x40;
+    s8 p44[0x4];
+    /* 0x48 */ s64 x48;
+} Unk282620;
+void viBufEndPut(Unk282620 *arg0, s32 arg1) {
+    WaitSema(arg0->x40);
+    arg0->x14 = arg0->x14 + arg1;
+    arg0->x48 = arg0->x48 + (s32)arg1;
+    func_001E9DF0(arg0->x40);
 }

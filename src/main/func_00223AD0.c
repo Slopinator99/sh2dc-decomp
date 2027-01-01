@@ -1,3 +1,4 @@
+#include "enemy_work.h"
 extern char EnARMAnime[];
 int enAnimeSet();
 int enAnimeRestart();
@@ -8,7 +9,7 @@ void func_00223AD0(int a0, int a1) {
     int c1;
     int t2;
     int c2;
-    t1 = *(char *)(a0 + 9);
+    t1 = ((EnLOCAL_DATA *)a0)->anim;
     s0 = a0;
     if (a1 != t1) goto L00223AFC;
     c1 = enAnimeRestart();

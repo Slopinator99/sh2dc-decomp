@@ -1,63 +1,60 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "enemy_work.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enCheckDamage();
-void func_00157EF0(s8 *, s32);
-void enInitPath(void *, f32);
-void enSetTimer(s8 *, s32);
-f32 enGetPlayerDirection(s8 *);
-void enMoveAngle(void *, f32);
-f32 enGetPlayerDistance(s8 *);
+void func_00157EF0(EnLOCAL_DATA *, s32);
+void enInitPath(EnPATH_DATA *, f32);
+void enSetTimer(EnLOCAL_DATA *, s32);
+f32 enGetPlayerDirection(EnLOCAL_DATA *);
+void enMoveAngle(EnPATH_DATA *, f32);
+f32 enGetPlayerDistance(EnLOCAL_DATA *);
 void shSinCosV_Scale(void *, f32, f32);
-s32 enIKECanSeePlayer2(s8 *);
-s32 enReduceTimer(s8 *);
+s32 enIKECanSeePlayer2(EnLOCAL_DATA *);
+s32 enReduceTimer(EnLOCAL_DATA *);
 void enIKECheckNearPlayer();
-void enIKESoundSigns(s8 *);
+void enIKESoundSigns(EnLOCAL_DATA *);
 
-#define B(o) M2C_FIELD(dp, s8 *, o)
-#define F(o) M2C_FIELD(dp, f32 *, o)
-#define SC M2C_FIELD(dp, s8 **, 0x20)
-#define SET(m) { B(2) = m; B(3) = 0; }
-void enIKECtrlKick(s8 *dp) {
+void enIKECtrlKick(EnLOCAL_DATA *dp) {
     f32 dist;
     s32 r;
     s32 k;
-    s8 *sc;
+    SubCharacter *sc;
     f32 y, d;
     f32 rad;
 
     if (enCheckDamage() != 0) {
-        SET(9);
+        { dp->mlv = 9; dp->slv = 0; };
         return;
     }
-    if (B(3) == 0) {
+    if (dp->slv == 0) {
         func_00157EF0(dp, 1);
-        sc = SC;
-        enInitPath(dp + 0x24, M2C_FIELD(sc, f32 *, 0x34));
+        sc = dp->scp;
+        enInitPath((EnPATH_DATA *)((s8 *)dp + 0x24), sc->rot.y);
         enSetTimer(dp, 0xB4);
-        B(0xDC) = 0;
-        B(3) += 1;
+        dp->u.ike.direc = 0;
+        dp->slv += 1;
     }
-    F(0x28) = enGetPlayerDirection(dp);
+    dp->path.markangle = enGetPlayerDirection(dp);
     rad = 0.017453292f;
-    enMoveAngle(dp + 0x24, rad);
+    enMoveAngle((EnPATH_DATA *)((s8 *)dp + 0x24), rad);
     dist = enGetPlayerDistance(dp);
     d = V2001(dist - 500.0f, 750.0f - dist);
-    y = F(0x24);
-    M2C_FIELD(SC, f32 *, 0x34) = y;
-    shSinCosV_Scale(dp + 0x40, y, d);
+    y = dp->path.angle;
+    dp->scp->rot.y = y;
+    shSinCosV_Scale((s8 *)dp + 0x40, y, d);
     r = enIKECanSeePlayer2(dp);
     if (r == 3) {
-        SET(7);
+        { dp->mlv = 7; dp->slv = 0; };
     } else if (r == (k = 2)) {
-        SET(6);
+        { dp->mlv = 6; dp->slv = 0; };
     } else if (!(dist <= 1000.0f)) {
-        B(2) = k;
-        B(3) = 0;
+        dp->mlv = k;
+        dp->slv = 0;
     } else if (enReduceTimer(dp) <= 0) {
-        V2001(SET(7), do SET(3) while (0));
+        V2001({ dp->mlv = 7; dp->slv = 0; }, do { dp->mlv = 3; dp->slv = 0; } while (0));
     }
     enIKECheckNearPlayer(dp);
     enIKESoundSigns(dp);

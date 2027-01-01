@@ -1,3 +1,4 @@
+#include "sh2_types.h"
 /* InstanceHierarchyTable_DesignateInstance_Initialize (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 int FreeInstance_Stack_Push();
 int InstanceHierarchyTable_Discard();
@@ -12,7 +13,7 @@ int InstanceHierarchyTable_DesignateInstance_Initialize(int a0, int a1, int a2) 
     int c1;
     int c2;
     int c3;
-    t1 = *(int *)(a2 + 8);
+    t1 = *(int *)&((Object_Instance *)a2)->Element.pResultHandle_Address;
     s1 = a0;
     s0 = a2;
     v0 = t1;

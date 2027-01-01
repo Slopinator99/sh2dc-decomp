@@ -1,19 +1,19 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 enCheckDamage(s8 *);
-s32 enCheckSpray(s8 *);
-void enReduceHP(s8 *);
-void func_00161570(s8 *, s32);
+s32 enCheckDamage(EnLOCAL_DATA *);
+s32 enCheckSpray(EnLOCAL_DATA *);
+void enReduceHP(EnLOCAL_DATA *);
+void func_00161570(EnLOCAL_DATA *, s32);
 s32 enGetMode(void);
-void enSetTimer(s8 *, s32);
-s32 enReduceTimer(s8 *);
+void enSetTimer(EnLOCAL_DATA *, s32);
+s32 enReduceTimer(EnLOCAL_DATA *);
 void enPAPCtrlConfuse(s8 *dp) {
     s8 st;
 
-    if (enCheckDamage(dp)) {
-        if (enCheckSpray(dp)) {
+    if (enCheckDamage((EnLOCAL_DATA *)dp)) {
+        if (enCheckSpray((EnLOCAL_DATA *)dp)) {
             dp[3] = 0;
         } else {
             dp[2] = 5;
@@ -22,16 +22,16 @@ void enPAPCtrlConfuse(s8 *dp) {
         }
     }
     if (dp[3] == 0) {
-        enReduceHP(dp);
-        func_00161570(dp, 2);
+        enReduceHP((EnLOCAL_DATA *)dp);
+        func_00161570((EnLOCAL_DATA *)dp, 2);
         dp[3]++;
     }
     st = dp[3];
-    if (st == 1 && M2C_FIELD(dp, s32 *, 0x14) == -1) {
+    if (st == 1 && ((EnLOCAL_DATA *)dp)->anim_n == -1) {
         dp[3] = st + 1;
-        enSetTimer(dp, 600 - enGetMode() * 90);
+        enSetTimer((EnLOCAL_DATA *)dp, 600 - enGetMode() * 90);
     } else if (st == 2) {
-        if (enReduceTimer(dp) <= 0) {
+        if (enReduceTimer((EnLOCAL_DATA *)dp) <= 0) {
             dp[2] = 0;
             dp[3] = 0;
         }

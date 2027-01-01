@@ -1,7 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-u16 NClusters(s8 *p) {
-    return M2C_FIELD(p, u16 *, 8);
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x8];
+    /* 0x08 */ u16 x08;
+} Unk127A60;
+u16 NClusters(Unk127A60 *p) {
+    return p->x08;
 }

@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "stage_data.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-extern void *stage;
+extern Stage_Data *stage;
 
 s32 BgIsOut(s32 arg0) {
     s32 var_a0;
@@ -10,7 +10,7 @@ s32 BgIsOut(s32 arg0) {
 
     var_a0 = arg0;
     if (var_a0 == 0) {
-        var_a0 = M2C_FIELD(stage, s32 *, 0x24);
+        var_a0 = stage->glb_crd;
     }
     (var_a0 > 0) && (var_a0 < 0x12);
     if (var_a0 == 0x11) {

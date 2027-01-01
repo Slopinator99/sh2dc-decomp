@@ -3,7 +3,6 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s8 *FreeInstance_Stack_Pop(Object_InstanceTable_Infomeation *arg0) {
     Object_Instance *temp_a1;
@@ -17,9 +16,9 @@ s8 *FreeInstance_Stack_Pop(Object_InstanceTable_Infomeation *arg0) {
         arg0->pFreeTable = (struct Object_Instance *)temp_a1->pNext;
         temp_v1 = arg0->pFreeTable;
         if (temp_v1 != NULL) {
-            M2C_FIELD(temp_v1, s32 *, 0x50) = 0;
+            *(s32 *)&temp_v1->pPrev = 0;
         }
-        M2C_FIELD(temp_a1, s32 *, 0x50) = 0;
+        *(s32 *)&temp_a1->pPrev = 0;
         temp_a1->pNext = NULL;
     }
     return (s8 *)var_v0;

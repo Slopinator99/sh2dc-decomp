@@ -3,7 +3,6 @@
 #include "types.h"
 #include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef int u128 __attribute__((mode(TI)));
 s32 enCheckDamage(EnLOCAL_DATA *);
 void func_0016D3C0(EnLOCAL_DATA *, s32);
@@ -21,6 +20,11 @@ s32 enCheckFinishedByHuman(EnLOCAL_DATA *);
 void enTYUCheckNearPlayer(EnLOCAL_DATA *);
 void enTYUSoundMove(EnLOCAL_DATA *);
 void enTYUCheckWall(EnLOCAL_DATA *);
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x34];
+    /* 0x34 */ f32 x34;
+} Unk16AF00;
 void enTYUCtrlChase(EnLOCAL_DATA *dp) {
     s8 *b = (s8 *)dp;
     f32 t;
@@ -42,7 +46,7 @@ void enTYUCtrlChase(EnLOCAL_DATA *dp) {
     enMoveAngle(&dp->path.angle, 0.08726646f);
     t = enTYUGetSpeed() * enCalcSpeedRate((s8 *)dp->scp + 0x20, dp->path.angle, func_00145A10(dp));
     a = dp->path.angle;
-    M2C_FIELD((s8 *)dp->scp, f32 *, 0x34) = a;
+    ((Unk16AF00 *)dp->scp)->x34 = a;
     shSinCosV_Scale((u128 *)&dp->vec, a, t);
     r = enTYUCanSeePlayer(dp);
     if (r == 2) {

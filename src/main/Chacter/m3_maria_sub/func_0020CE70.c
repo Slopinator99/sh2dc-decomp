@@ -2,7 +2,6 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 _AnimeInfo* shCharacterAnimeGetInfo();
 int clPermitColumnExpansion();
 void MariaSetColumn_SetTarget(_CL_HITPOLY_COLUMN* mov, _CL_HITPOLY_COLUMN* atk, float* mov_z, float* atk_z);
@@ -13,6 +12,13 @@ extern unsigned char D_011C1C95;
 extern f32 D_011C1BFC;
 extern f32 D_011C1C2C;
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x20];
+    /* 0x20 */ f32 x20;
+    /* 0x24 */ f32 x24;
+    /* 0x28 */ f32 x28;
+} Unk20CE70;
 void MariaSetColumn_SetTarget(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, f32 *mov_z, f32 *atk_z) {
     _AnimeInfo *temp_v0;
     f32 temp_f0;
@@ -31,24 +37,24 @@ void MariaSetColumn_SetTarget(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, 
     mov->p[3][0] = 0.0f;
     mov->p[3][1] = D_011C1BFC;
     atk->p[3][1] = D_011C1C2C;
-    temp_f0 = M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x20);
+    temp_f0 = ((Unk20CE70 *)*pmaria_sub_status_flag)->x20;
     atk->p[0][0] = temp_f0;
     mov->p[0][0] = temp_f0;
-    temp_f0_2 = M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x28);
+    temp_f0_2 = ((Unk20CE70 *)*pmaria_sub_status_flag)->x28;
     atk->p[1][0] = temp_f0_2;
     mov->p[1][0] = temp_f0_2;
     if (D_011C1C90 != 0) {
-        temp_f0_3 = -50.0f + M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x24);
+        temp_f0_3 = -50.0f + ((Unk20CE70 *)*pmaria_sub_status_flag)->x24;
         atk->p[0][1] = temp_f0_3;
         mov->p[0][1] = temp_f0_3;
-        temp_f0_4 = -150.0f + M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x24);
+        temp_f0_4 = -150.0f + ((Unk20CE70 *)*pmaria_sub_status_flag)->x24;
         atk->p[2][1] = temp_f0_4;
         mov->p[2][1] = temp_f0_4;
     } else {
-        temp_f0_5 = -50.0f + M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x24);
+        temp_f0_5 = -50.0f + ((Unk20CE70 *)*pmaria_sub_status_flag)->x24;
         atk->p[0][1] = temp_f0_5;
         mov->p[0][1] = temp_f0_5;
-        temp_f0_6 = -800.0f + M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x24);
+        temp_f0_6 = -800.0f + ((Unk20CE70 *)*pmaria_sub_status_flag)->x24;
         atk->p[2][1] = temp_f0_6;
         mov->p[2][1] = temp_f0_6;
     }

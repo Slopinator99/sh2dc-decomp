@@ -1,16 +1,21 @@
 #include "types.h"
 #include "version.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 EFCTDelRainDrop();
 extern s32 D_01F27794;
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x164];
+    /* 0x164 */ f32 x164;
+    /* 0x168 */ f32 x168;
+} Unk1F25B10;
 s32 func_01F25B10(void) {
-    s8 *temp_v0;
+    Unk1F25B10 *temp_v0;
 
 #ifndef VERSION_2001
-    temp_v0 = (signed char *)(*(volatile s32 *)0x3FF780);
-    M2C_FIELD(temp_v0, f32 *, 0x164) = M2C_FIELD(temp_v0, f32 *, 0x168);
+    temp_v0 = (Unk1F25B10 *)((signed char *)(*(volatile s32 *)0x3FF780));
+    temp_v0->x164 = temp_v0->x168;
 #endif
     D_01F27794 = 0xF;
     EFCTDelRainDrop();

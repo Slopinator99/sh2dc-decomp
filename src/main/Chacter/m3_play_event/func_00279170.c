@@ -6,7 +6,6 @@
 #include "types.h"
 #include "common.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct {
     char pad0[0x20];
     f32 x;
@@ -32,9 +31,14 @@ f32 shGetDT(void);
 f32 shAtan2(f32, f32);
 void close_to_angle_target(f32 *, f32, f32, f32, f32);
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x4];
+    /* 0x04 */ s32 x04;
+} Unk279170;
 /* PlayerNowDemoEventMode */
 s32 PlayerNowDemoEventMode(void) {
-    return !(M2C_FIELD((int)D_003FF780, s32 *, 4) & 0x2000) ? 0 : 1;
+    return !(((Unk279170 *)((int)D_003FF780))->x04 & 0x2000) ? 0 : 1;
 }
 
 /* PlayerEventDeadAnimeFinish */

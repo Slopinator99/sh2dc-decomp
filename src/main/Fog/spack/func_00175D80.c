@@ -2,7 +2,6 @@
 #pragma opt_common_subs on
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 shQzero(void *, s32);
 s32 spkResetOT();
 extern s32 spack;
@@ -21,6 +20,11 @@ extern s32 *D_0064D814;
 extern s32 *D_0064D818;
 
 typedef int u128 __attribute__((mode(TI)));
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x2];
+    /* 0x02 */ s16 x02;
+} Unk175D80;
 s32 **spkInit(void) {
     u128 sp10;
     u128 *var_v1_2;
@@ -44,7 +48,7 @@ s32 **spkInit(void) {
         var_a0 += 1;
     }
     D_0064D7EC = var_a0;
-    M2C_FIELD(&sp10, s16 *, 2) = 0x1000;
+    ((Unk175D80 *)(&sp10))->x02 = 0x1000;
     var_v1_2 = (u128 *)D_0064D808;
     var_a0_2 = 0;
     while (var_a0_2 < 0x20) {

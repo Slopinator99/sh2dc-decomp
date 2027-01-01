@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 #pragma opt_common_subs on
 #include "types.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s32 clSetCharaHitColumn();
 s32 MariaSetColumn_SetTarget();
@@ -16,7 +16,7 @@ extern f32 D_011C1BF4;
 extern s32 D_011C1C00;
 extern s32 MariaSetHeightDummy;
 
-void MariaSetHitColumn(s8 *arg0) {
+void MariaSetHitColumn(SubCharacter *arg0) {
     u8 sp20[0x30] __attribute__((aligned(16)));
     u8 sp50[0x30] __attribute__((aligned(16)));
     struct { s32 f80; u8 p84[48]; f32 fB4; u8 pB8[0x10]; } sp80_s;
@@ -31,7 +31,7 @@ void MariaSetHitColumn(s8 *arg0) {
     } else {
         clSetCharaHitColumn(&D_011C1BD0, &D_011C1C00, arg0, NULL);
     }
-    M2C_FIELD(arg0, f32 *, 0xA8) = 0.5f * (D_011C1BE4 + D_011C1BF4);
+    arg0->center_y = 0.5f * (D_011C1BE4 + D_011C1BF4);
     GetMariaPartsWorldMatrix(&sp80_s.f80, 9);
-    M2C_FIELD(arg0, f32 *, 0xA4) = sp80_s.fB4;
+    arg0->eye_y = sp80_s.fB4;
 }

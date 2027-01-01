@@ -3,7 +3,6 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 _loadBgMem_SyncUnitL();
 
 s32 _loadBgMem_ClearUnitL(_loadBgMem_UnitL *arg0) {
@@ -16,7 +15,7 @@ s32 _loadBgMem_ClearUnitL(_loadBgMem_UnitL *arg0) {
         return -1;
     case 1:
     case 2:
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        *(s32 *)&arg0->file = 0;
         arg0->unitID = 0;
         arg0->fid = -1;
     case -1:

@@ -2,7 +2,6 @@
 #include "types.h"
 #include "version.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_0027E660();
 s32 SignalSemaPss();
 s32 startDisplay();
@@ -26,6 +25,11 @@ extern s32 D_01222EBC;
 extern s8 *D_01222F00;
 extern s32 D_01223400;
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x4];
+    /* 0x04 */ s32 x04;
+} Unk280CC0;
 u32 pssMain(void) {
     u32 temp_a0;
 
@@ -57,7 +61,7 @@ block_6:
         break;
     case 1:
     case 2:
-        if (readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
+        if (readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04) <= 0) {
             D_01222E90 = 6;
         }
         break;
@@ -66,7 +70,7 @@ block_6:
             D_01222E90 = 4;
             pssMpegPlayStart(temp_a0);
         }
-        if (readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
+        if (readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04) <= 0) {
             D_01222E90 = 6;
         }
         break;
@@ -78,7 +82,7 @@ block_6:
             D_01222EA4 = 1;
             endDisplay(temp_a0);
         }
-        if (readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
+        if (readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04) <= 0) {
             D_01222E90 = 6;
         }
         break;
@@ -90,14 +94,14 @@ block_6:
         } else if (D_01222E94 == 6) {
             D_01222E90 = 6;
         }
-        if (readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
+        if (readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04) <= 0) {
             D_01222E90 = 6;
         }
         break;
     case 6:
 #ifndef VERSION_2001
         if (func_0027E660(temp_a0) == 0) {
-            readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4));
+            readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04);
         } else
 #endif
         {

@@ -289,15 +289,15 @@ void mar_sub_afraid(s8 *p) {
     }
 }
 
-void mar_sub_tired(s8 *p) {
+void mar_sub_tired(SubCharacter *p) {
     f32 t;
 
-    mar_timer_set(4, p);
+    mar_timer_set(4, (s8 *)p);
     D_011C1C84 -= D_011C1D88;
-    t = *(f32 *)(p + 0x164) + 0.5f * D_011C1D80;
-    *(f32 *)(p + 0x164) = t;
-    *(f32 *)(p + 0x164) = (t < 0.0f) ? 0.0f : ((t > *(f32 *)(p + 0x168)) ? *(f32 *)(p + 0x168) : t);
-    *(f32 *)(p + 0x16C) = (100.0f * *(f32 *)(p + 0x164)) / *(f32 *)(p + 0x168);
+    t = p->battle.hp + 0.5f * D_011C1D80;
+    p->battle.hp = t;
+    p->battle.hp = (t < 0.0f) ? 0.0f : ((t > p->battle.hp_max) ? p->battle.hp_max : t);
+    p->battle.hp_rate = (100.0f * p->battle.hp) / p->battle.hp_max;
     MariaSpeedDownToStand((SubCharacter *)p);
     if ((D_011C1C84 < (D_011C1C88 >> 1) && !(*(f32 *)(pmaria_sub_status_flag.p0 + 0x16C) < 50.0f)) || !(D_011C1C58 < 1000.0f)) {
         mar_flg_off(&D_011C1A3C, 0x10);
@@ -305,7 +305,7 @@ void mar_sub_tired(s8 *p) {
     }
 }
 
-void mar_sub_onestep(s8 *p) {
+void mar_sub_onestep(SubCharacter *p) {
     s16 f;
 
     mar_timer_set(1);
@@ -313,14 +313,14 @@ void mar_sub_onestep(s8 *p) {
     MariaSpeedDownToStand((SubCharacter *)p);
     f = shCharacterAnimeFrameGet();
     if (D_011C1A34 == 1) {
-        *(f32 *)(p + 0xB8) = 0.0f;
+        p->spd_roty = 0.0f;
     } else {
-        *(f32 *)(p + 0xB8) = -3.1415927f;
+        p->spd_roty = -3.1415927f;
     }
     if (f > 1 && f < 7) {
-        *(f32 *)(p + 0xAC) = 1.0f;
+        p->spd = 1.0f;
     } else {
-        *(f32 *)(p + 0xAC) = 0.0f;
+        p->spd = 0.0f;
     }
     if (D_011C1A44 & 1) {
         mar_flg_off(&D_011C1A3C, 0x20);
@@ -401,7 +401,7 @@ void mar_sub_run(s8 *p) {
     }
 }
 
-void mar_sub_damage(s8 *p) {
+void mar_sub_damage(SubCharacter *p) {
     u16 *info;
     s16 f;
 
@@ -409,12 +409,12 @@ void mar_sub_damage(s8 *p) {
     mar_timer_set(4);
     MariaSpeedDownToStand((SubCharacter *)p);
     f = shCharacterAnimeFrameGet();
-    if (*(u16 *)(p + 0x130) != 0) {
-        *(f32 *)(p + 0xB8) = shAngleRegulate(shAtan2(*(f32 *)(p + 0x128), *(f32 *)(p + 0x120)) - *(f32 *)(p + 0x34));
+    if (p->battle.id != 0) {
+        p->spd_roty = shAngleRegulate(shAtan2(p->battle.vec[2], p->battle.vec[0]) - p->rot.y);
     } else if (*info == 0x14) {
-        *(f32 *)(p + 0xB8) = 3.1415927f;
+        p->spd_roty = 3.1415927f;
     } else {
-        *(f32 *)(p + 0xB8) = 0.0f;
+        p->spd_roty = 0.0f;
     }
     if (mar_anime_flg_on(2) == 0) {
         switch (*info) {
@@ -423,9 +423,9 @@ void mar_sub_damage(s8 *p) {
         case 26:
         case 34:
             if (f > 1 && f < 7) {
-                *(f32 *)(p + 0xAC) = 1.0f;
+                p->spd = 1.0f;
             } else {
-                *(f32 *)(p + 0xAC) = 0.2f;
+                p->spd = 0.2f;
             }
             break;
         case 21:
@@ -433,9 +433,9 @@ void mar_sub_damage(s8 *p) {
         case 27:
         case 35:
             if (f > 5) {
-                *(f32 *)(p + 0xAC) = 0.3f;
+                p->spd = 0.3f;
             } else if (f > 2) {
-                *(f32 *)(p + 0xAC) = 1.2f;
+                p->spd = 1.2f;
             }
             break;
         case 24:
@@ -446,7 +446,7 @@ void mar_sub_damage(s8 *p) {
         case 41:
         case 46:
             if (f > 1 && f < 0xF) {
-                *(f32 *)(p + 0xAC) = 0.05f * f;
+                p->spd = 0.05f * f;
             }
             break;
         case 25:
@@ -456,7 +456,7 @@ void mar_sub_damage(s8 *p) {
         case 42:
         case 45:
             if (f > 1 && f < 0xF) {
-                *(f32 *)(p + 0xAC) = 0.05f * f;
+                p->spd = 0.05f * f;
             }
             break;
         case 47:

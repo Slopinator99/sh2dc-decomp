@@ -3,7 +3,7 @@
 char *shCharacterAnimeGetInfo();
 
 void enSetAnimeCount(EnLOCAL_DATA *a0, int a1) {
-    char *v = shCharacterAnimeGetInfo(*(int *)((char *)a0 + 0x20));
+    char *v = shCharacterAnimeGetInfo(*(int *)&a0->scp);
     int a = *(unsigned short *)(v + 2);
 
     a0->flag |= 0x80;

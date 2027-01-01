@@ -4,10 +4,9 @@
 #include "version.h"
 #include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enCheckDamage();
 void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32);
-void func_00157EF0(s8 *, s32);
+void func_00157EF0(EnLOCAL_DATA *, s32);
 void enAttackStart(EnLOCAL_DATA *);
 void enFlagSetCritical(EnLOCAL_DATA *);
 void enFlagResetCritical(EnLOCAL_DATA *);
@@ -15,13 +14,11 @@ void enAttackCheck(EnLOCAL_DATA *, s32);
 void enIKECheckNearPlayer();
 void enIKESoundSigns(EnLOCAL_DATA *);
 
-#define B(o) M2C_FIELD(dp, s8 *, o)
-#define SET(m) { B(2) = m; B(3) = 0; }
 void enIKECtrlAttack2(EnLOCAL_DATA *dp) {
     f32 a, b, c, d;
 
     if (enCheckDamage() != 0) {
-        SET(9);
+        { dp->mlv = 9; dp->slv = 0; };
         d = 600.0f;
         a = 150.0f;
         b = 500.0f;
@@ -29,9 +26,9 @@ void enIKECtrlAttack2(EnLOCAL_DATA *dp) {
         enSetNewSize(dp, a, b, c, d);
         return;
     }
-    switch (B(3)) {
+    switch (dp->slv) {
     case 0:
-        func_00157EF0((s8 *)dp, 7);
+        func_00157EF0((EnLOCAL_DATA *)dp, 7);
         enAttackStart(dp);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
         b = 600.0f;
@@ -46,18 +43,18 @@ void enIKECtrlAttack2(EnLOCAL_DATA *dp) {
 #endif
         enSetNewSize(dp, a, b, c, d);
         enFlagSetCritical(dp);
-        B(3) += 1;
+        dp->slv += 1;
     case 1:
         enAttackCheck(dp, V2001(0x3E, 0x38));
         if (dp->anim_n == -1) {
-            SET(2);
+            { dp->mlv = 2; dp->slv = 0; };
             a = 150.0f;
             c = 400.0f;
             d = 600.0f;
             b = V2001S(710.0f, 725.0f, 775.0f);
             enSetNewSize(dp, a, b, c, d);
             enFlagResetCritical(dp);
-            B(0xDF) = 0;
+            dp->u.ike.pipe_count = 0;
         }
         break;
     }

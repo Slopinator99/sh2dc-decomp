@@ -6,6 +6,7 @@
    file. The functions in between stay in their own files or in asm; tools/link.py merges them in. */
 #include "types.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
 
 extern SubCharacter *D_00406590;
@@ -142,9 +143,9 @@ SubCharacter *shCharacterCreate(u32 id, s32 model, s32 anime, s32 clani, s32 chr
     sc = shCharacterGetFreeList();
     sc->kind = chr_id;
     shCharacterInitialize((shCharacter *)sc, id, model);
-    *(s32 *)((s8 *)sc + 0x328) = model;
-    *(s32 *)((s8 *)sc + 0x32C) = anime;
-    *(s32 *)((s8 *)sc + 0x330) = clani;
+    ((SubCharacterDisp *)sc)->model_adr = model;
+    ((SubCharacterDisp *)sc)->anime_adr = anime;
+    ((SubCharacterDisp *)sc)->clani_adr = clani;
     shCharacterSetHandler(sc);
     D_0040659C++;
     return sc;

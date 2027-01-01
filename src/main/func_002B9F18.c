@@ -2,7 +2,6 @@
 #include "types.h"
 #include "version.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
 #ifdef VERSION_2001
 /* 2001 */
@@ -25,18 +24,36 @@ void func_002B9F18(int *p)
 #else
 s32 func_002BA658(void *);
 s32 func_002BA748(void *);
-void func_002B9F18(void *arg0) {
-    void *temp_s0;
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x8];
+    /* 0x08 */ s32 x08;
+    s8 p0C[0x34];
+    /* 0x40 */ void *x40;
+} Unk2B9F18;
+typedef struct {
+    /* 0x00 */ s32 x00;
+    /* 0x04 */ s32 x04;
+    /* 0x08 */ s32 x08;
+    s8 p0C[0x74];
+    /* 0x80 */ s32 x80;
+    s8 p84[0x28];
+    /* 0xAC */ s32 xAC;
+    s8 pB0[0x68];
+    /* 0x118 */ s32 x118;
+} Unk2B9F18_2;
+void func_002B9F18(Unk2B9F18 *arg0) {
+    Unk2B9F18_2 *temp_s0;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 0x40);
-    M2C_FIELD(temp_s0, s32 *, 0) = 0;
-    M2C_FIELD(temp_s0, s32 *, 4) = 0;
-    M2C_FIELD(temp_s0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xAC) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0x80) = -1;
+    temp_s0 = arg0->x40;
+    temp_s0->x00 = 0;
+    temp_s0->x04 = 0;
+    temp_s0->x08 = 0;
+    arg0->x08 = 0;
+    temp_s0->xAC = 0;
+    temp_s0->x80 = -1;
     func_002BA748(temp_s0);
-    M2C_FIELD(temp_s0, s32 *, 0x118) = 0;
+    temp_s0->x118 = 0;
     func_002BA658(temp_s0);
 }
 #endif

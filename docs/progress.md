@@ -3783,3 +3783,16 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - Fields named `xNN` are fillers of ours. In several `HH_Object_*` types the code does use them (`x14[0]`, `x14[1]`): the
   beta has no name for that place.
 - Files that still use `M2C_FIELD`: 244 (from about 300). What is left is mostly local variables, packets and the movie library.
+
+## Readable source: no raw offsets with M2C_FIELD left (2027-01-02)
+
+- No file of the built source uses `M2C_FIELD` any more (only 24 near-miss drafts in `src/nonmatching/` do). About 40 files still
+  write an offset out by hand as `*(T *)((s8 *)p + N)`.
+- Where the type of a pointer was not written down, it was taken from, in this order: the beta's parameter and global types, the
+  typed functions the pointer is passed to, and what all callers pass.
+- 143 files have a small struct of their own (`Unk<address>`, fields `xNN`): only what the code of that file shows. Two such
+  structs can describe the same data. They are marked with a comment.
+- `SubCharacterDisp` (beta) is what follows `SubCharacter` from 0x1F0 on in characters with a model: two animation states, `models`
+  (0x314), `model_adr`, `anime_adr`, `clani_adr` (0x328 to 0x330). The offsets the code uses fit it.
+- `stage` is a `Stage_Data *`; `D_00406594` is the first `SubCharacter` of the list linked by `next`.
+- In some functions giving the variable its real type changes the compiled bytes. There the cast stands at the access.

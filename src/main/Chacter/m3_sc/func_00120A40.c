@@ -1,9 +1,23 @@
 /* shCharacterAnimeIsEnd_ (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x18];
+    /* 0x18 */ s32 x18;
+    s8 p1C[0xC];
+    /* 0x28 */ s16 x28;
+    s8 p2A[0xE];
+    /* 0x38 */ s8 *x38;
+} Unk120A40;
+typedef struct {
+    s8 p00[0x6];
+    /* 0x06 */ u16 x06;
+    /* 0x08 */ u16 x08;
+    /* 0x0A */ u8 x0A;
+} Unk120A40_2;
 s32 shCharacterAnimeIsEnd_(s8 *arg0, s32 arg1) {
-    s8 *temp_a1;
+    Unk120A40_2 *temp_a1;
     s8 *var_a0;
 
     var_a0 = arg0;
@@ -16,12 +30,12 @@ s32 shCharacterAnimeIsEnd_(s8 *arg0, s32 arg1) {
         var_a0 += 0x1F0;
         break;
     }
-    temp_a1 = M2C_FIELD(var_a0, s8 **, 0x38);
-    if (M2C_FIELD(temp_a1, u8 *, 0xA) != 0) {
+    temp_a1 = (Unk120A40_2 *)(((Unk120A40 *)var_a0)->x38);
+    if (temp_a1->x0A != 0) {
         return 0;
     }
-    if (M2C_FIELD(var_a0, s16 *, 0x28) < 0) {
-        return M2C_FIELD(var_a0, s32 *, 0x18) == 0;
+    if (((Unk120A40 *)var_a0)->x28 < 0) {
+        return ((Unk120A40 *)var_a0)->x18 == 0;
     }
-    return M2C_FIELD(var_a0, s32 *, 0x18) == ((M2C_FIELD(temp_a1, u16 *, 8) - M2C_FIELD(temp_a1, u16 *, 6)) << 0xC);
+    return ((Unk120A40 *)var_a0)->x18 == ((temp_a1->x08 - temp_a1->x06) << 0xC);
 }

@@ -2,7 +2,6 @@
 /* PushTriangleNodeArray (src/GFW/gfw_test/sh2gfw_util.c, beta debug symbols, exact) */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
 float GetSF(unsigned short *a0);
 void shCharacterStayModelExecItem();
@@ -2751,19 +2750,24 @@ extern s32 * D_01F22670;
 extern s32 D_01F25434;
 s32 func_002BDE38();
 
-void PushTriangleNodeArray(s8 *arg0, s8 *arg1, s32 arg2) {
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x998];
+    /* 0x998 */ s32 x998;
+} Unk17AA20;
+void PushTriangleNodeArray(Unk17AA20 *arg0, s8 *arg1, s32 arg2) {
     s32 temp_v1;
 
     if (arg2 != 0) {
-        func_002BDE38(arg0 + 0x10, arg1 + 0x10);
-        func_002BDE38(arg0 + 0x60, arg1 + 0x10);
-        func_002BDE38(arg0 + 0xB0, arg1 + 0x10);
-        func_002BDE38(arg0 + 0x20, arg1 + 0x20);
-        func_002BDE38(arg0 + 0x70, arg1 + 0x20);
-        func_002BDE38(arg0 + 0xC0, arg1 + 0x20);
+        func_002BDE38((s8 *)arg0 + 0x10, arg1 + 0x10);
+        func_002BDE38((s8 *)arg0 + 0x60, arg1 + 0x10);
+        func_002BDE38((s8 *)arg0 + 0xB0, arg1 + 0x10);
+        func_002BDE38((s8 *)arg0 + 0x20, arg1 + 0x20);
+        func_002BDE38((s8 *)arg0 + 0x70, arg1 + 0x20);
+        func_002BDE38((s8 *)arg0 + 0xC0, arg1 + 0x20);
     }
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x998);
-    M2C_FIELD(arg0, s32 *, 0x998) = temp_v1 + 1;
-    CopyNode(arg0 + (temp_v1 * 0x50), arg1);
-    M2C_FIELD(arg0, s32 *, 0x998) = M2C_FIELD(arg0, s32 *, 0x998) % 3;
+    temp_v1 = arg0->x998;
+    arg0->x998 = temp_v1 + 1;
+    CopyNode((s8 *)arg0 + (temp_v1 * 0x50), arg1);
+    arg0->x998 = arg0->x998 % 3;
 }

@@ -1,13 +1,14 @@
+#include "enemy_work.h"
 extern char D_00374490[];
 int enAnimeSet();
 int enAnimeRestart();
 
-void func_00213A60(int a0, int a1) {
+void func_00213A60(EnLOCAL_DATA *a0, int a1) {
     int t1;
     int c1;
     int t2;
     int c2;
-    t1 = *(char *)(a0 + 9);
+    t1 = a0->anim;
     if (a1 != t1) goto L00213A84;
     c1 = enAnimeRestart();
     goto L00213AA0;

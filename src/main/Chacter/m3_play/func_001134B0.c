@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 f32 func_002BDB88(float *, void *, float *);
@@ -48,7 +49,7 @@ void shGetJamesFootPos(s8 *arg0, s8 *arg1, s32 arg2, s32 arg3) {
     }
 #endif
     mtxCopy(sp80, D_003FF780 + 0x60);
-    var_s0 = (void *)(*(s8 * *)((s8 *)D_003FF780 + 0xA0));
+    var_s0 = (void *)((s8 *)((SubCharacter *)D_003FF780)->sk_top);
     for (var_v1 = 0; var_v1 < var_a3; var_v1 += 1) {
         var_s0 = (void *)(var_s0->x0);
     }

@@ -3,7 +3,6 @@
 #include "Effect2/hh_class_flame_01.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 rand();
 f32 func_002BDC20();
 s32 func_002BDE38();
@@ -47,7 +46,7 @@ void func_002775A0(HH_Object_Flame_01_Particle *arg0, Flame_Initialize_Parameter
     arg0->Verocity_0[2] = (rand() % temp_s2_6) - (temp_s2_6 >> 1);
     arg0->Verocity_0[3] = -2450.0f * arg1->Gravity_Suppress_Coff;
     func_002BDE38((s8 *)arg0 + 0x20, (s8 *)arg1 + 0x50);
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    *(s32 *)&arg0->Time = 0;
     arg0->Scale = arg1->Base_Scale;
     arg0->Convergence_Coff = arg1->Convergence_Coff;
     arg0->Texture_Kind = rand() & 0x3F;

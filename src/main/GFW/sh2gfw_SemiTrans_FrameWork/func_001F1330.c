@@ -4,7 +4,6 @@
    asm; tools/link.py merges them in. */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
 extern s32 D_011C1530; /* double-buffer index */
 extern int D_011C16B8;
@@ -14,6 +13,12 @@ void MakePacketTemplate();
 void TrimSet_Packet_SprtoMemBuff();
 void Transfer_Vu0toSpr();
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x13];
+    /* 0x13 */ u8 x13;
+    /* 0x14 */ s32 x14;
+} Unk1F1330;
 static s32 Kick_Vu0TransCalcPacket(void) {
     s32 temp_a1;
 
@@ -27,13 +32,13 @@ static s32 Kick_Vu0TransCalcPacket(void) {
     *(volatile s32 *)0x10008020 = 0;
     *(volatile s32 *)0x10008030 = temp_a1;
     D_011C16B8 = temp_a1 + 0x20;
-    (&D_011C16C4)[D_011C1530] = M2C_FIELD(temp_a1, s32 *, 0x14);
+    (&D_011C16C4)[D_011C1530] = ((Unk1F1330 *)temp_a1)->x14;
     do {
 
     } while (*(volatile s32 *)0x1000D400 & 0x100);
     *(volatile s32 *)0x10008000 = 0x145;
     D_011C1530 ^= 1;
-    return M2C_FIELD(temp_a1, u8 *, 0x13) & 1;
+    return ((Unk1F1330 *)temp_a1)->x13 & 1;
 }
 
 void Exec_Calc_Sort(void *p) {

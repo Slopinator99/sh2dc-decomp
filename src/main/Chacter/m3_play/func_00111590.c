@@ -1,6 +1,7 @@
 #include "types.h"
+#include "sh2_types.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 player_flg_on();
 s32 player_flg_off();
 s32 james_anim_set();
@@ -15,10 +16,10 @@ extern u8 D_0120D724;
 void BoatPlayerCheckAnime(void) {
     s32 saved_reg_s1;
     s32 var_s1;
-    s8 *temp_s0;
+    SubCharacter *temp_s0;
 
     var_s1 = saved_reg_s1;
-    temp_s0 = D_003FF780;
+    temp_s0 = (SubCharacter *)D_003FF780;
     if (D_0120D724 != 0) {
         switch (D_0120D714) {
         case 0:
@@ -38,7 +39,7 @@ void BoatPlayerCheckAnime(void) {
         player_flg_off(&D_003FF80C, 0x40);
         player_flg_off(&D_003FF808, 0x40);
     }
-    if (M2C_FIELD(temp_s0, s8 *, 0x2B1) < 9) {
+    if (((SubCharacterDisp *)temp_s0)->anime.comp_type < 9) {
         player_flg_off(&D_003FF80C, 4);
         player_flg_off(&D_003FF808, 4);
         return;

@@ -1,7 +1,6 @@
 /* voBufGetTag (src/movie/pss_vobuf.c, beta debug symbols, exact) */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 voBufIsEmpty();
 
 s32 voBufGetTag(s8 *arg0) {
@@ -10,6 +9,6 @@ s32 voBufGetTag(s8 *arg0) {
     if (voBufIsEmpty() != 0) {
         return 0;
     }
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x14);
-    return M2C_FIELD(arg0, s32 *, 8) + (((temp_a0 + (M2C_FIELD(arg0, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0x10))) % temp_a0) << 6);
+    temp_a0 = ((s32 *)arg0)[5];
+    return ((s32 *)arg0)[2] + (((temp_a0 + (((s32 *)arg0)[3] - ((s32 *)arg0)[4])) % temp_a0) << 6);
 }

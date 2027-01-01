@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enCheckDamage(s8 *);
 s32 func_001515F0(s8 *);
 s32 func_00151A60(s8 *, f32);
@@ -22,24 +22,24 @@ void enEDBCtrlApproach(s8 *dp) {
         dp[3] = 0;
         return;
     }
-    r = func_00151A60(dp, M2C_FIELD(dp, f32 *, 0x24));
+    r = func_00151A60(dp, ((EnLOCAL_DATA *)dp)->path.angle);
     v = enCheckPlayerCondition(dp);
     if (r == 2 && (!(v & 1) || (v & 3) == 3) && enCheckPlayerWeapon()) {
         dp[2] = 5;
         dp[3] = 0;
         return;
     }
-    if (M2C_FIELD(dp, f32 *, 0x9C) < 1000.0f) {
+    if (((EnLOCAL_DATA *)dp)->p_dist < 1000.0f) {
         dp[2] = 6;
         dp[3] = 0;
         return;
     }
     if (dp[3] == 0) {
-        enInitPath(dp + 0x24, M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34));
+        enInitPath(dp + 0x24, ((EnLOCAL_DATA *)dp)->scp->rot.y);
         func_00151C90(dp, 2);
         dp[3]++;
     }
     enMoveAngleToPlayer(dp, 0.05235988f);
-    shSinCosV_Scale(dp + 0x40, M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34), enEDBGetWalkSpeed(dp));
+    shSinCosV_Scale(dp + 0x40, ((EnLOCAL_DATA *)dp)->scp->rot.y, enEDBGetWalkSpeed(dp));
     enEDBAutoRecovery(dp);
 }

@@ -1,13 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-void enSetSize(s8 *, f32, f32, f32, f32);
-void func_001697E0(s8 *, s32);
-void enFlagSetRotFloor(s8 *);
-void enFlagResetMoved(s8 *);
-f32 enGetPlayerDirection(s8 *);
-void enFlagSetMoved(s8 *);
+void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
+void func_001697E0(EnLOCAL_DATA *, s32);
+void enFlagSetRotFloor(EnLOCAL_DATA *);
+void enFlagResetMoved(EnLOCAL_DATA *);
+f32 enGetPlayerDirection(EnLOCAL_DATA *);
+void enFlagSetMoved(EnLOCAL_DATA *);
 void enSCUCtrlWaitCar(s8 *dp) {
     f32 a, b, c, d;
 
@@ -16,18 +16,18 @@ void enSCUCtrlWaitCar(s8 *dp) {
         b = 200.0f;
         c = 100.0f;
         d = b;
-        enSetSize(dp, a, b, c, d);
-        func_001697E0(dp, 0x18);
-        enFlagSetRotFloor(dp);
-        enFlagResetMoved(dp);
-        M2C_FIELD(dp, s32 *, 0x10) |= 8;
+        enSetSize((EnLOCAL_DATA *)dp, a, b, c, d);
+        func_001697E0((EnLOCAL_DATA *)dp, 0x18);
+        enFlagSetRotFloor((EnLOCAL_DATA *)dp);
+        enFlagResetMoved((EnLOCAL_DATA *)dp);
+        ((EnLOCAL_DATA *)dp)->flag |= 8;
         dp[6] = 0;
         dp[3]++;
     }
-    if (M2C_FIELD(dp, f32 *, 0x9C) < 2000.0f) {
-        M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34) = enGetPlayerDirection(dp);
-        enFlagSetMoved(dp);
-        M2C_FIELD(dp, s32 *, 0x10) &= ~8;
+    if (((EnLOCAL_DATA *)dp)->p_dist < 2000.0f) {
+        ((EnLOCAL_DATA *)dp)->scp->rot.y = enGetPlayerDirection((EnLOCAL_DATA *)dp);
+        enFlagSetMoved((EnLOCAL_DATA *)dp);
+        ((EnLOCAL_DATA *)dp)->flag &= ~8;
         dp[2] = 6;
         dp[3] = 0;
     }

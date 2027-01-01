@@ -2,14 +2,31 @@
 /* CmdServInit (src/Multi_thr/util/cmd_serv.c, beta debug symbols, exact) */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_001E9E10();
 s32 func_001E9E20();
 s32 StartThread();
 s32 DeleteSema();
 extern s32 func_00190120;
 
-s32 CmdServInit(s8 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    /* 0x00 */ s32 x00;
+    /* 0x04 */ s32 x04;
+    /* 0x08 */ s32 x08;
+    /* 0x0C */ s32 x0C;
+    /* 0x10 */ s32 x10;
+    /* 0x14 */ s8 *x14;
+    /* 0x18 */ s32 x18;
+    /* 0x1C */ s32 x1C;
+    /* 0x20 */ s32 x20;
+    /* 0x24 */ s32 x24;
+    /* 0x28 */ s32 x28;
+    /* 0x2C */ s32 x2C;
+    /* 0x30 */ s32 x30;
+    /* 0x34 */ s32 x34;
+    /* 0x38 */ s32 x38;
+} Unk190590;
+s32 CmdServInit(Unk190590 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
     s32 n;
     s32 sem0;
     s32 sem1;
@@ -20,8 +37,8 @@ s32 CmdServInit(s8 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
     if (n <= 0) {
         return 0;
     }
-    M2C_FIELD(s, s32 *, 0x10) = n;
-    M2C_FIELD(s, s8 **, 0x14) = s + 0x80;
+    s->x10 = n;
+    s->x14 = (s8 *)s + 0x80;
     sem1 = -1;
     sem2 = sem1;
     sem0 = func_001E9E20(0, 1, 0);
@@ -36,23 +53,23 @@ s32 CmdServInit(s8 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
     if (sem2 == -1) {
         goto fail;
     }
-    M2C_FIELD(s, s32 *, 0) = sem0;
-    M2C_FIELD(s, s32 *, 4) = sem1;
-    M2C_FIELD(s, s32 *, 8) = sem2;
+    s->x00 = sem0;
+    s->x04 = sem1;
+    s->x08 = sem2;
     th = func_001E9E10(&func_00190120, prio, stack, stacksize, 0);
     if (th == -1) {
         goto fail;
     }
-    M2C_FIELD(s, s32 *, 0xC) = th;
-    M2C_FIELD(s, s32 *, 0x38) = 0;
-    M2C_FIELD(s, s32 *, 0x28) = 0;
-    M2C_FIELD(s, s32 *, 0x2C) = -1;
-    M2C_FIELD(s, s32 *, 0x18) = 0;
-    M2C_FIELD(s, s32 *, 0x1C) = 0;
-    M2C_FIELD(s, s32 *, 0x20) = 0;
-    M2C_FIELD(s, s32 *, 0x24) = 0;
-    M2C_FIELD(s, s32 *, 0x30) = 0;
-    M2C_FIELD(s, s32 *, 0x34) = 0;
+    s->x0C = th;
+    s->x38 = 0;
+    s->x28 = 0;
+    s->x2C = -1;
+    s->x18 = 0;
+    s->x1C = 0;
+    s->x20 = 0;
+    s->x24 = 0;
+    s->x30 = 0;
+    s->x34 = 0;
     if (StartThread(th, s) != -1) {
         return 1;
     }

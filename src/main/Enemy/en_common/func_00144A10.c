@@ -1,13 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "stage_data.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-extern s8 *stage;
+extern Stage_Data *stage;
 extern u32 D_011377CC;
 s32 enGetStage(void) {
     s32 r = 0;
 
-    switch (M2C_FIELD(stage, s32 *, 0x24)) {
+    switch (stage->glb_crd) {
     case 1:
         r = 0;
         break;

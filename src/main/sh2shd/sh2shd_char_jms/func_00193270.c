@@ -4,7 +4,6 @@
 #include "sub_character.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
@@ -38,21 +37,26 @@ struct _anon_anime_0
 	float d[4][4];
 };
 void shCharacterGetPartsMatrixForShadow(float mat[4], unsigned short kind, unsigned short id, unsigned int parts_name);
-void sh2shd_renew_char_man(SHADOW_CHAR_MAN* man, float* spot_pos, float leng, SHADOW_ENV* shadow_env);
+void sh2shd_renew_char_man(SHADOW_CHAR_MAN *, f32 *, f32 leng, SHADOW_ENV *);
 s32 func_002BDB88();
 s32 func_002BDCD0();
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x6C];
+    /* 0x6C */ s16 x6C;
+} Unk193270;
 void sh2shd_renew_char_man(SHADOW_CHAR_MAN *man, f32 *spot_pos, f32 leng, SHADOW_ENV *shadow_env) {
     u8 sp70[0x40] __attribute__((aligned(16)));
-    f32 *temp_a0;
+    Unk193270 *temp_a0;
     s32 temp_s1;
     s32 var_s0;
 
     var_s0 = 0;
     while (var_s0 < man->obj_num) {
         temp_s1 = var_s0 * 7;
-        temp_a0 = (float *)((*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + temp_s1);
-        shCharacterGetPartsMatrixForShadow(temp_a0, man->kind, man->id, M2C_FIELD(temp_a0, s16 *, 0x6C));
+        temp_a0 = (Unk193270 *)((float *)((*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + temp_s1));
+        shCharacterGetPartsMatrixForShadow((float *)temp_a0, man->kind, man->id, temp_a0->x6C);
         func_002BDCD0(sp70, (*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + temp_s1);
         func_002BDB88((*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + temp_s1 + 4, sp70, spot_pos);
         *(f32 *)((u8 *)(temp_s1 * 16) + (u32)(*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + 0x50) = leng;

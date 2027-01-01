@@ -2,7 +2,6 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s32 _loadBgMem_CmpUnitLR(_loadBgMem_UnitL *arg0, _loadBgMem_UnitR *arg1) {
     s32 temp_v0;
@@ -16,11 +15,11 @@ s32 _loadBgMem_CmpUnitLR(_loadBgMem_UnitL *arg0, _loadBgMem_UnitR *arg1) {
     if (arg1 == NULL) {
         return -5;
     }
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0);
+    temp_v1 = *(s32 *)&arg0->file;
     if (temp_v1 == 0) {
-        return (M2C_FIELD(arg1, s32 *, 0) == 0) ? 4 : 3;
+        return (*(s32 *)&arg1->file == 0) ? 4 : 3;
     }
-    temp_v0 = M2C_FIELD(arg1, s32 *, 0);
+    temp_v0 = *(s32 *)&arg1->file;
     if (temp_v0 == 0) {
         if (arg0->fid < 0) {
             var_v0_2 = 2;

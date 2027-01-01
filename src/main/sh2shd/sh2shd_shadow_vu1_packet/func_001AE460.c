@@ -2,30 +2,47 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_001AEA90();
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    /* 0x00 */ s32 x00;
+    /* 0x04 */ s32 x04;
+    /* 0x08 */ s32 x08;
+    /* 0x0C */ s32 x0C;
+    /* 0x10 */ s32 x10;
+    /* 0x14 */ s32 x14;
+    /* 0x18 */ s32 x18;
+    /* 0x1C */ s32 x1C;
+    /* 0x20 */ s32 x20;
+    /* 0x24 */ s32 x24;
+    /* 0x28 */ s32 x28;
+    /* 0x2C */ s32 x2C;
+    /* 0x30 */ s32 x30;
+    /* 0x34 */ s32 x34;
+    /* 0x38 */ s64 x38;
+} Unk1AE460;
 void shadow_add_micro2kick_packet(SHADOW_MICRO_FRAME *arg0, SHADOW_PACKET_BUF *arg1, s32 arg2) {
-    s8 *temp_s0;
+    Unk1AE460 *temp_s0;
 
-    temp_s0 = (s8 *)arg1->curr;
+    temp_s0 = (Unk1AE460 *)arg1->curr;
     arg0->pKickAddr = (unsigned int *)arg1;
-    M2C_FIELD(arg0, s32 *, 0x214) = arg2;
-    M2C_FIELD(temp_s0, s32 *, 0) = 0x50000000;
-    M2C_FIELD(temp_s0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 0x214);
-    M2C_FIELD(temp_s0, s32 *, 8) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0xC) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0x10) = 0x30000022;
-    M2C_FIELD(temp_s0, s32 *, 0x14) = (s32)((u64)arg0 & 0x7FFFFFFF);
-    M2C_FIELD(temp_s0, s32 *, 0x18) = 0x01000101;
-    M2C_FIELD(temp_s0, s32 *, 0x1C) = 0x6C220010;
-    M2C_FIELD(temp_s0, s32 *, 0x20) = 0x10000000;
-    M2C_FIELD(temp_s0, s32 *, 0x24) = 0;
-    M2C_FIELD(temp_s0, s32 *, 0x28) = 0x0300006E;
-    M2C_FIELD(temp_s0, s32 *, 0x2C) = 0x020001C9;
+    *(s32 *)&arg0->pRawData = arg2;
+    temp_s0->x00 = 0x50000000;
+    temp_s0->x04 = *(s32 *)&arg0->pRawData;
+    temp_s0->x08 = 0;
+    temp_s0->x0C = 0;
+    temp_s0->x10 = 0x30000022;
+    temp_s0->x14 = (s32)((u64)arg0 & 0x7FFFFFFF);
+    temp_s0->x18 = 0x01000101;
+    temp_s0->x1C = 0x6C220010;
+    temp_s0->x20 = 0x10000000;
+    temp_s0->x24 = 0;
+    temp_s0->x28 = 0x0300006E;
+    temp_s0->x2C = 0x020001C9;
     func_001AEA90(0x30);
-    M2C_FIELD(temp_s0, s32 *, 0x30) = 0x70000000;
-    M2C_FIELD(temp_s0, s32 *, 0x34) = 0;
-    M2C_FIELD(temp_s0, s64 *, 0x38) = 0;
-    arg1->curr = (union Q_WORDDATA *)(temp_s0 + 0x30);
+    temp_s0->x30 = 0x70000000;
+    temp_s0->x34 = 0;
+    temp_s0->x38 = 0;
+    arg1->curr = (union Q_WORDDATA *)((s8 *)temp_s0 + 0x30);
 }

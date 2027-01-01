@@ -3,8 +3,8 @@
 #include "jp_as_eu.h"
 #include "version.h"
 #include "enemy_work.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enReduceHP();
 s32 enCheckDamage();
 s32 enCheckSpray();
@@ -16,47 +16,45 @@ s32 enIKECheckNearPlayer();
 s32 enIKEGetDamageMotion();
 s32 func_00157EF0();
 
-#define B(o) M2C_FIELD(dp, s8 *, o)
-#define SC M2C_FIELD(dp, s8 **, 0x20)
 void enIKECtrlDamage(EnLOCAL_DATA *dp) {
-    s8 *sc;
+    SubCharacter *sc;
     s32 k;
     f32 a;
     f32 b;
     f32 c;
     f32 d;
 
-    if (B(3) == 0) {
-        M2C_FIELD(dp, s32 *, 0x78) = 0;
-        M2C_FIELD(dp, s32 *, 0x74) = 0;
-        if (B(8) == 0x11) {
-            sc = SC;
-            M2C_FIELD(sc, f32 *, 0x138) /= ++B(0xDF);
-            k = B(0xDF);
+    if (dp->slv == 0) {
+        *(s32 *)&dp->trz = 0;
+        *(s32 *)&dp->trx = 0;
+        if (dp->last_atk == 0x11) {
+            sc = dp->scp;
+            sc->battle.damage /= ++dp->u.ike.pipe_count;
+            k = dp->u.ike.pipe_count;
             if (k > 4) {
                 if (k >= 8) {
-                    B(0xDF) = 0;
+                    dp->u.ike.pipe_count = 0;
                 }
                 enReduceHP(dp);
                 if (enCheckDeath(dp) == 0) {
-                    B(2) = 4;
-                    B(3) = 0;
+                    dp->mlv = 4;
+                    dp->slv = 0;
                     return;
                 }
             }
         } else {
-            B(0xDF) = 0;
-            if (B(8) == 0xE) {
-                sc = SC;
-                M2C_FIELD(sc, f32 *, 0x138) *= 2.0f;
+            dp->u.ike.pipe_count = 0;
+            if (dp->last_atk == 0xE) {
+                sc = dp->scp;
+                sc->battle.damage *= 2.0f;
             }
         }
         enReduceHP(dp);
         if (enCheckSpray(dp) != 0) {
-            M2C_FIELD(SC, s32 *, 0x16C) = 0;
-            M2C_FIELD(SC, s32 *, 0x164) = 0;
-            B(2) = 0xA;
-            B(3) = 0;
+            *(s32 *)&dp->scp->battle.hp_rate = 0;
+            *(s32 *)&dp->scp->battle.hp = 0;
+            dp->mlv = 0xA;
+            dp->slv = 0;
             return;
         }
         func_00157EF0(dp, enIKEGetDamageMotion(dp));
@@ -71,7 +69,7 @@ void enIKECtrlDamage(EnLOCAL_DATA *dp) {
         d = 600.0f;
 #endif
         enSetNewSize(dp, a, b, c, d);
-        B(3) += 1;
+        dp->slv += 1;
     }
     if (enCheckDamage(dp) != 0) {
         enReduceHP(dp);
@@ -79,7 +77,7 @@ void enIKECtrlDamage(EnLOCAL_DATA *dp) {
         dp->hb_s *= 0.5f;
     }
     if (dp->anim_n == -1) {
-        M2C_FIELD(SC, f32 *, 0x24) = -1640.0f;
+        dp->scp->pos.y = -1640.0f;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
         a = 150.0f; b = 775.0f; d = 600.0f; c = 500.0f;
 #else
@@ -91,11 +89,11 @@ void enIKECtrlDamage(EnLOCAL_DATA *dp) {
         enSetNewSize(dp, a, b, c, d);
         if (enCheckDeath(dp) != 0) {
             func_001459D0(dp);
-            B(2) = 0xA;
-            B(3) = 0;
+            dp->mlv = 0xA;
+            dp->slv = 0;
         } else {
-            B(2) = 3;
-            B(3) = 0;
+            dp->mlv = 3;
+            dp->slv = 0;
         }
     }
     enIKECheckNearPlayer(dp);

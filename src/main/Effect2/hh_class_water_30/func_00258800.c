@@ -17,7 +17,6 @@ void func_00258800(int p0) {
 }
 
 /* Object_Initialize */
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_002BDE38(void *, void *);
 extern s8 *D_0039C7D0;
 
@@ -25,19 +24,29 @@ typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
 extern V D_011F6750;
 extern V D_011F6760;
 
-s32 func_00258830(s8 *arg0) {
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x11];
+    /* 0x11 */ s8 x11;
+    s8 p12[0x2];
+    /* 0x14 */ s32 x14;
+    s8 p18[0xBB8];
+    /* 0xBD0 */ s8 *xBD0;
+    /* 0xBD4 */ s32 xBD4;
+} Unk258800;
+s32 func_00258830(Unk258800 *arg0) {
     V a;
     V b;
 
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s8 *, 0x11) = 0;
+    arg0->x14 = 0;
+    arg0->x11 = 0;
     a = D_011F6750;
-    func_002BDE38(arg0 + 0x20, &a);
+    func_002BDE38((s8 *)arg0 + 0x20, &a);
     b = D_011F6760;
-    func_002BDE38(arg0 + 0x30, &b);
-    M2C_FIELD(arg0, s32 *, 0xBD4) = 0;
-    M2C_FIELD(arg0, s8 **, 0xBD0) = arg0 + 0x6D0;
-    D_0039C7D0 = arg0 + 0x6D0;
+    func_002BDE38((s8 *)arg0 + 0x30, &b);
+    arg0->xBD4 = 0;
+    arg0->xBD0 = (s8 *)arg0 + 0x6D0;
+    D_0039C7D0 = (s8 *)arg0 + 0x6D0;
     return 1;
 }
 

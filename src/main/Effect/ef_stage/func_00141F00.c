@@ -2,8 +2,19 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 shRandI(void);
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0xA0];
+    /* 0xA0 */ f32 xA0;
+    /* 0xA4 */ f32 xA4;
+    s8 pA8[0x58];
+    /* 0x100 */ f32 x100;
+    /* 0x104 */ f32 x104;
+    s8 p108[0x58];
+    /* 0x160 */ f32 x160;
+    /* 0x164 */ f32 x164;
+} Unk141F00;
 void SetGunSmokeSTValue(EFCTObject *dp) {
     s32 u, v;
     f32 b, a, c, d;
@@ -30,11 +41,11 @@ void SetGunSmokeSTValue(EFCTObject *dp) {
     b = k * v;
     dp->pVertex->stq[1] = b;
     c = k * (u + 1);
-    M2C_FIELD(dp->pVertex, f32 *, 0xA0) = c;
-    M2C_FIELD(dp->pVertex, f32 *, 0xA4) = b;
-    M2C_FIELD(dp->pVertex, f32 *, 0x100) = a;
+    ((Unk141F00 *)dp->pVertex)->xA0 = c;
+    ((Unk141F00 *)dp->pVertex)->xA4 = b;
+    ((Unk141F00 *)dp->pVertex)->x100 = a;
     d = k * (v + 1);
-    M2C_FIELD(dp->pVertex, f32 *, 0x104) = d;
-    M2C_FIELD(dp->pVertex, f32 *, 0x160) = c;
-    M2C_FIELD(dp->pVertex, f32 *, 0x164) = d;
+    ((Unk141F00 *)dp->pVertex)->x104 = d;
+    ((Unk141F00 *)dp->pVertex)->x160 = c;
+    ((Unk141F00 *)dp->pVertex)->x164 = d;
 }

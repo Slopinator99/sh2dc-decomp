@@ -3,23 +3,31 @@
 #include "types.h"
 #include "version.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s8 *shCharacter_Manage_GetCharacterList();
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x4];
+    /* 0x04 */ s32 x04;
+    s8 p08[0x8];
+    /* 0x10 */ s16 x10;
+    s8 p12[0x1CA];
+    /* 0x1DC */ s8 *x1DC;
+} Unk1D9AD0;
 void CharaAdminPlayableDisplay(s32 arg0) {
-    s8 *p;
+    Unk1D9AD0 *p;
 
-    for (p = shCharacter_Manage_GetCharacterList(); p != NULL; p = M2C_FIELD(p, s8 **, 0x1DC)) {
-        switch (M2C_FIELD(p, s16 *, 0x10)) {
+    for (p = (Unk1D9AD0 *)shCharacter_Manage_GetCharacterList(); p != NULL; p = (Unk1D9AD0 *)p->x1DC) {
+        switch (p->x10) {
         case 0x100:
         case 0x120:
         case 0x101:
         case 0x121:
             if (arg0 & 1) {
-                M2C_FIELD(p, s32 *, 4) |= 0x10;
+                p->x04 |= 0x10;
             } else {
-                M2C_FIELD(p, s32 *, 4) &= ~0x10;
+                p->x04 &= ~0x10;
             }
             break;
         case 0x105:
@@ -29,9 +37,9 @@ void CharaAdminPlayableDisplay(s32 arg0) {
         case 0x12E:
 #endif
             if (arg0 & 4) {
-                M2C_FIELD(p, s32 *, 4) |= 0x10;
+                p->x04 |= 0x10;
             } else {
-                M2C_FIELD(p, s32 *, 4) &= ~0x10;
+                p->x04 &= ~0x10;
             }
             break;
         case 0x801:
@@ -55,17 +63,17 @@ void CharaAdminPlayableDisplay(s32 arg0) {
         case 0x82A:
 #endif
             if (arg0 & 2) {
-                M2C_FIELD(p, s32 *, 4) |= 0x10;
+                p->x04 |= 0x10;
             } else {
-                M2C_FIELD(p, s32 *, 4) &= ~0x10;
+                p->x04 &= ~0x10;
             }
             break;
         case 0x808:
         case 0x828:
             if (arg0 & 8) {
-                M2C_FIELD(p, s32 *, 4) |= 0x10;
+                p->x04 |= 0x10;
             } else {
-                M2C_FIELD(p, s32 *, 4) &= ~0x10;
+                p->x04 &= ~0x10;
             }
             break;
         }

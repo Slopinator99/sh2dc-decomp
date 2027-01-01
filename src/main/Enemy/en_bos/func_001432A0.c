@@ -5,16 +5,21 @@
 #include "version.h"
 #include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s32 func_00145DF0();
 s32 shGetDF();
 extern s32 D_011377EC;
 f32 shGetDT(void);
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    /* 0x00 */ s8 x00;
+    s8 p01[0x1];
+    /* 0x02 */ s8 x02;
+} Unk1432A0;
 s32 enBOSCheckPlayerLastBullet(EnLOCAL_DATA *arg0) {
     s32 temp_v0;
-    void *temp_v1;
+    Unk1432A0 *temp_v1;
 
     if (func_00145DF0() == 0) {
         return 0;
@@ -29,8 +34,8 @@ s32 enBOSCheckPlayerLastBullet(EnLOCAL_DATA *arg0) {
         return 0;
     }
     temp_v1 = arg0->u.bos.insect_dp;
-    if ((temp_v1 != NULL) && (M2C_FIELD(temp_v1, s8 *, 0) != 0) && (M2C_FIELD(temp_v1, s8 *, 2) < 2)) {
-        M2C_FIELD(temp_v1, s8 *, 2) = 2;
+    if ((temp_v1 != NULL) && (temp_v1->x00 != 0) && (temp_v1->x02 < 2)) {
+        temp_v1->x02 = 2;
     }
     D_011377EC |= 0x04000000;
     return 1;

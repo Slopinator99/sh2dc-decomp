@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "enemy_work.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 extern f32 D_002D3D00[4];
 extern s32 D_011377C8;
 void enREDAnimeSet(s8 *, s32);
@@ -31,10 +31,10 @@ void enREDCtrlEvent(s8 *dp) {
             enInitPath(dp + 0x24, -1.5707964f);
             dp[3]++;
         }
-        M2C_FIELD(dp, f32 *, 0x28) = enCalcDirection(D_002D3D00, (f32 *)(M2C_FIELD(dp, s8 **, 0x20) + 0x20));
+        ((EnLOCAL_DATA *)dp)->path.markangle = enCalcDirection(D_002D3D00, (f32 *)(((s8 *)((EnLOCAL_DATA *)dp)->scp) + 0x20));
         enMoveAngle((f32 *)(dp + 0x24), enREDGetRotSpeed());
-        M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34) = M2C_FIELD(dp, f32 *, 0x24);
-        b = M2C_FIELD(dp, s8 **, 0x20);
+        ((EnLOCAL_DATA *)dp)->scp->rot.y = ((EnLOCAL_DATA *)dp)->path.angle;
+        b = ((s8 *)((EnLOCAL_DATA *)dp)->scp);
         #ifndef VERSION_2001
 asm {
             addiu v1, b, 0x20

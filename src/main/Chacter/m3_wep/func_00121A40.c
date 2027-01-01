@@ -2,7 +2,6 @@
 #include "types.h"
 #include "version.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 shCharacterGetAnimeAdrForPlay(s8 *);
 s16 shCharacterGetModelID();
 s32 SCAnimeTypeSwitch();
@@ -18,10 +17,15 @@ extern s32 D_003C1300;
 extern s32 D_003C130C;
 extern s32 D_003C1318;
 
-void WeaponFunction(s8 *arg0) {
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x14];
+    /* 0x14 */ s32 x14;
+} Unk121A40;
+void WeaponFunction(Unk121A40 *arg0) {
     s32 *var_s0;
 
-    switch (*(s32 *)(arg0 + 0x14)) {
+    switch (arg0->x14) {
     case 0:
         SCAnimeTypeSwitch(arg0, 0);
         switch (shCharacterGetModelID(arg0)) {
@@ -59,8 +63,8 @@ void WeaponFunction(s8 *arg0) {
             break;
 #endif
         }
-        shCharacterAnimeSet(arg0, 0, 0, var_s0, shCharacterGetAnimeAdrForPlay(arg0));
-        M2C_FIELD(arg0, s32 *, 0x14) += 1;
+        shCharacterAnimeSet((s8 *)arg0, 0, 0, var_s0, shCharacterGetAnimeAdrForPlay((s8 *)arg0));
+        arg0->x14 += 1;
         break;
     case 1:
         break;

@@ -2,7 +2,6 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s32 memset(void *, s32, s32);
 
@@ -22,13 +21,13 @@ s32 InstanceTable_All_Initialize(Object_Group_Infomeation *arg0) {
         var_a1 = NULL;
         var_v1 = 0;
         while (var_v1 < arg0->InstanceTable_Info.Instance_Max) {
-            M2C_FIELD(var_a0, s8 **, 0x50) = var_a1;
-            M2C_FIELD(var_a0, s8 **, 0x54) = var_a0 + 0x60;
+            ((Object_Instance *)var_a0)->pPrev = (Object_Instance *)var_a1;
+            ((Object_Instance *)var_a0)->pNext = (Object_Instance *)(var_a0 + 0x60);
             var_a1 = var_a0;
             var_v1 += 1;
             var_a0 += 0x60;
         }
-        M2C_FIELD(var_a0, s32 *, -0xC) = 0;
+        ((Object_Instance *)(var_a0 - 0x60))->pNext = NULL;
         var_v0 = 1;
     }
     return var_v0;

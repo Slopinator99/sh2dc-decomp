@@ -3,12 +3,13 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "stage_data.h"
 
 #define NULL ((void *)0)
 void shCharacter_Manage_Delete(SubCharacter *, s32, s32);
 s8 * CharaWorkCreate(s32, s32, f32 *, f32 *, s32);
 extern SubCharacter *D_003FF780;
-extern void * stage;
+extern Stage_Data *stage;
 extern f32 D_011C1460;
 extern f32 D_011C1464;
 extern f32 D_011C1468;
@@ -33,7 +34,7 @@ void func_001D74D0(void) {
     }
 #endif
     if (D_003FF780 == 0) {
-        if (*(s32 *)((s8 *)stage + 0x28) == 1) {
+        if (stage->pc_model == 1) {
             CharaWorkCreate(0x101, 0, sp10, sp20, 0);
             return;
         }
@@ -41,11 +42,11 @@ void func_001D74D0(void) {
         return;
     }
     if (D_003FF780->kind == 0x100) {
-        if (*(s32 *)((s8 *)stage + 0x28) == 1) {
+        if (stage->pc_model == 1) {
             shCharacter_Manage_Delete(NULL, 0x100, 0);
             CharaWorkCreate(0x101, 0, sp10, sp20, 0);
         }
-    } else if (*(s32 *)((s8 *)stage + 0x28) != 1) {
+    } else if (stage->pc_model != 1) {
         shCharacter_Manage_Delete(NULL, 0x101, 0);
         CharaWorkCreate(0x100, 0, sp10, sp20, 0);
     }

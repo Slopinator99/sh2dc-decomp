@@ -6,14 +6,14 @@ extern unsigned char D_003FFCAC;
 int PlayerNowDemoEventMode(void);
 int *shCharacterGetSubCharacter(unsigned short, int);
 void sh2gfw_Set_JMSequip(char *, int, int, int);
-void DemoJamesCheckModelParts(char *a0) {
+void DemoJamesCheckModelParts(SubCharacter *a0) {
     int s;
     int b;
     int c;
     int *p;
     if ((D_003FF780->status & 0x8000) || !((D_01137C60 >> V2001(18, 15)) & 1)) c = 0;
     else c = 0x15;
-    if (*(short *)(a0 + 0x10) == 0x103) {
+    if (a0->kind == 0x103) {
         b = 0;
         s = 0;
     } else {
@@ -37,5 +37,5 @@ void DemoJamesCheckModelParts(char *a0) {
             s = 3;
         }
     }
-    sh2gfw_Set_JMSequip(a0, b, s, c);
+    sh2gfw_Set_JMSequip((char *)a0, b, s, c);
 }

@@ -2,7 +2,6 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 LightNValidParallelMatrices();
 f32 LightReflectionBrightness();
 s32 LightNValidExtras();
@@ -15,13 +14,23 @@ s32 func_002BDE38();
 extern s32 D_004527C0;
 extern s32 D_00453808;
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0xC];
+    /* 0x0C */ s32 x0C;
+    s8 p10[0xC];
+    /* 0x1C */ s32 x1C;
+    s8 p20[0x8];
+    /* 0x28 */ f32 x28;
+    /* 0x2C */ f32 x2C;
+} Unk12EDA0;
 void func_0012EDA0(Part *arg0, s32 arg1) {
     f32 scale;
     s32 *kind;
     s32 n;
     s32 m;
     s32 i;
-    s8 *q;
+    Unk12EDA0 *q;
     s32 a;
     s32 c;
 
@@ -56,13 +65,13 @@ void func_0012EDA0(Part *arg0, s32 arg1) {
     func_002BCA78(arg1, 0);
     func_002BCE10(arg1, 0x01000101);
     func_002BCE10(arg1, (D_00453808 + 0xA) | 0x6C030000);
-    q = func_002BCD78(arg1, 0xC);
+    q = (Unk12EDA0 *)func_002BCD78(arg1, 0xC);
     func_002BDE38(q, (s8 *)arg0 + 0x60);
-    M2C_FIELD(q, s32 *, 0xC) = 0x3F800000;
-    func_002BDE38(q + 0x10, (s8 *)arg0 + 0x70);
-    M2C_FIELD(q, s32 *, 0x1C) = 0x3F800000;
-    M2C_FIELD(q, f32 *, 0x28) = arg0->phong_param_a * scale;
-    M2C_FIELD(q, f32 *, 0x2C) = arg0->phong_param_b * scale;
+    q->x0C = 0x3F800000;
+    func_002BDE38((s8 *)q + 0x10, (s8 *)arg0 + 0x70);
+    q->x1C = 0x3F800000;
+    q->x28 = arg0->phong_param_a * scale;
+    q->x2C = arg0->phong_param_b * scale;
     func_002BCE10(arg1, D_00453808 | 0x04000000);
     func_002BCE10(arg1, 0x1400000E);
     D_00453808 ^= 0x200;

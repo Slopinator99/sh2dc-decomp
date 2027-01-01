@@ -2,7 +2,6 @@
 /* SetSparksRGBA (src/Effect/ef_sparks.c, beta debug symbols, exact) */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
 float GetSF(unsigned short *a0);
 s32 shCharacterAnimeInterMatrix(f32, s32, s32, s32);
@@ -5087,9 +5086,9 @@ void SetSparksRGBA(s8 *arg0) {
     s32 temp_v1;
 
     temp_f20 = 0.3f + (0.7f * shRandF());
-    M2C_FIELD(arg0, s32 *, 0) = func_002C1CF0(128.0f * temp_f20) & 0xFFFF;
+    ((s32 *)arg0)[0] = func_002C1CF0(128.0f * temp_f20) & 0xFFFF;
     temp_v1 = func_002C1CF0(120.0f * temp_f20) & 0xFFFF;
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
-    M2C_FIELD(arg0, s32 *, 8) = temp_v1;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0x62;
+    ((s32 *)arg0)[1] = temp_v1;
+    ((s32 *)arg0)[2] = temp_v1;
+    ((s32 *)arg0)[3] = 0x62;
 }

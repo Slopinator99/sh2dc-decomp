@@ -1,7 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s32 func_00153B10();
 s32 func_00153F80();
@@ -22,10 +21,15 @@ extern s8 D_0058B4D4;
 extern u64 *D_0064D810;
 extern s8 *D_010F6C04;
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x4];
+    /* 0x04 */ s32 x04;
+} Unk1532F0;
 void enEfctDraw(void) {
     s32 i;
     s32 k;
-    s8 *p;
+    Unk1532F0 *p;
     s32 n;
     s32 j;
     u64 v;
@@ -36,7 +40,7 @@ void enEfctDraw(void) {
     D_0058B4D3 = 0;
     D_0058B4D4 = 0;
     while (j = i++, (k = D_002D34B0[j]) != -1) {
-        for (n = M2C_FIELD(D_010F6C04, s32 *, 4), p = shTSKSearchTaskWithAtr(k, n, 5); p != NULL; n = M2C_FIELD(p, s32 *, 4), p = shTSKSearchTaskWithAtr(k, n, 5)) {
+        for (n = ((Unk1532F0 *)D_010F6C04)->x04, p = (Unk1532F0 *)shTSKSearchTaskWithAtr(k, n, 5); p != NULL; n = p->x04, p = (Unk1532F0 *)shTSKSearchTaskWithAtr(k, n, 5)) {
             switch (k) {
             case 30:
                 func_00153B10(p);

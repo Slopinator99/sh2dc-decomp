@@ -3,7 +3,6 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
@@ -45,15 +44,14 @@ inline float fabsf(register float x) {
     return x;
 }
 
-#define SC M2C_FIELD(dp, s8 **, 0x20)
 s32 enEDBGetDamageMotion(EnLOCAL_DATA *dp) {
     s32 n;
     s32 r;
-    s8 *sc;
+    SubCharacter *sc;
 
-    n = (fabsf(shAngleRegulate(shAtanV(SC + 0x120) - M2C_FIELD(SC, f32 *, 0x34))) > 2.0943952f) ? 0 : 1;
-    sc = SC;
-    if ((M2C_FIELD(sc, f32 *, 0x138) <= 120.0f) && !(M2C_FIELD(sc, f32 *, 0x164) <= 0.0f)) {
+    n = (fabsf(shAngleRegulate(shAtanV((s8 *)dp->scp + 0x120) - dp->scp->rot.y)) > 2.0943952f) ? 0 : 1;
+    sc = dp->scp;
+    if ((sc->battle.damage <= 120.0f) && !(sc->battle.hp <= 0.0f)) {
         n += 2;
     }
     switch (dp->last_atk) {
@@ -78,7 +76,7 @@ s32 enEDBGetDamageMotion(EnLOCAL_DATA *dp) {
     case 0x12:
     case 0x18:
         r = n + 0x12;
-        M2C_FIELD(SC, s32 *, 0x13C) = 0;
+        *(s32 *)&dp->scp->battle.shock = 0;
         dp->hb_s = 0.0f;
         return r;
     default:

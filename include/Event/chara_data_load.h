@@ -7,6 +7,7 @@
 typedef struct CharaData_EntryList_One CharaData_EntryList_One;
 typedef struct CharaData_EntryList CharaData_EntryList;
 typedef struct CharaData_MemAdmin_One CharaData_MemAdmin_One;
+typedef struct CharaData_MemAdmin CharaData_MemAdmin;
 
 struct CharaData_EntryList_One {
     /* 0x00 */ int load;
@@ -29,5 +30,15 @@ struct CharaData_MemAdmin_One {
     /* 0x04 */ __int128 *adress;
     /* 0x08 */ int size;
 }; /* 0xC */
+
+struct CharaData_MemAdmin {
+    /* 0x00 */ char category;
+    /* 0x01 */ char priority;
+    /* 0x02 */ short kind;
+    /* 0x04 */ CharaData_MemAdmin_One model;
+    /* 0x10 */ CharaData_MemAdmin_One animation;
+    /* 0x1C */ CharaData_MemAdmin_One shadow;
+    /* 0x28 */ CharaData_MemAdmin_One cluster;
+}; /* 0x34 */
 
 #endif

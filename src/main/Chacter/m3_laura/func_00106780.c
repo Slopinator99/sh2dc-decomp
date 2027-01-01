@@ -3,10 +3,12 @@
    static: HumanLAUFunction keeps the character pointer in a0 across the call, which mwcc only does for a static
    callee defined earlier in the same file. */
 #include "types.h"
+#include "sh2_types.h"
+#include "sub_character.h"
 
 s16 shCharacterGetModelID();     /* shCharacterGetModelID */
 s32 shCharacterGetAnimeAdrForDrama();     /* shCharacterGetAnimeAdrForDrama */
-void shCharacterAnimeSet(s8 *, s32, s32, void *, s32); /* shCharacterAnimeSet */
+void shCharacterAnimeSet(SubCharacter *, s32, s32, _AnimeInfo *, s32); /* shCharacterAnimeSet */
 extern s8 D_003BF6FC[];
 
 /* called with the character pointer, so no prototype */
@@ -14,14 +16,14 @@ static int HumanLAUInit() {
     return 0;
 }
 
-void HumanLAUFunction(s8 *p) {
-    switch (*(s32 *)(p + 0x14)) {
+void HumanLAUFunction(SubCharacter *p) {
+    switch (p->step) {
     case 0:
         if (shCharacterGetModelID(p) == 0x104) {
             HumanLAUInit(p);
-            shCharacterAnimeSet(p, 0, 0, D_003BF6FC, shCharacterGetAnimeAdrForDrama(p, 1));
+            shCharacterAnimeSet(p, 0, 0, (_AnimeInfo *)D_003BF6FC, shCharacterGetAnimeAdrForDrama(p, 1));
         }
-        *(s32 *)(p + 0x14) += 1;
+        p->step += 1;
         break;
     case 1:
         break;

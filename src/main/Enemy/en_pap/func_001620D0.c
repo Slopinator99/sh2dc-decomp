@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 shGetDF(s8 *);
 s8 enCalcTimer(s32);
 s32 shRandI(void);
@@ -20,6 +20,6 @@ void enPAPSoundSigns(s8 *dp) {
         } while (r == dp[0xD2]);
         dp[0xD2] = r;
 
-        enSoundCall(r + 0x4781, 0.4f, M2C_FIELD(dp, s8 **, 0x20) + 0x20);
+        enSoundCall(r + 0x4781, 0.4f, (s8 *)((EnLOCAL_DATA *)dp)->scp + 0x20);
     }
 }

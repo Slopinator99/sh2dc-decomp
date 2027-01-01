@@ -2,7 +2,6 @@
 /* ApplyCluster (src/Chacter_Draw/model3_cluster_n.c, beta debug symbols, exact) */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
 extern s8 *D_00451868;
 void *ktVif0PkBufNext(void);
@@ -13,13 +12,18 @@ s8 *func_002A69D8(s32);
 void func_002A6E00(void *, s32, s32);
 s32 func_002A7278(void *, s32, s32);
 void func_002BDDA8(s8 *, s8 *, s32 *);
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x80];
+    /* 0x80 */ s32 x80;
+} Unk129E20;
 void ApplyCluster(s8 *m, s32 *h, f32 w) {
     s8 *buf;
     s32 n;
     s8 *src;
     s32 i;
     s32 c;
-    s8 *d;
+    Unk129E20 *d;
     u32 e;
     u32 q;
     s8 *a;
@@ -35,8 +39,8 @@ void ApplyCluster(s8 *m, s32 *h, f32 w) {
         MakeApplyClusterPacket(d, src + i * 8, c, w);
         ktVif0Send(d, 1);
         ktVif0Wait2();
-        d = func_002A69D8(9);
-        M2C_FIELD(d, s32 *, 0x80) = 0x3000;
+        d = (Unk129E20 *)func_002A69D8(9);
+        d->x80 = 0x3000;
         func_002A6E00(d, 0x11004000, c);
         while (func_002A7278(d, 0, 0) != 0) {
         }

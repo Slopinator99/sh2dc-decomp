@@ -1,6 +1,5 @@
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
 float GetSF(unsigned short *a0);
 void shCharacterStayModelExecItem(int a0, int a1);
@@ -2751,6 +2750,11 @@ s32 func_00131E30();
 s32 func_002412A0();
 extern s32 D_00451594;
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x18];
+    /* 0x18 */ f32 x18;
+} Unk1294B0;
 void func_001294B0(void) {
     s32 temp_s0;
 
@@ -2758,7 +2762,7 @@ void func_001294B0(void) {
     if (D_00451408 >= 2) {
         func_00131E30(*D_00451590);
         if ((D_0064FD90 == 0x10E) && (func_0017CAB0() != 0)) {
-            func_0017CA50(M2C_FIELD(*D_00451590, f32 *, 0x18));
+            func_0017CA50(((Unk1294B0 *)*D_00451590)->x18);
         }
         if (temp_s0 <= 0) {
             func_00131E30(D_00451594);
@@ -2768,7 +2772,7 @@ void func_001294B0(void) {
     } else if (temp_s0 <= 0) {
         func_00131E30(*D_00451590);
         if ((D_0064FD90 == 0x10E) && (func_0017CAB0() != 0)) {
-            func_0017CA50(M2C_FIELD(*D_00451590, f32 *, 0x18));
+            func_0017CA50(((Unk1294B0 *)*D_00451590)->x18);
         }
     } else {
         func_00131E30(0);

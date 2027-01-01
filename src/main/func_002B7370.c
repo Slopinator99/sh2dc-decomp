@@ -2,7 +2,14 @@
 #include "types.h"
 #include "version.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
+#ifndef VERSION_2001
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x840];
+    /* 0x840 */ s32 x840;
+    /* 0x844 */ s32 x844;
+} Unk2B7370;
+#endif
 #define MPEG_CTX void
 #include "mpeg_2001.h"
 s32 func_002B65F0();
@@ -20,7 +27,7 @@ void func_002B7370(V2001(void *arg0, void)) {
     if ((mpeg_x840 = func_002B6AE8(1)))
 #else
     temp_v0 = func_002B6AE8(arg0, 1);
-    M2C_FIELD(arg0, s32 *, 0x840) = temp_v0;
+    ((Unk2B7370 *)arg0)->x840 = temp_v0;
     if (temp_v0 != 0)
 #endif
     {
@@ -32,7 +39,7 @@ void func_002B7370(V2001(void *arg0, void)) {
     if ((mpeg_x844 = func_002B6AE8(1)))
 #else
     temp_v0_2 = func_002B6AE8(arg0, 1);
-    M2C_FIELD(arg0, s32 *, 0x844) = temp_v0_2;
+    ((Unk2B7370 *)arg0)->x844 = temp_v0_2;
     if (temp_v0_2 != 0)
 #endif
     {

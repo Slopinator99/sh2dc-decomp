@@ -2,10 +2,14 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s32 _loadBgMem_CmpUnitLR();
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0xC];
+    /* 0x0C */ s32 x0C;
+} Unk266080;
 s32 loadBgMem_CheckRequest(_loadBgMem_LoadCtrl *arg0, s32 *arg1) {
     s32 temp_v0;
     s32 var_s0;
@@ -21,8 +25,8 @@ s32 loadBgMem_CheckRequest(_loadBgMem_LoadCtrl *arg0, s32 *arg1) {
         return 1;
     }
     var_s2 = arg0->Units;
-    var_s0 = M2C_FIELD(arg0, s32 *, 0xC);
-    var_s1 = M2C_FIELD(arg0, s32 *, 0x10);
+    var_s0 = *(s32 *)&arg0->UnitLArray;
+    var_s1 = *(s32 *)&arg0->UnitRArray;
     var_s3 = 0;
     var_s4 = 0;
     while (var_s2 > 0) {
@@ -59,7 +63,7 @@ s32 loadBgMem_CheckRequest(_loadBgMem_LoadCtrl *arg0, s32 *arg1) {
         var_s1 += 0x10;
     }
     var_s2 = 0;
-    for (var_s1 = M2C_FIELD(arg0, s32 *, 0x14); var_s1 != 0; var_s1 = M2C_FIELD(var_s1, s32 *, 0xC)) {
+    for (var_s1 = *(s32 *)&arg0->headR; var_s1 != 0; var_s1 = ((Unk266080 *)var_s1)->x0C) {
         var_s2++;
     }
     if (arg1 != NULL) {

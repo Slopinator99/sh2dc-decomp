@@ -4,10 +4,12 @@
    static: func_00105C10 keeps the character pointer in a0 across the call, which mwcc only does for a static callee
    defined earlier in the same file. func_00105B10 in between stays in asm. */
 #include "types.h"
+#include "sh2_types.h"
+#include "sub_character.h"
 
 s16 shCharacterGetModelID();     /* shCharacterGetModelID */
 s32 shCharacterGetAnimeAdrForDrama();     /* shCharacterGetAnimeAdrForDrama */
-void shCharacterAnimeSet(s8 *, s32, s32, void *, s32); /* shCharacterAnimeSet */
+void shCharacterAnimeSet(SubCharacter *, s32, s32, _AnimeInfo *, s32); /* shCharacterAnimeSet */
 s32 RoomNameJms();     /* RoomNameJms */
 void func_00105B10();
 extern char D_003FF758;
@@ -21,14 +23,14 @@ static int func_00105AF0() {
     return 0;
 }
 
-void func_00105C10(s8 *p) {
-    switch (*(s32 *)(p + 0x14)) {
+void func_00105C10(SubCharacter *p) {
+    switch (p->step) {
     case 0:
         if (shCharacterGetModelID(p) == 0x106) {
             func_00105AF0(p);
-            shCharacterAnimeSet(p, 0, 0, D_003BF11C, shCharacterGetAnimeAdrForDrama(p, 1));
+            shCharacterAnimeSet(p, 0, 0, (_AnimeInfo *)D_003BF11C, shCharacterGetAnimeAdrForDrama(p, 1));
         }
-        *(s32 *)(p + 0x14) += 1;
+        p->step += 1;
         break;
     case 1:
         if (RoomNameJms() == 0x89) {

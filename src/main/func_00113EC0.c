@@ -1,31 +1,30 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 float shAngleRegulate(float);
 extern float D_003FFD10;
 
-#define F(o) M2C_FIELD(p, f32 *, o)
-void func_00113EC0(s8 *p) {
+void func_00113EC0(SubCharacter *p) {
     f32 a;
     f32 r;
     f32 z;
 
-    a = shAngleRegulate(F(0x34) - F(0xB8));
+    a = shAngleRegulate(p->rot.y - p->spd_roty);
     r = a / 3.0915927410125734 * (20.0f * D_003FFD10);
     z = 0.0f;
     if (!(a < z)) {
         if (a - r <= z) {
-            F(0x34) = F(0xB8);
+            p->rot.y = p->spd_roty;
         } else {
-            F(0x34) -= r;
+            p->rot.y -= r;
         }
     } else {
         if (!(a - r < z)) {
-            F(0x34) = F(0xB8);
+            p->rot.y = p->spd_roty;
         } else {
-            F(0x34) -= r;
+            p->rot.y -= r;
         }
     }
-    F(0x34) = shAngleRegulate(F(0x34));
+    p->rot.y = shAngleRegulate(p->rot.y);
 }

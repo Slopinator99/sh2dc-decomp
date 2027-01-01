@@ -5,13 +5,14 @@
 #include "sh_vu_inline.h"
 #include "sh2_types.h"
 #include "sub_character.h"
+#include "stage_data.h"
 
 f32 shAngleRegulate(f32);
 void vcSetWatchTgtXzPos(float *, float *, float *, float, float, float);
 void vcSetWatchTgtYParam(void *, _VC_WORK *, int, float);
 void vwAngleToVector(f32, void *, void *);
 extern SubCharacter *D_003FF780;
-extern void * stage;
+extern Stage_Data *stage;
 extern f32 D_003C35F0[];
 extern f32 D_003C3600[];
 extern s8 *D_01101800;
@@ -53,7 +54,7 @@ void vcMakeNormalWatchTgtPos(Arg0 *arg0, s32 *arg1, _VC_WORK *arg2, s32 arg3, s3
     case 5:
     case 0:
     case 4:
-        if ((*(s32 *)((s8 *)stage + 0x24) == 1) && !(D_003FF780->pos.x < -20000.0f)) {
+        if ((stage->glb_crd == 1) && !(D_003FF780->pos.x < -20000.0f)) {
             var_f13 = 1.75f * D_003C35F0[arg4 & 0xFF];
             var_f0 = 1.75f * D_003C3600[arg4 & 0xFF];
         } else if (D_003FF780->status & 0x20000) {

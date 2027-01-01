@@ -1,30 +1,30 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct { void (*f[6])(s8 *); } Tbl;
 extern Tbl D_002D2D30;
-void func_00144D60(s8 *, s32);
-f32 enGetPlayerDistance(s8 *);
-void enBOSAnimeExec(s8 *);
-void enBOSMoveExec(s8 *);
+void func_00144D60(EnLOCAL_DATA *, s32);
+f32 enGetPlayerDistance(EnLOCAL_DATA *);
+void enBOSAnimeExec(EnLOCAL_DATA *);
+void enBOSMoveExec(EnLOCAL_DATA *);
 void func_00143D30(s8 *);
 void fogSetStayPoint(void *);
-void enMoveExec(s8 *);
+void enMoveExec(EnLOCAL_DATA *);
 void fogResetStayPoint(void);
 void enBOSCtrlAutomatic(s8 *dp) {
     Tbl t = D_002D2D30;
 
-    func_00144D60(dp, 1);
-    M2C_FIELD(dp, f32 *, 0x9C) = enGetPlayerDistance(dp);
+    func_00144D60((EnLOCAL_DATA *)dp, 1);
+    ((EnLOCAL_DATA *)dp)->p_dist = enGetPlayerDistance((EnLOCAL_DATA *)dp);
     t.f[dp[2]](dp);
-    enBOSAnimeExec(dp);
+    enBOSAnimeExec((EnLOCAL_DATA *)dp);
     if (dp[2] < 5) {
-        enBOSMoveExec(dp);
+        enBOSMoveExec((EnLOCAL_DATA *)dp);
         func_00143D30(dp);
-        fogSetStayPoint(M2C_FIELD(dp, s8 **, 0x20) + 0x20);
+        fogSetStayPoint((s8 *)((EnLOCAL_DATA *)dp)->scp + 0x20);
     } else {
-        enMoveExec(dp);
+        enMoveExec((EnLOCAL_DATA *)dp);
         fogResetStayPoint();
     }
 }

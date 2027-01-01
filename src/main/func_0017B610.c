@@ -1,7 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
 typedef struct { V4 m[4]; } M4;
 extern M4 D_002D4950;
@@ -17,6 +16,11 @@ void vwGetViewPosition(V4 *);
 void func_002BDDC0(V4 *, void *, V4 *);
 void func_002BDEB0(M4 *);
 void func_002BE0A0(M4 *, M4 *, f32);
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x34];
+    /* 0x34 */ f32 x34;
+} Unk17B610;
 void func_0017B610(void) {
     M4 m;
     M4 t = D_002D4950;
@@ -27,6 +31,6 @@ void func_0017B610(void) {
     vwGetViewPosition(&D_0064DD50);
     func_002BDDC0(&D_0064DD50, D_003FF780 + 0x20, &D_0064DD50);
     func_002BDEB0(&m);
-    func_002BE0A0(&m, &m, M2C_FIELD(D_003FF780, f32 *, 0x34));
+    func_002BE0A0(&m, &m, ((Unk17B610 *)D_003FF780)->x34);
     func_002BDB88(&D_0064DD60, &m, &t);
 }

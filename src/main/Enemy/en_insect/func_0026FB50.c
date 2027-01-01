@@ -1,10 +1,15 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enSoundStop();
 extern s32 D_00588F10;
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    /* 0x00 */ s8 x00;
+    s8 p01[0x1];
+    /* 0x02 */ s8 x02;
+} Unk26FB50;
 void enKillAllInsect(void) {
     s8 *var_a1;
     s32 var_a2;
@@ -14,9 +19,9 @@ void enKillAllInsect(void) {
     var_a3 = 0;
     var_a2 = 0;
     while (var_a2 < 0x20) {
-        if (M2C_FIELD(var_a1, s8 *, 0) == 0xF) {
-            M2C_FIELD(var_a1, s8 *, 0) = 0;
-            if (M2C_FIELD(var_a1, s8 *, 2) != 4) {
+        if (((Unk26FB50 *)var_a1)->x00 == 0xF) {
+            ((Unk26FB50 *)var_a1)->x00 = 0;
+            if (((Unk26FB50 *)var_a1)->x02 != 4) {
                 var_a3 = 1;
             }
         }

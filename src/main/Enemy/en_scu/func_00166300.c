@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "enemy_work.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 enCheckDamage(s8 *);
 void func_001698E0(s8 *, s32);
 void enInitPath(s8 *, f32);
@@ -22,7 +22,7 @@ void enSCUCtrlPrecaution(s8 *dp) {
     }
     if (dp[3] == 0) {
         func_001698E0(dp, 2);
-        enInitPath(dp + 0x24, M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34));
+        enInitPath(dp + 0x24, ((EnLOCAL_DATA *)dp)->scp->rot.y);
         dp[3]++;
     }
     if (func_001693F0(dp)) {
@@ -31,10 +31,10 @@ void enSCUCtrlPrecaution(s8 *dp) {
         return;
     }
     r = func_001693A0(dp);
-    if (M2C_FIELD(dp, s32 *, 0x14) == -1) {
+    if (((EnLOCAL_DATA *)dp)->anim_n == -1) {
         switch (r) {
         case 1:
-            if (!(M2C_FIELD(dp, f32 *, 0x9C) <= 500.0f)) {
+            if (!(((EnLOCAL_DATA *)dp)->p_dist <= 500.0f)) {
                 dp[2] = 2;
                 dp[3] = 0;
                 return;
@@ -45,7 +45,7 @@ void enSCUCtrlPrecaution(s8 *dp) {
             dp[3] = 0;
             return;
         case 0:
-            if (!enCommunicateTribe(1, (f32 *)(M2C_FIELD(dp, s8 **, 0x20) + 0x20))) {
+            if (!enCommunicateTribe(1, (f32 *)(((s8 *)((EnLOCAL_DATA *)dp)->scp) + 0x20))) {
                 dp[2] = 0;
                 dp[3] = 0;
                 return;

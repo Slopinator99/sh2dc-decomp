@@ -12,6 +12,7 @@ typedef union Q_WORDDATA Q_WORDDATA;
 typedef struct DROP_SHADOW_MICRO_FRAME DROP_SHADOW_MICRO_FRAME;
 typedef struct DramaDemo_MessageTime DramaDemo_MessageTime;
 typedef struct DramaDemo_PlayInfo DramaDemo_PlayInfo;
+typedef struct DrawEnvData DrawEnvData;
 typedef struct EFCTAnimationData EFCTAnimationData;
 typedef struct EFCTObject EFCTObject;
 typedef struct EFCTSparksPlane EFCTSparksPlane;
@@ -49,6 +50,11 @@ typedef struct SHADOW_ENV SHADOW_ENV;
 typedef struct SHADOW_MICRO_FRAME SHADOW_MICRO_FRAME;
 typedef struct SHADOW_OUTDOOR_MAN SHADOW_OUTDOOR_MAN;
 typedef struct SHADOW_PACKET_BUF SHADOW_PACKET_BUF;
+typedef struct _IXY _IXY;
+typedef struct _SXY _SXY;
+typedef struct _USXY _USXY;
+typedef struct shAnime3d shAnime3d;
+typedef struct SubCharacterDisp SubCharacterDisp;
 typedef struct WFONT_STREAM_DATA WFONT_STREAM_DATA;
 typedef struct WaveArea_GridLink_Infomeation WaveArea_GridLink_Infomeation;
 typedef struct WaveArea_Infomeation WaveArea_Infomeation;
@@ -59,11 +65,8 @@ typedef union _CL_BATTLE_RESULT_obj _CL_BATTLE_RESULT_obj;
 typedef struct _CL_BATTLE_RESULT _CL_BATTLE_RESULT;
 typedef struct _CL_HITPOLY_COLUMN _CL_HITPOLY_COLUMN;
 typedef struct _CL_HITPOLY_PLANE _CL_HITPOLY_PLANE;
-typedef struct _IXY _IXY;
 typedef struct _KANRI _KANRI;
-typedef struct _SXY _SXY;
 typedef struct _SYS_W _SYS_W;
-typedef struct _USXY _USXY;
 typedef struct _VC_CAM_MV_PARAM _VC_CAM_MV_PARAM;
 typedef struct _VC_CHASE_CAM_PARAM _VC_CHASE_CAM_PARAM;
 typedef struct _VC_CIR_CAM_MANAGER _VC_CIR_CAM_MANAGER;
@@ -115,7 +118,6 @@ typedef struct sh2gfw_ModelDraw_MAN sh2gfw_ModelDraw_MAN;
 typedef struct sh2gfw_TEX_HEAD sh2gfw_TEX_HEAD;
 typedef struct sh2gfw_VU_HEAD sh2gfw_VU_HEAD;
 typedef struct sh2gfw_VU_PARMS sh2gfw_VU_PARMS;
-typedef struct shAnime3d shAnime3d;
 typedef struct shBoatWork shBoatWork;
 typedef struct shCharaInfo shCharaInfo;
 typedef struct shClusterAnime shClusterAnime;
@@ -188,6 +190,49 @@ struct DramaDemo_PlayInfo {
     /* 0x20 */ float add_pos_x;
     /* 0x24 */ float add_pos_z;
 }; /* 0x28 */
+
+struct DrawEnvData {
+    /* 0x00 */ int map_id_name;
+    /* 0x04 */ char parallelLNum;
+    /* 0x05 */ char FakeSpotNum;
+    /* 0x06 */ char FakePointNum;
+    /* 0x07 */ char pointLNum;
+    /* 0x08 */ char spotLNum;
+    /* 0x09 */ char NightOrDay;
+    /* 0x0A */ short ShadowColor;
+    /* 0x0C */ short ShadowForceLightNo;
+    /* 0x0E */ short ShadowDarkNess;
+    /* 0x10 */ float pLight_Dir0[4];
+    /* 0x20 */ float pLight_Col0[4];
+    /* 0x30 */ float pLight_Dir1[4];
+    /* 0x40 */ float pLight_Col1[4];
+    /* 0x50 */ float pLight_Dir2[4];
+    /* 0x60 */ float pLight_Col2[4];
+    /* 0x70 */ float SpotCol0[4];
+    /* 0x80 */ float SpotDecayParm0[4];
+    /* 0x90 */ float SpotParm[4];
+    /* 0xA0 */ float FogParm[4];
+    /* 0xB0 */ float Ld_0[4];
+    /* 0xC0 */ float Ld_1[4];
+    /* 0xD0 */ float Ld_2[4];
+    /* 0xE0 */ float Ld_3[4];
+    /* 0xF0 */ float Ld_4[4];
+    /* 0x100 */ float Ld_5[4];
+    /* 0x110 */ float Ld_6[4];
+    /* 0x120 */ float Ld_7[4];
+    /* 0x130 */ float Ld_8[4];
+    /* 0x140 */ float Ld_9[4];
+    /* 0x150 */ float Ld_A[4];
+    /* 0x160 */ float Ld_B[4];
+    /* 0x170 */ float Ld_C[4];
+    /* 0x180 */ float Ld_D[4];
+    /* 0x190 */ float Ld_E[4];
+    /* 0x1A0 */ float MoveFogCol[4];
+    /* 0x1B0 */ float Ambient[4];
+    /* 0x1C0 */ float BaseAmbient[4];
+    /* 0x1D0 */ float BaseColor[4];
+    /* 0x1E0 */ float VertexAmbient[4];
+}; /* 0x1F0 */
 
 struct EFCTAnimationData {
     /* 0x00 */ unsigned short TotalFrame;
@@ -730,6 +775,62 @@ struct SHADOW_PACKET_BUF {
     /* 0x04 */ union Q_WORDDATA *curr;
 }; /* 0x8 */
 
+struct _IXY {
+    /* 0x00 */ int x;
+    /* 0x04 */ int y;
+}; /* 0x8 */
+
+struct _SXY {
+    /* 0x00 */ short x;
+    /* 0x02 */ short y;
+}; /* 0x4 */
+
+struct _USXY {
+    /* 0x00 */ unsigned short x;
+    /* 0x02 */ unsigned short y;
+}; /* 0x4 */
+
+struct shAnime3d {
+    /* 0x00 */ shSkelton *top;
+    /* 0x04 */ void *anime;
+    /* 0x08 */ void *frame_top;
+    /* 0x0C */ void *p_anime;
+    /* 0x10 */ void *p_frame_top;
+    /* 0x14 */ unsigned int frame_size;
+    /* 0x18 */ int total_count;
+    /* 0x1C */ _IXY c_count;
+    /* 0x24 */ _SXY c_speed;
+    /* 0x28 */ _SXY total_speed;
+    /* 0x2C */ _USXY cur_frame;
+    /* 0x30 */ char first_bone_type;
+    /* 0x31 */ char comp_type;
+    /* 0x34 */ struct _AnimeInfo *anim_a;
+    /* 0x38 */ struct _AnimeInfo *anim_b;
+    int x3C;
+    /* 0x40 */ ShVec4 rot_neck;
+    /* 0x50 */ ShVec4 rot_arms;
+    /* 0x60 */ ShVec4 rot_body_neck;
+    /* 0x70 */ ShVec4 rot_body;
+    /* 0x80 */ float scale;
+    int x84[3];
+}; /* 0x90 */
+
+struct SubCharacterDisp {
+    /* 0x00 */ SubCharacter sc;
+    /* 0x1F0 */ shAnime3d anime2;
+    /* 0x280 */ shAnime3d anime;
+    /* 0x310 */ struct shClusterAnime *cluster_anime;
+    /* 0x314 */ void *models[3];
+    /* 0x320 */ void *work;
+    /* 0x324 */ void *data;
+    /* 0x328 */ unsigned int model_adr;
+    /* 0x32C */ unsigned int anime_adr;
+    /* 0x330 */ unsigned int clani_adr;
+    /* 0x334 */ void *anime_list;
+    /* 0x338 */ void *clani_list;
+    int x33C;
+}; /* 0x340 */
+
 struct WFONT_STREAM_DATA {
     /* 0x00 */ unsigned short x;
     /* 0x02 */ unsigned short y;
@@ -844,11 +945,6 @@ struct _CL_HITPOLY_PLANE {
     /* 0x10 */ float p[4][4];
 }; /* 0x50 */
 
-struct _IXY {
-    /* 0x00 */ int x;
-    /* 0x04 */ int y;
-}; /* 0x8 */
-
 struct _KANRI {
     /* 0x00 */ float pos[4];
     /* 0x10 */ float ang[4];
@@ -859,11 +955,6 @@ struct _KANRI {
     int x3C;
 }; /* 0x40 */
 
-struct _SXY {
-    /* 0x00 */ short x;
-    /* 0x02 */ short y;
-}; /* 0x4 */
-
 struct _SYS_W {
     /* 0x00 */ float cam_ang_y;
     /* 0x04 */ float cam_ang_z;
@@ -871,11 +962,6 @@ struct _SYS_W {
     /* 0x0C */ float cam_y;
     /* 0x10 */ _KANRI hero;
 }; /* 0x50 */
-
-struct _USXY {
-    /* 0x00 */ unsigned short x;
-    /* 0x02 */ unsigned short y;
-}; /* 0x4 */
 
 struct _VC_CAM_MV_PARAM {
     /* 0x00 */ float accel_xz;
@@ -1547,31 +1633,6 @@ struct sh2gfw_VU_PARMS {
     /* 0x2F0 */ Q_WORDDATA GifTag_unmskZ;
     /* 0x300 */ Q_WORDDATA unmskZ;
 }; /* 0x310 */
-
-struct shAnime3d {
-    /* 0x00 */ shSkelton *top;
-    /* 0x04 */ void *anime;
-    /* 0x08 */ void *frame_top;
-    /* 0x0C */ void *p_anime;
-    /* 0x10 */ void *p_frame_top;
-    /* 0x14 */ unsigned int frame_size;
-    /* 0x18 */ int total_count;
-    /* 0x1C */ _IXY c_count;
-    /* 0x24 */ _SXY c_speed;
-    /* 0x28 */ _SXY total_speed;
-    /* 0x2C */ _USXY cur_frame;
-    /* 0x30 */ char first_bone_type;
-    /* 0x31 */ char comp_type;
-    /* 0x34 */ struct _AnimeInfo *anim_a;
-    /* 0x38 */ struct _AnimeInfo *anim_b;
-    int x3C;
-    /* 0x40 */ ShVec4 rot_neck;
-    /* 0x50 */ ShVec4 rot_arms;
-    /* 0x60 */ ShVec4 rot_body_neck;
-    /* 0x70 */ ShVec4 rot_body;
-    /* 0x80 */ float scale;
-    int x84[3];
-}; /* 0x90 */
 
 struct shBoatWork {
     /* 0x00 */ SubCharacter *boat_p;

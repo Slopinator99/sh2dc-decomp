@@ -13,8 +13,8 @@ void enNSECtrlDamage(EnLOCAL_DATA *dp) {
         d = enReduceHP(dp);
         if (enCheckSpray(dp)) {
             if (func_00145DC0() == 2) {
-                *(s32 *)((s8 *)dp->scp + 0x16C) = 0;
-                *(s32 *)((s8 *)dp->scp + 0x164) = 0;
+                *(s32 *)&dp->scp->battle.hp_rate = 0;
+                *(s32 *)&dp->scp->battle.hp = 0;
                 d = 0.0f;
                 dp->last_atk = 1;
             } else {

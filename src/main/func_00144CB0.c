@@ -1,17 +1,17 @@
 /* CFLAGS: -O2,p */
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #include "types.h"
 #include "version.h"
+#include "stage_data.h"
 s32 RoomNameJms();
-extern s8 *stage;
+extern Stage_Data *stage;
 
 #ifdef VERSION_JP
 /* Japan 2001: the result of the check is not used */
 void func_00144CB0(void) {
     s32 var_s0 = 0;
 
-    switch (M2C_FIELD(stage, u32 *, 0x24)) {
+    switch (stage->glb_crd) {
     case 1:
     case 2:
     case 3:
@@ -52,7 +52,7 @@ s32 func_00144CB0(void) {
     u32 temp_a0;
 
     var_s0 = 0;
-    temp_a0 = M2C_FIELD(stage, u32 *, 0x24);
+    temp_a0 = stage->glb_crd;
     switch (temp_a0) {
     case 1:
     case 2:

@@ -3,7 +3,7 @@
 char *shCharacterAnimeGetInfo();
 
 void enAnimeReverse(EnLOCAL_DATA *a0) {
-    char *v = shCharacterAnimeGetInfo(*(int *)((char *)a0 + 0x20));
+    char *v = shCharacterAnimeGetInfo(*(int *)&a0->scp);
     short h = a0->anim_s;
 
     if (h > 0) {

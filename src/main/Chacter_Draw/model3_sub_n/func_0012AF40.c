@@ -3,7 +3,6 @@
 #include "types.h"
 #include "sh2_types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
 typedef struct { f32 m[4][4]; } M4;
 extern M4 D_002D2880;
@@ -23,7 +22,7 @@ void Model3UpdateMatrices(Model *a, ModelWork *b, s8 *c, s32 flag) {
     s8 *s;
 
     n = a->n_skeletons;
-    mats = M2C_FIELD(b, s8 **, 8);
+    mats = *(s8 * *)&b->x04[1];
     k = D_002D2880;
     func_002BDE48(&t0, &D_00451760);
     func_002BDBB8(&t1, &t0, c);

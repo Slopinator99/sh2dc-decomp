@@ -1,7 +1,6 @@
 /* PlayerGetTargetInfo (src/Chacter/m3_play.c, beta debug symbols, fill) */
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s8 func_00125F10();
 s8 shBattleCheckTargetChara();
@@ -17,6 +16,11 @@ extern s8 D_003FFCA4;
 extern s8 D_003FFCA5;
 extern u8 D_01236254;
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x170];
+    /* 0x170 */ s32 x170;
+} Unk112880;
 void PlayerGetTargetInfo(void) {
     D_003FFCA5 = shBattleCheckTargetChara(D_003FF780);
     D_003FFCA4 = func_00125F10();
@@ -24,7 +28,7 @@ void PlayerGetTargetInfo(void) {
     if (D_01236254 < 2) {
         D_003FFC6C = func_001264F0(D_003FF780);
     }
-    if ((D_003FFC64 != NULL) && ((D_003FFC68 == 0) || (M2C_FIELD(D_003FFC64, s32 *, 0x170) & 2))) {
+    if ((D_003FFC64 != NULL) && ((D_003FFC68 == 0) || (((Unk112880 *)D_003FFC64)->x170 & 2))) {
         D_003FFC64 = NULL;
     }
     D_003FFCA0 = shBattleGetNearDeadlyTargetEnemy(D_003FF780);

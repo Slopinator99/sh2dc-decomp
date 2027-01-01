@@ -1,15 +1,20 @@
 #include "types.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_00293750();
 s32 func_00293760();
 
-s32 func_002939F0(s8 *arg0) {
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    /* 0x00 */ s32 x00;
+    s8 p04[0x10];
+    /* 0x14 */ u16 x14;
+} Unk2939F0;
+s32 func_002939F0(Unk2939F0 *arg0) {
     s32 var_s0;
     u16 temp_v1;
 
     var_s0 = 1;
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0x14);
+    temp_v1 = arg0->x14;
     switch (temp_v1) {
     case 0:
         func_00293750();
@@ -24,7 +29,7 @@ s32 func_002939F0(s8 *arg0) {
         break;
     default:
     case 2:
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        arg0->x00 = 0;
         var_s0 = 0;
         break;
     }

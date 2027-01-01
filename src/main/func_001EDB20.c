@@ -1,6 +1,6 @@
 #include "types.h"
+#include "stage_data.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 s32 step_init_STAGE();
 s32 func_001D74D0();
@@ -10,7 +10,7 @@ s32 loadBgCLD_Replace();
 s32 func_00285600();
 s32 LoadBgCharaInit();
 extern s32 D_01101BA4;
-extern void *stage;
+extern Stage_Data *stage;
 
 s32 func_001EDB20(void) {
     s32 (*temp_v0)();
@@ -26,7 +26,7 @@ s32 func_001EDB20(void) {
         D_01101BA4 &= ~8;
     }
     func_001D74D0();
-    temp_v0 = M2C_FIELD(stage, s32 (**)(), 0x18);
+    temp_v0 = stage->stage_init;
     if (temp_v0 != NULL) {
         temp_v0();
     }

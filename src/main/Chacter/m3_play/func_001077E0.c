@@ -1,8 +1,8 @@
 /* PlayerCheckInit (src/Chacter/m3_play.c, beta debug symbols, fill) */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 *func_0010B990();
 s32 upper_st_set();
 s32 upper_flg_set();
@@ -29,13 +29,13 @@ extern s8 D_003FFCB6;
 extern s8 D_003FFCB7;
 extern s8 D_0120D724;
 
-void PlayerCheckInit(void *arg0) {
+void PlayerCheckInit(SubCharacter *arg0) {
     s32 *var_s1;
     s32 temp_v1;
 
     SCAnimeTypeSwitch(arg0, 1);
-    M2C_FIELD(arg0, s32 *, 0x170) = M2C_FIELD(arg0, s32 *, 0x170) | 0x400;
-    M2C_FIELD(arg0, u8 *, 0x1E0) = D_003FFCAC;
+    arg0->battle.status = arg0->battle.status | 0x400;
+    arg0->work[0] = D_003FFCAC;
     D_003FFCB6 = -1;
     D_003FFCA7 = 0;
     D_003FFC64 = 0;
@@ -49,7 +49,7 @@ void PlayerCheckInit(void *arg0) {
     if (D_003FF7F1 != 0x19) {
         func_00113A90();
         func_00113B40();
-        temp_v1 = M2C_FIELD(arg0, s32 *, 4);
+        temp_v1 = arg0->status;
         if (temp_v1 & 0x20000) {
 #ifdef VERSION_2001
             if (temp_v1 & 4) {

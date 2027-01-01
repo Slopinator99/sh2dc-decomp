@@ -1,6 +1,7 @@
+#include "sh2_types.h"
 /* shCharacterStayObjectNthPartsGet1st (src/Chacter/m3_sc.c, beta debug symbols, exact) */
 void shCharacterStayObjectNthPartsGet1st(int a0, int a1, float *a2, int *a3) {
-    char *p = *(char **)(a0 + 0x280);
+    char *p = (char *)((SubCharacterDisp *)a0)->anime.top;
 
     for (a0 = 0; a0 < a1; a0++) {
         p = *(char **)p;

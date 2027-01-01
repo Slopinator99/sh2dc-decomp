@@ -3,9 +3,8 @@
 #include "sh2_types.h"
 #include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 void shCharacterDramaAnimeExecMain(shAnime3d *);
-void ClusterAnimeExec(s32, s8 *, s8 *);
+void ClusterAnimeExec(s32, s8 *, SubCharacter *);
 s32 func_00279C70(void);
 s32 shCharacterGetSubCharacter(u16, s32);
 void shUpdateWeaponMatrixAfterAnime(s32, s16);
@@ -15,7 +14,7 @@ void shCharacterDramaExecAnimeOne(SubCharacter *dp) {
     s32 r;
 
     shCharacterDramaAnimeExecMain((shAnime3d *)((s8 *)dp + 0x280));
-    ClusterAnimeExec(M2C_FIELD(dp, s32 *, 0x310), (s8 *)dp + 0x280, (s8 *)dp);
+    ClusterAnimeExec(*(s32 *)&((SubCharacterDisp *)dp)->cluster_anime, (s8 *)dp + 0x280, (SubCharacter *)dp);
     switch (dp->kind) {
     case 0x102:
     case 0x101:

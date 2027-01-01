@@ -4,7 +4,6 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-#define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
@@ -46,14 +45,19 @@ inline float fabsf(register float x) {
     return x;
 }
 
+/* What the code shows of this data; names of the fields are ours. */
+typedef struct {
+    s8 p00[0x2C];
+    /* 0x2C */ s32 x2C;
+} Unk149CD0;
 s32 enGetDownMotion(EnLOCAL_DATA *dp) {
-    s8 *w;
+    Unk149CD0 *w;
     f32 a;
     s32 front;
     s32 r;
 
-    w = (s8 *)dp->scp + 0x110;
-    a = shAngleRegulate(shAtanV(w + 0x10) - dp->scp->rot.y);
+    w = (Unk149CD0 *)((s8 *)dp->scp + 0x110);
+    a = shAngleRegulate(shAtanV((s8 *)w + 0x10) - dp->scp->rot.y);
     front = (fabsf(a) > 1.5707964f) ? 0 : 1;
     switch (dp->last_atk) {
 #ifdef VERSION_2001
@@ -148,7 +152,7 @@ s32 enGetDownMotion(EnLOCAL_DATA *dp) {
     case 0x37:
 #endif
         r = front + 0x14;
-        M2C_FIELD(w, s32 *, 0x2C) = 0;
+        w->x2C = 0;
         dp->hb_s = 0.0f;
         return r;
     default:
