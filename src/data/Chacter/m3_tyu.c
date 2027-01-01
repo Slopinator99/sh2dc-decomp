@@ -1,13 +1,8 @@
 /* Data of src/Chacter/m3_tyu.c. */
 #include "version.h"
-#include "anime_info.h"
 
-AnimeInfo D_003C6B60[] = {
-    { 0, 0, 0, 0, 0, 0 },
-#ifndef VERSION_2001
-    { 5201, 1, PAL(2048, 2457), 0, 0, 0 },
-#else
-    { 5201, 1, PAL(2048, 2457), 0, 1, 1 },
-#endif
-    { 5202, 8, PAL(2048, 2457), 0, 7, 1 },
+typedef struct { int v[3]; } Ent12;
+Ent12 D_003C6B60[4] = {
+    { { 0, 0, 0 } }, { { 0x11451, PAL(2048, 2457), V2001(0, 0x10001) } }, { { 0x81452, PAL(2048, 2457), 0x10007 } },
+    { { 0, 0, 0 } },
 };

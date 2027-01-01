@@ -1,29 +1,240 @@
 /* Data of src/Event/chara_data_load.c. */
 #include "version.h"
-#include "each.h"
 #include "file_entry.h"
 typedef int s32; typedef unsigned char u8;
 
-extern FileEntry F_data_chr2_mar_xmar_wpnone_anm;
-extern FileEntry F_data_chr2_wp_rwp_colt_mdl;
-extern FileEntry F_data_chr2_wp_wp_colt_mdl;
+extern FileEntry F_data_chr2_item_b_d1x_mdl;
+extern FileEntry F_data_chr2_item_b_d2x_mdl;
+extern FileEntry F_data_chr2_item_b_d8x_mdl;
+extern FileEntry F_data_chr2_item_enx_mdl;
+extern FileEntry F_data_chr2_item_s0x_mdl;
+extern FileEntry F_data_chr2_item_s1x_mdl;
+extern FileEntry F_data_chr2_item_u0x_mdl;
+extern FileEntry F_data_chr2_item_w1x_mdl;
+extern FileEntry F_data_chr2_item_w2x_notex_mdl;
+extern FileEntry F_data_chr2_item_w3x_notex_mdl;
+extern FileEntry F_data_chr2_item_w4x_notex_mdl;
+extern FileEntry F_data_chr2_item_w5x_notex_mdl;
+extern FileEntry F_data_chr2_item_w6x_notex_mdl;
+extern FileEntry F_data_chr2_item_w7x_mdl;
+extern FileEntry F_data_chr2_item_w8x_mdl;
+extern FileEntry F_data_chr2_item_w9x_mdl;
+extern FileEntry F_data_chr2_item_x_birthday_mdl;
+extern FileEntry F_data_chr2_item_x_chinanife_mdl;
+extern FileEntry F_data_chr2_item_x_cosmos_mdl;
+extern FileEntry F_data_chr2_item_x_houban_black_mdl;
+extern FileEntry F_data_chr2_item_x_houban_red_mdl;
+extern FileEntry F_data_chr2_item_x_houban_white_mdl;
+extern FileEntry F_data_chr2_item_x_keyacacia_mdl;
+extern FileEntry F_data_chr2_item_x_mach_mdl;
+extern FileEntry F_data_chr2_item_x_present_mdl;
+extern FileEntry F_data_chr2_item_x_sekihi_black_mdl;
+extern FileEntry F_data_chr2_item_x_sekihi_red_mdl;
+extern FileEntry F_data_chr2_item_x_sekihi_white_mdl;
+extern FileEntry F_data_chr_item_3sk_mdl;
 extern FileEntry F_data_chr_item_b_ami_mdl;
-extern FileEntry F_data_chr_jms_jms_wpnone_anm;
+extern FileEntry F_data_chr_item_b_bol_kg1;
+extern FileEntry F_data_chr_item_b_bol_mdl;
+extern FileEntry F_data_chr_item_b_clo_kg1;
+extern FileEntry F_data_chr_item_b_clo_mdl;
+extern FileEntry F_data_chr_item_b_d00_kg1;
+extern FileEntry F_data_chr_item_b_d00_mdl;
+extern FileEntry F_data_chr_item_b_d01_mdl;
+extern FileEntry F_data_chr_item_b_d02_kg1;
+extern FileEntry F_data_chr_item_b_d02_mdl;
+extern FileEntry F_data_chr_item_b_d03_kg1;
+extern FileEntry F_data_chr_item_b_d03_mdl;
+extern FileEntry F_data_chr_item_b_d06_kg1;
+extern FileEntry F_data_chr_item_b_d06_mdl;
+extern FileEntry F_data_chr_item_b_d08_mdl;
+extern FileEntry F_data_chr_item_b_d10_kg1;
+extern FileEntry F_data_chr_item_b_d10_mdl;
+extern FileEntry F_data_chr_item_b_dha_mdl;
+extern FileEntry F_data_chr_item_b_do4_mdl;
+extern FileEntry F_data_chr_item_b_doo_kg1;
+extern FileEntry F_data_chr_item_b_doo_mdl;
+extern FileEntry F_data_chr_item_b_dor_kg1;
+extern FileEntry F_data_chr_item_b_dor_mdl;
+extern FileEntry F_data_chr_item_b_ell_mdl;
+extern FileEntry F_data_chr_item_b_nik_anm;
+extern FileEntry F_data_chr_item_b_nik_kg1;
+extern FileEntry F_data_chr_item_b_nik_mdl;
+extern FileEntry F_data_chr_item_b_ori_kg1;
+extern FileEntry F_data_chr_item_b_ori_mdl;
+extern FileEntry F_data_chr_item_b_pia_mdl;
+extern FileEntry F_data_chr_item_b_piz_kg1;
+extern FileEntry F_data_chr_item_b_piz_mdl;
+extern FileEntry F_data_chr_item_b_rei_kg1;
+extern FileEntry F_data_chr_item_b_rei_mdl;
+extern FileEntry F_data_chr_item_b_rop_mdl;
+extern FileEntry F_data_chr_item_b_sti_kg1;
+extern FileEntry F_data_chr_item_b_sti_mdl;
+extern FileEntry F_data_chr_item_b_tan_kg1;
+extern FileEntry F_data_chr_item_b_tan_mdl;
+extern FileEntry F_data_chr_item_b_tel_kg1;
+extern FileEntry F_data_chr_item_b_tel_mdl;
+extern FileEntry F_data_chr_item_bab_mdl;
+extern FileEntry F_data_chr_item_baf_mdl;
+extern FileEntry F_data_chr_item_box_01_mdl;
+extern FileEntry F_data_chr_item_box_02_mdl;
+extern FileEntry F_data_chr_item_box_mdl;
+extern FileEntry F_data_chr_item_c1b_mdl;
+extern FileEntry F_data_chr_item_c2b_mdl;
+extern FileEntry F_data_chr_item_c3b_mdl;
+extern FileEntry F_data_chr_item_c4b_mdl;
+extern FileEntry F_data_chr_item_c5b_mdl;
+extern FileEntry F_data_chr_item_c6b_mdl;
+extern FileEntry F_data_chr_item_c7b_mdl;
+extern FileEntry F_data_chr_item_c8b_mdl;
+extern FileEntry F_data_chr_item_c9b_mdl;
+extern FileEntry F_data_chr_item_cab_mdl;
+extern FileEntry F_data_chr_item_cbb_mdl;
+extern FileEntry F_data_chr_item_ccb_mdl;
+extern FileEntry F_data_chr_item_cda_mdl;
+extern FileEntry F_data_chr_item_cdb_mdl;
+extern FileEntry F_data_chr_item_cua_mdl;
+extern FileEntry F_data_chr_item_cub_kg1;
+extern FileEntry F_data_chr_item_cub_mdl;
+extern FileEntry F_data_chr_item_d09_mdl;
+extern FileEntry F_data_chr_item_dhb_mdl;
+extern FileEntry F_data_chr_item_dhv_mdl;
+extern FileEntry F_data_chr_item_dlg_mdl;
+extern FileEntry F_data_chr_item_dm2_mdl;
+extern FileEntry F_data_chr_item_evj_mdl;
+extern FileEntry F_data_chr_item_evk_mdl;
+extern FileEntry F_data_chr_item_fan_mdl;
+extern FileEntry F_data_chr_item_gom_mdl;
+extern FileEntry F_data_chr_item_hed_mdl;
+extern FileEntry F_data_chr_item_hin_mdl;
+extern FileEntry F_data_chr_item_hou_mdl;
+extern FileEntry F_data_chr_item_i_bear_mdl;
+extern FileEntry F_data_chr_item_i_headphone_mdl;
+extern FileEntry F_data_chr_item_i_mdrug_mdl;
+extern FileEntry F_data_chr_item_inu_mdl;
+extern FileEntry F_data_chr_item_kab_mdl;
+extern FileEntry F_data_chr_item_kum_mdl;
+extern FileEntry F_data_chr_item_lsi_mdl;
+extern FileEntry F_data_chr_item_mal_mdl;
+extern FileEntry F_data_chr_item_mne_mdl;
+extern FileEntry F_data_chr_item_nak_mdl;
+extern FileEntry F_data_chr_item_nat_mdl;
+extern FileEntry F_data_chr_item_nef_mdl;
+extern FileEntry F_data_chr_item_neo_mdl;
+extern FileEntry F_data_chr_item_nep_mdl;
+extern FileEntry F_data_chr_item_noa_mdl;
+extern FileEntry F_data_chr_item_nor_mdl;
+extern FileEntry F_data_chr_item_org_mdl;
+extern FileEntry F_data_chr_item_piz_mdl;
+extern FileEntry F_data_chr_item_pxx_anm;
+extern FileEntry F_data_chr_item_pxx_mdl;
+extern FileEntry F_data_chr_item_s01_mdl;
+extern FileEntry F_data_chr_item_s02_mdl;
+extern FileEntry F_data_chr_item_s03_mdl;
+extern FileEntry F_data_chr_item_s04_mdl;
+extern FileEntry F_data_chr_item_s05_mdl;
+extern FileEntry F_data_chr_item_s06_mdl;
+extern FileEntry F_data_chr_item_s07_mdl;
+extern FileEntry F_data_chr_item_s08_mdl;
+extern FileEntry F_data_chr_item_s09_mdl;
+extern FileEntry F_data_chr_item_s0a_mdl;
+extern FileEntry F_data_chr_item_s0b_mdl;
+extern FileEntry F_data_chr_item_s0c_mdl;
+extern FileEntry F_data_chr_item_s0d_mdl;
+extern FileEntry F_data_chr_item_s0e_mdl;
+extern FileEntry F_data_chr_item_s0f_mdl;
+extern FileEntry F_data_chr_item_s0g_mdl;
+extern FileEntry F_data_chr_item_s0h_mdl;
+extern FileEntry F_data_chr_item_s0i_mdl;
+extern FileEntry F_data_chr_item_s0j_mdl;
+extern FileEntry F_data_chr_item_s0k_mdl;
+extern FileEntry F_data_chr_item_s0l_mdl;
+extern FileEntry F_data_chr_item_s0m_mdl;
+extern FileEntry F_data_chr_item_s0n_mdl;
+extern FileEntry F_data_chr_item_s0o_mdl;
+extern FileEntry F_data_chr_item_s0p_mdl;
+extern FileEntry F_data_chr_item_tlr_mdl;
+extern FileEntry F_data_chr_item_tom_mdl;
+extern FileEntry F_data_chr_item_tvc_kg1;
+extern FileEntry F_data_chr_item_tvc_mdl;
+extern FileEntry F_data_chr_item_ura0_mdl;
+extern FileEntry F_data_chr_item_ura1_mdl;
+extern FileEntry F_data_chr_item_ura2_mdl;
+extern FileEntry F_data_chr_item_ura3_mdl;
+extern FileEntry F_data_chr_item_x_battery_mdl;
+extern FileEntry F_data_chr_item_x_bear_mdl;
+extern FileEntry F_data_chr_item_x_canopen_mdl;
+extern FileEntry F_data_chr_item_x_cinderella_mdl;
+extern FileEntry F_data_chr_item_x_coinelder_mdl;
+extern FileEntry F_data_chr_item_x_coinprisoner_mdl;
+extern FileEntry F_data_chr_item_x_coinsnake_mdl;
+extern FileEntry F_data_chr_item_x_cup_mdl;
+extern FileEntry F_data_chr_item_x_eggred_mdl;
+extern FileEntry F_data_chr_item_x_eggrust_mdl;
+extern FileEntry F_data_chr_item_x_handgun_mdl;
+extern FileEntry F_data_chr_item_x_horse_mdl;
+extern FileEntry F_data_chr_item_x_jlight_mdl;
+extern FileEntry F_data_chr_item_x_juice_mdl;
+extern FileEntry F_data_chr_item_x_key202_mdl;
+extern FileEntry F_data_chr_item_x_key312_mdl;
+extern FileEntry F_data_chr_item_x_key3f_mdl;
+extern FileEntry F_data_chr_item_x_keybar_mdl;
+extern FileEntry F_data_chr_item_x_keybase_mdl;
+extern FileEntry F_data_chr_item_x_keyclock_mdl;
+extern FileEntry F_data_chr_item_x_keycourt_mdl;
+extern FileEntry F_data_chr_item_x_keyelevator_mdl;
+extern FileEntry F_data_chr_item_x_keyemerg_mdl;
+extern FileEntry F_data_chr_item_x_keyemploy_mdl;
+extern FileEntry F_data_chr_item_x_keyfalse_mdl;
+extern FileEntry F_data_chr_item_x_keyfish_mdl;
+extern FileEntry F_data_chr_item_x_keygate_mdl;
+extern FileEntry F_data_chr_item_x_keyhos_mdl;
+extern FileEntry F_data_chr_item_x_keylyne_mdl;
+extern FileEntry F_data_chr_item_x_keynorth_mdl;
+extern FileEntry F_data_chr_item_x_keypurple_mdl;
+extern FileEntry F_data_chr_item_x_keyrapis_mdl;
+extern FileEntry F_data_chr_item_x_keyroof_mdl;
+extern FileEntry F_data_chr_item_x_keyspiral_mdl;
+extern FileEntry F_data_chr_item_x_lightbulb_mdl;
+extern FileEntry F_data_chr_item_x_lighter_mdl;
+extern FileEntry F_data_chr_item_x_lostmemory_mdl;
+extern FileEntry F_data_chr_item_x_mermaid_mdl;
+extern FileEntry F_data_chr_item_x_needle_mdl;
+extern FileEntry F_data_chr_item_x_oil_mdl;
+extern FileEntry F_data_chr_item_x_plate_female_mdl;
+extern FileEntry F_data_chr_item_x_plate_kick_mdl;
+extern FileEntry F_data_chr_item_x_plate_pig_mdl;
+extern FileEntry F_data_chr_item_x_plier_mdl;
+extern FileEntry F_data_chr_item_x_redrelig_mdl;
+extern FileEntry F_data_chr_item_x_ringcopper_mdl;
+extern FileEntry F_data_chr_item_x_ringlead_mdl;
+extern FileEntry F_data_chr_item_x_snow_mdl;
+extern FileEntry F_data_chr_item_x_spanner_mdl;
+extern FileEntry F_data_chr_item_x_thinner_mdl;
+extern FileEntry F_data_chr_item_x_video_mdl;
+extern FileEntry F_data_chr_item_x_waxdoll_mdl;
+extern FileEntry F_data_chr_item_x_wp_csaw_kg1;
+extern FileEntry F_data_chr_item_x_wp_csaw_mdl;
+extern FileEntry F_data_chr_item_x_wp_pipe_kg1;
+extern FileEntry F_data_chr_item_x_wp_pipe_mdl;
+extern FileEntry F_data_chr_item_x_wp_riflgun_kg1;
+extern FileEntry F_data_chr_item_x_wp_riflgun_mdl;
+extern FileEntry F_data_chr_item_x_wp_shotgun_kg1;
+extern FileEntry F_data_chr_item_x_wp_shotgun_mdl;
+extern FileEntry F_data_chr_item_x_wp_sp_kg1;
+extern FileEntry F_data_chr_item_x_wp_sp_mdl;
+extern FileEntry F_data_chr_item_xag_kg1;
+extern FileEntry F_data_chr_item_xag_mdl;
 extern FileEntry F_data_chr_scu_scu_anm;
 extern FileEntry F_data_chr_scu_scu_kg1;
 extern FileEntry F_data_chr_scu_scu_mdl;
-extern FileEntry F_data_chr_wp_rwp_kakuzai_mdl;
-extern FileEntry F_data_chr_wp_wp_kakuzai_mdl;
-extern u8 D_003D0730[];
-extern u8 D_003D0738[];
-extern u8 D_003D0740[];
-extern u8 D_003D0758[];
-extern u8 D_003D0760[];
-extern u8 D_003D0768[];
-extern u8 D_003D0770[];
-extern u8 D_003D0778[];
-extern u8 D_003D0C98[];
-extern u8 D_003D0CA0[];
+extern FileEntry F_data_demo_bp_edi_2_b_bol_anm;
+extern FileEntry F_data_demo_bp_edi_2_b_d08_anm;
+extern FileEntry F_data_demo_bp_edi_2_b_piz_anm;
+extern FileEntry F_data_demo_kaiten_b_ori_anm;
+extern FileEntry F_data_demo_kakushi_b_tan_anm;
+extern FileEntry F_data_demo_killer_edi_e_b_d10_anm;
+extern FileEntry F_data_demo_kubitsuri_b_rop_anm;
+extern FileEntry F_data_demo_reizouko_b_rei_anm;
 extern u8 D_003D0F28[];
 extern u8 D_003D0F30[];
 extern u8 D_003D0F38[];
@@ -76,54 +287,219 @@ extern u8 D_003D10A8[];
 extern u8 D_003D10B0[];
 extern u8 D_003D10B8[];
 extern u8 D_003D10C0[];
-extern u8 D_003D1168[];
-extern u8 D_003D1170[];
-extern u8 D_003D1178[];
-extern u8 D_003D11A0[];
-extern u8 D_003D11A8[];
-extern u8 D_003D11B0[];
-extern u8 D_003D11B8[];
-extern u8 D_003D11C0[];
-extern u8 D_003D11C8[];
-extern u8 D_003D11D0[];
-extern u8 D_003D11D8[];
-extern u8 D_003D11E0[];
-extern u8 D_003D11E8[];
-extern u8 D_003D11F0[];
-extern u8 D_003D11F8[];
-extern u8 D_003D1200[];
-extern u8 D_003D1208[];
-extern u8 D_003D1210[];
-extern u8 D_003D1218[];
-extern u8 D_003D1220[];
-extern u8 D_003D2BA8[];
-extern u8 D_003D2BB0[];
-extern u8 D_003D2BB8[];
-extern u8 D_003D3330[];
-extern u8 D_003D3338[];
-extern u8 D_003D3340[];
+extern u8 D_003D10E8[];
+extern u8 D_003D1240[];
+extern u8 D_003D1290[];
+extern u8 D_003D1298[];
 
-FileEntry *D_00375E44 = &F_data_chr_jms_jms_wpnone_anm;
-FileEntry *D_00375E48 = &F_data_chr_wp_wp_kakuzai_mdl;
-FileEntry *D_00375E4C = &F_data_chr_wp_rwp_kakuzai_mdl;
-FileEntry *D_00375F14 = EACH(&F_data_chr2_mar_xmar_wpnone_anm, &F_data_chr2_mar_xmar_wpnone_anm, &F_data_chr2_mar_xmar_wpnone_anm, &F_data_chr2_mar_xmar_wpnone_anm, &F_data_chr_scu_scu_mdl, &F_data_chr_jms_jms_wpnone_anm, &F_data_chr_jms_jms_wpnone_anm);
-FileEntry *D_00375F18 = EACH(&F_data_chr2_wp_wp_colt_mdl, &F_data_chr2_wp_wp_colt_mdl, &F_data_chr2_wp_wp_colt_mdl, &F_data_chr2_wp_wp_colt_mdl, &F_data_chr_scu_scu_anm, &F_data_chr_wp_wp_kakuzai_mdl, &F_data_chr_wp_wp_kakuzai_mdl);
-FileEntry *D_00375F1C = EACH(&F_data_chr2_wp_rwp_colt_mdl, &F_data_chr2_wp_rwp_colt_mdl, &F_data_chr2_wp_rwp_colt_mdl, &F_data_chr2_wp_rwp_colt_mdl, &F_data_chr_scu_scu_kg1, &F_data_chr_wp_rwp_kakuzai_mdl, &F_data_chr_wp_rwp_kakuzai_mdl);
-s32 D_00375F64[1] = { (s32)D_003D1210 };
-s32 D_00375F68[1] = { (s32)D_003D1200 };
+typedef struct { short id; short kind; int x04; int x08; int x0C; int x10; } WeaponTbl;
+WeaponTbl D_00375E40[1] = { { 0, 2048, (s32)D_003D10E8, (s32)D_003D1298, (s32)D_003D1240, (s32)D_003D1290 } };
 
-s32 D_00375F6C[57] = {
-    (s32)D_003D1208, 513, (s32)D_003D1178, (s32)D_003D1168, (s32)D_003D1170, 514, (s32)D_003D1220, (s32)D_003D1218, 0,
-    524, (s32)D_003D0C98, 0, 0, 525, (s32)D_003D0CA0, 0, 0, 515, (s32)D_003D0778, (s32)D_003D0768, (s32)D_003D0770,
-    516, (s32)D_003D11E0, (s32)D_003D11D0, (s32)D_003D11D8, 517, (s32)D_003D0760, (s32)D_003D0758, (s32)D_003D0740,
-    518, (s32)D_003D0738, (s32)D_003D0730, 0, 519, (s32)D_003D11B0, (s32)D_003D11A0, (s32)D_003D11A8, 523,
-    (s32)D_003D3340, (s32)D_003D3330, (s32)D_003D3338, 520, (s32)D_003D11F8, (s32)D_003D11E8, (s32)D_003D11F0, 521,
-    (s32)D_003D11C8, (s32)D_003D11B8, (s32)D_003D11C0, 522, (s32)D_003D2BB8, (s32)D_003D2BA8, (s32)D_003D2BB0, 0, 0,
-    0, 0,
+typedef struct { s32 id; void *a, *b, *c; } Tb;
+Tb D_00375F60[1] = {
+    { 512, (void *)&F_data_chr_scu_scu_mdl, (void *)&F_data_chr_scu_scu_anm, (void *)&F_data_chr_scu_scu_kg1 },
 };
-char D_00376050[4] = { 20, 4, 0, 0 };
-FileEntry *D_00376054 = &F_data_chr_item_b_ami_mdl;
-char D_00376058[] = "";
+
+typedef struct { int id; FileEntry *file[3]; } FileSet;
+FileSet D_00376050[] = {
+    { 1044, { &F_data_chr_item_b_ami_mdl, 0, 0 } },
+    { 1377, { &F_data_chr_item_bab_mdl, 0, 0 } },
+    { 1323, { &F_data_chr_item_baf_mdl, 0, 0 } },
+    { 1029, { &F_data_chr_item_i_bear_mdl, 0, 0 } },
+    { 1071, { &F_data_chr_item_b_bol_mdl, &F_data_demo_bp_edi_2_b_bol_anm, &F_data_chr_item_b_bol_kg1 } },
+    { 1300, { &F_data_chr_item_box_mdl, 0, 0 } },
+    { 1318, { &F_data_chr_item_box_01_mdl, 0, 0 } },
+    { 1319, { &F_data_chr_item_box_02_mdl, 0, 0 } },
+    { 768, { &F_data_chr_item_c1b_mdl, 0, 0 } },
+    { 769, { &F_data_chr_item_c2b_mdl, 0, 0 } },
+    { 770, { &F_data_chr_item_c3b_mdl, 0, 0 } },
+    { 771, { &F_data_chr_item_c4b_mdl, 0, 0 } },
+    { 772, { &F_data_chr_item_c5b_mdl, 0, 0 } },
+    { 773, { &F_data_chr_item_c6b_mdl, 0, 0 } },
+    { 774, { &F_data_chr_item_c7b_mdl, 0, 0 } },
+    { 775, { &F_data_chr_item_c8b_mdl, 0, 0 } },
+    { 776, { &F_data_chr_item_c9b_mdl, 0, 0 } },
+    { 777, { &F_data_chr_item_cab_mdl, 0, 0 } },
+    { 778, { &F_data_chr_item_cbb_mdl, 0, 0 } },
+    { 779, { &F_data_chr_item_ccb_mdl, 0, 0 } },
+    { 1311, { &F_data_chr_item_cda_mdl, 0, 0 } },
+    { 1312, { &F_data_chr_item_cdb_mdl, 0, 0 } },
+    { 1058, { &F_data_chr_item_b_clo_mdl, 0, &F_data_chr_item_b_clo_kg1 } },
+    { 1313, { &F_data_chr_item_cua_mdl, 0, 0 } },
+    { 1314, { &F_data_chr_item_cub_mdl, 0, &F_data_chr_item_cub_kg1 } },
+    { 1034, { &F_data_chr_item_b_d00_mdl, 0, &F_data_chr_item_b_d00_kg1 } },
+    { 1049, { &F_data_chr_item_b_d01_mdl, 0, 0 } },
+    { 1042, { &F_data_chr_item_b_d02_mdl, 0, &F_data_chr_item_b_d02_kg1 } },
+    { 1040, { &F_data_chr_item_b_d03_mdl, 0, &F_data_chr_item_b_d03_kg1 } },
+    { 1065, { &F_data_chr_item_b_d06_mdl, 0, &F_data_chr_item_b_d06_kg1 } },
+    { 1073, { &F_data_chr_item_b_d08_mdl, &F_data_demo_bp_edi_2_b_d08_anm, 0 } },
+    { 1064, { &F_data_chr_item_d09_mdl, 0, 0 } },
+    { 1080, { &F_data_chr_item_b_d10_mdl, &F_data_demo_killer_edi_e_b_d10_anm, &F_data_chr_item_b_d10_kg1 } },
+    { 1317, { &F_data_chr_item_b_dha_mdl, 0, 0 } },
+    { 781, { &F_data_chr_item_dhb_mdl, 0, 0 } },
+    { 782, { &F_data_chr_item_dhv_mdl, 0, 0 } },
+    { 1371, { &F_data_chr_item_dlg_mdl, 0, 0 } },
+    { 1067, { &F_data_chr_item_dm2_mdl, 0, 0 } },
+    { 1062, { &F_data_chr_item_b_do4_mdl, 0, 0 } },
+    { 1036, { &F_data_chr_item_b_doo_mdl, 0, &F_data_chr_item_b_doo_kg1 } },
+    { 1068, { &F_data_chr_item_b_dor_mdl, 0, &F_data_chr_item_b_dor_kg1 } },
+    { 1328, { &F_data_chr_item_b_ell_mdl, 0, 0 } },
+    { 1366, { &F_data_chr_item_evj_mdl, 0, 0 } },
+    { 1305, { &F_data_chr_item_evk_mdl, 0, 0 } },
+    { 1315, { &F_data_chr_item_fan_mdl, 0, 0 } },
+    { 1286, { &F_data_chr_item_gom_mdl, 0, 0 } },
+    { 1076, { &F_data_chr_item_i_headphone_mdl, 0, 0 } },
+    { 1304, { &F_data_chr_item_hed_mdl, 0, 0 } },
+    { 1375, { &F_data_chr_item_hin_mdl, 0, 0 } },
+    { 1374, { &F_data_chr_item_hou_mdl, 0, 0 } },
+    { 1320, { &F_data_chr_item_inu_mdl, 0, 0 } },
+    { 786, { &F_data_chr_item_kab_mdl, 0, 0 } },
+    { 1370, { &F_data_chr_item_kum_mdl, 0, 0 } },
+    { 1303, { &F_data_chr_item_lsi_mdl, 0, 0 } },
+    { 1373, { &F_data_chr_item_mal_mdl, 0, 0 } },
+    { 1050, { &F_data_chr_item_i_mdrug_mdl, 0, 0 } },
+    { 1302, { &F_data_chr_item_mne_mdl, 0, 0 } },
+    { 1308, { &F_data_chr_item_nak_mdl, 0, 0 } },
+    { 1292, { &F_data_chr_item_nat_mdl, 0, 0 } },
+    { 1325, { &F_data_chr_item_nef_mdl, 0, 0 } },
+    { 1324, { &F_data_chr_item_neo_mdl, 0, 0 } },
+    { 1326, { &F_data_chr_item_nep_mdl, 0, 0 } },
+    { 1057, { &F_data_chr_item_b_nik_mdl, &F_data_chr_item_b_nik_anm, &F_data_chr_item_b_nik_kg1 } },
+    { 1367, { &F_data_chr_item_noa_mdl, 0, 0 } },
+    { 1368, { &F_data_chr_item_nor_mdl, 0, 0 } },
+    { 1316, { &F_data_chr_item_org_mdl, 0, 0 } },
+    { 1082, { &F_data_chr_item_b_ori_mdl, &F_data_demo_kaiten_b_ori_anm, &F_data_chr_item_b_ori_kg1 } },
+    { 1041, { &F_data_chr_item_b_pia_mdl, 0, 0 } },
+    { 1070, { &F_data_chr_item_b_piz_mdl, &F_data_demo_bp_edi_2_b_piz_anm, &F_data_chr_item_b_piz_kg1 } },
+    { 1372, { &F_data_chr_item_piz_mdl, 0, 0 } },
+    { 1045, { &F_data_chr_item_pxx_mdl, &F_data_chr_item_pxx_anm, 0 } },
+    { 1035, { &F_data_chr_item_b_rei_mdl, &F_data_demo_reizouko_b_rei_anm, &F_data_chr_item_b_rei_kg1 } },
+    { 1052, { &F_data_chr_item_b_rop_mdl, &F_data_demo_kubitsuri_b_rop_anm, 0 } },
+    { 1330, { &F_data_chr_item_3sk_mdl, 0, 0 } },
+    { 1340, { &F_data_chr_item_s01_mdl, 0, 0 } },
+    { 1341, { &F_data_chr_item_s02_mdl, 0, 0 } },
+    { 1342, { &F_data_chr_item_s03_mdl, 0, 0 } },
+    { 1343, { &F_data_chr_item_s04_mdl, 0, 0 } },
+    { 1344, { &F_data_chr_item_s05_mdl, 0, 0 } },
+    { 1345, { &F_data_chr_item_s06_mdl, 0, 0 } },
+    { 1346, { &F_data_chr_item_s07_mdl, 0, 0 } },
+    { 1347, { &F_data_chr_item_s08_mdl, 0, 0 } },
+    { 1348, { &F_data_chr_item_s09_mdl, 0, 0 } },
+    { 1349, { &F_data_chr_item_s0a_mdl, 0, 0 } },
+    { 1350, { &F_data_chr_item_s0b_mdl, 0, 0 } },
+    { 1351, { &F_data_chr_item_s0c_mdl, 0, 0 } },
+    { 1352, { &F_data_chr_item_s0d_mdl, 0, 0 } },
+    { 1353, { &F_data_chr_item_s0e_mdl, 0, 0 } },
+    { 1354, { &F_data_chr_item_s0f_mdl, 0, 0 } },
+    { 1355, { &F_data_chr_item_s0g_mdl, 0, 0 } },
+    { 1356, { &F_data_chr_item_s0h_mdl, 0, 0 } },
+    { 1357, { &F_data_chr_item_s0i_mdl, 0, 0 } },
+    { 1358, { &F_data_chr_item_s0j_mdl, 0, 0 } },
+    { 1359, { &F_data_chr_item_s0k_mdl, 0, 0 } },
+    { 1360, { &F_data_chr_item_s0l_mdl, 0, 0 } },
+    { 1361, { &F_data_chr_item_s0m_mdl, 0, 0 } },
+    { 1362, { &F_data_chr_item_s0n_mdl, 0, 0 } },
+    { 1363, { &F_data_chr_item_s0o_mdl, 0, 0 } },
+    { 1364, { &F_data_chr_item_s0p_mdl, 0, 0 } },
+    { 1079, { &F_data_chr_item_b_sti_mdl, 0, &F_data_chr_item_b_sti_kg1 } },
+    { 1063, { &F_data_chr_item_b_tan_mdl, &F_data_demo_kakushi_b_tan_anm, &F_data_chr_item_b_tan_kg1 } },
+    { 1033, { &F_data_chr_item_b_tel_mdl, 0, &F_data_chr_item_b_tel_kg1 } },
+    { 1306, { &F_data_chr_item_tom_mdl, 0, 0 } },
+    { 780, { &F_data_chr_item_tlr_mdl, 0, 0 } },
+    { 1294, { &F_data_chr_item_tvc_mdl, 0, &F_data_chr_item_tvc_kg1 } },
+    { 784, { &F_data_chr_item_ura0_mdl, 0, 0 } },
+    { 785, { &F_data_chr_item_ura1_mdl, 0, 0 } },
+    { 783, { &F_data_chr_item_ura2_mdl, 0, 0 } },
+    { 787, { &F_data_chr_item_ura3_mdl, 0, 0 } },
+    { 1835, { &F_data_chr_item_x_battery_mdl, 0, 0 } },
+    { 1831, { &F_data_chr_item_x_bear_mdl, 0, 0 } },
+    { 1824, { &F_data_chr_item_x_canopen_mdl, 0, 0 } },
+    { 1818, { &F_data_chr_item_x_cinderella_mdl, 0, 0 } },
+    { 1823, { &F_data_chr_item_x_coinelder_mdl, 0, 0 } },
+    { 1820, { &F_data_chr_item_x_coinprisoner_mdl, 0, 0 } },
+    { 1821, { &F_data_chr_item_x_coinsnake_mdl, 0, 0 } },
+    { 1822, { &F_data_chr_item_x_cup_mdl, 0, 0 } },
+    { 1857, { &F_data_chr_item_x_eggred_mdl, 0, 0 } },
+    { 1856, { &F_data_chr_item_x_eggrust_mdl, 0, 0 } },
+    { 1794, { &F_data_chr_item_x_handgun_mdl, 0, 0 } },
+    { 1850, { &F_data_chr_item_x_horse_mdl, 0, 0 } },
+    { 1797, { &F_data_chr_item_x_jlight_mdl, 0, 0 } },
+    { 1837, { &F_data_chr_item_x_juice_mdl, 0, 0 } },
+    { 1839, { &F_data_chr_item_x_key202_mdl, 0, 0 } },
+    { 1853, { &F_data_chr_item_x_key312_mdl, 0, 0 } },
+    { 1863, { &F_data_chr_item_x_key3f_mdl, 0, 0 } },
+    { 1845, { &F_data_chr_item_x_keybar_mdl, 0, 0 } },
+    { 1834, { &F_data_chr_item_x_keybase_mdl, 0, 0 } },
+    { 1838, { &F_data_chr_item_x_keyclock_mdl, 0, 0 } },
+    { 1842, { &F_data_chr_item_x_keycourt_mdl, 0, 0 } },
+    { 1802, { &F_data_chr_item_x_keyelevator_mdl, 0, 0 } },
+    { 1836, { &F_data_chr_item_x_keyemerg_mdl, 0, 0 } },
+    { 1854, { &F_data_chr_item_x_keyemploy_mdl, 0, 0 } },
+    { 1858, { &F_data_chr_item_x_keyfalse_mdl, 0, 0 } },
+    { 1846, { &F_data_chr_item_x_keyfish_mdl, 0, 0 } },
+    { 1826, { &F_data_chr_item_x_keygate_mdl, 0, 0 } },
+    { 1819, { &F_data_chr_item_x_keyhos_mdl, 0, 0 } },
+    { 1841, { &F_data_chr_item_x_keylyne_mdl, 0, 0 } },
+    { 1840, { &F_data_chr_item_x_keynorth_mdl, 0, 0 } },
+    { 1799, { &F_data_chr_item_x_keypurple_mdl, 0, 0 } },
+    { 1832, { &F_data_chr_item_x_keyrapis_mdl, 0, 0 } },
+    { 1833, { &F_data_chr_item_x_keyroof_mdl, 0, 0 } },
+    { 1855, { &F_data_chr_item_x_keyspiral_mdl, 0, 0 } },
+    { 1844, { &F_data_chr_item_x_lightbulb_mdl, 0, 0 } },
+    { 1852, { &F_data_chr_item_x_lighter_mdl, 0, 0 } },
+    { 1825, { &F_data_chr_item_x_lostmemory_mdl, 0, 0 } },
+    { 1817, { &F_data_chr_item_x_mermaid_mdl, 0, 0 } },
+    { 1801, { &F_data_chr_item_x_needle_mdl, 0, 0 } },
+    { 1815, { &F_data_chr_item_x_oil_mdl, 0, 0 } },
+    { 1849, { &F_data_chr_item_x_plate_female_mdl, 0, 0 } },
+    { 1848, { &F_data_chr_item_x_plate_kick_mdl, 0, 0 } },
+    { 1847, { &F_data_chr_item_x_plate_pig_mdl, 0, 0 } },
+    { 1812, { &F_data_chr_item_x_plier_mdl, 0, 0 } },
+    { 1811, { &F_data_chr_item_x_redrelig_mdl, 0, 0 } },
+    { 1810, { &F_data_chr_item_x_ringcopper_mdl, 0, 0 } },
+    { 1809, { &F_data_chr_item_x_ringlead_mdl, 0, 0 } },
+    { 1816, { &F_data_chr_item_x_snow_mdl, 0, 0 } },
+    { 1808, { &F_data_chr_item_x_spanner_mdl, 0, 0 } },
+    { 1807, { &F_data_chr_item_x_thinner_mdl, 0, 0 } },
+    { 1806, { &F_data_chr_item_x_video_mdl, 0, 0 } },
+    { 1805, { &F_data_chr_item_x_waxdoll_mdl, 0, 0 } },
+    { 1862, { &F_data_chr_item_x_wp_csaw_mdl, 0, &F_data_chr_item_x_wp_csaw_kg1 } },
+    { 1861, { &F_data_chr_item_x_wp_pipe_mdl, 0, &F_data_chr_item_x_wp_pipe_kg1 } },
+    { 1851, { &F_data_chr_item_x_wp_riflgun_mdl, 0, &F_data_chr_item_x_wp_riflgun_kg1 } },
+    { 1859, { &F_data_chr_item_x_wp_shotgun_mdl, 0, &F_data_chr_item_x_wp_shotgun_kg1 } },
+    { 1860, { &F_data_chr_item_x_wp_sp_mdl, 0, &F_data_chr_item_x_wp_sp_kg1 } },
+    { 1332, { &F_data_chr_item_xag_mdl, 0, &F_data_chr_item_xag_kg1 } },
+#ifndef VERSION_2001
+    { 1083, { &F_data_chr2_item_b_d1x_mdl, 0, 0 } },
+    { 1394, { &F_data_chr2_item_b_d2x_mdl, 0, 0 } },
+    { 1085, { &F_data_chr2_item_b_d8x_mdl, 0, 0 } },
+    { 1382, { &F_data_chr2_item_s0x_mdl, 0, 0 } },
+    { 1383, { &F_data_chr2_item_s1x_mdl, 0, 0 } },
+    { 1870, { &F_data_chr2_item_x_houban_white_mdl, 0, 0 } },
+    { 1868, { &F_data_chr2_item_x_houban_black_mdl, 0, 0 } },
+    { 1869, { &F_data_chr2_item_x_houban_red_mdl, 0, 0 } },
+    { 1872, { &F_data_chr2_item_x_mach_mdl, 0, 0 } },
+    { 1864, { &F_data_chr2_item_x_birthday_mdl, 0, 0 } },
+    { 1384, { &F_data_chr2_item_w1x_mdl, 0, 0 } },
+    { 1385, { &F_data_chr2_item_w2x_notex_mdl, 0, 0 } },
+    { 1386, { &F_data_chr2_item_w3x_notex_mdl, 0, 0 } },
+    { 1387, { &F_data_chr2_item_w4x_notex_mdl, 0, 0 } },
+    { 1388, { &F_data_chr2_item_w5x_notex_mdl, 0, 0 } },
+    { 1389, { &F_data_chr2_item_w6x_notex_mdl, 0, 0 } },
+    { 1390, { &F_data_chr2_item_w7x_mdl, 0, 0 } },
+    { 1391, { &F_data_chr2_item_w8x_mdl, 0, 0 } },
+    { 1392, { &F_data_chr2_item_w9x_mdl, 0, 0 } },
+    { 1866, { &F_data_chr2_item_x_chinanife_mdl, 0, 0 } },
+    { 1381, { &F_data_chr2_item_enx_mdl, 0, 0 } },
+    { 1871, { &F_data_chr2_item_x_keyacacia_mdl, 0, 0 } },
+    { 1875, { &F_data_chr2_item_x_sekihi_white_mdl, 0, 0 } },
+    { 1876, { &F_data_chr2_item_x_sekihi_black_mdl, 0, 0 } },
+    { 1877, { &F_data_chr2_item_x_sekihi_red_mdl, 0, 0 } },
+    { 1874, { &F_data_chr2_item_x_present_mdl, 0, 0 } },
+    { 1867, { &F_data_chr2_item_x_cosmos_mdl, 0, 0 } },
+    { 1393, { &F_data_chr2_item_u0x_mdl, 0, 0 } },
+#endif
+};
 
 s32 D_00376C90[56] = {
     0, (s32)D_003D10A0, (s32)D_003D10B0, (s32)D_003D1078, (s32)D_003D0FB0, (s32)D_003D10B8, (s32)D_003D0F28,

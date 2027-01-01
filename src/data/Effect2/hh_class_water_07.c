@@ -1,6 +1,38 @@
 /* Data of src/Effect2/hh_class_water_07.c. */
-typedef float f32; typedef unsigned long long u64;
+typedef float f32; typedef unsigned int u32; typedef unsigned long long u64; typedef unsigned char u8;
 
+extern u8 D_003A14D0[];
+extern u8 D_003A14E0[];
+extern u8 D_003A14F0[];
+extern u8 D_003A1500[];
+extern u8 D_003A1518[];
+extern u8 D_003A1528[];
+extern u8 D_003A1538[];
+
+typedef struct { f32 World_Location[4]; f32 Grid_WH[4]; u32 Grid_Index[2]; u32 *pViewArea_List; u32 ViewArea_List_Max; f32 *pGrid_Y_Value; f32 Specular_BaseRGBA[4] __attribute__((aligned(16))); f32 Ambient0_BaseRGBA[4]; f32 Ambient1_BaseRGBA[4]; f32 Light_BaseRGBA[4]; f32 *pST_Defference; } WaveArea_Infomeation;
+WaveArea_Infomeation D_003A1540[7] = {
+    { { 139900.0f, -165.0f, 9500.0f, 1.0f }, { 4000.0f, 0.0f, 4000.0f, 200.0f }, { 20, 20 }, (void *)D_003A14D0,
+      2, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+    { { 141100.0f, -165.0f, 13300.0f, 1.0f }, { 1600.0f, 0.0f, 4800.0f, 200.0f }, { 8, 24 }, (void *)D_003A14E0,
+      4, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+    { { 138900.0f, -165.0f, 16700.0f, 1.0f }, { 2400.0f, 0.0f, 1400.0f, 200.0f }, { 12, 7 }, (void *)D_003A14F0,
+      3, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+    { { 137500.0f, -165.0f, 16700.0f, 1.0f }, { 1600.0f, 0.0f, 5600.0f, 200.0f }, { 8, 28 }, (void *)D_003A1500,
+      6, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+    { { 138900.0f, -165.0f, 18100.0f, 1.0f }, { 2400.0f, 0.0f, 1400.0f, 200.0f }, { 12, 7 }, (void *)D_003A1518,
+      3, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+    { { 141100.0f, -165.0f, 18100.0f, 1.0f }, { 3800.0f, 0.0f, 2800.0f, 200.0f }, { 19, 14 }, (void *)D_003A1528,
+      3, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+    { { 138900.0f, -165.0f, 20700.0f, 1.0f }, { 3000.0f, 0.0f, 1600.0f, 200.0f }, { 15, 8 }, (void *)D_003A1538,
+      2, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+};
 void *D_003A1930 = 0;
 void *D_003A1960 = 0;
 void *D_003A1990 = 0;

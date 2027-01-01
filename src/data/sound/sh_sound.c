@@ -1,5 +1,6 @@
 /* Data of src/sound/sh_sound.c. */
 #include "version.h"
+#include "each.h"
 #include "file_entry.h"
 typedef float f32; typedef int s32; typedef long long s64;
 
@@ -39,6 +40,64 @@ extern FileEntry F_data_sound_s_force_town_east_a_sfc;
 extern FileEntry F_data_sound_s_force_town_east_b_sfc;
 extern FileEntry F_data_sound_s_force_town_west_a_sfc;
 extern FileEntry F_data_sound_s_force_town_west_b_sfc;
+extern FileEntry F_data_sound_snd_data_apart_e1f_sdb;
+extern FileEntry F_data_sound_snd_data_apart_e2f_sdb;
+extern FileEntry F_data_sound_snd_data_apart_e3fe_sdb;
+extern FileEntry F_data_sound_snd_data_apart_e3fw_sdb;
+extern FileEntry F_data_sound_snd_data_apart_out_sdb;
+extern FileEntry F_data_sound_snd_data_apart_stair_sdb;
+extern FileEntry F_data_sound_snd_data_apart_w1f_sdb;
+extern FileEntry F_data_sound_snd_data_apart_w2f_sdb;
+extern FileEntry F_data_sound_snd_data_bowling_sdb;
+extern FileEntry F_data_sound_snd_data_delusion_2_sdb;
+extern FileEntry F_data_sound_snd_data_delusion_3_sdb;
+extern FileEntry F_data_sound_snd_data_eddie_boss_sdb;
+extern FileEntry F_data_sound_snd_data_end_dog_sdb;
+extern FileEntry F_data_sound_snd_data_end_maria_sdb;
+extern FileEntry F_data_sound_snd_data_end_rebirth_sdb;
+extern FileEntry F_data_sound_snd_data_end_recovery_sdb;
+extern FileEntry F_data_sound_snd_data_end_suicide_sdb;
+extern FileEntry F_data_sound_snd_data_forest_sdb;
+extern FileEntry F_data_sound_snd_data_heaven_night_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_1f_f_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_1fe_b_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_1fw_b_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_2f_b_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_2f_f_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_3f_b_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_3f_f_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_bf_b_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_pass_sdb;
+extern FileEntry F_data_sound_snd_data_hospital_rf_f_sdb;
+extern FileEntry F_data_sound_snd_data_hotel_1f_b_sdb;
+extern FileEntry F_data_sound_snd_data_hotel_1f_f_sdb;
+extern FileEntry F_data_sound_snd_data_hotel_2f_b_sdb;
+extern FileEntry F_data_sound_snd_data_hotel_2f_f_sdb;
+extern FileEntry F_data_sound_snd_data_hotel_3f_b_sdb;
+extern FileEntry F_data_sound_snd_data_hotel_3f_f_sdb;
+extern FileEntry F_data_sound_snd_data_hotel_bf_b_sdb;
+extern FileEntry F_data_sound_snd_data_hotel_bf_f_sdb;
+extern FileEntry F_data_sound_snd_data_hotel_fire_sdb;
+extern FileEntry F_data_sound_snd_data_labyrinth_e_sdb;
+extern FileEntry F_data_sound_snd_data_labyrinth_n_sdb;
+extern FileEntry F_data_sound_snd_data_labyrinth_w_sdb;
+extern FileEntry F_data_sound_snd_data_lake_sdb;
+extern FileEntry F_data_sound_snd_data_null_sdb;
+extern FileEntry F_data_sound_snd_data_observation_sdb;
+extern FileEntry F_data_sound_snd_data_prison_bf_sdb;
+extern FileEntry F_data_sound_snd_data_prison_n_sdb;
+extern FileEntry F_data_sound_snd_data_prison_s_sdb;
+extern FileEntry F_data_sound_snd_data_society_sdb;
+extern FileEntry F_data_sound_snd_data_tgs_trial_sdb;
+extern FileEntry F_data_sound_snd_data_to_heaven_sdb;
+extern FileEntry F_data_sound_snd_data_toilet_sdb;
+extern FileEntry F_data_sound_snd_data_town_east_sdb;
+extern FileEntry F_data_sound_snd_data_town_west_sdb;
+extern FileEntry F_data_sound_snd_data_x_heaven_sdb;
+extern FileEntry F_data_sound_snd_data_x_mansion_1f_sdb;
+extern FileEntry F_data_sound_snd_data_x_mansion_2f_sdb;
+extern FileEntry F_data_sound_snd_data_x_mansion_bf_sdb;
+extern FileEntry F_data_sound_snd_data_x_town_sdb;
 
 typedef struct { s64 offset; s64 size; int rate; int pad[3]; } SoundEntry;
 SoundEntry D_002DF888[] = {
@@ -347,6 +406,37 @@ FileEntry *D_002E1BC0[40] = {
 
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
 V4 D_002E1C60 = { -100000.0f, -500.0f, -60500.0f, 0.0f };
+
+FileEntry *D_002E1C70[58] = {
+    &F_data_sound_snd_data_null_sdb, &F_data_sound_snd_data_tgs_trial_sdb, &F_data_sound_snd_data_toilet_sdb,
+    &F_data_sound_snd_data_observation_sdb, &F_data_sound_snd_data_forest_sdb, &F_data_sound_snd_data_town_east_sdb,
+    &F_data_sound_snd_data_apart_e1f_sdb, &F_data_sound_snd_data_apart_e2f_sdb, &F_data_sound_snd_data_apart_e3fw_sdb,
+    &F_data_sound_snd_data_apart_e3fe_sdb, &F_data_sound_snd_data_apart_w1f_sdb, &F_data_sound_snd_data_apart_w2f_sdb,
+    &F_data_sound_snd_data_apart_stair_sdb, &F_data_sound_snd_data_apart_out_sdb,
+    &F_data_sound_snd_data_town_west_sdb, &F_data_sound_snd_data_bowling_sdb, &F_data_sound_snd_data_to_heaven_sdb,
+    &F_data_sound_snd_data_heaven_night_sdb, &F_data_sound_snd_data_hospital_1f_f_sdb,
+    &F_data_sound_snd_data_hospital_2f_f_sdb, &F_data_sound_snd_data_hospital_3f_f_sdb,
+    &F_data_sound_snd_data_hospital_rf_f_sdb, &F_data_sound_snd_data_hospital_1fw_b_sdb,
+    &F_data_sound_snd_data_hospital_1fe_b_sdb, &F_data_sound_snd_data_hospital_2f_b_sdb,
+    &F_data_sound_snd_data_hospital_3f_b_sdb, &F_data_sound_snd_data_hospital_bf_b_sdb,
+    &F_data_sound_snd_data_hospital_pass_sdb, &F_data_sound_snd_data_society_sdb,
+    &F_data_sound_snd_data_delusion_2_sdb, &F_data_sound_snd_data_delusion_3_sdb, &F_data_sound_snd_data_prison_n_sdb,
+    &F_data_sound_snd_data_prison_s_sdb, &F_data_sound_snd_data_prison_bf_sdb, &F_data_sound_snd_data_labyrinth_w_sdb,
+    &F_data_sound_snd_data_labyrinth_e_sdb, &F_data_sound_snd_data_labyrinth_n_sdb,
+    &F_data_sound_snd_data_eddie_boss_sdb, &F_data_sound_snd_data_lake_sdb, &F_data_sound_snd_data_hotel_bf_f_sdb,
+    &F_data_sound_snd_data_hotel_1f_f_sdb, &F_data_sound_snd_data_hotel_2f_f_sdb,
+    &F_data_sound_snd_data_hotel_3f_f_sdb, &F_data_sound_snd_data_hotel_bf_b_sdb,
+    &F_data_sound_snd_data_hotel_1f_b_sdb, &F_data_sound_snd_data_hotel_2f_b_sdb,
+    &F_data_sound_snd_data_hotel_3f_b_sdb, &F_data_sound_snd_data_hotel_fire_sdb,
+    &F_data_sound_snd_data_end_recovery_sdb, &F_data_sound_snd_data_end_maria_sdb,
+    &F_data_sound_snd_data_end_suicide_sdb, &F_data_sound_snd_data_end_rebirth_sdb,
+    &F_data_sound_snd_data_end_dog_sdb,
+    EACH(&F_data_sound_snd_data_x_heaven_sdb, &F_data_sound_snd_data_x_heaven_sdb, &F_data_sound_snd_data_x_heaven_sdb, &F_data_sound_snd_data_x_heaven_sdb, &F_data_sound_snd_data_null_sdb, 0, 0),
+    EACH(&F_data_sound_snd_data_x_town_sdb, &F_data_sound_snd_data_x_town_sdb, &F_data_sound_snd_data_x_town_sdb, &F_data_sound_snd_data_x_town_sdb, &F_data_sound_snd_data_null_sdb, 0, 0),
+    EACH(&F_data_sound_snd_data_x_mansion_1f_sdb, &F_data_sound_snd_data_x_mansion_1f_sdb, &F_data_sound_snd_data_x_mansion_1f_sdb, &F_data_sound_snd_data_x_mansion_1f_sdb, &F_data_sound_snd_data_null_sdb, 0, 0),
+    EACH(&F_data_sound_snd_data_x_mansion_2f_sdb, &F_data_sound_snd_data_x_mansion_2f_sdb, &F_data_sound_snd_data_x_mansion_2f_sdb, &F_data_sound_snd_data_x_mansion_2f_sdb, &F_data_sound_snd_data_null_sdb, (FileEntry *)-1, (FileEntry *)-1),
+    EACH(&F_data_sound_snd_data_x_mansion_bf_sdb, &F_data_sound_snd_data_x_mansion_bf_sdb, &F_data_sound_snd_data_x_mansion_bf_sdb, &F_data_sound_snd_data_x_mansion_bf_sdb, &F_data_sound_snd_data_null_sdb, (FileEntry *)-1, (FileEntry *)-1),
+};
 
 char D_002E1ED0[32] = {
     0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

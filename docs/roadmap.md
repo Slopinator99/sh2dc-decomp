@@ -54,6 +54,14 @@ The biggest open piece. Code is proven byte by byte; strings, tables and variabl
 5. **Variables without a start value:** names, sizes and order.
 6. **Overlays,** the same way.
 
+State on 2027-01-01, main executable of NTSC-U v2.01 (`make data` prints every version): steps 1 and 2 done, 3 nearly
+done, 4 mostly done. 255 KB of the 1,295 KB come from source and 957 KB are extracted (files of the disc, fonts, textures,
+VU programs); 83 KB are still open. Steps 5 and 6 have not been started.
+
+Open in step 4: mixed tables whose type is not clear yet (menus and map at 0x366D34 to 0x368DD0, the effect classes at
+0x39C970), zeros without a type, jump tables of library functions that are still `asm`, and about 90 small math constants
+of the library that the check cannot place.
+
 Large blocks that are really assets (models, textures, sound, text of the game) are not written into the source: they
 are extracted from the user's own files at build time.
 

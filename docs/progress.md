@@ -3637,3 +3637,11 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - VU0 programs without a DMA packet (`func_002BC938` uploads them, the word behind each is its length) and the 128x64
   test texture of `GFW/gfw_test/kari_probe_draw` are extracted as well.
 - Names of structs and fields in `src/data` are ours unless the code already had them.
+
+## Lists of files and places (2027-01-01)
+
+- 0x376050: 195 entries, an item or weapon number with up to three files (model and textures); the 2001 releases have
+  fewer. 0x2E3880: numbers with a position and a name such as `hhl_jms_pos`. 0x3C7070: 85 places with position and
+  angle. 0x3C1384: 71 shapes of 36 bytes.
+- An `extern` with a count (`WaveArea_Infomeation D_...[7]`) is trusted over the labels of the disassembly, which also
+  lie inside objects.

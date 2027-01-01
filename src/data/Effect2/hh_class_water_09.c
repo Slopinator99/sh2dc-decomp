@@ -1,6 +1,22 @@
 /* Data of src/Effect2/hh_class_water_09.c. */
-typedef float f32; typedef unsigned long long u64; typedef unsigned char u8;
+typedef float f32; typedef unsigned int u32; typedef unsigned long long u64; typedef unsigned char u8;
 
+extern u8 D_003A2250[];
+extern u8 D_003A2260[];
+extern u8 D_003A2270[];
+
+typedef struct { f32 World_Location[4]; f32 Grid_WH[4]; u32 Grid_Index[2]; u32 *pViewArea_List; u32 ViewArea_List_Max; f32 *pGrid_Y_Value; f32 Specular_BaseRGBA[4] __attribute__((aligned(16))); f32 Ambient0_BaseRGBA[4]; f32 Ambient1_BaseRGBA[4]; f32 Light_BaseRGBA[4]; f32 *pST_Defference; } WaveArea_Infomeation;
+WaveArea_Infomeation D_003A2280[3] = {
+    { { 19500.0f, -180.0f, -58700.0f, 1.0f }, { 1600.0f, 0.0f, 5000.0f, 200.0f }, { 8, 25 }, (void *)D_003A2250,
+      3, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+    { { 19500.0f, -180.0f, -60100.0f, 1.0f }, { 4000.0f, 0.0f, 1600.0f, 200.0f }, { 20, 8 }, (void *)D_003A2260,
+      3, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+    { { 21900.0f, -180.0f, -62900.0f, 1.0f }, { 1600.0f, 0.0f, 3000.0f, 200.0f }, { 8, 15 }, (void *)D_003A2270,
+      3, 0, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f,
+      0.0f }, 0 },
+};
 u8 D_003A2430[4] = { 0, 0, 0, 0 };
 u8 D_003A2460[4] = { 0, 0, 0, 0 };
 f32 D_003A2488 = 0.991444f;
