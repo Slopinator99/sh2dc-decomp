@@ -11,6 +11,7 @@ A variable has its address in its name (D_<NTSC-U address>, or config/ntsc-u/sym
 its shifts.txt. The compiler's own objects (@123) have no name: the original code or table that points to one tells where
 it is. The bytes, with every address in them filled in, must be equal to the user's file there.
 
+The table of files on the disc is made from the user's executable by tools/file_table.py and counted apart ("extracted").
 Nothing here counts as proven because it was copied: only bytes the compiler made from source are compared.
 Writes build/<version>/data.json. Exit status 1 if any byte differs.
 """
@@ -25,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import apply_names
+import file_table
 import link_pal
 import literals
 import srcpaths
@@ -99,24 +101,10 @@ class Check:
         self.files = self.file_table()
 
     def file_table(self):
-        """symbol name (F_path) -> address of its entry in this version's table of files: { place, path }"""
-        name = re.search(rb"data/etc/message/common_msg_\w*\.mes\0", self.rom)
-        if not name:
-            return {}
-        at = self.rom.find(struct.pack("<I", name.start() + VRAM)) - 4
-
-        def path(entry):
-            p = struct.unpack_from("<I", self.rom, entry + 4)[0] - VRAM
-            m = re.compile(rb"[\x21-\x7e]+[./][\x21-\x7e]*\0").match(self.rom, p) if 0 <= p < len(self.rom) else None
-            return m and m[0][:-1].decode()
-
-        while path(at - 8):
-            at -= 8
-        out = {}
-        while p := path(at):
-            out.setdefault("F_" + re.sub(r"\W", "_", p), at + VRAM)
-            at += 8
-        return out
+        """symbol name (F_path) -> address of its entry in this version's table of files"""
+        start, *_, rows = file_table.read(self.rom)
+        paths = [r[5] for r in rows if r[5] is not None]
+        return {"F_" + re.sub(r"\W", "_", p): start + 8 * i for i, p in enumerate(paths)}
 
     def word(self, a):
         return struct.unpack_from("<I", self.rom, a - VRAM)[0]
@@ -289,13 +277,15 @@ def setup():
 def report(version):
     c = check(version)
     sp = spans(c.claims, c.rom)
+    lo, hi, _ = file_table.extract(c.rom, ROOT / f"build/{version}/files.txt")
+    ex = spans([(lo, hi)], c.rom)  # data made from the user's own files by a tool: counted apart from the source
     code = sum(e - s for s, e in FUNCS)
     if version != "ntsc-u":
         summary = ROOT / f"build/{version}/link/summary.json"
         code = len(c.rom) - json.loads(summary.read_text())["data_bytes"] if summary.exists() else code
     ro, end = c.move(RODATA), VRAM + len(c.rom)
     per = {"data": (covered(sp, VRAM, ro), ro - VRAM - code), "constants": (covered(sp, ro, end), end - ro)}
-    res = {"proven": covered(sp, VRAM, 1 << 32), "total": len(c.rom) - code, "sections": per,
+    res = {"proven": covered(sp, VRAM, 1 << 32), "extracted": covered(ex, VRAM, 1 << 32), "total": len(c.rom) - code, "sections": per,
            "differ": len(c.errors), "not_placed": len(c.skipped)}
     out = ROOT / f"build/{version}/data.json"
     out.write_text(json.dumps({**res, "spans": sp}))
@@ -310,7 +300,7 @@ def main():
         for version, res, errors, skipped in pool.map(report, versions):
             print(f"{version}: {res['proven']:,} of {res['total']:,} bytes of data match from source ("
                   + ", ".join(f"{n} {a:,} / {b:,}" for n, (a, b) in res["sections"].items())
-                  + f"), {len(errors)} objects differ, {len(skipped)} not placed")
+                  + f"), {res['extracted']:,} more extracted, {len(errors)} objects differ, {len(skipped)} not placed")
             for e in errors[:None if "-v" in sys.argv else 8]:
                 print("   DIFFERS", e)
             for s in skipped if "-v" in sys.argv else ():

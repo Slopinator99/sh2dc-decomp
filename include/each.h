@@ -1,7 +1,7 @@
 #ifndef EACH_H
 #define EACH_H
 
-/* Not in version.h: the register choice of four functions changes when that header gets another macro.
+/* Kept apart from version.h, because only a few files need it.
 
    EACH: a value that follows no simpler rule, such as a line number in an error message. In order: USA v2.01, Director's
    Cut, Korea, Saigo no Uta, and the 2001 releases of Europe, USA and Japan. */

@@ -1,0 +1,15 @@
+/* Data of src/Effect2/hh_class_blood_03.c. */
+typedef float f32; typedef unsigned char u8;
+
+extern u8 D_0039A620[];
+extern u8 D_0039A660[];
+extern u8 D_0039A6D0[];
+void *D_0039A6A0[4] = { (void *)D_0039A620, (void *)D_0039A660, 0, 0 };
+f32 D_0039A6C0 = 128.0f;
+f32 D_0039A6C8 = 0.1f;
+void *D_0039A710 = (void *)D_0039A6D0;
+f32 D_0039A718 = 0.1f;
+f32 D_0039A720 = 2.0f;
+
+typedef struct { f32 x; f32 y; f32 z; } Key;
+Key D_0039A730[3] = { { 0.0f, 0.0f, 0.0f }, { 0.05f, 0.5f, 0.85f }, { 0.5f, 0.5f, 0.15f } };

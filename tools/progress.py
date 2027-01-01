@@ -178,7 +178,8 @@ def main():
         p = ROOT / f"build/{version}/data.json"
         if not p.exists():
             sys.exit(f"{p} is missing: run tools/check_data.py first")
-        return json.loads(p.read_text())["proven"]
+        d = json.loads(p.read_text())
+        return d["proven"], d["extracted"]
 
     def share_of(n, m):
         return f"{pct(n, m).strip()} ({n:,} / {m:,})"
@@ -193,7 +194,7 @@ def main():
                       f"</summary>\n\n" + "\n".join(body) + "\n\n</details>\n")
 
     for (prefix, *_), parts, (title, serial) in zip(versions, detail, MATCHED):
-        src = from_source("pal-dc" if prefix else "ntsc-u")
+        src, extracted = from_source("pal-dc" if prefix else "ntsc-u")
         both = [tuple(map(sum, zip(*x))) if isinstance(x[0], tuple) else sum(x) for x in zip(*parts)]
         rows = [("Code matched, functions", [share_of(n[0], n[1]) for n, _, _ in (*parts, both)]),
                 ("Code matched, bytes", [share_of(n[2], n[3]) for n, _, _ in (*parts, both)]),
@@ -202,6 +203,7 @@ def main():
                 ("Original assembly, functions", [share_of(a[0] - o, n[1]) for (n, a, _), o in zip((*parts, both), OPEN)]),
                 ("Still open, functions", [share_of(o, n[1]) for (n, _, _), o in zip((*parts, both), OPEN)]),
                 ("Data in source, bytes", [share_of(s, d) for (_, _, d), s in zip((*parts, both), (src, 0, src))]),
+                ("Data extracted from your files, bytes", [share_of(s, d) for (_, _, d), s in zip((*parts, both), (extracted, 0, extracted))]),
                 ("Functions with their original name", [share_of(named, tot_n), "not counted", "-"])]
         n, a, d = both
         own = [(f"{prefix or 'us-'}{key}", what, done, total) for key, what, done, total in (
@@ -225,7 +227,7 @@ def main():
             if not summary.exists():
                 sys.exit(f"{summary} is missing: run `make {version}` first (it needs rom/{version})")
             parts.append(json.loads(summary.read_text()))
-        parts[0]["data_source"], parts[1]["data_source"] = from_source(version), 0
+        (parts[0]["data_source"], parts[0]["extracted"]), parts[1]["data_source"], parts[1]["extracted"] = from_source(version), 0, 0
         parts.append({k: parts[0][k] + parts[1][k] for k in parts[0]})
         measures = (("matched-functions", "Code matched: functions", lambda e: (e["matched"], e["total"])),
                     ("matched-code", "Code matched: bytes", lambda e: (e["matched_bytes"], e["total_bytes"])),
@@ -241,7 +243,8 @@ def main():
               + [f"| {what.replace(':', ',')} | {' | '.join(share_of(*count(e)) for e in parts)} |" for _, what, count in measures[:-1]]
               + [f"| Original assembly, functions | {' | '.join(share_of(e['asm'] - o, e['total']) for e, o in zip(parts, OPEN))} |",
                  f"| Still open, functions | {' | '.join(share_of(o, e['total']) for e, o in zip(parts, OPEN))} |",
-                 f"| Data in source, bytes | {' | '.join(share_of(*measures[-1][2](e)) for e in parts)} |"])
+                 f"| Data in source, bytes | {' | '.join(share_of(*measures[-1][2](e)) for e in parts)} |",
+                 f"| Data extracted from your files, bytes | {' | '.join(share_of(e['extracted'], e['data_bytes']) for e in parts)} |"])
 
     versioned = {}
     for key, label, done, total in gauges:

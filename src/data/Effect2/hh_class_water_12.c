@@ -1,0 +1,15 @@
+/* Data of src/Effect2/hh_class_water_12.c. */
+typedef float f32;
+f32 D_0039BDD0 = 40.0f;
+f32 D_0039BDD8 = 8.0f;
+f32 D_0039BDE0 = 1200.0f;
+f32 D_0039BDE8 = 12.0f;
+f32 D_0039BDF0 = 40.0f;
+f32 D_0039BDF8 = 540.0f;
+f32 D_0039BE00 = 500.0f;
+f32 D_0039BE08 = 4.0f;
+f32 D_0039BE10 = 3200.0f;
+f32 D_0039BE18 = 10.0f;
+f32 D_0039BE20 = 40.0f;
+f32 D_0039BE28 = 612.0f;
+f32 D_0039BE30 = 1200.0f;

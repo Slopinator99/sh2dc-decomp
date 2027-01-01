@@ -3589,3 +3589,17 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - Why they differed: the compiler's register choice depends on all helpers a file includes, also unused ones. New vector
   helpers therefore go to `sh_vu_inline2.h` or into the file itself, never into `sh_vu_inline.h`.
 - `make tracker` checks three versions at a time: 1.5 minutes with everything compiled again, 4 minutes before.
+
+## Typed tables from the declarations (2027-01-01)
+
+- `src/data/<original source file>.c` now holds the variables that the code of that file uses: 128 new files. The types come
+  from the `extern` lines and structs in the C sources, the values were read from the user's executable by a helper
+  script, and `make data` proves each variable in every version that has it. Variables that several source files use and
+  whose owner is not clear are in `src/data/unknown_file.c`.
+- A table is only written when its type fits: no floats hidden in integers, no data in a field called padding, no
+  pointer into the middle of an object. Everything else is left out and still counts as not done.
+- Values that differ between versions use the macros of `version.h` and `each.h`, for example the key tables of
+  `Multi_thr/pad/keydata.c` and the screen height of PAL.
+- The table of files on the disc is counted in its own column, "extracted", never as source.
+- The largest block of data, 530,904 bytes at 0x2E4820, is the two built-in fonts (30x20 and 24x16; `D_002E45A8` points to
+  them, `D_002E45A0` has the sizes). The 2001 releases have 3,775 (0xEBF) in the first field, the later ones 3,771.

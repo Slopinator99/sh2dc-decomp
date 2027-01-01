@@ -1,0 +1,43 @@
+/* Data of src/Enemy/en_nse.c. */
+typedef float f32; typedef short s16;
+
+void enDummyCtrl();
+void enNSECtrlAttack();
+void enNSECtrlAutomatic();
+void enNSECtrlChase();
+void enNSECtrlConfuse();
+void enNSECtrlDamage();
+void enNSECtrlDown();
+void enNSECtrlEvent();
+void enNSECtrlGoPlayable();
+void enNSECtrlHand();
+void enNSECtrlPrecaution();
+void enNSECtrlSleep();
+void enNSECtrlWander();
+void enWaitRegenerate();
+void func_00148230();
+
+typedef struct { s16 v[5]; } T5S;
+T5S D_002D3940 = { { 400, 500, 800, 1500, 9999 } };
+
+typedef struct { f32 v[5]; } T5F;
+T5F D_002D3950 = { { 10.0f, 190.0f, 285.0f, 380.0f, 450.0f } };
+
+typedef struct { void * f[7]; } TB;
+TB D_002D3970 = { { (void *)enDummyCtrl, (void *)enNSECtrlAutomatic, (void *)enNSECtrlSleep, (void *)enNSECtrlGoPlayable, (void *)enNSECtrlEvent, (void *)enNSECtrlHand, (void *)enWaitRegenerate } };
+
+typedef struct { void * f[8]; } TB_002D3990;
+TB_002D3990 D_002D3990 = { { (void *)enNSECtrlWander, (void *)enNSECtrlPrecaution, (void *)enNSECtrlChase, (void *)enNSECtrlAttack, (void *)enNSECtrlDamage, (void *)enNSECtrlConfuse, (void *)enNSECtrlDown, (void *)func_00148230 } };
+
+typedef struct { s16 v[5]; } S16x5;
+S16x5 D_002D39B0 = { { 0, 10, 30, 60, 100 } };
+
+typedef struct { f32 a[5]; } T5;
+T5 D_002D39C0 = { { 0.7f, 0.8f, 1.0f, 1.2f, 1.5f } };
+
+typedef struct { float f[5]; } F5;
+F5 D_002D39E0 = { { 0.1f, 0.5f, 0.7f, 0.9f, 1.0f } };
+F5 D_002D3A20 = { { 0.5f, 0.8f, 1.0f, 1.2f, 1.5f } };
+
+typedef struct { short s[5]; } H5;
+H5 D_002D3A38 = { { 600, 480, 360, 300, 240 } };
