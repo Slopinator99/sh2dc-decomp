@@ -3475,3 +3475,7 @@ Later findings on the same work:
 - `x = c ? a : (d ? b : x)` leaves a jump at the end that `if`/`else if` does not have.
 - `slti at` with `beq` in a range test is `<= 0x80A`, not `< 0x80B`.
 - `vcMakeFarWatchTgtPos` (1A06D0) is a near-match: five words differ (registers of a squared distance).
+- `enEfctDrawSpray` (154B80) packs its colour in an inline helper and stores the result in the same variable before each packet. The 2001 versions
+  and Saigo no Uta need that form, the later ones accept it too.
+- Near-matches in the same file, both still `asm`: `func_001551B0` (registers differ in 6 places in v2.01 and 8 in USA 2001) and
+  `enEfctDrawInsect` (153FC0, 8 words in v2.01 and 78 in USA 2001). The instructions are the same, the register choice is not.

@@ -44,8 +44,8 @@ Serial: `SLUS_202.28`
 
 ![Code matched: functions](docs/progress/us-matched-functions-e21e172d.svg)
 ![Code matched: bytes](docs/progress/us-matched-code-82357e33.svg)
-![Code in C: functions](docs/progress/us-c-functions-355312c0.svg)
-![Code in C: bytes](docs/progress/us-c-code-121f2bd9.svg)
+![Code in C: functions](docs/progress/us-c-functions-e4b77ba1.svg)
+![Code in C: bytes](docs/progress/us-c-code-5cc2c065.svg)
 ![Data in source: bytes](docs/progress/us-data-0b370ed6.svg)
 ![Original names: main](docs/progress/us-names-bf80302d.svg)
 
@@ -53,8 +53,8 @@ Serial: `SLUS_202.28`
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,448 / 5,448) | 100.0% (718 / 718) | 100.0% (6,166 / 6,166) |
 | Code matched, bytes | 100.0% (1,817,344 / 1,817,344) | 100.0% (320,916 / 320,916) | 100.0% (2,138,260 / 2,138,260) |
-| Code in C, functions | 93.2% (5,078 / 5,448) | 91.6% (658 / 718) | 93.0% (5,736 / 6,166) |
-| Code in C, bytes | 95.2% (1,731,856 / 1,817,344) | 99.9% (320,676 / 320,916) | 95.9% (2,052,532 / 2,138,260) |
+| Code in C, functions | 93.2% (5,080 / 5,448) | 91.6% (658 / 718) | 93.0% (5,738 / 6,166) |
+| Code in C, bytes | 95.4% (1,734,300 / 1,817,344) | 99.9% (320,676 / 320,916) | 96.1% (2,054,976 / 2,138,260) |
 | Data in source, bytes | 0.0% (0 / 1,294,984) | 0.0% (0 / 179,456) | 0.0% (0 / 1,474,440) |
 | Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
 
@@ -67,8 +67,8 @@ Serial: `SLES_511.56`
 
 ![Code matched: functions](docs/progress/pal-matched-functions-c15ec113.svg)
 ![Code matched: bytes](docs/progress/pal-matched-code-3cd251c4.svg)
-![Code in C: functions](docs/progress/pal-c-functions-1fe3bbf6.svg)
-![Code in C: bytes](docs/progress/pal-c-code-0b2b4dcb.svg)
+![Code in C: functions](docs/progress/pal-c-functions-c6f552e6.svg)
+![Code in C: bytes](docs/progress/pal-c-code-e9d68fbc.svg)
 ![Data in source: bytes](docs/progress/pal-data-5aa6caa1.svg)
 ![Original names: main](docs/progress/pal-names-bf80302d.svg)
 
@@ -76,8 +76,8 @@ Serial: `SLES_511.56`
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,448 / 5,448) | 100.0% (719 / 719) | 100.0% (6,167 / 6,167) |
 | Code matched, bytes | 100.0% (1,819,952 / 1,819,952) | 100.0% (320,336 / 320,336) | 100.0% (2,140,288 / 2,140,288) |
-| Code in C, functions | 93.2% (5,078 / 5,448) | 91.6% (659 / 719) | 93.0% (5,737 / 6,167) |
-| Code in C, bytes | 95.3% (1,734,464 / 1,819,952) | 99.9% (320,096 / 320,336) | 95.9% (2,054,560 / 2,140,288) |
+| Code in C, functions | 93.2% (5,080 / 5,448) | 91.6% (659 / 719) | 93.0% (5,739 / 6,167) |
+| Code in C, bytes | 95.4% (1,736,908 / 1,819,952) | 99.9% (320,096 / 320,336) | 96.1% (2,057,004 / 2,140,288) |
 | Data in source, bytes | 0.0% (0 / 1,295,048) | 0.0% (0 / 179,456) | 0.0% (0 / 1,474,504) |
 | Functions with their original name | 62.2% (3,391 / 5,448) | not counted | - |
 
@@ -92,16 +92,16 @@ All of its code matches.
 
 ![Code matched: functions](docs/progress/kr-matched-functions-767d8efb.svg)
 ![Code matched: bytes](docs/progress/kr-matched-code-f1e883ab.svg)
-![Code in C: functions](docs/progress/kr-c-functions-402db8c1.svg)
-![Code in C: bytes](docs/progress/kr-c-code-cf05d0f2.svg)
+![Code in C: functions](docs/progress/kr-c-functions-4e1a9578.svg)
+![Code in C: bytes](docs/progress/kr-c-code-1bad2180.svg)
 ![Data in source: bytes](docs/progress/kr-data-058c053a.svg)
 
 | | Main executable | 60 overlays | Total |
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,448 / 5,448) | 100.0% (659 / 659) | 100.0% (6,107 / 6,107) |
 | Code matched, bytes | 100.0% (1,817,536 / 1,817,536) | 100.0% (320,820 / 320,820) | 100.0% (2,138,356 / 2,138,356) |
-| Code in C, functions | 93.2% (5,078 / 5,448) | 100.0% (659 / 659) | 93.9% (5,737 / 6,107) |
-| Code in C, bytes | 95.2% (1,732,048 / 1,817,536) | 100.0% (320,820 / 320,820) | 96.0% (2,052,868 / 2,138,356) |
+| Code in C, functions | 93.2% (5,080 / 5,448) | 100.0% (659 / 659) | 93.9% (5,739 / 6,107) |
+| Code in C, bytes | 95.4% (1,734,492 / 1,817,536) | 100.0% (320,820 / 320,820) | 96.1% (2,055,312 / 2,138,356) |
 | Data in source, bytes | 0.0% (0 / 1,326,016) | 0.0% (0 / 179,456) | 0.0% (0 / 1,505,472) |
 
 </details>
@@ -115,16 +115,16 @@ All of its code matches.
 
 ![Code matched: functions](docs/progress/jp-saigo-matched-functions-1921774e.svg)
 ![Code matched: bytes](docs/progress/jp-saigo-matched-code-3ca076fb.svg)
-![Code in C: functions](docs/progress/jp-saigo-c-functions-88713deb.svg)
-![Code in C: bytes](docs/progress/jp-saigo-c-code-0f322800.svg)
+![Code in C: functions](docs/progress/jp-saigo-c-functions-009d64ca.svg)
+![Code in C: bytes](docs/progress/jp-saigo-c-code-e408d3e3.svg)
 ![Data in source: bytes](docs/progress/jp-saigo-data-8b04e813.svg)
 
 | | Main executable | 60 overlays | Total |
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,444 / 5,444) | 100.0% (658 / 658) | 100.0% (6,102 / 6,102) |
 | Code matched, bytes | 100.0% (1,816,484 / 1,816,484) | 100.0% (320,936 / 320,936) | 100.0% (2,137,420 / 2,137,420) |
-| Code in C, functions | 93.2% (5,075 / 5,444) | 100.0% (658 / 658) | 93.9% (5,733 / 6,102) |
-| Code in C, bytes | 95.2% (1,730,996 / 1,816,484) | 100.0% (320,936 / 320,936) | 96.0% (2,051,932 / 2,137,420) |
+| Code in C, functions | 93.2% (5,077 / 5,444) | 100.0% (658 / 658) | 93.9% (5,735 / 6,102) |
+| Code in C, bytes | 95.4% (1,733,468 / 1,816,484) | 100.0% (320,936 / 320,936) | 96.1% (2,054,404 / 2,137,420) |
 | Data in source, bytes | 0.0% (0 / 1,325,788) | 0.0% (0 / 179,456) | 0.0% (0 / 1,505,244) |
 
 </details>
@@ -138,16 +138,16 @@ All of its code matches.
 
 ![Code matched: functions](docs/progress/eu-2001-matched-functions-b501a1ed.svg)
 ![Code matched: bytes](docs/progress/eu-2001-matched-code-3468338f.svg)
-![Code in C: functions](docs/progress/eu-2001-c-functions-3892b08d.svg)
-![Code in C: bytes](docs/progress/eu-2001-c-code-b8e47d0d.svg)
+![Code in C: functions](docs/progress/eu-2001-c-functions-390e096e.svg)
+![Code in C: bytes](docs/progress/eu-2001-c-code-67d2e203.svg)
 ![Data in source: bytes](docs/progress/eu-2001-data-a3863138.svg)
 
 | | Main executable | 54 overlays | Total |
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,341 / 5,341) | 100.0% (602 / 602) | 100.0% (5,943 / 5,943) |
 | Code matched, bytes | 100.0% (1,770,452 / 1,770,452) | 100.0% (287,636 / 287,636) | 100.0% (2,058,088 / 2,058,088) |
-| Code in C, functions | 93.6% (5,000 / 5,341) | 100.0% (602 / 602) | 94.2% (5,602 / 5,943) |
-| Code in C, bytes | 95.3% (1,687,624 / 1,770,452) | 100.0% (287,636 / 287,636) | 95.9% (1,975,260 / 2,058,088) |
+| Code in C, functions | 93.6% (5,002 / 5,341) | 100.0% (602 / 602) | 94.2% (5,604 / 5,943) |
+| Code in C, bytes | 95.4% (1,690,096 / 1,770,452) | 100.0% (287,636 / 287,636) | 96.0% (1,977,732 / 2,058,088) |
 | Data in source, bytes | 0.0% (0 / 1,298,988) | 0.0% (0 / 158,464) | 0.0% (0 / 1,457,452) |
 
 </details>
@@ -161,22 +161,22 @@ All of its code matches.
 
 ![Code matched: functions](docs/progress/us-2001-matched-functions-31d6bef6.svg)
 ![Code matched: bytes](docs/progress/us-2001-matched-code-e599b291.svg)
-![Code in C: functions](docs/progress/us-2001-c-functions-9695b4aa.svg)
-![Code in C: bytes](docs/progress/us-2001-c-code-780e202f.svg)
+![Code in C: functions](docs/progress/us-2001-c-functions-8bf9b325.svg)
+![Code in C: bytes](docs/progress/us-2001-c-code-52f616cc.svg)
 ![Data in source: bytes](docs/progress/us-2001-data-df7fdd66.svg)
 
 | | Main executable | 54 overlays | Total |
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,330 / 5,330) | 100.0% (602 / 602) | 100.0% (5,932 / 5,932) |
 | Code matched, bytes | 100.0% (1,762,604 / 1,762,604) | 100.0% (288,188 / 288,188) | 100.0% (2,050,792 / 2,050,792) |
-| Code in C, functions | 93.6% (4,989 / 5,330) | 100.0% (602 / 602) | 94.2% (5,591 / 5,932) |
-| Code in C, bytes | 95.3% (1,680,052 / 1,762,604) | 100.0% (288,188 / 288,188) | 95.9% (1,968,240 / 2,050,792) |
+| Code in C, functions | 93.6% (4,991 / 5,330) | 100.0% (602 / 602) | 94.2% (5,593 / 5,932) |
+| Code in C, bytes | 95.4% (1,682,524 / 1,762,604) | 100.0% (288,188 / 288,188) | 96.0% (1,970,712 / 2,050,792) |
 | Data in source, bytes | 0.0% (0 / 1,278,804) | 0.0% (0 / 158,464) | 0.0% (0 / 1,437,268) |
 
 </details>
 
 <details>
-<summary><b>Japan, original 2001 release, disc version 1.50</b>: <code>███████████░░░░░░░░░</code> about 56%</summary>
+<summary><b>Japan, original 2001 release, disc version 1.50</b>: <code>███████████░░░░░░░░░</code> about 57%</summary>
 
 Serial: `SLPM_650.51`
 
@@ -184,16 +184,16 @@ All of its code matches.
 
 ![Code matched: functions](docs/progress/jp-2001-matched-functions-d27dcea4.svg)
 ![Code matched: bytes](docs/progress/jp-2001-matched-code-3a2142e8.svg)
-![Code in C: functions](docs/progress/jp-2001-c-functions-0f993217.svg)
-![Code in C: bytes](docs/progress/jp-2001-c-code-723740c1.svg)
+![Code in C: functions](docs/progress/jp-2001-c-functions-be4422d4.svg)
+![Code in C: bytes](docs/progress/jp-2001-c-code-9b664c2e.svg)
 ![Data in source: bytes](docs/progress/jp-2001-data-a1153f57.svg)
 
 | | Main executable | 54 overlays | Total |
 |---|---:|---:|---:|
 | Code matched, functions | 100.0% (5,335 / 5,335) | 100.0% (602 / 602) | 100.0% (5,937 / 5,937) |
 | Code matched, bytes | 100.0% (1,764,272 / 1,764,272) | 100.0% (288,180 / 288,180) | 100.0% (2,052,452 / 2,052,452) |
-| Code in C, functions | 93.6% (4,994 / 5,335) | 100.0% (602 / 602) | 94.2% (5,596 / 5,937) |
-| Code in C, bytes | 95.3% (1,681,720 / 1,764,272) | 100.0% (288,180 / 288,180) | 95.9% (1,969,900 / 2,052,452) |
+| Code in C, functions | 93.6% (4,996 / 5,335) | 100.0% (602 / 602) | 94.2% (5,598 / 5,937) |
+| Code in C, bytes | 95.4% (1,684,192 / 1,764,272) | 100.0% (288,180 / 288,180) | 96.0% (1,972,372 / 2,052,452) |
 | Data in source, bytes | 0.0% (0 / 1,278,928) | 0.0% (0 / 158,464) | 0.0% (0 / 1,437,392) |
 
 </details>
