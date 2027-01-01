@@ -73,7 +73,8 @@ Done when no file needs `M2C_FIELD` and every function has an original name, or 
 
 1. Build all versions from a clean checkout with only the discs, following the README word for word.
 2. Confirm in the files that *Born From a Wish* is in both owned versions. Best lead: six `GX/X*` overlays that the 2001 discs do not have.
-3. Bring `HANDOFF.md`, the README and this page to the final state.
+3. Bring the helper scripts that are still outside the repository under version control (see the warning in `HANDOFF.md`).
+4. Bring `HANDOFF.md`, the README and this page to the final state.
 
 ## Rules for every step
 
