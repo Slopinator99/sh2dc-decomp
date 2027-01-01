@@ -9,7 +9,7 @@ s32 func_002BE870();
 typedef int u128 __attribute__((mode(TI)));
 extern u128 D_002D6ED0;
 
-void func_001A68D0(void) {
+void init_PS2(void) {
     func_002A7610();
     func_002A7470(0, 1, PAL(2, 3), 0);
     func_002BE870();

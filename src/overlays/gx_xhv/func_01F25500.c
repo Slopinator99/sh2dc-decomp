@@ -6,26 +6,26 @@
 typedef struct { __int128 v; } Q16;
 void func_11FEC0();
 s32 func_1EC130();
-void func_25D940();
-void func_1C6B10();
-void func_1B6990();
-void func_1B61C0();
-void func_1B6950();
+void FcRead();
+void fsSync();
+void EvSubPictureStart();
+void EvSubPictureDisplayOnly();
+void EvSubPictureFilter();
 void func_1B69D0();
-s32 func_1B58C0();
-s32 func_1C42C0();
-void func_1F0D00(s32, f32);
-s32 func_1F0F30();
-void func_21F810();
-void func_1D9AD0();
-void func_120E60();
-s32 func_1BACC0();
-s32 func_11ED60();
-void func_1D8F40();
-void func_2219D0();
-void func_120EC0();
-void func_120FB0(f32, s32, Q16 *);
-void func_19CED0();
+s32 EvSubQuestion();
+s32 fontGetStatus();
+void ScreenEffectFadeStart(s32, f32);
+s32 ScreenEffectFadeCheck();
+void CharaDataLoadDemo();
+void CharaAdminPlayableDisplay();
+void shCharacterPlayerModelToDrama();
+s32 DramaDemoMain();
+s32 shCharacterGetSubCharacter();
+void CharaWorkCreate();
+void CharaDataDeleteOne();
+void shCharacterPlayerModelToPlayable();
+void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void vcReturnPreAutoCamWork();
 extern s32 D_127AA80;
 extern s32 D_3D3EE0;
 extern s32 D_3D4058;
@@ -50,19 +50,19 @@ s32 func_01F25500(void) {
     switch (temp_v1) {
     case 0:
         func_11FEC0(PL, 1);
-        func_25D940(&D_3D3EE0, func_1EC130());
-        func_1C6B10(0, -1);
+        FcRead(&D_3D3EE0, func_1EC130());
+        fsSync(0, -1);
         ST(0x11);
     case 0x11:
-        func_1B6990();
-        func_1B61C0();
-        func_1B6950();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
+        EvSubPictureFilter();
         func_1B69D0();
-        if (func_1B58C0(0xE) == 0) {
+        if (EvSubQuestion(0xE) == 0) {
             break;
         }
-        if (func_1C42C0() == 0) {
-            func_1F0D00(1, 1.0f);
+        if (fontGetStatus() == 0) {
+            ScreenEffectFadeStart(1, 1.0f);
             ST(4);
         } else {
             *(volatile s32 *)0x01101B80 = 2;
@@ -76,27 +76,27 @@ s32 func_01F25500(void) {
         }
         break;
     case 4:
-        if (func_1F0F30() != 0) {
+        if (ScreenEffectFadeCheck() != 0) {
             ST(6);
         }
         break;
     case 6:
-        func_21F810(&D_01F25D00, 0);
+        CharaDataLoadDemo(&D_01F25D00, 0);
         b = &D_127AA80;
-        func_25D940(&D_3D4058, b);
-        func_1C6B10(0, -1);
-        func_1D9AD0(0);
-        func_120E60();
+        FcRead(&D_3D4058, b);
+        fsSync(0, -1);
+        CharaAdminPlayableDisplay(0);
+        shCharacterPlayerModelToDrama();
         func_11FEC0(PL, 1);
-        func_1F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         ST(0x16);
     case 0x16:
-        r = func_1BACC0(&D_01F25CD0);
-        if (func_11ED60(0x126, 0) == 0) {
+        r = DramaDemoMain(&D_01F25CD0);
+        if (shCharacterGetSubCharacter(0x126, 0) == 0) {
             pa = &a;
             pa->v = 0;
-            func_1D8F40(0x126, 0, pa, pa, 0);
-            { s32 x = 0x460, y = 0; Q16 *p = &a; func_1D8F40(x, y, p, p, 0); }
+            CharaWorkCreate(0x126, 0, pa, pa, 0);
+            { s32 x = 0x460, y = 0; Q16 *p = &a; CharaWorkCreate(x, y, p, p, 0); }
         }
         if (r != 0) {
             ST(0xD);
@@ -104,18 +104,18 @@ s32 func_01F25500(void) {
         break;
     case 0xD:
         *(volatile s32 *)0x010F6B90 = 0;
-        func_2219D0(0x106);
-        func_2219D0(0x126);
-        func_2219D0(0x440);
-        func_2219D0(0x460);
+        CharaDataDeleteOne(0x106);
+        CharaDataDeleteOne(0x126);
+        CharaDataDeleteOne(0x440);
+        CharaDataDeleteOne(0x460);
         func_11FEC0(PL, 0);
-        func_120EC0();
+        shCharacterPlayerModelToPlayable();
         src = &D_01F25D70;
         pq = &c;
         *pq = *src;
-        func_120FB0(-1.5707964f, PL, pq);
-        func_1D9AD0(0xF);
-        func_19CED0(1);
+        shCharacterSetPosAfterDemo(-1.5707964f, PL, pq);
+        CharaAdminPlayableDisplay(0xF);
+        vcReturnPreAutoCamWork(1);
         return 1;
     }
     return 0;

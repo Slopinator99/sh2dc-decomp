@@ -5,10 +5,10 @@ typedef struct {
     signed char ctgry;
     char pad1[0x33];
 } MemAdmin;
-void func_00221840(void);
+void CharaDeleteNoUseOne(void);
 extern MemAdmin D_011F2B40[];
 
-int func_00221FF0(int ctgry) {
+int SeekMemAdminCtgry(int ctgry) {
     int i;
 
     i = 0;
@@ -23,7 +23,7 @@ int func_00221FF0(int ctgry) {
         return i;
     }
     if (ctgry == 0) {
-        func_00221840();
+        CharaDeleteNoUseOne();
     }
     for (i = 0; i < V2001(37, 35); i++) {
         if (ctgry == D_011F2B40[i].ctgry) {

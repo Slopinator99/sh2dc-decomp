@@ -11,7 +11,7 @@ extern s8 D_01F29680[][8];
 extern s8 D_01F296A0[][4];
 extern volatile u32 D_11377E0;
 s32 func_1D1100(s32, u64);
-void func_198A60(s32, f32, s32);
+void SeCall(s32, f32, s32);
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
 void func_01F27410(void) {
@@ -27,10 +27,10 @@ void func_01F27410(void) {
             f = D_11376E8;
             if (!(f < -55.0f) && f < -5.0f) {
                 D_1137C4C[i] = (D_1137C4C[i] + 1) & 7;
-                func_198A60(0x4A45, 1.0f, 0x24 - i * 24);
+                SeCall(0x4A45, 1.0f, 0x24 - i * 24);
             } else if (!(f < -5.0f) && f < 45.0f) {
                 D_1137C4C[i] = (D_1137C4C[i] - 1) & 7;
-                func_198A60(0x4A45, 1.0f, 0x24 - i * 24);
+                SeCall(0x4A45, 1.0f, 0x24 - i * 24);
             }
         }
     }
@@ -46,5 +46,5 @@ void func_01F27410(void) {
         }
     }
     D_11377E0 |= 0x20000000;
-    func_198A60(0x44C3, 1.0f, 0);
+    SeCall(0x44C3, 1.0f, 0);
 }

@@ -2,10 +2,10 @@
 extern char *D_003FF780;
 extern unsigned int D_01137C60;
 extern unsigned char D_003FFCAC;
-int func_00279170(void);
-int *func_0011ED60(unsigned short, int);
-void func_0012A200(char *, int, int, int);
-void func_001053A0(char *a0) {
+int PlayerNowDemoEventMode(void);
+int *shCharacterGetSubCharacter(unsigned short, int);
+void sh2gfw_Set_JMSequip(char *, int, int, int);
+void DemoJamesCheckModelParts(char *a0) {
     int s;
     int b;
     int c;
@@ -29,12 +29,12 @@ void func_001053A0(char *a0) {
         case 7: s = 13; break;
         }
     }
-    if (func_00279170()) {
-        p = func_0011ED60(D_003FFCAC + 0x800, -1);
+    if (PlayerNowDemoEventMode()) {
+        p = shCharacterGetSubCharacter(D_003FFCAC + 0x800, -1);
         if (p && !(p[1] & 0x10)) {
             b = 0;
             s = 3;
         }
     }
-    func_0012A200(a0, b, s, c);
+    sh2gfw_Set_JMSequip(a0, b, s, c);
 }

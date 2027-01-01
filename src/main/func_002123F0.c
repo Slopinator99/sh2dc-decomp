@@ -14,11 +14,11 @@ typedef struct Enemy {
 } Enemy;
 void func_00144DA0(float a, float b);
 int func_00213010(Enemy *e);
-int func_00145410(Enemy *e);        /* enCheckDeath */
-void func_001453F0(Enemy *e);       /* enResetDamage */
+int enCheckDeath(Enemy *e);        /* enCheckDeath */
+void enResetDamage(Enemy *e);       /* enResetDamage */
 void func_00213A60(Enemy *e, int m);
-void func_00145F70(Enemy *e);       /* enFlagResetCritical */
-int func_001451B0(Enemy *e);        /* enCheckDamage */
+void enFlagResetCritical(Enemy *e);       /* enFlagResetCritical */
+int enCheckDamage(Enemy *e);        /* enCheckDamage */
 int func_00213170(Enemy *e);
 void func_00212D50(Enemy *e);
 
@@ -32,25 +32,25 @@ void func_002123F0(Enemy *e) {
         }
         m = func_00213010(e);
         if (m == 0) {
-            if (e->x4 == 2 && func_00145410(e) && func_00145410(e->xC8)) {
+            if (e->x4 == 2 && enCheckDeath(e) && enCheckDeath(e->xC8)) {
                 m = 7;
             } else {
-                func_001453F0(e);
+                enResetDamage(e);
                 e->x2 = 1;
                 e->x3 = 0;
                 break;
             }
         }
         func_00213A60(e, m);
-        func_00145F70(e);
+        enFlagResetCritical(e);
         e->x3++;
         break;
     case 1:
-        if (func_001451B0(e) && func_00213170(e)) {
+        if (enCheckDamage(e) && func_00213170(e)) {
             break;
         }
         if (e->x14 == -1) {
-            if (e->x4 == 2 && func_00145410(e) && func_00145410(e->xC8)) {
+            if (e->x4 == 2 && enCheckDeath(e) && enCheckDeath(e->xC8)) {
                 func_00212D50(e);
             } else {
                 if (e->x4 == 2) {

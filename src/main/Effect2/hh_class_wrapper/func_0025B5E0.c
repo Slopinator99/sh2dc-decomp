@@ -9,7 +9,7 @@ f32 func_002BDC20(f32 *, f32 *);
 void func_002BE720(f32 *, f32 *, f32);
 void func_002BDC48();
 
-f32 func_0025B5E0(f32 *view_dir, f32 *dir, f32 *n0, f32 threshold) {
+f32 HH_ClassWrapper_SpecularRatio0_Calculator(f32 *view_dir, f32 *dir, f32 *n0, f32 threshold) {
     f32 refl[4];
     f32 tmp[4];
     f32 d;

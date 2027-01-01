@@ -29,9 +29,9 @@ typedef struct {
     s8 pad54[0x6C];
     f32 pos[4];
 } Enemy;
-void func_00145510(Enemy *, f32, f32, f32, f32);
+void enSetSize(Enemy *, f32, f32, f32, f32);
 void func_00144DA0(f32, f32, Enemy *);
-void func_00146040(Enemy *);
+void enFlagSetRotFloor(Enemy *);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -43,7 +43,7 @@ void enTY2InitData(Enemy *arg0) {
 
     e = arg0;
     arg0->b1 = 1;
-    func_00145510(arg0, 100.0f, 150.0f, 75.0f, 100.0f);
+    enSetSize(arg0, 100.0f, 150.0f, 75.0f, 100.0f);
     e->b5 = 1;
     func_00144DA0(1.0f, 1.0f, e);
     e->x10 = 0x410;
@@ -77,5 +77,5 @@ void enTY2InitData(Enemy *arg0) {
         lq t7, 0(s)
         sq t7, 0(d)
     }
-    func_00146040(e);
+    enFlagSetRotFloor(e);
 }

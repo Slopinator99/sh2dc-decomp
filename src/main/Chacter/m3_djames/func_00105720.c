@@ -11,7 +11,7 @@ typedef struct E {
     int a, b, c;
 } E;
 
-extern E D_003BE810[];
+extern E wall_pos[];
 extern int D_002CFFA0[];
 extern int D_002D0290[];
 
@@ -24,7 +24,7 @@ void shCharacterClusterAnimeSet(S *, int);
 void shCharacterDramaAnimeExecMain(void *);
 void ClusterAnimeExec(int, void *, void *);
 
-int func_00105720(S *a0, int a1) {
+int shCharacterHumanDJAMESAnimeSet(S *a0, int a1) {
     E *p;
 
     short m = shCharacterGetModelID(a0);
@@ -32,7 +32,7 @@ int func_00105720(S *a0, int a1) {
     if (m == 0x103 || m == 0x102) {
         int k = a1 - 0x3E8;
 
-        p = &D_003BE810[k];
+        p = &wall_pos[k];
         shCharacterAnimeSet(a0, 0, 2, p, D_002CFFA0[a1] + shCharacterGetAnimeAdrForDrama(a0, k));
         shCharacterClusterAnimeSet(a0, D_002D0290[a1] + shCharacterGetClusterAnimeAdr(a0));
 #if !defined(VERSION_2001) || defined(VERSION_PAL)

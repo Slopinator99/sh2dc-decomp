@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 func_001C7E30();
+s32 shCdReadClock();
 
 typedef struct {
     u8 a;
@@ -13,7 +13,7 @@ typedef struct {
 u64 func_0022E7B0(void) {
     S7B0 s;
 
-    func_001C7E30(&s);
+    shCdReadClock(&s);
     if (s.a != 0) {
         return 0;
     }

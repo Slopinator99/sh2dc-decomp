@@ -1,8 +1,8 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_1B5D30();
+s32 EvSubItemGetAndAnim();
 
 void func_01F25810(void) {
-    func_1B5D30(V2001(0xC, 0xA), 3);
+    EvSubItemGetAndAnim(V2001(0xC, 0xA), 3);
 }

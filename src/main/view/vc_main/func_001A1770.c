@@ -14,20 +14,20 @@ static inline f32 g3(register f32 x, register f32 c) { register f32 m = 0.0f; as
 static inline f32 g4(register f32 x, register f32 c) { register f32 m = 0.0f; register f32 r; asm { abs.s r, x
  sub.s r, r, c
  max.s m, m, r } return m; }
-s32 func_001F0F30(void); f32 func_001751B0(f32); f32 func_001754F0(f32); f32 func_00175440(f32);
-void func_001A1770(f32 *ip, Vw *w) {
+s32 ScreenEffectFadeCheck(void); f32 shAngleRegulate(f32); f32 shCosF(f32); f32 shSinF(f32);
+void vcMakeIdealCamPosForThroughDoorCam(f32 *ip, Vw *w) {
     Dr *d; f32 fw; f32 rt;
     d = &w->d;
     if (w->d.x0 == 0) return;
-    if (w->xC != 0 || (d->x4 == 0.0f && func_001F0F30() == 0)) { fw = -300.0f; rt = 0.0f; } else {
+    if (w->xC != 0 || (d->x4 == 0.0f && ScreenEffectFadeCheck() == 0)) { fw = -300.0f; rt = 0.0f; } else {
         f32 cut; f32 base; f32 mf; f32 mr; f32 ab;
         cut = 0.7853982f; base = 375.0f; mf = 475.0f; mr = 425.0f;
-        ab = g1(fab(func_001751B0(w->x1DC - d->x8)), cut);
+        ab = g1(fab(shAngleRegulate(w->x1DC - d->x8)), cut);
         ab = 3.1415927f * ab / (3.1415927f - cut);
-        fw = base + -mf * func_001754F0(ab);
-        rt = -mr * func_00175440(w->x1DC - d->x8);
+        fw = base + -mf * shCosF(ab);
+        rt = -mr * shSinF(w->x1DC - d->x8);
     }
-    ip[0] = d->x10 + fw * func_00175440(d->x8) + rt * func_001754F0(d->x8);
-    ip[2] = d->x18 + fw * func_001754F0(d->x8) + rt * -func_00175440(d->x8);
+    ip[0] = d->x10 + fw * shSinF(d->x8) + rt * shCosF(d->x8);
+    ip[2] = d->x18 + fw * shCosF(d->x8) + rt * -shSinF(d->x8);
     ip[1] = d->x14;
 }

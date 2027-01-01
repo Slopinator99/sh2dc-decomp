@@ -42,30 +42,30 @@ struct sh2gfw_VU_PARMS
 	Q_WORDDATA GifTag_unmskZ;
 	Q_WORDDATA unmskZ;
 };
-void func_0017A370();
-void func_0017A3A0();
-void func_0017A420();
-void func_0017A470();
-void func_00184DA0();
-void func_00186990();
-Q_WORDDATA* func_00186FB0();
-int func_00188FD0();
-int func_0018EF10();
+void sh2gfw_setEND_chain();
+void kari_sh2gfw_VUMICRO_registchain();
+void sh2gfw_VUMATIRICES_registchain();
+void sh2gfw_VUGSREGS_registchain();
+void sh2gfw_clear_TexMAN_TransParm();
+void sh2gfw_init_Trans();
+Q_WORDDATA* sh2gfw_Get_BLOCKmainPack();
+int sh2gfw_viewclip_block();
+int d1cSend();
 extern char D_00E824C0[];
 extern char D_00E56400[];
 
-void func_001A7650(void) {
+void kari_setdmatag_and_draw(void) {
     Q_WORDDATA *pack __attribute__((aligned(16)));
     Q_WORDDATA *top;
 
-    pack = func_00186FB0();
+    pack = sh2gfw_Get_BLOCKmainPack();
     top = pack;
-    func_0017A3A0(&pack);
-    func_0017A420(D_00E824C0, &pack, 0);
-    func_0017A470(D_00E824C0, &pack);
-    func_0017A370(&pack);
-    func_0018EF10(top);
-    func_00184DA0(D_00E56400);
-    func_00186990(D_00E56400);
-    func_00188FD0(&pack);
+    kari_sh2gfw_VUMICRO_registchain(&pack);
+    sh2gfw_VUMATIRICES_registchain(D_00E824C0, &pack, 0);
+    sh2gfw_VUGSREGS_registchain(D_00E824C0, &pack);
+    sh2gfw_setEND_chain(&pack);
+    d1cSend(top);
+    sh2gfw_clear_TexMAN_TransParm(D_00E56400);
+    sh2gfw_init_Trans(D_00E56400);
+    sh2gfw_viewclip_block(&pack);
 }

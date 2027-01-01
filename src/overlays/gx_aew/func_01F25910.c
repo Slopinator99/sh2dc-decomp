@@ -4,9 +4,9 @@
 
 #define NULL ((void *)0)
 
-SubCharacter *func_1D1790(void);
-s32 func_1B8E60(s32, f32, f32);
-void func_1D16A0();
+SubCharacter *shCharacter_Manage_GetCharacterList(void);
+s32 RoomName(s32, f32, f32);
+void shCharacter_Manage_Delete();
 extern s32 D_1137BB0[];
 
 void func_01F25910(void) {
@@ -14,11 +14,11 @@ void func_01F25910(void) {
     s32 i;
 
     *(volatile u32 *)0x011377B8 |= 0x10;
-    for (p = func_1D1790(); p != NULL; p = p->next) {
-        if ((p->kind >> 8) == 2 && func_1B8E60(0, p->pos.x, p->pos.z) == 0x15 && p->battle.hp <= 0.0f) {
+    for (p = shCharacter_Manage_GetCharacterList(); p != NULL; p = p->next) {
+        if ((p->kind >> 8) == 2 && RoomName(0, p->pos.x, p->pos.z) == 0x15 && p->battle.hp <= 0.0f) {
             i = p->id;
             D_1137BB0[i >> 5] |= 1 << (i & 0x1F);
-            func_1D16A0(p, 0, 0);
+            shCharacter_Manage_Delete(p, 0, 0);
         }
     }
 }

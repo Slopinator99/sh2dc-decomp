@@ -5,14 +5,14 @@
 #if defined(VERSION_2001) && defined(VERSION_PAL)
 #define EU_TEST
 #else
-#define EU_TEST if (func_001DAA30(1) == 0)
+#define EU_TEST if (dbFlag(1) == 0)
 #endif
 
 typedef struct 
 {
   s8 b[256];
 } B;
-extern s32 D_0058B4F8;
+extern s32 execEnv_cdvd_media_type;
 extern s32 D_0058B4E8;
 extern s32 D_0058B520;
 extern s32 D_0058B500;
@@ -29,37 +29,37 @@ extern u8 D_01178640[];
 extern B D_00366580;
 s32 func_002A8F10(void);
 void func_002A8EB0(s32, s32);
-void func_00191390(void);
-void func_001C8B20(void);
-void func_001C8AE0(void);
-void func_001C7540(s32, s32);
+void utilExclInit(void);
+void shSyncVEndInit(void);
+void shSyncVStartInit(void);
+void shCdInitR(s32, s32);
 void func_001CA020(s32);
-void func_001C7660(void);
-void func_001C7080(void *);
+void shSifInit(void);
+void shIopReplaceMod(void *);
 void func_001EA380(void);
-void func_001C6AA0(s32, void *, s32, void *, s32);
-void func_00208720(s32, void *, s32, void *, s32);
-void func_001C6BE0(void);
-s32 func_001C6C70(void *);
-void func_001CA0D0(s32);
-s32 func_001DAA30(s32);
-void func_001C6D70(s32);
-void func_001C6DB0(s32);
-void func_001C6E10(s32);
-void func_001C88F0(s32);
-void func_001C6B10(s32, s32);
-void func_001C6830(void *, void *);
-void func_001C7F80();
-void func_001C8280(s32);
+void fsInit(s32, void *, s32, void *, s32);
+void lisInit(s32, void *, s32, void *, s32);
+void fcSifInit(void);
+s32 fcIopLoadMod(void *);
+void iop_mem_check_break(s32);
+s32 dbFlag(s32);
+void fcHdInit(s32);
+void fcDiskSelect(s32);
+void fcExecDevSelect(s32);
+void fcSetParamForSystemCnf(s32);
+void fsSync(s32, s32);
+void shPathMakeIop(void *, void *);
+void shCdSearchFile();
+void shCdSync(s32);
 void func_001987E0(s32, s32, void *);
-void func_001C76D0(void);
+void shSdSifInit(void);
 void func_002912E0(void *, s32, s32, s32, s32);
-void func_001C6C20(s32, void *, s32);
-void func_001C6EA0(s32);
+void fcCdInitW(s32, void *, s32);
+void fcCdCheckDisk(s32);
 s32 func_001C9F20(void);
-void func_001C8D40(void *, s32, s32, s32, s32);
-void func_001EAF80(void *, s32, s32, s32, s32);
-s32 func_001CA160(void)
+void ThreadVbeStart(void *, s32, s32, s32, s32);
+void ThreadVbsStart(void *, s32, s32, s32, s32);
+s32 init_sh2_filesys(void)
 {
   s32 fid;
   s32 mmode;
@@ -68,56 +68,56 @@ s32 func_001CA160(void)
   void *path;
   s32 fp[12];
   func_002A8EB0(func_002A8F10(), 0x20);
-  func_00191390();
-  func_001C8B20();
-  func_001C8AE0();
+  utilExclInit();
+  shSyncVEndInit();
+  shSyncVStartInit();
   mmode = 2;
-  if (D_0058B4F8)
+  if (execEnv_cdvd_media_type)
     mmode = 1;
-  func_001C7540(0, mmode);
+  shCdInitR(0, mmode);
   func_001CA020(mmode);
   if (D_0058B4E8 == 0)
   {
-    func_001C7660();
-    func_001C7080("iop/modules/ioprp" V2001("242", "") ".img");
+    shSifInit();
+    shIopReplaceMod("iop/modules/ioprp" V2001("242", "") ".img");
     D_0058B4E8 = 1;
-    func_001C7540(0, mmode);
+    shCdInitR(0, mmode);
   }
   func_001EA380();
-  func_001C6AA0(0x1C, D_0117D640, 0x2000, D_0116F640, 0x2000);
-  func_00208720(0x1E, D_01179640, 0x2000, D_0116EE40, 0x800);
-  func_001C6BE0();
-  func_001C6C70("iop/modules/sio2man.irx");
-  func_001C6C70("iop/modules/padman.irx");
-  func_001C6C70("iop/modules/mcman.irx");
-  fid = func_001C6C70("iop/modules/mcserv.irx");
-  func_001CA0D0(fid);
+  fsInit(0x1C, D_0117D640, 0x2000, D_0116F640, 0x2000);
+  lisInit(0x1E, D_01179640, 0x2000, D_0116EE40, 0x800);
+  fcSifInit();
+  fcIopLoadMod("iop/modules/sio2man.irx");
+  fcIopLoadMod("iop/modules/padman.irx");
+  fcIopLoadMod("iop/modules/mcman.irx");
+  fid = fcIopLoadMod("iop/modules/mcserv.irx");
+  iop_mem_check_break(fid);
   EU_TEST
   {
-    func_001C6C70("iop/modules/libsd.irx");
-    func_001C6C70("iop/modules/sdrdrv.irx");
+    fcIopLoadMod("iop/modules/libsd.irx");
+    fcIopLoadMod("iop/modules/sdrdrv.irx");
   }
   EU_TEST
   {
-    func_001C6C70((D_0058B520) ? ("iop/sound/sd_hd.irx") : ("iop/sound/sd_cd.irx"));
+    fcIopLoadMod((D_0058B520) ? ("iop/sound/sd_hd.irx") : ("iop/sound/sd_cd.irx"));
   }
   EU_TEST
   {
-    func_001C6C70("iop/sound/sdstr.irx");
-    func_001C6C70((D_0058B520) ? ("iop/sound/soundhd.irx") : ("iop/sound/soundcd.irx"));
+    fcIopLoadMod("iop/sound/sdstr.irx");
+    fcIopLoadMod((D_0058B520) ? ("iop/sound/soundhd.irx") : ("iop/sound/soundcd.irx"));
   }
-  func_001C6D70(1);
-  func_001C6DB0(D_0058B500 & 3);
-  func_001C6E10(D_0058B508 & 3);
-  func_001C88F0(D_0058B510);
-  func_001C6B10(0, -1);
-  if (func_001DAA30(1) == 0)
+  fcHdInit(1);
+  fcDiskSelect(D_0058B500 & 3);
+  fcExecDevSelect(D_0058B508 & 3);
+  fcSetParamForSystemCnf(D_0058B510);
+  fsSync(0, -1);
+  if (dbFlag(1) == 0)
   {
     buf = D_00366580;
-    func_001C6830(&buf, "iop/sound/sound.dat");
+    shPathMakeIop(&buf, "iop/sound/sound.dat");
     if (D_0058B520 == 0)
     {
-      func_001C7F80(fp, &buf);
+      shCdSearchFile(fp, &buf);
       sect = fp[0];
       path = 0;
     }
@@ -126,16 +126,16 @@ s32 func_001CA160(void)
       sect = 0;
       path = &buf;
     }
-    func_001C8280(0);
+    shCdSync(0);
     func_001987E0(sect, mmode, path);
-    func_001C76D0();
-    func_001C8280(0);
+    shSdSifInit();
+    shCdSync(0);
     func_002912E0(D_01173640, 0x1000, 0xA, 0, -1);
   }
-  func_001C6C20(8, D_0117B640, 0x2000);
-  func_001C6EA0(1);
+  fcCdInitW(8, D_0117B640, 0x2000);
+  fcCdCheckDisk(1);
   fid = func_001C9F20();
-  func_001C8D40(D_01176640, 0x2000, 4, 0, -1);
-  func_001EAF80(D_01178640, 0x1000, 2, 0, -1);
+  ThreadVbeStart(D_01176640, 0x2000, 4, 0, -1);
+  ThreadVbsStart(D_01178640, 0x1000, 2, 0, -1);
   return fid;
 }

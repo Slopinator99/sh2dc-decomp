@@ -1,7 +1,7 @@
 /* enCheckFloor (src/Enemy/en_common.c, beta debug symbols, align) */
 #include "types.h"
 
-void func_0013BA60(s8 *, s32, f32 *, f32 *);
+void clCheckHitEyesOnlyFloor(s8 *, s32, f32 *, f32 *);
 extern s8 D_0058B2F0[];
 
 s32 enCheckFloor(register f32 *pos) {
@@ -25,7 +25,7 @@ s32 enCheckFloor(register f32 *pos) {
     }
     a[1] -= 100.0f;
     b[1] += 100.0f;
-    func_0013BA60(w, 0, pa, pb);
+    clCheckHitEyesOnlyFloor(w, 0, pa, pb);
     if (*(s32 *)w == 0) {
         return 0;
     }

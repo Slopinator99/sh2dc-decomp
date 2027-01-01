@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern SubCharacter *D_003FF780; extern u8 D_003FF7FA, D_003FF7FB, D_003FF7FC; extern f32 D_0120E358; extern s32 D_003FF808, D_003FF80C; extern void (*D_003A6830[])(f32 *);
-s32 func_001EA680(f64, f64); void func_001075C0(void *, s32);
+s32 _dpfgt(f64, f64); void player_flg_on(void *, s32);
 static inline f32 distxz(register f32 *a, register f32 *b) {
     register f32 d;
     asm {
@@ -23,7 +23,7 @@ static inline f32 distxz(register f32 *a, register f32 *b) {
     }
     return d;
 }
-f32 func_00279840(f32 *t) {
+f32 PlayerEventMove(f32 *t) {
     void (*f)(f32 *);
     D_003FF7FC = 1;
     D_0120E358 = distxz(t, (f32 *)(ShVec4 *)&D_003FF780->pos);
@@ -33,7 +33,7 @@ f32 func_00279840(f32 *t) {
                 D_003FF7FB = D_003FF7FA;
                 D_003FF7FA = 2;
             }
-        } else if (func_001EA680(D_0120E358, 87.49999850988388)) {
+        } else if (_dpfgt(D_0120E358, 87.49999850988388)) {
             if (D_003FF7FA != 1) {
                 D_003FF7FB = D_003FF7FA;
                 D_003FF7FA = 1;
@@ -44,8 +44,8 @@ f32 func_00279840(f32 *t) {
         }
     }
     if (D_003FF7FB != D_003FF7FA) {
-        func_001075C0(&D_003FF808, 0x40);
-        func_001075C0(&D_003FF80C, 0x40);
+        player_flg_on(&D_003FF808, 0x40);
+        player_flg_on(&D_003FF80C, 0x40);
         D_003FF7FB = D_003FF7FA;
     }
     f = D_003A6830[D_003FF7FA];

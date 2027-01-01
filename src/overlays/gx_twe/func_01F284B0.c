@@ -9,9 +9,9 @@ extern s32 D_01F2C650;
 extern s32 D_01F2C660;
 extern s32 D_01F2C670;
 extern s32 D_01F2C680;
-void func_19CED0(s32);
-void func_1A4BE0(f32, s32 *, s32, s32 *, s32, s32);
-void func_1A5020(s32, s32, s32, s32, s32, s32, s32, s32);
+void vcReturnPreAutoCamWork(s32);
+void vcSetEventCamParamRefView(f32, s32 *, s32, s32 *, s32, s32);
+void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_01F284B0(void) {
     f32 *p;
@@ -19,7 +19,7 @@ void func_01F284B0(void) {
 
     if (!((D_11377CC >> 27) & 1)) {
         if (D_01F2C848 != 0) {
-            func_19CED0(1);
+            vcReturnPreAutoCamWork(1);
         }
         D_01F2C848 = 0;
         return;
@@ -34,16 +34,16 @@ void func_01F284B0(void) {
         r = 3500.0f;
         r = r * r;
         if (!(dx + dz <= r) || !(z < -22340.0f) || z <= -26500.0f) {
-            func_19CED0(1);
+            vcReturnPreAutoCamWork(1);
             D_01F2C848 = 0;
         }
     }
     p = (f32 *)D_3FF780;
     x = p[8];
     if (x < -6500.0f && !(x <= -8000.0f) && (z = p[10]) < -23975.0f && !(z <= -25327.0f)) {
-        func_1A4BE0(0.0f, &D_01F2C650, 0, &D_01F2C660, 0, 1);
+        vcSetEventCamParamRefView(0.0f, &D_01F2C650, 0, &D_01F2C660, 0, 1);
         D_10F6C10 = 653.0f;
-        func_1A5020(0, 0, 0, 0, 0, 0, 0, 0);
+        vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
         D_01F2C848 = 1;
         return;
     }
@@ -56,9 +56,9 @@ void func_01F284B0(void) {
     r = 3500.0f;
     r = r * r;
     if (dx + dz <= r && z < -22340.0f && !(z <= -26500.0f)) {
-        func_1A4BE0(0.0f, &D_01F2C670, 0, &D_01F2C680, 0, 1);
+        vcSetEventCamParamRefView(0.0f, &D_01F2C670, 0, &D_01F2C680, 0, 1);
         D_10F6C10 = 448.0f;
-        func_1A5020(0, 0, 0, 0, 0, 0, 0, 0);
+        vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
         D_01F2C848 = 1;
     }
 }

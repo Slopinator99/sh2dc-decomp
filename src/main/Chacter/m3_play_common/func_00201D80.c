@@ -3,8 +3,8 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-f32 func_00175220(f32, f32); f32 func_001751B0(f32); f32 func_00206960(void);
-void func_00201D80(SubCharacter *p, SubCharacter *t) {
+f32 shAtan2(f32, f32); f32 shAngleRegulate(f32); f32 shGetDT(void);
+void PlayerCheckAimingToEnemy(SubCharacter *p, SubCharacter *t) {
     f32 mov;
     f32 to;
     f32 d;
@@ -12,9 +12,9 @@ void func_00201D80(SubCharacter *p, SubCharacter *t) {
     if (t == 0) {
         return;
     }
-    to = func_00175220(t->pos.z - p->pos.z, t->pos.x - p->pos.x);
-    d = func_001751B0(p->rot.y - to);
-    mov = d / (3.1415927f - 0.05) * (15.0f * func_00206960());
+    to = shAtan2(t->pos.z - p->pos.z, t->pos.x - p->pos.x);
+    d = shAngleRegulate(p->rot.y - to);
+    mov = d / (3.1415927f - 0.05) * (15.0f * shGetDT());
     if (d >= 0.0f) {
         if (d - mov <= 0.0f) {
             p->rot.y = to;
@@ -28,5 +28,5 @@ void func_00201D80(SubCharacter *p, SubCharacter *t) {
             p->rot.y -= mov;
         }
     }
-    p->rot.y = func_001751B0(p->rot.y);
+    p->rot.y = shAngleRegulate(p->rot.y);
 }

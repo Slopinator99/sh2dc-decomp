@@ -56,7 +56,7 @@ extern s8 D_011369D0[];
 extern s8 D_01136BF0[];
 extern s8 D_01136E10[];
 extern s8 D_01137030[];
-extern s8 D_01137250[];
+extern s8 shadow_micro_frame_point[];
 extern s8 D_01137470[];
 s32 DramaDemoNumber(void);
 s32 check_self_para(u16);
@@ -126,7 +126,7 @@ void func_001AA600(void *view, s32 stage, s32 area) {
     demo = DramaDemoNumber();
     vwGetViewPosition(eye);
     if (D_011367E4 > 0) {
-        shadow_set_micro_params(D_01137250, view, mtx, 0);
+        shadow_set_micro_params(shadow_micro_frame_point, view, mtx, 0);
         if (D_011367F0 > 0) {
             for (i = 0; i < 16; i++) {
                 if (D_011367FC[i] != 0 && (D_011367FC[i]->kind == 0 || D_011367FC[i]->kind == 6 || D_011367FC[i]->kind == 7 || D_011367FC[i]->kind == 8)) {

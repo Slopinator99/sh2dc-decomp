@@ -17,7 +17,7 @@ typedef struct
 extern Bm D_00E82D80[5];
 void func_002BDDA8(f32 *, void *, f32 *);
 void func_002BDCD0(f32 *, f32 *);
-s32 func_0017C200(s32 mapidno, f32 *jv)
+s32 sh2gfw_Jump_BlockPos(s32 mapidno, f32 *jv)
 {
   Bm *pB;
   s32 slot;

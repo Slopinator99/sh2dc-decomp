@@ -7,7 +7,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 name, n; s16 x4, x6, x8; s8 xA, xB; } Ai;
 typedef struct { s8 p0[0x20]; f32 pos[4]; s8 p30[0x78]; f32 xA8; s8 pAC[0x170]; u16 x21C; s8 p21E[0x22]; f32 x240; } Sc;
 extern u8 D_003FF7F0, D_003FFCAC, D_003FFC55; extern Sc *D_003FFC64; extern f32 D_003FFC40;
-Ai *func_00120DE0(Sc *, s32); s32 func_00120B10(Sc *, s32); f32 func_00175220(f32, f32); void func_00113C10(f32 *, f32, f32, f32, f32);
+Ai *shCharacterAnimeGetInfo_(Sc *, s32); s32 shCharacterAnimeFrameGet_(Sc *, s32); f32 shAtan2(f32, f32); void close_to_angle_target(f32 *, f32, f32, f32, f32);
 #define PI 3.1415927f
 #define WRAP(a) ((a) > PI ? (a) - 2.0f * PI : (a) < -PI ? 2.0f * PI + (a) : (a))
 static inline f32 lenxz(register f32 *a) {
@@ -25,8 +25,8 @@ static inline f32 lenxz(register f32 *a) {
     return r;
 }
 static inline s32 arm(Sc *p, s32 k) {
-    Ai *a = func_00120DE0(p, k);
-    s16 f = func_00120B10(p, k);
+    Ai *a = shCharacterAnimeGetInfo_(p, k);
+    s16 f = shCharacterAnimeFrameGet_(p, k);
 
     switch (a->name) {
     case 0xCB: V2001(case 0x526F:, )
@@ -41,7 +41,7 @@ static inline s32 arm(Sc *p, s32 k) {
 }
 /* the last double user before this function in the original file; dropped after compiling (mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-void func_0010AB10(Sc *p) {
+void PlayerCheckBothArmsAngle(Sc *p) {
     Ai *a_info;
     s16 frame;
     f32 pos[4];
@@ -62,7 +62,7 @@ void func_0010AB10(Sc *p) {
                 tmp[0] = pos[0] - p->pos[0];
                 tmp[1] = pos[1] - (-800.0 + p->pos[1]);
                 tmp[2] = pos[2] - p->pos[2];
-                D_003FFC40 = -func_00175220(lenxz(tmp), tmp[1]);
+                D_003FFC40 = -shAtan2(lenxz(tmp), tmp[1]);
                 D_003FFC40 = WRAP(D_003FFC40);
             }
 #ifndef VERSION_2001
@@ -85,10 +85,10 @@ void func_0010AB10(Sc *p) {
                 f32 a = -0.8f;
                 f32 b = 0.8f;
 #endif
-                func_00113C10(&p->x240, D_003FFC40, a, b, c);
+                close_to_angle_target(&p->x240, D_003FFC40, a, b, c);
             }
 #else
-            func_00113C10(&p->x240, D_003FFC40, -0.8f, 0.8f, 30.0f);
+            close_to_angle_target(&p->x240, D_003FFC40, -0.8f, 0.8f, 30.0f);
 #endif
         }
     } else {
@@ -97,10 +97,10 @@ void func_0010AB10(Sc *p) {
                 f32 a = -1.0f;
                 f32 b = 1.0f;
                 f32 c = 30.0f;
-                func_00113C10(&p->x240, D_003FFC40, a, b, c);
+                close_to_angle_target(&p->x240, D_003FFC40, a, b, c);
             }
 #else
-        func_00113C10(&p->x240, D_003FFC40, -1.0f, 1.0f, 30.0f);
+        close_to_angle_target(&p->x240, D_003FFC40, -1.0f, 1.0f, 30.0f);
 #endif
     }
     if (D_003FFCAC == 2) {

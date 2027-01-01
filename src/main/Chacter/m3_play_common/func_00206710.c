@@ -30,9 +30,9 @@ extern struct
 } D_003FFC1C;
 extern V D_00374010;
 extern s8 D_01236268;
-f32 func_00175220(f32, f32);
-void func_00113C10(f32 *, f32, f32, f32, f32);
-void func_00206710(Sc *p)
+f32 shAtan2(f32, f32);
+void close_to_angle_target(f32 *, f32, f32, f32, f32);
+void lower_event(Sc *p)
 {
   f32 target;
   V tgt_pos;
@@ -49,8 +49,8 @@ void func_00206710(Sc *p)
       p->xB0 = 0;
       if (((u8) D_01236268) == 1)
       p->xB8 = p->ang;
-      target = func_00175220(tgt_pos.z - p->z, tgt_pos.x - p->x);
-      func_00113C10(&p->ang, target, -3.1415927f, 3.1415927f, 8.0f);
+      target = shAtan2(tgt_pos.z - p->z, tgt_pos.x - p->x);
+      close_to_angle_target(&p->ang, target, -3.1415927f, 3.1415927f, 8.0f);
       break;
 
     default:

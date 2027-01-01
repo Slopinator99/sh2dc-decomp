@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x1A0]; f32 cx, cy, cz; s8 p1AC[0xAB80 - 0x1AC]; SubCharacter *sc; f32 dist; s32 p88; s32 a; f32 b; } W;
-extern SubCharacter *D_003FF780; SubCharacter *func_00126960(s32, s32);
+extern SubCharacter *D_003FF780; SubCharacter *shCameraGetNearTarget(s32, s32);
 static inline f32 fabs1(register f32 x) { asm { abs.s x, x } return x; }
 static inline f32 len2(register f32 *a) {
     register f32 r;
@@ -20,7 +20,7 @@ static inline f32 len2(register f32 *a) {
     }
     return r;
 }
-void func_0019E210(W *w) {
+void vcSetNearestItemDataInVC_WORK(W *w) {
     f32 d;
     f32 ofs[4];
     s32 i;
@@ -35,7 +35,7 @@ void func_0019E210(W *w) {
         return;
     }
     for (i = 0; i < 20; i++) {
-        sc = func_00126960(i, 1);
+        sc = shCameraGetNearTarget(i, 1);
         if (sc == 0) {
             break;
         }

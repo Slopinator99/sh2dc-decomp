@@ -24,16 +24,16 @@ typedef struct {
     short h42;        /* 0x42 */
 } Sprite;
 extern int D_011444C0;
-void func_001B8BE0(int tex, int a, int b, int c);
-void func_00175B70(void *p, int n);
-void func_001B8070(Sprite *s);
+void PictureLoadImage(int tex, int a, int b, int c);
+void shQzero(void *p, int n);
+void PictureDraw(Sprite *s);
 extern unsigned int D_011377D4;
 
 void MemoPictureLayerDrawTablet(void) {
     Sprite s;
 
-    func_001B8BE0(D_011444C0, 2, -1, -1);
-    func_00175B70(&s, sizeof(s));
+    PictureLoadImage(D_011444C0, 2, -1, -1);
+    shQzero(&s, sizeof(s));
     s.tex = D_011444C0;
     s.b = -1;
     s.c = -1;
@@ -57,7 +57,7 @@ void MemoPictureLayerDrawTablet(void) {
         s.u1 = 0x640;
         s.v1 = 0x640;
         s.h42 |= 4;
-        func_001B8070(&s);
+        PictureDraw(&s);
     }
     if ((D_011377D4 >> 14) & 1) {
         s.x = -0x2C5;
@@ -70,7 +70,7 @@ void MemoPictureLayerDrawTablet(void) {
         s.u1 = 0xC80;
         s.v1 = 0x640;
         s.h42 |= 4;
-        func_001B8070(&s);
+        PictureDraw(&s);
     }
     if ((D_011377D4 >> 15) & 1) {
         s.x = 0x4EE;
@@ -83,6 +83,6 @@ void MemoPictureLayerDrawTablet(void) {
         s.u1 = 0x640;
         s.v1 = 0xC80;
         s.h42 |= 4;
-        func_001B8070(&s);
+        PictureDraw(&s);
     }
 }

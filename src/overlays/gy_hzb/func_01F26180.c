@@ -32,21 +32,21 @@ typedef struct {
 typedef struct { s32 u, v, x, y; } E;
 typedef struct { E e[9]; } __attribute__((aligned(16))) Tab;
 extern volatile s32 D_11444C0;
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern u32 D_11377CC;
 extern u8 D_01F27C20;
 extern Tab D_01F27B20;
 extern f32 D_11376F0;
 extern f32 D_11376E8;
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
-void func_198A60(s32, f32, s32);
-void func_1F0D00(s32, f32);
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
+void SeCall(s32, f32, s32);
+void ScreenEffectFadeStart(s32, f32);
 s32 func_1D1100(s32, u64);
 s32 func_2C1C60(f32);
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 #define B(n) ((D_11377CC >> (n)) & 1)
 #define IN(lo, hi, v) ((v) >= (lo) && (v) < (hi))
 #define SPOT(x0, x1, z0, z1, cond, set)                                                                \
@@ -56,7 +56,7 @@ s32 func_2C1C60(f32);
             v = func_2C1C60(D_11376E8);                                                                \
             if (IN(z0, z1, v)) {                                                                       \
                 if (cond) {                                                                            \
-                    func_198A60(0x426F, 1.0f, 0);                                                      \
+                    SeCall(0x426F, 1.0f, 0);                                                      \
                 }                                                                                      \
                 set;                                                                                   \
             }                                                                                          \
@@ -69,8 +69,8 @@ void func_01F26180(void) {
     s32 i;
 
     t = D_01F27B20;
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70(&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero(&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -87,16 +87,16 @@ void func_01F26180(void) {
         D_01F27C20 = 1;
         D_11377CC |= 0x200;
         D_11377CC |= 0x10000;
-        func_198A60(0x4DB6, 1.0f, 0);
+        SeCall(0x4DB6, 1.0f, 0);
         ST(4);
-        func_1F0D00(1, 0.0f);
+        ScreenEffectFadeStart(1, 0.0f);
     } else if ((B(10) || B(11)) && (B(12) || B(13)) && (B(14) || B(15))) {
         D_01F27C20 = 2;
         D_11377CC |= 0x200;
         D_11377CC |= 0x20000;
-        func_198A60(0x4DB7, 1.0f, 0);
+        SeCall(0x4DB7, 1.0f, 0);
         ST(4);
-        func_1F0D00(1, 0.0f);
+        ScreenEffectFadeStart(1, 0.0f);
     }
     if (func_1D1100(0, 0x10000000000000ULL) != 0 && D_1137720 == 8) {
         SPOT(-5, 0xF, -0x76, -0x62, !B(10) || B(11), (D_11377CC |= 0x400, D_11377CC &= ~0x800))
@@ -110,8 +110,8 @@ void func_01F26180(void) {
         SPOT(0xF, 0x23, -0x42, -0x2E, !B(14) || !B(15), (D_11377CC |= 0x4000, D_11377CC |= 0x8000))
     }
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70(&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero(&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -138,7 +138,7 @@ void func_01F26180(void) {
             m.w24 = t.e[i].u + 0x1E0;
             m.w28 = t.e[i].v + 0x1E0;
             m.s42 |= 4;
-            func_1B8070(&m);
+            PictureDraw(&m);
         }
     }
 }

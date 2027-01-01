@@ -7,10 +7,10 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 name, n; s16 x4, x6, x8; s8 xA, xB; } Ai;
 extern u8 D_003FFCAC, D_003FFCB2, D_003FFCB3, D_003FFCB4, D_003FFCB5, D_003FFCB7, D_003FFCB8, D_003FFCBA, D_003FF7E5, D_003FF7F0, D_003FF7F1, D_003FF7F9, D_003FFAB2, D_003FFC19, D_003FFC1B, D_003FFC54, D_01236254, D_01236268; extern s8 D_003FFCB6; extern u16 D_003FFCC0;
-extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, D_003FF810, D_003FFC94, D_003FFC98; extern f32 D_011C18B0, D_003FFC14, D_003FFC74, D_003FFC80, D_003FFC84; extern SubCharacter *D_003FF780;
-void func_001075C0(s32 *, s32); void func_001075E0(s32 *, s32); Ai *func_00120DE0(SubCharacter *, s32); s32 func_00120B10(SubCharacter *, s32); f32 func_001751B0(f32); f32 func_00175220(f32, f32);
+extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, dt, D_003FFC94, D_003FFC98; extern f32 D_011C18B0, D_003FFC14, D_003FFC74, D_003FFC80, D_003FFC84; extern SubCharacter *D_003FF780;
+void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); Ai *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
 extern f32 D_003FF7B0, D_003FF7B4, D_003FF7B8, D_003FF7C0, D_003FF7C4, D_003FF7C8;
-void func_00286680(SubCharacter *, u8); f32 func_00206970(void); void func_001250C0(SubCharacter *); f32 func_00125870(void); void func_00198B10(f32, s32, f32 *, s32); void func_002872C0(s32); s32 func_00112B20(void); void func_001B2760(void); void func_00286860(f32); u16 func_00293B40(SubCharacter *); u16 func_00108A80(SubCharacter *); void func_00112A00(void);
+void GameMoveDistanceCountUp(SubCharacter *, u8); f32 shGetFPS(void); void shBattleGetResult(SubCharacter *); f32 shBattleEventWallHitCheck(void); void SeCallPos(f32, s32, f32 *, s32); void shSdSeStop(s32); s32 PlayerChectGuardSuccess(void); void EventCancel(void); void GameJamesDamagedCountUp(f32); u16 func_00293B40(SubCharacter *); u16 PlayerDamageMotionNo(SubCharacter *); void PlayerCheckHuggingAttack(void);
 #ifdef VERSION_2001
 static inline void cpv(register SubCharacter *s, register SubCharacter *d) {
     asm {
@@ -47,7 +47,7 @@ static inline s32 nq(f32 x, f32 y) {
 static inline s32 eq(f32 x, f32 y) {
     return x == y;
 }
-void func_00109C70(SubCharacter *p) {
+void PlayerCheckDamage(SubCharacter *p) {
     Ai *a_info;
     s32 se;
     s32 hanekaeri;
@@ -58,13 +58,13 @@ void func_00109C70(SubCharacter *p) {
     D_003FF7C0 = 0.0f;
     D_003FF7C4 = 0.0f;
     D_003FF7C8 = 0.0f;
-    func_00286680(p, D_003FF7F1);
-    p->rot_spd.y = func_001751B0(p->rot.y - p->b_rot.y) * func_00206970();
+    GameMoveDistanceCountUp(p, D_003FF7F1);
+    p->rot_spd.y = shAngleRegulate(p->rot.y - p->b_rot.y) * shGetFPS();
     V2001(cpv((f32 *)((s32)p + 0x20), (f32 *)(ShVec4 *)&p->b_pos), cpv(p, p));
     V2001(cpv((f32 *)(ShVec4 *)&p->rot, (f32 *)(ShVec4 *)&p->b_rot), cpv2(p, p));
-    func_001250C0(p);
+    shBattleGetResult(p);
     if (p->battle.atk_result) {
-        a_info = func_00120DE0(p, 2);
+        a_info = shCharacterAnimeGetInfo_(p, 2);
         switch (D_003FFCAC) {
         case 5: case 6:
             hanekaeri = 0;
@@ -75,24 +75,24 @@ void func_00109C70(SubCharacter *p) {
                 }
                 break;
             default:
-                if ((D_01236254 > 2 || func_00125870()) && D_003FF7F1 == 0x1C && a_info->x4 > 0) {
+                if ((D_01236254 > 2 || shBattleEventWallHitCheck()) && D_003FF7F1 == 0x1C && a_info->x4 > 0) {
                     hanekaeri = 1;
                 }
                 break;
             }
             if (hanekaeri) {
-                func_001075C0(&D_003FF804, 0x10000000);
-                func_001075C0(&D_003FF80C, 0x40);
+                player_flg_on(&D_003FF804, 0x10000000);
+                player_flg_on(&D_003FF80C, 0x40);
             }
             break;
         case 7: case 8: V2001N(case 10:, )
-            if (p->battle.atk_result != 1 && (D_01236254 > 2 || func_00125870()) && D_003FF7F1 == 0x1C && a_info->x4 > 0) {
-                func_001075C0(&D_003FF804, 0x10000000);
-                func_001075C0(&D_003FF80C, 0x40);
+            if (p->battle.atk_result != 1 && (D_01236254 > 2 || shBattleEventWallHitCheck()) && D_003FF7F1 == 0x1C && a_info->x4 > 0) {
+                player_flg_on(&D_003FF804, 0x10000000);
+                player_flg_on(&D_003FF80C, 0x40);
             }
             break;
         }
-        a_info = func_00120DE0(p, 1);
+        a_info = shCharacterAnimeGetInfo_(p, 1);
         switch (D_003FFCAC) {
         case 5: case 6:
             hanekaeri = 0;
@@ -103,7 +103,7 @@ void func_00109C70(SubCharacter *p) {
                 }
                 break;
             default:
-                if ((D_01236254 > 2 || func_00125870()) && D_003FF7F0 == 0x1C && a_info->x4 > 0) {
+                if ((D_01236254 > 2 || shBattleEventWallHitCheck()) && D_003FF7F0 == 0x1C && a_info->x4 > 0) {
                     hanekaeri = 1;
                 }
                 if (hanekaeri == 0) {
@@ -122,10 +122,10 @@ void func_00109C70(SubCharacter *p) {
                         se = 0x2B20;
                         break;
                     }
-                    func_00198B10(0.8f, se, (f32 *)((s32)p + 0x20), 0);
+                    SeCallPos(0.8f, se, (f32 *)((s32)p + 0x20), 0);
                 }
-                func_001075C0(&D_003FF800, 0x10000000);
-                func_001075C0(&D_003FF808, 0x40);
+                player_flg_on(&D_003FF800, 0x10000000);
+                player_flg_on(&D_003FF808, 0x40);
             }
             break;
         case 7: case 8: V2001N(case 10:, )
@@ -146,22 +146,22 @@ void func_00109C70(SubCharacter *p) {
 #endif
                     }
                     V2001N(if (se), ) {
-                        func_00198B10(0.8f, se, (f32 *)((s32)p + 0x20), 0);
+                        SeCallPos(0.8f, se, (f32 *)((s32)p + 0x20), 0);
                     }
                 }
                 break;
             case 2: case 3:
-                if (D_003FF7F0 == 0x1C && a_info->x4 > 0 && (D_01236254 > 2 || func_00125870())) {
+                if (D_003FF7F0 == 0x1C && a_info->x4 > 0 && (D_01236254 > 2 || shBattleEventWallHitCheck())) {
                     D_003FFC1B = 1;
-                    func_001075C0(&D_003FF800, 0x10000000);
-                    func_001075C0(&D_003FF808, 0x40);
+                    player_flg_on(&D_003FF800, 0x10000000);
+                    player_flg_on(&D_003FF808, 0x40);
                     switch (D_003FFCAC) {
                     case 8:
                         se = 0x2B1D;
                         break;
                     case 7:
                         se = 0x2B30;
-                        func_002872C0(0x2B25);
+                        shSdSeStop(0x2B25);
                         break;
 #if (!defined(VERSION_2001)) || defined(VERSION_SAIGO)
                     case 10:
@@ -169,29 +169,29 @@ void func_00109C70(SubCharacter *p) {
                         break;
 #endif
                     }
-                    func_00198B10(0.8f, se, (f32 *)((s32)p + 0x20), 0);
+                    SeCallPos(0.8f, se, (f32 *)((s32)p + 0x20), 0);
                 }
                 break;
             }
             break;
         }
     }
-    if (func_00112B20() && p->battle.damage && D_003FFCB8 == 0) {
-        func_001B2760();
+    if (PlayerChectGuardSuccess() && p->battle.damage && D_003FFCB8 == 0) {
+        EventCancel();
         D_003FFCB8 = 1;
-        func_001075C0(&D_003FF804, 0x200000);
+        player_flg_on(&D_003FF804, 0x200000);
         p->battle.hp -= 0.1f * p->battle.damage;
-        func_00286860(0.1f * p->battle.damage);
+        GameJamesDamagedCountUp(0.1f * p->battle.damage);
         p->battle.damage = 0.0f;
         D_003FFCB6 = -1;
         D_003FFC14 = 0.0f;
     }
     if (p->battle.damage && D_003FFCB8 == 0 && D_003FFCB7 == 0) {
-        func_001B2760();
+        EventCancel();
         D_003FFCB8 = 1;
         D_003FFCB6 = -1;
         D_003FFC14 = 0.0f;
-        func_001075C0(&D_003FF804, 0x2000000);
+        player_flg_on(&D_003FF804, 0x2000000);
         V2001N(if (D_003FF7E5 == 0), ) {
             if (D_01236254 == 0) {
                 if (p->battle.hp < 0.0f) {
@@ -203,11 +203,11 @@ void func_00109C70(SubCharacter *p) {
                 }
             }
         }
-        D_003FFCC0 = V2001N(p->kind == 0x10E ? func_00293B40(p) :, ) func_00108A80(p);
+        D_003FFCC0 = V2001N(p->kind == 0x10E ? func_00293B40(p) :, ) PlayerDamageMotionNo(p);
         p->battle.hp -= p->battle.damage;
-        func_00286860(p->battle.damage);
+        GameJamesDamagedCountUp(p->battle.damage);
         if (D_003FFCB7 == 0) {
-            func_00112A00();
+            PlayerCheckHuggingAttack();
         }
         if (D_003FFCB7) {
             D_003FFC19 = 3;
@@ -218,7 +218,7 @@ void func_00109C70(SubCharacter *p) {
     }
     if (p->battle.damage) {
         p->battle.hp -= p->battle.damage;
-        func_00286860(p->battle.damage);
+        GameJamesDamagedCountUp(p->battle.damage);
     }
     p->battle.hp = p->battle.hp < 0.0f ? 0.0f : p->battle.hp > p->battle.hp_max ? p->battle.hp_max : p->battle.hp;
     p->battle.damage = 0.0f;

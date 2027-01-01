@@ -27,7 +27,7 @@ typedef struct {
     int x38;                /* 0x38 */
     int x3C;                /* 0x3C */
 } ImpactDesc;
-int func_00248B50(HH_Object_Blood_Stick_00 *pThis, StickElem *pE);  /* Object_Monitor */
+int Object_Monitor(HH_Object_Blood_Stick_00 *pThis, StickElem *pE);  /* Object_Monitor */
 void func_002BDDA8(Vec4 *d, Vec4 *a, Vec4 *b);      /* add */
 void func_002BE720(Vec4 *d, Vec4 *s, float k);      /* scale */
 void func_002BDDC0(Vec4 *d, Vec4 *a, Vec4 *b);      /* sub */
@@ -36,7 +36,7 @@ float func_002BDC20(Vec4 *a, Vec4 *b);              /* dot */
 float func_002A4580(float x);                       /* acosf */
 void func_002BDE38(Vec4 *d, Vec4 *s);               /* copy */
 float func_002A48A8(float a, float b);              /* fmodf */
-void func_0025BF20(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
+void HH_Effect_Object_Impact_Post(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
 extern Vec4 D_0039AA50;
 extern Vec4 D_0039AA40;
 
@@ -57,7 +57,7 @@ static inline float Wrap(float rad_omega) {
     return rad;
 }
 
-unsigned int func_00248C20(HH_Object_Blood_Stick_00 *pThis, StickElem *pE) {
+unsigned int Object_Manager(HH_Object_Blood_Stick_00 *pThis, StickElem *pE) {
     unsigned int r = 1;
     float ang;
     float side;
@@ -69,7 +69,7 @@ unsigned int func_00248C20(HH_Object_Blood_Stick_00 *pThis, StickElem *pE) {
 
     switch (pThis->Step) {
     case 0:
-        if (!func_00248B50(pThis, pE)) {
+        if (!Object_Monitor(pThis, pE)) {
             break;
         }
         pThis->Step = 1;
@@ -95,7 +95,7 @@ unsigned int func_00248C20(HH_Object_Blood_Stick_00 *pThis, StickElem *pE) {
         d.scale = 1.0f;
         d.x38 = pThis->x1B;
         d.x3C = pThis->x1A;
-        func_0025BF20(&d);
+        HH_Effect_Object_Impact_Post(&d);
         pThis->Step = 0;
         break;
     default:

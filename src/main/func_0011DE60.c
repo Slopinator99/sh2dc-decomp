@@ -6,41 +6,41 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x71]; u8 st; s8 p72[7]; u8 st2; s8 p7A[0xA]; s32 f84; s32 p88; s32 f8C; s8 p90[0x498]; s8 b528; } Pl; extern Pl D_003FF780; extern u8 D_003FF7F0;
-s32 func_00107620(s32); void func_001076A0(s32, Pl *); void func_001076E0(s32, Pl *); void func_001075C0(s32 *, s32); void func_001075E0(s32 *, s32);
+s32 lower_flg_on(s32); void lower_st_set(s32, Pl *); void lower_flg_set(s32, Pl *); void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32);
 void func_0011DE60(void) {
     Pl *p = &D_003FF780;
     switch (D_003FF7F0) {
     case 26:
-        if (func_00107620(0x4000000) && p->st != 26) {
-            func_001076A0(26, p);
-            func_001076E0(26, p);
+        if (lower_flg_on(0x4000000) && p->st != 26) {
+            lower_st_set(26, p);
+            lower_flg_set(26, p);
         }
         break;
     case 27:
-        if (func_00107620(0x8000000) && p->st != 27) {
-            func_001076A0(27, p);
-            func_001076E0(27, p);
-            func_001075C0(&p->f8C, 0x40);
+        if (lower_flg_on(0x8000000) && p->st != 27) {
+            lower_st_set(27, p);
+            lower_flg_set(27, p);
+            player_flg_on(&p->f8C, 0x40);
         }
         break;
     case 28:
-        if (func_00107620(0x10000000)) {
+        if (lower_flg_on(0x10000000)) {
             if (p->st != 28 || p->st2 == 28) {
-                func_001076A0(28, p);
-                func_001076E0(28, p);
+                lower_st_set(28, p);
+                lower_flg_set(28, p);
             }
-        } else if (func_00107620(0x4000000) && p->st != 26) {
-            func_001076A0(26, p);
-            func_001076E0(26, p);
-            func_001075E0(&p->f84, 0x1000);
-            func_001075E0(&p->f84, 0x2000);
-            func_001075E0(&p->f84, 0x4000);
-            func_001075E0(&p->f84, 0x10000);
-            func_001075E0(&p->f84, 0x8000);
-            func_001075E0(&p->f84, 0x100);
-            func_001075E0(&p->f84, 0x200);
-            func_001075E0(&p->f84, 0x800);
-            func_001075E0(&p->f84, 0x400);
+        } else if (lower_flg_on(0x4000000) && p->st != 26) {
+            lower_st_set(26, p);
+            lower_flg_set(26, p);
+            player_flg_off(&p->f84, 0x1000);
+            player_flg_off(&p->f84, 0x2000);
+            player_flg_off(&p->f84, 0x4000);
+            player_flg_off(&p->f84, 0x10000);
+            player_flg_off(&p->f84, 0x8000);
+            player_flg_off(&p->f84, 0x100);
+            player_flg_off(&p->f84, 0x200);
+            player_flg_off(&p->f84, 0x800);
+            player_flg_off(&p->f84, 0x400);
         }
         break;
     case 29:

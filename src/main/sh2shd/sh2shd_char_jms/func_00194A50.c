@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_00194A50(s32 n) {
+s32 sh2shd_get_shape_no_mar(s32 n) {
     switch (n) {
     case 30: return 0;
     case 27: return 1;

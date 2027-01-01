@@ -11,11 +11,11 @@ extern u64 *D_0064D80C;
 extern u64 *D_0064D810;
 extern u64 *D_0064D820;
 extern u64 D_0064D828;
-void func_00176920(void);
+void spkSetOT(void);
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void func_001761E0(u64 a, u64 b) {
+void spkCloseOpenDGiftag(u64 a, u64 b) {
     u64 *t;
     u32 n;
     u64 tag;

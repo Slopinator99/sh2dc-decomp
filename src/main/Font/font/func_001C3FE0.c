@@ -2,7 +2,7 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-s8 *func_001C3FE0(u16 *arg0, s32 arg1) {
+s8 *fontGetMesAdr(u16 *arg0, s32 arg1) {
     s32 temp_v1;
 
     if (arg0 == NULL) {

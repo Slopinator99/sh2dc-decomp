@@ -6,14 +6,14 @@
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 extern f32 D_002D3D00[4];
 extern s32 D_011377C8;
-void func_00164CB0(s8 *, s32);
-void func_00148680(s8 *, f32);
-f32 func_00146190(f32 *, f32 *);
-f32 func_00165210(void);
-void func_00147170(f32 *, f32);
-void func_00164DC0(s8 *);
-void func_00147290(s8 *);
-void func_00162670(s8 *dp) {
+void enREDAnimeSet(s8 *, s32);
+void enInitPath(s8 *, f32);
+f32 enCalcDirection(f32 *, f32 *);
+f32 enREDGetRotSpeed(void);
+void enMoveAngle(f32 *, f32);
+void enREDAnimeExec(s8 *);
+void enMoveExec(s8 *);
+void enREDCtrlEvent(s8 *dp) {
     register f32 *a;
     register s8 *b;
     register f32 d;
@@ -21,18 +21,18 @@ void func_00162670(s8 *dp) {
     switch (dp[4]) {
     case 0:
         if (dp[3] == 0) {
-            func_00164CB0(dp, 10);
+            enREDAnimeSet(dp, 10);
             dp[3]++;
         }
         break;
     case 1:
         if (dp[3] == 0) {
-            func_00164CB0(dp, 1);
-            func_00148680(dp + 0x24, -1.5707964f);
+            enREDAnimeSet(dp, 1);
+            enInitPath(dp + 0x24, -1.5707964f);
             dp[3]++;
         }
-        M2C_FIELD(dp, f32 *, 0x28) = func_00146190(D_002D3D00, (f32 *)(M2C_FIELD(dp, s8 **, 0x20) + 0x20));
-        func_00147170((f32 *)(dp + 0x24), func_00165210());
+        M2C_FIELD(dp, f32 *, 0x28) = enCalcDirection(D_002D3D00, (f32 *)(M2C_FIELD(dp, s8 **, 0x20) + 0x20));
+        enMoveAngle((f32 *)(dp + 0x24), enREDGetRotSpeed());
         M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34) = M2C_FIELD(dp, f32 *, 0x24);
         b = M2C_FIELD(dp, s8 **, 0x20);
         #ifndef VERSION_2001
@@ -64,6 +64,6 @@ asm {
         }
         break;
     }
-    func_00164DC0(dp);
-    func_00147290(dp);
+    enREDAnimeExec(dp);
+    enMoveExec(dp);
 }

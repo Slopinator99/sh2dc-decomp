@@ -19,20 +19,20 @@ extern volatile s32 D_01F27550, D_01F27548, D_01F27540, D_01F27538;
 extern volatile f32 D_01F27530, D_01F27528, D_01F27520, D_01F27518;
 extern u8 D_127AA80[];
 extern s32 D_3D3FD8, D_3D3FE0, D_3D3FE8, D_3D3FF0;
-void func_25D940(void *, s32);
-s32 func_25D8D0(void *);
-void func_1C6B10();
+void FcRead(void *, s32);
+s32 FcGetFileSize(void *);
+void fsSync();
 void func_11FF20();
-void func_287220(s32, s32, s32, s32);
-s32 func_287330(void);
-void func_1B6990();
+void shSdCall(s32, s32, s32, s32);
+s32 shSdStat(void);
+void EvSubPictureStart();
 void func_1B69D0();
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 void func_242590();
 void func_242730();
-void func_1F0D00(s32, f32);
-s32 func_1F0F30(void);
+void ScreenEffectFadeStart(s32, f32);
+s32 ScreenEffectFadeCheck(void);
 s32 func_01F26220(f32);
 void func_01F262C0(void);
 void func_01F26610(void);
@@ -44,31 +44,31 @@ s32 func_01F25B40(void) {
     switch (D_1137720) {
     case 0:
         D_01F27550 = (s32)D_127AA80;
-        { s32 p = D_01F27550; func_25D940(&D_3D3FD8, p); }
-        D_01F27548 = D_01F27550 + ((func_25D8D0(&D_3D3FD8) + 0x7FF) & ~0x7FF);
-        { s32 p = D_01F27548; func_25D940(&D_3D3FE0, p); }
-        D_01F27540 = D_01F27548 + ((func_25D8D0(&D_3D3FE0) + 0x7FF) & ~0x7FF);
-        { s32 p = D_01F27540; func_25D940(&D_3D3FE8, p); }
-        D_01F27538 = D_01F27540 + ((func_25D8D0(&D_3D3FE8) + 0x7FF) & ~0x7FF);
-        { s32 p = D_01F27538; func_25D940(&D_3D3FF0, p); }
-        func_1C6B10(0, -1);
+        { s32 p = D_01F27550; FcRead(&D_3D3FD8, p); }
+        D_01F27548 = D_01F27550 + ((FcGetFileSize(&D_3D3FD8) + 0x7FF) & ~0x7FF);
+        { s32 p = D_01F27548; FcRead(&D_3D3FE0, p); }
+        D_01F27540 = D_01F27548 + ((FcGetFileSize(&D_3D3FE0) + 0x7FF) & ~0x7FF);
+        { s32 p = D_01F27540; FcRead(&D_3D3FE8, p); }
+        D_01F27538 = D_01F27540 + ((FcGetFileSize(&D_3D3FE8) + 0x7FF) & ~0x7FF);
+        { s32 p = D_01F27538; FcRead(&D_3D3FF0, p); }
+        fsSync(0, -1);
         func_11FF20(PL, 1);
         D_1137700 = 0.24f;
-        func_287220(0x3F4, 0, 0, 0);
-        func_287220(0xEAD2, 0, 0, 0);
+        shSdCall(0x3F4, 0, 0, 0);
+        shSdCall(0xEAD2, 0, 0, 0);
         D_1137720 = D_1137720 + 1;
     case 1:
-        func_1B6990();
-        func_175B70(&m, 0x44);
+        EvSubPictureStart();
+        shQzero(&m, 0x44);
         m.s40 = 0;
-        func_1B8070(&m);
+        PictureDraw(&m);
         func_1B69D0();
-        if ((func_287330() & 0xF0) != 0x40 && (func_287330() & 0xF0) != 0x50) {
-            func_1F0D00(3, 0.0f);
+        if ((shSdStat() & 0xF0) != 0x40 && (shSdStat() & 0xF0) != 0x50) {
+            ScreenEffectFadeStart(3, 0.0f);
         } else {
             func_242590();
-            func_287220(0x3F7, 0, 0, 0);
-            func_1F0D00(4, 1.0f);
+            shSdCall(0x3F7, 0, 0, 0);
+            ScreenEffectFadeStart(4, 1.0f);
             D_1137720 = D_1137720 + 1;
         }
         break;
@@ -92,11 +92,11 @@ s32 func_01F25B40(void) {
         break;
     case 5:
         func_01F262C0();
-        func_1F0D00(2, 0.1f);
-        if (func_1F0F30() == 0) {
+        ScreenEffectFadeStart(2, 0.1f);
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
-        func_1F0D00(4, 0.1f);
+        ScreenEffectFadeStart(4, 0.1f);
         D_1137720 = D_1137720 + 1;
     case 6:
         func_01F26220(1.2f);
@@ -143,11 +143,11 @@ s32 func_01F25B40(void) {
     case 11:
     case 13:
         func_01F26610();
-        func_1F0D00(2, 0.1f);
-        if (func_1F0F30() == 0) {
+        ScreenEffectFadeStart(2, 0.1f);
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
-        func_1F0D00(4, 0.1f);
+        ScreenEffectFadeStart(4, 0.1f);
         D_1137720 = D_1137720 + 1;
     case 15:
         D_01F27530 = 38.0f;
@@ -177,7 +177,7 @@ s32 func_01F25B40(void) {
     }
     if (func_1D1100(0, 0x40000000000000ULL) != 0) {
         D_1137720 = -1;
-        func_287220(0x3F4, 0, 0, 0);
+        shSdCall(0x3F4, 0, 0, 0);
     }
     return 0;
 }

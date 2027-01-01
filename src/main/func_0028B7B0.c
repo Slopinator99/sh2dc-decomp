@@ -3,10 +3,10 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern SubCharacter *D_003FF780; extern u32 D_011377B4, D_011377B8, D_011377C0; s32 func_001B8E10(void);
+extern SubCharacter *D_003FF780; extern u32 D_011377B4, D_011377B8, D_011377C0; s32 RoomNameJms(void);
 s32 func_0028B7B0(void) {
     s32 r = 0;
-    switch (func_001B8E10()) {
+    switch (RoomNameJms()) {
     case 0x17:
         return (D_011377B4 >> 30) & 1;
     case 0x1B:

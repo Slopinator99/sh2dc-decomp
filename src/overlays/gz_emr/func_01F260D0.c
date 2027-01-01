@@ -7,21 +7,21 @@
 
 extern volatile u32 D_11377EC;
 
-s8 *func_11ED60();
-f32 func_206960();
-void func_120610();
-void func_120670();
+s8 *shCharacterGetSubCharacter();
+f32 shGetDT();
+void shCharacterStayObjectNthPartsGet1st();
+void shCharacterStayObjectNthPartsSet();
 #define EMR_FLAGS (D_11377EC)
 typedef union { f32 f; s32 i; } FI;
 extern FI D_01F28828, D_01F28820;
 extern volatile s32 D_3FF780;
 #define EMR_T1 D_01F28828.f
 #define EMR_T2 D_01F28820.f
-#define BONE0(id, t)     func_120610(o, id, pos, rot);     tt = (t); { f32 d = tt * tt; pos[1] += 1000.0f * d; }     func_120670(o, id, pos, rot);
+#define BONE0(id, t)     shCharacterStayObjectNthPartsGet1st(o, id, pos, rot);     tt = (t); { f32 d = tt * tt; pos[1] += 1000.0f * d; }     shCharacterStayObjectNthPartsSet(o, id, pos, rot);
 #define BONE(id, t) \
-    func_120610(o, id, pos, rot); \
+    shCharacterStayObjectNthPartsGet1st(o, id, pos, rot); \
     tt = (t); py1 = &pos[1]; *py1 += 1000.0f * (tt * tt); \
-    func_120670(o, id, pos, rot);
+    shCharacterStayObjectNthPartsSet(o, id, pos, rot);
 
 void func_01F260D0(void) {
     s8 *o;
@@ -32,19 +32,19 @@ void func_01F260D0(void) {
     f32 *py1;
     f32 tt;
 
-    o = func_11ED60(0x517, 0);
+    o = shCharacterGetSubCharacter(0x517, 0);
     if (o == NULL) {
         return;
     }
     if ((EMR_FLAGS >> 23) & 1) {
-        EMR_T1 += func_206960();
+        EMR_T1 += shGetDT();
         BONE0(0x12, EMR_T1)
         BONE(0x13, EMR_T1)
         BONE(0x32, EMR_T1)
         BONE(0x33, EMR_T1)
     }
     if ((EMR_FLAGS >> 24) & 1) {
-        EMR_T2 += func_206960();
+        EMR_T2 += shGetDT();
         BONE0(0x1E, EMR_T2)
         BONE(0x1F, EMR_T2)
         BONE(0x3E, EMR_T2)

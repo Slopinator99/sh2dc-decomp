@@ -2,11 +2,11 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-float func_001751B0(float);
-float func_00206960(void);
+float shAngleRegulate(float);
+float shGetDT(void);
 
 #define F(o) M2C_FIELD(p, f32 *, o)
-void func_00113C10(s8 *p, f32 x, f32 lo, f32 hi, f32 spd) {
+void close_to_angle_target(s8 *p, f32 x, f32 lo, f32 hi, f32 spd) {
     f32 a;
     f32 t;
     f32 r;
@@ -20,8 +20,8 @@ void func_00113C10(s8 *p, f32 x, f32 lo, f32 hi, f32 spd) {
     if (t < lo) {
         t = lo;
     }
-    a = func_001751B0(F(0) - t);
-    s = spd * func_00206960();
+    a = shAngleRegulate(F(0) - t);
+    s = spd * shGetDT();
     r = a / 3.0915927410125734 * s;
     z = 0.0f;
     if (!(a < z)) {
@@ -37,5 +37,5 @@ void func_00113C10(s8 *p, f32 x, f32 lo, f32 hi, f32 spd) {
             F(0) -= r;
         }
     }
-    F(0) = func_001751B0(F(0));
+    F(0) = shAngleRegulate(F(0));
 }

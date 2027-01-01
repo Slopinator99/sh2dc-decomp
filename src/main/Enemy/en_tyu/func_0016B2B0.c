@@ -19,7 +19,7 @@ float enTYUGetSpeed(void);
 void enTYUSoundMove(void *);
 void shSinCosV_Scale(f32 *, f32, f32);
 typedef int u128 __attribute__((mode(TI)));
-void func_0016D390(void *);
+void enTYUCheckNearPlayer(void *);
 typedef struct { s32 x0; s8 p4[0xC]; s8 x10[0x10]; } S9;
 extern S9 D_0058B2F0;
 typedef struct { s8 p0[0x34]; f32 x34; } S1;
@@ -70,7 +70,7 @@ void enTYUCtrlEscape(Arg0 *arg0) {
         arg0->x3 = 0;
     }
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
-    func_0016D390(arg0);
+    enTYUCheckNearPlayer(arg0);
 #endif
     enTYUSoundMove(arg0);
     enTYUCheckWall(arg0);

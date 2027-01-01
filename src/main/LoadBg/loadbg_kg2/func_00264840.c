@@ -52,7 +52,7 @@ static s32 _loadBgKG2_Regist(s32 arg0, s32 arg1, s16 *arg2, void *arg3)
   return 1;
 }
 
-static s32 func_00264960(s32 idx, s32 a, s16 *b, void *c) {
+static s32 _loadBgKG2_Replace(s32 idx, s32 a, s16 *b, void *c) {
     s32 r = 0;
 
     if ((a != D_0039F510[idx] || D_0039F520[idx] != b || D_0039F530[idx] != c) && _loadBgKG2_Delete(idx)) {
@@ -64,21 +64,21 @@ static s32 func_00264960(s32 idx, s32 a, s16 *b, void *c) {
     return r;
 }
 
-int func_001D1B60();
+int verbose();
 
-s32 func_00264A20(s32 slot, s32 mapid, s16 *addr, void *size) {
+s32 loadBgKG2_Replace(s32 slot, s32 mapid, s16 *addr, void *size) {
     s32 r;
 
-    r = func_00264960(slot, mapid, addr, size);
+    r = _loadBgKG2_Replace(slot, mapid, addr, size);
     switch (r) {
     case 1:
-        func_001D1B60(1, "- kg2(%d)\n", slot);
+        verbose(1, "- kg2(%d)\n", slot);
         break;
     case 2:
-        func_001D1B60(1, " +kg2(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
+        verbose(1, " +kg2(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
         break;
     case 3:
-        func_001D1B60(1, "-+kg2(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
+        verbose(1, "-+kg2(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
         break;
     }
     return r;

@@ -3,9 +3,9 @@
 #include "types.h"
 #include "version.h"
 
-void func_17C370(f32);
-void func_17C350(f32);
-void func_17C360(f32);
+void sh2gfw_Set_FogMax(f32);
+void sh2gfw_Set_Fogfar(f32);
+void sh2gfw_Set_FogNear(f32);
 extern f32 D_01F2E910;
 extern f32 D_01F2E914;
 extern f32 D_01F2E918;
@@ -20,7 +20,7 @@ extern volatile s32 D_01F2E9D0;
 void func_01F2AD00(void) {
     f32 f;
 
-    func_17C370(0.0f);
+    sh2gfw_Set_FogMax(0.0f);
     if (D_01F2E9C8 != 0) {
         D_01F2E9D0 = D_01F2E9D0 + 1;
         D_01F2E9C8 = 0;
@@ -38,18 +38,18 @@ void func_01F2AD00(void) {
     switch (D_01F2E9D0) {
     case 0:
         *(volatile f32 *)0x002D6B38 = D_01F2E918;
-        func_17C350(D_01F2E91C - 1000.0f);
-        func_17C360(D_01F2E92C);
+        sh2gfw_Set_Fogfar(D_01F2E91C - 1000.0f);
+        sh2gfw_Set_FogNear(D_01F2E92C);
         break;
     case 1:
         *(volatile f32 *)0x002D6B38 = D_01F2E918;
-        func_17C350(D_01F2E910);
-        func_17C360(D_01F2E924);
+        sh2gfw_Set_Fogfar(D_01F2E910);
+        sh2gfw_Set_FogNear(D_01F2E924);
         break;
     default:
         *(volatile f32 *)0x002D6B38 = D_01F2E918;
-        func_17C350(D_01F2E914);
-        func_17C360(D_01F2E92C);
+        sh2gfw_Set_Fogfar(D_01F2E914);
+        sh2gfw_Set_FogNear(D_01F2E92C);
         break;
     }
 }
@@ -57,20 +57,20 @@ void func_01F2AD00(void) {
 void func_01F2AD00(void) {
     f32 f;
 
-    func_17C370(0.0f);
+    sh2gfw_Set_FogMax(0.0f);
     f = *(volatile f32 *)0x01144FB0;
     if (f < 968.0f) {
         *(volatile f32 *)0x002D6B38 = D_01F2E918;
-        func_17C350(D_01F2E91C - 1000.0f);
-        func_17C360(D_01F2E92C);
+        sh2gfw_Set_Fogfar(D_01F2E91C - 1000.0f);
+        sh2gfw_Set_FogNear(D_01F2E92C);
     } else if (f < 1463.0f) {
         *(volatile f32 *)0x002D6B38 = D_01F2E918;
-        func_17C350(D_01F2E910);
-        func_17C360(D_01F2E924);
+        sh2gfw_Set_Fogfar(D_01F2E910);
+        sh2gfw_Set_FogNear(D_01F2E924);
     } else {
         *(volatile f32 *)0x002D6B38 = D_01F2E918;
-        func_17C350(D_01F2E914);
-        func_17C360(D_01F2E92C);
+        sh2gfw_Set_Fogfar(D_01F2E914);
+        sh2gfw_Set_FogNear(D_01F2E92C);
     }
 }
 #endif

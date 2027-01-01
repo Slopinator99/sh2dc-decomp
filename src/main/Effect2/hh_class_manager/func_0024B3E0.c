@@ -4,7 +4,7 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-s8 *func_0024B3E0(s8 *arg0) {
+s8 *FreeInstance_Stack_Pop(s8 *arg0) {
     s8 *temp_a1;
     s8 *temp_v1;
     s8 *var_v0;

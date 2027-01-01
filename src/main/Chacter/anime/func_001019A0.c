@@ -6,8 +6,8 @@ typedef struct { f32 x, y, z, w; } V4; typedef struct { f32 m[4][4]; } M4;
 typedef struct Sk { struct Sk *next; s32 type; s32 p8[2]; M4 m10; V4 pos; M4 m60; V4 pos2; s8 pB0[0x34]; s32 xE4; } Sk;
 typedef struct { u16 x0, x2; s16 x4; u16 x6, x8; u8 xA; } Inf;
 typedef struct { Sk *x0; s32 x4; void *x8; s8 pC[0xC]; s32 x18, x1C; s8 p20[4]; s16 x24, x26, x28, x2A; u16 x2C, x2E; s8 x30, x31; Inf *x34, *x38; } An;
-extern s32 D_01144FB8; s32 func_00206950(void); void func_00100B20(An *, s32, s32, s32); void *func_001002D0(void *, Sk *, s32, s32 *); void func_001017C0(An *);
-s32 func_001019A0(An *ap) {
+extern s32 D_01144FB8; s32 shGetDF(void); void func_00100B20(An *, s32, s32, s32); void *shExec(void *, Sk *, s32, s32 *); void shCharacterAnimeCalcComplement(An *);
+s32 shCharacterDramaAnimeExecMain(An *ap) {
     s32 result;
     s32 dt;
     s32 inter;
@@ -16,7 +16,7 @@ s32 func_001019A0(An *ap) {
     void *adr;
     Sk *stp;
 
-    dt = func_00206950();
+    dt = shGetDF();
     result = 0;
     inter = 0;
     switch (ap->x31) {
@@ -27,8 +27,8 @@ s32 func_001019A0(An *ap) {
         break;
     case 0:
         adr = ap->x8;
-        func_001002D0(adr, ap->x0, 0, &result);
-        func_001002D0(adr, ap->x0, 1, &result);
+        shExec(adr, ap->x0, 0, &result);
+        shExec(adr, ap->x0, 1, &result);
         ap->x31 = -1;
         break;
     case 1:
@@ -73,7 +73,7 @@ s32 func_001019A0(An *ap) {
                 }
                 adr = ap->x8;
                 while (ap->x2E != ap->x2C) {
-                    adr = func_001002D0(adr, ap->x0, 0, &result);
+                    adr = shExec(adr, ap->x0, 0, &result);
                     ap->x2E++;
                 }
                 ap->x8 = adr;
@@ -98,7 +98,7 @@ s32 func_001019A0(An *ap) {
                 if (ap->x2E >= ap->x38->x8) {
                     break;
                 }
-                adr = func_001002D0(adr, ap->x0, 1, &result);
+                adr = shExec(adr, ap->x0, 1, &result);
                 ap->x2E++;
                 inter++;
             }
@@ -113,16 +113,16 @@ s32 func_001019A0(An *ap) {
                 }
             }
             ap->x8 = adr;
-            func_001017C0(ap);
+            shCharacterAnimeCalcComplement(ap);
         }
         func_00100B20(ap, 1, 0, inter);
         break;
     case 2:
         adr = ap->x8;
-        ap->x8 = func_001002D0(adr, ap->x0, 0, &result);
+        ap->x8 = shExec(adr, ap->x0, 0, &result);
         result = 0;
         while (result == 0) {
-            adr = func_001002D0(adr, ap->x0, 1, &result);
+            adr = shExec(adr, ap->x0, 1, &result);
             inter++;
             if (ap->x38->x8 == inter) {
                 break;
@@ -131,10 +131,10 @@ s32 func_001019A0(An *ap) {
         ap->x8 = adr;
         ap->x2E += (u16)inter;
         ap->x31 = 1;
-        func_001017C0(ap);
+        shCharacterAnimeCalcComplement(ap);
         func_00100B20(ap, 1, 0, inter);
         if ((D_01144FB8 >> 6) & 1) {
-            func_001019A0(ap);
+            shCharacterDramaAnimeExecMain(ap);
         }
         break;
     }

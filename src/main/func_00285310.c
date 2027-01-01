@@ -1,7 +1,7 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_002844C0();
+s32 sh2gfw_ForceOff_JmsSPOT();
 extern f32 D_002D6C90;
 extern f32 D_002D6C94;
 extern f32 D_002D6C98;
@@ -14,7 +14,7 @@ s32 func_00285310(void) {
     D_003A7EC4 = temp_f1;
     if (temp_f1 <= 0.002f) {
         D_003A7EC4 = 7.0f;
-        func_002844C0();
+        sh2gfw_ForceOff_JmsSPOT();
         return 1;
     }
     D_002D6C98 = temp_f1;

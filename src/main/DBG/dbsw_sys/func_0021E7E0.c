@@ -1,15 +1,15 @@
 #include "types.h"
 
 s32 func_001D1510();
-s32 func_00243D40();
+s32 sh2ScfGetDefaultLanguage();
 
-void func_0021E7E0(void) {
+void printR_lang(void) {
     s32 saved_reg_s0;
     s32 *var_s0;
     u32 temp_a0;
 
     var_s0 = (int *)(saved_reg_s0);
-    temp_a0 = func_00243D40() & 0xFF;
+    temp_a0 = sh2ScfGetDefaultLanguage() & 0xFF;
     switch (temp_a0) {
     case 0:
         var_s0 = (s32 *)"JPN";

@@ -21,9 +21,9 @@ typedef struct {
 
 extern McDir *D_011F3300;
 
-unsigned int func_00175770(void);
-void func_00175730(int);
-void func_00175750(void);
+unsigned int shRandI(void);
+void shPushRandSeed(int);
+void shPopRandSeed(void);
 
 /* the 2001 releases use the keys of the system data for the directory too */
 #define DIR_ID0 V2001(0x4E9E7E70, 0x4E9C6817)
@@ -49,27 +49,27 @@ void mcMakeDirDataSub(void) {
     long long s;
     McDir *w;
 
-    key = func_00175770() ^ mcRot(func_00175770(), 8);
+    key = shRandI() ^ mcRot(shRandI(), 8);
     D_011F3300->x20[V2001(0xCE, 0xAC)] = key;
     p = D_011F3300->x20;
     sum = 0;
     x = DIR_KEY0;
-    func_00175730(0x23D);
+    shPushRandSeed(0x23D);
     for (i = 0; i < (unsigned int)((char *)&D_011F3300->x35C - (char *)D_011F3300->x20) >> 2; i++) {
         v = *p;
         sum += v;
         v = mcRot(v + DIR_KEY2, i);
         v ^= mcRot(DIR_KEY1, -i * 3);
-        v ^= func_00175770();
+        v ^= shRandI();
         *p = v;
         x ^= v;
         p++;
     }
-    func_00175750();
+    shPopRandSeed();
     p = D_011F3300->x36C;
     for (i = 0; i < V2001(0x23, 0x45); i++) {
 
-        *p = func_00175770() ^ mcRot(func_00175770(), 0x10);
+        *p = shRandI() ^ mcRot(shRandI(), 0x10);
         p++;
     }
     D_011F3300->x35C = mcRot(sum - x, 0xF);
@@ -131,18 +131,18 @@ int func_0022F200(void) {
     p = w->x20;
     sum = 0;
     x = DIR_KEY0;
-    func_00175730(0x23D);
+    shPushRandSeed(0x23D);
     for (i = 0; i < (unsigned int)((char *)&D_011F3300->x35C - (char *)D_011F3300->x20) >> 2; i++) {
         v = *p;
         x ^= v;
-        v ^= func_00175770();
+        v ^= shRandI();
         v ^= mcRot(DIR_KEY1, -i * 3);
         v = mcRot(v, 32 - i) + -DIR_KEY2;
         sum += v;
         *p = v;
         p++;
     }
-    func_00175750();
+    shPopRandSeed();
     if (D_011F3300->x35C != mcRot(sum - x, 0xF) || D_011F3300->x360 != key + (sum * 0x23D + DIR_KEY0) ||
         D_011F3300->x364 != ((key * x) ^ mcRot((sum + 1) * 0x573, 7)) || D_011F3300->x368 != x + D_011F3300->x20[V2001(0xCE, 0xAC)]) {
         return 1;
@@ -239,18 +239,18 @@ int func_00230700(void) {
     p = w->x20;
     sum = 0;
     x = 0xB0B8AE8C;
-    func_00175730(0x23D);
+    shPushRandSeed(0x23D);
     for (i = 0; i < (unsigned int)((char *)&D_011F32D0->x2D4 - (char *)D_011F32D0->x20) >> 2; i++) {
         v = *p;
         x ^= v;
-        v ^= func_00175770();
+        v ^= shRandI();
         v ^= mcRot(0x53F76697, -i * 3);
         v = mcRot(v, 32 - i) + 0xA4398628;
         sum += v;
         *p = v;
         p++;
     }
-    func_00175750();
+    shPopRandSeed();
     if (D_011F32D0->x2D4 != mcRot(sum - x, 0xF) || D_011F32D0->x2D8 != key + (sum * 0x23D + 0xB0B8AE8C) ||
         D_011F32D0->x2DC != ((key * x) ^ mcRot((sum + 1) * 0x573, 7)) || D_011F32D0->x2E0 != x + D_011F32D0->x20[0xAC]) {
         return 1;
@@ -326,9 +326,9 @@ extern unsigned int D_011F3310;
 extern unsigned char D_011F3334;
 extern signed char D_011F4D00[];
 void func_002984B8(void *, void *, int);
-void func_00175B70(void *, int);
+void shQzero(void *, int);
 unsigned long long func_0022E7B0(void);
-void func_001C7E30(void *);
+void shCdReadClock(void *);
 
 #define MC ((McAll *)D_011F3300)
 
@@ -357,7 +357,7 @@ void func_0022E800(signed char file, signed char no, signed char slot) {
     kind = MC->x1CB;
 
     func_002984B8(MC->old, MC->p1C4, V2001(0x94, 0x8C));
-    func_00175B70(MC, 0x400);
+    shQzero(MC, 0x400);
     func_002984B8(MC->header, D_00377720, 0x1C);
     e = MC->file[file];
     for (i = 0; i < num(MC, file); i++, e++) {
@@ -405,7 +405,7 @@ void func_0022E800(signed char file, signed char no, signed char slot) {
 #ifdef VERSION_PAL
         MC->x258 = func_0022E7B0();
 #else
-        func_001C7E30(clock);
+        shCdReadClock(clock);
         clock[4] = 0;
         clock[0] = 0;
         func_002984B8(&MC->x258, clock, 8);
@@ -464,7 +464,7 @@ typedef struct {
 } McCodecBuf;
 extern signed char D_011F3330[];
 extern signed char D_0139C280[];
-int func_0022DBD0(void);
+int mcExtSaveData(void);
 int func_00237EB0(void);
 #define BUF ((McCodecBuf *)D_011F3300)
 
@@ -672,7 +672,7 @@ void func_0022E0E0(void) {
             }
             count--;
             if (count <= 0) {
-                if (func_0022DBD0() != 0 || func_00237EB0() != 0) {
+                if (mcExtSaveData() != 0 || func_00237EB0() != 0) {
                     func_002984B8(D_011F3330, D_0139C280, V2001S(0x1A30, 0x1A30, 0x1A20));
                     cd->step = -2;
                 } else {

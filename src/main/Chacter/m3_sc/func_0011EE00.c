@@ -3,7 +3,7 @@
 #define D_003C0C30 D_PAL_003AF460
 #endif
 extern unsigned char D_003C0E08[], D_003C0D18[], D_003C0C30[], D_003C0B50[], D_003C0AA0[];
-unsigned char func_0011EE00(int a0) {
+unsigned char shCharacterGetSkeltonNum(int a0) {
     short c = a0;
     switch (c >> 8) {
     case 1: return D_003C0E08[c];

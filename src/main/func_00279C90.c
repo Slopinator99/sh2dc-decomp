@@ -23,68 +23,68 @@ typedef struct
   u16 *unk2B8;
 } S;
 extern S *D_003FF780;
-S *func_0011ED60(s32, s32);
-void func_001019A0(void *);
-void func_00104EF0(S *, u16);
-void func_00105720(S *, s64);
-void func_00279AC0();
-void func_0011E860();
-void func_00112420(void);
+S *shCharacterGetSubCharacter(s32, s32);
+void shCharacterDramaAnimeExecMain(void *);
+void shCharacterObjectAnimeSet(S *, u16);
+void shCharacterHumanDJAMESAnimeSet(S *, s64);
+void shCharacterHumanPJAMESAnimeSet();
+void UpdateMatrix();
+void shGetJamesLightPos_Calc(void);
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
 void func_00279C90(S *s)
 {
   if (s->unk2B1 == 2)
   {
-    func_001019A0(s->unk280);
+    shCharacterDramaAnimeExecMain(s->unk280);
     switch (s->unk10)
     {
       case 0x102:
       case 0x103:
-        func_00105720(s, *s->unk2B8);
+        shCharacterHumanDJAMESAnimeSet(s, *s->unk2B8);
         break;
       case 0x100:
       case 0x101:
-        func_00279AC0(s, *s->unk2B8);
+        shCharacterHumanPJAMESAnimeSet(s, *s->unk2B8);
         break;
     }
   }
-  func_00112420();
+  shGetJamesLightPos_Calc();
 }
 #elif defined(VERSION_JP)
 void func_00279C90(S *s)
 {
   if (D_003FF780->unk4 & 0x8000)
   {
-    s = func_0011ED60(0x418, -1);
+    s = shCharacterGetSubCharacter(0x418, -1);
     if (s == 0)
     {
-      s = func_0011ED60(0x705, -1);
+      s = shCharacterGetSubCharacter(0x705, -1);
     }
     if (s->unk2B1 == 2)
     {
-      func_001019A0(s->unk280);
+      shCharacterDramaAnimeExecMain(s->unk280);
       {
         u16 h1 = *s->unk2B8;
-        func_00104EF0(s, h1);
+        shCharacterObjectAnimeSet(s, h1);
       }
     }
   }
   else if (s->unk2B1 == 2)
   {
-    func_001019A0(s->unk280);
+    shCharacterDramaAnimeExecMain(s->unk280);
     switch (s->unk10)
     {
       case 0x102:
       case 0x103:
-        func_00105720(s, *s->unk2B8);
+        shCharacterHumanDJAMESAnimeSet(s, *s->unk2B8);
         break;
       case 0x100:
       case 0x101:
-        func_00279AC0(s, *s->unk2B8);
+        shCharacterHumanPJAMESAnimeSet(s, *s->unk2B8);
         break;
     }
   }
-  func_00112420();
+  shGetJamesLightPos_Calc();
 }
 #else
 void func_00279C90(S *s)
@@ -93,18 +93,18 @@ void func_00279C90(S *s)
   o = s;
   if (D_003FF780->unk4 & 0x8000)
   {
-    o = func_0011ED60(0x418, -1);
+    o = shCharacterGetSubCharacter(0x418, -1);
     if (o == 0)
     {
-      o = func_0011ED60(0x705, -1);
+      o = shCharacterGetSubCharacter(0x705, -1);
     }
     if (o->unk2B1 == 2)
     {
-      func_001019A0(o->unk280);
+      shCharacterDramaAnimeExecMain(o->unk280);
       {
         u16 h1 = *o->unk2B8;
         {
-          func_00104EF0(o, h1);
+          shCharacterObjectAnimeSet(o, h1);
         }
       }
     }
@@ -112,7 +112,7 @@ void func_00279C90(S *s)
   else
     if (o->unk2B1 == 2)
   {
-    func_001019A0(o->unk280);
+    shCharacterDramaAnimeExecMain(o->unk280);
     switch (s->unk10)
     {
       case 0x102:
@@ -121,7 +121,7 @@ void func_00279C90(S *s)
       {
         {
           S *h0 = s;
-          func_00105720(s, *o->unk2B8);
+          shCharacterHumanDJAMESAnimeSet(s, *o->unk2B8);
         }
       }
         break;
@@ -129,13 +129,13 @@ void func_00279C90(S *s)
       case 0x100:
 
       case 0x101:
-        func_00279AC0(s, *o->unk2B8);
+        shCharacterHumanPJAMESAnimeSet(s, *o->unk2B8);
         break;
 
     }
 
   }
-  func_0011E860(s, s->unk30, s->unk20);
-  func_00112420();
+  UpdateMatrix(s, s->unk30, s->unk20);
+  shGetJamesLightPos_Calc();
 }
 #endif

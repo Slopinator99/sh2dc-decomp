@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef struct { s32 on; s32 p[15]; } M;
-M D_00E82B30[9];
+M Area_Data_Man[9];
 void *D_00E82D70;
 void *D_00E82D74;
 int D_00E82D78;

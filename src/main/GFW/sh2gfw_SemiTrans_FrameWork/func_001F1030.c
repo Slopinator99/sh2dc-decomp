@@ -6,11 +6,11 @@ typedef union { u32 w[4]; u128 q; } Q;
 typedef union { u32 w[4]; u128 q; s8 b[16]; } P;
 extern Q D_011C1610[], D_011C1590[];
 extern s32 D_002CBF00[], D_002CB590[], D_00E824C0[], D_00E82730[];
-s32 func_001849B0(void);
+s32 sh2gfw_Get_NightOrDay(void);
 s32 func_002A9918(void *, void *);
-/* static: func_001F1120 keeps a value in a register func_001F1030 does not touch, which mwcc only does for a
+/* static: Init_Vu04SemiTrans keeps a value in a register Vu0Kick does not touch, which mwcc only does for a
    static callee defined earlier in the same file. */
-static void func_001F1030(u32 a0) {
+static void Vu0Kick(u32 a0) {
     while (*(volatile s32 *)0x10008000 & 0x100) {
     }
     *(volatile u32 *)0x10008030 = a0 & 0x0FFFFFFF;
@@ -18,9 +18,9 @@ static void func_001F1030(u32 a0) {
     *(volatile s32 *)0x10008000 = 0x145;
 }
 
-void func_001F1120(void) {
+void Init_Vu04SemiTrans(void) {
     Q *p = D_011C1610;
-    if (func_001849B0() != 0) {
+    if (sh2gfw_Get_NightOrDay() != 0) {
         p[0].w[1] = (u32)D_002CBF00;
     } else {
         p[0].w[1] = (u32)D_002CB590;
@@ -43,11 +43,11 @@ void func_001F1120(void) {
     p[3].q = 0;
     p[3].w[0] = 0x70000000;
     func_002A9918(D_011C1610, p + 4);
-    func_001F1030((u32)D_011C1610);
+    Vu0Kick((u32)D_011C1610);
 }
 
 /* SetDrawParmsToVu0: D_011C1590[0] is written directly, the later entries through p. */
-void func_001F1230(s8 *pB) {
+void SetDrawParmsToVu0(s8 *pB) {
     Q *p = (Q *)(s32)D_011C1590;
 
     D_011C1590[0].w[0] = 0x3000000C;
@@ -70,5 +70,5 @@ void func_001F1230(s8 *pB) {
     p[3].w[0] = 0x70000000;
     p[3].w[2] = 0x1000202;
     func_002A9918(D_011C1590, p + 4);
-    func_001F1030((u32)D_011C1590);
+    Vu0Kick((u32)D_011C1590);
 }

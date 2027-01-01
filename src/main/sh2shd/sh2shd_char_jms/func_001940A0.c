@@ -6,8 +6,8 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 m[4][4]; f32 pos[4]; f32 unk50, unk54, unk58, unk5C; s8 p60[0xC]; s16 unk6C; s16 p6E; } Ob;
 typedef struct { s8 p[4]; u16 kind; u16 id; u8 n; s8 p9[0x7B]; Ob *ob; } Man;
 extern f32 D_0104CD88, D_0104CD80;
-void func_00194270(f32 *, f32 *, u16, u16); void func_00121000(Ob *, u16, s32, s32); void func_002BDCD0(f32 (*)[4], Ob *); void func_002BDB88(f32 *, f32 (*)[4], f32 *); s32 func_001BDA30(void);
-void func_001940A0(Man *man, f32 *spot, f32 alpha) {
+void sh2shd_get_height_for_alpha(f32 *, f32 *, u16, u16); void shCharacterGetPartsMatrixForShadow(Ob *, u16, s32, s32); void func_002BDCD0(f32 (*)[4], Ob *); void func_002BDB88(f32 *, f32 (*)[4], f32 *); s32 DramaDemoNumber(void);
+void sh2shd_renew_char_man_for_drop(Man *man, f32 *spot, f32 alpha) {
     f32 tmp;
     f32 low;
     f32 high;
@@ -16,7 +16,7 @@ void func_001940A0(Man *man, f32 *spot, f32 alpha) {
     u16 id;
 
     id = man->id;
-    func_00194270(&low, &high, man->kind, id);
+    sh2shd_get_height_for_alpha(&low, &high, man->kind, id);
     if (low > high) {
         tmp = low;
         low = high;
@@ -32,13 +32,13 @@ void func_001940A0(Man *man, f32 *spot, f32 alpha) {
         high = D_0104CD80;
     }
     for (i = 0; i < man->n; i++) {
-        func_00121000(&man->ob[i], man->kind, man->id, man->ob[i].unk6C);
+        shCharacterGetPartsMatrixForShadow(&man->ob[i], man->kind, man->id, man->ob[i].unk6C);
         func_002BDCD0(wl, &man->ob[i]);
         func_002BDB88(man->ob[i].pos, wl, spot);
         man->ob[i].unk50 = low;
         man->ob[i].unk54 = high;
         man->ob[i].unk5C = alpha;
-        if (func_001BDA30() == 3) {
+        if (DramaDemoNumber() == 3) {
             man->ob[i].unk50 = high;
         }
     }

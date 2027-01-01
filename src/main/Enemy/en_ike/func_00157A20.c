@@ -23,7 +23,7 @@ static inline f32 dist(register f32 *a, register f32 *b) {
     }
     return r;
 }
-f32 *func_00157A20(EnLOCAL_DATA *dp) {
+f32 *enIKECheckNearOther(EnLOCAL_DATA *dp) {
     f32 *pos;
     f32 md;
     f32 d;

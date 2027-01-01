@@ -4,7 +4,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[8]; u16 flag; s8 pA[0x196]; f32 cam[4]; s32 p1B0; f32 camy; s32 p1B8[2]; f32 head[4]; s32 p1D0[3]; f32 ang; } W;
-f32 func_001751B0(f32); f32 func_00175440(f32); f32 func_001754F0(f32);
+f32 shAngleRegulate(f32); f32 shSinF(f32); f32 shCosF(f32);
 static inline void copyv(register f32 *d, register f32 *s) {
     asm {
         ASM_NOREORDER
@@ -15,16 +15,16 @@ static inline void copyv(register f32 *d, register f32 *s) {
         ASM_REORDER
     }
 }
-void func_001A1310(f32 *pos, W *w) {
+void vcMakeIdealCamPosByHeadPos(f32 *pos, W *w) {
     f32 a;
 
     if (w->flag & 8) {
         copyv(pos, w->cam);
         pos[1] = w->camy;
     } else {
-        a = func_001751B0(2.9670596f + w->ang);
+        a = shAngleRegulate(2.9670596f + w->ang);
         pos[1] = 50.0f + w->head[1];
-        pos[0] = w->head[0] + 90.0f * func_00175440(a);
-        pos[2] = w->head[2] + 90.0f * func_001754F0(a);
+        pos[0] = w->head[0] + 90.0f * shSinF(a);
+        pos[2] = w->head[2] + 90.0f * shCosF(a);
     }
 }

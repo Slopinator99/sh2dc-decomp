@@ -87,8 +87,8 @@ void func_00298670(void *, int, int);
 int func_002C1CF0(float);
 float DSS_Wrapper_AllVibrationRatio_Get(void);
 int DSS_Wrapper_ActuaterData_Send(unsigned int, unsigned int, int);
-void func_00191400(void);
-void func_00191450(void);
+void utilExclLockOtherThread(void);
+void utilExclUnlockOtherThread(void);
 
 void SequencerManager(void);
 void Sequencer_Type_Hispeed(EntryRecord *pER);
@@ -773,7 +773,7 @@ int DSR_Entry0(DSR_Header *pDSR, unsigned short ControllerID, float Ratio) {
     int ok;
     int n;
 
-    func_00191400();
+    utilExclLockOtherThread();
     n = pDSR->Object_num;
     ok = EntryRecord_Entry(handle, pDSR, ControllerID, Ratio);
     if (ok != 0) {
@@ -781,7 +781,7 @@ int DSR_Entry0(DSR_Header *pDSR, unsigned short ControllerID, float Ratio) {
             EventMessage_Post(handle[n], 5, 0.0f);
         }
     }
-    func_00191450();
+    utilExclUnlockOtherThread();
     return ok;
 }
 

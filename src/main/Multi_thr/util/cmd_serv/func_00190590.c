@@ -9,7 +9,7 @@ s32 func_002A8E40();
 s32 func_002A9030();
 extern s32 func_00190120;
 
-s32 func_00190590(s8 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
+s32 CmdServInit(s8 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
     s32 n;
     s32 sem0;
     s32 sem1;

@@ -3,11 +3,11 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 extern volatile u32 D_1137800;
 extern s32 D_01F2EA20, D_01F2E3A4, D_01F2EA08, D_01F2EA00;
 extern f32 D_01F2E9A0, D_01F2E9A8;
@@ -18,14 +18,14 @@ extern f32 D_01F2E3F0, D_01F2E3F8;
 void func_1ED6B0();
 void func_11FEC0();
 s32 func_221570(s32, s32);
-void func_120E60(void);
-s32 func_11ED60(s32, s32);
-void func_120F20(void);
-s32 func_1BACC0(s32 *);
-void func_120EC0(void);
-void func_120FB0(s32, f32 *, f32);
-void func_120F60(void);
-void func_19CED0(s32);
+void shCharacterPlayerModelToDrama(void);
+s32 shCharacterGetSubCharacter(s32, s32);
+void shCharacterMariaModelToDrama(void);
+s32 DramaDemoMain(s32 *);
+void shCharacterPlayerModelToPlayable(void);
+void shCharacterSetPosAfterDemo(s32, f32 *, f32);
+void shCharacterMariaModelToPlayable(void);
+void vcReturnPreAutoCamWork(s32);
 
 s32 func_01F27150(void) {
     f32 v[3];
@@ -44,36 +44,36 @@ s32 func_01F27150(void) {
         D_01F2E9A8 = p[10] - 70440.0f;
         func_11FEC0(p, 1);
         D_01F2EA08 = func_221570(PL, D_01F2EA08);
-        func_120E60();
-        o = func_11ED60(0x105, 0);
+        shCharacterPlayerModelToDrama();
+        o = shCharacterGetSubCharacter(0x105, 0);
         func_11FEC0(o, 1);
         D_01F2EA00 = func_221570(o, D_01F2EA00);
-        func_120F20();
+        shCharacterMariaModelToDrama();
         ST(0x16);
     case 0x16:
         D_01F2E3C0 = D_01F2E9A0;
         D_01F2E3C4 = D_01F2E9A8;
-        if (func_1BACC0(&D_01F2E3A0) != 0) {
+        if (DramaDemoMain(&D_01F2E3A0) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
         func_11FEC0(PL, 0);
-        func_120EC0();
+        shCharacterPlayerModelToPlayable();
         v[0] = D_01F2E3D0 + D_01F2E9A0;
         v[1] = D_01F2E3D4;
         v[2] = D_01F2E3D8 + D_01F2E9A8;
         func_221570(PL, D_01F2EA08);
-        func_120FB0(PL, v, D_01F2E3F0);
-        o = func_11ED60(0x105, 0);
+        shCharacterSetPosAfterDemo(PL, v, D_01F2E3F0);
+        o = shCharacterGetSubCharacter(0x105, 0);
         func_11FEC0(o, 0);
         func_221570(o, D_01F2EA00);
-        func_120F60();
+        shCharacterMariaModelToPlayable();
         v[0] = D_01F2E3E0 + D_01F2E9A0;
         v[1] = D_01F2E3E4;
         v[2] = D_01F2E3E8 + D_01F2E9A8;
-        func_120FB0(o, v, D_01F2E3F8);
-        func_19CED0(1);
+        shCharacterSetPosAfterDemo(o, v, D_01F2E3F8);
+        vcReturnPreAutoCamWork(1);
         return 1;
     }
     return 0;

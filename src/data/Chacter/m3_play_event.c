@@ -2,7 +2,7 @@
 #include "version.h"
 #include "anime_info.h"
 
-AnimeInfo D_003C98B0[30] = {
+AnimeInfo pjames_demo_anim[30] = {
     { 0, 0, 0, 0, 0, 0 },
     { 951, 11, PAL(256, 307), 1, 10, 1 },
     { 952, 401, PAL(2048, 2457), 0, 400, 0 },

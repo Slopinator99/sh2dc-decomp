@@ -28,7 +28,7 @@ s32 D_003FF800[1];
 char D_003FF804[4];
 s32 D_003FF808[1];
 int D_003FF80C;
-s32 D_003FF810;
+s32 dt;
 int D_003FF814;
 s32 D_003FF818;
 
@@ -49,7 +49,7 @@ char D_003FF960[32];
 
 typedef struct { s32 hit; s32 p4[4]; f32 y; s8 p18[8]; f32 n[4]; } H;
 H D_003FF980;
-s32 D_003FF9C0;
+s32 obj_outdoor_skelton;
 
 typedef struct { f32 x, y, z; } V3;
 V3 D_003FF9E0;

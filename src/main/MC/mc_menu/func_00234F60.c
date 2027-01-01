@@ -47,11 +47,11 @@ typedef struct
   s8 x2B50D, x2B50E; u8 p8;
   f32 x2B510;
 } McWork;
-extern McWork *D_011F3300; extern u32 D_011F3310; extern u16 D_01169A12, D_01169A14, D_01169A16, D_01169A18; extern u16 D_011C1E80[]; extern u8 D_012361E7; extern s8 D_003777A0[]; extern u64 *D_0064D810;
-void func_002367C0(int); void func_001C1890(int, int, int, int); u16 *func_001C3FE0(u16 *, s32); void func_001BEE60(u16 *, int, int); void func_001C1830(s32); int func_0022A840(signed char); s32 func_002342B0(void); void func_00235D30(s16, s16); void func_00235EA0(McSave *, s16);
-void func_00176040(u64, u64, s32, s32); void func_001760A0(void); 
+extern McWork *D_011F3300; extern u32 D_011F3310; extern u16 D_01169A12, D_01169A14, D_01169A16, D_01169A18; extern u16 D_011C1E80[]; extern u8 MemShare_gp_data_buf; extern s8 D_003777A0[]; extern u64 *D_0064D810;
+void func_002367C0(int); void fontSetColorDirect(int, int, int, int); u16 *fontGetMesAdr(u16 *, s32); void fontPrintStr(u16 *, int, int); void func_001C1830(s32); int func_0022A840(signed char); s32 mcGetBlinkAlpha(void); void mcDrawPlace(s16, s16); void func_00235EA0(McSave *, s16);
+void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); 
 #ifdef VERSION_KR
-extern char D_PAL_003CB370[]; s32 func_0029AF08(char *, char *, ...); u16 *func_001773F0(char *);
+extern char D_PAL_003CB370[]; s32 func_0029AF08(char *, char *, ...); u16 *dicSetStr(char *);
 #endif
 typedef union { u64 d; f64 f; } PkU;
 #ifdef VERSION_PAL
@@ -67,9 +67,9 @@ typedef union { u64 d; f64 f; } PkU;
 #define W D_011F3300
 #define MSG(n) { func_002367C0(n); return; }
 #define SV W->save[W->x2B50B]
-#define Q(a, b) func_00176040(0x8400000000008000LL, 0x5DD5DD10, 0xFFFF0003, 0); PK(3) PK(0x40000000) XY(0x7250, i * 40 + a) XY(0x72B0, i * 40 + a) XY(0x7250, i * 40 + b) XY(0x8DB0, i * 40 + a) XY(0x8D50, i * 40 + a) XY(0x8DB0, i * 40 + b) func_001760A0();
+#define Q(a, b) spkOpenDGiftag(0x8400000000008000LL, 0x5DD5DD10, 0xFFFF0003, 0); PK(3) PK(0x40000000) XY(0x7250, i * 40 + a) XY(0x72B0, i * 40 + a) XY(0x7250, i * 40 + b) XY(0x8DB0, i * 40 + a) XY(0x8D50, i * 40 + a) XY(0x8DB0, i * 40 + b) spkCloseGiftag();
 #define NE(a, b) ((a) != (b))
-void func_00234F60(void) { s8 port = W->x2B50B; int fmax = W->x2B3A8[port]; int i, n, s, msg;
+void mcDrawSlot(void) { s8 port = W->x2B50B; int fmax = W->x2B3A8[port]; int i, n, s, msg;
 if (W->x2B509 == 0x1B || (W->x2B506 < 2 && (W->x2B507 == 6 || W->x2B507 == 0xB))) MSG(0x1B)
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
 if (W->x2B509 == 0x25) MSG(0x25)
@@ -78,31 +78,31 @@ switch (W->x2B3AE[port]) { case 0: case 1: if (W->x2B506 < 2 && W->x2B507 == 3 &
 case 5: W->x2B3A8[port] = 0; W->x2B4F6[port] = 0; W->x2B4FC[port] = 0; MSG(0x1C) case 4: MSG(0x1D) case 6: case 7: MSG(0x1F) case 2: case 3: break; }
 if (W->x2B506 >= 2 && fmax == 0) { for (i = 0; i < 99; i++) if (W->x2B3B1[port][i] <= 1 || W->x2B3B1[port][i] == 9) MSG(0x1B) MSG(0x21) }
 if (W->x2B4DD[port] < 0) MSG(0x1B)
-func_001C1890(0x80, 0x80, 0x60, 0x80); if (W->x2B4FC[port] < fmax) n = SV[W->x2B4FC[port]].p0 + 1; else n = W->x2B4DD[port] + 1;
+fontSetColorDirect(0x80, 0x80, 0x60, 0x80); if (W->x2B4FC[port] < fmax) n = SV[W->x2B4FC[port]].p0 + 1; else n = W->x2B4DD[port] + 1;
 if (n > 0 && n < 100 && (D_011F3310 & 0x40))
 #ifdef VERSION_KR
-{ char buf[32]; func_0029AF08(buf, D_PAL_003CB370, n); func_001BEE60(func_001773F0(buf), 0x24, 0x6E); }
+{ char buf[32]; func_0029AF08(buf, D_PAL_003CB370, n); fontPrintStr(dicSetStr(buf), 0x24, 0x6E); }
 #else
-{ D_01169A12 = n / 10 + JPS(0x10, 0x172); D_01169A14 = n % 10 + JPS(0x10, 0x172); D_01169A16 = 0xFFFF; D_01169A18 = 0; func_001BEE60(func_001C3FE0(D_011C1E80, JPS(V2001(PAL(0x9D, 0x40), 0x40), 0x4D)), 0x24, 0x6E); }
+{ D_01169A12 = n / 10 + JPS(0x10, 0x172); D_01169A14 = n % 10 + JPS(0x10, 0x172); D_01169A16 = 0xFFFF; D_01169A18 = 0; fontPrintStr(fontGetMesAdr(D_011C1E80, JPS(V2001(PAL(0x9D, 0x40), 0x40), 0x4D)), 0x24, 0x6E); }
 #endif
 for (n = W->x2B4F6[port], i = 0; i < 5; i++, n++) { if (n > fmax || (n == fmax && W->x2B506 >= 2)) break;
 if (n == 0 || n == fmax || NE(SV[n].p0, SV[n - 1].p0)) { Q(0x797, 0x79D) }
 if (n >= fmax - 1 || NE(SV[n].p0, SV[n + 1].p0)) { Q(0x7BD, 0x7B7) }
-func_001C1890(0x80, 0x80, 0x80, 0x80);
+fontSetColorDirect(0x80, 0x80, 0x80, 0x80);
 if (n == fmax) { if (W->x2B507 == 6) s = W->x2B50E; else if (W->x2B507 != 4) { s = func_0022A840(port); if (s == 3 && fmax == 0) return; W->x2B50E = s; } else if (n == W->x2B4FC[port]) s = 4; else s = W->x2B50E;
-if (D_012361E7 == 0xFF && W->x2B507 < 0 && W->x2B506 == 1 && n == W->x2B4FC[port]) { func_001C1830(4); s = 0x50; } else s = D_003777A0[s];
-func_00235D30(s, i * 40 + 0x96); break; }
+if (MemShare_gp_data_buf == 0xFF && W->x2B507 < 0 && W->x2B506 == 1 && n == W->x2B4FC[port]) { func_001C1830(4); s = 0x50; } else s = D_003777A0[s];
+mcDrawPlace(s, i * 40 + 0x96); break; }
 if (SV[n].flag & 0x80) { int no = SV[n].p0; if (no < 0 || no >= 99 || W->x2B3B1[port][no] == 7) msg = 0x22; else msg = 0x2D; }
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
-else if (n == W->x2B4FC[port] && (W->x2B509 == 0x27 || W->x2B509 == 0x2A || W->x2B509 == 0x43)) { func_001C1890(0x80, 0x80, 0x20, 0x80); msg = W->x2B509; }
+else if (n == W->x2B4FC[port] && (W->x2B509 == 0x27 || W->x2B509 == 0x2A || W->x2B509 == 0x43)) { fontSetColorDirect(0x80, 0x80, 0x20, 0x80); msg = W->x2B509; }
 #endif
-else if (SV[n].h6) { msg = SV[n].p2; func_00235EA0(&SV[n], i * 40 + 0x96); if (SV[n].flag & V2001(0x7F, 0x1F)) func_001C1830(4); else func_001C1890(0x80, 0x80, 0x80, 0x80); }
+else if (SV[n].h6) { msg = SV[n].p2; func_00235EA0(&SV[n], i * 40 + 0x96); if (SV[n].flag & V2001(0x7F, 0x1F)) func_001C1830(4); else fontSetColorDirect(0x80, 0x80, 0x80, 0x80); }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 else if (W->x2B507 == 4 && n == W->x2B4FC[port]) msg = 0x27;
 else if (W->x2B507 == 0xA && n == W->x2B4FC[port]) msg = 0x43;
 #endif
 else if (W->x2B507 == 4 || W->x2B507 == 0xA) msg = W->x2B50D;
-else if (D_012361E7 == 0xFF && W->x2B507 < 0 && W->x2B506 == 1 && n == W->x2B4FC[port]) { func_001C1830(4); msg = 0x50; }
+else if (MemShare_gp_data_buf == 0xFF && W->x2B507 < 0 && W->x2B506 == 1 && n == W->x2B4FC[port]) { func_001C1830(4); msg = 0x50; }
 else { if (W->x2B3B1[port][SV[n].p0] == 3 || W->x2B3B1[port][SV[n].p0] == 4) W->x2B50D = msg = 0x23; else W->x2B50D = msg = 0x36; }
-V2001(if (msg == 0xFF) msg = 0x50;, ) func_00235D30(msg, i * 40 + 0x96); }
-n = W->x2B4FC[port] - W->x2B4F6[port]; s = (s32)(40.0f * W->x2B510); func_00176040(0x4400000000008000LL, 0x5D10, 0xFFFF0004, 0); PK(0x46) PK((s64)(s32)(((func_002342B0() + 0x20) << 24) | 0x208080)) XY(0x7240, s + (n * 40 + 0x796)) XY(0x8DC0, s + (n * 40 + 0x7BD)) func_001760A0(); }
+V2001(if (msg == 0xFF) msg = 0x50;, ) mcDrawPlace(msg, i * 40 + 0x96); }
+n = W->x2B4FC[port] - W->x2B4F6[port]; s = (s32)(40.0f * W->x2B510); spkOpenDGiftag(0x4400000000008000LL, 0x5D10, 0xFFFF0004, 0); PK(0x46) PK((s64)(s32)(((mcGetBlinkAlpha() + 0x20) << 24) | 0x208080)) XY(0x7240, s + (n * 40 + 0x796)) XY(0x8DC0, s + (n * 40 + 0x7BD)) spkCloseGiftag(); }

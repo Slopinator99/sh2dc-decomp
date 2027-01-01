@@ -2,8 +2,8 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u8 p0[0x23]; u8 psm; u8 p24[0x1C]; u16 w, h42, h; } Im; typedef struct { u8 b[16]; } B16; typedef struct { u128 q; } V16; extern V16 D_002DF760;
-void func_0018EFD0(s32, s32); void func_0018F3F0(s32, s32); u64 func_002A85B8(void); u64 func_002A84F0(u64);
-void func_0018E7E0(Im *im, u128 *dst) {
+void d1sSync(s32, s32); void d2sSync(s32, s32); u64 func_002A85B8(void); u64 func_002A84F0(u64);
+void sh2gfw_GsExecStoreImage(Im *im, u128 *dst) {
     s32 qw;
     s32 n;
     s32 dm;
@@ -101,8 +101,8 @@ void func_0018E7E0(Im *im, u128 *dst) {
     if (remb) {
         *(u64 *)((u32)&im->w | 0x20000000) = (u64)(u16)w | ((s64)ah << 32);
     }
-    func_0018EFD0(0, -1);
-    func_0018F3F0(0, -1);
+    d1sSync(0, -1);
+    d2sSync(0, -1);
     old = func_002A84F0(func_002A85B8() | 0x200);
     *(volatile u64 *)0x12001000 = 2;
     *(volatile u32 *)0x10009020 = 7;

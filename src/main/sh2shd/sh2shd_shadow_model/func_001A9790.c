@@ -6,8 +6,8 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 /* */
-typedef struct { u8 p[0x84]; s32 x84; } E; typedef struct { s16 a[8]; } Hd; extern SubCharacter *D_003FF780; extern s16 D_01136660, D_01136620, D_01136618, D_01136610, D_011367F0, D_011367E4, D_011367E8, D_011367EA, D_011367EE, D_011367F4; extern V2001S(s16, s16, s8) D_011367E0; extern E *D_011367FC[]; extern s32 D_01101DE0; extern f32 D_01136650[4], D_01136640[4], D_01136630[4];
-s32 func_001BDA30(void); void func_00276450(s32 *, s32 *); s32 func_002765C0(s32); s32 func_001849B0(void); void func_0017B890(f32 *, f32 *, f32 *); s32 func_00276100(SubCharacter *, s32); void func_002730A0(SubCharacter *, s16 *, f32 *, f32 *, s32, s32, s32); s32 func_00275D70(SubCharacter *, s32, s32); void func_00272BF0(s16 *, s32); void func_002725E0(s16 *, s32, s32, f32 *, f32 *); s32 func_00126F40(void); s32 func_0018AEA0(s32, s32); void func_0018AFA0(E *); void func_00192870(E *, SubCharacter *, Hd *, u16, s16, s32, f32 *, f32 *, f32 *);
+typedef struct { u8 p[0x84]; s32 x84; } E; typedef struct { s16 a[8]; } Hd; extern SubCharacter *D_003FF780; extern s16 D_01136660, D_01136620, D_01136618, D_01136610, D_011367F0, D_011367E4, D_011367E8, D_011367EA, D_011367EE, D_011367F4; extern V2001S(s16, s16, s8) jms_added_flag; extern E *D_011367FC[]; extern s32 D_01101DE0; extern f32 D_01136650[4], D_01136640[4], D_01136630[4];
+s32 DramaDemoNumber(void); void get_map_id(s32 *, s32 *); s32 func_002765C0(s32); s32 sh2gfw_Get_NightOrDay(void); void sh2gde_getspotParams_for_Shadow(f32 *, f32 *, f32 *); s32 func_00276100(SubCharacter *, s32); void func_002730A0(SubCharacter *, s16 *, f32 *, f32 *, s32, s32, s32); s32 func_00275D70(SubCharacter *, s32, s32); void func_00272BF0(s16 *, s32); void func_002725E0(s16 *, s32, s32, f32 *, f32 *); s32 shBattleHuggedHuman(void); s32 utilHeapMalloc(s32, s32); void utilHeapFree(E *); void func_00192870(E *, SubCharacter *, Hd *, u16, s16, s32, f32 *, f32 *, f32 *);
 static inline void nrm(register f32 *v) { asm { ASM_NOREORDER
  lqc2 vf4, 0(v)
  vmul.xyz vf5, vf4, vf4
@@ -60,18 +60,18 @@ static inline void cpy(register f32 *o, register f32 *a) { asm { ASM_NOREORDER
  } }
 #define IN(lo, hi) (a->kind >= lo && a->kind <= hi)
 typedef f32 V4[4] __attribute__((aligned(16)));
-s32 func_001A9790(SubCharacter *a, Hd *raw, s16 kind, f32 *lp, f32 *ld, f32 *lr) { s32 m, g; Hd h __attribute__((aligned(16))); s32 i; s32 demo; V4 lv; V4 chr; V4 cam; demo = func_001BDA30(); func_00276450(&m, &g);
- if (IN(0x200, 0x2FF) && func_002765C0(m) && func_001849B0()) { func_0017B890(lv, chr, cam); chr[1] = 0.0f; nrm(chr); sub((f32 *)(ShVec4 *)&a->pos, lv, (f32 *)(ShVec4 *)&D_003FF780->pos); lv[1] = 0.0f; nrm(lv); if (dot(lv, chr) < 0.0f) return 1; }
+s32 sh2shd_add_char(SubCharacter *a, Hd *raw, s16 kind, f32 *lp, f32 *ld, f32 *lr) { s32 m, g; Hd h __attribute__((aligned(16))); s32 i; s32 demo; V4 lv; V4 chr; V4 cam; demo = DramaDemoNumber(); get_map_id(&m, &g);
+ if (IN(0x200, 0x2FF) && func_002765C0(m) && sh2gfw_Get_NightOrDay()) { sh2gde_getspotParams_for_Shadow(lv, chr, cam); chr[1] = 0.0f; nrm(chr); sub((f32 *)(ShVec4 *)&a->pos, lv, (f32 *)(ShVec4 *)&D_003FF780->pos); lv[1] = 0.0f; nrm(lv); if (dot(lv, chr) < 0.0f) return 1; }
  if (demo) { if (func_00276100(a, demo)) return 1; func_002730A0(a, &kind, lp, ld, demo, m, g); } else { if (func_00275D70(a, m, g)) return 1; func_002730A0(a, &kind, lp, ld, demo, m, g); }
  if (kind == 9) return 1;
  if (IN(0x100, 0x103)) { if (demo) func_00272BF0(&D_01136660, demo); else func_002725E0(&D_01136660, a->kind, kind, lp, ld); if (D_01136660 == -1) D_01136660 = kind; if (D_01136660 == 9) return 1; D_01136620 = 1; }
  else if (IN(0x800, V2001(0x80A, 0x808))) { if (D_01136620 == 0) return 1; kind = D_01136660; D_01136618 = a->kind; }
- else if (IN(0x200, 0x2FF)) { if (((a->battle.status >> 1) & 1) || ((a->battle.status >> 2) & 1)) { if (a->kind != 0x203 && !(m == 0xD && g == 0x19)) return 1; } if (a->kind == 0x204 && kind == 0 && func_00126F40()) { V4 t; scl(-250.0f, ld, t); add(lp, lp, t); D_01136610 = 1; } }
+ else if (IN(0x200, 0x2FF)) { if (((a->battle.status >> 1) & 1) || ((a->battle.status >> 2) & 1)) { if (a->kind != 0x203 && !(m == 0xD && g == 0x19)) return 1; } if (a->kind == 0x204 && kind == 0 && shBattleHuggedHuman()) { V4 t; scl(-250.0f, ld, t); add(lp, lp, t); D_01136610 = 1; } }
  if (D_011367F0 >= 0x10) return 1; h = *raw; for (i = 0; i <= 0x10; i++) { if (D_011367FC[i] == 0) break; } if (i == 0x10) return 1;
- D_011367FC[i] = (E *)func_0018AEA0(D_01101DE0, 0x90); if (D_011367FC[i] == 0) return 1; if (h.a[2] <= 0) return 1; D_011367FC[i]->x84 = func_0018AEA0(D_01101DE0, h.a[2] * 0x70); if (D_011367FC[i]->x84 == 0) { func_0018AFA0(D_011367FC[i]); return 1; }
+ D_011367FC[i] = (E *)utilHeapMalloc(D_01101DE0, 0x90); if (D_011367FC[i] == 0) return 1; if (h.a[2] <= 0) return 1; D_011367FC[i]->x84 = utilHeapMalloc(D_01101DE0, h.a[2] * 0x70); if (D_011367FC[i]->x84 == 0) { utilHeapFree(D_011367FC[i]); return 1; }
  D_011367F0++;
  if (IN(0x100, 0x103) && D_01136660 >= 0) { func_00192870(D_011367FC[i], a, raw, a->kind, a->id, D_01136660, lp, ld, lr); kind = D_01136660; cpy(D_01136650, lp); cpy(D_01136640, ld); cpy(D_01136630, lr); }
  else if (IN(0x800, V2001(0x80A, 0x808))) func_00192870(D_011367FC[i], a, raw, a->kind, a->id, kind, D_01136650, D_01136640, D_01136630);
  else func_00192870(D_011367FC[i], a, raw, a->kind, a->id, kind, lp, ld, lr);
  switch (kind) { case 0: case 6: case 7: case 8: D_011367E4++; break; case 1: case 2: case 3: D_011367E8++; break; case 4: D_011367EA++; break; case 5: D_011367EE++; break; }
- if (IN(0x200, 0x2FF)) D_011367F4++; D_011367E0 = 1; return 1; }
+ if (IN(0x200, 0x2FF)) D_011367F4++; jms_added_flag = 1; return 1; }

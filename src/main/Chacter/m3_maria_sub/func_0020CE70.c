@@ -24,17 +24,17 @@ struct _CL_HITPOLY_COLUMN
 	int flg;
 	float p[4][2];
 };
-_AnimeInfo* func_00120DB0();
-int func_0013D2B0();
-void func_0020CE70(_CL_HITPOLY_COLUMN* mov, _CL_HITPOLY_COLUMN* atk, float* mov_z, float* atk_z);
-extern unsigned int D_011C1900[9];
+_AnimeInfo* shCharacterAnimeGetInfo();
+int clPermitColumnExpansion();
+void MariaSetColumn_SetTarget(_CL_HITPOLY_COLUMN* mov, _CL_HITPOLY_COLUMN* atk, float* mov_z, float* atk_z);
+extern unsigned int pmaria_sub_status_flag[9];
 extern unsigned char D_011C1A3A;
 extern unsigned char D_011C1C90;
 extern unsigned char D_011C1C95;
 extern f32 D_011C1BFC;
 extern f32 D_011C1C2C;
 
-void func_0020CE70(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, f32 *mov_z, f32 *atk_z) {
+void MariaSetColumn_SetTarget(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, f32 *mov_z, f32 *atk_z) {
     _AnimeInfo *temp_v0;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -43,7 +43,7 @@ void func_0020CE70(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, f32 *mov_z,
     f32 temp_f0_5;
     f32 temp_f0_6;
 
-    temp_v0 = func_00120DB0(*D_011C1900);
+    temp_v0 = shCharacterAnimeGetInfo(*pmaria_sub_status_flag);
     atk->p[1][1] = 1.0f;
     mov->p[1][1] = 1.0f;
     atk->p[0][0] = 0.0f;
@@ -52,24 +52,24 @@ void func_0020CE70(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, f32 *mov_z,
     mov->p[3][0] = 0.0f;
     mov->p[3][1] = D_011C1BFC;
     atk->p[3][1] = D_011C1C2C;
-    temp_f0 = M2C_FIELD(*D_011C1900, f32 *, 0x20);
+    temp_f0 = M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x20);
     atk->p[0][0] = temp_f0;
     mov->p[0][0] = temp_f0;
-    temp_f0_2 = M2C_FIELD(*D_011C1900, f32 *, 0x28);
+    temp_f0_2 = M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x28);
     atk->p[1][0] = temp_f0_2;
     mov->p[1][0] = temp_f0_2;
     if (D_011C1C90 != 0) {
-        temp_f0_3 = -50.0f + M2C_FIELD(*D_011C1900, f32 *, 0x24);
+        temp_f0_3 = -50.0f + M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x24);
         atk->p[0][1] = temp_f0_3;
         mov->p[0][1] = temp_f0_3;
-        temp_f0_4 = -150.0f + M2C_FIELD(*D_011C1900, f32 *, 0x24);
+        temp_f0_4 = -150.0f + M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x24);
         atk->p[2][1] = temp_f0_4;
         mov->p[2][1] = temp_f0_4;
     } else {
-        temp_f0_5 = -50.0f + M2C_FIELD(*D_011C1900, f32 *, 0x24);
+        temp_f0_5 = -50.0f + M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x24);
         atk->p[0][1] = temp_f0_5;
         mov->p[0][1] = temp_f0_5;
-        temp_f0_6 = -800.0f + M2C_FIELD(*D_011C1900, f32 *, 0x24);
+        temp_f0_6 = -800.0f + M2C_FIELD(*pmaria_sub_status_flag, f32 *, 0x24);
         atk->p[2][1] = temp_f0_6;
         mov->p[2][1] = temp_f0_6;
     }
@@ -86,7 +86,7 @@ void func_0020CE70(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, f32 *mov_z,
         }
         break;
     }
-    if (func_0013D2B0() == 0) {
+    if (clPermitColumnExpansion() == 0) {
         if (D_011C1C95 == 1) {
             atk->p[3][1] = 50.0f;
             mov->p[3][1] = 50.0f;

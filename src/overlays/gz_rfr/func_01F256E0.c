@@ -15,7 +15,7 @@ extern f32 D_01F25CF0[4];
 extern f32 D_01F25D00[4];
 void func_2BDE38(f32 *, f32 *);
 void func_2BDC48(f32 *, f32 *);
-void func_183AE0(f32 *, f32 *, s32);
+void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 
 void func_01F256E0(void) {
     f32 a[4];
@@ -38,6 +38,6 @@ void func_01F256E0(void) {
     func_2BDE38(D_01F25CC0, D_01F25CA0);
     func_2BDE38(D_01F25CA0, b);
     func_2BDC48(b, b);
-    func_183AE0(a, D_01F25CF0, 1);
-    func_183AE0(b, D_01F25D00, 2);
+    sh2gfw_Set_PallarelLight(a, D_01F25CF0, 1);
+    sh2gfw_Set_PallarelLight(b, D_01F25D00, 2);
 }

@@ -18,8 +18,8 @@ typedef struct {
     f32 b[4];
     f32 d[4];
 } Obj;
-f32 func_001757A0(void);
-s32 func_00175770(void);
+f32 shRandF(void);
+s32 shRandI(void);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -52,9 +52,9 @@ void func_00215180(Obj *arg0, register f32 *src) {
         lq t7, 0(c)
         sq t7, 0(o)
     }
-    e->a[0] = e->c.f[0] + 500.0f * ((func_001757A0() - 0.5f) / 10.0f);
-    e->b[2] = e->c.f[2] + 500.0f * ((func_001757A0() - 0.5f) / 10.0f);
-    e->d[0] = e->c.f[0] + 500.0f * ((func_001757A0() - 0.5f) / 10.0f);
-    e->d[2] = e->c.f[2] + 500.0f * ((func_001757A0() - 0.5f) / 10.0f);
-    e->n = func_00175770() % 2;
+    e->a[0] = e->c.f[0] + 500.0f * ((shRandF() - 0.5f) / 10.0f);
+    e->b[2] = e->c.f[2] + 500.0f * ((shRandF() - 0.5f) / 10.0f);
+    e->d[0] = e->c.f[0] + 500.0f * ((shRandF() - 0.5f) / 10.0f);
+    e->d[2] = e->c.f[2] + 500.0f * ((shRandF() - 0.5f) / 10.0f);
+    e->n = shRandI() % 2;
 }

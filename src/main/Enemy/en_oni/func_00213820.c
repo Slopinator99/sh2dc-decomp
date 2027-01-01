@@ -7,15 +7,15 @@
 /* enONICanSeeCharacter (src/Enemy/en_oni.c, beta debug symbols, align) */
 
 f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
-f32 func_00213EB0(void);
-f32 func_00146190(f32 *, f32 *);
-f32 func_001461D0(f32, f32);
+f32 enONIGetFeelRange(void);
+f32 enCalcDirection(f32 *, f32 *);
+f32 enCalcAngleDifference(f32, f32);
 extern s32 D_0058B2DC;
 
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-s32 func_00213820(EnLOCAL_DATA *arg0, SubCharacter *m) {
+s32 enONICanSeeCharacter(EnLOCAL_DATA *arg0, SubCharacter *m) {
     register f32 *q;
     register f32 *p;
     f32 a;
@@ -48,12 +48,12 @@ s32 func_00213820(EnLOCAL_DATA *arg0, SubCharacter *m) {
         nop
 #endif
     }
-    if (d > func_00213EB0()) {
+    if (d > enONIGetFeelRange()) {
         return 0;
     }
     u = &e->scp->pos.x;
-    a = func_00146190(p, u);
-    a = func_001461D0(a, e->scp->rot.y);
+    a = enCalcDirection(p, u);
+    a = enCalcAngleDifference(a, e->scp->rot.y);
     if (d < 1250.0f && a < 0.17453292f) {
         return 2;
     }

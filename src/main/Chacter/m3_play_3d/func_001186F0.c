@@ -34,21 +34,21 @@ struct _anon_anime_0
 {
 	float d[4][4];
 };
-void func_00117FA0(SubCharacter* p, float* spd);
-void func_001186F0();
-void func_00201B40();
+void lower_rround_3d_nata(SubCharacter* p, float* spd);
+void lower_rround_3d();
+void PlayerSpeedDownToStand();
 extern f32 D_003FFBF4;
 extern u8 D_003FFC0A;
 extern unsigned char D_003FFCAC;
 extern float D_003FFD48;
 extern u8 D_003FFAAD;
 
-void func_001186F0(SubCharacter *p) {
+void lower_rround_3d(SubCharacter *p) {
     f32 sp2C;
     f32 var_f1;
 
     if (D_003FFCAC == 8) {
-        func_00117FA0(p, &sp2C);
+        lower_rround_3d_nata(p, &sp2C);
     } else {
         switch (D_003FFC0A) {
         case 1:
@@ -62,7 +62,7 @@ void func_001186F0(SubCharacter *p) {
             sp2C *= 1.5f;
         }
     }
-    func_00201B40(p);
+    PlayerSpeedDownToStand(p);
     var_f1 = p->rot.y + (sp2C * D_003FFD48);
     p->rot.y = (var_f1 > 3.1415927f) ? var_f1 - 6.2831855f : ((var_f1 < -3.1415927f) ? 6.2831855f + var_f1 : var_f1);
 }

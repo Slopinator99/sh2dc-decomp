@@ -8,15 +8,15 @@ typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
 extern s32 D_0117FB48, D_0117FD00, D_0117FD04, D_0117FD08, D_0117FD10, D_0117FD84, D_0117FD88, D_0117FCE8, D_0117FCE0; extern f32 D_0117FD0C, D_0117FD14;
 typedef struct { s32 a[8]; } T8; typedef struct { s32 a[12]; } T12; extern volatile s32 D_0117FD18[], D_0117FD1C[]; extern T8 D_00366870[]; extern T12 D_00366B00[]; extern s32 D_0036689C, D_003668BC; extern s16 D_003669C8[]; typedef struct { s8 p[V2001(0x2B514, 0x1FB74)]; f32 t; } Wk; extern Wk *volatile D_011F3300;
-void func_001CED30(s32); void func_001CEB10(s32); void func_001CF0E0(s32, s16 *, s16 *); void func_001CD840(s16, s16, s16); s32 func_00226DF0(void); f32 func_00206960(void);
+void func_001CED30(s32); void titleChangeSpriteColor2(s32); void func_001CF0E0(s32, s16 *, s16 *); void titleDrawSprite(s16, s16, s16); s32 func_00226DF0(void); f32 shGetDT(void);
 static inline f32 inc(f32 x) {
     return D_011F3300->t += x;
 }
 static inline void put(s16 *y, s32 i, s32 m) {
-    func_001CD840(-0x60, y[i], m + 1);
+    titleDrawSprite(-0x60, y[i], m + 1);
 }
 static inline void put2(s16 y, s32 m) {
-    func_001CD840(-0x60, y, m + 1);
+    titleDrawSprite(-0x60, y, m + 1);
 }
 static inline void lim(Wk *w) {
     if (w->t >= 1.0f) {
@@ -42,7 +42,7 @@ static inline void cpk2(T8 *d, T12 *s, s32 k) {
     s32 v = s->a[k];
     d->a[k] = v;
 }
-void func_001CDB90(s32 flag) {
+void titleDrawMainMenu(s32 flag) {
     struct { s16 cpos[8], cposy[8]; } l;
     s16 efp[7];
     s16 x;
@@ -99,11 +99,11 @@ void func_001CDB90(s32 flag) {
             k[D_00366870[D_0117FD18[D_0117FD08]].a] = k[D_00366B00[D_0117FD18[D_0117FD08]].a];
         }
     }
-    func_001CEB10(0xB);
+    titleChangeSpriteColor2(0xB);
     func_001CF0E0(D_0117FD18[D_0117FD08], &x, D_003669C8);
-    func_001CD840(x, *(l.cposy + D_0117FD08 - 1), 0xB);
+    titleDrawSprite(x, *(l.cposy + D_0117FD08 - 1), 0xB);
     if (func_00226DF0()) {
-        dt = 0.7f * func_00206960();
+        dt = 0.7f * shGetDT();
         wp = D_011F3300;
         wp->t = wp->t + dt;
         wq = D_011F3300;
@@ -128,27 +128,27 @@ void func_001CDB90(s32 flag) {
         D_011F3300->t = 0.0f;
     }
     if (D_0117FB48 == 2) {
-        func_001CD840(-0x60, l.cposy[0], 3);
-        func_001CD840(-0x60, l.cposy[1], 0xE);
-        func_001CD840(-0x63, l.cposy[2], 0xD);
+        titleDrawSprite(-0x60, l.cposy[0], 3);
+        titleDrawSprite(-0x60, l.cposy[1], 0xE);
+        titleDrawSprite(-0x63, l.cposy[2], 0xD);
     } else if (D_0117FB48 == 1) {
         for (i = 0; i < 2; i++) {
             if (D_0117FD1C[i] != -1) {
                 m = D_0117FD1C[i] - 1;
-                func_001CD840(-0x60, l.cposy[i], m + 1);
+                titleDrawSprite(-0x60, l.cposy[i], m + 1);
             }
         }
-        func_001CD840(-0x60, l.cposy[2], 3);
-        func_001CD840(-0x60, l.cposy[3], 0xE);
-        func_001CD840(-0x60, l.cposy[4], 0x10);
-        func_001CD840(-0x63, l.cposy[5], 0xD);
-        func_001CD840(-0x60, l.cposy[6], 0xF);
-        func_001CD840(-0x60, l.cposy[7], 4);
+        titleDrawSprite(-0x60, l.cposy[2], 3);
+        titleDrawSprite(-0x60, l.cposy[3], 0xE);
+        titleDrawSprite(-0x60, l.cposy[4], 0x10);
+        titleDrawSprite(-0x63, l.cposy[5], 0xD);
+        titleDrawSprite(-0x60, l.cposy[6], 0xF);
+        titleDrawSprite(-0x60, l.cposy[7], 4);
     } else {
         for (i = 0; i < 4; i++) {
             if (D_0117FD1C[i] != -1) {
                 m = D_0117FD1C[i] - 1;
-                func_001CD840(-0x60, l.cposy[i], m + 1);
+                titleDrawSprite(-0x60, l.cposy[i], m + 1);
             }
         }
     }

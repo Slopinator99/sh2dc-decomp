@@ -1,5 +1,5 @@
 extern char D_01136670[], D_01136672[], D_01136674[];
-int func_001ADBD0(int a0, int a1) {
+int sh2shd_off_obj(int a0, int a1) {
     int i;
     int j;
     for (i = 0; i < 4; i++) {

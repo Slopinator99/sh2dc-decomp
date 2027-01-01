@@ -117,24 +117,24 @@ union fsFileIndex
 	_anon_data_bg_1 index;
 	unsigned long long pack;
 };
-void func_00244770();
-int func_00265CB0();
-int func_00265D20();
-int func_00265FC0();
-int func_002662F0();
+void BgCharaMan();
+int _loadBgMem_ClearRequest();
+int loadBgMem_SetRequest();
+int _loadBgMem_SyncLoadUnits();
+int loadBgMem_LoadRequest();
 s32 func_00285970(f32);
 void func_00285AE0();
-void func_002862D0();
-void func_00286520();
+void setslot();
+void LoadBgCharaLoadSync();
 extern int D_003A8240;
 extern int D_003A82A0;
 extern _loadBgMem_CacheCtrl D_003A81A8;
 
-void func_00286520(void) {
+void LoadBgCharaLoadSync(void) {
     func_00285AE0();
-    func_002862D0(func_00285970(250.0f));
-    func_00265CB0(D_003A82A0);
-    func_00265D20(D_003A82A0, &D_003A8240);
-    func_00265FC0(D_003A82A0);
-    func_00244770(func_002662F0(D_003A82A0, &D_003A81A8, 2, 1, M2C_ERROR(/* Read from unset register $a4 */), M2C_ERROR(/* Read from unset register $a5 */), M2C_ERROR(/* Read from unset register $a6 */), M2C_ERROR(/* Read from unset register $a7 */)));
+    setslot(func_00285970(250.0f));
+    _loadBgMem_ClearRequest(D_003A82A0);
+    loadBgMem_SetRequest(D_003A82A0, &D_003A8240);
+    _loadBgMem_SyncLoadUnits(D_003A82A0);
+    BgCharaMan(loadBgMem_LoadRequest(D_003A82A0, &D_003A81A8, 2, 1, M2C_ERROR(/* Read from unset register $a4 */), M2C_ERROR(/* Read from unset register $a5 */), M2C_ERROR(/* Read from unset register $a6 */), M2C_ERROR(/* Read from unset register $a7 */)));
 }

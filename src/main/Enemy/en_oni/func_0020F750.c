@@ -11,24 +11,24 @@ extern T5F D_003745E0;
 extern T5F D_00374600;
 extern T5S D_00374618;
 extern EnLOCAL_DATA D_00588F10[];
-extern f32 D_011C1D98;
-s32 func_00144AD0(void);                  /* enGetMode */
-void func_00145510(EnLOCAL_DATA *, f32, f32, f32, f32); /* enSetSize */
-s16 func_00146B90(s32);                   /* enCalcTimer */
-void func_00145ED0(EnLOCAL_DATA *);            /* enFlagSetMoved */
-void func_0014AB90(s32, f32 *, f32);      /* enSoundCall */
+extern f32 warp_check;
+s32 enGetMode(void);                  /* enGetMode */
+void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); /* enSetSize */
+s16 enCalcTimer(s32);                   /* enCalcTimer */
+void enFlagSetMoved(EnLOCAL_DATA *);            /* enFlagSetMoved */
+void enSoundCall(s32, f32 *, f32);      /* enSoundCall */
 void func_00144D60(EnLOCAL_DATA *, s32);
 void func_00213A60(EnLOCAL_DATA *, s32);
-void func_00145FB0(EnLOCAL_DATA *);            /* enFlagSetNoDamage */
-void func_00145FF0(EnLOCAL_DATA *);            /* enFlagSetDead */
+void enFlagSetNoDamage(EnLOCAL_DATA *);            /* enFlagSetNoDamage */
+void enFlagSetDead(EnLOCAL_DATA *);            /* enFlagSetDead */
 void func_00144DA0(EnLOCAL_DATA *, f32, f32);
-s32 func_001457B0(EnLOCAL_DATA *);             /* enCheckSleepIn */
-void func_00145960(EnLOCAL_DATA *);            /* enSleepIn */
+s32 enCheckSleepIn(EnLOCAL_DATA *);             /* enCheckSleepIn */
+void enSleepIn(EnLOCAL_DATA *);            /* enSleepIn */
 
-void func_0020F750(EnLOCAL_DATA *dp) {
+void enONIInitData(EnLOCAL_DATA *dp) {
     T5F a = D_003745E0;
     T5F b = D_00374600;
-    s32 m = func_00144AD0();
+    s32 m = enGetMode();
     f32 s;
     f32 t;
 
@@ -37,28 +37,28 @@ void func_0020F750(EnLOCAL_DATA *dp) {
     dp->type = 3;
     {
         f32 h = 900.0f;
-        func_00145510(dp, 250.0f, h, 800.0f, 850.0f);
+        enSetSize(dp, 250.0f, h, 800.0f, 850.0f);
     }
     t = b.v[m];
     switch (dp->scp->en_first_status) {
     case 15:
         {
             f32 w = 800.0f;
-            func_00145510(dp, 350.0f, 900.0f, w, 850.0f);
+            enSetSize(dp, 350.0f, 900.0f, w, 850.0f);
         }
         dp->kind2 = 4;
         dp->mlv = 0;
         dp->type = 4;
         dp->sslv = 1;
-        dp->u.oni.timer2 = func_00146B90(180);
+        dp->u.oni.timer2 = enCalcTimer(180);
         s = 1000000.0f;
         t *= 0.5f;
-        func_00145ED0(dp);
+        enFlagSetMoved(dp);
         dp->flag |= 0x400;
         {
             f32 v = 1.0f;
             f32 *q = &dp->scp->pos.x;
-            func_0014AB90(0x3EF7, q, v);
+            enSoundCall(0x3EF7, q, v);
         }
         break;
     case 6: {
@@ -83,9 +83,9 @@ void func_0020F750(EnLOCAL_DATA *dp) {
             }
         }
         dp->u.oni.id = n;
-        iv = c.v[func_00144AD0()];
+        iv = c.v[enGetMode()];
         ITOF_N(iv, cf);
-        D_011C1D98 = (f32)(n + 1) * cf;
+        warp_check = (f32)(n + 1) * cf;
         func_00144D60(dp, 1);
         break;
     }
@@ -94,8 +94,8 @@ void func_0020F750(EnLOCAL_DATA *dp) {
         dp->type = 4;
         dp->flag |= 0x8400;
         func_00213A60(dp, 15);
-        func_00145FB0(dp);
-        func_00145FF0(dp);
+        enFlagSetNoDamage(dp);
+        enFlagSetDead(dp);
         dp->mlv = 11;
         dp->slv = 0;
         s = 1.0f;
@@ -105,11 +105,11 @@ void func_0020F750(EnLOCAL_DATA *dp) {
         dp->slv = 0;
         dp->sslv = 0;
         s = 1000000.0f;
-        func_00145ED0(dp);
+        enFlagSetMoved(dp);
         break;
     }
     func_00144DA0(dp, s, t);
-    if (func_001457B0(dp) != 0) {
-        func_00145960(dp);
+    if (enCheckSleepIn(dp) != 0) {
+        enSleepIn(dp);
     }
 }

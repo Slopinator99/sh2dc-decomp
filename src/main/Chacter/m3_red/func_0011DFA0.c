@@ -7,18 +7,18 @@
 #define NULL ((void *)0)
 
 void func_0011DF90(SubCharacter *);
-s32 func_00279170(void);
-void func_0011FFC0(SubCharacter *, s32);
-void func_0011E230(SubCharacter *, s32, s32);
+s32 PlayerNowDemoEventMode(void);
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void shCharacterEnemyREDAnimeSetP(SubCharacter *, s32, s32);
 void *func_001445C0(s32);
 void func_00144620(void *, SubCharacter *);
 void func_001200C0(SubCharacter *, s32);
-s32 func_0011ED60(s32, s32);
+s32 shCharacterGetSubCharacter(s32, s32);
 
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void func_0011DFA0(SubCharacter *arg0) {
+void EnemyREDFunction(SubCharacter *arg0) {
     SubCharacter *e;
     f32 p[4] __attribute__((aligned(16)));
     f32 r[4] __attribute__((aligned(16)));
@@ -45,9 +45,9 @@ void func_0011DFA0(SubCharacter *arg0) {
             sq t7, 0(d)
         }
         func_0011DF90(arg0);
-        if (func_00279170() == 0) {
-            func_0011FFC0(e, 1);
-            func_0011E230(e, 0x189D, 1);
+        if (PlayerNowDemoEventMode() == 0) {
+            SCAnimeTypeSwitch(e, 1);
+            shCharacterEnemyREDAnimeSetP(e, 0x189D, 1);
             if (e->status & 4) {
                 fx = func_001445C0(4);
                 if (fx != NULL) {
@@ -57,7 +57,7 @@ void func_0011DFA0(SubCharacter *arg0) {
                     e->enemy_p = NULL;
                 }
             }
-            e->battle.target = (SubCharacter *)func_0011ED60(0x100, -1);
+            e->battle.target = (SubCharacter *)shCharacterGetSubCharacter(0x100, -1);
         }
         func_001200C0(e, 1);
         d = &e->pos.x;

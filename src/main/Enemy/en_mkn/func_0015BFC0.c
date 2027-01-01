@@ -4,16 +4,16 @@
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define M2C_BITWISE(t, e) ((t)(e))
 #pragma fast_fptosi on
-s32 func_00144AD0();
+s32 enGetMode();
 
 typedef struct { f32 v[5]; } F5;
 extern F5 D_002D3840 __attribute__((aligned(16)));
 
-f32 func_0015BFC0(s8 *arg0) {
+f32 enMKNGetAttackSpeed(s8 *arg0) {
     F5 t __attribute__((aligned(16))) = D_002D3840;
     f32 s;
 
-    s = t.v[func_00144AD0(&t)];
+    s = t.v[enGetMode(&t)];
     s *= 0.75f + M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x16C) / 400.0f;
     M2C_FIELD(arg0, s16 *, 0xC) = M2C_BITWISE(s16, (4096.0f * s));
     return s;

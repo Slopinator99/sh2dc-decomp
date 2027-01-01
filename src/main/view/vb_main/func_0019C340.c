@@ -1,10 +1,10 @@
 /* vbSetWorldScreenMatrix (src/view/vb_main.c, beta debug symbols, exact) */
 #include "types.h"
 
-void func_00175D00(void *, void *, void *);
+void shMulMatrix(void *, void *, void *);
 extern s32 D_010F6CD0[16];
 extern s32 D_010F6D50[16];
-extern s32 D_010F6D10[16];
+extern s32 vbNRAAngRgl[16];
 
 void vbSetWorldScreenMatrix(void) {
     s32 m[16] __attribute__((aligned(16)));
@@ -23,5 +23,5 @@ void vbSetWorldScreenMatrix(void) {
         sq t6, 0x20(d)
         sq t7, 0x30(d)
     }
-    func_00175D00(D_010F6D50, D_010F6D10, m);
+    shMulMatrix(D_010F6D50, vbNRAAngRgl, m);
 }

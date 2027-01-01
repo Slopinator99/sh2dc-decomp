@@ -5,10 +5,10 @@
    defined earlier in the same file. func_00105B10 in between stays in asm. */
 #include "types.h"
 
-s16 func_0011ED50();     /* shCharacterGetModelID */
-s32 func_0011ECC0();     /* shCharacterGetAnimeAdrForDrama */
-void func_001202F0(s8 *, s32, s32, void *, s32); /* shCharacterAnimeSet */
-s32 func_001B8E10();     /* RoomNameJms */
+s16 shCharacterGetModelID();     /* shCharacterGetModelID */
+s32 shCharacterGetAnimeAdrForDrama();     /* shCharacterGetAnimeAdrForDrama */
+void shCharacterAnimeSet(s8 *, s32, s32, void *, s32); /* shCharacterAnimeSet */
+s32 RoomNameJms();     /* RoomNameJms */
 void func_00105B10();
 extern char D_003FF758;
 extern char D_003FF750;
@@ -24,14 +24,14 @@ static int func_00105AF0() {
 void func_00105C10(s8 *p) {
     switch (*(s32 *)(p + 0x14)) {
     case 0:
-        if (func_0011ED50(p) == 0x106) {
+        if (shCharacterGetModelID(p) == 0x106) {
             func_00105AF0(p);
-            func_001202F0(p, 0, 0, D_003BF11C, func_0011ECC0(p, 1));
+            shCharacterAnimeSet(p, 0, 0, D_003BF11C, shCharacterGetAnimeAdrForDrama(p, 1));
         }
         *(s32 *)(p + 0x14) += 1;
         break;
     case 1:
-        if (func_001B8E10() == 0x89) {
+        if (RoomNameJms() == 0x89) {
             func_00105B10(p);
         }
         break;

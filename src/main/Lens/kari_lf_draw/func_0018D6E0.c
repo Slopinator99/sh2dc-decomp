@@ -6,7 +6,7 @@ extern struct { long v; } D_0104CA60;
 void func_002BCCB8(void *, u128);
 void func_002BCEA8(void *, long);
 void func_002BCCD0(void *);
-void func_0018D6E0(void *p, I a, I b, I c, V d, V e) {
+void shLensFlareSpriteAddPacketGif(void *p, I a, I b, I c, V d, V e) {
     V q;
     float w;
     float s0;

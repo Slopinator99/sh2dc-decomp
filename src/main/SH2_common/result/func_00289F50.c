@@ -1,15 +1,15 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void func_00176040(u64, s32, s32, s32);
-void func_001760A0(u64);
+void spkOpenDGiftag(u64, s32, s32, s32);
+void spkCloseGiftag(u64);
 extern u64 *D_0064D810;
 
-void func_00289F50(void) {
+void clear_screen(void) {
     u64 v;
     u64 *p;
 
-    func_00176040(0x4400000000008000ULL, 0x5D10, 0x80000000, 0);
+    spkOpenDGiftag(0x4400000000008000ULL, 0x5D10, 0x80000000, 0);
     v = 6;
     p = D_0064D810;
     D_0064D810 = p + 1;
@@ -26,5 +26,5 @@ void func_00289F50(void) {
     p = D_0064D810;
     D_0064D810 = p + 1;
     *p = v;
-    func_001760A0(v);
+    spkCloseGiftag(v);
 }

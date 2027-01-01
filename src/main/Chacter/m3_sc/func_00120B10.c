@@ -3,7 +3,7 @@
 
 typedef struct { s8 pad[6]; u16 n; } Mot;
 typedef struct { s8 pad[0x2C]; u16 cur; u16 end; s8 pad30; s8 st; s8 pad32[2]; Mot *a; Mot *b; } Anm;
-s16 func_00120B10(s8 *dp, s32 mode) {
+s16 shCharacterAnimeFrameGet_(s8 *dp, s32 mode) {
     Anm *a;
 
     switch (mode) {

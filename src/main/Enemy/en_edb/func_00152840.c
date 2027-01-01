@@ -35,13 +35,13 @@ struct _anon_anime_0
 {
 	float d[4][4];
 };
-int func_001527A0();
-void func_00152840();
+int enEDBGetDefAfford();
+void enEDBAddAfford();
 
-void func_00152840(EnLOCAL_DATA *dp) {
+void enEDBAddAfford(EnLOCAL_DATA *dp) {
     s32 temp_v0;
 
-    temp_v0 = func_001527A0();
+    temp_v0 = enEDBGetDefAfford();
     if (temp_v0 < (M2C_FIELD(dp, s8 *, 0xE2) += 3)) {
         M2C_FIELD(dp, s8 *, 0xE2) = temp_v0;
     }

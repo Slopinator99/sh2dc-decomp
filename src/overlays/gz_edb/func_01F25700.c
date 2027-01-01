@@ -3,13 +3,13 @@
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_1D9AD0();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-void func_1D16A0();
-s32 func_1BACC0();
-void func_120EC0();
-void func_1D9D50();
-void func_19CED0();
+void shCharacter_Manage_Delete();
+s32 DramaDemoMain();
+void shCharacterPlayerModelToPlayable();
+void CharaAdminReCreate();
+void vcReturnPreAutoCamWork();
 extern s32 D_01F26860;
 extern s32 D_01F26864;
 extern s32 D_01F26890;
@@ -22,23 +22,23 @@ s32 func_01F25700(void) {
     switch (temp_v1) {
     case 0:
         D_01F26864 = *(s32 *)0x01F26B80;
-        func_1D9AD0(0);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(PL, 1);
-        func_1D16A0(0, 0x205, 0xE);
+        shCharacter_Manage_Delete(0, 0x205, 0xE);
         ST(0x16);
     case 0x16:
-        if (func_1BACC0(&D_01F26860) != 0) {
+        if (DramaDemoMain(&D_01F26860) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_1D9AD0(0xF);
+        CharaAdminPlayableDisplay(0xF);
         func_11FEC0(PL, 0);
-        func_120EC0();
-        func_1D16A0(0, 0x205, 0);
-        func_1D16A0(0, 0x42A, 0);
-        func_1D9D50(0x429, 0, 0, &D_01F26890, &D_01F268A0, 0);
-        func_19CED0(1);
+        shCharacterPlayerModelToPlayable();
+        shCharacter_Manage_Delete(0, 0x205, 0);
+        shCharacter_Manage_Delete(0, 0x42A, 0);
+        CharaAdminReCreate(0x429, 0, 0, &D_01F26890, &D_01F268A0, 0);
+        vcReturnPreAutoCamWork(1);
         return 1;
     }
     return 0;

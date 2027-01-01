@@ -3,24 +3,24 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x44]; f32 unk44, unk48; } W;
-f32 func_001751B0(f32);
+f32 shAngleRegulate(f32);
 static inline f32 clampf(f32 v, f32 lo, f32 hi) {
     return v < lo ? lo : (v > hi ? hi : v);
 }
-void func_001A4270(f32 *cam, f32 *btm, f32 *top, W *w) {
+void vcAdjCamOfsAngByCharaInScreen(f32 *cam, f32 *btm, f32 *top, W *w) {
     f32 y;
     f32 b;
     f32 ax;
     f32 t;
     f32 ay;
 
-    y = func_001751B0(top[1] - cam[1]);
-    b = func_001751B0(btm[0] - cam[0]);
-    t = func_001751B0(top[0] - cam[0]);
+    y = shAngleRegulate(top[1] - cam[1]);
+    b = shAngleRegulate(btm[0] - cam[0]);
+    t = shAngleRegulate(top[0] - cam[0]);
     if (y > w->unk48) {
-        ay = func_001751B0(y - w->unk48);
+        ay = shAngleRegulate(y - w->unk48);
     } else if (y < -w->unk48) {
-        ay = func_001751B0(y + w->unk48);
+        ay = shAngleRegulate(y + w->unk48);
     } else {
         ay = 0.0f;
     }

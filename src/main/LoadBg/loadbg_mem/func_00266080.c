@@ -3,9 +3,9 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-s32 func_00265370();
+s32 _loadBgMem_CmpUnitLR();
 
-s32 func_00266080(s8 *arg0, s32 *arg1) {
+s32 loadBgMem_CheckRequest(s8 *arg0, s32 *arg1) {
     s32 temp_v0;
     s32 var_s0;
     s32 var_s1;
@@ -25,7 +25,7 @@ s32 func_00266080(s8 *arg0, s32 *arg1) {
     var_s3 = 0;
     var_s4 = 0;
     while (var_s2 > 0) {
-        temp_v0 = func_00265370(var_s0, var_s1);
+        temp_v0 = _loadBgMem_CmpUnitLR(var_s0, var_s1);
         switch (temp_v0) {
         case 3:
             var_s3 += 1;

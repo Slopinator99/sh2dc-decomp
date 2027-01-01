@@ -1,17 +1,17 @@
 /* MoviePlayOPMovie (src/movie/movie_main.c, beta debug symbols, gap) */
 #include "types.h"
 
-s32 func_0027D630();
-s32 func_0027D790();
-s32 func_0027DBC0();
-s32 func_00280AA0();
-s32 func_00280B30();
-s32 func_00280B50();
-s32 func_00280CC0();
-s32 func_002819A0();
-s32 func_002819C0();
+s32 MovieTitlePreSet();
+s32 MovieWaitReady();
+s32 movieSetSubTitleData();
+s32 pssInit();
+s32 pssExit();
+s32 pssSetControlData();
+s32 pssMain();
+s32 pssGetPssAbortFlag();
+s32 pssSetMaskSwitch();
 s32 func_002819F0();
-s32 func_002890C0();
+s32 MemShareWaitRealloc();
 extern s32 D_003D2B78;
 extern s32 D_003D2B80;
 extern s32 D_01101B88;
@@ -24,17 +24,17 @@ extern s32 D_01221E70;
 extern s32 D_01221E78;
 extern u8 D_012361E5;
 
-s32 func_0027D810(void) {
+s32 MoviePlayOPMovie(void) {
     s32 var_s0;
 
     var_s0 = 1;
     switch (D_01101B88) {
     case 0:
-        func_002890C0(0);
+        MemShareWaitRealloc(0);
         if (D_012361E5 != 0) {
-            func_0027D630(&D_003D2B80);
+            MovieTitlePreSet(&D_003D2B80);
         } else {
-            func_0027D630(&D_003D2B78);
+            MovieTitlePreSet(&D_003D2B78);
         }
         D_01101B88 += 1;
         D_01101B8C = 0;
@@ -44,7 +44,7 @@ s32 func_0027D810(void) {
         D_01101B9C = 0;
         break;
     case 1:
-        if (func_0027D790() != 0) {
+        if (MovieWaitReady() != 0) {
             D_01101B88 += 1;
             D_01101B8C = 0;
             D_01101B90 = 0;
@@ -57,20 +57,20 @@ s32 func_0027D810(void) {
         if (D_01221E70 != 0) {
             var_s0 = 0;
         } else {
-            func_00280AA0();
-            func_002819C0(1);
-            func_00280B50(2, 0, 0);
-            func_0027DBC0(0, 0, 0);
+            pssInit();
+            pssSetMaskSwitch(1);
+            pssSetControlData(2, 0, 0);
+            movieSetSubTitleData(0, 0, 0);
             do {
                 func_002819F0();
-                func_00280B50(2, 0, 0);
-            } while (func_00280CC0() != 0);
-            if (func_002819A0() == 1) {
+                pssSetControlData(2, 0, 0);
+            } while (pssMain() != 0);
+            if (pssGetPssAbortFlag() == 1) {
                 var_s0 = -1;
             } else {
                 var_s0 = 0;
             }
-            func_00280B30();
+            pssExit();
         }
         break;
     }

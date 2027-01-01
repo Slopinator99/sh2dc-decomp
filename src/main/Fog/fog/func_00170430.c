@@ -5,13 +5,13 @@
 typedef struct { s8 pad[0x28]; u64 key; } __attribute__((aligned(16))) Obj;
 extern s16 D_005BA3E8;
 extern s8 D_005A4590[];
-Obj *func_00170510();
-void func_00170430(u64 key) {
+Obj *fogGetObj();
+void fogEraseObj(u64 key) {
     register Obj *d;
     register Obj *s;
     s16 n;
 
-    d = func_00170510();
+    d = fogGetObj();
     if (d != NULL) {
         n = --D_005BA3E8;
         s = (Obj *)(D_005A4590 + n * 0x30 + 0x13D80);

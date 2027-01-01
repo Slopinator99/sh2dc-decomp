@@ -1,4 +1,4 @@
-asm void func_001B1940(void) {
+asm void EventCheckLookLine(void) {
     .set noreorder
     .word 0x27BDFFD0 /* addiu      $sp, $sp, -0x30 */
     .word 0x27A20000 /* addiu      $v0, $sp, 0x0 */

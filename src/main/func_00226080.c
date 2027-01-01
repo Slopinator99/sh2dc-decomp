@@ -89,8 +89,8 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 typedef struct { s32 flag; s8 p4, slot, slot2, p7; s32 id; s32 fd; } Mj; extern Mj D_011F3310;
-void func_00225480(s8); void func_002246B0(void); void func_00224760(void); void func_00229560(s8); void func_0022C020(s8, s16); void func_00237EA0(void); void func_00237DE0(s8 *, s8 *); s32 func_0022F6E0(void); void *func_002984B8(void *, void *, s32);
-extern s32 D_011F3330; extern u8 D_012361E0[], D_012361E4, D_012361E7, D_01236256[];
+void func_00225480(s8); void func_002246B0(void); void func_00224760(void); void func_00229560(s8); void mcLoadData2(s8, s16); void func_00237EA0(void); void func_00237DE0(s8 *, s8 *); s32 func_0022F6E0(void); void *func_002984B8(void *, void *, s32);
+extern s32 D_011F3330; extern u8 D_012361E0[], D_012361E4, MemShare_gp_data_buf, D_01236256[];
 
 s32 func_00226080(void) {
     s32 i;
@@ -144,7 +144,7 @@ s32 func_00226080(void) {
             D_011F3300->x2B4DA[1] = D_011F3300->x2B3AE[1];
             D_011F3300->x2B507 = 3;
             if (D_011F3300->x2B4F4 >= 0) {
-                func_0022C020(D_011F3300->x2B4F4 / 1485, D_011F3300->x2B4F4 % 1485);
+                mcLoadData2(D_011F3300->x2B4F4 / 1485, D_011F3300->x2B4F4 % 1485);
             }
             break;
         }
@@ -239,7 +239,7 @@ s32 func_00226080(void) {
                     if (D_012361E4 == 0 && D_011F3300->x2BBB0[7] >= 0xFE) {
                         func_002984B8(D_012361E0, D_011F3300->x2BBB0, D_01236256 - D_012361E0);
                         D_011F3300->x2B507++;
-                    } else if (D_012361E7 == 0xFF) {
+                    } else if (MemShare_gp_data_buf == 0xFF) {
                         D_011F3310.flag |= 0x20;
                         D_011F3300->x2B507++;
                     }

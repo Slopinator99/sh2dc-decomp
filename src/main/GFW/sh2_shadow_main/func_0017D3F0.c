@@ -4,37 +4,37 @@
 extern s8 D_00E82910[];
 extern s8 D_00E83820[];
 extern s32 D_00E827D0;
-s32 func_002411E0(void);
-s32 func_001849B0(void);
-s32 func_002841A0(void);
+s32 Get_NowRoomShadowDense(void);
+s32 sh2gfw_Get_NightOrDay(void);
+s32 sh2gfw_Check_JmsSpotOnOff(void);
 s32 func_001B3B40(void);
 s32 func_002764C0(void);
-void func_001ADFE0(void);
-void func_0017D520(s32, s8 *, s8 *);
-void func_0017D5D0(s32, s8 *, s32, s32);
-void func_0017D3F0(void) {
+void sh2shd_bg_shadow_off(void);
+void shadow_main(s32, s8 *, s8 *);
+void drop_shadow_main(s32, s8 *, s32, s32);
+void sh2gfw_ShadowControl_Main(void) {
     s32 m;
     s8 *w;
 
     w = D_00E82910;
-    m = func_002411E0();
+    m = Get_NowRoomShadowDense();
 
-    if (func_001849B0()) {
-        if (!func_002841A0() || !func_001B3B40()) {
+    if (sh2gfw_Get_NightOrDay()) {
+        if (!sh2gfw_Check_JmsSpotOnOff() || !func_001B3B40()) {
             if (func_002764C0() == 9) {
-                func_001ADFE0();
+                sh2shd_bg_shadow_off();
             }
         }
         if (m) {
             if (m == 2 && func_002764C0() == 9) {
-                func_001ADFE0();
+                sh2shd_bg_shadow_off();
             }
-            func_0017D520(D_00E827D0, w, D_00E83820);
+            shadow_main(D_00E827D0, w, D_00E83820);
         } else {
-            func_0017D5D0(D_00E827D0, w, 1, 1);
+            drop_shadow_main(D_00E827D0, w, 1, 1);
         }
     } else {
-        func_002411E0();
-        func_0017D5D0(D_00E827D0, w, 1, 1);
+        Get_NowRoomShadowDense();
+        drop_shadow_main(D_00E827D0, w, 1, 1);
     }
 }

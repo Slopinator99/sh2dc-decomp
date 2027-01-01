@@ -13,7 +13,7 @@ WaveArea_Infomeation D_003AA020[1] = {
 };
 
 typedef struct { int on, x04[14]; float x3C, x40; int x44; float x48, x4C, x50; } WaveInit;
-WaveInit D_003AA0B0[3] = {
+WaveInit _wave_element_list[3] = {
     { 1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 28800.0f, 60.0f, 0, EACH(55.0f, 55.0f, 55.0f, 55.0f, 55.0f,
       40.0f, 55.0f), 100.0f, 400.0f },
     { 1, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 28800.0f, 60.0f, 0, EACH(35.0f, 35.0f, 35.0f, 35.0f, 35.0f,

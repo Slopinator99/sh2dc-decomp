@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
  extern s32 D_01137730;
-s32 func_00243080(void); void func_00286520(void); s32 func_00285DC0(void); s32 func_002860C0(void); s32 func_00263AF0(s32 *, s32 *); void func_00285700(void); s32 func_002857D0(void); s32 func_00285790(void); s32 func_001ED710(void); void func_001D14E0(char *, s32, s32);
+s32 func_00243080(void); void LoadBgCharaLoadSync(void); s32 LoadBgCharaIsLoad(void); s32 func_002860C0(void); s32 loadBgAll_PrepareAround(s32 *, s32 *); void LoadBgEventLoadSync(void); s32 LoadBgEventLoadCnt(void); s32 LoadBgEventListCnt(void); s32 func_001ED710(void); void func_001D14E0(char *, s32, s32);
 s32 func_001ED7A0(s32 mode, s32 once) {
     s32 n;
     s32 b;
@@ -13,8 +13,8 @@ s32 func_001ED7A0(s32 mode, s32 once) {
         n = 0;
         b = 0;
         if (func_00243080() == 0) {
-            func_00286520();
-            s = !(func_00285DC0() != 0);
+            LoadBgCharaLoadSync();
+            s = !(LoadBgCharaIsLoad() != 0);
             if (s) {
                 n = 1;
             }
@@ -23,7 +23,7 @@ s32 func_001ED7A0(s32 mode, s32 once) {
             }
         }
         if (mode == 1 || n == 0) {
-            s += func_00263AF0(&b, &n);
+            s += loadBgAll_PrepareAround(&b, &n);
             switch (mode) {
             case 0:
             case 2:
@@ -33,10 +33,10 @@ s32 func_001ED7A0(s32 mode, s32 once) {
                 break;
             }
             if (b == 0) {
-                func_00285700();
-                s = func_002857D0();
+                LoadBgEventLoadSync();
+                s = LoadBgEventLoadCnt();
                 if (s) {
-                    n = func_00285790();
+                    n = LoadBgEventListCnt();
                 }
                 s = 0;
             }

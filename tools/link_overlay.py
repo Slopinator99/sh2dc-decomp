@@ -19,6 +19,7 @@ HEADER = 0x40
 sys.path.insert(0, str(ROOT / "tools"))
 import permute as P
 import deps
+from apply_names import code_names
 
 
 def run(cmd):
@@ -132,6 +133,9 @@ def link(name):
                   "config/ntsc-u/overlay_syms.txt"):
         if (ROOT / extra).exists():
             cmd += ["-T", ROOT / extra]
+    # the overlays' C calls the main executable's functions by their original names
+    (out / "names.ld").write_text("".join(f"PROVIDE({new} = {addr:#x});\n" for addr, (_, new) in code_names().items()))
+    cmd += ["-T", out / "names.ld"]
     run(cmd + (["--no-check-sections"] if jsecs else []) + ["-o", elf])
     for sec, addr in jsecs:
         jbin = out / f"{sec[1:]}.bin"

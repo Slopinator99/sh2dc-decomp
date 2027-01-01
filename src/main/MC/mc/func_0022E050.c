@@ -11,7 +11,7 @@ typedef struct {
 extern McWork *D_011F3300;
 extern s32 D_011F3310;
 
-void func_0022E050(s32 arg0) {
+void mcCodecAll(s32 arg0) {
     s32 var_a0;
 
     var_a0 = arg0;

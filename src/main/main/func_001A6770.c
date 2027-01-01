@@ -4,9 +4,9 @@
 #include "version.h"
 
 s32 func_001D10A0();
-s32 func_00287330();
+s32 shSdStat();
 extern union { s32 w; s8 b; } D_002D6DE0;
-extern s32 D_01101B80;
+extern s32 db_watch_point;
 extern s32 D_01101B84;
 extern s32 D_01101B88;
 extern s32 D_01101B8C;
@@ -26,15 +26,15 @@ extern s32 D_PAL_01102670;
 #endif
 #endif
 
-void func_001A6770(void) {
+void GameKeyCheck(void) {
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    if ((D_01101BA8 != 0) && ((func_00287330() & 0xF) != 1)) {
+    if ((D_01101BA8 != 0) && ((shSdStat() & 0xF) != 1)) {
         if ((func_001D10A0(0, 8) != 0) && (func_001D10A0(0, 4) != 0) && (func_001D10A0(0, 0x10000) != 0) && (func_001D10A0(0, 0x20000) != 0)) {
 #else
     s32 var_s0;
 
     var_s0 = 0;
-    if ((D_01101BA8 != 0) && ((func_00287330() & 0xF) != 1)) {
+    if ((D_01101BA8 != 0) && ((shSdStat() & 0xF) != 1)) {
 #ifdef VERSION_PAL
         if ((func_001D10A0(0, 8) != 0) && (func_001D10A0(0, 4) != 0)) {
             D_PAL_01102670++;
@@ -59,7 +59,7 @@ void func_001A6770(void) {
         }
         if (var_s0 != 0) {
 #endif
-            D_01101B80 = 2;
+            db_watch_point = 2;
             D_01101B84 = 0;
             D_01101B88 = 0;
             D_01101B8C = 0;

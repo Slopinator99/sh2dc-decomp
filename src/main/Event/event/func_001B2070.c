@@ -10,9 +10,9 @@ typedef struct {
     f32 f20;
 } LookData;
 
-f32 func_001B1F40(s8 *);
-f32 func_00175220(f32, f32);
-f32 func_001751B0(f32);
+f32 CharToFloat2(s8 *);
+f32 shAtan2(f32, f32);
+f32 shAngleRegulate(f32);
 
 inline float fabsf(register float x) {
     register float r;
@@ -25,14 +25,14 @@ inline float fabsf_ip(register float x) {
     return x;
 }
 
-s32 func_001B2070(s8 *item, LookData *lp) {
+s32 ItemCheckLookPoint(s8 *item, LookData *lp) {
     LookData l;
     f32 y;
     f32 dx;
     f32 dz;
 
     l = *lp;
-    y = func_001B1F40(item + 8);
+    y = CharToFloat2(item + 8);
     if (!(y <= 100.0f + l.y) || y < -750.0f + l.y) {
         return 0;
     }
@@ -46,7 +46,7 @@ s32 func_001B2070(s8 *item, LookData *lp) {
     if (!(dx + dz <= 160000.0f)) {
         return 0;
     }
-    if (!(fabsf_ip(func_001751B0(l.rot - func_00175220(M2C_FIELD(item, f32 *, 4) - l.pz, M2C_FIELD(item, f32 *, 0) - l.px))) <= 0.5235988f)) {
+    if (!(fabsf_ip(shAngleRegulate(l.rot - shAtan2(M2C_FIELD(item, f32 *, 4) - l.pz, M2C_FIELD(item, f32 *, 0) - l.px))) <= 0.5235988f)) {
         return 0;
     }
     return 1;

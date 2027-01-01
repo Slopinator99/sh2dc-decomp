@@ -3,11 +3,11 @@
 #pragma opt_common_subs on
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_001075E0();
+s32 player_flg_off();
 extern s32 D_003C0990[];
 extern u8 D_003FF7E4;
 
-void func_00107720(s32 arg0, s8 *arg1) {
+void actwithwep_flg_set(s32 arg0, s8 *arg1) {
     s32 temp_a2;
 
     temp_a2 = arg0 & 0xFF;
@@ -23,10 +23,10 @@ flags:
     case 0xA:
 #endif
     if (D_003FF7E4 != 0) {
-        func_001075E0(arg1 + 0x94, 2, temp_a2);
-        func_001075E0(arg1 + 0x94, 8);
-        func_001075E0(arg1 + 0x94, 0x20);
-        func_001075E0(arg1 + 0x94, 0x80);
+        player_flg_off(arg1 + 0x94, 2, temp_a2);
+        player_flg_off(arg1 + 0x94, 8);
+        player_flg_off(arg1 + 0x94, 0x20);
+        player_flg_off(arg1 + 0x94, 0x80);
     }
 #ifndef VERSION_2001
         break;

@@ -4,8 +4,8 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x20088]; s32 kind; } F; typedef struct { s16 a, b; } Sz;
 extern s8 D_01148FC0[]; extern Sz D_002E45A0[]; extern s32 D_01169048; extern u8 *D_002E45A8[];
-void func_001BE670(u16, u16, u16);
-void func_001BFFB0(s32 num, s32 x, s32 y, s32 len, s32 flag) {
+void fontSet(u16, u16, u16);
+void fontPrintDec(s32 num, s32 x, s32 y, s32 len, s32 flag) {
     s32 buf[10];
     s32 vx;
     s32 vy;
@@ -30,7 +30,7 @@ void func_001BFFB0(s32 num, s32 x, s32 y, s32 len, s32 flag) {
     }
     for (; len > n; len--) {
         if (flag & 1) {
-            func_001BE670((flag & 2) ? 0x172 : 0x10, vx, vy);
+            fontSet((flag & 2) ? 0x172 : 0x10, vx, vy);
         }
         vx += sx + 2;
     }
@@ -41,7 +41,7 @@ void func_001BFFB0(s32 num, s32 x, s32 y, s32 len, s32 flag) {
         } else {
             code += 0x10;
         }
-        func_001BE670(code, vx, vy);
+        fontSet(code, vx, vy);
         if (code >= 0xE0) {
             vx += sx + 2;
         } else {

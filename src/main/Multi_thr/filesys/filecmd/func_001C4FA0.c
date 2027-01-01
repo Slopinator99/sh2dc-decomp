@@ -96,19 +96,19 @@ typedef struct {
 
 extern fsFile *D_003CC700;
 extern s32 D_00366220;
-s32 func_001C4F30(fsFile *);
-s32 func_001C6A20(char *, char *);
-s32 func_001C6A40(char *, char *);
-s32 func_001C7FF0(sceCdlFILE *, char *);
+s32 ___fsSubCmdNullDevFixFile(fsFile *);
+s32 ___shPathMakeCdDataBase(char *, char *);
+s32 ___shPathMakeCdData(char *, char *);
+s32 ___shCdSearchFile(sceCdlFILE *, char *);
 
-s32 func_001C4FA0(fsFile *f) {
+s32 ___fsSubCmdCdCommonFixFile(fsFile *f) {
     sceCdlFILE loc;
     char path[0x100];
     s32 r;
     s32 t;
 
     if (f == D_003CC700) {
-        r = func_001C4F30(f);
+        r = ___fsSubCmdNullDevFixFile(f);
     } else {
         t = f->check.type;
         if (t & 0x40) {
@@ -116,18 +116,18 @@ s32 func_001C4FA0(fsFile *f) {
         } else {
             r = 1;
             if (t & 0x20) {
-                if (func_001C6A20(path, f->cd.name) == 0) {
+                if (___shPathMakeCdDataBase(path, f->cd.name) == 0) {
                     r = 0;
                 }
             } else {
-                if (func_001C6A40(path, f->cd.name) == 0) {
+                if (___shPathMakeCdData(path, f->cd.name) == 0) {
                     r = 0;
                 }
             }
             if (r != 0 && D_00366220 == 0) {
                 r = 0;
             }
-            if (r != 0 && func_001C7FF0(&loc, path) == 0) {
+            if (r != 0 && ___shCdSearchFile(&loc, path) == 0) {
                 f->cd.number = 0;
                 r = -1;
             }

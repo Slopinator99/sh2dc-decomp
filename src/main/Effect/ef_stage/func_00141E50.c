@@ -8,7 +8,7 @@ typedef struct {
     u8 pad48[0x18];
 } UV60;
 
-void func_00141E50(s8 *arg0) {
+void SetGunFireSTValue(s8 *arg0) {
     s32 i;
 
     for (i = 0; i < 0xC; i++) {

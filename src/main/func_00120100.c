@@ -3,8 +3,8 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-s32 func_0011F9D0();
-s32 func_0011FCB0();
+s32 shCharacterPlayingExecAnimeOne();
+s32 shCharacterDramaExecAnimeOne();
 s32 func_0011FDD0();
 s32 func_001200C0();
 extern s8 *D_00406594;
@@ -22,9 +22,9 @@ void func_00120100(void) {
             if (M2C_FIELD(var_s0, s32 *, 0x18) != 0) {
                 func_0011FDD0(var_s0);
             } else if (M2C_FIELD(var_s0, s32 *, 4) & 4) {
-                func_0011F9D0(var_s0);
+                shCharacterPlayingExecAnimeOne(var_s0);
             } else {
-                func_0011FCB0(var_s0);
+                shCharacterDramaExecAnimeOne(var_s0);
             }
         }
         var_s0 = M2C_FIELD(var_s0, s8 **, 0x1DC);

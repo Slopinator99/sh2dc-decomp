@@ -21,10 +21,10 @@ typedef struct {
     char pad28[8];
     float *grid;        /* 0x30 */
 } WaveGrid;
-float func_0025CF90(float x);
-float func_00259BD0(Wave *w, float t, float scale);
+float HH_MathWrapper_Sqrtf(float x);
+float Wave_Calculator(Wave *w, float t, float scale);
 
-int func_00259CE0(WaveGrid *g, Wave *waves, unsigned int n, int area) {
+int WaveArea_Calculator(WaveGrid *g, Wave *waves, unsigned int n, int area) {
     unsigned int w = g->w;
     unsigned int h = g->h;
     float s = g->scale;
@@ -59,9 +59,9 @@ int func_00259CE0(WaveGrid *g, Wave *waves, unsigned int n, int area) {
                 yy = s * (s * (float)dd);
                 for (x = 0; x < w; x++) {
                     dd = (cx - x) * (cx - x);
-                    d = func_0025CF90(yy + s * (s * (float)dd));
+                    d = HH_MathWrapper_Sqrtf(yy + s * (s * (float)dd));
                     if (d <= r && d <= lim) {
-                        grid[x + y * w] += func_00259BD0(wv, d, 1.0f - d / (r < lim ? r : lim));
+                        grid[x + y * w] += Wave_Calculator(wv, d, 1.0f - d / (r < lim ? r : lim));
                     }
                 }
             }

@@ -97,7 +97,7 @@ struct sh2gfw_ALLTEXSYNC_MAN
 };
 extern volatile s32 D_00E55E70;
 
-sh2gfw_TexMAN *func_00185120(sh2gfw_ALLTEXSYNC_MAN *pATSM, sh2gfw_TexMAN *pDel) {
+sh2gfw_TexMAN *sh2gfw_del_TexMAN(sh2gfw_ALLTEXSYNC_MAN *pATSM, sh2gfw_TexMAN *pDel) {
     s32 temp_v1;
     u16 temp_a2;
     sh2gfw_TexMAN *h;

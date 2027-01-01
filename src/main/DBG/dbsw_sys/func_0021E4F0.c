@@ -6,12 +6,12 @@ typedef struct {
     unsigned char d[8];
 } KeyData;
 void func_00192710(int port, int slot, void *pad);
-void func_001C8E50(PadData *pad);
-void func_001C91F0(PadData *pad);
-void func_0021E2A0(int port, int slot);
-void func_0021E2F0(PadData *pad);
-void func_001C96D0(KeyData *key, void *pad);
-void func_0021E3C0(KeyData *key);
+void shSysKeyNormalize(PadData *pad);
+void shSysKeyAdjust(PadData *pad);
+void printR_padstep(int port, int slot);
+void printR_paddata(PadData *pad);
+void shGameKeyConvert(KeyData *key, void *pad);
+void printR_keydata(KeyData *key);
 
 void printR_padport(int port, int slot, int normalize, int adjust, int step, int data, int key) {
     PadData pad;
@@ -20,20 +20,20 @@ void printR_padport(int port, int slot, int normalize, int adjust, int step, int
     if (data || key) {
         func_00192710(port, slot, &pad);
         if (normalize) {
-            func_001C8E50(&pad);
+            shSysKeyNormalize(&pad);
         }
         if (adjust) {
-            func_001C91F0(&pad);
+            shSysKeyAdjust(&pad);
         }
     }
     if (step) {
-        func_0021E2A0(port, slot);
+        printR_padstep(port, slot);
     }
     if (data) {
-        func_0021E2F0(&pad);
+        printR_paddata(&pad);
     }
     if (key) {
-        func_001C96D0(&kd, &pad);
-        func_0021E3C0(&kd);
+        shGameKeyConvert(&kd, &pad);
+        printR_keydata(&kd);
     }
 }

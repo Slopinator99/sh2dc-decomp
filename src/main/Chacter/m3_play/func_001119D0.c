@@ -4,7 +4,7 @@
 extern s32 D_003FF820[4];
 extern s32 D_003FF830[4];
 
-void func_001119D0(register s32 *arg0, register s32 *arg1) {
+void shGetJamesLightPos(register s32 *arg0, register s32 *arg1) {
     register s32 *s;
 
     s = &D_003FF820[0];

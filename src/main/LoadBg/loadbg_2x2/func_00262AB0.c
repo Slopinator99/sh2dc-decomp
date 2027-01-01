@@ -15,14 +15,14 @@ typedef struct {
     char pad4[0x54C];
     BgSet *set;     /* 0x550 */
 } LoadBgWork;
-int func_00266080(int a, int *b);
-void func_00264370(int map, int id, int b, int a);
-void func_002646E0(int map, int id, int b, int a);
-void func_00264A20(int map, int id, int b, int a);
-void func_00264F50(int map, int id, int b, int a);
+int loadBgMem_CheckRequest(int a, int *b);
+void loadBgCAM_Replace(int map, int id, int b, int a);
+void loadBgCLD_Replace(int map, int id, int b, int a);
+void loadBgKG2_Replace(int map, int id, int b, int a);
+void loadBgMAP_Replace(int map, int id, int b, int a);
 extern LoadBgWork D_0120D9C0;
 
-int func_00262AB0(int map, int id, int *p) {
+int loadBg2x2_ActivateRequestOutdoor(int map, int id, int *p) {
     BgSet *set;
     BgReq *r;
     int res;
@@ -33,30 +33,30 @@ int func_00262AB0(int map, int id, int *p) {
 
     w = &D_0120D9C0;
     if (map == 4) {
-        func_00264F50(map, 0, 0, 0);
+        loadBgMAP_Replace(map, 0, 0, 0);
     } else {
         set = w->set;
-        res = func_00266080(w->x0, p);
+        res = loadBgMem_CheckRequest(w->x0, p);
         sid = (unsigned short)id;
         if (set == 0 || *p == 0 || res > 0 || sid == 0) {
-            func_00264370(map, 0, 0, 0);
-            func_002646E0(map, 0, 0, 0);
-            func_00264A20(map, 0, 0, 0);
-            func_00264F50(map, 0, 0, 0);
+            loadBgCAM_Replace(map, 0, 0, 0);
+            loadBgCLD_Replace(map, 0, 0, 0);
+            loadBgKG2_Replace(map, 0, 0, 0);
+            loadBgMAP_Replace(map, 0, 0, 0);
         } else {
             r = set->req;
             a = r[0].a;
             b = r[0].b;
-            func_00264370(map, id, b, a);
+            loadBgCAM_Replace(map, id, b, a);
             a = r[1].a;
             b = r[1].b;
-            func_002646E0(map, id, b, a);
+            loadBgCLD_Replace(map, id, b, a);
             a = r[2].a;
             b = r[2].b;
-            func_00264A20(map, id, b, a);
+            loadBgKG2_Replace(map, id, b, a);
             a = r[3].a;
             b = r[3].b;
-            func_00264F50(map, id, b, a);
+            loadBgMAP_Replace(map, id, b, a);
         }
     }
     return res;

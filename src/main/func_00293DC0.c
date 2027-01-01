@@ -4,8 +4,8 @@ typedef int u128 __attribute__((mode(TI)));
 /* RODATA: 0x3C9F20 */
 /* DATA: 0x3AE3B0 */
 typedef struct { f32 f; s8 a, b; } Tb; typedef struct { s32 x0, x4, x8; } Nd;
-extern s8 *D_003FF780; extern u8 D_003FF7F1, D_003FF7F9; extern s32 D_003FFA00, D_003FF9C0; extern Nd *D_003FFA30, *D_003FF9F0; extern u8 D_003FFC10[4]; extern s8 D_003FFCBC;
-void func_00120DE0(s8 *, s32); s32 func_00120B10(s8 *, s32); void func_00293D80(s8 *, f32, u16, s32); void func_00293CF0(s32);
+extern s8 *D_003FF780; extern u8 D_003FF7F1, D_003FF7F9; extern s32 D_003FFA00, obj_outdoor_skelton; extern Nd *D_003FFA30, *D_003FF9F0; extern u8 D_003FFC10[4]; extern s8 D_003FFCBC;
+void shCharacterAnimeGetInfo_(s8 *, s32); s32 shCharacterAnimeFrameGet_(s8 *, s32); void func_00293D80(s8 *, f32, u16, s32); void func_00293CF0(s32);
 static inline u16 snd(s32 k) {
     switch (k) {
     case 0:
@@ -40,8 +40,8 @@ void func_00293DC0(void) {
     u16 r;
     u8 *q;
 
-    func_00120DE0(D_003FF780, 2);
-    fr = func_00120B10(D_003FF780, 2);
+    shCharacterAnimeGetInfo_(D_003FF780, 2);
+    fr = shCharacterAnimeFrameGet_(D_003FF780, 2);
     tb[0].f = 0.5f;
     tb[1].f = 0.5f;
     switch (D_003FF7F1) {
@@ -92,7 +92,7 @@ void func_00293DC0(void) {
                 k = D_003FFA30->x8;
             }
         } else {
-            if (D_003FF9C0 == 1) {
+            if (obj_outdoor_skelton == 1) {
                 k = D_003FF9F0->x8;
             }
         }

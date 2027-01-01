@@ -5,10 +5,10 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 h0, h2, h4, h6, h8, hA, hC, hE; u8 x10, x11, x12, x13; f32 f14; } Ed;
 typedef Ed *Edp;
 typedef struct { s8 p[0x15E38]; f32 x38; s8 p3C[0x24]; s16 x60; s8 p62[0x26]; Ed *x88; } Fg;
-extern s8 D_005A4590[]; extern Ed *D_005BA418; extern s32 D_005BA408; extern s16 D_005BA3F0, D_005BA3E4, D_005BA3EE, D_005BA3F8; extern s8 D_005BA3F4, D_005BA3F2;
+extern s8 D_005A4590[]; extern Ed *fog_asm_data_p; extern s32 D_005BA408; extern s16 D_005BA3F0, D_005BA3E4, D_005BA3EE, D_005BA3F8; extern s8 D_005BA3F4, D_005BA3F2;
 extern f32 D_005BA3C8, D_005BA3D0, D_005BA3D8, D_005BA3E0, D_005BA3A8, D_005BA3A0, D_005BA3A4, D_005BA3DC, D_002D4730, D_002D4734, D_002D4738, D_002D473C, D_002D47F0, D_002D46F0, D_002D46F4, D_002D4780, D_002D478C, D_002D4700, D_002D4704, D_002D4794, D_002D4744, D_002D47FC, D_002D474C, D_002D4750, D_002D4754, D_002D4758, D_002D475C, D_002D4748, D_002D4710;
-s32 func_00206950(void); void func_0016F3D0(s16); void func_0016F380(s16); s32 func_001849B0(void); void func_00172530(s32); void func_0016FE50(void);
-void func_0016EE10(Ed *e) {
+s32 shGetDF(void); void fogChangeWind(s16); void fogInitWind(s16); s32 sh2gfw_Get_NightOrDay(void); void fogSetPartNum(s32); void fogInitParticle(void);
+void fogSetEnvironment(Ed *e) {
     f32 d;
     f32 m;
     u8 fl;
@@ -23,15 +23,15 @@ void func_0016EE10(Ed *e) {
     f32 q;
 
     if (e == *(Edp *)&D_005A4590[o = 0x15E88]) {
-        if ((D_005BA408 -= func_00206950()) <= 0) {
-            func_0016F3D0(D_005BA3F0);
+        if ((D_005BA408 -= shGetDF()) <= 0) {
+            fogChangeWind(D_005BA3F0);
         }
         return;
     }
-    D_005BA418 = e;
+    fog_asm_data_p = e;
     if (e == 0) {
         D_005BA3E4 = 0;
-        D_005BA418 = 0;
+        fog_asm_data_p = 0;
         return;
     }
     fl = e->x11;
@@ -65,9 +65,9 @@ void func_0016EE10(Ed *e) {
     D_005BA3F0 = e->x10;
     if (D_005BA3F0 != old) {
         if (D_005BA3F4 == 4 || D_005BA3F4 == 5) {
-            func_0016F380(D_005BA3F0);
+            fogInitWind(D_005BA3F0);
         } else {
-            func_0016F3D0(D_005BA3F0);
+            fogChangeWind(D_005BA3F0);
         }
     }
     if (fl & 1) {
@@ -96,13 +96,13 @@ void func_0016EE10(Ed *e) {
     D_002D4748 = x;
     D_002D4710 = -x / 32.0f;
     D_005BA3DC = e->f14;
-    if (func_001849B0() && D_005BA3F4 < 5) {
-        func_00172530(e->h0 / 2);
+    if (sh2gfw_Get_NightOrDay() && D_005BA3F4 < 5) {
+        fogSetPartNum(e->h0 / 2);
     } else {
-        func_00172530(e->h0);
+        fogSetPartNum(e->h0);
     }
     D_005BA3F8 = (D_005BA3F8 & 0xFF00) | fl;
     if (dbl) {
-        func_0016FE50();
+        fogInitParticle();
     }
 }

@@ -9,7 +9,7 @@ typedef struct {
     float timer;              /* 0x2B518 */
 } McWork;
 extern McWork *D_011F3300;
-float func_00206960(void); /* shGetDT */
+float shGetDT(void); /* shGetDT */
 
 float func_00226EA0(void) {
     float t;
@@ -21,7 +21,7 @@ float func_00226EA0(void) {
         D_011F3300->timer = 2.0f;
     } else {
     tick:
-        if ((D_011F3300->timer -= func_00206960()) < 0.0f) {
+        if ((D_011F3300->timer -= shGetDT()) < 0.0f) {
             D_011F3300->timer = 0.0f;
         }
     }

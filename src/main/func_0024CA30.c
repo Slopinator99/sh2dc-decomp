@@ -24,10 +24,10 @@ typedef struct {
 void func_002BDE38(float *dst, float *src);
 void *HH_Effect_Object_Infomeation_Get(void);
 void ImpactDescriptor_Post(void *mgr, Desc *desc);
-int func_001B8E10(void);
+int RoomNameJms(void);
 void func_00298670(void *p, int c, int n);              /* memset */
 void func_002BDDA8(Vec4 *d, Vec4 *a, float *b);         /* add */
-void func_0013BA60(HitInfo *h, int a, float *from, Vec4 *to);
+void clCheckHitEyesOnlyFloor(HitInfo *h, int a, float *from, Vec4 *to);
 extern unsigned int D_011377EC;
 extern Vec4 D_0039B110;
 
@@ -40,7 +40,7 @@ void func_0024CA30(float *p0, float *p1, int x, int y) {
     HitInfo hit;
     Vec4 to;
 
-    room = func_001B8E10();
+    room = RoomNameJms();
     post = 0;
     ground = 0;
     other = 0;
@@ -91,7 +91,7 @@ void func_0024CA30(float *p0, float *p1, int x, int y) {
         func_00298670(&hit, 0, sizeof(hit));
         post = 1;
         func_002BDDA8(&to, &to, d.v0);
-        func_0013BA60(&hit, 0, d.v0, &to);
+        clCheckHitEyesOnlyFloor(&hit, 0, d.v0, &to);
         if (hit.hit == 1) {
             d.v0[1] = d.v1[1] = hit.y;
         }

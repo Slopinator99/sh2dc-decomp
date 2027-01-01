@@ -8,8 +8,8 @@ extern u8 D_01236255;
 extern u8 D_012361E2;
 extern u8 D_012361E5;
 extern u8 D_012361E4;
-extern u16 D_01137C40[];
-extern u8 D_01137C30[];
+extern u16 msg_buffer[];
+extern u8 msg_station[];
 extern s8 D_01137C34[];
 extern s8 D_01137C38[];
 extern s8 D_01137C3C[];
@@ -18,15 +18,15 @@ extern s8 D_01137C45;
 extern s8 D_01137C46;
 extern s8 D_01137C47;
 extern s16 D_01137C48;
-void func_00175B70(void *, s32);
-s32 func_00175770(void);
-f32 func_001757A0(void);
-void func_001AF6F0(void)
+void shQzero(void *, s32);
+s32 shRandI(void);
+f32 shRandF(void);
+void FlagInit(void)
 {
   s32 shuffle[6];
   s32 work;
   s32 i;
-  func_00175B70(D_011377B0, 0x4A0);
+  shQzero(D_011377B0, 0x4A0);
 #ifndef VERSION_2001
   if (D_0123626C == 1)
   {
@@ -58,21 +58,21 @@ void func_001AF6F0(void)
   {
     if (D_012361E4 & 1)
     {
-      if (func_00175770() & 1)
+      if (shRandI() & 1)
         D_011377B0[0] |= 0x100;
       else
         D_011377B0[0] |= 0x200;
     }
     if (D_012361E4 & 2)
     {
-      if (func_00175770() & 1)
+      if (shRandI() & 1)
         D_011377B0[0] |= 0x200;
       else
         D_011377B0[0] |= 0x80;
     }
     if (D_012361E4 & 4)
     {
-      if (func_00175770() & 1)
+      if (shRandI() & 1)
         D_011377B0[0] |= 0x80;
       D_011377B0[0] |= 0x100;
     }
@@ -100,18 +100,18 @@ void func_001AF6F0(void)
     D_011377B0[0] |= 0x800;
   if (((D_012361E2 & 0x80) || ((D_012361E2 & 0x40) && (D_012361E5 >= 2))) || (D_012361E5 >= 3))
     D_011377B0[19] |= 0x800000;
-  D_01137C40[0] = func_00175770() % 0x294;
-  if (D_01137C40[0] > 0x208)
-    D_01137C40[0] += 0x3C;
-  D_01137C40[0] <<= 6;
+  msg_buffer[0] = shRandI() % 0x294;
+  if (msg_buffer[0] > 0x208)
+    msg_buffer[0] += 0x3C;
+  msg_buffer[0] <<= 6;
   for (i = 0; i < 4; i++)
   {
-    D_01137C30[i] = func_00175770() % 20;
-    if ((i > 0) && (D_01137C30[i - 1] == D_01137C30[i]))
-      D_01137C30[i] = (D_01137C30[i] + 10) % 20;
+    msg_station[i] = shRandI() % 20;
+    if ((i > 0) && (msg_station[i - 1] == msg_station[i]))
+      msg_station[i] = (msg_station[i] + 10) % 20;
   }
 
-  work = (D_01137C30[0] + (func_00175770() % 19)) % 20;
+  work = (msg_station[0] + (shRandI() % 19)) % 20;
   for (i = 0; i < 5; i++)
   {
     if ((1 << i) & work)
@@ -123,9 +123,9 @@ void func_001AF6F0(void)
 
   for (i = 0; i < 4; i++)
   {
-    D_01137C40[1] = ((D_01137C40[1] * 16) + (func_00175770() % 9)) + 1;
-    D_01137C38[i] = func_00175770() % 9;
-    D_01137C3C[i] = ((D_01137C38[i] + 1) + (func_00175770() % 8)) % 9;
+    msg_buffer[1] = ((msg_buffer[1] * 16) + (shRandI() % 9)) + 1;
+    D_01137C38[i] = shRandI() % 9;
+    D_01137C3C[i] = ((D_01137C38[i] + 1) + (shRandI() % 8)) % 9;
   }
 
   if (D_01236255 <= 0)
@@ -139,12 +139,12 @@ void func_001AF6F0(void)
     D_01137C38[2] = D_01137C38[0];
     D_01137C38[3] = D_01137C38[1];
   }
-  D_01137C44 = func_00175770() % 9;
-  work = func_00175770() % 8;
+  D_01137C44 = shRandI() % 9;
+  work = shRandI() % 8;
   D_01137C45 = work;
   if (work >= D_01137C44)
     D_01137C45++;
-  work = func_00175770() % 7;
+  work = shRandI() % 7;
   D_01137C46 = work;
   if (work >= D_01137C44)
     D_01137C46++;
@@ -156,12 +156,12 @@ void func_001AF6F0(void)
 
   for (i = 0; i < 6; i++)
   {
-    work = func_00175770() % (6 - i);
+    work = shRandI() % (6 - i);
     D_01137C48 = (D_01137C48 * 6) + shuffle[i + work];
     shuffle[i + work] = shuffle[i];
   }
 
-  work = (func_00175770() % 3) + 1;
+  work = (shRandI() % 3) + 1;
   if ((D_01236255 == 0) || (D_01236255 == 1))
     work = 1;
   if (work & 1)
@@ -174,7 +174,7 @@ void func_001AF6F0(void)
     D_011377B0[10] |= 1;
     D_011377B0[10] |= 0x10;
   }
-  work = (func_00175770() % 3) + 1;
+  work = (shRandI() % 3) + 1;
   if ((D_01236255 == 0) || (D_01236255 == 1))
     work = 2;
   if (work & 1)
@@ -187,7 +187,7 @@ void func_001AF6F0(void)
     D_011377B0[9] |= 0x40000000;
     D_011377B0[10] |= 4;
   }
-  work = func_00175770() % 19;
+  work = shRandI() % 19;
   for (i = 0; i < 5; i++)
   {
     if (work & (1 << i))
@@ -198,10 +198,10 @@ void func_001AF6F0(void)
     D_011377B0[0] |= 0x2000;
   if (D_01236255 == 1)
     D_011377B0[19] |= 0x200;
-  if ((func_00175770() & 3) == 0)
+  if ((shRandI() & 3) == 0)
     D_011377B0[16] |= 0x80000000;
-  if (func_00175770() & 1)
+  if (shRandI() & 1)
     D_011377B0[17] |= 8;
-  if (func_001757A0() < 0.7)
+  if (shRandF() < 0.7)
     D_011377B0[17] |= 0x80;
 }

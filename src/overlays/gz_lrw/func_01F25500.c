@@ -10,10 +10,10 @@ extern V4 D_01F29310;
 extern V4 D_01F29320;
 extern V4 D_01F29330;
 extern V4 D_01F29340;
-s32 func_183CA0(s32);
-void func_183AE0(f32 *, f32 *, s32);
+s32 sh2gfw_Check_ParallelDemoLight(s32);
+void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 s32 *func_2413B0(void);
-void func_17B740(f32 *);
+void sh2gde_Get_EyeDir(f32 *);
 void func_2BDE38(f32 *, f32 *);
 
 void func_01F25500(void) {
@@ -24,11 +24,11 @@ void func_01F25500(void) {
     f32 dot;
     s32 st;
 
-    st = func_183CA0(1);
+    st = sh2gfw_Check_ParallelDemoLight(1);
     if (*func_2413B0() == 0xB0059) {
         func_2BDE38(D_01F29320, D_01F29310);
         func_2BDE38(D_01F29340, D_01F29330);
-        func_17B740(D_01F29310);
+        sh2gde_Get_EyeDir(D_01F29310);
         dot = vuInnerProductN(D_01F29310, D_01F29340);
         vuOuterProduct(side, D_01F29310, D_01F29340);
         vuNormalize(side, side);
@@ -42,7 +42,7 @@ void func_01F25500(void) {
         dir[1] += D_01F2930C;
         vuNormalize(D_01F29330, dir);
         if (st == 0) {
-            func_183AE0(D_01F29330, D_01F292F0, -2);
+            sh2gfw_Set_PallarelLight(D_01F29330, D_01F292F0, -2);
         }
     }
 }

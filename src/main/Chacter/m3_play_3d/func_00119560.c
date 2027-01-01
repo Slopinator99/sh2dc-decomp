@@ -4,8 +4,8 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern u8 D_003FF7E4, D_003FF7F0, D_003FF7F9, D_003FFC0A, D_003FFAAD, D_003FFCA7, D_003FFCA9, D_003FFCAC, D_01236261; extern s8 D_003FFAC4;
-extern f32 D_003FFBF4, D_003FFBF8, D_003FFD20, D_003FFD28, D_003FFD48; extern s32 D_003FFC94, D_003FFD50; extern s32 D_003FF804, D_003FF80C, D_003FFC98; extern f32 D_003FFD30, D_003FFD40; void func_001075E0(s32 *, s32); void func_00118210(SubCharacter *); void func_00118310(SubCharacter *);
-void func_00201C60(void); void func_00201CF0(void); void func_00118030(SubCharacter *); void func_00118120(SubCharacter *); void func_001207B0(SubCharacter *, s32, s16); void func_00113D90(f32 *, f32, f32); f32 func_001B7E90(void); void func_001075C0(s32 *, s32);
+extern f32 D_003FFBF4, D_003FFBF8, D_003FFD20, D_003FFD28, D_003FFD48; extern s32 D_003FFC94, D_003FFD50; extern s32 D_003FF804, D_003FF80C, D_003FFC98; extern f32 D_003FFD30, D_003FFD40; void player_flg_off(s32 *, s32); void lower_lswalk_3d_nata(SubCharacter *); void func_00118310(SubCharacter *);
+void PlayerSetAttackWithWalkIsOk(void); void PlayerSetAttackWithRunIsOk(void); void lower_walk_3d_nata(SubCharacter *); void lower_back_3d_nata(SubCharacter *); void shCharacterAnimeSpeedAdd_(SubCharacter *, s32, s16); void func_00113D90(f32 *, f32, f32); f32 ItemAmpolueEfficacy(void); void player_flg_on(s32 *, s32);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 #define PI 3.1415927f
@@ -18,9 +18,9 @@ static inline f32 dt(f32 x) {
     f32 z = D_003FFD48 * (1.9f * absf(x));
     return D_003FFAC4 * z;
 }
-void func_00119560(SubCharacter *p) {
+void lower_lswalk_3d(SubCharacter *p) {
     if (D_003FFCAC == 8) {
-        func_00118210(p);
+        lower_lswalk_3d_nata(p);
     } else if (p->spd > 0.0f && D_003FF7F9 == 8) {
         p->spd -= 5.1000004f * D_003FFD48;
         p->spd = MAX(p->spd, 0.0f);
@@ -33,7 +33,7 @@ void func_00119560(SubCharacter *p) {
     }
     if (D_003FFCA7 * D_003FFAAD) {
         p->spd_org = 1.5f * p->spd;
-        func_001207B0(p, 2, 0x200);
+        shCharacterAnimeSpeedAdd_(p, 2, 0x200);
         p->spd_org = MIN(p->spd_org, 1.8000001f);
     } else {
         p->spd_org = p->spd;
@@ -70,5 +70,5 @@ void func_00119560(SubCharacter *p) {
             }
         }
     }
-    func_00201C60();
+    PlayerSetAttackWithWalkIsOk();
 }

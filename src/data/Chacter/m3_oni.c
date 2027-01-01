@@ -2,7 +2,7 @@
 #include "version.h"
 #include "anime_info.h"
 
-AnimeInfo D_003C6D10[16] = {
+AnimeInfo oni_anim[16] = {
     { 0, 0, 0, 0, 0, 0 },
     { 5401, 18, PAL(2048, 2457), 0, 17, 1 },
     { 5402, 46, PAL(2048, 2457), 18, 63, 1 },
@@ -21,7 +21,7 @@ AnimeInfo D_003C6D10[16] = {
     { 5415, 2, PAL(2048, 2457), 358, 359, 0 },
 };
 
-AnimeInfo D_003C6DD0[10] = {
+AnimeInfo d_oni_anim[10] = {
     { 0, 0, 0, 0, 0, 0 },
     { 6351, 1, PAL(2048, 2457), 0, 0, 1 },
     { 6352, 794, PAL(2048, 2457), 0, 793, 0 },

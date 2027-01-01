@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void func_0027E760(u64 arg0) {
+void cscVu1Kick(u64 arg0) {
     u64 t = arg0 << 36;
     t >>= 36;
     *(volatile s32 *)0x10009030 = t;

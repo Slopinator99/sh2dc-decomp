@@ -86,7 +86,7 @@ union fsFile
 	fsMgpFile mgp;
 };
 
-s32 func_001C4F30(fsFile *f) {
+s32 ___fsSubCmdNullDevFixFile(fsFile *f) {
     if (f->check.type & 0x40) {
         return 1;
     }

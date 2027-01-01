@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* Object_Initialize (src/Effect2/hh_class_water_09.c, beta debug symbols); called by address from func_0026E510 */
+/* Object_Initialize (src/Effect2/hh_class_water_09.c, beta debug symbols); called by address from HH_Class_Water_09 */
 typedef struct {
     float v[4];
 } Vec4;

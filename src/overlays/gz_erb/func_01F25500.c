@@ -5,7 +5,7 @@
 #include "asm_mark.h"
 #include "sub_character.h"
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_10F6B90;
 extern volatile u32 D_11377B4;
@@ -14,23 +14,23 @@ extern volatile f32 D_1144FB0;
 extern s32 * volatile D_3FF780;
 extern s32 D_01F27B80;
 extern volatile s32 D_01F27B88;
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 extern s32 D_01F27750, D_01F27754;
 extern s8 D_01F27780[], D_01F27790[], D_3D0730[];
 extern s8 D_01F277A0[], D_01F277E0[];
 extern f32 D_01F277F0, D_01F277F8, D_01F27800;
-SubCharacter *func_11ED60();
+SubCharacter *shCharacterGetSubCharacter();
 void func_11FEC0();
-void func_120EC0();
-void func_1815C0();
-void func_1816A0();
-void func_19CED0();
-s32 func_1BACC0();
-void func_1D16A0();
-void func_1D9AD0();
-void func_1D9D50();
+void shCharacterPlayerModelToPlayable();
+void sh2gfw_Set_FilterBlur();
+void sh2gfw_Reset_FilterCommand();
+void vcReturnPreAutoCamWork();
+s32 DramaDemoMain();
+void shCharacter_Manage_Delete();
+void CharaAdminPlayableDisplay();
+void CharaAdminReCreate();
 s32 func_221320();
-void func_2219D0();
+void CharaDataDeleteOne();
 
 s32 func_01F25500(void) {
 
@@ -47,16 +47,16 @@ s32 func_01F25500(void) {
         D_10F6B90 = 0;
         D_11377F0 |= 0x80000;
         D_01F27754 = D_01F27B88;
-        func_1D9AD0(0);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(D_3FF780, 1);
         D_1144FB0 = 0.0f;
         ST(0x16);
     case 0x16:
-        done = func_1BACC0(&D_01F27750);
-        a = func_11ED60(0x109, 0);
-        b = func_11ED60(0x206, 0);
+        done = DramaDemoMain(&D_01F27750);
+        a = shCharacterGetSubCharacter(0x109, 0);
+        b = shCharacterGetSubCharacter(0x206, 0);
         if (!(D_1144FB0 < V2001S(1797.0f, 1797.0f, 1795.0f))) {
-            func_1815C0(0x40);
+            sh2gfw_Set_FilterBlur(0x40);
             t = (D_1144FB0 - 1796.0f) - 1.0f;
             for (i = 0; D_01F277A0[i] >= 0; i++) {
                 n = D_01F277A0[i];
@@ -95,15 +95,15 @@ s32 func_01F25500(void) {
         }
         break;
     case 0xD:
-        func_1816A0();
-        func_1D16A0(0, 0x103, 0);
-        func_2219D0(0x109);
+        sh2gfw_Reset_FilterCommand();
+        shCharacter_Manage_Delete(0, 0x103, 0);
+        CharaDataDeleteOne(0x109);
         func_11FEC0(D_3FF780, 0);
-        func_120EC0();
-        func_1D9AD0(0xF);
-        func_19CED0(1);
+        shCharacterPlayerModelToPlayable();
+        CharaAdminPlayableDisplay(0xF);
+        vcReturnPreAutoCamWork(1);
         D_01F27B80 = func_221320(0x206, D_3D0730, D_01F27B80, 0);
-        func_1D9D50(0x206, 0x11, 0, D_01F27780, D_01F27790, 0);
+        CharaAdminReCreate(0x206, 0x11, 0, D_01F27780, D_01F27790, 0);
         return 1;
     }
     return 0;

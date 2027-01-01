@@ -2,7 +2,7 @@
 #include "version.h"
 #include "anime_info.h"
 
-AnimeInfo D_003C0E20[12] = {
+AnimeInfo red_anim[12] = {
     { 0, 0, 0, 0, 0, 0 },
     { 5301, 1, PAL(2048, 2457), 0, 0, 1 },
     { 5302, 30, PAL(1280, 1536), 0, 29, 1 },

@@ -13,10 +13,10 @@ f32 D_010F6C30;
 s32 D_010F6C40;
 
 #ifndef VERSION_2001
-char D_010F6C44[140];
+char VbCoordinateStack[140];
 #endif
 
 typedef struct { f32 m[16]; } M;
 M D_010F6CD0;
-s32 D_010F6D10[16];
+s32 vbNRAAngRgl[16];
 f32 D_010F6D50[4][4];

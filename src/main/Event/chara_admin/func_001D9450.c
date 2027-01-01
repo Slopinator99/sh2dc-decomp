@@ -8,7 +8,7 @@ extern u32 D_01137C60;
 extern u32 D_01137C64;
 extern u8 D_01236254;
 extern SubCharacter *D_003FF780;
-s32 func_001D9450(s16 cond)
+s32 CharaAdminEnemyEntryCondition(s16 cond)
 {
   if ((D_01236254 == 0) || (D_01236254 == 1))
   {

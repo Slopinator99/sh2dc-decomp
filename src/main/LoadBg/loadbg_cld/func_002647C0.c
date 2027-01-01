@@ -4,7 +4,7 @@
 extern s32 D_0039F440[];
 extern s32 D_0039F4C0[];
 
-s32 *func_002647C0(void) {
+s32 *loadBgCLD_GetLoadedDataAddrList(void) {
     s32 var_a0;
     s32 var_a1;
     s32 temp_a2;

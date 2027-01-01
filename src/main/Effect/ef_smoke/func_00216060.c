@@ -17,11 +17,11 @@ typedef struct {
     char pad50[4];
     char x54[1];           /* 0x54 */
 } Smoke;
-int func_00216160(Smoke *o, int dir);          /* CreateSmokeObject */
-unsigned short func_00216490(void *p);
-void func_00216570(Smoke *o);
+int CreateSmokeObject(Smoke *o, int dir);          /* CreateSmokeObject */
+unsigned short InitEffectVertexSmoke(void *p);
+void SetSmokeSTValue(Smoke *o);
 
-int func_00216060(Smoke *o, short id, float *pos, int dir) {
+int InitEffectObjectSmoke(Smoke *o, short id, float *pos, int dir) {
     register float *d;
     register float *s;
 
@@ -39,17 +39,17 @@ int func_00216060(Smoke *o, short id, float *pos, int dir) {
     } else if ((unsigned char)dir == 1) {
         o->pos[0] -= 125.0f;
     }
-    if (func_00216160(o, dir) == 0) {
+    if (CreateSmokeObject(o, dir) == 0) {
         return 0;
     }
     o->x20.v = 0;
     o->x30.v = 0;
     o->x8 = 300.0f;
     o->xC = 300.0f;
-    o->x10 = func_00216490(o->x54);
+    o->x10 = InitEffectVertexSmoke(o->x54);
     if (o->x10 == 0) {
         return 0;
     }
-    func_00216570(o);
+    SetSmokeSTValue(o);
     return 1;
 }

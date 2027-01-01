@@ -7,19 +7,19 @@
 
 typedef int u128 __attribute__((mode(TI)));
 /* DATA: 0x002D2CF0 */
-extern u32 D_011377FC; s32 func_00144AD0(void); void func_00144DA0(EnLOCAL_DATA *, f32, f32); void func_00145510(EnLOCAL_DATA *, f32, f32, f32, f32); void func_00143BA0(EnLOCAL_DATA *, s32); void func_0026FB50(void);
-void func_00144D60(EnLOCAL_DATA *); void func_001513F0(EnLOCAL_DATA *); s32 func_001527A0(void); void func_00151C90(EnLOCAL_DATA *, s32);
-void func_00142270(EnLOCAL_DATA *dp) {
+extern u32 D_011377FC; s32 enGetMode(void); void func_00144DA0(EnLOCAL_DATA *, f32, f32); void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void func_00143BA0(EnLOCAL_DATA *, s32); void enKillAllInsect(void);
+void func_00144D60(EnLOCAL_DATA *); void enEDBClearMark(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); void func_00151C90(EnLOCAL_DATA *, s32);
+void enBOSInitData(EnLOCAL_DATA *dp) {
     s32 mode;
     f32 vit[5] = {1200.0f, 4000.0f, 8000.0f, 20000.0f, 30000.0f};
-    mode = func_00144AD0();
+    mode = enGetMode();
     dp->kind2 = 1;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
     { f32 v = vit[mode]; func_00144DA0(dp, v, v); }
 #else
     func_00144DA0(dp, vit[mode], vit[mode]);
 #endif
-    func_00145510(dp, 250.0f, 800.0f, 100.0f, -150.0f);
+    enSetSize(dp, 250.0f, 800.0f, 100.0f, -150.0f);
     dp->type = 2;
     dp->flag |= 0x402;
     if (mode < 3) {
@@ -31,20 +31,20 @@ void func_00142270(EnLOCAL_DATA *dp) {
         func_00143BA0(dp, 9);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 #ifndef VERSION_2001
-        { f32 fa = 350.0f; f32 fc = 75.0f; f32 fb = 150.0f; func_00145510(dp, fa, fb, fc, fb); }
+        { f32 fa = 350.0f; f32 fc = 75.0f; f32 fb = 150.0f; enSetSize(dp, fa, fb, fc, fb); }
 #elif defined(VERSION_PAL)
-        { f32 fa = 350.0f; f32 fc = 75.0f; f32 fb = 150.0f; func_00145510(dp, fa, fb, fc, fb); }
+        { f32 fa = 350.0f; f32 fc = 75.0f; f32 fb = 150.0f; enSetSize(dp, fa, fb, fc, fb); }
 #else
-        { f32 a = 350.0f; f32 c = 75.0f; func_00145510(dp, a, 150.0f, c, 150.0f); }
+        { f32 a = 350.0f; f32 c = 75.0f; enSetSize(dp, a, 150.0f, c, 150.0f); }
 #endif
 #else
-        func_00145510(dp, 350.0f, 150.0f, 75.0f, 150.0f);
+        enSetSize(dp, 350.0f, 150.0f, 75.0f, 150.0f);
 #endif
         dp->type = 4;
         dp->flag |= 0x10;
         dp->mlv = 5;
         dp->slv = 0;
-        func_0026FB50();
+        enKillAllInsect();
     } else {
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
         dp->mlv = 0;

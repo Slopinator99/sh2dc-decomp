@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_1BDA30();
+s32 DramaDemoNumber();
 u8 *func_2413B0();
 
 void func_01F26380(void) {
@@ -10,5 +10,5 @@ void func_01F26380(void) {
     if ((temp_a0 == 9) || (temp_a0 == 5)) {
         return;
     }
-    func_1BDA30(temp_a0);
+    DramaDemoNumber(temp_a0);
 }

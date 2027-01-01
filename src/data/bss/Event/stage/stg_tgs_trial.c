@@ -7,7 +7,7 @@ float D_011376F0;
 float D_01137700;
 s32 D_01137708;
 int D_01137710;
-int D_01137718;
+int ev_s_step;
 int D_01137720;
 unsigned int D_01137880;
 unsigned int D_01137884;

@@ -4,7 +4,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern u8 D_003FFCA7, D_003FFC0A, D_003FFAAD; extern s8 D_003FFAC4; extern f32 D_003FFBF4, D_003FFD48;
-void func_00204060(SubCharacter *);
+void lower_hold(SubCharacter *);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -18,10 +18,10 @@ static inline f32 norm(f32 x) {
     }
     return x;
 }
-void func_0011BE20(SubCharacter *p) {
+void lower_hold_3d(SubCharacter *p) {
     f32 spd;
     f32 x;
-    func_00204060(p);
+    lower_hold(p);
     if (D_003FFCA7) {
         return;
     }

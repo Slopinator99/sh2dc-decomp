@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-void func_00140FF0(s32 unused, s8 *v, f32 w, f32 h, f32 z) {
+void SetEffectVertexGunFire(s32 unused, s8 *v, f32 w, f32 h, f32 z) {
     f32 *p;
     s32 i;
     f32 x;

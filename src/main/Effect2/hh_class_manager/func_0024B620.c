@@ -6,7 +6,7 @@
 #define NULL ((void *)0)
 s32 func_00298670();
 
-s32 func_0024B620(s8 *arg0, s8 *arg1) {
+s32 FreeDataBlock_Stack_Push(s8 *arg0, s8 *arg1) {
     s8 *temp_v0;
 
     func_00298670(arg1, 0, M2C_FIELD(arg0, s32 *, 0));

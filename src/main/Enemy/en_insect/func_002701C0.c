@@ -5,11 +5,11 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 float *func_00145A10(EnLOCAL_DATA *e);
-void func_00270760(EnLOCAL_DATA *e, float *pos, float a, float b, float c);
-void func_00198FA0(int id, float *pos, int a, float vol); /* SeCallPosChange */
-void func_00144790(EnLOCAL_DATA *e); /* enDeleteEnemy */
-void func_0014ABF0(int id);    /* enSoundStop */
-extern float D_003A25B0[3][4];
+void enINSMove(EnLOCAL_DATA *e, float *pos, float a, float b, float c);
+void SeCallPosChange(int id, float *pos, int a, float vol); /* SeCallPosChange */
+void enDeleteEnemy(EnLOCAL_DATA *e); /* enDeleteEnemy */
+void enSoundStop(int id);    /* enSoundStop */
+extern float escape_point[3][4];
 extern EnLOCAL_DATA D_00588F10[];
 
 #ifdef VERSION_2001
@@ -50,7 +50,7 @@ extern EnLOCAL_DATA D_00588F10[];
     }
 #endif
 
-void func_002701C0(EnLOCAL_DATA *e) {
+void enINSCtrlEscape(EnLOCAL_DATA *e) {
     float tmp[4];
 #ifdef VERSION_2001
     register float *b;
@@ -81,7 +81,7 @@ void func_002701C0(EnLOCAL_DATA *e) {
         i = 0;
         while (i < 3) {
             b = V2001(&e->scp->pos.x, (float *)e->scp);
-            c = D_003A25B0[i];
+            c = escape_point[i];
             DIST(d, c, b);
 #ifdef VERSION_2001
             asm { nop }
@@ -101,7 +101,7 @@ void func_002701C0(EnLOCAL_DATA *e) {
         }
         e->slv++;
     }
-    src = D_003A25B0[e->sslv];
+    src = escape_point[e->sslv];
     dst = tmp;
     asm {
         .set noreorder
@@ -112,11 +112,11 @@ void func_002701C0(EnLOCAL_DATA *e) {
     if (e->slv == 2) {
         tmp[1] = -15000.0f;
     }
-    func_00270760(e, tmp, 0.8f, 0.08726646f, 2500.0f);
+    enINSMove(e, tmp, 0.8f, 0.08726646f, 2500.0f);
     {
         float v = 0.7f;
         float *q = &e->scp->pos.x;
-        func_00198FA0(0x49B2, q, 0, v);
+        SeCallPosChange(0x49B2, q, 0, v);
     }
     if (e->slv == 1) {
         b2 = V2001(&e->scp->pos.x, (float *)e->scp);
@@ -128,12 +128,12 @@ void func_002701C0(EnLOCAL_DATA *e) {
     } else if (!(e->scp->pos.y <= -15500.0f)) {
         for (p = D_00588F10, j = 0; j < 32; j++, p++) {
             if (p->kind == 0xF) {
-                func_00144790(p);
+                enDeleteEnemy(p);
 #ifndef VERSION_2001
                 asm { nop }
 #endif
             }
         }
-        func_0014ABF0(0x49B2);
+        enSoundStop(0x49B2);
     }
 }

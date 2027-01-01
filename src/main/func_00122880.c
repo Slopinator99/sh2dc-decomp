@@ -1,7 +1,7 @@
 #include "types.h"
 #include "version.h"
 
-void func_0013EAE0(f32 *, f32 *);
+void EFCTSetGunFire(f32 *, f32 *);
 
 void func_00122880(s32 arg0, register f32 *arg1, register f32 *arg2, s32 arg3) {
     f32 a[4] __attribute__((aligned(16)));
@@ -22,7 +22,7 @@ void func_00122880(s32 arg0, register f32 *arg1, register f32 *arg2, s32 arg3) {
     }
     a[2] = -99995.0f + (-99995.0f - arg1[2]);
     b[2] = -arg2[2];
-    func_0013EAE0(p, q);
+    EFCTSetGunFire(p, q);
 }
 #else
     p = b;
@@ -42,6 +42,6 @@ void func_00122880(s32 arg0, register f32 *arg1, register f32 *arg2, s32 arg3) {
     default:
         return;
     }
-    func_0013EAE0(a, b);
+    EFCTSetGunFire(a, b);
 }
 #endif

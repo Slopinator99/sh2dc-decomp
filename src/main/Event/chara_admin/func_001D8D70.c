@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 r0, r1; } D;
-s32 func_001D8D70(D *dist, s16 room0, s16 room1, u64 flag) {
+s32 RoomDistanceSub(D *dist, s16 room0, s16 room1, u64 flag) {
     s32 work;
     s32 len;
     s16 r;
@@ -24,9 +24,9 @@ s32 func_001D8D70(D *dist, s16 room0, s16 room1, u64 flag) {
     for (i = 0; (r = dist[i].r0) != 0; i++) {
         if (!(flag & (1 << i))) {
             if (room0 == r) {
-                work = func_001D8D70(dist, dist[i].r1, room1, flag + (1 << i));
+                work = RoomDistanceSub(dist, dist[i].r1, room1, flag + (1 << i));
             } else if (room0 == dist[i].r1) {
-                work = func_001D8D70(dist, r, room1, flag + (1 << i));
+                work = RoomDistanceSub(dist, r, room1, flag + (1 << i));
             } else {
                 work = -1;
             }

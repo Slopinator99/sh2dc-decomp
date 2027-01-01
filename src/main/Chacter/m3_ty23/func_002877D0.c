@@ -5,21 +5,21 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-static s32 func_002877D0(SubCharacter *s) { return 0; }
-void func_0011FF80(SubCharacter *, s32);
+static s32 EnemyTY23Init(SubCharacter *s) { return 0; }
+void SCStayModelSwitch(SubCharacter *, s32);
 s32 func_002C1DF0(f32);
-void func_00103F90(SubCharacter *, s32);
+void shCharacterWorldScreenObjectSetNew(SubCharacter *, s32);
 s32 func_00144810(s16);
 void *func_001445C0(s32);
 void func_00144620(void *, SubCharacter *);
-void func_002877E0(SubCharacter *s) {
+void EnemyTY23Function(SubCharacter *s) {
     void *dp;
     switch (s->step) {
     case 0:
         if (s->battle.status & 0x400) {
-            func_002877D0(s);
-            func_0011FF80(s, 1);
-            func_00103F90(s, func_002C1DF0(1.0f));
+            EnemyTY23Init(s);
+            SCStayModelSwitch(s, 1);
+            shCharacterWorldScreenObjectSetNew(s, func_002C1DF0(1.0f));
             dp = func_001445C0(func_00144810(s->kind));
             s->enemy_p = dp;
             func_00144620(dp, s);

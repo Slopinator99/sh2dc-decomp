@@ -48,10 +48,10 @@ extern s32 D_011F3310;
 s32 func_001D1100(s32, u64);
 s32 func_001D1160(s32, u64);
 s32 func_001D10A0(s32, u64);
-void func_00237B10(void);
-void func_00237AE0(void);
-void func_00237A80(void);
-s32 func_00233510(void)
+void mcSoundCancel(void);
+void mcSoundSelect(void);
+void mcSoundCursor(void);
+s32 mcSelectData(void)
 {
   s8 port;
   s16 fmax;
@@ -67,21 +67,21 @@ s32 func_00233510(void)
   {
     if (func_001D1100(0, ((u64) 0x200000) << 32))
     {
-      func_00237B10();
+      mcSoundCancel();
       return 2;
     }
     if (func_001D1100(0, ((u64) 0x4000000) << 32) && (port != 0))
     {
       D_011F3300->x2B50B = 0;
       D_011F3300->x2B510 = 0.0f;
-      func_00237AE0();
+      mcSoundSelect();
       return 4;
     }
     if (func_001D1100(0, ((u64) 0x8000000) << 32) && (port != 1))
     {
       D_011F3300->x2B50B = 1;
       D_011F3300->x2B510 = 0.0f;
-      func_00237AE0();
+      mcSoundSelect();
       return 5;
     }
     return 0;
@@ -92,33 +92,33 @@ s32 func_00233510(void)
     an |= 2;
   if ((((num == 0) && (fmax > 0)) && (an == 0)) && func_001D1100(0, 0x4400400))
   {
-    func_00237A80();
+    mcSoundCursor();
     num = fmax;
     D_011F3300->x2B510 = -1.0f;
   }
   else
     if (((num > 0) && (an == 0)) && func_001D1160(0, 0x4400400))
   {
-    func_00237A80();
+    mcSoundCursor();
     num--;
     D_011F3300->x2B510 = 1.0f;
   }
   if ((((num == fmax) && (fmax > 0)) && (an == 0)) && func_001D1100(0, 0x8800800))
   {
-    func_00237A80();
+    mcSoundCursor();
     num = (base = 0);
     D_011F3300->x2B510 = 1.0f;
   }
   else
     if (((fmax > num) && (an == 0)) && func_001D1160(0, 0x8800800))
   {
-    func_00237A80();
+    mcSoundCursor();
     num++;
     D_011F3300->x2B510 = -1.0f;
   }
   if (((num > 0) && (an == 1)) && func_001D1160(0, 0x4400400))
   {
-    func_00237A80();
+    mcSoundCursor();
     if (num == fmax)
     {
       num -= 5;
@@ -149,7 +149,7 @@ s32 func_00233510(void)
   }
   if (((fmax > num) && (an == 1)) && func_001D1160(0, 0x8800800))
   {
-    func_00237A80();
+    mcSoundCursor();
     if (num == 0)
     {
       if (fmax <= 4)
@@ -191,7 +191,7 @@ s32 func_00233510(void)
           if (D_011F3300->x2B3B1[port][i] == 2)
           {
             D_011F3300->x2B4DD[port] = i;
-            func_00237A80();
+            mcSoundCursor();
             break;
           }
         }
@@ -208,7 +208,7 @@ s32 func_00233510(void)
           num--;
 
       }
-      func_00237A80();
+      mcSoundCursor();
       D_011F3300->x2B510 = -1.0f;
     }
     else
@@ -217,7 +217,7 @@ s32 func_00233510(void)
       while ((num > 0) && (D_011F3300->save[D_011F3300->x2B50B][num].p0 == D_011F3300->save[D_011F3300->x2B50B][num - 1].p0))
         num--;
 
-      func_00237A80();
+      mcSoundCursor();
       D_011F3300->x2B510 = 1.0f;
     }
   }
@@ -237,7 +237,7 @@ s32 func_00233510(void)
           if (D_011F3300->x2B3B1[port][i] == 2)
           {
             D_011F3300->x2B4DD[port] = i;
-            func_00237A80();
+            mcSoundCursor();
             break;
           }
         }
@@ -248,7 +248,7 @@ s32 func_00233510(void)
       if (num == fmax)
     {
       num = 0;
-      func_00237A80();
+      mcSoundCursor();
       D_011F3300->x2B510 = 1.0f;
     }
     else
@@ -257,7 +257,7 @@ s32 func_00233510(void)
       while ((fmax > num) && (D_011F3300->save[D_011F3300->x2B50B][num].p0 == D_011F3300->save[D_011F3300->x2B50B][num + 1].p0))
         num++;
 
-      func_00237A80();
+      mcSoundCursor();
       D_011F3300->x2B510 = -1.0f;
     }
   }
@@ -331,7 +331,7 @@ s32 func_00233510(void)
     return 1;
   if (func_001D1100(0, ((u64) 0x200000) << 32))
   {
-    func_00237B10();
+    mcSoundCancel();
     return 2;
   }
   if (func_001D1100(0, ((u64) 0x800000) << 32))
@@ -339,13 +339,13 @@ s32 func_00233510(void)
   if (func_001D1100(0, ((u64) 0x4000000) << 32) && (port != 0))
   {
     D_011F3300->x2B50B = 0;
-    func_00237AE0();
+    mcSoundSelect();
     return 4;
   }
   if (func_001D1100(0, ((u64) 0x8000000) << 32) && (port != 1))
   {
     D_011F3300->x2B50B = 1;
-    func_00237AE0();
+    mcSoundSelect();
     return 5;
   }
   return 0;

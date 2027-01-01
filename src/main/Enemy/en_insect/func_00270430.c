@@ -18,12 +18,12 @@ typedef struct Insect {
     char padE4[4];
     float xE8;         /* 0xE8 */
 } Insect;
-float func_001758C0(float a, float b);
-void func_00148680(void *p, float a);
+float shSway1f(float a, float b);
+void enInitPath(void *p, float a);
 float *func_00145A10(Insect *e);
-void func_00270760(Insect *e, float *pos, float a, float b, float c);
+void enINSMove(Insect *e, float *pos, float a, float b, float c);
 
-void func_00270430(Insect *e) {
+void enINSCtrlChase(Insect *e) {
     float tmp[4];
     Insect *t;
     register float d;
@@ -33,7 +33,7 @@ void func_00270430(Insect *e) {
     register float *src;
 
     if (e->x3 == 0) {
-        func_00148680(e->x24, e->sub->rot[1] + func_001758C0(-0.52359879f, 0.1f));
+        enInitPath(e->x24, e->sub->rot[1] + shSway1f(-0.52359879f, 0.1f));
         e->xE8 = 1500.0f;
     }
     t = e->target;
@@ -51,7 +51,7 @@ void func_00270430(Insect *e) {
             V2001(, float k = 0.8f;)
             float r = 0.08726646f;
             float l = 1500.0f;
-            func_00270760(e, dst, V2001(0.8f, k), r, l);
+            enINSMove(e, dst, V2001(0.8f, k), r, l);
         }
     } else {
         b = V2001(e->sub->pos, (float *)e->sub);
@@ -84,11 +84,11 @@ void func_00270430(Insect *e) {
         {
 #ifdef VERSION_2001
             float *p = e->target->sub->pos;
-            func_00270760(e, p, 0.8f, 0.17453292f, 1500.0f * d);
+            enINSMove(e, p, 0.8f, 0.17453292f, 1500.0f * d);
 #else
             float l2 = 1500.0f * d;
             float *p = e->target->sub->pos;
-            func_00270760(e, p, 0.8f, 0.17453292f, l2);
+            enINSMove(e, p, 0.8f, 0.17453292f, l2);
 #endif
         }
     }

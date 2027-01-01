@@ -9,9 +9,9 @@ extern s8 D_01148FC0[];
 extern s8 D_01148FF0[];
 extern C D_011802C0;
 extern s8 D_00E56400[];
-void func_00175B70(void *, s32);
-s32 func_00184DB0(void *, A *, B *, C *, s32);
-void func_001DA2A0(void) {
+void shQzero(void *, s32);
+s32 sh2gfw_set_TexToTrasMan(void *, A *, B *, C *, s32);
+void fjInitFontTexture(void) {
     A *a = (A *)D_01148FC0;
     B *b = (B *)D_01148FF0;
     a->unk0 = 0x33333334;
@@ -29,11 +29,11 @@ void func_001DA2A0(void) {
     b->unkC = 1;
     b->unkE = 8;
     b->unkF = 1;
-    func_00175B70(&D_011802C0, 0x40);
+    shQzero(&D_011802C0, 0x40);
     D_011802C0.unk34 = a;
     {
         C * h3 = (C *)((s32)&D_011802C0);
-        D_011802C0.unk30 = func_00184DB0(D_00E56400, a, b, h3, 0xDD00);
+        D_011802C0.unk30 = sh2gfw_set_TexToTrasMan(D_00E56400, a, b, h3, 0xDD00);
     }
     D_011802C0.unk4 = 0xEF04;
 }

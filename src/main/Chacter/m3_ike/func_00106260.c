@@ -3,12 +3,12 @@
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sub_character.h"
-/* func_00106260 (src/Chacter/m3_ike.c, beta debug symbols, gap) */
+/* EnemyIKEFunction (src/Chacter/m3_ike.c, beta debug symbols, gap) */
 
-void func_00106240(SubCharacter *);
-s32 func_00279170(void);
-void func_0011FFC0(SubCharacter *, s32);
-void func_00106480(SubCharacter *, s32, s32);
+void EnemyIKEInit(SubCharacter *);
+s32 PlayerNowDemoEventMode(void);
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void shCharacterEnemyIKEAnimeSetP(SubCharacter *, s32, s32);
 s32 func_001445C0(s32);
 void func_00144620(s32, SubCharacter *);
 void func_001200C0(SubCharacter *, s32);
@@ -16,7 +16,7 @@ void func_001200C0(SubCharacter *, s32);
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void func_00106260(SubCharacter *arg0) {
+void EnemyIKEFunction(SubCharacter *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     f32 rot[4] __attribute__((aligned(16)));
     SubCharacter *h;
@@ -39,10 +39,10 @@ void func_00106260(SubCharacter *arg0) {
             lq t7, 0(s)
             sq t7, 0(d)
         }
-        func_00106240(h);
-        if (func_00279170() == 0) {
-            func_0011FFC0(h, 1);
-            func_00106480(h, 0x15E1, 1);
+        EnemyIKEInit(h);
+        if (PlayerNowDemoEventMode() == 0) {
+            SCAnimeTypeSwitch(h, 1);
+            shCharacterEnemyIKEAnimeSetP(h, 0x15E1, 1);
             if (h->status & 4) {
                 r = func_001445C0(7);
                 if (r != 0) {

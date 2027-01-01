@@ -4,19 +4,19 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
-typedef struct { s32 a; f32 x, y; } Tb; extern SubCharacter *D_003FF780; extern Tb D_00367010[]; extern u32 D_011377DC, D_011377B0; extern s32 D_011800E0; s32 func_001B8E10(void);
+typedef struct { s32 a; f32 x, y; } Tb; extern SubCharacter *D_003FF780; extern Tb D_00367010[]; extern u32 D_011377DC, D_011377B0; extern s32 D_011800E0; s32 RoomNameJms(void);
 #define P D_003FF780
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
 #define FIRST_USA
 #endif
 #define T D_00367010
-void func_001D4C80(f32 *px, f32 *py) { SubCharacter *p; s32 r; r = func_001B8E10(); p = P; switch (func_001B8E10()) {
+void func_001D4C80(f32 *px, f32 *py) { SubCharacter *p; s32 r; r = RoomNameJms(); p = P; switch (RoomNameJms()) {
 #ifndef FIRST_USA
 case 186: case 187: case 188: case 189:
 #endif
 default: case 0: case 90: case 91: case 93: case 94: case 95: case 96: case 97: case 98: case 99: case 100: case 101: case 117: case 118: case 119: case 142: case 143: case 144: case 164: case 170:
 #ifndef VERSION_2001 /* there these rooms fall into case 14, and the rooms of Born From a Wish (from 191 on) do not exist */
-case 191: case 192: case 193: case 194: case 195: case 196: case 197: case 198: case 199: case 200: case 201: case 202: case 203: case 204: case 205: case 206: case 207: case 208: case 209: case 210: case 211: case 212: *px = 0.0147700002f * p->pos.x + T[r].x; *py = T[r].y - 0.0196579993f * p->pos.z; switch (func_001B8E10()) { case 0xC0: if (p->pos.y <= -1900.0f) *px += 191.0f; break; case 0xCB: if (p->pos.y <= -1200.0f) *px += 192.0f; break; case 0xCD: if (p->pos.y >= -400.0f) *px += -189.800003f; break; } break;
+case 191: case 192: case 193: case 194: case 195: case 196: case 197: case 198: case 199: case 200: case 201: case 202: case 203: case 204: case 205: case 206: case 207: case 208: case 209: case 210: case 211: case 212: *px = 0.0147700002f * p->pos.x + T[r].x; *py = T[r].y - 0.0196579993f * p->pos.z; switch (RoomNameJms()) { case 0xC0: if (p->pos.y <= -1900.0f) *px += 191.0f; break; case 0xCB: if (p->pos.y <= -1200.0f) *px += 192.0f; break; case 0xCD: if (p->pos.y >= -400.0f) *px += -189.800003f; break; } break;
 case 213: *px = T[r].x; *py = T[r].y; break;
 #endif
 case 14: if ((D_011377DC >> 29) & 1) { *px = -87.2100677f; *py = -134.064789f; } else if (!((D_011377DC >> 27) & 1)) { *px = -78.4088364f; *py = -178.776855f; } break;

@@ -4,7 +4,7 @@
 #include "asm_mark.h"
 #pragma opt_common_subs on
 s32 func_1D1100(s32, u64);
-void func_198A60(s32, f32, s32);
+void SeCall(s32, f32, s32);
 extern volatile f32 D_11376E8;
 extern volatile f32 D_11376F0;
 extern volatile u32 D_11377B0;
@@ -37,7 +37,7 @@ s32 func_01F267A0(void) {
     if (i == 5) {
         return 0;
     }
-    func_198A60(0x4A49, 1.0f, -0xF);
+    SeCall(0x4A49, 1.0f, -0xF);
     f = D_11377B0;
     if ((f >> 19) & 1) {
         if (i == 1) D_11377B0 = f | 0x400000;

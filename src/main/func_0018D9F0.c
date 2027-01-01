@@ -8,10 +8,10 @@ int vcRetCamMvSmoothF(void);
 #define D_PAL_0104D450 D_PAL_0103A950 /* its address in the 2001 release */
 #endif
 extern short D_PAL_0104D450;
-int func_001BDA30(void);
+int DramaDemoNumber(void);
 
 int func_0018D9F0(void) {
-    int r = func_001BDA30();
+    int r = DramaDemoNumber();
     if (r != 0) {
         if (D_01144FB8 & 1) {
             D_PAL_0104D450 = 1;

@@ -3,11 +3,11 @@
 #include "version.h"
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 typedef union { f32 f; s32 i; } FI;
 extern volatile u32 D_11378AC;
@@ -20,16 +20,16 @@ extern FI D_1F272A0[];
 extern s32 D_3D2D08, D_3D2D10;
 extern s32 D_01F27190, D_01F271A0, D_01F271B0, D_01F271C0, D_01F271D0, D_01F271E0, D_01F27170, D_01F27180;
 void func_11FF20();
-s32 func_1B6050(s32, s32 *, s32 *);
-void func_1F0D00(s32, f32);
+s32 EvSubFileLoadAndFadeOut(s32, s32 *, s32 *);
+void ScreenEffectFadeStart(s32, f32);
 void func_01F25F30(void);
-s32 func_1F0F30();
+s32 ScreenEffectFadeCheck();
 s32 func_1D1100(s32, u64);
 s32 func_1B57F0(s32);
-s32 func_1B5980(s32, s32, s32, s32, s32, s32);
-f32 func_206960(void);
-void func_1D8F40(s32, s32, s32 *, s32 *, s32);
-void func_198A60(s32, s32, f32);
+s32 EvSubItemUse0(s32, s32, s32, s32, s32, s32);
+f32 shGetDT(void);
+void CharaWorkCreate(s32, s32, s32 *, s32 *, s32);
+void SeCall(s32, s32, f32);
 
 s32 func_01F255C0(void) {
     s32 i;
@@ -62,14 +62,14 @@ s32 func_01F255C0(void) {
         }
         ST(2);
     case 2:
-        if (func_1B6050(0, &D_3D2D08, &D_3D2D10) == 0) {
+        if (EvSubFileLoadAndFadeOut(0, &D_3D2D08, &D_3D2D10) == 0) {
             break;
         }
-        func_1F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         ST(3);
     case 3:
         func_01F25F30();
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
         f = D_11377D4;
@@ -99,19 +99,19 @@ s32 func_01F255C0(void) {
         } else if (func_1B57F0(0) == 0) {
             break;
         }
-        func_1F0D00(1, 0.0f);
+        ScreenEffectFadeStart(1, 0.0f);
         ST(4);
         break;
     case 0x21:
         func_01F25F30();
-        if (func_1B5980(V2001(0x3B, 0x38), 3, 0x4659, 0x1E, 0, 0) != 0) {
+        if (EvSubItemUse0(V2001(0x3B, 0x38), 3, 0x4659, 0x1E, 0, 0) != 0) {
             ST(0x1B);
         }
         break;
     case 0x1B:
         func_01F25F30();
         {
-            f32 v = D_1F272A0[0].f + func_206960();
+            f32 v = D_1F272A0[0].f + shGetDT();
             f32 one;
             D_1F272A0[0].f = v;
             one = 1.0f;
@@ -122,7 +122,7 @@ s32 func_01F255C0(void) {
         D_1F272A0[0].i = 0x3F800000;
         D_11377D4 &= ~0x40;
         D_11377D4 |= 0x2000;
-        func_1D8F40(0x738, 0, &D_01F27190, &D_01F271A0, 0);
+        CharaWorkCreate(0x738, 0, &D_01F27190, &D_01F271A0, 0);
         f = D_11377D4;
         if ((f >> 7) & 1) {
             ST(0x22);
@@ -134,14 +134,14 @@ s32 func_01F255C0(void) {
         break;
     case 0x22:
         func_01F25F30();
-        if (func_1B5980(V2001(0x3C, 0x39), 4, 0x4659, 0, 0, 0) != 0) {
+        if (EvSubItemUse0(V2001(0x3C, 0x39), 4, 0x4659, 0, 0, 0) != 0) {
             ST(0x1C);
         }
         break;
     case 0x1C:
         func_01F25F30();
         {
-            f32 v = D_1F272A0[1].f + func_206960();
+            f32 v = D_1F272A0[1].f + shGetDT();
             f32 one;
             D_1F272A0[1].f = v;
             one = 1.0f;
@@ -152,7 +152,7 @@ s32 func_01F255C0(void) {
         D_1F272A0[1].i = 0x3F800000;
         D_11377D4 &= ~0x80;
         D_11377D4 |= 0x4000;
-        func_1D8F40(0x737, 0, &D_01F271B0, &D_01F271C0, 0);
+        CharaWorkCreate(0x737, 0, &D_01F271B0, &D_01F271C0, 0);
         if ((D_11377D4 >> 8) & 1) {
             ST(0x23);
         } else {
@@ -161,14 +161,14 @@ s32 func_01F255C0(void) {
         break;
     case 0x23:
         func_01F25F30();
-        if (func_1B5980(V2001(0x3D, 0x3A), 5, 0x4659, -0x1E, 0, 0) != 0) {
+        if (EvSubItemUse0(V2001(0x3D, 0x3A), 5, 0x4659, -0x1E, 0, 0) != 0) {
             ST(0x1D);
         }
         break;
     case 0x1D:
         func_01F25F30();
         {
-            f32 v = D_1F272A0[2].f + func_206960();
+            f32 v = D_1F272A0[2].f + shGetDT();
             f32 one;
             D_1F272A0[2].f = v;
             one = 1.0f;
@@ -179,7 +179,7 @@ s32 func_01F255C0(void) {
         D_1F272A0[2].i = 0x3F800000;
         D_11377D4 &= ~0x100;
         D_11377D4 |= 0x8000;
-        func_1D8F40(0x739, 0, &D_01F271D0, &D_01F271E0, 0);
+        CharaWorkCreate(0x739, 0, &D_01F271D0, &D_01F271E0, 0);
         ST(7);
         break;
     case 7:
@@ -188,21 +188,21 @@ s32 func_01F255C0(void) {
             f = D_11377D4;
             if (((f >> 13) & 1) && ((f >> 14) & 1) && ((f >> 15) & 1)) {
                 D_11377D4 = f | 0x10000;
-                func_1D8F40(0x73A, 0, &D_01F27170, &D_01F27180, 0);
-                func_198A60(0x426E, 0, 1.0f);
+                CharaWorkCreate(0x73A, 0, &D_01F27170, &D_01F27180, 0);
+                SeCall(0x426E, 0, 1.0f);
             }
-            func_1F0D00(1, 0.0f);
+            ScreenEffectFadeStart(1, 0.0f);
             ST(4);
         }
         break;
     case 4:
-        if (func_1F0F30() != 0) {
+        if (ScreenEffectFadeCheck() != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
         func_11FF20(PL, 0);
-        func_1F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }
     return 0;

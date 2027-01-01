@@ -23,8 +23,8 @@ typedef struct {
 typedef struct {
     float v[4];
 } Vec4f;
-int func_002841A0(void);            /* sh2gfw_Check_JmsSpotOnOff */
-void func_001A61B0(Vec4f *v);       /* vwGetViewPosition */
+int sh2gfw_Check_JmsSpotOnOff(void);            /* sh2gfw_Check_JmsSpotOnOff */
+void vwGetViewPosition(Vec4f *v);       /* vwGetViewPosition */
 int func_001AF010(float a, float b, float tol);
 
 void func_00271550(ShadowParam *out, ShadowLight *l, int stage, int room) {
@@ -62,8 +62,8 @@ void func_00271550(ShadowParam *out, ShadowLight *l, int stage, int room) {
         case 0x2A:
             break;
         case 0x32:
-            if (func_002841A0() == 0) {
-                func_001A61B0(&v);
+            if (sh2gfw_Check_JmsSpotOnOff() == 0) {
+                vwGetViewPosition(&v);
                 if (!(v.v[2] <= 11000.0f) || !(l->model->pos[2] <= 10800.0f)) {
                     x = l->model->pos[0];
                     if (!(x <= -105000.0f) && x < -101700.0f) {
@@ -80,7 +80,7 @@ void func_00271550(ShadowParam *out, ShadowLight *l, int stage, int room) {
         break;
     case 10:
         if (l->id == 0x105 || l->id == 0x106) {
-            if (func_002841A0() != 0) {
+            if (sh2gfw_Check_JmsSpotOnOff() != 0) {
                 out->level = 999;
             } else if (room == 0x79) {
                 out->level = 666;

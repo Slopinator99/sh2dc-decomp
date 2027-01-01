@@ -4,11 +4,11 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern u8 D_003FF7F9; extern f32 D_003FFD48; extern u32 D_003FF810, D_003FF804;
-u16 func_00120B10(SubCharacter *, s32); void func_001075C0(void *, s32);
-void func_0011C3D0(SubCharacter *p) {
+extern u8 D_003FF7F9; extern f32 D_003FFD48; extern u32 dt, D_003FF804;
+u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void player_flg_on(void *, s32);
+void lower_wall_f_3d(SubCharacter *p) {
     u16 fr;
-    fr = func_00120B10(p, 2);
+    fr = shCharacterAnimeFrameGet_(p, 2);
 #ifndef VERSION_2001
     if (p->kind == 0x10E) {
         if (fr >= 4) {
@@ -36,7 +36,7 @@ if (fr == 4 || fr > 9) {
         p->spd = p->spd > 1.2f ? 1.2f : p->spd;
     }
     p->spd_org = p->spd;
-    if (D_003FF810 & 1) {
-        func_001075C0(&D_003FF804, 1);
+    if (dt & 1) {
+        player_flg_on(&D_003FF804, 1);
     }
 }

@@ -3,20 +3,20 @@
 #include "types.h"
 #include "version.h"
 
-void func_0017E180();
-int func_00198A60(int sd_no, float volume, int stereo);
-void func_001BE010();
-void func_001C4030();
-int func_001C42C0();
-int func_001C6B10();
-int func_001D2360();
-int func_001D2D90();
-void func_001D2FE0();
-void func_001D30C0();
-void func_001D3880();
-void func_001F0D00(int type, float time);
-int func_001F0F30();
-void func_0026FBD0();
+void sh2gfw_Black_Clear();
+int SeCall(int sd_no, float volume, int stereo);
+void fontClear();
+void fontMessageNum();
+int fontGetStatus();
+int fsSync();
+int ChizuSelect();
+int ChizuPossessionCheck();
+void ChizuFileLoad();
+void ChizuDisplay();
+void ChizuControl();
+void ScreenEffectFadeStart(int type, float time);
+int ScreenEffectFadeCheck();
+void enWaitAllInsect();
 extern int D_01101B88;
 extern int D_01101B8C;
 extern int D_01101B90;
@@ -25,7 +25,7 @@ extern int D_01101B98;
 extern int D_01101B9C;
 extern u32 D_011377B0;
 extern int D_011800E0;
-extern unsigned int D_011800F0[2];
+extern unsigned int chz_mrk_dat_hotel_gbb[2];
 extern char D_011D1E80[];
 extern unsigned char D_0123626A;
 extern unsigned char D_0123626C;
@@ -44,7 +44,7 @@ extern f32 D_01180170;
 #ifdef VERSION_2001
 #define D_0123626C 0 /* 2001 has one scenario */
 #endif
-void func_001D1C50(void) {
+void ChizuMain(void) {
     s32 temp_s0;
     s32 temp_s0_2;
 
@@ -53,7 +53,7 @@ for (;;) {
     case 0:
     default:
         D_011800D8 = 1;
-        func_0026FBD0();
+        enWaitAllInsect();
         D_01101B8C = 2;
         continue;
     case 1:
@@ -65,34 +65,34 @@ for (;;) {
         if (D_0123626A == 0) {
             D_01180150 = 1;
         }
-        *D_011800F0 = 0;
+        *chz_mrk_dat_hotel_gbb = 0;
         D_011800E0 = 0;
-        D_011800E8 = func_001D2360();
+        D_011800E8 = ChizuSelect();
         D_01180160 = 0;
         D_01180158 = 0;
         D_01180148 = 0;
         D_01180140 = 0;
         D_01180138 = 0;
-        if (func_001D2D90(D_011800E8) != 0) {
-            func_001D2FE0(D_011800E8);
+        if (ChizuPossessionCheck(D_011800E8) != 0) {
+            ChizuFileLoad(D_011800E8);
         } else {
             D_011800E8 = 0;
             if ((D_011377B0 >> 0x18) & 1) {
                 if (D_0123626C == 1) {
-                    func_001D2FE0(3);
+                    ChizuFileLoad(3);
                 } else {
-                    func_001D2FE0(1);
+                    ChizuFileLoad(1);
                 }
             }
         }
-        func_001F0D00(1, 0.0f);
+        ScreenEffectFadeStart(1, 0.0f);
         D_01101B8C = 3;
         continue;
     case 3:
-        if (func_001F0F30() != 0) {
+        if (ScreenEffectFadeCheck() != 0) {
             if (D_011800E8 == 0) {
-                func_001F0D00(5, 0.0f);
-                func_001C4030(D_011D1E80, 3);
+                ScreenEffectFadeStart(5, 0.0f);
+                fontMessageNum(D_011D1E80, 3);
 #ifndef VERSION_2001
                 D_01180150 = 0;
 #endif
@@ -104,10 +104,10 @@ for (;;) {
         }
         break;
     case 4:
-        func_0017E180();
-        if (func_001C42C0() == -2) {
-            func_001BE010();
-            func_001F0D00(3, 0.0f);
+        sh2gfw_Black_Clear();
+        if (fontGetStatus() == -2) {
+            fontClear();
+            ScreenEffectFadeStart(3, 0.0f);
             if (D_011800E8 == 0) {
                 if (!((D_011377B0 >> 0x18) & 1)) {
                     D_01101B8C = 0xA;
@@ -126,13 +126,13 @@ for (;;) {
         }
         break;
     case 5:
-        if ((func_001C6B10(1, -1) >= 0) && (func_001F0F30() != 0)) {
+        if ((fsSync(1, -1) >= 0) && (ScreenEffectFadeCheck() != 0)) {
             D_011800E0 = D_011800E8;
             D_011800E8 = 0;
-            func_00198A60(0x2B17, 1.0f, 0);
-            func_001F0D00(4, 0.0f);
+            SeCall(0x2B17, 1.0f, 0);
+            ScreenEffectFadeStart(4, 0.0f);
             temp_s0 = D_011800E0;
-            if (temp_s0 == func_001D2360()) {
+            if (temp_s0 == ChizuSelect()) {
                 func_001D4C80(&D_01180170, &D_01180168);
                 D_01180170 *= 2.0f;
                 D_01180168 *= 2.0f;
@@ -155,11 +155,11 @@ for (;;) {
             }
             if (D_01180150 != 0) {
                 temp_s0_2 = D_011800E0;
-                if ((temp_s0_2 == 1) && (temp_s0_2 != func_001D2360())) {
+                if ((temp_s0_2 == 1) && (temp_s0_2 != ChizuSelect())) {
                     D_01180150 = 0;
                     D_01101B8C = 6;
                 } else {
-                    *D_011800F0 = 0x3F800000;
+                    *chz_mrk_dat_hotel_gbb = 0x3F800000;
                     D_01101B8C = 7;
                     D_01180150 = 0;
                 }
@@ -183,20 +183,20 @@ for (;;) {
                 D_01101B8C = 7;
             }
         }
-        func_001D30C0();
+        ChizuDisplay();
         break;
     case 7:
-        func_001D30C0();
-        if (func_001F0F30() != 0) {
+        ChizuDisplay();
+        if (ScreenEffectFadeCheck() != 0) {
             D_01101B8C = 8;
             break;
         }
         break;
     case 8:
-        func_001D30C0();
-        func_001D3880();
+        ChizuDisplay();
+        ChizuControl();
         if (D_011800E8 != 0) {
-            func_001F0D00(1, 0.0f);
+            ScreenEffectFadeStart(1, 0.0f);
             D_01101B8C = 9;
         }
         return;
@@ -204,12 +204,12 @@ for (;;) {
         if (D_011800E8 == -1) {
             D_01101B8C = 0xA;
         } else {
-            func_001D2FE0(D_011800E8);
+            ChizuFileLoad(D_011800E8);
             D_01101B8C = 5;
         }
         return;
     case 10:
-        if (func_001F0F30() != 0) {
+        if (ScreenEffectFadeCheck() != 0) {
             if (D_011800D8 != 0) {
                 D_01101B88 = 4;
                 D_01101B8C = 0;
@@ -225,7 +225,7 @@ for (;;) {
                 D_01101B98 = 0;
                 D_01101B9C = 0;
             }
-            func_001F0D00(4, 0.0f);
+            ScreenEffectFadeStart(4, 0.0f);
         }
         break;
     }

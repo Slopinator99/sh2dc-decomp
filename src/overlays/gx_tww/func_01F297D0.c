@@ -12,16 +12,16 @@ extern volatile u8 D_01F2E998;
 extern volatile f32 D_10F6C10;
 extern f32 D_01F2E7B0;
 extern s32 D_01F2E780, D_01F2E790, D_01F2E7C0, D_01F2E7D0;
-SubCharacter *func_11ED60(s32, s32);
-void func_19CED0(s32);
-void func_1A4BE0(s32 *, s32, s32 *, s32, f32, s32);
-void func_1A5020(s32, s32, s32, s32, s32, s32, s32, s32);
+SubCharacter *shCharacterGetSubCharacter(s32, s32);
+void vcReturnPreAutoCamWork(s32);
+void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
+void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
 
-#define OFF() if (D_01F2E998 != 0) { func_19CED0(1); D_01F2E998 = 0; }
-#define ON_B() { func_1A4BE0(&D_01F2E7C0, 0, &D_01F2E7D0, 0, 0.0f, 1); D_10F6C10 = 822.0f; \
-                 func_1A5020(0, 0, 0, 0, 0, 0, 0, 0); D_01F2E998 = 1; }
-#define ON_A() { func_1A4BE0(&D_01F2E780, 0, &D_01F2E790, 0, D_01F2E7B0, 1); D_10F6C10 = 716.0f; \
-                 func_1A5020(0, 0, 0, 0, 0, 0, 0, 0); D_01F2E998 = 1; }
+#define OFF() if (D_01F2E998 != 0) { vcReturnPreAutoCamWork(1); D_01F2E998 = 0; }
+#define ON_B() { vcSetEventCamParamRefView(&D_01F2E7C0, 0, &D_01F2E7D0, 0, 0.0f, 1); D_10F6C10 = 822.0f; \
+                 vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0); D_01F2E998 = 1; }
+#define ON_A() { vcSetEventCamParamRefView(&D_01F2E780, 0, &D_01F2E790, 0, D_01F2E7B0, 1); D_10F6C10 = 716.0f; \
+                 vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0); D_01F2E998 = 1; }
 static inline s32 NearA(SubCharacter *p, SubCharacter *o) {
     f32 r, dx, dz;
     dx = p->pos.x - o->pos.x;
@@ -47,8 +47,8 @@ void func_01F297D0(void) {
     SubCharacter *a;
     SubCharacter *b;
 
-    a = func_11ED60(0x721, 0);
-    b = func_11ED60(0x745, 0);
+    a = shCharacterGetSubCharacter(0x721, 0);
+    b = shCharacterGetSubCharacter(0x745, 0);
     if (a == NULL && b == NULL) {
         OFF();
     } else if (a == NULL) {

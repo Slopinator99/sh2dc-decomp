@@ -4,23 +4,23 @@
 void func_11FF20();
 void func_2794A0();
 s32 func_1B57F0();
-void func_1F0D00(s32, f32);
-s32 func_1B6050();
-s32 func_1F0F30();
-void func_1B6990();
-void func_1B61C0();
+void ScreenEffectFadeStart(s32, f32);
+s32 EvSubFileLoadAndFadeOut();
+s32 ScreenEffectFadeCheck();
+void EvSubPictureStart();
+void EvSubPictureDisplayOnly();
 void func_1B69D0();
-void func_1B6950();
+void EvSubPictureFilter();
 s32 func_1D1100(s32, u64);
 extern s32 D_3D26B0;
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 extern volatile u32 D_11377B8;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 s32 func_01F25960(void) {
     s32 temp_v1;
@@ -42,44 +42,44 @@ s32 func_01F25960(void) {
         ST(2);
         asm { nop }
     case 2:
-        if (func_1B6050(0, &D_3D26B0, 0) == 0) {
+        if (EvSubFileLoadAndFadeOut(0, &D_3D26B0, 0) == 0) {
             break;
         }
-        func_1F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         ST(3);
     case 3:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_1B69D0();
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
         ST(8);
         break;
     case 8:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_1B69D0();
         if (func_1D1100(0, 0x10000000000000ULL) != 0 || func_1D1100(0, 0x20000000000000ULL) != 0) {
             ST(0xA);
         }
         break;
     case 0xA:
-        func_1B6990();
-        func_1B61C0();
-        func_1B6950();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
+        EvSubPictureFilter();
         func_1B69D0();
         if (func_1B57F0(0) != 0) {
-            func_1F0D00(1, 0.0f);
+            ScreenEffectFadeStart(1, 0.0f);
             ST(4);
         }
         break;
     case 4:
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
         ST(0xD);
-        func_1F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
     case 0xD:
         func_11FF20(PL, 0);
         return 1;

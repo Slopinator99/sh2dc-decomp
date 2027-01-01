@@ -13,9 +13,9 @@ typedef struct {
 } HH_Object_Blood_Stick_00;
 
 void func_00248B30(void);
-void func_00248C20(void);
+void Object_Manager(void);
 
-unsigned int func_00248E80(void *pBlock) {
+unsigned int HH_Class_Blood_Stick_00(void *pBlock) {
     unsigned int result = 1;
     HH_Object_Blood_Stick_00 *pThis = pBlock;
 
@@ -25,7 +25,7 @@ unsigned int func_00248E80(void *pBlock) {
         pThis->Step = 1;
         break;
     case 1:
-        func_00248C20();
+        Object_Manager();
         pThis->Timer += 0.033333335f;
         if (pThis->Count <= 0) {
             pThis->Step = 2;

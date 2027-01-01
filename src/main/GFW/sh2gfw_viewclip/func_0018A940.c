@@ -7,7 +7,7 @@ typedef struct { s32 unk0; u8 *unk4; s8 p[0xC88]; } M;
 extern M D_00E82D80[];
 typedef struct { u8 *a; s8 p[0xC8C]; } M4;
 extern M4 D_00E82D84[];
-void func_0018A940(void) {
+void sh2gfw_Init_DispOnOffObj(void) {
     M *m;
     s8 *ch;
     u8 bid;

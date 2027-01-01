@@ -85,9 +85,9 @@ struct Object_Instance
 	Object_Instance* pPrev;
 	Object_Instance* pNext;
 };
-unsigned int func_0024AFE0();
+unsigned int InstanceCreateSuppressEnvironment_Initialize();
 
-u32 func_0024AFE0(Object_Group_Infomeation *pInfo) {
+u32 InstanceCreateSuppressEnvironment_Initialize(Object_Group_Infomeation *pInfo) {
     u32 var_a1;
 
     var_a1 = 1;

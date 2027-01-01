@@ -18,7 +18,7 @@ typedef struct {
     V4 nrm;
     s8 pad30[0x10];
 } Hit;
-void func_0013BA60(Hit *, SubCharacter *, f32 *, f32 *);
+void clCheckHitEyesOnlyFloor(Hit *, SubCharacter *, f32 *, f32 *);
 
 #pragma peephole off
 void DemoPlayerSetHeight(SubCharacter *c) {
@@ -44,7 +44,7 @@ V2001(s = (f32 *)&c->pos;, )
     }
     a[1] -= 250.0f;
     b[1] += 1500.0f;
-    func_0013BA60(&h, c, pa, pb);
+    clCheckHitEyesOnlyFloor(&h, c, pa, pb);
     if (h.hit == 1) {
         c->grnd_height = h.y;
         {

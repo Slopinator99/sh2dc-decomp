@@ -2,8 +2,8 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-void func_001407C0(s32 *, s32);
-void func_0013E550(s8 *dp, f32 *v, s32 arg) {
+void EFCTResetRGBA(s32 *, s32);
+void CalcLightParam(s8 *dp, f32 *v, s32 arg) {
     u16 b = 0x70;
     u16 a = 0;
     s32 buf[4];
@@ -20,5 +20,5 @@ void func_0013E550(s8 *dp, f32 *v, s32 arg) {
     buf[1] = a + 0x60;
     buf[2] = a + 0x58;
     buf[3] = b;
-    func_001407C0(buf, arg);
+    EFCTResetRGBA(buf, arg);
 }

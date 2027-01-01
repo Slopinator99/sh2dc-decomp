@@ -1,5 +1,5 @@
 extern int D_01222E94, D_01222E90, D_01222E98, D_01222EB4, D_01222EA4;
-int func_00280B50(int a0, int a1, int a2) {
+int pssSetControlData(int a0, int a1, int a2) {
     if (D_01222E94) return 0;
     switch (a0) {
     case 1:

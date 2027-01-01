@@ -28,24 +28,24 @@ float D_010F6E40[4];
 s32 D_010F6E50;
 
 typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
-QWord D_010F6E60; /* written word by word by func_0019CB00 */
+QWord D_010F6E60; /* written word by word by vcSetFirstCamWork */
 
 #ifndef VERSION_2001
-float D_010F6E70;
+float vcNullRoadArrayList;
 #endif
 
 f32 D_010F6E78[4];
 s32 D_010F6E90[4];
 float D_010F6EA0;
-f32 D_010F6EA4;
+f32 vcSelfViewTimer;
 char D_010F6EB0[4];
 f32 D_010F6EB4;
 
-QWord D_010F6F10[3]; /* written word by word by func_0019CB00 */
+QWord D_010F6F10[3]; /* written word by word by vcSetFirstCamWork */
 
 f32 D_010F6F40;
 
-QWord D_010F6F50; /* written word by word by func_0019CB00 */
+QWord D_010F6F50; /* written word by word by vcSetFirstCamWork */
 
 s32 D_010F6F64;
 s32 D_010F6F70[4];

@@ -21,30 +21,30 @@ typedef struct
 } Sp;
 extern s32 D_01137C50;
 extern f32 D_011376F8;
-f32 func_00206960(void);
-void func_00175B70(void *, s32);
-void func_001B8070(Sp *);
-s32 func_00176A10(void);
-void func_0018EF10(s32);
+f32 shGetDT(void);
+void shQzero(void *, s32);
+void PictureDraw(Sp *);
+s32 spkDmaKick(void);
+void d1cSend(s32);
 void func_001B69D0(void)
 {
   Sp s;
   if (D_01137C50)
   {
-    D_011376F8 += 4.0f * func_00206960();
+    D_011376F8 += 4.0f * shGetDT();
     if (D_011376F8 > 1.0f)
       D_011376F8 = 1.0f;
   }
   else
   {
-    D_011376F8 -= 4.0f * func_00206960();
+    D_011376F8 -= 4.0f * shGetDT();
     if (D_011376F8 < 0.0f)
       D_011376F8 = 0.0f;
   }
   D_01137C50 = 0;
   if (D_011376F8 > 0.0f)
   {
-    func_00175B70(&s, 0x44);
+    shQzero(&s, 0x44);
     s.r = 0;
     s.g = 0;
     s.b = 0;
@@ -57,7 +57,7 @@ void func_001B69D0(void)
     s.x34 = (s32) (64.0f * D_011376F8);
     s.x42 |= 0x20;
     s.x40 = 8;
-    func_001B8070(&s);
+    PictureDraw(&s);
   }
-  func_0018EF10(func_00176A10());
+  d1cSend(spkDmaKick());
 }

@@ -7,7 +7,7 @@ int D_004065A8;
 char D_004065B0[16];
 char D_004065C0[16];
 f32 D_004065D0;
-int D_004065E0;
+int sh2_battle_attack_check;
 char D_004065E4[4];
 char D_004065E8[2];
 char D_004065EA[158];

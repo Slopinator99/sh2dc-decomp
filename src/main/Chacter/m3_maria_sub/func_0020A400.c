@@ -28,7 +28,7 @@ typedef struct {
     s8 pad1[0x396 - 0x35C];
     u8 run;            /* 0x396 (D_011C1C96) */
 } MariaWork;           /* partial: the fields this file reaches through the object */
-extern MariaWork D_011C1900;
+extern MariaWork pmaria_sub_status_flag;
 extern f32 D_011C1950;
 extern f32 D_011C1960;
 extern f32 D_011C1968;
@@ -127,7 +127,7 @@ L0020B268:
 }
 
 void mar_main_close_to(void) {
-    s8 *p = (s8 *)&D_011C1900; /* close_to */
+    s8 *p = (s8 *)&pmaria_sub_status_flag; /* close_to */
 
     if (mar_sub_flg_on(4)) {
         mar_sub_flg_check(2);
@@ -298,7 +298,7 @@ void mar_sub_tired(s8 *p) {
     *(f32 *)(p + 0x164) = (t < 0.0f) ? 0.0f : ((t > *(f32 *)(p + 0x168)) ? *(f32 *)(p + 0x168) : t);
     *(f32 *)(p + 0x16C) = (100.0f * *(f32 *)(p + 0x164)) / *(f32 *)(p + 0x168);
     MariaSpeedDownToStand(p);
-    if ((D_011C1C84 < (D_011C1C88 >> 1) && !(*(f32 *)(D_011C1900.p0 + 0x16C) < 50.0f)) || !(D_011C1C58 < 1000.0f)) {
+    if ((D_011C1C84 < (D_011C1C88 >> 1) && !(*(f32 *)(pmaria_sub_status_flag.p0 + 0x16C) < 50.0f)) || !(D_011C1C58 < 1000.0f)) {
         mar_flg_off(&D_011C1A3C, 0x10);
         mar_flg_on(&D_011C1A3C, 1);
     }
@@ -364,13 +364,13 @@ void mar_sub_run(s8 *p) {
 
     mar_timer_set(1, p);
     D_011C1C84 += D_011C1D88;
-    if (!(D_011C1900.dist < 7000.0f)) {
-        D_011C1900.run = 1;
+    if (!(pmaria_sub_status_flag.dist < 7000.0f)) {
+        pmaria_sub_status_flag.run = 1;
     }
-    if (D_011C1900.dist < 6000.0f) {
-        D_011C1900.run = 0;
+    if (pmaria_sub_status_flag.dist < 6000.0f) {
+        pmaria_sub_status_flag.run = 0;
     }
-    if (D_011C1900.run != 0) {
+    if (pmaria_sub_status_flag.run != 0) {
         f32 lim = 5.0f;
         u = *(f32 *)(p + 0xAC) + 3.0f * D_011C1D80;
         *(f32 *)(p + 0xAC) = u;

@@ -90,7 +90,7 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 typedef struct { s32 flag; s8 p4, slot, slot2, p7; s32 id; s32 fd; } Mj; extern Mj D_011F3310;
-void func_00225480(s8); void func_002246B0(void); void func_00224760(void); void func_00225780(void); void func_002286D0(s8); void func_0022C020(s8, s16);
+void func_00225480(s8); void func_002246B0(void); void func_00224760(void); void func_00225780(void); void func_002286D0(s8); void mcLoadData2(s8, s16);
 
 s32 func_002257A0(void) {
     s32 i;
@@ -180,7 +180,7 @@ s32 func_002257A0(void) {
             s32 n;
             if (D_011F3300->x2B4FC[0] != -1) {
                 D_011F3300->x2B4F4 = D_011F3300->x2B4FC[0] + D_011F3300->x2B375 * 1485;
-                func_0022C020(D_011F3300->x2B375, D_011F3300->x2B4FC[0]);
+                mcLoadData2(D_011F3300->x2B375, D_011F3300->x2B4FC[0]);
                 D_011F3300->x2B507 = 3;
                 return 0;
             }

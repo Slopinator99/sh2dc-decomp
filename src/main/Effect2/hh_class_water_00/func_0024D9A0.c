@@ -8,7 +8,7 @@ typedef int u128 __attribute__((mode(TI)));
 #define NULL ((void *)0)
 
 /* Free_WaveElement_Search, Oldest_WaveElement_Search, WaveElement_Addition */
-static char *func_0024D9A0(char *a0) {
+static char *Free_WaveElement_Search(char *a0) {
     char *r = 0;
     unsigned i;
 
@@ -23,7 +23,7 @@ static char *func_0024D9A0(char *a0) {
     return r;
 }
 
-static char *func_0024DA00(char *a0) {
+static char *Oldest_WaveElement_Search(char *a0) {
     char *r = 0;
     float m = 0.0f;
     float g;
@@ -48,9 +48,9 @@ static int func_0024DA80(char *a0, int *src) {
     int t;
     int n;
 
-    dst = (int *)func_0024D9A0(a0);
+    dst = (int *)Free_WaveElement_Search(a0);
     if (dst == 0) {
-        dst = (int *)func_0024DA00(a0);
+        dst = (int *)Oldest_WaveElement_Search(a0);
     }
     n = 21;
     do {
@@ -225,29 +225,29 @@ typedef struct {
 
 typedef struct { u8 pad[0x10]; f32 Location[4]; } _anon1;
 
-_anon0 *func_0025D1E0(void);
+_anon0 *HH_Vif1Packet_Current_Get(void);
 void func_0025B290();
-void func_0025B3F0();
-void func_0025B490();
+void HH_ClassWrapper_AmbientColor_Get();
+void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get();
 void func_002BDDD8();
-void func_0025B240();
+void HH_ClassWrapper_WorldScreenMatrix_Get();
 void func_002BDEB0();
 void func_002BDE08();
 void func_002BDBB8();
 void func_0025B180();
-void func_0025D480();
+void HH_Vif1PacketBuffer_GifTag_Open();
 void func_002BCCD0();
 void func_002BCCB8(_anon0 *, u128);
-void func_0025B750(u32 *, u32 *, u32, u32, u32);
+void HH_ClassWrapper_MemoryCopy128Align_DesignateCycle(u32 *, u32 *, u32, u32, u32);
 void func_002BDDA8();
 void func_002BDC00();
-void func_0025AFE0();
-f32 func_0025B4E0(f32 *, f32 *, f32 *, f32, f32);
-f32 func_0025B3D0(f32, f32, f32);
+void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N();
+f32 HH_ClassWrapper_SpotLight_ColorRatio_Calculator(f32 *, f32 *, f32 *, f32, f32);
+f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 void func_002BDE80();
 void func_002BE198(f32 *, f32 *, f32, f32);
-void func_0025B7F0();
-void func_0025D4E0();
+void HH_ClassWrapper_Packet_ADC_Flag_OnceMore_Set();
+void HH_Vif1PacketBuffer_GifTag_Close();
 extern u64 D_0039B190[2];   /* _GifTag */
 extern u64 D_0039B1A0[2];   /* _GifTag_Tri */
 extern f32 D_0039B1B0[4];   /* Light_Base */
@@ -277,12 +277,12 @@ u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
     u32 *pPk_Current;
     f32 ty;
 
-    pPk = func_0025D1E0();
+    pPk = HH_Vif1Packet_Current_Get();
     pGrid_Y_Value = pThis->Grid_Y[pThis->Grid_Index ^ 1];
     pPk_Current = NULL;
     func_0025B290(view_dir);
-    func_0025B3F0(Ambient_Color);
-    func_0025B490(pos, dir, Light_Color, Parameter);
+    HH_ClassWrapper_AmbientColor_Get(Ambient_Color);
+    HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(pos, dir, Light_Color, Parameter);
     func_002BDDD8(Light_Color, Light_Color, D_0039B1B0);
     func_002BDDD8(Ambient_Color, Ambient_Color, D_0039B1C0);
     Ambient_Color[3] = D_0039B1F0;
@@ -291,13 +291,13 @@ u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
     cos_theta = Parameter[2];
     func_002BDC48(dir, dir);
     func_002BDDC0(pos, pos, pObj->Location);
-    func_0025B240(lsm);
+    HH_ClassWrapper_WorldScreenMatrix_Get(lsm);
     func_002BDEB0(lwm);
     func_002BDE08(lwm, lwm, pObj->Location);
     func_002BDBB8(lsm, lsm, lwm);
     func_0025B180(clip_mat);
     func_002BDBB8(clip_mat, clip_mat, lwm);
-    func_0025D480();
+    HH_Vif1PacketBuffer_GifTag_Open();
     func_002BCCD0(pPk);
     z_index = 0;
     while (z_index < 47) {
@@ -316,7 +316,7 @@ u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
 
         func_002BCCB8(pPk, *(u128 *)D_0039B1A0);
         if (pPk_Current != NULL) {
-            func_0025B750(pPk->pCurrent, pPk_Current, 48, 3, 3);
+            HH_ClassWrapper_MemoryCopy128Align_DesignateCycle(pPk->pCurrent, pPk_Current, 48, 3, 3);
         }
         for (x_index = 0; x_index < 48; x_index++) {
             Grid_Vertex0[0] = Grid_Vertex1[0] = 500.0f * x_index;
@@ -337,8 +337,8 @@ u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
             specular_ratio = func_0024DD40(view_dir, dir, n0);
             if (z_index == 0) {
                 f32 color_scale;
-                func_0025AFE0(xyzf, stq0, lsm, clip_mat, Grid_Vertex0, 0x3F);
-                color_scale = func_0025B3D0(func_0025B4E0(pos, dir, Grid_Vertex0, far_z, cos_theta), 0.0f, 1.0f);
+                HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(xyzf, stq0, lsm, clip_mat, Grid_Vertex0, 0x3F);
+                color_scale = HH_ClassWrapper_Float_Clamp(HH_ClassWrapper_SpotLight_ColorRatio_Calculator(pos, dir, Grid_Vertex0, far_z, cos_theta), 0.0f, 1.0f);
                 if (color_scale == 0.0f) {
                     func_002BDE80(rgba, D_0039B1D0);
                 } else {
@@ -362,8 +362,8 @@ u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
             }
             {
                 f32 color_scale;
-                func_0025AFE0(xyzf, stq1, lsm, clip_mat, Grid_Vertex1, 0x3F);
-                color_scale = func_0025B3D0(func_0025B4E0(pos, dir, Grid_Vertex1, far_z, cos_theta), 0.0f, 1.0f);
+                HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(xyzf, stq1, lsm, clip_mat, Grid_Vertex1, 0x3F);
+                color_scale = HH_ClassWrapper_Float_Clamp(HH_ClassWrapper_SpotLight_ColorRatio_Calculator(pos, dir, Grid_Vertex1, far_z, cos_theta), 0.0f, 1.0f);
                 if (color_scale == 0.0f) {
                     func_002BDE80(rgba, D_0039B1D0);
                 } else {
@@ -390,9 +390,9 @@ u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
         func_002BCCD0(pPk);
         z_index++;
     }
-    func_0025B7F0(pPk->pCurrent, 48, 47);
+    HH_ClassWrapper_Packet_ADC_Flag_OnceMore_Set(pPk->pCurrent, 48, 47);
     func_002BCCB8(pPk, *(u128 *)D_0039B190);
-    func_0025D4E0();
+    HH_Vif1PacketBuffer_GifTag_Close();
     return result;
 }
 

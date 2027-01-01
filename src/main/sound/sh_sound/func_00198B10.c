@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 no; s32 p4[3]; f32 pos[4]; f32 vol; s16 h24; s8 b26; u8 b27; s16 h28, h2A; s32 w2C, w30, p34[3]; } Lp; typedef struct { s32 no, w4, st, pC; f32 pos[4]; f32 vol; s32 p24[3]; } Pl;
 extern Lp D_010F1A70[]; extern Pl D_010F18F0[]; extern s32 D_010F6BD0, D_010F18E0;
-s32 func_001DAA30(s32); s32 func_001B8E10(void); s32 func_00198FA0(s32, f32, f32 *, s32); s32 func_0019BD50(s32); s32 func_0019BDF0(s32); s32 func_00199350(f32, f32 *); s32 func_00199250(f32 *); f32 func_0019BE70(s32); s32 func_002873C0(s32, s32, s32, f32, f32); s32 func_00287220(s32, s32, s32, s32);
+s32 dbFlag(s32); s32 RoomNameJms(void); s32 SeCallPosChange(s32, f32, f32 *, s32); s32 SeChange2Dto3D(s32); s32 SeChange3Dto2D(s32); s32 SeCallPosDistance(f32, f32 *); s32 SeCallPosDirection(f32 *); f32 func_0019BE70(s32); s32 shSd3dCall(s32, s32, s32, f32, f32); s32 shSdCall(s32, s32, s32, s32);
 static inline void cpv(register f32 *d, register f32 *s) {
     asm {
         ASM_NOREORDER
@@ -44,7 +44,7 @@ static inline s32 dy(f32 v) {
     r -= k;
     return r;
 }
-s32 func_00198B10(s32 no, f32 vol, f32 *pos, s32 st) {
+s32 SeCallPos(s32 no, f32 vol, f32 *pos, s32 st) {
     s32 dir;
     s32 work;
     s32 ret;
@@ -54,7 +54,7 @@ s32 func_00198B10(s32 no, f32 vol, f32 *pos, s32 st) {
     if (no == 0) {
         return 0xF;
     }
-    if (func_001DAA30(1)) {
+    if (dbFlag(1)) {
         return 0x10;
     }
     if ((st & 8) && !(st & 3)) {
@@ -73,7 +73,7 @@ s32 func_00198B10(s32 no, f32 vol, f32 *pos, s32 st) {
             }
         }
         D_010F1A70[i].no = no;
-        D_010F1A70[i].h24 = func_001B8E10();
+        D_010F1A70[i].h24 = RoomNameJms();
         if (pos) {
             cpv((f32 *)((s32)&D_010F1A70[i] + 0x10), pos);
             D_010F1A70[i].b26 = 1;
@@ -85,17 +85,17 @@ s32 func_00198B10(s32 no, f32 vol, f32 *pos, s32 st) {
         D_010F1A70[i].w2C = 0;
         D_010F1A70[i].w30 = 0;
         if (ret) {
-            return func_00198FA0(no, vol, pos, st);
+            return SeCallPosChange(no, vol, pos, st);
         }
     }
     if ((st & 3) == 1) {
         if (D_010F6BD0 > D_010F18E0) {
-            work = func_0019BD50(no);
+            work = SeChange2Dto3D(no);
             if (work) {
                 no = work;
             }
         } else {
-            no = func_0019BDF0(no);
+            no = SeChange3Dto2D(no);
             if (no == 0) {
                 return 0xF;
             }
@@ -108,10 +108,10 @@ s32 func_00198B10(s32 no, f32 vol, f32 *pos, s32 st) {
             dist = 255 - t;
         }
     } else {
-        dist = func_00199350(vol, pos);
+        dist = SeCallPosDistance(vol, pos);
     }
     if (pos) {
-        dir = func_00199250(pos);
+        dir = SeCallPosDirection(pos);
     } else {
         dir = 0;
     }
@@ -120,23 +120,23 @@ s32 func_00198B10(s32 no, f32 vol, f32 *pos, s32 st) {
         D_010F1A70[i].h28 = dir;
     }
     if (no >= 40000) {
-        ret = func_002873C0(no, dir, dist, func_0019BE70(no), 0.0f);
+        ret = shSd3dCall(no, dir, dist, func_0019BE70(no), 0.0f);
         if (ret != -1) {
             D_010F18F0[ret].no = no;
             D_010F18F0[ret].st = st;
             cpv((f32 *)((s32)&D_010F18F0[ret] + 0x10), pos);
             D_010F18F0[ret].vol = vol;
-            D_010F18F0[ret].w4 = func_001B8E10();
+            D_010F18F0[ret].w4 = RoomNameJms();
             if ((st & 3) == 1) {
                 D_010F18E0++;
             }
         } else {
             if ((st & 3) == 1) {
-                return func_00198B10(no, vol, pos, st - (st & 3));
+                return SeCallPos(no, vol, pos, st - (st & 3));
             }
         }
     } else {
-        ret = func_00287220(no, dir, dist, 0);
+        ret = shSdCall(no, dir, dist, 0);
         if (ret != -1) {
             ret = 0x10;
         }

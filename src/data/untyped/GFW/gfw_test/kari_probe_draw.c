@@ -48,7 +48,7 @@ f32 D_002D6E14 = 0;
 f32 D_002D6E18 = 0;
 f32 D_002D6E1C = 0;
 
-unsigned char D_002D6EA4[] = {
+unsigned char Noise_Packet[] = {
     1
 };
 

@@ -2,18 +2,18 @@
 /* shCharacterEnemyEDBAnimeSetP (src/Chacter/m3_edb.c, beta debug symbols, fill) */
 #include "sub_character.h"
 typedef struct { int v[3]; } Ent12;
-short func_0011ED50(SubCharacter *);
-int func_0011ECD0(SubCharacter *);
-void func_001202F0(SubCharacter *, int, signed char, Ent12 *, int);
-extern Ent12 D_003C55E0[];
+short shCharacterGetModelID(SubCharacter *);
+int shCharacterGetAnimeAdrForPlay(SubCharacter *);
+void shCharacterAnimeSet(SubCharacter *, int, signed char, Ent12 *, int);
+extern Ent12 edb_anim[];
 
-int func_001EB4A0(SubCharacter *arg0, int arg1, int arg2) {
+int shCharacterEnemyEDBAnimeSetP(SubCharacter *arg0, int arg1, int arg2) {
     Ent12 *e;
 
-    if (func_0011ED50(arg0) == 0x205) {
-        e = &D_003C55E0[arg1 - 0x170C];
-        func_001202F0(arg0, 0, (arg0->step == 0 || (arg0->status & 0x40000)) ? 0 : (arg2 == 1 ? 4 : 2), e,
-                      func_0011ECD0(arg0));
+    if (shCharacterGetModelID(arg0) == 0x205) {
+        e = &edb_anim[arg1 - 0x170C];
+        shCharacterAnimeSet(arg0, 0, (arg0->step == 0 || (arg0->status & 0x40000)) ? 0 : (arg2 == 1 ? 4 : 2), e,
+                      shCharacterGetAnimeAdrForPlay(arg0));
         return 0;
     }
     return -1;

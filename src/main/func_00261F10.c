@@ -40,7 +40,7 @@ static void func_00261F10(int *a0, int a1) {
     }
 }
 
-void func_00261F50(void) {
+void loadBg2x2_ResetSectionAll(void) {
     Bg2x2Work *w = &D_0120D9C0;
     s32 i;
     s32 k;

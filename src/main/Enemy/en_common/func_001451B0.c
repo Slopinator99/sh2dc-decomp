@@ -18,7 +18,7 @@ static inline f32 i2f(register s32 i) {
     }
     return x;
 }
-s32 func_001451B0(En *dp) {
+s32 enCheckDamage(En *dp) {
     typeof(&dp->scp->bi) bi;
     bi = &dp->scp->bi;
     if (bi->f28 == 0.0f) {

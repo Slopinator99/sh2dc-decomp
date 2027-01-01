@@ -3,18 +3,18 @@
 #include "version.h"
 /* sh2gfw_set_TexToTrasMan (src/GFW/sh2gfw_Texpacket.c, beta debug symbols, gap) */
 
-s32 func_001850C0(void);
-void func_00185450(s32, s32, s32, s32, s32);
+s32 sh2gfw_get_newMANID(void);
+void sh2gfw_init_SyncTexTag(s32, s32, s32, s32, s32);
 extern volatile s32 D_00E55E70;
 
-s32 func_00184DB0(s16 *cnt, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 sh2gfw_set_TexToTrasMan(s16 *cnt, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 ret;
     s32 code;
 
     D_00E55E70++;
     D_00E55E70;
-    ret = func_001850C0();
-    func_00185450(ret, arg1, arg2, arg3, arg4);
+    ret = sh2gfw_get_newMANID();
+    sh2gfw_init_SyncTexTag(ret, arg1, arg2, arg3, arg4);
     cnt[0xC]++;
     (*(s32 *)&cnt[0x520])++;
     code = arg4 & 0xFFFF;

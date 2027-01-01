@@ -4,7 +4,7 @@
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_002BDDC0();
 
-s32 func_0025A100(s32 arg0, s8 *arg1) {
+s32 WaveArea_CurrentArea_CollisionCheck(s32 arg0, s8 *arg1) {
     struct { f32 f30; u8 p34[4]; f32 f38; } sp30_s;
     s32 var_s0;
 

@@ -2,11 +2,11 @@
 #include "types.h"
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 extern volatile u32 D_11377B0;
 extern volatile u32 D_11377C4;
@@ -15,19 +15,19 @@ extern f32 D_11376E8, D_11376F0;
 extern s32 D_3D2780, D_3D2790;
 void func_11FF20();
 void func_2794A0();
-s32 func_1B6050();
-void func_1F0D00(s32, f32);
-void func_1B6990();
-void func_1B61C0();
+s32 EvSubFileLoadAndFadeOut();
+void ScreenEffectFadeStart(s32, f32);
+void EvSubPictureStart();
+void EvSubPictureDisplayOnly();
 void func_1B6D00();
 void func_1B69D0();
 void func_01F25A60(void);
 s32 func_01F25D00(void);
 s32 func_1D1100(s32, u64);
-f32 func_206960(void);
-void func_198A60(s32, f32, s32);
-s32 func_1F0F30();
-void func_19A640(s32);
+f32 shGetDT(void);
+void SeCall(s32, f32, s32);
+s32 ScreenEffectFadeCheck();
+void SeStop(s32);
 
 s32 func_01F25500(void) {
     s32 st;
@@ -44,14 +44,14 @@ s32 func_01F25500(void) {
         D_1137700 = 0.0f;
         ST(2);
     case 2:
-        if (func_1B6050(0, &D_3D2780, &D_3D2790) == 0) {
+        if (EvSubFileLoadAndFadeOut(0, &D_3D2780, &D_3D2790) == 0) {
             break;
         }
-        { f32 z; asm { mtc1 zero, z } func_1F0D00(4, z); }
+        { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(4, z); }
         ST(8);
     case 8:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_1B6D00(0);
         func_1B69D0();
         func_01F25A60();
@@ -65,9 +65,9 @@ s32 func_01F25500(void) {
         }
         break;
     case 7:
-        D_1137700 = D_1137700 + func_206960();
-        func_1B6990();
-        func_1B61C0();
+        D_1137700 = D_1137700 + shGetDT();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_01F25D00();
         func_1B69D0();
         {
@@ -80,7 +80,7 @@ s32 func_01F25500(void) {
             }
         }
         ST(4);
-        { f32 z; asm { mtc1 zero, z } func_1F0D00(1, z); }
+        { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(1, z); }
         f2 = D_11377B0;
         if (((f2 >> 17) & 1) && ((f2 >> 21) & 1)) {
             break;
@@ -91,13 +91,13 @@ s32 func_01F25500(void) {
         if (((f2 >> 19) & 1) && ((f2 >> 23) & 1)) {
             break;
         }
-        func_198A60(0x4A43, 1.0f, 0);
+        SeCall(0x4A43, 1.0f, 0);
         break;
     case 4:
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
-        func_1F0D00(4, 1.0f);
+        ScreenEffectFadeStart(4, 1.0f);
         f3 = D_11377B0;
         if (((b17 = (f3 >> 17) & 1) && ((f3 >> 21) & 1)) || (((f3 >> 18) & 1) && ((f3 >> 22) & 1)) ||
             ((b19 = (f3 >> 19) & 1) && ((f3 >> 23) & 1))) {
@@ -113,15 +113,15 @@ s32 func_01F25500(void) {
         ST(0x10);
         break;
     case 0x10:
-        D_1137700 -= func_206960();
+        D_1137700 -= shGetDT();
         if (D_1137700 < 0.0f) {
-            func_19A640(0x4A43);
-            func_198A60(0x4A44, 1.0f, 0);
+            SeStop(0x4A43);
+            SeCall(0x4A44, 1.0f, 0);
             ST(0xD);
         }
         break;
     case 0xD:
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
         func_11FF20(PL, 0);

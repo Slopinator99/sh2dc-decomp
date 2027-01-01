@@ -19,7 +19,7 @@ extern s32 D_011F3310;
 void func_00225270(s32, s32, s32);
 
 /* mcLoadData (src/MC/mc.c) */
-void func_0022BBD0(s32 port, s32 dir, s32 file) {
+void mcLoadData(s32 port, s32 dir, s32 file) {
     MCWork *w;
     McEntry *e;
     s32 i;

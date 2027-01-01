@@ -2,51 +2,51 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_00144AD0();
-s32 func_00145010();
-s32 func_001451B0();
-s32 func_001453B0();
-s32 func_00145410();
+s32 enGetMode();
+s32 enReduceHP();
+s32 enCheckDamage();
+s32 enCheckSpray();
+s32 enCheckDeath();
 s32 func_001459D0();
-s32 func_00145B50();
+s32 enGetPlayerWeapon();
 s32 func_00145DC0();
-s32 func_00145F70();
-void func_0014AB90(int, void *, f32);
-s32 func_0014ABF0();
-s32 func_001514C0();
+s32 enFlagResetCritical();
+void enSoundCall(int, void *, f32);
+s32 enSoundStop();
+s32 enEDBGetDamageMotion();
 s32 func_00151CE0();
 
 #define B(o) M2C_FIELD(dp, s8 *, o)
 #define SET(m) { B(2) = m; B(3) = 0; }
-void func_00150870(s8 *dp, s32 state) {
+void enEDBCtrlDamage(s8 *dp, s32 state) {
     s32 r;
     f32 one;
 
     switch (state = B(3)) {
     case 0:
-        if ((B(4) == 0) && (func_001453B0() != 0) && (func_00145DC0() != 0)) {
+        if ((B(4) == 0) && (enCheckSpray() != 0) && (func_00145DC0() != 0)) {
             SET(8);
             return;
         }
-        func_00151CE0(dp, func_001514C0(dp));
+        func_00151CE0(dp, enEDBGetDamageMotion(dp));
         if (M2C_FIELD(dp, f32 *, 0x50) <= 0.0f) {
             M2C_FIELD(dp, f32 *, 0x50) = M2C_FIELD(dp, f32 *, 0x54);
         }
-        func_00145F70(dp);
+        enFlagResetCritical(dp);
         M2C_FIELD(dp, f32 *, 0xD8) = 1.0f;
         B(3) += 1;
         return;
     case 1:
-        if (func_001451B0() != 0) {
-            func_00145010(dp);
+        if (enCheckDamage() != 0) {
+            enReduceHP(dp);
         }
-        if ((B(4) == 1) && (func_00145410(dp) != 0)) {
-            func_0014ABF0(0x471B);
-            func_0014ABF0(0x471C);
-            func_0014ABF0(0x471D);
-            func_0014ABF0(0x471E);
+        if ((B(4) == 1) && (enCheckDeath(dp) != 0)) {
+            enSoundStop(0x471B);
+            enSoundStop(0x471C);
+            enSoundStop(0x471D);
+            enSoundStop(0x471E);
             one = 1.0f;
-            func_0014AB90(0x471F, M2C_FIELD(dp, s8 **, 0x20) + 0x20, one);
+            enSoundCall(0x471F, M2C_FIELD(dp, s8 **, 0x20) + 0x20, one);
             func_001459D0(dp);
             SET(9);
             return;
@@ -55,16 +55,16 @@ void func_00150870(s8 *dp, s32 state) {
             return;
         }
         if (B(4) == 0) {
-            if (func_00145410(dp) != 0) {
+            if (enCheckDeath(dp) != 0) {
                 SET(8);
                 return;
             }
-            r = func_00145B50();
-            if (((r == 5) || (r == 2)) && (func_00144AD0() > 1)) {
+            r = enGetPlayerWeapon();
+            if (((r == 5) || (r == 2)) && (enGetMode() > 1)) {
                 SET(5);
                 return;
             }
-            if (((r == 6) || (r == 1)) && (func_00144AD0() > 1)) {
+            if (((r == 6) || (r == 1)) && (enGetMode() > 1)) {
                 SET(6);
                 return;
             }
@@ -75,7 +75,7 @@ void func_00150870(s8 *dp, s32 state) {
             SET(2);
             return;
         }
-        if ((M2C_FIELD(dp, f32 *, 0x9C) < 1500.0f) && ((func_00145B50() != 6) || (func_00144AD0() < 2))) {
+        if ((M2C_FIELD(dp, f32 *, 0x9C) < 1500.0f) && ((enGetPlayerWeapon() != 6) || (enGetMode() < 2))) {
             SET(6);
             return;
         }

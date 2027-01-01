@@ -13,7 +13,7 @@ extern s8 *D_003FF780;
 void func_002BDE48(M4 *, V4 *);
 void func_002BDCD0(M4 *, M4 *);
 void func_002BDB88(V4 *, M4 *, void *);
-void func_001A61B0(V4 *);
+void vwGetViewPosition(V4 *);
 void func_002BDDC0(V4 *, void *, V4 *);
 void func_002BDEB0(M4 *);
 void func_002BE0A0(M4 *, M4 *, f32);
@@ -24,7 +24,7 @@ void func_0017B610(void) {
     func_002BDE48(&m, &D_010F6CD0);
     func_002BDCD0(&m, &m);
     func_002BDB88(&D_0064DD70, &m, &t);
-    func_001A61B0(&D_0064DD50);
+    vwGetViewPosition(&D_0064DD50);
     func_002BDDC0(&D_0064DD50, D_003FF780 + 0x20, &D_0064DD50);
     func_002BDEB0(&m);
     func_002BE0A0(&m, &m, M2C_FIELD(D_003FF780, f32 *, 0x34));

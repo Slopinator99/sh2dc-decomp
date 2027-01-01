@@ -25,10 +25,10 @@ typedef struct Enemy {
 f32 *func_00145A10(Enemy *);
 f32 func_00149050(Enemy *, f32 *, f32 *);
 s32 func_00145580(Enemy *);
-f32 func_00213EB0(void);
-s32 func_00145640(Enemy *);
-f32 func_00146190(f32 *, f32 *);
-f32 func_001461D0(f32, f32);
+f32 enONIGetFeelRange(void);
+s32 enCheckNoDamageHuman(Enemy *);
+f32 enCalcDirection(f32 *, f32 *);
+f32 enCalcAngleDifference(f32, f32);
 extern s32 D_0058B338;
 
 s32 func_00213520(Enemy *arg0) {
@@ -59,10 +59,10 @@ s32 func_00213520(Enemy *arg0) {
         return 0;
     }
     d = e->dist;
-    if (d > func_00213EB0()) {
+    if (d > enONIGetFeelRange()) {
         return 0;
     }
-    if (func_00145640(e)) {
+    if (enCheckNoDamageHuman(e)) {
         return 1;
     }
     o = e->other;
@@ -72,8 +72,8 @@ s32 func_00213520(Enemy *arg0) {
         }
     }
     u = e->model->pos;
-    a = func_00146190(p, u);
-    a = func_001461D0(a, e->model->rot);
+    a = enCalcDirection(p, u);
+    a = enCalcAngleDifference(a, e->model->rot);
     if (e->b4 == 2 && d < 1100.0f) {
         q = e->other;
         if (q != NULL) {

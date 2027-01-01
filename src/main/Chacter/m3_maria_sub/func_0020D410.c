@@ -11,8 +11,8 @@ typedef struct {
     float x2C0;           /* 0x2C0 */
     float x2C4;           /* 0x2C4 */
 } Obj;
-float func_00175220(float y, float x); /* shAtan2 */
-void func_00113C10(float *p, float tgt, float lo, float hi, float spd); /* close_to_angle_target */
+float shAtan2(float y, float x); /* shAtan2 */
+void close_to_angle_target(float *p, float tgt, float lo, float hi, float spd); /* close_to_angle_target */
 extern unsigned char D_011C1A3A;
 extern Obj *D_011C1C50;
 extern float D_011C1C40;
@@ -20,7 +20,7 @@ extern float D_011C1C44;
 
 #define WRAP(a) ((a) > 3.1415927f ? (a) - 6.2831855f : ((a) < -3.1415927f ? 6.2831855f + (a) : (a)))
 
-void func_0020D410(Obj *o) {
+void MariaCheckNeckAngle(Obj *o) {
     float t[4];
     float v[4];
     register float *d;
@@ -49,7 +49,7 @@ void func_0020D410(Obj *o) {
             v[0] = t[0] - o->pos[0];
             v[1] = t[1] - o->xA4;
             v[2] = t[2] - o->pos[2];
-            D_011C1C44 = func_00175220(v[2], v[0]) - o->rot[1];
+            D_011C1C44 = shAtan2(v[2], v[0]) - o->rot[1];
             p = v;
             asm {
                 ASM_NOREORDER
@@ -60,7 +60,7 @@ void func_0020D410(Obj *o) {
                 sqrt.s h, h
                 ASM_REORDER
             }
-            D_011C1C40 = -func_00175220(h, v[1]);
+            D_011C1C40 = -shAtan2(h, v[1]);
             D_011C1C40 = WRAP(D_011C1C40);
             D_011C1C44 = WRAP(D_011C1C44);
         } else {
@@ -69,6 +69,6 @@ void func_0020D410(Obj *o) {
         }
         break;
     }
-    func_00113C10(&o->x2C0, D_011C1C40, -0.4f, 0.5f, 10.0f);
-    func_00113C10(&o->x2C4, D_011C1C44, -0.8f, 0.8f, 10.0f);
+    close_to_angle_target(&o->x2C0, D_011C1C40, -0.4f, 0.5f, 10.0f);
+    close_to_angle_target(&o->x2C4, D_011C1C44, -0.8f, 0.8f, 10.0f);
 }

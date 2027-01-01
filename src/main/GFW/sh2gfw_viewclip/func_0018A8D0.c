@@ -1,6 +1,6 @@
 extern char D_00E82D80[];
 extern char D_00E82D84[];
-int func_0018A8D0(int a0, int a1) {
+int sh2gfw_Set_DispOnOffObj(int a0, int a1) {
     int i;
     for (i = 0; i < 5; i++) {
         if (*(int *)(D_00E82D84 + i * 0xC90) != 0) {

@@ -41,28 +41,28 @@ struct _anon_anime_0
 {
 	float d[4][4];
 };
-void func_00149FE0();
-void func_0014A0C0();
-void func_0014A8B0();
-void func_0015B9B0();
-void func_0015C140();
-extern EnANIME_DATA D_002D3660[32];
+void enAnimeSet();
+void enAnimeSetDirectFrame();
+void enAnimeRestart();
+void enMKNAnimeSet();
+void enMKNSetMoveCount();
+extern EnANIME_DATA EnMKNAnime[32];
 
-void func_0015B9B0(EnLOCAL_DATA *dp, s32 anim) {
+void enMKNAnimeSet(EnLOCAL_DATA *dp, s32 anim) {
     if (V2001S((anim < 0) ||, (anim < 0) ||, )  (anim == dp->anim)) {
-        func_0014A8B0(dp);
+        enAnimeRestart(dp);
         dp->anim_s = 0x1000;
         if (anim == 2) {
-            func_0015C140(dp);
+            enMKNSetMoveCount(dp);
         }
         return;
     }
     if (anim == 0x1C) {
-        func_0014A0C0(dp, anim, D_002D3660[anim].Anime, 0);
+        enAnimeSetDirectFrame(dp, anim, EnMKNAnime[anim].Anime, 0);
         return;
     }
-    func_00149FE0(dp, anim, D_002D3660[anim].Anime);
+    enAnimeSet(dp, anim, EnMKNAnime[anim].Anime);
     if (anim == 2) {
-        func_0015C140(dp);
+        enMKNSetMoveCount(dp);
     }
 }

@@ -24,7 +24,7 @@ void func_002BDDC0(Vec4 *dst, Vec4 *a, Vec4 *b);
 float func_002BDC20(Vec4 *a, Vec4 *b);
 extern Shape D_0039A2F0[];
 
-int func_002465C0(void *pBlock, BloodElem *el, Vec4 *p) {
+int HH_Class_Blood_02_DesignateLocation_CollisionCheck(void *pBlock, BloodElem *el, Vec4 *p) {
     int r;
     BloodObj *o;
     Shape *sh;

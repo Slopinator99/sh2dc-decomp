@@ -3,8 +3,8 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x10]; u16 u10, u12; } Obj; typedef struct { s8 p[0x1C]; s32 sh; } Pm; typedef struct { s8 p[0xB]; s8 b; } Li;
-Li *func_00132580(void); void func_001324B0(s32, f32 *, f32 *, f32 *, Obj *); s32 func_00132540(void); s32 func_001849B0(void); s32 func_001BDA30(void); void func_001A9F80(Obj *, s32, s32, s32, s16, f32 *, f32 *, f32 *); f32 func_0017B770(void); s32 func_002841A0(void); void func_0017C830(s32, s32); s32 func_0017BB80(void); f32 *func_0017BBB0(void); f32 *func_0017BBE0(void); void func_002BDE38(f32 *, f32 *);
-void func_001325C0(s32 mode, void *vp, Obj *scp) {
+Li *sh2gfw_Get_ShadowLightPointer(void); void func_001324B0(s32, f32 *, f32 *, f32 *, Obj *); s32 func_00132540(void); s32 sh2gfw_Get_NightOrDay(void); s32 DramaDemoNumber(void); void sh2shd_Draw_ShadowChar(Obj *, s32, s32, s32, s16, f32 *, f32 *, f32 *); f32 sh2gde_Get_InnerVectorJmsCam(void); s32 sh2gfw_Check_JmsSpotOnOff(void); void func_0017C830(s32, s32); s32 func_0017BB80(void); f32 *func_0017BBB0(void); f32 *func_0017BBE0(void); void func_002BDE38(f32 *, f32 *);
+void Draw_Jms_Shadow(s32 mode, void *vp, Obj *scp) {
     s32 sn;
     s32 info;
     s32 sl;
@@ -18,15 +18,15 @@ void func_001325C0(s32 mode, void *vp, Obj *scp) {
     if (pm->sh == 0) {
         return;
     }
-    pL = func_00132580();
+    pL = sh2gfw_Get_ShadowLightPointer();
     func_001324B0(mode, pos, dir, pam, scp);
     info = func_00132540();
-    if (func_001849B0() == 0 || func_001BDA30() == 0x12) {
-        func_001A9F80(scp, pm->sh, scp->u10, scp->u12, 2, pos, dir, pam);
+    if (sh2gfw_Get_NightOrDay() == 0 || DramaDemoNumber() == 0x12) {
+        sh2shd_Draw_ShadowChar(scp, pm->sh, scp->u10, scp->u12, 2, pos, dir, pam);
         return;
     }
-    inpro = func_0017B770();
-    sl = func_002841A0();
+    inpro = sh2gde_Get_InnerVectorJmsCam();
+    sl = sh2gfw_Check_JmsSpotOnOff();
     sn = 3;
     switch (info) {
     case 1:
@@ -67,5 +67,5 @@ void func_001325C0(s32 mode, void *vp, Obj *scp) {
         func_0017C830(0, 0);
         break;
     }
-    func_001A9F80(scp, pm->sh, scp->u10, scp->u12, sn, pos, dir, pam);
+    sh2shd_Draw_ShadowChar(scp, pm->sh, scp->u10, scp->u12, sn, pos, dir, pam);
 }

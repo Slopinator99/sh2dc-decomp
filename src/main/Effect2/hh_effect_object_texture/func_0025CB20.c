@@ -3,12 +3,12 @@
 #pragma opt_common_subs on
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_0018F180();
+s32 d1tscFinishToUseSlot();
 extern s32 D_0120CC10;
 extern s32 D_0120CC40[];
 extern s32 D_0120D410;
 
-void func_0025CB20(void) {
+void Object_Texture_Finish(void) {
     u32 var_s0;
     s32 temp_s1;
     s8 *temp_a0;
@@ -18,7 +18,7 @@ void func_0025CB20(void) {
     while (var_s0 < V2001(0x19, 0x18)) {
         temp_a0 = (signed char *)(&D_0120CC40[(var_s0) * 20]);
         if ((M2C_FIELD(temp_a0, s32 *, 0) != 0) && (M2C_FIELD(M2C_FIELD(temp_a0, s8 **, 0xC), s32 *, 0xC) == temp_s1)) {
-            func_0018F180(M2C_FIELD(temp_a0, s32 *, 0x1C));
+            d1tscFinishToUseSlot(M2C_FIELD(temp_a0, s32 *, 0x1C));
             D_0120CC10 += 1;
         }
         var_s0 += 1;

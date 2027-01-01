@@ -12,15 +12,15 @@ typedef struct {
     char pad30[0xC];
     int x3C;            /* 0x3C */
 } ImpactDesc;
-int func_001B8E10(void);                        /* RoomNameJms */
+int RoomNameJms(void);                        /* RoomNameJms */
 int func_00292720(float *pos);
 void func_002BDE38(float *dst, float *src);
-void *func_0025BFE0(void);                      /* HH_Effect_Object_Infomeation_Get */
-void func_0024B9D0(void *info, ImpactDesc *d);  /* ImpactDescriptor_Post */
+void *HH_Effect_Object_Infomeation_Get(void);                      /* HH_Effect_Object_Infomeation_Get */
+void ImpactDescriptor_Post(void *info, ImpactDesc *d);  /* ImpactDescriptor_Post */
 extern Vec4 D_0039B060;
 
 void func_0024BEB0(float *pos) {
-    int room = func_001B8E10();
+    int room = RoomNameJms();
     int ok = 1;
     ImpactDesc d;
     Vec4 v;
@@ -61,6 +61,6 @@ void func_0024BEB0(float *pos) {
         d.arg = 0;
         d.x3C = 0;
         func_002BDE38(d.pos, pos);
-        func_0024B9D0(func_0025BFE0(), &d);
+        ImpactDescriptor_Post(HH_Effect_Object_Infomeation_Get(), &d);
     }
 }

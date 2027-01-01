@@ -1,4 +1,4 @@
-int func_00187680(int a0) {
+int TransFormTileNo(int a0) {
     int lo;
     int hi;
     int r;

@@ -4,7 +4,7 @@
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct { s8 pad[0x240]; u64 clear; s8 pad2[0x2A0 - 0x248]; } Env;
 extern Env D_002D4AA0[];
-void func_0017BED0(u32 r, u32 g, u32 b, u32 a) {
+void kari_sh2setGS_clearcolor(u32 r, u32 g, u32 b, u32 a) {
     s32 i;
 
     for (i = 0; i < 3; i++) {

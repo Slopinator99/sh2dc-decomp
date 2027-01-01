@@ -15,9 +15,9 @@ typedef union {
     unsigned short h;
     int pad[4];
 } MapBlk;
-void func_001BA7B0(MapBlk *out, int map, float x, float z);
-int func_001BAAB0(int map);
-int func_00242A30(float f);     /* BPOSfromFPOS */
+void BlockNumber(MapBlk *out, int map, float x, float z);
+int BgIsOut(int map);
+int BPOSfromFPOS(float f);     /* BPOSfromFPOS */
 extern MapWork D_003996E0;
 
 int func_00242B10(int map, int x, int z) {
@@ -28,9 +28,9 @@ int func_00242B10(int map, int x, int z) {
     if (map == 4) {
         map = 17;
     }
-    func_001BA7B0(&blk, map, x, z);
+    BlockNumber(&blk, map, x, z);
     r = blk.h;
-    if (func_001BAAB0(map) != 0) {
+    if (BgIsOut(map) != 0) {
         if (w->mode != 0) {
             if (w->blkA != 0 && blk.w == w->blkA) {
                 goto end;
@@ -38,7 +38,7 @@ int func_00242B10(int map, int x, int z) {
             if (w->blkB != 0 && blk.w == w->blkB) {
                 goto end;
             }
-            if (w->bx != func_00242A30(x) || w->bz != func_00242A30(z)) {
+            if (w->bx != BPOSfromFPOS(x) || w->bz != BPOSfromFPOS(z)) {
                 r = 0;
             }
         } else {

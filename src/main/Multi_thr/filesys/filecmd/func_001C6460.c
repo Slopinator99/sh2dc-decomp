@@ -4,7 +4,7 @@
 
 extern u32 D_0036621C;
 
-s32 func_001C6460(void) {
+s32 fsCmdGetTrayStat(void) {
     switch (D_0036621C) {
     case 0:
         return 0;

@@ -70,24 +70,24 @@ extern f32 D_0039BDD0, D_0039BDD8, D_0039BDE0, D_0039BDE8, D_0039BDF0, D_0039BDF
 extern f32 D_0039BE08, D_0039BE10, D_0039BE18, D_0039BE20, D_0039BE28, D_0039BE30;
 extern f32 D_011F66C0, D_011F66C8;
 
-void func_0025A530(WaveArea_Infomeation *, Wave_Element *, u32, u32);
-s32 func_0025A570(f32 *, WaveArea_Infomeation *, u32);
-void func_0025A590(Wave_Element *, u32, Wave_Element *);
-void func_0025A5B0(Wave_Element *, u32);
-void func_0025A640(u32 *, u32);
-void func_0025A660(u32 *, WaveArea_Infomeation *, u32, s32);
-f32 func_0025CFB0(f32);
-f32 func_0025D030(f32);
+void HH_Class_WaterCommon_WaveArea_Calculator(WaveArea_Infomeation *, Wave_Element *, u32, u32);
+s32 HH_Class_WaterCommon_WaveArea_CurrentArea_Search(f32 *, WaveArea_Infomeation *, u32);
+void HH_Class_WaterCommon_WaveElement_Addition(Wave_Element *, u32, Wave_Element *);
+void HH_Class_WaterCommon_WaveElement_Time_Count(Wave_Element *, u32);
+void HH_Class_WaterCommon_Area_Enable_Table_Clear(u32 *, u32);
+void HH_Class_WaterCommon_Area_Enable_Manager(u32 *, WaveArea_Infomeation *, u32, s32);
+f32 HH_MathWrapper_Sinf(f32);
+f32 HH_MathWrapper_Cosf(f32);
 void func_00253420(HH_Object_Water_12 *);
 u32 func_00253450(HH_Object_Water_12 *, ImpactQueue_Element *);
 void func_002534C0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
 u32 func_002536D0(HH_Object_Water_12 *, f32 *, f32 *, u32, u32);
 s32 func_0029A248(void);
-u32 func_0025B9F0(void);
-u32 func_0025BA10(void);
+u32 HH_DBG_Wrapper_T0_COUNT_Get(void);
+u32 HH_DBG_Wrapper_T0_COUNT_Delta(void);
 f32 func_002A48A8(f32, f32);
 
-u32 func_00254080(void *pBlock, ImpactQueue_Element *pElement) {
+u32 HH_Class_Water_12(void *pBlock, ImpactQueue_Element *pElement) {
     u32 result = 1;
     HH_Object_Water_12 *pThis = pBlock;
     f32 rad;
@@ -114,17 +114,17 @@ u32 func_00254080(void *pBlock, ImpactQueue_Element *pElement) {
                 rad += 6.2831855f;
             }
         }
-        pThis->ST_Defference[0] = D_011F66C0 + (D_011F66C8 + D_0039BDD8 * func_0025D030(rad)) / 512.0f;
-        pThis->ST_Defference[1] = D_011F66C0 + (D_011F66C8 + D_0039BDD8 * func_0025CFB0(rad)) / 512.0f;
-        area = func_0025A570(pElement->Option.Vector[0], D_0039BC80, 1);
-        func_0025A640(pThis->Area_Enable_Table, 1);
+        pThis->ST_Defference[0] = D_011F66C0 + (D_011F66C8 + D_0039BDD8 * HH_MathWrapper_Cosf(rad)) / 512.0f;
+        pThis->ST_Defference[1] = D_011F66C0 + (D_011F66C8 + D_0039BDD8 * HH_MathWrapper_Sinf(rad)) / 512.0f;
+        area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pElement->Option.Vector[0], D_0039BC80, 1);
+        HH_Class_WaterCommon_Area_Enable_Table_Clear(pThis->Area_Enable_Table, 1);
         if (area != -1) {
-            func_0025A660(pThis->Area_Enable_Table, D_0039BC80, 1, area);
+            HH_Class_WaterCommon_Area_Enable_Manager(pThis->Area_Enable_Table, D_0039BC80, 1, area);
         } else {
             pThis->Area_Enable_Table[0] = 1;
         }
         if (pElement->Option.Int_Value[0] != 0) {
-            area = func_0025A570(pElement->Option.Vector[0], D_0039BC80, 1);
+            area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pElement->Option.Vector[0], D_0039BC80, 1);
             if (area != -1) {
                 Wave_Element wave_element;
                 u32 x;
@@ -140,7 +140,7 @@ u32 func_00254080(void *pBlock, ImpactQueue_Element *pElement) {
                 wave_element.Omega = 0.017453292f * D_0039BDF8;
                 wave_element.Verocity = D_0039BE00;
                 wave_element.Timer = 0.0f;
-                func_0025A590(pThis->Wave_Info, 20, &wave_element);
+                HH_Class_WaterCommon_WaveElement_Addition(pThis->Wave_Info, 20, &wave_element);
             }
             pElement->Option.Int_Value[0] = 0;
         }
@@ -175,14 +175,14 @@ u32 func_00254080(void *pBlock, ImpactQueue_Element *pElement) {
                 wave_element.Omega = 0.017453292f * D_0039BE28;
                 wave_element.Verocity = D_0039BE30;
                 wave_element.Timer = 0.0f;
-                func_0025A590(pThis->Wave_Info, 20, &wave_element);
+                HH_Class_WaterCommon_WaveElement_Addition(pThis->Wave_Info, 20, &wave_element);
                 pThis->Area_WavePostTime[i] = pThis->Timer;
             }
         }
-        func_0025B9F0();
+        HH_DBG_Wrapper_T0_COUNT_Get();
         for (i = 0; i < 1; i++) {
             if (pThis->Area_Enable_Table[i] != 0) {
-                func_0025A530(&D_0039BC80[i], pThis->Wave_Info, 20, i);
+                HH_Class_WaterCommon_WaveArea_Calculator(&D_0039BC80[i], pThis->Wave_Info, 20, i);
             }
         }
         for (i = 0; i < 1; i++) {
@@ -192,8 +192,8 @@ u32 func_00254080(void *pBlock, ImpactQueue_Element *pElement) {
                               pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
             }
         }
-        func_0025A5B0(pThis->Wave_Info, 20);
-        func_0025BA10();
+        HH_Class_WaterCommon_WaveElement_Time_Count(pThis->Wave_Info, 20);
+        HH_DBG_Wrapper_T0_COUNT_Delta();
         pThis->Timer += 0.033333335f;
         break;
     case 2:

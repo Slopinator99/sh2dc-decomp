@@ -25,20 +25,20 @@ typedef struct {
 extern MCWork *D_011F3300;
 extern s32 D_011F3310;
 void func_00225270(s32, s32, s32);
-void func_0022AC80(s32, s32);
-void func_0022AFD0(s32, s32);
-void func_0022DB70(void);
+void mcSaveIconSys(s32, s32);
+void mcSaveIcon(s32, s32);
+void mcMakeSaveData(void);
 
 /* mcSaveData (src/MC/mc.c) */
-void func_0022B370(s32 port, s32 dir, s32 file) {
+void mcSaveData(s32 port, s32 dir, s32 file) {
     if (D_011F3300->x2BA64 == 0) {
-        func_0022DB70();
+        mcMakeSaveData();
     }
     D_011F3310 &= ~3;
     if (D_011F3300->kind[(s8)port][(s8)dir] == 2) {
         func_00225270(6, port, (s16)(s8)dir);
-        func_0022AC80(port, dir);
-        func_0022AFD0(port, dir);
+        mcSaveIconSys(port, dir);
+        mcSaveIcon(port, dir);
     }
     func_00225270(9, port, (s16)((s8)dir * 15 + (s8)file));
 }

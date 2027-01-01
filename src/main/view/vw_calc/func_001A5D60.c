@@ -3,7 +3,7 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-f32 func_00175220(f32, f32); f32 func_00175200(f32 *);
+f32 shAtan2(f32, f32); f32 shAtanV(f32 *);
 static inline f32 len3(register f32 *a) {
     register f32 r;
     asm {
@@ -32,11 +32,11 @@ static inline f32 len2(register f32 *a) {
     }
     return r;
 }
-f32 func_001A5D60(f32 *ang, f32 *vec) {
+f32 vwVectorToAngle(f32 *ang, f32 *vec) {
     f32 r;
     r = len3(vec);
-    ang[0] = func_00175220(len2(vec), -vec[1]);
-    ang[1] = func_00175200(vec);
+    ang[0] = shAtan2(len2(vec), -vec[1]);
+    ang[1] = shAtanV(vec);
     ang[2] = 0.0f;
     return r;
 }

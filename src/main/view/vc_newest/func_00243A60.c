@@ -15,10 +15,10 @@ typedef struct {
     char pad01E0[0xA850];
     VcRoad *road;       /* 0xAA30 */
 } VcWork;
-float func_00175220(float y, float x);  /* shAtan2 */
-float func_00175440(float a);           /* shSinF */
-float func_001754F0(float a);           /* shCosF */
-float func_001751B0(float a);           /* shAngleRegulate */
+float shAtan2(float y, float x);  /* shAtan2 */
+float shSinF(float a);           /* shSinF */
+float shCosF(float a);           /* shCosF */
+float shAngleRegulate(float a);           /* shAngleRegulate */
 extern float D_003C8ED0[];
 
 inline float fabsf(register float x) {
@@ -26,7 +26,7 @@ inline float fabsf(register float x) {
     return x;
 }
 
-float func_00243A60(VcWork *vc) {
+float vcRetCirRadiusReduction(VcWork *vc) {
     float k;
     float ang;
     register float d;
@@ -52,10 +52,10 @@ float func_00243A60(VcWork *vc) {
         ASM_REORDER
     }
     r = r / 2.0f;
-    ang = func_00175220(vc->tgt[2] - vc->pos[2], vc->tgt[0] - vc->pos[0]);
+    ang = shAtan2(vc->tgt[2] - vc->pos[2], vc->tgt[0] - vc->pos[0]);
     k = D_003C8ED0[vc->road->x48];
-    x = r * func_00175440(ang) + k * func_00175440(vc->ang);
-    z = r * func_001754F0(ang) + k * func_001754F0(vc->ang);
+    x = r * shSinF(ang) + k * shSinF(vc->ang);
+    z = r * shCosF(ang) + k * shCosF(vc->ang);
     asm {
         ASM_NOREORDER
         mula.s x, x
@@ -65,7 +65,7 @@ float func_00243A60(VcWork *vc) {
         ASM_REORDER
     }
     {
-        float q = fabsf(func_001751B0(vc->ang - ang) / 3.1415927f);
+        float q = fabsf(shAngleRegulate(vc->ang - ang) / 3.1415927f);
         q = 1.0f - q;
         return d * q;
     }

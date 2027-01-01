@@ -3,12 +3,12 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-int func_198B10(int sd_no, float volume, float *pos, int status);
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+int SeCallPos(int sd_no, float volume, float *pos, int status);
 void func_11FF20();
 s32 func_1B57F0();
 extern volatile s32 D_1137800;
@@ -23,14 +23,14 @@ extern f32 D_01F2E2B0;
 extern f32 D_01F2E2B8;
 void func_11FEC0();
 s32 func_221570(s32, s32);
-void func_120E60(void);
-s32 func_11ED60(s32, s32);
-void func_120F20(void);
-s32 func_1BACC0(s32 *);
-void func_120EC0(void);
-void func_120FB0(s32, s32 *, f32);
-void func_120F60(void);
-void func_19CED0(s32);
+void shCharacterPlayerModelToDrama(void);
+s32 shCharacterGetSubCharacter(s32, s32);
+void shCharacterMariaModelToDrama(void);
+s32 DramaDemoMain(s32 *);
+void shCharacterPlayerModelToPlayable(void);
+void shCharacterSetPosAfterDemo(s32, s32 *, f32);
+void shCharacterMariaModelToPlayable(void);
+void vcReturnPreAutoCamWork(s32);
 
 s32 func_01F26AF0(void) {
     s32 temp_v1;
@@ -43,28 +43,28 @@ s32 func_01F26AF0(void) {
         D_01F2E264 = D_01F2EA20;
         func_11FEC0(PL, 1);
         D_01F2EA08 = func_221570(PL, D_01F2EA08);
-        func_120E60();
-        o = func_11ED60(0x105, 0);
+        shCharacterPlayerModelToDrama();
+        o = shCharacterGetSubCharacter(0x105, 0);
         func_11FEC0(o, 1);
         D_01F2EA00 = func_221570(o, D_01F2EA00);
-        func_120F20();
+        shCharacterMariaModelToDrama();
         ST(0x16);
     case 0x16:
-        if (func_1BACC0(&D_01F2E260) != 0) {
+        if (DramaDemoMain(&D_01F2E260) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
         func_11FEC0(PL, 0);
-        func_120EC0();
+        shCharacterPlayerModelToPlayable();
         func_221570(PL, D_01F2EA08);
-        func_120FB0(PL, &D_01F2E290, D_01F2E2B0);
-        o = func_11ED60(0x105, 0);
+        shCharacterSetPosAfterDemo(PL, &D_01F2E290, D_01F2E2B0);
+        o = shCharacterGetSubCharacter(0x105, 0);
         func_11FEC0(o, 0);
         func_221570(o, D_01F2EA00);
-        func_120F60();
-        func_120FB0(o, &D_01F2E2A0, D_01F2E2B8);
-        func_19CED0(1);
+        shCharacterMariaModelToPlayable();
+        shCharacterSetPosAfterDemo(o, &D_01F2E2A0, D_01F2E2B8);
+        vcReturnPreAutoCamWork(1);
         return 1;
     }
     return 0;

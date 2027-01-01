@@ -6,7 +6,7 @@
 typedef int u128 __attribute__((mode(TI)));
 extern u8 D_003FF7E4, D_003FF7F0, D_003FF7F9, D_003FFC0A, D_003FFAAD, D_003FFCA7, D_003FFCA9, D_003FFCAC, D_01236261; extern s8 D_003FFAC4;
 extern f32 D_003FFBF4, D_003FFBF8, D_003FFD20, D_003FFD28, D_003FFD48; extern s32 D_003FFC94, D_003FFD50; extern s32 D_003FF804;
-void func_00201C60(void); void func_00201CF0(void); void func_00118030(SubCharacter *); void func_00118120(SubCharacter *); void func_001207B0(SubCharacter *, s32, s16); void func_00113D90(f32 *, f32, f32); f32 func_001B7E90(void); void func_001075C0(s32 *, s32);
+void PlayerSetAttackWithWalkIsOk(void); void PlayerSetAttackWithRunIsOk(void); void lower_walk_3d_nata(SubCharacter *); void lower_back_3d_nata(SubCharacter *); void shCharacterAnimeSpeedAdd_(SubCharacter *, s32, s16); void func_00113D90(f32 *, f32, f32); f32 ItemAmpolueEfficacy(void); void player_flg_on(s32 *, s32);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 #define PI 3.1415927f
@@ -15,7 +15,7 @@ static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
 }
-extern f32 D_003FFD38; extern s32 D_003FF80C, D_003FFC98; void func_001075E0(s32 *, s32);
+extern f32 D_003FFD38; extern s32 D_003FF80C, D_003FFC98; void player_flg_off(s32 *, s32);
 static inline f32 dt(f32 x) {
     f32 y = 1.9f * absf(x);
     y = D_003FFD48 * y;
@@ -39,11 +39,11 @@ static inline f32 dt6(f32 x) {
     f32 y = D_003FFD48 * (1.7f * absf(x));
     return D_003FFAC4 * y;
 }
-void func_0011A5E0(SubCharacter *p) {
+void lower_run2_3d(SubCharacter *p) {
     f32 t;
 
     D_003FFD38 = D_003FFBF8;
-    if (func_001B7E90() == 0.0f) {
+    if (ItemAmpolueEfficacy() == 0.0f) {
         D_003FFC94 += D_003FFD50;
     }
     switch (D_003FFC0A) {
@@ -59,8 +59,8 @@ void func_0011A5E0(SubCharacter *p) {
             p->rot.y = WRAP(p->rot.y + D_003FFAC4 * (1.7f * D_003FFD48));
         }
         if (p->spd == 4.0f && D_003FF80C == 0 && D_003FFC94 < D_003FFC98 && D_003FF7E4 == 0) {
-            func_001075C0(&D_003FF804, 0x4000);
-            func_001075E0(&D_003FF804, 0x2000);
+            player_flg_on(&D_003FF804, 0x4000);
+            player_flg_off(&D_003FF804, 0x2000);
         }
         break;
     case 1:
@@ -76,12 +76,12 @@ void func_0011A5E0(SubCharacter *p) {
             p->rot.y = WRAP(p->rot.y + D_003FFAC4 * ((f32)(D_003FFD48 * (1.7f * absf(D_003FFBF4)))));
         }
         if (p->spd <= 3.5f && D_003FF80C == 0) {
-            func_001075C0(&D_003FF804, 0x1000);
-            func_001075E0(&D_003FF804, 0x2000);
+            player_flg_on(&D_003FF804, 0x1000);
+            player_flg_off(&D_003FF804, 0x2000);
         }
         if (p->spd >= 4.0f && D_003FF80C == 0 && D_003FFC94 < D_003FFC98 && D_003FF7E4 == 0) {
-            func_001075C0(&D_003FF804, 0x4000);
-            func_001075E0(&D_003FF804, 0x2000);
+            player_flg_on(&D_003FF804, 0x4000);
+            player_flg_off(&D_003FF804, 0x2000);
         }
         break;
     }
@@ -96,8 +96,8 @@ void func_0011A5E0(SubCharacter *p) {
             break;
         }
     }
-    func_00201CF0();
+    PlayerSetAttackWithRunIsOk();
     if (D_003FFCA9 == 0) {
-        func_001075C0(&D_003FF804, 0x20000);
+        player_flg_on(&D_003FF804, 0x20000);
     }
 }

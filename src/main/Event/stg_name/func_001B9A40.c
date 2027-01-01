@@ -1,7 +1,7 @@
 /* RoomNameDelusion (src/Event/stg_name.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_001B9A40(s32 arg0) {
+s32 RoomNameDelusion(s32 arg0) {
     s32 temp_v0;
 
     switch (arg0) {

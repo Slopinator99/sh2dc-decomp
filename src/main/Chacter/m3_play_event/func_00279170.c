@@ -24,16 +24,16 @@ extern PlWork *D_003FF780;
 extern unsigned char D_003FFCB7;
 extern int pmaria_sub_status_flag;
 extern unsigned char D_011C1C90;
-s64 func_00120B10();
-s8 *func_00120DE0(s32, s32);
+s64 shCharacterAnimeFrameGet_();
+s8 *shCharacterAnimeGetInfo_(s32, s32);
 extern void PlayerSpeedDownToStand(int);
 extern u8 D_01236268;
-f32 func_00206960(void);
-f32 func_00175220(f32, f32);
-void func_00113C10(f32 *, f32, f32, f32, f32);
+f32 shGetDT(void);
+f32 shAtan2(f32, f32);
+void close_to_angle_target(f32 *, f32, f32, f32, f32);
 
 /* PlayerNowDemoEventMode */
-s32 func_00279170(void) {
+s32 PlayerNowDemoEventMode(void) {
     return !(M2C_FIELD((int)D_003FF780, s32 *, 4) & 0x2000) ? 0 : 1;
 }
 
@@ -59,13 +59,13 @@ int PlayerEventMariaDeadly(void) {
 }
 
 /* PlayerEventAnimeSuccessFrame */
-s32 func_00279410(void)
+s32 PlayerEventAnimeSuccessFrame(void)
 {
   s64 temp_v0;
   s8 temp_v1;
   s8 *temp_s0;
-  temp_s0 = func_00120DE0((int)D_003FF780, 1);
-  temp_v0 = (func_00120B10((int)D_003FF780, 1) << 0x30) >> 0x30;
+  temp_s0 = shCharacterAnimeGetInfo_((int)D_003FF780, 1);
+  temp_v0 = (shCharacterAnimeFrameGet_((int)D_003FF780, 1) << 0x30) >> 0x30;
   temp_v1 = *((s8 *) (((s8 *) temp_s0) + ((long long) 0xB)));
   if ((temp_v1 != (temp_v0 * 0)) && (((temp_v0 << 0x30) >> 0x30) >= temp_v1))
   {
@@ -80,24 +80,24 @@ void event_jms_stand(void) {
 }
 
 /* event_jms_walk */
-void func_002795A0(f32 *pos) {
+void event_jms_walk(f32 *pos) {
     PlWork *p = D_003FF780;
     f32 a;
     f32 hi, lo, k;
 
     if (p->spd > 1.5f) {
-        p->spd -= 5.0f * func_00206960();
+        p->spd -= 5.0f * shGetDT();
         p->spd = (p->spd > 1.5f) ? p->spd : 1.5f;
     } else {
-        p->spd += 2.5f * func_00206960();
+        p->spd += 2.5f * shGetDT();
         p->spd = (p->spd > 1.5f) ? 1.5f : p->spd;
     }
     p->spd_b0 = p->spd;
-    a = func_00175220(pos[2] - p->z, pos[0] - p->x);
+    a = shAtan2(pos[2] - p->z, pos[0] - p->x);
     hi = 3.1415927f;
     lo = -3.1415927f;
     k = 12.0f;
-    func_00113C10(p->rot, a, lo, hi, k);
+    close_to_angle_target(p->rot, a, lo, hi, k);
     switch (D_01236268) {
     case 0:
         p->turn = 0.0f;
@@ -109,18 +109,18 @@ void func_002795A0(f32 *pos) {
 }
 
 /* event_jms_run */
-void func_00279730(f32 *pos) {
+void event_jms_run(f32 *pos) {
     PlWork *p = D_003FF780;
     f32 a;
     f32 hi, lo, k;
 
-    p->spd += 3.0f * func_00206960();
+    p->spd += 3.0f * shGetDT();
     p->spd_b0 = p->spd = (p->spd > 4.0f) ? 4.0f : p->spd;
-    a = func_00175220(pos[2] - p->z, pos[0] - p->x);
+    a = shAtan2(pos[2] - p->z, pos[0] - p->x);
     lo = -3.1415927f;
     k = 8.0f;
     hi = 3.1415927f;
-    func_00113C10(p->rot, a, lo, hi, k);
+    close_to_angle_target(p->rot, a, lo, hi, k);
     switch (D_01236268) {
     case 0:
         p->turn = 0.0f;

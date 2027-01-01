@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern u8 D_0058B350[], D_0058B3B0[], D_0058B410[], D_0058B470[]; extern u64 *D_0064D810;
-void func_002A9918(void *, void *); void func_002A9A58(void *, void *); void func_001762D0(void *); void func_00176370(u64, s32); void func_001763B0(void); void func_00176490(void); void func_001764D0(void *, s32);
+void func_002A9918(void *, void *); void func_002A9A58(void *, void *); void spkStartPacketS(void *); void spkOpenDGiftagS(u64, s32); void func_001763B0(void); void func_00176490(void); void func_001764D0(void *, s32);
 static inline void pp(register u64 v) {
     register u64 *p = D_0064D810;
     D_0064D810 = p + 1;
@@ -15,7 +15,7 @@ static inline void pz(void) {
     asm { sd zero, 0(p) }
 }
 static inline void env(void) {
-    func_00176370(0x1000000000008000, 0xE);
+    spkOpenDGiftagS(0x1000000000008000, 0xE);
     pz();
     pp(6);
     pz();
@@ -37,21 +37,21 @@ static inline u8 *off2(register u8 *p) {
     r += 0x190;
     return r;
 }
-void func_00152BE0(void) {
+void enEfctInit(void) {
     u8 *e;
 
     func_002A9918(D_0058B350, e = (u8 *)((s32)D_0058B350 + 0x190));
     func_002A9A58(D_0058B350, e);
-    func_001762D0(D_0058B350);
+    spkStartPacketS(D_0058B350);
     env();
     func_001764D0(D_0058B350, 2);
-    func_001762D0(D_0058B3B0);
+    spkStartPacketS(D_0058B3B0);
     env();
     func_001764D0(D_0058B3B0, 6);
-    func_001762D0(D_0058B410);
+    spkStartPacketS(D_0058B410);
     env();
     func_001764D0(D_0058B410, 7);
-    func_001762D0(D_0058B470);
+    spkStartPacketS(D_0058B470);
     env();
     func_001764D0(D_0058B470, 8);
 }

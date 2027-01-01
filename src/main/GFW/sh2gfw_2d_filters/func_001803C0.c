@@ -6,18 +6,18 @@ typedef struct { u128 q; } Q1;
 #define QC(d, s) (*(Q1 *)&(d) = *(Q1 *)&(s))
 typedef union { u128 q; u64 d[2]; u32 w[4]; } Qw __attribute__((aligned(16)));
 typedef struct { s16 h0, h2, h4, h6; s8 p8[0x12]; s16 h1A, h1C; } Pf;
-Pf *func_00181740(void);
+Pf *sh2gfw_Get_FilterCommandParams(void);
 typedef struct { s32 v[4]; } Ia __attribute__((aligned(16)));
 typedef struct { s32 v[4]; } Is;
 extern Qw D_002D60D0; extern s32 D_0064F9BC;
-void func_0017D8E0(Qw **); void func_001801A0(Qw **); void func_001816A0(void);
+void sh2gfw_Filter_JustCopy2(Qw **); void sh2gfw_Filter_Retain(Qw **); void sh2gfw_Reset_FilterCommand(void);
 static inline void cpq(Qw *d, Qw *e) {
     *(Q1 *)d = *(Q1 *)e;
 }
 static inline void cpq2(Qw *d, Qw *e) {
     d->q = e->q;
 }
-s32 func_001803C0(Qw **pp_, s32 mode, s32 color, s32 flg) {
+s32 sh2gfw_Fade2(Qw **pp_, s32 mode, s32 color, s32 flg) {
     s32 ix = 0;
     Qw *qwd = *pp_;
     s32 col[4] = { 255, 255, 255, 255 };
@@ -27,18 +27,18 @@ s32 func_001803C0(Qw **pp_, s32 mode, s32 color, s32 flg) {
     Qw **pp;
 
     pp = pp_;
-    pf = func_00181740();
+    pf = sh2gfw_Get_FilterCommandParams();
     if (flg == 0) {
-        func_0017D8E0(&qwd);
+        sh2gfw_Filter_JustCopy2(&qwd);
         qwd--;
     }
     if ((f32)pf->h6 >= 0.0f) {
         if (!(pf->h6 > pf->h4)) {
             if (mode == 1 || pf->h6 == 0) {
                 if (flg == 1) {
-                    func_001801A0(&qwd);
+                    sh2gfw_Filter_Retain(&qwd);
                 }
-                func_001816A0();
+                sh2gfw_Reset_FilterCommand();
                 D_0064F9BC = 0;
                 return 0;
             }

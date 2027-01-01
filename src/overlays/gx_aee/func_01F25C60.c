@@ -1,8 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void func_17B130();
-void func_18EF10();
+void MakeScissorPacket();
+void d1cSend();
 __int128 *func_195750();
 __int128 *func_195760();
 extern s8 D_01F269D0[];
@@ -70,15 +70,15 @@ void func_01F25C60(void) {
     W(0x01F26CD4) = 0;
     D(0x01F26CD8) = 0;
     for (i = 0; i < 2; i++) {
-        func_17B130(D_01F269D0 + i * 256, &p1, &p2, 0, 0x4C, 4);
+        MakeScissorPacket(D_01F269D0 + i * 256, &p1, &p2, 0, 0x4C, 4);
     }
     *(__int128 *)p1.cur = 0;
     e = 0x70000000;
     *(s32 *)p1.cur = e;
     *(__int128 *)p2.cur = 0;
     *(s32 *)p2.cur = e;
-    func_18EF10(D_1F26C10);
-    func_18EF10(D_1F27350);
-    func_18EF10(D_1F26D10);
-    func_18EF10(D_1F26C90);
+    d1cSend(D_1F26C10);
+    d1cSend(D_1F27350);
+    d1cSend(D_1F26D10);
+    d1cSend(D_1F26C90);
 }

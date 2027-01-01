@@ -91,37 +91,37 @@ union fsFile
 
 extern fsFile *D_003CC700;
 extern s32 (*D_00366288)(char *, int, int, void *);
-void func_00191920(void *, s32, s32);
-s32 func_001C57B0();
-s32 func_001C69C0(char *, char *);
-s32 func_001C6910(char *, char *);
+void UtilMemSet(void *, s32, s32);
+s32 fsSubCmdCdRead();
+s32 shPathMakeHdDataBase(char *, char *);
+s32 shPathMakeHdData(char *, char *);
 
-s32 func_001C5CB0(fsFile *f, void *buf, s32 arg2) {
+s32 fsSubCmdRealRead(fsFile *f, void *buf, s32 arg2) {
     char path[0x100];
     s32 t;
 
     if (f == D_003CC700) {
         if (buf != NULL) {
-            func_00191920(buf, 0, f->hd.offset);
+            UtilMemSet(buf, 0, f->hd.offset);
         }
         return 1;
     }
     if (f->cd.number != 0) {
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-        return func_001C57B0(f->cd.lsn, (f->cd.size + 0x7FF) / 2048, buf);
+        return fsSubCmdCdRead(f->cd.lsn, (f->cd.size + 0x7FF) / 2048, buf);
 #else
-        return func_001C57B0(f->cd.lsn, (f->cd.size + 0x7FF) / 2048, buf, arg2);
+        return fsSubCmdCdRead(f->cd.lsn, (f->cd.size + 0x7FF) / 2048, buf, arg2);
 #endif
     }
     t = f->check.type;
     if (t & 0x80) {
         char *name = f->hd.name;
         if (t & 0x20) {
-            if (func_001C69C0(path, name) == 0) {
+            if (shPathMakeHdDataBase(path, name) == 0) {
                 return 0;
             }
         } else {
-            if (func_001C6910(path, name) == 0) {
+            if (shPathMakeHdData(path, name) == 0) {
                 return 0;
             }
         }

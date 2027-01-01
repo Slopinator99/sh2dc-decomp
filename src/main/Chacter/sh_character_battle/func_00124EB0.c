@@ -2,13 +2,13 @@
 #include "types.h"
 #include "version.h"
 
-short func_00120730(int, int);
+short shCharacterAnimeSpeedGet_(int, int);
 extern u8 D_003C1380[];
 extern u8 D_003C1381[];
 extern int D_003FF780;
 extern u8 D_003FFC1B;
 
-s32 func_00124EB0(u16 atk, u16 frame) {
+s32 shBattleRequestNextAttackIsOk(u16 atk, u16 frame) {
     s32 temp_a1;
     s32 temp_a1_2;
     s32 temp_a1_3;
@@ -58,9 +58,9 @@ s32 func_00124EB0(u16 atk, u16 frame) {
         temp_v1_3 = *(D_003C1381 + ((atk & 0xFFFF) * 0x24));
         if (((temp_a1_3 >= (temp_v1_3 + 2)) && (temp_a1_3 <= (temp_v1_3 + 4))) || 
 #ifndef VERSION_2001
-            ((func_00120730(D_003FF780, 1) < 0) && (D_003FFC1B != 0))
+            ((shCharacterAnimeSpeedGet_(D_003FF780, 1) < 0) && (D_003FFC1B != 0))
 #else
-            (func_00120730(D_003FF780, 1) < 0)
+            (shCharacterAnimeSpeedGet_(D_003FF780, 1) < 0)
 #endif
             ) {
             return 1;

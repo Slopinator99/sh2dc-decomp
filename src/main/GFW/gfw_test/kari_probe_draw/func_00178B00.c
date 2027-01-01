@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; extern s8 D_002D48F0[], D_0036FC00[], D_0036EC00[]; void func_002A9BC0(s32); void func_002A92A0(s32); void func_002A81D8(s32, s32); void func_002A9C28(s32);
+typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; extern s8 D_002D48F0[], D_0036FC00[], dumqwd[]; void func_002A9BC0(s32); void func_002A92A0(s32); void func_002A81D8(s32, s32); void func_002A9C28(s32);
 #define BLK(b, bb, w, h, n, qn, ad) \
     qwd[b].u[0] = 0x10000006; qwd[b].u[1] = 0; qwd[b].u[2] = 0; qwd[b].u[3] = 0x50000006; \
     qwd[b + 1].u[3] = 0; qwd[b + 1].u[2] = 0xE; qwd[b + 1].u[1] = 0x10000000; qwd[b + 1].u[0] = 0x8004; \
@@ -12,12 +12,12 @@ typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; extern s8 D_002D48F0[], D_0036F
     qwd[b + 5].d[1] = 0x53; qwd[b + 5].d[0] = 0; \
     qwd[b + 6].u[3] = 0; qwd[b + 6].u[2] = 0; qwd[b + 6].u[1] = 0x8000000; qwd[b + 6].u[0] = 0x8000 | n; \
     qwd[b + 7].u[0] = 0x30000000 | qn; qwd[b + 7].u[1] = (u32)ad & 0x7FFFFFFF; qwd[b + 7].u[2] = 0; qwd[b + 7].u[3] = 0; qwd[b + 7].u[3] = 0x50000000 | qn;
-void func_00178B00(void) {
+void DBG_data_loadGS(void) {
     Q qwd[48];
     BLK(0, 0x137C000010000, 16, 16, 0x40, 0x40, D_002D48F0)
     BLK(8, 0x137C400010000, 8, 2, 4, 4, D_002D48F0)
     BLK(16, 0x137CC00010000, 8, 2, 4, 4, D_0036FC00)
-    BLK(24, 0x140237D014020000, 128, 64, 0x100, 0x100, D_0036EC00)
+    BLK(24, 0x140237D014020000, 128, 64, 0x100, 0x100, dumqwd)
     qwd[32].q = 0;
     qwd[32].u[0] = 0x70000000;
     func_002A9BC0(1);

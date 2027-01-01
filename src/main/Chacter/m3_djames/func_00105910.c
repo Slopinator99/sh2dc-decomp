@@ -7,19 +7,19 @@
 
 extern s32 D_003FF740;
 extern f32 D_003FF748;
-void func_00105840(SubCharacter *);
-SubCharacter *func_0011ED60(s32, s32);
-void func_00105910(SubCharacter *p) {
+void HumanRDJMSInit(SubCharacter *);
+SubCharacter *shCharacterGetSubCharacter(s32, s32);
+void HumanRDJMSFunction(SubCharacter *p) {
     SubCharacter *o;
     f32 r;
 
     switch (p->step) {
     case 0:
-        func_00105840(p);
+        HumanRDJMSInit(p);
         p->step++;
         break;
     case 1:
-        o = func_0011ED60((u16)(p->kind - 0x20), -1);
+        o = shCharacterGetSubCharacter((u16)(p->kind - 0x20), -1);
         if (o == NULL) {
             break;
         }

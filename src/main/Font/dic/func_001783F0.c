@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_001783F0(s32 arg0) {
+s32 dicCode81(s32 arg0) {
     s32 temp_v1;
 
     temp_v1 = arg0 & 0xFF;

@@ -29,7 +29,7 @@ typedef struct {
 } ImpactDesc;
 void func_00248580(SplashObj *o, SplashElem *e);    /* Object_Initialize */
 float func_002BDC20(Vec4 *a, Vec4 *b);              /* dot */
-float func_0025CF90(float f);                       /* HH_MathWrapper_Sqrtf */
+float HH_MathWrapper_Sqrtf(float f);                       /* HH_MathWrapper_Sqrtf */
 unsigned int func_0029A248(void);                   /* rand */
 float func_002A48A8(float a, float b);              /* fmodf */
 void func_002BDEB0(Mat4 *m);                        /* unit matrix */
@@ -37,8 +37,8 @@ void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
 void func_002BDFF8(Mat4 *d, Mat4 *s, float a);      /* rotate X */
 void func_002BDE08(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
 void func_002BDB88(Vec4 *d, Mat4 *m, Vec4 *v);      /* apply */
-void func_0025BF20(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
-extern Vec4 D_0039AA20;
+void HH_Effect_Object_Impact_Post(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
+extern Vec4 _elastic_vec;
 extern Vec4 D_0039AA30;
 
 static inline float Wrap(float rad_omega) {
@@ -58,7 +58,7 @@ static inline float Wrap(float rad_omega) {
     return rad;
 }
 
-unsigned int func_00248630(void *pBlock, SplashElem *pE) {
+unsigned int HH_Class_Blood_Splash_Phenomenon_01(void *pBlock, SplashElem *pE) {
     unsigned int r = 1;
     SplashObj *o = pBlock;
     float speed;
@@ -78,13 +78,13 @@ unsigned int func_00248630(void *pBlock, SplashElem *pE) {
         break;
     case 1:
         speed = func_002BDC20(&pE->dir, &pE->dir);
-        speed = func_0025CF90(speed);
+        speed = HH_MathWrapper_Sqrtf(speed);
         for (i = 0; i < 6; i++) {
             yaw = Wrap(0.017453292f * ((int)func_0029A248() % 360));
             pitch = 0.017453292f * ((int)func_0029A248() % 10) - 0.08726646f;
             len = 10.0f + (float)((int)func_0029A248() % 30);
             pitch = Wrap(o->rot + pitch);
-            v1 = D_0039AA20;
+            v1 = _elastic_vec;
             v1.v[2] = len;
             func_002BDEB0(&m);
             func_002BE0A0(&m, &m, yaw);
@@ -100,7 +100,7 @@ unsigned int func_00248630(void *pBlock, SplashElem *pE) {
             d.x04 = 0;
             d.x08 = 0;
             d.type = 13;
-            func_0025BF20(&d);
+            HH_Effect_Object_Impact_Post(&d);
         }
         o->step = 2;
         break;

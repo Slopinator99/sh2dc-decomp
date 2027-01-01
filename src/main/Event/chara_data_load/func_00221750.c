@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
-/* chara_data_load.c: block allocator over the 8 KB-page use map (D_011F2740) */
-extern unsigned char D_011F2740[0x400];
+/* chara_data_load.c: block allocator over the 8 KB-page use map (chara_data_use) */
+extern unsigned char chara_data_use[0x400];
 extern char *D_011F32C8;
 
 char *func_00221750(int size) {
@@ -11,7 +11,7 @@ char *func_00221750(int size) {
     while (i < 0x400) {
         j = 0;
         while (j < (size >> 13) && i + j < 0x400) {
-            if ((&D_011F2740[i])[j] != 0) {
+            if ((&chara_data_use[i])[j] != 0) {
                 break;
             }
             j++;
@@ -27,7 +27,7 @@ char *func_00221750(int size) {
         return 0;
     }
     for (j = 0; j < (size >> 13); j++) {
-        (&D_011F2740[i])[j] = 1;
+        (&chara_data_use[i])[j] = 1;
     }
     return D_011F32C8 + ((i << 13) & ~0xF);
 }

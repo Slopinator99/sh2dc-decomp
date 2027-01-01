@@ -15,8 +15,8 @@ extern s32 D_01F27FA0;
 extern f32 D_01F27FB0, D_01F27FB4, D_01F27FB8;
 void func_2BDE38(f32 *, f32 *);
 void func_2BDC48(f32 *, f32 *);
-s8 *func_241150(void);
-void func_183E90(f32 *, s32 *, f32 *, f32, f32, f32, s32);
+s8 *Get_NowDrawEnvData(void);
+void sh2gfw_Set_SpotLight(f32 *, s32 *, f32 *, f32, f32, f32, s32);
 
 void func_01F26FD0(void) {
     f32 a[4];
@@ -26,7 +26,7 @@ void func_01F26FD0(void) {
     f32 *pc;
     f32 k, g;
 
-    o = func_241150();
+    o = Get_NowDrawEnvData();
     for (i = 0; i < 3; i++) {
         g = D_01F27FD0[i];
         pc = &D_01F27FF0[i];
@@ -41,5 +41,5 @@ void func_01F26FD0(void) {
     func_2BDE38(D_01F28020, D_01F28010);
     func_2BDE38(D_01F28010, b);
     o[7] = 0;
-    func_183E90(D_01F27FC0, &D_01F27FA0, D_01F28000, D_01F27FB0, D_01F27FB4, D_01F27FB8, 0);
+    sh2gfw_Set_SpotLight(D_01F27FC0, &D_01F27FA0, D_01F28000, D_01F27FB0, D_01F27FB4, D_01F27FB8, 0);
 }

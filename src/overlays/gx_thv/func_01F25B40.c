@@ -1,8 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 func_1C6B10();
-s32 func_21F810();
+s32 fsSync();
+s32 CharaDataLoadDemo();
 s32 func_2215F0();
 extern s32 D_01F264E0;
 extern s32 D_3D13D0;
@@ -20,12 +20,12 @@ void func_01F25B40(void)
   }
   if ((((*((volatile s32 *) 0x011377B0)) & 0xFFFFFFFF) >> 0xF) & 1)
   {
-    func_21F810(&D_01F264E0, 0);
+    CharaDataLoadDemo(&D_01F264E0, 0);
     *((volatile s32 *) 0x01F26600) = func_2215F0(&D_3D2F78, 0x200);
     *((volatile s32 *) 0x01F26610) = func_2215F0(&D_3D2F80, 0x200);
     *((volatile s32 *) 0x01F26620) = func_2215F0(&D_3D13D0, 0x200);
     *((volatile s32 *) 0x01F26628) = func_2215F0(&D_3D13D8, 0x200);
     *((volatile s32 *) 0x01F26630) = func_2215F0(&D_3D2F70, 0x200);
-    func_1C6B10(0, -1);
+    fsSync(0, -1);
   }
 }

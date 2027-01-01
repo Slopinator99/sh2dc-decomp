@@ -20,16 +20,16 @@ char D_01136674[268];
 char D_01136780[2];
 char D_01136782[2];
 char D_01136784[2];
-char D_01136786[90];
+char d_red_anim[90];
 
 #ifdef VERSION_2001
 #ifdef VERSION_PAL
-short D_011367E0;
+short jms_added_flag;
 #else
-char D_011367E0;
+char jms_added_flag;
 #endif
 #else
-short D_011367E0;
+short jms_added_flag;
 #endif
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)

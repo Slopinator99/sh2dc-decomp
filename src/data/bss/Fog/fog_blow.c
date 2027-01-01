@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef struct { float x00[4]; float x10[4]; float x20[4]; float x30[4]; float x40[4]; float x50; float x54; int x58; int x5C; } Part;
-Part D_005B0110[200];
+Part fwork2[200];
 short D_0120E040;
 s16 D_0120E042;
 s32 D_0120E044;

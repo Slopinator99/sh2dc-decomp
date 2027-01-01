@@ -2,15 +2,15 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-unsigned int func_00288760();
-extern void* D_003A8570[4];
+unsigned int AllocateMemoryBlock_Release();
+extern void* _pMemroyBlock_Table[4];
 
-u32 func_00288760(u32 MemoryBlock_Type) {
+u32 AllocateMemoryBlock_Release(u32 MemoryBlock_Type) {
     u32 var_v0;
     s8 **temp_a0;
 
     var_v0 = 0;
-    temp_a0 = (signed char **)(&D_003A8570[MemoryBlock_Type]);
+    temp_a0 = (signed char **)(&_pMemroyBlock_Table[MemoryBlock_Type]);
     if (*temp_a0 != NULL) {
         *temp_a0 = NULL;
         var_v0 = 1;

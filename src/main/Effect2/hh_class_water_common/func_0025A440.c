@@ -13,7 +13,7 @@ typedef struct {
 } Area;
 void func_002BDE38(Vec4 *dst, Area *src);
 void func_0025B150(Mat4 *m);
-int func_0025B080(Mat4 *m, Vec4 *v, int n);
+int HH_ClassWrapper_Point_Clip_Judge(Mat4 *m, Vec4 *v, int n);
 
 int Area_ViewFrustum_Judge(Area *a) {
     int r = 0;
@@ -29,7 +29,7 @@ int Area_ViewFrustum_Judge(Area *a) {
     v[3].v[0] += a->w;
     v[3].v[2] += a->d;
     func_0025B150(&m);
-    if (func_0025B080(&m, v, 4) != 4) {
+    if (HH_ClassWrapper_Point_Clip_Judge(&m, v, 4) != 4) {
         r = 1;
     }
     return r;

@@ -16,14 +16,14 @@ typedef struct {
 typedef struct {
     int x[8];
 } Blow;
-int func_001B8E10(void);            /* RoomNameJms */
-void func_00266750(int room);       /* fogSetBlowPoint */
-float func_00206960(void);          /* shGetDT */
-int func_00206950(void);            /* shGetDF */
-float func_001758C0(float a, float b); /* shSway1f */
-void func_00266860(Blow *b);        /* fogBlow */
-void func_00266DB0(void);           /* fog_part_blow */
-void func_00266E60(void);           /* fog_part_clamp2 */
+int RoomNameJms(void);            /* RoomNameJms */
+void fogSetBlowPoint(int room);       /* fogSetBlowPoint */
+float shGetDT(void);          /* shGetDT */
+int shGetDF(void);            /* shGetDF */
+float shSway1f(float a, float b); /* shSway1f */
+void fogBlow(Blow *b);        /* fogBlow */
+void fog_part_blow(void);           /* fog_part_blow */
+void fog_part_clamp2(void);           /* fog_part_clamp2 */
 extern short D_0120E040;
 extern short D_0120E042;
 extern int D_0120E044;
@@ -33,7 +33,7 @@ extern int D_0120E08C;
 extern float D_0120E090;
 extern float D_0120E094;
 extern Part D_005A4590[];
-extern Part D_005B0110[];
+extern Part fwork2[];
 extern short D_005BA3EE;
 
 #define CP96(d, s)          \
@@ -54,7 +54,7 @@ extern short D_005BA3EE;
         .set reorder        \
     }
 
-void func_002669D0(void) {
+void fogMoveParticle2(void) {
     int i;
     int df;
     int room;
@@ -66,22 +66,22 @@ void func_002669D0(void) {
     register float hf;
 
     spr = (Part *)0x70003F00;
-    room = func_001B8E10();
+    room = RoomNameJms();
     if (D_0120E044 != room) {
-        func_00266750(room);
+        fogSetBlowPoint(room);
     }
-    D_0120E090 = 4.9f * func_00206960();
-    D_0120E094 = 50.0f * func_00206960();
-    df = func_00206950();
+    D_0120E090 = 4.9f * shGetDT();
+    D_0120E094 = 50.0f * shGetDT();
+    df = shGetDF();
     for (i = 0; i < D_0120E042; i++) {
         if ((D_0120E04C[i] -= df) <= 0) {
             h = -D_0120E08C / 2;
             ITOF(h, hf);
-            D_0120E04C[i] = D_0120E08C + (int)func_001758C0(hf, 1.0f);
-            func_00266860(&D_0120E048[i]);
+            D_0120E04C[i] = D_0120E08C + (int)shSway1f(hf, 1.0f);
+            fogBlow(&D_0120E048[i]);
         }
     }
-    p = D_005B0110;
+    p = fwork2;
     for (i = 0; i < D_0120E040; i++, p++) {
         CP96(spr, p);
         if (spr->x5C != 0) {
@@ -98,16 +98,16 @@ void func_002669D0(void) {
         } else if (spr->x58 > 0) {
             spr->x5C = 1;
         }
-        func_00266DB0();
+        fog_part_blow();
         t = D_005BA3EE;
-        spr->x54 = 0.9f * (spr->x54 + func_001758C0(-t / 32.0f, 0.02f) - 0.01f * (spr->x50 - t));
+        spr->x54 = 0.9f * (spr->x54 + shSway1f(-t / 32.0f, 0.02f) - 0.01f * (spr->x50 - t));
         if ((spr->x50 += spr->x54) < 0.0f) {
             spr->x50 = 0.0f;
         }
         if (!(spr->x50 <= 127.0f)) {
             spr->x50 = 127.0f;
         }
-        func_00266E60();
+        fog_part_clamp2();
         CP96(p, spr);
     }
     asm { nop }

@@ -3,18 +3,18 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-void func_001275E0();
+void ktVif1Ot2Init();
 extern int D_004BFF00;
 extern s32 D_0046FE88;
 extern s32 D_0046FF00;
 typedef struct { s8 b[0x840]; } OT840;
 extern OT840 D_004BFF10[];
 
-void func_00130200(void) {
+void sh2gfw_Init_CharacterOT(void) {
     s8 *temp_a0;
 
     D_004BFF00 = (int)&D_004BFF10[D_0046FE88];
-    func_001275E0(D_004BFF00 + 0x800, 6, D_004BFF00, 6, (s8 *)D_004BFF00 + 0x400);
+    ktVif1Ot2Init(D_004BFF00 + 0x800, 6, D_004BFF00, 6, (s8 *)D_004BFF00 + 0x400);
     temp_a0 = (s8 *)&D_0046FF00 + ((D_0046FE88 * 5) << 15);
     M2C_FIELD(D_004BFF00, s8 **, 0x824) = temp_a0;
     M2C_FIELD(D_004BFF00, s8 **, 0x820) = temp_a0;

@@ -2,26 +2,26 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-u16 func_00178260(u8); u16 func_001783F0(u8); u16 func_00178570(u8); u16 func_00178650(u8); u16 func_00178720(u8); u16 func_001787F0(u8);
+u16 dicCodeAsc(u8); u16 dicCode81(u8); u16 dicCode82(u8); u16 dicCode83(u8); u16 dicCode84(u8); u16 dicCode87(u8);
 #define T(a, b, h, k) if (code >= a && code <= b) { if (cl > 0x7F) { cl--; } return (ch - h) * 188 + cl + k; }
-u16 func_00177F60(u16 code) {
+u16 dicTransCode(u16 code) {
     u8 ch;
     u8 cl;
     ch = (code >> 8) & 0xFF;
     cl = code & 0xFF;
     switch (ch) {
     case 0:
-        return func_00178260(cl);
+        return dicCodeAsc(cl);
     case 0x81:
-        return func_001783F0(cl);
+        return dicCode81(cl);
     case 0x82:
-        return func_00178570(cl);
+        return dicCode82(cl);
     case 0x83:
-        return func_00178650(cl);
+        return dicCode83(cl);
     case 0x84:
-        return func_00178720(cl);
+        return dicCode84(cl);
     case 0x87:
-        return func_001787F0(cl);
+        return dicCode87(cl);
     default:
         if (cl < 0x40 || cl == 0x7F || cl > 0xFC) {
             return 0x7FFF;

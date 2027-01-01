@@ -6,7 +6,7 @@
 s32 func_001D10A0();
 s32 func_001D1100(s32, u64);
 s32 func_001D4230();
-f32 func_00206960();
+f32 shGetDT();
 extern s32 D_011800E0;
 extern s32 D_011800E8;
 extern s32 D_01180160;
@@ -14,7 +14,7 @@ extern f32 D_01180168;
 extern f32 D_01180170;
 extern u8 D_0123626C;
 
-void func_001D3880(void) {
+void ChizuControl(void) {
     f32 var_f20;
     f32 var_f21;
     s32 temp_v1;
@@ -61,18 +61,18 @@ void func_001D3880(void) {
             var_f21 = 0.0f;
         }
         if ((var_f20 != 0.0f) || (var_f21 != 0.0f)) {
-            D_01180170 += 307.2f * var_f20 * func_00206960();
-            D_01180168 += 384.0f * var_f21 * func_00206960();
+            D_01180170 += 307.2f * var_f20 * shGetDT();
+            D_01180168 += 384.0f * var_f21 * shGetDT();
         } else {
             if (func_001D10A0(0, 0x01100100) != 0) {
-                D_01180170 += 307.2f * func_00206960();
+                D_01180170 += 307.2f * shGetDT();
             } else if (func_001D10A0(0, 0x02200200) != 0) {
-                D_01180170 -= 307.2f * func_00206960();
+                D_01180170 -= 307.2f * shGetDT();
             }
             if (func_001D10A0(0, 0x04400400) != 0) {
-                D_01180168 -= 384.0f * func_00206960();
+                D_01180168 -= 384.0f * shGetDT();
             } else if (func_001D10A0(0, 0x08800800) != 0) {
-                D_01180168 += 384.0f * func_00206960();
+                D_01180168 += 384.0f * shGetDT();
             }
         }
         if (!(D_01180170 <= 256.0f)) {

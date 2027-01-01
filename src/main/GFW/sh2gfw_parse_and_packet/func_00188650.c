@@ -3,7 +3,7 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-void func_00188650(s8 *arg0) {
+void sh2gfw_init_zeroQ_BMAN(s8 *arg0) {
     s32 var_a1;
     s8 *temp_v1;
 

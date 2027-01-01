@@ -8,8 +8,8 @@ typedef struct { u32 w[4]; } Gf;
 typedef struct { u8 p0[0x20]; Gm *geom[64]; s16 ofs[66][8]; u8 num, p541[3]; u8 vn[0x44C]; s32 x990; s32 p994[3]; Qw *x9A0; s32 p9A4[3]; s32 x9B0; } Bm;
 typedef struct { u8 p[0xC0]; Qw m[1][3]; } Mx; typedef struct { u8 p[0x50]; Mx *x50; u8 p54[12]; } Am __attribute__((aligned(16)));
 extern s32 D_00E878E0, D_00E878E8;
-void func_00188460(Mx *, Gm *, Qw **); s32 func_00186C00(s32, Gm *, Vh *, s32 *, Qw **); s32 func_00187680(u16); void func_001861E0(Vh *, Gf *, s32, s32, s32, Qw **); void func_001885D0(Gm *, Qw **);
-s32 func_00187750(Bm *man, Am *am, Qw *b_p, Qw *g_p, s32 *pb, s32 *pl) {
+void PacketGIF_Pre(Mx *, Gm *, Qw **); s32 sh2gfw_set_VuSend(s32, Gm *, Vh *, s32 *, Qw **); s32 TransFormTileNo(u16); void sh2gfw_Geom_MakePacket(Vh *, Gf *, s32, s32, s32, Qw **); void PacketGIF_Post(Gm *, Qw **);
+s32 sh2gfw_packet_Poly_GlobalTexUsing(Bm *man, Am *am, Qw *b_p, Qw *g_p, s32 *pb, s32 *pl) {
     Qw *b_pack;
     Qw *g_pack;
     s32 tslmax;
@@ -51,37 +51,37 @@ s32 func_00187750(Bm *man, Am *am, Qw *b_p, Qw *g_p, s32 *pb, s32 *pl) {
             b_pack->d[1] = 0x3F;
             b_pack->d[0] = 0;
             b_pack++;
-            func_00188460(am->x50, geom, &b_pack);
+            PacketGIF_Pre(am->x50, geom, &b_pack);
             d_pt++;
             vunum = man->vn[i];
             for (j = 0; j < vunum; j++) {
                 vu = (Vh *)d_pt;
                 man->ofs[i][++ivv] = b_pack - b_p;
-                ex = func_00186C00(man->x990, geom, vu, &tslmax, &b_pack);
+                ex = sh2gfw_set_VuSend(man->x990, geom, vu, &tslmax, &b_pack);
                 d_pt += 2;
                 do {
                     gif = (Gf *)d_pt;
                     if (d_pt->h[1] & 0x8000) {
-                        b_pack->w[0] = (func_00187680(d_pt->h[1]) << 16) | 0x20000000;
+                        b_pack->w[0] = (TransFormTileNo(d_pt->h[1]) << 16) | 0x20000000;
                         b_pack->w[1] = (u32)g_pack;
                         b_pack->w[2] = 0;
                         b_pack->w[3] = 0x1000101;
                         b_pack->w[2] = d_pt->h[1];
                     } else {
-                        b_pack->w[0] = (func_00187680(d_pt->h[1]) << 16) | 0x20000000;
+                        b_pack->w[0] = (TransFormTileNo(d_pt->h[1]) << 16) | 0x20000000;
                         b_pack->w[1] = (u32)g_pack;
                         b_pack->w[2] = 0;
                         b_pack->w[3] = 0x1000101;
                     }
                     b_pack++;
-                    func_001861E0(vu, gif, ex, ex * 2 + 4, tslmax, &g_pack);
+                    sh2gfw_Geom_MakePacket(vu, gif, ex, ex * 2 + 4, tslmax, &g_pack);
                     g_pack[-1].w[0] = 0x20000000;
                     g_pack[-1].w[1] = (u32)b_pack;
                     g_pack[-1].d[1] = 0;
                     d_pt += gif->w[1] >> 4;
                 } while (gif->w[2]);
             }
-            func_001885D0(geom, &b_pack);
+            PacketGIF_Post(geom, &b_pack);
         }
     }
     b_pack->w[0] = 0x20000000;

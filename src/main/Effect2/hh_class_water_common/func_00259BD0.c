@@ -7,7 +7,7 @@ typedef struct {
     float period;  /* 0x50 */
 } Wave;
 float func_002A48A8(float x, float y);
-float func_0025CFB0(float a);
+float HH_MathWrapper_Sinf(float a);
 
 float Wave_Calculator(Wave *w, float t, float scale) {
     float a;
@@ -25,5 +25,5 @@ float Wave_Calculator(Wave *w, float t, float scale) {
             r += 6.2831855f;
         }
     }
-    return scale * w->amp * func_0025CFB0(r);
+    return scale * w->amp * HH_MathWrapper_Sinf(r);
 }

@@ -34,17 +34,17 @@ typedef struct {
 } LoadReq;
 extern MemAdmin D_011F2B40[];
 void func_002984B8(LoadReq *d, LoadReq *s, int n);    /* memcpy */
-void func_00175B70(void *p, int n);             /* shQzero */
-void func_00221B00(MemAdmin *m, int n);         /* CharaDataInfoFree */
-void func_00220710(LoadReq *r, int *start, int *end, int mode);    /* CharaDataLoadExecStandard */
+void shQzero(void *p, int n);             /* shQzero */
+void CharaDataInfoFree(MemAdmin *m, int n);         /* CharaDataInfoFree */
+void CharaDataLoadExecStandard(LoadReq *r, int *start, int *end, int mode);    /* CharaDataLoadExecStandard */
 
-void func_00220D00(LoadReq *req, int *start, int *end, int mode) {
+void CharaDataLoadExecStandardSub0(LoadReq *req, int *start, int *end, int mode) {
     LoadReq buf[V2001(37, 35)];
     int i;
     int n;
 
     func_002984B8(buf, &req[*start], (*end - *start + 1) * sizeof(LoadReq));
-    func_00175B70(req, V2001(0x818, 0x7A8));
+    shQzero(req, V2001(0x818, 0x7A8));
     i = 0;
     n = 0;
     for (; i < V2001(0x25, 0x23); i++) {
@@ -58,14 +58,14 @@ void func_00220D00(LoadReq *req, int *start, int *end, int mode) {
                 req[n].file3 = D_011F2B40[i].file3;
                 n++;
             }
-            func_00221B00(&D_011F2B40[i], 0xF);
+            CharaDataInfoFree(&D_011F2B40[i], 0xF);
         }
     }
     for (i = 0; i < n; i++) {
-        func_00220710(req, &i, &n, mode | 2);
+        CharaDataLoadExecStandard(req, &i, &n, mode | 2);
     }
     func_002984B8(&req[i], buf, (*end - *start) * sizeof(LoadReq));
     *end = *end + (i - *start);
     *start = i;
-    func_00220710(req, start, end, mode | 2);
+    CharaDataLoadExecStandard(req, start, end, mode | 2);
 }

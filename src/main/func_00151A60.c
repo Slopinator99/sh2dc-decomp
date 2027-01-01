@@ -7,8 +7,8 @@
 
 f32 *func_00145A10(EnLOCAL_DATA *);
 f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
-V2001(f32 func_00146190(f32 *);, f32 func_00146190(f32 *, f32 *);)
-f32 func_001461D0(f32, f32);
+V2001(f32 enCalcDirection(f32 *);, f32 enCalcDirection(f32 *, f32 *);)
+f32 enCalcAngleDifference(f32, f32);
 s32 func_00151C50(EnLOCAL_DATA *);
 
 #pragma peephole off
@@ -61,11 +61,11 @@ s32 func_00151A60(EnLOCAL_DATA *arg0, f32 ang0) {
         return 0;
     }
 #ifdef VERSION_2001
-    a = func_00146190(p, (f32 *)((s8 *)q + 0x20));
+    a = enCalcDirection(p, (f32 *)((s8 *)q + 0x20));
 #else
-    a = func_00146190(p);
+    a = enCalcDirection(p);
 #endif
-    a = func_001461D0(a, ang);
+    a = enCalcAngleDifference(a, ang);
     if (d < 550.0f && a < 0.5235988f) {
         return 3;
     }

@@ -2,9 +2,9 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_001CA6E0();
+s32 BootOptGet();
 s32 func_001EA2E0();
-s32 func_001EA590();
+s32 wrap_printf_init();
 extern s32 D_01101B70;
 
 s32 func_001A6410(s32 arg0, s8 *arg1) {
@@ -24,9 +24,9 @@ s32 func_001A6410(s32 arg0, s8 *arg1) {
         var_s0 = 1;
         func_001EA2E0(var_s0);
     } else {
-        func_001EA590();
+        wrap_printf_init();
     }
-    func_001CA6E0(var_s2, var_s1);
+    BootOptGet(var_s2, var_s1);
     D_01101B70 = 0x02000000;
     return var_s0;
 }

@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef struct { __int128 v; } Q16;
-void func_198B10(s32, Q16 *, s32, f32);
+void SeCallPos(s32, Q16 *, s32, f32);
 extern Q16 D_01F2B2C0;
 
 s32 func_01F28C30(void) {
@@ -14,7 +14,7 @@ s32 func_01F28C30(void) {
         src = &D_01F2B2C0;
         pq = &q;
         *pq = *src;
-        func_198B10(0x9C47, pq, 2, 1.0f);
+        SeCallPos(0x9C47, pq, 2, 1.0f);
     }
     return 1;
 }

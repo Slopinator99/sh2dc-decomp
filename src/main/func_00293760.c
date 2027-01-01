@@ -5,13 +5,13 @@ typedef struct { char *cur; } Pk;
 extern V D_01F1D1A0, D_003AE2B0, D_003AE250[];
 extern V D_003AE290;
 extern M D_003AE2A0;
-Pk *func_0025D1E0(void);
-void func_0025B240(M *); void func_002BDEB0(M *); void func_002BDE08(M *, M *, M *);
-void func_002BDBB8(M *, M *, M *); void func_0025B150(M *); void func_0025D480(void);
-void func_002BDE80(V *, V *); void func_0025D6C0(void); void func_002BCCB8(Pk *, u128);
-void func_0025AF40(V *, V *, M *, M *, V *); float func_0025B330(void); float func_0025B380(void);
-float func_0025B3D0(float, float, float); int func_002C1CF0(float); void func_002BCCD0(Pk *);
-void func_0025D4E0(void);
+Pk *HH_Vif1Packet_Current_Get(void);
+void HH_ClassWrapper_WorldScreenMatrix_Get(M *); void func_002BDEB0(M *); void func_002BDE08(M *, M *, M *);
+void func_002BDBB8(M *, M *, M *); void func_0025B150(M *); void HH_Vif1PacketBuffer_GifTag_Open(void);
+void func_002BDE80(V *, V *); void HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open(void); void func_002BCCB8(Pk *, u128);
+void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_forTriangleStrip(V *, V *, M *, M *, V *); float HH_ClassWrapper_FogParameter_A_Get(void); float HH_ClassWrapper_FogParameter_B_Get(void);
+float HH_ClassWrapper_Float_Clamp(float, float, float); int func_002C1CF0(float); void func_002BCCD0(Pk *);
+void HH_Vif1PacketBuffer_GifTag_Close(void);
 int func_00293760(void) {
     Pk *pk;
     V *tbl;
@@ -25,24 +25,24 @@ int func_00293760(void) {
     V v;
     float f;
     int c;
-    pk = func_0025D1E0();
+    pk = HH_Vif1Packet_Current_Get();
     tbl = D_003AE250;
     q = D_01F1D1A0;
-    func_0025B240(&m1);
+    HH_ClassWrapper_WorldScreenMatrix_Get(&m1);
     func_002BDEB0(&m0);
     func_002BDE08(&m0, &m0, &D_003AE2A0);
     func_002BDBB8(&m1, &m1, &m0);
     func_0025B150(&m2);
     func_002BDBB8(&m2, &m2, &m0);
-    func_0025D480();
+    HH_Vif1PacketBuffer_GifTag_Open();
     func_002BDE80(&t, &q);
-    func_0025D6C0();
+    HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open();
     func_002BCCB8(pk, *(u128 *)&D_003AE290);
     for (i = 0; i < 4; i++) {
         v = D_003AE2B0;
-        func_0025AF40(&out, &v, &m1, &m2, &tbl[i]);
-        f = func_0025B330();
-        c = func_002C1CF0(func_0025B3D0(f + v.z * func_0025B380(), 0.0f, 255.0f));
+        HH_ClassWrapper_Transform_PerspectiveProjection_Clip_forTriangleStrip(&out, &v, &m1, &m2, &tbl[i]);
+        f = HH_ClassWrapper_FogParameter_A_Get();
+        c = func_002C1CF0(HH_ClassWrapper_Float_Clamp(f + v.z * HH_ClassWrapper_FogParameter_B_Get(), 0.0f, 255.0f));
         *(int *)&out.w = *(int *)&out.w & ~0xFF0;
         *(int *)&out.w = *(int *)&out.w | (c << 4);
         *(u128 *)pk->cur = *(u128 *)&t;
@@ -50,6 +50,6 @@ int func_00293760(void) {
         pk->cur += 0x20;
     }
     func_002BCCD0(pk);
-    func_0025D4E0();
+    HH_Vif1PacketBuffer_GifTag_Close();
     return 0;
 }

@@ -3,11 +3,11 @@
 #include "version.h"
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 typedef union { f32 f; s32 i; } FI;
 extern FI D_1137700;
@@ -20,25 +20,25 @@ extern u16 D_1137C42;
 extern s8 D_1137C38[], D_1137C3C[];
 extern s32 D_3D2728, D_3D27E0, D_3D2798, D_3D27A0;
 void func_11FF20();
-s32 func_1B6050(s32, s32 *, s32 *);
-void func_1F0D00(s32, f32);
-void func_1B6990();
-void func_1B61C0();
-void func_1B6950();
+s32 EvSubFileLoadAndFadeOut(s32, s32 *, s32 *);
+void ScreenEffectFadeStart(s32, f32);
+void EvSubPictureStart();
+void EvSubPictureDisplayOnly();
+void EvSubPictureFilter();
 void func_1B69D0();
 void func_1B6D00(s32);
 void func_01F27320(void);
 void func_01F278F0(void);
 void func_01F27E50(s32);
-s32 func_1F0F30();
+s32 ScreenEffectFadeCheck();
 s32 func_1D1100(s32, u64);
-s32 func_1B5980(s32, s32, s32, s32, s32, s32);
+s32 EvSubItemUse0(s32, s32, s32, s32, s32, s32);
 s32 func_1B57F0(s32);
-s32 func_1B5C10(s32, s32);
-void func_198A60(s32, s32, f32);
-void func_1D16A0(s32, s32, s32);
-f32 func_206960(void);
-s32 func_175770(void);
+s32 EvSubItemGet(s32, s32);
+void SeCall(s32, s32, f32);
+void shCharacter_Manage_Delete(s32, s32, s32);
+f32 shGetDT(void);
+s32 shRandI(void);
 
 #define B(f, n) (((f) >> (n)) & 1)
 
@@ -70,18 +70,18 @@ s32 func_01F26610(void) {
         D_11376F0 = 0;
         ST(2);
     case 2:
-        if (func_1B6050(0, &D_3D2728, &D_3D27E0) == 0) {
+        if (EvSubFileLoadAndFadeOut(0, &D_3D2728, &D_3D27E0) == 0) {
             break;
         }
-        func_1F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         ST(3);
         break;
     case 3:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_01F27320();
         func_1B69D0();
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
         if (B(D_11377C8, 2) || B(D_11377C8, 4)) {
@@ -91,13 +91,13 @@ s32 func_01F26610(void) {
         }
         break;
     case 9:
-        func_1B6990();
-        func_1B61C0();
-        func_1B6950();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
+        EvSubPictureFilter();
         func_01F27320();
         func_1B69D0();
         if (B(D_11377C8, 2)) {
-            if (func_1B5980(V2001(0x23, 0x20), 0x12, 0x4A47, 0, 0, 0) == 0) {
+            if (EvSubItemUse0(V2001(0x23, 0x20), 0x12, 0x4A47, 0, 0, 0) == 0) {
                 break;
             }
             D_11377C8 |= 2;
@@ -110,19 +110,19 @@ s32 func_01F26610(void) {
                 ST(7);
             }
         } else {
-            if (func_1B5980(V2001(0x24, 0x21), 0x13, 0x4A4D, 0xA, 0, 0) == 0) {
+            if (EvSubItemUse0(V2001(0x24, 0x21), 0x13, 0x4A4D, 0xA, 0, 0) == 0) {
                 break;
             }
             D_11377C8 |= 8;
             D_11377C8 &= ~0x10;
-            func_198A60(0x4DBB, 0, 1.0f);
-            func_1D16A0(0, 0x527, 0);
+            SeCall(0x4DBB, 0, 1.0f);
+            shCharacter_Manage_Delete(0, 0x527, 0);
             ST(0x11);
         }
         break;
     case 7:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_01F27320();
         if (!(B(D_11377C8, 6) && B(D_11377C8, 5))) {
             func_1B6D00(0);
@@ -134,7 +134,7 @@ s32 func_01F26610(void) {
             if (((k >> 12) & 0xF) == D_01F29C40[0] + 1 && ((k >> 8) & 0xF) == D_01F29C40[1] + 1 &&
                 ((k >> 4) & 0xF) == D_01F29C40[2] + 1 && (k & 0xF) == D_01F29C40[3] + 1) {
                 D_11377C8 |= 0x40;
-                func_198A60(0x4A56, -0x1E, 1.0f);
+                SeCall(0x4A56, -0x1E, 1.0f);
                 ST(0x10);
                 break;
             }
@@ -142,17 +142,17 @@ s32 func_01F26610(void) {
         if (!B(D_11377C8, 5) && B(D_11377C8, 11) && D_1137C38[0] == D_1137C3C[0] && D_1137C38[1] == D_1137C3C[1] &&
             D_1137C38[2] == D_1137C3C[2] && D_1137C38[3] == D_1137C3C[3]) {
             D_11377C8 |= 0x20;
-            func_198A60(0x4A46, 0x1E, 1.0f);
+            SeCall(0x4A46, 0x1E, 1.0f);
             ST(0xE);
             break;
         }
         if (func_1D1100(0, 0x20000000000000ULL) != 0) {
-            func_1F0D00(1, 0.0f);
+            ScreenEffectFadeStart(1, 0.0f);
             ST(4);
         }
         break;
     case 0x11:
-        D_01F29C28.f = D_01F29C28.f - func_206960();
+        D_01F29C28.f = D_01F29C28.f - shGetDT();
         if (D_01F29C28.f < 0.0f) {
             D_01F29C28.i = 0;
             if (B(D_11377C8, 5) && B(D_11377C8, 6) && B(D_11377C8, 1)) {
@@ -162,13 +162,13 @@ s32 func_01F26610(void) {
                 asm { nop }
             }
         }
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_01F27320();
         func_1B69D0();
         break;
     case 0x10:
-        D_01F29C30.f = D_01F29C30.f - func_206960();
+        D_01F29C30.f = D_01F29C30.f - shGetDT();
         if (D_01F29C30.f < 0.0f) {
             D_01F29C30.i = 0;
             if (B(D_11377C8, 5) && B(D_11377C8, 1) && B(D_11377C8, 3)) {
@@ -178,13 +178,13 @@ s32 func_01F26610(void) {
                 asm { nop }
             }
         }
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_01F27320();
         func_1B69D0();
         break;
     case 0xE:
-        D_01F29C38.f = D_01F29C38.f - func_206960();
+        D_01F29C38.f = D_01F29C38.f - shGetDT();
         if (D_01F29C38.f < 0.0f) {
             D_01F29C38.i = 0;
             if (B(D_11377C8, 6) && B(D_11377C8, 1) && B(D_11377C8, 3)) {
@@ -194,26 +194,26 @@ s32 func_01F26610(void) {
                 asm { nop }
             }
         }
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_01F27320();
         func_1B69D0();
         break;
     case 0xF:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_1B69D0();
-        if (func_1B6050(0, &D_3D2798, &D_3D27A0) == 0) {
+        if (EvSubFileLoadAndFadeOut(0, &D_3D2798, &D_3D27A0) == 0) {
             break;
         }
         D_1137700.i = 0;
-        func_198A60(0x4DBA, 0, 1.0f);
-        func_1F0D00(4, 0.0f);
+        SeCall(0x4DBA, 0, 1.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         ST(8);
         break;
     case 8:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_01F27E50(0x80);
         func_1B69D0();
         if (func_1D1100(0, 0x10000000000000ULL) != 0 || func_1D1100(0, 0x20000000000000ULL) != 0) {
@@ -221,10 +221,10 @@ s32 func_01F26610(void) {
         }
         break;
     case 0xA:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_01F27E50(0x80);
-        func_1B6950();
+        EvSubPictureFilter();
         func_1B69D0();
         if (func_1B57F0(5) != 0) {
             ST(0x1A);
@@ -233,13 +233,13 @@ s32 func_01F26610(void) {
     case 0x1A: {
         s32 t;
         f32 g;
-        D_1137700.f = D_1137700.f + func_206960();
+        D_1137700.f = D_1137700.f + shGetDT();
         if (!(D_1137700.f <= 2.0f)) {
             D_1137700.i = 0x40000000;
             ST(0x12);
         }
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         g = 128.0f * D_1137700.f / 2.0f;
         asm { cvt.w.s g, g; mfc1 t, g }
         func_01F27E50(0x80 - t);
@@ -247,32 +247,32 @@ s32 func_01F26610(void) {
         break;
     }
     case 0x12:
-        func_1B6990();
-        func_1B61C0();
-        func_1B6950();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
+        EvSubPictureFilter();
         func_1B69D0();
-        if (func_1B5C10(V2001(0x35, 0x32), 0xE) == 0) {
+        if (EvSubItemGet(V2001(0x35, 0x32), 0xE) == 0) {
             break;
         }
-        func_1F0D00(1, 0.0f);
+        ScreenEffectFadeStart(1, 0.0f);
         ST(4);
         D_11377C4 |= 0x800;
         break;
     case 4:
-        if (func_1F0F30() != 0) {
+        if (ScreenEffectFadeCheck() != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
         if (!B(D_11377C8, 5) && D_1137C38[0] == D_1137C3C[0] && D_1137C38[1] == D_1137C3C[1] &&
             D_1137C38[2] == D_1137C3C[2] && D_1137C38[3] == D_1137C3C[3]) {
-            s32 k = func_175770() & 3;
-            D_1137C3C[k] = func_175770() % 7;
+            s32 k = shRandI() & 3;
+            D_1137C3C[k] = shRandI() % 7;
             if (D_1137C3C[k] == D_1137C38[k]) {
                 D_1137C3C[k]++;
             }
         }
-        func_1F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         func_11FF20(PL, 0);
         return 1;
     }

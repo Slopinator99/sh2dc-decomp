@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_001C8E50(s8 *paddata)
+s32 shSysKeyNormalize(s8 *paddata)
 {
   s32 stat;
   s32 idlen;

@@ -22,8 +22,8 @@ typedef struct {
 extern ShadowParam D_003A2658;
 extern float D_01144FB0;
 extern int D_01137720;
-float func_00276440(void);          /* get_demo_frame */
-void func_001A61B0(Vec4f *v);       /* vwGetViewPosition */
+float get_demo_frame(void);          /* get_demo_frame */
+void vwGetViewPosition(Vec4f *v);       /* vwGetViewPosition */
 
 void func_00271EC0(ShadowParam *out, ShadowLight *l, int room) {
     float f;
@@ -45,7 +45,7 @@ void func_00271EC0(ShadowParam *out, ShadowLight *l, int room) {
         out->level = 999;
         break;
     case 0xE:
-        f = func_00276440();
+        f = get_demo_frame();
         if (!(f <= 394.0f) && l->id == 0x208) {
             out->level = 666;
         }
@@ -88,8 +88,8 @@ void func_00271EC0(ShadowParam *out, ShadowLight *l, int room) {
     case 0x23:
         break;
     case 0x27:
-        func_001A61B0(&v);
-        f = func_00276440();
+        vwGetViewPosition(&v);
+        f = get_demo_frame();
         if (!(v.v[0] <= -141000.0f) && v.v[2] < -101000.0f) {
             out->level = 666;
         } else {
@@ -103,7 +103,7 @@ void func_00271EC0(ShadowParam *out, ShadowLight *l, int room) {
     case 0x28:
         break;
     case 0x29:
-        f = func_00276440();
+        f = get_demo_frame();
         if (!(f <= 784.0f) && f < 875.0f) {
             out->level = 666;
         } else {
@@ -129,7 +129,7 @@ void func_00271EC0(ShadowParam *out, ShadowLight *l, int room) {
     case 0x43:
         break;
     case 0x44:
-        f = func_00276440();
+        f = get_demo_frame();
         if (l->id == 0x107) {
             if (!(f < 136.0f) && f <= 191.0f) {
                 out->level = 666;
@@ -156,7 +156,7 @@ void func_00271EC0(ShadowParam *out, ShadowLight *l, int room) {
         break;
     case 0x4E:
         if (D_01137720 == 0x18) {
-            if (func_00276440() < 781.0f) {
+            if (get_demo_frame() < 781.0f) {
                 l->pos[0] = -60000.0f;
                 l->pos[1] = -2500.0f;
                 l->pos[2] = 57150.0f;
@@ -165,7 +165,7 @@ void func_00271EC0(ShadowParam *out, ShadowLight *l, int room) {
                 l->dir[1] = 1.0f;
                 l->dir[2] = 0.0f;
                 l->dir[3] = 0.0f;
-            } else if (func_00276440() < 1421.0f) {
+            } else if (get_demo_frame() < 1421.0f) {
                 l->pos[0] -= 50.0f;
                 l->pos[1] -= 100.0f;
             }

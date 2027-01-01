@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 /* dbfntlocate (src/DBG/dbfntprint.c, beta debug symbols, align) */
-static int func_001D0BC0(unsigned char a) {
+static int dbfntlocate(unsigned char a) {
     int v = a;
     if (v != 0 && v < 0x60) {
         v = 0x60;
@@ -36,8 +36,8 @@ s32 func_001D0D30(u8 *p, s32 a, s32 b, s32 c) {
     }
     x = p[b];
     y = p[c];
-    x = func_001D0BC0(x);
-    y = func_001D0BC0(y);
+    x = dbfntlocate(x);
+    y = dbfntlocate(y);
     p[a] = func_001D0BF0((x + 0x100 - y) / 2);
     return 1;
 }

@@ -10,7 +10,7 @@ typedef struct { s8 *chr; f32 dist; u8 fl; } Ent;
 extern Ent D_00406790[];
 extern s8 D_00406794[];
 
-s8 *func_001269F0(s8 *self) {
+s8 *shBattleGetNearDeadlyTargetEnemy(s8 *self) {
     s32 res[16];
     s32 i;
     Ent *e;

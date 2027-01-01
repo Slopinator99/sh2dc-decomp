@@ -22,10 +22,10 @@ void func_0024DB10(HH_Object_Water_00 *);
 void func_0024DAE0(HH_Object_Water_00 *);
 void func_0024DC30(HH_Object_Water_00 *);
 void func_0024DEC0(HH_Object_Water_00 *, ImpactQueue_Element *);
-u32 func_0025B9F0(void);
-u32 func_0025BA10(void);
+u32 HH_DBG_Wrapper_T0_COUNT_Get(void);
+u32 HH_DBG_Wrapper_T0_COUNT_Delta(void);
 
-u32 func_0024E7F0(void *pBlock, ImpactQueue_Element *pElement) {
+u32 HH_Class_Water_00(void *pBlock, ImpactQueue_Element *pElement) {
     u32 result = 1;
     HH_Object_Water_00 *pThis = pBlock;
 
@@ -38,9 +38,9 @@ u32 func_0024E7F0(void *pBlock, ImpactQueue_Element *pElement) {
     case 1:
         pThis->CurrentBuffer ^= 1;
         func_0024DC30(pThis);
-        func_0025B9F0();
+        HH_DBG_Wrapper_T0_COUNT_Get();
         func_0024DEC0(pThis, pElement);
-        func_0025BA10();
+        HH_DBG_Wrapper_T0_COUNT_Delta();
         pThis->Timer += 0.033333335f;
         break;
     case 2:

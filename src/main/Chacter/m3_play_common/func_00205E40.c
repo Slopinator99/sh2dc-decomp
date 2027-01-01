@@ -7,21 +7,21 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 name, n; s16 x4, x6, x8; s8 xA, xB; } Ai;
 extern u8 D_003FFCAC, D_003FFCB2, D_003FFCB3, D_003FFCB4, D_003FFCB5, D_003FFCB7, D_003FFCB8, D_003FF7E5, D_003FF7F0, D_003FF7F1, D_003FF7F9, D_003FFAB2, D_003FFC19, D_003FFC1B, D_003FFC54, D_01236254, D_01236268; extern s8 D_003FFCB6; extern volatile u8 D_003FFCBA; extern u16 D_003FFCC0;
-extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, D_003FF810, D_003FFC94, D_003FFC98; extern f32 D_011C18B0, D_003FFC14, D_003FFC74, D_003FFC80, D_003FFC84; extern SubCharacter *D_003FF780;
-void func_001075C0(s32 *, s32); void func_001075E0(s32 *, s32); Ai *func_00120DE0(SubCharacter *, s32); s32 func_00120B10(SubCharacter *, s32); f32 func_001751B0(f32); f32 func_00175220(f32, f32);
-typedef struct { f32 v[5][4]; } P5 __attribute__((aligned(16))); extern P5 D_00373FC0; s32 func_00107660(s32); void func_00201420(f32 *, s32, f32); Ai *func_00120DB0(SubCharacter *); void func_00201930(void); void func_00113B40(void);
-void func_00205E40(SubCharacter *p) {
+extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, dt, D_003FFC94, D_003FFC98; extern f32 D_011C18B0, D_003FFC14, D_003FFC74, D_003FFC80, D_003FFC84; extern SubCharacter *D_003FF780;
+void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); Ai *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
+typedef struct { f32 v[5][4]; } P5 __attribute__((aligned(16))); extern P5 D_00373FC0; s32 l_anime_flg_on(s32); void func_00201420(f32 *, s32, f32); Ai *shCharacterAnimeGetInfo(SubCharacter *); void func_00201930(void); void func_00113B40(void);
+void lower_damage(SubCharacter *p) {
     Ai *a_info;
     f32 damage_angle;
     u16 frame;
 
-    a_info = func_00120DE0(p, 2);
+    a_info = shCharacterAnimeGetInfo_(p, 2);
     {
     P5 pos = D_00373FC0;
 
-    frame = func_00120B10(p, 2);
-    p->spd_roty = func_001751B0(func_00175220(p->battle.vec[2], p->battle.vec[0]) - p->rot.y);
-    if (func_00107660(2) == 0) {
+    frame = shCharacterAnimeFrameGet_(p, 2);
+    p->spd_roty = shAngleRegulate(shAtan2(p->battle.vec[2], p->battle.vec[0]) - p->rot.y);
+    if (l_anime_flg_on(2) == 0) {
         switch (D_003FFCC0) {
         case 0x4E28: case 0x4E29:
             if (frame > 0 && frame < 8) {
@@ -98,10 +98,10 @@ void func_00205E40(SubCharacter *p) {
     if (D_003FFC74 || D_003FFCBA == 3) {
         switch (D_003FFCBA) {
         case 1:
-            a_info = func_00120DB0(D_003FF780->battle.target);
-            if ((D_003FF810 & 1) || a_info->xB == -2) {
-                func_001075C0(&D_003FF80C, 0x40);
-                func_001075C0(&D_003FF808, 0x40);
+            a_info = shCharacterAnimeGetInfo(D_003FF780->battle.target);
+            if ((dt & 1) || a_info->xB == -2) {
+                player_flg_on(&D_003FF80C, 0x40);
+                player_flg_on(&D_003FF808, 0x40);
                 D_003FFCBA = 2;
                 D_003FF780->battle.id++;
             }
@@ -110,15 +110,15 @@ void func_00205E40(SubCharacter *p) {
             if (D_003FFCB7 == 0) {
                 func_00201930();
                 if (0.0f == D_003FFC74) {
-                    func_001075C0(&D_003FF80C, 0x40);
-                    func_001075C0(&D_003FF808, 0x40);
+                    player_flg_on(&D_003FF80C, 0x40);
+                    player_flg_on(&D_003FF808, 0x40);
                     D_003FFCBA = 3;
                 } else if (D_01236254 && D_003FF780->battle.hp <= 0.0f) {
                     D_003FFCB7 = 1;
                 }
             } else {
-                func_001075C0(&D_003FF80C, 0x40);
-                func_001075C0(&D_003FF808, 0x40);
+                player_flg_on(&D_003FF80C, 0x40);
+                player_flg_on(&D_003FF808, 0x40);
                 switch (D_003FF780->battle.target->kind) {
                 case 0x203: case 0x208:
                     D_003FFCBA = 4;
@@ -130,7 +130,7 @@ void func_00205E40(SubCharacter *p) {
             }
             break;
         case 4: case 3:
-            if (D_003FF810 & 1) {
+            if (dt & 1) {
                 if (D_003FFCB7) {
                     if (D_003FF780->battle.target->kind == 0x203) {
                         D_003FFCB7 = 3;
@@ -144,21 +144,21 @@ void func_00205E40(SubCharacter *p) {
             }
             break;
         }
-    } else if (D_003FF810 & 1) {
+    } else if (dt & 1) {
         func_00113B40();
         if (D_003FFCB7) {
             D_003FFCB7 = 2;
         }
         if (D_003FFCB7 == 0) {
             if (D_003FFC54 == 0) {
-                func_001075C0(&D_003FF804, 1);
-                func_001075C0(&D_003FF800, 1);
+                player_flg_on(&D_003FF804, 1);
+                player_flg_on(&D_003FF800, 1);
             } else {
-                func_001075C0(&D_003FF800, 1);
-                func_001075C0(&D_003FF804, 1);
+                player_flg_on(&D_003FF800, 1);
+                player_flg_on(&D_003FF804, 1);
             }
-            func_001075E0(&D_003FF804, 0x2000000);
-            func_001075E0(&D_003FF800, 0x2000000);
+            player_flg_off(&D_003FF804, 0x2000000);
+            player_flg_off(&D_003FF800, 0x2000000);
         }
     }
     }

@@ -4,11 +4,11 @@
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_01180D08;
 u32 func_002C1CF0(f32);
-void func_001C1890(s32, s32, s32, s32);
-void func_001BEEC0(u16 *, u16, s32, s32);
+void fontSetColorDirect(s32, s32, s32, s32);
+void fontPrintStrNum(u16 *, u16, s32, s32);
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-void func_001E4940(u16 *str, u16 num, s32 x, s32 y)
+void kage_font(u16 *str, u16 num, s32 x, s32 y)
 {
   f32 f;
   u8 c;
@@ -17,8 +17,8 @@ void func_001E4940(u16 *str, u16 num, s32 x, s32 y)
     s32 t2115_ = ((u8) func_002C1CF0(f)) / 4;
     c = t2115_;
   }
-  func_001C1890(c, c, c, 255);
-  func_001BEEC0(str, num, x + 2, y + 2);
-  func_001C1890(func_002C1CF0(f), func_002C1CF0(f), func_002C1CF0(f), 255);
-  func_001BEEC0(str, num, x, y);
+  fontSetColorDirect(c, c, c, 255);
+  fontPrintStrNum(str, num, x + 2, y + 2);
+  fontSetColorDirect(func_002C1CF0(f), func_002C1CF0(f), func_002C1CF0(f), 255);
+  fontPrintStrNum(str, num, x, y);
 }

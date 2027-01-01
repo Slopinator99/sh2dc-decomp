@@ -38,9 +38,9 @@ typedef struct {
 void func_00276630(FireObj *o, void *pE);   /* Object_Initialize; reads only o, but the caller passes pE (keeps a1 live) */
 void func_002BDE38(Vec4 *dst, Vec4 *src);
 void func_002BDDA8(Vec4 *dst, Vec4 *a, Vec4 *b);
-void func_0025BF20(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
-void func_0025BFA0(int handle);                     /* HH_Effect_Object_DesignateHandleInstance_Clear */
-void func_0025BF60(int cls);                        /* HH_Effect_Object_DesignateClassInstance_Clear */
+void HH_Effect_Object_Impact_Post(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
+void HH_Effect_Object_DesignateHandleInstance_Clear(int handle);                     /* HH_Effect_Object_DesignateHandleInstance_Clear */
+void HH_Effect_Object_DesignateClassInstance_Clear(int cls);                        /* HH_Effect_Object_DesignateClassInstance_Clear */
 extern int D_01101BA4;
 extern float D_01144FB0;
 extern FireSrc D_003A2770[23];
@@ -53,15 +53,15 @@ static inline void FirePost(ImpactDesc *d, FireSrc *e) {
     d->type = e->type[0];
     d->handle = &e->handle[0];
     d->x38 = e->x38[0];
-    func_0025BF20(d);
+    HH_Effect_Object_Impact_Post(d);
     func_002BDDA8(&d->pos, &e->pos, &e->off);
     d->type = e->type[1];
     d->handle = &e->handle[1];
     d->x38 = e->x38[1];
-    func_0025BF20(d);
+    HH_Effect_Object_Impact_Post(d);
 }
 
-unsigned int func_002766B0(void *pBlock, void *pE) {
+unsigned int HH_Class_Fire_Phenomenon_00(void *pBlock, void *pE) {
     unsigned int r = 1;
     FireObj *o = pBlock;
     ImpactDesc d;
@@ -95,18 +95,18 @@ unsigned int func_002766B0(void *pBlock, void *pE) {
             case 1:
                 t = D_01144FB0;
                 if (e->off_time < t) {
-                    func_0025BFA0(e->handle[0]);
-                    func_0025BFA0(e->handle[1]);
+                    HH_Effect_Object_DesignateHandleInstance_Clear(e->handle[0]);
+                    HH_Effect_Object_DesignateHandleInstance_Clear(e->handle[1]);
                     e->state = 2;
                 }
                 break;
             }
         }
         if (!((D_01101BA4 >> 6) & 1)) {
-            func_0025BF60(V2001(0x2F, 0x2E));
-            func_0025BF60(V2001(0x30, 0x2F));
-            func_0025BF60(V2001(0x31, 0x30));
-            func_0025BF60(V2001(0x34, 0x33));
+            HH_Effect_Object_DesignateClassInstance_Clear(V2001(0x2F, 0x2E));
+            HH_Effect_Object_DesignateClassInstance_Clear(V2001(0x30, 0x2F));
+            HH_Effect_Object_DesignateClassInstance_Clear(V2001(0x31, 0x30));
+            HH_Effect_Object_DesignateClassInstance_Clear(V2001(0x34, 0x33));
             for (i = 0; i < 16; i++) {
                 e = &D_003A2EA0[i];
                 switch (e->state) {

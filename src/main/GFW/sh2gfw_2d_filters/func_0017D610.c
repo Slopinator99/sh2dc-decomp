@@ -4,8 +4,8 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u64 d[2]; u128 q; } Q;
-typedef struct { struct { s8 p[0xF0]; u128 q; s8 r[0x1A0]; } a[4]; } TT; extern TT D_002D4AA0; extern s32 D_002D4AAC; s32 func_00195B00(TT *); extern u8 D_002D6EB0, D_002D6EB1, D_002D6EB2, D_002D6EB3; extern u32 D_002D6EB4;
-void func_0017D610(Q **pp) {
+typedef struct { struct { s8 p[0xF0]; u128 q; s8 r[0x1A0]; } a[4]; } TT; extern TT D_002D4AA0; extern s32 D_002D4AAC; s32 sh2gfw_GetNowDispFBP(TT *); extern u8 D_002D6EB0, D_002D6EB1, D_002D6EB2, D_002D6EB3; extern u32 D_002D6EB4;
+void sh2gfw_Copy_FrameToWork(Q **pp) {
     Q *q = *pp;
     s32 tab[3] = { 2, 0, 1 };
     q[0].w[0] = 0x10000008;
@@ -26,7 +26,7 @@ void func_0017D610(Q **pp) {
     q[5].w[1] = 0;
     q[5].d[1] = 0x4C;
     q[6].d[1] = 6;
-    q[6].d[0] = (u64)(u32)(func_00195B00(&D_002D4AA0) << 5) | 0x664020000LL | ((u64)D_002D6EB4 << 35);
+    q[6].d[0] = (u64)(u32)(sh2gfw_GetNowDispFBP(&D_002D4AA0) << 5) | 0x664020000LL | ((u64)D_002D6EB4 << 35);
     q[7].d[0] = 0;
     q[7].d[1] = 0x14;
     q[8].d[1] = 0x18;

@@ -14,8 +14,8 @@ typedef struct {
     Node *head;         /* 0x10 */
     Node *tail;         /* 0x14 */
 } Pool;
-void func_00191920(void *p, int c, int n);
-int func_00265610(Node *n, Node *prev);
+void UtilMemSet(void *p, int c, int n);
+int _loadBgMem_AddUnitC(Node *n, Node *prev);
 
 int func_00265B80(Pool *p, int size, int n, Node *nodes, char *buf) {
     int i;
@@ -36,7 +36,7 @@ int func_00265B80(Pool *p, int size, int n, Node *nodes, char *buf) {
             nd->idx = i;
             nd->prev = 0;
             nd->next = 0;
-            func_00191920(buf, 0, size);
+            UtilMemSet(buf, 0, size);
             i++;
             nd++;
             buf += size;
@@ -47,7 +47,7 @@ int func_00265B80(Pool *p, int size, int n, Node *nodes, char *buf) {
         i = 0;
         nd = nodes;
         while (i < n) {
-            if (func_00265610(nd, prev) == 0) {
+            if (_loadBgMem_AddUnitC(nd, prev) == 0) {
                 first = nd;
                 asm { nop }
             }

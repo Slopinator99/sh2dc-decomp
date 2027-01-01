@@ -38,9 +38,9 @@ extern volatile P2 D_01F29CD0[];
 extern volatile R4 D_01F29D30[];
 extern s16 D_01F29D20, D_01F29D22, D_01F29D24, D_01F29D26;
 extern f32 D_01F29DA0;
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 s32 func_21AFB0(s32);
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
@@ -50,8 +50,8 @@ void func_01F27C60(void) {
     s32 i;
     s32 c;
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70((Msg *)&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero((Msg *)&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -82,7 +82,7 @@ void func_01F27C60(void) {
         m.w24 = (D_01F29CD0[c].x + 0x2F) * 16;
         m.w28 = (D_01F29CD0[c].y + 0x2F) * 16;
         m.s42 |= 4;
-        func_1B8070((Msg *)&m);
+        PictureDraw((Msg *)&m);
     }
     m.s40 = 4;
     for (i = 0; i < 5; i++) {
@@ -103,7 +103,7 @@ void func_01F27C60(void) {
         m.x33 = 1;
         m.x34 = 0x80;
         m.s42 |= 0x20;
-        func_1B8070((Msg *)&m);
+        PictureDraw((Msg *)&m);
     }
     m.s40 = 5;
     for (i = 5; i < 9; i++) {
@@ -124,6 +124,6 @@ void func_01F27C60(void) {
         m.x33 = 1;
         m.x34 = 0x80;
         m.s42 |= 0x20;
-        func_1B8070((Msg *)&m);
+        PictureDraw((Msg *)&m);
     }
 }

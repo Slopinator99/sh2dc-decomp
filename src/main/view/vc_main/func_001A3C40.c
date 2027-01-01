@@ -5,7 +5,7 @@
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[8]; u16 f8; s8 pA[0x42]; f32 x4C[4]; s8 p5C[0x14]; f32 x70[4]; s8 p80[0x28]; f32 xA8[4]; s8 pB8[8]; f32 xC0[4]; s8 pD0[0x84]; f32 x154; s8 p158[0x78]; f32 x1D0; s8 p1D4[0xA85C]; f32 *xAA30; } W;
-f32 func_00175220(f32, f32); f32 func_00175200(f32 *); f32 func_001751B0(f32); f32 func_00206960(void); s32 func_002C1C60(f32); s32 func_001A5E00(void *, s32, s32, s32, s32); extern s8 D_002E2AB0[];
+f32 shAtan2(f32, f32); f32 shAtanV(f32 *); f32 shAngleRegulate(f32); f32 shGetDT(void); s32 func_002C1C60(f32); s32 vwOresenHokan(void *, s32, s32, s32, s32); extern s8 D_002E2AB0[];
 #ifdef VERSION_2001
 static inline void vsub(register f32 *b, register f32 *a, register f32 *d) {
     asm {
@@ -81,7 +81,7 @@ static inline f32 absf(f32 x) {
     }
     return x;
 }
-void func_001A3C40(f32 *ang, u8 type, W *w) {
+void vcMakeNewBaseCamAng(f32 *ang, u8 type, W *w) {
     f32 v[4];
     f32 ax;
     f32 ay;
@@ -109,12 +109,12 @@ void func_001A3C40(f32 *ang, u8 type, W *w) {
     case 1:
         break;
     }
-    ax = func_00175220(lenxz(v), -v[1]);
-    ay = func_00175200(v);
+    ax = shAtan2(lenxz(v), -v[1]);
+    ay = shAtanV(v);
     sta = w->xAA30[28];
     end = w->xAA30[29];
-    os = func_001751B0(ay - sta);
-    oe = func_001751B0(ay - end);
+    os = shAngleRegulate(ay - sta);
+    oe = shAngleRegulate(ay - end);
     if (os >= 0.0f && oe <= 0.0f) {
         ay = ay;
     } else {
@@ -128,15 +128,15 @@ void func_001A3C40(f32 *ang, u8 type, W *w) {
         ay = ay;
     } else {
         if (fl(w->x1D0) && fabs_(ax) < 1.3089969f) {
-            ay = func_001751B0(ay - w->x154);
-            spd = 2.0943952f * func_00206960();
+            ay = shAngleRegulate(ay - w->x154);
+            spd = 2.0943952f * shGetDT();
             ay = clampf(ay, -spd, spd);
             ay += w->x154;
         } else {
             ay = w->x154;
         }
     }
-    nx = func_001A5E00(D_002E2AB0, 5, func_002C1C60(4096.0f * absf(ax)), 0, 0x1921) / 4096.0f;
+    nx = vwOresenHokan(D_002E2AB0, 5, func_002C1C60(4096.0f * absf(ax)), 0, 0x1921) / 4096.0f;
     nx = clampf(nx, 0.0f, 1.5707964f);
     if (ax < 0.0f) {
         nx *= -1.0f;

@@ -14,7 +14,7 @@ typedef struct {
     int iopPausePos;
 } AudioDec;
 
-void func_0027E280(int *pd0, int *d0, int *pd1, int *d1, AudioDec *ad, int pos)
+void iopGetArea(int *pd0, int *d0, int *pd1, int *d1, AudioDec *ad, int pos)
 {
     int diff;
 

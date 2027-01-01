@@ -3,8 +3,8 @@
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 st, id, adr; } Op; typedef struct { s8 x0; s8 p1[3]; s16 h4, h6; Op o[4]; } El; typedef struct { s8 *id; s32 adr, size; } Mm; typedef struct { s8 x0, x1; s16 h2; Mm m[4]; } Mp; extern Mp D_011F2B40[V2001(0x25, 0x23)];
-s32 func_00221B00(Mp *, s32); s32 func_0025D8D0(s32); s32 func_00221750(s32); s32 func_00221840(void); void func_00221C60(s32, s32); void func_00220D00(El *, s32 *, s32 *, s32); s32 func_00221FF0(s32);
-void func_00220710(El *list, s32 *no, s32 *eno, s32 status) {
+s32 CharaDataInfoFree(Mp *, s32); s32 FcGetFileSize(s32); s32 func_00221750(s32); s32 CharaDeleteNoUseOne(void); void CharaDataUseFree(s32, s32); void CharaDataLoadExecStandardSub0(El *, s32 *, s32 *, s32); s32 SeekMemAdminCtgry(s32);
+void CharaDataLoadExecStandard(El *list, s32 *no, s32 *eno, s32 status) {
     El *el;
     Op *op;
     Mp *map;
@@ -71,7 +71,7 @@ void func_00220710(El *list, s32 *no, s32 *eno, s32 status) {
             if (mem && mem->id) {
                 el->h4 = map->h2;
                 op->st = 1;
-                func_00221B00(map, 1 << j);
+                CharaDataInfoFree(map, 1 << j);
             }
             continue;
         }
@@ -82,29 +82,29 @@ void func_00220710(El *list, s32 *no, s32 *eno, s32 status) {
             }
             el->h4 = map->h2;
             op->st = 1;
-            func_00221B00(map, 1 << j);
+            CharaDataInfoFree(map, 1 << j);
         }
         for (;;) {
-            adr = func_00221750(((func_0025D8D0(op->id) + 0x1FFF) & ~0x1FFF));
+            adr = func_00221750(((FcGetFileSize(op->id) + 0x1FFF) & ~0x1FFF));
             if (adr) {
                 break;
             }
-            if (func_00221840()) {
+            if (CharaDeleteNoUseOne()) {
                 continue;
             }
                 el->h4 = 0;
-                func_00221C60(el->o[0].adr, ((func_0025D8D0(el->o[0].id) + 0x1FFF) & ~0x1FFF));
-                func_00221C60(el->o[1].adr, ((func_0025D8D0(el->o[1].id) + 0x1FFF) & ~0x1FFF));
-                func_00221C60(el->o[2].adr, ((func_0025D8D0(el->o[2].id) + 0x1FFF) & ~0x1FFF));
-                func_00221C60(el->o[3].adr, ((func_0025D8D0(el->o[3].id) + 0x1FFF) & ~0x1FFF));
-                func_00220D00(list, no, eno, status);
+                CharaDataUseFree(el->o[0].adr, ((FcGetFileSize(el->o[0].id) + 0x1FFF) & ~0x1FFF));
+                CharaDataUseFree(el->o[1].adr, ((FcGetFileSize(el->o[1].id) + 0x1FFF) & ~0x1FFF));
+                CharaDataUseFree(el->o[2].adr, ((FcGetFileSize(el->o[2].id) + 0x1FFF) & ~0x1FFF));
+                CharaDataUseFree(el->o[3].adr, ((FcGetFileSize(el->o[3].id) + 0x1FFF) & ~0x1FFF));
+                CharaDataLoadExecStandardSub0(list, no, eno, status);
                 return;
         }
         op->adr = adr;
         op->st = 1;
     }
     if (map == 0) {
-        i = func_00221FF0(0);
+        i = SeekMemAdminCtgry(0);
         map = &D_011F2B40[i];
         map->x0 = el->x0;
         map->h2 = el->h6;
@@ -113,21 +113,21 @@ void func_00220710(El *list, s32 *no, s32 *eno, s32 status) {
     if (el->o[0].st) {
         D_011F2B40[i].m[0]  .id = (s8 *)el->o[0].id;
         D_011F2B40[i].m[0].adr = el->o[0].adr;
-        D_011F2B40[i].m[0].size = ((func_0025D8D0(el->o[0].id) + 0x1FFF) & ~0x1FFF);
+        D_011F2B40[i].m[0].size = ((FcGetFileSize(el->o[0].id) + 0x1FFF) & ~0x1FFF);
     }
     if (el->o[1].st) {
         D_011F2B40[i].m[1]  .id = (s8 *)el->o[1].id;
         D_011F2B40[i].m[1].adr = el->o[1].adr;
-        D_011F2B40[i].m[1].size = ((func_0025D8D0(el->o[1].id) + 0x1FFF) & ~0x1FFF);
+        D_011F2B40[i].m[1].size = ((FcGetFileSize(el->o[1].id) + 0x1FFF) & ~0x1FFF);
     }
     if (el->o[2].st) {
         D_011F2B40[i].m[2]  .id = (s8 *)el->o[2].id;
         D_011F2B40[i].m[2].adr = el->o[2].adr;
-        D_011F2B40[i].m[2].size = ((func_0025D8D0(el->o[2].id) + 0x1FFF) & ~0x1FFF);
+        D_011F2B40[i].m[2].size = ((FcGetFileSize(el->o[2].id) + 0x1FFF) & ~0x1FFF);
     }
     if (el->o[3].st) {
         D_011F2B40[i].m[3]  .id = (s8 *)el->o[3].id;
         D_011F2B40[i].m[3].adr = el->o[3].adr;
-        D_011F2B40[i].m[3].size = ((func_0025D8D0(el->o[3].id) + 0x1FFF) & ~0x1FFF);
+        D_011F2B40[i].m[3].size = ((FcGetFileSize(el->o[3].id) + 0x1FFF) & ~0x1FFF);
     }
 }

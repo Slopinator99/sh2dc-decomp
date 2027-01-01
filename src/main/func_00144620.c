@@ -16,7 +16,7 @@ static inline void copy(register void *d, register void *s) {
 EnLOCAL_DATA;
 typedef struct { void (*f[15])(EnLOCAL_DATA *); } T;
 extern T D_002D2ED0; extern EnLOCAL_DATA *D_0058B2E0;
-void func_00175B70(void *, s32); void func_00147290(EnLOCAL_DATA *); u32 func_00175770(void);
+void shQzero(void *, s32); void enMoveExec(EnLOCAL_DATA *); u32 shRandI(void);
 void func_00144620(EnLOCAL_DATA *e, SubCharacter *s) {
     T t;
     s32 k;
@@ -30,7 +30,7 @@ void func_00144620(EnLOCAL_DATA *e, SubCharacter *s) {
         n = 1;
     }
     D_0058B2E0 = e;
-    func_00175B70(e, 0x110);
+    shQzero(e, 0x110);
     e->kind = k;
     e->scp = s;
     e->path.markangle = e->path.angle = e->scp->rot.y;
@@ -43,8 +43,8 @@ void func_00144620(EnLOCAL_DATA *e, SubCharacter *s) {
     }
     t.f[k - 1](e);
     if (e->scp->battle.status & 0x400) {
-        func_00147290(e);
+        enMoveExec(e);
     }
-    k = func_00175770();
-    e->randseed = k ^ func_00175770();
+    k = shRandI();
+    e->randseed = k ^ shRandI();
 }

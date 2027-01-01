@@ -14,12 +14,12 @@ typedef struct {
 void func_002BDE38(float *dst, float *src);
 void *HH_Effect_Object_Infomeation_Get(void);
 void ImpactDescriptor_Post(void *mgr, Desc *desc);
-int func_001B8E10(void);
+int RoomNameJms(void);
 
 void HH_Effect_Object_Ground_Impact_Post_forEnemy(float *pos, int flag) {
     Desc d;
 
-    switch (func_001B8E10()) {
+    switch (RoomNameJms()) {
     case 0x63:
     case 0x80:
     case 0x85:

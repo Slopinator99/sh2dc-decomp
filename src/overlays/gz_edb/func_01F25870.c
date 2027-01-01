@@ -4,20 +4,20 @@
 #define PL (*(volatile s32 *)0x3FF780)
 #define PP (*(f32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_25D940();
-void func_21F810();
-s32 func_25D8D0();
-void func_1C6B10();
-void func_1D9AD0();
+void FcRead();
+void CharaDataLoadDemo();
+s32 FcGetFileSize();
+void fsSync();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-s32 func_1BACC0();
-void func_2219D0();
+s32 DramaDemoMain();
+void CharaDataDeleteOne();
 s32 func_221290();
-void func_120EC0();
-void func_1D16A0();
-void func_1D8F40();
-void func_1D9D50();
-void func_19CED0();
+void shCharacterPlayerModelToPlayable();
+void shCharacter_Manage_Delete();
+void CharaWorkCreate();
+void CharaAdminReCreate();
+void vcReturnPreAutoCamWork();
 extern u8 D_127AA80[];
 extern s32 D_3D3290;
 extern s32 D_3D3298;
@@ -40,39 +40,39 @@ s32 func_01F25870(void) {
     switch (temp_v1) {
     case 0:
         b = D_127AA80;
-        func_25D940(&D_3D3290, b);
-        func_21F810(&D_01F26950, 0);
-        n = func_25D8D0(&D_3D3290);
+        FcRead(&D_3D3290, b);
+        CharaDataLoadDemo(&D_01F26950, 0);
+        n = FcGetFileSize(&D_3D3290);
         *(u8 **)0x01F26B80 = D_127AA80 + ((n + 0x7FF) & ~0x7FF);
         b = *(u8 **)0x01F26B80;
-        func_25D940(&D_3D3298, b);
-        func_1C6B10(0, -1);
-        func_1D9AD0(2);
+        FcRead(&D_3D3298, b);
+        fsSync(0, -1);
+        CharaAdminPlayableDisplay(2);
         func_11FEC0(PL, 1);
         ST(0x16);
     case 0x16:
-        if (func_1BACC0(&D_01F26920) != 0) {
+        if (DramaDemoMain(&D_01F26920) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_2219D0(0x102);
+        CharaDataDeleteOne(0x102);
         b = *(u8 **)0x01F26B80;
         *(s32 *)0x01F26B80 = func_221290(&D_3D3298, b);
-        func_1D9AD0(0xF);
+        CharaAdminPlayableDisplay(0xF);
         func_11FEC0(PL, 0);
-        func_120EC0();
-        func_1D16A0(0, 0x108, 0);
-        func_1D16A0(0, 0x42A, 0);
+        shCharacterPlayerModelToPlayable();
+        shCharacter_Manage_Delete(0, 0x108, 0);
+        shCharacter_Manage_Delete(0, 0x42A, 0);
         PP[8] = D_01F269E0;
         PP[9] = 0.0f;
         PP[10] = D_01F269E8;
         PP[14] = 0.0f;
         PP[12] = 0.0f;
         PP[13] = D_01F269F4;
-        func_1D8F40(0x205, 0xE, &D_01F26A00, &D_01F26A10, 6);
-        func_1D9D50(0x438, 0, 0, &D_01F26A20, &D_01F26A30, 0);
-        func_19CED0(1);
+        CharaWorkCreate(0x205, 0xE, &D_01F26A00, &D_01F26A10, 6);
+        CharaAdminReCreate(0x438, 0, 0, &D_01F26A20, &D_01F26A30, 0);
+        vcReturnPreAutoCamWork(1);
         return 1;
     }
     return 0;

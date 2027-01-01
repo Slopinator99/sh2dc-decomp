@@ -3,13 +3,13 @@
 
 typedef int u128 __attribute__((mode(TI)));
 #define F(e, t, o) (*(t *)((s8 *)(e) + (o)))
-void func_00131610(void *);
+void mdl_SpecularMappingMakeTexture(void *);
 void func_002A92A0(s32);
 void func_002A81D8(s32, s32);
-void func_001317E0(void) {
+void mdl_SpecularMappingLoadTexture(void) {
     union { u32 w[64]; u64 d[32]; u128 q[16]; } p;
     u8 buf[0x4000];
-    func_00131610(buf);
+    mdl_SpecularMappingMakeTexture(buf);
     p.w[0] = 0x10000006;
     p.w[1] = 0;
     p.w[2] = 0;

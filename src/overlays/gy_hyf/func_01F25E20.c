@@ -2,10 +2,10 @@
 #include "types.h"
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
-int func_1B5C10(int, int);
+int EvSubItemGet(int, int);
 s32 func_11FF20();
 s32 func_1B57F0();
 
@@ -17,18 +17,18 @@ s32 func_01F25E20(void) {
     case 0:
         func_11FF20(D_3FF780, 1);
         D_1137720 = 0xA;
-        D_1137718 = 0;
+        ev_s_step = 0;
         
     case 10:
         if (func_1B57F0(0xC) != 0) {
             D_1137720 = 9;
-            D_1137718 = 0;
+            ev_s_step = 0;
         }
         break;
     case 9:
-        if (func_1B5C10(6, 0xD) != 0) {
+        if (EvSubItemGet(6, 0xD) != 0) {
             D_1137720 = 0xD;
-            D_1137718 = 0;
+            ev_s_step = 0;
         }
         break;
     case 13:

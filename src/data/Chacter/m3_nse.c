@@ -3,7 +3,7 @@
 #include "each.h"
 #include "anime_info.h"
 
-AnimeInfo D_003C6330[27] = {
+AnimeInfo nse_anim[27] = {
     { 0, 0, 0, 0, 0, 0 },
     { 5501, 17, PAL(2048, 2457), 0, 16, 1 },
     { 5502, 34, PAL(2048, 2457), 17, 50, 1 },

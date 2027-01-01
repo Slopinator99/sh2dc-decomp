@@ -7,7 +7,7 @@ typedef struct { s8 pad[V2001(0x2B514, 0x1FB74)]; f32 blink; } McWork;
 extern McWork *D_011F3300;
 
 #pragma fast_fptosi on
-s32 func_002342B0(void) {
+s32 mcGetBlinkAlpha(void) {
     f32 h;
     f32 t;
 

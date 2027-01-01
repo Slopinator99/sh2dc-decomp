@@ -7,7 +7,7 @@ extern u64 *D_0064D810;
 extern u64 *D_0064D820;
 extern u64 D_0064D828;
 void func_002984B8(void *, void *, s32);
-void func_00175FA0(void *src, s32 size, s32 id) {
+void spkOpenGiftag(void *src, s32 size, s32 id) {
     u64 tag[2];
     u64 *p = D_0064D80C;
     s8 *t = D_0064D804;

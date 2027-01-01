@@ -7,7 +7,7 @@ typedef struct { Q q[12]; } Blk;
 extern Q *D_011C16C0;
 extern Q *D_0036FC80;
 Q *func_001857B0(s32, u16, s32);
-void func_001F1400(s32 a) {
+void MakePacketTemplate(s32 a) {
     Q *p;
     *D_0036FC80 = *D_011C16C0;
     p = D_0036FC80 + 2;

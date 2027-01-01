@@ -4,7 +4,7 @@ typedef struct {
     float v[4];
 } Vec4;
 extern float D_0039B050;
-void func_0025B2E0(Vec4 *v);
+void HH_ClassWrapper_LightDirection_Get(Vec4 *v);
 void func_0025B290(Vec4 *v);
 void func_002BDC48(Vec4 *d, Vec4 *s);
 float func_002BDC20(Vec4 *a, Vec4 *b);
@@ -20,7 +20,7 @@ float func_0024A790(Vec4 *n) {
     float s;
     float k = 1.0f;
 
-    func_0025B2E0(&l);
+    HH_ClassWrapper_LightDirection_Get(&l);
     func_002BDC48(&l, &l);
     func_0025B290(&e);
     func_002BDC48(&e, &e);

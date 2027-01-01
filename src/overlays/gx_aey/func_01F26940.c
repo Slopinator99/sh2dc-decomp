@@ -6,18 +6,18 @@
 
 #define SET_TEX(p, t) (p).tex = (t); (p).x4 = -1; (p).x8 = -1; (p).flags |= 1
 #define SET_ALPHA(p, n) (p).a = (n); (p).x30 = 0; (p).x31 = 1; (p).x32 = 0; (p).x33 = 1; (p).x34 = 0x80; (p).flags |= 0x20
-void func_175B70(void *, s32);
-void func_1B6990(void);
+void shQzero(void *, s32);
+void EvSubPictureStart(void);
 void func_1B69D0(void);
-void func_1B8070(Picture *);
-void func_1B8BE0(s32, s32, s32, s32);
-f32 func_175440(f32);
-f32 func_1754F0(f32);
-f32 func_1757A0(void);
+void PictureDraw(Picture *);
+void PictureLoadImage(s32, s32, s32, s32);
+f32 shSinF(f32);
+f32 shCosF(f32);
+f32 shRandF(void);
 typedef struct { u16 u0; u16 v0; u16 u1; u16 v1; } Rect;
 extern Rect D_01F2AF80[8];
 extern s32 D_11444C0;
-extern u16 D_1137C40;
+extern u16 msg_buffer;
 static inline f32 fpFromInt(s32 x_) {
     register s32 x = x_;
     register f32 r;
@@ -49,8 +49,8 @@ void func_01F26940(s32 other) {
     s32 i;
     s32 n;
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70(&p, sizeof(p));
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero(&p, sizeof(p));
     SET_TEX(p, D_11444C0);
     SET_ALPHA(p, 0x80);
     for (i = 0; i < 4; i++) {
@@ -68,14 +68,14 @@ void func_01F26940(s32 other) {
             w = 16.0f;
             top = 144.0f;
             bottom = w;
-            angle = turn(D_1137C40 % 0xF00, 0xF00);
+            angle = turn(msg_buffer % 0xF00, 0xF00);
             z = 4;
             break;
         case 2:
             w = 16.0f;
             top = 112.0f;
             bottom = w;
-            angle = turn(D_1137C40, 0xB400);
+            angle = turn(msg_buffer, 0xB400);
             break;
         case 3:
             w = 16.0f;
@@ -85,8 +85,8 @@ void func_01F26940(s32 other) {
             z = 6;
             break;
         }
-        s = func_175440(angle);
-        c = func_1754F0(angle);
+        s = shSinF(angle);
+        c = shCosF(angle);
         v[0][0] = 0.8f * (c * -w - s * -top);
         v[0][1] = s * -w + c * -top;
         v[1][0] = 0.8f * (c * w - s * -top);
@@ -112,6 +112,6 @@ void func_01F26940(s32 other) {
         p.v1 = D_01F2AF80[n].v1;
         p.flags |= 4;
         p.x40 = z;
-        func_1B8070(&p);
+        PictureDraw(&p);
     }
 }

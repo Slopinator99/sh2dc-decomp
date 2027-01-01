@@ -4,7 +4,7 @@
 
 #define NULL ((void *)0)
 extern SubCharacter *D_00406594;
-SubCharacter *func_0011ED60(u16 id, s16 sub) {
+SubCharacter *shCharacterGetSubCharacter(u16 id, s16 sub) {
     SubCharacter *p = D_00406594;
     SubCharacter *q = p->next;
 

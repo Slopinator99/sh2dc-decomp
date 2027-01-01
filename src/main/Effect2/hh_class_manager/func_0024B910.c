@@ -5,7 +5,7 @@
 #define NULL ((void *)0)
 s32 func_00298670(void *, s32, s32);
 
-s32 func_0024B910(s8 *arg0) {
+s32 InstanceTable_All_Initialize(s8 *arg0) {
     s32 var_v0;
     u32 var_v1;
     s8 *var_a0;

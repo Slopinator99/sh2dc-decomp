@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "version.h"
-s32 func_001D1B60();
+s32 verbose();
 extern s32 D_01101BA4;
 extern u32 D_011377C8;
 #if defined(VERSION_JP) || defined(VERSION_SAIGO)
@@ -28,11 +28,11 @@ void func_00290120(void) {
     }
     if (var_s0 != 0) {
         if (D_01F1CCB0 == 0) {
-            func_001D1B60(1, "now_loading.c:56> now loading\n");
+            verbose(1, "now_loading.c:56> now loading\n");
         }
         D_01F1CCB0 += 1;
         if (D_01F1CCB0 == var_s0) {
-            func_001D1B60(1, "now_loading.c:60> inhibit time over\n");
+            verbose(1, "now_loading.c:60> inhibit time over\n");
         } else if (var_s0 < D_01F1CCB0) {
             D_01F1CCB0 = var_s0;
         }

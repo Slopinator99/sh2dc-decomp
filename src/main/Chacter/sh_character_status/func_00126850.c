@@ -5,7 +5,7 @@ typedef struct { s32 chara; s32 a; s32 b; } Tgt;
 extern s32 D_00406690;
 extern Tgt D_00406790[];
 void func_00125A90(s32 *, s32, s32, s32);
-s32 func_00126850(s32 chara, s32 mode) {
+s32 shBattleGetTargetChara(s32 chara, s32 mode) {
     s32 buf[16];
     s32 i;
 

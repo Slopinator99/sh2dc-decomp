@@ -2,10 +2,10 @@
 #include "types.h"
 #include "version.h"
 
-u32 D_004C0FC0[V2001(16, 17)];
+u32 dummy_OTFake_packet[V2001(16, 17)];
 
 #ifndef VERSION_2001
-char D_004C1000[4];
+char kkkkk[4];
 #endif
 
 int D_004C1004;

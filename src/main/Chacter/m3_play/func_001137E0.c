@@ -5,7 +5,7 @@ extern s8 *D_003FF780;
 extern u8 D_003FF7FD;
 extern u8 D_003FFAB3;
 extern u8 D_01236260;
-u8 func_001137E0(void)
+u8 PlayerSearchVIewButtonCheck(void)
 {
   s32 temp_v1;
   temp_v1 = *((s32 *) (((s8 *) D_003FF780) + 4));

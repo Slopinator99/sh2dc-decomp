@@ -12,11 +12,11 @@ typedef struct {
     u8 c13;
     s8 c14;
 } P;
-void func_1A61B0();
+void vwGetViewPosition();
 s32 *func_2413B0(void);
 s32 func_17B600(void);
-P *func_181740(void);
-void func_1816A0();
+P *sh2gfw_Get_FilterCommandParams(void);
+void sh2gfw_Reset_FilterCommand();
 
 void func_01F26C40(void) {
     V v;
@@ -26,7 +26,7 @@ void func_01F26C40(void) {
     P *q;
     s32 k;
 
-    func_1A61B0(&v);
+    vwGetViewPosition(&v);
     p = func_2413B0();
     if (func_17B600() == 0) {
         switch (*p) {
@@ -34,8 +34,8 @@ void func_01F26C40(void) {
             m = *(volatile s32 *)0x0064F9B0;
             if (m <= 14 || (!(m < 0x13) && m <= 21)) {
                 s = *(volatile s32 *)0x0064F9BC;
-                q = func_181740();
-                func_1816A0();
+                q = sh2gfw_Get_FilterCommandParams();
+                sh2gfw_Reset_FilterCommand();
                 *(volatile s32 *)0x0064F9BC = s;
                 *(volatile s32 *)0x0064F9B0 = 6;
                 q->c10 = 3;
@@ -49,7 +49,7 @@ void func_01F26C40(void) {
             break;
         default:
             if (*(volatile s32 *)0x0064F9B0 == 6) {
-                func_1816A0();
+                sh2gfw_Reset_FilterCommand();
             }
             break;
         }

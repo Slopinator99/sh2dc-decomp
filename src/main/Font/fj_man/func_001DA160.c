@@ -3,10 +3,10 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810;
-extern s32 D_01180280[];
-void func_001BE010(void); void func_00152BE0(void); void func_00153210(void); void func_001DA2A0(void);
-void func_001762D0(void *);
-void func_00176370(u64, u64);
+extern s32 FjFontTexMan[];
+void fontClear(void); void enEfctInit(void); void enEfctTexInit(void); void fjInitFontTexture(void);
+void spkStartPacketS(void *);
+void spkOpenDGiftagS(u64, u64);
 void func_001763B0(void); void func_00176490(void);
 void func_001764D0(void *, s32);
 static inline void put(register u64 x) {
@@ -15,13 +15,13 @@ static inline void put(register u64 x) {
     D_0064D810 = p + 1;
     asm { sd x, 0(p) }
 }
-void func_001DA160(void) {
-    func_001BE010();
-    func_00152BE0();
-    func_00153210();
-    func_001DA2A0();
-    func_001762D0(D_01180280);
-    func_00176370(0x1000000000000000ULL, 0xE);
+void fjInitAll(void) {
+    fontClear();
+    enEfctInit();
+    enEfctTexInit();
+    fjInitFontTexture();
+    spkStartPacketS(FjFontTexMan);
+    spkOpenDGiftagS(0x1000000000000000ULL, 0xE);
     put(0x44);
     put(0x42);
     put(0xFFFFFFFF00000061ULL);
@@ -30,5 +30,5 @@ void func_001DA160(void) {
     put(0x4E);
     func_001763B0();
     func_00176490();
-    func_001764D0(D_01180280, 4);
+    func_001764D0(FjFontTexMan, 4);
 }

@@ -6,11 +6,11 @@ typedef struct { u128 q; } Q1;
 #define QC(d, s) { Q1 *d_ = (Q1 *)&(d); *d_ = *(Q1 *)&(s); }
 typedef union { u128 q; u64 d[2]; u32 w[4]; u16 h[8]; } Qw __attribute__((aligned(16)));
 typedef struct { s16 h0, h2, h4, h6; s8 p8[0x12]; s16 h1A, h1C; } Pf;
-Pf *func_00181740(void);
-extern s8 D_002D4AA0[]; extern Qw D_002D60B0, D_002D60D0; extern u8 D_002D6EB0[4], D_002D6EA5; extern u32 D_002D6EB4; extern u16 D_002D6DD8; extern s32 D_002D4AAC; extern s8 D_00E794C0[];
-u32 func_00195B30(s8 *, s32); s32 func_00195B00(s8 *); void func_00181FF0(Qw **, Qw *);
+Pf *sh2gfw_Get_FilterCommandParams(void);
+extern s8 D_002D4AA0[]; extern Qw D_002D60B0, D_002D60D0; extern u8 D_002D6EB0[4], D_002D6EA5; extern u32 D_002D6EB4; extern u16 D_002D6DD8; extern s32 D_002D4AAC; extern s8 Env_ctl[];
+u32 sh2gfw_GetTexTBP0(s8 *, s32); s32 sh2gfw_GetNowDispFBP(s8 *); void sh2gfw_setREF_tagchain(Qw **, Qw *);
 typedef struct { s8 h[0x370]; struct { Q1 a, b, c; s8 p[0x270]; } d[3]; } Gd;
-void func_0017E9E0(Qw **pp, s32 n, s32 compo, s32 step, s32 ratio, s32 aref, s32 mode) {
+void sh2gfw_Swap_Soft(Qw **pp, s32 n, s32 compo, s32 step, s32 ratio, s32 aref, s32 mode) {
     u32 t;
     s32 ix = 0;
     s32 y;
@@ -30,13 +30,13 @@ void func_0017E9E0(Qw **pp, s32 n, s32 compo, s32 step, s32 ratio, s32 aref, s32
     s16 dy[8];
 
     qwd = *pp;
-    t = func_00195B30(D_002D4AA0, 7) >> 5;
+    t = sh2gfw_GetTexTBP0(D_002D4AA0, 7) >> 5;
     *(Q1 *)&frm[0] = ((Gd *)D_002D4AA0)->d[idd[D_002D4AAC]].a;
     frm[1].w[0] = t | 0x80000;
     frm[1].w[1] = 0;
     frm[1].d[1] = 0x4C;
     tex[0].d[1] = 6;
-    tex[0].d[0] = (s64)(u64)func_00195B30(D_002D4AA0, 7) | 0x664020000;
+    tex[0].d[0] = (s64)(u64)sh2gfw_GetTexTBP0(D_002D4AA0, 7) | 0x664020000;
     tex[1].d[1] = 6;
     tex[1].d[0] = (s64)(frm[0].h[0] << 5) | 0x664020000;
     qwd[0].w[0] = 0x10000008;

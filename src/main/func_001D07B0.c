@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_001D0BC0(u8, u64);
+s32 dbfntlocate(u8, u64);
 s32 func_001D0E50(u8);
 s32 func_001D0EA0(u8);
 
@@ -32,7 +32,7 @@ void func_001D07B0(u8 *out, u8 *in) {
                     idx = i;
                     break;
                 }
-                r = func_001D0BC0(in[idx], bit);
+                r = dbfntlocate(in[idx], bit);
             } else {
                 switch (i) {
                 case 20:

@@ -1,10 +1,10 @@
-void func_0025CEF0(int);
-int func_00288760(int);
-int func_00288AD0(void) {
+void HH_Effect_Object_Texture_DesignateEntryLevel_Discard(int);
+int AllocateMemoryBlock_Release(int);
+int HH_MemoryManager_MemoryBlock_All_Discard(void) {
     int r = 1;
-    func_0025CEF0(2);
-    r *= func_00288760(0);
-    r *= func_00288760(1);
-    r *= func_00288760(2);
+    HH_Effect_Object_Texture_DesignateEntryLevel_Discard(2);
+    r *= AllocateMemoryBlock_Release(0);
+    r *= AllocateMemoryBlock_Release(1);
+    r *= AllocateMemoryBlock_Release(2);
     return r;
 }

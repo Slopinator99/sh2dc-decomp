@@ -3,11 +3,11 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 a, b, c, d; } Bd; typedef struct { s32 w0, w1, w2; f32 f3, f4, f5, f6; s32 w7; } Vx;
 extern s32 D_010F0F98, D_010F0F90, D_010F0FA0; extern s8 D_0104CDA0[]; extern volatile s8 D_01050DC0[]; extern s8 D_01050DC1[]; extern Bd D_010F0E50, D_010F0DC0, D_010F0DD0[]; extern Vx D_010F0E60, D_010F0E80[];
-void func_002A8140(s32); void func_00197F80(s32); s32 func_0023F410(void); s32 func_0023F4C8(s32, Bd *); s32 func_002978F8(s32); void func_00240D38(s32, s32, s32); void func_0023F548(s32, Bd *, Vx *, s32); void func_002BD620(void); void func_002BD968(s32); s32 func_00197FB0(void); void func_001EA410(void *); void func_002BD760(s32, s32, ...); void func_00198090(void); void func_00197F90(s32); void func_00198110(s32);
+void func_002A8140(s32); void Sd3dSteMono(s32); s32 func_0023F410(void); s32 func_0023F4C8(s32, Bd *); s32 func_002978F8(s32); void func_00240D38(s32, s32, s32); void func_0023F548(s32, Bd *, Vx *, s32); void func_002BD620(void); void func_002BD968(s32); s32 func_00197FB0(void); void func_001EA410(void *); void func_002BD760(s32, s32, ...); void Sd3dExec(void); void Sd3dMode(s32); void Sd3dSetMVol(s32);
 static inline void mk(s32 *p, s32 n) {
     *p = func_002978F8(n);
 }
-s32 func_00197B70(void) {
+s32 Sd3dInit(void) {
     s32 i;
     s32 m8[8];
     s32 m[3];
@@ -18,7 +18,7 @@ s32 func_00197B70(void) {
     for (i = 0; i < 120; i++) {
         func_002A8140(0);
     }
-    func_00197F80(D_010F0F98 = 1);
+    Sd3dSteMono(D_010F0F98 = 1);
     n = func_0023F410();
     D_010F0E50.a = (s32)D_0104CDA0;
     D_010F0E50.b = 0x1000;
@@ -65,11 +65,11 @@ s32 func_00197B70(void) {
         func_002BD760(1, 0x8010, i | 0x800, -0x31);
     }
     cb = 0;
-    func_002BD760(1, 0x8160, 1, func_00198090, &cb);
+    func_002BD760(1, 0x8160, 1, Sd3dExec, &cb);
     func_002BD760(1, 0x80E0, 1, 0x10, D_010F0FA0, 0x8000);
     func_002BD760(1, 0x8010, 0xF81, 0x3FFF);
     func_002BD760(1, 0x8010, 0x1081, 0x3FFF);
-    func_00197F90(0);
-    func_00198110(0x7F);
+    Sd3dMode(0);
+    Sd3dSetMVol(0x7F);
     return 0;
 }

@@ -27,54 +27,54 @@ typedef struct {
     CtrlFn f[12];
 } __attribute__((aligned(16))) CtrlTable;
 void func_00144D60(Enemy *e, int n);
-int func_00144AD0(void);            /* enGetMode */
-void func_00145FD0(Enemy *e);       /* enFlagResetNoDamage */
+int enGetMode(void);            /* enGetMode */
+void enFlagResetNoDamage(Enemy *e);       /* enFlagResetNoDamage */
 void func_00212D50(Enemy *e);
-int func_00146C30(Enemy *e);        /* enReduceTimer */
-float func_00206960(void);          /* shGetDT */
+int enReduceTimer(Enemy *e);        /* enReduceTimer */
+float shGetDT(void);          /* shGetDT */
 void func_00213AF0(Enemy *e);
 int func_00146750(Enemy *e);
-void func_001755A0(float *v, float a, float s);     /* shSinCosV_Scale */
-void func_00147290(Enemy *e);       /* enMoveExec */
-int func_001457B0(Enemy *e);        /* enCheckSleepIn */
-void func_00145960(Enemy *e);       /* enSleepIn */
+void shSinCosV_Scale(float *v, float a, float s);     /* shSinCosV_Scale */
+void enMoveExec(Enemy *e);       /* enMoveExec */
+int enCheckSleepIn(Enemy *e);        /* enCheckSleepIn */
+void enSleepIn(Enemy *e);       /* enSleepIn */
 extern CtrlTable D_00374650;
-extern float D_011C1D98;
+extern float warp_check;
 
 void func_0020FAF0(Enemy *e) {
     CtrlTable t = D_00374650;
 
     func_00144D60(e, 0);
-    if (e->x4 == 2 && func_00144AD0() < 3 && D_011C1D98 <= 0.0f) {
-        func_00145FD0(e);
-        if (func_00144AD0() < 2 && e->x2 < 8 && e->xC8->x2 < 8) {
+    if (e->x4 == 2 && enGetMode() < 3 && warp_check <= 0.0f) {
+        enFlagResetNoDamage(e);
+        if (enGetMode() < 2 && e->x2 < 8 && e->xC8->x2 < 8) {
             func_00212D50(e);
         }
     }
     t.f[e->x2](e);
-    if (func_00146C30(e) <= 0) {
-        if (func_00144AD0() < 2) {
-            e->x50 += 0.5f * (200.0f * func_00206960());
+    if (enReduceTimer(e) <= 0) {
+        if (enGetMode() < 2) {
+            e->x50 += 0.5f * (200.0f * shGetDT());
         } else {
-            e->x50 += 200.0f * func_00206960();
+            e->x50 += 200.0f * shGetDT();
         }
         if (!(e->x50 <= e->x54)) {
             e->x50 = e->x54;
         }
     }
-    if (e->x4 == 2 && func_00144AD0() < 3) {
-        if ((D_011C1D98 -= func_00206960()) <= 0.0f) {
-            D_011C1D98 = 0.0f;
+    if (e->x4 == 2 && enGetMode() < 3) {
+        if ((warp_check -= shGetDT()) <= 0.0f) {
+            warp_check = 0.0f;
             e->model->x16C = 0.0f;
             e->model->x164 = 0.0f;
         }
     }
     func_00213AF0(e);
-    if (e->x4 == 2 && func_00144AD0() >= 2 && func_00146750(e) == 0) {
-        func_001755A0(e->x40, e->model->rot, 250.0f * (float)(func_00144AD0() - 1));
+    if (e->x4 == 2 && enGetMode() >= 2 && func_00146750(e) == 0) {
+        shSinCosV_Scale(e->x40, e->model->rot, 250.0f * (float)(enGetMode() - 1));
     }
-    func_00147290(e);
-    if (e->x4 != 2 && func_001457B0(e) != 0) {
-        func_00145960(e);
+    enMoveExec(e);
+    if (e->x4 != 2 && enCheckSleepIn(e) != 0) {
+        enSleepIn(e);
     }
 }

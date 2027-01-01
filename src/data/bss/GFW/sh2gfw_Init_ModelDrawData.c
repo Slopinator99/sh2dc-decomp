@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 D_0064FA50;
-int D_0064FA60;
+int MDL_iniflg;
 int D_0064FA64;
 int *D_0064FA68[32];
 s32 D_0064FAE8[32];

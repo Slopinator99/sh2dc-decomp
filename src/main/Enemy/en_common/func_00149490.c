@@ -23,7 +23,7 @@ typedef union {
         f32 p20[4];
     } p;
 } EyeHit2;
-void func_0013B9F0(EyeHit2 *, void *, f32 *, f32 *, s32);
+void clCheckHitEyes(EyeHit2 *, void *, f32 *, f32 *, s32);
 extern EyeHit2 D_0058B2F0;
 
 typedef struct {
@@ -33,14 +33,14 @@ typedef struct {
     s8 *model;
 } En2;
 
-f32 func_00149490(En2 *e, register f32 *pa, register f32 *b) {
+f32 enCheckHitEyes2(En2 *e, register f32 *pa, register f32 *b) {
     register f32 *q;
     Chara *c;
     EyeHit2 *h;
     register f32 d;
 
     h = &D_0058B2F0;
-    func_0013B9F0(h, e->model, pa, b, 1);
+    clCheckHitEyes(h, e->model, pa, b, 1);
     if (h->c.hit == 0) {
         q = b;
         asm {

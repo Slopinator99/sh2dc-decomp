@@ -45,23 +45,23 @@ struct _anon_anime_0
 {
 	float d[4][4];
 };
-int func_00105530();
-s32 func_0011ECC0(SubCharacter *, s32);
-void func_001202F0(void *, s32, s32, void *, s32);
-void func_001053A0(SubCharacter *);
-void func_00105610(SubCharacter *);
+int HumanDJMSInit();
+s32 shCharacterGetAnimeAdrForDrama(SubCharacter *, s32);
+void shCharacterAnimeSet(void *, s32, s32, void *, s32);
+void DemoJamesCheckModelParts(SubCharacter *);
+void DemoPlayerSetHeight(SubCharacter *);
 extern _AnimeInfo D_003BE81C;
 
-void func_00105560(SubCharacter *arg0, u32 state) {
+void HumanDJMSFunction(SubCharacter *arg0, u32 state) {
     switch (state = arg0->step) {
     case 0:
-        func_00105530(arg0);
-        func_001202F0(arg0, 0, 0, &D_003BE81C, func_0011ECC0(arg0, 1));
+        HumanDJMSInit(arg0);
+        shCharacterAnimeSet(arg0, 0, 0, &D_003BE81C, shCharacterGetAnimeAdrForDrama(arg0, 1));
         arg0->step += 1;
         return;
     case 1:
-        func_001053A0(arg0);
-        func_00105610(arg0);
+        DemoJamesCheckModelParts(arg0);
+        DemoPlayerSetHeight(arg0);
         return;
     }
 }

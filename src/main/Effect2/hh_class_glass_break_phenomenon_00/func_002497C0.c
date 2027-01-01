@@ -18,7 +18,7 @@ typedef struct {
     float dir[4];     /* 0x20 */
 } GlassElem;
 float func_002BDC20(float *a, float *b);    /* inner product */
-float func_0025CF90(float x);               /* sqrt */
+float HH_MathWrapper_Sqrtf(float x);               /* sqrt */
 float func_002A4680(float x);               /* asin */
 void func_002BDE38(float *dst, float *src); /* copy vector */
 void func_002BDC48(float *dst, float *src); /* normalize */
@@ -36,7 +36,7 @@ int func_002497C0(GlassObj *o, GlassElem *e) {
     o->x38 = 0;
     o->x3C = 0;
     dir = e->dir;
-    len = func_0025CF90(func_002BDC20(dir, dir));
+    len = HH_MathWrapper_Sqrtf(func_002BDC20(dir, dir));
     o->len = len;
     o->pitch = func_002A4680(dir[1] / len);
     {

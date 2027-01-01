@@ -4,12 +4,12 @@
 #pragma opt_common_subs on
 
 typedef struct { u8 type; u8 pad1; u8 flag; u8 pad[17]; } Ent20;
-s32 func_001E1080();
+s32 kind_no();
 extern u16 D_01137C6C[];
 extern Ent20 D_011803B0[];
 extern s16 D_01180C94;
 
-void func_001E0F60(void) {
+void del_check(void) {
     s32 i;
     s32 one;
     s32 t;
@@ -29,7 +29,7 @@ void func_001E0F60(void) {
         case 0xB:
 #endif
             if (D_01137C6C[t & 0xFF] == 0) {
-                D_011803B0[func_001E1080(t)].flag = 1;
+                D_011803B0[kind_no(t)].flag = 1;
 #ifndef VERSION_2001
                 asm { nop }
 #endif

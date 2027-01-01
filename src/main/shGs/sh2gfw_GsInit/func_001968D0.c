@@ -5,16 +5,16 @@ typedef union { u32 w[4]; u64 d[2]; u128 q; struct { u64 nloop : 15; u64 eop : 1
 typedef struct { u64 a, b; } D2;
 typedef struct { R tag, r[8]; R s[7]; u8 clr[0x60]; R x; R tag2; R r2[8]; R s2[7]; R o0, o1, o2, o3, o4, o5; } Ev;
 typedef struct { u8 p0[0x94]; s32 zb[3]; u8 pA0[0x920 - 0xA0]; Ev ev[3]; } All;
-void func_00196CE0(void *, s16, s16, s16, s16); typedef struct { u8 b[0x60]; } C60;
+void shGs_InitStencilDrawEnv(void *, s16, s16, s16, s16); typedef struct { u8 b[0x60]; } C60;
 void func_002A7C58(u8 *, s16, s16, s16, s16, s16, s32, s32, s32, s32, s32);
 static inline void zq(void *p) {
     *(u128 *)p = 0;
 }
-void func_001968D0(All *a, s16 w, s16 h, s16 zt, s16 zp) {
+void shGs_InitGsStencilBuff(All *a, s16 w, s16 h, s16 zt, s16 zp) {
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        func_00196CE0(&a->ev[i], w, h, zt, zp);
+        shGs_InitStencilDrawEnv(&a->ev[i], w, h, zt, zp);
     }
     for (i = 0; i < 3; i++) {
         func_002A7C58(a->ev[i].clr, zt, 0x800 - (w >> 1), 0x800 - (h >> 1), w, h, 0x80, 0x80, 0x80, 0, 0);

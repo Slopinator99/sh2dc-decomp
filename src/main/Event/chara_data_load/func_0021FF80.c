@@ -19,23 +19,23 @@ typedef struct {
     int file;           /* 0x0C */
     char *addr;         /* 0x10 */
 } CharaItem;
-int func_002220F0(int kind);        /* SeekMemAdminKind */
-int func_00221FF0(int ctgry);       /* SeekMemAdminCtgry */
-int func_0025D8D0(int file);
+int SeekMemAdminKind(int kind);        /* SeekMemAdminKind */
+int SeekMemAdminCtgry(int ctgry);       /* SeekMemAdminCtgry */
+int FcGetFileSize(int file);
 char *func_00221750(int size);
 extern MemAdmin D_011F2B40[];
 
-void func_0021FF80(CharaItem *it) {
+void CharaDataLoadExecItem(CharaItem *it) {
     int k;
     int size;
 
-    k = func_002220F0(it->kind);
+    k = SeekMemAdminKind(it->kind);
     if (k == V2001(37, 35)) {
-        k = func_00221FF0(0);
+        k = SeekMemAdminCtgry(0);
         D_011F2B40[k].ctgry = it->ctgry;
         D_011F2B40[k].x1 = 0;
         D_011F2B40[k].kind = it->kind;
-        size = (func_0025D8D0(it->file) + 0x1FFF) & ~0x1FFF;
+        size = (FcGetFileSize(it->file) + 0x1FFF) & ~0x1FFF;
         it->addr = func_00221750(size);
         it->loaded = 1;
         D_011F2B40[k].file = it->file;

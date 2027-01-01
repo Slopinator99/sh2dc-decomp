@@ -2,13 +2,13 @@
 #include "types.h"
 #include "version.h"
 
-int func_00198A60(int sd_no, float volume, int stereo);
-int func_001C6B10();
-void func_001D2FE0();
-void func_001F0D00(int type, float time);
-int func_001F0F30();
+int SeCall(int sd_no, float volume, int stereo);
+int fsSync();
+void ChizuFileLoad();
+void ScreenEffectFadeStart(int type, float time);
+int ScreenEffectFadeCheck();
 extern int D_011800E0;
-extern unsigned int D_011800F0[2];
+extern unsigned int chz_mrk_dat_hotel_gbb[2];
 extern int D_011800F8;
 extern int D_01180120;
 s32 func_001D6A70();
@@ -43,7 +43,7 @@ s32 func_001D66C0(void) {
         D_01180160 = 0;
 #endif
         D_01180118 = 0;
-        *D_011800F0 = 0;
+        *chz_mrk_dat_hotel_gbb = 0;
         D_01180130 = 0;
         D_01180128 = 0;
         D_01180170 = 0;
@@ -57,44 +57,44 @@ s32 func_001D66C0(void) {
         for (i = 0; i < D_003691A0[D_01180120]; i++) {
             D_00369210[D_01180120][i].flag = 0;
         }
-        func_001D2FE0(D_011800E0);
-        func_001F0D00(1, 0.0f);
+        ChizuFileLoad(D_011800E0);
+        ScreenEffectFadeStart(1, 0.0f);
         D_011800F8 = 1;
         break;
     case 1:
-        if (func_001F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             return 0;
         }
         D_011800F8 = 2;
         break;
     case 2:
-        if (func_001C6B10(1, -1) < 0) {
+        if (fsSync(1, -1) < 0) {
             return 0;
         }
-        if (func_001F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             return 0;
         }
-        func_00198A60(0x2B17, 1.0f, 0);
-        func_001F0D00(4, 0.0f);
+        SeCall(0x2B17, 1.0f, 0);
+        ScreenEffectFadeStart(4, 0.0f);
         D_011800F8 = 3;
         break;
     case 3:
         func_001D6DB0();
-        if (func_001F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             return 0;
         }
         D_011800F8 = 4;
         break;
     case 4:
         if (func_001D6A70() == 0) {
-            func_001F0D00(1, 0.0f);
+            ScreenEffectFadeStart(1, 0.0f);
             D_011800F8 = 5;
         }
         func_001D6DB0();
         break;
     case 5:
         func_001D6DB0();
-        if (func_001F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             return 0;
         }
         if (D_01180120 == 0) {
@@ -102,7 +102,7 @@ s32 func_001D66C0(void) {
             D_01180120 = 5;
             D_011800F8 = 1;
             D_01180118 = 0;
-            *D_011800F0 = 0;
+            *chz_mrk_dat_hotel_gbb = 0;
             D_01180130 = 0;
             D_01180128 = 0;
             D_01180170 = 0;
@@ -116,10 +116,10 @@ s32 func_001D66C0(void) {
             for (i = 0; i < D_003691A0[D_01180120]; i++) {
                 D_00369210[D_01180120][i].flag = 0;
             }
-            func_001D2FE0(D_011800E0);
+            ChizuFileLoad(D_011800E0);
             break;
         }
-        func_001F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         D_011800F8 = 0;
         return 1;
     }

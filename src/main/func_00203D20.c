@@ -2,11 +2,11 @@
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 extern int D_003FFC94, D_003FFC98;
 extern int D_003FF800[5];
-void func_001075C0(int *, int);
-void func_001075E0(int *, int);
+void player_flg_on(int *, int);
+void player_flg_off(int *, int);
 void func_00203D20(void) {
     if (D_003FF800[4] & 2) {
-        func_001075C0(D_003FF800, 1);
+        player_flg_on(D_003FF800, 1);
     }
 }
 #else

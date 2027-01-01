@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 func_0014B690(f32 *fa, f32 *sp, f32 *ep, f32 size) {
+s32 enCheckForbiddenAreaSub(f32 *fa, f32 *sp, f32 *ep, f32 size) {
     f32 x0;
     f32 z0;
     f32 x1;

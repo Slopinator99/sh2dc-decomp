@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void func_1B62B0();
+void EvSubPictureDisplay();
 extern s32 D_3D2DF0;
 extern s32 D_3D2DE8;
 
@@ -14,5 +14,5 @@ void func_01F26590(void) {
     } else {
         p = &D_3D2DE8;
     }
-    func_1B62B0(p, ((*(volatile u32 *)0x011377B4 >> 12) & 1) ? 5 : 4);
+    EvSubPictureDisplay(p, ((*(volatile u32 *)0x011377B4 >> 12) & 1) ? 5 : 4);
 }

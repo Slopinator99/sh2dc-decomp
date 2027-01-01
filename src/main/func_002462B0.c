@@ -1,7 +1,7 @@
 #include "types.h"
 
-s32 func_001B8E10();
-s32 func_001BAAB0();
+s32 RoomNameJms();
+s32 BgIsOut();
 extern s32 D_00399FD0;
 extern s32 D_00399FD8;
 extern s32 D_00399FE0;
@@ -20,8 +20,8 @@ void func_002462B0(s32 arg0) {
     s32 temp_a0_3;
     s32 temp_v0;
 
-    if (func_001BAAB0(0) != 0) {
-        temp_v0 = func_001B8E10();
+    if (BgIsOut(0) != 0) {
+        temp_v0 = RoomNameJms();
         switch (temp_v0) {
         case 8:
             D_00399FD0 = 0x3F800000;

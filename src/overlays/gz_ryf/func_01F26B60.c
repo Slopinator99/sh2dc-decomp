@@ -31,10 +31,10 @@ typedef struct {
     u8 pad44[4];
 } Msg;
 extern volatile s32 D_11444C0;
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
-void func_1B6990();
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
+void EvSubPictureStart();
 void func_1B69D0();
 s32 func_1EC130();
 extern volatile s32 D_01F29DA8;
@@ -42,17 +42,17 @@ extern volatile s32 D_01F29DA8;
 void func_01F26B60(f32 a, f32 b) {
     volatile Msg m;
 
-    func_1B6990();
-    func_1B8BE0(func_1EC130(), 0, -1, -1);
-    func_175B70((Msg *)&m, 0x44);
+    EvSubPictureStart();
+    PictureLoadImage(func_1EC130(), 0, -1, -1);
+    shQzero((Msg *)&m, 0x44);
     m.a = func_1EC130();
     m.b = -1;
     m.c = -1;
     m.s42 |= 1;
     m.s40 = 1;
-    func_1B8070((Msg *)&m);
+    PictureDraw((Msg *)&m);
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -65,9 +65,9 @@ void func_01F26B60(f32 a, f32 b) {
     m.x34 = 0x80;
     m.s42 |= 0x20;
     m.s40 = 3;
-    func_1B8070((Msg *)&m);
+    PictureDraw((Msg *)&m);
 
-    func_1B8BE0(D_01F29DA8, 4, -1, -1);
+    PictureLoadImage(D_01F29DA8, 4, -1, -1);
     m.a = D_01F29DA8;
     m.b = -1;
     m.c = -1;
@@ -91,6 +91,6 @@ void func_01F26B60(f32 a, f32 b) {
     m.r3 = 0x354;
     m.s42 |= 2;
     m.s40 = 5;
-    func_1B8070((Msg *)&m);
+    PictureDraw((Msg *)&m);
     func_1B69D0();
 }

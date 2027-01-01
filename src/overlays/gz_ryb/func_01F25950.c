@@ -1,16 +1,16 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_1B8E10();
-s32 func_1C6B10();
-s32 func_21F810();
+s32 RoomNameJms();
+s32 fsSync();
+s32 CharaDataLoadDemo();
 s32 func_2215F0();
 extern s32 D_01F265C0;
 extern s32 D_3D36E8;
 void func_01F25950(void)
 {
   s32 temp_v0;
-  temp_v0 = func_1B8E10();
+  temp_v0 = RoomNameJms();
   if (temp_v0 != 0xB0)
   {
     goto block_3;
@@ -19,9 +19,9 @@ void func_01F25950(void)
   {
     goto block_3;
   }
-  func_21F810(&D_01F265C0, 0);
+  CharaDataLoadDemo(&D_01F265C0, 0);
   *((volatile s32 *) 0x01F26680) = func_2215F0(&D_3D36E8, 0x200);
-  func_1C6B10(0, -1);
+  fsSync(0, -1);
   block_3:
   if (temp_v0 != 0xB2)
   {

@@ -87,12 +87,12 @@ union fsFile
 };
 
 extern fsFile *D_003CC700;
-s32 func_001C4F30(fsFile *);
-s32 func_001C6A60(char *, char *);
-s32 func_001C6A80(char *, char *);
-s32 func_001C8650(char *);
+s32 ___fsSubCmdNullDevFixFile(fsFile *);
+s32 ___shPathMakeHdDataBase(char *, char *);
+s32 ___shPathMakeHdData(char *, char *);
+s32 ___shHdGetFileSize(char *);
 
-s32 func_001C51B0(fsFile *f) {
+s32 ___fsSubCmdHdCommonFixFile(fsFile *f) {
     char path[0x100];
     s32 r;
     s32 t;
@@ -100,7 +100,7 @@ s32 func_001C51B0(fsFile *f) {
 
     if (f == D_003CC700) {
         /* the original drops the result and returns r uninitialised */
-        func_001C4F30(f);
+        ___fsSubCmdNullDevFixFile(f);
     } else {
         t = f->check.type;
         if (t & 0x40) {
@@ -108,16 +108,16 @@ s32 func_001C51B0(fsFile *f) {
         } else {
             r = 1;
             if (t & 0x20) {
-                if (func_001C6A60(path, f->hd.name) == 0) {
+                if (___shPathMakeHdDataBase(path, f->hd.name) == 0) {
                     r = 0;
                 }
             } else {
-                if (func_001C6A80(path, f->hd.name) == 0) {
+                if (___shPathMakeHdData(path, f->hd.name) == 0) {
                     r = 0;
                 }
             }
             if (r != 0) {
-                size = func_001C8650(path);
+                size = ___shHdGetFileSize(path);
                 if (size < 0) {
                     f->check.type &= 0x7F;
                     r = -1;

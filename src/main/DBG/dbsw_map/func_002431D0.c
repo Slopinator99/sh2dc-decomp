@@ -4,10 +4,10 @@
 static int func_002431D0(int n) { return 0; }
 
 /* printR_mapblock */
-static void func_002431E0(void) {}
+static void printR_mapblock(void) {}
 
 /* init_map */
-static void func_002431F0(int n) {
+static void init_map(int n) {
     switch (n) {
     case 0:
         n = 11;
@@ -27,33 +27,33 @@ static void func_002431F0(int n) {
     func_002431D0(n);
 }
 
-void func_00243280(void) {
+void dbSwitchMapPrint(void) {
     int i;
     for (i = 0; i < 32; i++) {
         switch (i) {
         case 0:
             if (func_002431D0(i)) {
-                func_002431E0();
+                printR_mapblock();
             }
             break;
         case 10:
             if (func_002431D0(i)) {
-                func_002431F0(0);
+                init_map(0);
             }
             break;
         case 12:
             if (func_002431D0(i)) {
-                func_002431F0(1);
+                init_map(1);
             }
             break;
         case 14:
             if (func_002431D0(i)) {
-                func_002431F0(2);
+                init_map(2);
             }
             break;
         case 16:
             if (func_002431D0(i)) {
-                func_002431F0(3);
+                init_map(3);
             }
             break;
         }

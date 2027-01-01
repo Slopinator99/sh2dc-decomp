@@ -6,7 +6,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_002D3560[][4]; extern EnLOCAL_DATA D_00588F10[];
-void func_00157EF0(EnLOCAL_DATA *); void func_00146BD0(EnLOCAL_DATA *, s32); void func_00146160(EnLOCAL_DATA *); s32 func_00157860(EnLOCAL_DATA *, s32); s32 func_00146C30(EnLOCAL_DATA *); f32 *func_00145A10(EnLOCAL_DATA *); void func_00146130(EnLOCAL_DATA *);
+void func_00157EF0(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void func_00146160(EnLOCAL_DATA *); s32 enIKECountActive(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); f32 *func_00145A10(EnLOCAL_DATA *); void func_00146130(EnLOCAL_DATA *);
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -42,7 +42,7 @@ static inline void cp3(register f32 *s, register f32 *d) {
         ASM_REORDER
     }
 }
-void func_00155920(EnLOCAL_DATA *dp) {
+void enIKECtrlWait(EnLOCAL_DATA *dp) {
     f32 *ppos;
     s32 i;
     s32 j;
@@ -54,14 +54,14 @@ void func_00155920(EnLOCAL_DATA *dp) {
     switch (dp->slv) {
     case 0:
         func_00157EF0(dp);
-        func_00146BD0(dp, 0x2A30);
+        enSetTimer(dp, 0x2A30);
         dp->flag |= 8;
         func_00146160(dp);
         dp->slv++;
         break;
     case 1:
-        n = func_00157860(dp, 1);
-        if (n && func_00146C30(dp) > 0) {
+        n = enIKECountActive(dp, 1);
+        if (n && enReduceTimer(dp) > 0) {
             break;
         }
         ppos = func_00145A10(dp);

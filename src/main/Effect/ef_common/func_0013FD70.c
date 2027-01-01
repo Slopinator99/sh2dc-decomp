@@ -5,22 +5,22 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u128 q; } Q;
 extern Q D_002D2C90, D_002D2CA0;
-void func_00140050(s16, Q *);
+void EFCTGetGiftag(s16, Q *);
 void func_002BCCB8(void *, u128);
 void func_002BCEA8(void *, s32);
 void func_002BCCD0(void *);
-void func_0013FE70(void *, s32, s32);
+void SetVertexPkData(void *, s32, s32);
 void func_002BCED0(void *, s32, s32);
-void func_0013FD70(s8 *ef, void *pk) {
+void EFCTMakePacket(s8 *ef, void *pk) {
     Q a, b, c;
 
     a = D_002D2C90;
-    func_00140050(M2C_FIELD(ef, s16 *, 4), &b);
+    EFCTGetGiftag(M2C_FIELD(ef, s16 *, 4), &b);
     func_002BCCB8(pk, *(u128 *)&a);
     func_002BCEA8(pk, 0x7C);
     func_002BCCD0(pk);
     func_002BCCB8(pk, *(u128 *)&b);
-    func_0013FE70(pk, M2C_FIELD(ef, s32 *, 0x54), M2C_FIELD(ef, u16 *, 0x10));
+    SetVertexPkData(pk, M2C_FIELD(ef, s32 *, 0x54), M2C_FIELD(ef, u16 *, 0x10));
     func_002BCCD0(pk);
     c = D_002D2CA0;
     func_002BCCB8(pk, *(u128 *)&c);

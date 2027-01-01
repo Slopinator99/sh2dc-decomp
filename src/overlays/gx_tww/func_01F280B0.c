@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_1B62B0();
+s32 EvSubPictureDisplay();
 extern s32 D_3D2DF8;
 extern s32 D_3D2E00;
 
@@ -9,12 +9,12 @@ void func_01F280B0(void) {
 
     temp_v1 = *(volatile s32 *)0x011377D0;
     if ((temp_v1 >> 1) & 1) {
-        func_1B62B0(&D_3D2E00, 0x5E);
+        EvSubPictureDisplay(&D_3D2E00, 0x5E);
         return;
     }
     if ((temp_v1 >> 4) & 1) {
-        func_1B62B0(&D_3D2DF8, 2);
+        EvSubPictureDisplay(&D_3D2DF8, 2);
         return;
     }
-    func_1B62B0(&D_3D2DF8, 3);
+    EvSubPictureDisplay(&D_3D2DF8, 3);
 }

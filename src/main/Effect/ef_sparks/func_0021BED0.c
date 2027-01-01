@@ -17,30 +17,30 @@ typedef struct {
     char pad58[8];
     Spark sp[2];        /* 0x60 */
 } SparksWork;
-void func_0021B890(float *sx, float *sy);   /* SetSparksSize */
-void func_0021B920(int *kind);              /* SetSparksKind */
-void func_0021B980(int kind, float *v);
-void func_0021BA30(int kind, float *c);     /* SetSparksRGBA */
-void func_0021BAF0(float *p);
-void func_0021BBA0(Spark *s);
-void func_0021C000(float *pos, float w, float h, float *ofs, void *v);
+void SetSparksSize(float *sx, float *sy);   /* SetSparksSize */
+void SetSparksKind(int *kind);              /* SetSparksKind */
+void SetSparksStartPos(int kind, float *v);
+void SetSparksSpeed(int kind, float *c);     /* SetSparksRGBA */
+void SetSparksRGBA(float *p);
+void RenewSparksPos(Spark *s);
+void SetSparksVertex(float *pos, float w, float h, float *ofs, void *v);
 
-void func_0021BED0(SparksWork *w) {
+void MoveSparks(SparksWork *w) {
     int i;
     float sx;
     float sy;
 
     for (i = 0; i < 2; i++) {
         if (0.0f == w->sp[i].time) {
-            func_0021B890(&w->sp[i].size[0], &w->sp[i].size[1]);
-            func_0021B920(&w->sp[i].kind);
-            func_0021B980(w->sp[i].kind, w->sp[i].vel);
-            func_0021BA30(w->sp[i].kind, w->sp[i].rgba);
-            func_0021BAF0(w->sp[i].x50);
+            SetSparksSize(&w->sp[i].size[0], &w->sp[i].size[1]);
+            SetSparksKind(&w->sp[i].kind);
+            SetSparksStartPos(w->sp[i].kind, w->sp[i].vel);
+            SetSparksSpeed(w->sp[i].kind, w->sp[i].rgba);
+            SetSparksRGBA(w->sp[i].x50);
         }
         sx = w->sp[i].size[0];
         sy = w->sp[i].size[1];
-        func_0021BBA0(&w->sp[i]);
-        func_0021C000(w->sp[i].pos, sx, sy, w->sp[i].vel, w->vtx + i * 0x180);
+        RenewSparksPos(&w->sp[i]);
+        SetSparksVertex(w->sp[i].pos, sx, sy, w->sp[i].vel, w->vtx + i * 0x180);
     }
 }

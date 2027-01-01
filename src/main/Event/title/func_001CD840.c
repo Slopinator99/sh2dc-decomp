@@ -37,13 +37,13 @@ typedef struct {
     s32 r, g, b, a;
 } PicTbl;
 extern PicTbl D_00366860[];
-void func_00175B70(void *, s32);
-void func_001B8070(void *);
+void shQzero(void *, s32);
+void PictureDraw(void *);
 
-void func_001CD840(s16 x, s16 y, s16 type) {
+void titleDrawSprite(s16 x, s16 y, s16 type) {
     PicTbl *t;
 
-    func_00175B70(&D_0117FD40, 0x44);
+    shQzero(&D_0117FD40, 0x44);
     D_0117FD40 = D_0117FD88;
     D_0117FD44 = -1;
     D_0117FD48 = -1;
@@ -81,5 +81,5 @@ void func_001CD840(s16 x, s16 y, s16 type) {
     D_0117FD64 = D_00366860[type].x1 * 0x10;
     D_0117FD68 = D_00366860[type].y1 * 0x10;
     D_0117FD82 |= 4;
-    func_001B8070(&D_0117FD40);
+    PictureDraw(&D_0117FD40);
 }

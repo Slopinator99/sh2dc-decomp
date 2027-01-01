@@ -1,8 +1,8 @@
 /* shDmaGifSend (src/Multi_thr/dma/sh_dma2.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_0018FB50();
-s32 func_001D1B60();
+s32 shDmaGifWait();
+s32 verbose();
 s32 func_001E9DE0();
 s32 func_001E9DF0();
 s32 func_002A9060();
@@ -12,7 +12,7 @@ extern s32 D_002DF790;
 extern s32 D_002DF798;
 extern s32 D_0104CAC8;
 
-s32 func_0018FD40(s32 arg0) {
+s32 shDmaGifSend(s32 arg0) {
     s32 temp_s0;
 
     if (D_002DF798 != -1) {
@@ -28,12 +28,12 @@ s32 func_0018FD40(s32 arg0) {
         D_0104CAC8 = 3;
         func_002A9060(D_002DF790);
         D_0104CAC8 = 4;
-        if (func_0018FB50() > 0) {
-            func_001D1B60(3, "why wait for stop DMA-2 ?\n");
+        if (shDmaGifWait() > 0) {
+            verbose(3, "why wait for stop DMA-2 ?\n");
         }
         temp_s0 = *(volatile s32 *)0x1000A000;
         if ((temp_s0 & 0x70000000) != 0x70000000) {
-            func_001D1B60(3, "sh_dma2.c:165> DMA-2 don't normally finished.\nsh_dma2.c:166>     D2_CHCR: 0x%08x\nsh_dma2.c:167>     D2_TADR: 0x%08x\nsh_dma2.c:168>     D2_MADR: 0x%08x\nsh_dma2.c:169>     D2_QWC : 0x%08x\n", temp_s0, *(volatile s32 *)0x1000A030, *(volatile s32 *)0x1000A010, *(volatile s32 *)0x1000A020);
+            verbose(3, "sh_dma2.c:165> DMA-2 don't normally finished.\nsh_dma2.c:166>     D2_CHCR: 0x%08x\nsh_dma2.c:167>     D2_TADR: 0x%08x\nsh_dma2.c:168>     D2_MADR: 0x%08x\nsh_dma2.c:169>     D2_QWC : 0x%08x\n", temp_s0, *(volatile s32 *)0x1000A030, *(volatile s32 *)0x1000A010, *(volatile s32 *)0x1000A020);
         }
         D_0104CAC8 = 5;
         func_001E9DF0(D_002DF788);

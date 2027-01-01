@@ -4,7 +4,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 a[7], b[7]; s8 pE[2]; s32 x10; f32 x14, x18; } Ar;
 typedef struct { f32 x0, x4, x8, xC, x10, x14, x18, x1C; s32 x20, x24[7]; } Sd;
 typedef struct { Sd *x0; s32 x4[3]; f32 x10, x14, x18, x1C, x20; s32 x24, x28; Ar arr[8]; s32 x10C; s8 x110[7]; } Wk; extern Ar D_00374058[]; extern s32 D_00374208[];
-void func_00207E20(Wk *w) {
+void sndGetSoundAryByCharaPos(Wk *w) {
     s32 j;
     f32 min_x;
     Sd *sd;

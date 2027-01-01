@@ -7,45 +7,45 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #pragma fast_fptosi on
-s32 func_001451B0(EnLOCAL_DATA *);
-void func_0015B9B0(EnLOCAL_DATA *, s32);
+s32 enCheckDamage(EnLOCAL_DATA *);
+void enMKNAnimeSet(EnLOCAL_DATA *, s32);
 f32 *func_00145A10(EnLOCAL_DATA *);
-void func_001486C0(EnLOCAL_DATA *, f32 *, void *);
-f32 func_0015C060(void);
-void func_00147170(f32 *, f32);
-f32 func_00146200(s8 *, f32, f32 *);
+void enSetPath(EnLOCAL_DATA *, f32 *, void *);
+f32 enMKNGetRotSpeed(void);
+void enMoveAngle(f32 *, f32);
+f32 enCalcSpeedRate(s8 *, f32, f32 *);
 f32 func_0015BDF0(EnLOCAL_DATA *);
-void func_0015BD80(EnLOCAL_DATA *);
+void enMKNAutoRecovery(EnLOCAL_DATA *);
 s32 func_0015B6E0(EnLOCAL_DATA *);
-s32 func_00144AD0(void);
-void func_0015C250(EnLOCAL_DATA *);
-void func_00159F30(EnLOCAL_DATA *dp) {
+s32 enGetMode(void);
+void enMKNSoundLife(EnLOCAL_DATA *);
+void enMKNCtrlChase(EnLOCAL_DATA *dp) {
     s8 *b = (s8 *)dp;
     f32 s;
     s32 r;
     f32 *p;
 
-    if (func_001451B0(dp)) {
+    if (enCheckDamage(dp)) {
         b[2] = 9;
         b[3] = 0;
         return;
     }
     if (b[3] == 0) {
-        func_0015B9B0(dp, 1);
+        enMKNAnimeSet(dp, 1);
         b[3]++;
     }
-    func_001486C0(dp, func_00145A10(dp), (s8 *)dp->scp + 0x20);
-    func_00147170(&dp->path.angle, func_0015C060());
+    enSetPath(dp, func_00145A10(dp), (s8 *)dp->scp + 0x20);
+    enMoveAngle(&dp->path.angle, enMKNGetRotSpeed());
     M2C_FIELD((s8 *)dp->scp, f32 *, 0x34) = dp->path.angle;
     p = func_00145A10(dp);
-    dp->anim_s = 4096.0f * func_0015BDF0(dp) * func_00146200((s8 *)dp->scp + 0x20, M2C_FIELD((s8 *)dp->scp, f32 *, 0x34), p);
-    func_0015BD80(dp);
+    dp->anim_s = 4096.0f * func_0015BDF0(dp) * enCalcSpeedRate((s8 *)dp->scp + 0x20, M2C_FIELD((s8 *)dp->scp, f32 *, 0x34), p);
+    enMKNAutoRecovery(dp);
     r = func_0015B6E0(dp);
     if (r == 3 && ((u8 *)b)[0xA]) {
         b[2] = 8;
         b[3] = 0;
     } else if (r == 0) {
-        if (b[4] > 1 || func_00144AD0() <= 1) {
+        if (b[4] > 1 || enGetMode() <= 1) {
             b[2] = 4;
             b[3] = 0;
         } else {
@@ -61,5 +61,5 @@ void func_00159F30(EnLOCAL_DATA *dp) {
         asm { nop }
 #endif
     }
-    func_0015C250(dp);
+    enMKNSoundLife(dp);
 }

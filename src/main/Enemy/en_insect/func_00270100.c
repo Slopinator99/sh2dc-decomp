@@ -3,7 +3,7 @@
 
 f32 *func_00145A10(s8 *);
 f32 func_00270CF0(void);
-void func_00270760(s8 *, f32 *, f32, f32, f32);
+void enINSMove(s8 *, f32 *, f32, f32, f32);
 s32 SeCallPosChange(f32, s32, s32, s32);
 
 void enINSCtrlAttack(s8 *arg0) {
@@ -20,6 +20,6 @@ void enINSCtrlAttack(s8 *arg0) {
     }
     v[1] = -16800.0f;
     k = 0.9f;
-    func_00270760(arg0, v, k, 0.0872664600610733f, 1500.0f * func_00270CF0());
+    enINSMove(arg0, v, k, 0.0872664600610733f, 1500.0f * func_00270CF0());
     SeCallPosChange(0.7f, 0x49B2, (s32)(*(s8 **)(arg0 + 0x20) + 0x20), 0);
 }

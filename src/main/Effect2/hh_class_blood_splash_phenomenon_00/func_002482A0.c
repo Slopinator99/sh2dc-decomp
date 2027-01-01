@@ -38,7 +38,7 @@ void func_00247C10(SplashObj *o, Vec4 *pos, Vec4 *dir, unsigned int i);  /* Impa
 extern float D_0039AA18[];
 extern float D_0039AA10[];
 
-unsigned int func_002482A0(void *pBlock, SplashElem *pE) {
+unsigned int HH_Class_Blood_Splash_Phenomenon_00(void *pBlock, SplashElem *pE) {
     float s;
     unsigned int n;
     Vec4 d;

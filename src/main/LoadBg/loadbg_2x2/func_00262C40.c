@@ -2,8 +2,8 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 p0, p4, a, s; } Fl; typedef struct { s32 p[3]; Fl *f; } Se; extern Se *D_0120DF10; extern s32 D_0120D9C0; s32 func_00266080(s32); void func_00264370(s32, s32, s32, s32); void func_002646E0(s32, s32, s32, s32); void func_00264A20(s32, s32, s32, s32); void func_00264F50(s32, s32, s32, s32);
-s32 func_00262C40(s32 *mid4, s32 *req) {
+typedef struct { s32 p0, p4, a, s; } Fl; typedef struct { s32 p[3]; Fl *f; } Se; extern Se *D_0120DF10; extern s32 D_0120D9C0; s32 loadBgMem_CheckRequest(s32); void loadBgCAM_Replace(s32, s32, s32, s32); void loadBgCLD_Replace(s32, s32, s32, s32); void loadBgKG2_Replace(s32, s32, s32, s32); void loadBgMAP_Replace(s32, s32, s32, s32);
+s32 loadBg2x2_ActivateRequestIndoor(s32 *mid4, s32 *req) {
     Se *se;
     s32 ret;
     Fl *f;
@@ -15,7 +15,7 @@ s32 func_00262C40(s32 *mid4, s32 *req) {
 
     f = 0;
     se = D_0120DF10;
-    ret = func_00266080(D_0120D9C0);
+    ret = loadBgMem_CheckRequest(D_0120D9C0);
     if (se) {
         f = se->f;
     }
@@ -32,15 +32,15 @@ s32 func_00262C40(s32 *mid4, s32 *req) {
         no = mid & 0xFFFF;
         if (se == 0 || *req == 0 || ret > 0 || no == 0) {
             if (i < 4) {
-                func_00264370(i, 0, 0, 0);
+                loadBgCAM_Replace(i, 0, 0, 0);
             }
             if (i < 4) {
-                func_002646E0(i, 0, 0, 0);
+                loadBgCLD_Replace(i, 0, 0, 0);
             }
             if (i < 4) {
-                func_00264A20(i, 0, 0, 0);
+                loadBgKG2_Replace(i, 0, 0, 0);
             }
-            func_00264F50(i, 0, 0, 0);
+            loadBgMAP_Replace(i, 0, 0, 0);
             if (se) {
                 f += 4;
             }
@@ -48,21 +48,21 @@ s32 func_00262C40(s32 *mid4, s32 *req) {
             if (i < 4) {
                 a = f[0].a;
                 s = f[0].s;
-                func_00264370(i, mid, s, a);
+                loadBgCAM_Replace(i, mid, s, a);
             }
             if (i < 4) {
                 a = f[1].a;
                 s = f[1].s;
-                func_002646E0(i, mid, s, a);
+                loadBgCLD_Replace(i, mid, s, a);
             }
             if (i < 4) {
                 a = f[2].a;
                 s = f[2].s;
-                func_00264A20(i, mid, s, a);
+                loadBgKG2_Replace(i, mid, s, a);
             }
             a = f[3].a;
             s = f[3].s;
-            func_00264F50(i, mid, s, a);
+            loadBgMAP_Replace(i, mid, s, a);
             f += 4;
         }
     }

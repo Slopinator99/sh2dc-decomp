@@ -6,10 +6,10 @@
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 typedef struct { __int128 v; } Q16;
 void func_11FF20();
-s32 func_1B5980(s32, s32, s32, s32, Q16 *, s32);
-void func_1F0D00(s32, f32);
-s32 func_1F0F30();
-void func_198A60(s32, s32, f32);
+s32 EvSubItemUse0(s32, s32, s32, s32, Q16 *, s32);
+void ScreenEffectFadeStart(s32, f32);
+s32 ScreenEffectFadeCheck();
+void SeCall(s32, s32, f32);
 extern Q16 D_01F27500;
 
 s32 func_01F25500(void) {
@@ -28,19 +28,19 @@ s32 func_01F25500(void) {
         src = &D_01F27500;
         pq = &q;
         *pq = *src;
-        if (func_1B5980(V2001(0x30, 0x2D), 3, 0x4A51, 0, pq, 0) != 0) {
-            func_1F0D00(1, 0.0f);
+        if (EvSubItemUse0(V2001(0x30, 0x2D), 3, 0x4A51, 0, pq, 0) != 0) {
+            ScreenEffectFadeStart(1, 0.0f);
             ST(4);
         }
         break;
     case 4:
-        if (func_1F0F30() != 0) {
+        if (ScreenEffectFadeCheck() != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_1F0D00(4, 0.0f);
-        func_198A60(0x4980, 0, 1.0f);
+        ScreenEffectFadeStart(4, 0.0f);
+        SeCall(0x4980, 0, 1.0f);
         func_11FF20(PL, 0);
         return 1;
     }

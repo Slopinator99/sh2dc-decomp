@@ -4,7 +4,7 @@
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_001EA410();
 
-s32 func_00120DE0(s32 arg0, s32 arg1) {
+s32 shCharacterAnimeGetInfo_(s32 arg0, s32 arg1) {
     s8 *p;
 
     switch (arg1) {

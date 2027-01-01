@@ -6,8 +6,8 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x20]; f32 x, y, z; s8 p2[0x7C]; f32 unkA8; } S;
 typedef struct { f32 pos[4], dir[4], unk20, unk24, unk28, len; } L;
 extern u8 D_01137C86;
-void func_0017B7B0(f32 *, f32 *, f32 *);
-f32 func_00175220(f32, f32); f32 func_00175440(f32);
+void kari_sh2gde_getspotParams(f32 *, f32 *, f32 *);
+f32 shAtan2(f32, f32); f32 shSinF(f32);
 static inline f32 dist(register f32 *b, register f32 *a) {
     register f32 r;
     asm {
@@ -29,7 +29,7 @@ static inline f32 dist(register f32 *b, register f32 *a) {
     }
     return r;
 }
-s32 func_00126CD0(S *s) {
+s32 shBattleSeeHumanLight(S *s) {
     L spot;
     f32 rad;
     f32 ang;
@@ -41,8 +41,8 @@ s32 func_00126CD0(S *s) {
     if (D_01137C86 == 0) {
         return -1;
     }
-    func_0017B7B0(spot.pos, spot.dir, &spot.unk20);
-    ang = func_00175220(spot.dir[2], spot.dir[0]);
+    kari_sh2gde_getspotParams(spot.pos, spot.dir, &spot.unk20);
+    ang = shAtan2(spot.dir[2], spot.dir[0]);
     d = 0.5f * spot.len;
     x = d * spot.dir[0];
     l[0] = spot.pos[0] + x;
@@ -50,7 +50,7 @@ s32 func_00126CD0(S *s) {
     l[1] = spot.pos[1] + x;
     x = d * spot.dir[2];
     l[2] = spot.pos[2] + x;
-    rad = 0.5f * spot.len * func_00175440(spot.unk24);
+    rad = 0.5f * spot.len * shSinF(spot.unk24);
     c[0] = s->x;
     c[2] = s->z;
     c[1] = s->unkA8;

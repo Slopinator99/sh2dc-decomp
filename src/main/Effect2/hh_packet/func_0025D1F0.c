@@ -5,7 +5,7 @@ typedef struct {
 typedef struct {
     void *p;
 } QueueItem;
-extern Vif1Packet D_0120D450;
+extern Vif1Packet pQueue;
 extern void *D_0120D454;
 extern QueueItem D_0120D418;
 extern void *D_0039DF00;
@@ -23,8 +23,8 @@ void HH_Vif1PacketBuffer_Initialize(void) {
     void *buf;
 
     buf = HH_MemoryManager_AllocateMemoryBlock_Get(0);
-    pkt = &D_0120D450;
-    func_002BCA00(&D_0120D450, buf);
+    pkt = &pQueue;
+    func_002BCA00(&pQueue, buf);
     func_0025D0B0(D_0039DF00);
     item = D_0120D418;
     item.p = D_0120D454;

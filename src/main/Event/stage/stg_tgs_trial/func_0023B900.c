@@ -14,7 +14,7 @@ extern float D_011F5300;
 extern float D_011F5308;
 s32 flyInit(void *);
 extern f32 D_0037E510[];
-void func_0023B900(void) {
+void EvRoomInit(void) {
     VuVec sp20;
     s32 temp_v0;
 

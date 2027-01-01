@@ -5,7 +5,7 @@
 #define NULL ((void *)0)
 typedef struct Nd { struct Nd *next; } Nd;
 void func_002BE720(void *, void *, f32);
-void func_00102ED0(s8 *dp) {
+void shCharacterStayModelScale(s8 *dp) {
     f32 s = M2C_FIELD(dp, f32 *, 0x80);
     s8 *p = M2C_FIELD(dp, s8 **, 0);
 

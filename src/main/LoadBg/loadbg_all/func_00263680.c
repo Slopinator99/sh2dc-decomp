@@ -2,14 +2,14 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-s32 func_00262370();
-s32 func_00262A10();
+s32 loadBg2x2_SetRequest();
+s32 loadBg2x2_CheckRequest();
 
-void func_00263680(s32 *arg0) {
+void loadBgAll_2x2CheckRequest(s32 *arg0) {
     s32 sp2C;
 
-    func_00262370();
-    func_00262A10(&sp2C);
+    loadBg2x2_SetRequest();
+    loadBg2x2_CheckRequest(&sp2C);
     if (arg0 != NULL) {
         *arg0 = sp2C;
     }

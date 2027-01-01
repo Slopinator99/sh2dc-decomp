@@ -3,7 +3,7 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_001B8E60(s32, f32, f32);
+s32 RoomName(s32, f32, f32);
 
 s32 func_00144B00(s8 *arg0) {
     f32 var_f20;
@@ -13,7 +13,7 @@ s32 func_00144B00(s8 *arg0) {
 
     var_f20 = 3.4028235e38f;
     temp_v0 = M2C_FIELD(arg0, s8 **, 0x20);
-    temp_v0_2 = func_001B8E60(0, M2C_FIELD(temp_v0, f32 *, 0x20), M2C_FIELD(temp_v0, f32 *, 0x28));
+    temp_v0_2 = RoomName(0, M2C_FIELD(temp_v0, f32 *, 0x20), M2C_FIELD(temp_v0, f32 *, 0x28));
     switch (temp_v0_2) {
     case 0x63:
     case 0x62:

@@ -6,7 +6,7 @@
 typedef struct { f32 x, y, z, w; } V4;
 extern u16 D_010F6DD8;
 extern s32 D_010F6E90[4];
-extern f32 D_010F6EA4;
+extern f32 vcSelfViewTimer;
 extern f32 D_003C3560[4];
 extern f32 D_010F6E78[4];
 
@@ -23,7 +23,7 @@ void vcUserWatchTarget(register s32 *arg0, V4 *arg1, s32 arg2, f32 f) {
         lq t7, 0(arg0)
         sq t7, 0(s)
     }
-    D_010F6EA4 = f;
+    vcSelfViewTimer = f;
     if (arg1 == NULL) {
         *(V4 *)D_010F6E78 = *(V4 *)D_003C3560;
     } else {

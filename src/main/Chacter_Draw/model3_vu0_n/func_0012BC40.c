@@ -6,7 +6,7 @@ typedef struct { f32 v[4]; } V; typedef struct { f32 m[4][4]; } M; typedef struc
 typedef struct { s32 p0[2]; s32 u8_; s32 uC; s32 p10; s32 ncl; s32 cl; u32 nsk; s32 sk; u32 npair; s32 pair; s32 dsk; s32 dpair; } Pt;
 extern V *D_00451868; extern M *D_0046FE80;
 void func_002BC790(void *, void *, s32, s32, s32, s32);
-void func_0012BC40(Pt *part, void *pk) {
+void MakePartTransferPacket_Vu0(Pt *part, void *pk) {
     func_002BC790(pk, (s8 *)part + part->u8_, part->uC, 0, 0, 0);
     {
         s32 n = part->ncl;

@@ -3,7 +3,7 @@
 
 extern f32 D_01236200;
 
-s32 func_00286CE0(void) {
+s32 GameCalcRankBoatClearTime(void) {
     s32 var_v0;
 
     if (D_01236200 <= 80.0f) {

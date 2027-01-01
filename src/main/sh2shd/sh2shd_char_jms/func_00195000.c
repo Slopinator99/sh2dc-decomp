@@ -1,4 +1,4 @@
-int func_00195000(int a0) {
+int sh2shd_get_shape_no_nse(int a0) {
     int r;
     switch (a0) {
     case 13:

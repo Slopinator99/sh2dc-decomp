@@ -34,7 +34,7 @@ typedef struct {
 } WeaponLoad;
 extern MemAdmin D_011F2B40[];
 extern unsigned char D_0123626C;
-int func_00221FF0(int ctgry);           /* SeekMemAdminCtgry */
+int SeekMemAdminCtgry(int ctgry);           /* SeekMemAdminCtgry */
 char *func_00221750(int size);
 
 extern int D_011F2730;
@@ -45,18 +45,18 @@ typedef struct {
     char pad00[0x2C];
     int x2C;                /* 0x2C */
 } Player;
-extern Player *D_011377A0;
-void func_00182BC0(int id);             /* sh2gfw_Delete_Model_from_CharaID */
-void func_0025D940(int file, char *addr);
+extern Player *stage;
+void sh2gfw_Delete_Model_from_CharaID(int id);             /* sh2gfw_Delete_Model_from_CharaID */
+void FcRead(int file, char *addr);
 
-void func_002200D0(WeaponLoad *w) {
+void CharaDataLoadExecJames(WeaponLoad *w) {
     int k;
     int size;
     int f;
 
-    k = func_00221FF0(2);
+    k = SeekMemAdminCtgry(2);
     if (k == V2001(0x25, 0x23)) {
-        k = func_00221FF0(0);
+        k = SeekMemAdminCtgry(0);
         D_011F2B40[k].ctgry = 2;
         D_011F2B40[k].x01 = 0;
         D_011F2B40[k].kind = w->req;
@@ -99,7 +99,7 @@ void func_002200D0(WeaponLoad *w) {
         w->addr0 = D_011F2B40[k].addr0;
         if (w->file0 != 0 && w->file0 != D_011F2B40[k].file0) {
             w->load0 = 1;
-            func_00182BC0(w->kind);
+            sh2gfw_Delete_Model_from_CharaID(w->kind);
             D_011F2B40[k].file0 = w->file0;
         }
         w->addr1 = D_011F2B40[k].addr1;
@@ -122,8 +122,8 @@ void func_002200D0(WeaponLoad *w) {
         f = D_00376C90[D_012361E0];
         if (f != D_011F2730) {
             D_011F2730 = f;
-            func_0025D940(f, w->addr1 + 0x84000);
-            D_003FFCD0 = D_011377A0->x2C;
+            FcRead(f, w->addr1 + 0x84000);
+            D_003FFCD0 = stage->x2C;
         }
     }
 }

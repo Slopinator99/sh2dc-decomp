@@ -20,7 +20,7 @@ extern McWork *D_011F3300;
 extern s32 D_011F3330;
 extern s32 D_0139C280;
 
-void func_0022DF50(void) {
+void mcDecodeStart(void) {
     D_011F3300->x2BA60 = 2;
     D_011F3300->x2BA64 = 0;
     {

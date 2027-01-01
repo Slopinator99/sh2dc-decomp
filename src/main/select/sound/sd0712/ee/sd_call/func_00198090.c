@@ -9,7 +9,7 @@ extern s32 D_010F0F88[];
 extern s32 D_010F0F90;
 extern s32 D_010F0F98;
 
-void func_00198090(void) {
+void Sd3dExec(void) {
     D_010F0F98 ^= 1;
     func_0023E370(D_010F0F90, 0x1000);
     func_002A92A0(0);

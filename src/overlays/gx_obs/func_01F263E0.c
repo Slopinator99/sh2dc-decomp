@@ -1,16 +1,16 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 func_1BDA30(void);
+s32 DramaDemoNumber(void);
 void func_17C730();
-void func_1724F0();
-void func_17BE90();
-void func_17BED0();
+void fogSetColor();
+void kari_sh2setGS_fogcolor();
+void kari_sh2setGS_clearcolor();
 s32 func_2C1DF0(f32);
-void func_17C380();
-void func_17C370(f32);
-void func_17C350(f32);
-void func_183AE0();
+void sh2gfw_Set_FogMin();
+void sh2gfw_Set_FogMax(f32);
+void sh2gfw_Set_Fogfar(f32);
+void sh2gfw_Set_PallarelLight();
 extern u8 D_01F26940;
 extern u8 D_01F26941;
 extern u8 D_01F26942;
@@ -29,19 +29,19 @@ extern s32 D_01F26920;
 void func_01F263E0(void) {
     f32 f;
 
-    if (func_1BDA30() == 0x5D) {
+    if (DramaDemoNumber() == 0x5D) {
         if (D_01F26943 == 0xFF) {
             func_17C730();
         }
-        func_1724F0(D_01F26948, D_01F26949, D_01F2694A, D_01F2694B);
-        func_17BE90(D_01F26940, D_01F26941, D_01F26942);
-        func_17BED0(D_01F26940, D_01F26941, D_01F26942, D_01F26943);
-        func_17C380(func_2C1DF0(D_01F26950));
-        func_17C370(D_01F26958);
+        fogSetColor(D_01F26948, D_01F26949, D_01F2694A, D_01F2694B);
+        kari_sh2setGS_fogcolor(D_01F26940, D_01F26941, D_01F26942);
+        kari_sh2setGS_clearcolor(D_01F26940, D_01F26941, D_01F26942, D_01F26943);
+        sh2gfw_Set_FogMin(func_2C1DF0(D_01F26950));
+        sh2gfw_Set_FogMax(D_01F26958);
         f = D_01F26930;
         *(volatile f32 *)0x002D6B38 = f;
         *(volatile f32 *)0x002D6B2C = D_01F26938;
-        func_17C350(f);
-        func_183AE0(&D_01F26910, &D_01F26920, 1);
+        sh2gfw_Set_Fogfar(f);
+        sh2gfw_Set_PallarelLight(&D_01F26910, &D_01F26920, 1);
     }
 }

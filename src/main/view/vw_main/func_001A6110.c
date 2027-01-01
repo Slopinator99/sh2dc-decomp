@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_0019C2E0();
+s32 vbInitCoordinate();
 s32 func_0019D390();
-s32 func_001A6370();
+s32 vwSetViewInfo();
 extern s32 D_010F6DD0;
 extern s32 D_010F6E40;
 extern f32 D_010F6FAC;
@@ -14,7 +14,7 @@ extern s32 D_01101A00;
 extern s32 *D_01101A04;
 extern s32 D_01101A10;
 
-void func_001A6110(void) {
+void vwInitViewInfo(void) {
     V sp10;
 
     *(__int128 *)&D_011019E0 = 0;
@@ -22,9 +22,9 @@ void func_001A6110(void) {
     D_011019F0.z = 1.0f;
     D_01101A00 = 0;
     D_01101A04 = &D_01101A10;
-    func_0019C2E0(0, &D_01101A10);
+    vbInitCoordinate(0, &D_01101A10);
     *(__int128 *)&sp10 = 0;
     sp10.y = D_010F6FAC;
     func_0019D390(&D_010F6DD0, &D_010F6E40, &sp10);
-    func_001A6370();
+    vwSetViewInfo();
 }

@@ -69,7 +69,7 @@ extern float D_011C1C80;
 extern SubCharacter *D_00406594;
 void func_0011FF20(SubCharacter *c, int a);
 
-void func_002433D0(SaveInfo *s) {
+void shCharacterSetSaveData(SaveInfo *s) {
     SubCharacter *c;
     int n;
 

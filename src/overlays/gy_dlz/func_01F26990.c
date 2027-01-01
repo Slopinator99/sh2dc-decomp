@@ -4,28 +4,28 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-int func_198B10(int sd_no, float volume, float *pos, int status);
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+int SeCallPos(int sd_no, float volume, float *pos, int status);
 void func_11FF20();
 s32 func_1B57F0();
 typedef struct { __int128 v; } Q16;
-extern volatile s32 D_11377D0;
+extern volatile s32 layer_adr;
 extern Q16 D_01F286A0;
 extern Q16 D_01F286B0;
 extern Q16 D_01F286C0;
 void func_2794A0();
-s32 func_279410(void);
-void func_1208A0();
-s32 func_1B5980(s32, s32, s32, s32, Q16 *, s32);
-void func_1F0D00(s32, f32);
-s32 func_1F0F30(void);
-void func_120940();
+s32 PlayerEventAnimeSuccessFrame(void);
+void shCharacterAnimePause();
+s32 EvSubItemUse0(s32, s32, s32, s32, Q16 *, s32);
+void ScreenEffectFadeStart(s32, f32);
+s32 ScreenEffectFadeCheck(void);
+void shCharacterAnimeRestart();
 void func_279530();
-void func_120FB0(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
 
 s32 func_01F26990(void) {
     s32 temp_v1;
@@ -44,21 +44,21 @@ s32 func_01F26990(void) {
         func_2794A0(0x4E21);
         ST(0x10);
     case 0x10:
-        if (func_279410() == 0) {
+        if (PlayerEventAnimeSuccessFrame() == 0) {
             break;
         }
-        func_1208A0(PL);
+        shCharacterAnimePause(PL);
         ST(0xA);
     case 0xA:
         src = &D_01F286A0;
         pq = &q1;
         *pq = *src;
-        if (func_1B5980(V2001(0x29, 0x26), 6, 0x2B39, 0, pq, 0) == 0) {
+        if (EvSubItemUse0(V2001(0x29, 0x26), 6, 0x2B39, 0, pq, 0) == 0) {
             break;
         }
-        func_1F0D00(1, 0.0f);
+        ScreenEffectFadeStart(1, 0.0f);
     case 4:
-        if (func_1F0F30() != 0) {
+        if (ScreenEffectFadeCheck() != 0) {
             ST(6);
         }
         break;
@@ -66,18 +66,18 @@ s32 func_01F26990(void) {
         src = &D_01F286B0;
         pq2 = &q2;
         *pq2 = *src;
-        func_198B10(0x2B36, 1.0f, (float *)pq2, 0);
-        func_1F0D00(4, 0.0f);
-        func_120940(PL);
+        SeCallPos(0x2B36, 1.0f, (float *)pq2, 0);
+        ScreenEffectFadeStart(4, 0.0f);
+        shCharacterAnimeRestart(PL);
         func_279530(0x65);
-        D_11377D0 |= 0x8000;
+        layer_adr |= 0x8000;
         ST(3);
         src = &D_01F286C0;
         pq3 = &q3;
         *pq3 = *src;
-        func_120FB0(1.57079637f, PL, pq3);
+        shCharacterSetPosAfterDemo(1.57079637f, PL, pq3);
     case 3:
-        if (func_1F0F30() != 0) {
+        if (ScreenEffectFadeCheck() != 0) {
             ST(0xD);
         }
         break;

@@ -3,12 +3,12 @@
 #include "version.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_00206950();
-s32 func_00146C30(s8 *dp) {
+s32 shGetDF();
+s32 enReduceTimer(s8 *dp) {
     s32 t = M2C_FIELD(dp, s32 *, 0xA8);
     s32 old = t / PAL(60, 50);
 
-    t -= func_00206950();
+    t -= shGetDF();
     if (t < 0) {
         t = 0;
     }

@@ -7,7 +7,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
 typedef struct Sc { u16 x0, x2; s32 x4; s8 p8[8]; s16 id; s8 p12[0xE]; f32 pos[4], rx, roty; s8 p38[0x6C]; f32 xA4; s8 pA8[0x68]; f32 x110[4], x120[4]; u16 x130, x132; s8 p134[4]; f32 x138, x13C; s32 x140; s8 p144[0x1C]; struct Sc *x160; s8 p164[0xCC]; f32 x230, x234; s8 p238[0x18]; f32 x250, x254; s8 p258[0x60]; Ai *x2B8; } Sc;
 extern u8 D_003FF7F0, D_003FFCAC; extern s8 D_003FFCB6; extern Sc *D_003FFC64, *D_003FFC68; extern f32 D_003FFC30, D_003FFC34, D_003FFBF0; extern volatile f32 D_003FFBEC;
-s32 func_001137E0(void); f32 func_00175220(f32, f32); void func_00113C10(f32 *, f32, f32, f32, f32);
+s32 PlayerSearchVIewButtonCheck(void); f32 shAtan2(f32, f32); void close_to_angle_target(f32 *, f32, f32, f32, f32);
 #define PI 3.1415927f
 #define WRAP(a) ((a) > PI ? (a) - 2.0f * PI : (a) < -PI ? 2.0f * PI + (a) : (a))
 static inline void cpv(register f32 *d, register f32 *s) {
@@ -43,7 +43,7 @@ static inline f32 lenxz(register f32 *a) {
 static inline f32 m8(f32 x) {
     return 0.8f * x;
 }
-void func_0010A670(Sc *p) {
+void PlayerCheckNeckAngle(Sc *p) {
     s32 on;
     f32 pos[4];
     f32 tmp[4];
@@ -67,7 +67,7 @@ void func_0010A670(Sc *p) {
         break;
     }
     if (on) {
-        if (func_001137E0() == 0) {
+        if (PlayerSearchVIewButtonCheck() == 0) {
             if (D_003FFC68 != 0 V2001S(, && D_003FFCAC != 4, )) {
 #ifdef VERSION_2001
                 if (D_003FFC64 != 0) {
@@ -96,8 +96,8 @@ void func_0010A670(Sc *p) {
                 tmp[0] = pos[0] - p->pos[0];
                 tmp[1] = pos[1] - p->xA4;
                 tmp[2] = pos[2] - p->pos[2];
-                D_003FFC34 = func_00175220(tmp[2], tmp[0]) - p->roty;
-                D_003FFC30 = -func_00175220(lenxz(tmp), tmp[1]);
+                D_003FFC34 = shAtan2(tmp[2], tmp[0]) - p->roty;
+                D_003FFC30 = -shAtan2(lenxz(tmp), tmp[1]);
                 D_003FFC30 = WRAP(D_003FFC30);
                 D_003FFC34 = WRAP(D_003FFC34);
             } else {
@@ -125,37 +125,37 @@ end:
         D_003FFC30 = 0.0f;
     }
 #ifndef VERSION_2001
-    func_00113C10(&p->x230, D_003FFC30, -0.4f, 0.5f, 20.0f);
+    close_to_angle_target(&p->x230, D_003FFC30, -0.4f, 0.5f, 20.0f);
 #elif defined(VERSION_PAL)
     {
         f32 b = 0.5f;
         f32 a = -0.4f;
         f32 c = 20.0f;
-        func_00113C10(&p->x230, D_003FFC30, a, b, c);
+        close_to_angle_target(&p->x230, D_003FFC30, a, b, c);
     }
 #else
     {
         f32 b = 0.5f;
         f32 c = 20.0f;
         f32 a = -0.4f;
-        func_00113C10(&p->x230, D_003FFC30, a, b, c);
+        close_to_angle_target(&p->x230, D_003FFC30, a, b, c);
     }
 #endif
 #ifndef VERSION_2001
-    func_00113C10(&p->x234, D_003FFC34, -0.8f, 0.8f, 20.0f);
+    close_to_angle_target(&p->x234, D_003FFC34, -0.8f, 0.8f, 20.0f);
 #elif defined(VERSION_PAL)
     {
         f32 a = -0.8f;
         f32 b = 0.8f;
         f32 c = 20.0f;
-        func_00113C10(&p->x234, D_003FFC34, a, b, c);
+        close_to_angle_target(&p->x234, D_003FFC34, a, b, c);
     }
 #else
     {
         f32 a = -0.8f;
         f32 b = 0.8f;
         f32 c = 20.0f;
-        func_00113C10(&p->x234, D_003FFC34, a, b, c);
+        close_to_angle_target(&p->x234, D_003FFC34, a, b, c);
     }
 #endif
     p->x250 = 0.2f * p->x230;

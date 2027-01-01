@@ -18,7 +18,7 @@ typedef struct
 void func_0013D350(s32);
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-void func_001866E0(Tg *g, s32 gid, Q *inf, Q **pk)
+void sh2gfw_SemiTrans_GeomPacket(Tg *g, s32 gid, Q *inf, Q **pk)
 {
   Q *pp;
   s8 *v;

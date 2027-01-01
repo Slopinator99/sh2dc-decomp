@@ -79,7 +79,7 @@ typedef struct { s32 on; s32 p[7]; } On;
 On D_01144B60[6];
 f32 D_01144C30;
 s32 D_01144F98;
-s32 D_01144FA0;
+s32 demo_number;
 f32 D_01144FA8;
 float D_01144FB0;
 int D_01144FB8;

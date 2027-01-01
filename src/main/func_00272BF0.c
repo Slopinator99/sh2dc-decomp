@@ -6,16 +6,16 @@ typedef struct {
     float x8;           /* 0x08 */
     float xC;           /* 0x0C */
 } ShadowMode;
-float func_00276440(void);          /* get_demo_frame */
-void func_001ADFE0(void);           /* sh2shd_bg_shadow_off */
-void func_00121000(float mat[4][4], unsigned short kind, unsigned short id, unsigned int parts_name);
+float get_demo_frame(void);          /* get_demo_frame */
+void sh2shd_bg_shadow_off(void);           /* sh2shd_bg_shadow_off */
+void shCharacterGetPartsMatrixForShadow(float mat[4][4], unsigned short kind, unsigned short id, unsigned int parts_name);
 void func_002765F0(void);
 
 void func_00272BF0(ShadowMode *out, int room) {
     float f;
     float m[4][4];
 
-    f = func_00276440();
+    f = get_demo_frame();
     out->x8 = 1500.0f;
     out->x4 = 200.0f;
     out->xC = 1.0f;
@@ -68,7 +68,7 @@ void func_00272BF0(ShadowMode *out, int room) {
         out->mode = -1;
         break;
     case 0x3F:
-        func_001ADFE0();
+        sh2shd_bg_shadow_off();
         break;
     case 0x44:
         out->mode = -1;
@@ -85,8 +85,8 @@ void func_00272BF0(ShadowMode *out, int room) {
         }
         break;
     case 0x4E:
-        func_00276440();
-        func_00121000(m, 0x104, 0, 0);
+        get_demo_frame();
+        shCharacterGetPartsMatrixForShadow(m, 0x104, 0, 0);
         if (m[3][2] < 59000.0f) {
             out->mode = 9;
         }

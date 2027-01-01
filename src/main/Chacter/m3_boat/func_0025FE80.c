@@ -24,7 +24,7 @@ extern char D_003C91FC[];
 extern char D_003C9208[];
 extern char D_003C9214[];
 
-void func_0025FE80(void *chr) {
+void BoatCheckAnime(void *chr) {
     BoatWork *b = &D_0120D710;
     BoatChr *c = D_0120D710.chr;
     char *name;

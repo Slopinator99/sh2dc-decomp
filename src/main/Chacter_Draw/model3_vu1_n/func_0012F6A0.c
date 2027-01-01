@@ -11,7 +11,7 @@ extern s8 *D_002D2940;
 s32 *func_002BCD78(void *, s32);
 s8 *func_002A69D8(s32);
 void func_002A6E00(void *, u64, s32);
-void func_0012F6A0(u8 *m, void *pk) {
+void MakeOverPacket(u8 *m, void *pk) {
     s32 n;
     u16 *ix;
     u64 *tex;

@@ -17,9 +17,9 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 int shRandI(void);
-int func_0022E030(int x, int n);    /* mcRot */
+int mcRot(int x, int n);    /* mcRot */
 
-void func_0022DD10(void) {
+void mcEncodeStart(void) {
     int i;
     int zero;
     int sum;
@@ -66,7 +66,7 @@ void func_0022DD10(void) {
     }
     D_011F3300->x2BA74 += 0x48691412;
 #endif
-    r = func_0022E030(shRandI(), 8);
+    r = mcRot(shRandI(), 8);
     b2 = shRandI();
     D_011F3300->x23F4 = b2 ^ r;
 }

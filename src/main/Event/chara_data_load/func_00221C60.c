@@ -5,10 +5,10 @@
 #pragma opt_common_subs on
 #include "types.h"
 
-extern s8 D_011F2740[];
+extern s8 chara_data_use[];
 extern u32 D_011F32C8;
 
-static void func_00221C60(u32 arg0, s32 arg1) {
+static void CharaDataUseFree(u32 arg0, s32 arg1) {
     s32 d;
     s32 i;
 
@@ -20,7 +20,7 @@ static void func_00221C60(u32 arg0, s32 arg1) {
     arg0 = d >> 9;
     i = 0;
     while (i < (arg1 >> 0xD)) {
-        *((s32)arg0 + (D_011F2740 + i)) = 0;
+        *((s32)arg0 + (chara_data_use + i)) = 0;
         i++;
         asm { nop }
     }
@@ -32,27 +32,27 @@ typedef struct {
     s32 used;
 } CharaArea;
 
-extern CharaArea D_011F26D0[8];
+extern CharaArea stage_anim[8];
 
-void func_00175B70(void *p, s32 n);
+void shQzero(void *p, s32 n);
 
 void func_00221CE0(s32 all) {
     s32 i;
 
     if (all) {
         for (i = 0; i < 8; i++) {
-            if (D_011F26D0[i].addr != 0) {
-                func_00221C60(D_011F26D0[i].addr, D_011F26D0[i].size);
+            if (stage_anim[i].addr != 0) {
+                CharaDataUseFree(stage_anim[i].addr, stage_anim[i].size);
             }
         }
-        func_00175B70(D_011F26D0, 0x60);
+        shQzero(stage_anim, 0x60);
     } else {
         for (i = 0; i < 8; i++) {
-            if (D_011F26D0[i].used != 0 && D_011F26D0[i].addr != 0) {
-                func_00221C60(D_011F26D0[i].addr, D_011F26D0[i].size);
-                D_011F26D0[i].used = 0;
-                D_011F26D0[i].addr = 0;
-                D_011F26D0[i].size = 0;
+            if (stage_anim[i].used != 0 && stage_anim[i].addr != 0) {
+                CharaDataUseFree(stage_anim[i].addr, stage_anim[i].size);
+                stage_anim[i].used = 0;
+                stage_anim[i].addr = 0;
+                stage_anim[i].size = 0;
             }
         }
     }

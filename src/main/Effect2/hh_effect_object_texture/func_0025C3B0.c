@@ -34,18 +34,18 @@ struct HH_Local_TextureInfomeation {
     int (*pException_Judge)();
     int pad1C;
 };
-int func_0025C230(unsigned int level, HH_Local_TextureInfomeation *info);
-char *func_002887B0(int a);
+int TextureContext_DesignateEntryLevel_EntryCheck(unsigned int level, HH_Local_TextureInfomeation *info);
+char *HH_MemoryManager_AllocateMemoryBlock_Get(int a);
 char *func_00288810(char *p, int size, int slot);
-int func_0025D940(void *file, char *dst);   /* FcRead */
-int func_001C6B10(int a, int h);            /* fsSync */
+int FcRead(void *file, char *dst);   /* FcRead */
+int fsSync(int a, int h);            /* fsSync */
 void func_001EA410(const char *fmt, ...);
 extern HH_Local_TextureInfomeation D_0039DB00[];
 extern int D_0120CC20[4];
 extern HH_Local_TextureContext D_0120CC40[];
 extern char *D_0039DE20[];
 
-unsigned int func_0025C3B0(unsigned int level) {
+unsigned int TextureBinary_DesignateEntryLevel_Load(unsigned int level) {
     unsigned int r = 0;
     unsigned int i;
     unsigned int j;
@@ -58,7 +58,7 @@ unsigned int func_0025C3B0(unsigned int level) {
     i = 0;
     while (i < V2001(25, 24)) {
         info = &D_0039DB00[i];
-        if (func_0025C230(level, info) != 0) {
+        if (TextureContext_DesignateEntryLevel_EntryCheck(level, info) != 0) {
             slot = -1;
             j = 0;
             while (j < 4) {
@@ -71,12 +71,12 @@ unsigned int func_0025C3B0(unsigned int level) {
             if (slot != -1) {
                 ctx = &D_0120CC40[info->Register_Texture_ID];
                 if (ctx->Enable == 0) {
-                    buf = func_002887B0(2);
+                    buf = HH_MemoryManager_AllocateMemoryBlock_Get(2);
                     buf = func_00288810(buf, 0x44800, slot);
-                    h = func_0025D940(info->pFileID, buf);
+                    h = FcRead(info->pFileID, buf);
                     if (h != -1) {
                         do {
-                        } while (func_001C6B10(0, h) < 0);
+                        } while (fsSync(0, h) < 0);
                         r = 1;
                         ctx->Enable = r;
                         ctx->Buffer_Index = slot;

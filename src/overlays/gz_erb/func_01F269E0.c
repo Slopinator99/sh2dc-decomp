@@ -2,12 +2,12 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_1BDA30();
-void func_183A40();
-s8 *func_241150();
-void func_1A61B0();
+s32 DramaDemoNumber();
+void sh2gfw_Set_DemoRefrectionHighLight();
+s8 *Get_NowDrawEnvData();
+void vwGetViewPosition();
 void func_2BDE38();
-void func_183AE0();
+void sh2gfw_Set_PallarelLight();
 extern s8 D_01F27A50[], D_01F27A60[], D_01F27A70[], D_01F27A80[], D_01F27A90[], D_01F27AA0[];
 extern s8 D_01F27AB0[], D_01F27AC0[], D_01F27AD0[], D_01F27AE0[];
 extern s8 D_01F27AF0[], D_01F27B00[], D_01F27B10[], D_01F27B20[];
@@ -18,21 +18,21 @@ void func_01F269E0(void) {
     f32 v[4];
     f32 x;
 
-    if (func_1BDA30() == V2001S(0x60, 0x60, 0x58)) {
+    if (DramaDemoNumber() == V2001S(0x60, 0x60, 0x58)) {
         x = *(volatile f32 *)0x01144FB0;
         if (!(x < 30.0f) && x <= 430.0f) {
-            func_183A40(D_01F27A50, D_01F27A60);
+            sh2gfw_Set_DemoRefrectionHighLight(D_01F27A50, D_01F27A60);
         } else if (!(x < 432.0f) && x <= 1084.0f) {
-            func_183A40(D_01F27A50, D_01F27A60);
+            sh2gfw_Set_DemoRefrectionHighLight(D_01F27A50, D_01F27A60);
         } else if (!(x < 1133.0f) && x <= 1645.0f) {
-            func_183A40(D_01F27A50, D_01F27A60);
+            sh2gfw_Set_DemoRefrectionHighLight(D_01F27A50, D_01F27A60);
         } else if (!(x < 1707.0f) && x <= 2048.0f) {
-            func_183A40(D_01F27A50, D_01F27A60);
+            sh2gfw_Set_DemoRefrectionHighLight(D_01F27A50, D_01F27A60);
         }
     }
     if (!((*(volatile u32 *)0x011377EC >> 30) & 1)) {
-        o = func_241150();
-        func_1A61B0(v);
+        o = Get_NowDrawEnvData();
+        vwGetViewPosition(v);
         if (v[1] <= -16000.0f) {
             o[7] = 1;
             func_2BDE38(D_2D6C60, D_01F27AF0);
@@ -45,9 +45,9 @@ void func_01F269E0(void) {
             func_2BDE38(D_2D6C50, D_01F27AC0);
             func_2BDE38(D_2D6C40, D_01F27AD0);
             func_2BDE38(D_2D6C30, D_01F27AE0);
-            func_183AE0(D_01F27A80, D_01F27A70, 0);
-            func_183AE0(D_01F27A80, D_01F27A70, 1);
-            func_183AE0(D_01F27A90, D_01F27AA0, 2);
+            sh2gfw_Set_PallarelLight(D_01F27A80, D_01F27A70, 0);
+            sh2gfw_Set_PallarelLight(D_01F27A80, D_01F27A70, 1);
+            sh2gfw_Set_PallarelLight(D_01F27A90, D_01F27AA0, 2);
         }
     }
 }

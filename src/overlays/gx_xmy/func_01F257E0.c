@@ -1,7 +1,7 @@
 #include "types.h"
 
-s32 func_1B5D30();
+s32 EvSubItemGetAndAnim();
 
 void func_01F257E0(void) {
-    func_1B5D30(0x4F, 0x20);
+    EvSubItemGetAndAnim(0x4F, 0x20);
 }

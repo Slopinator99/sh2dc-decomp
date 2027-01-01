@@ -6,13 +6,13 @@ typedef struct {
     short z;
 } BtnPos;
 int func_001D1100();
-void func_00198A60(int a, int b, float c);
+void SeCall(int a, int b, float c);
 extern volatile BtnPos D_0037E8F0[];
 extern float D_011376F0;
 extern float D_011376E8;
 extern unsigned int D_011377B0;
 
-int func_0023B1F0(void) {
+int EvProgElevatorButtonCheck(void) {
     int i;
     int ix;
     int iz;
@@ -42,7 +42,7 @@ int func_0023B1F0(void) {
     if (i == 5) {
         return 0;
     }
-    func_00198A60(0x4A49, 0, 1.0f);
+    SeCall(0x4A49, 0, 1.0f);
     switch (i) {
     case 0:
         if (!((D_011377B0 >> 19) & 1)) {

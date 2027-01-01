@@ -24,16 +24,16 @@ typedef struct {
     short h42;        /* 0x42 */
 } Sprite;
 extern int D_011444C0;
-void func_001B8BE0(int tex, int a, int b, int c);
-void func_00175B70(void *p, int n);
-void func_001B8070(Sprite *s);
+void PictureLoadImage(int tex, int a, int b, int c);
+void shQzero(void *p, int n);
+void PictureDraw(Sprite *s);
 extern unsigned int D_011377CC;
 
 void MemoPictureLayerDrawAngelRing(void) {
     Sprite s;
 
-    func_001B8BE0(D_011444C0, 2, -1, -1);
-    func_00175B70(&s, sizeof(s));
+    PictureLoadImage(D_011444C0, 2, -1, -1);
+    shQzero(&s, sizeof(s));
     s.tex = D_011444C0;
     s.b = -1;
     s.c = -1;
@@ -57,7 +57,7 @@ void MemoPictureLayerDrawAngelRing(void) {
         s.c33 = 1;
         s.c34 = 0x80;
         s.h42 |= 0x20;
-        func_001B8070(&s);
+        PictureDraw(&s);
     }
     if ((D_011377CC >> 4) & 1) {
         s.x = 0x472;
@@ -78,6 +78,6 @@ void MemoPictureLayerDrawAngelRing(void) {
         s.c33 = 1;
         s.c34 = 0x80;
         s.h42 |= 0x20;
-        func_001B8070(&s);
+        PictureDraw(&s);
     }
 }

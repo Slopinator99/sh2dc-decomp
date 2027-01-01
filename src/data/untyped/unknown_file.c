@@ -231,7 +231,7 @@ Mix_2D19D0 D_002D19D0 = {
 };
 #endif
 
-short D_002D1A60[] = {
+short pjames_stage_anim[] = {
     20008, 20009, 20010, 20011, 20037, 20037, 20007, 20007, 20012, 20013, 20014, 20015, 20012, 20013, 20014,
     20015, 20012, 20013, 20014, 20015, 20016, 20017, 20018, 20019, 20012, 20013, 20014, 20015, 20016, 20017,
     20018, 20019, 20016, 20017, 20018, 20019, 20020, 20020, 20020, 20020, 20025, 20026, 20027, 20028, 20029,
@@ -249,7 +249,7 @@ Mix_2D2440 D_002D2440 = {
     { 0x66C74, 0, 0, 0 }
 };
 
-int D_002D2580[] = {
+int term[] = {
     0x70000000, 0, 0, 0
 };
 
@@ -283,7 +283,7 @@ unsigned char D_002D4B80[5424] = { 0 }; /* zeros behind the object before, type 
 
 unsigned char D_002D60D0[80] = { 0 }; /* zeros, type not known */
 
-unsigned char D_002D6128[1128] = { 0 }; /* zeros, type not known */
+unsigned char VU1_PARMS[1128] = { 0 }; /* zeros, type not known */
 
 unsigned char D_002D6590[16] = { 0 }; /* zeros, type not known */
 
@@ -303,9 +303,9 @@ unsigned char D_002D6790[16] = { 0 }; /* zeros, type not known */
 
 unsigned char D_002D67A0[80] = { 0 }; /* zeros, type not known */
 
-unsigned char D_002D6810[592] = { 0 }; /* zeros, type not known */
+unsigned char GSCTL_man[592] = { 0 }; /* zeros, type not known */
 
-unsigned char D_002D6B94[20] = { 0 }; /* zeros, type not known */
+unsigned char y_dirvec[20] = { 0 }; /* zeros, type not known */
 
 unsigned char D_002D6BA8[4] = { 0 }; /* zeros, type not known */
 
@@ -331,7 +331,7 @@ unsigned char D_002D6ED0[4] = { 0 }; /* zeros, type not known */
 s32 D_002D6ED4 = 0;
 s32 D_002D6ED8 = 0;
 
-unsigned char D_002D6EDC[8] = { 0 }; /* zeros, type not known */
+unsigned char fog_check[8] = { 0 }; /* zeros, type not known */
 
 unsigned char D_002D7348[40] = { 0 }; /* zeros behind the object before, type not known */
 
@@ -384,7 +384,7 @@ Mix_2E4790 D_002E4790 = {
 unsigned char D_003661F8[8] = { 0 }; /* zeros behind the object before, type not known */
 #endif
 
-unsigned char D_00366290[256] = { 0 }; /* zeros, type not known */
+unsigned char hdopen_lastpath[256] = { 0 }; /* zeros, type not known */
 
 unsigned char D_003663D0[8] = { 0 }; /* zeros behind the object before, type not known */
 
@@ -933,7 +933,7 @@ Mix_3A6830 D_003A6830 = {
 unsigned char D_003A7E84[4] = { 0 }; /* zeros behind the object before, type not known */
 
 typedef struct { int x00[3]; void *x0C; } Mix_3A8570; /* layout taken from the values only */
-Mix_3A8570 D_003A8570 = {
+Mix_3A8570 _pMemroyBlock_Table = {
     { 0, 0, 0 },
     EACH(D_01236280, D_01236280, D_01236280, D_01236280, (char *)D_0123626B + 0x5, (char *)D_0123626B + 0x5, (char *)D_0123626B + 0x5)
 };
@@ -1063,7 +1063,7 @@ s32 D_003AEE14 = 0;
 s32 D_003AEE18 = 0;
 s32 D_003AEE1C = 0;
 s32 D_003AEE50 = 0;
-s32 D_003AEE54 = 0;
+s32 ev_p_step = 0;
 s32 D_003AEE58[10] = { 0 };
 s32 D_003AEE80[32] = { 0 };
 

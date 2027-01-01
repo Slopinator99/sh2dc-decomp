@@ -3,20 +3,20 @@
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_25D940();
-s32 func_25D8D0();
+void FcRead();
+s32 FcGetFileSize();
 void func_11FF20();
 void func_2794A0();
-s32 func_1B58C0();
-s32 func_1C42C0();
-void func_1C6B10();
+s32 EvSubQuestion();
+s32 fontGetStatus();
+void fsSync();
 s32 func_221570();
 void func_11FEC0();
-void func_120E60();
-void func_1F0D00(s32, f32);
-s32 func_1BACC0();
-void func_120EC0();
-void func_19CED0();
+void shCharacterPlayerModelToDrama();
+void ScreenEffectFadeStart(s32, f32);
+s32 DramaDemoMain();
+void shCharacterPlayerModelToPlayable();
+void vcReturnPreAutoCamWork();
 extern u8 D_127AA80[];
 extern s32 D_3D1508;
 extern s32 D_3D1500;
@@ -31,45 +31,45 @@ s32 func_01F26830(void) {
     switch (temp_v1) {
     case 0:
         b = D_127AA80;
-        func_25D940(&D_3D1508, b);
-        n = func_25D8D0(&D_3D1508);
+        FcRead(&D_3D1508, b);
+        n = FcGetFileSize(&D_3D1508);
         *(u8 **)0x01F27E08 = D_127AA80 + ((n + 0x7FF) & ~0x7FF);
         b = *(u8 **)0x01F27E08;
-        func_25D940(&D_3D1500, b);
+        FcRead(&D_3D1500, b);
         func_11FF20(PL, 1);
         func_2794A0(0x65);
         ST(0xA);
     case 0xA:
-        if (func_1B58C0(3) == 0) {
+        if (EvSubQuestion(3) == 0) {
             break;
         }
-        if (func_1C42C0() == 0) {
+        if (fontGetStatus() == 0) {
             ST(0x17);
         } else {
             ST(0xD);
         }
         break;
     case 0x17:
-        func_1C6B10(0, -1);
+        fsSync(0, -1);
         *(s32 *)0x01F27E08 = func_221570(PL, *(s32 *)0x01F27E08);
         func_11FEC0(PL, 1);
-        func_120E60();
+        shCharacterPlayerModelToDrama();
         *(volatile s32 *)0x01144FB0 = 0;
         ST(0x18);
     case 0x18:
         if (!(*(volatile f32 *)0x01144FB0 < 59.0f)) {
-            func_1F0D00(2, 0.5f);
+            ScreenEffectFadeStart(2, 0.5f);
         }
-        if (func_1BACC0(&D_01F27DA0) != 0) {
+        if (DramaDemoMain(&D_01F27DA0) != 0) {
             ST(6);
         }
         break;
     case 6:
-        func_1F0D00(3, 0.0f);
+        ScreenEffectFadeStart(3, 0.0f);
         *(s32 *)0x01F27E08 = func_221570(PL, *(s32 *)0x01F27E08);
         func_11FEC0(PL, 0);
-        func_120EC0();
-        func_19CED0(1);
+        shCharacterPlayerModelToPlayable();
+        vcReturnPreAutoCamWork(1);
         *(volatile u32 *)0x011377D0 |= 0x10000000;
         ST(0xD);
     case 0xD:

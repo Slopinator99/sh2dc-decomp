@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 unk0; s32 p4[3]; s32 unk10, p14; f32 unk18; } S; typedef struct { f32 a[4]; f32 pos[4]; } E;
 void func_002878F0(); void func_002879D0(void *, void *, f32, f32 *); void func_00287A50(); void func_00287C30();
-u32 func_00287F60(void *b, E *e) {
+u32 HH_Class_Blood_04(void *b, E *e) {
     u32 r;
     S *s;
     r = 1;

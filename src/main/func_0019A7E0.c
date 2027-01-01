@@ -5,11 +5,11 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 /* */
-extern u32 D_011377B4, D_011377FC, D_011377B8, D_011377BC, D_011377C0, D_011377D8, D_011377DC, D_011377E8, D_011377F0, D_011377EC; extern s32 D_01101B80, D_010F6B8C, D_010F6B90; extern u8 D_012361E0; extern u8 D_010F1B80[]; extern s32 D_002E1C70[]; s32 func_001DAA30(s32); void func_00175B70(void *, s32); void func_0025D940(s32, void *); void func_001C6B10(s32, s32); s32 func_001B8E10(void); void func_0019AFA0(s32);
+extern u32 D_011377B4, D_011377FC, D_011377B8, D_011377BC, D_011377C0, D_011377D8, D_011377DC, D_011377E8, D_011377F0, D_011377EC; extern s32 db_watch_point, D_010F6B8C, D_010F6B90; extern u8 D_012361E0; extern u8 D_010F1B80[]; extern s32 D_002E1C70[]; s32 dbFlag(s32); void shQzero(void *, s32); void FcRead(s32, void *); void fsSync(s32, s32); s32 RoomNameJms(void); void func_0019AFA0(s32);
 #define F(w, n) ((w >> n) & 1)
 #define G(n) func_0019AFA0(n)
-void func_0019A7E0(void) { s32 k; if (func_001DAA30(1)) return; if (D_01101B80 == 2) { func_00175B70(D_010F1B80, 0x5000); func_0025D940(D_002E1C70[0], D_010F1B80); func_001C6B10(0, -1); D_010F6B8C = 0; } else { s32 r = D_012361E0; if (D_010F6B8C != r) { func_00175B70(D_010F1B80, 0x5000); func_0025D940(D_002E1C70[r], D_010F1B80); D_010F6B8C = r; } }
-k = func_001B8E10(); switch (D_012361E0) {
+void func_0019A7E0(void) { s32 k; if (dbFlag(1)) return; if (db_watch_point == 2) { shQzero(D_010F1B80, 0x5000); FcRead(D_002E1C70[0], D_010F1B80); fsSync(0, -1); D_010F6B8C = 0; } else { s32 r = D_012361E0; if (D_010F6B8C != r) { shQzero(D_010F1B80, 0x5000); FcRead(D_002E1C70[r], D_010F1B80); D_010F6B8C = r; } }
+k = RoomNameJms(); switch (D_012361E0) {
 case 2: case 3: case 4: if (F(D_011377B4, 7) || F(D_011377FC, 10) || F(D_011377FC, 11)) G(0); else if (F(D_011377B4, 4)) G(3); else G(1); break;
 case 5: G(3); break;
 case 6: if (!F(D_011377B8, 21) && k == 0x1E) G(7); else if (F(D_011377B8, 27)) G(9); else G(4); break;

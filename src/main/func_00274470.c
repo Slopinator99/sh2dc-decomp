@@ -2,7 +2,7 @@
 #include "types.h"
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; } V; typedef struct { s8 p0[0x24]; f32 x24; } Sb; typedef struct { Sb *x0; u16 x4; } Ob; f32 func_00276440(void);
+typedef struct { f32 x, y, z, w; } V; typedef struct { s8 p0[0x24]; f32 x24; } Sb; typedef struct { Sb *x0; u16 x4; } Ob; f32 get_demo_frame(void);
 void func_00274470(Ob *p, s32 id, V *v, f32 *r) {
     switch (id) {
     case 0:
@@ -17,7 +17,7 @@ void func_00274470(Ob *p, s32 id, V *v, f32 *r) {
         v->y = -10000.0f;
         v->z = 2000.0f;
         v->w = 1.0f;
-        if (func_00276440() > 2500.0f) {
+        if (get_demo_frame() > 2500.0f) {
             if (p->x4 == 0x107) {
                 *r += 20.0f;
             } else {

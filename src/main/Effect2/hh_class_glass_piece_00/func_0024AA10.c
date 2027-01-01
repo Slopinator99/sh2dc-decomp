@@ -28,12 +28,12 @@ void func_002BDDD8(Vec4 *d, Vec4 *a, Vec4 *b);     /* mul */
 float func_002BDC20(Vec4 *a, Vec4 *b);             /* dot */
 void func_002BDC48(Vec4 *d, Vec4 *s);
 void func_002BDE38(Vec4 *d, Vec4 *s);              /* copy */
-float func_0025CF90(float f);                      /* HH_MathWrapper_Sqrtf */
+float HH_MathWrapper_Sqrtf(float f);                      /* HH_MathWrapper_Sqrtf */
 extern Vec4 D_0039AC80;
 extern Vec4 D_0039AC90;
 extern Vec4 D_011F65B0;
 
-unsigned int func_0024AA10(void *pBlock, GlassElem *pE) {
+unsigned int HH_Class_GlassPiece_00(void *pBlock, GlassElem *pE) {
     unsigned int r = 1;
     GlassObj *o = pBlock;
     Vec4 *pv;
@@ -70,11 +70,11 @@ unsigned int func_0024AA10(void *pBlock, GlassElem *pE) {
                 by = &b.v[1];
                 k = *by;
                 *by = 0.0f;
-                k /= func_0025CF90(func_002BDC20(&b, &b));
+                k /= HH_MathWrapper_Sqrtf(func_002BDC20(&b, &b));
                 func_002BDE38(&c, &o->x20);
                 c.v[1] = 0.0f;
                 c.v[3] = 0.0f;
-                pd->v[1] = k * func_0025CF90(func_002BDC20(&c, &c));
+                pd->v[1] = k * HH_MathWrapper_Sqrtf(func_002BDC20(&c, &c));
                 func_002BDDD8(pd, pd, &D_0039AC90);
                 e = D_011F65B0;
                 func_002BDE38(&p, &e);

@@ -5,7 +5,7 @@
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s8 *chr; s32 pad[2]; } Ent;
 extern Ent D_00406790[];
-void func_0013B9F0(void *, s8 *, V3 *, V3 *, s32);
+void clCheckHitEyes(void *, s8 *, V3 *, V3 *, s32);
 void func_00125A90(void *arg0, s8 *sc, s32 idx, s32 arg3) {
     V3 a __attribute__((aligned(16)));
     V3 b __attribute__((aligned(16)));
@@ -24,5 +24,5 @@ void func_00125A90(void *arg0, s8 *sc, s32 idx, s32 arg3) {
         b.y = M2C_FIELD(e, f32 *, 0xA8);
         b.z = M2C_FIELD(e, f32 *, 0x28);
     }
-    func_0013B9F0(arg0, sc, &a, &b, arg3);
+    clCheckHitEyes(arg0, sc, &a, &b, arg3);
 }

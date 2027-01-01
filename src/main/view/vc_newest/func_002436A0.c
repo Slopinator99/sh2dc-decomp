@@ -9,14 +9,14 @@ typedef struct {
     float min;              /* 0x78 */
     float max;              /* 0x7C */
 } VcCamLimit;
-float func_001751B0(float a);   /* shAngleRegulate */
+float shAngleRegulate(float a);   /* shAngleRegulate */
 
 inline float fabsf(register float x) {
     asm { abs.s x, x }
     return x;
 }
 
-void func_002436A0(float *ang, VcCamLimit lim) {
+void vcCorrectCamMatAngForcibly(float *ang, VcCamLimit lim) {
     float min;
     float max;
     float d0;
@@ -40,13 +40,13 @@ void func_002436A0(float *ang, VcCamLimit lim) {
     if (min == -17.4515476f && max == 17.4515476f) {
         return;
     }
-    d0 = func_001751B0(ang[1] - min);
-    d1 = func_001751B0(ang[1] - max);
+    d0 = shAngleRegulate(ang[1] - min);
+    d1 = shAngleRegulate(ang[1] - max);
     if (!(d0 < 0.0f) && d1 <= 0.0f) {
-        ang[1] = func_001751B0(ang[1]);
+        ang[1] = shAngleRegulate(ang[1]);
     } else if (fabsf(d0) < fabsf(d1)) {
-        ang[1] = func_001751B0(min);
+        ang[1] = shAngleRegulate(min);
     } else {
-        ang[1] = func_001751B0(max);
+        ang[1] = shAngleRegulate(max);
     }
 }

@@ -21,7 +21,7 @@ s32 ChizuSelect(void);
 void ChizuMarkerDraw(void);
 void ChizuConnectArrowDraw(void);
 void func_001D4630(void);
-void func_001D30C0(void) {
+void ChizuDisplay(void) {
     Picture pic;
     f32 x0;
     f32 y0;

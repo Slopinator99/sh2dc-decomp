@@ -7,7 +7,7 @@ void func_002BC898(void *, int);
 void func_002BC908(void *, u32);
 void func_002BC920(void *, int);
 void func_002BC6E0(void *);
-void func_00129D10(u32 a0, int a1, u32 a2, float a3) {
+void MakeApplyClusterPacket(u32 a0, int a1, u32 a2, float a3) {
     Pkt pkt;
     float f;
     u32 q = (a2 * 8 + 15) >> 4;

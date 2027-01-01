@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef struct { __int128 v; } Q16;
-void func_1D8F40();
+void CharaWorkCreate();
 extern Q16 D_01F25D90;
 extern Q16 D_01F25DA0;
 
@@ -19,6 +19,6 @@ s32 func_01F25500(void) {
     src = &D_01F25D90;
     pa = &a;
     *pa = *src;
-    func_1D8F40(0x209, 0, pa, pb, 0xF);
+    CharaWorkCreate(0x209, 0, pa, pb, 0xF);
     return 1;
 }

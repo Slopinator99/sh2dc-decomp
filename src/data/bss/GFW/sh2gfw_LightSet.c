@@ -42,7 +42,7 @@ s32 D_00E55DA0[4];
 f32 D_00E55DB0[4];
 
 typedef struct { s32 a[3]; s32 unkC; s32 b[4]; f32 unk20, unk24; s32 p28[2]; } T;
-T D_00E55DC0[3];
-s32 D_00E55E50[4];
+T Sh2sys[3];
+s32 DARK_Hosei[4];
 s32 D_00E55E60[4];
 f32 D_00E82590[4];

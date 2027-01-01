@@ -6,7 +6,7 @@
 
 #define NULL ((void *)0)
 
-SubCharacter *func_0011ED60(s32, s16);
+SubCharacter *shCharacterGetSubCharacter(s32, s16);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -15,7 +15,7 @@ void shCharacterGetGroundInfoForShadow(register s32 *pos, register s32 *nrm, f32
     register SubCharacter *g;
     register f32 *q;
 
-    g = func_0011ED60(arg3, (s16)arg4);
+    g = shCharacterGetSubCharacter(arg3, (s16)arg4);
     if (g != NULL) {
         q = (f32 *)(ShVec4 *)&g->pos;
         asm {

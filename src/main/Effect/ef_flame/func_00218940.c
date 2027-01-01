@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_00140840();
+s32 CalibrationZValue();
 extern u16 D_011DD080;
 
-void func_00218940(s32 arg0, s32 arg1) {
+void CalibrationZVal(s32 arg0, s32 arg1) {
     s32 a;
 
     if (D_011DD080 == 4) {
@@ -16,5 +16,5 @@ void func_00218940(s32 arg0, s32 arg1) {
     } else {
         a = 0x7D0;
     }
-    func_00140840(arg0, a, arg1);
+    CalibrationZValue(arg0, a, arg1);
 }

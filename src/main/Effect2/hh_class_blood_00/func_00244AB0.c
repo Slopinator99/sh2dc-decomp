@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 x, y, z; } Key; typedef struct { u8 p0[0x13]; u8 k; u8 k2; u8 n; u8 p16[2]; f32 t; s8 p1C[4]; f32 v20[4]; f32 v30[4]; } A;
 extern f32 *D_00399B00, *D_00399B08;
-extern f32 D_00399B10[][4]; extern f32 D_00399B60[][4]; extern Key D_00399BE0[]; void func_002BE6F0(f32 *, f32 *, f32 *, f32); void func_002BDD80(f32 *, f32 *, f32 *, f32);
+extern f32 D_00399B10[][4]; extern f32 _scale_end_list[][4]; extern Key _motion_info[]; void func_002BE6F0(f32 *, f32 *, f32 *, f32); void func_002BDD80(f32 *, f32 *, f32 *, f32);
 #pragma usefloatacc on
 u32 func_00244AB0(A *a) {
     f32 *ss;
@@ -26,9 +26,9 @@ u32 func_00244AB0(A *a) {
 
     ss = D_00399B00; se = D_00399B08;
     rs = D_00399B10[a->k];
-    re = D_00399B60[a->k];
+    re = _scale_end_list[a->k];
     s2 = s1 = s0 = 0.0f;
-    k = D_00399BE0;
+    k = _motion_info;
     n = a->n;
     m = n;
     if (n > 2) {

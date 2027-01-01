@@ -13,7 +13,7 @@ static inline f32 norm(f32 x) {
     x = x > 3.1415927f ? x - 6.2831855f : (x < -3.1415927f ? 6.2831855f + x : x);
     return x;
 }
-s32 func_00112B20(void) {
+s32 PlayerChectGuardSuccess(void) {
     s32 ac;
     s32 guard;
     f32 roty;

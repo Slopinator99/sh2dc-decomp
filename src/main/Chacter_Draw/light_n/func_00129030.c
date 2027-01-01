@@ -3,8 +3,8 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 v[4]; } V; typedef struct { s32 type; s8 p4[0x3C]; f32 x40[4], x50[4], x60[4]; } Li;
-extern f32 D_004515C8, D_004515D0[4], D_004515E0[4][4], D_00451620[4][4], D_00451410[4][4], D_00451490[4][4], D_010F6CD0[4][4], D_002D2590[4], D_002D25A0[4], D_002D25B0[4], D_002D25C0[4], D_002D25D0[4][4], D_002D2620[4], D_002D2630[4];
-void func_002BDE38(f32 *, f32 *); void func_002BDE48(f32 (*)[4], f32 (*)[4]); Li *func_001281A0(s32); void func_002BDC88(f32 (*)[4], f32 (*)[4]); s32 func_00128C40(void *, void *); void func_00299810(void *, s32, s32, s32 (*)(void *, void *)); void func_002BDDA8(f32 *, f32 *, f32 *); void func_002BDC48(f32 *, f32 *); f32 func_002BDC20(f32 *, f32 *); void func_002BDC00(f32 *, f32 *, f32 *);
+extern f32 D_004515C8, D_004515D0[4], D_004515E0[4][4], D_00451620[4][4], D_00451410[4][4], D_00451490[4][4], D_010F6CD0[4][4], D_002D2590[4], D_002D25A0[4], D_002D25B0[4], D_002D25C0[4], zero_fmatrix[4][4], D_002D2620[4], D_002D2630[4];
+void func_002BDE38(f32 *, f32 *); void func_002BDE48(f32 (*)[4], f32 (*)[4]); Li *func_001281A0(s32); void func_002BDC88(f32 (*)[4], f32 (*)[4]); s32 CompareByIntensity(void *, void *); void func_00299810(void *, s32, s32, s32 (*)(void *, void *)); void func_002BDDA8(f32 *, f32 *, f32 *); void func_002BDC48(f32 *, f32 *); f32 func_002BDC20(f32 *, f32 *); void func_002BDC00(f32 *, f32 *, f32 *);
 static inline void mkview(V *m, f32 *up, f32 *dir) {
     if (dir[0] == 0.0f && dir[1] == 0.0f && dir[2] == 0.0f) {
         dir[0] = 1.0f;
@@ -18,7 +18,7 @@ static inline void mkview(V *m, f32 *up, f32 *dir) {
     func_002BDC88((f32 (*)[4])m, (f32 (*)[4])m);
     func_002BDE38(m[3].v, D_002D2630);
 }
-void func_00129030(void) {
+void UpdateReflections(void) {
     Li *a[12];
     f32 wvm[4][4];
     f32 vwm[4][4];
@@ -35,7 +35,7 @@ void func_00129030(void) {
     n = 0;
     D_004515C8 = 0.0f;
     func_002BDE38(D_004515D0, D_002D2590);
-    func_002BDE48(D_004515E0, D_002D25D0);
+    func_002BDE48(D_004515E0, zero_fmatrix);
     for (i = 0; i < 12; i++) {
         Li *l = func_001281A0(i);
 
@@ -51,7 +51,7 @@ void func_00129030(void) {
         func_002BDC88(vwm, wvm);
         vwm[2][3] = 0.0f;
         vwm[1][3] = 0.0f;
-        func_00299810(a, n, 4, func_00128C40);
+        func_00299810(a, n, 4, CompareByIntensity);
         l = a[0];
         dir_z = vwm[2];
         func_002BDDA8(nlm, l->x40, dir_z);

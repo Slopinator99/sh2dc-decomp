@@ -12,8 +12,8 @@ typedef struct
   s32 a[1];
 } Md;
 extern u8 D_00E56400[];
-void func_00185120(void *, s32);
-s32 func_00182B30(void *modeldw)
+void sh2gfw_del_TexMAN(void *, s32);
+s32 Delete_Model(void *modeldw)
 {
   Md *pMD;
   s32 i;
@@ -25,7 +25,7 @@ s32 func_00182B30(void *modeldw)
   {
     {
       s32 t9_ = pMD->a[i];
-      func_00185120(D_00E56400, t9_);
+      sh2gfw_del_TexMAN(D_00E56400, t9_);
     }
   }
 

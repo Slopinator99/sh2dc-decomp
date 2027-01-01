@@ -4,11 +4,11 @@
 int func_0011FF20();
 int func_002794A0();
 int func_001B69D0();
-float func_00206960(void);
-void func_00175B70(void *p, int n);
-void func_001B8070(void *p);
+float shGetDT(void);
+void shQzero(void *p, int n);
+void PictureDraw(void *p);
 extern int D_003FF780;
-extern int D_01137718;
+extern int ev_s_step;
 extern int D_01137720;
 extern volatile float D_01137700;
 extern int D_01101B88;
@@ -18,7 +18,7 @@ extern int D_01101B94;
 extern int D_01101B98;
 extern int D_01101B9C;
 
-int func_0023B6E0(void) {
+int EvProgTrialEnd(void) {
     volatile struct {
         int a;
         int b;
@@ -44,16 +44,16 @@ int func_0023B6E0(void) {
         func_002794A0(0x65);
         D_01137700 = 0.0f;
         D_01137720 = 0x10;
-        D_01137718 = 0;
+        ev_s_step = 0;
         break;
     case 16:
-        D_01137700 += func_00206960();
+        D_01137700 += shGetDT();
         if (!(D_01137700 <= 4.0f)) {
             D_01137700 = 4.0f;
             D_01137720 = 0xD;
-            D_01137718 = 0;
+            ev_s_step = 0;
         }
-        func_00175B70((void *)&m, 0x44);
+        shQzero((void *)&m, 0x44);
         m.x2C = 0;
         m.x2D = 0;
         m.x2E = 0;
@@ -65,11 +65,11 @@ int func_0023B6E0(void) {
         m.x33 = 1;
         m.x34 = 0x80;
         m.h42 |= 0x20;
-        func_001B8070((void *)&m);
+        PictureDraw((void *)&m);
         func_001B69D0();
         break;
     case 13:
-        func_00175B70((void *)&m, 0x44);
+        shQzero((void *)&m, 0x44);
         m.x2C = 0;
         m.x2D = 0;
         m.x2E = 0;
@@ -81,7 +81,7 @@ int func_0023B6E0(void) {
         m.x33 = 1;
         m.x34 = 0x80;
         m.h42 |= 0x20;
-        func_001B8070((void *)&m);
+        PictureDraw((void *)&m);
         D_01101B88 = 0xC;
         D_01101B8C = 0;
         D_01101B90 = 0;

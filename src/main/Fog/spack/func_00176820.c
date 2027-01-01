@@ -4,7 +4,7 @@
 extern s64 *D_0064D80C;
 extern s64 *D_0064D810;
 
-void func_00176820(void) {
+void spkEndEnvLoadImage(void) {
     s64 *p = D_0064D810;
 
     p[0] = 0x60000000;

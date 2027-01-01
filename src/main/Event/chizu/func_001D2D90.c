@@ -8,7 +8,7 @@ extern u32 D_011377C8;
 extern u32 D_011377E8;
 extern u32 D_01137800;
 
-static s32 func_001D2D90(u32 arg0) {
+static s32 ChizuPossessionCheck(u32 arg0) {
     switch (arg0) {
     default:
         return 1;
@@ -109,7 +109,7 @@ static s32 func_001D2D90(u32 arg0) {
 }
 
 typedef struct { s8 a, b, c, d; } Mp;
-extern Mp D_00367A20[]; extern u8 D_0123626C; extern s32 D_011800E0; s32 func_001D2360(void);
+extern Mp D_00367A20[]; extern u8 D_0123626C; extern s32 D_011800E0; s32 ChizuSelect(void);
 s32 func_001D4230(s32 stage, s32 kind) {
     s32 n;
 
@@ -186,27 +186,27 @@ s32 func_001D4230(s32 stage, s32 kind) {
             break;
 #endif
         }
-        if (func_001D2D90(n)) {
+        if (ChizuPossessionCheck(n)) {
             return n;
         }
         if (n == 9) {
-            if (func_001D2D90(4)) {
+            if (ChizuPossessionCheck(4)) {
                 return 4;
             }
-            if (func_001D2D90(7)) {
-                return func_001D2360() == 8 ? 8 : 7;
+            if (ChizuPossessionCheck(7)) {
+                return ChizuSelect() == 8 ? 8 : 7;
             }
         } else if (n == 0x10) {
-            if (func_001D2D90(0x12)) {
+            if (ChizuPossessionCheck(0x12)) {
                 return 0x12;
             }
         } else if (n == 0x1D) {
-            if (func_001D2D90(0x15)) {
+            if (ChizuPossessionCheck(0x15)) {
                 return 0x15;
             }
         }
         return func_001D4230(n, kind);
     }
-    n = func_001D2D90(n) ? n : 0;
+    n = ChizuPossessionCheck(n) ? n : 0;
     return n;
 }

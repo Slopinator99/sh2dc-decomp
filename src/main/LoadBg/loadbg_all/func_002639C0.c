@@ -1,12 +1,12 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-int func_002635E0();
-int func_00263930();
-int func_00263980();
-int func_002639C0();
+int loadBgAll_2x2LoadRequest();
+int loadBgAll_SetLoadRequestIndoor2x2();
+int loadBgAll_2x2ActivateRequestIndoor();
+int loadBgAll_ExecLoadRequestIndoor2x2();
 
-s32 func_002639C0(s32 rid, s32 glb_crd, s32 *blocks, s32 *reqUnits, s32 *miss) {
+s32 loadBgAll_ExecLoadRequestIndoor2x2(s32 rid, s32 glb_crd, s32 *blocks, s32 *reqUnits, s32 *miss) {
     s32 keys[4];
     s32 m;
     s32 units;
@@ -24,9 +24,9 @@ s32 func_002639C0(s32 rid, s32 glb_crd, s32 *blocks, s32 *reqUnits, s32 *miss) {
         }
         keys[i] = k;
     }
-    r = func_00263930(rid, glb_crd, keys);
-    n = func_002635E0(r, 3, &units, &m);
-    n2 = func_00263980(keys, &u2);
+    r = loadBgAll_SetLoadRequestIndoor2x2(rid, glb_crd, keys);
+    n = loadBgAll_2x2LoadRequest(r, 3, &units, &m);
+    n2 = loadBgAll_2x2ActivateRequestIndoor(keys, &u2);
     if (n < n2) {
         n = n2;
     }

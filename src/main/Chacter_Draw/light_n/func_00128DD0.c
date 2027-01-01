@@ -4,9 +4,9 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 type; s8 p4[0x3C]; f32 dir[4]; f32 vdir[4]; f32 col[4]; } L;
 typedef struct { s8 p0[0x790]; f32 nlm[2][4][4]; f32 vnlm[2][4][4]; f32 lcm[2][4][4]; } M;
-extern M D_00450C80; extern s32 D_00451400, D_00451404; extern f32 D_002D25D0[4][4];
+extern M D_00450C80; extern s32 D_00451400, D_00451404; extern f32 zero_fmatrix[4][4];
 void func_002BDE48(f32 (*)[4], f32 (*)[4]); L *func_001281A0(s32); void func_00131D90(L **, s32);
-void func_00128DD0(void) {
+void UpdateParallels(void) {
     L *tmp[12];
     s32 n;
     s32 mno;
@@ -21,9 +21,9 @@ void func_00128DD0(void) {
     D_00451400 = 0;
     D_00451404 = 0;
     for (i = 0; i < 2; i++) {
-        func_002BDE48(D_00450C80.nlm[i], D_002D25D0);
-        func_002BDE48(D_00450C80.vnlm[i], D_002D25D0);
-        func_002BDE48(D_00450C80.lcm[i], D_002D25D0);
+        func_002BDE48(D_00450C80.nlm[i], zero_fmatrix);
+        func_002BDE48(D_00450C80.vnlm[i], zero_fmatrix);
+        func_002BDE48(D_00450C80.lcm[i], zero_fmatrix);
     }
     for (i = 0; i < 12; i++) {
         l = func_001281A0(i);

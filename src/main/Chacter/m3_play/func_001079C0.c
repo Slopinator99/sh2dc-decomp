@@ -3,7 +3,7 @@
 
 typedef struct { u8 b[0x20]; } Key;
 extern Key D_003FFAAC[];
-s32 func_001079C0(void) {
+s32 PlayerCheckKeyInputL180(void) {
     s32 i;
     Key *p;
 

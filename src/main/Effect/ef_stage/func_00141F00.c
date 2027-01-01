@@ -2,14 +2,14 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_00175770(void);
-void func_00141F00(s8 *dp) {
+s32 shRandI(void);
+void SetGunSmokeSTValue(s8 *dp) {
     s32 u, v;
     f32 b, a, c, d;
     f32 k;
     s8 *q;
 
-    switch (func_00175770() % 3) {
+    switch (shRandI() % 3) {
     case 0:
         u = 2;
         v = 7;

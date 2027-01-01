@@ -2,8 +2,8 @@
 #include "version.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_1F0D00(f32, s32);
-s32 func_2145D0();
+s32 ScreenEffectFadeStart(f32, s32);
+s32 EFCTDelRainDrop();
 extern s32 D_01F27E74;
 
 s32 func_01F25B10(void) {
@@ -13,8 +13,8 @@ s32 func_01F25B10(void) {
     temp_v0 = (signed char *)(*(volatile s32 *)0x3FF780);
     M2C_FIELD(temp_v0, f32 *, 0x164) = M2C_FIELD(temp_v0, f32 *, 0x168);
 #endif
-    func_1F0D00(0.0f, 1);
+    ScreenEffectFadeStart(0.0f, 1);
     D_01F27E74 = 0xE;
-    func_2145D0();
+    EFCTDelRainDrop();
     return 1;
 }

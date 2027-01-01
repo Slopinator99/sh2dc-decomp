@@ -10,14 +10,14 @@ struct CmdServStat
 	int last_id;
 	int clen;
 };
-int func_001C6B90();
-void func_0021E0E0();
-void func_0021E210();
+int fsGetStat();
+void printR_cmdserv();
+void printR_fileserv();
 extern s32 D_00375DE8;
 
-void func_0021E210(void) {
+void printR_fileserv(void) {
     CmdServStat sp10;
 
-    func_001C6B90(&sp10);
-    func_0021E0E0(&sp10, "fs", &D_00375DE8);
+    fsGetStat(&sp10);
+    printR_cmdserv(&sp10, "fs", &D_00375DE8);
 }

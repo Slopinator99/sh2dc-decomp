@@ -11,9 +11,9 @@ extern unsigned char D_01236266;
 extern char D_PAL_003B96C8[];
 extern char D_003C8B48[];
 int func_0029AF08(char *buf, const char *fmt, ...); /* sprintf */
-unsigned short *func_001773F0(char *s);            /* dicSetStr */
+unsigned short *dicSetStr(char *s);            /* dicSetStr */
 void func_001C1830(int a);
-void func_001C3D40(int a, unsigned short *s);       /* fontSetMes */
+void fontSetMes(int a, unsigned short *s);       /* fontSetMes */
 void func_002343F0(int x, int y, short z);
 
 void func_002345C0(signed char slot) {
@@ -29,6 +29,6 @@ void func_002345C0(signed char slot) {
     }
     func_001C1830(0);
     func_0029AF08(buf, V2001S("%s%d", "%s%d", D_PAL_003B96C8), D_01236266 ? "\\h" : D_003C8B48, n);
-    func_001C3D40(0, func_001773F0(buf));
+    fontSetMes(0, dicSetStr(buf));
     func_002343F0(0x48, 0x100, V2001S((D_01236266 ? 8 : 0) + 0x1B8, (D_01236266 ? 8 : 0) + 0x1B8, 0x1B8));
 }

@@ -7,40 +7,40 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x18]; void *unk18; s8 p1C[0x2F4]; void *unk310; } A; typedef struct { s8 p[0x4C]; s32 unk4C; } B;
 extern SubCharacter *D_0064FD94; extern s32 D_0045186C; extern volatile u32 D_10000000;
-void func_00130080(void); s32 func_0012A250(void); void func_0012AF40(B *, void *, void *, void *); void func_0012ADE0(B *); void func_0012B0E0(B *, void *); void func_0012B190(B *, void *); void func_0012B200(void);
-void *func_0012AC30(void *); void func_00128100(void *, void *); void func_00129FD0(B *, void *); void func_0012AC40(A *); void func_00130000(B *, void *); void func_00130200(void); void func_0012E050(B *, void *);
-s32 func_001303D0(void); void func_00131310(void); void func_001308D0(void); void func_0012A730(void); void func_001303F0(void); void func_00130420(void);
+void ModelCommonWorkFlip(void); s32 func_0012A250(void); void Model3UpdateMatrices(B *, void *, void *, void *); void sh2_Model3UpdateTextures(B *); void Model3UpdateEnvelopeMatrices(B *, void *); void Model3UpdateLightEnv(B *, void *); void Model3UpdateGlobalAmbient(void);
+void *Model3WorkClusterWeights(void *); void func_00128100(void *, void *); void Model3UpdateClusters(B *, void *); void Exec_ModelDraw_OVFunc(A *); void Model3DrawVu1Parts(B *, void *); void sh2gfw_Init_CharacterOT(void); void Model3DrawVu0Parts(B *, void *);
+s32 CharacterOt_IsEmpty(void); void sh2_Model_DummySyncOT(void); void sh2gfw_set_d1cid(void); void func_0012A730(void); void CharacterOt_ExecPre(void); void CharacterOt_ExecPost(void);
 void func_0012A930(A *a_, B *b_, void *c_, void *d_) { A *a; void *d; B *b; void *c; b = b_; d = d_; c = c_; a = a_; {
     void *t;
     D_10000000;
-    func_00130080();
+    ModelCommonWorkFlip();
     if (D_0064FD94->kind == 0x517) {
         D_0045186C = 0;
     } else {
         D_0045186C = func_0012A250();
     }
     t = a->unk18;
-    func_0012AF40(b, c, d, t);
-    func_0012ADE0(b);
-    func_0012B0E0(b, c);
-    func_0012B190(b, c);
-    func_0012B200();
+    Model3UpdateMatrices(b, c, d, t);
+    sh2_Model3UpdateTextures(b);
+    Model3UpdateEnvelopeMatrices(b, c);
+    Model3UpdateLightEnv(b, c);
+    Model3UpdateGlobalAmbient();
     if (b->unk4C) {
-        func_00128100(a->unk310, func_0012AC30(c));
+        func_00128100(a->unk310, Model3WorkClusterWeights(c));
     }
-    func_00129FD0(b, c);
-    func_0012AC40(a);
-    func_00130000(b, c);
-    func_00130200();
-    func_0012E050(b, c);
-    if (func_001303D0()) {
-        func_00131310();
-        func_001308D0();
+    Model3UpdateClusters(b, c);
+    Exec_ModelDraw_OVFunc(a);
+    Model3DrawVu1Parts(b, c);
+    sh2gfw_Init_CharacterOT();
+    Model3DrawVu0Parts(b, c);
+    if (CharacterOt_IsEmpty()) {
+        sh2_Model_DummySyncOT();
+        sh2gfw_set_d1cid();
     } else {
         func_0012A730();
-        func_001303F0();
-        func_00130420();
-        func_001308D0();
+        CharacterOt_ExecPre();
+        CharacterOt_ExecPost();
+        sh2gfw_set_d1cid();
     }
     D_10000000;
 }

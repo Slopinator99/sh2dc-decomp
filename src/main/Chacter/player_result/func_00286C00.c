@@ -3,7 +3,7 @@
 
 extern f32 D_012361F4;
 
-s32 func_00286C00(void) {
+s32 GameCalcRankClearTime(void) {
     f32 temp_f1;
     s32 var_v0;
 

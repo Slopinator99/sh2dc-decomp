@@ -6,7 +6,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x10]; s16 kind; s8 p12[0xE]; f32 x, y, z, w; f32 rx, ry; s8 p38[0x6C]; f32 unkA4; } S;
 typedef struct { S *p; s32 p4[2]; } E;
 extern s32 D_00406690; extern E D_00406790[];
-f32 func_00175440(f32); f32 func_001754F0(f32); void func_00125A90(s32 *, S *, s32, s32);
+f32 shSinF(f32); f32 shCosF(f32); void func_00125A90(s32 *, S *, s32, s32);
 static inline f32 dist3(register f32 *a, register f32 *b) {
     register f32 d;
     asm {
@@ -33,9 +33,9 @@ S *func_001264F0(S *p) {
     s32 res[16];
     s32 i;
 
-    pos[0] = p->x + 2500.0f * func_00175440(p->ry);
+    pos[0] = p->x + 2500.0f * shSinF(p->ry);
     pos[1] = p->unkA4;
-    pos[2] = p->z + 2500.0f * func_001754F0(p->ry);
+    pos[2] = p->z + 2500.0f * shCosF(p->ry);
     if (D_00406690 == 20) {
         return 0;
     }

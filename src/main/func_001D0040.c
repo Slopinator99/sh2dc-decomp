@@ -3,9 +3,9 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810;
-void func_00176040(u64, s32, s32, s32);
-void func_001761E0(u64, u64);
-void func_001760A0(void);
+void spkOpenDGiftag(u64, s32, s32, s32);
+void spkCloseOpenDGiftag(u64, u64);
+void spkCloseGiftag(void);
 static int func_001D0030(int a)
 {
   return (a + 0x800) << 4;
@@ -44,7 +44,7 @@ void func_001D0040(void)
   {
     for (j = 0; j < 8; j++)
     {
-      func_00176040(0x1000000000008000, 0xE, 0x80000005, 0);
+      spkOpenDGiftag(0x1000000000008000, 0xE, 0x80000005, 0);
       {
         u64 v_;
         PkU *p_;
@@ -61,7 +61,7 @@ void func_001D0040(void)
         D_0064D810 = (u64 *) (p_ + 1);
         p_->d = w_;
       }
-      func_001761E0(0x4400000000008000, 0x4410);
+      spkCloseOpenDGiftag(0x4400000000008000, 0x4410);
       {
         u64 v_;
         PkU *p_;
@@ -105,7 +105,7 @@ void func_001D0040(void)
           p_->d = w_;
         }
       }
-      func_001760A0();
+      spkCloseGiftag();
     }
 
   }

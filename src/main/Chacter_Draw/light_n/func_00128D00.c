@@ -3,12 +3,12 @@
 #include "types.h"
 
 u32 *func_001281A0(s32);
-s32 func_00134040();
-s32 func_00134070();
+s32 ktVu0ApplyMatrixXYZ1();
+s32 ktVu0ApplyMatrixXYZ0();
 s32 func_002BDE48();
 extern s32 D_010F6CD0;
 
-void func_00128D00(void) {
+void UpdateViewParams(void) {
     u8 sp30[0x40] __attribute__((aligned(16)));
     s32 var_s0;
     u32 *temp_v0;
@@ -26,8 +26,8 @@ void func_00128D00(void) {
         case 4:
         case 5:
         case 6:
-            func_00134040((u8 *)temp_v0 + 0x30, sp30, (u8 *)temp_v0 + 0x20);
-            func_00134070((u8 *)temp_v0 + 0x50, sp30, (u8 *)temp_v0 + 0x40);
+            ktVu0ApplyMatrixXYZ1((u8 *)temp_v0 + 0x30, sp30, (u8 *)temp_v0 + 0x20);
+            ktVu0ApplyMatrixXYZ0((u8 *)temp_v0 + 0x50, sp30, (u8 *)temp_v0 + 0x40);
             break;
         }
         var_s0 += 1;

@@ -8,12 +8,12 @@
 typedef struct { f32 x0, z0, x1, z1, cx, cz; s32 pad; } Box;
 extern Box *D_002D4320[];
 extern s32 D_002D4340[];
-s32 func_00144980(void);
-s32 func_00144AD0(void);
+s32 enGetPlace(void);
+s32 enGetMode(void);
 f32 *func_00145A10(s8 *);
 s32 func_001693F0(s8 *dp) {
-    Box *b = D_002D4320[func_00144980()];
-    s32 n = D_002D4340[func_00144980()];
+    Box *b = D_002D4320[enGetPlace()];
+    s32 n = D_002D4340[enGetPlace()];
     f32 *p;
     f32 x, z;
     s32 i;
@@ -22,7 +22,7 @@ s32 func_001693F0(s8 *dp) {
     V2001(register s8 *wa;, register f32 *ta;)
     register f32 d;
 
-    if (!(dp[4] & 4) || func_00144AD0() < 3 || n == 0 || b == NULL) {
+    if (!(dp[4] & 4) || enGetMode() < 3 || n == 0 || b == NULL) {
         return 0;
     }
     p = func_00145A10(dp);

@@ -12,9 +12,9 @@ typedef struct {
     char pad004[0x12C];
     float pt[4][4];         /* 0x130 */
 } Spray;
-void func_00215400(Line *l);
+void efRainDropDrawLINE(Line *l);
 
-int func_00215330(Spray *o) {
+int efRainDropDrawSpray(Spray *o) {
     Line l;
     int i;
     register Line *p;
@@ -43,7 +43,7 @@ int func_00215330(Spray *o) {
             ASM_REORDER
         }
         l.b[1] -= 10.0f;
-        func_00215400(p);
+        efRainDropDrawLINE(p);
         i++;
 #ifndef VERSION_2001
         asm { nop }

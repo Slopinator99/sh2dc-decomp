@@ -4,7 +4,7 @@
 #pragma opt_common_subs on
 extern volatile s32 D_1137708;
 extern volatile s32 D_1137710;
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_11377C4;
 extern volatile s32 D_3FF780;
@@ -19,10 +19,10 @@ s32 func_01F28650(void) {
     case 0:
         if (((u32) D_11377C4 >> 0x1F) & 1) {
             D_1137720 = 0xC;
-            D_1137718 = 0;
+            ev_s_step = 0;
         } else {
             D_1137720 = 0xB;
-            D_1137718 = 0;
+            ev_s_step = 0;
     asm { nop }
         }
         func_11FF20(D_3FF780, 1);
@@ -32,17 +32,17 @@ s32 func_01F28650(void) {
             if (D_1137710 != 0) {
                 D_1137708 = 0;
                 D_1137720 = 0xD;
-                D_1137718 = 0;
+                ev_s_step = 0;
             } else {
                 D_1137720 = 0xC;
-                D_1137718 = 0;
+                ev_s_step = 0;
             }
         }
         break;
     case 12:
         if (func_1B57F0(7, temp_a1) != 0) {
             D_1137720 = 0xD;
-            D_1137718 = 0;
+            ev_s_step = 0;
         }
         break;
     case 13:

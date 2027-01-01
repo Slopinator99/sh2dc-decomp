@@ -3,7 +3,7 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 func_0011EED0(u16 id) {
+s32 shCharacterAnimeOneFrameSize(u16 id) {
     u16 r;
 
     switch (id) {

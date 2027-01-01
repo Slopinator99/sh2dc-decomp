@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-u64 *func_0017CE80(u32 a, u32 b, u64 *p) {
+u64 *shdw_StencilBuf2Work(u32 a, u32 b, u64 *p) {
     s32 *w = (s32 *)p;
     f32 *f = (f32 *)p;
 

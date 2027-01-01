@@ -6,7 +6,7 @@ extern u32 D_11377B0[];
 extern s8 D_01F29680[][8];
 extern s8 D_01F296A0[][4];
 extern s8 D_1137C4C[];
-s32 func_175770(void);
+s32 shRandI(void);
 
 void func_01F28210(void) {
     s32 k;
@@ -36,7 +36,7 @@ void func_01F28210(void) {
                 break;
             }
         }
-        t = j + func_175770() % 7 + 1;
+        t = j + shRandI() % 7 + 1;
         p = &D_1137C4C[i];
         *p = t;
         t = *p;

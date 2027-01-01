@@ -5,10 +5,10 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 type, x04, x08, pad0C; f32 pos[4], dir[4]; f32 x30; s32 x34, x38, x3C; } Desc __attribute__((aligned(16)));
 typedef struct { s8 p[0x10]; f32 pos[4], dir[4]; } Elem; typedef struct { s32 enable, p4[3], step; f32 time; } Obj;
 typedef struct { s32 x0, x4, x8; } Hp; typedef struct { s8 p0[0x30]; Hp *p; s32 x34[3]; } Hit __attribute__((aligned(16)));
-void func_0027CCC0(Obj *, Elem *); s32 func_001B8E10(void); void func_00298670(void *, s32, s32); void func_002BDDA8(f32 *, f32 *, f32 *); void func_0013BA60(Hit *, s32, f32 *, f32 *);
-void func_002BDE38(f32 *, f32 *); void func_0025BF20(Desc *); s32 func_0025BFE0(void); u32 func_0024BCD0(s32, u32); s32 func_0024BD00(s32, u32, u32);
+void func_0027CCC0(Obj *, Elem *); s32 RoomNameJms(void); void func_00298670(void *, s32, s32); void func_002BDDA8(f32 *, f32 *, f32 *); void clCheckHitEyesOnlyFloor(Hit *, s32, f32 *, f32 *);
+void func_002BDE38(f32 *, f32 *); void HH_Effect_Object_Impact_Post(Desc *); s32 HH_Effect_Object_Infomeation_Get(void); u32 ObjectInstance_DesignateClassDescriptorAttach_Count(s32, u32); s32 ObjectInstanceHandle_Get_from_ClassDescriptor_and_AttachCount(s32, u32, u32);
 extern f32 D_003A7DC0[], D_003A7DD0[], D_003A7DE0[], D_003A7DF0, D_003A7E00[], D_003A7E10[], D_003A7E20[];
-u32 func_0027CCD0(void *pBlock, Elem *pE) {
+u32 HH_Class_Plural_Phenomenon_01(void *pBlock, Elem *pE) {
     u32 result = 1;
     Obj *o = pBlock;
     s32 room;
@@ -20,7 +20,7 @@ u32 func_0027CCD0(void *pBlock, Elem *pE) {
         o->step = 1;
         break;
     case 1:
-        room = func_001B8E10();
+        room = RoomNameJms();
         src_location = pE->pos;
         {
             Desc d;
@@ -37,7 +37,7 @@ u32 func_0027CCD0(void *pBlock, Elem *pE) {
 
             func_00298670(&hit_result, 0, 0x40);
             func_002BDDA8(e_pos, pE->pos, D_003A7DD0);
-            func_0013BA60(&hit_result, 0, pE->pos, e_pos);
+            clCheckHitEyesOnlyFloor(&hit_result, 0, pE->pos, e_pos);
             if (hit_result.p != 0 && hit_result.p->x8 != 6) {
                 check0 = 0;
             }
@@ -55,7 +55,7 @@ u32 func_0027CCD0(void *pBlock, Elem *pE) {
             func_002BDE38(dst_direction, D_003A7DC0);
                 d.x30 = 0.0f;
                 d.x38 = 1;
-                func_0025BF20(&d);
+                HH_Effect_Object_Impact_Post(&d);
             }
         }
         {
@@ -81,14 +81,14 @@ u32 func_0027CCD0(void *pBlock, Elem *pE) {
             func_002BDE38(dst_location, src_location);
             func_002BDE38(dst_direction, D_003A7DE0);
                 dst_location[1] = D_003A7DF0;
-                func_0025BF20(&d);
-                func_0025BF20(&d);
-                func_0025BF20(&d);
-                func_0025BF20(&d);
+                HH_Effect_Object_Impact_Post(&d);
+                HH_Effect_Object_Impact_Post(&d);
+                HH_Effect_Object_Impact_Post(&d);
+                HH_Effect_Object_Impact_Post(&d);
             }
         }
         {
-            s32 pInfo = func_0025BFE0();
+            s32 pInfo = HH_Effect_Object_Infomeation_Get();
             u32 cls;
             u32 check0 = 1;
             u32 splash_flag = 1;
@@ -105,7 +105,7 @@ u32 func_0027CCD0(void *pBlock, Elem *pE) {
                 check1 = 0;
             func_00298670(&hit_result, 0, 0x40);
             func_002BDDA8(e_pos, pE->pos, D_003A7E00);
-            func_0013BA60(&hit_result, 0, pE->pos, e_pos);
+            clCheckHitEyesOnlyFloor(&hit_result, 0, pE->pos, e_pos);
             if (hit_result.p != 0 && hit_result.p->x8 != 6) {
                 splash_flag = 0;
             }
@@ -160,18 +160,18 @@ u32 func_0027CCD0(void *pBlock, Elem *pE) {
                 break;
             }
             if (check0) {
-                u32 count_water = func_0024BCD0(pInfo, cls);
+                u32 count_water = ObjectInstance_DesignateClassDescriptorAttach_Count(pInfo, cls);
 
                 for (i = 0; i < count_water; i++) {
                     Desc d;
-                    s32 hInstance = func_0024BD00(pInfo, cls, i);
+                    s32 hInstance = ObjectInstanceHandle_Get_from_ClassDescriptor_and_AttachCount(pInfo, cls, i);
 
                     d.x04 = hInstance;
                     d.x08 = 0;
                     d.type = cls;
                     func_002BDE38(d.pos, pE->pos);
                     d.x38 = 1;
-                    func_0025BF20(&d);
+                    HH_Effect_Object_Impact_Post(&d);
                 }
                 if (splash_flag) {
                     Desc d;
@@ -186,7 +186,7 @@ u32 func_0027CCD0(void *pBlock, Elem *pE) {
                     dst_location[1] -= 200.0f;
                     d.x30 = 0.0f;
                     d.x38 = kind;
-                    func_0025BF20(&d);
+                    HH_Effect_Object_Impact_Post(&d);
                 }
             }
             if (check1) {
@@ -199,7 +199,7 @@ u32 func_0027CCD0(void *pBlock, Elem *pE) {
             d.type = 0x10;
             func_002BDE38(dst_location, src_location);
             func_002BDE38(dst_direction, D_003A7E20);
-                func_0025BF20(&d);
+                HH_Effect_Object_Impact_Post(&d);
             }
         }
         o->step = 2;

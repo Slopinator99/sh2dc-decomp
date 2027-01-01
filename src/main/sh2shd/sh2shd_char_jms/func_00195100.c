@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_00195100(s32 n) {
+s32 sh2shd_get_shape_no_red(s32 n) {
     switch (n) {
     case 12: return 0;
     case 13: return 1;

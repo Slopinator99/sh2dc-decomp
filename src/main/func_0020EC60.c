@@ -44,10 +44,10 @@ typedef struct {
     char pad394[2];
     char x396;              /* 0x396 */
 } MariaWork;
-void func_0020A1A0(int *p, int n);
-void func_0020A240(int a, MariaWork *w);
-void func_0020A260(int a, MariaWork *w);
-extern MariaWork D_011C1900;
+void mar_flg_on(int *p, int n);
+void mar_sub_st_set(int a, MariaWork *w);
+void mar_sub_flg_set(int a, MariaWork *w);
+extern MariaWork pmaria_sub_status_flag;
 extern SubCharacter *D_003FF780;
 
 void func_0020EC60(void) {
@@ -56,43 +56,43 @@ void func_0020EC60(void) {
     register float *d;
     register float *s;
 
-    D_011C1900.obj->xB0 = 0;
-    D_011C1900.obj->xAC = 0;
-    D_011C1900.x130 = 0;
-    D_011C1900.x374 = 0;
-    D_011C1900.x378 = 0;
-    D_011C1900.x370 = 0;
-    D_011C1900.x36C = 0;
-    D_011C1900.x368 = 0;
-    D_011C1900.x364 = 0;
-    D_011C1900.x35C = 0;
-    D_011C1900.x358 = 0;
-    D_011C1900.x384 = D_011C1900.x38F = 0;
-    D_011C1900.x396 = 0;
-    D_011C1900.x134 = 0;
-    D_011C1900.x38E = 0;
-    D_011C1900.x38C = 0;
-    D_011C1900.x138 = 0;
-    D_011C1900.x139 = 0;
-    D_011C1900.x13A = 0;
-    D_011C1900.x13B = 0;
-    D_011C1900.x13C = 0;
-    D_011C1900.x140 = 0;
-    D_011C1900.x144 = 0;
-    func_0020A1A0(&D_011C1900.x13C, 1);
-    func_0020A240(0, &D_011C1900);
-    func_0020A260(0, &D_011C1900);
-    func_0020A1A0(&D_011C1900.x140, 0x40);
-    D_011C1900.x393 = 1;
+    pmaria_sub_status_flag.obj->xB0 = 0;
+    pmaria_sub_status_flag.obj->xAC = 0;
+    pmaria_sub_status_flag.x130 = 0;
+    pmaria_sub_status_flag.x374 = 0;
+    pmaria_sub_status_flag.x378 = 0;
+    pmaria_sub_status_flag.x370 = 0;
+    pmaria_sub_status_flag.x36C = 0;
+    pmaria_sub_status_flag.x368 = 0;
+    pmaria_sub_status_flag.x364 = 0;
+    pmaria_sub_status_flag.x35C = 0;
+    pmaria_sub_status_flag.x358 = 0;
+    pmaria_sub_status_flag.x384 = pmaria_sub_status_flag.x38F = 0;
+    pmaria_sub_status_flag.x396 = 0;
+    pmaria_sub_status_flag.x134 = 0;
+    pmaria_sub_status_flag.x38E = 0;
+    pmaria_sub_status_flag.x38C = 0;
+    pmaria_sub_status_flag.x138 = 0;
+    pmaria_sub_status_flag.x139 = 0;
+    pmaria_sub_status_flag.x13A = 0;
+    pmaria_sub_status_flag.x13B = 0;
+    pmaria_sub_status_flag.x13C = 0;
+    pmaria_sub_status_flag.x140 = 0;
+    pmaria_sub_status_flag.x144 = 0;
+    mar_flg_on(&pmaria_sub_status_flag.x13C, 1);
+    mar_sub_st_set(0, &pmaria_sub_status_flag);
+    mar_sub_flg_set(0, &pmaria_sub_status_flag);
+    mar_flg_on(&pmaria_sub_status_flag.x140, 0x40);
+    pmaria_sub_status_flag.x393 = 1;
     p = D_003FF780;
-    D_011C1900.pos[0] = p->pos.x;
-    D_011C1900.pos[1] = p->pos.y;
-    D_011C1900.pos[2] = p->pos.z;
-    D_011C1900.pos[3] = p->pos.w;
+    pmaria_sub_status_flag.pos[0] = p->pos.x;
+    pmaria_sub_status_flag.pos[1] = p->pos.y;
+    pmaria_sub_status_flag.pos[2] = p->pos.z;
+    pmaria_sub_status_flag.pos[3] = p->pos.w;
     i = 0;
     while (i < 12) {
-        d = D_011C1900.hist[i];
-        s = D_011C1900.pos;
+        d = pmaria_sub_status_flag.hist[i];
+        s = pmaria_sub_status_flag.pos;
         asm {
             ASM_NOREORDER
             lq t7, 0(s)

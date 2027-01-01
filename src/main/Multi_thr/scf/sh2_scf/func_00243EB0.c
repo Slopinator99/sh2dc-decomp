@@ -1,7 +1,7 @@
 /* sh2ScfMakeDateStrByLocalTimeFromJST (src/Multi_thr/scf/sh2_scf.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_00244070();
+s32 sh2ScfMakeTimeStrFromRTC();
 
 typedef struct {
     u8 stat;
@@ -14,26 +14,26 @@ typedef struct {
     u8 year;
 } sceCdCLOCK;
 
-void func_00214360(sceCdCLOCK *);
-s32 func_00243DC0(u8);
-s32 func_00243E00(s8 *, s32, s32, s32);
+void ps2ScfGetLocalTimefromRTC(sceCdCLOCK *);
+s32 UtilBCDToDecimal(u8);
+s32 sh2ScfMakeDateStr(s8 *, s32, s32, s32);
 
-s32 func_00243EB0(s8 *datestr, sceCdCLOCK *rtc) {
+s32 sh2ScfMakeDateStrByLocalTimeFromJST(s8 *datestr, sceCdCLOCK *rtc) {
     sceCdCLOCK t;
     s32 year;
     s32 month;
     s32 day;
 
     t = *rtc;
-    func_00214360(&t);
-    year = func_00243DC0(t.year) + 2000;
-    month = func_00243DC0(t.month);
-    day = func_00243DC0(t.day);
+    ps2ScfGetLocalTimefromRTC(&t);
+    year = UtilBCDToDecimal(t.year) + 2000;
+    month = UtilBCDToDecimal(t.month);
+    day = UtilBCDToDecimal(t.day);
     if (t.year == 0x99 && rtc->year == 0) {
         year -= 100;
     }
     if (t.year == 0 && rtc->year == 0x99) {
         year += 100;
     }
-    return func_00243E00(datestr, year, month, day);
+    return sh2ScfMakeDateStr(datestr, year, month, day);
 }

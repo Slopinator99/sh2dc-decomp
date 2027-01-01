@@ -16,10 +16,10 @@ typedef struct {
     s8 pad24[0x9C];
     f32 pos[4];
 } Enemy;
-s32 func_0016C7F0(Enemy *);
-s32 func_001451B0(Enemy *);
-void func_0016DBC0(Enemy *);
-void func_001453F0(Enemy *);
+s32 enTYUCheckNearWall(Enemy *);
+s32 enCheckDamage(Enemy *);
+void enTY2CheckCreateCharacter(Enemy *);
+void enResetDamage(Enemy *);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -31,7 +31,7 @@ void func_0016D9C0(Enemy *arg0) {
 
     e = arg0;
     if (!arg0->state) {
-        if (!func_0016C7F0(e)) {
+        if (!enTYUCheckNearWall(e)) {
             return;
         }
         s = e->model->pos;
@@ -42,9 +42,9 @@ void func_0016D9C0(Enemy *arg0) {
         }
         e->state++;
     }
-    if (func_001451B0(e)) {
-        func_0016DBC0(e);
-        func_001453F0(e);
+    if (enCheckDamage(e)) {
+        enTY2CheckCreateCharacter(e);
+        enResetDamage(e);
         return;
     }
     e->flag = 0;

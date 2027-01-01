@@ -8,7 +8,7 @@ extern s32 D_00E56110;
 extern s32 D_00E56114;
 extern s32 D_00E56118;
 extern s32 D_00E56120;
-void func_00185A60(void)
+void sh2gfw_init_TexTrans_Manage_Table(void)
 {
   s32 temp_a2;
   s32 var_a1;

@@ -6,13 +6,13 @@ extern volatile u32 D_11377B0;
 extern volatile u32 D_11377C0;
 extern volatile u32 D_11377F0;
 extern s8 D_01F26790[];
-s32 func_1B8E10(void);
-void func_1B7130();
-void func_1B71B0();
-void func_135880();
-void func_19A640(s32);
-f32 func_19A270(s32, s32);
-void func_19A1B0(s32, f32);
+s32 RoomNameJms(void);
+void EvDispControlModelEntry();
+void EvDispControlModelExec();
+void clAddDynamicWall();
+void SeStop(s32);
+f32 Se2dManageDataTimer(s32, s32);
+void Se2dManageDataVolumeChange(s32, f32);
 
 void func_01F25F00(void) {
     Req r;
@@ -22,32 +22,32 @@ void func_01F25F00(void) {
     f32 h;
 
     r.a = 0;
-    switch (func_1B8E10()) {
+    switch (RoomNameJms()) {
     case 0x10:
-        func_1B7130(&r, 0x19, ((D_11377B0 >> 25) & 1) ? -1 : 0);
+        EvDispControlModelEntry(&r, 0x19, ((D_11377B0 >> 25) & 1) ? -1 : 0);
         break;
     case 0x20:
-        func_1B7130(&r, 0x6E, ((D_11377B0 >> 26) & 1) ? -1 : 0);
+        EvDispControlModelEntry(&r, 0x6E, ((D_11377B0 >> 26) & 1) ? -1 : 0);
         break;
     case 0x21:
         if (!((D_11377C0 >> 20) & 1)) {
-            func_135880(D_01F26790);
+            clAddDynamicWall(D_01F26790);
         }
         f = D_11377C0;
         if (!((f >> 21) & 1) && ((f >> 20) & 1)) {
             D_11377C0 = f | 0x200000;
-            func_19A640(0x2716);
+            SeStop(0x2716);
         }
-        v = func_19A270(0x2716, 0);
+        v = Se2dManageDataTimer(0x2716, 0);
         if (!(v < 0.0f)) {
             if ((D_11377C0 >> 20) & 1) {
                 g = 1.0f - v / 3.4000001f;
             } else {
                 g = v / 2.20000005f;
             }
-            func_19A1B0(0x2716, g);
+            Se2dManageDataVolumeChange(0x2716, g);
         }
-        v = func_19A270(0x3E95, 0);
+        v = Se2dManageDataTimer(0x3E95, 0);
         if (!(v < 0.0f)) {
             h = 4.5f;
             if (v < h) {
@@ -55,12 +55,12 @@ void func_01F25F00(void) {
             } else {
                 g = 1.0f - (v - h) / 1.5f;
             }
-            func_19A1B0(0x3E95, g);
+            Se2dManageDataVolumeChange(0x3E95, g);
             if (g < 0.0f) {
                 D_11377F0 |= 0x4000;
             }
         }
         break;
     }
-    func_1B71B0(&r);
+    EvDispControlModelExec(&r);
 }

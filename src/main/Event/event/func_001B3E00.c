@@ -3,8 +3,8 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_001B8E10(void);
-extern s32 *D_011377A0;
+s32 RoomNameJms(void);
+extern s32 *stage;
 extern u32 D_011377B4;
 extern u32 D_011377B8;
 extern u32 D_011377C0;
@@ -12,13 +12,13 @@ extern u32 D_011377C4;
 extern u32 D_011377DC;
 extern s8 *D_003FF780;
 
-s32 func_001B3E00(void) {
+s32 EventProgressCheck(void) {
     s32 room;
     s32 crd;
     s32 f;
 
-    room = func_001B8E10();
-    crd = D_011377A0[9];
+    room = RoomNameJms();
+    crd = stage[9];
     if (crd == 6 && !(D_011377B4 & 1)) {
         return 1;
     }

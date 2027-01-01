@@ -4,14 +4,14 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x20A52]; u16 m[10][64]; } FD;
-extern char D_01148FC0[], D_01169A1A[]; typedef struct { s8 p[0x74]; void *q; s8 r[8]; } FT; extern FT D_002E45C0[]; extern s8 D_01149040[]; extern u32 D_01149020[]; extern s32 D_0116A56C, D_0116A568, D_0116A570, D_0116906C, D_0116A550, D_0116A554, D_0116A548, D_0116A54C, D_0116A538, D_0116A53C; extern u32 D_0116A540, D_0116A544; extern s16 D_011699E8, D_0116A532, D_011699EA, D_01169086[];
-void func_00175B70(void *, s32); void func_001BE010(void); s32 func_001BE150(u16); void func_002984B8(void *, void *, s32);
-FD *func_001BDD30(void) {
+extern char D_01148FC0[], D_01169A1A[]; typedef struct { s8 p[0x74]; void *q; s8 r[8]; } FT; extern FT D_002E45C0[]; extern s8 D_01149040[]; extern u32 D_01149020[]; extern s32 D_0116A56C, D_0116A568, D_0116A570, oddeven, D_0116A550, D_0116A554, D_0116A548, D_0116A54C, D_0116A538, D_0116A53C; extern u32 D_0116A540, D_0116A544; extern s16 MFontData, D_0116A532, D_011699EA, D_01169086[];
+void shQzero(void *, s32); void fontClear(void); s32 fontLoad(u16); void func_002984B8(void *, void *, s32);
+FD *fontInit(void) {
     s32 i;
     u16 defmes[8] = { 0x112, 0xD89, 0x95C, 0xADF, 0x172, 0x113, 0xFFFF, 0x8000 };
     u16 c;
     s32 o;
-    func_00175B70(D_01148FC0, 0x215B8);
+    shQzero(D_01148FC0, 0x215B8);
     ((volatile FT *)D_002E45C0)[0].q = D_01149040;
     ((volatile FT *)D_002E45C0)[1].q = D_01149020;
     D_01149020[0] = 0;
@@ -21,9 +21,9 @@ FD *func_001BDD30(void) {
     D_0116A56C = 0;
     D_0116A568 = 0;
     D_0116A570 = 0xFFFFFF;
-    func_001BE010();
-    D_011699E8 = -1;
-    D_0116906C = 1;
+    fontClear();
+    MFontData = -1;
+    oddeven = 1;
     for (i = 0; i < 10; i++) {
         func_002984B8(D_01148FC0 + i * 128 + 0x20A52, defmes, 0x10);
         *(u16 *)&D_01169A1A[i * 128] += (u16)i;
@@ -44,11 +44,11 @@ FD *func_001BDD30(void) {
     while ((c = *str++) != 0xFFFF) {
         if (c == 0xFFFD) {
             while (*(s16 *)(D_01148FC0 + (o = 0x20A2A)) % 25) {
-                func_001BE150(0);
+                fontLoad(0);
                 D_01169086[D_011699EA] = 0x7FFF;
             }
         } else {
-            func_001BE150(c);
+            fontLoad(c);
             D_01169086[D_011699EA] = 0x7FFF;
         }
     }

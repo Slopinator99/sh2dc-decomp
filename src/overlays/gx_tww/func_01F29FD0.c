@@ -16,16 +16,16 @@ extern f32 D_01F2E8D0[3];
 extern f32 D_2D6C30[4];
 extern u8 D_2D6E00[4];
 extern u8 D_2D6E30[4];
-void func_17C350(f32);
-void func_17C360(f32);
-void func_17C370(f32);
-void func_17C380();
+void sh2gfw_Set_Fogfar(f32);
+void sh2gfw_Set_FogNear(f32);
+void sh2gfw_Set_FogMax(f32);
+void sh2gfw_Set_FogMin();
 void func_2BDE38(f32 *, f32 *);
 void func_2BDC48(f32 *, f32 *);
-void func_183AE0(f32 *, f32 *, s32);
-void func_1724F0(s32, s32, s32, s32);
-void func_17BED0(s32, s32, s32, s32);
-void func_17BE90(s32, s32, s32);
+void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
+void fogSetColor(s32, s32, s32, s32);
+void kari_sh2setGS_clearcolor(s32, s32, s32, s32);
+void kari_sh2setGS_fogcolor(s32, s32, s32);
 
 /* tu_context stands for an earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
@@ -39,10 +39,10 @@ void func_01F29FD0(f32 t) {
     s32 i;
     u8 c;
 
-    func_17C350(D_01F2E820);
-    func_17C360(D_01F2E824);
-    func_17C370(D_01F2E828);
-    func_17C380(D_01F2E82C);
+    sh2gfw_Set_Fogfar(D_01F2E820);
+    sh2gfw_Set_FogNear(D_01F2E824);
+    sh2gfw_Set_FogMax(D_01F2E828);
+    sh2gfw_Set_FogMin(D_01F2E82C);
     D_2D6B38 = 7500.0f;
     t = func_01F29FA0(1.0f, 0.0f, 300.0f, 0.0f, t);
     for (i = 0; i < 3; i++) {
@@ -58,16 +58,16 @@ void func_01F29FD0(f32 t) {
         { f32 q3 = 0.0f; f32 q2 = 1.0f; w[i] = func_01F29FA0(D_01F2E830[i], D_01F2E850[i], q2, q3, t); }
     }
     func_2BDC48(w, w);
-    func_183AE0(w, v, 1);
+    sh2gfw_Set_PallarelLight(w, v, 1);
     for (i = 0; i < 4; i++) {
         { f32 q1 = 128.0f; f32 q3 = 0.0f; v[i] = func_01F29FA0(D_01F2E8C0[i], q1, 1.0f, q3, t); }
     }
-    func_1724F0((u32)(v[0]), (u32)(v[1]), (u32)(v[2]), (u32)(v[3]));
+    fogSetColor((u32)(v[0]), (u32)(v[1]), (u32)(v[2]), (u32)(v[3]));
     for (i = 0; i < 3; i++) {
         { f32 q3 = 0.0f; f32 q2 = 1.0f; c = (u32)(func_01F29FA0(D_01F2E8D0[i], 125.0f, q2, q3, t)); }
         D_2D6E00[i] = c;
         D_2D6E30[i] = c;
     }
-    func_17BED0(D_2D6E30[0], D_2D6E30[1], D_2D6E30[2], D_2D6E30[3]);
-    func_17BE90(D_2D6E00[0], D_2D6E00[1], D_2D6E00[2]);
+    kari_sh2setGS_clearcolor(D_2D6E30[0], D_2D6E30[1], D_2D6E30[2], D_2D6E30[3]);
+    kari_sh2setGS_fogcolor(D_2D6E00[0], D_2D6E00[1], D_2D6E00[2]);
 }

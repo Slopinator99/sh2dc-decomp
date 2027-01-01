@@ -4,7 +4,7 @@
 s32 D_011800D8;
 int D_011800E0;
 s32 D_011800E8;
-unsigned int D_011800F0[2];
+unsigned int chz_mrk_dat_hotel_gbb[2];
 int D_011800F8;
 s32 D_01180150;
 s32 D_01180158;

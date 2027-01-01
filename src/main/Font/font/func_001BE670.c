@@ -4,9 +4,9 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 x, y, w, h, u, v; u32 c0, c1; s16 uw, uh; } G; typedef struct { s16 x, y, w, h, u, v; u32 c0, c1; } F; typedef struct { s16 a, b; } Sz;
-extern char D_01148FC0[]; extern u16 D_01169F2E, D_01169F2C; extern s16 D_011699EE, D_011699EC, D_011699F6, D_01169074, D_01169076; extern G *D_01169F24; extern F *D_01169F20; extern s32 D_01169064, D_0116904C, D_01169050, D_01169048; extern u32 D_0116906C; extern Sz D_002E45A0[];
-s32 func_001BE150(u16);
-void func_001BE670(u16 code, u16 x, u16 y) {
+extern char D_01148FC0[]; extern u16 D_01169F2E, D_01169F2C; extern s16 D_011699EE, D_011699EC, D_011699F6, D_01169074, D_01169076; extern G *D_01169F24; extern F *D_01169F20; extern s32 D_01169064, D_0116904C, D_01169050, D_01169048; extern u32 oddeven; extern Sz D_002E45A0[];
+s32 fontLoad(u16);
+void fontSet(u16 code, u16 x, u16 y) {
     G *g;
     F *f;
     s32 num;
@@ -14,9 +14,9 @@ void func_001BE670(u16 code, u16 x, u16 y) {
 #ifdef VERSION_PAL
     y = PAL_Y(y);
 #endif
-    if (D_0116906C & 0x800) {
+    if (oddeven & 0x800) {
         if (*(s16 *)(D_01148FC0 + (o = 0x20A2E)) < D_01169F2E) {
-            num = func_001BE150(code);
+            num = fontLoad(code);
             g = &D_01169F24[D_011699EE];
             g->x = (s16)x * 16;
             g->y = (s16)y * 16;
@@ -32,7 +32,7 @@ void func_001BE670(u16 code, u16 x, u16 y) {
         }
     } else {
         if (*(s16 *)(D_01148FC0 + (o3 = 0x20A2C)) < D_01169F2C) {
-            num = func_001BE150(code);
+            num = fontLoad(code);
             f = &D_01169F20[D_011699EC];
             f->x = (s16)x * 16;
             f->y = (s16)y * 16;

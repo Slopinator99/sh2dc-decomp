@@ -8,7 +8,7 @@ typedef struct {
 extern SndMap D_002E1F10[];
 extern s32 D_010F18D0;
 
-s32 func_0019BD50(s32 arg0) {
+s32 SeChange2Dto3D(s32 arg0) {
     s32 i;
 
     if (arg0 >= 0x9C40) {

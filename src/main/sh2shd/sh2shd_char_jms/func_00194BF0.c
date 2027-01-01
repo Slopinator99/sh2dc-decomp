@@ -2,7 +2,7 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_00194BF0(s32 n) {
+s32 sh2shd_get_shape_no_p_mar(s32 n) {
     switch (n) {
     case 22: return 0;
     case 20: return 1;

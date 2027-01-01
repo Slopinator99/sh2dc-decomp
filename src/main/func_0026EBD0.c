@@ -10,7 +10,7 @@ typedef struct { s16 x0, x2, x4, x6; s32 x8; } Ent;
 typedef struct { Img *x0; s16 x4, x6, x8, xA, xC, xE; } Tb;
 typedef struct { u16 *x0; s16 x4, x6, x8, xA; f32 xC, x10; Ent e[16]; Tb t[16]; } Sub;
 extern Sub D_0120E160; extern u16 D_0116907E; extern s16 D_01169080; extern s32 D_0116A56C;
-u16 *func_001C3FE0(u16 *, u16); s32 func_001C0280(u16 *, s32, s32, s32, s32); void func_001BE010(void); void func_001BE0B0(s32, s32, s32); s32 func_00195B70(void); void func_00176530(u16); void func_00176580(void *, s16, s16, s16, s16, s16, s16, s16); void func_00176820(void); void func_00176040(u64, s32, s32, u16); void func_001760A0(void); void func_001761E0(u64, s32);
+u16 *fontGetMesAdr(u16 *, u16); s32 fontPrintWord(u16 *, s32, s32, s32, s32); void fontClear(void); void fontSetStreamMax(s32, s32, s32); s32 sh2gfw_Get_BaseTBP0for2D(void); void func_00176530(u16); void func_00176580(void *, s16, s16, s16, s16, s16, s16, s16); void spkEndEnvLoadImage(void); void spkOpenDGiftag(u64, s32, s32, u16); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, s32);
 static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
  cvt.w.s f, f
  mfc1 r, f
@@ -35,7 +35,7 @@ s32 func_0026EBD0(f32 dt) {
     if (G.x10 <= 0.0f && G.x6 < *G.x0) {
         e = &G.e[G.x8];
         if (G.x6 == 0) e->x0 = 0x200; else e->x0 = e[-1].x0 + e[-1].x4 + 2;
-        p = func_001C3FE0(G.x0, G.x6);
+        p = fontGetMesAdr(G.x0, G.x6);
         if ((*p & 0xFFF0) == 0xFFE0) {
             s2 = 0;
             e->x8 = *p & 0xF; e->x2 = G.t[*p & 0xF].x8; p++;
@@ -50,7 +50,7 @@ s32 func_0026EBD0(f32 dt) {
             if ((*p & 0xFE00) == 0xF800) { G.x10 += (f32)(*p & 0x1FF); e->x0 += *(s16 *)p & 0x1FF; p++; }
             else if (*p == 0x8000 && ((u8 *)p)[2] >> 1 == 0x7C) { G.x10 += (f32)(((u8 *)p)[3] + ((((u8 *)p)[2] & 1) << 8)); { s16 h = ((u8 *)p)[2] & 1; s32 k = h << 8; e->x0 += ((u8 *)p)[3] + k; } }
             e->x8 = (s32)p;
-            func_001C0280(p, 0x100, e->x0, 1, 0);
+            fontPrintWord(p, 0x100, e->x0, 1, 0);
             e->x4 = e->x2 = D_0116907E;
         }
         G.x6++; G.x8++; G.x10 += (f32)(e->x4 + 2);
@@ -58,15 +58,15 @@ s32 func_0026EBD0(f32 dt) {
     w = G.e[0].x0 + G.e[0].x2;
     if ((s16)s1 + w <= 0) {
         s2 = w - 0x200; G.x4++; G.x8--; e = G.e;
-        func_001BE010(); D_01169080 = PAL(0x40, 0x25); func_001BE0B0(0x280, 0, 0x64);
+        fontClear(); D_01169080 = PAL(0x40, 0x25); fontSetStreamMax(0x280, 0, 0x64);
         for (i = 0; i < G.x8; i++, e++) {
             e->x0 = e[1].x0 - s2; e->x2 = e[1].x2; e->x4 = e[1].x4; e->x8 = e[1].x8;
-            if (e->x8 >= 10) func_001C0280((u16 *)e->x8, 0x100, e->x0, 1, 0);
+            if (e->x8 >= 10) fontPrintWord((u16 *)e->x8, 0x100, e->x0, 1, 0);
         }
         s1 = s1 + s2; G.xC = (f32)s1;
-        if (G.x4 >= *G.x0) { func_001BE010(); D_0116A56C = 0; return 1; }
+        if (G.x4 >= *G.x0) { fontClear(); D_0116A56C = 0; return 1; }
     }
-    n = 0; tbp = func_00195B70(); e = G.e;
+    n = 0; tbp = sh2gfw_Get_BaseTBP0for2D(); e = G.e;
     for (i = 0; i < G.x8; i++, e++) {
         if (e->x8 < 10) {
             for (s2 = 0; s2 < n; s2++) if (imgs[s2] == G.t[e->x8].x0) break;
@@ -82,12 +82,12 @@ s32 func_0026EBD0(f32 dt) {
             if (clut->x4 == 0) func_00176580((u8 *)clut + clut->x8, 0x3600, 4, 0, 0, 0, clut->xE, clut->xF);
             else func_00176580((u8 *)clut + clut->x8, 0x3600, 4, 2, 0, 0, 0x100, 1);
         }
-        func_00176820(); func_00176040(0x1000000000008000ULL, 0xE, -1, i + 0x10);
+        spkEndEnvLoadImage(); spkOpenDGiftag(0x1000000000008000ULL, 0xE, -1, i + 0x10);
         PK0 PK(0x3F)
         if (img->x19 >= 0x13) { if (clut->x4 == 0) { TEX(0x2006C004) PK(6) } else { TEX(0x2096C004) PK(6) } }
         else { TEX(4) PK(6) }
         PK0 PK(0x14) PK(0x30000) PK(0x47) PK(5) PK(8) PK(0x116) PK0 PK(0x80808080) PK(1)
-        func_001761E0(0x4400000000008000ULL, 0x53D3);
+        spkCloseOpenDGiftag(0x4400000000008000ULL, 0x53D3);
         for (e = G.e, s2 = 0; s2 < G.x8; s2++, e++) {
             if (e->x8 < 10 && i == idx[s2]) {
                 Tb *t = &G.t[e->x8];
@@ -97,7 +97,7 @@ s32 func_0026EBD0(f32 dt) {
                 PK(pk3(0, (t->x4 + 0x700 + t->x6) << 4, (t->x8 + (e->x0 + 0x700 - (s16)s1)) << 4))
             }
         }
-        func_001760A0();
+        spkCloseGiftag();
     }
     D_0116A56C = ftoi(PAL(16.0f * G.xC, 8.0f * (16.0f * G.xC) / 7.0f));
     return 0;

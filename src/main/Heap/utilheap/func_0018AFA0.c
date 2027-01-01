@@ -18,7 +18,7 @@ typedef struct {
     Blk *last;
 } Heap;
 
-void func_0018AFA0(Blk *n) {
+void utilHeapFree(Blk *n) {
     Blk *b;
     Heap *h;
     Blk *v;

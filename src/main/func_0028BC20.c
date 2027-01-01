@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_001B8E10();
+s32 RoomNameJms();
 extern u32 D_01137804;
 extern u32 D_01137808;
 
@@ -9,7 +9,7 @@ s32 func_0028BC20(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    temp_v0 = func_001B8E10();
+    temp_v0 = RoomNameJms();
     switch (temp_v0) {
     case 0xC0:
         var_s0 = (D_01137804 >> 5) & 1;

@@ -2,9 +2,9 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_001CD840(s32, s16, s32);
+s32 titleDrawSprite(s32, s16, s32);
 s32 func_001CE990();
-s32 func_001CEB10();
+s32 titleChangeSpriteColor2();
 s32 func_001CEFB0();
 extern s16 D_003669C8;
 extern s16 D_003669CA;
@@ -19,7 +19,7 @@ void func_001CE6F0(void) {
 
     func_001CEFB0(D_0117FD08);
     D_003669CA -= 7;
-    func_001CEB10(0xB);
+    titleChangeSpriteColor2(0xB);
     if (D_0117FD08 == 1) {
         var_a0 = -0xF4;
         D_003669C8 = 0x1FC;
@@ -27,18 +27,18 @@ void func_001CE6F0(void) {
         var_a0 = -0xC6;
         D_003669C8 = 0x198;
     }
-    func_001CD840(var_a0, (D_0117FD08 << 5) + 0x1E, 0xB);
+    titleDrawSprite(var_a0, (D_0117FD08 << 5) + 0x1E, 0xB);
     D_003669CA += 7;
 #if defined(VERSION_PAL) || defined(VERSION_KR)
     if (mode != 2) {
-        func_001CD840(-0xB4, 0x3B, 0x13);
+        titleDrawSprite(-0xB4, 0x3B, 0x13);
     }
     if (mode != 1) {
-        func_001CD840(-0x94, 0x5B, 0x14);
+        titleDrawSprite(-0x94, 0x5B, 0x14);
     }
 #else
-    func_001CD840(-0xB4, 0x3B, 0x13);
-    func_001CD840(-0x94, 0x5B, 0x14);
+    titleDrawSprite(-0xB4, 0x3B, 0x13);
+    titleDrawSprite(-0x94, 0x5B, 0x14);
 #endif
     func_001CE990(0);
 }

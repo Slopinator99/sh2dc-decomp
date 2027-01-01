@@ -3,8 +3,8 @@
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x138C0], x138C0[0x10]; struct { u16 fbp : 9; } h138D0; s8 q[0x26]; struct { u16 fbp : 9; } h138F8; s8 r[0x26], x13920[0xF0], x13A10[4]; } Db; typedef struct { s32 x0, x4; } Vq;
-extern volatile s32 D_01222F20, D_01222F08, D_01222E90, D_01222F10, D_01222F28, D_01223358, D_01222F18, D_01224648, D_01222EB4; extern Db *D_01222F00; extern s8 D_01223360[], D_01222F40[], D_01223470[]; extern s32 D_01223340;
-void *func_002A69D8(s32); s32 func_002A81D8(s32, s32); Vq *func_00283C90(s8 *); void func_002A8530(u32, s32, s32, s16); void func_002A80E0(s8 *, s32); void func_00280810(s8 *, u16); void func_002A92D0(s32); void func_002A6D28(void *, void *); void func_0027E700(s8 *, s32, s32, s32, s32); void func_0027E760(s32); void func_00280590(s8 *, u16); void func_002808D0(s8 *); void func_00175EB0(void); s32 func_00280330(void); s8 *func_001C37B0(s32, s32); s8 *func_001C26C0(void); s8 *func_001C3830(void); void func_00283D00(s8 *);
+extern volatile s32 D_01222F20, D_01222F08, D_01222E90, D_01222F10, D_01222F28, D_01223358, D_01222F18, D_01224648, D_01222EB4; extern Db *D_01222F00; extern s8 D_01223360[], Movpictag[], sys_mpeg[]; extern s32 D_01223340;
+void *func_002A69D8(s32); s32 func_002A81D8(s32, s32); Vq *voBufGetTag(s8 *); void func_002A8530(u32, s32, s32, s16); void func_002A80E0(s8 *, s32); void SetDrawFBP(s8 *, u16); void func_002A92D0(s32); void func_002A6D28(void *, void *); void cscVu1Xyz2offset(s8 *, s32, s32, s32, s32); void cscVu1Kick(s32); void MovePicture(s8 *, u16); void SetUndoXYOFFSET(s8 *); void spkResetOT(void); s32 pssDrawSubTitle(void); s8 *fontTexLoad(s32, s32); s8 *func_001C26C0(void); s8 *fontAfterEnv(void); void voBufDecCount(s8 *);
 extern s32 D_01222EBC;
 static inline void EI(void) {
     asm {
@@ -12,7 +12,7 @@ static inline void EI(void) {
         ei
     }
 }
-s32 func_0027FCB0(void) {
+s32 vblankHandler(void) {
     void *s0;
     void *s1;
     Vq *p;
@@ -27,7 +27,7 @@ s32 func_0027FCB0(void) {
         D_01222F10++;
         D_01222F28 = func_002A81D8(1, 0);
         if (D_01222F28 == 0) {
-            p = func_00283C90(D_01223360);
+            p = voBufGetTag(D_01223360);
             if (p == 0) {
                 D_01223358 = D_01223358 + 1;
                 EI();
@@ -37,8 +37,8 @@ s32 func_0027FCB0(void) {
             /* 30 pictures a second on a 25 Hz display: every sixth one is dropped */
             if (D_01222EBC % 6 == 0) {
                 D_01222EBC++;
-                func_00283D00(D_01223360);
-                p = func_00283C90(D_01223360);
+                voBufDecCount(D_01223360);
+                p = voBufGetTag(D_01223360);
                 if (p == 0) {
                     D_01223358 = D_01223358 + 1;
                     EI();
@@ -54,52 +54,52 @@ s32 func_0027FCB0(void) {
             func_002A8530(adr, 0x800, 0x800, D_01222F20 ^ 1);
             if (D_01222F20 != 0 && p->x0 == 2) {
                 func_002A80E0(D_01222F00->x138C0, 0);
-                func_00280810(D_01222F40, 0x100);
+                SetDrawFBP(Movpictag, 0x100);
                 func_002A92D0(0);
-                func_002A6D28(s1, D_01222F40);
-                func_0027E700(D_01223470, D_01223340, 0, 0x7000, 0x7000);
-                func_0027E760(p->x4);
+                func_002A6D28(s1, Movpictag);
+                cscVu1Xyz2offset(sys_mpeg, D_01223340, 0, 0x7000, 0x7000);
+                cscVu1Kick(p->x4);
                 p->x0 = 1;
                 func_002A81D8(0, 0);
-                func_00280810(D_01222F40, D_01222F00->h138F8.fbp PAL(- 8, ));
+                SetDrawFBP(Movpictag, D_01222F00->h138F8.fbp PAL(- 8, ));
                 func_002A92D0(0);
-                func_002A6D28(s1, D_01222F40);
+                func_002A6D28(s1, Movpictag);
                 func_002A81D8(0, 0);
-                func_00280590(D_01222F40, 0x100);
-                func_002A6D28(s1, D_01222F40);
+                MovePicture(Movpictag, 0x100);
+                func_002A6D28(s1, Movpictag);
             } else if (D_01222F20 == 0 && p->x0 == 1) {
                 func_002A80E0(D_01222F00->x138C0, 1);
-                func_00280810(D_01222F40, 0x140);
+                SetDrawFBP(Movpictag, 0x140);
                 func_002A92D0(0);
-                func_002A6D28(s1, D_01222F40);
-                func_0027E700(D_01223470, D_01223340, 1, 0x7000, 0x7000);
-                func_0027E760(p->x4);
+                func_002A6D28(s1, Movpictag);
+                cscVu1Xyz2offset(sys_mpeg, D_01223340, 1, 0x7000, 0x7000);
+                cscVu1Kick(p->x4);
                 p->x0 = 0;
                 D_01222F18 = 1;
                 func_002A81D8(0, 0);
-                func_00280810(D_01222F40, D_01222F00->h138D0.fbp PAL(- 8, ));
+                SetDrawFBP(Movpictag, D_01222F00->h138D0.fbp PAL(- 8, ));
                 func_002A92D0(0);
-                func_002A6D28(s1, D_01222F40);
+                func_002A6D28(s1, Movpictag);
                 func_002A81D8(0, 0);
-                func_00280590(D_01222F40, 0x140);
-                func_002A6D28(s1, D_01222F40);
+                MovePicture(Movpictag, 0x140);
+                func_002A6D28(s1, Movpictag);
             }
             func_002A81D8(0, 0);
             if (D_01222F20 & 1) {
-                func_002808D0(D_01222F40);
-                func_002A6D28(s1, D_01222F40);
+                SetUndoXYOFFSET(Movpictag);
+                func_002A6D28(s1, Movpictag);
                 func_002A81D8(0, 0);
             }
-            func_00175EB0();
-            if (func_00280330() != 0) {
-                t = func_001C37B0(0x3000, 0x3600);
+            spkResetOT();
+            if (pssDrawSubTitle() != 0) {
+                t = fontTexLoad(0x3000, 0x3600);
                 func_002A92D0(0);
                 func_002A6D28(s0, t);
                 func_002A81D8(0, 0);
                 t = func_001C26C0();
                 func_002A92D0(0);
                 func_002A6D28(s0, t);
-                func_002A6D28(s0, func_001C3830());
+                func_002A6D28(s0, fontAfterEnv());
                 func_002A81D8(0, 0);
             }
         }
@@ -107,7 +107,7 @@ s32 func_0027FCB0(void) {
         D_01222F10++;
         D_01222F28 = func_002A81D8(1, 0);
         if (D_01222F28 == 0) {
-            q = func_00283C90(D_01223360);
+            q = voBufGetTag(D_01223360);
             if (q == 0) {
                 D_01223358 = D_01223358 + 1;
                 EI();
@@ -121,7 +121,7 @@ s32 func_0027FCB0(void) {
             }
         }
         if (D_01222F18 != 0) {
-            func_00283D00(D_01223360);
+            voBufDecCount(D_01223360);
             D_01222F18 = 0;
         }
     }

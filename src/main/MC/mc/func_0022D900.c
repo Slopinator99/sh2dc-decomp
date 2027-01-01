@@ -7,7 +7,7 @@ extern s8 D_003776F0;
 extern s8 *D_011F3300;
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-void func_0022D900(s64 arg0)
+void mcJoinDirName(s64 arg0)
 {
     s8 *d;
     s8 *s;
@@ -33,7 +33,7 @@ void func_0022D900(s64 arg0)
     *d = 0;
 }
 #else
-void func_0022D900(s64 arg0) {
+void mcJoinDirName(s64 arg0) {
     s8 *var_v1;
     s8 *var_a1;
     s8 temp_v0;

@@ -2,7 +2,7 @@
 #include "types.h"
 
 s8 D_01148FF0[48];
-s32 D_01180280[16];
+s32 FjFontTexMan[16];
 
 typedef struct { s32 unk0; u16 unk4; s8 p6[0x2A]; s32 unk30; void *unk34; s32 p38[2]; } C;
 C D_011802C0;

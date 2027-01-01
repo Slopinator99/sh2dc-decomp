@@ -6,4 +6,4 @@ QWord D_01181300[16]; /* packet */
 
 QWord D_01181400[4]; /* packet */
 
-s32 D_01181440[65536];
+s32 dbg_font_uv[65536];

@@ -17,9 +17,9 @@ struct TexTable_List
 	int pad;
 	TexTable_Element list_element[16];
 };
-void func_00185CC0();
+void SetTexture2table();
 
-void func_00185CC0(TexTable_List *pTL, s8 *pTexMan, s32 mark) {
+void SetTexture2table(TexTable_List *pTL, s8 *pTexMan, s32 mark) {
     s32 temp_v1;
 
     temp_v1 = pTL->list_tail;

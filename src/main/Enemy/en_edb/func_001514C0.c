@@ -391,8 +391,8 @@ struct shSkelton
 	void* untouchable;
 };
 
-float func_001751B0(float);
-float func_00175200(void *);
+float shAngleRegulate(float);
+float shAtanV(void *);
 
 inline float fabsf(register float x) {
     asm { abs.s x, x }
@@ -400,12 +400,12 @@ inline float fabsf(register float x) {
 }
 
 #define SC M2C_FIELD(dp, s8 **, 0x20)
-s32 func_001514C0(EnLOCAL_DATA *dp) {
+s32 enEDBGetDamageMotion(EnLOCAL_DATA *dp) {
     s32 n;
     s32 r;
     s8 *sc;
 
-    n = (fabsf(func_001751B0(func_00175200(SC + 0x120) - M2C_FIELD(SC, f32 *, 0x34))) > 2.0943952f) ? 0 : 1;
+    n = (fabsf(shAngleRegulate(shAtanV(SC + 0x120) - M2C_FIELD(SC, f32 *, 0x34))) > 2.0943952f) ? 0 : 1;
     sc = SC;
     if ((M2C_FIELD(sc, f32 *, 0x138) <= 120.0f) && !(M2C_FIELD(sc, f32 *, 0x164) <= 0.0f)) {
         n += 2;

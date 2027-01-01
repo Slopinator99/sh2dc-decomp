@@ -3,19 +3,19 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-void func_0011EBE0(s32, u32, u32);
-s32 func_0011F840(s32, u32, u32, u32, s32);
-s8 *func_001821B0();
+void SCSetModel(s32, u32, u32);
+s32 shCharacterCreate(s32, u32, u32, u32, s32);
+s8 *sh2gfw_Get_pMD();
 
-s32 func_00182AA0(s32 arg0) {
+s32 sh2gfw_CreateSubCharacter(s32 arg0) {
     s32 *p;
     s32 r;
 
-    p = (s32 *)func_001821B0();
+    p = (s32 *)sh2gfw_Get_pMD();
     if (p == NULL) {
         return 0;
     }
-    r = func_0011F840(0, p[4], p[5], p[6], arg0);
-    func_0011EBE0(r, p[4], p[5]);
+    r = shCharacterCreate(0, p[4], p[5], p[6], arg0);
+    SCSetModel(r, p[4], p[5]);
     return r;
 }

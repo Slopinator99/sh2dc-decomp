@@ -1,12 +1,12 @@
 /* shCh_ASC_Malloc (src/Heap/sh2_ch_malloc.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_0018AEA0();
+s32 utilHeapMalloc();
 s32 func_001EA410();
 s32 func_00298670();
 extern s32 D_00FC7908;
 
-s32 func_0018ACA0(s32 size) {
+s32 shCh_ASC_Malloc(s32 size) {
     s32 p;
 
     size += 0xF;
@@ -28,7 +28,7 @@ s32 func_0018ACA0(s32 size) {
         while (1) {
         }
     }
-    p = func_0018AEA0(D_00FC7908, size);
+    p = utilHeapMalloc(D_00FC7908, size);
     if (p & 0x3F) {
         func_001EA410("allocate buffer align error.\n");
         while (1) {

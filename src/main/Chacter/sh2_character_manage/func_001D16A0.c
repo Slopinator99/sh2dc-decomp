@@ -4,9 +4,9 @@
 
 typedef SubCharacter SubCharacter;
 extern SubCharacter *D_00406594;
-void func_00144790(s32);
-void func_0011F8E0(SubCharacter *);
-s32 func_001D16A0(SubCharacter *scp, s16 kind, s16 id)
+void enDeleteEnemy(s32);
+void shCharacterDelete(SubCharacter *);
+s32 shCharacter_Manage_Delete(SubCharacter *scp, s16 kind, s16 id)
 {
   s32 delete_on;
   SubCharacter *del_scp;
@@ -33,8 +33,8 @@ s32 func_001D16A0(SubCharacter *scp, s16 kind, s16 id)
     return 0;
   if (((del_scp->kind >> 8) == 2) || (del_scp->kind == 0x421))
   {
-    func_00144790((*(s32 *)&del_scp->enemy_p));
+    enDeleteEnemy((*(s32 *)&del_scp->enemy_p));
   }
-  func_0011F8E0(del_scp);
+  shCharacterDelete(del_scp);
   return 1;
 }

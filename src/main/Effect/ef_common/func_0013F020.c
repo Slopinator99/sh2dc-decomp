@@ -1,7 +1,7 @@
-short func_00142030(int);
-short func_0013E6E0(int);
-short func_00218710(int);
-unsigned short func_0013F020(int a0) {
+short GetStageEffectLayerNum(int);
+short GetBrokenGlassEffectLayerNum(int);
+short GetFlameEffectLayerNum(int);
+unsigned short GetEffectLayerNum(int a0) {
     short r = 1;
     switch ((short)a0) {
     case 1:
@@ -9,13 +9,13 @@ unsigned short func_0013F020(int a0) {
     case 3:
     case 4:
     case 5:
-        r = func_00142030(a0);
+        r = GetStageEffectLayerNum(a0);
         break;
     case 6:
-        r = func_0013E6E0(a0);
+        r = GetBrokenGlassEffectLayerNum(a0);
         break;
     case 7:
-        r = func_00218710(a0);
+        r = GetFlameEffectLayerNum(a0);
         break;
     }
     return r;

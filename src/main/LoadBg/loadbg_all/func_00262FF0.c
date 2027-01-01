@@ -12,7 +12,7 @@ extern Bg2x2Req D_0120DF70[];
 extern Bg2x2Req *D_0120E010[];
 
 /* loadBgAll_Sort2x2Block (src/LoadBg/loadbg_all.c) */
-void func_00262FF0(void) {
+void loadBgAll_Sort2x2Block(void) {
     Bg2x2Req *e = D_0120DF70;
     Bg2x2Req **p = (Bg2x2Req **)(u32)D_0120E010;
     f32 f1, f2, f3, f5, f6, f7;

@@ -9,20 +9,20 @@ typedef struct
   u8 p14[0x3AC];
   s32 x3C0[1];
 } Tm;
-s32 func_00185AF0(void *);
-void func_00185CF0(void *, s32, s32);
-void func_0018F580(s32);
-s32 func_0018F640(s32, void *, void *);
-s32 func_00185830(void *ptm, s32 mode, s32 *cid, s32 *slotid)
+s32 sh2gfw_EnQue_TexSlot(void *);
+void sh2gfw_SetSlot2Tex(void *, s32, s32);
+void d2tscBeginToUseSlot(s32);
+s32 d2tscSend(s32, void *, void *);
+s32 sh2gfw_Thr_d2TextureSend(void *ptm, s32 mode, s32 *cid, s32 *slotid)
 {
   s32 comid;
   s32 slot;
   Tm *pTM;
   pTM = ptm;
-  slot = (0, func_00185AF0(pTM));
-  func_00185CF0(pTM, slot, mode);
-  func_0018F580(slot);
-  comid = func_0018F640(slot, pTM, pTM->x3C0);
+  slot = (0, sh2gfw_EnQue_TexSlot(pTM));
+  sh2gfw_SetSlot2Tex(pTM, slot, mode);
+  d2tscBeginToUseSlot(slot);
+  comid = d2tscSend(slot, pTM, pTM->x3C0);
   *cid = comid;
   *slotid = slot;
   pTM->slot = comid;

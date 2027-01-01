@@ -23,16 +23,16 @@
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
 #pragma fast_fptosi on
-s32 func_00144AD0();
+s32 enGetMode();
 
 typedef struct { f32 v[5]; } F5;
 extern F5 D_002D3BC0 __attribute__((aligned(16)));
 
-f32 func_00161990(s8 *arg0) {
+f32 enPAPGetWalkSpeed(s8 *arg0) {
     F5 t __attribute__((aligned(16))) = D_002D3BC0;
     f32 s;
 
-    s = t.v[func_00144AD0(&t)];
+    s = t.v[enGetMode(&t)];
     s *= 0.5f + M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x20), f32 *, 0x16C) / 200.0f;
     if (arg0[4] == 1) {
         s *= 0.5f;

@@ -1,4 +1,4 @@
-asm void func_00176B80(void) {
+asm void ot_link(void) {
     .set noreorder
     addiu      sp, sp, -0x90
     sq         s0, 0x0(sp)
@@ -49,10 +49,10 @@ L00176C00:
 L00176C30:
     slti       t6, s1, 0x2
     bnez       t6, L00176C50
-    .word 0x26F63FF0 /* addiu $s6, $s7, %lo(D_70003FF0) */
+    .word 0x26F63FF0 /* addiu $s6, $s7, %lo(spack_local_buf) */
     addu       s4, zero, s7
     sq         t4, 0x0(s6)
-    .word 0x0C05DB7C /* jal func_00176DF0 */
+    .word 0x0C05DB7C /* jal ot_qsort_asm */
     add       s5, zero, s1
     lq         t4, 0x0(s6)
 L00176C50:
@@ -95,10 +95,10 @@ L00176CA8:
 L00176CD0:
     slti       t6, s1, 0x2
     bnez       t6, L00176CF0
-    .word 0x26F63FF0 /* addiu $s6, $s7, %lo(D_70003FF0) */
+    .word 0x26F63FF0 /* addiu $s6, $s7, %lo(spack_local_buf) */
     addu       s4, zero, s7
     sq         t4, 0x0(s6)
-    .word 0x0C05DBF8 /* jal func_00176FE0 */
+    .word 0x0C05DBF8 /* jal ot_qsort_asm2 */
     add       s5, zero, s1
     lq         t4, 0x0(s6)
 L00176CF0:

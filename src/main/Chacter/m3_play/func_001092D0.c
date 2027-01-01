@@ -6,7 +6,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; f32 a[4]; f32 b[4]; } Col; typedef struct { f32 v[V2001(10, 8)][2][4]; } __attribute__((aligned(16))) Tb;
 extern Tb D_002D1B50; extern SubCharacter *D_003FF780; extern u8 D_003FFCAC, D_003FF7F0, D_003FFCB7, D_003FF7E4; extern s8 D_003FFCB6;
-void func_001092D0(Col *mov, Col *atk, f32 *mov_z, f32 *atk_z) {
+void PlayerSetColumn_SetTarget(Col *mov, Col *atk, f32 *mov_z, f32 *atk_z) {
     s32 wep = D_003FFCAC - 1;
     Tb tb = D_002D1B50;
 

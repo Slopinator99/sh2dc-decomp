@@ -6,8 +6,8 @@
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
 typedef struct { V4 m[4]; } M4;
 void func_002BDBB8(M4 *, void *, void *);
-void func_0024CD10(V4 *, s32);
-void func_00106FA0(s8 *dp, s32 side) {
+void HH_Effect_Object_Ground_Impact_Post_forEnemy(V4 *, s32);
+void shEnemyMKN_EffectFoot(s8 *dp, s32 side) {
     M4 m;
     s32 n;
     s32 i;
@@ -19,5 +19,5 @@ void func_00106FA0(s8 *dp, s32 side) {
         j = *(s8 **)j;
     }
     func_002BDBB8(&m, dp + 0x60, j + 0x10);
-    func_0024CD10(&m.m[3], side);
+    HH_Effect_Object_Ground_Impact_Post_forEnemy(&m.m[3], side);
 }

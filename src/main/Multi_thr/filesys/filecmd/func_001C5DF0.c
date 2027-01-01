@@ -91,19 +91,19 @@ union fsFile
 	fsMgfFile mgf;
 	fsMgpFile mgp;
 };
-fsFile* func_001C4C50();
-int func_001C5CB0();
-int func_001C5DF0();
-int func_001D1B60();
+fsFile* fsSubCmdSetRealFile0();
+int fsSubCmdRealRead();
+int fsSubCmdRead();
+int verbose();
 
-s32 func_001C5DF0(fsFile *fp, s8 *buf V2001S(PAR2, PAR2, )) {
+s32 fsSubCmdRead(fsFile *fp, s8 *buf V2001S(PAR2, PAR2, )) {
     fsFile sp30;
     s32 temp_s0;
 
-    if (func_001C4C50(&sp30, fp) != NULL) {
+    if (fsSubCmdSetRealFile0(&sp30, fp) != NULL) {
         return 0;
     }
-    temp_s0 = func_001C5CB0(&sp30, buf V2001S(ARG2, ARG2, ));
-    func_001D1B60(3, "filecmd.c:" EACH("1327", "1327", "1327", "1327", "1327", "1324", "1327") "> %s", sp30.cd.name);
+    temp_s0 = fsSubCmdRealRead(&sp30, buf V2001S(ARG2, ARG2, ));
+    verbose(3, "filecmd.c:" EACH("1327", "1327", "1327", "1327", "1327", "1324", "1327") "> %s", sp30.cd.name);
     return temp_s0;
 }

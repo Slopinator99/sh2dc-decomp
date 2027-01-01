@@ -4,7 +4,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[0x70]; f32 pos[4]; s8 p80[0x24]; f32 uA4; s8 pA8[0xF8]; f32 u1A0[4]; s8 p1B0[4]; f32 y; s8 p1B8[0x24]; f32 ang; } W;
-extern f32 D_0120D8E8, D_0120D8EC; extern u16 D_010F6DD8; f32 func_00175220(f32, f32); f32 func_001751B0(f32);
+extern f32 D_0120D8E8, D_0120D8EC; extern u16 D_010F6DD8; f32 shAtan2(f32, f32); f32 shAngleRegulate(f32);
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -30,7 +30,7 @@ void func_00261D00(W *w) {
     f32 a;
     f32 d;
     w->uA4 = D_0120D8E8 = 625.0f + w->y;
-    a = absf(func_001751B0(func_00175220(w->pos[2] - w->u1A0[2], w->pos[0] - w->u1A0[0]) - w->ang));
+    a = absf(shAngleRegulate(shAtan2(w->pos[2] - w->u1A0[2], w->pos[0] - w->u1A0[0]) - w->ang));
     d = dxz(w->u1A0, w->pos);
     if (d < 1650.0f) {
         D_0120D8EC = 300.0f + w->y + -250.0f * (3.3f - d / 500.0f);

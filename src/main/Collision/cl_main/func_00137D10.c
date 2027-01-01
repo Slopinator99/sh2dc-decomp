@@ -6,7 +6,7 @@ typedef struct { s32 state; s32 key; s8 pad[0x38]; } Res;
 extern Res D_004C14B0[];
 extern s32 D_004C34F0;
 extern Res D_004C34B0;
-Res *func_00137D10(s32 key, s32 *p) {
+Res *clBattleGetResult(s32 key, s32 *p) {
     s32 i;
 
     if (p == NULL) {

@@ -3,7 +3,7 @@
 
 extern u8 D_01236255;
 
-s32 func_00286A40(void) {
+s32 GameCalcRankItemGet(void) {
     s32 r;
 
     switch (D_01236255) {

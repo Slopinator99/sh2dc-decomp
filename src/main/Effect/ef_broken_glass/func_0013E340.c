@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 #define F(e, t, o) (*(t *)((s8 *)(e) + (o)))
 typedef struct Obj { s8 pad0[0x80]; f32 x; f32 y; f32 z; s8 pad8C[0x4]; f32 vx; f32 vy; f32 vz; s8 pad9C[0x8]; f32 y0; f32 b; f32 t0; } Obj;
-f32 func_001757A0(void);
+f32 shRandF(void);
 static inline f32 sq(f32 x) {
     x *= x;
     return x;
@@ -13,7 +13,7 @@ static inline f32 asq(register f32 x) {
     asm { mul.s x, x, x }
     return x;
 }
-void func_0013E340(Obj *o, f32 t) {
+void GetParticleTrans(Obj *o, f32 t) {
     f32 d;
     o->x = o->vx * t;
     o->z = o->vz * t;
@@ -21,7 +21,7 @@ void func_0013E340(Obj *o, f32 t) {
         o->y = o->vy * t + 1225.0f * asq(t);
         if (o->vy + 2450.0f * t >= 0.0f) {
             o->y0 = o->y;
-            o->b = 0.05f + 0.45f * func_001757A0();
+            o->b = 0.05f + 0.45f * shRandF();
             o->t0 = t;
         }
     } else {

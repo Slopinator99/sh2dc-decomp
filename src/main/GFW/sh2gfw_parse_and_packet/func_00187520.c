@@ -15,7 +15,7 @@ static inline s32 s2(s32 n) {
 static inline Q *ad(Q *p, u16 n) {
     return p + 1 + n + 1;
 }
-s32 func_00187520(Q *d_h, B *pB) {
+s32 sh2gfw_parse_local(Q *d_h, B *pB) {
     s32 itex;
     Q *sge;
     s32 igg;

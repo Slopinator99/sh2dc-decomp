@@ -29,7 +29,7 @@ void func_00245340(BloodObj *o, float t, BloodDef *d, float *v);  /* ParabolaMot
 unsigned int func_002453C0(BloodObj *o, BloodDef *d);             /* Object_Motion_00 */
 void func_002455A0(BloodObj *o, BloodDef *d, float *v);
 void func_002BDDA8(float *dst, float *a, float *b);
-void func_0025BF20(ImpactDesc *d);                                /* HH_Effect_Object_Impact_Post */
+void HH_Effect_Object_Impact_Post(ImpactDesc *d);                                /* HH_Effect_Object_Impact_Post */
 
 unsigned int func_00245A50(void *pBlock, BloodDef *d) {
     unsigned int r = 1;
@@ -71,7 +71,7 @@ unsigned int func_00245A50(void *pBlock, BloodDef *d) {
             func_002BDDA8(imp.pos, d->pos, v2);
             imp.pos[1] = 0.0f;
             imp.type = 10;
-            func_0025BF20(&imp);
+            HH_Effect_Object_Impact_Post(&imp);
             o->state = 3;
         }
         func_002455A0(o, d, v2);

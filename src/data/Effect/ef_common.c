@@ -21,7 +21,7 @@ V4 D_002D2C50 = { 19799.402f, -290.5385f, 61208.95f, 1.0f };
 V4 D_002D2C60 = { 0.491818f, -0.790657f, -0.36466f, 0.0f };
 
 typedef struct { V4 a, b; } V8;
-V8 D_002D2C70 = { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } };
+V8 shTskTaskListTop = { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } };
 
 typedef struct { int w[4]; } __attribute__((aligned(16))) Q;
 Q D_002D2CB0 = { { 32768, 0x10000000, 14, 0 } };

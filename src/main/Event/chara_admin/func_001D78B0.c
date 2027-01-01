@@ -5,10 +5,10 @@
 #pragma opt_common_subs on
 
 s32 func_00143ED0();
-s32 func_001D16A0();
-s8 *func_001D1790();
+s32 shCharacter_Manage_Delete();
+s8 *shCharacter_Manage_GetCharacterList();
 extern s32 D_01137BB0[];
-void func_001D78B0(void)
+void ConnectCharaWorkReset(void)
 {
   s16 temp_a1;
   s16 temp_a2;
@@ -16,7 +16,7 @@ void func_001D78B0(void)
   s8 *temp_s0;
   s8 *var_a0;
   func_00143ED0();
-  var_a0 = func_001D1790();
+  var_a0 = shCharacter_Manage_GetCharacterList();
   while (var_a0 != ((void *) 0))
   {
     temp_s0 = *((s8 **) (((s8 *) var_a0) + 0x1DC));
@@ -27,7 +27,7 @@ void func_001D78B0(void)
       {
         D_01137BB0[(*((s16 *) (((s8 *) var_a0) + 0x12))) >> 5] |= 1 << ((*((s16 *) (((s8 *) var_a0) + 0x12))) & 0x1F);
       }
-      func_001D16A0(var_a0, 0, 0);
+      shCharacter_Manage_Delete(var_a0, 0, 0);
     }
     var_a0 = temp_s0;
   }

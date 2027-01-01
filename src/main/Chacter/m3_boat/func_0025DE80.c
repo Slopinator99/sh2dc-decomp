@@ -1,7 +1,7 @@
 #pragma opt_common_subs on
 #include "types.h"
 
-s32 func_00261350();
+s32 mizTestLakeWaveInit();
 extern s16 D_0120D500;
 extern s16 D_0120D508;
 extern s32 D_0120D510;
@@ -31,7 +31,7 @@ extern s8 D_0120D724;
 extern s8 D_0120D725;
 extern s8 D_0120D726;
 
-s32 func_0025DE80(s32 arg0) {
+s32 HumanBOTInit(s32 arg0) {
     s32 var_a0;
     s32 var_v1;
     s32 var_v1_2;
@@ -72,7 +72,7 @@ s32 func_0025DE80(s32 arg0) {
         *((s32 *)((s8 *)&D_0120D600 + var_a0)) = 0;
         var_v1_2 += 1;
     }
-    func_00261350(var_a0);
+    mizTestLakeWaveInit(var_a0);
     D_0120D724 = 0;
     D_0120D725 = 0;
     D_0120D726 = 0;

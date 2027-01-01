@@ -12,11 +12,11 @@ typedef struct {
 extern s8 D_003745B0[];
 void func_00144D60(EnLocal *, s32);
 void func_0020FFB0(EnLocal *);
-s32 func_00146C30(EnLocal *);
-s32 func_00144AD0(void);
-f32 func_00206960(void);
+s32 enReduceTimer(EnLocal *);
+s32 enGetMode(void);
+f32 shGetDT(void);
 void func_00213AF0(EnLocal *);
-void func_00147290(EnLocal *);
+void enMoveExec(EnLocal *);
 
 void func_0020FE40(EnLocal *dp) {
     s8 i;
@@ -35,16 +35,16 @@ void func_0020FE40(EnLocal *dp) {
         dp->sub = 0;
         break;
     }
-    if (func_00146C30(dp) <= 0) {
-        if (func_00144AD0() < 2) {
-            dp->f50 += 0.2f * (200.0f * func_00206960());
+    if (enReduceTimer(dp) <= 0) {
+        if (enGetMode() < 2) {
+            dp->f50 += 0.2f * (200.0f * shGetDT());
         } else {
-            dp->f50 += 0.5f * (200.0f * func_00206960());
+            dp->f50 += 0.5f * (200.0f * shGetDT());
         }
         if (dp->f50 > dp->f54) {
             dp->f50 = dp->f54;
         }
     }
     func_00213AF0(dp);
-    func_00147290(dp);
+    enMoveExec(dp);
 }

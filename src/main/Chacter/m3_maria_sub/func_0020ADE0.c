@@ -4,16 +4,16 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 vol; s8 fr; s8 x5; s8 p[2]; } SE; typedef struct { s8 p[0x13A]; u8 st; s8 p13B[0x255]; } MC;
-extern s32 D_011C1900; extern u8 D_011C1A3A, D_011C1C90, D_011C1C38[]; s32 func_00120DB0(s32); s16 func_00120AE0(s32); void func_0020A660(s32, s32, f32, s32);
-void func_0020ADE0(void) {
+extern s32 pmaria_sub_status_flag; extern u8 D_011C1A3A, D_011C1C90, D_011C1C38[]; s32 shCharacterAnimeGetInfo(s32); s16 shCharacterAnimeFrameGet(s32); void func_0020A660(s32, s32, f32, s32);
+void MariaCheckSoundUpper(void) {
     s32 i;
     u16 no;
     s16 fr;
 
-    func_00120DB0(D_011C1900);
+    shCharacterAnimeGetInfo(pmaria_sub_status_flag);
     {
     SE se[4] = { { 0.0f, -1, -1 }, { 0.0f, -1, -1 }, { 0.0f, -1, -1 }, { 0.0f, -1, -1 } };
-    fr = func_00120AE0(D_011C1900);
+    fr = shCharacterAnimeFrameGet(pmaria_sub_status_flag);
     switch (D_011C1A3A) {
     case 4:
         no = 0x4A5F;
@@ -45,7 +45,7 @@ void func_0020ADE0(void) {
         if (se[i].fr >= 0 && fr >= 0) {
             if (fr >= se[i].fr) {
                 if (!D_011C1C38[i]) {
-                    func_0020A660(D_011C1900, no, se[i].vol, 0);
+                    func_0020A660(pmaria_sub_status_flag, no, se[i].vol, 0);
                 }
                 D_011C1C38[i] = 1;
             } else {

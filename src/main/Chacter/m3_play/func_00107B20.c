@@ -4,8 +4,8 @@
 typedef struct { s8 pad[0xC]; s8 y; s8 x; s8 pad2[2]; u8 l, r, u, d; } Pad;
 extern Pad D_003FFAAC;
 extern u8 D_003FFC0A;
-f32 func_00175220(f32, f32);
-f32 func_00107B20(void) {
+f32 shAtan2(f32, f32);
+f32 PlayerCheckKeyInputStickDir(void) {
     Pad *p = &D_003FFAAC;
     f32 x;
     f32 y;
@@ -29,5 +29,5 @@ f32 func_00107B20(void) {
             y = 127.0f;
         }
     }
-    return func_00175220(-x, y);
+    return shAtan2(-x, y);
 }

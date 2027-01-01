@@ -3,23 +3,23 @@
 #include "version.h"
 
 #define PL (D_3FF780)
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-void func_21D800(void *, s32, f64);
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+void DSR_Entry0(void *, s32, f64);
 void func_11FF20();
 void func_2794A0();
-void func_25D940();
-void func_21F810();
-s32 func_1B58C0();
-s32 func_1C42C0();
-void func_21F8F0();
-s32 func_1C6B10();
-void func_1D9AD0();
-void func_1D16A0();
+void FcRead();
+void CharaDataLoadDemo();
+s32 EvSubQuestion();
+s32 fontGetStatus();
+void CharaDataLoadCancel();
+s32 fsSync();
+void CharaAdminPlayableDisplay();
+void shCharacter_Manage_Delete();
 void func_11FEC0();
-s32 func_1BACC0();
-void func_2219D0();
-void func_1D8F40();
-void func_19CED0();
+s32 DramaDemoMain();
+void CharaDataDeleteOne();
+void CharaWorkCreate();
+void vcReturnPreAutoCamWork();
 void func_01F25910();
 extern s32 D_375C70;
 extern s32 D_127AA80;
@@ -31,7 +31,7 @@ extern s32 D_01F25FF0;
 
 extern volatile s32 D_3FF780;
 extern volatile s32 D_1137720;
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile f32 D_1144FB0;
 extern volatile u8 D_1236255;
 extern volatile u32 D_113787C;
@@ -46,7 +46,7 @@ s32 func_01F25500(void) {
     f = D_1144FB0;
     if (!(f <= 405.5f) && f <= 406.7f) {
         d = 1.0;
-        func_21D800(&D_375C70, 0, d);
+        DSR_Entry0(&D_375C70, 0, d);
     }
     temp_v1 = D_1137720;
     switch (temp_v1) {
@@ -57,43 +57,43 @@ s32 func_01F25500(void) {
         func_11FF20(PL, 1);
         func_2794A0(0x65);
         b = &D_127AA80;
-        func_25D940(&D_3D1548, b);
-        func_21F810(&D_01F25F90, 1);
+        FcRead(&D_3D1548, b);
+        CharaDataLoadDemo(&D_01F25F90, 1);
         D_11377F0 |= 0x10000000;
         ST(0xA);
     case 0xA:
-        if (func_1B58C0(3) == 0) {
+        if (EvSubQuestion(3) == 0) {
             break;
         }
-        if (func_1C42C0() == 0) {
+        if (fontGetStatus() == 0) {
             ST(2);
         } else {
-            func_21F8F0(&D_01F25F90);
+            CharaDataLoadCancel(&D_01F25F90);
             ST(0xD);
         }
         break;
     case 2:
-        if (func_1C6B10(1, -1) < 0) {
+        if (fsSync(1, -1) < 0) {
             break;
         }
-        func_21F810(&D_01F25F90, 0);
-        func_1D9AD0(0);
-        func_1D16A0(0, 0x732, 0);
+        CharaDataLoadDemo(&D_01F25F90, 0);
+        CharaAdminPlayableDisplay(0);
+        shCharacter_Manage_Delete(0, 0x732, 0);
         func_11FEC0(PL, 1);
         ST(0x16);
     case 0x16:
-        if (func_1BACC0(&D_01F25F60) != 0) {
+        if (DramaDemoMain(&D_01F25F60) != 0) {
             ST(6);
         }
         break;
     case 6:
-        func_2219D0(0x103);
-        func_2219D0(0x104);
-        func_2219D0(0x402);
-        func_1D8F40(0x732, 0, &D_01F25FE0, &D_01F25FF0, 0);
-        func_1D9AD0(0xF);
+        CharaDataDeleteOne(0x103);
+        CharaDataDeleteOne(0x104);
+        CharaDataDeleteOne(0x402);
+        CharaWorkCreate(0x732, 0, &D_01F25FE0, &D_01F25FF0, 0);
+        CharaAdminPlayableDisplay(0xF);
         func_11FEC0(PL, 0);
-        func_19CED0(1);
+        vcReturnPreAutoCamWork(1);
         D_11377B8 |= 8;
         if ((D_11377B8 >> 2) & 1) {
             func_01F25910();

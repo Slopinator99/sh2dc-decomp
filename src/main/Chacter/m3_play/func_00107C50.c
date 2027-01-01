@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x10]; u8 l, r, u, d; s8 p14[8]; f32 ang; } Pad;
 extern Pad D_003FFAAC; extern u8 D_003FFC0A; extern f32 D_003FFBF4, D_003FFBF8;
-f32 func_00175440(f32); f32 func_001754F0(f32);
+f32 shSinF(f32); f32 shCosF(f32);
 static inline f32 len(register f32 a, register f32 b) {
     register f32 r;
     asm {
@@ -15,7 +15,7 @@ static inline f32 len(register f32 a, register f32 b) {
     }
     return r;
 }
-f32 func_00107C50(void) {
+f32 PlayerCheckKeyInputStickPow(void) {
     Pad *pad = &D_003FFAAC;
     f32 p;
     f32 y;
@@ -31,8 +31,8 @@ f32 func_00107C50(void) {
         if (pad->r) y = 1.0f;
         if (pad->u) x = -1.0f;
         if (pad->d) x = 1.0f;
-        x = x * func_00175440(pad->ang);
-        y = -y * func_001754F0(pad->ang);
+        x = x * shSinF(pad->ang);
+        y = -y * shCosF(pad->ang);
         break;
     default:
         x = y = 0.0f;

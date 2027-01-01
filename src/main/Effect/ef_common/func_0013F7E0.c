@@ -3,8 +3,8 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct { u16 n; s16 cur; f32 spd; f32 t; s16 start; s16 end; u8 loop; u8 st; s8 pad12[2]; void (*cb)(s8 *); } An;
-f32 func_00140830(void);
-s32 func_0013F7E0(s8 *ef) {
+f32 EFCTGetPassingTimePerFrame(void);
+s32 EFCTAutoNextFrame(s8 *ef) {
     s32 r = 0;
     An *a = M2C_FIELD(ef, An **, 0x58);
 
@@ -18,7 +18,7 @@ s32 func_0013F7E0(s8 *ef) {
         return 1;
     }
     if (a->st == 1) {
-        a->t += func_00140830();
+        a->t += EFCTGetPassingTimePerFrame();
         if (a->t < a->spd) {
             return 0;
         }

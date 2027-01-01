@@ -4,8 +4,8 @@ typedef int u128 __attribute__((mode(TI)));
 extern f32 D_0; void func_002BDBB8(f32 (*)[4], f32 (*)[4], f32 (*)[4]); void func_002BDB88(f32 *, f32 (*)[4], f32 *); void func_002BDE38(f32 *, f32 *); void func_002BDE80(s32 *, f32 *); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDDA8(f32 *, f32 *, f32 *);
 typedef union { u32 w[4]; u64 d[2]; u128 q; f32 f[4]; } Qw __attribute__((aligned(16))); typedef struct { f32 v[4], n[4], c[4], st[4], clip[4]; } Nd;
 extern f32 D_0064DD10[4][4], D_010F6CD0[4][4], D_0064DCD0[4][4], D_010F6D50[4][4], D_0064DC90[4][4], D_00E829E0[4][4], D_0064DC50[4][4];
-void func_002BDE48(f32 (*)[4], f32 (*)[4]); void func_0017A8C0(void *); void func_0017AB00(void *); u32 func_0017A7F0(f32 *, f32 (*)[4], f32 *); void func_002BE688(s32 *, f32 (*)[4], f32 *, s32); void func_0017AA20(void *, Nd *, s32); void func_0017AC90(void *, void *); void func_0017AF30(void *, s32, s32, Qw **); void func_0017A940(void *);
-void func_0017B130(void *data, void **out, void **sci, s32 flag, s32 prim, s32 num) {
+void func_002BDE48(f32 (*)[4], f32 (*)[4]); void InitNodeArraySet(void *); void InitScissorPlane(void *); u32 sceVu0ViewVolumeClip(f32 *, f32 (*)[4], f32 *); void func_002BE688(s32 *, f32 (*)[4], f32 *, s32); void PushTriangleNodeArray(void *, Nd *, s32); void ScissorTriangle(void *, void *); void MakeScissorPolygon(void *, s32, s32, Qw **); void ResetNodeArraySet(void *);
+void MakeScissorPacket(void *data, void **out, void **sci, s32 flag, s32 prim, s32 num) {
     Nd node;
     Qw *sciqwd;
     s32 vtx[4];
@@ -37,12 +37,12 @@ void func_0017B130(void *data, void **out, void **sci, s32 flag, s32 prim, s32 n
     func_002BDE48(D_0064DCD0, D_010F6D50);
     func_002BDE48(D_0064DC90, D_00E829E0);
     func_002BDBB8(D_0064DC50, D_0064DC90, D_0064DD10);
-    func_0017A8C0((void *)0x70000000);
-    func_0017AB00((void *)0x700009A0);
+    InitNodeArraySet((void *)0x70000000);
+    InitScissorPlane((void *)0x700009A0);
     size += 2;
     sciqwd++;
     for (j = 0; j < num; j++) {
-        cf |= func_0017A7F0(clip, D_0064DC50, qv[j * 4].f) & 0x3F;
+        cf |= sceVu0ViewVolumeClip(clip, D_0064DC50, qv[j * 4].f) & 0x3F;
         func_002BE688(vtx, D_0064DCD0, qv[j * 4].f, 1);
         func_002BDE38(color, qc[j * 4].f);
         func_002BDE80(col, color);
@@ -52,16 +52,16 @@ void func_0017B130(void *data, void **out, void **sci, s32 flag, s32 prim, s32 n
         func_002BDE38(node.st, qt[j * 4].f);
         func_002BDE38(node.clip, clip);
         if (prim & 8) {
-            func_0017AA20((void *)0x70000000, &node, 0);
+            PushTriangleNodeArray((void *)0x70000000, &node, 0);
         } else {
-            func_0017AA20((void *)0x70000000, &node, 1);
+            PushTriangleNodeArray((void *)0x70000000, &node, 1);
         }
         if (cf & 0x3FFFF) {
             if (((prim & 4) && j >= 2) || ((prim & 3) && (j + 1) % 3 == 0)) {
                 vtx[3] |= 0x8000;
-                func_0017AC90((void *)0x70000000, (void *)0x700009A0);
-                func_0017AF30((void *)0x70000000, prim, flag, &sciqwd);
-                func_0017A940((void *)0x70000000);
+                ScissorTriangle((void *)0x70000000, (void *)0x700009A0);
+                MakeScissorPolygon((void *)0x70000000, prim, flag, &sciqwd);
+                ResetNodeArraySet((void *)0x70000000);
             }
         }
         cf <<= 6;

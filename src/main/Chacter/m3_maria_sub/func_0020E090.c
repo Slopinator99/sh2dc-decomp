@@ -16,7 +16,7 @@ typedef struct {
     int x140;               /* 0x140 */
     int x144;               /* 0x144 */
 } MariaWork;
-extern MariaWork D_011C1900;
+extern MariaWork pmaria_sub_status_flag;
 extern unsigned int D_011C1D70;
 extern unsigned char D_011C1C8E;
 extern unsigned short D_011C1C8C;
@@ -30,23 +30,23 @@ extern AnimTbl D_003C6ECC;
 extern AnimTbl D_003C6EE4;
 extern AnimTbl D_003C7058;
 extern AnimTbl D_003C7064;
-int func_0020A200(int f);                   /* mar_anime_flg_on */
-void func_0020A1A0(int *p, int f);          /* mar_flg_on */
-void func_0020A1C0(int *p, int f);          /* mar_flg_off */
-void func_0020E030(AnimTbl *a, int n);      /* maria_anim_set_all */
+int mar_anime_flg_on(int f);                   /* mar_anime_flg_on */
+void mar_flg_on(int *p, int f);          /* mar_flg_on */
+void mar_flg_off(int *p, int f);          /* mar_flg_off */
+void maria_anim_set_all(AnimTbl *a, int n);      /* maria_anim_set_all */
 
-void func_0020E090(void) {
-    MariaWork *w = &D_011C1900;
-    MariaObj *o = D_011C1900.obj;
+void MariaCheckAnime(void) {
+    MariaWork *w = &pmaria_sub_status_flag;
+    MariaObj *o = pmaria_sub_status_flag.obj;
     int p;                  /* one variable for the table index and the entry address (both in s2) */
     int n;
 
-    if (func_0020A200(2) == 0 && (w->x13A != D_011C1D70 || func_0020A200(0x40) != 0)) {
+    if (mar_anime_flg_on(2) == 0 && (w->x13A != D_011C1D70 || mar_anime_flg_on(0x40) != 0)) {
         switch (w->x13A) {
         case 0:
             p = (int)&D_003C6E9C;
-            func_0020E030((AnimTbl *)p, 4);
-            func_0020A1A0(&w->x140, 2);
+            maria_anim_set_all((AnimTbl *)p, 4);
+            mar_flg_on(&w->x140, 2);
             break;
         case 1:
             switch (D_011C1C8E) {
@@ -61,23 +61,23 @@ void func_0020E090(void) {
                 break;
             }
             p = (int)&D_003C6E90[p - 10];
-            func_0020E030((AnimTbl *)p, 4);
-            func_0020A1A0(&w->x140, 2);
+            maria_anim_set_all((AnimTbl *)p, 4);
+            mar_flg_on(&w->x140, 2);
             break;
         case 2:
             p = (int)&D_003C6EE4;
-            func_0020E030((AnimTbl *)p, 4);
-            func_0020A1A0(&w->x140, 2);
+            maria_anim_set_all((AnimTbl *)p, 4);
+            mar_flg_on(&w->x140, 2);
             break;
         case 3:
             p = (int)&D_003C6ECC;
-            func_0020E030((AnimTbl *)p, 4);
-            func_0020A1A0(&w->x140, 2);
+            maria_anim_set_all((AnimTbl *)p, 4);
+            mar_flg_on(&w->x140, 2);
             break;
         case 4:
             p = (int)&D_003C6EC0;
-            func_0020E030((AnimTbl *)p, 4);
-            func_0020A1A0(&w->x140, 2);
+            maria_anim_set_all((AnimTbl *)p, 4);
+            mar_flg_on(&w->x140, 2);
             break;
         case 5:
             switch (D_011C1A34) {
@@ -89,56 +89,56 @@ void func_0020E090(void) {
                 break;
             }
             if (D_011C1A34 != 0) {
-                func_0020E030((AnimTbl *)p, 4);
-                func_0020A1A0(&w->x140, 2);
+                maria_anim_set_all((AnimTbl *)p, 4);
+                mar_flg_on(&w->x140, 2);
             }
             break;
         case 6:
             switch (w->x13B) {
             case 7:
                 n = 10;
-                func_0020A1A0(&w->x140, 4);
+                mar_flg_on(&w->x140, 4);
                 break;
             case 2:
                 n = 2;
                 break;
             default:
                 n = 4;
-                func_0020A1A0(&w->x140, 2);
+                mar_flg_on(&w->x140, 2);
                 break;
             }
             p = (int)&D_003C6EA8;
-            func_0020E030((AnimTbl *)p, n);
+            maria_anim_set_all((AnimTbl *)p, n);
             break;
         case 7:
             if (w->x13B == 6) {
                 n = 10;
-                func_0020A1A0(&w->x140, 4);
+                mar_flg_on(&w->x140, 4);
             } else {
                 n = 4;
-                func_0020A1A0(&w->x140, 2);
+                mar_flg_on(&w->x140, 2);
             }
             p = (int)&D_003C6EB4;
-            func_0020E030((AnimTbl *)p, n);
+            maria_anim_set_all((AnimTbl *)p, n);
             break;
         case 8:
             p = (int)&D_003C6E90[D_011C1C8C - 10];
-            func_0020E030((AnimTbl *)p, 4);
-            func_0020A1A0(&w->x140, 2);
+            maria_anim_set_all((AnimTbl *)p, 4);
+            mar_flg_on(&w->x140, 2);
             break;
         }
         D_011C1D70 = w->x13A;
-        func_0020A1C0(&w->x140, 0x40);
+        mar_flg_off(&w->x140, 0x40);
     }
     if (o->x2B1 < 3) {
-        func_0020A1C0(&w->x140, 2);
+        mar_flg_off(&w->x140, 2);
     }
     if (o->x2B1 < 9) {
-        func_0020A1C0(&w->x140, 4);
+        mar_flg_off(&w->x140, 4);
     }
     if (o->x2B1 == -1) {
-        func_0020A1A0(&w->x144, 1);
+        mar_flg_on(&w->x144, 1);
     } else {
-        func_0020A1C0(&w->x144, 1);
+        mar_flg_off(&w->x144, 1);
     }
 }

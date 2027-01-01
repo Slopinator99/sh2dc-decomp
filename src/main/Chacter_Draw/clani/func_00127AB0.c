@@ -13,7 +13,7 @@ typedef struct
   El e[1];
 } Cl;
 s32 func_00295050(s32);
-f32 func_00127AB0(Cl *cp, s32 frame, s32 nf, s16 fc)
+f32 Calc1(Cl *cp, s32 frame, s32 nf, s16 fc)
 {
   f32 t;
   El *ep;

@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
-void func_00276450(int *glb_coord, int *map_id);
+void get_map_id(int *glb_coord, int *map_id);
 
 int func_002764C0(void) {
     int glb_coord;
     int map_id;
 
-    func_00276450(&glb_coord, &map_id);
+    get_map_id(&glb_coord, &map_id);
     switch (glb_coord) {
     case 7:
         if (map_id == 1) {

@@ -4,12 +4,12 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef void (*Fn)(SubCharacter *); extern Fn D_002D2340[], D_002D23C0[]; extern u8 D_003FF7F1, D_003FF7F0; extern f32 D_003FFD48; typedef struct { f32 x, y, z; } V3; extern V3 D_003FF9E0, D_003FF7B0; s32 func_00113E10(void); f32 func_00175440(f32); f32 func_001754F0(f32);
+typedef void (*Fn)(SubCharacter *); extern Fn D_002D2340[], D_002D23C0[]; extern u8 D_003FF7F1, D_003FF7F0; extern f32 D_003FFD48; typedef struct { f32 x, y, z; } V3; extern V3 D_003FF9E0, D_003FF7B0; s32 PlayerWaterRoadIsOn(void); f32 shSinF(f32); f32 shCosF(f32);
 static inline f32 norm(f32 x) {
     x = ((x > 3.1415927f) != 0) ? x - 6.2831855f : (x < -3.1415927f ? 6.2831855f + x : x);
     return x;
 }
-void func_0011DB50(SubCharacter *p) {
+void PlayerUpdatePosition3D(SubCharacter *p) {
     s32 up;
     s32 lo;
     Fn uf;
@@ -30,7 +30,7 @@ void func_0011DB50(SubCharacter *p) {
     uf(p);
     lf = D_002D23C0[D_003FF7F0];
     lf(p);
-    if (func_00113E10()) {
+    if (PlayerWaterRoadIsOn()) {
         p->spd_org *= 0.65f;
     }
 #ifndef VERSION_2001
@@ -38,11 +38,11 @@ void func_0011DB50(SubCharacter *p) {
         p->spd_org *= 0.8f;
     }
 #endif
-    p->pos_spd.x = p->spd_org * D_003FFD48 * (func_00175440(norm(p->rot.y + p->spd_roty)));
-    p->pos_spd.z = p->spd_org * D_003FFD48 * (func_001754F0(norm(p->rot.y + p->spd_roty)));
+    p->pos_spd.x = p->spd_org * D_003FFD48 * (shSinF(norm(p->rot.y + p->spd_roty)));
+    p->pos_spd.z = p->spd_org * D_003FFD48 * (shCosF(norm(p->rot.y + p->spd_roty)));
     p->pos_spd.y = p->spd_y;
-    cx = func_001754F0(D_003FF9E0.x);
-    cz = func_001754F0(D_003FF9E0.z);
+    cx = shCosF(D_003FF9E0.x);
+    cz = shCosF(D_003FF9E0.z);
     p->pos_spd.x = cx * (p->pos_spd.x * cx);
     p->pos_spd.z = cz * (p->pos_spd.z * cz);
     D_003FF7B0.x = p->pos_spd.x;

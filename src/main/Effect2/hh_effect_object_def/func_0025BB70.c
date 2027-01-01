@@ -14,12 +14,12 @@ typedef struct {
     int *rooms;         /* 0x24 */
     int pad28[2];
 } MemoryPoolDesc;
-char *func_002887B0(int a);
+char *HH_MemoryManager_AllocateMemoryBlock_Get(int a);
 char *func_002887D0(char *p, int size, int align);
-int func_001B8E10(void);        /* RoomNameJms */
+int RoomNameJms(void);        /* RoomNameJms */
 void func_001EA410(const char *fmt, ...);
 
-int func_0025BB70(MemoryPool *pools, MemoryPoolDesc *desc, unsigned int n) {
+int MemoryPool_Inspect_and_Allocate(MemoryPool *pools, MemoryPoolDesc *desc, unsigned int n) {
     unsigned int i;
     unsigned int j;
     int r = 0;
@@ -29,7 +29,7 @@ int func_0025BB70(MemoryPool *pools, MemoryPoolDesc *desc, unsigned int n) {
     int room;
     char *p;
 
-    p = func_002887B0(1);
+    p = HH_MemoryManager_AllocateMemoryBlock_Get(1);
     start = p;
     i = 0;
     while (i < n) {
@@ -46,7 +46,7 @@ int func_0025BB70(MemoryPool *pools, MemoryPoolDesc *desc, unsigned int n) {
             r = 1;
             break;
         case 2:
-            room = func_001B8E10();
+            room = RoomNameJms();
             j = 0;
             while (j < d->num) {
                 if (room == d->rooms[j]) {

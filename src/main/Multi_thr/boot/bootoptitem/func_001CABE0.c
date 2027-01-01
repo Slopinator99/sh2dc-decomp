@@ -3,7 +3,7 @@
 
 s32 func_0029AF80();
 
-s32 func_001CABE0(s8 *arg0, s32 arg1) {
+s32 getopt_int(s8 *arg0, s32 arg1) {
     s32 sp3C;
     s32 var_s0;
     s8 *var_a0;

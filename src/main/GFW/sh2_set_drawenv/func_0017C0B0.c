@@ -11,7 +11,7 @@ void func_002BDDC0(V4 *, void *, V4 *);
 void func_002BDB88(V4 *, s8 *, V4 *);
 void func_002BDDA8(s8 *, V4 *, V4 *);
 void func_002BDCD0(s8 *, s8 *);
-s32 func_0017C0B0(void) {
+s32 sh2gfw_Rotate_CD11(void) {
     s32 i;
     Ent *e;
     V4 t;

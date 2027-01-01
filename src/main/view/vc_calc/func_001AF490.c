@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x40]; s32 u40; s32 flags; s8 p48[0xC]; f32 u54, u58; s8 p5C[4]; f32 u60; s8 p64[8]; s32 kind; f32 u70; s8 p74[0xC]; } R;
-void func_001AF490(R *p) {
+void vcConvertCamFile(R *p) {
     for (; !(p->flags & 1); p++) {
         p->u40 <<= 16;
         p->u40 >>= 16;

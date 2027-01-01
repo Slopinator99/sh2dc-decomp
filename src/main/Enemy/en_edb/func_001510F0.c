@@ -34,24 +34,24 @@ struct _anon_anime_0
 {
 	float d[4][4];
 };
-void func_00146BD0();
-int func_00146C30();
+void enSetTimer();
+int enReduceTimer();
 void func_0014AAD0();
-void func_0014AB10();
-void func_0014AB70();
-void func_001510F0();
+void enSetBlur();
+void enResetFilter();
+void enEDBCtrlDead();
 extern s32 D_011377DC;
 
-void func_001510F0(EnLOCAL_DATA *dp) {
+void enEDBCtrlDead(EnLOCAL_DATA *dp) {
     if (dp->slv == 0) {
         dp->anim_s = 0x200;
-        func_00146BD0(dp, 0x5A);
-        func_0014AB10();
+        enSetTimer(dp, 0x5A);
+        enSetBlur();
         dp->flag |= 8;
         dp->slv += 1;
     }
-    if (func_00146C30(dp) <= 0) {
-        func_0014AB70();
+    if (enReduceTimer(dp) <= 0) {
+        enResetFilter();
         func_0014AAD0();
         D_011377DC |= 0x400000;
     }

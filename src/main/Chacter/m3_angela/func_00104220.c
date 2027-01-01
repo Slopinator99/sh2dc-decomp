@@ -24,7 +24,7 @@ void shCharacterClusterAnimeSet(S *, int);
 void shCharacterDramaAnimeExecMain(void *);
 void ClusterAnimeExec(int, void *, void *);
 
-int func_00104220(S *a0, int a1) {
+int shCharacterHumanAGLAnimeSet(S *a0, int a1) {
     E *p;
 
     SCAnimeTypeSwitch(a0, 0);

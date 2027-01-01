@@ -2,7 +2,7 @@
 #include "version.h"
 #include "anime_info.h"
 
-AnimeInfo D_003BFB20[29] = {
+AnimeInfo pap_anim[29] = {
     { 0, 0, 0, 0, 0, 0 },
     { 5701, 22, PAL(2048, 2457), 0, 21, 1 },
     { 5702, 28, PAL(2048, 2457), 22, 49, 1 },
@@ -34,7 +34,7 @@ AnimeInfo D_003BFB20[29] = {
     { 5728, 20, PAL(2048, 2457), 666, 685, 0 },
 };
 
-AnimeInfo D_003BFC80[8] = {
+AnimeInfo d_pap_anim[8] = {
     { 0, 0, 0, 0, 0, 0 },
     { 6601, 42, PAL(2048, 2457), 0, 41, 1 },
     { 6602, 438, PAL(2048, 2457), 0, 437, 0 },

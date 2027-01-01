@@ -4,7 +4,7 @@
 s64 *func_001857B0(s32, s32, s32);
 extern s8 D_0120CC40[];
 
-s64 func_0025CBD0(s32 arg0) {
+s64 Object_Texture_GS_Register_Tex0_Get(s32 arg0) {
     s64 var_v0;
     s8 *temp_a0;
     s32 u;

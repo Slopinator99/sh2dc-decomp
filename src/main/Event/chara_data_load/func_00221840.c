@@ -2,11 +2,11 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_00221B00(void *, s32);
+s32 CharaDataInfoFree(void *, s32);
 typedef struct { s8 a; s8 b; s8 pad[50]; } T;
 extern T D_011F2B40[];
 
-s32 func_00221840(s32 best, s32 i) {
+s32 CharaDeleteNoUseOne(s32 best, s32 i) {
     s32 max;
 
     best = -1;
@@ -22,6 +22,6 @@ s32 func_00221840(s32 best, s32 i) {
     if (best == -1) {
         return 0;
     }
-    func_00221B00(&D_011F2B40[best], 0xF);
+    CharaDataInfoFree(&D_011F2B40[best], 0xF);
     return 1;
 }

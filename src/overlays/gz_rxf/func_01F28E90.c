@@ -1,13 +1,13 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 func_1BDA30(void);
+s32 DramaDemoNumber(void);
 
 s32 func_01F28E90(void) {
     u32 f;
     s32 r;
 
-    if (func_1BDA30() == 0x4E) {
+    if (DramaDemoNumber() == 0x4E) {
         return ((*(volatile u32 *)0x011377F0 >> 16) & 1) ? 5 : 0xE;
     }
     f = *(volatile u32 *)0x011377E8;

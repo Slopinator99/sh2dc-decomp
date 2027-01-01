@@ -151,15 +151,15 @@ struct shSkelton
 	char pad;
 	void* untouchable;
 };
-void func_00126F70(SubCharacter* scp, float center, float radius);
-void func_00126FA0(SubCharacter* scp, float center, float radius);
-int func_001849B0();
+void shBattleSetLookArea(SubCharacter* scp, float center, float radius);
+void shBattleSetFeelArea(SubCharacter* scp, float center, float radius);
+int sh2gfw_Get_NightOrDay();
 
-void func_0020CDD0(SubCharacter *arg0) {
-    if (func_001849B0() == 0) {
-        func_00126F70(arg0, 4.0f, 4.0f);
+void MariaSetSearchArea(SubCharacter *arg0) {
+    if (sh2gfw_Get_NightOrDay() == 0) {
+        shBattleSetLookArea(arg0, 4.0f, 4.0f);
     } else {
-        func_00126F70(arg0, 1.2f, 1.2f);
+        shBattleSetLookArea(arg0, 1.2f, 1.2f);
     }
-    func_00126FA0(arg0, 0.2f, 2.0f);
+    shBattleSetFeelArea(arg0, 0.2f, 2.0f);
 }

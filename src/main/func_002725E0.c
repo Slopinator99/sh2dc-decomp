@@ -13,11 +13,11 @@ typedef struct {
 extern SubCharacter *D_003FF780;
 extern Vec4 D_003A2750;
 extern Vec4 D_003A2760;
-void func_00276450(int *stage, int *room);  /* get_map_id */
-int func_001B3E00(void);                    /* EventProgressCheck */
-int func_002841A0(void);                    /* sh2gfw_Check_JmsSpotOnOff */
-void func_001A61B0(Vec4 *v);                /* vwGetViewPosition */
-void func_001AE160(unsigned short id, int a);   /* sh2shd_del_jms_head */
+void get_map_id(int *stage, int *room);  /* get_map_id */
+int EventProgressCheck(void);                    /* EventProgressCheck */
+int sh2gfw_Check_JmsSpotOnOff(void);                    /* sh2gfw_Check_JmsSpotOnOff */
+void vwGetViewPosition(Vec4 *v);                /* vwGetViewPosition */
+void sh2shd_del_jms_head(unsigned short id, int a);   /* sh2shd_del_jms_head */
 
 void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
     Vec4 v1;
@@ -32,13 +32,13 @@ void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
 
     a = D_003A2750;
     b = D_003A2760;
-    func_00276450(&stage, &room);
+    get_map_id(&stage, &room);
     *out = *(ShadowMode *)&b;
     switch (stage) {
     case 9:
         switch (room) {
         case 0x2A:
-            if (func_001B3E00() < 5 && func_002841A0() == 0) {
+            if (EventProgressCheck() < 5 && sh2gfw_Check_JmsSpotOnOff() == 0) {
                 out->mode = 9;
             }
             break;
@@ -67,23 +67,23 @@ void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
     case 0xB:
         switch (room) {
         case 1:
-            func_001A61B0(&v1);
+            vwGetViewPosition(&v1);
             if (!(v1.v[2] <= 20000.0f)) {
                 out->mode = 5;
             }
             break;
         case 0xF:
-            if (func_002841A0() != 0) {
+            if (sh2gfw_Check_JmsSpotOnOff() != 0) {
                 out->mode = 6;
             }
             break;
         case 0x33:
-            if (func_002841A0() != 0) {
+            if (sh2gfw_Check_JmsSpotOnOff() != 0) {
                 out->mode = 6;
             }
             break;
         case 0x42:
-            if (func_002841A0() == 0) {
+            if (sh2gfw_Check_JmsSpotOnOff() == 0) {
                 out->mode = 9;
             }
             break;
@@ -95,7 +95,7 @@ void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
             out->mode = 3;
             break;
         case 5:
-            if (func_002841A0() != 0) {
+            if (sh2gfw_Check_JmsSpotOnOff() != 0) {
                 out->mode = 3;
             }
             break;
@@ -103,7 +103,7 @@ void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
             out->mode = 9;
             break;
         case 0x15:
-            if (func_002841A0() == 0) {
+            if (sh2gfw_Check_JmsSpotOnOff() == 0) {
                 out->mode = 5;
                 pos[0] = -100500.0f;
                 pos[1] = -1200.0f;
@@ -125,10 +125,10 @@ void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
             }
             break;
         case 0x3F:
-            func_001AE160(id, 0);
+            sh2shd_del_jms_head(id, 0);
             break;
         case 0x4B:
-            func_001A61B0(&v2);
+            vwGetViewPosition(&v2);
             if (v2.v[1] < -1500.0f) {
                 out->mode = 5;
                 pos[0] = 60000.0f;
@@ -145,7 +145,7 @@ void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
         switch (room) {
         case 5:
         case 9:
-            func_001AE160(id, 0);
+            sh2shd_del_jms_head(id, 0);
             break;
         }
         break;

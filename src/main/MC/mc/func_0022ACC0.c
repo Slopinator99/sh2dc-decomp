@@ -34,7 +34,7 @@ extern IconSys D_00377320;
 extern char D_0037703B;
 extern char D_0037703D;
 extern IconSys D_00376F50;
-void func_0022D8B0(int port);             /* mcSetDirName */
+void mcSetDirName(int port);             /* mcSetDirName */
 void func_0029B178(char *d, char *s);
 void func_0022AAE0(char *path);
 void func_002241B0(void);
@@ -42,10 +42,10 @@ void func_002B2720(int fd, void *buf, int size);
 void func_0022AC30(void);
 void func_00224070(void);
 
-void func_0022ACC0(void) {
+void mcJobSaveIconSys(void) {
     switch (D_011F3300->step++) {
     case 0:
-        func_0022D8B0(D_011F3300->x2B380.port);
+        mcSetDirName(D_011F3300->x2B380.port);
         func_0029B178(D_011F3300->path, D_00377718);
         func_0022AAE0(D_011F3300->path);
         break;

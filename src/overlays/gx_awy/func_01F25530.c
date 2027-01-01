@@ -5,20 +5,20 @@
 void func_11FF20();
 void func_2794A0();
 s32 func_1B57F0();
-void func_1F0D00(s32, f32);
-s32 func_1B6050();
-s32 func_1F0F30();
-void func_1B6990();
-void func_1B61C0();
+void ScreenEffectFadeStart(s32, f32);
+s32 EvSubFileLoadAndFadeOut();
+s32 ScreenEffectFadeCheck();
+void EvSubPictureStart();
+void EvSubPictureDisplayOnly();
 void func_1B69D0();
-void func_1B6950();
+void EvSubPictureFilter();
 s32 func_1D1100(s32, u64);
 
 #pragma opt_common_subs on
 typedef struct { f32 x, y, z, w; } V4;
 extern V4 D_451510[];
 s32 *func_2413B0();
-s32 func_1BDA30();
+s32 DramaDemoNumber();
 void func_2BDDF0(f32 *, f32 *, f32);
 
 static f32 func_01F25500(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4) {
@@ -56,7 +56,7 @@ void func_01F25530(f32 *p, f32 *q) {
         }
         break;
     }
-    if (func_1BDA30() == 6) {
+    if (DramaDemoNumber() == 6) {
         x = p[10];
         if (!(x < 49000.0f)) {
             V2001({ f32 one = 1.0f; r = func_01F25500(0.2f, one, 53000.0f, 49000.0f, x); }, r = func_01F25500(0.2f, 1.0f, 53000.0f, 49000.0f, x);)

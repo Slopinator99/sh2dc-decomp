@@ -3,25 +3,25 @@
 #include "sub_character.h"
 /* MariaCheckDamage (src/Chacter/m3_maria_sub.c, beta debug symbols) */
 void func_0020A4A0(void);
-void func_001250C0(SubCharacter *o);
-int func_0020CAD0(void);
-void func_0020A220(int a, void *w);
-void func_0020A1A0(int *p, int n);
+void shBattleGetResult(SubCharacter *o);
+int MariaTouchJamesCheck(void);
+void mar_main_st_set(int a, void *w);
+void mar_flg_on(int *p, int n);
 int func_002C1DF0(float f);
-void func_00286880(int a, int b);
-short func_0020C870(SubCharacter *o);
+void GameMariaDamagedCountUp(int a, int b);
+short MariaDamageMotionNo(SubCharacter *o);
 extern unsigned char D_011C1C97;
 extern unsigned char D_011C1C8F;
 extern unsigned char D_011C1C90;
 extern unsigned char D_011C1C8E;
 extern short D_011C1C8C;
-extern char D_011C1900[];
+extern char pmaria_sub_status_flag[];
 extern int D_011C1A3C;
 extern float D_011C1D80;
 extern int D_011C1C84;
 extern int D_011C1C88;
 
-void func_0020DB20(SubCharacter *o) {
+void MariaCheckDamage(SubCharacter *o) {
     register float *s;
     register float *d;
 
@@ -43,8 +43,8 @@ void func_0020DB20(SubCharacter *o) {
         sq t7, 0(d)
         ASM_REORDER
     }
-    func_001250C0(o);
-    if (o->battle.damage || func_0020CAD0() != 0) {
+    shBattleGetResult(o);
+    if (o->battle.damage || MariaTouchJamesCheck() != 0) {
         if (D_011C1C8F == 0 && D_011C1C90 == 0) {
             if (o->battle.id >= V2001(0x1F, 0x19) && o->battle.id < V2001(0x2A, 0x24)) {
                 o->battle.damage = 0.0f;
@@ -53,16 +53,16 @@ void func_0020DB20(SubCharacter *o) {
                 D_011C1C8E = 0;
                 {
                     int m = 6;
-                    func_0020A220(m, D_011C1900);
+                    mar_main_st_set(m, pmaria_sub_status_flag);
                 }
-                func_0020A1A0(&D_011C1A3C, 0x100);
+                mar_flg_on(&D_011C1A3C, 0x100);
                 (void)(o->battle.id >= V2001(0x1F, 0x19) && o->battle.id < V2001(0x2A, 0x24));
                 if (o->battle.damage) {
                     if (o->battle.id >= 8 && o->battle.id < V2001(0x1F, 0x19)) {
                         o->battle.damage *= 0.1f;
                     }
                     o->battle.hp -= o->battle.damage;
-                    func_00286880(o->battle.id, func_002C1DF0(o->battle.damage));
+                    GameMariaDamagedCountUp(o->battle.id, func_002C1DF0(o->battle.damage));
                     switch (o->battle.id) {
                     case 1:
                     case 2:
@@ -81,7 +81,7 @@ void func_0020DB20(SubCharacter *o) {
                         D_011C1C90 = 1;
                     }
                 }
-                D_011C1C8C = func_0020C870(o);
+                D_011C1C8C = MariaDamageMotionNo(o);
                 o->battle.damage = 0.0f;
             }
         }

@@ -1,11 +1,11 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 func_1B8E10(void);
-void func_1B7130();
-void func_1B71B0();
-void func_1ADB10();
-void func_1ADBD0();
+s32 RoomNameJms(void);
+void EvDispControlModelEntry();
+void EvDispControlModelExec();
+void sh2shd_add_map_to_shadow_off_work();
+void sh2shd_off_obj();
 typedef struct { s32 a; s32 pad[3]; } Req;
 
 void func_01F262C0(void) {
@@ -13,18 +13,18 @@ void func_01F262C0(void) {
     s32 v;
 
     r.a = 0;
-    v = func_1B8E10();
+    v = RoomNameJms();
     if (v == 0x33) {
-        func_1B7130(&r, 4, ((*(volatile u32 *)0x011377B0 >> 27) & 1) ? -1 : 0);
+        EvDispControlModelEntry(&r, 4, ((*(volatile u32 *)0x011377B0 >> 27) & 1) ? -1 : 0);
     } else if (v == 0x31 && ((*(volatile s32 *)0x01101BA4 >> 6) & 1)) {
-        func_1ADB10(0x2D);
-        func_1ADBD0(0x2D, 0x1C);
-        func_1ADBD0(0x2D, 0x1B);
-        func_1ADBD0(0x2D, 0x1A);
-        func_1ADBD0(0x2D, 0x19);
-        func_1ADBD0(0x2D, 0x18);
-        func_1ADBD0(0x2D, 0x17);
-        func_1ADBD0(0x2D, 0x16);
+        sh2shd_add_map_to_shadow_off_work(0x2D);
+        sh2shd_off_obj(0x2D, 0x1C);
+        sh2shd_off_obj(0x2D, 0x1B);
+        sh2shd_off_obj(0x2D, 0x1A);
+        sh2shd_off_obj(0x2D, 0x19);
+        sh2shd_off_obj(0x2D, 0x18);
+        sh2shd_off_obj(0x2D, 0x17);
+        sh2shd_off_obj(0x2D, 0x16);
     }
-    func_1B71B0(&r);
+    EvDispControlModelExec(&r);
 }

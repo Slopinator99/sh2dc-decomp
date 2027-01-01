@@ -13,7 +13,7 @@ void func_00298670(void *p, s32 c, s32 n);
 extern Chr340 D_003FFD90[];
 extern Chr340 *D_00406590;
 
-void func_0011F2C0(void) {
+void shCharacterInitSubCharacter(void) {
     Chr340 *p;
     s32 i;
 

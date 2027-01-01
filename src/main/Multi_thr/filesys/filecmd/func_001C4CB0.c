@@ -86,24 +86,24 @@ union fsFile
 	fsMgpFile mgp;
 };
 
-int func_001C4950(fsFile *);
-int func_001C4B40(fsFile *);
+int ___fsSubCmdCheckCdHdFile(fsFile *);
+int ___fsSubCmdCheckCdHdExistFile(fsFile *);
 
-fsFile *func_001C4CB0(fsFile *dst, fsFile *src) {
+fsFile *___fsSubCmdSetRealFile0(fsFile *dst, fsFile *src) {
     fsFile *r;
     int off;
     int size;
     int t;
 
-    if (func_001C4950(src) != 0) {
-        if (func_001C4B40(src) <= 0) {
+    if (___fsSubCmdCheckCdHdFile(src) != 0) {
+        if (___fsSubCmdCheckCdHdExistFile(src) <= 0) {
             return src;
         }
         dst->pack = src->pack;
         return NULL;
     }
     if ((src->check.type & 0x50) == 0x50) {
-        r = func_001C4CB0(dst, src->mgf.parent);
+        r = ___fsSubCmdSetRealFile0(dst, src->mgf.parent);
         if (r != NULL) {
             return r;
         }

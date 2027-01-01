@@ -24,4 +24,4 @@ Extra *D_005BA410;
 
 typedef struct { u8 p[0x18]; } Lt;
 Lt *D_005BA414;
-u8 D_005BA440[12288];
+u8 fog_colis_data[12288];

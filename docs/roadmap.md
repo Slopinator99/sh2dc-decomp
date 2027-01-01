@@ -82,6 +82,7 @@ Can run next to stage 2, because typing a table usually settles its struct.
    about 300 files.
 2. **Raw offsets to fields** in the files that use `M2C_FIELD`.
 3. **Names:** 2,057 main functions have no original name. Use the beta symbols where they fit; any name of our own is marked as ours.
+   State 2027-01-02: every name the beta gives is used in the code.
 4. **Overlay duplicates:** functions that are the same in several overlays come from one shared file where the match allows it.
 
 Done when no file needs `M2C_FIELD` and every function has an original name, or one of ours, or a note that its purpose is unknown.

@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct Un { void *file; s16 no; s16 p6; s32 id; struct Un *next; } Un; typedef struct { void *file; s32 st, ed; s32 addr; } Fi;
 typedef struct { s32 st, ed, n; Fi *fi; s8 red, dir, ov, id; } Se; typedef struct { s32 us, p4, buf, pC; Un *arr; Un *head; } Ct;
-s32 func_00265D20(Ct *c, Se **sp) {
+s32 loadBgMem_SetRequest(Ct *c, Se **sp) {
     Un *arr;
     Un *head;
     Un *tail;

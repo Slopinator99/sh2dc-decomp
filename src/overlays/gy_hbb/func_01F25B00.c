@@ -2,12 +2,12 @@
 #include "version.h"
 
 typedef struct { __int128 v; } Q16;
-void func_1B5980(s32, s32, s32, s32, Q16 *, s32);
+void EvSubItemUse0(s32, s32, s32, s32, Q16 *, s32);
 extern Q16 D_01F27CE0;
 
 void func_01F25B00(void) {
     Q16 q;
 
     q = D_01F27CE0;
-    func_1B5980(V2001(0x26, 0x23), 6, 0x4A3B, 0, &q, 0x1);
+    EvSubItemUse0(V2001(0x26, 0x23), 6, 0x4A3B, 0, &q, 0x1);
 }

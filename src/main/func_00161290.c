@@ -7,7 +7,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4;
 extern s32 D_0058B2DC;
-f32 *func_00145A10(EnLOCAL_DATA *); f32 func_00149050(EnLOCAL_DATA *, f32 *, V4 *); f32 func_00146190(f32 *, V4 *); f32 func_001461D0(f32, f32); s32 func_00145640(EnLOCAL_DATA *); f32 func_00145BD0(void);
+f32 *func_00145A10(EnLOCAL_DATA *); f32 func_00149050(EnLOCAL_DATA *, f32 *, V4 *); f32 enCalcDirection(f32 *, V4 *); f32 enCalcAngleDifference(f32, f32); s32 enCheckNoDamageHuman(EnLOCAL_DATA *); f32 enGetPlayerSize(void);
 static inline f32 dxz(register f32 *a, register V4 *b) {
     register f32 r;
     asm {
@@ -40,11 +40,11 @@ s32 func_00161290(EnLOCAL_DATA *dp) {
     if (d > 2500.0f) {
         return 0;
     }
-    ang = func_00146190(tp, (V4 *)&dp->scp->pos.x);
-    ang = func_001461D0(ang, dp->scp->rot.y);
-    if (!func_00145640(dp) && ang < 0.17453292f) {
+    ang = enCalcDirection(tp, (V4 *)&dp->scp->pos.x);
+    ang = enCalcAngleDifference(ang, dp->scp->rot.y);
+    if (!enCheckNoDamageHuman(dp) && ang < 0.17453292f) {
         k = dp->mlv == 3 ? 100.0f : 0.0f;
-        if (d < 405.0f + func_00145BD0() - k) {
+        if (d < 405.0f + enGetPlayerSize() - k) {
             return 2;
         }
     }

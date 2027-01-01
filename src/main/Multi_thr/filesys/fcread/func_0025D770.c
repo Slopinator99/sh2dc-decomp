@@ -94,7 +94,7 @@ typedef struct {
     char *name;
 } fcFile;
 
-static s32 func_0025D770(fcFile *arg0) {
+static s32 file_trans_merge_to_direct(fcFile *arg0) {
     s32 r;
     fsFile *f;
 
@@ -124,7 +124,7 @@ s32 FcFixFile(fcFile *file) {
         return -1;
     }
     f = file->file;
-    func_0025D770(file);
+    file_trans_merge_to_direct(file);
     f = fsCmdCheckFixFile(f);
     if (D_0058B548 != 0) {
         if (f != 0) {

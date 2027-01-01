@@ -2,7 +2,7 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_001B8E10();
+s32 RoomNameJms();
 extern s8 D_003FFAAA;
 extern s8 D_003FFAAB;
 extern s32 D_011F5318;
@@ -12,7 +12,7 @@ void func_0023C430(void) {
     s32 temp_v0;
     s8 var_v1;
 
-    temp_v0 = func_001B8E10();
+    temp_v0 = RoomNameJms();
     switch (temp_v0) {
 #ifndef VERSION_2001
     case 0xD5:

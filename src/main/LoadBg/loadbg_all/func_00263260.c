@@ -7,11 +7,11 @@ typedef struct {
     int pad;
     float f;
 } Bg2x2Req;
-int func_002624B0(int a0, int a1, int x, int z, int id);  /* loadBg2x2_SetRequestOutdoor */
+int loadBg2x2_SetRequestOutdoor(int a0, int a1, int x, int z, int id);  /* loadBg2x2_SetRequestOutdoor */
 extern Bg2x2Req D_0120DF70[];
 extern Bg2x2Req *D_0120E010[];
 
-int func_00263260(void) {
+int loadBgAll_SetLoadRequestOutdoor2x2(void) {
     Bg2x2Req **p;
     int n = 0;
     Bg2x2Req *e;
@@ -35,7 +35,7 @@ int func_00263260(void) {
             asm { nop }
         }
         if (d < 306249984.0f) {
-            n += func_002624B0(0, lv, e->a3, e->a4, e->key);
+            n += loadBg2x2_SetRequestOutdoor(0, lv, e->a3, e->a4, e->key);
             asm { nop }
         }
         p++;

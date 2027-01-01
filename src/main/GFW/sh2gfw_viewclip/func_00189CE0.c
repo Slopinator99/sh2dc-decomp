@@ -3,14 +3,14 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_002D6B04, D_002D6B38, D_010F6C10, D_002D6B28, D_002D73D0, D_002D6AD0[4];
-void func_002BDEB0(f32 (*)[4]); void func_002BE0A0(f32 (*)[4], f32 (*)[4], f32); s32 func_001B8E60(s32, f32, f32); s32 func_001BDA30(void); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDB88(f32 *, f32 (*)[4], f32 *); void func_002BDDA8(f32 *, f32 *, f32 *);
-void func_00189CE0(f32 (*v)[4]) {
+void func_002BDEB0(f32 (*)[4]); void func_002BE0A0(f32 (*)[4], f32 (*)[4], f32); s32 RoomName(s32, f32, f32); s32 DramaDemoNumber(void); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDB88(f32 *, f32 (*)[4], f32 *); void func_002BDDA8(f32 *, f32 *, f32 *);
+void sh2gfw_get_viewTriangle(f32 (*v)[4]) {
     f32 work[4][4];
     f32 k;
     s32 i;
     func_002BDEB0(work);
     func_002BE0A0(work, work, D_002D6B04);
-    if (func_001B8E60(0, 0.0f, 0.0f) == 3 && func_001BDA30() == 0) {
+    if (RoomName(0, 0.0f, 0.0f) == 3 && DramaDemoNumber() == 0) {
         k = 512.0f * (D_002D6B38 - 2000.0f) / D_010F6C10;
     } else {
         k = 512.0f * D_002D6B38 / D_010F6C10;

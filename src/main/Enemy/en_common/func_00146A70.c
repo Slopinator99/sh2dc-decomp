@@ -5,7 +5,7 @@
 #include "enemy_work.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern EnLOCAL_DATA D_00588F10[]; SubCharacter *func_00126B50(SubCharacter *, s32);
+extern EnLOCAL_DATA D_00588F10[]; SubCharacter *shBattleGetTargetHuman(SubCharacter *, s32);
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -23,14 +23,14 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
     }
     return r;
 }
-SubCharacter *func_00146A70(EnLOCAL_DATA *dp) {
+SubCharacter *enGetNearCharacter(EnLOCAL_DATA *dp) {
     f32 dist;
     f32 d;
     SubCharacter *scp;
     s32 i;
     EnLOCAL_DATA *tp = D_00588F10;
 
-    scp = func_00126B50(dp->scp, 0);
+    scp = shBattleGetTargetHuman(dp->scp, 0);
     dist = dxz((f32 *)(ShVec4 *)&scp->pos, (f32 *)(ShVec4 *)&dp->scp->pos);
     for (i = 0; i < 32; i++, tp++) {
         if (tp->kind != 0 && tp != dp && *(f32 *)((s8 *)tp->scp + 0x164) > 0.0f) {

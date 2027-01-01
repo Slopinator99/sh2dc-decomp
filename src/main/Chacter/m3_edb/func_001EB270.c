@@ -6,19 +6,19 @@
    static: EnemyEDBFunction keeps its argument in a0 across that call, which mwcc only does for a callee defined
    earlier in the same file. */
 
-s32 func_00279170(void);
-void func_0011FFC0(SubCharacter *, s32);
-void func_001EB4A0(SubCharacter *, s32, s32);
+s32 PlayerNowDemoEventMode(void);
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void shCharacterEnemyEDBAnimeSetP(SubCharacter *, s32, s32);
 s32 func_001445C0(s32);
 void func_00144620(s32, SubCharacter *);
 void func_001200C0(SubCharacter *, s32);
 
-static s32 func_001EB270(SubCharacter *arg0) {
+static s32 EnemyEDBInit(SubCharacter *arg0) {
     return 0;
 }
 
 #pragma peephole off
-void func_001EB280(SubCharacter *arg0) {
+void EnemyEDBFunction(SubCharacter *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     f32 rot[4] __attribute__((aligned(16)));
     SubCharacter *h;
@@ -56,10 +56,10 @@ void func_001EB280(SubCharacter *arg0) {
             sq t7, 0(d)
         }
 #endif
-        if (func_00279170() == 0) {
-            func_001EB270(h);
-            func_0011FFC0(h, 1);
-            func_001EB4A0(h, 0x170D, 1);
+        if (PlayerNowDemoEventMode() == 0) {
+            EnemyEDBInit(h);
+            SCAnimeTypeSwitch(h, 1);
+            shCharacterEnemyEDBAnimeSetP(h, 0x170D, 1);
             if (h->status & 4) {
                 r = func_001445C0(9);
                 if (r != 0) {

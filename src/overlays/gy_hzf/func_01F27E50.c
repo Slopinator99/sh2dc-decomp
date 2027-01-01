@@ -30,15 +30,15 @@ typedef struct {
     u8 pad44[4];
 } Msg;
 extern volatile s32 D_11444C0;
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 
 void func_01F27E50(s8 arg0) {
     Msg m;
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70(&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero(&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -56,5 +56,5 @@ void func_01F27E50(s8 arg0) {
     m.r2 = 0xB90;
     m.r3 = 0xC0;
     m.s42 |= 2;
-    func_1B8070(&m);
+    PictureDraw(&m);
 }

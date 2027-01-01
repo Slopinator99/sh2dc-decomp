@@ -37,8 +37,8 @@ typedef struct {
 extern McWork *D_011F3300;
 extern McCtl D_011F3310;
      /* "*" */
-void func_0022D8B0(signed char port);     /* mcSetDirName */
-void func_0022D900(signed char port);
+void mcSetDirName(signed char port);     /* mcSetDirName */
+void mcJoinDirName(signed char port);
 void func_0029B178(char *d, void *s);     /* strcpy */
 void func_002B2BD0(signed char port, int slot, char *name, int mode, int max, McDirEnt *tbl); /* sceMcGetDir */
 void func_002B2FC8(signed char port, int slot, char *path);
@@ -47,13 +47,13 @@ void func_00225480(signed char slot);
 void func_00226FF0(signed char slot);
 void func_00224070(void);
 
-void func_0022C6A0(void) {
+void mcJobDeleteDir(void) {
     int r;
 
     switch (D_011F3300->step) {
     case 0:
         D_011F3300->port = D_011F3300->x2B380.port;
-        func_0022D8B0(D_011F3300->port);
+        mcSetDirName(D_011F3300->port);
         func_0029B178(D_011F3300->path, "*");
         D_011F3300->idx = 0;
         func_002B2BD0(D_011F3300->slot, 0, D_011F3300->path, 0, 20, D_011F3300->ent);
@@ -78,7 +78,7 @@ void func_0022C6A0(void) {
                 break;
             }
         }
-        func_0022D8B0(D_011F3300->port);
+        mcSetDirName(D_011F3300->port);
         func_0029B178(D_011F3300->path, D_011F3300->ent[D_011F3300->idx].name);
         func_002B2FC8(D_011F3300->slot, 0, D_011F3300->path);
         D_011F3300->step++;
@@ -96,7 +96,7 @@ void func_0022C6A0(void) {
     case 4:
         D_011F3300->path[0] = '/';
         D_011F3300->path[1] = 0;
-        func_0022D900(D_011F3300->port);
+        mcJoinDirName(D_011F3300->port);
         func_002B2FC8(D_011F3300->slot, 0, D_011F3300->path);
         D_011F3300->step = 5;
         break;

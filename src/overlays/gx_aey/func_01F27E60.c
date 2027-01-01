@@ -4,15 +4,15 @@
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 typedef struct { __int128 v; } Q16;
-void func_25D940();
-void func_21F810();
-void func_1D9AD0();
+void FcRead();
+void CharaDataLoadDemo();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-s32 func_1BACC0();
-void func_198B10(s32, Q16 *, s32, f32);
-void func_2219D0();
-void func_19CED0();
-void func_120EC0();
+s32 DramaDemoMain();
+void SeCallPos(s32, Q16 *, s32, f32);
+void CharaDataDeleteOne();
+void vcReturnPreAutoCamWork();
+void shCharacterPlayerModelToPlayable();
 extern s32 D_127AA80;
 extern s32 D_3D2F00;
 extern s32 D_01F2B210;
@@ -31,19 +31,19 @@ s32 func_01F27E60(void) {
     switch (temp_v1) {
     case 0:
         b = &D_127AA80;
-        func_25D940(&D_3D2F00, b);
-        func_21F810(&D_01F2B210, 0);
-        func_1D9AD0(2);
+        FcRead(&D_3D2F00, b);
+        CharaDataLoadDemo(&D_01F2B210, 0);
+        CharaAdminPlayableDisplay(2);
         func_11FEC0(PL, 1);
         *(s32 *)0x01F2B390 = 0;
         ST(0x16);
     case 0x16:
-        r = func_1BACC0(&D_01F2B1E0);
+        r = DramaDemoMain(&D_01F2B1E0);
         if (!(*(volatile f32 *)0x01144FB0 < 60.0f) && *(s32 *)0x01F2B390 == 0) {
             src = &D_01F2B250;
             pq = &q;
             *pq = *src;
-            func_198B10(0x3E85, pq, 0, 1.0f);
+            SeCallPos(0x3E85, pq, 0, 1.0f);
             *(s32 *)0x01F2B390 = 1;
         }
         if (r != 0) {
@@ -51,12 +51,12 @@ s32 func_01F27E60(void) {
         }
         break;
     case 0xD:
-        func_2219D0(0x102);
-        func_2219D0(0x42D);
-        func_1D9AD0(0xF);
-        func_19CED0(1);
+        CharaDataDeleteOne(0x102);
+        CharaDataDeleteOne(0x42D);
+        CharaAdminPlayableDisplay(0xF);
+        vcReturnPreAutoCamWork(1);
         func_11FEC0(PL, 0);
-        func_120EC0();
+        shCharacterPlayerModelToPlayable();
         return 1;
     }
     return 0;

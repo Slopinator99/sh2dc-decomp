@@ -4,20 +4,20 @@
 #include "version.h"
 #define ARG3 , s32 arg3
 
-s32 func_001C6020();
-s32 func_001C7B40();
-s32 func_001C7D30();
+s32 fsCmdCdCheckDisk();
+s32 shCdReadW();
+s32 shCdSeekW();
 extern s32 D_00366280[2];
 
-s32 func_001C57B0(s32 arg0, s32 arg1, s32 arg2 V2001S(ARG3, ARG3, )) {
+s32 fsSubCmdCdRead(s32 arg0, s32 arg1, s32 arg2 V2001S(ARG3, ARG3, )) {
     s32 r;
     s32 ok;
 
     for (;;) {
         if (arg2 != 0) {
-            r = func_001C7B40(arg0, arg1, arg2, V2001S(&D_00366280[arg3 != 0], &D_00366280[arg3 != 0], &D_00366280[0]));
+            r = shCdReadW(arg0, arg1, arg2, V2001S(&D_00366280[arg3 != 0], &D_00366280[arg3 != 0], &D_00366280[0]));
         } else {
-            r = func_001C7D30(arg0);
+            r = shCdSeekW(arg0);
         }
         switch (r) {
         case 0:
@@ -43,6 +43,6 @@ s32 func_001C57B0(s32 arg0, s32 arg1, s32 arg2 V2001S(ARG3, ARG3, )) {
         if (ok != 0) {
             return 1;
         }
-        func_001C6020(0);
+        fsCmdCdCheckDisk(0);
     }
 }

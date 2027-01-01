@@ -3,28 +3,28 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_001A61B0();
+s32 vwGetViewPosition();
 s32 func_001AA600();
 s32 func_001AB960();
 s32 func_001ABB00();
 s32 func_001ABDB0();
-void func_001ABFF0(f32);
-s32 func_001AC0A0();
-s32 func_001AC1D0();
-s32 func_001AC370();
-s32 func_001AC4A0();
-f32 func_001AC540(void *, void *, void *, void *);
+void make_bg_reftag_pool_and_kick_packet_for_spot(f32);
+s32 make_chara_reftag_pool_and_kick_packet_for_point();
+s32 make_chara_reftag_pool_and_kick_packet_for_self();
+s32 make_chara_reftag_pool_and_kick_packet_for_parallel();
+s32 make_bg_reftag_pool_and_kick_packet_for_parallel();
+f32 get_spot_camera_angle(void *, void *, void *, void *);
 s32 func_001AE1E0();
-s32 func_001AE460();
-s32 func_001AE9C0();
-s32 func_001BDA30();
+s32 shadow_add_micro2kick_packet();
+s32 sh2shd_reset_packet_buf();
+s32 DramaDemoNumber();
 s32 func_00274850();
 s32 func_00275880();
-s32 func_00276450();
+s32 get_map_id();
 extern s32 D_002C5EB0;
 extern s32 D_002C8AF0;
 extern s32 D_002D4AA0;
-extern V2001S(s16, s16, s8) D_011367E0;
+extern V2001S(s16, s16, s8) jms_added_flag;
 extern s16 D_011367E4;
 extern s16 D_011367E6;
 extern s16 D_011367E8;
@@ -42,10 +42,10 @@ extern s32 D_011369D0;
 extern s32 D_01136BF0;
 extern s32 D_01136E10;
 extern s32 D_01137030;
-extern s32 D_01137250;
+extern s32 shadow_micro_frame_point;
 extern s32 D_01137470;
 
-s32 func_001AA1D0(s32 arg0) {
+s32 sh2shd_exe_shadow(s32 arg0) {
     s32 sp58;
     s32 sp5C;
     struct { f32 v[6]; } sp40;
@@ -54,8 +54,8 @@ s32 func_001AA1D0(s32 arg0) {
     char *temp_v0;
     s32 var_a0;
 
-    temp_s0 = func_001BDA30();
-    if (D_011367E0 == 0) {
+    temp_s0 = DramaDemoNumber();
+    if (jms_added_flag == 0) {
         return 0;
     }
     if (D_011367F6 == 0) {
@@ -83,16 +83,16 @@ s32 func_001AA1D0(s32 arg0) {
         goto block_14;
     }
 block_14:
-    func_00276450(&sp5C, &sp58);
+    get_map_id(&sp5C, &sp58);
     if (temp_s0 != 0) {
         func_00274850(temp_s0);
     } else {
         func_00275880(sp5C, sp58);
     }
-    func_001A61B0(&sp40);
-    if (D_011367E0 == 1) {
-        func_001AE9C0(&D_0113684C);
-        func_001AE9C0(&D_01136854);
+    vwGetViewPosition(&sp40);
+    if (jms_added_flag == 1) {
+        sh2shd_reset_packet_buf(&D_0113684C);
+        sh2shd_reset_packet_buf(&D_01136854);
         if (D_011367E6 > 0) {
             for (var_a0 = 0; var_a0 < 4; var_a0++) {
                 if (D_0113683C[var_a0] != 0) {
@@ -100,40 +100,40 @@ block_14:
                 }
             }
             temp_v0 = D_0113683C[var_a0];
-            temp_f20 = func_001AC540(&sp40, temp_v0 + 0x10, temp_v0 + 0x20, temp_v0 + 0x30);
+            temp_f20 = get_spot_camera_angle(&sp40, temp_v0 + 0x10, temp_v0 + 0x20, temp_v0 + 0x30);
             func_001AE1E0(&D_01137470, &D_002D4AA0);
-            func_001AE460(&D_01137470, &D_01136854, &D_002C5EB0);
-            func_001ABFF0(temp_f20);
+            shadow_add_micro2kick_packet(&D_01137470, &D_01136854, &D_002C5EB0);
+            make_bg_reftag_pool_and_kick_packet_for_spot(temp_f20);
         }
         if (func_001AB960() != 0) {
             func_001ABB00();
         }
         if (D_011367E4 > 0) {
-            func_001AE1E0(&D_01137250, &D_002D4AA0);
-            func_001AE460(&D_01137250, &D_01136854, &D_002C5EB0);
+            func_001AE1E0(&shadow_micro_frame_point, &D_002D4AA0);
+            shadow_add_micro2kick_packet(&shadow_micro_frame_point, &D_01136854, &D_002C5EB0);
             func_001ABDB0();
         }
         if (D_011367E8 > 0) {
             func_001AE1E0(&D_01136BF0, &D_002D4AA0);
-            func_001AE460(&D_01136BF0, &D_01136854, &D_002C8AF0);
-            func_001AC1D0();
+            shadow_add_micro2kick_packet(&D_01136BF0, &D_01136854, &D_002C8AF0);
+            make_chara_reftag_pool_and_kick_packet_for_self();
         }
         if (D_011367EE > 0) {
             func_001AE1E0(&D_011369D0, &D_002D4AA0);
-            func_001AE460(&D_011369D0, &D_01136854, &D_002C5EB0);
-            func_001AC0A0();
+            shadow_add_micro2kick_packet(&D_011369D0, &D_01136854, &D_002C5EB0);
+            make_chara_reftag_pool_and_kick_packet_for_point();
         }
         if (D_011367EA > 0) {
             func_001AE1E0(&D_01136E10, &D_002D4AA0);
-            func_001AE460(&D_01136E10, &D_01136854, &D_002C8AF0);
-            func_001AC370();
+            shadow_add_micro2kick_packet(&D_01136E10, &D_01136854, &D_002C8AF0);
+            make_chara_reftag_pool_and_kick_packet_for_parallel();
         }
         if (D_011367EC > 0) {
             func_001AE1E0(&D_01137030, &D_002D4AA0);
-            func_001AE460(&D_01137030, &D_01136854, &D_002C8AF0);
-            func_001AC4A0();
+            shadow_add_micro2kick_packet(&D_01137030, &D_01136854, &D_002C8AF0);
+            make_bg_reftag_pool_and_kick_packet_for_parallel();
         }
-        D_011367E0 = 0;
+        jms_added_flag = 0;
     }
     func_001AA600(arg0, sp5C, sp58);
     return D_01136854;

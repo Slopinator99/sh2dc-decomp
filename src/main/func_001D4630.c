@@ -9,7 +9,7 @@ void PictureDraw(void *);
 void PictureLoadImage(void *, int, int, int);
 f32 shSinF(f32);
 f32 shCosF(f32);
-s32 func_001B8E10(void);
+s32 RoomNameJms(void);
 void func_001D4C80(f32 *, f32 *);
 typedef struct { s16 u0; s16 v0; s16 u1; s16 v1; } MarkRect;
 extern s8 *D_003FF780;
@@ -35,11 +35,11 @@ void func_001D4630(void) {
 #endif
 
 #if !(defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP))
-    map = func_001B8E10();
+    map = RoomNameJms();
 #endif
     if (D_011800E0 == 1) {
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
-        switch (func_001B8E10()) {
+        switch (RoomNameJms()) {
 #else
         switch (map) {
 #endif

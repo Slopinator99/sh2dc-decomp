@@ -17,8 +17,8 @@ extern u8 D_003664E0[];
 extern u8 D_003664F0[];
 extern u8 D_00366500[];
 extern u8 D_00366510[];
-extern s32 D_00366550[];
-s32 func_001C91F0(s8 *paddata)
+extern s32 st_idx_conv[];
+s32 shSysKeyAdjust(s8 *paddata)
 {
   u8 *pd;
   s32 i;
@@ -61,7 +61,7 @@ s32 func_001C91F0(s8 *paddata)
     pd[23] = D_00366510[pd[23] >> 4];
   for (i = 0; i < 6; i++)
   {
-    idx = D_00366550[i];
+    idx = st_idx_conv[i];
     st = pd[idx];
     if (st < 0x54)
       st = -((0x54 - st) / 12);

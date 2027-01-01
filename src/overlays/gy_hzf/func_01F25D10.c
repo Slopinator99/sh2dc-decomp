@@ -35,9 +35,9 @@ extern volatile s32 D_11444C0;
 extern s8 D_1137C38[];
 extern P2 D_01F29800[][4];
 extern R4 D_01F296E0[][4];
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 
 void func_01F25D10(void) {
     Msg m;
@@ -47,8 +47,8 @@ void func_01F25D10(void) {
     s16 y;
     R4 *r;
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70(&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero(&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -73,6 +73,6 @@ void func_01F25D10(void) {
         m.w24 = (D_01F296E0[k][i].x1 - 1) * 16;
         m.w28 = (D_01F296E0[k][i].y1 - 1) * 16;
         m.s42 |= 4;
-        func_1B8070(&m);
+        PictureDraw(&m);
     }
 }

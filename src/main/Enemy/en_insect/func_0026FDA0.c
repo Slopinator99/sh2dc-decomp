@@ -7,17 +7,17 @@ typedef struct {
     void (*f[5])(EnLOCAL_DATA *);
 } CtrlTbl;
 void func_00144D60(EnLOCAL_DATA *e, int a);
-SubCharacter *func_0026FD50(EnLOCAL_DATA *e); /* enINSGetSubCharacter */
+SubCharacter *enINSGetSubCharacter(EnLOCAL_DATA *e); /* enINSGetSubCharacter */
 void func_00144DA0(EnLOCAL_DATA *e, float a, float b);
-void func_0014ABC0(int id, float *pos, float vol); /* enSoundCall3D */
+void enSoundCall3D(int id, float *pos, float vol); /* enSoundCall3D */
 void func_00270BF0(EnLOCAL_DATA *e);
-void func_00147290(EnLOCAL_DATA *e); /* enMoveExec */
-void func_00153FC0(EnLOCAL_DATA *e); /* enEfctDrawInsect */
+void enMoveExec(EnLOCAL_DATA *e); /* enMoveExec */
+void enEfctDrawInsect(EnLOCAL_DATA *e); /* enEfctDrawInsect */
 extern CtrlTbl D_003A25E0;
 extern float D_0120E340[4];
 extern signed char D_0120E338;
 
-void func_0026FDA0(EnLOCAL_DATA *e) {
+void enINSCtrlMain(EnLOCAL_DATA *e) {
     CtrlTbl tbl = D_003A25E0;
     SubCharacter *n;
     register float *d;
@@ -25,7 +25,7 @@ void func_0026FDA0(EnLOCAL_DATA *e) {
 
     func_00144D60(e, 1);
     if (e->sslv == -1) {
-        n = func_0026FD50(e);
+        n = enINSGetSubCharacter(e);
         d = &n->pos.x;
         s = D_0120E340;
         asm {
@@ -51,12 +51,12 @@ void func_0026FDA0(EnLOCAL_DATA *e) {
         if (e->mlv < 3) {
             float v = 0.7f;
             float *p = &e->scp->pos.x;
-            func_0014ABC0(0x49B2, p, v);
+            enSoundCall3D(0x49B2, p, v);
         }
         D_0120E338 = 0;
     }
     tbl.f[e->mlv](e);
     func_00270BF0(e);
-    func_00147290(e);
-    func_00153FC0(e);
+    enMoveExec(e);
+    enEfctDrawInsect(e);
 }

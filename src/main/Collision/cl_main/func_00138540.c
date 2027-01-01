@@ -7,7 +7,7 @@ typedef int u128 __attribute__((mode(TI)));
 
 typedef union { u128 q; f32 f[4]; } Vec;
 
-/* An entry of D_004C3500; clBattleCheckExec (func_00137DB0) passes one per call. */
+/* An entry of D_004C3500; clBattleCheckExec (clBattleCheckExec) passes one per call. */
 typedef struct {
     u16 u0;
     u16 u2;
@@ -45,7 +45,7 @@ typedef struct {
 extern Result D_004C14B0[];
 extern s32 D_004C34F0; /* entries used in D_004C14B0 */
 
-/* 16-byte copy through t7, as in clSetThrustBattleResult (func_00138990). */
+/* 16-byte copy through t7, as in clSetThrustBattleResult (clSetThrustBattleResult). */
 static inline void copyVec(register Vec *src, register Vec *dst) {
     asm {
         ASM_NOREORDER

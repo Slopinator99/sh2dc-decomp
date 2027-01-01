@@ -3,7 +3,7 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-s8 *func_0025A210(s32 arg0, u32 arg1) {
+s8 *WaveElement_Oldest_Search(s32 arg0, u32 arg1) {
     f32 var_f0;
     f32 temp_f1;
     u32 var_a3;

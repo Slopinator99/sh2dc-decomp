@@ -2,19 +2,19 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-f32 func_00206960(void);
+f32 shGetDT(void);
 static inline f32 fabs1(register f32 x) { register f32 r; asm { abs.s r, x } return r; }
 static inline f32 fmin1(register f32 a, register f32 b) { asm { min.s a, a, b } return a; }
 static inline f32 fmax1(register f32 a, register f32 b) { asm { max.s a, a, b } return a; }
-f32 func_001A5B20(f32 now, f32 mv, f32 tgt, f32 accel, f32 max, f32 dec) {
+f32 vwRetNewVelocityToTargetVal(f32 now, f32 mv, f32 tgt, f32 accel, f32 max, f32 dec) {
     f32 lim;
     f32 left;
     f32 v;
     left = tgt - mv;
     if (left >= 0.0f) {
-        v = now + accel * func_00206960();
+        v = now + accel * shGetDT();
     } else {
-        v = now - accel * func_00206960();
+        v = now - accel * shGetDT();
     }
     v = v < -max ? -max : (v > max ? max : v);
     lim = dec * fabs1(left);

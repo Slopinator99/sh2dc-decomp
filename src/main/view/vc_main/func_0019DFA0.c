@@ -9,7 +9,7 @@ static inline f32 absf(register f32 x) {
 }
 typedef struct { s8 p[0x10]; s16 kind; s8 p12[0xE]; f32 pos[4]; s8 p30[0x104]; f32 u134; s8 p138[0x38]; u32 flags; } S;
 typedef struct { s8 p[0x1A0]; f32 pos[4]; s8 p1B0[0xA9D0]; S *sc; f32 d; } W;
-extern S *D_003FF780; extern S D_003FFC64; extern s8 D_003FFCB6; S *func_00126960(s32, s32);
+extern S *D_003FF780; extern S D_003FFC64; extern s8 D_003FFCB6; S *shCameraGetNearTarget(s32, s32);
 static inline f32 vxz(register f32 *a) {
     register f32 r;
     asm {
@@ -32,7 +32,7 @@ static inline s32 chk(S *sc) {
     }
     return 0;
 }
-void func_0019DFA0(W *w) {
+void vcSetNearestEnemyDataInVC_WORK(W *w) {
     S *sc;
     S *all;
     S *act;
@@ -50,7 +50,7 @@ void func_0019DFA0(W *w) {
         return;
     }
     for (i = 0; i < 20; i++) {
-        sc = func_00126960(i, 0);
+        sc = shCameraGetNearTarget(i, 0);
         if (sc == 0) {
             break;
         }

@@ -2,9 +2,9 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_00129870();
-f32 func_00129920();
-s32 func_001299A0();
+s32 LightNValidParallelMatrices();
+f32 LightReflectionBrightness();
+s32 LightNValidExtras();
 s32 *func_001299B0(s32);
 s32 func_002BCA78();
 void func_002BCAD0(s32, s32, s32, s32, s32, s32);
@@ -24,8 +24,8 @@ void func_0012EDA0(s8 *arg0, s32 arg1) {
     s32 a;
     s32 c;
 
-    n = func_00129870();
-    m = func_001299A0();
+    n = LightNValidParallelMatrices();
+    m = LightNValidExtras();
     for (i = 1; i < n; i++) {
         func_002BCAD0(arg1, D_004527C0 + (i << 7) + 0xC0, 8, 0x01000101, D_00453808 | 0x6C080000, 0);
         func_002BCA78(arg1, 0);
@@ -48,7 +48,7 @@ void func_0012EDA0(s8 *arg0, s32 arg1) {
         }
         D_00453808 ^= 0x200;
     }
-    scale = func_00129920();
+    scale = LightReflectionBrightness();
     a = D_004527C0;
     c = 0x01000101;
     func_002BCAD0(arg1, a, 0xA, c, D_00453808 | 0x6C0A0000, 0);

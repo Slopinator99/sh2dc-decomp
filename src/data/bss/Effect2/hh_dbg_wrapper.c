@@ -3,6 +3,6 @@
 
 u32 D_011F68B0;
 
-char D_011F68C0[0x28]; /* text made by func_0025BA10 */
+char D_011F68C0[0x28]; /* text made by HH_DBG_Wrapper_T0_COUNT_Delta */
 
 int D_011F68E8;

@@ -5,14 +5,14 @@
 
 f32 *func_00145A10(EnLOCAL_DATA *);
 f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
-f32 func_00146190(f32 *, f32 *);
-f32 func_001461D0(f32, f32);
-f32 func_00145BB0(EnLOCAL_DATA *);
-s32 func_00145640(EnLOCAL_DATA *);
+f32 enCalcDirection(f32 *, f32 *);
+f32 enCalcAngleDifference(f32, f32);
+f32 enGetPlayerAngle(EnLOCAL_DATA *);
+s32 enCheckNoDamageHuman(EnLOCAL_DATA *);
 extern s32 D_0058B338;
 extern s32 D_0058B33C;
 
-s32 func_0015B710(EnLOCAL_DATA *arg0) {
+s32 enMKNCanSeePlayer2(EnLOCAL_DATA *arg0) {
     EnLOCAL_DATA *e;
     f32 *p;
     s32 n;
@@ -44,8 +44,8 @@ s32 func_0015B710(EnLOCAL_DATA *arg0) {
     }
     d = e->p_dist;
     u = &e->scp->pos.x;
-    a = func_00146190(p, u);
-    b = func_001461D0(a, e->scp->rot.y);
+    a = enCalcDirection(p, u);
+    b = enCalcAngleDifference(a, e->scp->rot.y);
     if (n == 0) {
         if (d > 3500.0f) {
             return 0;
@@ -53,7 +53,7 @@ s32 func_0015B710(EnLOCAL_DATA *arg0) {
         goto near;
     }
     if (D_0058B33C & 1) {
-        b = func_001461D0(func_00145BB0(e) + 3.1415927f, a);
+        b = enCalcAngleDifference(enGetPlayerAngle(e) + 3.1415927f, a);
         if (d <= 2250.0f && b <= 0.6981317f) {
             goto near;
         }
@@ -70,7 +70,7 @@ s32 func_0015B710(EnLOCAL_DATA *arg0) {
     }
     return 0;
 near:
-    if (d < 1000.0f && func_00145640(e) == 0) {
+    if (d < 1000.0f && enCheckNoDamageHuman(e) == 0) {
         return 2;
     }
     return 1;

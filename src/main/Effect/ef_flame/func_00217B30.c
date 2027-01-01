@@ -35,7 +35,7 @@ typedef struct {
 } EffTask;
 extern unsigned int D_01144FB8;
 extern unsigned short D_011DD080;
-extern float D_011DD0B0[];
+extern float behind_angela_flame_life_time_buf[];
 FlameObj *GetFlameObject(EffObj *id);
 void EFCTFlameChangeCamera(void);
 int IsFlameValid(EffObj *o, FlameObj *f);
@@ -53,7 +53,7 @@ void CalibrationZVal(unsigned short num, Quad *q);
 void TinyFlameZSort(int no, int num, Quad *q);
 void SetFlameSTValue(EffObj *o, FlameObj *f);
 void DrawPrimitive(EffObj *o);
-void func_0021BC20(void *p);
+void DrawSparks(void *p);
 
 void DrawFlame(void *task) {
     EffTask *t = task;
@@ -83,7 +83,7 @@ void DrawFlame(void *task) {
     if (f->kind == 3 && D_011DD080 == 6) {
         time = f->time + EFCTGetPassingTimePerFrame();
         f->time = time;
-        D_011DD0B0[func_002189D0(f->no)] = time;
+        behind_angela_flame_life_time_buf[func_002189D0(f->no)] = time;
     }
     RenewFlameSize(t->obj, f);
     if (f->kind == 3) {
@@ -105,5 +105,5 @@ void DrawFlame(void *task) {
     }
     SetFlameSTValue(t->obj, f);
     DrawPrimitive(t->obj);
-    func_0021BC20((char *)f + 0x820);
+    DrawSparks((char *)f + 0x820);
 }

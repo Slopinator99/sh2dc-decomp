@@ -6,7 +6,7 @@
 extern s32 D_00406688;
 extern s32 D_004066A0[];
 
-s8 *func_00126960(s32 arg0, s32 arg1) {
+s8 *shCameraGetNearTarget(s32 arg0, s32 arg1) {
     s32 temp_a0;
     s8 *temp_v0;
 

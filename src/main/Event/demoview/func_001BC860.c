@@ -1,6 +1,6 @@
 extern unsigned char *D_01144548;
 extern unsigned int D_01144FB8;
-void func_001BC860(void) {
+void DdsPlayKey(void) {
     for (;;) {
         unsigned char c = *D_01144548++;
         switch (c) {

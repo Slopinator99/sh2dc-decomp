@@ -4,11 +4,11 @@
 
 typedef struct { f32 r, w, amp, t; s8 next; s8 p11[3]; } Wv;
 extern Wv D_0120D750[]; extern s32 D_0120D740, D_0120D8E0; extern f32 D_003C9260[4];
-f32 func_00206960(void); f32 func_002A4380(f32); f32 func_002A4EF0(f32); f32 func_002A4278(f32); f32 func_002A4190(f32); f32 func_002A4780(f32, f32);
+f32 shGetDT(void); f32 func_002A4380(f32); f32 func_002A4EF0(f32); f32 func_002A4278(f32); f32 func_002A4190(f32); f32 func_002A4780(f32, f32);
 static inline void chk(s32 i) {
     i >= 0 && i < 20;
 }
-Wv *func_00261470(SubCharacter *scp) {
+Wv *mizTestLakeWaveMain(SubCharacter *scp) {
     s32 i;
     s32 n;
     s32 st;
@@ -20,10 +20,10 @@ Wv *func_00261470(SubCharacter *scp) {
 
     chk(D_0120D740);
     for (i = 0; i < 20; i++) {
-        D_0120D750[i].t += func_00206960();
+        D_0120D750[i].t += shGetDT();
         D_0120D750[i].r = 3.0f * D_0120D750[i].t;
         D_0120D750[i].w = 3.0f + 0.03f * D_0120D750[i].t;
-        D_0120D750[i].amp -= 0.015f * func_00206960();
+        D_0120D750[i].amp -= 0.015f * shGetDT();
         if (D_0120D750[i].r >= 240.0f) {
             D_0120D740 = i;
             D_0120D750[i].r = 0.0f;

@@ -1,9 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void func_19CED0();
-void func_1A4BE0(f32, s32 *, s32, s32 *, s32, s32);
-void func_1A5020();
+void vcReturnPreAutoCamWork();
+void vcSetEventCamParamRefView(f32, s32 *, s32, s32 *, s32, s32);
+void vcMoveAndSetCamera();
 extern s32 D_01F2C630;
 extern s32 D_01F2C640;
 
@@ -22,7 +22,7 @@ void func_01F28330(void) {
         r = 800.0f;
         r = r * r;
         if (!(dx + dz <= r)) {
-            func_19CED0(1);
+            vcReturnPreAutoCamWork(1);
             *(u8 *)0x01F2C848 = 0;
         }
     } else {
@@ -34,9 +34,9 @@ void func_01F28330(void) {
         r = 600.0f;
         r = r * r;
         if (dx + dz < r) {
-            func_1A4BE0(0.0f, &D_01F2C630, 0, &D_01F2C640, 0, 1);
+            vcSetEventCamParamRefView(0.0f, &D_01F2C630, 0, &D_01F2C640, 0, 1);
             *(volatile f32 *)0x010F6C10 = 448.0f;
-            func_1A5020(0, 0, 0, 0, 0, 0, 0, 0);
+            vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
             *(u8 *)0x01F2C848 = 1;
         }
     }

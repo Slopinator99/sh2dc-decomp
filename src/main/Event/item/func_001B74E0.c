@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_01137C60[]; extern u16 D_01137C6C[]; extern u8 D_01236265;
-void func_00286FE0(s32); void func_00286840(void);
+void func_00286FE0(s32); void GameItemGetCountUp(void);
 static inline s32 lim(s32 v) {
     s32 hi = 999;
     asm {
@@ -14,7 +14,7 @@ static inline s32 lim(s32 v) {
     }
     return v;
 }
-void func_001B74E0(s32 kind) {
+void ItemGet(s32 kind) {
     s32 n;
     D_01137C60[kind >> 5] |= 1 << (kind & 0x1F);
     switch (kind) {
@@ -48,7 +48,7 @@ void func_001B74E0(s32 kind) {
         break;
 #endif
     default:
-        func_00286840();
+        GameItemGetCountUp();
         break;
     }
     switch (kind) {

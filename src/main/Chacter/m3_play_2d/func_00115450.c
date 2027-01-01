@@ -152,10 +152,10 @@ struct shSkelton
 	char pad;
 	void* untouchable;
 };
-void func_001075C0();
-void func_001075E0();
-float func_001B7E90(void);
-void func_00201CF0();
+void player_flg_on();
+void player_flg_off();
+float ItemAmpolueEfficacy(void);
+void PlayerSetAttackWithRunIsOk();
 extern unsigned char D_003FF7F9;
 extern int D_003FF804;
 extern int D_003FF80C;
@@ -169,14 +169,14 @@ extern s32 D_003FFC98;
 extern u8 D_003FFCA9;
 extern s8 D_003FFCF0;
 
-void func_00115450(SubCharacter *p) {
+void lower_run3_2d(SubCharacter *p) {
     f32 temp_f0;
     f32 temp_f2;
     f32 var_f1;
     f32 var_f3;
 
     D_003FFCF0 = D_003FFAB9;
-    if (func_001B7E90() == 0.0f) {
+    if (ItemAmpolueEfficacy() == 0.0f) {
         D_003FFC94 += D_003FFD18;
     }
     switch (D_003FFC0A) {
@@ -184,8 +184,8 @@ void func_00115450(SubCharacter *p) {
         p->spd_org += 3.0f * D_003FFD10;
         p->spd_org = (p->spd_org > 4.8f) ? 4.8f : p->spd_org;
         if ((D_003FFC94 >= D_003FFC98) && (D_003FF80C == 0)) {
-            func_001075C0(&D_003FF804, 0x2000);
-            func_001075E0(&D_003FF804, 0x4000);
+            player_flg_on(&D_003FF804, 0x2000);
+            player_flg_off(&D_003FF804, 0x4000);
         }
         break;
     case 1:
@@ -202,14 +202,14 @@ void func_00115450(SubCharacter *p) {
         }
         p->spd_org = (p->spd_org > var_f3) ? var_f3 : p->spd_org;
         if (((p->spd_org <= 4.0f) || (D_003FFC94 >= D_003FFC98)) && (D_003FF80C == 0)) {
-            func_001075C0(&D_003FF804, 0x2000);
-            func_001075E0(&D_003FF804, 0x4000);
+            player_flg_on(&D_003FF804, 0x2000);
+            player_flg_off(&D_003FF804, 0x4000);
         }
         break;
     }
     p->spd_y = p->spd_org;
-    func_00201CF0();
+    PlayerSetAttackWithRunIsOk();
     if (D_003FFCA9 == 0) {
-        func_001075C0(&D_003FF804, 0x20000);
+        player_flg_on(&D_003FF804, 0x20000);
     }
 }

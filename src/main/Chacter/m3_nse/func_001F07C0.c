@@ -6,10 +6,10 @@
 
 #define NULL ((void *)0)
 
-void func_001F07B0(SubCharacter *);
-s32 func_00279170(void);
-void func_0011FFC0(SubCharacter *, s32);
-void func_001F0930(SubCharacter *, s32, s32);
+void EnemyNSEInit(SubCharacter *);
+s32 PlayerNowDemoEventMode(void);
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void shCharacterEnemyNSEAnimeSetP(SubCharacter *, s32, s32);
 void *func_001445C0(s32);
 void func_00144620(void *, SubCharacter *);
 void func_001200C0(SubCharacter *, s32);
@@ -17,7 +17,7 @@ void func_001200C0(SubCharacter *, s32);
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void func_001F07C0(SubCharacter *arg0) {
+void EnemyNSEFunction(SubCharacter *arg0) {
     SubCharacter *e;
     f32 p[4] __attribute__((aligned(16)));
     f32 r[4] __attribute__((aligned(16)));
@@ -43,10 +43,10 @@ void func_001F07C0(SubCharacter *arg0) {
             lq t7, 0(s)
             sq t7, 0(d)
         }
-        func_001F07B0(arg0);
-        if (func_00279170() == 0) {
-            func_0011FFC0(e, 1);
-            func_001F0930(e, 0x157D, 1);
+        EnemyNSEInit(arg0);
+        if (PlayerNowDemoEventMode() == 0) {
+            SCAnimeTypeSwitch(e, 1);
+            shCharacterEnemyNSEAnimeSetP(e, 0x157D, 1);
             d = (f32 *)(ShVec4 *)&e->pos;
             s = p;
             asm {

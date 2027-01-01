@@ -1,6 +1,6 @@
 #include "types.h"
 
-f32 func_00149270(s8 *, f32 *, f32 *);
+f32 enCheckHitEyes(s8 *, f32 *, f32 *);
 
 s32 func_00169700(s8 *arg0, register f32 *pos) {
     f32 a[4] __attribute__((aligned(16)));
@@ -20,10 +20,10 @@ s32 func_00169700(s8 *arg0, register f32 *pos) {
     }
     a[1] -= 1300.0f;
     b[1] -= 50.0f;
-    if (!(func_00149270(arg0, pa, pb) < 0.0f)) {
+    if (!(enCheckHitEyes(arg0, pa, pb) < 0.0f)) {
         return 1;
     }
-    if (!(func_00149270(arg0, b, a) < 0.0f)) {
+    if (!(enCheckHitEyes(arg0, b, a) < 0.0f)) {
         return 1;
     }
     return 0;

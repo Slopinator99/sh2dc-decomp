@@ -15,8 +15,8 @@ typedef struct
   s32 pcms;
 } Model;
 extern Mt *D_0046FE80;
-void func_00175D00(void *, void *, void *);
-void func_0012B0E0(Model *model)
+void shMulMatrix(void *, void *, void *);
+void Model3UpdateEnvelopeMatrices(Model *model)
 {
   s32 n_pairs;
   Mt *default_pcms;
@@ -41,7 +41,7 @@ void func_0012B0E0(Model *model)
     child_no = pair->child;
     pcm = default_pcms[i];
     cvm = skeleton_matrices[child_no];
-    func_00175D00(em, cvm, pcm);
+    shMulMatrix(em, cvm, pcm);
   }
 
 }

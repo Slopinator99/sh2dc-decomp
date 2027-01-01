@@ -1,13 +1,13 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_1B8E10();
+s32 RoomNameJms();
 
 void func_01F26C80(void) {
     s32 temp_v0;
 
     *(volatile s32 *)0x01137700 = 0;
-    temp_v0 = func_1B8E10();
+    temp_v0 = RoomNameJms();
     if (temp_v0 != 0xAE) {
         goto block_2;
     }

@@ -29,14 +29,14 @@ typedef struct {
     BgSlot *list[9];        /* 0x550 */
     int count;              /* 0x574 */
 } LoadBgWork;
-int func_002626F0(int room);                /* loadBg2x2_CheckLoadBufferIndoor */
-int func_002626C0(int room);                /* loadBg2x2_GetIndoorRoomSection */
-void func_001BAAB0(int a);                  /* BgIsOut */
-BgBlock *func_001E9930(int a, int b);       /* FilesGetBgBlock */
-int func_0025D8D0(int file);                /* FcGetFileSize */
+int loadBg2x2_CheckLoadBufferIndoor(int room);                /* loadBg2x2_CheckLoadBufferIndoor */
+int loadBg2x2_GetIndoorRoomSection(int room);                /* loadBg2x2_GetIndoorRoomSection */
+void BgIsOut(int a);                  /* BgIsOut */
+BgBlock *FilesGetBgBlock(int a, int b);       /* FilesGetBgBlock */
+int FcGetFileSize(int file);                /* FcGetFileSize */
 extern LoadBgWork D_0120D9C0;
 
-int func_00262790(int room, int *ids) {
+int loadBg2x2_SetRequestIndoor(int room, int *ids) {
     int k;
     LoadBgWork *w = &D_0120D9C0;
     BgSlot *slot;
@@ -57,11 +57,11 @@ int func_00262790(int room, int *ids) {
     if (D_0120D9C0.enable == 0) {
         return 0;
     }
-    if (func_002626F0(room) != 0) {
+    if (loadBg2x2_CheckLoadBufferIndoor(room) != 0) {
         return 1;
     }
     slot = w->islots;
-    slot += func_002626C0(room);
+    slot += loadBg2x2_GetIndoorRoomSection(room);
     files = slot->files;
     w->list[w->count++] = slot;
     n = 0;
@@ -79,8 +79,8 @@ int func_00262790(int room, int *ids) {
         }
         if (id != 0) {
             hi = (id >> 16) & (mask = 0xFFFF);
-            func_001BAAB0(hi);
-            blk = func_001E9930(hi & 0xFF, id & 0xFFFF);
+            BgIsOut(hi);
+            blk = FilesGetBgBlock(hi & 0xFF, id & 0xFFFF);
             t = blk->x8;
             ((BgFile *)((char *)files + ((n + 0) << 4)))->file = t;
             t = blk->x4;
@@ -112,7 +112,7 @@ int func_00262790(int room, int *ids) {
         file = f->file;
         size = 0;
         if (file != 0) {
-            size = func_0025D8D0(file);
+            size = FcGetFileSize(file);
             asm { nop }
         }
         if (size <= 0) {

@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_001C8C30();
+s32 shSyncVEnd();
 s32 func_001E9DF0();
 s32 func_001EA040();
 s32 func_002870F0();
@@ -17,7 +17,7 @@ void func_00291280(s32 arg0) {
     i = 0;
     while (1) {
         i++;
-        func_001C8C30(0);
+        shSyncVEnd(0);
         func_002870F0();
     }
 }

@@ -4,11 +4,11 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define M2C_BITWISE(t, e) ((t)(e))
-void func_0014AB90(s32, f32, s32);
-f32 func_001757A0();
-f32 func_00206960();
+void enSoundCall(s32, f32, s32);
+f32 shRandF();
+f32 shGetDT();
 
-void func_0015C250(s8 *arg0) {
+void enMKNSoundLife(s8 *arg0) {
     f32 temp_f20;
     s32 temp_v1;
 
@@ -17,8 +17,8 @@ void func_0015C250(s8 *arg0) {
         M2C_FIELD(arg0, s32 *, 0xAC) = temp_v1 + 1;
         return;
     }
-    if ((M2C_FIELD(arg0, s8 *, 9) == 2) || (temp_f20 = func_001757A0(), (temp_f20 < (0.2f * func_00206960())))) {
-        func_0014AB90(M2C_BITWISE(s32, (4.0f * func_001757A0())) + 0x30D9, 1.0f, M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
+    if ((M2C_FIELD(arg0, s8 *, 9) == 2) || (temp_f20 = shRandF(), (temp_f20 < (0.2f * shGetDT())))) {
+        enSoundCall(M2C_BITWISE(s32, (4.0f * shRandF())) + 0x30D9, 1.0f, M2C_FIELD(arg0, s32 *, 0x20) + 0x20);
         M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     }
 }

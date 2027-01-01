@@ -2,24 +2,24 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_001451B0(s8 *);
-void func_0015B9B0(s8 *, s32);
+s32 enCheckDamage(s8 *);
+void enMKNAnimeSet(s8 *, s32);
 s32 func_0015B6E0(s8 *);
-void func_0015BA90(s8 *, s32);
-f32 func_0015C060(void);
-void func_00147230(s8 *, f32);
-void func_0015BD80(s8 *);
-void func_0015C250(s8 *);
-void func_00159DE0(s8 *dp) {
+void enMKNAnimeReset(s8 *, s32);
+f32 enMKNGetRotSpeed(void);
+void enMoveAngleToPlayer(s8 *, f32);
+void enMKNAutoRecovery(s8 *);
+void enMKNSoundLife(s8 *);
+void enMKNCtrlPrecaution(s8 *dp) {
     s32 r;
 
-    if (func_001451B0(dp)) {
+    if (enCheckDamage(dp)) {
         dp[2] = 9;
         dp[3] = 0;
         return;
     }
     if (dp[3] == 0) {
-        func_0015B9B0(dp, 2);
+        enMKNAnimeSet(dp, 2);
         dp[3]++;
     }
     r = func_0015B6E0(dp);
@@ -34,10 +34,10 @@ void func_00159DE0(s8 *dp) {
             dp[2] = 4;
             dp[3] = 0;
         } else {
-            func_0015BA90(dp, 2);
+            enMKNAnimeReset(dp, 2);
         }
     }
-    func_00147230(dp, func_0015C060());
-    func_0015BD80(dp);
-    func_0015C250(dp);
+    enMoveAngleToPlayer(dp, enMKNGetRotSpeed());
+    enMKNAutoRecovery(dp);
+    enMKNSoundLife(dp);
 }

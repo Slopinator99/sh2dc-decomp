@@ -26,11 +26,11 @@ asm void fogMakePacket2(void) {
     .word 0x3C09005B /* lui $t1, %hi(fwork2) */
     .word 0x252B0110 /* addiu $t3, $t1, %lo(fwork2) */
 #elif defined(VERSION_PAL)
-    .word 0x3C09005A /* lui %hi(D_005B0110) */
-    .word 0x252BE110 /* addiu %lo(D_005B0110) */
+    .word 0x3C09005A /* lui %hi(fwork2) */
+    .word 0x252BE110 /* addiu %lo(fwork2) */
 #else
-    .word 0x3C090059 /* lui %hi(D_005B0110) */
-    .word 0x252B7390 /* addiu %lo(D_005B0110) */
+    .word 0x3C090059 /* lui %hi(fwork2) */
+    .word 0x252B7390 /* addiu %lo(fwork2) */
 #endif
     andi $s1, $t2, 0x4
     .word 0x3C09005C /* lui $t1, %hi(D_005BA400) */

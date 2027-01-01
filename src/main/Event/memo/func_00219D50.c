@@ -23,15 +23,15 @@ typedef struct {
     short h40;        /* 0x40 */
     short h42;        /* 0x42 */
 } Sprite;
-void func_00175B70(void *p, int n);
-void func_001B8070(Sprite *s);
+void shQzero(void *p, int n);
+void PictureDraw(Sprite *s);
 typedef struct {
     int w;
     int h;
     int pad[6];
 } TextSize;
 extern char D_011C1E80[];
-char *func_001C3FE0(char *tbl, unsigned short id);
+char *fontGetMesAdr(char *tbl, unsigned short id);
 void func_001C1410(TextSize *size, char *str);
 
 void MemoSelectBarDraw(int id, int y) {
@@ -39,9 +39,9 @@ void MemoSelectBarDraw(int id, int y) {
     TextSize size;
     int w;
 
-    func_001C1410(&size, func_001C3FE0(D_011C1E80, id));
+    func_001C1410(&size, fontGetMesAdr(D_011C1E80, id));
     w = (size.w >> 1) + 4;
-    func_00175B70(&s, sizeof(s));
+    shQzero(&s, sizeof(s));
     s.h40 = 8;
     s.x = -w * 16;
     s.y = (y - 0x100) * 16;
@@ -59,5 +59,5 @@ void MemoSelectBarDraw(int id, int y) {
     s.c33 = 1;
     s.c34 = 0x80;
     s.h42 |= 0x20;
-    func_001B8070(&s);
+    PictureDraw(&s);
 }

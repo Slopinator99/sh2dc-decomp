@@ -2,7 +2,7 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
-void func_00149490(s8 *, f32 *, f32 *);
+void enCheckHitEyes2(s8 *, f32 *, f32 *);
 
 void func_00149050(s8 *arg0, register f32 *arg1, register f32 *arg2) {
     f32 a[4] __attribute__((aligned(16)));
@@ -29,5 +29,5 @@ void func_00149050(s8 *arg0, register f32 *arg1, register f32 *arg2) {
         b[1] = y;
         a[1] = y;
     }
-    func_00149490(arg0, a, b);
+    enCheckHitEyes2(arg0, a, b);
 }

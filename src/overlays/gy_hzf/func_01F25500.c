@@ -5,20 +5,20 @@
 #define PS (*(s32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 void func_1B3C40();
-void func_25D940();
-void func_21F810();
-void func_1D9AD0();
+void FcRead();
+void CharaDataLoadDemo();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-s32 func_1BACC0();
-void func_1BE010();
-void func_2219D0();
-s32 func_11ED60();
-void func_120FB0(s32, void *, f32);
-void func_105E30();
-void func_120EC0();
-void func_120F60();
-void func_19CED0();
-s32 func_175770();
+s32 DramaDemoMain();
+void fontClear();
+void CharaDataDeleteOne();
+s32 shCharacterGetSubCharacter();
+void shCharacterSetPosAfterDemo(s32, void *, f32);
+void shCharacterHumanDMARAnimeSetP();
+void shCharacterPlayerModelToPlayable();
+void shCharacterMariaModelToPlayable();
+void vcReturnPreAutoCamWork();
+s32 shRandI();
 extern s32 D_127AA80;
 extern s32 D_3D16F0;
 extern s32 D_01F295C0;
@@ -38,14 +38,14 @@ s32 func_01F25500(void) {
     case 0:
         func_1B3C40();
         b = &D_127AA80;
-        func_25D940(&D_3D16F0, b);
-        func_21F810(&D_01F295C0, 0);
-        func_1D9AD0(0);
+        FcRead(&D_3D16F0, b);
+        CharaDataLoadDemo(&D_01F295C0, 0);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(PL, 1);
         PS[1] |= 0x8000;
         ST(0x16);
     case 0x16:
-        r = func_1BACC0(&D_01F29590);
+        r = DramaDemoMain(&D_01F29590);
         if (!(*(volatile f32 *)0x01144FB0 < 902.0f)) {
             PS[1] &= ~0x8000;
         }
@@ -54,23 +54,23 @@ s32 func_01F25500(void) {
         }
         break;
     case 0xD:
-        func_1BE010();
-        func_2219D0(0x103);
-        func_2219D0(0x418);
-        func_2219D0(0x41A);
-        func_2219D0(0x41B);
-        s = func_11ED60(0x106, 0);
-        func_120FB0(s, &D_01F29530, 3.1415927f);
-        func_105E30(s, 0xD49);
-        func_1D9AD0(0xF);
+        fontClear();
+        CharaDataDeleteOne(0x103);
+        CharaDataDeleteOne(0x418);
+        CharaDataDeleteOne(0x41A);
+        CharaDataDeleteOne(0x41B);
+        s = shCharacterGetSubCharacter(0x106, 0);
+        shCharacterSetPosAfterDemo(s, &D_01F29530, 3.1415927f);
+        shCharacterHumanDMARAnimeSetP(s, 0xD49);
+        CharaAdminPlayableDisplay(0xF);
         PS[1] &= ~0x8000;
         func_11FEC0(PL, 0);
-        func_120FB0(PL, &D_01F29630, D_01F29640);
-        func_120EC0();
-        func_120F60();
-        func_19CED0(1);
+        shCharacterSetPosAfterDemo(PL, &D_01F29630, D_01F29640);
+        shCharacterPlayerModelToPlayable();
+        shCharacterMariaModelToPlayable();
+        vcReturnPreAutoCamWork(1);
         *(volatile u32 *)0x011377C4 |= 0x4000000;
-        if (func_175770() & 1) {
+        if (shRandI() & 1) {
             *(volatile u32 *)0x011377C4 |= 0x8000000;
         }
         return 1;

@@ -16,7 +16,7 @@ typedef struct {
     Blk *last;
 } Heap;
 
-void *func_0018AEA0(Heap *h, u32 size) {
+void *utilHeapMalloc(Heap *h, u32 size) {
     Blk *b;
     u32 bs;
     Blk *v;

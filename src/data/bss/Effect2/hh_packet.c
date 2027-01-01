@@ -6,5 +6,5 @@ QueueItem D_0120D418;
 u8 D_0120D420[48];
 
 typedef struct { unsigned int *pCurrent; } Vif1Packet;
-Vif1Packet D_0120D450;
+Vif1Packet pQueue;
 void *D_0120D454;

@@ -4,8 +4,8 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 dir[4]; f32 col[4]; } L;
 extern L D_00E55CE0[]; extern s16 D_00E55CC2, D_00E55CC4;
-s32 func_001849B0(void); void func_002BDE38(f32 *, f32 *); void func_002BDDF0(f32 *, f32 *, f32);
-s32 func_00183AE0(f32 *dir, f32 *col, s32 n) {
+s32 sh2gfw_Get_NightOrDay(void); void func_002BDE38(f32 *, f32 *); void func_002BDDF0(f32 *, f32 *, f32);
+s32 sh2gfw_Set_PallarelLight(f32 *dir, f32 *col, s32 n) {
     s32 k;
     if (n < 0) {
         k = -n;
@@ -15,7 +15,7 @@ s32 func_00183AE0(f32 *dir, f32 *col, s32 n) {
     if (k < 3) {
         switch (k) {
         case 0:
-            if (func_001849B0() == 0) {
+            if (sh2gfw_Get_NightOrDay() == 0) {
                 func_002BDE38(D_00E55CE0[0].dir, dir);
                 func_002BDDF0(D_00E55CE0[0].col, col, 1.0f);
                 D_00E55CE0[0].col[3] = 0.0f;

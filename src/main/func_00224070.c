@@ -124,7 +124,7 @@ static void func_00224070(void) {
     D_011F3300->head = (D_011F3300->head + 1) % 16;
 }
 
-static void func_002240D0(void) {
+static void mcBreakJob(void) {
     func_00224070();
     D_011F3300->head = D_011F3300->tail;
     D_011F3300->x2B376 = -1;
@@ -176,7 +176,7 @@ typedef struct { char p0[0x11]; u8 f11; u16 h12; } McEnt;
 typedef struct { char p0[0x14]; McEnt e[15]; char p140[0x10]; u8 x150; char p151[0x87]; u64 x1D8; char p1E0[0x2B0]; u64 x490; char p498[4]; u8 x49C; } McHead;
 extern McHead *D_011F32D0; extern s8 D_003C8838[], D_00377778[];
 void func_0022E0E0(void); void func_00225370(void); s32 func_002B2910(s32, s32, s32 *); s32 func_002B2A48(s32, s32, s32 *, s32 *, s32 *); void func_00224590(signed char); void func_002B35B0(s32, s32, s8 *); s32 func_002B2F00(s32, s32);
-void func_00227150(void); void func_00228730(void); void func_002295C0(void); void func_0022F940(void); void func_0022A940(void); void func_0022ACC0(void); void func_0022B010(void); void func_0022B4A0(void); void func_0022BD10(void); void func_0022CB20(void); void func_0022CE90(void); void func_0022D660(void); void func_0022C270(void); void func_0022C6A0(void); void func_0022AC30(void);
+void func_00227150(void); void func_00228730(void); void func_002295C0(void); void func_0022F940(void); void func_0022A940(void); void mcJobSaveIconSys(void); void mcJobSaveIcon(void); void mcJobSaveData(void); void mcJobLoadData(void); void mcJobSaveSystemData(void); void mcJobSaveExtraData(void); void mcJobLoadExtraData(void); void mcJobDeleteData(void); void mcJobDeleteDir(void); void func_0022AC30(void);
 s32 func_0029AF08(s8 *, s8 *, ...); void func_00230660(s8); void func_00230610(s8); void func_00224430(void); s32 func_00230700(void); void *func_002984B8(void *, void *, s32);
 static inline s32 mcQueueEmpty(void) {
     return D_011F3300->head V2001S(==, ==, !=) D_011F3300->tail;
@@ -325,31 +325,31 @@ void func_00224760(void) {
         func_0022A940();
         break;
     case 7:
-        func_0022ACC0();
+        mcJobSaveIconSys();
         break;
     case 8:
-        func_0022B010();
+        mcJobSaveIcon();
         break;
     case 9:
-        func_0022B4A0();
+        mcJobSaveData();
         break;
     case 10:
-        func_0022BD10();
+        mcJobLoadData();
         break;
     case 11:
-        func_0022CB20();
+        mcJobSaveSystemData();
         break;
     case 12:
-        func_0022CE90();
+        mcJobSaveExtraData();
         break;
     case 13:
-        func_0022D660();
+        mcJobLoadExtraData();
         break;
     case 14:
-        func_0022C270();
+        mcJobDeleteData();
         break;
     case 15:
-        func_0022C6A0();
+        mcJobDeleteDir();
         break;
     case 16:
         if (D_011F3300->res < 0 || (D_011F3310.flag & 2)) {
@@ -381,12 +381,12 @@ void func_00224760(void) {
     }
 }
 
-void func_0022D9A0(s8, s8); void func_0022AB50(s8 *); void func_0022DF50(void); void func_0022E050(void);
+void mcSetFileName(s8, s8); void func_0022AB50(s8 *); void mcDecodeStart(void); void mcCodecAll(void);
 void func_002B23A8(s32, s32, s8 *); void func_0022DB10(s8 *); void func_002B2BD0(s32, s32, s8 *, s32, s32, McFile *);
 
-extern unsigned char D_012361E7; extern s8 D_00377424[], D_00377708[], D_00376F50[], *D_00377718;
-void func_00175B70(void *, s32); void func_0022E800(s8, s8, s8); void func_0022DB70(void); void func_00226FF0(s8); void func_0022DAC0(s8 *); 
-void func_0022D8B0(s8);
+extern unsigned char MemShare_gp_data_buf; extern s8 D_00377424[], D_00377708[], D_00376F50[], *D_00377718;
+void shQzero(void *, s32); void func_0022E800(s8, s8, s8); void mcMakeSaveData(void); void func_00226FF0(s8); void func_0022DAC0(s8 *); 
+void mcSetDirName(s8);
 
 void func_002B2720(s32, void *, s32);
 extern s8 D_00377054[], D_0138EE80[], D_0137AE80[];
@@ -394,14 +394,14 @@ s32 func_0022F620(void);
 void func_0029B178(s8 *, s8 *);
 void func_002B2FC8(s32, s32, s8 *);
 void func_0022AAE0(s8 *);
-void func_0022D900(s8);
+void mcJoinDirName(s8);
 void func_0022ABC0(s8 *);
 void func_002B2600(s32, void *, s32);
 s32 func_0022F200(void);
 void func_002B2498(s32, s32, s32);
 void func_0022EE60(void);
 
-McFile *func_0022A570(s8 *path);
+McFile *mcGetDt(s8 *path);
 
 void func_00227150(void) {
     s8 port = D_011F3300->slot;
@@ -455,8 +455,8 @@ void func_00227150(void) {
             D_011F3300->x2B379 = D_011F3300->res;
             for (i = 0; i < 99; i++) {
                 D_011F3300->name[0] = 0;
-                func_0022D900(i);
-                if (func_0022A570(D_011F3300->name)) {
+                mcJoinDirName(i);
+                if (mcGetDt(D_011F3300->name)) {
                     D_011F3300->x2B312[i] = 1;
                     D_011F3300->x2B310++;
                 }
@@ -498,7 +498,7 @@ void func_00227150(void) {
                 return;
             }
         }
-        func_0022D8B0(D_011F3300->x2B376);
+        mcSetDirName(D_011F3300->x2B376);
         func_0029B178(D_011F3300->name, (s8 *)"*");
         func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
         D_011F3300->step++;
@@ -519,7 +519,7 @@ void func_00227150(void) {
         }
         D_011F3300->x2B379 = D_011F3300->res;
         D_011F3300->name[0] = 0;
-        func_0022D900(D_011F3300->x2B376);
+        mcJoinDirName(D_011F3300->x2B376);
         f = D_011F3300->x2400;
         chk = 0;
         for (i = 0; i < D_011F3300->x2B379; i++, f++) {
@@ -561,8 +561,8 @@ void func_00227150(void) {
             func_00224430();
             break;
         }
-        func_0022D8B0(D_011F3300->x2B376);
-        func_0022D900(D_011F3300->x2B376);
+        mcSetDirName(D_011F3300->x2B376);
+        mcJoinDirName(D_011F3300->x2B376);
         func_0022AB50(D_011F3300->name);
         D_011F3300->step++;
         break;
@@ -603,8 +603,8 @@ void func_00227150(void) {
         idx = D_011F3300->x2B310;
         for (i = 0; i < 15; i++) {
             if (D_011F3300->ent[i].h6 != 0) {
-                func_0022D9A0(D_011F3300->x2B376, i);
-                f = func_0022A570(D_011F3300->name);
+                mcSetFileName(D_011F3300->x2B376, i);
+                f = mcGetDt(D_011F3300->name);
                 if (f == 0 || f->size != 0x2000) {
                     D_011F3300->ent[i].flag = 0x80;
                 }
@@ -626,7 +626,7 @@ void func_00227150(void) {
             D_011F3300->step = -1;
             break;
         }
-        func_0022D8B0(D_011F3300->x2B376);
+        mcSetDirName(D_011F3300->x2B376);
         func_002B35B0(port, 0, D_011F3300->name);
         D_011F3300->step++;
         break;
@@ -737,8 +737,8 @@ void func_00228730(void) {
             D_011F3300->x2B379 = D_011F3300->res;
             for (i = 0; i < 99; i++) {
                 D_011F3300->name[0] = 0;
-                func_0022D900(i);
-                if (func_0022A570(D_011F3300->name)) {
+                mcJoinDirName(i);
+                if (mcGetDt(D_011F3300->name)) {
                     D_011F3300->x2B312[i] = 1;
                     D_011F3300->x2B310++;
                 }
@@ -779,8 +779,8 @@ void func_00228730(void) {
                 return;
             }
         }
-        func_0022D8B0(D_011F3300->x2B376);
-        func_0022D900(D_011F3300->x2B376);
+        mcSetDirName(D_011F3300->x2B376);
+        mcJoinDirName(D_011F3300->x2B376);
         func_0022AB50(D_011F3300->name);
         D_011F3300->step++;
         break;
@@ -815,7 +815,7 @@ void func_00228730(void) {
         if (D_011F3300->res < 0) {
             func_002241B0();
         } else {
-            func_0022D8B0(D_011F3300->x2B376);
+            mcSetDirName(D_011F3300->x2B376);
             func_0029B178(D_011F3300->name, (s8 *)"*");
             func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
             D_011F3300->step++;
@@ -832,7 +832,7 @@ void func_00228730(void) {
         chk = 0;
         time = D_011F3300->x2BA18;
         D_011F3300->name[0] = 0;
-        func_0022D900(D_011F3300->x2B376);
+        mcJoinDirName(D_011F3300->x2B376);
         for (i = 0; i < D_011F3300->res; i++, f++) {
             s8 *name = f->name;
             if (*name == '.') {
@@ -885,8 +885,8 @@ void func_00228730(void) {
         chk = D_011F3300->x2B310;
         for (i = 0; i < 15; i++) {
             if (D_011F3300->ent[i].h6 != 0) {
-                func_0022D9A0(D_011F3300->x2B376, i);
-                if (func_0022A570(D_011F3300->name) == 0) {
+                mcSetFileName(D_011F3300->x2B376, i);
+                if (mcGetDt(D_011F3300->name) == 0) {
                     D_011F3300->ent[i].flag |= 0x80;
                 }
                 func_002984B8(&D_011F3300->save[chk], &D_011F3300->ent[i], MC_ENTRY);
@@ -949,8 +949,8 @@ void func_002295C0(void) {
             D_011F3300->x2B379 = D_011F3300->res;
             for (i = 0; i < 99; i++) {
                 D_011F3300->name[0] = 0;
-                func_0022D900(i);
-                if (func_0022A570(D_011F3300->name)) {
+                mcJoinDirName(i);
+                if (mcGetDt(D_011F3300->name)) {
                     D_011F3300->x2B312[i] = 1;
                     D_011F3300->x2B310++;
                 }
@@ -983,8 +983,8 @@ void func_002295C0(void) {
                 return;
             }
         }
-        func_0022D8B0(D_011F3300->x2B376);
-        func_0022D900(D_011F3300->x2B376);
+        mcSetDirName(D_011F3300->x2B376);
+        mcJoinDirName(D_011F3300->x2B376);
         func_0022AB50(D_011F3300->name);
         D_011F3300->step++;
         break;
@@ -1019,7 +1019,7 @@ void func_002295C0(void) {
         if (D_011F3300->res < 0) {
             func_002241B0();
         } else {
-            func_0022D8B0(D_011F3300->x2B376);
+            mcSetDirName(D_011F3300->x2B376);
             func_0029B178(D_011F3300->name, (s8 *)"*");
             func_002B2BD0(port, 0, D_011F3300->name, 0, 0x14, D_011F3300->x2400);
             D_011F3300->step++;
@@ -1040,7 +1040,7 @@ void func_002295C0(void) {
             time = D_011F3300->x2BA18;
         }
         D_011F3300->name[0] = 0;
-        func_0022D900(D_011F3300->x2B376);
+        mcJoinDirName(D_011F3300->x2B376);
         for (i = 0; i < D_011F3300->res; i++, f++) {
             s8 *name = f->name;
             if (*name == '.') {
@@ -1095,8 +1095,8 @@ void func_002295C0(void) {
         chk = D_011F3300->x2B310;
         for (i = 0; i < 15; i++) {
             if (D_011F3300->ent[i].h6 != 0) {
-                func_0022D9A0(D_011F3300->x2B376, i);
-                if (func_0022A570(D_011F3300->name) == 0) {
+                mcSetFileName(D_011F3300->x2B376, i);
+                if (mcGetDt(D_011F3300->name) == 0) {
                     D_011F3300->ent[i].flag |= 0x80;
                 }
                 func_002984B8(&D_011F3300->save[chk], &D_011F3300->ent[i], MC_ENTRY);
@@ -1140,7 +1140,7 @@ void func_002295C0(void) {
     }
 }
 
-McFile *func_0022A570(s8 *path) {
+McFile *mcGetDt(s8 *path) {
     int i;
     s8 *p = path;
     s8 *name = path;
@@ -1174,7 +1174,7 @@ void func_0022A940(void) {
             D_011F3300->x2B376 = D_011F3300->x2B380;
             D_011F3300->name[0] = '/';
             D_011F3300->name[1] = 0;
-            func_0022D900(D_011F3300->x2B376);
+            mcJoinDirName(D_011F3300->x2B376);
             func_002B23A8(D_011F3300->slot, 0, D_011F3300->name);
         }
         break;
@@ -1188,13 +1188,13 @@ void func_0022A940(void) {
     }
 }
 
-void func_0022B010(void) {
+void mcJobSaveIcon(void) {
     if (func_0022F620() == 0) {
         return;
     }
     switch (D_011F3300->step++) {
     case 0:
-        func_0022D8B0(D_011F3300->x2B380);
+        mcSetDirName(D_011F3300->x2B380);
         func_0029B178(D_011F3300->name, D_00377054);
         if (D_011F3310.flag & 0x4000) {
             func_002B2FC8(D_011F3300->slot, 0, D_011F3300->name);
@@ -1251,7 +1251,7 @@ void func_0022B010(void) {
     }
 }
 
-void func_0022B4A0(void) {
+void mcJobSaveData(void) {
     switch (D_011F3300->step++) {
     case 0:
         func_002B2A48(D_011F3300->slot, 0, 0, 0, 0);
@@ -1260,14 +1260,14 @@ void func_0022B4A0(void) {
         if (D_011F3300->res < 0) {
             func_002241B0();
         } else {
-            func_0022D8B0(D_011F3300->x2B380 / 15);
-            func_0022D900(D_011F3300->x2B380 / 15);
+            mcSetDirName(D_011F3300->x2B380 / 15);
+            mcJoinDirName(D_011F3300->x2B380 / 15);
             func_0022ABC0(D_011F3300->name);
         }
         break;
     case 2:
         if (D_011F3300->res == -4) {
-            func_00175B70(D_011F3300, 0x400);
+            shQzero(D_011F3300, 0x400);
             func_0022AAE0(D_011F3300->name);
             D_011F3300->step = 4;
         } else if (D_011F3300->res < 0) {
@@ -1283,7 +1283,7 @@ void func_0022B4A0(void) {
         if (D_011F3300->res <= 0) {
             func_002241B0();
         } else if (func_0022F200()) {
-            func_002240D0();
+            mcBreakJob();
             func_0022AC30();
         } else {
             func_002B2498(D_011F3310.fd, 0, 0);
@@ -1313,7 +1313,7 @@ void func_0022B4A0(void) {
         if (D_011F3300->res != 0) {
             func_002241B0();
         } else {
-            func_0022D9A0(D_011F3300->x2B380 / 15, D_011F3300->x2B380 % 15);
+            mcSetFileName(D_011F3300->x2B380 / 15, D_011F3300->x2B380 % 15);
             func_0022AAE0(D_011F3300->name);
         }
         break;
@@ -1324,9 +1324,9 @@ void func_0022B4A0(void) {
             func_002241B0();
         } else {
             D_011F3310.fd = D_011F3300->res;
-            func_0022E050();
+            mcCodecAll();
             if (D_011F3300->x2BA64 == -2) {
-                func_002240D0();
+                mcBreakJob();
             } else {
                 func_002B2720(D_011F3310.fd, D_011F3300->x400, 0x2000);
             }
@@ -1352,10 +1352,10 @@ void func_0022B4A0(void) {
             D_011F3310.slot2 = D_011F3300->x2B380 / 15;
             D_011F3310.p7 = D_011F3300->x2B380 % 15;
             D_011F3310.id = D_011F3300->x2B9D0;
-            if (D_012361E7 == 0xFF) {
+            if (MemShare_gp_data_buf == 0xFF) {
                 func_00224070();
             } else {
-                func_0022DB70();
+                mcMakeSaveData();
                 func_00225480(D_011F3300->slot);
                 func_00226FF0(D_011F3300->slot);
                 func_00224070();
@@ -1365,7 +1365,7 @@ void func_0022B4A0(void) {
     }
 }
 
-void func_0022BD10(void) {
+void mcJobLoadData(void) {
     switch (D_011F3300->step++) {
     case 0:
         func_002B2A48(D_011F3300->slot, 0, 0, 0, 0);
@@ -1374,7 +1374,7 @@ void func_0022BD10(void) {
         if (D_011F3300->res < 0) {
             func_002241B0();
         } else {
-            func_0022D9A0(D_011F3300->x2B380 / 15, D_011F3300->x2B380 % 15);
+            mcSetFileName(D_011F3300->x2B380 / 15, D_011F3300->x2B380 % 15);
             func_0022AB50(D_011F3300->name);
         }
         break;
@@ -1393,12 +1393,12 @@ void func_0022BD10(void) {
         if (D_011F3300->res < 0) {
             func_002241B0();
         } else {
-            func_0022DF50();
+            mcDecodeStart();
             func_0022AC30();
         }
         break;
     case 4:
-        func_0022E050();
+        mcCodecAll();
         if (D_011F3300->x2BA64 == -2 || D_011F3300->res != 0) {
             func_002241B0();
         } else {
@@ -1413,15 +1413,15 @@ void func_0022BD10(void) {
     }
 }
 
-void func_0022CB20(void) {
+void mcJobSaveSystemData(void) {
     switch (D_011F3300->step++) {
     case 0:
         if (D_011F3300->x2B3AE[D_011F3310.slot] >= 4) {
             D_011F3310.flag &= ~0x8000;
             func_00224070();
         } else {
-            func_0022D8B0(D_011F3310.slot2);
-            func_0022D900(D_011F3310.slot2);
+            mcSetDirName(D_011F3310.slot2);
+            mcJoinDirName(D_011F3310.slot2);
             func_0022ABC0(D_011F3300->name);
         }
         break;
@@ -1441,7 +1441,7 @@ void func_0022CB20(void) {
             func_002241B0();
         } else if (func_0022F200() || D_011F3300->x358 != D_011F3310.id) {
             func_0022AC30();
-            func_002240D0();
+            mcBreakJob();
         } else {
             func_002B2498(D_011F3310.fd, 0, 0);
         }
@@ -1478,7 +1478,7 @@ void func_0022CB20(void) {
     }
 }
 
-void func_0022CE90(void) {
+void mcJobSaveExtraData(void) {
     s8 *str2;
     s8 *str1;
     McFile *dt;
@@ -1500,12 +1500,12 @@ void func_0022CE90(void) {
         break;
     case 2:
         if (D_011F3300->res >= 0) {
-            dt = func_0022A570(D_00377718);
+            dt = mcGetDt(D_00377718);
             if (dt == 0 || dt->size != 0x3C4) {
                 func_002241B0();
                 break;
             }
-            dt = func_0022A570(D_00377424);
+            dt = mcGetDt(D_00377424);
             if (dt == 0 || dt->size != 0xD198) {
                 func_002241B0();
                 break;
@@ -1523,7 +1523,7 @@ void func_0022CE90(void) {
                 str2++;
                 str1++;
             }
-            if (func_0022A570(D_011F3300->name) == 0) {
+            if (mcGetDt(D_011F3300->name) == 0) {
                 func_002241B0();
             } else {
                 D_011F3300->step = 10;
@@ -1629,7 +1629,7 @@ void func_0022CE90(void) {
     }
 }
 
-void func_0022D660(void) {
+void mcJobLoadExtraData(void) {
     switch (D_011F3300->step++) {
     case 0:
         func_0022DB10(D_011F3300->x2B51C);
@@ -1709,7 +1709,7 @@ void func_0022F940(void) {
             for (i = 0; i < 99; i++) {
                 D_011F3300->name[0] = 0;
                 func_00230660(i);
-                if (func_0022A570(D_011F3300->name) != 0) {
+                if (mcGetDt(D_011F3300->name) != 0) {
                     D_011F3300->x2B312[i] = 1;
                     D_011F3300->x2B310++;
                 }

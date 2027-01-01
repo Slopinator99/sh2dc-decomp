@@ -8,7 +8,7 @@ void func_002A9060(s32); void func_001E9DF0(s32);
 static inline s32 ck(s32 p, s32 l, s32 a, s32 n) {
     return (a + n - p) % n < l;
 }
-s32 func_002830B0(F *f, Ts *ts) {
+s32 viBufGetTs(F *f, Ts *ts) {
     u32 stop;
     s32 rd;
     s32 ifc;

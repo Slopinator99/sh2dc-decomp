@@ -5,7 +5,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u64 d[2]; u128 q; } Q; typedef struct { Q q[12]; } Bk; typedef struct { s8 p[0x18]; } Fb;
 typedef struct { s8 p0[0xD0]; struct { u32 fbp : 9; s8 r[0x24]; } fb[3]; s8 p118[0x1048]; Bk b[6]; } G;
 #pragma peephole off
-void func_00196E50(G *g, s16 w, s16 h) {
+void shGs_InitGsTinyStencilBuff(G *g, s16 w, s16 h) {
     u32 fbp;
     u32 i;
     s32 fw;

@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_002C1C60(f32);
-f32 func_0018DD70(f32 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
+f32 shLensFlareOresenHokan(f32 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
 {
   f32 new_var;
   f32 step;

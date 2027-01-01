@@ -4,37 +4,37 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 a, b, c, d; } Cq; extern s32 D_0104CD98, D_0104CD90, D_010F13C0, D_010F13C8, D_010F13D0, D_010F13D4; extern volatile s32 D_010F0FB0; extern Cq D_010F0FC0[];
-void func_00197B70(void); void func_00197940(void); void func_00197800(void); void func_00197F80(s32); void func_00197F90(s32); void func_00198110(s32);
-s32 func_001973B0(s32 no, s32 b, s32 c, s32 d) {
+void Sd3dInit(void); void SdSifInit(void); void sd_sendpath(void); void Sd3dSteMono(s32); void Sd3dMode(s32); void Sd3dSetMVol(s32);
+s32 sd_call(s32 no, s32 b, s32 c, s32 d) {
     switch (no) {
     case 0x3E8:
         if (D_0104CD98 == 0) {
             D_010F0FB0 = -1;
-            func_00197B70();
-            func_00197940();
+            Sd3dInit();
+            SdSifInit();
             D_0104CD98 = 1;
             D_010F13D0 = 0;
             D_010F13D4 = 0;
             D_010F13C8 = 15;
             if (D_0104CD90) {
-                func_00197800();
+                sd_sendpath();
             }
         }
         break;
     case 0x3ED:
-        func_00197F80(1);
+        Sd3dSteMono(1);
         break;
     case 0x3EE:
-        func_00197F80(0);
+        Sd3dSteMono(0);
         break;
     case 0x411:
-        func_00197F90(0);
+        Sd3dMode(0);
         break;
     case 0x410:
-        func_00197F90(1);
+        Sd3dMode(1);
         break;
     case 0x401:
-        func_00198110(b);
+        Sd3dSetMVol(b);
         break;
     case 0x2B22:
     case 0x406:

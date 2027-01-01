@@ -7,10 +7,10 @@ extern s32 D_002D4AAC;
 typedef struct { s32 v[3]; } Tbl3;
 extern Tbl3 D_002D49D0;
 extern s8 D_002D4AA0[];
-s32 func_00195B00(void *);
+s32 sh2gfw_GetNowDispFBP(void *);
 #define W32(o) M2C_FIELD(p, s32 *, o)
 #define W64(o) M2C_FIELD(p, s64 *, o)
-void func_0017DD90(s8 **arg0, s32 arg1) {
+void sh2gfw_Filter_Blur(s8 **arg0, s32 arg1) {
     Tbl3 tbl;
     s8 *p;
 
@@ -31,7 +31,7 @@ void func_0017DD90(s8 **arg0, s32 arg1) {
     W64(0x48) = 0x4E;
     W64(0x40) = 0x13A0001C0LL;
     W64(0x58) = 6;
-    W64(0x50) = (u64)(u32)(func_00195B00(D_002D4AA0) << 5) | 0x264020000LL;
+    W64(0x50) = (u64)(u32)(sh2gfw_GetNowDispFBP(D_002D4AA0) << 5) | 0x264020000LL;
     W64(0x60) = 0;
     W64(0x68) = 0x14;
     W64(0x78) = 8;

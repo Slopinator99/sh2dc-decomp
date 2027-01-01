@@ -49,10 +49,10 @@ s32 shPathCheckExecRoot(s8 *path) {
 }
 
 /* shPathMakeCd (src/Multi_thr/filesys/filepath.c, beta debug symbols, exact) */
-s32 func_001914A0(s8 *, s8 *, s32);
-s32 func_00191560(s8 *, s8 *, s8 *, s8 *, s32);
-s32 func_00191600(s8 *, s8 *, s8 *, s32);
-void func_001916F0(s8 *);
+s32 UtilStrCpyL(s8 *, s8 *, s32);
+s32 UtilStrCat3L(s8 *, s8 *, s8 *, s8 *, s32);
+s32 UtilStrPathCatL(s8 *, s8 *, s8 *, s32);
+void UtilStrConvertCdPath(s8 *);
 extern s8 *D_00366398;
 
 extern s8 D_003C3DA8[];
@@ -65,43 +65,43 @@ s32 shPathMakeCd(s8 *fullpath, s8 *pathname, s8 *filename) {
     s8 *p;
 
     if (pathname_skipcheck(filename) != 0) {
-        func_00191600(name, pathname, filename, 0x100);
+        UtilStrPathCatL(name, pathname, filename, 0x100);
     } else {
         while (*filename == '.') {
             filename++;
         }
-        func_001914A0(name, filename, 0x100);
+        UtilStrCpyL(name, filename, 0x100);
     }
     name[0xFF] = 0;
     p = name;
     while (*p == '.') {
         p++;
     }
-    func_00191600(path, D_003C3DA8, p, 0x100);
-    func_001916F0(path);
-    return func_00191560(fullpath, root, path, ver, 0x100) < 0x100;
+    UtilStrPathCatL(path, D_003C3DA8, p, 0x100);
+    UtilStrConvertCdPath(path);
+    return UtilStrCat3L(fullpath, root, path, ver, 0x100) < 0x100;
 }
 
 /* shPathMakeHd (src/Multi_thr/filesys/filepath.c, beta debug symbols): same static callee */
-void func_00191760(s8 *);
-s32 func_001914F0(s8 *, s8 *, s8 *, s32);
+void UtilStrConvertHdPath(s8 *);
+s32 UtilStrCatL(s8 *, s8 *, s8 *, s32);
 extern s8 *D_003663A0;
-s32 func_001C6730(s8 *fullpath, s8 *rootpath, s8 *pathname, s8 *filename) {
+s32 shPathMakeHd(s8 *fullpath, s8 *rootpath, s8 *pathname, s8 *filename) {
     s8 work2[256];
     s8 work1[256];
     s8 *prefix = D_003663A0;
     if (pathname_skipcheck(pathname)) {
-        func_00191600(work2, rootpath, pathname, 0x100);
+        UtilStrPathCatL(work2, rootpath, pathname, 0x100);
     } else {
-        func_001914A0(work2, pathname, 0x100);
+        UtilStrCpyL(work2, pathname, 0x100);
     }
     work2[0xFF] = 0;
     if (pathname_skipcheck(filename)) {
-        func_00191600(work1, work2, filename, 0x100);
+        UtilStrPathCatL(work1, work2, filename, 0x100);
     } else {
-        func_001914A0(work1, filename, 0x100);
+        UtilStrCpyL(work1, filename, 0x100);
     }
     work1[0xFF] = 0;
-    func_00191760(work1);
-    return func_001914F0(fullpath, prefix, work1, 0x100) < 0x100;
+    UtilStrConvertHdPath(work1);
+    return UtilStrCatL(fullpath, prefix, work1, 0x100) < 0x100;
 }

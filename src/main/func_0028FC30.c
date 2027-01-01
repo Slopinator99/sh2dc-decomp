@@ -3,8 +3,8 @@
 #include "version.h"
 /* RODATA: 0x003C9E20 */
 typedef int u128 __attribute__((mode(TI)));
-extern s8 D_01F1CB10[], D_002D4AA0[], D_011D1E80[], D_003AA538[], D_003AA548[], D_003AA558[], D_003AA5D0[], D_003AA5C0[], D_003AA510[], D_003AA5A0[], D_003AA580[], D_003AA5E0[], D_003AA568[]; extern s32 D_01F1CB00, D_01F1CAF8; extern u8 D_01F1CAF0, D_01236266;
-void func_00181600(void); void func_001A6E40(void); void func_0028FBF0(s8 *, s32, s32, s32, s32); void func_00195990(s8 *); void func_001C1890(u8, u8, u8, u8); void func_001C4430(void); s32 func_001C3FE0(s8 *, u16); void func_001C0280(s32, s32, s32, s32, s32); void func_001C4450(void); s32 func_001773F0(s8 *); void func_001BEE60(s32, s32, s32); void func_001DA6E0(void); void func_001BE010(void); void func_001959E0(s8 *); void func_00181650(void);
+extern s8 D_01F1CB10[], D_002D4AA0[], D_011D1E80[], D_003AA538[], D_003AA548[], D_003AA558[], D_003AA5D0[], D_003AA5C0[], D_003AA510[], D_003AA5A0[], D_003AA580[], D_003AA5E0[], D_003AA568[]; extern s32 D_01F1CB00, D_01F1CAF8; extern u8 pause_type, D_01236266;
+void sh2gfw_Set_PauseRetain(void); void kari_drawloop_main_2dSYNC(void); void draw_belt(s8 *, s32, s32, s32, s32); void sh2gfw_InclimentLoopCounter(s8 *); void fontSetColorDirect(u8, u8, u8, u8); void fontCrushOn(void); s32 fontGetMesAdr(s8 *, u16); void fontPrintWord(s32, s32, s32, s32, s32); void fontCrushOff(void); s32 dicSetStr(s8 *); void fontPrintStr(s32, s32, s32); void func_001DA6E0(void); void fontClear(void); void sh2gfw_DeclimentLoopCounter(s8 *); void sh2gfw_Reset_PauseRetain(void);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 /* plain text for every message, two languages */
 extern s8 D_PAL_0039D268[], D_PAL_0039D278[], D_PAL_0039D290[], D_PAL_0039D2B0[], D_PAL_0039D2D0[], D_PAL_0039D2F0[], D_PAL_0039D300[], D_PAL_0039D310[];
@@ -19,7 +19,7 @@ s32 func_0028FC30(void) {
     on = 1;
     buf = D_01F1CB10;
     D_01F1CB00++;
-    switch (D_01F1CAF0) {
+    switch (pause_type) {
     default:
         break;
     case 0:
@@ -31,9 +31,9 @@ s32 func_0028FC30(void) {
         a = 0;
         pic = 0;
         str = 0;
-        func_00181600();
-        func_001A6E40();
-        switch (D_01F1CAF0) {
+        sh2gfw_Set_PauseRetain();
+        kari_drawloop_main_2dSYNC();
+        switch (pause_type) {
         case 2:
             a = (D_01F1CB00 * 2) & 0xFF;
             if (a > 0x80) {
@@ -127,19 +127,19 @@ s32 func_0028FC30(void) {
         }
         if (str) {
             if (pic) {
-                func_0028FBF0(buf, 0x100, 0x20, 0x10, 0x8FFFFFF);
+                draw_belt(buf, 0x100, 0x20, 0x10, 0x8FFFFFF);
             }
-            func_00195990(D_002D4AA0);
-                func_001C1890(a, a, a, 0x80);
-                func_001BEE60(func_001773F0(str), 0x100, 0x100);
+            sh2gfw_InclimentLoopCounter(D_002D4AA0);
+                fontSetColorDirect(a, a, a, 0x80);
+                fontPrintStr(dicSetStr(str), 0x100, 0x100);
             func_001DA6E0();
-            func_001BE010();
-            func_001959E0(D_002D4AA0);
+            fontClear();
+            sh2gfw_DeclimentLoopCounter(D_002D4AA0);
         }
     } else {
-        func_00181650();
+        sh2gfw_Reset_PauseRetain();
     }
-    D_01F1CAF0 = 0;
+    pause_type = 0;
     return on;
 }
 #else
@@ -156,7 +156,7 @@ s32 func_0028FC30(void) {
     on = 1;
     buf = D_01F1CB10;
     D_01F1CB00++;
-    switch (D_01F1CAF0) {
+    switch (pause_type) {
     default:
         break;
     case 0:
@@ -169,9 +169,9 @@ s32 func_0028FC30(void) {
         pic = 0;
         str = 0;
         id = -1;
-        func_00181600();
-        func_001A6E40();
-        switch (D_01F1CAF0) {
+        sh2gfw_Set_PauseRetain();
+        kari_drawloop_main_2dSYNC();
+        switch (pause_type) {
         case 2:
             a = (D_01F1CB00 * 2) & 0xFF;
             if (a > 0x80) {
@@ -272,11 +272,11 @@ s32 func_0028FC30(void) {
         }
         if (str || id >= 0) {
             if (pic) {
-                func_0028FBF0(buf, 0x100, 0x1C, 0x10, 0x8FFFFFF);
+                draw_belt(buf, 0x100, 0x1C, 0x10, 0x8FFFFFF);
             }
-            func_00195990(D_002D4AA0);
+            sh2gfw_InclimentLoopCounter(D_002D4AA0);
             if (id >= 0) {
-                if (D_01F1CAF0 == 9) {
+                if (pause_type == 9) {
                     y = 0x180 - a / 2;
                     if (a >= 0x80) {
                         if (a > 0x180) {
@@ -288,22 +288,22 @@ s32 func_0028FC30(void) {
                 } else {
                     y = 0x100;
                 }
-                func_001C1890(a, a, a, 0x80);
-                func_001C4430();
-                func_001C0280(func_001C3FE0(D_011D1E80, id), y, 0x100, 1, 0);
-                func_001C4450();
+                fontSetColorDirect(a, a, a, 0x80);
+                fontCrushOn();
+                fontPrintWord(fontGetMesAdr(D_011D1E80, id), y, 0x100, 1, 0);
+                fontCrushOff();
             } else {
-                func_001C1890(a, a, a, 0x80);
-                func_001BEE60(func_001773F0(str), 0x100, 0x100);
+                fontSetColorDirect(a, a, a, 0x80);
+                fontPrintStr(dicSetStr(str), 0x100, 0x100);
             }
             func_001DA6E0();
-            func_001BE010();
-            func_001959E0(D_002D4AA0);
+            fontClear();
+            sh2gfw_DeclimentLoopCounter(D_002D4AA0);
         }
     } else {
-        func_00181650();
+        sh2gfw_Reset_PauseRetain();
     }
-    D_01F1CAF0 = 0;
+    pause_type = 0;
     return on;
 }
 #endif

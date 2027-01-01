@@ -4,13 +4,13 @@
 #pragma opt_common_subs on
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_0025C1E0();
+s32 LocalWrapper_TextureTransport_Entry_Delete();
 s32 func_00298670();
 extern s32 D_0039DE20;
 extern s32 D_0120CC20;
 extern s32 D_0120CC40[];
 
-s32 func_0025C7A0(s32 arg0) {
+s32 TextureContext_DesignateEntryLevel_AllClear(s32 arg0) {
     s32 temp_a1;
     s32 var_v0;
     u32 var_s0;
@@ -24,7 +24,7 @@ s32 func_0025C7A0(s32 arg0) {
         if ((M2C_FIELD(temp_s1, s32 *, 0) != 0) && (M2C_FIELD(temp_s1, s32 *, 8) == arg0)) {
             *((s32 *)((s8 *)(s32 *)((s8 *)&D_0039DE20 + (temp_a1)))) = 0;
             *((s32 *)((s8 *)&D_0120CC20 + ((M2C_FIELD(temp_s1, s32 *, 4) * 4)))) = 0;
-            func_0025C1E0(temp_s1 + 0x10, temp_a1);
+            LocalWrapper_TextureTransport_Entry_Delete(temp_s1 + 0x10, temp_a1);
             func_00298670(temp_s1, 0, 0x50);
             var_v0 = 1;
         }

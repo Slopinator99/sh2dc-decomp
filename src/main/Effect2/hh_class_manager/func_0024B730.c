@@ -6,7 +6,7 @@
 #define NULL ((void *)0)
 s32 func_00298670();
 
-s32 func_0024B730(s8 *arg0, s32 arg1) {
+s32 ClassAssociation_DataPool_Initialize(s8 *arg0, s32 arg1) {
     s32 var_v0;
     u32 var_v1;
     s8 *temp_a0;

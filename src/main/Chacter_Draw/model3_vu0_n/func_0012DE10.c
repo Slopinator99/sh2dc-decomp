@@ -6,13 +6,13 @@ typedef int u128 __attribute__((mode(TI)));
 extern u32 D_00452550;
 extern u32 D_00451860;
 extern void (*D_002D2920[])(void *, void *);
-s32 func_0012A1A0(s32, s32);
+s32 Model3WorkEquipmentFlag(s32, s32);
 s32 func_002A69D8(s32);
 s32 func_002A7278(s32, s32, s32);
-void func_0012DE10(void *a, void *b, s32 c) {
+void DrawPart0(void *a, void *b, s32 c) {
     s32 f = 0;
     s32 s;
-    if (func_0012A1A0(c, F(b, u8, 0x42)) == 0) {
+    if (Model3WorkEquipmentFlag(c, F(b, u8, 0x42)) == 0) {
         s = 0;
         return;
     }

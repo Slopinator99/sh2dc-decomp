@@ -64,7 +64,7 @@ extern SubCharacter *D_01144550[];
 extern Frame D_011448D0;
 extern Frame D_01144C30;
 extern s32 D_01144F98;
-extern s32 D_01144FA0;
+extern s32 demo_number;
 extern f32 D_01144FA8;
 extern f32 D_01144FB0;
 extern s32 D_01144FB8;
@@ -231,7 +231,7 @@ s32 DdsPlay(Demo *o) {
         }
 #endif
     }
-    if (D_01236267 == 1 || D_01144FA0 == 0x4D) {
+    if (D_01236267 == 1 || demo_number == 0x4D) {
         if (o->message != 0) {
             if (fpToInt(D_01144500) > o->message[D_01144510].end) {
                 fontClear();

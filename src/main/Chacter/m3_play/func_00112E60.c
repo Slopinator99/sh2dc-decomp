@@ -4,8 +4,8 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x20]; f32 pos[4]; } Sc; typedef struct { Sc *scp; s8 p4[0x32A]; u8 u32E; s8 p32F[0x1F8]; u8 u527; s8 p528[4]; u8 u52C; s8 p52D[6]; u8 u533[6]; u8 u539; } W; extern u16 D_003FFCAE, D_003FFCB0; extern u8 D_003FFCB6, D_01236254, D_003FFCB9; s32 func_001D1100(s32, u64); s32 func_001D10A0(s32, u64); void func_00198B10(f32, s32, f32 *, s32);
-void func_00112E60(W *w, s32 num) {
+typedef struct { s8 p0[0x20]; f32 pos[4]; } Sc; typedef struct { Sc *scp; s8 p4[0x32A]; u8 u32E; s8 p32F[0x1F8]; u8 u527; s8 p528[4]; u8 u52C; s8 p52D[6]; u8 u533[6]; u8 u539; } W; extern u16 D_003FFCAE, D_003FFCB0; extern u8 D_003FFCB6, D_01236254, D_003FFCB9; s32 func_001D1100(s32, u64); s32 func_001D10A0(s32, u64); void SeCallPos(f32, s32, f32 *, s32);
+void PlayerRequestAttack(W *w, s32 num) {
     s32 id;
     u8 atk1 = w->u32E;
     u8 *atk = (u8 *)(num + (s32)w) + 0x533;
@@ -22,7 +22,7 @@ void func_00112E60(W *w, s32 num) {
 V2001(    case 9:, )
         if (D_003FFCAE == 0 && D_003FFCB0 == 0) {
             if (func_001D1100(0, 0x100000000000000)) {
-                func_00198B10(1.0f, V2001(w->u52C == 1 ? 0x2B16 : 0x2B16, 0x2B16), (f32 *)((s8 *)w->scp + 0x20), 0);
+                SeCallPos(1.0f, V2001(w->u52C == 1 ? 0x2B16 : 0x2B16, 0x2B16), (f32 *)((s8 *)w->scp + 0x20), 0);
             }
         } else {
             *atk = w->u527 ? 2 : 1;
@@ -36,7 +36,7 @@ V2001(    case 9:, )
         if (D_003FFCAE == 0 && D_003FFCB0 == 0) {
             if (func_001D1100(0, 0x100000000000000)) {
                 V2001(id = w->u52C == 2 ? 0x2B2C : 0x2B29;, )
-                func_00198B10(1.0f, V2001(id, w->u52C == 2 ? 0x2B2C : 0x2B29), w->scp->pos, 0);
+                SeCallPos(1.0f, V2001(id, w->u52C == 2 ? 0x2B2C : 0x2B29), w->scp->pos, 0);
             }
         } else {
             *atk = 2;

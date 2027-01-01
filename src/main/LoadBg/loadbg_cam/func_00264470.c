@@ -4,7 +4,7 @@
 extern s32 D_0039F324[];
 extern s32 D_0039F3AC[];
 
-s32 *func_00264470(void) {
+s32 *loadBgCAM_GetLoadedDataAddrList(void) {
     s32 var_a0;
     s32 var_a1;
     s32 temp_a2;

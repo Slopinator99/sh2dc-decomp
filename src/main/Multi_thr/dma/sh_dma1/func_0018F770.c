@@ -2,9 +2,9 @@
 /* shDmaVif1Wait (src/Multi_thr/dma/sh_dma1.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_001D1B60();
+s32 verbose();
 
-s32 func_0018F770(void) {
+s32 shDmaVif1Wait(void) {
     s32 n = 0;
     u16 c = *(volatile u16 *)0x10001800;
 
@@ -14,7 +14,7 @@ s32 func_0018F770(void) {
         if (prev != c) {
             n++;
             if (n % 263 == 0) {
-                func_001D1B60(3, "sh_dma1.c:87> DMA-1 busy...\n");
+                verbose(3, "sh_dma1.c:87> DMA-1 busy...\n");
             }
         }
     }

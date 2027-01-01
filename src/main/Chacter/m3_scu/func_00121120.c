@@ -4,10 +4,10 @@
 #include "version.h"
 #include "sub_character.h"
 
-void func_00121110(SubCharacter *);
-s32 func_00279170(void);
-void func_0011FFC0(SubCharacter *, s32);
-void func_00121350(SubCharacter *, s32, s32);
+void EnemySCUInit(SubCharacter *);
+s32 PlayerNowDemoEventMode(void);
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void shCharacterEnemySCUAnimeSetP(SubCharacter *, s32, s32);
 s32 func_001445C0(s32);
 void func_00144620(s32, SubCharacter *);
 void func_001200C0(SubCharacter *, s32);
@@ -41,10 +41,10 @@ void EnemySCUFunction(SubCharacter *arg0) {
             lq t7, 0(s)
             sq t7, 0(d)
         }
-        func_00121110(h);
-        if (func_00279170() == 0) {
-            func_0011FFC0(h, 1);
-            func_00121350(h, 0x138A, 1);
+        EnemySCUInit(h);
+        if (PlayerNowDemoEventMode() == 0) {
+            SCAnimeTypeSwitch(h, 1);
+            shCharacterEnemySCUAnimeSetP(h, 0x138A, 1);
             if (h->status & 4) {
                 r = func_001445C0(1);
                 if (r != 0) {

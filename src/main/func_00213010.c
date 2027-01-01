@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "enemy_work.h"
 #include "sub_character.h"
-float func_00175200(float *v);  /* shAtanV */
-float func_001751B0(float a);   /* shAngleRegulate */
+float shAtanV(float *v);  /* shAtanV */
+float shAngleRegulate(float a);   /* shAngleRegulate */
 
 inline float fabsf(register float x) {
     asm { abs.s x, x }
@@ -13,7 +13,7 @@ int func_00213010(EnLOCAL_DATA *e) {
     float a;
     int front;
 
-    a = func_001751B0(func_00175200(e->scp->battle.vec) - e->scp->rot.y);
+    a = shAngleRegulate(shAtanV(e->scp->battle.vec) - e->scp->rot.y);
     if (!(fabsf(a) <= 1.5707964f)) {
         front = 0;
     } else {

@@ -1,4 +1,4 @@
-int func_00194F30(int a0) {
+int sh2shd_get_shape_no_mkn(int a0) {
     int r;
     switch (a0) {
     case 0: r = 6; break;

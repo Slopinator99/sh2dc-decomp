@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-void func_0025B7F0(s32 *p, s32 arg1, u32 arg2) {
+void HH_ClassWrapper_Packet_ADC_Flag_OnceMore_Set(s32 *p, s32 arg1, u32 arg2) {
     u32 j;
     u32 i;
     u32 n;

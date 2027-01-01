@@ -23,10 +23,10 @@ typedef struct {
     int pad0C;
     Blk blk;       /* 0x10 */
 } PostDesc;
-void *func_0025BFE0(void);
-void *func_0024BD00(void *mgr, int type, unsigned int i);
-Inst *func_0024BD30(void *mgr, void *inst);
-void func_0025BF20(PostDesc *d);
+void *HH_Effect_Object_Infomeation_Get(void);
+void *ObjectInstanceHandle_Get_from_ClassDescriptor_and_AttachCount(void *mgr, int type, unsigned int i);
+Inst *ObjectInstance_Element_Get(void *mgr, void *inst);
+void HH_Effect_Object_Impact_Post(PostDesc *d);
 
 int ObjectInstance_BLOOD_STICK_00_Search_and_Post(Inst *o, unsigned int n, float f) {
     int found = 0;
@@ -36,17 +36,17 @@ int ObjectInstance_BLOOD_STICK_00_Search_and_Post(Inst *o, unsigned int n, float
     Inst *p;
     PostDesc d;
 
-    mgr = func_0025BFE0();
+    mgr = HH_Effect_Object_Infomeation_Get();
     for (i = 0; i < n; i++) {
-        inst = func_0024BD00(mgr, 8, i);
-        p = func_0024BD30(mgr, inst);
+        inst = ObjectInstanceHandle_Get_from_ClassDescriptor_and_AttachCount(mgr, 8, i);
+        p = ObjectInstance_Element_Get(mgr, inst);
         if (o->blk.u.s.id0 == p->blk.u.s.id0 && o->blk.u.s.id1 == p->blk.u.s.id1) {
             d.inst = inst;
             d.b = 0;
             d.kind = 8;
             d.blk = o->blk;
             d.blk.u.s.f = f;
-            func_0025BF20(&d);
+            HH_Effect_Object_Impact_Post(&d);
             found = 1;
             break;
         }

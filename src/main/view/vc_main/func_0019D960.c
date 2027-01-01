@@ -28,7 +28,7 @@ static inline f32 dist3(register f32 *b, register f32 *a) {
 static inline f32 clampf(f32 v, f32 lo, f32 hi) {
     return v < lo ? lo : (v > hi ? hi : v);
 }
-f32 func_0019D960(u8 type, W *w) {
+f32 vcRetSelfViewEffectRate(u8 type, W *w) {
     f32 mul;
     f32 max;
     f32 d;

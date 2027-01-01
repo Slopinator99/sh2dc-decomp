@@ -2,11 +2,11 @@
 #include "types.h"
 
 #pragma opt_common_subs on
-s32 func_1BDA30();
+s32 DramaDemoNumber();
 s32 *func_2413B0();
-void func_183A40();
-s8 *func_241150();
-void func_1A61B0();
+void sh2gfw_Set_DemoRefrectionHighLight();
+s8 *Get_NowDrawEnvData();
+void vwGetViewPosition();
 void func_2BDE38();
 void func_01F26FD0();
 extern s8 D_01F27F50[], D_01F27F60[], D_01F27F70[], D_01F27F80[], D_01F27F90[];
@@ -22,27 +22,27 @@ void func_01F271A0(void) {
 
     id = *func_2413B0();
     if (id == 0xD0019) {
-        if (func_1BDA30() == 0x54) {
-            func_241150()[7] = 0;
+        if (DramaDemoNumber() == 0x54) {
+            Get_NowDrawEnvData()[7] = 0;
             x = *(volatile f32 *)0x01144FB0;
             if (x < 808.5f) {
-                func_183A40(D_01F27F50, D_01F27F90);
+                sh2gfw_Set_DemoRefrectionHighLight(D_01F27F50, D_01F27F90);
             } else if (x < 928.5f) {
-                func_183A40(D_01F27F60, D_01F27F90);
+                sh2gfw_Set_DemoRefrectionHighLight(D_01F27F60, D_01F27F90);
             } else if (x < 1006.5f) {
-                func_183A40(D_01F27F70, D_01F27F90);
+                sh2gfw_Set_DemoRefrectionHighLight(D_01F27F70, D_01F27F90);
             } else {
-                func_183A40(D_01F27F80, D_01F27F90);
+                sh2gfw_Set_DemoRefrectionHighLight(D_01F27F80, D_01F27F90);
             }
-        } else if (func_1BDA30() == 0) {
+        } else if (DramaDemoNumber() == 0) {
             func_01F26FD0();
         } else {
-            o = func_241150();
+            o = Get_NowDrawEnvData();
             o[7] = 1;
         }
     } else if (id == 0xD0025) {
-        func_1A61B0(v);
-        o = func_241150();
+        vwGetViewPosition(v);
+        o = Get_NowDrawEnvData();
         if (v[0] <= -23000.0f) {
             func_2BDE38(o + 0x1D0, D_01F28040);
             func_2BDE38(o + 0x1C0, D_01F28050);

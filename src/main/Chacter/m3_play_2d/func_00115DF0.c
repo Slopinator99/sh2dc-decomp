@@ -6,12 +6,12 @@
 typedef int u128 __attribute__((mode(TI)));
 #define F(e, t, o) (*(t *)((s8 *)(e) + (o)))
 extern f32 D_003FFD10;
-extern u32 D_003FF810;
+extern u32 dt;
 extern s32 D_003FF804;
-u32 func_00120B10(void *, s32);
-void func_001075C0(void *, s32);
-void func_00115DF0(SubCharacter *obj) {
-    u16 r = func_00120B10(obj, 2);
+u32 shCharacterAnimeFrameGet_(void *, s32);
+void player_flg_on(void *, s32);
+void lower_wall_f_2d(SubCharacter *obj) {
+    u16 r = shCharacterAnimeFrameGet_(obj, 2);
 #ifndef VERSION_2001
     if (obj->kind == 0x10E) {
         if (r >= 4) {
@@ -26,7 +26,7 @@ if (r == 4 || r > 9) {
         obj->spd = obj->spd > 1.2f ? 1.2f : obj->spd;
     }
     obj->spd_org = obj->spd;
-    if (D_003FF810 & 1) {
-        func_001075C0(&D_003FF804, 1);
+    if (dt & 1) {
+        player_flg_on(&D_003FF804, 1);
     }
 }

@@ -12,13 +12,13 @@ typedef struct {
 } Dst;
 extern SubCharacter *D_003FF780;
 extern SubCharacter *D_0120D710;
-Dst *func_001125E0(void); /* GetPlayerInfoForCameraCtrl */
+Dst *GetPlayerInfoForCameraCtrl(void); /* GetPlayerInfoForCameraCtrl */
 
 void func_00261230(void) {
     Dst *d;
 
     if (D_003FF780->status & 0x20000) {
-        d = func_001125E0();
+        d = GetPlayerInfoForCameraCtrl();
         d->m[0] = (*(V4 *)(ShVec4 *)&D_0120D710->pos);
         d->m[1] = (*(V4 *)(ShVec4 *)&D_0120D710->rot);
         d->m[2] = (*(V4 *)(ShVec4 *)&D_0120D710->pos_spd);

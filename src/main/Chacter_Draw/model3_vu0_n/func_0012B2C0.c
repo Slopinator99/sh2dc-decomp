@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-static void func_0012B2C0(void *arg0) {
+static void InitTriangleNormal(void *arg0) {
     M2C_FIELD(arg0, s64 *, 0) = 0x2000000C;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0x5000000C;
@@ -15,7 +15,7 @@ static void func_0012B2C0(void *arg0) {
     M2C_FIELD(arg0, s64 *, 0x38) = 8;
 }
 
-static void func_0012B320(u64 *p) {
+static void InitTriangleNormalEnviron(u64 *p) {
     f32 q;
 
     p[0] = 0x20000016;
@@ -40,7 +40,7 @@ static void func_0012B320(u64 *p) {
 
 typedef struct { s8 pad[0xE2A0]; u64 tex; } Big;
 extern Big *D_0046FE80;
-static void func_0012B400(u64 *p) {
+static void InitTriangleNormalSpecular(u64 *p) {
     p[0] = 0x2000001A;
     ((s32 *)p)[2] = 0;
     ((s32 *)p)[3] = 0x5000001A;
@@ -66,7 +66,7 @@ static void func_0012B400(u64 *p) {
     p[0x35] = 0x3D;
 }
 
-static void func_0012B500(u64 *p) {
+static void InitTriangleNormalEnvironSpecular(u64 *p) {
     f32 q;
 
     p[0] = 0x20000024;
@@ -105,7 +105,7 @@ static void func_0012B500(u64 *p) {
     p[0x49] = 0x3D;
 }
 
-static void func_0012B670(u64 *p) {
+static void InitTriangleSpecularNormal(u64 *p) {
     p[0] = 0x2000001A;
     ((s32 *)p)[2] = 0;
     ((s32 *)p)[3] = 0x5000001A;
@@ -131,15 +131,15 @@ static void func_0012B670(u64 *p) {
     p[0x23] = 8;
 }
 
-void func_0012B770(s8 *p) {
-    func_0012B2C0((void *)p);
-    func_0012B2C0((void *)(p + 0xD0));
-    func_0012B320((u64 *)(p + 0x1A0));
-    func_0012B320((u64 *)(p + 0x310));
-    func_0012B400((u64 *)(p + 0x480));
-    func_0012B400((u64 *)(p + 0x630));
-    func_0012B500((u64 *)(p + 0x7E0));
-    func_0012B500((u64 *)(p + 0xA30));
-    func_0012B670((u64 *)(p + 0xC80));
-    func_0012B670((u64 *)(p + 0xE30));
+void InitAllPacket0(s8 *p) {
+    InitTriangleNormal((void *)p);
+    InitTriangleNormal((void *)(p + 0xD0));
+    InitTriangleNormalEnviron((u64 *)(p + 0x1A0));
+    InitTriangleNormalEnviron((u64 *)(p + 0x310));
+    InitTriangleNormalSpecular((u64 *)(p + 0x480));
+    InitTriangleNormalSpecular((u64 *)(p + 0x630));
+    InitTriangleNormalEnvironSpecular((u64 *)(p + 0x7E0));
+    InitTriangleNormalEnvironSpecular((u64 *)(p + 0xA30));
+    InitTriangleSpecularNormal((u64 *)(p + 0xC80));
+    InitTriangleSpecularNormal((u64 *)(p + 0xE30));
 }

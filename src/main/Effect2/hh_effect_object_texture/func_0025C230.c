@@ -9,9 +9,9 @@ typedef struct {
     int *list;              /* 0x14 */
     int (*check)(void);     /* 0x18 */
 } TexContext;
-int func_001B8E10(void);
+int RoomNameJms(void);
 
-int func_0025C230(int level, TexContext *c) {
+int TextureContext_DesignateEntryLevel_EntryCheck(int level, TexContext *c) {
     int r = 0;
     int found;
     int id;
@@ -46,7 +46,7 @@ int func_0025C230(int level, TexContext *c) {
             }
         case 3:
             found = 0;
-            id = func_001B8E10();
+            id = RoomNameJms();
             for (i = 0; i < c->num; i++) {
                 if (id == c->list[i]) {
                     found = 1;

@@ -1,9 +1,9 @@
 /* Variables without a start value of src/Fog/spack.c (which file they belong to follows from who uses them). Sorted by address. */
 #include "types.h"
 
-unsigned char D_005BD480[0x80000]; /* work memory of the fog, set up in func_00175D80; size: room up to the next variable */
+unsigned char spack[0x80000]; /* work memory of the fog, set up in spkInit; size: room up to the next variable */
 
-unsigned char D_0063D480[0x10000]; /* work memory of the fog, set up in func_00175D80; size: room up to the next variable */
+unsigned char D_0063D480[0x10000]; /* work memory of the fog, set up in spkInit; size: room up to the next variable */
 
 void *D_0064D7E0;
 

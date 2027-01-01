@@ -9,7 +9,7 @@
 s32 func_00145DF0();
 s32 shGetDF();
 extern s32 D_011377EC;
-f32 func_00206960(void);
+f32 shGetDT(void);
 
 s32 enBOSCheckPlayerLastBullet(void *arg0) {
     s32 temp_v0;
@@ -19,7 +19,7 @@ s32 enBOSCheckPlayerLastBullet(void *arg0) {
         return 0;
     }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    temp_v0 = (s32)((f32)M2C_FIELD(arg0, s32 *, 0xF0) - func_00206960());
+    temp_v0 = (s32)((f32)M2C_FIELD(arg0, s32 *, 0xF0) - shGetDT());
 #else
     temp_v0 = M2C_FIELD(arg0, s32 *, 0xF0) - shGetDF();
 #endif

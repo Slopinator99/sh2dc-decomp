@@ -25,7 +25,7 @@ typedef struct {
     s32 ny;
 } WallHitI;
 typedef struct { s8 b[0x50]; } Wall;
-void func_00137830(WallHit *, Wall *, s8 *);
+void clCheckColumn2WallHit(WallHit *, Wall *, s8 *);
 extern HitRec D_004C5EC0[];
 
 #ifndef VERSION_2001
@@ -37,7 +37,7 @@ void clCheckHitWallCollision(s8 *arg0, s32 *count, Wall *walls, s32 *list) {
     register f32 *d;
 
     for (; *list != -1; list++) {
-        func_00137830(&h, &walls[*list], arg0);
+        clCheckColumn2WallHit(&h, &walls[*list], arg0);
         if (h.id != 0) {
             D_004C5EC0[*count].id = h.id;
             D_004C5EC0[*count].x20 = h.x30;

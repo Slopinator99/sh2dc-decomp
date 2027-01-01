@@ -2,9 +2,9 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_0012EBB0();
+s32 MakeVu1PartTransferPacket();
 s32 func_0012EDA0();
-s32 func_0012F880();
+s32 MakeDrawPacket();
 s32 func_002BCA78();
 void func_002BCAD0(s32, s32, s32, s32, s32, s32);
 s8 *func_002BCD78(s32, s32);
@@ -14,7 +14,7 @@ extern s32 D_004527C0;
 extern s32 D_00453800;
 extern s32 D_00453808;
 
-void func_0012FA30(s8 *arg0, s32 arg1) {
+void DrawPart1(s8 *arg0, s32 arg1) {
     f32 v0;
     f32 v1;
     f32 v2;
@@ -31,7 +31,7 @@ void func_0012FA30(s8 *arg0, s32 arg1) {
         func_002BCE10(arg1, 0x11000000);
     }
     D_00453800 = M2C_FIELD(arg0, s32 *, 0x10);
-    func_0012EBB0(arg0, arg1);
+    MakeVu1PartTransferPacket(arg0, arg1);
     func_002BCA78(arg1, 0);
     func_002BCE10(arg1, M2C_FIELD(arg0, s32 *, 0x10) | 0x04000000);
     func_002BCE10(arg1, 0x11000000);
@@ -86,5 +86,5 @@ void func_0012FA30(s8 *arg0, s32 arg1) {
         func_002BCE10(arg1, 0x14000012);
         D_00453808 ^= 0x200;
     }
-    func_0012F880(arg0, arg1);
+    MakeDrawPacket(arg0, arg1);
 }

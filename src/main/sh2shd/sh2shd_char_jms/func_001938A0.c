@@ -2,8 +2,8 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; typedef struct { s16 h[8]; } Gh; typedef struct { s32 a; s16 no, n; s32 c, d; } Oh; typedef struct { s8 p[0x60]; Q *ref; s8 p64[8]; s16 no; s8 p6E[2]; } Ob; typedef struct { s8 p0[4]; u16 u4; s8 p6[0x3A]; Q m[4]; s8 p80[4]; Ob *ob; } Man; typedef struct { s32 a; Q *p; } Pk; s32 func_00194700(u16, s32);
-void func_001938A0(Man *man, Pk *rp, Q *rawdata) {
+typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; typedef struct { s16 h[8]; } Gh; typedef struct { s32 a; s16 no, n; s32 c, d; } Oh; typedef struct { s8 p[0x60]; Q *ref; s8 p64[8]; s16 no; s8 p6E[2]; } Ob; typedef struct { s8 p0[4]; u16 u4; s8 p6[0x3A]; Q m[4]; s8 p80[4]; Ob *ob; } Man; typedef struct { s32 a; Q *p; } Pk; s32 sh2shd_get_shape_no(u16, s32);
+void sh2shd_make_reftag_pool_char_for_drop_with_order(Man *man, Pk *rp, Q *rawdata) {
     Q *ref;
     s32 a;
     Q *raw;
@@ -22,7 +22,7 @@ void func_001938A0(Man *man, Pk *rp, Q *rawdata) {
         shape_no++;
         oh = *(Oh *)raw;
         no2 = oh.no;
-        a = func_00194700(man->u4, no2);
+        a = sh2shd_get_shape_no(man->u4, no2);
         if (a == -1) {
             a = shape_no;
         }

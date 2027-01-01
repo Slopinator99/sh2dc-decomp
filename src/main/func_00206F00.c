@@ -4,9 +4,9 @@
 #include "sub_character.h"
 
 void func_00206EF0(SubCharacter *);
-s32 func_00279170(void);
-void func_0011FFC0(SubCharacter *, s32);
-void func_00207060(SubCharacter *, s32, s32);
+s32 PlayerNowDemoEventMode(void);
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void shCharacterEnemyTYUAnimeSetP(SubCharacter *, s32, s32);
 s32 func_001445C0(s32);
 void func_00144620(s32, SubCharacter *);
 void func_001200C0(SubCharacter *, s32);
@@ -41,9 +41,9 @@ void func_00206F00(SubCharacter *arg0) {
             sq t7, 0(d)
         }
         func_00206EF0(h);
-        if (func_00279170() == 0) {
-            func_0011FFC0(h, 1);
-            func_00207060(h, 0x1451, 1);
+        if (PlayerNowDemoEventMode() == 0) {
+            SCAnimeTypeSwitch(h, 1);
+            shCharacterEnemyTYUAnimeSetP(h, 0x1451, 1);
             if (h->status & 4) {
                 r = func_001445C0(3);
                 if (r != 0) {

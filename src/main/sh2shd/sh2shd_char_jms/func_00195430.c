@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 func_00195430(s32 n) {
+s32 sh2shd_get_shape_no_edb(s32 n) {
     switch (n) {
     case 15: return 0;
     case 14: return 1;

@@ -8,16 +8,16 @@
 f32 *func_00145A10(EnLOCAL_DATA *);
 f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
 s32 func_00145580(EnLOCAL_DATA *);
-f32 func_001651A0(void);
+f32 enREDGetFeelRange(void);
 s32 func_00146750(EnLOCAL_DATA *);
-f32 func_00146190(f32 *, f32 *);
-f32 func_001751B0(f32);
-s32 func_00145640(EnLOCAL_DATA *);
-f32 func_001757A0(void);
+f32 enCalcDirection(f32 *, f32 *);
+f32 shAngleRegulate(f32);
+s32 enCheckNoDamageHuman(EnLOCAL_DATA *);
+f32 shRandF(void);
 extern s32 D_0058B338;
 extern s32 D_0058B2DC;
 
-s32 func_00164650(EnLOCAL_DATA *arg0) {
+s32 enREDCanSeePlayer(EnLOCAL_DATA *arg0) {
     register f32 b;
     f32 *t;
     f32 a;
@@ -38,7 +38,7 @@ s32 func_00164650(EnLOCAL_DATA *arg0) {
         }
         return 0;
     }
-    if (e->p_dist > func_001651A0()) {
+    if (e->p_dist > enREDGetFeelRange()) {
         return 0;
     }
     if (func_00146750(e) == 0) {
@@ -75,12 +75,12 @@ s32 func_00164650(EnLOCAL_DATA *arg0) {
         .word 0x46150544
     }
 #endif
-    a = func_001751B0(func_00146190(p, V2001(q, (f32 *)((s8 *)q + 0x20))) - e->scp->rot.y);
+    a = shAngleRegulate(enCalcDirection(p, V2001(q, (f32 *)((s8 *)q + 0x20))) - e->scp->rot.y);
     asm {
         abs.s b, a
     }
-    if (func_00145640(e)) {
-        if (d < 500.0f && a < 0.5235988f && a > -0.6981317f && func_001757A0() < 0.05f) {
+    if (enCheckNoDamageHuman(e)) {
+        if (d < 500.0f && a < 0.5235988f && a > -0.6981317f && shRandF() < 0.05f) {
             return 4;
         }
         return 1;

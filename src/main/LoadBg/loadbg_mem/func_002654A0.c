@@ -107,10 +107,10 @@ union fsFileIndex
 	_anon_data_bg_1 index;
 	unsigned long long pack;
 };
-int func_001C6B10();
-int func_002654A0();
+int fsSync();
+int _loadBgMem_SyncUnitL();
 
-s32 func_002654A0(_loadBgMem_UnitL *UnitL) {
+s32 _loadBgMem_SyncUnitL(_loadBgMem_UnitL *UnitL) {
     s32 temp_a1;
 
     if (UnitL == NULL) {
@@ -125,7 +125,7 @@ s32 func_002654A0(_loadBgMem_UnitL *UnitL) {
     if (temp_a1 < 0) {
         return 1;
     }
-    if (func_001C6B10(1, temp_a1) < 0) {
+    if (fsSync(1, temp_a1) < 0) {
         return 0;
     }
     UnitL->fid = -1;

@@ -4,7 +4,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 h[8]; } Oh; typedef struct { s32 w0; s16 no, n; s32 w8, wC; } Ob; typedef struct { s16 h0, type, h4, h6, h8[4]; } Gh;
 typedef struct { s8 p[0x60]; u32 *ref; s8 *raw; s8 p68[8]; } Ent; typedef struct { s16 h0, h2; s8 p4[0x3C]; s8 *raw; Ent *ent; } Mn; typedef struct { s32 w0; u32 *ref; } Bf;
 void func_001AE9D0(s32, Mn *);
-void func_001A8820(Mn *man, Bf *buf) {
+void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, Bf *buf) {
     u32 *ref;
     s8 *raw;
     Oh od;

@@ -7,9 +7,9 @@
 #include "sub_character.h"
 
 f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
-f32 func_001651A0(void);
-f32 func_001751B0(f32);
-f32 func_00146190(f32 *, f32 *);
+f32 enREDGetFeelRange(void);
+f32 shAngleRegulate(f32);
+f32 enCalcDirection(f32 *, f32 *);
 typedef struct {
     f32 x0;
     f32 z0;
@@ -20,7 +20,7 @@ extern Rect D_0058B210[];
 extern s32 D_0058B2D4;
 
 #pragma peephole off
-s32 func_00164A20(EnLOCAL_DATA *arg0, SubCharacter *m) {
+s32 enREDCanSeeCharacter(EnLOCAL_DATA *arg0, SubCharacter *m) {
     s32 i;
     register f32 *p;
     register f32 d;
@@ -58,12 +58,12 @@ nop
 nop
 #endif
     }
-    if (d > func_001651A0()) {
+    if (d > enREDGetFeelRange()) {
         return 0;
     }
     u = &e->scp->pos.x;
-    a = func_00146190(p, u);
-    a = func_001751B0(a - e->scp->rot.y);
+    a = enCalcDirection(p, u);
+    a = shAngleRegulate(a - e->scp->rot.y);
     b = a;
     asm {
         abs.s a, a

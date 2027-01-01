@@ -94,9 +94,9 @@ struct sh2gfw_ALLTEXSYNC_MAN
 	int pad2;
 	sh2gfw_TexMAN TexMan[96];
 };
-void func_00184C90();
+void sh2gfw_allinit_TexMANlist();
 
-void func_00184C90(sh2gfw_ALLTEXSYNC_MAN *pATSM) {
+void sh2gfw_allinit_TexMANlist(sh2gfw_ALLTEXSYNC_MAN *pATSM) {
     s32 var_v1;
     sh2gfw_TexMAN *temp_v1;
     sh2gfw_TexMAN *temp_v1_2;

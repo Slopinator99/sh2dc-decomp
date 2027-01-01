@@ -7,9 +7,9 @@
 #pragma global_optimizer off
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x24]; s32 crd; } S; extern S *D_011377A0;
-s32 func_001B90D0(s32); s32 func_001B9030(s32); s32 func_001B9140(s32); s32 func_001B91C0(s32); s32 func_001B9240(s32); s32 func_001B9540(s32); s32 func_001B9A40(s32); s32 func_001BA080(s32); s32 func_001BA320(s32); s32 func_001BA510(s32); s32 func_001BA580(s32);
-s32 func_001B8E60(s32 crd, f32 px, f32 pz) {
+typedef struct { s8 p[0x24]; s32 crd; } S; extern S *stage;
+s32 RoomNameTownEast(s32); s32 RoomNameExtra(s32); s32 RoomNameBowling(s32); s32 RoomNameHeaven(s32); s32 RoomNameApart(s32); s32 RoomNameHospital(s32); s32 RoomNameDelusion(s32); s32 RoomNameHotelFace(s32); s32 RoomNameHotelBack(s32); s32 RoomNameLastStage(s32); s32 RoomNameMansion(s32);
+s32 RoomName(s32 crd, f32 px, f32 pz) {
     s32 x;
     s32 z;
     s32 a;
@@ -22,13 +22,13 @@ s32 func_001B8E60(s32 crd, f32 px, f32 pz) {
     z = 16.0f + pz / 20000.0f;
     a = z + x * 32;
     if (crd == 0) {
-        crd = D_011377A0->crd;
+        crd = stage->crd;
     }
     switch (crd) {
     case 1:
         return 3;
     case 2:
-        return func_001B90D0(a);
+        return RoomNameTownEast(a);
     case 3:
         return 8;
     case 4:
@@ -36,27 +36,27 @@ s32 func_001B8E60(s32 crd, f32 px, f32 pz) {
     case 5:
         return 2;
     case 6:
-        return func_001B9030(a);
+        return RoomNameExtra(a);
     case 7:
-        return func_001B9140(a);
+        return RoomNameBowling(a);
     case 8:
-        return func_001B91C0(a);
+        return RoomNameHeaven(a);
     case 9:
-        return func_001B9240(a);
+        return RoomNameApart(a);
     case 10:
-        return func_001B9540(a);
+        return RoomNameHospital(a);
     case 11:
-        return func_001B9A40(a);
+        return RoomNameDelusion(a);
     case 12:
-        return func_001BA080(a);
+        return RoomNameHotelFace(a);
     case 13:
-        return func_001BA320(a);
+        return RoomNameHotelBack(a);
     case 14:
-        return func_001BA510(a);
+        return RoomNameLastStage(a);
     case 15:
         return 0xBF;
     case 16:
-        return func_001BA580(a);
+        return RoomNameMansion(a);
     case 17:
         return 0xE;
     }

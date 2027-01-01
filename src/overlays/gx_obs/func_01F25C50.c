@@ -3,17 +3,17 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 
 #define PL (D_3FF780)
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 void func_11FF20();
 void func_2794A0();
 s32 func_1B57F0();
-void func_279840();
-s32 func_279A00();
+void PlayerEventMove();
+s32 PlayerEventMoveIsEnd();
 extern s32 D_1F26990;
 
 s32 func_01F25C50(void) {
@@ -39,8 +39,8 @@ s32 func_01F25C50(void) {
         *(s32 *)0x01F2699C = 0;
         ST(0x1C);
     case 0x1C:
-        func_279840(&D_1F26990);
-        if (func_279A00() != 0) {
+        PlayerEventMove(&D_1F26990);
+        if (PlayerEventMoveIsEnd() != 0) {
             ST(0xD);
         }
         break;

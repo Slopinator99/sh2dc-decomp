@@ -4,9 +4,9 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 x0, y0; s32 p4; s16 x1; u16 unkA; u32 col; s32 z; } F; typedef struct { s16 a, h; } FH;
-extern char D_01148FC0[]; extern u16 D_01169F2C; extern F *D_01169F20; extern u32 D_0116906C; extern u16 D_01169076; extern s32 D_01169048; extern FH D_002E45A0[];
+extern char D_01148FC0[]; extern u16 D_01169F2C; extern F *D_01169F20; extern u32 oddeven; extern u16 D_01169076; extern s32 D_01169048; extern FH D_002E45A0[];
 extern u32 D_0116904C, D_01169050, D_01169064; extern s16 D_011699F6, D_011699EC;
-void func_001BECD0(s32 x, s32 w, s32 y) {
+void fontSetLine(s32 x, s32 w, s32 y) {
     u32 b;
     u32 g;
     u32 r;
@@ -19,7 +19,7 @@ void func_001BECD0(s32 x, s32 w, s32 y) {
 #endif
         f = &D_01169F20[i];
         f->x0 = x << 4;
-        if (D_0116906C & 0x800) {
+        if (oddeven & 0x800) {
             f->y0 = ((y + D_01169076 / 2) >> 1) << 5;
         } else {
             f->y0 = ((y + D_002E45A0[D_01169048].h / 2) >> 1) << 5;

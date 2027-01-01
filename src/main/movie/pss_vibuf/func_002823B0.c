@@ -4,11 +4,11 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s64 pts, dts; s32 pos, len; } Ts; typedef struct { s32 w[4]; } Q; typedef struct { s8 b[2048]; } Blk;
 typedef struct { Blk *data; Q *tag; s32 n, unkC, unk10, unk14; s32 p18[11]; s32 unk44; s32 p48[2]; Ts *ts; s32 tsn, count, wt; } F;
-void func_002822F0(void *, u32, s32, s32); void func_00282270(s32);
+void scTag2(void *, u32, s32, s32); void setD4_CHCR(s32);
 static inline u32 ad(void *p) {
     return (u32)p & 0x0FFFFFFF;
 }
-s32 func_002823B0(F *f) {
+s32 viBufReset(F *f) {
     s32 i;
     f->unkC = 0;
     f->unk10 = 0;
@@ -23,12 +23,12 @@ s32 func_002823B0(F *f) {
         f->ts[i].len = 0;
     }
     for (i = 0; i < f->n; i++) {
-        func_002822F0(f->tag + i, ad((void *)((u32)f->data + i * 2048)), 3, 0x80);
+        scTag2(f->tag + i, ad((void *)((u32)f->data + i * 2048)), 3, 0x80);
     }
-    func_002822F0(f->tag + i, ad(f->tag), 2, 0);
+    scTag2(f->tag + i, ad(f->tag), 2, 0);
     *(volatile u32 *)0x1000B420 = 0;
     *(volatile u32 *)0x1000B410 = ad(f->data);
     *(volatile u32 *)0x1000B430 = ad(f->tag);
-    func_00282270(5);
+    setD4_CHCR(5);
     return 1;
 }

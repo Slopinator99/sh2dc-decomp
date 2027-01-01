@@ -6,7 +6,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 a, b; s32 c, d; s32 pC; f32 p0[4]; f32 p1[3]; f32 r; } Col;
 extern SubCharacter *volatile D_003FF780; extern Col D_003FFA40, D_003FFA70; extern f32 D_003FFAA0, D_003FFAA4;
 extern s32 D_003FF8B4, D_003FF8B0; extern f32 D_003FF7A4;
-void func_0023C430(void); s32 func_001B8E10(void); void func_00113A90(void); void func_00117CB0(SubCharacter *);
+void func_0023C430(void); s32 RoomNameJms(void); void func_00113A90(void); void func_00117CB0(SubCharacter *);
 void func_001138A0(void) {
 
     D_003FFA70.a = 1;
@@ -31,7 +31,7 @@ void func_001138A0(void) {
     D_003FF780->spd = 0.0f;
     func_0023C430();
     D_003FF8B0 = D_003FF8B4;
-    D_003FF8B4 = func_001B8E10();
+    D_003FF8B4 = RoomNameJms();
     if (D_003FF8B0 == 0x5D && D_003FF8B4 == 0x5E) {
         D_003FF780->grnd_height = 0.0f;
         D_003FF7A4 = 0.0f;

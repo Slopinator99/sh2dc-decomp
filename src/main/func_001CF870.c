@@ -98,14 +98,14 @@ union fsFileIndex
 	_anon_data_bg_1 index;
 	unsigned long long pack;
 };
-void func_001BE010();
-int func_001C6B10();
+void fontClear();
+int fsSync();
 char * func_001EC130();
-void func_001F0D00(int type, float time);
-int func_001F0F30();
-int func_0025D940();
-int func_00287220();
-int func_00287330();
+void ScreenEffectFadeStart(int type, float time);
+int ScreenEffectFadeCheck();
+int FcRead();
+int shSdCall();
+int shSdStat();
 extern int D_01101B90;
 extern int D_01101B94;
 extern int D_01101B98;
@@ -126,21 +126,21 @@ s32 func_001CF870(void) {
         D_01101B98 = 0;
         D_01101B9C = 0;
     case 1:
-        func_001BE010();
-        D_0117FB50 = func_0025D940(&D_003D26D8, func_001EC130());
+        fontClear();
+        D_0117FB50 = FcRead(&D_003D26D8, func_001EC130());
         D_0117FB58 = 0;
         if (D_0117FB50 != -1) {
-            func_001C6B10(0, D_0117FB50);
+            fsSync(0, D_0117FB50);
         }
-        func_00287220(0x3F4, 0, 0, 0);
-        func_00287220(V2001(0xEA7B, 0xEA78), 0, 0, 0);
+        shSdCall(0x3F4, 0, 0, 0);
+        shSdCall(V2001(0xEA7B, 0xEA78), 0, 0, 0);
         D_01101B90 += 1;
         D_01101B94 = 0;
         D_01101B98 = 0;
         D_01101B9C = 0;
         break;
     case 2:
-        if ((func_00287330() & 0xF0) == 0x20) {
+        if ((shSdStat() & 0xF0) == 0x20) {
             break;
         }
         D_01101B90 += 1;
@@ -148,12 +148,12 @@ s32 func_001CF870(void) {
         D_01101B98 = 0;
         D_01101B9C = 0;
     case 3:
-        if (func_001F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
-        func_00287220(0x3F7, 0, 0, 0);
+        shSdCall(0x3F7, 0, 0, 0);
         func_001CF670();
-        func_001F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         D_01101B90 += 1;
         D_01101B94 = 0;
         D_01101B98 = 0;
@@ -164,11 +164,11 @@ s32 func_001CF870(void) {
             D_01101B94 = 0;
             D_01101B98 = 0;
             D_01101B9C = 0;
-            func_001F0D00(1, 0.0f);
+            ScreenEffectFadeStart(1, 0.0f);
         }
         break;
     case 5:
-        return func_001F0F30() != 0;
+        return ScreenEffectFadeCheck() != 0;
     }
     return 0;
 }

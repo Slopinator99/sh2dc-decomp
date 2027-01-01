@@ -3,7 +3,7 @@
 
 s32 func_00107E80();
 s32 func_001D1100(s32, u64);
-f32 func_00206960();
+f32 shGetDT();
 extern f32 D_003FFC74;
 extern u8 D_01236254;
 
@@ -13,7 +13,7 @@ void func_00201930(void) {
     f32 var_f21;
 
     var_f21 = 0.0f;
-    temp_f20 = func_00206960();
+    temp_f20 = shGetDT();
     if (func_001D1100(0, 0x01000000ULL << 32) != 0) {
         var_f21 += temp_f20;
     }

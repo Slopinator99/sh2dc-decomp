@@ -4,7 +4,7 @@ typedef struct {
     float x, y, z, w;
 } Vec4f;
 extern Vec4f D_003A2640;
-float func_00276440(void);
+float get_demo_frame(void);
 
 void func_00274110(Vec4f *out, int room, Vec4f *pos, float *dist) {
     *out = D_003A2640;
@@ -55,7 +55,7 @@ void func_00274110(Vec4f *out, int room, Vec4f *pos, float *dist) {
         out->w = 0.0f;
         break;
     case 0x5C:
-        if (func_00276440() < 745.0f) {
+        if (get_demo_frame() < 745.0f) {
             out->z = 16.0f;
             out->y = 8.0f;
         } else {

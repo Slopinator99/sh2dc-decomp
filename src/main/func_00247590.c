@@ -39,7 +39,7 @@ void func_002BDEB0(Mat4 *m);                        /* unit matrix */
 void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
 void func_002BDE08(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
 void func_002BDB88(Vec4 *d, Mat4 *m, Vec4 *v);      /* apply */
-void func_0025BF20(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
+void HH_Effect_Object_Impact_Post(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
 extern float D_0039A990[][3];
 extern Vec4 D_0039A9D0;
 extern Vec4 D_0039A9E0;
@@ -95,7 +95,7 @@ unsigned int func_00247590(void *pBlock, BloodElem *pE) {
             d.type = 12;
             d.x38 = pE->x38;
             d.x3C = 0;
-            func_0025BF20(&d);
+            HH_Effect_Object_Impact_Post(&d);
             o->count++;
             if (o->count >= 3) {
                 o->step = 3;
@@ -121,7 +121,7 @@ unsigned int func_00247590(void *pBlock, BloodElem *pE) {
             d.type = 12;
             d.x38 = pE->x38;
             d.x3C = 1;
-            func_0025BF20(&d);
+            HH_Effect_Object_Impact_Post(&d);
             o->count++;
         }
         o->step = 3;

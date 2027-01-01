@@ -8,14 +8,14 @@ typedef struct {
     char pad20[0x1C];
     int x3C;            /* 0x3C */
 } ImpactDesc;
-int func_001B8E10(void);                        /* RoomNameJms */
+int RoomNameJms(void);                        /* RoomNameJms */
 int func_00292720(float *pos);
 void func_002BDE38(float *dst, float *src);
-void *func_0025BFE0(void);                      /* HH_Effect_Object_Infomeation_Get */
-void func_0024B9D0(void *info, ImpactDesc *d);  /* ImpactDescriptor_Post */
+void *HH_Effect_Object_Infomeation_Get(void);                      /* HH_Effect_Object_Infomeation_Get */
+void ImpactDescriptor_Post(void *info, ImpactDesc *d);  /* ImpactDescriptor_Post */
 
 void func_0024C060(float *pos, int a1, int arg) {
-    int room = func_001B8E10();
+    int room = RoomNameJms();
     int ok = 1;
     ImpactDesc d;
 
@@ -51,6 +51,6 @@ void func_0024C060(float *pos, int a1, int arg) {
         d.arg = arg;
         d.x3C = 1;
         func_002BDE38(d.pos, pos);
-        func_0024B9D0(func_0025BFE0(), &d);
+        ImpactDescriptor_Post(HH_Effect_Object_Infomeation_Get(), &d);
     }
 }

@@ -4,12 +4,12 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-int func_198B10(int sd_no, float volume, float *pos, int status);
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+int SeCallPos(int sd_no, float volume, float *pos, int status);
 void func_11FF20();
 s32 func_1B57F0();
 typedef struct { __int128 v; } Q16;
@@ -24,15 +24,15 @@ extern f32 D_01F26AF0;
 extern s32 D_01F26AA0;
 extern s32 D_01F26AB0;
 void func_2794A0();
-void func_1D9AD0();
-void func_1D16A0();
-void func_1BD8F0(void);
-void func_1A4BE0(s32 *, s32, s32 *, s32, f32, s32);
-void func_1A5020(s32, s32, s32, s32, s32, s32, s32, s32);
-void func_183AE0(s32 *, s32 *, s32);
-f32 func_206960(void);
-void func_19CED0(s32);
-f32 func_19A270();
+void CharaAdminPlayableDisplay();
+void shCharacter_Manage_Delete();
+void DramaDemoFade(void);
+void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
+void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
+void sh2gfw_Set_PallarelLight(s32 *, s32 *, s32);
+f32 shGetDT(void);
+void vcReturnPreAutoCamWork(s32);
+f32 Se2dManageDataTimer();
 
 s32 func_01F25C90(void) {
     s32 temp_v1;
@@ -48,35 +48,35 @@ s32 func_01F25C90(void) {
 #if !defined(VERSION_2001) || defined(VERSION_PAL) || defined(VERSION_JP)
         func_2794A0(0x65);
 #endif
-        func_1D9AD0(0);
-        func_1D16A0(0, 0x208, 8);
+        CharaAdminPlayableDisplay(0);
+        shCharacter_Manage_Delete(0, 0x208, 8);
         src = &D_01F26B00;
         pq = &q1;
         *pq = *src;
-        func_198B10(0x4A4F, 1.0f, (float *)pq, 4);
+        SeCallPos(0x4A4F, 1.0f, (float *)pq, 4);
         src = &D_01F26B10;
         pq = &q2;
         *pq = *src;
-        func_198B10(0x3E95, 0.0f, (float *)pq, 0xC);
+        SeCallPos(0x3E95, 0.0f, (float *)pq, 0xC);
         D_1137700.i = 0;
         D_11377C0 |= 0x80000;
         ST(0x16);
     case 0x16:
-        func_1BD8F0();
-        func_1A4BE0(&D_01F26AC0, 0, &D_01F26AD0, 0, D_01F26AF0, 1);
-        func_1A5020(0, 0, 0, 0, 0, 0, 0, 0);
-        func_183AE0(&D_01F26AA0, &D_01F26AB0, 2);
-        D_1137700.f += func_206960();
+        DramaDemoFade();
+        vcSetEventCamParamRefView(&D_01F26AC0, 0, &D_01F26AD0, 0, D_01F26AF0, 1);
+        vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
+        sh2gfw_Set_PallarelLight(&D_01F26AA0, &D_01F26AB0, 2);
+        D_1137700.f += shGetDT();
         if (!(D_1137700.f <= 4.0f)) {
             ST(0xD);
         }
         break;
     case 0xD:
         func_11FF20(PL, 0);
-        func_1D9AD0(0xF);
-        func_19CED0(1);
+        CharaAdminPlayableDisplay(0xF);
+        vcReturnPreAutoCamWork(1);
         D_11377C0 |= 0x100000;
-        func_19A270(0x2716, 1);
+        Se2dManageDataTimer(0x2716, 1);
         return 1;
     }
     return 0;

@@ -14,7 +14,7 @@ typedef struct {
 } ShadowLight;
 extern ShadowParam D_003A2650;
 extern float D_01144FB0;
-float func_00276440(void);          /* get_demo_frame */
+float get_demo_frame(void);          /* get_demo_frame */
 
 void func_00271BE0(ShadowParam *out, ShadowLight *l, int room) {
     float t;
@@ -68,7 +68,7 @@ void func_00271BE0(ShadowParam *out, ShadowLight *l, int room) {
     case 0x2D:
         break;
     case 0x2F:
-        t = func_00276440();
+        t = get_demo_frame();
         if (!(t < 563.0f) && t <= 576.0f) {
             ((short *)out)[1] = 0;
         } else {

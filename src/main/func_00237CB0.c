@@ -2,7 +2,7 @@
 #include "version.h"
 
 void func_002984B8(void *, void *, s32);
-void func_00243620(void *);
+void shCharacterExtGameData(void *);
 void func_002381B0(void);
 extern s32 D_011C1460[4];
 extern s32 D_011F3340[4];
@@ -44,6 +44,6 @@ void func_00237CB0(void) {
         func_002984B8(D_01180070, D_011F4D00, 0x60);
     }
     D_011F3320 = 1;
-    func_00243620(D_011F38C0);
+    shCharacterExtGameData(D_011F38C0);
     func_002381B0();
 }

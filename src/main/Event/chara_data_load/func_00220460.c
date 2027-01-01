@@ -34,16 +34,16 @@ typedef struct {
 } WeaponLoad;
 extern MemAdmin D_011F2B40[];
 extern unsigned char D_0123626C;
-int func_00221FF0(int ctgry);           /* SeekMemAdminCtgry */
+int SeekMemAdminCtgry(int ctgry);           /* SeekMemAdminCtgry */
 char *func_00221750(int size);
 
-void func_00220460(WeaponLoad *w) {
+void CharaDataLoadExecWeapon(WeaponLoad *w) {
     int k;
     int size;
 
-    k = func_00221FF0(3);
+    k = SeekMemAdminCtgry(3);
     if (k == V2001(0x25, 0x23)) {
-        k = func_00221FF0(0);
+        k = SeekMemAdminCtgry(0);
         D_011F2B40[k].ctgry = 3;
         D_011F2B40[k].x01 = 0;
         D_011F2B40[k].kind = w->req;

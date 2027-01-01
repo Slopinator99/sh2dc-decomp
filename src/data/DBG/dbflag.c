@@ -1,7 +1,7 @@
 /* Data of src/DBG/dbflag.c. */
 #include "types.h"
 
-s8 *D_003695A0[32] = {
+s8 *dbflag_explain[32] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 s8 D_003C5100[] = "(no message: why?)";

@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 void func_002BDEB0(f32 (*)[4]); void func_002BDBB8(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
-void func_001788B0(f32 (*vs)[4], f32 (*vc)[4], f32 (*cs)[4], f32 *vol, f32 scrz, f32 ax, f32 ay, f32 cx, f32 cy, f32 zmin, f32 zmax, f32 nearz, f32 farz) {
+void SetVu0ViewScreenClipMatrix(f32 (*vs)[4], f32 (*vc)[4], f32 (*cs)[4], f32 *vol, f32 scrz, f32 ax, f32 ay, f32 cx, f32 cy, f32 zmin, f32 zmax, f32 nearz, f32 farz) {
     f32 mt[4][4];
     f32 gsx;
     f32 gsy;

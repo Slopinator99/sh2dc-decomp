@@ -29,14 +29,14 @@ typedef struct {
     BgSlot *list[9];        /* 0x550 */
     int count;              /* 0x574 */
 } LoadBgWork;
-int func_00262470(int x, int z);            /* loadBg2x2_CheckLoadBufferOutdoor */
-int func_00262EA0(int x, int z);            /* loadBg2x2_GetSlotOutdoor */
-void func_001BAAB0(int a);                  /* BgIsOut */
-BgBlock *func_001E9930(int a, int b);       /* FilesGetBgBlock */
-int func_0025D8D0(int file);                /* FcGetFileSize */
+int loadBg2x2_CheckLoadBufferOutdoor(int x, int z);            /* loadBg2x2_CheckLoadBufferOutdoor */
+int loadBg2x2_GetSlotOutdoor(int x, int z);            /* loadBg2x2_GetSlotOutdoor */
+void BgIsOut(int a);                  /* BgIsOut */
+BgBlock *FilesGetBgBlock(int a, int b);       /* FilesGetBgBlock */
+int FcGetFileSize(int file);                /* FcGetFileSize */
 extern LoadBgWork D_0120D9C0;
 
-int func_002624B0(int a0, int a1, int x, int z, int id) {
+int loadBg2x2_SetRequestOutdoor(int a0, int a1, int x, int z, int id) {
     LoadBgWork *w = &D_0120D9C0;
     BgSlot *slot;
     BgFile *files;
@@ -55,19 +55,19 @@ int func_002624B0(int a0, int a1, int x, int z, int id) {
     if (D_0120D9C0.enable == 0) {
         return 0;
     }
-    if (func_00262470(x, z) != 0) {
+    if (loadBg2x2_CheckLoadBufferOutdoor(x, z) != 0) {
         return 1;
     }
     slot = w->slots;
-    slot += func_00262EA0(x, z);
+    slot += loadBg2x2_GetSlotOutdoor(x, z);
     files = slot->files;
     n = 0;
     if (id != 0) {
         hi = (id >> 16) & (mask = 0xFFFF);
         if (hi != 0) {
-            func_001BAAB0(hi);
+            BgIsOut(hi);
         }
-        blk = func_001E9930(hi & 0xFF, id & 0xFFFF);
+        blk = FilesGetBgBlock(hi & 0xFF, id & 0xFFFF);
         t = blk->x8;
         files[0].file = t;
         t = blk->x4;
@@ -97,7 +97,7 @@ int func_002624B0(int a0, int a1, int x, int z, int id) {
         file = f->file;
         size = 0;
         if (file != 0) {
-            size = func_0025D8D0(file);
+            size = FcGetFileSize(file);
             asm { nop }
         }
         if (size <= 0) {

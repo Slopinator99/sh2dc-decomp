@@ -10,8 +10,8 @@ extern M4 D_00451760;
 extern s8 *D_0046FE80;
 void func_002BDE48(M4 *, M4 *);
 void func_002BDBB8(void *, M4 *, void *);
-void func_00175D00(void *, M4 *, void *);
-void func_0012AF40(s8 *a, s8 *b, s8 *c, s32 flag) {
+void shMulMatrix(void *, M4 *, void *);
+void Model3UpdateMatrices(s8 *a, s8 *b, s8 *c, s32 flag) {
     s32 n;
     s8 *mats;
     M4 t0;
@@ -35,12 +35,12 @@ void func_0012AF40(s8 *a, s8 *b, s8 *c, s32 flag) {
         for (i = 0; i < n; i++) {
             d = D_0046FE80 + i * 64;
             s = mats + i * 64;
-            func_00175D00(s, &k, s);
-            func_00175D00(d, &t1, s);
+            shMulMatrix(s, &k, s);
+            shMulMatrix(d, &t1, s);
         }
     } else {
         for (i = 0; i < n; i++) {
-            func_00175D00(D_0046FE80 + i * 64, &t1, mats + i * 64);
+            shMulMatrix(D_0046FE80 + i * 64, &t1, mats + i * 64);
         }
     }
 }

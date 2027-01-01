@@ -1,25 +1,25 @@
 /* HH_Class_Object_Execute (src/Effect2/hh_class_object_execute.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_0024BDB0();
-s32 func_0024BDC0();
-s32 func_0024BDD0();
-s32 func_0025B0F0();
-s32 func_0025BFF0();
-s32 func_0025D1A0();
-s32 func_0025D1F0();
-s32 func_0025D2B0();
-s32 func_0025D3A0();
+s32 Prefix_Operation();
+s32 Suffix_Operation();
+s32 Debug_Functions();
+s32 HH_ClassWrapper_Matrix_Group_Update();
+s32 HH_Effect_Object_Manager();
+s32 HH_Vif1PacketBuffer_Memory_Allocate_Check();
+s32 HH_Vif1PacketBuffer_Initialize();
+s32 HH_Vif1PacketBuffer_Prefix_GifTag_Open();
+s32 HH_Vif1PacketBuffer_Suffix_GifTag_Open();
 
-void func_0024BE10(void) {
-    if (func_0025D1A0() != 0) {
-        func_0025B0F0();
-        func_0025D1F0();
-        func_0025D2B0();
-        func_0024BDB0();
-        func_0024BDD0();
-        func_0025BFF0();
-        func_0024BDC0();
-        func_0025D3A0();
+void HH_Class_Object_Execute(void) {
+    if (HH_Vif1PacketBuffer_Memory_Allocate_Check() != 0) {
+        HH_ClassWrapper_Matrix_Group_Update();
+        HH_Vif1PacketBuffer_Initialize();
+        HH_Vif1PacketBuffer_Prefix_GifTag_Open();
+        Prefix_Operation();
+        Debug_Functions();
+        HH_Effect_Object_Manager();
+        Suffix_Operation();
+        HH_Vif1PacketBuffer_Suffix_GifTag_Open();
     }
 }

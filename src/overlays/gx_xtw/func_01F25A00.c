@@ -9,9 +9,9 @@ extern f32 D_10F6C10;
 extern u8 D_01F27180;
 extern s32 D_01F27100;
 extern f32 D_01F27110[3];
-void func_19CED0(s32);
-void func_1A4BE0(f32, s32 *, s32, f32 *, s32, s32);
-void func_1A5020(s32, s32, s32, s32, s32, s32, s32, s32);
+void vcReturnPreAutoCamWork(s32);
+void vcSetEventCamParamRefView(f32, s32 *, s32, f32 *, s32, s32);
+void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_01F25A00(void) {
     f32 *p;
@@ -27,15 +27,15 @@ void func_01F25A00(void) {
         q = (f32 *)D_3FF780;
         qz = &q[10];
         if (*qz < 39500.0f) {
-            func_19CED0(1);
+            vcReturnPreAutoCamWork(1);
             D_01F27180 = 0;
         } else {
             D_01F27110[0] = q[8];
             D_01F27110[1] = q[9] - 300.0f;
             D_01F27110[2] = *qz;
-            func_1A4BE0(0.0f, &D_01F27100, 0, D_01F27110, 0, 1);
+            vcSetEventCamParamRefView(0.0f, &D_01F27100, 0, D_01F27110, 0, 1);
             D_10F6C10 = 600.0f;
-            func_1A5020(0, 0, 0, 0, 0, 0, 0, 0);
+            vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
         }
     } else {
         p = (f32 *)D_3FF780;
@@ -44,9 +44,9 @@ void func_01F25A00(void) {
             D_01F27110[0] = x;
             D_01F27110[1] = p[9] - 300.0f;
             D_01F27110[2] = *pz;
-            func_1A4BE0(0.0f, &D_01F27100, 0, D_01F27110, 0, 1);
+            vcSetEventCamParamRefView(0.0f, &D_01F27100, 0, D_01F27110, 0, 1);
             D_10F6C10 = 600.0f;
-            func_1A5020(0, 0, 0, 0, 0, 0, 0, 0);
+            vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
             D_01F27180 = 1;
         }
     }

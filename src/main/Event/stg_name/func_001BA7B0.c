@@ -12,16 +12,16 @@ typedef struct
   u8 p[0x24];
   s32 x24;
 } Mp;
-extern Mp *D_011377A0;
+extern Mp *stage;
 extern u8 D_002E3230[][4];
-extern Bk D_002E3590[];
-extern Bk D_002E35F0[];
-extern Bk D_002E36D0[];
+extern Bk block_a[];
+extern Bk block_b[];
+extern Bk block_c[];
 extern Bk D_002E3800[];
 extern Bk D_002E3820[];
-s32 func_001B8E60(s32, f32, f32);
-s32 func_001BAAB0(s32);
-s32 func_001BA7B0(s32 *ret, s32 glb_crd, f32 pos_x, f32 pos_z)
+s32 RoomName(s32, f32, f32);
+s32 BgIsOut(s32);
+s32 BlockNumber(s32 *ret, s32 glb_crd, f32 pos_x, f32 pos_z)
 {
   Bk *block;
   s32 no;
@@ -32,12 +32,12 @@ s32 func_001BA7B0(s32 *ret, s32 glb_crd, f32 pos_x, f32 pos_z)
   s32 xz;
   s32 i;
   if (glb_crd == 0)
-    glb_crd = D_011377A0->x24;
+    glb_crd = stage->x24;
   for (i = 0; i < 4; i++)
     ret[i] = 0;
 
-  room = func_001B8E60(glb_crd, pos_x, pos_z);
-  if (func_001BAAB0(glb_crd) == 0)
+  room = RoomName(glb_crd, pos_x, pos_z);
+  if (BgIsOut(glb_crd) == 0)
   {
     for (i = 0; i < 4; i++)
       ret[i] = (glb_crd << 16) | D_002E3230[room][i];
@@ -67,17 +67,17 @@ s32 func_001BA7B0(s32 *ret, s32 glb_crd, f32 pos_x, f32 pos_z)
     default:
 
     case 1:
-      block = D_002E3590;
+      block = block_a;
       no = 0x17;
       break;
 
     case 2:
-      block = D_002E35F0;
+      block = block_b;
       no = 0x37;
       break;
 
     case 3:
-      block = D_002E36D0;
+      block = block_c;
       no = 0x4C;
       break;
 

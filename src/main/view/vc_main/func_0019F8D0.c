@@ -5,8 +5,8 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x44]; s32 flags; s32 p48; s32 type; } R;
 typedef struct { R *rd; s8 p4[0x14]; f32 a[4]; s8 p28[8]; f32 b[4]; f32 maxy, miny; s8 p48[0x88]; s8 cv[0x80]; } N;
 typedef struct { s8 p[0x220]; N n[130]; s8 pad[2]; } W0; typedef struct { s8 p[0x220]; N n[128]; s32 num; } W;
-void func_001AF3B0(f32 *, s8 *, f32 *); f32 func_001A4A50(f32 *, f32 *, f32, f32, f32, f32, f32, f32, s32);
-f32 func_0019F8D0(N **out, u8 chk, u8 type, f32 *pos, W *w, s32 only) {
+void vcTransRotRoadArea(f32 *, s8 *, f32 *); f32 vcGetXZSumDistFromLimArea(f32 *, f32 *, f32, f32, f32, f32, f32, f32, s32);
+f32 vcGetNearestNEAR_ROAD_DATA(N **out, u8 chk, u8 type, f32 *pos, W *w, s32 only) {
     N *near;
     f32 min;
     f32 cp[4];
@@ -43,8 +43,8 @@ f32 func_0019F8D0(N **out, u8 chk, u8 type, f32 *pos, W *w, s32 only) {
         default:
             continue;
         }
-        func_001AF3B0(cp, n->cv, pos);
-        d = func_001A4A50(&dummy, &dummy, cp[0], cp[2], x0, x1, z0, z1, n->rd->flags & 0x80);
+        vcTransRotRoadArea(cp, n->cv, pos);
+        d = vcGetXZSumDistFromLimArea(&dummy, &dummy, cp[0], cp[2], x0, x1, z0, z1, n->rd->flags & 0x80);
         if (d <= min && pos[1] <= n->maxy && !(pos[1] < n->miny)) {
             min = d;
             near = n;

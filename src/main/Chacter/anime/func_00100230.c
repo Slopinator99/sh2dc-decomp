@@ -9,7 +9,7 @@ typedef struct {
 } shSkelton;
 void func_002BE148(void *, void *, void *);
 
-void func_00100230(shSkelton *stp, float *pos, void *rot) {
+void shCharacterStayModelExecNthParts(shSkelton *stp, float *pos, void *rot) {
     V4 save = stp->t40;
 
     stp->t40.x = stp->t40.y = stp->t40.z = 0.0f;

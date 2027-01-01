@@ -9,7 +9,7 @@ extern f32 D_11376E8;
 extern volatile u32 D_11377E0;
 extern XZ D_01F297C0[];
 s32 func_1D1100(s32, u64);
-void func_198A60(s32, f32, s32);
+void SeCall(s32, f32, s32);
 
 s32 func_01F25F10(void) {
     s32 i;
@@ -35,7 +35,7 @@ s32 func_01F25F10(void) {
     if (i == 6) {
         return 0;
     }
-    func_198A60(0x4A49, 1.0f, -0xF);
+    SeCall(0x4A49, 1.0f, -0xF);
     if (i == 2 && !((D_11377E0 >> 17) & 1)) {
         return 1;
     }

@@ -98,79 +98,79 @@ union fsFileIndex
 	_anon_data_bg_1 index;
 	unsigned long long pack;
 };
-int func_001B61C0();
-void func_001B6950();
-void func_001B6970();
-void func_001B6990();
-void func_001BE010();
-void func_001C4030();
-int func_001C42C0();
-int func_001C6B10();
+int EvSubPictureDisplayOnly();
+void EvSubPictureFilter();
+void EvSubPictureInit();
+void EvSubPictureStart();
+void fontClear();
+void fontMessageNum();
+int fontGetStatus();
+int fsSync();
 int func_001D1100(int, u64);
 char * func_001EC130();
-void func_001F0D00(int type, float time);
-int func_001F0F30();
-int func_0025D940();
+void ScreenEffectFadeStart(int type, float time);
+int ScreenEffectFadeCheck();
+int FcRead();
 extern int D_003FF780;
-extern int D_01137718;
+extern int ev_s_step;
 extern char D_011C1E80[];
 s32 func_0011FF20();
 s32 func_001B69D0();
 
-s32 func_001B62B0(fsFileIndex *file, s32 msg) {
-    switch (D_01137718) {
+s32 EvSubPictureDisplay(fsFileIndex *file, s32 msg) {
+    switch (ev_s_step) {
     case 0:
-        func_0025D940(file, func_001EC130());
-        func_001F0D00(1, 0.0f);
-        func_001B6970();
+        FcRead(file, func_001EC130());
+        ScreenEffectFadeStart(1, 0.0f);
+        EvSubPictureInit();
         func_0011FF20(D_003FF780, 1);
-        D_01137718 = 4;
+        ev_s_step = 4;
         break;
     case 4:
-        if ((func_001C6B10(1, -1) >= 0) && (func_001F0F30() != 0)) {
-            func_001F0D00(4, 0.0f);
-            D_01137718 = 7;
+        if ((fsSync(1, -1) >= 0) && (ScreenEffectFadeCheck() != 0)) {
+            ScreenEffectFadeStart(4, 0.0f);
+            ev_s_step = 7;
         }
         break;
     case 7:
-        func_001B6990();
-        func_001B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_001B69D0();
-        if (func_001F0F30() != 0) {
-            D_01137718 = 2;
+        if (ScreenEffectFadeCheck() != 0) {
+            ev_s_step = 2;
         }
         break;
     case 2:
-        func_001B6990();
-        func_001B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_001B69D0();
         if ((func_001D1100(0, 0x100000ULL << 32) != 0) || (func_001D1100(0, 0x200000ULL << 32) != 0)) {
-            func_001C4030(D_011C1E80, msg & 0xFFFF);
-            D_01137718 = 3;
+            fontMessageNum(D_011C1E80, msg & 0xFFFF);
+            ev_s_step = 3;
         }
         break;
     case 3:
-        func_001B6990();
-        func_001B61C0();
-        func_001B6950();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
+        EvSubPictureFilter();
         func_001B69D0();
-        if (func_001C42C0() == -2) {
-            func_001BE010();
-            func_001F0D00(2, 0.0f);
-            D_01137718 = 6;
+        if (fontGetStatus() == -2) {
+            fontClear();
+            ScreenEffectFadeStart(2, 0.0f);
+            ev_s_step = 6;
         }
         break;
     case 6:
-        func_001B6990();
-        func_001B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_001B69D0();
-        if (func_001F0F30() != 0) {
-            D_01137718 = 0xB;
+        if (ScreenEffectFadeCheck() != 0) {
+            ev_s_step = 0xB;
         }
         break;
     case 11:
         func_0011FF20(D_003FF780, 0);
-        func_001F0D00(4, 0.0f);
+        ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }
     return 0;

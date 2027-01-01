@@ -1,14 +1,14 @@
 /* _loadBgMAP_Delete (src/LoadBg/loadbg_map.c, beta debug symbols, fill) */
 #include "types.h"
 
-s32 func_002650B0();
-s32 func_00265190();
-s32 func_00265270();
+s32 loadBgTEX_AreaInit();
+s32 loadBgTEX_RoomInit();
+s32 loadBgMAP_BlockInit();
 extern s32 D_0039F560[];
 extern s32 D_0039F57C[];
 extern s32 D_0039F598[];
 
-s32 func_00264B80(s32 arg0) {
+s32 _loadBgMAP_Delete(s32 arg0) {
     s32 *temp_a2;
     s32 temp_a1;
     s32 temp_v1;
@@ -25,10 +25,10 @@ s32 func_00264B80(s32 arg0) {
     }
     switch (arg0) {
     case 0:
-        return func_002650B0(0, temp_a1, temp_a2);
+        return loadBgTEX_AreaInit(0, temp_a1, temp_a2);
     case 1:
-        return func_00265190(0, temp_a1, temp_a2);
+        return loadBgTEX_RoomInit(0, temp_a1, temp_a2);
     default:
-        return func_00265270(arg0 - 2, 0, temp_a2);
+        return loadBgMAP_BlockInit(arg0 - 2, 0, temp_a2);
     }
 }

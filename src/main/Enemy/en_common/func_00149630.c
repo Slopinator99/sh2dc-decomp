@@ -11,7 +11,7 @@ typedef struct {
     f32 p10[4];
     f32 p20[4];
 } EyeHit;
-void func_0013B9F0(EyeHit *, SubCharacter *, f32 *, f32 *, s32);
+void clCheckHitEyes(EyeHit *, SubCharacter *, f32 *, f32 *, s32);
 extern EyeHit D_0058B2F0;
 
 #pragma peephole off
@@ -43,7 +43,7 @@ f32 enCheckPlayerHitEyes(EnLOCAL_DATA *e, register f32 *target) {
     a[1] = y;
     b[1] = y;
     hd = e->scp->battle.target;
-    func_0013B9F0(h, hd, pa, pb, 0);
+    clCheckHitEyes(h, hd, pa, pb, 0);
     if (h->hit == 0) {
         pa = a;
         q = b;

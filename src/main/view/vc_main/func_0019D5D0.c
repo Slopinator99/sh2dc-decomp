@@ -14,15 +14,15 @@ typedef struct VC_WORK {
     VC_CAM_DATA *pAA30;
 } VC_WORK;
 
-s32 func_0019D640(void);
-void func_0019DE50(VC_WORK *, s32);
+s32 vcRetThroughDoorCamEndF(void);
+void vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK(VC_WORK *, s32);
 
-u8 func_0019D5D0(VC_WORK *w_p) {
+u8 vcRetCurCamMvType(VC_WORK *w_p) {
     if (w_p->f10 != 0) {
-        if (func_0019D640() == 0) {
+        if (vcRetThroughDoorCamEndF() == 0) {
             return 5;
         }
-        func_0019DE50(w_p, 1);
+        vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK(w_p, 1);
     }
     return w_p->pAA30->cam_mv_type;
 }

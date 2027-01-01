@@ -3,12 +3,12 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-int func_198B10(int sd_no, float volume, float *pos, int status);
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+int SeCallPos(int sd_no, float volume, float *pos, int status);
 void func_11FF20();
 s32 func_1B57F0();
 typedef struct { __int128 v; } Q16;
@@ -18,16 +18,16 @@ extern s32 D_01F27EC4;
 extern s32 D_01F27EC0;
 extern Q16 D_01F27EF0;
 extern Q16 D_01F27CF0;
-void func_1D9AD0();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-s32 func_1BACC0(s32 *);
-void func_1D16A0(s32, s32, s32);
-void func_120EC0(void);
-void func_19CED0(s32);
-void func_120FB0(f32, s32, Q16 *);
-s32 func_11ED60(s32, s32);
-void func_104340(s32, s32);
-s32 func_175770(void);
+s32 DramaDemoMain(s32 *);
+void shCharacter_Manage_Delete(s32, s32, s32);
+void shCharacterPlayerModelToPlayable(void);
+void vcReturnPreAutoCamWork(s32);
+void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+s32 shCharacterGetSubCharacter(s32, s32);
+void shCharacterHumanAGLAnimeSetP(s32, s32);
+s32 shRandI(void);
 
 s32 func_01F25DB0(void) {
     s32 temp_v1;
@@ -40,28 +40,28 @@ s32 func_01F25DB0(void) {
     switch (temp_v1) {
     case 0:
         D_01F27EC4 = D_01F28110;
-        func_1D9AD0(0);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(PL, 1);
         ST(0x16);
     case 0x16:
-        if (func_1BACC0(&D_01F27EC0) != 0) {
+        if (DramaDemoMain(&D_01F27EC0) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_1D16A0(0, 0x103, 0);
+        shCharacter_Manage_Delete(0, 0x103, 0);
         func_11FEC0(PL, 0);
-        func_120EC0();
-        func_1D9AD0(0xF);
-        func_19CED0(1);
+        shCharacterPlayerModelToPlayable();
+        CharaAdminPlayableDisplay(0xF);
+        vcReturnPreAutoCamWork(1);
         src = &D_01F27EF0;
         pq = &q;
         *pq = *src;
-        func_120FB0(-1.72771597f, PL, pq);
-        o = func_11ED60(0x107, 0);
-        func_104340(o, 0xF3E);
-        func_120FB0(3.14159274f, o, &D_01F27CF0);
-        if (func_175770() & 1) {
+        shCharacterSetPosAfterDemo(-1.72771597f, PL, pq);
+        o = shCharacterGetSubCharacter(0x107, 0);
+        shCharacterHumanAGLAnimeSetP(o, 0xF3E);
+        shCharacterSetPosAfterDemo(3.14159274f, o, &D_01F27CF0);
+        if (shRandI() & 1) {
             D_11377B4 |= 0x20;
         } else {
             D_11377B4 &= ~0x20;

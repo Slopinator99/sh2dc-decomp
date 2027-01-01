@@ -3,12 +3,12 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-int func_198B10(int sd_no, float volume, float *pos, int status);
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+int SeCallPos(int sd_no, float volume, float *pos, int status);
 void func_11FF20();
 s32 func_1B57F0();
 extern volatile s32 D_1137884;
@@ -22,7 +22,7 @@ s32 func_01F25530(void) {
     case 0:
         func_11FF20(PL, 1);
         D_1137884 |= 4;
-        func_198B10(0x4A3C, 1.0f, &D_01F25E20, 0);
+        SeCallPos(0x4A3C, 1.0f, &D_01F25E20, 0);
         ST(0xA);
         break;
     case 0xA:

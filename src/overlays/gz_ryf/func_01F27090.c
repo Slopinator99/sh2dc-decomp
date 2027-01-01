@@ -34,9 +34,9 @@ extern volatile s32 D_11444C0;
 extern s8 D_1137C4C[];
 extern s8 D_01F29680[][8];
 extern Cell D_01F29810[][4];
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 s32 func_21AFB0(s32);
 
 /* Draws the four dials (previous, current, next symbol); r is reused for the wrapped index and the cell id. */
@@ -49,8 +49,8 @@ void func_01F27090(void) {
     s16 x;
     s16 y;
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70(&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero(&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -74,7 +74,7 @@ void func_01F27090(void) {
         m.w24 = u + 0x1F0;
         m.w28 = w + 0xF0;
         m.s42 |= 4;
-        func_1B8070(&m);
+        PictureDraw(&m);
         r = func_21AFB0(D_01F29680[i][D_1137C4C[i]]);
         u = (r & 7) << 9;
         w = ((r >> 3) * 64 + 0x10) * 16;
@@ -88,7 +88,7 @@ void func_01F27090(void) {
         m.w24 = u + 0x1F0;
         m.w28 = w + 0x1F0;
         m.s42 |= 4;
-        func_1B8070(&m);
+        PictureDraw(&m);
         r = D_1137C4C[i] + 1;
         if (r >= 8) {
             r = 0;
@@ -106,6 +106,6 @@ void func_01F27090(void) {
         m.w24 = u + 0x1F0;
         m.w28 = w + 0xF0;
         m.s42 |= 4;
-        func_1B8070(&m);
+        PictureDraw(&m);
     }
 }

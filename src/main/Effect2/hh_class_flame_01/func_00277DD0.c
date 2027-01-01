@@ -21,7 +21,7 @@ typedef struct {
 unsigned int func_00277480(HH_Object_Flame_01 *, HH_Flame_01_Param *);
 void func_00277A50(HH_Object_Flame_01 *, HH_Flame_01_Param *);
 
-unsigned int func_00277DD0(void *pBlock, HH_Flame_01_Param *pParam) {
+unsigned int HH_Class_Flame_01(void *pBlock, HH_Flame_01_Param *pParam) {
     unsigned int result = 1;
     HH_Object_Flame_01 *pThis = pBlock;
 

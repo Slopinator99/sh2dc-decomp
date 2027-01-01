@@ -13,7 +13,7 @@ typedef struct { f32 x0[4]; f32 x10[4]; f32 x20[4]; f32 x30[4]; f32 x40[4]; f32 
 FogPart D_005A4590[500];
 char D_005B4C10[2048];
 char D_005B5410[12032];
-char D_005B8310[8064];
+char sh2_attack_list[8064];
 s32 D_005BA290[16];
 f32 D_005BA2D0[4][4];
 f32 D_005BA310[4];
@@ -53,4 +53,4 @@ s8 D_005BA3F2;
 s32 D_005BA408;
 
 typedef struct { s16 h0, h2, h4, h6, h8, hA, hC, hE; u8 x10, x11, x12, x13; f32 f14; } Ed;
-Ed *D_005BA418;
+Ed *fog_asm_data_p;

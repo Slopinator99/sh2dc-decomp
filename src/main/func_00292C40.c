@@ -13,7 +13,7 @@ static inline void ma(f32 *p, f32 k, f32 b) {
     *p += b;
 } typedef struct { s8 p0[0x14]; f32 x14; s32 x18; s32 x1C; f32 x20; } Ob; typedef struct { u128 *p; } Pk;
 extern f32 D_003AE0E0[4][4]; extern u128 *D_003AE160[]; extern Vq D_003AE170; extern f32 D_003AE180, D_003AE188, D_003AE190, D_003AE198, D_003AE1A0, D_003AE1B0[], D_003AE1BC;
-Pk *func_0025D1E0(void); void func_0025B1E0(f32 (*)[4]); void func_0025B210(f32 (*)[4]); void func_002BDEB0(f32 (*)[4]); void func_002BDE08(f32 (*)[4], f32 (*)[4], f32 *); void func_0025B120(f32 (*)[4]); void func_002BE198(f32 *, f32 *, f32, f32); void func_0025B2B0(f32 *); f32 func_002A48A8(f32, f32); void func_002BDF50(f32 (*)[4], f32 (*)[4], f32); void func_0025D480(void); void func_0025AFE0(s32 *, s32 *, f32 (*)[4], f32 (*)[4], u128 *, s32); void func_0025D6C0(void); void func_002BDE70(s32 *, f32 *); void func_002BCCD0(Pk *); void func_0025D4E0(void);
+Pk *HH_Vif1Packet_Current_Get(void); void HH_ClassWrapper_WorldViewMatrix_Get(f32 (*)[4]); void HH_ClassWrapper_ViewScreenMatrix_Get(f32 (*)[4]); void func_002BDEB0(f32 (*)[4]); void func_002BDE08(f32 (*)[4], f32 (*)[4], f32 *); void HH_ClassWrapper_ViewFrustum_Primitive_ClipMatrix_Get(f32 (*)[4]); void func_002BE198(f32 *, f32 *, f32, f32); void func_0025B2B0(f32 *); f32 func_002A48A8(f32, f32); void func_002BDF50(f32 (*)[4], f32 (*)[4], f32); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, s32 *, f32 (*)[4], f32 (*)[4], u128 *, s32); void HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open(void); void func_002BDE70(s32 *, f32 *); void func_002BCCD0(Pk *); void HH_Vif1PacketBuffer_GifTag_Close(void);
 static inline f32 norm(f32 x) {
     f32 r;
 
@@ -49,19 +49,19 @@ s32 func_00292C40(Ob *o, s32 a1, f32 *pos) {
     u128 *st;
     u32 i;
 
-    pk = func_0025D1E0();
+    pk = HH_Vif1Packet_Current_Get();
     src = D_003AE0E0;
     st = D_003AE160[o->x18];
     q = D_003AE170;
-    func_0025B1E0(m3);
-    func_0025B210(m2);
+    HH_ClassWrapper_WorldViewMatrix_Get(m3);
+    HH_ClassWrapper_ViewScreenMatrix_Get(m2);
     m2[2][2] = (-D_003AE188 * D_003AE190 + D_003AE180 * D_003AE198) / (-D_003AE190 + D_003AE198);
     m2[3][2] = D_003AE198 * D_003AE190 * (-D_003AE180 + D_003AE188) / (-D_003AE190 + D_003AE198);
     func_002BDBB8(m2, m2, m3);
     func_002BDEB0(m1);
     func_002BDE08(m1, m1, pos);
     func_002BDBB8(m2, m2, m1);
-    func_0025B120(m4);
+    HH_ClassWrapper_ViewFrustum_Primitive_ClipMatrix_Get(m4);
     m4[2][2] = (D_003AE198 + D_003AE190) / (D_003AE198 - D_003AE190);
     m4[3][2] = -2.0f * (D_003AE198 * D_003AE190) / (D_003AE198 - D_003AE190);
     func_002BDBB8(m4, m4, m3);
@@ -82,9 +82,9 @@ s32 func_00292C40(Ob *o, s32 a1, f32 *pos) {
     func_002BDB88(pt[1], m5, src[1]);
     func_002BDB88(pt[2], m5, src[2]);
     func_002BDB88(pt[3], m5, src[3]);
-    func_0025D480();
-    func_0025AFE0(org, tmp, m2, m4, &q.q, 0x3F);
-    func_0025D6C0();
+    HH_Vif1PacketBuffer_GifTag_Open();
+    HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(org, tmp, m2, m4, &q.q, 0x3F);
+    HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open();
     for (i = 0; i < 4; i++) {
         pk->p[0] = st[i];
         pk->p[1] = *(u128 *)col;
@@ -97,6 +97,6 @@ s32 func_00292C40(Ob *o, s32 a1, f32 *pos) {
         pk->p += 3;
     }
     func_002BCCD0(pk);
-    func_0025D4E0();
+    HH_Vif1PacketBuffer_GifTag_Close();
     return 0;
 }

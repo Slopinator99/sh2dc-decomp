@@ -8,7 +8,7 @@ typedef struct {
     unsigned char z1;
 } KeyArea;
 int func_001D1100();
-void func_00198A60(int a, int b, float c);
+void SeCall(int a, int b, float c);
 extern KeyArea D_0037E850[];
 extern unsigned int D_011377C8;
 extern float D_011376F0;
@@ -17,7 +17,7 @@ extern signed char D_01137C3C[];
 
 #define EDGE(ax, az, bx, bz) ((D_011376F0 - (ax)) * ((bz) - (az)) - (D_011376E8 - (az)) * ((bx) - (ax)))
 
-int func_00239990(void) {
+int EvProgBoxWithKeyCursor(void) {
     float pts[5][6];
     int i;
     int n;
@@ -63,7 +63,7 @@ int func_00239990(void) {
                     D_01137C3C[i] = 0;
                     asm { nop }
                 }
-                func_00198A60(0x4A45, 0, 1.0f);
+                SeCall(0x4A45, 0, 1.0f);
             }
             if (EDGE(pts[i][2], pts[i][3], pts[i][4], pts[i][5]) <= 0.0f &&
                 EDGE(pts[i][4], pts[i][5], pts[i + 1][4], pts[i + 1][5]) <= 0.0f &&
@@ -74,7 +74,7 @@ int func_00239990(void) {
                     D_01137C3C[i] = 8;
                     asm { nop }
                 }
-                func_00198A60(0x4A45, 0, 1.0f);
+                SeCall(0x4A45, 0, 1.0f);
             }
             i++;
             asm { nop }

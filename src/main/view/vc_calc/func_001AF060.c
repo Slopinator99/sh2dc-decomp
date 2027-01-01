@@ -3,13 +3,13 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u128 q[21]; s32 v[84]; f32 f[84]; } Road;
-f32 func_00175220(f32, f32); f32 func_001751B0(f32); void func_001AF3B0();
-f32 func_001AF060(Road road, f32 *chr, f32 *cam) {
+f32 shAtan2(f32, f32); f32 shAngleRegulate(f32); void vcTransRotRoadArea();
+f32 vcRetNearRatioSwitchAreaInXZPos(Road road, f32 *chr, f32 *cam) {
     f32 p[4];
     f32 a, r;
     r = 0.0f;
-    a = func_001751B0(func_00175220(chr[2] - cam[2], chr[0] - cam[0]));
-    func_001AF3B0(p, &road.v[52], chr);
+    a = shAngleRegulate(shAtan2(chr[2] - cam[2], chr[0] - cam[0]));
+    vcTransRotRoadArea(p, &road.v[52], chr);
     switch (road.v[1]) {
     case 0:
         if (0.0f <= a && a < 3.1415927f) {

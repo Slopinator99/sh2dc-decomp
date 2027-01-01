@@ -6,14 +6,14 @@ extern unsigned char D_011C1C95;
 extern int D_003FF8B4;
 extern int D_003FF8B0;
 extern SubCharacter *D_003FF780;
-int func_00206950(void);   /* shGetDF */
-float func_00206960(void); /* shGetDT */
-void func_0020C300(void *p); /* MariaSetStraightRoot */
-void func_0020CDD0(void *p); /* MariaSetSearchArea */
+int shGetDF(void);   /* shGetDF */
+float shGetDT(void); /* shGetDT */
+void MariaSetStraightRoot(void *p); /* MariaSetStraightRoot */
+void MariaSetSearchArea(void *p); /* MariaSetSearchArea */
 
 void func_0020DEB0(void *p) {
-    D_011C1D88 = func_00206950();
-    D_011C1D80 = func_00206960();
+    D_011C1D88 = shGetDF();
+    D_011C1D80 = shGetDT();
     switch (D_011C1C95) {
     case 2:
         switch (D_003FF8B4) {
@@ -25,8 +25,8 @@ void func_0020DEB0(void *p) {
         }
         break;
     case 3:
-        func_0020C300(p);
+        MariaSetStraightRoot(p);
         break;
     }
-    func_0020CDD0(p);
+    MariaSetSearchArea(p);
 }

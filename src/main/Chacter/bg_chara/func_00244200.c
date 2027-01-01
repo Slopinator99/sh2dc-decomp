@@ -9,12 +9,12 @@ typedef struct {
     unsigned int item0;     /* 0x14, bit 31 = flag */
     unsigned int item1;     /* 0x18 */
 } BgChara;
-void func_00221E00(unsigned int *out, int id);
-int func_00244180(unsigned int item);
-BgChara *func_001E9930(unsigned char a, int b);
+void CharaDataFileSearch(unsigned int *out, int id);
+int get_block_num(unsigned int item);
+BgChara *FilesGetBgBlock(unsigned char a, int b);
 void func_001EA410(char *fmt, ...);
 
-int func_00244200(int kind, int no, int id) {
+int BgCharaRelocateItemSet(int kind, int no, int id) {
     unsigned int out[4];
     unsigned int item;
     int n;
@@ -27,10 +27,10 @@ int func_00244200(int kind, int no, int id) {
     if ((id >> 8) != 3) {
         return 0;
     }
-    func_00221E00(out, id);
+    CharaDataFileSearch(out, id);
     item = out[0];
-    n = func_00244180(item);
-    c = func_001E9930(kind, no);
+    n = get_block_num(item);
+    c = FilesGetBgBlock(kind, no);
     p0 = c->item0;
     q0 = p0;
     if (p0 & 0x80000000) {

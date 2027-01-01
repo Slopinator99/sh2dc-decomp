@@ -5,7 +5,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[0xC]; s16 unkC, unkE, unk10, unk12; s8 p14[8]; s32 unk1C, unk20, unk24, unk28; u8 unk2C, unk2D, unk2E; s8 p2F[0x11]; s16 unk40; s16 unk42; } Sp;
 extern Sp D_011C1720;
-void func_001B8070(Sp *);
+void PictureDraw(Sp *);
 void func_001FF1C0(s32 n, s32 x, s32 y) {
     u8 t[15][2] = {
         { 1, 2 },
@@ -42,5 +42,5 @@ void func_001FF1C0(s32 n, s32 x, s32 y) {
     D_011C1720.unk2E = 0x80;
     D_011C1720.unk42 |= 0x10;
     D_011C1720.unk40 = 1;
-    func_001B8070(&D_011C1720);
+    PictureDraw(&D_011C1720);
 }

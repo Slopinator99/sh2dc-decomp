@@ -4,7 +4,7 @@ typedef struct {
     int id;
     float r;
 } BoundTbl;
-extern BoundTbl D_0039FAC0[];
+extern BoundTbl chara_bound_tbl[];
 int CharaBoundTblNum(void);
 
 float CharaGetBoundR(int id) {
@@ -12,8 +12,8 @@ float CharaGetBoundR(int id) {
     int i;
 
     for (i = 0; i < n; i++) {
-        if (id == D_0039FAC0[i].id) {
-            return D_0039FAC0[i].r;
+        if (id == chara_bound_tbl[i].id) {
+            return chara_bound_tbl[i].r;
         }
     }
     return 2500.0f;

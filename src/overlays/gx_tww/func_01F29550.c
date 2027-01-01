@@ -3,7 +3,7 @@
 
 #pragma opt_common_subs on
 
-void func_1B7130();
+void EvDispControlModelEntry();
 extern volatile s32 D_01F2E980, D_01F2E990, D_01F2E988;
 #define TWE_TIMER D_01F2E980
 #define TWE_A D_01F2E990
@@ -23,13 +23,13 @@ void func_01F29550(void *p) {
     }
     s = TWE_A;
     if (s == 1) {
-        func_1B7130(p, 0x14, 4);
+        EvDispControlModelEntry(p, 0x14, 4);
     } else if (s == 2) {
-        func_1B7130(p, 0x14, 3);
+        EvDispControlModelEntry(p, 0x14, 3);
     } else if (s == 3) {
-        func_1B7130(p, 0x14, 2);
+        EvDispControlModelEntry(p, 0x14, 2);
     } else {
-        func_1B7130(p, 0x14, 5);
+        EvDispControlModelEntry(p, 0x14, 5);
     }
     m = TWE_TIMER % 0xC1C;
     if (m < 1800) {
@@ -40,8 +40,8 @@ void func_01F29550(void *p) {
         TWE_B = 1;
     }
     if (TWE_B == 1) {
-        func_1B7130(p, 0x14, 0);
+        EvDispControlModelEntry(p, 0x14, 0);
     } else {
-        func_1B7130(p, 0x14, 1);
+        EvDispControlModelEntry(p, 0x14, 1);
     }
 }

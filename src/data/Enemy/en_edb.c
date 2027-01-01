@@ -65,7 +65,7 @@ typedef struct { void * f[6]; } TB;
 TB D_002D3330 = { { (void *)enDummyCtrl, (void *)enEDBCtrlAutomatic, (void *)enDummyCtrl, (void *)enEDBCtrlGoPlayable, (void *)enDummyCtrl, (void *)enEDBCtrlHand } };
 
 typedef struct { void (*f[10])(void *); } Tbl;
-Tbl D_002D3350 = { { (void *)enEDBCtrlApproach, (void *)enEDBCtrlAway, (void *)enEDBCtrlHidden, (void *)enEDBCtrlEscape, (void *)enEDBCtrlSearch, (void *)enEDBCtrlShoot, (void *)enEDBCtrlPunch, (void *)enEDBCtrlDamage, (void *)enEDBCtrlEscape2, (void *)enEDBCtrlDead } };
+Tbl nik_anim = { { (void *)enEDBCtrlApproach, (void *)enEDBCtrlAway, (void *)enEDBCtrlHidden, (void *)enEDBCtrlEscape, (void *)enEDBCtrlSearch, (void *)enEDBCtrlShoot, (void *)enEDBCtrlPunch, (void *)enEDBCtrlDamage, (void *)enEDBCtrlEscape2, (void *)enEDBCtrlDead } };
 
 typedef struct { s16 v[5]; } S16x5;
 S16x5 D_002D3410 = { { 10, 50, 70, 100, 150 } };

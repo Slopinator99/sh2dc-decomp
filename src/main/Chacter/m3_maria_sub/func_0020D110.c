@@ -5,9 +5,9 @@
 typedef struct {
     float v[4];
 } Vec4;
-void func_0013BA60(void *w, SubCharacter *o, float *a, float *b);
-void func_00120040(SubCharacter *o, int a);
-float func_00206960(void); /* shGetDT */
+void clCheckHitEyesOnlyFloor(void *w, SubCharacter *o, float *a, float *b);
+void SCFreefallSwitch(SubCharacter *o, int a);
+float shGetDT(void); /* shGetDT */
 extern unsigned char D_012361E0;
 extern char D_011C1B10[];
 extern int D_003FF980;
@@ -16,7 +16,7 @@ extern Vec4 D_011C1B30;
 extern float D_011C1924;
 extern float D_003FF7A4;
 
-void func_0020D110(SubCharacter *o) {
+void MariaSetHeight(SubCharacter *o) {
     float a[4];
     float b[4];
     float g;
@@ -46,7 +46,7 @@ void func_0020D110(SubCharacter *o) {
         a[1] -= 250.0f;
         b[1] += 1500.0f;
     }
-    func_0013BA60(D_011C1B10, o, a, b);
+    clCheckHitEyesOnlyFloor(D_011C1B10, o, a, b);
     if (D_003FF980 == 1) {
         o->grnd_height = D_011C1B24;
         (*(Vec4 *)&o->grnd_normal) = D_011C1B30;
@@ -56,10 +56,10 @@ void func_0020D110(SubCharacter *o) {
         o->spd_y = 0.0f;
         o->pos.y = D_011C1924;
     } else {
-        g = 9.8f * func_00206960();
-        o->spd_y += g * func_00206960();
+        g = 9.8f * shGetDT();
+        o->spd_y += g * shGetDT();
         if (!(D_003FF7A4 <= 100.0f + o->pos.y)) {
-            func_00120040(o, 1);
+            SCFreefallSwitch(o, 1);
         } else {
             o->spd_y = 0.0f;
             o->pos.y = D_011C1924;

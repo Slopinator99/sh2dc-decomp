@@ -33,26 +33,26 @@ extern volatile s32 D_11444C0;
 extern f32 D_01F272A0;
 extern f32 D_01F272A4;
 extern f32 D_01F272A8;
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
-void func_1B6990();
-void func_1B61C0();
-void func_1B6950();
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
+void EvSubPictureStart();
+void EvSubPictureDisplayOnly();
+void EvSubPictureFilter();
 void func_1B69D0();
 
 void func_01F25F30(void) {
     Msg m;
     s32 st;
 
-    func_1B6990();
-    func_1B61C0();
+    EvSubPictureStart();
+    EvSubPictureDisplayOnly();
     st = D_1137720;
     if (st == 0xA || (u32)(st - 0x21) < 3) {
-        func_1B6950();
+        EvSubPictureFilter();
     }
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70(&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero(&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -82,7 +82,7 @@ void func_01F25F30(void) {
     m.w24 = 0x640;
     m.w28 = 0x640;
     m.s42 |= 4;
-    func_1B8070(&m);
+    PictureDraw(&m);
     m.x2F = 128.0f * D_01F272A4;
     m.x30 = 0;
     m.x31 = 1;
@@ -100,7 +100,7 @@ void func_01F25F30(void) {
     m.w24 = 0xC80;
     m.w28 = 0x640;
     m.s42 |= 4;
-    func_1B8070(&m);
+    PictureDraw(&m);
     m.x2F = 128.0f * D_01F272A8;
     m.x30 = 0;
     m.x31 = 1;
@@ -118,6 +118,6 @@ void func_01F25F30(void) {
     m.w24 = 0x640;
     m.w28 = 0xC80;
     m.s42 |= 4;
-    func_1B8070(&m);
+    PictureDraw(&m);
     func_1B69D0();
 }

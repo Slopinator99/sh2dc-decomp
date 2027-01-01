@@ -7,7 +7,7 @@ typedef struct { s32 *owner; } Hd;
 extern s8 D_00E82D80[];
 void func_002BDE48(void *, s32);
 void func_002BDCD0(void *, void *);
-s32 func_0017C2B0(s32 id) {
+s32 sh2gfw_Reset_BlockPos(s32 id) {
     s32 i;
     s8 *b;
     s32 x;

@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-void func_00120970(s8 *dp, s32 mode) {
+void shCharacterAnimeRestart_(s8 *dp, s32 mode) {
     s8 *a = dp + 0x280;
     s8 *b = dp + 0x1F0;
 

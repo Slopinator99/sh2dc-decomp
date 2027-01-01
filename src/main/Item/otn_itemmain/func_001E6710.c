@@ -3,7 +3,7 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810;
-void func_00176040(u64, u64, s32, s32); void func_001761E0(u64, s32); void func_001760A0(void); s32 func_00201360(s32); s32 func_00201370(s32); u64 func_002BF110(f32); f32 func_00206960(void);
+void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, s32); void spkCloseGiftag(void); s32 func_00201360(s32); s32 func_00201370(s32); u64 func_002BF110(f32); f32 shGetDT(void);
 #define XYZ(x, y, z) ((u64)func_00201360(x) | ((u64)func_00201370(y) << 16) | ((u64)func_00201360(z) << 32) | 0xFF00000000000000)
 #define PA(x, y, z) { u64 v; u64 c; v = (u64)func_00201360(x) | ((u64)func_00201370(y) << 16) | ((u64)func_00201360(z) << 32); c = 0xFF00000000000000; PK(v | c); }
 extern s32 D_0036B820; extern u8 D_01180A71; extern f32 D_01180CBC; s32 func_002C1C60(f32);
@@ -16,7 +16,7 @@ static inline u64 orr(u64 a, u64 b) { return a | b; }
 static inline u64 or3(u64 a, u64 b) { return a | (b << 16); }
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-void func_001E6710(void) {
+void sprite(void) {
     s32 i;
     s32 j;
     s32 k;
@@ -27,10 +27,10 @@ void func_001E6710(void) {
         for (j = 0; j < 3; j++) {
             for (k = 0; k < 6; k++) {
                 rgb = (s32)((f32)D_0036B820 - (f32)k * ((f32)D_0036B820 / 6.0f));
-                func_00176040(0x1000000000008000, 0xE, 0xFFFF0002, 0);
+                spkOpenDGiftag(0x1000000000008000, 0xE, 0xFFFF0002, 0);
                 PK(0x30000);
                 PK(0x47);
-                func_001761E0(0x6400000000008000, 0x444410);
+                spkCloseOpenDGiftag(0x6400000000008000, 0x444410);
                 PK(6);
                 if (ON(5, -1, 1) || ON(6, -1, 2) || ON(7, -1, 2) || ON(2, 1, 0) || ON(3, 1, 1) || ON(4, 1, 2)) {
                     t = D_01180CBC;
@@ -46,7 +46,7 @@ void func_001E6710(void) {
  PK(XYZ((s32)((f32)(j * 160 - 90) - (f32)(k * k / 10)), k + i * 189 + 1, 0));
  PK(XYZ((s32)((f32)(j * 160 - 230) + (f32)(k * k / 10)), i * 189 - k, 0));
  PK(XYZ((s32)((f32)(j * 160 - 90) - (f32)(k * k / 10)), i * 189 - k - 1, 0));
- func_001760A0();
+ spkCloseGiftag();
             }
         }
     }

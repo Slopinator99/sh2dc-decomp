@@ -4,7 +4,7 @@
 
 extern f32 D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C;
 extern u64 *D_0064D810; extern f32 D_010F6D50[], D_010F6C30;
-s32 func_0025AEA0(s32 *, f32 *, f32 *, f32 *, f32 *); f32 func_0025B4E0(f32 *, f32 *, f32 *, f32, f32);
+s32 HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(s32 *, f32 *, f32 *, f32 *, f32 *); f32 HH_ClassWrapper_SpotLight_ColorRatio_Calculator(f32 *, f32 *, f32 *, f32, f32);
 static inline s32 clamp(s32 v) {
     s32 lo = 0;
     s32 hi = 0xFF;
@@ -80,13 +80,13 @@ static inline void PK(u64 v) {
 #define RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)*(u32 *)&(q) << 32))
 #define XYZF(v, f) ((u64)(v)[0] | ((u64)(v)[1] << 16) | ((u64)(v)[2] << 32) | ((u64)(f) << 56))
 typedef struct { f32 v[4][4]; u8 c[4]; } P;
-s32 func_001849B0(void); extern s32 D_011C1CB0; extern f32 D_011C1D10[], D_011C1CC0[], D_011C1CD0[], D_011C1CE0[], D_011C1D00, D_011C1D08;
+s32 sh2gfw_Get_NightOrDay(void); extern s32 D_011C1CB0; extern f32 D_011C1D10[], D_011C1CC0[], D_011C1CD0[], D_011C1CE0[], D_011C1D00, D_011C1D08;
 static inline u64 prim(void) {
     u64 v = 0x24;
 
     return v;
 }
-void func_00209D90(P *p) {
+void efCartridgeDischargeDrawPolyF4(P *p) {
     s32 sp[4][4];
     f32 q;
     u8 rgba[4];
@@ -99,13 +99,13 @@ void func_00209D90(P *p) {
 
     q = 1.0f;
     for (i = 0; i < 4; i++) {
-        if (func_0025AEA0(sp[i], &z, D_010F6D50, D_011C1D10, p->v[i])) {
+        if (HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(sp[i], &z, D_010F6D50, D_011C1D10, p->v[i])) {
             return;
         }
     }
     FOG(fog, z);
-    if (func_001849B0() && D_011C1CB0) {
-        para = func_0025B4E0(D_011C1CD0, D_011C1CE0, p->v[0], D_011C1D00, D_011C1D08);
+    if (sh2gfw_Get_NightOrDay() && D_011C1CB0) {
+        para = HH_ClassWrapper_SpotLight_ColorRatio_Calculator(D_011C1CD0, D_011C1CE0, p->v[0], D_011C1D00, D_011C1D08);
         for (i = 0; i < 3; i++) {
             w = fclamp((u32)p->c[i] * para);
             rgba[i] = (u32)fcl(w, 128.0f * D_011C1CC0[i]);

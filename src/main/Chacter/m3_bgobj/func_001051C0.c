@@ -7,19 +7,19 @@
 
 extern s32 D_003FF730;
 extern f32 D_003FF738;
-void func_001050F0(SubCharacter *);
-SubCharacter *func_0011ED60(s32, s32);
-void func_001051C0(SubCharacter *p) {
+void RObjectInit(SubCharacter *);
+SubCharacter *shCharacterGetSubCharacter(s32, s32);
+void RObjectFunction(SubCharacter *p) {
     SubCharacter *o;
     f32 r;
 
     switch (p->step) {
     case 0:
-        func_001050F0(p);
+        RObjectInit(p);
         p->step++;
         break;
     case 1:
-        o = func_0011ED60((u16)(p->kind - 0x20), -1);
+        o = shCharacterGetSubCharacter((u16)(p->kind - 0x20), -1);
         if (o == NULL) {
             break;
         }

@@ -3,14 +3,14 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 total, frame; f32 wait; s32 unk8; s16 start, end; s8 unk10; s8 unk11; s8 p12[2]; s32 unk14; } A;
-void func_00140980(A *); A *func_001408F0(s32);
-s32 func_0013F340(u16 total, f32 wait, s16 start, A **p) {
+void EfctFree(A *); A *EfctMalloc(s32);
+s32 InitEffectAnimData(u16 total, f32 wait, s16 start, A **p) {
     A a;
     if (*p) {
-        func_00140980(*p);
+        EfctFree(*p);
         *p = 0;
     }
-    *p = func_001408F0(0x18);
+    *p = EfctMalloc(0x18);
     if (*p == 0) {
         return 0;
     }

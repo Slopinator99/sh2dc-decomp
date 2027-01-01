@@ -4,30 +4,30 @@
 /* EvProgDoctorMemo1st (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
 int func_0011FF20();
 int func_002794A0();
-int func_001B6050();
-int func_001B6990();
-int func_001B61C0();
-int func_001B6950();
+int EvSubFileLoadAndFadeOut();
+int EvSubPictureStart();
+int EvSubPictureDisplayOnly();
+int EvSubPictureFilter();
 int func_001B69D0();
 int func_001D1100();
 int func_001B57F0();
-int func_001B5C10();
-int func_001F0F30();
-float func_00206960(void);
-void func_00175B70(void *p, int n);
-void func_001B8070(void *p);
-void func_001B8BE0(int a, int b, int c, int d);
+int EvSubItemGet();
+int ScreenEffectFadeCheck();
+float shGetDT(void);
+void shQzero(void *p, int n);
+void PictureDraw(void *p);
+void PictureLoadImage(int a, int b, int c, int d);
 extern int D_003FF780;
 extern int D_01137708;
 extern int D_01137710;
-extern int D_01137718;
+extern int ev_s_step;
 extern int D_01137720;
 extern float D_01137700;
 extern int D_011444C0;
 extern char D_003D2750[];
 extern char D_003D2758[];
 
-int func_0023A780(void) {
+int EvProgDoctorMemo1st(void) {
     volatile struct {
         int a;
         int b;
@@ -56,26 +56,26 @@ int func_0023A780(void) {
             if (D_01137710 != 0) {
                 D_01137708 = 0;
                 D_01137720 = 0xD;
-                D_01137718 = 0;
+                ev_s_step = 0;
             } else {
                 D_01137720 = 2;
-                D_01137718 = 0;
+                ev_s_step = 0;
             }
         }
         break;
     case 2:
-        if (func_001B6050(0, D_003D2750, D_003D2758) != 0) {
+        if (EvSubFileLoadAndFadeOut(0, D_003D2750, D_003D2758) != 0) {
             D_01137720 = 8;
-            D_01137718 = 0;
+            ev_s_step = 0;
         }
         break;
     case 8:
     case 7:
     case 9:
-        func_001B6990();
-        func_001B61C0();
-        func_001B8BE0(D_011444C0, 2, -1, -1);
-        func_00175B70((void *)&sp10, 0x44);
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
+        PictureLoadImage(D_011444C0, 2, -1, -1);
+        shQzero((void *)&sp10, 0x44);
         sp10.a = D_011444C0;
         sp10.b = -1;
         sp10.c = -1;
@@ -104,46 +104,46 @@ int func_0023A780(void) {
         sp10.x10 = 0xEC0;
         sp10.x12 = 0xD00;
         sp10.h42 |= 2;
-        func_001B8070((void *)&sp10);
+        PictureDraw((void *)&sp10);
         if (D_01137720 == 7) {
-            func_001B6950();
+            EvSubPictureFilter();
         }
         func_001B69D0();
         if (D_01137720 == 8) {
             if (func_001D1100(0, 0x10000000000000LL) != 0) {
                 D_01137720 = 7;
-                D_01137718 = 0;
+                ev_s_step = 0;
             }
         } else if (D_01137720 == 7) {
             if (func_001B57F0(1) != 0) {
                 D_01137720 = 9;
-                D_01137718 = 0;
+                ev_s_step = 0;
                 D_01137700 = 0.0f;
             }
         } else {
-            D_01137700 += func_00206960();
+            D_01137700 += shGetDT();
             if (!(D_01137700 <= 2.0f)) {
                 D_01137720 = 0xA;
-                D_01137718 = 0;
+                ev_s_step = 0;
             }
         }
         break;
     case 10:
-        func_001B6990();
-        func_001B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_001B69D0();
-        if (func_001B5C10(V2001(0x23, 0x20), 0x16) != 0) {
+        if (EvSubItemGet(V2001(0x23, 0x20), 0x16) != 0) {
             D_01137720 = 4;
-            D_01137718 = 0;
+            ev_s_step = 0;
         }
         break;
     case 4:
-        func_001B6990();
-        func_001B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_001B69D0();
-        if (func_001F0F30() != 0) {
+        if (ScreenEffectFadeCheck() != 0) {
             D_01137720 = 0xD;
-            D_01137718 = 0;
+            ev_s_step = 0;
         }
         break;
     case 13:

@@ -2,7 +2,7 @@
 /* RoomNameHotelFace (src/Event/stg_name.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_001BA080(s32 arg0) {
+s32 RoomNameHotelFace(s32 arg0) {
     s32 temp_v1;
 
     switch (arg0) {

@@ -3,18 +3,18 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { float x, y, z, w; } V __attribute__((aligned(16)));
 typedef struct { int x, y, z, w; } I __attribute__((aligned(16)));
-extern V D_002D7410;
+extern V reverse_light_rate;
 extern struct { long v; } D_0104CA60;
 void func_002BCCB8(void *, u128);
 void func_002BCEA8(void *, long);
 void func_002BCCD0(void *);
-void func_0018B170(void *p, I a, I b0, I b1, I b2, I b3, V d, V e, V f, V g) {
+void shLensFlarePolyFT4AddPacketGif(void *p, I a, I b0, I b1, I b2, I b3, V d, V e, V f, V g) {
     V q;
     float w;
     float s0; float t0; float s1; float t1; float s2; float t2; float s3; float t3;
     long rgba;
     unsigned int hi; unsigned int lo;
-    q = D_002D7410;
+    q = reverse_light_rate;
     w = 1.0f;
     func_002BCCB8(p, *(u128 *)&q);
     func_002BCEA8(p, 0x5C);

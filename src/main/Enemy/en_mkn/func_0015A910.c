@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 func_001451B0(EnLOCAL_DATA *); s32 func_001453B0(EnLOCAL_DATA *); f32 func_00145010(EnLOCAL_DATA *); void func_0015B9B0(EnLOCAL_DATA *, s32); f32 func_00146190(f32 *, f32 *); f32 func_0015C060(void); void func_00147170(f32 *, f32); void func_001456D0(EnLOCAL_DATA *, s32); void func_00145690(EnLOCAL_DATA *); EnLOCAL_DATA *func_00146D00(EnLOCAL_DATA *); s8 func_00145DE0(void); s32 func_00175770(void); void func_00148680(f32 *, f32); s32 func_00144AD0(void); void func_00146BD0(EnLOCAL_DATA *, s32); s32 func_00146C30(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); f32 enCalcDirection(f32 *, f32 *); f32 enMKNGetRotSpeed(void); void enMoveAngle(f32 *, f32); void enAttackCheck(EnLOCAL_DATA *, s32); void enAttackStart(EnLOCAL_DATA *); EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *); s8 func_00145DE0(void); s32 shRandI(void); void enInitPath(f32 *, f32); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -42,11 +42,11 @@ static inline u8 m2(EnLOCAL_DATA *dp) {
     }
     return 3;
 }
-void func_0015A910(EnLOCAL_DATA *dp) {
+void enMKNCtrlConfuse(EnLOCAL_DATA *dp) {
     EnLOCAL_DATA *tp;
     u8 m;
-    if (func_001451B0(dp)) {
-        if (func_001453B0(dp)) {
+    if (enCheckDamage(dp)) {
+        if (enCheckSpray(dp)) {
             if (dp->slv != 4) {
                 dp->slv = 0;
             }
@@ -57,25 +57,25 @@ void func_0015A910(EnLOCAL_DATA *dp) {
         }
     }
     if (dp->slv == 0) {
-        func_00145010(dp);
-        func_0015B9B0(dp, 2);
+        enReduceHP(dp);
+        enMKNAnimeSet(dp, 2);
         dp->slv++;
     }
     if (dp->slv >= 4) {
         tp = dp->u.mkn.tp;
         {
             f32 * h0 = &tp->scp->pos.x;
-            dp->path.markangle = func_00146190(h0, &dp->scp->pos.x);
+            dp->path.markangle = enCalcDirection(h0, &dp->scp->pos.x);
         }
-        func_00147170(&dp->path.angle, func_0015C060());
+        enMoveAngle(&dp->path.angle, enMKNGetRotSpeed());
         dp->scp->rot.y = dp->path.angle;
         m = m1(dp);
-        func_001456D0(dp, m);
+        enAttackCheck(dp, m);
         if (dp->anim_n == -1) {
             if (++dp->slv < 6) {
-                func_00145690(dp);
+                enAttackStart(dp);
                 m = m2(dp);
-                func_0015B9B0(dp, m);
+                enMKNAnimeSet(dp, m);
             } else {
                 dp->mlv = 5;
                 dp->slv = 0;
@@ -84,18 +84,18 @@ void func_0015A910(EnLOCAL_DATA *dp) {
         return;
     }
     if (dp->slv == 1 && dp->anim_n == -1) {
-        tp = func_00146D00(dp);
+        tp = enGetNearOtherEnemy(dp);
         if (tp != 0 && func_00145DE0() && dyf(tp->scp->pos.y, dp->scp->pos.y) < 250.0f && dxz(&tp->scp->pos.x, &dp->scp->pos.x) < 1000.0f) {
             dp->u.mkn.tp = tp;
-            func_00145690(dp);
-            func_0015B9B0(dp, ((func_00175770() >> 20) & 1) + 3);
-            func_00148680(&dp->path.angle, dp->scp->rot.y);
+            enAttackStart(dp);
+            enMKNAnimeSet(dp, ((shRandI() >> 20) & 1) + 3);
+            enInitPath(&dp->path.angle, dp->scp->rot.y);
             dp->slv = 4;
         } else {
             dp->slv++;
-            func_00146BD0(dp, 600 - func_00144AD0() * 90);
+            enSetTimer(dp, 600 - enGetMode() * 90);
         }
-    } else if (dp->slv == 2 && func_00146C30(dp) <= 0) {
+    } else if (dp->slv == 2 && enReduceTimer(dp) <= 0) {
         dp->mlv = 5;
         dp->slv = 0;
     }

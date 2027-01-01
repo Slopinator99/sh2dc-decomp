@@ -2,9 +2,9 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_001B8E10();
-s32 func_001DAA30();
-s32 func_00287220();
+s32 RoomNameJms();
+s32 dbFlag();
+s32 shSdCall();
 extern s32 D_010F18D8;
 extern u32 D_011377CC;
 extern u8 D_012361E0;
@@ -14,8 +14,8 @@ void func_00199710(s32 arg0) {
     s32 var_s0;
 
     var_s0 = arg0;
-    if (func_001DAA30(1) == 0) {
-        temp_v0 = func_001B8E10();
+    if (dbFlag(1) == 0) {
+        temp_v0 = RoomNameJms();
         if (var_s0 == 0) {
             switch (D_012361E0) {
             case 0x0:
@@ -148,8 +148,8 @@ void func_00199710(s32 arg0) {
         }
         if ((var_s0 != 0) && (var_s0 != D_010F18D8)) {
             D_010F18D8 = var_s0;
-            func_00287220(0x3F2, 0, 0, 0);
-            func_00287220(var_s0, 0, 0, 0);
+            shSdCall(0x3F2, 0, 0, 0);
+            shSdCall(var_s0, 0, 0, 0);
         }
     }
 }

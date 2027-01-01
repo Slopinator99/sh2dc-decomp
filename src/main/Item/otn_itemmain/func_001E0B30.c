@@ -11,7 +11,7 @@ extern s16 D_01180A74; extern s8 D_01180A87; s32 func_001E0DA0(f32, f32, f32, f3
 float g_(float, float); int h_(int, int, int); extern float q_[]; extern int p_[];
 static inline void n0_(int a) { a++; h_(p_[14], a - 230, -1); q_[23] = q_[21] * 248.0f; }
 #endif
-void func_001E0B30(f32 *f0, f32 *f1, s32 count, f32 *r) {
+void item_position(f32 *f0, f32 *f1, s32 count, f32 *r) {
     f32 d;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
     *r = func_001E0DA0(20.0f, 110.0f + D_01180A74, 1000.0f * *r, count * 1000);

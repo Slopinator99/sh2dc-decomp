@@ -3,7 +3,7 @@
 
 extern s32 D_003A85D0[8];
 extern s32 D_003A85F0[8];
-s32 func_002891D0(s32 i)
+s32 MemShareGetBgLoadSectionWorkAddr(s32 i)
 {
   s32 new_var;
   s32 *p;

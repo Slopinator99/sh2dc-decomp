@@ -3,13 +3,13 @@
 #include "version.h"
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
-extern volatile s32 D_1144FA0;
+extern volatile s32 demo_number;
 extern f32 D_1144FB0, D_1144FA8;
 extern volatile f32 D_10F6C10;
 extern f32 D_01F27F98, D_01F27FA0, D_01F27F90;
@@ -19,31 +19,31 @@ extern volatile s32 D_1101B88, D_1101B8C, D_1101B90, D_1101B94, D_1101B98, D_110
 extern u8 D_127AA80[];
 extern s32 D_3D3328, D_3D3320, D_01F27F40, D_11C1E80, D_01F27F70, D_01F27F80, D_01F27F10, D_3D2B30;
 void func_243030(f32, f32);
-void func_25D940(s32 *, u8 *);
-void func_21F810();
+void FcRead(s32 *, u8 *);
+void CharaDataLoadDemo();
 s32 func_2215F0();
-void func_215830();
-void func_1C6B10();
+void DataLoadMessage();
+void fsSync();
 s32 func_221570();
-void func_1D9AD0();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-void func_120E60();
+void shCharacterPlayerModelToDrama();
 void func_26EB60();
-void func_1A4BE0(s32 *, s32, s32 *, s32, f32, s32);
-void func_19C250();
-void func_1A5020(s32, s32, s32, s32, s32, s32, s32, s32);
-void func_287220(s32, s32, s32, s32);
-s32 func_287330(void);
-f32 func_206960(void);
-void func_1BD8F0();
+void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
+void vbCalcViewScreenMatrix();
+void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
+void shSdCall(s32, s32, s32, s32);
+s32 shSdStat(void);
+f32 shGetDT(void);
+void DramaDemoFade();
 s32 func_26EBD0(f32);
 s32 func_1D1100(s32, u64);
-s32 func_1BACC0();
-void func_1F0D00(s32, f32);
-s32 func_1F0F30();
-void func_1B7250();
-s32 func_1B7350();
-void func_1B7410();
+s32 DramaDemoMain();
+void ScreenEffectFadeStart(s32, f32);
+s32 ScreenEffectFadeCheck();
+void EvSubMovieReady();
+s32 EvSubMovieStart();
+void EvSubMovieEnd();
 void func_1B5400();
 void func_19AFA0();
 
@@ -52,40 +52,40 @@ s32 func_01F25F90(void) {
     s32 st;
     s32 r;
 
-    D_1144FA0 = 0x5A;
+    demo_number = 0x5A;
     func_243030(0.0f, 0.0f);
     D_10F6C10 = 1.14702f * D_01F27F98 * D_01F27FA0;
     st = D_1137720;
     switch (st) {
     case 0:
-        { u8 *b = D_127AA80; func_25D940(&D_3D3328, b); }
-        func_21F810(&D_01F27F40, 0);
+        { u8 *b = D_127AA80; FcRead(&D_3D3328, b); }
+        CharaDataLoadDemo(&D_01F27F40, 0);
         D_01F28130 = func_2215F0(&D_3D3320, 0x200);
-        func_215830(7);
-        func_1C6B10(0, -1);
+        DataLoadMessage(7);
+        fsSync(0, -1);
         D_01F28130 = func_221570(PL, D_01F28130);
-        func_1D9AD0(0);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(PL, 1);
-        func_120E60();
+        shCharacterPlayerModelToDrama();
         func_26EB60(&D_11C1E80);
-        func_1A4BE0(&D_01F27F70, 0, &D_01F27F80, 0, D_01F27F90, 1);
-        func_19C250();
-        func_1A5020(0, 0, 0, 0, 0, 0, 0, 0);
+        vcSetEventCamParamRefView(&D_01F27F70, 0, &D_01F27F80, 0, D_01F27F90, 1);
+        vbCalcViewScreenMatrix();
+        vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
         D_1137700 = 0.0f;
-        func_287220(0x3F4, 0, 0, 0);
-        func_287220(V2001(0xEAD9, 0xEACC), 0, 0, 0);
+        shSdCall(0x3F4, 0, 0, 0);
+        shSdCall(V2001(0xEAD9, 0xEACC), 0, 0, 0);
         D_1137700 = 0.0f;
         ST(0xA);
         asm { nop }
     case 0xA:
-        D_1137700 += func_206960();
-        if (!(D_1137700 <= 3.5f) && (func_287330() & 0xF0) == 0x40) {
-            func_287220(0x3F7, 0, 0, 0);
+        D_1137700 += shGetDT();
+        if (!(D_1137700 <= 3.5f) && (shSdStat() & 0xF0) == 0x40) {
+            shSdCall(0x3F7, 0, 0, 0);
         }
-        func_1BD8F0();
-        r = func_26EBD0(16.5f * func_206960());
+        DramaDemoFade();
+        r = func_26EBD0(16.5f * shGetDT());
         if (func_1D1100(0, 0x40000000000000ULL) != 0) {
-            func_287220(0x3F4, 0, 0, 0);
+            shSdCall(0x3F4, 0, 0, 0);
             ST(4);
             break;
         }
@@ -94,23 +94,23 @@ s32 func_01F25F90(void) {
         }
         break;
     case 0x16:
-        r = func_1BACC0(&D_01F27F10);
+        r = DramaDemoMain(&D_01F27F10);
         if (!(D_1144FB0 <= D_1144FA8 - 60.0f)) {
-            func_1F0D00(1, 2.0f);
+            ScreenEffectFadeStart(1, 2.0f);
         }
         if (r != 0) {
             ST(4);
         }
         break;
     case 4:
-        { f32 z; asm { mtc1 zero, z } func_1F0D00(3, z); }
-        if (func_1F0F30() != 0) {
+        { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(3, z); }
+        if (ScreenEffectFadeCheck() != 0) {
             ST(0x28);
         }
         break;
     case 0x28:
-        func_1B7250(&D_3D2B30, 0, 0);
-        if (func_1B7350(1) != 0) {
+        EvSubMovieReady(&D_3D2B30, 0, 0);
+        if (EvSubMovieStart(1) != 0) {
             ST(0x2B);
         }
         break;
@@ -118,8 +118,8 @@ s32 func_01F25F90(void) {
         ST(0xD);
         break;
     case 0xD:
-        func_1B7410();
-        { f32 z; asm { mtc1 zero, z } func_1F0D00(3, z); }
+        EvSubMovieEnd();
+        { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(3, z); }
         D_01F28130 = func_221570(PL, D_01F28130);
         func_1B5400(1);
         func_19AFA0(0x2B);

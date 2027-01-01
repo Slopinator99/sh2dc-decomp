@@ -2,5 +2,5 @@
 #include "types.h"
 
 s8 *D_00E754B0;
-int *D_00E754B4;
+int *GSENV_CTL_PACK;
 char D_00E754C0[4096];

@@ -34,12 +34,12 @@ struct _anon_anime_0
 {
 	float d[4][4];
 };
-void func_00117F10(SubCharacter* p, float* spd);
-void func_001207B0();
+void lower_lround_3d_nata(SubCharacter* p, float* spd);
+void shCharacterAnimeSpeedAdd_();
 extern f32 D_003FFBF4;
 extern u8 D_003FFC0A;
 
-void func_00117F10(SubCharacter *p, f32 *spd) {
+void lower_lround_3d_nata(SubCharacter *p, f32 *spd) {
     switch (D_003FFC0A) {
     case 1:
         *spd = D_003FFBF4;
@@ -48,6 +48,6 @@ void func_00117F10(SubCharacter *p, f32 *spd) {
         *spd = -1.0f;
         break;
     }
-    func_001207B0(p, 2, -0x180);
-    func_001207B0(p, 1, -0x180);
+    shCharacterAnimeSpeedAdd_(p, 2, -0x180);
+    shCharacterAnimeSpeedAdd_(p, 1, -0x180);
 }

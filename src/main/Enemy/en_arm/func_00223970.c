@@ -4,8 +4,8 @@
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-float func_00146190(float *from, float *to); /* enCalcDirection */
-float func_001751B0(float a);                /* shAngleRegulate */
+float enCalcDirection(float *from, float *to); /* enCalcDirection */
+float shAngleRegulate(float a);                /* shAngleRegulate */
 extern EnLOCAL_DATA D_00588F10[];
 
 inline float fabsf(register float x) {
@@ -13,7 +13,7 @@ inline float fabsf(register float x) {
     return x;
 }
 
-int func_00223970(EnLOCAL_DATA *e) {
+int enARMCheckNearOther(EnLOCAL_DATA *e) {
     EnLOCAL_DATA *p;
     int i;
     float a;
@@ -67,7 +67,7 @@ int func_00223970(EnLOCAL_DATA *e) {
         if (!(d < 1000.0f)) {
             continue;
         }
-        a = func_001751B0(e->scp->rot.y - func_00146190(s, V2001(t, tb + 8)));
+        a = shAngleRegulate(e->scp->rot.y - enCalcDirection(s, V2001(t, tb + 8)));
         if (!(fabsf(a) < 1.5707964f)) {
             continue;
         }

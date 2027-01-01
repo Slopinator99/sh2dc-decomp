@@ -2,14 +2,14 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_1B8E10(void);
+s32 RoomNameJms(void);
 extern u8 D_01F27D90;
 
 void func_01F270A0(void) {
     s32 one;
 
     *(s32 *)0x01F28208 = 0;
-    switch (func_1B8E10()) {
+    switch (RoomNameJms()) {
     case 0x24:
 #ifndef VERSION_2001
         one = 1;

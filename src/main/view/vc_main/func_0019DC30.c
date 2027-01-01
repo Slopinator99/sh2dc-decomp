@@ -426,18 +426,18 @@ struct shSkelton
 	char pad;
 	void* untouchable;
 };
-int func_001137E0();
-float func_00175220(float, float);
-void func_0019DE50();
-void func_0019DFA0();
-void func_0019E210();
-void func_0019E380(_VC_WORK* w_p, _VC_ROAD_DATA** road_ary_list, float half_w, int near_enemy_f);
-int func_001BAAB0();
-float func_00206960(void);
+int PlayerSearchVIewButtonCheck();
+float shAtan2(float, float);
+void vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK();
+void vcSetNearestEnemyDataInVC_WORK();
+void vcSetNearestItemDataInVC_WORK();
+void vcSetNearRoadAryByCharaPos(_VC_WORK* w_p, _VC_ROAD_DATA** road_ary_list, float half_w, int near_enemy_f);
+int BgIsOut();
+float shGetDT(void);
 extern int D_010F6DD0;
 extern unsigned short D_010F6DD8;
 extern int D_010F6DDC;
-extern Stage_Data* D_011377A0;
+extern Stage_Data* stage;
 extern f32 D_010F6E14;
 extern f32 D_010F6E18;
 extern f32 D_010F6F84;
@@ -445,31 +445,31 @@ extern f32 D_010F6C10;
 extern f32 D_010F6C14;
 extern f32 D_010F6C18;
 
-void func_0019DC30(_VC_WORK *w_p, _VC_ROAD_DATA **vc_road_ary_list) {
-    if (func_00206960() != 0.0f) {
+void vcPreSetDataInVC_WORK(_VC_WORK *w_p, _VC_ROAD_DATA **vc_road_ary_list) {
+    if (shGetDT() != 0.0f) {
         if (D_010F6DD8 & 0x200) {
             D_010F6DD8 |= 0x400;
         } else {
             D_010F6DD8 &= 0xFBFF;
         }
-        if (func_001137E0() != 0) {
+        if (PlayerSearchVIewButtonCheck() != 0) {
             D_010F6DD8 |= 0x200;
         } else {
             D_010F6DD8 &= 0xFDFF;
         }
     }
-    D_010F6E18 = func_00175220(D_010F6C10, D_010F6C14) / 2.0f;
-    D_010F6E14 = func_00175220(D_010F6C10, D_010F6C18) / 2.0f;
+    D_010F6E18 = shAtan2(D_010F6C10, D_010F6C14) / 2.0f;
+    D_010F6E14 = shAtan2(D_010F6C10, D_010F6C18) / 2.0f;
     if (D_010F6DDC != 0) {
-        func_0019DE50(&D_010F6DD0, 0);
+        vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK(&D_010F6DD0, 0);
     }
-    func_0019DE50(&D_010F6DD0, 2);
-    func_0019DFA0(w_p);
+    vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK(&D_010F6DD0, 2);
+    vcSetNearestEnemyDataInVC_WORK(w_p);
     if (w_p->nearest_enemy_p == NULL) {
-        func_0019E210(w_p);
+        vcSetNearestItemDataInVC_WORK(w_p);
     }
-    func_0019E380(w_p, vc_road_ary_list, 10000.0f, w_p->nearest_enemy_p != NULL);
-    if ((func_001BAAB0(0) != 0) || (D_011377A0->glb_crd == 5)) {
+    vcSetNearRoadAryByCharaPos(w_p, vc_road_ary_list, 10000.0f, w_p->nearest_enemy_p != NULL);
+    if ((BgIsOut(0) != 0) || (stage->glb_crd == 5)) {
         w_p->watch_tgt_max_y = -437.5f + D_010F6F84;
     } else {
         w_p->watch_tgt_max_y = -187.5f + D_010F6F84;

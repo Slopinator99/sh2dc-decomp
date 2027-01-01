@@ -3,11 +3,11 @@
 #include "sub_character.h"
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 typedef struct { f32 x, y; } V2;
 extern volatile u16 D_1137C48;
@@ -18,20 +18,20 @@ extern u8 D_127AA80[];
 extern s32 D_3D1600, D_01F291E0, D_01F291B0;
 void func_11FF20();
 void func_2794A0();
-void func_25D940(s32 *, u8 *);
-void func_21F810();
-s32 func_1B58C0();
-s32 func_1C42C0();
-void func_21F8F0();
-s32 func_1C6B10();
-void func_1D9AD0();
+void FcRead(s32 *, u8 *);
+void CharaDataLoadDemo();
+s32 EvSubQuestion();
+s32 fontGetStatus();
+void CharaDataLoadCancel();
+s32 fsSync();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-SubCharacter *func_11ED60(s32, s16);
-s32 func_1BACC0();
-void func_2219D0();
-void func_1D16A0();
-void func_19CED0();
-void func_120EC0();
+SubCharacter *shCharacterGetSubCharacter(s32, s16);
+s32 DramaDemoMain();
+void CharaDataDeleteOne();
+void shCharacter_Manage_Delete();
+void vcReturnPreAutoCamWork();
+void shCharacterPlayerModelToPlayable();
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
 s32 func_01F25B10(void) {
@@ -45,53 +45,53 @@ s32 func_01F25B10(void) {
     case 0:
         func_11FF20(PL, 1);
         func_2794A0(0x65);
-        { u8 *b = D_127AA80; func_25D940(&D_3D1600, b); }
-        func_21F810(&D_01F291E0, 1);
+        { u8 *b = D_127AA80; FcRead(&D_3D1600, b); }
+        CharaDataLoadDemo(&D_01F291E0, 1);
         ST(0xA);
     case 0xA:
-        if (func_1B58C0(0xD) == 0) {
+        if (EvSubQuestion(0xD) == 0) {
             break;
         }
-        if (func_1C42C0() == 0) {
+        if (fontGetStatus() == 0) {
             ST(2);
             break;
         }
-        func_21F8F0(&D_01F291E0);
+        CharaDataLoadCancel(&D_01F291E0);
         ST(0xD);
         break;
     case 2:
-        if (func_1C6B10(1, -1) < 0) {
+        if (fsSync(1, -1) < 0) {
             break;
         }
-        func_21F810(&D_01F291E0, 0);
-        func_1D9AD0(0);
+        CharaDataLoadDemo(&D_01F291E0, 0);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(PL, 1);
         for (i = 0; i < 6; i++) {
             if (BIT(D_11377B0, i + 0x15D)) {
                 break;
             }
         }
-        o = func_11ED60(0x41C, i);
+        o = shCharacterGetSubCharacter(0x41C, i);
         o->status &= ~0x10;
         D_01F291D0 = D_01F29210[i].x;
         D_01F291D4 = D_01F29210[i].y;
         ST(0x16);
     case 0x16:
-        if (func_1BACC0(&D_01F291B0) == 0) {
+        if (DramaDemoMain(&D_01F291B0) == 0) {
             break;
         }
         ST(6);
         break;
     case 6:
-        func_2219D0(0x103);
-        func_1D16A0(0, 0x41C, 6);
-        func_1D9AD0(0xF);
-        func_19CED0(1);
+        CharaDataDeleteOne(0x103);
+        shCharacter_Manage_Delete(0, 0x41C, 6);
+        CharaAdminPlayableDisplay(0xF);
+        vcReturnPreAutoCamWork(1);
         func_11FEC0(PL, 0);
-        func_120EC0();
+        shCharacterPlayerModelToPlayable();
         n = D_1137C48;
         for (i = 0; i < 6; i++) {
-            o = func_11ED60(0x41C, i);
+            o = shCharacterGetSubCharacter(0x41C, i);
             o->pos.y = 0.0f;
             D_11377B0[(i + 0x157) >> 5] &= ~(1 << ((i + 0x157) & 0x1F));
             if (BIT(D_11377B0, i + 0x15D)) {

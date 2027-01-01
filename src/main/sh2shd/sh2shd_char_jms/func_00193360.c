@@ -202,12 +202,12 @@ struct shSkelton
 	char pad;
 	void* untouchable;
 };
-void func_00121000(float mat[4], unsigned short kind, unsigned short id, unsigned int parts_name);
-void func_00193360(SHADOW_CHAR_MAN* man, float* spot_pos, SHADOW_ENV* shadow_env);
+void shCharacterGetPartsMatrixForShadow(float mat[4], unsigned short kind, unsigned short id, unsigned int parts_name);
+void sh2shd_renew_char_man_for_spot(SHADOW_CHAR_MAN* man, float* spot_pos, SHADOW_ENV* shadow_env);
 s32 func_002BDB88();
 s32 func_002BDCD0();
 
-void func_00193360(SHADOW_CHAR_MAN *man, f32 *spot_pos, SHADOW_ENV *shadow_env) {
+void sh2shd_renew_char_man_for_spot(SHADOW_CHAR_MAN *man, f32 *spot_pos, SHADOW_ENV *shadow_env) {
     u8 sp60[0x40] __attribute__((aligned(16)));
     f32 *temp_a0;
     s32 temp_s1;
@@ -217,7 +217,7 @@ void func_00193360(SHADOW_CHAR_MAN *man, f32 *spot_pos, SHADOW_ENV *shadow_env) 
     while (var_s0 < man->obj_num) {
         temp_s1 = var_s0 * 7;
         temp_a0 = (float *)(man->raw_data + temp_s1);
-        func_00121000(temp_a0, man->kind, man->id, M2C_FIELD(temp_a0, s16 *, 0x6C));
+        shCharacterGetPartsMatrixForShadow(temp_a0, man->kind, man->id, M2C_FIELD(temp_a0, s16 *, 0x6C));
         func_002BDCD0(sp60, man->raw_data + temp_s1);
         func_002BDB88(man->raw_data + temp_s1 + 4, sp60, spot_pos);
         *(f32 *)((u8 *)(temp_s1 * 16) + (u32)man->raw_data + 0x50) = shadow_env->leng;

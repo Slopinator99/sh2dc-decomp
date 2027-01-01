@@ -1,6 +1,6 @@
 extern char D_01136780[], D_01136782[], D_01136784[];
 extern char D_01136670[], D_01136672[];
-void func_001ADA00(void) {
+void sh2shd_reset_shadow_off_work(void) {
     int i;
     int j;
     for (i = 0; i < 2; i++) {

@@ -52,17 +52,17 @@
 typedef struct {
     int x[4];
 } Q16;
-int func_001B6050();
-int func_001B6990();
-int func_001B61C0();
+int EvSubFileLoadAndFadeOut();
+int EvSubPictureStart();
+int EvSubPictureDisplayOnly();
 int func_001B69D0();
 int func_001D1100();
-void func_001B74E0(int a);
-int func_00175770(void);
-float func_00206960(void);
+void ItemGet(int a);
+int shRandI(void);
+float shGetDT(void);
 extern Q16 D_0037E520;
 extern unsigned int D_01101BA4;
-extern int D_01137718;
+extern int ev_s_step;
 extern int D_01137720;
 extern float D_01137700;
 extern unsigned int D_011377B0;
@@ -78,27 +78,27 @@ extern unsigned int D_01137894;
 extern int D_011F5310;
 extern char D_003D26C8[];
 
-#define ST(n) (D_01137720 = (n), D_01137718 = 0)
+#define ST(n) (D_01137720 = (n), ev_s_step = 0)
 
-int func_00238330(void) {
+int EvProgTrialStartSet(void) {
     Q16 tmp = D_0037E520;
 
     D_01101BA4 |= 1;
     switch (D_01137720) {
     case 0:
-        func_001B74E0(4);
-        func_001B74E0(5);
-        func_001B74E0(5);
-        func_001B74E0(5);
-        func_001B74E0(5);
-        func_001B74E0(V2001(0xD, 0xB));
-        func_001B74E0(1);
-        func_001B74E0(1);
-        func_001B74E0(1);
-        func_001B74E0(1);
-        func_001B74E0(1);
-        func_001B74E0(V2001(0x12, 0xF));
-        func_001B74E0(V2001(0x13, 0x10));
+        ItemGet(4);
+        ItemGet(5);
+        ItemGet(5);
+        ItemGet(5);
+        ItemGet(5);
+        ItemGet(V2001(0xD, 0xB));
+        ItemGet(1);
+        ItemGet(1);
+        ItemGet(1);
+        ItemGet(1);
+        ItemGet(1);
+        ItemGet(V2001(0x12, 0xF));
+        ItemGet(V2001(0x13, 0x10));
         D_011377B0 |= 0x8000000;
         D_01137C86 = 1;
         D_01137C87 = 1;
@@ -151,18 +151,18 @@ int func_00238330(void) {
         V2001(D_01137890 |= 0x80000000, D_01137890 |= 0x400);
         V2001(D_01137894 |= 0x10, D_01137890 |= 0x8000);
         V2001(D_01137894 |= 0x80, D_01137890 |= 0x40000);
-        D_011F5310 = (func_00175770() & 3) + 4;
+        D_011F5310 = (shRandI() & 3) + 4;
         ST(0xD);
         break;
     case 2:
-        if (func_001B6050(0, D_003D26C8, 0) != 0) {
+        if (EvSubFileLoadAndFadeOut(0, D_003D26C8, 0) != 0) {
             ST(7);
         }
         break;
     case 7:
-        D_01137700 += func_00206960();
-        func_001B6990();
-        func_001B61C0();
+        D_01137700 += shGetDT();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_001B69D0();
         if (func_001D1100(0, 0x10000000000000LL) == 0 && func_001D1100(0, 4) == 0 && D_01137700 < 3.0f) {
             break;

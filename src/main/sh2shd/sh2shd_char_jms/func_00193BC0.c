@@ -4,8 +4,8 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 h[8]; } Oh; typedef struct { s32 w0; s16 no, n; s32 w8, wC; } Ob; typedef struct { s16 h0, type, h4, h6, h8[4]; } Gh;
 typedef struct { s8 p[0x60]; u32 *ref; s8 p64[8]; s16 no, p6E; } Ent; typedef struct { s32 w0; u16 h4, h6; s8 p8[0x38]; f32 x40[4][4]; s32 x80; Ent *ent; } Mn;
-s32 func_00194700(u16, s32); typedef struct { s32 w0; u32 *ref; } Bf;
-void func_00193BC0(Mn *man, Bf *buf, s8 *data) {
+s32 sh2shd_get_shape_no(u16, s32); typedef struct { s32 w0; u32 *ref; } Bf;
+void sh2shd_make_reftag_pool_char_for_drop_with_order_p_maria(Mn *man, Bf *buf, s8 *data) {
     u32 *ref;
     s8 *raw;
     s16 no;
@@ -77,7 +77,7 @@ void func_00193BC0(Mn *man, Bf *buf, s8 *data) {
             break;
         }
         shape = ob.no;
-        t = func_00194700(man->h4, shape);
+        t = sh2shd_get_shape_no(man->h4, shape);
         if (t == -1) {
             t = no;
         }

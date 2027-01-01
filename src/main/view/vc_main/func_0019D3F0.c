@@ -3,13 +3,13 @@
 #include "saigo_as_2001.h"
 #include "version.h"
 
-s32 func_00206950(void);
+s32 shGetDF(void);
 s32 func_002C1C60(f32);
-f32 func_001751B0(f32);
-f32 func_001754F0(f32);
+f32 shAngleRegulate(f32);
+f32 shCosF(f32);
 
 #pragma peephole off
-s32 func_0019D3F0(register f32 *p, register f32 *q, f32 *r, f32 *s) {
+s32 vcRetSmoothCamMvF(register f32 *p, register f32 *q, f32 *r, f32 *s) {
     f32 x;
     s32 n;
 #ifdef VERSION_2001
@@ -22,7 +22,7 @@ s32 func_0019D3F0(register f32 *p, register f32 *q, f32 *r, f32 *s) {
     register f32 v;
     register f32 w;
 
-    x = func_00206950();
+    x = shGetDF();
     if (x < 1.0f) {
         c = 1.0f;
     } else if (x > 4.0f) {
@@ -57,12 +57,12 @@ s32 func_0019D3F0(register f32 *p, register f32 *q, f32 *r, f32 *s) {
     if (v / fn > 0.34906584f) {
         return 0;
     }
-    w = func_001751B0(s[1] - r[1]);
+    w = shAngleRegulate(s[1] - r[1]);
     asm {
         .word 0x46000005
     }
     a = w / n;
-    func_001754F0(s[0]);
+    shCosF(s[0]);
     asm {
         .word 0x4600a502
     }

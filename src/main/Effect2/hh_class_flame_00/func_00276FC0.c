@@ -30,19 +30,19 @@ typedef struct {
     Particle Particles[1];  /* 0x30 */
 } HH_Object_Flame;
 
-_anon0 *func_0025D1E0(void);
-void func_0025B240(void *);
-void func_0025B1B0(void *);
+_anon0 *HH_Vif1Packet_Current_Get(void);
+void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
+void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(void *);
 void func_002BDDF0(void *, void *, f32);
 void func_002BDE08(f32 (*d)[4], f32 (*s)[4], u8 *t);
 void func_002BDBB8(void *, void *, void *);
 void func_0025B150(void *);
 void func_002BDE80(void *, void *);
-void func_0025D480(void);
-void func_0025D640(void);
-void func_0025AFE0(void *, void *, void *, void *, void *, s32);
+void HH_Vif1PacketBuffer_GifTag_Open(void);
+void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void);
+void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(void *, void *, void *, void *, void *, s32);
 void func_002BCCD0(_anon0 *);
-void func_0025D4E0(void);
+void HH_Vif1PacketBuffer_GifTag_Close(void);
 void func_00276DE0(Particle *p, ParticleCfg *c, void *o);
 extern ParticleCfg D_003A44E0[];
 extern f32 D_003A33A0[];
@@ -66,15 +66,15 @@ u32 func_00276FC0(HH_Object_Flame *pThis, u8 *pElement) {
     f32 stq_dummy[4];
 
     pCfg = &D_003A44E0[*(u32 *)(pElement + 0x38)];
-    pPk = func_0025D1E0();
+    pPk = HH_Vif1Packet_Current_Get();
     pVertex = D_003A33A0;
-    func_0025B240(lsm);
+    HH_ClassWrapper_WorldScreenMatrix_Get(lsm);
     func_0025B150(clip_mat);
-    func_0025D480();
+    HH_Vif1PacketBuffer_GifTag_Open();
     for (i = 0; i < pCfg->Count; i++) {
         p = &pThis->Particles[i];
         func_00276DE0(p, pCfg, offset);
-        func_0025B1B0(lwm);
+        HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(lwm);
         func_002BDDF0(lwm[0], lwm[0], p->Scale);
         func_002BDDF0(lwm[1], lwm[1], p->Scale);
         func_002BDDF0(lwm[2], lwm[2], p->Scale);
@@ -85,19 +85,19 @@ u32 func_00276FC0(HH_Object_Flame *pThis, u8 *pElement) {
         func_002BDBB8(clip_p, clip_mat, lwm);
         pStq = D_003A43E0[p->Texture];
         func_002BDE80(rgba, p->Color);
-        func_0025D640();
+        HH_Vif1Packet_GeneralGifTag_GS_AD_Open();
         pPk->pCurrent[0] = *(u128 *)rgba;
-        func_0025AFE0(xyzf, stq_dummy, lsm_p, clip_p, pVertex, 0x3F);
+        HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(xyzf, stq_dummy, lsm_p, clip_p, pVertex, 0x3F);
         pPk->pCurrent[1] = pStq[0];
         xyzf[2] += 0x320;
         pPk->pCurrent[2] = *(u128 *)xyzf;
-        func_0025AFE0(xyzf, stq_dummy, lsm_p, clip_p, pVertex + 12, 0x3F);
+        HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(xyzf, stq_dummy, lsm_p, clip_p, pVertex + 12, 0x3F);
         pPk->pCurrent[3] = pStq[3];
         xyzf[2] += 0x320;
         pPk->pCurrent[4] = *(u128 *)xyzf;
         pPk->pCurrent += 5;
         func_002BCCD0(pPk);
     }
-    func_0025D4E0();
+    HH_Vif1PacketBuffer_GifTag_Close();
     return 0;
 }

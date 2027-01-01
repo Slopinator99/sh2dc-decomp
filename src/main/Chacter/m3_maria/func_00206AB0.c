@@ -13,8 +13,8 @@ static inline void copy(register void *s, register void *d) {
     }
 }
 extern s8 D_003C692C[]; extern s32 D_011C1C84; extern u8 D_011C1A37;
-void func_00206A40(); void func_0011FFC0(SubCharacter *, s32); s32 func_0011ECD0(SubCharacter *); void func_001202F0(SubCharacter *, s32, s32, s8 *, s32); void func_001200C0(SubCharacter *, s32); void func_0020DFA0(SubCharacter *); void func_0020DB20(SubCharacter *); void func_0020DEB0(SubCharacter *); void func_0020DFF0(SubCharacter *); void func_0020E090(SubCharacter *); void func_0020E4C0(SubCharacter *); void func_0020E8A0(void);
-void func_00206AB0(SubCharacter *s) {
+void HumanMARInit(); void SCAnimeTypeSwitch(SubCharacter *, s32); s32 shCharacterGetAnimeAdrForPlay(SubCharacter *); void shCharacterAnimeSet(SubCharacter *, s32, s32, s8 *, s32); void func_001200C0(SubCharacter *, s32); void MariaCheckSetParameterPhase2(SubCharacter *); void MariaCheckDamage(SubCharacter *); void func_0020DEB0(SubCharacter *); void MariaCheckControl(SubCharacter *); void MariaCheckAnime(SubCharacter *); void MariaUpdatePosition(SubCharacter *); void MariaCheckSound(void);
+void HumanMARFunction(SubCharacter *s) {
     f32 rot[4];
     f32 pos[4];
     s8 *aip;
@@ -23,16 +23,16 @@ void func_00206AB0(SubCharacter *s) {
     case 0:
         copy((f32 *)(ShVec4 *)&s->pos, rot);
         copy((f32 *)(ShVec4 *)&s->rot, pos);
-        func_00206A40(s);
-        func_0011FFC0(s, 1);
+        HumanMARInit(s);
+        SCAnimeTypeSwitch(s, 1);
         aip = D_003C692C;
-        func_001202F0(s, 0, 0, aip, func_0011ECD0(s));
+        shCharacterAnimeSet(s, 0, 0, aip, shCharacterGetAnimeAdrForPlay(s));
         copy(rot, (f32 *)(ShVec4 *)&s->pos);
         copy(pos, (f32 *)(ShVec4 *)&s->rot);
         copy(rot, (f32 *)(ShVec4 *)&s->b_pos);
         copy(pos, (f32 *)(ShVec4 *)&s->b_rot);
         func_001200C0(s, 1);
-        func_0020DFA0(s);
+        MariaCheckSetParameterPhase2(s);
         s->step++;
         break;
     case 1:
@@ -40,17 +40,17 @@ void func_00206AB0(SubCharacter *s) {
             if (s->status & 0x2000) {
                 D_011C1C84 = 0;
             } else {
-                func_0020DB20(s);
+                MariaCheckDamage(s);
                 func_0020DEB0(s);
-                func_0020DFF0(s);
-                func_0020E090(s);
+                MariaCheckControl(s);
+                MariaCheckAnime(s);
                 if (D_011C1A37) {
                     D_011C1A37 = 0;
                 } else {
-                    func_0020E4C0(s);
+                    MariaUpdatePosition(s);
                 }
-                func_0020DFA0(s);
-                func_0020E8A0();
+                MariaCheckSetParameterPhase2(s);
+                MariaCheckSound();
             }
         }
         break;

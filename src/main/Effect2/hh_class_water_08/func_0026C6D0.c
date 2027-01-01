@@ -8,7 +8,7 @@ void func_002BDDC0();
 f32 func_002BDC20(f32 *, f32 *);
 void func_002BE720(f32 *, f32 *, f32);
 void func_002BDC48();
-extern f32 D_003A2128;
+extern f32 _area03_view_list;
 
 f32 func_0026C6D0(f32 *view_dir, f32 *dir, f32 *n0) {
     f32 refl[4];
@@ -28,10 +28,10 @@ f32 func_0026C6D0(f32 *view_dir, f32 *dir, f32 *n0) {
     if (d < 0.0f) {
         d = -d;
     }
-    if (d < D_003A2128) {
+    if (d < _area03_view_list) {
         r = 0.0f;
     } else {
-        r = 1.0f - (1.0f - d) / (1.0f - D_003A2128);
+        r = 1.0f - (1.0f - d) / (1.0f - _area03_view_list);
     }
     return r * s;
 }

@@ -6,14 +6,14 @@
 
 #define SET_TEX(p, t) (p).tex = (t); (p).x4 = -1; (p).x8 = -1; (p).flags |= 1
 #define SET_ALPHA(p, n) (p).a = (n); (p).x30 = 0; (p).x31 = 1; (p).x32 = 0; (p).x33 = 1; (p).x34 = 0x80; (p).flags |= 0x20
-void func_175B70(void *, s32);
-void func_1B6990(void);
+void shQzero(void *, s32);
+void EvSubPictureStart(void);
 void func_1B69D0(void);
-void func_1B8070(Picture *);
-void func_1B8BE0(s32, s32, s32, s32);
-f32 func_175440(f32);
-f32 func_1754F0(f32);
-f32 func_1757A0(void);
+void PictureDraw(Picture *);
+void PictureLoadImage(s32, s32, s32, s32);
+f32 shSinF(f32);
+f32 shCosF(f32);
+f32 shRandF(void);
 typedef struct { f32 time; s8 tex; s8 kind; s16 message; } Page;
 extern Page D_01F277B0[];
 extern s32 D_01F281C0;
@@ -23,11 +23,11 @@ extern s32 D_11C1E80;
 extern f32 D_1137700;
 extern s32 D_1137720;
 extern u8 D_1236266;
-void func_1BE010(void);
-void func_1C4030(s32 *, u16);
-f32 func_206960(void);
-void func_1F0D00(s32, f32);
-s32 func_1F0F30(void);
+void fontClear(void);
+void fontMessageNum(s32 *, u16);
+f32 shGetDT(void);
+void ScreenEffectFadeStart(s32, f32);
+s32 ScreenEffectFadeCheck(void);
 
 void func_01F264E0(void) {
     Picture p;
@@ -35,8 +35,8 @@ void func_01F264E0(void) {
     f32 k;
 
     page = &D_01F277B0[D_01F281C0];
-    func_1B6990();
-    func_175B70(&p, sizeof(p));
+    EvSubPictureStart();
+    shQzero(&p, sizeof(p));
     p.x40 = 4;
     p.r = 0;
     p.g = 0;
@@ -47,22 +47,22 @@ void func_01F264E0(void) {
     p.pos[1][0] = -0xFF0;
     p.pos[1][1] = 0x1000;
     p.flags |= 2;
-    func_1B8070(&p);
+    PictureDraw(&p);
     p.pos[0][0] = 0xFF0;
     p.pos[0][1] = -0x1000;
     p.pos[1][0] = 0x1000;
     p.pos[1][1] = 0x1000;
     p.flags |= 2;
-    func_1B8070(&p);
-    func_1B8070(&p);
-    func_175B70(&p, sizeof(p));
-    func_1B8BE0(D_01F281E0[page->tex], 0, -1, -1);
+    PictureDraw(&p);
+    PictureDraw(&p);
+    shQzero(&p, sizeof(p));
+    PictureLoadImage(D_01F281E0[page->tex], 0, -1, -1);
     SET_TEX(p, D_01F281E0[page->tex]);
     p.x40 = 1;
-    func_1B8070(&p);
+    PictureDraw(&p);
     if (page->kind != 0) {
-        func_175B70(&p, sizeof(p));
-        func_1B8BE0(D_01F28204, 2, -1, -1);
+        shQzero(&p, sizeof(p));
+        PictureLoadImage(D_01F28204, 2, -1, -1);
         SET_TEX(p, D_01F28204);
         p.x40 = 3;
         SET_ALPHA(p, 0x80);
@@ -93,17 +93,17 @@ void func_01F264E0(void) {
             asm { nop }
 #endif
         }
-        func_1B8070(&p);
+        PictureDraw(&p);
     }
     func_1B69D0();
-    func_1BE010();
+    fontClear();
     if (D_1236266 != 1 && page->message != 0) {
-        func_1C4030(&D_11C1E80, page->message);
+        fontMessageNum(&D_11C1E80, page->message);
     }
-    D_1137700 += func_206960();
+    D_1137700 += shGetDT();
     if (page->time < 0.0f) {
-        func_1F0D00(2, 2.5f);
-        if (func_1F0F30()) {
+        ScreenEffectFadeStart(2, 2.5f);
+        if (ScreenEffectFadeCheck()) {
             D_1137720++;
         }
     } else if (D_1137700 > page->time) {

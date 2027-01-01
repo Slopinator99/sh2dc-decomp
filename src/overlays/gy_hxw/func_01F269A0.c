@@ -16,22 +16,22 @@ extern FI D_01F27988;
 extern f32 D_01F27990;
 extern volatile u32 D_11377C8;
 extern SubCharacter * volatile D_3FF780;
-SubCharacter *func_11ED60();
-f32 func_175440(f32);
-f32 func_1754F0(f32);
-f32 func_1757A0(void);
-void func_198B10(s32, f32, V3 *, s32);
-void func_198FA0(s32, f32, s32, s32);
-void func_19A1B0(s32, f32);
-f32 func_19A270(s32, s32);
-void func_1ADB10();
-void func_1ADBD0();
-void func_1B7130();
-void func_1B71B0();
-s32 func_1B8E10(void);
-SubCharacter *func_1D1790(void);
-f32 func_206960(void);
-void func_214540();
+SubCharacter *shCharacterGetSubCharacter();
+f32 shSinF(f32);
+f32 shCosF(f32);
+f32 shRandF(void);
+void SeCallPos(s32, f32, V3 *, s32);
+void SeCallPosChange(s32, f32, s32, s32);
+void Se2dManageDataVolumeChange(s32, f32);
+f32 Se2dManageDataTimer(s32, s32);
+void sh2shd_add_map_to_shadow_off_work();
+void sh2shd_off_obj();
+void EvDispControlModelEntry();
+void EvDispControlModelExec();
+s32 RoomNameJms(void);
+SubCharacter *shCharacter_Manage_GetCharacterList(void);
+f32 shGetDT(void);
+void EFCTSetRainDrop();
 
 void func_01F269A0(void) {
     V3 pos;
@@ -46,81 +46,81 @@ void func_01F269A0(void) {
     SubCharacter *p;
 
     r.a = 0;
-    k = func_1B8E10();
+    k = RoomNameJms();
     if (k == 0x30) {
         if ((D_11377C8 >> 21) & 1) {
-            func_1B7130(&r, 0x27, -1);
-            func_1ADB10(0x25);
-            func_1ADBD0(0x25, 0x16);
+            EvDispControlModelEntry(&r, 0x27, -1);
+            sh2shd_add_map_to_shadow_off_work(0x25);
+            sh2shd_off_obj(0x25, 0x16);
         } else {
-            func_1B7130(&r, 0x27, 0);
+            EvDispControlModelEntry(&r, 0x27, 0);
         }
         f = D_11377C8;
         if ((f >> 18) & 1) {
-            FD += func_206960() / 2.5f;
+            FD += shGetDT() / 2.5f;
             if (1.0f < FD) {
                 D_01F27988.i = 0x3F800000;
             }
-            func_198FA0(0x2716, FD, 0, 0);
+            SeCallPosChange(0x2716, FD, 0, 0);
         } else if ((f >> 17) & 1) {
-            o = func_11ED60(0x203, 0xA);
+            o = shCharacterGetSubCharacter(0x203, 0xA);
             t = o->battle.hp / o->battle.hp_max;
-            o = func_11ED60(0x203, 0xB);
+            o = shCharacterGetSubCharacter(0x203, 0xB);
             t += o->battle.hp / o->battle.hp_max;
-            o = func_11ED60(0x203, 0xC);
+            o = shCharacterGetSubCharacter(0x203, 0xC);
             t += o->battle.hp / o->battle.hp_max;
             t = (3.0f - t) / 6.0f;
-            FD += func_206960() / 4.0f;
+            FD += shGetDT() / 4.0f;
             if (t < FD) {
                 FD = t;
             }
-            func_198FA0(0x2716, FD, 0, 0);
+            SeCallPosChange(0x2716, FD, 0, 0);
         }
     } else if (k == 0x49) {
         if ((D_11377C8 >> 22) & 1) {
-            FD -= func_206960() / 4.0f;
+            FD -= shGetDT() / 4.0f;
             if (!(0.0f <= FD)) {
                 FD = 0.0f;
             }
-            func_198FA0(0x2716, FD, 0, 0);
-            if (D_01F27980 < 0x20 && !(func_19A270(0x4DB8, 0) <= 0.5f)) {
+            SeCallPosChange(0x2716, FD, 0, 0);
+            if (D_01F27980 < 0x20 && !(Se2dManageDataTimer(0x4DB8, 0) <= 0.5f)) {
                 n = D_01F27980;
                 ITOF_W(n, a);
                 n = 0x20;
                 ITOF(n, b);
                 asm { V2001A(nop; nop;, ) div.s t, a, b }
-                func_19A1B0(0x4DB8, t);
-                func_19A270(0x4DB8, 1);
-                func_214540(1);
+                Se2dManageDataVolumeChange(0x4DB8, t);
+                Se2dManageDataTimer(0x4DB8, 1);
+                EFCTSetRainDrop(1);
                 D_01F27980 += 1;
             }
-            func_1B7130(&r, 0xAB, 0);
+            EvDispControlModelEntry(&r, 0xAB, 0);
         } else {
-            FD += func_206960() / 2.5f;
+            FD += shGetDT() / 2.5f;
             if (1.0f < FD) {
                 D_01F27988.i = 0x3F800000;
             }
-            func_198FA0(0x2716, FD, 0, 0);
-            func_1B7130(&r, 0xAB, -1);
+            SeCallPosChange(0x2716, FD, 0, 0);
+            EvDispControlModelEntry(&r, 0xAB, -1);
         }
     } else if (k == 0x4C) {
-        for (o = func_1D1790(); o != NULL; o = o->next) {
+        for (o = shCharacter_Manage_GetCharacterList(); o != NULL; o = o->next) {
             if ((o->kind >> 8) == 2 && ((o->battle.status >> 10) & 1) && !((o->battle.status >> 1) & 1)) {
                 break;
             }
         }
         if (o == NULL) {
-            D_01F27990 -= func_206960();
+            D_01F27990 -= shGetDT();
             if (D_01F27990 < 0.0f) {
-                t = 3.1415927f * (2.0f * func_1757A0());
-                s = 2000.0f * func_1754F0(t);
+                t = 3.1415927f * (2.0f * shRandF());
+                s = 2000.0f * shCosF(t);
                 p = D_3FF780;
                 pos.x = p->pos.x + s;
                 pos.y = p->pos.y - 750.0f;
-                pos.z = D_3FF780->pos.z + 2000.0f * func_175440(t);
+                pos.z = D_3FF780->pos.z + 2000.0f * shSinF(t);
                 pos.w = 0;
-                func_198B10(0x9C8A, 1.0f, &pos, 6);
-                D_01F27990 = 20.0f * func_1757A0();
+                SeCallPos(0x9C8A, 1.0f, &pos, 6);
+                D_01F27990 = 20.0f * shRandF();
                 if (D_01F27990 < 4.0f) {
                     D_01F27990 += 1.0f;
                 } else if (D_01F27990 < 18.0f) {
@@ -131,5 +131,5 @@ void func_01F269A0(void) {
             }
         }
     }
-    func_1B71B0(&r);
+    EvDispControlModelExec(&r);
 }

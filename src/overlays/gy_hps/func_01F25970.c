@@ -1,7 +1,7 @@
 #include "types.h"
 
-s32 func_1C6B10();
-s32 func_21F810();
+s32 fsSync();
+s32 CharaDataLoadDemo();
 s32 func_2215F0();
 extern s32 D_01F25E40;
 extern s32 D_3D16A8;
@@ -9,9 +9,9 @@ extern s32 D_3D16B0;
 extern s32 D_3D16B8;
 
 void func_01F25970(void) {
-    func_21F810(&D_01F25E40, 0);
+    CharaDataLoadDemo(&D_01F25E40, 0);
     *(volatile s32 *)0x01F25F00 = func_2215F0(&D_3D16B8, 0x400);
     *(volatile s32 *)0x01F25F08 = func_2215F0(&D_3D16A8, 0x200);
     *(volatile s32 *)0x01F25F10 = func_2215F0(&D_3D16B0, 0x200);
-    func_1C6B10(0, -1);
+    fsSync(0, -1);
 }

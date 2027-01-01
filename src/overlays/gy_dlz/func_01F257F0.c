@@ -4,22 +4,22 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-int func_198B10(int sd_no, float volume, float *pos, int status);
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+int SeCallPos(int sd_no, float volume, float *pos, int status);
 void func_11FF20();
 s32 func_1B57F0();
-extern volatile s32 D_11377D0;
+extern volatile s32 layer_adr;
 void func_2794A0();
-s32 func_279410(void);
-void func_1208A0();
-s32 func_1B5C10();
-void func_120940();
+s32 PlayerEventAnimeSuccessFrame(void);
+void shCharacterAnimePause();
+s32 EvSubItemGet();
+void shCharacterAnimeRestart();
 s32 func_285310(void);
-s32 func_120A10();
+s32 shCharacterAnimeIsEnd();
 
 s32 func_01F257F0(void) {
     s32 temp_v1;
@@ -31,20 +31,20 @@ s32 func_01F257F0(void) {
         func_2794A0(0x4E21);
         ST(0x10);
     case 0x10:
-        if (func_279410() == 0) {
+        if (PlayerEventAnimeSuccessFrame() == 0) {
             break;
         }
-        func_1208A0(PL);
+        shCharacterAnimePause(PL);
         ST(0xF);
     case 0xF:
-        if (func_1B5C10(V2001(0x29, 0x26), 5) == 0) {
+        if (EvSubItemGet(V2001(0x29, 0x26), 5) == 0) {
             break;
         }
-        func_120940(PL);
+        shCharacterAnimeRestart(PL);
         ST(1);
     case 1:
         func_285310();
-        if (func_120A10(PL) == 0) {
+        if (shCharacterAnimeIsEnd(PL) == 0) {
             break;
         }
         ST(0x11);
@@ -55,8 +55,8 @@ s32 func_01F257F0(void) {
         break;
     case 0xD:
         func_11FF20(PL, 0);
-        D_11377D0 |= 0x2000;
-        D_11377D0 |= 0x10000;
+        layer_adr |= 0x2000;
+        layer_adr |= 0x10000;
         return 1;
     }
     return 0;

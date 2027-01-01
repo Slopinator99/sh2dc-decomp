@@ -5,7 +5,7 @@
 s32 func_001E9DF0();
 s32 func_002A9060();
 
-void func_00282510(s8 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
+void viBufBeginPut(s8 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
     s32 temp_v1;
     s32 temp_a2;
     s32 temp_hi;

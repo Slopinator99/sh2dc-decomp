@@ -2,9 +2,9 @@
 #include "types.h"
 
 void func_01F26D70();
-void func_1A61B0();
-void func_17B130();
-void func_18EF10();
+void vwGetViewPosition();
+void MakeScissorPacket();
+void d1cSend();
 extern s8 D_01F281E0[];
 extern s8 D_1F28AE0[];
 extern s8 D_1F284A0[];
@@ -41,7 +41,7 @@ void func_01F26E00(void) {
     *(volatile u64 *)0x01F28460 = 0x58002;
     *(volatile __int128 *)0x01F28470 = 0;
     *(volatile s32 *)0x01F28470 = 0x70000000;
-    func_1A61B0(v);
+    vwGetViewPosition(v);
     x = *(f32 *)(*(volatile s8 **)0x003FF780 + 0x24);
     if (x < -15500.0f || ((*(volatile u32 *)0x011377EC >> 24) & 1) || v[1] < -16000.0f) {
         lim = -12000.0f;
@@ -54,14 +54,14 @@ void func_01F26E00(void) {
         *(f32 *)(D_01F281E0 + i * 64 + 4) = lim;
     }
     for (i = 0; i < 1; i++) {
-        func_17B130(D_01F281E0 + i * 256, &p1, &p2, 0, 0xC, 4);
+        MakeScissorPacket(D_01F281E0 + i * 256, &p1, &p2, 0, 0xC, 4);
     }
     *(__int128 *)p1.cur = 0;
     end = 0x70000000;
     *(s32 *)p1.cur = end;
     *(__int128 *)p2.cur = 0;
     *(s32 *)p2.cur = end;
-    func_18EF10(D_1F28420);
-    func_18EF10(D_1F28AE0);
-    func_18EF10(D_1F284A0);
+    d1cSend(D_1F28420);
+    d1cSend(D_1F28AE0);
+    d1cSend(D_1F284A0);
 }

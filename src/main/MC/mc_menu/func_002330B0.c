@@ -10,27 +10,27 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 extern unsigned int D_011F3310;
-float func_00206960(void);                  /* shGetDT */
-int func_001F0F30(void);                    /* ScreenEffectFadeCheck */
-void func_001F0D00(int type, float time);   /* ScreenEffectFadeStart */
+float shGetDT(void);                  /* shGetDT */
+int ScreenEffectFadeCheck(void);                    /* ScreenEffectFadeCheck */
+void ScreenEffectFadeStart(int type, float time);   /* ScreenEffectFadeStart */
 
-int func_002330B0(void) {
+int mcMenuControl(void) {
     signed char *p;
     float *q;
 
     if (D_011F3300->x2B510 < 0.0f) {
-        if (!((D_011F3300->x2B510 += 5.0f * func_00206960()) <= 0.0f)) {
+        if (!((D_011F3300->x2B510 += 5.0f * shGetDT()) <= 0.0f)) {
             D_011F3300->x2B510 = 0.0f;
         }
     } else if (!(D_011F3300->x2B510 <= 0.0f)) {
-        if ((D_011F3300->x2B510 -= 5.0f * func_00206960()) < 0.0f) {
+        if ((D_011F3300->x2B510 -= 5.0f * shGetDT()) < 0.0f) {
             D_011F3300->x2B510 = 0.0f;
         }
     }
     if (D_011F3310 & 0x400) {
-        D_011F3300->x2B514 += 2.0f * func_00206960();
+        D_011F3300->x2B514 += 2.0f * shGetDT();
     } else {
-        D_011F3300->x2B514 += func_00206960();
+        D_011F3300->x2B514 += shGetDT();
     }
     q = &D_011F3300->x2B514;
     if (!(*q <= 1.0f)) {
@@ -42,15 +42,15 @@ int func_002330B0(void) {
     }
     p = &D_011F3300->x2B507;
     if (*p == -2) {
-        if (func_001F0F30() != 0 && !(D_011F3310 & 0x10000)) {
+        if (ScreenEffectFadeCheck() != 0 && !(D_011F3310 & 0x10000)) {
             return 1;
         }
     } else if (*p < 0) {
         D_011F3310 &= ~8;
         if (*p == -3) {
-            func_001F0D00(1, 3.0f);
+            ScreenEffectFadeStart(1, 3.0f);
         } else {
-            func_001F0D00(2, 2.0f);
+            ScreenEffectFadeStart(2, 2.0f);
             if (D_011F3300->x2B507 == -1) {
                 D_011F3300->x2B507 = -2;
             }

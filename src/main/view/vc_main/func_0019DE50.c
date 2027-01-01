@@ -28,8 +28,8 @@ typedef struct {
     s8 pad0[0x20];
     f32 pos[4];
 } VcWorkPos;
-s32 func_001F0F30(void);
-f32 func_00206960(void);
+s32 ScreenEffectFadeCheck(void);
+f32 shGetDT(void);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -83,11 +83,11 @@ void vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK(VcWork *w, u8 mode) {
 #endif
         }
         d->dist = r;
-        if (func_001F0F30() != 0) {
-            v = d->t.f + func_00206960();
+        if (ScreenEffectFadeCheck() != 0) {
+            v = d->t.f + shGetDT();
             d->t.f = v;
             if (v <= 0.65f) {
-                d->pos[1] += -115.0f * func_00206960();
+                d->pos[1] += -115.0f * shGetDT();
             }
         }
         break;

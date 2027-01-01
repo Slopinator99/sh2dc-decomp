@@ -8,7 +8,7 @@ typedef struct { f32 f[4]; } V4;
 typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
 typedef struct En { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x50]; f32 dist; s8 pA0[0x24]; s16 xC4; s16 pC6; struct En *xC8; s8 pCC[0x14]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
 #pragma fast_fptosi on
-s32 func_001451B0(En *); s32 func_00213170(En *); s32 func_001453B0(En *); void func_00213A60(En *, s32); void func_00148680(f32 *, f32); s16 func_00146B90(s32); f32 *func_00145A10(En *); void func_001486C0(En *, f32 *, f32 *); f32 func_00213F20(void); void func_00147170(f32 *, f32); f32 func_00146200(f32 *, f32, f32 *); f32 func_00213D60(En *); s32 func_00144AD0(void); f32 func_00145B00(En *); f32 func_001461D0(f32, f32); s32 func_00206950(void); s32 func_00213520(En *); s32 func_00213980(En *);
+s32 enCheckDamage(En *); s32 func_00213170(En *); s32 enCheckSpray(En *); void func_00213A60(En *, s32); void enInitPath(f32 *, f32); s16 enCalcTimer(s32); f32 *func_00145A10(En *); void enSetPath(En *, f32 *, f32 *); f32 enONIGetRotSpeed(void); void enMoveAngle(f32 *, f32); f32 enCalcSpeedRate(f32 *, f32, f32 *); f32 enONIGetWalkSpeed(En *); s32 enGetMode(void); f32 enGetPlayerDirection(En *); f32 enCalcAngleDifference(f32, f32); s32 shGetDF(void); s32 func_00213520(En *); s32 func_00213980(En *);
 #define PT dp->xC8
 #define C4 dp->xC4
 static inline s32 f2i(register f32 x) {
@@ -26,11 +26,11 @@ void func_00210900(En *dp) {
     f32 r2;
     f32 *tp;
     s32 r;
-    if (func_001451B0(dp)) {
+    if (enCheckDamage(dp)) {
         if (func_00213170(dp)) {
             return;
         }
-        if (func_001453B0(dp)) {
+        if (enCheckSpray(dp)) {
             dp->act = 9;
             dp->sub = 0;
             return;
@@ -38,21 +38,21 @@ void func_00210900(En *dp) {
     }
     if (dp->sub == 0) {
         func_00213A60(dp, 1);
-        func_00148680(&dp->ang, dp->scp->ry);
-        C4 = func_00146B90(0x3C);
+        enInitPath(&dp->ang, dp->scp->ry);
+        C4 = enCalcTimer(0x3C);
         dp->sub++;
     }
-    func_001486C0(dp, func_00145A10(dp), (f32 *)((s32)dp->scp + 0x20));
-    func_00147170(&dp->ang, func_00213F20());
+    enSetPath(dp, func_00145A10(dp), (f32 *)((s32)dp->scp + 0x20));
+    enMoveAngle(&dp->ang, enONIGetRotSpeed());
     dp->scp->ry = dp->ang;
     tp = func_00145A10(dp);
-    d = func_00146200(dp->scp->pos, dp->scp->ry, tp);
-    r2 = 4096.0f * func_00213D60(dp);
+    d = enCalcSpeedRate(dp->scp->pos, dp->scp->ry, tp);
+    r2 = 4096.0f * enONIGetWalkSpeed(dp);
     dp->uC = f2i(r2 * d);
-    if (dp->u4 == 2 && func_00144AD0() >= 2 && func_001461D0(dp->scp->ry, func_00145B00(dp)) < 0.08726646f) {
+    if (dp->u4 == 2 && enGetMode() >= 2 && enCalcAngleDifference(dp->scp->ry, enGetPlayerDirection(dp)) < 0.08726646f) {
         dp->uC = dp->uC * 3 / 2;
     }
-    if ((C4 -= (s16)func_00206950()) <= 0) {
+    if ((C4 -= (s16)shGetDF()) <= 0) {
         C4 = 0;
     }
     r = func_00213520(dp);

@@ -3,16 +3,16 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 typedef struct { s8 pad[12]; } Ent;
-extern Ent D_003BFB20[];
-s16 func_0011ED50(s8 *);
-s32 func_0011ECD0(s8 *);
-void func_001202F0(s8 *, s32, s8, Ent *, s32);
-s32 func_00107290(s8 *dp, s32 anim, s32 mode) {
+extern Ent pap_anim[];
+s16 shCharacterGetModelID(s8 *);
+s32 shCharacterGetAnimeAdrForPlay(s8 *);
+void shCharacterAnimeSet(s8 *, s32, s8, Ent *, s32);
+s32 shCharacterEnemyPAPAnimeSetP(s8 *dp, s32 anim, s32 mode) {
     s8 *p;
 
-    if (func_0011ED50(dp) == 0x204) {
-        p = (s8 *)D_003BFB20 + (anim - 0x1644) * 12;
-        func_001202F0(dp, 0, (M2C_FIELD(dp, s32 *, 0x14) == 0 || (M2C_FIELD(dp, s32 *, 4) & 0x40000)) ? 0 : (mode == 1 ? 4 : 2), (Ent *)p, func_0011ECD0(dp));
+    if (shCharacterGetModelID(dp) == 0x204) {
+        p = (s8 *)pap_anim + (anim - 0x1644) * 12;
+        shCharacterAnimeSet(dp, 0, (M2C_FIELD(dp, s32 *, 0x14) == 0 || (M2C_FIELD(dp, s32 *, 4) & 0x40000)) ? 0 : (mode == 1 ? 4 : 2), (Ent *)p, shCharacterGetAnimeAdrForPlay(dp));
         return 0;
     }
     return -1;

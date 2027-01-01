@@ -1,6 +1,6 @@
 /* Data whose meaning is not known yet, near the data of src/Lens/kari_lf_draw.c. The types follow from the values only. */
 
-int D_002D7410[] = {
+int reverse_light_rate[] = {
     32768, 0xE4000000, 0x51251260, 0x512512
 };
 

@@ -4,7 +4,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0116A564; extern u16 D_011699FE, D_011699FC, D_01169A04; extern s16 D_01169A0E; extern s32 D_0116A568, D_0116A56C, D_0116A570; extern f32 D_0116A560;
-void func_001C18F0(void);
+void fontBarBlink(void);
 #pragma fast_fptosi on
 static inline u64 xyz(s32 z, s32 y, s32 x) {
     u64 r;
@@ -14,7 +14,7 @@ static inline u64 xyz(s32 z, s32 y, s32 x) {
     }
     return r;
 }
-void func_001C3540(void) {
+void fontPutYesNoSelectBar(void) {
     u64 *p;
     s32 x0, y0, x1, y1, z, a;
     p = D_0116A564;
@@ -29,7 +29,7 @@ void func_001C3540(void) {
     y0 = PAL((D_011699FC + 1) * 16 - -D_0116A56C, D_0116A56C + (PAL_Y(D_011699FC) + 1) * 16);
     y1 = PAL((D_01169A04 + 1) * 16 - -D_0116A56C, D_0116A56C + (PAL_Y(D_01169A04) + 1) * 16);
     z = D_0116A570;
-    func_001C18F0();
+    fontBarBlink();
     if (D_0116A560 > 0.5f) {
         a = 64.0f * ((1.0f - D_0116A560) / 0.5f);
     } else {

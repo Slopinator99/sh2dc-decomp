@@ -11,7 +11,7 @@ extern s32 D_010F0F88;
 extern s32 D_010F0F8C;
 extern s32 D_010F0FA0;
 
-s32 func_00197FB0(void) {
+s32 Sd3dMalloc(void) {
     func_002AFF68();
     D_010F0FA0 = func_002AFFF0(0x8000);
     if (D_010F0FA0 < 0) {

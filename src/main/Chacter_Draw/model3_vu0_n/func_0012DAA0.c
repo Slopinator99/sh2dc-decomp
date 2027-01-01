@@ -9,12 +9,12 @@ typedef struct { s8 p0[0x60]; s32 x60[4]; u64 x70; s8 p78[0x8]; u128 x80; u64 x9
 typedef struct { s8 p0[0x18]; s32 x18, x1C; } Ph;
 typedef struct { s8 p0[0x38]; s32 x38, x3C; s8 p40[5]; u8 x45; s8 p46[0x3A]; f32 x80[3]; } Pt; typedef struct { s8 p0[0x80]; void *x80; } Dma;
 extern s8 *D_002D28F0; extern Ph *D_00451860; extern s32 D_0045186C, D_00452560;
-Dma *func_002A69D8(s32); f32 *func_00129960(void); void *func_00130310(s32); s32 func_002A7278(Dma *, s32, s32); void func_00127730(void *, s32, void *, Tn *); void func_002A6E00(Dma *, void *, s32);
+Dma *func_002A69D8(s32); f32 *LightReflectionColor(void); void *func_00130310(s32); s32 func_002A7278(Dma *, s32, s32); void ktVif1Ot2AppendFake(void *, s32, void *, Tn *); void func_002A6E00(Dma *, void *, s32);
 static inline u128 pminw(register u128 a, register u128 b) {
     asm { pminw a, a, b }
     return a;
 }
-void func_0012DAA0(void *ot, Pt *part) {
+void SortTriangleSpecularNormal(void *ot, Pt *part) {
     Tn *pk;
     s32 page;
     u64 *texture_params;
@@ -47,7 +47,7 @@ void func_0012DAA0(void *ot, Pt *part) {
     texture_params = D_0046FE80->tex;
     texture_param = &texture_params[text_pos_index];
     text_pos_param = (u64 *)((s8 *)part + part->x3C);
-    col = func_00129960();
+    col = LightReflectionColor();
     hdr = D_00451860;
     strip = (u32 *)&((u128 *)hdr)[hdr->x18];
     strip_end = (u32 *)&((u128 *)hdr)[hdr->x1C];
@@ -95,7 +95,7 @@ void func_0012DAA0(void *ot, Pt *part) {
             } else {
                 while (func_002A7278(spr, 0, 0)) {
                 }
-                func_00127730(ot, z, pp, pk);
+                ktVif1Ot2AppendFake(ot, z, pp, pk);
                 spr->x80 = pk;
                 func_002A6E00(spr, pp, 0x1B);
             }

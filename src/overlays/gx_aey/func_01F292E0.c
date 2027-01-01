@@ -2,8 +2,8 @@
 #include "types.h"
 
 s32 *func_2413B0(void);
-s8 *func_241150(void);
-s32 func_1B3E00(void);
+s8 *Get_NowDrawEnvData(void);
+s32 EventProgressCheck(void);
 
 void func_01F292E0(void) {
     s32 *a;
@@ -15,12 +15,12 @@ void func_01F292E0(void) {
     s32 four;
 
     a = func_2413B0();
-    b = func_241150();
+    b = Get_NowDrawEnvData();
     w = *a;
     hi = 0x90000;
     k = hi | 0x32;
     if (w == k) {
-        r = func_1B3E00();
+        r = EventProgressCheck();
         four = 4;
         if (r == four) {
             if (b[7] <= 4) {

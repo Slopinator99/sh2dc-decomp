@@ -5,8 +5,8 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 p0, h2; s8 p4[8]; f32 fC, f10; s8 p14[0xC]; u8 lo, hi; u16 p22; } Wp; typedef struct { u16 pw, kind; SubCharacter *o; s32 p8[2]; f32 a[4], b[4], c[4], d[4]; } Hi;
-extern Wp D_003C1360[]; extern s8 D_003FFAA8; u16 func_00120B10(SubCharacter *, s32); void func_00121FD0(f32 *, f32 *); void func_00137CB0(Hi *); void func_002BDE38(f32 *, f32 *);
-void func_00123030(SubCharacter *o, u16 kind) {
+extern Wp D_003C1360[]; extern s8 D_003FFAA8; u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void shGetJamesWeaponStartPos(f32 *, f32 *); void clBattleAddQue(Hi *); void func_002BDE38(f32 *, f32 *);
+void shBattleAttackByHumanFightType(SubCharacter *o, u16 kind) {
     s32 jo;
     f32 p[4];
     f32 d[4];
@@ -14,10 +14,10 @@ void func_00123030(SubCharacter *o, u16 kind) {
     u16 lo;
     u16 ed;
     Hi hi;
-    t = func_00120B10(o, 1);
+    t = shCharacterAnimeFrameGet_(o, 1);
     lo = D_003C1360[kind].lo;
     ed = D_003C1360[kind].hi;
-    func_00121FD0(p, d);
+    shGetJamesWeaponStartPos(p, d);
     hi.d[0] = p[0] + d[0] * D_003C1360[kind].f10;
     hi.d[1] = p[1] + d[1] * D_003C1360[kind].f10;
     hi.d[2] = p[2] + d[2] * D_003C1360[kind].f10;
@@ -75,7 +75,7 @@ void func_00123030(SubCharacter *o, u16 kind) {
         hi.pw = D_003C1360[kind].h2;
         hi.o = o;
         if (o->battle.prev_atk_pos[3]) {
-            func_00137CB0(&hi);
+            clBattleAddQue(&hi);
         }
     }
     func_002BDE38((f32 *)&o->battle.prev_atk_pos, hi.d);

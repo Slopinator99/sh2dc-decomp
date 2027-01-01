@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 int func_0029AF08(char *buf, const char *fmt, ...); /* sprintf */
-unsigned short *func_001773F0(char *s);            /* dicSetStr */
-void func_001BEE60(unsigned short *s, short x, short y); /* fontPrintStr */
+unsigned short *dicSetStr(char *s);            /* dicSetStr */
+void fontPrintStr(unsigned short *s, short x, short y); /* fontPrintStr */
 
 void func_00234490(int t, int x, int y) {
     unsigned short str[24];
@@ -13,7 +13,7 @@ void func_00234490(int t, int x, int y) {
         t = 599999;
     }
     func_0029AF08(buf, "%4d:%02d", t / 60, t % 60);
-    s = func_001773F0(buf);
+    s = dicSetStr(buf);
     d = str;
     while (*s != 0xFFFF) {
         if (*s == 0xE5) {
@@ -31,5 +31,5 @@ void func_00234490(int t, int x, int y) {
     }
     d[0] = *s;
     d[1] = s[1];
-    func_001BEE60(str, x, y);
+    fontPrintStr(str, x, y);
 }

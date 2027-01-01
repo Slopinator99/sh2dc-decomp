@@ -3,19 +3,19 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 
 #define PL (D_3FF780)
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 void func_11FF20();
 void func_2794A0();
-s32 func_279410();
-void func_1208A0();
+s32 PlayerEventAnimeSuccessFrame();
+void shCharacterAnimePause();
 s32 func_1B57F0();
-void func_120940();
-s32 func_120A10();
+void shCharacterAnimeRestart();
+s32 shCharacterAnimeIsEnd();
 
 s32 func_01F26040(void) {
     s32 temp_v1;
@@ -27,19 +27,19 @@ s32 func_01F26040(void) {
         func_2794A0(0x4E21);
         ST(0x10);
     case 0x10:
-        if (func_279410() == 0) {
+        if (PlayerEventAnimeSuccessFrame() == 0) {
             break;
         }
-        func_1208A0(PL);
+        shCharacterAnimePause(PL);
         ST(0xF);
     case 0xF:
         if (func_1B57F0(0xB) == 0) {
             break;
         }
-        func_120940(PL);
+        shCharacterAnimeRestart(PL);
         ST(1);
     case 1:
-        if (func_120A10(PL) == 0) {
+        if (shCharacterAnimeIsEnd(PL) == 0) {
             break;
         }
         ST(0xD);

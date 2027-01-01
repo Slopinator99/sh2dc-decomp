@@ -5,7 +5,7 @@
 void func_11FF20();
 void func_2794A0();
 s32 func_1B57F0();
-s32 func_1B5C10();
+s32 EvSubItemGet();
 
 s32 func_01F25A40(void) {
     s32 temp_v1;
@@ -24,7 +24,7 @@ s32 func_01F25A40(void) {
         }
         break;
     case 9:
-        if (func_1B5C10(V2001(0x49, 0x46), 5) != 0) {
+        if (EvSubItemGet(V2001(0x49, 0x46), 5) != 0) {
             *(volatile s32 *)0x01137720 = 0xD;
             *(volatile s32 *)0x01137718 = 0;
         }

@@ -37,22 +37,22 @@ struct _anon_anime_0
 	float d[4][4];
 };
 
-float func_001751B0(float);
-float func_00175200(void *);
+float shAngleRegulate(float);
+float shAtanV(void *);
 
 inline float fabsf(register float x) {
     asm { abs.s x, x }
     return x;
 }
 
-s32 func_00149CD0(EnLOCAL_DATA *dp) {
+s32 enGetDownMotion(EnLOCAL_DATA *dp) {
     s8 *w;
     f32 a;
     s32 front;
     s32 r;
 
     w = M2C_FIELD(dp, s8 **, 0x20) + 0x110;
-    a = func_001751B0(func_00175200(w + 0x10) - M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34));
+    a = shAngleRegulate(shAtanV(w + 0x10) - M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34));
     front = (fabsf(a) > 1.5707964f) ? 0 : 1;
     switch (dp->last_atk) {
 #ifdef VERSION_2001

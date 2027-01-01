@@ -2,8 +2,8 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; typedef struct { s8 p0[8]; u16 w, h; s8 pC; u8 ofs; s8 pE[2]; u32 size; s8 p14[4]; u8 u18, u19, u1A, u1B, u1C, u1D; } Tex; typedef struct { u32 size; s8 p4[8]; u8 n, uD, w, h; u8 psm[0x20]; } Clu; typedef struct { s16 h0; u16 mode, h4, h6; s8 p8[0xC]; void *man; s8 p18[8]; Tex *tex; Clu *clu; s8 *tdat; s8 *cdat; Q q3[0x39]; Q pk[0x20]; } Tm; extern s8 D_002D4AA0[]; s32 func_00195B30(s8 *, s32); s32 func_00195B50(s8 *, s32);
-s32 func_00185CF0(Tm *tm, s32 slotno) {
+typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; typedef struct { s8 p0[8]; u16 w, h; s8 pC; u8 ofs; s8 pE[2]; u32 size; s8 p14[4]; u8 u18, u19, u1A, u1B, u1C, u1D; } Tex; typedef struct { u32 size; s8 p4[8]; u8 n, uD, w, h; u8 psm[0x20]; } Clu; typedef struct { s16 h0; u16 mode, h4, h6; s8 p8[0xC]; void *man; s8 p18[8]; Tex *tex; Clu *clu; s8 *tdat; s8 *cdat; Q q3[0x39]; Q pk[0x20]; } Tm; extern s8 D_002D4AA0[]; s32 sh2gfw_GetTexTBP0(s8 *, s32); s32 sh2gfw_GetSendingClutTBP0(s8 *, s32);
+s32 sh2gfw_SetSlot2Tex(Tm *tm, s32 slotno) {
     u32 kk;
     u32 bw_64;
     u32 tBP;
@@ -18,8 +18,8 @@ s32 func_00185CF0(Tm *tm, s32 slotno) {
     cl = tm->clu;
     bw_64 = (u32)(tx->w >> (tx->u1A ? 1 : 0)) >> 6;
     slotno = 5 - slotno;
-    tBP = func_00195B30(D_002D4AA0, slotno);
-    cBP = func_00195B50(D_002D4AA0, slotno);
+    tBP = sh2gfw_GetTexTBP0(D_002D4AA0, slotno);
+    cBP = sh2gfw_GetSendingClutTBP0(D_002D4AA0, slotno);
     pq[2].u[0] = slotno;
     pq[3].d[1] = 0x50;
     pq[3].d[0] = ((u64)tx->u18 << 56) | (((u64)bw_64 << 48) | (((u64)tBP << 32) | (((u64)bw_64 << 16) | ((u64)tx->u18 << 24))));

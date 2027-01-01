@@ -4,20 +4,20 @@
 #include "version.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_00145010();
-s32 func_001451B0();
-s32 func_001453B0();
-s32 func_00145410();
-s32 func_00145440();
-void func_00145540(void *, f32, f32, f32, f32);
+s32 enReduceHP();
+s32 enCheckDamage();
+s32 enCheckSpray();
+s32 enCheckDeath();
+s32 enSetHitBack();
+void enSetNewSize(void *, f32, f32, f32, f32);
 s32 func_001459D0();
-s32 func_00157B00();
-s32 func_00157B30();
+s32 enIKECheckNearPlayer();
+s32 enIKEGetDamageMotion();
 s32 func_00157EF0();
 
 #define B(o) M2C_FIELD(dp, s8 *, o)
 #define SC M2C_FIELD(dp, s8 **, 0x20)
-void func_00157340(s8 *dp) {
+void enIKECtrlDamage(s8 *dp) {
     s8 *sc;
     s32 k;
     f32 a;
@@ -36,8 +36,8 @@ void func_00157340(s8 *dp) {
                 if (k >= 8) {
                     B(0xDF) = 0;
                 }
-                func_00145010(dp);
-                if (func_00145410(dp) == 0) {
+                enReduceHP(dp);
+                if (enCheckDeath(dp) == 0) {
                     B(2) = 4;
                     B(3) = 0;
                     return;
@@ -50,16 +50,16 @@ void func_00157340(s8 *dp) {
                 M2C_FIELD(sc, f32 *, 0x138) *= 2.0f;
             }
         }
-        func_00145010(dp);
-        if (func_001453B0(dp) != 0) {
+        enReduceHP(dp);
+        if (enCheckSpray(dp) != 0) {
             M2C_FIELD(SC, s32 *, 0x16C) = 0;
             M2C_FIELD(SC, s32 *, 0x164) = 0;
             B(2) = 0xA;
             B(3) = 0;
             return;
         }
-        func_00157EF0(dp, func_00157B30(dp));
-        func_00145440(dp);
+        func_00157EF0(dp, enIKEGetDamageMotion(dp));
+        enSetHitBack(dp);
         M2C_FIELD(dp, f32 *, 0x60) *= 0.5f;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
         a = 150.0f; c = 400.0f; d = 600.0f; b = 500.0f;
@@ -69,12 +69,12 @@ void func_00157340(s8 *dp) {
         a = 150.0f;
         d = 600.0f;
 #endif
-        func_00145540(dp, a, b, c, d);
+        enSetNewSize(dp, a, b, c, d);
         B(3) += 1;
     }
-    if (func_001451B0(dp) != 0) {
-        func_00145010(dp);
-        func_00145440(dp);
+    if (enCheckDamage(dp) != 0) {
+        enReduceHP(dp);
+        enSetHitBack(dp);
         M2C_FIELD(dp, f32 *, 0x60) *= 0.5f;
     }
     if (M2C_FIELD(dp, s32 *, 0x14) == -1) {
@@ -87,8 +87,8 @@ void func_00157340(s8 *dp) {
         a = 150.0f;
         c = 500.0f;
 #endif
-        func_00145540(dp, a, b, c, d);
-        if (func_00145410(dp) != 0) {
+        enSetNewSize(dp, a, b, c, d);
+        if (enCheckDeath(dp) != 0) {
             func_001459D0(dp);
             B(2) = 0xA;
             B(3) = 0;
@@ -97,5 +97,5 @@ void func_00157340(s8 *dp) {
             B(3) = 0;
         }
     }
-    func_00157B00(dp);
+    enIKECheckNearPlayer(dp);
 }

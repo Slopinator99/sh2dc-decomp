@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 
-u32 func_00191920(void *dst, s32 c, u32 n) {
+u32 UtilMemSet(void *dst, s32 c, u32 n) {
     u32 a;
     s32 k;
 

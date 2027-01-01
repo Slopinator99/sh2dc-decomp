@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
 typedef float Mat[4][4];
-extern Mat *D_0039C960;
-float func_0025B310(void);
-float func_0025B320(void);
-void func_0025B1E0(Mat m);
-void func_0025B210(Mat m);
+extern Mat *_pWork;
+float HH_ClassWrapper_ViewingFrustumParamerter_NearZ_Get(void);
+float HH_ClassWrapper_ViewingFrustumParamerter_FarZ_Get(void);
+void HH_ClassWrapper_WorldViewMatrix_Get(Mat m);
+void HH_ClassWrapper_ViewScreenMatrix_Get(Mat m);
 void func_002BDEB0(Mat m);
 void func_002BDE48(Mat dst, Mat src);
 void func_002BDBB8(Mat dst, Mat a, Mat b);
@@ -17,10 +17,10 @@ void ViewFrustum_BoundingBox_ClipMatrix_Create(void) {
     Mat a;
     Mat b;
 
-    n = func_0025B310();
-    f = func_0025B320() - 200.0f;
-    func_0025B1E0(a);
-    func_0025B210(b);
+    n = HH_ClassWrapper_ViewingFrustumParamerter_NearZ_Get();
+    f = HH_ClassWrapper_ViewingFrustumParamerter_FarZ_Get() - 200.0f;
+    HH_ClassWrapper_WorldViewMatrix_Get(a);
+    HH_ClassWrapper_ViewScreenMatrix_Get(b);
     func_002BDEB0(m);
     w = 1500.0f;
     m[0][0] = 2.0f * b[0][0] / w;
@@ -29,5 +29,5 @@ void ViewFrustum_BoundingBox_ClipMatrix_Create(void) {
     m[2][3] = 1.0f;
     m[3][2] = -2.0f * (f * n) / (f - n);
     m[3][3] = 0.0f;
-    func_002BDBB8(D_0039C960[2], m, a);
+    func_002BDBB8(_pWork[2], m, a);
 }

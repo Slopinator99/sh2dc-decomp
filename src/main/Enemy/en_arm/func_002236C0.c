@@ -2,19 +2,19 @@
 /* enARMGetDamageMotion (src/Enemy/en_arm.c, beta debug symbols) */
 #include "enemy_work.h"
 #include "sub_character.h"
-float func_00175200(float *v);  /* shAtanV */
-float func_001751B0(float a);   /* shAngleRegulate */
+float shAtanV(float *v);  /* shAtanV */
+float shAngleRegulate(float a);   /* shAngleRegulate */
 
 inline float fabsf(register float x) {
     asm { abs.s x, x }
     return x;
 }
 
-int func_002236C0(EnLOCAL_DATA *e) {
+int enARMGetDamageMotion(EnLOCAL_DATA *e) {
     int side;
     int dir;
 
-    if (!(fabsf(func_001751B0(func_00175200(e->scp->battle.vec) - e->scp->rot.y)) <= 1.5707964f)) {
+    if (!(fabsf(shAngleRegulate(shAtanV(e->scp->battle.vec) - e->scp->rot.y)) <= 1.5707964f)) {
         side = 0;
     } else {
         side = 1;

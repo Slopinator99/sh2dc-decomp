@@ -34,22 +34,22 @@ struct _anon_anime_0
 {
 	float d[4][4];
 };
-void func_0011B900();
-void func_0011C630();
-void func_001207B0();
+void lower_lturn180_3d();
+void PlayerUpdateStatusStand3D();
+void shCharacterAnimeSpeedAdd_();
 extern unsigned char D_003FFCAC;
 extern float D_003FFD48;
 extern f32 D_003FF794;
 extern f32 D_003FF79C;
 
-void func_0011B900(SubCharacter *p) {
+void lower_lturn180_3d(SubCharacter *p) {
     f32 var_f1;
     f32 var_f20;
 
     if (D_003FFCAC == 8) {
         var_f20 = 4.712389f * D_003FFD48;
-        func_001207B0(p, 2, -0x400);
-        func_001207B0(p, 1, -0x400);
+        shCharacterAnimeSpeedAdd_(p, 2, -0x400);
+        shCharacterAnimeSpeedAdd_(p, 1, -0x400);
     } else {
         var_f20 = 5.4977875f * D_003FFD48;
     }
@@ -58,7 +58,7 @@ void func_0011B900(SubCharacter *p) {
     D_003FF79C += var_f20;
     p->rot.y -= var_f20;
     if (!(D_003FF79C < 3.1415927f)) {
-        func_0011C630(p);
+        PlayerUpdateStatusStand3D(p);
         p->rot.y = D_003FF794;
     }
     var_f1 = p->rot.y;

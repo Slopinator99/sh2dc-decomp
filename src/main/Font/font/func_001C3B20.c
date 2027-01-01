@@ -3,10 +3,10 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern char D_01148FC0[];
-extern s32 D_0116906C;
+extern s32 oddeven;
 extern s16 D_011699F0;
 extern u16 *D_01169F1C;
-s32 func_001BE150(u16);
+s32 fontLoad(u16);
 inline static u16 mk(u8 a, u8 b)
 {
   return a | ((u16) (((s16) b) << 8));
@@ -14,7 +14,7 @@ inline static u16 mk(u8 a, u8 b)
 
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-void func_001C3B20(void)
+void fontPreload(void)
 {
   u16 *str;
   u8 *sc;
@@ -26,7 +26,7 @@ void func_001C3B20(void)
   n = 0;
   str = *((u16 **) (D_01148FC0 + (o = 0x20F5C)));
   sc = ((*((s32 *) (D_01148FC0 + (o2 = 0x200AC)))) & 0x40) ? ((u8 *) str) : (0);
-  D_0116906C &= ~4;
+  oddeven &= ~4;
   for (;;)
   {
     if (sc)
@@ -56,8 +56,8 @@ void func_001C3B20(void)
     }
     if ((c <= 0x7FFE) && (c != 0))
     {
-      func_001BE150(c);
-      if (D_0116906C & 4)
+      fontLoad(c);
+      if (oddeven & 4)
       {
         break;
       }
@@ -70,7 +70,7 @@ void func_001C3B20(void)
     else
       if (c == 0x8000)
     {
-      D_0116906C |= 0x40;
+      oddeven |= 0x40;
       sc = (u8 *) str;
     }
     else
@@ -79,7 +79,7 @@ void func_001C3B20(void)
       if (sc)
       {
         str = (u16 *) (((s32) (sc + 1)) & (~1));
-        D_0116906C &= ~0x40;
+        oddeven &= ~0x40;
         sc = 0;
       }
       c = *(str++);

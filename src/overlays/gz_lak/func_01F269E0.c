@@ -3,10 +3,10 @@
 
 typedef struct { __int128 v; } Q16;
 typedef union { Q16 q; f32 f[4]; } V4;
-void func_21F810();
+void CharaDataLoadDemo();
 s32 func_2215F0();
-void func_1C6B10();
-s32 func_1D8F40();
+void fsSync();
+s32 CharaWorkCreate();
 void func_261180();
 extern s32 D_01F273D0;
 extern s32 D_3D3360;
@@ -21,16 +21,16 @@ void func_01F269E0(void) {
     Q16 *pq;
 
     if (!((*(volatile u32 *)0x011377DC >> 27) & 1)) {
-        func_21F810(&D_01F273D0, 0);
+        CharaDataLoadDemo(&D_01F273D0, 0);
         *(s32 *)0x01F27500 = func_2215F0(&D_3D3360, 0x200);
         *(s32 *)0x01F27508 = func_2215F0(&D_3D3378, 0x200);
-        func_1C6B10(0, -1);
+        fsSync(0, -1);
         pv = &v;
         pv->q.v = 0;
         v.f[1] += 1.5707964f;
         src = &D_01F27410;
         pq = &q;
         *pq = *src;
-        func_261180(func_1D8F40(0x10B, 0, pq, pv, 0), 0x36);
+        func_261180(CharaWorkCreate(0x10B, 0, pq, pv, 0), 0x36);
     }
 }

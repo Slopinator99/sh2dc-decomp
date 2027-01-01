@@ -1,8 +1,8 @@
 /* vcGetNowWatchPos (src/view/vc_main.c, beta debug symbols, exact) */
 #include "types.h"
 
-f32 func_001754F0(f32);
-f32 func_00175440(f32);
+f32 shCosF(f32);
+f32 shSinF(f32);
 extern f32 D_010F6EB0;
 extern f32 D_010F6EB4;
 extern f32 D_010F6E40[4];
@@ -17,10 +17,10 @@ void vcGetNowWatchPos(f32 *out) {
     register f32 *b;
     register f32 d;
 
-    s1 = func_001754F0(D_010F6EB0);
-    c1 = func_00175440(D_010F6EB0);
-    s2 = func_001754F0(D_010F6EB4);
-    c2 = func_00175440(D_010F6EB4);
+    s1 = shCosF(D_010F6EB0);
+    c1 = shSinF(D_010F6EB0);
+    s2 = shCosF(D_010F6EB4);
+    c2 = shSinF(D_010F6EB4);
     a = D_010F6E40;
     b = D_010F6E90;
     asm {

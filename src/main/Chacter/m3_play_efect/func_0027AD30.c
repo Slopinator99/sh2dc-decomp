@@ -7,19 +7,19 @@ typedef float f32; typedef double f64;
 typedef struct { f32 vol; s8 fr; s8 p[3]; } Si; typedef struct { Si s[4]; } Si4 __attribute__((aligned(16)));
 typedef struct { s32 p[2]; u32 x8; } Mt;
 typedef struct { u16 x0, x2; s16 x4; } An;
-extern SubCharacter *D_003FF780; extern Si4 D_003A6960; extern u8 D_003FF7F0, D_003FFCAC, D_003FFCB2, D_003FFCB7, D_003FFCB9, D_003FFCBC, D_003FFC0C[]; extern s8 D_003FFCB6; extern s32 D_003FF808, D_003FFA00, D_003FF9C0, D_003FF8B4; extern Mt *D_003FFA30, *D_003FF9F0; extern u16 D_003FFCAE; extern f32 D_003FFC14, D_003FFC90;
-An *func_00120DE0(SubCharacter *, s32); s32 func_00120B10(SubCharacter *, s32); void func_0027A0B0(SubCharacter *, u16, f32, s32); void func_00198FA0(s32, f32, f32 *, s32); void func_002872C0(s32); s32 func_00175770(void); f32 func_001757A0(void);
+extern SubCharacter *D_003FF780; extern Si4 D_003A6960; extern u8 D_003FF7F0, D_003FFCAC, D_003FFCB2, D_003FFCB7, D_003FFCB9, D_003FFCBC, D_003FFC0C[]; extern s8 D_003FFCB6; extern s32 D_003FF808, D_003FFA00, obj_outdoor_skelton, D_003FF8B4; extern Mt *D_003FFA30, *D_003FF9F0; extern u16 D_003FFCAE; extern f32 D_003FFC14, D_003FFC90;
+An *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); void shJamesSoundOn(SubCharacter *, u16, f32, s32); void SeCallPosChange(s32, f32, f32 *, s32); void shSdSeStop(s32); s32 shRandI(void); f32 shRandF(void);
 #define FR(a, b) si.s[0].fr = a; si.s[1].fr = b
 static inline s32 ne(f32 a, f32 b) { return a != b; }
 static inline s32 le(f32 a, f32 b) { return a <= b; }
 static inline s32 ge(f32 a, f32 b) { return a >= b; }
 static inline s32 lt(f32 a, f32 b) { return a < b; }
 static inline s32 ge2(f32 a, f32 b) { if (a < b) return 0; return 1; }
-void func_0027AD30(void) {
+void PlayerCheckSoundUpper(void) {
     An *anim; s32 i; u16 se; u16 se2; u32 mat; s16 frame; Si4 si; f32 zf; s32 b1;
-    anim = func_00120DE0(D_003FF780, 1);
+    anim = shCharacterAnimeGetInfo_(D_003FF780, 1);
     si = D_003A6960;
-    frame = func_00120B10(D_003FF780, 1);
+    frame = shCharacterAnimeFrameGet_(D_003FF780, 1);
     se = se2 = 0;
     switch (D_003FF7F0) {
     case 9: case 0xB: case 0xA: if (D_003FFCAC == 8) { se2 = se = 0x2B3B; } break;
@@ -27,9 +27,9 @@ void func_0027AD30(void) {
     case 0x15: se = 0x2B0A; break;
     case 0x1C:
         switch (D_003FFCAC) {
-        case 5: se = 0x2B13; se2 = (func_00175770() & 1) ? 0x2B0A : 0x2B0B; break;
-        case 6: se = 0x2B13; se2 = (func_00175770() & 1) ? 0x2B0A : 0x2B0B; break;
-        case 8: se = 0x2B1F; se2 = (func_00175770() & 1) ? 0x2B0A : 0x2B0B; break;
+        case 5: se = 0x2B13; se2 = (shRandI() & 1) ? 0x2B0A : 0x2B0B; break;
+        case 6: se = 0x2B13; se2 = (shRandI() & 1) ? 0x2B0A : 0x2B0B; break;
+        case 8: se = 0x2B1F; se2 = (shRandI() & 1) ? 0x2B0A : 0x2B0B; break;
         case 1: switch (anim->x0) { case 0xD1: case 0xD2: se = 0x2B15; break; } break;
         case 2: switch (anim->x0) { case 0x104: se = 0x2B3C; break; default: se = 0x2B2D; break; } break;
         case 3: if (anim->x0 == 0x130) se = 0x2B2A; break;
@@ -37,7 +37,7 @@ void func_0027AD30(void) {
         }
         break;
     case 0x12: case 0x13:
-        if (D_003FF7F0 == 0x12) { if (D_003FFA00 == 1) mat = D_003FFA30->x8; } else { if (D_003FF9C0 == 1) mat = D_003FF9F0->x8; }
+        if (D_003FF7F0 == 0x12) { if (D_003FFA00 == 1) mat = D_003FFA30->x8; } else { if (obj_outdoor_skelton == 1) mat = D_003FF9F0->x8; }
         switch (mat) {
         case 12: se = 0x2B02; break;
         case 0: se = 0x2B02; break;
@@ -65,13 +65,13 @@ void func_0027AD30(void) {
     case 0x19:
         if (D_003FFCB7 != 0) { se = 0x2B10; switch (D_003FF780->battle.id) { case V2001(0x33, 0x2D): se2 = 0x3EF8; break; case V2001(0x37, 0x31): se2 = 0x3EFA; break; } }
         else {
-            switch (func_00175770() % 3) { case 0: se = 0x2B0C; break; case 1: se = 0x2B0D; break; case 2: se = 0x2B0E; break; }
+            switch (shRandI() % 3) { case 0: se = 0x2B0C; break; case 1: se = 0x2B0D; break; case 2: se = 0x2B0E; break; }
             switch (D_003FF780->battle.id) {
             case V2001(0x2C, 0x26): case V2001(0x2D, 0x27): case V2001(0x2E, 0x28): case V2001(0x2F, 0x29): case V2001(0x30, 0x2A): case V2001(0x31, 0x2B): case V2001(0x43, 0x3D): se2 = 0x2B3D; break;
             case V2001(0x32, 0x2C): se2 = 0x3EF9; break;
             case V2001(0x38, 0x32): se2 = 0x3EFB; break;
-            case V2001(0x3C, 0x36): se2 = (func_00175770() & 1) ? 0x484A : 0x484B; break;
-            case V2001(0x41, 0x3B): se2 = (func_00175770() & 1) ? 0x49A8 : 0x49A9; break;
+            case V2001(0x3C, 0x36): se2 = (shRandI() & 1) ? 0x484A : 0x484B; break;
+            case V2001(0x41, 0x3B): se2 = (shRandI() & 1) ? 0x49A8 : 0x49A9; break;
             }
         }
         break;
@@ -89,19 +89,19 @@ void func_0027AD30(void) {
         case 5:
             if (anim->x4 > 0) {
                 switch (D_003FFCB2) { case 3: if (D_003FFCB9) { FR(7, 7); } else { FR(0xB, 0xB); } se2++; break; case 4: if (D_003FFCB9) { FR(7, 7); } else { FR(0xA, 0xA); } break; }
-                si.s[0].vol = 0.9f; si.s[1].vol = 0.7 * func_001757A0();
+                si.s[0].vol = 0.9f; si.s[1].vol = 0.7 * shRandF();
             }
             break;
         case 6:
             if (anim->x4 > 0) {
                 switch (D_003FFCB2) { case 5: FR(8, 7); se2++; break; case 3: if (D_003FFCB9) { FR(2, 2); } else { FR(8, 8); } se2++; break; case 4: if (D_003FFCB9) { FR(9, 9); } else { FR(0xF, 0xD); } break; }
-                si.s[0].vol = 0.9f; si.s[1].vol = 0.7 * func_001757A0();
+                si.s[0].vol = 0.9f; si.s[1].vol = 0.7 * shRandF();
             }
             break;
         case 8:
             if (anim->x4 > 0) {
                 switch (D_003FFCB2) { case 3: if (D_003FFCB6 == 0) { FR(8, 8); } else { FR(0xB, 0xB); } se2++; break; case 4: if (D_003FFCB6 == 0) { FR(0x11, 0x11); } else { FR(0x12, 0x12); } break; }
-                si.s[0].vol = 0.9f; si.s[1].vol = 0.7 * func_001757A0();
+                si.s[0].vol = 0.9f; si.s[1].vol = 0.7 * shRandF();
             }
             break;
         }
@@ -117,7 +117,7 @@ void func_0027AD30(void) {
     for (i = 0; i < 4; i++) { 
         if (si.s[i].fr >= 0 && frame >= 0) {
             if (frame >= si.s[i].fr) {
-                if (D_003FFC0C[i] == 0) { Si *p = &si.s[i]; { s32 n = i == 1 ? se2 : se; func_0027A0B0(D_003FF780, n, (*p).vol, 0); } if ((*p).vol > 0.6f) D_003FFCBC = 1; }
+                if (D_003FFC0C[i] == 0) { Si *p = &si.s[i]; { s32 n = i == 1 ? se2 : se; shJamesSoundOn(D_003FF780, n, (*p).vol, 0); } if ((*p).vol > 0.6f) D_003FFCBC = 1; }
                 D_003FFC0C[i] = 1;
             } else D_003FFC0C[i] = 0;
         }
@@ -126,14 +126,14 @@ void func_0027AD30(void) {
         if (D_003FFCB6 == -1) {
             if (D_003FFC14) {
                 D_003FFC14 -= 0.07f;
-                { f32 *q = (f32 *)(ShVec4 *)&D_003FF780->pos; func_00198FA0(0x2B24, D_003FFC14, q, 0); }; { f32 *q = (f32 *)(ShVec4 *)&D_003FF780->pos; func_00198FA0(0x2B25, D_003FFC14, q, 0); };
+                { f32 *q = (f32 *)(ShVec4 *)&D_003FF780->pos; SeCallPosChange(0x2B24, D_003FFC14, q, 0); }; { f32 *q = (f32 *)(ShVec4 *)&D_003FF780->pos; SeCallPosChange(0x2B25, D_003FFC14, q, 0); };
                 if (D_003FFC14 <= 0.0f) D_003FFC14 = 0.0f;
-            } else { func_002872C0(0x2B24); func_002872C0(0x2B25); }
+            } else { shSdSeStop(0x2B24); shSdSeStop(0x2B25); }
         }
         if (D_003FFC14 > 0.6f) D_003FFCBC = 1;
     }
     if (D_003FFCAC == 4) {
-        if (D_003FFCB6 == -1 || D_003FFCAE == 0) { func_002872C0(0x2B27); D_003FFC14 = 0.0f; }
-        else { f32 v; s32 b; b = ge(D_003FFC90, 10.0f); if (b) v = 0.5f; else v = 0.1f * (0.5f * D_003FFC90); { f32 *q = (f32 *)(ShVec4 *)&D_003FF780->pos; func_00198FA0(0x2B27, v, q, 0); }; }
+        if (D_003FFCB6 == -1 || D_003FFCAE == 0) { shSdSeStop(0x2B27); D_003FFC14 = 0.0f; }
+        else { f32 v; s32 b; b = ge(D_003FFC90, 10.0f); if (b) v = 0.5f; else v = 0.1f * (0.5f * D_003FFC90); { f32 *q = (f32 *)(ShVec4 *)&D_003FF780->pos; SeCallPosChange(0x2B27, v, q, 0); }; }
     }
 }

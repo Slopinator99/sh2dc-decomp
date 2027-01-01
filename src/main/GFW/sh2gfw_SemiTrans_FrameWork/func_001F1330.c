@@ -10,9 +10,9 @@ extern s32 D_011C1530; /* double-buffer index */
 extern int D_011C16B8;
 extern s32 D_011C16C4;
 
-void func_001F1400();
-void func_001F14E0();
-void func_001F16F0();
+void MakePacketTemplate();
+void TrimSet_Packet_SprtoMemBuff();
+void Transfer_Vu0toSpr();
 
 static s32 Kick_Vu0TransCalcPacket(void) {
     s32 temp_a1;
@@ -36,22 +36,22 @@ static s32 Kick_Vu0TransCalcPacket(void) {
     return M2C_FIELD(temp_a1, u8 *, 0x13) & 1;
 }
 
-void func_001F1A40(void *p) {
+void Exec_Calc_Sort(void *p) {
     s32 last;
 
     last = Kick_Vu0TransCalcPacket();
-    func_001F1400(p);
+    MakePacketTemplate(p);
     while (last == 0) {
-        func_001F16F0();
+        Transfer_Vu0toSpr();
         last = Kick_Vu0TransCalcPacket();
-        func_001F14E0();
+        TrimSet_Packet_SprtoMemBuff();
     }
-    func_001F16F0();
+    Transfer_Vu0toSpr();
     D_011C1530 ^= 1;
     do {
 
     } while (*(volatile s32 *)0x1000D400 & 0x100);
-    func_001F14E0();
+    TrimSet_Packet_SprtoMemBuff();
     do {
 
     } while (*(volatile s32 *)0x1000D000 & 0x100);

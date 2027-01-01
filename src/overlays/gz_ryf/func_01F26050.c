@@ -4,29 +4,29 @@
 void func_11FF20();
 void func_2794A0();
 s32 func_1B57F0();
-void func_1F0D00(s32, f32);
-s32 func_1B6050();
-s32 func_1F0F30();
-void func_1B6990();
-void func_1B61C0();
+void ScreenEffectFadeStart(s32, f32);
+s32 EvSubFileLoadAndFadeOut();
+s32 ScreenEffectFadeCheck();
+void EvSubPictureStart();
+void EvSubPictureDisplayOnly();
 void func_1B69D0();
-void func_1B6950();
+void EvSubPictureFilter();
 s32 func_1D1100(s32, u64);
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 extern volatile u32 D_11377B8;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 s32 func_1EC130();
-void func_25D940();
-void func_1B6970();
-s32 func_1C6B10();
-void func_198A60(s32, f32, s32);
-extern volatile u32 D_11377D0;
+void FcRead();
+void EvSubPictureInit();
+s32 fsSync();
+void SeCall(s32, f32, s32);
+extern volatile u32 layer_adr;
 typedef struct { s16 a; s16 b; } Pair;
 extern Pair D_01F296F0[];
 extern s16 D_01F29770[];
@@ -34,8 +34,8 @@ extern u32 D_1137C60[];
 extern u16 D_1137C6C[];
 extern u16 D_1137B90[];
 extern volatile u32 D_11377E4;
-s32 func_1B58C0();
-s32 func_1C42C0();
+s32 EvSubQuestion();
+s32 fontGetStatus();
 extern u32 D_11377B0[];
 #define FLAGS D_11377B0
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
@@ -56,18 +56,18 @@ s32 func_01F26050(void) {
         ST(0xA);
         break;
     case 0xA:
-        if (func_1B58C0(0xA) == 0) {
+        if (EvSubQuestion(0xA) == 0) {
             break;
         }
-        if (func_1C42C0() == 0) {
-            func_1F0D00(2, 0.0f);
+        if (fontGetStatus() == 0) {
+            ScreenEffectFadeStart(2, 0.0f);
             ST(4);
         } else {
             ST(0xD);
         }
         break;
     case 4:
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
         for (i = 0; (a = D_01F296F0[i].a) != 0; i++) {
@@ -87,8 +87,8 @@ s32 func_01F26050(void) {
             *q = 0;
         }
         D_11377E4 &= ~0x40000000;
-        func_198A60(0x2B21, 1.0f, 0);
-        func_1F0D00(4, 0.0f);
+        SeCall(0x2B21, 1.0f, 0);
+        ScreenEffectFadeStart(4, 0.0f);
         ST(0xD);
         break;
     case 0xD:

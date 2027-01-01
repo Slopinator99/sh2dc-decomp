@@ -2,15 +2,15 @@
 #include "types.h"
 
 typedef struct { s32 pad[37]; f32 f94; } Obj;
-Obj *func_241150(void);
-s32 func_1BDA30(void);
+Obj *Get_NowDrawEnvData(void);
+s32 DramaDemoNumber(void);
 
 void func_01F25A80(void) {
     Obj *p;
     f32 f;
 
-    p = func_241150();
-    switch (func_1BDA30()) {
+    p = Get_NowDrawEnvData();
+    switch (DramaDemoNumber()) {
     case 0x30:
     case 0x31:
     case 0x32:

@@ -4,7 +4,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern u64 *D_0064D810; void func_00176040(u64, s32, s32, s32); void func_001761E0(u64, s32); void func_001760A0(void); s32 func_00201360(s32); s32 func_00201370(s32);
+extern u64 *D_0064D810; void spkOpenDGiftag(u64, s32, s32, s32); void spkCloseOpenDGiftag(u64, s32); void spkCloseGiftag(void); s32 func_00201360(s32); s32 func_00201370(s32);
 static inline void PP(register u64 x) {
     register u64 *p;
     p = D_0064D810;
@@ -24,7 +24,7 @@ typedef union { u64 d; f64 f; } PkU;
 #define XYA(x, y, z) { u64 a_; u64 c_; a_ = (s64)func_00201360(x) | ((s64)func_00201370(y) << 16) | ((s64)func_00201360(z) << 32); c_ = 0xFF00000000000000LL; P(a_ | c_); }
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-void func_001E9480(s32 num) {
+void look_blackscr(s32 num) {
     s32 i;
     s32 j;
     s32 y;
@@ -33,18 +33,18 @@ void func_001E9480(s32 num) {
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 8; j++) {
             if (num == 0) {
-                func_00176040(0x1000000000008000LL, 0xE, 0xFFFF0001, 0);
+                spkOpenDGiftag(0x1000000000008000LL, 0xE, 0xFFFF0001, 0);
                 P(0x30000);
                 P(0x47);
-                func_001761E0(0x4400000000008000LL, 0x4410);
+                spkCloseOpenDGiftag(0x4400000000008000LL, 0x4410);
             } else {
-                func_00176040(0x4400000000008000LL, 0x4410, 0x80000001, 0);
+                spkOpenDGiftag(0x4400000000008000LL, 0x4410, 0x80000001, 0);
             }
             P(6);
             P(0x80000000);
             XYA((x = i * 64) - 0x100, (y = j * 64) - 0x100, -0x64);
             XYZ(x - 0xC0, y - 0xC0, -0x64);
-            func_001760A0();
+            spkCloseGiftag();
         }
     }
 }

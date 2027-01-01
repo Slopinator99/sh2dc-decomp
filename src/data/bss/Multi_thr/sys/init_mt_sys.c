@@ -2,11 +2,11 @@
 #include "types.h"
 
 u8 D_0058B4E8[8];
-u8 D_0058B4F8[8];
+u8 execEnv_cdvd_media_type[8];
 u8 D_0058B500[8];
 u8 D_0058B508[8];
 u8 D_0058B510[8];
-u8 D_0058B518[8];
+u8 execEnv_verbose_level[8];
 u8 D_0058B520[8];
 char D_0116AE40[8192];
 char D_0116CE40[8192];

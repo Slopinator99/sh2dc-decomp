@@ -15,7 +15,7 @@ extern volatile u32 D_11377BC;
 extern u32 D_11377B0[];
 extern s32 D_1F28228[];
 s32 func_1D1100(s32, u64);
-void func_198A60(s32, f32, s32);
+void SeCall(s32, f32, s32);
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
 /* usefloatacc off: the original squares and adds without mula/madd. n is both the bit index and the second loop's
@@ -56,7 +56,7 @@ s32 func_01F265F0(void) {
         n = i + (D_01F28220 * 5 + 0x7E);
         D_11377B0[n >> 5] |= 1 << (n & 0x1F);
         D_1F28228[D_01F28220] = 0;
-        func_198A60(0x3E89, 1.0f, (2 - i) * 16);
+        SeCall(0x3E89, 1.0f, (2 - i) * 16);
     } else {
         for (n = 0; n < 3; n++) {
             if (BIT(D_11377B0, i + (n * 5 + 0x7E))) {

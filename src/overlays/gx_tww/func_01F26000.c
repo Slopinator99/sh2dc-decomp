@@ -6,9 +6,9 @@
 void func_11FF20();
 void func_2794A0();
 s32 func_1B57F0();
-void func_279840();
-s32 func_279A00();
-void func_279A80();
+void PlayerEventMove();
+s32 PlayerEventMoveIsEnd();
+void PlayerEventMoveCancel();
 extern s32 D_1F2E9E0;
 
 s32 func_01F26000(void) {
@@ -31,14 +31,14 @@ s32 func_01F26000(void) {
         }
         break;
     case 0x1B:
-        func_279840(&D_1F2E9E0);
-        if (func_279A00() != 0) {
+        PlayerEventMove(&D_1F2E9E0);
+        if (PlayerEventMoveIsEnd() != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
         func_11FF20(PL, 0);
-        func_279A80();
+        PlayerEventMoveCancel();
         return 1;
     }
     return 0;

@@ -2,7 +2,7 @@
 #pragma global_optimizer off
 #include "types.h"
 
-s32 func_001D0BC0(u8);
+s32 dbfntlocate(u8);
 s32 func_001D0FC0(u8 *p, u64 m)
 {
   s32 r;
@@ -23,6 +23,6 @@ s32 func_001D0FC0(u8 *p, u64 m)
     }
 
   }
-  r = func_001D0BC0(r);
+  r = dbfntlocate(r);
   return r;
 }

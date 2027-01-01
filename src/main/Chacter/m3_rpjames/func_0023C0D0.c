@@ -14,7 +14,7 @@ extern Vec4 D_003FF870;
 extern Vec4 D_003FF880;
 extern Vec4 D_003FF890;
 
-void func_0023C0D0(void) {
+void shGetJamesLightPos_Calc_Reverse(void) {
     switch (D_011F5318) {
     case 0:
         D_003FF860.v[0] = D_011F5320 + (D_011F5320 - D_003FF820.v[0]);

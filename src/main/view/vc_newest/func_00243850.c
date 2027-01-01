@@ -18,7 +18,7 @@ typedef struct {
     VcRoad *road;       /* 0xAA30 */
     int mode;           /* 0xAA34 */
 } VcWork;
-float func_001751B0(float a);           /* shAngleRegulate */
+float shAngleRegulate(float a);           /* shAngleRegulate */
 extern unsigned short D_010F6DD8;
 
 inline float fabsf(register float x) {
@@ -26,11 +26,11 @@ inline float fabsf(register float x) {
     return x;
 }
 
-void func_00243850(VcWork *vc) {
+void vcWarpForFixAngCam(VcWork *vc) {
     float a;
 
-    a = func_001751B0(vc->road->ang + vc->x1EC);
-    if (fabsf(func_001751B0(vc->ang - a)) < 2.3561945f) {
+    a = shAngleRegulate(vc->road->ang + vc->x1EC);
+    if (fabsf(shAngleRegulate(vc->ang - a)) < 2.3561945f) {
         return;
     }
     if (vc->road->type != 1) {

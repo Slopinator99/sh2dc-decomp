@@ -2,9 +2,9 @@
 #include "version.h"
 #include "sub_character.h"
 /* Memory-card save: builds the save image (header, player position, option/game/item data). */
-void func_00175B70(void *p, int n);                 /* memset 0 */
+void shQzero(void *p, int n);                 /* memset 0 */
 void *func_002984B8(void *, const void *, unsigned int); /* memcpy */
-void func_002433D0(void *p);
+void shCharacterSetSaveData(void *p);
 extern unsigned short D_011F3334;
 extern int D_011F3330;
 extern float D_011F3340[4];
@@ -24,7 +24,7 @@ void func_00237BB0(void) {
     register float *s;
     register float *d;
 
-    func_00175B70(&D_011F3330, 0x1FC0);
+    shQzero(&D_011F3330, 0x1FC0);
     D_011F3330 = 5;
     D_011F3334 = n;
     s = &D_003FF780->pos.x;
@@ -40,5 +40,5 @@ void func_00237BB0(void) {
     func_002984B8(D_011F33E4, D_011377B0, 0x4A0);
     func_002984B8(D_011F3884, D_01137C60, V2001(0x3C, 0x38));
     func_002984B8(D_011F4D00, D_01180070, 0x60);
-    func_002433D0(D_011F38C0);
+    shCharacterSetSaveData(D_011F38C0);
 }

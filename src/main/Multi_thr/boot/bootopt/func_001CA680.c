@@ -16,12 +16,12 @@ typedef struct {
     BootOpt *opt[62];
 } BootOptIndex;
 
-extern BootOpt D_00366680[];
+extern BootOpt BootOptItemList[];
 extern BootOptIndex D_0117F640;
 extern char *D_01F25430;
 extern int D_003AE694;
 
-int func_001914A0(char *dst, char *src, int n);
+int UtilStrCpyL(char *dst, char *src, int n);
 int func_002973E8(int argc, char **argv, char *opts);
 
 static int key_index(int a0) {
@@ -49,14 +49,14 @@ void BootOptGet(int argc, char **argv) {
     char *arg;
 
     left = 0xFF;
-    o = D_00366680;
+    o = BootOptItemList;
     p = opts;
     while (left > 0 && o->var != 0) {
         k = o->key;
         k = key_index(k);
         if (k >= 0) {
             idx.opt[k] = o;
-            n = func_001914A0(p, &o->key, left);
+            n = UtilStrCpyL(p, &o->key, left);
             p += n;
             left -= n;
         }

@@ -2,9 +2,9 @@
 #include "version.h"
 #include "sub_character.h"
 /* MariaUpdateStatusInitial (src/Chacter/m3_maria_sub.c, beta debug symbols) */
-int func_00125F80(SubCharacter *o);
-SubCharacter *func_00126850(SubCharacter *o, int a);
-extern SubCharacter *D_011C1900;
+int shBattleCheckTargetChara(SubCharacter *o);
+SubCharacter *shBattleGetTargetChara(SubCharacter *o, int a);
+extern SubCharacter *pmaria_sub_status_flag;
 extern SubCharacter *D_003FF780;
 extern unsigned char D_011C1C92;
 extern unsigned char D_011C1C91;
@@ -18,14 +18,14 @@ extern int D_011C1D88;
 extern float D_011C1C6C;
 extern float D_011C1D80;
 
-void func_0020D6C0(SubCharacter *o) {
+void MariaUpdateStatusInitial(SubCharacter *o) {
     register float *b;
     register float *a;
     register float d;
 
-    D_011C1C92 = func_00125F80(D_011C1900);
+    D_011C1C92 = shBattleCheckTargetChara(pmaria_sub_status_flag);
     D_011C1C91 = D_003FFCA4;
-    D_011C1C50 = func_00126850(D_011C1900, 0);
+    D_011C1C50 = shBattleGetTargetChara(pmaria_sub_status_flag, 0);
     a = &D_003FF780->pos.x;
     b = &o->pos.x;
     asm {

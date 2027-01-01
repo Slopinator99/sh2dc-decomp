@@ -86,31 +86,31 @@ struct Object_Instance
 	Object_Instance* pPrev;
 	Object_Instance* pNext;
 };
-unsigned int func_0024AD10();
-unsigned int func_0024AE50();
-unsigned int func_0024AFE0();
-void func_0025B9F0();
-void func_0025BA10();
+unsigned int ImpactManager();
+unsigned int InstanceManager();
+unsigned int InstanceCreateSuppressEnvironment_Initialize();
+void HH_DBG_Wrapper_T0_COUNT_Get();
+void HH_DBG_Wrapper_T0_COUNT_Delta();
 
 typedef struct { char pad[0x50]; u32 Enable; u32 Step; } OGI;
 
-u32 func_0024BA40(OGI *pInfo) {
+u32 Object_Group_Manager(OGI *pInfo) {
     u32 result = 0;
 
     if (pInfo != NULL) {
         switch (pInfo->Step) {
         case 0:
-            func_0024AFE0(pInfo);
+            InstanceCreateSuppressEnvironment_Initialize(pInfo);
             pInfo->Step = 1;
             result = 1;
             break;
         case 1:
             if (pInfo->Enable != 0) {
-                func_0024AD10(pInfo);
-                func_0024AFE0(pInfo);
-                func_0025B9F0();
-                func_0024AE50(pInfo);
-                func_0025BA10();
+                ImpactManager(pInfo);
+                InstanceCreateSuppressEnvironment_Initialize(pInfo);
+                HH_DBG_Wrapper_T0_COUNT_Get();
+                InstanceManager(pInfo);
+                HH_DBG_Wrapper_T0_COUNT_Delta();
             }
             result = 1;
             break;

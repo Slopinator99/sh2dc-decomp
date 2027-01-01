@@ -4,10 +4,10 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern SubCharacter *D_003FF780; extern u32 D_011377B4, D_011377C0, D_011377BC, D_011377CC;
-void func_001BA7B0(u16 *, s32, f32, f32);
+void BlockNumber(u16 *, s32, f32, f32);
 s32 func_0028B680(void) {
     u16 id[8];
-    func_001BA7B0(id, 0, D_003FF780->pos.x, D_003FF780->pos.z);
+    BlockNumber(id, 0, D_003FF780->pos.x, D_003FF780->pos.z);
     switch (id[0]) {
     case 0x36: return (D_011377B4 >> 11) & 1;
     case 0x12: return (D_011377B4 >> 15) & 1;

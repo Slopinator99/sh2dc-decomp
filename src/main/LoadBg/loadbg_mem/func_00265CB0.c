@@ -126,9 +126,9 @@ union fsFileIndex
 	_anon_data_bg_1 index;
 	unsigned long long pack;
 };
-int func_00265CB0();
+int _loadBgMem_ClearRequest();
 
-s32 func_00265CB0(_loadBgMem_LoadCtrl *ctrl) {
+s32 _loadBgMem_ClearRequest(_loadBgMem_LoadCtrl *ctrl) {
     _loadBgMem_UnitR *u;
     s32 i;
     s32 n;

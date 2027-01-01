@@ -4,7 +4,7 @@ extern Q D_002D7420;
 void func_002BCCB8(void *, u128);
 void func_002BCED0(void *, int, long);
 void func_002BCCD0(void *);
-void func_0018BA10(void *a0) {
+void shLensFlareSetAlphaEnvironment(void *a0) {
     Q q;
     q = D_002D7420;
     func_002BCCB8(a0, *(u128 *)&q);

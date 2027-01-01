@@ -4,8 +4,8 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 cur, tgt, a, b; } Pt4; void func_00147170(f32 *, f32); f32 func_00206960(void); void func_00143BA0(EnLOCAL_DATA *, s32); f32 func_00143CA0(EnLOCAL_DATA *); void func_001755A0(f32 *, f32, f32); f32 func_00145B00(EnLOCAL_DATA *); f32 func_001758C0(f32, f32); void func_00147290(EnLOCAL_DATA *);
-void func_00143870(EnLOCAL_DATA *dp) {
+typedef struct { f32 cur, tgt, a, b; } Pt4; void enMoveAngle(f32 *, f32); f32 shGetDT(void); void func_00143BA0(EnLOCAL_DATA *, s32); f32 func_00143CA0(EnLOCAL_DATA *); void shSinCosV_Scale(f32 *, f32, f32); f32 enGetPlayerDirection(EnLOCAL_DATA *); f32 shSway1f(f32, f32); void enMoveExec(EnLOCAL_DATA *);
+void enBOSMoveExec(EnLOCAL_DATA *dp) {
     f32 d;
     Pt4 tpath;
     s32 mode;
@@ -18,8 +18,8 @@ void func_00143870(EnLOCAL_DATA *dp) {
             dp->u.bos.rot_speed = k + dp->u.bos.rot_add;
         }
         dp->path.markangle = dp->path.angle + dp->u.bos.rot_speed;
-        func_00147170(&dp->path.angle, 0.034906585f);
-        d = 250.0f * func_00206960();
+        enMoveAngle(&dp->path.angle, 0.034906585f);
+        d = 250.0f * shGetDT();
         s = dp->u.bos.move_speed;
         if (dp->anim == 8) {
             s -= d;
@@ -38,18 +38,18 @@ void func_00143870(EnLOCAL_DATA *dp) {
             }
         }
         dp->u.bos.move_speed = s;
-        func_001755A0((f32 *)&dp->vec, dp->path.angle, s);
+        shSinCosV_Scale((f32 *)&dp->vec, dp->path.angle, s);
     }
     if (dp->anim != 4) {
-        tpath.tgt = func_00145B00(dp);
+        tpath.tgt = enGetPlayerDirection(dp);
         tpath.cur = dp->scp->rot.y;
-        func_00147170(&tpath.cur, 0.017453292f);
+        enMoveAngle(&tpath.cur, 0.017453292f);
         dp->scp->rot.y = tpath.cur;
     }
     if (mode != 0) {
         add = 0.2f * (-17500.0f - dp->scp->pos.y);
     } else {
-        add = func_001758C0(-250.0f, 0.1f);
+        add = shSway1f(-250.0f, 0.1f);
     }
     dp->u.bos.y_speed = 0.98f * (dp->u.bos.y_speed + add - 0.01f * (dp->scp->pos.y - -17500.0f));
     if ((dp->scp->pos.y < -17700.0f && dp->u.bos.y_speed < 0.0f) || (dp->scp->pos.y >= -17300.0f && dp->u.bos.y_speed > 0.0f)) {
@@ -58,5 +58,5 @@ void func_00143870(EnLOCAL_DATA *dp) {
     if (dp->scp->pos.y <= -17300.0f || dp->u.bos.y_speed < 0.0f) {
         dp->vec[1] = dp->u.bos.y_speed;
     }
-    func_00147290(dp);
+    enMoveExec(dp);
 }

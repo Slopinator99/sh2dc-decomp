@@ -2,7 +2,7 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_001B5BB0(s32 arg0, s32 arg1) {
+s32 ItemUseSeTiming(s32 arg0, s32 arg1) {
     switch (arg0) {
     case V2001(0x3B, 0x38):
     case V2001(0x3C, 0x39):

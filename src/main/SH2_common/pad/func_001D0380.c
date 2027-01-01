@@ -9,9 +9,9 @@ extern u8 D_0117FDB0[2][64];
 extern u8 D_0117FE30[2][64];
 extern f32 D_0117FDA0[2];
 extern s32 D_0117FD98;
-f32 func_00206960(void);
+f32 shGetDT(void);
 void func_00192710(u32, s32, u8 *);
-void func_001C8E50(u8 *);
+void shSysKeyNormalize(u8 *);
 void func_001D07B0(u8 *, u8 *);
 s32 func_001D09A0(s32);
 s32 func_001D0FC0(u8 *, s32);
@@ -19,7 +19,7 @@ void func_001D0C20(u8 *);
 s32 func_001D1100(s32, s32);
 void func_001EA410(char *, ...);
 
-void func_001D0380(void) {
+void shPadSet(void) {
     u32 on;
     s32 pad;
     u32 press;
@@ -37,12 +37,12 @@ void func_001D0380(void) {
     u8 *old;
     f32 *rp;
 
-    rate = func_00206960();
+    rate = shGetDT();
     pad = 0;
     for (; pad < 2; ) {
         raw = D_01180030[pad];
         func_00192710(pad, 0, raw);
-        func_001C8E50(raw);
+        shSysKeyNormalize(raw);
         off = 64 * pad;
         key = D_0117FFB0[0] + off;
         func_001D07B0(key, raw);

@@ -2,27 +2,27 @@
 #include "types.h"
 #include "version.h"
 
-void func_001999B0();
-int func_001B8E10();
-unsigned int func_001DAA30();
-int func_0025D940();
-void func_00287580();
-void* func_00287790();
-extern s32 D_002E1BC0[];
+void SeSoundEffect3dLoad();
+int RoomNameJms();
+unsigned int dbFlag();
+int FcRead();
+void shSd3dAllStop();
+void* shSd3dAdrs();
+extern s32 se_2d_manage_data[];
 extern u32 D_011377CC;
 extern s32 D_010F18D0;
 typedef struct { s32 v; s8 pad[0x2C]; } S30;
 extern S30 D_010F18F0[];
 extern u8 D_012361E0;
 
-void func_001999B0(s32 data) {
+void SeSoundEffect3dLoad(s32 data) {
     s32 temp_v0;
     s32 var_a0;
     s32 var_s0;
 
     var_s0 = data;
-    if (func_001DAA30(1) == 0) {
-        temp_v0 = func_001B8E10();
+    if (dbFlag(1) == 0) {
+        temp_v0 = RoomNameJms();
         if (var_s0 == 0) {
             switch (D_012361E0) {
             case 0x4:
@@ -161,11 +161,11 @@ void func_001999B0(s32 data) {
         }
         if ((var_s0 != 0) && (var_s0 != D_010F18D0)) {
             D_010F18D0 = var_s0;
-            func_00287580();
+            shSd3dAllStop();
             for (var_a0 = 0; var_a0 < 8; var_a0++) {
                 D_010F18F0[var_a0].v = 0;
             }
-            func_0025D940(D_002E1BC0[var_s0], func_00287790());
+            FcRead(se_2d_manage_data[var_s0], shSd3dAdrs());
         }
     }
 }

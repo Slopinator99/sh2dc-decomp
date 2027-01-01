@@ -2,9 +2,9 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-f32 func_00140830();
+f32 EFCTGetPassingTimePerFrame();
 
-void func_0021BC90(s32 arg0) {
+void CountSparksLifeTimer(s32 arg0) {
     f32 temp_f0;
     s32 temp_s1;
     s32 var_a0;
@@ -16,7 +16,7 @@ void func_0021BC90(s32 arg0) {
     if (temp_s1 != 0) {
         var_s0 = 0;
         while (var_s0 < 2) {
-            temp_f0 = func_00140830(var_a0);
+            temp_f0 = EFCTGetPassingTimePerFrame(var_a0);
             temp_v1 = (signed char *)((u8 *)(var_s0 * 0x60) + (u32)temp_s1);
             var_a0 = (int)(temp_v1 + 0x90);
             M2C_FIELD(temp_v1, f32 *, 0x90) = M2C_FIELD(temp_v1, f32 *, 0x90) + temp_f0;

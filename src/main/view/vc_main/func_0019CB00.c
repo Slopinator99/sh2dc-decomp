@@ -3,8 +3,8 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u128 q[0x15]; } CamWork;
-f32 func_001751B0(f32);
-void func_0019DE50(void *, s32);
+f32 shAngleRegulate(f32);
+void vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK(void *, s32);
 extern u128 D_010F6F10;
 extern u16 D_010F6DD8;
 extern s32 D_010F6E40[4];
@@ -48,8 +48,8 @@ void vcSetFirstCamWork(register s32 *pos, s32 arg1, f32 ang) {
     }
     D_010F6E50 = 0;
     D_010F6F64 = 0;
-    D_010F6F40 = func_001751B0(3.1415927f + ang);
+    D_010F6F40 = shAngleRegulate(3.1415927f + ang);
     D_01101800 = D_002E2BE0;
     D_010F6DDC = arg1;
-    func_0019DE50(&D_010F6DD0, 1);
+    vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK(&D_010F6DD0, 1);
 }

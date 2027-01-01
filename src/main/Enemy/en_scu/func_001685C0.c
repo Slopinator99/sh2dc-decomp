@@ -3,16 +3,16 @@
 
 typedef int u128 __attribute__((mode(TI)));
 #define F(e, t, o) (*(t *)((s8 *)(e) + (o)))
-s32 func_001451B0(s8 *);
-s32 func_001453B0(s8 *);
-void func_00145010(s8 *);
+s32 enCheckDamage(s8 *);
+s32 enCheckSpray(s8 *);
+void enReduceHP(s8 *);
 void func_001697E0(s8 *, s32);
-s32 func_00144AD0(void);
-void func_00146BD0(s8 *, s32);
-s32 func_00146C30(s8 *);
-void func_001685C0(s8 *o) {
-    if (func_001451B0(o) != 0) {
-        if (func_001453B0(o) != 0) {
+s32 enGetMode(void);
+void enSetTimer(s8 *, s32);
+s32 enReduceTimer(s8 *);
+void enSCUCtrlConfuse(s8 *o) {
+    if (enCheckDamage(o) != 0) {
+        if (enCheckSpray(o) != 0) {
             o[3] = 0;
         } else {
             o[2] = 8;
@@ -21,15 +21,15 @@ void func_001685C0(s8 *o) {
         }
     }
     if (o[3] == 0) {
-        func_00145010(o);
+        enReduceHP(o);
         func_001697E0(o, 2);
         o[3]++;
     }
     do {
     if (o[3] == 1 && F(o, s32, 0x14) == -1) {
         o[3]++;
-        func_00146BD0(o, 600 - func_00144AD0() * 90);
-    } else if (o[3] == 2 && func_00146C30(o) <= 0) {
+        enSetTimer(o, 600 - enGetMode() * 90);
+    } else if (o[3] == 2 && enReduceTimer(o) <= 0) {
         o[2] = 1;
         o[3] = 0;
     }

@@ -5,7 +5,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x60]; u32 r; s32 p64; void *u68; s16 id; s16 p6E; } E; typedef struct { s16 p0; s16 u2; u8 n; s8 p5[0x3F]; E *e; } M;
 typedef struct { s32 p0; u32 *cur; } K; typedef struct { s16 a; s16 t[32]; } T;
 extern T D_01136670[4]; void func_001AEA30(s32, M *);
-void func_001A8CA0(M *m, K *kp) {
+void sh2shd_add_outdoor_to_kick_packet(M *m, K *kp) {
     s32 i;
     u32 *top;
     s32 j;

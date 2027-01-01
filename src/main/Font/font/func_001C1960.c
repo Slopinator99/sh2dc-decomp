@@ -4,12 +4,12 @@ typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned lo
 typedef float f32; typedef double f64;
 typedef struct { u16 x, y, w, h, u, v; u32 c0, c1; } Chr;
 typedef struct { u16 x, y, w, h, u, v; u32 c0, c1; u16 w2, h2; } Chr2;
-extern char D_01148FC0[]; extern s32 D_0116906C, D_01169068, D_0116A570, D_0116A568, D_0116A56C; extern s16 D_011699EE, D_011699EC, D_01169080;
+extern char D_01148FC0[]; extern s32 oddeven, D_01169068, D_0116A570, D_0116A568, D_0116A56C; extern s16 D_011699EE, D_011699EC, D_01169080;
 extern u64 *D_0064D80C, *D_0116A564; extern u64 D_01169040; extern Chr *D_01169F20; extern Chr2 *D_01169F24; extern u32 D_01169054[];
-s32 func_002A9918(u32 a, char *b); s32 func_002A9A58(u32 a, char *b); void func_001C3210(Chr2 *c, s32 z);
+s32 func_002A9918(u32 a, char *b); s32 func_002A9A58(u32 a, char *b); void fontPut(Chr2 *c, s32 z);
 #define XYZ(X_, Y_) (((s64)(z) << 32) | ((s64)(X_) | ((s64)(Y_) << 16)))
 extern char *D_0064D818; extern s16 D_01169084, D_01169A0C;
-void func_00177250(s32 a); void func_001772A0(s32 a); void func_00177370(s32 n, s32 src, s32 dst); void func_001C3540(void); void func_001C3310(void);
+void spkDmaWaittoSPR(s32 a); void spkDmaWaitfromSPR(s32 a); void func_00177370(s32 n, s32 src, s32 dst); void fontPutYesNoSelectBar(void); void fontPutSelectBar(void);
 #define SEND() func_00177370(k, buf, dst); dst += k * 16
 #define FLIP() buf ^= 0x2000; p = (u64 *)((buf & 0x3FFF) + 0x70000000)
 #define CHECK() if ((u32)p > buf + 0x70001F00) { k = ((u32)p & 0x1FFF) >> 4; SEND(); FLIP(); }
@@ -17,21 +17,21 @@ void func_00177250(s32 a); void func_001772A0(s32 a); void func_00177370(s32 n, 
 u32 func_001C1960(void) {
     s32 z; s32 cnt; s32 cnt2; u64 *tag; u64 *tag2; u32 ret; s32 top; u64 *p; s32 n; s32 nb; s32 k; u32 al; s32 ng; Chr2 *c2; s32 buf; s32 dst; Chr *c; s32 mul; Chr *la[16]; Chr *lb[16]; Chr2 t; s32 x0; s32 y0; u64 *tg; s32 i; u32 pc; char *end; s32 o1, o2, o3, o4, o5, o6;
     nb = 0; ng = 0;
-    if (*(u64 *)(D_01148FC0 + (o1 = 0x20080)) == 0 || (D_0116906C & 8) || (*(s16 *)(D_01148FC0 + (o2 = 0x20A2C)) == 0 && D_011699EE == 0)) {
+    if (*(u64 *)(D_01148FC0 + (o1 = 0x20080)) == 0 || (oddeven & 8) || (*(s16 *)(D_01148FC0 + (o2 = 0x20A2C)) == 0 && D_011699EE == 0)) {
         p = (u64 *)(((s32)D_0064D80C + 0x3F) & ~0x3F);
         p[0] = 0x70000000; p[1] = 0; D_0064D80C = p + 2;
         return (u32)p & 0xFFFFFFF;
     }
     dst = top = ((s32)D_0064D80C + 0x3F) & ~0x3F;
     mul = D_01169068; buf = 0; p = (u64 *)0x70000000; c = D_01169F20; z = D_0116A570;
-    func_00177250(0); func_001772A0(0);
+    spkDmaWaittoSPR(0); spkDmaWaitfromSPR(0);
     ret = (u32)dst & 0xFFFFFFF;
     end = D_0064D818 + 0x80000; func_002A9918(ret, end);
     end = D_0064D818 + 0x80000; func_002A9A58(ret, end);
     *p++ = 0; *p++ = 0;
     if (D_01169084 == 4) {
         *(u64 **)(D_01148FC0 + (o6 = 0x215A4)) = p;
-        if (D_01169A0C == -1) func_001C3540(); else func_001C3310();
+        if (D_01169A0C == -1) fontPutYesNoSelectBar(); else fontPutSelectBar();
         p = D_0116A564;
     }
     *p++ = 0x10AE40000000000A; *p++ = 0xE;
@@ -47,8 +47,8 @@ u32 func_001C1960(void) {
             al = c->c0 >> 24; al = (al * mul >> 7) << 24;
             t.w2 = t.w = c->w; t.h2 = t.h = c->h; t.u = c->u; t.v = v;
             i = c->c1 >> 24 & 0xFF;
-            if (i < 4) { t.x = (s16)c->x + 0x10; t.y = (s16)c->y + 0x10; pc = D_01169054[i]; t.c0 = t.c1 = pc | al; func_001C3210(&t, -1); }
-            t.x = c->x; t.y = c->y; t.c0 = (c->c0 & 0xFFFFFF) | al; t.c1 = (c->c1 & 0xFFFFFF) | al; func_001C3210(&t, 0);
+            if (i < 4) { t.x = (s16)c->x + 0x10; t.y = (s16)c->y + 0x10; pc = D_01169054[i]; t.c0 = t.c1 = pc | al; fontPut(&t, -1); }
+            t.x = c->x; t.y = c->y; t.c0 = (c->c0 & 0xFFFFFF) | al; t.c1 = (c->c1 & 0xFFFFFF) | al; fontPut(&t, 0);
         }
         p = D_0116A564;
     }
@@ -66,8 +66,8 @@ u32 func_001C1960(void) {
             al = c2->c0 >> 24; al = (al * mul >> 7) << 24;
             t.w2 = c2->w2; t.h2 = c2->h2; t.u = c2->u; t.v = c2->v; t.w = c2->w; t.h = c2->h;
             i = c2->c1 >> 24 & 0xFF;
-            if (i < 4) { t.x = (s16)c2->x + 0x10; t.y = (s16)c2->y + 0x10; pc = D_01169054[i]; t.c0 = t.c1 = pc | al; func_001C3210(&t, -1); }
-            t.x = c2->x; t.y = c2->y; t.c0 = (c2->c0 & 0xFFFFFF) | al; t.c1 = (c2->c1 & 0xFFFFFF) | al; func_001C3210(&t, 0);
+            if (i < 4) { t.x = (s16)c2->x + 0x10; t.y = (s16)c2->y + 0x10; pc = D_01169054[i]; t.c0 = t.c1 = pc | al; fontPut(&t, -1); }
+            t.x = c2->x; t.y = c2->y; t.c0 = (c2->c0 & 0xFFFFFF) | al; t.c1 = (c2->c1 & 0xFFFFFF) | al; fontPut(&t, 0);
             p = D_0116A564;
         }
         REST()
@@ -108,7 +108,7 @@ u32 func_001C1960(void) {
     }
     k = ((u32)p & 0x1FFF) >> 4; if (k > 0) { SEND(); }
     k = (dst - top) / 16;
-    func_001772A0(0);
+    spkDmaWaitfromSPR(0);
     ((s32 *)top)[0] = (k - 1) | 0x70000000; ((s32 *)top)[3] = (k - 1) | 0x50000000;
     if (cnt) *tag |= cnt;
     if (cnt2) *tag2 |= cnt2;

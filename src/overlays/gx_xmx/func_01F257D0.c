@@ -2,8 +2,8 @@
 #include "types.h"
 
 s32 func_11FF20();
-s32 func_1B58C0();
-s32 func_1C42C0();
+s32 EvSubQuestion();
+s32 fontGetStatus();
 s32 func_2794A0();
 
 s32 func_01F257D0(void) {
@@ -18,8 +18,8 @@ s32 func_01F257D0(void) {
         *(volatile s32 *)0x01137718 = 0;
         
     case 10:
-        if (func_1B58C0(0x4B) != 0) {
-            if (func_1C42C0() == 0) {
+        if (EvSubQuestion(0x4B) != 0) {
+            if (fontGetStatus() == 0) {
                 *(volatile s32 *)0x01137804 = *(volatile s32 *)0x01137804 | 8;
             }
             *(volatile s32 *)0x01137720 = 0xD;

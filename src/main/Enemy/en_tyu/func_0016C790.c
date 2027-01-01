@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_0016C790(f32 *p) {
+s32 enTYUCheckNormal(f32 *p) {
     f32 y = p[1];
     f32 x;
     f32 z;

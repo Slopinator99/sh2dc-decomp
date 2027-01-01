@@ -7,22 +7,22 @@
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 typedef struct { __int128 v; } Q16;
 void func_1B3C40();
-void func_25D940();
-void func_21F810();
+void FcRead();
+void CharaDataLoadDemo();
 s32 func_2215F0();
-void func_1C6B10();
-void func_1D9AD0();
+void fsSync();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-void func_1F0D00(s32, f32);
-void func_287220();
-s32 func_287330();
-s32 func_1BACC0();
-void func_120EC0();
-void func_1D16A0();
-s32 func_1D9D50();
-void func_104340();
+void ScreenEffectFadeStart(s32, f32);
+void shSdCall();
+s32 shSdStat();
+s32 DramaDemoMain();
+void shCharacterPlayerModelToPlayable();
+void shCharacter_Manage_Delete();
+s32 CharaAdminReCreate();
+void shCharacterHumanAGLAnimeSetP();
 s32 func_221320();
-void func_19CED0();
+void vcReturnPreAutoCamWork();
 extern s32 D_127AA80;
 extern s32 D_3D17B8;
 extern s32 D_01F27B30;
@@ -50,34 +50,34 @@ s32 func_01F257D0(void) {
     case 0:
         func_1B3C40();
         b = &D_127AA80;
-        func_25D940(&D_3D17B8, b);
-        func_21F810(&D_01F27B30, 0);
+        FcRead(&D_3D17B8, b);
+        CharaDataLoadDemo(&D_01F27B30, 0);
         *(s32 *)0x01F27F00 = func_2215F0(&D_3D11D0, 0x200);
         *(s32 *)0x01F27F08 = func_2215F0(&D_3D17B0, 0x200);
-        func_1C6B10(0, -1);
-        func_1D9AD0(0);
+        fsSync(0, -1);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(PL, 1);
-        func_1F0D00(3, 0.0f);
-        func_287220(0x3F4, 0, 0, 0);
-        func_287220(V2001(0xEABB, 0xEAB3), 0, 0, 0);
+        ScreenEffectFadeStart(3, 0.0f);
+        shSdCall(0x3F4, 0, 0, 0);
+        shSdCall(V2001(0xEABB, 0xEAB3), 0, 0, 0);
         ST(0x10);
         break;
     case 0x10:
-        if ((func_287330() & 0xF0) == 0x40 || (func_287330() & 0xF0) == 0x50) {
-            func_1F0D00(4, 1.0f);
+        if ((shSdStat() & 0xF0) == 0x40 || (shSdStat() & 0xF0) == 0x50) {
+            ScreenEffectFadeStart(4, 1.0f);
             ST(0x16);
         }
         break;
     case 0x16:
-        if (func_1BACC0(&D_01F27B00) != 0) {
+        if (DramaDemoMain(&D_01F27B00) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_1D9AD0(0xF);
+        CharaAdminPlayableDisplay(0xF);
         func_11FEC0(PL, 0);
-        func_120EC0();
-        func_1D16A0(0, 0x103, 0);
+        shCharacterPlayerModelToPlayable();
+        shCharacter_Manage_Delete(0, 0x103, 0);
         PP[8] = 20071.9746f;
         PP[9] = 0.0f;
         PP[10] = 59529.0f;
@@ -87,12 +87,12 @@ s32 func_01F257D0(void) {
         src = &D_01F27C30;
         pq = &q;
         *pq = *src;
-        func_104340(func_1D9D50(0x107, 0, 0, &D_01F27BB0, pq, 0), 0xF3F);
+        shCharacterHumanAGLAnimeSetP(CharaAdminReCreate(0x107, 0, 0, &D_01F27BB0, pq, 0), 0xF3F);
         *(s32 *)0x01F27F00 = func_221320(0x204, &D_3D11D0, *(s32 *)0x01F27F00, 0);
-        func_1D9D50(0x204, 0xD, 0, &D_01F27BD0, &D_01F27BE0, 6);
-        func_1D9D50(0x409, 0, 0, &D_01F27BF0, &D_01F27C00, 0);
-        func_1D9D50(0x40A, 0, 0, &D_01F27C10, &D_01F27C20, 0);
-        func_19CED0(1);
+        CharaAdminReCreate(0x204, 0xD, 0, &D_01F27BD0, &D_01F27BE0, 6);
+        CharaAdminReCreate(0x409, 0, 0, &D_01F27BF0, &D_01F27C00, 0);
+        CharaAdminReCreate(0x40A, 0, 0, &D_01F27C10, &D_01F27C20, 0);
+        vcReturnPreAutoCamWork(1);
         return 1;
     }
     return 0;

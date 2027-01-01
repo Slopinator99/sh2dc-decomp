@@ -10,11 +10,11 @@ typedef struct { s32 n; s32 pad[0x83]; } SL;
 extern u32 D_11377B4;
 extern u32 D_11377CC;
 extern s32 D_01F2C818;
-s32 func_206950(void);
-s32 func_287330(void);
-void func_287220(s32, s32, s32, s32);
-void func_1B7130(SL *, s32, s32);
-void func_1B71B0(SL *);
+s32 shGetDF(void);
+s32 shSdStat(void);
+void shSdCall(s32, s32, s32, s32);
+void EvDispControlModelEntry(SL *, s32, s32);
+void EvDispControlModelExec(SL *);
 void func_01F27490(SL *);
 void func_01F27510(SL *);
 void func_01F28250(SL *);
@@ -43,18 +43,18 @@ void func_01F26D80(void) {
     s32 z;
     f32 *p;
 
-    if ((func_287330() & 0xFF) == 0) {
+    if ((shSdStat() & 0xFF) == 0) {
         if (!((D_11377B4 >> 8) & 1) && !(PLF(0x28) <= 46000.0f)) {
-            func_287220(0x3F4, 0, 0, 0);
-            func_287220(V2001(0xEAC2, 0xEABA), 0, 0, 0);
+            shSdCall(0x3F4, 0, 0, 0);
+            shSdCall(V2001(0xEAC2, 0xEABA), 0, 0, 0);
         }
         if (((D_11377B4 >> 8) & 1) && !((D_11377B4 >> 9) & 1)) {
-            func_287220(0x3F4, 0, 0, 0);
-            func_287220(V2001(0xEAC3, 0xEABB), 0, 0, 0);
+            shSdCall(0x3F4, 0, 0, 0);
+            shSdCall(V2001(0xEAC3, 0xEABB), 0, 0, 0);
         }
         if (((D_11377B4 >> 9) & 1) && !((D_11377B4 >> 11) & 1)) {
-            func_287220(0x3F4, 0, 0, 0);
-            func_287220(V2001(0xEAC4, 0xEABC), 0, 0, 0);
+            shSdCall(0x3F4, 0, 0, 0);
+            shSdCall(V2001(0xEAC4, 0xEABC), 0, 0, 0);
         }
     }
     st.n = 0;
@@ -65,7 +65,7 @@ void func_01F26D80(void) {
     x = 16.0f + p[8] / 20000.0f;
     { f32 f = p[10]; asm { nop } z = 16.0f + f / 20000.0f; }
 #endif
-    D_01F2C818 = D_01F2C818 + func_206950();
+    D_01F2C818 = D_01F2C818 + shGetDF();
     for (i = -1; i <= 1; i++) {
         for (j = -1; j <= 1; j++) {
             switch ((z + j) + (x + i) * 32) {
@@ -83,9 +83,9 @@ void func_01F26D80(void) {
                 func_01F282C0(&st);
                 break;
             case 0x1EE:
-                func_1B7130(&st, 0xD, -1);
+                EvDispControlModelEntry(&st, 0xD, -1);
                 if ((D_11377CC >> 27) & 1) {
-                    func_1B7130(&st, 0xD, 0);
+                    EvDispControlModelEntry(&st, 0xD, 0);
                 }
                 func_01F284B0();
                 break;
@@ -128,5 +128,5 @@ void func_01F26D80(void) {
             }
         }
     }
-    func_1B71B0(&st);
+    EvDispControlModelExec(&st);
 }

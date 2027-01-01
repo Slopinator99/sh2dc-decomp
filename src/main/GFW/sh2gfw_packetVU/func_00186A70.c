@@ -8,7 +8,7 @@ typedef union { Tag t; u128 q; } Q;
 typedef struct { Mtx m[3]; f32 unkC0[12]; s32 unkF0, unkF4, unkF8, unkFC; s8 p100[0x170]; Q unk270[9]; } O;
 void func_002BDEB0(void *);
 void func_002BDE48();
-void func_00186A70(O *o) {
+void sh2gfw_init_VU_PARAMS(O *o) {
     Mtx a;
     Mtx b;
     func_002BDEB0(&b);

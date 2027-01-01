@@ -4,8 +4,8 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-f32 func_00157EF0(EnLOCAL_DATA *, s32); f32 func_00157F60(EnLOCAL_DATA *); void func_00146BD0(EnLOCAL_DATA *, s32); void func_00148680(f32 *, f32); void func_001755A0(f32 *, f32, f32); s32 func_00146C30(EnLOCAL_DATA *); void func_00158040(EnLOCAL_DATA *);
-void func_00155B80(EnLOCAL_DATA *dp) {
+f32 func_00157EF0(EnLOCAL_DATA *, s32); f32 enIKEGetMoveSpeed(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void enInitPath(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); s32 enReduceTimer(EnLOCAL_DATA *); void enIKESoundSigns(EnLOCAL_DATA *);
+void enIKECtrlAppearance(EnLOCAL_DATA *dp) {
     f32 *y;
     f32 *q;
     switch (dp->slv) {
@@ -23,21 +23,21 @@ void func_00155B80(EnLOCAL_DATA *dp) {
         y = q + 1;
         if (!(dp->scp->pos.y < -1640.0f)) {
             *y = -1640.0f;
-            func_00146BD0(dp, 60);
-            { SubCharacter *c = dp->scp; func_00148680(y = &dp->path.angle, c->rot.y); }
+            enSetTimer(dp, 60);
+            { SubCharacter *c = dp->scp; enInitPath(y = &dp->path.angle, c->rot.y); }
             dp->slv++;
         } else {
             dp->vec[1] = 250.0f;
         }
         break;
     case 2:
-        func_001755A0(&dp->vec[0], dp->scp->rot.y, func_00157F60(dp));
-        if (func_00146C30(dp) <= 0) {
+        shSinCosV_Scale(&dp->vec[0], dp->scp->rot.y, enIKEGetMoveSpeed(dp));
+        if (enReduceTimer(dp) <= 0) {
             dp->flag &= ~8;
             dp->mlv = 2;
             dp->slv = 0;
         }
         break;
     }
-    func_00158040(dp);
+    enIKESoundSigns(dp);
 }

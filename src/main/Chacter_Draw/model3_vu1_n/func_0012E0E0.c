@@ -2,14 +2,14 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_0018EF10();
+s32 d1cSend();
 s32 func_001EA410();
 extern s32 D_003B7CC0;
 extern s32 D_003B9E30;
 extern s32 D_00452570;
 extern s32 D_00452580;
 
-void func_0012E0E0(void) {
+void Model3LoadMpg1(void) {
     s32 temp_s0;
 
     if (D_00452570 == 0) {
@@ -24,5 +24,5 @@ void func_0012E0E0(void) {
         M2C_FIELD(temp_s0, s64 *, 0x18) = 0;
         D_00452570 = 1;
     }
-    func_0018EF10(&D_00452580);
+    d1cSend(&D_00452580);
 }

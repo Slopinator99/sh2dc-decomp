@@ -4,11 +4,11 @@
 
 #pragma opt_common_subs on
 #pragma fast_fptosi on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 typedef struct { u16 start, end; } Span;
 extern f32 D_1137700;
@@ -20,14 +20,14 @@ extern f32 D_01F2DFE0;
 extern s32 D_01F2DFB0, D_01F2DFC0, D_11C1E80;
 void func_11FF20();
 void func_2794A0();
-void func_1A4BE0(s32 *, s32, s32 *, s32, f32, s32);
-void func_1A5020(s32, s32, s32, s32, s32, s32, s32, s32);
-void func_1BD8F0();
-f32 func_206960(void);
-void func_1BE010();
-void func_1C4030(s32 *, u16);
+void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
+void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
+void DramaDemoFade();
+f32 shGetDT(void);
+void fontClear();
+void fontMessageNum(s32 *, u16);
 s32 func_1D1100(s32, u64);
-void func_19CED0(s32);
+void vcReturnPreAutoCamWork(s32);
 
 /* Subtitle timing. The second conversion in each state is inline asm with a leading nop (the original's load
    delay before cvt.w.s, which our compiler does not emit). */
@@ -39,17 +39,17 @@ s32 func_01F25B90(void) {
     case 0:
         func_11FF20(PL, 1);
         func_2794A0(0x65);
-        func_1A4BE0(&D_01F2DFB0, 0, &D_01F2DFC0, 0, D_01F2DFE0, 1);
-        func_1A5020(0, 0, 0, 0, 0, 0, 0, 0);
+        vcSetEventCamParamRefView(&D_01F2DFB0, 0, &D_01F2DFC0, 0, D_01F2DFE0, 1);
+        vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
         D_01F2E9F0 = 0;
         D_1137700 = 0.0f;
         D_1144FB8 = 0;
         ST(0x1E);
     case 0x1E:
-        func_1BD8F0();
-        D_1137700 = D_1137700 + 30.0f * func_206960();
+        DramaDemoFade();
+        D_1137700 = D_1137700 + 30.0f * shGetDT();
         if ((s32)D_1137700 > D_01F2DFF0[D_01F2E9F0].end) {
-            func_1BE010();
+            fontClear();
             D_01F2E9F0 = D_01F2E9F0 + 1;
             D_1144FB8 &= ~8;
         }
@@ -64,7 +64,7 @@ nop;
 cvt.w.s f, f; mfc1 t, f }
             i = D_01F2E9F0;
             if (t > D_01F2DFF0[i].start && !((D_1144FB8 >> 3) & 1)) {
-                func_1C4030(&D_11C1E80, i + 0x61);
+                fontMessageNum(&D_11C1E80, i + 0x61);
                 D_1144FB8 |= 8;
             }
         }
@@ -75,20 +75,20 @@ cvt.w.s f, f; mfc1 t, f }
 #endif
         }
         if (func_1D1100(0, 0x40000000000000ULL) != 0) {
-            func_19CED0(1);
+            vcReturnPreAutoCamWork(1);
             ST(0xD);
         }
         break;
     case 0x1F:
-        func_19CED0(1);
+        vcReturnPreAutoCamWork(1);
         D_01F2E9F0 = 0;
         D_1137700 = 0.0f;
         ST(0x20);
     case 0x20:
-        func_1BD8F0();
-        D_1137700 = D_1137700 + 30.0f * func_206960();
+        DramaDemoFade();
+        D_1137700 = D_1137700 + 30.0f * shGetDT();
         if ((s32)D_1137700 > D_01F2E010[D_01F2E9F0].end) {
-            func_1BE010();
+            fontClear();
             D_01F2E9F0 = D_01F2E9F0 + 1;
             D_1144FB8 &= ~8;
         }
@@ -103,7 +103,7 @@ nop;
 cvt.w.s f, f; mfc1 t, f }
             i = D_01F2E9F0;
             if (t > D_01F2E010[i].start && !((D_1144FB8 >> 3) & 1)) {
-                func_1C4030(&D_11C1E80, i + 0x67);
+                fontMessageNum(&D_11C1E80, i + 0x67);
                 D_1144FB8 |= 8;
             }
         }
@@ -112,7 +112,7 @@ cvt.w.s f, f; mfc1 t, f }
         }
         break;
     case 0xD:
-        func_1BE010();
+        fontClear();
         func_11FF20(PL, 0);
         return 1;
     }

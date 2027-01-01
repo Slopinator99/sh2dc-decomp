@@ -11,17 +11,17 @@ struct _CL_HITPOLY_PLANE
 	int flg;
 	float p[4][4];
 };
-void func_135880(_CL_HITPOLY_PLANE* pl);
-void func_1B7130(int* list, int room, int no);
+void clAddDynamicWall(_CL_HITPOLY_PLANE* pl);
+void EvDispControlModelEntry(int* list, int room, int no);
 extern _CL_HITPOLY_PLANE D_01F2A730;
 extern _CL_HITPOLY_PLANE D_01F2A870;
 
 void func_01F27490(s32 *arg0) {
     if (!((*(volatile u32 *)0x011377CC >> 0x1B) & 1)) {
-        func_1B7130(arg0, 0x31, 1);
-        func_135880(&D_01F2A870);
+        EvDispControlModelEntry(arg0, 0x31, 1);
+        clAddDynamicWall(&D_01F2A870);
         return;
     }
-    func_1B7130(arg0, 0x31, 0);
-    func_135880(&D_01F2A730);
+    EvDispControlModelEntry(arg0, 0x31, 0);
+    clAddDynamicWall(&D_01F2A730);
 }

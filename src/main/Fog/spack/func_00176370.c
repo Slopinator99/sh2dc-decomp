@@ -5,7 +5,7 @@ extern s8 *D_0064D810;
 extern s8 *D_0064D820;
 extern s64 D_0064D828;
 
-void func_00176370(s64 arg0, s64 arg1) {
+void spkOpenDGiftagS(s64 arg0, s64 arg1) {
     s64 *p = (s64 *)D_0064D810;
 
     D_0064D820 = (s8 *)p;

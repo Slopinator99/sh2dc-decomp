@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
 /* Speed scale for the difficulty level (placed by address after shCharacterSetSaveData) */
 extern unsigned char D_01236256;
-int func_001BAAB0(int a);   /* BgIsOut */
+int BgIsOut(int a);   /* BgIsOut */
 
 float func_00241820(float f) {
-    if (func_001BAAB0(0) != 0) {
+    if (BgIsOut(0) != 0) {
         switch (D_01236256) {
         case 0:
             return f;

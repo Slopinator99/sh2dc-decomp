@@ -5,12 +5,12 @@
 #pragma fast_fptosi on
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-int func_198B10(int sd_no, float volume, float *pos, int status);
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+int SeCallPos(int sd_no, float volume, float *pos, int status);
 void func_11FF20();
 s32 func_1B57F0();
 typedef union { f32 f; s32 i; } FI;
@@ -24,12 +24,12 @@ extern s32 D_01F27800;
 extern s32 D_01F27820;
 extern s32 D_01F27824;
 void func_11FEC0();
-void func_120E60(void);
-void func_1D9AD0();
-f32 func_206960(void);
-void func_1815C0(s32);
-s32 func_1BACC0(s32 *);
-void func_1D16A0(s32, s32, s32);
+void shCharacterPlayerModelToDrama(void);
+void CharaAdminPlayableDisplay();
+f32 shGetDT(void);
+void sh2gfw_Set_FilterBlur(s32);
+s32 DramaDemoMain(s32 *);
+void shCharacter_Manage_Delete(s32, s32, s32);
 
 s32 func_01F258D0(void) {
     s32 temp_v1;
@@ -40,13 +40,13 @@ s32 func_01F258D0(void) {
     case 0:
         D_01F27804 = D_01F279E0;
         func_11FEC0(PL, 1);
-        func_120E60();
-        func_1D9AD0(0);
+        shCharacterPlayerModelToDrama();
+        CharaAdminPlayableDisplay(0);
         D_1144FB0.i = 0;
         D_01F27998.i = 0;
         ST(0x16);
     case 0x16:
-        D_01F27998.f += 2.0f * func_206960();
+        D_01F27998.f += 2.0f * shGetDT();
         if (!(D_01F27998.f <= 127.0f)) {
             D_01F27998.i = 0x42FE0000;
         }
@@ -55,20 +55,20 @@ s32 func_01F258D0(void) {
             V2001A(asm { nop }, )
             t = g;
         }
-        func_1815C0(t);
+        sh2gfw_Set_FilterBlur(t);
         if (!(D_1144FB0.f <= 132.0f)) {
             D_01F27824 = 0;
             D_01F27820 = 0;
             D_11377C8 |= 0x200000;
         }
-        if (func_1BACC0(&D_01F27800) != 0) {
+        if (DramaDemoMain(&D_01F27800) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_1D16A0(0, 0x203, 0xA);
-        func_1D16A0(0, 0x203, 0xB);
-        func_1D16A0(0, 0x203, 0xC);
+        shCharacter_Manage_Delete(0, 0x203, 0xA);
+        shCharacter_Manage_Delete(0, 0x203, 0xB);
+        shCharacter_Manage_Delete(0, 0x203, 0xC);
         D_11377C8 |= 0x800000;
         D_11377F0 &= ~0x200;
         return 1;

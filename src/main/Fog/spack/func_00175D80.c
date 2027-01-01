@@ -3,9 +3,9 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_00175B70(void *, s32);
-s32 func_00175EB0();
-extern s32 D_005BD480;
+s32 shQzero(void *, s32);
+s32 spkResetOT();
+extern s32 spack;
 extern s32 D_0063D480;
 extern s32 D_0064D480;
 extern s32 D_0064D50C;
@@ -21,7 +21,7 @@ extern s32 *D_0064D814;
 extern s32 *D_0064D818;
 
 typedef int u128 __attribute__((mode(TI)));
-s32 **func_00175D80(void) {
+s32 **spkInit(void) {
     u128 sp10;
     u128 *var_v1_2;
     s32 var_a0_2;
@@ -29,8 +29,8 @@ s32 **func_00175D80(void) {
     u32 var_a0;
 
     sp10 = 0;
-    func_00175B70(&D_0064D7E0, 0x60);
-    D_0064D818 = &D_005BD480;
+    shQzero(&D_0064D7E0, 0x60);
+    D_0064D818 = &spack;
     D_0064D800 = &D_0063D480;
     D_0064D808 = &D_0064D5E0;
     D_0064D7E0 = &D_0064D480;
@@ -52,6 +52,6 @@ s32 **func_00175D80(void) {
         var_v1_2 += 1;
         var_a0_2 += 1;
     }
-    func_00175EB0(var_a0_2);
+    spkResetOT(var_a0_2);
     return &D_0064D7E0;
 }

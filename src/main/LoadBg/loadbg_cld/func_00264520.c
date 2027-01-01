@@ -44,7 +44,7 @@ static s32 _loadBgCLD_Regist(s32 arg0, s32 arg1, void *arg2, void *arg3) {
 }
 #pragma pop
 
-static s32 func_00264620(s32 idx, s32 a, void *b, void *c) {
+static s32 _loadBgCLD_Replace(s32 idx, s32 a, void *b, void *c) {
     s32 r = 0;
 
     if ((a != D_0039F400[idx] || (void *)D_0039F440[idx] != b || (void *)D_0039F480[idx] != c) && _loadBgCLD_Delete(idx)) {
@@ -56,21 +56,21 @@ static s32 func_00264620(s32 idx, s32 a, void *b, void *c) {
     return r;
 }
 
-int func_001D1B60();
+int verbose();
 
-s32 func_002646E0(s32 slot, s32 mapid, void *addr, void *size) {
+s32 loadBgCLD_Replace(s32 slot, s32 mapid, void *addr, void *size) {
     s32 r;
 
-    r = func_00264620(slot, mapid, addr, size);
+    r = _loadBgCLD_Replace(slot, mapid, addr, size);
     switch (r) {
     case 1:
-        func_001D1B60(1, "- cld(%d)\n", slot);
+        verbose(1, "- cld(%d)\n", slot);
         break;
     case 2:
-        func_001D1B60(1, " +cld(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
+        verbose(1, " +cld(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
         break;
     case 3:
-        func_001D1B60(1, "-+cld(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
+        verbose(1, "-+cld(%d):0x%08x(@0x%08x+0x%08x)\n", slot, mapid, addr, size);
         break;
     }
     return r;

@@ -3,15 +3,15 @@
 #include "version.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_001C7260();
-s32 func_001C72D0();
+s32 WaitCmd();
+s32 SignalCmd();
 s32 func_002A67B8();
 s32 func_002A8DA0();
 extern s32 D_003663BC;
 extern s32 D_0116A5E8;
-extern s32 func_001C7E10;
+extern s32 shCdReadClockRecover;
 
-s32 func_001C7E30(s8 *arg0) {
+s32 shCdReadClock(s8 *arg0) {
     s32 var_a0;
     s32 var_a0_2;
     s8 *var_a1;
@@ -24,7 +24,7 @@ s32 func_001C7E30(s8 *arg0) {
     s8 *var_s1;
 
     var_s1 = arg0;
-    func_001C7260();
+    WaitCmd();
     if (D_003663BC != 0) {
         D_003663BC = 0;
         var_s0 = func_002A67B8(var_s1);
@@ -39,7 +39,7 @@ s32 func_001C7E30(s8 *arg0) {
             M2C_FIELD(var_a1, s8 *, 1) = temp_v0;
             var_a1 += 2;
         } while (var_a0 > 0);
-        func_002A8DA0(PAL(0x1275, 0xF61), &func_001C7E10, 0);
+        func_002A8DA0(PAL(0x1275, 0xF61), &shCdReadClockRecover, 0);
     } else {
         var_s0 = 0;
         var_a1_2 = (s8 *)&D_0116A5E8;
@@ -54,6 +54,6 @@ s32 func_001C7E30(s8 *arg0) {
             var_s1 += 2;
         } while (var_a0_2 > 0);
     }
-    func_001C72D0();
+    SignalCmd();
     return var_s0;
 }

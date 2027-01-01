@@ -14,16 +14,16 @@ typedef struct {
     s32 c834;
     s8 pad[8];
 } OT840;
-void func_001275E0();
+void ktVif1Ot2Init();
 extern s8 D_0046FF00[];
 extern OT840 D_004BFF10[];
 
-void func_00130100(void) {
+void sh2gfw_AllInit_CharacterOT(void) {
     s32 i;
     s8 *p;
 
     for (i = 0; i < 2; i++) {
-        func_001275E0((s8 *)&D_004BFF10[i] + 0x800, 6, &D_004BFF10[i], 6, D_004BFF10[i].ot1);
+        ktVif1Ot2Init((s8 *)&D_004BFF10[i] + 0x800, 6, &D_004BFF10[i], 6, D_004BFF10[i].ot1);
         p = D_0046FF00 + ((i * 5) << 15);
         D_004BFF10[i].p824 = p;
         D_004BFF10[i].p820 = p;

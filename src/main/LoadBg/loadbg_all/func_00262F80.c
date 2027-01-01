@@ -11,7 +11,7 @@ typedef struct {
 } Bg2x2Req;
 extern Bg2x2Req D_0120DF70[];
 
-static void func_00262F80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0) {
+static void loadBgAll_Set2x2Block(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0) {
     s32 var_t1;
 
     var_t1 = 0;
@@ -60,13 +60,13 @@ typedef struct {
     int xD8;                /* 0xD8 */
 } BgPos;
 extern BgPos D_003996E0;
-void func_00262270(void);
-int func_001BAAB0(int stage);
-void func_00262FF0(void);
-int func_00263820(int force, int *a, int *b, int *c, int *d);
-int func_002639C0(int rid, int glb_crd, int *blocks, int *reqUnits, int *miss);
+void loadBg2x2_CheckLoadWork(void);
+int BgIsOut(int stage);
+void loadBgAll_Sort2x2Block(void);
+int loadBgAll_ExecLoadRequestOutdoor2x2(int force, int *a, int *b, int *c, int *d);
+int loadBgAll_ExecLoadRequestIndoor2x2(int rid, int glb_crd, int *blocks, int *reqUnits, int *miss);
 
-int func_00263AF0(int *loading, int *require) {
+int loadBgAll_PrepareAround(int *loading, int *require) {
     BgPos *w = &D_003996E0;
     int rid;
     int force;
@@ -88,7 +88,7 @@ int func_00263AF0(int *loading, int *require) {
     int ret;
 
     force = 3;
-    func_00262270();
+    loadBg2x2_CheckLoadWork();
     glb_crd = D_003996E0.stage;
     if (glb_crd == 0) {
         return 0;
@@ -98,8 +98,8 @@ int func_00263AF0(int *loading, int *require) {
     cx = icx - w->ix0;
     cz = icz - w->iz0;
     rid = w->grid[cx][cz];
-    if (func_001BAAB0(glb_crd) != 0) {
-        func_00262F80(0, glb_crd, rid, icx, icz, 0.0f);
+    if (BgIsOut(glb_crd) != 0) {
+        loadBgAll_Set2x2Block(0, glb_crd, rid, icx, icz, 0.0f);
         dx = w->x - w->bx;
         dz = w->z - w->bz;
         sx = dx >= 0.0f ? 1 : -1;
@@ -113,22 +113,22 @@ int func_00263AF0(int *loading, int *require) {
                 force = 1;
             }
         }
-        func_00262F80(1, glb_crd, w->grid[cx + sx][cz], icx + sx, icz, (ax * ax));
-        func_00262F80(2, glb_crd, w->grid[cx][cz + sz], icx, icz + sz, (az * az));
-        func_00262F80(3, glb_crd, w->grid[cx + sx][cz + sz], icx + sx, icz + sz, (ax * ax) + (az * az));
+        loadBgAll_Set2x2Block(1, glb_crd, w->grid[cx + sx][cz], icx + sx, icz, (ax * ax));
+        loadBgAll_Set2x2Block(2, glb_crd, w->grid[cx][cz + sz], icx, icz + sz, (az * az));
+        loadBgAll_Set2x2Block(3, glb_crd, w->grid[cx + sx][cz + sz], icx + sx, icz + sz, (ax * ax) + (az * az));
         if (ax <= az) {
-            func_00262F80(4, glb_crd, w->grid[cx + sx + sx][cz], icx + sx + sx, icz, (20000.0f + ax) * (20000.0f + ax));
-            func_00262F80(7, glb_crd, w->grid[cx + sx][cz - sz], icx + sx, icz - sz, (ax * ax) + (20000.0f - az) * (20000.0f - az));
+            loadBgAll_Set2x2Block(4, glb_crd, w->grid[cx + sx + sx][cz], icx + sx + sx, icz, (20000.0f + ax) * (20000.0f + ax));
+            loadBgAll_Set2x2Block(7, glb_crd, w->grid[cx + sx][cz - sz], icx + sx, icz - sz, (ax * ax) + (20000.0f - az) * (20000.0f - az));
         } else {
-            func_00262F80(4, glb_crd, w->grid[cx][cz + sz + sz], icx, icz + sz + sz, (20000.0f + az) * (20000.0f + az));
-            func_00262F80(7, glb_crd, w->grid[cx - sx][cz + sz], icx - sx, icz + sz, (az * az) + (20000.0f - ax) * (20000.0f - ax));
+            loadBgAll_Set2x2Block(4, glb_crd, w->grid[cx][cz + sz + sz], icx, icz + sz + sz, (20000.0f + az) * (20000.0f + az));
+            loadBgAll_Set2x2Block(7, glb_crd, w->grid[cx - sx][cz + sz], icx - sx, icz + sz, (az * az) + (20000.0f - ax) * (20000.0f - ax));
         }
-        func_00262F80(5, glb_crd, w->grid[cx - sx][cz], icx - sx, icz, (20000.0f - ax) * (20000.0f - ax));
-        func_00262F80(6, glb_crd, w->grid[cx][cz - sz], icx, icz - sz, (20000.0f - az) * (20000.0f - az));
-        func_00262FF0();
-        ret = func_00263820(force, &prio, &lockUnits, &reqUnits, &miss);
+        loadBgAll_Set2x2Block(5, glb_crd, w->grid[cx - sx][cz], icx - sx, icz, (20000.0f - ax) * (20000.0f - ax));
+        loadBgAll_Set2x2Block(6, glb_crd, w->grid[cx][cz - sz], icx, icz - sz, (20000.0f - az) * (20000.0f - az));
+        loadBgAll_Sort2x2Block();
+        ret = loadBgAll_ExecLoadRequestOutdoor2x2(force, &prio, &lockUnits, &reqUnits, &miss);
     } else {
-        lockUnits = func_002639C0(rid, glb_crd, &w->blk[0].i, &reqUnits, &miss);
+        lockUnits = loadBgAll_ExecLoadRequestIndoor2x2(rid, glb_crd, &w->blk[0].i, &reqUnits, &miss);
         prio = reqUnits;
         ret = lockUnits;
     }

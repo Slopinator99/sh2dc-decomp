@@ -14,7 +14,7 @@ static inline void cpv(register V4 *s, register V4 *d) {
 typedef struct { s32 type; s32 p4[3]; union { V4 v; s32 id; } pos; V4 p20; s32 x30; s32 p34[3]; } In;
 typedef struct { s32 kind, que, type, pC; V4 pos; V4 vec; u16 h30, h32; s32 x34; s32 p38[2]; } Re; typedef struct { u16 h0, h2; s32 x4; } Qu;
 extern In D_004C4910[]; extern s32 D_004C5910, D_004C34F0; extern Re D_004C14B0[];
-void func_00138990(Qu *que, V4 *vec) {
+void clSetThrustBattleResult(Qu *que, V4 *vec) {
     s32 i;
     s32 j;
 

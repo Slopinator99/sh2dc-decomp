@@ -7,7 +7,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4;
 typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
 typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x50]; f32 dist; s8 pA0[0x40]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
-s32 func_001453B0(En *); f32 func_00145010(En *); s32 func_001451B0(En *); void func_00145440(En *); s32 func_00144AD0(); void func_0014AC60(s32, s32, f32 *, s32, f32); s32 func_00145410(En *); s32 func_001454D0(En *); void func_001459D0(En *); void func_00146BD0(En *, s32); s32 func_00146C30(En *); s32 func_00145610(En *); void func_0014A8B0(En *); void func_0014A880(En *); void func_001450A0(En *, f32); s32 func_00149790(f32 *); void func_00146040(En *); void func_00145690(En *); void func_00148680(f32 *, f32); f32 *func_00145A10(En *); f32 func_00146190(f32 *, f32 *); f32 func_001461D0(f32, f32); void func_00147170(f32 *, f32); void func_001755A0(f32 *, f32, f32); void func_00147230(En *, f32); void func_001456D0(En *, u8); void func_0014AAD0(void);
+s32 enCheckSpray(En *); f32 enReduceHP(En *); s32 enCheckDamage(En *); void enSetHitBack(En *); s32 enGetMode(); void enSetCommunication(s32, s32, f32 *, s32, f32); s32 enCheckDeath(En *); s32 enCheckInstantDeath(En *); void func_001459D0(En *); void enSetTimer(En *, s32); s32 enReduceTimer(En *); s32 enCheckFinishedByHuman(En *); void enAnimeRestart(En *); void enAnimePause(En *); void enAddHP(En *, f32); s32 enCheckFloor(f32 *); void enFlagSetRotFloor(En *); void enAttackStart(En *); void enInitPath(f32 *, f32); f32 *func_00145A10(En *); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(En *, f32); void enAttackCheck(En *, u8); void func_0014AAD0(void);
 #define SPOS ((f32 *)((s32)dp->scp + 0x20))
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
@@ -30,18 +30,18 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
     }
     return r;
 }
-void func_001453F0(En *); void func_00151C90(En *, s32); s32 func_00151A60(En *, f32); void func_00152510(En *); void func_00152660(En *); f32 func_00152740(En *); f32 func_00148F60(En *, f32 *, f32 *); void func_001524A0(En *); extern f32 D_002D2F40[]; extern s32 D_011377DC;
+void enResetDamage(En *); void func_00151C90(En *, s32); s32 func_00151A60(En *, f32); void enEDBGetSpeed(En *); void enEDBGetHoldSpeed(En *); f32 enEDBGetAimingSpeed(En *); f32 enCheckPath(En *, f32 *, f32 *); void enEDBAutoRecovery(En *); extern f32 D_002D2F40[]; extern s32 D_011377DC;
 #define XDC (dp->pA0[0x3C])
-void func_00150B80(En *dp) {
+void enEDBCtrlEscape2(En *dp) {
     s32 t;
 
-    if (func_001451B0(dp)) {
-        if (func_001453B0(dp)) {
-            func_00145010(dp);
+    if (enCheckDamage(dp)) {
+        if (enCheckSpray(dp)) {
+            enReduceHP(dp);
         } else {
             {
                 En * h0 = dp;
-                func_001453F0(h0);
+                enResetDamage(h0);
             }
         }
     }
@@ -49,38 +49,38 @@ void func_00150B80(En *dp) {
     case 0:
         dp->u5 = 4;
         func_00151C90(dp, 3);
-        func_00148680(&dp->ang, dp->scp->ry);
-        func_00146BD0(dp, 60);
+        enInitPath(&dp->ang, dp->scp->ry);
+        enSetTimer(dp, 60);
         dp->sub++;
         break;
     case 1:
-        if (func_00146C30(dp) <= 0) {
+        if (enReduceTimer(dp) <= 0) {
             if (func_00151A60(dp, dp->scp->ry) == 3) {
                 func_00151C90(dp, 8);
-                func_00145690(dp);
+                enAttackStart(dp);
                 dp->sub = 2;
                 break;
             }
         }
-        dp->u28 = func_00146190(D_002D2F40, SPOS);
+        dp->u28 = enCalcDirection(D_002D2F40, SPOS);
         if (dxz(D_002D2F40, func_00145A10(dp)) < 350.0f) {
-            if (dp->dist < 550.0f && func_00144AD0(dp) >= 2) {
+            if (dp->dist < 550.0f && enGetMode(dp) >= 2) {
                 func_00151C90(dp, 8);
-                func_00145690(dp);
+                enAttackStart(dp);
                 dp->sub = 2;
                 break;
             }
-        } else if (dxz(D_002D2F40, dp->scp->pos) < 500.0f && absf(func_001461D0(dp->scp->ry, dp->u28)) < 1.5707964f) {
+        } else if (dxz(D_002D2F40, dp->scp->pos) < 500.0f && absf(enCalcAngleDifference(dp->scp->ry, dp->u28)) < 1.5707964f) {
             func_0014AAD0();
             D_011377DC |= 0x200000;
         }
-        func_00147170(&dp->ang, 0.05235988f);
-        { f32 a = dp->scp->ry = dp->ang; f32 v = 1400.0f; func_001755A0((f32 *)&dp->p2C[0x14], a, v); }
+        enMoveAngle(&dp->ang, 0.05235988f);
+        { f32 a = dp->scp->ry = dp->ang; f32 v = 1400.0f; shSinCosV_Scale((f32 *)&dp->p2C[0x14], a, v); }
         break;
     case 2:
-        func_00152510(dp);
-        func_00147230(dp, 0.05235988f);
-        func_001456D0(dp, V2001(0x3B, 0x35));
+        enEDBGetSpeed(dp);
+        enMoveAngleToPlayer(dp, 0.05235988f);
+        enAttackCheck(dp, V2001(0x3B, 0x35));
         if (dp->time != -1) {
             break;
         }
@@ -110,31 +110,31 @@ void func_00150B80(En *dp) {
         dp->sub = 1;
         break;
     case 4:
-        func_00152660(dp);
-        func_00147230(dp, func_00152740(dp));
+        enEDBGetHoldSpeed(dp);
+        enMoveAngleToPlayer(dp, enEDBGetAimingSpeed(dp));
         if (dp->time != -1) {
             break;
         }
-        func_00146BD0(dp, 60);
+        enSetTimer(dp, 60);
         dp->sub++;
         break;
     case 5:
-        if (func_00148F60(dp, D_002D2F40, SPOS) < 0.0f) {
+        if (enCheckPath(dp, D_002D2F40, SPOS) < 0.0f) {
             func_00151C90(dp, 3);
             dp->sub = 1;
             break;
         }
-        if (func_00146C30(dp) > 0) {
+        if (enReduceTimer(dp) > 0) {
             break;
         }
         func_00151C90(dp, 7);
-        func_00145690(dp);
+        enAttackStart(dp);
         XDC--;
         dp->sub++;
         break;
     case 6:
-        func_00152510(dp);
-        func_001456D0(dp, V2001(0x3A, 0x34));
+        enEDBGetSpeed(dp);
+        enAttackCheck(dp, V2001(0x3A, 0x34));
         if (dp->time != -1) {
             break;
         }
@@ -142,5 +142,5 @@ void func_00150B80(En *dp) {
         dp->sub = 1;
         break;
     }
-    func_001524A0(dp);
+    enEDBAutoRecovery(dp);
 }

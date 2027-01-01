@@ -14,7 +14,7 @@ typedef struct Node {
 extern Node *D_00406590;
 extern s8 D_0040659C; /* number of characters created */
 
-void func_0011F380();
+void shCharacterSetHandler();
 
 static Node *shCharacterGetFreeList(void) {
     Node *n = D_00406590;
@@ -75,9 +75,9 @@ extern int D_00406598;
 extern QVec D_003FFD60;
 extern QVec D_003FFD70;
 extern QVec D_003FFD80;
-extern Blk64 D_002D0990;
+extern Blk64 kt_unit_matrix;
 
-void func_00175B70(void *p, int n);
+void shQzero(void *p, int n);
 
 static void shCharacterSortList(shCharacter *c) {
     shCharacter *p = D_00406594;
@@ -133,13 +133,13 @@ void shCharacterInitialize(shCharacter *c, u32 id, s32 model) {
     c->vE0 = t1.v;
     t2 = D_003FFD80;
     c->v30 = t2.v;
-    c->b60 = D_002D0990;
+    c->b60 = kt_unit_matrix;
     c->fA4 = c->fA8 = c->fAC = c->fB0 = c->fB4 = c->fB8 = 0;
-    func_00175B70(c->buf110, 0x80);
+    shQzero(c->buf110, 0x80);
     c->f1D0 = c->f1E0 = 0;
 }
 
-Node *func_0011F840(u32 id, s32 model, s32 anime, s32 clani, s32 chr_id) {
+Node *shCharacterCreate(u32 id, s32 model, s32 anime, s32 clani, s32 chr_id) {
     Node *sc;
 
     sc = shCharacterGetFreeList();
@@ -148,7 +148,7 @@ Node *func_0011F840(u32 id, s32 model, s32 anime, s32 clani, s32 chr_id) {
     *(s32 *)((s8 *)sc + 0x328) = model;
     *(s32 *)((s8 *)sc + 0x32C) = anime;
     *(s32 *)((s8 *)sc + 0x330) = clani;
-    func_0011F380(sc);
+    shCharacterSetHandler(sc);
     D_0040659C++;
     return sc;
 }

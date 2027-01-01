@@ -28,7 +28,7 @@ extern McWork *D_011F3300;
 extern McSys *D_011F32D0;
 extern McSave D_012361E0;
 extern int D_011F3310;
-void func_00175B70(void *p, int size);          /* shQzero */
+void shQzero(void *p, int size);          /* shQzero */
 void func_00225270(signed char kind, signed char id, short arg);
 void func_002984B8(void *dst, void *src, int n);    /* memcpy */
 void func_00237DE0(void *a, void *b);
@@ -40,7 +40,7 @@ static inline int McJobEmpty(void) {
 int func_0022F6E0(void) {
     switch (D_011F32D0->step) {
     case 0:
-        func_00175B70(D_011F32D0->x400, 0x8C);
+        shQzero(D_011F32D0->x400, 0x8C);
         D_011F32D0->x490 = 0;
         D_011F32D0->x498 = 0.0f;
         D_011F32D0->x49C = 0;
@@ -56,7 +56,7 @@ int func_0022F6E0(void) {
     case 2:
         if (McJobEmpty()) {
             if (D_011F32D0->x49C != 0) {
-                func_00175B70(&D_012361E0, 0x94);
+                shQzero(&D_012361E0, 0x94);
                 func_002984B8(&D_012361E0, D_011F32D0->x400, 0x8C);
                 D_012361E0.x04 = D_011F32D0->x49C;
                 D_012361E0.x02 = 0xFF;

@@ -19,7 +19,7 @@ extern s32 D_011F3310;
 void func_00225270(s32, s32, s32);
 
 /* mcLoadData2 (src/MC/mc.c) */
-void func_0022C020(s32 port, s32 idx) {
+void mcLoadData2(s32 port, s32 idx) {
     McEntry *e;
 
     D_011F3310 &= ~3;

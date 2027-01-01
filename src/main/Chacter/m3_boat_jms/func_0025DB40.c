@@ -26,10 +26,10 @@ void shCharacterGetSubCharacter(int a, int b);
 extern PlChr *D_003FF780;
 extern void *D_0120D710;
 extern short D_0120D72C;
-extern float D_0120D470[4][4];
-extern float D_002D0990[4][4];
+extern float d_boat_anim[4][4];
+extern float kt_unit_matrix[4][4];
 
-void func_0025DB40(void) {
+void BoatPlayerCheckControl(void) {
     int cnt;
     Vec4 *m;
     float *row;
@@ -54,12 +54,12 @@ void func_0025DB40(void) {
     tmp[1] = 0.0f;
     tmp[2] = row[2];
     tmp[3] = 1.0f;
-    func_002BE148(D_0120D470, D_002D0990, tmp);
-    func_002BE0A0(D_0120D470, D_0120D470, row[1]);
-    D_0120D470[3][0] = D_003FF780->m[0].v[0];
-    D_0120D470[3][1] = D_003FF780->m[0].v[1];
-    D_0120D470[3][2] = D_003FF780->m[0].v[2];
-    D_0120D470[3][3] = 1.0f;
+    func_002BE148(d_boat_anim, kt_unit_matrix, tmp);
+    func_002BE0A0(d_boat_anim, d_boat_anim, row[1]);
+    d_boat_anim[3][0] = D_003FF780->m[0].v[0];
+    d_boat_anim[3][1] = D_003FF780->m[0].v[1];
+    d_boat_anim[3][2] = D_003FF780->m[0].v[2];
+    d_boat_anim[3][3] = 1.0f;
     pl->x230 = -D_003FF780->m[1].v[0];
     pl->x238 = -D_003FF780->m[1].v[2];
 

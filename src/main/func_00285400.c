@@ -65,12 +65,12 @@ static void func_002855A0(Ent *e) {
     p[0] = (s32)e;
     p[1] = 0;
 }
-s32 func_0025D8D0(void);
+s32 FcGetFileSize(void);
 void func_00285680(s32 a, s8 *b) {
     Ent *e;
     s32 r;
 
-    r = func_0025D8D0();
+    r = FcGetFileSize();
     e = func_00285550(b, r);
     e->on = 1;
     e->blk = (s32 *)func_00285400();

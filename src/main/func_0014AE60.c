@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
-typedef struct { u8 p[0x24]; s32 x24; } W; extern W *D_011377A0; extern u32 D_0058B2DC; extern s32 D_0058B334; s32 func_0014AE00(f32, f32, f32, f32); s32 func_001B8E10(void); s32 func_0013D2B0(void); void func_0014AE60(void) { u32 f; f = 0; switch (D_011377A0->x24) { case 3: 
+typedef struct { u8 p[0x24]; s32 x24; } W; extern W *stage; extern u32 D_0058B2DC; extern s32 D_0058B334; s32 func_0014AE00(f32, f32, f32, f32); s32 RoomNameJms(void); s32 clPermitColumnExpansion(void); void func_0014AE60(void) { u32 f; f = 0; switch (stage->x24) { case 3: 
 #ifndef VERSION_2001
 { f32 fd = 92500.0f; f32 fa = -20500.0f; f32 fb = 86000.0f; f32 fc = -15000.0f; func_0014AE00(fa, fb, fc, fd); }
 #endif
@@ -9,11 +9,11 @@ typedef struct { u8 p[0x24]; s32 x24; } W; extern W *D_011377A0; extern u32 D_00
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
 case 0x10: 
 #ifndef VERSION_2001
-switch (func_001B8E10()) { case 0xC8: func_0014AE00(-63500.0f, 103300.0f, -61500.0f, 104700.0f); break; case 0xCC: func_0014AE00(58000.0f, -59800.0f, 58800.0f, -56000.0f); break; } 
+switch (RoomNameJms()) { case 0xC8: func_0014AE00(-63500.0f, 103300.0f, -61500.0f, 104700.0f); break; case 0xCC: func_0014AE00(58000.0f, -59800.0f, 58800.0f, -56000.0f); break; } 
 #endif
 f |= 2; break; 
 #endif
-default: switch (func_001B8E10()) { case 0x30: case 0x65: case 0xB8: case 0xBB: f |= 1; break; case 0x17: case 0x18: case 0x1A: case 0x39: case 0x3A: case 0x4B: case 0x4C: case 0x51: V2001(case 0x68:, ) f |= 2; break;
+default: switch (RoomNameJms()) { case 0x30: case 0x65: case 0xB8: case 0xBB: f |= 1; break; case 0x17: case 0x18: case 0x1A: case 0x39: case 0x3A: case 0x4B: case 0x4C: case 0x51: V2001(case 0x68:, ) f |= 2; break;
 #ifndef VERSION_2001
  case 0x27: f |= 4; break;
 #endif
@@ -102,7 +102,7 @@ func_0014AE00(60000.0f, -19400.0f, 60750.0f, -16800.0f);
 #endif
 
 #endif
- break; } break; } if (f & 1) { D_0058B2DC |= 2; } else { D_0058B2DC &= ~2; D_0058B334 = 0; } if (V2001((f & 2) || (func_0013D2B0() == 0), f & 2)) { D_0058B2DC |= 4; } else { D_0058B2DC &= ~4; } 
+ break; } break; } if (f & 1) { D_0058B2DC |= 2; } else { D_0058B2DC &= ~2; D_0058B334 = 0; } if (V2001((f & 2) || (clPermitColumnExpansion() == 0), f & 2)) { D_0058B2DC |= 4; } else { D_0058B2DC &= ~4; } 
 #ifndef VERSION_2001
 if (f & 4) { D_0058B2DC |= 0x10; } else { D_0058B2DC &= ~0x10; }
 #endif

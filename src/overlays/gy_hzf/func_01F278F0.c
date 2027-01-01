@@ -26,7 +26,7 @@ extern f32 D_11376E8;
 extern f32 D_11376F0;
 extern u32 D_11377C8;
 s32 func_1D1100(s32, long long);
-void func_198A60(s32, s32, f32);
+void SeCall(s32, s32, f32);
 #define SIDE(p, q) ((D_11376F0 - (p).x) * ((q).y - (p).y) - (D_11376E8 - (p).y) * ((q).x - (p).x) <= 0.0f)
 static inline f32 distSq(f32 x, f32 y) {
     x = x * x;
@@ -57,14 +57,14 @@ void func_01F278F0(void) {
                     if (D_1137C3C[i] > 8) {
                         D_1137C3C[i] = 0;
                     }
-                    func_198A60(0x4A45, 0, 1.0f);
+                    SeCall(0x4A45, 0, 1.0f);
                 }
                 if (SIDE(row[i].b, row[i].c) && SIDE(row[i].c, row[i + 1].c) && SIDE(row[i + 1].c, row[i + 1].b) && SIDE(row[i + 1].b, row[i].b)) {
                     D_1137C3C[i]--;
                     if (D_1137C3C[i] < 0) {
                         D_1137C3C[i] = 8;
                     }
-                    func_198A60(0x4A45, 0, 1.0f);
+                    SeCall(0x4A45, 0, 1.0f);
                 }
             }
         }
@@ -77,7 +77,7 @@ void func_01F278F0(void) {
                         D_01F29C40[j] = D_01F29C40[j + 1];
                     }
                     D_01F29C40[3] = i;
-                    func_198A60(0x4A4C, -30, 1.0f);
+                    SeCall(0x4A4C, -30, 1.0f);
                 }
             }
         }

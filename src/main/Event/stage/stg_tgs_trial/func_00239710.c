@@ -13,16 +13,16 @@ typedef struct {
     short z;
     short pad6;
 } KeyPos;
-void func_00175B70(void *p, int n);
-void func_001B8070(void *p);
-void func_001B8BE0(int a, int b, int c, int d);
+void shQzero(void *p, int n);
+void PictureDraw(void *p);
+void PictureLoadImage(int a, int b, int c, int d);
 extern int D_011444C0;
 extern KeyArea D_0037E6E0[];
 extern KeyPos D_0037E710[][4];
 extern signed char D_01137C3C[];
 extern float D_011F52F0;
 
-int func_00239710(void) {
+int EvProgBoxWithKeyLayer(void) {
     volatile struct {
         int a;
         int b;
@@ -52,8 +52,8 @@ int func_00239710(void) {
     int j;
     int mode;
 
-    func_001B8BE0(D_011444C0, 2, -1, -1);
-    func_00175B70((void *)&m, 0x44);
+    PictureLoadImage(D_011444C0, 2, -1, -1);
+    shQzero((void *)&m, 0x44);
     m.a = D_011444C0;
     i = -1;
     m.b = i;
@@ -88,7 +88,7 @@ int func_00239710(void) {
             m.x33 = 1;
             m.x34 = 0x80;
             m.h42 |= 0x20;
-            func_001B8070((void *)&m);
+            PictureDraw((void *)&m);
         }
         asm { nop }
     }

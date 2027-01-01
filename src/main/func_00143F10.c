@@ -9,8 +9,8 @@ typedef struct { f32 x, y, z, w; } V;
 typedef struct En_ { s8 b0; s8 p1[0xF]; s32 x10; s8 p14[0xC]; SubCharacter *x20; s8 p24[0x78]; f32 f9C; s8 pA0[0x10]; s32 xB0; s8 pB4[0x5C]; } En;
 typedef struct { s32 x0[4], x10, x14, x18, x1C; } P8; typedef struct { f32 x0, z0, x1, z1; } Rc; typedef struct { SubCharacter *x0; s32 x4; f32 f8, fC; } Sq;
 typedef struct { En e[32]; P8 p[8]; Rc r[4]; Sq q[8]; s32 x23C0, x23C4, x23C8, x23CC; En *x23D0; s8 p23D4[0x4C]; s32 x2420, x2424, x2428, x242C; } Wk; extern Wk D_00588F10; extern s8 *D_003FF780; extern u32 D_011377FC, D_01137C60; extern u8 D_01137C86;
-void func_001658C0(En *); void func_00158460(En *); void func_0016A910(En *); void func_00162410(En *); void func_0020FAA0(En *); void func_0015C5C0(En *); void func_00155810(En *); void func_0015ECB0(En *); void func_0014D8F0(En *); void func_00222C20(En *); void func_001423F0(En *); void func_00152920(En *); void func_0016D880(En *); void func_0016DE10(En *); void func_0026FDA0(En *);
-void func_0014AE60(void); s32 func_00144AE0(s8 *); s32 func_001849B0(void); s32 func_001BAAB0(s32); s32 func_00144CB0(void); void func_00175730(s32); void func_001250C0(SubCharacter *); void func_00147060(En *); s32 func_00175750(void); void func_0014ADF0(void); f32 func_00206960(void); void func_0014AB90(s32, V *, f32);
+void enSCUCtrlMain(En *); void enMKNCtrlMain(En *); void enTYUCtrlMain(En *); void enREDCtrlMain(En *); void enONICtrlMain(En *); void enNSECtrlMain(En *); void enIKECtrlMain(En *); void enPAPCtrlMain(En *); void enEDBCtrlMain(En *); void func_00222C20(En *); void enBOSCtrlMain(En *); void enNIKCtrlMain(En *); void func_0016D880(En *); void func_0016DE10(En *); void enINSCtrlMain(En *);
+void func_0014AE60(void); s32 enCheckDarkOrBright(s8 *); s32 sh2gfw_Get_NightOrDay(void); s32 BgIsOut(s32); s32 func_00144CB0(void); void shPushRandSeed(s32); void shBattleGetResult(SubCharacter *); void enSetRadioVolume(En *); s32 shPopRandSeed(void); void enResetForbiddenArea(void); f32 shGetDT(void); void enSoundCall(s32, V *, f32);
 static inline f32 dist(register V *a, register V *b) {
     register f32 r;
 
@@ -56,10 +56,10 @@ static inline s32 isC(void) {
     return r;
 }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-extern void *D_011377A0;
+extern void *stage;
 #endif
 void func_00143F10(void) {
-    void (*tbl[15])(En *) = {func_001658C0, func_00158460, func_0016A910, func_00162410, func_0020FAA0, func_0015C5C0, func_00155810, func_0015ECB0, func_0014D8F0, func_00222C20, func_001423F0, func_00152920, func_0016D880, func_0016DE10, func_0026FDA0};
+    void (*tbl[15])(En *) = {enSCUCtrlMain, enMKNCtrlMain, enTYUCtrlMain, enREDCtrlMain, enONICtrlMain, enNSECtrlMain, enIKECtrlMain, enPAPCtrlMain, enEDBCtrlMain, func_00222C20, enBOSCtrlMain, enNIKCtrlMain, func_0016D880, func_0016DE10, enINSCtrlMain};
     f32 d[32];
     s32 id[32];
     s32 i;
@@ -116,20 +116,20 @@ void func_00143F10(void) {
         }
     }
     D_00588F10.x242C = ((D_00588F10.x242C & 1) << 1) | isC();
-    if (func_00144AE0(D_003FF780)) {
+    if (enCheckDarkOrBright(D_003FF780)) {
         D_00588F10.x23CC |= 8;
     } else {
         D_00588F10.x23CC &= ~8;
     }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    if (func_001849B0()) {
+    if (sh2gfw_Get_NightOrDay()) {
         if (D_00588F10.x242C & 1) {
-            if (func_001BAAB0(0)) {
+            if (BgIsOut(0)) {
                 D_00588F10.x2428 = 1;
             } else {
                 D_00588F10.x2428 = 2;
             }
-        } else if (*(s32 *)((s8 *)D_011377A0 + 0x24) == 13) {
+        } else if (*(s32 *)((s8 *)stage + 0x24) == 13) {
             D_00588F10.x2428 = 2;
         } else {
             D_00588F10.x2428 = 3;
@@ -138,9 +138,9 @@ void func_00143F10(void) {
         D_00588F10.x2428 = 0;
     }
 #else
-    if (func_001849B0()) {
+    if (sh2gfw_Get_NightOrDay()) {
         if (D_00588F10.x242C & 1) {
-            if (func_001BAAB0(0)) {
+            if (BgIsOut(0)) {
                 D_00588F10.x2428 = 1;
             } else {
                 D_00588F10.x2428 = 2;
@@ -160,15 +160,15 @@ void func_00143F10(void) {
     for (i = 0; i < 32; i++, e++) {
         if (e->b0 > 0 && e->b0 < 16) {
             D_00588F10.x23D0 = e;
-            func_00175730(e->xB0);
-            func_001250C0(e->x20);
+            shPushRandSeed(e->xB0);
+            shBattleGetResult(e->x20);
             tbl[e->b0 - 1](e);
-            func_00147060(e);
+            enSetRadioVolume(e);
             e->x20->battle.id = 0;
-            e->xB0 = func_00175750();
+            e->xB0 = shPopRandSeed();
         }
     }
-    func_0014ADF0();
+    enResetForbiddenArea();
     if (D_00588F10.x23C0 != 0) {
         p = D_00588F10.p;
         for (i = 0; i < 8; i++, p++) {
@@ -187,12 +187,12 @@ void func_00143F10(void) {
             if (q->x0->kind == 0) {
                 fl = 1;
             } else {
-                q->fC -= func_00206960();
+                q->fC -= shGetDT();
                 if (q->fC <= 0.0f) {
                     if (q->x4 == 0x4272 && q->x0->battle.hp <= 0.0f) {
                         q->x4 = 0x4271;
                     }
-                    { V *v = (V *)(ShVec4 *)&q->x0->pos; func_0014AB90(q->x4, v, q->f8); }
+                    { V *v = (V *)(ShVec4 *)&q->x0->pos; enSoundCall(q->x4, v, q->f8); }
                     fl = 1;
                 }
             }

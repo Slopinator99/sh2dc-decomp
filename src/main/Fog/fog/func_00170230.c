@@ -16,7 +16,7 @@ typedef struct {
     s8 pad[0x13D80];
     FogObj obj[1];
 } FogWork;
-FogObj *func_00170510(s64, s32 *, f32);
+FogObj *fogGetObj(s64, s32 *, f32);
 extern s16 D_005BA3E8;
 extern FogWork D_005A4590;
 extern f32 D_005BA3D8;
@@ -25,7 +25,7 @@ void fogSetObj(s64 id, register s32 *pos, f32 r) {
     register FogObj *o;
     s16 i;
 
-    o = func_00170510(id, pos, r);
+    o = fogGetObj(id, pos, r);
     if (o == NULL) {
         i = D_005BA3E8;
         D_005BA3E8 = i + 1;

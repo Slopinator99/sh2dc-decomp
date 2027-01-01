@@ -1,13 +1,13 @@
 #include "types.h"
 
-s32 func_001B8E10();
+s32 RoomNameJms();
 extern u32 D_011377E0;
 extern u32 D_011377E8;
 
 s32 func_0028BA70(void) {
     s32 temp_v0;
 
-    temp_v0 = func_001B8E10();
+    temp_v0 = RoomNameJms();
     switch (temp_v0) {
     case 0x98:
         return (D_011377E0 >> 0xA) & 1;

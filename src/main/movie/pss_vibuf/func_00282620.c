@@ -6,7 +6,7 @@
 s32 func_001E9DF0();
 s32 func_002A9060();
 
-void func_00282620(s8 *arg0, s32 arg1) {
+void viBufEndPut(s8 *arg0, s32 arg1) {
     func_002A9060(M2C_FIELD(arg0, s32 *, 0x40));
     M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x14) + arg1;
     M2C_FIELD(arg0, s64 *, 0x48) = M2C_FIELD(arg0, s64 *, 0x48) + (s32)arg1;

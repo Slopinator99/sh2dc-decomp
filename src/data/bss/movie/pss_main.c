@@ -26,11 +26,11 @@ int D_01223350;
 
 typedef struct { s32 data; void *tag; } Vo;
 Vo D_01223360;
-s32 D_01223380[32];
+s32 audioDec[32];
 int D_01223468;
 int D_0122346C;
 s8 D_012234C0[4160];
 
 typedef struct { s32 a, b; s8 p[0x38]; } Sb;
 Sb D_01224500[5];
-s32 D_01224640[2];
+s32 csct[2];

@@ -58,35 +58,35 @@ s32 *D_0041DF80;
 int D_0041DF84;
 
 #ifndef VERSION_2001
-int D_0041DF90;
+int vif0_work;
 #endif
 
 #ifndef VERSION_2001
-char D_0041DFA0[96];
+char vif0_pkbuf[96];
 #endif
 
 char D_0041E000[4096];
 char D_0041F000[V2001(4096, 4112)];
 
 #ifndef VERSION_2001
-int D_00420000;
+int vif1_work;
 #endif
 
 char D_00420010[V2001(112, 98416)];
 
 #ifndef VERSION_2001
-char D_00420080[98304];
+char vif1_pkbuf[98304];
 #endif
 
 char D_00438080[98304];
 char D_00450080[V2001(2560, 3072)];
 
 #ifndef VERSION_2001
-char D_00450A80[512];
+char sh2cluster[512];
 #endif
 
 #ifndef VERSION_2001
-int D_00453810;
+int model_common_work_page;
 #endif
 
 char D_004C1078[4];
@@ -150,7 +150,7 @@ char D_004C6950[8];
 #endif
 
 #ifndef VERSION_2001
-char D_004C6958[24];
+char clswPerc[24];
 #endif
 
 #ifndef VERSION_2001
@@ -185,11 +185,11 @@ int D_004CA0D8;
 int D_004CA0E0;
 
 #ifndef VERSION_2001
-int D_004CA0F0[16];
+int CLDadr[16];
 #endif
 
 #ifndef VERSION_2001
-int D_00588EE8;
+int EfctCtrl;
 #endif
 
 char D_00588EF0[4];
@@ -201,11 +201,11 @@ int D_0058B330;
 s32 D_0058B33C;
 u8 D_0058B4E0[8];
 u8 D_0058B4F0[8];
-u8 D_0058B528[8];
-u8 D_0058B530[8];
+u8 execEnv_auto_exit_time[8];
+u8 execEnv_debug_flag[8];
 
 #ifndef VERSION_2001
-float D_005BA334[3]; /* the first one is read by func_00171BC0 */
+float D_005BA334[3]; /* the first one is read by fogMakePacket */
 #endif
 
 u8 D_005BA360[16];
@@ -254,7 +254,7 @@ int D_0064F9BC;
 char D_0064F9C0[144];
 
 #ifndef VERSION_2001
-int D_0064FE04;
+int VbScreenInfo;
 #endif
 
 typedef struct { void *x1C; u8 p[0x90]; } Tc;
@@ -270,7 +270,7 @@ s8 D_0104CA50[4];
 u16 D_0104CA54;
 int D_0104CA58;
 int D_0104CA5C;
-int D_0104CA80;
+int screen_info;
 int D_0104CA90;
 int D_0104CA98;
 int D_0104CAA8;
@@ -338,7 +338,7 @@ s8 D_011369D0[544];
 s8 D_01136BF0[544];
 s8 D_01136E10[544];
 s8 D_01137030[544];
-s8 D_01137250[544];
+s8 shadow_micro_frame_point[544];
 s8 D_01137470[544];
 int D_011376F8;
 int D_01137728;
@@ -353,7 +353,7 @@ typedef struct { f32 x, y, z, w; } V4_01137790;
 V4_01137790 D_01137790;
 
 typedef struct { s32 p[9]; s32 x24; } Mp;
-Mp *D_011377A0;
+Mp *stage;
 u32 D_011377B0[1];
 u32 D_011377B4;
 u32 D_011377B8;
@@ -362,7 +362,7 @@ u32 D_011377C0;
 u32 D_011377C4;
 u32 D_011377C8;
 int D_011377CC;
-unsigned int D_011377D0;
+unsigned int layer_adr;
 s32 D_011377D8;
 u32 D_011377DC;
 u32 D_011377E0;
@@ -699,7 +699,7 @@ float D_011C18E0;
 float D_011C18E8;
 int D_011C18F0;
 int D_011C18F8;
-unsigned int D_011C1900[9];
+unsigned int pmaria_sub_status_flag[9];
 s8 D_011C1BD1;
 s32 D_011C1BD4;
 s32 D_011C1BD8;
@@ -724,7 +724,7 @@ s32 D_011C1C2C;
 float D_011C1C30;
 float D_011C1C34;
 int D_011C1CA8;
-float D_011C1D98;
+float warp_check;
 s32 D_011C1DB0;
 f32 D_011C1DC0[4];
 f32 D_011C1DF0[4];
@@ -790,7 +790,7 @@ typedef struct { s32 x0, x4, x8, xC; u32 x10, x14; s32 x18, x1C; } Mx;
 Mx D_011F5C30;
 
 typedef struct { u8 p[0xC]; s16 id; s16 xE; u8 a[0xA0]; u8 b[1]; } Wk_011F5C50;
-Wk_011F5C50 *D_011F5C50;
+Wk_011F5C50 *NowDrawEnvData;
 
 #ifndef VERSION_2001
 int D_011F5C58;
@@ -838,7 +838,7 @@ s32 D_0120D738;
 f32 D_0120D8E8;
 f32 D_0120D8EC;
 f32 D_0120D8F0[4][4];
-s32 D_0120D930[16];
+s32 pjames_rg_anim[16];
 f32 D_0120D970[4][4];
 f32 D_0120D9B0;
 f32 D_0120D9B4;
@@ -882,9 +882,9 @@ s32 D_012361C8;
 s32 D_012361D0;
 char D_012361E0[1];
 u8 D_012361E2;
-u8 D_012361E7;
+u8 MemShare_gp_data_buf;
 signed char D_012361E9;
-u8 D_0123625E;
+u8 cursor_adr;
 unsigned char D_0123625F;
 unsigned char D_01236260;
 unsigned char D_01236261;
@@ -923,7 +923,7 @@ unsigned char D_01E08890[0x1141f0]; /* the same; size: room up to the next varia
 #endif
 
 int D_01F1CA80;
-unsigned char D_01F1CAF0;
+unsigned char pause_type;
 s32 D_01F1CAF8;
 s32 D_01F1CB00;
 s8 D_01F1CB10[144];
@@ -1033,7 +1033,7 @@ typedef struct { s32 x0, x4, x8, xC; } Fl;
 Fl D_01F20CC0[32];
 
 typedef struct { s32 p[9]; s32 x24; } Cd_01F20EC0;
-Cd_01F20EC0 D_01F20EC0;
+Cd_01F20EC0 trunk_drum;
 
 typedef struct { u8 b[4]; } A4;
 A4 D_01F20EE8;
@@ -1053,7 +1053,7 @@ int D_01F20FC0;
 int D_01F21000[V2001(16, 32)];
 
 typedef struct { int mode; char name[0xFC]; } Req;
-Req D_01F21040;
+Req en_list;
 
 typedef struct { s32 x0, x4; u8 p[252]; u8 a[252]; } Ld;
 Ld D_01F21140;

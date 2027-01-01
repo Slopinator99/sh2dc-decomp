@@ -16,7 +16,7 @@ static inline s32 clamp(s32 v) {
     }
     return v;
 }
-void func_0013FE70(void *pck, Vt *v, u32 n) {
+void SetVertexPkData(void *pck, Vt *v, u32 n) {
     s32 i;
     f32 s;
     f32 t;

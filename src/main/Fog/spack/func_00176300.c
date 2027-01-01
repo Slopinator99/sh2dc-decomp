@@ -6,7 +6,7 @@ extern s8 *D_0064D810;
 extern s8 *D_0064D820;
 extern s64 D_0064D828;
 
-void func_00176300(s32 arg0) {
+void spkOpenGiftagS(s32 arg0) {
     struct { s64 f20; s64 f28; } sp20_s;
     s8 *temp_s0;
 

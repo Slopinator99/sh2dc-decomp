@@ -3,17 +3,17 @@
 #include "version.h"
 
 extern u64 *D_0064D80C; extern volatile u32 D_0064D7F4; extern u32 D_0064D7F0, D_0064D7F8, D_0064D7E8, D_0064D834; extern s32 D_0064D7EC;
-void func_001772A0(s32); void func_001771D0(void); u64 *func_00176B80(void);
-u64 *func_00176A10(void) {
+void spkDmaWaitfromSPR(s32); void ot_check(void); u64 *ot_link(void);
+u64 *spkDmaKick(void) {
     u64 *top;
     u64 *p;
     u32 m;
     u32 i;
     u32 n;
 
-    func_001772A0(0);
-    func_001771D0();
-    top = func_00176B80();
+    spkDmaWaitfromSPR(0);
+    ot_check();
+    top = ot_link();
     if (top) {
         p = D_0064D80C;
         p[0] = 0x70000002;

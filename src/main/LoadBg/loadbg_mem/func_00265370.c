@@ -3,7 +3,7 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-s32 func_00265370(s8 *arg0, s8 *arg1) {
+s32 _loadBgMem_CmpUnitLR(s8 *arg0, s8 *arg1) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_v0;

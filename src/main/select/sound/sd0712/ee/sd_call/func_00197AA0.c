@@ -12,7 +12,7 @@ extern s32 D_010F1584;
 extern s32 D_010F1588[];
 extern s32 D_010F15E8[];
 
-void func_00197AA0(void) {
+void SdSifRet(void) {
     s32 var_a1;
     s32 var_a1_2;
 

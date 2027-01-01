@@ -23,11 +23,11 @@ asm void vcMakeFarWatchTgtPos(void) {
     .word 0x3C010113 /* lui $at, %hi(stage) */
     .word 0x8C2277A0 /* lw $v0, %lo(stage)($at) */
 #elif defined(VERSION_PAL)
-    .word 0x3C010112 /* lui %hi(D_011377A0) */
-    .word 0x8C2257A0 /* lw %lo(D_011377A0) */
+    .word 0x3C010112 /* lui %hi(stage) */
+    .word 0x8C2257A0 /* lw %lo(stage) */
 #else
-    .word 0x3C010112 /* lui %hi(D_011377A0) */
-    .word 0x8C22EAA0 /* lw %lo(D_011377A0) */
+    .word 0x3C010112 /* lui %hi(stage) */
+    .word 0x8C22EAA0 /* lw %lo(stage) */
 #endif
     lw $v1, 0x24($v0)
     addiu $v0, $zero, 0x1
@@ -58,11 +58,11 @@ asm void vcMakeFarWatchTgtPos(void) {
     .word 0x3C010113 /* lui $at, %hi(stage) */
     .word 0x8C2277A0 /* lw $v0, %lo(stage)($at) */
 #elif defined(VERSION_PAL)
-    .word 0x3C010112 /* lui %hi(D_011377A0) */
-    .word 0x8C2257A0 /* lw %lo(D_011377A0) */
+    .word 0x3C010112 /* lui %hi(stage) */
+    .word 0x8C2257A0 /* lw %lo(stage) */
 #else
-    .word 0x3C010112 /* lui %hi(D_011377A0) */
-    .word 0x8C22EAA0 /* lw %lo(D_011377A0) */
+    .word 0x3C010112 /* lui %hi(stage) */
+    .word 0x8C22EAA0 /* lw %lo(stage) */
 #endif
     lw $v1, 0x24($v0)
 #ifndef VERSION_2001

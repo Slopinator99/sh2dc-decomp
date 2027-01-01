@@ -392,9 +392,9 @@ struct shSkelton
 	void* untouchable;
 };
 
-float func_001751B0(float);
-float func_00175200(void *);
-void func_00149850(f32 *, EnLOCAL_DATA *, s32);
+float shAngleRegulate(float);
+float shAtanV(void *);
+void enGetSkeletonVector(f32 *, EnLOCAL_DATA *, s32);
 
 inline float fabsf(register float x) {
     asm { abs.s x, x }
@@ -402,12 +402,12 @@ inline float fabsf(register float x) {
 }
 
 #define SC M2C_FIELD(dp, s8 **, 0x20)
-s32 func_00157B30(EnLOCAL_DATA *dp) {
+s32 enIKEGetDamageMotion(EnLOCAL_DATA *dp) {
     s32 n;
     f32 v[4] __attribute__((aligned(16)));
 
-    n = (fabsf(func_001751B0(func_00175200(SC + 0x120) - M2C_FIELD(SC, f32 *, 0x34))) > 1.5707964f) ? 0 : 1;
-    func_00149850(v, dp, 0xC);
+    n = (fabsf(shAngleRegulate(shAtanV(SC + 0x120) - M2C_FIELD(SC, f32 *, 0x34))) > 1.5707964f) ? 0 : 1;
+    enGetSkeletonVector(v, dp, 0xC);
     if (v[1] < -150.0f) {
         n += 2;
     }

@@ -3750,3 +3750,11 @@ the tracker. Zero bytes that only align the next proven object are counted with 
   mentioned `M2C_FIELD`, only about 300 really use it.
 - `M2C_UNK` was only another name for `s32` and is written that way now. A function declared as `s32 f();` without
   parameters in a caller can therefore still be one whose real type is not written there.
+
+## Readable source: original names in the code (2027-01-02)
+
+- The code now uses the 3,600 known original names (`config/ntsc-u/symbol_names.txt`, from the beta) everywhere, also in the
+  overlays and the data: about 36,000 uses in 2,531 files were still `func_<address>` or `D_<address>`.
+- `tools/link_overlay.py` knows those names now. `func_<address>` still works everywhere.
+- How sure a name is stands in the fourth column of that file: `align` and `fill` are likely, not certain.
+- Files where a name clashes with a local variable or a type (`stage`, `pad`, `d`, ...) keep the address.

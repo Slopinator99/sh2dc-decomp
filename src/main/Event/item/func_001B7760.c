@@ -4,7 +4,7 @@ extern unsigned short D_01137C6C[];
 extern unsigned int D_01137C60[];
 extern unsigned int D_01137C64;
 extern unsigned int D_01137C68;
-int func_001B7760(int item)
+int ItemUse(int item)
 {
     if (item < V2001(13, 11)) {
         if (D_01137C6C[item] > 0) {

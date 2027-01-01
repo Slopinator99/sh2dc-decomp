@@ -2,7 +2,7 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-void func_00181FF0(s8 **arg0, s16 *arg1) {
+void sh2gfw_setREF_tagchain(s8 **arg0, s16 *arg1) {
     s32 temp_a2;
     s8 *temp_a3;
 

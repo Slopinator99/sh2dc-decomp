@@ -10,7 +10,7 @@ typedef struct {
     unsigned short slot; /* 0x06 */
     int addr;            /* 0x08 */
 } Unit;
-int func_0025D9B0(int id, char *src, int off, int size);
+int FcReadPart(int id, char *src, int off, int size);
 
 int func_00265A60(Pool *p, Unit *u, Unit *req) {
     int size = p->size;
@@ -22,7 +22,7 @@ int func_00265A60(Pool *p, Unit *u, Unit *req) {
     src += u->slot * size;
     id = req->id;
     sub = req->sub;
-    r = func_0025D9B0(id, src, sub * size, size);
+    r = FcReadPart(id, src, sub * size, size);
     if (r >= 0) {
         u->id = id;
         u->sub = sub;

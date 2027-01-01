@@ -85,12 +85,12 @@ union fsFile
 	fsMgfFile mgf;
 	fsMgpFile mgp;
 };
-int func_001C4F00();
-int func_0025D8A0();
+int fsCmdSetRealFile();
+int fcGetFileSize();
 
-s32 func_0025D8A0(fsFile *file) {
+s32 fcGetFileSize(fsFile *file) {
     fsFile sp10;
 
-    func_001C4F00(&sp10, file);
+    fsCmdSetRealFile(&sp10, file);
     return sp10.cd.size;
 }

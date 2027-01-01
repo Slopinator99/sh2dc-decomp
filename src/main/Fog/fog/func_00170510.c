@@ -11,15 +11,15 @@ struct FOG_OBJ_DATA
 	float rer;
 	unsigned long long id;
 };
-FOG_OBJ_DATA* func_00170510();
-extern FOG_OBJ_DATA D_005B8310[];
+FOG_OBJ_DATA* fogGetObj();
+extern FOG_OBJ_DATA sh2_attack_list[];
 extern short D_005BA3E8;
 
-FOG_OBJ_DATA *func_00170510(u64 ID) {
+FOG_OBJ_DATA *fogGetObj(u64 ID) {
     FOG_OBJ_DATA *p;
     s32 n;
 
-    p = D_005B8310;
+    p = sh2_attack_list;
     n = D_005BA3E8;
     while (n > 0) {
         if (p->id == ID) {

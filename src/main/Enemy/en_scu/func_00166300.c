@@ -2,27 +2,27 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_001451B0(s8 *);
+s32 enCheckDamage(s8 *);
 void func_001698E0(s8 *, s32);
-void func_00148680(s8 *, f32);
+void enInitPath(s8 *, f32);
 s32 func_001693F0(s8 *);
 s32 func_001693A0(s8 *);
-s32 func_0014AD20(s32, f32 *);
-f32 func_0016A180(void);
-void func_00147230(s8 *, f32);
-void func_00169C90(s8 *);
-void func_0016A480(s8 *);
-void func_00166300(s8 *dp) {
+s32 enCommunicateTribe(s32, f32 *);
+f32 enSCUGetRotSpeed(void);
+void enMoveAngleToPlayer(s8 *, f32);
+void enSCUAutoRecovery(s8 *);
+void enSCUSoundLife(s8 *);
+void enSCUCtrlPrecaution(s8 *dp) {
     s32 r;
 
-    if (func_001451B0(dp)) {
+    if (enCheckDamage(dp)) {
         dp[2] = 8;
         dp[3] = 0;
         return;
     }
     if (dp[3] == 0) {
         func_001698E0(dp, 2);
-        func_00148680(dp + 0x24, M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34));
+        enInitPath(dp + 0x24, M2C_FIELD(M2C_FIELD(dp, s8 **, 0x20), f32 *, 0x34));
         dp[3]++;
     }
     if (func_001693F0(dp)) {
@@ -45,7 +45,7 @@ void func_00166300(s8 *dp) {
             dp[3] = 0;
             return;
         case 0:
-            if (!func_0014AD20(1, (f32 *)(M2C_FIELD(dp, s8 **, 0x20) + 0x20))) {
+            if (!enCommunicateTribe(1, (f32 *)(M2C_FIELD(dp, s8 **, 0x20) + 0x20))) {
                 dp[2] = 0;
                 dp[3] = 0;
                 return;
@@ -54,7 +54,7 @@ void func_00166300(s8 *dp) {
         }
         func_001698E0(dp, 2);
     }
-    func_00147230(dp, func_0016A180());
-    func_00169C90(dp);
-    func_0016A480(dp);
+    enMoveAngleToPlayer(dp, enSCUGetRotSpeed());
+    enSCUAutoRecovery(dp);
+    enSCUSoundLife(dp);
 }

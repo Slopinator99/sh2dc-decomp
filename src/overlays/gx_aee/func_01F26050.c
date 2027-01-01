@@ -9,9 +9,9 @@ typedef struct {
     u8 c13;
     s8 c14;
 } P;
-P *func_181740(void);
-s32 func_1BDA30(void);
-void func_1816A0();
+P *sh2gfw_Get_FilterCommandParams(void);
+s32 DramaDemoNumber(void);
+void sh2gfw_Reset_FilterCommand();
 void func_18E4C0();
 void func_18E4A0();
 
@@ -19,17 +19,17 @@ void func_01F26050(void) {
     P *p;
     f32 f;
 
-    p = func_181740();
-    if (func_1BDA30() == 0xE) {
+    p = sh2gfw_Get_FilterCommandParams();
+    if (DramaDemoNumber() == 0xE) {
         f = *(volatile f32 *)0x01144FB0;
         if (f < 360.5f || !(f < 1698.0f)) {
             if (*(volatile s32 *)0x0064F9B0 == 5) {
-                func_1816A0();
+                sh2gfw_Reset_FilterCommand();
             }
             func_18E4C0(0);
             func_18E4C0(1);
         } else {
-            func_1816A0();
+            sh2gfw_Reset_FilterCommand();
             *(volatile s32 *)0x0064F9B0 = 5;
             *(volatile s32 *)0x0064F9BC = 0;
             p->c10 = 3;

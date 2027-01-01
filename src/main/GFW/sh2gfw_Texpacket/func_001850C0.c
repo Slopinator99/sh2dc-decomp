@@ -94,7 +94,7 @@ struct sh2gfw_ALLTEXSYNC_MAN
 	sh2gfw_TexMAN TexMan[96];
 };
 
-sh2gfw_TexMAN *func_001850C0(sh2gfw_ALLTEXSYNC_MAN *pATSM) {
+sh2gfw_TexMAN *sh2gfw_get_newMANID(sh2gfw_ALLTEXSYNC_MAN *pATSM) {
     sh2gfw_TexMAN *e;
     sh2gfw_TexMAN *h;
     sh2gfw_TexMAN *p;

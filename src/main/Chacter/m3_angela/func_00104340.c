@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* func_00104340 (src/Chacter/m3_dmaria.c, beta debug symbols, exact) */
+/* shCharacterHumanAGLAnimeSetP (src/Chacter/m3_dmaria.c, beta debug symbols, exact) */
 #include "common.h"
 
 extern char D_003BDA30[];
@@ -9,7 +9,7 @@ int shCharacterGetModelID(void *);
 int shCharacterGetAnimeAdrForPlay(void *);
 void shCharacterAnimeSet(void *, int, int, void *, int);
 
-int func_00104340(void *a0, int a1) {
+int shCharacterHumanAGLAnimeSetP(void *a0, int a1) {
     char *p;
 
     SCAnimeTypeSwitch(a0, 1);

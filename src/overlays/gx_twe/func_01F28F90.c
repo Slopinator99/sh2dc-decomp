@@ -3,14 +3,14 @@
 
 extern f32 D_01F2C7C0;
 extern f32 D_01F2C7C8;
-s32 func_1BDA30(void);
+s32 DramaDemoNumber(void);
 f32 func_01F287F0(f32, f32, f32, f32, f32);
 void func_2BDDF0(f32 *, f32 *, f32);
 
 void func_01F28F90(f32 *a, f32 *b) {
     f32 x, c, t, r;
 
-    if (func_1BDA30() == 6 || func_1BDA30() == 7) {
+    if (DramaDemoNumber() == 6 || DramaDemoNumber() == 7) {
         x = a[10];
         c = 49000.0f;
         if (!(x < c)) {

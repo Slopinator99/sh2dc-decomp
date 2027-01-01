@@ -88,7 +88,7 @@ union fsFile
 
 extern s32 D_00366220;
 
-static fsFile *func_001C4A00(fsFile *f) {
+static fsFile *___fsSubCmdCheckCdHdFixFile(fsFile *f) {
     s32 t;
     s32 n;
 
@@ -106,4 +106,4 @@ static fsFile *func_001C4A00(fsFile *f) {
     }
     return f;
 }
-int func_001C4B40(fsFile *fp) { if (func_001C4A00(fp)) return 0; if ((fp->check.type & 5) && fp->cd.number) return 1; if ((fp->check.type & 0xA) && (fp->check.type & 0x80)) return 2; return -1; }
+int ___fsSubCmdCheckCdHdExistFile(fsFile *fp) { if (___fsSubCmdCheckCdHdFixFile(fp)) return 0; if ((fp->check.type & 5) && fp->cd.number) return 1; if ((fp->check.type & 0xA) && (fp->check.type & 0x80)) return 2; return -1; }

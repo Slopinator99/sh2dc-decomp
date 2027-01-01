@@ -31,7 +31,7 @@ typedef struct {
 } Mgr;
 
 int func_0024B0E0(int *q, Elem *e);
-Inst *func_0024B160(Mgr *m, u32 h);
+Inst *Instance_Search_from_InstanceHandle(Mgr *m, u32 h);
 int FreeInstance_Stack_FreeCheck(int *a0);
 int FreeDataBlock_Stack_FreeCheck(char *a0);
 int Exception_Handling_Instance_Create(Mgr *m, int one, u32 idx);
@@ -50,7 +50,7 @@ int ImpactManager(Mgr *m) {
             continue;
         }
         if (e.hInstance != 0) {
-            if ((p = func_0024B160(m, e.hInstance)) != 0) {
+            if ((p = Instance_Search_from_InstanceHandle(m, e.hInstance)) != 0) {
                 p->Element.Option = e.Option;
                 r = 1;
             }

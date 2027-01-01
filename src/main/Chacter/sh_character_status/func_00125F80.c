@@ -26,8 +26,8 @@ static inline f32 dist3(register f32 *b, register f32 *a) {
     return r;
 }
 typedef struct { u8 a : 2, b : 2, c : 4; } Area; typedef struct { SubCharacter *tgt; f32 dist; Area area; } Tgt;
-extern Tgt D_00406790[20], D_004066A0[20]; extern s32 D_00406690, D_00406688; extern SubCharacter *D_00406594, *D_003FF780; f32 func_00175440(f32); f32 func_001754F0(f32); void func_00175B70(void *, s32); void func_00125B40(Area *, SubCharacter *, SubCharacter *, f32 *, f32 *); void *func_002984B8(void *, void *, s32);
-s32 func_00125F80(SubCharacter *scp) {
+extern Tgt D_00406790[20], D_004066A0[20]; extern s32 D_00406690, D_00406688; extern SubCharacter *D_00406594, *D_003FF780; f32 shSinF(f32); f32 shCosF(f32); void shQzero(void *, s32); void func_00125B40(Area *, SubCharacter *, SubCharacter *, f32 *, f32 *); void *func_002984B8(void *, void *, s32);
+s32 shBattleCheckTargetChara(SubCharacter *scp) {
     Area in;
     s32 i;
     Tgt dummy;
@@ -36,14 +36,14 @@ s32 func_00125F80(SubCharacter *scp) {
     SubCharacter *tgt;
     f32 look[4];
 
-    feel[0] = scp->pos.x + scp->battle.look.center * func_00175440(scp->rot.y);
+    feel[0] = scp->pos.x + scp->battle.look.center * shSinF(scp->rot.y);
     feel[1] = scp->eye_y;
-    feel[2] = scp->pos.z + scp->battle.look.center * func_001754F0(scp->rot.y);
-    look[0] = scp->pos.x + scp->battle.feel.center * func_00175440(scp->rot.y);
+    feel[2] = scp->pos.z + scp->battle.look.center * shCosF(scp->rot.y);
+    look[0] = scp->pos.x + scp->battle.feel.center * shSinF(scp->rot.y);
     look[1] = scp->center_y;
-    look[2] = scp->pos.z + scp->battle.feel.center * func_001754F0(scp->rot.y);
+    look[2] = scp->pos.z + scp->battle.feel.center * shCosF(scp->rot.y);
     if (scp->kind == 0x105) {
-        func_00175B70(D_00406790, 0xF0);
+        shQzero(D_00406790, 0xF0);
         D_00406690 = 20;
     }
     for (tgt = D_00406594; tgt != 0; tgt = tgt->next) {

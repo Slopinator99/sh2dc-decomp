@@ -2,24 +2,24 @@
 #include "types.h"
 
 typedef struct { s8 p[0x30]; u8 r, g, b, a; s8 p34[0x1C]; s16 on; s8 p52[0xE]; } Vt;
-void func_00140980(Vt *); Vt *func_001408F0(s32); void func_0013F5D0(f32, f32, Vt *); void func_0013F640(f32, f32, Vt *); void func_0013F6B0(Vt *, s32, f32 *);
-u32 func_0013F460(f32 w, f32 h, s32 no, u16 kind, Vt **pV, f32 *rot, u8 *rgba) {
+void EfctFree(Vt *); Vt *EfctMalloc(s32); void SetEffectVertexSpriteXY(f32, f32, Vt *); void SetEffectVertexSpriteXZ(f32, f32, Vt *); void SpriteLocalRot(Vt *, s32, f32 *);
+u32 InitEffectVertexSprite(f32 w, f32 h, s32 no, u16 kind, Vt **pV, f32 *rot, u8 *rgba) {
     s32 i;
 
     if (*pV) {
-        func_00140980(*pV);
+        EfctFree(*pV);
         *pV = 0;
     }
-    *pV = func_001408F0(0x180);
+    *pV = EfctMalloc(0x180);
     if (!*pV) {
         return 0;
     }
     if (kind == 0) {
-        func_0013F5D0(w, h, *pV);
+        SetEffectVertexSpriteXY(w, h, *pV);
     } else if (kind == 0) {
-        func_0013F640(w, h, *pV);
+        SetEffectVertexSpriteXZ(w, h, *pV);
     }
-    func_0013F6B0(*pV, 4, rot);
+    SpriteLocalRot(*pV, 4, rot);
     for (i = 0; i < 4; i++) {
         (*pV)[i].r = rgba[0];
         (*pV)[i].g = rgba[1];

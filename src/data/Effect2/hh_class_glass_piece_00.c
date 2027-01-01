@@ -69,13 +69,13 @@ f32 D_0039AFA0[4][4] = {
     { 0.18554688f, 0.18554688f, 1.0f, 0.0f },
 };
 
-void *D_0039AFE0[12] = {
+void *_square_02_normal[12] = {
     (void *)D_0039ADA0, (void *)D_0039ADE0, (void *)D_0039AE20, (void *)D_0039AE60, (void *)D_0039AEA0,
     (void *)D_0039AEE0, (void *)D_0039AF20, (void *)D_0039AF60, (void *)D_0039AFA0, 0, 0, 0,
 };
 
 typedef struct { void *verts; void *normal; unsigned int n; unsigned int prim; } GlassShape;
-GlassShape D_0039B010[2] = {
+GlassShape _friction_vec[2] = {
     { (void *)D_0039ACA0, (void *)D_0039AD20, 4, 4 }, { (void *)D_0039ACE0, (void *)D_0039AD60, 4, 4 },
 };
 Vec4 D_0039B030 = { { 128.0f, 128.0f, 128.0f, 128.0f } };

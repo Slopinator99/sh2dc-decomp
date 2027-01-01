@@ -6,13 +6,13 @@ typedef struct T { s32 unk0; union { s32 w; u16 h; } unk4; struct T *unk8; s32 u
 typedef struct { s32 unk0; u8 *unk4; } O;
 extern T *D_011C16B8;
 extern T *D_011C16C0;
-s32 func_001F19A0();
-s32 func_001F18E0(O *o) {
+s32 Check_ViewClip();
+s32 CheckGeom(O *o) {
     T *t;
     s32 k;
     t = D_011C16C0;
     k = o->unk4[0x2E];
-    while (func_001F19A0(o, t->unk4.h, k) == 0) {
+    while (Check_ViewClip(o, t->unk4.h, k) == 0) {
         t = t->unk8;
         if (t->unk0 == -1) {
             if (t->unk4.w == -1) {

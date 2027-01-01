@@ -4,9 +4,9 @@
 #include "version.h"
 #include "sub_character.h"
 
-s32 func_00279170(void);
-void func_0011FFC0(SubCharacter *, s32);
-void func_002619E0(SubCharacter *, s32, s32);
+s32 PlayerNowDemoEventMode(void);
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void shCharacterHumanINUAnimeSetP(SubCharacter *, s32, s32);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -33,9 +33,9 @@ void HumanINUFunction(SubCharacter *arg0) {
             lq t7, 0(s)
             sq t7, 0(d)
         }
-        if (func_00279170() == 0) {
-            func_0011FFC0(h, 1);
-            func_002619E0(h, 0x12F3, 1);
+        if (PlayerNowDemoEventMode() == 0) {
+            SCAnimeTypeSwitch(h, 1);
+            shCharacterHumanINUAnimeSetP(h, 0x12F3, 1);
         }
         {
             d = (f32 *)(ShVec4 *)&h->pos;

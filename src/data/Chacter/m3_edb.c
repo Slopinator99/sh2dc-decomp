@@ -3,7 +3,7 @@
 #include "version.h"
 #include "anime_info.h"
 
-AnimeInfo D_003C55E0[22] = {
+AnimeInfo edb_anim[22] = {
     { 0, 0, 0, 0, 0, 0 },
     { 5901, 10, PAL(384, 460), 0, 9, 1 },
     { 5902, 24, PAL(2048, 2457), 10, 33, 1 },

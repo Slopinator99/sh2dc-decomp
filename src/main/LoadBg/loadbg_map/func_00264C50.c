@@ -1,13 +1,13 @@
 #include "types.h"
 
-s32 func_002650B0();
-s32 func_00265190();
-s32 func_00265270();
+s32 loadBgTEX_AreaInit();
+s32 loadBgTEX_RoomInit();
+s32 loadBgMAP_BlockInit();
 extern s32 D_0039F560[];
 extern s32 D_0039F57C[];
 extern s32 D_0039F598[];
 
-s32 func_00264C50(s32 arg0, s32 arg1, void *arg2, void *arg3) {
+s32 _loadBgMAP_Regist(s32 arg0, s32 arg1, void *arg2, void *arg3) {
     s32 *temp_t0;
 
     s32 off;
@@ -25,9 +25,9 @@ s32 func_00264C50(s32 arg0, s32 arg1, void *arg2, void *arg3) {
     *(void **)((s8 *)D_0039F598 + off) = arg3;
     switch (arg0) {
     case 0:
-        return func_002650B0(1, 1);
+        return loadBgTEX_AreaInit(1, 1);
     case 1:
-        return func_00265190(1, 1);
+        return loadBgTEX_RoomInit(1, 1);
     }
-    return func_00265270(arg0 - 2, 1);
+    return loadBgMAP_BlockInit(arg0 - 2, 1);
 }

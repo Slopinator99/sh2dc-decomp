@@ -2,11 +2,11 @@
 #include "types.h"
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 typedef struct { u8 pad[0x164]; f32 hp; f32 max; } Pl;
 extern s32 D_01F27500;
@@ -15,14 +15,14 @@ extern s32 D_01F27420[];
 extern f32 D_1144FB0;
 extern volatile u32 D_11377C8;
 extern s32 D_3D1578, D_375CB0, D_375CF0, D_375D30;
-void func_1D9AD0();
+void CharaAdminPlayableDisplay();
 void func_221320();
 void func_11FEC0();
-s32 func_1BACC0();
-void func_21D800(s32 *, s32, f64);
-void func_2219D0();
-void func_120EC0();
-void func_19CED0();
+s32 DramaDemoMain();
+void DSR_Entry0(s32 *, s32, f64);
+void CharaDataDeleteOne();
+void shCharacterPlayerModelToPlayable();
+void vcReturnPreAutoCamWork();
 
 /* case 0xD: the comparison result is a flag (t > cur gives c.le.s and the li 1 in its delay); cur is the only float
    variable, the 0.7f * max product is a CSE temporary. */
@@ -32,23 +32,23 @@ s32 func_01F26020(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        func_1D9AD0(2);
+        CharaAdminPlayableDisplay(2);
         func_221320(0x208, &D_3D1578, D_01F27500, 1);
         func_11FEC0(PL, 1);
         D_01F27420[1] = D_01F27508;
         ST(0x16);
     case 0x16:
-        if (func_1BACC0(D_01F27420) != 0) {
+        if (DramaDemoMain(D_01F27420) != 0) {
             ST(0xD);
         }
         if (!(D_1144FB0 <= 75.5f) && D_1144FB0 <= 76.7f) {
-            func_21D800(&D_375CB0, 0, 1.0f);
+            DSR_Entry0(&D_375CB0, 0, 1.0f);
         }
         if (!(D_1144FB0 <= 110.5f) && D_1144FB0 <= 111.7f) {
-            func_21D800(&D_375CF0, 0, 1.0f);
+            DSR_Entry0(&D_375CF0, 0, 1.0f);
         }
         if (!(D_1144FB0 <= 130.5f) && D_1144FB0 <= 131.7f) {
-            func_21D800(&D_375D30, 0, 0.1f);
+            DSR_Entry0(&D_375D30, 0, 0.1f);
         }
         break;
     case 0xD: {
@@ -64,13 +64,13 @@ s32 func_01F26020(void) {
         } else {
             *hp -= 0.7f * p->max;
         }
-        func_2219D0(0x102);
-        func_2219D0(0x208);
-        func_2219D0(0x414);
-        func_1D9AD0(0xF);
+        CharaDataDeleteOne(0x102);
+        CharaDataDeleteOne(0x208);
+        CharaDataDeleteOne(0x414);
+        CharaAdminPlayableDisplay(0xF);
         func_11FEC0(PL, 0);
-        func_120EC0();
-        func_19CED0(1);
+        shCharacterPlayerModelToPlayable();
+        vcReturnPreAutoCamWork(1);
         D_11377C8 &= ~0x100;
         return 1;
     }

@@ -16,17 +16,17 @@ extern f32 D_01F26590[3];
 extern f32 D_2D6C30[4];
 extern u8 D_2D6E00[4];
 extern u8 D_2D6E30[4];
-s32 func_1B3E00(void);
-void func_17C350(f32);
-void func_17C360(f32);
-void func_17C370(f32);
-void func_17C380();
+s32 EventProgressCheck(void);
+void sh2gfw_Set_Fogfar(f32);
+void sh2gfw_Set_FogNear(f32);
+void sh2gfw_Set_FogMax(f32);
+void sh2gfw_Set_FogMin();
 void func_2BDE38(f32 *, f32 *);
 void func_2BDC48(f32 *, f32 *);
-void func_183AE0(f32 *, f32 *, s32);
-void func_1724F0(s32, s32, s32, s32);
-void func_17BED0(s32, s32, s32, s32);
-void func_17BE90(s32, s32, s32);
+void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
+void fogSetColor(s32, s32, s32, s32);
+void kari_sh2setGS_clearcolor(s32, s32, s32, s32);
+void kari_sh2setGS_fogcolor(s32, s32, s32);
 
 static f32 func_01F25D10(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4) {
     return fparg1 + (((fparg0 - fparg1) * (fparg4 - fparg3)) / (fparg2 - fparg3));
@@ -44,7 +44,7 @@ void func_01F25D40(void) {
     f32 *p;
     u8 c;
 
-    n = func_1B3E00();
+    n = EventProgressCheck();
     a = D_12361F4;
     b = D_1137BAC;
     t = a - b;
@@ -58,10 +58,10 @@ void func_01F25D40(void) {
     if ((D_11377CC >> 27) & 1) {
         return;
     }
-    func_17C350(D_01F26530);
-    func_17C360(D_01F26534);
-    func_17C370(D_01F26538);
-    func_17C380((D_01F2653C));
+    sh2gfw_Set_Fogfar(D_01F26530);
+    sh2gfw_Set_FogNear(D_01F26534);
+    sh2gfw_Set_FogMax(D_01F26538);
+    sh2gfw_Set_FogMin((D_01F2653C));
     t = func_01F25D10(1.0f, 0.0f, 300.0f, 0.0f, t);
     for (i = 0; i < 3; i++) {
 
@@ -79,8 +79,8 @@ void func_01F25D40(void) {
         i++;
     }
     func_2BDC48(w, w);
-    func_183AE0(w, v, 1);
-    func_1724F0((u32)(D_01F26580[0]), (u32)(D_01F26580[1]), (u32)(D_01F26580[2]),
+    sh2gfw_Set_PallarelLight(w, v, 1);
+    fogSetColor((u32)(D_01F26580[0]), (u32)(D_01F26580[1]), (u32)(D_01F26580[2]),
                 (u32)(D_01F26580[3]));
     for (i = 0; i < 4; i++) {
         v[i] = func_01F25D10(D_01F26580[i], 128.0f, 1.0f, 0.0f, t);
@@ -92,6 +92,6 @@ void func_01F25D40(void) {
         D_2D6E30[i] = c;
         i++;
     }
-    func_17BED0(D_2D6E30[0], D_2D6E30[1], D_2D6E30[2], D_2D6E30[3]);
-    func_17BE90(D_2D6E00[0], D_2D6E00[1], D_2D6E00[2]);
+    kari_sh2setGS_clearcolor(D_2D6E30[0], D_2D6E30[1], D_2D6E30[2], D_2D6E30[3]);
+    kari_sh2setGS_fogcolor(D_2D6E00[0], D_2D6E00[1], D_2D6E00[2]);
 }

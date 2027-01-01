@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_00194DB0(s32 arg0) {
+s32 sh2shd_get_shape_no_scu(s32 arg0) {
     s32 r;
 
     switch (arg0) {

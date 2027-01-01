@@ -92,19 +92,19 @@ extern FixFn *D_00366200;
 extern s32 D_00366234;
 extern FixFn D_00366238[];
 extern FixFn D_00366278[];
-fsFile *func_001C4A00(fsFile *);
-s32 func_001C65E0(char *);
+fsFile *___fsSubCmdCheckCdHdFixFile(fsFile *);
+s32 shPathCheckExecRoot(char *);
 
-s32 func_001C53F0(fsFile *f) {
+s32 ___fsSubCmdFixFile(fsFile *f) {
     s32 r;
     FixFn *fn;
 
     r = 0;
-    if (func_001C4A00(f) == NULL) {
+    if (___fsSubCmdCheckCdHdFixFile(f) == NULL) {
         r = 1;
     } else {
         fn = D_00366200;
-        if ((f->check.type & 0xF) && func_001C65E0(f->cd.name) != 0) {
+        if ((f->check.type & 0xF) && shPathCheckExecRoot(f->cd.name) != 0) {
             switch (D_00366234) {
             case 1:
                 fn = D_00366238;

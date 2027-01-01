@@ -32,9 +32,9 @@ extern ShadowParam D_003A26F0[];
 extern ShadowParam D_003A2740[];
 extern SubCharacter *D_003FF780;
 extern unsigned int D_01137808;
-int func_001B3E00(void);                    /* EventProgressCheck */
-int func_002841A0(void);                    /* sh2gfw_Check_JmsSpotOnOff */
-void func_001A61B0(Vec4f *v);               /* vwGetViewPosition */
+int EventProgressCheck(void);                    /* EventProgressCheck */
+int sh2gfw_Check_JmsSpotOnOff(void);                    /* sh2gfw_Check_JmsSpotOnOff */
+void vwGetViewPosition(Vec4f *v);               /* vwGetViewPosition */
 void func_002765F0(void);
 
 void func_00270D40(ShadowParam *out, ShadowLight *l) {
@@ -107,7 +107,7 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
         }
         switch (ids.v[1]) {
         case 0x2A:
-            if (func_001B3E00() < 5 && func_002841A0() == 0) {
+            if (EventProgressCheck() < 5 && sh2gfw_Check_JmsSpotOnOff() == 0) {
                 out->level = 666;
             }
             break;
@@ -170,7 +170,7 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
         if (ids.v[1] == 0x15) {
             func_002765F0();
         } else if (ids.v[1] == 0x91) {
-            func_001A61B0(&v);
+            vwGetViewPosition(&v);
             if (v.v[1] < -2000.0f) {
                 out->level = 666;
             }
@@ -190,7 +190,7 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
                 out->level = 666;
             }
         } else if (ids.v[1] == 0x19) {
-            if (func_002841A0() == 0) {
+            if (sh2gfw_Check_JmsSpotOnOff() == 0) {
                 out->level = 0;
                 l->pos[0] = -20000.0f;
                 l->pos[1] = -2000.0f;

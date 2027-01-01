@@ -7,14 +7,14 @@ typedef int u128 __attribute__((mode(TI)));
 extern s8 *D_01144548;
 /* DdsReadShort (src/Event/demoview.c, beta debug symbols, exact) */
 
-static short func_001BAB40(void) {
+static short DdsReadShort(void) {
     char b[2];
 
     b[0] = *D_01144548++;
     b[1] = *D_01144548++;
     return *(short *)b;
 }
-static f32 func_001BAB90(void) {
+static f32 DdsReadFloat2(void) {
     s32 work;
     s32 coe;
     s32 exp;
@@ -29,7 +29,7 @@ static f32 func_001BAB90(void) {
     work = (sig << 31) | ((exp + 112) << 23) | coe;
     return *(f32 *)&work;
 }
-static float func_001BAC30(void) {
+static float DdsReadFloat4(void) {
     signed char c[4];
     c[0] = *D_01144548++;
     c[1] = *D_01144548++;
@@ -41,14 +41,14 @@ typedef struct { f32 v[4]; } V4;
 extern s32 D_01144FB8;
 extern V4 D_01144580[], D_011448E0[];
 extern f32 D_01144900, D_01144904;
-void func_001BD7E0(void *, void *, void *, f32 *);
+void RotationToInterest(void *, void *, void *, f32 *);
 static inline u8 next(void) {
     u8 *p = (u8 *)D_01144548;
     u8 c = *p;
     D_01144548 = (s8 *)(p + 1);
     return c;
 }
-void func_001BC940(void) {
+void DdsPlayCamera(void) {
     V4 d;
     s32 i;
     while (1) {
@@ -56,37 +56,37 @@ void func_001BC940(void) {
         case 3:
             if ((D_01144FB8 >> 1) & 1) {
                 for (i = 0; i < 3; i++) {
-                    D_011448E0[0].v[i] = D_01144580[0].v[i] = func_001BAC30();
+                    D_011448E0[0].v[i] = D_01144580[0].v[i] = DdsReadFloat4();
                 }
             } else {
                 for (i = 0; i < 3; i++) {
-                    D_011448E0[0].v[i] = D_01144580[0].v[i] + func_001BAB90();
+                    D_011448E0[0].v[i] = D_01144580[0].v[i] + DdsReadFloat2();
                 }
             }
             break;
         case 4:
             if ((D_01144FB8 >> 1) & 1) {
                 for (i = 0; i < 3; i++) {
-                    D_011448E0[1].v[i] = D_01144580[1].v[i] = func_001BAC30();
+                    D_011448E0[1].v[i] = D_01144580[1].v[i] = DdsReadFloat4();
                 }
             } else {
                 for (i = 0; i < 3; i++) {
-                    D_011448E0[1].v[i] = D_01144580[1].v[i] + func_001BAB90();
+                    D_011448E0[1].v[i] = D_01144580[1].v[i] + DdsReadFloat2();
                 }
             }
             break;
         case 5:
-            d.v[0] = func_001BAB90();
-            d.v[1] = func_001BAB90();
-            d.v[2] = func_001BAB90();
+            d.v[0] = DdsReadFloat2();
+            d.v[1] = DdsReadFloat2();
+            d.v[2] = DdsReadFloat2();
             d.v[3] = 0.0f;
-            func_001BD7E0(&D_011448E0[0], &d, &D_011448E0[1], &D_01144900);
+            RotationToInterest(&D_011448E0[0], &d, &D_011448E0[1], &D_01144900);
             break;
         case 6:
-            D_01144900 = func_001BAB90();
+            D_01144900 = DdsReadFloat2();
             break;
         case 7:
-            D_01144904 = func_001BAC30();
+            D_01144904 = DdsReadFloat4();
             break;
         case 11:
         default:
@@ -97,7 +97,7 @@ void func_001BC940(void) {
 typedef struct { V4 pos, rot; f32 unk20[3], unk2C; f32 unk30, unk34, unk38, unk3C; f32 unk40, unk44, unk48, unk4C; s32 unk50; s32 p54[3]; } Light;
 extern Light D_011445B0[], D_01144910[];
 extern struct { s8 p[0x40]; Light l[1]; } D_011448D0;
-void func_001BCBB0(s32 n) {
+void DdsPlayLight(s32 n) {
     V4 d;
     s32 i;
     while (1) {
@@ -105,44 +105,44 @@ void func_001BCBB0(s32 n) {
         case 3:
             if ((D_01144FB8 >> 1) & 1) {
                 for (i = 0; i < 3; i++) {
-                    D_01144910[n].pos.v[i] = D_011445B0[n].pos.v[i] = func_001BAC30();
+                    D_01144910[n].pos.v[i] = D_011445B0[n].pos.v[i] = DdsReadFloat4();
                 }
             } else {
                 for (i = 0; i < 3; i++) {
-                    D_01144910[n].pos.v[i] = D_011445B0[n].pos.v[i] + func_001BAB90();
+                    D_01144910[n].pos.v[i] = D_011445B0[n].pos.v[i] + DdsReadFloat2();
                 }
             }
             break;
         case 4:
             if ((D_01144FB8 >> 1) & 1) {
                 for (i = 0; i < 3; i++) {
-                    D_01144910[n].rot.v[i] = D_011445B0[n].rot.v[i] = func_001BAC30();
+                    D_01144910[n].rot.v[i] = D_011445B0[n].rot.v[i] = DdsReadFloat4();
                 }
             } else {
                 for (i = 0; i < 3; i++) {
-                    D_01144910[n].rot.v[i] = D_011445B0[n].rot.v[i] + func_001BAB90();
+                    D_01144910[n].rot.v[i] = D_011445B0[n].rot.v[i] + DdsReadFloat2();
                 }
             }
             break;
         case 5:
-            d.v[0] = func_001BAB90();
-            d.v[1] = func_001BAB90();
-            d.v[2] = func_001BAB90();
+            d.v[0] = DdsReadFloat2();
+            d.v[1] = DdsReadFloat2();
+            d.v[2] = DdsReadFloat2();
             d.v[3] = 0.0f;
-            func_001BD7E0(&D_011448D0.l[n].pos, &d, &D_011448D0.l[n].rot, 0);
+            RotationToInterest(&D_011448D0.l[n].pos, &d, &D_011448D0.l[n].rot, 0);
             break;
         case 8:
-            D_01144910[n].unk30 = func_001BAB90();
-            D_01144910[n].unk34 = func_001BAB90();
-            D_01144910[n].unk38 = func_001BAB90();
+            D_01144910[n].unk30 = DdsReadFloat2();
+            D_01144910[n].unk34 = DdsReadFloat2();
+            D_01144910[n].unk38 = DdsReadFloat2();
             break;
         case 9:
-            D_01144910[n].unk40 = func_001BAB90();
-            D_01144910[n].unk44 = func_001BAB90();
+            D_01144910[n].unk40 = DdsReadFloat2();
+            D_01144910[n].unk44 = DdsReadFloat2();
             break;
         case 10:
-            D_01144910[n].unk48 = func_001BAB90();
-            D_01144910[n].unk4C = func_001BAB90();
+            D_01144910[n].unk48 = DdsReadFloat2();
+            D_01144910[n].unk4C = DdsReadFloat2();
             break;
         case 1:
             D_01144910[n].unk50 = 1;
@@ -161,7 +161,7 @@ typedef struct { s32 on; s32 p[7]; } On;
 typedef struct { f32 v[3]; s32 p[5]; } Vec;
 extern On D_01144B60[];
 extern Vec D_011447F0[], D_01144B50[];
-void func_001BCF70(s32 n) {
+void DdsPlayCharacter(s32 n) {
     s32 i;
     while (1) {
         switch (next()) {
@@ -174,11 +174,11 @@ void func_001BCF70(s32 n) {
         case 3:
             if ((D_01144FB8 >> 1) & 1) {
                 for (i = 0; i < 3; i++) {
-                    D_01144B50[n].v[i] = D_011447F0[n].v[i] = func_001BAC30();
+                    D_01144B50[n].v[i] = D_011447F0[n].v[i] = DdsReadFloat4();
                 }
             } else {
                 for (i = 0; i < 3; i++) {
-                    D_01144B50[n].v[i] = D_011447F0[n].v[i] + func_001BAB90();
+                    D_01144B50[n].v[i] = D_011447F0[n].v[i] + DdsReadFloat2();
                 }
             }
             break;

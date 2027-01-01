@@ -38,22 +38,22 @@ typedef struct {
     int x10;                /* 0x10 */
 } ModelParam;
 extern MemAdmin D_011F2B40[];
-void func_0021FF80(LoadReq *r);
-void func_002200D0(LoadReq *r);             /* CharaDataLoadExecJames */
-void func_00220460(LoadReq *r);             /* CharaDataLoadExecWeapon */
-void func_00220710(LoadReq *r, int *start, int *end, int mode);    /* CharaDataLoadExecStandard */
-void func_00182BC0(int id);                 /* sh2gfw_Delete_Model_from_CharaID */
+void CharaDataLoadExecItem(LoadReq *r);
+void CharaDataLoadExecJames(LoadReq *r);             /* CharaDataLoadExecJames */
+void CharaDataLoadExecWeapon(LoadReq *r);             /* CharaDataLoadExecWeapon */
+void CharaDataLoadExecStandard(LoadReq *r, int *start, int *end, int mode);    /* CharaDataLoadExecStandard */
+void sh2gfw_Delete_Model_from_CharaID(int id);                 /* sh2gfw_Delete_Model_from_CharaID */
 void func_00285680(int file, char *addr);
-void func_00175B70(void *p, int n);         /* shQzero */
-void func_001822C0(ModelParam *p);          /* sh2gfw_LoadInit_CharaModelData */
-void func_001822D0(ModelParam *p, char **a, char **b, char **c, char **d);
-void func_00182560(void);                   /* sh2gfw_LOAD_CharaModelData */
-int func_001C6B10(int a, int h);            /* fsSync */
-void func_00182710(void);                   /* sh2gfw_SyncInit_ChacterModelData */
-SubCharacter *func_001D1790(void);
-void func_001D17A0(SubCharacter *c);
+void shQzero(void *p, int n);         /* shQzero */
+void sh2gfw_LoadInit_CharaModelData(ModelParam *p);          /* sh2gfw_LoadInit_CharaModelData */
+void sh2gfw_LoadMemorySet_CharaModelData(ModelParam *p, char **a, char **b, char **c, char **d);
+void sh2gfw_LOAD_CharaModelData(void);                   /* sh2gfw_LOAD_CharaModelData */
+int fsSync(int a, int h);            /* fsSync */
+void sh2gfw_SyncInit_ChacterModelData(void);                   /* sh2gfw_SyncInit_ChacterModelData */
+SubCharacter *shCharacter_Manage_GetCharacterList(void);
+void shCharacter_Manage_SetDataAdresss(SubCharacter *c);
 
-void func_0021F950(LoadReq *req, int n, int mode) {
+void CharaDataLoadExec(LoadReq *req, int n, int mode) {
     ModelParam param[32];
     int i;
     int k;
@@ -73,22 +73,22 @@ void func_0021F950(LoadReq *req, int n, int mode) {
     for (i = 0; i < n; i++) {
         switch (req[i].type) {
         case 1:
-            func_0021FF80(&req[i]);
+            CharaDataLoadExecItem(&req[i]);
             break;
         case 2:
-            func_002200D0(&req[i]);
+            CharaDataLoadExecJames(&req[i]);
             break;
         case 3:
-            func_00220460(&req[i]);
+            CharaDataLoadExecWeapon(&req[i]);
             break;
         case 4:
-            func_00220710(req, &i, &n, mode);
+            CharaDataLoadExecStandard(req, &i, &n, mode);
             break;
         }
     }
     if (mode & 4) {
         if (req[i].kind != req[i].x04) {
-            func_00182BC0(req[i].x04);
+            sh2gfw_Delete_Model_from_CharaID(req[i].x04);
         }
         for (i = 0; i < n; i++) {
             if (req[i].s0.load != 0 && req[i].s0.file != 0) {
@@ -106,7 +106,7 @@ void func_0021F950(LoadReq *req, int n, int mode) {
         }
         return;
     }
-    func_00175B70(param, 0x280);
+    shQzero(param, 0x280);
     k = 0;
     for (i = 0; i < n; i++) {
         if (req[i].type != 4 || req[i].s0.load != 0 || req[i].s1.load != 0 || req[i].s2.load != 0 ||
@@ -133,29 +133,29 @@ void func_0021F950(LoadReq *req, int n, int mode) {
         param[k].x04 = 0;
         param[k].x00 = 0;
         param[k].x10 = -1;
-        func_001822C0(param);
+        sh2gfw_LoadInit_CharaModelData(param);
     }
     m = 0;
     for (i = 0; i < n; i++) {
         if (req[i].type != 4 || req[i].s0.load != 0 || req[i].s1.load != 0 || req[i].s2.load != 0 ||
             req[i].s3.load != 0) {
-            func_001822D0(&param[m], &req[i].s0.addr, &req[i].s1.addr, &req[i].s3.addr, &req[i].s2.addr);
+            sh2gfw_LoadMemorySet_CharaModelData(&param[m], &req[i].s0.addr, &req[i].s1.addr, &req[i].s3.addr, &req[i].s2.addr);
             m++;
         }
     }
     if (k != 0) {
-        func_00182560();
+        sh2gfw_LOAD_CharaModelData();
     }
     if (!(mode & 1)) {
-        func_001C6B10(0, -1);
+        fsSync(0, -1);
         for (i = 0; i < n; i++) {
             if (req[i].x04 != 0) {
-                func_00182BC0((short)req[i].x04);
+                sh2gfw_Delete_Model_from_CharaID((short)req[i].x04);
             }
         }
-        func_00182710();
-        for (c = func_001D1790(); c != 0; c = c->next) {
-            func_001D17A0(c);
+        sh2gfw_SyncInit_ChacterModelData();
+        for (c = shCharacter_Manage_GetCharacterList(); c != 0; c = c->next) {
+            shCharacter_Manage_SetDataAdresss(c);
         }
     }
 }

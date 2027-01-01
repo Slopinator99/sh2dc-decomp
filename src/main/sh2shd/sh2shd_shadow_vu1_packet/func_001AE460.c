@@ -4,7 +4,7 @@
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_001AEA90();
 
-void func_001AE460(s8 *arg0, s8 *arg1, s32 arg2) {
+void shadow_add_micro2kick_packet(s8 *arg0, s8 *arg1, s32 arg2) {
     s8 *temp_s0;
 
     temp_s0 = M2C_FIELD(arg1, s8 **, 4);

@@ -6,15 +6,15 @@
 #pragma global_optimizer off
 
 typedef int u128 __attribute__((mode(TI)));
-extern s32 D_0058B2DC; void func_0014AC60(s32, s32, s32, s32, f32); f32 func_00145010(EnLOCAL_DATA *); s32 func_001453B0(EnLOCAL_DATA *); s32 func_00145DC0(void); f32 func_001757A0(void); s32 func_00149CD0(EnLOCAL_DATA *); void func_0015B9B0(EnLOCAL_DATA *, s32); s32 func_001499B0(EnLOCAL_DATA *); void func_0015BA90(EnLOCAL_DATA *, s32); s32 func_00149F90(s32); void func_00145540(EnLOCAL_DATA *, f32, f32, f32, f32); void func_00145440(EnLOCAL_DATA *); s32 func_001451B0(EnLOCAL_DATA *); void func_00145FD0(EnLOCAL_DATA *);
-void func_0015A5D0(EnLOCAL_DATA *dp) {
+extern s32 D_0058B2DC; void enSetCommunication(s32, s32, s32, s32, f32); f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 func_00145DC0(void); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); s32 enGetDamageMotion(EnLOCAL_DATA *); void enMKNAnimeReset(EnLOCAL_DATA *, s32); s32 enGetLieDirection(s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *);
+void enMKNCtrlDamage(EnLOCAL_DATA *dp) {
     f32 d;
     s32 v;
     switch (dp->slv) {
     case 0:
-        func_0014AC60(2, 1, (s32)dp->scp + 0x20, 2, 1000.0f);
-        d = func_00145010(dp);
-        if (func_001453B0(dp)) {
+        enSetCommunication(2, 1, (s32)dp->scp + 0x20, 2, 1000.0f);
+        d = enReduceHP(dp);
+        if (enCheckSpray(dp)) {
             if (func_00145DC0() == 2) {
                 dp->scp->battle.hp_rate = 0.0f;
                 dp->scp->battle.hp = 0.0f;
@@ -26,50 +26,50 @@ void func_0015A5D0(EnLOCAL_DATA *dp) {
                 break;
             }
         }
-        if (d <= 0.0f || (d < 100.0f && func_001757A0() > 0.8f + 0.002f * d)) {
-            func_0015B9B0(dp, func_00149CD0(dp));
+        if (d <= 0.0f || (d < 100.0f && shRandF() > 0.8f + 0.002f * d)) {
+            enMKNAnimeSet(dp, enGetDownMotion(dp));
         } else {
-            func_0015BA90(dp, func_001499B0(dp));
+            enMKNAnimeReset(dp, enGetDamageMotion(dp));
         }
         if (dp->anim >= 14 && dp->anim < 22) {
-            dp->lie = func_00149F90(dp->anim);
+            dp->lie = enGetLieDirection(dp->anim);
             v = D_0058B2DC;
 #ifdef VERSION_2001
             if (v & 4) {
-                { f32 fa = 250.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f; func_00145540(dp, fa, fb, fc, fd); }
+                { f32 fa = 250.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f; enSetNewSize(dp, fa, fb, fc, fd); }
             } else {
-                { f32 fa = 400.0f; f32 fc = 100.0f; f32 fb = 200.0f; f32 fd = 200.0f; func_00145540(dp, fa, fb, fc, fd); }
+                { f32 fa = 400.0f; f32 fc = 100.0f; f32 fb = 200.0f; f32 fd = 200.0f; enSetNewSize(dp, fa, fb, fc, fd); }
 #else
             if (v & 0x10) {
-                func_00145540(dp, 150.0f, 200.0f, 100.0f, 200.0f);
+                enSetNewSize(dp, 150.0f, 200.0f, 100.0f, 200.0f);
             } else if (v & 4) {
-                { f32 fa = 250.0f; f32 fc = 100.0f; func_00145540(dp, fa, 200.0f, fc, 200.0f); }
+                { f32 fa = 250.0f; f32 fc = 100.0f; enSetNewSize(dp, fa, 200.0f, fc, 200.0f); }
             } else {
-                func_00145540(dp, 400.0f, 200.0f, 100.0f, 200.0f);
+                enSetNewSize(dp, 400.0f, 200.0f, 100.0f, 200.0f);
 #endif
             }
             dp->slv = 2;
         } else {
             dp->slv = 1;
         }
-        func_00145440(dp);
+        enSetHitBack(dp);
         break;
     case 1:
         if (dp->anim_n == -1 && 0.0f == dp->hb_s) {
             dp->mlv = 5;
             dp->slv = 0;
-        } else if (func_001451B0(dp)) {
+        } else if (enCheckDamage(dp)) {
             dp->slv = 0;
         }
         break;
     case 2:
-        if (func_001451B0(dp)) {
-            func_00145010(dp);
+        if (enCheckDamage(dp)) {
+            enReduceHP(dp);
         }
         if (dp->anim_n == -1) {
             dp->mlv = 11;
             dp->slv = 0;
-            func_00145FD0(dp);
+            enFlagResetNoDamage(dp);
         }
         break;
     }

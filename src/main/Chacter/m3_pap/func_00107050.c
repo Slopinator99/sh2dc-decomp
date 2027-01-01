@@ -4,10 +4,10 @@
 #include "version.h"
 #include "sub_character.h"
 
-void func_00107030(SubCharacter *);
-s32 func_00279170(void);
-void func_0011FFC0(SubCharacter *, s32);
-void func_00107290(SubCharacter *, s32, s32);
+void EnemyPAPInit(SubCharacter *);
+s32 PlayerNowDemoEventMode(void);
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void shCharacterEnemyPAPAnimeSetP(SubCharacter *, s32, s32);
 s32 func_001445C0(s32);
 void func_00144620(s32, SubCharacter *);
 void func_001200C0(SubCharacter *, s32);
@@ -41,10 +41,10 @@ void EnemyPAPFunction(SubCharacter *arg0) {
             lq t7, 0(s)
             sq t7, 0(d)
         }
-        func_00107030(h);
-        if (func_00279170() == 0) {
-            func_0011FFC0(h, 1);
-            func_00107290(h, 0x1645, 1);
+        EnemyPAPInit(h);
+        if (PlayerNowDemoEventMode() == 0) {
+            SCAnimeTypeSwitch(h, 1);
+            shCharacterEnemyPAPAnimeSetP(h, 0x1645, 1);
             if (h->status & 4) {
                 r = func_001445C0(8);
                 if (r != 0) {

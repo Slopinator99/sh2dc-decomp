@@ -5,15 +5,15 @@
 #include "types.h"
 
 s32 func_002AC1B0(s32 *, s32, s32, void *, s32, void *, s32, void (*)(), void *);
-void func_00197AA0();
+void SdSifRet();
 extern s32 D_010F1580;
 s32 func_002AC3A0();
 extern s32 D_010F0FC0;
 extern s32 D_010F13E0;
 extern s32 D_010F1480;
 
-void func_00197800(void) {
+void sd_sendpath(void) {
     while (func_002AC3A0(&D_010F13E0) == 1) {
     }
-    func_002AC1B0(&D_010F13E0, 0x5DD, 0, &D_010F0FC0, 0x100, &D_010F1580, 0, func_00197AA0, &D_010F1480);
+    func_002AC1B0(&D_010F13E0, 0x5DD, 0, &D_010F0FC0, 0x100, &D_010F1580, 0, SdSifRet, &D_010F1480);
 }

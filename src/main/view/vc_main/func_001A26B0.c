@@ -3,13 +3,13 @@
 #include "types.h"
 
 typedef struct { f32 min_x; f32 max_x; f32 min_z; f32 max_z; } LimArea;
-f32 func_001AF440(void);
+f32 vcGetMinInRoadDist(void);
 
-void func_001A26B0(f32 *x, f32 *z, LimArea *a) {
+void vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST(f32 *x, f32 *z, LimArea *a) {
     f32 maxx, maxz, minx, minz;
     f32 px = *x;
     f32 pz = *z;
-    f32 d = func_001AF440();
+    f32 d = vcGetMinInRoadDist();
 
     minx = a->min_x + d;
     maxx = a->max_x - d;

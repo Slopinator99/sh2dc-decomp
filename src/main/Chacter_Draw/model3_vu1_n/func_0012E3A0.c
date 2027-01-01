@@ -7,7 +7,7 @@ static inline N *un(void *p) {
     return (N *)(((u32)p & 0x0FFFFFFF) | 0x20000000);
 }
 #pragma peephole off
-void func_0012E3A0(Spr *p) {
+void InitSprData(Spr *p) {
     N *data;
     s32 i;
 

@@ -2,11 +2,11 @@
 #include "types.h"
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 typedef union { f32 f; s32 i; } FI;
 typedef struct { u8 pad[0x34]; f32 rot; } Pl;
@@ -17,20 +17,20 @@ extern FI D_01F29D88, D_01F29D90, D_01F29D98;
 extern s32 D_3D2D68, D_01F297A0, D_01F297B0;
 void func_11FF20();
 void func_2794A0();
-s32 func_1B6050();
-void func_1F0D00(s32, f32);
-void func_1B6990();
-void func_1B61C0();
-void func_1B6950();
+s32 EvSubFileLoadAndFadeOut();
+void ScreenEffectFadeStart(s32, f32);
+void EvSubPictureStart();
+void EvSubPictureDisplayOnly();
+void EvSubPictureFilter();
 void func_1B69D0();
 void func_1B6D00();
-s32 func_1F0F30();
+s32 ScreenEffectFadeCheck();
 s32 func_01F25F10(void);
 s32 func_1D1100(s32, u64);
 s32 func_1B57F0();
-int func_198B10(int sd_no, float volume, s32 *pos, int status);
-f32 func_206960(void);
-void func_19A640(s32);
+int SeCallPos(int sd_no, float volume, s32 *pos, int status);
+f32 shGetDT(void);
+void SeStop(s32);
 
 /* The clamps compare against a limit variable (the fade-in idiom); the 0.0f arguments go through asm mtc1. */
 s32 func_01F257A0(void) {
@@ -43,28 +43,28 @@ s32 func_01F257A0(void) {
         func_2794A0(0x65);
         ST(2);
     case 2:
-        if (func_1B6050(0, &D_3D2D68, 0) == 0) {
+        if (EvSubFileLoadAndFadeOut(0, &D_3D2D68, 0) == 0) {
             break;
         }
-        { f32 z; asm { mtc1 zero, z } func_1F0D00(4, z); }
+        { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(4, z); }
         ST(3);
         break;
     case 3:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_1B69D0();
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
         ST(7);
         break;
     case 7:
-        func_1B6990();
-        func_1B61C0();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
         func_1B6D00(0);
         func_1B69D0();
         if (func_01F25F10() != 0) {
-            { f32 z; asm { mtc1 zero, z } func_1F0D00(1, z); }
+            { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(1, z); }
             ST(5);
             break;
         }
@@ -74,41 +74,41 @@ s32 func_01F257A0(void) {
         if ((D_11377E0 >> 17) & 1) {
             ST(0x1E);
         } else {
-            { f32 z; asm { mtc1 zero, z } func_1F0D00(1, z); }
+            { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(1, z); }
             ST(4);
         }
         break;
     case 0x1E:
-        func_1B6990();
-        func_1B61C0();
-        func_1B6950();
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
+        EvSubPictureFilter();
         func_1B69D0();
         if (func_1B57F0(6) == 0) {
             break;
         }
-        { f32 z; asm { mtc1 zero, z } func_1F0D00(1, z); }
+        { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(1, z); }
         ST(4);
         break;
     case 4:
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
-        { f32 z; asm { mtc1 zero, z } func_1F0D00(4, z); }
+        { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(4, z); }
         ST(0xD);
         break;
     case 5:
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
-        func_1F0D00(4, 1.0f);
+        ScreenEffectFadeStart(4, 1.0f);
         ((Pl *)PL)->rot = 1.0471976f;
         ST(0x10);
         break;
     case 0x10:
-        if (func_1F0F30() == 0) {
+        if (ScreenEffectFadeCheck() == 0) {
             break;
         }
-        func_198B10(0x4DB9, 1.0f, &D_01F297A0, 0);
+        SeCallPos(0x4DB9, 1.0f, &D_01F297A0, 0);
         D_01F29D90.i = 0;
         D_01F29D88.i = 0;
         ST(0x17);
@@ -116,19 +116,19 @@ s32 func_01F257A0(void) {
     case 0x17: {
         f32 v;
         f32 lim;
-        v = D_01F29D88.f + 800.0f * func_206960();
+        v = D_01F29D88.f + 800.0f * shGetDT();
         D_01F29D88.f = v;
         lim = 200.0f;
         if (!(v <= lim)) {
             D_01F29D88.f = 200.0f;
         }
-        v = D_01F29D90.f + D_01F29D88.f * func_206960();
+        v = D_01F29D90.f + D_01F29D88.f * shGetDT();
         D_01F29D90.f = v;
         lim = 300.0f;
         if (!(v <= lim)) {
             D_01F29D90.f = 300.0f;
         }
-        v = D_01F29D98.f - 300.0f * func_206960();
+        v = D_01F29D98.f - 300.0f * shGetDT();
         D_01F29D98.f = v;
         lim = 0.0f;
         if (v < lim) {
@@ -136,24 +136,24 @@ s32 func_01F257A0(void) {
             D_01F29D90.i = 0;
             D_01F29D88.i = 0;
             D_01F29D98.i = 0;
-            func_198B10(0x4A43, 1.0f, &D_01F297B0, 0);
+            SeCallPos(0x4A43, 1.0f, &D_01F297B0, 0);
             ST(0x18);
         }
         break;
     }
     case 0x18:
-        D_1137700.f += func_206960();
+        D_1137700.f += shGetDT();
         if (!(D_1137700.f <= 8.0f)) {
-            func_19A640(0x4A43);
-            func_198B10(0x4A44, 1.0f, &D_01F297B0, 0);
+            SeStop(0x4A43);
+            SeCallPos(0x4A44, 1.0f, &D_01F297B0, 0);
             D_1137700.i = 0;
             ST(0x19);
         }
         break;
     case 0x19:
-        D_1137700.f += func_206960();
+        D_1137700.f += shGetDT();
         if (!(D_1137700.f <= 1.0f)) {
-            func_198B10(0x4A42, 1.0f, &D_01F297A0, 0);
+            SeCallPos(0x4A42, 1.0f, &D_01F297A0, 0);
             D_1137700.i = 0;
             ST(0x1B);
         }
@@ -161,21 +161,21 @@ s32 func_01F257A0(void) {
     case 0x1B: {
         f32 v;
         f32 lim;
-        v = D_01F29D88.f + 800.0f * func_206960();
+        v = D_01F29D88.f + 800.0f * shGetDT();
         D_01F29D88.f = v;
         lim = 200.0f;
         if (!(v <= lim)) {
             D_01F29D88.f = 200.0f;
         }
-        v = D_01F29D90.f + D_01F29D88.f * func_206960();
+        v = D_01F29D90.f + D_01F29D88.f * shGetDT();
         D_01F29D90.f = v;
         lim = 300.0f;
         if (!(v <= lim)) {
             D_01F29D90.f = 300.0f;
         }
-        D_01F29D98.f = D_01F29D98.f + 300.0f * func_206960();
+        D_01F29D98.f = D_01F29D98.f + 300.0f * shGetDT();
         if (!(D_01F29D98.f <= 100.0f)) {
-            { f32 z; asm { mtc1 zero, z } func_1F0D00(2, z); }
+            { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(2, z); }
         }
         if (!(D_01F29D98.f <= 300.0f)) {
             ST(6);

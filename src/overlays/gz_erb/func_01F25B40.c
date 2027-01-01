@@ -142,12 +142,12 @@ union fsFileIndex
   _anon_data_bg_1 index;
   unsigned long long pack;
 };
-int func_1C6B10(int mode, int fid);
-SubCharacter *func_1D8F40(short kind, short id, float *pos, float *rot, unsigned int status);
-int func_214540(int lev);
-void func_21F810(CharaData_DemoList *dlp, int status);
+int fsSync(int mode, int fid);
+SubCharacter *CharaWorkCreate(short kind, short id, float *pos, float *rot, unsigned int status);
+int EFCTSetRainDrop(int lev);
+void CharaDataLoadDemo(CharaData_DemoList *dlp, int status);
 s32 func_2215F0();
-s32 func_2227C0();
+s32 shCharacterHumanMRYAnimeSetP();
 extern CharaData_DemoList D_01F27870;
 extern f32 D_01F278E0;
 extern f32 D_01F27900;
@@ -159,7 +159,7 @@ extern s32 D_3D34F8;
 
 inline SubCharacter *inline_fn(f32 *arg0)
 {
-  return func_1D8F40(0x109, 0, arg0, &D_01F27900, 0);
+  return CharaWorkCreate(0x109, 0, arg0, &D_01F27900, 0);
 }
 
 void func_01F25B40(void)
@@ -168,18 +168,18 @@ void func_01F25B40(void)
   temp_v0 += 0;
   if (!((((*((volatile s32 *) 0x011377EC)) & 0xFFFFFFFFu) >> 0x19) & 1))
   {
-    func_21F810(&D_01F27870, 0);
+    CharaDataLoadDemo(&D_01F27870, 0);
     *((volatile s32 *) 0x01F27B80) = func_2215F0(&D_3D0730, 0x400);
     if (((!temp_v0) && (!temp_v0)) && (!temp_v0))
     {
     }
     *((volatile s32 *) 0x01F27B88) = func_2215F0(&D_3D3388, 0x200);
     *((volatile s32 *) 0x01F27B90) = func_2215F0(&D_3D34F8, 0x200);
-    func_1C6B10(0, -1);
+    fsSync(0, -1);
     temp_v0 = inline_fn(&D_01F278E0);
     temp_v0->status |= 0x10;
-    func_2227C0(temp_v0, 0xFFB);
-    func_1D8F40(0x517, 0, &D_01F27910, &D_01F27920, 0);
-    func_214540(0x40);
+    shCharacterHumanMRYAnimeSetP(temp_v0, 0xFFB);
+    CharaWorkCreate(0x517, 0, &D_01F27910, &D_01F27920, 0);
+    EFCTSetRainDrop(0x40);
   }
 }

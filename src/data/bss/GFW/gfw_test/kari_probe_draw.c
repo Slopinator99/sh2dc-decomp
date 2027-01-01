@@ -4,4 +4,4 @@
 u8 D_00E8379F[65];
 
 typedef struct { u8 b[8][8]; u8 p[0xC50]; } Pad;
-Pad D_00E837E0[5];
+Pad noise_clut[5];

@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 no; s8 p4[0x23]; u8 vol; s16 pan; s8 p2A[0x16]; } Se; extern Se D_010F1A70[]; s32 func_001DAA30(s32); s32 func_00199250(f32 *); s32 func_00199350(f32, f32 *); f32 func_00206960(void); s32 func_002875D0(s32, s32, s32, s32);
+typedef struct { s32 no; s8 p4[0x23]; u8 vol; s16 pan; s8 p2A[0x16]; } Se; extern Se D_010F1A70[]; s32 dbFlag(s32); s32 SeCallPosDirection(f32 *); s32 SeCallPosDistance(f32, f32 *); f32 shGetDT(void); s32 shSdSeChange(s32, s32, s32, s32);
 static inline s32 f2i(register f32 x) {
     register s32 r;
     asm {
@@ -11,7 +11,7 @@ static inline s32 f2i(register f32 x) {
     }
     return r;
 }
-s32 func_00198FA0(s32 no, f32 vol, f32 *pos, s32 st) {
+s32 SeCallPosChange(s32 no, f32 vol, f32 *pos, s32 st) {
     s32 dir;
     s32 dist;
     s32 work;
@@ -20,18 +20,18 @@ s32 func_00198FA0(s32 no, f32 vol, f32 *pos, s32 st) {
     if (no == 0) {
         return 15;
     }
-    if (func_001DAA30(1)) {
+    if (dbFlag(1)) {
         return 16;
     }
     if (pos == 0) {
         dir = 0;
         dist = f2i(255.0f - 255.0f * vol);
     } else {
-        dir = func_00199250(pos);
+        dir = SeCallPosDirection(pos);
         if (st & 4) {
             dist = 255 - f2i(255.0f * vol);
         } else {
-            dist = func_00199350(vol, pos);
+            dist = SeCallPosDistance(vol, pos);
         }
     }
     if (st & 8) {
@@ -40,7 +40,7 @@ s32 func_00198FA0(s32 no, f32 vol, f32 *pos, s32 st) {
                 break;
             }
         }
-        work = f2i(128.0f * func_00206960());
+        work = f2i(128.0f * shGetDT());
         if (dist < D_010F1A70[i].vol - work) {
             dist = D_010F1A70[i].vol - work;
         } else if (dist > work + D_010F1A70[i].vol) {
@@ -54,7 +54,7 @@ s32 func_00198FA0(s32 no, f32 vol, f32 *pos, s32 st) {
         }
         D_010F1A70[i].pan = dir;
     }
-    ret = func_002875D0(no, dir, dist, 0);
+    ret = shSdSeChange(no, dir, dist, 0);
     if (ret != -1) {
         ret = 16;
     }

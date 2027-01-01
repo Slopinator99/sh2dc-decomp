@@ -7,10 +7,10 @@ inline float fabsf(register float x) {
     asm { abs.s x, x }
     return x;
 }
-s32 func_001A4C50(f32, s32, s32, void *);
+s32 vcSetProjectionValue(f32, s32, s32, void *);
 extern u8 D_012361E0;
 
-void func_00243BD0(s8 **arg0, f32 fparg0) {
+void vcChangeProjByDist(s8 **arg0, f32 fparg0) {
     f32 var_f1;
     s32 temp_a1;
     s8 *temp_a2;
@@ -25,6 +25,6 @@ if (D_012361E0 < 0x35) {
         }
 #endif
         M2C_FIELD(*arg0, f32 *, 0x60) = 448.0f + (1.2f * fabsf(V2001((-437.5f - var_f1) - fparg0, -1375.0f - fparg0)));
-        func_001A4C50(M2C_FIELD(*arg0, f32 *, 0x60), 0, temp_a1, temp_a2);
+        vcSetProjectionValue(M2C_FIELD(*arg0, f32 *, 0x60), 0, temp_a1, temp_a2);
     }
 }

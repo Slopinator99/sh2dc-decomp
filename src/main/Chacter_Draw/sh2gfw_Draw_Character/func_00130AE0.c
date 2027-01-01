@@ -1,15 +1,15 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 func_00130930();
-s32 func_001309D0();
-s32 func_00133690();
+s32 sh2gfw_sync_d1cid();
+s32 sh2_CharacterDrawOne();
+s32 sh2gfw_change_lights();
 extern s32 D_0064FD90;
 extern s32 D_0064FD94;
 extern s32 D_0064FD98;
 extern s16 D_0064FDB2;
 
-void func_00130AE0(s32 arg0, s32 *arg1, s32 arg2) {
+void sh2gfw_Character_DrawOne(s32 arg0, s32 *arg1, s32 arg2) {
     s32 *var_a1;
     s32 temp_v0;
     s32 var_v1;
@@ -32,7 +32,7 @@ void func_00130AE0(s32 arg0, s32 *arg1, s32 arg2) {
     } while (var_v1 > 0);
     D_0064FDB2 = 0;
     D_0064FD94 = a;
-    func_00133690(D_0064FD98, var_a1);
-    func_00130930();
-    func_001309D0(a, c);
+    sh2gfw_change_lights(D_0064FD98, var_a1);
+    sh2gfw_sync_d1cid();
+    sh2_CharacterDrawOne(a, c);
 }

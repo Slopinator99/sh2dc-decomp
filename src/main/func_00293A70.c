@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 func_0012A200();
+s32 sh2gfw_Set_JMSequip();
 extern s32 D_003FF780;
 extern s32 D_003FFC58;
 extern s32 D_003FFC5C;
@@ -24,5 +24,5 @@ void func_00293A70(void) {
         D_003FFC58 = 0;
         break;
     }
-    func_0012A200(D_003FF780, D_003FFC60, D_003FFC5C, D_003FFC58);
+    sh2gfw_Set_JMSequip(D_003FF780, D_003FFC60, D_003FFC5C, D_003FFC58);
 }

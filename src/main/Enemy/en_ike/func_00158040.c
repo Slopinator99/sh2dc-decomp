@@ -22,24 +22,24 @@
 #define M2C_MEMCPY_UNALIGNED memcpy
 #define M2C_STRUCT_COPY memcpy
 #define NULL ((void *)0)
-s32 func_00206950(s8 *);
-s8 func_00146B90(s32);
-s32 func_00175770(void);
-void func_0014AB90(s32, f32, void *);
-void func_00158040(s8 *dp) {
+s32 shGetDF(s8 *);
+s8 enCalcTimer(s32);
+s32 shRandI(void);
+void enSoundCall(s32, f32, void *);
+void enIKESoundSigns(s8 *dp) {
     s32 r;
     s32 t;
     f32 v;
 
-    t = dp[0xDE] - (s8)func_00206950(dp);
+    t = dp[0xDE] - (s8)shGetDF(dp);
     dp[0xDE] = t;
     if ((s8)t <= 0) {
-        dp[0xDE] = func_00146B90(0x3C);
+        dp[0xDE] = enCalcTimer(0x3C);
         do {
-            r = (func_00175770() >> 20) % 6;
+            r = (shRandI() >> 20) % 6;
         } while (r == dp[0xDD]);
         dp[0xDD] = r;
 
-        func_0014AB90(r + 0x4850, 1.0f, M2C_FIELD(dp, s8 **, 0x20) + 0x20);
+        enSoundCall(r + 0x4850, 1.0f, M2C_FIELD(dp, s8 **, 0x20) + 0x20);
     }
 }

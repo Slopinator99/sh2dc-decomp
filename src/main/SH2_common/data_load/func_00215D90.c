@@ -12,7 +12,7 @@ extern int D_011C1E60;
 void func_002A9918(void *s, void *e);
 void func_002A9A58(void *s, void *e);
 
-void func_00215D90(char *dst, char *src, int size) {
+void shMemCopy(char *dst, char *src, int size) {
     int rest;
     int qwc;
 

@@ -11,13 +11,13 @@ typedef struct {
 } Tbl;
 f32 *func_00145A10(EnLOCAL_DATA *);
 f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
-f32 func_00146190(f32 *, f32 *);
-f32 func_001461D0(f32, f32);
-s32 func_00145640(EnLOCAL_DATA *);
+f32 enCalcDirection(f32 *, f32 *);
+f32 enCalcAngleDifference(f32, f32);
+s32 enCheckNoDamageHuman(EnLOCAL_DATA *);
 s32 func_00145580(EnLOCAL_DATA *);
 void func_00146690(EnLOCAL_DATA *);
 void func_001466F0(EnLOCAL_DATA *);
-s32 func_00144AD0(EnLOCAL_DATA *);
+s32 enGetMode(EnLOCAL_DATA *);
 extern s32 D_0058B2DC;
 extern s32 D_0058B338;
 
@@ -34,11 +34,11 @@ s32 func_00146350(EnLOCAL_DATA *e, Tbl *t, f32 ang) {
     m = &e->scp->pos.x;
     d = func_00149050(e, p, m);
     u = &e->scp->pos.x;
-    a = func_001461D0(func_00146190(p, u), ang);
+    a = enCalcAngleDifference(enCalcDirection(p, u), ang);
     d = -d;
     if (D_0058B2DC & 1) {
         (*(f32 *)&e->timer) = 0.0f;
-        if (d <= 0.0f || func_00145640(e)) {
+        if (d <= 0.0f || enCheckNoDamageHuman(e)) {
             return 0;
         }
         for (i = 0; i < 3 && t->r[i]; i++) {
@@ -65,12 +65,12 @@ s32 func_00146350(EnLOCAL_DATA *e, Tbl *t, f32 ang) {
         goto check;
     }
     func_001466F0(e);
-    if (e->p_dist > t->far[func_00144AD0(e)]) {
+    if (e->p_dist > t->far[enGetMode(e)]) {
         return 0;
     }
     r = 2;
 check:
-    if (func_00145640(e) || d <= 0.0f) {
+    if (enCheckNoDamageHuman(e) || d <= 0.0f) {
         return r;
     }
     for (i = 0; i < 3 && t->r[i]; i++) {

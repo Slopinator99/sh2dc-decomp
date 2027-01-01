@@ -4,14 +4,14 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { struct { s8 p0[0x40]; f32 s, t; s8 p48[0x18]; } v[4]; } G; typedef struct { s8 p[0x54]; G *g; } O;
-s32 func_00175770(void);
-void func_0013D9F0(O *o) {
+s32 shRandI(void);
+void SetBrokenGlassSTValue(O *o) {
     s32 s;
     s32 t;
     s32 i;
 
     for (i = 0; i < 300; i++) {
-        switch (func_00175770() % 9) {
+        switch (shRandI() % 9) {
         case 0: s = 0; t = 0; break;
         case 1: s = 1; t = 0; break;
         case 2: s = 2; t = 0; break;

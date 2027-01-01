@@ -2,7 +2,7 @@
 #pragma opt_common_subs on
 #include "types.h"
 
-s32 func_001C8C00();
+s32 shSyncVStart();
 s32 func_002B1EB0();
 s32 func_002BF380();
 extern s64 D_00373F98;
@@ -11,7 +11,7 @@ extern s64 D_011C1700;
 extern s64 D_011C1708;
 extern s64 D_011C1710;
 
-void func_001F2020(s32 arg0) {
+void dbFlowCheckSleepTime(s32 arg0) {
     s32 var_s0;
 
     D_011C1710 += 1;
@@ -33,7 +33,7 @@ void func_001F2020(s32 arg0) {
     if (var_s0 != 0) {
         D_011C1700 = 0x3C;
         while (D_011C1700 > 0) {
-            func_001C8C00(0);
+            shSyncVStart(0);
             D_011C1700 -= 1;
         }
         func_002B1EB0(0);

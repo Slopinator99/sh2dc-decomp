@@ -2,8 +2,8 @@
 extern unsigned char D_003FFCAC, D_003FFC54;
 extern signed char D_003FFCB6;
 extern int D_003FF780;
-void func_00107720(int, int *);
-void func_001077E0(int);
+void actwithwep_flg_set(int, int *);
+void PlayerCheckInit(int);
 void func_00279BA0(int a0) {
     D_003FFCAC = a0;
     switch (a0) {
@@ -33,6 +33,6 @@ void func_00279BA0(int a0) {
         break;
     }
     D_003FFCB6 = -1;
-    func_00107720(0, &D_003FF780);
-    func_001077E0(D_003FF780);
+    actwithwep_flg_set(0, &D_003FF780);
+    PlayerCheckInit(D_003FF780);
 }

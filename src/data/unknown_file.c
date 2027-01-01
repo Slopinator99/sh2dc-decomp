@@ -2594,7 +2594,7 @@ void shCharacterEnemyTYUAnimeSetP();
 /* ---- lies between the data of Chacter/m3_djames and Chacter/m3_play ---- */
 
 typedef struct { f32 m[4][4]; } __attribute__((aligned(16))) M4;
-M4 D_002D0990 = { { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } };
+M4 kt_unit_matrix = { { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } };
 
 #ifndef VERSION_2001
 s32 D_002D09D0[836] = {
@@ -2702,7 +2702,7 @@ f32 D_002D2A48 = 0.1f;
 
 /* ---- lies between the data of Chacter_Draw/sh2gfw_model_light and Effect/ef_broken_glass ---- */
 
-s16 D_002D2AE0[107] = {
+s16 clPermColExpFlg[107] = {
     1, 257, 1, 1, 257, 0, 257, 257, 1, 0, 0, 0, 0, 0, 0, 0, 257, 0, 1, 0, 256, 1, 0, 0, 1, 257, 257, 1, 256, 256, 257,
     0, 0, 0, 257, 257, 257, 257, 1, 257, 257, 1, 1, 256, 257, 1, 256, 0, 1, 257, 256, 0, 0, 0, 0, 1, 0, 1, 1, 257,
     257, 257, 257, 257, 257, 257, 257, 257, 1, 257, 1, 1, 1, 1, 0, 1, 256, 257, 0, 256, 257, 256, 0, 256, 1, 1, 257,
@@ -2718,7 +2718,7 @@ char D_002D2C00[24] = { 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0,
 
 /* ---- lies between the data of Effect/ef_common and Enemy/en_bos ---- */
 
-s16 D_002D2CC0[20] = {
+s16 EnBOSAnime[20] = {
     5801, 0, 5801, 1, 5802, 0, 5803, 0, 5804, 1, 5805, 0, 5806, 0, 5808, 0, 5807, 0, 5809, 1,
 };
 
@@ -2727,7 +2727,7 @@ s16 D_002D2CC0[20] = {
 typedef struct { float f[5]; } F5;
 F5 D_002D2D70 = { { 0.6f, 0.8f, 1.0f, 3.0f, 4.0f } };
 
-void *D_002D2D90[12] = {
+void *tyu_anim[12] = {
     0, (void *)shCharacterEnemySCUAnimeSetP, (void *)shCharacterEnemyMKNAnimeSetP,
     (void *)shCharacterEnemyTYUAnimeSetP, (void *)shCharacterEnemyREDAnimeSetP, (void *)shCharacterEnemyONIAnimeSetP,
     (void *)shCharacterEnemyNSEAnimeSetP, (void *)shCharacterEnemyIKEAnimeSetP, (void *)shCharacterEnemyPAPAnimeSetP,
@@ -2736,12 +2736,12 @@ void *D_002D2D90[12] = {
 
 /* ---- lies between the data of Enemy/en_effect and Enemy/en_ike ---- */
 
-f32 D_002D34C0[16] = {
+f32 sintable[16] = {
     0.0f, 0.3826834f, 0.7071068f, 0.9238795f, 1.0f, 0.9238795f, 0.7071068f, 0.3826834f, -0.0f, -0.3826834f,
     -0.7071068f, -0.9238795f, -1.0f, -0.9238795f, -0.7071068f, -0.3826834f,
 };
 
-s16 D_002D3500[41] = {
+s16 EnIKEAnime[41] = {
     5601, 0, 5601, 1, 5602, 0, 5603, 0, 5605, 1, 5606, 0, 5604, 0, 5619, 0, 5607, 0, 5608, 0, 5609, 0, 5610, 0, 5611,
     0, 5612, 0, 5613, 0, 5614, 0, 5615, 0, 5616, 0, 5617, 0, 5618, 0, 5620,
 };
@@ -2807,7 +2807,7 @@ s32 D_002D4340[8] = { 0, 9, 9, 9, 4, 5, 0, 0 };
 
 /* ---- lies between the data of Enemy/en_scu and Enemy/en_tyu ---- */
 
-s16 D_002D4548[4] = { 5201, 0, 5202, 1 };
+s16 EnTYUAnime[4] = { 5201, 0, 5202, 1 };
 
 /* ---- lies between the data of Enemy/en_tyu and Multi_thr/filesys/filepath ---- */
 
@@ -2906,7 +2906,7 @@ s32 D_002D6E8C = 80;
 /* ---- lies between the data of GFW/gfw_test/kari_probe_draw and GFW/sh2gfw_packetVU ---- */
 
 f32 D_002D6EC0[2] = { 2047.0f, 2047.0f };
-f32 D_002D6EC8[2] = { 256.0f, 256.0f };
+f32 inclip[2] = { 256.0f, 256.0f };
 int D_002D6ED0 = 0;
 s32 D_002D6ED4 = 0;
 s32 D_002D6ED8 = 0;
@@ -2925,7 +2925,7 @@ s32 D_002DF798 = -1;
 s32 D_002DF7F0 = -1;
 void *D_002DF800 = 0;
 void *D_002DF810 = 0;
-u16 D_002DF820[2][4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 } };
+u16 libShPadStep[2][4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 } };
 void *D_002DF830 = 0;
 void *D_002DF840 = 0;
 char D_002DF850[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -128, 63, 0, 0, 0, 0 };
@@ -6014,7 +6014,7 @@ char D_00376D70[304] = {
     -52, 38, 0, 0, 0, 0, 0, 0,
 };
 
-s16 D_00376EA0[27] = {
+s16 EnARMAnime[27] = {
     5251, 0, 5251, 1, 5252, 0, 5253, 0, 5254, 0, 5255, 0, 5256, 0, 5257, 0, 5258, 0, 5259, 0, 5260, 0, 5261, 0, 5262,
     0, 5263,
 };
@@ -7474,7 +7474,7 @@ s32 D_003AEE44 = -1;
 s32 D_003AEE48 = -1;
 s32 D_003AEE4C = -1;
 s32 D_003AEE50 = 0;
-s32 D_003AEE54 = 0;
+s32 ev_p_step = 0;
 
 typedef struct { s32 lsn, sec; void *buf; u8 m[4]; void *x10, *x14; } Rd;
 Rd D_003AEF00 = { 0, 0, 0, { 0, 0, 0, 0 }, 0, 0 };
@@ -7622,7 +7622,7 @@ AnimeInfo D_003BF11C[] = {
 
 /* ---- lies between the data of Chacter/m3_eddie and Chacter/m3_ike ---- */
 
-AnimeInfo D_003BF530[4] = {
+AnimeInfo peddie_anim[4] = {
     { 0, 0, 0, 0, 0, 0 },
     { 4801, 72, PAL(512, 614), 0, 71, 1 },
     { 4802, 71, PAL(512, 614), 0, 70, 1 },
@@ -7923,13 +7923,13 @@ AnimeInfo D_003C0690[] = {
 
 /* ---- lies between the data of Chacter/m3_play and Chacter/m3_sc ---- */
 
-u32 D_003C09C0[19] = {
+u32 obj_anime_skelton[19] = {
     0x41D9FC6, 0x41D9FD0, 0x41D9FD0, 0x41D9FD0, 0x41D9FD0, 0x41D9FC0, 0x41D9FC1, 0x41D9FC1, 0x1C0101, 0xDBE01,
     0xC9601, 0xD1A01, 0x19E01, 0x1AE01, 0x1CE01, 38401, 0x11A01, 0, 0,
 };
 u32 D_003C0A0C[13] = { 0, 0, 0, 0, 0, 0, 0, 0x4000000, 0x81DFFD0, 0x10000000, 0, 0x41D9FC0, 0 };
 
-u32 D_003C0A40[24] = {
+u32 key_config[24] = {
     0x41D9FC6, 0x41D9FD0, 0x41D9FD0, 0x41D9FD0, 0x41D9FD0, 0x41D9FC0, 0xC1D9FC1, 0xC1D9FC1, 0x1C0101, 0xDBE01,
     0xC9601, 0xD1A01, 0x19E01, 0x1AE01, 0x1CE01, 38401, 0x11A01, 0, 0, 0, 0, 0, 0, 0,
 };
@@ -8263,7 +8263,7 @@ s8 D_003C8838[8] = { 47, 0, 0, 0, 0, 0, 0, 0 };
 /* ---- lies between the data of view/vc_newest and Chacter/m3_boat ---- */
 
 char D_003C8FC0[] = "bg_chara.c:Cant't set character address.";
-char D_003C91C0[] = "fcread.c:20> WARNING! file entry is none! %x\n";
+char execEnv_hd_merge_file[] = "fcread.c:20> WARNING! file entry is none! %x\n";
 
 typedef struct { s32 v[3]; } Ent12_003C91F0;
 Ent12_003C91F0 D_003C91F0[1] = { { { 0, 0, 0 } } };

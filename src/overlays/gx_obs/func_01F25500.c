@@ -6,17 +6,17 @@
 #define PP (*(f32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 typedef struct { __int128 v; } Q16;
-void func_25D940();
-void func_21F810();
-void func_1D9AD0();
+void FcRead();
+void CharaDataLoadDemo();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-s32 func_1BACC0();
+s32 DramaDemoMain();
 s32 func_1D1100(s32, u64);
-s32 func_287330();
-void func_2219D0();
-void func_19CED0();
-void func_120EC0();
-void func_120FB0(f32, s32, Q16 *);
+s32 shSdStat();
+void CharaDataDeleteOne();
+void vcReturnPreAutoCamWork();
+void shCharacterPlayerModelToPlayable();
+void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
 extern s32 D_127AA80;
 extern s32 D_3D3100;
 extern s32 D_01F26820;
@@ -35,30 +35,30 @@ s32 func_01F25500(void) {
     switch (temp_v1) {
     case 0:
         b = &D_127AA80;
-        func_25D940(&D_3D3100, b);
-        func_21F810(&D_01F26820, 0);
-        func_1D9AD0(0);
+        FcRead(&D_3D3100, b);
+        CharaDataLoadDemo(&D_01F26820, 0);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(PL, 1);
         ST(0x16);
     case 0x16:
-        r = func_1BACC0(&D_01F267F0);
+        r = DramaDemoMain(&D_01F267F0);
         if (!(*(volatile f32 *)0x01144FB0 <= 1400.0f)) {
             *(volatile u32 *)0x011377F0 |= 0x20;
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0 || (r != 0 && (func_287330() & 0xF0) == 0)) {
+        if (func_1D1100(0, 0x40000000000000ULL) != 0 || (r != 0 && (shSdStat() & 0xF0) == 0)) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_2219D0(0x103);
-        func_1D9AD0(0xF);
-        func_19CED0(1);
+        CharaDataDeleteOne(0x103);
+        CharaAdminPlayableDisplay(0xF);
+        vcReturnPreAutoCamWork(1);
         func_11FEC0(PL, 0);
-        func_120EC0();
+        shCharacterPlayerModelToPlayable();
         src = &D_01F26850;
         pq = &q;
         *pq = *src;
-        func_120FB0(0.0f, PL, pq);
+        shCharacterSetPosAfterDemo(0.0f, PL, pq);
         *(volatile u32 *)0x01137870 |= V2001(0x20000, 0x10000000);
         V2001(*(volatile u32 *)0x0113786C |= 1, *(volatile u32 *)0x0113785C |= 2048);
         return 1;

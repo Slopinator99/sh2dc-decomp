@@ -1,8 +1,8 @@
 /* sh2ScfMakeTimeStrByLocalTimeFromJST (src/Multi_thr/scf/sh2_scf.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_00214360();
-s32 func_00244070();
+s32 ps2ScfGetLocalTimefromRTC();
+s32 sh2ScfMakeTimeStrFromRTC();
 
 typedef struct {
     s8 stat;
@@ -15,10 +15,10 @@ typedef struct {
     s8 year;
 } sceCdCLOCK;
 
-void func_00244100(s32 arg0, sceCdCLOCK *arg1) {
+void sh2ScfMakeTimeStrByLocalTimeFromJST(s32 arg0, sceCdCLOCK *arg1) {
     sceCdCLOCK rtc;
 
     rtc = *arg1;
-    func_00214360(&rtc);
-    func_00244070(arg0, &rtc);
+    ps2ScfGetLocalTimefromRTC(&rtc);
+    sh2ScfMakeTimeStrFromRTC(arg0, &rtc);
 }

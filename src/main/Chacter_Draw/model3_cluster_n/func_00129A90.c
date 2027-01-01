@@ -7,7 +7,7 @@ void func_002BC790(Pk *, void *, u32, u32, u32, s32);
 void func_002BC898(Pk *, s32);
 void func_002BC908(Pk *, u32);
 void func_002BC6E0(Pk *);
-void func_00129A90(void *addr, void *src, u32 n) {
+void MakeTransferDefaultClusterNodesPacket(void *addr, void *src, u32 n) {
     Pk pk;
     u32 q = (n * 6 + 15) >> 4;
 

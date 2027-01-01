@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_001948C0(s32 n) {
+s32 sh2shd_get_shape_no_jms(s32 n) {
     switch (n) {
     case 26: return 0;
     case 25: return 1;

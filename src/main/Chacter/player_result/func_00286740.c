@@ -1,6 +1,6 @@
 #include "version.h"
 extern unsigned short D_012361F0, D_012361F2;
-void func_00286740(unsigned short a0) {
+void GameKillEnemyCountUp(unsigned short a0) {
     switch (a0) {
     case 1:
     case 2:

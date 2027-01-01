@@ -4,36 +4,36 @@
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
 extern s8 D_002D6C90[];
 extern f32 D_002D6CC0, D_002D6CC4, D_002D6CC8, D_002D6CCC;
-s32 func_00183E20(void);
-void func_00183E50(V4 *, V4 *, V4 *);
-void func_00111A00(V4 *, V4 *);
+s32 sh2gfw_Check_DemoSpotLight(void);
+void sh2gfw_Get_DemoSpotPosDirCol(V4 *, V4 *, V4 *);
+void shGetJamesLightPosOriginal(V4 *, V4 *);
 void func_002BDE38(V4 *, V4 *);
-void func_0017BB50(V4 *, V4 *);
-void func_00183E30(V4 *);
-void func_0017B990(V4 *a, V4 *b, V4 *c, f32 *d, s32 e) {
+void sh2gde_get_spotposdir(V4 *, V4 *);
+void sh2gfw_Get_DemoSpotParm(V4 *);
+void sh2gde_getspotKTParams(V4 *a, V4 *b, V4 *c, f32 *d, s32 e) {
     V4 p;
     V4 q;
     V4 t;
 
     if (e) {
-        if (func_00183E20()) {
-            func_00183E50(&p, &q, c);
+        if (sh2gfw_Check_DemoSpotLight()) {
+            sh2gfw_Get_DemoSpotPosDirCol(&p, &q, c);
         } else {
-            func_00111A00(&p, &q);
+            shGetJamesLightPosOriginal(&p, &q);
             func_002BDE38(c, (V4 *)D_002D6C90);
         }
         func_002BDE38(a, &p);
         func_002BDE38(b, &q);
     } else {
-        if (func_00183E20()) {
-            func_00183E50(a, b, c);
+        if (sh2gfw_Check_DemoSpotLight()) {
+            sh2gfw_Get_DemoSpotPosDirCol(a, b, c);
         } else {
-            func_0017BB50(a, b);
+            sh2gde_get_spotposdir(a, b);
             func_002BDE38(c, (V4 *)D_002D6C90);
         }
     }
-    if (func_00183E20()) {
-        func_00183E30(&t);
+    if (sh2gfw_Check_DemoSpotLight()) {
+        sh2gfw_Get_DemoSpotParm(&t);
         d[0] = t.y;
         d[1] = t.w;
         d[2] = t.x;

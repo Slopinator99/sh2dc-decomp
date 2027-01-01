@@ -6,16 +6,16 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 name, n; s16 x4, x6, x8; s8 xA, xB; } Ai;
 extern u8 D_003FFCAC, D_003FFCB2, D_003FFCB3, D_003FFCB4, D_003FFCB5, D_003FFCB7, D_003FFCB8, D_003FFCBA, D_003FF7E5, D_003FF7F0, D_003FF7F1, D_003FF7F9, D_003FFAB2, D_003FFC19, D_003FFC1B, D_003FFC54, D_01236254, D_01236268; extern s8 D_003FFCB6; extern u16 D_003FFCC0;
-extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, D_003FF810, D_003FFC94, D_003FFC98; extern f32 D_011C18B0, D_003FFC14, D_003FFC74, D_003FFC80, D_003FFC84; extern SubCharacter *D_003FF780;
-void func_001075C0(s32 *, s32); void func_001075E0(s32 *, s32); Ai *func_00120DE0(SubCharacter *, s32); s32 func_00120B10(SubCharacter *, s32); f32 func_001751B0(f32); f32 func_00175220(f32, f32);
-void func_00201B40(SubCharacter *);
-void func_00204DB0(SubCharacter *p) {
+extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, dt, D_003FFC94, D_003FFC98; extern f32 D_011C18B0, D_003FFC14, D_003FFC74, D_003FFC80, D_003FFC84; extern SubCharacter *D_003FF780;
+void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); Ai *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
+void PlayerSpeedDownToStand(SubCharacter *);
+void lower_attack(SubCharacter *p) {
     Ai *a_info;
     s16 frame;
 
-    a_info = func_00120DE0(p, 2);
-    frame = func_00120B10(p, 2);
-    func_00201B40(p);
+    a_info = shCharacterAnimeGetInfo_(p, 2);
+    frame = shCharacterAnimeFrameGet_(p, 2);
+    PlayerSpeedDownToStand(p);
     switch (D_01236268) {
     case 0:
         p->spd_roty = 0.0f;
@@ -108,17 +108,17 @@ void func_00204DB0(SubCharacter *p) {
         break;
     }
     D_003FFCB5 = 1;
-    if (D_003FF810 & 1) {
+    if (dt & 1) {
         if (D_003FFAB2) {
             if (D_003FFCB3 || D_003FFCB4) {
                 D_003FF7F9 = 0x1C;
-                func_001075C0(&D_003FF804, 0x10000000);
-                func_001075C0(&D_003FF80C, 0x40);
+                player_flg_on(&D_003FF804, 0x10000000);
+                player_flg_on(&D_003FF80C, 0x40);
             } else {
-                func_001075C0(&D_003FF804, 0x4000000);
+                player_flg_on(&D_003FF804, 0x4000000);
             }
         } else {
-            func_001075C0(&D_003FF804, 0x8000000);
+            player_flg_on(&D_003FF804, 0x8000000);
         }
     }
 }

@@ -40,27 +40,27 @@ struct _anon_anime_0
 {
 	float d[4][4];
 };
-void func_00149FE0();
-void func_0014A0C0();
-void func_0014A8B0();
-void func_00161C00();
-extern EnANIME_DATA D_002D3A50[33];
+void enAnimeSet();
+void enAnimeSetDirectFrame();
+void enAnimeRestart();
+void enPAPSetMoveCount();
+extern EnANIME_DATA EnPAPAnime[33];
 
 void func_00161570(EnLOCAL_DATA *arg0, s32 arg1) {
     if (V2001S((arg1 < 0) ||, (arg1 < 0) ||, )  (arg1 == arg0->anim)) {
-        func_0014A8B0(arg0);
+        enAnimeRestart(arg0);
         if (arg1 == 2) {
-            func_00161C00(arg0);
+            enPAPSetMoveCount(arg0);
         }
         return;
     }
     if (arg1 != 0x1A) {
-        func_00149FE0(arg0, arg1, D_002D3A50[arg1].Anime);
+        enAnimeSet(arg0, arg1, EnPAPAnime[arg1].Anime);
     } else {
-        func_0014A0C0(arg0, arg1, D_002D3A50[arg1].Anime, -1);
+        enAnimeSetDirectFrame(arg0, arg1, EnPAPAnime[arg1].Anime, -1);
     }
     if (arg1 == 2) {
-        func_00161C00(arg0);
+        enPAPSetMoveCount(arg0);
     }
     if ((arg1 >= 0xE) && (arg1 < 0x1C)) {
         arg0->flag &= ~0x400;

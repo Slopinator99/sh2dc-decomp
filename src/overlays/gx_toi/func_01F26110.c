@@ -4,9 +4,9 @@
 extern f32 D_1144FB0;
 extern volatile s32 D_64F9B0;
 extern volatile s32 D_64F9BC;
-s32 func_1BDA30(void);
-u8 *func_181740(void);
-void func_1816A0(void);
+s32 DramaDemoNumber(void);
+u8 *sh2gfw_Get_FilterCommandParams(void);
+void sh2gfw_Reset_FilterCommand(void);
 f32 func_01F260E0(f32, f32, f32, f32, f32);
 u8 func_2C1CF0(f32);
 s32 func_01F25E90(s32);
@@ -18,12 +18,12 @@ void func_01F26110(void) {
     f32 c;
     s32 e;
 
-    if (func_1BDA30() == 1) {
-        o = func_181740();
+    if (DramaDemoNumber() == 1) {
+        o = sh2gfw_Get_FilterCommandParams();
         if (D_64F9B0 >= 14) {
             return;
         }
-        func_1816A0();
+        sh2gfw_Reset_FilterCommand();
         D_64F9B0 = 8;
         D_64F9BC = 0;
         k = 1.0f;
@@ -44,6 +44,6 @@ void func_01F26110(void) {
         o[0x24] = e;
         *(s32 *)(o + 0x20) = func_01F25E90(o[0x24]);
     } else if (D_64F9B0 < 14) {
-        func_1816A0();
+        sh2gfw_Reset_FilterCommand();
     }
 }

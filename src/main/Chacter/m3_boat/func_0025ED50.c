@@ -18,12 +18,12 @@ typedef struct {
     s32 s28;
     s32 s2C;
 } Req;
-void func_002867D0(SubCharacter *);
-void func_00286810(f32);
-s32 func_0025DDD0(s32);
-void func_0025ECD0(SubCharacter *);
-void func_0025ECC0(void);
-void func_00135110(Req *, Req *, SubCharacter *, void (*)(void));
+void GameBoatTimerCountUp(SubCharacter *);
+void GameBoatMaxSpeedCheck(f32);
+s32 bot_anime_flg_on(s32);
+void BoatSetHeight(SubCharacter *);
+void BoatSetHeightDummy(void);
+void clSetCharaHitColumn(Req *, Req *, SubCharacter *, void (*)(void));
 extern s8 D_0120D724;
 extern union {
     f32 f;
@@ -38,14 +38,14 @@ extern s32 D_003FFA8C;
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void func_0025ED50(SubCharacter *e) {
+void BoatCheckSetParameter(SubCharacter *e) {
     Req r;
     f32 f;
     register f32 *d;
     register f32 *s;
 
-    func_002867D0(e);
-    func_00286810(e->spd);
+    GameBoatTimerCountUp(e);
+    GameBoatMaxSpeedCheck(e->spd);
     d = (f32 *)(ShVec4 *)&e->b_pos;
     s = (f32 *)(ShVec4 *)&e->pos;
     asm {
@@ -59,7 +59,7 @@ void func_0025ED50(SubCharacter *e) {
         sq t7, 0(d)
     }
     D_0120D724 = 0;
-    if (func_0025DDD0(4) == 0) {
+    if (bot_anime_flg_on(4) == 0) {
         f = D_0120D728.f - D_0120D730;
         D_0120D728.f = f;
         if (f < 0.0f) {
@@ -78,6 +78,6 @@ void func_0025ED50(SubCharacter *e) {
     r.p[2] = D_0120D710->pos.z;
     r.s24 = -50.0f + D_0120D710->pos.y;
     r.s2C = 0x44CE4000;
-    func_0025ECD0(e);
-    func_00135110(&r, &r, e, func_0025ECC0);
+    BoatSetHeight(e);
+    clSetCharaHitColumn(&r, &r, e, BoatSetHeightDummy);
 }

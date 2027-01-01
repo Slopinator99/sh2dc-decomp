@@ -16,7 +16,7 @@ typedef struct S {
 
 extern u8 D_003FFAC4[];
 
-static int func_00117D80(void) {
+static int PlayerCheckLturn180(void) {
     S *p = (S *)D_003FFAC4;
     int c;
 
@@ -32,7 +32,7 @@ static int func_00117D80(void) {
     return 0;
 }
 
-static s32 func_00117DF0(void) {
+static s32 PlayerCheckRturn180(void) {
     u8 *p = (u8 *)D_003FFAC4;
     s32 k;
 
@@ -48,10 +48,10 @@ static s32 func_00117DF0(void) {
     return 0;
 }
 
-s32 func_00117E60(void) {
+s32 PlayerCheckTurn180(void) {
     u8 *p = (u8 *)D_003FFAC4;
-    s32 a = func_00117D80();
-    s32 b = func_00117DF0();
+    s32 a = PlayerCheckLturn180();
+    s32 b = PlayerCheckRturn180();
     if (a == 0 && b == 0) {
         return 0;
     }

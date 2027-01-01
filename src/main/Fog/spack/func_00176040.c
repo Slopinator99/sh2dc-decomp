@@ -6,7 +6,7 @@ extern u64 *D_0064D80C;
 extern u64 *D_0064D810;
 extern u64 *D_0064D820;
 extern u64 D_0064D828;
-void func_00176040(u64 a, u64 b, s32 size, s32 id) {
+void spkOpenDGiftag(u64 a, u64 b, s32 size, s32 id) {
     u64 *p = D_0064D80C;
     s8 *t = D_0064D804;
 

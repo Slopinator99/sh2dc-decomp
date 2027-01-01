@@ -3,12 +3,12 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_002654A0();
+s32 _loadBgMem_SyncUnitL();
 
-s32 func_00265540(s8 *arg0) {
+s32 _loadBgMem_ClearUnitL(s8 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_002654A0();
+    temp_v0 = _loadBgMem_SyncUnitL();
     switch (temp_v0) {
     default:
     case -2:

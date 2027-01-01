@@ -20,15 +20,15 @@ extern f32 D_0120D9B0;
 extern f32 D_0120D9B4;
 extern f32 D_0120D9B8;
 extern s32 D_0120D8F0[];
-extern s32 D_0120D930[];
+extern s32 pjames_rg_anim[];
 extern s32 D_0120D970[];
-f32 func_00175220(f32, f32);
-f32 func_00206970(void);
-f32 func_00113860(void);
-f32 func_00113880(void);
-void func_001124D0(s32 *, s32);
-void func_001124F0(s32 *, s32);
-void func_00175D00(s32 *, s32 *, s32 *);
+f32 shAtan2(f32, f32);
+f32 shGetFPS(void);
+f32 PlayerGetNeckAngleX(void);
+f32 PlayerGetNeckAngleY(void);
+void GetPlayerPartsWorldMatrix(s32 *, s32);
+void GetPlayerPartsLocalMatrix(s32 *, s32);
+void shMulMatrix(s32 *, s32 *, s32 *);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -49,7 +49,7 @@ void func_00261AB0(void) {
     D_011019A4 = o->rot_spd.y;
     D_011019A8 = o->rot_spd.z;
     D_011019B0 = 500.0f * o->pos_spd.y;
-    D_011019B8 = func_00175220(o->pos_spd.x, o->pos_spd.z);
+    D_011019B8 = shAtan2(o->pos_spd.x, o->pos_spd.z);
     v = (f32 *)(ShVec4 *)&o->pos_spd;
     asm {
         lwc1 l, 0(v)
@@ -63,11 +63,11 @@ void func_00261AB0(void) {
         nop
 #endif
     }
-    D_011019B4 = 500.0f * l * func_00206970();
+    D_011019B4 = 500.0f * l * shGetFPS();
     D_0120D9B8 = o->eye_y;
-    D_0120D9B0 = func_00113860();
-    D_0120D9B4 = func_00113880();
-    func_001124D0(D_0120D8F0, 8);
-    func_001124F0(D_0120D930, 8);
-    func_00175D00(D_0120D970, D_0120D8F0, D_0120D930);
+    D_0120D9B0 = PlayerGetNeckAngleX();
+    D_0120D9B4 = PlayerGetNeckAngleY();
+    GetPlayerPartsWorldMatrix(D_0120D8F0, 8);
+    GetPlayerPartsLocalMatrix(pjames_rg_anim, 8);
+    shMulMatrix(D_0120D970, D_0120D8F0, pjames_rg_anim);
 }

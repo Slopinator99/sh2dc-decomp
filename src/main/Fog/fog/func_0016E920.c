@@ -2,7 +2,7 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u128 q; } V; extern V D_002D4800, D_002D4810; extern s8 D_0058B580[0x19000]; extern s8 *D_005A4580, *D_005A4584; extern u64 *D_0064D810, *D_005A4588;
-void func_002A9918(void *, void *); void func_002A9A58(void *, void *); void func_001762D0(s8 *); void func_00176300(V *); void func_001763B0(void); s8 *func_00176490(void); void func_00176370(u64, u64); void func_001764D0(s8 *, s32);
+void func_002A9918(void *, void *); void func_002A9A58(void *, void *); void spkStartPacketS(s8 *); void spkOpenGiftagS(V *); void func_001763B0(void); s8 *func_00176490(void); void spkOpenDGiftagS(u64, u64); void func_001764D0(s8 *, s32);
 #pragma opt_common_subs off
 #pragma opt_propagation off
 static inline void PK(u64 x) {
@@ -13,7 +13,7 @@ static inline void PK(u64 x) {
     *p = v;
 }
 #define PV(v) { u64 *p = D_0064D810; D_0064D810 = p + 1; *p = v; }
-void func_0016E920(void) {
+void fog_set_defpacket(void) {
     V gt;
     V gt2;
     s32 i;
@@ -27,8 +27,8 @@ void func_0016E920(void) {
     func_002A9A58(D_0058B580, &D_005A4580);
     q = D_0058B580;
     for (i = 0; i < 700; i++) {
-        func_001762D0(q);
-        func_00176300(&gt);
+        spkStartPacketS(q);
+        spkOpenGiftagS(&gt);
         PK(0x5D);
         PK(0x3F80000080808080);
         D_0064D810 += 2;
@@ -38,8 +38,8 @@ void func_0016E920(void) {
         q = func_00176490();
     }
     D_005A4584 = q;
-    func_001762D0(q);
-    func_00176300(&gt2);
+    spkStartPacketS(q);
+    spkOpenGiftagS(&gt2);
     PK(0x56);
     PK(0x3F80000080808080);
     D_0064D810 += 1;
@@ -49,8 +49,8 @@ void func_0016E920(void) {
     func_001763B0();
     q = func_00176490();
     D_005A4580 = q;
-    func_001762D0(q);
-    func_00176370(0x1000000000008000, 0xE);
+    spkStartPacketS(q);
+    spkOpenDGiftagS(0x1000000000008000, 0xE);
     PV(0)
     PK(0x3F);
     PV(0)
@@ -66,8 +66,8 @@ void func_0016E920(void) {
     func_001763B0();
     q = func_00176490();
     q2 = q;
-    func_001762D0(q);
-    func_00176370(0x1000000000000000, 0xE);
+    spkStartPacketS(q);
+    spkOpenDGiftagS(0x1000000000000000, 0xE);
     { u64 *p = D_0064D810; D_005A4588 = p; D_0064D810 = p + 1; *p = 0; }
     PK(6);
     PV(0)

@@ -5,6 +5,6 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 typedef float f32; typedef int s32; typedef short s16; typedef unsigned char u8;
-typedef struct { f32 a[5]; } T5; extern T5 D_002D4400; extern s32 D_0058B338; s32 func_00144AD0(void);
+typedef struct { f32 a[5]; } T5; extern T5 D_002D4400; extern s32 D_0058B338; s32 enGetMode(void);
 #pragma fast_fptosi on
-f32 func_00169D00(EnLOCAL_DATA *e) { T5 t = D_002D4400; f32 v; s32 n; n = func_00144AD0(); v = t.a[n]; v *= 0.6f + e->scp->battle.hp_rate / 250.0f; switch (D_0058B338) { case 3: if (n < 3) v *= 0.8f; break; case 0: case 1: if (n >= 2) v *= 1.2f; break; } e->anim_s = 4096.0f * v; return v; }
+f32 func_00169D00(EnLOCAL_DATA *e) { T5 t = D_002D4400; f32 v; s32 n; n = enGetMode(); v = t.a[n]; v *= 0.6f + e->scp->battle.hp_rate / 250.0f; switch (D_0058B338) { case 3: if (n < 3) v *= 0.8f; break; case 0: case 1: if (n >= 2) v *= 1.2f; break; } e->anim_s = 4096.0f * v; return v; }

@@ -22,9 +22,9 @@ extern volatile u32 D_1137804;
 extern u16 D_01F299A0[4][4];
 extern s16 D_01F299C0[4];
 extern s16 D_01F299C8[4];
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 #define B(f, n) (((f) >> (n)) & 1)
 #define F D_1137804
 
@@ -36,8 +36,8 @@ void func_01F27100(f32 a, f32 b) {
     s32 i;
     s32 v;
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70((Msg *)&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero((Msg *)&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -61,7 +61,7 @@ void func_01F27100(f32 a, f32 b) {
         m.w24 = D_01F299A0[3][2];
         m.w28 = D_01F299A0[3][3];
         m.s42 |= 4;
-        func_1B8070((Msg *)&m);
+        PictureDraw((Msg *)&m);
     }
 
     f = F;
@@ -85,7 +85,7 @@ void func_01F27100(f32 a, f32 b) {
     m.w24 = D_01F299A0[i][2];
     m.w28 = D_01F299A0[i][3];
     m.s42 |= 4;
-    func_1B8070((Msg *)&m);
+    PictureDraw((Msg *)&m);
 
 #define CORNERS()                                                                                       \
     if ((i == 0 && B(F, 10)) || (i == 1 && B(F, 19)) || (i == 2 && B(F, 28))) {                           \
@@ -118,7 +118,7 @@ void func_01F27100(f32 a, f32 b) {
     m.w24 = D_01F299A0[i][2];      \
     m.w28 = D_01F299A0[i][3];      \
     m.s42 |= 4;                    \
-    func_1B8070((Msg *)&m);
+    PictureDraw((Msg *)&m);
 
     f = F;
     if (B(f, 8)) i = 0; else if (B(f, 17)) i = 1; else if (B(f, 26)) i = 2; else return;

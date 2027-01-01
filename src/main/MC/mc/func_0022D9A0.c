@@ -4,11 +4,11 @@
 
 extern s8 *D_011F3300;    /* memory-card work area */
    /* file name suffix */
-void func_0022D8B0(s32);  /* mcSetDirName */
+void mcSetDirName(s32);  /* mcSetDirName */
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 extern s8 D_003776F0[];
-/* mcSetDirName, from the same original file (func_0022D8B0.c); dropped after compiling (tools/mwcc_post.py) */
+/* mcSetDirName, from the same original file (mcSetDirName.c); dropped after compiling (tools/mwcc_post.py) */
 static void callee_func_0022D8B0(s32 a0)
 {
     s8 *d;
@@ -35,7 +35,7 @@ static void callee_func_0022D8B0(s32 a0)
     d[0] = '/';
     d[1] = 0;
 }
-void func_0022D9A0(s32 dir, s8 n)
+void mcSetFileName(s32 dir, s8 n)
 {
     s8 *d;
     s8 *s;
@@ -61,13 +61,13 @@ void func_0022D9A0(s32 dir, s8 n)
 }
 #else
 /* mcSetFileName (src/MC/mc.c) */
-void func_0022D9A0(s32 dir, s8 n) {
+void mcSetFileName(s32 dir, s8 n) {
     s8 *d;
     s8 *s;
 
     d = D_011F3300 + V2001(0x2B9D4, 0x20034);
     s = (s8 *)"DATA-";
-    func_0022D8B0(dir);
+    mcSetDirName(dir);
     while (*d != 0) {
         d++;
     }

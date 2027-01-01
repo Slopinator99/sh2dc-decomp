@@ -52,7 +52,7 @@ extern f32 D_01F26690[];
 extern Q16 D_2D6A60;
 void func_2BDE48(MT *, MT *);
 void func_2BE688(IV *, MT *, f32 *, s32);
-void func_18EF10(void *);
+void d1cSend(void *);
 #define W(o) (*(u32 *)(D_1F26700 + (o)))
 #define DW(o) (*(u64 *)(D_1F26700 + (o)))
 #define QW(o) (*(Q16 *)(D_1F26700 + (o)))
@@ -104,6 +104,6 @@ s32 func_01F25E90(s32 a) {
     D_1F26700.dD8 = v.v[2];
     D_1F26700.e0.q = 0;
     D_1F26700.e0.w[0] = 0x70000000;
-    func_18EF10(&D_1F26700);
+    d1cSend(&D_1F26700);
     return v.v[2] >> 4;
 }

@@ -13,13 +13,13 @@ extern volatile u32 D_11377B0;
 extern volatile s32 D_01F2E980;
 extern s32 D_01F2BA60, D_01F2C640, D_01F2C730, D_01F2C550, D_01F2C0A0, D_01F2C280, D_01F2C410, D_01F2C000,
     D_01F2BF60, D_01F2BBF0, D_01F2BE20;
-s32 func_206950(void);
-s32 func_287330(void);
-void func_287220(s32, s32, s32, s32);
+s32 shGetDF(void);
+s32 shSdStat(void);
+void shSdCall(s32, s32, s32, s32);
 void func_243010(void);
-void func_135880(void *);
-void func_1B7130(SL *, s32, s32);
-void func_1B71B0(SL *);
+void clAddDynamicWall(void *);
+void EvDispControlModelEntry(SL *, s32, s32);
+void EvDispControlModelExec(SL *);
 void func_01F29220(void);
 void func_01F29380(SL *);
 void func_01F292C0(SL *);
@@ -43,24 +43,24 @@ void func_01F28D00(void) {
     p = (f32 *)D_3FF780;
     x = 16.0f + p[8] / 20000.0f;
     V2001A({ f32 f = p[10]; asm { nop } z = 16.0f + f / 20000.0f; }, z = 16.0f + p[10] / 20000.0f;)
-    D_01F2E980 = D_01F2E980 + func_206950();
-    if ((func_287330() & 0xFF) == 0) {
+    D_01F2E980 = D_01F2E980 + shGetDF();
+    if ((shSdStat() & 0xFF) == 0) {
         if (!((D_1137800 >> 19) & 1) && !(PLF(0x28) <= 40000.0f)) {
-            func_287220(0x3F4, 0, 0, 0);
-            func_287220(V2001(V2001(V2001(0xEA89, 0xEA85), 0xEA85), 0xEA85), 0, 0, 0);
+            shSdCall(0x3F4, 0, 0, 0);
+            shSdCall(V2001(V2001(V2001(0xEA89, 0xEA85), 0xEA85), 0xEA85), 0, 0, 0);
             V2001A(asm { nop }, )
         }
         if (((D_11377C4 >> 6) & 1) && !((D_1137800 >> 20) & 1) && PLF(0x28) < 2500.0f) {
-            func_287220(0x3F4, 0, 0, 0);
-            func_287220(V2001(V2001(V2001(0xEA73, 0xEA70), 0xEA70), 0xEA70), 0, 0, 0);
+            shSdCall(0x3F4, 0, 0, 0);
+            shSdCall(V2001(V2001(V2001(0xEA73, 0xEA70), 0xEA70), 0xEA70), 0, 0, 0);
             asm { nop }
         }
     }
     if (((D_11377C4 >> 2) & 1) && !((D_1137800 >> 18) & 1)) {
         func_243010();
-        if ((func_287330() & 0xFF) == 0) {
-            func_287220(0x3F4, 0, 0, 0);
-            func_287220(V2001(V2001(V2001(0xEA69, 0xEA66), 0xEA66), 0xEA66), 0, 0, 0);
+        if ((shSdStat() & 0xFF) == 0) {
+            shSdCall(0x3F4, 0, 0, 0);
+            shSdCall(V2001(V2001(V2001(0xEA69, 0xEA66), 0xEA66), 0xEA66), 0, 0, 0);
             asm { nop }
         }
     }
@@ -87,35 +87,35 @@ void func_01F28D00(void) {
             case 0x1D2:
                 func_01F29DE0();
                 if ((D_11377B0 >> 11) & 1) {
-                    func_135880(&D_01F2BA60);
+                    clAddDynamicWall(&D_01F2BA60);
                 }
                 break;
 #ifndef VERSION_2001
 #ifndef VERSION_2001
 #ifndef VERSION_2001
             case 0x211:
-                func_1B7130(&st, 0xB, 0);
+                EvDispControlModelEntry(&st, 0xB, 0);
                 break;
             case 0x20F:
-                func_135880(&D_01F2C640);
-                func_135880(&D_01F2C730);
-                func_135880(&D_01F2C550);
+                clAddDynamicWall(&D_01F2C640);
+                clAddDynamicWall(&D_01F2C730);
+                clAddDynamicWall(&D_01F2C550);
                 break;
             case 0x1EF:
-                func_1B7130(&st, 0x17, 0);
-                func_135880(&D_01F2C0A0);
-                func_135880(&D_01F2C280);
-                func_135880(&D_01F2C410);
+                EvDispControlModelEntry(&st, 0x17, 0);
+                clAddDynamicWall(&D_01F2C0A0);
+                clAddDynamicWall(&D_01F2C280);
+                clAddDynamicWall(&D_01F2C410);
                 break;
             case 0x20E:
-                func_1B7130(&st, 0xE, 0);
-                func_135880(&D_01F2C000);
-                func_135880(&D_01F2BF60);
+                EvDispControlModelEntry(&st, 0xE, 0);
+                clAddDynamicWall(&D_01F2C000);
+                clAddDynamicWall(&D_01F2BF60);
                 break;
             case 0x1EE:
-                func_1B7130(&st, 0xD, 0);
-                func_135880(&D_01F2BBF0);
-                func_135880(&D_01F2BE20);
+                EvDispControlModelEntry(&st, 0xD, 0);
+                clAddDynamicWall(&D_01F2BBF0);
+                clAddDynamicWall(&D_01F2BE20);
                 break;
 #endif
 #endif
@@ -123,5 +123,5 @@ void func_01F28D00(void) {
             }
         }
     }
-    func_1B71B0(&st);
+    EvDispControlModelExec(&st);
 }

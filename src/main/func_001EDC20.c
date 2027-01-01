@@ -81,23 +81,23 @@ struct _anon_m3_play_common_0
 	void(*PostDraw)();
 	void(*CharaDraw_Hook)();
 };
-void func_00153220();
-void func_001A4E60();
-void func_001A6B00();
-int func_001B8E10();
-int func_001B8E60(int glb_crd, float pos_x, float pos_z);
-int func_001BAAB0();
-void func_001D79C0();
-void func_001D82C0();
-void func_001D8A60();
-void func_002145D0();
+void enEfctClear();
+void vcInitCamera();
+void map_DATA_LOAD();
+int RoomNameJms();
+int RoomName(int glb_crd, float pos_x, float pos_z);
+int BgIsOut();
+void ConnectCharaWorkAdminOut();
+void ConnectCharaWorkAdminIn();
+void ConnectCharaWorkAdminClear();
+void EFCTDelRainDrop();
 void func_00214BB0();
-void func_0021F290();
-void func_0024BDE0();
-unsigned int func_0025CD00();
-void func_002644F0();
+void CharaDataLoadRoom();
+void HH_Class_Object_Initialize();
+unsigned int HH_Effect_Object_Texture_DesignateEntryLevel_Initialize();
+void loadBgCAM_vcReset();
 extern f32 D_01101980;
-extern Stage_Data* D_011377A0;
+extern Stage_Data* stage;
 extern u32 D_011377B0;
 s32 func_001138A0();
 s32 func_0020E8D0();
@@ -111,15 +111,15 @@ s32 func_001EDC20(void) {
     void *d;
     void *s;
 
-    func_0021F290(func_001B8E60(0, D_011C1460, D_011C1468));
-    func_001A6B00(0);
-    func_0025CD00(3);
-    func_0024BDE0();
-    func_001D8A60();
-    if (func_001BAAB0(D_011377A0->glb_crd) == 0) {
-        func_001D82C0();
+    CharaDataLoadRoom(RoomName(0, D_011C1460, D_011C1468));
+    map_DATA_LOAD(0);
+    HH_Effect_Object_Texture_DesignateEntryLevel_Initialize(3);
+    HH_Class_Object_Initialize();
+    ConnectCharaWorkAdminClear();
+    if (BgIsOut(stage->glb_crd) == 0) {
+        ConnectCharaWorkAdminIn();
     } else {
-        func_001D79C0(0);
+        ConnectCharaWorkAdminOut(0);
     }
     func_001138A0();
     if ((D_011377B0 >> 0xF) & 1) {
@@ -131,12 +131,12 @@ s32 func_001EDC20(void) {
         lq t7, 0(s)
         sq t7, 0(d)
     }
-    func_00153220();
-    func_001A4E60(NULL);
-    func_002644F0();
-    func_002145D0();
+    enEfctClear();
+    vcInitCamera(NULL);
+    loadBgCAM_vcReset();
+    EFCTDelRainDrop();
     func_00214BB0();
-    temp_v0 = func_001B8E10();
+    temp_v0 = RoomNameJms();
     switch (temp_v0) {
     case 0x71:
     case 0x68:
@@ -161,7 +161,7 @@ s32 func_001EDC20(void) {
         func_00214B10(4, 1);
         break;
     }
-    temp_v0_2 = D_011377A0->room_init;
+    temp_v0_2 = stage->room_init;
     if (temp_v0_2 != NULL) {
         temp_v0_2();
     }

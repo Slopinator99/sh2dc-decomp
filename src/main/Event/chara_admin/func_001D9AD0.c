@@ -5,12 +5,12 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-s8 *func_001D1790();
+s8 *shCharacter_Manage_GetCharacterList();
 
-void func_001D9AD0(s32 arg0) {
+void CharaAdminPlayableDisplay(s32 arg0) {
     s8 *p;
 
-    for (p = func_001D1790(); p != NULL; p = M2C_FIELD(p, s8 **, 0x1DC)) {
+    for (p = shCharacter_Manage_GetCharacterList(); p != NULL; p = M2C_FIELD(p, s8 **, 0x1DC)) {
         switch (M2C_FIELD(p, s16 *, 0x10)) {
         case 0x100:
         case 0x120:

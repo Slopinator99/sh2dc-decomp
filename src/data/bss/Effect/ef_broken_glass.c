@@ -1,7 +1,7 @@
 /* Variables without a start value of src/Effect/ef_broken_glass.c (which file they belong to follows from who uses them). Sorted by address. */
 #include "types.h"
 
-s32 D_004CA130;
+s32 direction;
 char D_004CA140[16];
 char D_004CA150[16];
 
@@ -11,4 +11,4 @@ V4 D_004CA170;
 V4 D_004CA180;
 
 typedef struct { f32 a[4], b[4]; s8 p20[0x50]; f32 c[4], d[4]; s8 p90[0x20]; s16 st; s8 pB2[0xE]; } Gl;
-Gl D_004CA190[300];
+Gl chara_pos[300];

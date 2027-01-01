@@ -1,5 +1,5 @@
 extern float D_010F6C14, D_010F6C18, D_002D6B2C, D_002D6B38;
-int func_001406C0(int *a0) {
+int EFCTClipVertex(int *a0) {
     int r = 0;
     int x = a0[0] >> 4;
     int y = a0[1] >> 4;

@@ -5,7 +5,7 @@ typedef struct {
     char pad10[0x50];
 } SparkVtx;
 
-void func_0021C000(float *pos, float w, float h, float *ofs, SparkVtx *v) {
+void SetSparksVertex(float *pos, float w, float h, float *ofs, SparkVtx *v) {
     v[0].x = ofs[0] + (pos[0] + 0.5f * -w);
     v[0].y = ofs[1] + (pos[1] + 0.5f * -h);
     v[0].z = pos[2] + ofs[2];

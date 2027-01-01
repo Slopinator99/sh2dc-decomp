@@ -4,35 +4,35 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 /* enONICtrlWait (src/Enemy/en_oni.c, beta debug symbols) */
-int func_001451B0(EnLOCAL_DATA *e);        /* enCheckDamage */
+int enCheckDamage(EnLOCAL_DATA *e);        /* enCheckDamage */
 int func_00213170(EnLOCAL_DATA *e);
-int func_001453B0(EnLOCAL_DATA *e);
-void func_00213D60(EnLOCAL_DATA *e);
+int enCheckSpray(EnLOCAL_DATA *e);
+void enONIGetWalkSpeed(EnLOCAL_DATA *e);
 int func_00213520(EnLOCAL_DATA *e);
-float func_00145B00(EnLOCAL_DATA *e);
-float func_001461D0(float a, float b);
+float enGetPlayerDirection(EnLOCAL_DATA *e);
+float enCalcAngleDifference(float a, float b);
 int func_00213980(EnLOCAL_DATA *e);
 void func_00213A60(EnLOCAL_DATA *e, int m);
-void func_00148680(float r, void *p);
-float func_00213F20(void);
-void func_00147230(EnLOCAL_DATA *e, float s);
+void enInitPath(float r, void *p);
+float enONIGetRotSpeed(void);
+void enMoveAngleToPlayer(EnLOCAL_DATA *e, float s);
 
-void func_00211AA0(EnLOCAL_DATA *e) {
+void enONICtrlWait(EnLOCAL_DATA *e) {
     register float d;
     float a;
     int k;
 
-    if (func_001451B0(e) != 0) {
+    if (enCheckDamage(e) != 0) {
         if (func_00213170(e) != 0) {
             return;
         }
-        if (func_001453B0(e) != 0) {
+        if (enCheckSpray(e) != 0) {
             e->mlv = 9;
             e->slv = 0;
             return;
         }
     }
-    func_00213D60(e);
+    enONIGetWalkSpeed(e);
     k = func_00213520(e);
     if (k == 2) {
         asm {
@@ -81,8 +81,8 @@ void func_00211AA0(EnLOCAL_DATA *e) {
         e->slv = 0;
         return;
     }
-    a = func_00145B00(e);
-    if (func_001461D0(a, func_00145B00(e->u.oni.other)) < 1.7453293f) {
+    a = enGetPlayerDirection(e);
+    if (enCalcAngleDifference(a, enGetPlayerDirection(e->u.oni.other)) < 1.7453293f) {
         if (func_00213980(e) != 0) {
             e->mlv = 3;
             e->slv = 0;
@@ -94,8 +94,8 @@ void func_00211AA0(EnLOCAL_DATA *e) {
     }
     if (e->slv == 0) {
         func_00213A60(e, 2);
-        func_00148680(e->scp->rot.y, (char *)&e->path);
+        enInitPath(e->scp->rot.y, (char *)&e->path);
         e->slv++;
     }
-    func_00147230(e, func_00213F20());
+    enMoveAngleToPlayer(e, enONIGetRotSpeed());
 }

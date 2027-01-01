@@ -4,10 +4,10 @@
 #include "version.h"
 #pragma opt_common_subs on
 
-s32 func_00175B70(void *, s32);
-s32 func_001986D0();
-s32 func_0019BCE0();
-s32 func_001DAA30();
+s32 shQzero(void *, s32);
+s32 SeWait();
+s32 SeMasterVolumeChange();
+s32 dbFlag();
 extern s32 D_010F1690;
 extern s32 D_010F17B0;
 extern s32 D_010F18D0;
@@ -24,11 +24,11 @@ void func_00198950(void) {
     s32 var_a0_2;
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    if (func_001DAA30(1) == 0) {
-        func_00287220(0, 0, 0, 0);
-        func_001986D0(3);
-        func_00287580();
-        func_001986D0(3);
+    if (dbFlag(1) == 0) {
+        shSdCall(0, 0, 0, 0);
+        SeWait(3);
+        shSd3dAllStop();
+        SeWait(3);
     }
 #endif
     var_a0 = 0;
@@ -43,13 +43,13 @@ void func_00198950(void) {
         *(&D_010F18F0[(var_a0_2) * 12]) = 0;
         var_a0_2 += 1;
     }
-    func_00175B70(&D_010F6B80, 0x50);
-    if (func_001DAA30(1) == 0) {
-        func_0019BCE0();
-        func_001986D0(3);
+    shQzero(&D_010F6B80, 0x50);
+    if (dbFlag(1) == 0) {
+        SeMasterVolumeChange();
+        SeWait(3);
     }
     D_010F18D8 = 0;
     D_010F18D0 = 0;
-    func_00175B70(&D_010F17B0, 0x120);
-    func_00175B70(&D_010F1690, 0x120);
+    shQzero(&D_010F17B0, 0x120);
+    shQzero(&D_010F1690, 0x120);
 }

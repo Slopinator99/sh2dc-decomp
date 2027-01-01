@@ -6,7 +6,7 @@ extern s32 D_00E82D84;
 extern s16 D_00E83798;
 extern s16 D_00E8379A;
 
-s32 func_001F1C40(void) {
+s32 Check_UseTransTex(void) {
     s32 var_a0;
     s32 var_a1;
     s32 var_a2;

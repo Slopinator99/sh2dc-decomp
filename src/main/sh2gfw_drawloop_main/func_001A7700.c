@@ -1,58 +1,58 @@
 /* Draw_Character_And_Shadow (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
 #include "types.h"
 
-s32 func_00130B70();
+s32 sh2gfw_Exec_AnimeAndCollision();
 s32 func_00130D10();
-s32 func_00130FE0();
-s32 func_0013EA70();
-s32 func_0013EAB0();
+s32 sh2gfw_Exec_Character_Draw_ShadowOnly();
+s32 EFCTDoTask();
+s32 EFCTKickPacket();
 s32 func_0017C640();
-s32 func_0017D3F0();
+s32 sh2gfw_ShadowControl_Main();
 s32 func_0017DFD0();
-s32 func_001849B0();
-s32 func_001A7020();
+s32 sh2gfw_Get_NightOrDay();
+s32 Exec_PreDraw_OVfunc();
 s32 func_001A7BA0();
-s32 func_0024BE10();
-s32 func_0024BE80();
-s32 func_0025CC30();
-s32 func_0025CC80();
-s32 func_0025CCA0();
-s32 func_0025CCC0();
+s32 HH_Class_Object_Execute();
+s32 HH_Class_Object_Packet_Kick();
+s32 HH_Effect_Object_Texture_TransportPriority_Initialize();
+s32 HH_Effect_Object_Texture_Send();
+s32 HH_Effect_Object_Texture_Sync();
+s32 HH_Effect_Object_Texture_Finish();
 extern s32 D_00E82A20;
 
-void func_001A7700(void) {
+void Draw_Character_And_Shadow(void) {
     *(volatile s32 *)0x10000000;
-    func_001A7020();
+    Exec_PreDraw_OVfunc();
     if (func_001A7BA0() != 0) {
-        func_00130B70();
+        sh2gfw_Exec_AnimeAndCollision();
         func_00130D10(&D_00E82A20, 1);
         func_0017C640();
-        func_0025CC30();
-        func_0025CC80();
-        func_0024BE10();
-        func_0013EA70();
-        func_0025CCA0();
-        func_0024BE80();
-        func_0013EAB0();
-        func_0025CCC0();
+        HH_Effect_Object_Texture_TransportPriority_Initialize();
+        HH_Effect_Object_Texture_Send();
+        HH_Class_Object_Execute();
+        EFCTDoTask();
+        HH_Effect_Object_Texture_Sync();
+        HH_Class_Object_Packet_Kick();
+        EFCTKickPacket();
+        HH_Effect_Object_Texture_Finish();
         func_0017DFD0();
-        func_0017D3F0();
+        sh2gfw_ShadowControl_Main();
         return;
     }
-    func_00130B70();
-    func_00130FE0();
-    if (func_001849B0() != 0) {
-        func_0017D3F0();
+    sh2gfw_Exec_AnimeAndCollision();
+    sh2gfw_Exec_Character_Draw_ShadowOnly();
+    if (sh2gfw_Get_NightOrDay() != 0) {
+        sh2gfw_ShadowControl_Main();
     }
     func_00130D10(&D_00E82A20, 0);
     func_0017C640();
-    func_0025CC30();
-    func_0025CC80();
-    func_0024BE10();
-    func_0013EA70();
-    func_0025CCA0();
-    func_0024BE80();
-    func_0013EAB0();
-    func_0025CCC0();
+    HH_Effect_Object_Texture_TransportPriority_Initialize();
+    HH_Effect_Object_Texture_Send();
+    HH_Class_Object_Execute();
+    EFCTDoTask();
+    HH_Effect_Object_Texture_Sync();
+    HH_Class_Object_Packet_Kick();
+    EFCTKickPacket();
+    HH_Effect_Object_Texture_Finish();
     func_0017DFD0();
 }

@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-f32 func_00276440();
+f32 get_demo_frame();
 
 #define ID(p) (*(s16 *)((s8 *)(p) + 0x10))
 
@@ -9,7 +9,7 @@ s32 func_00276100(s8 *arg0, s32 arg1) {
     f32 t;
     s16 id;
 
-    t = func_00276440();
+    t = get_demo_frame();
     switch (arg1) {
     case 0xF:
         return 1;
@@ -74,7 +74,7 @@ s32 func_00276100(s8 *arg0, s32 arg1) {
         }
         break;
     case 0x5B:
-        if (func_00276440() > 2500.0f) {
+        if (get_demo_frame() > 2500.0f) {
             return 1;
         }
         break;

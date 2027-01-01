@@ -23,15 +23,15 @@ typedef struct {
 } McCtl;
 extern McWork *D_011F3300;
 extern McCtl D_011F3310;
-void func_0022D9A0(signed char dir, signed char file);
+void mcSetFileName(signed char dir, signed char file);
 void func_002B2FC8(int port, int slot, char *path);
 void func_002241B0(void);
-void func_0022D8B0(signed char port);     /* mcSetDirName */
-void func_0022D900(signed char port);
+void mcSetDirName(signed char port);     /* mcSetDirName */
+void mcJoinDirName(signed char port);
 void func_0022ABC0(char *path);
 void func_002B2600(int fd, void *buf, int size);
 int func_0022F200(void);
-void func_002240D0(void);
+void mcBreakJob(void);
 void func_0022AC30(void);
 void func_002B2498(int fd, int off, int whence);
 void func_0022EC00(signed char slot, signed char dir, signed char file);
@@ -40,12 +40,12 @@ void func_00225480(int slot);
 void func_00226FF0(int slot);
 void func_00224070(void);
 
-void func_0022C270(void) {
+void mcJobDeleteData(void) {
     int r;
 
     switch (D_011F3300->step++) {
     case 0:
-        func_0022D9A0(D_011F3300->num / 15, D_011F3300->num % 15);
+        mcSetFileName(D_011F3300->num / 15, D_011F3300->num % 15);
         func_002B2FC8(D_011F3300->slot, 0, D_011F3300->path);
         break;
     case 1:
@@ -53,8 +53,8 @@ void func_0022C270(void) {
         if (r != 0 && r != -4) {
             func_002241B0();
         } else {
-            func_0022D8B0(D_011F3300->num / 15);
-            func_0022D900(D_011F3300->num / 15);
+            mcSetDirName(D_011F3300->num / 15);
+            mcJoinDirName(D_011F3300->num / 15);
             func_0022ABC0(D_011F3300->path);
         }
         break;
@@ -70,7 +70,7 @@ void func_0022C270(void) {
         if (D_011F3300->result < 0) {
             func_002241B0();
         } else if (func_0022F200() != 0) {
-            func_002240D0();
+            mcBreakJob();
             func_0022AC30();
         } else {
             func_002B2498(D_011F3310.fd, 0, 0);

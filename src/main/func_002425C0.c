@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u64 d[2]; u128 q; } Q;
-extern Q D_011F5C60[]; extern s32 D_002D48F0[]; void func_0018EF10(void *);
+extern Q D_011F5C60[]; extern s32 D_002D48F0[]; void d1cSend(void *);
 static inline u32 ad(void *p) {
     return (u32)p & 0x7FFFFFFF;
 }
@@ -36,5 +36,5 @@ void func_002425C0(void) {
     D_011F5C60[8].w[0] = 0x70000000;
     D_011F5C60[8].w[1] = 0;
     D_011F5C60[8].d[1] = 0;
-    func_0018EF10(D_011F5C60);
+    d1cSend(D_011F5C60);
 }

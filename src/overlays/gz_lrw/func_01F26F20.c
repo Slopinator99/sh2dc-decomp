@@ -14,15 +14,15 @@ extern volatile f32 D_01F29A00, D_01F29A08, D_01F29A10, D_01F29A18;
 extern V D_1F29A70;
 extern u8 D_01F29670[][4];
 extern s32 D_01F298A0, D_01F298D0;
-s32 func_1B8E10(void);
-void func_21F810();
-SubCharacter *func_1D8F40();
-void func_105E30(SubCharacter *, s32);
-void func_17C2B0(s32);
-SubCharacter *func_11ED60(s32, s32);
-f32 func_1751B0(f32);
-void func_120610(SubCharacter *, s32, V *, V *);
-void func_120670(SubCharacter *, s32, V *, V *);
+s32 RoomNameJms(void);
+void CharaDataLoadDemo();
+SubCharacter *CharaWorkCreate();
+void shCharacterHumanDMARAnimeSetP(SubCharacter *, s32);
+void sh2gfw_Reset_BlockPos(s32);
+SubCharacter *shCharacterGetSubCharacter(s32, s32);
+f32 shAngleRegulate(f32);
+void shCharacterStayObjectNthPartsGet1st(SubCharacter *, s32, V *, V *);
+void shCharacterStayObjectNthPartsSet(SubCharacter *, s32, V *, V *);
 
 void func_01F26F20(void) {
     V q60;
@@ -33,23 +33,23 @@ void func_01F26F20(void) {
     V *p;
     s32 a, c, b, d;
 
-    n = func_1B8E10();
+    n = RoomNameJms();
     if (n == 0x89) {
         f = D_11377D8;
         if (((f >> 7) & 1) && !((D_11377DC >> 16) & 1)) {
             D_11377D8 = f | 0x100;
-            func_21F810(&D_01F298A0, 0);
+            CharaDataLoadDemo(&D_01F298A0, 0);
             *(__int128 *)(p = &q70) = 0;
             q70.f[1] = 3.1415927f;
-            o = func_1D8F40(0x106, 0, &D_01F298D0, p, 0);
-            func_105E30(o, 0xD4B);
+            o = CharaWorkCreate(0x106, 0, &D_01F298D0, p, 0);
+            shCharacterHumanDMARAnimeSetP(o, 0xD4B);
         }
     } else if (n == 0x78) {
         D_01F29A68 = 0;
         D_01F29A60 = 0;
-        func_17C2B0(0xB0043);
-        func_17C2B0(0xB0044);
-        func_17C2B0(0xB0045);
+        sh2gfw_Reset_BlockPos(0xB0043);
+        sh2gfw_Reset_BlockPos(0xB0044);
+        sh2gfw_Reset_BlockPos(0xB0045);
         *(__int128 *)&D_1F29A70 = 0;
         D_01F29A00 = 0.0f;
         D_01F29A08 = 0.0f;
@@ -68,14 +68,14 @@ void func_01F26F20(void) {
         { s32 x = ((D_11377D8 & 1) ? 2 : 0); s32 y = ((D_11377D4 >> 31) & 1); s32 u; asm { beq y, zero, @zb; addiu u, zero, 1; b @eb; @zb: paddub u, zero, zero; @eb: } b = u + x; }
         { s32 x = (((D_11377D8 >> 2) & 1) ? 2 : 0); s32 y = ((D_11377D8 >> 1) & 1); s32 u; asm { beq y, zero, @zc; addiu u, zero, 1; b @ec; @zc: paddub u, zero, zero; @ec: } c = u + x; }
         { s32 x = (((D_11377D8 >> 4) & 1) ? 2 : 0); s32 y = ((D_11377D8 >> 3) & 1); s32 u; asm { beq y, zero, @zd; addiu u, zero, 1; b @ed; @zd: paddub u, zero, zero; @ed: } d = u + x; }
-        o = func_11ED60(0x521, 0);
-        o->rot.x = func_1751B0(o->rot.x + 3.1415927f * a / 2.0f);
-        o->rot.y = func_1751B0(o->rot.y + 3.1415927f * b / 2.0f);
-        o = func_11ED60(0x522, 0);
-        o->rot.y = func_1751B0(o->rot.y + 3.1415927f * (b + d) / 2.0f);
-        func_120610(o, 1, &q60, &q70);
-        q70.f[0] = q70.f[0] + func_1751B0(3.1415927f * (a - c) / 2.0f);
-        func_120670(o, 1, &q60, &q70);
+        o = shCharacterGetSubCharacter(0x521, 0);
+        o->rot.x = shAngleRegulate(o->rot.x + 3.1415927f * a / 2.0f);
+        o->rot.y = shAngleRegulate(o->rot.y + 3.1415927f * b / 2.0f);
+        o = shCharacterGetSubCharacter(0x522, 0);
+        o->rot.y = shAngleRegulate(o->rot.y + 3.1415927f * (b + d) / 2.0f);
+        shCharacterStayObjectNthPartsGet1st(o, 1, &q60, &q70);
+        q70.f[0] = q70.f[0] + shAngleRegulate(3.1415927f * (a - c) / 2.0f);
+        shCharacterStayObjectNthPartsSet(o, 1, &q60, &q70);
         if (D_01F29670[a][b] > 0) {
             D_11377D8 |= 0x20;
         } else {

@@ -5,11 +5,11 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-void func_0018AFA0();
-void func_001A95F0();
+void utilHeapFree();
+void sh2shd_reset_shadow();
 void func_001AE1C0();
 void func_001AE1D0();
-extern V2001S(short, short, char) D_011367E0;
+extern V2001S(short, short, char) jms_added_flag;
 extern V2001S(short, short, char) D_011367E2;
 extern short D_011367F8;
 extern char D_011367FC[];
@@ -31,7 +31,7 @@ extern s16 D_011367F2;
 extern s16 D_011367F4;
 extern s16 D_011367F6;
 
-void func_001A95F0(void) {
+void sh2shd_reset_shadow(void) {
     s32 var_s0;
     s32 var_s0_2;
     s8 **temp_s1;
@@ -45,9 +45,9 @@ void func_001A95F0(void) {
         temp_s1 = (signed char **)(D_011367FC + (var_s0 * 4));
         temp_v0 = *temp_s1;
         if (temp_v0 != NULL) {
-            func_0018AFA0(M2C_FIELD(temp_v0, s8 **, 0x84));
+            utilHeapFree(M2C_FIELD(temp_v0, s8 **, 0x84));
             M2C_FIELD(*temp_s1, s8 **, 0x84) = NULL;
-            func_0018AFA0(*temp_s1);
+            utilHeapFree(*temp_s1);
             *temp_s1 = NULL;
         }
         var_s0 += 1;
@@ -57,14 +57,14 @@ void func_001A95F0(void) {
         temp_s1_2 = (signed char **)(D_0113683C + (var_s0_2 * 4));
         temp_v0_2 = *temp_s1_2;
         if (temp_v0_2 != NULL) {
-            func_0018AFA0(M2C_FIELD(temp_v0_2, s8 **, 0x44));
+            utilHeapFree(M2C_FIELD(temp_v0_2, s8 **, 0x44));
             M2C_FIELD(*temp_s1_2, s8 **, 0x44) = NULL;
-            func_0018AFA0(*temp_s1_2);
+            utilHeapFree(*temp_s1_2);
             *temp_s1_2 = NULL;
         }
         var_s0_2 += 1;
     }
-    D_011367E0 = 0;
+    jms_added_flag = 0;
     D_011367E4 = 0;
     D_011367E6 = 0;
     D_011367E8 = 0;

@@ -8,4 +8,4 @@ f32 D_00E82584;
 f32 D_00E82588;
 f32 D_00E8258C;
 f32 D_00E825A0;
-f32 D_00E825A4;
+f32 light_flare_work;

@@ -41,7 +41,7 @@ typedef struct {
     Cycle cyc[16];      /* 0x20 */
 } FlameObj;
 extern Vec4 D_011DD0A0;
-float func_00175440(float x);               /* shSinF */
+float shSinF(float x);               /* shSinF */
 float func_00218A60(int no);
 /* EnlargeFlameSize takes (float *, float *, 5 floats) in registers; the EABI puts float and int arguments in
  * separate registers, so listing the floats first here only changes evaluation order (the pointers go last). */
@@ -73,7 +73,7 @@ void RenewFlameSize(EffObj *o, FlameObj *f) {
     v = D_011DD0A0;
     for (i = 0; i < f->num; i++) {
         r = f->cyc[i].time / f->cyc[i].cycle;
-        s = func_00175440(3.1415927f * r);
+        s = shSinF(3.1415927f * r);
         x = o->x;
         z = o->z;
         EnlargeFlameSize(f->kind == 3 ? func_00218A60(f->no) : f->time, f->cyc[i].x64, f->cyc[i].x68,
@@ -95,7 +95,7 @@ void RenewFlameSize(EffObj *o, FlameObj *f) {
             v.v[0] = f->cyc[i].trans.v[0] * s;
             v.v[1] = f->cyc[i].trans.v[1] * s;
             v.v[2] = f->cyc[i].trans.v[2] *
-                     fabsf(func_00175440(3.1415927f * (4.0f * f->cyc[i].time / f->cyc[i].cycle)));
+                     fabsf(shSinF(3.1415927f * (4.0f * f->cyc[i].time / f->cyc[i].cycle)));
         }
         dx = f->cyc[i].x08 * s;
         dz = f->cyc[i].x0C * s;

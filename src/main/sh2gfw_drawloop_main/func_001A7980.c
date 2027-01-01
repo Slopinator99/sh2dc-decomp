@@ -4,7 +4,7 @@
 
 s32 *func_002413B0();
 
-s32 func_001A7980(void) {
+s32 FOG_ROOM(void) {
     switch (*func_002413B0()) {
     case 0x50001:
     case 0x90048:

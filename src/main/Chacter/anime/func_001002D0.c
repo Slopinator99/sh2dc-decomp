@@ -4,7 +4,7 @@
 
 typedef struct { f32 v[4]; } V4 __attribute__((aligned(16))); typedef struct { f32 m[4][4]; } M4 __attribute__((aligned(16)));
 typedef struct Sk { struct Sk *next; s32 type; s32 p8[2]; M4 m10; f32 pos[4]; M4 m60; f32 pos2[4]; V4 xB0; s8 pC0[0x20]; s8 xE0, xE1, xE2, xE3; s32 xE4; s8 pE8[8]; } Sk;
-f32 func_001000D0(u16 *); void func_002BE148(M4 *, M4 *, V4 *); void func_002BDC88(M4 *, M4 *); extern M4 D_002D0990;
+f32 GetSF(u16 *); void func_002BE148(M4 *, M4 *, V4 *); void func_002BDC88(M4 *, M4 *); extern M4 kt_unit_matrix;
 static inline f32 getf(u16 *p) {
     union { s32 i; f32 f; } u;
 
@@ -43,10 +43,10 @@ static inline void rotmat(M4 *d, V4 *r) {
     v.v[0] = -r->v[0];
     v.v[1] = -r->v[1];
     v.v[2] = -r->v[2];
-    func_002BE148(&m, &D_002D0990, &v);
+    func_002BE148(&m, &kt_unit_matrix, &v);
     func_002BDC88(d, &m);
 }
-void *func_001002D0(void *anime, Sk *stp, s32 inter, s32 *ret) {
+void *shExec(void *anime, Sk *stp, s32 inter, s32 *ret) {
     V4 rot;
     V4 axis;
     Sk dummy;
@@ -86,9 +86,9 @@ void *func_001002D0(void *anime, Sk *stp, s32 inter, s32 *ret) {
             case 2:
                 if (inter == 0) {
                     if (stp->type != 0) {
-                        stp->pos[0] = func_001000D0(sp);
-                        stp->pos[1] = func_001000D0(sp + 1);
-                        stp->pos[2] = func_001000D0(sp + 2);
+                        stp->pos[0] = GetSF(sp);
+                        stp->pos[1] = GetSF(sp + 1);
+                        stp->pos[2] = GetSF(sp + 2);
                         stp->pos[3] = 0.0f;
                         sp += 3;
                     } else {
@@ -100,9 +100,9 @@ void *func_001002D0(void *anime, Sk *stp, s32 inter, s32 *ret) {
                     }
                 } else {
                     if (stp->type != 0) {
-                        stp->pos2[0] = func_001000D0(sp);
-                        stp->pos2[1] = func_001000D0(sp + 1);
-                        stp->pos2[2] = func_001000D0(sp + 2);
+                        stp->pos2[0] = GetSF(sp);
+                        stp->pos2[1] = GetSF(sp + 1);
+                        stp->pos2[2] = GetSF(sp + 2);
                         stp->pos2[3] = 0.0f;
                         sp += 3;
                     } else {
@@ -127,9 +127,9 @@ void *func_001002D0(void *anime, Sk *stp, s32 inter, s32 *ret) {
                 break;
             case 6:
                 if (stp->type != 0) {
-                    stp->pos[0] = func_001000D0(sp);
-                    stp->pos[1] = func_001000D0(sp + 1);
-                    stp->pos[2] = func_001000D0(sp + 2);
+                    stp->pos[0] = GetSF(sp);
+                    stp->pos[1] = GetSF(sp + 1);
+                    stp->pos[2] = GetSF(sp + 2);
                     sp += 3;
                 } else {
                     stp->pos[0] = getf(sp);
@@ -142,15 +142,15 @@ void *func_001002D0(void *anime, Sk *stp, s32 inter, s32 *ret) {
                 *(V4 *)stp->pos = *(V4 *)stp->pos2;
             next:
                 if (stp->type != 0) {
-                    stp->pos2[0] = func_001000D0(sp);
-                    stp->pos2[1] = func_001000D0(sp + 1);
-                    stp->pos2[2] = func_001000D0(sp + 2);
+                    stp->pos2[0] = GetSF(sp);
+                    stp->pos2[1] = GetSF(sp + 1);
+                    stp->pos2[2] = GetSF(sp + 2);
                     stp->pos2[3] = 0.0f;
                     sp += 3;
                 } else {
-                    stp->pos2[0] = func_001000D0(sp);
-                    stp->pos2[1] = func_001000D0(sp + 2);
-                    stp->pos2[2] = func_001000D0(sp + 4);
+                    stp->pos2[0] = GetSF(sp);
+                    stp->pos2[1] = GetSF(sp + 2);
+                    stp->pos2[2] = GetSF(sp + 4);
                     stp->pos2[3] = 0.0f;
                     sp += 6;
                 }
@@ -183,9 +183,9 @@ void *func_001002D0(void *anime, Sk *stp, s32 inter, s32 *ret) {
                 goto rots;
             case 5:
                 if (stp->type != 0) {
-                    stp->pos[0] = func_001000D0(sp);
-                    stp->pos[1] = func_001000D0(sp + 1);
-                    stp->pos[2] = func_001000D0(sp + 2);
+                    stp->pos[0] = GetSF(sp);
+                    stp->pos[1] = GetSF(sp + 1);
+                    stp->pos[2] = GetSF(sp + 2);
                     stp->pos[3] = 0.0f;
                     sp += 3;
                 } else {

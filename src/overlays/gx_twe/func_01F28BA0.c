@@ -12,20 +12,20 @@ typedef struct {
     u8 c13;
     s8 c14;
 } P;
-void func_1A61B0();
-s32 func_1BDA30(void);
-P *func_181740(void);
-void func_1816A0();
+void vwGetViewPosition();
+s32 DramaDemoNumber(void);
+P *sh2gfw_Get_FilterCommandParams(void);
+void sh2gfw_Reset_FilterCommand();
 
 void func_01F28BA0(void) {
     V v;
     P *p;
     s32 m;
 
-    func_1A61B0(&v);
-    if (v.z < 50000.0f && !(v.y <= -2000.0f) && (func_1BDA30() == 6 || func_1BDA30() == 7)) {
-        p = func_181740();
-        func_1816A0();
+    vwGetViewPosition(&v);
+    if (v.z < 50000.0f && !(v.y <= -2000.0f) && (DramaDemoNumber() == 6 || DramaDemoNumber() == 7)) {
+        p = sh2gfw_Get_FilterCommandParams();
+        sh2gfw_Reset_FilterCommand();
         *(volatile s32 *)0x0064F9B0 = 6;
         p->c10 = 3;
         p->c11 = 0x19;
@@ -35,6 +35,6 @@ void func_01F28BA0(void) {
         p->a = m;
         p->b = m;
     } else if (*(volatile s32 *)0x0064F9B0 <= 14) {
-        func_1816A0();
+        sh2gfw_Reset_FilterCommand();
     }
 }

@@ -1,13 +1,13 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-f32 func_00125810();
-s8 *func_001D1790();
+f32 shBattleGetJamesHP_Rate();
+s8 *shCharacter_Manage_GetCharacterList();
 extern s8 *D_003FF780;
 extern u32 D_01101B88;
-extern s8 *D_011377A0;
+extern s8 *stage;
 
-s32 func_0019BB40(void) {
+s32 BgmPageSet(void) {
     s32 (*fn)();
     s32 r;
     s8 *p;
@@ -15,7 +15,7 @@ s32 func_0019BB40(void) {
     f32 dx;
     f32 dz;
 
-    if (D_01101B88 >= 4 && D_011377A0 != NULL && (fn = *(s32 (**)())(D_011377A0 + 0x30)) != NULL) {
+    if (D_01101B88 >= 4 && stage != NULL && (fn = *(s32 (**)())(stage + 0x30)) != NULL) {
         r = fn();
     } else {
         r = 0;
@@ -26,7 +26,7 @@ s32 func_0019BB40(void) {
     if (r > 3) {
         return r;
     }
-    for (p = func_001D1790(); p != NULL; p = *(s8 **)(p + 0x1DC)) {
+    for (p = shCharacter_Manage_GetCharacterList(); p != NULL; p = *(s8 **)(p + 0x1DC)) {
         if ((*(s16 *)(p + 0x10) >> 8) != 2) {
             continue;
         }
@@ -48,7 +48,7 @@ s32 func_0019BB40(void) {
     if (p != NULL) {
         return 3;
     }
-    if (D_003FF780 != NULL && func_00125810() < 0.2f) {
+    if (D_003FF780 != NULL && shBattleGetJamesHP_Rate() < 0.2f) {
         return 2;
     }
     return r;

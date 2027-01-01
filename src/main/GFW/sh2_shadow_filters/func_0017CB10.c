@@ -5,12 +5,12 @@ typedef int u128 __attribute__((mode(TI)));
 extern s8 D_002D4AA0[];
 typedef struct { u128 q; } Q;
 extern Q D_0064DE00, D_0064DDF0;
-s32 func_00195800(s8 *, s32);
+s32 sh2gfw_GetFilterFBP(s8 *, s32);
 u128 *func_0017C880(void);
-u64 *func_0017CB10(u64 *p) {
+u64 *shdw_Composite_Shadow(u64 *p) {
     s32 *w = (s32 *)p;
     f32 *f = (f32 *)p;
-    s32 n = func_00195800(D_002D4AA0, 1) << 5;
+    s32 n = sh2gfw_GetFilterFBP(D_002D4AA0, 1) << 5;
 
     *(u128 *)p = 0;
     w[0] = 0x1000000A;

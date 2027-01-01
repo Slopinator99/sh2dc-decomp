@@ -6,29 +6,29 @@ typedef float f32; typedef double f64;
 typedef struct { f32 x, y, z, w; } V4; typedef struct { V4 v[4]; } Q4;
 typedef struct { u8 x70, x71, x72, x73; s16 x74, x76, x78, x7A; f32 x7C; s16 x80, x82; u8 x84, x85, x86, x87; u8 p2[8]; Q4 cur; Q4 h[7]; s16 xC90, xC92, xC94; f32 xC98; s32 xC9C; u8 p3[0xCB8 - 0xCA0]; f32 xCB8, xCBC; u8 xCC0; f32 xCC4[V2001(10, 8)]; s16 xCEC, xCEE, xCF0; u8 p5[0xD00 - 0xCF2]; u8 xD00, xD01; s16 xD02; u8 xD04, xD05, xD06, xD07; f32 xD08; u8 xD0C, xD0D, xD0E; s16 xD10; s32 xD14; f32 xD18; s32 xD1C; } It;
 typedef struct { u8 b0, b1, b2, b3; f32 x4, x8, xC, x10; } E;
-extern It D_01180A70; extern E D_011803B0[]; extern u8 D_01137C86, D_01137C87, D_01137C89, D_01236266; extern u16 D_01137C6C[]; extern u32 D_011377FC, D_011377D0, D_01137878; extern u16 D_01137C96, D_011C1E80[], D_011D1E80[];
-s32 func_001D1100(s32, u64); s32 func_001E1080(s32); s32 func_001E0E30(u32); void func_001BFFB0(s32, s32, s32, s32, s32); void func_001E8740(s32, s32); void func_001E4940(u16 *, u16, s32, s32); void func_001BEEC0(u16 *, u16, s32, s32); void func_001C1890(s32, s32, s32, s32); void func_001C4430(void); void func_001C4450(void); void func_001C4330(void); void func_001C4350(void); void func_001C4370(void); void func_001C4390(void); s32 func_00218CF0(void);
+extern It D_01180A70; extern E D_011803B0[]; extern u8 D_01137C86, D_01137C87, D_01137C89, D_01236266; extern u16 D_01137C6C[]; extern u32 D_011377FC, layer_adr, D_01137878; extern u16 D_01137C96, D_011C1E80[], D_011D1E80[];
+s32 func_001D1100(s32, u64); s32 kind_no(s32); s32 func_001E0E30(u32); void fontPrintDec(s32, s32, s32, s32, s32); void stock_line(s32, s32); void kage_font(u16 *, u16, s32, s32); void fontPrintStrNum(u16 *, u16, s32, s32); void fontSetColorDirect(s32, s32, s32, s32); void fontCrushOn(void); void fontCrushOff(void); void fontAllCenterOn(void); void fontAllCenterOff(void); void fontAllCenter2On(void); void fontAllCenter2Off(void); s32 MemoCommandCheck(void);
 #define G D_01180A70
 u32 func_002C1CF0(f32);
 #define U(x) func_002C1CF0(x)
 #define TRIG(m) func_001D1100(0, m)
 #define TK (TRIG(0x10000000000000LL) || TRIG(0x20000000000000LL))
-#define KF(n, x, y) func_001E4940(D_011C1E80, n, x, y);
-#define PR(n, x, y) func_001BEEC0(D_011C1E80, n, x, y);
+#define KF(n, x, y) kage_font(D_011C1E80, n, x, y);
+#define PR(n, x, y) fontPrintStrNum(D_011C1E80, n, x, y);
 #define K3(n) case n
-#define COLF(f) func_001C1890(U(f), U(f), U(f), 0xFF);
-#define COLI { u8 c = i; func_001C1890(c, c, c, 0xFF); }
+#define COLF(f) fontSetColorDirect(U(f), U(f), U(f), 0xFF);
+#define COLI { u8 c = i; fontSetColorDirect(c, c, c, 0xFF); }
 #define CLR { G.x71 = 1; G.x86 = 1; G.xCC0 = 0; G.xCF0 = 0; G.xCEE = 0; G.xCEC = 0; }
 #define NXT if (TRIG(0x10000000000000LL) && G.x86 == 0) G.xCC0++;
 #define NN(e) s32 n = D_01137C6C[e];
 #define N n
 static inline f32 MUL(f32 a, f32 b) { return a * b; }
-static inline void coli(u8 c) { func_001C1890(c, c, c, 0xFF); }
+static inline void coli(u8 c) { fontSetColorDirect(c, c, c, 0xFF); }
 static inline s32 isnew(void) { return (D_01137C96 >> 8) != (D_01137C96 & 0xFF); }
 void func_001E24E0(void) { f32 f; s32 i; V2001S(s32 y, s32 y, s32 k); f64 d = 1.0 - G.xD08; f = 128.0 * d * d; COLF(f)
-func_001C4430(); if (G.xC92 || G.xCC0 == 8) { if (G.x71 == 1 || G.x71 == 6 || G.x71 == 9 || G.x71 == 8 || G.x71 == 11 || G.x71 == 12 || G.x71 == 13) {
+fontCrushOn(); if (G.xC92 || G.xCC0 == 8) { if (G.x71 == 1 || G.x71 == 6 || G.x71 == 9 || G.x71 == 8 || G.x71 == 11 || G.x71 == 12 || G.x71 == 13) {
 if (G.xC92 && !G.xCC0) KF((G.xC92 - 1) * 2 + 0x14, 0x14, 0x145)
-if (!G.xCC0) { if (G.xC92 == V2001(0x12, 0xF) && ((D_011377D0 >> 16) & 1)) KF(V2001(0xD5, 0xBF), 0x2D, 0x168) else if (G.xC92 == V2001(0x12, 0xF) && ((D_011377FC >> 17) & 1)) KF(V2001(0xD6, 0xC0), 0x2D, 0x168) else KF((G.xC92 - 1) * 2 + 0x15, 0x2D, 0x168) }
+if (!G.xCC0) { if (G.xC92 == V2001(0x12, 0xF) && ((layer_adr >> 16) & 1)) KF(V2001(0xD5, 0xBF), 0x2D, 0x168) else if (G.xC92 == V2001(0x12, 0xF) && ((D_011377FC >> 17) & 1)) KF(V2001(0xD6, 0xC0), 0x2D, 0x168) else KF((G.xC92 - 1) * 2 + 0x15, 0x2D, 0x168) }
 else if (G.xCC0 == 1) { KF(0x10, 0x2D, 0x168) if (TK) CLR } else if (G.xCC0 == 2) { KF(0x11, 0x2D, 0x168) if (TK) CLR } else if (G.xCC0 == 3) { KF(0x12, 0x2D, 0x168) if (TK) CLR }
 else if (G.xCC0 == 4) G.xCC0++; else if (G.xCC0 == 5) { if (G.xC92 == V2001(0x17, 0x14)) { KF(V2001(0xCC, 0xB6), 0x2D, 0x154) NXT } else if (G.xC92 == V2001(0x1E, 0x1B)) { KF(V2001(0xC6, 0xB0), 0x2D, 0x154) NXT } else G.xCC0++; }
 else if (G.xCC0 == 6) { switch (G.xC92) { case V2001(24, 21): KF(V2001(0xBF, 0xA9), 0x2D, 0x154) break; case V2001(31, 28): KF(V2001(0xC8, 0xB2), 0x2D, 0x154) break; case V2001(43, 40): KF(V2001(0xCB, 0xB5), 0x2D, 0x154) break; case V2001(77, 74): KF(V2001(0xCE, 0xB8), 0x2D, 0x154) break; case V2001(29, 26): KF(V2001(0xC4, 0xAE), 0x2D, 0x154) break; case V2001(23, 20): KF(V2001(0xCD, 0xB7), 0x2D, 0x154) break; case V2001(30, 27): if (V2001((D_01137878 >> 11) & 1, (D_01137878 >> 22) & 1)) KF(V2001(0xC7, 0xB1), 0x2D, 0x154) else KF(V2001(0xC5, 0xAF), 0x2D, 0x154) break; case V2001(21, 18): KF(V2001(0xD1, 0xBB), 0x2D, 0x154) break; case V2001(55, 52): KF(V2001(0xBE, 0xA8), 0x2D, 0x154) break;
@@ -43,20 +43,20 @@ else if (G.xCC0 == 8) { if (G.xC92 != 0) G.xD02 = G.xC92; if (G.xC92 == G.xD02 |
 #endif
   } } if (TK || TRIG(0x8800800) || TRIG(0x4400400) || G.xD04 == 1 || G.xD07 == 1 || G.x87) G.xCC0 = 0; }
 else G.xCC0 = 0; } }
-if (G.xCC0 == 9) { func_001E4940(D_011D1E80, 2, 0x2D, 0x154); if (G.x71 != 4) G.xCC0 = 0; } else if (D_01137C89 && (G.x71 == 5 || G.x71 == 7)) { KF((D_01137C89 - 1) * 2 + 0x14, 0x14, 0x145) KF((D_01137C89 - 1) * 2 + 0x15, 0x2D, 0x168) }
-func_001C4450(); V2001S(func_001C4330();, func_001C4330();, ) i = (u8)U(f) / 4; COLI if (!func_00218CF0()) PR(0xB, V2001S(0x100, 0x100, 0xE7), 0x1AC) COLF(f) PR(9, V2001S(0x60, 0x60, 0x40), 0x1AC) PR(0xA, V2001S(0x1A0, 0x1A0, 0x190), 0x1AC)
+if (G.xCC0 == 9) { kage_font(D_011D1E80, 2, 0x2D, 0x154); if (G.x71 != 4) G.xCC0 = 0; } else if (D_01137C89 && (G.x71 == 5 || G.x71 == 7)) { KF((D_01137C89 - 1) * 2 + 0x14, 0x14, 0x145) KF((D_01137C89 - 1) * 2 + 0x15, 0x2D, 0x168) }
+fontCrushOff(); V2001S(fontAllCenterOn();, fontAllCenterOn();, ) i = (u8)U(f) / 4; COLI if (!MemoCommandCheck()) PR(0xB, V2001S(0x100, 0x100, 0xE7), 0x1AC) COLF(f) PR(9, V2001S(0x60, 0x60, 0x40), 0x1AC) PR(0xA, V2001S(0x1A0, 0x1A0, 0x190), 0x1AC)
 if ((D_01137C96 >> 8) != (D_01137C96 & 0xFF)) { f32 g = G.xD18; if (g < 1.0f) { { f32 h = (f32)U(f); g = h * g; } COLF(g) } else { { f32 h = (f32)U(f); g = h * (2.0f - g); } COLF(g) } }
-if (func_00218CF0()) PR(0xB, V2001S(0x100, 0x100, 0xE7), 0x1AC) COLF(f) PR(0xC, V2001S(0x60, 0x60, 0x45), 0x32) PR(0xD, V2001S(0x100, 0x100, 0xCD), 0x32) PR(0xE, V2001S(0x1A0, 0x1A0, 0x170), 0x32) V2001S(func_001C4350();, func_001C4350();, ) if (G.x71 == 6 || G.x71 == 7) COLF(f) else COLI
+if (MemoCommandCheck()) PR(0xB, V2001S(0x100, 0x100, 0xE7), 0x1AC) COLF(f) PR(0xC, V2001S(0x60, 0x60, 0x45), 0x32) PR(0xD, V2001S(0x100, 0x100, 0xCD), 0x32) PR(0xE, V2001S(0x1A0, 0x1A0, 0x170), 0x32) V2001S(fontAllCenterOff();, fontAllCenterOff();, ) if (G.x71 == 6 || G.x71 == 7) COLF(f) else COLI
 if (G.x71 != 7 && G.x71 != 5) V2001S(i, i, k) = func_001E0E30(G.xC92); else V2001S(i, i, k) = func_001E0E30(D_01137C89);
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
-if (D_01236266 == 3 || D_01236266 == 5) func_001C4430();
-switch (D_01236266) { case 2: case 3: case 4: if (G.xD00) y = -0x12; else y = -0xA; if (G.xD00) func_001C4430(); break; case 5: y = -0xA; if (G.xD00) func_001C4430(); break; default: y = 0; break; }
+if (D_01236266 == 3 || D_01236266 == 5) fontCrushOn();
+switch (D_01236266) { case 2: case 3: case 4: if (G.xD00) y = -0x12; else y = -0xA; if (G.xD00) fontCrushOn(); break; case 5: y = -0xA; if (G.xD00) fontCrushOn(); break; default: y = 0; break; }
 #endif
 if (G.xD00) { switch (V2001S(i, i, k)) { case 1: PR(19, V2001S(y +, y +, ) 0x168, 0x5F) PR(0, V2001S(y +, y +, ) 0x168, 0x78) break; case 2: PR(19, V2001S(y +, y +, ) 0x168, 0x5F) PR(0, V2001S(y +, y +, ) 0x168, 0x78) break; case 3: PR(19, V2001S(y +, y +, ) 0x168, 0x5F) if (D_01137C89 != G.xC92 && G.x71 != 7 && G.x71 != 5) PR(7, V2001S(y +, y +, ) 0x168, 0x78) else PR(8, V2001S(y +, y +, ) 0x168, 0x78) break; case 4: PR(19, V2001S(y +, y +, ) 0x168, 0x50) if (D_01137C89 != G.xC92 && G.x71 != 7 && G.x71 != 5) PR(7, V2001S(y +, y +, ) 0x168, 0x69) else PR(8, V2001S(y +, y +, ) 0x168, 0x69) PR(1, V2001S(y +, y +, ) 0x168, 0x82) break; case 5: PR(19, V2001S(y +, y +, ) 0x168, 0x5F) PR(1, V2001S(y +, y +, ) 0x168, 0x78) break; case 6: if (G.x85 == 0) { PR(19, 0x15E, 0x5F) PR(3, 0x15E, 0x78) } else { PR(3, 0x15E, 0x50) PR(4, 0x168, 0x69) PR(5, 0x168, 0x82) } break; case 7: if (G.x84 == 0) { PR(19, 0x15E, 0x50) PR(3, 0x15E, 0x69) PR(2, 0x15E, 0x82) } else if (G.x84 == 2) { PR(3, 0x15E, 0x50) PR(4, 0x168, 0x69) PR(5, 0x168, 0x82) } else PR(2, 0x15E, 0x5A) break; case 8: PR(19, V2001S(y +, y +, ) 0x168, 0x50) PR(0, V2001S(y +, y +, ) 0x168, 0x69) PR(6, V2001S(y +, y +, ) 0x168, 0x82) break; case 9: PR(19, V2001S(y +, y +, ) 0x168, 0x50) PR(0, V2001S(y +, y +, ) 0x168, 0x69) PR(6, V2001S(y +, y +, ) 0x168, 0x82) break; case 10: PR(19, V2001S(y +, y +, ) 0x168, 0x50) PR(0, V2001S(y +, y +, ) 0x168, 0x69) PR(6, V2001S(y +, y +, ) 0x168, 0x82) break; case 11: PR(19, V2001S(y +, y +, ) 0x168, 0x50) PR(0, V2001S(y +, y +, ) 0x168, 0x69) PR(6, V2001S(y +, y +, ) 0x168, 0x82) break; case 12: PR(19, V2001S(y +, y +, ) 0x168, 0x5F) PR(0, V2001S(y +, y +, ) 0x168, 0x78) break; case 0: break; } } else { switch (V2001S(i, i, k)) { case 1: PR(0, 0x168, 0x5F) PR(15, 0x168, 0x78) break; case 2: PR(0, 0x168, 0x69) break; case 3: if (D_01137C89 != G.xC92 && G.x71 != 7 && G.x71 != 5) PR(7, 0x168, 0x69) else PR(8, 0x168, 0x69) break; case 4: if (D_01137C89 != G.xC92 && G.x71 != 7 && G.x71 != 5) PR(7, 0x168, 0x5F) else PR(8, 0x168, 0x5F) PR(1, 0x168, 0x78) break; case 5: PR(1, 0x168, 0x69) break; case 6: if (G.x85 == 0) PR(3, 0x15E, 0x69) else { PR(3, 0x15E, 0x50) PR(4, 0x168, 0x69) PR(5, 0x168, 0x82) } break; case 7: if (G.x84 == 0) { PR(3, 0x15E, 0x5F) PR(2, 0x15E, 0x78) } else if (G.x84 == 2) { PR(3, 0x15E, 0x50) PR(4, 0x168, 0x69) PR(5, 0x168, 0x82) } else PR(2, 0x15E, 0x5A) break; case 8: PR(0, 0x168, 0x5F) PR(6, 0x168, 0x78) break; case 9: PR(0, 0x168, 0x5F) PR(6, 0x168, 0x78) break; case 10: PR(0, 0x168, 0x50) PR(15, 0x168, 0x69) PR(6, 0x168, 0x82) break; case 11: PR(0, 0x168, 0x5F) PR(6, 0x168, 0x78) break; case 12: PR(0, 0x168, 0x69) break; case 0: break; } }
-V2001S(func_001C4450();, func_001C4450();, ) COLF(f) if (G.xC92 != 0 && (func_001E0E30(G.xC92) == 2 || func_001E0E30(G.xC92) == 4 || func_001E0E30(G.xC92) == 5) && D_011803B0[func_001E1080(G.xC92)].b2 != 1 && G.x87 == 0) { NN(G.xC92) if (N < 10) { func_001BFFB0(N, 0xEC, 0x121, 3, 0); func_001E8740(0x1F, 0); } else if (N < 100) { func_001BFFB0(N, 0xF3, 0x121, 3, 0); func_001E8740(0x2D, 0); } else { func_001BFFB0(N, 0xFA, 0x121, 3, 0); func_001E8740(0x3B, 0); } }
+V2001S(fontCrushOff();, fontCrushOff();, ) COLF(f) if (G.xC92 != 0 && (func_001E0E30(G.xC92) == 2 || func_001E0E30(G.xC92) == 4 || func_001E0E30(G.xC92) == 5) && D_011803B0[kind_no(G.xC92)].b2 != 1 && G.x87 == 0) { NN(G.xC92) if (N < 10) { fontPrintDec(N, 0xEC, 0x121, 3, 0); stock_line(0x1F, 0); } else if (N < 100) { fontPrintDec(N, 0xF3, 0x121, 3, 0); stock_line(0x2D, 0); } else { fontPrintDec(N, 0xFA, 0x121, 3, 0); stock_line(0x3B, 0); } }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-if (G.x87 == 0) { if (G.xC92 == V2001(0x12, 0xF)) { if (D_01137C86) PR(4, 0x108, 0x122) else PR(5, 0x105, 0x122) func_001E8740(0x32, 0); } else if (G.xC92 == V2001(0x13, 0x10)) { if (D_01137C87) PR(4, 0x108, 0x122) else PR(5, 0x105, 0x122) func_001E8740(0x32, 0); } }
+if (G.x87 == 0) { if (G.xC92 == V2001(0x12, 0xF)) { if (D_01137C86) PR(4, 0x108, 0x122) else PR(5, 0x105, 0x122) stock_line(0x32, 0); } else if (G.xC92 == V2001(0x13, 0x10)) { if (D_01137C87) PR(4, 0x108, 0x122) else PR(5, 0x105, 0x122) stock_line(0x32, 0); } }
 #else
-if (G.x87 == 0) { func_001C4370(); if (G.xC92 == V2001(0x12, 0xF)) { if (D_01137C86) PR(4, 0x130, 0x122) else PR(5, 0x130, 0x122) } else if (G.xC92 == V2001(0x13, 0x10)) { if (D_01137C87) PR(4, 0x130, 0x122) else PR(5, 0x130, 0x122) } func_001C4390(); }
+if (G.x87 == 0) { fontAllCenter2On(); if (G.xC92 == V2001(0x12, 0xF)) { if (D_01137C86) PR(4, 0x130, 0x122) else PR(5, 0x130, 0x122) } else if (G.xC92 == V2001(0x13, 0x10)) { if (D_01137C87) PR(4, 0x130, 0x122) else PR(5, 0x130, 0x122) } fontAllCenter2Off(); }
 #endif
-if (G.x71 != 12 && D_011803B0[func_001E1080(D_01137C89)].b2 != 1) { switch (D_01137C89) { case 4: case 6: case 8: V2001(case 10:, ) { NN(D_01137C89) if (N < 10) { func_001BFFB0(N, 0x106, 0xA0, 3, 0); func_001E8740(0x1F, 1); } else { func_001BFFB0(N, 0x10D, 0xA0, 3, 0); func_001E8740(0x2D, 1); } } break; } } }
+if (G.x71 != 12 && D_011803B0[kind_no(D_01137C89)].b2 != 1) { switch (D_01137C89) { case 4: case 6: case 8: V2001(case 10:, ) { NN(D_01137C89) if (N < 10) { fontPrintDec(N, 0x106, 0xA0, 3, 0); stock_line(0x1F, 1); } else { fontPrintDec(N, 0x10D, 0xA0, 3, 0); stock_line(0x2D, 1); } } break; } } }

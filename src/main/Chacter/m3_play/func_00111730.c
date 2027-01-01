@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_003FF7A4, D_003FF7B0[]; extern u8 D_01236268;
-void func_001077E0(SubCharacter *); void func_00120FB0(SubCharacter *, f32 *, f32); void func_0010B280(SubCharacter *); void func_00117CB0(SubCharacter *); void func_00293A70(void); void func_0010B2D0(void); void func_00107F80(void); void func_00109C70(SubCharacter *); void func_0010B1D0(SubCharacter *); s32 func_0011ED60(s32, s64); void func_0011DEA0(SubCharacter *); void func_00117C50(SubCharacter *); void func_00111560(void); void func_0011DB50(SubCharacter *); void func_00117640(SubCharacter *); void func_0011EA90(SubCharacter *, f32 *); void func_00279DF0(void); void func_0027BD80(void); void func_0027BDE0(void);
+void PlayerCheckInit(SubCharacter *); void shCharacterSetPosAfterDemo(SubCharacter *, f32 *, f32); void PlayerCheckSetParameterPhase2(SubCharacter *); void func_00117CB0(SubCharacter *); void func_00293A70(void); void PlayerCheckModelParts(void); void func_00107F80(void); void PlayerCheckDamage(SubCharacter *); void PlayerCheckSetParameterPhase1(SubCharacter *); s32 shCharacterGetSubCharacter(s32, s64); void func_0011DEA0(SubCharacter *); void func_00117C50(SubCharacter *); void PlayerCheckAnime(void); void PlayerUpdatePosition3D(SubCharacter *); void PlayerUpdatePosition2D(SubCharacter *); void SCAddPos(SubCharacter *, f32 *); void func_00279DF0(void); void func_0027BD80(void); void PlayerCheckDualShock(void);
 static inline void cpv(register f32 *s, register f32 *d) {
     asm {
         .set noreorder
@@ -41,17 +41,17 @@ static inline void set_rot(register SubCharacter *s, register f32 *d) {
 }
 #endif
 #ifdef VERSION_2001
-#define mv(s) func_0010B2D0()
+#define mv(s) PlayerCheckModelParts()
 #else
 static inline void mv(SubCharacter *s) {
     if (s->kind == 0x10E) {
         func_00293A70();
     } else {
-        func_0010B2D0();
+        PlayerCheckModelParts();
     }
 }
 #endif
-void func_00111730(SubCharacter *s) {
+void PlayerFunction(SubCharacter *s) {
     f32 pos[4];
     f32 rot[4];
     switch (s->step) {
@@ -59,26 +59,26 @@ void func_00111730(SubCharacter *s) {
 #if defined(VERSION_2001) || defined(VERSION_SAIGO)
         get_pos(s, pos);
         get_rot(s, rot);
-        func_001077E0(s);
+        PlayerCheckInit(s);
         set_pos(s, pos);
         set_rot(s, rot);
 #else
         cpv((f32 *)(ShVec4 *)&s->pos, pos);
         cpv((f32 *)(ShVec4 *)&s->rot, rot);
-        func_001077E0(s);
+        PlayerCheckInit(s);
         cpv(pos, (f32 *)(ShVec4 *)&s->pos);
         cpv(rot, (f32 *)(ShVec4 *)&s->rot);
 #endif
 #if defined(VERSION_2001) || defined(VERSION_SAIGO)
         {
             f32 *p = (f32 *)(ShVec4 *)&s->pos;
-            func_00120FB0(s, p, s->rot.y);
+            shCharacterSetPosAfterDemo(s, p, s->rot.y);
         }
 #else
-        func_00120FB0(s, (f32 *)(ShVec4 *)&s->pos, s->rot.y);
+        shCharacterSetPosAfterDemo(s, (f32 *)(ShVec4 *)&s->pos, s->rot.y);
 #endif
         D_003FF7A4 = s->grnd_height = s->pos.y;
-        func_0010B280(s);
+        PlayerCheckSetParameterPhase2(s);
         func_00117CB0(s);
         s->step++;
         break;
@@ -91,9 +91,9 @@ void func_00111730(SubCharacter *s) {
             break;
         }
         func_00107F80();
-        func_00109C70(s);
-        func_0010B1D0(s);
-        if (func_0011ED60(0x10B, -1) && (s->status & 0x20000)) {
+        PlayerCheckDamage(s);
+        PlayerCheckSetParameterPhase1(s);
+        if (shCharacterGetSubCharacter(0x10B, -1) && (s->status & 0x20000)) {
             mv(s);
             return;
         }
@@ -105,29 +105,29 @@ void func_00111730(SubCharacter *s) {
             func_00117C50(s);
             break;
         }
-        func_00111560();
+        PlayerCheckAnime();
 #ifdef VERSION_2001
         mv(s);
 #else
         if (s->kind == 0x10E) {
             func_00293A70();
         } else {
-            func_0010B2D0();
+            PlayerCheckModelParts();
         }
 #endif
         switch (D_01236268) {
         case 0:
-            func_0011DB50(s);
+            PlayerUpdatePosition3D(s);
             break;
         case 1:
-            func_00117640(s);
+            PlayerUpdatePosition2D(s);
             break;
         }
-        func_0011EA90(s, D_003FF7B0);
-        func_0010B280(s);
+        SCAddPos(s, D_003FF7B0);
+        PlayerCheckSetParameterPhase2(s);
         func_00279DF0();
         func_0027BD80();
-        func_0027BDE0();
+        PlayerCheckDualShock();
         break;
     case 2:
         break;

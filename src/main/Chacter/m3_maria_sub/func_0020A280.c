@@ -3,26 +3,26 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern SubCharacter *D_011C1900; extern f32 D_011C1D80;
-f32 func_001751B0(f32);
+extern SubCharacter *pmaria_sub_status_flag; extern f32 D_011C1D80;
+f32 shAngleRegulate(f32);
 
-void func_0020A280(f32 target) {
+void MariaBodyAngleCloseToTarget(f32 target) {
     f32 mov;
     f32 d;
-    d = func_001751B0(D_011C1900->rot.y - target);
+    d = shAngleRegulate(pmaria_sub_status_flag->rot.y - target);
     mov = 15.0f * D_011C1D80 * (d / (3.1415927f - 0.05));
     if (d >= 0.0f) {
         if (d - mov <= 0.0f) {
-            D_011C1900->rot.y = target;
+            pmaria_sub_status_flag->rot.y = target;
         } else {
-            D_011C1900->rot.y -= mov;
+            pmaria_sub_status_flag->rot.y -= mov;
         }
     } else {
         if (d - mov >= 0.0f) {
-            D_011C1900->rot.y = target;
+            pmaria_sub_status_flag->rot.y = target;
         } else {
-            D_011C1900->rot.y -= mov;
+            pmaria_sub_status_flag->rot.y -= mov;
         }
     }
-    D_011C1900->rot.y = func_001751B0(D_011C1900->rot.y);
+    pmaria_sub_status_flag->rot.y = shAngleRegulate(pmaria_sub_status_flag->rot.y);
 }

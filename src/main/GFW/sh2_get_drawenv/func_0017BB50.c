@@ -4,7 +4,7 @@
 extern s32 D_002D6CB0[4];
 extern s32 D_002D6CA0[4];
 
-void func_0017BB50(register s32 *arg0, register s32 *arg1) {
+void sh2gde_get_spotposdir(register s32 *arg0, register s32 *arg1) {
     register s32 *s;
 
     s = &D_002D6CB0[0];

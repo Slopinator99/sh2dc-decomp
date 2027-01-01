@@ -3,12 +3,12 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u128 q; } Q; typedef struct { u128 a, b, c, d; } Nd; typedef struct { s8 p0[0x18]; s32 x18, x1C; s8 p20[0x18]; s32 x38, x3C; } Hd; typedef struct { s8 p[0x20]; u64 x20; u64 x28; u64 x30; u64 x38; u128 v[9]; } Pk; typedef struct { s8 p[0x80]; Pk *x80; } Ch; typedef struct { s8 p[0xE0A0]; u64 t[1]; } Tx;
-extern Pk *D_002D28F0; extern Tx *D_0046FE80; extern Hd *D_00451860; extern s32 D_00451890, D_00452560, D_00451888; Ch *func_002A69D8(s32); void *func_00130310(s32); s32 func_002A7278(Ch *, s32, s32); void func_00127730(void *, s32, void *, Pk *); void func_002A6E00(Ch *, void *, s32);
+extern Pk *D_002D28F0; extern Tx *D_0046FE80; extern Hd *D_00451860; extern s32 D_00451890, D_00452560, D_00451888; Ch *func_002A69D8(s32); void *func_00130310(s32); s32 func_002A7278(Ch *, s32, s32); void ktVif1Ot2AppendFake(void *, s32, void *, Pk *); void func_002A6E00(Ch *, void *, s32);
 static inline u128 pmin(register u128 a, register u128 b) {
     asm { pminw a, a, b }
     return a;
 }
-void func_0012CA90(void *ot, Hd *part) {
+void SortTriangleNormal(void *ot, Hd *part) {
     Ch *ch;
     Pk *base;
     Pk *pk;
@@ -73,7 +73,7 @@ void func_0012CA90(void *ot, Hd *part) {
             } else {
                 while (func_002A7278(ch, 0, 0)) {
                 }
-                func_00127730(ot, z, pkt, pk);
+                ktVif1Ot2AppendFake(ot, z, pkt, pk);
                 ch->x80 = pk;
                 func_002A6E00(ch, pkt, 13);
                 D_00451888++;

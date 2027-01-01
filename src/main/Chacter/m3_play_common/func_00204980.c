@@ -4,13 +4,13 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern u8 D_003FFCAC, D_01236268; extern s32 D_003FF810; extern s8 D_003FF804[]; extern f32 D_011C18B0; s32 func_00120B10(SubCharacter *, s32); void func_00201B40(SubCharacter *); void func_001075C0(void *, s32); void func_001075E0(void *, s32);
-void func_00204980(SubCharacter *p) {
-    s16 frame = func_00120B10(p, 2);
-    func_00201B40(p);
+extern u8 D_003FFCAC, D_01236268; extern s32 dt; extern s8 D_003FF804[]; extern f32 D_011C18B0; s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); void PlayerSpeedDownToStand(SubCharacter *); void player_flg_on(void *, s32); void player_flg_off(void *, s32);
+void lower_release(SubCharacter *p) {
+    s16 frame = shCharacterAnimeFrameGet_(p, 2);
+    PlayerSpeedDownToStand(p);
     switch (D_003FFCAC) {
     case 3:
-        if (!(D_003FF810 & 1) && frame >= 4 && frame < 15) {
+        if (!(dt & 1) && frame >= 4 && frame < 15) {
             if (D_01236268 == 0) {
                 p->spd_roty = -3.1415927f;
                 p->spd_org = p->spd = 25.0 * D_011C18B0;
@@ -20,7 +20,7 @@ void func_00204980(SubCharacter *p) {
         }
         break;
     case 5:
-        if (!(D_003FF810 & 1) && frame >= 2 && frame < 9) {
+        if (!(dt & 1) && frame >= 2 && frame < 9) {
             if (D_01236268 == 0) {
                 p->spd_roty = -3.1415927f;
                 p->spd_org = p->spd = 20.0 * D_011C18B0;
@@ -31,7 +31,7 @@ void func_00204980(SubCharacter *p) {
         break;
 #ifndef VERSION_2001
     case 10:
-        if (!(D_003FF810 & 1) && frame >= 2 && frame < 9) {
+        if (!(dt & 1) && frame >= 2 && frame < 9) {
             if (D_01236268 == 0) {
                 p->spd_roty = -3.1415927f;
                 p->spd_org = p->spd = 25.0 * D_011C18B0;
@@ -42,8 +42,8 @@ void func_00204980(SubCharacter *p) {
         break;
 #endif
     }
-    if (D_003FF810 & 1) {
-        func_001075C0(D_003FF804, 1);
-        func_001075E0(D_003FF804, 0x8000000);
+    if (dt & 1) {
+        player_flg_on(D_003FF804, 1);
+        player_flg_off(D_003FF804, 0x8000000);
     }
 }

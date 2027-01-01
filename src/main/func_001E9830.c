@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern SubCharacter *D_003FF780;
-s32 func_001B7D10();
+s32 ItemMedicineUse();
 void func_001E9830(void) {
     f32 b;
     s32 low;
@@ -14,17 +14,17 @@ void func_001E9830(void) {
     b = D_003FF780->battle.hp_max;
     low = a <= b / 4.0f;
     if (low) {
-        if (func_001B7D10(2) != 0) {
-            func_001B7D10(1);
+        if (ItemMedicineUse(2) != 0) {
+            ItemMedicineUse(1);
         } else {
-            func_001B7D10(1);
-            func_001B7D10(1);
-            func_001B7D10(1);
+            ItemMedicineUse(1);
+            ItemMedicineUse(1);
+            ItemMedicineUse(1);
         }
     } else if (a <= b / 2.0f) {
-        if (func_001B7D10(2) == 0) {
-            func_001B7D10(1);
-            func_001B7D10(1);
+        if (ItemMedicineUse(2) == 0) {
+            ItemMedicineUse(1);
+            ItemMedicineUse(1);
         }
     }
 }

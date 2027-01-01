@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 st, f4, k; s8 pC[0x24]; u16 h30; s32 f34; s8 p38[8]; } Bd; extern Bd D_004C14B0[]; extern s32 D_004C34F0;
 #define B D_004C14B0
-void func_00138200(void) {
+void clModifiedBattleData(void) {
     s32 i;
     s32 j;
     s32 k;

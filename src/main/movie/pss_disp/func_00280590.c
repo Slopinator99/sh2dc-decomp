@@ -4,8 +4,8 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 p[4]; } Pk; void func_002BC4F8(Pk *, u64); void func_002BC508(Pk *); void func_002BC570(Pk *, s32, s32, s32); void func_002BC5E8(Pk *, u128); void func_002BC6A8(Pk *, s32, u64); void func_002BC600(Pk *); void func_002BC518(Pk *); s32 func_002819B0(void);
-void func_00280590(u32 *tags, u16 fbp) {
+typedef struct { s32 p[4]; } Pk; void func_002BC4F8(Pk *, u64); void func_002BC508(Pk *); void func_002BC570(Pk *, s32, s32, s32); void func_002BC5E8(Pk *, u128); void func_002BC6A8(Pk *, s32, u64); void func_002BC600(Pk *); void func_002BC518(Pk *); s32 pssGetMaskSwitch(void);
+void MovePicture(u32 *tags, u16 fbp) {
     u64 eop[2] = { 0x1000000000008000ULL, 0xEULL };
     Pk pk;
     s32 h;
@@ -22,7 +22,7 @@ void func_00280590(u32 *tags, u16 fbp) {
     func_002BC6A8(&pk, 3, 0xC002000);
     func_002BC6A8(&pk, 5, PAL(0x8C009000, 0x8E009000));
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    if (func_002819B0()) {
+    if (pssGetMaskSwitch()) {
         func_002BC6A8(&pk, 0, 0x106);
         func_002BC6A8(&pk, 1, 0x80000000);
         func_002BC6A8(&pk, 5, 0x170007000LL);
@@ -42,7 +42,7 @@ void func_00280590(u32 *tags, u16 fbp) {
         func_002BC6A8(&pk, 5, 0x190009000LL);
     }
 #else
-    h = func_002819B0() ? PAL(0x54, 0x34) : PAL(0x40, 0x20);
+    h = pssGetMaskSwitch() ? PAL(0x54, 0x34) : PAL(0x40, 0x20);
     func_002BC6A8(&pk, 0, 0x106);
     func_002BC6A8(&pk, 1, 0x80000000);
     func_002BC6A8(&pk, 5, 0x170007000LL);

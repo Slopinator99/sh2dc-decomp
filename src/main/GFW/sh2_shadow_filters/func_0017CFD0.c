@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-u64 *func_0017CFD0(u32 a, u64 *p) {
+u64 *shdw_Work2Work(u32 a, u64 *p) {
     s32 *w = (s32 *)p;
     f32 *f = (f32 *)p;
 

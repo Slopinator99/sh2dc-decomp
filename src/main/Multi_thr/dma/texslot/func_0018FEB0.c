@@ -11,7 +11,7 @@ typedef struct {
 } Slot;
 extern Slot D_002DF7A0[5];
 
-s32 func_0018FEB0(void) {
+s32 texSlotInit(void) {
     s32 i;
     s32 v;
 

@@ -10,7 +10,7 @@ typedef struct {
     f32 hpmax;
     f32 rate;
 } Life;
-f32 func_00145010(EnLOCAL_DATA *dp) {
+f32 enReduceHP(EnLOCAL_DATA *dp) {
     Life *w = (Life *)((s8 *)dp->scp + 0x110);
 
     w->hp -= w->dmg;

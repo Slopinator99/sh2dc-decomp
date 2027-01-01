@@ -1,9 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void func_17B130();
-void func_18EF10();
-s32 func_195B30();
+void MakeScissorPacket();
+void d1cSend();
+s32 sh2gfw_GetTexTBP0();
 extern s8 D_01F27950[];
 extern s8 D_1F27E60[];
 extern s8 D_1F27B00[];
@@ -31,7 +31,7 @@ void func_01F26D60(void) {
     W(0x01F27A98) = 0xE;
     W(0x01F27A94) = hi;
     W(0x01F27A90) = 0x8003;
-    W(0x01F27AA0) = ((u32)func_195B30(&D_2D4AA0, 7) >> 5) | 0x80000;
+    W(0x01F27AA0) = ((u32)sh2gfw_GetTexTBP0(&D_2D4AA0, 7) >> 5) | 0x80000;
     W(0x01F27AA4) = 0xFFFFFF;
     D(0x01F27AA8) = 0x4C;
     D(0x01F27AB8) = 0x47;
@@ -42,7 +42,7 @@ void func_01F26D60(void) {
     W(0x01F27AD4) = 0;
     D(0x01F27AD8) = 0;
     for (i = 0; i < 1; i++) {
-        func_17B130(D_01F27950 + i * 256, &p1, &p2, 0, 0xC, 4);
+        MakeScissorPacket(D_01F27950 + i * 256, &p1, &p2, 0, 0xC, 4);
     }
     *(__int128 *)p1.cur = 0;
     e = 0x70000000;
@@ -56,10 +56,10 @@ void func_01F26D60(void) {
     ((s32 *)p2.cur)[1] = 0x10000000;
     ((s32 *)p2.cur)[0] = 0x8001;
     p2.cur += 0x10;
-    ((s32 *)p2.cur)[0] = ((u32)func_195B30(&D_2D4AA0, 7) >> 5) | 0x80000;
+    ((s32 *)p2.cur)[0] = ((u32)sh2gfw_GetTexTBP0(&D_2D4AA0, 7) >> 5) | 0x80000;
     ((s32 *)p2.cur)[1] = 0xFF000000;
     *(u64 *)(p2.cur + 8) = 0x4C;
-    func_18EF10(D_1F27A80);
-    func_18EF10(D_1F27E60);
-    func_18EF10(D_1F27B00);
+    d1cSend(D_1F27A80);
+    d1cSend(D_1F27E60);
+    d1cSend(D_1F27B00);
 }

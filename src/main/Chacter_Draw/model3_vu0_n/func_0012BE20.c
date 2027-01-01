@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[0x48]; f32 x48, x4C; s8 p50[0x10]; f32 x60[4], x70[4]; } Pt; typedef struct { s32 x[9]; } Pk; typedef struct { s32 type; } Li;
 extern s32 D_00452548, D_003B4CC0, D_003B5160, D_003B59C0, D_003B4BC0; extern union { u16 h; s32 w; } D_00452540; extern s8 D_003B4C00[], D_003B4FC0[], D_003B5840[], D_003B4AC0[]; extern s8 *D_00451900;
-s32 func_00129870(void); s32 func_001299A0(void); Li *func_001299B0(s32); f32 func_00129920(void); void func_002BDE38(f32 *, f32 *);
+s32 LightNValidParallelMatrices(void); s32 LightNValidExtras(void); Li *func_001299B0(s32); f32 LightReflectionBrightness(void); void func_002BDE38(f32 *, f32 *);
 void func_002BC738(Pk *, s32); void func_002BC908(Pk *, u32); void func_002BC938(Pk *, u32, s8 *, u32, u32); void func_002BC790(Pk *, void *, s32, s32, s32, s32); f32 *func_002BC8F0(Pk *, s32);
 static inline void flip80(void) {
     D_00452540.w ^= 0x80;
@@ -20,8 +20,8 @@ void func_0012BE20(Pt *part, Pk *pk) {
     f32 brightness;
     f32 *v;
 
-    n_parallels = func_00129870();
-    n_extras = func_001299A0();
+    n_parallels = LightNValidParallelMatrices();
+    n_extras = LightNValidExtras();
     if (n_parallels > 1) {
         flip80();
         { u32 ad = D_00452540.h; func_002BC938(pk, ad, D_003B4C00, D_003B4CC0, 0); }
@@ -58,7 +58,7 @@ void func_0012BE20(Pt *part, Pk *pk) {
     func_002BC908(pk, D_00452548 | 0x4000000);
     func_002BC908(pk, D_00452540.w | 0x14000000);
     flip8();
-    brightness = func_00129920();
+    brightness = LightReflectionBrightness();
     func_002BC790(pk, D_00451900 + 0x480, 1, 0x1000101, D_00452548 | 0x6C010000, 0);
     func_002BC738(pk, 0);
     func_002BC908(pk, 0x1000101);

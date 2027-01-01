@@ -2,7 +2,7 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-void func_0017A4C0(s32 arg0, s8 **arg1) {
+void sh2gfw_regist_BLOCKMATRICES(s32 arg0, s8 **arg1) {
     s8 *temp_a3;
 
     temp_a3 = *arg1;

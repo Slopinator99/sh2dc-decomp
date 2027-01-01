@@ -30,7 +30,7 @@ typedef struct
   s8 pA1C[4];
   SH *tr[32];
 } M;
-s32 func_00187460(Q *head, M *m)
+s32 sh2gfw_parse_SemiTransTex(Q *head, M *m)
 {
   s32 i;
   Q *top;

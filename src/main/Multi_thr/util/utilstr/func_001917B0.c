@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 
-u32 func_001917B0(void *dst, void *src, u32 n) {
+u32 UtilMemCpy(void *dst, void *src, u32 n) {
     u32 a;
     s32 c;
 

@@ -6,9 +6,9 @@ typedef struct { s8 p0[0x20]; f32 unk20, unk24, unk28; s8 p2C[8]; f32 unk34; s8 
 extern u8 D_011C1A38;
 extern s16 D_011C1A34;
 extern s32 D_011C1A3C;
-f32 func_00175220(f32, f32);
-f32 func_001751B0(f32);
-void func_0020A1A0(void *, s32);
+f32 shAtan2(f32, f32);
+f32 shAngleRegulate(f32);
+void mar_flg_on(void *, s32);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -22,11 +22,11 @@ void func_0020A4A0(O *o) {
     } else if (o->unk20 == o->unkE0 && o->unk28 == o->unkE8) {
         D_011C1A34 = 0;
     } else {
-        if (absf(func_001751B0(o->unk34 - func_00175220(o->unk28 - o->unkE8, o->unk20 - o->unkE0))) < 1.5707964f) {
+        if (absf(shAngleRegulate(o->unk34 - shAtan2(o->unk28 - o->unkE8, o->unk20 - o->unkE0))) < 1.5707964f) {
             D_011C1A34 = 1;
         } else {
             D_011C1A34 = -1;
         }
-        func_0020A1A0(&D_011C1A3C, 0x20);
+        mar_flg_on(&D_011C1A3C, 0x20);
     }
 }

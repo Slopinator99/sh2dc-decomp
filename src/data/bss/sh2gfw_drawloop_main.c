@@ -4,7 +4,7 @@
 typedef union { int w[4]; float f[4]; unsigned long long d[2]; } QWord;
 QWord D_00E764C0[768]; /* packet; size: room up to the next variable */
 
-s8 D_00E794C0[36864];
+s8 Env_ctl[36864];
 s32 D_00E824C0[16];
 
 typedef f32 Mtx[4][4];

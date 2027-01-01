@@ -3,13 +3,13 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 tex, x4, x8; s16 x0, y0, x1, y1; s32 p14[2]; s32 u0, v0, u1, v1; u8 p2C[3], a; u8 b, c, d, e, f, p35[11]; s16 kind, flg; } Sp;
 typedef struct { s16 x, y; } P2; typedef struct { s16 x0, y0, x1, y1; } P4;
-extern s32 D_01137720, D_01137718, D_01137710, D_01137708, D_003FF780, D_011444C0; extern u32 D_011377C8; extern s8 D_003D2730[], D_003D2738[], D_01137C38[]; extern P2 D_0037E650[][4]; extern P4 D_0037E530[][4];
-void func_0011FF20(s32, s32); s32 func_001B57F0(s32); s32 func_001B6050(s32, s8 *, s8 *); void func_001B6990(void); void func_001B61C0(void); void func_001B8BE0(s32, s32, s32, s32); void func_00175B70(void *, s32); void func_001B8070(Sp *); void func_001B6950(void); void func_001B69D0(void); s32 func_001D1100(s32, s64); s32 func_001F0F30(void);
+extern s32 D_01137720, ev_s_step, D_01137710, D_01137708, D_003FF780, D_011444C0; extern u32 D_011377C8; extern s8 D_003D2730[], D_003D2738[], D_01137C38[]; extern P2 D_0037E650[][4]; extern P4 D_0037E530[][4];
+void func_0011FF20(s32, s32); s32 func_001B57F0(s32); s32 EvSubFileLoadAndFadeOut(s32, s8 *, s8 *); void EvSubPictureStart(void); void EvSubPictureDisplayOnly(void); void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(Sp *); void EvSubPictureFilter(void); void func_001B69D0(void); s32 func_001D1100(s32, s64); s32 ScreenEffectFadeCheck(void);
 static inline void set(s32 n) {
     D_01137720 = n;
-    D_01137718 = 0;
+    ev_s_step = 0;
 }
-s32 func_002389C0(void) {
+s32 EvProgGuruguruNumber(void) {
     s32 i;
     s32 no;
     Sp s;
@@ -34,17 +34,17 @@ s32 func_002389C0(void) {
         }
         break;
     case 2:
-        if (func_001B6050(0, D_003D2730, D_003D2738)) {
+        if (EvSubFileLoadAndFadeOut(0, D_003D2730, D_003D2738)) {
             set(8);
         }
         break;
     case 8:
     case 7:
     case 4:
-        func_001B6990();
-        func_001B61C0();
-        func_001B8BE0(D_011444C0, 2, -1, -1);
-        func_00175B70(&s, 0x44);
+        EvSubPictureStart();
+        EvSubPictureDisplayOnly();
+        PictureLoadImage(D_011444C0, 2, -1, -1);
+        shQzero(&s, 0x44);
         s.tex = D_011444C0;
         s.x4 = -1;
         s.x8 = -1;
@@ -69,10 +69,10 @@ s32 func_002389C0(void) {
             s.u1 = (D_0037E530[no][i].x1 - 1) << 4;
             s.v1 = (D_0037E530[no][i].y1 - 1) << 4;
             s.flg |= 4;
-            func_001B8070(&s);
+            PictureDraw(&s);
         }
         if (D_01137720 == 7) {
-            func_001B6950();
+            EvSubPictureFilter();
         }
         func_001B69D0();
         if (D_01137720 == 8) {
@@ -84,7 +84,7 @@ s32 func_002389C0(void) {
                 set(4);
             }
         } else {
-            if (func_001F0F30()) {
+            if (ScreenEffectFadeCheck()) {
                 set(13);
             }
         }

@@ -1,4 +1,4 @@
-asm void func_00176DF0(void) {
+asm void ot_qsort_asm(void) {
     .set noreorder
     slti       t7, s5, 0x3
     addi       t6, zero, 0x2
@@ -127,13 +127,13 @@ L00176FA8:
     sub        t1, s5, t4
     bnez       t7, L00176FC0
     slti      t2, t1, 0x2
-    .word 0x0C05DB7C /* jal func_00176DF0 */
+    .word 0x0C05DB7C /* jal ot_qsort_asm */
     add       s5, zero, t4
 L00176FC0:
     bnez       t2, L00176E78
     addu      s4, zero, t0
     .word 0x3C1F0017 /* lui $ra, %hi(.L00176E78) */
     .word 0x27FF6E78 /* addiu $ra, $ra, %lo(.L00176E78) */
-    .word 0x1000FF87 /* b func_00176DF0 */
+    .word 0x1000FF87 /* b ot_qsort_asm */
     add       s5, zero, t1
 }

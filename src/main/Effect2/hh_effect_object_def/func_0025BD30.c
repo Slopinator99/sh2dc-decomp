@@ -24,10 +24,10 @@ struct MemoryPool_AssociationInfomeation
 	unsigned int LinkList_Max;
 	int* pLinkList;
 };
-unsigned int func_0025BD30();
+unsigned int MemoryPool_AllClear();
 s32 func_00298670();
 
-u32 func_0025BD30(Object_DataPool_Infomeation *pPool_Info_Table, MemoryPool_AssociationInfomeation *pAssoci_Info_Table, u32 Class_Kind_Max) {
+u32 MemoryPool_AllClear(Object_DataPool_Infomeation *pPool_Info_Table, MemoryPool_AssociationInfomeation *pAssoci_Info_Table, u32 Class_Kind_Max) {
     Object_DataPool_Infomeation *temp_a1;
     u32 var_s0;
     u32 var_v0;

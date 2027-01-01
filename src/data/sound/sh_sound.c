@@ -388,7 +388,7 @@ SoundEntry D_002DF888[] = {
     { 0x56050, 60138, 22050, { 0, 0, 0 } },
 };
 
-FileEntry *D_002E1BC0[40] = {
+FileEntry *se_2d_manage_data[40] = {
     0, &F_data_sound_s_force_forest_sfc, &F_data_sound_s_force_town_east_a_sfc, &F_data_sound_s_force_town_east_b_sfc,
     &F_data_sound_s_force_town_west_a_sfc, &F_data_sound_s_force_town_west_b_sfc, &F_data_sound_s_force_apart_e1f_sfc,
     &F_data_sound_s_force_apart_e2f_sfc, &F_data_sound_s_force_apart_e3f_sfc, &F_data_sound_s_force_apart_w1f_sfc,
@@ -487,7 +487,7 @@ int D_002E1F10[1] = { 12009 };
 s32 D_002E1F14[1] = { V2001(40245, 40237) };
 
 typedef struct { int kind, id, sound; } SoundId;
-SoundId D_002E1F18[242] = {
+SoundId change_list[242] = {
     { 2, 12019, V2001(40244, 40236) }, { 2, 12200, V2001(40248, 40240) }, { 2, 12201, V2001(40249, 40241) },
     { 2, 12208, V2001(40246, 40238) }, { 2, 12209, V2001(40247, 40239) }, { 2, 12500, V2001(40250, 40242) },
     { 3, 16100, V2001(40255, 40247) }, { 3, 16102, V2001(40256, 40248) }, { 3, 16104, V2001(40257, 40249) },

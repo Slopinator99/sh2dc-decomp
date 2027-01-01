@@ -7,34 +7,34 @@
 void func_11FF20();
 void func_2794A0();
 s32 func_1B57F0();
-void func_1F0D00(s32, f32);
-s32 func_1B6050();
-s32 func_1F0F30();
-void func_1B6990();
-void func_1B61C0();
+void ScreenEffectFadeStart(s32, f32);
+s32 EvSubFileLoadAndFadeOut();
+s32 ScreenEffectFadeCheck();
+void EvSubPictureStart();
+void EvSubPictureDisplayOnly();
 void func_1B69D0();
-void func_1B6950();
+void EvSubPictureFilter();
 s32 func_1D1100(s32, u64);
 
 #include "asm_mark.h"
 #include "sub_character.h"
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 extern volatile u32 D_11377B8;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-extern volatile u32 D_11377D0;
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+extern volatile u32 layer_adr;
 extern volatile u8 D_1137C86;
 typedef struct { s16 id; s16 sub; s32 x; s32 z; s16 y; s16 rot; s16 arg; s16 pad; } Spawn;
 typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
 extern Spawn D_01F283D0[];
-SubCharacter *func_11ED60();
-SubCharacter *func_1D8F40();
-void func_198B10(s32, f32, s32, s32);
-s32 func_1B5980();
-void func_2841B0();
+SubCharacter *shCharacterGetSubCharacter();
+SubCharacter *CharaWorkCreate();
+void SeCallPos(s32, f32, s32, s32);
+s32 EvSubItemUse0();
+void sh2gfw_On_JmsSPOT();
 
 s32 func_01F26ED0(void) {
     V pos;
@@ -54,7 +54,7 @@ s32 func_01F26ED0(void) {
         *(__int128 *)&rot = 0;
         for (p = D_01F283D0; p->id != 0; p++) {
             if (p->id == 0x202 || p->id == 0x20C || p->id == 0x20D) {
-                o = func_11ED60((u16)p->id, p->sub);
+                o = shCharacterGetSubCharacter((u16)p->id, p->sub);
                 if (o == NULL) {
                     n = p->x;
                     ITOF_W(n, f);
@@ -69,7 +69,7 @@ s32 func_01F26ED0(void) {
                     ITOF_N(n, g);
                     rot.y = g / 4096.0f;
                     a = p->arg;
-                    o = func_1D8F40(p->id, p->sub, &pos, &rot, a);
+                    o = CharaWorkCreate(p->id, p->sub, &pos, &rot, a);
                 }
                 if (o != NULL) {
                     o->battle.status |= 0x400;
@@ -77,16 +77,16 @@ s32 func_01F26ED0(void) {
                 }
             }
         }
-        func_198B10(0x4278, 0.0f, 0, 8);
+        SeCallPos(0x4278, 0.0f, 0, 8);
     case 0x10:
-        if (func_1B5980(V2001(0x37, 0x34), 7, 0, 0, 0, 0) == 0) {
+        if (EvSubItemUse0(V2001(0x37, 0x34), 7, 0, 0, 0, 0) == 0) {
             break;
         }
         if (D_1137C86) {
-            func_2841B0();
+            sh2gfw_On_JmsSPOT();
         }
         ST(0xD);
-        D_11377D0 &= ~0x10000;
+        layer_adr &= ~0x10000;
         func_11FF20(PL, 0);
         return 1;
     }

@@ -36,9 +36,9 @@ extern volatile u8 D_01F27E80[3][2];
 extern u8 D_01F27E88;
 extern u8 D_01F27E90;
 extern f32 D_1F28228[];
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
 void func_01F26330(void) {
@@ -48,8 +48,8 @@ void func_01F26330(void) {
     s32 w;
     s32 h;
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70((Msg *)&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero((Msg *)&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -82,6 +82,6 @@ void func_01F26330(void) {
         m.x33 = 1;
         m.x34 = 0x80;
         m.s42 |= 0x20;
-        func_1B8070((Msg *)&m);
+        PictureDraw((Msg *)&m);
     }
 }

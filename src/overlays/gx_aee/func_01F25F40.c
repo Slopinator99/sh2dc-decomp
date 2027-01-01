@@ -12,8 +12,8 @@ typedef struct Obj {
     u8 pad14[0x1DC - 0x14];
     struct Obj *next;
 } Obj;
-s32 func_1BDA30(void);
-void func_183A40();
+s32 DramaDemoNumber(void);
+void sh2gfw_Set_DemoRefrectionHighLight();
 extern s32 D_01F26BE0;
 extern s32 D_01F26BD0;
 
@@ -22,12 +22,12 @@ void func_01F25F40(void) {
     f32 f;
     f32 g;
 
-    if (func_1BDA30() == 0xE) {
+    if (DramaDemoNumber() == 0xE) {
         g = *(volatile f32 *)0x01144FB0;
         f = 360.5f;
         if (g < f) {
         } else {
-            func_183A40(&D_01F26BE0, &D_01F26BD0);
+            sh2gfw_Set_DemoRefrectionHighLight(&D_01F26BE0, &D_01F26BD0);
         }
         f = *(volatile f32 *)0x01144FB0;
         if (f < 360.5f || !(f < 1698.0f)) {

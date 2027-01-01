@@ -27,22 +27,22 @@ extern u8 D_855C80[];
 extern volatile u32 D_1137808;
 extern volatile s32 D_1101B88, D_1101B8C, D_1101B90, D_1101B94, D_1101B98, D_1101B9C;
 s32 func_1D1100(s32, u64);
-void func_221920();
-s32 func_25D8D0(char *);
-void func_25D940(char *, u8 *);
-void func_1C6B10();
+void CharaDataDeleteAll();
+s32 FcGetFileSize(char *);
+void FcRead(char *, u8 *);
+void fsSync();
 void func_11FF20();
-void func_287220(s32, s32, s32, s32);
-s32 func_287330(void);
-void func_1B6990();
+void shSdCall(s32, s32, s32, s32);
+s32 shSdStat(void);
+void EvSubPictureStart();
 void func_1B69D0();
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 void func_242590();
 void func_242730();
-void func_1F0D00(s32, f32);
-s32 func_1F0F30();
-f32 func_206960(void);
+void ScreenEffectFadeStart(s32, f32);
+s32 ScreenEffectFadeCheck();
+f32 shGetDT(void);
 void func_01F26280(void);
 void func_01F264E0(void);
 void func_1B5400();
@@ -65,7 +65,7 @@ s32 func_01F25D70(void) {
         D_01F281D8.i = 0;
         p = (Pl *)PL;
         p->hp = p->max;
-        func_221920();
+        CharaDataDeleteAll();
         for (i = 0; i < 26; i++) {
             if (i == 0) {
                 D_1F281E0[0] = D_127AA80;
@@ -73,36 +73,36 @@ s32 func_01F25D70(void) {
                 D_1F281E0[5] = D_855C80;
             } else {
                 s32 k = i * 4;
-                s32 t = (func_25D8D0(*(char **)((u8 *)D_01F278CC + k)) + 0x7FF) & ~0x7FF;
+                s32 t = (FcGetFileSize(*(char **)((u8 *)D_01F278CC + k)) + 0x7FF) & ~0x7FF;
                 *(u8 **)((u8 *)D_1F281E0 + k) = *(u8 **)((u8 *)D_01F281DC + k) + t;
             }
-            func_25D940(D_01F278D0[i], D_1F281E0[i]);
+            FcRead(D_01F278D0[i], D_1F281E0[i]);
         }
-        func_1C6B10(0, -1);
+        fsSync(0, -1);
         func_11FF20(PL, 1);
-        func_287220(0x3F4, 0, 0, 0);
-        func_287220(0xEAD4, 0, 0, 0);
+        shSdCall(0x3F4, 0, 0, 0);
+        shSdCall(0xEAD4, 0, 0, 0);
         D_1137720 = D_1137720 + 1;
         asm { nop }
     }
     case 1:
-        func_1B6990();
-        func_175B70(&m, 0x44);
+        EvSubPictureStart();
+        shQzero(&m, 0x44);
         m.s40 = 0;
-        func_1B8070(&m);
+        PictureDraw(&m);
         func_1B69D0();
-        if ((func_287330() & 0xF0) != 0x40 && (func_287330() & 0xF0) != 0x50) {
-            func_1F0D00(3, 0.0f);
+        if ((shSdStat() & 0xF0) != 0x40 && (shSdStat() & 0xF0) != 0x50) {
+            ScreenEffectFadeStart(3, 0.0f);
         } else {
             func_242590();
-            func_287220(0x3F7, 0, 0, 0);
-            func_1F0D00(3, 0.0f);
-            func_1F0D00(4, 1.0f);
+            shSdCall(0x3F7, 0, 0, 0);
+            ScreenEffectFadeStart(3, 0.0f);
+            ScreenEffectFadeStart(4, 1.0f);
             D_1137720 = D_1137720 + 1;
         }
         break;
     case 2:
-        D_1137700.f += func_206960();
+        D_1137700.f += shGetDT();
         if (!(D_1137700.f <= 2.5f)) {
             D_1137700.i = 0;
             D_1137720 = D_1137720 + 1;
@@ -111,14 +111,14 @@ s32 func_01F25D70(void) {
         break;
     case 3: {
         f32 t;
-        D_1137700.f += func_206960() / 6.0f;
+        D_1137700.f += shGetDT() / 6.0f;
         t = 106.0f * D_1137700.f;
         D_01F281D0.f = -225.0f + t;
         D_01F281C8.f = 0.6f + 0.8f * D_1137700.f;
         if (!(D_1137700.f <= 1.0f)) {
-            func_1F0D00(7, 2.0f);
-            if (func_1F0F30() != 0) {
-                func_1F0D00(9, 2.0f);
+            ScreenEffectFadeStart(7, 2.0f);
+            if (ScreenEffectFadeCheck() != 0) {
+                ScreenEffectFadeStart(9, 2.0f);
                 D_01F281C0 = 0;
                 D_1137700.i = 0;
                 D_1137720 = D_1137720 + 1;
@@ -132,7 +132,7 @@ s32 func_01F25D70(void) {
         break;
     default:
         func_242730(1);
-        func_1F0D00(3, 0.0f);
+        ScreenEffectFadeStart(3, 0.0f);
         func_1B5400(0x20);
         func_19AFA0(0x2B);
         D_1137808 |= 0x800000;

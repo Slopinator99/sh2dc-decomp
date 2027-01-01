@@ -2,15 +2,15 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_1B5D30();
+s32 EvSubItemGetAndAnim();
 void func_1B3BD0();
-void func_14B8F0();
+void enEventDriven();
 
 s32 func_01F282D0(void) {
     s32 r;
     u32 f;
 
-    r = func_1B5D30(V2001(0x12, 0xF), 0x14);
+    r = EvSubItemGetAndAnim(V2001(0x12, 0xF), 0x14);
     if (r != 0) {
         *(volatile u8 *)0x01137C86 = 1;
         func_1B3BD0();
@@ -18,7 +18,7 @@ s32 func_01F282D0(void) {
         if (((f >> 2) & 1) && ((f >> 3) & 1)) {
             *(volatile u32 *)0x011377B8 = f | 0x10;
         }
-        func_14B8F0(2, 0);
+        enEventDriven(2, 0);
     }
     return r;
 }

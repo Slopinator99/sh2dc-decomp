@@ -30,16 +30,16 @@ extern WeaponTbl D_00375E40[];
 extern unsigned char D_0123626C;
 extern unsigned char D_01137C89;
 extern int D_01101BA4;
-extern Player *D_011377A0;
-void func_00175B70(void *p, int n);     /* shQzero */
-void func_0021F950(LoadReq *r, int n, int a);
+extern Player *stage;
+void shQzero(void *p, int n);     /* shQzero */
+void CharaDataLoadExec(LoadReq *r, int n, int a);
 
-void func_0021EC80(void) {
+void CharaDataLoadWeapon(void) {
     LoadReq req[3];
     int i;
 
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
-    func_00175B70(req, 0xA8);
+    shQzero(req, 0xA8);
 #endif
 #ifndef VERSION_2001
     if (D_0123626C == 1) {
@@ -59,9 +59,9 @@ void func_0021EC80(void) {
             req[2].type = 4;
             req[2].kind = D_00375F10[i].kind + 0x20;
             req[2].file = D_00375F10[i].x0C;
-            func_0021F950(req, 3, 0);
+            CharaDataLoadExec(req, 3, 0);
         } else {
-            func_0021F950(req, 2, 0);
+            CharaDataLoadExec(req, 2, 0);
         }
         return;
     } else
@@ -73,10 +73,10 @@ void func_0021EC80(void) {
             }
         }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-        func_00175B70(req, 0xA8);
+        shQzero(req, 0xA8);
 #endif
         req[0].type = 2;
-        if (D_011377A0->x28 == 1) {
+        if (stage->x28 == 1) {
             req[0].kind = 0x101;
         } else {
             req[0].kind = 0x100;
@@ -100,9 +100,9 @@ void func_0021EC80(void) {
                 req[2].file = D_00375F10[i].x0C;
             }
 #endif
-            func_0021F950(req, 3, 0);
+            CharaDataLoadExec(req, 3, 0);
         } else {
-            func_0021F950(req, 2, 0);
+            CharaDataLoadExec(req, 2, 0);
         }
     }
 }

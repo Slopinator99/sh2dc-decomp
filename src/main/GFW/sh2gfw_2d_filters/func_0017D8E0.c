@@ -5,10 +5,10 @@ typedef struct { u128 q; } Q1;
 #define QC(d, s) (*(Q1 *)&(d) = *(Q1 *)&(s))
 typedef union { u128 q; u64 d[2]; u32 w[4]; } Qw __attribute__((aligned(16)));
 typedef struct { s16 h0, h2, h4, h6; s8 p8[0x12]; s16 h1A, h1C; } Pf;
-Pf *func_00181740(void);
+Pf *sh2gfw_Get_FilterCommandParams(void);
 extern s8 D_002D4AA0[]; extern Qw D_002D60B0; extern u8 D_002D6EB0[4]; extern u32 D_002D6EB4; extern u16 D_002D6DD8;
-u32 func_00195B30(s8 *, s32); void func_00181FF0(Qw **, Qw *);
-void func_0017D8E0(Qw **pp) {
+u32 sh2gfw_GetTexTBP0(s8 *, s32); void sh2gfw_setREF_tagchain(Qw **, Qw *);
+void sh2gfw_Filter_JustCopy2(Qw **pp) {
     Qw *qwd;
     s32 ix;
     s32 tx;
@@ -16,7 +16,7 @@ void func_0017D8E0(Qw **pp) {
     Pf *pf;
 
     ix = 0;
-    pf = func_00181740();
+    pf = sh2gfw_Get_FilterCommandParams();
     qwd = *pp;
     qwd[0].w[0] = 0x10000007;
     qwd[0].w[1] = 0;
@@ -33,7 +33,7 @@ void func_0017D8E0(Qw **pp) {
     qwd[4].d[1] = 0x4E;
     qwd[4].d[0] = 0x13A0001C0;
     qwd[5].d[1] = 6;
-    qwd[5].d[0] = (u64)func_00195B30(D_002D4AA0, 7) | 0x664020000 | ((u64)D_002D6EB4 << 35);
+    qwd[5].d[0] = (u64)sh2gfw_GetTexTBP0(D_002D4AA0, 7) | 0x664020000 | ((u64)D_002D6EB4 << 35);
     if (D_002D6DD8 == 0) {
         qwd[6].d[0] = 0x60;
         qwd[6].d[1] = 0x14;
@@ -78,7 +78,7 @@ void func_0017D8E0(Qw **pp) {
         qwd[(u32)(ix + 9)].d[1] = 0x14;
     }
     qwd = &qwd[(u32)(ix + 10)];
-    func_00181FF0(&qwd, &D_002D60B0);
+    sh2gfw_setREF_tagchain(&qwd, &D_002D60B0);
     qwd->q = 0;
     qwd->w[0] = 0x60000000;
     qwd++;

@@ -10,7 +10,7 @@ typedef struct {
     s32 id;
     f32 f;
 } Comm;
-s32 func_00146B90(s32);
+s32 enCalcTimer(s32);
 extern Comm D_0058B110[8];
 extern s32 D_0058B2D0;
 
@@ -35,7 +35,7 @@ Comm *enSetCommunication(s32 arg0, s32 arg1, register s32 *pos, s32 arg3, f32 f)
     p->a1 = arg1;
     p->f = f;
     if (p->id >= 0) {
-        p->id = func_00146B90(arg3);
+        p->id = enCalcTimer(arg3);
     } else {
         p->id = arg3;
     }

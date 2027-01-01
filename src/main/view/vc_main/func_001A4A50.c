@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 static inline f32 fmax1(register f32 a, register f32 b) { asm { max.s a, a, b } return a; }
-f32 func_001A4A50(f32 *ox, f32 *oz, f32 x, f32 z, f32 minx, f32 maxx, f32 minz, f32 maxz, s32 minus) {
+f32 vcGetXZSumDistFromLimArea(f32 *ox, f32 *oz, f32 x, f32 z, f32 minx, f32 maxx, f32 minz, f32 maxz, s32 minus) {
     f32 cz, cx, d, zd, xd;
     if (x > maxx) {
         *ox = maxx - x;

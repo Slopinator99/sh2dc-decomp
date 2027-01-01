@@ -2,15 +2,15 @@
 /* PictureLoadImage (src/Event/picture.c, beta debug symbols, gap) */
 #include "types.h"
 
-void func_00176040(u64, s32, s32, s32);
-void func_001760A0(u64);
+void spkOpenDGiftag(u64, s32, s32, s32);
+void spkCloseGiftag(u64);
 void func_00176530(s32);
 void func_00176580(void *, s16, s16, s16, s32, s32, s16, s16);
-void func_00176820(void);
-s32 func_00195B70(void);
+void spkEndEnvLoadImage(void);
+s32 sh2gfw_Get_BaseTBP0for2D(void);
 extern u64 *D_0064D810;
 
-void func_001B8BE0(u8 *data, s32 y, s32 tbp, s32 cbp) {
+void PictureLoadImage(u8 *data, s32 y, s32 tbp, s32 cbp) {
     u8 *tex;
     u8 *clut;
     s32 w;
@@ -26,7 +26,7 @@ void func_001B8BE0(u8 *data, s32 y, s32 tbp, s32 cbp) {
     w = *(u16 *)(tex + 8) >> tex[0x1A];
     rem = *(u32 *)(tex + 0x10) >> 2;
     if (tbp == -1) {
-        tbp = func_00195B70();
+        tbp = sh2gfw_Get_BaseTBP0for2D();
     }
     if (cbp == -1) {
         cbp = 0x3640;
@@ -45,8 +45,8 @@ void func_001B8BE0(u8 *data, s32 y, s32 tbp, s32 cbp) {
         cw = clut[0xE];
         func_00176580(clut + *(s32 *)(clut + 8) + 0x30, cbp, cw >> 6, 0, 0, 0, cw, clut[0xF]);
     }
-    func_00176820();
-    func_00176040(0x1000000000008000ULL, 0xE, ((0x100 - y) & 0xFFFF) - 0x10000, (y + 0x10) & 0xFFFF);
+    spkEndEnvLoadImage();
+    spkOpenDGiftag(0x1000000000008000ULL, 0xE, ((0x100 - y) & 0xFFFF) - 0x10000, (y + 0x10) & 0xFFFF);
     p = D_0064D810;
     D_0064D810 = p + 1;
     *p = 0;
@@ -54,5 +54,5 @@ void func_001B8BE0(u8 *data, s32 y, s32 tbp, s32 cbp) {
     p = D_0064D810;
     D_0064D810 = p + 1;
     *p = v;
-    func_001760A0(v);
+    spkCloseGiftag(v);
 }

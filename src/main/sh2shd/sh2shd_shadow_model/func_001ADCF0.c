@@ -1,5 +1,5 @@
 extern char D_01136780[], D_01136782[], D_01136784[];
-int func_001ADCF0(short a0, short a1) {
+int sh2shd_add_char_to_shadow_off_work(short a0, short a1) {
     int i;
     for (i = 0; i < 2; i++) {
         if (*(unsigned short *)(D_01136780 + i * 48) == 0) break;

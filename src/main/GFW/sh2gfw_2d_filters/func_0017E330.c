@@ -6,11 +6,11 @@ typedef struct { u128 q; } Q1;
 #define QC(d, s) { Q1 *d_ = (Q1 *)&(d); *d_ = *(Q1 *)&(s); }
 typedef union { u128 q; u64 d[2]; u32 w[4]; } Qw __attribute__((aligned(16)));
 typedef struct { s16 h0, h2, h4, h6; s8 p8[0x12]; s16 h1A, h1C; } Pf;
-Pf *func_00181740(void);
-extern s8 D_002D4AA0[]; extern Qw D_002D60B0, D_002D60D0; extern u8 D_002D6EB0[4], D_002D6EA5; extern u32 D_002D6EB4; extern u16 D_002D6DD8; extern s32 D_002D4AAC; extern s8 D_00E794C0[];
-u32 func_00195B30(s8 *, s32); s32 func_00195B00(s8 *); void func_00181FF0(Qw **, Qw *);
+Pf *sh2gfw_Get_FilterCommandParams(void);
+extern s8 D_002D4AA0[]; extern Qw D_002D60B0, D_002D60D0; extern u8 D_002D6EB0[4], D_002D6EA5; extern u32 D_002D6EB4; extern u16 D_002D6DD8; extern s32 D_002D4AAC; extern s8 Env_ctl[];
+u32 sh2gfw_GetTexTBP0(s8 *, s32); s32 sh2gfw_GetNowDispFBP(s8 *); void sh2gfw_setREF_tagchain(Qw **, Qw *);
 typedef struct { s8 h[0x370]; struct { Q1 a, b, c; s8 p[0x270]; } d[3]; } Gd;
-void func_0017E330(Qw **pp, u32 ratio, u32 pam, u32 mode, s32 loop) {
+void sh2gfw_SendDraw_Noise(Qw **pp, u32 ratio, u32 pam, u32 mode, s32 loop) {
     Qw *volatile pqwd;
     s32 ix;
     s32 x;
@@ -54,7 +54,7 @@ void func_0017E330(Qw **pp, u32 ratio, u32 pam, u32 mode, s32 loop) {
     pqwd->w[0] = 0x8200;
     pqwd = pqwd + 1;
     pqwd->w[0] = 0x30000200;
-    pqwd->w[1] = (u32)D_00E794C0 & 0x7FFFFFFF;
+    pqwd->w[1] = (u32)Env_ctl & 0x7FFFFFFF;
     pqwd->w[2] = 0;
     pqwd->w[3] = 0;
     pqwd->w[3] = 0x50000200;
@@ -159,7 +159,7 @@ void func_0017E330(Qw **pp, u32 ratio, u32 pam, u32 mode, s32 loop) {
     }
     pqwd = &qwd[(u32)(ix)];
     if (loop != 1) {
-        func_00181FF0((Qw **)&pqwd, &D_002D60B0);
+        sh2gfw_setREF_tagchain((Qw **)&pqwd, &D_002D60B0);
     }
     pqwd->w[0] = 0x70000000;
     pqwd->w[1] = 0;

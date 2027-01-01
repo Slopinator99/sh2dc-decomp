@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern f32 D_003745C0[], D_003745D0[]; f32 func_00146190(f32 *, s8 *); f32 func_001751B0(f32);
+extern f32 D_003745C0[], D_003745D0[]; f32 enCalcDirection(f32 *, s8 *); f32 shAngleRegulate(f32);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -40,11 +40,11 @@ void func_00212D50(EnLOCAL_DATA *dp) {
     dp->slv = 0;
     PT->mlv = 10;
     PT->slv = 0;
-    d0 = func_00146190((f32 *)((s32)PT->scp + 0x20), (s8 *)&dp->scp->pos.x);
-    a = func_00146190(D_003745C0, (s8 *)&dp->scp->pos.x);
-    b = func_00146190(D_003745D0, (s8 *)&dp->scp->pos.x);
-    e = func_001751B0(a - d0);
-    f = func_001751B0(b - d0);
+    d0 = enCalcDirection((f32 *)((s32)PT->scp + 0x20), (s8 *)&dp->scp->pos.x);
+    a = enCalcDirection(D_003745C0, (s8 *)&dp->scp->pos.x);
+    b = enCalcDirection(D_003745D0, (s8 *)&dp->scp->pos.x);
+    e = shAngleRegulate(a - d0);
+    f = shAngleRegulate(b - d0);
     if (e * f < 0.0f) {
         d0 = dxz(&PT->scp->pos.x, &dp->scp->pos.x);
         a = dxz(D_003745C0, &dp->scp->pos.x);

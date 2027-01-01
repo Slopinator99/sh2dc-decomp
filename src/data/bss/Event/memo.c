@@ -6,4 +6,4 @@ unsigned int D_011377F8;
 f32 D_011F1EA0;
 int D_011F1EA8;
 int D_011F1EB0;
-int D_011F1EB8;
+int data_pic_etc_p_memo_tex;

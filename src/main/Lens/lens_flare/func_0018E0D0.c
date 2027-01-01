@@ -6,7 +6,7 @@ void func_0018E1B0(f32 *, f32 *);
 void func_002BDC00(f32 *, f32 *, f32 *);
 f32 func_002BDC20(f32 *, f32 *);
 f32 func_002A4780(f32, f32);
-void func_0018E0D0(f32 *out, f32 *u, f32 *v) {
+void shLensFlareMakeScreenAngle(f32 *out, f32 *u, f32 *v) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));

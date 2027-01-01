@@ -1,16 +1,16 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_00175B70();
-s32 func_001B8070();
-s32 func_001B8BE0();
-s32 func_001CD840();
+s32 shQzero();
+s32 PictureDraw();
+s32 PictureLoadImage();
+s32 titleDrawSprite();
 void func_001CEBA0(float *, float, int);
 s32 func_001CEC40(f32, f32, f32, void *, void *, void *);
 extern s32 D_00366870;
 extern s32 D_00366B00;
 extern s32 D_00366B10;
-extern f32 D_00366B20;
+extern f32 analog_data;
 extern f32 D_00366B24;
 extern s32 D_0117FD40;
 extern s32 D_0117FD44;
@@ -28,9 +28,9 @@ extern s16 D_0117FD82;
 extern s32 D_0117FD84;
 extern s32 D_0117FD88;
 
-void func_001CD6A0(void) {
-    func_001B8BE0(D_0117FD84, 0, -1, -1);
-    func_00175B70(&D_0117FD40, 0x44);
+void titleDrawTitle(void) {
+    PictureLoadImage(D_0117FD84, 0, -1, -1);
+    shQzero(&D_0117FD40, 0x44);
     D_0117FD40 = D_0117FD84;
     D_0117FD44 = -1;
     D_0117FD48 = -1;
@@ -46,9 +46,9 @@ void func_001CD6A0(void) {
     D_0117FD64 = 0x2000;
     D_0117FD68 = 0x2000;
     D_0117FD82 |= 4;
-    func_001B8070(&D_0117FD40);
-    func_001B8BE0(D_0117FD88, 2, -1, -1);
-    func_001CEBA0(&D_00366B24, D_00366B20, 1);
-    func_001CEC40(D_00366B24, D_00366B20, 1.0f, &D_00366870, &D_00366B00, &D_00366B10);
-    func_001CD840(-0x101, -0x67, 0);
+    PictureDraw(&D_0117FD40);
+    PictureLoadImage(D_0117FD88, 2, -1, -1);
+    func_001CEBA0(&D_00366B24, analog_data, 1);
+    func_001CEC40(D_00366B24, analog_data, 1.0f, &D_00366870, &D_00366B00, &D_00366B10);
+    titleDrawSprite(-0x101, -0x67, 0);
 }

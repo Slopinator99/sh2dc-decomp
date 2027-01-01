@@ -4,8 +4,8 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 v[8]; } V8; typedef struct { s8 p0[0xE040]; V8 xE040, xE060, xE080; u64 tex[72]; } Sb; extern Sb *D_0046FE80;
 typedef struct { f32 m[16]; } M;
-extern M D_00451750, D_00451760, D_004517A0, D_004517E0, D_00451820, D_010F6CD0, D_00E829A0, D_00E82A20; extern f32 D_002D6B2C, D_002D6B38, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C; extern s32 D_0045186C;
-void func_001A61B0(M *); void func_002BDE48(M *, M *); void func_002BDCD0(M *, M *); s32 func_0012A250(void); void func_00130080(void);
+extern M D_00451750, D_00451760, dbg_font_y, D_004517E0, D_00451820, D_010F6CD0, D_00E829A0, D_00E82A20; extern f32 D_002D6B2C, D_002D6B38, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C; extern s32 D_0045186C;
+void vwGetViewPosition(M *); void func_002BDE48(M *, M *); void func_002BDCD0(M *, M *); s32 func_0012A250(void); void ModelCommonWorkFlip(void);
 static inline f32 fa(f32 d, f32 c, f32 b, f32 a) {
     return a * b * (d - c) / (a - b);
 }
@@ -15,16 +15,16 @@ static inline f32 fb(f32 d, f32 c, f32 b, f32 a) {
 static inline f32 inv(f32 x) {
     return 1.0f / x;
 }
-void func_0012A3B0(void) {
+void sh2_Model_MakeMatrixParams(void) {
     f32 ftmp[1];
-    f32 *m = (f32 *)&D_004517A0;
+    f32 *m = (f32 *)&dbg_font_y;
     f32 nearz = D_002D6B2C;
     f32 farz = D_002D6B38;
     Sb *old;
 
-    func_001A61B0(&D_00451750);
+    vwGetViewPosition(&D_00451750);
     func_002BDE48(&D_00451760, &D_010F6CD0);
-    func_002BDE48(&D_004517A0, &D_00E829A0);
+    func_002BDE48(&dbg_font_y, &D_00E829A0);
     func_002BDE48(&D_004517E0, &D_00E82A20);
     func_002BDCD0(&D_00451820, &D_00451760);
     D_0045186C = func_0012A250();
@@ -66,7 +66,7 @@ void func_0012A3B0(void) {
         p[7] = 0.0f;
     }
     old = D_0046FE80;
-    func_00130080();
+    ModelCommonWorkFlip();
     D_0046FE80->xE040 = old->xE040;
     D_0046FE80->xE060 = old->xE060;
     D_0046FE80->xE080 = old->xE080;

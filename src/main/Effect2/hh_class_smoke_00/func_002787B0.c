@@ -25,7 +25,7 @@ typedef struct {
 
 void func_00277F20(HH_Object_Smoke_00 *p, HH_Smoke_Arg *a);
 void func_0025B150(Mat4 *m);
-int func_0025B080(Mat4 *m, Vec4 *v, int n);
+int HH_ClassWrapper_Point_Clip_Judge(Mat4 *m, Vec4 *v, int n);
 void func_00278450(HH_Object_Smoke_00 *p, HH_Smoke_Arg *a);
 
 unsigned int HH_Class_Smoke_00(void *pBlock, HH_Smoke_Arg *a) {
@@ -48,7 +48,7 @@ unsigned int HH_Class_Smoke_00(void *pBlock, HH_Smoke_Arg *a) {
         }
     case 2:
         func_0025B150(&m);
-        if (func_0025B080(&m, (Vec4 *)((char *)a + 0x10), 1) == 0) {
+        if (HH_ClassWrapper_Point_Clip_Judge(&m, (Vec4 *)((char *)a + 0x10), 1) == 0) {
             func_00278450(pThis, a);
         }
         pThis->Timer += 0.033333335f;

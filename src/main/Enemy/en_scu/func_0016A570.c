@@ -5,45 +5,45 @@
 #include "enemy_work.h"
 
 #pragma fast_fptosi on
-s32 func_00206950(void);
-s32 func_00146B90(s32);
-f32 func_001757A0(void);
-void func_0014AB90(f32, s32, void *);
-void func_0014ABC0(f32, s32, void *);
+s32 shGetDF(void);
+s32 enCalcTimer(s32);
+f32 shRandF(void);
+void enSoundCall(f32, s32, void *);
+void enSoundCall3D(f32, s32, void *);
 s32 func_00144B00(s8 *);
-void func_00149910(f32 *, void *, s32);
-void func_00175D00(f32 *, void *, f32 *);
-void func_0024CD10(void *, s32);
-void func_0016A570(EnLOCAL_DATA *dp) {
+void enGetSkeletonMatrix(f32 *, void *, s32);
+void shMulMatrix(f32 *, void *, f32 *);
+void HH_Effect_Object_Ground_Impact_Post_forEnemy(void *, s32);
+void enSCUSoundCrawl(EnLOCAL_DATA *dp) {
     s32 j;
     f32 v[12];
     s8 buf[0x10];
     s8 k;
 
-    if ((dp->u.scu.count -= func_00206950()) > 0) {
+    if ((dp->u.scu.count -= shGetDF()) > 0) {
         return;
     }
-    dp->u.scu.count = func_00146B90(20);
+    dp->u.scu.count = enCalcTimer(20);
     if (func_00144B00((s8 *)dp)) {
-        func_00149910(v, dp, 11);
-        func_00175D00(v, (s8 *)dp->scp + 0x60, v);
-        func_0024CD10(buf, 0);
-        func_0024CD10(buf, 1);
-        func_0014AB90(0.3f, 0x4978, (s8 *)dp->scp + 0x20);
+        enGetSkeletonMatrix(v, dp, 11);
+        shMulMatrix(v, (s8 *)dp->scp + 0x60, v);
+        HH_Effect_Object_Ground_Impact_Post_forEnemy(buf, 0);
+        HH_Effect_Object_Ground_Impact_Post_forEnemy(buf, 1);
+        enSoundCall(0.3f, 0x4978, (s8 *)dp->scp + 0x20);
     } else if (dp->flag & 0x1000) {
-        k = 8.0f * func_001757A0();
+        k = 8.0f * shRandF();
         if (k >= 6) {
-            func_0014ABC0(1.0f, 0, (s8 *)dp->scp + 0x20);
+            enSoundCall3D(1.0f, 0, (s8 *)dp->scp + 0x20);
         } else {
 #ifdef VERSION_2001
             s32 n = (s8)k + 0x2EE9;
-            func_0014AB90(1.0f, n, (s8 *)dp->scp + 0x20);
+            enSoundCall(1.0f, n, (s8 *)dp->scp + 0x20);
 #else
-            func_0014AB90(1.0f, (s8)k + 0x2EE9, (s8 *)dp->scp + 0x20);
+            enSoundCall(1.0f, (s8)k + 0x2EE9, (s8 *)dp->scp + 0x20);
 #endif
         }
     } else {
-        j = 6.0f * func_001757A0();
-        func_0014AB90(1.0f, j + 0x2EE9, (s8 *)dp->scp + 0x20);
+        j = 6.0f * shRandF();
+        enSoundCall(1.0f, j + 0x2EE9, (s8 *)dp->scp + 0x20);
     }
 }

@@ -2,7 +2,7 @@
 #include "types.h"
 #include "version.h"
 
-f32 func_00175220(f32, f32);
+f32 shAtan2(f32, f32);
 static inline void tr(register void *m) {
     asm {
         ASM_NOREORDER
@@ -31,18 +31,18 @@ static inline f32 sq(register f32 x) {
     }
     return x;
 }
-void func_001A5F50(f32 *ang, f32 (*m)[4]) {
+void vwMatrixToAngleYXZ(f32 *ang, f32 (*m)[4]) {
     tr(m);
-    ang[0] = func_00175220(sq(m[0][2] * m[0][2] + m[2][2] * m[2][2]), -m[1][2]);
+    ang[0] = shAtan2(sq(m[0][2] * m[0][2] + m[2][2] * m[2][2]), -m[1][2]);
     if (1.5707964f == ang[0]) {
         ang[2] = 0.0f;
-        ang[1] = func_00175220(m[2][1], m[0][1]);
+        ang[1] = shAtan2(m[2][1], m[0][1]);
     } else if (-1.5707964f == ang[0]) {
         ang[2] = 0.0f;
-        ang[1] = func_00175220(-m[2][1], -m[0][1]);
+        ang[1] = shAtan2(-m[2][1], -m[0][1]);
     } else {
-        ang[2] = func_00175220(m[1][1], m[1][0]);
-        ang[1] = func_00175220(m[2][2], m[0][2]);
+        ang[2] = shAtan2(m[1][1], m[1][0]);
+        ang[1] = shAtan2(m[2][2], m[0][2]);
     }
     tr(m);
 }

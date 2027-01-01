@@ -4,15 +4,15 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u64 d[2]; u128 q; } Q; typedef struct { s16 a, b, c; } F;
-extern s8 D_002D4AA0[]; F *func_00181740(void); s32 func_00195B00(s8 *);
+extern s8 D_002D4AA0[]; F *sh2gfw_Get_FilterCommandParams(void); s32 sh2gfw_GetNowDispFBP(s8 *);
 #pragma peephole off
-void func_001801A0(Q **pp) {
+void sh2gfw_Filter_Retain(Q **pp) {
     s32 id;
     Q *q;
     F *f;
     s32 c;
 
-    f = func_00181740();
+    f = sh2gfw_Get_FilterCommandParams();
     id = 0;
     q = *pp;
     q[0].w[0] = 0x10000007;
@@ -32,7 +32,7 @@ void func_001801A0(Q **pp) {
     q[5].d[0] = 0;
     q[5].d[1] = 0x14;
     q[6].d[1] = 6;
-    q[6].d[0] = (u64)(u32)(func_00195B00(D_002D4AA0) << 5) | 0x664020000LL;
+    q[6].d[0] = (u64)(u32)(sh2gfw_GetNowDispFBP(D_002D4AA0) << 5) | 0x664020000LL;
     q[7].d[1] = 0x42;
     q[7].d[0] = 0x8000000062LL;
     if (f->c) {

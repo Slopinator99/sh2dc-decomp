@@ -6,14 +6,14 @@
 
 #define SET_TEX(p, t) (p).tex = (t); (p).x4 = -1; (p).x8 = -1; (p).flags |= 1
 #define SET_ALPHA(p, n) (p).a = (n); (p).x30 = 0; (p).x31 = 1; (p).x32 = 0; (p).x33 = 1; (p).x34 = 0x80; (p).flags |= 0x20
-void func_175B70(void *, s32);
-void func_1B6990(void);
+void shQzero(void *, s32);
+void EvSubPictureStart(void);
 void func_1B69D0(void);
-void func_1B8070(Picture *);
-void func_1B8BE0(s32, s32, s32, s32);
-f32 func_175440(f32);
-f32 func_1754F0(f32);
-f32 func_1757A0(void);
+void PictureDraw(Picture *);
+void PictureLoadImage(s32, s32, s32, s32);
+f32 shSinF(f32);
+f32 shCosF(f32);
+f32 shRandF(void);
 typedef struct { s32 u0; s32 v0; s32 u1; s32 v1; } Rect;
 extern Rect D_01F27870[4];
 extern s32 D_01F279B0;
@@ -31,24 +31,24 @@ void func_01F26580(void) {
     f32 size;
     s32 i;
 
-    func_1B6990();
-    func_175B70(&p, sizeof(p));
+    EvSubPictureStart();
+    shQzero(&p, sizeof(p));
     p.x40 = 0;
     p.r = 0;
     p.g = 0;
     p.b = 0;
     p.flags |= 0x10;
-    func_1B8070(&p);
-    func_175B70(&p, sizeof(p));
-    func_1B8BE0(D_01F279B0, 0, -1, -1);
+    PictureDraw(&p);
+    shQzero(&p, sizeof(p));
+    PictureLoadImage(D_01F279B0, 0, -1, -1);
     SET_TEX(p, D_01F279B0);
     p.x40 = 2;
     SET_ALPHA(p, 0x60);
     for (i = 0; i < 4; i++) {
         if (i != 0) {
-            x = -23.0f + 4.0f * func_1757A0() - 2.0f;
-            y = 17.0f + 4.0f * func_1757A0() - 2.0f;
-            size = 215.0f + 4.0f * func_1757A0() - 2.0f;
+            x = -23.0f + 4.0f * shRandF() - 2.0f;
+            y = 17.0f + 4.0f * shRandF() - 2.0f;
+            size = 215.0f + 4.0f * shRandF() - 2.0f;
         } else {
             x = -23.0f;
             y = 17.0f;
@@ -64,7 +64,7 @@ void func_01F26580(void) {
         p.u1 = keep(D_01F27870[i].u1);
         p.v1 = keep(D_01F27870[i].v1);
         p.flags |= 8;
-        func_1B8070(&p);
+        PictureDraw(&p);
     }
     func_1B69D0();
 }

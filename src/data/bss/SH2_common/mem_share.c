@@ -3,5 +3,5 @@
 #include "version.h"
 
 s8 D_012CAA80[721920];
-s8 D_013CAA80[4005888];
+s8 mem_share_ctrl[4005888];
 s8 D_0179CA80[V2001(6733184, 7864320)];

@@ -4,7 +4,7 @@ extern unsigned short D_01137C6C[];
 extern unsigned int D_01137C60[];
 extern short D_01137C84;
 extern unsigned char D_01137C89;
-int func_001B7B70(int item, int mode)
+int ItemWeaponReload(int item, int mode)
 {
     int gun;
     int cap;

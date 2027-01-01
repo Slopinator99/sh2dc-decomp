@@ -4,7 +4,7 @@
 #include "each.h"
 #include "anime_info.h"
 
-f32 D_002D0200[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+f32 demo_status[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 
 typedef struct { int id; float v[7]; } Item;
 Item D_002D0210[58] = {
@@ -92,7 +92,7 @@ char D_002D19B0[32] = {
 };
 
 typedef struct { int a, b, c; } E;
-E D_003BE810[1] = { { 0, 0, 0 } };
+E wall_pos[1] = { { 0, 0, 0 } };
 
 AnimeInfo D_003BE81C[] = {
     { 1001, 51, PAL(2048, 2457), 0, 0, 1 },

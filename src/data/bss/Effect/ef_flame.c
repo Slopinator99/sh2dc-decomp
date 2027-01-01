@@ -7,7 +7,7 @@ unsigned short D_011DD090;
 
 typedef struct { float v[4]; } Vec4;
 Vec4 D_011DD0A0;
-float D_011DD0B0[12];
+float behind_angela_flame_life_time_buf[12];
 f32 D_011DD0E0[12][4];
 
 typedef struct { unsigned char use; char pad1[0xF]; void *id; char pad14[0x940 - 0x14]; } FlameObj;

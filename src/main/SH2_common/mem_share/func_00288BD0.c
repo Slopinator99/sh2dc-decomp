@@ -21,7 +21,7 @@ extern s32 D_003A85CC;
 extern s32 D_003A85D0[8];
 extern s32 D_003A85F0[8];
 
-void func_00288BD0(s32 arg0) {
+void MemShareClearWorkAddr(s32 arg0) {
     s32 var_a1;
     s32 var_a1_2;
 

@@ -4,19 +4,19 @@
 #define PL (*(volatile s32 *)0x3FF780)
 #define PP (*(f32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_25D940();
-void func_21F810();
+void FcRead();
+void CharaDataLoadDemo();
 s32 func_2215F0();
-void func_1C6B10();
-void func_1D9AD0();
+void fsSync();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-s32 func_1BACC0();
-void func_120EC0();
-void func_1D16A0();
-void func_120FB0(s32, void *, f32);
-void func_1D8F40();
-void func_1D9D50();
-void func_19CED0();
+s32 DramaDemoMain();
+void shCharacterPlayerModelToPlayable();
+void shCharacter_Manage_Delete();
+void shCharacterSetPosAfterDemo(s32, void *, f32);
+void CharaWorkCreate();
+void CharaAdminReCreate();
+void vcReturnPreAutoCamWork();
 extern s32 D_127AA80;
 extern s32 D_3D3010;
 extern s32 D_3D3018;
@@ -37,29 +37,29 @@ s32 func_01F25500(void) {
     switch (temp_v1) {
     case 0:
         b = &D_127AA80;
-        func_25D940(&D_3D3010, b);
-        func_21F810(&D_01F26750, 0);
+        FcRead(&D_3D3010, b);
+        CharaDataLoadDemo(&D_01F26750, 0);
         *(s32 *)0x01F26B80 = func_2215F0(&D_3D3018, 0x200);
-        func_1C6B10(0, -1);
-        func_1D9AD0(0);
+        fsSync(0, -1);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(PL, 1);
         ST(0x16);
     case 0x16:
-        if (func_1BACC0(&D_01F26720) != 0) {
+        if (DramaDemoMain(&D_01F26720) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_1D9AD0(0xF);
+        CharaAdminPlayableDisplay(0xF);
         func_11FEC0(PL, 0);
-        func_120EC0();
-        func_1D16A0(0, 0x102, 0);
-        func_1D16A0(0, 0x108, 0);
-        func_1D16A0(0, 0x42A, 0);
-        func_120FB0(PL, &D_01F267D0, D_01F267E4);
-        func_1D8F40(0x205, 0xE, &D_01F267F0, &D_01F26800, 0);
-        func_1D9D50(0x429, 0, 0, &D_01F26810, &D_01F26820, 0);
-        func_19CED0(1);
+        shCharacterPlayerModelToPlayable();
+        shCharacter_Manage_Delete(0, 0x102, 0);
+        shCharacter_Manage_Delete(0, 0x108, 0);
+        shCharacter_Manage_Delete(0, 0x42A, 0);
+        shCharacterSetPosAfterDemo(PL, &D_01F267D0, D_01F267E4);
+        CharaWorkCreate(0x205, 0xE, &D_01F267F0, &D_01F26800, 0);
+        CharaAdminReCreate(0x429, 0, 0, &D_01F26810, &D_01F26820, 0);
+        vcReturnPreAutoCamWork(1);
         return 1;
     }
     return 0;

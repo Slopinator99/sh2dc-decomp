@@ -37,10 +37,10 @@ extern s32 D_0037E918[4][4];
 extern s32 D_0037E91C[4][4];
 extern s32 D_0037E950[4][2];
 extern s32 D_0037E954[4][2];
-void func_001B8BE0(s32, s32, s32, s32);
-void func_00175B70(void *, s32);
-void func_001B8070(Pic *);
-s32 func_0023B420(void)
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(void *, s32);
+void PictureDraw(Pic *);
+s32 EvProgElevatorButtonLight(void)
 {
   Pic pic;
   s32 no;
@@ -75,8 +75,8 @@ s32 func_0023B420(void)
     alp = (s32) (256.0f * D_01137700);
   else
     alp = (s32) (256.0f - (256.0f * D_01137700));
-  func_001B8BE0(D_011444C0, 2, -1, -1);
-  func_00175B70(&pic, 0x44);
+  PictureLoadImage(D_011444C0, 2, -1, -1);
+  shQzero(&pic, 0x44);
   pic.tex = D_011444C0;
   pic.x4 = -1;
   pic.x8 = -1;
@@ -99,6 +99,6 @@ s32 func_0023B420(void)
   pic.x33 = 1;
   pic.x34 = 0x80;
   pic.x42 |= 0x20;
-  func_001B8070(&pic);
+  PictureDraw(&pic);
   return 1;
 }

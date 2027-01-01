@@ -8,7 +8,7 @@ void func_002BC6D0(s8 *, u64);
 void func_002BC828(void *, void *, s32);
 void func_002BC898(void *, s32);
 void func_002BC6E0(void *);
-void func_0012B800(void) {
+void LoadProgram_Vu0(void) {
     s8 pk[0x20];
 
     if (D_004518A0 == 0) {

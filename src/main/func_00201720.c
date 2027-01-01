@@ -113,17 +113,17 @@ struct _anon_m3_play_common_0
 	void(*PostDraw)();
 	void(*CharaDraw_Hook)();
 };
-int func_00107660();
-void func_00120780();
-void func_001207B0();
-void func_00120840();
-int func_0013D2B0();
+int l_anime_flg_on();
+void shCharacterAnimeSpeedAdd();
+void shCharacterAnimeSpeedAdd_();
+void shCharacterAnimeSpeedAddY_();
+int clPermitColumnExpansion();
 extern unsigned char D_003FF7F1;
 extern float D_003FFC78;
 extern float D_003FFC7C;
 extern unsigned char D_003FFCAC;
 extern char D_003FFCB6;
-extern Stage_Data* D_011377A0;
+extern Stage_Data* stage;
 extern float D_011C18B0;
 extern s8 D_003FF7E4;
 extern s8 D_003FFCA9;
@@ -133,10 +133,10 @@ void func_00201720(SubCharacter *arg0) {
     f32 temp_f0;
     s32 temp_v1;
 
-    if (func_0013D2B0() == 0) {
+    if (clPermitColumnExpansion() == 0) {
         D_003FF7E4 = 2;
     } else {
-        switch (D_011377A0->glb_crd) {
+        switch (stage->glb_crd) {
         case 1:
         case 2:
         case 3:
@@ -148,15 +148,15 @@ void func_00201720(SubCharacter *arg0) {
             break;
         }
     }
-    func_00120780(arg0, 0);
+    shCharacterAnimeSpeedAdd(arg0, 0);
     if (D_003FFCAC == 8) {
-        if (func_00107660(4) == 0) {
-            func_00120840(arg0, 2, -0x100);
-            func_00120840(arg0, 1, -0x100);
+        if (l_anime_flg_on(4) == 0) {
+            shCharacterAnimeSpeedAddY_(arg0, 2, -0x100);
+            shCharacterAnimeSpeedAddY_(arg0, 1, -0x100);
         }
         if ((D_003FFCB6 == -1) && (D_003FF7F1 >= 8) && (D_003FF7F1 < 0xC)) {
-            func_001207B0(arg0, 2, -0x200);
-            func_001207B0(arg0, 1, -0x200);
+            shCharacterAnimeSpeedAdd_(arg0, 2, -0x200);
+            shCharacterAnimeSpeedAdd_(arg0, 1, -0x200);
         }
     }
     D_003FFCA9 = 0;

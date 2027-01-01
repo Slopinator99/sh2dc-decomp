@@ -4,10 +4,10 @@
 #include "version.h"
 #include "sub_character.h"
 
-void func_002078E0(SubCharacter *);
-s32 func_00279170(void);
-void func_0011FFC0(SubCharacter *, s32);
-void func_00207B20(SubCharacter *, s32, s32);
+void EnemyONIInit(SubCharacter *);
+s32 PlayerNowDemoEventMode(void);
+void SCAnimeTypeSwitch(SubCharacter *, s32);
+void shCharacterEnemyONIAnimeSetP(SubCharacter *, s32, s32);
 s32 func_001445C0(s32);
 void func_00144620(s32, SubCharacter *);
 void func_001200C0(SubCharacter *, s32);
@@ -41,10 +41,10 @@ void EnemyONIFunction(SubCharacter *arg0) {
             lq t7, 0(s)
             sq t7, 0(d)
         }
-        func_002078E0(h);
-        if (func_00279170() == 0) {
-            func_0011FFC0(h, 1);
-            func_00207B20(h, 0x1519, 1);
+        EnemyONIInit(h);
+        if (PlayerNowDemoEventMode() == 0) {
+            SCAnimeTypeSwitch(h, 1);
+            shCharacterEnemyONIAnimeSetP(h, 0x1519, 1);
             if (h->status & 4) {
                 r = func_001445C0(5);
                 if (r != 0) {

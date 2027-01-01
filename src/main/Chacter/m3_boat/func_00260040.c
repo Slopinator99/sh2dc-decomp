@@ -28,7 +28,7 @@ static inline void get_pos(register f32 *d, register Node *s) {
 #else
 #pragma peephole off
 #endif
-void func_00260040(SubCharacter *o) {
+void BoatCheckOarStatus(SubCharacter *o) {
     Node *n;
     s32 i;
     f32 *t;

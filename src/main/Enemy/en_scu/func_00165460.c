@@ -11,7 +11,7 @@ typedef struct { f32 f[4]; } V4;
 typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
 typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x50]; f32 dist; s8 pA0[0x40]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
 extern s32 D_0058B2DC;
-s32 func_00144AD0(void); void func_00144D60(En *, s32); s32 func_00144980(void); void func_00145510(En *, f32, f32, f32, f32); void func_001697E0(En *, s32); void func_00145ED0(En *); void func_00144DA0(En *, f32, f32); void func_00145560(En *, f32, f32); f32 func_001757A0(void); s32 func_001457B0(En *); void func_00145960(En *);
+s32 enGetMode(void); void func_00144D60(En *, s32); s32 enGetPlace(void); void enSetSize(En *, f32, f32, f32, f32); void func_001697E0(En *, s32); void enFlagSetMoved(En *); void func_00144DA0(En *, f32, f32); void enSetSeeLightStatus(En *, f32, f32); f32 shRandF(void); s32 enCheckSleepIn(En *); void enSleepIn(En *);
 static inline void cpv(register f32 *d, register f32 *s) {
     asm {
         .set noreorder
@@ -20,13 +20,13 @@ static inline void cpv(register f32 *d, register f32 *s) {
         .set reorder
     }
 }
-void func_00165460(En *dp) {
+void enSCUInitData(En *dp) {
     f32 vit[5] = { 400.0f, 400.0f, 700.0f, 1500.0f, 9999.0f };
     f32 end[5] = { 10.0f, 190.0f, 285.0f, 380.0f, 450.0f };
     s32 mode;
     f32 rate;
 
-    mode = func_00144AD0();
+    mode = enGetMode();
     dp->u1 = 1;
     dp->act = 0;
     dp->sub = 0;
@@ -43,7 +43,7 @@ void func_00165460(En *dp) {
         cpv((f32 *)&dp->pA0[0x20], s);
 #endif
     }
-    switch (func_00144980()) {
+    switch (enGetPlace()) {
     case 0:
         dp->u4 = 3;
         break;
@@ -51,7 +51,7 @@ void func_00165460(En *dp) {
         dp->u4 = 6;
         break;
     }
-    { f32 fa = 150.0f; f32 fb = 800.0f; f32 fc = 750.0f; f32 fd = 750.0f; func_00145510(dp, fa, fb, fc, fd); }
+    { f32 fa = 150.0f; f32 fb = 800.0f; f32 fc = 750.0f; f32 fd = 750.0f; enSetSize(dp, fa, fb, fc, fd); }
     dp->u5 = 2;
     func_001697E0(dp, 1);
     switch (dp->scp->kind) {
@@ -69,10 +69,10 @@ void func_00165460(En *dp) {
         dp->sub = 0;
         func_001697E0(dp, 0x1A);
         V2001(if (!(D_0058B2DC & 4) && dp->scp->kind != 6), ) {
-            { V2001S(f32 fa = 225.0f; f32 fc = 100.0f; f32 fb = 200.0f; f32 fd = 200.0f;, f32 fa = 225.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f;, f32 fa = 225.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f;) func_00145510(dp, fa, fb, fc, fd); }
+            { V2001S(f32 fa = 225.0f; f32 fc = 100.0f; f32 fb = 200.0f; f32 fd = 200.0f;, f32 fa = 225.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f;, f32 fa = 225.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f;) enSetSize(dp, fa, fb, fc, fd); }
 #ifndef VERSION_2001
         } else {
-            func_00145510(dp, 150.0f, 200.0f, 100.0f, 200.0f);
+            enSetSize(dp, 150.0f, 200.0f, 100.0f, 200.0f);
 #endif
         }
         break;
@@ -111,7 +111,7 @@ void func_00165460(En *dp) {
     case 15:
         func_001697E0(dp, 0x1F);
         dp->u1 = 4;
-        func_00145ED0(dp);
+        enFlagSetMoved(dp);
         func_00144DA0(dp, 1.0f, 1.0f);
         return;
     case 16:
@@ -135,10 +135,10 @@ void func_00165460(En *dp) {
         break;
     }
     func_00144DA0(dp, rate * vit[mode], rate * end[mode]);
-    func_00145560(dp, 1000.0f, 1500.0f);
-    func_00145ED0(dp);
-    *(f32 *)&dp->pE4[4] = 3.0f + 10.0f * func_001757A0();
-    if (func_001457B0(dp)) {
-        func_00145960(dp);
+    enSetSeeLightStatus(dp, 1000.0f, 1500.0f);
+    enFlagSetMoved(dp);
+    *(f32 *)&dp->pE4[4] = 3.0f + 10.0f * shRandF();
+    if (enCheckSleepIn(dp)) {
+        enSleepIn(dp);
     }
 }

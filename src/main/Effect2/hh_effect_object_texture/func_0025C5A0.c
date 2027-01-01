@@ -38,11 +38,11 @@ struct HH_Local_TextureInfomeation
 	int* pLinkList;
 	int(*pException_Judge)();
 };
-unsigned int func_0025C5A0();
+unsigned int AlwaysTexture_Context_Entry();
 extern s32 D_0039DE20;
 extern s32 D_0120CC30;
 
-u32 func_0025C5A0(HH_Local_TextureInfomeation *pTex_Info, HH_Local_TextureContext *pContext, s8 *pBuffer) {
+u32 AlwaysTexture_Context_Entry(HH_Local_TextureInfomeation *pTex_Info, HH_Local_TextureContext *pContext, s8 *pBuffer) {
     pContext->Enable = 1;
     pContext->Buffer_Index = 4;
     pContext->Entry_Level = 1;

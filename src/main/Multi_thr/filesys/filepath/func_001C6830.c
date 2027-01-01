@@ -3,16 +3,16 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-int func_001C6610();
-int func_001C6730();
-int func_001C6830();
+int shPathMakeCd();
+int shPathMakeHd();
+int shPathMakeIop();
 extern unsigned char * D_0058B538;
 extern s8 *D_002D46E0;
 extern s8 *D_0058B540;
 typedef struct { s8 s[1]; } S1;
 extern S1 D_0116A5A0;
 
-s32 func_001C6830(s8 *fullpath, s8 *filename) {
+s32 shPathMakeIop(s8 *fullpath, s8 *filename) {
     S1 def;
     s8 *d;
     s8 *p;
@@ -30,11 +30,11 @@ s32 func_001C6830(s8 *fullpath, s8 *filename) {
         if (p == NULL) {
             p = d;
         }
-        return func_001C6610(fullpath, p, filename);
+        return shPathMakeCd(fullpath, p, filename);
     }
     p = (s8 *)D_0058B538;
     if (p == NULL) {
         p = d;
     }
-    return func_001C6730(fullpath, p, hd, filename);
+    return shPathMakeHd(fullpath, p, hd, filename);
 }

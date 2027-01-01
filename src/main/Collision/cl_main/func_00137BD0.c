@@ -19,7 +19,7 @@ typedef struct {
     s8 pad30[0x10];
 } Hit;
 typedef struct { f32 x, y, z; s32 w; } V3W;
-void func_0013BA60(Hit *, s32, V3W *, V3W *);
+void clCheckHitEyesOnlyFloor(Hit *, s32, V3W *, V3W *);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -43,7 +43,7 @@ void clCollectCharaHeightNormal(Chara *arg0) {
     b.y = 1500.0f + arg0->pos[1];
     b.z = arg0->pos[2];
     b.w = 0x3F800000;
-    func_0013BA60(&h, 0, &a, &b);
+    clCheckHitEyesOnlyFloor(&h, 0, &a, &b);
     if (h.hit == 1) {
         p[1] = h.y;
         p[1] = h.y;

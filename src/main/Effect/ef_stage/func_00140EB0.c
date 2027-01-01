@@ -3,11 +3,11 @@
 #include "types.h"
 
 typedef struct { s8 pad[0x30]; u8 c[4]; s8 pad2[0x1C]; s16 h; s8 pad3[0xE]; } T;
-s32 func_001408F0();
-s32 func_00140980();
-s32 func_00140FF0(s32, s32, f32, f32, f32);
+s32 EfctMalloc();
+s32 EfctFree();
+s32 SetEffectVertexGunFire(s32, s32, f32, f32, f32);
 
-s32 func_00140EB0(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, u8 *arg1, s32 *arg2) {
+s32 InitEffectVertexGunFire(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, u8 *arg1, s32 *arg2) {
     s32 temp_a0;
     s32 temp_a1;
     s32 temp_a2;
@@ -15,15 +15,15 @@ s32 func_00140EB0(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, u8 *arg1, s32 *a
 
     temp_a0 = *arg2;
     if (temp_a0 != 0) {
-        func_00140980(temp_a0);
+        EfctFree(temp_a0);
         *arg2 = 0;
     }
-    *arg2 = func_001408F0(0x1200);
+    *arg2 = EfctMalloc(0x1200);
     temp_a1 = *arg2;
     if (temp_a1 == 0) {
         return 0;
     }
-    func_00140FF0(arg0, temp_a1, fparg0, fparg1, fparg2);
+    SetEffectVertexGunFire(arg0, temp_a1, fparg0, fparg1, fparg2);
     var_a1 = 0;
     while (var_a1 < 0x30) {
         (*(T **)arg2)[var_a1].c[0] = arg1[0];

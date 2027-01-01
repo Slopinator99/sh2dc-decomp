@@ -5,24 +5,24 @@
 #define PL (*(volatile s32 *)0x3FF780)
 #define PP (*(f32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_25D940();
-void func_21F810();
+void FcRead();
+void CharaDataLoadDemo();
 s32 func_2215F0();
 void func_11FF20();
 void func_2794A0();
-s32 func_1B58C0();
-s32 func_1C42C0();
-void func_21F8F0();
+s32 EvSubQuestion();
+s32 fontGetStatus();
+void CharaDataLoadCancel();
 void func_11FEC0();
-void func_1D9AD0();
+void CharaAdminPlayableDisplay();
 void func_221320();
-s32 func_1BACC0();
+s32 DramaDemoMain();
 s32 func_1D1100(s32, u64);
 void func_1BD0F0();
 s32 func_1B57F0();
-void func_2219D0();
-void func_120EC0();
-void func_19CED0();
+void CharaDataDeleteOne();
+void shCharacterPlayerModelToPlayable();
+void vcReturnPreAutoCamWork();
 void func_221CE0();
 extern s32 D_127AA80;
 extern s32 D_3D2C50;
@@ -40,31 +40,31 @@ s32 func_01F25990(void) {
     case 0:
         *(volatile u32 *)V2001(0x011378A4, 0x11378A0) |= V2001(0x10, 0x8000);
         b = &D_127AA80;
-        func_25D940(&D_3D2C50, b);
-        func_21F810(&D_01F26520, 1);
+        FcRead(&D_3D2C50, b);
+        CharaDataLoadDemo(&D_01F26520, 1);
         *(s32 *)0x01F26580 = func_2215F0(&D_3D2C40, 0x100);
         func_11FF20(PL, 1);
         func_2794A0(0x65);
         ST(0x1E);
     case 0x1E:
-        if (func_1B58C0(0) == 0) {
+        if (EvSubQuestion(0) == 0) {
             break;
         }
-        if (func_1C42C0() == 0) {
+        if (fontGetStatus() == 0) {
             ST(0x17);
         } else {
-            func_21F8F0(&D_01F26520);
+            CharaDataLoadCancel(&D_01F26520);
             ST(0xD);
         }
         break;
     case 0x17:
-        func_21F810(&D_01F26520, 0);
+        CharaDataLoadDemo(&D_01F26520, 0);
         func_11FEC0(PL, 1);
-        func_1D9AD0(0);
+        CharaAdminPlayableDisplay(0);
         func_221320(0x40B, &D_3D2C40, *(s32 *)0x01F26580, 0);
         ST(0x18);
     case 0x18:
-        func_1BACC0(&D_01F264F0);
+        DramaDemoMain(&D_01F264F0);
         if (func_1D1100(0, 0x40000000000000ULL) != 0) {
             ST(0x1F);
             break;
@@ -81,20 +81,20 @@ s32 func_01F25990(void) {
         break;
     case 0x20:
         r = func_1B57F0(2);
-        func_1BACC0(&D_01F264F0);
+        DramaDemoMain(&D_01F264F0);
         if (r != 0) {
             ST(6);
         }
         break;
     case 6:
-        func_2219D0(0x103);
+        CharaDataDeleteOne(0x103);
         func_11FEC0(PL, 0);
-        func_120EC0();
+        shCharacterPlayerModelToPlayable();
         PP[8] = -20418.5996f;
         PP[10] = -183079.047f;
         PP[13] = -1.75892568f;
-        func_1D9AD0(0xF);
-        func_19CED0(1);
+        CharaAdminPlayableDisplay(0xF);
+        vcReturnPreAutoCamWork(1);
     case 0xD:
         func_221CE0(0);
         func_11FF20(PL, 0);

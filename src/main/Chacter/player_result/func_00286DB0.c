@@ -3,7 +3,7 @@
 
 extern f32 D_01236208;
 
-s32 func_00286DB0(void) {
+s32 GameCalcRankJamesDamage(void) {
     s32 var_v0;
 
     if (D_01236208 <= 500.0f) {

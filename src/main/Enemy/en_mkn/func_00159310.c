@@ -8,7 +8,7 @@ typedef struct { f32 f[4]; } V4;
 typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
 typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x50]; f32 dist; s8 pA0[0x40]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
 typedef struct { f32 x0, x4; } Hs; extern Hs D_0058B300;
-s32 func_001451B0(En *); f32 func_00145010(En *); void func_00145440(En *); f32 func_00145AA0(En *); void func_0015BA90(En *, s32); void func_00145540(En *, f32, f32, f32, f32); f32 *func_00145A10(En *); void func_001755A0(f32 *, f32, f32); f32 func_00206960(void); s32 func_00149790(f32 *); s32 func_00144A10(void); void func_0014ABC0(s32, f32 *, f32); void func_0015B9B0(En *, s32); void func_00146040(En *); void func_00146BD0(En *, s32); s32 func_00146C30(En *); void func_00146070(En *); void func_00145ED0(En *); void func_001450A0(En *, f32); void func_00145FB0(En *); void func_00145FD0(En *);
+s32 enCheckDamage(En *); f32 enReduceHP(En *); void enSetHitBack(En *); f32 enGetPlayerDistance(En *); void enMKNAnimeReset(En *, s32); void enSetNewSize(En *, f32, f32, f32, f32); f32 *func_00145A10(En *); void shSinCosV_Scale(f32 *, f32, f32); f32 shGetDT(void); s32 enCheckFloor(f32 *); s32 enGetStage(void); void enSoundCall3D(s32, f32 *, f32); void enMKNAnimeSet(En *, s32); void enFlagSetRotFloor(En *); void enSetTimer(En *, s32); s32 enReduceTimer(En *); void enFlagResetRotFloor(En *); void enFlagSetMoved(En *); void enAddHP(En *, f32); void enFlagSetNoDamage(En *); void enFlagResetNoDamage(En *);
 static inline f32 sq(register f32 x) {
     asm { sqrt.s x, x }
     return x;
@@ -42,30 +42,30 @@ static inline s32 ftoi(register f32 x) {
     }
     return r;
 }
-void func_00159310(En *dp) {
+void enMKNCtrlWaitJump(En *dp) {
     f32 pos[4];
     f32 *ppos;
     f32 d;
 
-    if (func_001451B0(dp)) {
-        func_00145010(dp);
-        func_00145440(dp);
+    if (enCheckDamage(dp)) {
+        enReduceHP(dp);
+        enSetHitBack(dp);
     }
     switch (dp->sub) {
     case 0:
-        if (func_00145AA0(dp) < 4000.0f) {
+        if (enGetPlayerDistance(dp) < 4000.0f) {
             dp->flags |= 0x8000;
-            func_0015BA90(dp, 0x1C);
-            { f32 fa = 250.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f; func_00145540(dp, fa, fb, fc, fd); }
+            enMKNAnimeReset(dp, 0x1C);
+            { f32 fa = 250.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f; enSetNewSize(dp, fa, fb, fc, fd); }
             VY = -7500.0f;
             dp->sub++;
         }
         break;
     case 1:
         ppos = func_00145A10(dp);
-        { Sc *c = dp->scp; f32 v = 2000.0f; f32 *q = X40; func_001755A0(q, c->ry, v); }
+        { Sc *c = dp->scp; f32 v = 2000.0f; f32 *q = X40; shSinCosV_Scale(q, c->ry, v); }
         d = VY;
-        VY += 9800.0f * func_00206960();
+        VY += 9800.0f * shGetDT();
         if (d < 0.0f) {
             dp->uC = 0;
             if (VY >= 0.0f) {
@@ -90,48 +90,48 @@ void func_00159310(En *dp) {
         if (pos[1] > ppos[1]) {
             pos[1] = ppos[1];
         }
-        if (ppos[1] - dp->scp->pos[1] < 50.0f && func_00149790(pos)) {
+        if (ppos[1] - dp->scp->pos[1] < 50.0f && enCheckFloor(pos)) {
             d = D_0058B300.x4;
             if (d <= dp->scp->pos[1]) {
-                switch (func_00144A10()) {
+                switch (enGetStage()) {
                 case 2:
-                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(V2001N(0x9D3B, 0x9D33), q, v); }
+                    { f32 v = 1.0f; f32 *q = dp->scp->pos; enSoundCall3D(V2001N(0x9D3B, 0x9D33), q, v); }
                     break;
                 case 3:
-                    { f32 v = 1.0f; f32 *q = dp->scp->pos; func_0014ABC0(V2001N(0x9D46, 0x9D3E), q, v); }
+                    { f32 v = 1.0f; f32 *q = dp->scp->pos; enSoundCall3D(V2001N(0x9D46, 0x9D3E), q, v); }
                     break;
                 }
                 dp->scp->pos[1] = d;
                 X40[1] = 0.0f;
-                func_0015B9B0(dp, 0x1D);
+                enMKNAnimeSet(dp, 0x1D);
                 dp->flags &= 0xFFFF7FFD;
                 dp->u4 = 1;
-                func_00146040(dp);
-                func_00146BD0(dp, 30);
+                enFlagSetRotFloor(dp);
+                enSetTimer(dp, 30);
                 dp->sub++;
             }
         }
         break;
     case 2:
-        if (dp->time == -1 && func_00146C30(dp) <= 0) {
-            func_0015B9B0(dp, 0x17);
-            func_00146070(dp);
-            func_00145ED0(dp);
+        if (dp->time == -1 && enReduceTimer(dp) <= 0) {
+            enMKNAnimeSet(dp, 0x17);
+            enFlagResetRotFloor(dp);
+            enFlagSetMoved(dp);
             
 #ifdef VERSION_2001
-            { f32 fa = 150.0f; f32 fb = 800.0f; f32 fc = 750.0f; func_00145540(dp, fa, fb, fc, 750.0f); }
+            { f32 fa = 150.0f; f32 fb = 800.0f; f32 fc = 750.0f; enSetNewSize(dp, fa, fb, fc, 750.0f); }
 #else
-            { f32 fa = 150.0f; f32 fd = 750.0f; f32 fb = 800.0f; f32 fc = 750.0f; func_00145540(dp, fa, fb, fc, fd); }
+            { f32 fa = 150.0f; f32 fd = 750.0f; f32 fb = 800.0f; f32 fc = 750.0f; enSetNewSize(dp, fa, fb, fc, fd); }
 #endif
 
-            func_001450A0(dp, 100.0f);
-            func_00145FB0(dp);
+            enAddHP(dp, 100.0f);
+            enFlagSetNoDamage(dp);
             dp->sub++;
         }
         break;
     case 3:
         if (dp->time == -1) {
-            func_00145FD0(dp);
+            enFlagResetNoDamage(dp);
             dp->act = 6;
             dp->sub = 0;
         }

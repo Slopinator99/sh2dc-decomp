@@ -2,11 +2,11 @@
 #include "types.h"
 
 #pragma opt_common_subs on
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
+#define ST(n) D_1137720 = (n); ev_s_step = 0
 
 extern volatile u32 D_11377B4;
 extern volatile u32 D_11377FC;
@@ -14,11 +14,11 @@ extern volatile s32 D_1137710;
 extern volatile s32 D_1137708;
 void func_11FF20();
 void func_2794A0();
-s32 func_279410();
-void func_1208A0();
+s32 PlayerEventAnimeSuccessFrame();
+void shCharacterAnimePause();
 s32 func_1B57F0();
-void func_120940();
-s32 func_120A10();
+void shCharacterAnimeRestart();
+s32 shCharacterAnimeIsEnd();
 
 s32 func_01F266C0(void) {
     s32 st;
@@ -36,10 +36,10 @@ s32 func_01F266C0(void) {
             ST(0xD);
             break;
         }
-        if (func_279410() == 0) {
+        if (PlayerEventAnimeSuccessFrame() == 0) {
             break;
         }
-        func_1208A0(PL);
+        shCharacterAnimePause(PL);
         f = D_11377B4;
         if ((f >> 19) & 1) {
             if (!((f >> 18) & 1)) {
@@ -89,10 +89,10 @@ s32 func_01F266C0(void) {
             ST(0xD);
             break;
         }
-        func_120940(PL);
+        shCharacterAnimeRestart(PL);
         ST(1);
     case 1:
-        if (func_120A10(PL) == 0) {
+        if (shCharacterAnimeIsEnd(PL) == 0) {
             break;
         }
         if (D_1137710 != 0) {

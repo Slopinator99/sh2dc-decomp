@@ -17,8 +17,8 @@ typedef struct
   s32 x50;
 } Am;
 s32 *func_002413B0(void);
-s32 func_00184DB0(void *, u8 *, u8 *, Am *, u16);
-s32 func_001888F0(void *d_h, Am *pAMAN, void *pATSM)
+s32 sh2gfw_set_TexToTrasMan(void *, u8 *, u8 *, Am *, u16);
+s32 sh2gfw_Process_AREAtoMAN(void *d_h, Am *pAMAN, void *pATSM)
 {
   s32 tmp;
   s32 *mp;
@@ -27,6 +27,6 @@ s32 func_001888F0(void *d_h, Am *pAMAN, void *pATSM)
   pAMAN->h = d_h;
   pAMAN->a = ((u8 *) d_h) + pAMAN->h->x4;
   pAMAN->b = ((u8 *) d_h) + pAMAN->h->x8;
-  pAMAN->x50 = func_00184DB0(pATSM, pAMAN->a, pAMAN->b, pAMAN, tmp | 0x6000);
+  pAMAN->x50 = sh2gfw_set_TexToTrasMan(pATSM, pAMAN->a, pAMAN->b, pAMAN, tmp | 0x6000);
   return 0;
 }

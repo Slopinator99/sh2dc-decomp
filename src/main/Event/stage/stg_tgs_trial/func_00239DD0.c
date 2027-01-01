@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
 /* EvProgBoxWithKeyOpen (beta debug symbols) */
 extern int D_011444C0;
-void func_00175B70(void *p, int n);
-void func_001B8070(void *p);
-void func_001B8BE0(int a, int b, int c, int d);
+void shQzero(void *p, int n);
+void PictureDraw(void *p);
+void PictureLoadImage(int a, int b, int c, int d);
 
-int func_00239DD0(signed char arg0) {
+int EvProgBoxWithKeyOpen(signed char arg0) {
     struct {
         int a;
         int b;
@@ -26,8 +26,8 @@ int func_00239DD0(signed char arg0) {
         short h42;
     } sp20;
 
-    func_001B8BE0(D_011444C0, 2, -1, -1);
-    func_00175B70(&sp20, 0x44);
+    PictureLoadImage(D_011444C0, 2, -1, -1);
+    shQzero(&sp20, 0x44);
     sp20.a = D_011444C0;
     sp20.b = -1;
     sp20.c = -1;
@@ -45,6 +45,6 @@ int func_00239DD0(signed char arg0) {
     sp20.x10 = 0xB90;
     sp20.x12 = 0xC0;
     sp20.h42 |= 2;
-    func_001B8070(&sp20);
+    PictureDraw(&sp20);
     return 1;
 }

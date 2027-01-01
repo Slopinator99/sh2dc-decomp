@@ -4,7 +4,7 @@
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
 extern s32 D_0058B334;
-s8 *func_001D8F40(s32, s32, void *, void *, s32);
+s8 *CharaWorkCreate(s32, s32, void *, void *, s32);
 void func_0016E290(s8 *dp) {
     s8 *sc;
     s8 *e;
@@ -13,7 +13,7 @@ void func_0016E290(s8 *dp) {
 
     if (D_0058B334 < 12) {
         sc = M2C_FIELD(dp, s8 **, 0x20);
-        e = func_001D8F40(0x202, -1, sc + 0x20, sc + 0x30, (s32)M2C_FIELD(sc, void **, 0x100));
+        e = CharaWorkCreate(0x202, -1, sc + 0x20, sc + 0x30, (s32)M2C_FIELD(sc, void **, 0x100));
         if (e != NULL) {
             w = M2C_FIELD(e, s8 **, 0x1E4);
             w[2] = 7;

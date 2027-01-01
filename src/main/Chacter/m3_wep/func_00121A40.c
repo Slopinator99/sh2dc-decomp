@@ -3,10 +3,10 @@
 #include "version.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_0011ECD0(s8 *);
-s16 func_0011ED50();
-s32 func_0011FFC0();
-void func_001202F0(s8 *, s32, s32, void *, s32);
+s32 shCharacterGetAnimeAdrForPlay(s8 *);
+s16 shCharacterGetModelID();
+s32 SCAnimeTypeSwitch();
+void shCharacterAnimeSet(s8 *, s32, s32, void *, s32);
 extern s32 D_003C12AC;
 extern s32 D_003C12B8;
 extern s32 D_003C12C4;
@@ -18,13 +18,13 @@ extern s32 D_003C1300;
 extern s32 D_003C130C;
 extern s32 D_003C1318;
 
-void func_00121A40(s8 *arg0) {
+void WeaponFunction(s8 *arg0) {
     s32 *var_s0;
 
     switch (*(s32 *)(arg0 + 0x14)) {
     case 0:
-        func_0011FFC0(arg0, 0);
-        switch (func_0011ED50(arg0)) {
+        SCAnimeTypeSwitch(arg0, 0);
+        switch (shCharacterGetModelID(arg0)) {
         case 0x801:
             var_s0 = &D_003C12AC;
             break;
@@ -59,7 +59,7 @@ void func_00121A40(s8 *arg0) {
             break;
 #endif
         }
-        func_001202F0(arg0, 0, 0, var_s0, func_0011ECD0(arg0));
+        shCharacterAnimeSet(arg0, 0, 0, var_s0, shCharacterGetAnimeAdrForPlay(arg0));
         M2C_FIELD(arg0, s32 *, 0x14) += 1;
         break;
     case 1:

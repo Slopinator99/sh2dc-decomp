@@ -5,15 +5,15 @@
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 
 extern s8 *D_00451868;
-void *func_00127530(void);
-void func_00129D10(void *, s8 *, s32, f32);
-void func_00127440(void *, s32);
-void func_00127400(void);
+void *ktVif0PkBufNext(void);
+void MakeApplyClusterPacket(void *, s8 *, s32, f32);
+void ktVif0Send(void *, s32);
+void ktVif0Wait2(void);
 s8 *func_002A69D8(s32);
 void func_002A6E00(void *, s32, s32);
 s32 func_002A7278(void *, s32, s32);
 void func_002BDDA8(s8 *, s8 *, s32 *);
-void func_00129E20(s8 *m, s32 *h, f32 w) {
+void ApplyCluster(s8 *m, s32 *h, f32 w) {
     s8 *buf;
     s32 n;
     s8 *src;
@@ -31,10 +31,10 @@ void func_00129E20(s8 *m, s32 *h, f32 w) {
     while (i < n) {
         c = n - i;
         c = c <= 0xEF ? c : 0xF0;
-        d = func_00127530();
-        func_00129D10(d, src + i * 8, c, w);
-        func_00127440(d, 1);
-        func_00127400();
+        d = ktVif0PkBufNext();
+        MakeApplyClusterPacket(d, src + i * 8, c, w);
+        ktVif0Send(d, 1);
+        ktVif0Wait2();
         d = func_002A69D8(9);
         M2C_FIELD(d, s32 *, 0x80) = 0x3000;
         func_002A6E00(d, 0x11004000, c);

@@ -34,7 +34,7 @@ struct _anon_anime_0
 {
 	float d[4][4];
 };
-void func_00120D20();
+void shCharacterAnimeCounterSet_();
 
 typedef struct {
     u8 pad0[4];
@@ -51,7 +51,7 @@ typedef struct {
     u8 *info;
 } AnimeCtl;
 
-void func_00120D20(SubCharacter *scp, u32 type, s32 counter) {
+void shCharacterAnimeCounterSet_(SubCharacter *scp, u32 type, s32 counter) {
     AnimeCtl *a;
 
     switch (type) {

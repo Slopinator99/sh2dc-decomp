@@ -13,7 +13,7 @@ extern int D_0120D740;
 extern LakeWave D_0120D750[20];
 extern int D_0120D8E0;
 
-void func_00261350(void) {
+void mizTestLakeWaveInit(void) {
     int i;
 
     for (i = 0; i < 20; i++) {

@@ -6,8 +6,8 @@
 /* RODATA: 0x3C21A0 */
 
 typedef int u128 __attribute__((mode(TI)));
-s32 func_001451B0(EnLOCAL_DATA *); s32 func_001515F0(EnLOCAL_DATA *); s32 func_00144AD0(void); void func_00146BD0(EnLOCAL_DATA *, s32); s32 func_00146C30(EnLOCAL_DATA *); void func_00145690(EnLOCAL_DATA *); void func_00148680(f32 *, f32); f32 *func_00145A10(EnLOCAL_DATA *); f32 func_00145B00(EnLOCAL_DATA *); s32 func_00145B50(); f32 func_00145BB0(EnLOCAL_DATA *); s32 func_00145C10(EnLOCAL_DATA *); f32 func_001751B0(f32); f32 func_00146190(f32 *, f32 *); f32 func_001461D0(f32, f32); void func_00147170(f32 *, f32); void func_001755A0(f32 *, f32, f32); void func_00147230(EnLOCAL_DATA *, f32); void func_001456D0(EnLOCAL_DATA *, u8); void func_00145540(EnLOCAL_DATA *, f32, f32, f32, f32); void func_00145F50(EnLOCAL_DATA *); void func_00145F70(EnLOCAL_DATA *); s32 func_001486C0(EnLOCAL_DATA *, f32 *, f32 *);
-void func_00151C90(EnLOCAL_DATA *, s32); void func_00151CE0(EnLOCAL_DATA *, s32); s32 func_00151220(EnLOCAL_DATA *); s32 func_00151190(EnLOCAL_DATA *); s32 func_00151470(EnLOCAL_DATA *, s32); void func_00151430(EnLOCAL_DATA *, s32); s32 func_00151A60(EnLOCAL_DATA *, f32); void func_00152510(EnLOCAL_DATA *); void func_00152660(EnLOCAL_DATA *); f32 func_00152740(); f32 func_001525D0(EnLOCAL_DATA *); void func_00152840(EnLOCAL_DATA *); f32 func_00148F60(EnLOCAL_DATA *, f32 *, f32 *); void func_001524A0(EnLOCAL_DATA *); s32 func_001527A0(void); s32 func_001527F0(void); s32 func_00151C50(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 func_001515F0(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *func_00145A10(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(EnLOCAL_DATA *); s32 enCheckPlayerCondition(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagSetCritical(EnLOCAL_DATA *); void enFlagResetCritical(EnLOCAL_DATA *); s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
+void func_00151C90(EnLOCAL_DATA *, s32); void func_00151CE0(EnLOCAL_DATA *, s32); s32 enEDBGetNearMeat(EnLOCAL_DATA *); s32 enEDBCheckArriveCorner(EnLOCAL_DATA *); s32 enEDBCheckMark(EnLOCAL_DATA *, s32); void enEDBSetMark(EnLOCAL_DATA *, s32); s32 func_00151A60(EnLOCAL_DATA *, f32); void enEDBGetSpeed(EnLOCAL_DATA *); void enEDBGetHoldSpeed(EnLOCAL_DATA *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(EnLOCAL_DATA *); void enEDBAddAfford(EnLOCAL_DATA *); f32 enCheckPath(EnLOCAL_DATA *, f32 *, f32 *); void enEDBAutoRecovery(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 func_00151C50(EnLOCAL_DATA *);
 #define SPOS ((f32 *)((s32)dp->scp + 0x20))
 #define ST(a, s) dp->act = a; dp->sub = s;
 #define XDC (dp->pA0[0x3C])
@@ -18,13 +18,13 @@ void func_00151C90(EnLOCAL_DATA *, s32); void func_00151CE0(EnLOCAL_DATA *, s32)
 #define XE4 (dp->pE4[0])
 #define XA8 (*(s32 *)&dp->pA0[8])
 #define X40 ((f32 *)&dp->p2C[0x14])
-#define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; func_00145540(dp, a, b, c, d); }
-#define TURN func_001751B0(func_00145B00(dp) - dp->scp->ry)
+#define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
+#define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->ry)
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
 }
-f32 *func_001125E0(void); s32 func_001B8E10(void); void func_00176040(u64, s64, s64, s64); void func_001761E0(u64, s64); void func_001760A0(void); void func_001755D0(f32 *, f32 *, f32); void func_0014D130(f32 *, s32, f32, f32); void func_0014D3E0(f32 *, s32, f32, f32, f32); void **func_002647C0(void); void func_0014C910(f32 *, f32 *, f32 *, f32); void func_0014CC60(f32 *, f32, f32 *, f32);
+f32 *GetPlayerInfoForCameraCtrl(void); s32 RoomNameJms(void); void spkOpenDGiftag(u64, s64, s64, s64); void spkCloseOpenDGiftag(u64, s64); void spkCloseGiftag(void); void shRotVectorY(f32 *, f32 *, f32); void enDrawTriangle(f32 *, s32, f32, f32); void enDrawBox(f32 *, s32, f32, f32, f32); void **loadBgCLD_GetLoadedDataAddrList(void); void enDrawWall(f32 *, f32 *, f32 *, f32); void enDrawColumn(f32 *, f32, f32 *, f32);
 extern u8 D_01236269, D_0123626C; extern s32 D_01101BA4, D_004C5AB8, D_004CA0C8, D_004CA0C0[]; extern f32 D_0058B340; extern u64 *D_0064D810; extern EnLOCAL_DATA D_00588F10[];
 typedef struct { u8 u0, u1; s8 p2[0xE]; f32 v[4][4]; } Pl;
 typedef struct { s8 p0[0x10]; f32 v[4]; s8 p20[0xC]; f32 r; } Cl;
@@ -49,9 +49,9 @@ static inline void vsub(register f32 *a, register f32 *b, register f32 *d) {
 static inline void vzero(register f32 *d) {
     asm { sq zero, 0(d) }
 }
-#define TRI(p) if (!(p)->u1) { func_0014C910((p)->v[0], (p)->v[1], mp, rot); func_0014C910((p)->v[1], (p)->v[2], mp, rot); func_0014C910((p)->v[2], (p)->v[0], mp, rot); } else { func_0014C910((p)->v[0], (p)->v[1], mp, rot); func_0014C910((p)->v[1], (p)->v[2], mp, rot); func_0014C910((p)->v[2], (p)->v[3], mp, rot); func_0014C910((p)->v[3], (p)->v[0], mp, rot); }
+#define TRI(p) if (!(p)->u1) { enDrawWall((p)->v[0], (p)->v[1], mp, rot); enDrawWall((p)->v[1], (p)->v[2], mp, rot); enDrawWall((p)->v[2], (p)->v[0], mp, rot); } else { enDrawWall((p)->v[0], (p)->v[1], mp, rot); enDrawWall((p)->v[1], (p)->v[2], mp, rot); enDrawWall((p)->v[2], (p)->v[3], mp, rot); enDrawWall((p)->v[3], (p)->v[0], mp, rot); }
 #define NEAR (absf(vec[0]) <= 750.0f * D_0058B340 && absf(vec[2]) <= 750.0f * D_0058B340)
-void func_0014BAC0(void) {
+void enDrawRadar(void) {
     s64 h2;
     s64 h;
     void **cl_list;
@@ -75,7 +75,7 @@ void func_0014BAC0(void) {
     s32 act;
     s32 n;
 
-    mp = func_001125E0();
+    mp = GetPlayerInfoForCameraCtrl();
     if (D_01236269 == 0 || ((D_01101BA4 >> 6) & 1)) {
         return;
     }
@@ -83,7 +83,7 @@ void func_0014BAC0(void) {
     if (D_01236269 < 3) {
         rot = -mp[5] - 1.5707964f;
     } else {
-        switch (func_001B8E10()) {
+        switch (RoomNameJms()) {
         case 1:
             rot = 3.1415927f;
             break;
@@ -99,12 +99,12 @@ void func_0014BAC0(void) {
             break;
         }
     }
-    func_00176040(h = 0x1000000000008000, c = 0xE, h2 = -2, 0);
+    spkOpenDGiftag(h = 0x1000000000008000, c = 0xE, h2 = -2, 0);
     pp(0x44);
     pp(0x42);
     pp(0x30000);
     pp(0x47);
-    func_001761E0(0xF400000000008000, 0x055555555D105D10);
+    spkCloseOpenDGiftag(0xF400000000008000, 0x055555555D105D10);
     pp(0x46);
     pp(0x3F80000010000000);
     pp(0x74D08790);
@@ -118,16 +118,16 @@ void func_0014BAC0(void) {
     pp(h2 | 0x8C90);
     { h = 0x79D00000; pp(h | 0x8C90); pp(h | 0x8770); }
     pp(h2 | 0x8770);
-    func_001761E0(0x1000000000008000, 0xE);
+    spkCloseOpenDGiftag(0x1000000000008000, 0xE);
     pp(0x009B004D01C70179);
     pp(0x40);
-    func_001760A0();
+    spkCloseGiftag();
     dp = D_00588F10;
     for (i = 0; i < 32; i++, dp++) {
         if (dp->kind != 0 && (*(s32 *)((s32)dp->scp + 4) & 0x10)) {
             { f32 *q = SPOS; vsub(q, mp, vec); }
             if (NEAR) {
-                func_001755D0(vec, vec, rot);
+                shRotVectorY(vec, vec, rot);
                 pr = dp->scp->rot.y + rot;
                 if (*(s32 *)((s32)dp->scp + 0x170) & 2) {
                     c = 0x60101010;
@@ -143,22 +143,22 @@ void func_0014BAC0(void) {
                 case 6:
                 case 9:
                 case 10:
-                    func_0014D130(vec, c, pr, dp->size);
+                    enDrawTriangle(vec, c, pr, dp->size);
                     break;
                 case 7:
-                    func_0014D3E0(vec, c, pr, 1.2f * dp->size, dp->size);
+                    enDrawBox(vec, c, pr, 1.2f * dp->size, dp->size);
                     break;
                 case 8:
-                    func_0014D3E0(vec, c, pr, 0.5f * dp->size, 0.8f * dp->size);
+                    enDrawBox(vec, c, pr, 0.5f * dp->size, 0.8f * dp->size);
                     break;
                 case 11:
-                    { f32 u = 0.8f * dp->size; f32 w = 0.5f * dp->size; func_0014D3E0(vec, c, pr, u, w); }
+                    { f32 u = 0.8f * dp->size; f32 w = 0.5f * dp->size; enDrawBox(vec, c, pr, u, w); }
                     break;
                 case 15:
-                    { f32 k = 100.0f; func_0014D130(vec, c, pr, k); }
+                    { f32 k = 100.0f; enDrawTriangle(vec, c, pr, k); }
                     break;
                 default:
-                    func_0014D130(vec, 0, pr, dp->size);
+                    enDrawTriangle(vec, 0, pr, dp->size);
                     break;
                 case 12:
                     break;
@@ -173,10 +173,10 @@ void func_0014BAC0(void) {
     }
     c = 0x4030FF30;
     vzero(vec);
-    { f32 k = 200.0f; func_0014D130(vec, c, pr, k); }
+    { f32 k = 200.0f; enDrawTriangle(vec, c, pr, k); }
     tgt = 0;
-    list_backup = cl_list = func_002647C0();
-    func_00176040(0x4400000000008000, 0x5D10, -3, 4);
+    list_backup = cl_list = loadBgCLD_GetLoadedDataAddrList();
+    spkOpenDGiftag(0x4400000000008000, 0x5D10, -3, 4);
     while ((ch = *cl_list++)) {
         if (ch->off) {
             continue;
@@ -202,8 +202,8 @@ void func_0014BAC0(void) {
             TRI(pl)
         }
     }
-    func_001760A0();
-    func_00176040(0x6400000000008000, 0x555D10, -3, 4);
+    spkCloseGiftag();
+    spkOpenDGiftag(0x6400000000008000, 0x555D10, -3, 4);
     cl_list = list_backup;
     while ((ch = *cl_list++)) {
         if (ch->off) {
@@ -213,7 +213,7 @@ void func_0014BAC0(void) {
         for (act = 0; act < 16; act++) {
             for (ptr = (s32 *)((s32)ch + ch->c1[act]); *ptr != -1; ptr++) {
                 pl2 = &clmn[*ptr];
-                func_0014CC60(pl2->v, pl2->r, mp, rot);
+                enDrawColumn(pl2->v, pl2->r, mp, rot);
             }
         }
     }
@@ -236,18 +236,18 @@ void func_0014BAC0(void) {
             continue;
         }
 #endif
-        func_0014CC60(D_004C68C0[n][i].v, D_004C68C0[n][i].r, mp, rot);
+        enDrawColumn(D_004C68C0[n][i].v, D_004C68C0[n][i].r, mp, rot);
     }
-    func_001760A0();
+    spkCloseGiftag();
     if (tgt) {
         { f32 *d = vec; f32 *q = (f32 *)((s32)tgt + 0x20); vsub(q, mp, d); }
         if (NEAR) {
-            func_001755D0(vec, vec, rot);
-            func_0014D130(vec, 0x40C030C0, tgt->rot.y + rot, 150.0f);
+            shRotVectorY(vec, vec, rot);
+            enDrawTriangle(vec, 0x40C030C0, tgt->rot.y + rot, 150.0f);
         }
     }
-    func_00176040(0x1000000000008000, 0xE, -5, 0);
+    spkOpenDGiftag(0x1000000000008000, 0xE, -5, 0);
     pp(0x01FF000001FF0000);
     pp(0x40);
-    func_001760A0();
+    spkCloseGiftag();
 }

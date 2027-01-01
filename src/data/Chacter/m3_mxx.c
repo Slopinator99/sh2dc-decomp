@@ -2,7 +2,7 @@
 #include "version.h"
 #include "anime_info.h"
 
-AnimeInfo D_003C877C[10] = {
+AnimeInfo dmxx_anim[10] = {
     { 4101, 9, PAL(2048, 2457), 0, 0, 1 },
     { 4102, 1085, PAL(2048, 2457), 0, 1084, 0 },
     { 4103, 506, PAL(2048, 2457), 0, 505, 0 },

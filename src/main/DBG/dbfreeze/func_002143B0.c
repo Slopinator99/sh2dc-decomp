@@ -10,20 +10,20 @@ typedef struct {
     char pad17[9];
 } PadWork;
 int func_001D0710(void);
-void func_001F1EA0(const char *name);   /* ___dbFlowSetCheckPoint */
+void ___dbFlowSetCheckPoint(const char *name);   /* ___dbFlowSetCheckPoint */
 void func_00192710(int port, int a, void *p);
-void func_001C8E50(PadWork *p);         /* shSysKeyNormalize */
+void shSysKeyNormalize(PadWork *p);         /* shSysKeyNormalize */
 extern unsigned int D_011C1DA0;
 
-void func_002143B0(void) {
+void dbFreeze(void) {
     PadWork pad;
     int cont;
 
     if (func_001D0710() == 1) {
         do {
-            func_001F1EA0("`dbfreeze loop'(dbfreeze.c:14)");
+            ___dbFlowSetCheckPoint("`dbfreeze loop'(dbfreeze.c:14)");
             func_00192710(1, 0, (PadWork *)&pad);
-            func_001C8E50(&pad);
+            shSysKeyNormalize(&pad);
             cont = 1;
             switch (D_011C1DA0) {
             case 0:
@@ -62,6 +62,6 @@ void func_002143B0(void) {
                 break;
             }
         } while (cont);
-        func_001F1EA0("`exit dbfreeze'(dbfreeze.c:44)");
+        ___dbFlowSetCheckPoint("`exit dbfreeze'(dbfreeze.c:44)");
     }
 }

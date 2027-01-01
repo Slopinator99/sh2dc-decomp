@@ -5,12 +5,12 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 a, b, c, d, e; } Ent;
 extern Ent D_01180180[];
 extern s32 D_01180178;
-void func_00221E90(void);
-void func_0021F810(Ent *, s32);
-void func_001D9DF0(Ent *p) {
+void CharaDataBackLoadInit(void);
+void CharaDataLoadDemo(Ent *, s32);
+void CharaAdminBackLoadEnemy(Ent *p) {
     s32 i;
-    func_00221E90();
-    func_0021F810(p, 4);
+    CharaDataBackLoadInit();
+    CharaDataLoadDemo(p, 4);
     D_01180178 = 1;
     for (i = 0; p->a != 0; i++) {
         D_01180180[i].a = p->a;

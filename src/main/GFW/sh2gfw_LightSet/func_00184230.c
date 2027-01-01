@@ -4,9 +4,9 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 a; } Bm;
 extern f32 D_002D6C90[];
-void func_001849F0(f32 *, f32 *, s32); void func_00184B80(f32 *); s32 func_001849B0(void); void func_00183F30(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); s32 func_00183E20(void); void func_00184410(void); s32 func_002841A0(void); s32 func_001B3B40(void);
-void func_00184510(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); s32 func_0017BB80(void); s32 func_00283F90(void); void func_0017BF60(void *, s32); void func_00283F40(void);
-void func_00184230(void *pb) {
+void Get_DemoOrPresetLight(f32 *, f32 *, s32); void Get_DemoOrPresetAmbient(f32 *); s32 sh2gfw_Get_NightOrDay(void); void sh2gfw_setparal3LGT_blk(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); s32 sh2gfw_Check_DemoSpotLight(void); void sh2gfw_Store_SpotLight(void); s32 sh2gfw_Check_JmsSpotOnOff(void); s32 func_001B3B40(void);
+void sh2gfw_setsp1para2LGT_blk(void *, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *); s32 func_0017BB80(void); s32 sh2gfw_Check_MicroCode(void); void kari_sh2gfw_vu_change(void *, s32); void sh2gfw_Set_MicroChange(void);
+void sh2gfw_LightSet_ForBG(void *pb) {
     Bm *b;
     s32 demo;
     f32 pl0[4];
@@ -17,29 +17,29 @@ void func_00184230(void *pb) {
     f32 pc2[4];
     f32 ab[4];
     b = (Bm *)pb;
-    func_001849F0(pl0, pc0, 0);
-    func_001849F0(pl1, pc1, 1);
-    func_001849F0(pl2, pc2, 2);
-    func_00184B80(ab);
-    if (func_001849B0() == 0) {
-        func_00183F30(b, pl0, pl1, pl2, pc0, pc1, pc2, ab);
+    Get_DemoOrPresetLight(pl0, pc0, 0);
+    Get_DemoOrPresetLight(pl1, pc1, 1);
+    Get_DemoOrPresetLight(pl2, pc2, 2);
+    Get_DemoOrPresetAmbient(ab);
+    if (sh2gfw_Get_NightOrDay() == 0) {
+        sh2gfw_setparal3LGT_blk(b, pl0, pl1, pl2, pc0, pc1, pc2, ab);
         return;
     }
-    demo = func_00183E20();
-    func_00184410();
-    if (func_002841A0() && func_001B3B40()) {
-        func_00184510(b, (f32 *)((s8 *)D_002D6C90), pl1, pc1, pl2, pc2, ab);
+    demo = sh2gfw_Check_DemoSpotLight();
+    sh2gfw_Store_SpotLight();
+    if (sh2gfw_Check_JmsSpotOnOff() && func_001B3B40()) {
+        sh2gfw_setsp1para2LGT_blk(b, (f32 *)((s8 *)D_002D6C90), pl1, pc1, pl2, pc2, ab);
     } else if (demo || func_0017BB80() == 0) {
-        if (func_00283F90() == 0) {
-            func_0017BF60(b, 2);
-            func_00283F40();
+        if (sh2gfw_Check_MicroCode() == 0) {
+            kari_sh2gfw_vu_change(b, 2);
+            sh2gfw_Set_MicroChange();
         }
-        func_00184510(b, (f32 *)((s8 *)D_002D6C90), pl1, pc1, pl2, pc2, ab);
+        sh2gfw_setsp1para2LGT_blk(b, (f32 *)((s8 *)D_002D6C90), pl1, pc1, pl2, pc2, ab);
     } else {
-        if (func_00283F90()) {
-            func_0017BF60(b, 1);
-            func_00283F40();
+        if (sh2gfw_Check_MicroCode()) {
+            kari_sh2gfw_vu_change(b, 1);
+            sh2gfw_Set_MicroChange();
         }
-        func_00183F30(b, pl0, pl1, pl2, pc0, pc1, pc2, ab);
+        sh2gfw_setparal3LGT_blk(b, pl0, pl1, pl2, pc0, pc1, pc2, ab);
     }
 }

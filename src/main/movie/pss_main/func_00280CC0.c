@@ -4,15 +4,15 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_0027E660();
-s32 func_0027E690();
-s32 func_002804F0();
-s32 func_00280550();
-s32 func_00281000();
-s32 func_002812E0();
-s32 func_00281360();
-s32 func_002814E0();
-s32 func_00281810();
-s32 func_00282080();
+s32 SignalSemaPss();
+s32 startDisplay();
+s32 endDisplay();
+s32 readMpeg();
+s32 pssMpegFinish();
+s32 pssMpegPlayStart();
+s32 initAll();
+s32 termAll();
+s32 strFileSize();
 extern u32 D_01222E90;
 extern s32 D_01222E94;
 extern s32 D_01222E98;
@@ -26,14 +26,14 @@ extern s32 D_01222EBC;
 extern s8 *D_01222F00;
 extern s32 D_01223400;
 
-u32 func_00280CC0(void) {
+u32 pssMain(void) {
     u32 temp_a0;
 
     temp_a0 = D_01222E90;
     switch (temp_a0) {
     case 0:
         if (D_01222E94 == 1) {
-            func_002814E0(D_01222E98);
+            initAll(D_01222E98);
             D_01222E94 = 0;
             D_01222E90 = 1;
             D_01222EB0 = 0;
@@ -41,14 +41,14 @@ u32 func_00280CC0(void) {
             goto block_6;
         }
         if (D_01222E94 == 3) {
-            func_002814E0(D_01222E98);
+            initAll(D_01222E98);
             D_01222E94 = 0;
             D_01222E90 = 2;
             D_01222EB0 = 0;
             D_01222EAC = 0;
 block_6:
-            D_01222E9C = func_00282080();
-            D_01222EA0 = func_00282080();
+            D_01222E9C = strFileSize();
+            D_01222EA0 = strFileSize();
             D_01222EA4 = 0;
             D_01222EA8 = 0;
             D_01222EAC = 0;
@@ -57,16 +57,16 @@ block_6:
         break;
     case 1:
     case 2:
-        if (func_00281000(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
+        if (readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
             D_01222E90 = 6;
         }
         break;
     case 3:
         if (D_01222E94 == 2) {
             D_01222E90 = 4;
-            func_00281360(temp_a0);
+            pssMpegPlayStart(temp_a0);
         }
-        if (func_00281000(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
+        if (readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
             D_01222E90 = 6;
         }
         break;
@@ -76,9 +76,9 @@ block_6:
         } else if (D_01222E94 == 4) {
             D_01222E90 = 5;
             D_01222EA4 = 1;
-            func_00280550(temp_a0);
+            endDisplay(temp_a0);
         }
-        if (func_00281000(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
+        if (readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
             D_01222E90 = 6;
         }
         break;
@@ -86,26 +86,26 @@ block_6:
         if (D_01222E94 == 5) {
             D_01222E90 = 4;
             D_01222EA4 = 0;
-            func_002804F0(1);
+            startDisplay(1);
         } else if (D_01222E94 == 6) {
             D_01222E90 = 6;
         }
-        if (func_00281000(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
+        if (readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4)) <= 0) {
             D_01222E90 = 6;
         }
         break;
     case 6:
 #ifndef VERSION_2001
         if (func_0027E660(temp_a0) == 0) {
-            func_00281000(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4));
+            readMpeg(&D_01223400, M2C_FIELD(D_01222F00, s32 *, 4));
         } else
 #endif
         {
-            func_002812E0(&D_01223400);
-            func_00281810();
+            pssMpegFinish(&D_01223400);
+            termAll();
             D_01222E90 = 0;
 #ifndef VERSION_2001
-            func_0027E690();
+            SignalSemaPss();
 #endif
         }
         break;

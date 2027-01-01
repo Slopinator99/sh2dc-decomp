@@ -3,24 +3,24 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-s32 func_0011EBE0();
-s32 func_0011EE00();
+s32 SCSetModel();
+s32 shCharacterGetSkeltonNum();
 s32 func_001271B0();
-s8 *func_001821B0(s16);
+s8 *sh2gfw_Get_pMD(s16);
 
-s32 func_001D17A0(s8 *arg0) {
+s32 shCharacter_Manage_SetDataAdresss(s8 *arg0) {
     s8 *temp_v0;
 
     if (arg0 == NULL) {
         return 0;
     }
-    temp_v0 = func_001821B0(M2C_FIELD(arg0, s16 *, 0x10));
+    temp_v0 = sh2gfw_Get_pMD(M2C_FIELD(arg0, s16 *, 0x10));
     if (temp_v0 == NULL) {
         return 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x328) == 0) {
-        func_001271B0(func_0011EE00(M2C_FIELD(arg0, s16 *, 0x10)));
-        func_0011EBE0(arg0, (s8 *)M2C_FIELD(temp_v0, s32 *, 0x10), (s8 *)M2C_FIELD(temp_v0, s32 *, 0x14));
+        func_001271B0(shCharacterGetSkeltonNum(M2C_FIELD(arg0, s16 *, 0x10)));
+        SCSetModel(arg0, (s8 *)M2C_FIELD(temp_v0, s32 *, 0x10), (s8 *)M2C_FIELD(temp_v0, s32 *, 0x14));
         M2C_FIELD(arg0, s32 *, 0x328) = M2C_FIELD(temp_v0, s32 *, 0x10);
         M2C_FIELD(arg0, s32 *, 0x32C) = M2C_FIELD(temp_v0, s32 *, 0x14);
         M2C_FIELD(arg0, s32 *, 0x330) = M2C_FIELD(temp_v0, s32 *, 0x18);

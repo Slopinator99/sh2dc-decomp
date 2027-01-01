@@ -39,9 +39,9 @@ extern volatile FI D_1137700;
 extern volatile s32 D_11444C0;
 extern volatile R4 D_01F273A0[];
 extern volatile P2 D_01F273E0[];
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 
 /* Byte offsets i*8 / i*16 as variables: mwcc colours the newest vreg first (LIFO from simplifygraph), so declaring
    k16 before k8 gives the original's v1 = i*8, v0 = i*16. Field offset is folded into the symbol, as in the original. */
@@ -80,8 +80,8 @@ s32 func_01F25D00(void) {
         D_1137700.i = 0x3F800000;
     }
     a = 128.0f * D_1137700.f;
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70((Msg *)&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero((Msg *)&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -106,6 +106,6 @@ s32 func_01F25D00(void) {
     m.x33 = 1;
     m.x34 = 0x80;
     m.s42 |= 0x20;
-    func_1B8070((Msg *)&m);
+    PictureDraw((Msg *)&m);
     return 1;
 }

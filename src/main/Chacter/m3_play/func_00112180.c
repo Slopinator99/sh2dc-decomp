@@ -7,7 +7,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 m[4][4]; } M; typedef union { M i; f32 m[4][4]; } Mu; typedef struct { f32 x, y, z, w; } F4;
 typedef struct { s8 p[0x10]; M m; } Sk; 
 extern f32 D_003FF760, D_003FF768, D_002D1E80; extern F4 D_003FF840, D_003FF850;
-s32 func_001D0710(void); SubCharacter *func_0011ED60(s32, s64); void func_002BDB88(F4 *, Mu *, F4 *); void func_002BDC48(F4 *, F4 *);
+s32 func_001D0710(void); SubCharacter *shCharacterGetSubCharacter(s32, s64); void func_002BDB88(F4 *, Mu *, F4 *); void func_002BDC48(F4 *, F4 *);
 static inline void cpv(register F4 *s, register F4 *d) {
     asm {
         .set noreorder
@@ -16,7 +16,7 @@ static inline void cpv(register F4 *s, register F4 *d) {
         .set reorder
     }
 }
-void func_00112180(void) {
+void shGetJamesLightPos_Calc_Hand(void) {
     f32 xv;
     f32 yv;
     f32 zv;
@@ -31,9 +31,9 @@ void func_00112180(void) {
     xv = -15.0f;
     yv = 0.0f;
     zv = 13.0f;
-    p = func_0011ED60(0x418, -1);
+    p = shCharacterGetSubCharacter(0x418, -1);
     if (p == 0) {
-        p = func_0011ED60(0x705, -1);
+        p = shCharacterGetSubCharacter(0x705, -1);
     }
     if (p) {
         top = (Sk *)p->sk_top;

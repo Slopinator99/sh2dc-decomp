@@ -4,7 +4,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern SubCharacter *D_003FF780; SubCharacter *func_0011ED60(s32, s32);
+extern SubCharacter *D_003FF780; SubCharacter *shCharacterGetSubCharacter(s32, s32);
 static inline f32 len2(register f32 *a) {
     register f32 r;
     asm {
@@ -18,7 +18,7 @@ static inline f32 len2(register f32 *a) {
     }
     return r;
 }
-SubCharacter *func_00126B50(SubCharacter *s, u32 type) {
+SubCharacter *shBattleGetTargetHuman(SubCharacter *s, u32 type) {
     SubCharacter *p2;
     f32 s2;
     f32 s1;
@@ -29,25 +29,25 @@ SubCharacter *func_00126B50(SubCharacter *s, u32 type) {
     switch (type) {
     case 1:
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-        if ((p2 = func_0011ED60(0x100, -1)) == 0) {
-            p2 = func_0011ED60(0x101, -1);
+        if ((p2 = shCharacterGetSubCharacter(0x100, -1)) == 0) {
+            p2 = shCharacterGetSubCharacter(0x101, -1);
         }
         break;
 #else
         return D_003FF780;
 #endif
     case 2:
-        return func_0011ED60(0x105, -1);
+        return shCharacterGetSubCharacter(0x105, -1);
     default:
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-        p1 = func_0011ED60(0x100, -1);
+        p1 = shCharacterGetSubCharacter(0x100, -1);
         if (p1 == 0) {
-            p1 = func_0011ED60(0x101, -1);
+            p1 = shCharacterGetSubCharacter(0x101, -1);
         }
 #else
         p1 = D_003FF780;
 #endif
-        p2 = func_0011ED60(0x105, -1);
+        p2 = shCharacterGetSubCharacter(0x105, -1);
         if (p1) {
             if (p2) {
                 v1[0] = p1->pos.x - s->pos.x;

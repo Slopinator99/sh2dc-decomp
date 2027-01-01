@@ -20,23 +20,23 @@ typedef struct {
     char pad00[0x10];
     Vec4 pos;           /* 0x10 */
 } PoolElem;
-void *func_0025D1E0(void);                          /* HH_Vif1Packet_Current_Get */
+void *HH_Vif1Packet_Current_Get(void);                          /* HH_Vif1Packet_Current_Get */
 int func_0025B420(void);
-float func_0025B4E0(Vec4 *pos, Vec4 *dir, float *p, float a, float b);
-float func_0025B3D0(float x, float lo, float hi);   /* clamp */
-void func_0025B240(Mat4 *m);                        /* HH_ClassWrapper_WorldScreenMatrix_Get */
+float HH_ClassWrapper_SpotLight_ColorRatio_Calculator(Vec4 *pos, Vec4 *dir, float *p, float a, float b);
+float HH_ClassWrapper_Float_Clamp(float x, float lo, float hi);   /* clamp */
+void HH_ClassWrapper_WorldScreenMatrix_Get(Mat4 *m);                        /* HH_ClassWrapper_WorldScreenMatrix_Get */
 void func_002BDEB0(Mat4 *m);                        /* unit matrix */
 void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
 void func_002BDE08(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
 void func_002BDBB8(Mat4 *d, Mat4 *a, Mat4 *b);      /* mul */
 void func_0025B150(Mat4 *m);                        /* clip matrix */
-void func_0025D480(void);                           /* HH_Vif1PacketBuffer_GifTag_Open */
+void HH_Vif1PacketBuffer_GifTag_Open(void);                           /* HH_Vif1PacketBuffer_GifTag_Open */
 void func_002BCED0(void *pk, int reg, u64 v);
 void func_002BDE38(Vec4 *d, Vec4 *s);               /* copy */
 void func_002BE198(Vec4 *d, Vec4 *s, float lo, float hi);  /* clamp vector */
 void func_002BDE80(int *d, Vec4 *s);                /* float to int */
-int func_0025AEA0(int *xyzf, float *stq, Mat4 *ws, Mat4 *clip, Vec4 *v);
-void func_0025D4E0(void);                           /* HH_Vif1PacketBuffer_GifTag_Close */
+int HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(int *xyzf, float *stq, Mat4 *ws, Mat4 *clip, Vec4 *v);
+void HH_Vif1PacketBuffer_GifTag_Close(void);                           /* HH_Vif1PacketBuffer_GifTag_Close */
 extern Vec4 D_003A62F0[];
 extern Vec4 *D_003A6730[];
 extern float D_0120E350;
@@ -65,16 +65,16 @@ unsigned int func_00278C80(PoolObj *pThis, PoolElem *pElement) {
     float ss;
     float tt;
 
-    pPk = func_0025D1E0();
+    pPk = HH_Vif1Packet_Current_Get();
     pVertex = D_003A62F0;
     pUv = D_003A6730[pThis->uv];
     if (func_0025B420()) {
-        D_0120E350 = func_0025B4E0(&pos, &dir, lwm.m[3], parameter, parameter);
-        D_0120E350 = func_0025B3D0(D_0120E350, 0.2f, 1.0f);
+        D_0120E350 = HH_ClassWrapper_SpotLight_ColorRatio_Calculator(&pos, &dir, lwm.m[3], parameter, parameter);
+        D_0120E350 = HH_ClassWrapper_Float_Clamp(D_0120E350, 0.2f, 1.0f);
     } else {
         D_0120E350 = 0.2f;
     }
-    func_0025B240(&lsm);
+    HH_ClassWrapper_WorldScreenMatrix_Get(&lsm);
     func_002BDEB0(&lwm);
     func_002BDEB0(&scale);
     for (j = 0; j < 3; j++) {
@@ -86,7 +86,7 @@ unsigned int func_00278C80(PoolObj *pThis, PoolElem *pElement) {
     func_002BDBB8(&lsm, &lsm, &lwm);
     func_0025B150(&clip_mat);
     func_002BDBB8(&clip_mat, &clip_mat, &lwm);
-    func_0025D480();
+    HH_Vif1PacketBuffer_GifTag_Open();
     func_002BCED0(pPk, 0, 0x5C);
     func_002BDE38(&Rgba, &pThis->color);
     Rgba.v[3] *= D_0120E350;
@@ -94,7 +94,7 @@ unsigned int func_00278C80(PoolObj *pThis, PoolElem *pElement) {
     func_002BDE80(rgba, &Rgba);
     for (i = 0; i < 4; i++) {
         reg = 4;
-        if (func_0025AEA0(xyzf, &q, &lsm, &clip_mat, &pVertex[i]) != 0) {
+        if (HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(xyzf, &q, &lsm, &clip_mat, &pVertex[i]) != 0) {
             reg = 0xC;
         }
         rq = q;
@@ -107,6 +107,6 @@ unsigned int func_00278C80(PoolObj *pThis, PoolElem *pElement) {
         func_002BCED0(pPk, 2, (u64)*(unsigned int *)&ss | (hi << 32));
         func_002BCED0(pPk, reg, ((s64)(xyzf[2] + 10) << 32) | ((s64)xyzf[0] | ((s64)xyzf[1] << 16)) | ((s64)xyzf[3] << 56));
     }
-    func_0025D4E0();
+    HH_Vif1PacketBuffer_GifTag_Close();
     return 0;
 }

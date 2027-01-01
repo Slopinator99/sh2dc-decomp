@@ -9,7 +9,7 @@ extern s8 *D_003A85B0;
 extern s8 *D_003A85C0;
 extern s8 *D_003A85C8;
 extern s8 *D_003A85D0[8];
-extern s8 D_013CAA80[];
+extern s8 mem_share_ctrl[];
 extern s8 D_0179CA80[];
 
 void ___MemShareReleaseMovie(s32 mode) {
@@ -17,7 +17,7 @@ void ___MemShareReleaseMovie(s32 mode) {
     s32 i;
 
     MemShareClearWorkAddr(mode);
-    D_003A85A0 = p = D_013CAA80;
+    D_003A85A0 = p = mem_share_ctrl;
     D_003A85A8 = p + 0x90000;
     D_003A85B0 = p + 0x282000;
     D_003A85C0 = p + 0x342000;

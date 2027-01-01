@@ -1,13 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_00175B70();
-s32 func_0017E180();
-s32 func_001B8070(void *);
-s32 func_001B8BE0();
+s32 shQzero();
+s32 sh2gfw_Black_Clear();
+s32 PictureDraw(void *);
+s32 PictureLoadImage();
 s32 func_001EC130();
 
-void func_00219CA0(s8 arg0) {
+void MemoPictureBaseDraw(s8 arg0) {
     struct {
         s32 a;
         s32 b;
@@ -21,9 +21,9 @@ void func_00219CA0(s8 arg0) {
         s16 h42;
     } sp20;
 
-    func_0017E180();
-    func_001B8BE0(func_001EC130(), 0, -1, -1);
-    func_00175B70(&sp20, 0x44);
+    sh2gfw_Black_Clear();
+    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    shQzero(&sp20, 0x44);
     sp20.a = func_001EC130();
     sp20.b = -1;
     sp20.c = -1;
@@ -33,5 +33,5 @@ void func_00219CA0(s8 arg0) {
     sp20.c2D = arg0;
     sp20.c2E = arg0;
     sp20.h42 |= 0x10;
-    func_001B8070(&sp20);
+    PictureDraw(&sp20);
 }

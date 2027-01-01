@@ -6,7 +6,7 @@ typedef struct { f32 m[4][4]; } Mtx;
 typedef struct { u32 id; s32 p4; Mtx *mtx; s32 *tex; u128 unk10; s32 unk20, unk24; s32 p28[2]; Mtx m[1]; } Work;
 typedef struct { s32 p0[2]; u32 mofs, n; s32 p10[15]; u32 ntex; } Model;
 void func_002BDE48(Mtx *, Mtx *);
-void func_0012AB10(void *model_, void *work_) {
+void Model3InitWork(void *model_, void *work_) {
     Model *model;
     Work *work;
     s32 size;

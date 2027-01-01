@@ -14,7 +14,7 @@ static inline void cpv(register V4 *s, register V4 *d) {
 }
 typedef struct { s32 id; s32 p4[3]; V4 pos; f32 vol; s16 room; u8 on, bank; s16 p28, x2A; f32 time; f32 fade; s32 p34[3]; } Se;
 extern Se D_010F1A70[4]; extern SubCharacter *D_003FF780; extern s32 D_01101B84, D_01101B88; extern V4 D_002E1C60;
-s32 func_001B8E10(void); void func_0019A640(s32); f32 func_00206960(void); s32 func_00198FA0(s32, f32, V4 *, s32);
+s32 RoomNameJms(void); void SeStop(s32); f32 shGetDT(void); s32 SeCallPosChange(s32, f32, V4 *, s32);
 static inline f32 maxf(register f32 a, register f32 b) {
     asm {
         max.s a, a, b
@@ -30,14 +30,14 @@ static inline f32 minf(register f32 a, register f32 b) {
 static inline f32 clampf(f32 v, f32 lo, f32 hi) {
     return v < lo ? lo : (v > hi ? hi : v);
 }
-void func_00199CF0(void) {
+void Se2dManager(void) {
     s32 room;
     s32 i;
     f32 volume;
     s32 ret;
 
     if (D_003FF780) {
-        room = func_001B8E10();
+        room = RoomNameJms();
     } else {
         room = 0;
     }
@@ -46,7 +46,7 @@ void func_00199CF0(void) {
             continue;
         }
         if (D_01101B84 == 0xF && D_01101B88 == 4 && room && room != D_010F1A70[i].room) {
-            func_0019A640(D_010F1A70[i].id);
+            SeStop(D_010F1A70[i].id);
             continue;
         }
         if (room == 0xA7 && D_010F1A70[i].id == 0x44C6) {
@@ -80,18 +80,18 @@ void func_00199CF0(void) {
             break;
         }
         if (D_010F1A70[i].fade > volume) {
-            D_010F1A70[i].fade = maxf(D_010F1A70[i].fade - func_00206960() / 2.0f, volume);
+            D_010F1A70[i].fade = maxf(D_010F1A70[i].fade - shGetDT() / 2.0f, volume);
         } else if (D_010F1A70[i].fade < volume) {
-            D_010F1A70[i].fade = minf(D_010F1A70[i].fade + func_00206960() / 2.0f, volume);
+            D_010F1A70[i].fade = minf(D_010F1A70[i].fade + shGetDT() / 2.0f, volume);
         }
         if (D_010F1A70[i].on) {
-            ret = func_00198FA0(D_010F1A70[i].id, D_010F1A70[i].vol * D_010F1A70[i].fade, &D_010F1A70[i].pos, D_010F1A70[i].x2A);
+            ret = SeCallPosChange(D_010F1A70[i].id, D_010F1A70[i].vol * D_010F1A70[i].fade, &D_010F1A70[i].pos, D_010F1A70[i].x2A);
         } else {
-            ret = func_00198FA0(D_010F1A70[i].id, D_010F1A70[i].vol * D_010F1A70[i].fade, 0, D_010F1A70[i].x2A);
+            ret = SeCallPosChange(D_010F1A70[i].id, D_010F1A70[i].vol * D_010F1A70[i].fade, 0, D_010F1A70[i].x2A);
         }
         if (ret == -1) {
-            func_0019A640(D_010F1A70[i].id);
+            SeStop(D_010F1A70[i].id);
         }
-        D_010F1A70[i].time += func_00206960();
+        D_010F1A70[i].time += shGetDT();
     }
 }

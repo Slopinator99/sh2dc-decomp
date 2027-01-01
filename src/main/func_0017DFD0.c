@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
-extern u32 D_002D6E40; extern s8 D_00E794C0[];
+extern u32 D_002D6E40; extern s8 Env_ctl[];
 #define RND (sd = sd * m + c)
 void func_0017DFD0(void) {
     u32 sd;
@@ -27,7 +27,7 @@ void func_0017DFD0(void) {
     while (*(volatile u32 *)0x1000D000 & 0x100) {
     }
     *(volatile u32 *)0x1000D020 = 0x400;
-    *(volatile u32 *)0x1000D010 = (u32)D_00E794C0;
+    *(volatile u32 *)0x1000D010 = (u32)Env_ctl;
     *(volatile u32 *)0x1000D080 = 0;
     *(volatile u32 *)0x1000D000 = 0x100;
     while (*(volatile u32 *)0x1000D000 & 0x100) {

@@ -17,7 +17,7 @@ typedef struct {
     s8 pad4[0xC];
     f32 p10[4];
 } EyeHit;
-void func_0013BC60(EyeHit *, f32 *, f32 *);
+void clCheckHitEyesOnlyWall(EyeHit *, f32 *, f32 *);
 extern EyeHit D_0058B2F0;
 
 #pragma peephole off
@@ -50,7 +50,7 @@ f32 func_001490E0(Enemy *e, register f32 *p1, register f32 *p2) {
         b[1] = y;
         a[1] = y;
     }
-    func_0013BC60(h, a, b);
+    clCheckHitEyesOnlyWall(h, a, b);
     if (h->hit == 1) {
         pa = a;
         q = V2001(h->p10, (f32 *)h);

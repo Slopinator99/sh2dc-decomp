@@ -26,7 +26,7 @@ extern s32 D_003A7ED8;
 extern s32 D_003A7EDC;
 extern s32 D_003A7EE0;
 
-void func_00283D20(void) {
+void sh2gfw_ALLInit_SpotMan(void) {
     D_003A7EA0 = 0;
     D_003A7EA2 = 0;
     D_003A7EA4 = 0;

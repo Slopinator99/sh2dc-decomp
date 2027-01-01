@@ -4,15 +4,15 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 typedef struct { float v[5]; } T5F;
-int func_00144AD0();    /* enGetMode */
+int enGetMode();    /* enGetMode */
 extern T5F D_00376F30;
 
-float func_00223EB0(EnLOCAL_DATA *e) {
+float enARMGetMoveSpeed(EnLOCAL_DATA *e) {
     T5F t = D_00376F30;
     float s;
     float k;
 
-    s = t.v[func_00144AD0()];
+    s = t.v[enGetMode()];
     s *= 0.6f + e->scp->battle.hp_rate / 250.0f;
     if (!(e->p_dist <= 5000.0f)) {
         s *= 4.0f;

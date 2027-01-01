@@ -4,7 +4,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern EnLOCAL_DATA D_00588F10[];
-void func_0014B8F0(s32 event, s32 id) {
+void enEventDriven(s32 event, s32 id) {
     s32 i;
     EnLOCAL_DATA *dp;
     dp = D_00588F10;

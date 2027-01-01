@@ -24,7 +24,7 @@ extern McWork *D_011F3300;
 extern int D_011F3310;
 void func_00225270(signed char kind, signed char id, short arg);
 
-void func_0022C110(signed char slot, signed char file, signed char x) {
+void mcDeleteData(signed char slot, signed char file, signed char x) {
     McWork *w;
     int i;
 

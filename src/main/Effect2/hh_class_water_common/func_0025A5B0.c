@@ -2,7 +2,7 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-void func_0025A5B0(s32 arg0, u32 arg1) {
+void HH_Class_WaterCommon_WaveElement_Time_Count(s32 arg0, u32 arg1) {
     f32 temp_f1;
     u32 var_a3;
     s8 *temp_a2;

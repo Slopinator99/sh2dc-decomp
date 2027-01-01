@@ -6,7 +6,7 @@ extern s32 D_002D6E00; typedef struct { u32 w[8]; u64 d[2]; } Pq; extern Pq D_00
 static inline void st(s32 *p, s32 v) {
     *p = v;
 }
- void func_0018EF10(void *);
+ void d1cSend(void *);
 void func_0017C640(void) {
     union { s32 w; u8 b[4]; } c;
 
@@ -21,5 +21,5 @@ void func_0017C640(void) {
     D_0064DDA0.w[4] = 0x8001;
     D_0064DDA0.d[1] = 0x3D;
     D_0064DDA0.d[0] = c.w;
-    func_0018EF10(&D_0064DDA0);
+    d1cSend(&D_0064DDA0);
 }

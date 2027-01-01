@@ -2,7 +2,7 @@
 #include "version.h"
 #include "anime_info.h"
 
-AnimeInfo D_003C8590[14] = {
+AnimeInfo arm_anim[14] = {
     { 0, 0, 0, 0, 0, 0 },
     { 5251, 49, PAL(2048, 2457), 0, 48, 1 },
     { 5252, 17, PAL(2048, 2457), 49, 65, 0 },

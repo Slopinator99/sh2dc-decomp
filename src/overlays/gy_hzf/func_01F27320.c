@@ -39,9 +39,9 @@ extern volatile P2 D_01F29950[][4];
 extern volatile B4 D_01F29920[];
 extern volatile P3 D_01F29A30[];
 extern volatile R4 D_01F299E0[];
-void func_1B8BE0(s32, s32, s32, s32);
-void func_175B70(Msg *, s32);
-void func_1B8070(Msg *);
+void PictureLoadImage(s32, s32, s32, s32);
+void shQzero(Msg *, s32);
+void PictureDraw(Msg *);
 
 #define K128(k) { s32 _i = 0x43000000; asm { mtc1 _i, k } }
 
@@ -52,8 +52,8 @@ void func_01F27320(void) {
     f32 z;
     f32 f;
 
-    func_1B8BE0(D_11444C0, 2, -1, -1);
-    func_175B70((Msg *)&m, 0x44);
+    PictureLoadImage(D_11444C0, 2, -1, -1);
+    shQzero((Msg *)&m, 0x44);
     m.a = D_11444C0;
     m.b = -1;
     m.c = -1;
@@ -79,7 +79,7 @@ void func_01F27320(void) {
         m.x33 = 1;
         m.x34 = 0x80;
         m.s42 |= 0x20;
-        func_1B8070((Msg *)&m);
+        PictureDraw((Msg *)&m);
         for (i = 0; i < 4; i++) {
             k = D_1137C3C[i];
             m.r0 = D_01F29950[k][i].x;
@@ -100,7 +100,7 @@ void func_01F27320(void) {
             m.x33 = 1;
             m.x34 = 0x80;
             m.s42 |= 0x20;
-            func_1B8070((Msg *)&m);
+            PictureDraw((Msg *)&m);
         }
     }
     f = D_01F29C30;
@@ -124,7 +124,7 @@ void func_01F27320(void) {
         m.x33 = 1;
         m.x34 = 0x80;
         m.s42 |= 0x20;
-        func_1B8070((Msg *)&m);
+        PictureDraw((Msg *)&m);
     }
     f = D_01F29C28;
     asm { mtc1 zero, z }
@@ -148,7 +148,7 @@ void func_01F27320(void) {
             m.x33 = 1;
             m.x34 = 0x80;
             m.s42 |= 0x20;
-            func_1B8070((Msg *)&m);
+            PictureDraw((Msg *)&m);
         }
     }
 }

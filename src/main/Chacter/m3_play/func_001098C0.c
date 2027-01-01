@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned lo
 typedef float f32; typedef double f64;
 typedef struct { f32 f[4]; f32 a[4]; f32 b[4]; } Col; typedef struct { f32 v[V2001(10, 8)][2][4]; } __attribute__((aligned(16))) Tb;
 extern Tb D_002D1B50; extern SubCharacter *D_003FF780; extern u8 D_003FFCAC, D_003FF7F0, D_003FFCB7, D_003FF7E4; extern s8 D_003FFCB6;
-static void func_001092D0(Col *mov, Col *atk, f32 *mov_z, f32 *atk_z) {
+static void PlayerSetColumn_SetTarget(Col *mov, Col *atk, f32 *mov_z, f32 *atk_z) {
     s32 wep = D_003FFCAC - 1;
     Tb tb = D_002D1B50;
 
@@ -97,15 +97,15 @@ static void func_001092D0(Col *mov, Col *atk, f32 *mov_z, f32 *atk_z) {
 }
 typedef struct { u8 p[0x24]; f32 x24; u8 q[0x7C]; f32 xA4, xA8; } Sc9;
 extern u8 D_003FFCBA; extern s32 D_003FF980; extern Col D_003FFA40, D_003FFA70;
-void func_00109030(Sc9 *); void func_00109670(Col *, Col *, f32 *, f32 *); void PlayerSetHeightDummy(void); void func_00135110(Col *, Col *, Sc9 *, void (*)(void));
+void PlayerSetHeight(Sc9 *); void PlayerSetColumn_CloseToTarget(Col *, Col *, f32 *, f32 *); void PlayerSetHeightDummy(void); void clSetCharaHitColumn(Col *, Col *, Sc9 *, void (*)(void));
 extern f32 D_003FFA54, D_003FFA64;
-void func_001098C0(Sc9 *sc) {
-    Col mov; Col atk; f32 mz = 0.0f; f32 az = 0.0f; u8 c = D_003FFCBA; if ((c == 0 || c == 3) && D_003FFCB7 == 0) func_00109030(sc);
-    func_001092D0(&mov, &atk, &mz, &az);
-    func_00109670(&mov, &atk, &mz, &az);
+void PlayerSetHitColumn(Sc9 *sc) {
+    Col mov; Col atk; f32 mz = 0.0f; f32 az = 0.0f; u8 c = D_003FFCBA; if ((c == 0 || c == 3) && D_003FFCB7 == 0) PlayerSetHeight(sc);
+    PlayerSetColumn_SetTarget(&mov, &atk, &mz, &az);
+    PlayerSetColumn_CloseToTarget(&mov, &atk, &mz, &az);
     if (D_003FFCB7 < 2) {
-        if (D_003FF980 == 1) func_00135110(&D_003FFA40, &D_003FFA70, sc, PlayerSetHeightDummy);
-        else func_00135110(&D_003FFA40, &D_003FFA70, sc, 0);
+        if (D_003FF980 == 1) clSetCharaHitColumn(&D_003FFA40, &D_003FFA70, sc, PlayerSetHeightDummy);
+        else clSetCharaHitColumn(&D_003FFA40, &D_003FFA70, sc, 0);
     }
     sc->xA8 = 0.5f * (D_003FFA54 + D_003FFA64);
     sc->xA4 = sc->x24 + -830.0f;

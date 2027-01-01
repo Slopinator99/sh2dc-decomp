@@ -6,13 +6,13 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 p0; u16 unk2; s32 p4[2]; f32 a, b; s8 p14[0xC]; u8 st, ed; s8 p22[2]; } T;
 typedef struct { u16 id; s16 atk; void *scp; s32 p8[2]; f32 a[4], b[4], c[4], d[4]; } Que;
 extern T D_003C1360[];
-void func_00123EB0(SubCharacter *, u16, f32 *, f32 *); void func_00137CB0(Que *); void func_002BDE38(f32 *, f32 *);
-void func_001248D0(SubCharacter *s, u16 atk) {
+void shGetEnemyAttackStartPos(SubCharacter *, u16, f32 *, f32 *); void clBattleAddQue(Que *); void func_002BDE38(f32 *, f32 *);
+void shBattleAttackByEnemyHug(SubCharacter *s, u16 atk) {
     f32 pos[4];
     f32 vec[4];
     Que que;
 
-    func_00123EB0(s, atk, pos, vec);
+    shGetEnemyAttackStartPos(s, atk, pos, vec);
     que.d[0] = pos[0] + vec[0] * D_003C1360[atk].b;
     que.d[1] = pos[1] + vec[1] * D_003C1360[atk].b;
     que.d[2] = pos[2] + vec[2] * D_003C1360[atk].b;
@@ -29,7 +29,7 @@ void func_001248D0(SubCharacter *s, u16 atk) {
     que.id = D_003C1360[atk].unk2;
     que.scp = s;
     if (s->battle.prev_atk_pos[3]) {
-        func_00137CB0(&que);
+        clBattleAddQue(&que);
     }
     func_002BDE38((f32 *)&s->battle.prev_atk_pos, que.d);
 }

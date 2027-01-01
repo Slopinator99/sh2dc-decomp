@@ -3,14 +3,14 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 s32 func_001E9DF0();
-s32 func_002821F0();
-s32 func_00282270();
+s32 setD3_CHCR();
+s32 setD4_CHCR();
 s32 func_002A9060();
 
-s32 func_00282900(s8 *arg0) {
+s32 viBufStopDMA(s8 *arg0) {
     func_002A9060(M2C_FIELD(arg0, s32 *, 0x40));
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    func_00282270(5);
+    setD4_CHCR(5);
     M2C_FIELD(arg0, s32 *, 0x1C) = *(volatile s32 *)0x1000B410;
     M2C_FIELD(arg0, s32 *, 0x20) = *(volatile s32 *)0x1000B430;
     M2C_FIELD(arg0, s32 *, 0x24) = *(volatile s32 *)0x1000B420;
@@ -19,7 +19,7 @@ s32 func_00282900(s8 *arg0) {
         volatile s32 *p = (volatile s32 *)0x10002010;
         if (!(*p & 0xF0)) break;
     } while (1);
-    func_002821F0(0);
+    setD3_CHCR(0);
     M2C_FIELD(arg0, s32 *, 0x2C) = *(volatile s32 *)0x1000B010;
     M2C_FIELD(arg0, s32 *, 0x30) = *(volatile s32 *)0x1000B020;
     M2C_FIELD(arg0, s32 *, 0x34) = *(volatile s32 *)0x1000B000;

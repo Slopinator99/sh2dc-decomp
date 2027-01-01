@@ -85,18 +85,18 @@ struct Object_Instance
 	Object_Instance* pPrev;
 	Object_Instance* pNext;
 };
-Object_Instance* func_0024B160();
-unsigned int func_0024B550();
-unsigned int func_0024BC80();
+Object_Instance* Instance_Search_from_InstanceHandle();
+unsigned int InstanceHierarchyTable_DesignateInstance_Initialize();
+unsigned int Object_Group_InstanceTable_DesignateInstanceHandleAttach_Initialize();
 
-u32 func_0024BC80(Object_Group_Infomeation *pInfo, u32 hInstance) {
+u32 Object_Group_InstanceTable_DesignateInstanceHandleAttach_Initialize(Object_Group_Infomeation *pInfo, u32 hInstance) {
     Object_Instance *temp_v0;
     u32 var_v0;
 
     var_v0 = 0;
     if (hInstance != 0) {
-        temp_v0 = func_0024B160(pInfo);
-        /* func_0024B550(&pInfo->x10, pInfo->x4 + temp_v0->Element.Class_Descriptor * 16, temp_v0),
+        temp_v0 = Instance_Search_from_InstanceHandle(pInfo);
+        /* InstanceHierarchyTable_DesignateInstance_Initialize(&pInfo->x10, pInfo->x4 + temp_v0->Element.Class_Descriptor * 16, temp_v0),
          * with pInfo still in a0 (the original keeps it across the same-file call). */
         asm {
             .word 0x8C430000 /* lw v1, 0(v0) */
@@ -106,7 +106,7 @@ u32 func_0024BC80(Object_Group_Infomeation *pInfo, u32 hInstance) {
             .word 0x24840010 /* addiu a0, a0, 0x10 */
             .word 0x70403628 /* move a2, v0 */
         }
-        var_v0 = func_0024B550();
+        var_v0 = InstanceHierarchyTable_DesignateInstance_Initialize();
     }
     return var_v0;
 }

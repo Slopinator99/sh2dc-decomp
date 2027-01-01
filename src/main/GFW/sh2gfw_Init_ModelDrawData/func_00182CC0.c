@@ -12,7 +12,7 @@ s32 func_001EA410();
 extern s32 D_00E56400;
 
 #ifdef VERSION_2001
-/* Check_RevChara, from the same original file (func_00182C50.c); dropped after compiling (tools/mwcc_post.py) */
+/* Check_RevChara, from the same original file (Check_RevChara.c); dropped after compiling (tools/mwcc_post.py) */
 static int callee_Check_RevChara(int a0) {
     if (a0 < V2001S(0x12F, 0x12F, 0x12E)) {
         return 1;

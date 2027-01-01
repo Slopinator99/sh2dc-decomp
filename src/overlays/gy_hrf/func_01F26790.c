@@ -5,7 +5,7 @@ typedef struct { __int128 v; } Q16;
 void func_11FF20();
 void func_2794A0();
 s32 func_1B57F0();
-void func_198B10(s32, Q16 *, s32, f32);
+void SeCallPos(s32, Q16 *, s32, f32);
 extern Q16 D_01F27470;
 
 s32 func_01F26790(void) {
@@ -22,7 +22,7 @@ s32 func_01F26790(void) {
         src = &D_01F27470;
         pq = &q;
         *pq = *src;
-        func_198B10(0x4A4B, pq, 0, 1.0f);
+        SeCallPos(0x4A4B, pq, 0, 1.0f);
         *(volatile s32 *)0x01137720 = 0xA;
         *(volatile s32 *)0x01137718 = 0;
     case 0xA:

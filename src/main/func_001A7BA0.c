@@ -4,7 +4,7 @@
 
 int func_001A7B20();
 int func_001AEFD0(double x, double lo, double hi);
-int func_001BDA30();
+int DramaDemoNumber();
 s32 func_002C1DF0(f32);
 extern int D_01137720;
 extern float D_01144FB0;
@@ -12,8 +12,8 @@ extern float D_01144FB0;
 s32 func_001A7BA0(void) {
     s32 temp_v0;
 
-    if (func_001BDA30() != 0) {
-        temp_v0 = func_001BDA30();
+    if (DramaDemoNumber() != 0) {
+        temp_v0 = DramaDemoNumber();
         switch (temp_v0) {
         case 0x44:
             if (!(D_01144FB0 <= 1650.0f) && (D_01144FB0 <= 1773.5f)) {

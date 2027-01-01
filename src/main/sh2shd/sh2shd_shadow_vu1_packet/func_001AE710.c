@@ -41,7 +41,7 @@ struct SHADOW_PACKET_BUF
 };
 void func_001AEA90();
 
-void func_001AE710(DROP_SHADOW_MICRO_FRAME *mic, SHADOW_PACKET_BUF *packbuf, u32 *rawdata) {
+void drop_shadow_add_micro2kick_packet(DROP_SHADOW_MICRO_FRAME *mic, SHADOW_PACKET_BUF *packbuf, u32 *rawdata) {
     Q_WORDDATA *temp_s0;
 
     temp_s0 = packbuf->curr;

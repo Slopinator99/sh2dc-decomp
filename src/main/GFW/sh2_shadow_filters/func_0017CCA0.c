@@ -1,7 +1,7 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 
-char *func_0017CCA0(u128 *a0, int a1, char *p) {
+char *shdw_fill_Work(u128 *a0, int a1, char *p) {
     *(u128 *)p = 0;
     *(int *)p = 0x1000000B;
     *(u64 *)(p + 0x10) = ((u64)(unsigned int)(a1 | 6) << 47) | 0x5000400000008001ULL;

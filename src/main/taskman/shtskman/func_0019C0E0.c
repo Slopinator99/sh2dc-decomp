@@ -9,9 +9,9 @@ typedef struct T {
     struct T *next;
 } T;
 
-T *func_0019C090(T *);
+T *shTSKCutTask(T *);
 
-void func_0019C0E0(s32 arg0) {
+void shTSKExecuteTask(s32 arg0) {
     T *p;
     T **list;
 
@@ -20,7 +20,7 @@ void func_0019C0E0(s32 arg0) {
 
     while (p != *list) {
         if (p->func == NULL) {
-            p = func_0019C090(p);
+            p = shTSKCutTask(p);
         } else {
             p->func(p);
             p = p->next;

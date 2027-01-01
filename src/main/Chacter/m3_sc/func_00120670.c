@@ -2,9 +2,9 @@
 #include "types.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_00100230();
+s32 shCharacterStayModelExecNthParts();
 
-void func_00120670(s8 *arg0, s32 arg1, s32 arg2, s8 *arg3) {
+void shCharacterStayObjectNthPartsSet(s8 *arg0, s32 arg1, s32 arg2, s8 *arg3) {
     s32 var_v1;
     s8 *var_s0;
 
@@ -15,7 +15,7 @@ void func_00120670(s8 *arg0, s32 arg1, s32 arg2, s8 *arg3) {
         var_s0 = M2C_FIELD(var_s0, s8 **, 0);
         var_v1 += 1;
     }
-    func_00100230(var_s0, arg2, arg3);
+    shCharacterStayModelExecNthParts(var_s0, arg2, arg3);
     M2C_FIELD(var_s0, f32 *, 0xC4) = M2C_FIELD(arg3, f32 *, 0);
     M2C_FIELD(var_s0, f32 *, 0xC8) = M2C_FIELD(arg3, f32 *, 4);
     M2C_FIELD(var_s0, f32 *, 0xCC) = M2C_FIELD(arg3, f32 *, 8);

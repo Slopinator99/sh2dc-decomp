@@ -2,7 +2,7 @@
 #include "version.h"
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
-s32 func_2145D0();
+s32 EFCTDelRainDrop();
 extern s32 D_01F27794;
 
 s32 func_01F25B10(void) {
@@ -13,6 +13,6 @@ s32 func_01F25B10(void) {
     M2C_FIELD(temp_v0, f32 *, 0x164) = M2C_FIELD(temp_v0, f32 *, 0x168);
 #endif
     D_01F27794 = 0xF;
-    func_2145D0();
+    EFCTDelRainDrop();
     return 1;
 }

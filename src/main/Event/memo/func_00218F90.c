@@ -20,17 +20,17 @@ extern int D_01101B98;
 extern int D_01101B9C;
 extern int D_011F1EB0;
 extern int D_011F1EA8;
-extern int D_011F1EB8;
+extern int data_pic_etc_p_memo_tex;
 extern char D_011C1E80[];
 int func_001D1100(int port, unsigned long long mask);
 int func_001D1160(int port, int mask);
-void func_00219CA0(int a);                  /* MemoPictureBaseDraw */
-void func_001BE010(void);                   /* fontClear */
-void func_001BEEC0(char *f, unsigned short n, int x, int y);   /* fontPrintStrNum */
-void func_00219D50(short n, int y);         /* MemoSelectBarDraw */
-void func_001C18D0(unsigned char a);        /* fontSetAlpha */
+void MemoPictureBaseDraw(int a);                  /* MemoPictureBaseDraw */
+void fontClear(void);                   /* fontClear */
+void fontPrintStrNum(char *f, unsigned short n, int x, int y);   /* fontPrintStrNum */
+void MemoSelectBarDraw(short n, int y);         /* MemoSelectBarDraw */
+void fontSetAlpha(unsigned char a);        /* fontSetAlpha */
 
-void func_00218F90(void) {
+void MemoSelect(void) {
     MemoItem list[V2001(60, 56)];
     int n;
     int y;
@@ -79,16 +79,16 @@ void func_00218F90(void) {
             D_011F1EA8 = -3;
         }
     }
-    D_011F1EB8 = list[D_011F1EB0].idx;
-    func_00219CA0(0x60);
-    func_001BE010();
+    data_pic_etc_p_memo_tex = list[D_011F1EB0].idx;
+    MemoPictureBaseDraw(0x60);
+    fontClear();
     if (n < 12) {
         for (i = 0; i < n; i++) {
             y = 0x100 - n * 16 + i * 32;
             p = &list[i].name;
-            func_001BEEC0(D_011C1E80, *p, 0x100, y);
+            fontPrintStrNum(D_011C1E80, *p, 0x100, y);
             if (i == D_011F1EB0) {
-                func_00219D50(*p, y);
+                MemoSelectBarDraw(*p, y);
             }
         }
     } else {
@@ -118,11 +118,11 @@ void func_00218F90(void) {
                 a = 0x10;
                 break;
             }
-            func_001C18D0(a);
+            fontSetAlpha(a);
             q = &list[j].name;
-            func_001BEEC0(D_011C1E80, *q, 0x100, y);
+            fontPrintStrNum(D_011C1E80, *q, 0x100, y);
             if (j == D_011F1EB0) {
-                func_00219D50(*q, y);
+                MemoSelectBarDraw(*q, y);
             }
         }
     }

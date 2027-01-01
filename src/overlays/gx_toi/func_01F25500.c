@@ -5,24 +5,24 @@
 #define PS (*(s32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 typedef struct { __int128 v; } Q16;
-void func_25D940();
-void func_21F810();
-void func_1D9AD0();
+void FcRead();
+void CharaDataLoadDemo();
+void CharaAdminPlayableDisplay();
 void func_11FEC0();
-void func_1F0D00(s32, f32);
-void func_1B7250();
-s32 func_1B7350();
-s32 func_27DBA0();
-void func_1B7410();
-void func_1F0F60();
-s32 func_1BACC0();
-s32 func_11ED60();
-void func_1D8F40();
-void func_1D16A0();
-void func_2219D0();
-void func_19CED0();
-void func_120FB0(f32, s32, Q16 *);
-void func_120EC0();
+void ScreenEffectFadeStart(s32, f32);
+void EvSubMovieReady();
+s32 EvSubMovieStart();
+s32 movieGetLastExitStatus();
+void EvSubMovieEnd();
+void ScreenEffectFadeStop();
+s32 DramaDemoMain();
+s32 shCharacterGetSubCharacter();
+void CharaWorkCreate();
+void shCharacter_Manage_Delete();
+void CharaDataDeleteOne();
+void vcReturnPreAutoCamWork();
+void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterPlayerModelToPlayable();
 extern s32 D_127AA80;
 extern s32 D_3D13B8;
 extern s32 D_01F26640;
@@ -46,55 +46,55 @@ s32 func_01F25500(void) {
     switch (temp_v1) {
     case 0:
         b = &D_127AA80;
-        func_25D940(&D_3D13B8, b);
-        func_21F810(&D_01F26640, 0);
-        func_1D9AD0(0);
+        FcRead(&D_3D13B8, b);
+        CharaDataLoadDemo(&D_01F26640, 0);
+        CharaAdminPlayableDisplay(0);
         func_11FEC0(PL, 1);
-        func_1F0D00(3, 0.0f);
+        ScreenEffectFadeStart(3, 0.0f);
         ST(0x28);
     case 0x28:
-        func_1B7250(&D_3D2B98, 0, 0);
-        if (func_1B7350(1) != 0) {
+        EvSubMovieReady(&D_3D2B98, 0, 0);
+        if (EvSubMovieStart(1) != 0) {
             ST(0x2B);
         }
         break;
     case 0x2B:
-        if (func_27DBA0() != 0) {
+        if (movieGetLastExitStatus() != 0) {
             ST(0x2C);
         } else {
             ST(0x2F);
         }
         break;
     case 0x2C:
-        func_1B7410();
-        func_1F0F60();
+        EvSubMovieEnd();
+        ScreenEffectFadeStop();
         ST(0x16);
     case 0x16:
-        r = func_1BACC0(&D_01F26610);
-        if (func_11ED60(0x123, 0) == 0) {
+        r = DramaDemoMain(&D_01F26610);
+        if (shCharacterGetSubCharacter(0x123, 0) == 0) {
             pa = &a;
             pa->v = 0;
-            func_1D8F40(0x123, 0, pa, pa, 0);
+            CharaWorkCreate(0x123, 0, pa, pa, 0);
         }
         if (r != 0) {
             ST(0xD);
         }
         break;
     case 0x2F:
-        func_1B7410();
-        func_1F0D00(5, 0.0f);
+        EvSubMovieEnd();
+        ScreenEffectFadeStart(5, 0.0f);
         ST(0xD);
     case 0xD:
-        func_1D16A0(0, 0x103, 0);
-        func_2219D0(0x123);
-        func_1D9AD0(0xF);
-        func_19CED0(1);
+        shCharacter_Manage_Delete(0, 0x103, 0);
+        CharaDataDeleteOne(0x123);
+        CharaAdminPlayableDisplay(0xF);
+        vcReturnPreAutoCamWork(1);
         func_11FEC0(PL, 0);
         src = &D_01F26680;
         pq = &c;
         *pq = *src;
-        func_120FB0(-1.5707964f, PL, pq);
-        func_120EC0();
+        shCharacterSetPosAfterDemo(-1.5707964f, PL, pq);
+        shCharacterPlayerModelToPlayable();
         *(volatile u32 *)0x01101BA4 &= ~0x80;
         return 1;
     }

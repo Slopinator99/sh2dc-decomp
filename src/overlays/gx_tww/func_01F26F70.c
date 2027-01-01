@@ -3,12 +3,12 @@
 
 #pragma opt_common_subs on
 
-extern volatile s32 D_1137718;
+extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
-#define ST(n) D_1137720 = (n); D_1137718 = 0
-int func_198B10(int sd_no, float volume, float *pos, int status);
+#define ST(n) D_1137720 = (n); ev_s_step = 0
+int SeCallPos(int sd_no, float volume, float *pos, int status);
 void func_11FF20();
 s32 func_1B57F0();
 typedef struct { __int128 v; } Q16;
@@ -23,13 +23,13 @@ extern Q16 D_01F2E360;
 extern Q16 D_01F2E370;
 s32 func_221570(s32, s32);
 void func_11FEC0();
-void func_120E60(void);
-s32 func_1BACC0(s32 *);
-void func_1D16A0(s32, s32, s32);
-void func_120EC0(void);
-void func_120FB0(f32, s32, Q16 *);
-void func_19CED0(s32);
-void func_1D8F40(s32, s32, Q16 *, Q16 *, s32);
+void shCharacterPlayerModelToDrama(void);
+s32 DramaDemoMain(s32 *);
+void shCharacter_Manage_Delete(s32, s32, s32);
+void shCharacterPlayerModelToPlayable(void);
+void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void vcReturnPreAutoCamWork(s32);
+void CharaWorkCreate(s32, s32, Q16 *, Q16 *, s32);
 
 s32 func_01F26F70(void) {
     s32 temp_v1;
@@ -50,30 +50,30 @@ s32 func_01F26F70(void) {
         D_01F2E324 = D_01F2EA28;
         D_01F2EA10 = func_221570(PL, D_01F2EA10);
         func_11FEC0(PL, 1);
-        func_120E60();
+        shCharacterPlayerModelToDrama();
         ST(0x16);
     case 0x16:
-        if (func_1BACC0(&D_01F2E320) != 0) {
+        if (DramaDemoMain(&D_01F2E320) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_1D16A0(0, 0x106, 0);
+        shCharacter_Manage_Delete(0, 0x106, 0);
         func_221570(PL, D_01F2EA10);
         func_11FEC0(PL, 0);
-        func_120EC0();
+        shCharacterPlayerModelToPlayable();
         src = &D_01F2E350;
         pq = &q1;
         *pq = *src;
-        func_120FB0(2.35619259f, PL, pq);
-        func_19CED0(1);
+        shCharacterSetPosAfterDemo(2.35619259f, PL, pq);
+        vcReturnPreAutoCamWork(1);
         src3 = &D_01F2E370;
         pq3 = &q3;
         *pq3 = *src3;
         src2 = &D_01F2E360;
         pq2 = &q2;
         *pq2 = *src2;
-        func_1D8F40(0x105, 0, pq2, pq3, 0);
+        CharaWorkCreate(0x105, 0, pq2, pq3, 0);
         D_11377B0 |= 0x8000;
         return 1;
     }

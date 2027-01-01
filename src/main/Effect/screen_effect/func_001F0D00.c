@@ -9,15 +9,15 @@ extern u32 D_011C1520; extern s32 D_011C1524, D_011C1528; extern f32 D_011C152C;
    passed on. Which of them receive it is not known. */
 #if defined(VERSION_PAL) && !defined(VERSION_2001)
 #define FADE(f, time) f(type, time, arg)
-void func_00180EF0(u32, f32, s32); void func_00180FB0(u32, f32, s32); void func_001812D0(u32, f32, s32); void func_00181080(u32, f32, s32); void func_00181200(u32, f32, s32); void func_00181390(u32, f32, s32); void func_00181140(f64); void func_00181450(u32, f32, s32);
+void sh2gfw_Set_FadeOutRetain_Black(u32, f32, s32); void sh2gfw_Set_FadeOut_Black(u32, f32, s32); void sh2gfw_Set_FadeIn_Black(u32, f32, s32); void sh2gfw_Set_FadeOutRetain_White(u32, f32, s32); void sh2gfw_Set_FadeOut_White(u32, f32, s32); void sh2gfw_Set_FadeIn_White(u32, f32, s32); void sh2gfw_Set_FadeOutRetain_Red(f64); void sh2gfw_Set_FadeIn_Red(u32, f32, s32);
 #else
 #define FADE(f, time) f(time)
-void func_00180EF0(f32); void func_00180FB0(f32); void func_001812D0(f32); void func_00181080(f32); void func_00181200(f32); void func_00181390(f32); void func_00181140(f64); void func_00181450(f32);
+void sh2gfw_Set_FadeOutRetain_Black(f32); void sh2gfw_Set_FadeOut_Black(f32); void sh2gfw_Set_FadeIn_Black(f32); void sh2gfw_Set_FadeOutRetain_White(f32); void sh2gfw_Set_FadeOut_White(f32); void sh2gfw_Set_FadeIn_White(f32); void sh2gfw_Set_FadeOutRetain_Red(f64); void sh2gfw_Set_FadeIn_Red(f32);
 #endif
 #if defined(VERSION_PAL) && !defined(VERSION_2001)
-void func_001F0D00(u32 type, f32 time, s32 arg) {
+void ScreenEffectFadeStart(u32 type, f32 time, s32 arg) {
 #else
-void func_001F0D00(u32 type, f32 time) {
+void ScreenEffectFadeStart(u32 type, f32 time) {
 #endif
     if (time == 0.0f) {
         time = 1.2f;
@@ -63,17 +63,17 @@ void func_001F0D00(u32 type, f32 time) {
     D_011C152C = time;
     switch (type) {
     case 0: break;
-    case 1: FADE(func_00180EF0, time); break;
-    case 2: FADE(func_00180FB0, time); break;
-    case 3: FADE(func_00180FB0, -1.0f); break;
-    case 4: FADE(func_001812D0, time); break;
-    case 5: FADE(func_001812D0, -1.0f); break;
-    case 6: FADE(func_00181080, time); break;
-    case 7: FADE(func_00181200, time); break;
-    case 8: FADE(func_00181200, -1.0f); break;
-    case 9: FADE(func_00181390, time); break;
-    case 10: FADE(func_00181390, -1.0f); break;
-    case 11: func_00181140(time); break;
-    case 12: FADE(func_00181450, time); break;
+    case 1: FADE(sh2gfw_Set_FadeOutRetain_Black, time); break;
+    case 2: FADE(sh2gfw_Set_FadeOut_Black, time); break;
+    case 3: FADE(sh2gfw_Set_FadeOut_Black, -1.0f); break;
+    case 4: FADE(sh2gfw_Set_FadeIn_Black, time); break;
+    case 5: FADE(sh2gfw_Set_FadeIn_Black, -1.0f); break;
+    case 6: FADE(sh2gfw_Set_FadeOutRetain_White, time); break;
+    case 7: FADE(sh2gfw_Set_FadeOut_White, time); break;
+    case 8: FADE(sh2gfw_Set_FadeOut_White, -1.0f); break;
+    case 9: FADE(sh2gfw_Set_FadeIn_White, time); break;
+    case 10: FADE(sh2gfw_Set_FadeIn_White, -1.0f); break;
+    case 11: sh2gfw_Set_FadeOutRetain_Red(time); break;
+    case 12: FADE(sh2gfw_Set_FadeIn_Red, time); break;
     }
 }

@@ -2,8 +2,8 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-int func_001C6610();
-int func_001C68C0();
+int shPathMakeCd();
+int shPathMakeCdData();
 extern s8 *D_002D46D8;
 
 typedef struct {
@@ -11,7 +11,7 @@ typedef struct {
 } S1;
 extern S1 D_0116A5A8;
 
-s32 func_001C68C0(s8 *fullpath, s8 *filename) {
+s32 shPathMakeCdData(s8 *fullpath, s8 *filename) {
     S1 def;
     s8 *p;
 
@@ -20,5 +20,5 @@ s32 func_001C68C0(s8 *fullpath, s8 *filename) {
     if (p == NULL) {
         p = def.s;
     }
-    return func_001C6610(fullpath, p, filename);
+    return shPathMakeCd(fullpath, p, filename);
 }

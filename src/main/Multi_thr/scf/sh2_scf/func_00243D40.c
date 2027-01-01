@@ -4,7 +4,7 @@
 
 extern u8 D_003997C4;
 
-s32 func_00243D40(void) {
+s32 sh2ScfGetDefaultLanguage(void) {
     switch (D_003997C4) {
     default:
     case 1:

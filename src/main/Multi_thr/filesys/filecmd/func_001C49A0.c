@@ -93,7 +93,7 @@ inline char *inline_fn(fsFile *arg0)
   return arg0->mgc.end;
 }
 
-fsFile *func_001C49A0(fsFile *f)
+fsFile *___fsSubCmdCheckRootFile(fsFile *f)
 {
   void *new_var;
   new_var = (void *) 0;

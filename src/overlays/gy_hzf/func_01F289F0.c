@@ -16,11 +16,11 @@ extern s32 D_3D1700;
 extern s32 D_01F29C18;
 extern s32 D_01F29C00;
 extern s32 D_01F29C08;
-s32 func_1B8E10(void);
-void func_2219D0();
-void func_21F810(s32 *, s32);
-s32 func_1D8F40(s32, s32, s32 *, V4 *, s32);
-void func_105E30(s32, s32);
+s32 RoomNameJms(void);
+void CharaDataDeleteOne();
+void CharaDataLoadDemo(s32 *, s32);
+s32 CharaWorkCreate(s32, s32, s32 *, V4 *, s32);
+void shCharacterHumanDMARAnimeSetP(s32, s32);
 s32 func_2215F0(s32 *, s32);
 
 void func_01F289F0(void) {
@@ -28,19 +28,19 @@ void func_01F289F0(void) {
     V4 *pv;
     u32 f;
 
-    if (func_1B8E10() != 0x41) {
+    if (RoomNameJms() != 0x41) {
         return;
     }
     f = D_11377B0;
     if ((f >> 15) & 1) {
         D_11377B0 = f & ~0x8000;
-        func_2219D0(0x105);
+        CharaDataDeleteOne(0x105);
     }
-    func_21F810(&D_01F29B70, 0);
+    CharaDataLoadDemo(&D_01F29B70, 0);
     pv = &v;
     pv->q.v = 0;
     v.f[1] += 3.14159274f;
-    func_105E30(func_1D8F40(0x106, 0, &D_01F29530, pv, 0), 0xD49);
+    shCharacterHumanDMARAnimeSetP(CharaWorkCreate(0x106, 0, &D_01F29530, pv, 0), 0xD49);
     D_01F29C18 = func_2215F0(&D_3D1728, 0x200);
     D_01F29C00 = func_2215F0(&D_3D16F8, 0x200);
     D_01F29C08 = func_2215F0(&D_3D1700, 0x200);

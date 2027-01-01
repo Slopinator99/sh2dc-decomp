@@ -1,9 +1,9 @@
 /* vwOresenHokan (src/view/vw_calc.c, beta debug symbols, exact) */
 #include "types.h"
 
-int func_001A5E00(s32 *y_ary, s32 y_suu, s32 input_x, s32 min_x, s32 max_x);
+int vwOresenHokan(s32 *y_ary, s32 y_suu, s32 input_x, s32 min_x, s32 max_x);
 
-s32 func_001A5E00(s32 *y_ary, s32 y_suu, s32 input_x, s32 min_x, s32 max_x) {
+s32 vwOresenHokan(s32 *y_ary, s32 y_suu, s32 input_x, s32 min_x, s32 max_x) {
     s32 n;
     s32 d;
     s32 r;

@@ -1,13 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; s8 p10[0x50]; } Vd; extern u16 D_011DD080; f32 func_00175440(f32);
+typedef struct { f32 x, y, z, w; s8 p10[0x50]; } Vd; extern u16 D_011DD080; f32 shSinF(f32);
 static inline void ZQ(f32 *p) {
     asm {
         sq $0, 0(p)
     }
 }
-void func_002171E0(u8 kind, f32 width, f32 height, f32 *trans, f32 *start, f32 cycle, f32 ratio, Vd *vd) {
+void SetFlameVertex(u8 kind, f32 width, f32 height, f32 *trans, f32 *start, f32 cycle, f32 ratio, Vd *vd) {
     f32 adj[4][4] __attribute__((aligned(16)));
     f32 r;
 
@@ -23,10 +23,10 @@ void func_002171E0(u8 kind, f32 width, f32 height, f32 *trans, f32 *start, f32 c
             if (kind == 0) {
                 width *= 0.8f;
             }
-            r = func_00175440(3.1415927f * cycle);
+            r = shSinF(3.1415927f * cycle);
             adj[0][0] = 0.4f * -width * r;
             adj[0][1] = 0.5f * -height * r;
-            r = func_00175440(3.1415927f * (0.5f + cycle));
+            r = shSinF(3.1415927f * (0.5f + cycle));
             adj[2][0] = 0.25f * -width * r;
             adj[3][0] = 0.35f * -width * r;
         } else if (D_011DD080 == 3) {

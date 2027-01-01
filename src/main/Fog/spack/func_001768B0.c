@@ -1,4 +1,4 @@
-asm void func_001768B0(void) {
+asm void spkSetOTPacketS_asm(void) {
     .set noreorder
     addiu      sp, sp, -0x50
     .word 0x3C0C0065 /* lui $t4, %hi(D_0064D7E0) */
@@ -19,7 +19,7 @@ asm void func_001768B0(void) {
     sw         t6, 0x8(t4)
     lhu        t7, (0x20000002 & 0xFFFF)(t5)
     sh         t7, 0x0(t4)
-    .word 0x0C05DA48 /* jal func_00176920 */
+    .word 0x0C05DA48 /* jal spkSetOT */
     sh        t7, 0xC(t4)
     lq         ra, 0x40(sp)
     lq         t3, 0x30(sp)

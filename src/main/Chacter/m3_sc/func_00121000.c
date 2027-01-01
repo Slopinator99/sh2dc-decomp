@@ -3,7 +3,7 @@
 
 #define M2C_FIELD(e, t, o) (*(t)((s8 *)(e) + (o)))
 #define NULL ((void *)0)
-s8 *func_0011ED60(s32, s64);
+s8 *shCharacterGetSubCharacter(s32, s64);
 s32 func_002BDBB8(s32, void *, void *);
 
 typedef struct LNode {
@@ -12,12 +12,12 @@ typedef struct LNode {
     u8 m[0x40];
 } LNode;
 
-void func_00121000(s32 arg0, s32 arg1, s16 arg2, u32 arg3) {
+void shCharacterGetPartsMatrixForShadow(s32 arg0, s32 arg1, s16 arg2, u32 arg3) {
     u32 i;
     LNode *n;
     s8 *c;
 
-    c = func_0011ED60(arg1, arg2);
+    c = shCharacterGetSubCharacter(arg1, arg2);
     if (c != NULL) {
         n = M2C_FIELD(c, LNode **, 0xA0);
         for (i = 0; i < arg3; i++) {

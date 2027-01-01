@@ -8,7 +8,7 @@ void func_002BCE10(void *, s32);
 void func_002BCAD0(void *, s32, s32, s32, s32, s32);
 s32 *func_002BCD78(void *, s32);
 void func_002BDE38(s32 *, u8 *);
-void func_0012F400(u8 *m, void *pk) {
+void MakeSpecularPacket(u8 *m, void *pk) {
     s32 r;
     s32 *q;
 

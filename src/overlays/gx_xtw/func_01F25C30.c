@@ -9,10 +9,10 @@ extern volatile s32 D_3FF780;
 #define PLF(o) (*(f32 *)(D_3FF780 + (o)))
 extern volatile u8 D_123626C;
 extern s32 D_01F26160, D_01F26200, D_01F262A0, D_01F26390;
-void func_135880(void *);
+void clAddDynamicWall(void *);
 typedef struct { s32 n; s32 pad[15]; } SL;
-void func_1B7130(SL *, s32, s32);
-void func_1B71B0(SL *);
+void EvDispControlModelEntry(SL *, s32, s32);
+void EvDispControlModelExec(SL *);
 void func_01F25A00(void);
 
 /* The loop bounds are written <= 1 (the original compares through $at, an assembler blt/ble expansion); the
@@ -37,11 +37,11 @@ void func_01F25C30(void) {
         for (j = -1; j <= 1; j++) {
             switch ((z + j) + (x + i) * 32) {
             case 0x212:
-                func_135880(&D_01F26160);
-                func_135880(&D_01F26200);
+                clAddDynamicWall(&D_01F26160);
+                clAddDynamicWall(&D_01F26200);
                 break;
             case 0x211:
-                func_1B7130(&st, 0xB, 1);
+                EvDispControlModelEntry(&st, 0xB, 1);
                 if (D_123626C == 1) {
                     func_01F25A00();
                 }
@@ -52,19 +52,19 @@ void func_01F25C30(void) {
                 }
                 break;
             case 0x210:
-                func_1B7130(&st, 0xC, 0);
+                EvDispControlModelEntry(&st, 0xC, 0);
                 break;
             case 0x1F2:
-                func_135880(&D_01F262A0);
-                func_135880(&D_01F26390);
+                clAddDynamicWall(&D_01F262A0);
+                clAddDynamicWall(&D_01F26390);
                 break;
             }
         }
     }
     p = (f32 *)D_3FF780;
     if (!(p[8] <= -20000.0f) && !(p[10] <= -20000.0f)) {
-        func_1B7130(&st, 0xB, 1);
-        func_1B7130(&st, 0xC, 0);
+        EvDispControlModelEntry(&st, 0xB, 1);
+        EvDispControlModelEntry(&st, 0xC, 0);
     }
-    func_1B71B0(&st);
+    EvDispControlModelExec(&st);
 }
