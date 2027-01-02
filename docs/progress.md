@@ -3867,3 +3867,14 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
   most of them. What is left is mostly Sony's libraries (mpeg, pad, sif) and packet code.
 - `tools/check_objects.py` had a hole: after a failed compile it compared the object from before the change and called the file
   unchanged. It removes such objects now. 116 files of this batch had slipped through and were put back or repaired.
+
+## Names of ours reviewed, file formats written down (2027-01-02)
+
+- **All 1,061 names of ours were read against their code.** 21 said the wrong thing and are changed: functions called `...AlwaysZero` or `...Stub`
+  that return a variable other code does set (`padIsDualShock2`, `cdIsWaitingForLock`, `playerGetWeapon`, `playerGetMariaDistance`,
+  `enemyGetRankLevel`, `dispGetFlag`, ...), and nine `cluster...` functions that work on the bones (`skeletonSetUntouch...`). Where no code
+  writes the variable, the name only gives its address (`drawGetFlag10F6DE0`).
+- **`docs/formats.md` describes the files of the disc**, and `tools/check_formats.py` checks the description against all of them: 3,763 of 3,764 files
+  of 14 kinds can be followed to their last byte. It needs the `.MGF` files of the user's own disc and writes nothing.
+- An animation does not say which skeleton it is for. With the number of bones and the bones without a parent from a model, all 323 end exactly.
+

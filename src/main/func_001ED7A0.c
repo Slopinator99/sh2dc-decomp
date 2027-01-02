@@ -4,7 +4,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
  extern s32 D_01137730;
-s32 mapAlwaysZero(void); void LoadBgCharaLoadSync(void); s32 LoadBgCharaIsLoad(void); s32 bgCharaCheckMapEdge(void); s32 loadBgAll_PrepareAround(s32 *, s32 *); void LoadBgEventLoadSync(void); s32 LoadBgEventLoadCnt(void); s32 LoadBgEventListCnt(void); s32 gameIsPauseBlocked(void); void dbPrintStub(char *, s32, s32);
+s32 mapGetFlag3997B4(void); void LoadBgCharaLoadSync(void); s32 LoadBgCharaIsLoad(void); s32 bgCharaCheckMapEdge(void); s32 loadBgAll_PrepareAround(s32 *, s32 *); void LoadBgEventLoadSync(void); s32 LoadBgEventLoadCnt(void); s32 LoadBgEventListCnt(void); s32 gameIsPauseBlocked(void); void dbPrintStub(char *, s32, s32);
 s32 gameWaitLoad(s32 mode, s32 once) {
     s32 n;
     s32 b;
@@ -13,7 +13,7 @@ s32 gameWaitLoad(s32 mode, s32 once) {
         s = 0;
         n = 0;
         b = 0;
-        if (mapAlwaysZero() == 0) {
+        if (mapGetFlag3997B4() == 0) {
             LoadBgCharaLoadSync();
             s = !(LoadBgCharaIsLoad() != 0);
             if (s) {

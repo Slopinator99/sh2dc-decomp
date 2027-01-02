@@ -7,7 +7,7 @@
 
 #define NULL ((void *)0)
 s8 *shCharacterGetSubCharacter(u16, s16);
-s32 playerStub279C70(void);
+s32 playerGetWeapon(void);
 void shUpdateWeaponMatrixAfterAnime(s8 *, s16);
 /* What the code shows of this data; names of the fields are ours. */
 void charaCopyAnimeFromPartner(SubCharacter *dp) {
@@ -23,7 +23,7 @@ void charaCopyAnimeFromPartner(SubCharacter *dp) {
 #ifndef VERSION_2001
     case 0x12E:
 #endif
-        if ((p = (SubCharacterDisp *)(shCharacterGetSubCharacter((u8)playerStub279C70() + 0x820, -1))) != NULL) {
+        if ((p = (SubCharacterDisp *)(shCharacterGetSubCharacter((u8)playerGetWeapon() + 0x820, -1))) != NULL) {
             shUpdateWeaponMatrixAfterAnime((s8 *)p, dp->kind);
         }
         break;

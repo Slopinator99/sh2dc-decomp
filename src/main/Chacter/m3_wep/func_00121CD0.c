@@ -5,7 +5,7 @@
 
 #define NULL ((void *)0)
 int * shCharacterGetSubCharacter(int, int);
-unsigned char playerStub279C70(void);
+unsigned char playerGetWeapon(void);
 f32 sceVu0ApplyMatrix(float *, void *, float *);
 f32 sceVu0CopyVector(f32 *, f32 *);
 extern u8 D_003FFCAC;
@@ -24,7 +24,7 @@ void shGetJamesWeaponPos(s8 *arg0, s8 *arg1, s32 arg2) {
     S1 *temp_v0;
     s8 **temp_s0;
 
-    temp_v0 = (void *)(shCharacterGetSubCharacter(((playerStub279C70() & 0xFF) + 0x800) & 0xFFFF, -1));
+    temp_v0 = (void *)(shCharacterGetSubCharacter(((playerGetWeapon() & 0xFF) + 0x800) & 0xFFFF, -1));
     if (temp_v0 != NULL) {
         mtxCopy(sp80, (s8 *)temp_v0 + 0x60);
         temp_s0 = temp_v0->xA0;

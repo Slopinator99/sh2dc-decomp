@@ -5,7 +5,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x20]; void (*x20)(void); } Mp;
 extern f32 D_01137C8C, D_011C1528, D_011C152C, D_01137BA8, D_01137B9C, D_01137BA0; extern volatile s32 D_011C1520, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 D_01101B88, D_01101BA4, demo_number, D_01137730, D_01137728, D_01137720, ev_s_step, D_01137710; extern u32 D_01137C60; extern u8 D_0123626C, D_01137C86, D_01137C4B; extern SubCharacter *D_003FF780; extern Mp *stage;
-f32 shGetDT(void); s32 BgIsOut(s32); void ConnectCharaWorkAdminOut(s32); s32 PlayerEventJamesDeadly(void); s32 PlayerEventMariaDeadly(void); s32 playerGetKeyState(s32); void sh2gfw_Set_CaptureNowFB(void); void ScreenEffectFadeStart(s32, f32); s32 sh2gfw_Get_NightOrDay(void); s32 evCanUseFlashlight(void); s32 shadowLightIsNear(SubCharacter *); s32 RoomNameJms(void); void EventMainStandard(s32); void evUpdateFlashlight(void); void itemUseMedicineAuto(void); f32 shSinF(f32); f32 playerStubFloat279C80(void); s32 mariaStub206EE0(void); void sh2shd_reset_shadow_off_work(void); s32 PlayerEventDeadAnimeFinish(void); void fontClear(void); void shSdCall(s32, s32, s32, s32);
+f32 shGetDT(void); s32 BgIsOut(s32); void ConnectCharaWorkAdminOut(s32); s32 PlayerEventJamesDeadly(void); s32 PlayerEventMariaDeadly(void); s32 playerGetKeyState(s32); void sh2gfw_Set_CaptureNowFB(void); void ScreenEffectFadeStart(s32, f32); s32 sh2gfw_Get_NightOrDay(void); s32 evCanUseFlashlight(void); s32 shadowLightIsNear(SubCharacter *); s32 RoomNameJms(void); void EventMainStandard(s32); void evUpdateFlashlight(void); void itemUseMedicineAuto(void); f32 shSinF(f32); f32 playerGetMariaDistance(void); s32 mariaGetFlag11C1C97(void); void sh2shd_reset_shadow_off_work(void); s32 PlayerEventDeadAnimeFinish(void); void fontClear(void); void shSdCall(s32, s32, s32, s32);
 static inline f32 maxf(register f32 a, register f32 b) {
     asm {
         max.s a, a, b
@@ -84,13 +84,13 @@ EventMainStandard(0);
                 if (r < 0.5f) {
                                         D_01137BA8 += shGetDT() * (1.0f - shSinF(3.1415927f * r));
                 }
-                if (playerStubFloat279C80() < 1000.0f) {
+                if (playerGetMariaDistance() < 1000.0f) {
                     D_01137B9C += shGetDT();
                 }
-                if (playerStubFloat279C80() > 5000.0f) {
+                if (playerGetMariaDistance() > 5000.0f) {
                     D_01137BA0 += shGetDT();
                 }
-                if (mariaStub206EE0()) {
+                if (mariaGetFlag11C1C97()) {
                     D_01137C4B++;
                     if (D_01137C4B > 0x64) {
                         D_01137C4B = 0x64;

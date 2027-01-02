@@ -4,7 +4,7 @@
 s32 sd_call();
 s32 sd_stat();
 s32 sd_vsync();
-s32 cdAlwaysZero();
+s32 cdIsWaitingForLock();
 s32 shCdSdStart();
 s32 shCdSdEnd();
 s32 dbFlag();
@@ -18,7 +18,7 @@ void sdVsync(void) {
     if (dbFlag(1) == 0) {
         shSdWaitExcl();
         D_012361D0 = sd_stat();
-        if ((cdAlwaysZero() != 0) && ((D_012361D0 & 0xF0) == 0x40)) {
+        if ((cdIsWaitingForLock() != 0) && ((D_012361D0 & 0xF0) == 0x40)) {
             sd_call(0x3F4, 0, 0, 0);
         }
         if (sdStatIsBusy(D_012361D0) != 0) {

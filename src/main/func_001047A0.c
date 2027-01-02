@@ -1,6 +1,6 @@
-/* clusterHideGroupB: a name of ours, the original name is not known */
+/* skeltonSetUntouchGroupB: a name of ours, the original name is not known */
 #include "sub_character.h"
-void clusterHideGroupB(shSkelton *a0) {
+void skeltonSetUntouchGroupB(shSkelton *a0) {
     *(int *)&a0[30].untouchable = 1;
     *(int *)&a0[29].untouchable = 1;
     *(int *)&a0[26].untouchable = 1;

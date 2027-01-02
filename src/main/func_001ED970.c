@@ -2,13 +2,13 @@
 /* gameCheckDisc: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 padAlwaysZero(void);
+s32 padIsDualShock2(void);
 void PauseSetType(s32);
 s32 fsGetTrayStat(void);
 s32 gameCheckDisc(void)
 {
   s32 r = 1;
-  if (padAlwaysZero() == 0)
+  if (padIsDualShock2() == 0)
   {
     PauseSetType(9);
   }

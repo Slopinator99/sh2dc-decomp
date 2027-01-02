@@ -12,7 +12,7 @@ void vwGetViewPosition(void *);
 void vwGetViewAngle(void *);
 void sceVu0UnitMatrix(void *);
 void vwRotMatrixYXZ(void *, void *);
-s32 drawAlwaysZero17B600(void);
+s32 drawGetFlag10F6DE0(void);
 void sh2gfw_test_shcamera_main(void) {
     if (BgIsOut(0)) {
         D_010F6C24 = 2.0f;
@@ -32,7 +32,7 @@ void sh2gfw_test_shcamera_main(void) {
     vwGetViewAngle(D_002D6B00);
     sceVu0UnitMatrix(D_002D6B40);
     vwRotMatrixYXZ(D_002D6B00, D_002D6B40);
-    if (drawAlwaysZero17B600()) {
+    if (drawGetFlag10F6DE0()) {
         D_002D6B2C = D_002D4940;
     } else {
         D_002D6B2C = 100.0f;

@@ -1,6 +1,6 @@
 /* kari_drawloop_main_2dSYNC (src/sh2gfw_drawloop_main.c, beta debug symbols, fill) */
 #include "version.h"
-int dispAlwaysZero(void);
+int dispGetFlag(void);
 void noiseDraw(void);
 void drawFontPackets(void);
 void GSFilterExec4NextLoop(int);
@@ -9,7 +9,7 @@ void d1sSync(int, int);
 
 void kari_drawloop_main_2dSYNC(void) {
 #ifndef VERSION_2001
-    if (dispAlwaysZero() != 0) {
+    if (dispGetFlag() != 0) {
         noiseDraw();
     }
 #endif

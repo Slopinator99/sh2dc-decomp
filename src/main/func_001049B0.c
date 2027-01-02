@@ -1,7 +1,7 @@
-/* clusterShowAll: a name of ours, the original name is not known */
+/* skeltonClearUntouchAll: a name of ours, the original name is not known */
 #include "common.h"
 
-void clusterShowAll(void *p) {
+void skeltonClearUntouchAll(void *p) {
     S32(p, 0x2664) = 0;
     S32(p, 0x2574) = 0;
     S32(p, 0x2484) = 0;

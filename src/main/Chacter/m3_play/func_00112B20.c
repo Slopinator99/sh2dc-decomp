@@ -4,7 +4,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern SubCharacter *D_003FF780; extern u8 D_003FFC57, D_01236254, D_003FF7F0; s32 battleAlwaysZero(void); s32 shPadGetPress(s32, u64); s32 shPadGetTrigger(s32, u64);
+extern SubCharacter *D_003FF780; extern u8 D_003FFC57, D_01236254, D_003FF7F0; s32 battleGetAttackCheckFlag(void); s32 shPadGetPress(s32, u64); s32 shPadGetTrigger(s32, u64);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -18,7 +18,7 @@ s32 PlayerChectGuardSuccess(void) {
     s32 guard;
     f32 roty;
     guard = 0;
-    if (battleAlwaysZero() == 0) {
+    if (battleGetAttackCheckFlag() == 0) {
         D_003FFC57 = 0;
         return 0;
     }

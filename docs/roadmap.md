@@ -109,10 +109,12 @@ Nothing of this is needed for a build; every version is byte-identical. Most use
 
 1. **Structs:** about 300 hand-written offsets, mostly in Sony's libraries and packet code, and about 180 files that keep a local type because the
    beta's does not fit.
-2. **Names:** 1,230 main functions have a name of ours that only says what the code seems to do. Check them, and replace them where an original turns up.
+2. **Names:** 1,230 main functions have a name of ours that only says what the code seems to do. All were read against the
+   code once; replace them where an original turns up.
 3. **Data without a type:** 417 objects, 26 KB, 21 KB of it zeros; and the sizes of 436 open arrays.
 4. **Four near-matches:** 00101440, 001A06D0, 001551B0 and 00153FC0 (`src/nonmatching/`), only register numbers differ.
-5. **File formats** in `docs/`: archives, models, messages, as far as the code shows them.
+
+Done since: the file formats (`docs/formats.md`, checked with `tools/check_formats.py`).
 
 ## Rules for every step
 

@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); f32 enCalcDirection(f32 *, f32 *); f32 enMKNGetRotSpeed(void); void enMoveAngle(f32 *, f32); void enAttackCheck(EnLOCAL_DATA *, s32); void enAttackStart(EnLOCAL_DATA *); EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *); s8 enemyStub145DE0(void); s32 shRandI(void); void enInitPath(f32 *, f32); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); f32 enCalcDirection(f32 *, f32 *); f32 enMKNGetRotSpeed(void); void enMoveAngle(f32 *, f32); void enAttackCheck(EnLOCAL_DATA *, s32); void enAttackStart(EnLOCAL_DATA *); EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *); s8 enemyGetRankLevel(void); s32 shRandI(void); void enInitPath(f32 *, f32); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -85,7 +85,7 @@ void enMKNCtrlConfuse(EnLOCAL_DATA *dp) {
     }
     if (dp->slv == 1 && dp->anim_n == -1) {
         tp = enGetNearOtherEnemy(dp);
-        if (tp != 0 && enemyStub145DE0() && dyf(tp->scp->pos.y, dp->scp->pos.y) < 250.0f && dxz(&tp->scp->pos.x, &dp->scp->pos.x) < 1000.0f) {
+        if (tp != 0 && enemyGetRankLevel() && dyf(tp->scp->pos.y, dp->scp->pos.y) < 250.0f && dxz(&tp->scp->pos.x, &dp->scp->pos.x) < 1000.0f) {
             dp->u.mkn.tp = tp;
             enAttackStart(dp);
             enMKNAnimeSet(dp, ((shRandI() >> 20) & 1) + 3);

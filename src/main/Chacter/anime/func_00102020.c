@@ -23,7 +23,7 @@ s32 shGetDF(void); void animeBlendStart(An *, s32, s32, s32); s32 shExec(s32, Sk
 }
 typedef struct Q4 { f32 v[4]; } Q4;
 static void shCharacterAnimeInterMatrix(Mat *a, Mat *b, Mat *c, f32 t) { s32 i; for (i = 0; i < 4; i++) { Q4 p = ((Q4 *)b)[i]; Q4 q = ((Q4 *)c)[i]; ip((f32 *)&((Q4 *)a)[i], (f32 *)&p, (f32 *)&q, t); } }
- void clusterHideGroupC(Skl *); void wrapPrintf(char *, ...);
+ void skeltonSetUntouchGroupC(Skl *); void wrapPrintf(char *, ...);
 s32 shCharacterPlayingAnimeExecMain(An *, s32);
 #define CALC0(P_) shExec(P_, ap->x0, 0, &adr)
 #define CALC1(P_) shExec(P_, ap->x0, 1, &adr)
@@ -132,7 +132,7 @@ s32 shCharacterPlayingAnimeExecMain(An *ap, s32 type) {
         ap->x31 = 1; shCharacterPlayingAnimeExecMain(ap, type); break;
     }
     if (type V2001S(== 1, == 1, != 0)) {
-        clusterHideGroupC(ap->x0);
+        skeltonSetUntouchGroupC(ap->x0);
         switch (ap[1].x31) {
         case -1: case 0: case 1: case 2: animeBlendStart(ap, 1, 2, 1); break;
         case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: animeBlendStart(ap, 3, 2, 1); break;

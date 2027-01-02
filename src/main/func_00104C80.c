@@ -1,6 +1,6 @@
-/* clusterHideAllShort: a name of ours, the original name is not known */
+/* skeltonSetUntouchAllShort: a name of ours, the original name is not known */
 #include "sub_character.h"
-void clusterHideAllShort(shSkelton *a0) {
+void skeltonSetUntouchAllShort(shSkelton *a0) {
     *(int *)&a0[35].untouchable = 1;
     *(int *)&a0[34].untouchable = 1;
     *(int *)&a0[33].untouchable = 1;

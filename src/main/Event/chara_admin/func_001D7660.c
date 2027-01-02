@@ -16,7 +16,7 @@ SubCharacter *CharaWorkCreate(s16, s32, f32 *, f32 *, s32);
 void CharaDataLoadWeapon(void);
 void CharaDataDeleteOne(s32);
 void playerSetWeapon(s32);
-s32 playerStub279C70(void);
+s32 playerGetWeapon(void);
 
 void ConnectCharaWorkWeapon(void) {
     VuVec v;
@@ -29,7 +29,7 @@ void ConnectCharaWorkWeapon(void) {
             break;
         }
     }
-    id = playerStub279C70();
+    id = playerGetWeapon();
     if (id != 0 && id != D_00369230[i].b) {
         shCharacter_Manage_Delete(0, id + 0x800, 0);
         CharaDataDeleteOne(id + 0x820);

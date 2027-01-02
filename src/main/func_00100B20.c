@@ -53,7 +53,7 @@ extern Vec D_003FF680;
 extern Mtx D_003FF690;
 extern f32 D_003FF6D0[4];
 extern Mtx D_003FF6E0;
-s32 playerStub279C70(void);
+s32 playerGetWeapon(void);
 f32 cosf(f32);
 f32 sinf(f32);
 void animeApplyMatrix(f32 *, void *, f32 *);
@@ -209,7 +209,7 @@ void animeBlendStart(Anim *anim, s32 mode, s32 kind, u32 frames) {
                         shCharacterAnimePartsControl(anim, part, &anim->x40);
                     }
 #endif
-                    switch (playerStub279C70()) {
+                    switch (playerGetWeapon()) {
                     case 1:
                         if (i == 0x1B || i == 0x1C) {
                             shCharacterAnimePartsControl(anim, part, &anim->x50);
