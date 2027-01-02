@@ -4099,3 +4099,13 @@ Matching cannot prove a field name. Each group below says where its names come f
 - `stage` was declared as a library type in two files; it is `Stage_Data`, the field read there is `glb_crd`.
 - Left with offsets: 1,881 in files, 131 in headers. Mostly work areas new or rearranged in the released game, filter and sound state whose meaning
   the code does not show, and fields that are only set to a constant.
+
+## Names for the enemy work globals (2027-01-02)
+
+- The 18 globals from `D_00588F10` to `D_0058B334` are members of one original global, `enLocalWork` (`EnLOCAL_WORK`). They carry its member names
+  now: `enLocalWork_Data`, `_Communication`, `_ForbiddenArea_x0` ..., `_CommunicationNum`, `_ForbiddenNum`, `_SoundQueueNum`, `_Status`, `_This`,
+  `_HitResult`, `_Max3DSounds`, `_ActiveEnemy`. The joined form is ours, because our source still declares the members one by one.
+- Evidence: the released struct has four forbidden areas instead of the beta's two, so everything after them is 0x20 later. With that one shift every
+  address falls on a member, and the code agrees (`enSoundSetQueue` writes its entries at 0x2340 and counts at 0x23C8).
+- `D_0058B338` and what follows is outside this struct and keeps its address names.
+- Not done: one real `EnLOCAL_WORK enLocalWork` in the source, as the original has it.

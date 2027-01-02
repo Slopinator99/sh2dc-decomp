@@ -8,7 +8,7 @@
 typedef int u128 __attribute__((mode(TI)));
 
 
-void enemySetBloodPool(EnLOCAL_DATA *); void enFlagSetDead(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagResetMoved(EnLOCAL_DATA *); void fogEraseObj(s64); s32 enGetMode(void); f32 shRandF(void); s32 BgIsOut(s32); void effectDetachInstance(s32); void effectSetMovingBloodPool(f32 *, SubCharacter *, s32 *); extern EnLOCAL_DATA D_00588F10[];
+void enemySetBloodPool(EnLOCAL_DATA *); void enFlagSetDead(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagResetMoved(EnLOCAL_DATA *); void fogEraseObj(s64); s32 enGetMode(void); f32 shRandF(void); s32 BgIsOut(s32); void effectDetachInstance(s32); void effectSetMovingBloodPool(f32 *, SubCharacter *, s32 *); extern EnLOCAL_DATA enLocalWork_Data[];
 void enDyingExec(EnLOCAL_DATA *dp) {
     f32 r;
     switch (dp->slv) {
@@ -19,7 +19,7 @@ void enDyingExec(EnLOCAL_DATA *dp) {
         enFlagSetDead(dp);
         enFlagResetLieDown(dp);
         enFlagResetMoved(dp);
-        fogEraseObj(dp - D_00588F10 + 10);
+        fogEraseObj(dp - enLocalWork_Data + 10);
         if ((dp->kind == 1 || dp->kind == 2 || dp->kind == 6 || dp->kind == 3 || dp->kind == 10) && dp->scp->en_first_status <= 4) {
             f32 tab[5] = { 0.1f, 0.1f, 0.2f, 0.4f, 0.8f };
             r = tab[enGetMode()];

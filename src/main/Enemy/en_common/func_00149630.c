@@ -7,7 +7,7 @@
 #include "Enemy/en_types.h"
 
 void clCheckHitEyes(EnLineHit *, SubCharacter *, f32 *, f32 *, s32);
-extern EnLineHit D_0058B2F0;
+extern EnLineHit enLocalWork_HitResult;
 
 #pragma peephole off
 f32 enCheckPlayerHitEyes(EnLOCAL_DATA *e, register f32 *target) {
@@ -22,7 +22,7 @@ f32 enCheckPlayerHitEyes(EnLOCAL_DATA *e, register f32 *target) {
     f32 y;
     SubCharacter *hd;
 
-    h = &D_0058B2F0;
+    h = &enLocalWork_HitResult;
     s = V2001(&e->scp->battle.target->pos.x, (f32 *)e->scp->battle.target);
     pa = a;
     asm {

@@ -11,12 +11,12 @@ f32 * enGetPlayerPos(void *);
 f32 shAngleRegulate(f32);
 f32 shSinCosV_Scale(f32, f32, void *);
 
-extern Hit D_0058B2F0;
+extern Hit enLocalWork_HitResult;
 void enTYUCheckUnderWall(EnLOCAL_DATA *arg0) {
     VuVec sp30;
     VuVec sp40;
     VuVec sp50;
-    Hit *h = &D_0058B2F0;
+    Hit *h = &enLocalWork_HitResult;
     f32 temp_f0;
     s32 temp_v1;
     s8 *temp_s0;

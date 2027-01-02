@@ -7,7 +7,7 @@
 #include "sub_character.h"
 #include "Enemy/en_types.h"
 
-extern EnLineHit D_0058B2F0;
+extern EnLineHit enLocalWork_HitResult;
 void shSinCosV_Scale(f32 *, f32, f32);
 void clCheckHitEyesOnlyWall(EnLineHit *, f32 *, f32 *);
 
@@ -20,7 +20,7 @@ void enINSCheckWall(EnLOCAL_DATA *p) {
     f32 d;
     f32 *q;
 
-    hit = &D_0058B2F0;
+    hit = &enLocalWork_HitResult;
     shSinCosV_Scale(v, p->scp->rot.y, 500.0f);
     vuSub(a, &p->scp->pos.x, v);
     vuAdd(b, &p->scp->pos.x, v);

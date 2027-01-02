@@ -12,7 +12,7 @@ typedef int u128 __attribute__((mode(TI)));
 
 s32 enCheckSpray(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); s32 enGetMode(void); void enSetCommunication(s32, s32, f32 *, s32, f32); s32 enCheckDeath(EnLOCAL_DATA *); s32 enCheckInstantDeath(EnLOCAL_DATA *); void enKillCountUp(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); s32 enCheckFinishedByHuman(EnLOCAL_DATA *); void enAnimeRestart(EnLOCAL_DATA *); void enAnimePause(EnLOCAL_DATA *); void enAddHP(EnLOCAL_DATA *, f32); s32 enCheckFloor(f32 *); void enFlagSetRotFloor(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enGetPlayerPos(EnLOCAL_DATA *); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enemyClearBloodPools(void);
 #define SPOS ((f32 *)&dp->scp->pos)
-void enTYUSetDownTime(EnLOCAL_DATA *); void enTYUSetStopTime(EnLOCAL_DATA *); void enTYUCheckNearPlayer(EnLOCAL_DATA *); extern s32 D_0058B2DC; extern EnLineHit D_0058B2F0;
+void enTYUSetDownTime(EnLOCAL_DATA *); void enTYUSetStopTime(EnLOCAL_DATA *); void enTYUCheckNearPlayer(EnLOCAL_DATA *); extern s32 enLocalWork_Status; extern EnLineHit enLocalWork_HitResult;
 void enTYUCtrlDown(EnLOCAL_DATA *dp) {
     EnLineHit *r;
 
@@ -28,7 +28,7 @@ void enTYUCtrlDown(EnLOCAL_DATA *dp) {
             enTYUSetStopTime(dp);
         }
         enSetHitBack(dp);
-        if (enGetMode() > 0 && !(D_0058B2DC & 2)) {
+        if (enGetMode() > 0 && !(enLocalWork_Status & 2)) {
             enSetCommunication(3, 1, SPOS, 180, 5000.0f);
         }
         enAnimePause(dp);
@@ -117,7 +117,7 @@ void enTYUCtrlDown(EnLOCAL_DATA *dp) {
         dp->slv--;
     case -2:
         if (enCheckFloor((f32 *)&dp->scp->pos)) {
-            r = &D_0058B2F0;
+            r = &enLocalWork_HitResult;
             if (r->cp[1] > dp->scp->pos.y - 150.0f) {
                 dp->flag &= ~0x22;
                 enFlagSetRotFloor(dp);
@@ -126,7 +126,7 @@ void enTYUCtrlDown(EnLOCAL_DATA *dp) {
                 dp->trz = 0.0f;
                 dp->scp->rot.z = 0.0f;
                 dp->scp->pos.y = r->cp[1];
-                if (dp->sslv == 3 || (D_0058B2DC & 2)) {
+                if (dp->sslv == 3 || (enLocalWork_Status & 2)) {
                     dp->sslv = 2;
                 } else {
                     dp->sslv = 0;

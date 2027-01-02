@@ -28,8 +28,8 @@ typedef struct { s8 kind; s8 p1[0x1]; s8 mlv; s8 p3[0x2]; u8 type; s8 p6[0x5]; s
 typedef struct { s8 x0; s8 x1; s8 p2[2]; s32 x4; s32 x8; s32 xC; float x10[4]; float x20[4]; } Que __attribute__((aligned(16)));
 typedef struct { s8 p0[0x20]; s8 x20[0x150]; s32 x170; } S3;
 typedef struct { s8 p0[0x4]; f32 x4; } S4;
-extern Arg0 D_00588F10[];
-#define ENO(p) ((p) - D_00588F10)
+extern Arg0 enLocalWork_Data[];
+#define ENO(p) ((p) - enLocalWork_Data)
 void enSetHitColumn(Arg0 *arg0) {
     Que sp40;
     Que sp70;

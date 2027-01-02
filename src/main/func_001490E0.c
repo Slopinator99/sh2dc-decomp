@@ -15,7 +15,7 @@ typedef struct {
     Model *model;
 } Enemy;
 void clCheckHitEyesOnlyWall(EnLineHit *, f32 *, f32 *);
-extern EnLineHit D_0058B2F0;
+extern EnLineHit enLocalWork_HitResult;
 
 #pragma peephole off
 f32 enCheckPath2(Enemy *e, register f32 *p1, register f32 *p2) {
@@ -27,7 +27,7 @@ f32 enCheckPath2(Enemy *e, register f32 *p1, register f32 *p2) {
     register f32 d;
     f32 y;
 
-    h = &D_0058B2F0;
+    h = &enLocalWork_HitResult;
     pa = a;
     asm {
         lq t7, 0(p2)

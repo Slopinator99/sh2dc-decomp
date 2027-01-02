@@ -14,7 +14,7 @@ void enEDBAnimeSet(EnLOCAL_DATA *, s32); void enEDBAnimeReset(EnLOCAL_DATA *, s3
 #define ST(a, s) dp->mlv = a; dp->slv = s;
 void enFlagSetRotFloor(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); void enFlagSetLieDown(EnLOCAL_DATA *); s32 enCheckDeath(EnLOCAL_DATA *); void enSetBlur(); void enFlagResetMoved(EnLOCAL_DATA *); s32 enCheckAimedByHuman(EnLOCAL_DATA *); s32 enCheckInstantDeath(EnLOCAL_DATA *); void enKillCountUp(EnLOCAL_DATA *); void enAnimePause(EnLOCAL_DATA *); void enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckFinishedByHuman(EnLOCAL_DATA *); void enFlagResetRotFloor(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagSetNoDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *); void enAddHP(EnLOCAL_DATA *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
-void enMKNSetDc(EnLOCAL_DATA *); void enMKNSetDownTime(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); void enMKNAnimeReset(EnLOCAL_DATA *, s32); s32 enMKNCanSeePlayer(EnLOCAL_DATA *); extern s32 D_0058B2DC;
+void enMKNSetDc(EnLOCAL_DATA *); void enMKNSetDownTime(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); void enMKNAnimeReset(EnLOCAL_DATA *, s32); s32 enMKNCanSeePlayer(EnLOCAL_DATA *); extern s32 enLocalWork_Status;
 #define DIE enKillCountUp(dp); ST(12, 0)
 #define UP enAddHP(dp, 50.0f); enFlagResetRotFloor(dp); enFlagResetLieDown(dp); enFlagSetNoDamage(dp);
 #define FALL enFlagResetMoved(dp); if (!enCheckAimedByHuman(dp) || enCheckInstantDeath(dp)) { DIE break; } enMKNSetDc(dp); dp->slv = 4; break;
@@ -46,7 +46,7 @@ void enMKNCtrlDown(EnLOCAL_DATA *dp) {
         { f32 b = 200.0f; f32 d = 200.0f; f32 a = 250.0f; f32 c = 100.0f; enSetNewSize(dp, a, b, c, d); }
 #endif
 #else
-        if (D_0058B2DC & 0x10) {
+        if (enLocalWork_Status & 0x10) {
             { f32 a = 150.0f; f32 b = 200.0f; f32 c = 100.0f; enSetNewSize(dp, a, b, c, 200.0f); }
         } else {
             { f32 b = 200.0f; f32 d = 200.0f; f32 a = 250.0f; f32 c = 100.0f; enSetNewSize(dp, a, b, c, d); }

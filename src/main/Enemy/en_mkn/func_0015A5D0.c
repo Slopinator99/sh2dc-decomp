@@ -6,7 +6,7 @@
 #pragma global_optimizer off
 
 typedef int u128 __attribute__((mode(TI)));
-extern s32 D_0058B2DC; void enSetCommunication(s32, s32, s32, s32, f32); f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); s32 enGetDamageMotion(EnLOCAL_DATA *); void enMKNAnimeReset(EnLOCAL_DATA *, s32); s32 enGetLieDirection(s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *);
+extern s32 enLocalWork_Status; void enSetCommunication(s32, s32, s32, s32, f32); f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); s32 enGetDamageMotion(EnLOCAL_DATA *); void enMKNAnimeReset(EnLOCAL_DATA *, s32); s32 enGetLieDirection(s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *);
 void enMKNCtrlDamage(EnLOCAL_DATA *dp) {
     f32 d;
     s32 v;
@@ -33,7 +33,7 @@ void enMKNCtrlDamage(EnLOCAL_DATA *dp) {
         }
         if (dp->anim >= 14 && dp->anim < 22) {
             dp->lie = enGetLieDirection(dp->anim);
-            v = D_0058B2DC;
+            v = enLocalWork_Status;
 #ifdef VERSION_2001
             if (v & 4) {
                 { f32 fa = 250.0f; f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f; enSetNewSize(dp, fa, fb, fc, fd); }

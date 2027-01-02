@@ -8,7 +8,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 
-extern f32 D_0058B300[4];
+extern f32 enLocalWork_HitResult_hobj[4];
 void enCheckForbiddenArea(f32 *, f32 *, f32);
 void enSetHitColumn(EnLOCAL_DATA *);
 void enSetRotFloor(EnLOCAL_DATA *);
@@ -172,7 +172,7 @@ void enMoveExec(EnLOCAL_DATA *o) {
                 if (k > 0.0f && k <= len + 3.0f * radius) {
                     vuCopy(from, &o->scp->pos.x);
                     from[1] -= 50.0f;
-                    vuCopy(hit, D_0058B300);
+                    vuCopy(hit, enLocalWork_HitResult_hobj);
                     if (enCheckPath2(o, from, to) < 0.0f) {
                         k = 0.5f * (radius / (len + radius));
                         vuScale(d, d, k);
@@ -201,7 +201,7 @@ void enMoveExec(EnLOCAL_DATA *o) {
 #endif
                     k = 0.5f * (radius / (len + radius));
                     vuScale(d, d, k);
-                    vuSub(d, D_0058B300, d);
+                    vuSub(d, enLocalWork_HitResult_hobj, d);
                     o->scp->pos.x = d[0];
                     o->scp->pos.y = next[1];
                     o->scp->pos.z = d[2];

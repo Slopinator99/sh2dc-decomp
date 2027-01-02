@@ -1,9 +1,9 @@
 /* enemyGetFreeWork: a name of ours, the original name is not known */
-extern char D_00588F10[];
+extern char enLocalWork_Data[];
 
 char *enemyGetFreeWork(char a0) {
     int i = 0;
-    char *p = D_00588F10;
+    char *p = enLocalWork_Data;
 
     while (*p != 0) {
         i++;

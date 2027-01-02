@@ -28,7 +28,7 @@ static inline float fpLength(void *v_) {
     return r;
 }
 s8 *shTSKSetTask(s32 *, s32);
-extern EnLOCAL_DATA *D_0058B2E0;
+extern EnLOCAL_DATA *enLocalWork_This;
 extern s32 enEfctMovePoisonFog;
 typedef struct { s8 p0[0x10]; s32 exe_atr; s32 step; s32 count; s8 p1C[0x14]; f32 pfog_vec_0; f32 pfog_vec_1; f32 pfog_vec_2; s8 p3C[0x4]; s32 pfog_color; s32 pfog_alpha; s8 p48[0x4]; f32 pfog_size; f32 pfog_s; f32 pfog_t; } S1;
 void enEfctSetPoisonFog(s8 *arg0, s8 *arg1) {
@@ -51,7 +51,7 @@ void enEfctSetPoisonFog(s8 *arg0, s8 *arg1) {
         temp_v0->pfog_t = shRandF();
         switch (D_0058B338) {
         case 3:
-            if ((D_0058B2E0 != NULL) && (enCheckDarkOrBright((SubCharacter *)((s8 *)(D_0058B2E0->scp))) != 0)) {
+            if ((enLocalWork_This != NULL) && (enCheckDarkOrBright((SubCharacter *)((s8 *)(enLocalWork_This->scp))) != 0)) {
                 temp_v0->pfog_color = 0x303030;
             } else {
                 temp_v0->pfog_color = 0x181818;

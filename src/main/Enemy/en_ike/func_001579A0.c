@@ -2,13 +2,13 @@
 #include "types.h"
 #include "enemy_work.h"
 
-extern EnLOCAL_DATA D_00588F10[];
+extern EnLOCAL_DATA enLocalWork_Data[];
 
 s32 enIKECheckOther2(EnLOCAL_DATA *arg0) {
     EnLOCAL_DATA *p;
     s32 i;
 
-    p = D_00588F10;
+    p = enLocalWork_Data;
     for (i = 0; i < 0x20; i++, p++) {
         if (p != arg0 && p->kind == 7 && (p->mlv == 6 || p->mlv == 7)) {
             return 1;

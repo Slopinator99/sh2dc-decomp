@@ -11,7 +11,7 @@ void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
 void enSetHP(EnLOCAL_DATA *, f32, f32);
 void enIKEAnimeSet(EnLOCAL_DATA *, s32);
 extern Float5 D_002D35D0;
-extern s32 D_0058B334;
+extern s32 enLocalWork_ActiveEnemy;
 
 void enIKEInitData(EnLOCAL_DATA *dp) {
     Float5 t = D_002D35D0;
@@ -40,5 +40,5 @@ void enIKEInitData(EnLOCAL_DATA *dp) {
     enSetHP((EnLOCAL_DATA *)dp, r, r);
     dp->flag |= 0x42;
     enIKEAnimeSet((EnLOCAL_DATA *)dp, 1);
-    D_0058B334++;
+    enLocalWork_ActiveEnemy++;
 }

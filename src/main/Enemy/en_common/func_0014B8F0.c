@@ -3,11 +3,11 @@
 #include "enemy_work.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern EnLOCAL_DATA D_00588F10[];
+extern EnLOCAL_DATA enLocalWork_Data[];
 void enEventDriven(s32 event, s32 id) {
     s32 i;
     EnLOCAL_DATA *dp;
-    dp = D_00588F10;
+    dp = enLocalWork_Data;
     switch (event) {
     case 0:
         for (i = 0; i < 32; i++, dp++) {

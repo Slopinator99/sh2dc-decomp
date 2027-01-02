@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 enSoundStop();
-extern s32 D_00588F10;
+extern s32 enLocalWork_Data;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -15,7 +15,7 @@ void enKillAllInsect(void) {
     s32 var_a2;
     s32 var_a3;
 
-    var_a1 = (s8 *)&D_00588F10;
+    var_a1 = (s8 *)&enLocalWork_Data;
     var_a3 = 0;
     var_a2 = 0;
     while (var_a2 < 0x20) {

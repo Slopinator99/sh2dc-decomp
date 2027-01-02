@@ -6,7 +6,7 @@
 #pragma global_optimizer off
 
 typedef int u128 __attribute__((mode(TI)));
-extern s32 D_0058B2DC, D_011377B4; f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); void enSCUAnimeReset(EnLOCAL_DATA *, s32); s32 enGetDamageMotion(EnLOCAL_DATA *); s32 enGetLieDirection(s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enKillCountUp(EnLOCAL_DATA *); void enSCUAnimeSet(EnLOCAL_DATA *, s32);
+extern s32 enLocalWork_Status, D_011377B4; f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); void enSCUAnimeReset(EnLOCAL_DATA *, s32); s32 enGetDamageMotion(EnLOCAL_DATA *); s32 enGetLieDirection(s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enKillCountUp(EnLOCAL_DATA *); void enSCUAnimeSet(EnLOCAL_DATA *, s32);
 void enSCUCtrlDamage(EnLOCAL_DATA *dp) {
     f32 d;
     switch (dp->slv) {
@@ -42,7 +42,7 @@ void enSCUCtrlDamage(EnLOCAL_DATA *dp) {
 #ifdef VERSION_2001
             { f32 fb = 200.0f; f32 fc = 100.0f; f32 fd = 200.0f; f32 fa = 225.0f; enSetNewSize(dp, fa, fb, fc, fd); }
 #else
-            if (!(D_0058B2DC & 4) && dp->scp->en_first_status != 6) {
+            if (!(enLocalWork_Status & 4) && dp->scp->en_first_status != 6) {
                 { f32 fb = 200.0f; f32 fd = 200.0f; enSetNewSize(dp, 225.0f, fb, 100.0f, fd); }
             } else {
                 enSetNewSize(dp, 150.0f, 200.0f, 100.0f, 200.0f);

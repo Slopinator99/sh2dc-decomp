@@ -10,7 +10,7 @@ extern u64 *D_0064D810;
 void spkOpenDGiftag(u64, s32, s32, s32);
 void spkCloseGiftag(void);
 
-extern s32 D_0058B2DC;
+extern s32 enLocalWork_Status;
 extern s32 D_00E82A20;
 void sceVu0CopyMatrix(void *, void *);
 void shSinCosV_Scale(f32 *, f32, f32);
@@ -67,7 +67,7 @@ void enPAPDrawBoad(EnLOCAL_DATA *p) {
     s32 xyz[4] __attribute__((aligned(16)));
     u64 pk[4];
 
-    if (!(p->scp->status & 0x10) || (D_0058B2DC & 2)) {
+    if (!(p->scp->status & 0x10) || (enLocalWork_Status & 2)) {
         return;
     }
     sceVu0CopyMatrix(m, &D_00E82A20);

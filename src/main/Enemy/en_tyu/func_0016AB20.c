@@ -24,9 +24,9 @@ void enTYUSoundMove(void *);
 f32 shAngleRegulate(f32);
 f32 shSinCosV_Scale(f32, f32, void *);
 f32 shRandF(void);
-extern int D_0058B2DC;
+extern int enLocalWork_Status;
 typedef int u128 __attribute__((mode(TI)));
-extern Hit D_0058B2F0;
+extern Hit enLocalWork_HitResult;
 typedef struct { s8 p0[0x20]; float v20[1]; s8 p24[0x4]; f32 pos_z; s8 p2C[0x8]; f32 rot_y; s8 p38[0xA8]; f32 b_pos_x; s8 pE4[0x4]; f32 b_pos_z; } S1;
 typedef struct { s8 p0[0x2]; s8 mlv; s8 slv; s8 sslv; s8 p5[0xB]; s32 flag; s8 p14[0xC]; S1 *scp; float v24[1]; s8 p28[0x18]; u128 vec; s8 p50[0x4C]; f32 p_dist; s8 pA0[0x20]; float xC0[8]; s32 tyu_tcomm; } Arg0;
 typedef struct { s8 p0[0x20]; float scp[1]; f32 path_angle; } S3;
@@ -79,7 +79,7 @@ void enTYUCtrlStraight(Arg0 *arg0) {
     shSinCosV_Scale(arg0->scp->rot_y, 500.0f, sp20);
     vuAdd(sp20, arg0->scp->v20, sp20);
     if ((enSetPath(arg0, sp20, (f32 *)&arg0->scp->v20[0]) != 0) && (arg0->sslv == 2)) {
-        Hit *h = &D_0058B2F0;
+        Hit *h = &enLocalWork_HitResult;
 
         if (h->x0 == 1) {
             vuCopy(arg0->xC0, h->x10);
@@ -88,7 +88,7 @@ void enTYUCtrlStraight(Arg0 *arg0) {
         }
     }
 #ifndef VERSION_2001
-    if (!(arg0->p_dist <= 20000.0f) && (D_0058B2DC & 2)) {
+    if (!(arg0->p_dist <= 20000.0f) && (enLocalWork_Status & 2)) {
         temp_v0_2 = (void *)(enGetPlayerPos(arg0));
         temp_f0 = temp_v0_2->x0;
         arg0->scp->b_pos_x = temp_f0;

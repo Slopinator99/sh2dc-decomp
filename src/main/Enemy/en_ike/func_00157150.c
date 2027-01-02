@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern EnLOCAL_DATA D_00588F10[];
+extern EnLOCAL_DATA enLocalWork_Data[];
 void enInitPath(f32 *, f32); void enAnimePause(EnLOCAL_DATA *); void enAttackCheckHug(EnLOCAL_DATA *, s32); void enMoveAngle(f32 *, f32); void enSetGameOver(void);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
@@ -22,7 +22,7 @@ void enIKECtrlTakePlayer(EnLOCAL_DATA *dp) {
         } else {
             dp->path.markangle = 3.1415927f;
         }
-        tp = D_00588F10;
+        tp = enLocalWork_Data;
         for (i = 0; i < 32; i++, tp++) {
             if (tp->kind == 7) {
                 tp->type = 0;

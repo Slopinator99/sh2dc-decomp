@@ -9,7 +9,7 @@
 #include "sub_character.h"
 
 
-extern ClHit D_0058B2F0;
+extern ClHit enLocalWork_HitResult;
 void clCheckHitEyesOnlyWall(ClHit *, f32 *, f32 *);
 void enFlagResetRotFloorJust(EnLOCAL_DATA *);
 void enInitPath(EnPATH_DATA *, f32);
@@ -28,7 +28,7 @@ s32 enTYUCheckNearWall(EnLOCAL_DATA *o) {
     f32 best;
     f32 dist;
 
-    hit = &D_0058B2F0;
+    hit = &enLocalWork_HitResult;
     best = 3.4028235e38f;
     shSinCosV_Scale(d, (*(EnPATH_DATA *)&o->path).angle, 500.0f);
     vuSub(from, &o->scp->pos.x, d);

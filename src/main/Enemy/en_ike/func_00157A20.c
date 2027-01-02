@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern EnLOCAL_DATA D_00588F10[];
+extern EnLOCAL_DATA enLocalWork_Data[];
 static inline f32 dist(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -30,7 +30,7 @@ f32 *enIKECheckNearOther(EnLOCAL_DATA *dp) {
     EnLOCAL_DATA *tp;
     s32 i;
 
-    tp = D_00588F10;
+    tp = enLocalWork_Data;
     md = 3.4028235e38f;
     pos = 0;
     for (i = 0; i < 32; i++, tp++) {

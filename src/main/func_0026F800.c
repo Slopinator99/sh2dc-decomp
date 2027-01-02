@@ -28,14 +28,14 @@ void enSetHP(Enemy *e, float a, float b);
 void enSetSize(Enemy *e, float a, float b, float c, float d);  /* enSetSize */
 int shRandI(void);
 void shRandV_Scale(float *v, float a);
-extern Enemy D_00588F10[];
+extern Enemy enLocalWork_Data[];
 extern signed char D_0120E338;
 
 void enINSInit(Enemy *e) {
     Enemy *p;
     int i;
 
-    p = D_00588F10;
+    p = enLocalWork_Data;
     enSetHP(e, 1.0f, 1.0f);
     i = 0;
     while (i < 32) {

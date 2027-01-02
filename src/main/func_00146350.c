@@ -19,7 +19,7 @@ s32 enCheckSeeLight(EnLOCAL_DATA *);
 void enemySightTimerAdd(EnLOCAL_DATA *);
 void enemySightTimerSub(EnLOCAL_DATA *);
 s32 enGetMode(EnLOCAL_DATA *);
-extern s32 D_0058B2DC;
+extern s32 enLocalWork_Status;
 extern s32 D_0058B338;
 
 s32 enemyUpdateSight(EnLOCAL_DATA *e, Tbl *t, f32 ang) {
@@ -37,7 +37,7 @@ s32 enemyUpdateSight(EnLOCAL_DATA *e, Tbl *t, f32 ang) {
     u = &e->scp->pos.x;
     a = enCalcAngleDifference(enCalcDirection(p, u), ang);
     d = -d;
-    if (D_0058B2DC & 1) {
+    if (enLocalWork_Status & 1) {
         (*(f32 *)&e->timer) = 0.0f;
         if (d <= 0.0f || enCheckNoDamageHuman(e)) {
             return 0;

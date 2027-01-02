@@ -16,8 +16,8 @@ typedef struct {
     f32 x1;
     f32 z1;
 } Rect;
-extern Rect D_0058B210[];
-extern s32 D_0058B2D4;
+extern Rect enLocalWork_ForbiddenArea_x0[];
+extern s32 enLocalWork_ForbiddenNum;
 
 #pragma peephole off
 s32 enREDCanSeeCharacter(EnLOCAL_DATA *arg0, SubCharacter *m) {
@@ -77,7 +77,7 @@ nop
     if (d < 500.0f && b < 0.5235988f && b > -0.6981317f) {
         return 4;
     }
-    for (r = D_0058B210, i = 0; i < D_0058B2D4; i++, r++) {
+    for (r = enLocalWork_ForbiddenArea_x0, i = 0; i < enLocalWork_ForbiddenNum; i++, r++) {
         x = p[0];
         if (x >= r->x0 && x <= r->x1) {
             z = p[2];

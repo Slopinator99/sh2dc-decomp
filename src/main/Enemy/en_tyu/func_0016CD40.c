@@ -13,7 +13,7 @@ f32 shAtanV(void *);
 f32 shSinCosV_Scale(f32, f32, void *);
 
 typedef int u128 __attribute__((mode(TI)));
-extern EnLineHit D_0058B2F0;
+extern EnLineHit enLocalWork_HitResult;
 
 void enTYUCheckWall(EnLOCAL_DATA *arg0) {
     VuVec sp40;
@@ -25,7 +25,7 @@ void enTYUCheckWall(EnLOCAL_DATA *arg0) {
     s32 *temp_a0;
     s32 *temp_a1;
     s8 *temp_v0;
-    EnLineHit *hit = &D_0058B2F0;
+    EnLineHit *hit = &enLocalWork_HitResult;
 
     {
         f32 k0 = 500.0f;

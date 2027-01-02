@@ -5,7 +5,7 @@
 #include "enemy_work.h"
 
 #define NULL ((void *)0)
-extern s32 D_0058B334;
+extern s32 enLocalWork_ActiveEnemy;
 s8 *CharaWorkCreate(s32, s32, void *, void *, s32);
 void enTY3CreateCharacter(EnLOCAL_DATA *dp) {
     SubCharacter *sc;
@@ -13,7 +13,7 @@ void enTY3CreateCharacter(EnLOCAL_DATA *dp) {
     s8 *w;
     s32 x;
 
-    if (D_0058B334 < 12) {
+    if (enLocalWork_ActiveEnemy < 12) {
         sc = dp->scp;
         e = (SubCharacter *)(CharaWorkCreate(0x202, -1, (s8 *)sc + 0x20, (s8 *)sc + 0x30, (s32)*(void * *)&sc->en_first_status));
         if (e != NULL) {

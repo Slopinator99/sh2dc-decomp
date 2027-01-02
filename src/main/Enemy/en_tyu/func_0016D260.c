@@ -5,7 +5,7 @@
 
 extern Float5 D_002D45E0;
 extern s32 D_0058B338;
-extern s32 D_0058B2DC;
+extern s32 enLocalWork_Status;
 s32 enGetMode(void);
 f32 enGetPlayerDirection(EnLOCAL_DATA *);
 f32 enCalcAngleDifference(f32, f32);
@@ -22,7 +22,7 @@ s32 enTYUCanSeePlayer(EnLOCAL_DATA *dp) {
     if (d < 150.0f && a < 1.0471976f) {
         return 2;
     }
-    if (D_0058B2DC & 1) {
+    if (enLocalWork_Status & 1) {
         return 0;
     }
     return !(d > t.v[enGetMode()]);

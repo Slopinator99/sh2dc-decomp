@@ -34,13 +34,13 @@ static inline void cpv(register f32 *d, register f32 *s) {
 }
 typedef struct { s8 p[0x10]; s16 kind; s8 p12[0xE]; f32 pos[4]; } S; typedef struct { s8 p[0x10]; s32 flags; s32 p14[3]; S *scp; s8 p24[0x58]; f32 eye; } E;
 typedef struct { s32 hit; s32 p4[3]; union { S *p; f32 v[4]; } u; f32 pos[4]; } H;
-extern H D_0058B2F0;
+extern H enLocalWork_HitResult;
 s32 enCheckForbiddenArea(f32 *, f32 *, f32); void clCheckHitEyes(H *, void *, f32 *, f32 *, s32);
 f32 enCheckHitEyes(E *dp, f32 *sp, f32 *ep) {
     H *res;
     s32 f;
     f32 cp[4];
-    res = &D_0058B2F0;
+    res = &enLocalWork_HitResult;
     f = 0;
     cpv(cp, ep);
     if (enCheckForbiddenArea(sp, cp, dp->eye)) {

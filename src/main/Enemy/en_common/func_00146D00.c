@@ -7,7 +7,7 @@
 
 #define NULL ((void *)0)
 
-extern EnLOCAL_DATA D_00588F10[0x20];
+extern EnLOCAL_DATA enLocalWork_Data[0x20];
 
 #pragma peephole off
 EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *self) {
@@ -20,7 +20,7 @@ EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *self) {
     register f32 *b;
     register f32 *a;
 
-    e = D_00588F10;
+    e = enLocalWork_Data;
     best = NULL;
     bd = 3.4028235e38f;
     for (i = 0; i < 0x20; i++, e++) {

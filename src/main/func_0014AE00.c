@@ -1,16 +1,16 @@
 /* enSetForbiddenArea: the original name, found by its place between known functions and by its code */
-extern int D_0058B2D4;
-extern float D_0058B210[];
-extern float D_0058B214[];
-extern float D_0058B218[];
-extern float D_0058B21C[];
+extern int enLocalWork_ForbiddenNum;
+extern float enLocalWork_ForbiddenArea_x0[];
+extern float enLocalWork_ForbiddenArea_z0[];
+extern float enLocalWork_ForbiddenArea_x1[];
+extern float enLocalWork_ForbiddenArea_z1[];
 
 void enSetForbiddenArea(float a, float b, float c, float d) {
-    int n = D_0058B2D4;
+    int n = enLocalWork_ForbiddenNum;
 
-    D_0058B210[n * 4] = a;
-    D_0058B214[n * 4] = b;
-    D_0058B218[n * 4] = c;
-    D_0058B21C[n * 4] = d;
-    D_0058B2D4 = n + 1;
+    enLocalWork_ForbiddenArea_x0[n * 4] = a;
+    enLocalWork_ForbiddenArea_z0[n * 4] = b;
+    enLocalWork_ForbiddenArea_x1[n * 4] = c;
+    enLocalWork_ForbiddenArea_z1[n * 4] = d;
+    enLocalWork_ForbiddenNum = n + 1;
 }

@@ -100,7 +100,7 @@ static inline f32 dist3(register f32 *a, register f32 *b) {
     return r;
 }
 #endif
-f32 shGetDT(void); void enSCUAnimeSet(En *, s32); s32 enSCUCanSeePlayer(En *); f32 shSway1f(f32, f32); void enSCUSoundCrawlInit(En *); void enSCUSoundCrawl(En *); s32 enSCUCheckUpper(En *); s32 enemyGetFloorLimit(En *); s32 enemyIsOnScreen(En *); s32 enSCUCheckAmbush(En *); f32 enSCUGetRotSpeed(); f32 enSCUGetCrawlSpeed(En *); void enSCUAutoRecovery(En *); extern s32 D_0058B2DC;
+f32 shGetDT(void); void enSCUAnimeSet(En *, s32); s32 enSCUCanSeePlayer(En *); f32 shSway1f(f32, f32); void enSCUSoundCrawlInit(En *); void enSCUSoundCrawl(En *); s32 enSCUCheckUpper(En *); s32 enemyGetFloorLimit(En *); s32 enemyIsOnScreen(En *); s32 enSCUCheckAmbush(En *); f32 enSCUGetRotSpeed(); f32 enSCUGetCrawlSpeed(En *); void enSCUAutoRecovery(En *); extern s32 enLocalWork_Status;
 static inline void vadd(register f32 *b, register f32 *d, register f32 *a) {
     asm {
         .set noreorder
@@ -167,7 +167,7 @@ void enSCUCtrlCrawl(En *dp) {
 #if (defined(VERSION_2001)) && !defined(VERSION_SAIGO)
         { f32 a = 225.0f; f32 b = 200.0f; f32 c = 100.0f; enSetNewSize(dp, a, b, c, 200.0f); }
 #else
-        if (!(D_0058B2DC & 4) && ((SubCharacter *)dp->scp)->en_first_status != 6) {
+        if (!(enLocalWork_Status & 4) && ((SubCharacter *)dp->scp)->en_first_status != 6) {
             { f32 a = 225.0f; f32 b = 200.0f; f32 c = 100.0f; enSetNewSize(dp, a, b, c, 200.0f); }
         } else {
             { f32 a = 150.0f; f32 c = 100.0f; f32 b = 200.0f; enSetNewSize(dp, a, b, c, 200.0f); }

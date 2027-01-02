@@ -1140,3 +1140,23 @@
 0x00294E60 RoomEffect17_SetGsRegisters game ours
 0x00294EF0 RoomEffect17_ResetGsRegisters game ours
 0x00294F60 RoomEffect17_Main game ours
+# Members of the original global enLocalWork (struct EnLOCAL_WORK), which our source still declares one by one: the member names are the
+# original ones, the joined form is ours.
+0x00588F10 enLocalWork_Data - global
+0x00588F20 enLocalWork_Data_flag - global
+0x0058B110 enLocalWork_Communication - global
+0x0058B210 enLocalWork_ForbiddenArea_x0 - global
+0x0058B214 enLocalWork_ForbiddenArea_z0 - global
+0x0058B218 enLocalWork_ForbiddenArea_x1 - global
+0x0058B21C enLocalWork_ForbiddenArea_z1 - global
+0x0058B250 enLocalWork_SoundQueue - global
+0x0058B2D0 enLocalWork_CommunicationNum - global
+0x0058B2D4 enLocalWork_ForbiddenNum - global
+0x0058B2D8 enLocalWork_SoundQueueNum - global
+0x0058B2DC enLocalWork_Status - global
+0x0058B2E0 enLocalWork_This - global
+0x0058B2F0 enLocalWork_HitResult - global
+0x0058B300 enLocalWork_HitResult_hobj - global
+0x0058B310 enLocalWork_HitResult_hobj_nl - global
+0x0058B330 enLocalWork_Max3DSounds - global
+0x0058B334 enLocalWork_ActiveEnemy - global

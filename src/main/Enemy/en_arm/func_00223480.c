@@ -15,7 +15,7 @@ void enKillCountUp(EnLOCAL_DATA *e);
 void enSetTimer(EnLOCAL_DATA *e, int t);      /* enSetTimer */
 void enemyClearDownFlags(EnLOCAL_DATA *e);
 void enARMCheckNearPlayer(EnLOCAL_DATA *e);
-extern EnLOCAL_DATA D_00588F10[];
+extern EnLOCAL_DATA enLocalWork_Data[];
 
 void enARMCtrlDamage(EnLOCAL_DATA *e) {
     switch (e->slv) {
@@ -36,7 +36,7 @@ void enARMCtrlDamage(EnLOCAL_DATA *e) {
                 } else {
                     enARMAnimeSet(e, 13);
                 }
-                fogEraseObj((e - D_00588F10) + 10);
+                fogEraseObj((e - enLocalWork_Data) + 10);
                 enFlagSetNoDamage(e);
                 enFlagResetMoved(e);
                 enFlagSetDead(e);

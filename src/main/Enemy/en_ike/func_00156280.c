@@ -24,7 +24,7 @@ static inline s32 ftoi(register f32 x) {
     }
     return r;
 }
-typedef struct { s8 p0[0x10]; s16 kind; s8 p12[0x152]; f32 x164; } Ob; extern EnLineHit D_0058B2F0;
+typedef struct { s8 p0[0x10]; s16 kind; s8 p12[0x152]; f32 x164; } Ob; extern EnLineHit enLocalWork_HitResult;
 void enIKEAnimeSet(En *, s32); s32 enSetPath(En *, f32 *, f32 *); s32 enTransID(s16); f32 enIKEGetMoveSpeed(En *); s32 enIKECanSeePlayer2(En *); s32 enIKECheckOther(En *); s32 enIKECountActive(En *); void enIKECheckNearPlayer(En *); void enIKESoundSigns(En *);
 #define XDC (dp->pA0[0x3C])
 #define XE0 (*(f32 *)&dp->comm)
@@ -72,7 +72,7 @@ void enIKECtrlChase(En *dp) {
         enSetTimer(dp, 30);
     }
     if (enSetPath(dp, enGetPlayerPos(dp), SPOS)) {
-        res = &D_0058B2F0;
+        res = &enLocalWork_HitResult;
         if (enGetPlayerDistance(dp) < V2001(2000.0f, 1000.0f) && res->kind == 3 && enTransID((*(Ob * *)&res->cp[0])->kind) == 7 && (*(Ob * *)&res->cp[0])->x164 <= 0.0f) {
             ST(4, 0)
             V2001(return;, asm { nop })

@@ -7,7 +7,7 @@
 #pragma fast_fptosi on
 
 typedef int u128 __attribute__((mode(TI)));
-extern s32 D_0058B2DC;
+extern s32 enLocalWork_Status;
 s32 enCheckDamage(EnLOCAL_DATA *); s32 enPAPCheckDamageResult(EnLOCAL_DATA *); void enPAPAnimeSet(EnLOCAL_DATA *, s32); s32 enCheckHuggedPlayer(void); f32 enGetPlayerDirection(EnLOCAL_DATA *); void enPAPMoveAngle(EnLOCAL_DATA *); void *enGetPlayerPos(EnLOCAL_DATA *); f32 enCalcSpeedRate(void *, f32, void *); f32 enPAPGetWalkSpeed(EnLOCAL_DATA *); s32 enPAPCanSeePlayer(EnLOCAL_DATA *); f32 enCalcAngleDifference(f32, f32); void enPAPAutoRecovery(EnLOCAL_DATA *); void enPAPSoundSigns(EnLOCAL_DATA *);
 void enPAPCtrlChase(EnLOCAL_DATA *dp) {
     s32 t;
@@ -39,7 +39,7 @@ void enPAPCtrlChase(EnLOCAL_DATA *dp) {
         if (t == 2) {
             dp->mlv = 4;
             dp->slv = 0;
-        } else if (t == 0 && dp->sslv == 0 && (dp->p_dist > 2500.0f || (D_0058B2DC & 1))) {
+        } else if (t == 0 && dp->sslv == 0 && (dp->p_dist > 2500.0f || (enLocalWork_Status & 1))) {
             dp->mlv = 0;
             dp->slv = 0;
         } else if (enCalcAngleDifference(dp->path.markangle, dp->path.angle) > 1.5707964f) {

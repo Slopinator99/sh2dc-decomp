@@ -10,7 +10,7 @@ void SeCallPosChange(int id, float *pos, int a, float vol); /* SeCallPosChange *
 void enDeleteEnemy(EnLOCAL_DATA *e); /* enDeleteEnemy */
 void enSoundStop(int id);    /* enSoundStop */
 extern float escape_point[3][4];
-extern EnLOCAL_DATA D_00588F10[];
+extern EnLOCAL_DATA enLocalWork_Data[];
 
 #ifdef VERSION_2001
 #define DIST(d, a, b)                \
@@ -126,7 +126,7 @@ void enINSCtrlEscape(EnLOCAL_DATA *e) {
             e->slv++;
         }
     } else if (!(e->scp->pos.y <= -15500.0f)) {
-        for (p = D_00588F10, j = 0; j < 32; j++, p++) {
+        for (p = enLocalWork_Data, j = 0; j < 32; j++, p++) {
             if (p->kind == 0xF) {
                 enDeleteEnemy(p);
 #ifndef VERSION_2001

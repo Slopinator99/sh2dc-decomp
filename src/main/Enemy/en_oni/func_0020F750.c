@@ -9,7 +9,7 @@
 extern Float5 D_003745E0;
 extern Float5 D_00374600;
 extern Short5 D_00374618;
-extern EnLOCAL_DATA D_00588F10[];
+extern EnLOCAL_DATA enLocalWork_Data[];
 extern f32 warp_check;
 s32 enGetMode(void);                  /* enGetMode */
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); /* enSetSize */
@@ -74,7 +74,7 @@ void enONIInitData(EnLOCAL_DATA *dp) {
         s = a.v[m];
         n = 0;
         c = D_00374618;
-        for (p = D_00588F10, i = 0; i < 32; i++, p++) {
+        for (p = enLocalWork_Data, i = 0; i < 32; i++, p++) {
             if (p->kind == 5 && p != dp) {
                 p->u.oni.other = dp;
                 dp->u.oni.other = p;

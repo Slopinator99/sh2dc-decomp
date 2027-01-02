@@ -1,10 +1,10 @@
 /* enemyIsInRoomCC: a name of ours, the original name is not known */
-extern int D_0058B2DC;
+extern int enLocalWork_Status;
 
 int RoomNameJms(void);
 
 int enemyIsInRoomCC(void) {
-    if ((D_0058B2DC & 4) != 0 && RoomNameJms() == 0xCC) {
+    if ((enLocalWork_Status & 4) != 0 && RoomNameJms() == 0xCC) {
         return 1;
     }
     return 0;

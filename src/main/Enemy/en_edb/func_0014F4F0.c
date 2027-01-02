@@ -13,7 +13,7 @@ void enEDBAnimeSet(EnLOCAL_DATA *, s32); void enEDBAnimeReset(EnLOCAL_DATA *, s3
 #define ST(a, s) dp->mlv = a; dp->slv = s;
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; enSetNewSize(dp, a, b, c, 750.0f); }
 #define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y)
-typedef struct { s8 p0[0x10]; s16 kind; } Ob; typedef struct { s32 type; s32 p4[3]; Ob *obj; } Hit; extern Hit D_0058B2F0;
+typedef struct { s8 p0[0x10]; s16 kind; } Ob; typedef struct { s32 type; s32 p4[3]; Ob *obj; } Hit; extern Hit enLocalWork_HitResult;
 #define SPE { f32 c = 750.0f; f32 d = 750.0f; f32 a = 200.0f; f32 b = 850.0f; enSetNewSize(dp, a, b, c, d); }
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
 static inline s32 full(SubCharacter *s) {
@@ -75,7 +75,7 @@ void enEDBCtrlShoot(EnLOCAL_DATA *dp) {
         }
         enMoveAngleToPlayer(dp, enEDBGetAimingSpeed(dp));
         t = enEDBCanSeePlayer(dp, dp->scp->rot.y);
-        if (t != 2 && dp->sslv != 0 && (D_0058B2F0.type != 3 || D_0058B2F0.obj->kind >= V2001S(0x12F, 0x12F, 0x12E))) {
+        if (t != 2 && dp->sslv != 0 && (enLocalWork_HitResult.type != 3 || enLocalWork_HitResult.obj->kind >= V2001S(0x12F, 0x12F, 0x12E))) {
             enFlagResetCritical(dp);
             SPD(200.0f)
             if (dp->u.edb.pcount < 3) {

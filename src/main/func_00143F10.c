@@ -9,7 +9,7 @@ typedef int u128 __attribute__((mode(TI)));
 /* DATA: 0x2D2E90 */
 typedef struct En_ { s8 b0; s8 p1[0xF]; s32 flag; s8 p14[0xC]; SubCharacter *scp; s8 p24[0x78]; f32 f9C; s8 pA0[0x10]; s32 randseed; s8 pB4[0x5C]; } En;
 typedef struct { s32 pos[4], kind, type, time, dist; } P8; typedef struct { f32 x0, z0, x1, z1; } Rc; typedef struct { SubCharacter *scp; s32 num; f32 vol, time; } Sq;
-typedef struct { En e[32]; P8 p[8]; Rc r[4]; Sq q[8]; s32 CommunicationNum, ForbiddenNum, SoundQueueNum, Status; En *This; s8 p23D4[0x4C]; s32 Max3DSounds, ActiveEnemy, x2428, x242C; } Wk; extern Wk D_00588F10; extern s8 *D_003FF780; extern u32 D_011377FC, D_01137C60; extern u8 D_01137C86;
+typedef struct { En e[32]; P8 p[8]; Rc r[4]; Sq q[8]; s32 CommunicationNum, ForbiddenNum, SoundQueueNum, Status; En *This; s8 p23D4[0x4C]; s32 Max3DSounds, ActiveEnemy, x2428, x242C; } Wk; extern Wk enLocalWork_Data; extern s8 *D_003FF780; extern u32 D_011377FC, D_01137C60; extern u8 D_01137C86;
 void enSCUCtrlMain(En *); void enMKNCtrlMain(En *); void enTYUCtrlMain(En *); void enREDCtrlMain(En *); void enONICtrlMain(En *); void enNSECtrlMain(En *); void enIKECtrlMain(En *); void enPAPCtrlMain(En *); void enEDBCtrlMain(En *); void enARMCtrlMain222C20(En *); void enBOSCtrlMain(En *); void enNIKCtrlMain(En *); void enTY2CtrlMain(En *); void enTY3CtrlMain16DE10(En *); void enINSCtrlMain(En *);
 void enRoomForbiddenArea(void); s32 enCheckDarkOrBright(s8 *); s32 sh2gfw_Get_NightOrDay(void); s32 BgIsOut(s32); s32 enemyUpdatePlaceMode(void); void shPushRandSeed(s32); void shBattleGetResult(SubCharacter *); void enSetRadioVolume(En *); s32 shPopRandSeed(void); void enResetForbiddenArea(void); f32 shGetDT(void); void enSoundCall(s32, Vec4Xyzw *, f32);
 static inline f32 dist(register Vec4Xyzw *a, register Vec4Xyzw *b) {
@@ -78,7 +78,7 @@ void enemyMain(void) {
     s32 fl;
 
     pos = (Vec4Xyzw *)(D_003FF780 + 0x20);
-    e = D_00588F10.e;
+    e = enLocalWork_Data.e;
     n = 0;
     for (i = 0; i < 32; i++, e++) {
         if (e->b0 > 0 && e->b0 < 12) {
@@ -91,8 +91,8 @@ void enemyMain(void) {
         }
     }
     m = n;
-    if (D_00588F10.Max3DSounds < n) {
-        m = D_00588F10.Max3DSounds;
+    if (enLocalWork_Data.Max3DSounds < n) {
+        m = enLocalWork_Data.Max3DSounds;
     }
     for (i = 0; i < m; i++) {
         min = d[i];
@@ -103,64 +103,64 @@ void enemyMain(void) {
                 k = j;
             }
         }
-        D_00588F10.e[id[k]].flag |= 0x1000;
+        enLocalWork_Data.e[id[k]].flag |= 0x1000;
         d[k] = d[i];
         id[k] = i;
     }
     enRoomForbiddenArea();
-    r = D_00588F10.r;
-    D_00588F10.Status &= ~1;
-    for (i = 0; i < D_00588F10.ForbiddenNum; i++, r++) {
+    r = enLocalWork_Data.r;
+    enLocalWork_Data.Status &= ~1;
+    for (i = 0; i < enLocalWork_Data.ForbiddenNum; i++, r++) {
         if (pos->x >= r->x0 && pos->x <= r->x1 && pos->z >= r->z0 && pos->z <= r->z1) {
-            D_00588F10.Status |= 1;
+            enLocalWork_Data.Status |= 1;
             break;
         }
     }
-    D_00588F10.x242C = ((D_00588F10.x242C & 1) << 1) | isC();
+    enLocalWork_Data.x242C = ((enLocalWork_Data.x242C & 1) << 1) | isC();
     if (enCheckDarkOrBright(D_003FF780)) {
-        D_00588F10.Status |= 8;
+        enLocalWork_Data.Status |= 8;
     } else {
-        D_00588F10.Status &= ~8;
+        enLocalWork_Data.Status &= ~8;
     }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
     if (sh2gfw_Get_NightOrDay()) {
-        if (D_00588F10.x242C & 1) {
+        if (enLocalWork_Data.x242C & 1) {
             if (BgIsOut(0)) {
-                D_00588F10.x2428 = 1;
+                enLocalWork_Data.x2428 = 1;
             } else {
-                D_00588F10.x2428 = 2;
+                enLocalWork_Data.x2428 = 2;
             }
         } else if (*(s32 *)((s8 *)stage + 0x24) == 13) {
-            D_00588F10.x2428 = 2;
+            enLocalWork_Data.x2428 = 2;
         } else {
-            D_00588F10.x2428 = 3;
+            enLocalWork_Data.x2428 = 3;
         }
     } else {
-        D_00588F10.x2428 = 0;
+        enLocalWork_Data.x2428 = 0;
     }
 #else
     if (sh2gfw_Get_NightOrDay()) {
-        if (D_00588F10.x242C & 1) {
+        if (enLocalWork_Data.x242C & 1) {
             if (BgIsOut(0)) {
-                D_00588F10.x2428 = 1;
+                enLocalWork_Data.x2428 = 1;
             } else {
-                D_00588F10.x2428 = 2;
+                enLocalWork_Data.x2428 = 2;
             }
         } else {
-            D_00588F10.x2428 = 3;
+            enLocalWork_Data.x2428 = 3;
         }
     } else {
-        D_00588F10.x2428 = 0;
+        enLocalWork_Data.x2428 = 0;
     }
     if (enemyUpdatePlaceMode()) {
-        D_00588F10.Status |= 8;
-        D_00588F10.x2428 = 2;
+        enLocalWork_Data.Status |= 8;
+        enLocalWork_Data.x2428 = 2;
     }
 #endif
-    e = D_00588F10.e;
+    e = enLocalWork_Data.e;
     for (i = 0; i < 32; i++, e++) {
         if (e->b0 > 0 && e->b0 < 16) {
-            D_00588F10.This = e;
+            enLocalWork_Data.This = e;
             shPushRandSeed(e->randseed);
             shBattleGetResult(e->scp);
             tbl[e->b0 - 1](e);
@@ -170,20 +170,20 @@ void enemyMain(void) {
         }
     }
     enResetForbiddenArea();
-    if (D_00588F10.CommunicationNum != 0) {
-        p = D_00588F10.p;
+    if (enLocalWork_Data.CommunicationNum != 0) {
+        p = enLocalWork_Data.p;
         for (i = 0; i < 8; i++, p++) {
             if (p->kind != 0 && p->time > 0) {
                 if (--p->time <= 0) {
                     p->kind = 0;
-                    D_00588F10.CommunicationNum--;
+                    enLocalWork_Data.CommunicationNum--;
                 }
             }
         }
     }
-    if (D_00588F10.SoundQueueNum != 0) {
-        for (i = 0; i < D_00588F10.SoundQueueNum; i++) {
-            q = &D_00588F10.q[i];
+    if (enLocalWork_Data.SoundQueueNum != 0) {
+        for (i = 0; i < enLocalWork_Data.SoundQueueNum; i++) {
+            q = &enLocalWork_Data.q[i];
             fl = 0;
             if (q->scp->kind == 0) {
                 fl = 1;
@@ -198,13 +198,13 @@ void enemyMain(void) {
                 }
             }
             if (fl) {
-                if (i == --D_00588F10.SoundQueueNum) {
+                if (i == --enLocalWork_Data.SoundQueueNum) {
                     break;
                 }
-                *q = D_00588F10.q[D_00588F10.SoundQueueNum];
+                *q = enLocalWork_Data.q[enLocalWork_Data.SoundQueueNum];
                 i--;
             }
         }
     }
-    D_00588F10.This = 0;
+    enLocalWork_Data.This = 0;
 }

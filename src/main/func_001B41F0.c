@@ -9,7 +9,7 @@
 #pragma fast_fptosi on
 typedef struct { f32 v[4], d[4]; } Tb;
 extern s32 D_01101B84, D_01101B88, D_01137744, D_01137740; extern u8 D_01137C87, D_01137C88; extern u32 D_01137C60;
-extern f32 D_01137748[], D_01137768[], D_01137788, D_002E2EF0[]; extern Vec4Xyzw D_01137790; extern EnLOCAL_DATA D_00588F10[]; extern Tb D_002E2ED0[];
+extern f32 D_01137748[], D_01137768[], D_01137788, D_002E2EF0[]; extern Vec4Xyzw D_01137790; extern EnLOCAL_DATA enLocalWork_Data[]; extern Tb D_002E2ED0[];
 s32 shSdCall(s32, s32, s32, s32); s32 shSdRadio(s32, s32, s32, s32); s32 SeCallPosDistance(Vec4Xyzw *, f32); s32 SeCallPosDirection(Vec4Xyzw *);
 f32 shGetDT(void); f32 shCosF(f32); void shQzero(void *, s32);
 static inline f32 fmin_(f32 a, f32 b) { f32 r; asm { min.s r, a, b } return r; }
@@ -60,7 +60,7 @@ void radioNoiseUpdate(void) {
         cnt = 0; n = 0;
         shQzero(vol, 0x200); shQzero(ang, 0x200);
         for (i = 0; i < 32; i++) {
-            e = &D_00588F10[i]; list[n] = e;
+            e = &enLocalWork_Data[i]; list[n] = e;
             if (e->kind != 0 && e->radio != 0.0f) {
                 tb = &D_002E2ED0[e->kind];
                 if (e->p_dist <= tb->d[0] || e->p_dist <= tb->d[1] || e->p_dist <= tb->d[2] || e->p_dist <= tb->d[3]) {

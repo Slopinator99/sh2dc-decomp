@@ -16,7 +16,7 @@ static inline f32 absf(register f32 x) {
     return x;
 }
 f32 *GetPlayerInfoForCameraCtrl(void); s32 RoomNameJms(void); void spkOpenDGiftag(u64, s64, s64, s64); void spkCloseOpenDGiftag(u64, s64); void spkCloseGiftag(void); void shRotVectorY(f32 *, f32 *, f32); void enDrawTriangle(f32 *, s32, f32, f32); void enDrawBox(f32 *, s32, f32, f32, f32); void **loadBgCLD_GetLoadedDataAddrList(void); void enDrawWall(f32 *, f32 *, f32 *, f32); void enDrawColumn(f32 *, f32, f32 *, f32);
-extern u8 D_01236269, D_0123626C; extern s32 D_01101BA4, D_004C5AB8, D_004CA0C8, D_004CA0C0[]; extern f32 D_0058B340; extern u64 *D_0064D810; extern EnLOCAL_DATA D_00588F10[];
+extern u8 D_01236269, D_0123626C; extern s32 D_01101BA4, D_004C5AB8, D_004CA0C8, D_004CA0C0[]; extern f32 D_0058B340; extern u64 *D_0064D810; extern EnLOCAL_DATA enLocalWork_Data[];
 typedef struct { u8 u0, u1; s8 p2[0xE]; f32 v[4][4]; } Pl;
 typedef struct { s8 p0[0x10]; f32 v[4]; s8 p20[0xC]; f32 r; } Cl;
 typedef struct { s8 p0[0x1C]; s32 off; s8 p20[0x40]; s32 w1[32]; s32 w2[16]; s32 c1[17]; s32 o164; s32 o168; s32 o16C; s32 o170; } Hd;
@@ -113,7 +113,7 @@ void enDrawRadar(void) {
     pp(0x009B004D01C70179);
     pp(0x40);
     spkCloseGiftag();
-    dp = D_00588F10;
+    dp = enLocalWork_Data;
     for (i = 0; i < 32; i++, dp++) {
         if (dp->kind != 0 && (dp->scp->status & 0x10)) {
             { f32 *q = SPOS; vsub(q, mp, vec); }

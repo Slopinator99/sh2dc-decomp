@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern f32 D_002D3560[][4]; extern EnLOCAL_DATA D_00588F10[];
+extern f32 D_002D3560[][4]; extern EnLOCAL_DATA enLocalWork_Data[];
 void enIKEAnimeSet(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void enemyClearDownFlags(EnLOCAL_DATA *); s32 enIKECountActive(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); f32 *enGetPlayerPos(EnLOCAL_DATA *); void enemySetDownFlags(EnLOCAL_DATA *);
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
@@ -67,7 +67,7 @@ void enIKECtrlWait(EnLOCAL_DATA *dp) {
         ppos = enGetPlayerPos(dp);
         dm = 0.0f;
         for (i = 0; i < 7U; i++) {
-            tp = D_00588F10;
+            tp = enLocalWork_Data;
             for (j = 0; j < 32; j++, tp++) {
                 if (tp != dp && tp->kind == 7 && dxz(D_002D3560[i], &tp->scp->pos.x) < 1000.0f) {
                     j = -1;

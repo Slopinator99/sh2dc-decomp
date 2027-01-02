@@ -16,8 +16,8 @@ f32 shAngleRegulate(f32);
 void shSinCosV_Scale(f32 *, f32, f32);
 s32 enTYUSetPathV();
 s32 enTYUCheckUnderWall();
-extern s32 D_0058B300[];
-extern f32 D_0058B310[];
+extern s32 enLocalWork_HitResult_hobj[];
+extern f32 enLocalWork_HitResult_hobj_nl[];
 f32 enTYUGetSpeed(void);
 void enMakeRotVector(f32 *, f32 *, f32);
 typedef struct { s8 p0[0x20]; s8 pos_x[0x4]; f32 pos_y; s8 p28[0x4]; s32 pos_w; s32 rot_x; f32 rot_y; f32 rot_z; } S1;
@@ -48,7 +48,7 @@ void enTYUCtrlOnWall(Arg0 *arg0) {
     }
     enTYUSetPathV(arg0);
     if (arg0->path_dist < 250.0f) {
-        if ((arg0->sslv == 3) && (enTYUCheckNormal((f32 *)(D_0058B310)) != 0)) {
+        if ((arg0->sslv == 3) && (enTYUCheckNormal((f32 *)(enLocalWork_HitResult_hobj_nl)) != 0)) {
             if (arg0->path_dist < 100.0f) {
                 arg0->scp->rot_y = shAngleRegulate(3.1415927f - arg0->scp->rot_z);
                 arg0->trx = 0;
@@ -67,7 +67,7 @@ void enTYUCtrlOnWall(Arg0 *arg0) {
  shSinCosV_Scale(sp20, p->rot_y, 100.0f);
 }
 #endif
-                vuAdd((s8 *)arg0->scp->pos_x, (s8 *)(D_0058B300), sp20);
+                vuAdd((s8 *)arg0->scp->pos_x, (s8 *)(enLocalWork_HitResult_hobj), sp20);
                 arg0->scp->pos_w = 0x3F800000;
                 return;
             }

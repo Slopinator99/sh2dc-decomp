@@ -7,7 +7,7 @@
 #include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern s32 D_0058B2DC;
+extern s32 enLocalWork_Status;
 f32 *enGetPlayerPos(EnLOCAL_DATA *); f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, FloatVec4 *); f32 enCalcDirection(f32 *, FloatVec4 *); f32 enCalcAngleDifference(f32, f32); s32 enCheckNoDamageHuman(EnLOCAL_DATA *); f32 enGetPlayerSize(void);
 static inline f32 dxz(register f32 *a, register FloatVec4 *b) {
     register f32 r;
@@ -49,7 +49,7 @@ s32 enPAPCanSeePlayer(EnLOCAL_DATA *dp) {
             return 2;
         }
     }
-    if (D_0058B2DC & 1) {
+    if (enLocalWork_Status & 1) {
         return 0;
     }
     if (ang > 0.17453292f) {

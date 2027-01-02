@@ -31,7 +31,7 @@ f32 shAtanV(void *);
 f32 shSinCosV_Scale(f32, f32, void *);
 f32 shGetDT(void);
 
-extern FloatVec4 D_0058B300;
+extern FloatVec4 enLocalWork_HitResult_hobj;
 
 typedef struct { s8 p0[0x4]; f32 x4; } S3;
 static inline float fpSqrtV(float x_) {
@@ -114,7 +114,7 @@ void enMKNCtrlWaitFall(EnLOCAL_DATA *arg0) {
             sp40[1] = temp_f1;
         }
         if (((temp_s0->x4 - arg0->scp->pos.y) < 50.0f) && (enCheckFloor(sp40) != 0)) {
-            temp_f20 = D_0058B300.v[1];
+            temp_f20 = enLocalWork_HitResult_hobj.v[1];
             if (temp_f20 <= arg0->scp->pos.y) {
                 temp_v0 = enGetStage();
                 switch (temp_v0) {

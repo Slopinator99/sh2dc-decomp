@@ -6,7 +6,7 @@
 #include "sub_character.h"
 float enCalcDirection(float *from, float *to); /* enCalcDirection */
 float shAngleRegulate(float a);                /* shAngleRegulate */
-extern EnLOCAL_DATA D_00588F10[];
+extern EnLOCAL_DATA enLocalWork_Data[];
 
 inline float fabsf(register float x) {
     asm { abs.s x, x }
@@ -23,7 +23,7 @@ int enARMCheckNearOther(EnLOCAL_DATA *e) {
     register float *tb;
     register float d;
 
-    for (p = D_00588F10, i = 0; i < 32; i++, p++) {
+    for (p = enLocalWork_Data, i = 0; i < 32; i++, p++) {
         if (p == e) {
             continue;
         }

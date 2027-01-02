@@ -196,8 +196,8 @@ char D_00588EF0[4];
 int D_00588EF4;
 
 typedef struct { s8 kind; s8 p1[0x1F]; void *scp; f32 unk24, unk28; s8 p2C[0x84]; u32 unkB0; } En;
-En *D_0058B2E0;
-int D_0058B330;
+En *enLocalWork_This;
+int enLocalWork_Max3DSounds;
 s32 D_0058B33C;
 u8 D_0058B4E0[8];
 u8 D_0058B4F0[8];

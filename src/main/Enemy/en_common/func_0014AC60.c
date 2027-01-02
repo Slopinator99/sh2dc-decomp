@@ -5,15 +5,15 @@
 #define NULL ((void *)0)
 
 s32 enCalcTimer(s32);
-extern EnCOMMUNICATION D_0058B110[8];
-extern s32 D_0058B2D0;
+extern EnCOMMUNICATION enLocalWork_Communication[8];
+extern s32 enLocalWork_CommunicationNum;
 
 EnCOMMUNICATION *enSetCommunication(s32 arg0, s32 arg1, register s32 *pos, s32 arg3, f32 f) {
     register EnCOMMUNICATION *p;
     s32 i;
 
     i = 0;
-    p = D_0058B110;
+    p = enLocalWork_Communication;
     while (p->kind != 0) {
         i++;
         if (i >= 8) {
@@ -33,6 +33,6 @@ EnCOMMUNICATION *enSetCommunication(s32 arg0, s32 arg1, register s32 *pos, s32 a
     } else {
         p->time = arg3;
     }
-    D_0058B2D0++;
+    enLocalWork_CommunicationNum++;
     return p;
 }

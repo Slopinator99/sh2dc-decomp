@@ -15,7 +15,7 @@ f32 shAngleRegulate(f32);
 s32 enCheckNoDamageHuman(EnLOCAL_DATA *);
 f32 shRandF(void);
 extern s32 D_0058B338;
-extern s32 D_0058B2DC;
+extern s32 enLocalWork_Status;
 
 s32 enREDCanSeePlayer(EnLOCAL_DATA *arg0) {
     register f32 b;
@@ -97,7 +97,7 @@ s32 enREDCanSeePlayer(EnLOCAL_DATA *arg0) {
     if (d < 500.0f && a < 0.5235988f && a > -0.6981317f) {
         return 4;
     }
-    if (D_0058B2DC & 1) {
+    if (enLocalWork_Status & 1) {
         return 0;
     }
     return 1;

@@ -8,7 +8,7 @@ static void tu_context(void) { ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_
 #include "asm_mark.h"
 typedef struct { u8 p0[0x100]; s32 en_first_status; u8 p104[0x60]; f32 battle_hp, battle_hp_max, battle_hp_rate; } SC;
 typedef struct { u8 p0[2]; s8 mlv, slv, sslv, type, lie, d_count, last_atk, anim; u8 pA[6]; s32 flag, anim_n; u8 p18[8]; SC *scp; u8 p24[0x3C]; f32 hb_s; u8 p64[0x44]; s32 sound_wait; u8 pAC[0x40]; s8 xEC, xED; } EN;
-extern s32 D_0058B2DC; void enFlagSetRotFloor(EN *); void enFlagSetLieDown(EN *); void enSetNewSize(EN *, f32, f32, f32, f32); s32 enCheckDeath(EN *); void enFlagResetMoved(EN *); s32 enCheckAimedByHuman(EN *); s32 enCheckInstantDeath(EN *); void enKillCountUp(EN *); void enSCUSetDc(EN *); void enSCUSetDownTime(EN *); s32 enCalcTimer(s32); s32 enCheckDamage(EN *); s32 enCheckSpray(EN *); void enSCUAnimeReset(EN *, s32); void enReduceHP(EN *); void enSetHitBack(EN *); void enSetTimer(EN *, s32); s32 enReduceTimer(EN *); s32 enCheckFinishedByHuman(EN *); s32 enGetMode(void); void enAddHP(EN *, f32); f32 shRandF(void); f32 enSCUGetCrawlProbability(void); s32 enSCUCheckUpper(EN *); void enSCUAnimeSet(EN *, s32); void enFlagResetRotFloor(EN *); void enFlagResetLieDown(EN *); void enFlagSetNoDamage(EN *); void enResetDamage(EN *); void enFlagResetNoDamage(EN *); s32 enSCUCanSeePlayer(EN *);
+extern s32 enLocalWork_Status; void enFlagSetRotFloor(EN *); void enFlagSetLieDown(EN *); void enSetNewSize(EN *, f32, f32, f32, f32); s32 enCheckDeath(EN *); void enFlagResetMoved(EN *); s32 enCheckAimedByHuman(EN *); s32 enCheckInstantDeath(EN *); void enKillCountUp(EN *); void enSCUSetDc(EN *); void enSCUSetDownTime(EN *); s32 enCalcTimer(s32); s32 enCheckDamage(EN *); s32 enCheckSpray(EN *); void enSCUAnimeReset(EN *, s32); void enReduceHP(EN *); void enSetHitBack(EN *); void enSetTimer(EN *, s32); s32 enReduceTimer(EN *); s32 enCheckFinishedByHuman(EN *); s32 enGetMode(void); void enAddHP(EN *, f32); f32 shRandF(void); f32 enSCUGetCrawlProbability(void); s32 enSCUCheckUpper(EN *); void enSCUAnimeSet(EN *, s32); void enFlagResetRotFloor(EN *); void enFlagResetLieDown(EN *); void enFlagSetNoDamage(EN *); void enResetDamage(EN *); void enFlagResetNoDamage(EN *); s32 enSCUCanSeePlayer(EN *);
 #define ST(n) { p->mlv = n; p->slv = 0; }
 #define DEAD { enKillCountUp(p); ST(0xB) }
 #define DMG1 if (enCheckSpray(p)) p->scp->battle_hp = 0.0f;
@@ -27,7 +27,7 @@ static inline void n1_(int a) { p_[12] = h_(1, h_(a, 19, 2), h_(3, a, 3)); }
 void enSCUCtrlDown(EN *p) { switch (p->slv) {
 case 0: enFlagSetRotFloor(p); enFlagSetLieDown(p); 
 #ifndef VERSION_2001
- if (!(D_0058B2DC & 4) && p->scp->en_first_status != 6) 
+ if (!(enLocalWork_Status & 4) && p->scp->en_first_status != 6) 
 #endif
  enSetNewSize(p, 225.0f, 200.0f, 100.0f, 200.0f);
 #ifndef VERSION_2001

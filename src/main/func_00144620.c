@@ -16,7 +16,7 @@ static inline void copy(register void *d, register void *s) {
 }
 EnLOCAL_DATA;
 typedef struct { void (*f[15])(EnLOCAL_DATA *); } T;
-extern T D_002D2ED0; extern EnLOCAL_DATA *D_0058B2E0;
+extern T D_002D2ED0; extern EnLOCAL_DATA *enLocalWork_This;
 void shQzero(void *, s32); void enMoveExec(EnLOCAL_DATA *); u32 shRandI(void);
 void enemyInitWork(EnLOCAL_DATA *e, SubCharacter *s) {
     T t;
@@ -30,7 +30,7 @@ void enemyInitWork(EnLOCAL_DATA *e, SubCharacter *s) {
     if (k <= 0 || k > 15) {
         n = 1;
     }
-    D_0058B2E0 = e;
+    enLocalWork_This = e;
     shQzero(e, 0x110);
     e->kind = k;
     e->scp = s;

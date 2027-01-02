@@ -10,7 +10,7 @@ void enEDBAnimeSet(EnLOCAL_DATA *, s32); void enEDBAnimeReset(EnLOCAL_DATA *, s3
 #define ST(a, s) dp->mlv = a; dp->slv = s;
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHP(EnLOCAL_DATA *, f32, f32); void enTYUAnimeSet(EnLOCAL_DATA *, s32); void enFlagSetRotFloor(EnLOCAL_DATA *); void enFlagSetLieDown(EnLOCAL_DATA *); void enFlagSetMoved(EnLOCAL_DATA *); s32 enCheckSleepIn(EnLOCAL_DATA *); void enSleepIn(EnLOCAL_DATA *);
-extern Float5 D_002D4550, D_002D4570; extern s32 D_0058B334;
+extern Float5 D_002D4550, D_002D4570; extern s32 enLocalWork_ActiveEnemy;
 #pragma global_optimizer off
 void enTYUInitData(EnLOCAL_DATA *dp) {
     s32 mode;
@@ -46,7 +46,7 @@ void enTYUInitData(EnLOCAL_DATA *dp) {
     enFlagSetLieDown(dp);
     enFlagSetMoved(dp);
     dp->u.tyu.moves = -1;
-    D_0058B334++;
+    enLocalWork_ActiveEnemy++;
     if (enCheckSleepIn(dp)) {
         enSleepIn(dp);
     }

@@ -6,8 +6,8 @@
 
 #define NULL ((void *)0)
 
-extern EnCOMMUNICATION D_0058B110[8];
-extern s32 D_0058B2D0;
+extern EnCOMMUNICATION enLocalWork_Communication[8];
+extern s32 enLocalWork_CommunicationNum;
 
 EnCOMMUNICATION *enCommunicateTribe(s32 arg0, register f32 *pos) {
     s32 i;
@@ -17,8 +17,8 @@ EnCOMMUNICATION *enCommunicateTribe(s32 arg0, register f32 *pos) {
     EnCOMMUNICATION *best;
 
     best = NULL;
-    c = D_0058B110;
-    if (D_0058B2D0 == 0) {
+    c = enLocalWork_Communication;
+    if (enLocalWork_CommunicationNum == 0) {
         return NULL;
     }
     bd = 3.4028235e38f;

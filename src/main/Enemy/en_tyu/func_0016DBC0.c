@@ -10,7 +10,7 @@ void enEDBAnimeSet(EnLOCAL_DATA *, s32); void enEDBAnimeReset(EnLOCAL_DATA *, s3
 #define SPOS ((f32 *)((s32)dp->scp + 0x20))
 #define ST(a, s) dp->act = a; dp->sub = s;
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
-extern s32 D_0058B334; extern EnLOCAL_DATA D_00588F10; void *CharaWorkCreate(s32, s32, f32 *, f32 *, s32); void enDeleteCharacter(EnLOCAL_DATA *);
+extern s32 enLocalWork_ActiveEnemy; extern EnLOCAL_DATA enLocalWork_Data; void *CharaWorkCreate(s32, s32, f32 *, f32 *, s32); void enDeleteCharacter(EnLOCAL_DATA *);
 #define F(p, o) (*(f32 *)((s32)(p) + o))
 static inline void cpv(register void *d, register void *s) {
     asm {
@@ -25,8 +25,8 @@ void enTY2CheckCreateCharacter(EnLOCAL_DATA *dp) {
     s32 i;
     SubCharacter *scp;
 
-    if (D_0058B334 >= 12) {
-        tp = &D_00588F10;
+    if (enLocalWork_ActiveEnemy >= 12) {
+        tp = &enLocalWork_Data;
         for (i = 0; i < 32; i++) {
             if (tp->kind == 3) {
                 F(tp->scp, 0x138) = F(dp->scp, 0x138);

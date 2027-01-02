@@ -10,7 +10,7 @@ f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, f32 *);
 f32 enONIGetFeelRange(void);
 f32 enCalcDirection(f32 *, f32 *);
 f32 enCalcAngleDifference(f32, f32);
-extern s32 D_0058B2DC;
+extern s32 enLocalWork_Status;
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -57,7 +57,7 @@ s32 enONICanSeeCharacter(EnLOCAL_DATA *arg0, SubCharacter *m) {
     if (d < 1250.0f && a < 0.17453292f) {
         return 2;
     }
-    if (D_0058B2DC & 1) {
+    if (enLocalWork_Status & 1) {
         return 0;
     }
     return 1;

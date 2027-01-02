@@ -14,7 +14,7 @@ s32 enSetBlur();
 s32 enIKEAnimeSet();
 f32 enIKEGetMoveSpeed();
 void shSinCosV_Scale(void *, f32, f32);
-extern s32 D_0058B334;
+extern s32 enLocalWork_ActiveEnemy;
 extern s32 D_011377C8;
 
 void enIKECtrlDead(EnLOCAL_DATA *dp) {
@@ -32,7 +32,7 @@ void enIKECtrlDead(EnLOCAL_DATA *dp) {
         enFlagSetNoDamage(dp);
         enInitPath((EnPATH_DATA *)((s8 *)dp + 0x24), dp->scp->rot.y + ((3.1415927f * dp->u.ike.direc) / 2.0f));
         enSetSize(dp, 150.0f, 100.0f, 500.0f, 600.0f);
-        if (--D_0058B334 <= 0) {
+        if (--enLocalWork_ActiveEnemy <= 0) {
             enSetBlur();
             dp->slv += 1;
         }

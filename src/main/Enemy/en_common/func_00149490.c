@@ -25,7 +25,7 @@ typedef union {
     } p;
 } EyeHit2;
 void clCheckHitEyes(EyeHit2 *, void *, f32 *, f32 *, s32);
-extern EyeHit2 D_0058B2F0;
+extern EyeHit2 enLocalWork_HitResult;
 
 
 f32 enCheckHitEyes2(EnLOCAL_DATA *e, register f32 *pa, register f32 *b) {
@@ -34,7 +34,7 @@ f32 enCheckHitEyes2(EnLOCAL_DATA *e, register f32 *pa, register f32 *b) {
     EyeHit2 *h;
     register f32 d;
 
-    h = &D_0058B2F0;
+    h = &enLocalWork_HitResult;
     clCheckHitEyes(h, (s8 *)e->scp, pa, b, 1);
     if (h->c.hit == 0) {
         q = b;

@@ -9,14 +9,14 @@ int enemyIsOnScreen(void *);
 f32 vwGetViewPosition(void *);
 extern int D_003FF780;
 
-extern EnLineHit D_0058B2F0;
+extern EnLineHit enLocalWork_HitResult;
 
 typedef struct { s8 p0[0x20]; s8 x20[0x8]; f32 x28; } S1;
 typedef struct { s8 p0[0x20]; S1 *scp; s8 p24[0x60]; f32 tall; s8 p88[0x4]; f32 center_y; } Arg0;
 s32 enemyIsSeenByCamera(Arg0 *arg0) {
     VuVec sp40;
     VuVec sp50;
-    EnLineHit *hit = &D_0058B2F0;
+    EnLineHit *hit = &enLocalWork_HitResult;
     s32 temp_s1 = D_003FF780;
 
     if (enemyIsOnScreen(arg0) == 0) {
