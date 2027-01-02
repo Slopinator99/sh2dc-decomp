@@ -59,8 +59,8 @@ typedef struct {
     f32 x1A4;
     f32 x1A8;
     s8 p1AC[0x74];
-    NearRoad x220[128];
-    s32 xAA20;
+    NearRoad near_road_ary[128];
+    s32 near_road_suu;
 } VcWork;
 typedef struct {
     LimArea x0;
@@ -109,7 +109,7 @@ void vcSetNearRoadAryByCharaPos(VcWork *w, Road **list, f32 range, s32 mode) {
     f32 swMaxZ;
 
     vuUnitW(pos);
-    w->xAA20 = 0;
+    w->near_road_suu = 0;
     while ((area = *list++) != 0) {
         for (road = area; !(road->x44 & 1); road++) {
             if (mode != 0) {
@@ -191,7 +191,7 @@ void vcSetNearRoadAryByCharaPos(VcWork *w, Road **list, f32 range, s32 mode) {
             rdMinZ = rdArea.x0.minZ;
             rdMaxZ = rdArea.x0.maxZ;
             if ((rdMinX <= x1 && rdMaxX >= x0 && rdMinZ <= z1 && rdMaxZ >= z0) || (swMinX <= x1 && swMaxX >= x0 && swMinZ <= z1 && swMaxZ >= z0)) {
-                near = &w->x220[w->xAA20];
+                near = &w->near_road_ary[w->near_road_suu];
                 near->x0 = road;
                 near->xC = vcGetXZSumDistFromLimArea(&near->x10, &near->x14, local[0], local[2], rdMinX, rdMaxX, rdMinZ, rdMaxZ, near->x0->x44 & 0x80);
                 if (near->x40 < w->x1A4) {
@@ -228,7 +228,7 @@ void vcSetNearRoadAryByCharaPos(VcWork *w, Road **list, f32 range, s32 mode) {
                 rdMtx[3][0] = -road->x8;
                 rdMtx[3][2] = -road->xC;
                 vuCopyMatrixN(near->x110, rdMtx);
-                w->xAA20++;
+                w->near_road_suu++;
             }
         }
     }

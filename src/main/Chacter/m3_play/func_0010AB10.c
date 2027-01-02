@@ -5,7 +5,7 @@
 #include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x20]; f32 pos[4]; s8 p30[0x78]; f32 xA8; s8 pAC[0x170]; u16 x21C; s8 p21E[0x22]; f32 x240; } Sc;
+typedef struct { s8 p0[0x20]; f32 pos[4]; s8 p30[0x78]; f32 center_y; s8 pAC[0x170]; u16 x21C; s8 p21E[0x22]; f32 x240; } Sc;
 extern u8 D_003FF7F0, D_003FFCAC, D_003FFC55; extern Sc *D_003FFC64; extern f32 D_003FFC40;
 _AnimeInfo *shCharacterAnimeGetInfo_(Sc *, s32); s32 shCharacterAnimeFrameGet_(Sc *, s32); f32 shAtan2(f32, f32); void close_to_angle_target(f32 *, f32, f32, f32, f32);
 #define PI 3.1415927f
@@ -58,7 +58,7 @@ void PlayerCheckBothArmsAngle(Sc *p) {
             if (arm(p, 1)) {
                 pos[0] = D_003FFC64->pos[0];
                 pos[2] = D_003FFC64->pos[2];
-                pos[1] = D_003FFC64->xA8;
+                pos[1] = D_003FFC64->center_y;
                 tmp[0] = pos[0] - p->pos[0];
                 tmp[1] = pos[1] - (-800.0 + p->pos[1]);
                 tmp[2] = pos[2] - p->pos[2];

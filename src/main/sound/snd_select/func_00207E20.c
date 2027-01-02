@@ -2,8 +2,8 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 a[7], b[7]; s8 pE[2]; s32 x10; f32 x14, x18; } Ar;
-typedef struct { f32 x0, x4, x8, xC, x10, x14, x18, x1C; s32 x20, x24[7]; } Sd;
-typedef struct { Sd *x0; s32 x4[3]; f32 x10, x14, x18, x1C, x20; s32 x24, x28; Ar arr[8]; s32 x10C; s8 x110[7]; } Wk; extern Ar D_00374058[]; extern s32 D_00374208[];
+typedef struct { f32 lim_sw_x0, lim_sw_z0, lim_sw_x1, lim_sw_z1, lim_sw_x2, lim_sw_z2, lim_sw_min_hy, lim_sw_max_hy; s32 flags, chanstat[7]; } Sd;
+typedef struct { Sd *sound_ary; s32 x4[3]; f32 x10, x14, x18, x1C, half_w; s32 page, near_sound_num; Ar arr[8]; s32 on_num; s8 on_chan[7]; } Wk; extern Ar D_00374058[]; extern s32 D_00374208[];
 void sndGetSoundAryByCharaPos(Wk *w) {
     s32 j;
     f32 min_x;
@@ -13,87 +13,87 @@ void sndGetSoundAryByCharaPos(Wk *w) {
     s32 i;
     f32 max_x;
 
-    if (w->x24 >= 6) {
-        w->x28 = 1;
-        w->arr[0] = D_00374058[w->x24];
-        w->x10C = D_00374208[w->x24];
+    if (w->page >= 6) {
+        w->near_sound_num = 1;
+        w->arr[0] = D_00374058[w->page];
+        w->on_num = D_00374208[w->page];
         for (i = 0; i < 7; i++) {
-            w->x110[i] = D_00374058[w->x24].a[i];
+            w->on_chan[i] = D_00374058[w->page].a[i];
         }
         return;
     }
         for (i = 0; i < 7; i++) {
-            w->x110[i] = 0;
+            w->on_chan[i] = 0;
         }
-        sd = w->x0;
-        w->x28 = 0;
-        for (sd++; (sd->x20 & 0x80000000) == 0; sd++) {
-            min_x = w->x10 - w->x20;
-            max_x = w->x10 + w->x20;
-            min_z = w->x18 - w->x20;
-            max_z = w->x18 + w->x20;
-            if (sd->x0 <= max_x && sd->x10 >= min_x && sd->x14 <= max_z && sd->x4 >= min_z && sd->x18 >= w->x14 && sd->x1C <= w->x14) {
-                if (sd->x20 & (1 << w->x24)) {
+        sd = w->sound_ary;
+        w->near_sound_num = 0;
+        for (sd++; (sd->flags & 0x80000000) == 0; sd++) {
+            min_x = w->x10 - w->half_w;
+            max_x = w->x10 + w->half_w;
+            min_z = w->x18 - w->half_w;
+            max_z = w->x18 + w->half_w;
+            if (sd->lim_sw_x0 <= max_x && sd->lim_sw_x2 >= min_x && sd->lim_sw_z2 <= max_z && sd->lim_sw_z0 >= min_z && sd->lim_sw_min_hy >= w->x14 && sd->lim_sw_max_hy <= w->x14) {
+                if (sd->flags & (1 << w->page)) {
                     for (j = 0; j < 7; j++) {
-                        if (((sd->x24[j] >> (w->x24 * 5)) & 1) == 0) {
-                            w->arr[w->x28].a[j] = 0;
-                            w->arr[w->x28].b[j] = 0;
+                        if (((sd->chanstat[j] >> (w->page * 5)) & 1) == 0) {
+                            w->arr[w->near_sound_num].a[j] = 0;
+                            w->arr[w->near_sound_num].b[j] = 0;
                         } else {
-                            w->arr[w->x28].a[j] = ((sd->x24[j] >> (w->x24 * 5 + 1)) & 3) + 1;
-                            w->arr[w->x28].b[j] = ((sd->x24[j] >> (w->x24 * 5 + 3)) & 3) + 1;
-                            w->x110[j] = 1;
+                            w->arr[w->near_sound_num].a[j] = ((sd->chanstat[j] >> (w->page * 5 + 1)) & 3) + 1;
+                            w->arr[w->near_sound_num].b[j] = ((sd->chanstat[j] >> (w->page * 5 + 3)) & 3) + 1;
+                            w->on_chan[j] = 1;
                         }
                     }
-                    w->arr[w->x28].x10 = 0;
+                    w->arr[w->near_sound_num].x10 = 0;
                 } else {
                     for (j = 0; j < 7; j++) {
-                        if (((sd->x24[j]) & 1) == 0) {
-                            w->arr[w->x28].a[j] = 0;
-                            w->arr[w->x28].b[j] = 0;
+                        if (((sd->chanstat[j]) & 1) == 0) {
+                            w->arr[w->near_sound_num].a[j] = 0;
+                            w->arr[w->near_sound_num].b[j] = 0;
                         } else {
-                            w->arr[w->x28].a[j] = ((sd->x24[j] >> 1) & 3) + 1;
-                            w->arr[w->x28].b[j] = ((sd->x24[j] >> 3) & 3) + 1;
-                            w->x110[j] = 1;
+                            w->arr[w->near_sound_num].a[j] = ((sd->chanstat[j] >> 1) & 3) + 1;
+                            w->arr[w->near_sound_num].b[j] = ((sd->chanstat[j] >> 3) & 3) + 1;
+                            w->on_chan[j] = 1;
                         }
                     }
-                    w->arr[w->x28].x10 = 1;
+                    w->arr[w->near_sound_num].x10 = 1;
                 }
-                w->x28++;
+                w->near_sound_num++;
             }
         }
-        if (w->x28 == 0) {
-            sd = w->x0;
-            if (sd->x20 & (1 << w->x24)) {
+        if (w->near_sound_num == 0) {
+            sd = w->sound_ary;
+            if (sd->flags & (1 << w->page)) {
                 for (j = 0; j < 7; j++) {
-                    if (((sd->x24[j] >> (w->x24 * 5)) & 1) == 0) {
-                        w->arr[w->x28].a[j] = 0;
-                        w->arr[w->x28].b[j] = 0;
+                    if (((sd->chanstat[j] >> (w->page * 5)) & 1) == 0) {
+                        w->arr[w->near_sound_num].a[j] = 0;
+                        w->arr[w->near_sound_num].b[j] = 0;
                     } else {
-                        w->arr[w->x28].a[j] = ((sd->x24[j] >> (w->x24 * 5 + 1)) & 3) + 1;
-                        w->arr[w->x28].b[j] = ((sd->x24[j] >> (w->x24 * 5 + 3)) & 3) + 1;
-                        w->x110[j] = 1;
+                        w->arr[w->near_sound_num].a[j] = ((sd->chanstat[j] >> (w->page * 5 + 1)) & 3) + 1;
+                        w->arr[w->near_sound_num].b[j] = ((sd->chanstat[j] >> (w->page * 5 + 3)) & 3) + 1;
+                        w->on_chan[j] = 1;
                     }
                 }
-                w->arr[w->x28].x10 = 0;
+                w->arr[w->near_sound_num].x10 = 0;
             } else {
                 for (j = 0; j < 7; j++) {
-                    if (((sd->x24[j]) & 1) == 0) {
-                        w->arr[w->x28].a[j] = 0;
-                        w->arr[w->x28].b[j] = 0;
+                    if (((sd->chanstat[j]) & 1) == 0) {
+                        w->arr[w->near_sound_num].a[j] = 0;
+                        w->arr[w->near_sound_num].b[j] = 0;
                     } else {
-                        w->arr[w->x28].a[j] = ((sd->x24[j] >> 1) & 3) + 1;
-                        w->arr[w->x28].b[j] = ((sd->x24[j] >> 3) & 3) + 1;
-                        w->x110[j] = 1;
+                        w->arr[w->near_sound_num].a[j] = ((sd->chanstat[j] >> 1) & 3) + 1;
+                        w->arr[w->near_sound_num].b[j] = ((sd->chanstat[j] >> 3) & 3) + 1;
+                        w->on_chan[j] = 1;
                     }
                 }
-                w->arr[w->x28].x10 = 1;
+                w->arr[w->near_sound_num].x10 = 1;
             }
-            w->x28 = 1;
+            w->near_sound_num = 1;
         }
-        w->x10C = 0;
+        w->on_num = 0;
         for (i = 0; i < 7; i++) {
-            if (w->x110[i] == 1) {
-                w->x10C++;
+            if (w->on_chan[i] == 1) {
+                w->on_num++;
             }
         }
 }

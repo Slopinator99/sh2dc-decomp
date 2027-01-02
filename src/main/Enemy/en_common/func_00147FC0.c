@@ -7,20 +7,20 @@
 
 typedef struct {
     s8 p0[0x20];
-    f32 x20[4];
-    f32 x30[4];
+    f32 pos[4];
+    f32 rot[4];
     s8 p40[0xA0];
-    f32 xE0[4];
+    f32 b_pos[4];
 } Chara;
 typedef struct {
     s8 p0[2];
-    s8 x2;
+    s8 mlv;
     s8 p3[8];
     s8 xB;
     s8 pC[0x14];
-    Chara *x20;
+    Chara *scp;
     s8 p24[0x9C];
-    f32 xC0[4];
+    f32 ike_handpos[4];
 } Enemy;
 
 void enGetSkeletonVector(f32 *, Enemy *, s32);
@@ -57,19 +57,19 @@ void enIKETrans(Enemy *o) {
     if (o == 0) {
         return;
     }
-    vuCopy(o->x20->xE0, o->x20->x20);
-    if (o->x2 == 0 || o->x2 == 1 || o->xB < 10) {
-        enGetSkeletonVector(o->xC0, o, 0xC);
+    vuCopy(o->scp->b_pos, o->scp->pos);
+    if (o->mlv == 0 || o->mlv == 1 || o->xB < 10) {
+        enGetSkeletonVector(o->ike_handpos, o, 0xC);
         return;
     }
-    vuCopy(v, o->xC0);
-    enGetSkeletonVector(o->xC0, o, 0xC);
-    vuSub(v, o->xC0, v);
+    vuCopy(v, o->ike_handpos);
+    enGetSkeletonVector(o->ike_handpos, o, 0xC);
+    vuSub(v, o->ike_handpos, v);
     vuUnitMatrix(m);
-    rot = o->x20->x30;
+    rot = o->scp->rot;
     shRotMatrixZ(m, m, rot[2]);
     shRotMatrixX(m, m, rot[0]);
     shRotMatrixY(m, m, rot[1]);
     vuApplyPoint(v, m, v);
-    vuSubXYZ(o->x20->x20, o->x20->x20, v);
+    vuSubXYZ(o->scp->pos, o->scp->pos, v);
 }

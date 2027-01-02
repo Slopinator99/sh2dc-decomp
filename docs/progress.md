@@ -4016,3 +4016,13 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - Left as ours where the order did not decide it, for example Maria's main states 6 and 7 (`mar_main_damaged` is one of them, or neither),
   parts of `title.c` (the riddle menus are new in the release), `en_pap.c` and `en_oni.c`.
 - Totals: 4,422 original or library names, 1,025 of ours. Code unchanged, all seven versions match.
+
+## Names for struct fields, first batch (2027-01-02)
+
+- 419 fields named `x<offset>` in files' own structs have the original field name, in 80 files. About 4,700 are left: 4,109 in files, 606 in headers.
+- The evidence is the struct type: the beta gives the argument types of the original functions, so a struct that is passed to
+  `enCheckSpray` is an `EnLOCAL_DATA`. From there it follows members that point to another struct. A field is named only where the
+  original struct has one at the same offset with the same size. Types were not changed.
+- `EnLOCAL_DATA` from 0xC0 is a union per monster; those fields are named only in files that belong to one monster (`oni_timer2`).
+- A field of a struct inside the struct gets both names: `battle_hp` is `battle.hp`.
+- Left out: 00183D20, where the beta's type for the variable does not fit the code.

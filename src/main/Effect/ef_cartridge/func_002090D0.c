@@ -6,7 +6,7 @@
 
 typedef struct { s8 p0[8]; s32 x8; s8 pC[4]; f32 x10[4]; } HitObj;
 typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; HitObj *x30; } __attribute__((aligned(16))) ClHit;
-typedef struct { s8 p0[0xC]; s32 xC; s8 p10[0x30]; f32 x40[4]; f32 x50[4]; f32 x60[4]; f32 x70[4]; s32 x80; s32 x84; s32 x88; } Cartridge;
+typedef struct { s8 p0[0xC]; s32 exe_mode; s8 p10[0x30]; f32 data_rot[4]; f32 data_vrot[4]; f32 x60[4]; f32 data_refsurf[4]; s32 x80; s32 x84; s32 x88; } Cartridge;
 f32 shGetDT(void);
 f32 shAtanV(f32 *);
 void shRotMatrixY(void *, void *, f32);
@@ -33,19 +33,19 @@ void efCartridgeDischargeDisp(Cartridge *p) {
     ClHit hit;
 
     if (p->x88 == 1) {
-        vuCopy(prev, p->x40);
-        vuScale(t, p->x50, shGetDT());
-        vuAdd(p->x40, p->x40, t);
-        p->x50[1] += 10.0f / shGetDT();
-        vuScale(t, p->x70, shGetDT());
+        vuCopy(prev, p->data_rot);
+        vuScale(t, p->data_vrot, shGetDT());
+        vuAdd(p->data_rot, p->data_rot, t);
+        p->data_vrot[1] += 10.0f / shGetDT();
+        vuScale(t, p->data_refsurf, shGetDT());
         vuAdd(p->x60, p->x60, t);
-        clCheckHitEyesOnlyFloorThru(&hit, 0, prev, p->x40);
+        clCheckHitEyesOnlyFloorThru(&hit, 0, prev, p->data_rot);
         if (hit.x0 == 1) {
-            if (fpAbs(p->x50[1]) > 750.0f) {
-                vuCopy(p->x40, hit.x10);
-                p->x50[1] *= -0.3f;
-                p->x50[0] *= 0.3f;
-                p->x50[2] *= 0.3f;
+            if (fpAbs(p->data_vrot[1]) > 750.0f) {
+                vuCopy(p->data_rot, hit.x10);
+                p->data_vrot[1] *= -0.3f;
+                p->data_vrot[0] *= 0.3f;
+                p->data_vrot[2] *= 0.3f;
                 switch (hit.x30->x8) {
                 case 0:
                 case 1:
@@ -58,28 +58,28 @@ void efCartridgeDischargeDisp(Cartridge *p) {
                     break;
                 }
             } else {
-                vuZero(p->x50);
-                vuZero(p->x70);
+                vuZero(p->data_vrot);
+                vuZero(p->data_refsurf);
                 p->x60[0] = 0.0f;
                 p->x60[2] = 0.0f;
                 p->x88 = 0;
             }
         }
-        clCheckHitEyesOnlyWall(&hit, prev, p->x40);
+        clCheckHitEyesOnlyWall(&hit, prev, p->data_rot);
         if (hit.x0 == 1) {
             VuVec n;
 
             vuNormalize(n, hit.x20);
             if (n[1] <= -0.5f) {
-                if (fpAbs(p->x50[1]) > 750.0f) {
-                    vuCopy(p->x40, hit.x10);
-                    p->x50[1] *= -0.3f;
-                    p->x50[0] *= 0.3f;
-                    p->x50[2] *= 0.3f;
+                if (fpAbs(p->data_vrot[1]) > 750.0f) {
+                    vuCopy(p->data_rot, hit.x10);
+                    p->data_vrot[1] *= -0.3f;
+                    p->data_vrot[0] *= 0.3f;
+                    p->data_vrot[2] *= 0.3f;
                     SeCallPos(0x2B23, hit.x10, 0, 1.0f);
                 } else {
-                    vuZero(p->x50);
-                    vuZero(p->x70);
+                    vuZero(p->data_vrot);
+                    vuZero(p->data_refsurf);
                     p->x60[0] = 0.0f;
                     p->x60[2] = 0.0f;
                     p->x88 = 0;
@@ -91,13 +91,13 @@ void efCartridgeDischargeDisp(Cartridge *p) {
 
                 vuZero(v);
                 ang = shAtanV(hit.x20);
-                v[2] = lengthXZ(p->x50);
+                v[2] = lengthXZ(p->data_vrot);
                 vuUnitMatrix(m);
                 shRotMatrixY(m, m, ang);
                 vuApplyMatrix(v, m, v);
-                p->x50[0] = v[0];
-                p->x50[2] = v[2];
-                vuCopy(p->x40, hit.x10);
+                p->data_vrot[0] = v[0];
+                p->data_vrot[2] = v[2];
+                vuCopy(p->data_rot, hit.x10);
             }
         } else if (hit.x0 == 2) {
             VuVec v;
@@ -107,18 +107,18 @@ void efCartridgeDischargeDisp(Cartridge *p) {
 
             vuSub(v, hit.x10, o->x10);
             ang = shAtanV(v);
-            v[2] = lengthXZ(p->x50);
+            v[2] = lengthXZ(p->data_vrot);
             vuUnitMatrix(m);
             shRotMatrixY(m, m, ang);
             vuApplyMatrix(v, m, v);
-            p->x50[0] = v[0];
-            p->x50[2] = v[2];
+            p->data_vrot[0] = v[0];
+            p->data_vrot[2] = v[2];
             SeCallPos(0x2B23, hit.x10, 0, 1.0f);
         }
     }
     p->x84--;
     if (p->x84 <= 0) {
-        p->xC++;
+        p->exe_mode++;
     }
-    efCartridgeDrawCart(p->x40);
+    efCartridgeDrawCart(p->data_rot);
 }

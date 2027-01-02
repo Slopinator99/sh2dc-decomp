@@ -6,13 +6,13 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct 
 {
-  s32 unk0;
-  s32 unk4;
+  s32 index;
+  s32 status;
   s8 p8[8];
-  s16 unk10;
+  s16 kind;
   s8 p12[0xE];
-  f32 unk20[4];
-  f32 unk30[4];
+  f32 pos[4];
+  f32 rot[4];
   s8 p40[0x240];
   s8 unk280[0x31];
   s8 unk2B1;
@@ -33,7 +33,7 @@ void charaDramaAnimeExec(S *s)
   if (s->unk2B1 == 2)
   {
     shCharacterDramaAnimeExecMain(s->unk280);
-    switch (s->unk10)
+    switch (s->kind)
     {
       case 0x102:
       case 0x103:
@@ -50,7 +50,7 @@ void charaDramaAnimeExec(S *s)
 #elif defined(VERSION_JP)
 void charaDramaAnimeExec(S *s)
 {
-  if (D_003FF780->unk4 & 0x8000)
+  if (D_003FF780->status & 0x8000)
   {
     s = shCharacterGetSubCharacter(0x418, -1);
     if (s == 0)
@@ -69,7 +69,7 @@ void charaDramaAnimeExec(S *s)
   else if (s->unk2B1 == 2)
   {
     shCharacterDramaAnimeExecMain(s->unk280);
-    switch (s->unk10)
+    switch (s->kind)
     {
       case 0x102:
       case 0x103:
@@ -88,7 +88,7 @@ void charaDramaAnimeExec(S *s)
 {
   S *o;
   o = s;
-  if (D_003FF780->unk4 & 0x8000)
+  if (D_003FF780->status & 0x8000)
   {
     o = shCharacterGetSubCharacter(0x418, -1);
     if (o == 0)
@@ -110,7 +110,7 @@ void charaDramaAnimeExec(S *s)
     if (o->unk2B1 == 2)
   {
     shCharacterDramaAnimeExecMain(o->unk280);
-    switch (s->unk10)
+    switch (s->kind)
     {
       case 0x102:
 
@@ -132,7 +132,7 @@ void charaDramaAnimeExec(S *s)
     }
 
   }
-  UpdateMatrix(s, s->unk30, s->unk20);
+  UpdateMatrix(s, s->rot, s->pos);
   shGetJamesLightPos_Calc();
 }
 #endif

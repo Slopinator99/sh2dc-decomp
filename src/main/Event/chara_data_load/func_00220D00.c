@@ -4,7 +4,7 @@
 /* CharaDataLoadExecStandardSub0 (src/Event/chara_data_load.c, beta debug symbols) */
 typedef struct {
     int type;               /* 0x00 */
-    short x04;              /* 0x04 */
+    short delete;              /* 0x04 */
     short kind;             /* 0x06 */
     char pad08[4];
     int file0;              /* 0x0C */

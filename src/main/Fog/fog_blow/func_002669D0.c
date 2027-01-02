@@ -8,8 +8,8 @@ typedef struct {
     float x20[4];
     float x30[4];
     float x40[4];
-    float x50;
-    float x54;
+    float Gravity;
+    float Expand;
     int x58;
     int x5C;
 } Part;
@@ -85,8 +85,8 @@ void fogMoveParticle2(void) {
     for (i = 0; i < D_0120E040; i++, p++) {
         CP96(spr, p);
         if (spr->x5C != 0) {
-            spr->x50 *= 0.75f;
-            if (spr->x5C == 100 || spr->x50 <= 1.0f) {
+            spr->Gravity *= 0.75f;
+            if (spr->x5C == 100 || spr->Gravity <= 1.0f) {
                 if (--D_0120E040 == 0) {
                     return;
                 }
@@ -100,12 +100,12 @@ void fogMoveParticle2(void) {
         }
         fog_part_blow();
         t = D_005BA3EE;
-        spr->x54 = 0.9f * (spr->x54 + shSway1f(-t / 32.0f, 0.02f) - 0.01f * (spr->x50 - t));
-        if ((spr->x50 += spr->x54) < 0.0f) {
-            spr->x50 = 0.0f;
+        spr->Expand = 0.9f * (spr->Expand + shSway1f(-t / 32.0f, 0.02f) - 0.01f * (spr->Gravity - t));
+        if ((spr->Gravity += spr->Expand) < 0.0f) {
+            spr->Gravity = 0.0f;
         }
-        if (!(spr->x50 <= 127.0f)) {
-            spr->x50 = 127.0f;
+        if (!(spr->Gravity <= 127.0f)) {
+            spr->Gravity = 127.0f;
         }
         fog_part_clamp2();
         CP96(p, spr);

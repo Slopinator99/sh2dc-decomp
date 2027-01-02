@@ -4,7 +4,7 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x10]; s16 kind; s8 p12[0xE]; f32 x, y, z, w; f32 rx, ry; s8 p38[0x6C]; f32 unkA4; } S;
+typedef struct { s8 p[0x10]; s16 kind; s8 p12[0xE]; f32 x, y, z, w; f32 rx, ry; s8 p38[0x6C]; f32 eye_y; } S;
 typedef struct { S *p; s32 p4[2]; } E;
 extern s32 D_00406690; extern E D_00406790[];
 f32 shSinF(f32); f32 shCosF(f32); void targetCheckWall(s32 *, S *, s32, s32);
@@ -35,7 +35,7 @@ S *shBattleGetTargetEnemy(S *p) {
     s32 i;
 
     pos[0] = p->x + 2500.0f * shSinF(p->ry);
-    pos[1] = p->unkA4;
+    pos[1] = p->eye_y;
     pos[2] = p->z + 2500.0f * shCosF(p->ry);
     if (D_00406690 == 20) {
         return 0;

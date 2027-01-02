@@ -10,13 +10,13 @@ typedef struct {
 typedef struct Insect {
     char pad0[2];
     signed char mode;  /* 0x2 */
-    signed char x3;    /* 0x3 */
+    signed char slv;    /* 0x3 */
     char pad4[0x1C];
     Sub *sub;          /* 0x20 */
     char x24[0xBC];    /* 0x24 */
     struct Insect *target; /* 0xE0 */
     char padE4[4];
-    float xE8;         /* 0xE8 */
+    float ins_move_speed;         /* 0xE8 */
 } Insect;
 float shSway1f(float a, float b);
 void enInitPath(void *p, float a);
@@ -32,9 +32,9 @@ void enINSCtrlChase(Insect *e) {
     register float *dst;
     register float *src;
 
-    if (e->x3 == 0) {
+    if (e->slv == 0) {
         enInitPath(e->x24, e->sub->rot[1] + shSway1f(-0.52359879f, 0.1f));
-        e->xE8 = 1500.0f;
+        e->ins_move_speed = 1500.0f;
     }
     t = e->target;
     if (t->mode == 1) {

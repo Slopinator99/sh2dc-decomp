@@ -3,8 +3,8 @@
 /* RODATA: 0x003C22F0 */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x34]; f32 x34; s8 p38[0x100]; f32 x138; s8 p13C[0x28]; f32 x164, x168, x16C; } Sb;
-typedef struct { s8 b0, b1, b2, b3, b4, b5, b6, b7, b8, b9; s8 pA[0x16]; Sb *x20; s8 p24[0x2C]; f32 x50; s8 p54[0x84]; f32 xD8; s8 pDC[6]; s8 xE2; } St;
+typedef struct { s8 p0[0x34]; f32 rot_y; s8 p38[0x100]; f32 battle_damage; s8 p13C[0x28]; f32 battle_hp, battle_hp_max, battle_hp_rate; } Sb;
+typedef struct { s8 b0, b1, b2, b3, b4, b5, b6, b7, b8, b9; s8 pA[0x16]; Sb *scp; s8 p24[0x2C]; f32 endurance; s8 p54[0x84]; f32 edb_speed; s8 pDC[6]; s8 edb_afford; } St;
 s32 enCheckSpray(St *); f32 enReduceHP(St *); s32 enemyGetOneHitMode(void); void enSetHitBack(St *); s32 enCheckCritical(St *); s32 enGetMode(void); f32 enGetPlayerDirection(St *); f32 enCalcAngleDifference(f32, f32);
 s32 enEDBSetDamage(St *p) {
     s32 k;
@@ -14,24 +14,24 @@ s32 enEDBSetDamage(St *p) {
     if (enCheckSpray(p)) {
         enReduceHP(p);
         if ((p->b4 == 0 && enemyGetOneHitMode() != 0) || enemyGetOneHitMode() == 2) {
-            p->x20->x16C = 0.0f;
-            p->x20->x164 = 0.0f;
+            p->scp->battle_hp_rate = 0.0f;
+            p->scp->battle_hp = 0.0f;
             return 1;
         }
         if (enemyGetOneHitMode()) {
-            p->xD8 = 0.1f;
+            p->edb_speed = 0.1f;
         }
         return 0;
     }
-    p->xE2--;
+    p->edb_afford--;
     enSetHitBack(p);
     if (k >= 0x13 && k < 0x17) {
-        p->x20->x138 *= 2.0f;
+        p->scp->battle_damage *= 2.0f;
     } else if (k == 0x17) {
-        p->x20->x138 *= 5.0f;
+        p->scp->battle_damage *= 5.0f;
     } else if (enCheckCritical(p)) {
         if (k <= 0 || k > 6) {
-            p->x20->x138 *= 2.0f;
+            p->scp->battle_damage *= 2.0f;
         }
     }
     if (enGetMode() == 0) {
@@ -41,24 +41,24 @@ s32 enEDBSetDamage(St *p) {
     if (p->b9 == 6 || (p->b9 == 1 && p->b2 == 5)) {
         if ((u32)(k - 1) <= 1 || (u32)(k - 12) <= 1) {
             if (enGetMode() > 1) {
-                sv = p->x50;
-                p->x20->x138 *= 0.4f;
+                sv = p->endurance;
+                p->scp->battle_damage *= 0.4f;
                 enReduceHP(p);
-                p->x50 = sv;
-                return p->x20->x164 <= 0.0f;
+                p->endurance = sv;
+                return p->scp->battle_hp <= 0.0f;
             }
         }
     }
     if (((u32)(k - 12) <= 1 || k == 15 || k == 18 || (u32)(k - 1) <= 1) && p->b2 == 6 && p->b3 < 4) {
         if (p->b4 == 1 && enGetMode() < 3) {
-            p->xD8 = 0.5f;
+            p->edb_speed = 0.5f;
         }
-        p->x20->x138 *= 0.5f;
+        p->scp->battle_damage *= 0.5f;
         enReduceHP(p);
-        return p->x20->x164 <= 0.0f;
+        return p->scp->battle_hp <= 0.0f;
     }
     if (enReduceHP(p) <= 0.0f || p->b4 == 0) {
-        if (p->x20->x164 > 0.0f && (u32)(k - 1) <= 1 && enCalcAngleDifference(p->x20->x34, enGetPlayerDirection(p)) > 1.5707964f && enGetMode() >= 2) {
+        if (p->scp->battle_hp > 0.0f && (u32)(k - 1) <= 1 && enCalcAngleDifference(p->scp->rot_y, enGetPlayerDirection(p)) > 1.5707964f && enGetMode() >= 2) {
             return 0;
         }
         return 1;
@@ -76,6 +76,6 @@ s32 enEDBSetDamage(St *p) {
     case 24:
         return 1;
     }
-    p->xD8 = 0.5f;
+    p->edb_speed = 0.5f;
     return 0;
 }

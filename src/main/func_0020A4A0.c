@@ -3,7 +3,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x20]; f32 unk20, unk24, unk28; s8 p2C[8]; f32 unk34; s8 p38[0x74]; f32 unkAC, unkB0, unkB4, unkB8; s8 pBC[0x24]; f32 unkE0, unkE4, unkE8; } O;
+typedef struct { s8 p0[0x20]; f32 pos_x, pos_y, pos_z; s8 p2C[8]; f32 rot_y; s8 p38[0x74]; f32 spd, spd_org, spd_y, spd_roty; s8 pBC[0x24]; f32 b_pos_x, b_pos_y, b_pos_z; } O;
 extern u8 D_011C1A38;
 extern s16 D_011C1A34;
 extern s32 D_011C1A3C;
@@ -18,12 +18,12 @@ void MariaPushedAnyoneIsOn(O *o) {
     if (D_011C1A38 == 7) {
         return;
     }
-    if (o->unkAC) {
+    if (o->spd) {
         D_011C1A34 = 0;
-    } else if (o->unk20 == o->unkE0 && o->unk28 == o->unkE8) {
+    } else if (o->pos_x == o->b_pos_x && o->pos_z == o->b_pos_z) {
         D_011C1A34 = 0;
     } else {
-        if (absf(shAngleRegulate(o->unk34 - shAtan2(o->unk28 - o->unkE8, o->unk20 - o->unkE0))) < 1.5707964f) {
+        if (absf(shAngleRegulate(o->rot_y - shAtan2(o->pos_z - o->b_pos_z, o->pos_x - o->b_pos_x))) < 1.5707964f) {
             D_011C1A34 = 1;
         } else {
             D_011C1A34 = -1;

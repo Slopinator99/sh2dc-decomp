@@ -19,7 +19,7 @@ typedef struct {
         s32 obj;  /* type 3 */
     } u;
     Vec x20;
-    s32 x30;
+    s32 hobj_wall_pd;
 } Hit;
 
 /* An entry of D_004C14B0. */
@@ -46,7 +46,7 @@ void clSetOneBattleResult(_CL_BATTLE_QUE *que, Hit *hit, Vec *dir) {
         D_004C14B0[D_004C34F0].kind = que->kind;
         D_004C14B0[D_004C34F0].btlid = que->btlid;
         copyVec(&hit->u.pos, (Vec *)&D_004C14B0[D_004C34F0].pos);
-        D_004C14B0[D_004C34F0].obj.en = (SubCharacter *)hit->x30;
+        D_004C14B0[D_004C34F0].obj.en = (SubCharacter *)hit->hobj_wall_pd;
         D_004C34F0++;
         break;
     case 2:
@@ -56,7 +56,7 @@ void clSetOneBattleResult(_CL_BATTLE_QUE *que, Hit *hit, Vec *dir) {
         D_004C14B0[D_004C34F0].kind = que->kind;
         D_004C14B0[D_004C34F0].btlid = que->btlid;
         copyVec(&hit->u.pos, (Vec *)&D_004C14B0[D_004C34F0].pos);
-        D_004C14B0[D_004C34F0].obj.en = (SubCharacter *)hit->x30;
+        D_004C14B0[D_004C34F0].obj.en = (SubCharacter *)hit->hobj_wall_pd;
         D_004C34F0++;
         break;
     case 3:

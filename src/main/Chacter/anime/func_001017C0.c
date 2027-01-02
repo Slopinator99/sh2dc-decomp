@@ -4,7 +4,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 
-typedef struct Bone { struct Bone *x0; s8 p4[0xC]; f32 x10[4][4]; s8 p50[0x10]; f32 x60[4][4]; s8 pA0[0x10]; f32 xB0[4]; f32 xC0; f32 xC4; f32 xC8; f32 xCC; f32 xD0; f32 xD4; f32 xD8; s8 pDC[8]; s32 xE4; } Bone;
+typedef struct Bone { struct Bone *top; s8 p4[0xC]; f32 x10[4][4]; s8 p50[0x10]; f32 x60[4][4]; s8 pA0[0x10]; f32 xB0[4]; f32 xC0; f32 xC4; f32 xC8; f32 xCC; f32 xD0; f32 xD4; f32 xD8; s8 pDC[8]; s32 xE4; } Bone;
 void shMulMatrix(void *, void *, void *);
 void animeMatrixToAxis(f32 (*)[4], f32 *);
 void animeNormalizeGetLength(f32 *, f32 (*)[4]);
@@ -68,7 +68,7 @@ void shCharacterAnimeCalcComplement(Bone **list) {
     VuVec q;
     Bone *b;
 
-    for (b = *list; b != 0; b = b->x0) {
+    for (b = *list; b != 0; b = b->top) {
         if (b->xE4 == 0) {
             mtxTranspose(m, b->x60);
             shMulMatrix(m, m, b->x10);

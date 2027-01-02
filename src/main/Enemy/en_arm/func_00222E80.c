@@ -20,7 +20,7 @@ s32 enARMCanSeePlayer(void *);
 int enARMCheckNearOther(void *);
 s32 enARMAnimeSet(void *, s32);
 float enARMGetMoveSpeed(void *);
-typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 p4[0x5]; s8 x9; s8 pA[0x6]; s32 x10; s32 x14; s8 p18[0x8]; EnCharaRot *x20; f32 x24; s8 p28[0x80]; s32 xA8; s8 pAC[0x3C]; s8 xE8; s8 xE9; } Arg0;
+typedef struct { s8 p0[0x2]; s8 mlv; s8 slv; s8 p4[0x5]; s8 anim; s8 pA[0x6]; s32 flag; s32 anim_n; s8 p18[0x8]; EnCharaRot *scp; f32 path_angle; s8 p28[0x80]; s32 sound_wait; s8 pAC[0x3C]; s8 arm_arm; s8 arm_attack; } Arg0;
 void enARMCtrlWander(Arg0 *arg0) {
     VuVec sp30;
     s32 temp_v0;
@@ -28,79 +28,79 @@ void enARMCtrlWander(Arg0 *arg0) {
     s8 var_s0;
 
     if (enCheckDamage(arg0) != 0) {
-        arg0->x2 = 2;
-        arg0->x3 = 0;
+        arg0->mlv = 2;
+        arg0->slv = 0;
         return;
     }
-    if (arg0->x3 == 0) {
-        enInitPath(arg0->x20->x34, (f32 *)&arg0->x24);
-        arg0->x14 = -1;
+    if (arg0->slv == 0) {
+        enInitPath(arg0->scp->x34, (f32 *)&arg0->path_angle);
+        arg0->anim_n = -1;
     }
     enReduceTimer(arg0);
-    if (arg0->x14 == -1) {
+    if (arg0->anim_n == -1) {
         if (enARMCheckNearOther(arg0) != 0) {
-            arg0->x2 = 1;
-            arg0->x3 = 0;
+            arg0->mlv = 1;
+            arg0->slv = 0;
             enSetTimer(arg0, 0);
-            arg0->xE9 = 0;
+            arg0->arm_attack = 0;
             return;
         }
         temp_v0 = enARMCanSeePlayer(arg0);
         switch (temp_v0) {
         case 0:
             var_s0 = 1;
-            arg0->xE9 = 0;
+            arg0->arm_attack = 0;
             break;
         case 1:
-            if (arg0->xA8 == 0) {
+            if (arg0->sound_wait == 0) {
                 var_s0 = 2;
             } else {
                 var_s0 = 1;
             }
-            arg0->xE9 = 0;
+            arg0->arm_attack = 0;
             break;
         case 2:
             var_s0 = 3;
-            arg0->xE9 += 1;
+            arg0->arm_attack += 1;
             break;
         }
-        if (((arg0->x3 >= 2) && (((arg0->x3 != var_s0) && (var_s0 < 3)) || !(arg0->x10 & 4))) || (arg0->xE9 > 4)) {
+        if (((arg0->slv >= 2) && (((arg0->slv != var_s0) && (var_s0 < 3)) || !(arg0->flag & 4))) || (arg0->arm_attack > 4)) {
             enSetTimer(arg0, 0xB4);
-            arg0->xE9 = 0;
+            arg0->arm_attack = 0;
             var_s0 = 1;
         }
-        arg0->x3 = var_s0;
-        if (arg0->xE8 == -1) {
-            if ((arg0->x9 == 7) || (arg0->x9 == 0xA) || (arg0->x9 == 0xB)) {
-                arg0->xE8 = 0;
+        arg0->slv = var_s0;
+        if (arg0->arm_arm == -1) {
+            if ((arg0->anim == 7) || (arg0->anim == 0xA) || (arg0->anim == 0xB)) {
+                arg0->arm_arm = 0;
             } else {
-                arg0->xE8 = 1;
+                arg0->arm_arm = 1;
             }
         }
         if (var_s0 < 3) {
-            enARMAnimeSet(arg0, 3 - arg0->xE8);
+            enARMAnimeSet(arg0, 3 - arg0->arm_arm);
         } else {
-            enARMAnimeSet(arg0, 5 - arg0->xE8);
+            enARMAnimeSet(arg0, 5 - arg0->arm_arm);
             enAttackStart(arg0);
         }
     }
     enARMGetMoveSpeed(arg0);
-    if (arg0->x3 == 1) {
-        shSinCosV_Scale(arg0->x20->x34, 1000.0f, sp30);
-        vuAdd(sp30, (s8 *)arg0->x20 + 0x20, sp30);
-        enSetPath(arg0, sp30, (f32 *)arg0->x20->x20);
+    if (arg0->slv == 1) {
+        shSinCosV_Scale(arg0->scp->x34, 1000.0f, sp30);
+        vuAdd(sp30, (s8 *)arg0->scp + 0x20, sp30);
+        enSetPath(arg0, sp30, (f32 *)arg0->scp->x20);
     } else {
-        if (arg0->x3 == 3) {
-            if (arg0->x9 == 4) {
+        if (arg0->slv == 3) {
+            if (arg0->anim == 4) {
                 var_v0 = V2001(0x46, 0x40);
             } else {
                 var_v0 = V2001(0x47, 0x41);
             }
             enAttackCheck(arg0, var_v0 & 0xFF);
         }
-        enSetPath(arg0, (f32 *)(enGetPlayerPos(arg0)), (f32 *)arg0->x20->x20);
+        enSetPath(arg0, (f32 *)(enGetPlayerPos(arg0)), (f32 *)arg0->scp->x20);
     }
-    enMoveAngle((f32 *)&arg0->x24, 0.05235988f);
-    arg0->x20->x34 = arg0->x24;
+    enMoveAngle((f32 *)&arg0->path_angle, 0.05235988f);
+    arg0->scp->x34 = arg0->path_angle;
     enARMCheckNearPlayer(arg0);
 }

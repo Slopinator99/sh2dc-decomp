@@ -7,31 +7,31 @@
 
 typedef struct { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(16))) Vec;
 typedef struct Part {
-    struct Part *x0;
-    struct Part *x4;
+    struct Part *next;
+    struct Part *parent;
     s8 p8[8];
-    FloatMtx4 x10;
-    f32 x50[4];
-    f32 x60[4][4];
-    f32 xA0[4];
-    f32 xB0;
-    f32 xB4;
-    f32 xB8;
+    FloatMtx4 src_m;
+    f32 src_t[4];
+    f32 des_m[4][4];
+    f32 des_t[4];
+    f32 axis_x;
+    f32 axis_y;
+    f32 axis_z;
     s8 pBC[4];
-    f32 xC0;
-    f32 xC4;
-    f32 xC8;
-    f32 xCC;
-    f32 xD0;
-    f32 xD4;
-    f32 xD8;
+    f32 theta;
+    f32 xx;
+    f32 yy;
+    f32 zz;
+    f32 xy;
+    f32 yz;
+    f32 zx;
     s8 pDC[4];
-    s8 xE0;
+    s8 change;
     s8 pE1[3];
-    s32 xE4;
+    s32 untouchable;
 } Part;
 typedef struct {
-    Part *x0;
+    Part *next;
     s8 p4[0x18];
     s32 x1C;
     s32 x20;
@@ -39,14 +39,14 @@ typedef struct {
     s8 x30;
     s8 p31[0xF];
     Vec x40;
-    Vec x50;
+    Vec src_t;
     f32 x60;
     f32 x64;
     s8 p68[0xC];
     f32 x74;
     s8 p78[0x34];
-    s32 xAC;
-    s32 xB0;
+    s32 des_t_w;
+    s32 axis_x;
 } Anim;
 
 extern Vec D_003FF680;
@@ -111,14 +111,14 @@ void animeBlendStart(Anim *anim, s32 mode, s32 kind, u32 frames) {
     case 5:
     case 7:
         if (kind == 2) {
-            rest = anim->xB0;
+            rest = anim->axis_x;
         } else {
             rest = anim->x20;
         }
         break;
     case 1:
         if (kind == 2) {
-            rest = anim->xAC;
+            rest = anim->des_t_w;
         } else {
             rest = anim->x1C;
         }
@@ -134,46 +134,46 @@ void animeBlendStart(Anim *anim, s32 mode, s32 kind, u32 frames) {
     m[3][1] = 0.0f;
     m[3][2] = 0.0f;
     m[3][3] = 1.0f;
-    for (part = anim->x0; part != 0; i++, part = part->x0) {
-        if (part->xE4 == 0) {
+    for (part = anim->next; part != 0; i++, part = part->next) {
+        if (part->untouchable == 0) {
             tr = D_003FF6D0;
             mtx = &D_003FF690;
-            ang = 1.0f / (f32)length * (part->xC0 * (f32)(s32)((frames << 12) - rest));
+            ang = 1.0f / (f32)length * (part->theta * (f32)(s32)((frames << 12) - rest));
             c = cosf(ang);
             s = sinf(ang);
             k = 1.0f - c;
-            m[0][0] = c + k * part->xC4;
-            m[1][1] = c + k * part->xC8;
-            m[2][2] = c + k * part->xCC;
-            q = part->xB8 * s;
-            p = k * part->xD0;
+            m[0][0] = c + k * part->xx;
+            m[1][1] = c + k * part->yy;
+            m[2][2] = c + k * part->zz;
+            q = part->axis_z * s;
+            p = k * part->xy;
             m[1][0] = p + q;
             m[0][1] = p - q;
-            q = part->xB4 * s;
-            p = k * part->xD8;
+            q = part->axis_y * s;
+            p = k * part->zx;
             m[2][0] = p - q;
             m[0][2] = p + q;
-            q = part->xB0 * s;
-            p = k * part->xD4;
+            q = part->axis_x * s;
+            p = k * part->yz;
             m[2][1] = p + q;
             m[1][2] = p - q;
-            shMulMatrix(mtx, part->x60, m);
-            vuMix(tr, part->xA0, part->x50, (f32)rest * (1.0f / (f32)length));
+            shMulMatrix(mtx, part->des_m, m);
+            vuMix(tr, part->des_t, part->src_t, (f32)rest * (1.0f / (f32)length));
             none = 0;
-            parent = part->x4;
-            part->x10.m[3][3] = 1.0f;
+            parent = part->parent;
+            part->src_m.m[3][3] = 1.0f;
             if (parent == 0) {
                 if (anim->x30 != 1) {
-                    part->x10 = *mtx;
+                    part->src_m = *mtx;
                 }
                 if (kind != 0) {
-                    part->x10.m[3][0] = part->x0->x10.m[3][0];
-                    part->x10.m[3][1] = part->x0->x10.m[3][1];
-                    part->x10.m[3][2] = part->x0->x10.m[3][2];
+                    part->src_m.m[3][0] = part->next->src_m.m[3][0];
+                    part->src_m.m[3][1] = part->next->src_m.m[3][1];
+                    part->src_m.m[3][2] = part->next->src_m.m[3][2];
                 } else {
-                    part->x10.m[3][0] = tr[0];
-                    part->x10.m[3][1] = tr[1];
-                    part->x10.m[3][2] = tr[2];
+                    part->src_m.m[3][0] = tr[0];
+                    part->src_m.m[3][1] = tr[1];
+                    part->src_m.m[3][2] = tr[2];
                 }
                 if (kind != 0 && i == 0) {
                     Vec ofs = D_003FF680;
@@ -184,12 +184,12 @@ void animeBlendStart(Anim *anim, s32 mode, s32 kind, u32 frames) {
                 }
             } else {
                 if (none != parent) {
-                    D_003FF6E0 = parent->x10;
+                    D_003FF6E0 = parent->src_m;
                 }
                 tr[3] = 1.0f;
-                sceVu0MulMatrix(&part->x10, &D_003FF6E0, mtx);
+                sceVu0MulMatrix(&part->src_m, &D_003FF6E0, mtx);
                 animeApplyMatrix((f32 *)((s8 *)part + 0x40), &D_003FF6E0, tr);
-                part->x10.m[3][3] = 1.0f;
+                part->src_m.m[3][3] = 1.0f;
                 if (kind != 0) {
 #ifndef VERSION_2001
                     switch (kind) {
@@ -212,18 +212,18 @@ void animeBlendStart(Anim *anim, s32 mode, s32 kind, u32 frames) {
                     switch (playerGetWeapon()) {
                     case 1:
                         if (i == 0x1B || i == 0x1C) {
-                            shCharacterAnimePartsControl(anim, part, &anim->x50);
+                            shCharacterAnimePartsControl(anim, part, &anim->src_t);
                         }
                         break;
                     case 3:
                         if (i == 8 || i == 9 || i == 10) {
-                            shCharacterAnimePartsControl(anim, part, &anim->x50);
+                            shCharacterAnimePartsControl(anim, part, &anim->src_t);
                         }
                         break;
 #ifndef VERSION_2001
                     case 9:
                         if (i == 0x15 || i == 0x17) {
-                            shCharacterAnimePartsControl(anim, part, &anim->x50);
+                            shCharacterAnimePartsControl(anim, part, &anim->src_t);
                         }
                         break;
 #endif
@@ -231,7 +231,7 @@ void animeBlendStart(Anim *anim, s32 mode, s32 kind, u32 frames) {
                 }
             }
         }
-        part->xE0 = 1;
-        part->x10.m[3][3] = 1.0f;
+        part->change = 1;
+        part->src_m.m[3][3] = 1.0f;
     }
 }

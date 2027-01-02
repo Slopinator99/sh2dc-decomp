@@ -2,11 +2,11 @@
 /* enINSInit: a name of ours, the original name is not known */
 typedef struct {
     char pad000[0x170];
-    int x170;          /* 0x170 */
+    int battle_status;          /* 0x170 */
 } Sub;
 typedef struct Enemy {
     signed char type;  /* 0x00 */
-    signed char x1;    /* 0x01 */
+    signed char kind2;    /* 0x01 */
     signed char mode;  /* 0x02 */
     signed char step;  /* 0x03 */
     char pad4[8];
@@ -17,11 +17,11 @@ typedef struct Enemy {
     char pad18[8];
     Sub *sub;          /* 0x20 */
     char pad24[0x9C];
-    float xC0[4];      /* 0xC0 */
-    float xD0[4];      /* 0xD0 */
+    float ins_view_rot[4];      /* 0xC0 */
+    float ins_rot_add[4];      /* 0xD0 */
     struct Enemy *target; /* 0xE0 */
     char padE4[0x14];
-    float xF8;         /* 0xF8 */
+    float ins_twin_dist;         /* 0xF8 */
     char padFC[0x14];
 } Enemy;
 void enSetHP(Enemy *e, float a, float b);
@@ -47,7 +47,7 @@ void enINSInit(Enemy *e) {
         p++;
         asm { nop }
     }
-    e->x1 = 1;
+    e->kind2 = 1;
     if (i == 32) {
         e->mode = 0;
         e->step = 0;
@@ -59,9 +59,9 @@ void enINSInit(Enemy *e) {
     enSetSize(e, 50.0f, 0.0f, 0.0f, 0.0f);
     e->timer = (shRandI() >> 4) % 9600;
     e->speed = 0x400;
-    shRandV_Scale(e->xC0, 3.1415927f);
-    shRandV_Scale(e->xD0, 12.566371f);
-    e->sub->x170 = 0;
-    e->xF8 = 25.0f;
+    shRandV_Scale(e->ins_view_rot, 3.1415927f);
+    shRandV_Scale(e->ins_rot_add, 12.566371f);
+    e->sub->battle_status = 0;
+    e->ins_twin_dist = 25.0f;
     D_0120E338 = 0;
 }

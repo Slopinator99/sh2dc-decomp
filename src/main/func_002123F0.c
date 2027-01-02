@@ -2,16 +2,16 @@
 /* enONICtrlDamage: the original name, found by its place between known functions and by its code */
 typedef struct Enemy {
     char pad0[2];
-    signed char x2;     /* 0x02 */
-    signed char x3;     /* 0x03 */
-    signed char x4;     /* 0x04 */
+    signed char mlv;     /* 0x02 */
+    signed char slv;     /* 0x03 */
+    signed char sslv;     /* 0x04 */
     char pad5[0xF];
-    int x14;            /* 0x14 */
+    int anim_n;            /* 0x14 */
     char pad18[0x38];
-    float x50;          /* 0x50 */
-    float x54;          /* 0x54 */
+    float endurance;          /* 0x50 */
+    float endurance_max;          /* 0x54 */
     char pad58[0x70];
-    struct Enemy *xC8;  /* 0xC8 */
+    struct Enemy *oni_other;  /* 0xC8 */
 } Enemy;
 void enSetHP(float a, float b);
 int enONIGetDamageMotion(Enemy *e);
@@ -26,39 +26,39 @@ void enONIStartDeath(Enemy *e);
 void enONICtrlDamage(Enemy *e) {
     int m;
 
-    switch (e->x3) {
+    switch (e->slv) {
     case 0:
-        if (e->x4 != 2) {
+        if (e->sslv != 2) {
             enSetHP(1000000.0f, 1000000.0f);
         }
         m = enONIGetDamageMotion(e);
         if (m == 0) {
-            if (e->x4 == 2 && enCheckDeath(e) && enCheckDeath(e->xC8)) {
+            if (e->sslv == 2 && enCheckDeath(e) && enCheckDeath(e->oni_other)) {
                 m = 7;
             } else {
                 enResetDamage(e);
-                e->x2 = 1;
-                e->x3 = 0;
+                e->mlv = 1;
+                e->slv = 0;
                 break;
             }
         }
         enONIAnimeSet(e, m);
         enFlagResetCritical(e);
-        e->x3++;
+        e->slv++;
         break;
     case 1:
         if (enCheckDamage(e) && enONISetDamage(e)) {
             break;
         }
-        if (e->x14 == -1) {
-            if (e->x4 == 2 && enCheckDeath(e) && enCheckDeath(e->xC8)) {
+        if (e->anim_n == -1) {
+            if (e->sslv == 2 && enCheckDeath(e) && enCheckDeath(e->oni_other)) {
                 enONIStartDeath(e);
             } else {
-                if (e->x4 == 2) {
-                    e->x50 = e->x54;
+                if (e->sslv == 2) {
+                    e->endurance = e->endurance_max;
                 }
-                e->x2 = 1;
-                e->x3 = 0;
+                e->mlv = 1;
+                e->slv = 0;
             }
         }
         break;

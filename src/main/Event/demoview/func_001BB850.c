@@ -36,12 +36,12 @@ typedef struct {
 } Frame;
 typedef struct {
     s8 p0[8];
-    s16 *x8;
+    s16 *adr_anim;
     UShortSpan *message;
     s16 firstMessage;
     s8 p12[0xE];
-    f32 x20; /* origin of the scene */
-    f32 x24;
+    f32 add_pos_x; /* origin of the scene */
+    f32 add_pos_z;
 } Demo;
 
 extern f32 D_002E4590;
@@ -151,7 +151,7 @@ s32 DdsPlay(Demo *o) {
             }
             if (step != 0) {
                 if ((D_01144FB8 >> 2) & 1) {
-                    DramaDemoAnimationStart(o->x8);
+                    DramaDemoAnimationStart(o->adr_anim);
                     D_01144FB8 &= ~4;
                 }
                 if (D_01144FB8 & 1) {
@@ -189,7 +189,7 @@ s32 DdsPlay(Demo *o) {
         }
 #else
         if ((D_01144FB8 >> 2) & 1) {
-            DramaDemoAnimationStart(o->x8);
+            DramaDemoAnimationStart(o->adr_anim);
             D_01144FB8 &= ~4;
         }
         if (D_01144FB8 & 1) {
@@ -250,10 +250,10 @@ s32 DdsPlay(Demo *o) {
         a[i] = MIX(eye[i]);
         b[i] = MIX(target[i]);
     }
-    a[0] += o->x20;
-    a[2] += o->x24;
-    b[0] += o->x20;
-    b[2] += o->x24;
+    a[0] += o->add_pos_x;
+    a[2] += o->add_pos_z;
+    b[0] += o->add_pos_x;
+    b[2] += o->add_pos_z;
     a[3] = b[3] = 1.0f;
     {
         f32 roll;
@@ -330,9 +330,9 @@ s32 DdsPlay(Demo *o) {
         i++;
     }
     for (i = 0; i < D_01144520; i++) {
-        D_01144550[i]->pos.x = o->x20 + CUR.chara[i].pos[0] * t + PREV.chara[i].pos[0] * (1.0f - t);
+        D_01144550[i]->pos.x = o->add_pos_x + CUR.chara[i].pos[0] * t + PREV.chara[i].pos[0] * (1.0f - t);
         D_01144550[i]->pos.y = MIX(chara[i].pos[1]);
-        D_01144550[i]->pos.z = o->x24 + CUR.chara[i].pos[2] * t + PREV.chara[i].pos[2] * (1.0f - t);
+        D_01144550[i]->pos.z = o->add_pos_z + CUR.chara[i].pos[2] * t + PREV.chara[i].pos[2] * (1.0f - t);
         D_01144550[i]->rot.y = 3.1415927f;
     }
 #if !defined(VERSION_2001) || defined(VERSION_PAL)

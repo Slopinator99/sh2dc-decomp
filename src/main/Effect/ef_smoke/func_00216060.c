@@ -5,12 +5,12 @@
 typedef struct {
     short id;              /* 0x00 */
     char pad02[6];
-    float x8;              /* 0x08 */
-    float xC;              /* 0x0C */
-    unsigned short x10;    /* 0x10 */
+    float width;              /* 0x08 */
+    float height;              /* 0x0C */
+    unsigned short VertexNum;    /* 0x10 */
     char pad12[0xE];
-    QuadWord x20;               /* 0x20 */
-    QuadWord x30;               /* 0x30 */
+    QuadWord trans;               /* 0x20 */
+    QuadWord rot;               /* 0x30 */
     float pos[4];          /* 0x40 */
     char pad50[4];
     char x54[1];           /* 0x54 */
@@ -40,12 +40,12 @@ int InitEffectObjectSmoke(Smoke *o, short id, float *pos, int dir) {
     if (CreateSmokeObject(o, dir) == 0) {
         return 0;
     }
-    o->x20.v = 0;
-    o->x30.v = 0;
-    o->x8 = 300.0f;
-    o->xC = 300.0f;
-    o->x10 = InitEffectVertexSmoke(o->x54);
-    if (o->x10 == 0) {
+    o->trans.v = 0;
+    o->rot.v = 0;
+    o->width = 300.0f;
+    o->height = 300.0f;
+    o->VertexNum = InitEffectVertexSmoke(o->x54);
+    if (o->VertexNum == 0) {
         return 0;
     }
     SetSmokeSTValue(o);

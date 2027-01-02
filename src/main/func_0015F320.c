@@ -5,8 +5,8 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 
-typedef struct { s8 p0[0x20]; f32 x20[4]; f32 x30; f32 x34; } Chr;
-typedef struct { s8 p0[2]; s8 x2; s8 x3; s8 p4[0x10]; s32 x14; s8 p18[8]; Chr *x20; f32 x24; f32 x28; s8 p2C[6]; s16 x32; s8 p34[0x68]; f32 x9C; s8 pA0[0x20]; f32 xC0[4]; } Enemy;
+typedef struct { s8 p0[0x20]; f32 x20[4]; f32 rot_x; f32 rot_y; } Chr;
+typedef struct { s8 p0[2]; s8 mlv; s8 slv; s8 p4[0x10]; s32 anim_n; s8 p18[8]; Chr *scp; f32 path_angle; f32 path_markangle; s8 p2C[6]; s16 path_timer; s8 p34[0x68]; f32 p_dist; s8 pA0[0x20]; f32 pap_target[4]; } Enemy;
 s32 enCheckDamage(Enemy *);
 void enFlagSetMoved(Enemy *);
 s32 enPAPCheckDamageResult(Enemy *);
@@ -35,70 +35,70 @@ void enPAPCtrlWalk15F320(Enemy *p) {
             return;
         }
     }
-    switch (p->x3) {
+    switch (p->slv) {
     case 0:
         enPAPAnimeSet(p, 1);
         enPAPGetWalkSpeed(p);
-        enInitPath(&p->x24, p->x20->x34);
-        shSinCosV_Scale(v, p->x20->x34, 1500.0f);
-        vuAdd(p->xC0, p->x20->x20, v);
-        p->x3++;
+        enInitPath(&p->path_angle, p->scp->rot_y);
+        shSinCosV_Scale(v, p->scp->rot_y, 1500.0f);
+        vuAdd(p->pap_target, p->scp->x20, v);
+        p->slv++;
         break;
     case 1:
         if (shRandF() < 0.001f) {
             enPAPAnimeSet(p, 2);
-            p->x3 = 2;
+            p->slv = 2;
             return;
         }
         if (enPAPCanSeePlayer(p) == 2) {
             enFlagSetMoved(p);
-            p->x2 = 4;
-            p->x3 = 0;
+            p->mlv = 4;
+            p->slv = 0;
             return;
         }
-        q = p->x20->x20;
-        if (enSetPath(p, p->xC0, q)) {
+        q = p->scp->x20;
+        if (enSetPath(p, p->pap_target, q)) {
             if (shRandF() < 0.01f) {
                 enPAPAnimeSet(p, 2);
-                p->x3 = 2;
+                p->slv = 2;
                 return;
             }
-            p->x32 = 0;
+            p->path_timer = 0;
         }
         break;
     case 2:
-        if (p->x14 == -1) {
+        if (p->anim_n == -1) {
             enPAPAnimeSet(p, 1);
-            p->x3 = 1;
+            p->slv = 1;
         } else {
             return;
         }
     case 3:
-        if (p->x14 == -1) {
+        if (p->anim_n == -1) {
             enPAPAnimeSet(p, 1);
-            p->x3 = 1;
+            p->slv = 1;
         }
         break;
     }
     enPAPMoveAngle(p);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    if (enCalcAngleDifference(p->x28, p->x24) > 1.5707964f) {
+    if (enCalcAngleDifference(p->path_markangle, p->path_angle) > 1.5707964f) {
         enPAPAnimeSet(p, 0x1E);
-        p->x3 = 3;
+        p->slv = 3;
     }
 #else
-    if (p->x3 != 3 && enCalcAngleDifference(p->x28, p->x24) > 1.5707964f) {
+    if (p->slv != 3 && enCalcAngleDifference(p->path_markangle, p->path_angle) > 1.5707964f) {
         enPAPAnimeSet(p, 0x1E);
-        p->x3 = 3;
+        p->slv = 3;
     }
-    if (p->x3 != 3 && enCheckHuggedPlayer() && p->x9C < 1000.0f && enCalcAngleDifference(p->x20->x34, enGetPlayerDirection(p)) < 1.0471976f) {
-        p->x28 = shAngleRegulate(3.1415927f + enGetPlayerDirection(p));
+    if (p->slv != 3 && enCheckHuggedPlayer() && p->p_dist < 1000.0f && enCalcAngleDifference(p->scp->rot_y, enGetPlayerDirection(p)) < 1.0471976f) {
+        p->path_markangle = shAngleRegulate(3.1415927f + enGetPlayerDirection(p));
         enPAPAnimeSet(p, 0x1E);
-        p->x3 = 3;
+        p->slv = 3;
     }
 #endif
-    shSinCosV_Scale(v, p->x28, 1500.0f);
-    vuAdd(p->xC0, p->x20->x20, v);
+    shSinCosV_Scale(v, p->path_markangle, 1500.0f);
+    vuAdd(p->pap_target, p->scp->x20, v);
     enPAPAutoRecovery(p);
     enPAPSoundSigns(p);
 }

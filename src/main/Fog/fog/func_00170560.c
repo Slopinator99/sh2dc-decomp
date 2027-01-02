@@ -6,7 +6,7 @@
 #include "sh_vu_inline.h"
 
 typedef struct { f32 x0[4]; f32 x10[4]; f32 x20[4]; f32 x30[4]; f32 x40[4]; f32 x50; f32 x54; s32 x58; s32 x5C; } FogPart;
-typedef struct { s8 p0[0x10]; s32 x10; s32 x14; s32 x18; s8 p1C[0x14]; } Attack;
+typedef struct { s8 p0[0x10]; s32 max_range; s32 x14; s32 x18; s8 p1C[0x14]; } Attack;
 extern FogPart D_005A4590[500];
 extern s8 D_005B4C10[0x800];
 extern s8 D_005B5410[];
@@ -238,7 +238,7 @@ void fogMoveParticle(void) {
             for (n = D_005BA3EA; n > 0; n--) {
                 at->x18 = 0;
                 at->x14 = 0;
-                at->x10 = 0;
+                at->max_range = 0;
                 at++;
             }
         }

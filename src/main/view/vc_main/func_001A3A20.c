@@ -18,8 +18,8 @@ s32 vbTransposeMatrixWithoutTr();
 s32 vcRenewalBaseCamAngAndAdjustOfsCamAng();
 s32 vcAdjCamOfsAngByOfsAngSpd();
 s32 vcMakeCamMatAndCamAngByBaseAngAndOfsAng();
-typedef struct { s8 p0[0x58]; f32 x58; } S1;
-typedef struct { s8 p0[0x8]; u16 x8; s8 pA[0x126]; f32 x130; f32 x134; f32 x138; s8 p13C[0x4]; u128 x140; f32 x150; f32 x154; f32 x158; s8 p15C[0x54]; f32 x1B0; f32 x1B4; s8 p1B8[0xA878]; S1 *xAA30; } Arg0;
+typedef struct { s8 p0[0x58]; f32 trace_btm_hy; } S1;
+typedef struct { s8 p0[0x8]; u16 x8; s8 pA[0x126]; f32 x130; f32 x134; f32 x138; s8 p13C[0x4]; u128 ofs_cam_ang_spd; f32 x150; f32 x154; f32 x158; s8 p15C[0x54]; f32 chara_bottom_y; f32 chara_top_y; s8 p1B8[0xA878]; S1 *cur_near_road_road_p; } Arg0;
 void vcRenewalCamMatAng(Arg0 *arg0, s32 arg1, u8 arg2, s32 arg3) {
     VuVec sp40;
     VuVec sp50;
@@ -36,17 +36,17 @@ void vcRenewalCamMatAng(Arg0 *arg0, s32 arg1, u8 arg2, s32 arg3) {
     vbTransposeMatrixWithoutTr(sp60, sp60);
     vcMakeOfsCamTgtAng(sp40, sp60, arg0);
     if (arg3 != 0) {
-        vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT(arg0->x1B0 + arg0->xAA30->x58, arg0->x1B4, spA0, spB0, sp60, (s8 *)arg0 + 0x70, (s8 *)arg0 + 0x1A0);
+        vcMakeOfsCam2CharaBottomAndTopAngByBaseMatT(arg0->chara_bottom_y + arg0->cur_near_road_road_p->trace_btm_hy, arg0->chara_top_y, spA0, spB0, sp60, (s8 *)arg0 + 0x70, (s8 *)arg0 + 0x1A0);
         vcAdjCamOfsAngByCharaInScreen(sp40, spA0, spB0, arg0);
     }
     if (arg0->x8 & 8) {
         vuCopy((s8 *)arg0 + 0x130, sp40);
-        arg0->x140 = 0;
+        arg0->ofs_cam_ang_spd = 0;
     } else {
         vcAdjCamOfsAngByOfsAngSpd((s8 *)arg0 + 0x130, (s8 *)arg0 + 0x140, sp40, arg1);
     }
     if (!(D_010F6DD8 & 3)) {
-        vcCorrectCamMatAngForcibly((void *)((s8 *)arg0 + 0x130), arg0->xAA30);
+        vcCorrectCamMatAngForcibly((void *)((s8 *)arg0 + 0x130), arg0->cur_near_road_road_p);
     }
     vcMakeCamMatAndCamAngByBaseAngAndOfsAng((s8 *)arg0 + 0xE0, (s8 *)arg0 + 0xF0, sp50, (s8 *)arg0 + 0x130, (s8 *)arg0 + 0x70);
     arg0->x130 = shAngleRegulate(arg0->x130);

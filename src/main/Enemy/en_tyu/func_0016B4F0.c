@@ -20,77 +20,77 @@ extern s32 D_0058B300[];
 extern f32 D_0058B310[];
 f32 enTYUGetSpeed(void);
 void enMakeRotVector(f32 *, f32 *, f32);
-typedef struct { s8 p0[0x20]; s8 x20[0x4]; f32 x24; s8 p28[0x4]; s32 x2C; s32 x30; f32 x34; f32 x38; } S1;
-typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 x4; s8 p5[0x1B]; S1 *x20; f32 x24; f32 x28; f32 x2C; s8 p30[0x10]; s8 x40[0x34]; s32 x74; s32 x78; s8 p7C[0x68]; s32 xE4; } Arg0;
+typedef struct { s8 p0[0x20]; s8 pos_x[0x4]; f32 pos_y; s8 p28[0x4]; s32 pos_w; s32 rot_x; f32 rot_y; f32 rot_z; } S1;
+typedef struct { s8 p0[0x2]; s8 mlv; s8 slv; s8 sslv; s8 p5[0x1B]; S1 *scp; f32 path_angle; f32 path_markangle; f32 path_dist; s8 p30[0x10]; s8 x40[0x34]; s32 trx; s32 trz; s8 p7C[0x68]; s32 tyu_near_count; } Arg0;
 void enTYUCtrlOnWall(Arg0 *arg0) {
     VuVec sp20;
 
     if (enCheckDamage(arg0) != 0) {
-        arg0->x2 = 7;
-        arg0->x3 = 0;
-        arg0->x3 = -1;
+        arg0->mlv = 7;
+        arg0->slv = 0;
+        arg0->slv = -1;
         return;
     }
-    if (arg0->x3 == 0) {
+    if (arg0->slv == 0) {
         enTYUAnimeSet(arg0, 1);
         if (enTYUCheckNearWall(arg0) == 0) {
-            if (arg0->x4 == 3) {
-                arg0->x4 = 2;
-                arg0->x2 = 0;
-                arg0->x3 = 0;
+            if (arg0->sslv == 3) {
+                arg0->sslv = 2;
+                arg0->mlv = 0;
+                arg0->slv = 0;
             }
             return;
         }
 #ifndef VERSION_2001
-        arg0->xE4 = 0;
+        arg0->tyu_near_count = 0;
 #endif
-        arg0->x3 += 1;
+        arg0->slv += 1;
     }
     enTYUSetPathV(arg0);
-    if (arg0->x2C < 250.0f) {
-        if ((arg0->x4 == 3) && (enTYUCheckNormal((f32 *)(D_0058B310)) != 0)) {
-            if (arg0->x2C < 100.0f) {
-                arg0->x20->x34 = shAngleRegulate(3.1415927f - arg0->x20->x38);
-                arg0->x74 = 0;
-                arg0->x20->x30 = 0;
-                arg0->x78 = 0;
-                arg0->x20->x38 = 0.0f;
+    if (arg0->path_dist < 250.0f) {
+        if ((arg0->sslv == 3) && (enTYUCheckNormal((f32 *)(D_0058B310)) != 0)) {
+            if (arg0->path_dist < 100.0f) {
+                arg0->scp->rot_y = shAngleRegulate(3.1415927f - arg0->scp->rot_z);
+                arg0->trx = 0;
+                arg0->scp->rot_x = 0;
+                arg0->trz = 0;
+                arg0->scp->rot_z = 0.0f;
                 enFlagSetRotFloor(arg0);
-                arg0->x4 = 2;
-                arg0->x2 = 0;
-                arg0->x3 = 0;
+                arg0->sslv = 2;
+                arg0->mlv = 0;
+                arg0->slv = 0;
 #ifndef VERSION_2001
-                shSinCosV_Scale(sp20, arg0->x20->x34, 100.0f);
+                shSinCosV_Scale(sp20, arg0->scp->rot_y, 100.0f);
 #else
                 {
- S1 *p = arg0->x20;
- shSinCosV_Scale(sp20, p->x34, 100.0f);
+ S1 *p = arg0->scp;
+ shSinCosV_Scale(sp20, p->rot_y, 100.0f);
 }
 #endif
-                vuAdd((s8 *)arg0->x20->x20, (s8 *)(D_0058B300), sp20);
-                arg0->x20->x2C = 0x3F800000;
+                vuAdd((s8 *)arg0->scp->pos_x, (s8 *)(D_0058B300), sp20);
+                arg0->scp->pos_w = 0x3F800000;
                 return;
             }
             goto block_16;
         }
-        arg0->x24 = arg0->x28;
-        if (arg0->x2C < 100.0f) {
-            arg0->x28 = 3.1415927f;
-            arg0->x24 = 3.1415927f;
-            arg0->x20->x34 = 3.1415927f;
+        arg0->path_angle = arg0->path_markangle;
+        if (arg0->path_dist < 100.0f) {
+            arg0->path_markangle = 3.1415927f;
+            arg0->path_angle = 3.1415927f;
+            arg0->scp->rot_y = 3.1415927f;
         }
         goto block_16;
     }
-    enMoveAngle((f32 *)&arg0->x24, 0.08726646f);
+    enMoveAngle((f32 *)&arg0->path_angle, 0.08726646f);
 block_16:
-    if (arg0->x20->x24 < (*(f32 *)((s8 *)(enGetPlayerPos(arg0)) + 4) - 2000.0f)) {
-        arg0->x28 = 3.1415927f;
-        arg0->x24 = 3.1415927f;
+    if (arg0->scp->pos_y < (*(f32 *)((s8 *)(enGetPlayerPos(arg0)) + 4) - 2000.0f)) {
+        arg0->path_markangle = 3.1415927f;
+        arg0->path_angle = 3.1415927f;
     }
-    arg0->x20->x34 = arg0->x24;
+    arg0->scp->rot_y = arg0->path_angle;
     {
         f32 s = enTYUGetSpeed();
-        f32 *r = (f32 *)&arg0->x20->x30;
+        f32 *r = (f32 *)&arg0->scp->rot_x;
 
         enMakeRotVector((f32 *)arg0->x40, r, s);
     }

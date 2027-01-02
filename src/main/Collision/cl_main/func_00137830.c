@@ -5,7 +5,7 @@
 #include "sh_vu_inline.h"
 #include "sh2_types.h"
 
-typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; _CL_HITPOLY_PLANE *x30; } __attribute__((aligned(16))) Hit;
+typedef struct { s32 chk; s8 p4[0xC]; f32 cp[4]; f32 cv[4]; _CL_HITPOLY_PLANE *pd; } __attribute__((aligned(16))) Hit;
 void clCalcPlaneEquation(_CL_HITPOLY_PLANE *, f32 *);
 s32 clCheckSubWallToColumn(Hit *, f32 *, f32 *, f32 *);
 static inline void columnPush(void *c_, void *l_, void *d_) {
@@ -84,7 +84,7 @@ void clCheckColumn2WallHit(Hit *out, _CL_HITPOLY_PLANE *wall, _CL_HITPOLY_COLUMN
     f32 t0;
     f32 t1;
 
-    out->x0 = 0;
+    out->chk = 0;
     vuSub(d, (f32 *)&col->p, wall->p[2]);
     clCalcPlaneEquation(wall, plane);
     if (vuInnerProduct(plane, d) < 0.0f) {
@@ -103,12 +103,12 @@ void clCheckColumn2WallHit(Hit *out, _CL_HITPOLY_PLANE *wall, _CL_HITPOLY_COLUMN
         d[1] = 0.0f;
         t1 = vuInnerProduct(e, d);
         if ((t0 < 0.0f && t1 >= 0.0f) || (t0 >= 0.0f && t1 < 0.0f)) {
-            columnPush((f32 *)&col->p, line, hit.x20);
-            out->x0 = 2;
+            columnPush((f32 *)&col->p, line, hit.cv);
+            out->chk = 2;
         } else {
-            out->x0 = 1;
+            out->chk = 1;
         }
-        out->x30 = wall;
-        vuCopy(out->x20, hit.x20);
+        out->pd = wall;
+        vuCopy(out->cv, hit.cv);
     }
 }

@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 /* TextureContext_DesignateEntryLevel_EntryCheck (src/Effect2/hh_effect_object_texture.c, beta debug symbols) */
 typedef struct {
-    int x0;
-    int x4;
+    int Register_Texture_ID;
+    int pFileID;
     int level;              /* 0x08 */
     int pad0C;
     unsigned int num;       /* 0x10 */

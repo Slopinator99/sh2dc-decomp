@@ -2,7 +2,7 @@
 #include "types.h"
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 st, id, adr; } Op; typedef struct { s8 x0; s8 p1[3]; s16 h4, h6; Op o[4]; } El; typedef struct { s8 *id; s32 adr, size; } Mm; typedef struct { s8 x0, x1; s16 h2; Mm m[4]; } Mp; extern Mp D_011F2B40[V2001(0x25, 0x23)];
+typedef struct { s32 st, id, adr; } Op; typedef struct { s8 x0; s8 p1[3]; s16 h4, h6; Op o[4]; } El; typedef struct { s8 *id; s32 adr, size; } Mm; typedef struct { s8 category, priority; s16 h2; Mm m[4]; } Mp; extern Mp D_011F2B40[V2001(0x25, 0x23)];
 s32 CharaDataInfoFree(Mp *, s32); s32 FcGetFileSize(s32); s32 charaDataAlloc(s32); s32 CharaDeleteNoUseOne(void); void CharaDataUseFree(s32, s32); void CharaDataLoadExecStandardSub0(El *, s32 *, s32 *, s32); s32 SeekMemAdminCtgry(s32);
 void CharaDataLoadExecStandard(El *list, s32 *no, s32 *eno, s32 status) {
     El *el;
@@ -28,7 +28,7 @@ void CharaDataLoadExecStandard(El *list, s32 *no, s32 *eno, s32 status) {
             if (D_011F2B40[i].m[3]  .id != (s8 *)el->o[3].id) {
                 break;
             }
-            D_011F2B40[i].x1 = 1;
+            D_011F2B40[i].priority = 1;
             return;
         }
     }
@@ -106,10 +106,10 @@ void CharaDataLoadExecStandard(El *list, s32 *no, s32 *eno, s32 status) {
     if (map == 0) {
         i = SeekMemAdminCtgry(0);
         map = &D_011F2B40[i];
-        map->x0 = el->x0;
+        map->category = el->x0;
         map->h2 = el->h6;
     }
-    map->x1 = 1;
+    map->priority = 1;
     if (el->o[0].st) {
         D_011F2B40[i].m[0]  .id = (s8 *)el->o[0].id;
         D_011F2B40[i].m[0].adr = el->o[0].adr;

@@ -14,7 +14,7 @@ float vcGetMinInRoadDist(void);
 
 extern s32 D_002E2BE0;
 
-typedef struct { s8 p0[0x60]; float v60[1]; s8 p64[0x4]; f32 x68; s8 p6C[0x34]; float xA0[79]; f32 x1DC; s8 p1E0[0xA850]; s8 *xAA30; } Arg1;
+typedef struct { s8 p0[0x60]; float v60[1]; s8 p64[0x4]; f32 x68; s8 p6C[0x34]; float xA0[79]; f32 chara_eye_ang_y; s8 p1E0[0xA850]; s8 *cur_near_road_road_p; } Arg1;
 typedef struct { s8 p0[0x44]; s32 x44; s8 p48[0x4]; u8 x4C; } S2;
 typedef struct { s8 p0[0x18]; f32 x18; f32 x1C; f32 x20; f32 x24; s8 p28[0x28]; float v50[4]; s8 p60[0x30]; float v90[4]; } S3;
 typedef struct { f32 x0; s8 p4[0x4]; f32 x8; } Arg0;
@@ -39,14 +39,14 @@ void vcCamTgtMvVecIsFlipedFromCharaFront(Arg0 *arg0, Arg1 *arg1, f32 fparg0, u8 
     vuAddXYZ(sp50, arg0, arg1->v60);
     sp50[1] = 0.0f;
     sp50[3] = 1.0f;
-    var_f22 = vcFlipFromCamExclusionArea((f32 *)(&spA8), arg1->xA0, sp50, (f32 *)((s8 *)arg1 + 0x1A0), arg1->x1DC, arg2);
+    var_f22 = vcFlipFromCamExclusionArea((f32 *)(&spA8), arg1->xA0, sp50, (f32 *)((s8 *)arg1 + 0x1A0), arg1->chara_eye_ang_y, arg2);
     if (!(var_f22 <= 0.0f)) {
         var_f21 = (var_f22 > 250.0f) ? 250.0f : var_f22;
         vuZero(sp80);
         shSinCosV(sp80, spA8);
         vuScaleXYZ(sp60, sp80, var_f21);
         vuAddXYZ(sp60, sp50, sp60);
-        temp_v1 = (void *)(arg1->xAA30);
+        temp_v1 = (void *)(arg1->cur_near_road_road_p);
         if (!(temp_v1->x44 & 0x80)) {
             spAC = (void *)((int *)((s8 *)arg1 + 0xAA30));
         } else {

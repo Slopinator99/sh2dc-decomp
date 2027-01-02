@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[8]; u16 f8; s8 pA[0x42]; f32 x4C[4]; s8 p5C[0x14]; f32 x70[4]; s8 p80[0x28]; f32 xA8[4]; s8 pB8[8]; f32 xC0[4]; s8 pD0[0x84]; f32 x154; s8 p158[0x78]; f32 x1D0; s8 p1D4[0xA85C]; f32 *xAA30; } W;
+typedef struct { s8 p0[8]; u16 f8; s8 pA[0x42]; f32 x4C[4]; s8 p5C[0x14]; f32 cam_pos[4]; s8 p80[0x28]; f32 user_watch_mv_prm[4]; s8 pB8[8]; f32 watch_tgt_pos[4]; s8 pD0[0x84]; f32 x154; s8 p158[0x78]; f32 chara_mv_spd; s8 p1D4[0xA85C]; f32 *cur_near_road_road_p; } W;
 extern s32 *stage, *D_003FF780; extern f32 D_003C3570[], D_003C3580[], D_003C3590[], D_003C35A0[], D_010F6DB0[4], D_003C35C0[], D_003C35D0[], D_003C35E0[], D_010F6DA0[4]; s32 BgIsOut(s32);
 static inline f32 clampf(f32 v, f32 lo, f32 hi) {
     return v < lo ? lo : (v > hi ? hi : v);
@@ -13,7 +13,7 @@ void vcGetUseWatchAndCamMvParam(f32 **wpp, f32 **cpp, f32 self, f32 far, W *w) {
     f32 diam;
 
     if (w->f8 & 2) {
-        *wpp = w->xA8;
+        *wpp = w->user_watch_mv_prm;
     } else {
         if (BgIsOut(0) || stage[9] == 5) {
             if (!(D_003FF780[1] & 0x20000)) {
@@ -35,7 +35,7 @@ void vcGetUseWatchAndCamMvParam(f32 **wpp, f32 **cpp, f32 self, f32 far, W *w) {
             D_010F6DB0[2] += stg[2] * far / 2.0f;
             D_010F6DB0[3] += stg[3] * far / 2.0f;
         }
-        add = clampf(w->x1D0, 0.0f, 2.0f);
+        add = clampf(w->chara_mv_spd, 0.0f, 2.0f);
         D_010F6DB0[1] += add;
     }
     if (w->f8 & 1) {

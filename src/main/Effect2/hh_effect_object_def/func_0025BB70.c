@@ -4,7 +4,7 @@ typedef struct {
     int size;       /* 0x0 */
     int align;      /* 0x4 */
     char *addr;     /* 0x8 */
-    int xC;
+    int pFreeBlock_List;
 } __attribute__((aligned(16))) MemoryPool;
 typedef struct {
     int type;           /* 0x00 */

@@ -25,7 +25,7 @@ typedef struct {
 } FireSrc;
 typedef struct {
     int type;           /* 0x00 */
-    int x04;
+    int hInstance;
     int *handle;        /* 0x08 */
     int pad0C;
     Vec4 pos;           /* 0x10 */
@@ -80,7 +80,7 @@ unsigned int HH_Class_Fire_Phenomenon_00(void *pBlock, void *pE) {
         }
         o->step = 2;
     case 2:
-        d.x04 = 0;
+        d.hInstance = 0;
         d.x3C = 0;
         for (i = 0; i < 23; i++) {
             e = &D_003A2770[i];

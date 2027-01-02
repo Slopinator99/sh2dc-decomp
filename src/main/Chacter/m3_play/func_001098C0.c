@@ -94,7 +94,7 @@ static void PlayerSetColumn_SetTarget(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUM
         }
     }
 }
-typedef struct { u8 p[0x24]; f32 x24; u8 q[0x7C]; f32 xA4, xA8; } Sc9;
+typedef struct { u8 p[0x24]; f32 pos_y; u8 q[0x7C]; f32 eye_y, center_y; } Sc9;
 extern u8 D_003FFCBA; extern s32 D_003FF980; extern _CL_HITPOLY_COLUMN D_003FFA40, D_003FFA70;
 void PlayerSetHeight(Sc9 *); void PlayerSetColumn_CloseToTarget(_CL_HITPOLY_COLUMN *, _CL_HITPOLY_COLUMN *, f32 *, f32 *); void PlayerSetHeightDummy(void); void clSetCharaHitColumn(_CL_HITPOLY_COLUMN *, _CL_HITPOLY_COLUMN *, Sc9 *, void (*)(void));
 extern f32 D_003FFA54, D_003FFA64;
@@ -106,6 +106,6 @@ void PlayerSetHitColumn(Sc9 *sc) {
         if (D_003FF980 == 1) clSetCharaHitColumn(&D_003FFA40, &D_003FFA70, sc, PlayerSetHeightDummy);
         else clSetCharaHitColumn(&D_003FFA40, &D_003FFA70, sc, 0);
     }
-    sc->xA8 = 0.5f * (D_003FFA54 + D_003FFA64);
-    sc->xA4 = sc->x24 + -830.0f;
+    sc->center_y = 0.5f * (D_003FFA54 + D_003FFA64);
+    sc->eye_y = sc->pos_y + -830.0f;
 }

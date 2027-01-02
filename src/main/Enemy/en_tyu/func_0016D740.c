@@ -9,9 +9,9 @@ typedef struct {
     s8 pad30[0xD0];
     s32 kind;
     s8 pad104[0x60];
-    s32 x164;
+    s32 battle_hp;
     s8 pad168[4];
-    s32 x16C;
+    s32 battle_hp_rate;
 } Model;
 typedef struct {
     s8 b0;
@@ -21,11 +21,11 @@ typedef struct {
     s8 b4;
     s8 b5;
     s8 pad6[0xA];
-    s32 x10;
+    s32 flag;
     s8 pad14[0xC];
     Model *model;
     s8 pad24[0x2C];
-    s32 x50;
+    s32 endurance;
     s8 pad54[0x6C];
     f32 pos[4];
 } Enemy;
@@ -46,15 +46,15 @@ void enTY2InitData(Enemy *arg0) {
     enSetSize(arg0, 100.0f, 150.0f, 75.0f, 100.0f);
     e->b5 = 1;
     enSetHP(1.0f, 1.0f, e);
-    e->x10 = 0x410;
+    e->flag = 0x410;
     switch (e->model->kind) {
     case 5:
         e->b2 = 3;
         e->b3 = 0;
-        e->x10 = 0x408;
-        e->x50 = 0;
-        e->model->x16C = 0;
-        e->model->x164 = 0;
+        e->flag = 0x408;
+        e->endurance = 0;
+        e->model->battle_hp_rate = 0;
+        e->model->battle_hp = 0;
         break;
     case 1:
     case 3:
