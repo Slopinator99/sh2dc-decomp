@@ -86,7 +86,8 @@ Can run next to stage 2, because typing a table usually settles its struct.
 2. **Raw offsets to fields** in the files that use `M2C_FIELD`.
    State 2027-01-02: done for `M2C_FIELD`. 143 files have a struct of their own with fields `xNN`.
 3. **Names:** 2,057 main functions have no original name. Use the beta symbols where they fit; any name of our own is marked as ours.
-   State 2027-01-02: done. Every main function has a name; 1,230 are ours and marked (`config/ntsc-u/own_names.txt`).
+   State 2027-01-02: 1,229 names are ours and marked (`config/ntsc-u/own_names.txt`). 48 functions still have no name at all, most of them
+   helpers that share a file with others; 30 more have a known name that the code cannot use (shared by several files, or `memcpy`).
 4. **Overlay duplicates:** functions that are the same in several overlays come from one shared file where the match allows it.
    State 2027-01-02: done for the seven groups worth it (`include/overlay_shared/`); the rest are functions of a few instructions.
 
@@ -110,7 +111,7 @@ Nothing of this is needed for a build; every version is byte-identical. Most use
 
 1. **Structs:** 1,155 files still have 1,883 structs of their own (from 3,535), most of them used by one file only. About 85 hand-written
    offsets are left in 39 game files and 29 in Sony's libraries. Code with numbered gotos is gone except for two functions.
-2. **Names:** 1,230 main functions have a name of ours that only says what the code seems to do. All were read against the
+2. **Names:** 48 main functions have no name yet. 1,229 main functions have a name of ours that only says what the code seems to do. All were read against the
    code once; replace them where an original turns up.
 3. **Data without a type:** 205 objects, 20 KB, 15 KB of it zeros; and the sizes of 436 open arrays.
 4. **Portable C** for the assembly (`docs/portable.md`): 120 functions and 60 vector helpers tested, and the blocks inside C files are done; left are the three near-matches and video decoding.

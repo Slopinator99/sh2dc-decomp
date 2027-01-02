@@ -3797,15 +3797,16 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - `stage` is a `Stage_Data *`; `D_00406594` is the first `SubCharacter` of the list linked by `next`.
 - In some functions giving the variable its real type changes the compiled bytes. There the cast stands at the access.
 
-## Readable source: every main function has a name (2027-01-02)
+## Readable source: names for the main functions (2027-01-02)
 
 - The 1,659 main functions without a name were read one by one. `config/ntsc-u/library_names.txt` and the new
   `config/ntsc-u/own_names.txt` hold the names; the last column says where a name comes from:
   `library` / `syscall` (public source or system call number), `sdk` (does what the public Sony function of that name does; read
   from the code, not from a symbol), `static` (original name from the beta that several files share, with the file in front),
-  `ours` (1,230 functions: a name of ours that says what the code seems to do; not original, can be wrong).
+  `ours` (1,229 functions: a name of ours that says what the code seems to do; not original, can be wrong).
 - Each file with a name of ours says so at its top. The README counts names of ours apart from original names.
 - `gamemain.c`, `now_loading.c` and `logo.c` name their steps in log texts; those settled several names (`gameOverStep`, `nowLoadingStep`).
+- Correction: 48 functions were missed and have no name yet (for example 0020B420, 00224020, 00285470); most share a file with others.
 - Still `func_<address>` in some files: `memcpy`, `sqrtf` and `fabsf`, which the compiler treats in its own way.
 
 ## Readable source: overlay functions that several overlays share (2027-01-02)
