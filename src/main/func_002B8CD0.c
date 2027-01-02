@@ -1,18 +1,20 @@
 /* CC: ee-gcc -O2 -G8 */
 /* mpegBsIsInside: a name of ours, the original name is not known */
 
+typedef struct {
+    int x0[2];
+    unsigned char *top;  /* 0x08 */
+    int xC[6];
+    unsigned char *end;  /* 0x24 */
+    int size;            /* 0x28 */
+} MpegRing; /* partial; names of ours */
 
-int mpegBsIsInside(int a0, int a1) {
-    int v1;
-    int t1;
-    int t2;
-    int t3;
-    t1 = *(int *)(a0 + 8);
-    t2 = *(int *)(a0 + 36);
-    v1 = (t1 + (a1 >> 3));
-    if (((unsigned)(t1 + (a1 >> 3)) < (unsigned)t2)) goto L002B8CF4;
-    t3 = *(int *)(a0 + 40);
-    v1 = (v1 - t3);
-L002B8CF4:
-    return v1;
+/* address of bit position `pos` in the ring buffer */
+unsigned char *mpegBsIsInside(MpegRing *bs, int pos) {
+    unsigned char *p = bs->top + (pos >> 3);
+
+    if (p >= bs->end) {
+        p -= bs->size;
+    }
+    return p;
 }

@@ -1,25 +1,34 @@
 /* shadowLightAddRoom: a name of ours, the original name is not known */
-extern int D_004C1070;
-extern char D_004C107C[];
-extern char D_004C1078[];
 
-void shadowLightAddRoom(int a0, int a1) {
-    int a3;
-    int t1;
-    int t2;
-    t1 = D_004C1070;
-    D_004C1070 = (t1 + 1);
-    a3 = t1;
-    if (t1 <= 0) goto L00131DE8;
-    goto L00131DF4;
-L00131DB4:
-    *(short *)((D_004C107C + (a3 << 4))) = 1;
-    t2 = *(int *)(a0 + 28);
-    *(int *)((D_004C1078 + (a3 << 4))) = t2;
-    a0 = (a0 + 160);
-    a3 = (a3 + 1);
-L00131DE8:
-    if ((a3 < a1)) goto L00131DB4;
-L00131DF4:
-    return;
+typedef struct {
+    int x0[7];
+    int light; /* 0x1C */
+    int x20[32];
+} RoomLight; /* partial, 0xA0 bytes each */
+
+typedef struct {
+    int light;
+    int x4[3];
+} ShadowLight;
+
+typedef struct {
+    short on;
+    short x2[7];
+} ShadowLightOn;
+
+extern int D_004C1070; /* number of lights */
+extern ShadowLight D_004C1078[];
+extern ShadowLightOn D_004C107C[]; /* D_004C1078 + 4 */
+
+void shadowLightAddRoom(RoomLight *src, int num) {
+    int i = D_004C1070++;
+
+    if (i > 0) {
+        return;
+    }
+    for (; i < num; i++) {
+        D_004C107C[i].on = 1;
+        D_004C1078[i].light = src->light;
+        src++;
+    }
 }

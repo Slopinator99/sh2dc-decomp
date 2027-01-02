@@ -1,24 +1,20 @@
 /* enSCUSetAnimeForce: a name of ours, the original name is not known */
 #include "version.h"
-extern char D_002D3E50[];
-int enAnimeSet();
-int enSCUSetMoveCount();
+#include "enemy_work.h"
+#include "sh2_types.h"
 
-void enSCUSetAnimeForce(int a0, int a1) {
-    int s0;
-    int s1;
-    int t1;
-    int c1;
-    int c2;
-    s1 = a0;
-    s0 = a1;
+extern EnANIME_DATA D_002D3E50[];
+void enAnimeSet(EnLOCAL_DATA *, int, int);
+void enSCUSetMoveCount(EnLOCAL_DATA *);
+
+void enSCUSetAnimeForce(EnLOCAL_DATA *dp, int anim) {
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
-    if (a1 < 0) goto L00169934;
+    if (anim < 0) {
+        return;
+    }
 #endif
-    t1 = *(unsigned short *)((D_002D3E50 + (s0 << 2)));
-    c1 = enAnimeSet(a0, a1, t1);
-    if (s0 != 2) goto L00169934;
-    c2 = enSCUSetMoveCount(s1);
-L00169934:
-    return;
+    enAnimeSet(dp, anim, D_002D3E50[anim].Anime);
+    if (anim == 2) {
+        enSCUSetMoveCount(dp);
+    }
 }

@@ -1,23 +1,23 @@
 /* CC: ee-gcc -O2 -G8 */
 /* sceSifCheckStatRpc (libsifrpc): named after the public Sony SDK function that does the same */
 
+typedef struct {
+    int x0[4];
+    unsigned int mode; /* 0x10: bit 0 = in use */
+    int x14;
+    int id;            /* 0x18 */
+} SifRpcPacket; /* partial; names of ours */
 
-int sceSifCheckStatRpc(int a0) {
-    int a1;
-    int t1;
-    int t2;
-    int t3;
-    int t4;
-    t1 = *(int *)(a0);
-    a1 = t1;
-    if (t1 == 0) goto L002AC3CC;
-    t2 = *(int *)(a0 + 4);
-    t3 = *(int *)(a1 + 24);
-    if (t2 != t3) goto L002AC3CC;
-    t4 = *(int *)(a1 + 16);
-    if ((t4 & 1) != 0) goto L002AC3D4;
-L002AC3CC:
-    return 0;
-L002AC3D4:
+typedef struct {
+    SifRpcPacket *pkt;
+    int id;
+} SifRpcHead;
+
+int sceSifCheckStatRpc(SifRpcHead *rd) {
+    SifRpcPacket *pkt = rd->pkt;
+
+    if (pkt == 0 || rd->id != pkt->id || !(pkt->mode & 1)) {
+        return 0;
+    }
     return 1;
 }

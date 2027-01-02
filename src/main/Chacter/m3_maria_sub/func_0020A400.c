@@ -109,22 +109,12 @@ static void mar_timer_set(arg0, p) s32 arg0; s8 *p; {
 }
 
 void mar_main_stand(void) {
-    int c1;
-    int c2;
-    int c3;
-    int c4;
-    int c5;
-    c1 = mar_sub_flg_on(4);
-    if (c1 == 0) goto L0020B240;
-    c2 = mar_sub_flg_check(2);
-    goto L0020B268;
-L0020B240:
-    c3 = mar_sub_flg_on(1);
-    if (c3 == 0) goto L0020B268;
-    c4 = mar_sub_flg_check(0);
-    c5 = mar_muteki_set();
-L0020B268:
-    return;
+    if (mar_sub_flg_on(4) != 0) {
+        mar_sub_flg_check(2);
+    } else if (mar_sub_flg_on(1) != 0) {
+        mar_sub_flg_check(0);
+        mar_muteki_set();
+    }
 }
 
 void mar_main_close_to(void) {
@@ -149,80 +139,42 @@ void mar_main_close_to(void) {
 }
 
 void mar_main_alert(void) {
-    int c1;
-    int c2;
-    int c3;
-    int c4;
-    int c5;
-    c1 = mar_sub_flg_on(8);
-    if (c1 == 0) goto L0020B3D0;
-    c2 = mar_sub_flg_check(3);
-    goto L0020B3F8;
-L0020B3D0:
-    c3 = mar_sub_flg_on(1);
-    if (c3 == 0) goto L0020B3F8;
-    c4 = mar_sub_flg_check(0);
-    c5 = mar_muteki_set();
-L0020B3F8:
-    return;
+    if (mar_sub_flg_on(8) != 0) {
+        mar_sub_flg_check(3);
+    } else if (mar_sub_flg_on(1) != 0) {
+        mar_sub_flg_check(0);
+        mar_muteki_set();
+    }
 }
 
 void mar_main_discover(void) {}
 
 void func_0020B420(void) {
-    int c1;
-    int c2;
-    int c3;
-    int c4;
-    int c5;
-    c1 = mar_sub_flg_on(16);
-    if (c1 == 0) goto L0020B450;
-    c2 = mar_sub_flg_check(4);
-    goto L0020B478;
-L0020B450:
-    c3 = mar_sub_flg_on(1);
-    if (c3 == 0) goto L0020B478;
-    c4 = mar_sub_flg_check(0);
-    c5 = mar_muteki_set();
-L0020B478:
-    return;
+    if (mar_sub_flg_on(16) != 0) {
+        mar_sub_flg_check(4);
+    } else if (mar_sub_flg_on(1) != 0) {
+        mar_sub_flg_check(0);
+        mar_muteki_set();
+    }
 }
 
 void func_0020B490(void) {
-    int c1;
-    int c2;
-    int c3;
-    int c4;
-    int c5;
-    c1 = mar_sub_flg_on(2);
-    if (c1 == 0) goto L0020B4C0;
-    c2 = mar_sub_flg_check(1);
-    goto L0020B4E8;
-L0020B4C0:
-    c3 = mar_sub_flg_on(1);
-    if (c3 == 0) goto L0020B4E8;
-    c4 = mar_sub_flg_check(0);
-    c5 = mar_muteki_set();
-L0020B4E8:
-    return;
+    if (mar_sub_flg_on(2) != 0) {
+        mar_sub_flg_check(1);
+    } else if (mar_sub_flg_on(1) != 0) {
+        mar_sub_flg_check(0);
+        mar_muteki_set();
+    }
 }
 
 void func_0020B500(void) {
-    int c1;
-    int c2;
-    int c3;
-    int c4;
-    int c5;
-    c1 = mar_sub_flg_on(0x100);
-    if (c1 == 0) goto L0020B528;
-    c2 = mar_sub_flg_check(8);
-L0020B528:
-    c3 = mar_sub_flg_on(1);
-    if (c3 == 0) goto L0020B550;
-    c4 = mar_sub_flg_check(0);
-    c5 = mar_muteki_set();
-L0020B550:
-    return;
+    if (mar_sub_flg_on(0x100) != 0) {
+        mar_sub_flg_check(8);
+    }
+    if (mar_sub_flg_on(1) != 0) {
+        mar_sub_flg_check(0);
+        mar_muteki_set();
+    }
 }
 
 void func_0020B560(void) {

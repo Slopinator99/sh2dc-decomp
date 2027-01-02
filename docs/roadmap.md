@@ -108,8 +108,8 @@ and packet code), about 180 files where the beta's type does not fit, and the da
 
 Nothing of this is needed for a build; every version is byte-identical. Most useful first:
 
-1. **Structs:** 1,150 files still have 1,874 structs of their own (from 3,535), most of them used by one file only. About 190 hand-written
-   offsets are left in 84 game files and 50 in Sony's libraries. 81 short functions are still written with numbered gotos.
+1. **Structs:** 1,154 files still have 1,882 structs of their own (from 3,535), most of them used by one file only. About 180 hand-written
+   offsets are left in 78 game files and 29 in Sony's libraries. Code with numbered gotos is gone except for two functions.
 2. **Names:** 1,230 main functions have a name of ours that only says what the code seems to do. All were read against the
    code once; replace them where an original turns up.
 3. **Data without a type:** 205 objects, 20 KB, 15 KB of it zeros; and the sizes of 436 open arrays.

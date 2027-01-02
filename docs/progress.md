@@ -3983,3 +3983,11 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - **Stage table:** the entries of `Stage_Data` that are functions have function types.
 - mwcc orders arguments differently for `&p->pos.x` and for an array; `(f32 *)&p->pos` compiles like the array.
 - The size of a variable from another file is only what its declared type says. It does not change code, so a comparison of objects must leave it out.
+
+## Functions written with numbered gotos (2027-01-02)
+
+- 86 files still had code that followed the assembly line by line (`t1 = D_...; if (t1 == 0) goto L00286600;`). All but two are normal C now, with the
+  beta's parameter names and types: the effect drawing functions, file reading, sound, items, backgrounds, Maria's states.
+- Left: `_Bfree` (002987E8) and `stageWaitSound` (001EDEB0). Each normal form tried gives other instructions.
+- `InstanceHierarchyTable_DesignateInstance_Initialize` calls `FreeInstance_Stack_Push` with one argument; the second is still in its register.
+- mwcc turns `x == 2 || x == 3` on a variable into a range check, but not when both sides are an expression such as `id >> 16`.
