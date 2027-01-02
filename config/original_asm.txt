@@ -13,7 +13,7 @@
 #            around an `asm` block; that cannot be told apart and would read the same
 # square-root  float code without the nops our compiler puts after sqrt.s (2001 releases)
 #
-# Re-checked on 2027-01-02: 36 functions of an earlier version of this list were C, some completely, most C around one `asm`
+# Re-checked on 2027-01-02: 39 functions of an earlier version of this list were C, some completely, most C around one `asm`
 # block. What gave them away: a stack frame and saved registers as the compiler writes them, copies with paddub/daddu and
 # zero, constants built through $v0, $t7 or $at, `result->hit = 0` before and `return result->hit` after the block. The
 # functions left here show none of this, with one exception: sd3dFilterStart + sd3dFilterLoop and sd3dFilterMixStart +

@@ -3921,7 +3921,7 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
   empty; a block that calls a function with `jal` makes the compiler use `t0` and `f20` and up for its own temporary values; `or s0, p, zero` at the
   start of a block costs no instruction and puts `p` into that register.
 
-## The rest of the list: 36 of the 343 functions were C (2027-01-02)
+## The rest of the list: 39 of the 343 functions were C (2027-01-02)
 
 - After the 14 kernel functions and the first four game functions, 21 more turned out to be C and match in all seven versions: `fog_init_part_sub`,
   `fog_part_newpos`, `fog_part_alp`, `fog_part_grid`, `fogMakePacket2`, five collision tests (`clCheckSub...`), six sound mixers (`sd3d...`) and the

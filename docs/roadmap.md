@@ -38,7 +38,7 @@ C, original assembly and open functions separately. Main executable, 307 `asm` f
 | Padding, and one float function | 3 |
 | **Still open** (C exists, does not match yet) | 3 |
 
-The list was re-checked on 2027-01-02: 36 of its functions were C and are now. The reasons are evidence, not proof, except for newlib. The 60 `asm` functions of the overlays are a single `nop` each.
+The list was re-checked on 2027-01-02: 39 of its functions were C and are now. The reasons are evidence, not proof, except for newlib. The 60 `asm` functions of the overlays are a single `nop` each.
 
 **Open near-matches,** parked after a fixed number of tries; 001A06D0 is one register copy short, 001551B0
 differs in 5 register numbers, 00153FC0 is identical in USA v2.01, the Director's Cut and Korea but not in the other four. The original bytes are linked for these, so every build still matches.
