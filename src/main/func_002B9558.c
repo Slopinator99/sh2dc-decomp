@@ -3,7 +3,6 @@
 #include "types.h"
 #include "version.h"
 
-typedef struct { s32 p[9]; s32 x24; } Cd;
 
 typedef struct { s32 p[6]; u64 x18; s32 q[4]; } Bs; typedef struct { u64 x0; s32 x8, xC; s64 x10, x18; s32 x20, x24, x28; } Eh; typedef struct { u8 b[16]; } A16; void mpegBsGet1(void *); extern A16 D_003CBE98; u32 mpegBsGet(Bs *, s32);
 #define G(n) mpegBsGet(b, n)

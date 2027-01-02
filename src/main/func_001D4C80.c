@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* mapGetPlayerPos: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { s32 a; f32 x, y; } Tb; extern SubCharacter *D_003FF780; extern Tb D_00367010[]; extern u32 D_011377DC, D_011377B0; extern s32 D_011800E0; s32 RoomNameJms(void);
 #define P D_003FF780
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)

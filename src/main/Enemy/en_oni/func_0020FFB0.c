@@ -3,10 +3,8 @@
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "vector_types.h"
 /* enONICtrlEventChase (src/Enemy/en_oni.c, beta debug symbols) */
-typedef struct {
-    float x, y, z, w;
-} V4;
 extern float D_003744D0[][4];       /* check_point */
 extern signed char D_003745B0[];
 int enCheckDamage(EnLOCAL_DATA *e);        /* enCheckDamage */
@@ -79,11 +77,11 @@ void enONICtrlWait20FFB0(EnLOCAL_DATA *dp) {
     case 1:
         enONIGetWalkSpeed(dp);
         cp = D_003744D0[dp->u.oni.check];
-        dp->path.markangle = enCalcDirection(cp, (float *)(V4 *)&dp->scp->pos);
+        dp->path.markangle = enCalcDirection(cp, (float *)(Vec4Xyzw *)&dp->scp->pos);
         enMoveAngle(&dp->path.angle, enONIGetRotSpeed());
         dp->scp->rot.y = dp->path.angle;
         tpos = enemyGetTargetPos(dp);
-        mp1 = (float *)(V4 *)&dp->scp->pos;
+        mp1 = (float *)(Vec4Xyzw *)&dp->scp->pos;
         asm {
             ASM_NOREORDER
             lwc1 q2, 0(tpos)
@@ -131,7 +129,7 @@ void enONICtrlWait20FFB0(EnLOCAL_DATA *dp) {
         if ((dp->u.oni.timer2 -= (short)shGetDF()) < 0) {
             dp->u.oni.timer2 = 0;
         }
-        if (dp->u.oni.timer2 == 0 && d2 < 750.0f && enemyIsPlayerOutOfBullets() == 0 && enCheckPath(dp, tpos, (float *)(V4 *)&dp->scp->pos) < 0.0f) {
+        if (dp->u.oni.timer2 == 0 && d2 < 750.0f && enemyIsPlayerOutOfBullets() == 0 && enCheckPath(dp, tpos, (float *)(Vec4Xyzw *)&dp->scp->pos) < 0.0f) {
             enONISetAnime(dp, 3);
             enAttackStart(dp);
             dp->slv++;
@@ -152,7 +150,7 @@ void enONICtrlWait20FFB0(EnLOCAL_DATA *dp) {
         enMoveAngleToPlayer(dp, enONIGetRotSpeed());
         if (enemyIsSeenByCamera(dp) == 0) {
             shSinCosV_Scale(dp->scp->rot.y, 1500.0f, (char *)&dp->vec);
-            mp = (float *)(V4 *)&dp->scp->pos;
+            mp = (float *)(Vec4Xyzw *)&dp->scp->pos;
             cp2 = D_003744D0[dp->u.oni.check];
             asm {
                 ASM_NOREORDER

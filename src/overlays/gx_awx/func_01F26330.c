@@ -1,13 +1,13 @@
 /* CFLAGS: -O1,p --orig-mfc1 */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 #pragma fast_fptosi on
-typedef struct { s16 x, y; } P2;
 extern volatile s32 D_11444C0;
 extern u32 D_11377B0[];
-extern volatile P2 D_01F27E40[3][5];
+extern volatile ShortXy D_01F27E40[3][5];
 extern volatile u8 D_01F27E80[3][2];
 extern u8 D_01F27E88;
 extern u8 D_01F27E90;

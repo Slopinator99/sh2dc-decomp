@@ -1,19 +1,19 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
 s32 CharaWorkCreate();
 void shSdCall();
-extern Q16 D_01F27460;
-extern Q16 D_01F27450;
+extern QuadWord D_01F27460;
+extern QuadWord D_01F27450;
 
 s32 func_01F26330(void) {
-    Q16 a;
-    Q16 b;
-    Q16 *src;
-    Q16 *pb;
-    Q16 *pa;
+    QuadWord a;
+    QuadWord b;
+    QuadWord *src;
+    QuadWord *pb;
+    QuadWord *pa;
 
     src = &D_01F27460;
     pb = &b;

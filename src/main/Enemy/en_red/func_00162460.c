@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 /* enREDCtrlAutomatic (src/Enemy/en_red.c, beta debug symbols, align) */
 #include "types.h"
+#include "Enemy/en_types.h"
 
-typedef void (*FN)(s8 *);
-typedef struct { FN f[9]; } TB;
+typedef struct { EnStateFunc f[9]; } TB;
 extern TB D_002D3D80;
 void enemySetTargetHuman(s8 *, s32);
 void enSCUAnimeExec(s8 *);

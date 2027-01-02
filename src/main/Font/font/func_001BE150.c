@@ -1,7 +1,5 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 typedef struct { s16 w, h; } FontSize; typedef struct { s16 top, count; } FontList;
 extern int D_01169048, oddeven; extern FontList MFontData; extern u16 D_01169088[400]; extern s16 D_011693A8[400], D_011696C8[400]; extern u8 D_01148FC0[];
 extern FontSize D_002E45A0[2]; extern u8 *D_002E45A8[2]; void *memset(void *, int, u32); void fontGetData(void);

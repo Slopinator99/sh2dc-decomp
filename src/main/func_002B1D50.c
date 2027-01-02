@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 /* osdPatchInstall: a name of ours, the original name is not known */
-struct Pair { int a, b; };
-extern struct Pair D_003B2068[];
+#include "sce/sifrpc_types.h"
+extern IntPair D_003B2068[];
 extern char D_003B18C0[];
 int osdPatchIsNeeded(void);
 void osdPatchSetSyscall(int, int);

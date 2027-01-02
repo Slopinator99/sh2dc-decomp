@@ -1,19 +1,19 @@
 /* CFLAGS: -O2,p */
 /* drawUpdatePlayerDepth: a name of ours, the original name is not known */
 #include "types.h"
+#include "vector_types.h"
 
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
-typedef struct { V4 m[4]; } M4;
 extern V4 D_010F6CD0;
 extern f32 D_002D49A0, D_002D49A4, D_002D49A8, D_002D6E14;
 s32 sh2gfw_Get_NightOrDay(void);
 s32 stageIsFogDark(void);
 s32 DramaDemoNumber(void);
-void sceVu0CopyMatrix(M4 *, V4 *);
+void sceVu0CopyMatrix(VecMtx4 *, V4 *);
 void drawGetPlayerPos(V4 *);
-void sceVu0ApplyMatrix(V4 *, M4 *, V4 *);
+void sceVu0ApplyMatrix(V4 *, VecMtx4 *, V4 *);
 void drawUpdatePlayerDepth(void) {
-    M4 m;
+    VecMtx4 m;
     V4 v;
     f32 *p;
     f32 lo;

@@ -1,17 +1,17 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs off
 
-typedef union { __int128 q; f32 f[4]; } V;
 extern volatile u32 D_11377D4;
 extern volatile u32 D_11377D8;
 extern volatile u32 D_11377DC;
 extern volatile u32 D_1137800;
 extern volatile s32 D_01F29A68, D_01F29A60;
 extern volatile f32 D_01F29A00, D_01F29A08, D_01F29A10, D_01F29A18;
-extern V D_1F29A70;
+extern QuadFloat D_1F29A70;
 extern u8 D_01F29670[][4];
 extern s32 D_01F298A0, D_01F298D0;
 s32 RoomNameJms(void);
@@ -21,16 +21,16 @@ void shCharacterHumanDMARAnimeSetP(SubCharacter *, s32);
 void sh2gfw_Reset_BlockPos(s32);
 SubCharacter *shCharacterGetSubCharacter(s32, s32);
 f32 shAngleRegulate(f32);
-void shCharacterStayObjectNthPartsGet1st(SubCharacter *, s32, V *, V *);
-void shCharacterStayObjectNthPartsSet(SubCharacter *, s32, V *, V *);
+void shCharacterStayObjectNthPartsGet1st(SubCharacter *, s32, QuadFloat *, QuadFloat *);
+void shCharacterStayObjectNthPartsSet(SubCharacter *, s32, QuadFloat *, QuadFloat *);
 
 void func_01F26F20(void) {
-    V q60;
-    V q70;
+    QuadFloat q60;
+    QuadFloat q70;
     s32 n;
     u32 f;
     SubCharacter *o;
-    V *p;
+    QuadFloat *p;
     s32 a, c, b, d;
 
     n = RoomNameJms();

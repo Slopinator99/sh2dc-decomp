@@ -1,11 +1,9 @@
 /* CFLAGS: -O2,p */
 /* playerCheckAttack: a name of ours, the original name is not known */
 /* RODATA: 0x3C67B0 */
+#include "types.h"
 #include "version.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef struct { u8 q0[112]; u8 x70; u8 x71; u8 q1[6]; u8 x78; u8 q2[7]; u32 x80; u32 x84; u32 x88; u32 x8C; u32 x90; u8 q3[1088]; u8 x4D4; u8 q4[15]; s32 x4E4; u8 q5[56]; s32 x520; u8 q6[3]; u8 x527; u8 x528; u8 q7[3]; u8 x52C; u8 q8[1]; u16 x52E; u16 x530; u8 x532; u8 x533; u8 q9[2]; s8 x536; u8 q10[2]; u8 x539; u8 q11[8]; u16 x542; } Pl; extern Pl D_003FF780; _AnimeInfo *shCharacterAnimeGetInfo_(s32, s32); void PlayerRequestAttack(Pl *, s32); void PlayerRequestAttackFinish(Pl *); void player_flg_on(u32 *, u32); void player_flg_off(u32 *, u32); void shBattleAttackHitCheckInit(s32); void upper_st_set(s32, Pl *); void upper_flg_set(s32, Pl *); void lower_st_set(s32, Pl *); void lower_flg_set(s32, Pl *); s32 u_anime_flg_on(s32); void PlayerGetTarget(void);
 #define G D_003FF780

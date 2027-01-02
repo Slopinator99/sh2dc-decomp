@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
 /* charaDataRegister: a name of ours, the original name is not known */
+#include "types.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { int file; char *addr; int size; } AdmSlot;
 typedef struct { signed char ctgry; signed char state; short kind; AdmSlot s0; AdmSlot s1; AdmSlot s2; AdmSlot s3; } MemAdmin;
 typedef struct { int x00; int x04; int x08; int x0C; int x10; } ModelParam;

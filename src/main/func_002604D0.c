@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* boatMove: a name of ours, the original name is not known */
+#include "types.h"
 #include "sub_character.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 extern f32 D_0120D580, D_0120D5E0, D_0120D570, D_0120D5D8, D_0120D578, D_0120D730, D_0120D560, D_0120D568, D_0120D540, D_0120D558, D_0120D538; extern s32 D_0120D528, D_0120D518, D_0120D520, D_0120D510; _shLakeWaveInfo *mizTestLakeWaveMain(SubCharacter *); f32 sinf(f32); f32 cosf(f32);
 static inline f32 wrap(f32 a) { return a > 3.1415927f ? a - 6.2831855f : a < -3.1415927f ? 6.2831855f + a : a; }

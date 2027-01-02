@@ -1,25 +1,25 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
-typedef f32 Mt[4][4];
 typedef struct 
 {
   u8 parent;
   u8 child;
 } Sp;
-extern Mt *D_0046FE80;
+extern FloatArray44 *D_0046FE80;
 void shMulMatrix(void *, void *, void *);
 void Model3UpdateEnvelopeMatrices(Model *model)
 {
   s32 n_pairs;
-  Mt *default_pcms;
-  Mt *skeleton_matrices;
+  FloatArray44 *default_pcms;
+  FloatArray44 *skeleton_matrices;
   Sp *pairs;
-  Mt *envelope_matrices;
+  FloatArray44 *envelope_matrices;
   s32 i;
   n_pairs = model->n_skeleton_pairs;
-  default_pcms = (Mt *) (((s32) model) + model->default_pcms_offset);
+  default_pcms = (FloatArray44 *) (((s32) model) + model->default_pcms_offset);
   skeleton_matrices = D_0046FE80;
   pairs = (Sp *) (((s32) model) + model->skeleton_pairs_offset);
   envelope_matrices = skeleton_matrices + 0x80;

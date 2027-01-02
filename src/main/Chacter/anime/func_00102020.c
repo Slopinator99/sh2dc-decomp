@@ -1,10 +1,9 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-typedef struct { f32 m[16]; } Mat; typedef struct { f32 x, y, z, w; } Ve;
-typedef struct Sk_ { struct Sk_ *next; s32 p[3]; Mat x10; Ve x50; Mat x60; Ve xA0; u8 pb[0x34]; s32 xE4; } Skl;
+#include "vector_types.h"
+typedef struct { f32 m[16]; } Mat; 
+typedef struct Sk_ { struct Sk_ *next; s32 p[3]; Mat x10; Vec4Xyzw x50; Mat x60; Vec4Xyzw xA0; u8 pb[0x34]; s32 xE4; } Skl;
 typedef struct { s32 x0; s16 x4; u16 x6, x8; u8 xA; s8 xB; } Inf;
 typedef struct { Skl *x0; s32 x4, x8, xC, x10, x14, x18, x1C, x20; s16 x24, x26, x28, x2A; u16 x2C, x2E; u8 x30; s8 x31; s16 x32; Inf *x34, *x38; u8 p[0x54]; } An;
 s32 shGetDF(void); void animeBlendStart(An *, s32, s32, s32); s32 shExec(s32, Skl *, s32, s32 *); void shCharacterAnimeCalcComplement(An *); static inline void ip(register f32 *o, register f32 *p, register f32 *q, register f32 t) {

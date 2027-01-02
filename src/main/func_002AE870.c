@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
 /* sceAddDrv (libfileio): named after the public Sony SDK function that does the same */
 #include "types.h"
+#include "sce/fileio_types.h"
+#include "sce/sifrpc_types.h"
 
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
-typedef struct { s32 sem; s32 *res; s32 n; } Hd;
+extern SifRpcClient trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
 #define INIT if (!D_003B1240) sceFsInit();
 #define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;
@@ -14,5 +15,5 @@ typedef struct { s32 sem; s32 *res; s32 n; } Hd;
 #define VARS Pk *p = &D_01F1FC00; Sm s; s32 ret; s32 sem, r;
 
 #define SETD D_01F1FC00.h.sem = sem; p->h.res = &ret; p->h.n = 4;
-typedef struct { Hd h; s32 xC; } Pk; extern Pk D_01F1FC00;
+typedef struct { FileIoHead h; s32 xC; } Pk; extern Pk D_01F1FC00;
 s32 sceAddDrv(s32 a) { VARS fsLock(15); INIT p->xC = a; SEMA SET if CALL(15, 16) FAIL(DeleteSema, -1) END(-1) return ret; }

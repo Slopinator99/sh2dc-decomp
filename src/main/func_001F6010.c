@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* optionControlStep: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-typedef struct { s32 k[24]; } S60; typedef struct { u8 a; s16 b, c; } Sv; typedef struct {
+typedef struct { s32 k[24]; } S60; typedef struct {
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
  s32 xA0, r4, r8, rC;
 #endif

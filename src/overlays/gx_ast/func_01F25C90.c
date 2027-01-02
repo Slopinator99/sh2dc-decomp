@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
@@ -12,12 +13,10 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef struct { __int128 v; } Q16;
-typedef union { f32 f; s32 i; } FI;
-extern FI D_1137700;
+extern FloatInt D_1137700;
 extern volatile u32 D_11377C0;
-extern Q16 D_01F26B00;
-extern Q16 D_01F26B10;
+extern QuadWord D_01F26B00;
+extern QuadWord D_01F26B10;
 extern s32 D_01F26AC0;
 extern s32 D_01F26AD0;
 extern f32 D_01F26AF0;
@@ -36,10 +35,10 @@ f32 Se2dManageDataTimer();
 
 s32 func_01F25C90(void) {
     s32 temp_v1;
-    Q16 q1;
-    Q16 q2;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord q1;
+    QuadWord q2;
+    QuadWord *src;
+    QuadWord *pq;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

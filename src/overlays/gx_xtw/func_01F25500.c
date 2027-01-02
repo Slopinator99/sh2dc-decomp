@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -10,9 +11,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-typedef union { f32 f; s32 i; } FI;
-typedef struct { u16 start, end; } Span;
-extern volatile FI D_1137700;
+extern volatile FloatInt D_1137700;
 extern volatile s32 D_1144FB8;
 extern f32 D_1144FB0, D_1144FA8;
 extern volatile s32 D_01F27188;
@@ -21,7 +20,7 @@ void mapSetOption0(s32);
 void mapSetOption1(s32);
 void gameWaitLoadAll();
 extern volatile u8 D_1236267;
-extern Span D_01F270E0[];
+extern UShortSpan D_01F270E0[];
 extern volatile s32 D_1101B88, D_1101B8C, D_1101B90, D_1101B94, D_1101B98, D_1101B9C;
 extern u8 D_127AA80[];
 extern s32 D_3D3F18, D_01F27060, D_01F270B0, D_11C1E80, D_3D40A8;

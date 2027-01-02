@@ -1,16 +1,16 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
-typedef union { f32 f; s32 i; } FI;
 extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 extern volatile u32 D_1137804;
 extern volatile u32 D_1137808;
 extern u32 D_11377B0[];
-extern FI D_1137700;
+extern FloatInt D_1137700;
 extern s32 D_3D3EC0, D_3D3ED8;
 extern s32 D_01F298E0[][8];
 #define PL D_3FF780

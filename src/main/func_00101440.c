@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "sh_vu_inline.h"
-typedef signed char s8; typedef int s32; typedef float f32;
 f32 func_00101410(void *, void *);
 f32 func_002A4278(f32);
 

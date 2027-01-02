@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_0; void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]); void sceVu0ApplyMatrix(f32 *, f32 (*)[4], f32 *); void sceVu0CopyVector(f32 *, f32 *); void sceVu0FTOI0Vector(s32 *, f32 *); void sceVu0ScaleVector(f32 *, f32 *, f32); void sceVu0AddVector(f32 *, f32 *, f32 *);
-typedef struct { f32 x0[4]; f32 p10[8]; f32 x30, x34, x38, x3C; } Lv; typedef struct { f32 m0[3][4]; f32 x30[4], x40[4], x50[4], x60[4], x70[4], x80[4], x90[4], xA0[8], xC0[4], xD0[4], xE0[4]; f32 xF0, xF4; s32 xF8, xFC; f32 x100[4], x110[4]; } Sp; typedef struct { s8 p[0xAE0]; f32 xAE0[4][4]; s8 pB20[0x40]; Sp xB60; } Bm; typedef struct { u128 q; } V;
-extern s16 D_00E55CD8; extern Lv D_00E55D80, D_00E55C80; extern f32 D_00E55C90[], D_00E55CA0[], D_00E55CB0, D_00E55CB4, D_00E55CB8, D_002D4A60, D_002D6C50[], D_002D6C60[], D_002D6C40[]; extern V D_002D4A80, D_00E82590;
+typedef struct { f32 x0[4]; f32 p10[8]; f32 x30, x34, x38, x3C; } Lv; typedef struct { f32 m0[3][4]; f32 x30[4], x40[4], x50[4], x60[4], x70[4], x80[4], x90[4], xA0[8], xC0[4], xD0[4], xE0[4]; f32 xF0, xF4; s32 xF8, xFC; f32 x100[4], x110[4]; } Sp; typedef struct { s8 p[0xAE0]; f32 xAE0[4][4]; s8 pB20[0x40]; Sp xB60; } Bm; 
+extern s16 D_00E55CD8; extern Lv D_00E55D80, D_00E55C80; extern f32 D_00E55C90[], D_00E55CA0[], D_00E55CB0, D_00E55CB4, D_00E55CB8, D_002D4A60, D_002D6C50[], D_002D6C60[], D_002D6C40[]; extern QuadWordU D_002D4A80, D_00E82590;
 void sh2gde_get_spotposdir(f32 *, f32 *); s32 drawEnvIsSubScenario(void); f32 *sh2gde_Get_BGSpotPos(void); f32 *drawEnvGetParamE0(void); f32 *drawEnvGetParamD0(void); f32 *drawEnvGetParamC0(void); void sh2gde_getCameraDir(f32 *); void vwGetViewPosition(f32 *); void sh2gfw_Vu0NormalLightPhongMatrix(Sp *, f32 *, f32 *, f32 *, f32 *); void shGetJamesLightPosOriginal(f32 *, f32 *); f32 sh2gfw_Get_GunLight(void); f32 sh2gfw_Get_DarkTrimFactor(void); s32 sh2gfw_Check_JmsSpotOnOff(void);
 void sh2gfw_setsp1para2LGT_blk(void *bm_, Lv *slv, f32 *l0, f32 *c0, f32 *l1, f32 *c1, f32 *amb) {
     f32 work[4][4];
@@ -12,7 +13,7 @@ void sh2gfw_setsp1para2LGT_blk(void *bm_, Lv *slv, f32 *l0, f32 *c0, f32 *l1, f3
     f32 pos[4];
     f32 tmp[4];
     V2001(f32 v[4];, )
-    V g;
+    QuadWordU g;
     f32 iv[4];
     f32 alpha;
     Bm *bm = bm_;

@@ -1,10 +1,7 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-typedef struct { u8 p0[0x20088]; s32 x20088; } Fq;
-typedef struct { u16 w, h; } Fs; typedef struct { u8 h[0x10]; u8 w[1]; } Ft; typedef struct { u8 p0[0x20088]; s32 x20088; u8 p1[0x32]; u16 x200BE; } Fw;
-typedef struct { u8 p0[0x20088]; s32 x20088; u8 p1[0x200AC - 0x2008C]; s32 x200AC; u8 p2[0x20A38 - 0x200B0]; u16 x20A38, x20A3A; u8 p3[0x20A4C - 0x20A3C]; u16 x20A4C, x20A4E; u16 x20A50; u16 x20A52[10][64]; } Fx; extern char D_01148FC0[]; extern s32 oddeven; extern u16 D_01169070, D_01169072, D_01169074, D_01169076; extern s32 D_01169048; extern u16 D_0116907A, D_0116907E, D_0116907C, D_01169078, D_011699F8, D_011699FA, D_01169A10, D_011699FC[], D_01169A04[]; extern s16 D_01169A0C, D_01169A0E; extern Fs D_002E45A0[]; extern Ft *D_002E45A8[];
+#include "types.h"
+#include "Font/font_types.h"
+extern char D_01148FC0[]; extern s32 oddeven; extern u16 D_01169070, D_01169072, D_01169074, D_01169076; extern s32 D_01169048; extern u16 D_0116907A, D_0116907E, D_0116907C, D_01169078, D_011699F8, D_011699FA, D_01169A10, D_011699FC[], D_01169A04[]; extern s16 D_01169A0C, D_01169A0E; extern FontSize D_002E45A0[]; extern FontWidths *D_002E45A8[];
 void fontSet(u16, u16, u16); void fontSetColorTable(s32); void fontSetBlankBox(s32, s32, s32); void fontSetLine(s32, s32, s32); void fontSetYesNo(s32);
 #define F8(o) (*(u16 *)(D_01148FC0 + (o)))
 #define NEXT if (str_c) { u16 k = *str_c++; if (k == 0xE0) { { u16 h_; k = str_c[0]; h_ = str_c[1]; k |= (u16)(h_ << 8); } str_c += 2; } else if (k > 0xE0) { k = (k << 8) | *str_c; str_c++; } c = k; } else c = *str++;

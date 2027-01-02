@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 extern s32 ev_s_step[];
@@ -9,7 +10,6 @@ extern f32 D_1144FA8[];
 extern f32 D_1144FB0[];
 extern s32 D_3FF780[];
 #define ST(n) D_1137720[0] = (n); ev_s_step[0] = 0
-typedef struct { __int128 v; } Q16;
 s32 shCharacterGetSubCharacter();
 void playerSetEventFlag2000();
 void shCharacterPlayerModelToPlayable();
@@ -39,7 +39,7 @@ extern s32 D_3D15E0[];
 extern s32 D_3D2B58[];
 
 s32 func_01F26910(void) {
-    Q16 q;
+    QuadWord q;
     s32 r;
     f32 y;
 

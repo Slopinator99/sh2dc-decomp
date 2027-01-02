@@ -3,12 +3,10 @@
 /* Object_Draw (src/Effect2/hh_class_blood_02.c, beta debug symbols) */
 #include "types.h"
 #include "Effect2/hh_class_blood_02.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 
-typedef struct {
-    u128 *pCurrent;
-} _anon0;
 
 
 typedef struct {
@@ -18,7 +16,7 @@ typedef struct {
     u32 Strip;              /* 0x0C */
 } VertexEntry;
 
-_anon0 *HH_Vif1Packet_Current_Get(void);
+QuadPacket *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
 void sceVu0UnitMatrix(void *);
 void sceVu0RotMatrixY(void *, void *, f32);
@@ -35,7 +33,7 @@ f32 HH_ClassWrapper_FogParameter_B_Get(void);
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 void sceVu0ScaleVector(void *, void *, f32);
 void sceVu0FTOI0Vector(void *, void *);
-void sceVif1PkCloseGifTag(_anon0 *);
+void sceVif1PkCloseGifTag(QuadPacket *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
 extern VertexEntry D_0039A2F0[];
 extern f32 D_00399FD0;
@@ -46,7 +44,7 @@ extern f32 D_0039A590;
 extern f32 D_0039A598;
 
 u32 Blood02_Object_Draw(HH_Object_Blood_02 *pThis, u8 *pElement) {
-    _anon0 *pPk;
+    QuadPacket *pPk;
     VertexEntry *pEntry;
     u128 *pVertex;
     u128 *pStq;

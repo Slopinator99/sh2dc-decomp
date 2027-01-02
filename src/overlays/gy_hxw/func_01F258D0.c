@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma fast_fptosi on
 #pragma opt_common_subs on
@@ -13,9 +14,8 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef union { f32 f; s32 i; } FI;
-extern FI D_1144FB0;
-extern FI D_01F27998;
+extern FloatInt D_1144FB0;
+extern FloatInt D_01F27998;
 extern volatile s32 D_11377C8;
 extern volatile s32 D_11377F0;
 extern s32 D_01F279E0;

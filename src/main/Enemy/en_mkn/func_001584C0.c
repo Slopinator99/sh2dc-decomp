@@ -1,9 +1,9 @@
 /* enMKNCtrlAutomatic (src/Enemy/en_mkn.c, beta debug symbols, fill) */
 #include "types.h"
 #include "enemy_work.h"
+#include "Enemy/en_types.h"
 
-typedef void (*FN)(s8 *);
-typedef struct { FN f[13]; } TB;
+typedef struct { EnStateFunc f[13]; } TB;
 extern TB D_002D3780;
 void enemySetTargetHuman(EnLOCAL_DATA *, s32);
 void enMKNAnimeExec(EnLOCAL_DATA *);

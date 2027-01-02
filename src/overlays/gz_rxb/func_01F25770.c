@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
@@ -11,7 +12,6 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef struct { __int128 v; } Q16;
 extern s32 D_01F28190;
 extern s32 D_01F28188;
 extern s32 D_01F28180;
@@ -27,13 +27,13 @@ void playerSetEventFlag2000();
 void shCharacter_Manage_Delete(s32, s32, s32);
 s32 DramaDemoMain(s32 *);
 void shCharacterPlayerModelToPlayable(void);
-void CharaAdminReCreate(s32, s32, s32, s32 *, Q16 *, s32);
+void CharaAdminReCreate(s32, s32, s32, s32 *, QuadWord *, s32);
 void vcReturnPreAutoCamWork(s32);
 
 s32 func_01F25770(void) {
     s32 temp_v1;
-    Q16 v;
-    Q16 *pv;
+    QuadWord v;
+    QuadWord *pv;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

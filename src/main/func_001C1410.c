@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 /* fontMeasureText: a name of ours, the original name is not known */
 #include "types.h"
+#include "Font/font_types.h"
 
-typedef struct { u16 w, h; } Fs; typedef struct { u8 h[0x10]; u8 w[1]; } Ft; extern char D_01148FC0[]; extern s32 oddeven; extern u16 D_01169074, D_01169076; extern s32 D_01169048; extern Fs D_002E45A0[]; extern Ft *D_002E45A8[];
+extern char D_01148FC0[]; extern s32 oddeven; extern u16 D_01169074, D_01169076; extern s32 D_01169048; extern FontSize D_002E45A0[]; extern FontWidths *D_002E45A8[];
 #define NEXT if (str_c) { u16 k = *str_c++; if (k == 0xE0) { { u16 h_; k = str_c[0]; h_ = str_c[1]; k |= (u16)(h_ << 8); } str_c += 2; } else if (k > 0xE0) { k = (k << 8) | *str_c; str_c++; } c = k; } else c = *str++;
 #define PUSH { str_stack = str; str_stack_c = str_c; str = (u16 *)(D_01148FC0 + 0x20A52 + (ck - 0x8000 - 0x7FE0) * 128); str_c = 0; }
 #define POP if (c == 0xFFFF && str_stack) { str = str_stack; str_c = str_stack_c; str_stack = 0; NEXT }

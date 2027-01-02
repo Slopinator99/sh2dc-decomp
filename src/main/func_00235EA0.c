@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* mcPrintSaveInfo: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
 #include "mc_2001.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 #pragma fast_fptosi on
 typedef struct { u8 x0, x1, x2, x3, x4, x5, x6, x7; u32 x8, xC; f32 x10, x14; } A; typedef struct { u16 a[7]; } S7; extern S7 D_003777B8, D_003777C8; typedef struct { u8 p[MC_AT(0x2B50A)]; s8 x; } Wk; extern Wk *D_011F3300; extern u8 D_01236266; void fontAllCenter2On(void); void fontCrushOn(void); void fontCrushOff(void); void fontAllCenter2Off(void); void mcPrintPlayTime(s32, s32, s16); void fontSetColorDirect(s32, s32, s32, s32); void fontPrintStr(u16 *, s32, s32);

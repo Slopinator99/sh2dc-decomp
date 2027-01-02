@@ -2,10 +2,8 @@
 /* titleLerpColor: a name of ours, the original name is not known */
 /* KR CFLAGS: -O2,p */
 /* PAL CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 f32 shSinF(f32); s32 fptosi(f32);
 static inline s32 lp(s32 a, s32 d, f32 r) { return a + r * d; }
 static inline s32 lp2(s32 *a, s32 *d, f32 r) { return *a + r * *d; }

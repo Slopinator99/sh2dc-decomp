@@ -2,7 +2,6 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 a; s32 p; u64 b; } G;
 extern struct { s8 p[0x30]; s32 unk30, p34; u64 unk38, unk40, unk48, unk50, unk58; } D_00369540;
 extern s32 D_002D6E00; extern void *D_01180238[]; extern void *D_01180224[]; extern s32 D_01180220;
 void d1tscSync(void *); void d1cSend(void *); void emptyStub13D5(s32, s32); void *spkDmaKick(void); void d1tscFinishToUseSlot(void *);

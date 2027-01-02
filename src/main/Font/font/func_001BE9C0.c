@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s16 x, y, w, h, u, v; u32 c0, c1; s16 uw, uh; } G; typedef struct { s16 a, b; } Sz;
-extern char D_01148FC0[]; extern u16 D_01169F2E; extern s32 D_0116A568, D_0116A56C; extern s16 D_011699EE, D_011699F6; extern G *D_01169F24; extern s32 D_01169064, D_0116904C, D_01169050, D_01169048; extern Sz D_002E45A0[];
+typedef struct { s16 x, y, w, h, u, v; u32 c0, c1; s16 uw, uh; } G; 
+extern char D_01148FC0[]; extern u16 D_01169F2E; extern s32 D_0116A568, D_0116A56C; extern s16 D_011699EE, D_011699F6; extern G *D_01169F24; extern s32 D_01169064, D_0116904C, D_01169050, D_01169048; extern ShortPair D_002E45A0[];
 s32 fontLoad(u16);
 void fontSetWide(u16 code, u16 x, u16 y, u16 w, u16 h) {
     G *g;

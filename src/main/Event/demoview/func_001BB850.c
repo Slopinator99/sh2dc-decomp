@@ -4,6 +4,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 typedef struct {
     f32 pos[4];
@@ -34,13 +35,9 @@ typedef struct {
     CharaPos chara[7];
 } Frame;
 typedef struct {
-    u16 start;
-    u16 end;
-} Message;
-typedef struct {
     s8 p0[8];
     s16 *x8;
-    Message *message;
+    UShortSpan *message;
     s16 firstMessage;
     s8 p12[0xE];
     f32 x20; /* origin of the scene */

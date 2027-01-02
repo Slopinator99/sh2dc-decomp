@@ -1,8 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "overlay_shared/overlay_types.h"
 
-typedef struct { s32 a; s32 pad[3]; } Req;
 extern volatile u32 D_11377FC;
 extern volatile u32 D_11377DC;
 extern volatile u32 D_11377B0;
@@ -13,7 +13,7 @@ u8 shSdStat(void);
 void shSdCall();
 
 void func_01F28D30(void) {
-    Req r;
+    EvDispList3 r;
     s32 v;
 
     r.a = 0;

@@ -1,9 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
 /* isnan (newlib): named after the public library source */
 #include "types.h"
+#include "newlib/fdlibm_types.h"
 
 /* newlib isnan */
-typedef union { f64 value; struct { u32 lsw; u32 msw; } parts; } ieee_double_shape_type;
 
 s32 isnan(f64 x)
 {

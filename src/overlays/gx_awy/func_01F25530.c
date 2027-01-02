@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
@@ -15,8 +16,7 @@ void EvSubPictureFilter();
 s32 shPadGetTrigger(s32, u64);
 
 #pragma opt_common_subs on
-typedef struct { f32 x, y, z, w; } V4;
-extern V4 D_451510[];
+extern Vec4Xyzw D_451510[];
 s32 *drawEnvGetCurrent();
 s32 DramaDemoNumber();
 void sceVu0ScaleVector(f32 *, f32 *, f32);
@@ -27,7 +27,7 @@ static f32 func_01F25500(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fpa
 
 void func_01F25530(f32 *p, f32 *q) {
     s32 i;
-    V4 *t;
+    Vec4Xyzw *t;
     f32 r;
     f32 w;
     f32 x;

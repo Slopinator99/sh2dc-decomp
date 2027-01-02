@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 s32 RoomNameJms(void);
 void EvDispControlModelEntry();
@@ -7,10 +8,9 @@ void EvDispControlModelExec();
 void clAddDynamicWall();
 extern s32 D_01F27100;
 extern s32 D_01F26F70;
-typedef struct { s32 a; s32 pad[3]; } Req;
 
 void func_01F26950(void) {
-    Req r;
+    EvDispList3 r;
     s32 v;
 
     r.a = 0;

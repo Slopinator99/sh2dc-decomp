@@ -3,20 +3,20 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_picture.h"
+#include "vector_types.h"
 
 void shQzero(void *, s32);
 void PictureDraw(void *);
 void PictureLoadImage(void *, int, int, int);
 s32 func_001D4230(s32, s32);
 typedef struct { u8 u0; u8 v0; u8 u1; u8 v1; } ArrowRect;
-typedef struct { f32 x; f32 y; } ArrowPos;
 extern s32 D_01137CC0;
 extern s32 D_011800E0;
 extern f32 chz_mrk_dat_hotel_gbb;
 extern f32 D_01180168;
 extern f32 D_01180170;
 extern ArrowRect D_00369160[];
-extern ArrowPos D_00369170[];
+extern Vec2Xy D_00369170[];
 static inline f32 itof(s32 n_) {
     register s32 n = n_;
     register f32 r;

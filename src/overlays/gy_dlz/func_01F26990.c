@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
@@ -12,30 +13,29 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef struct { __int128 v; } Q16;
 extern volatile s32 layer_adr;
-extern Q16 D_01F286A0;
-extern Q16 D_01F286B0;
-extern Q16 D_01F286C0;
+extern QuadWord D_01F286A0;
+extern QuadWord D_01F286B0;
+extern QuadWord D_01F286C0;
 void playerRequestEventAnime();
 s32 PlayerEventAnimeSuccessFrame(void);
 void shCharacterAnimePause();
-s32 EvSubItemUse0(s32, s32, s32, s32, Q16 *, s32);
+s32 EvSubItemUse0(s32, s32, s32, s32, QuadWord *, s32);
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck(void);
 void shCharacterAnimeRestart();
 void playerRequestEventAnimeHold();
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 
 s32 func_01F26990(void) {
     s32 temp_v1;
-    Q16 q1;
-    Q16 q2;
-    Q16 q3;
-    Q16 *src;
-    Q16 *pq;
-    Q16 *pq2;
-    Q16 *pq3;
+    QuadWord q1;
+    QuadWord q2;
+    QuadWord q3;
+    QuadWord *src;
+    QuadWord *pq;
+    QuadWord *pq2;
+    QuadWord *pq3;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

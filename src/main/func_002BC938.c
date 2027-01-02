@@ -1,8 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
 /* sceVif0PkRefMpg (libpkt): named after the public Sony SDK function that does the same */
-typedef struct { unsigned int *pCurrent; unsigned int *pBase; unsigned int *pDmaTag; unsigned int *pVifCode; } Pk;
-void sceVif0PkRef(Pk *, void *, unsigned int, unsigned int, unsigned int, unsigned int);
-void sceVif0PkRefMpg(Pk *pk, int vuaddr, char *data, unsigned int size, unsigned int w2)
+#include "sce/libpkt_types.h"
+void sceVif0PkRef(VifPacket *, void *, unsigned int, unsigned int, unsigned int, unsigned int);
+void sceVif0PkRefMpg(VifPacket *pk, int vuaddr, char *data, unsigned int size, unsigned int w2)
 {
     unsigned short addr = vuaddr;
     unsigned int n;

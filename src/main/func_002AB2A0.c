@@ -1,15 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
 /* sceSifInitCmd (libsifcmd): named after the public Sony SDK function that does the same */
 #include "types.h"
+#include "sce/sifrpc_types.h"
 
-typedef struct Pkt Pkt; typedef struct Cd Cd; typedef struct Sd Sd; typedef struct Qd Qd;
-struct Pkt { u32 psize:8, dsize:24; s32 dest; s32 cid; u32 opt; s32 rec; s32 pkt; s32 rpcid; Cd *cd; s32 x20, x24, x28, x2C, x30; Sd *x34; s32 x38, x3C; };
-struct Cd { Pkt *x0; s32 x4, sema, xC, x10, x14, x18; void (*end)(void *); void *arg; s32 x24; };
-struct Sd { s32 x0; void *(*func)(s32, s32, s32); s32 buf; s32 size; void *(*cfunc)(); s32 cbuf; s32 x18; Cd *x1C; s32 x20; s32 x24, x28, x2C, x30, x34; Sd *x38, *x3C; Qd *x40; };
-struct Qd { s32 id, act; Sd *x8, *start, *end; };
-typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
-typedef struct { s32 src, dest, size, attr; } Dma;
-Pkt *sifRpcGetNextPacket(void *); Pkt *sifRpcGetPacket(void *); Pkt *sifRpcGetPacketByIndex(void *, s32); Sd *sifRpcFindServer(s32, void *);
+SifRpcPacket *sifRpcGetNextPacket(void *); SifRpcPacket *sifRpcGetPacket(void *); SifRpcPacket *sifRpcGetPacketByIndex(void *, s32); SifRpcServeData *sifRpcFindServer(s32, void *);
 extern s32 D_01F1FB80[];
 typedef struct { void (*f)(); void *arg; } Hd; typedef struct { s32 x0, x4; s32 x8; Hd *xC; s32 x10; Hd *x14; s32 x18; s32 *x1C; } Cm;
 extern s32 D_003B11B0, D_01F1E1D4; extern Cm D_01F1E1D8; extern char D_01F1E100[], D_01F1E180[]; extern Hd D_01F1E200[32]; extern s32 D_01F1E300[32], D_01F1E1C0[5]; void sifCmdChangeAddr(), sifCmdSetSreg(); s32 sifCmdInterrupt(); void FlushCache(s32);

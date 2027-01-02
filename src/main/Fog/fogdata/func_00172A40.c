@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef unsigned int u128 __attribute__((mode(TI))); typedef struct { u8 p[0x24]; s32 x24; } Mp; 
 extern Mp *stage; extern SubCharacter *D_003FF780; extern u32 D_011377EC;
 extern f32 D_005BA330[4], D_005BA340[4], D_005BA350[4]; extern u128 D_005BA370[]; extern s16 D_005BA3F0; extern s8 D_005BA3F3, D_005BA3F4; extern s16 D_005BA3F6; extern u16 D_005BA3F8; extern s32 D_005BA404; extern void *D_005BA40C; extern s32 D_005BA410; extern u8 fog_colis_data[];

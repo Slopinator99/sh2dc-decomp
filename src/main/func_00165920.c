@@ -4,10 +4,10 @@
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "Enemy/en_types.h"
 /* enMKNCtrlAutomatic (src/Enemy/en_mkn.c, beta debug symbols, fill) */
 
-typedef void (*FN)(s8 *);
-typedef struct { FN f[12]; } TB;
+typedef struct { EnStateFunc f[12]; } TB;
 extern TB D_002D43C0;
 void enemySetTargetHuman(EnLOCAL_DATA *, s32);
 void enSCUAnimeExec(EnLOCAL_DATA *);

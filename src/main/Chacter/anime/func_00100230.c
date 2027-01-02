@@ -1,10 +1,10 @@
 /* shCharacterStayModelExecNthParts (src/Chacter/anime.c, beta debug symbols, exact) */
 #include "sub_character.h"
-typedef struct { float x, y, z, w; } V4;
+#include "vector_types.h"
 void sceVu0RotMatrix(void *, void *, void *);
 
 void shCharacterStayModelExecNthParts(shSkelton *stp, float *pos, void *rot) {
-    V4 save = (*(V4 *)&stp->src_m.d[3]);
+    Vec4Xyzw save = (*(Vec4Xyzw *)&stp->src_m.d[3]);
 
     stp->src_m.d[3][0] = stp->src_m.d[3][1] = stp->src_m.d[3][2] = 0.0f;
     sceVu0RotMatrix(&stp->src_m.d[0][0], &stp->des_m.d[0][0], rot);

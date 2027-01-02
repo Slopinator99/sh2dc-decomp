@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 
 s32 vbInitCoordinate();
 s32 cameraSetViewMatrix();
@@ -7,15 +8,14 @@ s32 vwSetViewInfo();
 extern s32 D_010F6DD0;
 extern s32 D_010F6E40;
 extern f32 D_010F6FAC;
-typedef struct { f32 x, y, z, w; } V;
-extern V D_011019E0;
-extern V D_011019F0;
+extern Vec4Xyzw D_011019E0;
+extern Vec4Xyzw D_011019F0;
 extern s32 D_01101A00;
 extern s32 *D_01101A04;
 extern s32 D_01101A10;
 
 void vwInitViewInfo(void) {
-    V sp10;
+    Vec4Xyzw sp10;
 
     *(__int128 *)&D_011019E0 = 0;
     *(__int128 *)&D_011019F0 = 0;

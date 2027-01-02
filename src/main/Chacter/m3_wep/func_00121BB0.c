@@ -2,9 +2,10 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 f[4]; } V4; typedef struct { s32 v[16]; } M; typedef struct { s8 p0[0x10]; M m; f32 pos[4]; } Sk;
+typedef struct { s32 v[16]; } M; typedef struct { s8 p0[0x10]; M m; f32 pos[4]; } Sk;
 typedef struct { s8 p0[0x10]; s16 id; s8 p12[0xE]; f32 pos[4]; s8 p30[0x30]; M m; Sk *sk; } SC;
 extern SC *D_003FF780; void GetPlayerPartsLocalMatrix(M *, s32); Sk *shCharacterGetSubCharacter(u16, s32);
 #ifdef VERSION_2001
@@ -32,7 +33,7 @@ void shUpdateWeaponMatrixAfterAnime(SC *sc, s16 kind) {
     }
     GetPlayerPartsLocalMatrix(&mat, V2001N(D_003FF780->id == 0x10E ? 0x20 : 0x23, 0x23));
     sc->sk->m = mat;
-    *(V4 *)sc->sk->pos = *(V4 *)&mat.v[12];
+    *(FloatVec4 *)sc->sk->pos = *(FloatVec4 *)&mat.v[12];
     if ((o = shCharacterGetSubCharacter(kind, -1)) == 0) {
         return;
     }

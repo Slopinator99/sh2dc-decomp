@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 /* padServerCommand20: a name of ours, the original name is not known */
-typedef struct { int cmd, port, slot, a, b, c; int pad[26]; } Buf;
-extern Buf D_01F24080;
+#include "sce/libpad_types.h"
+extern PadCommand D_01F24080;
 extern int D_01F23E40[];
 int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 int padServerCommand20(int port)

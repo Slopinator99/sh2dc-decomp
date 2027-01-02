@@ -2,10 +2,10 @@
 /* screenClearAlpha: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { s32 w[4]; u64 d[2]; u128 q; } Q;
-extern Q D_0064EEB0[]; void d1cSend(void *);
+extern QuadInt D_0064EEB0[]; void d1cSend(void *);
 void screenClearAlpha(void) {
     D_0064EEB0[0].w[0] = 0x1000000A;
     D_0064EEB0[0].w[1] = 0;

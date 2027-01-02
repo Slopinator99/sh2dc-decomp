@@ -1,17 +1,16 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-typedef int s32; typedef float f32; static inline f32 b2f(register s32 i) { register f32 f; asm { mtc1 i, f
+#include "vector_types.h"
+static inline f32 b2f(register s32 i) { register f32 f; asm { mtc1 i, f
  nop
  } return f; }
 
-typedef union { u64 d; f64 f; } PkU; extern u64 *D_0064D810;
-#define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+extern u64 *D_0064D810;
+#define PK(x) { u64 v_; DoubleBits *p_; u64 w_ = (v_ = (x)); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #define XY(X, Y) PK((u64)(s64)((X) + 0x7FFF + 1) | ((u64)(s64)(PAL(Y, (Y) * 512 / 448) + 0x7FFF + 1) << 16) | 0xFFFD00000000LL)
-#define PK0 { PkU *p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = 0; }
+#define PK0 { DoubleBits *p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = 0; }
 #define UV(U, V) if (uvset) { PK((u64)(U) | ((u64)(V) << 16)) } else { PK((u64)(U) | ((u64)(V) << 32)) }
 #define TEST PK((u64)pic->test_ate | ((u64)pic->test_atst << 1) | ((u64)pic->test_aref << 4) | ((u64)pic->test_afail << 12) | ((u64)pic->test_date << 14) | ((u64)pic->test_datm << 15) | ((u64)pic->test_zte << 16) | ((u64)pic->test_ztst << 17)) PK(0x47)
 #define ALPHA PK((u64)pic->alpha_a | ((u64)pic->alpha_b << 2) | ((u64)pic->alpha_c << 4) | ((u64)pic->alpha_d << 6) | ((u64)pic->alpha_fix << 32)) PK(0x42)

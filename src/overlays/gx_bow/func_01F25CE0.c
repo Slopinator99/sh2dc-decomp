@@ -1,9 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 s32 RoomNameJms(void);
 void CharaDataLoadDemo();
 s32 charaDataRead();
@@ -19,8 +18,8 @@ extern s32 D_01F26380;
 extern s32 D_01F263C0;
 
 void func_01F25CE0(void) {
-    V4 v4;
-    V4 *pv;
+    QuadWordVec v4;
+    QuadWordVec *pv;
     s32 v;
     s32 r;
 

@@ -4,6 +4,7 @@
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 s32 enGetStage(void);
 f32 enReduceHP(void *);
@@ -30,8 +31,7 @@ f32 shAtanV(void *);
 f32 shSinCosV_Scale(f32, f32, void *);
 f32 shGetDT(void);
 
-typedef struct { f32 v[4]; } HitPos;
-extern HitPos D_0058B300;
+extern FloatVec4 D_0058B300;
 
 typedef struct { s8 p0[0x4]; f32 x4; } S3;
 static inline float fpSqrtV(float x_) {

@@ -1,12 +1,11 @@
 /* CFLAGS: -O2,p */
 /* titleSetMenuColors: a name of ours, the original name is not known */
 #include "types.h"
+#include "Event/title_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 a[4]; s32 b[4]; f32 unk20, unk24; s32 p[2]; } Src;
-typedef struct { s32 a[4]; s32 b[4]; } Dst;
-extern Src D_00366B00[];
-extern Dst D_00366860[];
+extern TitleColorSet D_00366B00[];
+extern TitleColorPair D_00366860[];
 extern s32 D_0117FD18[];
 extern s32 D_0117FD08;
 void titleSetMenuColors(s32 n) {

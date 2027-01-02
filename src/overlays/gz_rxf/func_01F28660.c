@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
@@ -23,7 +24,6 @@ extern volatile u32 D_11377B8;
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 s32 fsSync();
 void SeCall(s32, f32, s32);
-typedef struct { __int128 v; } Q16;
 #define PLN (*(s32 *)0x3FF780)
 extern volatile s32 demo_number;
 extern volatile f32 D_1144FB0;
@@ -33,10 +33,10 @@ extern volatile u32 D_11377DC;
 extern s32 D_01F2A580, D_01F2A588;
 extern s32 D_01F2A4C0, D_01F2A4C4, D_01F2A4F0, D_01F2A4F4;
 extern s32 D_3D2D78;
-extern Q16 D_01F2A520;
+extern QuadWord D_01F2A520;
 void playerSetEventFlag2000();
 void shCharacterPlayerModelToPlayable();
-void shCharacterSetPosAfterDemo(s32, Q16 *, f32);
+void shCharacterSetPosAfterDemo(s32, QuadWord *, f32);
 void shSdBgmRequest();
 void vcReturnPreAutoCamWork();
 void evForceFlashlightOn();
@@ -51,9 +51,9 @@ void playerRequestEventAnimeHold();
 s32 shSdStat();
 
 s32 func_01F28660(void) {
-    Q16 q;
-    Q16 *s;
-    Q16 *p;
+    QuadWord q;
+    QuadWord *s;
+    QuadWord *p;
     s32 temp_v1;
     s32 r;
 

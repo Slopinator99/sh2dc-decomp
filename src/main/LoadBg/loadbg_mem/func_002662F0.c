@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C97E0 */
+#include "types.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef _loadBgMem_UnitR _loadBgMem_UnitR; typedef struct C C; typedef struct M M;
 s32 _loadBgMem_SyncLoadUnits(_loadBgMem_LoadCtrl *); s32 _loadBgMem_CmpUnitLR(u8 *, _loadBgMem_UnitR *); C *_loadBgMem_SearchUnitR2C(M *, _loadBgMem_UnitR *); void listRemove(M *, C *); void loadUnitCopy(_loadBgMem_LoadCtrl *, M *, u8 *, C *); void _loadBgMem_ClearUnitC(C *); void listAddTail(M *, C *); C *_loadBgMem_SearchUnitL2C(M *, u8 *); void listAddHead(M *, C *); void loadUnitSwap(_loadBgMem_LoadCtrl *, M *, u8 *, C *); C *_loadBgMem_SearchOldestUnitC(M *); void loadUnitRead(_loadBgMem_LoadCtrl *, u8 *, _loadBgMem_UnitR *); void loadUnitMove(_loadBgMem_LoadCtrl *, M *, u8 *, C *);

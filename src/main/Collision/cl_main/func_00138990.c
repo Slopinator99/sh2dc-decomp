@@ -2,9 +2,9 @@
 #include "types.h"
 #include "version.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; } V4 __attribute__((aligned(16)));
-static inline void cpv(register V4 *s, register V4 *d) {
+static inline void cpv(register Vec4XyzwA *s, register Vec4XyzwA *d) {
     asm {
         ASM_NOREORDER
         lq t7, 0(s)
@@ -12,10 +12,10 @@ static inline void cpv(register V4 *s, register V4 *d) {
         ASM_REORDER
     }
 }
-typedef struct { s32 type; s32 p4[3]; union { V4 v; s32 id; } pos; V4 p20; s32 x30; s32 p34[3]; } In;
-typedef struct { s32 kind, que, type, pC; V4 pos; V4 vec; u16 h30, h32; s32 x34; s32 p38[2]; } Re; 
+typedef struct { s32 type; s32 p4[3]; union { Vec4XyzwA v; s32 id; } pos; Vec4XyzwA p20; s32 x30; s32 p34[3]; } In;
+typedef struct { s32 kind, que, type, pC; Vec4XyzwA pos; Vec4XyzwA vec; u16 h30, h32; s32 x34; s32 p38[2]; } Re; 
 extern In D_004C4910[]; extern s32 D_004C5910, D_004C34F0; extern Re D_004C14B0[];
-void clSetThrustBattleResult(_CL_BATTLE_QUE *que, V4 *vec) {
+void clSetThrustBattleResult(_CL_BATTLE_QUE *que, Vec4XyzwA *vec) {
     s32 i;
     s32 j;
 

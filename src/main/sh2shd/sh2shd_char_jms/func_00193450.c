@@ -5,19 +5,6 @@
 #include "sh2_types.h"
 #include "sh2shd/sh2shd_char_jms_local.h"
 
-typedef struct _anon_anime_0 _anon_anime_0;
-typedef struct _anon_anime_1 _anon_anime_1;
-typedef union _anon_bg_chara_1 _anon_bg_chara_1;
-typedef struct _anon_bg_chara_2 _anon_bg_chara_2;
-typedef struct _anon_bg_chara_5 _anon_bg_chara_5;
-struct _anon_bg_chara_5
-{
-	float d[4][4];
-};
-struct _anon_anime_0
-{
-	float d[4][4];
-};
 void shCharacterGetPartsMatrixForShadow(float mat[4], unsigned short kind, unsigned short id, unsigned int parts_name);
 void sh2shd_renew_char_man_parallel(SHADOW_CHAR_MAN *, f32 *);
 s32 sceVu0ApplyMatrix();

@@ -1,6 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
 /* scePadInfoMode (libpad): named after the public Sony SDK function that does the same */
-typedef struct { void *dma; void *q; int b, c; int open; int d, e; } S;
+#include "sce/libpad_types.h"
 typedef struct {
     char pad[0x30];
     unsigned char act[4][4];
@@ -11,7 +11,7 @@ typedef struct {
     unsigned char x6c[4];
     unsigned char x70, x71, x72;
 } P;
-extern S D_01F23E90[][4];
+extern PadSlot D_01F23E90[][4];
 P *padGetLatestData(int, int);
 int scePadInfoMode(int port, int slot, int term, int offs)
 {

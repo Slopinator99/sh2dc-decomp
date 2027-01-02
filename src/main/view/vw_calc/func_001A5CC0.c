@@ -1,15 +1,12 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 f32 shSinF(f32);
 f32 shCosF(f32);
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-} Angle;
-void vwAngleToVector(s8 *arg0, Angle *arg1, f32 fparg0) {
+void vwAngleToVector(s8 *arg0, Vec2Xy *arg1, f32 fparg0) {
     f32 temp_f20;
 
     temp_f20 = fparg0 * shCosF(arg1->x);

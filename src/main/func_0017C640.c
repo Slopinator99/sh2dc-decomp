@@ -2,7 +2,6 @@
 /* drawMakeClearPacket: a name of ours, the original name is not known */
 #include "types.h"
 
-typedef struct { u8 c[4]; } C4;
 extern s32 D_002D6E00; typedef struct { u32 w[8]; u64 d[2]; } Pq; extern Pq D_0064DDA0;
 static inline void st(s32 *p, s32 v) {
     *p = v;

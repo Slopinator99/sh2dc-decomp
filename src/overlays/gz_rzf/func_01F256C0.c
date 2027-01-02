@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -8,12 +9,11 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-typedef struct { __int128 v; } Q16;
 extern f32 D_1144FB0, D_1144FA8;
 extern volatile s32 D_01F28250, D_01F28248, D_1137744;
 extern volatile u32 D_11377E8, D_11377F0, D_11377FC;
 extern u8 D_127AA80[], D_127EA80[];
-extern Q16 D_01F27790, D_01F277A0;
+extern QuadWord D_01F27790, D_01F277A0;
 extern s32 D_3D31E0, D_3D1888, D_01F276A0, D_01F27640, D_3D2B70, D_01F27580, D_01F276E0, D_01F27770, D_01F27780,
     D_01F27670, D_01F27620, D_01F27750, D_01F27760;
 void FcRead(s32 *, u8 *);
@@ -22,7 +22,7 @@ void playerSetEventFlag2000();
 void CharaDataLoadDemo();
 void shSdBgmRequest();
 s32 DramaDemoMain();
-int SeCallPos(int sd_no, float volume, Q16 *pos, int status);
+int SeCallPos(int sd_no, float volume, QuadWord *pos, int status);
 void ScreenEffectFadeStart(s32, f32);
 s32 shPadGetTrigger(s32, u64);
 s32 ScreenEffectFadeCheck();
@@ -38,16 +38,16 @@ void SubtitlesExec(s32 *, s32, s32, f32);
 void shCharacterPlayerModelToPlayable();
 void vcReturnPreAutoCamWork();
 void CharaAdminReCreate();
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 
 s32 func_01F256C0(void) {
     s32 st;
     s32 r;
     s32 m;
-    Q16 q20;
-    Q16 q30;
-    Q16 *p;
-    Q16 *s;
+    QuadWord q20;
+    QuadWord q30;
+    QuadWord *p;
+    QuadWord *s;
 
     st = D_1137720;
     switch (st) {

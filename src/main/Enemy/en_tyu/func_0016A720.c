@@ -2,6 +2,7 @@
 #include "types.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 s32 enCheckDamage(EnLOCAL_DATA *); s32 enEDBCheckDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(EnLOCAL_DATA *); s32 enCheckPlayerCondition(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagSetCritical(EnLOCAL_DATA *); void enFlagResetCritical(EnLOCAL_DATA *); s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
@@ -19,12 +20,12 @@ void enEDBSetAnime(EnLOCAL_DATA *, s32); void enEDBSetAnimeForce(EnLOCAL_DATA *,
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
 #define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->ry)
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32); void enTYUSetAnime(EnLOCAL_DATA *, s32); void enFlagSetRotFloor(EnLOCAL_DATA *); void enFlagSetLieDown(EnLOCAL_DATA *); void enFlagSetMoved(EnLOCAL_DATA *); s32 enCheckSleepIn(EnLOCAL_DATA *); void enSleepIn(EnLOCAL_DATA *);
-typedef struct { f32 v[5]; } F5; extern F5 D_002D4550, D_002D4570; extern s32 D_0058B334;
+extern Float5 D_002D4550, D_002D4570; extern s32 D_0058B334;
 #pragma global_optimizer off
 void enTYUInitData(EnLOCAL_DATA *dp) {
     s32 mode;
-    F5 vit = D_002D4550;
-    F5 en = D_002D4570;
+    Float5 vit = D_002D4550;
+    Float5 en = D_002D4570;
 
     mode = enGetMode();
     dp->kind2 = 1;

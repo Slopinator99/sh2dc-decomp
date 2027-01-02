@@ -1,10 +1,9 @@
 /* CFLAGS: -O2,p */
 /* subtitleDraw: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-typedef union { u64 d; f64 f; } PkU; extern u64 *D_0064D810;
+#include "vector_types.h"
+extern u64 *D_0064D810;
 typedef struct { s32 x0, x4, x8; u16 xC; u8 xE, xF; } Clut;
 typedef struct { u8 p0[8]; u16 x8, xA; u8 xC, xD; u8 p1[6]; s32 x14; u8 x18, x19, x1A, x1B, x1C, x1D; } Img;
 typedef struct { s16 x0, x2, x4, x6; s32 x8; } Ent;
@@ -22,8 +21,8 @@ static inline u64 pk3(register s32 z, register s32 x, register s32 y) { register
  pextlw r, z, r
  ASM_REORDER
  } return r; }
-#define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
-#define PK0 { PkU *p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = 0; }
+#define PK(x) { u64 v_; DoubleBits *p_; u64 w_ = (v_ = (x)); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#define PK0 { DoubleBits *p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = 0; }
 #define G D_0120E160
 #define TEX(C_) PK((s64)tbp | ((s64)(img->x8 / 64) << 14) | ((u64)img->x19 << 20) | ((u64)img->x1C << 26) | ((u64)img->x1D << 30) | ((u64)C_ << 32))
 static inline s32 lo(u8 *p) { s16 h = p[2] & 1; return p[3] + (h << 8); }

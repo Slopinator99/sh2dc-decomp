@@ -3,19 +3,6 @@
 #include "enemy_work.h"
 #include "Enemy/en_edb_local.h"
 
-typedef struct _anon_anime_0 _anon_anime_0;
-typedef struct _anon_anime_1 _anon_anime_1;
-typedef union _anon_bg_chara_1 _anon_bg_chara_1;
-typedef struct _anon_bg_chara_2 _anon_bg_chara_2;
-typedef struct _anon_bg_chara_5 _anon_bg_chara_5;
-struct _anon_bg_chara_5
-{
-	float d[4][4];
-};
-struct _anon_anime_0
-{
-	float d[4][4];
-};
 void enSetTimer();
 int enReduceTimer();
 void enemyClearBloodPools();

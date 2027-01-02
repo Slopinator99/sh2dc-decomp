@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
@@ -12,8 +13,6 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 extern s32 D_01F26708;
 extern s32 D_01F265F4;
 extern s32 D_01F265F0;
@@ -22,15 +21,15 @@ extern f32 D_01F26370;
 extern s32 D_01F26380;
 extern s32 D_01F263C0;
 extern s32 D_01F263A0;
-extern V4 D_01F263B0;
+extern QuadWordVec D_01F263B0;
 extern s32 D_01F263E0;
-extern V4 D_01F263F0;
+extern QuadWordVec D_01F263F0;
 void CharaAdminPlayableDisplay();
 void playerSetEventFlag2000();
 void shCharacter_Manage_Delete(s32, s32, s32);
 s32 DramaDemoMain(s32 *);
 void shCharacterSetPosAfterDemo(s32, s32 *, f32);
-s32 CharaAdminReCreate(s32, s32, s32, s32 *, V4 *, s32);
+s32 CharaAdminReCreate(s32, s32, s32, s32 *, QuadWordVec *, s32);
 void shCharacterHumanEDIAnimeSetP(s32, s32);
 void shCharacterObjectAnimeSetP(s32, s32);
 void shCharacterPlayerModelToPlayable(void);
@@ -38,8 +37,8 @@ void vcReturnPreAutoCamWork(s32);
 
 s32 func_01F25A40(void) {
     s32 temp_v1;
-    V4 v;
-    V4 *pv;
+    QuadWordVec v;
+    QuadWordVec *pv;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

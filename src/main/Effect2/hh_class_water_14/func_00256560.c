@@ -2,6 +2,7 @@
 /* HH_Class_Water_14 (src/Effect2/hh_class_water_14.c, beta debug symbols, exact) */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 
@@ -31,8 +32,7 @@ extern f32 D_0039C178, D_011F6710;
 
 extern u32 D_011377EC;
 extern f32 D_0039C160, D_0039C1D8;
-typedef struct { f32 v[4]; } V4;
-extern V4 D_011F6720;
+extern FloatVec4 D_011F6720;
 
 void HH_Class_WaterCommon_WaveArea_Calculator(WaveArea_Infomeation *, Wave_Element *, u32, u32);
 s32 HH_Class_WaterCommon_WaveArea_CurrentArea_Search(f32 *, WaveArea_Infomeation *, u32);
@@ -164,7 +164,7 @@ u32 HH_Class_Water_14(void *pBlock, ImpactQueue_Element *pElement) {
         HH_Class_WaterCommon_WaveElement_Time_Count(pThis->Wave_Info, 20);
         if (!((D_011377EC >> 22) & 1)) {
             if ((D_011377EC >> 21) & 1) {
-            V4 add_vec;
+            FloatVec4 add_vec;
             add_vec = D_011F6720;
             add_vec.v[1] = 10.666667f / D_0039C1D8;
             sceVu0SubVector(pThis->Location_Defference, pThis->Location_Defference, add_vec.v);

@@ -1,8 +1,8 @@
 /* enNSECtrlMain (src/Enemy/en_nse.c, beta debug symbols, align) */
 #include "types.h"
+#include "Enemy/en_types.h"
 
-typedef void (*FN)(s8 *);
-typedef struct { FN f[7]; } TB;
+typedef struct { EnStateFunc f[7]; } TB;
 extern TB D_002D3970;
 
 void enNSECtrlMain(s8 *arg0) {

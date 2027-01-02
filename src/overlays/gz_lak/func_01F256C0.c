@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
@@ -11,12 +12,10 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 extern s32 D_01F27508;
 extern s32 D_01F27294;
 extern s32 D_01F27290;
-extern Q16 D_01F272D0;
+extern QuadWord D_01F272D0;
 extern s32 D_01F272C0;
 void CharaAdminPlayableDisplay();
 void playerSetEventFlag2000();
@@ -24,18 +23,18 @@ void shCharacterPlayerModelToDrama(void);
 s32 DramaDemoMain(s32 *);
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable(void);
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 void vcReturnPreAutoCamWork(s32);
-s32 CharaAdminReCreate(s32, s32, s32, s32 *, V4 *, s32);
+s32 CharaAdminReCreate(s32, s32, s32, s32 *, QuadWordVec *, s32);
 void charaSetPlayAnime10B(s32, s32);
 
 s32 func_01F256C0(void) {
     s32 temp_v1;
-    V4 v;
-    Q16 q;
-    Q16 *src;
-    Q16 *pq;
-    V4 *pv;
+    QuadWordVec v;
+    QuadWord q;
+    QuadWord *src;
+    QuadWord *pq;
+    QuadWordVec *pv;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

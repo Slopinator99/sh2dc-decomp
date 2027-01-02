@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "GFW/sh2gfw_Texpacket_local.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; typedef struct { s16 h0; u16 mode, h4, h6; s8 p8[0xC]; void *man; s8 p18[8]; Tex *tex; Clu *clu; s8 *tdat; s8 *cdat; Q q3[0x39]; Q pk[0x20]; } Tm; extern s8 D_002D4AA0[]; s32 sh2gfw_GetTexTBP0(s8 *, s32); s32 sh2gfw_GetSendingClutTBP0(s8 *, s32);
+typedef struct { s16 h0; u16 mode, h4, h6; s8 p8[0xC]; void *man; s8 p18[8]; Tex *tex; Clu *clu; s8 *tdat; s8 *cdat; QuadUint q3[0x39]; QuadUint pk[0x20]; } Tm; extern s8 D_002D4AA0[]; s32 sh2gfw_GetTexTBP0(s8 *, s32); s32 sh2gfw_GetSendingClutTBP0(s8 *, s32);
 s32 sh2gfw_SetSlot2Tex(Tm *tm, s32 slotno) {
     u32 kk;
     u32 bw_64;
@@ -13,7 +14,7 @@ s32 sh2gfw_SetSlot2Tex(Tm *tm, s32 slotno) {
     u32 i;
     Tex *tx;
     Clu *cl;
-    Q *pq;
+    QuadUint *pq;
     pq = tm->pk;
     tx = tm->tex;
     cl = tm->clu;

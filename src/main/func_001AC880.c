@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* dropShadowDrawMain: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 x0; u8 p0[0x18]; void *x1C; u8 p1[0x74]; } Tb; typedef struct { u8 p0[4]; u16 x4; u8 p1[4]; s16 xA; u8 p2[0x74]; void *x80; } Lt; 

@@ -1,8 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
 /* sceVif1PkEnd (libpkt): named after the public Sony SDK function that does the same */
-typedef struct { unsigned int *pCurrent; unsigned int *pBase; unsigned int *pDmaTag; unsigned int *pVifCode; } Pk;
-unsigned int *sceVif1PkTerminate(Pk *);
-void sceVif1PkEnd(Pk *pk, unsigned int opt)
+#include "sce/libpkt_types.h"
+unsigned int *sceVif1PkTerminate(VifPacket *);
+void sceVif1PkEnd(VifPacket *pk, unsigned int opt)
 {
     unsigned int *p;
 

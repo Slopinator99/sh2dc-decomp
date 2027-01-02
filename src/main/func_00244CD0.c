@@ -3,15 +3,13 @@
 /* Object_Draw (src/Effect2/hh_class_blood_00.c, beta debug symbols) */
 #include "types.h"
 #include "Effect2/hh_class_blood_00.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 
-typedef struct {
-    u128 *pCurrent;
-} _anon0;
 
 
-_anon0 *HH_Vif1Packet_Current_Get(void);
+QuadPacket *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
 void sceVu0UnitMatrix(void *);
 void sceVu0TransMatrix(void *, void *, void *);
@@ -25,7 +23,7 @@ f32 HH_ClassWrapper_FogParameter_B_Get(void);
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 void sceVu0ScaleVector(void *, void *, f32);
 void sceVu0FTOI0Vector(void *, void *);
-void sceVif1PkCloseGifTag(_anon0 *);
+void sceVif1PkCloseGifTag(QuadPacket *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
 extern u128 *D_00399920[];
 extern u128 D_00399940[];
@@ -34,7 +32,7 @@ extern f32 D_003997D0;
 extern f32 D_003997D8;
 
 u32 Blood00_Object_Draw(HH_Object_Blood_00 *pThis, u8 *pElement) {
-    _anon0 *pPk;
+    QuadPacket *pPk;
     u128 *pVertex;
     u128 *pStq;
     u32 i;

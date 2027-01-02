@@ -1,8 +1,6 @@
 /* CFLAGS: -O2,p */
 /* effectSetBloodPool: a name of ours, the original name is not known */
-typedef struct {
-    float v[4];
-} Vec4;
+#include "vector_types.h"
 typedef struct {
     int type;           /* 0x00 */
     int x04;
@@ -18,13 +16,13 @@ int effectPoolPosStore(float *pos);
 void sceVu0CopyVector(float *dst, float *src);
 void *HH_Effect_Object_Infomeation_Get(void);                      /* HH_Effect_Object_Infomeation_Get */
 void ImpactDescriptor_Post(void *info, ImpactDesc *d);  /* ImpactDescriptor_Post */
-extern Vec4 D_0039B060;
+extern FloatVec4 D_0039B060;
 
 void effectSetBloodPool(float *pos) {
     int room = RoomNameJms();
     int ok = 1;
     ImpactDesc d;
-    Vec4 v;
+    FloatVec4 v;
 
     switch (room) {
     case 0x63:

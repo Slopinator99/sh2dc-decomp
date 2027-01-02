@@ -1,13 +1,12 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
-typedef union { f32 f; s32 i; } FI;
-typedef struct { f32 x, y, z, w; } V4;
 extern u32 D_1137800, D_11377D4, D_11377B0;
-extern FI D_01F29A18, D_01F29A00, D_01F29A08, D_01F29A10, D_01F29A68, D_01F29A60;
-extern FI D_01F29A70, D_01F29A74, D_01F29A78;
+extern FloatInt D_01F29A18, D_01F29A00, D_01F29A08, D_01F29A10, D_01F29A68, D_01F29A60;
+extern FloatInt D_01F29A70, D_01F29A74, D_01F29A78;
 extern s32 D_1F29A70;
 extern s32 D_01F29940, D_01F29930, D_375D80, D_375950, D_375A30, D_375A80;
 f32 shGetDT(void);
@@ -20,8 +19,8 @@ void cameraSetMirrorMode(s32);
 void DSR_Entry0(s32 *, s32, f32);
 void SeStop(s32);
 s32 shCharacterGetSubCharacter(s32, s32);
-void shCharacterStayObjectNthPartsGet1st(s32, s32, V4 *, V4 *);
-void shCharacterStayObjectNthPartsSet(s32, s32, V4 *, V4 *);
+void shCharacterStayObjectNthPartsGet1st(s32, s32, Vec4Xyzw *, Vec4Xyzw *);
+void shCharacterStayObjectNthPartsSet(s32, s32, Vec4Xyzw *, Vec4Xyzw *);
 void sh2gfw_Jump_BlockPos(s32, s32 *);
 
 #define B(f, n) (((f) >> (n)) & 1)
@@ -29,8 +28,8 @@ void sh2gfw_Jump_BlockPos(s32, s32 *);
 void func_01F27940(void) {
     s32 o;
     f32 k;
-    V4 pos;
-    V4 rot;
+    Vec4Xyzw pos;
+    Vec4Xyzw rot;
 
     if (!B(D_1137800, 13)) {
         if (B(D_11377D4, 26)) {

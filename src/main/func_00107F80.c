@@ -1,13 +1,11 @@
 /* CFLAGS: -O2,p --tu-context */
 /* playerReadInput: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
 /* tu_context: stand-in for the function that preceded this one in its original source file (see tools/mwcc_post.py); not original code */
 float ctx_h(float, float);
 static void tu_context(void) { ctx_h(1.0f, 2.0f); ctx_h(2.0f, 3.0f); ctx_h(3.0f, 4.0f); ctx_h(4.0f, 5.0f); ctx_h(5.0f, 6.0f); ctx_h(6.0f, 7.0f); ctx_h(7.0f, 8.0f); ctx_h(8.0f, 9.0f); ctx_h(9.0f, 10.0f); ctx_h(10.0f, 11.0f); ctx_h(11.0f, 12.0f); ctx_h(12.0f, 13.0f); }
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { u8 x0, x1, x2, x3, x4, x5, x6, x7, x8; u8 a:4; u8 b:4; u8 xA, xB; s8 xC, xD, xE, xF; u8 x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x1A, x1B; union { struct { u8 a, b; } c; f32 f; } x1C; } In;
 typedef struct { u8 b0_0:3; u8 b0_3:1; u8 b0_4:4; u8 b1_0:4; u8 b1_4:2; u8 b1_6:2; u8 b2_0:2; u8 b2_2:2; u8 b2_4:2; u8 b2_6:2; u8 x3[9]; s8 xC[4]; } PB; typedef struct { u8 x0[4]; s8 x4[4]; u8 x8, x9, xA, xB; u8 xC[10]; u8 x16; u8 x17[9]; } BF; 
 extern In D_003FFAAC[10]; extern f32 D_003FFBF4, D_003FFBF8, D_003FFBEC, D_003FFBF0, D_003FF778, D_003FF770, D_003FFBFC; extern u8 D_003FFCAC, D_01236254, D_003FFCB4, D_003FFCB3, D_01236260, D_003FF7FD, D_01236268, D_003FFC0A; extern s32 D_003FFC6C, D_003FFCA0, D_003FFC1C; extern SubCharacter *D_003FF780;

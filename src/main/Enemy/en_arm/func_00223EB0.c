@@ -3,12 +3,12 @@
 /* enARMGetMoveSpeed (src/Enemy/en_arm.c, beta debug symbols) */
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef struct { float v[5]; } T5F;
+#include "vector_types.h"
 int enGetMode();    /* enGetMode */
-extern T5F D_00376F30;
+extern Float5 D_00376F30;
 
 float enARMGetMoveSpeed(EnLOCAL_DATA *e) {
-    T5F t = D_00376F30;
+    Float5 t = D_00376F30;
     float s;
     float k;
 

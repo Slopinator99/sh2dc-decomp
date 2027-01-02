@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
@@ -10,15 +11,14 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef struct { __int128 v; } Q16;
 extern volatile s32 D_1137800;
 extern volatile s32 D_1137870;
 extern volatile s32 D_1137860;
 extern s32 D_01F2EA28;
 extern s32 D_01F2E4E4;
 extern s32 D_01F2E4E0;
-extern Q16 D_01F2E530;
-extern Q16 D_01F2E540;
+extern QuadWord D_01F2E530;
+extern QuadWord D_01F2E540;
 extern s32 D_01F2E510;
 extern s32 D_01F2E520;
 void CharaAdminPlayableDisplay();
@@ -27,19 +27,19 @@ s32 DramaDemoMain(s32 *);
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable(void);
 void shCharacterMariaModelToPlayable(void);
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 s32 shCharacterGetSubCharacter(s32, s32);
 void vcReturnPreAutoCamWork(s32);
 void CharaAdminReCreate(s32, s32, s32, s32 *, s32 *, s32);
 
 s32 func_01F28140(void) {
     s32 temp_v1;
-    Q16 q1;
-    Q16 q2;
-    Q16 *src;
-    Q16 *pq;
-    Q16 *src2;
-    Q16 *pq2;
+    QuadWord q1;
+    QuadWord q2;
+    QuadWord *src;
+    QuadWord *pq;
+    QuadWord *src2;
+    QuadWord *pq2;
     s32 o;
 
     temp_v1 = D_1137720;

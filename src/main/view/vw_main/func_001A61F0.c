@@ -3,6 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "vector_types.h"
 
 f32 shAngleRegulate(f32);
 f32 shAtan2(f32, f32);
@@ -15,8 +16,7 @@ extern s32 D_01101A20;
 extern f32 D_01101A50;
 extern f32 D_01101A54;
 extern f32 D_01101A58;
-typedef struct { f32 x0; f32 x4; f32 x8; } Arg1;
-void vwSetCoordRefAndEntou(s32 arg0, Arg1 *arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
+void vwSetCoordRefAndEntou(s32 arg0, Vec3Xyz *arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3) {
     VuVec sp30;
 
     D_01101A10 = 0;
@@ -32,7 +32,7 @@ void vwSetCoordRefAndEntou(s32 arg0, Arg1 *arg1, f32 fparg0, f32 fparg1, f32 fpa
     sp30[2] = shAngleRegulate(sp30[2]);
     vuUnitMatrix((s8 *)(&D_01101A20));
     vwRotMatrixYXZ(sp30, &D_01101A20);
-    D_01101A50 = arg1->x0 + (fparg3 * shSinF(fparg0));
-    D_01101A54 = arg1->x4 + fparg2;
-    D_01101A58 = arg1->x8 + (fparg3 * shCosF(fparg0));
+    D_01101A50 = arg1->x + (fparg3 * shSinF(fparg0));
+    D_01101A54 = arg1->y + fparg2;
+    D_01101A58 = arg1->z + (fparg3 * shCosF(fparg0));
 }

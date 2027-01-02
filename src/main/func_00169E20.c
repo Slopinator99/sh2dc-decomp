@@ -4,17 +4,17 @@
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 #define M2C_BITWISE(t, e) ((t)(e))
 #pragma fast_fptosi on
 s32 enGetMode();
 
-typedef struct { f32 v[5]; } F5;
-extern F5 D_002D4420 __attribute__((aligned(16)));
+extern Float5 D_002D4420 __attribute__((aligned(16)));
 
 /* What the code shows of this data; names of the fields are ours. */
 f32 enSCUGetCrawlSpeed(s8 *arg0) {
-    F5 t __attribute__((aligned(16))) = D_002D4420;
+    Float5 t __attribute__((aligned(16))) = D_002D4420;
     f32 s;
 
     s = t.v[enGetMode(&t)];

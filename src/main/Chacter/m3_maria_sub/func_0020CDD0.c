@@ -1,38 +1,6 @@
 /* MariaSetSearchArea (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
 
 #include "sub_character.h"
-typedef struct _anon_anime_0 _anon_anime_0;
-typedef struct _anon_anime_1 _anon_anime_1;
-typedef union _anon_bg_chara_1 _anon_bg_chara_1;
-typedef struct _anon_bg_chara_2 _anon_bg_chara_2;
-typedef struct _anon_bg_chara_5 _anon_bg_chara_5;
-union _anon_bg_chara_1
-{
-	_CL_VHIT_WALL wall;
-	_CL_VHIT_CHARA chara;
-};
-struct _anon_bg_chara_5
-{
-	float d[4][4];
-};
-struct _anon_bg_chara_2
-{
-	float x;
-	float y;
-	float z;
-	float w;
-};
-struct _anon_anime_1
-{
-	float x;
-	float y;
-	float z;
-	float w;
-};
-struct _anon_anime_0
-{
-	float d[4][4];
-};
 void shBattleSetLookArea(SubCharacter* scp, float center, float radius);
 void shBattleSetFeelArea(SubCharacter* scp, float center, float radius);
 int sh2gfw_Get_NightOrDay();

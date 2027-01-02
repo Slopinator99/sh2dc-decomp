@@ -2,12 +2,12 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "vector_types.h"
 
-typedef struct { f32 m[4][4]; } M44;
 typedef struct {
-    M44 local;
-    M44 a;
-    M44 b;
+    FloatMtx4 local;
+    FloatMtx4 a;
+    FloatMtx4 b;
     s8 padC0[0xE8];
     s32 x1A8;
     s8 pad1AC[0x44];
@@ -15,17 +15,17 @@ typedef struct {
 } Shadow;
 typedef struct {
     s8 pad[0x150];
-    M44 a;
-    M44 b;
+    FloatMtx4 a;
+    FloatMtx4 b;
 } ShadowSrc;
 void vcGetNowCamPos(f32 *);
 
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void shadow_set_micro_params(register Shadow *sh, ShadowSrc *src, register M44 *mtx, s32 arg3) {
-    register M44 *d;
-    register M44 *s;
+void shadow_set_micro_params(register Shadow *sh, ShadowSrc *src, register FloatMtx4 *mtx, s32 arg3) {
+    register FloatMtx4 *d;
+    register FloatMtx4 *s;
 
     asm {
         lq t6, 0(mtx)

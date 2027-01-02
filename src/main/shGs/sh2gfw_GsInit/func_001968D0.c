@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "GFW/gfw_types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u32 w[4]; u64 d[2]; u128 q; struct { u64 nloop : 15; u64 eop : 1; u64 pad16 : 16; u64 id : 14; u64 pre : 1; u64 prim : 11; u64 flg : 2; u64 nreg : 4; u64 r0 : 4; u64 r1 : 60; } g; struct { u64 fbp : 9; u64 rest : 55; u64 reg; } f; } R;
-typedef struct { u64 a, b; } D2;
 typedef struct { R tag, r[8]; R s[7]; u8 clr[0x60]; R x; R tag2; R r2[8]; R s2[7]; R o0, o1, o2, o3, o4, o5; } Ev;
 typedef struct { u8 p0[0x94]; s32 zb[3]; u8 pA0[0x920 - 0xA0]; Ev ev[3]; } All;
-void shGs_InitStencilDrawEnv(void *, s16, s16, s16, s16); typedef struct { u8 b[0x60]; } C60;
+void shGs_InitStencilDrawEnv(void *, s16, s16, s16, s16); 
 void sceGsSetDefClear(u8 *, s16, s16, s16, s16, s16, s32, s32, s32, s32, s32);
 static inline void zq(void *p) {
     *(u128 *)p = 0;
@@ -25,7 +25,7 @@ void shGs_InitGsStencilBuff(All *a, s16 w, s16 h, s16 zt, s16 zp) {
         a->ev[i].tag.g.eop = 1;
         a->ev[i].tag.g.nreg = 1;
         a->ev[i].tag.g.r0 = 0xE;
-        *(D2 *)&a->ev[i].tag2 = *(D2 *)&a->ev[i].tag;
+        *(GsRegPair *)&a->ev[i].tag2 = *(GsRegPair *)&a->ev[i].tag;
         a->ev[i].tag2.g.nloop = 0xF;
     }
     for (i = 0; i < 3; i++) {

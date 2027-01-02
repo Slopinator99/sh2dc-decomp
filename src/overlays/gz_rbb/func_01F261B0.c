@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs on
 
@@ -9,7 +10,6 @@ extern s32 D_01F26AD0;
 extern f32 D_01F26AF0;
 extern s8 D_01F268C0[];
 extern f32 D_01F26B88;
-typedef struct { s32 a; s32 pad[3]; } Req;
 s32 RoomNameJms(void);
 void EvDispControlModelEntry();
 void EvDispControlModelExec();
@@ -23,7 +23,7 @@ void shCharacterStayObjectNthPartsSet();
 void func_01F261B0(void) {
     f32 pos[4];
     f32 rot[4];
-    Req r;
+    EvDispList3 r;
     s32 v;
     s8 *o;
 

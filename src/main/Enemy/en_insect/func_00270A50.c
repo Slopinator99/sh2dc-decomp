@@ -5,18 +5,18 @@
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "Enemy/en_types.h"
 
-typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; } Hit;
-extern Hit D_0058B2F0;
+extern EnLineHit D_0058B2F0;
 void shSinCosV_Scale(f32 *, f32, f32);
-void clCheckHitEyesOnlyWall(Hit *, f32 *, f32 *);
+void clCheckHitEyesOnlyWall(EnLineHit *, f32 *, f32 *);
 
 void enINSCheckWall(EnLOCAL_DATA *p) {
     VuVec a;
     VuVec b;
     VuVec v;
     VuVec w;
-    Hit *hit;
+    EnLineHit *hit;
     f32 d;
     f32 *q;
 

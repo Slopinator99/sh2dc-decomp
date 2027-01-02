@@ -1,9 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
 /* __mcmp (newlib): named after the public library source */
 #include "types.h"
+#include "newlib/bigint_types.h"
 
 /* newlib __mcmp (mprec.c) */
-typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
 
 s32 __mcmp(_Bigint *a, _Bigint *b)
 {

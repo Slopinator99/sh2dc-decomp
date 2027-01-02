@@ -1,13 +1,12 @@
 /* CFLAGS: -O1,p */
 /* optionDrawBack: a name of ours, the original name is not known */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
-typedef union { u64 d; f64 f; } Un; extern u64 *D_0064D810; extern u8 D_011C17B0; void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, u64); void spkCloseGiftag(void); s32 menuToGsX(s32); s32 menuToGsY(s32);
-static inline void pk(u64 w) { Un *p = (Un *)D_0064D810; D_0064D810 = (u64 *)(p + 1); p->d = w; }
-static inline void pk2(u64 w) { u64 *p = D_0064D810++; ((Un *)p)->d = w; }
-#define PK(x) { Un *p_; u64 w_ = (x); p_ = (Un *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#include "types.h"
+#include "vector_types.h"
+extern u64 *D_0064D810; extern u8 D_011C17B0; void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, u64); void spkCloseGiftag(void); s32 menuToGsX(s32); s32 menuToGsY(s32);
+static inline void pk(u64 w) { DoubleBits *p = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p + 1); p->d = w; }
+static inline void pk2(u64 w) { u64 *p = D_0064D810++; ((DoubleBits *)p)->d = w; }
+#define PK(x) { DoubleBits *p_; u64 w_ = (x); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #define XYZ(x, y, z) (((s64)menuToGsY(y) << 16) | (s64)menuToGsX(x) | ((s64)menuToGsX(z) << 32) | 0xFF00000000000000)
 #define XYZG(x, y, z) { u64 v_ = (s64)menuToGsX(x) | ((s64)menuToGsY(y) << 16) | ((s64)menuToGsX(z) << 32); u64 c_ = 0xFF00000000000000; PK(v_ | c_); }
 #define XYZF(x, y, z) PK((s64)menuToGsX(x) | ((s64)menuToGsY(y) << 16) | ((s64)menuToGsX(z) << 32) | 0xFF00000000000000);

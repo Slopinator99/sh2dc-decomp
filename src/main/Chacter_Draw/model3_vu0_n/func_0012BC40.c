@@ -1,17 +1,18 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 v[4]; } V; typedef struct { f32 m[4][4]; } M; typedef struct { u16 src, dst, n; } C;
+typedef struct { u16 src, dst, n; } C;
 typedef struct { s32 p0[2]; s32 u8_; s32 uC; s32 p10; s32 ncl; s32 cl; u32 nsk; s32 sk; u32 npair; s32 pair; s32 dsk; s32 dpair; } Pt;
-extern V *D_00451868; extern M *D_0046FE80;
+extern FloatVec4 *D_00451868; extern FloatMtx4 *D_0046FE80;
 void sceVif0PkRef(void *, void *, s32, s32, s32, s32);
 void MakePartTransferPacket_Vu0(Pt *part, void *pk) {
     sceVif0PkRef(pk, (s8 *)part + part->u8_, part->uC, 0, 0, 0);
     {
         s32 n = part->ncl;
         C *top = (C *)((s8 *)part + part->cl);
-        V *nodes = D_00451868;
+        FloatVec4 *nodes = D_00451868;
         s32 i;
         for (i = 0; i < n; i++) {
             C *c = &top[i];
@@ -22,7 +23,7 @@ void MakePartTransferPacket_Vu0(Pt *part, void *pk) {
         }
     }
     {
-        M *mat = D_0046FE80;
+        FloatMtx4 *mat = D_0046FE80;
         u16 *sk = (u16 *)((s8 *)part + part->sk);
         s32 dst = part->dsk;
         s32 i;

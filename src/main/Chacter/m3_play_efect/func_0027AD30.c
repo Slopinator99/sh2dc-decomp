@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { f32 vol; s8 fr; s8 p[3]; } Si; typedef struct { Si s[4]; } Si4 __attribute__((aligned(16)));
 typedef struct { s32 p[2]; u32 x8; } Mt;
 extern SubCharacter *D_003FF780; extern Si4 D_003A6960; extern u8 D_003FF7F0, D_003FFCAC, D_003FFCB2, D_003FFCB7, D_003FFCB9, D_003FFCBC, D_003FFC0C[]; extern s8 D_003FFCB6; extern s32 D_003FF808, D_003FFA00, obj_outdoor_skelton, D_003FF8B4; extern Mt *D_003FFA30, *D_003FF9F0; extern u16 D_003FFCAE; extern f32 D_003FFC14, D_003FFC90;

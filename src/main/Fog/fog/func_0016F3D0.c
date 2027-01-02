@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 /* RODATA: 0x3C2520 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef int u128 __attribute__((mode(TI))); typedef struct { u8 p[0x20]; f32 x20[4]; u8 q[0x30]; } Fg; extern f32 D_005BA370[4]; extern s32 D_005BA408; extern s16 D_005BA3E4; extern Fg D_005A4590[]; f32 shRandF(void); void shSinCosV(f32 *, f32); void shRandV_Scale(f32 *, f32); f32 shAtanV(f32 *); f32 shAngleRegulate(f32); void shSinCosV_Scale(f32 *, f32, f32); f32 shSway1f(f32, f32);
 #define R() shRandF()

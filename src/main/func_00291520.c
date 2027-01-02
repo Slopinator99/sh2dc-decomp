@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
 /* SplashEffect2913F0_Main: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef int u128 __attribute__((mode(TI))); typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V; typedef struct { V r[4]; } M; typedef struct { s32 x0; u8 p[0xC]; s32 x10; f32 x14, x18; } A; typedef struct { u8 p[0x10]; V x10, x20; f32 x30; s32 x34, x38; u32 x3C; } B; typedef struct { s32 x0, x4, x8, xC; V a, b; s32 x30, x34, x38, x3C; } St; extern V D_003AC840, D_003AC850;
 void SplashEffect2913F0_Initialize(A *, B *); f32 sceVu0InnerProduct(V *, V *); void HH_MathWrapper_Sqrtf(f32); s32 rand(void); f32 fmodf(f32, f32); void sceVu0UnitMatrix(M *); void sceVu0RotMatrixY(M *, M *, f32); void sceVu0TransMatrix(M *, M *, V *); void sceVu0ApplyMatrix(V *, M *, V *); void sceVu0CopyVector(V *, V *); void sceVu0RotMatrixX(M *, M *, f32); void HH_Effect_Object_Impact_Post(St *);

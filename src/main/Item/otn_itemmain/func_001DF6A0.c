@@ -1,9 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
+#include "vector_types.h"
 /* RODATA: 0x003C5300 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* The n*_ functions are filler, not game code. mwcc orders the float constant arguments of the
    calls below by a byte it never initialises, so the order depends on what was compiled earlier in
    the file. The original file's earlier code is not in this unit. These unused inline functions
@@ -91,7 +90,7 @@ static inline void n4_(int a) { p_[14] = p_[15] & 271; q_[3] = g_(q_[5], 292.0f)
     q_[7] = 135.5f; q_[6] = q_[7] * 254.0f; p_[10] = 52; h_(a + h_(1, 2, 3), 104, p_[27]); p_[h_(9, a, 0)] = 279;
     p_[0] = (int) q_[254]; h_(14, 86, 100); p_[39] = 299; q_[19] = g_(g_(292.0f, q_[19]), 293.0f); }
 #endif
-typedef struct { f32 x, y, z, w; } P4; extern P4 D_01180A90[];
+extern Vec4Xyzw D_01180A90[];
 s32 itemApproachF(f32, f32, f32, f32);
 
 #if defined(VERSION_2001) && defined(VERSION_PAL)

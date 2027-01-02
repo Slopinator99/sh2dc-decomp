@@ -1,20 +1,18 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
+#include "Chacter_Draw/model3_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 v[8]; } V8; typedef struct { s8 p0[0xE040]; V8 xE040, xE060, xE080; u64 tex[72]; } Sb; extern Sb *D_0046FE80;
-typedef union { u128 q; f32 f[4]; s32 w[4]; } Q;
-typedef struct { u128 x0; u64 x10; s32 x18; f32 x1C; u128 x20; Q x30; } Nd;
-typedef struct { s8 p0[0x60]; s32 x60[4]; u64 x70; s8 p78[0x8]; u128 x80; u64 x90; s8 p98[0x8]; u128 xA0; u64 xB0; s8 pB8[0x8]; u128 xC0; s8 pD0[0x10]; s32 xE0; s8 pE4[0x1C]; u64 x100; s8 p108[0x8]; u64 x110; s8 p118[0x8]; u128 x120; u128 x130; Q x140; u128 x150; u128 x160; Q x170; u128 x180; u128 x190; Q x1A0; s8 p1B0[0x0]; } Tn;
-typedef struct { s8 p0[0x18]; s32 x18, x1C; } Ph;
-typedef struct { s8 p0[0x38]; s32 x38, x3C; s8 p40[5]; u8 x45; s8 p46[0x3A]; f32 x80[3]; } Pt; typedef struct { s8 p0[0x80]; void *x80; } Dma;
-extern s8 *D_002D28F0; extern Ph *D_00451860; extern s32 D_0045186C, D_00452560;
-Dma *sceDmaGetChan(s32); f32 *LightReflectionColor(void); void *charaDrawModelByKind(s32); s32 sceDmaSync(Dma *, s32, s32); void ktVif1Ot2AppendFake(void *, s32, void *, Tn *); void sceDmaSendN(Dma *, void *, s32);
+extern ModelScratch *D_0046FE80;
+typedef struct { s8 p0[0x60]; s32 x60[4]; u64 x70; s8 p78[0x8]; u128 x80; u64 x90; s8 p98[0x8]; u128 xA0; u64 xB0; s8 pB8[0x8]; u128 xC0; s8 pD0[0x10]; s32 xE0; s8 pE4[0x1C]; u64 x100; s8 p108[0x8]; u64 x110; s8 p118[0x8]; u128 x120; u128 x130; QuadFloatInt x140; u128 x150; u128 x160; QuadFloatInt x170; u128 x180; u128 x190; QuadFloatInt x1A0; s8 p1B0[0x0]; } Tn;
+extern s8 *D_002D28F0; extern ModelHead *D_00451860; extern s32 D_0045186C, D_00452560;
+ModelDma *sceDmaGetChan(s32); f32 *LightReflectionColor(void); void *charaDrawModelByKind(s32); s32 sceDmaSync(ModelDma *, s32, s32); void ktVif1Ot2AppendFake(void *, s32, void *, Tn *); void sceDmaSendN(ModelDma *, void *, s32);
 static inline u128 pminw(register u128 a, register u128 b) {
     asm { pminw a, a, b }
     return a;
 }
-void SortTriangleSpecularNormal(void *ot, Pt *part) {
+void SortTriangleSpecularNormal(void *ot, ModelPart *part) {
     Tn *pk;
     s32 page;
     u64 *texture_params;
@@ -22,21 +20,21 @@ void SortTriangleSpecularNormal(void *ot, Pt *part) {
     u32 *strip;
     s32 strip_length;
     void *pp;
-    Ph *hdr;
-    Nd *n1;
-    Q min;
+    ModelHead *hdr;
+    ModelNode *n1;
+    QuadFloatInt min;
     u64 *texture_param;
     s32 i;
     u16 *text_pos_indices;
-    Nd *n2;
+    ModelNode *n2;
     Tn *base;
     f32 *col;
-    Nd *n0;
+    ModelNode *n0;
     u64 *text_pos_param;
     u32 *strip_end;
     u32 n_;
     s32 text_pos_index;
-    Dma *spr;
+    ModelDma *spr;
     u32 n;
 
     spr = sceDmaGetChan(8);
@@ -64,7 +62,7 @@ void SortTriangleSpecularNormal(void *ot, Pt *part) {
     for (i = 0; i < strip_length; i++) {
         n = strip[i];
         n_ = n & 0x3FF;
-        n2 = (Nd *)&((u128 *)D_00451860)[n_];
+        n2 = (ModelNode *)&((u128 *)D_00451860)[n_];
         if (!(n & 0x8000)) {
             pp = charaDrawModelByKind(0x1B);
             if (pp == 0) {

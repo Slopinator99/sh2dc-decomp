@@ -4,22 +4,20 @@
 #include "Effect2/hh_class_blood_03.h"
 #include "sh2_types.h"
 #include "Chacter_Draw/clani.h"
+#include "vector_types.h"
 
 
-typedef struct {
-    float v[4];
-} Vec4;
 
 void Blood03_Object_Initialize(void);
-void Blood03_CalcLocation(float t, HH_Object_Blood_03 *p, ImpactQueue_Element *a, Vec4 *out);
+void Blood03_CalcLocation(float t, HH_Object_Blood_03 *p, ImpactQueue_Element *a, FloatVec4 *out);
 void Blood03_Object_Motion_00(HH_Object_Blood_03 *p, ImpactQueue_Element *a);
-void Blood03_Object_Draw(HH_Object_Blood_03 *p, ImpactQueue_Element *a, Vec4 *v);
+void Blood03_Object_Draw(HH_Object_Blood_03 *p, ImpactQueue_Element *a, FloatVec4 *v);
 
 unsigned int HH_Class_Blood_03(void *pBlock, ImpactQueue_Element *a) {
     unsigned int result = 1;
     HH_Object_Blood_03 *pThis = pBlock;
-    Vec4 v;
-    Vec4 w;
+    FloatVec4 v;
+    FloatVec4 w;
 
     switch ((*(int *)(float *)&pThis->Step)) {
     case 0:

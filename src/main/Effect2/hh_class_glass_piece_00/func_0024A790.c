@@ -1,22 +1,20 @@
 /* CFLAGS: -O2,p */
 /* GlassPiece00_Specular_Calculator: the original name is static and used in several files, so the file stands in front of it */
 /* Specular_Calculator (src/Effect2/hh_class_glass_piece_00.c, beta debug symbols, exact) */
-typedef struct {
-    float v[4];
-} Vec4;
+#include "vector_types.h"
 extern float D_0039B050;
-void HH_ClassWrapper_LightDirection_Get(Vec4 *v);
-void effectGetCameraDir(Vec4 *v);
-void sceVu0Normalize(Vec4 *d, Vec4 *s);
-float sceVu0InnerProduct(Vec4 *a, Vec4 *b);
-void sceVu0ScaleVectorXYZ(Vec4 *d, Vec4 *s, float f);
-void sceVu0SubVector(Vec4 *d, Vec4 *a, Vec4 *b);
+void HH_ClassWrapper_LightDirection_Get(FloatVec4 *v);
+void effectGetCameraDir(FloatVec4 *v);
+void sceVu0Normalize(FloatVec4 *d, FloatVec4 *s);
+float sceVu0InnerProduct(FloatVec4 *a, FloatVec4 *b);
+void sceVu0ScaleVectorXYZ(FloatVec4 *d, FloatVec4 *s, float f);
+void sceVu0SubVector(FloatVec4 *d, FloatVec4 *a, FloatVec4 *b);
 
-float GlassPiece00_Specular_Calculator(Vec4 *n) {
-    Vec4 r;
-    Vec4 l;
-    Vec4 e;
-    Vec4 t;
+float GlassPiece00_Specular_Calculator(FloatVec4 *n) {
+    FloatVec4 r;
+    FloatVec4 l;
+    FloatVec4 e;
+    FloatVec4 t;
     float d;
     float s;
     float k = 1.0f;

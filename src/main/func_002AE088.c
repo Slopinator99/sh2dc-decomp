@@ -2,9 +2,10 @@
 /* sceIoctl2 (libfileio): named after the public Sony SDK function that does the same */
 #include "types.h"
 #include "version.h"
+#include "sce/fileio_types.h"
+#include "sce/sifrpc_types.h"
 
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
-typedef struct { s32 sem; s32 *res; s32 n; } Hd;
+extern SifRpcClient trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
 #define INIT if (!D_003B1240) sceFsInit();
 #define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;
@@ -22,7 +23,7 @@ extern s32 D_003B124C, D_003B11C0[], D_01F20880[], D_01F20890[]; s32 fsCheckVers
 #define CHK if (!D_003B1240) { fsUnlock(); return -1; }
 #define FCHK if (!f || !f->x4) { fsUnlock(); return -9; }
 void sceSifWriteBackDCache(void *, s32);
-typedef struct { Hd h; s32 xC, x10; u8 d[0x400]; s32 x414, x418, x41C; } Pk; extern Pk D_01F1FC00;
+typedef struct { FileIoHead h; s32 xC, x10; u8 d[0x400]; s32 x414, x418, x41C; } Pk; extern Pk D_01F1FC00;
 s32 sceIoctl2(s32 fd, s32 a, void *b, u32 n, s32 c, u32 m) { VARS Fl *f = fsGetIob(fd); fsLock(26); INIT if (!f || !f->x4) { fsUnlock(); return -9; } if (n > 0x400 || m > 0x400) { 
 #ifndef VERSION_2001
 fsUnlock();

@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 D_1137720;
@@ -8,10 +9,9 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 
 typedef struct { u8 pad[0x164]; f32 hp; f32 max; } Pl;
-typedef union { f32 f; s32 i; } FI;
-extern FI D_1137700;
+extern FloatInt D_1137700;
 extern volatile s32 D_01F281C0;
-extern volatile FI D_01F281C8, D_01F281D0, D_01F281D8;
+extern volatile FloatInt D_01F281C8, D_01F281D0, D_01F281D8;
 extern u8 *volatile D_1F281E0[];
 extern char *D_01F278CC[]; /* D_01F278D0 - 4 */
 extern u8 *volatile D_01F281DC[]; /* D_1F281E0 - 4 */

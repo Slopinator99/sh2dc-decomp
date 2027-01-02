@@ -3,14 +3,14 @@
 #include "types.h"
 #include "Effect2/hh_class_water_80.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 
 s32 sceVu0CopyVector(void *, void *);
 extern s8 *D_003AA050;
 
-typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
-extern V D_01F1CA90;
-extern V D_01F1CAA0;
+extern Vec4XyzwA D_01F1CA90;
+extern Vec4XyzwA D_01F1CAA0;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -21,8 +21,8 @@ typedef struct {
     /* 0x2678 */ s32 x2678;
 } Water80Head;
 s32 Water80_Initialize(HH_Object_Water_80 *arg0) {
-    V a;
-    V b;
+    Vec4XyzwA a;
+    Vec4XyzwA b;
 
     *(s32 *)&arg0->Timer = 0;
     ((Water80Head *)arg0)->Motion_Step = 0;

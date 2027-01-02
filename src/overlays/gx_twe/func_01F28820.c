@@ -2,9 +2,9 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "vector_types.h"
 
-typedef float V4[4];
-extern V4 D_01F2C690, D_01F2C6A0, D_01F2C6B0;
+extern FloatArray4 D_01F2C690, D_01F2C6A0, D_01F2C6B0;
 extern u32 D_11377CC;
 extern f32 D_1144FB0, D_2D6B38;
 s32 DramaDemoNumber(void);

@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
@@ -9,13 +10,12 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef struct { __int128 v; } Q16;
 extern volatile s32 D_1137800;
 extern s32 D_01F27500;
 extern s32 D_01F27234;
 extern s32 D_01F27230;
-extern Q16 D_01F27260;
-extern Q16 D_01F27270;
+extern QuadWord D_01F27260;
+extern QuadWord D_01F27270;
 void CharaAdminPlayableDisplay();
 void playerSetEventFlag2000();
 void shCharacterPlayerModelToDrama(void);
@@ -23,18 +23,18 @@ s32 DramaDemoMain(s32 *);
 void shCharacter_Manage_Delete(s32, s32, s32);
 void shCharacterPlayerModelToPlayable(void);
 void vcReturnPreAutoCamWork(s32);
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 s32 shCharacterGetSubCharacter(s32, s32);
 
 s32 func_01F25500(void) {
     s32 temp_v1;
-    Q16 q1;
-    Q16 q2;
-    Q16 *src;
-    Q16 *pq;
-    Q16 *pq2;
+    QuadWord q1;
+    QuadWord q2;
+    QuadWord *src;
+    QuadWord *pq;
+    QuadWord *pq2;
     s32 o;
-    Q16 *src2;
+    QuadWord *src2;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

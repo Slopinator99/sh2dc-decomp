@@ -1,17 +1,17 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
 void CharaWorkCreate();
-extern Q16 D_01F25D90;
-extern Q16 D_01F25DA0;
+extern QuadWord D_01F25D90;
+extern QuadWord D_01F25DA0;
 
 s32 func_01F25500(void) {
-    Q16 a;
-    Q16 b;
-    Q16 *src;
-    Q16 *pb;
-    Q16 *pa;
+    QuadWord a;
+    QuadWord b;
+    QuadWord *src;
+    QuadWord *pb;
+    QuadWord *pa;
 
     src = &D_01F25DA0;
     pb = &b;

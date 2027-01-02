@@ -5,38 +5,22 @@
 #include "Effect2/hh_class_flame_01.h"
 #include "sh2_types.h"
 #include "Chacter_Draw/clani.h"
+#include "vector_types.h"
+#include "Effect2/hh_effect_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 
-typedef struct {
-    u128 *pCurrent;
-} _anon0;
 
-typedef struct {
-    f32 Position[4];        /* 0x00 */
-    char pad10[0x10];
-    f32 Color[4];           /* 0x20 */
-    f32 x30;
-    f32 Scale;              /* 0x34 */
-    f32 x38;
-    f32 x3C;
-    u32 Texture;            /* 0x40 */
-    char pad44[0xC];
-} Particle;
 
-typedef struct {
-    u32 Count;              /* 0x00 */
-    char pad04[0x5C];
-} ParticleCfg;
 
 typedef struct {
     u8 Header[0x1C];
     f32 Scale;              /* 0x1C */
     u8 pad20[0x10];
-    Particle Particles[1];  /* 0x30 */
+    ParticleData Particles[1];  /* 0x30 */
 } HH_Object_Flame;
 
-_anon0 *HH_Vif1Packet_Current_Get(void);
+QuadPacket *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
 void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(void *);
 void sceVu0ScaleVector(void *, void *, f32);
@@ -47,20 +31,20 @@ void sceVu0FTOI0Vector(void *, void *);
 void HH_Vif1PacketBuffer_GifTag_Open(void);
 void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void);
 void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(void *, void *, void *, void *, void *, s32);
-void sceVif1PkCloseGifTag(_anon0 *);
+void sceVif1PkCloseGifTag(QuadPacket *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
 void Flame01_Particle_Motion(HH_Object_Flame_01_Particle *p, Flame_Initialize_Parameter *c, void *o, f32 scale);
-extern ParticleCfg D_003A5920[];
+extern ParticleConfig D_003A5920[];
 extern f32 D_003A47E0[];
 extern u128 *D_003A5820[];
 
 u32 Flame01_Object_Draw(HH_Object_Flame *pThis, ImpactQueue_Element *pElement) {
-    _anon0 *pPk;
+    QuadPacket *pPk;
     f32 *pVertex;
     u128 *pStq;
     u32 i;
-    Particle *p;
-    ParticleCfg *pCfg;
+    ParticleData *p;
+    ParticleConfig *pCfg;
     f32 lwm[4][4];
     f32 lsm_p[4][4];
     f32 lsm[4][4];

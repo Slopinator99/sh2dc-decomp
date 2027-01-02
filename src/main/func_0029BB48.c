@@ -2,9 +2,9 @@
 /* _strtod_r (newlib): named after the public library source */
 /* newlib _strtod_r (strtod.c). The older 2.9-991111-01 build gives the original's nops before the far branches. */
 #include "types.h"
+#include "newlib/bigint_types.h"
 
 /* newlib strtod.c (David M. Gay), IEEE_8087, Pack_32, no Sudden_Underflow, no Avoid_Underflow */
-typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
 struct _reent { s32 _errno; };
 _Bigint *_Balloc(struct _reent *ptr, s32 k);                       /* _Balloc */
 void _Bfree(struct _reent *ptr, _Bigint *v);                      /* _Bfree */
@@ -41,7 +41,6 @@ extern const f64 D_003CA308[]; /* __infinity */
 #define HUGE_VAL (D_003CA308[0])
 #define Bcopy(x,y) func_002984B8((char *)&x->_sign, (char *)&y->_sign, y->_wds*sizeof(s32) + 2*sizeof(s32))
 
-union double_union { f64 d; u32 i[2]; };
 #define word0(x) (x.i[1])
 #define word1(x) (x.i[0])
 #define ERANGE 34
@@ -92,7 +91,7 @@ f64 _strtod_r(struct _reent *ptr, const char *s00, char **se)
   long L;
   u32 y;
   unsigned long z;
-  union double_union rv, rv0;
+  double_union rv, rv0;
 
   _Bigint *bb, *bb1, *bd, *bd0, *bs, *delta;
   sign = nz0 = nz = 0;

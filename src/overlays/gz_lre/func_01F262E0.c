@@ -1,10 +1,10 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct { s32 n; s32 pad[31]; } SL;
 extern f32 D_1144FB0;
 extern volatile u32 D_11377D8;
@@ -18,8 +18,8 @@ s32 DramaDemoNumber(void);
 void EvDispControlModelEntry(SL *, s32, s32);
 void EvDispControlModelExec(SL *);
 s32 shCharacterGetSubCharacter(s32, s32);
-void shCharacterStayObjectNthPartsGet1st(s32, s32, V4 *, V4 *);
-void shCharacterStayObjectNthPartsSet(s32, s32, V4 *, V4 *);
+void shCharacterStayObjectNthPartsGet1st(s32, s32, Vec4Xyzw *, Vec4Xyzw *);
+void shCharacterStayObjectNthPartsSet(s32, s32, Vec4Xyzw *, Vec4Xyzw *);
 f32 shGetDT(void);
 f32 shAngleRegulate(f32);
 f32 shSinF(f32);
@@ -28,8 +28,8 @@ s32 shSdStat(void);
 void shSdCall(s32, s32, s32, s32);
 
 void func_01F262E0(void) {
-    V4 pos;
-    V4 rot;
+    Vec4Xyzw pos;
+    Vec4Xyzw rot;
     SL st;
     s32 n;
     s32 o;

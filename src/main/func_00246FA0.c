@@ -2,12 +2,10 @@
 /* FootMark_Draw: a name of ours, the original name is not known */
 /* Object_Draw-style packet builder placed by address between HH_Class_Blood_03 and the blood_footmark_00 suffix */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 
-typedef struct {
-    u128 *pCurrent;
-} _anon0;
 
 typedef struct {
     u8 Header[0x16];
@@ -31,7 +29,7 @@ typedef struct {
     u32 x10;
 } VertexEntry;
 
-_anon0 *HH_Vif1Packet_Current_Get(void);
+QuadPacket *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
 void sceVu0UnitMatrix(void *);
 void sceVu0RotMatrixY(void *, void *, f32);
@@ -47,7 +45,7 @@ f32 HH_ClassWrapper_FogParameter_B_Get(void);
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 void sceVu0ScaleVector(void *, void *, f32);
 void sceVu0FTOI0Vector(void *, void *);
-void sceVif1PkCloseGifTag(_anon0 *);
+void sceVif1PkCloseGifTag(QuadPacket *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
 extern VertexEntry D_0039A960[];
 extern f32 *D_0039A950;
@@ -56,7 +54,7 @@ extern f32 D_0039A760;
 extern f32 D_0039A768;
 
 u32 FootMark_Draw(HH_Object_FootMark *pThis, FootMarkElem *pElement) {
-    _anon0 *pPk;
+    QuadPacket *pPk;
     VertexEntry *pEntry;
     u128 *pVertex;
     u128 *pStq;

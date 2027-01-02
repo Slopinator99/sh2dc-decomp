@@ -1,18 +1,16 @@
 /* CFLAGS: -O2,p --asm-mark */
 /* radioNoiseUpdate: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 #include "asm_mark.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "vector_types.h"
 #pragma fast_fptosi on
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct { f32 v[4], d[4]; } Tb;
 extern s32 D_01101B84, D_01101B88, D_01137744, D_01137740; extern u8 D_01137C87, D_01137C88; extern u32 D_01137C60;
-extern f32 D_01137748[], D_01137768[], D_01137788, D_002E2EF0[]; extern V4 D_01137790; extern EnLOCAL_DATA D_00588F10[]; extern Tb D_002E2ED0[];
-s32 shSdCall(s32, s32, s32, s32); s32 shSdRadio(s32, s32, s32, s32); s32 SeCallPosDistance(V4 *, f32); s32 SeCallPosDirection(V4 *);
+extern f32 D_01137748[], D_01137768[], D_01137788, D_002E2EF0[]; extern Vec4Xyzw D_01137790; extern EnLOCAL_DATA D_00588F10[]; extern Tb D_002E2ED0[];
+s32 shSdCall(s32, s32, s32, s32); s32 shSdRadio(s32, s32, s32, s32); s32 SeCallPosDistance(Vec4Xyzw *, f32); s32 SeCallPosDirection(Vec4Xyzw *);
 f32 shGetDT(void); f32 shCosF(f32); void shQzero(void *, s32);
 static inline f32 fmin_(f32 a, f32 b) { f32 r; asm { min.s r, a, b } return r; }
 static inline f32 fmax_(f32 a, f32 b) { f32 r; asm { max.s r, a, b } return r; }
@@ -21,7 +19,7 @@ static inline f32 fmax_(f32 a, f32 b) { f32 r; asm { max.s r, a, b } return r; }
 #define PAN(I_) ((s32)(64.0f + -32.0f * D_01137768[I_]))
 #define STEPV(V_, T_, D_) if ((T_) > (V_)) { T_ = fmin_(T_, (V_) + shGetDT() / (D_)); V_ = T_; } else if ((T_) < (V_)) { T_ = fmax_(T_, (V_) - shGetDT() / (D_)); V_ = T_; }
 void radioNoiseUpdate(void) {
-    f32 t; f32 fv; EnLOCAL_DATA *e; Tb *tb; s32 n; s32 cnt; s32 i; s32 j; s32 k; s32 a; EnLOCAL_DATA *list[32]; V4 pos; f32 vol[32][4]; f32 ang[32][4];
+    f32 t; f32 fv; EnLOCAL_DATA *e; Tb *tb; s32 n; s32 cnt; s32 i; s32 j; s32 k; s32 a; EnLOCAL_DATA *list[32]; Vec4Xyzw pos; f32 vol[32][4]; f32 ang[32][4];
     if (D_01101B84 != 0xF || D_01101B88 == 7 || D_01101B88 == 9 || D_01101B88 == 0xB || D_01101B88 == 0xC || (!D_01137C87 && D_01137744 != 3) || (D_01137744 == 0 && !((D_01137C60 >> V2001(19, 16)) & 1))) {
         if (D_01137740) {
             shSdCall(0x406, 0, 0, 0);

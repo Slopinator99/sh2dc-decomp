@@ -1,12 +1,11 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs off
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 s32 shCharacterGetSubCharacter(s32, s32);
-void shCharacterStayObjectNthPartsGet1st(s32, s32, V4 *, V4 *);
-void shCharacterStayObjectNthPartsSet(s32, s32, V4 *, V4 *);
+void shCharacterStayObjectNthPartsGet1st(s32, s32, QuadWordVec *, QuadWordVec *);
+void shCharacterStayObjectNthPartsSet(s32, s32, QuadWordVec *, QuadWordVec *);
 f32 shGetDT(void);
 f32 shAngleRegulate(f32);
 f32 shSinF(f32);
@@ -15,8 +14,8 @@ extern f32 D_01F2A5A8;
 extern f32 D_1F2A5B0[];
 
 void func_01F27130(s32 mode, f32 t) {
-    V4 a;
-    V4 b;
+    QuadWordVec a;
+    QuadWordVec b;
     s32 s;
     s32 i;
     f32 lim;

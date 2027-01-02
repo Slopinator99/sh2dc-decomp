@@ -4,13 +4,6 @@
 #include "LoadBg/loadbg_mem_local.h"
 
 #define NULL ((void *)0)
-typedef struct _anon_data_bg_0 _anon_data_bg_0;
-typedef struct _anon_data_bg_1 _anon_data_bg_1;
-struct _anon_data_bg_1
-{
-	fsFile* fp;
-	char* name;
-};
 int fsSync();
 int _loadBgMem_SyncUnitL();
 

@@ -1,9 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { s32 a; s32 pad[3]; } Req;
 extern volatile s32 D_3FF780;
 extern volatile u32 D_11377B8;
 extern volatile u32 D_11377F4;
@@ -27,7 +27,7 @@ void Se3dControl(int, float, float *);
 
 void func_01F25990(void) {
     f32 vec[4];
-    Req r;
+    EvDispList3 r;
     f32 *p;
 
     r.a = 0;

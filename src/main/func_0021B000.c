@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
 /* memoDrawCodePicture: a name of ours, the original name is not known */
+#include "types.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 extern void *D_011444C0; extern u32 D_01137804, D_01137808; extern s16 D_00375590, D_00375592, D_00375594, D_00375596, D_00375598, D_0037559A, D_0037559C, D_0037559E; extern u16 D_00375588, D_0037558A, D_0037558C, D_0037558E; extern u16 D_00375570[][4], D_00375572[][4], D_00375574[][4], D_00375576[][4];
 void PictureLoadImage(void *, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PicDraw_Data *);
 #define B(n) ((D_01137804 >> n) & 1)

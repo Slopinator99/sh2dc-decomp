@@ -2,6 +2,7 @@
 /* shadowGetParamByLight: a name of ours, the original name is not known */
 #include "version.h"
 #include "sub_character.h"
+#include "vector_types.h"
 /* Per-stage/room shadow parameters from tables (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
     short room;         /* 0x00 */
@@ -21,9 +22,6 @@ typedef struct {
     char pad3C[4];
     MapIds *ids;        /* 0x40 */
 } ShadowLight;
-typedef struct {
-    float v[4];
-} Vec4f;
 extern ShadowParam D_003A2650;
 extern ShadowParam D_003A2660[];
 extern ShadowParam D_003A2670[];
@@ -35,12 +33,12 @@ extern SubCharacter *D_003FF780;
 extern unsigned int D_01137808;
 int EventProgressCheck(void);                    /* EventProgressCheck */
 int sh2gfw_Check_JmsSpotOnOff(void);                    /* sh2gfw_Check_JmsSpotOnOff */
-void vwGetViewPosition(Vec4f *v);               /* vwGetViewPosition */
+void vwGetViewPosition(FloatVec4 *v);               /* vwGetViewPosition */
 void shadowSetMode1(void);
 
 void shadowGetParamByLight(ShadowParam *out, ShadowLight *l) {
     MapIds ids;
-    Vec4f v;
+    FloatVec4 v;
     unsigned int i;
     SubCharacter *m;
 

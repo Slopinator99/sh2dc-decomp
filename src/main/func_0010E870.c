@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* playerSetLowerAnime: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { u8 p0[0x130]; u16 x130; u8 p1[0xE]; s32 x140; u8 p2[0x154]; s32 x298; u8 p3[0x15]; s8 x2B1; u8 p4[2]; u16 *x2B4; } Sc;
 extern Sc *D_003FF780; extern u32 D_003FF80C, dt, D_003FFC1C; extern s32 D_002D1E50, D_003FF8C0, D_003FF900, D_003FFC94, D_003FFC98;
 extern u8 D_003FF7F1, D_003FFCAC, D_003FF7F9, D_003FFCA7, D_003FFCAB, D_003FFC51, D_003FFC53, D_003FFCB2, D_003FFC55, D_003FFC56, D_003FFCB9, D_003FFCAA, D_003FFCBA, D_003FFCBB, D_003FFCB7, D_003FF7FC, D_003FF7FA, D_003FF7FB; extern s8 D_003FFCB6; extern u16 D_003FFCAE, D_003FFCB0, D_003FFCC0;

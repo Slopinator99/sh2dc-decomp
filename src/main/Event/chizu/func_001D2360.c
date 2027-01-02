@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p --tu-context */
 /* KR CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef struct { s32 x0, x4, x8; } Rm; extern SubCharacter *D_003FF780; extern Rm D_00367010[]; extern u32 D_011377B0[]; s32 RoomName(s32, f32, f32);
 #define bit(n) ((D_011377B0[(n) >> 5] >> ((n) & 31)) & 1)

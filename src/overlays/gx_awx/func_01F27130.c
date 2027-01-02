@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "overlay_shared/overlay_types.h"
 
 s32 RoomNameJms(void);
 void EvDispControlModelEntry();
@@ -8,10 +9,9 @@ void EvDispControlModelExec();
 s32 shCharacterGetSubCharacter();
 void shCharacter_Manage_Delete();
 extern u8 D_01F27D90;
-typedef struct { s32 a; s32 pad[3]; } Req;
 
 void func_01F27130(void) {
-    Req r;
+    EvDispList3 r;
 
     r.a = 0;
     switch (RoomNameJms()) {

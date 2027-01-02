@@ -3,6 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 
@@ -33,8 +34,7 @@ extern f32 D_011F6790, D_011F6798;
 extern u32 D_011377C0;
 extern f32 D_0039C938;
 extern u8 D_0123626C;
-typedef struct { f32 v[4]; } V4;
-extern V4 D_011F67A0;
+extern FloatVec4 D_011F67A0;
 
 void HH_Class_WaterCommon_WaveArea_Calculator(WaveArea_Infomeation *, Wave_Element *, u32, u32);
 s32 HH_Class_WaterCommon_WaveArea_CurrentArea_Search(f32 *, WaveArea_Infomeation *, u32);
@@ -208,7 +208,7 @@ u32 HH_Class_Water_30(void *pBlock, ImpactQueue_Element *pElement) {
         }
         HH_Class_WaterCommon_WaveElement_Time_Count(pThis->Wave_Info, 20);
         if ((D_011377C0 >> 19) & 1) {
-            V4 add_vec;
+            FloatVec4 add_vec;
             add_vec = D_011F67A0;
             add_vec.v[1] = 50.000004f / D_0039C938;
             sceVu0AddVector(pThis->Location_Defference, pThis->Location_Defference, add_vec.v);

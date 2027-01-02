@@ -1,9 +1,9 @@
 /* enNSECtrlAutomatic (src/Enemy/en_nse.c, beta debug symbols, fill) */
 #include "types.h"
 #include "enemy_work.h"
+#include "Enemy/en_types.h"
 
-typedef void (*FN)(s8 *);
-typedef struct { FN f[8]; } TB;
+typedef struct { EnStateFunc f[8]; } TB;
 extern TB D_002D3990;
 void enemySetTargetHuman(EnLOCAL_DATA *, s32);
 void enNSEAnimeExec(EnLOCAL_DATA *);

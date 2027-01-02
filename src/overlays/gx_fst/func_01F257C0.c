@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
@@ -27,18 +28,16 @@ void EvSubPictureInit();
 s32 fsSync();
 void SeCall(s32, f32, s32);
 extern volatile u32 layer_adr;
-typedef struct { __int128 v; } Q16;
-typedef struct { s32 x0; u32 x4; } Obj;
 extern volatile s32 demo_number;
 extern volatile u32 D_11377B4;
 extern volatile s32 D_01F28100;
 extern s32 D_01F27DF4;
-extern Q16 D_01F27E20, D_01F27E30;
+extern QuadWord D_01F27E20, D_01F27E30;
 extern s32 D_3D2B48, D_01F27D50, D_01F27DF0;
-extern Q16 D_01F27CF0;
+extern QuadWord D_01F27CF0;
 void shSdBgmRequest();
 s32 shSdBgmIsStopped();
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 #define PLN (*(s32 *)0x3FF780)
 void EvSubMovieReady();
 s32 EvSubMovieStart();
@@ -61,10 +60,10 @@ s32 func_01F257C0(void) {
     s32 f;
     s32 temp_v1;
     s32 o;
-    Q16 q;
-    Q16 q2;
-    Q16 *s;
-    Q16 *p;
+    QuadWord q;
+    QuadWord q2;
+    QuadWord *s;
+    QuadWord *p;
 
     f = 0;
     demo_number = 3;

@@ -1,17 +1,14 @@
 /* CFLAGS: -O2,p */
 /* playerUpperStatus3D: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
+#include "Chacter/player_types.h"
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 /* USA and Japan 2001: the whole function; Europe and v2.01 share one between the characters (playerUpperStatusCommon) */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-typedef struct { u8 p0[0x70]; u8 x70, x71; u8 p72[0xE]; u32 x80; u32 x84; u32 x88; u32 x8C; u8 p90[0x4E4 - 0x90]; s32 x4E4; u8 p4E8[0x3F]; u8 x527; u8 p528[4]; u8 x52C; } PL;
-typedef struct { u8 p[6]; u8 x6; } KY;
-extern PL D_003FF780; extern KY D_003FFAAC; extern u8 D_003FF7F1, D_003FF7F8, D_01236254, D_01236268, D_003FFCAC; extern s32 D_003FFC64; extern u32 D_003FF814;
+extern PlayerUpper D_003FF780; extern PlayerKeys D_003FFAAC; extern u8 D_003FF7F1, D_003FF7F8, D_01236254, D_01236268, D_003FFCAC; extern s32 D_003FFC64; extern u32 D_003FF814;
 void upper_st_set(s8, void *); void upper_flg_set(s32, void *); void actwithwep_flg_set(s32, void *); void player_flg_on(u32 *, u32); void player_flg_off(u32 *, u32); s32 u_anime_flg_on(s32); s32 upper_flg_on(s32); s32 PlayerNowItemName(s32); void ItemWeaponReload(s32, s32); void PlayerGetTarget(void); void PlayerCheckBothArmsAngle(void *); void playerTargetButtons3D(void); void playerTargetButtons2D(void);
 #define ST(n) upper_st_set(n, p); upper_flg_set(n, p);
-void playerUpperStatus3D(void *sc) { PL *p = &D_003FF780; KY *k = &D_003FFAAC; switch (D_003FF7F1) { case 0x15: if (p->x70 != 0x15) { ST(0x15) player_flg_on(&p->x88, 0x40); } return;
+void playerUpperStatus3D(void *sc) { PlayerUpper *p = &D_003FF780; PlayerKeys *k = &D_003FFAAC; switch (D_003FF7F1) { case 0x15: if (p->x70 != 0x15) { ST(0x15) player_flg_on(&p->x88, 0x40); } return;
 case 0x19: if (p->x70 != 0x19) { ST(0x19) player_flg_on(&p->x88, 0x40); } return;
 case 0x18: if (p->x70 != 0x18) { ST(0x18) player_flg_on(&p->x88, 0x40); } return;
 case 0x11: if (p->x70 != 0x11) { ST(0x11) } return;

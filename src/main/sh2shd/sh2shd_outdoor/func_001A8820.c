@@ -1,23 +1,24 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
+#include "sh2shd/sh2shd_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s16 h[8]; } Oh; typedef struct { s32 w0; s16 no, n; s32 w8, wC; } Ob; typedef struct { s16 h0, type, h4, h6, h8[4]; } Gh;
-typedef struct { s8 p[0x60]; u32 *ref; s8 *raw; s8 p68[8]; } Ent; typedef struct { s16 h0, h2; s8 p4[0x3C]; s8 *raw; Ent *ent; } Mn; typedef struct { s32 w0; u32 *ref; } Bf;
+typedef struct { s8 p[0x60]; u32 *ref; s8 *raw; s8 p68[8]; } Ent; typedef struct { s16 h0, h2; s8 p4[0x3C]; s8 *raw; Ent *ent; } Mn; 
 void shadowAddPacketCountA(s32, Mn *);
-void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, Bf *buf) {
+void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, ShadowBuffer *buf) {
     u32 *ref;
     s8 *raw;
-    Oh od;
-    Ob ob;
-    Gh g;
+    Short8 od;
+    ShadowObject ob;
+    ShadowGroupHead g;
 
     ref = buf->ref;
     raw = man->raw;
-    od = *(Oh *)raw;
+    od = *(Short8 *)raw;
     raw += 0x10;
     man->h2 = od.h[1];
     while (od.h[2]) {
-        ob = *(Ob *)raw;
+        ob = *(ShadowObject *)raw;
         man->ent[ob.no].raw = raw;
         man->ent[ob.no].ref = ref;
         ref[0] = 0x30000004;
@@ -36,7 +37,7 @@ void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, Bf *buf) {
         ref += 12;
         shadowAddPacketCountA(0x30, man);
         while (ob.n) {
-            g = *(Gh *)raw;
+            g = *(ShadowGroupHead *)raw;
             if (g.type == 1 || g.type == 2) {
                 ref[0] = 0x30000002;
                 ref[1] = (u32)raw;

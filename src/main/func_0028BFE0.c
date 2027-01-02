@@ -1,17 +1,18 @@
 /* CFLAGS: -O2,p */
 /* Blood05_Draw: a name of ours, the original name is not known */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef f32 Mat[4][4]; void sceVu0CopyVector(f32 *, f32 *); void HH_ClassWrapper_WorldScreenMatrix_Get(Mat); void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(Mat); void sceVu0ScaleVector(f32 *, f32 *, f32); void sceVu0TransMatrix(Mat, Mat, f32 *); void sceVu0MulMatrix(Mat, Mat, Mat); void effectGetWorldScreenMatrixA(Mat); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void); void sceVu0FTOI0Vector(s32 *, f32 *); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, f32 *, Mat, Mat, f32 *, s32); void HH_Vif1PacketBuffer_GifTag_Close(void); typedef struct { u128 *cur; } Pk; void sceVif1PkCloseGifTag(Pk *); Pk *HH_Vif1Packet_Current_Get(void);
+void sceVu0CopyVector(f32 *, f32 *); void HH_ClassWrapper_WorldScreenMatrix_Get(FloatArray44); void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(FloatArray44); void sceVu0ScaleVector(f32 *, f32 *, f32); void sceVu0TransMatrix(FloatArray44, FloatArray44, f32 *); void sceVu0MulMatrix(FloatArray44, FloatArray44, FloatArray44); void effectGetWorldScreenMatrixA(FloatArray44); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void); void sceVu0FTOI0Vector(s32 *, f32 *); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, f32 *, FloatArray44, FloatArray44, f32 *, s32); void HH_Vif1PacketBuffer_GifTag_Close(void); typedef struct { u128 *cur; } Pk; void sceVif1PkCloseGifTag(Pk *); Pk *HH_Vif1Packet_Current_Get(void);
 typedef struct { s8 p[0x14]; s32 uv; s8 p18[0x18]; f32 al, sc; } O; typedef struct { s8 p[0x10]; f32 pos[4]; s8 p20[0x1C]; s32 no; } El; typedef struct { f32 (*vt)[4]; s32 p[3]; } VT; extern VT D_003A9EB0[]; extern u128 *D_003A9EC0[]; extern f32 *D_003A9F70; extern f32 D_003A9C18, D_003A9C20, D_003A9C28; f32 HH_ClassWrapper_FogParameter_A_Get(void); f32 HH_ClassWrapper_FogParameter_B_Get(void); f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 u32 Blood05_Draw(O *o, El *el, f32 *cp) {
     Pk *pk;
     f32 (*vt)[4];
     u128 *st;
-    Mat lwm;
-    Mat lsm;
-    Mat clip;
+    FloatArray44 lwm;
+    FloatArray44 lsm;
+    FloatArray44 clip;
     s32 xyzf[4];
     s32 rgba[4];
     f32 stq[4];

@@ -3,18 +3,18 @@
 #include "jp_as_eu.h"
 #include "version.h"
 #include "enemy_work.h"
+#include "vector_types.h"
 
-typedef struct { f32 v[5]; } F5;
 s32 enGetMode();
 void enemySetTargetHuman(EnLOCAL_DATA *, s32);
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
 void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32);
 void enIKESetAnime(EnLOCAL_DATA *, s32);
-extern F5 D_002D35D0;
+extern Float5 D_002D35D0;
 extern s32 D_0058B334;
 
 void enIKEInitData(EnLOCAL_DATA *dp) {
-    F5 t = D_002D35D0;
+    Float5 t = D_002D35D0;
     s32 n;
     s32 k;
     f32 a, b, c, d;

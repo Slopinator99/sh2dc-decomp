@@ -3,7 +3,6 @@
 #include "sh2_types.h"
 
 #define NULL ((void *)0)
-typedef struct Nd { struct Nd *next; } Nd;
 void sceVu0ScaleVectorXYZ(void *, void *, f32);
 void shCharacterStayModelScale(shAnime3d *dp) {
     f32 s = dp->scale;

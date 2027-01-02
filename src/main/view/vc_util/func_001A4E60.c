@@ -2,15 +2,6 @@
 #include "types.h"
 #include "sh2_types.h"
 
-typedef union _anon_hh_class_wrapper_3 _anon_hh_class_wrapper_3;
-union _anon_hh_class_wrapper_3
-{
-	unsigned char data[16];
-	_VC_CHASE_CAM_PARAM chs;
-	_VC_SETTLE_CAM_PARAM stl;
-	_VC_FIX_ANG_CAM_PARAM fix;
-	_VC_LOCUS_CIRCLE_CAM_PARAM cir;
-};
 void vcInitVCSystem();
 void vcStartCameraSystem();
 void vcSetProjectionValue(float new, int framecnt);

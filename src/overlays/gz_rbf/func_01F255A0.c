@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 #pragma fast_fptosi on
@@ -10,18 +11,16 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-typedef struct { __int128 v; } Q16;
-typedef union { f32 f; s32 i; } FI;
 typedef struct { u8 pad[0x20]; f32 x; s32 y; f32 z; u8 pad2[4]; s32 a, b, c; } Pl;
 #define PLP ((Pl *)D_3FF780)
 extern volatile u32 D_11378B4;
 extern volatile u32 D_11378B0;
-extern volatile FI D_1137700;
-extern FI D_01F26A00;
+extern volatile FloatInt D_1137700;
+extern FloatInt D_01F26A00;
 extern volatile s32 D_01F26A08;
 extern s32 D_01F26928, D_01F26930;
 extern u8 D_127AA80[];
-extern Q16 D_01F26940;
+extern QuadWord D_01F26940;
 extern s32 D_3D2FD8, D_3D2FD0, D_01F26900, D_3D2D50, D_3D2D58;
 void FcRead(s32 *, u8 *);
 s32 FcGetFileSize(s32 *);
@@ -45,14 +44,14 @@ void EvSubPictureLayer(s32, s32, s32, s32, s32);
 s32 EvSubItemGet();
 void shCharacterPlayerModelToPlayable();
 void vcReturnPreAutoCamWork();
-int SeCallPos(int sd_no, float volume, Q16 *pos, int status);
+int SeCallPos(int sd_no, float volume, QuadWord *pos, int status);
 
 s32 func_01F255A0(void) {
     s32 play;
     s32 st;
-    Q16 q;
-    Q16 *p;
-    Q16 *s;
+    QuadWord q;
+    QuadWord *p;
+    QuadWord *s;
 
     play = 0;
     st = D_1137720;

@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { s32 w[4]; u64 d[2]; u128 q; } Q;
-extern Q D_0064EFB0[]; void d1cSend(void *);
+extern QuadInt D_0064EFB0[]; void d1cSend(void *);
 void sh2gfw_Black_Clear(void) {
     D_0064EFB0[0].w[0] = 0x10000003;
     D_0064EFB0[0].w[1] = 0;

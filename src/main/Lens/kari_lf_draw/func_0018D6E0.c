@@ -1,13 +1,12 @@
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { float x, y, z, w; } V __attribute__((aligned(16)));
-typedef struct { int x, y, z, w; } I __attribute__((aligned(16)));
-extern V D_002D7640;
+extern Vec4XyzwA D_002D7640;
 extern struct { long v; } D_0104CA60;
 void sceVif1PkOpenGifTag(void *, u128);
 void sceVif1PkAddGsData(void *, long);
 void sceVif1PkCloseGifTag(void *);
-void shLensFlareSpriteAddPacketGif(void *p, I a, I b, I c, V d, V e) {
-    V q;
+void shLensFlareSpriteAddPacketGif(void *p, IntXyzwA a, IntXyzwA b, IntXyzwA c, Vec4XyzwA d, Vec4XyzwA e) {
+    Vec4XyzwA q;
     float w;
     float s0;
     float t0;

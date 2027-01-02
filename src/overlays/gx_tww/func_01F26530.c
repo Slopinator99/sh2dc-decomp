@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -9,7 +10,6 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-typedef struct { __int128 v; } Q16;
 extern volatile s32 demo_number;
 extern volatile s32 D_1144FB8;
 extern volatile s32 D_10F6B90;
@@ -20,7 +20,7 @@ extern volatile u32 D_113786C;
 extern volatile u32 D_113785C;
 extern volatile s32 D_01F2EA28, D_01F2EA18, D_01F2E1C4, D_01F2E1F4;
 extern f32 D_12361F4, D_1137BAC;
-extern Q16 D_01F2E220, D_01F2E230, D_01F2E240;
+extern QuadWord D_01F2E220, D_01F2E230, D_01F2E240;
 extern s32 D_3D2B08, D_01F2E100, D_3D2B38, D_01F2E1C0, D_01F2E1F0;
 void gameWaitLoadAll();
 void playerSetEventFlag4000();
@@ -28,7 +28,7 @@ void playerRequestEventAnime();
 void EvSubMovieReady();
 s32 EvSubMovieStart();
 s32 movieGetLastExitStatus();
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 void EvSubMovieEnd();
 void ScreenEffectFadeStart(s32, f32);
 void CharaAdminPlayableDisplay();
@@ -47,11 +47,11 @@ s32 func_01F26530(void) {
     s32 show;
     s32 r;
     s32 st;
-    Q16 q30;
-    Q16 q40;
-    Q16 *p30;
-    Q16 *p40;
-    Q16 *s;
+    QuadWord q30;
+    QuadWord q40;
+    QuadWord *p30;
+    QuadWord *p40;
+    QuadWord *s;
 
     show = 0;
     demo_number = 0x15;

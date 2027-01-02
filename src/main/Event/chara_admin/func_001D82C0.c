@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C5030 */
+#include "types.h"
 #include "version.h"
 #include "stage_data.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V; typedef struct E E; struct E { s32 x0, x4; u8 p8[8]; s16 x10; u8 p12[14]; V pos; u8 p30[0x140]; s32 x170; u8 p174[0x68]; E *next; }; typedef struct { s16 x0, x2, x4, x6; u8 p8[8]; V pos, rot; } Qa; typedef struct { f32 x0, x4; s16 x8, xA; u32 xC; } Ra; typedef struct { u8 p[0xC]; Ra *r; Qa *q; Enemy_List *t; u8 p18[0x10]; s32 x28; } Mp; typedef struct { u8 p[0x20]; V pos; } Pl;
 extern Mp *stage; extern u32 D_011377B0[]; extern Pl *D_003FF780; extern s32 D_01101BA4; extern u8 D_0123626C; s32 RoomNameJms(void); E *shCharacter_Manage_GetCharacterList(void); void shCharacter_Manage_Delete(E *, s32, s32); E *shCharacterGetSubCharacter(u16, s16); E *CharaWorkCreate(s16, s16, V *, V *, s32); void CharaDataDeleteOne(s32); s32 RoomName(s32, f32, f32); s32 evCheckItemRoute(s32, s32, s32); f32 CharToFloat2(s16 *); s32 CharaAdminEnemyEntryCheck(Enemy_List *, s32);

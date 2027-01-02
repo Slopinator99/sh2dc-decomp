@@ -6,12 +6,12 @@
 #define NULL ((void *)0)
 #include "asm_mark.h"
 #include "sub_character.h"
+#include "vector_types.h"
+#include "overlay_shared/overlay_types.h"
 #pragma opt_common_subs on
-typedef struct { s32 a; s32 pad[3]; } Req;
 typedef struct { f32 x, y, z; s32 w; } V3;
 extern volatile s32 D_01F27980;
-typedef union { f32 f; s32 i; } FI;
-extern FI D_01F27988;
+extern FloatInt D_01F27988;
 #define FD D_01F27988.f
 extern f32 D_01F27990;
 extern volatile u32 D_11377C8;
@@ -35,7 +35,7 @@ void EFCTSetRainDrop();
 
 void func_01F269A0(void) {
     V3 pos;
-    Req r;
+    EvDispList3 r;
     f32 t;
     f32 a, b;
     f32 s;

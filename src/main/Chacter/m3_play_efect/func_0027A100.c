@@ -1,8 +1,6 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { f32 vol; s8 frame, foot; } JSI; typedef struct { JSI a[4]; } __attribute__((aligned(16))) JSI4; typedef struct { f32 v[4]; } __attribute__((aligned(16))) V4; typedef struct { s32 p[2]; u32 x8; } Mt;
 extern JSI4 D_003A68C0; extern V4 D_003A68E0, D_003A68F0, D_003A6900, D_003A6910, D_003A6920, D_003A6930, D_003A6940, D_003A6950;
 extern void *D_003FF780; extern u8 D_003FF7F1, D_003FF7F9, D_003FFCAC, D_003FFCBC, D_003FFC10[4]; extern s32 obj_outdoor_skelton, D_003FFA00, D_003FF8B4; extern Mt *D_003FF9F0, *D_003FFA30; extern u32 D_011377EC;

@@ -1,29 +1,29 @@
 /* RoomEffect14_Draw: a name of ours, the original name is not known */
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { float x, y, z, w; } V __attribute__((aligned(16)));
 typedef struct { float m[4][4]; } M __attribute__((aligned(16)));
 typedef struct { char *cur; } Pk;
-extern V D_01F1D1A0, D_003AE2B0, D_003AE250[];
-extern V D_003AE290;
+extern Vec4XyzwA D_01F1D1A0, D_003AE2B0, D_003AE250[];
+extern Vec4XyzwA D_003AE290;
 extern M D_003AE2A0;
 Pk *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(M *); void sceVu0UnitMatrix(M *); void sceVu0TransMatrix(M *, M *, M *);
 void sceVu0MulMatrix(M *, M *, M *); void effectGetWorldScreenMatrixA(M *); void HH_Vif1PacketBuffer_GifTag_Open(void);
-void sceVu0FTOI0Vector(V *, V *); void HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open(void); void sceVif1PkOpenGifTag(Pk *, u128);
-void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_forTriangleStrip(V *, V *, M *, M *, V *); float HH_ClassWrapper_FogParameter_A_Get(void); float HH_ClassWrapper_FogParameter_B_Get(void);
+void sceVu0FTOI0Vector(Vec4XyzwA *, Vec4XyzwA *); void HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open(void); void sceVif1PkOpenGifTag(Pk *, u128);
+void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_forTriangleStrip(Vec4XyzwA *, Vec4XyzwA *, M *, M *, Vec4XyzwA *); float HH_ClassWrapper_FogParameter_A_Get(void); float HH_ClassWrapper_FogParameter_B_Get(void);
 float HH_ClassWrapper_Float_Clamp(float, float, float); int fptoui(float); void sceVif1PkCloseGifTag(Pk *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
 int RoomEffect14_Draw(void) {
     Pk *pk;
-    V *tbl;
+    Vec4XyzwA *tbl;
     unsigned int i;
-    V q;
+    Vec4XyzwA q;
     M m0;
     M m1;
     M m2;
-    V out;
-    V t;
-    V v;
+    Vec4XyzwA out;
+    Vec4XyzwA t;
+    Vec4XyzwA v;
     float f;
     int c;
     pk = HH_Vif1Packet_Current_Get();

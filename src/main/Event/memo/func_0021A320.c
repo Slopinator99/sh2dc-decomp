@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern s32 D_011444C0; extern s8 D_01137C38[]; typedef struct { s16 x, y; } P2; typedef struct { s16 x0, y0, x1, y1; } P4; extern P2 D_00375290[][4]; extern P4 D_00375170[][4]; void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PicDraw_Data *);
+extern s32 D_011444C0; extern s8 D_01137C38[]; extern ShortXy D_00375290[][4]; extern ShortRect D_00375170[][4]; void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PicDraw_Data *);
 void MemoPictureLayerDrawGuruguru(void) {
     PicDraw_Data pic;
     s32 i;

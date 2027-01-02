@@ -1,18 +1,16 @@
 /* CFLAGS: -O2,p */
 /* shGetJamesLightPos_Calc_Reverse (src/Chacter/m3_rpjames.c, beta debug symbols) */
-typedef struct {
-    float v[4];
-} Vec4;
+#include "vector_types.h"
 extern int D_011F5318;
 extern float D_011F5320;
-extern Vec4 D_003FF820;
-extern Vec4 D_003FF830;
-extern Vec4 D_003FF840;
-extern Vec4 D_003FF850;
-extern Vec4 D_003FF860;
-extern Vec4 D_003FF870;
-extern Vec4 D_003FF880;
-extern Vec4 D_003FF890;
+extern FloatVec4 D_003FF820;
+extern FloatVec4 D_003FF830;
+extern FloatVec4 D_003FF840;
+extern FloatVec4 D_003FF850;
+extern FloatVec4 D_003FF860;
+extern FloatVec4 D_003FF870;
+extern FloatVec4 D_003FF880;
+extern FloatVec4 D_003FF890;
 
 void shGetJamesLightPos_Calc_Reverse(void) {
     switch (D_011F5318) {

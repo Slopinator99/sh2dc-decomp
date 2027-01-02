@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -8,19 +9,17 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-typedef struct { __int128 v; } Q16;
-typedef union { f32 f; s32 i; } FI;
 extern volatile s32 demo_number;
 extern volatile s32 D_1144FB8;
-extern FI D_1137700;
+extern FloatInt D_1137700;
 extern f32 D_01F2C390;
 extern s32 D_01F2C35C, D_01F2C3A4;
-extern Q16 D_01F2C3D0, D_01F2C3F0;
+extern QuadWord D_01F2C3D0, D_01F2C3F0;
 extern s32 D_01F2C360, D_01F2C370, D_01F2C3E0, D_01F2C3A0, D_01F2C400, D_11C1E80;
 void ConnectCharaWorkAdminOut(s32);
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 void DramaDemoFade();
 void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
 void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -39,8 +38,8 @@ void PlayerEventMoveCancel();
 
 s32 func_01F25840(void) {
     s32 st;
-    Q16 q;
-    Q16 *p;
+    QuadWord q;
+    QuadWord *p;
 
     demo_number = 5;
     ConnectCharaWorkAdminOut(0);

@@ -2,25 +2,21 @@
 /* Object_Motion_00 (src/Effect2/hh_class_dust_00.c, beta debug symbols, exact) */
 #include "types.h"
 #include "Effect2/hh_class_dust_00.h"
+#include "vector_types.h"
 
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Key;
 extern f32 D_0039AC00;
 extern f32 D_0039AC08;
 extern f32 D_0039AC10;
 extern f32 D_0039AC18;
-extern Key D_0039AC20[];
+extern Vec3Xyz D_0039AC20[];
 
 #pragma usefloatacc on
 u32 Dust00_Object_Motion_00(HH_Object_Dust_00 *a) {
     f32 a0;
     f32 b1;
     f32 a1;
-    Key *k;
+    Vec3Xyz *k;
     f32 b0;
     f32 nx;
     u32 i;

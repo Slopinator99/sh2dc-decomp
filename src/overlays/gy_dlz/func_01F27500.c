@@ -1,12 +1,12 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { f32 x, y, z, w; } V4;
-typedef struct { u8 pad[0x20]; f32 x, y, z; } Pl;
 extern volatile s32 D_3FF780;
-#define PLP ((Pl *)D_3FF780)
+#define PLP ((PlayerPosXyz *)D_3FF780)
 extern f32 D_01F287B0; /* radius */
 extern f32 D_01F287B4; /* radius speed */
 extern f32 D_01F287B8; /* angle */
@@ -19,13 +19,13 @@ f32 shRandF(void);
 f32 shAngleRegulate(f32);
 f32 shSinF(f32);
 f32 shCosF(f32);
-void Se3dControl(s32, f32, V4 *);
-int SeCallPos(int sd_no, float volume, V4 *pos, int status);
+void Se3dControl(s32, f32, Vec4Xyzw *);
+int SeCallPos(int sd_no, float volume, Vec4Xyzw *pos, int status);
 
 void func_01F27500(void) {
-    V4 pos;
+    Vec4Xyzw pos;
     f32 t;
-    Pl *p;
+    PlayerPosXyz *p;
 
     if (Se3dPlayCheck(0x9C78) != 0) {
         f32 vol;

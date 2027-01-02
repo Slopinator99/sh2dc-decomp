@@ -1,5 +1,4 @@
 #include "sub_character.h"
-typedef void (*F)(void *, int, int, int);
 void shGetEnemyIKEAttackPos(SubCharacter *, int, int, int);
 void shGetEnemyMKNAttackPos(SubCharacter *, int, int, int);
 void shGetEnemyPAPAttackPos(SubCharacter *, int, int, int);

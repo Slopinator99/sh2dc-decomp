@@ -1,9 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
 /* isinf (newlib): named after the public library source */
 #include "types.h"
+#include "newlib/fdlibm_types.h"
 
 /* newlib isinf */
-typedef union { f64 value; struct { u32 lsw; u32 msw; } parts; } ieee_double_shape_type;
 
 s32 isinf(f64 x)
 {

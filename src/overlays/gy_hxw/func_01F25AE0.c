@@ -1,10 +1,10 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define PP (*(f32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-typedef struct { __int128 v; } Q16;
 void FcRead();
 s32 charaDataRead();
 void fsSync();
@@ -16,18 +16,18 @@ void sh2gfw_Set_FilterBlur();
 s32 DramaDemoMain();
 void sh2gfw_Reset_FilterCommand();
 void shCharacterPlayerModelToPlayable();
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 void vcReturnPreAutoCamWork();
 extern s32 D_127AA80;
 extern s32 D_3D33E0;
 extern s32 D_3D33E8;
 extern s32 D_01F27830;
-extern Q16 D_01F27860;
+extern QuadWord D_01F27860;
 
 s32 func_01F25AE0(void) {
-    Q16 q;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord q;
+    QuadWord *src;
+    QuadWord *pq;
     s32 temp_v1;
     s32 *b;
 

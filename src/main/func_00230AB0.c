@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* mcSaveMenuStep: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
 #include "mc_2001.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { u8 p0; u8 no; u8 p2, p3, p4; u8 flag; u16 h6; s32 x8; s32 xC; u8 p10[MC_ENTRY_PAD]; } McSave;
 typedef struct { u8 pad[MC_START]; McSave save[3][1485]; u8 pad2[MC_AT(0x2B37A) - MC_START - 3 * 1485 * MC_ENTRY]; s8 x2B37A, x2B37B; u8 pad3[MC_AT(0x2B3A8) - MC_AT(0x2B37C)]; s16 x2B3A8[2]; u8 p3[2]; s8 x2B3AE[2]; u8 p4; s8 x2B3B1[2][99]; u8 p5[(MC_AT(0x2B4DD) - MC_AT(0x2B3B1)) - 198]; s8 x2B4DD[2]; u8 p5b[MC_AT(0x2B4E8) - MC_AT(0x2B4DF)]; s32 x2B4E8, x2B4EC; u8 p5d[MC_AT(0x2B4F6) - MC_AT(0x2B4F0)]; s16 x2B4F6[2]; u8 p5c[2]; s16 x2B4FC[2]; u8 p6[4]; s16 x2B504; s8 x2B506; s8 x2B507, x2B508; s8 x2B509; s8 x2B50A; s8 x2B50B; s8 x2B50C; s8 x2B50D, x2B50E; u8 p8; f32 x2B510; } McWork;
 extern McWork *D_011F3300; extern s32 D_011F3310; extern s8 D_011F3314, D_011F3316; extern u8 MemShare_gp_data_buf; extern u16 D_012361EA; typedef struct { s32 x80, x84, x88, x8C, x90, x94, x98, x9C; } Stp; extern Stp db_watch_point; extern s32 D_01101BA8;

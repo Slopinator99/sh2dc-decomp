@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 v[4]; } V; typedef struct { s32 type; s8 p4[0x3C]; f32 x40[4], x50[4], x60[4]; } Li;
+typedef struct { s32 type; s8 p4[0x3C]; f32 x40[4], x50[4], x60[4]; } Li;
 extern f32 D_004515C8, D_004515D0[4], D_004515E0[4][4], D_00451620[4][4], D_00451410[4][4], D_00451490[4][4], D_010F6CD0[4][4], D_002D2590[4], D_002D25A0[4], D_002D25B0[4], D_002D25C0[4], zero_fmatrix[4][4], D_002D2620[4], D_002D2630[4];
 void sceVu0CopyVector(f32 *, f32 *); void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]); Li *lightGetWork(s32); void sceVu0TransposeMatrix(f32 (*)[4], f32 (*)[4]); s32 CompareByIntensity(void *, void *); void qsort(void *, s32, s32, s32 (*)(void *, void *)); void sceVu0AddVector(f32 *, f32 *, f32 *); void sceVu0Normalize(f32 *, f32 *); f32 sceVu0InnerProduct(f32 *, f32 *); void sceVu0OuterProduct(f32 *, f32 *, f32 *);
-static inline void mkview(V *m, f32 *up, f32 *dir) {
+static inline void mkview(FloatVec4 *m, f32 *up, f32 *dir) {
     if (dir[0] == 0.0f && dir[1] == 0.0f && dir[2] == 0.0f) {
         dir[0] = 1.0f;
     }
@@ -27,8 +28,8 @@ void UpdateReflections(void) {
     s32 n;
     s32 i;
     Li *l;
-    V *p0;
-    V *p1;
+    FloatVec4 *p0;
+    FloatVec4 *p1;
     f32 *dir_y;
     f32 *dir_z;
 
@@ -70,8 +71,8 @@ void UpdateReflections(void) {
             q[11] = nhm[2];
         }
         D_004515C8 = sceVu0InnerProduct(l->x60, D_002D2620);
-        p0 = (V *)D_004515E0;
-        p1 = (V *)D_00451620;
+        p0 = (FloatVec4 *)D_004515E0;
+        p1 = (FloatVec4 *)D_00451620;
         dir_y = vwm[1];
         mkview(p0, dir_y, nlm);
         mkview(p1, D_002D25A0, nhm);

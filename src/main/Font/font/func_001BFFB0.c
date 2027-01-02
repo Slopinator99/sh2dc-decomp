@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x20088]; s32 kind; } F; typedef struct { s16 a, b; } Sz;
-extern s8 D_01148FC0[]; extern Sz D_002E45A0[]; extern s32 D_01169048; extern u8 *D_002E45A8[];
+extern s8 D_01148FC0[]; extern ShortPair D_002E45A0[]; extern s32 D_01169048; extern u8 *D_002E45A8[];
 void fontSet(u16, u16, u16);
 void fontPrintDec(s32 num, s32 x, s32 y, s32 len, s32 flag) {
     s32 buf[10];

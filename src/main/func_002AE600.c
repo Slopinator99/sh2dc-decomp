@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
 /* sceFormat (libfileio): named after the public Sony SDK function that does the same */
 #include "types.h"
+#include "sce/fileio_types.h"
+#include "sce/sifrpc_types.h"
 
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
-typedef struct { s32 sem; s32 *res; s32 n; } Hd;
+extern SifRpcClient trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
 #define INIT if (!D_003B1240) sceFsInit();
 #define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;
@@ -20,5 +21,5 @@ extern s32 D_003B124C, D_003B11C0[], D_01F20880[], D_01F20890[]; s32 fsCheckVers
 #define CALL2(fn, size) (sceSifCallRpc(&trunk_drum, fn, 0, p, size, D_01F20840, 4, 0, 0) < 0)
 #define CHK if (!D_003B1240) { fsUnlock(); return -1; }
 #define FCHK if (!f || !f->x4) { fsUnlock(); return -9; }
-typedef struct { Hd h; char nm[0x400], nb[0x400]; u8 dt[0x400]; s32 xC0C; } Pk; extern Pk D_01F1FC00;
+typedef struct { FileIoHead h; char nm[0x400], nb[0x400]; u8 dt[0x400]; s32 xC0C; } Pk; extern Pk D_01F1FC00;
 s32 sceFormat(char *n, char *m, u8 *d, s32 len) { VARS s32 i; fsLock(14); INIT CP(p->nm, n) if (i == 0x400) p->nm[0x3FF] = 0; if (!m) p->nb[0] = 0; else { CP(p->nb, m) if (i == 0x400) p->nb[0x3FF] = 0; } if (len > 0x400) { fsUnlock(); return -7; } for (i = 0; i < len; i++) p->dt[i] = d[i]; p->xC0C = len; SEMA SET sceSifWriteBackDCache(&D_01F1FC00, 0xC10); if CALL(14, 0xC10) FAIL(DeleteSema, -11) END(-11) return ret; }

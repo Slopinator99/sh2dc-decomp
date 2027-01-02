@@ -2,6 +2,7 @@
 /* GSFilterExec4NextLoop (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 int sh2gfw_Get_FilterCommand();
 int filterIsActive();
@@ -14,14 +15,11 @@ unsigned int sh2gfw_DeclimentLoopCounter();
 void Noise_and_FontDraw();
 extern char D_002D4AA0[];
 void filterExec();
-typedef struct {
-    f32 x, y, z;
-} Vec3;
-extern Vec3 D_002E2D30;
+extern Vec3Xyz D_002E2D30;
 extern Q_WORDDATA D_00E764C0;
 
 void GSFilterExec4NextLoop(s32 arg0) {
-    Vec3 v;
+    Vec3Xyz v;
     Q_WORDDATA *w;
     Q_WORDDATA *pack;
 

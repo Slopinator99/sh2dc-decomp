@@ -1,12 +1,10 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 #pragma opt_common_subs on
-typedef union { f32 f; s32 i; } FI;
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
@@ -14,9 +12,9 @@ extern u32 D_11377E8;
 extern volatile u32 D_11378B4;
 extern u8 D_1236255;
 extern volatile s32 D_10F6B88;
-extern FI D_1137700;
-extern FI D_01F2A598;
-extern FI D_01F2A5A8;
+extern FloatInt D_1137700;
+extern FloatInt D_01F2A598;
+extern FloatInt D_01F2A5A8;
 extern s32 D_01F2A5A0;
 extern s32 D_01F2A590;
 extern f32 D_01F2A5BC;
@@ -77,8 +75,8 @@ s32 func_01F255C0(void) {
     s32 ok;
     s32 s;
     s32 i;
-    V4 a;
-    V4 b;
+    QuadWordVec a;
+    QuadWordVec b;
 
     s = D_1137720;
     switch (s) {

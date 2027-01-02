@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { s32 w[4]; u64 d[2]; u128 q; } Q;
-extern Q D_01181300[], D_01181400[]; extern s32 dbg_font_uv[], D_002D60B0[];
+extern QuadInt D_01181300[], D_01181400[]; extern s32 dbg_font_uv[], D_002D60B0[];
 void sh2gfw_setREF_tagchain();
 void shDBG_InitFontEnv(void) {
-    Q *q[4];
+    QuadInt *q[4];
 
     *q = D_01181300;
     (*q)[0].w[0] = 0x10000007;

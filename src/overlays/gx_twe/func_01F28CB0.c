@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 void MakeScissorPacket();
 s32 DramaDemoNumber();
@@ -12,13 +13,12 @@ extern s8 D_1F2CF10[];
 extern s8 D_1F2C8D0[];
 extern s8 D_1F2C850[];
 extern s32 D_2D4AA0;
-typedef struct { s8 *cur; u8 pad[12]; } Pkt;
 #define W(a) (*(volatile s32 *)(a))
 #define D(a) (*(volatile u64 *)(a))
 
 void func_01F28CB0(void) {
-    Pkt p1;
-    Pkt p2;
+    OverlayPacket p1;
+    OverlayPacket p2;
     s32 i;
     s32 hi;
     s32 e;

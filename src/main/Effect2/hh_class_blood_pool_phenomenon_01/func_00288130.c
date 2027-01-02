@@ -2,22 +2,19 @@
 /* BloodPool01_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_blood_pool_phenomenon_01.h"
+#include "Effect2/hh_effect_types.h"
 
 f32 HH_MathWrapper_Sqrtf(f32);
 f32 asinf(f32);
 f32 sceVu0InnerProduct();
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x4];
-    /* 0x04 */ f32 y;
-} ImpactVector;
 s32 BloodPool01_Initialize(HH_Object_Blood_Pool_Phenomenon_01 *arg0, s32 arg1) {
     f32 var_f0;
-    ImpactVector *temp_s0;
+    ImpactHeight *temp_s0;
 
     (*(s32 *)&arg0->Timer) = 0;
-    temp_s0 = (ImpactVector *)((signed char *)(arg1 + 0x20));
+    temp_s0 = (ImpactHeight *)((signed char *)(arg1 + 0x20));
     var_f0 = asinf(temp_s0->y / HH_MathWrapper_Sqrtf(sceVu0InnerProduct(temp_s0, temp_s0)));
     if (var_f0 < 0.0f) {
         var_f0 = -var_f0;

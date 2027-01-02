@@ -1,15 +1,15 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 s32 RoomNameJms(void);
 void EvDispControlModelEntry();
 void EvDispControlModelExec();
 void sh2shd_add_map_to_shadow_off_work();
 void sh2shd_off_obj();
-typedef struct { s32 a; s32 pad[3]; } Req;
 
 void func_01F262C0(void) {
-    Req r;
+    EvDispList3 r;
     s32 v;
 
     r.a = 0;

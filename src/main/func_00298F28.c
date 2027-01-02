@@ -1,9 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
 /* __lshift (newlib): named after the public library source */
 #include "types.h"
+#include "newlib/bigint_types.h"
 
-typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
-struct _reent { u8 pad0[0x48]; struct _Bigint *_p5s; struct _Bigint **_freelist; };
+struct _reent { u8 pad0[0x48]; _Bigint *_p5s; _Bigint **_freelist; };
 _Bigint *_Balloc(struct _reent *ptr, s32 k);            /* _Balloc */
 void _Bfree(struct _reent *ptr, _Bigint *v);           /* _Bfree */
 _Bigint *__multadd(struct _reent *, _Bigint *, s32, s32); /* __multadd */

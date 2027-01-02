@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* DrawFlame (src/Effect/ef_flame.c, beta debug symbols, gap) */
+#include "Effect/ef_types.h"
 typedef struct {
     char pad0[0x10];
     short row;   /* 0x10 */
@@ -9,15 +10,12 @@ typedef struct {
     char pad1C[0x64];
 } Cycle;
 typedef struct {
-    char v[0x180];
-} Quad;
-typedef struct {
     char pad0[0x10];
     unsigned short num; /* 0x10 */
     char pad12[0x2E];
     float pos[4];       /* 0x40 */
     char pad50[4];
-    Quad *quad;         /* 0x54 */
+    EffectQuad *quad;         /* 0x54 */
 } EffObj;
 typedef struct {
     char pad0;
@@ -47,10 +45,10 @@ int flameHistoryDistance(int no);
 void RenewFlameSize(EffObj *o, FlameObj *f);
 void func_00218A20(int no, float *out);
 void EFCTThreeDWork(EffObj *o);
-void ClipFlameEffectObject(Quad *q);
+void ClipFlameEffectObject(EffectQuad *q);
 void EFCTTinyThreeDWorkFlame(unsigned int num, EffObj *o);
-void CalibrationZVal(unsigned short num, Quad *q);
-void TinyFlameZSort(int no, int num, Quad *q);
+void CalibrationZVal(unsigned short num, EffectQuad *q);
+void TinyFlameZSort(int no, int num, EffectQuad *q);
 void SetFlameSTValue(EffObj *o, FlameObj *f);
 void DrawPrimitive(EffObj *o);
 void DrawSparks(void *p);

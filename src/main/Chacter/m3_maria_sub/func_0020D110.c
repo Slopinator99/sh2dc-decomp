@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
 #include "sub_character.h"
+#include "vector_types.h"
 /* MariaSetHeight (src/Chacter/m3_maria_sub.c, beta debug symbols) */
-typedef struct {
-    float v[4];
-} Vec4;
 void clCheckHitEyesOnlyFloor(void *w, SubCharacter *o, float *a, float *b);
 void SCFreefallSwitch(SubCharacter *o, int a);
 float shGetDT(void); /* shGetDT */
@@ -12,7 +10,7 @@ extern unsigned char D_012361E0;
 extern char D_011C1B10[];
 extern int D_003FF980;
 extern float D_011C1B24;
-extern Vec4 D_011C1B30;
+extern FloatVec4 D_011C1B30;
 extern float D_011C1924;
 extern float D_003FF7A4;
 
@@ -49,7 +47,7 @@ void MariaSetHeight(SubCharacter *o) {
     clCheckHitEyesOnlyFloor(D_011C1B10, o, a, b);
     if (D_003FF980 == 1) {
         o->grnd_height = D_011C1B24;
-        (*(Vec4 *)&o->grnd_normal) = D_011C1B30;
+        (*(FloatVec4 *)&o->grnd_normal) = D_011C1B30;
     }
     D_011C1924 = o->grnd_height;
     if (D_011C1924 <= o->pos.y) {

@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p --tu-context */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+#include "vector_types.h"
 extern s16 D_01180CB4; extern f32 D_01180CB8; extern u64 *D_0064D810; f32 shGetDT(void); s32 fptosi(f32); s32 menuToGsX(s32); s32 menuToGsY(s32); void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, u64);
-typedef union { u64 d; f64 f; } PkU;
-#define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#define PK(x) { u64 v_; DoubleBits *p_; u64 w_ = (v_ = (x)); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #define V3(x, y, z) ((u64)menuToGsX(x) | ((u64)menuToGsY(y) << 16) | ((u64)menuToGsX(z) << 32))
 #define VT(x, y) PK(V3(x, y, 0) | 0x0100000000000000LL)
 #define VG(x, y) { u64 q_ = V3(x, y, 0); u64 k_ = 0x0100000000000000LL; PK(q_ | k_); }

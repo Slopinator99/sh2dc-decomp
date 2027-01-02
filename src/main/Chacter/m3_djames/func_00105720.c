@@ -1,31 +1,23 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
-typedef struct S {
-    char pad[0x280];
-    int f280;
-    char pad2[0x310 - 0x284];
-    int f310;
-} S;
+#include "Chacter/anime_types.h"
 
-typedef struct E {
-    int a, b, c;
-} E;
 
-extern E wall_pos[];
+extern HumanAnimeRow wall_pos[];
 extern int D_002CFFA0[];
 extern int D_002D0290[];
 
-void SCAnimeTypeSwitch(S *, int);
-int shCharacterGetModelID(S *);
-int shCharacterGetAnimeAdrForDrama(S *, int);
-int shCharacterGetClusterAnimeAdr(S *);
-void shCharacterAnimeSet(S *, int, int, void *, int);
-void shCharacterClusterAnimeSet(S *, int);
+void SCAnimeTypeSwitch(HumanAnimeChara *, int);
+int shCharacterGetModelID(HumanAnimeChara *);
+int shCharacterGetAnimeAdrForDrama(HumanAnimeChara *, int);
+int shCharacterGetClusterAnimeAdr(HumanAnimeChara *);
+void shCharacterAnimeSet(HumanAnimeChara *, int, int, void *, int);
+void shCharacterClusterAnimeSet(HumanAnimeChara *, int);
 void shCharacterDramaAnimeExecMain(void *);
 void ClusterAnimeExec(int, void *, void *);
 
-int shCharacterHumanDJAMESAnimeSet(S *a0, int a1) {
-    E *p;
+int shCharacterHumanDJAMESAnimeSet(HumanAnimeChara *a0, int a1) {
+    HumanAnimeRow *p;
 
     short m = shCharacterGetModelID(a0);
 

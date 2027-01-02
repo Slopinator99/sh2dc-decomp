@@ -1,8 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 s32 RoomNameJms(void);
 void CharaDataLoadDemo();
 s32 CharaWorkCreate();
@@ -12,8 +11,8 @@ extern s32 D_01F26660;
 extern s32 D_01F26680;
 
 void func_01F25D50(void) {
-    V4 v;
-    V4 *pv;
+    QuadWordVec v;
+    QuadWordVec *pv;
 
     if (RoomNameJms() == 0x90 && ((*(volatile u32 *)0x011377DC >> 26) & 1)) {
         CharaDataLoadDemo(&D_01F26AC0, 0);

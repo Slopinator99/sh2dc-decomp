@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
 /* fontMakeWidePacket: a name of ours, the original name is not known */
+#include "types.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { u16 x, y, w, h, u, v; u32 c0, c1; } Chr;
 extern char D_01148FC0[]; extern s32 oddeven, D_01169068, D_0116A570, D_0116A568, D_0116A56C; extern s16 D_011699EE, D_011699EC, D_01169080;
 extern u64 *D_0064D80C, *D_0116A564; extern u64 D_01169040; extern Chr *D_01169F20; extern WFONT_STREAM_DATA *D_01169F24; extern u32 D_01169054[];

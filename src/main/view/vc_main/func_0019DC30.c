@@ -6,49 +6,6 @@
 #include "stage_data.h"
 
 #define NULL ((void *)0)
-typedef struct _anon_anime_0 _anon_anime_0;
-typedef struct _anon_anime_1 _anon_anime_1;
-typedef union _anon_bg_chara_1 _anon_bg_chara_1;
-typedef struct _anon_bg_chara_2 _anon_bg_chara_2;
-typedef struct _anon_bg_chara_5 _anon_bg_chara_5;
-typedef union _anon_hh_class_wrapper_3 _anon_hh_class_wrapper_3;
-typedef Stage_Draw Stage_Draw;
-union _anon_bg_chara_1
-{
-	_CL_VHIT_WALL wall;
-	_CL_VHIT_CHARA chara;
-};
-struct _anon_bg_chara_5
-{
-	float d[4][4];
-};
-struct _anon_bg_chara_2
-{
-	float x;
-	float y;
-	float z;
-	float w;
-};
-struct _anon_anime_1
-{
-	float x;
-	float y;
-	float z;
-	float w;
-};
-typedef unsigned short _VC_FLAGS;
-union _anon_hh_class_wrapper_3
-{
-	unsigned char data[16];
-	_VC_CHASE_CAM_PARAM chs;
-	_VC_SETTLE_CAM_PARAM stl;
-	_VC_FIX_ANG_CAM_PARAM fix;
-	_VC_LOCUS_CIRCLE_CAM_PARAM cir;
-};
-struct _anon_anime_0
-{
-	float d[4][4];
-};
 int PlayerSearchVIewButtonCheck();
 float shAtan2(float, float);
 void vcSetTHROUGH_DOOR_CAM_PARAM_in_VC_WORK();

@@ -2,10 +2,8 @@
 /* filterDrawGrid: a name of ours, the original name is not known */
 /* KR CFLAGS: -O2,p */
 /* E01 CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u32 w[4]; u64 d[2]; u128 q; } Q;
 typedef struct { s32 x0; s16 x4; s16 x6; s8 x8; } St;

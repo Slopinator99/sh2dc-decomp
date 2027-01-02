@@ -2,7 +2,6 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u8 *ch; s32 on; s8 p[0xC88]; } B;
 typedef struct { s32 unk0; u8 *unk4; s8 p[0xC88]; } M;
 extern M D_00E82D80[];
 typedef struct { u8 *a; s8 p[0xC8C]; } M4;

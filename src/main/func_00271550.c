@@ -2,6 +2,7 @@
 /* shadowGetParamByStage: a name of ours, the original name is not known */
 /* Per-stage/room shadow parameters (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 #include "version.h"
+#include "vector_types.h"
 typedef struct {
     short a;
     short level;        /* 0x02 */
@@ -21,17 +22,14 @@ typedef struct {
     float x34;          /* 0x34 */
     float x38;          /* 0x38 */
 } ShadowLight;
-typedef struct {
-    float v[4];
-} Vec4f;
 int sh2gfw_Check_JmsSpotOnOff(void);            /* sh2gfw_Check_JmsSpotOnOff */
-void vwGetViewPosition(Vec4f *v);       /* vwGetViewPosition */
+void vwGetViewPosition(FloatVec4 *v);       /* vwGetViewPosition */
 int isNear(float a, float b, float tol);
 
 void shadowGetParamByStage(ShadowParam *out, ShadowLight *l, int stage, int room) {
     float x;
     float z;
-    Vec4f v;
+    FloatVec4 v;
 
     if (stage > 0 && stage < 6) {
         out->range = 5000.0f;

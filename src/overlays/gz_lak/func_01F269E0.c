@@ -1,8 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 void CharaDataLoadDemo();
 s32 charaDataRead();
 void fsSync();
@@ -11,14 +10,14 @@ void charaSetPlayAnime10B();
 extern s32 D_01F273D0;
 extern s32 D_3D3360;
 extern s32 D_3D3378;
-extern Q16 D_01F27410;
+extern QuadWord D_01F27410;
 
 void func_01F269E0(void) {
-    V4 v;
-    Q16 q;
-    V4 *pv;
-    Q16 *src;
-    Q16 *pq;
+    QuadWordVec v;
+    QuadWord q;
+    QuadWordVec *pv;
+    QuadWord *src;
+    QuadWord *pq;
 
     if (!((*(volatile u32 *)0x011377DC >> 27) & 1)) {
         CharaDataLoadDemo(&D_01F273D0, 0);

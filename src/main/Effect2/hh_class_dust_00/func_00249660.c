@@ -4,22 +4,20 @@
 #include "Effect2/hh_class_dust_00.h"
 #include "sh2_types.h"
 #include "Chacter_Draw/clani.h"
+#include "vector_types.h"
 
 
-typedef struct {
-    float v[4];
-} Vec4;
 
 void Dust00_Object_Initialize(void);
-void Dust00_CalcLocation(float t, HH_Object_Dust_00 *p, ImpactQueue_Element *a, Vec4 *out);
+void Dust00_CalcLocation(float t, HH_Object_Dust_00 *p, ImpactQueue_Element *a, FloatVec4 *out);
 void Dust00_Object_Motion_00(HH_Object_Dust_00 *p, ImpactQueue_Element *a);
-void Dust00_Object_Draw(HH_Object_Dust_00 *p, ImpactQueue_Element *a, Vec4 *v);
+void Dust00_Object_Draw(HH_Object_Dust_00 *p, ImpactQueue_Element *a, FloatVec4 *v);
 
 unsigned int HH_Class_Dust_00(void *pBlock, ImpactQueue_Element *a) {
     unsigned int result = 1;
     HH_Object_Dust_00 *pThis = pBlock;
-    Vec4 v;
-    Vec4 w;
+    FloatVec4 v;
+    FloatVec4 w;
 
     switch ((*(int *)(float *)&pThis->Step)) {
     case 0:

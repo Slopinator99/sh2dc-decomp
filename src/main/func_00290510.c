@@ -1,11 +1,9 @@
 /* CFLAGS: -O2,p */
 /* nowLoadingMakePacket: a name of ours, the original name is not known */
 /* RODATA: 0x3C9EC0 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
-typedef int u128 __attribute__((mode(TI))); typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V; typedef struct { u8 p[0x20]; } Pk; typedef struct { u128 q; } Q1;
+#include "types.h"
+typedef int u128 __attribute__((mode(TI))); typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V; typedef struct { u8 p[0x20]; } Pk; 
 extern Pk D_01F1D140; extern Pk D_01F1CD40; extern V D_003AC660; extern V D_003AC6B0, D_01F1CCE0, D_01F1CCF0, D_01F1CD00, D_01F1CD30, D_003AC6C0, D_01F1CD20; extern f32 D_01F1CCC0, D_01F1CCC8, D_01F1CD10, D_003AC6D0; extern s32 D_01F1CCD8, D_01F1CCD0;
 void sceVif1PkInit(Pk *, Pk *); void sceVif1PkCnt(Pk *, s32); void sceVif1PkOpenDirectCode(Pk *, s32); void sceVif1PkOpenGifTag(Pk *, u128); void sceVif1PkAddGsAD(Pk *, s32, u64); void sceVu0CopyVector(V *, V *); s32 rand(void); f32 fmodf(f32, f32); void sceVu0AddVector(V *, V *, V *); s32 nowLoadingDrawPlane(V *, V *, s32, f32, f32); void sceVif1PkCloseGifTag(Pk *); void sceVif1PkCloseDirectCode(Pk *); void sceVif1PkEnd(Pk *, s32); void sceVif1PkTerminate(Pk *);
 static inline f32 norm(f32 a) { f32 r; if (a > 0.0f) { r = fmodf(a, 6.2831855f); if (r > 3.1415927f) r -= 6.2831855f; } else { r = fmodf(a, -6.2831855f); if (r < -3.1415927f) r += 6.2831855f; } return r; }

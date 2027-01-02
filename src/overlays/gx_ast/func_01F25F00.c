@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
-typedef struct { s32 a; s32 pad[3]; } Req;
 extern volatile u32 D_11377B0;
 extern volatile u32 D_11377C0;
 extern volatile u32 D_11377F0;
@@ -15,7 +15,7 @@ f32 Se2dManageDataTimer(s32, s32);
 void Se2dManageDataVolumeChange(s32, f32);
 
 void func_01F25F00(void) {
-    Req r;
+    EvDispList3 r;
     u32 f;
     f32 v;
     f32 g;

@@ -1,13 +1,11 @@
 /* CFLAGS: -O2,p */
 /* optionScreenPosStep: a name of ours, the original name is not known */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+#include "vector_types.h"
 extern s8 D_011C17B0; extern s16 D_011C17B8; extern u8 D_011C17BA; extern f32 D_011C17BC; extern s16 D_011C17C0; extern u8 D_011C17CC, D_011C17CD; extern s16 D_011C1892, D_011C1894; extern s8 D_01236257, D_01236258; extern u64 *D_0064D810;
 s32 shPadGetTrigger(s32, u64); s32 shPadGetRepeat(s32, u64); void fade_in(void); s32 SeCall(s32, f32, s32); void mcSetSystemDataValid(void); u8 fade_out(u8); void dispSetPosition(s32, s32); void allow_u(s32, s32); void allow_d(s32, s32); void allow_l(s32, s32); void allow_r(s32, s32);
 s32 menuToGsX(s32); s32 menuToGsY(s32); void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, u64);
-typedef union { u64 d; f64 f; } PkU;
-#define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#define PK(x) { u64 v_; DoubleBits *p_; u64 w_ = (v_ = (x)); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #define F0 0xFF00000000000000LL
 #define VT(x, y) PK((u64)menuToGsX(x) | ((u64)menuToGsY(y) << 16) | ((u64)menuToGsX(0) << 32) | F0)
 static inline u64 or2(u64 a, u64 b) { return a | b; }

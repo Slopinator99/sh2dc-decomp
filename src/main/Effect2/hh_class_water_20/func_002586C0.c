@@ -4,21 +4,19 @@
 #include "Effect2/hh_class_water_20.h"
 #include "sh2_types.h"
 #include "Chacter_Draw/clani.h"
+#include "vector_types.h"
 
 
-typedef struct {
-    float v[4];
-} Vec4;
 
 void Water20_Object_Initialize(void);
-void Water20_CalcLocation(float t, HH_Object_Water_20 *p, ImpactQueue_Element *a, Vec4 *out);
+void Water20_CalcLocation(float t, HH_Object_Water_20 *p, ImpactQueue_Element *a, FloatVec4 *out);
 void Water20_Object_Motion_00(HH_Object_Water_20 *p, ImpactQueue_Element *a);
-void Water20_Object_Draw(HH_Object_Water_20 *p, ImpactQueue_Element *a, Vec4 *v);
+void Water20_Object_Draw(HH_Object_Water_20 *p, ImpactQueue_Element *a, FloatVec4 *v);
 
 unsigned int HH_Class_Water_20(void *pBlock, ImpactQueue_Element *a) {
     unsigned int result = 1;
     HH_Object_Water_20 *pThis = pBlock;
-    Vec4 v;
+    FloatVec4 v;
 
     switch ((*(int *)(float *)&pThis->Step)) {
     case 0:

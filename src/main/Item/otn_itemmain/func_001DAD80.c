@@ -1,14 +1,13 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "vector_types.h"
+#include "Item/item_types.h"
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-typedef struct { f32 x, y, z, w; } V4; typedef struct { V4 v[4]; } Q4;
+typedef struct { Vec4Xyzw v[4]; } Q4;
 typedef struct { u8 x70, x71, x72, x73; s16 x74, x76, x78, x7A; f32 x7C; s16 x80, x82; u8 x84, x85, x86, x87; u8 p2[8]; Q4 cur; Q4 h[7]; s16 xC90, xC92, xC94; f32 xC98; u8 p3[0xCB8 - 0xC9C]; f32 xCB8, xCBC; u8 xCC0; f32 xCC4[V2001(10, 8)]; s16 xCEC, xCEE, xCF0; u8 p5[0xD00 - 0xCF2]; u8 xD00, xD01, xD02, xD03, xD04, xD05, xD06, xD07; u8 p6[4]; u8 xD0C, xD0D, xD0E; u8 p7[9]; f32 xD18; } It;
-typedef struct { u8 b0, b1, b2, b3; f32 x4, x8, xC, x10; } E;
-extern It D_01180A70; extern E D_011803B0[]; extern u8 D_01137C89, D_0123626C, D_012361E5; extern u32 D_011377E4; extern s32 D_01101B88;
-s32 shPadGetPress(s32, u64); void item_fade_in(void); void item_examine_fade_out(void); void item_turn(void); void item_position(f32 *, f32 *, u8, f32 *); void itemDrawLargeChar(s32, s32, s32, s32, s32, f32); void itemDrawSmallChar(s32, s32, s32, s32, s32, f32); void look_hp(void); void set_position(s32); void sprite(void); void itemDrawNames(void); f32 shGetDT(void); void cur_step(void); void look_combine(void); void del_check(void); void look_command(s32); void item_allay(void); void look_zanzo(V4 *, V4 *, V4 *, V4 *); void lookline(Q4 *); void look_blackscr(s32); void item_fade_out(void);
+extern It D_01180A70; extern ItemNameRow D_011803B0[]; extern u8 D_01137C89, D_0123626C, D_012361E5; extern u32 D_011377E4; extern s32 D_01101B88;
+s32 shPadGetPress(s32, u64); void item_fade_in(void); void item_examine_fade_out(void); void item_turn(void); void item_position(f32 *, f32 *, u8, f32 *); void itemDrawLargeChar(s32, s32, s32, s32, s32, f32); void itemDrawSmallChar(s32, s32, s32, s32, s32, f32); void look_hp(void); void set_position(s32); void sprite(void); void itemDrawNames(void); f32 shGetDT(void); void cur_step(void); void look_combine(void); void del_check(void); void look_command(s32); void item_allay(void); void look_zanzo(Vec4Xyzw *, Vec4Xyzw *, Vec4Xyzw *, Vec4Xyzw *); void lookline(Q4 *); void look_blackscr(s32); void item_fade_out(void);
 #define G D_01180A70
 #if defined(VERSION_2001) && defined(VERSION_PAL)
 s32 fptosi(f32);

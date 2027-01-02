@@ -1,20 +1,20 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { s32 n; s32 pad[7]; } SL;
 extern volatile u32 D_11377D8;
 extern volatile u32 D_11377DC;
 extern volatile s32 D_01F29420;
 extern s32 D_01F27B40, D_01F27BE0, D_01F27D70, D_01F27F00, D_01F28090, D_01F28220, D_01F283B0, D_01F28540, D_01F286D0, D_01F28860, D_01F289F0, D_01F28B80;
 s32 RoomNameJms(void);
 void clAddDynamicWall(void *);
-void EvDispControlModelEntry(SL *, s32, s32);
-void EvDispControlModelExec(SL *);
+void EvDispControlModelEntry(EvDispListN7 *, s32, s32);
+void EvDispControlModelExec(EvDispListN7 *);
 
 void func_01F26CA0(void) {
-    SL st;
+    EvDispListN7 st;
     s32 n;
     u32 f;
 

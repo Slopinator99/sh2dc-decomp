@@ -1,24 +1,25 @@
 /* CFLAGS: -O2,p */
 /* shadowMakeRefTags: a name of ours, the original name is not known */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s16 h[8]; } H; typedef struct { f32 x, y, z, w; } F4; typedef union { F4 f; s16 h[8]; } U;
+typedef union { Vec4Xyzw f; s16 h[8]; } U;
 typedef struct { s8 p[0x60]; u32 *q; s8 p64[8]; s16 n; s16 p6E; } Pt; typedef struct { s8 p[0x84]; Pt *tab; } Man; typedef struct { s32 p; u32 *cur; } Pk;
 void shadowMakeRefTags(Man *m, Pk *pk, s8 *d) {
-    H hd;
+    Short8 hd;
     U u;
-    H h2;
+    Short8 h2;
     u32 *q;
     s16 n;
 
     q = pk->cur;
     n = -1;
-    hd = *(H *)d;
+    hd = *(Short8 *)d;
     d += 0x10;
     while (hd.h[2] != 0) {
         n++;
-        u.f = *(F4 *)d;
+        u.f = *(Vec4Xyzw *)d;
         m->tab[n].q = q;
         m->tab[n].n = u.h[2];
         q[0] = 0x30000001;
@@ -36,7 +37,7 @@ void shadowMakeRefTags(Man *m, Pk *pk, s8 *d) {
         q[11] = 0x11000000;
         q += 12;
         while (u.h[3] != 0) {
-            h2 = *(H *)d;
+            h2 = *(Short8 *)d;
             if (h2.h[1] == 5 || h2.h[1] == 6) {
                 q[0] = 0x30000001;
                 q[1] = (u32)d;

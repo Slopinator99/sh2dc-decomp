@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -9,11 +10,10 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-typedef union { f32 f; s32 i; } FI;
 extern volatile u32 D_11377CC;
 extern volatile u32 D_11378A0;
 extern volatile s32 D_1137710;
-extern FI D_01F27C08, D_01F27C10;
+extern FloatInt D_01F27C08, D_01F27C10;
 extern s32 D_11D1E80, D_01F27B10, D_3D2770, D_3D2778;
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();

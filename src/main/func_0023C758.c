@@ -1,8 +1,6 @@
 /* CFLAGS: -O0 */
 /* sd3dClearSamples: a name of ours, the original name is not known */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 asm void sd3dClearSamples(void) {
     .set noreorder
     srl        a0, a0, 3

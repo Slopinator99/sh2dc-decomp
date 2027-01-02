@@ -25,11 +25,6 @@ s32 menuToGsY(s32);
 void allow_l(s32, s32);
 void allow_r(s32, s32);
 static inline void P(register u64 x) { register u64 *p; p = D_0064D810; D_0064D810 = p + 1; asm { sd x, 0(p) } }
-typedef union 
-{
-  u64 d;
-  f64 f;
-} PkU;
 inline static s32 trg(s32 p, u64 m)
 {
   return shPadGetTrigger(p, m);

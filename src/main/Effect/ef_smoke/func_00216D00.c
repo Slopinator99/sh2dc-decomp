@@ -1,11 +1,9 @@
 /* CFLAGS: -O2,p */
 /* SetSmokeVertex (src/Effect/ef_smoke.c, beta debug symbols, exact) */
 #include "sh2_types.h"
-typedef struct {
-    float x, y, z;
-} Pos3;
+#include "vector_types.h"
 
-void SetSmokeVertex(float w, float h, Pos3 *c, Pos3 *o, EFCTVertexData *v) {
+void SetSmokeVertex(float w, float h, Vec3Xyz *c, Vec3Xyz *o, EFCTVertexData *v) {
     v[0].LocalPos[0] = o->x + (c->x + 0.5f * -w);
     v[0].LocalPos[1] = o->y + (c->y + 0.75f * -h);
     v[0].LocalPos[2] = c->z + o->z;

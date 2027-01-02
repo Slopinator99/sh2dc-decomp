@@ -1,13 +1,11 @@
 /* CFLAGS: -O2,p */
 /* dropShadowGetRectByDemo: a name of ours, the original name is not known */
 /* Per-room fog / draw-range parameters (called from 001ACB7C) */
-typedef struct {
-    float x, y, z, w;
-} Vec4f;
-extern Vec4f D_003A2640;
+#include "vector_types.h"
+extern Vec4Xyzw D_003A2640;
 float get_demo_frame(void);
 
-void dropShadowGetRectByDemo(Vec4f *out, int room, Vec4f *pos, float *dist) {
+void dropShadowGetRectByDemo(Vec4Xyzw *out, int room, Vec4Xyzw *pos, float *dist) {
     *out = D_003A2640;
     switch (room) {
     case 0:

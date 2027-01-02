@@ -1,11 +1,9 @@
 /* CFLAGS: -O2,p */
 /* mcLoadMenuStep: a name of ours, the original name is not known */
 /* RODATA: 0x003C8B10 0x003C8AF0 */
+#include "types.h"
 #include "version.h"
 #include "mc_2001.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef struct { u8 x0, x1, x2, x3, x4, x5, r[MC_ENTRY - 6]; } E; typedef struct { E e[1]; u8 p[MC_LIST - MC_ENTRY]; } Pl; typedef struct { u8 p0[MC_START]; Pl pl[2]; u8 p1[MC_AT(0x2B37A) - MC_START - 2 * MC_LIST]; s8 x2B37A, x2B37B; u8 p2[0x2C]; s16 x2B3A8[3]; s8 x2B3AE[3]; s8 x2B3B1[3][99]; u8 p3[14]; s32 x2B4E8, x2B4EC; u8 p4[12]; s16 x2B4FC[4]; s16 x2B504; s8 x2B506, x2B507, x2B508, x2B509, x2B50A, x2B50B; } Wk;
 extern Wk *D_011F3300; extern s32 D_011F3310; extern s8 D_011F3314; extern volatile s32 D_01101B84, D_01101B88, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 D_01101BA4, D_01101BA8; extern u8 MemShare_gp_data_buf;

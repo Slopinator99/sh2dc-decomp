@@ -1,6 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
+#include "Event/title_types.h"
 
 #pragma opt_common_subs on
 void playerSetEventFlag4000();
@@ -21,7 +23,6 @@ void ItemGet(s32);
 void SeCall(s32, f32, s32);
 void CharaWorkCreate(s32, s32, s32 *, s32 *, s32);
 void shCharacter_Manage_Delete(s32, s16, s32);
-typedef struct { s32 a[4]; s32 b[4]; } R;
 extern s32 D_3D2660, D_3D2668;
 extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
@@ -32,11 +33,10 @@ extern u32 D_11377C0;
 extern s32 D_11376E8, D_11376F0;
 extern u8 D_1236255;
 extern u8 D_01F28210, D_01F28218, D_01F28220;
-typedef union { f32 f; s32 i; } FU;
-extern FU D_1F28228[];
+extern FloatInt D_1F28228[];
 extern s32 D_01F27D70, D_01F27D80;
 extern s16 D_01F27D98[];
-extern R D_01F27DA0[];
+extern TitleColorPair D_01F27DA0[];
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)

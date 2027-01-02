@@ -2,25 +2,21 @@
 /* Object_Motion_00 (src/Effect2/hh_class_blood_04.c, beta debug symbols, exact) */
 #include "types.h"
 #include "Effect2/hh_class_blood_04.h"
+#include "vector_types.h"
 
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Key;
 extern f32 D_003A84B0;
 extern f32 D_003A84B8;
 extern f32 D_003A8508;
 extern f32 D_003A8510;
-extern Key D_003A8520[];
+extern Vec3Xyz D_003A8520[];
 
 #pragma usefloatacc on
 u32 Blood04_Object_Motion_00(HH_Object_Blood_04 *a) {
     f32 a0;
     f32 b1;
     f32 a1;
-    Key *k;
+    Vec3Xyz *k;
     f32 b0;
     f32 nx;
     u32 i;

@@ -2,9 +2,9 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; } V4 __attribute__((aligned(16)));
-static inline void cpv(register V4 *s, register V4 *d) {
+static inline void cpv(register Vec4XyzwA *s, register Vec4XyzwA *d) {
     asm {
         ASM_NOREORDER
         lq t7, 0(s)
@@ -12,9 +12,9 @@ static inline void cpv(register V4 *s, register V4 *d) {
         ASM_REORDER
     }
 }
-typedef struct { s32 id; s32 p4[3]; V4 pos; f32 vol; s16 room; u8 on, bank; s16 p28, x2A; f32 time; f32 fade; s32 p34[3]; } Se;
-extern Se D_010F1A70[4]; extern SubCharacter *D_003FF780; extern s32 D_01101B84, D_01101B88; extern V4 D_002E1C60;
-s32 RoomNameJms(void); void SeStop(s32); f32 shGetDT(void); s32 SeCallPosChange(s32, f32, V4 *, s32);
+typedef struct { s32 id; s32 p4[3]; Vec4XyzwA pos; f32 vol; s16 room; u8 on, bank; s16 p28, x2A; f32 time; f32 fade; s32 p34[3]; } Se;
+extern Se D_010F1A70[4]; extern SubCharacter *D_003FF780; extern s32 D_01101B84, D_01101B88; extern Vec4XyzwA D_002E1C60;
+s32 RoomNameJms(void); void SeStop(s32); f32 shGetDT(void); s32 SeCallPosChange(s32, f32, Vec4XyzwA *, s32);
 static inline f32 maxf(register f32 a, register f32 b) {
     asm {
         max.s a, a, b

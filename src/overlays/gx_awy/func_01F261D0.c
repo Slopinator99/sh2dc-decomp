@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
@@ -11,13 +12,11 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef struct { __int128 v; } Q16;
-typedef union { f32 f; s32 i; } FI;
-extern FI D_1137700;
+extern FloatInt D_1137700;
 extern volatile u32 D_11377BC;
 extern s32 D_3D26A0;
 extern s32 D_3D26A8;
-extern Q16 D_01F27930;
+extern QuadWord D_01F27930;
 void playerRequestEventAnime();
 s32 EvSubFileLoadAndFadeOut(s32, s32 *, s32 *);
 void ScreenEffectFadeStart(s32, f32);
@@ -32,9 +31,9 @@ s32 shPadGetTrigger(s32, u64);
 
 s32 func_01F261D0(void) {
     s32 temp_v1;
-    Q16 q;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord q;
+    QuadWord *src;
+    QuadWord *pq;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

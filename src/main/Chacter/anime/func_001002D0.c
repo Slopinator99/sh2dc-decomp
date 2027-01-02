@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3BD800 */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { f32 v[4]; } V4 __attribute__((aligned(16))); typedef struct { f32 m[4][4]; } M4 __attribute__((aligned(16)));
-typedef struct Sk { struct Sk *next; s32 type; s32 p8[2]; M4 m10; f32 pos[4]; M4 m60; f32 pos2[4]; V4 xB0; s8 pC0[0x20]; s8 xE0, xE1, xE2, xE3; s32 xE4; s8 pE8[8]; } Sk;
-f32 GetSF(u16 *); void sceVu0RotMatrix(M4 *, M4 *, V4 *); void sceVu0TransposeMatrix(M4 *, M4 *); extern M4 kt_unit_matrix;
+typedef struct { f32 m[4][4]; } M4 __attribute__((aligned(16)));
+typedef struct Sk { struct Sk *next; s32 type; s32 p8[2]; M4 m10; f32 pos[4]; M4 m60; f32 pos2[4]; FloatVec4A xB0; s8 pC0[0x20]; s8 xE0, xE1, xE2, xE3; s32 xE4; s8 pE8[8]; } Sk;
+f32 GetSF(u16 *); void sceVu0RotMatrix(M4 *, M4 *, FloatVec4A *); void sceVu0TransposeMatrix(M4 *, M4 *); extern M4 kt_unit_matrix;
 static inline f32 getf(u16 *p) {
     union { s32 i; f32 f; } u;
 
@@ -18,7 +19,7 @@ static inline f32 gets(u16 *p) {
     u.i = *(s16 *)p;
     return u.f;
 }
-static inline void itof12(register V4 *p) {
+static inline void itof12(register FloatVec4A *p) {
     asm {
         .set noreorder
         lqc2 vf4, 0(p)
@@ -27,7 +28,7 @@ static inline void itof12(register V4 *p) {
         .set reorder
     }
 }
-static inline void itof15(register V4 *p) {
+static inline void itof15(register FloatVec4A *p) {
     asm {
         .set noreorder
         lqc2 vf4, 0(p)
@@ -36,8 +37,8 @@ static inline void itof15(register V4 *p) {
         .set reorder
     }
 }
-static inline void rotmat(M4 *d, V4 *r) {
-    V4 v;
+static inline void rotmat(M4 *d, FloatVec4A *r) {
+    FloatVec4A v;
     M4 m;
 
     v.v[0] = -r->v[0];
@@ -47,8 +48,8 @@ static inline void rotmat(M4 *d, V4 *r) {
     sceVu0TransposeMatrix(d, &m);
 }
 void *shExec(void *anime, Sk *stp, s32 inter, s32 *ret) {
-    V4 rot;
-    V4 axis;
+    FloatVec4A rot;
+    FloatVec4A axis;
     Sk dummy;
     s32 bits;
     u16 *sp;
@@ -139,7 +140,7 @@ void *shExec(void *anime, Sk *stp, s32 inter, s32 *ret) {
                 }
                 goto next;
             case 4:
-                *(V4 *)stp->pos = *(V4 *)stp->pos2;
+                *(FloatVec4A *)stp->pos = *(FloatVec4A *)stp->pos2;
             next:
                 if (stp->type != 0) {
                     stp->pos2[0] = GetSF(sp);
@@ -178,7 +179,7 @@ void *shExec(void *anime, Sk *stp, s32 inter, s32 *ret) {
                 break;
             case 3:
                 if (inter == 0) {
-                    *(V4 *)stp->pos = *(V4 *)stp->pos2;
+                    *(FloatVec4A *)stp->pos = *(FloatVec4A *)stp->pos2;
                 }
                 goto rots;
             case 5:
@@ -195,7 +196,7 @@ void *shExec(void *anime, Sk *stp, s32 inter, s32 *ret) {
                     stp->pos[3] = 0.0f;
                     sp += 6;
                 }
-                *(V4 *)stp->pos2 = *(V4 *)stp->pos;
+                *(FloatVec4A *)stp->pos2 = *(FloatVec4A *)stp->pos;
                 goto rots;
             }
         }

@@ -1,12 +1,10 @@
 /* CFLAGS: -O2,p */
 /* battleSetHitSe: a name of ours, the original name is not known */
 /* RODATA: 0x3C1D80 */
+#include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef struct { u8 p[0x10]; f32 x10[4]; u8 q[0x12]; u8 x32; } B; s32 shRandI(void); void enSoundSetQueue(SubCharacter *, s32, f32, f32); void SeCallPos(s32, f32 *, s32, f32);
 #define R(n) ((shRandI() >> 10) % n)

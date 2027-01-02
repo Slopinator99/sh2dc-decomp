@@ -2,11 +2,10 @@
 #include "types.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
-typedef struct { s16 v[5]; } T5S;
-typedef struct { f32 v[5]; } T5F;
-extern T5S D_002D3940;
-extern T5F D_002D3950;
+extern Short5 D_002D3940;
+extern Float5 D_002D3950;
 s32 enGetMode(void);
 void enemySetTargetHuman(EnLOCAL_DATA *, s32);
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
@@ -18,8 +17,8 @@ s32 enCheckSleepIn(EnLOCAL_DATA *);
 void enSleepIn(EnLOCAL_DATA *);
 
 void enNSEInitData(EnLOCAL_DATA *dp) {
-    T5S a = D_002D3940;
-    T5F b = D_002D3950;
+    Short5 a = D_002D3940;
+    Float5 b = D_002D3950;
     s32 m = enGetMode();
     f32 s;
 

@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
 /* RODATA: 0x3C3850 */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef struct { u8 p[0x84]; s32 x84; } E; typedef struct { s16 a[8]; } Hd; extern SubCharacter *D_003FF780; extern s16 D_01136660, D_01136620, D_01136618, D_01136610, D_011367F0, D_011367E4, D_011367E8, D_011367EA, D_011367EE, D_011367F4; extern V2001S(s16, s16, s8) jms_added_flag; extern E *D_011367FC[]; extern s32 D_01101DE0; extern f32 D_01136650[4], D_01136640[4], D_01136630[4];
 s32 DramaDemoNumber(void); void get_map_id(s32 *, s32 *); s32 shadowIsTownStage(s32); s32 sh2gfw_Get_NightOrDay(void); void sh2gde_getspotParams_for_Shadow(f32 *, f32 *, f32 *); s32 shadowIsDemoOff(SubCharacter *, s32); void shadowAdjustLight(SubCharacter *, s16 *, f32 *, f32 *, s32, s32, s32); s32 shadowIsRoomOff(SubCharacter *, s32, s32); void shadowGetModeByDemo(s16 *, s32); void shadowGetModeByStage(s16 *, s32, s32, f32 *, f32 *); s32 shBattleHuggedHuman(void); s32 utilHeapMalloc(s32, s32); void utilHeapFree(E *); void shadowSetPartLight(E *, SubCharacter *, Hd *, u16, s16, s32, f32 *, f32 *, f32 *);

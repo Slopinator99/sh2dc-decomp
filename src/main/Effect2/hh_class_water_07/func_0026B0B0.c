@@ -1,16 +1,15 @@
 /* CFLAGS: -O2,p */
 /* Water07_Object_Initialize: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Initialize (src/Effect2/hh_class_water_07.c, beta debug symbols, exact) */
-typedef struct {
-    float v[4];
-} Vec4;
+#include "vector_types.h"
+#include "Effect2/hh_effect_types.h"
 typedef struct {
     char pad0[0x11];
     unsigned char c11;  /* 0x11 */
     char pad12[2];
     int x14;            /* 0x14 */
     char pad18[8];
-    Vec4 pos;           /* 0x20 */
+    FloatVec4 pos;           /* 0x20 */
     char pad30[0xD20];
     char buf0[0x640]; /* 0xD50 */
     char buf1[0x300]; /* 0x1390 */
@@ -22,12 +21,8 @@ typedef struct {
     void *p[7];       /* 0x22B8 */
     int n[7];         /* 0x22D4 */
 } WaterObj;
-typedef struct {
-    void *p;
-    char pad[0x8C];
-} WaterTbl;
-extern Vec4 D_0120E100;
-extern WaterTbl D_003A1570[];
+extern FloatVec4 D_0120E100;
+extern WaterTable D_003A1570[];
 extern void *D_003A1930;
 extern void *D_003A1934;
 extern void *D_003A1960;
@@ -40,10 +35,10 @@ extern void *D_003A19F0;
 extern void *D_003A19F4;
 extern void *D_003A1A20;
 extern void *D_003A1A24;
-void sceVu0CopyVector(Vec4 *dst, Vec4 *src);
+void sceVu0CopyVector(FloatVec4 *dst, FloatVec4 *src);
 
 int Water07_Object_Initialize(WaterObj *o) {
-    Vec4 t;
+    FloatVec4 t;
     unsigned int i;
 
     o->x14 = 0;

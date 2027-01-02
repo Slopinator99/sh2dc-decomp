@@ -1,23 +1,21 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
 #include "sub_character.h"
+#include "vector_types.h"
 /* shCharacterSetSaveData (src/Chacter/chara_saveinfo.c, beta debug symbols) */
-typedef struct {
-    float v[4];
-} V4;
 typedef struct {
     int x04;                /* 0x00 */
     int x08;                /* 0x04 */
     int x0C;                /* 0x08 */
     short x10;              /* 0x0C */
     short x12;              /* 0x0E */
-    V4 m0;                  /* 0x10 */
-    V4 m1;                  /* 0x20 */
-    V4 m2;                  /* 0x30 */
-    V4 m3;                  /* 0x40 */
+    FloatVec4 m0;                  /* 0x10 */
+    FloatVec4 m1;                  /* 0x20 */
+    FloatVec4 m2;                  /* 0x30 */
+    FloatVec4 m3;                  /* 0x40 */
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    V4 vE0;                 /* 0x50 */
-    V4 vF0;                 /* 0x60 */
+    FloatVec4 vE0;                 /* 0x50 */
+    FloatVec4 vF0;                 /* 0x60 */
 #else
     char pad50[0xC];
     float x5C;              /* 0x5C */
@@ -97,13 +95,13 @@ void shCharacterSetSaveData(SaveInfo *s) {
             s->chara[n].x0C = c->sub_st;
             s->chara[n].x10 = c->kind;
             s->chara[n].x12 = c->id;
-            s->chara[n].m0 = (*(V4 *)(ShVec4 *)&c->pos);
-            s->chara[n].m1 = (*(V4 *)(ShVec4 *)&c->rot);
-            s->chara[n].m2 = (*(V4 *)(ShVec4 *)&c->pos_spd);
-            s->chara[n].m3 = (*(V4 *)(ShVec4 *)&c->rot_spd);
+            s->chara[n].m0 = (*(FloatVec4 *)(ShVec4 *)&c->pos);
+            s->chara[n].m1 = (*(FloatVec4 *)(ShVec4 *)&c->rot);
+            s->chara[n].m2 = (*(FloatVec4 *)(ShVec4 *)&c->pos_spd);
+            s->chara[n].m3 = (*(FloatVec4 *)(ShVec4 *)&c->rot_spd);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-            s->chara[n].vE0 = (*(V4 *)(ShVec4 *)&c->b_pos);
-            s->chara[n].vF0 = (*(V4 *)(ShVec4 *)&c->b_rot);
+            s->chara[n].vE0 = (*(FloatVec4 *)(ShVec4 *)&c->b_pos);
+            s->chara[n].vF0 = (*(FloatVec4 *)(ShVec4 *)&c->b_rot);
 #else
             s->chara[n].x5C = D_011C1C7C;
             s->chara[n].x6C = D_011C1C80;

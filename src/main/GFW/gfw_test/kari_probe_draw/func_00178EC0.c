@@ -1,8 +1,6 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { f32 f[16]; } Sld; typedef struct { f32 f[12]; } Pld; typedef struct { f32 f[4]; } Lp; typedef struct { char *s[3]; } Sbb;
 typedef struct { u8 p0[5]; s8 x5, x6, x7, x8; u8 p1[0xA7]; } Ded;
 typedef struct { s16 x0, x2, x4; u8 p0[5]; s8 xB, xC, xD; u8 p1[2]; u8 x10, x11, x12, p2; s8 x14, x15; s16 x16, x18, x1A, x1C, p3; s32 x20; u8 x24, p4, x26, x27; s8 x28, x29; u8 x2A, x2B; s8 x2C, x2D; } Pfp;

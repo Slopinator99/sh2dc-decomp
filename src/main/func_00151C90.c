@@ -1,12 +1,9 @@
 /* enEDBSetAnime: a name of ours, the original name is not known */
 
 #include "enemy_work.h"
-typedef struct E {
-    unsigned short h;
-    short pad;
-} E;
+#include "Enemy/en_types.h"
 
-extern E D_002D3270[];
+extern EnAnimeRow D_002D3270[];
 
 void enAnimeRestart(EnLOCAL_DATA *, int);
 void enAnimeSet(EnLOCAL_DATA *, int, int);

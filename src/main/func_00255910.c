@@ -8,6 +8,7 @@
 #include "types.h"
 #include "Effect2/hh_class_water_01.h"
 #include "Effect2/hh_class_water_14.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 #define NULL ((void *)0)
@@ -22,13 +23,12 @@ void Water14_ClearWaves(int p0) {
 /* Object_Initialize */
 void sceVu0CopyVector();
 extern s8 *D_0039C040;
-typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
-extern V D_011F66F0;
-extern V D_011F6700;
+extern Vec4XyzwA D_011F66F0;
+extern Vec4XyzwA D_011F6700;
 
 s32 func_00255940(s8 *arg0) {
-    V a;
-    V b;
+    Vec4XyzwA a;
+    Vec4XyzwA b;
 
     *(s32 *)&((HH_Object_Water_14 *)arg0)->Timer = 0;
     ((HH_Object_Water_14 *)arg0)->Motion_Step = 0;

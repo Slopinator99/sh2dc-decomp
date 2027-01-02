@@ -4,10 +4,11 @@
 #include "jp_as_eu.h"
 #include "version.h"
 #include "each.h"
+#include "Event/title_types.h"
 #define ARGS s32 argc, s8 **argv
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 a, b, c, d, e, f, g, h; } Sq; extern Sq db_watch_point; extern s32 D_01101BAC;
+extern DbWatchPoint db_watch_point; extern s32 D_01101BAC;
 void mainParseDebugArgs(void); s32 dbFlag(s32); s32 dbFlagSet(s32); void dbSwitchAllInit(s32); void systemColdInit(void); void dbFlowStartCheck(s32); void ___dbFlowSetCheckPoint(char *); s32 systemHotInit(void); void fsSetRetryCount(s32); void DrawLopp_Pre(void); void dbFreeze(void); void gameMain(void); void dbSwitchUpdate(void); void DrawLopp_Post(void); void GameKeyCheck(void);
 static inline void set1(s32 n) {
     db_watch_point.b = n;

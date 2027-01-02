@@ -2,14 +2,11 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "Enemy/en_types.h"
 
 typedef struct {
     s8 pad[0x20];
-    f32 pos[4];
-} Model;
-typedef struct {
-    s8 pad[0x20];
-    Model *model;
+    EnModelPos *model;
 } Enemy;
 extern f32 D_002D2D50[4];
 extern f32 D_002D2D5C;

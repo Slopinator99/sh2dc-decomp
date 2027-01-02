@@ -2,14 +2,14 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "vector_types.h"
 
-typedef float V4[4];
-extern V4 D_01F292F0;
+extern FloatArray4 D_01F292F0;
 extern f32 D_01F2930C;
-extern V4 D_01F29310;
-extern V4 D_01F29320;
-extern V4 D_01F29330;
-extern V4 D_01F29340;
+extern FloatArray4 D_01F29310;
+extern FloatArray4 D_01F29320;
+extern FloatArray4 D_01F29330;
+extern FloatArray4 D_01F29340;
 s32 sh2gfw_Check_ParallelDemoLight(s32);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 s32 *drawEnvGetCurrent(void);

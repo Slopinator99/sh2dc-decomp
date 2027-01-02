@@ -1,11 +1,11 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 #pragma usefloatacc off
 
-typedef struct { f32 x, z; } XZ;
-extern XZ D_01F27EA0[];
+extern Vec2Xz D_01F27EA0[];
 extern volatile f32 D_11376F0;
 extern volatile f32 D_11376E8;
 extern volatile u8 D_01F28210;

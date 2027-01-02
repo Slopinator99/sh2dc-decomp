@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
@@ -11,8 +12,7 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef union { f32 f; s32 i; } FI;
-extern FI D_1137700;
+extern FloatInt D_1137700;
 extern f32 D_01F2B2A0;
 void playerRequestEventAnime();
 void Se3dControl(int, float, float *);

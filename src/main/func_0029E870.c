@@ -1,8 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
 /* cvt (newlib): named after the public library source */
 #include "types.h"
+#include "newlib/bigint_types.h"
 
-union double_union { f64 d; u32 i[2]; };
 #define word0(x) (x.i[1])
 #define Sign_bit 0x80000000
 #define ALT 0x001
@@ -13,7 +13,7 @@ char *cvt(void *data, f64 value, s32 ndigits, s32 flags, char *sign, s32 *decpt,
 {
   s32 mode, dsgn;
   char *digits, *bp, *rve;
-  union double_union tmp;
+  double_union tmp;
 
   if (ch == 'f')
     {

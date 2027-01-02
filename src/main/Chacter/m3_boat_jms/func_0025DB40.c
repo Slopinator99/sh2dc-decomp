@@ -2,12 +2,10 @@
 /* BoatPlayerCheckControl (src/Chacter/m3_boat_jms.c, beta debug symbols) */
 #include "jp_as_eu.h"
 #include "version.h"
-typedef struct {
-    float v[4];
-} Vec4;
+#include "vector_types.h"
 typedef struct {
     char pad000[0x20];
-    Vec4 m[4];          /* 0x020 */
+    FloatVec4 m[4];          /* 0x020 */
     char pad060[0x1D0];
     float x230;         /* 0x230 */
     float x234;         /* 0x234 */
@@ -19,7 +17,7 @@ int shCharacterAnimeCounterGet(void *c);
 void shCharacterAnimeCounterSet_(PlChr *c, int a, int n);
 void shCharacterAnimeSpeedAdd_(PlChr *c, int a, short s);
 void SCRotZYXSwitch(PlChr *c, int a);
-Vec4 *GetPlayerInfoForCameraCtrl(void);
+FloatVec4 *GetPlayerInfoForCameraCtrl(void);
 void sceVu0RotMatrix(float (*dst)[4], float (*src)[4], float *v);
 void sceVu0RotMatrixY(float (*dst)[4], float (*src)[4], float a);
 void shCharacterGetSubCharacter(int a, int b);
@@ -31,7 +29,7 @@ extern float kt_unit_matrix[4][4];
 
 void BoatPlayerCheckControl(void) {
     int cnt;
-    Vec4 *m;
+    FloatVec4 *m;
     float *row;
     PlChr *pl;
     float tmp[4];

@@ -4,9 +4,9 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
-typedef struct { s16 a; s16 b; } WeaponId;
-extern WeaponId D_00369230[];
+extern ShortPair D_00369230[];
 extern u8 D_01137C89;
 extern struct { s32 x0; u32 x4; } *D_003FF780;
 extern s32 D_01101BA4;

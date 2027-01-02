@@ -4,10 +4,6 @@
 #include "version.h"
 #include "Collision/cl_main_local.h"
 
-typedef struct {
-    s8 pad0[0x24];
-    s32 ny;
-} WallHitI;
 typedef struct { s8 pad[0x10]; f32 pos[8]; } Col;
 s32 clCheckSubColumnToColumn(WallHit *, f32 *, s8 *);
 extern HitRec D_004C5EC0[];

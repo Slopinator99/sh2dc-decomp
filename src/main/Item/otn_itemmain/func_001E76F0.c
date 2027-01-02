@@ -2,6 +2,7 @@
 /* */
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810; void spkOpenDGiftag(u64, s32, s32, s32); void spkCloseOpenDGiftag(u64, s32); void spkCloseGiftag(void); s32 menuToGsX(s32); s32 menuToGsY(s32);
@@ -17,9 +18,8 @@ static inline void Q(u64 x) {
     *p = x;
 }
 #define XYZ(x, y, z) P((s64)menuToGsX(x) | ((s64)menuToGsY(y) << 16) | ((s64)menuToGsX(z) << 32) | 0xFF00000000000000LL)
-typedef union { u64 d; f64 f; } PkU;
 #define XYZC(x, y, z) PKC((s64)menuToGsX(x) | ((s64)menuToGsY(y) << 16) | ((s64)menuToGsX(z) << 32) | 0xFF00000000000000LL)
-#define PKC(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#define PKC(x) { u64 v_; DoubleBits *p_; u64 w_ = (v_ = (x)); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #define XYV(x, y, z) { u64 a_; u64 c_; a_ = (s64)menuToGsX(x) | ((s64)menuToGsY(y) << 16) | ((s64)menuToGsX(z) << 32); c_ = 0xFF00000000000000LL; PKC(a_ | c_) }
 #define XYA(x, y, z) { u64 a_; u64 c_; a_ = (s64)menuToGsX(x) | ((s64)menuToGsY(y) << 16) | ((s64)menuToGsX(z) << 32); c_ = 0xFF00000000000000LL; P(a_ | c_); }
 extern u8 D_01137C88;

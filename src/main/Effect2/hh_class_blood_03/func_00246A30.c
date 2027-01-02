@@ -3,14 +3,12 @@
 /* Object_Draw (src/Effect2/hh_class_blood_03.c, beta debug symbols, exact) */
 #include "types.h"
 #include "Effect2/hh_class_blood_03.h"
+#include "vector_types.h"
 
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct {
-    u128 *pCurrent;
-} _anon0;
 
-_anon0 *HH_Vif1Packet_Current_Get(void);
+QuadPacket *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
 void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(void *);
 void sceVu0ScaleVector(void *, void *, f32);
@@ -22,14 +20,14 @@ void sceVu0FTOI0Vector(void *, void *);
 void HH_Vif1PacketBuffer_GifTag_Open(void);
 void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void);
 void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(void *, void *, void *, void *, void *, s32);
-void sceVif1PkCloseGifTag(_anon0 *);
+void sceVif1PkCloseGifTag(QuadPacket *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
 extern f32 *D_0039A6B0;
 extern u128 *D_0039A6A0[];
 extern f32 *D_0039A710;
 
 u32 Blood03_Object_Draw(HH_Object_Blood_03 *pThis, u8 *pElement, f32 *Current_Position) {
-    _anon0 *pPk;
+    QuadPacket *pPk;
     f32 *pVertex;
     u128 *pStq;
     f32 lwm[4][4];

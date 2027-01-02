@@ -2,21 +2,21 @@
 /* Model3UpdateMatrices (src/Chacter_Draw/model3_sub_n.c, beta debug symbols, exact) */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 
-typedef struct { f32 m[4][4]; } M4;
-extern M4 D_002D2880;
-extern M4 D_00451760;
+extern FloatMtx4 D_002D2880;
+extern FloatMtx4 D_00451760;
 extern s8 *D_0046FE80;
-void sceVu0CopyMatrix(M4 *, M4 *);
-void sceVu0MulMatrix(void *, M4 *, void *);
-void shMulMatrix(void *, M4 *, void *);
+void sceVu0CopyMatrix(FloatMtx4 *, FloatMtx4 *);
+void sceVu0MulMatrix(void *, FloatMtx4 *, void *);
+void shMulMatrix(void *, FloatMtx4 *, void *);
 void Model3UpdateMatrices(Model *a, ModelWork *b, s8 *c, s32 flag) {
     s32 n;
     s8 *mats;
-    M4 t0;
-    M4 t1;
-    M4 k;
+    FloatMtx4 t0;
+    FloatMtx4 t1;
+    FloatMtx4 k;
     s32 i;
     s8 *d;
     s8 *s;

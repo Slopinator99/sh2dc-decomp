@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { f32 x; f32 y; f32 z; f32 w; } V;
 typedef struct {
     s16 a;
     s16 b;
@@ -18,7 +18,7 @@ P *sh2gfw_Get_FilterCommandParams(void);
 void sh2gfw_Reset_FilterCommand();
 
 void func_01F28BA0(void) {
-    V v;
+    Vec4Xyzw v;
     P *p;
     s32 m;
 

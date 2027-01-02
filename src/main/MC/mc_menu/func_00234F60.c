@@ -1,10 +1,9 @@
 /* CFLAGS: -O2,p --tu-context */
 /* KR CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "mc_2001.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "vector_types.h"
 #ifndef VERSION_KR
 static f64 tu_context(f64 a, f64 b) { return a + b; }
 #endif
@@ -53,11 +52,10 @@ void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void);
 #ifdef VERSION_KR
 extern char D_PAL_003CB370[]; s32 sprintf(char *, char *, ...); u16 *dicSetStr(char *);
 #endif
-typedef union { u64 d; f64 f; } PkU;
 #ifdef VERSION_PAL
-#define PK(x) ((PkU *)(D_0064D810 = D_0064D810 + 1))[-1].d = (x);
+#define PK(x) ((DoubleBits *)(D_0064D810 = D_0064D810 + 1))[-1].d = (x);
 #else
-#define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#define PK(x) { u64 v_; DoubleBits *p_; u64 w_ = (v_ = (x)); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #endif
 #ifdef VERSION_PAL
 #define XY(x, y) PK((x) | ((s64)PAL_Y(y) << 20))

@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -9,12 +10,11 @@ extern volatile u32 D_11377B8;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-typedef struct { __int128 v; } Q16;
 extern u16 msg_buffer;
 extern s32 D_01F2B398;
 extern volatile s32 D_01F2B388;
 extern volatile f32 D_1144FB0;
-extern Q16 D_01F2B090;
+extern QuadWord D_01F2B090;
 extern s32 D_3D2C00, D_3D2C08, D_3D2C20, D_3D2C28, D_127AA80;
 extern s32 D_01F2B000, D_01F2B060, D_01F2AFD0, D_01F2B030;
 extern s32 D_01F2AE00, D_01F2AE10, D_01F2AE20, D_01F2AE30;
@@ -45,9 +45,9 @@ s32 func_01F26DE0(void) {
     s32 f;
     s32 r;
     s32 st;
-    Q16 q;
-    Q16 *p;
-    Q16 *s;
+    QuadWord q;
+    QuadWord *p;
+    QuadWord *s;
 
     { s32 v = msg_buffer; if (v > 0x88C0 && v <= 0x8A3F) { f = 1; } else { f = 0; } }
     st = D_1137720;

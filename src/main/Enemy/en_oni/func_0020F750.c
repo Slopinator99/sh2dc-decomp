@@ -4,12 +4,11 @@
 #include "asm_mark.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
-typedef struct { s16 v[5]; } T5S;
-typedef struct { f32 v[5]; } T5F;
-extern T5F D_003745E0;
-extern T5F D_00374600;
-extern T5S D_00374618;
+extern Float5 D_003745E0;
+extern Float5 D_00374600;
+extern Short5 D_00374618;
 extern EnLOCAL_DATA D_00588F10[];
 extern f32 warp_check;
 s32 enGetMode(void);                  /* enGetMode */
@@ -26,8 +25,8 @@ s32 enCheckSleepIn(EnLOCAL_DATA *);             /* enCheckSleepIn */
 void enSleepIn(EnLOCAL_DATA *);            /* enSleepIn */
 
 void enONIInitData(EnLOCAL_DATA *dp) {
-    T5F a = D_003745E0;
-    T5F b = D_00374600;
+    Float5 a = D_003745E0;
+    Float5 b = D_00374600;
     s32 m = enGetMode();
     f32 s;
     f32 t;
@@ -62,7 +61,7 @@ void enONIInitData(EnLOCAL_DATA *dp) {
         }
         break;
     case 6: {
-        T5S c;
+        Short5 c;
         s32 i;
         EnLOCAL_DATA *p;
         s32 n;

@@ -7,6 +7,7 @@
 #include "types.h"
 #include "sh_vu_inline2.h"
 #include "Effect2/hh_gcc_packet.h"
+#include "vector_types.h"
 
 /* Grid_Work_Initialize */
 extern void memset(int, int, int);
@@ -19,9 +20,8 @@ void Water30_ClearWaves(int p0) {
 s32 sceVu0CopyVector(void *, void *);
 extern s8 *D_0039C7D0;
 
-typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
-extern V D_011F6750;
-extern V D_011F6760;
+extern Vec4XyzwA D_011F6750;
+extern Vec4XyzwA D_011F6760;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -34,8 +34,8 @@ typedef struct {
     /* 0xBD4 */ s32 xBD4;
 } Water30Head;
 s32 func_00258830(Water30Head *arg0) {
-    V a;
-    V b;
+    Vec4XyzwA a;
+    Vec4XyzwA b;
 
     arg0->Timer = 0;
     arg0->Motion_Step = 0;

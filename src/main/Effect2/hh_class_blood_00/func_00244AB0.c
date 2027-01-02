@@ -1,19 +1,20 @@
 /* CFLAGS: -O2,p */
 /* Blood00_Motion: a name of ours, the original name is not known */
 #include "types.h"
+#include "vector_types.h"
+#include "Effect2/hh_effect_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z; } Key; typedef struct { u8 p0[0x13]; u8 k; u8 k2; u8 n; u8 p16[2]; f32 t; s8 p1C[4]; f32 v20[4]; f32 v30[4]; } A;
 extern f32 *D_00399B00, *D_00399B08;
-extern f32 D_00399B10[][4]; extern f32 _scale_end_list[][4]; extern Key _motion_info[]; void sceVu0InterVectorXYZ(f32 *, f32 *, f32 *, f32); void sceVu0InterVector(f32 *, f32 *, f32 *, f32);
+extern f32 D_00399B10[][4]; extern f32 _scale_end_list[][4]; extern Vec3Xyz _motion_info[]; void sceVu0InterVectorXYZ(f32 *, f32 *, f32 *, f32); void sceVu0InterVector(f32 *, f32 *, f32 *, f32);
 #pragma usefloatacc on
-u32 Blood00_Motion(A *a) {
+u32 Blood00_Motion(ObjectMotion *a) {
     f32 *ss;
     f32 *se;
     f32 nx;
     f32 *rs;
     f32 *re;
-    Key *k;
+    Vec3Xyz *k;
     u32 i;
     f32 s1;
     u32 m;

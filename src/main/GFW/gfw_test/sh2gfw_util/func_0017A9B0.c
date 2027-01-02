@@ -1,15 +1,11 @@
 /* FlipNodeArray (src/GFW/gfw_test/sh2gfw_util.c, beta debug symbols, exact) */
-typedef struct E {
-    char pad[0x320];
-    int x;
-    char pad2[0xC];
-} E;
 
+#include "GFW/gfw_types.h"
 typedef struct O {
     char pad[0x330];
-    E e[2];
-    E *cur;
-    E *oth;
+    GfwNodeEntry e[2];
+    GfwNodeEntry *cur;
+    GfwNodeEntry *oth;
     int u;
     int idx;
 } O;

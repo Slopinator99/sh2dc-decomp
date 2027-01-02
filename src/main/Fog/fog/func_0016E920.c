@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u128 q; } V; extern V D_002D4800, D_002D4810; extern s8 D_0058B580[0x19000]; extern s8 *D_005A4580, *D_005A4584; extern u64 *D_0064D810, *D_005A4588;
-void SyncDCache(void *, void *); void InvalidDCache(void *, void *); void spkStartPacketS(s8 *); void spkOpenGiftagS(V *); void packetCloseGifTag(void); s8 *packetCloseDmaTag(void); void spkOpenDGiftagS(u64, u64); void packetLinkTag(s8 *, s32);
+extern QuadWordU D_002D4800, D_002D4810; extern s8 D_0058B580[0x19000]; extern s8 *D_005A4580, *D_005A4584; extern u64 *D_0064D810, *D_005A4588;
+void SyncDCache(void *, void *); void InvalidDCache(void *, void *); void spkStartPacketS(s8 *); void spkOpenGiftagS(QuadWordU *); void packetCloseGifTag(void); s8 *packetCloseDmaTag(void); void spkOpenDGiftagS(u64, u64); void packetLinkTag(s8 *, s32);
 #pragma opt_common_subs off
 #pragma opt_propagation off
 static inline void PK(u64 x) {
@@ -14,8 +15,8 @@ static inline void PK(u64 x) {
 }
 #define PV(v) { u64 *p = D_0064D810; D_0064D810 = p + 1; *p = v; }
 void fog_set_defpacket(void) {
-    V gt;
-    V gt2;
+    QuadWordU gt;
+    QuadWordU gt2;
     s32 i;
     u32 n;
     s8 *q;

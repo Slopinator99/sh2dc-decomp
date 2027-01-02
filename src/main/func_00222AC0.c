@@ -3,7 +3,7 @@
 /* arm enemy initialisation; unnamed, placed by address among the src/Enemy/en_arm.c functions */
 #include "enemy_work.h"
 #include "sub_character.h"
-typedef struct { float v[5]; } T5F;
+#include "vector_types.h"
 int enGetMode();                                        /* enGetMode */
 void enemySetTargetHuman(EnLOCAL_DATA *e, int a);
 void enSetSize(EnLOCAL_DATA *e, float a, float b, float c, float d); /* enSetSize */
@@ -13,10 +13,10 @@ void enemyClearDownFlags(EnLOCAL_DATA *e);
 void enARMSetAnime(EnLOCAL_DATA *e, int m);
 int enCheckSleepIn(EnLOCAL_DATA *e);                                  /* enCheckSleepIn */
 void enSleepIn(EnLOCAL_DATA *e);                                 /* enSleepIn */
-extern T5F D_00376EE0;
+extern Float5 D_00376EE0;
 
 void enARMInit(EnLOCAL_DATA *e) {
-    T5F t = D_00376EE0;
+    Float5 t = D_00376EE0;
     int m = enGetMode();
 
     e->kind2 = 1;

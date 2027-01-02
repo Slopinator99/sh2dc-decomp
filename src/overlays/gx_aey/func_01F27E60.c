@@ -1,15 +1,15 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-typedef struct { __int128 v; } Q16;
 void FcRead();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
 void playerSetEventFlag2000();
 s32 DramaDemoMain();
-void SeCallPos(s32, Q16 *, s32, f32);
+void SeCallPos(s32, QuadWord *, s32, f32);
 void CharaDataDeleteOne();
 void vcReturnPreAutoCamWork();
 void shCharacterPlayerModelToPlayable();
@@ -17,12 +17,12 @@ extern s32 D_127AA80;
 extern s32 D_3D2F00;
 extern s32 D_01F2B210;
 extern s32 D_01F2B1E0;
-extern Q16 D_01F2B250;
+extern QuadWord D_01F2B250;
 
 s32 func_01F27E60(void) {
-    Q16 q;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord q;
+    QuadWord *src;
+    QuadWord *pq;
     s32 temp_v1;
     s32 *b;
     s32 r;

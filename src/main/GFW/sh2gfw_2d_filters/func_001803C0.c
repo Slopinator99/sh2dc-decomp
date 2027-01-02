@@ -1,30 +1,27 @@
 /* CFLAGS: -O2,p */
 /* DATA: 0x2D4A30 */
 #include "types.h"
+#include "vector_types.h"
+#include "GFW/gfw_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u128 q; } Q1;
-#define QC(d, s) (*(Q1 *)&(d) = *(Q1 *)&(s))
-typedef union { u128 q; u64 d[2]; u32 w[4]; } Qw __attribute__((aligned(16)));
-typedef struct { s16 h0, h2, h4, h6; s8 p8[0x12]; s16 h1A, h1C; } Pf;
-Pf *sh2gfw_Get_FilterCommandParams(void);
-typedef struct { s32 v[4]; } Ia __attribute__((aligned(16)));
-typedef struct { s32 v[4]; } Is;
-extern Qw D_002D60D0; extern s32 D_0064F9BC;
-void sh2gfw_Filter_JustCopy2(Qw **); void sh2gfw_Filter_Retain(Qw **); void sh2gfw_Reset_FilterCommand(void);
-static inline void cpq(Qw *d, Qw *e) {
-    *(Q1 *)d = *(Q1 *)e;
+#define QC(d, s) (*(QuadWordU *)&(d) = *(QuadWordU *)&(s))
+FilterPass *sh2gfw_Get_FilterCommandParams(void);
+extern QuadUintA D_002D60D0; extern s32 D_0064F9BC;
+void sh2gfw_Filter_JustCopy2(QuadUintA **); void sh2gfw_Filter_Retain(QuadUintA **); void sh2gfw_Reset_FilterCommand(void);
+static inline void cpq(QuadUintA *d, QuadUintA *e) {
+    *(QuadWordU *)d = *(QuadWordU *)e;
 }
-static inline void cpq2(Qw *d, Qw *e) {
+static inline void cpq2(QuadUintA *d, QuadUintA *e) {
     d->q = e->q;
 }
-s32 sh2gfw_Fade2(Qw **pp_, s32 mode, s32 color, s32 flg) {
+s32 sh2gfw_Fade2(QuadUintA **pp_, s32 mode, s32 color, s32 flg) {
     s32 ix = 0;
-    Qw *qwd = *pp_;
+    QuadUintA *qwd = *pp_;
     s32 col[4] = { 255, 255, 255, 255 };
-    Pf *pf;
+    FilterPass *pf;
     s32 a;
     s32 t;
-    Qw **pp;
+    QuadUintA **pp;
 
     pp = pp_;
     pf = sh2gfw_Get_FilterCommandParams();
@@ -109,7 +106,7 @@ s32 sh2gfw_Fade2(Qw **pp_, s32 mode, s32 color, s32 flg) {
     qwd[(u32)(ix + 4)].w[3] = 0x80;
     qwd[(u32)(ix + 5)].d[0] = 0x900000009000;
     qwd[(u32)(ix + 5)].d[1] = 0x10;
-    { Q1 *d = (Q1 *)&qwd[(u32)(ix + 6)]; *d = *(Q1 *)&D_002D60D0; }
+    { QuadWordU *d = (QuadWordU *)&qwd[(u32)(ix + 6)]; *d = *(QuadWordU *)&D_002D60D0; }
     qwd[(u32)(ix + 7)].d[0] = 0x60;
     qwd[(u32)(ix + 7)].d[1] = 0x14;
     qwd[(u32)(ix + 8)].q = 0;

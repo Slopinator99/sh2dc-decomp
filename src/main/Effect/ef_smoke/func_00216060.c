@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "vector_types.h"
 /* InitEffectObjectSmoke (src/Effect/ef_smoke.c, beta debug symbols) */
-typedef struct {
-    __int128 v;
-} Q16;
 typedef struct {
     short id;              /* 0x00 */
     char pad02[6];
@@ -11,8 +9,8 @@ typedef struct {
     float xC;              /* 0x0C */
     unsigned short x10;    /* 0x10 */
     char pad12[0xE];
-    Q16 x20;               /* 0x20 */
-    Q16 x30;               /* 0x30 */
+    QuadWord x20;               /* 0x20 */
+    QuadWord x30;               /* 0x30 */
     float pos[4];          /* 0x40 */
     char pad50[4];
     char x54[1];           /* 0x54 */

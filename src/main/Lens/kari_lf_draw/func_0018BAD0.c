@@ -1,13 +1,12 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; } F4 __attribute__((aligned(16))); typedef struct { s32 x, y, z, w; } I4 __attribute__((aligned(16))); typedef struct { f32 x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24, x28, x2C; s32 x30, x34, x38, x3C; } Lf; typedef struct { f32 x0, x4, x8, xC; } Si;
-typedef struct { u32 *x0, *x4; u8 p[0x18]; } Pk __attribute__((aligned(16))); typedef struct { F4 a[7][2]; } St; typedef struct { f32 a[7]; } A7 ; typedef struct { s32 a[7]; } B7; typedef struct { I4 a[7]; } C7; typedef struct { u64 a[2]; } G2 __attribute__((aligned(16)));
+typedef struct { f32 x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24, x28, x2C; s32 x30, x34, x38, x3C; } Lf; typedef struct { f32 x0, x4, x8, xC; } Si;
+typedef struct { u32 *x0, *x4; u8 p[0x18]; } Pk __attribute__((aligned(16))); typedef struct { Vec4XyzwA a[7][2]; } St; typedef struct { f32 a[7]; } A7 ; typedef struct { s32 a[7]; } B7; typedef struct { IntXyzwA a[7]; } C7; typedef struct { u64 a[2]; } G2 __attribute__((aligned(16)));
 extern St LF_Tex_Work; extern A7 D_002D7520, D_002D7540; extern B7 D_002D7560; extern C7 D_002D7580; extern f32 D_002D75F0[], D_002D7600[], D_0104C958, D_002D6C90, D_002D7430; extern G2 D_002D7630; extern u8 D_01047950[];
 s32 PlayerNowDemoEventMode(void); void sceVif1PkInit(); void sceVif1PkCnt(Pk *, s32); void sceVif1PkAddCode(Pk *, s32); void sceVif1PkOpenDirectCode(Pk *, s32); void kari_shLensFlareGetScreenInfo(void); s32 PlayerReverseLightCalcIsOn(void); void shLensFlareSetAlphaEnvironment(Pk *);
-f32 sinf(f32); f32 cosf(f32); void shLensFlareSpriteAddPacketGif(Pk *, I4 *, I4 *, I4 *, F4 *, F4 *); void shLensFlarePolyFT4AddPacketGif(Pk *, I4 *, I4 *, I4 *, I4 *, I4 *, F4 *, F4 *, F4 *, F4 *); void shLensFlareDrawCommon(Pk *, Lf *, Si *, I4 *, f32, f32, F4 *, F4 *, u16);
+f32 sinf(f32); f32 cosf(f32); void shLensFlareSpriteAddPacketGif(Pk *, IntXyzwA *, IntXyzwA *, IntXyzwA *, Vec4XyzwA *, Vec4XyzwA *); void shLensFlarePolyFT4AddPacketGif(Pk *, IntXyzwA *, IntXyzwA *, IntXyzwA *, IntXyzwA *, IntXyzwA *, Vec4XyzwA *, Vec4XyzwA *, Vec4XyzwA *, Vec4XyzwA *); void shLensFlareDrawCommon(Pk *, Lf *, Si *, IntXyzwA *, f32, f32, Vec4XyzwA *, Vec4XyzwA *, u16);
 void sceVif1PkOpenGifTag(Pk *, u128); void sceVif1PkAddGsAD(Pk *, s32, s64); void sceVif1PkCloseGifTag(Pk *); void sceVif1PkCloseDirectCode(Pk *); void sceVif1PkEnd(Pk *, s32); void sceVif1PkTerminate(Pk *);
 static inline f32 sq2(register f32 x) { asm { sqrt.s x, x } return x; }
 static inline f32 sq3(register f32 x) { asm { .set noreorder
@@ -24,7 +23,7 @@ extern struct { u8 a[16]; } D_01047950_s;
 static inline void ini(Pk *p, void *b) { sceVif1PkInit(p, b); }
 static inline void ini2(Pk *p) { sceVif1PkInit(p, D_01047950); sceVif1PkCnt(p, 0); }
 u32 *kari_shLensFlareEffect_Draw(s32 vis, Lf *lf, Si *sc) {
-    I4 color; I4 prim_p[4]; St st; f32 hx; f32 hy; f32 r2; f32 rx; f32 ry; f32 r; f32 aa; f32 ab;s32 i2; s32 i1; Pk *pp; Pk pk; F4 pos[4]; u16 z; s32 rep; s32 drawn; A7 bv; A7 br; B7 bi; C7 bc;
+    IntXyzwA color; IntXyzwA prim_p[4]; St st; f32 hx; f32 hy; f32 r2; f32 rx; f32 ry; f32 r; f32 aa; f32 ab;s32 i2; s32 i1; Pk *pp; Pk pk; Vec4XyzwA pos[4]; u16 z; s32 rep; s32 drawn; A7 bv; A7 br; B7 bi; C7 bc;
     st = LF_Tex_Work; bv = D_002D7520; br = D_002D7540; bi = D_002D7560; bc = D_002D7580;
     if (PlayerNowDemoEventMode()) z = 0xFFFC; else z = 0xFFFF;
     pp = &pk; sceVif1PkInit(pp, D_01047950); sceVif1PkCnt(pp, 0); sceVif1PkAddCode(pp, 0x11000000); sceVif1PkOpenDirectCode(pp, 0); kari_shLensFlareGetScreenInfo();

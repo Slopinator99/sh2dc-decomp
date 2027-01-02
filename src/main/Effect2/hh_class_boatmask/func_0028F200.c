@@ -2,18 +2,17 @@
 /* Boatmask_Draw: a name of ours, the original name is not known */
 /* DATA: 0x003AA4D0 */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 v[4]; } V4 __attribute__((aligned(16)));
-typedef struct { u128 *pCurrent; } Pk;
-extern f32 D_003AA430[4][4], D_003AA470[4][4]; extern V4 D_003AA4B0; extern u32 D_003AA4C0, D_003AA4C8;
-Pk *HH_Vif1Packet_Current_Get(void); void *shCharacterGetSubCharacter(s32, s32); void HH_ClassWrapper_WorldScreenMatrix_Get(f32 (*)[4]); void sceVu0UnitMatrix(f32 (*)[4]); void shCharacterGetPartsMatrixForShadow(f32 (*)[4], s32, s32, s32);
+extern f32 D_003AA430[4][4], D_003AA470[4][4]; extern FloatVec4A D_003AA4B0; extern u32 D_003AA4C0, D_003AA4C8;
+QuadPacket *HH_Vif1Packet_Current_Get(void); void *shCharacterGetSubCharacter(s32, s32); void HH_ClassWrapper_WorldScreenMatrix_Get(f32 (*)[4]); void sceVu0UnitMatrix(f32 (*)[4]); void shCharacterGetPartsMatrixForShadow(f32 (*)[4], s32, s32, s32);
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]); void effectGetWorldScreenMatrixA(f32 (*)[4]); void HH_Vif1PacketBuffer_GifTag_Open(void); void sceVu0FTOI0Vector(s32 *, f32 *); void sceVu0AddVector(f32 *, f32 *, f32 *);
-void HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open(void); void sceVu0CopyVector(f32 *, f32 *); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_forTriangleStrip(s32 *, f32 *, f32 (*)[4], f32 (*)[4], f32 *); void sceVif1PkCloseGifTag(Pk *); void HH_Vif1PacketBuffer_GifTag_Close(void);
+void HH_Vif1Packet_GeneralGifTag_TriangleStrip_Open(void); void sceVu0CopyVector(f32 *, f32 *); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_forTriangleStrip(s32 *, f32 *, f32 (*)[4], f32 (*)[4], f32 *); void sceVif1PkCloseGifTag(QuadPacket *); void HH_Vif1PacketBuffer_GifTag_Close(void);
 u32 Boatmask_Draw(void) {
-    Pk *pPk = HH_Vif1Packet_Current_Get();
+    QuadPacket *pPk = HH_Vif1Packet_Current_Get();
     f32 (*pVertex)[4] = D_003AA430;
-    V4 Rgba = D_003AA4B0;
+    FloatVec4A Rgba = D_003AA4B0;
     f32 (*pStq)[4] = D_003AA470;
     f32 lwm[4][4];
     f32 lsm[4][4];

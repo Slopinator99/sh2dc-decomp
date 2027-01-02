@@ -1,19 +1,18 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
+#include "GFW/gfw_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u128 q; } Q1;
-#define QC(d, s) (*(Q1 *)&(d) = *(Q1 *)&(s))
-typedef union { u128 q; u64 d[2]; u32 w[4]; } Qw __attribute__((aligned(16)));
-typedef struct { s16 h0, h2, h4, h6; s8 p8[0x12]; s16 h1A, h1C; } Pf;
-Pf *sh2gfw_Get_FilterCommandParams(void);
-extern s8 D_002D4AA0[]; extern Qw D_002D60B0; extern u8 D_002D6EB0[4]; extern u32 D_002D6EB4; extern u16 D_002D6DD8;
-u32 sh2gfw_GetTexTBP0(s8 *, s32); void sh2gfw_setREF_tagchain(Qw **, Qw *);
-void sh2gfw_Filter_JustCopy2(Qw **pp) {
-    Qw *qwd;
+#define QC(d, s) (*(QuadWordU *)&(d) = *(QuadWordU *)&(s))
+FilterPass *sh2gfw_Get_FilterCommandParams(void);
+extern s8 D_002D4AA0[]; extern QuadUintA D_002D60B0; extern u8 D_002D6EB0[4]; extern u32 D_002D6EB4; extern u16 D_002D6DD8;
+u32 sh2gfw_GetTexTBP0(s8 *, s32); void sh2gfw_setREF_tagchain(QuadUintA **, QuadUintA *);
+void sh2gfw_Filter_JustCopy2(QuadUintA **pp) {
+    QuadUintA *qwd;
     s32 ix;
     s32 tx;
     s32 ty;
-    Pf *pf;
+    FilterPass *pf;
 
     ix = 0;
     pf = sh2gfw_Get_FilterCommandParams();

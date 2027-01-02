@@ -2,8 +2,8 @@
 /* sceScfGetTimeZone (libscf): named after the public Sony SDK function that does the same */
 #include "version.h"
 #include "scf_2001.h"
-typedef struct { short a; unsigned char b, c, d, e, f, g; } GP;
-extern GP D_003B22D8;
+#include "sce/libscf_types.h"
+extern ScfConfig D_003B22D8;
 int scfIsTestTool(void);
 void GetOsdConfigParam(void *);
 #ifdef VERSION_2001

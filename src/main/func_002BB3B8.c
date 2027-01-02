@@ -1,9 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
 /* padClearPorts: a name of ours, the original name is not known */
-typedef struct { void *dma; void *q; int b, c; int open; int d, e; } S;
-typedef struct { int cmd, port, slot, a, b, c; int pad[26]; } Buf;
-extern S D_01F23E90[2][4];
-extern Buf D_01F24080;
+#include "sce/libpad_types.h"
+extern PadSlot D_01F23E90[2][4];
+extern PadCommand D_01F24080;
 extern int D_01F23E40[];
 int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 int padClearPorts(void)

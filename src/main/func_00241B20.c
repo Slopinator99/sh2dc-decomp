@@ -3,17 +3,16 @@
 /* PAL CFLAGS: -O2,p --tu-context */
 /* E01 CFLAGS: -O2,p */
 /* JP CFLAGS: -O2,p --tu-context */
+#include "types.h"
 #include "version.h"
+#include "vector_types.h"
 #if (defined(VERSION_PAL) && !defined(VERSION_2001)) || defined(VERSION_JP)
 /* stands for an earlier function of the original file that used a double helper (tools/mwcc_post.py) */
 static double tu_context(double a, double b) { return a + b; }
 #endif
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
-typedef struct { f32 v[4]; } V; typedef struct { s32 x0; s8 x4, x5, x6, x7, x8; u8 p0[7]; V x10, x20, x30, x40, x50, x60, x70, x80; u8 p1[4]; f32 x94, x98, x9C, xA0, xA4, xA8, xAC; u8 xB0[0xF0]; V x1A0, x1B0, x1C0, x1D0, x1E0; } R; typedef struct { u8 r, g, b, a; } C4;
-typedef struct { V v[3]; } V3; extern V D_002D6CC0, D_002D6C90, D_002D6BD0, D_002D6BE0, D_002D6BF0, D_002D6C00, D_002D6C10, D_002D6C20, D_002D6C30, D_002D6C40, D_002D6C50, D_002D6C60; extern f32 D_002D6CC4, D_002D6CCC, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C, D_002D6B2C, D_002D6B38, D_002D6EC0[2]; extern u8 D_0123626C, D_002D6E50, D_002D6E51; extern u8 D_002D6E00[4], D_002D6E30, D_002D6E31, D_002D6E32[2]; extern s32 D_011377B4, D_011377FC, D_002D6EB4, D_002D6E20, D_002D6E24, D_002D6E28, D_002D6E2C; extern s64 D_002D6E78, D_002D6E70, D_002D6E68, D_002D6E60; extern s32 D_011F5CF0; extern V D_00E82950;
+typedef struct { s32 x0; s8 x4, x5, x6, x7, x8; u8 p0[7]; FloatVec4 x10, x20, x30, x40, x50, x60, x70, x80; u8 p1[4]; f32 x94, x98, x9C, xA0, xA4, xA8, xAC; u8 xB0[0xF0]; FloatVec4 x1A0, x1B0, x1C0, x1D0, x1E0; } R; 
+typedef struct { FloatVec4 v[3]; } V3; extern FloatVec4 D_002D6CC0, D_002D6C90, D_002D6BD0, D_002D6BE0, D_002D6BF0, D_002D6C00, D_002D6C10, D_002D6C20, D_002D6C30, D_002D6C40, D_002D6C50, D_002D6C60; extern f32 D_002D6CC4, D_002D6CCC, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C, D_002D6B2C, D_002D6B38, D_002D6EC0[2]; extern u8 D_0123626C, D_002D6E50, D_002D6E51; extern u8 D_002D6E00[4], D_002D6E30, D_002D6E31, D_002D6E32[2]; extern s32 D_011377B4, D_011377FC, D_002D6EB4, D_002D6E20, D_002D6E24, D_002D6E28, D_002D6E2C; extern s64 D_002D6E78, D_002D6E70, D_002D6E68, D_002D6E60; extern s32 D_011F5CF0; extern FloatVec4 D_00E82950;
 s32 *drawEnvGetCurrent(void); R *Get_NowDrawEnvData(void); void sceVu0CopyVector(void *, void *); f32 cosf(f32); void sceVu0Normalize(void *, void *); void sceVu0ScaleVector(f32, void *, void *); void lensFlareSetOn(s32); s32 sh2gfw_Get_NightOrDay(void); s32 FOG_ROOM(void); void sceVu0FTOI0Vector(void *, void *); s32 _dpfne(f64, f64); void fogSetColor(s32, s32, s32, s32); void sh2gfw_Set_SpecularAlpha(void); void kari_sh2setGS_clearcolor(u8, u8, u8, u8); void kari_sh2setGS_fogcolor(u8, u8, u8); void drawFlag49B0Set(void);
 void drawEnvApply(void) { s32 i; R *r; u8 *q; V2001(s32 *l;, ) f32 f[4] __attribute__((aligned(16))); s32 c[4] __attribute__((aligned(16)));
  V2001(l = drawEnvGetCurrent();, ) r = Get_NowDrawEnvData(); sceVu0CopyVector(&D_002D6CC0, &r->x80); D_002D6CC4 = cosf(D_002D6CCC); sceVu0CopyVector(&D_002D6C90, &r->x70); sceVu0Normalize(&D_002D6BD0, &r->x10); sceVu0Normalize(&D_002D6BE0, &r->x30); sceVu0Normalize(&D_002D6BF0, &r->x50);

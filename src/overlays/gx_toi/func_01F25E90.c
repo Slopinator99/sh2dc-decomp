@@ -1,9 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { __int128 v; } Q16;
 typedef struct { s32 v[4]; } __attribute__((aligned(16))) IV;
 typedef struct { f32 m[4][4]; } __attribute__((aligned(16))) MT;
 typedef struct {
@@ -15,7 +15,7 @@ typedef struct {
     u32 w14;
     u32 w18;
     u32 w1C;
-    Q16 q20;
+    QuadWord q20;
     u64 d30;
     u64 d38;
     u64 d40;
@@ -49,13 +49,13 @@ typedef struct {
 extern Pkt D_1F26700;
 extern MT D_E829A0;
 extern f32 D_01F26690[];
-extern Q16 D_2D6A60;
+extern QuadWord D_2D6A60;
 void sceVu0CopyMatrix(MT *, MT *);
 void sceVu0RotTransPers(IV *, MT *, f32 *, s32);
 void d1cSend(void *);
 #define W(o) (*(u32 *)(D_1F26700 + (o)))
 #define DW(o) (*(u64 *)(D_1F26700 + (o)))
-#define QW(o) (*(Q16 *)(D_1F26700 + (o)))
+#define QW(o) (*(QuadWord *)(D_1F26700 + (o)))
 #define QI(o) (*(__int128 *)(D_1F26700 + (o)))
 
 /* Builds a GS packet in a global struct (fields by offset); v is the transformed position (sceVu0RotTransPers output). */

@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "Enemy/en_types.h"
 
 s32 enCheckDamage(void *);
 f32 enResetDamage(void *);
@@ -24,8 +25,7 @@ void enPAPAutoRecovery(void *);
 void enPAPSoundSigns(void *);
 f32 shSinCosV_Scale(f32, f32, void *);
 
-typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
-typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 x4; s8 p5[0x4]; s8 x9; s8 pA[0x6]; s32 x10; s32 x14; s8 p18[0x8]; S1 *x20; f32 x24; f32 x28; s8 p2C[0x14]; s8 x40[0x10]; } Arg0;
+typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 x4; s8 p5[0x4]; s8 x9; s8 pA[0x6]; s32 x10; s32 x14; s8 p18[0x8]; EnCharaRot *x20; f32 x24; f32 x28; s8 p2C[0x14]; s8 x40[0x10]; } Arg0;
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
 static inline void setSize(f32 b_, f32 a_, f32 c_, float *d_, f32 e_) {
     f32 c = c_;
@@ -83,7 +83,7 @@ block_4:
                 shSinCosV_Scale(enGetPlayerDirection(arg0), 150.0f, sp30);
                 vuSub(sp30, (s8 *)(enemyGetTargetPos(arg0)), sp30);
                 {
-                    S1 *p = arg0->x20;
+                    EnCharaRot *p = arg0->x20;
 
                     vuSub(sp30, sp30, (s8 *)p->x20);
                 }
@@ -130,7 +130,7 @@ block_4:
         case 3:
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
             {
-                S1 *p = arg0->x20;
+                EnCharaRot *p = arg0->x20;
 
                 shSinCosV_Scale(p->x34, -500.0f, &arg0->x40);
             }

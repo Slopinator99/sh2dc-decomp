@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -9,14 +10,13 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-typedef union { f32 f; s32 i; } FI;
 extern volatile u32 D_11378AC;
 extern volatile u32 D_11378A8;
 extern volatile u32 D_11377D4;
 extern u32 D_11377B0[];
 extern s16 D_01F271F0[];
 extern s16 D_01F27200[][4];
-extern FI D_1F272A0[];
+extern FloatInt D_1F272A0[];
 extern s32 D_3D2D08, D_3D2D10;
 extern s32 D_01F27190, D_01F271A0, D_01F271B0, D_01F271C0, D_01F271D0, D_01F271E0, D_01F27170, D_01F27180;
 void playerSetEventFlag4000();

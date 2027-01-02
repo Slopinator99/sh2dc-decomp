@@ -6,9 +6,9 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "Fog/fogdata_local.h"
+#include "vector_types.h"
 
 
-typedef f32 Vec4[4];
 /* wall standing on a line from (x0, z0) to (x1, z1) */
 typedef struct { s16 x0, y0, z0, x1, y1, z1; } LineWall;
 /* wall with four free corners */
@@ -17,13 +17,13 @@ typedef struct { f32 x, y, z, r; } Pole;
 typedef struct { s8 x0[10]; } Extra;
 
 extern FogWork D_005A4590;
-extern Vec4 D_005BA330, D_005BA350;
+extern FloatArray4 D_005BA330, D_005BA350;
 extern s16 D_005BA3E6, D_005BA3E8, D_005BA3F6;
 extern FogDataHead *D_005BA40C;
 extern Extra *D_005BA410;
 extern s32 D_005BA414;
 void fogResetWall(void);
-void fogSetWall(Vec4 *quad);
+void fogSetWall(FloatArray4 *quad);
 void fogSetObj(s64 id, f32 *pos, f32 r);
 void fogSetObj2(s64 id, f32 *pos, f32 r);
 
@@ -80,7 +80,7 @@ void fogSetCollisionMain2(void) {
     Pole *pole;
     f32 *tmp;
     s32 cz;
-    Vec4 *quad;
+    FloatArray4 *quad;
     s32 cx;
     FogWall *wall;
     f32 *pos;
@@ -88,7 +88,7 @@ void fogSetCollisionMain2(void) {
     FogHit *h, *last;
 
     pos = (f32 *)0x70003FA0;
-    quad = (Vec4 *)0x70003FC0;
+    quad = (FloatArray4 *)0x70003FC0;
     tmp = (f32 *)0x70003FB0;
     data = D_005BA40C;
     if (data != 0) {

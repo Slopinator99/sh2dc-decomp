@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 /* sceMcFormat (libmc): named after the public Sony SDK function that does the same */
-struct Cli { int pad[9]; int server; };
-extern struct Cli D_01F22640;
+#include "sce/sifrpc_types.h"
+extern SifRpcClient D_01F22640;
 extern int D_01F226C0[];
 extern char D_01F23C00[];
 extern int D_003B2094, D_003B2090;
@@ -15,7 +15,7 @@ int sceMcFormat(int a, int b)
 
     if (PollSema(D_003B2094) < 0)
         return -200;
-    if (D_01F22640.server == 0) {
+    if (D_01F22640.x24 == 0) {
         SignalSema(D_003B2094);
         return -100;
     }

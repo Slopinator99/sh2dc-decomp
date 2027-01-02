@@ -3,25 +3,21 @@
 #include "types.h"
 #include "Effect2/hh_class_water_20.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Key;
 extern f32 D_0039C730[];
 extern volatile f32 D_0039C738[];
 extern volatile f32 D_0039C740[];
 extern f32 D_0039C748[];
-extern Key D_0039C750[];
+extern Vec3Xyz D_0039C750[];
 
 #pragma usefloatacc on
 u32 Water20_Object_Motion_00(HH_Object_Water_20 *a, ImpactQueue_Element *def) {
     f32 a0;
     f32 b1;
     f32 a1;
-    Key *k;
+    Vec3Xyz *k;
     f32 b0;
     f32 nx;
     u32 i;

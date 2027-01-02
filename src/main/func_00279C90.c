@@ -6,10 +6,6 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct 
 {
-  u16 *p;
-} Hp;
-typedef struct 
-{
   s32 unk0;
   s32 unk4;
   s8 p8[8];

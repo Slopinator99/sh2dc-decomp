@@ -1,11 +1,11 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs off
 
-typedef struct { __int128 v; } Q16;
 typedef union { __int128 q; struct { f32 x, y, z, w; } f; } V;
-typedef struct { s32 n; s32 pad[7]; } SL;
 typedef struct { u8 pad[0x20]; f32 x, y, z; u8 pad2[8]; f32 rot; } Pl;
 extern volatile s32 D_3FF780;
 #define PLP ((Pl *)D_3FF780)
@@ -14,10 +14,10 @@ extern volatile u32 D_11377F4;
 extern f32 D_01F27980;
 extern f32 D_01F27988;
 extern s32 D_01F27990;
-extern Q16 D_01F27940;
+extern QuadWord D_01F27940;
 s32 RoomNameJms(void);
-void EvDispControlModelEntry(SL *, s32, s32);
-void EvDispControlModelExec(SL *);
+void EvDispControlModelEntry(EvDispListN7 *, s32, s32);
+void EvDispControlModelExec(EvDispListN7 *);
 f32 shRandF(void);
 f32 shGetDT(void);
 int SeCallPos(int sd_no, float volume, void *pos, int status);
@@ -29,15 +29,15 @@ void Se3dControl(s32, f32, V *);
 
 void func_01F26D90(void) {
     V q;
-    SL st;
-    Q16 q2;
+    EvDispListN7 st;
+    QuadWord q2;
     s32 n;
     f32 t;
     Pl *p;
     u32 f;
     V *pq;
-    Q16 *p2;
-    Q16 *s;
+    QuadWord *p2;
+    QuadWord *s;
 
     st.n = 0;
     n = RoomNameJms();

@@ -3,25 +3,21 @@
 #include "types.h"
 #include "Effect2/hh_class_blood_01.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Key;
 extern f32 D_00399EE0[];
 extern volatile f32 D_00399EE8[];
 extern volatile f32 D_00399F78[];
 extern f32 D_00399F80[];
-extern Key *D_00399FC8[];
+extern Vec3Xyz *D_00399FC8[];
 
 #pragma usefloatacc on
 u32 Blood01_Object_Motion_00(HH_Object_Blood_01 *a, ImpactQueue_Element *def) {
     f32 a0;
     f32 b1;
     f32 a1;
-    Key *k;
+    Vec3Xyz *k;
     f32 b0;
     f32 nx;
     u32 i;

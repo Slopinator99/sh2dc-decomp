@@ -1,33 +1,9 @@
 /* CFLAGS: -O2,p --tu-context */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s16 r0;
-    s16 r1;
-    s16 r2;
-    s16 r3;
-    u8 pad14[0x1C - 0x14];
-    s32 w1C;
-    s32 w20;
-    s32 w24;
-    s32 w28;
-    u8 pad2C[0x2F - 0x2C];
-    u8 x2F;
-    u8 x30;
-    u8 x31;
-    u8 x32;
-    u8 x33;
-    u8 x34;
-    u8 pad35[0x40 - 0x35];
-    s16 s40;
-    s16 s42;
-    u8 pad44[4];
-} Msg;
 typedef struct { s32 u, v, x, y; } E;
 typedef struct { E e[9]; } __attribute__((aligned(16))) Tab;
 extern volatile s32 D_11444C0;
@@ -41,8 +17,8 @@ extern s8 D_1137C44, D_1137C45, D_1137C46;
 extern f32 D_11376F0;
 extern f32 D_11376E8;
 void PictureLoadImage(s32, s32, s32, s32);
-void shQzero(Msg *, s32);
-void PictureDraw(Msg *);
+void shQzero(OverlayMessage *, s32);
+void PictureDraw(OverlayMessage *);
 void SeCall(s32, f32, s32);
 s32 shPadGetTrigger(s32, u64);
 s32 shGetDF(void);
@@ -83,7 +59,7 @@ s32 shGetDF(void);
 /* tu_context stands for an earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
 void func_01F25C70(void) {
-    Msg m;
+    OverlayMessage m;
     Tab t;
     s32 i;
     s32 n;

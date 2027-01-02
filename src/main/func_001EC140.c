@@ -1,14 +1,12 @@
 /* CFLAGS: -O2,p */
 /* gameMain: a name of ours, the original name is not known */
+#include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-typedef struct { s32 p[9]; s32 x24; } Mp;
+#include "sce/sifrpc_types.h"
 extern char D_003C5980[], D_003C59A0[], D_003C59C0[], D_003C59E0[], D_003C5A10[], D_003C5A30[], D_003C5A50[], D_003C5A70[], D_003C5A90[], D_003C5AB0[], D_003C5AD0[], D_003C5AF0[], D_003C5B10[], D_003C5B30[], D_003C5B70[], D_003C5B90[], D_003C5BB0[], D_003C5BD0[], D_003C5BF0[], D_003C5C10[], D_003C5C40[];
-typedef struct { s32 x84, x88, x8C, x90, x94, x98, x9C, xA0, xA4; } Gm; extern Gm D_01101B84; extern s32 D_01137730; extern s32 D_011C1450[3], D_011C1454[3], D_011C145C; extern SubCharacter *D_003FF780; extern Mp *stage; extern u8 MemShare_gp_data_buf;
+typedef struct { s32 x84, x88, x8C, x90, x94, x98, x9C, xA0, xA4; } Gm; extern Gm D_01101B84; extern s32 D_01137730; extern s32 D_011C1450[3], D_011C1454[3], D_011C145C; extern SubCharacter *D_003FF780; extern SifRpcClient *stage; extern u8 MemShare_gp_data_buf;
 void shPadSet(void); void sndVolumeMain(void); void SeSoundManager(void); void gameStartStep(void); void gameNextModeA(void); void gameNextModeB(void); void gameLogoStep(void); void gameLogo2Step(void); void gameLogo3Step(void); void sh2gfw_ForceSet_MovieDrawLoopCounter(void); void mcEndFrame(void); void mcClearActiveFlag(void); void mcUnpackGameData(void); void shCharacterPlayerWorkInitAtGameStart(void); void mariaSetHpByLevel(void); void mcLoadMenuStep(void); void pssLock(void); void nowLoadingStep(void); void kari_drawloop_main_2dSYNC(void); void draw_main_3dSYNC(void); void ScreenEffectManager(void); void nowLoadingUpdate(void); void fontEachTurn(void); void SignalSemaPss(void); s32 itemGetAndClearFlag(void); s32 MoviePlayOPMovie(void); s32 gameCheckDiscAndPause(void); s32 TitleMain(void); s32 gamePlayStep(void); s32 pauseMain(void); void ___dbFlowSetCheckPoint(char *); void mapUpdateRoom(s32, f32, f32); void timeSetFrameCountF(f32); void shSetDFreal(int); void MemShareWaitRealloc(s32); s32 shPadGetTrigger(s32, u64); s32 dbPrintStub(char *, ...);
 #define LOG(n) ___dbFlowSetCheckPoint(D_00##n);
 #define SUB(n) D_01101B84.x8C = n; D_01101B84.x90 = 0; D_01101B84.x94 = 0; D_01101B84.x98 = 0; D_01101B84.x9C = 0;

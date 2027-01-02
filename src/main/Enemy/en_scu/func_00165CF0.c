@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "Enemy/en_types.h"
 
 s32 enCheckDamage(void *);
 s32 enCheckPlayerSound(void *);
@@ -22,8 +23,7 @@ f32 shSinCosV_Scale(f32, f32, void *);
 s32 shRandI(void);
 f32 shRandF(void);
 
-typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
-typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 x4; s8 p5[0x5]; u8 xA; s8 pB[0x9]; s32 x14; s8 p18[0x8]; S1 *x20; f32 x24; f32 x28; s8 p2C[0x94]; s8 xC0[0x10]; f32 xD0[4]; } Arg0;
+typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 x4; s8 p5[0x5]; u8 xA; s8 pB[0x9]; s32 x14; s8 p18[0x8]; EnCharaRot *x20; f32 x24; f32 x28; s8 p2C[0x94]; s8 xC0[0x10]; f32 xD0[4]; } Arg0;
 void enSCUCtrlWander(Arg0 *arg0) {
     VuVec sp30;
     f32 temp_f12;

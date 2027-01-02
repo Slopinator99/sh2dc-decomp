@@ -2,6 +2,7 @@
 /* One file: the helpers are static, and the last function(s) keep argument registers live across the calls to
    them. mwcc only does that for a static callee defined earlier in the same file. */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 extern s8 *D_01144548;
@@ -37,9 +38,8 @@ static float DdsReadFloat4(void) {
     c[3] = *D_01144548++;
     return *(float *)c;
 }
-typedef struct { f32 v[4]; } V4;
 extern s32 D_01144FB8;
-extern V4 D_01144580[], D_011448E0[];
+extern FloatVec4 D_01144580[], D_011448E0[];
 extern f32 D_01144900, D_01144904;
 void RotationToInterest(void *, void *, void *, f32 *);
 static inline u8 next(void) {
@@ -49,7 +49,7 @@ static inline u8 next(void) {
     return c;
 }
 void DdsPlayCamera(void) {
-    V4 d;
+    FloatVec4 d;
     s32 i;
     while (1) {
         switch (next()) {
@@ -94,11 +94,11 @@ void DdsPlayCamera(void) {
         }
     }
 }
-typedef struct { V4 pos, rot; f32 unk20[3], unk2C; f32 unk30, unk34, unk38, unk3C; f32 unk40, unk44, unk48, unk4C; s32 unk50; s32 p54[3]; } Light;
+typedef struct { FloatVec4 pos, rot; f32 unk20[3], unk2C; f32 unk30, unk34, unk38, unk3C; f32 unk40, unk44, unk48, unk4C; s32 unk50; s32 p54[3]; } Light;
 extern Light D_011445B0[], D_01144910[];
 extern struct { s8 p[0x40]; Light l[1]; } D_011448D0;
 void DdsPlayLight(s32 n) {
-    V4 d;
+    FloatVec4 d;
     s32 i;
     while (1) {
         switch (next()) {

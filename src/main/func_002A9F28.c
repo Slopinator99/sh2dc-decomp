@@ -1,11 +1,11 @@
 /* CC: ee-gcc -O2 -G0 */
 /* InitThread (kernel): named after the public Sony SDK function that does the same */
+#include "sce/sifrpc_types.h"
 struct TP { int status; void *func; void *stack; int stackSize; void *gp; int prio; int cur; int attr; int opt; int pad[3]; };
 struct SP { int count, max, init, wait; unsigned attr, opt; };
-struct Q2 { int a, b; };
 extern int D_003B11A0;
 extern int D_01F1D860;
-extern struct Q2 D_01F1D868;
+extern IntPair D_01F1D868;
 extern char D_01F1D460[];
 extern char D_004074F0[];
 void threadServiceLoop();

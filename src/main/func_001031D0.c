@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* worldScreenItemMove: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 extern u32 D_011377E8; void shCharacterWorldScreenItemInit(SubCharacter *); s16 shCharacterGetModelID(SubCharacter *); void shCharacterWorldScreenObjectSetNew(SubCharacter *, f32);
 static inline f32 sc(s16 v) { switch (v) { case 0x706: return 2.0f; case 0x707: return 2.0f; case 0x709: return 2.0f; case 0x70A: return 2.0f; case 0x72C: return 1.5f; case 0x72F: return 2.25f; case 0x732: return 1.5f; case 0x730: return 1.5f; case 0x71C: return 1.5f; case 0x736: return 1.5f; case 0x73D: return 1.5f; case 0x73E: return 3.0f; case 0x747: return 1.5f; case 0x735: return 2.5f; case 0x73F: return 2.0f; case 0x728: return 2.0f; case 0x714: return 1.5f; case 0x712: return 1.3f; case 0x717: return 1.3f; V2001(case 0x74B: return 2.0f;, ) default: return 1.0f; } }
 void worldScreenItemMove(SubCharacter *p) { switch (p->step) { case 0: shCharacterWorldScreenItemInit(p); shCharacterWorldScreenObjectSetNew(p, sc(shCharacterGetModelID(p))); p->pos_spd.x = p->pos.x; p->pos_spd.z = p->pos.z; p->eye_y = p->center_y = p->pos.y - 100.0f; switch (p->kind) { case 0x72F: p->pos_spd.z -= 125.0f;  break;

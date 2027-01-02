@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Blood_02_DesignateLocation_CollisionCheck (src/Effect2/hh_class_blood_02.c, beta debug symbols) */
+#include "vector_types.h"
 typedef struct {
-    float v[4];
-} Vec4;
-typedef struct {
-    Vec4 *vtx;          /* 0x0 */
+    FloatVec4 *vtx;          /* 0x0 */
     int pad4;
     unsigned int num;   /* 0x8 */
     int padC;
@@ -13,29 +11,29 @@ typedef struct {
     char pad00[0x12];
     unsigned char kind; /* 0x12 */
     char pad13[0x1D];
-    Vec4 pos;           /* 0x30 */
+    FloatVec4 pos;           /* 0x30 */
 } BloodObj;
 typedef struct {
     char pad00[0x10];
-    Vec4 pos;           /* 0x10 */
+    FloatVec4 pos;           /* 0x10 */
 } BloodElem;
-void sceVu0MulVector(Vec4 *dst, Vec4 *a, Vec4 *b);
-void sceVu0SubVector(Vec4 *dst, Vec4 *a, Vec4 *b);
-float sceVu0InnerProduct(Vec4 *a, Vec4 *b);
+void sceVu0MulVector(FloatVec4 *dst, FloatVec4 *a, FloatVec4 *b);
+void sceVu0SubVector(FloatVec4 *dst, FloatVec4 *a, FloatVec4 *b);
+float sceVu0InnerProduct(FloatVec4 *a, FloatVec4 *b);
 extern Shape D_0039A2F0[];
 
-int HH_Class_Blood_02_DesignateLocation_CollisionCheck(void *pBlock, BloodElem *el, Vec4 *p) {
+int HH_Class_Blood_02_DesignateLocation_CollisionCheck(void *pBlock, BloodElem *el, FloatVec4 *p) {
     int r;
     BloodObj *o;
     Shape *sh;
-    Vec4 *vtx;
+    FloatVec4 *vtx;
     unsigned int num;
     unsigned int i;
     float d;
     float max;
     float min;
-    Vec4 t;
-    Vec4 u;
+    FloatVec4 t;
+    FloatVec4 u;
 
     r = 0;
     o = pBlock;

@@ -2,10 +2,10 @@
 /* sceFsInit (libfileio): named after the public Sony SDK function that does the same */
 #include "types.h"
 #include "version.h"
+#include "sce/sifrpc_types.h"
 #define COMMA ,
 
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
-typedef struct { s32 sem; s32 *res; s32 n; } Hd;
+extern SifRpcClient trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
 #define INIT if (!D_003B1240) sceFsInit();
 #define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;

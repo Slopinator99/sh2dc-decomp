@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "GFW/gfw_types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u32 w[4]; u64 d[2]; u128 q; struct { u64 nloop : 15; u64 eop : 1; u64 pad16 : 16; u64 id : 14; u64 pre : 1; u64 prim : 11; u64 flg : 2; u64 nreg : 4; u64 r0 : 4; u64 r1 : 60; } g; struct { u32 fbp : 9; u32 p9 : 7; u32 fbw : 6; u32 p22 : 2; u32 psm : 6; u32 p30 : 2; u32 msk; u64 reg; } f; } R;
-typedef struct { u64 a, b; } D2; typedef struct { D2 d[8]; } D8; typedef struct { u64 p[2]; u64 fbp : 9; u64 rest : 55; u64 q[2]; } Dv;
+typedef struct { GsRegPair d[8]; } D8; typedef struct { u64 p[2]; u64 fbp : 9; u64 rest : 55; u64 q[2]; } Dv;
 typedef struct { R tag, r[8], s[5]; u8 clr[0x60]; R tag2, r2[8], s2[5], o[8]; } Ev;
 typedef struct { u8 p0[0x10]; s32 x10[3]; s32 x1C[3]; u8 p28[0x98]; Dv dv[3]; u8 p138[8]; Ev ev[3]; } All;
 void dispSetDefEnv(Dv *, s16, s16, s16, s16, s16); void shGsSetDefTBuffDrawEnv(R *, s16, s16, s16, s16, s16); void sceGsSetDefClear(u8 *, s16, s16, s16, s16, s16, s32, s32, s32, s32, s32);
@@ -27,7 +28,7 @@ void shGs_InitDefTBuff(All *a, s16 psm, s16 dpsm, s16 w, s16 h, s16 zt, s16 zp) 
         a->ev[i].tag.g.eop = 1;
         a->ev[i].tag.g.nreg = 1;
         a->ev[i].tag.g.r0 = 0xE;
-        *(D2 *)&a->ev[i].tag2 = *(D2 *)&a->ev[i].tag;
+        *(GsRegPair *)&a->ev[i].tag2 = *(GsRegPair *)&a->ev[i].tag;
         a->ev[i].tag2.g.nloop = 0xD;
         *(D8 *)a->ev[i].r2 = *(D8 *)a->ev[i].r;
     }

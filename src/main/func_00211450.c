@@ -3,6 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "Enemy/en_types.h"
 
 s32 enGetMode(void);
 s32 enCheckDamage(void *);
@@ -29,8 +30,7 @@ s32 enONISetAnimeForce(void *, s32);
 void enONIGetWalkSpeed(void *);
 void enONIGetAttackSpeed(void *);
 float enONIGetRotSpeed(void);
-typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
-typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 x4; s8 p5[0x4]; s8 x9; u8 xA; s8 pB[0x1]; s16 xC; s8 pE[0x2]; s32 x10; s32 x14; s8 p18[0x8]; S1 *x20; f32 x24; f32 x28; s8 p2C[0x70]; f32 x9C; s8 pA0[0x23]; s8 xC3; s16 xC4; s8 pC6[0x2]; s8 *xC8; } Arg0;
+typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 x4; s8 p5[0x4]; s8 x9; u8 xA; s8 pB[0x1]; s16 xC; s8 pE[0x2]; s32 x10; s32 x14; s8 p18[0x8]; EnCharaRot *x20; f32 x24; f32 x28; s8 p2C[0x70]; f32 x9C; s8 pA0[0x23]; s8 xC3; s16 xC4; s8 pC6[0x2]; s8 *xC8; } Arg0;
 typedef struct { f32 x0; s8 p4[0x4]; f32 x8; } S3;
 static inline f32 sign(f32 x) {
     if (x < 0.0f) {

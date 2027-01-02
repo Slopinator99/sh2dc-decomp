@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "vector_types.h"
 
 static inline f32 fpFromInt(s32 x_) {
     register s32 x = x_;
@@ -14,12 +15,10 @@ static inline f32 fpFromInt(s32 x_) {
     }
     return r;
 }
-typedef struct { f32 x; f32 y; } Point;
-typedef struct { Point a; Point b; Point c; } Row;
+typedef struct { Vec2Xy a; Vec2Xy b; Vec2Xy c; } Row;
 typedef struct { u8 x0; u8 y0; u8 x1; u8 y1; } Line;
-typedef struct { s16 x; s16 y; } Spot;
 extern Line D_01F29A70[5];
-extern Spot D_01F29A90[9];
+extern ShortXy D_01F29A90[9];
 extern s8 D_01F29C40[4];
 extern s8 D_1137C3C[4];
 extern f32 D_11376E8;

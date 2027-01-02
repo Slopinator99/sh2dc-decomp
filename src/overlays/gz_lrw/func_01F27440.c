@@ -1,17 +1,17 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
 s32 RoomNameJms(void);
-void SeCallPos(s32, Q16 *, s32, f32);
-extern Q16 D_01F298F0;
-extern Q16 D_01F29900;
+void SeCallPos(s32, QuadWord *, s32, f32);
+extern QuadWord D_01F298F0;
+extern QuadWord D_01F29900;
 
 void func_01F27440(void) {
-    Q16 a;
-    Q16 b;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord a;
+    QuadWord b;
+    QuadWord *src;
+    QuadWord *pq;
     s32 v;
 
     v = RoomNameJms();

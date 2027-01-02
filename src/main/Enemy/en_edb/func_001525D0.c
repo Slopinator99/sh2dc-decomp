@@ -2,15 +2,15 @@
 #pragma fast_fptosi on
 #include "types.h"
 #include "enemy_work.h"
+#include "vector_types.h"
 
 #define M2C_BITWISE(t, e) ((t)(e))
 s32 enGetMode();
 
-typedef struct { f32 v[5]; } F5;
-extern F5 D_002D3440 __attribute__((aligned(16)));
+extern Float5 D_002D3440 __attribute__((aligned(16)));
 
 f32 enEDBGetRunSpeed(EnLOCAL_DATA *arg0) {
-    F5 t __attribute__((aligned(16))) = D_002D3440;
+    Float5 t __attribute__((aligned(16))) = D_002D3440;
     f32 temp_f1;
 
     temp_f1 = arg0->u.edb.speed * t.v[enGetMode(&t)];

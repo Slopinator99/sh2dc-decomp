@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
@@ -27,8 +28,7 @@ void EvSubPictureInit();
 s32 fsSync();
 void SeCall(s32, f32, s32);
 extern volatile u32 layer_adr;
-typedef struct { s16 a; s16 b; } Pair;
-extern Pair D_01F296F0[];
+extern ShortPair D_01F296F0[];
 extern s16 D_01F29770[];
 extern u32 D_1137C60[];
 extern u16 D_1137C6C[];

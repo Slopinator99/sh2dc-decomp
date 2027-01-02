@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
@@ -28,13 +29,11 @@ void EvSubPictureInit();
 s32 fsSync();
 void SeCall(s32, f32, s32);
 extern volatile u32 layer_adr;
-typedef struct { __int128 v; } Q16;
 extern volatile u32 D_11378AC;
 extern volatile s32 D_11444C0;
-typedef union { f32 f; s32 i; } FI;
-extern FI D_1137700;
+extern FloatInt D_1137700;
 extern s32 D_3D2CF0, D_3D2CF8;
-extern Q16 D_01F27D80;
+extern QuadWord D_01F27D80;
 s32 FcGetFileSize();
 s32 PlayerEventAnimeSuccessFrame();
 void shCharacterAnimePause();
@@ -48,7 +47,7 @@ int SeCallPos(int sd_no, float volume, void *pos, int status);
 s32 func_01F26290(void) {
     s32 temp_v1;
     s32 s;
-    Q16 q;
+    QuadWord q;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

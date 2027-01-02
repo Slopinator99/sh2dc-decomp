@@ -4,7 +4,6 @@
 #include "stage_data.h"
 
 #define NULL ((void *)0)
-typedef Stage_Draw Stage_Draw;
 void enEfctClear();
 void vcInitCamera();
 void map_DATA_LOAD();

@@ -2,18 +2,6 @@
 #include "types.h"
 #include "sh2_types.h"
 
-typedef struct _anon_data_bg_0 _anon_data_bg_0;
-struct _anon_data_bg_0
-{
-	struct
-	{
-		int type : 8;
-		int number : 24;
-	};
-	int pad0;
-	int pad1;
-	int pad2;
-};
 
 
 extern fsFile *D_003CC700;

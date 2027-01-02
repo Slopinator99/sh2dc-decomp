@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
 /* resultScreenDraw: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 extern u8 D_0123626C, D_01236266, D_01236254, D_01236255, D_012361E4, D_012361E8, D_003A9BF0[], D_003A9C00[], D_003A9C08[]; extern u32 D_011377FC, D_01137808; extern u16 D_012361EA, D_012361EE, D_012361F0, D_012361F2; extern f32 D_012361F4, D_012361F8, D_012361FC, D_01236200, D_01236204, D_01236208;
 extern char D_003C9E00[]; extern s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C;
 void fontSetColorTable(s32); void result_font_print(s32, s32, s32, s32); void font_printf(char *, s32, s32, s32, ...); void fontCrushOn(void); void fontCrushOff(void); void color1(void); void resultSetTextColor(void); void fontPrintWord(u16 *, s32, s32, s32, s32); s32 shPadGetTrigger(s32, u64); void ScreenEffectFadeStart(s32, f32);

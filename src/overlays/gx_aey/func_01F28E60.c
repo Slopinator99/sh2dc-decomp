@@ -4,9 +4,9 @@
 
 #include "asm_mark.h"
 #include "sub_character.h"
+#include "vector_types.h"
+#include "overlay_shared/overlay_types.h"
 #pragma opt_common_subs on
-typedef struct { s32 a; s32 pad[7]; } Req;
-typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
 extern volatile u32 D_1137C60;
 extern volatile u32 D_11377B0;
 extern volatile u32 D_11377B8;
@@ -32,9 +32,9 @@ f32 SeCallPosDistanceF();
 void Se2dManageDataVolumeChange(s32, f32);
 
 void func_01F28E60(void) {
-    V pos;
-    V rot;
-    Req r;
+    Vec4XyzwA pos;
+    Vec4XyzwA rot;
+    EvDispList7 r;
     s32 i;
     void *o;
     s32 n;

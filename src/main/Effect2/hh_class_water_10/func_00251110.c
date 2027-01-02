@@ -2,13 +2,13 @@
 /* Water10_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_water_10.h"
+#include "vector_types.h"
 
 
-typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
 s32 sceVu0CopyVector();
 extern s8 *D_0039B940;
 extern s8 *D_0039B990;
-extern V D_011F6660;
+extern Vec4XyzwA D_011F6660;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -19,7 +19,7 @@ typedef struct {
     /* 0x1CF8 */ s32 x1CF8;
 } Water10Head;
 s32 Water10_Initialize(s8 *arg0) {
-    V sp20;
+    Vec4XyzwA sp20;
     s8 *temp_v0;
 
     *(s32 *)&((HH_Object_Water_10 *)arg0)->Timer = 0x42200000;

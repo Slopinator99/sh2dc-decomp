@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* gameLogo3Step: a name of ours, the original name is not known */
+#include "types.h"
 #include "version.h"
 #include "each.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 extern s32 D_01101B84, D_01101B88, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C, D_011C1518, D_011C1480, D_011C1488, D_011C1490; extern f32 D_0036FC68, D_0036FC60; extern char D_003D26E8[]; void ScreenEffectFadeStart(s32, f32); s32 gameGetReadBuffer(void); s32 FcRead(char *, s32); s32 fsSync(s32, s32); void logoDrawTexture(void); s32 wrapPrintf(const char *, ...); s32 shPadGetPress(s32, s32); void gameFadeHalf(void); s32 ScreenEffectFadeCheck(void); f32 shGetFPS(void);
 #define Z4 D_01101B8C = 0; D_01101B90 = 0; D_01101B94 = 0; D_01101B98 = 0; D_01101B9C = 0;

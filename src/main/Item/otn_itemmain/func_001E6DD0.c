@@ -1,8 +1,6 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 extern s16 D_01180A76, D_01180A78; extern f32 D_01180A7C; extern u8 D_01236266, D_01180D00; extern u64 *D_0064D810; s32 itemApproachF(f32, f32, f32, f32); void spkOpenDGiftag(u64, s32, u32, s32); void spkCloseOpenDGiftag(u64, u32); void spkCloseGiftag(void); s32 menuToGsY(s32); s32 menuToGsX(s32);
 typedef union { u64 d; s32 w[2]; } Un;

@@ -1,9 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-typedef struct { __int128 v; } Q16;
 void playerSetEventFlag2000();
 s32 gameGetReadBuffer();
 void FcRead();
@@ -24,21 +24,21 @@ s32 shCharacterGetSubCharacter();
 void CharaWorkCreate();
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable();
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 void vcReturnPreAutoCamWork();
 extern s32 D_127AA80;
 extern s32 D_3D3EE0;
 extern s32 D_3D4058;
 extern s32 D_01F25D00;
 extern s32 D_01F25CD0;
-extern Q16 D_01F25D70;
+extern QuadWord D_01F25D70;
 
 s32 func_01F25500(void) {
-    Q16 a;
-    Q16 c;
-    Q16 *pa;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord a;
+    QuadWord c;
+    QuadWord *pa;
+    QuadWord *src;
+    QuadWord *pq;
     s32 temp_v1;
     s32 *b;
     s32 r;
@@ -96,7 +96,7 @@ s32 func_01F25500(void) {
             pa = &a;
             pa->v = 0;
             CharaWorkCreate(0x126, 0, pa, pa, 0);
-            { s32 x = 0x460, y = 0; Q16 *p = &a; CharaWorkCreate(x, y, p, p, 0); }
+            { s32 x = 0x460, y = 0; QuadWord *p = &a; CharaWorkCreate(x, y, p, p, 0); }
         }
         if (r != 0) {
             ST(0xD);

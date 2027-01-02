@@ -3,11 +3,8 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_collision.h"
-typedef struct {
-    int n;
-    ClPlane *p[16];
-} ClDyn;
-extern ClDyn D_004C5920[2];
+#include "Collision/cl_types.h"
+extern ClDynList16 D_004C5920[2];
 extern int D_004C59A8;
 void clCheckHitEyeVectorDynamicFloor(ClHit *out, float *a, float *b, float *best) {
     ClHit work;

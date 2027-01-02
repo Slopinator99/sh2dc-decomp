@@ -1,20 +1,15 @@
 /* CFLAGS: -O2,p */
 #include "sh2_types.h"
-typedef struct {
-    float v[4];
-} Vec4;
-typedef struct {
-    Vec4 m[4];
-} Mat4;
-void sceVu0CopyVector(Vec4 *dst, void *src);
-void effectGetWorldScreenMatrixA(Mat4 *m);
-int HH_ClassWrapper_Point_Clip_Judge(Mat4 *m, Vec4 *v, int n);
+#include "vector_types.h"
+void sceVu0CopyVector(FloatVec4 *dst, void *src);
+void effectGetWorldScreenMatrixA(VecMtx4 *m);
+int HH_ClassWrapper_Point_Clip_Judge(VecMtx4 *m, FloatVec4 *v, int n);
 
 int Area_ViewFrustum_Judge(WaveArea_Infomeation *a) {
     int r = 0;
     unsigned int i;
-    Mat4 m;
-    Vec4 v[4];
+    VecMtx4 m;
+    FloatVec4 v[4];
 
     for (i = 0; i < 4; i++) {
         sceVu0CopyVector(&v[i], a);

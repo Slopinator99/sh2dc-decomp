@@ -1,14 +1,11 @@
 /* CFLAGS: -O2,p --tu-context */
+#include "types.h"
 #include "version.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-typedef struct { f32 x, y, z, w; } V4;
-extern PicDraw_Data D_01180310; extern s32 D_01180308; extern u8 D_01180A72, D_01236255; typedef struct { s16 x0; u8 p[0x2C]; u8 x2E; } EX; extern EX D_01180C92; extern u32 D_011377B8; extern s32 D_01137868; extern void *D_011444C0; extern s32 D_0036B818; extern V4 D_01180A90[4]; extern u64 *D_0064D810;
+#include "vector_types.h"
+extern PicDraw_Data D_01180310; extern s32 D_01180308; extern u8 D_01180A72, D_01236255; typedef struct { s16 x0; u8 p[0x2C]; u8 x2E; } EX; extern EX D_01180C92; extern u32 D_011377B8; extern s32 D_01137868; extern void *D_011444C0; extern s32 D_0036B818; extern Vec4Xyzw D_01180A90[4]; extern u64 *D_0064D810;
 s32 fsSync(s32, s32); void PictureLoadImage(void *, s32, s32, s32); void shQzero(void *, s32);  void PictureDraw(PicDraw_Data *); s32 menuToGsX(s32); s32 menuToGsY(s32); void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, u64);
-typedef union { u64 d; f64 f; } PkU;
-#define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#define PK(x) { u64 v_; DoubleBits *p_; u64 w_ = (v_ = (x)); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #define i D_01180308
 #define pic D_01180310
 #define P(n) D_01180A90[n]

@@ -4,11 +4,11 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 f32 sceVu0ApplyMatrix(void *, void *, void *);
 void sceVu0InversMatrix(float *, void *);
-typedef struct { s16 a; s16 b; } Pair;
-typedef struct { Pair e[4]; } Pair4;
+typedef struct { ShortPair e[4]; } Pair4;
 typedef struct { s8 x0[0x40]; s8 x40[0x10]; f32 x50; s32 x54; s8 p58[0xC]; s8 *x64; s8 p68[8]; } Elem;
 typedef struct { s8 p0[0x4]; u8 x4; s8 p5[0x3F]; Elem *x44; } Arg0;
 void sh2shd_renew_outdoor_man(Arg0 *arg0, s8 *arg1, SHADOW_ENV *arg2) {

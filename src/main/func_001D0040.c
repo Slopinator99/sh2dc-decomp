@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p --tu-context */
 /* gameOverDrawNoise: a name of ours, the original name is not known */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810;
@@ -28,11 +29,6 @@ inline static u64 xyz(s32 x, s32 y, s32 z)
   return (w | r) | 0xFF00000000000000;
 }
 
-typedef union 
-{
-  u64 d;
-  f64 f;
-} PkU;
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
 void gameOverDrawNoise(void)
@@ -48,34 +44,34 @@ void gameOverDrawNoise(void)
       spkOpenDGiftag(0x1000000000008000, 0xE, 0x80000005, 0);
       {
         u64 v_;
-        PkU *p_;
+        DoubleBits *p_;
         u64 w_ = v_ = 0x30000;
-        p_ = (PkU *) D_0064D810;
+        p_ = (DoubleBits *) D_0064D810;
         D_0064D810 = (u64 *) (p_ + 1);
         p_->d = w_;
       }
       {
         u64 v_;
-        PkU *p_;
+        DoubleBits *p_;
         u64 w_ = v_ = 0x47;
-        p_ = (PkU *) D_0064D810;
+        p_ = (DoubleBits *) D_0064D810;
         D_0064D810 = (u64 *) (p_ + 1);
         p_->d = w_;
       }
       spkCloseOpenDGiftag(0x4400000000008000, 0x4410);
       {
         u64 v_;
-        PkU *p_;
+        DoubleBits *p_;
         u64 w_ = v_ = 6;
-        p_ = (PkU *) D_0064D810;
+        p_ = (DoubleBits *) D_0064D810;
         D_0064D810 = (u64 *) (p_ + 1);
         p_->d = w_;
       }
       {
         u64 v_;
-        PkU *p_;
+        DoubleBits *p_;
         u64 w_ = v_ = 0x80000000;
-        p_ = (PkU *) D_0064D810;
+        p_ = (DoubleBits *) D_0064D810;
         D_0064D810 = (u64 *) (p_ + 1);
         p_->d = w_;
       }
@@ -85,9 +81,9 @@ void gameOverDrawNoise(void)
         a_ = (((s64) gameOverToGsX((i * 64) - 0x100)) | (((s64) gameOverToGsX((j * 64) - 0x100)) << 16)) | (((s64) gameOverToGsX(0)) << 32);
         {
           u64 v_;
-          PkU *p_;
+          DoubleBits *p_;
           u64 w_ = v_ = a_ | 0xFF00000000000000LL;
-          p_ = (PkU *) D_0064D810;
+          p_ = (DoubleBits *) D_0064D810;
           D_0064D810 = (u64 *) (p_ + 1);
           p_->d = w_;
         }
@@ -99,9 +95,9 @@ void gameOverDrawNoise(void)
         c_ = 0xFF00000000000000LL;
         {
           u64 v_;
-          PkU *p_;
+          DoubleBits *p_;
           u64 w_ = v_ = a_ | c_;
-          p_ = (PkU *) D_0064D810;
+          p_ = (DoubleBits *) D_0064D810;
           D_0064D810 = (u64 *) (p_ + 1);
           p_->d = w_;
         }

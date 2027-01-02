@@ -1,7 +1,5 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 typedef struct { s32 x0; u16 x4, x6; u32 x8; u8 pC[8]; s32 x14; u8 p18[8]; s32 x20[8]; s32 x40[1]; } Mo; typedef struct { s32 x0; u8 p[0x34]; s32 x38; } Pt; typedef struct { u32 x0; u8 p[0x1C]; s32 x20, x24, x28, x2C; u8 q[0xC]; s32 x3C; u8 r[0x30]; s32 x70[1]; } Th; typedef struct { s32 x0, x4; } Tp;
 typedef struct { u8 p[8]; Mo *x8; u8 q[0x18]; u16 x24, x26, x28[4], x30[4], x38, x3A, x3C[2], x40[4]; u8 r[0x34]; s32 x7C[1]; } Md;
 s32 sh2gfw_set_TexToTrasMan(void *, u8 *, u8 *, Mo *, s32);

@@ -1,11 +1,8 @@
 /* enNSESetAnimeForce: a name of ours, the original name is not known */
 #include "version.h"
-typedef struct E {
-    unsigned short h;
-    short pad;
-} E;
+#include "Enemy/en_types.h"
 
-extern E D_002D3890[];
+extern EnAnimeRow D_002D3890[];
 
 void enAnimeSet(int, int, int);
 void enNSESetMoveCount(int);

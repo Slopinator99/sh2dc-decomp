@@ -2,11 +2,11 @@
 #include "types.h"
 #include "sh2_types.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 #define NULL ((void *)0)
 typedef struct { s32 m[16]; } M44;
-typedef struct { f32 x, y, z, w; } V4;
-typedef struct Obj { struct Obj *next; s8 pad4[0xC]; M44 w; V4 t; M44 l; V4 lt; } Obj;
+typedef struct Obj { struct Obj *next; s8 pad4[0xC]; M44 w; Vec4Xyzw t; M44 l; Vec4Xyzw lt; } Obj;
 typedef struct { s8 pad[8]; M44 *mats; } Mdl;
 typedef struct { M44 m; } __attribute__((aligned(16))) M44a;
 void getRmat(M44a *);
@@ -25,7 +25,7 @@ void shCharacterWorldScreenObjectSetNew(SubCharacter *ch, f32 f) {
         o->w = md->mats[i];
         shMulMatrix(&o->w, &m, &o->w);
         o->l = o->w;
-        o->t = *(V4 *)&o->w.m[12];
+        o->t = *(Vec4Xyzw *)&o->w.m[12];
         o->lt = o->t;
         o = o->next;
     }

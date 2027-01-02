@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* shadowGetParamRoomB: a name of ours, the original name is not known */
 #include "version.h"
+#include "vector_types.h"
 /* Per-room shadow parameters, second table (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
     short a;
@@ -17,18 +18,15 @@ typedef struct {
     float x34;          /* 0x34 */
     float x38;          /* 0x38 */
 } ShadowLight;
-typedef struct {
-    float v[4];
-} Vec4f;
 extern ShadowParam D_003A2658;
 extern float D_01144FB0;
 extern int D_01137720;
 float get_demo_frame(void);          /* get_demo_frame */
-void vwGetViewPosition(Vec4f *v);       /* vwGetViewPosition */
+void vwGetViewPosition(FloatVec4 *v);       /* vwGetViewPosition */
 
 void shadowGetParamRoomB(ShadowParam *out, ShadowLight *l, int room) {
     float f;
-    Vec4f v;
+    FloatVec4 v;
 
     *out = D_003A2658;
     switch (room) {

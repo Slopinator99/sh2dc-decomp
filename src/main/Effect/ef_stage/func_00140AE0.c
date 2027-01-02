@@ -2,14 +2,14 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; } V4;
-typedef struct { s16 type; s8 pad2[6]; f32 s0; f32 s1; u16 n; s8 pad12[0xE]; u128 q20; u128 q30; V4 pos; s8 pad50[4]; s8 *parts; s8 x58[1]; } Ef;
+typedef struct { s16 type; s8 pad2[6]; f32 s0; f32 s1; u16 n; s8 pad12[0xE]; u128 q20; u128 q30; Vec4Xyzw pos; s8 pad50[4]; s8 *parts; s8 x58[1]; } Ef;
 s32 InitEffectAnimData(s32, s32, s8 *, f32);
 void GetGunFireObjectSize(s32, f32 *, f32 *, f32 *);
 void GetGunFireColor(s32, s32 *);
-u16 InitEffectVertexGunFire(V4 *, f32, f32, f32, s32 *, s8 **);
+u16 InitEffectVertexGunFire(Vec4Xyzw *, f32, f32, f32, s32 *, s8 **);
 f32 GetSpriteRotAngle(s32, s32, s32, f32);
 void GunFireLocalRotV(s8 *, s32, f32);
 void SetGunFireSTValue(Ef *);
@@ -22,7 +22,7 @@ static inline void qc(void *d, void *s) {
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-s32 InitEffectObjectGunFire(Ef *ef, s16 type, V4 *pos, s32 c, s32 d, s32 e) {
+s32 InitEffectObjectGunFire(Ef *ef, s16 type, Vec4Xyzw *pos, s32 c, s32 d, s32 e) {
     f32 x, y, z;
     s32 w;
     s32 i;

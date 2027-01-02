@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
 /* noiseClearPacket: a name of ours, the original name is not known */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { s32 w[4]; u64 d[2]; u128 q; } Q;
-extern Q D_011F5C60[]; extern s32 D_002D48F0[]; void d1cSend(void *);
+extern QuadInt D_011F5C60[]; extern s32 D_002D48F0[]; void d1cSend(void *);
 static inline u32 ad(void *p) {
     return (u32)p & 0x7FFFFFFF;
 }

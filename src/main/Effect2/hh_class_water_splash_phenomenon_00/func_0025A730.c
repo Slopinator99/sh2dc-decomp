@@ -1,18 +1,12 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Water_Splash_Phenomenon_00 (src/Effect2/hh_class_water_splash_phenomenon_00.c, beta debug symbols) */
+#include "Effect2/hh_effect_types.h"
 typedef struct {
     float v[4];
 } __attribute__((aligned(16))) Vec4;
 typedef struct {
     float m[4][4];
 } __attribute__((aligned(16))) Mat4;
-typedef struct {
-    int enable;         /* 0x00 */
-    char pad04[0xC];
-    int step;           /* 0x10 */
-    float rot;          /* 0x14 */
-    float timer;        /* 0x18 */
-} SplashObj;
 typedef struct {
     char pad00[0x10];
     Vec4 pos;           /* 0x10 */
@@ -33,7 +27,7 @@ typedef struct {
     int i38;            /* 0x38 */
     int pad3C;
 } ImpactDesc;
-void WaterSplash00_Initialize(SplashObj *o, SplashElem *e);    /* Object_Initialize */
+void WaterSplash00_Initialize(SplashObject *o, SplashElem *e);    /* Object_Initialize */
 float sceVu0InnerProduct(Vec4 *a, Vec4 *b);              /* dot */
 float HH_MathWrapper_Sqrtf(float f);                       /* HH_MathWrapper_Sqrtf */
 unsigned int rand(void);                   /* rand */
@@ -66,7 +60,7 @@ static inline float Wrap(float rad_omega) {
 
 unsigned int HH_Class_Water_Splash_Phenomenon_00(void *pBlock, SplashElem *pE) {
     unsigned int r = 1;
-    SplashObj *o = pBlock;
+    SplashObject *o = pBlock;
     float speed;
     float yaw;
     float pitch;

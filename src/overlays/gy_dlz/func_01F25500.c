@@ -1,9 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-typedef struct { __int128 v; } Q16;
 void FcRead();
 s32 FcGetFileSize();
 void fsSync();
@@ -13,17 +13,17 @@ void shCharacterPlayerModelToDrama();
 s32 DramaDemoMain();
 void shCharacterPlayerModelToPlayable();
 void vcReturnPreAutoCamWork();
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 extern u8 D_127AA80[];
 extern s32 D_3D2620;
 extern s32 D_3D2618;
 extern s32 D_01F28590;
-extern Q16 D_01F285C0;
+extern QuadWord D_01F285C0;
 
 s32 func_01F25500(void) {
-    Q16 q;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord q;
+    QuadWord *src;
+    QuadWord *pq;
     s32 temp_v1;
     u8 *b;
     s32 n;

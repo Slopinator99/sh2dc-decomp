@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma fast_fptosi on
 #pragma opt_common_subs on
@@ -15,7 +16,6 @@ extern volatile u32 D_11377DC;
 #define PL D_3FF780
 #define PP ((f32 *)D_3FF780)
 #define ST(n) D_1137720 = (n); ev_s_step = 0
-typedef struct { __int128 v; } Q16;
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
 s32 EvSubFileLoadAndFadeOut();
@@ -26,7 +26,7 @@ void EvSubPictureLayer();
 void evDrawCursorFade();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureFilter();
-s32 EvSubItemUse0(s32, s32, s32, s32, Q16 *, s32);
+s32 EvSubItemUse0(s32, s32, s32, s32, QuadWord *, s32);
 f32 shGetDT(void);
 s32 shPadGetTrigger(s32, u64);
 void playerSetEventFlag2000();
@@ -44,7 +44,7 @@ f32 *CharaAdminReCreate();
 extern u8 D_127AA80[];
 extern s32 D_3D2CD0;
 extern s32 D_3D2CC8;
-extern Q16 D_01F292A0;
+extern QuadWord D_01F292A0;
 extern s32 D_3D3248;
 extern s32 D_3D3240;
 extern s32 D_01F29250;
@@ -52,11 +52,11 @@ extern s32 D_1F29410;
 extern s32 D_01F29280;
 
 s32 func_01F26150(void) {
-    Q16 v;
-    Q16 q;
-    Q16 *pv;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord v;
+    QuadWord q;
+    QuadWord *pv;
+    QuadWord *src;
+    QuadWord *pq;
     s32 temp_v1;
     f32 *p;
     u8 *b;

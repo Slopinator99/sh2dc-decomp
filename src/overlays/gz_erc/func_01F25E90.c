@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "overlay_shared/overlay_types.h"
 
 s32 shSdStat();
 void shSdCall();
@@ -10,13 +11,12 @@ void func_01F26200();
 void EvDispControlModelEntry();
 void EvDispControlModelExec();
 extern s8 D_01F275C0[], D_01F27200[], D_01F27520[];
-typedef struct { s32 a; s32 pad[7]; } Req;
 extern volatile u32 D_11377EC;
 extern s8 * volatile D_3FF780;
 #define PLY_Y (((SubCharacter *)D_3FF780)->pos.y)
 
 void func_01F25E90(void) {
-    Req r;
+    EvDispList7 r;
     u32 f;
     f32 y, c, a;
 

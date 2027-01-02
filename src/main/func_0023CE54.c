@@ -1,8 +1,6 @@
 /* CFLAGS: -O0 */
 /* sd3dFilterLoop: a name of ours, the original name is not known */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 asm void sd3dFilterLoop(void) {
     .set noreorder
     .word 0x70C20709 /* pmulth $zero, $a2, $v0 */

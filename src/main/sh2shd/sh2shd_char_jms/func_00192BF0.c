@@ -3,23 +3,23 @@
 #include "version.h"
 #include "sh2_types.h"
 #include "sh2shd/sh2shd_char_jms_local.h"
+#include "vector_types.h"
+#include "sh2shd/sh2shd_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s16 h[8]; } Oh; typedef struct { s32 w0; s16 no, n; s32 w8, wC; } Ob; typedef struct { s16 h0, type, h4, h6, h8[4]; } Gh;
-typedef struct { s32 w0; u32 *ref; } Bf;
-void sh2shd_make_reftag_pool_char_p_maria(SHADOW_CHAR_MAN *man, Bf *buf, s8 *raw) {
+void sh2shd_make_reftag_pool_char_p_maria(SHADOW_CHAR_MAN *man, ShadowBuffer *buf, s8 *raw) {
     u32 *ref;
     s16 no;
-    Oh od;
-    Ob ob;
-    Gh g;
+    Short8 od;
+    ShadowObject ob;
+    ShadowGroupHead g;
 
     ref = buf->ref;
     no = -1;
-    od = *(Oh *)raw;
+    od = *(Short8 *)raw;
     raw += 0x10;
     while (od.h[2]) {
         no++;
-        ob = *(Ob *)raw;
+        ob = *(ShadowObject *)raw;
         (*(Ent * *)&man->drop_shadow_matrix[3][1])[no].ref = ref;
         switch (ob.no) {
         case 0x9:
@@ -90,7 +90,7 @@ void sh2shd_make_reftag_pool_char_p_maria(SHADOW_CHAR_MAN *man, Bf *buf, s8 *raw
         ref[11] = 0x11000000;
         ref += 12;
         while (ob.n) {
-            g = *(Gh *)raw;
+            g = *(ShadowGroupHead *)raw;
             if (g.type == 5 || g.type == 6) {
                 ref[0] = 0x30000001;
                 ref[1] = (u32)raw;

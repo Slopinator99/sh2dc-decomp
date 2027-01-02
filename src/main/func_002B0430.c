@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
 /* loadModuleBufferCommon: a name of ours, the original name is not known */
 #include "types.h"
+#include "sce/fileio_types.h"
+#include "sce/sifrpc_types.h"
 
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
-typedef struct { s32 sem; s32 *res; s32 n; } Hd;
+extern SifRpcClient trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
 #define INIT if (!D_003B1240) sceFsInit();
 #define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;
@@ -21,11 +22,10 @@ extern s32 D_003B124C, D_003B11C0[], D_01F20880[], D_01F20890[]; s32 fsCheckVers
 #define CHK if (!D_003B1240) { fsUnlock(); return -1; }
 #define FCHK if (!f || !f->x4) { fsUnlock(); return -9; }
 
-typedef char *va_list;
 #define va_start(a, l) a = (char *)__builtin_next_arg(l) - (8 - __builtin_args_info(2)) * 8
 #define va_arg(a, t) (*(t *)((a += 8) - 8))
 #define A4 A4x
-typedef struct { u8 b[4]; } A4; typedef struct { u8 b[64]; } A64; typedef struct { u8 b[252]; } A252; typedef struct { u8 b[324]; } A324;
+typedef struct { u8 b[4]; } A4; typedef struct { u8 b[252]; } A252; 
 #define UNC(p) ((u32)(p) | 0x20000000)
-typedef struct { s32 x0, x4; u8 p[252]; u8 a[252]; } Ld; extern Ld D_01F21140; extern Cd D_01F21340; s32 loadFileBind(void); s32 loadFileCheckVersion(void);
+extern LoadModuleArgs D_01F21140; extern SifRpcClient D_01F21340; s32 loadFileBind(void); s32 loadFileCheckVersion(void);
 s32 loadModuleBufferCommon(s32 id, s32 n, void *a, s32 *res) { if (loadFileBind() < 0) return 0xFFFF0000; if (loadFileCheckVersion()) return 0xFFFEFFFC; D_01F21140.x0 = id; if (a) { if (n > 0xFC) { *(A252 *)D_01F21140.a = *(A252 *)a; D_01F21140.x4 = 0xFC; } else { func_002984B8(D_01F21140.a, a, n); D_01F21140.x4 = n; } } else D_01F21140.x4 = 0; if (sceSifCallRpc(&D_01F21340, 6, 0, &D_01F21140, 0x200, &D_01F21140, 8, 0, 0) < 0) return 0xFFFEFFFF; { s32 t = D_01F21140.x4, r = D_01F21140.x0; *res = t; return r; } }

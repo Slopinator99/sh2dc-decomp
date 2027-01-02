@@ -1,11 +1,9 @@
 /* CFLAGS: -O2,p */
 /* MariaSetColumn_CloseToTarget (src/Chacter/m3_maria_sub.c, beta debug symbols, fill) */
+#include "vector_types.h"
 typedef struct {
-    float x, y, z, w;
-} V4;
-typedef struct {
-    V4 a;
-    V4 b;
+    Vec4Xyzw a;
+    Vec4Xyzw b;
 } Col;
 typedef struct {
     char pad0[0x10];

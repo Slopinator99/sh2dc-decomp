@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p --tu-context */
 /* */
 #include "types.h"
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810;
 void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, s32); void spkCloseGiftag(void); s32 menuToGsX(s32); s32 menuToGsY(s32); u64 __fixunssfdi(f32); f32 shGetDT(void);
@@ -10,8 +11,7 @@ extern s32 D_0036B820; extern u8 D_01180A71; extern f32 D_01180CBC; s32 fptosi(f
 #define ON(a, b, c) (D_01180A71 == a && i == b && j == c)
 #define RGB(t) { u64 q_; u64 c_; s32 r3 = rgb * 3; { q_ = __fixunssfdi(t * (f32)(rgb * 4)) | (__fixunssfdi((f32)rgb + t * (f32)r3) << 8); c_ = (__fixunssfdi((f32)r3 + (f32)rgb * t) << 16); PK(q_ | c_ | 0x20000000); }; }
 #define RG2(t) { u64 q_; u64 c_; s32 r3 = rgb * 3; t = 2.0f - t; { q_ = __fixunssfdi(t * (f32)(rgb * 4)) | (__fixunssfdi((f32)rgb + t * (f32)r3) << 8); c_ = (__fixunssfdi((f32)r3 + (f32)rgb * t) << 16); PK(q_ | c_ | 0x20000000); }; }
-typedef union { u64 d; f64 f; } PkU;
-#define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
+#define PK(x) { u64 v_; DoubleBits *p_; u64 w_ = (v_ = (x)); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 static inline u64 orr(u64 a, u64 b) { return a | b; }
 static inline u64 or3(u64 a, u64 b) { return a | (b << 16); }
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */

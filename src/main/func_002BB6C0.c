@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
 /* scePadPortClose (libpad): named after the public Sony SDK function that does the same */
+#include "sce/libpad_types.h"
 typedef struct {
     unsigned char data[0x30];
     unsigned char act[4][4];
@@ -13,10 +14,9 @@ typedef struct {
 } P;
 typedef struct { int x0; int pad[7]; } Q;
 typedef struct { P *dma; Q *q; int b, id; int open; int d, e; } S;
-typedef struct { int cmd, port, slot, a, b, c; int pad[26]; } Buf;
 extern S D_01F23E90[2][4];
 extern Q D_01F23F80[2][4];
-extern Buf D_01F24080;
+extern PadCommand D_01F24080;
 extern int D_01F23E40[];
 extern int D_003B2290, D_003B2294;
 int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);

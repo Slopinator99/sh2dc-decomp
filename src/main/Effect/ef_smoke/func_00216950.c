@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 /* RenewSmokeRGBA (src/Effect/ef_smoke.c, beta debug symbols, exact) */
+#include "Effect/ef_types.h"
 typedef struct {
     float timer;   /* 0x00 */
     float limit;   /* 0x04 */
@@ -12,11 +13,8 @@ typedef struct {
     SmokeDiff diff[16]; /* 0x30 */
 } SmokeObj;
 typedef struct {
-    char v[0x180];
-} Quad;
-typedef struct {
     char pad0[0x54];
-    Quad *quad; /* 0x54 */
+    EffectQuad *quad; /* 0x54 */
 } EffObj;
 float shSinF(float a);
 void EFCTResetRGBA(int *rgba, void *q);

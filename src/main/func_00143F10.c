@@ -4,15 +4,15 @@
 #include "jp_as_eu.h"
 #include "version.h"
 #include "sub_character.h"
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
 /* DATA: 0x2D2E90 */
-typedef struct { f32 x, y, z, w; } V; 
 typedef struct En_ { s8 b0; s8 p1[0xF]; s32 x10; s8 p14[0xC]; SubCharacter *x20; s8 p24[0x78]; f32 f9C; s8 pA0[0x10]; s32 xB0; s8 pB4[0x5C]; } En;
 typedef struct { s32 x0[4], x10, x14, x18, x1C; } P8; typedef struct { f32 x0, z0, x1, z1; } Rc; typedef struct { SubCharacter *x0; s32 x4; f32 f8, fC; } Sq;
 typedef struct { En e[32]; P8 p[8]; Rc r[4]; Sq q[8]; s32 x23C0, x23C4, x23C8, x23CC; En *x23D0; s8 p23D4[0x4C]; s32 x2420, x2424, x2428, x242C; } Wk; extern Wk D_00588F10; extern s8 *D_003FF780; extern u32 D_011377FC, D_01137C60; extern u8 D_01137C86;
 void enSCUCtrlMain(En *); void enMKNCtrlMain(En *); void enTYUCtrlMain(En *); void enREDCtrlMain(En *); void enONICtrlMain(En *); void enNSECtrlMain(En *); void enIKECtrlMain(En *); void enPAPCtrlMain(En *); void enEDBCtrlMain(En *); void enARMCtrlMain222C20(En *); void enBOSCtrlMain(En *); void enNIKCtrlMain(En *); void enTY2CtrlMain16D880(En *); void enTY3CtrlMain16DE10(En *); void enINSCtrlMain(En *);
-void enemySetNoEntryColumns(void); s32 enCheckDarkOrBright(s8 *); s32 sh2gfw_Get_NightOrDay(void); s32 BgIsOut(s32); s32 enemyUpdatePlaceMode(void); void shPushRandSeed(s32); void shBattleGetResult(SubCharacter *); void enSetRadioVolume(En *); s32 shPopRandSeed(void); void enResetForbiddenArea(void); f32 shGetDT(void); void enSoundCall(s32, V *, f32);
-static inline f32 dist(register V *a, register V *b) {
+void enemySetNoEntryColumns(void); s32 enCheckDarkOrBright(s8 *); s32 sh2gfw_Get_NightOrDay(void); s32 BgIsOut(s32); s32 enemyUpdatePlaceMode(void); void shPushRandSeed(s32); void shBattleGetResult(SubCharacter *); void enSetRadioVolume(En *); s32 shPopRandSeed(void); void enResetForbiddenArea(void); f32 shGetDT(void); void enSoundCall(s32, Vec4Xyzw *, f32);
+static inline f32 dist(register Vec4Xyzw *a, register Vec4Xyzw *b) {
     register f32 r;
 
     asm {
@@ -71,18 +71,18 @@ void enemyMain(void) {
     s32 m;
     f32 min;
     f32 ds;
-    V *pos;
+    Vec4Xyzw *pos;
     Rc *r;
     P8 *p;
     Sq *q;
     s32 fl;
 
-    pos = (V *)(D_003FF780 + 0x20);
+    pos = (Vec4Xyzw *)(D_003FF780 + 0x20);
     e = D_00588F10.e;
     n = 0;
     for (i = 0; i < 32; i++, e++) {
         if (e->b0 > 0 && e->b0 < 12) {
-            ds = dist((V *)(ShVec4 *)&e->x20->pos, pos);
+            ds = dist((Vec4Xyzw *)(ShVec4 *)&e->x20->pos, pos);
             e->f9C = ds;
             d[n] = ds;
             id[n] = i;
@@ -193,7 +193,7 @@ void enemyMain(void) {
                     if (q->x4 == 0x4272 && q->x0->battle.hp <= 0.0f) {
                         q->x4 = 0x4271;
                     }
-                    { V *v = (V *)(ShVec4 *)&q->x0->pos; enSoundCall(q->x4, v, q->f8); }
+                    { Vec4Xyzw *v = (Vec4Xyzw *)(ShVec4 *)&q->x0->pos; enSoundCall(q->x4, v, q->f8); }
                     fl = 1;
                 }
             }

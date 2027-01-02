@@ -1,9 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
 /* __ulp (newlib): named after the public library source */
 #include "types.h"
+#include "newlib/bigint_types.h"
 
-typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
-struct _reent { u8 pad0[0x48]; struct _Bigint *_p5s; struct _Bigint **_freelist; };
+struct _reent { u8 pad0[0x48]; _Bigint *_p5s; _Bigint **_freelist; };
 _Bigint *_Balloc(struct _reent *ptr, s32 k);            /* _Balloc */
 void _Bfree(struct _reent *ptr, _Bigint *v);           /* _Bfree */
 _Bigint *__multadd(struct _reent *, _Bigint *, s32, s32); /* __multadd */
@@ -24,7 +24,6 @@ void *func_002984B8(void *, const void *, u32);               /* memcpy */
 #define Bcopy(x,y) func_002984B8((char *)&x->_sign, (char *)&y->_sign, y->_wds*sizeof(s32) + 2*sizeof(s32))
 #define Storeinc(a,b,c) (((u16 *)a)[1] = (u16)b, ((u16 *)a)[0] = (u16)c, a++)
 #define Sign_Extend(a,b)
-union double_union { f64 d; u32 i[2]; };
 #define word0(x) (x.i[1])
 #define word1(x) (x.i[0])
 #define Exp_shift 20
@@ -37,7 +36,7 @@ union double_union { f64 d; u32 i[2]; };
 /* newlib __ulp (mprec.c) */
 f64 __ulp(f64 _x)
 {
-  union double_union x, a;
+  double_union x, a;
   register s32 L;
 
   x.d = _x;

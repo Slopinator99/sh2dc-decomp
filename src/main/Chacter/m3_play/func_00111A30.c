@@ -4,6 +4,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 typedef struct {
     f32 x;
@@ -11,13 +12,10 @@ typedef struct {
     f32 z;
     f32 w;
 } __attribute__((aligned(16))) Vec;
-typedef struct {
-    f32 m[4][4];
-} Mtx;
 typedef struct Part {
     struct Part *x0;
     s8 p4[0xC];
-    Mtx x10;
+    FloatMtx4 x10;
 } Part;
 
 extern Vec D_002D1E60;
@@ -53,8 +51,8 @@ void sceVu0ApplyMatrix(f32 *, f32 (*)[4], f32 *);
 void sceVu0Normalize(f32 *, f32 *);
 
 void shGetJamesLightPos_Calc_Chest(void) {
-    Mtx world;
-    Mtx chest;
+    FloatMtx4 world;
+    FloatMtx4 chest;
     f32 pos[4] __attribute__((aligned(16)));
     f32 target[4] __attribute__((aligned(16)));
     SubCharacter *chara;
@@ -80,7 +78,7 @@ void shGetJamesLightPos_Calc_Chest(void) {
         return;
     }
     part = (Part *)chara->sk_top;
-    world = (*(Mtx *)(ShMtx4 *)&chara->mat);
+    world = (*(FloatMtx4 *)(ShMtx4 *)&chara->mat);
     for (i = 0; i < 3; i++) {
         part = part->x0;
     }

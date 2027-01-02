@@ -1,12 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; } F4; typedef struct { s32 x, y, z, w; } I4; typedef struct { f32 x0, x4, r, xC, x10, x14; } Lf;
-void shLensFlareSpriteAddPacketGif(void *, I4 *, I4 *, I4 *, F4 *, F4 *);
-void shLensFlareDrawCommon(void *pk, Lf *lf, F4 *sc, I4 *base, F4 *s0, F4 *s1, f32 br, f32 vec, u16 z) {
-    F4 st0;
-    F4 st1;
+typedef struct { s32 x, y, z, w; } I4; typedef struct { f32 x0, x4, r, xC, x10, x14; } Lf;
+void shLensFlareSpriteAddPacketGif(void *, I4 *, I4 *, I4 *, Vec4Xyzw *, Vec4Xyzw *);
+void shLensFlareDrawCommon(void *pk, Lf *lf, Vec4Xyzw *sc, I4 *base, Vec4Xyzw *s0, Vec4Xyzw *s1, f32 br, f32 vec, u16 z) {
+    Vec4Xyzw st0;
+    Vec4Xyzw st1;
     I4 col;
     I4 p[4];
     f32 rt;

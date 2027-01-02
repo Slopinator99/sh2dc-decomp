@@ -1,8 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
 /* InitAlarm (kernel): named after the public Sony SDK function that does the same */
 #include "version.h"
-struct Pair { int a, b; };
-extern struct Pair D_003B1160[];
+#include "sce/sifrpc_types.h"
+extern IntPair D_003B1160[];
 extern char alarmPatchFindEntry[];
 extern char D_003B1138[];
 void alarmPatchSetSyscall(int, int);

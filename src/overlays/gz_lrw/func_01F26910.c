@@ -1,10 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
@@ -24,7 +23,7 @@ void EvSubMovieEnd();
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable();
 void vcReturnPreAutoCamWork();
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 s32 CharaAdminReCreate();
 void shCharacterMariaModelToPlayable();
 void shCharacterHumanDMARAnimeSetP();
@@ -37,15 +36,15 @@ extern s32 D_01F297A0;
 extern s32 D_3D2B88;
 extern s32 D_01F29730;
 extern s32 D_01F297D0;
-extern Q16 D_01F29840;
+extern QuadWord D_01F29840;
 extern s32 D_01F29650;
 
 s32 func_01F26910(void) {
-    V4 v;
-    Q16 q;
-    V4 *pv;
-    Q16 *src;
-    Q16 *pq;
+    QuadWordVec v;
+    QuadWord q;
+    QuadWordVec *pv;
+    QuadWord *src;
+    QuadWord *pq;
     s32 temp_v1;
     s32 *b;
     s32 r;

@@ -1,9 +1,7 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 void effectSetBulletHit(f32 *, f32 *, SubCharacter *, u32);
 static inline f32 *cp(register f32 *d, register f32 *s) { asm {
 lq t7, 0(s)

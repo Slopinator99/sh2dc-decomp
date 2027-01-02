@@ -1,17 +1,17 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { __int128 v; } Q16;
-typedef struct { s32 a; s32 pad[3]; } Req;
 extern volatile s32 D_3FF780;
 extern volatile u32 layer_adr;
 extern volatile u32 D_11377B0;
 extern volatile u32 D_1137800;
 extern s8 D_01F27890[];
 extern f32 D_01F27E00;
-extern Q16 D_01F27DD0;
+extern QuadWord D_01F27DD0;
 s32 RoomNameJms(void);
 void EvDispControlModelEntry();
 void EvDispControlModelExec();
@@ -20,12 +20,12 @@ f32 shRandF(void);
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 
 void func_01F26BE0(void) {
-    Q16 q;
-    Req r;
+    QuadWord q;
+    EvDispList3 r;
     s32 v;
     u32 f;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord *src;
+    QuadWord *pq;
 
     r.a = 0;
     v = RoomNameJms();

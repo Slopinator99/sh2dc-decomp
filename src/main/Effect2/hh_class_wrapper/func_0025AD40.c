@@ -1,21 +1,21 @@
 /* CFLAGS: -O2,p */
-typedef float Mat[4][4];
-extern Mat *_pWork;
+#include "vector_types.h"
+extern FloatArray44 *_pWork;
 float HH_ClassWrapper_ViewingFrustumParamerter_NearZ_Get(void);
 float HH_ClassWrapper_ViewingFrustumParamerter_FarZ_Get(void);
-void HH_ClassWrapper_WorldViewMatrix_Get(Mat m);
-void HH_ClassWrapper_ViewScreenMatrix_Get(Mat m);
-void sceVu0UnitMatrix(Mat m);
-void sceVu0CopyMatrix(Mat dst, Mat src);
-void sceVu0MulMatrix(Mat dst, Mat a, Mat b);
+void HH_ClassWrapper_WorldViewMatrix_Get(FloatArray44 m);
+void HH_ClassWrapper_ViewScreenMatrix_Get(FloatArray44 m);
+void sceVu0UnitMatrix(FloatArray44 m);
+void sceVu0CopyMatrix(FloatArray44 dst, FloatArray44 src);
+void sceVu0MulMatrix(FloatArray44 dst, FloatArray44 a, FloatArray44 b);
 
 void ViewFrustum_BoundingBox_ClipMatrix_Create(void) {
     float n;
     float f;
     float w;
-    Mat m;
-    Mat a;
-    Mat b;
+    FloatArray44 m;
+    FloatArray44 a;
+    FloatArray44 b;
 
     n = HH_ClassWrapper_ViewingFrustumParamerter_NearZ_Get();
     f = HH_ClassWrapper_ViewingFrustumParamerter_FarZ_Get() - 200.0f;

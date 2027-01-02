@@ -2,9 +2,9 @@
 #include "types.h"
 #include "sh2_types.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; } V4; typedef struct { f32 m[4][4]; } M4;
 typedef struct { u16 x0, x2; s16 x4; u16 x6, x8; u8 xA; } Inf;
 extern s32 D_01144FB8; s32 shGetDF(void); void animeBlendStart(shAnime3d *, s32, s32, s32); void *shExec(void *, shSkelton *, s32, s32 *); void shCharacterAnimeCalcComplement(shAnime3d *);
 s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
@@ -67,8 +67,8 @@ s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
             if (des_frame != ap->cur_frame.x) {
                 for (stp = ap->top; stp != 0; stp = stp->next) {
                     if ((s32)stp->untouchable == 0) {
-                        (*(M4 *)&stp->src_m) = (*(M4 *)&stp->des_m);
-                        (*(V4 *)&stp->src_t) = (*(V4 *)&stp->des_t);
+                        (*(FloatMtx4 *)&stp->src_m) = (*(FloatMtx4 *)&stp->des_m);
+                        (*(Vec4Xyzw *)&stp->src_t) = (*(Vec4Xyzw *)&stp->des_t);
                     }
                 }
                 adr = ap->frame_top;
@@ -79,15 +79,15 @@ s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
                 ap->frame_top = adr;
                 for (stp = ap->top; stp != 0; stp = stp->next) {
                     if ((s32)stp->untouchable == 0) {
-                        (*(M4 *)&stp->des_m) = (*(M4 *)&stp->src_m);
-                        (*(V4 *)&stp->des_t) = (*(V4 *)&stp->src_t);
+                        (*(FloatMtx4 *)&stp->des_m) = (*(FloatMtx4 *)&stp->src_m);
+                        (*(Vec4Xyzw *)&stp->des_t) = (*(Vec4Xyzw *)&stp->src_t);
                     }
                 }
             } else {
                 for (stp = ap->top; stp != 0; stp = stp->next) {
                     if ((s32)stp->untouchable == 0) {
-                        (*(M4 *)&stp->src_m) = (*(M4 *)&stp->des_m);
-                        (*(V4 *)&stp->src_t) = (*(V4 *)&stp->des_t);
+                        (*(FloatMtx4 *)&stp->src_m) = (*(FloatMtx4 *)&stp->des_m);
+                        (*(Vec4Xyzw *)&stp->src_t) = (*(Vec4Xyzw *)&stp->des_t);
                     }
                 }
             }

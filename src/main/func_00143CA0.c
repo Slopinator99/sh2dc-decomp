@@ -1,20 +1,18 @@
 /* enBOSGetMoveSpeed: a name of ours, the original name is not known */
-typedef struct F5 {
-    float f[5];
-} F5;
 
+#include "vector_types.h"
 typedef struct S {
     char pad[3];
     char b3;
 } S;
 
-extern F5 D_002D2D70;
+extern Float5 D_002D2D70;
 
 int enGetMode();
 
 float enBOSGetMoveSpeed(S *a0) {
-    F5 t = D_002D2D70;
-    float v = t.f[enGetMode()];
+    Float5 t = D_002D2D70;
+    float v = t.v[enGetMode()];
 
     if (a0->b3 == 2) {
         v *= 1.5f;

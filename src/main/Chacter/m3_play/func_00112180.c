@@ -2,13 +2,14 @@
 /* DATA: 0x2D1E70 */
 #include "types.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 m[4][4]; } M; typedef union { M i; f32 m[4][4]; } Mu; typedef struct { f32 x, y, z, w; } F4;
+typedef struct { s32 m[4][4]; } M; typedef union { M i; f32 m[4][4]; } Mu; 
 typedef struct { s8 p[0x10]; M m; } Sk; 
-extern f32 D_003FF760, D_003FF768, D_002D1E80; extern F4 D_003FF840, D_003FF850;
-s32 padAlwaysZero1D0710(void); SubCharacter *shCharacterGetSubCharacter(s32, s64); void sceVu0ApplyMatrix(F4 *, Mu *, F4 *); void sceVu0Normalize(F4 *, F4 *);
-static inline void cpv(register F4 *s, register F4 *d) {
+extern f32 D_003FF760, D_003FF768, D_002D1E80; extern Vec4Xyzw D_003FF840, D_003FF850;
+s32 padAlwaysZero1D0710(void); SubCharacter *shCharacterGetSubCharacter(s32, s64); void sceVu0ApplyMatrix(Vec4Xyzw *, Mu *, Vec4Xyzw *); void sceVu0Normalize(Vec4Xyzw *, Vec4Xyzw *);
+static inline void cpv(register Vec4Xyzw *s, register Vec4Xyzw *d) {
     asm {
         .set noreorder
         lq t7, 0(s)
@@ -24,8 +25,8 @@ void shGetJamesLightPos_Calc_Hand(void) {
     Sk *top;
     Mu lw;
     Mu lm;
-    F4 p0;
-    F4 p1;
+    Vec4Xyzw p0;
+    Vec4Xyzw p1;
     f32 jl[4] = { 0.0f, 500.0f, 0.0f, 0.0f };
     padAlwaysZero1D0710();
     xv = -15.0f;
@@ -52,7 +53,7 @@ void shGetJamesLightPos_Calc_Hand(void) {
         p0.w = ((Mu *)&top->m)->m[3][3];
         {
             Mu * h1 = &lw;
-            F4 * h2 = &p0;
+            Vec4Xyzw * h2 = &p0;
             sceVu0ApplyMatrix(&D_003FF840, h1, h2);
         }
         p1.x = D_003FF760;

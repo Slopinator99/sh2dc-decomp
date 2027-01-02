@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 #pragma fast_fptosi on
@@ -10,12 +11,11 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-typedef struct { u16 start, end; } Span;
 extern f32 D_1137700;
 extern volatile s32 D_1144FB8;
 extern s32 D_01F2E9F0;
-extern Span D_01F2DFF0[];
-extern Span D_01F2E010[];
+extern UShortSpan D_01F2DFF0[];
+extern UShortSpan D_01F2E010[];
 extern f32 D_01F2DFE0;
 extern s32 D_01F2DFB0, D_01F2DFC0, D_11C1E80;
 void playerSetEventFlag4000();

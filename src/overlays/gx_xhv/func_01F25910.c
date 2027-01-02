@@ -1,13 +1,13 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 s32 RoomNameJms(void);
 void EvDispControlModelEntry();
 void EvDispControlModelExec();
-typedef struct { s32 a; s32 pad[3]; } Req;
 
 void func_01F25910(void) {
-    Req r;
+    EvDispList3 r;
 
     r.a = 0;
     if (RoomNameJms() == 0xD) {

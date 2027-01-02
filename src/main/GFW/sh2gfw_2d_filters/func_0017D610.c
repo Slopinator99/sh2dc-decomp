@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
 /* DATA: 0x2D49C0 */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { s32 w[4]; u64 d[2]; u128 q; } Q;
 typedef struct { struct { s8 p[0xF0]; u128 q; s8 r[0x1A0]; } a[4]; } TT; extern TT D_002D4AA0; extern s32 D_002D4AAC; s32 sh2gfw_GetNowDispFBP(TT *); extern u8 D_002D6EB0, D_002D6EB1, D_002D6EB2, D_002D6EB3; extern u32 D_002D6EB4;
-void sh2gfw_Copy_FrameToWork(Q **pp) {
-    Q *q = *pp;
+void sh2gfw_Copy_FrameToWork(QuadInt **pp) {
+    QuadInt *q = *pp;
     s32 tab[3] = { 2, 0, 1 };
     q[0].w[0] = 0x10000008;
     q[0].w[1] = 0;

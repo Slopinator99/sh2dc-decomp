@@ -1,11 +1,11 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #define PL (D_3FF780)
 #define PP ((f32 *)D_3FF780)
 #define ST(n) D_1137720 = (n); ev_s_step = 0
-typedef struct { __int128 v; } Q16;
 void FcRead();
 void CharaDataLoadDemo();
 s32 charaDataRead();
@@ -48,8 +48,8 @@ extern volatile f32 D_1144FB0;
 extern volatile f32 D_1144FA8;
 extern volatile u32 D_11377C8;
 s32 func_01F25500(void) {
-    Q16 v;
-    Q16 *pv;
+    QuadWord v;
+    QuadWord *pv;
     s32 temp_v1;
     s32 *b;
     s32 *d;

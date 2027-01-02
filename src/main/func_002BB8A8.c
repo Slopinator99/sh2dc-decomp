@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 /* scePadGetState (libpad): named after the public Sony SDK function that does the same */
-typedef struct { void *dma; void *q; int b, c; int open; int d, e; } S;
-extern S D_01F23E90[][4];
+#include "sce/libpad_types.h"
+extern PadSlot D_01F23E90[][4];
 unsigned char *padGetLatestData(int, int);
 int scePadGetState(int port, int slot)
 {

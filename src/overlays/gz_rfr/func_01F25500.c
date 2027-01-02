@@ -1,10 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 void FcRead();
 void CharaAdminPlayableDisplay();
 void playerSetEventFlag2000();
@@ -22,8 +21,8 @@ extern s32 D_01F25BD0;
 extern s32 D_01F25C40;
 
 s32 func_01F25500(void) {
-    V4 v;
-    V4 *pv;
+    QuadWordVec v;
+    QuadWordVec *pv;
     s32 temp_v1;
     s32 *b;
 

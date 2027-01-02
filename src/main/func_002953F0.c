@@ -1,10 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
 /* _dtoa_r (newlib): named after the public library source */
 #include "types.h"
+#include "newlib/bigint_types.h"
 
 /* newlib dtoa.c (David M. Gay), IEEE_8087, Pack_32, no Sudden_Underflow */
-typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
-struct _reent { u8 pad0[0x40]; struct _Bigint *_result; s32 _result_k; };
+struct _reent { u8 pad0[0x40]; _Bigint *_result; s32 _result_k; };
 _Bigint *_Balloc(struct _reent *ptr, s32 k);                       /* _Balloc */
 void _Bfree(struct _reent *ptr, _Bigint *v);                      /* _Bfree */
 _Bigint *__multadd(struct _reent *, _Bigint *, s32, s32);            /* __multadd */
@@ -36,7 +36,6 @@ extern const f64 D_003CA2B0[]; /* __mprec_bigtens */
 #define bigtens D_003CA2B0
 #define Bcopy(x,y) func_002984B8((char *)&x->_sign, (char *)&y->_sign, y->_wds*sizeof(s32) + 2*sizeof(s32))
 
-union double_union { f64 d; u32 i[2]; };
 #define word0(x) (x.i[1])
 #define word1(x) (x.i[0])
 #define Exp_shift  20
@@ -67,7 +66,7 @@ char *_dtoa_r(struct _reent *ptr, f64 _d, s32 mode, s32 ndigits, s32 *decpt, s32
 {
   int bbits, b2, b5, be, dig, i, ieps, ilim, ilim0, ilim1, j, j1, k, k0,
     k_check, leftright, m2, m5, s2, s5, spec_case, try_quick;
-  union double_union d, d2, eps;
+  double_union d, d2, eps;
   s32 L;
   int denorm;
   u32 x;

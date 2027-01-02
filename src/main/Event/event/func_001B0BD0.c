@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
 /* RODATA: 0x3C38E0 */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef struct { s32 x0, x4, x8, xC; } El; typedef struct { El *x0; s32 x4, x8; El *xC; } Rm; typedef struct { f32 x, y, z, r, a, b, c, d; s32 ck[4]; } J; extern SubCharacter *D_003FF780; extern Rm *stage; extern u32 D_01137C60[], D_011377B0[]; extern s32 D_011376D0, D_011376D4, D_011376D8; extern u8 D_012361E0, D_0123626C; f32 shSinF(f32); f32 shCosF(f32); s32 playerGetKeyState(s32); s32 sh2gfw_Get_NightOrDay(void); s32 evCanUseFlashlight(void); s32 EventListElement(El *, s32); s32 EventCheckIn(El *, J *); s32 EventCheckLook(El *, J *); void ItemUse(s32); s32 ItemListElement(El *, s32); s32 evCheckItemRoute(s32, s32, s32); s32 ItemCheckLookPoint(El *, J *); SubCharacter *shCharacterGetSubCharacter(u16, s16); s32 shadowLightIsNear(SubCharacter *);
 #define FG(a, x) ((a[(x) >> 5] >> ((x) & 0x1F)) & 1)

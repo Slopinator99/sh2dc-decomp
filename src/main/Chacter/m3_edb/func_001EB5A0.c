@@ -3,12 +3,12 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "Chacter/battle_types.h"
 
 f32 sceVu0ApplyMatrix(void *, void *, void *);
 
 extern s32 D_0036FC50;
 
-typedef struct { s8 *x0; s8 p4[0xC]; s8 x10[0x30]; f32 x40; f32 x44; f32 x48; f32 x4C; } S2;
 typedef struct { f32 x0; f32 x4; f32 x8; } Arg2;
 void shGetEnemyEDBAttackPos(SubCharacter *arg0, Arg2 *arg1, Arg2 *arg2, s32 arg3) {
     VuVec sp40;
@@ -20,7 +20,7 @@ void shGetEnemyEDBAttackPos(SubCharacter *arg0, Arg2 *arg1, Arg2 *arg2, s32 arg3
     s32 temp_a0;
     s32 var_v1;
     s32 var_v1_2;
-    S2 *var_s0;
+    AttackBone *var_s0;
     s32 n;
 
     vuInit(spF0, &D_0036FC50);

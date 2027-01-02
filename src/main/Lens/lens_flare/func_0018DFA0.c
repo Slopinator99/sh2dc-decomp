@@ -1,13 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; } Vec;
 typedef struct { s8 p[0x10]; f32 unk10, unk14, unk18; } O;
 extern f32 D_010F6C1C;
 extern f32 D_010F6C20;
-void shLensFlareMakeScreenPos(O *o, Vec *a, Vec *d, s32 n) {
-    Vec p;
+void shLensFlareMakeScreenPos(O *o, Vec4Xyzw *a, Vec4Xyzw *d, s32 n) {
+    Vec4Xyzw p;
     f32 dz;
     f32 z = a->z;
     f32 cx, cy, cz;

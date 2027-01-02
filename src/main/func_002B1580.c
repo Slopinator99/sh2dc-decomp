@@ -1,9 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
 /* tlbInit32MB: a name of ours, the original name is not known */
 #include "types.h"
+#include "sce/sifrpc_types.h"
 
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
-typedef struct { s32 sem; s32 *res; s32 n; } Hd;
+extern SifRpcClient trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
 #define INIT if (!D_003B1240) sceFsInit();
 #define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;
@@ -21,11 +21,10 @@ extern s32 D_003B124C, D_003B11C0[], D_01F20880[], D_01F20890[]; s32 fsCheckVers
 #define CHK if (!D_003B1240) { fsUnlock(); return -1; }
 #define FCHK if (!f || !f->x4) { fsUnlock(); return -9; }
 
-typedef char *va_list;
 #define va_start(a, l) a = (char *)__builtin_next_arg(l) - (8 - __builtin_args_info(2)) * 8
 #define va_arg(a, t) (*(t *)((a += 8) - 8))
 #define A4 A4x
-typedef struct { u8 b[4]; } A4; typedef struct { u8 b[64]; } A64; typedef struct { u8 b[252]; } A252; typedef struct { u8 b[324]; } A324;
+typedef struct { u8 b[4]; } A4; 
 #define UNC(p) ((u32)(p) | 0x20000000)
 typedef struct { s32 a, b, c, d; } Te; typedef struct { s32 n0, n1, n2, w; Te *t0, *t1, *t2; } Tb; extern Tb D_003B1888; void _SetTLBEntry(s32, s32, s32, s32, s32);
 #define LP for (; i < n; i++, e++) _SetTLBEntry(i, e->a, e->b, e->c, e->d);

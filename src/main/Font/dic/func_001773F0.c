@@ -1,7 +1,5 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 extern u16 buf_switch; extern u16 str_buf[][0x80]; u16 dicTransCode(u16); u16 dicCodeAsc(u8);
 #define NUM n = 0; while ((c = *ucp++) != 0) { if (c < '0' || c > '9') break; n = n * 10 + c - '0'; }
 #define L(x, y) (c == x || c == y)

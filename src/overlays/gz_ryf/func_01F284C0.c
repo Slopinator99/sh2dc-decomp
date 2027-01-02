@@ -1,36 +1,36 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct { s32 n; s32 pad[11]; } SL;
-typedef struct { u8 pad[0x20]; f32 x, y, z; } Pl;
 extern volatile s32 D_3FF780;
-#define PLP ((Pl *)D_3FF780)
+#define PLP ((PlayerPosXyz *)D_3FF780)
 extern volatile u32 D_11377F0;
 extern volatile u32 D_11377E0;
 extern u32 D_1137C60, D_1137C64, D_1137C68;
 extern f32 D_10F1B70;
-extern V4 D_1F29DB0;
+extern Vec4Xyzw D_1F29DB0;
 extern f32 D_01F29D80;
 extern f32 D_01F29D98;
 s32 RoomNameJms(void);
-int SeCallPos(int sd_no, float volume, V4 *pos, int status);
+int SeCallPos(int sd_no, float volume, Vec4Xyzw *pos, int status);
 s32 Se3dPlayCheck(s32);
 f32 shGetDT(void);
-void Se3dControl(s32, f32, V4 *);
+void Se3dControl(s32, f32, Vec4Xyzw *);
 void SeCall(s32, f32, s32);
 s32 shCharacterGetSubCharacter(s32, s32);
-void shCharacterStayObjectNthPartsGet1st(s32, s32, V4 *, V4 *);
-void shCharacterStayObjectNthPartsSet(s32, s32, V4 *, V4 *);
+void shCharacterStayObjectNthPartsGet1st(s32, s32, Vec4Xyzw *, Vec4Xyzw *);
+void shCharacterStayObjectNthPartsSet(s32, s32, Vec4Xyzw *, Vec4Xyzw *);
 void EvDispControlModelEntry(SL *, s32, s32);
 void EvDispControlModelExec(SL *);
 
 void func_01F284C0(void) {
-    V4 pos;
-    V4 rot;
+    Vec4Xyzw pos;
+    Vec4Xyzw rot;
     SL st;
     s32 n;
     s32 o;

@@ -1,10 +1,10 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs off
 
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct { s32 n; s32 pad[3]; } SL;
 typedef struct { u8 pad[0x20]; f32 x, y, z; u8 pad2[8]; f32 rot; u8 pad3[0x130]; f32 max; } Pl;
 extern volatile s32 D_3FF780;
@@ -13,8 +13,8 @@ extern volatile u32 D_11377CC;
 extern f32 D_01F27C00;
 extern f32 D_01F27C18;
 extern u8 D_01F27C20;
-extern V4 D_01F27BC0;
-extern V4 D_01F27BD0;
+extern Vec4Xyzw D_01F27BC0;
+extern Vec4Xyzw D_01F27BD0;
 extern s32 D_01F27BB0;
 s32 RoomNameJms(void);
 void sh2shd_add_map_to_shadow_off_work(s32);
@@ -26,15 +26,15 @@ f32 shRandF(void);
 f32 shSinF(f32);
 f32 shCosF(f32);
 f32 shAngleRegulate(f32);
-int SeCallPos(int sd_no, float volume, V4 *pos, int status);
+int SeCallPos(int sd_no, float volume, Vec4Xyzw *pos, int status);
 f32 shBattleGetJamesHP(void);
-void shBattleSetJamesDamage(s32, f32, V4 *);
-void enEfctSetPoisonFog(V4 *, s32 *);
+void shBattleSetJamesDamage(s32, f32, Vec4Xyzw *);
+void enEfctSetPoisonFog(Vec4Xyzw *, s32 *);
 
 /* CSE off. The two inline-asm mtc1 give the original's register choice for PI and the 1.0f bound (a C constant
    there takes the other register of the pair). */
 void func_01F26E10(void) {
-    V4 pos;
+    Vec4Xyzw pos;
     SL st;
     u32 f;
 

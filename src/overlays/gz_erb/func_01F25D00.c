@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "overlay_shared/overlay_types.h"
 
 s32 shSdStat();
 void shSdCall();
@@ -9,13 +10,12 @@ void func_01F26070();
 void EvDispControlModelEntry();
 void EvDispControlModelExec();
 extern s8 D_01F27500[], D_01F27140[], D_01F27460[];
-typedef struct { s32 a; s32 pad[7]; } Req;
 extern volatile u32 D_11377EC;
 extern s8 * volatile D_3FF780;
 #define PLY_Y (*(f32 *)(D_3FF780 + 0x24))
 
 void func_01F25D00(void) {
-    Req r;
+    EvDispList7 r;
     u32 f;
     f32 y, c, a;
 

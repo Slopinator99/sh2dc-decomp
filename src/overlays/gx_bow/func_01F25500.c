@@ -2,6 +2,7 @@
 /* volatile Msg with CSE on: the field addresses are not kept in registers. */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
@@ -30,8 +31,7 @@ s32 fsSync();
 void SeCall(s32, f32, s32);
 extern volatile u32 layer_adr;
 #pragma fast_fptosi on
-typedef union { f32 f; s32 i; } FI;
-extern FI D_1137700;
+extern FloatInt D_1137700;
 extern volatile s32 D_10F6B90;
 extern s32 D_127AA80, D_3D2E80, D_01F26490, D_01F26460;
 void CharaDataLoadDemo();

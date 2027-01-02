@@ -3,9 +3,9 @@
 #include "jp_as_eu.h"
 #include "version.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 f[4]; } V4;
 typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
 typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x14]; f32 x60; s8 p64[0x38]; f32 dist; s8 pA0[0x40]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
 s32 enCheckDamage(En *); s32 enEDBCheckDamage(En *); s32 enGetMode(void); void enSetTimer(En *, s32); s32 enReduceTimer(En *); void enAttackStart(En *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(En *); f32 enGetPlayerDirection(En *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(En *); s32 enCheckPlayerCondition(En *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(En *, f32); void enAttackCheck(En *, u8); void enSetNewSize(En *, f32, f32, f32, f32); void enFlagSetCritical(En *); void enFlagResetCritical(En *); s32 enSetPath(En *, f32 *, f32 *);
@@ -23,13 +23,13 @@ void enEDBSetAnime(En *, s32); void enEDBSetAnimeForce(En *, s32); s32 enEDBGetN
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
 #define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->ry)
 void enSetSize(En *, f32, f32, f32, f32); void enemySetTargetHuman(En *, s32); void enemySetMoveTarget(En *, f32, f32); void enEDBClearMark(En *);
-typedef struct { f32 v[5]; } F5; extern F5 D_002D32D0, D_002D32F0, D_002D3310;
+extern Float5 D_002D32D0, D_002D32F0, D_002D3310;
 void enEDBInitData(En *dp) {
     f32 hp;
     s32 mode;
-    F5 v1 = D_002D32D0;
-    F5 v2 = D_002D32F0;
-    F5 en = D_002D3310;
+    Float5 v1 = D_002D32D0;
+    Float5 v2 = D_002D32F0;
+    Float5 en = D_002D3310;
 
     mode = enGetMode();
     enemySetTargetHuman(dp, dp->u1 = 1);

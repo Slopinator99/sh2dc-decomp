@@ -1,12 +1,10 @@
 /* CFLAGS: -O2,p --asm-mark --tu-context */
 /* enSCUCtrlDown1686F0: a name of ours, the original name is not known */
 /* tu_context: stand-in for the function that preceded this one in its original source file (see tools/mwcc_post.py); not original code */
+#include "types.h"
 #include "version.h"
 void ctx_f(void);
 static void tu_context(void) { ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); ctx_f(); }
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 #include "asm_mark.h"
 typedef struct { u8 p0[0x100]; s32 x100; u8 p104[0x60]; f32 x164, x168, x16C; } SC;
 typedef struct { u8 p0[2]; s8 x2, x3, x4, x5, x6, x7, x8, x9; u8 pA[6]; s32 x10, x14; u8 p18[8]; SC *x20; u8 p24[0x3C]; f32 x60; u8 p64[0x44]; s32 xA8; u8 pAC[0x40]; s8 xEC, xED; } EN;

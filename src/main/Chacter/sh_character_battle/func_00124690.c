@@ -2,10 +2,10 @@
 #include "types.h"
 #include "sub_character.h"
 #include "sh2_types.h"
+#include "Chacter/battle_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 u0, kind; s8 p4[8]; f32 len, len2; s8 p14[0xC]; u8 st, ed; s8 p22[2]; } T;
-extern T D_003C1360[];
+extern AttackData D_003C1360[];
 u16 shCharacterAnimeFrameGet(SubCharacter *); void shGetEnemyAttackStartPos(SubCharacter *, u16, f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void sceVu0CopyVector(f32 *, f32 *); s32 BgIsOut(s32); void SeCallPos(s32, f32 *, f32, s32);
 void shBattleAttackByEnemyFog(SubCharacter *p, u16 atk) {
     f32 s_pos[4];

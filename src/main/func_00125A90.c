@@ -2,15 +2,15 @@
 /* targetCheckWall: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
-typedef struct { f32 x, y, z; } V3;
 typedef struct { s8 *chr; s32 pad[2]; } Ent;
 extern Ent D_00406790[];
-void clCheckHitEyes(_CL_VHIT_RESULT *, s8 *, V3 *, V3 *, s32);
+void clCheckHitEyes(_CL_VHIT_RESULT *, s8 *, Vec3Xyz *, Vec3Xyz *, s32);
 /* What the code shows of this data; names of the fields are ours. */
 void targetCheckWall(_CL_VHIT_RESULT *arg0, SubCharacter *sc, s32 idx, s32 arg3) {
-    V3 a __attribute__((aligned(16)));
-    V3 b __attribute__((aligned(16)));
+    Vec3Xyz a __attribute__((aligned(16)));
+    Vec3Xyz b __attribute__((aligned(16)));
     SubCharacter *e;
 
     a.x = sc->pos.x;

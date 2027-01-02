@@ -1,20 +1,20 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "sub_character.h"
+#include "vector_types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { s32 n; s32 pad[7]; } SL;
-typedef struct { f32 x, y, z; } V3;
 extern u32 D_11377D4;
 extern u32 D_11377D8;
-extern V3 D_01F29910;
+extern Vec3Xyz D_01F29910;
 extern s32 D_01F29250, D_01F28DA0, D_01F28E90, D_01F28F30, D_01F291B0, D_01F29070, D_01F29110, D_01F28FD0;
 s32 RoomNameJms(void);
 void clAddDynamicWall(void *);
 void clAddDynamicFloor(void *);
-void EvDispControlModelEntry(SL *, s32, s32);
-void EvDispControlModelExec(SL *);
+void EvDispControlModelEntry(EvDispListN7 *, s32, s32);
+void EvDispControlModelExec(EvDispListN7 *);
 SubCharacter *shCharacterGetSubCharacter(s32, s32);
 s32 shCharacterAnimeIsEnd(SubCharacter *);
 void shCharacterHumanDMARAnimeSetP(SubCharacter *, s32);
@@ -25,7 +25,7 @@ void sh2shd_add_map_to_shadow_off_work(s32);
 void sh2shd_off_obj(s32, s32);
 
 void func_01F274F0(void) {
-    SL st;
+    EvDispListN7 st;
     SubCharacter *o;
     s32 a;
     s32 b;

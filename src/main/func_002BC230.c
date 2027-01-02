@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 /* scePadExitPressMode (libpad): named after the public Sony SDK function that does the same */
-typedef struct { char pad[0x10]; int open; char pad2[8]; } S;
-extern S D_01F23E90[][4];
+#include "sce/libpad_types.h"
+extern PadSlotOpen D_01F23E90[][4];
 int scePadSetButtonInfo(int, int, int);
 int scePadExitPressMode(int port, int slot)
 {

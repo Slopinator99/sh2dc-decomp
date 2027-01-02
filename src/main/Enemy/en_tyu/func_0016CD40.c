@@ -4,6 +4,7 @@
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "Enemy/en_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 f32 clCheckHitEyesOnlyWall(void *, float *, float *);
@@ -12,8 +13,7 @@ f32 shAtanV(void *);
 f32 shSinCosV_Scale(f32, f32, void *);
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 x0; s8 p4[0xC]; float x10[4]; float x20[4]; } Hit;
-extern Hit D_0058B2F0;
+extern EnLineHit D_0058B2F0;
 
 void enTYUCheckWall(EnLOCAL_DATA *arg0) {
     VuVec sp40;
@@ -25,7 +25,7 @@ void enTYUCheckWall(EnLOCAL_DATA *arg0) {
     s32 *temp_a0;
     s32 *temp_a1;
     s8 *temp_v0;
-    Hit *hit = &D_0058B2F0;
+    EnLineHit *hit = &D_0058B2F0;
 
     {
         f32 k0 = 500.0f;

@@ -1,13 +1,13 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { f32 x; f32 z; } XZ;
 extern f32 D_11376F0;
 extern f32 D_11376E8;
 extern volatile u32 D_11377B0;
-extern XZ D_01F26B10[];
+extern Vec2Xz D_01F26B10[];
 s32 shPadGetTrigger(s32, u64);
 void SeCall(s32, f32, s32);
 

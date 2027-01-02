@@ -2,6 +2,7 @@
 /* Water15_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_water_15.h"
+#include "vector_types.h"
 
 s32 sceVu0CopyVector();
 extern s8 *D_0039C250;
@@ -15,12 +16,11 @@ extern s8 *D_0039C494;
 extern s8 *D_0039C4C0;
 extern s8 *D_0039C4C4;
 
-typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
-extern V D_011F6730;
+extern Vec4XyzwA D_011F6730;
 
 /* What the code shows of this data; names of the fields are ours. */
 s32 Water15_Initialize(HH_Object_Water_15 *arg0) {
-    V a;
+    Vec4XyzwA a;
     s8 *p3;
     s8 *p2;
     s8 *p1;

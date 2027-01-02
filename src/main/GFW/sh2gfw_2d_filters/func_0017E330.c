@@ -1,24 +1,23 @@
 /* CFLAGS: -O2,p */
 /* DATA: 0x2D49E0 */
 #include "types.h"
+#include "vector_types.h"
+#include "GFW/gfw_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u128 q; } Q1;
-#define QC(d, s) { Q1 *d_ = (Q1 *)&(d); *d_ = *(Q1 *)&(s); }
-typedef union { u128 q; u64 d[2]; u32 w[4]; } Qw __attribute__((aligned(16)));
-typedef struct { s16 h0, h2, h4, h6; s8 p8[0x12]; s16 h1A, h1C; } Pf;
-Pf *sh2gfw_Get_FilterCommandParams(void);
-extern s8 D_002D4AA0[]; extern Qw D_002D60B0, D_002D60D0; extern u8 D_002D6EB0[4], D_002D6EA5; extern u32 D_002D6EB4; extern u16 D_002D6DD8; extern s32 D_002D4AAC; extern s8 Env_ctl[];
-u32 sh2gfw_GetTexTBP0(s8 *, s32); s32 sh2gfw_GetNowDispFBP(s8 *); void sh2gfw_setREF_tagchain(Qw **, Qw *);
-typedef struct { s8 h[0x370]; struct { Q1 a, b, c; s8 p[0x270]; } d[3]; } Gd;
-void sh2gfw_SendDraw_Noise(Qw **pp, u32 ratio, u32 pam, u32 mode, s32 loop) {
-    Qw *volatile pqwd;
+#define QC(d, s) { QuadWordU *d_ = (QuadWordU *)&(d); *d_ = *(QuadWordU *)&(s); }
+FilterPass *sh2gfw_Get_FilterCommandParams(void);
+extern s8 D_002D4AA0[]; extern QuadUintA D_002D60B0, D_002D60D0; extern u8 D_002D6EB0[4], D_002D6EA5; extern u32 D_002D6EB4; extern u16 D_002D6DD8; extern s32 D_002D4AAC; extern s8 Env_ctl[];
+u32 sh2gfw_GetTexTBP0(s8 *, s32); s32 sh2gfw_GetNowDispFBP(s8 *); void sh2gfw_setREF_tagchain(QuadUintA **, QuadUintA *);
+typedef struct { s8 h[0x370]; struct { QuadWordU a, b, c; s8 p[0x270]; } d[3]; } Gd;
+void sh2gfw_SendDraw_Noise(QuadUintA **pp, u32 ratio, u32 pam, u32 mode, s32 loop) {
+    QuadUintA *volatile pqwd;
     s32 ix;
     s32 x;
     s32 y;
     s32 col;
     s32 i;
     s32 j;
-    Qw *qwd;
+    QuadUintA *qwd;
 
     pqwd = *pp;
     ix = 0;
@@ -106,7 +105,7 @@ void sh2gfw_SendDraw_Noise(Qw **pp, u32 ratio, u32 pam, u32 mode, s32 loop) {
         qwd[(u32)(ix)].d[1] = 0xF;
         ix++;
     } else {
-    *(Q1 *)&qwd[(u32)(ix)] = ((Gd *)D_002D4AA0)->d[(u32)D_002D4AAC].c;
+    *(QuadWordU *)&qwd[(u32)(ix)] = ((Gd *)D_002D4AA0)->d[(u32)D_002D4AAC].c;
         ix++;
     }
     } else {
@@ -125,7 +124,7 @@ void sh2gfw_SendDraw_Noise(Qw **pp, u32 ratio, u32 pam, u32 mode, s32 loop) {
         qwd[(u32)(ix)].d[1] = 0xF;
         ix++;
     } else {
-    *(Q1 *)&qwd[(u32)(ix)] = ((Gd *)D_002D4AA0)->d[(u32)D_002D4AAC].c;
+    *(QuadWordU *)&qwd[(u32)(ix)] = ((Gd *)D_002D4AA0)->d[(u32)D_002D4AAC].c;
         ix++;
     }
     }
@@ -159,7 +158,7 @@ void sh2gfw_SendDraw_Noise(Qw **pp, u32 ratio, u32 pam, u32 mode, s32 loop) {
     }
     pqwd = &qwd[(u32)(ix)];
     if (loop != 1) {
-        sh2gfw_setREF_tagchain((Qw **)&pqwd, &D_002D60B0);
+        sh2gfw_setREF_tagchain((QuadUintA **)&pqwd, &D_002D60B0);
     }
     pqwd->w[0] = 0x70000000;
     pqwd->w[1] = 0;

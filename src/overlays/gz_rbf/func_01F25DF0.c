@@ -2,11 +2,11 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "overlay_shared/overlay_types.h"
 
 #define NULL ((void *)0)
 #pragma opt_common_subs on
 
-typedef struct { s32 a; s32 pad[3]; } Req;
 extern volatile s32 D_3FF780;
 extern volatile u32 D_11377E0;
 extern volatile u32 D_11377F4;
@@ -24,7 +24,7 @@ int SeCallPos(int sd_no, float volume, float *pos, int status);
 
 void func_01F25DF0(void) {
     f32 vec[4];
-    Req r;
+    EvDispList3 r;
     s32 v;
     f32 *px;
     SubCharacter *o;

@@ -1,11 +1,7 @@
 /* Piece_Main: a name of ours, the original name is not known */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Key;
 typedef struct {
     u8 pad0[0x18];
     f32 t;
@@ -22,7 +18,7 @@ extern f32 D_003AC9D0;
 extern f32 D_003AC9D8;
 extern f32 D_003AC9E0;
 extern f32 D_003AC9E8;
-extern Key *D_003ACA48[];
+extern Vec3Xyz *D_003ACA48[];
 
 #pragma usefloatacc on
 /* static: func_00292440 keeps its first argument in a0 across the call, which mwcc only does for a static callee
@@ -31,7 +27,7 @@ static u32 Piece_Main(Anim *a, Def *def) {
     f32 a0;
     f32 b1;
     f32 a1;
-    Key *k;
+    Vec3Xyz *k;
     f32 b0;
     f32 nx;
     u32 i;

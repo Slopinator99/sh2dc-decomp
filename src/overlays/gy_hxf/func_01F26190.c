@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
 s32 RoomNameJms(void);
 void CharaDataLoadDemo();
 s32 charaDataRead();
@@ -16,8 +16,8 @@ extern s32 D_3D1640;
 extern s32 D_01F27140;
 
 void func_01F26190(void) {
-    Q16 q;
-    Q16 *pq;
+    QuadWord q;
+    QuadWord *pq;
     s32 v;
 
     v = RoomNameJms();

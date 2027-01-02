@@ -2,15 +2,14 @@
 /* sd3dMixBufferSum: a name of ours, the original name is not known */
 /* */
 #include "types.h"
+#include "vector_types.h"
+#include "sound/sd3d_types.h"
 
 /* */
-typedef struct { s32 x0, x4, x8; u32 xC; } Buf; typedef struct { s32 x0, x4, x8, xC; u32 x10, x14; s32 x18, x1C; } Mx; typedef struct { s32 x0; f32 x4, x8; } Fx; typedef struct { f32 x, y, z; } V3;
-typedef struct { s32 x0; s32 x4; u32 x8; s32 xC, x10, x14, x18; } Wk; typedef struct { u8 p[0x80]; u8 x80[0x10]; void *x90, *x94; s32 x98, x9C; void *xA0, *xA4; s32 xA8, xAC; void *xB0; s32 pB4[3]; void *xC0; s32 xC4, xC8, xCC; u8 xD0[0x10]; f32 xE0; s32 xE4, xE8, xEC; s32 pF0[4]; Wk w; } Vc;
-typedef struct { s32 x0, x4; s32 x8; f32 xC; s32 x10; f32 x14, x18; V3 *x1C; } Pm;
-extern s32 D_003FF5D0, D_003FF5D4, D_003FF5D8[2], D_003FF5E0, D_003FF5E8[2], D_003FF5F0[2], D_003FF5F8[2]; extern Buf *D_003FF600[2]; extern Mx D_011F5C30;
-extern Vc *D_011F5830[2][32]; extern Wk *D_011F5730[2][32]; extern Buf *D_011F5930[2][32]; extern Pm *D_011F5A30[2][32]; extern Fx *D_011F5B30[2][32]; extern s32 D_00389F70[2][32]; extern u8 D_011F5330[], D_011F5530[], D_0037E970[], D_0037E9F0[], D_00384470[], D_003844F0[], D_00387170[];
-void sd3dClearSamples(s32, s32); void sd3dClear128(Vc *); void bzero(void *, s32); void sd3dMixStereo(Mx *); void sd3dMixStereoSum(Mx *); s32 sd3dAdvanceBuffer(Buf *, s32); s32 malloc(s32);
-s32 sd3dMixBufferSum(Buf *out, Buf *in, Fx *fx, s32 n, s32 mode) { s32 rest; s32 i; s32 m1; s32 cnt; s32 off; s32 left; Mx *m = &D_011F5C30;
+extern s32 D_003FF5D0, D_003FF5D4, D_003FF5D8[2], D_003FF5E0, D_003FF5E8[2], D_003FF5F0[2], D_003FF5F8[2]; extern Sd3dBuffer *D_003FF600[2]; extern Sd3dMix D_011F5C30;
+extern Sd3dVoice *D_011F5830[2][32]; extern Sd3dWorkS *D_011F5730[2][32]; extern Sd3dBuffer *D_011F5930[2][32]; extern Sd3dParamI *D_011F5A30[2][32]; extern Sd3dEffect *D_011F5B30[2][32]; extern s32 D_00389F70[2][32]; extern u8 D_011F5330[], D_011F5530[], D_0037E970[], D_0037E9F0[], D_00384470[], D_003844F0[], D_00387170[];
+void sd3dClearSamples(s32, s32); void sd3dClear128(Sd3dVoice *); void bzero(void *, s32); void sd3dMixStereo(Sd3dMix *); void sd3dMixStereoSum(Sd3dMix *); s32 sd3dAdvanceBuffer(Sd3dBuffer *, s32); s32 malloc(s32);
+s32 sd3dMixBufferSum(Sd3dBuffer *out, Sd3dBuffer *in, Sd3dEffect *fx, s32 n, s32 mode) { s32 rest; s32 i; s32 m1; s32 cnt; s32 off; s32 left; Sd3dMix *m = &D_011F5C30;
  m->x1C = mode; m->x10 = fx->x4 * 16384.0f; if (m->x10 > 0x4000) m->x10 = 0x4000; m->x14 = fx->x8 * 16384.0f; if (m->x14 > 0x4000) m->x14 = 0x4000;
  { s32 k, q, v; v = out->x8; k = fx->x0; q = out->x0 + (v >> 8) * 0x400 + (v & 0xFF) * 2; m->x8 = q; m->xC = q + 0x200; switch (k) { default: D_003FF5E0 = 1; m1 = 0; off = 0; break; case 0: D_003FF5E0 = 1; m1 = 0; off = 0; break; case 1: D_003FF5E0 = 2; m1 = 0xFF; off = 0x100; break; }
   }

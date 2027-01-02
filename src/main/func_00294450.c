@@ -1,11 +1,9 @@
 /* CFLAGS: -O2,p */
 /* playerAttackSeHeavy: a name of ours, the original name is not known */
 /* RODATA: 0x3C9F60 */
+#include "types.h"
 #include "sub_character.h"
 #include "sh2_types.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 typedef struct { f32 t; s8 n; } Vb; typedef struct { Vb v[4]; } __attribute__((aligned(16))) V4; extern V4 D_003AE3D0; typedef struct { s32 a, b, k; } Wp; extern SubCharacter *D_003FF780; extern u8 D_003FF7F0, D_003FFCAC, D_003FFCB7, D_003FFCB2, D_003FFCB9, D_003FFC0C[], D_003FFCBC; extern s32 D_003FFA00, obj_outdoor_skelton, D_003FF808; extern Wp *D_003FFA30, *D_003FF9F0; _AnimeInfo *shCharacterAnimeGetInfo_(SubCharacter *, s32); s16 shCharacterAnimeFrameGet_(SubCharacter *, s32); s32 shRandI(void); f32 shRandF(void); void playerSePos(SubCharacter *, u16, f32, s32);
 void playerAttackSeHeavy(void) { _AnimeInfo *fx = shCharacterAnimeGetInfo_(D_003FF780, 1); u16 s1, s2; s32 k; V4 a = D_003AE3D0; s16 lv = shCharacterAnimeFrameGet_(D_003FF780, 1); s32 i; Vb *p; s1 = s2 = 0;

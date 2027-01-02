@@ -1,16 +1,16 @@
 /* CFLAGS: -O1,p */
 /* drawSetBlendRegs: a name of ours, the original name is not known */
 #include "types.h"
+#include "GFW/gfw_types.h"
 
-typedef struct { u64 a, b; } Tag;
 typedef struct { u64 a, b; } __attribute__((aligned(16))) Q;
-extern Tag D_0064DDF0;
-extern Tag D_0064DE00;
+extern GsRegPair D_0064DDF0;
+extern GsRegPair D_0064DE00;
 extern Q D_0064DE10;
 extern f32 D_0064DDEC;
 void drawSetBlendRegs(s32 on, s32 unused, Q *q) {
-    Tag *t;
-    Tag *u;
+    GsRegPair *t;
+    GsRegPair *u;
 
     if (on != 0) {
         t = &D_0064DDF0;

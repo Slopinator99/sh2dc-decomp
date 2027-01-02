@@ -2,21 +2,21 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "vector_types.h"
 
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct { f32 v; } F1;
-typedef struct { s16 type; s8 pad2[6]; union { f32 s0; s32 i0; }; union { f32 s1; s32 i1; }; u16 n; s8 pad12[0xE]; s32 a[4]; union { V4 b; s32 bb[4]; }; V4 pos; s8 pad50[4]; s8 x54[1]; } Ef;
+typedef struct { s16 type; s8 pad2[6]; union { f32 s0; s32 i0; }; union { f32 s1; s32 i1; }; u16 n; s8 pad12[0xE]; s32 a[4]; union { Vec4Xyzw b; s32 bb[4]; }; Vec4Xyzw pos; s8 pad50[4]; s8 x54[1]; } Ef;
 extern F1 total_time;
 extern s32 direction;
-extern V4 D_004CA160, D_004CA170, D_004CA180;
+extern Vec4Xyzw D_004CA160, D_004CA170, D_004CA180;
 void shSrand(s32);
-void GetAngleFromVec(V4 *, V4 *);
-u16 InitEffectVertexBrokenGlass(V4 *, V4 *, f32, f32, s8 *, f32 *);
+void GetAngleFromVec(Vec4Xyzw *, Vec4Xyzw *);
+u16 InitEffectVertexBrokenGlass(Vec4Xyzw *, Vec4Xyzw *, f32, f32, s8 *, f32 *);
 void SetBrokenGlassSTValue(Ef *);
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-s32 InitEffectObjectBrokenGlass(Ef *ef, s16 type, V4 *pos, V4 *dir, V4 *c) {
+s32 InitEffectObjectBrokenGlass(Ef *ef, s16 type, Vec4Xyzw *pos, Vec4Xyzw *dir, Vec4Xyzw *c) {
     F1 tmp = total_time;
     s32 i;
 

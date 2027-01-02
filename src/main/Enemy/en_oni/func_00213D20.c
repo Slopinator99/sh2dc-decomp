@@ -6,12 +6,10 @@
  * return the speed they store. */
 
 #include "enemy_work.h"
-typedef struct {
-    float f[5];
-} F5;
+#include "vector_types.h"
 
-extern F5 D_00374680;
-extern F5 D_003746A0;
+extern Float5 D_00374680;
+extern Float5 D_003746A0;
 
 int enGetMode();
 int enGetPlayerWeapon();
@@ -21,8 +19,8 @@ static float enONIGetSpeed(EnLOCAL_DATA *a0) {
 }
 
 float enONIGetWalkSpeed(EnLOCAL_DATA *e) {
-    F5 t = D_00374680;
-    float v = enONIGetSpeed(e) * t.f[enGetMode()];
+    Float5 t = D_00374680;
+    float v = enONIGetSpeed(e) * t.v[enGetMode()];
 
     if (e->sslv == 1) {
         v *= 1.5f;
@@ -32,8 +30,8 @@ float enONIGetWalkSpeed(EnLOCAL_DATA *e) {
 }
 
 float enONIGetAttackSpeed(EnLOCAL_DATA *e) {
-    F5 t = D_003746A0;
-    float v = enONIGetSpeed(e) * t.f[enGetMode()];
+    Float5 t = D_003746A0;
+    float v = enONIGetSpeed(e) * t.v[enGetMode()];
 
     if (enGetPlayerWeapon(e) == 8) {
         v *= 0.5f;

@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
@@ -27,13 +28,12 @@ void EvSubPictureInit();
 s32 fsSync();
 void SeCall(s32, f32, s32);
 extern volatile u32 layer_adr;
-typedef struct { __int128 v; } Q16;
 extern volatile u32 D_1137800;
 extern volatile s32 D_1144FB8;
 extern volatile s32 D_01F2EA28;
 extern volatile s32 D_01F2EA20;
 extern s32 D_01F2E064, D_01F2E094;
-extern Q16 D_01F2E0E0;
+extern QuadWord D_01F2E0E0;
 extern s32 D_01F2E060, D_01F2E030, D_01F2E090, D_01F2E0C0;
 extern f32 D_01F2E0D0;
 extern s32 D_3D2B50;
@@ -56,7 +56,7 @@ void func_01F29710();
 s32 func_01F26160(void) {
     s32 temp_v1;
     s32 r;
-    Q16 q;
+    QuadWord q;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

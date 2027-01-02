@@ -1,8 +1,6 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { u8 b[8]; } Key; typedef struct { s32 a[3][3]; } T9; extern T9 sh2bot; extern u8 D_0120D4C0[]; extern u8 D_01236254, D_003FFAAD, D_0120D725, D_0120D726; extern f32 D_0120D5A0, D_0120D598, D_0120D5B0, D_0120D5A8, D_0120D5F0, D_0120D5E8, D_0120D5E0, D_0120D5D8, D_0120D728; extern f32 D_0120D650[20], D_0120D600[20]; extern s32 D_0120D4B8, D_0120D4B0; extern u16 D_0120D5B8, D_0120D5C0; extern SubCharacter *D_0120D710;
 void padGetRawData(s32, s32, void *); s32 shSysKeyNormalize(void *); s32 shSysKeyAdjust(void *); s32 shGameKeyConvert(Key *, void *); s32 shPadGetPress(s32, u64); f32 shCosF(f32); f32 shSinF(f32); f32 shAngleRegulate(f32); s16 shCharacterAnimeFrameGet(SubCharacter *);
 f32 BoatCheckKeyInputStickDir(f32, f32); f32 BoatCheckKeyInputStickPow(f32, f32, f32); static s32 check_value(f32 f, f32 *a0) { s32 i; i = 0; while (20 > i) { if (f != *a0) { return 0; } i++; a0++; } return 1; }

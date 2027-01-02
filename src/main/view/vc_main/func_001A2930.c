@@ -1,16 +1,14 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
-typedef struct { f32 x, y, z, w; } V4;
+#include "vector_types.h"
 typedef struct { u8 p0[0x38]; f32 max_y, min_y; u8 p1[0x10]; s32 type; u8 p2[0x18]; s32 x6C; f32 x70; s32 x74; f32 x78; } Rd;
 typedef struct { Rd *rd; u8 p[0xEC]; } Near;
-typedef struct { u8 p0[0x60]; V4 cam; u8 p1[0x34]; f32 xA4; u8 p2[0xF8]; V4 chara; f32 x1B0, x1B4; u8 p3[0x48]; V4 cir; u8 p4[0xA820]; Near near; } W;
+typedef struct { u8 p0[0x60]; Vec4Xyzw cam; u8 p1[0x34]; f32 xA4; u8 p2[0xF8]; Vec4Xyzw chara; f32 x1B0, x1B4; u8 p3[0x48]; Vec4Xyzw cir; u8 p4[0xA820]; Near near; } W;
 typedef struct { u8 p0[0x24]; s32 x24; } Room; 
 extern Room *stage; extern SubCharacter *D_003FF780; extern u16 D_010F6DD8; extern f32 D_0120D8EC; extern u8 D_012361E0;
-f32 vcRetNearRatioSwitchAreaInXZPos(Near *, V4 *, V4 *); f32 vcRetNearRatioSwitchAreaForCircleCam(Near *, V4 *, V4 *); s32 BgIsOut(s32);
+f32 vcRetNearRatioSwitchAreaInXZPos(Near *, Vec4Xyzw *, Vec4Xyzw *); f32 vcRetNearRatioSwitchAreaForCircleCam(Near *, Vec4Xyzw *, Vec4Xyzw *); s32 BgIsOut(s32);
 #ifdef VERSION_2001
 #define DA 0x1A0
 #define DB 0x60
@@ -18,7 +16,7 @@ f32 vcRetNearRatioSwitchAreaInXZPos(Near *, V4 *, V4 *); f32 vcRetNearRatioSwitc
 #else
 #define DA 0
 #define DB 0
-#define DTYPE V4
+#define DTYPE Vec4Xyzw
 #endif
 static inline f32 dist_xz(register DTYPE *b, register DTYPE *a) {
     register f32 r;
@@ -50,7 +48,7 @@ static inline f32 clampf(register f32 v, register f32 hi, register f32 lo) {
     return v;
 }
 static inline f32 fmax1(register f32 a, register f32 b) { asm { max.s a, a, b } return a; }
-void vcAdjTgtMvVecYByCurNearRoad(V4 *tgt, W *w) {
+void vcAdjTgtMvVecYByCurNearRoad(Vec4Xyzw *tgt, W *w) {
     f32 dist; f32 near; Rd *rd; f32 min_y, max_y; f32 y; f32 a, b, ofs, cy, d, lo, hi, t;
     rd = w->near.rd;
     dist = dist_xz(V2001(&w->cam, w), V2001(&w->chara, w));

@@ -1,13 +1,13 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 s32 DramaDemoNumber(void);
 void EvDispControlModelEntry();
 void EvDispControlModelExec();
-typedef struct { s32 a; s32 pad[3]; } Req;
 
 void func_01F25BC0(void) {
-    Req r;
+    EvDispList3 r;
 
     r.a = 0;
     if (((*(volatile s32 *)0x01101BA4 >> 6) & 1) && DramaDemoNumber() == 0x56) {

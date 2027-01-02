@@ -1,11 +1,11 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { s16 x, y; } P2;
-typedef struct { P2 p[3]; } Cell;
+typedef struct { ShortXy p[3]; } Cell;
 extern volatile s32 D_11444C0;
 extern s8 D_1137C4C[];
 extern s8 D_01F29680[][8];

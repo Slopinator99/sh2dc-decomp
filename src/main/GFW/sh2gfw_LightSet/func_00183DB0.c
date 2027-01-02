@@ -1,8 +1,6 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 typedef struct { f32 col[4], pos[4], decay[4]; } Pl; extern s16 D_00E55CCC[]; extern Pl Sh2sys[];
 inline static void cp(register f32 *d, register f32 *s) { asm {
 ASM_NOREORDER

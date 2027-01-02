@@ -3,8 +3,8 @@
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct {
     s8 pad0[0xC0];
     s32 nrm[4];
@@ -40,7 +40,7 @@ V2001(s = (f32 *)&c->pos;, )
     if (h.kind == 1) {
         c->grnd_height = h.hobj.wall.cp[1];
         {
-            V4 *n = (V4 *)&h.hobj.wall.nl;
+            Vec4Xyzw *n = (Vec4Xyzw *)&h.hobj.wall.nl;
             f32 x = n->x;
             f32 y = n->y;
             f32 z = n->z;

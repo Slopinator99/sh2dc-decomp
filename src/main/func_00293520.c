@@ -2,15 +2,16 @@
 /* RoomEffect12_Main: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
+#include "Effect2/room_effect_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 on; s32 p4[3]; f32 t, l; u16 st; } O; typedef struct { s32 id, u4, u8, uC; f32 a[4]; f32 b[4]; f32 u30, u34; s32 u38, u3C; } Pk; void effectGetPlayerPos(f32 *); void sceVu0SubVector(f32 *, f32 *, f32 *); f32 sceVu0InnerProduct(f32 *, f32 *); f32 HH_MathWrapper_Sqrtf(f32); void sceVu0UnitMatrix(f32 (*)[4]); void sceVu0RotMatrixY(f32 (*)[4], f32 (*)[4], f32); void sceVu0CopyVector(f32 *, f32 *); void sceVu0ApplyMatrix(f32 *, f32 (*)[4], f32 *); void HH_Effect_Object_Impact_Post(Pk *);
+typedef struct { s32 on; s32 p4[3]; f32 t, l; u16 st; } O; void effectGetPlayerPos(f32 *); void sceVu0SubVector(f32 *, f32 *, f32 *); f32 sceVu0InnerProduct(f32 *, f32 *); f32 HH_MathWrapper_Sqrtf(f32); void sceVu0UnitMatrix(f32 (*)[4]); void sceVu0RotMatrixY(f32 (*)[4], f32 (*)[4], f32); void sceVu0CopyVector(f32 *, f32 *); void sceVu0ApplyMatrix(f32 *, f32 (*)[4], f32 *); void HH_Effect_Object_Impact_Post(ShadowLightPacket *);
 extern f32 D_003AE210[4], D_003AE220[4], D_003AE240, D_003AE208, D_003AE238, D_003AE230; extern s32 D_003AE248; extern u32 D_011377B0, D_011377B4; void RoomEffect12_Initialize(O *);
 s32 RoomEffect12_Main(void *p) {
     s32 ret = 1;
     O *o = p;
     f32 v[4];
-    Pk pk;
+    ShadowLightPacket pk;
     f32 m[4][4];
     switch (o->st) {
     case 0:

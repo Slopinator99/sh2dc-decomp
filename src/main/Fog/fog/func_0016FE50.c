@@ -2,12 +2,12 @@
 #pragma opt_common_subs on
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
-typedef union { __int128 q; f32 f[4]; } V4;
 void fog_init_part_sub(FOG_PART_DATA *);
 f32 shRandF(void);
 extern FOG_PART_DATA D_005A4590[];
-extern V4 D_005BA3B0;
+extern QuadFloat D_005BA3B0;
 extern f32 D_005BA3C0;
 extern f32 D_005BA3C4;
 extern s16 D_005BA3E4;

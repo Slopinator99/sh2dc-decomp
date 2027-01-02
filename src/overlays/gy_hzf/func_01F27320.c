@@ -1,20 +1,19 @@
 /* CFLAGS: -O1,p --orig-mfc1 */
 #include "types.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 #pragma fast_fptosi on
-typedef struct { s16 x, y; } P2;
 typedef struct { s16 x, y, z; } P3;
 typedef struct { u8 x0, y0, x1, y1; } B4;
-typedef struct { s16 x0, y0, x1, y1; } R4;
 extern volatile s32 D_11444C0;
 extern f32 D_01F29C38, D_01F29C30, D_01F29C28;
 extern s8 D_1137C3C[];
-extern volatile P2 D_01F29950[][4];
+extern volatile ShortXy D_01F29950[][4];
 extern volatile B4 D_01F29920[];
 extern volatile P3 D_01F29A30[];
-extern volatile R4 D_01F299E0[];
+extern volatile ShortRect D_01F299E0[];
 void PictureLoadImage(s32, s32, s32, s32);
 void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);

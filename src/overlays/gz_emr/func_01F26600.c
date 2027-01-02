@@ -1,5 +1,6 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "overlay_shared/overlay_types.h"
 
 void func_01F26570();
 void vwGetViewPosition();
@@ -9,11 +10,10 @@ extern s8 D_01F278B0[];
 extern s8 D_1F281E0[];
 extern s8 D_1F27BA0[];
 extern s8 D_1F27B20[];
-typedef struct { s8 *cur; u8 pad[12]; } Pkt;
 
 void func_01F26600(void) {
-    Pkt p1;
-    Pkt p2;
+    OverlayPacket p1;
+    OverlayPacket p2;
     f32 v[4];
     f32 x;
     f32 lim;

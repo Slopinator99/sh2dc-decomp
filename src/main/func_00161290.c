@@ -4,12 +4,12 @@
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 f[4]; } V4;
 extern s32 D_0058B2DC;
-f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, V4 *); f32 enCalcDirection(f32 *, V4 *); f32 enCalcAngleDifference(f32, f32); s32 enCheckNoDamageHuman(EnLOCAL_DATA *); f32 enGetPlayerSize(void);
-static inline f32 dxz(register f32 *a, register V4 *b) {
+f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, FloatVec4 *); f32 enCalcDirection(f32 *, FloatVec4 *); f32 enCalcAngleDifference(f32, f32); s32 enCheckNoDamageHuman(EnLOCAL_DATA *); f32 enGetPlayerSize(void);
+static inline f32 dxz(register f32 *a, register FloatVec4 *b) {
     register f32 r;
     asm {
         ASM_NOREORDER
@@ -32,8 +32,8 @@ s32 enPAPCheckPlayer(EnLOCAL_DATA *dp) {
     f32 ang;
     f32 k;
     tp = enemyGetTargetPos(dp);
-    d = enemyCheckSightLine(dp, tp, (V4 *)&dp->scp->pos.x);
-    dp->p_dist = dxz(tp, (V4 *)&dp->scp->pos.x);
+    d = enemyCheckSightLine(dp, tp, (FloatVec4 *)&dp->scp->pos.x);
+    dp->p_dist = dxz(tp, (FloatVec4 *)&dp->scp->pos.x);
     if (d >= 0.0f) {
         return 0;
     }
@@ -41,7 +41,7 @@ s32 enPAPCheckPlayer(EnLOCAL_DATA *dp) {
     if (d > 2500.0f) {
         return 0;
     }
-    ang = enCalcDirection(tp, (V4 *)&dp->scp->pos.x);
+    ang = enCalcDirection(tp, (FloatVec4 *)&dp->scp->pos.x);
     ang = enCalcAngleDifference(ang, dp->scp->rot.y);
     if (!enCheckNoDamageHuman(dp) && ang < 0.17453292f) {
         k = dp->mlv == 3 ? 100.0f : 0.0f;

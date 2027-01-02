@@ -35,7 +35,6 @@ static inline f32 itof(s32 n_) {
     }
     return r;
 }
-typedef struct { s32 w; } W1;
 void mapEventDrawPicture(void) {
     Picture pic;
     Mark *list[2];

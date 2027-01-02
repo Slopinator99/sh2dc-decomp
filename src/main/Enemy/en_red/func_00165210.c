@@ -1,14 +1,12 @@
 /* enREDGetRotSpeed (src/Enemy/en_red.c, beta debug symbols, align) */
-typedef struct F5 {
-    float f[5];
-} F5;
 
-extern F5 D_002D3E10;
+#include "vector_types.h"
+extern Float5 D_002D3E10;
 
 int enGetMode();
 
 float enREDGetRotSpeed(void) {
-    F5 t = D_002D3E10;
+    Float5 t = D_002D3E10;
 
-    return 0.05235987901687622f * t.f[enGetMode()];
+    return 0.05235987901687622f * t.v[enGetMode()];
 }

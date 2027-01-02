@@ -3,11 +3,8 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_collision.h"
-typedef struct {
-    int n;
-    ClPlane *p[32];
-} ClDyn;
-extern ClDyn D_004C59B0[2];
+#include "Collision/cl_types.h"
+extern ClDynList32 D_004C59B0[2];
 extern int D_004C5AB8;
 void clCheckHitSwordVectorDynamicWallNoThru(ClHit *out, float *a, float *b, float *best) {
     ClHit work;

@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
@@ -12,19 +13,18 @@ extern volatile s32 D_3FF780;
 int SeCallPos(int sd_no, float volume, float *pos, int status);
 void playerSetEventFlag4000();
 s32 evMessageStep();
-typedef struct { __int128 v; } Q16;
 extern volatile s32 layer_adr;
 extern f32 D_01F285D0;
-extern Q16 D_01F285E0;
+extern QuadWord D_01F285E0;
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck(void);
-void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
+void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 
 s32 func_01F256D0(void) {
     s32 temp_v1;
-    Q16 q;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord q;
+    QuadWord *src;
+    QuadWord *pq;
 
     temp_v1 = D_1137720;
     switch (temp_v1) {

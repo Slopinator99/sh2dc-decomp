@@ -1,18 +1,9 @@
 /* CFLAGS: -O2,p */
 /* listAddHead: a name of ours, the original name is not known */
-typedef struct Node {
-    char pad0[8];
-    struct Node *prev;  /* 0x08 */
-    struct Node *next;  /* 0x0C */
-} Node;
-typedef struct {
-    char pad0[0x10];
-    Node *head;         /* 0x10 */
-    Node *tail;         /* 0x14 */
-} List;
 
-void listAddHead(List *l, Node *n) {
-    register Node *h;
+#include "list_types.h"
+void listAddHead(ListHead *l, ListNode *n) {
+    register ListNode *h;
 
     if (l != 0 && n != 0) {
         asm {

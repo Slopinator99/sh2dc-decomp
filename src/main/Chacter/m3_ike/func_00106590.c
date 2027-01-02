@@ -4,10 +4,10 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "Chacter/battle_types.h"
 
 f32 sceVu0ApplyMatrix(float *, void *, float *);
 extern s32 D_002D17F0;
-typedef struct { s8 *x0; s8 p4[0xC]; s8 x10[0x30]; f32 x40; f32 x44; f32 x48; f32 x4C; } S2;
 void shGetEnemyIKEAttackPos(SubCharacter *arg0, s8 *arg1, s8 *arg2) {
     VuVec sp40;
     VuVec sp50;
@@ -17,7 +17,7 @@ void shGetEnemyIKEAttackPos(SubCharacter *arg0, s8 *arg1, s8 *arg2) {
     VuVec spF0;
     s32 var_v1;
     s32 n;
-    S2 *var_s0;
+    AttackBone *var_s0;
 
     vuInit(spF0, &D_002D17F0);
     mtxCopy(sp70, (s8 *)(s8 *)&arg0->mat);

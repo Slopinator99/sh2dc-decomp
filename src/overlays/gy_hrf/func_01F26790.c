@@ -1,17 +1,17 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
 void playerSetEventFlag4000();
 void playerRequestEventAnime();
 s32 evMessageStep();
-void SeCallPos(s32, Q16 *, s32, f32);
-extern Q16 D_01F27470;
+void SeCallPos(s32, QuadWord *, s32, f32);
+extern QuadWord D_01F27470;
 
 s32 func_01F26790(void) {
-    Q16 q;
-    Q16 *src;
-    Q16 *pq;
+    QuadWord q;
+    QuadWord *src;
+    QuadWord *pq;
     s32 temp_v1;
 
     temp_v1 = *(volatile s32 *)0x01137720;

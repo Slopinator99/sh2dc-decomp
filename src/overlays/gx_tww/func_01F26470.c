@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
 void shSetDFZero();
 s32 LoadBgEventIsLoad();
 void shResetDF();
@@ -14,8 +14,8 @@ extern s32 D_01F2DE70;
 extern s32 D_01F2DF10;
 
 s32 func_01F26470(void) {
-    Q16 q;
-    Q16 *pq;
+    QuadWord q;
+    QuadWord *pq;
 
     shSetDFZero();
     if (LoadBgEventIsLoad() == 0) {

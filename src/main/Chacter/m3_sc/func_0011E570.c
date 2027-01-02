@@ -7,6 +7,7 @@
 #include "types.h"
 #include "sub_character.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 
 extern SubCharacter *D_00406590;
@@ -23,12 +24,9 @@ static SubCharacter *shCharacterGetFreeList(void) {
     return n;
 }
 
-typedef struct {
-    float x, y, z, w;
-} Vec;
 
 typedef struct {
-    Vec v;
+    Vec4Xyzw v;
 } __attribute__((aligned(16))) QVec;
 
 typedef struct {
@@ -45,8 +43,8 @@ typedef struct shCharacter {
     int f14;
     int f18;
     char pad1C[4];
-    Vec v20;
-    Vec v30;
+    Vec4Xyzw v20;
+    Vec4Xyzw v30;
     char pad40[0x20];
     Blk64 b60;
     int fA0;
@@ -57,7 +55,7 @@ typedef struct shCharacter {
     int fB4;
     int fB8;
     char padBC[0x24];
-    Vec vE0;
+    Vec4Xyzw vE0;
     char padF0[0x20];
     char buf110[0x80];
     char pad190[0x40];

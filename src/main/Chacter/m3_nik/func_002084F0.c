@@ -3,7 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh2_types.h"
-typedef int u128 __attribute__((mode(TI))); typedef struct { f32 v[4]; } Vc __attribute__((aligned(16))); typedef struct { s32 p0; s32 u4; s32 p8[2]; s16 p10; s16 id; s32 st; s32 p18[2]; u128 pos; u128 rot; s8 p40[0x1A4]; s32 u1E4; s8 p1E8[0xC4]; u16 u2AC; } SC; extern _AnimeInfo D_003C6E50[]; extern s8 D_003C6E80[]; void SCAnimeTypeSwitch(SC *, s32); s32 shCharacterGetAnimeAdrForPlay(SC *); void shCharacterAnimeSet(SC *, s32, s32, _AnimeInfo *, s32); void shCharacterAnimeFrameSet(SC *, u16); void charaSetNoAnimeFlag(SC *, s32); s32 enemyGetFreeWork(s32); void enemyInitWork(s32, SC *); s32 padAlwaysZero1D0710(void); void sprintf(char *, s8 *, s32); void dbGetSysPadPort(char *, s32, s32);
+typedef int u128 __attribute__((mode(TI))); typedef struct { s32 p0; s32 u4; s32 p8[2]; s16 p10; s16 id; s32 st; s32 p18[2]; u128 pos; u128 rot; s8 p40[0x1A4]; s32 u1E4; s8 p1E8[0xC4]; u16 u2AC; } SC; extern _AnimeInfo D_003C6E50[]; extern s8 D_003C6E80[]; void SCAnimeTypeSwitch(SC *, s32); s32 shCharacterGetAnimeAdrForPlay(SC *); void shCharacterAnimeSet(SC *, s32, s32, _AnimeInfo *, s32); void shCharacterAnimeFrameSet(SC *, u16); void charaSetNoAnimeFlag(SC *, s32); s32 enemyGetFreeWork(s32); void enemyInitWork(s32, SC *); s32 padAlwaysZero1D0710(void); void sprintf(char *, s8 *, s32); void dbGetSysPadPort(char *, s32, s32);
 static s32 ObjectNIKInit(SC *sc) { return 0; }
 static inline void cpv(register void *s, register void *d) { asm {
 .set noreorder

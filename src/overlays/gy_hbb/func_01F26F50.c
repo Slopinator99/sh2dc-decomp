@@ -1,14 +1,14 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs off
 
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct { s32 n; s32 pad[3]; } SL;
-typedef struct { u8 pad[0x20]; f32 x, y, z; } Pl;
 extern volatile s32 D_3FF780;
-#define PLP ((Pl *)D_3FF780)
-extern V4 D_1F27F10;
+#define PLP ((PlayerPosXyz *)D_3FF780)
+extern Vec4Xyzw D_1F27F10;
 extern f32 D_10F1B70;
 extern volatile u32 D_11377C8;
 extern volatile u32 D_11377B0;
@@ -20,8 +20,8 @@ f32 shRandF(void);
 s32 shRandI(void);
 f32 shSinF(f32);
 f32 shCosF(f32);
-void Se3dControl(s32, f32, V4 *);
-int SeCallPos(int sd_no, float volume, V4 *pos, int status);
+void Se3dControl(s32, f32, Vec4Xyzw *);
+int SeCallPos(int sd_no, float volume, Vec4Xyzw *pos, int status);
 void clAddDynamicWall(void *);
 void EvDispControlModelEntry(SL *, s32, s32);
 void EvDispControlModelExec(SL *);

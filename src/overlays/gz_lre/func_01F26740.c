@@ -2,8 +2,8 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "vector_types.h"
 
-typedef float V4[4];
 extern s32 *drawEnvGetCurrent(void);
 s32 DramaDemoNumber(void);
 s32 sh2gfw_Check_ParallelDemoLight(s32);
@@ -11,7 +11,7 @@ void sh2gfw_Set_DemoRefrectionHighLight(f32 *, f32 *);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 void sh2gde_Get_EyeDir(f32 *);
 void sceVu0CopyVector(f32 *, f32 *);
-extern V4 D_01F27E00, D_01F27E10, D_01F27E20, D_01F27E30, D_01F27E40, D_01F27E50, D_01F27E60, D_01F27E70;
+extern FloatArray4 D_01F27E00, D_01F27E10, D_01F27E20, D_01F27E30, D_01F27E40, D_01F27E50, D_01F27E60, D_01F27E70;
 extern f32 D_01F27E1C, D_1144FB0;
 
 void func_01F26740(void) {

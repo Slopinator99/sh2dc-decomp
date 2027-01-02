@@ -1,9 +1,9 @@
 /* CFLAGS: -O1 */
+#include "types.h"
 #include "version.h"
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef struct { u16 h0; u16 h2; u32 x4; u32 x8; u16 hC; } OT;
 extern OT *D_0064D804; extern u64 *D_0064D80C, *D_0064D810, *D_0064D820; extern u64 D_0064D828;
 void spkSetOT(void);

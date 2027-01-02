@@ -1,10 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { __int128 v; } Q16;
-typedef union { Q16 q; f32 f[4]; } V4;
 extern volatile u32 D_11377F0;
 extern volatile u32 D_11377B4;
 extern s32 D_01F27FC0;
@@ -23,13 +22,13 @@ extern f32 D_01F28150;
 void CharaDataLoadDemo(s32 *, s32);
 s32 charaDataRead(s32 *, s32);
 void fsSync(s32, s32);
-s32 CharaWorkCreate(s32, s32, s32 *, V4 *, s32);
+s32 CharaWorkCreate(s32, s32, s32 *, QuadWordVec *, s32);
 void shCharacterHumanAGLAnimeSetP(s32, s32);
 f32 shRandF(void);
 
 void func_01F265A0(void) {
-    V4 v;
-    V4 *pv;
+    QuadWordVec v;
+    QuadWordVec *pv;
 
     if (D_11377F0 & 1) {
         return;

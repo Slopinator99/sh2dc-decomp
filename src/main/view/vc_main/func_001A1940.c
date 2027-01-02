@@ -4,6 +4,7 @@
 /* vcMakeIdealCamPosForLocusCircleCam (src/view/vc_main.c, beta debug symbols, align) */
 #include "sh_vu_inline.h"
 #include "sh2_types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 /* camera area, see vcSetNearRoadAryByCharaPos */
@@ -19,7 +20,6 @@ typedef struct {
     f32 x78;
     f32 x7C;
 } Road;
-typedef struct { f32 x; f32 y; f32 z; } Pos;
 
 f32 shAngleRegulate(f32);
 f32 shAtan2(f32, f32);
@@ -27,7 +27,7 @@ f32 shSinF(f32);
 f32 shCosF(f32);
 extern u16 D_010F6DD8;
 
-void vcMakeIdealCamPosForLocusCircleCam(Pos *out, _VC_WORK *w) {
+void vcMakeIdealCamPosForLocusCircleCam(Vec3Xyz *out, _VC_WORK *w) {
     VuVec center;
     VuVec radius;
     f32 diff;

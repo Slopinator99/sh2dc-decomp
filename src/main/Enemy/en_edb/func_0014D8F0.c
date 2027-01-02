@@ -1,10 +1,9 @@
 #include "types.h"
+#include "Enemy/en_types.h"
 
-typedef void (*FN)(s8 *);
-typedef struct { FN f[6]; } TB;
-extern TB D_002D3330;
+extern EnStateTable6 D_002D3330;
 
 void enEDBCtrlMain(s8 *arg0) {
-    TB t = D_002D3330;
+    EnStateTable6 t = D_002D3330;
     t.f[arg0[1]](arg0);
 }

@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
 void shCharacter_Manage_Delete();
 s32 charaDataRegister();
 void CharaAdminPlayableDisplay();
@@ -10,17 +10,17 @@ s32 DramaDemoMain();
 void shCharacterPlayerModelToPlayable();
 void vcReturnPreAutoCamWork();
 void CharaAdminReCreate();
-void shCharacterSetPosAfterDemo(s32, Q16 *, f32);
+void shCharacterSetPosAfterDemo(s32, QuadWord *, f32);
 extern s32 D_01F27794;
 extern s8 D_01F27790[];
 extern s8 D_3D3480[];
 extern s8 D_3D0730[];
 extern s8 D_01F277C0[];
 extern s8 D_01F277D0[];
-extern Q16 D_01F277E0;
+extern QuadWord D_01F277E0;
 
 s32 func_01F25990(void) {
-    Q16 q;
+    QuadWord q;
     s32 state;
 
     state = *(volatile s32 *)0x01137720;
@@ -47,8 +47,8 @@ s32 func_01F25990(void) {
         *(s32 *)0x01F27B00 = charaDataRegister(0x206, D_3D0730, *(s32 *)0x01F27B00, 1);
         CharaAdminReCreate(0x206, 0x11, 0, D_01F277C0, D_01F277D0, 0xD);
         {
-            Q16 *src = &D_01F277E0;
-            Q16 *pq = &q;
+            QuadWord *src = &D_01F277E0;
+            QuadWord *pq = &q;
             *pq = *src;
             shCharacterSetPosAfterDemo(*(s32 *)0x003FF780, pq, -0.566514075f);
         }

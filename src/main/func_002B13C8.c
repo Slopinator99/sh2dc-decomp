@@ -1,7 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 /* InitTLBFunctions (kernel): named after the public Sony SDK function that does the same */
-struct Pair { int a, b; };
-extern struct Pair D_003B15D8[];
+#include "sce/sifrpc_types.h"
+extern IntPair D_003B15D8[];
 extern char D_003B1268[];
 void tlbPatchSetSyscall(int, int);
 void tlbPatchCopy(unsigned int, void *, int);

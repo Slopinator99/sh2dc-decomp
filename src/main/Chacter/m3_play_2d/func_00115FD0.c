@@ -1,16 +1,15 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "vector_types.h"
 typedef struct { SubCharacter *x0; u8 p0[0x10]; f32 x14; s32 x18; f32 x1C; u8 p1[0x50]; u8 x70, x71; u8 p2[7]; u8 x79; u8 p3[0x12]; s32 x8C; u8 p4[0x460]; f32 x4F0; u8 p5[0x30]; u8 x524; u8 p6[0x11]; s8 x536; } Wk;
 typedef struct { u8 x0, x1; u8 p[10]; s8 xC, xD; u8 pp[2]; u8 x10, x11, x12, x13; } Pi; typedef struct { u8 x0, x1, x2, x3; } P3;
 extern Wk D_003FF780_; extern Pi D_003FFAAC; extern P3 D_003FFAC4; extern SubCharacter *D_003FF780;
 extern u8 D_003FFCAC, D_003FFC1B, D_003FF7E4, D_01236254, D_003FFCA9, D_003FF7F9, D_003FFCB8; extern s32 D_003FF80C; extern f32 D_003FF7D4, D_003FFC78, D_003FFC7C;
 s32 lower_flg_on(u32); void lower_st_set(s32, Wk *); void lower_flg_set(s32, Wk *); void player_flg_on(s32 *, s32); s32 actwithwep_flg_on(s32); s32 u_anime_flg_on(s32); s32 l_anime_flg_on(s32); s32 PlayerCheckTurn180(void); void PlayerCheckStraightLine(SubCharacter *, f32); s32 shPadGetPress(s32, u64); s32 PlayerSearchVIewButtonCheck(void); void playerAddRunTime(void);
-typedef struct { u8 x0, x1; f32 x4; } P2; typedef struct { f32 x, y, z, w; } V4; extern P2 D_003FFAC4_; extern u8 D_003FFC09, D_003FFC08, D_003FF7E5, D_003FF7F0, D_003FFCA7; extern f32 D_003FFCF8, D_003FFBFC, D_003FFC00[], D_003FFD08, D_003FFD00;
-void vcGetNowCamPos(V4 *); void vcGetNowWatchPos(V4 *); s32 vcRetCamMvSmoothF(void); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
+typedef struct { u8 x0, x1; f32 x4; } P2; extern P2 D_003FFAC4_; extern u8 D_003FFC09, D_003FFC08, D_003FF7E5, D_003FF7F0, D_003FFCA7; extern f32 D_003FFCF8, D_003FFBFC, D_003FFC00[], D_003FFD08, D_003FFD00;
+void vcGetNowCamPos(Vec4Xyzw *); void vcGetNowWatchPos(Vec4Xyzw *); s32 vcRetCamMvSmoothF(void); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
 static inline f32 absf(register f32 x) { asm { abs.s x, x } return x; }
 static inline s32 gt(f32 a, f32 b) { return a > b; }
 static inline s32 nz(f32 x) { return x != 0.0f; }
@@ -18,7 +17,7 @@ static inline s32 nz2(f32 x, f32 z) { return x != z; }
 static inline f32 gdir(void) { return D_003FFC00[D_003FFC09 ? 1 - D_003FFC08 : D_003FFC08]; }
 static inline s32 gi(void) { return D_003FFC09 ? 1 - D_003FFC08 : D_003FFC08; }
 void PlayerUpdateStatusLower2D(SubCharacter *sc) {
-    s32 flg; Wk *w; Pi *p; P2 *p2; V4 cam; V4 wat; f32 ang;
+    s32 flg; Wk *w; Pi *p; P2 *p2; Vec4Xyzw cam; Vec4Xyzw wat; f32 ang;
     flg = 0; w = (Wk *)&D_003FF780; p = &D_003FFAAC; p2 = (P2 *)&D_003FFAC4;
     vcGetNowCamPos(&cam); vcGetNowWatchPos(&wat);
     if ((!vcRetCamMvSmoothF() || PlayerSearchVIewButtonCheck()) && D_003FFC09 == 0) { D_003FFC09 = 1; D_003FFC08 = !D_003FFC08; D_003FFCF8 = p2->x4; }

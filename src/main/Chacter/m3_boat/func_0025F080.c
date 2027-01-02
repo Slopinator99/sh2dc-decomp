@@ -1,8 +1,6 @@
 /* CFLAGS: -O2,p */
+#include "types.h"
 #include "sub_character.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
 extern f32 D_0120D730, D_0120D5D8, D_0120D5E0, D_0120D6A8, D_0120D6A0, D_0120D6C4, D_0120D6B0, D_0120D6B4, D_0120D6B8, D_0120D560, D_0120D578, D_0120D530, D_0120D580, D_0120D568, D_0120D550, D_0120D540, D_0120D570, D_0120D558, D_0120D548, D_0120D538; extern s32 D_0120D528, D_0120D520; extern u8 D_01236254; f32 fabsf(f32); f32 shSinF(f32); f32 shCosF(f32); f32 sinf(f32); f32 sqrtf(f32); f32 atan2f(f32, f32);
 #define dt D_0120D730

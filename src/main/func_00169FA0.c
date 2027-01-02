@@ -3,14 +3,14 @@
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
+#include "vector_types.h"
 
-typedef struct { f32 v[5]; } F5;
-extern F5 D_002D4460 __attribute__((aligned(16)));
+extern Float5 D_002D4460 __attribute__((aligned(16)));
 s32 enGetMode();
 s32 BgIsOut(s32);
 s32 enemyIsPlayerOutOfBullets();
 f32 enSCUGetAttackRate(EnLOCAL_DATA *dp) {
-    F5 t __attribute__((aligned(16))) = D_002D4460;
+    Float5 t __attribute__((aligned(16))) = D_002D4460;
     s32 i = enGetMode(&t);
 
     if ((BgIsOut(0) != 0 && ((s8 *)dp)[4] != V2001(0x40, 0x20)) || dp->scp->en_first_status == 6) {

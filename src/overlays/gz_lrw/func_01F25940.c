@@ -3,6 +3,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "vector_types.h"
 
 static inline f32 fpFromInt(s32 x_) {
     register s32 x = x_;
@@ -15,7 +16,6 @@ static inline f32 fpFromInt(s32 x_) {
     }
     return r;
 }
-typedef float V4[4];
 extern SubCharacter *D_3FF780;
 extern f32 D_10F6C10;
 extern s32 ev_s_step;
@@ -23,7 +23,7 @@ extern s32 D_1137720;
 extern u32 D_11377D4;
 extern u32 D_11377D8;
 extern u8 D_01F29670[4][4];
-extern V4 D_01F296C0, D_01F296D0;
+extern FloatArray4 D_01F296C0, D_01F296D0;
 extern f32 D_01F296E0, D_01F296E8;
 extern f32 D_01F29A30, D_01F29A38, D_01F29A40, D_01F29A48, D_01F29A50, D_01F29A58;
 SubCharacter *shCharacterGetSubCharacter(s32, s32);

@@ -2,11 +2,10 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "vector_types.h"
 
-typedef float V4[4];
-typedef struct { __int128 v; } Q16;
-extern Q16 D_1F28180;
-extern V4 D_01F28040, D_01F28080, D_01F28090, D_2D6C30;
+extern QuadWord D_1F28180;
+extern FloatArray4 D_01F28040, D_01F28080, D_01F28090, D_2D6C30;
 extern f32 D_01F28050, D_01F28058, D_01F28060, D_2D6B38;
 extern u8 D_01F28068[3];
 extern u8 D_01F28070[4];
@@ -25,7 +24,7 @@ void fogSetColor(u8, u8, u8, u8);
 void func_01F27110(f32, f32);
 
 void func_01F272F0(void) {
-    Q16 pos;
+    QuadWord pos;
     VuVec player;
     u8 r;
     u8 g;

@@ -1,14 +1,15 @@
 /* CFLAGS: -O2,p */
 #pragma global_optimizer off
 #include "types.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { s32 w[4]; u64 d[2]; u128 q; } Q; typedef struct { s16 a, b, c; } F;
+typedef struct { s16 a, b, c; } F;
 extern s8 D_002D4AA0[]; F *sh2gfw_Get_FilterCommandParams(void); s32 sh2gfw_GetNowDispFBP(s8 *);
 #pragma peephole off
-void sh2gfw_Filter_Retain(Q **pp) {
+void sh2gfw_Filter_Retain(QuadInt **pp) {
     s32 id;
-    Q *q;
+    QuadInt *q;
     F *f;
     s32 c;
 

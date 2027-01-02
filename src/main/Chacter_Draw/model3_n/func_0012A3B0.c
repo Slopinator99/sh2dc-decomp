@@ -1,8 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "vector_types.h"
+#include "Chacter_Draw/model3_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 v[8]; } V8; typedef struct { s8 p0[0xE040]; V8 xE040, xE060, xE080; u64 tex[72]; } Sb; extern Sb *D_0046FE80;
+extern ModelScratch *D_0046FE80;
 typedef struct { f32 m[16]; } M;
 extern M D_00451750, D_00451760, dbg_font_y, D_004517E0, D_00451820, D_010F6CD0, D_00E829A0, D_00E82A20; extern f32 D_002D6B2C, D_002D6B38, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C; extern s32 D_0045186C;
 void vwGetViewPosition(M *); void sceVu0CopyMatrix(M *, M *); void sceVu0InversMatrix(M *, M *); s32 modelGetFogColor(void); void ModelCommonWorkFlip(void);
@@ -20,7 +22,7 @@ void sh2_Model_MakeMatrixParams(void) {
     f32 *m = (f32 *)&dbg_font_y;
     f32 nearz = D_002D6B2C;
     f32 farz = D_002D6B38;
-    Sb *old;
+    ModelScratch *old;
 
     vwGetViewPosition(&D_00451750);
     sceVu0CopyMatrix(&D_00451760, &D_010F6CD0);

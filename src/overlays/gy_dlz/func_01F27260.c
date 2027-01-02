@@ -1,16 +1,16 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
+#include "overlay_shared/overlay_types.h"
 
 #pragma opt_common_subs on
 
-typedef struct { s32 a; s32 pad[3]; } Req;
 extern volatile u32 layer_adr;
 extern volatile u32 D_1137C64;
 extern u8 D_1137C89;
 extern f32 D_01F28780;
-typedef union { f32 f; s32 i; } FI;
-extern FI D_01F28788;
+extern FloatInt D_01F28788;
 extern s8 D_01F28010[];
 extern s8 D_01F27F20[];
 extern s8 D_01F27E80[];
@@ -24,7 +24,7 @@ void Se2dManageDataVolumeChange(s32, f32);
 void func_01F27500(void);
 
 void func_01F27260(void) {
-    Req r;
+    EvDispList3 r;
     f32 f;
 
     r.a = 0;

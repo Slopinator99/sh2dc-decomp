@@ -1,18 +1,17 @@
 /* CFLAGS: -O2,p */
 /* RenewFlameSize (src/Effect/ef_flame.c, beta debug symbols) */
-typedef struct {
-    float v[4];
-} Vec4;
+#include "vector_types.h"
+#include "Effect/ef_types.h"
 typedef struct {
     float time;         /* 0x00 */
     float cycle;        /* 0x04 */
     float x08;          /* 0x08 */
     float x0C;          /* 0x0C */
     char pad10[0x10];
-    Vec4 rot;           /* 0x20 */
-    Vec4 trans;         /* 0x30 */
+    FloatVec4 rot;           /* 0x20 */
+    FloatVec4 trans;         /* 0x30 */
     char pad40[0x10];
-    Vec4 start;         /* 0x50 */
+    FloatVec4 start;         /* 0x50 */
     float x60;          /* 0x60 */
     float x64;          /* 0x64 */
     float x68;          /* 0x68 */
@@ -21,14 +20,11 @@ typedef struct {
     char pad74[0xC];
 } Cycle;
 typedef struct {
-    char v[0x180];
-} Quad;
-typedef struct {
     char pad0[8];
     float x;            /* 0x08 */
     float z;            /* 0x0C */
     char pad10[0x44];
-    Quad *quad;         /* 0x54 */
+    EffectQuad *quad;         /* 0x54 */
 } EffObj;
 typedef struct {
     char pad0;
@@ -40,19 +36,19 @@ typedef struct {
     char pad10[0x10];
     Cycle cyc[16];      /* 0x20 */
 } FlameObj;
-extern Vec4 D_011DD0A0;
+extern FloatVec4 D_011DD0A0;
 float shSinF(float x);               /* shSinF */
 float func_00218A60(int no);
 /* EnlargeFlameSize takes (float *, float *, 5 floats) in registers; the EABI puts float and int arguments in
  * separate registers, so listing the floats first here only changes evaluation order (the pointers go last). */
 void EnlargeFlameSize(float t, float a, float b, float c, float d, float *x, float *z);
 void SetFlameCycleData(unsigned char kind, Cycle *c);
-void SetFlameStartPos(unsigned char kind, float x, float z, Vec4 *p);
-void SetFlameTransParam(unsigned char kind, float x, float z, Vec4 *p);
+void SetFlameStartPos(unsigned char kind, float x, float z, FloatVec4 *p);
+void SetFlameTransParam(unsigned char kind, float x, float z, FloatVec4 *p);
 void SetFlameTexKind(unsigned char kind, Cycle *c);
-void SetFlameRotParam(unsigned char kind, Vec4 *p);
-void SetFlameVertex(unsigned char kind, float x, float z, Vec4 *v, Vec4 *s, float r, float a, Quad *q);
-void FlameLocalRot(Quad *q, Vec4 *rot);
+void SetFlameRotParam(unsigned char kind, FloatVec4 *p);
+void SetFlameVertex(unsigned char kind, float x, float z, FloatVec4 *v, FloatVec4 *s, float r, float a, EffectQuad *q);
+void FlameLocalRot(EffectQuad *q, FloatVec4 *rot);
 void RenewFlameRGBA(float t, int alpha, void *obj);
 
 inline float fabsf(register float x) {
@@ -61,7 +57,7 @@ inline float fabsf(register float x) {
 }
 
 void RenewFlameSize(EffObj *o, FlameObj *f) {
-    Vec4 v;
+    FloatVec4 v;
     float x;
     float z;
     float r;

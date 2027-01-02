@@ -1,12 +1,12 @@
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 
-typedef struct { __int128 v; } Q16;
-void EvSubItemUse0(s32, s32, s32, s32, Q16 *, s32);
-extern Q16 D_01F26950;
+void EvSubItemUse0(s32, s32, s32, s32, QuadWord *, s32);
+extern QuadWord D_01F26950;
 
 void func_01F25CA0(void) {
-    Q16 q;
+    QuadWord q;
 
     *(s32 *)0x011377E0 |= 4;
     q = D_01F26950;

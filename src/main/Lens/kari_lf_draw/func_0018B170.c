@@ -1,15 +1,14 @@
 /* CFLAGS: -O2,p */
 /* GS packet: textured quad (four vertices, one colour) */
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { float x, y, z, w; } V __attribute__((aligned(16)));
-typedef struct { int x, y, z, w; } I __attribute__((aligned(16)));
-extern V reverse_light_rate;
+extern Vec4XyzwA reverse_light_rate;
 extern struct { long v; } D_0104CA60;
 void sceVif1PkOpenGifTag(void *, u128);
 void sceVif1PkAddGsData(void *, long);
 void sceVif1PkCloseGifTag(void *);
-void shLensFlarePolyFT4AddPacketGif(void *p, I a, I b0, I b1, I b2, I b3, V d, V e, V f, V g) {
-    V q;
+void shLensFlarePolyFT4AddPacketGif(void *p, IntXyzwA a, IntXyzwA b0, IntXyzwA b1, IntXyzwA b2, IntXyzwA b3, Vec4XyzwA d, Vec4XyzwA e, Vec4XyzwA f, Vec4XyzwA g) {
+    Vec4XyzwA q;
     float w;
     float s0; float t0; float s1; float t1; float s2; float t2; float s3; float t3;
     long rgba;

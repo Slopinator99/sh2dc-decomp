@@ -1,10 +1,8 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
 /* */
-typedef struct { u16 w, h; } Fs; typedef struct { u8 h[0x10]; u8 w[1]; } Ft; typedef struct { u8 p0[0x20088]; s32 x20088; u8 p1[0x32]; u16 x200BE; } Fw;
-extern char D_01148FC0[]; extern s32 oddeven; extern u16 D_01169074, D_01169076; extern s32 D_01169048; extern u16 D_0116907E, D_0116907C, D_01169078; extern Fs D_002E45A0[]; extern Ft *D_002E45A8[];
+#include "types.h"
+#include "Font/font_types.h"
+extern char D_01148FC0[]; extern s32 oddeven; extern u16 D_01169074, D_01169076; extern s32 D_01169048; extern u16 D_0116907E, D_0116907C, D_01169078; extern FontSize D_002E45A0[]; extern FontWidths *D_002E45A8[];
 void fontSet(u16, u16, u16); void fontSetColorTable(s32); void fontSetWide(u16, u16, u16, u16, u16);
 #define K(c) (u16)((c) & 0xFF00)
 #define CTL(c) ((K(c) == 0xFF00) != 0)

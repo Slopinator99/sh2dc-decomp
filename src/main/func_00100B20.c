@@ -3,14 +3,14 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "vector_types.h"
 
 typedef struct { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(16))) Vec;
-typedef struct { f32 m[4][4]; } Mtx;
 typedef struct Part {
     struct Part *x0;
     struct Part *x4;
     s8 p8[8];
-    Mtx x10;
+    FloatMtx4 x10;
     f32 x50[4];
     f32 x60[4][4];
     f32 xA0[4];
@@ -50,9 +50,9 @@ typedef struct {
 } Anim;
 
 extern Vec D_003FF680;
-extern Mtx D_003FF690;
+extern FloatMtx4 D_003FF690;
 extern f32 D_003FF6D0[4];
-extern Mtx D_003FF6E0;
+extern FloatMtx4 D_003FF6E0;
 s32 playerGetWeapon(void);
 f32 cosf(f32);
 f32 sinf(f32);
@@ -90,7 +90,7 @@ void animeBlendStart(Anim *anim, s32 mode, s32 kind, u32 frames) {
     Part *part;
     Part *none;
     Part *parent;
-    Mtx *mtx;
+    FloatMtx4 *mtx;
     f32 *tr;
     f32 ang;
     f32 c;

@@ -1,12 +1,7 @@
 /* CFLAGS: -O2,p */
 /* Sd3dPlay (select/sound/sd0712/ee/sd_call.c, beta debug symbols, fill) */
-typedef unsigned char u8;
-typedef int s32;
-typedef unsigned int u32;
-typedef long s64;
-typedef unsigned long u64;
-typedef float f32;
 
+#include "types.h"
 typedef struct {
     u8 x0;
     u64 x8;  /* offset from D_01050DC0 */

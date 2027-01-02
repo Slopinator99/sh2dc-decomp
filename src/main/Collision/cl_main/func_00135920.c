@@ -4,6 +4,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_collision.h"
+#include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct {
@@ -32,11 +33,8 @@ typedef struct {
     void *xD4;
     s8 pD8[8];
 } Hit;
-typedef struct {
-    f32 v[5];
-} Rates;
 
-extern Rates D_002D2BC0 __attribute__((aligned(16)));
+extern Float5 D_002D2BC0 __attribute__((aligned(16)));
 extern Hit D_004C68C0[2][32];
 extern s32 D_004CA0C0[2];
 extern s32 D_004CA0C8;
@@ -115,7 +113,7 @@ void clCollectCharaALL(void) {
                         }
                         vuAdd(hit->x0.x10, hit->x0.x10, res.x20);
                         {
-                            Rates rates __attribute__((aligned(16))) = D_002D2BC0;
+                            Float5 rates __attribute__((aligned(16))) = D_002D2BC0;
 
                             diff = hit->x0.x4 - other->x0.x4;
                             vuScale(push, res.x20, 1.0f - rates.v[diff < 0 ? 0 : diff + 1]);

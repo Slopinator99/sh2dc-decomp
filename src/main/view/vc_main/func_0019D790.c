@@ -1,7 +1,5 @@
 /* CFLAGS: -O2,p */
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
-typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
-typedef float f32; typedef double f64;
+#include "types.h"
 static inline f32 fab(register f32 x) { register f32 r; asm { abs.s r, x } return r; }
 static inline f32 fmx(register f32 a, register f32 b) { asm { max.s a, a, b } return a; }
 typedef struct { u8 p0[0x20]; f32 x20, x24, x28, x2C, x30; u8 p1[0x16C]; f32 x1A0, x1A4, x1A8; u8 p2[0x30]; f32 x1DC; u8 p3[0xA850]; struct { u8 p[0x44]; s32 x44; } *xAA30; } Vw;

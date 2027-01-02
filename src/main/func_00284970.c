@@ -2,11 +2,11 @@
 /* parallelLightUpdate: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
+#include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
 typedef struct { s32 x0, x4; s8 p[0xC88]; } Lt; extern Lt D_00E82D80[];
-extern V D_003A7F10, D_003A7F20, D_003A7F30, D_003A7F40, D_003A7F50, D_003A7F60; extern s16 D_003A7EA2, D_003A7EAE, D_003A7EA8, D_003A7EB2, D_003A7EBA, D_003A7EB4; extern volatile s16 D_003A7EAA, D_003A7EB0; extern f32 D_003A7EE0, D_003A7EDC, D_003A7F70; extern u32 D_011377FC;
-s32 sh2gfw_Check_ParallelDemoLight(s32); void sceVu0CopyVector(V *, V *); void sh2gde_Get_EyeDir(V *); f32 mapLightInnerProduct(V *, V *); void mapLightOuterProduct(V *, V *, V *); void mapLightNormalize(V *, V *); void mapLightScaleVector(V *, V *, f32); void mapLightAddVector(V *, V *, V *); s32 sh2gfw_Check_DemoRefrectionHightLight(void); s32 DramaDemoNumber(void); s32 sh2gfw_Get_NightOrDay(void); void sh2gfw_Set_DemoRefrectionHighLight(V *, V *); void sceVu0ScaleVector(V *, V *, f32); s32 drawEnvGetFlashlightState(void); s32 sh2gfw_Check_JmsSpotOnOff(void); void kari_sh2gfw_vu_change(Lt *, s32); void sh2gfw_Set_MicroCode(s32); void SetLightMode(s32); s32 drawEnvIsSubScenario(void); void drawEnvChangeRoom(s32, s32); s32 Light_Spot_OnOffCheck2(void); void sh2gfw_ForceOff_JmsSPOT(void); void sh2gfw_TrueOff_JmsSPOT(void); void lensFlareSetOn(s32); void Flicker_Jms_Spot(void); void Calculate_Jms_Spot(void); f32 mapGetLightFade(void); void sh2gfw_Set_PallarelLight(V *, V *, s32); f32 LinearTrim(f32, f32, f32, f32, f32); void drawSetColorScale(f32); s32 *drawEnvGetCurrent(void); void mapSetFogColor(void);
+extern Vec4XyzwA D_003A7F10, D_003A7F20, D_003A7F30, D_003A7F40, D_003A7F50, D_003A7F60; extern s16 D_003A7EA2, D_003A7EAE, D_003A7EA8, D_003A7EB2, D_003A7EBA, D_003A7EB4; extern volatile s16 D_003A7EAA, D_003A7EB0; extern f32 D_003A7EE0, D_003A7EDC, D_003A7F70; extern u32 D_011377FC;
+s32 sh2gfw_Check_ParallelDemoLight(s32); void sceVu0CopyVector(Vec4XyzwA *, Vec4XyzwA *); void sh2gde_Get_EyeDir(Vec4XyzwA *); f32 mapLightInnerProduct(Vec4XyzwA *, Vec4XyzwA *); void mapLightOuterProduct(Vec4XyzwA *, Vec4XyzwA *, Vec4XyzwA *); void mapLightNormalize(Vec4XyzwA *, Vec4XyzwA *); void mapLightScaleVector(Vec4XyzwA *, Vec4XyzwA *, f32); void mapLightAddVector(Vec4XyzwA *, Vec4XyzwA *, Vec4XyzwA *); s32 sh2gfw_Check_DemoRefrectionHightLight(void); s32 DramaDemoNumber(void); s32 sh2gfw_Get_NightOrDay(void); void sh2gfw_Set_DemoRefrectionHighLight(Vec4XyzwA *, Vec4XyzwA *); void sceVu0ScaleVector(Vec4XyzwA *, Vec4XyzwA *, f32); s32 drawEnvGetFlashlightState(void); s32 sh2gfw_Check_JmsSpotOnOff(void); void kari_sh2gfw_vu_change(Lt *, s32); void sh2gfw_Set_MicroCode(s32); void SetLightMode(s32); s32 drawEnvIsSubScenario(void); void drawEnvChangeRoom(s32, s32); s32 Light_Spot_OnOffCheck2(void); void sh2gfw_ForceOff_JmsSPOT(void); void sh2gfw_TrueOff_JmsSPOT(void); void lensFlareSetOn(s32); void Flicker_Jms_Spot(void); void Calculate_Jms_Spot(void); f32 mapGetLightFade(void); void sh2gfw_Set_PallarelLight(Vec4XyzwA *, Vec4XyzwA *, s32); f32 LinearTrim(f32, f32, f32, f32, f32); void drawSetColorScale(f32); s32 *drawEnvGetCurrent(void); void mapSetFogColor(void);
 #ifdef VERSION_2001
 /* n0_ is filler, not game code: mwcc orders the constant arguments of a call below by a byte it never initialises,
    so the order depends on what was compiled earlier in the file, which is not in this unit. Unused inline functions emit no
@@ -20,9 +20,9 @@ void parallelLightUpdate(void) {
     f32 g;
     f32 r;
     s32 id;
-    V u;
-    V v;
-    V q;
+    Vec4XyzwA u;
+    Vec4XyzwA v;
+    Vec4XyzwA q;
 
     fl = sh2gfw_Check_ParallelDemoLight(1);
     sceVu0CopyVector(&D_003A7F40, &D_003A7F30);

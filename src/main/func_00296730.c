@@ -10,7 +10,6 @@ void __sinit(struct _reent *); /* __sinit */
 #define NDYNAMIC 4
 #define ENOMEM 12
 struct _glue { struct _glue *_next; s32 _niobs; FILE *_iobs; };
-struct _reent_g { s32 _errno; u8 pad4[0x1D8 - 4]; struct _glue __sglue; };
 void *_malloc_r(struct _reent *, u32);    /* _malloc_r */
 void *memset(void *, s32, u32);        /* memset */
 struct _glue *__sfmoreglue(struct _reent *, s32); /* __sfmoreglue */
