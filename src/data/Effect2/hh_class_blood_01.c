@@ -1,5 +1,6 @@
 /* Data of src/Effect2/hh_class_blood_01.c. */
 #include "types.h"
+#include "vertex_table.h"
 
 f32 D_00399C10 = 2.0f;
 f32 D_00399C18 = 1.0f;
@@ -68,3 +69,8 @@ f32 D_00399F80[4] = { 7.0f, 2.0f, 0.0f, 0.0f };
 f32 D_00399F90[6] = { 0.0f, 0.0f, 0.0f, 0.375f, 1.0f, 1.0f };
 f32 D_00399FB0[6] = { 0.0f, 0.0f, 0.0f, 0.6f, 1.0f, 1.0f };
 void *D_00399FC8[2] = { (void *)D_00399F90, (void *)D_00399FB0 };
+
+/* Types of these: from the code that uses them. */
+VertexTable D_00399EB0[] = {
+    { D_00399C30, D_00399C70, 4, 4 }
+};

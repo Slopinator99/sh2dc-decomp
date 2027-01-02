@@ -205,3 +205,6 @@ u8 D_01F28070[4] = { 133, 117, 101, 200 };
 typedef float V4_01F28080[4];
 V4_01F28080 D_01F28080 = { 1.0f, 0.9f, 0.8f, 30.0f };
 f32 D_01F28090[3] = { 1.85f, 1.2f, 0.95f };
+
+/* Types of these: from the code that uses them. */
+s32 D_01F27B80 = 0;

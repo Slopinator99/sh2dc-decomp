@@ -1,8 +1,8 @@
 /* Data of src/Lens/kari_lf_draw.c. */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { int w[4]; } __attribute__((aligned(16))) Q;
-Q D_002D7420 = { { 32768, 0x10000000, 14, 0 } };
+Q_WORDDATA D_002D7420 = { { 32768, 0x10000000, 14, 0 } };
 f32 D_002D7430 = 0.002f;
 
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) F4;
@@ -28,3 +28,10 @@ f32 D_002D7600[12] = {
 
 typedef struct { u64 a[2]; } __attribute__((aligned(16))) G2;
 G2 D_002D7630 = { { 0x1000000000008000, 14 } };
+
+/* Types of these: from the code that uses them. */
+Q_WORDDATA reverse_light_rate = { { 32768, 0xE4000000, 0x51251260, 0x512512 } };
+Q_WORDDATA D_002D7640 = { { 32768, 0x84000000, 0x51251260, 0 } };
+s32 D_002D7650[] = {
+    0x70000000, 0, 0, 0
+};

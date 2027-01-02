@@ -244,3 +244,8 @@ Stage_File D_01F27E90[5] = {
       &F_data_demo_mar_saikai_hhh_mar_cls } },
     { 0, { 0, 0, 0, 0 } },
 };
+
+/* Types of these: from the code that uses them. */
+int D_01F27E70[] = {
+    416
+};

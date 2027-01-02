@@ -1,4 +1,4 @@
-/* Data whose meaning is not known yet, near the data of src/Multi_thr/filesys/filecmd.c. The types follow from the values only. */
+/* Data whose meaning is not known (no code names it, or the code shows only part of it), near the data of src/Multi_thr/filesys/filecmd.c. The types follow from the values only. */
 #include "types.h"
 
 extern u8 D_00366238[];
@@ -8,12 +8,3 @@ Mix_366200 D_00366200 = {
     D_00366238,
     { 255, 0, 0 }
 };
-s32 D_00366210[3] = { 0 };
-
-unsigned char D_0036621C[4] = { 0 }; /* zeros, type not known */
-
-s32 D_00366220 = 0;
-s32 D_00366224[2] = { 0 };
-s32 D_0036622C = 0;
-s32 D_00366230 = 0;
-s32 D_00366234 = 0;

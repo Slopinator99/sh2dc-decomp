@@ -178,3 +178,9 @@ f32 D_01F274D0 = 120.0f;
 f32 D_01F274D8 = 90.0f;
 f32 D_01F274E0 = 81.0f;
 f32 D_01F274E8 = 244.0f;
+
+/* Types of these: from the code that uses them. */
+s32 D_01F272C0 = 0;
+int D_01F273E0[] = {
+    416
+};

@@ -1,15 +1,6 @@
-/* Data whose meaning is not known yet, near the data of src/Font/font.c. The types follow from the values only. */
+/* Data whose meaning is not known (no code names it, or the code shows only part of it), near the data of src/Font/font.c. The types follow from the values only. */
 #include "types.h"
-#include "version.h"
-#include "each.h"
-
-extern u8 D_002E4820[];
-extern u8 D_00326578[];
 
 short D_002E45A4[] = {
     16, 24
-};
-
-void *D_002E45A8[] = {
-    D_002E4820, D_00326578, 0, 0, 0, 0
 };

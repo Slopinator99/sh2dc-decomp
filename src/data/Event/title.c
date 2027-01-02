@@ -1,5 +1,6 @@
 /* Data of src/Event/title.c. */
 #include "version.h"
+#include "types.h"
 
 typedef struct { short uv[6]; int x0C; int rgba[4]; } MenuSprite;
 MenuSprite D_00366860[] = {
@@ -54,3 +55,15 @@ MenuLine D_00366B00[] = {
     { { 88, 88, 88, 128 }, { 128, 128, 128, 128 }, 1.5f, 0.0f, { 0, 0 } },
 #endif
 };
+
+/* Types of these: from the code that uses them. */
+#ifndef VERSION_2001
+typedef struct { f32 f[4]; s32 kind; s32 x14; } TitlePlace; /* name of ours */
+TitlePlace D_00366EF0[] = {
+    { { -19606.6f, 18.83f, 20429.55f, 0.0f }, 2, 16 }, { { -20150.0f, 0.0f, 21200.0f, 3.1415927f }, 7, 11 },
+    { { -60000.0f, 0.0f, 63600.0f, 3.1415927f }, 31, 12 }, { { 59800.0f, 0.0f, 20050.0f, 0.0f }, 53, 157 },
+    { { -19606.6f, 18.83f, 20429.55f, 0.0f }, 2, 16 }, { { -100000.0f, 0.0f, -22000.0f, 0.0f }, 12, 7 },
+    { { -20000.0f, 0.0f, -16800.0f, 0.0f }, 18, 8 }, { { -20800.0f, 0.0f, 21788.5f, 0.0f }, 28, 9 },
+    { { -60400.0f, 0.0f, 16000.0f, -1.5707964f }, 40, 10 }
+};
+#endif

@@ -1,10 +1,6 @@
-/* Data whose meaning is not known yet, near the data of src/MC/mc_menu.c. The types follow from the values only. */
+/* Data whose meaning is not known (no code names it, or the code shows only part of it), near the data of src/MC/mc_menu.c. The types follow from the values only. */
 #include "version.h"
 #include "each.h"
-
-unsigned char D_00377792[2] = { 0 }; /* zeros behind the object before, type not known */
-
-unsigned char D_00377794[4] = { 0 }; /* zeros behind the object before, type not known */
 
 #ifndef VERSION_2001
 unsigned char D_00377798[1] = { 0 }; /* zeros, type not known */

@@ -196,3 +196,7 @@ f32 D_01F28708 = 100.0f;
 f32 D_01F28710 = 195.0f;
 f32 D_01F28718 = 210.0f;
 f32 D_01F28720 = 100.0f;
+
+/* Types of these: from the code that uses them. */
+s32 D_01F27B40 = 0;
+s8 D_01F28360[16] = { 0 };

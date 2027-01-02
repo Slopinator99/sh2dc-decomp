@@ -17,7 +17,7 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code matched: bytes](progress/us-matched-code-82357e33.svg)
 ![Code in C: functions](progress/us-c-functions-a075a5ae.svg)
 ![Code in C: bytes](progress/us-c-code-08e8fd86.svg)
-![Data in source: bytes](progress/us-data-6c892a04.svg)
+![Data in source: bytes](progress/us-data-557b6b7a.svg)
 ![Original names: main](progress/us-names-a380f793.svg)
 ![Code matched: functions](progress/us-2001-matched-functions-31d6bef6.svg)
 ![Code matched: bytes](progress/us-2001-matched-code-e599b291.svg)
@@ -31,7 +31,7 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code matched: bytes](progress/pal-matched-code-3cd251c4.svg)
 ![Code in C: functions](progress/pal-c-functions-39b219d4.svg)
 ![Code in C: bytes](progress/pal-c-code-c4ee457b.svg)
-![Data in source: bytes](progress/pal-data-af5477bb.svg)
+![Data in source: bytes](progress/pal-data-b60bcefb.svg)
 ![Original names: main](progress/pal-names-a380f793.svg)
 
 ## Matched code in detail

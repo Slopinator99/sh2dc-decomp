@@ -3816,3 +3816,16 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - The other groups are functions of a few instructions (60 empty ones, 18 times the same 40 bytes). A shared body would be longer than the function.
 - The linkers of the other versions move fixed addresses (`0x0113...`) they find in the text of a source file, not in its
   headers. So a shared body takes them as macros from the overlay file, and `asm_mark.h` has to be named there too.
+
+## Readable source: types for the untyped data (2027-01-02)
+
+- About 155 objects of `src/data/untyped` got the type of the code that uses them and moved to `src/data/<file>.c`: hardware packets
+  (`Q_WORDDATA`), fog settings (`FOG_ENV_DATA`), damage motion tables, font colors, the MPEG stream ids and quantisation
+  tables, sine coefficients, and text that had been read as numbers (version strings of the Sony libraries).
+- About 200 entries were copies of typed variables, or fillers of less than 16 zero bytes between two objects; they are gone.
+- `tools/check_data.py` now also compares variables of `src/data` with the start value 0 (`s32 x = 0;`). Before, it passed over
+  them, and zeros had to be written a second time as byte arrays.
+- Left without a type: 417 objects, 26 KB (21 KB zeros).
+- Some tables seem to start before their first entry in the code (`D_00372F00[arg1]` is used as an offset, but the
+  first words are pointers into the file table). Probably the index never is 0 there; not checked. These keep the type of their bytes.
+- `D_00377720` is UTF-16 text in the memory card save: the Japanese title and a line after it.

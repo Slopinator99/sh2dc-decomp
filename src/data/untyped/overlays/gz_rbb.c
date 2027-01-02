@@ -1,7 +1,4 @@
-/* Data of the overlay GZ/RBB.BIN whose meaning is not known yet. The types follow from the values only. */
-#include "version.h"
-
-unsigned char D_01F26980[16] = { 0 };
+/* Data of the overlay GZ/RBB.BIN whose meaning is not known (no code names it, or the code shows only part of it). The types follow from the values only. */
 
 unsigned char D_01F26A9C[20] = { 0 };
 

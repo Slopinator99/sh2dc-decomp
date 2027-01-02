@@ -4,6 +4,7 @@
 #include "anime_info.h"
 #include "hit_plane.h"
 #include "stage_data.h"
+#include "sh2_types.h"
 
 void func_01F25500();
 void func_01F26020();
@@ -184,3 +185,6 @@ f32 D_01F26B18[26] = {
     107.0f, -30.7f, 107.0f, 26.7f, 107.0f, 82.2f, 67.2f, 171.9f, 129.1f, 171.9f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };
+
+/* Types of these: from the code that uses them. */
+Q_WORDDATA D_01F26980 = { 0 };

@@ -1,4 +1,4 @@
-/* Data whose meaning is not known yet, near the data of src/Event/stage/stg_tgs_trial.c. The types follow from the values only. */
+/* Data whose meaning is not known (no code names it, or the code shows only part of it), near the data of src/Event/stage/stg_tgs_trial.c. The types follow from the values only. */
 #include "types.h"
 #include "version.h"
 #include "each.h"
@@ -23,8 +23,6 @@ Mix_37E854 D_0037E854 = {
     3.502963f,
     { 0x54644490, 0x68685894, 0x7C6C6C98, 0 }
 };
-
-unsigned char D_0037E86E[2] = { 0 }; /* zeros behind the object before, type not known */
 
 typedef struct { int x00; void *x04[11]; } Mix_37E870; /* layout taken from the values only */
 Mix_37E870 D_0037E870 = {

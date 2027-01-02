@@ -309,3 +309,6 @@ Stage_File D_01F29C70[7] = {
     { 1086, { &F_data_chr2_item_i_oil_mdl, &F_data_demo2_inai_i_oil_anm, 0, 0 } }, { 0, { 0, 0, 0, 0 } },
     { 0, { 0, 0, 0, 0 } }, { 0, { 0, 0, 0, 0 } }, { 0, { 0, 0, 0, 0 } },
 };
+
+/* Types of these: from the code that uses them. */
+s32 D_01F292E0 = 0;

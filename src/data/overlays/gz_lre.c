@@ -382,3 +382,6 @@ f32 D_01F27EC8 = 705.0f;
 f32 D_01F27ED0 = 80.0f;
 f32 D_01F27ED8 = 50.0f;
 f32 D_01F27EE0 = 80.0f;
+
+/* Types of these: from the code that uses them. */
+s32 D_01F27800 = 0;

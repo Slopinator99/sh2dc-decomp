@@ -5,6 +5,7 @@
 #include "demo.h"
 #include "stage_data.h"
 #include "file_entry.h"
+#include "sh2_types.h"
 
 extern FileEntry F_data_chr_item_b_d02_mdl;
 extern FileEntry F_data_chr_item_i_radio_mdl;
@@ -258,3 +259,8 @@ f32 D_01F27950[64] = {
     61428.004f, -150.0f, 18332.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 255.0f,
     58559.496f, -150.0f, 18332.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 255.0f,
 };
+
+/* Types of these: from the code that uses them. */
+#if !defined(VERSION_2001)
+Q_WORDDATA D_01F27410 = { 0 };
+#endif

@@ -349,3 +349,6 @@ f32 D_01F29978 = 1481.0f;
 f32 D_01F29980 = 831.0f;
 f32 D_01F29988 = 80.0f;
 f32 D_01F29990[1] = { 79.0f };
+
+/* Types of these: from the code that uses them. */
+f32 D_01F29360 = 0.0f;

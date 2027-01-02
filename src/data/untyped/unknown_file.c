@@ -1,11 +1,10 @@
-/* Data whose meaning is not known yet and that no single source file owns. The types follow from the values only. */
+/* Data whose meaning is not known (no code names it, or the code shows only part of it) and that no single source file owns. The types follow from the values only. */
 #include "types.h"
 #include "version.h"
 #include "each.h"
 #include "file_entry.h"
 #include "file_entry.h"
 
-extern u8 D_00369200[];
 extern u8 D_00373C00[];
 extern void *D_00373C10[];
 extern unsigned char D_00375660[];
@@ -21,20 +20,14 @@ extern u8 D_003D4120[];
 extern u8 D_003D69C0[];
 extern u8 D_0123626B[];
 extern u8 D_01236280[];
-extern u8 D_01F23C40[];
 extern u8 D_DC_003C2F10[];
 extern u8 D_E01_0036B900[];
 extern u8 D_E01_00393CF0[];
 extern u8 D_E01_00393D70[];
 extern u8 D_E01_003B2BA0[];
-extern u8 D_EU01_0035D940[];
 extern u8 D_EU01_0036D2C0[];
-extern u8 D_JP01_0035C0C0[];
-extern u8 D_KR_00369280[];
 extern u8 D_KR_003C2610[];
-extern u8 D_SA_00368E00[];
 extern u8 D_SA_003C2190[];
-extern u8 D_US01_0035BA30[];
 extern FileEntry F_data_bg2_ma_ma12_map;
 extern FileEntry F_data_bg_ma_ma12TR_tex;
 extern FileEntry F_data_bg_ma_ma12_map;
@@ -150,39 +143,14 @@ extern u8 D_0039F080[];
 extern u8 D_0039F0C0[];
 extern u8 D_0039F0E0[];
 extern u8 D_0039F100[];
-extern u8 D_003AC8B0[];
-extern u8 D_003AC8F0[];
 extern u8 D_003ACDF0[];
 extern u8 D_003ACF20[];
 extern u8 D_003CA188[];
 extern u8 D_003CA1C0[];
 extern u8 D_003CA1C8[];
-extern u8 D_003CC208[];
-extern u8 D_003CC210[];
-extern u8 D_003CC218[];
 void event_jms_run();
 void event_jms_stand();
 void event_jms_walk();
-void func_001CB0F0();
-void func_001CBDD0();
-void func_001CC420();
-void func_001CC760();
-void func_002B1CA0();
-void func_002B7020();
-void func_002B7370();
-void func_002B7438();
-void func_002B7530();
-void func_002BAF40();
-void func_002BB070();
-void func_002BB100();
-void func_002BB110();
-void func_002BB120();
-void func_002BB130();
-void titleExit();
-void titleFadeIn();
-void titleFadeOut();
-void titleFadeOutNewGame();
-void titleRiddleSelect();
 
 #if !defined(VERSION_2001) && !defined(VERSION_KR) && !defined(VERSION_SAIGO) && !defined(VERSION_PAL)
 unsigned char D_002C1E30[80] = { 0 }; /* zeros, type not known */
@@ -231,17 +199,6 @@ Mix_2D19D0 D_002D19D0 = {
 };
 #endif
 
-short pjames_stage_anim[] = {
-    20008, 20009, 20010, 20011, 20037, 20037, 20007, 20007, 20012, 20013, 20014, 20015, 20012, 20013, 20014,
-    20015, 20012, 20013, 20014, 20015, 20016, 20017, 20018, 20019, 20012, 20013, 20014, 20015, 20016, 20017,
-    20018, 20019, 20016, 20017, 20018, 20019, 20020, 20020, 20020, 20020, 20025, 20026, 20027, 20028, 20029,
-    20029, 20010, 20011, 20030, 20030, 20031, 20031, 20021, 20022, 20023, 20024, 20021, 20022, 20023, 20024,
-    20037, 20037, 20007, 20007, 20033, 20034, 20035, 20036, 20025, 20026, 20027, 20028, 20038, 20038, 20007,
-    20007, 20039, 20039, 20040, 20040, 20033, 20034, 20035, 20036, 20042, 20046, 20007, 20007, 20043, 20047,
-    20045, 20049, 20056, 20056, 20007, 20007, 20054, 20054, 20055, 20055, 20008, 20009, 20010, 20011, 20050,
-    20050, 20007, 20007, 20052, 20052, 20007, 20007, 20037, 20037, 20007, 20007, 20037, 20037, 20007, 20007
-};
-
 typedef struct { int x00[3]; short x0C[2]; int x10[4]; } Mix_2D2440; /* layout taken from the values only */
 Mix_2D2440 D_002D2440 = {
     { 0, 0, 0 },
@@ -249,103 +206,27 @@ Mix_2D2440 D_002D2440 = {
     { 0x66C74, 0, 0, 0 }
 };
 
-int term[] = {
-    0x70000000, 0, 0, 0
-};
-
-unsigned char D_002D46E4[4] = { 0 }; /* zeros behind the object before, type not known */
-
 void *D_002D46E8[] = {
     EACH(D_003C2510, D_DC_003C2F10, D_KR_003C2610, D_SA_003C2190, D_E01_003B2BA0, D_E01_003B2BA0, D_E01_003B2BA0), 0
 };
 
-unsigned char D_002D49B4[4] = { 0 }; /* zeros behind the object before, type not known */
-
-#ifndef VERSION_2001
-float D_002D49B8[] = {
-    0.99f, 0
-};
-#endif
-
-int D_002D4A40[] = {
-    255, 0, 0, 0
-};
-
-int D_002D4A50[] = {
-    255, 0, 0, 0
-};
-
-int D_002D4A90[] = {
-    0x70000000, 0, 0, 0
-};
-
 unsigned char D_002D4B80[5424] = { 0 }; /* zeros behind the object before, type not known */
 
-unsigned char D_002D60D0[80] = { 0 }; /* zeros, type not known */
-
 unsigned char VU1_PARMS[1128] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D6590[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D65A0[80] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D66F0[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D6700[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D6720[80] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D6770[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D6780[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D6790[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D67A0[80] = { 0 }; /* zeros, type not known */
 
 unsigned char GSCTL_man[592] = { 0 }; /* zeros, type not known */
 
 unsigned char y_dirvec[20] = { 0 }; /* zeros, type not known */
 
-unsigned char D_002D6BA8[4] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D6BAC[12] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D6BB8[4] = { 0 }; /* zeros, type not known */
+unsigned char D_002D6BA8[20] = { 0 }; /* zeros, no code names them */
 
 unsigned char D_002D6BBC[20] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002D6DF8[8] = { 0 }; /* zeros behind the object before, type not known */
 
 unsigned char D_002D6E51[] = {
     1, 1, 1
 };
 
-unsigned char D_002D6E54[12] = { 0 }; /* zeros behind the object before, type not known */
-
-s64 D_002D6E60 = 0;
-s64 D_002D6E68 = 0;
-
-unsigned char D_002D6ED0[4] = { 0 }; /* zeros, type not known */
-
-s32 D_002D6ED4 = 0;
-s32 D_002D6ED8 = 0;
-
-unsigned char fog_check[8] = { 0 }; /* zeros, type not known */
-
 unsigned char D_002D7348[40] = { 0 }; /* zeros behind the object before, type not known */
-
-unsigned char D_002D7404[12] = { 0 }; /* zeros behind the object before, type not known */
-
-unsigned char D_002DF7F4[12] = { 0 }; /* zeros behind the object before, type not known */
-
-unsigned char D_002DF800[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002DF810[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002DF830[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_002DF840[16] = { 0 }; /* zeros, type not known */
 
 typedef struct { int x00[5]; float x14[28]; int x84[15]; } Mix_2E2B10; /* layout taken from the values only */
 Mix_2E2B10 D_002E2B10 = {
@@ -366,28 +247,6 @@ float D_002E459C[] = {
     V2001(0.95f, 0.93f)
 };
 
-unsigned char D_002E478C[4] = { 0 }; /* zeros behind the object before, type not known */
-
-#ifndef VERSION_2001
-typedef struct { int x00[28]; short x70[4]; int x78[5]; short x8C[2]; } Mix_2E4790; /* layout taken from the values only */
-Mix_2E4790 D_002E4790 = {
-    { 0x808080, 0x808080, 0x806060, 0x806060, 0x303080, 0x303080, 0x608060, 0x608060, 0x308080, 0x308080,
-        0x808030, 0x808030, 0x803080, 0x803080, 0xA05050, 0x50A050, 48, 0x202050, 0, 0, 0x909090, 0x202020,
-        0x2810E0, 0x2810E0, 0xA05870, 0xA05870, 0x38D088, 0x38D088 },
-    { -1800, 16, -1800, 16 },
-    { 0xA8B820, 0xA8B820, 0x202020, 0x202020, 0x202020 },
-    { 1028, 4 }
-};
-#endif
-
-#ifndef VERSION_2001
-unsigned char D_003661F8[8] = { 0 }; /* zeros behind the object before, type not known */
-#endif
-
-unsigned char hdopen_lastpath[256] = { 0 }; /* zeros, type not known */
-
-unsigned char D_003663D0[8] = { 0 }; /* zeros behind the object before, type not known */
-
 void *D_003663D8[] = {
     EACH(D_003D4120, D_003D4120, D_003D4120, D_003D4120, (char *)D_003D69C0 + 0x8, D_003D37E8, D_003D37E8), 0
 };
@@ -404,22 +263,9 @@ Mix_366400 D_00366400 = {
     0
 };
 
-unsigned char D_00366FCC[4] = { 0 }; /* zeros, type not known */
-
 #ifndef VERSION_2001
 float D_00366FD0[] = {
     20050.0f
-};
-#endif
-
-#ifndef VERSION_2001
-unsigned char D_00366FD4[4] = { 0 }; /* zeros, type not known */
-#endif
-
-#ifndef VERSION_2001
-void *D_00366FE0[] = {
-    func_001CB0F0, titleFadeIn, func_001CBDD0, func_001CC420, func_001CC760, titleRiddleSelect,
-    titleFadeOutNewGame, titleFadeOut, titleExit, 0, 0, 0
 };
 #endif
 
@@ -497,27 +343,7 @@ int D_003691F0[] = {
     0x8982BC05, 4096, 0, 0
 };
 
-void *D_00369210[] = {
-    D_003691C0, D_003691E0, D_003691E8, D_003691F0, EACH(D_00369200, D_00369200, D_KR_00369280, D_SA_00368E00, D_EU01_0035D940, D_US01_0035BA30, D_JP01_0035C0C0), D_003691D0, 0, 0
-};
-
 unsigned char D_00369530[16] = { 0 }; /* zeros behind the object before, type not known */
-
-int D_00369540[] = {
-    0x70000005, 0, 0, 0x50000005, 32772, 0x10000000, 14, 0, 0, 0, 63, 0
-};
-
-unsigned char D_00369570[8] = { 0 }; /* zeros, type not known */
-
-unsigned char D_00369578[8] = { 0 }; /* zeros, type not known */
-
-unsigned char D_00369580[8] = { 0 }; /* zeros, type not known */
-
-unsigned char D_00369588[8] = { 0 }; /* zeros, type not known */
-
-unsigned char D_00369590[8] = { 0 }; /* zeros, type not known */
-
-unsigned char D_00369598[8] = { 0 }; /* zeros, type not known */
 
 unsigned char D_00369A40[32] = { 0 }; /* zeros, type not known */
 
@@ -605,8 +431,6 @@ FileEntry *D_0036E340[8] = { 0 };
 FileEntry *D_0036E360[8] = { 0 };
 FileEntry *D_0036E380[8] = { 0 };
 
-unsigned char D_0036EB73[1] = { 0 }; /* zeros behind the object before, type not known */
-
 typedef struct { short x00[4]; int x08; short x0C[4]; int x14; short x18[4]; int x20; short x24[4]; int x2C; short x30[10]; int x44[2]; } Mix_36EB74; /* layout taken from the values only */
 Mix_36EB74 D_0036EB74 = {
     { V2001(92, 97), V2001(121, 123), 0, V2001(189, 225) },
@@ -690,8 +514,6 @@ FileEntry *D_003737A0[8] = { 0 };
 FileEntry *D_003737C0[8] = { 0 };
 FileEntry *D_003737E0[8] = { 0 };
 
-unsigned char D_00373804[12] = { 0 }; /* zeros behind the object before, type not known */
-
 #ifndef VERSION_2001
 void *D_00373810[] = {
     D_00372DE0, D_00372E00, D_00372E20, D_00372E40, D_00372E60, D_00372E80, D_00372EA0, D_00372EC0,
@@ -728,8 +550,6 @@ FileEntry *D_00373BC0[8] = { 0 };
 FileEntry *D_00373BE0[8] = { 0 };
 #endif
 
-unsigned char D_00373C04[12] = { 0 }; /* zeros behind the object before, type not known */
-
 #ifndef VERSION_2001
 void *D_00373C10[] = {
     D_00373960, D_00373980, D_003739A0, D_003739C0, D_003739E0, D_00373A00, D_00373A20, D_00373A40,
@@ -746,85 +566,14 @@ FileEntry *D_00373E90[8] = { 0 };
 FileEntry *D_00373EB0[8] = { 0 };
 FileEntry *D_00373ED0[8] = { 0 };
 FileEntry *D_00373EF0[8] = { 0 };
-s32 D_00373F88[4] = { 0 };
-
-unsigned char D_00374714[4] = { 0 }; /* zeros behind the object before, type not known */
 
 int D_00374718[] = {
     540, JPS(257, 256)
 };
 
-unsigned char D_00375564[12] = { 0 }; /* zeros behind the object before, type not known */
-
-unsigned char D_00375570[] = {
-    EACH(0, 0, 0, 0, 80, 8, 136), EACH(10, 10, 10, 10, 47, 5, 12)
-};
-
-#ifndef VERSION_2001
-u16 D_00375572[1] = { 0 };
-#endif
-
-unsigned char D_00375574[] = {
-    V2001(240, 0), V2001(19, 0)
-};
-
-unsigned char D_00375576[] = {
-    V2001(240, 0), V2001(12, 0)
-};
-
 int D_00375578[] = {
     0, V2001(0xCF009F0, 0), V2001(0xCF00000, 0), V2001(0x19F009F0, 0)
 };
-
-unsigned char D_00375588[] = {
-    0, V2001(10, 0)
-};
-
-unsigned char D_0037558A[] = {
-    V2001(240, 0), V2001(12, 0)
-};
-
-unsigned char D_0037558C[] = {
-    V2001(240, 0), V2001(11, 0)
-};
-
-unsigned char D_0037558E[] = {
-    V2001(240, 0), V2001(17, 0)
-};
-
-unsigned char D_00375590[] = {
-    EACH(251, 251, 251, 251, 24, 208, 80), EACH(250, 250, 250, 250, 47, 4, 12)
-};
-
-unsigned char D_00375592[] = {
-    V2001(194, 60), V2001(247, 0)
-};
-
-unsigned char D_00375594[] = {
-    EACH(251, 251, 251, 251, 16, 200, 72), EACH(4, 4, 4, 4, 47, 4, 12)
-};
-
-unsigned char D_00375596[] = {
-    V2001(194, 60), V2001(4, 0)
-};
-
-unsigned char D_00375598[] = {
-    EACH(47, 47, 47, 47, 8, 192, 64), EACH(255, 255, 255, 255, 47, 4, 12)
-};
-
-unsigned char D_0037559A[] = {
-    V2001(129, 60), V2001(4, 0)
-};
-
-unsigned char D_0037559C[] = {
-    V2001(47, 0), V2001(1, 0)
-};
-
-#ifndef VERSION_2001
-unsigned char D_0037559E[] = {
-    129, 9
-};
-#endif
 
 unsigned char D_00375660[32] = { 0 }; /* zeros, type not known */
 
@@ -838,47 +587,14 @@ unsigned char D_003756C0[32] = { 0 }; /* zeros, type not known */
 
 unsigned char D_003756E0[32] = { 0 }; /* zeros, type not known */
 
-#ifndef VERSION_2001
-unsigned char D_00375704[12] = { 0 }; /* zeros behind the object before, type not known */
-#endif
-
 void *D_00375710[] = {
     D_003755A0, D_003755C0, D_003755E0, D_00375600, D_00375620, D_00375640, EACH(D_00375660, D_00375660, D_00375660, D_00375660, D_EU01_0036D2C0, (char *)D_00375640 + 0x20, (char *)D_00375640 + 0x20),
     EACH(D_00375680, D_00375680, D_00375680, D_00375680, (char *)D_EU01_0036D2C0 + 0x20, (char *)D_00375640 + 0x40, (char *)D_00375640 + 0x40), EACH(D_003756A0, D_003756A0, D_003756A0, D_003756A0, (char *)D_00375660 + 0x10, (char *)D_00375660 + 0x10, (char *)D_00375660 + 0x10), D_003756C0, D_003756E0, 0
 };
-char D_00377760[24] = EACH("BASLUS-20228 FILE-", "BESLES-50382 FILE-", "BASLUS-20228 FILE-", "BISLPM-65051 FILE-", "BESLES-50382 FILE-", "BASLUS-20228 FILE-", "BISLPM-65051 FILE-");
-
-#ifndef VERSION_2001
-char D_00377778[16] = EACH("BASLUS-20228 ", "BESLES-50382 ", "BASLUS-20228 ", "BISLPM-65051 ", "BASLUS-20228 ", "BASLUS-20228 ", "BASLUS-20228 ");
-#endif
-
-#ifndef VERSION_2001
-unsigned char D_003777AD[3] = { 0 }; /* zeros behind the object before, type not known */
-#endif
-
-char D_003777B0[8] = EACH("9:;N", "9:;N", "9:;N", "9:;N", "9:;N", "O9:;", "O9:;");
-
-typedef struct { short x00[6]; int x0C; } Mix_3777B8; /* layout taken from the values only */
-Mix_3777B8 D_003777B8 = {
-    { EACH(391, 391, 391, 391, 391, 14905, 14905), EACH(392, 392, 392, 392, 392, 20027, 20027), EACH(402, 402,
-        402, 402, 402, 0, 0), EACH(397, 397, 397, 397, 397, 0, 0), EACH(383, 383, 383, 383, 383, 391, 391),
-        EACH(400, 400, 400, 400, 400, 392, 392) },
-    EACH(403, 403, 403, 403, 403, 0x18D0192, 0x18D0192)
-};
-
-#ifndef VERSION_2001
-typedef struct { short x00[6]; int x0C[3]; } Mix_3777C8; /* layout taken from the values only */
-Mix_3777C8 D_003777C8 = {
-    { 391, 392, 402, 397, 383, 400 },
-    { 403, 0, 0 }
-};
-#endif
 
 #ifndef VERSION_2001
 unsigned char D_003778D0[16] = { 0 }; /* zeros behind the object before, type not known */
 #endif
-
-unsigned char D_003996C4[4] = { 0 }; /* zeros behind the object before, type not known */
 
 int D_003996C8[] = {
     V2001(0x10303030, 0), 0
@@ -890,15 +606,7 @@ int D_003996D0[] = {
 };
 #endif
 
-#ifndef VERSION_2001
-unsigned char D_0039995C[4] = { 0 }; /* zeros behind the object before, type not known */
-#endif
-
-unsigned char D_0039B8FC[4] = { 0 }; /* zeros behind the object before, type not known */
-
 unsigned char D_0039B900[16] = { 0 }; /* zeros, type not known */
-
-unsigned char D_0039BFFC[4] = { 0 }; /* zeros behind the object before, type not known */
 
 unsigned char D_0039C000[16] = { 0 }; /* zeros, type not known */
 
@@ -915,8 +623,6 @@ void *D_0039F2B4[] = {
     D_0039F0C0, D_0039F0E0, D_0039F100, D_0039F120, D_0039F140, 0
 };
 
-unsigned char D_003A2634[12] = { 0 }; /* zeros behind the object before, type not known */
-
 typedef struct { int x00[2]; float x08; int x0C; } Mix_3A2640; /* layout taken from the values only */
 Mix_3A2640 D_003A2640 = {
     { 1, 0 },
@@ -929,8 +635,6 @@ Mix_3A6830 D_003A6830 = {
     { event_jms_stand, event_jms_walk, event_jms_run, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     { 0x11CD0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 };
-
-unsigned char D_003A7E84[4] = { 0 }; /* zeros behind the object before, type not known */
 
 typedef struct { int x00[3]; void *x0C; } Mix_3A8570; /* layout taken from the values only */
 Mix_3A8570 _pMemroyBlock_Table = {
@@ -950,17 +654,6 @@ unsigned char D_003A9B90[32] = { 0 }; /* zeros, type not known */
 
 unsigned char D_003AA010[16] = { 0 }; /* zeros, type not known */
 
-int D_003AC660[] = {
-    0, 0x10004000, 14, 0
-};
-
-typedef struct { void *x00[2]; int x08[2]; } Mix_3AC9C0; /* layout taken from the values only */
-Mix_3AC9C0 D_003AC9C0 = {
-    { D_003AC8B0, D_003AC8F0 },
-    { 4, 4 }
-};
-f32 D_003AC9D0[2] = { 0 };
-
 void *D_003ACE80[] = {
     D_003ACDF0, D_003ACE20, D_003ACE50, 0
 };
@@ -976,53 +669,6 @@ Mix_3ACF30 D_003ACF30 = {
     { -240000.0f, 0, -80000.0f, 0, 300000.0f, 0, 200000.0f, 0 },
     { D_003ACF20, 0, 0, 0 }
 };
-
-float D_003AE2A0[] = {
-    -85500.0f, 250.0f, -5100.0f, 0
-};
-
-typedef struct { int x00[2]; float x08[2]; } Mix_3AE2B0; /* layout taken from the values only */
-Mix_3AE2B0 D_003AE2B0 = {
-    { 0, 0 },
-    { 1.0f, 0 }
-};
-
-#ifndef VERSION_2001
-typedef struct { short x00[16]; int x20[22]; short x78[4]; int x80[28]; } Mix_3AE2C0; /* layout taken from the values only */
-Mix_3AE2C0 D_003AE2C0 = {
-    { 21302, 21303, 21304, 21305, 21310, 21310, 21304, 21305, 21306, 21307, 21308, 21309, 21306, 21307, 21308,
-        21309 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 21310, 21310, 21304, 21305 },
-    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
-};
-#endif
-
-#ifndef VERSION_2001
-int D_003AE3D0[] = {
-    0, 65535, 0, 65535, 0, 65535, 0, 65535
-};
-#endif
-
-#ifndef VERSION_2001
-float D_003AE650[] = {
-    0.8f, 0
-};
-#endif
-
-#ifndef VERSION_2001
-float D_003AE658[] = {
-    108.0f, 0
-};
-#endif
-
-#if !defined(VERSION_2001) && !defined(VERSION_KR) && !defined(VERSION_SAIGO)
-float D_003AE680[] = {
-    58435.0f, -2530.0f, -17610.0f, 0
-};
-#endif
-
-unsigned char D_003AE69C[4] = { 0 }; /* zeros behind the object before, type not known */
 
 unsigned char D_003AE884[88] = { 0 }; /* zeros, type not known */
 
@@ -1045,36 +691,11 @@ Mix_3AEDB0 D_003AEDB0 = {
     0
 };
 
-unsigned char D_003AEDB8[8] = { 0 }; /* zeros, type not known */
-
-typedef struct { short x00[2]; int x04; } Mix_3AEDC0; /* layout taken from the values only */
-Mix_3AEDC0 D_003AEDC0 = {
-    { -1, -1 },
-    0
-};
-
-unsigned char D_003AEDC8[8] = { 0 }; /* zeros, type not known */
-
-unsigned char D_003AEDD0[8] = { 0 }; /* zeros, type not known */
-
 char D_003AEE00[16] = EACH("PsIIlibcdvd 2420", "PsIIlibcdvd 2420", "\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000", "\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000", "\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000", "\000\000\000\000\000\000\000\000PsIIlibc", "\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000");
-s32 D_003AEE10 = 0;
-s32 D_003AEE14 = 0;
-s32 D_003AEE18 = 0;
-s32 D_003AEE1C = 0;
-s32 D_003AEE50 = 0;
-s32 ev_p_step = 0;
-s32 D_003AEE58[10] = { 0 };
-s32 D_003AEE80[32] = { 0 };
 
 unsigned char D_003AEF18[3988] = { 0 }; /* zeros behind the object before, type not known */
 
 unsigned char D_003AFEAC[84] = { 0 }; /* zeros, type not known */
-
-u8 D_003AFF00[192] = { 0 };
-s32 D_003AFFC0[4] = { 0 };
-
-unsigned char D_003B0010[4] = { 0 }; /* zeros, type not known */
 
 unsigned char D_003B0014[24] = { 0 }; /* zeros, type not known */
 
@@ -1086,136 +707,10 @@ unsigned char D_003B01BC[36] = { 0 }; /* zeros, type not known */
 
 unsigned char D_003B01E0[608] = { 0 }; /* zeros, type not known */
 
-s32 D_003B0440[258] = { 0 };
-
-int D_003B0870[] = {
-    0x10008000, 0x10009000, 0x1000A000, 0x1000B000, 0x1000B400, 0x1000C000, 0x1000C400, 0x1000C800,
-    0x1000D000, 0x1000D400
-};
-char D_003B0898[24] = V2001("\000\000\000\000\000\000\000\000PsIIlibdma  2400", "\000\000\000\000\000\000\000\000PsIIlibdma  2200");
 char D_003B091C[20] = V2001("\000\000\000\000PsIIlibgraph2400", "\000\000\000\000PsIIlibgraph2200");
-
-typedef struct { short x00[2]; int x04[2]; short x0C[10]; float x20; int x24[3]; } Mix_3B0940; /* layout taken from the values only */
-Mix_3B0940 D_003B0940 = {
-    { 1028, 256 },
-    { 0x20000000, 0 },
-    { 0, 1280, 0, 1536, 0, 768, 0, 512, 0, 1024 },
-    825141.0f,
-    { 0x6962696C, 0x20207570, V2001(0x30303432, 0x30303232) }
-};
-
-typedef struct { int x00[2]; short x08[2]; int x0C[3]; short x18[2]; int x1C[7]; float x38; int x3C; short x40[8]; } Mix_3B0970; /* layout taken from the values only */
-Mix_3B0970 D_003B0970 = {
-    { 0x13101008, 0x16161310 },
-    { 5654, 5654 },
-    { 0x1B1A181A, 0x1A1A1B1B, 0x1B1B1A1A },
-    { 7451, 7453 },
-    { 0x1D222222, 0x1B1B1D1D, 0x20201D1D, 0x26252222, 0x22232325, 0x28262623, 0x30302828 },
-    0.000043912027f,
-    0x5345453A,
-    { 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112 }
-};
-
-typedef struct { short x00[4]; int x08[5]; float x1C[2]; int x24[2]; } Mix_3B09C0; /* layout taken from the values only */
-Mix_3B09C0 D_003B09C0 = {
-    { 0, 1057, 2114, 992 },
-    { 0x14A51084, 0x1CE718C6, 0x2529001F, 0x7C00294A, 0x35AD318C },
-    { 0.00039386746f, 825141.0f },
-    { 0x6B62696C, 0x6C6E7265 }
-};
-char D_003B09EC[4] = V2001("2420", "2240");
-s32 D_003B09F0 = 0;
 
 short D_003B09F4[] = {
     0, 506
-};
-
-#ifndef VERSION_2001
-typedef struct { int x00; void *x04; int x08[4]; float x18; int x1C[3]; } Mix_3B2068; /* layout taken from the values only */
-Mix_3B2068 D_003B2068 = {
-    90,
-    func_002B1CA0,
-    { 91, 0x80074000, -15358, 0 },
-    825141.0f,
-    { 0x6D62696C, 0x20202063, 0x30303432 }
-};
-#endif
-
-unsigned char D_003B2090[4] = { 0 }; /* zeros, type not known */
-
-typedef struct { int x00[4]; short x10[2]; int x14; short x18[2]; int x1C; short x20[2]; int x24; short x28[2]; int x2C; short x30[2]; int x34; short x38[2]; int x3C; short x40[2]; int x44; short x48[2]; int x4C[5]; float x60; int x64; short x68[2]; int x6C[3]; short x78[2]; int x7C[3]; short x88[2]; int x8C[3]; short x98[2]; int x9C[4]; float xAC; int xB0; void *xB4; int xB8[2]; } Mix_3B2140; /* layout taken from the values only */
-Mix_3B2140 D_003B2140 = {
-    { 0, 224, 0, 255 },
-    { 0, -64 },
-    189,
-    { -1, -1 },
-    255,
-    { 0, -96 },
-    189,
-    { -1, -1 },
-    255,
-    { 0, -95 },
-    189,
-    { -1, -1 },
-    255,
-    { 0, -112 },
-    189,
-    { -1, -1 },
-    { 255, 0, 192, 0, 255 },
-    -0.0f,
-    189,
-    { 0, -256 },
-    { 255, 0xA0000000, 189 },
-    { 0, -256 },
-    { 255, 0x88000000, 189 },
-    { 0, -256 },
-    { 255, 0x90000000, 189 },
-    { 0, -256 },
-    { 255, V2001(0, 0x18081000), V2001(0, 0x20101808), V2001(0, 0x30202818) },
-    V2001(0.0f, 0.00004009914f),
-    V2001(0, 0x70000000),
-    EACH(0, 0, 0, 0, (char *)D_01F23C40 + 0x40, (char *)D_01F23C40 + 0x40, (char *)D_01F23C40 + 0x40),
-    { V2001(0, 0x70003600), 0 }
-};
-
-typedef struct { short x00[32]; float x40; int x44[3]; } Mix_3B2240; /* layout taken from the values only */
-Mix_3B2240 D_003B2240 = {
-    { 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112,
-        4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112, 4112 },
-    V2001(825141.0f, 0.0f),
-    { V2001(0x7062696C, 0), V2001(0x20206461, 0), V2001(0x30313432, 0) }
-};
-s32 D_003B2290 = 0;
-
-typedef struct { void *x00[4]; float x10; int x14[3]; } Mix_3B22B8; /* layout taken from the values only */
-Mix_3B22B8 D_003B22B8 = {
-    { D_003CC218, D_003CC210, D_003CC208, 0 },
-    825141.0f,
-    { 0x7362696C, 0x20206663, V2001(0x30303432, 0x30303232) }
-};
-char D_003B22E0[32] = "\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000PsIIlibsdr  2200";
-s32 D_003B2300[2] = { 0 };
-
-unsigned char D_003B2308[4] = { 0 }; /* zeros, type not known */
-
-unsigned char D_003B230C[4] = { 0 }; /* zeros, type not known */
-
-unsigned char D_003B2310[4] = { 0 }; /* zeros, type not known */
-
-unsigned char D_003B2314[4] = { 0 }; /* zeros, type not known */
-
-unsigned char D_003B2318[4] = { 0 }; /* zeros, type not known */
-
-unsigned char D_003B231C[4] = { 0 }; /* zeros, type not known */
-
-s32 D_003B2320 = 0;
-s32 D_003B2324 = 0;
-s32 D_003B2328[2] = { 0 };
-
-typedef struct { int x00; float x04[3]; } Mix_3B2330; /* layout taken from the values only */
-Mix_3B2330 D_003B2330 = {
-    0x362E9C14,
-    { -0.00019807414f, 0.0083330255f, -0.16666657f }
 };
 
 typedef struct { short x00[2]; int x04[2]; short x0C[4]; int x14[3]; float x20[8]; } Mix_3B2340; /* layout taken from the values only */
@@ -1269,31 +764,12 @@ unsigned char D_003C081C[16] = { 0 }; /* zeros behind the object before, type no
 
 unsigned char D_003C1298[20] = { 0 }; /* zeros behind the object before, type not known */
 
-unsigned char D_003C2508[8] = { 0 }; /* zeros, type not known */
-
 #if !defined(VERSION_2001) && !defined(VERSION_KR) && !defined(VERSION_SAIGO) && !defined(VERSION_PAL)
 char D_003C2510[16] = "SLUS_202.28";
 #endif
 
-int D_003C66B8[] = {
-    EACH(0x643225, 0x643225, 0x643225, 0x643225, 0x643225, 25637, 25637), 0
-};
-
-int D_003C66C0[] = {
-    EACH(0x643325, 0x643325, 0x643325, 0x643325, 0x643325, 0x643225, 0x643225), 0, EACH(0, 0, 0, 0, 0,
-    0x643325, 0x643325), 0
-};
-
 #ifndef VERSION_2001
 unsigned char D_003C691C[16] = { 0 }; /* zeros behind the object before, type not known */
-#endif
-
-#ifndef VERSION_2001
-unsigned char D_003C9FD4[4] = { 0 }; /* zeros behind the object before, type not known */
-#endif
-
-#if !defined(VERSION_2001) && !defined(VERSION_KR) && !defined(VERSION_SAIGO)
-unsigned char D_003C9FD8[1] = { 0 }; /* zeros, type not known */
 #endif
 
 unsigned char D_003C9FD9[] = {
@@ -1316,10 +792,6 @@ Mix_3C9FDC D_003C9FDC = {
     { 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 };
 
-unsigned char D_003CA0FA[2] = { 0 }; /* zeros behind the object before, type not known */
-
-unsigned char D_003CA0FC[4] = { 0 }; /* zeros behind the object before, type not known */
-
 typedef struct { int x00; float x04; } Mix_3CA100; /* layout taken from the values only */
 Mix_3CA100 D_003CA100 = {
     0x636F4361,
@@ -1338,8 +810,6 @@ Mix_3CA110 D_003CA110 = {
     { 1.650515f, 0, 0 }
 };
 
-unsigned char D_003CA18C[4] = { 0 }; /* zeros behind the object before, type not known */
-
 typedef struct { void *x00[10]; short x28[4]; } Mix_3CA190; /* layout taken from the values only */
 Mix_3CA190 D_003CA190 = {
     { D_003CA1C8, D_003CA1C0, D_003CA1C0, D_003CA1C0, D_003CA1C0, D_003CA1C0, D_003CA1C0, D_003CA1C0,
@@ -1349,14 +819,6 @@ Mix_3CA190 D_003CA190 = {
 
 int D_003CA2D0[] = {
     0x7F73BF3C, 0x75154FDD
-};
-
-unsigned char D_003CA302[2] = { 0 }; /* zeros behind the object before, type not known */
-
-unsigned char D_003CA304[4] = { 0 }; /* zeros behind the object before, type not known */
-
-int D_003CA308[] = {
-    0, 0x7FF00000
 };
 
 typedef struct { int x00[2]; float x08; int x0C; } Mix_3CA320; /* layout taken from the values only */
@@ -1566,20 +1028,6 @@ Mix_3CB348 D_003CB348 = {
     { 0x7149F2CA, 0 }
 };
 
-unsigned char D_003CB385[3] = { 0 }; /* zeros behind the object before, type not known */
-
-int D_003CB388[] = {
-    0, 0x7FF80000
-};
-
-unsigned char D_003CB3AE[2] = { 0 }; /* zeros behind the object before, type not known */
-
-int D_003CB3B0[] = {
-    0, 0x7FF80000
-};
-
-unsigned char D_003CB3BD[3] = { 0 }; /* zeros behind the object before, type not known */
-
 int D_003CB3C0[] = {
     0, 0x7FF80000
 };
@@ -1595,16 +1043,6 @@ Mix_3CB3D0 D_003CB3D0 = {
     0xE0000000,
     -122879.99f
 };
-
-unsigned char D_003CB3DE[2] = { 0 }; /* zeros behind the object before, type not known */
-
-#if !defined(VERSION_2001) && !defined(VERSION_KR) && !defined(VERSION_SAIGO)
-int D_003CB3E0[] = {
-    0, 0x7FF80000
-};
-#endif
-
-unsigned char D_003CB8D4[4] = { 0 }; /* zeros behind the object before, type not known */
 
 typedef struct { short x00[2]; float x04; } Mix_3CB8D8; /* layout taken from the values only */
 Mix_3CB8D8 D_003CB8D8 = {
@@ -1630,25 +1068,10 @@ void *D_003CBA20[] = {
     EACH((char *)func_002ACA28 + 0x2e0, (char *)func_002ACA28 + 0x2e0, (char *)func_002ACA28 + 0x2e0, (char *)func_002ACA28 + 0x2e0, (char *)func_002ACA28 + 0x2d8, (char *)func_002ACA28 + 0x2d8, (char *)func_002ACA28 + 0x2d8), 0
 };
 
-#ifndef VERSION_2001
-void *D_003CBD88[] = {
-    func_002BB110, func_002BAF40, func_002BB070, func_002B7370, func_002B7530, func_002BB100, func_002BB110,
-    func_002B7438, func_002B7020, func_002BB120, func_002BB130, 0
-};
-#endif
-
-unsigned char D_003CBF64[12] = { 0 }; /* zeros behind the object before, type not known */
-
 void *D_003CBF70[] = {
     EACH((char *)func_002BA1C0 + 0xb0, (char *)func_002BA1C0 + 0xb0, (char *)func_002BA1C0 + 0xb0, (char *)func_002BA1C0 + 0xb0, (char *)func_002BA1C0 + 0xc4, (char *)func_002BA1C0 + 0xc4, (char *)func_002BA1C0 + 0xc4), EACH((char *)func_002BA1C0 + 0xc4, (char *)func_002BA1C0 + 0xc4, (char *)func_002BA1C0 + 0xc4, (char *)func_002BA1C0 + 0xc4, (char *)func_002BA1C0 + 0xd8, (char *)func_002BA1C0 + 0xd8, (char *)func_002BA1C0 + 0xd8), EACH((char *)func_002BA1C0 + 0xf4, (char *)func_002BA1C0 + 0xf4, (char *)func_002BA1C0 + 0xf4, (char *)func_002BA1C0 + 0xf4, (char *)func_002BA1C0 + 0x108, (char *)func_002BA1C0 + 0x108, (char *)func_002BA1C0 + 0x108),
     EACH((char *)func_002BA1C0 + 0x118, (char *)func_002BA1C0 + 0x118, (char *)func_002BA1C0 + 0x118, (char *)func_002BA1C0 + 0x118, (char *)func_002BA1C0 + 0x12c, (char *)func_002BA1C0 + 0x12c, (char *)func_002BA1C0 + 0x12c), EACH((char *)func_002BA1C0 + 0x118, (char *)func_002BA1C0 + 0x118, (char *)func_002BA1C0 + 0x118, (char *)func_002BA1C0 + 0x118, (char *)func_002BA1C0 + 0x12c, (char *)func_002BA1C0 + 0x12c, (char *)func_002BA1C0 + 0x12c), 0
 };
-
-unsigned char D_003CC0CB[1] = { 0 }; /* zeros behind the object before, type not known */
-
-unsigned char D_003CC0CC[4] = { 0 }; /* zeros behind the object before, type not known */
-
-char D_003CC0D0[72] = "libpad: sceSifSetDma faild\n\000\000\000\000\000libpad: tPadDma Structure Invalid\n";
 
 #ifndef VERSION_2001
 typedef struct { void *x00; int x04[3]; float x10[32]; int x90[2]; float x98[2]; int xA0[3]; float xAC; int xB0; float xB4[3]; int xC0; float xC4[19]; } Mix_3FF4F0; /* layout taken from the values only */
@@ -1668,3 +1091,5 @@ Mix_3FF4F0 D_003FF4F0 = {
         0, 0, 0, 0, 0, 0, 0, 0 }
 };
 #endif
+
+unsigned char D_003AEDC8[16] = { 0 }; /* zeros, no code names them */

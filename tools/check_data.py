@@ -218,7 +218,8 @@ class Check:
                             found(r[0], r[1], self.word(base + p) - r[2], f"table at {base + p:#x}")
                         target, val = at[r[0], r[1]] + r[2], 0
                     struct.pack_into("<I", mine, p, target + val & 0xFFFFFFFF)
-            if code or o.nobits[sec]:
+            # `s32 x = 0;` in src/data: the compiler gives it no bytes, but the original has zeros there, which are compared
+            if code or o.nobits[sec] and not file.startswith("src/data/"):
                 continue
             real = self.rom[base - VRAM:base - VRAM + size]
             if mine == real:

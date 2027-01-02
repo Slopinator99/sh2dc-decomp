@@ -95,3 +95,6 @@ f32 D_01F25D38 = 100.0f;
 f32 D_01F25D40 = 359.0f;
 f32 D_01F25D48 = 374.0f;
 f32 D_01F25D50 = 100.0f;
+
+/* Types of these: from the code that uses them. */
+f32 D_01F25C60 = 0.0f;

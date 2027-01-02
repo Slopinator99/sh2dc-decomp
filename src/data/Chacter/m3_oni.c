@@ -1,6 +1,7 @@
 /* Data of src/Chacter/m3_oni.c. */
 #include "version.h"
 #include "anime_info.h"
+#include "types.h"
 
 AnimeInfo oni_anim[16] = {
     { 0, 0, 0, 0, 0, 0 },
@@ -33,3 +34,8 @@ AnimeInfo d_oni_anim[10] = {
     { 6358, 771, PAL(2048, 2457), 0, 770, 0 },
     { 6359, 170, PAL(2048, 2457), 0, 169, 0 },
 };
+
+/* Types of these: from the code that uses them. */
+#if !defined(VERSION_2001) && !defined(VERSION_KR) && !defined(VERSION_SAIGO)
+s32 D_0036DD88[6] = { 0 };
+#endif

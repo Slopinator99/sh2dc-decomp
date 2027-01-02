@@ -1,6 +1,7 @@
 /* Data of src/Fog/fog.c. */
 #include "types.h"
 #include "version.h"
+#include "sh2_types.h"
 
 extern u8 D_0058B580[];
 extern u8 D_005A4590[];
@@ -56,3 +57,7 @@ void *D_002D47D4[7] = {
 f32 D_002D47F0 = 2000.0f;
 f32 D_002D47F4[2] = { 250.0f, 1.0f };
 f32 D_002D47FC = 1.0f;
+
+/* Types of these: from the code that uses them. */
+Q_WORDDATA D_002D4800 = { { 32768, 0xF4000000, 0x2D21D210, 0x5252525 } };
+Q_WORDDATA D_002D4810 = { { 32768, 0x64000000, 0x52D210, 0 } };

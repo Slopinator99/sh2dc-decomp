@@ -1,4 +1,4 @@
-/* Data whose meaning is not known yet, near the data of src/Event/chara_data_load.c. The types follow from the values only. */
+/* Data whose meaning is not known (no code names it, or the code shows only part of it), near the data of src/Event/chara_data_load.c. The types follow from the values only. */
 #include "version.h"
 #include "each.h"
 #include "file_entry.h"
@@ -48,10 +48,6 @@ Mix_375E04 D_00375E04 = {
     1865,
     { &F_data_chr2_item_x_bullet_rivolver_mdl, 0, 0 }
 };
-#endif
-
-#ifndef VERSION_2001
-unsigned char D_00375F08[8] = { 0 }; /* zeros behind the object before, type not known */
 #endif
 
 #ifndef VERSION_2001

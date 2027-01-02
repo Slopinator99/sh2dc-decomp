@@ -216,3 +216,6 @@ Stage_File D_01F278F0[3] = {
 };
 f32 D_01F27930[3] = { 20878.2f, -410.0f, -19711.13f };
 f32 D_01F27940[3] = { 100807.1f, -500.0f, -6053.485f };
+
+/* Types of these: from the code that uses them. */
+s32 D_01F27820 = 0;

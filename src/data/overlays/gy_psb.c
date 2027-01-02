@@ -137,3 +137,7 @@ f32 D_01F26898 = 100.0f;
 f32 D_01F268A0 = 192.0f;
 f32 D_01F268A8 = 207.0f;
 f32 D_01F268B0 = 100.0f;
+
+/* Types of these: from the code that uses them. */
+s32 D_01F26340 = 0;
+s32 D_01F26700 = 0;
