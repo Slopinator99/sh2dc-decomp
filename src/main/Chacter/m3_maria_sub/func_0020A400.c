@@ -23,7 +23,7 @@ f32 shAtan2(f32 y, f32 x);
 extern s32 D_003FF8B4;
 extern s8 D_003FFCB7;
 typedef struct {
-    s8 *p0;            /* 0x000 */
+    SubCharacter *p0;           /* 0x000 */
     s8 pad0[0x354];
     f32 dist;          /* 0x358 (D_011C1C58) */
     s8 pad1[0x396 - 0x35C];
@@ -70,7 +70,7 @@ static void MariaSpeedDownToStand(SubCharacter *p) {
     }
 }
 
-static void mar_timer_set(arg0, p) s32 arg0; s8 *p; {
+static void mar_timer_set(arg0, p) s32 arg0; SubCharacter *p; {
     switch (arg0) {
     case 0:
         D_011C1C64 += D_011C1D80;
@@ -118,17 +118,18 @@ void mar_main_stand(void) {
 }
 
 void mar_main_close_to(void) {
-    s8 *p = (s8 *)&pmaria_sub_status_flag; /* close_to */
+    MariaWork *w = &pmaria_sub_status_flag;
+
 
     if (mar_sub_flg_on(4)) {
         mar_sub_flg_check(2);
         return;
     }
-    if (mar_sub_flg_on(0x80) && !(*(f32 *)(p + 0x358) < 2000.0f)) {
+    if (mar_sub_flg_on(0x80) && !(w->dist < 2000.0f)) {
         mar_sub_flg_check(7);
         return;
     }
-    if (mar_sub_flg_on(0x40) && (!(*(f32 *)(p + 0x358) < 1000.0f) || D_011C1C93 == 0)) {
+    if (mar_sub_flg_on(0x40) && (!(w->dist < 1000.0f) || D_011C1C93 == 0)) {
         mar_sub_flg_check(6);
         return;
     }
@@ -183,16 +184,16 @@ void func_0020B560(void) {
     }
 }
 
-void func_0020B5A0(s8 *p) {
+void func_0020B5A0(SubCharacter *p) {
     mar_timer_set(0, p);
     D_011C1C84 -= D_011C1D88;
-    MariaSpeedDownToStand((SubCharacter *)p);
+    MariaSpeedDownToStand(p);
 }
 
-void mar_sub_relax(s8 *p) {
+void mar_sub_relax(SubCharacter *p) {
     mar_timer_set(3, p);
     D_011C1C84 -= D_011C1D88;
-    MariaSpeedDownToStand((SubCharacter *)p);
+    MariaSpeedDownToStand(p);
     switch (D_011C1C8E) {
     case 0:
         if (D_011C1A44 & 1) {
@@ -220,20 +221,20 @@ void mar_sub_relax(s8 *p) {
     }
 }
 
-void mar_sub_relax_off(s8 *p) {
+void mar_sub_relax_off(SubCharacter *p) {
     mar_timer_set(0, p);
-    MariaSpeedDownToStand((SubCharacter *)p);
+    MariaSpeedDownToStand(p);
     if (D_011C1A44 & 1) {
         mar_flg_off(&D_011C1A3C, 4);
         mar_flg_on(&D_011C1A3C, 1);
     }
 }
 
-void mar_sub_afraid(s8 *p) {
+void mar_sub_afraid(SubCharacter *p) {
     shCharacterAnimeFrameGet();
     mar_timer_set(2);
     D_011C1C84 -= D_011C1D88;
-    MariaSpeedDownToStand((SubCharacter *)p);
+    MariaSpeedDownToStand(p);
     if (D_011C1A44 & 1) {
         mar_flg_off(&D_011C1A3C, 8);
         mar_flg_on(&D_011C1A3C, 1);
@@ -244,14 +245,14 @@ void mar_sub_afraid(s8 *p) {
 void mar_sub_tired(SubCharacter *p) {
     f32 t;
 
-    mar_timer_set(4, (s8 *)p);
+    mar_timer_set(4, p);
     D_011C1C84 -= D_011C1D88;
     t = p->battle.hp + 0.5f * D_011C1D80;
     p->battle.hp = t;
     p->battle.hp = (t < 0.0f) ? 0.0f : ((t > p->battle.hp_max) ? p->battle.hp_max : t);
     p->battle.hp_rate = (100.0f * p->battle.hp) / p->battle.hp_max;
-    MariaSpeedDownToStand((SubCharacter *)p);
-    if ((D_011C1C84 < (D_011C1C88 >> 1) && !(*(f32 *)(pmaria_sub_status_flag.p0 + 0x16C) < 50.0f)) || !(D_011C1C58 < 1000.0f)) {
+    MariaSpeedDownToStand(p);
+    if ((D_011C1C84 < (D_011C1C88 >> 1) && !(pmaria_sub_status_flag.p0->battle.hp_rate < 50.0f)) || !(D_011C1C58 < 1000.0f)) {
         mar_flg_off(&D_011C1A3C, 0x10);
         mar_flg_on(&D_011C1A3C, 1);
     }
@@ -262,7 +263,7 @@ void mar_sub_onestep(SubCharacter *p) {
 
     mar_timer_set(1);
     D_011C1C84 -= D_011C1D88;
-    MariaSpeedDownToStand((SubCharacter *)p);
+    MariaSpeedDownToStand(p);
     f = shCharacterAnimeFrameGet();
     if (D_011C1A34 == 1) {
         p->spd_roty = 0.0f;
@@ -285,32 +286,32 @@ void mar_sub_onestep(SubCharacter *p) {
     }
 }
 
-void mar_sub_walk(s8 *p) {
+void mar_sub_walk(SubCharacter *p) {
     f32 v;
     f32 w;
 
     mar_timer_set(1, p);
-    v = *(f32 *)(p + 0xAC);
+    v = p->spd;
     if (!(v <= 1.4f)) {
         w = v - 4.0f * D_011C1D80;
-        *(f32 *)(p + 0xAC) = w;
-        *(f32 *)(p + 0xAC) = (w > 1.4f) ? w : 1.4f;
+        p->spd = w;
+        p->spd = (w > 1.4f) ? w : 1.4f;
     } else {
         w = v + 2.0f * D_011C1D80;
-        *(f32 *)(p + 0xAC) = w;
+        p->spd = w;
         if (!(w <= 1.4f)) {
             w = 1.4f;
         }
-        *(f32 *)(p + 0xAC) = w;
+        p->spd = w;
     }
-    D_011C1950 = shAtan2(D_011C1968 - *(f32 *)(p + 0x28), D_011C1960 - *(f32 *)(p + 0x20));
+    D_011C1950 = shAtan2(D_011C1968 - p->pos.z, D_011C1960 - p->pos.x);
     MariaBodyAngleCloseToTarget(D_011C1950);
     if (!(D_011C1C68 < 1.06f) || D_011C1A36 != 0) {
         mar_flg_on(&D_011C1A3C, 1);
     }
 }
 
-void mar_sub_run(s8 *p) {
+void mar_sub_run(SubCharacter *p) {
     f32 v;
     f32 w;
     f32 u;
@@ -325,28 +326,28 @@ void mar_sub_run(s8 *p) {
     }
     if (pmaria_sub_status_flag.run != 0) {
         f32 lim = 5.0f;
-        u = *(f32 *)(p + 0xAC) + 3.0f * D_011C1D80;
-        *(f32 *)(p + 0xAC) = u;
+        u = p->spd + 3.0f * D_011C1D80;
+        p->spd = u;
         if (!(u <= lim)) {
             u = lim;
         }
-        *(f32 *)(p + 0xAC) = u;
+        p->spd = u;
     } else {
-        v = *(f32 *)(p + 0xAC);
+        v = p->spd;
         if (!(v <= 3.5f)) {
             w = v - 3.0f * D_011C1D80;
-            *(f32 *)(p + 0xAC) = w;
-            *(f32 *)(p + 0xAC) = (w > 3.5f) ? w : 3.5f;
+            p->spd = w;
+            p->spd = (w > 3.5f) ? w : 3.5f;
         } else {
             w = v + 3.0f * D_011C1D80;
-            *(f32 *)(p + 0xAC) = w;
+            p->spd = w;
             if (!(w <= 3.5f)) {
                 w = 3.5f;
             }
-            *(f32 *)(p + 0xAC) = w;
+            p->spd = w;
         }
     }
-    D_011C1950 = shAtan2(D_011C1968 - *(f32 *)(p + 0x28), D_011C1960 - *(f32 *)(p + 0x20));
+    D_011C1950 = shAtan2(D_011C1968 - p->pos.z, D_011C1960 - p->pos.x);
     MariaBodyAngleCloseToTarget(D_011C1950);
     if (!(D_011C1C68 < 0.91f) || D_011C1A36 != 0) {
         mar_flg_on(&D_011C1A3C, 1);
@@ -359,7 +360,7 @@ void mar_sub_damage(SubCharacter *p) {
 
     info = shCharacterAnimeGetInfo();
     mar_timer_set(4);
-    MariaSpeedDownToStand((SubCharacter *)p);
+    MariaSpeedDownToStand(p);
     f = shCharacterAnimeFrameGet();
     if (p->battle.id != 0) {
         p->spd_roty = shAngleRegulate(shAtan2(p->battle.vec[2], p->battle.vec[0]) - p->rot.y);

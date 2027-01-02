@@ -1,15 +1,16 @@
 #include "sh2_types.h"
 /* shCharacterStayObjectNthPartsGet1st (src/Chacter/m3_sc.c, beta debug symbols, exact) */
-void shCharacterStayObjectNthPartsGet1st(int a0, int a1, float *a2, int *a3) {
-    char *p = (char *)((SubCharacterDisp *)a0)->anime.top;
+void shCharacterStayObjectNthPartsGet1st(SubCharacter *scp, int no, float *pos, int *rot) {
+    int i;
+    shSkelton *sk = ((SubCharacterDisp *)scp)->anime.top;
 
-    for (a0 = 0; a0 < a1; a0++) {
-        p = *(char **)p;
+    for (i = 0; i < no; i++) {
+        sk = sk->next;
     }
-    a2[0] = *(float *)(p + 0xA0);
-    a2[1] = *(float *)(p + 0xA4);
-    a2[2] = *(float *)(p + 0xA8);
-    a3[2] = 0;
-    a3[1] = 0;
-    a3[0] = 0;
+    pos[0] = sk->des_t.x;
+    pos[1] = sk->des_t.y;
+    pos[2] = sk->des_t.z;
+    rot[2] = 0;
+    rot[1] = 0;
+    rot[0] = 0;
 }
