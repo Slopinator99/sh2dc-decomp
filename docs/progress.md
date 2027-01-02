@@ -4026,3 +4026,13 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - `EnLOCAL_DATA` from 0xC0 is a union per monster; those fields are named only in files that belong to one monster (`oni_timer2`).
 - A field of a struct inside the struct gets both names: `battle_hp` is `battle.hp`.
 - Left out: 00183D20, where the beta's type for the variable does not fit the code.
+
+## Names for struct fields: the item menu (2027-01-02)
+
+- The item menu's work area (0x01180A70, `t` in the original `otn_itemmain.c`) has one shared type, `ItemScreenWork` in
+  `include/Item/item_screen_types.h`, instead of five partial copies. The beta's debug information has the original struct: every field the code uses
+  fits by order, size and use, so the names are original. Only the struct's name is ours, because the original has none.
+- Differences to the beta: 10 weapon pictures instead of 8 (the 2001 releases have 8), `combine_abe` has one value for each of the three items being
+  combined (a single float in the beta), and two fields at the end are new. They have names of ours: `memo_blink`, `shelf_item`.
+- The item list (0x011803B0, `item_select`) uses the original names too: `kind`, `count`, `del`, `pos`, `rot`, `item_scale`.
+- Left: 3,946 unnamed fields in files, 602 in headers.

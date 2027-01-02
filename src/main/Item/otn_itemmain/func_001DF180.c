@@ -3,7 +3,7 @@
 #include "types.h"
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u8 b0, b1, b2, p3[9]; s32 xC, x10; } El; typedef struct { s32 w[16]; } Hs;
+typedef struct { u8 kind, count, del, pad3[9]; s32 rot, item_scale; } El; typedef struct { s32 w[16]; } Hs;
 extern volatile u8 D_01180A71; extern u8 D_01180A70, D_01180A72, D_01180A84, D_01180A85, D_01180CC0, D_01180D0C, D_01180D0D; extern s16 D_01180A74, D_01180A76, D_01180A78, D_01180A80, D_01180A82, D_01180C90, D_01180C92, D_01180CB4, D_01180CF0, D_01180CEE, D_01180CEC; extern volatile s16 D_01180C94; extern s32 D_01180A7C, D_01180C98, D_01180CB8, D_01180CBC; extern f32 D_01180C9C, D_01180CA0, D_01180CA4, D_01180CA8, D_01180CC4[], D_01180D08; extern El D_011803B0[]; extern Hs D_01180A90[]; extern u32 D_01137C60[]; extern u8 D_01137C98, D_01137C89; extern u16 D_01137C96;
 void set_position(u8); void item_turn(void); s32 MemoCommandCheck(void); void enWaitAllInsect(void);
 void item_main_setup(void) {
@@ -43,11 +43,11 @@ void item_main_setup(void) {
     D_01180D0C = 0;
     D_01180D0D = 0;
     for (i = 0; i < V2001(0x56, 0x4B); i++) {
-        D_011803B0[i].b0 = 0;
-        D_011803B0[i].b1 = 0;
-        D_011803B0[i].b2 = 0;
-        D_011803B0[i].xC = 0;
-        D_011803B0[i].x10 = 0;
+        D_011803B0[i].kind = 0;
+        D_011803B0[i].count = 0;
+        D_011803B0[i].del = 0;
+        D_011803B0[i].rot = 0;
+        D_011803B0[i].item_scale = 0;
     }
     set_position(D_01180A71);
     for (j = 0; j < 6; j++) {
@@ -60,7 +60,7 @@ void item_main_setup(void) {
     D_01180C94 = 0;
     for (i = 0; i < V2001(0x56, 0x4B); i++) {
         if ((D_01137C60[i >> 5] >> (i & 0x1F)) & 1) {
-            D_011803B0[j].b0 = i;
+            D_011803B0[j].kind = i;
             j++;
             D_01180C94 = D_01180C94 + 1;
         }
@@ -74,7 +74,7 @@ void item_main_setup(void) {
         if (c == 0) {
             break;
         }
-        if ((u8)c == D_011803B0[i].b0) {
+        if ((u8)c == D_011803B0[i].kind) {
             D_01180C90 = i - 5;
             if (D_01180C90 < 0) {
                 D_01180C90 += D_01180C94;

@@ -8,13 +8,13 @@ extern s16 D_01180C90, D_01180C94;
 void item_turn(void) {
     s32 i, j, st, n;
     for (i = 0; i < D_01180C94; i++) {
-        D_011803B0[i].b1 = 0;
+        D_011803B0[i].count = 0;
     }
     for (i = D_01180C90, j = 0; i < D_01180C90 + 10; i++, j++) {
         if (D_01180C94 > i) {
-            D_011803B0[i].b1 = j;
+            D_011803B0[i].count = j;
         } else {
-            D_011803B0[i - D_01180C94].b1 = j;
+            D_011803B0[i - D_01180C94].count = j;
         }
     }
 }

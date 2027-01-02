@@ -16,7 +16,7 @@ void del_check(void) {
 
     i = 0;
     while (i < D_01180C94) {
-        t = D_011803B0[i].b0;
+        t = D_011803B0[i].kind;
         switch (t) {
         case 1:
         case 2:
@@ -29,7 +29,7 @@ void del_check(void) {
         case 0xB:
 #endif
             if (D_01137C6C[t & 0xFF] == 0) {
-                D_011803B0[kind_no(t)].b2 = 1;
+                D_011803B0[kind_no(t)].del = 1;
 #ifndef VERSION_2001
                 asm { nop }
 #endif

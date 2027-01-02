@@ -1,12 +1,16 @@
-/* The item screen. Names of ours; xNN is the offset of a field whose meaning is not known. */
+/* The item list of the item menu (`item_select` in the original otn_itemmain.c). Field names from the beta. */
 #ifndef ITEM_ITEM_TYPES_H
 #define ITEM_ITEM_TYPES_H
 
 #include "types.h"
 
 typedef struct {
-    u8 b0, b1, b2, b3;
-    f32 x4, x8, xC, x10;
+    u8 kind;
+    u8 count;
+    u8 del;
+    f32 pos[2];
+    f32 rot;
+    f32 item_scale;
 } ItemNameRow;
 
 #endif
