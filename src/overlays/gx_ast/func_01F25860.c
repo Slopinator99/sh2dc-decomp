@@ -8,10 +8,10 @@
 void FcRead();
 void CharaDataLoadDemo();
 s32 FcGetFileSize();
-void func_1EA410();
+void wrapPrintf();
 void fsSync();
-s32 func_221320();
-void func_11FEC0();
+s32 charaDataRegister();
+void playerSetEventFlag2000();
 void CharaAdminPlayableDisplay();
 void ScreenEffectFadeStart(s32, f32);
 void shSdCall();
@@ -60,16 +60,16 @@ s32 func_01F25860(void) {
         *(u8 **)0x01F26C00 = *(u8 **)0x01F26C08 + (((n + 0x7FF) & ~0x7FF) << 4);
         n = FcGetFileSize(&D_3D1338);
         m = (n + 0x7FF) & ~0x7FF;
-        func_1EA410(&D_01F26B80, *(s32 *)0x01F26C08, *(s32 *)0x01F26C00, m);
+        wrapPrintf(&D_01F26B80, *(s32 *)0x01F26C08, *(s32 *)0x01F26C00, m);
         b = *(u8 **)0x01F26C08;
         FcRead(&D_3D1338, b);
 #endif
         b = *(u8 **)0x01F26C00;
         FcRead(&D_3D1340, b);
         fsSync(0, -1);
-        *(s32 *)0x01F26C08 = func_221320(0x208, &D_3D1338, *(s32 *)0x01F26C08, 0);
-        *(s32 *)0x01F26C00 = func_221320(0x200, &D_3D1340, *(s32 *)0x01F26C00, 0);
-        func_11FEC0(PL, 1);
+        *(s32 *)0x01F26C08 = charaDataRegister(0x208, &D_3D1338, *(s32 *)0x01F26C08, 0);
+        *(s32 *)0x01F26C00 = charaDataRegister(0x200, &D_3D1340, *(s32 *)0x01F26C00, 0);
+        playerSetEventFlag2000(PL, 1);
         CharaAdminPlayableDisplay(2);
         *(volatile u32 *)0x011377F0 |= 0x20000;
         ScreenEffectFadeStart(3, 0.0f);
@@ -92,13 +92,13 @@ s32 func_01F25860(void) {
         break;
     case 0xD:
         CharaDataDeleteOne(0x102);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        func_221320(0x208, &D_3D11E8, *(s32 *)0x01F26C08, 1);
+        charaDataRegister(0x208, &D_3D11E8, *(s32 *)0x01F26C08, 1);
         CharaAdminReCreate(0x208, 8, 0, &D_01F26A60, &D_01F26A70, 6);
-        func_221320(0x200, &D_3D1200, *(s32 *)0x01F26C00, 1);
+        charaDataRegister(0x200, &D_3D1200, *(s32 *)0x01F26C00, 1);
         CharaAdminReCreate(0x200, 9, 0, &D_01F26A80, &D_01F26A90, 0xD);
         return 1;
     }

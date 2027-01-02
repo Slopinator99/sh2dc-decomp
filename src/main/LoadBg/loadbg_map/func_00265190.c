@@ -4,7 +4,7 @@
 s32 sh2gfw_Set_TR_Tex();
 s32 sh2gfw_Delete_TR_Tex();
 s32 verbose();
-s32 func_001EA410();
+s32 wrapPrintf();
 extern s32 D_0039F564;
 extern s32 D_0039F580;
 extern s32 D_0039F59C;
@@ -23,10 +23,10 @@ s32 loadBgTEX_RoomInit(s32 arg0) {
                 sh2gfw_Set_TR_Tex(addr, size);
                 verbose(1, "loadbg_map.c:197> TR tex: registed\n");
             } else {
-                func_001EA410("loadbg_map.c:199> TR tex: probably, illegal size(%d)!!\n", size);
+                wrapPrintf("loadbg_map.c:199> TR tex: probably, illegal size(%d)!!\n", size);
             }
         } else {
-            func_001EA410("loadbg_map.c:202> TR tex: not exist!!\n", size);
+            wrapPrintf("loadbg_map.c:202> TR tex: not exist!!\n", size);
         }
     } else {
         sh2gfw_Delete_TR_Tex();

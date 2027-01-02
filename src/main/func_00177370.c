@@ -1,7 +1,8 @@
+/* spkDmaStartToSPR: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 spkDmaWaitfromSPR();
-void func_00177370(s32 arg0, s32 arg1, s64 arg2)
+void spkDmaStartToSPR(s32 arg0, s32 arg1, s64 arg2)
 {
   unsigned int new_var;
   spkDmaWaitfromSPR(0);

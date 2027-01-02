@@ -1,3 +1,4 @@
+/* dbReadTestFiles: a name of ours, the original name is not known */
 #include "version.h"
 extern char D_003CC8D0[];
 extern char D_003D12F0[];
@@ -12,7 +13,7 @@ extern char D_003D2608[];
 extern char D_003D2610[];
 extern void FcRead(void *, int);
 
-void func_001C9F20(void) {
+void dbReadTestFiles(void) {
 #ifndef VERSION_2001
     FcRead((void *)D_003CC8D0, 0);
     FcRead((void *)D_003D12F0, 0);

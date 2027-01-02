@@ -1,3 +1,4 @@
+/* evCanUseFlashlight: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -6,7 +7,7 @@ extern u32 D_011377FC;
 extern u32 D_01137C60;
 extern u8 D_01137C86;
 
-s32 func_001B3B40(void) {
+s32 evCanUseFlashlight(void) {
     if (!((D_01137C60 >> V2001(0x12, 0xF)) & 1)) {
         return 0;
     }

@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceSifExecRequest (libsifrpc): named after the public Sony SDK function that does the same */
 #include "types.h"
 
 typedef struct Pkt Pkt; typedef struct Cd Cd; typedef struct Sd Sd; typedef struct Qd Qd;
@@ -8,10 +9,10 @@ struct Sd { s32 x0; void *(*func)(s32, s32, s32); s32 buf; s32 size; void *(*cfu
 struct Qd { s32 id, act; Sd *x8, *start, *end; };
 typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
 typedef struct { s32 src, dest, size, attr; } Dma;
-Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
+Pkt *sifRpcGetNextPacket(void *); Pkt *sifRpcGetPacket(void *); Pkt *sifRpcGetPacketByIndex(void *, s32); Sd *sifRpcFindServer(s32, void *);
 extern s32 D_01F1FB80[];
-void func_002AC6C8(Sd *s) { Dma d[2]; s32 n, i, size; Pkt *p; void *r; size = 0; r = s->func(s->x24, s->buf, s->size); if (r) size = s->x2C;
- if (s->size > 0) func_002AB8C0(s->buf, s->size); if (size > 0) func_002AB8C0(r, size); func_002B1AE0();
- if (s->x34 & 4) p = func_002ABC30(D_01F1FB80, (u32)s->x34 >> 16); else p = func_002ABC00(D_01F1FB80); func_002B1B28(); p->x20 = 0x8000000A; p->cd = s->x1C;
- if (s->x30) { while (func_002AB718(0x80000008, p, 64, r, s->x28, size) == 0) ; } else { p->rpcid = 0; p->rec = 0; n = 0; if (size > 0) { d[0].src = (s32)r; d[0].dest = s->x28; d[0].size = size; d[0].attr = 0; n = 1; }
+void sceSifExecRequest(Sd *s) { Dma d[2]; s32 n, i, size; Pkt *p; void *r; size = 0; r = s->func(s->x24, s->buf, s->size); if (r) size = s->x2C;
+ if (s->size > 0) sceSifWriteBackDCache(s->buf, s->size); if (size > 0) sceSifWriteBackDCache(r, size); DIntr();
+ if (s->x34 & 4) p = sifRpcGetPacketByIndex(D_01F1FB80, (u32)s->x34 >> 16); else p = sifRpcGetNextPacket(D_01F1FB80); EIntr(); p->x20 = 0x8000000A; p->cd = s->x1C;
+ if (s->x30) { while (sceSifSendCmd(0x80000008, p, 64, r, s->x28, size) == 0) ; } else { p->rpcid = 0; p->rec = 0; n = 0; if (size > 0) { d[0].src = (s32)r; d[0].dest = s->x28; d[0].size = size; d[0].attr = 0; n = 1; }
  d[n].src = (s32)p; d[n].dest = s->x20; d[n].size = 64; d[n].attr = 0; n++; { s32 q; do { q = sceSifSetDma(d, n); if (q == 0) { s32 j = 0x100000; while (--j != -1) ; } } while (q == 0); } } }

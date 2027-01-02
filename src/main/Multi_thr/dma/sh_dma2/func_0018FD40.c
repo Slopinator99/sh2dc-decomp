@@ -3,8 +3,8 @@
 
 s32 shDmaGifWait();
 s32 verbose();
-s32 func_001E9DE0();
-s32 func_001E9DF0();
+s32 shSemaWait();
+s32 shSemaSignal();
 s32 WaitSema();
 s32 FlushCache();
 extern s32 D_002DF788;
@@ -23,7 +23,7 @@ s32 shDmaGifSend(s32 arg0) {
         *(volatile s32 *)0x1000A020 = 0;
         temp_s0 = *(volatile s32 *)0x1000A000;
         FlushCache(0);
-        func_001E9DE0(D_002DF790);
+        shSemaWait(D_002DF790);
         *(volatile s32 *)0x1000A000 = (temp_s0 & ~0xD) | 0x105;
         D_0104CAC8 = 3;
         WaitSema(D_002DF790);
@@ -36,7 +36,7 @@ s32 shDmaGifSend(s32 arg0) {
             verbose(3, "sh_dma2.c:165> DMA-2 don't normally finished.\nsh_dma2.c:166>     D2_CHCR: 0x%08x\nsh_dma2.c:167>     D2_TADR: 0x%08x\nsh_dma2.c:168>     D2_MADR: 0x%08x\nsh_dma2.c:169>     D2_QWC : 0x%08x\n", temp_s0, *(volatile s32 *)0x1000A030, *(volatile s32 *)0x1000A010, *(volatile s32 *)0x1000A020);
         }
         D_0104CAC8 = 5;
-        func_001E9DF0(D_002DF788);
+        shSemaSignal(D_002DF788);
         D_0104CAC8 = 6;
     }
     return 1;

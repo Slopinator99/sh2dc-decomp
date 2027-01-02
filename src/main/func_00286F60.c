@@ -1,7 +1,8 @@
+/* rankSetLevel: a name of ours, the original name is not known */
 extern unsigned char D_012361E6;
 extern char D_012361E9;
 
-void func_00286F60(void) {
+void rankSetLevel(void) {
     int v1;
     int t1;
     t1 = D_012361E6;

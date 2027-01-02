@@ -1,6 +1,7 @@
+/* shadowSetMode1: a name of ours, the original name is not known */
 #include "version.h"
 extern V2001S(short, short, char) D_011367E2;
 
-void func_002765F0(void) {
+void shadowSetMode1(void) {
     D_011367E2 = 1;
 }

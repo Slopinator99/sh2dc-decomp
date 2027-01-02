@@ -1,4 +1,5 @@
-asm void func_002B4A68(void) {
+/* mpegCopyLumaHalfXY: a name of ours, the original name is not known */
+asm void mpegCopyLumaHalfXY(void) {
     pnor $t9, $zero, $zero
     psrlh $t9, $t9, 15
     psllh $t9, $t9, 1

@@ -1,17 +1,18 @@
-extern void func_00245290();
-extern void func_00245C60(int);
-extern void func_00246730(int);
-extern void func_00246EF0(int);
-extern void func_002880C0(int);
-extern void func_0028C6D0(int);
-extern void func_00247530(int);
+/* effectSetBloodColor: a name of ours, the original name is not known */
+extern void Blood00_SetColorKind();
+extern void Blood01_SetColorKind(int);
+extern void Blood02_SetColorKind(int);
+extern void Blood03_SetColorKind(int);
+extern void bloodSetColor(int);
+extern void Blood05_SetColorKind(int);
+extern void FootMark_SetColorKind(int);
 
-void func_0024CF40(int p0) {
-    func_00245290();
-    func_00245C60(p0);
-    func_00246730(p0);
-    func_00246EF0(p0);
-    func_002880C0(p0);
-    func_0028C6D0(p0);
-    func_00247530(p0);
+void effectSetBloodColor(int p0) {
+    Blood00_SetColorKind();
+    Blood01_SetColorKind(p0);
+    Blood02_SetColorKind(p0);
+    Blood03_SetColorKind(p0);
+    bloodSetColor(p0);
+    Blood05_SetColorKind(p0);
+    FootMark_SetColorKind(p0);
 }

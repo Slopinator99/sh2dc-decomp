@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* _mbtowc_r (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib _mbtowc_r (single-byte locale) */

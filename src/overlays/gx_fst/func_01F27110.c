@@ -12,7 +12,7 @@ extern s32 D_01F28020, D_01F28030;
 void sh2gfw_Set_Fogfar(f32);
 void sh2gfw_Set_FogNear(f32);
 void sh2gfw_Set_FogMax(f32);
-s32 func_2C1DF0(f32);
+s32 fptodp(f32);
 void sh2gfw_Set_FogMin(s32);
 s32 sh2gfw_Check_ParallelDemoLight(s32);
 void sh2gfw_Set_PallarelLight(s32 *, s32 *, s32);
@@ -39,7 +39,7 @@ void func_01F27110(f32 a, f32 b) {
     sh2gfw_Set_Fogfar(r1);
     sh2gfw_Set_FogNear(r2);
     sh2gfw_Set_FogMax(r4);
-    sh2gfw_Set_FogMin(func_2C1DF0(r3));
+    sh2gfw_Set_FogMin(fptodp(r3));
     if (sh2gfw_Check_ParallelDemoLight(1) == 0) {
         sh2gfw_Set_PallarelLight(&D_01F28020, &D_01F28030, 1);
     }

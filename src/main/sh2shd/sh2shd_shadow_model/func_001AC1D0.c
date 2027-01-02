@@ -3,7 +3,7 @@
 #include "version.h"
 
 #define NULL ((void *)0)
-s32 func_00192960();
+s32 shadowMakeRefTags();
 s32 sh2shd_add_char_to_kick_packet();
 s32 sh2shd_del_jms_upper_body();
 s32 sh2shd_del_jms_head();
@@ -57,10 +57,10 @@ void make_chara_reftag_pool_and_kick_packet_for_self(void) {
                         break;
                     }
                     temp_a0_2 = (Unk1AC1D0_2 *)*temp_s1;
-                    func_00192960(temp_a0_2, &D_0113684C, temp_a0_2->x80);
+                    shadowMakeRefTags(temp_a0_2, &D_0113684C, temp_a0_2->x80);
                     sh2shd_add_char_to_kick_packet(*temp_s1, &D_01136854);
                 } else if ((temp_a0 >= 0x800) && (temp_a0 < V2001(0x80B, 0x809)) && (D_01136620 == 1) && ((temp_a0_3 = temp_a2->x0C, (temp_a0_3 == 1)) || (temp_a0_3 == 3))) {
-                    func_00192960(temp_a2, &D_0113684C, temp_a2->x80);
+                    shadowMakeRefTags(temp_a2, &D_0113684C, temp_a2->x80);
                     sh2shd_add_char_to_kick_packet(*temp_s1, &D_01136854);
                 }
             }

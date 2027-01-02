@@ -1,1 +1,2 @@
-int func_00244170(void) { return 0; }
+/* dbAlwaysZero: a name of ours, the original name is not known */
+int dbAlwaysZero(void) { return 0; }

@@ -1,4 +1,5 @@
-asm void func_002B49B0(void) {
+/* mpegCopyChromaHalfX: a name of ours, the original name is not known */
+asm void mpegCopyChromaHalfX(void) {
     .set noreorder
     pnor       t9, zero, zero
     psrlh      t9, t9, 15

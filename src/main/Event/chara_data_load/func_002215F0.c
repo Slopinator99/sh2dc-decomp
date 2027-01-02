@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* charaDataRead: a name of ours, the original name is not known */
 /* chara_data_load.c: load a file into the page area and register it */
 typedef struct {
     char *addr;     /* 0x0 */
@@ -6,20 +7,20 @@ typedef struct {
     int flag;       /* 0x8 */
 } LoadSlot;
 int FcGetFileSize(int file);            /* FcGetFileSize */
-char *func_00221750(int size);
+char *charaDataAlloc(int size);
 void CharaDeleteNoUseOne(void);
 void func_00285680(int file, char *addr);
 void FcRead(int file, char *addr);
 extern LoadSlot stage_anim[8];
 
-char *func_002215F0(int file, int mode) {
+char *charaDataRead(int file, int mode) {
     char *p;
     int size;
     int i;
 
     size = (FcGetFileSize(file) + 0x1FFF) & ~0x1FFF;
     while (1) {
-        p = func_00221750(size);
+        p = charaDataAlloc(size);
         if (p != 0) {
             break;
         }

@@ -1,3 +1,4 @@
+/* playerStateClear: a name of ours, the original name is not known */
 #include "sub_character.h"
 extern char D_003FFCB6;
 extern char D_003FFCA7;
@@ -21,7 +22,7 @@ extern int D_003FFC1C;
 extern char D_003FFAAC[];
 void shQzero();
 
-void func_00113B40(void) {
+void playerStateClear(void) {
     D_003FFCB6 = -1;
     D_003FFCA7 = 0;
     D_003FFCA8 = 0;

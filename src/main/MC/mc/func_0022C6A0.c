@@ -39,13 +39,13 @@ extern McCtl D_011F3310;
      /* "*" */
 void mcSetDirName(signed char port);     /* mcSetDirName */
 void mcJoinDirName(signed char port);
-void func_0029B178(char *d, void *s);     /* strcpy */
-void func_002B2BD0(signed char port, int slot, char *name, int mode, int max, McDirEnt *tbl); /* sceMcGetDir */
-void func_002B2FC8(signed char port, int slot, char *path);
+void strcat(char *d, void *s);     /* strcpy */
+void sceMcGetDir(signed char port, int slot, char *name, int mode, int max, McDirEnt *tbl); /* sceMcGetDir */
+void sceMcDelete(signed char port, int slot, char *path);
 void func_002241B0(void);
-void func_00225480(signed char slot);
-void func_00226FF0(signed char slot);
-void func_00224070(void);
+void mcCancelCheckJobs(signed char slot);
+void mcRequestReadInfo(signed char slot);
+void mcFinishJob(void);
 
 void mcJobDeleteDir(void) {
     int r;
@@ -54,9 +54,9 @@ void mcJobDeleteDir(void) {
     case 0:
         D_011F3300->port = D_011F3300->x2B380.port;
         mcSetDirName(D_011F3300->port);
-        func_0029B178(D_011F3300->path, "*");
+        strcat(D_011F3300->path, "*");
         D_011F3300->idx = 0;
-        func_002B2BD0(D_011F3300->slot, 0, D_011F3300->path, 0, 20, D_011F3300->ent);
+        sceMcGetDir(D_011F3300->slot, 0, D_011F3300->path, 0, 20, D_011F3300->ent);
         D_011F3300->step++;
         break;
     case 1:
@@ -79,8 +79,8 @@ void mcJobDeleteDir(void) {
             }
         }
         mcSetDirName(D_011F3300->port);
-        func_0029B178(D_011F3300->path, D_011F3300->ent[D_011F3300->idx].name);
-        func_002B2FC8(D_011F3300->slot, 0, D_011F3300->path);
+        strcat(D_011F3300->path, D_011F3300->ent[D_011F3300->idx].name);
+        sceMcDelete(D_011F3300->slot, 0, D_011F3300->path);
         D_011F3300->step++;
         break;
     case 3:
@@ -97,7 +97,7 @@ void mcJobDeleteDir(void) {
         D_011F3300->path[0] = '/';
         D_011F3300->path[1] = 0;
         mcJoinDirName(D_011F3300->port);
-        func_002B2FC8(D_011F3300->slot, 0, D_011F3300->path);
+        sceMcDelete(D_011F3300->slot, 0, D_011F3300->path);
         D_011F3300->step = 5;
         break;
     case 5:
@@ -105,9 +105,9 @@ void mcJobDeleteDir(void) {
             func_002241B0();
         } else {
             D_011F3310.flag |= 1;
-            func_00225480(D_011F3300->slot);
-            func_00226FF0(D_011F3300->slot);
-            func_00224070();
+            mcCancelCheckJobs(D_011F3300->slot);
+            mcRequestReadInfo(D_011F3300->slot);
+            mcFinishJob();
         }
         break;
     }

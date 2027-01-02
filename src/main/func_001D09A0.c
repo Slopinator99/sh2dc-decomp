@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shPadConvertKey: a name of ours, the original name is not known */
 #include "types.h"
 
 extern s32 D_01180070;
@@ -18,7 +19,7 @@ extern s32 D_011800B8;
 extern s32 D_011800BC;
 extern s32 D_011800C0;
 
-s32 func_001D09A0(s32 key) {
+s32 shPadConvertKey(s32 key) {
     s32 type = D_011800BC;
     s32 sub = D_011800C0;
     s32 r = 0;

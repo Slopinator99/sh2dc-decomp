@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* fflush (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib reent.h / stdio.h (layout as used by this executable) */
@@ -40,15 +41,15 @@ typedef struct __sFILE {
 
 extern struct _reent *D_003AE98C; /* _impure_ptr */
 #define _REENT D_003AE98C
-void func_002968A0(struct _reent *); /* __sinit */
+void __sinit(struct _reent *); /* __sinit */
 #define CHECK_INIT(fp) \
   do { \
     if ((fp)->_data == 0) \
       (fp)->_data = _REENT; \
     if (!(fp)->_data->__sdidinit) \
-      func_002968A0 ((fp)->_data); \
+      __sinit ((fp)->_data); \
   } while (0)
-s32 func_00297350(struct _reent *, s32 (*)(FILE *)); /* _fwalk */
+s32 _fwalk(struct _reent *, s32 (*)(FILE *)); /* _fwalk */
 
 /* newlib fflush (fflush.c) */
 s32 fflush(register FILE *fp)
@@ -57,7 +58,7 @@ s32 fflush(register FILE *fp)
   register s32 n, t;
 
   if (fp == NULL)
-    return (func_00297350 (_REENT, fflush));
+    return (_fwalk (_REENT, fflush));
 
   CHECK_INIT (fp);
 

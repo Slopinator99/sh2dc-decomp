@@ -1,20 +1,21 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sdCallbackThread: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 GetThreadId();
-s32 func_002AB970();
-s32 func_002AC3E0();
-s32 func_002AC478();
-s32 func_002AC890();
+s32 sceSifInitRpc();
+s32 sceSifSetRpcQueue();
+s32 sceSifRegisterRpc();
+s32 sceSifRpcLoop();
 extern s32 D_01F253C0;
-extern s32 func_002BDAA8;
+extern s32 sdCallbackServer;
 
-void func_002BDA40(void) {
+void sdCallbackThread(void) {
     s8 sp[32];
     s8 sp20[80];
 
-    func_002AB970(0);
-    func_002AC3E0(sp, GetThreadId());
-    func_002AC478(sp20, 0x80000704, &func_002BDAA8, &D_01F253C0, 0, 0, sp);
-    func_002AC890(sp);
+    sceSifInitRpc(0);
+    sceSifSetRpcQueue(sp, GetThreadId());
+    sceSifRegisterRpc(sp20, 0x80000704, &sdCallbackServer, &D_01F253C0, 0, 0, sp);
+    sceSifRpcLoop(sp);
 }

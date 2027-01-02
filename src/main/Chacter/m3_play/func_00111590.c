@@ -5,7 +5,7 @@
 s32 player_flg_on();
 s32 player_flg_off();
 s32 james_anim_set();
-s32 func_0010B990();
+s32 playerFindAnimeInfo();
 s32 shCharacterAnimeSpeedAddY_();
 extern s8 *D_003FF780;
 extern s32 D_003FF808;
@@ -23,13 +23,13 @@ void BoatPlayerCheckAnime(void) {
     if (D_0120D724 != 0) {
         switch (D_0120D714) {
         case 0:
-            var_s1 = func_0010B990(0x4E24);
+            var_s1 = playerFindAnimeInfo(0x4E24);
             break;
         case 1:
-            var_s1 = func_0010B990(0x4E25);
+            var_s1 = playerFindAnimeInfo(0x4E25);
             break;
         case 2:
-            var_s1 = func_0010B990(0x4E26);
+            var_s1 = playerFindAnimeInfo(0x4E26);
             break;
         }
         james_anim_set(var_s1, 2, 0xA);

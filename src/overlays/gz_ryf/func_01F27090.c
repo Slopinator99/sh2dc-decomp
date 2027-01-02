@@ -13,7 +13,7 @@ extern Cell D_01F29810[][4];
 void PictureLoadImage(s32, s32, s32, s32);
 void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);
-s32 func_21AFB0(s32);
+s32 memoFindCodeEntry(s32);
 
 /* Draws the four dials (previous, current, next symbol); r is reused for the wrapped index and the cell id. */
 void func_01F27090(void) {
@@ -37,7 +37,7 @@ void func_01F27090(void) {
         if (r < 0) {
             r = 7;
         }
-        r = func_21AFB0(D_01F29680[i][r]);
+        r = memoFindCodeEntry(D_01F29680[i][r]);
         u = (r & 7) << 9;
         w = (r >> 3) * 64 * 16;
         m.x0 = x = D_01F29810[r][i].p[0].x;
@@ -51,7 +51,7 @@ void func_01F27090(void) {
         m.vt1 = w + 0xF0;
         m.status |= 4;
         PictureDraw(&m);
-        r = func_21AFB0(D_01F29680[i][D_1137C4C[i]]);
+        r = memoFindCodeEntry(D_01F29680[i][D_1137C4C[i]]);
         u = (r & 7) << 9;
         w = ((r >> 3) * 64 + 0x10) * 16;
         m.x0 = x = D_01F29810[r][i].p[1].x;
@@ -69,7 +69,7 @@ void func_01F27090(void) {
         if (r >= 8) {
             r = 0;
         }
-        r = func_21AFB0(D_01F29680[i][r]);
+        r = memoFindCodeEntry(D_01F29680[i][r]);
         u = (r & 7) << 9;
         w = ((r >> 3) * 64 + 0x30) * 16;
         m.x0 = x = D_01F29810[r][i].p[2].x;

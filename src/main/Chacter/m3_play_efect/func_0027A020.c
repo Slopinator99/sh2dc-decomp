@@ -4,7 +4,7 @@
 typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
 typedef float sceVu0FVECTOR[4] __attribute__((aligned(16)));
 s32 GetPlayerPartsWorldMatrix();
-s32 func_0024CA30();
+s32 effectSetStep();
 extern SubCharacter *D_003FF780;
 
 void shJamesEffectFoot(s32 arg0) {
@@ -22,5 +22,5 @@ void shJamesEffectFoot(s32 arg0) {
     }
     GetPlayerPartsWorldMatrix(m0, var_a1);
     GetPlayerPartsWorldMatrix(m1, var_s0);
-    func_0024CA30(m0[3], m1[3], arg0, D_003FF780->id);
+    effectSetStep(m0[3], m1[3], arg0, D_003FF780->id);
 }

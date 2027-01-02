@@ -1,8 +1,9 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceGsGetIMR (libgraph): named after the public Sony SDK function that does the same */
 #include "types.h"
 
 s32 GsGetIMR();
-void func_002A85B8(void)
+void sceGsGetIMR(void)
 {
  do { GsGetIMR(); } while (0);
 }

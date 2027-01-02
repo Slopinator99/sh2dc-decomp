@@ -1,3 +1,4 @@
+/* filterSetFadeParams: a name of ours, the original name is not known */
 typedef struct S {
     char pad[0xB];
     char bB;
@@ -11,7 +12,7 @@ extern int D_0064F9BC;
 
 S *sh2gfw_Get_FilterCommandParams(void);
 
-void func_00180E90(char a0, char a1) {
+void filterSetFadeParams(char a0, char a1) {
     S *p = sh2gfw_Get_FilterCommandParams();
 
     D_0064F9B0 = 3;

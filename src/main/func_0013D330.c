@@ -1,1 +1,2 @@
-void func_0013D330(void) {}
+/* emptyStub13D0: a name of ours, the original name is not known */
+void emptyStub13D0(void) {}

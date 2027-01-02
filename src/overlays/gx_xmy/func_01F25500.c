@@ -6,7 +6,7 @@
 typedef struct { __int128 v; } Q16;
 void CharaAdminPlayableDisplay();
 void shCharacterPlayerModelToDrama();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void shCharacter_Manage_Delete();
 void shCharacterPlayerModelToPlayable();
@@ -31,7 +31,7 @@ s32 func_01F25500(void) {
         D_01F27114 = *(s32 *)0x01F27298;
         CharaAdminPlayableDisplay(0);
         shCharacterPlayerModelToDrama();
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F27110) != 0) {
@@ -40,7 +40,7 @@ s32 func_01F25500(void) {
         break;
     case 0xD:
         shCharacter_Manage_Delete(0, 0x106, 0);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         src = &D_01F27140;
         pq = &q;

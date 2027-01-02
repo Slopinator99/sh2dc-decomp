@@ -2,7 +2,7 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u128 q; } V; extern V D_002D4800, D_002D4810; extern s8 D_0058B580[0x19000]; extern s8 *D_005A4580, *D_005A4584; extern u64 *D_0064D810, *D_005A4588;
-void func_002A9918(void *, void *); void func_002A9A58(void *, void *); void spkStartPacketS(s8 *); void spkOpenGiftagS(V *); void func_001763B0(void); s8 *func_00176490(void); void spkOpenDGiftagS(u64, u64); void func_001764D0(s8 *, s32);
+void SyncDCache(void *, void *); void InvalidDCache(void *, void *); void spkStartPacketS(s8 *); void spkOpenGiftagS(V *); void packetCloseGifTag(void); s8 *packetCloseDmaTag(void); void spkOpenDGiftagS(u64, u64); void packetLinkTag(s8 *, s32);
 #pragma opt_common_subs off
 #pragma opt_propagation off
 static inline void PK(u64 x) {
@@ -23,8 +23,8 @@ void fog_set_defpacket(void) {
 
     gt = D_002D4800;
     gt2 = D_002D4810;
-    func_002A9918(D_0058B580, D_0058B580 + (n = 0x19000));
-    func_002A9A58(D_0058B580, &D_005A4580);
+    SyncDCache(D_0058B580, D_0058B580 + (n = 0x19000));
+    InvalidDCache(D_0058B580, &D_005A4580);
     q = D_0058B580;
     for (i = 0; i < 700; i++) {
         spkStartPacketS(q);
@@ -34,8 +34,8 @@ void fog_set_defpacket(void) {
         D_0064D810 += 2;
         PK(0x3F80000000808080);
         D_0064D810 += 10;
-        func_001763B0();
-        q = func_00176490();
+        packetCloseGifTag();
+        q = packetCloseDmaTag();
     }
     D_005A4584 = q;
     spkStartPacketS(q);
@@ -46,8 +46,8 @@ void fog_set_defpacket(void) {
     PK(0x00FFFFFF70007000);
     D_0064D810 += 1;
     PK(0x00FFFFFF90009000);
-    func_001763B0();
-    q = func_00176490();
+    packetCloseGifTag();
+    q = packetCloseDmaTag();
     D_005A4580 = q;
     spkStartPacketS(q);
     spkOpenDGiftagS(0x1000000000008000, 0xE);
@@ -63,8 +63,8 @@ void fog_set_defpacket(void) {
     PK(r);
     }
     PK(0x4E);
-    func_001763B0();
-    q = func_00176490();
+    packetCloseGifTag();
+    q = packetCloseDmaTag();
     q2 = q;
     spkStartPacketS(q);
     spkOpenDGiftagS(0x1000000000000000, 0xE);
@@ -78,7 +78,7 @@ void fog_set_defpacket(void) {
     PK(0x14);
     PK(0x50000);
     PK(0x47);
-    func_001763B0();
-    func_00176490();
-    func_001764D0(q2, 1);
+    packetCloseGifTag();
+    packetCloseDmaTag();
+    packetLinkTag(q2, 1);
 }

@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __swsetup (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib reent.h / stdio.h (layout as used by this executable) */
@@ -40,13 +41,13 @@ typedef struct __sFILE {
 
 extern struct _reent *D_003AE98C; /* _impure_ptr */
 #define _REENT D_003AE98C
-void func_002968A0(struct _reent *); /* __sinit */
+void __sinit(struct _reent *); /* __sinit */
 #define CHECK_INIT(fp) \
   do { \
     if ((fp)->_data == 0) \
       (fp)->_data = _REENT; \
     if (!(fp)->_data->__sdidinit) \
-      func_002968A0 ((fp)->_data); \
+      __sinit ((fp)->_data); \
   } while (0)
 void _free_r(struct _reent *, void *); /* _free_r */
 void __smakebuf(FILE *);                  /* __smakebuf */

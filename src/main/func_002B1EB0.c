@@ -1,10 +1,11 @@
 /* CC: ee-gcc -O2 -G8 */
+/* Exit (kernel): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002A8C40(s32);
-s32 func_002B1E00();
+s32 _Exit(s32);
+s32 TerminateLibrary();
 
-void func_002B1EB0(s32 arg0) {
-    func_002B1E00();
-    func_002A8C40(arg0);
+void Exit(s32 arg0) {
+    TerminateLibrary();
+    _Exit(arg0);
 }

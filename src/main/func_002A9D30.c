@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* alarmPatchCopyWords: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_002A9D30(s32 *arg0, s32 *arg1, u32 arg2) {
+s32 alarmPatchCopyWords(s32 *arg0, s32 *arg1, u32 arg2) {
     s32 *var_a0;
     s32 *var_a1;
     s32 temp_v1;

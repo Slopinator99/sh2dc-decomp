@@ -6,10 +6,10 @@
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 void FcRead();
 void CharaDataLoadDemo();
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void shCharacterPlayerModelToPlayable();
 void shCharacter_Manage_Delete();
@@ -39,10 +39,10 @@ s32 func_01F25500(void) {
         b = &D_127AA80;
         FcRead(&D_3D3010, b);
         CharaDataLoadDemo(&D_01F26750, 0);
-        *(s32 *)0x01F26B80 = func_2215F0(&D_3D3018, 0x200);
+        *(s32 *)0x01F26B80 = charaDataRead(&D_3D3018, 0x200);
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F26720) != 0) {
@@ -51,7 +51,7 @@ s32 func_01F25500(void) {
         break;
     case 0xD:
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         shCharacter_Manage_Delete(0, 0x102, 0);
         shCharacter_Manage_Delete(0, 0x108, 0);

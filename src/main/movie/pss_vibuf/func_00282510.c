@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 func_001E9DF0();
+s32 shSemaSignal();
 s32 WaitSema();
 
 /* What the code shows of this data; names of the fields are ours. */
@@ -47,5 +47,5 @@ void viBufBeginPut(Unk282510 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) 
         *arg3 = arg0->x00;
         *temp_s0 = temp_a0 - (arg0->x18 - temp_hi);
     }
-    func_001E9DF0(arg0->x40, temp_a1, temp_a2, temp_a3);
+    shSemaSignal(arg0->x40, temp_a1, temp_a2, temp_a3);
 }

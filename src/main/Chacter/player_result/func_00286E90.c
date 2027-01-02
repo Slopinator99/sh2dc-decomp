@@ -2,10 +2,10 @@
 #include "types.h"
 
 s32 GameCalcRankSaveCount();
-s32 func_00286950();
-s32 func_002869E0();
+s32 rankPointsEnding();
+s32 rankPointsDifficulty();
 s32 GameCalcRankItemGet();
-s32 func_00286A90();
+s32 rankPointsItems();
 s32 GameCalcRankKillByShot();
 s32 GameCalcRankKillByFight();
 s32 GameCalcRankClearTime();
@@ -28,10 +28,10 @@ s32 GameCalcRankTotal(void)
   s32 temp_s0_8;
   s32 temp_s0_9;
   temp_s0_2 = GameCalcRankSaveCount();
-  temp_s0_3 = inline_fn(temp_s0_2, func_00286950());
-  temp_s0_4 = inline_fn(func_002869E0(), temp_s0_3);
+  temp_s0_3 = inline_fn(temp_s0_2, rankPointsEnding());
+  temp_s0_4 = inline_fn(rankPointsDifficulty(), temp_s0_3);
   temp_s0_5 = inline_fn(GameCalcRankItemGet(), temp_s0_4);
-  temp_s0_6 = inline_fn(func_00286A90(), temp_s0_5);
+  temp_s0_6 = inline_fn(rankPointsItems(), temp_s0_5);
   temp_s0_7 = inline_fn(GameCalcRankKillByShot(), temp_s0_6);
   temp_s0_8 = inline_fn(GameCalcRankKillByFight(), temp_s0_7);
   temp_s0_9 = inline_fn(GameCalcRankClearTime(), temp_s0_8);

@@ -5,7 +5,7 @@
 #include "common.h"
 
 void ClearWeights(void *p);
-void func_001EA410();
+void wrapPrintf();
 
 static int DataId(void *p) { return S32(p, 0); }
 
@@ -40,12 +40,12 @@ void ClusterAnimeSet(void *ca, void *data) {
     }
     id = DataId(data);
     if (id != 0x29843918 && id != 0x29853918) {
-        func_001EA410("ClusterAnimeSet: illegal data\n");
+        wrapPrintf("ClusterAnimeSet: illegal data\n");
         return;
     }
     id = NClusters(data);
     if (id != U8(ca, 5)) {
-        func_001EA410("ClusterAnimeSet: n_clusters mismatch\n");
+        wrapPrintf("ClusterAnimeSet: n_clusters mismatch\n");
         return;
     }
     S32(ca, 0) = (int)data;

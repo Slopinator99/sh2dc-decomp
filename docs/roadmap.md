@@ -83,8 +83,9 @@ Can run next to stage 2, because typing a table usually settles its struct.
 2. **Raw offsets to fields** in the files that use `M2C_FIELD`.
    State 2027-01-02: done for `M2C_FIELD`. 143 files have a struct of their own with fields `xNN`.
 3. **Names:** 2,057 main functions have no original name. Use the beta symbols where they fit; any name of our own is marked as ours.
-   State 2027-01-02: every name the beta gives is used in the code.
+   State 2027-01-02: done. Every main function has a name; 1,230 are ours and marked (`config/ntsc-u/own_names.txt`).
 4. **Overlay duplicates:** functions that are the same in several overlays come from one shared file where the match allows it.
+   State 2027-01-02: done for the seven groups worth it (`include/overlay_shared/`); the rest are functions of a few instructions.
 
 Done when no file needs `M2C_FIELD` and every function has an original name, or one of ours, or a note that its purpose is unknown.
 

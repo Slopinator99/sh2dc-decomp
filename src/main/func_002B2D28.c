@@ -1,11 +1,12 @@
 /* CC: ee-gcc -O2 -G8 */
+/* mcStoreCurrentDir: a name of ours, the original name is not known */
 extern char D_01F22C00[];
 unsigned int strlen(const char *);
 void *func_002984B8(void *, const void *, unsigned int);
 
 #define UNCACHED(p) ((char *)((unsigned int)(p) | 0x20000000))
 
-void func_002B2D28(char *buf)
+void mcStoreCurrentDir(char *buf)
 {
     unsigned int n;
 

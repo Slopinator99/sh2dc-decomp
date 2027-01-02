@@ -1,8 +1,9 @@
+/* gameIsPauseBlocked: a name of ours, the original name is not known */
 extern int D_01137730;
 extern int D_003FF780;
-int func_001ED6D0();
+int gameIsSoundBusy();
 
-int func_001ED710(void) {
+int gameIsPauseBlocked(void) {
     int v0;
     int t1;
     int t2;
@@ -21,7 +22,7 @@ L001ED734:
     v0 = 2;
     goto L001ED784;
 L001ED760:
-    c1 = func_001ED6D0(38);
+    c1 = gameIsSoundBusy(38);
     if (c1 == 0) goto L001ED780;
     v0 = 3;
     goto L001ED784;

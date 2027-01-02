@@ -1,8 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceDeci2Open (libdeci2): named after the public Sony SDK function that does the same */
 struct P { int a; int b; int c; void *d; };
 extern char D_01F1DC70[];
 int Deci2Call(int, struct P *);
-int func_002AA1B0(unsigned short a, int b, int c)
+int sceDeci2Open(unsigned short a, int b, int c)
 {
     struct P p;
 

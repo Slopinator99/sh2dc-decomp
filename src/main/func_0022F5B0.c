@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcReadIconFiles: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -10,7 +11,7 @@ extern W *D_011F3300;
 extern s32 D_0137AE80;
 extern s32 D_0138EE80;
 
-void func_0022F5B0(void) {
+void mcReadIconFiles(void) {
     D_011F3300->a = FcRead(&D_003D25E8, (s8 *)&D_0137AE80);
     D_011F3300->b = FcRead(&D_003D25F0, (s8 *)&D_0138EE80);
 }

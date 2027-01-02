@@ -6,7 +6,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern EnLOCAL_DATA D_00588F10[]; extern s32 D_0058B2DC, D_0058B334;
-void func_0016D3C0(EnLOCAL_DATA *, s32); void enAnimePause(EnLOCAL_DATA *); void enFlagSetDead(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagResetMoved(EnLOCAL_DATA *); void fogEraseObj(s64); void enEfctSetTYU2D(f32 *, f32 *); void enDeleteCharacter(EnLOCAL_DATA *);
+void enTYUSetAnime(EnLOCAL_DATA *, s32); void enAnimePause(EnLOCAL_DATA *); void enFlagSetDead(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagResetMoved(EnLOCAL_DATA *); void fogEraseObj(s64); void enEfctSetTYU2D(f32 *, f32 *); void enDeleteCharacter(EnLOCAL_DATA *);
 static inline void cpv(register f32 *d, register f32 *s) {
     asm {
         ASM_NOREORDER
@@ -24,7 +24,7 @@ void enTYUCtrlDead(EnLOCAL_DATA *dp) {
 #ifdef VERSION_2001
         enAnimePause(dp);
 #else
-        func_0016D3C0(dp, 0);
+        enTYUSetAnime(dp, 0);
 #endif
 
         enFlagSetDead(dp);

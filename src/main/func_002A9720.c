@@ -1,6 +1,7 @@
+/* sbrk (libc-glue): named after the public library source */
 void __errno(void);
 void EndOfHeap(void);
-asm void func_002A9720(void) {
+asm void sbrk(void) {
     addiu $sp, $sp, -0x40
     sd $ra, 0x30($sp)
     sd $s2, 0x20($sp)

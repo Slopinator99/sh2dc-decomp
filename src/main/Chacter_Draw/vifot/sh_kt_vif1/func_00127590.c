@@ -2,9 +2,9 @@
 extern int vif1_work;
 
 void memset(int *, int, int);
-int func_002A69D8(int);
+int sceDmaGetChan(int);
 
 void ktVif1Init(void) {
     memset(&vif1_work, 0, 4);
-    vif1_work = func_002A69D8(1);
+    vif1_work = sceDmaGetChan(1);
 }

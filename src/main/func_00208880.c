@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* cartridgeSetTask: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -12,11 +13,11 @@ f32 vwVectorToAngle(f32 *, f32 *);
 s32 vwRotMatrixYXZ();
 int RoomNameJms(void);
 float shGetFPS(void);
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 extern s32 EFCTCartridgeDischarge;
 
 typedef int u128 __attribute__((mode(TI)));
-void func_00208880(s32 arg0) {
+void cartridgeSetTask(s32 arg0) {
     VuVec sp30;
     float sp40[16] __attribute__((aligned(16)));
     VuVec sp80;
@@ -79,7 +80,7 @@ void func_00208880(s32 arg0) {
         vuUnitMatrix(sp40);
         vwRotMatrixYXZ(sp30, sp40);
         vuApplyMatrix((s8 *)(temp_v0 + 0x50), sp40, spB0);
-        *(s32 *)((s8 *)temp_v0 + 0x84) = func_002C1C60(2.0f * shGetFPS());
+        *(s32 *)((s8 *)temp_v0 + 0x84) = fptosi(2.0f * shGetFPS());
         *(s32 *)((s8 *)temp_v0 + 0x88) = 1;
         *(s32 *)((s8 *)temp_v0 + 0x80) = arg0;
         temp_v0_2 = RoomNameJms();

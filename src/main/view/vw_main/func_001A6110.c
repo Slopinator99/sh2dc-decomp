@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 vbInitCoordinate();
-s32 func_0019D390();
+s32 cameraSetViewMatrix();
 s32 vwSetViewInfo();
 extern s32 D_010F6DD0;
 extern s32 D_010F6E40;
@@ -25,6 +25,6 @@ void vwInitViewInfo(void) {
     vbInitCoordinate(0, &D_01101A10);
     *(__int128 *)&sp10 = 0;
     sp10.y = D_010F6FAC;
-    func_0019D390(&D_010F6DD0, &D_010F6E40, &sp10);
+    cameraSetViewMatrix(&D_010F6DD0, &D_010F6E40, &sp10);
     vwSetViewInfo();
 }

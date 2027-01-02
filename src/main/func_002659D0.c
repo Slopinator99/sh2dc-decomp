@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* loadUnitSwap: a name of ours, the original name is not known */
 typedef struct { int n; int pad; char *buf; } Buf;
 typedef struct { int a; unsigned short b; unsigned short idx; int c; } Key;
 void UtilMemSwap(char *, char *, int);
 
-void func_002659D0(Buf *arg0, Buf *arg1, Key *arg2, Key *arg3) {
+void loadUnitSwap(Buf *arg0, Buf *arg1, Key *arg2, Key *arg3) {
     int n = arg0->n;
     char *p = arg0->buf;
     char *q = arg1->buf;

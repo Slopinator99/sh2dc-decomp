@@ -1,13 +1,14 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sioPutchar: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_002AA8B0();
+s32 sioPutByte();
 
-void func_002AA998(s32 arg0) {
+void sioPutchar(s32 arg0) {
     if (arg0 == 0xA) {
-        func_002AA8B0(0xD);
-        func_002AA8B0(0xA);
+        sioPutByte(0xD);
+        sioPutByte(0xA);
         return;
     }
-    func_002AA8B0();
+    sioPutByte();
 }

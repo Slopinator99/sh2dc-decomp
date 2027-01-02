@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+/* alarmSetCompare: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct { u16 target; u16 start; s32 id; void *func; void *arg; s32 gp; } Alarm;
@@ -8,4 +9,4 @@ extern s32 D_80076700; extern u64 D_80076708; extern Entry D_80076710[6]; extern
 #define T3_MODE (*(volatile u32 *)0xB0001810)
 #define T3_COMP (*(volatile u32 *)0xB0001820)
 s32 func_00076038(s32, s32); s32 func_00076058(s32, s32); void func_00076460(s32); void func_00076680();
-void func_003B0E58(s32 a) { T3_COMP = a; __asm__ volatile("sync"); T3_MODE = 0x583; }
+void alarmSetCompare(s32 a) { T3_COMP = a; __asm__ volatile("sync"); T3_MODE = 0x583; }

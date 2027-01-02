@@ -1,7 +1,8 @@
+/* effectClearBloodPools: a name of ours, the original name is not known */
 int Object_Group_InstanceTable_DesignateClassDescriptorAttach_Initialize();
 int HH_Effect_Object_Infomeation_Get();
 
-void func_0024CFC0(void) {
+void effectClearBloodPools(void) {
     int r1;
     
     r1 = HH_Effect_Object_Infomeation_Get();

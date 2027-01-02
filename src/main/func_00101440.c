@@ -1,7 +1,8 @@
+/* animeNormalizeGetLength: a name of ours, the original name is not known */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-void func_00101410(void);
+void animeNormalizeXYZ(void);
 void fabsf(void);
-asm void func_00101440(void) {
+asm void animeNormalizeGetLength(void) {
     addiu $sp, $sp, -128
     sq $ra, 0x20($sp)
     sq $s0, 0x10($sp)
@@ -10,7 +11,7 @@ asm void func_00101440(void) {
     paddub $s0, $a1, $zero
     addiu $a0, $sp, 0x50
     paddub $a1, $v0, $zero
-    jal func_00101410
+    jal animeNormalizeXYZ
     nop
     lwc1 $f0, 0x50($sp)
     swc1 $f0, 0x0($s0)
@@ -183,7 +184,7 @@ asm void func_00101440(void) {
     sw $zero, 0x34($sp)
     addiu $a0, $sp, 0x60
     addiu $a1, $sp, 0x30
-    jal func_00101410
+    jal animeNormalizeXYZ
     nop
     lwc1 $f0, 0x60($sp)
     swc1 $f0, 0x10($s0)
@@ -201,7 +202,7 @@ asm void func_00101440(void) {
     vopmsub.xyz $vf4, $vf6, $vf5
     sqc2 $vf4, 0x0($a1)
     addiu $a0, $sp, 0x70
-    jal func_00101410
+    jal animeNormalizeXYZ
     nop
     lwc1 $f0, 0x70($sp)
     swc1 $f0, 0x20($s0)

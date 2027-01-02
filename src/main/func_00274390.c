@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* dropShadowAdjustLight: a name of ours, the original name is not known */
 typedef struct {
     char pad0[0x20];
     float f20; /* 0x20 */
@@ -13,7 +14,7 @@ typedef struct {
     int b;  /* 0x08 */
 } Out2;
 
-void func_00274390(Obj *o, Out2 *q, float *out, int kind, int id) {
+void dropShadowAdjustLight(Obj *o, Out2 *q, float *out, int kind, int id) {
     switch (kind) {
     case 1:
         if ((unsigned int)(id - 10) <= 4 && o->id == 0x107) {

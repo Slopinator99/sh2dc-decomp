@@ -2,11 +2,11 @@
 #pragma opt_common_subs on
 #include "types.h"
 
-s32 func_0013D380();
-s32 func_001D0710();
+s32 emptyStub13D5();
+s32 padAlwaysZero1D0710();
 s32 sh2gfw_EnQue_spkTexture();
-s32 func_001EA410();
-s32 func_001EB250();
+s32 wrapPrintf();
+s32 dbGetSysPadPort();
 s32 sh2gfw_Init_NoSortPkbuf();
 s32 Init_Vu04SemiTrans();
 s32 sh2gfw_Draw_SemiTexUsing();
@@ -27,18 +27,18 @@ s32 sh2gfw_Draw_SemiTransBG(void) {
 
     temp_v0 = Check_UseTransTex();
     if (temp_v0 & 1) {
-        func_001EA410("Global_Semitrans Used!\n");
+        wrapPrintf("Global_Semitrans Used!\n");
         sh2gfw_EnQue_spkTexture(D_00E754A0, sp48, sp4C);
     }
     if (temp_v0 & 2) {
         if (D_00E82D78 != 0) {
             sh2gfw_EnQue_spkTexture(D_00E82D78, sp48, sp4C);
-        } else if ((func_001D0710(D_00E82D78) == 2) || (func_001D0710() == 3)) {
+        } else if ((padAlwaysZero1D0710(D_00E82D78) == 2) || (padAlwaysZero1D0710() == 3)) {
             sprintf(sp30, "%s", "No SemiTex!");
-            func_001EB250(sp30, 8, 0x42);
+            dbGetSysPadPort(sp30, 8, 0x42);
         }
     }
-    func_0013D380(*(volatile s32 *)0x10000000, 4);
+    emptyStub13D5(*(volatile s32 *)0x10000000, 4);
     if (temp_v0 != 0) {
         Init_Vu04SemiTrans(0);
         sh2gfw_Init_NoSortPkbuf();
@@ -51,6 +51,6 @@ s32 sh2gfw_Draw_SemiTransBG(void) {
             var_s1 += 1;
         }
     }
-    func_0013D380(*(volatile s32 *)0x10000000, 5);
+    emptyStub13D5(*(volatile s32 *)0x10000000, 5);
     return temp_v0;
 }

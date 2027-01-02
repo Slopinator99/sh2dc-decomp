@@ -1,19 +1,20 @@
+/* threadVbeMain: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 fsSync();
 s32 shSyncVEnd();
-s32 func_001E9DF0();
-s32 func_001EA040();
+s32 shSemaSignal();
+s32 shSemaWakeAll();
 s32 WaitSema();
 extern s32 D_00366408;
 
-void func_001C8CB0(s32 arg0) {
+void threadVbeMain(s32 arg0) {
     s32 var_s0;
 
     if (arg0 != -1) {
-        func_001E9DF0(WaitSema());
+        shSemaSignal(WaitSema());
     }
-    func_001EA040(D_00366408);
+    shSemaWakeAll(D_00366408);
     var_s0 = 0;
 loop_3:
     var_s0 += 1;

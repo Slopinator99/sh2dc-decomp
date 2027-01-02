@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcRequestCheckAll: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     signed char kind; /* 0x0 */
@@ -15,9 +16,9 @@ typedef struct {
     short x2B4E6;      /* 0x2B4E6 */
 } McWork;
 extern McWork *D_011F3300;
-void func_00225270(int a, signed char id, int b);
+void mcPushJob(int a, signed char id, int b);
 
-void func_00225370(void) {
+void mcRequestCheckAll(void) {
     McWork *w;
     int i;
     int found[2];
@@ -32,9 +33,9 @@ void func_00225370(void) {
         }
     }
     if (found[0] == 0) {
-        func_00225270(1, 0, 0);
+        mcPushJob(1, 0, 0);
     }
     if (found[1] == 0) {
-        func_00225270(1, 1, 0);
+        mcPushJob(1, 1, 0);
     }
 }

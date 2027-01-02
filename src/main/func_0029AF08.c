@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sprintf (newlib): named after the public library source */
 #include "types.h"
 
 typedef char *va_list;

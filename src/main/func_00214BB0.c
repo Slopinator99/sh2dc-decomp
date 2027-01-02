@@ -1,8 +1,9 @@
+/* rainDeleteTasks: a name of ours, the original name is not known */
 extern int D_010F6C00;
 int shTSKDelTask();
 int shTSKSearchTaskWithAtr();
 
-void func_00214BB0(void) {
+void rainDeleteTasks(void) {
     int a0;
     int s0;
     int t1;

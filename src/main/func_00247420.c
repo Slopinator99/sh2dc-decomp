@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* FootMark_Main: a name of ours, the original name is not known */
 typedef struct {
     int active;            /* 0x00 */
     char pad4[0xC];
@@ -9,20 +10,20 @@ typedef struct {
     char pad0[0x34];
     float alpha;           /* 0x34 */
 } ObjDraw;
-void func_00246F60();
-void func_00246FA0();
+void FootMark_Initialize();
+void FootMark_Draw();
 
-unsigned int func_00247420(void *pBlock, ObjDraw *d) {
+unsigned int FootMark_Main(void *pBlock, ObjDraw *d) {
     unsigned int r = 1;
     ObjWork *w = pBlock;
 
     switch (w->step) {
     case 0:
-        func_00246F60();
+        FootMark_Initialize();
         w->step = r;
         break;
     case 1:
-        func_00246FA0();
+        FootMark_Draw();
         w->time += 0.033333335f;
         if (!(w->time <= 10.0f)) {
             d->alpha -= 0.01f;

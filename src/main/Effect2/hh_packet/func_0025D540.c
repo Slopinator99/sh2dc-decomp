@@ -2,20 +2,20 @@
 #include "types.h"
 
 s32 d1cSend();
-s32 func_0025D140();
-s32 func_002BCA20();
-s32 func_002BCBD8();
-s32 func_002BCC88();
+s32 packetQueue_QueueObject_deQueue();
+s32 sceVif1PkTerminate();
+s32 sceVif1PkEnd();
+s32 sceVif1PkCloseDirectCode();
 extern s32 D_0039DF00;
 extern s32 pQueue;
 
 void HH_Vif1Packet_Send(void) {
     s32 sp1C;
 
-    func_002BCC88(&pQueue);
-    func_002BCBD8(&pQueue, 0);
-    func_002BCA20(&pQueue);
-    while (func_0025D140(D_0039DF00, &sp1C) != 0) {
+    sceVif1PkCloseDirectCode(&pQueue);
+    sceVif1PkEnd(&pQueue, 0);
+    sceVif1PkTerminate(&pQueue);
+    while (packetQueue_QueueObject_deQueue(D_0039DF00, &sp1C) != 0) {
         d1cSend(sp1C);
     }
 }

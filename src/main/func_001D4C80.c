@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mapGetPlayerPos: a name of ours, the original name is not known */
 #include "version.h"
 #include "sub_character.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
@@ -10,7 +11,7 @@ typedef struct { s32 a; f32 x, y; } Tb; extern SubCharacter *D_003FF780; extern 
 #define FIRST_USA
 #endif
 #define T D_00367010
-void func_001D4C80(f32 *px, f32 *py) { SubCharacter *p; s32 r; r = RoomNameJms(); p = P; switch (RoomNameJms()) {
+void mapGetPlayerPos(f32 *px, f32 *py) { SubCharacter *p; s32 r; r = RoomNameJms(); p = P; switch (RoomNameJms()) {
 #ifndef FIRST_USA
 case 186: case 187: case 188: case 189:
 #endif

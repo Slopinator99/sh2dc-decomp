@@ -10,8 +10,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 typedef struct { __int128 v; } Q16;
 typedef union { Q16 q; f32 f[4]; } V4;
 extern s32 D_01F26708;
@@ -26,7 +26,7 @@ extern V4 D_01F263B0;
 extern s32 D_01F263E0;
 extern V4 D_01F263F0;
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void shCharacter_Manage_Delete(s32, s32, s32);
 s32 DramaDemoMain(s32 *);
 void shCharacterSetPosAfterDemo(s32, s32 *, f32);
@@ -46,7 +46,7 @@ s32 func_01F25A40(void) {
     case 0:
         D_01F265F4 = D_01F26708;
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         shCharacter_Manage_Delete(0, 0x108, 0);
         ST(0x16);
     case 0x16:
@@ -63,14 +63,14 @@ s32 func_01F25A40(void) {
         shCharacterHumanEDIAnimeSetP(CharaAdminReCreate(0x108, 0, 0, &D_01F26380, pv, 0), 0x12C2);
         shCharacterObjectAnimeSetP(CharaAdminReCreate(0x42E, 0, 0, &D_01F263C0, &v, 0), V2001(0x282D, 0x280A));
 #ifndef VERSION_2001
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
 #endif
         CharaAdminReCreate(0x431, 0, 0, &D_01F263A0, &D_01F263B0, 0);
         CharaAdminReCreate(0x42F, 0, 0, &D_01F263E0, &D_01F263F0, 0);
         CharaAdminPlayableDisplay(0xF);
         shCharacterPlayerModelToPlayable();
 #ifdef VERSION_2001
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
 #endif
         vcReturnPreAutoCamWork(1);
         return 1;

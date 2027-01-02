@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_002A9718(void)
+/* lseek (libc-glue): named after the public library source */
+int lseek(void)
 {
     return -1;
 }

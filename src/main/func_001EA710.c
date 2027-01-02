@@ -1,8 +1,9 @@
+/* itemLoadFontPicture: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 shQzero();
 s32 PictureLoadImage();
-s32 func_001EC130();
+s32 gameGetReadBuffer();
 extern s32 D_01181290;
 extern s32 D_01181294;
 extern s32 D_01181298;
@@ -14,10 +15,10 @@ extern s8 D_011812C3;
 extern u8 D_011812C4;
 extern s16 D_011812D2;
 
-void func_001EA710(void) {
-    PictureLoadImage(func_001EC130(), 0, -1, -1);
+void itemLoadFontPicture(void) {
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero(&D_01181290, 0x44);
-    D_01181290 = func_001EC130();
+    D_01181290 = gameGetReadBuffer();
     D_01181294 = -1;
     D_01181298 = -1;
     D_011812D2 |= 1;

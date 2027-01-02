@@ -7,7 +7,7 @@ typedef struct {
     unsigned char x1;
     unsigned char z1;
 } KeyArea;
-int func_001D1100();
+int shPadGetTrigger();
 void SeCall(int a, int b, float c);
 extern KeyArea D_0037E850[];
 extern unsigned int D_011377C8;
@@ -48,7 +48,7 @@ int EvProgBoxWithKeyCursor(void) {
         i++;
         asm { nop }
     }
-    if (func_001D1100(0, 0x10000000000000LL) == 0) {
+    if (shPadGetTrigger(0, 0x10000000000000LL) == 0) {
         return 1;
     }
     if (!((D_011377C8 >> 5) & 1)) {

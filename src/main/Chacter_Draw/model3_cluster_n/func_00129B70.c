@@ -10,9 +10,9 @@ void *ktVif0PkBufNext(void);
 void MakeTransferDefaultClusterNodesPacket(void *, DefaultClusterNode *, s32);
 void ktVif0Send(void *, s32);
 void ktVif0Wait2(void);
-s8 *func_002A69D8(s32);
-void func_002A6E00(void *, s32, s32);
-s32 func_002A7278(void *, s32, s32);
+s8 *sceDmaGetChan(s32);
+void sceDmaSendN(void *, s32, s32);
+s32 sceDmaSync(void *, s32, s32);
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x80];
@@ -39,16 +39,16 @@ void TransferDefaultClusterNodes(Model *m) {
         MakeTransferDefaultClusterNodesPacket(d, (DefaultClusterNode *)(src + i * 6), c);
         ktVif0Send(d, 1);
         ktVif0Wait2();
-        d = (Unk129B70 *)func_002A69D8(9);
+        d = (Unk129B70 *)sceDmaGetChan(9);
         d->x80 = q;
-        func_002A6E00(d, 0x11004000, c);
-        while (func_002A7278(d, 0, 0) != 0) {
+        sceDmaSendN(d, 0x11004000, c);
+        while (sceDmaSync(d, 0, 0) != 0) {
         }
         if (i >= 0x300) {
-            d = (Unk129B70 *)func_002A69D8(8);
+            d = (Unk129B70 *)sceDmaGetChan(8);
             d->x80 = q;
-            func_002A6E00(d, (s32)(buf + i * 16), c);
-            while (func_002A7278(d, 0, 0) != 0) {
+            sceDmaSendN(d, (s32)(buf + i * 16), c);
+            while (sceDmaSync(d, 0, 0) != 0) {
             }
         }
         i += c;

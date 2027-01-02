@@ -3,7 +3,7 @@
 #include "version.h"
 
 #define NULL ((void *)0)
-s32 func_00192960();
+s32 shadowMakeRefTags();
 s32 sh2shd_make_reftag_pool_char_p_maria();
 s32 sh2shd_add_char_to_kick_packet();
 extern s16 D_01136620;
@@ -48,7 +48,7 @@ block_8:
                         } else
 #endif
 {
-                            func_00192960(temp_a0, &D_0113684C, temp_a0->x80);
+                            shadowMakeRefTags(temp_a0, &D_0113684C, temp_a0->x80);
                         }
                         sh2shd_add_char_to_kick_packet(*temp_s1, &D_01136854);
                     }

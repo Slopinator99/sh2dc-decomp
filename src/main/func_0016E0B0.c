@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enTY3UpdateSway: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -9,7 +10,7 @@ f32 shAngleRegulate(f32);
 f32 shSway1f(f32, f32);
 typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; s8 p38[0x28]; s8 x60[0x10]; } S1;
 typedef struct { s8 p0[0x8]; s8 x8; s8 p9[0x17]; S1 *x20; s8 p24[0x9C]; s8 xC0[0x10]; f32 xD0; f32 xD4; f32 xD8; f32 xDC; s8 pE0[0x8]; f32 xE8; } Arg0;
-void func_0016E0B0(Arg0 *arg0) {
+void enTY3UpdateSway(Arg0 *arg0) {
     VuVec sp20;
     s32 temp_v1;
 

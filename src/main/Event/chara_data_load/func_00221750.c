@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* charaDataAlloc: a name of ours, the original name is not known */
 /* chara_data_load.c: block allocator over the 8 KB-page use map (chara_data_use) */
 extern unsigned char chara_data_use[0x400];
 extern char *D_011F32C8;
 
-char *func_00221750(int size) {
+char *charaDataAlloc(int size) {
     int i;
     int j;
 

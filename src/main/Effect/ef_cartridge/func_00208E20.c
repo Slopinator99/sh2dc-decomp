@@ -9,7 +9,7 @@ f32 shRandF(void);
 f32 vwVectorToAngle(f32 *, f32 *);
 void vwRotMatrixYXZ(void *, void *);
 f32 shGetFPS(void);
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 s8 *shTSKSetTask(s32 *, s32);
 extern s32 EFCTCartridgeDischarge;
 typedef struct { s8 p0[0xC]; s32 xC; s32 x10; s8 p14[0x2C]; s8 x40[0x4]; f32 x44; s8 p48[0x8]; s8 x50[0x10]; s8 x60[0x10]; f32 x70; s32 x74; f32 x78; s32 x7C; s32 x80; s32 x84; s32 x88; s32 x8C; } S1;
@@ -41,7 +41,7 @@ void EFCTSetDischargeCartridgeEddie(s8 *arg0) {
             vuUnitMatrix(sp50);
             vwRotMatrixYXZ(sp40, sp50);
             vuApplyMatrix((s8 *)temp_v0->x50, sp50, spA0);
-            temp_v0->x84 = func_002C1C60(2.0f * shGetFPS());
+            temp_v0->x84 = fptosi(2.0f * shGetFPS());
             temp_v0->x88 = 1;
             temp_v0->x80 = 1;
             temp_v0->x8C = 0;

@@ -70,10 +70,10 @@ extern f32 D_0039B898, D_0039B8A0, D_0039B8A8, D_0039B8B0, D_0039B8B8, D_0039B8C
 extern f32 D_0039B8D0, D_0039B8D8, D_0039B8E0, D_0039B8E8, D_0039B8F0, D_0039B8F8;
 extern u32 D_011F6600;
 extern char D_011F6610[];
-s32 func_002C1DF0(f32);
+s32 fptodp(f32);
 s32 sprintf(char *, const char *, ...);
 void HH_DBG_Wrapper_Printf(s32, s32, char *);
-s32 func_0025B950(s32, s32, u32);
+s32 effectGetPad(s32, s32, u32);
 u32 HH_DBG_Wrapper_T0_COUNT_Delta(void);
 
 void HH_Class_WaterCommon_WaveArea_Calculator(WaveArea_Infomeation *, Wave_Element *, u32, u32);
@@ -82,13 +82,13 @@ void HH_Class_WaterCommon_WaveElement_Addition(Wave_Element *, u32, Wave_Element
 void HH_Class_WaterCommon_WaveElement_Time_Count(Wave_Element *, u32);
 void HH_Class_WaterCommon_Area_Enable_Table_Clear(u32 *, u32);
 void HH_Class_WaterCommon_Area_Enable_Manager(u32 *, WaveArea_Infomeation *, u32, s32);
-void func_0025B8F0(f32 *);
+void effectGetPlayerPos(f32 *);
 f32 HH_MathWrapper_Sinf(f32);
 f32 HH_MathWrapper_Cosf(f32);
-void func_0024FC00(HH_Object_Water_02 *);
-u32 func_0024FC30(HH_Object_Water_02 *);
-void func_0024FCA0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
-u32 func_0024FEB0(HH_Object_Water_02 *, f32 *, f32 *, u32, u32);
+void Water02_Grid_Work_Initialize(HH_Object_Water_02 *);
+u32 Water02_Object_Initialize(HH_Object_Water_02 *);
+void Water02_CurrentPosition_AreaIndex_Calculator(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
+u32 Water02_Object_Draw(HH_Object_Water_02 *, f32 *, f32 *, u32, u32);
 s32 rand(void);
 f32 fmodf(f32, f32);
 
@@ -103,11 +103,11 @@ u32 HH_Class_Water_02(void *pBlock, ImpactQueue_Element *pElement) {
 
     switch (pThis->Step) {
     case 0:
-        func_0024FC30(pThis);
+        Water02_Object_Initialize(pThis);
         pThis->Step = 1;
         break;
     case 1:
-        func_0024FC00(pThis);
+        Water02_Grid_Work_Initialize(pThis);
         rad_omega = 0.017453292f * D_0039B898 * pThis->Timer;
         if (rad_omega > 0.0f) {
             rad = fmodf(rad_omega, 6.2831855f);
@@ -122,7 +122,7 @@ u32 HH_Class_Water_02(void *pBlock, ImpactQueue_Element *pElement) {
         }
         pThis->ST_Defference[0] = (D_0039B8A0 + D_0039B8A0 * HH_MathWrapper_Cosf(rad)) / 512.0f;
         pThis->ST_Defference[1] = (D_0039B8A0 + D_0039B8A0 * HH_MathWrapper_Sinf(rad)) / 512.0f;
-        func_0025B8F0(pos);
+        effectGetPlayerPos(pos);
         area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pos, D_0039B740, 1);
         HH_Class_WaterCommon_Area_Enable_Table_Clear(pThis->Area_Enable_Table, 1);
         if (area != -1) {
@@ -136,7 +136,7 @@ u32 HH_Class_Water_02(void *pBlock, ImpactQueue_Element *pElement) {
                 Wave_Element wave_element;
                 u32 x;
                 u32 z;
-                func_0024FCA0(pElement, &D_0039B740[area], &x, &z);
+                Water02_CurrentPosition_AreaIndex_Calculator(pElement, &D_0039B740[area], &x, &z);
                 wave_element.Enable = 1;
                 wave_element.Area = area;
                 wave_element.Impact_Grid_Index[0] = x;
@@ -181,7 +181,7 @@ u32 HH_Class_Water_02(void *pBlock, ImpactQueue_Element *pElement) {
         for (i = 0; i < 1; i++) {
             if (pThis->Area_Enable_Table[i] != 0) {
                 WaveArea_Infomeation *pArea_Info = &D_0039B740[i];
-                func_0024FEB0(pThis, pThis->pArea_Grid_Y_Value_Table[i], pArea_Info->World_Location,
+                Water02_Object_Draw(pThis, pThis->pArea_Grid_Y_Value_Table[i], pArea_Info->World_Location,
                               pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
             }
         }
@@ -189,33 +189,33 @@ u32 HH_Class_Water_02(void *pBlock, ImpactQueue_Element *pElement) {
         HH_DBG_Wrapper_T0_COUNT_Delta();
         {
             WaveArea_Infomeation *pArea_Info = &D_0039B740[D_011F6600];
-            sprintf(D_011F6610, "x = %f\n", func_002C1DF0(pArea_Info->World_Location[0]));
+            sprintf(D_011F6610, "x = %f\n", fptodp(pArea_Info->World_Location[0]));
             HH_DBG_Wrapper_Printf(0x100, 0xE8, (char *)D_011F6610);
-            sprintf(D_011F6610, "y = %f\n", func_002C1DF0(pArea_Info->World_Location[1]));
+            sprintf(D_011F6610, "y = %f\n", fptodp(pArea_Info->World_Location[1]));
             HH_DBG_Wrapper_Printf(0x100, 0xF0, (char *)D_011F6610);
-            sprintf(D_011F6610, "z = %f\n", func_002C1DF0(pArea_Info->World_Location[2]));
+            sprintf(D_011F6610, "z = %f\n", fptodp(pArea_Info->World_Location[2]));
             HH_DBG_Wrapper_Printf(0x100, 0xF8, (char *)D_011F6610);
             sprintf(D_011F6610, "i = %d\n", D_011F6600);
             HH_DBG_Wrapper_Printf(0x100, 0x100, (char *)D_011F6610);
-            if (func_0025B950(1, 0, 0x1000)) {
+            if (effectGetPad(1, 0, 0x1000)) {
                 D_011F6600 = 0;
             }
-            if (func_0025B950(1, 1, 0x1100100)) {
+            if (effectGetPad(1, 1, 0x1100100)) {
                 pArea_Info->World_Location[0] += 10.0f;
             }
-            if (func_0025B950(1, 1, 0x2200200)) {
+            if (effectGetPad(1, 1, 0x2200200)) {
                 pArea_Info->World_Location[0] -= 10.0f;
             }
-            if (func_0025B950(1, 1, 0x4400400)) {
+            if (effectGetPad(1, 1, 0x4400400)) {
                 pArea_Info->World_Location[1] -= 10.0f;
             }
-            if (func_0025B950(1, 1, 0x8800800)) {
+            if (effectGetPad(1, 1, 0x8800800)) {
                 pArea_Info->World_Location[1] += 10.0f;
             }
-            if (func_0025B950(1, 1, 0x20000)) {
+            if (effectGetPad(1, 1, 0x20000)) {
                 pArea_Info->World_Location[2] -= 10.0f;
             }
-            if (func_0025B950(1, 1, 0x80000)) {
+            if (effectGetPad(1, 1, 0x80000)) {
                 pArea_Info->World_Location[2] += 10.0f;
             }
         }

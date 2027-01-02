@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 func_001E9DF0();
+s32 shSemaSignal();
 s32 setD3_CHCR();
 s32 setD4_CHCR();
 s32 WaitSema();
@@ -39,6 +39,6 @@ s32 viBufStopDMA(Unk282900 *arg0) {
     arg0->x34 = *(volatile s32 *)0x1000B000;
     arg0->x38 = *(volatile s32 *)0x10002020;
     arg0->x3C = *(volatile s32 *)0x10002010;
-    func_001E9DF0(arg0->x40);
+    shSemaSignal(arg0->x40);
     return 1;
 }

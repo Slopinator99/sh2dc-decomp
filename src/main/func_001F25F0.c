@@ -1,3 +1,4 @@
+/* optionInit: a name of ours, the original name is not known */
 extern short D_011C17B8;
 extern char D_011C17B1;
 extern short D_011C17B2;
@@ -45,7 +46,7 @@ extern unsigned char D_0123626A;
 extern char D_011C18AC;
 extern unsigned char D_0123626B;
 
-void func_001F25F0(void) {
+void optionInit(void) {
     D_011C17B8 = 255;
     D_011C17B1 = 0;
     D_011C17B2 = 0;

@@ -4,11 +4,11 @@
 #define PL (*(volatile s32 *)0x3FF780)
 #define PS (*(s32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_1B3C40();
+void evForceFlashlightOn();
 void FcRead();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void fontClear();
 void CharaDataDeleteOne();
@@ -36,12 +36,12 @@ s32 func_01F25500(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        func_1B3C40();
+        evForceFlashlightOn();
         b = &D_127AA80;
         FcRead(&D_3D16F0, b);
         CharaDataLoadDemo(&D_01F295C0, 0);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         PS[1] |= 0x8000;
         ST(0x16);
     case 0x16:
@@ -64,7 +64,7 @@ s32 func_01F25500(void) {
         shCharacterHumanDMARAnimeSetP(s, 0xD49);
         CharaAdminPlayableDisplay(0xF);
         PS[1] &= ~0x8000;
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterSetPosAfterDemo(PL, &D_01F29630, D_01F29640);
         shCharacterPlayerModelToPlayable();
         shCharacterMariaModelToPlayable();

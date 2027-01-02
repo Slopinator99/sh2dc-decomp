@@ -55,8 +55,8 @@ typedef struct {
 int EvSubFileLoadAndFadeOut();
 int EvSubPictureStart();
 int EvSubPictureDisplayOnly();
-int func_001B69D0();
-int func_001D1100();
+int evDrawCursorFade();
+int shPadGetTrigger();
 void ItemGet(int a);
 int shRandI(void);
 float shGetDT(void);
@@ -163,8 +163,8 @@ int EvProgTrialStartSet(void) {
         D_01137700 += shGetDT();
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_001B69D0();
-        if (func_001D1100(0, 0x10000000000000LL) == 0 && func_001D1100(0, 4) == 0 && D_01137700 < 3.0f) {
+        evDrawCursorFade();
+        if (shPadGetTrigger(0, 0x10000000000000LL) == 0 && shPadGetTrigger(0, 4) == 0 && D_01137700 < 3.0f) {
             break;
         }
     case 13:

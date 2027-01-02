@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* dropShadowAdjustLightByDemo: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 x, y, z, w; } V; typedef struct { s8 p0[0x24]; f32 x24; } Sb; typedef struct { Sb *x0; u16 x4; } Ob; f32 get_demo_frame(void);
-void func_00274470(Ob *p, s32 id, V *v, f32 *r) {
+void dropShadowAdjustLightByDemo(Ob *p, s32 id, V *v, f32 *r) {
     switch (id) {
     case 0:
         return;

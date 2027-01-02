@@ -10,8 +10,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 typedef struct { __int128 v; } Q16;
 extern volatile s32 layer_adr;
 extern f32 D_01F285D0;
@@ -29,7 +29,7 @@ s32 func_01F256D0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         ScreenEffectFadeStart(1, 3.0f);
         ST(4);
     case 4:
@@ -37,7 +37,7 @@ s32 func_01F256D0(void) {
             break;
         }
         SeCallPos(0x497F, 1.0f, &D_01F285D0, 0);
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         ScreenEffectFadeStart(4, 3.0f);
         layer_adr |= 0x1000;
         src = &D_01F285E0;

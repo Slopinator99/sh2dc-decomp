@@ -4,7 +4,7 @@
 
 typedef struct { void (*f[10])(s8 *); } Tbl;
 extern Tbl D_002D45B0;
-void func_00144D60(s8 *, s32);
+void enemySetTargetHuman(s8 *, s32);
 void enTYUAnimeExec(EnLOCAL_DATA *);
 void enMoveExec(EnLOCAL_DATA *);
 s32 enCheckSleepIn(EnLOCAL_DATA *);
@@ -12,7 +12,7 @@ void enSleepIn(EnLOCAL_DATA *);
 void enTYUCtrlAutomatic(EnLOCAL_DATA *dp) {
     Tbl t = D_002D45B0;
 
-    func_00144D60((s8 *)dp, 0);
+    enemySetTargetHuman((s8 *)dp, 0);
     t.f[dp->mlv]((s8 *)dp);
     enTYUAnimeExec(dp);
     enMoveExec(dp);

@@ -6,7 +6,7 @@ typedef int u128 __attribute__((mode(TI)));
 s32 enCheckDamage(s8 *);
 s32 enCheckSpray(s8 *);
 void enReduceHP(s8 *);
-void func_001697E0(s8 *, s32);
+void enSCUSetAnime(s8 *, s32);
 s32 enGetMode(void);
 void enSetTimer(s8 *, s32);
 s32 enReduceTimer(s8 *);
@@ -22,7 +22,7 @@ void enSCUCtrlConfuse(s8 *o) {
     }
     if (o[3] == 0) {
         enReduceHP(o);
-        func_001697E0(o, 2);
+        enSCUSetAnime(o, 2);
         o[3]++;
     }
     do {

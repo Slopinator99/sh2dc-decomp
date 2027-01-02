@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcClearSlotInfo: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     char pad0[V2001(0x2B2F0, 0x1F950)];
@@ -15,7 +16,7 @@ typedef struct {
 extern McWork *D_011F3300;
 extern int D_011F3310;
 
-void func_00224590(signed char slot) {
+void mcClearSlotInfo(signed char slot) {
     int i;
 
     for (i = 0; i < 99; i++) {

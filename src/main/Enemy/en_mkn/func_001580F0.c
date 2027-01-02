@@ -8,7 +8,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 enGetMode(void); void func_00144D60(EnLOCAL_DATA *, s32); s32 enGetPlace(void); void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enMKNAnimeSet(EnLOCAL_DATA *, s32); void func_00144DA0(EnLOCAL_DATA *, f32, f32); void enSetSeeLightStatus(EnLOCAL_DATA *, f32, f32); s32 enCheckSleepIn(EnLOCAL_DATA *); void enSleepIn(EnLOCAL_DATA *);
+s32 enGetMode(void); void enemySetTargetHuman(EnLOCAL_DATA *, s32); s32 enGetPlace(void); void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enMKNAnimeSet(EnLOCAL_DATA *, s32); void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32); void enSetSeeLightStatus(EnLOCAL_DATA *, f32, f32); s32 enCheckSleepIn(EnLOCAL_DATA *); void enSleepIn(EnLOCAL_DATA *);
 static inline void cpv(register f32 *d, register f32 *s) {
     asm {
         .set noreorder
@@ -26,7 +26,7 @@ void enMKNInitData(EnLOCAL_DATA *dp) {
     dp->kind2 = 1;
     dp->mlv = 0;
     dp->slv = 0;
-    func_00144D60(dp, 0);
+    enemySetTargetHuman(dp, 0);
 #if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
     {
         f32 *p = (f32 *)dp->scp;
@@ -116,7 +116,7 @@ void enMKNInitData(EnLOCAL_DATA *dp) {
         rate = 1.0f;
         break;
     }
-    func_00144DA0(dp, rate * endu[mode], rate * vita[mode]);
+    enemySetMoveTarget(dp, rate * endu[mode], rate * vita[mode]);
     {
 #ifdef VERSION_2001
         f32 fa = 1500.0f;

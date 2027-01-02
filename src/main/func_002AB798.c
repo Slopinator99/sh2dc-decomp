@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sifCmdInterrupt: a name of ours, the original name is not known */
 #include "types.h"
 
 /* */
@@ -9,7 +10,7 @@ struct Sd { s32 x0; void *(*func)(s32, s32, s32); s32 buf; s32 size; void *(*cfu
 struct Qd { s32 id, act; Sd *x8, *start, *end; };
 typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
 typedef struct { s32 src, dest, size, attr; } Dma;
-Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
+Pkt *sifRpcGetNextPacket(void *); Pkt *sifRpcGetPacket(void *); Pkt *sifRpcGetPacketByIndex(void *, s32); Sd *sifRpcFindServer(s32, void *);
 extern s32 D_01F1FB80[];
 
 typedef struct { void (*f)(void *, void *); void *arg; } Hd; typedef struct { void *x0, *x4; s32 x8; Hd *xC; s32 x10; Hd *x14; s32 x18; } Cm; typedef u32 T __attribute__((mode(TI))); extern Cm D_01F1E1D8;
@@ -18,4 +19,4 @@ static __inline__ void callb(Hd *t, s32 n, void *b) { Hd *h = t + n; void (*f)(v
 static __inline__ void callh(Hd *h, void *b) { void (*f)(void *, void *) = h->f; if (f) f(b, h->arg); }
 static __inline__ void ck(void *b, Hd *t, s32 n) { void (*f)(void *, void *) = t[n].f; void *a; if (f) { a = t[n].arg; f(b, a); } }
 typedef struct { s32 f; void *arg; } Hi;
-s32 func_002AB798(void) { void (*f)(void *, void *);  T b[7]; s32 i, n; T *s, *d; u8 *p; Cm *c = &D_01F1E1D8; func_002B1B28(); p = c->x0; n = *(volatile u8 *)p; if (n == 0) return 0; n = (n + 15) / 16; *(volatile u8 *)p = 0; s = (T *)p; for (i = 0; i < n; i++) b[i] = *s++; isceSifSetDChain(); if (((volatile s32 *)b)[2] < 0) { n = ((volatile s32 *)b)[2] & 0x7FFFFFFF; if (n < c->x10) { Hd *h = (Hd *)(n * 8 + (u32)c->xC); f = h->f; if (f) f(b, h->arg); } } else { n = ((volatile s32 *)b)[2]; if (n < c->x18) { Hd *h = (Hd *)(n * 8 + (u32)c->x14); f = h->f; if (f) f(b, h->arg); } } __asm__ volatile("sync\n\tei"); return 0; }
+s32 sifCmdInterrupt(void) { void (*f)(void *, void *);  T b[7]; s32 i, n; T *s, *d; u8 *p; Cm *c = &D_01F1E1D8; EIntr(); p = c->x0; n = *(volatile u8 *)p; if (n == 0) return 0; n = (n + 15) / 16; *(volatile u8 *)p = 0; s = (T *)p; for (i = 0; i < n; i++) b[i] = *s++; isceSifSetDChain(); if (((volatile s32 *)b)[2] < 0) { n = ((volatile s32 *)b)[2] & 0x7FFFFFFF; if (n < c->x10) { Hd *h = (Hd *)(n * 8 + (u32)c->xC); f = h->f; if (f) f(b, h->arg); } } else { n = ((volatile s32 *)b)[2]; if (n < c->x18) { Hd *h = (Hd *)(n * 8 + (u32)c->x14); f = h->f; if (f) f(b, h->arg); } } __asm__ volatile("sync\n\tei"); return 0; }

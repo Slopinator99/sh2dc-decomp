@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* dropShadowGetRect: a name of ours, the original name is not known */
 typedef struct {
     float x, y, w, h;
 } Rect4;
 extern Rect4 D_003A2640;
 
-void func_00273FF0(Rect4 *r, int type, int id) {
+void dropShadowGetRect(Rect4 *r, int type, int id) {
     *r = D_003A2640;
     switch (type) {
     case 1:

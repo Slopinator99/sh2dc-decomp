@@ -3,12 +3,12 @@
 #include "enemy_work.h"
 
 s32 enCheckDamage(s8 *);
-s32 func_001515F0(s8 *);
-s32 func_00151A60(s8 *, f32);
+s32 enEDBCheckDamage(s8 *);
+s32 enEDBCheckAttackStart(s8 *, f32);
 s32 enCheckPlayerCondition(s8 *);
 s32 enCheckPlayerWeapon(void);
 void enInitPath(s8 *, f32);
-void func_00151C90(s8 *, s32);
+void enEDBSetAnime(s8 *, s32);
 void enMoveAngleToPlayer(s8 *, f32);
 f32 enEDBGetWalkSpeed(s8 *);
 void shSinCosV_Scale(s8 *, f32, f32);
@@ -17,12 +17,12 @@ void enEDBCtrlApproach(s8 *dp) {
     s32 r;
     s32 v;
 
-    if (enCheckDamage(dp) && func_001515F0(dp)) {
+    if (enCheckDamage(dp) && enEDBCheckDamage(dp)) {
         dp[2] = 7;
         dp[3] = 0;
         return;
     }
-    r = func_00151A60(dp, ((EnLOCAL_DATA *)dp)->path.angle);
+    r = enEDBCheckAttackStart(dp, ((EnLOCAL_DATA *)dp)->path.angle);
     v = enCheckPlayerCondition(dp);
     if (r == 2 && (!(v & 1) || (v & 3) == 3) && enCheckPlayerWeapon()) {
         dp[2] = 5;
@@ -36,7 +36,7 @@ void enEDBCtrlApproach(s8 *dp) {
     }
     if (dp[3] == 0) {
         enInitPath(dp + 0x24, ((EnLOCAL_DATA *)dp)->scp->rot.y);
-        func_00151C90(dp, 2);
+        enEDBSetAnime(dp, 2);
         dp[3]++;
     }
     enMoveAngleToPlayer(dp, 0.05235988f);

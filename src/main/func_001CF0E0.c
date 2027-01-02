@@ -1,8 +1,9 @@
+/* titleGetItemPos: a name of ours, the original name is not known */
 #include "types.h"
 
 extern s32 D_0117FB48;
 
-void func_001CF0E0(s32 arg0, s16 *arg1, s16 *arg2) {
+void titleGetItemPos(s32 arg0, s16 *arg1, s16 *arg2) {
     if (D_0117FB48 == 2) {
         switch (arg0) {
         case 3:

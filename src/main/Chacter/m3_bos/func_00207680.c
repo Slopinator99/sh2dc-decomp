@@ -5,7 +5,7 @@
 #include "sh_vu_inline.h"
 #include "sub_character.h"
 
-f32 func_002BDB88(float *, void *, float *);
+f32 sceVu0ApplyMatrix(float *, void *, float *);
 extern SubCharacter *D_003FF780;
 extern s32 D_003740B0;
 typedef struct { f32 x0; f32 x4; f32 x8; s32 xC; } Arg1;
@@ -49,14 +49,14 @@ void shGetEnemyBOSAttackPos(SubCharacter *arg0, Arg1 *arg1, Arg2 *arg2, s32 arg3
     sp40[3] = var_s0->x4C;
     spB0[12] = 0.0f;
     spB0[15] = 1.0f;
-    func_002BDB88(sp40, sp70, sp40);
+    sceVu0ApplyMatrix(sp40, sp70, sp40);
     vuCopy(arg1, sp40);
-    func_002BDB88(sp50, spB0, spF0);
+    sceVu0ApplyMatrix(sp50, spB0, spF0);
     sp50[0] += var_s0->x40;
     sp50[1] += var_s0->x44;
     sp50[2] += var_s0->x48;
     sp50[3] = var_s0->x4C;
-    func_002BDB88(sp50, sp70, sp50);
+    sceVu0ApplyMatrix(sp50, sp70, sp50);
     sp60[0] = sp50[0] - sp40[0];
     sp60[1] = sp50[1] - sp40[1];
     sp60[2] = sp50[2] - sp40[2];

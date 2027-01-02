@@ -1,11 +1,12 @@
 /* CC: ee-gcc -O2 -G8 */
+/* strtodf (newlib): named after the public library source */
 #include "types.h"
 
 s32 strtod();
-s32 func_002C11F8(s32);
-void func_0029CA78(void)
+s32 dptofp(s32);
+void strtodf(void)
 {
   int new_var;
-  func_002C11F8(strtod());
+  dptofp(strtod());
  new_var = 0; do { } while (new_var);
 }

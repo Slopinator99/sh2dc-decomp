@@ -1,3 +1,4 @@
+/* subtitleInit: a name of ours, the original name is not known */
 #include "version.h"
 extern int D_0120E160;
 extern short D_0120E168;
@@ -9,7 +10,7 @@ extern short D_01169080;
 int fontClear();
 int fontSetStreamMax();
 
-void func_0026EB60(int a0) {
+void subtitleInit(int a0) {
     D_0120E160 = a0;
     D_0120E168 = 0;
     D_0120E164 = 0;

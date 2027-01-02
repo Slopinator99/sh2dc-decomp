@@ -1,4 +1,5 @@
-asm void func_002A8E50(void) {
+/* ExitThread (kernel): named after the system call it makes */
+asm void ExitThread(void) {
     addiu $v1, $zero, 0x23
     syscall 0
     jr $ra

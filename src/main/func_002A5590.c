@@ -1,13 +1,14 @@
 /* CC: ee-gcc -O2 -G0 */
+/* cdBindPowerOff: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
-s32 func_002AB588(s32, s32 *, s32);
-s32 func_002B1AE0();
-s32 func_002B1B28();
+s32 sceSifAddCmdHandler(s32, s32 *, s32);
+s32 DIntr();
+s32 EIntr();
 extern s32 D_003AEE24;
 extern s32 D_003AEE3C;
-extern s32 func_002A5550;
+extern s32 cdPowerOffHandler;
 
 #ifdef VERSION_2001
 #ifdef VERSION_PAL
@@ -22,22 +23,22 @@ extern Cd D_01F1D238;
 extern s32 D_003AEE10;
 extern char bind_failed[];
 extern s32 bind_x28;
-s32 func_002ABFE0(), func_002AC1B0();
-void func_002AB970(), func_002AB1C8();
-s32 func_002A5590(void)
+s32 sceSifBindRpc(), sceSifCallRpc();
+void sceSifInitRpc(), kprintf();
+s32 cdBindPowerOff(void)
 {
     s32 i, n;
-    func_002AB970(0);
+    sceSifInitRpc(0);
     D_003AEE24 = 1;
-    func_002B1AE0();
-    func_002AB588(0x80000012, &func_002A5550, 0);
-    func_002B1B28();
+    DIntr();
+    sceSifAddCmdHandler(0x80000012, &cdPowerOffHandler, 0);
+    EIntr();
     if (D_003AEE3C < 0) {
         for (i = 0;;) {
         retry:
-            if (func_002ABFE0(&D_01F1D238, 0x80000596, 0) < 0) {
+            if (sceSifBindRpc(&D_01F1D238, 0x80000596, 0) < 0) {
                 if (D_003AEE10 > 0)
-                    func_002AB1C8(bind_failed);
+                    kprintf(bind_failed);
                 n = 0x100000;
                 do ; while (--n != -1);
                 goto retry;
@@ -53,7 +54,7 @@ s32 func_002A5590(void)
         }
     }
     bind_x28 = 11;
-    if (func_002AC1B0(&D_01F1D238, 1, 1, 0, 0, 0, 0, 0, 0) < 0) {
+    if (sceSifCallRpc(&D_01F1D238, 1, 1, 0, 0, 0, 0, 0, 0) < 0) {
     fail:
         D_003AEE24 = 0;
         return 0;
@@ -62,11 +63,11 @@ s32 func_002A5590(void)
     return 1;
 }
 #else
-s32 func_002A5590(void) {
+s32 cdBindPowerOff(void) {
     D_003AEE24 = 1;
-    func_002B1AE0();
-    func_002AB588(0x80000012, &func_002A5550, 0);
-    func_002B1B28();
+    DIntr();
+    sceSifAddCmdHandler(0x80000012, &cdPowerOffHandler, 0);
+    EIntr();
     D_003AEE24 = 0;
     D_003AEE3C = 1;
     return 1;

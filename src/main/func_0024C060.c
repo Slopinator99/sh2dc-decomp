@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* effectSetMovingBloodPool: a name of ours, the original name is not known */
 typedef struct {
     int type;           /* 0x00 */
     int x04;
@@ -9,12 +10,12 @@ typedef struct {
     int x3C;            /* 0x3C */
 } ImpactDesc;
 int RoomNameJms(void);                        /* RoomNameJms */
-int func_00292720(float *pos);
-void func_002BDE38(float *dst, float *src);
+int effectPoolPosStore(float *pos);
+void sceVu0CopyVector(float *dst, float *src);
 void *HH_Effect_Object_Infomeation_Get(void);                      /* HH_Effect_Object_Infomeation_Get */
 void ImpactDescriptor_Post(void *info, ImpactDesc *d);  /* ImpactDescriptor_Post */
 
-void func_0024C060(float *pos, int a1, int arg) {
+void effectSetMovingBloodPool(float *pos, int a1, int arg) {
     int room = RoomNameJms();
     int ok = 1;
     ImpactDesc d;
@@ -39,7 +40,7 @@ void func_0024C060(float *pos, int a1, int arg) {
         ok = 0;
         break;
     case 0x08:
-        if (func_00292720(pos) != 0) {
+        if (effectPoolPosStore(pos) != 0) {
             ok = 0;
         }
     default:
@@ -50,7 +51,7 @@ void func_0024C060(float *pos, int a1, int arg) {
         d.x04 = 0;
         d.arg = arg;
         d.x3C = 1;
-        func_002BDE38(d.pos, pos);
+        sceVu0CopyVector(d.pos, pos);
         ImpactDescriptor_Post(HH_Effect_Object_Infomeation_Get(), &d);
     }
 }

@@ -7,8 +7,8 @@ typedef struct { __int128 v; } Q16;
 void FcRead();
 s32 FcGetFileSize();
 void fsSync();
-s32 func_221570();
-void func_11FEC0();
+s32 charaDataGetJamesAnime();
+void playerSetEventFlag2000();
 void shCharacterPlayerModelToDrama();
 void ScreenEffectFadeStart(s32, f32);
 void CharaAdminPlayableDisplay();
@@ -42,8 +42,8 @@ s32 func_01F26C80(void) {
         b = *(u8 **)0x01F29A20;
         FcRead(&D_3D2F90, b);
         fsSync(0, -1);
-        *(s32 *)0x01F29A20 = func_221570(PL, *(s32 *)0x01F29A20);
-        func_11FEC0(PL, 1);
+        *(s32 *)0x01F29A20 = charaDataGetJamesAnime(PL, *(s32 *)0x01F29A20);
+        playerSetEventFlag2000(PL, 1);
         shCharacterPlayerModelToDrama();
         *(volatile s32 *)0x01144FB0 = 0;
         ScreenEffectFadeStart(3, 0.0f);
@@ -65,8 +65,8 @@ s32 func_01F26C80(void) {
         }
         ST(0xD);
     case 0xD:
-        *(s32 *)0x01F29A20 = func_221570(PL, *(s32 *)0x01F29A20);
-        func_11FEC0(PL, 0);
+        *(s32 *)0x01F29A20 = charaDataGetJamesAnime(PL, *(s32 *)0x01F29A20);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         CharaAdminPlayableDisplay(0xF);

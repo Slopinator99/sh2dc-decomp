@@ -15,7 +15,7 @@ typedef struct
   s8 p2[0x6E];
   s8 v[1];
 } Tg;
-void func_0013D350(s32);
+void emptyStub13D2(s32);
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
 void sh2gfw_SemiTrans_GeomPacket(Tg *g, s32 gid, Q *inf, Q **pk)
@@ -29,7 +29,7 @@ void sh2gfw_SemiTrans_GeomPacket(Tg *g, s32 gid, Q *inf, Q **pk)
   next = 0;
   pp = *pk;
   rest = g->n;
-  func_0013D350(rest);
+  emptyStub13D2(rest);
   v = g->v;
   n = 32;
   if ((rest % 31) < 3)

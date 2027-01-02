@@ -45,9 +45,9 @@ typedef struct
 } McWork;
 extern McWork *D_011F3300;
 extern s32 D_011F3310;
-s32 func_001D1100(s32, u64);
-s32 func_001D1160(s32, u64);
-s32 func_001D10A0(s32, u64);
+s32 shPadGetTrigger(s32, u64);
+s32 shPadGetRepeat(s32, u64);
+s32 shPadGetPress(s32, u64);
 void mcSoundCancel(void);
 void mcSoundSelect(void);
 void mcSoundCursor(void);
@@ -65,19 +65,19 @@ s32 mcSelectData(void)
   an = 0;
   if (D_011F3300->x2B509 == 0x1B)
   {
-    if (func_001D1100(0, ((u64) 0x200000) << 32))
+    if (shPadGetTrigger(0, ((u64) 0x200000) << 32))
     {
       mcSoundCancel();
       return 2;
     }
-    if (func_001D1100(0, ((u64) 0x4000000) << 32) && (port != 0))
+    if (shPadGetTrigger(0, ((u64) 0x4000000) << 32) && (port != 0))
     {
       D_011F3300->x2B50B = 0;
       D_011F3300->x2B510 = 0.0f;
       mcSoundSelect();
       return 4;
     }
-    if (func_001D1100(0, ((u64) 0x8000000) << 32) && (port != 1))
+    if (shPadGetTrigger(0, ((u64) 0x8000000) << 32) && (port != 1))
     {
       D_011F3300->x2B50B = 1;
       D_011F3300->x2B510 = 0.0f;
@@ -86,37 +86,37 @@ s32 mcSelectData(void)
     }
     return 0;
   }
-  if (func_001D10A0(0, ((u64) 0x10000000) << 32))
+  if (shPadGetPress(0, ((u64) 0x10000000) << 32))
     an |= 1;
-  if (func_001D10A0(0, ((u64) 0x20000000) << 32))
+  if (shPadGetPress(0, ((u64) 0x20000000) << 32))
     an |= 2;
-  if ((((num == 0) && (fmax > 0)) && (an == 0)) && func_001D1100(0, 0x4400400))
+  if ((((num == 0) && (fmax > 0)) && (an == 0)) && shPadGetTrigger(0, 0x4400400))
   {
     mcSoundCursor();
     num = fmax;
     D_011F3300->x2B510 = -1.0f;
   }
   else
-    if (((num > 0) && (an == 0)) && func_001D1160(0, 0x4400400))
+    if (((num > 0) && (an == 0)) && shPadGetRepeat(0, 0x4400400))
   {
     mcSoundCursor();
     num--;
     D_011F3300->x2B510 = 1.0f;
   }
-  if ((((num == fmax) && (fmax > 0)) && (an == 0)) && func_001D1100(0, 0x8800800))
+  if ((((num == fmax) && (fmax > 0)) && (an == 0)) && shPadGetTrigger(0, 0x8800800))
   {
     mcSoundCursor();
     num = (base = 0);
     D_011F3300->x2B510 = 1.0f;
   }
   else
-    if (((fmax > num) && (an == 0)) && func_001D1160(0, 0x8800800))
+    if (((fmax > num) && (an == 0)) && shPadGetRepeat(0, 0x8800800))
   {
     mcSoundCursor();
     num++;
     D_011F3300->x2B510 = -1.0f;
   }
-  if (((num > 0) && (an == 1)) && func_001D1160(0, 0x4400400))
+  if (((num > 0) && (an == 1)) && shPadGetRepeat(0, 0x4400400))
   {
     mcSoundCursor();
     if (num == fmax)
@@ -147,7 +147,7 @@ s32 mcSelectData(void)
     }
     D_011F3300->x2B510 = 1.0f;
   }
-  if (((fmax > num) && (an == 1)) && func_001D1160(0, 0x8800800))
+  if (((fmax > num) && (an == 1)) && shPadGetRepeat(0, 0x8800800))
   {
     mcSoundCursor();
     if (num == 0)
@@ -175,7 +175,7 @@ s32 mcSelectData(void)
     }
     D_011F3300->x2B510 = -1.0f;
   }
-  if ((fmax && (an >= 2)) && func_001D1160(0, 0x4400400))
+  if ((fmax && (an >= 2)) && shPadGetRepeat(0, 0x4400400))
   {
     if ((D_011F3300->x2B506 <= 1) && (num == fmax))
     {
@@ -221,7 +221,7 @@ s32 mcSelectData(void)
       D_011F3300->x2B510 = 1.0f;
     }
   }
-  if ((fmax && (an >= 2)) && func_001D1160(0, 0x8800800))
+  if ((fmax && (an >= 2)) && shPadGetRepeat(0, 0x8800800))
   {
     if ((D_011F3300->x2B506 <= 1) && (num == fmax))
     {
@@ -301,7 +301,7 @@ s32 mcSelectData(void)
     if (D_011F3300->x2B510 != zf)
       return 0;
   }
-  if (func_001D1160(0, 0x1100100))
+  if (shPadGetRepeat(0, 0x1100100))
   {
 #ifdef VERSION_2001 /* one page, or three; the later versions have four pages or five */
     if (++D_011F3300->x2B50A >= ((D_011F3310 & 0x10) ? 3 : 1))
@@ -314,7 +314,7 @@ s32 mcSelectData(void)
       D_011F3300->x2B50A = 3;
 #endif
   }
-  if (func_001D1160(0, 0x2200200))
+  if (shPadGetRepeat(0, 0x2200200))
   {
 #ifdef VERSION_2001
     if (--D_011F3300->x2B50A < 0)
@@ -327,22 +327,22 @@ s32 mcSelectData(void)
       D_011F3300->x2B50A = 0;
 #endif
   }
-  if (func_001D1100(0, ((u64) 0x100000) << 32))
+  if (shPadGetTrigger(0, ((u64) 0x100000) << 32))
     return 1;
-  if (func_001D1100(0, ((u64) 0x200000) << 32))
+  if (shPadGetTrigger(0, ((u64) 0x200000) << 32))
   {
     mcSoundCancel();
     return 2;
   }
-  if (func_001D1100(0, ((u64) 0x800000) << 32))
+  if (shPadGetTrigger(0, ((u64) 0x800000) << 32))
     return 3;
-  if (func_001D1100(0, ((u64) 0x4000000) << 32) && (port != 0))
+  if (shPadGetTrigger(0, ((u64) 0x4000000) << 32) && (port != 0))
   {
     D_011F3300->x2B50B = 0;
     mcSoundSelect();
     return 4;
   }
-  if (func_001D1100(0, ((u64) 0x8000000) << 32) && (port != 1))
+  if (shPadGetTrigger(0, ((u64) 0x8000000) << 32) && (port != 1))
   {
     D_011F3300->x2B50B = 1;
     mcSoundSelect();

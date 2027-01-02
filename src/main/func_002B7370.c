@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegQuantMatrixExtension: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -12,45 +13,45 @@ typedef struct {
 #endif
 #define MPEG_CTX void
 #include "mpeg_2001.h"
-s32 func_002B65F0();
-s32 func_002B6620();
+s32 mpegIpuCommand();
+s32 mpegIpuWait();
 #ifndef VERSION_2001
-s32 func_002B6AE8();
+s32 mpegGetBits();
 #endif
-s32 func_002BA850();
+s32 mpegError();
 
-void func_002B7370(V2001(void *arg0, void)) {
+void mpegQuantMatrixExtension(V2001(void *arg0, void)) {
     s32 temp_v0;
     s32 temp_v0_2;
 
 #ifdef VERSION_2001
-    if ((mpeg_x840 = func_002B6AE8(1)))
+    if ((mpeg_x840 = mpegGetBits(1)))
 #else
-    temp_v0 = func_002B6AE8(arg0, 1);
+    temp_v0 = mpegGetBits(arg0, 1);
     ((Unk2B7370 *)arg0)->x840 = temp_v0;
     if (temp_v0 != 0)
 #endif
     {
-        func_002B6620(V2001(arg0, ));
-        func_002B65F0(V2001(arg0 MPEG_COMMA, ) 0x50000000);
-        func_002B6620(V2001(arg0, ));
+        mpegIpuWait(V2001(arg0, ));
+        mpegIpuCommand(V2001(arg0 MPEG_COMMA, ) 0x50000000);
+        mpegIpuWait(V2001(arg0, ));
     }
 #ifdef VERSION_2001
-    if ((mpeg_x844 = func_002B6AE8(1)))
+    if ((mpeg_x844 = mpegGetBits(1)))
 #else
-    temp_v0_2 = func_002B6AE8(arg0, 1);
+    temp_v0_2 = mpegGetBits(arg0, 1);
     ((Unk2B7370 *)arg0)->x844 = temp_v0_2;
     if (temp_v0_2 != 0)
 #endif
     {
-        func_002B6620(V2001(arg0, ));
-        func_002B65F0(V2001(arg0 MPEG_COMMA, ) 0x58000000);
-        func_002B6620(V2001(arg0, ));
+        mpegIpuWait(V2001(arg0, ));
+        mpegIpuCommand(V2001(arg0 MPEG_COMMA, ) 0x58000000);
+        mpegIpuWait(V2001(arg0, ));
     }
-    if (func_002B6AE8(V2001(arg0 MPEG_COMMA, ) 1) != 0) {
-        func_002BA850(V2001(arg0 MPEG_COMMA, ) "load_chroma_intra_quantizer_matrix == 1");
+    if (mpegGetBits(V2001(arg0 MPEG_COMMA, ) 1) != 0) {
+        mpegError(V2001(arg0 MPEG_COMMA, ) "load_chroma_intra_quantizer_matrix == 1");
     }
-    if (func_002B6AE8(V2001(arg0 MPEG_COMMA, ) 1) != 0) {
-        func_002BA850(V2001(arg0 MPEG_COMMA, ) "load_chroma_non_intra_quantizer_matrix == 1");
+    if (mpegGetBits(V2001(arg0 MPEG_COMMA, ) 1) != 0) {
+        mpegError(V2001(arg0 MPEG_COMMA, ) "load_chroma_non_intra_quantizer_matrix == 1");
     }
 }

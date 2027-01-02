@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --cc01 */
+/* _strtod_r (newlib): named after the public library source */
 /* newlib _strtod_r (strtod.c). The older 2.9-991111-01 build gives the original's nops before the far branches. */
 #include "types.h"
 
@@ -6,7 +7,7 @@
 typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
 struct _reent { s32 _errno; };
 _Bigint *_Balloc(struct _reent *ptr, s32 k);                       /* _Balloc */
-void func_002987E8(struct _reent *ptr, _Bigint *v);                      /* _Bfree */
+void _Bfree(struct _reent *ptr, _Bigint *v);                      /* _Bfree */
 _Bigint *__s2b(struct _reent *, const char *, s32, s32, u32);    /* __s2b */
 _Bigint *__i2b(struct _reent *, s32);                            /* __i2b */
 _Bigint *__multiply(struct _reent *, _Bigint *, _Bigint *);           /* __multiply */
@@ -23,7 +24,7 @@ extern const f64 D_003CA2B0[]; /* __mprec_bigtens */
 extern const f64 D_003CA2D8[]; /* __mprec_tinytens */
 extern const f64 D_003CA308[]; /* __infinity */
 #define Balloc _Balloc
-#define Bfree func_002987E8
+#define Bfree _Bfree
 #define s2b __s2b
 #define i2b __i2b
 #define mult __multiply

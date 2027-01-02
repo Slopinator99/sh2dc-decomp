@@ -2,9 +2,9 @@
 #pragma opt_common_subs on
 #include "types.h"
 
-s32 func_0017BB80();
+s32 drawEnvGetFlashlightState();
 s32 kari_sh2gfw_vu_change();
-void func_0017C970(float);
+void drawSetColorScale(float);
 s32 sh2gfw_Check_DemoSpotLight();
 s32 sh2gfw_Get_NightOrDay();
 s32 sh2gfw_Set_MicroCode();
@@ -24,7 +24,7 @@ void sh2gfw_TrueOff_JmsSPOT(void) {
     s32 var_s0;
     s32 var_s0_2;
 
-    if ((sh2gfw_Get_NightOrDay() == 0) || (func_0017BB80() == 0) || ((D_011377FC >> 0x11) & 1)) {
+    if ((sh2gfw_Get_NightOrDay() == 0) || (drawEnvGetFlashlightState() == 0) || ((D_011377FC >> 0x11) & 1)) {
         return;
     }
     if (sh2gfw_Check_DemoSpotLight() != 0) {
@@ -54,5 +54,5 @@ void sh2gfw_TrueOff_JmsSPOT(void) {
     D_002D6C9C = 0;
     D_003A7EA2 = 0;
     D_003A7EB2 = 1;
-    func_0017C970(0);
+    drawSetColorScale(0);
 }

@@ -1,6 +1,7 @@
+/* enemyGetOneHitMode: a name of ours, the original name is not known */
 extern signed char D_012361E9;
 
-int func_00145DC0(void) {
+int enemyGetOneHitMode(void) {
     int v = D_012361E9;
     if (v == 1) {
         v = 0;

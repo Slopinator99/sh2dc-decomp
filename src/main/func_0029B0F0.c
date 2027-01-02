@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __sseek (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib reent.h / stdio.h (layout as used by this executable) */
@@ -39,16 +40,16 @@ typedef struct __sFILE {
 
 extern struct _reent *D_003AE98C; /* _impure_ptr */
 #define _REENT D_003AE98C
-void func_002968A0(struct _reent *); /* __sinit */
+void __sinit(struct _reent *); /* __sinit */
 #define CHECK_INIT(fp) \
   do { \
     if ((fp)->_data == 0) \
       (fp)->_data = _REENT; \
     if (!(fp)->_data->__sdidinit) \
-      func_002968A0 ((fp)->_data); \
+      __sinit ((fp)->_data); \
   } while (0)
 #define __SOFF 0x1000
-long func_00297748(struct _reent *, s32, long, s32); /* _lseek_r */
+long _lseek_r(struct _reent *, s32, long, s32); /* _lseek_r */
 
 /* newlib __sseek (stdio.c) */
 long __sseek(void *cookie, long offset, s32 whence)
@@ -56,7 +57,7 @@ long __sseek(void *cookie, long offset, s32 whence)
   register FILE *fp = (FILE *) cookie;
   register long ret;
 
-  ret = func_00297748 (fp->_data, fp->_file, (long) offset, whence);
+  ret = _lseek_r (fp->_data, fp->_file, (long) offset, whence);
   if (ret == -1L)
     fp->_flags &= ~__SOFF;
   else

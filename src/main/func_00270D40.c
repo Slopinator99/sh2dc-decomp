@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowGetParamByLight: a name of ours, the original name is not known */
 #include "version.h"
 #include "sub_character.h"
 /* Per-stage/room shadow parameters from tables (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
@@ -35,9 +36,9 @@ extern unsigned int D_01137808;
 int EventProgressCheck(void);                    /* EventProgressCheck */
 int sh2gfw_Check_JmsSpotOnOff(void);                    /* sh2gfw_Check_JmsSpotOnOff */
 void vwGetViewPosition(Vec4f *v);               /* vwGetViewPosition */
-void func_002765F0(void);
+void shadowSetMode1(void);
 
-void func_00270D40(ShadowParam *out, ShadowLight *l) {
+void shadowGetParamByLight(ShadowParam *out, ShadowLight *l) {
     MapIds ids;
     Vec4f v;
     unsigned int i;
@@ -168,7 +169,7 @@ void func_00270D40(ShadowParam *out, ShadowLight *l) {
             }
         }
         if (ids.v[1] == 0x15) {
-            func_002765F0();
+            shadowSetMode1();
         } else if (ids.v[1] == 0x91) {
             vwGetViewPosition(&v);
             if (v.v[1] < -2000.0f) {

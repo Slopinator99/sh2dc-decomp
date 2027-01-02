@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* loadUnitRead: a name of ours, the original name is not known */
 typedef struct {
     int size;  /* 0x00 */
     int pad4;
@@ -12,7 +13,7 @@ typedef struct {
 } Unit;
 int FcReadPart(int id, char *src, int off, int size);
 
-int func_00265A60(Pool *p, Unit *u, Unit *req) {
+int loadUnitRead(Pool *p, Unit *u, Unit *req) {
     int size = p->size;
     char *src = p->buf;
     int id;

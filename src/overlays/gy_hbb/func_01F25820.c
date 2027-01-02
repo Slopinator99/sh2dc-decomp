@@ -5,15 +5,15 @@
 #define PL (*(volatile s32 *)0x3FF780)
 #define PP (*(f32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_11FF20();
-void func_2794A0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
 void FcRead();
 void shSdCall();
 s32 EvSubQuestion();
 s32 fontGetStatus();
 s32 fsSync();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void shCharacter_Manage_Delete();
 void vcReturnPreAutoCamWork();
@@ -32,8 +32,8 @@ s32 func_01F25820(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         b = &D_127AA80;
         FcRead(&D_3D2FC8, b);
         shSdCall(0x3F4, 0, 0, 0);
@@ -54,7 +54,7 @@ s32 func_01F25820(void) {
             break;
         }
         CharaAdminPlayableDisplay(2);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F27CB0) != 0) {
@@ -65,7 +65,7 @@ s32 func_01F25820(void) {
         shCharacter_Manage_Delete(0, 0x102, 0);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         PP[8] = 19722.3359f;
         PP[10] = -220675.047f;
@@ -73,7 +73,7 @@ s32 func_01F25820(void) {
         *(volatile u32 *)0x011377C8 |= 0x80000000;
         ST(0xD);
     case 0xD:
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

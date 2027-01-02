@@ -6,24 +6,24 @@
 extern s32 D_00366568;
 void verbose(s32, char *, ...);
 s32 WaitSema(s32);
-void func_001E9DF0(s32);
-void func_00191CD0(void);
-void func_00191D00(void);
-void func_00191D30(void);
+void shSemaSignal(s32);
+void padInitWorkPort0(void);
+void padInitWorkPort1(void);
+void padOpenInit(void);
 s32 dbFlag(s32);
-void func_002BC490(s32);
-void func_00191D90(s32, s32);
-void func_00191DE0(s32, s32, s32, s32, s32, s32);
-void func_001EA040(s32);
+void padServerCommand20(s32);
+void padRequestAnalog(s32, s32);
+void padRequestMainMode(s32, s32, s32, s32, s32, s32);
+void shSemaWakeAll(s32);
 void shSyncVEnd(s32);
-void func_001926C0(void);
-s32 func_001C9E50(void);
+void padUpdateAll(void);
+s32 padUpdateAnalogCount(void);
 void utilExclLockOtherThread(void);
 void DSS_Wrapper_DualShock2_Sequencer(void);
 s32 DSS_Wrapper_DualShock2_Send_ActuaterLV_Get(s32, s32);
 void DSS_Wrapper_DualShock2_Send_ActuaterLV_Claer(s32, s32);
 void utilExclUnlockOtherThread(void);
-void func_001927C0(s32, s32, s32, s32);
+void padSetActuator(s32, s32, s32, s32);
 
 void ThreadPad(s32 sema) {
     s32 a;
@@ -31,24 +31,24 @@ void ThreadPad(s32 sema) {
 
     if (sema != -1) {
         verbose(2, "th_pad.c:" EACH("46", "46", "46", "46", "46", "42", "46") "> wait by semaphore(mtapman.irx).\n");
-        func_001E9DF0(WaitSema(sema));
+        shSemaSignal(WaitSema(sema));
     }
     verbose(2, "th_pad.c:" EACH("51", "51", "51", "51", "51", "47", "51") "> going to init pad.\n");
-    func_00191CD0();
-    func_00191D00();
-    func_00191D30();
+    padInitWorkPort0();
+    padInitWorkPort1();
+    padOpenInit();
     if (dbFlag(0x10) != 0) {
-        func_002BC490(0);
+        padServerCommand20(0);
     }
-    func_00191D90(0, 0);
-    func_00191D90(1, 0);
-    func_00191DE0(0, 0, 1, 1, 1, 1);
+    padRequestAnalog(0, 0);
+    padRequestAnalog(1, 0);
+    padRequestMainMode(0, 0, 1, 1, 1, 1);
     verbose(2, "th_pad.c:" EACH("107", "107", "107", "107", "107", "103", "107") "> finished to init pad.\n");
-    func_001EA040(D_00366568);
+    shSemaWakeAll(D_00366568);
     for (;;) {
         shSyncVEnd(0);
-        func_001926C0();
-        a = func_001C9E50();
+        padUpdateAll();
+        a = padUpdateAnalogCount();
         if (dbFlag(8) != 0) {
             continue;
         }
@@ -64,6 +64,6 @@ void ThreadPad(s32 sema) {
         DSS_Wrapper_DualShock2_Send_ActuaterLV_Claer(0, 0);
         DSS_Wrapper_DualShock2_Send_ActuaterLV_Claer(0, 1);
         utilExclUnlockOtherThread();
-        func_001927C0(0, 0, (u16)a, (u16)b);
+        padSetActuator(0, 0, (u16)a, (u16)b);
     }
 }

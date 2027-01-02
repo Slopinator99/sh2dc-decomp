@@ -4,7 +4,7 @@
 #include "version.h"
 
 s32 shGetDF(void);
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 f32 shAngleRegulate(f32);
 f32 shCosF(f32);
 
@@ -30,7 +30,7 @@ s32 vcRetSmoothCamMvF(register f32 *p, register f32 *q, f32 *r, f32 *s) {
     } else {
         c = x;
     }
-    n = V2001(, m =) func_002C1C60(c);
+    n = V2001(, m =) fptosi(c);
     asm {
         lwc1 d, 0(q)
         lwc1 f8, 0(p)

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcJobError: a name of ours, the original name is not known */
 #include "version.h"
 #include "mc_2001.h"
 typedef struct {
@@ -24,9 +25,9 @@ typedef struct {
     int x2B52C[2][99];        /* 0x2B52C */
 } McWork;
 extern McWork *D_011F3300;
-void func_00225580(signed char id);
+void mcRequestCheck(signed char id);
 
-void func_00224430(void) {
+void mcJobError(void) {
     int n;
 
     D_011F3300->x2B37C = -1;
@@ -36,5 +37,5 @@ void func_00224430(void) {
     D_011F3300->ev[n].x6 = 1;
     D_011F3300->ev[n].x0 = D_011F3300->x2B376;
     D_011F3300->ev[n].x5 = 0x80;
-    func_00225580(D_011F3300->x2B375);
+    mcRequestCheck(D_011F3300->x2B375);
 }

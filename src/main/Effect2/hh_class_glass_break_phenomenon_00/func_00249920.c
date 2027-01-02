@@ -5,9 +5,9 @@ typedef struct { f32 v[4]; } Vec4; typedef struct { f32 m[4][4]; } Mat4;
 typedef struct { s32 enable; s32 p4[3]; s32 step; f32 time, phai, phai_range, x20, theta_range, x28[3], v0, next; u16 count; } Glass;
 typedef struct { s8 p[0x10]; f32 pos[4], dir[4]; } Elem;
 typedef struct { s32 type, x04, x08, pad0C; f32 pos[4], dir[4], pad30[4]; } Desc;
-void func_002497C0(Glass *, Elem *); u32 rand(void); f32 fmodf(f32, f32); f32 sinf(f32); u32 func_002C1CF0(f32); f64 func_002C1DF0(f32);
-void func_002BDE38(f32 *, f32 *); void func_002BDEB0(Mat4 *); void func_002BE0A0(Mat4 *, Mat4 *, f32); void func_002BDFF8(Mat4 *, Mat4 *, f32); void func_002BDB88(f32 *, Mat4 *, f32 *);
-void HH_Effect_Object_Impact_Post(Desc *); void func_001EA410(s8 *, f64);
+void GlassBreakPhenomenon00_Object_Initialize(Glass *, Elem *); u32 rand(void); f32 fmodf(f32, f32); f32 sinf(f32); u32 fptoui(f32); f64 fptodp(f32);
+void sceVu0CopyVector(f32 *, f32 *); void sceVu0UnitMatrix(Mat4 *); void sceVu0RotMatrixY(Mat4 *, Mat4 *, f32); void sceVu0RotMatrixX(Mat4 *, Mat4 *, f32); void sceVu0ApplyMatrix(f32 *, Mat4 *, f32 *);
+void HH_Effect_Object_Impact_Post(Desc *); void wrapPrintf(s8 *, f64);
 static inline f32 deg(f32 x) {
     return 57.295776f * x;
 }
@@ -63,7 +63,7 @@ u32 HH_Class_Glass_Break_Phenomenon_00(void *pBlock, Elem *pE) {
 
     switch (o->step) {
     case 0:
-        func_002497C0(o, pE);
+        GlassBreakPhenomenon00_Object_Initialize(o, pE);
         o->step++;
         break;
     case 1:
@@ -95,13 +95,13 @@ u32 HH_Class_Glass_Break_Phenomenon_00(void *pBlock, Elem *pE) {
                 if (ratio < 0.0f) {
                     ratio *= -1.0f;
                 }
-                func_002BDE38(d.pos, src_location);
-                func_002BDEB0(&mat);
+                sceVu0CopyVector(d.pos, src_location);
+                sceVu0UnitMatrix(&mat);
                 theta = Wrap(theta);
                 phai = Wrap(phai);
-                func_002BDFF8(&mat, &mat, theta);
-                func_002BE0A0(&mat, &mat, phai);
-                func_002BDE38(dst_direction, src_direction);
+                sceVu0RotMatrixX(&mat, &mat, theta);
+                sceVu0RotMatrixY(&mat, &mat, phai);
+                sceVu0CopyVector(dst_direction, src_direction);
                 dst_direction[0] += ratio;
                 dst_direction[2] += ratio;
                 vx0_range = dst_direction[0];
@@ -122,7 +122,7 @@ u32 HH_Class_Glass_Break_Phenomenon_00(void *pBlock, Elem *pE) {
                 }
                 dst_direction[0] += vx0_plus;
                 dst_direction[2] += vz0_plus;
-                func_002BDB88(dst_direction, &mat, dst_direction);
+                sceVu0ApplyMatrix(dst_direction, &mat, dst_direction);
                 d.x04 = 0;
                 d.x08 = 0;
                 d.type = 21;
@@ -139,7 +139,7 @@ u32 HH_Class_Glass_Break_Phenomenon_00(void *pBlock, Elem *pE) {
     default:
         o->enable = 0;
         result = 0;
-        func_001EA410((s8 *)"Object Discard!! %8.4f\n", o->time);
+        wrapPrintf((s8 *)"Object Discard!! %8.4f\n", o->time);
         break;
     }
     o->time += 0.033333335f;

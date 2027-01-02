@@ -1,17 +1,18 @@
 /* CFLAGS: -O2,p */
+/* enPAPCheckDamageResult: a name of ours, the original name is not known */
 #include "types.h"
 #include "enemy_work.h"
 
 s32 enReduceHP();
 s32 enCheckSpray();
-s32 func_00145DC0();
+s32 enemyGetOneHitMode();
 
-s32 func_001614A0(EnLOCAL_DATA *arg0) {
+s32 enPAPCheckDamageResult(EnLOCAL_DATA *arg0) {
     s32 temp_v0;
 
     if (enCheckSpray() != 0) {
         enReduceHP(arg0);
-        temp_v0 = func_00145DC0();
+        temp_v0 = enemyGetOneHitMode();
         switch (temp_v0) {
         case 1:
         case -1:

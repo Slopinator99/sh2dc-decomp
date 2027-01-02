@@ -4,7 +4,7 @@
 
 s32 enCheckDamage(EnLOCAL_DATA *);
 void enMKNAnimeSet(EnLOCAL_DATA *, s32);
-s32 func_0015B6E0(EnLOCAL_DATA *);
+s32 enMKNUpdateSight(EnLOCAL_DATA *);
 void enMKNAnimeReset(EnLOCAL_DATA *, s32);
 f32 enMKNGetRotSpeed(void);
 void enMoveAngleToPlayer(EnLOCAL_DATA *, f32);
@@ -22,7 +22,7 @@ void enMKNCtrlPrecaution(s8 *dp) {
         enMKNAnimeSet((EnLOCAL_DATA *)dp, 2);
         dp[3]++;
     }
-    r = func_0015B6E0((EnLOCAL_DATA *)dp);
+    r = enMKNUpdateSight((EnLOCAL_DATA *)dp);
     if (((EnLOCAL_DATA *)dp)->anim_n == -1) {
         if (r == 3) {
             dp[2] = 8;

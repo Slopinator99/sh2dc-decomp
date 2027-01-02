@@ -5,7 +5,7 @@
 #define NULL ((void *)0)
 f32 shAngleRegulate(f32);
 f32 shAtan2(f32, f32);
-void func_00125A90(s32 *, s8 *, s32, s32);
+void targetCheckWall(s32 *, s8 *, s32, s32);
 extern s32 D_00406690;
 typedef struct { s8 *chr; f32 dist; u8 fl; } Ent;
 extern Ent D_00406790[];
@@ -42,7 +42,7 @@ s8 *shBattleChangeTargetEnemy(SubCharacter *self, s32 dir) {
         }
         a = shAngleRegulate(shAtan2(((Unk1266C0 *)(D_00406790[i].chr))->x28 - self->pos.z, ((Unk1266C0 *)(D_00406790[i].chr))->x20 - self->pos.x) - self->rot.y);
         if (((dir == 1) && !(a <= 0.0f)) || ((dir == -1) && (a < 0.0f))) {
-            func_00125A90(res, (s8 *)self, i, 1);
+            targetCheckWall(res, (s8 *)self, i, 1);
             if (res[0] == 3) {
                 return D_00406790[i].chr;
             }

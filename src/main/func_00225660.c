@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcResetJobs: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     char pad0[V2001(0x2B37A, 0x1F9DA)];
@@ -12,10 +13,10 @@ typedef struct {
     signed char x2B3B1[2][99];/* 0x2B3B1 */
 } McWork;
 extern McWork *D_011F3300;
-void func_00225480(signed char id);
-void func_00226FF0(signed char id);
+void mcCancelCheckJobs(signed char id);
+void mcRequestReadInfo(signed char id);
 
-void func_00225660(void) {
+void mcResetJobs(void) {
     int i;
     int j;
 
@@ -29,8 +30,8 @@ void func_00225660(void) {
         }
     }
     D_011F3300->x2B3B0 = 0;
-    func_00225480(0);
-    func_00225480(1);
-    func_00226FF0(0);
-    func_00226FF0(1);
+    mcCancelCheckJobs(0);
+    mcCancelCheckJobs(1);
+    mcRequestReadInfo(0);
+    mcRequestReadInfo(1);
 }

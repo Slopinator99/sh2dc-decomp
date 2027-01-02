@@ -7,10 +7,10 @@ typedef struct { f32 x, y, z, w; } V4; typedef struct { V4 v[4]; } Q4;
 typedef struct { u8 x70, x71, x72, x73; s16 x74, x76, x78, x7A; f32 x7C; s16 x80, x82; u8 x84, x85, x86, x87; u8 p2[8]; Q4 cur; Q4 h[7]; s16 xC90, xC92, xC94; f32 xC98; s32 xC9C; u8 p3[0xCB8 - 0xCA0]; f32 xCB8, xCBC; u8 xCC0; f32 xCC4[V2001(10, 8)]; s16 xCEC, xCEE, xCF0; u8 p5[0xD00 - 0xCF2]; u8 xD00, xD01, xD02, xD03, xD04, xD05, xD06, xD07; u8 p6[4]; u8 xD0C, xD0D, xD0E; s16 xD10; s32 xD14; f32 xD18; s32 xD1C; } It;
 typedef struct { u8 b0, b1, b2, b3; f32 x4, x8, xC, x10; } E;
 extern It D_01180A70; extern E D_011803B0[]; extern u8 D_01137C86, D_01137C87, D_01137C88, D_01137C89, D_01137C4A; extern s16 D_01137C90; extern u32 D_01137C60[]; extern u32 D_011377FC; extern s32 D_003D26F8[], D_003D2700[], D_003D26F0[], D_003D2DC0[], D_003D2D90[], D_003D3EA8[], D_003D3EF8[], D_003D3EE8[], D_003D3EF0[];
-s32 func_001D10A0(s32, u64); s32 func_001D1100(s32, u64); s32 SeCall(s32, f32, s32); void ItemPutForShelf(void); s32 kind_no(s32); void event_item_use(s32); void combine_item_use(s32); void ItemMedicineUse(s32); void ItemWeaponReload(s32, s32); void look_volume(void); char *func_001EC130(void); s32 FcRead(s32 *, char *); void ScreenEffectFadeStart(u32, f32);
+s32 shPadGetPress(s32, u64); s32 shPadGetTrigger(s32, u64); s32 SeCall(s32, f32, s32); void ItemPutForShelf(void); s32 kind_no(s32); void event_item_use(s32); void combine_item_use(s32); void ItemMedicineUse(s32); void ItemWeaponReload(s32, s32); void look_volume(void); char *gameGetReadBuffer(void); s32 FcRead(s32 *, char *); void ScreenEffectFadeStart(u32, f32);
 #define G D_01180A70
-#define HELD(m) func_001D10A0(0, m)
-#define TRIG(m) func_001D1100(0, m)
+#define HELD(m) shPadGetPress(0, m)
+#define TRIG(m) shPadGetTrigger(0, m)
 #define SE(n, v, p) SeCall(n, v, p);
 #define S12 SE(0x2712, 1.0f, -0x1E)
 #define TK (TRIG(0x10000000000000LL) && !G.x86)
@@ -31,7 +31,7 @@ s32 func_001D10A0(s32, u64); s32 func_001D1100(s32, u64); s32 SeCall(s32, f32, s
 #define EV12 EV
 #endif
 #define NOTE if (D_01137C4A <= 1) D_01137C4A++;
-#define RD(n, t) { G.xD10 = n; FcRead(t, func_001EC130()); }
+#define RD(n, t) { G.xD10 = n; FcRead(t, gameGetReadBuffer()); }
 #define RPT ((G.xC9C % 20 == 1 && G.xC9C < 20) || (G.xC9C % 3 == 1 && G.xC9C >= 20))
 #define VOL SE(0x2719, (4.0f + (f32)D_01137C88) / 20.0f, -0x1E)
 void command_main(s32 step) { switch (step) { case 1: G.x80 = -0x8F; G.x82 = 1; if (TK) { SHF PUT else if (G.x76 == G.xD00) { USE if (G.xCC0 == 0) G.x71 = 1; S12 } else ADD } break;

@@ -4,7 +4,7 @@
 s8 *sh2gfw_Get_FilterCommandParams();
 f32 shGetFPS();
 f64 fabs(f64);
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 extern s32 D_0064F9B0;
 extern s32 D_0064F9BC;
 
@@ -15,7 +15,7 @@ void sh2gfw_Set_FadeOut_White(f32 fparg0) {
     D_0064F9B0 = 0xF;
     D_0064F9BC = D_0064F9B0;
     p[9] = 4.27f * fabs(fparg0);
-    p[8] = func_002C1C60(fparg0);
+    p[8] = fptosi(fparg0);
     *(s16 *)(p + 4) = 0;
-    *(s16 *)(p + 6) = func_002C1C60(fparg0 * shGetFPS());
+    *(s16 *)(p + 6) = fptosi(fparg0 * shGetFPS());
 }

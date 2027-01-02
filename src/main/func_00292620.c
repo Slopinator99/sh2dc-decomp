@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-/* func_00292620 (static) and func_00292690: the caller keeps $t0/$a1-$a3 live across the call, which mwcc only
+/* effectPoolIsInBox: a name of ours, the original name is not known */
+/* effectPoolIsInBox (static) and func_00292690: the caller keeps $t0/$a1-$a3 live across the call, which mwcc only
  * does when the callee is a static function defined earlier in the same file. */
 #include "types.h"
 
@@ -15,7 +16,7 @@ typedef struct Box {
     struct Box **child;
 } Box;
 
-static int func_00292620(Box *b, f32 *p) {
+static int effectPoolIsInBox(Box *b, f32 *p) {
     int r = 0;
 
     if (b->x < p[0] && p[0] < b->x + b->w) {
@@ -32,7 +33,7 @@ int func_00292690(Box *b, f32 *p) {
 
     while (b->child != 0) {
         for (i = 0; b->child[i] != 0; i++) {
-            r = func_00292620(b->child[i], p);
+            r = effectPoolIsInBox(b->child[i], p);
             if (r) {
                 b = b->child[i];
                 break;

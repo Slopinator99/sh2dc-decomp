@@ -1,12 +1,13 @@
 /* CFLAGS: -O2,p */
+/* Blood02_Motion: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 x, y, z; } Key; typedef struct { u8 p0[0x13]; u8 k; u8 k2; u8 n; u8 p16[2]; f32 t; s8 p1C[4]; f32 v20[4]; f32 v30[4]; } A;
 extern f32 *D_0039A4B0, *D_0039A4B8;
-extern f32 D_0039A4C0[][4]; extern f32 D_0039A510[][4]; extern Key D_0039A560[]; void func_002BE6F0(f32 *, f32 *, f32 *, f32); void func_002BDD80(f32 *, f32 *, f32 *, f32);
+extern f32 D_0039A4C0[][4]; extern f32 D_0039A510[][4]; extern Key D_0039A560[]; void sceVu0InterVectorXYZ(f32 *, f32 *, f32 *, f32); void sceVu0InterVector(f32 *, f32 *, f32 *, f32);
 #pragma usefloatacc on
-u32 func_00245DE0(A *a) {
+u32 Blood02_Motion(A *a) {
     f32 *ss;
     f32 *se;
     f32 nx;
@@ -67,7 +68,7 @@ u32 func_00245DE0(A *a) {
     }
     fa = s1 + nx * (ny - s1);
     fb = s2 + nx * (nz - s2);
-    func_002BE6F0(a->v30, re, rs, fa);
-    func_002BE6F0(a->v20, se, ss, fb);
+    sceVu0InterVectorXYZ(a->v30, re, rs, fa);
+    sceVu0InterVectorXYZ(a->v20, se, ss, fb);
     return 0;
 }

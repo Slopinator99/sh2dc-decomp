@@ -2,7 +2,7 @@
 #include "types.h"
 #include "sh2_types.h"
 
-void func_001AEA90();
+void shadowAddPacketCountC();
 
 void drop_shadow_add_micro2kick_packet(DROP_SHADOW_MICRO_FRAME *mic, SHADOW_PACKET_BUF *packbuf, u32 *rawdata) {
     Q_WORDDATA *temp_s0;
@@ -22,7 +22,7 @@ void drop_shadow_add_micro2kick_packet(DROP_SHADOW_MICRO_FRAME *mic, SHADOW_PACK
     temp_s0[2].ui32[1] = 0;
     temp_s0[2].ui32[2] = 0x0300006E;
     temp_s0[2].ui32[3] = 0x020001C9;
-    func_001AEA90(0x30);
+    shadowAddPacketCountC(0x30);
     temp_s0[3].ui32[0] = 0x70000000;
     temp_s0[3].ui32[1] = 0;
     temp_s0[3].ul64[1] = 0;

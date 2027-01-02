@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* demoMainLoop: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -37,7 +38,7 @@ s16 DdsReadShort(void);
 void DramaDemoAnimationStart(void *);
 void DramaDemoFade(void);
 s32 DramaDemoNumber(void);
-void func_00183D20(s32, f32 *, f32 *, f32, f32);
+void drawSetLightPos(s32, f32 *, f32 *, f32, f32);
 void func_002984B8(void *, void *, s32);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 void sh2gfw_Set_SpotLight(f32 *, f32 *, f32 *, s32, f32, f32, f32);
@@ -45,7 +46,7 @@ void vbCalcViewScreenMatrix(void);
 void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
 void vcSetEventCamParamRefView(f32 *, void *, f32 *, void *, f32, s32);
 
-void func_001BD0F0(Demo *demo) {
+void demoMainLoop(Demo *demo) {
     VuVec pos;
     VuVec target;
     VuVec color;
@@ -120,7 +121,7 @@ void func_001BD0F0(Demo *demo) {
             }
             inner = D_01144C70[i].x40;
             outer = D_01144C70[i].x44;
-            func_00183D20(n, pos, color, inner, outer);
+            drawSetLightPos(n, pos, color, inner, outer);
         }
     }
     for (n = 0; n < D_01144530; i++, n++) {

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mariaStatusClear: a name of ours, the original name is not known */
 /* Maria work-area init (src/Chacter/m3_maria_sub.c, after MariaCheckSound) */
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -50,7 +51,7 @@ void mar_sub_flg_set(int a, MariaWork *w);
 extern MariaWork pmaria_sub_status_flag;
 extern SubCharacter *D_003FF780;
 
-void func_0020EC60(void) {
+void mariaStatusClear(void) {
     int i;
     SubCharacter *p;
     register float *d;

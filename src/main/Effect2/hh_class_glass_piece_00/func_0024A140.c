@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* GlassPiece00_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_glass_piece_00.h"
 #include "sh2_types.h"
 
 s32 rand();
 
-s32 func_0024A140(HH_Object_GlassPiece_00 *arg0, ImpactQueue_Element *arg1) {
+s32 GlassPiece00_Initialize(HH_Object_GlassPiece_00 *arg0, ImpactQueue_Element *arg1) {
     f32 temp_f0;
     f32 temp_f20;
 

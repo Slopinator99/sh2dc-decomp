@@ -9,21 +9,21 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 extern volatile u32 D_11377B0;
 extern s32 D_01F2EA28;
 extern s32 D_01F2E2E4;
 extern s32 D_01F2E2E0;
 extern s32 D_01F2DEC0;
-void func_243010(void);
+void mapSetOption2On(void);
 void shSetDFZero(void);
 s32 LoadBgEventIsLoad(void);
 s32 fsSync(s32, s32);
 void shResetDF(void);
 void LoadBgEventDispose(void);
 void CharaDataBackInit(s32 *);
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 shCharacterGetSubCharacter(s32, s32);
 void CharaAdminPlayableDisplay();
 void shCharacter_Manage_Delete(s32, s32, s32);
@@ -36,7 +36,7 @@ void vcReturnPreAutoCamWork(s32);
 s32 func_01F26D60(void) {
     s32 temp_v1;
 
-    func_243010();
+    mapSetOption2On();
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
@@ -52,8 +52,8 @@ s32 func_01F26D60(void) {
         shResetDF();
         LoadBgEventDispose();
         CharaDataBackInit(&D_01F2DEC0);
-        func_11FEC0(PL, 1);
-        func_11FEC0(shCharacterGetSubCharacter(0x105, 0), 1);
+        playerSetEventFlag2000(PL, 1);
+        playerSetEventFlag2000(shCharacterGetSubCharacter(0x105, 0), 1);
         CharaAdminPlayableDisplay(2);
         D_01F2E2E4 = D_01F2EA28;
         shCharacter_Manage_Delete(0, 0x410, 0);
@@ -66,9 +66,9 @@ s32 func_01F26D60(void) {
     case 0xD:
         CharaDataDeleteOne(0x102);
         CharaDataDeleteOne(0x106);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
-        func_11FEC0(shCharacterGetSubCharacter(0x105, 0), 0);
+        playerSetEventFlag2000(shCharacterGetSubCharacter(0x105, 0), 0);
         shCharacterMariaModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

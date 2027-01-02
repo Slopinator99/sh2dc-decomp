@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __srefill (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib reent.h / stdio.h (layout as used by this executable) */
@@ -40,13 +41,13 @@ typedef struct __sFILE {
 
 extern struct _reent *D_003AE98C; /* _impure_ptr */
 #define _REENT D_003AE98C
-void func_002968A0(struct _reent *); /* __sinit */
+void __sinit(struct _reent *); /* __sinit */
 #define CHECK_INIT(fp) \
   do { \
     if ((fp)->_data == 0) \
       (fp)->_data = _REENT; \
     if (!(fp)->_data->__sdidinit) \
-      func_002968A0 ((fp)->_data); \
+      __sinit ((fp)->_data); \
   } while (0)
 #define __SMOD 0x2000
 #define HASUB(fp) ((fp)->_ub._base != NULL)
@@ -58,11 +59,11 @@ void _free_r(struct _reent *, void *); /* _free_r */
 }
 s32 fflush(FILE *);                                   /* fflush */
 void __smakebuf(FILE *);                                  /* __smakebuf */
-s32 func_00297350(struct _reent *, s32 (*)(FILE *));         /* _fwalk */
-s32 func_0029A848(FILE *);                                   /* lflush */
+s32 _fwalk(struct _reent *, s32 (*)(FILE *));         /* _fwalk */
+s32 libcLineFlush(FILE *);                                   /* lflush */
 
 /* newlib __srefill (refill.c) */
-s32 func_0029A868(register FILE *fp)
+s32 __srefill(register FILE *fp)
 {
   /* make sure stdio is set up */
 
@@ -119,7 +120,7 @@ s32 func_0029A868(register FILE *fp)
    */
 
   if (fp->_flags & (__SLBF | __SNBF))
-    (void) func_00297350 (fp->_data, func_0029A848);
+    (void) _fwalk (fp->_data, libcLineFlush);
   fp->_p = fp->_bf._base;
   fp->_r = (*fp->_read) (fp->_cookie, (char *) fp->_p, fp->_bf._size);
   fp->_flags &= ~__SMOD;	/* buffer contents are again pristine */

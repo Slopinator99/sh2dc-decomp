@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __sprint (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib vfprintf.c __sprint */

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* targetCheckWall: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 
@@ -21,7 +22,7 @@ typedef struct {
     s8 p4C[0x5C];
     /* 0xA8 */ f32 xA8;
 } Unk125A90;
-void func_00125A90(_CL_VHIT_RESULT *arg0, SubCharacter *sc, s32 idx, s32 arg3) {
+void targetCheckWall(_CL_VHIT_RESULT *arg0, SubCharacter *sc, s32 idx, s32 arg3) {
     V3 a __attribute__((aligned(16)));
     V3 b __attribute__((aligned(16)));
     Unk125A90 *e;

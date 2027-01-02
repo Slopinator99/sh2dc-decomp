@@ -3,7 +3,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 h[8]; } Oh; typedef struct { s32 w0; s16 no, n; s32 w8, wC; } Ob; typedef struct { s16 h0, type, h4, h6, h8[4]; } Gh;
 typedef struct { s8 p[0x60]; u32 *ref; s8 *raw; s8 p68[8]; } Ent; typedef struct { s16 h0, h2; s8 p4[0x3C]; s8 *raw; Ent *ent; } Mn; typedef struct { s32 w0; u32 *ref; } Bf;
-void func_001AE9D0(s32, Mn *);
+void shadowAddPacketCountA(s32, Mn *);
 void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, Bf *buf) {
     u32 *ref;
     s8 *raw;
@@ -34,7 +34,7 @@ void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, Bf *buf) {
         ref[10] = 0x14000000;
         ref[11] = 0x11000000;
         ref += 12;
-        func_001AE9D0(0x30, man);
+        shadowAddPacketCountA(0x30, man);
         while (ob.n) {
             g = *(Gh *)raw;
             if (g.type == 1 || g.type == 2) {
@@ -51,7 +51,7 @@ void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, Bf *buf) {
                 ref[10] = 0;
                 ref[11] = 0x17000000;
                 ref += 12;
-                func_001AE9D0(0x30, man);
+                shadowAddPacketCountA(0x30, man);
             }
             if (g.type == 5 || g.type == 6) {
                 ref[0] = 0x30000001;
@@ -71,7 +71,7 @@ void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, Bf *buf) {
                 ref[14] = 0;
                 ref[15] = 0x17000000;
                 ref += 16;
-                func_001AE9D0(0x40, man);
+                shadowAddPacketCountA(0x40, man);
             } else if (g.type == 3 || g.type == 4) {
                 ref[0] = 0x30000001;
                 ref[1] = (u32)raw;
@@ -90,7 +90,7 @@ void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, Bf *buf) {
                 ref[14] = 0;
                 ref[15] = 0x17000000;
                 ref += 16;
-                func_001AE9D0(0x40, man);
+                shadowAddPacketCountA(0x40, man);
             }
             raw += g.h6 * 16;
             ob.n--;
@@ -100,7 +100,7 @@ void sh2shd_make_reftag_pool_outdoor_for_parallel(Mn *man, Bf *buf) {
         ref[2] = 0;
         ref[3] = 0;
         ref += 4;
-        func_001AE9D0(0x10, man);
+        shadowAddPacketCountA(0x10, man);
         od.h[2]--;
     }
     buf->ref = ref;

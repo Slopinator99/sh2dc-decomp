@@ -6,7 +6,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_003FF8B4; extern u8 D_01236254;
-void SCLightOnNowSwitch(SubCharacter *, s32); s32 sh2gfw_Get_NightOrDay(void); s32 func_001B3B40(void); void shBattleSetLookArea(SubCharacter *, f32, f32); void shBattleSetFeelArea(SubCharacter *, f32, f32);
+void SCLightOnNowSwitch(SubCharacter *, s32); s32 sh2gfw_Get_NightOrDay(void); s32 evCanUseFlashlight(void); void shBattleSetLookArea(SubCharacter *, f32, f32); void shBattleSetFeelArea(SubCharacter *, f32, f32);
 #define ROWS V2001(4, 3)
 #define ROW(...) __VA_ARGS__
 void PlayerSetSearchArea(SubCharacter *p) {
@@ -29,7 +29,7 @@ void PlayerSetSearchArea(SubCharacter *p) {
         if (sh2gfw_Get_NightOrDay() == 0) {
             env = 0;
             SCLightOnNowSwitch(p, 1);
-        } else if (func_001B3B40()) {
+        } else if (evCanUseFlashlight()) {
             env = 1;
             SCLightOnNowSwitch(p, 1);
         } else {

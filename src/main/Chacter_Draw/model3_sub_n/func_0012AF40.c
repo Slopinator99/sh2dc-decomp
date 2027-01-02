@@ -8,8 +8,8 @@ typedef struct { f32 m[4][4]; } M4;
 extern M4 D_002D2880;
 extern M4 D_00451760;
 extern s8 *D_0046FE80;
-void func_002BDE48(M4 *, M4 *);
-void func_002BDBB8(void *, M4 *, void *);
+void sceVu0CopyMatrix(M4 *, M4 *);
+void sceVu0MulMatrix(void *, M4 *, void *);
 void shMulMatrix(void *, M4 *, void *);
 void Model3UpdateMatrices(Model *a, ModelWork *b, s8 *c, s32 flag) {
     s32 n;
@@ -24,9 +24,9 @@ void Model3UpdateMatrices(Model *a, ModelWork *b, s8 *c, s32 flag) {
     n = a->n_skeletons;
     mats = *(s8 * *)&b->x04[1];
     k = D_002D2880;
-    func_002BDE48(&t0, &D_00451760);
-    func_002BDBB8(&t1, &t0, c);
-    func_002BDBB8(D_0046FE80 + 0xE000, &t1, mats);
+    sceVu0CopyMatrix(&t0, &D_00451760);
+    sceVu0MulMatrix(&t1, &t0, c);
+    sceVu0MulMatrix(D_0046FE80 + 0xE000, &t1, mats);
     t1.m[0][3] = t1.m[0][2];
     t1.m[1][3] = t1.m[1][2];
     t1.m[2][3] = t1.m[2][2];

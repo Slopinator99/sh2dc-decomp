@@ -1,5 +1,6 @@
+/* alarmCallHandler: a name of ours, the original name is not known */
 #include "version.h"
-asm void func_003B1078(void) {
+asm void alarmCallHandler(void) {
     .set noreorder
     .word 0x3C1A8007 /* lui $k0, %hi(D_80076C40) */
     .word 0xAF5F6C40 /* sw $ra, %lo(D_80076C40)($k0) */

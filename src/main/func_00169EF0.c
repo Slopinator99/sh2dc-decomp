@@ -1,3 +1,4 @@
+/* enSCUGetSightRate: a name of ours, the original name is not known */
 typedef struct F5 {
     float f[5];
 } F5;
@@ -6,7 +7,7 @@ extern F5 D_002D4440;
 extern int D_0058B338;
 int enGetMode();
 
-float func_00169EF0(void) {
+float enSCUGetSightRate(void) {
     F5 t = D_002D4440;
     float x = t.f[enGetMode()];
 

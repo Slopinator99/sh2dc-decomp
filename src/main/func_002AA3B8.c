@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G8 */
+/* ttyQueuePut: a name of ours, the original name is not known */
 typedef struct { int size; int count; char *rp; char *wp; char buf[1]; } RB;
-void func_002AA3B8(RB *p)
+void ttyQueuePut(RB *p)
 {
     p->count++;
     p->wp++;

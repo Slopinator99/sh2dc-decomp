@@ -1,8 +1,5 @@
-#include "types.h"
-
-u32 func_01F26510(void) {
-    if (((*(volatile u32 *)0x011377F0 >> 0x13) & 1) && !((*(volatile u32 *)0x011377EC >> 0x1C) & 1)) {
-        return 4;
-    }
-    return 0xE;
-}
+/* body: include/overlay_shared/choice_4_or_14.h */
+#define SHARED_FUNC func_01F26510
+#define SHARED_ADDR1 0x011377F0
+#define SHARED_ADDR2 0x011377EC
+#include "overlay_shared/choice_4_or_14.h"

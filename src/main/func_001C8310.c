@@ -1,13 +1,14 @@
+/* cdWaitIdle: a name of ours, the original name is not known */
 extern int D_0116A5D8;
 
-int func_001C71E0(void);
+int cdRequestStart(void);
 void WaitCmd(void);
 
-int func_001C8310(void) {
+int cdWaitIdle(void) {
     int r;
 
     D_0116A5D8 = 1;
-    r = func_001C71E0();
+    r = cdRequestStart();
     WaitCmd();
     D_0116A5D8 = 0;
     return r;

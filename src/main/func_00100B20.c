@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* animeBlendStart: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -52,11 +53,11 @@ extern Vec D_003FF680;
 extern Mtx D_003FF690;
 extern f32 D_003FF6D0[4];
 extern Mtx D_003FF6E0;
-s32 func_00279C70(void);
-f32 func_002A4190(f32);
+s32 playerStub279C70(void);
+f32 cosf(f32);
 f32 sinf(f32);
-void func_001010F0(f32 *, void *, f32 *);
-void func_002BDBB8(void *, void *, void *);
+void animeApplyMatrix(f32 *, void *, f32 *);
+void sceVu0MulMatrix(void *, void *, void *);
 void shCharacterAnimePartsControl(Anim *, Part *, Vec *);
 void shMulMatrix(void *, void *, void *);
 
@@ -80,7 +81,7 @@ static inline void vuMix(void *d_, void *a_, void *b_, f32 t_) {
     }
 }
 
-void func_00100B20(Anim *anim, s32 mode, s32 kind, u32 frames) {
+void animeBlendStart(Anim *anim, s32 mode, s32 kind, u32 frames) {
     f32 m[4][4] __attribute__((aligned(16)));
     s32 i;
     s32 noFrames;
@@ -138,7 +139,7 @@ void func_00100B20(Anim *anim, s32 mode, s32 kind, u32 frames) {
             tr = D_003FF6D0;
             mtx = &D_003FF690;
             ang = 1.0f / (f32)length * (part->xC0 * (f32)(s32)((frames << 12) - rest));
-            c = func_002A4190(ang);
+            c = cosf(ang);
             s = sinf(ang);
             k = 1.0f - c;
             m[0][0] = c + k * part->xC4;
@@ -186,8 +187,8 @@ void func_00100B20(Anim *anim, s32 mode, s32 kind, u32 frames) {
                     D_003FF6E0 = parent->x10;
                 }
                 tr[3] = 1.0f;
-                func_002BDBB8(&part->x10, &D_003FF6E0, mtx);
-                func_001010F0((f32 *)((s8 *)part + 0x40), &D_003FF6E0, tr);
+                sceVu0MulMatrix(&part->x10, &D_003FF6E0, mtx);
+                animeApplyMatrix((f32 *)((s8 *)part + 0x40), &D_003FF6E0, tr);
                 part->x10.m[3][3] = 1.0f;
                 if (kind != 0) {
 #ifndef VERSION_2001
@@ -208,7 +209,7 @@ void func_00100B20(Anim *anim, s32 mode, s32 kind, u32 frames) {
                         shCharacterAnimePartsControl(anim, part, &anim->x40);
                     }
 #endif
-                    switch (func_00279C70()) {
+                    switch (playerStub279C70()) {
                     case 1:
                         if (i == 0x1B || i == 0x1C) {
                             shCharacterAnimePartsControl(anim, part, &anim->x50);

@@ -1,8 +1,9 @@
+/* Water20_Object_Initialize: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Initialize (src/Effect2/hh_class_water_20.c, beta debug symbols, exact) */
 #include "types.h"
 
 s32 rand();
-s32 func_00257FA0(s8 *arg0, s8 *arg1)
+s32 Water20_Object_Initialize(s8 *arg0, s8 *arg1)
 {
   float new_var;
   new_var = 0.5494505f;

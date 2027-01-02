@@ -1,9 +1,10 @@
+/* memmove (newlib): named after the public library source */
 /* memmove: hand-written assembly in the original library (newlib, libc/machine/r5900/memmove.S, by Jeff Johnston).
    No compiler produces it, so it is kept as assembly.
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.
    Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is
    preserved. */
-asm void func_00298568(void) {
+asm void memmove(void) {
     .set noreorder
     daddu t0, a0, zero
     sltu v0, a1, t0

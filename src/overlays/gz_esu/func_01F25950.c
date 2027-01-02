@@ -3,9 +3,9 @@
 
 typedef struct { __int128 v; } Q16;
 void shCharacter_Manage_Delete();
-s32 func_221320();
+s32 charaDataRegister();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void shCharacterPlayerModelToPlayable();
 void vcReturnPreAutoCamWork();
@@ -28,9 +28,9 @@ s32 func_01F25950(void) {
     case 0:
         D_01F27FC4 = *(s32 *)0x01F28410;
         shCharacter_Manage_Delete(0, 0x206, 0x11);
-        *(s32 *)0x01F28400 = func_221320(0x206, D_3D3420, *(s32 *)0x01F28400, 0);
+        *(s32 *)0x01F28400 = charaDataRegister(0x206, D_3D3420, *(s32 *)0x01F28400, 0);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(*(volatile s32 *)0x003FF780, 1);
+        playerSetEventFlag2000(*(volatile s32 *)0x003FF780, 1);
         *(volatile s32 *)0x01137720 = 0x16;
         *(volatile s32 *)0x01137718 = 0;
     case 0x16:
@@ -40,11 +40,11 @@ s32 func_01F25950(void) {
         }
         break;
     case 0xD:
-        func_11FEC0(*(volatile s32 *)0x003FF780, 0);
+        playerSetEventFlag2000(*(volatile s32 *)0x003FF780, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        *(s32 *)0x01F28400 = func_221320(0x206, D_3D0730, *(s32 *)0x01F28400, 1);
+        *(s32 *)0x01F28400 = charaDataRegister(0x206, D_3D0730, *(s32 *)0x01F28400, 1);
         CharaAdminReCreate(0x206, 0x11, 0, D_01F27FF0, D_01F28000, 0xD);
         {
             Q16 *src = &D_01F28010;

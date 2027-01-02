@@ -11,7 +11,7 @@ void spkResetOT(void);
 s32 spkDmaKick(void);
 void d1cSend(s32);
 f32 shGetDT(void);
-s32 func_001EC130(void);
+s32 gameGetReadBuffer(void);
 extern f32 chz_mrk_dat_hotel_gbb;
 extern s32 D_01180160;
 extern f32 D_01180168;
@@ -20,7 +20,7 @@ extern s32 D_011800E0;
 s32 ChizuSelect(void);
 void ChizuMarkerDraw(void);
 void ChizuConnectArrowDraw(void);
-void func_001D4630(void);
+void mapDrawPlayerMark(void);
 void ChizuDisplay(void) {
     Picture pic;
     f32 x0;
@@ -60,9 +60,9 @@ void ChizuDisplay(void) {
         y1 = 1023.0f;
     }
     spkResetOT();
-    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero(&pic, 0x44);
-    pic.tex = func_001EC130();
+    pic.tex = gameGetReadBuffer();
     pic.x4 = -1;
     pic.x8 = -1;
     pic.flags |= 1;
@@ -76,7 +76,7 @@ void ChizuDisplay(void) {
     ChizuMarkerDraw();
     ChizuConnectArrowDraw();
     if (D_011800E0 == ChizuSelect()) {
-        func_001D4630();
+        mapDrawPlayerMark();
     }
     d1cSend(spkDmaKick());
 }

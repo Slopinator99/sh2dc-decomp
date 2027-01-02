@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* roomLoadStep: a name of ours, the original name is not known */
 #include "types.h"
 #include "stage_data.h"
 
@@ -14,7 +15,7 @@ void ConnectCharaWorkAdminOut();
 void ConnectCharaWorkAdminIn();
 void ConnectCharaWorkAdminClear();
 void EFCTDelRainDrop();
-void func_00214BB0();
+void rainDeleteTasks();
 void CharaDataLoadRoom();
 void HH_Class_Object_Initialize();
 unsigned int HH_Effect_Object_Texture_DesignateEntryLevel_Initialize();
@@ -22,13 +23,13 @@ void loadBgCAM_vcReset();
 extern f32 D_01101980;
 extern Stage_Data* stage;
 extern u32 D_011377B0;
-s32 func_001138A0();
-s32 func_0020E8D0();
-s32 func_00214B10();
+s32 playerWorkInit();
+s32 mariaRoomInit();
+s32 rainSetTasks();
 extern f32 D_011C1460;
 extern f32 D_011C1468;
 
-s32 func_001EDC20(void) {
+s32 roomLoadStep(void) {
     s32 temp_v0;
     void (*temp_v0_2)();
     void *d;
@@ -44,9 +45,9 @@ s32 func_001EDC20(void) {
     } else {
         ConnectCharaWorkAdminOut(0);
     }
-    func_001138A0();
+    playerWorkInit();
     if ((D_011377B0 >> 0xF) & 1) {
-        func_0020E8D0();
+        mariaRoomInit();
     }
     d = &D_01101980;
     s = &D_011C1460;
@@ -58,7 +59,7 @@ s32 func_001EDC20(void) {
     vcInitCamera(NULL);
     loadBgCAM_vcReset();
     EFCTDelRainDrop();
-    func_00214BB0();
+    rainDeleteTasks();
     temp_v0 = RoomNameJms();
     switch (temp_v0) {
     case 0x71:
@@ -71,7 +72,7 @@ s32 func_001EDC20(void) {
     case 0x80:
     case 0x82:
     case 0x85:
-        func_00214B10(4, 0);
+        rainSetTasks(4, 0);
         break;
     case 0xAE:
     case 0xB8:
@@ -81,7 +82,7 @@ s32 func_001EDC20(void) {
     case 0xB3:
     case 0xB4:
     case 0xB5:
-        func_00214B10(4, 1);
+        rainSetTasks(4, 1);
         break;
     }
     temp_v0_2 = stage->room_init;

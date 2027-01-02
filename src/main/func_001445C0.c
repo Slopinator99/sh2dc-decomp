@@ -1,6 +1,7 @@
+/* enemyGetFreeWork: a name of ours, the original name is not known */
 extern char D_00588F10[];
 
-char *func_001445C0(char a0) {
+char *enemyGetFreeWork(char a0) {
     int i = 0;
     char *p = D_00588F10;
 

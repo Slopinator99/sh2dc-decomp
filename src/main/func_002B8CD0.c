@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* mpegBsIsInside: a name of ours, the original name is not known */
 
 
-int func_002B8CD0(int a0, int a1) {
+int mpegBsIsInside(int a0, int a1) {
     int v1;
     int t1;
     int t2;

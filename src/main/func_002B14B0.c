@@ -1,8 +1,9 @@
 /* CC: ee-gcc -O2 -G8 */
+/* SetTLBEntry (kernel): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002B14A0();
-s32 func_002B14B0(unsigned int arg0)
+s32 _SetTLBEntry();
+s32 SetTLBEntry(unsigned int arg0)
 {
   if ((arg0 - 0xD) >= 0x23)
   {
@@ -10,7 +11,7 @@ s32 func_002B14B0(unsigned int arg0)
   }
   if (arg0)
   {
-    return func_002B14A0();
- } else { return func_002B14A0();
+    return _SetTLBEntry();
+ } else { return _SetTLBEntry();
   }
 }

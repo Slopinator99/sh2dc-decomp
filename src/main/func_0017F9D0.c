@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* filterDrawFade: a name of ours, the original name is not known */
 /* DATA: 0x2D4A20 */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u64 d[2]; u128 q; } Q;
 typedef struct { struct { s8 p[0xF0]; u128 q; s8 r[0x1A0]; } a[4]; } TT; extern TT D_002D4AA0; extern s32 D_002D4AAC; s32 sh2gfw_GetTexTBP0(TT *, s32); f32 shRandF(void);
-void func_0017F9D0(Q **pp, s32 a, s32 al) {
+void filterDrawFade(Q **pp, s32 a, s32 al) {
     Q *q;
     s32 r;
     s32 tab[3] = { 2, 0, 1 };

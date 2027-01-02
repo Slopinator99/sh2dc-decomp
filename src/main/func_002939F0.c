@@ -1,7 +1,8 @@
+/* RoomEffect14_Main: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_00293750();
-s32 func_00293760();
+s32 RoomEffect14_Initialize();
+s32 RoomEffect14_Draw();
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -9,7 +10,7 @@ typedef struct {
     s8 p04[0x10];
     /* 0x14 */ u16 x14;
 } Unk2939F0;
-s32 func_002939F0(Unk2939F0 *arg0) {
+s32 RoomEffect14_Main(Unk2939F0 *arg0) {
     s32 var_s0;
     u16 temp_v1;
 
@@ -17,7 +18,7 @@ s32 func_002939F0(Unk2939F0 *arg0) {
     temp_v1 = arg0->x14;
     switch (temp_v1) {
     case 0:
-        func_00293750();
+        RoomEffect14_Initialize();
         /* arg0->x14 = 1 through a0, which the original keeps across the same-file call */
         asm {
             .word 0x72001628 /* move v0, s0 */
@@ -25,7 +26,7 @@ s32 func_002939F0(Unk2939F0 *arg0) {
         }
         break;
     case 1:
-        func_00293760();
+        RoomEffect14_Draw();
         break;
     default:
     case 2:

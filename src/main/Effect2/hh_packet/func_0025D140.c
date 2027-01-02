@@ -1,5 +1,6 @@
+/* packetQueue_QueueObject_deQueue: the original name is static and used in several files, so the file stands in front of it */
 /* QueueObject_deQueue (src/Effect2/hh_packet.c, beta debug symbols, exact) */
-int func_0025D140(int *a0, float *a1) {
+int packetQueue_QueueObject_deQueue(int *a0, float *a1) {
     int r = 0;
 
     if (a0[2] != 0) {

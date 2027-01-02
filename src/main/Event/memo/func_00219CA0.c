@@ -5,7 +5,7 @@ s32 shQzero();
 s32 sh2gfw_Black_Clear();
 s32 PictureDraw(void *);
 s32 PictureLoadImage();
-s32 func_001EC130();
+s32 gameGetReadBuffer();
 
 void MemoPictureBaseDraw(s8 arg0) {
     struct {
@@ -22,9 +22,9 @@ void MemoPictureBaseDraw(s8 arg0) {
     } sp20;
 
     sh2gfw_Black_Clear();
-    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero(&sp20, 0x44);
-    sp20.a = func_001EC130();
+    sp20.a = gameGetReadBuffer();
     sp20.b = -1;
     sp20.c = -1;
     sp20.h42 |= 1;

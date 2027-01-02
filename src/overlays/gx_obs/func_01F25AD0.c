@@ -8,9 +8,9 @@ extern volatile s32 ev_s_step;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void PlayerEventMove();
 s32 PlayerEventMoveIsEnd();
 extern s32 D_1F269A0;
@@ -22,11 +22,11 @@ s32 func_01F25AD0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         ST(0xA);
     case 0xA:
-        if (func_1B57F0(2) != 0) {
+        if (evMessageStep(2) != 0) {
             ST(0x1B);
         }
         break;
@@ -44,7 +44,7 @@ s32 func_01F25AD0(void) {
         }
         break;
     case 0xD:
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

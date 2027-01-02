@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; extern s8 D_002D48F0[], D_0036FC00[], dumqwd[]; void func_002A9BC0(s32); void FlushCache(s32); void func_002A81D8(s32, s32); void func_002A9C28(s32);
+typedef union { u32 u[4]; u64 d[2]; u128 q; } Q; extern s8 D_002D48F0[], D_0036FC00[], dumqwd[]; void DisableDmac(s32); void FlushCache(s32); void sceGsSyncPath(s32, s32); void EnableDmac(s32);
 #define BLK(b, bb, w, h, n, qn, ad) \
     qwd[b].u[0] = 0x10000006; qwd[b].u[1] = 0; qwd[b].u[2] = 0; qwd[b].u[3] = 0x50000006; \
     qwd[b + 1].u[3] = 0; qwd[b + 1].u[2] = 0xE; qwd[b + 1].u[1] = 0x10000000; qwd[b + 1].u[0] = 0x8004; \
@@ -20,13 +20,13 @@ void DBG_data_loadGS(void) {
     BLK(24, 0x140237D014020000, 128, 64, 0x100, 0x100, dumqwd)
     qwd[32].q = 0;
     qwd[32].u[0] = 0x70000000;
-    func_002A9BC0(1);
+    DisableDmac(1);
     FlushCache(0);
-    func_002A81D8(0, 0);
+    sceGsSyncPath(0, 0);
     *(volatile u32 *)0x10009020 = 0;
     *(volatile u32 *)0x10009030 = (u32)qwd;
     *(volatile u32 *)0x10009000 = 0x145;
-    func_002A81D8(0, 0);
+    sceGsSyncPath(0, 0);
     *(volatile u32 *)0x1000E010 = 2;
-    func_002A9C28(1);
+    EnableDmac(1);
 }

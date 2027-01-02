@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* gameOverInit: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 on; f32 f[12]; } T;
 extern T D_0117FBA0[6], D_0117FB60;
 void bzero(void *, s32);
-void func_001CF670(void) {
+void gameOverInit(void) {
     s32 i;
     bzero(D_0117FBA0, 0x138);
     bzero(&D_0117FB60, 0x34);

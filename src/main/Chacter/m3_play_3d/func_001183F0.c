@@ -1,6 +1,6 @@
 /* lower_stand_3d (src/Chacter/m3_play_3d.c, beta debug symbols, exact) */
-void func_00203740(void);
+void playerLowerStand(void);
 
 void lower_stand_3d(void) {
-    func_00203740();
+    playerLowerStand();
 }

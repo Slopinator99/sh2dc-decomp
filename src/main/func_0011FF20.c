@@ -1,11 +1,12 @@
+/* playerSetEventFlag4000: a name of ours, the original name is not known */
 
 #include "sub_character.h"
-void func_0027C050(void);
+void playerStopActions(void);
 void PlayerEventMoveCancel(void);
 
-void func_0011FF20(SubCharacter *a0, int a1) {
+void playerSetEventFlag4000(SubCharacter *a0, int a1) {
     if (a1 != 0) {
-        func_0027C050();
+        playerStopActions();
         a0->status |= 0x4000;
     } else {
         PlayerEventMoveCancel();

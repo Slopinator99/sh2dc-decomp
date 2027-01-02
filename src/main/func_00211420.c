@@ -1,6 +1,7 @@
+/* enONIVectorLength: a name of ours, the original name is not known */
 #include "types.h"
 
-asm f32 func_00211420(f32 *v) {
+asm f32 enONIVectorLength(f32 *v) {
     .set noreorder
     lwc1 f0, 0(a0)
     lwc1 f8, 4(a0)

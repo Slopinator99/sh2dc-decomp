@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enemyIsOnScreen: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -7,7 +8,7 @@ s32 shScreenClipF(float *);
 extern float D_010F6D50[4][4];
 typedef struct { s8 p0[0x20]; float x20[4]; } Chara;
 typedef struct { s8 p0[0x10]; s32 x10; s8 p14[0xC]; Chara *x20; s8 p24[0x60]; f32 x84; } Arg0;
-s32 func_00146750(Arg0 *arg0) {
+s32 enemyIsOnScreen(Arg0 *arg0) {
     VuVec sp20;
 #if !defined(VERSION_2001) && !defined(VERSION_SAIGO)
     float *p;

@@ -3,7 +3,7 @@
 #include "enemy_work.h"
 
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
-void func_001697E0(EnLOCAL_DATA *, s32);
+void enSCUSetAnime(EnLOCAL_DATA *, s32);
 void enFlagSetRotFloor(EnLOCAL_DATA *);
 void enFlagResetMoved(EnLOCAL_DATA *);
 f32 enGetPlayerDirection(EnLOCAL_DATA *);
@@ -17,7 +17,7 @@ void enSCUCtrlWaitCar(s8 *dp) {
         c = 100.0f;
         d = b;
         enSetSize((EnLOCAL_DATA *)dp, a, b, c, d);
-        func_001697E0((EnLOCAL_DATA *)dp, 0x18);
+        enSCUSetAnime((EnLOCAL_DATA *)dp, 0x18);
         enFlagSetRotFloor((EnLOCAL_DATA *)dp);
         enFlagResetMoved((EnLOCAL_DATA *)dp);
         ((EnLOCAL_DATA *)dp)->flag |= 8;

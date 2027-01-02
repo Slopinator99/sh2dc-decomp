@@ -1,3 +1,4 @@
+/* playerStickTriggered: a name of ours, the original name is not known */
 #include "types.h"
 
 extern s8 D_003FFAB8;
@@ -5,7 +6,7 @@ extern s8 D_003FFAB9;
 extern s8 D_003FFAD8;
 extern s8 D_003FFAD9;
 
-s32 func_00107E80(s32 arg0) {
+s32 playerStickTriggered(s32 arg0) {
     s32 var_v0;
     s32 var_v0_2;
     s32 var_v0_3;

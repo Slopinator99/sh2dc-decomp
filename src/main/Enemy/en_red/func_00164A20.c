@@ -6,7 +6,7 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
+f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, f32 *);
 f32 enREDGetFeelRange(void);
 f32 shAngleRegulate(f32);
 f32 enCalcDirection(f32 *, f32 *);
@@ -37,7 +37,7 @@ s32 enREDCanSeeCharacter(EnLOCAL_DATA *arg0, SubCharacter *m) {
     e = arg0;
     p = &m->pos.x;
     t = &arg0->scp->pos.x;
-    d = func_00149050(arg0, p, t);
+    d = enemyCheckSightLine(arg0, p, t);
     if (d >= 0.0f) {
         return 0;
     }

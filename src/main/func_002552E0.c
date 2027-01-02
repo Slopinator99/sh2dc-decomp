@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* Water13_Main: a name of ours, the original name is not known */
 /* HH_Class_Water_NN dispatcher (no name in the name map; same source as HH_Class_Water_13, grid as hh_class_water_13 in the beta dump) */
 #include "types.h"
 
@@ -78,7 +79,7 @@ void HH_Class_WaterCommon_Area_Enable_Table_Clear(u32 *, u32);
 void HH_Class_WaterCommon_Area_Enable_Manager(u32 *, WaveArea_Infomeation *, u32, s32);
 f32 HH_MathWrapper_Sinf(f32);
 f32 HH_MathWrapper_Cosf(f32);
-void func_002546B0(HH_Object_Water_13 *);
+void Water13_ClearWaves(HH_Object_Water_13 *);
 u32 func_002546E0(HH_Object_Water_13 *, ImpactQueue_Element *);
 void func_00254750(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
 u32 func_00254960(HH_Object_Water_13 *, f32 *, f32 *, u32, u32);
@@ -87,7 +88,7 @@ u32 HH_DBG_Wrapper_T0_COUNT_Get(void);
 u32 HH_DBG_Wrapper_T0_COUNT_Delta(void);
 f32 fmodf(f32, f32);
 
-u32 func_002552E0(void *pBlock, ImpactQueue_Element *pElement) {
+u32 Water13_Main(void *pBlock, ImpactQueue_Element *pElement) {
     u32 result = 1;
     HH_Object_Water_13 *pThis = pBlock;
     f32 rad;
@@ -101,7 +102,7 @@ u32 func_002552E0(void *pBlock, ImpactQueue_Element *pElement) {
         pThis->Step = 1;
         break;
     case 1:
-        func_002546B0(pThis);
+        Water13_ClearWaves(pThis);
         rad_omega = 0.017453292f * D_0039BF90 * pThis->Timer;
         if (rad_omega > 0.0f) {
             rad = fmodf(rad_omega, 6.2831855f);

@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegRunMotionComp: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -11,11 +12,11 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(MPEG_H); n = 0; } }
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
 #define MPEG_B B
 #define MPEG_CTX C
 #define MPEG_HANDLE struct Q *
 #include "mpeg_2001.h"
-void func_002B4448(MPEG_P_ s32 i) { s32 k; if (MPG(b)[i].x138) { for (k = 0; k < MPG(b)[i].n; k++) { MPG(b)[i].f1[k](&MPG(b)[i].m1[k]); MPG(b)[i].f2[k](&MPG(b)[i].m2[k]); } } if (MPG(b)[i].x130 && MPG(b)[i].x13C) func_002BA850(MPEG_A_ "intra && skip MB"); if (MPG(b)[i].x130) func_002B53B8(MPG(b)[i].x128, MPG(b)[i].x4); else if (MPG(b)[i].x13C) func_002B53B8(MPG(b)[i].x128, MPG(x81C)); else func_002B5358(MPG(b)[i].x128, MPG(x81C), MPG(b)[i].x4); }
+void mpegRunMotionComp(MPEG_P_ s32 i) { s32 k; if (MPG(b)[i].x138) { for (k = 0; k < MPG(b)[i].n; k++) { MPG(b)[i].f1[k](&MPG(b)[i].m1[k]); MPG(b)[i].f2[k](&MPG(b)[i].m2[k]); } } if (MPG(b)[i].x130 && MPG(b)[i].x13C) mpegError(MPEG_A_ "intra && skip MB"); if (MPG(b)[i].x130) func_002B53B8(MPG(b)[i].x128, MPG(b)[i].x4); else if (MPG(b)[i].x13C) func_002B53B8(MPG(b)[i].x128, MPG(x81C)); else mpegAddResidual(MPG(b)[i].x128, MPG(x81C), MPG(b)[i].x4); }

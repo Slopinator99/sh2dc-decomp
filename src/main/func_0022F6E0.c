@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcAutoLoadStep: a name of ours, the original name is not known */
 typedef struct {
     char pad0[0x2B37D];
     signed char head;           /* 0x2B37D */
@@ -29,27 +30,27 @@ extern McSys *D_011F32D0;
 extern McSave D_012361E0;
 extern int D_011F3310;
 void shQzero(void *p, int size);          /* shQzero */
-void func_00225270(signed char kind, signed char id, short arg);
+void mcPushJob(signed char kind, signed char id, short arg);
 void func_002984B8(void *dst, void *src, int n);    /* memcpy */
-void func_00237DE0(void *a, void *b);
+void mcSetSystemData(void *a, void *b);
 
 static inline int McJobEmpty(void) {
     return D_011F3300->head == D_011F3300->tail;
 }
 
-int func_0022F6E0(void) {
+int mcAutoLoadStep(void) {
     switch (D_011F32D0->step) {
     case 0:
         shQzero(D_011F32D0->x400, 0x8C);
         D_011F32D0->x490 = 0;
         D_011F32D0->x498 = 0.0f;
         D_011F32D0->x49C = 0;
-        func_00225270(0x17, 0, 0);
+        mcPushJob(0x17, 0, 0);
         D_011F32D0->step++;
         break;
     case 1:
         if (McJobEmpty()) {
-            func_00225270(0x17, 1, 0);
+            mcPushJob(0x17, 1, 0);
             D_011F32D0->step++;
         }
         break;
@@ -63,7 +64,7 @@ int func_0022F6E0(void) {
                 D_012361E0.x70 = D_011F32D0->x498;
                 D_011F3310 |= 0x20;
                 func_002984B8(D_011F3300->x2BA88, &D_012361E0, 0x94);
-                func_00237DE0(D_011F3300->x2BA88, D_011F3300->x2BC44);
+                mcSetSystemData(D_011F3300->x2BA88, D_011F3300->x2BC44);
                 D_011F32D0->step = -1;
                 return 1;
             }

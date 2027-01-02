@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceSifCheckStatRpc (libsifrpc): named after the public Sony SDK function that does the same */
 
 
-int func_002AC3A0(int a0) {
+int sceSifCheckStatRpc(int a0) {
     int a1;
     int t1;
     int t2;

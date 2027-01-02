@@ -27,16 +27,16 @@ typedef struct {
     Vec4 dir;           /* 0x20 */
     Vec4 pad30;
 } ImpactDesc;
-void func_00288130(SplashObj *o, SplashElem *e);    /* Object_Initialize */
-float func_002BDC20(Vec4 *a, Vec4 *b);              /* dot */
+void BloodPool01_Initialize(SplashObj *o, SplashElem *e);    /* Object_Initialize */
+float sceVu0InnerProduct(Vec4 *a, Vec4 *b);              /* dot */
 float HH_MathWrapper_Sqrtf(float f);                       /* HH_MathWrapper_Sqrtf */
 unsigned int rand(void);                   /* rand */
 float fmodf(float a, float b);              /* fmodf */
-void func_002BDEB0(Mat4 *m);                        /* unit matrix */
-void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
-void func_002BDFF8(Mat4 *d, Mat4 *s, float a);      /* rotate X */
-void func_002BDE08(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
-void func_002BDB88(Vec4 *d, Mat4 *m, Vec4 *v);      /* apply */
+void sceVu0UnitMatrix(Mat4 *m);                        /* unit matrix */
+void sceVu0RotMatrixY(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
+void sceVu0RotMatrixX(Mat4 *d, Mat4 *s, float a);      /* rotate X */
+void sceVu0TransMatrix(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
+void sceVu0ApplyMatrix(Vec4 *d, Mat4 *m, Vec4 *v);      /* apply */
 void HH_Effect_Object_Impact_Post(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
 extern Vec4 D_003A8550;
 extern Vec4 D_003A8560;
@@ -73,11 +73,11 @@ unsigned int HH_Class_Blood_Pool_Phenomenon_01(void *pBlock, SplashElem *pE) {
 
     switch (o->step) {
     case 0:
-        func_00288130(o, pE);
+        BloodPool01_Initialize(o, pE);
         o->step = 1;
         break;
     case 1:
-        speed = func_002BDC20(&pE->dir, &pE->dir);
+        speed = sceVu0InnerProduct(&pE->dir, &pE->dir);
         speed = HH_MathWrapper_Sqrtf(speed);
         for (i = 0; i < 6; i++) {
             yaw = Wrap(0.017453292f * ((int)rand() % 360));
@@ -86,17 +86,17 @@ unsigned int HH_Class_Blood_Pool_Phenomenon_01(void *pBlock, SplashElem *pE) {
             pitch = Wrap(o->rot + pitch);
             v1 = D_003A8550;
             v1.v[2] = len;
-            func_002BDEB0(&m);
-            func_002BE0A0(&m, &m, yaw);
-            func_002BDE08(&m, &m, &pE->pos);
-            func_002BDB88(&d.pos, &m, &v1);
+            sceVu0UnitMatrix(&m);
+            sceVu0RotMatrixY(&m, &m, yaw);
+            sceVu0TransMatrix(&m, &m, &pE->pos);
+            sceVu0ApplyMatrix(&d.pos, &m, &v1);
             v2 = D_003A8560;
             v2.v[2] = speed;
             pitch = Wrap(pitch);
-            func_002BDEB0(&m);
-            func_002BDFF8(&m, &m, pitch);
-            func_002BE0A0(&m, &m, yaw);
-            func_002BDB88(&d.dir, &m, &v2);
+            sceVu0UnitMatrix(&m);
+            sceVu0RotMatrixX(&m, &m, pitch);
+            sceVu0RotMatrixY(&m, &m, yaw);
+            sceVu0ApplyMatrix(&d.dir, &m, &v2);
             d.x04 = 0;
             d.x08 = 0;
             d.type = 14;

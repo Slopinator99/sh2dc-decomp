@@ -39,7 +39,7 @@ void lower_lsrun_2d();
 void shCharacterAnimeSpeedAdd_();
 float ItemAmpolueEfficacy(void);
 void PlayerSetAttackWithRunIsOk();
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 extern char d[];
 extern int D_003FF804;
 extern u8 D_003FFC0A;
@@ -78,7 +78,7 @@ void lower_lsrun_2d(SubCharacter *p) {
             break;
         }
         p->spd = var_f1_2;
-        shCharacterAnimeSpeedAdd_(p, 2, func_002C1C60(1536.0f * -(1.0f - D_003FFBFC)));
+        shCharacterAnimeSpeedAdd_(p, 2, fptosi(1536.0f * -(1.0f - D_003FFBFC)));
         break;
     }
     p->spd_org = p->spd;

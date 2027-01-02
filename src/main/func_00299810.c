@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* qsort (newlib): named after the public library source */
 
 /* */
 typedef unsigned int size_t; typedef int (*Cmp)(const void *, const void *);
@@ -10,7 +11,7 @@ static __inline__ void swapfunc(char *a, char *b, int n, int swaptype) { if(swap
 #define vecswap(a, b, n) if ((n) > 0) swapfunc(a, b, n, swaptype)
 static __inline__ char *med3(char *a, char *b, char *c, Cmp cmp) {
  return cmp(a, b) < 0 ? (cmp(b, c) < 0 ? b : (cmp(a, c) < 0 ? c : a )) :(cmp(b, c) > 0 ? b : (cmp(a, c) < 0 ? a : c )); }
-void func_00299810(void *a, size_t n, size_t es, Cmp cmp) {
+void qsort(void *a, size_t n, size_t es, Cmp cmp) {
  char *pa, *pb, *pc, *pd, *pl, *pm, *pn; int d, r, swaptype, swap_cnt;
 loop: SWAPINIT(a, es); swap_cnt = 0;
  if (n < 7) { for (pm = (char *) a + es; pm < (char *) a + n * es; pm += es) for (pl = pm; pl > (char *) a && cmp(pl - es, pl) > 0; pl -= es) swap(pl, pl - es); return; }
@@ -30,6 +31,6 @@ loop: SWAPINIT(a, es); swap_cnt = 0;
  pn = (char *) a + n * es;
  r = min(pa - (char *)a, pb - pa); vecswap(a, pb - r, r);
  r = min(pd - pc, pn - pd - es); vecswap(pb, pn - r, r);
- if ((r = pb - pa) > es) func_00299810(a, r / es, es, cmp);
+ if ((r = pb - pa) > es) qsort(a, r / es, es, cmp);
  if ((r = pd - pc) > es) { a = pn - r; n = r / es; goto loop; }
 }

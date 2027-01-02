@@ -1,5 +1,6 @@
+/* sceVu0ITOF4Vector (libvu0): named after the public Sony SDK function that does the same */
 /* Not marked hand-written by splat, but no C form reproduced it yet; kept as asm. */
-asm void func_002BDE90(void) {
+asm void sceVu0ITOF4Vector(void) {
     lqc2 $vf4, 0x0($a1)
     vitof4.xyzw $vf5, $vf4
     jr $ra

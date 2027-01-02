@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* filterDrawColorAdjust: a name of ours, the original name is not known */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u128 q; } Q1;
@@ -9,7 +10,7 @@ Pf *sh2gfw_Get_FilterCommandParams(void);
 extern s8 D_002D4AA0[]; extern Qw D_002D60B0, D_002D60D0; extern u8 D_002D6EB0[4], D_002D6EA5; extern u32 D_002D6EB4; extern u16 D_002D6DD8; extern s32 D_002D4AAC; extern s8 Env_ctl[];
 u32 sh2gfw_GetTexTBP0(s8 *, s32); s32 sh2gfw_GetNowDispFBP(s8 *); void sh2gfw_setREF_tagchain(Qw **, Qw *);
 typedef struct { s32 v[4]; } Ic;
-s32 func_00180940(Qw **pp, s32 mode, Ic *col) {
+s32 filterDrawColorAdjust(Qw **pp, s32 mode, Ic *col) {
     s32 ix;
     Qw *qwd;
     s32 tx;

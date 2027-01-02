@@ -1,5 +1,6 @@
+/* mpegAverageLuma: a name of ours, the original name is not known */
 #include "version.h"
-asm void func_002B4C60(void) {
+asm void mpegAverageLuma(void) {
     lw $a1, 0x14($a0)
     lw $a2, 0x18($a0)
     lw $a3, 0x8($a0)

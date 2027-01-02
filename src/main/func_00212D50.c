@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enONIStartDeath: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
@@ -27,7 +28,7 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
     }
     return r;
 }
-void func_00212D50(EnLOCAL_DATA *dp) {
+void enONIStartDeath(EnLOCAL_DATA *dp) {
     f32 d0;
     f32 a;
     f32 b;

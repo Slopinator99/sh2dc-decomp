@@ -1,6 +1,7 @@
+/* clusterShowAll: a name of ours, the original name is not known */
 #include "common.h"
 
-void func_001049B0(void *p) {
+void clusterShowAll(void *p) {
     S32(p, 0x2664) = 0;
     S32(p, 0x2574) = 0;
     S32(p, 0x2484) = 0;

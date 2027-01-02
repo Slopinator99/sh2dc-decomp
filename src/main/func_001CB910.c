@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
+/* titleSetMenuItems: a name of ours, the original name is not known */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_0117FB48, D_0117FD00, D_0117FD08, D_0117FD18[], D_011F3310;
-void func_001CB910(void) {
+void titleSetMenuItems(void) {
     if (D_0117FB48 == 2) {
         D_0117FD18[0] = -1;
         D_0117FD18[1] = 3;

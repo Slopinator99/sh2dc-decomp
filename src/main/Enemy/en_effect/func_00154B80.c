@@ -27,7 +27,7 @@ void spkCloseGiftag(void);
 void spkOpenDGiftag(u64, s32, s32, s32);
 
 #ifndef VERSION_2001
-/* func_00153F50, from the same original file: see --tu-callee in tools/mwcc_post.py */
+/* insectPackXYZ, from the same original file: see --tu-callee in tools/mwcc_post.py */
 static u64 callee_func_00153F50(void *v_) {
     register void *v = v_;
     register unsigned long long r;
@@ -42,9 +42,9 @@ static u64 callee_func_00153F50(void *v_) {
     }
     return r;
 }
-#define func_00153F50 callee_func_00153F50
+#define insectPackXYZ callee_func_00153F50
 #else
-static inline u64 func_00153F50(void *v_) {
+static inline u64 insectPackXYZ(void *v_) {
     register void *v = v_;
     register unsigned long long r;
     asm {
@@ -120,7 +120,7 @@ void enEfctDrawSpray(Spray *o) {
     addPacket(reg);
     addPacket(vuPack2(o->x5C, o->x60));
     addPacket(2);
-    addPacket(func_00153F50(c));
+    addPacket(insectPackXYZ(c));
     addPacket(13);
     vuCopy(p, c);
     rgb = packColor(r, g, b);
@@ -132,7 +132,7 @@ void enEfctDrawSpray(Spray *o) {
         p[1] = c[1] + ry * sintable[i & 15];
         addPacket(vuPack2(o->x5C + uv * sintable[(i + 4) & 15], o->x60 + uv * sintable[i & 15]));
         addPacket(2);
-        addPacket(func_00153F50(p));
+        addPacket(insectPackXYZ(p));
         addPacket(5);
     }
     spkCloseGiftag();

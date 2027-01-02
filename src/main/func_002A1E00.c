@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __kernel_rem_pio2 (libm): named after the public library source */
 /* RODATA: 0x3CB1C0 */
 #include "types.h"
 

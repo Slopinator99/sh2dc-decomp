@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* charaCreatePlayer: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -15,7 +16,7 @@ extern f32 D_011C1464;
 extern f32 D_011C1468;
 extern f32 D_011C146C;
 extern u8 D_0123626C;
-void func_001D74D0(void) {
+void charaCreatePlayer(void) {
     VuVec sp10;
     VuVec sp20;
 

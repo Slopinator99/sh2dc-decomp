@@ -1,8 +1,8 @@
 /* titleBacktoMainMenuFromLevelMenu (src/Event/title.c, beta debug symbols, align) */
 #include "types.h"
 
-s32 func_001CB910();
-s32 func_00226080();
+s32 titleSetMenuItems();
+s32 mcLoadLatestStep();
 s32 shSdCall();
 extern s32 D_01101B88;
 extern s32 D_01101B8C;
@@ -15,8 +15,8 @@ extern s32 D_0117FD08;
 extern s32 D_0117FD0C;
 
 void titleBacktoMainMenuFromLevelMenu(void) {
-    D_0117FD00 = func_00226080();
-    func_001CB910();
+    D_0117FD00 = mcLoadLatestStep();
+    titleSetMenuItems();
     D_0117FD0C = 0x42700000;
     D_0117FD08 = 3;
     shSdCall(0x2713, 0, 0, 0);

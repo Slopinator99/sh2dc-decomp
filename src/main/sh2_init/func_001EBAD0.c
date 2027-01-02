@@ -9,14 +9,14 @@ s32 shCharacterPlayerWorkInitAtGameStart();
 s32 shCharacterInitSubCharacter();
 s32 shCharacterInitSkeltons();
 s32 shCharacterInitCluster();
-s32 func_00143ED0();
+s32 enemyWorkClear();
 s32 sh2gfw_srInit_ModelDrawWork();
 s32 kari_ChAlloc_Init();
-s32 func_001988E0();
-s32 func_00198950();
-s32 func_00199650();
+s32 shSdResetAll();
+s32 shSdClearWork();
+s32 shSdStageBankUpdate();
 s32 SeSoundManager();
-s32 func_0019B080();
+s32 shSdBgmIsStopped();
 s32 step_init_ONE();
 s32 all_Frame_Buffer_Clear();
 s32 DrawLopp_Pre();
@@ -24,19 +24,19 @@ s32 DrawLopp_Post();
 s32 EventProgInit();
 s32 fontClear();
 s32 fsSync();
-s32 func_001D14E0();
+s32 dbPrintStub();
 s32 dbFlag();
 s32 PlayingInfoHotInit();
 s32 ScreenEffectInit();
 s32 ___dbFlowSetCheckPoint();
 s32 shCharacterMariaWorkInit();
-s32 func_00206DF0();
+s32 mariaSetHpByLevel();
 s32 lisSync();
 s32 CharaDataLoadItem();
 s32 CharaDataDeleteAll();
-s32 func_002246B0();
-s32 func_002381B0();
-s32 func_00242730();
+s32 mcWorkInit();
+s32 optionApplyAll();
+s32 noiseInit();
 s32 shSdCall();
 s32 MemShareWaitRealloc();
 extern union { u8 b; s32 w; } D_01101B84;
@@ -72,7 +72,7 @@ s32 systemHotInit(void) {
     temp_s2_2 = temp_s2 & 0xFF;
     if (temp_s2_2 > 0) {
         DrawLopp_Pre();
-        func_001D14E0("Hot Init: %d(%d)", temp_s2_2, D_011C1440);
+        dbPrintStub("Hot Init: %d(%d)", temp_s2_2, D_011C1440);
     } else {
         D_011C1440 = 0;
     }
@@ -82,9 +82,9 @@ s32 systemHotInit(void) {
         if (temp_s2_2 == 0) {
             ___dbFlowSetCheckPoint("`hot init:sd reset'(sh2_init.c:" EACH("194", "194", "194", "194", "194", "189", "194") ")");
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
-            func_001988E0();
+            shSdResetAll();
 #endif
-            func_00198950();
+            shSdClearWork();
             fsSync(0, -1);
             lisSync(0, -1);
         }
@@ -98,7 +98,7 @@ s32 systemHotInit(void) {
             break;
         case 1:
             ___dbFlowSetCheckPoint("`hot init:mc'(sh2_init.c:" EACH("221", "221", "221", "221", "221", "205", "221") ")");
-            func_002246B0();
+            mcWorkInit();
             D_0116A56C = 0;
             D_0116A568 = 0;
             D_0116A570 = 0xFFFFFF;
@@ -112,7 +112,7 @@ s32 systemHotInit(void) {
             ___dbFlowSetCheckPoint("`hot init:chara data'(sh2_init.c:" EACH("237", "237", "237", "237", "237", "221", "237") ")");
             CharaDataDeleteAll(1);
             CharaDataLoadItem();
-            func_00143ED0();
+            enemyWorkClear();
             shCharacterInitSubCharacter();
             shCharacterInitSkeltons();
             shCharacterInitCluster();
@@ -123,14 +123,14 @@ s32 systemHotInit(void) {
             shCharacterPlayerWorkInitAtPowerOn();
             shCharacterPlayerWorkInitAtGameStart();
             shCharacterMariaWorkInit();
-            func_00206DF0();
+            mariaSetHpByLevel();
             break;
         case 5:
             ___dbFlowSetCheckPoint("`hot init:event'(sh2_init.c:" EACH("257", "257", "257", "257", "257", "241", "257") ")");
             EventProgInit();
             shSdCall(0x3F4, 0, 0, 0);
 #ifndef VERSION_2001
-            func_00242730();
+            noiseInit();
 #endif
             break;
         case 6:
@@ -138,7 +138,7 @@ s32 systemHotInit(void) {
             D_011377A0 = 0;
             D_012361E0 = 0;
             PlayingInfoHotInit();
-            func_002381B0();
+            optionApplyAll();
             break;
         case 7:
             ___dbFlowSetCheckPoint("`hot init:drama'(sh2_init.c:" EACH("271", "271", "271", "271", "270", "254", "270") ")");
@@ -147,13 +147,13 @@ s32 systemHotInit(void) {
             break;
         case 8:
             ___dbFlowSetCheckPoint("`hot init:sd load'(sh2_init.c:" EACH("276", "276", "276", "276", "275", "259", "275") ")");
-            func_00199650();
+            shSdStageBankUpdate();
             break;
         case 9:
         default:
             ___dbFlowSetCheckPoint("`hot init:sd wait'(sh2_init.c:" EACH("281", "281", "281", "281", "280", "264", "280") ")");
             SeSoundManager();
-            if ((func_0019B080() != 0) && (fsSync(1, -1) >= 0)) {
+            if ((shSdBgmIsStopped() != 0) && (fsSync(1, -1) >= 0)) {
                 var_s0 = 1;
             }
             break;

@@ -1,4 +1,5 @@
-asm void func_002B4D00(void) {
+/* mpegAverageChroma: a name of ours, the original name is not known */
+asm void mpegAverageChroma(void) {
     .set noreorder
     lw         a1, 0x14(a0)
     lw         a2, 0x18(a0)

@@ -3796,3 +3796,23 @@ the tracker. Zero bytes that only align the next proven object are counted with 
   (0x314), `model_adr`, `anime_adr`, `clani_adr` (0x328 to 0x330). The offsets the code uses fit it.
 - `stage` is a `Stage_Data *`; `D_00406594` is the first `SubCharacter` of the list linked by `next`.
 - In some functions giving the variable its real type changes the compiled bytes. There the cast stands at the access.
+
+## Readable source: every main function has a name (2027-01-02)
+
+- The 1,659 main functions without a name were read one by one. `config/ntsc-u/library_names.txt` and the new
+  `config/ntsc-u/own_names.txt` hold the names; the last column says where a name comes from:
+  `library` / `syscall` (public source or system call number), `sdk` (does what the public Sony function of that name does; read
+  from the code, not from a symbol), `static` (original name from the beta that several files share, with the file in front),
+  `ours` (1,230 functions: a name of ours that says what the code seems to do; not original, can be wrong).
+- Each file with a name of ours says so at its top. The README counts names of ours apart from original names.
+- `gamemain.c`, `now_loading.c` and `logo.c` name their steps in log texts; those settled several names (`gameOverStep`, `nowLoadingStep`).
+- Still `func_<address>` in some files: `memcpy`, `sqrtf` and `fabsf`, which the compiler treats in its own way.
+
+## Readable source: overlay functions that several overlays share (2027-01-02)
+
+- 719 overlay functions, compared by their compiled code without addresses: 143 of them in 21 groups are copies (7,900 of 322,052
+  bytes). The seven largest groups (22 functions) now have one body each in `include/overlay_shared/`; the file of each
+  overlay only gives the addresses. Largest: the falling parts of model 0x517 in emr, erb, erc and esu (1,184 bytes).
+- The other groups are functions of a few instructions (60 empty ones, 18 times the same 40 bytes). A shared body would be longer than the function.
+- The linkers of the other versions move fixed addresses (`0x0113...`) they find in the text of a source file, not in its
+  headers. So a shared body takes them as macros from the overlay file, and `asm_mark.h` has to be named there too.

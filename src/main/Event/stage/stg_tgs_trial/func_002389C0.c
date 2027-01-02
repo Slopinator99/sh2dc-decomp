@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 x, y; } P2; typedef struct { s16 x0, y0, x1, y1; } P4;
 extern s32 D_01137720, ev_s_step, D_01137710, D_01137708, D_003FF780, D_011444C0; extern u32 D_011377C8; extern s8 D_003D2730[], D_003D2738[], D_01137C38[]; extern P2 D_0037E650[][4]; extern P4 D_0037E530[][4];
-void func_0011FF20(s32, s32); s32 func_001B57F0(s32); s32 EvSubFileLoadAndFadeOut(s32, s8 *, s8 *); void EvSubPictureStart(void); void EvSubPictureDisplayOnly(void); void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PicDraw_Data *); void EvSubPictureFilter(void); void func_001B69D0(void); s32 func_001D1100(s32, s64); s32 ScreenEffectFadeCheck(void);
+void playerSetEventFlag4000(s32, s32); s32 evMessageStep(s32); s32 EvSubFileLoadAndFadeOut(s32, s8 *, s8 *); void EvSubPictureStart(void); void EvSubPictureDisplayOnly(void); void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PicDraw_Data *); void EvSubPictureFilter(void); void evDrawCursorFade(void); s32 shPadGetTrigger(s32, s64); s32 ScreenEffectFadeCheck(void);
 static inline void set(s32 n) {
     D_01137720 = n;
     ev_s_step = 0;
@@ -16,7 +16,7 @@ s32 EvProgGuruguruNumber(void) {
 
     switch (D_01137720) {
     case 0:
-        func_0011FF20(D_003FF780, 1);
+        playerSetEventFlag4000(D_003FF780, 1);
         if (D_011377C8 & 1) {
             set(2);
         } else {
@@ -24,7 +24,7 @@ s32 EvProgGuruguruNumber(void) {
         }
         break;
     case 10:
-        if (func_001B57F0(3)) {
+        if (evMessageStep(3)) {
             if (D_01137710) {
                 D_01137708 = 0;
                 set(13);
@@ -74,13 +74,13 @@ s32 EvProgGuruguruNumber(void) {
         if (D_01137720 == 7) {
             EvSubPictureFilter();
         }
-        func_001B69D0();
+        evDrawCursorFade();
         if (D_01137720 == 8) {
-            if (func_001D1100(0, (s64)0x100000 << 32)) {
+            if (shPadGetTrigger(0, (s64)0x100000 << 32)) {
                 set(7);
             }
         } else if (D_01137720 == 7) {
-            if (func_001B57F0(4)) {
+            if (evMessageStep(4)) {
                 set(4);
             }
         } else {
@@ -90,7 +90,7 @@ s32 EvProgGuruguruNumber(void) {
         }
         break;
     case 13:
-        func_0011FF20(D_003FF780, 0);
+        playerSetEventFlag4000(D_003FF780, 0);
         return 1;
     }
     return 0;

@@ -4,13 +4,13 @@
 #include "sh_vu_inline.h"
 
 typedef float V4[4];
-extern s32 *func_2413B0(void);
+extern s32 *drawEnvGetCurrent(void);
 s32 DramaDemoNumber(void);
 s32 sh2gfw_Check_ParallelDemoLight(s32);
 void sh2gfw_Set_DemoRefrectionHighLight(f32 *, f32 *);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 void sh2gde_Get_EyeDir(f32 *);
-void func_2BDE38(f32 *, f32 *);
+void sceVu0CopyVector(f32 *, f32 *);
 extern V4 D_01F27E00, D_01F27E10, D_01F27E20, D_01F27E30, D_01F27E40, D_01F27E50, D_01F27E60, D_01F27E70;
 extern f32 D_01F27E1C, D_1144FB0;
 
@@ -25,10 +25,10 @@ void func_01F26740(void) {
 
     if (DramaDemoNumber() == 0) {
         st = sh2gfw_Check_ParallelDemoLight(1);
-        room = *func_2413B0();
+        room = *drawEnvGetCurrent();
         if (room == 0xB00AD || room == 0xB00B1 || room == 0xB005D || room == 0xB00B5) {
-            func_2BDE38(D_01F27E30, D_01F27E20);
-            func_2BDE38(D_01F27E50, D_01F27E40);
+            sceVu0CopyVector(D_01F27E30, D_01F27E20);
+            sceVu0CopyVector(D_01F27E50, D_01F27E40);
             sh2gde_Get_EyeDir(D_01F27E20);
             dot = vuInnerProductN(D_01F27E20, D_01F27E50);
             vuOuterProduct(side, D_01F27E20, D_01F27E50);

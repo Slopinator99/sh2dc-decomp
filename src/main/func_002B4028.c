@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegSetupMotionComp: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -11,7 +12,7 @@ typedef struct { u8 * x0; s32 x4, x8, xC, x10; } Rf;
 #define MPEG_CTX C
 #include "mpeg_2001.h"
 extern Fn D_003B2098[], D_003B20B8[];
-void func_002B4028(MPEG_P_ Rf *r, s32 my, s32 a3, s32 dy, s32 h, s32 mx, s32 oy, s32 vx, s32 vy, s32 fld, s32 k)
+void mpegSetupMotionComp(MPEG_P_ Rf *r, s32 my, s32 a3, s32 dy, s32 h, s32 mx, s32 oy, s32 vx, s32 vy, s32 fld, s32 k)
 {
     s32 q;
     s32 dy2;

@@ -4,8 +4,8 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 
-f32 func_002BDB88(void *, void *, void *);
-void func_002BDCD0(float *, void *);
+f32 sceVu0ApplyMatrix(void *, void *, void *);
+void sceVu0InversMatrix(float *, void *);
 typedef struct { s16 a; s16 b; } Pair;
 typedef struct { Pair e[4]; } Pair4;
 typedef struct { s8 x0[0x40]; s8 x40[0x10]; f32 x50; s32 x54; s8 p58[0xC]; s8 *x64; s8 p68[8]; } Elem;
@@ -23,8 +23,8 @@ void sh2shd_renew_outdoor_man(Arg0 *arg0, s8 *arg1, Arg2 *arg2) {
 
     for (var_s0 = 0; var_s0 < arg0->x4; var_s0 += 1) {
         sp90 = *(Pair4 *)(arg0->x44[var_s0].x64 + 0x60);
-        func_002BDCD0(sp50, arg0->x44[var_s0].x0);
-        func_002BDB88(arg0->x44[var_s0].x40, sp50, arg1);
+        sceVu0InversMatrix(sp50, arg0->x44[var_s0].x0);
+        sceVu0ApplyMatrix(arg0->x44[var_s0].x40, sp50, arg1);
         if (sp90.e[0].b == 3) {
             temp_f1 = arg2->x4;
             if (temp_f1 < 8000.0f) {

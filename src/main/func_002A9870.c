@@ -1,4 +1,5 @@
-asm void func_002A9870(void) {
+/* _SyncDCache (kernel): named after the public Sony SDK function that does the same */
+asm void _SyncDCache(void) {
     lui $a3, (0xFFFFF000 >> 16)
     daddu $a2, $zero, $zero
     ori $a3, $a3, (0xFFFFF000 & 0xFFFF)

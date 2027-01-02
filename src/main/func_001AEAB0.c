@@ -1,7 +1,8 @@
+/* shadowGetModelSizeA: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
-s32 func_001AEAB0(s32 arg0) {
+s32 shadowGetModelSizeA(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = arg0 & 0xFFFF;

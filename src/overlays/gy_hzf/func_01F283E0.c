@@ -3,7 +3,7 @@
 #include "types.h"
 #include "asm_mark.h"
 #pragma opt_common_subs on
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void SeCall(s32, f32, s32);
 extern volatile f32 D_11376E8;
 extern volatile f32 D_11376F0;
@@ -23,7 +23,7 @@ void func_01F283E0(void) {
     s32 n;
     s32 v;
 
-    if (func_1D1100(0, 0x10000000000000ULL) == 0) {
+    if (shPadGetTrigger(0, 0x10000000000000ULL) == 0) {
         return;
     }
     n = 13;

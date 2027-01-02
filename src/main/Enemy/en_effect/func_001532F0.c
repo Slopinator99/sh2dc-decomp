@@ -2,12 +2,12 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-s32 func_00153B10();
-s32 func_00153F80();
+s32 insectDrawSprite();
+s32 insectGetTexture();
 s32 enEfctSetInsectTex();
 s32 enEfctDrawSpray();
 s32 enEfctSetSprayTex();
-s32 func_001551B0();
+s32 insectDrawPolygon();
 s32 enEfctSetTYU2DTex();
 void spkOpenDGiftag(u64, s32, u32, s32);
 void spkCloseGiftag(u64);
@@ -43,20 +43,20 @@ void enEfctDraw(void) {
         for (n = ((Unk1532F0 *)D_010F6C04)->x04, p = (Unk1532F0 *)shTSKSearchTaskWithAtr(k, n, 5); p != NULL; n = p->x04, p = (Unk1532F0 *)shTSKSearchTaskWithAtr(k, n, 5)) {
             switch (k) {
             case 30:
-                func_00153B10(p);
+                insectDrawSprite(p);
                 break;
             case 31:
                 enEfctDrawSpray(p);
                 break;
             case 32:
-                func_001551B0(p);
+                insectDrawPolygon(p);
                 break;
             }
         }
     }
     i = 0;
     if (D_0058B4D0 != 0) {
-        func_00153F80();
+        insectGetTexture();
         i = 1;
     }
     if (D_0058B4D1 != 0) {

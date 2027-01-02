@@ -23,10 +23,10 @@ typedef struct {
     f32 Life;           /* 0x30 */
 } HH_Smoke_Arg;
 
-void func_00277F20(HH_Object_Smoke_00 *p, HH_Smoke_Arg *a);
-void func_0025B150(Mat4 *m);
+void Smoke00_Initialize(HH_Object_Smoke_00 *p, HH_Smoke_Arg *a);
+void effectGetWorldScreenMatrixA(Mat4 *m);
 int HH_ClassWrapper_Point_Clip_Judge(Mat4 *m, Vec4 *v, int n);
-void func_00278450(HH_Object_Smoke_00 *p, HH_Smoke_Arg *a);
+void Smoke00_Object_Draw(HH_Object_Smoke_00 *p, HH_Smoke_Arg *a);
 
 unsigned int HH_Class_Smoke_00(void *pBlock, HH_Smoke_Arg *a) {
     unsigned int result = 1;
@@ -35,7 +35,7 @@ unsigned int HH_Class_Smoke_00(void *pBlock, HH_Smoke_Arg *a) {
 
     switch (pThis->Step) {
     case 0:
-        func_00277F20(pThis, a);
+        Smoke00_Initialize(pThis, a);
         if (a->Life == 0.0f) {
             pThis->Step = 2;
         } else {
@@ -47,9 +47,9 @@ unsigned int HH_Class_Smoke_00(void *pBlock, HH_Smoke_Arg *a) {
             pThis->Step = 3;
         }
     case 2:
-        func_0025B150(&m);
+        effectGetWorldScreenMatrixA(&m);
         if (HH_ClassWrapper_Point_Clip_Judge(&m, (Vec4 *)((char *)a + 0x10), 1) == 0) {
-            func_00278450(pThis, a);
+            Smoke00_Object_Draw(pThis, a);
         }
         pThis->Timer += 0.033333335f;
         break;

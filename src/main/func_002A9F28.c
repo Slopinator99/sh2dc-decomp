@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* InitThread (kernel): named after the public Sony SDK function that does the same */
 struct TP { int status; void *func; void *stack; int stackSize; void *gp; int prio; int cur; int attr; int opt; int pad[3]; };
 struct SP { int count, max, init, wait; unsigned attr, opt; };
 struct Q2 { int a, b; };
@@ -7,14 +8,14 @@ extern int D_01F1D860;
 extern struct Q2 D_01F1D868;
 extern char D_01F1D460[];
 extern char D_004074F0[];
-void func_002A9E50();
+void threadServiceLoop();
 int CreateSema(struct SP *);
 int DeleteSema(int);
 int CreateThread(struct TP *);
 int StartThread(int, void *);
 int GetThreadId(void);
 int ChangeThreadPriority(int, int);
-int func_002A9F28(void)
+int InitThread(void)
 {
     struct TP tp;
     struct SP sp;
@@ -26,7 +27,7 @@ int func_002A9F28(void)
     D_01F1D860 = CreateSema(&sp);
     if (D_01F1D860 < 0)
         return -1;
-    tp.func = func_002A9E50;
+    tp.func = threadServiceLoop;
     tp.stack = D_01F1D460;
     tp.stackSize = 0x400;
     tp.gp = D_004074F0;

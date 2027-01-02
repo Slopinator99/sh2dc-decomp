@@ -1,8 +1,9 @@
+/* mapEventStart: a name of ours, the original name is not known */
 extern int D_011800F8;
 extern int D_011800E0;
 extern int D_01180120;
 
-void func_001D65F0(int a0) {
+void mapEventStart(int a0) {
     D_011800F8 = 0;
     switch (a0) {
     case 0:

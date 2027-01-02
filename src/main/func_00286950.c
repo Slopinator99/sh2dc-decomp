@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* rankPointsEnding: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
 extern u8 D_012361E4;
 
-u32 func_00286950(void) {
+u32 rankPointsEnding(void) {
     u32 var_v0;
 
     var_v0 = 0;

@@ -10,15 +10,15 @@ typedef struct { u8 b[8][8]; u8 p[0xC50]; } Pad;
 extern u8 D_002D6DF0, D_002D6DE0, D_002D6EB0, D_002D6EB1, D_002D6EB2, D_002D6EB3, D_002D6E00, D_002D6E30, D_002D6EA0, D_002D6EA1, D_002D6EA2, D_002D6EA3, D_002D6EA5, D_002D6DF6, D_002D6DF5; extern s8 D_002D6EB6, D_002D6EB7; extern s32 D_002D6EB4, D_002D6E20, D_002D6E24, D_002D6E28, D_002D6E2C;
 extern f32 D_002D6AD0, D_002D6AD4, D_002D6AD8, D_002D6B20, D_002D6B28, D_002D6B2C, D_002D6B30, D_002D6B34, D_002D6B38, D_002D6C30, D_002D6C34, D_002D6C38, D_002D6C3C, D_002D6C40, D_002D6C44, D_002D6C48, D_002D6C50, D_002D6C54, D_002D6C58, D_002D6C60, D_002D6C64, D_002D6C68, D_002D6C98, D_002D6C9C, D_002D6CC0, D_002D6CC8, D_002D6CCC, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C;
 extern Lp D_002D6BD0[]; extern Sbb D_002D4930; extern Pad noise_clut[]; extern u8 D_00E8379F[];
-s32 sprintf(char *, char *, ...); void func_001EB250(char *, s32, s32); Ded *Get_NowDrawEnvData(void); void sh2gde_Get_EyeDir(f32 *); void vwGetViewPosition(f32 *); s32 func_001D0710(void); s32 sh2gfw_Get_FilterCommand(void); Pfp *sh2gfw_Get_FilterCommandParams(void);
-#define E(X_, Y_) func_001EB250(buf, X_, Y_)
+s32 sprintf(char *, char *, ...); void dbGetSysPadPort(char *, s32, s32); Ded *Get_NowDrawEnvData(void); void sh2gde_Get_EyeDir(f32 *); void vwGetViewPosition(f32 *); s32 padAlwaysZero1D0710(void); s32 sh2gfw_Get_FilterCommand(void); Pfp *sh2gfw_Get_FilterCommandParams(void);
+#define E(X_, Y_) dbGetSysPadPort(buf, X_, Y_)
 
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
 void kari_DBG_print_junbi(u64 *res) {
     char buf[128]; f32 svt[4]; s32 iy; s32 padport; s32 kx; s32 ix[8]; s32 iz; s32 ih; s32 ky; s32 iyy; s32 k1; Lp *lp; Sld *sld; Pld *pld; s32 no; Ded *ded; s32 snum; s32 realsnum; Pfp *pfp;
     iy = 0x38;
-    padport = func_001D0710();
+    padport = padAlwaysZero1D0710();
     if (!(D_002D6DF0 - 4)) return;
     if (padport != 2 && padport != 3) { sprintf(buf, "pad_x=%d lines=%d ", padport, *res); E(8, 0x28); return; }
     sh2gde_Get_EyeDir(svt);

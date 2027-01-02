@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* cvt (newlib): named after the public library source */
 #include "types.h"
 
 union double_union { f64 d; u32 i[2]; };

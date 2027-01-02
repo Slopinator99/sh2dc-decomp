@@ -2,7 +2,7 @@
 #include "types.h"
 #include "sh2_types.h"
 
-s32 func_001AEA90();
+s32 shadowAddPacketCountC();
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -40,7 +40,7 @@ void shadow_add_micro2kick_packet(SHADOW_MICRO_FRAME *arg0, SHADOW_PACKET_BUF *a
     temp_s0->x24 = 0;
     temp_s0->x28 = 0x0300006E;
     temp_s0->x2C = 0x020001C9;
-    func_001AEA90(0x30);
+    shadowAddPacketCountC(0x30);
     temp_s0->x30 = 0x70000000;
     temp_s0->x34 = 0;
     temp_s0->x38 = 0;

@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G8 */
+/* scfBinToBcd: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "scf_2001.h"
 
-s32 func_002BD268(s32 arg0) {
+s32 scfBinToBcd(s32 arg0) {
     u32 temp_a0;
 
     temp_a0 = arg0 & 0xFF;

@@ -7,12 +7,12 @@ typedef int u128 __attribute__((mode(TI)));
 extern _AnimeInfo pjames_demo_anim[];
 extern s32 D_003A5968[];
 s16 shCharacterGetModelID(SubCharacter *);
-void func_00104A60(s32);
+void clusterClearHideFlags(s32);
 s32 shCharacterGetAnimeAdrForDrama(SubCharacter *, s32);
 void shCharacterAnimeSet(SubCharacter *, s32, s32, _AnimeInfo *, s32);
 s32 shCharacterHumanPJAMESAnimeSet(SubCharacter *o, s32 no) {
     s16 id = shCharacterGetModelID(o);
-    func_00104A60((*(s32 *)&o->sk_top));
+    clusterClearHideFlags((*(s32 *)&o->sk_top));
     if ((s16)id == 0x100 || (s16)id == 0x101) {
         s32 k = no - 950;
         _AnimeInfo *e = &pjames_demo_anim[k];

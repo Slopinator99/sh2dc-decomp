@@ -1,10 +1,11 @@
+/* mcMakeDirPath: a name of ours, the original name is not known */
 #include "version.h"
 extern char *D_011F3300;
 extern char D_00377708[];
 void sprintf();
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-void func_0022DAC0(char *a)
+void mcMakeDirPath(char *a)
 {
     char *d;
     char *s;
@@ -26,7 +27,7 @@ void func_0022DAC0(char *a)
     *d = 0;
 }
 #else
-void func_0022DAC0(int a0) {
+void mcMakeDirPath(int a0) {
     sprintf(D_011F3300 + V2001(0x2B9D4, 0x20034), "/%s%s", D_00377708, a0);
 }
 #endif

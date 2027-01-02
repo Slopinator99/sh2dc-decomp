@@ -10,7 +10,7 @@ s32 enCalcTimer(s32);
 f32 shRandF(void);
 void enSoundCall(f32, s32, void *);
 void enSoundCall3D(f32, s32, void *);
-s32 func_00144B00(s8 *);
+s32 enemyGetFloorLimit(s8 *);
 void enGetSkeletonMatrix(f32 *, void *, s32);
 void shMulMatrix(f32 *, void *, f32 *);
 void HH_Effect_Object_Ground_Impact_Post_forEnemy(void *, s32);
@@ -24,7 +24,7 @@ void enSCUSoundCrawl(EnLOCAL_DATA *dp) {
         return;
     }
     dp->u.scu.count = enCalcTimer(20);
-    if (func_00144B00((s8 *)dp)) {
+    if (enemyGetFloorLimit((s8 *)dp)) {
         enGetSkeletonMatrix(v, dp, 11);
         shMulMatrix(v, (s8 *)dp->scp + 0x60, v);
         HH_Effect_Object_Ground_Impact_Post_forEnemy(buf, 0);

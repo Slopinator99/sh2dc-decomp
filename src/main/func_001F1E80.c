@@ -1,6 +1,7 @@
+/* screenEffectClearRequest: a name of ours, the original name is not known */
 extern int D_00373F88;
 
-void func_001F1E80(void) {
+void screenEffectClearRequest(void) {
     if (D_00373F88 != 0) {
         D_00373F88 = 0;
     }

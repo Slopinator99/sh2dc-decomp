@@ -18,13 +18,13 @@ extern s32 D_3D31E0, D_3D1888, D_01F276A0, D_01F27640, D_3D2B70, D_01F27580, D_0
     D_01F27670, D_01F27620, D_01F27750, D_01F27760;
 void FcRead(s32 *, u8 *);
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void CharaDataLoadDemo();
-void func_19AFA0();
+void shSdBgmRequest();
 s32 DramaDemoMain();
 int SeCallPos(int sd_no, float volume, Q16 *pos, int status);
 void ScreenEffectFadeStart(s32, f32);
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 s32 ScreenEffectFadeCheck();
 void EvSubMovieReady();
 s32 EvSubMovieStart();
@@ -55,9 +55,9 @@ s32 func_01F256C0(void) {
         { u8 *b = D_127AA80; FcRead(&D_3D31E0, b); }
         { u8 *b = D_127EA80; FcRead(&D_3D1888, b); }
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         CharaDataLoadDemo(&D_01F276A0, 0);
-        func_19AFA0(0);
+        shSdBgmRequest(0);
         D_01F28250 = 0;
         D_01F28248 = 0;
         ST(0x17);
@@ -74,7 +74,7 @@ s32 func_01F256C0(void) {
         }
         ScreenEffectFadeStart(1, 2.0f);
         ST(4);
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             D_01F28250 = 1;
             ST(0xD);
         }
@@ -112,7 +112,7 @@ s32 func_01F256C0(void) {
         CharaWorkCreate(0x558, 0, &D_01F27770, &D_01F27780, 0);
         sh2gfw_SetNoise_CharaTexture(0x558);
         ScreenEffectFadeStart(4, 4.0f);
-        func_19AFA0(0x25);
+        shSdBgmRequest(0x25);
         D_11377F0 |= 0x8000;
         ST(0x16);
     case 0x16:
@@ -123,7 +123,7 @@ s32 func_01F256C0(void) {
         if (r == 0) {
             break;
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             D_01F28250 = 2;
         }
         ST(0xD);
@@ -140,7 +140,7 @@ s32 func_01F256C0(void) {
             D_11377FC |= 0x20000;
             CharaWorkCreate(0x558, 0, &D_01F27770, &D_01F27780, 0);
             sh2gfw_SetNoise_CharaTexture(0x558);
-            func_19AFA0(0x25);
+            shSdBgmRequest(0x25);
             shSdCall(0x3F4, 0, 0, 0);
         } else if (m == 2) {
             CharaDataDeleteOne(0x104);
@@ -153,7 +153,7 @@ s32 func_01F256C0(void) {
         D_1137744 = 3;
         ScreenEffectFadeStart(5, 0.0f);
         CharaDataDeleteOne(0x103);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

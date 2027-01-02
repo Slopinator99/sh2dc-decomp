@@ -8,18 +8,18 @@
 typedef struct { __int128 v; } Q16;
 void FcRead();
 void CharaDataLoadDemo();
-s32 func_2215F0();
-void func_11FF20();
-void func_2794A0();
+s32 charaDataRead();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
 s32 EvSubQuestion();
 s32 fontGetStatus();
 void CharaDataLoadCancel();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void CharaAdminPlayableDisplay();
-void func_221320();
+void charaDataRegister();
 s32 DramaDemoMain();
-s32 func_1D1100(s32, u64);
-void func_1BD0F0();
+s32 shPadGetTrigger(s32, u64);
+void demoMainLoop();
 s32 EvSubItemGet();
 void ItemGet();
 void CharaDataDeleteOne();
@@ -63,9 +63,9 @@ s32 func_01F25500(void) {
         b = &D_127AA80;
         FcRead(&D_3D1850, b);
         CharaDataLoadDemo(&D_01F26490, 1);
-        D_01F26580 = func_2215F0(&D_3D1820, 0x100);
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        D_01F26580 = charaDataRead(&D_3D1820, 0x100);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         ST(0x1E);
     case 0x1E:
         if (EvSubQuestion(0) == 0) {
@@ -81,9 +81,9 @@ s32 func_01F25500(void) {
         break;
     case 0x17:
         CharaDataLoadDemo(&D_01F26490, 0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         CharaAdminPlayableDisplay(0);
-        func_221320(0x40B, &D_3D1820, D_01F26580, 1);
+        charaDataRegister(0x40B, &D_3D1820, D_01F26580, 1);
         f = FLAGS;
         if ((f >> V2001(4, 15)) & 1) {
             FLAGS = f | V2001(0x20, 0x10000);
@@ -94,7 +94,7 @@ s32 func_01F25500(void) {
 #endif
     case 0x18:
         DramaDemoMain(&D_01F26460);
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0x1F);
             break;
         }
@@ -103,7 +103,7 @@ s32 func_01F25500(void) {
         }
         break;
     case 0x1F:
-        func_1BD0F0(&D_01F26460);
+        demoMainLoop(&D_01F26460);
         if (EvSubItemGet(V2001(0x39, 0x36), 5) != 0) {
             ST(6);
         }
@@ -120,7 +120,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x103);
         CharaDataDeleteOne(0x106);
         CharaDataDeleteOne(0x40F);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         shCharacterMariaModelToPlayable();
         PP[8] = -20400.0f;
@@ -139,7 +139,7 @@ s32 func_01F25500(void) {
         D_11377C8 |= 0x8000000;
     case 0xD:
         func_221CE0(0);
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

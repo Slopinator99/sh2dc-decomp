@@ -4,7 +4,7 @@
 #include "sh2_types.h"
 
 int sh2gfw_Get_FilterCommand();
-int func_001817E0();
+int filterIsActive();
 Q_WORDDATA* sh2gfw_setEND_gsctl();
 void sh2gfw_setCALL_gsctl();
 int d1cSend();
@@ -13,7 +13,7 @@ unsigned int sh2gfw_InclimentLoopCounter();
 unsigned int sh2gfw_DeclimentLoopCounter();
 void Noise_and_FontDraw();
 extern char D_002D4AA0[];
-void func_00181B40();
+void filterExec();
 typedef struct {
     f32 x, y, z;
 } Vec3;
@@ -31,9 +31,9 @@ void GSFilterExec4NextLoop(s32 arg0) {
     sh2gfw_RotateNext2(D_002D4AA0);
     sh2gfw_setCALL_gsctl(w);
     pack = sh2gfw_setEND_gsctl();
-    func_00181B40(w, arg0);
+    filterExec(w, arg0);
     d1cSend(pack);
-    if (func_001817E0() == 1) {
+    if (filterIsActive() == 1) {
         sh2gfw_InclimentLoopCounter(D_002D4AA0);
         Noise_and_FontDraw(1);
         sh2gfw_DeclimentLoopCounter(D_002D4AA0);

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* charaDramaAnimeExec: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -31,7 +32,7 @@ void shCharacterHumanPJAMESAnimeSet();
 void UpdateMatrix();
 void shGetJamesLightPos_Calc(void);
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
-void func_00279C90(S *s)
+void charaDramaAnimeExec(S *s)
 {
   if (s->unk2B1 == 2)
   {
@@ -51,7 +52,7 @@ void func_00279C90(S *s)
   shGetJamesLightPos_Calc();
 }
 #elif defined(VERSION_JP)
-void func_00279C90(S *s)
+void charaDramaAnimeExec(S *s)
 {
   if (D_003FF780->unk4 & 0x8000)
   {
@@ -87,7 +88,7 @@ void func_00279C90(S *s)
   shGetJamesLightPos_Calc();
 }
 #else
-void func_00279C90(S *s)
+void charaDramaAnimeExec(S *s)
 {
   S *o;
   o = s;

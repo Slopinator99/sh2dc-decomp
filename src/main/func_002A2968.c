@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __kernel_sin (libm): named after the public library source */
 /* RODATA: 0x3CB230 */
 #include "types.h"
 

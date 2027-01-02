@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mariaRoomInit: a name of ours, the original name is not known */
 /* Maria start position: table lookup by stage/entry, else beside James. */
 #include "sub_character.h"
 typedef struct {
@@ -21,9 +22,9 @@ extern float D_011C1BE0, D_011C1BE4, D_011C1BE8, D_011C1BEC, D_011C1BF0, D_011C1
 extern float D_011C1C10, D_011C1C14, D_011C1C18, D_011C1C1C, D_011C1C24, D_011C1C2C, D_011C1C30, D_011C1C34;
 float shSinF(float x);               /* shSinF */
 float shCosF(float x);               /* shCosF */
-void func_0020EC60(void);
+void mariaStatusClear(void);
 
-void func_0020E8D0(void) {
+void mariaRoomInit(void) {
     int i = -1;
 
     D_011C1BEC = D_011C1C1C = 1.0f;
@@ -59,5 +60,5 @@ void func_0020E8D0(void) {
     }
     D_011C1C30 = 0.0f;
     D_011C1C34 = 0.0f;
-    func_0020EC60();
+    mariaStatusClear();
 }

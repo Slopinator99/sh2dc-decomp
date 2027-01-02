@@ -1,6 +1,7 @@
+/* enemyGetMariaPos: a name of ours, the original name is not known */
 extern int pmaria_sub_status_flag;
 
-int func_00145A70(void) {
+int enemyGetMariaPos(void) {
     if (pmaria_sub_status_flag != 0) {
         return pmaria_sub_status_flag + 0x20;
     }

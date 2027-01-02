@@ -1,12 +1,13 @@
+/* shSdStageBankUpdate: a name of ours, the original name is not known */
 #include "version.h"
 extern unsigned char D_0123626C;
 extern int D_010F1680;
-int func_00199710();
+int shSdRoomBankCall();
 int SeSoundEffect3dLoad();
-int func_0019A7E0();
+int shSdWatchPointUpdate();
 int shSdCall();
 
-void func_00199650(void) {
+void shSdStageBankUpdate(void) {
     int t1;
     int t2;
     int c1;
@@ -38,8 +39,8 @@ L001996CC:
     D_010F1680 = 0;
 #endif
 L001996D4:
-    c3 = func_00199710(0);
+    c3 = shSdRoomBankCall(0);
     c4 = SeSoundEffect3dLoad(0);
-    c5 = func_0019A7E0();
+    c5 = shSdWatchPointUpdate();
     return;
 }

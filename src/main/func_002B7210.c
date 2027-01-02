@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G8 */
+/* mpegSkipExtraInfo: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -6,18 +7,18 @@
 /* 2001 */
 #define MPEG_CTX void
 #include "mpeg_2001.h"
-void func_002B69F8(int);
-void func_002B7210(void)
+void mpegSkipBits(int);
+void mpegSkipExtraInfo(void)
 {
-    while (func_002B6AE8(1) != 0)
-        func_002B69F8(8);
+    while (mpegGetBits(1) != 0)
+        mpegSkipBits(8);
 }
 #else
-s32 func_002B69F8(s32, s32);
-s32 func_002B6AE8(s32, s32);
-void func_002B7210(s32 arg0) {
-    while (func_002B6AE8(arg0, 1) != 0) {
-        func_002B69F8(arg0, 8);
+s32 mpegSkipBits(s32, s32);
+s32 mpegGetBits(s32, s32);
+void mpegSkipExtraInfo(s32 arg0) {
+    while (mpegGetBits(arg0, 1) != 0) {
+        mpegSkipBits(arg0, 8);
     }
 }
 #endif

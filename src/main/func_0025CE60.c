@@ -1,10 +1,11 @@
+/* effectTextureEntry: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 TextureContext_DesignateEntryLevel_Entry();
 s32 HH_MemoryManager_AllocateMemoryBlock_Check();
 s32 HH_MemoryManager_MemoryBlock_All_Allocate();
 
-s32 func_0025CE60(s32 arg0) {
+s32 effectTextureEntry(s32 arg0) {
     s32 var_s0;
 
     var_s0 = 0;

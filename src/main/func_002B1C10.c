@@ -1,4 +1,5 @@
-asm void func_002B1C10(void) {
+/* findWordSetSyscall: a name of ours, the original name is not known */
+asm void findWordSetSyscall(void) {
     addiu $v1, $zero, 0x74
     syscall 0
     jr $ra

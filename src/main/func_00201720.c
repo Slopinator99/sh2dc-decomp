@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* playerUpdateAnimeMode: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 #include "stage_data.h"
@@ -52,7 +53,7 @@ extern s8 D_003FF7E4;
 extern s8 D_003FFCA9;
 extern s8 D_003FFCBC;
 
-void func_00201720(SubCharacter *arg0) {
+void playerUpdateAnimeMode(SubCharacter *arg0) {
     f32 temp_f0;
     s32 temp_v1;
 

@@ -1,10 +1,11 @@
+/* playerSetWeapon: a name of ours, the original name is not known */
 #include "version.h"
 extern unsigned char D_003FFCAC, D_003FFC54;
 extern signed char D_003FFCB6;
 extern int D_003FF780;
 void actwithwep_flg_set(int, int *);
 void PlayerCheckInit(int);
-void func_00279BA0(int a0) {
+void playerSetWeapon(int a0) {
     D_003FFCAC = a0;
     switch (a0) {
     case 0:

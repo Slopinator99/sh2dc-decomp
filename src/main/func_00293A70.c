@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* playerSetStageEquip: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 sh2gfw_Set_JMSequip();
@@ -8,7 +9,7 @@ extern s32 D_003FFC5C;
 extern s32 D_003FFC60;
 extern u8 D_003FFCAC;
 
-void func_00293A70(void) {
+void playerSetStageEquip(void) {
     D_003FFC60 = 6;
     switch (D_003FFCAC) {
     case 0:

@@ -9,8 +9,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 extern s32 D_01F26630;
 extern s32 D_01F26484;
 extern s32 D_01F26600;
@@ -22,8 +22,8 @@ extern s32 D_01F26480;
 extern s32 D_01F264B0;
 extern s32 D_01F264C0;
 extern f32 D_01F264D0;
-void func_11FEC0();
-s32 func_221570(s32, s32);
+void playerSetEventFlag2000();
+s32 charaDataGetJamesAnime(s32, s32);
 void shCharacterPlayerModelToDrama(void);
 s32 shCharacterGetSubCharacter(s32, s32);
 void shCharacterMariaModelToDrama(void);
@@ -42,13 +42,13 @@ s32 func_01F258F0(void) {
     switch (temp_v1) {
     case 0:
         D_01F26484 = D_01F26630;
-        func_11FEC0(PL, 1);
-        D_01F26608 = func_221570(PL, D_01F26600);
+        playerSetEventFlag2000(PL, 1);
+        D_01F26608 = charaDataGetJamesAnime(PL, D_01F26600);
         shCharacterPlayerModelToDrama();
         D_01F26638 = ((f32 *)PL)[13];
         o = shCharacterGetSubCharacter(0x105, 0);
-        func_11FEC0(o, 1);
-        D_01F26618 = func_221570(o, D_01F26610);
+        playerSetEventFlag2000(o, 1);
+        D_01F26618 = charaDataGetJamesAnime(o, D_01F26610);
         shCharacterMariaModelToDrama();
         CharaAdminPlayableDisplay(5);
         ST(0x16);
@@ -59,13 +59,13 @@ s32 func_01F258F0(void) {
         break;
     case 0xD:
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
-        func_221570(PL, D_01F26608);
+        playerSetEventFlag2000(PL, 0);
+        charaDataGetJamesAnime(PL, D_01F26608);
         shCharacterPlayerModelToPlayable();
         shCharacterSetPosAfterDemo(PL, &D_01F264B0, D_01F26638);
         o = shCharacterGetSubCharacter(0x105, 0);
-        func_11FEC0(o, 0);
-        func_221570(o, D_01F26618);
+        playerSetEventFlag2000(o, 0);
+        charaDataGetJamesAnime(o, D_01F26618);
         shCharacterMariaModelToPlayable();
         shCharacterSetPosAfterDemo(o, &D_01F264C0, D_01F264D0);
         vcReturnPreAutoCamWork(1);

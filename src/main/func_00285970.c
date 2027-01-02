@@ -1,19 +1,20 @@
 /* CFLAGS: -O2,p */
+/* bgBlocksAround: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 p[5]; s32 a, b; } R;
 extern SubCharacter *D_003FF780; extern s32 D_003A82B0[][2]; extern R D_012361A0;
-void func_002858D0(s32 *, f32, f32);
-R *func_00285970(f32 d) {
+void bgBlockIdAt(s32 *, f32, f32);
+R *bgBlocksAround(f32 d) {
     s32 id[4][2];
     s32 n;
     s32 i;
     s32 j;
 
     for (i = 0; i < 4; i++) {
-        func_002858D0(id[i], D_003FF780->pos.x + d * D_003A82B0[i][0], D_003FF780->pos.z + d * D_003A82B0[i][1]);
+        bgBlockIdAt(id[i], D_003FF780->pos.x + d * D_003A82B0[i][0], D_003FF780->pos.z + d * D_003A82B0[i][1]);
     }
     for (j = 0; j < 2; j++) {
         n = 0;

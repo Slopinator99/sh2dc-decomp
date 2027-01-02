@@ -4,7 +4,7 @@ typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
 extern volatile s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 db_watch_point, D_01101B84, D_01101B88, D_01101BA8;
 typedef struct { s16 h0, h2, h4; u16 h6; s32 x8, xC; } Me; extern Me D_00374DE0[]; extern s32 data_pic_etc_p_memo_tex; extern f32 D_011F1EA0; extern struct { s8 p[2]; union { u16 h; s8 b; } u; } msg_buffer; extern s8 D_011C1E80[], D_003D2708[];
-void ScreenEffectFadeStart(f32, s32); void MemoPictureLoad(s32, s32); s32 fsSync(s32, s32); s32 ScreenEffectFadeCheck(void); void fontClear(void); void MemoPictureBaseDraw(s32); void MemoPictureLayerDraw(s32); s32 func_001D1100(s32, u64); void func_0021AD40(void); s32 dicSetStr(u8 *); void fontSetMes(s32, s32); void fontMessageNum(s8 *, s32); f32 shGetDT(void); s32 fontGetStatus(void); s32 func_001EC130(void); void FcRead(s8 *, s32);
+void ScreenEffectFadeStart(f32, s32); void MemoPictureLoad(s32, s32); s32 fsSync(s32, s32); s32 ScreenEffectFadeCheck(void); void fontClear(void); void MemoPictureBaseDraw(s32); void MemoPictureLayerDraw(s32); s32 shPadGetTrigger(s32, u64); void memoSetCodeMessages(void); s32 dicSetStr(u8 *); void fontSetMes(s32, s32); void fontMessageNum(s8 *, s32); f32 shGetDT(void); s32 fontGetStatus(void); s32 gameGetReadBuffer(void); void FcRead(s8 *, s32);
 static inline void dec(f32 t) {
     D_011F1EA0 -= t;
 }
@@ -65,7 +65,7 @@ void MemoDisplay(void) {
     case 3:
         MemoPictureBaseDraw(0x40 + (s32)(64.0f * D_011F1EA0));
         MemoPictureLayerDraw(0x40 + (s32)(64.0f * D_011F1EA0));
-        if (func_001D1100(0, 0x30000000000000) == 0) {
+        if (shPadGetTrigger(0, 0x30000000000000) == 0) {
             break;
         }
         if (D_00374DE0[data_pic_etc_p_memo_tex].h2 == 2) {
@@ -84,7 +84,7 @@ void MemoDisplay(void) {
     case 4:
         switch (data_pic_etc_p_memo_tex) {
         case 0x12:
-            func_0021AD40();
+            memoSetCodeMessages();
             break;
         case 0x1D:
         case 0x1E:
@@ -128,7 +128,7 @@ void MemoDisplay(void) {
         break;
     case 7:
         if (D_00374DE0[data_pic_etc_p_memo_tex].x8 != 0) {
-            FcRead(D_003D2708, func_001EC130());
+            FcRead(D_003D2708, gameGetReadBuffer());
         }
         D_01101B90 = D_01101B90 + 1;
         D_01101B94 = 0;

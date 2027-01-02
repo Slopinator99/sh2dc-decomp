@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+/* itemApproachF: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_001E0DA0(f32 d, f32 m, f32 a, f32 b)
+s32 itemApproachF(f32 d, f32 m, f32 a, f32 b)
 {
   if (a < b)
   {

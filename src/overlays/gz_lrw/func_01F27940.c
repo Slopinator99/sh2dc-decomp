@@ -16,7 +16,7 @@ s32 shRandI(void);
 void SeCallPos(s32, s32 *, s32, f32);
 void SeCall(s32, s32, f32);
 void SeCallPosChange(s32, f32, s32, s32);
-void func_1A4710(s32);
+void cameraSetMirrorMode(s32);
 void DSR_Entry0(s32 *, s32, f32);
 void SeStop(s32);
 s32 shCharacterGetSubCharacter(s32, s32);
@@ -36,11 +36,11 @@ void func_01F27940(void) {
         if (B(D_11377D4, 26)) {
             if (D_01F29A18.f == 0.0f) {
                 SeCallPos(0x4656, &D_01F29940, 0, 1.0f);
-                func_1A4710(3);
+                cameraSetMirrorMode(3);
             }
             D_01F29A18.f = D_01F29A18.f + shGetDT();
             if (!(D_01F29A18.f <= 0.5f)) {
-                func_1A4710(0);
+                cameraSetMirrorMode(0);
             }
             if (!(D_01F29A18.f <= 2.0f)) {
                 if (D_01F29A00.f == 0.0f) {
@@ -137,7 +137,7 @@ void func_01F27940(void) {
                 f32 q = D_01F29A68.f / (500.0f * shGetDT());
                 DSR_Entry0(&D_375A80, 0, q * (0.4f + 0.2f * shRandF()));
             }
-            func_1A4710(1);
+            cameraSetMirrorMode(1);
         }
         if (D_01F29A68.f == 500.0f * shGetDT()) {
             f32 w = shRandI() % 600;

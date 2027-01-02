@@ -3,8 +3,8 @@
 #include "types.h"
 
 s32 shSyncVStart();
-s32 func_002B1EB0();
-s32 func_002BF380();
+s32 Exit();
+s32 __moddi3();
 extern s64 D_00373F98;
 extern s64 D_011C16F8;
 extern s64 D_011C1700;
@@ -27,7 +27,7 @@ void dbFlowCheckSleepTime(s32 arg0) {
     if (var_s0 != 0) {
         var_s0 = D_011C1700 >= D_011C16F8;
     }
-    if (((D_011C1700 == 0) || (func_002BF380(D_011C1710, 0xE10) == 0) || (var_s0 != 0)) && (D_00373F98 < D_011C1708)) {
+    if (((D_011C1700 == 0) || (__moddi3(D_011C1710, 0xE10) == 0) || (var_s0 != 0)) && (D_00373F98 < D_011C1708)) {
         D_00373F98 = D_011C1708;
     }
     if (var_s0 != 0) {
@@ -36,6 +36,6 @@ void dbFlowCheckSleepTime(s32 arg0) {
             shSyncVStart(0);
             D_011C1700 -= 1;
         }
-        func_002B1EB0(0);
+        Exit(0);
     }
 }

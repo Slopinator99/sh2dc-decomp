@@ -1,13 +1,14 @@
 /* CFLAGS: -O1,p */
+/* Flame01_InitParticle: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_flame_01.h"
 #include "sh2_types.h"
 
 s32 rand();
-f32 func_002BDC20();
-s32 func_002BDE38();
+f32 sceVu0InnerProduct();
+s32 sceVu0CopyVector();
 
-void func_002775A0(HH_Object_Flame_01_Particle *arg0, Flame_Initialize_Parameter *arg1) {
+void Flame01_InitParticle(HH_Object_Flame_01_Particle *arg0, Flame_Initialize_Parameter *arg1) {
     f32 var_f1;
     f32 var_f20;
     s32 temp_a0;
@@ -45,12 +46,12 @@ void func_002775A0(HH_Object_Flame_01_Particle *arg0, Flame_Initialize_Parameter
     temp_s2_6 = arg1->Verocity_0[2];
     arg0->Verocity_0[2] = (rand() % temp_s2_6) - (temp_s2_6 >> 1);
     arg0->Verocity_0[3] = -2450.0f * arg1->Gravity_Suppress_Coff;
-    func_002BDE38((s8 *)arg0 + 0x20, (s8 *)arg1 + 0x50);
+    sceVu0CopyVector((s8 *)arg0 + 0x20, (s8 *)arg1 + 0x50);
     *(s32 *)&arg0->Time = 0;
     arg0->Scale = arg1->Base_Scale;
     arg0->Convergence_Coff = arg1->Convergence_Coff;
     arg0->Texture_Kind = rand() & 0x3F;
-    var_f1 = func_002BDC20(arg0, arg0) / var_f20;
+    var_f1 = sceVu0InnerProduct(arg0, arg0) / var_f20;
     {
         f32 one = 1.0f;
         if (var_f1 > one) {

@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_003FF7A4, D_003FF7B0[]; extern u8 D_01236268;
-void PlayerCheckInit(SubCharacter *); void shCharacterSetPosAfterDemo(SubCharacter *, f32 *, f32); void PlayerCheckSetParameterPhase2(SubCharacter *); void func_00117CB0(SubCharacter *); void func_00293A70(void); void PlayerCheckModelParts(void); void func_00107F80(void); void PlayerCheckDamage(SubCharacter *); void PlayerCheckSetParameterPhase1(SubCharacter *); s32 shCharacterGetSubCharacter(s32, s64); void func_0011DEA0(SubCharacter *); void func_00117C50(SubCharacter *); void PlayerCheckAnime(void); void PlayerUpdatePosition3D(SubCharacter *); void PlayerUpdatePosition2D(SubCharacter *); void SCAddPos(SubCharacter *, f32 *); void func_00279DF0(void); void func_0027BD80(void); void PlayerCheckDualShock(void);
+void PlayerCheckInit(SubCharacter *); void shCharacterSetPosAfterDemo(SubCharacter *, f32 *, f32); void PlayerCheckSetParameterPhase2(SubCharacter *); void playerResetMoveAngle(SubCharacter *); void playerSetStageEquip(void); void PlayerCheckModelParts(void); void playerReadInput(void); void PlayerCheckDamage(SubCharacter *); void PlayerCheckSetParameterPhase1(SubCharacter *); s32 shCharacterGetSubCharacter(s32, s64); void playerStatus3D(SubCharacter *); void playerStatus2D(SubCharacter *); void PlayerCheckAnime(void); void PlayerUpdatePosition3D(SubCharacter *); void PlayerUpdatePosition2D(SubCharacter *); void SCAddPos(SubCharacter *, f32 *); void playerWeaponEffects(void); void playerSoundMain(void); void PlayerCheckDualShock(void);
 static inline void cpv(register f32 *s, register f32 *d) {
     asm {
         .set noreorder
@@ -45,7 +45,7 @@ static inline void set_rot(register SubCharacter *s, register f32 *d) {
 #else
 static inline void mv(SubCharacter *s) {
     if (s->kind == 0x10E) {
-        func_00293A70();
+        playerSetStageEquip();
     } else {
         PlayerCheckModelParts();
     }
@@ -79,7 +79,7 @@ void PlayerFunction(SubCharacter *s) {
 #endif
         D_003FF7A4 = s->grnd_height = s->pos.y;
         PlayerCheckSetParameterPhase2(s);
-        func_00117CB0(s);
+        playerResetMoveAngle(s);
         s->step++;
         break;
     case 1:
@@ -90,7 +90,7 @@ void PlayerFunction(SubCharacter *s) {
         if (s->status & 0x2000) {
             break;
         }
-        func_00107F80();
+        playerReadInput();
         PlayerCheckDamage(s);
         PlayerCheckSetParameterPhase1(s);
         if (shCharacterGetSubCharacter(0x10B, -1) && (s->status & 0x20000)) {
@@ -99,10 +99,10 @@ void PlayerFunction(SubCharacter *s) {
         }
         switch (D_01236268) {
         case 0:
-            func_0011DEA0(s);
+            playerStatus3D(s);
             break;
         case 1:
-            func_00117C50(s);
+            playerStatus2D(s);
             break;
         }
         PlayerCheckAnime();
@@ -110,7 +110,7 @@ void PlayerFunction(SubCharacter *s) {
         mv(s);
 #else
         if (s->kind == 0x10E) {
-            func_00293A70();
+            playerSetStageEquip();
         } else {
             PlayerCheckModelParts();
         }
@@ -125,8 +125,8 @@ void PlayerFunction(SubCharacter *s) {
         }
         SCAddPos(s, D_003FF7B0);
         PlayerCheckSetParameterPhase2(s);
-        func_00279DF0();
-        func_0027BD80();
+        playerWeaponEffects();
+        playerSoundMain();
         PlayerCheckDualShock();
         break;
     case 2:

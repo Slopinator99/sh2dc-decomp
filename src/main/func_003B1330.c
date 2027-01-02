@@ -1,4 +1,5 @@
-asm void func_003B1330(void) {
+/* tlbKernelSet: a name of ours, the original name is not known */
+asm void tlbKernelSet(void) {
     .set noreorder
     sltiu      v0, a0, 0x30
     beqz       v0, L003B1364

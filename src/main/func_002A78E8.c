@@ -1,11 +1,12 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceGsPutDispEnv (libgraph): named after the public Sony SDK function that does the same */
 typedef unsigned long u_long;
 struct S { short pad[3]; short interlace; };
-struct S *func_002A7600(void);
+struct S *sceGsGetGParam(void);
 #define GS(a) (*(volatile u_long *)(a))
-void func_002A78E8(u_long *p)
+void sceGsPutDispEnv(u_long *p)
 {
-    if (func_002A7600()->interlace == 1) {
+    if (sceGsGetGParam()->interlace == 1) {
         GS(0x12000000) = p[0];
         GS(0x12000070) = p[2];
         GS(0x12000080) = p[3];

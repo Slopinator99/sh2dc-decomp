@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* enTY3Voice: a name of ours, the original name is not known */
 #pragma fast_fptosi on
 #include "types.h"
 #include "enemy_work.h"
@@ -8,7 +9,7 @@ void enSoundCall(s32, f32, s32);
 f32 shRandF();
 f32 shSway1f(f32, f32);
 
-void func_0016E750(EnLOCAL_DATA *arg0) {
+void enTY3Voice(EnLOCAL_DATA *arg0) {
     s32 temp_v1;
 
     temp_v1 = arg0->xAC;

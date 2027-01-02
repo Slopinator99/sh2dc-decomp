@@ -5,7 +5,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 a; s32 p; u64 b; } G;
 extern struct { s8 p[0x30]; s32 unk30, p34; u64 unk38, unk40, unk48, unk50, unk58; } D_00369540;
 extern s32 D_002D6E00; extern void *D_01180238[]; extern void *D_01180224[]; extern s32 D_01180220;
-void d1tscSync(void *); void d1cSend(void *); void func_0013D380(s32, s32); void *spkDmaKick(void); void d1tscFinishToUseSlot(void *);
+void d1tscSync(void *); void d1cSend(void *); void emptyStub13D5(s32, s32); void *spkDmaKick(void); void d1tscFinishToUseSlot(void *);
 void sh2gfw_ThrSyncKick_spkDmaKick(void) {
     s32 i;
     void *top;
@@ -19,12 +19,12 @@ void sh2gfw_ThrSyncKick_spkDmaKick(void) {
         d1tscSync(D_01180238[i]);
     }
     d1cSend(&D_00369540);
-    func_0013D380(*(volatile s32 *)0x10000000, 6);
+    emptyStub13D5(*(volatile s32 *)0x10000000, 6);
     top = spkDmaKick();
-    func_0013D380(*(volatile s32 *)0x10000000, 7);
+    emptyStub13D5(*(volatile s32 *)0x10000000, 7);
     d1cSend(top);
     for (i = 0; i < D_01180220; i++) {
         d1tscFinishToUseSlot(D_01180224[i]);
     }
-    func_0013D380(*(volatile s32 *)0x10000000, 11);
+    emptyStub13D5(*(volatile s32 *)0x10000000, 11);
 }

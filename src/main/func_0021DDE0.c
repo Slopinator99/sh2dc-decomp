@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+/* dbSwitchGetHelp: a name of ours, the original name is not known */
 /* Name string for an id (placed by address after the en_* range, called from func_0021DBB8) */
 
-char *func_0021DDE0(int id) {
+char *dbSwitchGetHelp(int id) {
     char *s;
 
     s = 0;

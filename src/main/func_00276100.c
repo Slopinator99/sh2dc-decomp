@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* shadowIsDemoOff: a name of ours, the original name is not known */
 #include "types.h"
 
 f32 get_demo_frame();
 
 #define ID(p) (*(s16 *)((s8 *)(p) + 0x10))
 
-s32 func_00276100(s8 *arg0, s32 arg1) {
+s32 shadowIsDemoOff(s8 *arg0, s32 arg1) {
     f32 t;
     s16 id;
 

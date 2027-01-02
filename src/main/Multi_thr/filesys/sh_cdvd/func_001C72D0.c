@@ -2,9 +2,9 @@
 extern int D_0116A5F0;
 extern int D_003663B8;
 
-void func_001E9DF0(int);
+void shSemaSignal(int);
 
 void SignalCmd(void) {
     D_0116A5F0--;
-    func_001E9DF0(D_003663B8);
+    shSemaSignal(D_003663B8);
 }

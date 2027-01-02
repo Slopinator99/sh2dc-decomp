@@ -10,7 +10,7 @@ extern u8 D_003FFCAC, D_003FFCB2, D_003FFCB3, D_003FFCB4, D_003FFCB5, D_003FFCB7
 extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, dt, D_003FFC94, D_003FFC98; extern f32 D_011C18B0, D_003FFC14, D_003FFC74, D_003FFC80, D_003FFC84; extern SubCharacter *D_003FF780;
 void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); _AnimeInfo *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
 extern f32 D_003FF7B0, D_003FF7B4, D_003FF7B8, D_003FF7C0, D_003FF7C4, D_003FF7C8;
-void GameMoveDistanceCountUp(SubCharacter *, u8); f32 shGetFPS(void); void shBattleGetResult(SubCharacter *); f32 shBattleEventWallHitCheck(void); void SeCallPos(f32, s32, f32 *, s32); void shSdSeStop(s32); s32 PlayerChectGuardSuccess(void); void EventCancel(void); void GameJamesDamagedCountUp(f32); u16 func_00293B40(SubCharacter *); u16 PlayerDamageMotionNo(SubCharacter *); void PlayerCheckHuggingAttack(void);
+void GameMoveDistanceCountUp(SubCharacter *, u8); f32 shGetFPS(void); void shBattleGetResult(SubCharacter *); f32 shBattleEventWallHitCheck(void); void SeCallPos(f32, s32, f32 *, s32); void shSdSeStop(s32); s32 PlayerChectGuardSuccess(void); void EventCancel(void); void GameJamesDamagedCountUp(f32); u16 playerStartGrabMotion(SubCharacter *); u16 PlayerDamageMotionNo(SubCharacter *); void PlayerCheckHuggingAttack(void);
 #ifdef VERSION_2001
 static inline void cpv(register SubCharacter *s, register SubCharacter *d) {
     asm {
@@ -203,7 +203,7 @@ void PlayerCheckDamage(SubCharacter *p) {
                 }
             }
         }
-        D_003FFCC0 = V2001N(p->kind == 0x10E ? func_00293B40(p) :, ) PlayerDamageMotionNo(p);
+        D_003FFCC0 = V2001N(p->kind == 0x10E ? playerStartGrabMotion(p) :, ) PlayerDamageMotionNo(p);
         p->battle.hp -= p->battle.damage;
         GameJamesDamagedCountUp(p->battle.damage);
         if (D_003FFCB7 == 0) {

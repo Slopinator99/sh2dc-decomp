@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceVif1PkAlign (libpkt): named after the public Sony SDK function that does the same */
 #include "types.h"
 
 typedef struct { u32 x0, x4, src[4], dst[4]; u8 p[0x12C - 0x28]; s32 n; s32 q[3]; s32 x13C; } B;
@@ -10,5 +11,5 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
-void func_002BCD90(u32 **k, s32 a, s32 n) { u32 m, e, c; a = (a + 2) & 31; m = 0xFFFFFFFFu >> (32 - a); c = (u32)*k; e = (c & ~m) + (n << 2); if (e < c) { u32 t = e + 1; e = t + m; } while ((u32)*k < e) *(*k)++ = 0; }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
+void sceVif1PkAlign(u32 **k, s32 a, s32 n) { u32 m, e, c; a = (a + 2) & 31; m = 0xFFFFFFFFu >> (32 - a); c = (u32)*k; e = (c & ~m) + (n << 2); if (e < c) { u32 t = e + 1; e = t + m; } while ((u32)*k < e) *(*k)++ = 0; }

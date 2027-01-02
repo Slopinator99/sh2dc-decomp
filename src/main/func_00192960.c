@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* shadowMakeRefTags: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 h[8]; } H; typedef struct { f32 x, y, z, w; } F4; typedef union { F4 f; s16 h[8]; } U;
 typedef struct { s8 p[0x60]; u32 *q; s8 p64[8]; s16 n; s16 p6E; } Pt; typedef struct { s8 p[0x84]; Pt *tab; } Man; typedef struct { s32 p; u32 *cur; } Pk;
-void func_00192960(Man *m, Pk *pk, s8 *d) {
+void shadowMakeRefTags(Man *m, Pk *pk, s8 *d) {
     H hd;
     U u;
     H h2;

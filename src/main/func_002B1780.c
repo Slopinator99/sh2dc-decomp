@@ -1,4 +1,5 @@
-asm void func_002B1780(void) {
+/* tlbExceptionHandler: a name of ours, the original name is not known */
+asm void tlbExceptionHandler(void) {
     .set noreorder
     .word 0x3C1A01F2 /* lui $k0, %hi(D_01F22400) */
     .word 0x275A2400 /* addiu $k0, $k0, %lo(D_01F22400) */

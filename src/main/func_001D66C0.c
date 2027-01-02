@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mapEventStep: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -11,8 +12,8 @@ extern int D_011800E0;
 extern unsigned int chz_mrk_dat_hotel_gbb[2];
 extern int D_011800F8;
 extern int D_01180120;
-s32 func_001D6A70();
-s32 func_001D6DB0();
+s32 mapEventDrawLine();
+s32 mapEventFade();
 extern s32 D_01180100;
 extern s32 D_01180108;
 extern s32 D_01180110;
@@ -33,7 +34,7 @@ typedef struct {
 extern s32 D_003691A0[];
 extern ChizuMark *D_00369210[];
 
-s32 func_001D66C0(void) {
+s32 mapEventStep(void) {
     s32 i;
 
     switch (D_011800F8) {
@@ -79,21 +80,21 @@ s32 func_001D66C0(void) {
         D_011800F8 = 3;
         break;
     case 3:
-        func_001D6DB0();
+        mapEventFade();
         if (ScreenEffectFadeCheck() == 0) {
             return 0;
         }
         D_011800F8 = 4;
         break;
     case 4:
-        if (func_001D6A70() == 0) {
+        if (mapEventDrawLine() == 0) {
             ScreenEffectFadeStart(1, 0.0f);
             D_011800F8 = 5;
         }
-        func_001D6DB0();
+        mapEventFade();
         break;
     case 5:
-        func_001D6DB0();
+        mapEventFade();
         if (ScreenEffectFadeCheck() == 0) {
             return 0;
         }

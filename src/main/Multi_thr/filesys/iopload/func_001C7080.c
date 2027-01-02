@@ -1,7 +1,7 @@
 /* shIopReplaceMod (src/Multi_thr/filesys/iopload.c, beta debug symbols, exact) */
 int shPathMakeIop();
 int shSifRebootIopR();
-void func_001EA380();
+void wrapPrintFlush();
 
 int shIopReplaceMod(int a0) {
     char buf[0x100];
@@ -12,7 +12,7 @@ int shIopReplaceMod(int a0) {
             r = shSifRebootIopR(buf);
         }
     } else {
-        func_001EA380(a0);
+        wrapPrintFlush(a0);
     }
     return r;
 }

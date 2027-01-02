@@ -6,7 +6,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-f32 func_002BDB88(float *, void *, float *);
+f32 sceVu0ApplyMatrix(float *, void *, float *);
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_002D19B0;
 typedef struct { VuVec v[2]; } Two;
@@ -38,18 +38,18 @@ void shGetEnemyPAPAttackPos(SubCharacter *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
     spC0[13] = 0.0f;
     spC0[12] = 0.0f;
     spC0[15] = 1.0f;
-    func_002BDB88(sp50, sp80, sp50);
+    sceVu0ApplyMatrix(sp50, sp80, sp50);
     vuCopy(arg1, sp50);
     if ((arg3 & 0xFFFF) == V2001(0x3F, 0x39)) {
-        func_002BDB88(sp60, spC0, sp100.v[0]);
+        sceVu0ApplyMatrix(sp60, spC0, sp100.v[0]);
     } else {
-        func_002BDB88(sp60, spC0, sp100.v[1]);
+        sceVu0ApplyMatrix(sp60, spC0, sp100.v[1]);
     }
     sp60[0] += var_s0->x40;
     sp60[1] += var_s0->x44;
     sp60[2] += var_s0->x48;
     sp60[3] = var_s0->x4C;
-    func_002BDB88(sp60, sp80, sp60);
+    sceVu0ApplyMatrix(sp60, sp80, sp60);
     sp70[0] = sp60[0] - sp50[0];
     sp70[1] = sp60[1] - sp50[1];
     sp70[2] = sp60[2] - sp50[2];

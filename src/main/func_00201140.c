@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+/* optionDrawNoise: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
@@ -6,8 +7,8 @@ extern u64 *D_0064D810;
 void spkOpenDGiftag(u64, s32, s32, s32);
 void spkCloseOpenDGiftag(u64, u64);
 void spkCloseGiftag(void);
-s32 func_00201360(s32);
-s32 func_00201370(s32);
+s32 menuToGsX(s32);
+s32 menuToGsY(s32);
 static inline void pp(register u64 v) {
     register u64 *p = D_0064D810;
     D_0064D810 = p + 1;
@@ -18,9 +19,9 @@ inline static u64 xyz(s32 x, s32 y, s32 z)
   s64 w;
   s64 r2;
   s64 w2;
-  s64 r = func_00201360(x);
-  r |= ((s64) func_00201370(y)) << 16;
-  w = ((s64) func_00201360(z)) << 32;
+  s64 r = menuToGsX(x);
+  r |= ((s64) menuToGsY(y)) << 16;
+  w = ((s64) menuToGsX(z)) << 32;
   return (w | r) | 0xFF00000000000000;
 }
 
@@ -34,7 +35,7 @@ static f64 tu_context(f64 a, f64 b)
   return a + b;
 }
 
-void func_00201140(void)
+void optionDrawNoise(void)
 {
   s32 i;
   s32 j;
@@ -81,7 +82,7 @@ void func_00201140(void)
       {
         u64 a_;
         u64 c_;
-        a_ = (((s64) func_00201360((i * 64) - 0x100)) | (((s64) func_00201370((j * 64) - 0x100)) << 16)) | (((s64) func_00201360(0)) << 32);
+        a_ = (((s64) menuToGsX((i * 64) - 0x100)) | (((s64) menuToGsY((j * 64) - 0x100)) << 16)) | (((s64) menuToGsX(0)) << 32);
         {
           u64 v_;
           PkU *p_;
@@ -94,7 +95,7 @@ void func_00201140(void)
       {
         u64 a_;
         u64 c_;
-        a_ = (((s64) func_00201360((i * 64) - 0xC0)) | (((s64) func_00201370((j * 64) - 0xC0)) << 16)) | (((s64) func_00201360(0)) << 32);
+        a_ = (((s64) menuToGsX((i * 64) - 0xC0)) | (((s64) menuToGsY((j * 64) - 0xC0)) << 16)) | (((s64) menuToGsX(0)) << 32);
         c_ = 0xFF00000000000000LL;
         {
           u64 v_;

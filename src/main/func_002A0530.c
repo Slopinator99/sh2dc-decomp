@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --orig-nops --orig-fdiv -Wa,-mips4 */
+/* __ieee754_asinf (libm): named after the public library source */
 #include "types.h"
 
 typedef union { f64 value; struct { u32 lsw; u32 msw; } parts; } ieee_double_shape_type;
@@ -51,7 +52,7 @@ f32 func_0029AD40(f32, s32);  /* scalbnf */
 #define PP(z) z*(pS0+z*(pS1+z*(pS2+z*(pS3+z*(pS4+z*pS5)))))
 #define QQ(z) one+z*(qS1+z*(qS2+z*(qS3+z*qS4)))
 /* newlib __ieee754_asinf (ef_asin.c) */
-float func_002A0530(float x)
+float __ieee754_asinf(float x)
 {
 	float t,w,p,q,c,r,s;
 	__int32_t hx,ix;

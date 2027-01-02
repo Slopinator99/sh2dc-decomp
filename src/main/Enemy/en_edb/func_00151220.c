@@ -5,7 +5,7 @@
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 
-f32 * func_00145A10(void *);
+f32 * enemyGetTargetPos(void *);
 f32 enCalcDirection(f32 *, f32 *);
 f32 enCheckPath(void *, f32 *, f32 *);
 void enEDBSetMark(void *, s32);
@@ -25,7 +25,7 @@ s32 enEDBGetNearMeat(EnLOCAL_DATA *arg0) {
     s32 temp_s1;
     s32 var_s2;
 
-    temp_s3 = func_00145A10(arg0);
+    temp_s3 = enemyGetTargetPos(arg0);
     var_f20 = 3.4028235e38f;
     var_s2 = -1;
     for (var_s0 = 0; var_s0 < 0xB; var_s0 += 1) {

@@ -3,17 +3,17 @@
 #include "version.h"
 #include "sub_character.h"
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void func_1B69D0();
+void evDrawCursorFade();
 void EvSubPictureFilter();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -23,7 +23,7 @@ extern volatile u32 D_11377B8;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-s32 func_1EC130();
+s32 gameGetReadBuffer();
 void FcRead();
 void EvSubPictureInit();
 s32 fsSync();
@@ -36,10 +36,10 @@ extern volatile s32 D_01F26B80;
 extern s32 D_01F26A14, D_01F26A44;
 extern s32 D_01F26A10, D_01F26A40;
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 SubCharacter *shCharacterGetSubCharacter();
 s32 DramaDemoMain();
-void func_1BD0F0();
+void demoMainLoop();
 s32 EvSubItemGet();
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable();
@@ -56,13 +56,13 @@ s32 func_01F25AC0(void) {
     switch (temp_v1) {
     case 0:
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         D_01F26A44 = D_01F26A14 = D_01F26B80;
         shCharacterGetSubCharacter(0x727, 0)->status &= ~0x10;
         ST(0x16);
     case 0x16:
         DramaDemoMain(SEL);
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(9);
         }
         if (!(D_1144FB0 <= D_1144FA8 - 30.0f)) {
@@ -77,7 +77,7 @@ s32 func_01F25AC0(void) {
         }
         break;
     case 9:
-        func_1BD0F0(SEL);
+        demoMainLoop(SEL);
         if (EvSubItemGet(V2001(0x36, 0x33), 0xE) != 0) {
             ST(0xD);
         }
@@ -88,7 +88,7 @@ s32 func_01F25AC0(void) {
         CharaDataDeleteOne(0x106);
         CharaDataDeleteOne(0x405);
         CharaDataDeleteOne(0x430);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         shCharacterMariaModelToPlayable();
         CharaAdminPlayableDisplay(0xF);

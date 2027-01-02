@@ -12,9 +12,9 @@ extern volatile u32 D_11377D8;
 extern volatile u16 D_1137C48;
 extern u8 D_1236255;
 extern u32 D_11377B0[];
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
 s32 func_01F25710(void) {
@@ -25,8 +25,8 @@ s32 func_01F25710(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         if (!((D_11377D8 >> 16) & 1)) {
             ST(0x1A);
         } else {
@@ -34,7 +34,7 @@ s32 func_01F25710(void) {
         }
         break;
     case 0x1A:
-        if (func_1B57F0(8) == 0) {
+        if (evMessageStep(8) == 0) {
             break;
         }
         ST(0xA);
@@ -85,13 +85,13 @@ s32 func_01F25710(void) {
             case 5: n = 1; break;
             }
         }
-        if (func_1B57F0(n) == 0) {
+        if (evMessageStep(n) == 0) {
             break;
         }
         ST(0xD);
         break;
     case 0xD:
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         for (i = 0; i < 6; i++) {
             D_11377B0[(i + 0x151) >> 5] &= ~(1 << ((i + 0x151) & 0x1F));
         }

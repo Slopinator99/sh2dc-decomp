@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sifRpcGetNextPacket: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_002ABC00(void *arg0)
+s32 sifRpcGetNextPacket(void *arg0)
 {
   s8 *new_var;
   int new_var2;

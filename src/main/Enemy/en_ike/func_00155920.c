@@ -6,7 +6,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_002D3560[][4]; extern EnLOCAL_DATA D_00588F10[];
-void func_00157EF0(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void func_00146160(EnLOCAL_DATA *); s32 enIKECountActive(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); f32 *func_00145A10(EnLOCAL_DATA *); void func_00146130(EnLOCAL_DATA *);
+void enIKESetAnime(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void enemyClearDownFlags(EnLOCAL_DATA *); s32 enIKECountActive(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); f32 *enemyGetTargetPos(EnLOCAL_DATA *); void enemySetDownFlags(EnLOCAL_DATA *);
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -53,10 +53,10 @@ void enIKECtrlWait(EnLOCAL_DATA *dp) {
 
     switch (dp->slv) {
     case 0:
-        func_00157EF0(dp);
+        enIKESetAnime(dp);
         enSetTimer(dp, 0x2A30);
         dp->flag |= 8;
-        func_00146160(dp);
+        enemyClearDownFlags(dp);
         dp->slv++;
         break;
     case 1:
@@ -64,7 +64,7 @@ void enIKECtrlWait(EnLOCAL_DATA *dp) {
         if (n && enReduceTimer(dp) > 0) {
             break;
         }
-        ppos = func_00145A10(dp);
+        ppos = enemyGetTargetPos(dp);
         dm = 0.0f;
         for (i = 0; i < 7U; i++) {
             tp = D_00588F10;
@@ -88,7 +88,7 @@ void enIKECtrlWait(EnLOCAL_DATA *dp) {
         dp->scp->rot.y = D_002D3560[n][3];
         dp->mlv = 1;
         dp->slv = 0;
-        func_00146130(dp);
+        enemySetDownFlags(dp);
         break;
     }
 }

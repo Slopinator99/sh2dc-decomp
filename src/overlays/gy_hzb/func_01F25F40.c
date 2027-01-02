@@ -7,21 +7,21 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 extern u8 D_01F27C20;
 extern s32 D_01F27C18;
 extern s32 D_3D27D0;
 extern s32 D_3D27D8;
-void func_2794A0();
+void playerRequestEventAnime();
 s32 EvSubFileLoadAndFadeOut(s32, s32 *, s32 *);
 void EvSubPictureStart(void);
 void EvSubPictureDisplayOnly(void);
 void func_01F26180(void);
-void func_1B69D0(void);
+void evDrawCursorFade(void);
 s32 EvSubPictureDisplayAndFadeIn(f32);
-void func_1B6D00(s32);
-s32 func_1D1100(s32, u64);
+void evMoveCursor(s32);
+s32 shPadGetTrigger(s32, u64);
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck(void);
 s32 EvSubPictureDisplayAndFadeOut(f32);
@@ -33,8 +33,8 @@ s32 func_01F25F40(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         D_01F27C20 = 0;
         D_01F27C18 = 0;
         ST(2);
@@ -47,7 +47,7 @@ s32 func_01F25F40(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         func_01F26180();
-        func_1B69D0();
+        evDrawCursorFade();
         if (EvSubPictureDisplayAndFadeIn(0.0f) != 0) {
             ST(8);
         }
@@ -55,10 +55,10 @@ s32 func_01F25F40(void) {
     case 8:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_1B6D00(0);
+        evMoveCursor(0);
         func_01F26180();
-        func_1B69D0();
-        if (func_1D1100(0, 0x20000000000000ULL) != 0) {
+        evDrawCursorFade();
+        if (shPadGetTrigger(0, 0x20000000000000ULL) != 0) {
             ST(4);
             ScreenEffectFadeStart(1, 0.0f);
         }
@@ -72,7 +72,7 @@ s32 func_01F25F40(void) {
         if (EvSubPictureDisplayAndFadeOut(0.0f) == 0) {
             break;
         }
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         c = D_01F27C20;
         if (c == 2) {

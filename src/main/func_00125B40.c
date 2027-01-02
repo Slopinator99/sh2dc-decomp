@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* targetCalcScore: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u8 a : 2; u8 b : 2; u8 c : 4; } Bf;
-f32 func_00125ED0(void *, f32 *); s32 func_00131C70(SubCharacter *);
-void func_00125B40(Bf *p, SubCharacter *q, SubCharacter *s, void *a, void *b) {
+f32 targetDistance(void *, f32 *); s32 shadowLightIsNear(SubCharacter *);
+void targetCalcScore(Bf *p, SubCharacter *q, SubCharacter *s, void *a, void *b) {
     f32 v[4];
     f32 da;
     f32 db;
@@ -18,9 +19,9 @@ void func_00125B40(Bf *p, SubCharacter *q, SubCharacter *s, void *a, void *b) {
         v[1] = s->center_y;
         v[2] = s->pos.z;
     }
-    da = func_00125ED0(a, v);
-    db = func_00125ED0(b, v);
-    p->c = func_00131C70(s) && db <= 1.5f * q->battle.look.radius ? 1 : 0;
+    da = targetDistance(a, v);
+    db = targetDistance(b, v);
+    p->c = shadowLightIsNear(s) && db <= 1.5f * q->battle.look.radius ? 1 : 0;
     p->a = da <= q->battle.look.radius ? 1 : 0;
     p->b = db <= q->battle.feel.radius ? 1 : 0;
     switch (s->kind >> 8) {

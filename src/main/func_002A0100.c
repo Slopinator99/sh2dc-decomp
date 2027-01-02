@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --orig-nops --orig-fdiv -Wa,-mips4 */
+/* __ieee754_acosf (libm): named after the public library source */
 #include "types.h"
 
 typedef union { f64 value; struct { u32 lsw; u32 msw; } parts; } ieee_double_shape_type;

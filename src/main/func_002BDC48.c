@@ -1,6 +1,7 @@
+/* sceVu0Normalize (libvu0): named after the public Sony SDK function that does the same */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 #include "version.h"
-asm void func_002BDC48(void) {
+asm void sceVu0Normalize(void) {
     lqc2 $vf4, 0x0($a1)
     vmul.xyz $vf5, $vf4, $vf4
     vaddy.x $vf5, $vf5, $vf5y

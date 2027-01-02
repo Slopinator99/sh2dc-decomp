@@ -10,8 +10,8 @@ int DramaDemoNumber();
 void fjFontDrawExec();
 extern unsigned short D_002D6DD0;
 extern unsigned char Noise_Packet;
-s32 func_00181840();
-s32 func_00181A00();
+s32 screenClearAlpha();
+s32 screenDrawClearRect();
 extern u8 D_002D6EA0;
 extern u8 D_002D6EA2;
 extern Q_WORDDATA D_0064EFB0;
@@ -40,24 +40,24 @@ void Noise_and_FontDraw(s32 arg0) {
     }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
     if (arg0 != 0) {
-        func_00181A00(0x1FF, 0, 1, 0x1FF);
+        screenDrawClearRect(0x1FF, 0, 1, 0x1FF);
         if (DramaDemoNumber() != 0) {
-            func_00181840(0, 0, 0, 0);
+            screenClearAlpha(0, 0, 0, 0);
         }
     }
 #else
     if (arg0 != 0) {
 #ifdef VERSION_PAL
-        func_00181A00(0, 0x1FE, 0x1FF, 0x1FF);
+        screenDrawClearRect(0, 0x1FE, 0x1FF, 0x1FF);
 #else
-        func_00181A00(0x1FF, 0, 1, 0x1FF);
+        screenDrawClearRect(0x1FF, 0, 1, 0x1FF);
 #endif
         if (DramaDemoNumber() != 0) {
-            func_00181840(0, 0, 0, 0);
+            screenClearAlpha(0, 0, 0, 0);
         }
         d1sSync(0, -1);
 #ifdef VERSION_PAL
-        func_00181A00(0x1FF, 0, 1, 0x1FF);
+        screenDrawClearRect(0x1FF, 0, 1, 0x1FF);
 #endif
         fjFontDrawExec();
     }

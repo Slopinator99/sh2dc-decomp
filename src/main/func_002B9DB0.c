@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_002B9DB0(void)
+/* sceMpegDelete (libmpeg): named after the public Sony SDK function that does the same */
+int sceMpegDelete(void)
 {
     return 1;
 }

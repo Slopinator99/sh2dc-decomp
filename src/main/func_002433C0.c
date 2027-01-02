@@ -1,1 +1,2 @@
-void func_002433C0(void) {}
+/* mapDebugStub: a name of ours, the original name is not known */
+void mapDebugStub(void) {}

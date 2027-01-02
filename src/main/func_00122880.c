@@ -1,9 +1,10 @@
+/* battleCalcShellEjectPos: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
 void EFCTSetGunFire(f32 *, f32 *);
 
-void func_00122880(s32 arg0, register f32 *arg1, register f32 *arg2, s32 arg3) {
+void battleCalcShellEjectPos(s32 arg0, register f32 *arg1, register f32 *arg2, s32 arg3) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     register f32 *p;

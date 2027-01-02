@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_002A9710(void)
+/* libcFail9710: a name of ours, the original name is not known */
+int libcFail9710(void)
 {
     return -1;
 }

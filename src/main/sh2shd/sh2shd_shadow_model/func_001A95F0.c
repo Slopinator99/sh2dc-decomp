@@ -6,8 +6,8 @@
 #define NULL ((void *)0)
 void utilHeapFree();
 void sh2shd_reset_shadow(void);
-void func_001AE1C0();
-void func_001AE1D0();
+void shadowClearPacketCountA();
+void shadowClearPacketCountB();
 extern V2001S(short, short, char) jms_added_flag;
 extern V2001S(short, short, char) D_011367E2;
 extern short D_011367F8;
@@ -89,7 +89,7 @@ void sh2shd_reset_shadow(void) {
     D_011367F8 = 1;
     D_01136864 = 0;
     D_01136868 = 0;
-    func_001AE1C0();
-    func_001AE1D0();
+    shadowClearPacketCountA();
+    shadowClearPacketCountB();
     D_0113686C = 0;
 }

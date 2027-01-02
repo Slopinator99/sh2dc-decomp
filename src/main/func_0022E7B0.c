@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* mcGetClock: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 shCdReadClock();
@@ -10,7 +11,7 @@ typedef struct {
     u8 q[3];
 } S7B0;
 
-u64 func_0022E7B0(void) {
+u64 mcGetClock(void) {
     S7B0 s;
 
     shCdReadClock(&s);

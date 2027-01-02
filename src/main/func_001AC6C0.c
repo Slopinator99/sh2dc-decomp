@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowIsInSpotLight: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -6,7 +7,7 @@
 void sh2gde_getspotParams_for_Shadow(f32 *, f32 *, f32 *);
 void vwGetViewPosition(void *);
 typedef struct { s32 x0; u16 x4; } Arg0;
-s32 func_001AC6C0(Arg0 *arg0) {
+s32 shadowIsInSpotLight(Arg0 *arg0) {
     VuVec sp10;
     VuVec sp20;
     VuVec sp30;

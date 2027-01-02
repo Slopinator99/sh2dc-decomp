@@ -1,4 +1,5 @@
-asm void func_002BDBB8(void) {
+/* sceVu0MulMatrix (libvu0): named after the public Sony SDK function that does the same */
+asm void sceVu0MulMatrix(void) {
     lqc2 $vf4, 0x0($a1)
     lqc2 $vf5, 0x10($a1)
     lqc2 $vf6, 0x20($a1)

@@ -1,3 +1,4 @@
+/* enBOSGetMoveSpeed: a name of ours, the original name is not known */
 typedef struct F5 {
     float f[5];
 } F5;
@@ -11,7 +12,7 @@ extern F5 D_002D2D70;
 
 int enGetMode();
 
-float func_00143CA0(S *a0) {
+float enBOSGetMoveSpeed(S *a0) {
     F5 t = D_002D2D70;
     float v = t.f[enGetMode()];
 

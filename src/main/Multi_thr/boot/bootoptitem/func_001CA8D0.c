@@ -9,14 +9,14 @@ typedef struct E {
 
 extern E BootOptItemList[];
 
-void func_001EA410(char *, int, int);
+void wrapPrintf(char *, int, int);
 
 int getopt_h(void) {
     E *p = BootOptItemList;
 
     for (; p->w0 != 0; p++) {
         if (p->w10 != 0) {
-            func_001EA410("-%c%s", p->b4, p->w10);
+            wrapPrintf("-%c%s", p->b4, p->w10);
         }
     }
     return 0;

@@ -14,10 +14,10 @@ extern volatile s32 D_1144FB8;
 void FcRead();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void EvSubMovieReady();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 s32 EvSubMovieStart();
 s32 movieGetLastExitStatus();
 void EvSubMovieEnd();
@@ -60,12 +60,12 @@ s32 func_01F26910(void) {
         FcRead(&D_3D1770, b);
         CharaDataLoadDemo(&D_01F29800, 0);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x17);
     case 0x17:
         r = DramaDemoMain(&D_01F297A0);
         EvSubMovieReady(&D_3D2B88, &D_01F29730, 0xD);
-        if (!((D_1144FB8 >> 9) & 1) && func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (!((D_1144FB8 >> 9) & 1) && shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0xD);
             asm { nop }
         }
@@ -94,7 +94,7 @@ s32 func_01F26910(void) {
     case 0xD:
         CharaDataDeleteOne(0x103);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         src = &D_01F29840;

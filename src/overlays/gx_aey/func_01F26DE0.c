@@ -18,23 +18,23 @@ extern Q16 D_01F2B090;
 extern s32 D_3D2C00, D_3D2C08, D_3D2C20, D_3D2C28, D_127AA80;
 extern s32 D_01F2B000, D_01F2B060, D_01F2AFD0, D_01F2B030;
 extern s32 D_01F2AE00, D_01F2AE10, D_01F2AE20, D_01F2AE30;
-void func_11FF20();
-void func_11FEC0();
-void func_2794A0();
+void playerSetEventFlag4000();
+void playerSetEventFlag2000();
+void playerRequestEventAnime();
 void FcRead();
 void CharaDataLoadDemo();
-s32 func_2215F0();
-s32 func_1B57F0();
+s32 charaDataRead();
+s32 evMessageStep();
 s32 EvSubQuestion();
 s32 fontGetStatus();
 void CharaDataLoadCancel();
 s32 fsSync();
-void func_221320();
+void charaDataRegister();
 void CharaAdminPlayableDisplay();
 void shCharacter_Manage_Delete();
 s32 DramaDemoMain();
 int SeCallPos(int sd_no, float volume, void *pos, int status);
-void func_1BD0F0();
+void demoMainLoop();
 void CharaDataDeleteOne();
 void vcReturnPreAutoCamWork();
 void shCharacterPlayerModelToPlayable();
@@ -54,20 +54,20 @@ s32 func_01F26DE0(void) {
     switch (st) {
     case 0:
         D_11377B8 |= 0x2000;
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         if (f != 0) {
             { s32 *b = &D_127AA80; FcRead(&D_3D2C08, b); }
             CharaDataLoadDemo(&D_01F2B000, 1);
-            D_01F2B398 = func_2215F0(&D_3D2C00, 0x100);
+            D_01F2B398 = charaDataRead(&D_3D2C00, 0x100);
         } else {
             { s32 *b = &D_127AA80; FcRead(&D_3D2C28, b); }
             CharaDataLoadDemo(&D_01F2B060, 1);
-            D_01F2B398 = func_2215F0(&D_3D2C20, 0x100);
+            D_01F2B398 = charaDataRead(&D_3D2C20, 0x100);
         }
         ST(0x1E);
     case 0x1E:
-        if (func_1B57F0(6) == 0) {
+        if (evMessageStep(6) == 0) {
             break;
         }
         ST(0x1F);
@@ -89,13 +89,13 @@ s32 func_01F26DE0(void) {
         }
         if (f != 0) {
             CharaDataLoadDemo(&D_01F2B000, 0);
-            func_221320(0x422, &D_3D2C00, D_01F2B398, 0);
+            charaDataRegister(0x422, &D_3D2C00, D_01F2B398, 0);
         } else {
             CharaDataLoadDemo(&D_01F2B060, 0);
-            func_221320(0x422, &D_3D2C20, D_01F2B398, 0);
+            charaDataRegister(0x422, &D_3D2C20, D_01F2B398, 0);
         }
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         D_01F2B388 = 0;
         shCharacter_Manage_Delete(0, 0x422, 0);
         ST(0x16);
@@ -121,8 +121,8 @@ s32 func_01F26DE0(void) {
         }
         break;
     case 0x20:
-        func_1BD0F0(&D_01F2B030);
-        if (func_1B57F0(0xE) == 0) {
+        demoMainLoop(&D_01F2B030);
+        if (evMessageStep(0xE) == 0) {
             break;
         }
         ST(6);
@@ -131,7 +131,7 @@ s32 func_01F26DE0(void) {
         CharaDataDeleteOne(0x103);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         if (f == 0) {
             CharaAdminReCreate(0x422, 0, 0, &D_01F2AE00, &D_01F2AE10, 0);
@@ -142,7 +142,7 @@ s32 func_01F26DE0(void) {
         asm { nop }
     case 0xD:
         func_221CE0(0);
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

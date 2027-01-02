@@ -5,7 +5,7 @@
 
 s32 fsSync();
 s32 dbFlag();
-s32 func_001EA410();
+s32 wrapPrintf();
 
 void iop_mem_check_break(s32 arg0) {
     volatile s32 flag;
@@ -15,7 +15,7 @@ void iop_mem_check_break(s32 arg0) {
         fsSync(0, arg0);
         flag = 1;
         i = 0;
-        func_001EA410("init_mt_sys.c:" EACH("258", "258", "258", "258", "257", "247", "249") "> Please break and modify flag(@0x%08x)\n", &flag);
+        wrapPrintf("init_mt_sys.c:" EACH("258", "258", "258", "258", "257", "247", "249") "> Please break and modify flag(@0x%08x)\n", &flag);
         while (flag != 0) {
             i++;
         }

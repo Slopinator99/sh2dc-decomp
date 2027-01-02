@@ -1,14 +1,15 @@
 /* CFLAGS: -O2,p */
+/* pauseMain: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 /* RODATA: 0x003C9E20 */
 typedef int u128 __attribute__((mode(TI)));
 extern s8 D_01F1CB10[], D_002D4AA0[], D_011D1E80[], D_003AA538[], D_003AA548[], D_003AA558[], D_003AA5D0[], D_003AA5C0[], D_003AA510[], D_003AA5A0[], D_003AA580[], D_003AA5E0[], D_003AA568[]; extern s32 D_01F1CB00, D_01F1CAF8; extern u8 pause_type, D_01236266;
-void sh2gfw_Set_PauseRetain(void); void kari_drawloop_main_2dSYNC(void); void draw_belt(s8 *, s32, s32, s32, s32); void sh2gfw_InclimentLoopCounter(s8 *); void fontSetColorDirect(u8, u8, u8, u8); void fontCrushOn(void); s32 fontGetMesAdr(s8 *, u16); void fontPrintWord(s32, s32, s32, s32, s32); void fontCrushOff(void); s32 dicSetStr(s8 *); void fontPrintStr(s32, s32, s32); void func_001DA6E0(void); void fontClear(void); void sh2gfw_DeclimentLoopCounter(s8 *); void sh2gfw_Reset_PauseRetain(void);
+void sh2gfw_Set_PauseRetain(void); void kari_drawloop_main_2dSYNC(void); void draw_belt(s8 *, s32, s32, s32, s32); void sh2gfw_InclimentLoopCounter(s8 *); void fontSetColorDirect(u8, u8, u8, u8); void fontCrushOn(void); s32 fontGetMesAdr(s8 *, u16); void fontPrintWord(s32, s32, s32, s32, s32); void fontCrushOff(void); s32 dicSetStr(s8 *); void fontPrintStr(s32, s32, s32); void drawFontPackets(void); void fontClear(void); void sh2gfw_DeclimentLoopCounter(s8 *); void sh2gfw_Reset_PauseRetain(void);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 /* plain text for every message, two languages */
 extern s8 D_PAL_0039D268[], D_PAL_0039D278[], D_PAL_0039D290[], D_PAL_0039D2B0[], D_PAL_0039D2D0[], D_PAL_0039D2F0[], D_PAL_0039D300[], D_PAL_0039D310[];
-s32 func_0028FC30(void) {
+s32 pauseMain(void) {
     s32 on;
     s8 *buf;
     s32 a;
@@ -132,7 +133,7 @@ s32 func_0028FC30(void) {
             sh2gfw_InclimentLoopCounter(D_002D4AA0);
                 fontSetColorDirect(a, a, a, 0x80);
                 fontPrintStr(dicSetStr(str), 0x100, 0x100);
-            func_001DA6E0();
+            drawFontPackets();
             fontClear();
             sh2gfw_DeclimentLoopCounter(D_002D4AA0);
         }
@@ -143,7 +144,7 @@ s32 func_0028FC30(void) {
     return on;
 }
 #else
-s32 func_0028FC30(void) {
+s32 pauseMain(void) {
     s32 on;
     s8 *buf;
     s32 a;
@@ -296,7 +297,7 @@ s32 func_0028FC30(void) {
                 fontSetColorDirect(a, a, a, 0x80);
                 fontPrintStr(dicSetStr(str), 0x100, 0x100);
             }
-            func_001DA6E0();
+            drawFontPackets();
             fontClear();
             sh2gfw_DeclimentLoopCounter(D_002D4AA0);
         }

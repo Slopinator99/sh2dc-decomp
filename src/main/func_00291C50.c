@@ -1,3 +1,4 @@
+/* Piece_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 rand();
@@ -6,7 +7,7 @@ inline float inline_fn(s8 *arg0, float arg1)
   return (*((f32 *) arg0)) * arg1;
 }
 
-s32 func_00291C50(s8 *arg0, s8 *arg1)
+s32 Piece_Initialize(s8 *arg0, s8 *arg1)
 {
   s8 *new_var;
   *((s32 *) (((s8 *) arg0) + 0x18)) = 0;

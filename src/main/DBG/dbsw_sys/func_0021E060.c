@@ -2,7 +2,7 @@
 #include "types.h"
 
 void shCdReadClock(s32 *);
-void func_001D1510(s8 *, s8 *);
+void dbFontPrintStub(s8 *, s8 *);
 s32 sh2ScfMakeDateStrByLocalTimeFromJST(s8 *, s32 *);
 void sh2ScfMakeTimeStrByLocalTimeFromJST(s8 *, s32 *);
 s32 sprintf(s8 *, s8 *);
@@ -18,5 +18,5 @@ void printR_date(void) {
     p += sh2ScfMakeDateStrByLocalTimeFromJST(p, tm);
     p += sprintf(p, D_003C8370);
     sh2ScfMakeTimeStrByLocalTimeFromJST(p, tm);
-    func_001D1510((s8 *)"%s\n", buf);
+    dbFontPrintStub((s8 *)"%s\n", buf);
 }

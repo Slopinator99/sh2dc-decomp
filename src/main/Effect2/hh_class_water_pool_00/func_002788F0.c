@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* WaterPool00_Object_Initialize: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Initialize (src/Effect2/hh_class_water_pool_00.c, beta debug symbols, exact) */
 typedef struct {
     char pad0[0x12];
@@ -13,7 +14,7 @@ typedef struct {
 unsigned int rand(void);
 float fmodf(float x, float y);
 
-int func_002788F0(PoolObj *o) {
+int WaterPool00_Object_Initialize(PoolObj *o) {
     float a;
     float r;
 

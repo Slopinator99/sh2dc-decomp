@@ -4,7 +4,7 @@
 typedef struct { __int128 v; } Q16;
 s32 RoomNameJms(void);
 void CharaDataLoadDemo();
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
 void enSetInsect();
 void enKillAllInsect();
@@ -24,7 +24,7 @@ void func_01F28CE0(void) {
         f = *(volatile u32 *)0x011377B8;
         if (((f >> 5) & 1) && !((f >> 7) & 1)) {
             CharaDataLoadDemo(&D_01F2B2D0, 0);
-            *(s32 *)0x01F2B3A0 = func_2215F0(&D_3D1590, 0x200);
+            *(s32 *)0x01F2B3A0 = charaDataRead(&D_3D1590, 0x200);
             fsSync(0, -1);
         }
     }

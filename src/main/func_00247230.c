@@ -1,3 +1,4 @@
+/* FootMark_SetRoomColor: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 RoomNameJms();
@@ -9,7 +10,7 @@ extern s32 D_0039A8D0[];
 extern s32 D_0039A910[];
 extern s8 *D_0039A950;
 
-void func_00247230(s32 arg0) {
+void FootMark_SetRoomColor(s32 arg0) {
     s32 temp_v0;
 
     if (BgIsOut(0) != 0) {

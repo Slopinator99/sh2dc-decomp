@@ -8,8 +8,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 typedef struct { __int128 v; } Q16;
 extern volatile s32 D_1137800;
 extern volatile s32 D_1137870;
@@ -22,7 +22,7 @@ extern Q16 D_01F2E540;
 extern s32 D_01F2E510;
 extern s32 D_01F2E520;
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain(s32 *);
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable(void);
@@ -48,7 +48,7 @@ s32 func_01F28140(void) {
         D_1137800 |= 0x100000;
         D_01F2E4E4 = D_01F2EA28;
         CharaAdminPlayableDisplay(2);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F2E4E0) != 0) {
@@ -60,7 +60,7 @@ s32 func_01F28140(void) {
         CharaDataDeleteOne(0x106);
         CharaDataDeleteOne(0x104);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         shCharacterMariaModelToPlayable();
         src = &D_01F2E530;

@@ -4,7 +4,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern SubCharacter *D_003FF780; extern u8 D_003FFC57, D_01236254, D_003FF7F0; s32 func_00125880(void); s32 func_001D10A0(s32, u64); s32 func_001D1100(s32, u64);
+extern SubCharacter *D_003FF780; extern u8 D_003FFC57, D_01236254, D_003FF7F0; s32 battleAlwaysZero(void); s32 shPadGetPress(s32, u64); s32 shPadGetTrigger(s32, u64);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -18,7 +18,7 @@ s32 PlayerChectGuardSuccess(void) {
     s32 guard;
     f32 roty;
     guard = 0;
-    if (func_00125880() == 0) {
+    if (battleAlwaysZero() == 0) {
         D_003FFC57 = 0;
         return 0;
     }
@@ -34,7 +34,7 @@ s32 PlayerChectGuardSuccess(void) {
     }
     switch (ac) {
     case 1:
-        if (func_001D10A0(0, 0x200000000000000)) {
+        if (shPadGetPress(0, 0x200000000000000)) {
             D_003FFC57 = 1;
         } else {
             D_003FFC57 = 0;
@@ -42,11 +42,11 @@ s32 PlayerChectGuardSuccess(void) {
         break;
     case 2:
         if (D_003FFC57) {
-            if (func_001D10A0(0, 0x200000000000000) == 0) {
+            if (shPadGetPress(0, 0x200000000000000) == 0) {
                 D_003FFC57 = 0;
             }
         } else {
-            if (func_001D1100(0, 0x200000000000000)) {
+            if (shPadGetTrigger(0, 0x200000000000000)) {
                 D_003FFC57 = 1;
             }
         }

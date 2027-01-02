@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G0 -Wa,-mips4 --as296 */
+/* sceVpu0Reset (libvu0): named after the public Sony SDK function that does the same */
 
 extern int D_003B2340[];
-void func_002BE870(void)
+void sceVpu0Reset(void)
 {
     register int *src asm("$4");
     register unsigned int dst asm("$5");

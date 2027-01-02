@@ -7,7 +7,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 v[4]; } V; 
 typedef struct { s8 p[0x80]; s32 sadr; } D;
 extern s8 *D_0046FE80; extern V *volatile D_00451868;
-void LoadProgram(Model *); void TransferDefaultClusterNodes(Model *); void ApplyCluster(Model *, Cluster *, f32); D *func_002A69D8(s32); void ktVu0FTOI4VectorXYZ(V *, V *); void func_002A6E00(D *, V *, s32); s32 func_002A7278(D *, s32, s32); void func_002A9918(V *, V *);
+void LoadProgram(Model *); void TransferDefaultClusterNodes(Model *); void ApplyCluster(Model *, Cluster *, f32); D *sceDmaGetChan(s32); void ktVu0FTOI4VectorXYZ(V *, V *); void sceDmaSendN(D *, V *, s32); s32 sceDmaSync(D *, s32, s32); void SyncDCache(V *, V *);
 void Model3UpdateClusters(Model *m, ModelWork *work) {
     s32 n;
     V *v;
@@ -34,17 +34,17 @@ void Model3UpdateClusters(Model *m, ModelWork *work) {
             ApplyCluster(m, &cl[i], w);
         }
     }
-    d = func_002A69D8(8);
+    d = sceDmaGetChan(8);
     k = n < 0x300 ? n : 0x300;
     for (j = 0; j < k; j++) {
         ktVu0FTOI4VectorXYZ((V *)0x70000000 + j, (V *)0x70000000 + j);
     }
     d->sadr = 0;
-    func_002A6E00(d, v, k);
+    sceDmaSendN(d, v, k);
     for (; j < n; j++) {
         ktVu0FTOI4VectorXYZ(&v[j], &v[j]);
     }
-    while (func_002A7278(d, 0, 0)) {
+    while (sceDmaSync(d, 0, 0)) {
     }
-    func_002A9918(v, &v[n]);
+    SyncDCache(v, &v[n]);
 }

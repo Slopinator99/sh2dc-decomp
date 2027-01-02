@@ -1,10 +1,11 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceSifExitRpc (libsifrpc): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-void func_002AB520();
+void sceSifExitCmd();
 extern s32 D_003B11B8 __attribute__((section(".data")));
-void func_002ABB10(void)
+void sceSifExitRpc(void)
 {
-  func_002AB520();
+  sceSifExitCmd();
   D_003B11B8 = 0;
 }

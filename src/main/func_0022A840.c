@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcIsSlotEmpty: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     char pad0[V2001(0x2B3AE, 0x1FA0E)];
@@ -8,7 +9,7 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 
-int func_0022A840(signed char slot) {
+int mcIsSlotEmpty(signed char slot) {
     int i;
     int empty;
 

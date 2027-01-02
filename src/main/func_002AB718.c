@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_002AB5E0(int, int, int, int, int, int, int);
-int func_002AB718(int a, int b, int c, int d, int e, int f)
+/* sceSifSendCmd (libsifcmd): named after the public Sony SDK function that does the same */
+int sifSendCmdCommon(int, int, int, int, int, int, int);
+int sceSifSendCmd(int a, int b, int c, int d, int e, int f)
 {
-    return func_002AB5E0(a, 0, b, c, d, e, f);
+    return sifSendCmdCommon(a, 0, b, c, d, e, f);
 }

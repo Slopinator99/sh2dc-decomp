@@ -4,7 +4,7 @@
 
 #define NULL ((void *)0)
 s8 *shTSKSetTask(s32 *, s32);
-extern s32 func_00214640;
+extern s32 rainDrawStep;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -16,7 +16,7 @@ s32 EFCTSetRainDrop(s32 arg0) {
     _shTskTASK *p;
 
     for (i = 0; i < arg0; i++) {
-        p = (_shTskTASK *)shTSKSetTask(&func_00214640, 4);
+        p = (_shTskTASK *)shTSKSetTask(&rainDrawStep, 4);
         if (p != NULL) {
             p->exe.atr = 0xA;
             ((Unk214540 *)p)->x48 = 0;

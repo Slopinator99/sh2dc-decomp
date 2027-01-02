@@ -12,9 +12,9 @@ extern V4 D_01F29330;
 extern V4 D_01F29340;
 s32 sh2gfw_Check_ParallelDemoLight(s32);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
-s32 *func_2413B0(void);
+s32 *drawEnvGetCurrent(void);
 void sh2gde_Get_EyeDir(f32 *);
-void func_2BDE38(f32 *, f32 *);
+void sceVu0CopyVector(f32 *, f32 *);
 
 void func_01F25500(void) {
     VuVec dir;
@@ -25,9 +25,9 @@ void func_01F25500(void) {
     s32 st;
 
     st = sh2gfw_Check_ParallelDemoLight(1);
-    if (*func_2413B0() == 0xB0059) {
-        func_2BDE38(D_01F29320, D_01F29310);
-        func_2BDE38(D_01F29340, D_01F29330);
+    if (*drawEnvGetCurrent() == 0xB0059) {
+        sceVu0CopyVector(D_01F29320, D_01F29310);
+        sceVu0CopyVector(D_01F29340, D_01F29330);
         sh2gde_Get_EyeDir(D_01F29310);
         dot = vuInnerProductN(D_01F29310, D_01F29340);
         vuOuterProduct(side, D_01F29310, D_01F29340);

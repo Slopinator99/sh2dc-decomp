@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __fixdfdi (libgcc): named after the public library source */
 
 /* gcc 2.9 libgcc2.c with 32-bit words (W_TYPE_SIZE 32): DImode in two SImode halves */
 typedef int SItype __attribute__ ((mode (SI)));
@@ -38,7 +39,7 @@ UDItype __fixunsdfdi (DFtype a);
 UDItype __fixunssfdi (SFtype a);
 
 /* libgcc2.c __fixdfdi */
-DItype func_002BEFC0(DFtype a)
+DItype __fixdfdi(DFtype a)
 {
   if (a < 0)
     return - __fixunsdfdi (-a);

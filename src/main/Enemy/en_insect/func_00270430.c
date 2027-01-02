@@ -20,7 +20,7 @@ typedef struct Insect {
 } Insect;
 float shSway1f(float a, float b);
 void enInitPath(void *p, float a);
-float *func_00145A10(Insect *e);
+float *enemyGetTargetPos(Insect *e);
 void enINSMove(Insect *e, float *pos, float a, float b, float c);
 
 void enINSCtrlChase(Insect *e) {
@@ -38,7 +38,7 @@ void enINSCtrlChase(Insect *e) {
     }
     t = e->target;
     if (t->mode == 1) {
-        src = func_00145A10(e);
+        src = enemyGetTargetPos(e);
         dst = tmp;
         asm {
             .set noreorder

@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_0011FF20();
-s32 func_001B57F0();
+s32 playerSetEventFlag4000();
+s32 evMessageStep();
 extern s32 D_003FF780;
 extern s32 D_01137708;
 extern s32 D_01137710;
@@ -21,10 +21,10 @@ s32 EvProgLouiseTakecare(void) {
             ev_s_step = 0;
             asm { nop }
         }
-        func_0011FF20(D_003FF780, 1);
+        playerSetEventFlag4000(D_003FF780, 1);
         break;
     case 11:
-        if (func_001B57F0(3, D_01137720) != 0) {
+        if (evMessageStep(3, D_01137720) != 0) {
             if (D_01137710 != 0) {
                 D_01137708 = 0;
                 D_01137720 = 0xD;
@@ -36,13 +36,13 @@ s32 EvProgLouiseTakecare(void) {
         }
         break;
     case 12:
-        if (func_001B57F0(9, D_01137720) != 0) {
+        if (evMessageStep(9, D_01137720) != 0) {
             D_01137720 = 0xD;
             ev_s_step = 0;
         }
         break;
     case 13:
-        func_0011FF20(D_003FF780, 0);
+        playerSetEventFlag4000(D_003FF780, 0);
         return 1;
     }
     return 0;

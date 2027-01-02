@@ -14,7 +14,7 @@ s32 Check_RevChara();
 s32 init_CharaTex();
 s32 init_ReverseCharaTex();
 s32 Init_WithoutCharaTex();
-s32 func_001EA410();
+s32 wrapPrintf();
 extern s32 D_00E56400;
 
 #ifdef VERSION_2001
@@ -37,12 +37,12 @@ void sh2gfw_init_CharaModel_TextureData(sh2gfw_ModelDraw_MAN *arg0) {
 
     temp_s1 = arg0->Model_Head;
     if (temp_s1->x00 != 0) {
-        func_001EA410("NoTex Character" V2001(" %d", "") "\n");
+        wrapPrintf("NoTex Character" V2001(" %d", "") "\n");
         Init_WithoutCharaTex(&D_00E56400, arg0);
     } else if (callee_Check_RevChara(temp_s1->x04) == 0) {
         init_CharaTex(&D_00E56400, arg0);
     } else if (temp_s1->x04 & 0x20) {
-        func_001EA410("Mirror Character!" V2001(" %d ", "") "\n");
+        wrapPrintf("Mirror Character!" V2001(" %d ", "") "\n");
         init_ReverseCharaTex(&D_00E56400, arg0);
     } else {
         init_CharaTex(&D_00E56400, arg0);
@@ -54,9 +54,9 @@ void sh2gfw_init_CharaModel_TextureData(sh2gfw_ModelDraw_MAN *arg0) {
     Unk182CC0 *temp_s1;
 
     temp_s1 = arg0->Model_Head;
-    func_001EA410("chara_id = %X\n", temp_s1->x04);
+    wrapPrintf("chara_id = %X\n", temp_s1->x04);
     if (temp_s1->x00 != 0) {
-        func_001EA410("NoTex Character" V2001(" %d", "") "\n", temp_s1->x04);
+        wrapPrintf("NoTex Character" V2001(" %d", "") "\n", temp_s1->x04);
         Init_WithoutCharaTex(&D_00E56400, arg0);
         return;
     }
@@ -66,7 +66,7 @@ void sh2gfw_init_CharaModel_TextureData(sh2gfw_ModelDraw_MAN *arg0) {
     }
     temp_a1 = temp_s1->x04;
     if (temp_a1 & 0x20) {
-        func_001EA410("Mirror Character!" V2001(" %d ", "") "\n", temp_a1);
+        wrapPrintf("Mirror Character!" V2001(" %d ", "") "\n", temp_a1);
         init_ReverseCharaTex(&D_00E56400, arg0);
         return;
     }

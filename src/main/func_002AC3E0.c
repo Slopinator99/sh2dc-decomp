@@ -1,16 +1,17 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceSifSetRpcQueue (libsifrpc): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002B1AE0();
-s32 func_002B1B28();
+s32 DIntr();
+s32 EIntr();
 extern s32 D_01F1FB80;
-void func_002AC3E0(void *arg0, s32 arg1)
+void sceSifSetRpcQueue(void *arg0, s32 arg1)
 {
   s32 *new_var;
   void *temp_v0;
   void *var_a0;
   void *var_v1;
-  func_002B1AE0();
+  DIntr();
   *((s32 *) (((s8 *) arg0) + 0)) = arg1;
   *((s32 *) (((s8 *) arg0) + 4)) = 0;
   *((s32 *) (((s8 *) arg0) + 8)) = 0;
@@ -38,5 +39,5 @@ void func_002AC3E0(void *arg0, s32 arg1)
     }
     *((void **) (((s8 *) var_a0) + 0x14)) = arg0;
   }
-  func_002B1B28();
+  EIntr();
 }

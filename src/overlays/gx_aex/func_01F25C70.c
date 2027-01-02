@@ -6,7 +6,7 @@ s32 RoomNameJms(void);
 void CharaDataLoadDemo();
 s32 CharaWorkCreate();
 void shCharacterHumanEDIAnimeSetP();
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
 extern s32 D_01F266C0;
 extern Q16 D_01F26700;
@@ -26,8 +26,8 @@ void func_01F25C70(void) {
             pq = &q;
             *pq = *src;
             shCharacterHumanEDIAnimeSetP(CharaWorkCreate(0x108, 0, &D_01F26550, pq, 0), 0x12C1);
-            *(s32 *)0x01F26780 = func_2215F0(&D_3D1410, 0x200);
-            *(s32 *)0x01F26788 = func_2215F0(&D_3D1418, 0x200);
+            *(s32 *)0x01F26780 = charaDataRead(&D_3D1410, 0x200);
+            *(s32 *)0x01F26788 = charaDataRead(&D_3D1418, 0x200);
             fsSync(0, -1);
         }
     }

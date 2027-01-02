@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* drawMakeClearPacket: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct { u8 c[4]; } C4;
@@ -7,7 +8,7 @@ static inline void st(s32 *p, s32 v) {
     *p = v;
 }
  void d1cSend(void *);
-void func_0017C640(void) {
+void drawMakeClearPacket(void) {
     union { s32 w; u8 b[4]; } c;
 
     *(s32 *)c.b = D_002D6E00;

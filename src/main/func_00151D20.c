@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enEDBExecAnime: a name of ours, the original name is not known */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 /* RODATA: 0x3C2310 */
@@ -20,7 +21,7 @@ static inline void GX(s32 id, V *p, f32 v) {
 static inline void GC(s32 id, V *p, f32 v) {
     enSoundCall3D(v, id, p);
 }
-void func_00151D20(En *e) {
+void enEDBExecAnime(En *e) {
     s32 old;
     s32 t;
     s32 t2;

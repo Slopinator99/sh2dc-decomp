@@ -5,12 +5,12 @@
 #include "sh_vu_inline.h"
 
 s32 enCheckDamage(void *);
-f32 * func_00145A10(void *);
+f32 * enemyGetTargetPos(void *);
 void enFlagSetRotFloor(void *);
 void enMoveAngle(f32 *, f32);
 s32 enTYUCheckNormal(f32 *);
 s32 enTYUCheckNearWall(void *);
-void func_0016D3C0(void *, s32);
+void enTYUSetAnime(void *, s32);
 void enTYUSoundMove(void *);
 f32 shAngleRegulate(f32);
 void shSinCosV_Scale(f32 *, f32, f32);
@@ -32,7 +32,7 @@ void enTYUCtrlOnWall(Arg0 *arg0) {
         return;
     }
     if (arg0->x3 == 0) {
-        func_0016D3C0(arg0, 1);
+        enTYUSetAnime(arg0, 1);
         if (enTYUCheckNearWall(arg0) == 0) {
             if (arg0->x4 == 3) {
                 arg0->x4 = 2;
@@ -83,7 +83,7 @@ void enTYUCtrlOnWall(Arg0 *arg0) {
     }
     enMoveAngle((f32 *)&arg0->x24, 0.08726646f);
 block_16:
-    if (arg0->x20->x24 < (*(f32 *)((s8 *)(func_00145A10(arg0)) + 4) - 2000.0f)) {
+    if (arg0->x20->x24 < (*(f32 *)((s8 *)(enemyGetTargetPos(arg0)) + 4) - 2000.0f)) {
         arg0->x28 = 3.1415927f;
         arg0->x24 = 3.1415927f;
     }

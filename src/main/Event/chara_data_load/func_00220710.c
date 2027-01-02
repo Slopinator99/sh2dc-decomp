@@ -3,7 +3,7 @@
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 st, id, adr; } Op; typedef struct { s8 x0; s8 p1[3]; s16 h4, h6; Op o[4]; } El; typedef struct { s8 *id; s32 adr, size; } Mm; typedef struct { s8 x0, x1; s16 h2; Mm m[4]; } Mp; extern Mp D_011F2B40[V2001(0x25, 0x23)];
-s32 CharaDataInfoFree(Mp *, s32); s32 FcGetFileSize(s32); s32 func_00221750(s32); s32 CharaDeleteNoUseOne(void); void CharaDataUseFree(s32, s32); void CharaDataLoadExecStandardSub0(El *, s32 *, s32 *, s32); s32 SeekMemAdminCtgry(s32);
+s32 CharaDataInfoFree(Mp *, s32); s32 FcGetFileSize(s32); s32 charaDataAlloc(s32); s32 CharaDeleteNoUseOne(void); void CharaDataUseFree(s32, s32); void CharaDataLoadExecStandardSub0(El *, s32 *, s32 *, s32); s32 SeekMemAdminCtgry(s32);
 void CharaDataLoadExecStandard(El *list, s32 *no, s32 *eno, s32 status) {
     El *el;
     Op *op;
@@ -85,7 +85,7 @@ void CharaDataLoadExecStandard(El *list, s32 *no, s32 *eno, s32 status) {
             CharaDataInfoFree(map, 1 << j);
         }
         for (;;) {
-            adr = func_00221750(((FcGetFileSize(op->id) + 0x1FFF) & ~0x1FFF));
+            adr = charaDataAlloc(((FcGetFileSize(op->id) + 0x1FFF) & ~0x1FFF));
             if (adr) {
                 break;
             }

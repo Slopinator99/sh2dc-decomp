@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* impactQueuePush: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct 
@@ -13,7 +14,7 @@ typedef struct
   u32 max;
   El e[1];
 } Qu;
-u32 func_0025D0D0(Qu *pQueue, El *pElement)
+u32 impactQueuePush(Qu *pQueue, El *pElement)
 {
   u32 result = 0;
   if (pQueue->n < pQueue->max)

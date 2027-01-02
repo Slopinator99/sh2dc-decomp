@@ -1,44 +1,45 @@
 /* CFLAGS: -O2,p */
+/* evMoveCursor: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_picture.h"
 
 void shQzero(void *, s32);
-f32 func_001B6B60(s32);
-f32 func_001B6C30(s32);
+f32 evStickX(s32);
+f32 evStickY(s32);
 void PictureDraw(void *);
 s32 PictureLoadImage(void *, s32, s32, s32);
-int func_001D10A0(int, int);
+int shPadGetPress(int, int);
 f32 shGetDT(void);
 extern float D_011376E8;
 extern float D_011376F0;
 
 extern s32 D_01137CC0;
 
-void func_001B6D00(s32 arg0) {
+void evMoveCursor(s32 arg0) {
     Picture pic;
     f32 temp_f20;
     f32 temp_f21;
     s32 temp_a1;
     s32 temp_a2;
 
-    temp_f20 = func_001B6B60(0);
-    temp_f21 = func_001B6C30(0);
+    temp_f20 = evStickX(0);
+    temp_f21 = evStickY(0);
     if ((temp_f20 != 0.0f) || (temp_f21 != 0.0f)) {
         D_011376F0 += temp_f20 * (153.6f * shGetDT());
         D_011376E8 += temp_f21 * (192.0f * shGetDT());
     } else {
-        if (func_001D10A0(0, 0x01100100) != 0) {
+        if (shPadGetPress(0, 0x01100100) != 0) {
             D_011376F0 += 153.6f * shGetDT();
         }
-        if (func_001D10A0(0, 0x02200200) != 0) {
+        if (shPadGetPress(0, 0x02200200) != 0) {
             D_011376F0 -= 153.6f * shGetDT();
         }
-        if (func_001D10A0(0, 0x08800800) != 0) {
+        if (shPadGetPress(0, 0x08800800) != 0) {
             D_011376E8 += 192.0f * shGetDT();
         }
-        if (func_001D10A0(0, 0x04400400) != 0) {
+        if (shPadGetPress(0, 0x04400400) != 0) {
             D_011376E8 -= 192.0f * shGetDT();
         }
     }

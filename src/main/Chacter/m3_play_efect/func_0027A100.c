@@ -6,11 +6,11 @@ typedef float f32; typedef double f64;
 typedef struct { f32 vol; s8 frame, foot; } JSI; typedef struct { JSI a[4]; } __attribute__((aligned(16))) JSI4; typedef struct { f32 v[4]; } __attribute__((aligned(16))) V4; typedef struct { s32 p[2]; u32 x8; } Mt;
 extern JSI4 D_003A68C0; extern V4 D_003A68E0, D_003A68F0, D_003A6900, D_003A6910, D_003A6920, D_003A6930, D_003A6940, D_003A6950;
 extern void *D_003FF780; extern u8 D_003FF7F1, D_003FF7F9, D_003FFCAC, D_003FFCBC, D_003FFC10[4]; extern s32 obj_outdoor_skelton, D_003FFA00, D_003FF8B4; extern Mt *D_003FF9F0, *D_003FFA30; extern u32 D_011377EC;
-_AnimeInfo *shCharacterAnimeGetInfo_(void *, s32); s32 shCharacterAnimeFrameGet_(void *, s32); s32 PlayerWaterRoadIsOn(void); s32 func_0027BFD0(V4 *, V4 *); void shJamesSoundOn(void *, f32, u16, s32); void shJamesEffectFoot(s32);
+_AnimeInfo *shCharacterAnimeGetInfo_(void *, s32); s32 shCharacterAnimeFrameGet_(void *, s32); s32 PlayerWaterRoadIsOn(void); s32 playerIsInRect(V4 *, V4 *); void shJamesSoundOn(void *, f32, u16, s32); void shJamesEffectFoot(s32);
 #define I(n) se_info.a[n]
 #define FR(a, b) I(0).frame = a; I(1).frame = b;
 #define FT(a, b) I(0).foot = a; I(1).foot = b;
-#define PP(a, b, x, y) { V4 pos0 = a; V4 pos1 = b; if (func_0027BFD0(&pos0, &pos1)) se = x; else se = y; } break;
+#define PP(a, b, x, y) { V4 pos0 = a; V4 pos1 = b; if (playerIsInRect(&pos0, &pos1)) se = x; else se = y; } break;
 void PlayerCheckSoundLower(void) { s32 i; u32 material; u16 se; s32 se_l, se_r; s16 frame; JSI4 se_info = D_003A68C0; _AnimeInfo *a_info; a_info = shCharacterAnimeGetInfo_(D_003FF780, 2); frame = shCharacterAnimeFrameGet_(D_003FF780, 2); I(0).vol = 0.5f; I(1).vol = 0.5f;
 switch (D_003FF7F1) { case 0: break; case 0x1F: switch (a_info->name) { case 0x68: case 0x6B: FR(5, 0x11) break; case 0x4E22: I(0).vol = 0.2f; I(1).vol = 0.2f; I(2).vol = 0.2f; FR(0x1A, 0x2C) I(2).frame = 0x38; break; case 0x4E23: I(1).vol = 0.2f; FR(0x19, 0x6E) break; } break;
 case 8: case 9: case 0xB: case 0xA: case 0xC: case 0xD: case 0xE: case 0x10: case 0xF: if (D_003FFCAC == 8) { FR(3, 0xE) } else { FR(5, 0x11) } if (D_003FF7F1 > 0xA) { I(0).vol = 0.8f; I(1).vol = 0.8f; } break;

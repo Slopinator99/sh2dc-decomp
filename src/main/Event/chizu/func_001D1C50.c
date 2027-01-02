@@ -29,7 +29,7 @@ extern unsigned int chz_mrk_dat_hotel_gbb[2];
 extern char D_011D1E80[];
 extern unsigned char D_0123626A;
 extern unsigned char D_0123626C;
-s32 func_001D4C80();
+s32 mapGetPlayerPos();
 extern s32 D_011800D8;
 extern s32 D_011800E8;
 extern s32 D_01180138;
@@ -133,7 +133,7 @@ for (;;) {
             ScreenEffectFadeStart(4, 0.0f);
             temp_s0 = D_011800E0;
             if (temp_s0 == ChizuSelect()) {
-                func_001D4C80(&D_01180170, &D_01180168);
+                mapGetPlayerPos(&D_01180170, &D_01180168);
                 D_01180170 *= 2.0f;
                 D_01180168 *= 2.0f;
             } else {

@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceDeci2ExRecv (libdeci2): named after the public Sony SDK function that does the same */
 struct P { int a; void *b; int c; };
 int Deci2Call(int, struct P *);
-int func_002AA278(int a, void *b, unsigned short c)
+int sceDeci2ExRecv(int a, void *b, unsigned short c)
 {
     struct P p;
 

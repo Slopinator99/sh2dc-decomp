@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* screenDrawClearRect: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u32 w[4]; u64 d[2]; } Q;
 extern Q D_0064EE30[];
 void d1cSend(void *);
-void func_00181A00(s32 x, s32 y, s32 w, s32 h) {
+void screenDrawClearRect(s32 x, s32 y, s32 w, s32 h) {
     D_0064EE30[0].w[0] = 0x10000006;
     D_0064EE30[0].w[1] = 0;
     D_0064EE30[0].w[2] = 0;

@@ -1,26 +1,27 @@
 /* CC: ee-gcc -O2 -G0 */
+/* fsEndHandler: a name of ours, the original name is not known */
 /* RODATA: 0x3CBA20 */
 #include "types.h"
 #include "version.h"
 
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *func_002AC9B8(s32); extern Fl D_01F20CC0[32];
+typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
 typedef struct { s32 sem; s32 *res; s32 n; } Hd;
-#define INIT if (!D_003B1240) func_002ACF38();
+#define INIT if (!D_003B1240) sceFsInit();
 #define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;
-#define CALL(fn, size) (func_002AC1B0(&trunk_drum, fn, 0, &D_01F1FC00, size, D_01F20840, 4, 0, 0) < 0)
-#define FAIL(D, e) { D(sem); func_002ACE68(); return e; }
-#define END(e) r = *(s32 *)((u32)D_01F20840 | 0x20000000); func_002ACE68(); if (r == 0) { DeleteSema(sem); return e; } WaitSema(sem); DeleteSema(sem);
+#define CALL(fn, size) (sceSifCallRpc(&trunk_drum, fn, 0, &D_01F1FC00, size, D_01F20840, 4, 0, 0) < 0)
+#define FAIL(D, e) { D(sem); fsUnlock(); return e; }
+#define END(e) r = *(s32 *)((u32)D_01F20840 | 0x20000000); fsUnlock(); if (r == 0) { DeleteSema(sem); return e; } WaitSema(sem); DeleteSema(sem);
 #define CP(d, s) for (i = 0; i < 0x400; i++) if ((d[i] = s[i]) == 0) break;
 #define VARS Pk *p = &D_01F1FC00; Sm s; s32 ret; s32 sem, r;
 
 #define SETD D_01F1FC00.h.sem = sem; p->h.res = &ret; p->h.n = 4;
 
-extern s32 D_003B124C, D_003B11C0_[], D_01F20880[], D_01F20890[]; s32 func_002AD100(void); Fl *func_002AC930(void);
+extern s32 D_003B124C, D_003B11C0_[], D_01F20880[], D_01F20890[]; s32 fsCheckVersion(void); Fl *fsAllocIob(void);
 #define ASYNC WaitSema(D_003B124C); for (i = 0; i < 32; i++) if (D_003B11C0[i] == -1) { D_003B11C0[i] = p->h.sem; p->h.sem = -p->h.sem; break; } SignalSema(D_003B124C);
-#define CALL2(fn, size) (func_002AC1B0(&trunk_drum, fn, 0, p, size, D_01F20840, 4, 0, 0) < 0)
-#define CHK if (!D_003B1240) { func_002ACE68(); return -1; }
-#define FCHK if (!f || !f->x4) { func_002ACE68(); return -9; }
+#define CALL2(fn, size) (sceSifCallRpc(&trunk_drum, fn, 0, p, size, D_01F20840, 4, 0, 0) < 0)
+#define CHK if (!D_003B1240) { fsUnlock(); return -1; }
+#define FCHK if (!f || !f->x4) { fsUnlock(); return -9; }
 
 typedef char *va_list;
 #define va_start(a, l) a = (char *)__builtin_next_arg(l) - (8 - __builtin_args_info(2)) * 8
@@ -42,7 +43,7 @@ static __inline__ void ack9(s64 id, s32 *p) { s32 i; *p = id; for (i = 0; i < 32
 static __inline__ void ack92(Rh *p, s64 id) { s32 i; p->x0 = id; for (i = 0; i < 32; i++) if (id == D_003B11C0[i]) { D_003B11C0[i] = -1; break; } }
 static __inline__ void ack93(s32 *p) { s32 i; s32 t = -*p; s64 id = t; *p = t; for (i = 0; i < 32; i++) if (id == D_003B11C0[i]) { D_003B11C0[i] = -1; break; } }
 static __inline__ void ack94(Rh *p) { s32 i; s32 t = -p->x0; s64 id = t; p->x0 = t; for (i = 0; i < 32; i++) if (id == D_003B11C0[i]) { D_003B11C0[i] = -1; break; } }
-void func_002ACA28(void) { Rh h; struct { u8 *d; s32 n; } r; s32 i; W(h.x0, (u8 *)D_01F20880) W(h.x4, (u8 *)D_01F20880 + 4) W(h.x8, (u8 *)D_01F20880 + 8) W(h.xC, (u8 *)D_01F20880 + 12) 
+void fsEndHandler(void) { Rh h; struct { u8 *d; s32 n; } r; s32 i; W(h.x0, (u8 *)D_01F20880) W(h.x4, (u8 *)D_01F20880 + 4) W(h.x8, (u8 *)D_01F20880 + 8) W(h.xC, (u8 *)D_01F20880 + 12) 
 #ifndef VERSION_2001
 if (h.x0 >= 0)
 #endif

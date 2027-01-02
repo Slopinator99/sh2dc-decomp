@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enINSUpdateClock: a name of ours, the original name is not known */
 typedef struct {
     char pad0[9];
     signed char hour;  /* 0x09 */
@@ -10,7 +11,7 @@ typedef struct {
 #pragma fast_fptosi on
 float shGetDT(void);
 
-void func_00270BF0(Clock *c) {
+void enINSUpdateClock(Clock *c) {
     int t = c->time;
 
     t += (c->speed * (int)(shGetDT() * 144000.0f)) >> 12;

@@ -1,5 +1,6 @@
-void func_00196140(void);
+/* dispSetCenter: a name of ours, the original name is not known */
+void dispSetPosition(void);
 
-void func_00196110(void) {
-    func_00196140();
+void dispSetCenter(void) {
+    dispSetPosition();
 }

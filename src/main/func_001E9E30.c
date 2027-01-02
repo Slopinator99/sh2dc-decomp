@@ -1,7 +1,8 @@
 /* CFLAGS: -O3,p */
+/* shSemaPollAll: a name of ours, the original name is not known */
 int PollSema();
 
-int func_001E9E30(int a0) {
+int shSemaPollAll(int a0) {
     int s = PollSema(a0);
 
     if (s != -1) {

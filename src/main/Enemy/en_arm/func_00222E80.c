@@ -7,17 +7,17 @@
 s32 enCheckDamage(void *);
 void enAttackStart(void *);
 void enAttackCheck(void *, u8);
-f32 * func_00145A10(void *);
+f32 * enemyGetTargetPos(void *);
 void enSetTimer(void *, s32);
 s32 enReduceTimer(void *);
 f32 enMoveAngle(f32 *, f32);
 f32 enInitPath(f32, f32 *);
 s32 enSetPath(void *, f32 *, f32 *);
 f32 shSinCosV_Scale(f32, f32, void *);
-s32 func_00223690(void *);
+s32 enARMCheckNearPlayer(void *);
 s32 enARMCanSeePlayer(void *);
 int enARMCheckNearOther(void *);
-s32 func_00223AD0(void *, s32);
+s32 enARMSetAnime(void *, s32);
 float enARMGetMoveSpeed(void *);
 typedef struct { s8 p0[0x20]; s8 x20[0x14]; f32 x34; } S1;
 typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 p4[0x5]; s8 x9; s8 pA[0x6]; s32 x10; s32 x14; s8 p18[0x8]; S1 *x20; f32 x24; s8 p28[0x80]; s32 xA8; s8 pAC[0x3C]; s8 xE8; s8 xE9; } Arg0;
@@ -78,9 +78,9 @@ void enARMCtrlWander(Arg0 *arg0) {
             }
         }
         if (var_s0 < 3) {
-            func_00223AD0(arg0, 3 - arg0->xE8);
+            enARMSetAnime(arg0, 3 - arg0->xE8);
         } else {
-            func_00223AD0(arg0, 5 - arg0->xE8);
+            enARMSetAnime(arg0, 5 - arg0->xE8);
             enAttackStart(arg0);
         }
     }
@@ -98,9 +98,9 @@ void enARMCtrlWander(Arg0 *arg0) {
             }
             enAttackCheck(arg0, var_v0 & 0xFF);
         }
-        enSetPath(arg0, (f32 *)(func_00145A10(arg0)), (f32 *)arg0->x20->x20);
+        enSetPath(arg0, (f32 *)(enemyGetTargetPos(arg0)), (f32 *)arg0->x20->x20);
     }
     enMoveAngle((f32 *)&arg0->x24, 0.05235988f);
     arg0->x20->x34 = arg0->x24;
-    func_00223690(arg0);
+    enARMCheckNearPlayer(arg0);
 }

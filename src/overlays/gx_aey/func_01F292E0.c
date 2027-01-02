@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-s32 *func_2413B0(void);
+s32 *drawEnvGetCurrent(void);
 s8 *Get_NowDrawEnvData(void);
 s32 EventProgressCheck(void);
 
@@ -14,7 +14,7 @@ void func_01F292E0(void) {
     s32 r;
     s32 four;
 
-    a = func_2413B0();
+    a = drawEnvGetCurrent();
     b = Get_NowDrawEnvData();
     w = *a;
     hi = 0x90000;

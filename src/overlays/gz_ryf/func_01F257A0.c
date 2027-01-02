@@ -15,19 +15,19 @@ extern volatile u32 D_11377B0;
 extern FI D_1137700;
 extern FI D_01F29D88, D_01F29D90, D_01F29D98;
 extern s32 D_3D2D68, D_01F297A0, D_01F297B0;
-void func_11FF20();
-void func_2794A0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
 s32 EvSubFileLoadAndFadeOut();
 void ScreenEffectFadeStart(s32, f32);
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
 void EvSubPictureFilter();
-void func_1B69D0();
-void func_1B6D00();
+void evDrawCursorFade();
+void evMoveCursor();
 s32 ScreenEffectFadeCheck();
 s32 func_01F25F10(void);
-s32 func_1D1100(s32, u64);
-s32 func_1B57F0();
+s32 shPadGetTrigger(s32, u64);
+s32 evMessageStep();
 int SeCallPos(int sd_no, float volume, s32 *pos, int status);
 f32 shGetDT(void);
 void SeStop(s32);
@@ -39,8 +39,8 @@ s32 func_01F257A0(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         ST(2);
     case 2:
         if (EvSubFileLoadAndFadeOut(0, &D_3D2D68, 0) == 0) {
@@ -52,7 +52,7 @@ s32 func_01F257A0(void) {
     case 3:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_1B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() == 0) {
             break;
         }
@@ -61,14 +61,14 @@ s32 func_01F257A0(void) {
     case 7:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_1B6D00(0);
-        func_1B69D0();
+        evMoveCursor(0);
+        evDrawCursorFade();
         if (func_01F25F10() != 0) {
             { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(1, z); }
             ST(5);
             break;
         }
-        if (func_1D1100(0, 0x20000000000000ULL) == 0) {
+        if (shPadGetTrigger(0, 0x20000000000000ULL) == 0) {
             break;
         }
         if ((D_11377E0 >> 17) & 1) {
@@ -82,8 +82,8 @@ s32 func_01F257A0(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
-        func_1B69D0();
-        if (func_1B57F0(6) == 0) {
+        evDrawCursorFade();
+        if (evMessageStep(6) == 0) {
             break;
         }
         { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(1, z); }
@@ -186,7 +186,7 @@ s32 func_01F257A0(void) {
         D_11377B0 |= 0x200000;
         ST(0xD);
     case 0xD:
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

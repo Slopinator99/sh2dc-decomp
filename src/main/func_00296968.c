@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* fread (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib reent.h / stdio.h (layout as used by this executable) */
@@ -39,16 +40,16 @@ typedef struct __sFILE {
 
 extern struct _reent *D_003AE98C; /* _impure_ptr */
 #define _REENT D_003AE98C
-void func_002968A0(struct _reent *); /* __sinit */
+void __sinit(struct _reent *); /* __sinit */
 #define CHECK_INIT(fp) \
   do { \
     if ((fp)->_data == 0) \
       (fp)->_data = _REENT; \
     if (!(fp)->_data->__sdidinit) \
-      func_002968A0 ((fp)->_data); \
+      __sinit ((fp)->_data); \
   } while (0)
 void *func_002984B8(void *, const void *, u32); /* memcpy */
-s32 func_0029A868(FILE *);                      /* __srefill */
+s32 __srefill(FILE *);                      /* __srefill */
 
 /* newlib fread */
 u32 fread(void *buf, u32 size, u32 count, FILE *fp)
@@ -71,7 +72,7 @@ u32 fread(void *buf, u32 size, u32 count, FILE *fp)
       /* fp->_r = 0 ... done in __srefill */
       p += r;
       resid -= r;
-      if (func_0029A868 (fp))
+      if (__srefill (fp))
         {
           /* no more input: return partial result */
           return (total - resid) / size;

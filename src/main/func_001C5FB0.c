@@ -1,3 +1,4 @@
+/* fsReadFilePartNow: a name of ours, the original name is not known */
 typedef struct T {
     char c;
     int w4;
@@ -7,7 +8,7 @@ typedef struct T {
 
 int ___fsCmdRead(T *, int, int);
 
-int func_001C5FB0(int a0, int a1, int a2, int a3) {
+int fsReadFilePartNow(int a0, int a1, int a2, int a3) {
     T t;
 
     t.c = 0x50;

@@ -1,8 +1,9 @@
+/* shPadWorkInit: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 UtilMemSet();
-s32 func_001D1380();
-s32 func_002013C0();
+s32 shPadApplyAssign();
+s32 optionKeyInit();
 extern s32 D_0117FD98;
 extern s32 D_0117FDA0;
 extern s32 D_0117FDB0;
@@ -18,7 +19,7 @@ extern s32 D_01180088;
 extern s32 D_011800BC;
 extern s32 D_011800C0;
 
-void func_001D0250(void) {
+void shPadWorkInit(void) {
     UtilMemSet(&pad, 0, 0x40);
     UtilMemSet(&D_0117FFB0, 0, 0x80);
     UtilMemSet(&D_0117FF30, 0, 0x80);
@@ -33,6 +34,6 @@ void func_001D0250(void) {
     D_01180088 = 0x02200200;
     D_011800BC = 0;
     D_011800C0 = 0;
-    func_002013C0();
-    func_001D1380();
+    optionKeyInit();
+    shPadApplyAssign();
 }

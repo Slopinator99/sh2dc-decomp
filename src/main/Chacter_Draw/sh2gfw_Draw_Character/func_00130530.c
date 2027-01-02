@@ -8,7 +8,7 @@
 int sh2gfw_Get_ChrClip_FLG(void);
 s32 sh2gfw_Check_ClipOKChar(void *);
 s32 BgIsOut(s32);
-f32 func_002BDDF0(f32 *, f32 *, f32);
+f32 sceVu0ScaleVector(f32 *, f32 *, f32);
 extern f32 D_002D2A40;
 extern s32 D_004C1010;
 extern s32 D_004C1020;
@@ -43,7 +43,7 @@ s32 Check_Draw_Chara(SubCharacter *arg0) {
             D_002D2A40 = 0.342f;
         }
         if (((temp_f2 < 2000.0f) && (temp_s0 == 0)) || ((temp_f2 < 4999.0f) && (temp_s0 != 0))) {
-            func_002BDDF0(sp50, sp30, 1.0f / temp_f2);
+            sceVu0ScaleVector(sp50, sp30, 1.0f / temp_f2);
             if (vuInnerProduct(sp50, (void *)(&D_004C1020)) < D_002D2A40) {
                 return (temp_s0 != 0) ? 0 : 1;
             }

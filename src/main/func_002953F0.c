@@ -1,11 +1,12 @@
 /* CC: ee-gcc -O2 -G0 */
+/* _dtoa_r (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib dtoa.c (David M. Gay), IEEE_8087, Pack_32, no Sudden_Underflow */
 typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
 struct _reent { u8 pad0[0x40]; struct _Bigint *_result; s32 _result_k; };
 _Bigint *_Balloc(struct _reent *ptr, s32 k);                       /* _Balloc */
-void func_002987E8(struct _reent *ptr, _Bigint *v);                      /* _Bfree */
+void _Bfree(struct _reent *ptr, _Bigint *v);                      /* _Bfree */
 _Bigint *__multadd(struct _reent *, _Bigint *, s32, s32);            /* __multadd */
 s32 __hi0bits(u32);                                                  /* __hi0bits */
 _Bigint *__i2b(struct _reent *, s32);                            /* __i2b */
@@ -20,7 +21,7 @@ void *func_002984B8(void *, const void *, u32);                          /* memc
 extern const f64 D_003CA1E8[]; /* __mprec_tens */
 extern const f64 D_003CA2B0[]; /* __mprec_bigtens */
 #define Balloc _Balloc
-#define Bfree func_002987E8
+#define Bfree _Bfree
 #define multadd __multadd
 #define hi0bits __hi0bits
 #define i2b __i2b

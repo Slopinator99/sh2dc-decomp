@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* scePadInfoComb (libpad): named after the public Sony SDK function that does the same */
 typedef struct { void *dma; void *q; int b, c; int open; int d, e; } S;
 typedef struct {
     char pad[0x30];
@@ -11,14 +12,14 @@ typedef struct {
     unsigned char x70, x71, x72;
 } P;
 extern S D_01F23E90[][4];
-P *func_002BB778(int, int);
-int func_002BBB68(int port, int slot, int no, int term)
+P *padGetLatestData(int, int);
+int scePadInfoComb(int port, int slot, int no, int term)
 {
     P *p;
 
     if (D_01F23E90[port][slot].open == 0)
         return 0;
-    p = func_002BB778(port, slot);
+    p = padGetLatestData(port, slot);
     if (p->x72 != 1)
         return 0;
     if (p->x64 < 2)

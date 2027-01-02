@@ -1,5 +1,6 @@
+/* sceVu0UnitMatrix (libvu0): named after the public Sony SDK function that does the same */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_002BDEB0(void) {
+asm void sceVu0UnitMatrix(void) {
     vsub.xyzw $vf4, $vf0, $vf0
     vadd.w $vf4, $vf4, $vf0
     vmr32.xyzw $vf5, $vf4

@@ -1,10 +1,11 @@
+/* pssLock: a name of ours, the original name is not known */
 extern int D_003A7E30;
-int func_0027E5D0();
+int pssCreateSema();
 void WaitSema();
 
-void func_0027E610(void) {
+void pssLock(void) {
     if (D_003A7E30 == -1) {
-        D_003A7E30 = func_0027E5D0();
+        D_003A7E30 = pssCreateSema();
     }
     WaitSema(D_003A7E30);
 }

@@ -4,10 +4,10 @@
 extern s32 D_0116A5E0;
 extern s32 D_003663B0;
 void verbose(s32, char *, ...);
-void func_001C71E0(void);
+void cdRequestStart(void);
 void SignalExec(void);
-void func_002A9918(s32, s32);
-void func_002A9A58(s32, s32);
+void SyncDCache(s32, s32);
+void InvalidDCache(s32, s32);
 s32 shCdRead(s32, s32, s32, s32);
 void WaitSema(s32);
 s32 shCdGetError(void);
@@ -21,11 +21,11 @@ s32 shCdReadW(s32 lsn, s32 nsec, s32 buf, s32 mode) {
     t = *(volatile u16 *)0x10001800;
     verbose(2, "sh_cdvd.c:458> now CD reading...\n");
     D_0116A5E0 = 1;
-    func_001C71E0();
+    cdRequestStart();
     D_0116A5E0 = 2;
     end = buf + (nsec << 11);
-    func_002A9918(buf, end);
-    func_002A9A58(buf, end);
+    SyncDCache(buf, end);
+    InvalidDCache(buf, end);
     D_0116A5E0 = 3;
     do {
         D_0116A5E0 = 4;
@@ -41,8 +41,8 @@ s32 shCdReadW(s32 lsn, s32 nsec, s32 buf, s32 mode) {
         r = 0x31;
     } while (___shCdDiskReady(1) == 2);
     D_0116A5E0 = 8;
-    func_002A9A58(buf, end);
-    func_002A9918(buf, end);
+    InvalidDCache(buf, end);
+    SyncDCache(buf, end);
     D_0116A5E0 = 9;
     SignalExec();
     D_0116A5E0 = 10;

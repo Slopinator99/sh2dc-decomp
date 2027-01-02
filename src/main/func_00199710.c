@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shSdRoomBankCall: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -9,7 +10,7 @@ extern s32 D_010F18D8;
 extern u32 D_011377CC;
 extern u8 D_012361E0;
 
-void func_00199710(s32 arg0) {
+void shSdRoomBankCall(s32 arg0) {
     s32 temp_v0;
     s32 var_s0;
 

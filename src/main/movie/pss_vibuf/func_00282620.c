@@ -2,7 +2,7 @@
 /* viBufEndPut (src/movie/pss_vibuf.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_001E9DF0();
+s32 shSemaSignal();
 s32 WaitSema();
 
 /* What the code shows of this data; names of the fields are ours. */
@@ -18,5 +18,5 @@ void viBufEndPut(Unk282620 *arg0, s32 arg1) {
     WaitSema(arg0->x40);
     arg0->x14 = arg0->x14 + arg1;
     arg0->x48 = arg0->x48 + (s32)arg1;
-    func_001E9DF0(arg0->x40);
+    shSemaSignal(arg0->x40);
 }

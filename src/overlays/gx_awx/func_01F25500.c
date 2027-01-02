@@ -16,14 +16,14 @@ extern s32 D_3D2670, D_3D2660, D_3D2668;
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
 void EvSubPictureFilter();
-void func_1B69D0();
+void evDrawCursorFade();
 void func_01F26330(void);
-void func_11FF20();
+void playerSetEventFlag4000();
 s32 EvSubFileLoadAndFadeOut();
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck();
-s32 func_1D1100(s32, u64);
-s32 func_1B57F0();
+s32 shPadGetTrigger(s32, u64);
+s32 evMessageStep();
 
 s32 func_01F25500(void) {
     s32 st;
@@ -49,12 +49,12 @@ s32 func_01F25500(void) {
         if ((u32)(D_1137720 - 0x1E) < 3) {
             EvSubPictureFilter();
         }
-        func_1B69D0();
+        evDrawCursorFade();
     }
     st = D_1137720;
     switch (st) {
     case 0:
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         for (i = 0; i < 3; i++) {
             D_1F28228[i] = 1.0f;
         }
@@ -72,12 +72,12 @@ s32 func_01F25500(void) {
         ST(8);
         break;
     case 8:
-        if (func_1D1100(0, 0x10000000000000ULL) != 0 || func_1D1100(0, 0x20000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x10000000000000ULL) != 0 || shPadGetTrigger(0, 0x20000000000000ULL) != 0) {
             ST(0x1E);
         }
         break;
     case 0x1E:
-        if (func_1B57F0(4) == 0) {
+        if (evMessageStep(4) == 0) {
             break;
         }
         ST(0x1F);
@@ -86,22 +86,22 @@ s32 func_01F25500(void) {
         d = D_1236255;
         if (d == 0) {
             D_11377FC |= 2;
-            if (func_1B57F0(0x3F) == 0) {
+            if (evMessageStep(0x3F) == 0) {
                 break;
             }
         } else if (d == 1) {
             D_11377BC |= 0x8000000;
-            if (func_1B57F0(1) == 0) {
+            if (evMessageStep(1) == 0) {
                 break;
             }
         } else if (d == 2) {
             D_11377BC |= 0x10000000;
-            if (func_1B57F0(2) == 0) {
+            if (evMessageStep(2) == 0) {
                 break;
             }
         } else {
             D_11377BC |= 0x20000000;
-            if (func_1B57F0(3) == 0) {
+            if (evMessageStep(3) == 0) {
                 break;
             }
         }
@@ -121,12 +121,12 @@ s32 func_01F25500(void) {
         ST(7);
         break;
     case 7:
-        if (func_1D1100(0, 0x10000000000000ULL) != 0 || func_1D1100(0, 0x20000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x10000000000000ULL) != 0 || shPadGetTrigger(0, 0x20000000000000ULL) != 0) {
             ST(0x20);
         }
         break;
     case 0x20:
-        if (func_1B57F0(5) == 0) {
+        if (evMessageStep(5) == 0) {
             break;
         }
         ST(4);
@@ -139,7 +139,7 @@ s32 func_01F25500(void) {
         ST(0xD);
         break;
     case 0xD:
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }

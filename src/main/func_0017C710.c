@@ -1,5 +1,6 @@
+/* noiseSetOff: a name of ours, the original name is not known */
 extern char Noise_Packet;
 
-void func_0017C710(void) {
+void noiseSetOff(void) {
     Noise_Packet = 0;
 }

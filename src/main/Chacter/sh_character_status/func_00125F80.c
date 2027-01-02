@@ -26,7 +26,7 @@ static inline f32 dist3(register f32 *b, register f32 *a) {
     return r;
 }
 typedef struct { u8 a : 2, b : 2, c : 4; } Area; typedef struct { SubCharacter *tgt; f32 dist; Area area; } Tgt;
-extern Tgt D_00406790[20], D_004066A0[20]; extern s32 D_00406690, D_00406688; extern SubCharacter *D_00406594, *D_003FF780; f32 shSinF(f32); f32 shCosF(f32); void shQzero(void *, s32); void func_00125B40(Area *, SubCharacter *, SubCharacter *, f32 *, f32 *); void *func_002984B8(void *, void *, s32);
+extern Tgt D_00406790[20], D_004066A0[20]; extern s32 D_00406690, D_00406688; extern SubCharacter *D_00406594, *D_003FF780; f32 shSinF(f32); f32 shCosF(f32); void shQzero(void *, s32); void targetCalcScore(Area *, SubCharacter *, SubCharacter *, f32 *, f32 *); void *func_002984B8(void *, void *, s32);
 s32 shBattleCheckTargetChara(SubCharacter *scp) {
     Area in;
     s32 i;
@@ -57,7 +57,7 @@ s32 shBattleCheckTargetChara(SubCharacter *scp) {
             if ((tgt->kind >> 8) == 2 && !(tgt->battle.status & 0x400)) {
                 break;
             }
-            func_00125B40(&in, scp, tgt, feel, look);
+            targetCalcScore(&in, scp, tgt, feel, look);
             if (in.a || in.b || in.c) {
                 if (D_00406690 != 0) {
                     D_00406790[20 - D_00406690].area = in;

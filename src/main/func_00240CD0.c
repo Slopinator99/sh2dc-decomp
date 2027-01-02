@@ -1,8 +1,9 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sd3dCountPlaying: a name of ours, the original name is not known */
 extern int D_003FF600[2];
 extern int *D_011F5930[2][32];
 
-int func_00240CD0(unsigned int port) {
+int sd3dCountPlaying(unsigned int port) {
     int i;
     int n = 0;
 

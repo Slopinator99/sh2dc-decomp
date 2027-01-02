@@ -36,10 +36,10 @@ struct HH_Local_TextureInfomeation {
 };
 int TextureContext_DesignateEntryLevel_EntryCheck(unsigned int level, HH_Local_TextureInfomeation *info);
 char *HH_MemoryManager_AllocateMemoryBlock_Get(int a);
-char *func_00288810(char *p, int size, int slot);
+char *memAlign64End(char *p, int size, int slot);
 int FcRead(void *file, char *dst);   /* FcRead */
 int fsSync(int a, int h);            /* fsSync */
-void func_001EA410(const char *fmt, ...);
+void wrapPrintf(const char *fmt, ...);
 extern HH_Local_TextureInfomeation D_0039DB00[];
 extern int D_0120CC20[4];
 extern HH_Local_TextureContext D_0120CC40[];
@@ -72,7 +72,7 @@ unsigned int TextureBinary_DesignateEntryLevel_Load(unsigned int level) {
                 ctx = &D_0120CC40[info->Register_Texture_ID];
                 if (ctx->Enable == 0) {
                     buf = HH_MemoryManager_AllocateMemoryBlock_Get(2);
-                    buf = func_00288810(buf, 0x44800, slot);
+                    buf = memAlign64End(buf, 0x44800, slot);
                     h = FcRead(info->pFileID, buf);
                     if (h != -1) {
                         do {
@@ -86,7 +86,7 @@ unsigned int TextureBinary_DesignateEntryLevel_Load(unsigned int level) {
                         D_0039DE20[info->Register_Texture_ID] = buf;
                     }
                 } else {
-                    func_001EA410("Texture Context Already Regist: Multiple Regist!!\n");
+                    wrapPrintf("Texture Context Already Regist: Multiple Regist!!\n");
                 }
             }
         }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* filterHalveColor: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct 
@@ -9,7 +10,7 @@ typedef struct
   s8 x9;
 } T;
 T *sh2gfw_Get_FilterCommandParams(void);
-void func_00181510(void)
+void filterHalveColor(void)
 {
   T *p = sh2gfw_Get_FilterCommandParams();
   p->x9 *= 0.5f;

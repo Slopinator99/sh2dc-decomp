@@ -1,4 +1,5 @@
-void func_001046F0(char *a0) {
+/* clusterHideGroupA: a name of ours, the original name is not known */
+void clusterHideGroupA(char *a0) {
     *(int *)(a0 + 0x2664) = 1;
     *(int *)(a0 + 0x2574) = 1;
     *(int *)(a0 + 0x2484) = 1;

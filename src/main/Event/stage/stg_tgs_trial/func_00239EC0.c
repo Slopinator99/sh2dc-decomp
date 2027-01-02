@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
 /* EvProgEmptyBox (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int func_0011FF20();
+int playerSetEventFlag4000();
 int EvSubFileLoadAndFadeOut();
 int EvSubPictureStart();
 int EvSubPictureDisplayOnly();
-int func_001B69D0();
-int func_001B57F0();
+int evDrawCursorFade();
+int evMessageStep();
 int ScreenEffectFadeCheck();
 extern int D_003FF780;
 extern int ev_s_step;
@@ -15,7 +15,7 @@ extern char D_003D2798[];
 int EvProgEmptyBox(void) {
     switch (D_01137720) {
     case 0:
-        func_0011FF20(D_003FF780, 1);
+        playerSetEventFlag4000(D_003FF780, 1);
         D_01137720 = 2;
         ev_s_step = 0;
         break;
@@ -28,8 +28,8 @@ int EvProgEmptyBox(void) {
     case 15:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_001B69D0();
-        if (func_001B57F0(8) != 0) {
+        evDrawCursorFade();
+        if (evMessageStep(8) != 0) {
             D_01137720 = 4;
             ev_s_step = 0;
         }
@@ -37,14 +37,14 @@ int EvProgEmptyBox(void) {
     case 4:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_001B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() != 0) {
             D_01137720 = 0xD;
             ev_s_step = 0;
         }
         break;
     case 13:
-        func_0011FF20(D_003FF780, 0);
+        playerSetEventFlag4000(D_003FF780, 0);
         return 1;
     }
     return 0;

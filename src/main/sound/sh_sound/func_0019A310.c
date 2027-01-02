@@ -41,7 +41,7 @@ s32 RoomNameJms(void);
 void SeStop(s32);
 s32 SeCallPosDirection(V16 *);
 s32 SeCallPosDistance(f32, V16 *);
-f32 func_0019BE70(s32);
+f32 shSd3dGetRangeOffset(s32);
 s32 shSd3dMove(s32, s32, s32, f32, f32);
 
 void Se3dManager(void) {
@@ -66,7 +66,7 @@ void Se3dManager(void) {
                 } else {
                     dist = SeCallPosDistance(D_010F1910[i].v, &D_010F18F0[i].pos);
                 }
-                if (shSd3dMove(i, dir, dist, func_0019BE70(D_010F18F0[i].id), 0.0f) == -1) {
+                if (shSd3dMove(i, dir, dist, shSd3dGetRangeOffset(D_010F18F0[i].id), 0.0f) == -1) {
                     D_010F18F0[i].id = 0;
                     if ((D_010F18F8[i].v & 3) == 1) {
                         D_010F18E0--;

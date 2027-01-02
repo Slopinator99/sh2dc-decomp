@@ -1,15 +1,16 @@
 /* CFLAGS: -O2,p */
+/* shadowIsSkipDemo: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
-int func_001A7B20();
-int func_001AEFD0(double x, double lo, double hi);
+int shadowIsSkipRoom();
+int isInRange(double x, double lo, double hi);
 int DramaDemoNumber();
-s32 func_002C1DF0(f32);
+s32 fptodp(f32);
 extern int D_01137720;
 extern float D_01144FB0;
 
-s32 func_001A7BA0(void) {
+s32 shadowIsSkipDemo(void) {
     s32 temp_v0;
 
     if (DramaDemoNumber() != 0) {
@@ -40,12 +41,12 @@ s32 func_001A7BA0(void) {
             return 1;
 #ifndef VERSION_2001
         case 0x68:
-            return !func_001AEFD0(D_01144FB0, 6000.0, 7091.0);
+            return !isInRange(D_01144FB0, 6000.0, 7091.0);
 #endif
         default:
-            return func_001A7B20();
+            return shadowIsSkipRoom();
         }
     } else {
-        return func_001A7B20();
+        return shadowIsSkipRoom();
     }
 }

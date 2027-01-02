@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mariaCheckStuck: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
@@ -13,7 +14,7 @@ static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
 }
-void func_0020A4A0(O *o) {
+void mariaCheckStuck(O *o) {
     if (D_011C1A38 == 7) {
         return;
     }

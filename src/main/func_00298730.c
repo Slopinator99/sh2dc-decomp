@@ -1,1 +1,2 @@
-void func_00298730(void) {}
+/* __malloc_lock (newlib): named after the public library source */
+void __malloc_lock(void) {}

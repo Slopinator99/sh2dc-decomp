@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* _vfprintf_r (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib vfprintf.c (4.4BSD), FLOATING_POINT, long long support */

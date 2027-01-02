@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcCancelCheckJobs: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     signed char kind; /* 0x0 */
@@ -15,9 +16,9 @@ typedef struct {
     short x2B4E6;      /* 0x2B4E6 */
 } McWork;
 extern McWork *D_011F3300;
-void func_00225270(int a, signed char id, int b);
+void mcPushJob(int a, signed char id, int b);
 
-void func_00225480(signed char id) {
+void mcCancelCheckJobs(signed char id) {
     int i;
 
     D_011F3300->x2B4E6 = 0;
@@ -30,5 +31,5 @@ void func_00225480(signed char id) {
             }
         }
     }
-    func_00225270(2, id, 0);
+    mcPushJob(2, id, 0);
 }

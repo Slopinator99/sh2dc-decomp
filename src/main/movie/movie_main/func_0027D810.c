@@ -10,7 +10,7 @@ s32 pssSetControlData();
 s32 pssMain();
 s32 pssGetPssAbortFlag();
 s32 pssSetMaskSwitch();
-s32 func_002819F0();
+s32 pssCheckSkipButton();
 s32 MemShareWaitRealloc();
 extern s32 D_003D2B78;
 extern s32 D_003D2B80;
@@ -62,7 +62,7 @@ s32 MoviePlayOPMovie(void) {
             pssSetControlData(2, 0, 0);
             movieSetSubTitleData(0, 0, 0);
             do {
-                func_002819F0();
+                pssCheckSkipButton();
                 pssSetControlData(2, 0, 0);
             } while (pssMain() != 0);
             if (pssGetPssAbortFlag() == 1) {

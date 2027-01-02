@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* dropShadowDrawModels: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline2.h"
@@ -25,16 +26,16 @@ extern Shadow *D_011367FC[16];
 extern s8 D_01136880[];
 s32 DramaDemoNumber(void);
 void drop_shadow_set_micro_params(void *, void *);
-void func_00274390(Shadow *, Vec *, f32 *, s32, s32, f32, f32);
-void func_00274470(Shadow *, s32, Vec *, f32 *);
+void dropShadowAdjustLight(Shadow *, Vec *, f32 *, s32, s32, f32, f32);
+void dropShadowAdjustLightByDemo(Shadow *, s32, Vec *, f32 *);
 f32 sqrtf(f32);
-void func_002BE4A0(void *, Vec *, f32, f32, f32, s32);
+void sceVu0DropShadowMatrix(void *, Vec *, f32, f32, f32, s32);
 void sh2shd_make_drop_shadow_plane(Vec *, Vec *, Vec *);
 void sh2shd_renew_char_man_for_drop(Shadow *, Vec *, f32);
 void shCharacterGetGroundInfoForShadow(Vec *, Vec *, f32 *, u16, s32);
 void vwGetViewPosition(Vec *);
 
-void func_001AD1C0(void *params, s32 kind, s32 id) {
+void dropShadowDrawModels(void *params, s32 kind, s32 id) {
     Vec plane;
     Vec pos;
     Vec dir;
@@ -59,9 +60,9 @@ void func_001AD1C0(void *params, s32 kind, s32 id) {
             }
             shCharacterGetGroundInfoForShadow(&pos, &dir, &height, D_011367FC[i]->x4, D_011367FC[i]->x6);
             if (demo != 0) {
-                func_00274470(D_011367FC[i], demo, &light, &height);
+                dropShadowAdjustLightByDemo(D_011367FC[i], demo, &light, &height);
             } else {
-                func_00274390(D_011367FC[i], &light, &height, kind, id, D_003FF780->pos.x, D_003FF780->pos.z);
+                dropShadowAdjustLight(D_011367FC[i], &light, &height, kind, id, D_003FF780->pos.x, D_003FF780->pos.z);
             }
             pos.y = height - 10.0f;
             sh2shd_make_drop_shadow_plane(&plane, &pos, &dir);
@@ -85,7 +86,7 @@ void func_001AD1C0(void *params, s32 kind, s32 id) {
             if (scale < 0.3f) {
                 scale = 0.3f;
             }
-            func_002BE4A0(D_011367FC[i]->x40, &light, plane.x, plane.y, plane.z, 0);
+            sceVu0DropShadowMatrix(D_011367FC[i]->x40, &light, plane.x, plane.y, plane.z, 0);
             sh2shd_renew_char_man_for_drop(D_011367FC[i], &light, scale);
             if (D_011367FC[i]->x4 >= 0x100 && D_011367FC[i]->x4 < 0x104) {
                 vuCopyMatrixTo(D_011367FC[i]->x40, saved.mtx);

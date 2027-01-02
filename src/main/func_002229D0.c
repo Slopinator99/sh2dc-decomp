@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* charaSetDramaAnime10A: a name of ours, the original name is not known */
 /* AnimeSet variant (same shape as shCharacterHumanMRYAnimeSet) */
 #include "sh2_types.h"
 short shCharacterGetModelID(int);
@@ -10,7 +11,7 @@ extern _AnimeInfo D_003C8770[];
 extern int D_00372E30[];
 extern int D_00372E60[];
 
-int func_002229D0(int arg0, int arg1) {
+int charaSetDramaAnime10A(int arg0, int arg1) {
     _AnimeInfo *e;
     int i;
 

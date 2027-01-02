@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* charaSeAnimeD4A: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct { u8 v[8]; } B8;
@@ -8,7 +9,7 @@ extern u8 D_003FF750;
 u16 *shCharacterAnimeGetInfo(s8 *);
 s16 shCharacterAnimeFrameGet(s8 *);
 void SeCallPos(s32, f32, void *, s32);
-void func_00105B10(s8 *dp) {
+void charaSeAnimeD4A(s8 *dp) {
     u16 *p = shCharacterAnimeGetInfo(dp);
     s16 f = shCharacterAnimeFrameGet(dp);
     B8 t = D_002D16D8;

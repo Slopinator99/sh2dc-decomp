@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* subtitleDraw: a name of ours, the original name is not known */
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
@@ -10,7 +11,7 @@ typedef struct { s16 x0, x2, x4, x6; s32 x8; } Ent;
 typedef struct { Img *x0; s16 x4, x6, x8, xA, xC, xE; } Tb;
 typedef struct { u16 *x0; s16 x4, x6, x8, xA; f32 xC, x10; Ent e[16]; Tb t[16]; } Sub;
 extern Sub D_0120E160; extern u16 D_0116907E; extern s16 D_01169080; extern s32 D_0116A56C;
-u16 *fontGetMesAdr(u16 *, u16); s32 fontPrintWord(u16 *, s32, s32, s32, s32); void fontClear(void); void fontSetStreamMax(s32, s32, s32); s32 sh2gfw_Get_BaseTBP0for2D(void); void func_00176530(u16); void func_00176580(void *, s16, s16, s16, s16, s16, s16, s16); void spkEndEnvLoadImage(void); void spkOpenDGiftag(u64, s32, s32, u16); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, s32);
+u16 *fontGetMesAdr(u16 *, u16); s32 fontPrintWord(u16 *, s32, s32, s32, s32); void fontClear(void); void fontSetStreamMax(s32, s32, s32); s32 sh2gfw_Get_BaseTBP0for2D(void); void packetBeginTag(u16); void packetAddImageTransfer(void *, s16, s16, s16, s16, s16, s16, s16); void spkEndEnvLoadImage(void); void spkOpenDGiftag(u64, s32, s32, u16); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, s32);
 static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
  cvt.w.s f, f
  mfc1 r, f
@@ -28,7 +29,7 @@ static inline u64 pk3(register s32 z, register s32 x, register s32 y) { register
 static inline s32 lo(u8 *p) { s16 h = p[2] & 1; return p[3] + (h << 8); }
 static inline s32 lo2(u8 *p) { return p[3] + ((p[2] & 1) << 8); }
 static inline s32 ad(s32 a, s32 b) { return b + a; }
-s32 func_0026EBD0(f32 dt) {
+s32 subtitleDraw(f32 dt) {
     Img *imgs[12]; s32 idx[12]; s32 i; s16 s1; s16 s2; Ent *e; s32 n; s32 tbp; u16 *p; s32 w; Img *img; Clut *clut;
     G.xC -= dt; G.x10 -= dt;
     s1 = ftoi(G.xC);
@@ -76,11 +77,11 @@ s32 func_0026EBD0(f32 dt) {
     }
     for (i = 0; i < n; i++) {
         img = imgs[i]; clut = (Clut *)((u8 *)img + img->x14);
-        func_00176530(i + 0x10);
-        func_00176580((u8 *)img + img->xD, tbp, img->x8 / 64, img->x18, 0, 0, img->x8 >> img->x1A, img->xA >> img->x1A);
+        packetBeginTag(i + 0x10);
+        packetAddImageTransfer((u8 *)img + img->xD, tbp, img->x8 / 64, img->x18, 0, 0, img->x8 >> img->x1A, img->xA >> img->x1A);
         if (img->x19 >= 0x13) {
-            if (clut->x4 == 0) func_00176580((u8 *)clut + clut->x8, 0x3600, 4, 0, 0, 0, clut->xE, clut->xF);
-            else func_00176580((u8 *)clut + clut->x8, 0x3600, 4, 2, 0, 0, 0x100, 1);
+            if (clut->x4 == 0) packetAddImageTransfer((u8 *)clut + clut->x8, 0x3600, 4, 0, 0, 0, clut->xE, clut->xF);
+            else packetAddImageTransfer((u8 *)clut + clut->x8, 0x3600, 4, 2, 0, 0, 0x100, 1);
         }
         spkEndEnvLoadImage(); spkOpenDGiftag(0x1000000000008000ULL, 0xE, -1, i + 0x10);
         PK0 PK(0x3F)

@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* titleGetCursorSprite: a name of ours, the original name is not known */
 /* One file: the helpers are static, and the last function(s) keep argument registers live across the calls to
    them. mwcc only does that for a static callee defined earlier in the same file. */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-static int func_001CE920(int a0) {
+static int titleGetCursorSprite(int a0) {
     int r = 8;
 
     switch (a0) {
@@ -30,9 +31,9 @@ void func_001CEA00(s32 a, s32 b) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (b == 0) {
-            D_00366870[(s16)func_001CE920(a)][i] = D_00366B00[(s16)func_001CE920(a)].on[i];
+            D_00366870[(s16)titleGetCursorSprite(a)][i] = D_00366B00[(s16)titleGetCursorSprite(a)].on[i];
         } else {
-            D_00366870[(s16)func_001CE920(a)][i] = D_00366B00[(s16)func_001CE920(a)].off[i];
+            D_00366870[(s16)titleGetCursorSprite(a)][i] = D_00366B00[(s16)titleGetCursorSprite(a)].off[i];
         }
     }
 }
@@ -44,11 +45,11 @@ void func_001CEE40(void) {
         if (D_0117FD18[n] != -1) {
             if (n != D_0117FD08) {
                 for (i = 0; i < 4; i++) {
-                    D_00366870[(s16)func_001CE920(n)][i] = D_00366B00[(s16)func_001CE920(n)].on[i];
+                    D_00366870[(s16)titleGetCursorSprite(n)][i] = D_00366B00[(s16)titleGetCursorSprite(n)].on[i];
                 }
             } else {
                 for (i = 0; i < 4; i++) {
-                    D_00366870[(s16)func_001CE920(n)][i] = D_00366B00[(s16)func_001CE920(n)].off[i];
+                    D_00366870[(s16)titleGetCursorSprite(n)][i] = D_00366B00[(s16)titleGetCursorSprite(n)].off[i];
                 }
             }
         }

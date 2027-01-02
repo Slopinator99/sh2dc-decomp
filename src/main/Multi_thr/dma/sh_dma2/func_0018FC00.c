@@ -2,11 +2,11 @@
 #include "types.h"
 
 s32 shDmaGifHalt();
-s32 func_001E9DF0();
-s32 func_001E9E20();
+s32 shSemaSignal();
+s32 shSemaCreate();
 s32 AddDmacHandler();
 s32 WaitSema();
-s32 func_002A9C28();
+s32 EnableDmac();
 extern s32 D_002DF788;
 extern s32 D_002DF790;
 extern s32 D_002DF798;
@@ -16,23 +16,23 @@ s32 shDmaGifInit(void) {
     s32 temp_s0;
 
     if (D_002DF788 == -1) {
-        D_002DF788 = func_001E9E20(0, 1, 0);
+        D_002DF788 = shSemaCreate(0, 1, 0);
     } else {
         WaitSema(D_002DF788);
     }
     if (D_002DF790 == -1) {
-        D_002DF790 = func_001E9E20(0, 1, 0);
+        D_002DF790 = shSemaCreate(0, 1, 0);
     }
     shDmaGifHalt();
     *(volatile s32 *)0x1000E010 = 4;
     *(volatile s32 *)0x1000A000 = 0x40;
     if ((D_002DF788 != -1) && (D_002DF790 != -1) && (D_002DF798 == -1)) {
         D_002DF798 = AddDmacHandler(2, &shDmaGifHandler, -1);
-        func_002A9C28(2);
+        EnableDmac(2);
     }
     temp_s0 = ~D_002DF798 != 0;
     if (temp_s0 != 0) {
-        func_001E9DF0(D_002DF788);
+        shSemaSignal(D_002DF788);
     }
     return temp_s0;
 }

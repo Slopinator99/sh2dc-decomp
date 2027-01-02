@@ -9,18 +9,18 @@
 #define D8_QWC  (*(volatile int *)0x1000D020)
 #define D8_SADR (*(volatile int *)0x1000D080)
 extern int D_011C1E60;
-void func_002A9918(void *s, void *e);
-void func_002A9A58(void *s, void *e);
+void SyncDCache(void *s, void *e);
+void InvalidDCache(void *s, void *e);
 
 void shMemCopy(char *dst, char *src, int size) {
     int rest;
     int qwc;
 
     D_011C1E60 ^= 1;
-    func_002A9918(src, src + size);
-    func_002A9A58(src, src + size);
-    func_002A9918(dst, dst + size);
-    func_002A9A58(dst, dst + size);
+    SyncDCache(src, src + size);
+    InvalidDCache(src, src + size);
+    SyncDCache(dst, dst + size);
+    InvalidDCache(dst, dst + size);
     rest = size;
     while (D9_CHCR & 0x100) {
     }

@@ -1,10 +1,11 @@
+/* sdStatIsBusy: a name of ours, the original name is not known */
 
 inline int inline_fn(int arg0)
 {
   return arg0 != 0;
 }
 
-int func_002870C0(int a0)
+int sdStatIsBusy(int a0)
 {
   int a = (a0 & 0xF) != 0;
   int new_var;

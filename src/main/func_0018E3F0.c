@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* lensFlareInit: a name of ours, the original name is not known */
 #pragma opt_common_subs on
 #include "types.h"
 
@@ -13,7 +14,7 @@ extern s32 screen_info;
 typedef struct { s32 pad[5]; s32 off; } Hdr;
 extern Hdr D_002D7660;
 
-void func_0018E3F0(void) {
+void lensFlareInit(void) {
     s32 i;
     Hdr *h;
 

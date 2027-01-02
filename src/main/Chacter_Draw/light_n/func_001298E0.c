@@ -1,7 +1,7 @@
 /* LightGetNthLCM (src/Chacter_Draw/light_n.c, beta debug symbols, fill) */
 extern char D_00450C80[];
-extern void func_002BDE48(int, char *);
+extern void sceVu0CopyMatrix(int, char *);
 
 void LightGetNthLCM(int a, int b) {
-    func_002BDE48(a, D_00450C80 + b * 64 + 0x890);
+    sceVu0CopyMatrix(a, D_00450C80 + b * 64 + 0x890);
 }

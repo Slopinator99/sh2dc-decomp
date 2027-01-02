@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __ieee754_rem_pio2 (libm): named after the public library source */
 /* RODATA: 0x3CAA90 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64;
@@ -55,7 +56,7 @@ pio2_3  =  2.02226624871116645580e-21, /* 0x3BA3198A, 0x2E000000 */
 pio2_3t =  8.47842766036889956997e-32; /* 0x397B839A, 0x252049C1 */
 
 /* newlib __ieee754_rem_pio2 (e_rem_pio2.c) */
-__int32_t func_0029F8D8(double x, double *y)
+__int32_t __ieee754_rem_pio2(double x, double *y)
 {
 	double z,w,t,r,fn;
 	double tx[3];

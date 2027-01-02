@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* packetBeginTag: a name of ours, the original name is not known */
 #include "types.h"
 
 extern s32 D_0064D808;
@@ -11,7 +12,7 @@ typedef struct {
     /* 0x02 */ s16 x02;
     /* 0x04 */ s32 x04;
 } Unk176530;
-void func_00176530(s32 arg0) {
+void packetBeginTag(s32 arg0) {
     Unk176530 *temp_a0;
 
     temp_a0 = (void *)(D_0064D808 + ((arg0 & 0xFFFF) * 0x10));

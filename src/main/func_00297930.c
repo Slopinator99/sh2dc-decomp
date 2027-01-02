@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* malloc_extend_top (newlib): named after the public library source */
 #include "types.h"
 
 typedef unsigned int size_t;
@@ -31,11 +32,11 @@ typedef struct malloc_chunk* mbinptr;
 #define malloc_getpagesize (4096)
 #define MORECORE(size) _sbrk_r(reent_ptr, (size))
 #define MORECORE_FAILURE -1
-#define MALLOC_LOCK func_00298730(reent_ptr)
-#define MALLOC_UNLOCK func_00298738(reent_ptr)
+#define MALLOC_LOCK __malloc_lock(reent_ptr)
+#define MALLOC_UNLOCK __malloc_unlock(reent_ptr)
 void *_sbrk_r(struct _reent *, s32); /* _sbrk_r (ptrdiff_t increment) */
-void func_00298730(struct _reent *);        /* __malloc_lock */
-void func_00298738(struct _reent *);        /* __malloc_unlock */
+void __malloc_lock(struct _reent *);        /* __malloc_lock */
+void __malloc_unlock(struct _reent *);        /* __malloc_unlock */
 
 extern mbinptr D_003AE9A8[]; /* __malloc_av_ */
 #define av_ D_003AE9A8

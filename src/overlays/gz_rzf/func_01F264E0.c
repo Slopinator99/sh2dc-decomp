@@ -8,7 +8,7 @@
 #define SET_ALPHA(p, n) (p).a = (n); (p).x30 = 0; (p).x31 = 1; (p).x32 = 0; (p).x33 = 1; (p).x34 = 0x80; (p).flags |= 0x20
 void shQzero(void *, s32);
 void EvSubPictureStart(void);
-void func_1B69D0(void);
+void evDrawCursorFade(void);
 void PictureDraw(Picture *);
 void PictureLoadImage(s32, s32, s32, s32);
 f32 shSinF(f32);
@@ -95,7 +95,7 @@ void func_01F264E0(void) {
         }
         PictureDraw(&p);
     }
-    func_1B69D0();
+    evDrawCursorFade();
     fontClear();
     if (D_1236266 != 1 && page->message != 0) {
         fontMessageNum(&D_11C1E80, page->message);

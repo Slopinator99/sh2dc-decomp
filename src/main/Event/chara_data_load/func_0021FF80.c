@@ -22,7 +22,7 @@ typedef struct {
 int SeekMemAdminKind(int kind);        /* SeekMemAdminKind */
 int SeekMemAdminCtgry(int ctgry);       /* SeekMemAdminCtgry */
 int FcGetFileSize(int file);
-char *func_00221750(int size);
+char *charaDataAlloc(int size);
 extern MemAdmin D_011F2B40[];
 
 void CharaDataLoadExecItem(CharaItem *it) {
@@ -36,7 +36,7 @@ void CharaDataLoadExecItem(CharaItem *it) {
         D_011F2B40[k].x1 = 0;
         D_011F2B40[k].kind = it->kind;
         size = (FcGetFileSize(it->file) + 0x1FFF) & ~0x1FFF;
-        it->addr = func_00221750(size);
+        it->addr = charaDataAlloc(size);
         it->loaded = 1;
         D_011F2B40[k].file = it->file;
         D_011F2B40[k].addr = it->addr;

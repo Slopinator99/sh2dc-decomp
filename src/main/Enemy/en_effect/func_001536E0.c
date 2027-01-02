@@ -8,7 +8,7 @@ int enCalcTimer(int);
 void shTSKDelTask(void *);
 int shGetDF(void);
 f32 shGetDT(void);
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 typedef struct { s8 p0[0x14]; s32 x14; s32 x18; s8 p1C[0x4]; s8 x20[0x10]; s8 x30[0x14]; s32 x44; f32 x48; f32 x4C; } Arg0;
 void enEfctMovePoisonFog(Arg0 *arg0) {
     VuVec sp50;
@@ -36,7 +36,7 @@ void enEfctMovePoisonFog(Arg0 *arg0) {
         vuScale(sp50, (s8 *)arg0->x30, (0.2f * arg0->x4C) / (f32) enCalcTimer(6));
         temp_v0 = (s8 *)arg0->x20;
         vuAddXYZ(temp_v0, temp_v0, sp50);
-        arg0->x44 = func_002C1C60(32.0f * temp_f20);
+        arg0->x44 = fptosi(32.0f * temp_f20);
         arg0->x48 = 0.5f * temp_f20;
         temp_s1 = arg0->x18 + shGetDF();
         arg0->x18 = temp_s1;
@@ -68,7 +68,7 @@ void enEfctMovePoisonFog(Arg0 *arg0) {
         sp50[1] += 100.0f * shGetDT();
         temp_v1_2 = (s8 *)arg0->x20;
         vuAddXYZ(temp_v1_2, temp_v1_2, sp50);
-        arg0->x44 = func_002C1C60(32.0f * (1.0f - temp_f20_5));
+        arg0->x44 = fptosi(32.0f * (1.0f - temp_f20_5));
         arg0->x48 = 1.0f + (0.2f * temp_f20_5);
         temp_s2_2 = arg0->x18 + shGetDF();
         arg0->x18 = temp_s2_2;

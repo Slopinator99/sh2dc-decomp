@@ -21,16 +21,16 @@ extern s32 D_3D34E0, D_3D34E8, D_01F268B0, D_11C1E80, D_01F268E0, D_01F268F0, D_
 void DataLoadMessage(s32);
 void FcRead(s32 *, u8 *);
 void CharaDataLoadDemo();
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
-s32 func_221570();
+s32 charaDataGetJamesAnime();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void shCharacterPlayerModelToDrama();
 void shCharacterMariaModelToDrama();
 void shCharacterPlayerModelToPlayable();
 s32 CharaWorkCreate();
-void func_26EB60();
+void subtitleInit();
 void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
 void vbCalcViewScreenMatrix();
 void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -38,8 +38,8 @@ void shSdCall(s32, s32, s32, s32);
 s32 shSdStat(void);
 f32 shGetDT(void);
 void DramaDemoFade();
-s32 func_26EBD0(f64);
-s32 func_1D1100(s32, u64);
+s32 subtitleDraw(f64);
+s32 shPadGetTrigger(s32, u64);
 s32 DramaDemoMain();
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck();
@@ -47,8 +47,8 @@ void EvSubMovieReady();
 s32 EvSubMovieStart();
 void EvSubMovieEnd();
 void vcReturnPreAutoCamWork();
-void func_1B5400();
-void func_19AFA0();
+void evSetEndingFlags();
+void shSdBgmRequest();
 
 s32 func_01F25DD0(void) {
     s32 st;
@@ -65,20 +65,20 @@ s32 func_01F25DD0(void) {
         DataLoadMessage(0xD);
         { u8 *b = D_127AA80; FcRead(&D_3D34E0, b); }
         CharaDataLoadDemo(&D_01F268B0, 0);
-        D_01F26980 = func_2215F0(&D_3D34E8, 0x200);
+        D_01F26980 = charaDataRead(&D_3D34E8, 0x200);
         fsSync(0, -1);
-        D_01F26980 = func_221570(PL, D_01F26980);
-        func_11FEC0(PL, 1);
+        D_01F26980 = charaDataGetJamesAnime(PL, D_01F26980);
+        playerSetEventFlag2000(PL, 1);
         shCharacterPlayerModelToDrama();
         *(__int128 *)(p = &q) = 0;
-        func_11FEC0(CharaWorkCreate(0x105, 0, p, p, 0), 1);
+        playerSetEventFlag2000(CharaWorkCreate(0x105, 0, p, p, 0), 1);
         shCharacterMariaModelToDrama();
         CharaAdminPlayableDisplay(0);
         vcSetEventCamParamRefView(&D_01F268E0, 0, &D_01F268F0, 0, D_01F26900, 1);
         D_10F6C10 = 0.91f * (1.14702f * D_01F26908);
         vbCalcViewScreenMatrix();
         vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
-        func_26EB60(&D_11C1E80);
+        subtitleInit(&D_11C1E80);
         shSdCall(0x3F4, 0, 0, 0);
         shSdCall(V2001(0xEA66, 0xEA63), 0, 0, 0);
         D_1137700 = 0.0f;
@@ -90,8 +90,8 @@ s32 func_01F25DD0(void) {
             shSdCall(0x3F7, 0, 0, 0);
         }
         DramaDemoFade();
-        r = func_26EBD0(16.5f * shGetDT());
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        r = subtitleDraw(16.5f * shGetDT());
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             shSdCall(0x3F4, 0, 0, 0);
             { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(1, z); }
             ST(4);
@@ -128,13 +128,13 @@ s32 func_01F25DD0(void) {
         break;
     case 0xD:
         { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(3, z); }
-        D_01F26980 = func_221570(PL, D_01F26980);
-        func_11FEC0(PL, 0);
+        D_01F26980 = charaDataGetJamesAnime(PL, D_01F26980);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        func_1B5400(2);
-        func_19AFA0(0x2B);
+        evSetEndingFlags(2);
+        shSdBgmRequest(0x2B);
         D_1101B88 = 0xB;
         D_1101B8C = 0;
         D_1101B90 = 0;

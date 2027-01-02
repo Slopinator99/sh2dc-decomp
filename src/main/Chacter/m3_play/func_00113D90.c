@@ -1,5 +1,6 @@
+/* player_close_to_value: the original name is static and used in several files, so the file stands in front of it */
 /* close_to_value (src/Chacter/m3_play.c, beta debug symbols, exact) */
-void func_00113D90(float *a0, float target, float step) {
+void player_close_to_value(float *a0, float target, float step) {
     float v = *a0;
 
     if (v == target) {

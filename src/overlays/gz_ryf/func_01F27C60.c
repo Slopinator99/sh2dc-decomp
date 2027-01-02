@@ -17,7 +17,7 @@ extern f32 D_01F29DA0;
 void PictureLoadImage(s32, s32, s32, s32);
 void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);
-s32 func_21AFB0(s32);
+s32 memoFindCodeEntry(s32);
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
 void func_01F27C60(void) {
@@ -47,7 +47,7 @@ void func_01F27C60(void) {
     }
     m.otp = 3;
     for (i = 0; i < 4; i++) {
-        c = func_21AFB0(D_01F296A0[n][i]);
+        c = memoFindCodeEntry(D_01F296A0[n][i]);
         m.x0 = D_01F29BA0[c][i].x;
         m.y0 = D_01F29BA0[c][i].y;
         m.x1 = D_01F29BA0[c][i].x + 0x300;

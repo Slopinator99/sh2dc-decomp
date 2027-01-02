@@ -1,16 +1,6 @@
 /* CFLAGS: -O1,p */
-#include "types.h"
-
-f32 shGetDT(void);
-
-s32 func_01F26230(f32 d) {
-    f32 v;
-
-    v = (*(volatile f32 *)0x01137700 += shGetDT() / d);
-    if (v < 1.0f) {
-        return 0;
-    }
-    *(volatile s32 *)0x01137700 = 0;
-    (*(volatile s32 *)0x01137720)++;
-    return 1;
-}
+/* body: include/overlay_shared/fade_step.h */
+#define SHARED_FUNC func_01F26230
+#define SHARED_ADDR1 0x01137700
+#define SHARED_ADDR2 0x01137720
+#include "overlay_shared/fade_step.h"

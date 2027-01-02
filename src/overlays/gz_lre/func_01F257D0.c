@@ -6,13 +6,13 @@
 #define PP (*(f32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 typedef struct { __int128 v; } Q16;
-void func_1B3C40();
+void evForceFlashlightOn();
 void FcRead();
 void CharaDataLoadDemo();
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void ScreenEffectFadeStart(s32, f32);
 void shSdCall();
 s32 shSdStat();
@@ -21,7 +21,7 @@ void shCharacterPlayerModelToPlayable();
 void shCharacter_Manage_Delete();
 s32 CharaAdminReCreate();
 void shCharacterHumanAGLAnimeSetP();
-s32 func_221320();
+s32 charaDataRegister();
 void vcReturnPreAutoCamWork();
 extern s32 D_127AA80;
 extern s32 D_3D17B8;
@@ -48,15 +48,15 @@ s32 func_01F257D0(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        func_1B3C40();
+        evForceFlashlightOn();
         b = &D_127AA80;
         FcRead(&D_3D17B8, b);
         CharaDataLoadDemo(&D_01F27B30, 0);
-        *(s32 *)0x01F27F00 = func_2215F0(&D_3D11D0, 0x200);
-        *(s32 *)0x01F27F08 = func_2215F0(&D_3D17B0, 0x200);
+        *(s32 *)0x01F27F00 = charaDataRead(&D_3D11D0, 0x200);
+        *(s32 *)0x01F27F08 = charaDataRead(&D_3D17B0, 0x200);
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ScreenEffectFadeStart(3, 0.0f);
         shSdCall(0x3F4, 0, 0, 0);
         shSdCall(V2001(0xEABB, 0xEAB3), 0, 0, 0);
@@ -75,7 +75,7 @@ s32 func_01F257D0(void) {
         break;
     case 0xD:
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         shCharacter_Manage_Delete(0, 0x103, 0);
         PP[8] = 20071.9746f;
@@ -88,7 +88,7 @@ s32 func_01F257D0(void) {
         pq = &q;
         *pq = *src;
         shCharacterHumanAGLAnimeSetP(CharaAdminReCreate(0x107, 0, 0, &D_01F27BB0, pq, 0), 0xF3F);
-        *(s32 *)0x01F27F00 = func_221320(0x204, &D_3D11D0, *(s32 *)0x01F27F00, 0);
+        *(s32 *)0x01F27F00 = charaDataRegister(0x204, &D_3D11D0, *(s32 *)0x01F27F00, 0);
         CharaAdminReCreate(0x204, 0xD, 0, &D_01F27BD0, &D_01F27BE0, 6);
         CharaAdminReCreate(0x409, 0, 0, &D_01F27BF0, &D_01F27C00, 0);
         CharaAdminReCreate(0x40A, 0, 0, &D_01F27C10, &D_01F27C20, 0);

@@ -1,6 +1,7 @@
-void func_002BDED8(void);
+/* sceVu0RotMatrixZ (libvu0): named after the public Sony SDK function that does the same */
+void _sceVu0ecossin(void);
 void func_002BDF80(void);
-asm void func_002BDF50(void) {
+asm void sceVu0RotMatrixZ(void) {
     mtc1 $zero, $f0
     c.lt.s $f12, $f0
     lui $at, (0x3FC90FDB >> 16)
@@ -16,7 +17,7 @@ asm void func_002BDF50(void) {
     mfc1 $t0, $f12
     qmtc2.ni $t0, $vf6
     daddu $a2, $ra, $zero
-    jal func_002BDED8
+    jal _sceVu0ecossin
     nop
     daddu $ra, $a2, $zero
     vmove.xyzw $vf6, $vf5

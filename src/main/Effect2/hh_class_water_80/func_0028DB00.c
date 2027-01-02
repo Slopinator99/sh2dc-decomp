@@ -4,15 +4,15 @@
 s32 HH_Vif1Packet_Current_Get();
 s32 HH_Vif1PacketBuffer_GifTag_Open();
 s32 HH_Vif1PacketBuffer_GifTag_Close();
-s32 func_002BCED0();
+s32 sceVif1PkAddGsAD();
 
 s32 HH_Class_Prefix_Water_80(void) {
     s32 temp_s0;
 
     temp_s0 = HH_Vif1Packet_Current_Get();
     HH_Vif1PacketBuffer_GifTag_Open();
-    func_002BCED0(temp_s0, 0x47, 0x54003);
-    func_002BCED0(temp_s0, 0x4E, 0x0A0001C0);
+    sceVif1PkAddGsAD(temp_s0, 0x47, 0x54003);
+    sceVif1PkAddGsAD(temp_s0, 0x4E, 0x0A0001C0);
     HH_Vif1PacketBuffer_GifTag_Close();
     return 1;
 }

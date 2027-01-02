@@ -6,7 +6,7 @@ unsigned int AlwaysTexture_Context_Entry();
 unsigned int TextureBinary_DesignateTexture_Load_toAlwaysBuffer();
 int FcRead();
 void* HH_MemoryManager_AllocateMemoryBlock_Get();
-s32 func_001EA410();
+s32 wrapPrintf();
 extern HH_Local_TextureContext D_0120CC40[];
 
 u32 TextureBinary_DesignateTexture_Load_toAlwaysBuffer(HH_Local_TextureInfomeation *pTex_Info) {
@@ -28,7 +28,7 @@ u32 TextureBinary_DesignateTexture_Load_toAlwaysBuffer(HH_Local_TextureInfomeati
             var_s0 = 1;
         }
     } else {
-        func_001EA410("Texture Context Already Regist: Multiple Regist!!\n");
+        wrapPrintf("Texture Context Already Regist: Multiple Regist!!\n");
     }
     return var_s0;
 }

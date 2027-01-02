@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enemySetMoveTarget: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
@@ -17,7 +18,7 @@ typedef struct {
     /* 0x58 */ f32 x58;
     /* 0x5C */ f32 x5C;
 } Unk144DA0;
-void func_00144DA0(EnLOCAL_DATA *arg0, f32 fparg0, f32 fparg1) {
+void enemySetMoveTarget(EnLOCAL_DATA *arg0, f32 fparg0, f32 fparg1) {
     f32 var_f20;
     f32 var_f21;
     f32 var_f22;

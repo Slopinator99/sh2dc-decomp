@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* _strtoul_r (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib ctype.h: _ctype_ table, indexed at +1 */

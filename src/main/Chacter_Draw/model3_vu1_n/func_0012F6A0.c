@@ -4,13 +4,13 @@
 #include "sh2_types.h"
 
 extern s32 D_00453808;
-void func_002BCA78(void *, s32);
-void func_002BCE10(void *, s32);
+void sceVif1PkCnt(void *, s32);
+void sceVif1PkAddCode(void *, s32);
 extern s8 *D_0046FE80;
 extern s8 *D_002D2940;
-s32 *func_002BCD78(void *, s32);
-s8 *func_002A69D8(s32);
-void func_002A6E00(void *, u64, s32);
+s32 *sceVif1PkReserve(void *, s32);
+s8 *sceDmaGetChan(s32);
+void sceDmaSendN(void *, u64, s32);
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x30];
@@ -42,23 +42,23 @@ void MakeOverPacket(Part *m, void *pk) {
     tex = (u64 *)(D_0046FE80 + 0xE0A0);
     src = (u64 *)((u8 *)m + m->texture_params_offset);
     r = (u8)(((u8 *)m)[0x44] == 0 ? 0x16 : 0x18);
-    d = (Unk12F6A0_2 *)func_002A69D8(8);
+    d = (Unk12F6A0_2 *)sceDmaGetChan(8);
     i = 0;
     while (i < n) {
         t = &tex[ix[i]];
         s = &src[i * 2];
         b = (Unk12F6A0 *)(D_002D2940 + (i % 2) * 0x80 + 0x100);
-        func_002BCA78(pk, 0);
-        func_002BCE10(pk, 0x11000000);
-        func_002BCE10(pk, D_00453808 | 0x6C080000);
-        v = func_002BCD78(pk, 0x20);
+        sceVif1PkCnt(pk, 0);
+        sceVif1PkAddCode(pk, 0x11000000);
+        sceVif1PkAddCode(pk, D_00453808 | 0x6C080000);
+        v = sceVif1PkReserve(pk, 0x20);
         b->x30 = t[0];
         b->x40 = s[1];
         b->x50 = s[0];
         d->x80 = (s32)b & 0x3FFF;
-        func_002A6E00(d, (u64)v & 0x0FFFFFFF, 8);
-        func_002BCE10(pk, D_00453808 | 0x04000000);
-        func_002BCE10(pk, r | 0x14000000);
+        sceDmaSendN(d, (u64)v & 0x0FFFFFFF, 8);
+        sceVif1PkAddCode(pk, D_00453808 | 0x04000000);
+        sceVif1PkAddCode(pk, r | 0x14000000);
         i++;
     }
 }

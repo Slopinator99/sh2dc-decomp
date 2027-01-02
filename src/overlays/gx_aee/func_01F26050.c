@@ -12,8 +12,8 @@ typedef struct {
 P *sh2gfw_Get_FilterCommandParams(void);
 s32 DramaDemoNumber(void);
 void sh2gfw_Reset_FilterCommand();
-void func_18E4C0();
-void func_18E4A0();
+void lensFlareSetOff();
+void lensFlareSetOn();
 
 void func_01F26050(void) {
     P *p;
@@ -26,8 +26,8 @@ void func_01F26050(void) {
             if (*(volatile s32 *)0x0064F9B0 == 5) {
                 sh2gfw_Reset_FilterCommand();
             }
-            func_18E4C0(0);
-            func_18E4C0(1);
+            lensFlareSetOff(0);
+            lensFlareSetOff(1);
         } else {
             sh2gfw_Reset_FilterCommand();
             *(volatile s32 *)0x0064F9B0 = 5;
@@ -36,8 +36,8 @@ void func_01F26050(void) {
             p->c14 = -8;
             p->c12 = 0x40;
             p->c11 = 0x82;
-            func_18E4A0(0);
-            func_18E4A0(1);
+            lensFlareSetOn(0);
+            lensFlareSetOn(1);
         }
     }
 }

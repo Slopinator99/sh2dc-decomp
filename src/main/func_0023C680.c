@@ -1,6 +1,7 @@
+/* charaDummyMain: a name of ours, the original name is not known */
 #include "types.h"
 
-void func_0023C680(void *arg0)
+void charaDummyMain(void *arg0)
 {
   s8 *new_var;
   s32 temp_a1;

@@ -5,7 +5,7 @@ typedef int u128 __attribute__((mode(TI)));
 #define F(e, t, o) (*(t *)((s8 *)(e) + (o)))
 void mdl_SpecularMappingMakeTexture(void *);
 void FlushCache(s32);
-void func_002A81D8(s32, s32);
+void sceGsSyncPath(s32, s32);
 void mdl_SpecularMappingLoadTexture(void) {
     union { u32 w[64]; u64 d[32]; u128 q[16]; } p;
     u8 buf[0x4000];
@@ -38,9 +38,9 @@ void mdl_SpecularMappingLoadTexture(void) {
     *(u128 *)&p.w[32] = 0;
     p.w[32] = 0x70000000;
     FlushCache(0);
-    func_002A81D8(0, 0);
+    sceGsSyncPath(0, 0);
     *(volatile u32 *)0x1000A020 = 0;
     *(volatile u32 *)0x1000A030 = (u32)&p;
     *(volatile u32 *)0x1000A000 = 0x105;
-    func_002A81D8(0, 0);
+    sceGsSyncPath(0, 0);
 }

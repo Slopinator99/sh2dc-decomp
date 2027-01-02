@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* shadowMakeGsPacket: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[0xC0]; s32 wc[4]; u64 d[22]; u128 q180, q190; s32 w1A0[5]; f32 w1B4; s32 w1B8[2]; s8 p1C0[0x50]; s32 w210[2]; } P;
 typedef struct { s8 p[0x1B20]; u128 q1B20; s8 p1B30[0x10]; u128 q1B40; } W;
-void func_001AE1E0(P *p, W *w) {
+void shadowMakeGsPacket(P *p, W *w) {
     u128 t;
     p->wc[0] = 8;
     p->wc[1] = 8;

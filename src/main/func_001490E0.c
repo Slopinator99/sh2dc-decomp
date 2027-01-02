@@ -1,3 +1,4 @@
+/* enemySightLineDistance: a name of ours, the original name is not known */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -21,7 +22,7 @@ void clCheckHitEyesOnlyWall(EyeHit *, f32 *, f32 *);
 extern EyeHit D_0058B2F0;
 
 #pragma peephole off
-f32 func_001490E0(Enemy *e, register f32 *p1, register f32 *p2) {
+f32 enemySightLineDistance(Enemy *e, register f32 *p1, register f32 *p2) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     EyeHit *h;

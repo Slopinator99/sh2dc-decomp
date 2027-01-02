@@ -4,7 +4,7 @@
 #include "sh_vu_inline.h"
 #include "sub_character.h"
 
-f32 func_002BDB88(void *, void *, void *);
+f32 sceVu0ApplyMatrix(void *, void *, void *);
 
 extern s32 D_0036FC50;
 
@@ -40,22 +40,22 @@ void shGetEnemyEDBAttackPos(SubCharacter *arg0, Arg2 *arg1, Arg2 *arg2, s32 arg3
         sp40[1] = -26.0f;
         sp40[2] = -68.0f;
         sp40[3] = 0.0f;
-        func_002BDB88(sp40, spB0, sp40);
+        sceVu0ApplyMatrix(sp40, spB0, sp40);
         sp40[0] += var_s0->x40;
         sp40[1] += var_s0->x44;
         sp40[2] += var_s0->x48;
         sp40[3] = var_s0->x4C;
-        func_002BDB88(arg1, sp70, sp40);
+        sceVu0ApplyMatrix(arg1, sp70, sp40);
         sp50[0] = 511.0f;
         sp50[1] = -64.0f;
         sp50[2] = -88.0f;
         sp50[3] = 0.0f;
-        func_002BDB88(sp50, spB0, sp50);
+        sceVu0ApplyMatrix(sp50, spB0, sp50);
         sp50[0] += var_s0->x40;
         sp50[1] += var_s0->x44;
         sp50[2] += var_s0->x48;
         sp50[3] = 1.0f;
-        func_002BDB88(arg2, sp70, sp50);
+        sceVu0ApplyMatrix(arg2, sp70, sp50);
         arg2->x0 -= arg1->x0;
         arg2->x4 -= arg1->x4;
         arg2->x8 -= arg1->x8;
@@ -73,14 +73,14 @@ void shGetEnemyEDBAttackPos(SubCharacter *arg0, Arg2 *arg1, Arg2 *arg2, s32 arg3
         sp40[3] = var_s0->x4C;
         spB0[12] = 0.0f;
         spB0[15] = 1.0f;
-        { void *mp = sp70; func_002BDB88(sp40, mp, sp40); }
+        { void *mp = sp70; sceVu0ApplyMatrix(sp40, mp, sp40); }
         vuCopy(arg1, sp40);
-        { void *mp = spB0; func_002BDB88(sp50, mp, spF0); }
+        { void *mp = spB0; sceVu0ApplyMatrix(sp50, mp, spF0); }
         sp50[0] += var_s0->x40;
         sp50[1] += var_s0->x44;
         sp50[2] += var_s0->x48;
         sp50[3] = var_s0->x4C;
-        { void *mp = sp70; func_002BDB88(sp50, mp, sp50); }
+        { void *mp = sp70; sceVu0ApplyMatrix(sp50, mp, sp50); }
         sp60[0] = sp50[0] - sp40[0];
         sp60[1] = sp50[1] - sp40[1];
         sp60[2] = sp50[2] - sp40[2];

@@ -1,3 +1,4 @@
+/* mcEndFrame: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -6,12 +7,12 @@ typedef struct {
     short x2B4F4;
 } McWork;
 extern McWork *D_011F3300;
-void func_00237EA0();
-void func_00225780();
+void mcClearGameData();
+void mcClearActiveFlag();
 
-void func_00226D10(void) {
+void mcEndFrame(void) {
     if (D_011F3300->x2B4F4 >= 0) {
-        func_00237EA0();
+        mcClearGameData();
     }
-    func_00225780();
+    mcClearActiveFlag();
 }

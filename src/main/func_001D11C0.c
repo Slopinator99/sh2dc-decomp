@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+/* shPadPackKey: a name of ours, the original name is not known */
 #include "types.h"
 
-u32 func_001D11C0(u64 a)
+u32 shPadPackKey(u64 a)
 {
   u32 r;
   u64 t;

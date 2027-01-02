@@ -1,5 +1,6 @@
+/* dbGetSysPadPort: a name of ours, the original name is not known */
 void dbSwitchSysPadPort(void);
 
-void func_001EB250(void) {
+void dbGetSysPadPort(void) {
     dbSwitchSysPadPort();
 }

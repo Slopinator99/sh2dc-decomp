@@ -5,13 +5,13 @@
 typedef void (*FN)(s8 *);
 typedef struct { FN f[9]; } TB;
 extern TB D_002D3D80;
-void func_00144D60(s8 *, s32);
+void enemySetTargetHuman(s8 *, s32);
 void enSCUAnimeExec(s8 *);
 void enMoveExec(s8 *);
 s32 enCheckSleepIn(s8 *);
 s32 enGetMode(void);
-void func_001697E0(s8 *, s32);
-s32 func_0014B590(void);
+void enSCUSetAnime(s8 *, s32);
+s32 enemyIsInRoomCC(void);
 void enSleepIn(s8 *);
 
 void enREDCheckPlayerWeapon(s8 *);
@@ -22,7 +22,7 @@ s32 enCheckHuggedPlayer(s8 *);
 void enREDAnimeExec(s8 *);
 void enREDCtrlAutomatic(s8 *dp) {
     TB t = D_002D3D80;
-    func_00144D60(dp, 0);
+    enemySetTargetHuman(dp, 0);
     enREDCheckPlayerWeapon(dp);
     t.f[dp[2]](dp);
     if (enReduceTimer(dp) <= 0) {

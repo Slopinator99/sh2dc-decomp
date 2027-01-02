@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* Water07_Object_Initialize: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Initialize (src/Effect2/hh_class_water_07.c, beta debug symbols, exact) */
 typedef struct {
     float v[4];
@@ -39,16 +40,16 @@ extern void *D_003A19F0;
 extern void *D_003A19F4;
 extern void *D_003A1A20;
 extern void *D_003A1A24;
-void func_002BDE38(Vec4 *dst, Vec4 *src);
+void sceVu0CopyVector(Vec4 *dst, Vec4 *src);
 
-int func_0026B0B0(WaterObj *o) {
+int Water07_Object_Initialize(WaterObj *o) {
     Vec4 t;
     unsigned int i;
 
     o->x14 = 0;
     o->c11 = 0;
     t = D_0120E100;
-    func_002BDE38(&o->pos, &t);
+    sceVu0CopyVector(&o->pos, &t);
     o->p[0] = o->buf0;
     o->p[1] = o->buf1;
     o->p[2] = o->buf2;

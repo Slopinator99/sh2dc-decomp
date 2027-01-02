@@ -8,9 +8,9 @@
 s32 enBOSCheckPlayerLastBullet(void *);
 s32 enBOSCanAttackPlayer(void *);
 s32 enBOSCheckDamage(void *);
-void func_001437C0(void *);
-void func_00143BA0(void *, int);
-f32 * func_00145A10(void *);
+void enBOSCheckGrab(void *);
+void enBOSSetAnime(void *, int);
+f32 * enemyGetTargetPos(void *);
 f32 enGetPlayerDirection(void *);
 f32 enCalcDirection(f32 *, f32 *);
 void enSetTimer(void *, s32);
@@ -41,14 +41,14 @@ void enBOSCtrlDistance(EnLOCAL_DATA *arg0) {
             case 0:
                 temp_v1 = arg0->anim;
                 if ((temp_v1 != 8) && (temp_v1 != 1)) {
-                    func_00143BA0(arg0, 1);
+                    enBOSSetAnime(arg0, 1);
                 }
                 enSetTimer(arg0, 0x78);
                 arg0->slv += 1;
                 break;
             }
             shSinCosV_Scale(sp30, enGetPlayerDirection(arg0), 1500.0f);
-            vuSub(sp20, (s8 *)(func_00145A10(arg0)), sp30);
+            vuSub(sp20, (s8 *)(enemyGetTargetPos(arg0)), sp30);
             arg0->u.bos.rot_add = 0.05f * shAngleRegulate(enCalcDirection(sp20, (f32 *)((s32)arg0->scp + 0x20)) - arg0->path.angle);
             if ((enReduceTimer(arg0) <= 0) || (enBOSCanAttackPlayer(arg0) != 0)) {
                 arg0->mlv = 0;
@@ -57,7 +57,7 @@ void enBOSCtrlDistance(EnLOCAL_DATA *arg0) {
                 asm { nop }
 #endif
             }
-            func_001437C0(arg0);
+            enBOSCheckGrab(arg0);
             break;
         }
     }

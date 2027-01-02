@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
-/* Blood phenomenon step (Object_Initialize is func_00247540; placed by address after hh_class_blood_footmark_00) */
+/* BloodPool00_Main: a name of ours, the original name is not known */
+/* Blood phenomenon step (Object_Initialize is BloodPool00_Initialize; placed by address after hh_class_blood_footmark_00) */
 typedef struct {
     float v[4];
 } __attribute__((aligned(16))) Vec4;
@@ -32,13 +33,13 @@ typedef struct {
     int x38;                /* 0x38 */
     int x3C;                /* 0x3C */
 } ImpactDesc;
-void func_00247540(BloodObj *o, BloodElem *e);      /* Object_Initialize */
+void BloodPool00_Initialize(BloodObj *o, BloodElem *e);      /* Object_Initialize */
 unsigned int rand(void);                   /* rand */
 float fmodf(float a, float b);              /* fmodf */
-void func_002BDEB0(Mat4 *m);                        /* unit matrix */
-void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
-void func_002BDE08(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
-void func_002BDB88(Vec4 *d, Mat4 *m, Vec4 *v);      /* apply */
+void sceVu0UnitMatrix(Mat4 *m);                        /* unit matrix */
+void sceVu0RotMatrixY(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
+void sceVu0TransMatrix(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
+void sceVu0ApplyMatrix(Vec4 *d, Mat4 *m, Vec4 *v);      /* apply */
 void HH_Effect_Object_Impact_Post(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
 extern float D_0039A990[][3];
 extern Vec4 D_0039A9D0;
@@ -61,7 +62,7 @@ static inline float Wrap(float rad_omega) {
     return rad;
 }
 
-unsigned int func_00247590(void *pBlock, BloodElem *pE) {
+unsigned int BloodPool00_Main(void *pBlock, BloodElem *pE) {
     unsigned int r = 1;
     BloodObj *o = pBlock;
     float yaw;
@@ -69,7 +70,7 @@ unsigned int func_00247590(void *pBlock, BloodElem *pE) {
 
     switch (o->step) {
     case 0:
-        func_00247540(o, pE);
+        BloodPool00_Initialize(o, pE);
         if (pE->x3C != 0) {
             o->step = 2;
         } else {
@@ -86,10 +87,10 @@ unsigned int func_00247590(void *pBlock, BloodElem *pE) {
             len = 50.0f + (float)((int)rand() % 150);
             v = D_0039A9D0;
             v.v[0] = len;
-            func_002BDEB0(&m);
-            func_002BE0A0(&m, &m, yaw);
-            func_002BDE08(&m, &m, &pE->pos);
-            func_002BDB88(&d.pos, &m, &v);
+            sceVu0UnitMatrix(&m);
+            sceVu0RotMatrixY(&m, &m, yaw);
+            sceVu0TransMatrix(&m, &m, &pE->pos);
+            sceVu0ApplyMatrix(&d.pos, &m, &v);
             d.x04 = 0;
             d.x08 = 0;
             d.type = 12;
@@ -112,10 +113,10 @@ unsigned int func_00247590(void *pBlock, BloodElem *pE) {
             len = 50.0f + (float)((int)rand() % 150);
             v = D_0039A9E0;
             v.v[0] = len;
-            func_002BDEB0(&m);
-            func_002BE0A0(&m, &m, yaw);
-            func_002BDE08(&m, &m, &pE->pos);
-            func_002BDB88(&d.pos, &m, &v);
+            sceVu0UnitMatrix(&m);
+            sceVu0RotMatrixY(&m, &m, yaw);
+            sceVu0TransMatrix(&m, &m, &pE->pos);
+            sceVu0ApplyMatrix(&d.pos, &m, &v);
             d.x04 = 0;
             d.x08 = 0;
             d.type = 12;

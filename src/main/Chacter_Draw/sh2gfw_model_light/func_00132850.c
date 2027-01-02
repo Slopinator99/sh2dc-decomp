@@ -3,7 +3,7 @@
 #include "types.h"
 #include "sh2_types.h"
 
-s8 *func_001281A0(s32);
+s8 *lightGetWork(s32);
 s32 RoomNameJms();
 
 void Reverse_Light(void) {
@@ -14,7 +14,7 @@ void Reverse_Light(void) {
 
     if (RoomNameJms() == 0x24) {
         for (var_s0 = 0; var_s0 < 0xC; var_s0++) {
-            temp_v0 = (Light *)func_001281A0(var_s0);
+            temp_v0 = (Light *)lightGetWork(var_s0);
             if (temp_v0->kind != 0) {
                 temp_v0->dir[2] *= -1.0f;
                 temp_v0->pos[2] = -199990.0f - temp_v0->pos[2];
@@ -24,7 +24,7 @@ void Reverse_Light(void) {
         return;
     }
     for (var_s0_2 = 0; var_s0_2 < 0xC; var_s0_2++) {
-        temp_v0_2 = (Light *)func_001281A0(var_s0_2);
+        temp_v0_2 = (Light *)lightGetWork(var_s0_2);
         if (temp_v0_2->kind != 0) {
             temp_v0_2->dir[0] *= -1.0f;
             temp_v0_2->pos[0] = -40000.0f - temp_v0_2->pos[0];

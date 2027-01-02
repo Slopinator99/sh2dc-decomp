@@ -12,7 +12,7 @@ typedef struct {
     signed char Count;
 } HH_Object_Blood_Stick_00;
 
-void func_00248B30(void);
+void BloodStick00_Object_Initialize(void);
 void Object_Manager(void);
 
 unsigned int HH_Class_Blood_Stick_00(void *pBlock) {
@@ -21,7 +21,7 @@ unsigned int HH_Class_Blood_Stick_00(void *pBlock) {
 
     switch (pThis->Step) {
     case 0:
-        func_00248B30();
+        BloodStick00_Object_Initialize();
         pThis->Step = 1;
         break;
     case 1:

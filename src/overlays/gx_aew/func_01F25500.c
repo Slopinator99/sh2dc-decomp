@@ -5,8 +5,8 @@
 #define PL (D_3FF780)
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 void DSR_Entry0(void *, s32, f64);
-void func_11FF20();
-void func_2794A0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
 void FcRead();
 void CharaDataLoadDemo();
 s32 EvSubQuestion();
@@ -15,7 +15,7 @@ void CharaDataLoadCancel();
 s32 fsSync();
 void CharaAdminPlayableDisplay();
 void shCharacter_Manage_Delete();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void CharaDataDeleteOne();
 void CharaWorkCreate();
@@ -54,8 +54,8 @@ s32 func_01F25500(void) {
         if (D_1236255 == 0) {
             D_113787C |= V2001(0x800000, 4);
         }
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         b = &D_127AA80;
         FcRead(&D_3D1548, b);
         CharaDataLoadDemo(&D_01F25F90, 1);
@@ -79,7 +79,7 @@ s32 func_01F25500(void) {
         CharaDataLoadDemo(&D_01F25F90, 0);
         CharaAdminPlayableDisplay(0);
         shCharacter_Manage_Delete(0, 0x732, 0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F25F60) != 0) {
@@ -92,7 +92,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x402);
         CharaWorkCreate(0x732, 0, &D_01F25FE0, &D_01F25FF0, 0);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         vcReturnPreAutoCamWork(1);
         D_11377B8 |= 8;
         if ((D_11377B8 >> 2) & 1) {
@@ -104,7 +104,7 @@ s32 func_01F25500(void) {
 #endif
     case 0xD:
         D_11377F0 &= ~0x10000000;
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

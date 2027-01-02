@@ -1,18 +1,19 @@
 /* CFLAGS: -O1,p */
+/* enEDBCheckAttackStart: a name of ours, the original name is not known */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
 
-f32 *func_00145A10(EnLOCAL_DATA *);
-f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
+f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, f32 *);
 V2001(f32 enCalcDirection(f32 *);, f32 enCalcDirection(f32 *, f32 *);)
 f32 enCalcAngleDifference(f32, f32);
-s32 func_00151C50(EnLOCAL_DATA *);
+s32 enEDBIsOnScreen(EnLOCAL_DATA *);
 
 #pragma peephole off
-s32 func_00151A60(EnLOCAL_DATA *arg0, f32 ang0) {
+s32 enEDBCheckAttackStart(EnLOCAL_DATA *arg0, f32 ang0) {
     f32 a;
     EnLOCAL_DATA *e;
     register f32 *p;
@@ -23,9 +24,9 @@ s32 func_00151A60(EnLOCAL_DATA *arg0, f32 ang0) {
 
     e = arg0;
     ang = ang0;
-    p = func_00145A10(arg0);
+    p = enemyGetTargetPos(arg0);
     t = &e->scp->pos.x;
-    d = func_00149050(e, p, t);
+    d = enemyCheckSightLine(e, p, t);
     if (d >= 0.0f) {
         return 0;
     }
@@ -69,7 +70,7 @@ s32 func_00151A60(EnLOCAL_DATA *arg0, f32 ang0) {
     if (d < 550.0f && a < 0.5235988f) {
         return 3;
     }
-    if (d < 4000.0f && a < 0.5235988f && func_00151C50(e)) {
+    if (d < 4000.0f && a < 0.5235988f && enEDBIsOnScreen(e)) {
         return 2;
     }
     if (a > 1.3962634f) {

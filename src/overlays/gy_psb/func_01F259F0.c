@@ -4,12 +4,12 @@
 #define PL (*(volatile s32 *)0x3FF780)
 #define PP (*(f32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_1B3C40();
+void evForceFlashlightOn();
 void FcRead();
 s32 FcGetFileSize();
 void fsSync();
-s32 func_221570();
-void func_11FEC0();
+s32 charaDataGetJamesAnime();
+void playerSetEventFlag2000();
 void shCharacterPlayerModelToDrama();
 s32 DramaDemoMain();
 void shCharacterPlayerModelToPlayable();
@@ -27,7 +27,7 @@ s32 func_01F259F0(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        func_1B3C40();
+        evForceFlashlightOn();
         b = D_127AA80;
         FcRead(&D_3D2E20, b);
         n = FcGetFileSize(&D_3D2E20);
@@ -35,8 +35,8 @@ s32 func_01F259F0(void) {
         b = *(u8 **)0x01F26910;
         FcRead(&D_3D2E28, b);
         fsSync(0, -1);
-        *(s32 *)0x01F26910 = func_221570(PL, *(s32 *)0x01F26910);
-        func_11FEC0(PL, 1);
+        *(s32 *)0x01F26910 = charaDataGetJamesAnime(PL, *(s32 *)0x01F26910);
+        playerSetEventFlag2000(PL, 1);
         shCharacterPlayerModelToDrama();
         ST(0x16);
     case 0x16:
@@ -45,8 +45,8 @@ s32 func_01F259F0(void) {
         }
         break;
     case 0xD:
-        *(s32 *)0x01F26910 = func_221570(PL, *(s32 *)0x01F26910);
-        func_11FEC0(PL, 0);
+        *(s32 *)0x01F26910 = charaDataGetJamesAnime(PL, *(s32 *)0x01F26910);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         PP[8] = -20025.1992f;

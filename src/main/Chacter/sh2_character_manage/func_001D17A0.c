@@ -6,7 +6,7 @@
 #define NULL ((void *)0)
 s32 SCSetModel();
 s32 shCharacterGetSkeltonNum();
-s32 func_001271B0();
+s32 clusterAddCount();
 s8 *sh2gfw_Get_pMD(s16);
 
 s32 shCharacter_Manage_SetDataAdresss(SubCharacter *arg0) {
@@ -20,7 +20,7 @@ s32 shCharacter_Manage_SetDataAdresss(SubCharacter *arg0) {
         return 0;
     }
     if (((SubCharacterDisp *)arg0)->model_adr == 0) {
-        func_001271B0(shCharacterGetSkeltonNum(arg0->kind));
+        clusterAddCount(shCharacterGetSkeltonNum(arg0->kind));
         SCSetModel(arg0, (s8 *)*(s32 *)&temp_v0->sh_Model, (s8 *)*(s32 *)&temp_v0->pAnime);
         ((SubCharacterDisp *)arg0)->model_adr = *(s32 *)&temp_v0->sh_Model;
         ((SubCharacterDisp *)arg0)->anime_adr = *(s32 *)&temp_v0->pAnime;

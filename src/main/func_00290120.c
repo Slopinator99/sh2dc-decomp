@@ -1,3 +1,4 @@
+/* nowLoadingStart: a name of ours, the original name is not known */
 
 
 #include "types.h"
@@ -13,7 +14,7 @@ extern u32 D_011377EC;
 extern s32 D_01F1CCA0;
 extern s32 D_01F1CCB0;
 
-void func_00290120(void) {
+void nowLoadingStart(void) {
     s32 var_s0;
 
     var_s0 = 0;

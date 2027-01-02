@@ -27,7 +27,7 @@ extern V4 D_01F296C0, D_01F296D0;
 extern f32 D_01F296E0, D_01F296E8;
 extern f32 D_01F29A30, D_01F29A38, D_01F29A40, D_01F29A48, D_01F29A50, D_01F29A58;
 SubCharacter *shCharacterGetSubCharacter(s32, s32);
-void func_11FF20(SubCharacter *, s32);
+void playerSetEventFlag4000(SubCharacter *, s32);
 void shCharacterStayObjectNthPartsGet1st(SubCharacter *, s32, f32 *, f32 *);
 void shCharacterStayObjectNthPartsSet(SubCharacter *, s32, f32 *, f32 *);
 f32 shAngleRegulate(f32);
@@ -36,12 +36,12 @@ void vbCalcViewScreenMatrix(void);
 void vcReturnPreAutoCamWork(s32);
 void vcSetEventCamParamRefView(f32 *, s32, f32 *, s32, f32, s32);
 void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_1D10A0(s32, s32);
-s32 func_1D1100(s32, long long);
+s32 shPadGetPress(s32, s32);
+s32 shPadGetTrigger(s32, long long);
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck(void);
 f32 shGetDT(void);
-void func_2794A0(s32);
+void playerRequestEventAnime(s32);
 #define SET_STATE(n) D_1137720 = (n); ev_s_step = 0
 
 s32 func_01F25940(void) {
@@ -62,8 +62,8 @@ s32 func_01F25940(void) {
     column = ((D_11377D4 >> 31) & 1 ? 1 : 0) + (D_11377D8 & 1 ? 2 : 0);
     switch (D_1137720) {
     case 0:
-        func_11FF20(D_3FF780, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(D_3FF780, 1);
+        playerRequestEventAnime(0x65);
         D_01F29A50 = side->rot.y;
         D_01F29A48 = cube->rot.y;
         D_01F29A58 = row;
@@ -87,7 +87,7 @@ s32 func_01F25940(void) {
         }
         break;
     case 8:
-        if (func_1D10A0(0, 0x1100100) || func_1D10A0(0, 0x40) > 0xC0) {
+        if (shPadGetPress(0, 0x1100100) || shPadGetPress(0, 0x40) > 0xC0) {
             if (D_01F29A50 == side->rot.y) {
                 column++;
                 D_01F29A50 = shAngleRegulate(1.5707964f + side->rot.y);
@@ -96,7 +96,7 @@ s32 func_01F25940(void) {
                 SeCall(0x4972, 0, 1.0f);
             }
         }
-        if (func_1D10A0(0, 0x2200200) || func_1D10A0(0, 0x40) < 0x40) {
+        if (shPadGetPress(0, 0x2200200) || shPadGetPress(0, 0x40) < 0x40) {
             if (D_01F29A50 == side->rot.y) {
                 column--;
                 D_01F29A50 = shAngleRegulate(side->rot.y - 1.5707964f);
@@ -105,7 +105,7 @@ s32 func_01F25940(void) {
                 SeCall(0x4972, 0, 1.0f);
             }
         }
-        if (func_1D10A0(0, 0x4400400) || func_1D10A0(0, 0x80) < 0x40) {
+        if (shPadGetPress(0, 0x4400400) || shPadGetPress(0, 0x80) < 0x40) {
             if (D_01F29A58 == row) {
                 row++;
                 side->rot.x = shAngleRegulate(1.5707964f + side->rot.x);
@@ -113,7 +113,7 @@ s32 func_01F25940(void) {
                 SeCall(0x4972, 0, 1.0f);
             }
         }
-        if (func_1D10A0(0, 0x8800800) || func_1D10A0(0, 0x80) > 0xC0) {
+        if (shPadGetPress(0, 0x8800800) || shPadGetPress(0, 0x80) > 0xC0) {
             if (D_01F29A58 == row) {
                 row--;
                 side->rot.x = shAngleRegulate(side->rot.x - 1.5707964f);
@@ -186,7 +186,7 @@ s32 func_01F25940(void) {
                 D_01F29A58 = 4.0f;
             }
         }
-        if (func_1D1100(0, 1LL << 53)) {
+        if (shPadGetTrigger(0, 1LL << 53)) {
             if (D_01F29A48 == cube->rot.y && D_01F29A58 == row) {
                 ScreenEffectFadeStart(1, 0.3f);
                 SET_STATE(4);
@@ -203,7 +203,7 @@ s32 func_01F25940(void) {
         }
         break;
     case 0xD:
-        func_11FF20(D_3FF780, 0);
+        playerSetEventFlag4000(D_3FF780, 0);
         vcReturnPreAutoCamWork(1);
         return 1;
     }

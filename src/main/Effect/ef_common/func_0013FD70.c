@@ -5,11 +5,11 @@
 typedef int u128 __attribute__((mode(TI)));
 extern Q D_002D2C90, D_002D2CA0;
 void EFCTGetGiftag(s16, Q *);
-void func_002BCCB8(void *, u128);
-void func_002BCEA8(void *, s32);
-void func_002BCCD0(void *);
+void sceVif1PkOpenGifTag(void *, u128);
+void sceVif1PkAddGsData(void *, s32);
+void sceVif1PkCloseGifTag(void *);
 void SetVertexPkData(void *, s32, s32);
-void func_002BCED0(void *, s32, s32);
+void sceVif1PkAddGsAD(void *, s32, s32);
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x4];
@@ -24,14 +24,14 @@ void EFCTMakePacket(Unk13FD70 *ef, void *pk) {
 
     a = D_002D2C90;
     EFCTGetGiftag(ef->x04, &b);
-    func_002BCCB8(pk, *(u128 *)&a);
-    func_002BCEA8(pk, 0x7C);
-    func_002BCCD0(pk);
-    func_002BCCB8(pk, *(u128 *)&b);
+    sceVif1PkOpenGifTag(pk, *(u128 *)&a);
+    sceVif1PkAddGsData(pk, 0x7C);
+    sceVif1PkCloseGifTag(pk);
+    sceVif1PkOpenGifTag(pk, *(u128 *)&b);
     SetVertexPkData(pk, ef->x54, ef->x10);
-    func_002BCCD0(pk);
+    sceVif1PkCloseGifTag(pk);
     c = D_002D2CA0;
-    func_002BCCB8(pk, *(u128 *)&c);
-    func_002BCED0(pk, 0x4E, 0x3A0001C0);
-    func_002BCCD0(pk);
+    sceVif1PkOpenGifTag(pk, *(u128 *)&c);
+    sceVif1PkAddGsAD(pk, 0x4E, 0x3A0001C0);
+    sceVif1PkCloseGifTag(pk);
 }

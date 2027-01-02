@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __sfvwrite (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib reent.h / stdio.h (layout as used by this executable) */
@@ -40,13 +41,13 @@ typedef struct __sFILE {
 
 extern struct _reent *D_003AE98C; /* _impure_ptr */
 #define _REENT D_003AE98C
-void func_002968A0(struct _reent *); /* __sinit */
+void __sinit(struct _reent *); /* __sinit */
 #define CHECK_INIT(fp) \
   do { \
     if ((fp)->_data == 0) \
       (fp)->_data = _REENT; \
     if (!(fp)->_data->__sdidinit) \
-      func_002968A0 ((fp)->_data); \
+      __sinit ((fp)->_data); \
   } while (0)
 #define __SSTR 0x0200
 #define BUFSIZ 1024
@@ -54,11 +55,10 @@ struct __siov { const void *iov_base; u32 iov_len; };
 struct __suio { struct __siov *uio_iov; s32 uio_iovcnt; s32 uio_resid; };
 s32 fflush(FILE *);                    /* fflush */
 void *memchr(const void *, s32, u32);  /* memchr */
-void *func_00298568(void *, const void *, u32); /* memmove */
+void *memmove(void *, const void *, u32); /* memmove */
 s32 __swsetup(FILE *);                    /* __swsetup */
 #define fflush fflush
 #define memchr memchr
-#define memmove func_00298568
 #define __swsetup __swsetup
 #define cantwrite(fp) \
   ((((fp)->_flags & __SWR) == 0 || (fp)->_bf._base == NULL) && \

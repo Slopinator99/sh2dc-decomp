@@ -5,10 +5,10 @@
 
 f32 shRandF();
 f32 shSway1f(f32, f32);
-s32 func_002C0968();
-s32 func_002C0A28();
-f32 func_002C11F8();
-s32 func_002C1DF0();
+s32 dpadd();
+s32 dpmul();
+f32 dptofp();
+s32 fptodp();
 
 void InitParticleParam(EfctBrokenGlassParticle *arg0) {
     f32 hi;

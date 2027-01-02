@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 utilHeapMalloc();
-s32 func_001EA410();
+s32 wrapPrintf();
 s32 memset();
 extern s32 EfctCtrl;
 
@@ -14,7 +14,7 @@ s32 EfctMalloc(s32 arg0) {
     }
     temp_v0 = utilHeapMalloc(EfctCtrl, arg0);
     if (temp_v0 == 0) {
-        func_001EA410("ef_malloc.c:36> can't allocated.\n");
+        wrapPrintf("ef_malloc.c:36> can't allocated.\n");
     } else {
         memset(temp_v0, 0, arg0);
     }

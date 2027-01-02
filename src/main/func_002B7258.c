@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G8 */
+/* mpegUpdateTemporal: a name of ours, the original name is not known */
 #include "version.h"
 #ifdef VERSION_2001
 #define MPEG_CTX void
 #include "mpeg_2001.h"
-void func_002B7258(void)
+void mpegUpdateTemporal(void)
 {
     if (mpeg_x150 != 3 && mpeg_temporal != mpeg_last) {
         if (mpeg_wrap) {
@@ -22,7 +23,7 @@ void func_002B7258(void)
 }
 #else
 typedef struct { char _0[0x150]; int x150; char _1[0x58]; int x1AC; char _2[0x69C]; int x84C, x850, x854; } C;
-void func_002B7258(C *c, int d)
+void mpegUpdateTemporal(C *c, int d)
 {
     int wrap = 0;
     int last = 0;

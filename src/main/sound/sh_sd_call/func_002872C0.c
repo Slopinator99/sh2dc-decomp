@@ -4,12 +4,12 @@
 s32 sd_se_stop();
 s32 shSdWaitExcl();
 s32 shSdSignalExcl();
-s32 func_002871F0();
+s32 sdIsEnabled();
 
 s32 shSdSeStop(s32 arg0) {
     s32 temp_s0;
 
-    if (func_002871F0() == 0) {
+    if (sdIsEnabled() == 0) {
         return 0;
     }
     shSdWaitExcl();

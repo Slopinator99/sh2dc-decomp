@@ -5,11 +5,11 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-f32 *func_00145A10(EnLOCAL_DATA *);
-f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
-s32 func_00145580(EnLOCAL_DATA *);
+f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, f32 *);
+s32 enemyIsLit(EnLOCAL_DATA *);
 f32 enREDGetFeelRange(void);
-s32 func_00146750(EnLOCAL_DATA *);
+s32 enemyIsOnScreen(EnLOCAL_DATA *);
 f32 enCalcDirection(f32 *, f32 *);
 f32 shAngleRegulate(f32);
 s32 enCheckNoDamageHuman(EnLOCAL_DATA *);
@@ -28,12 +28,12 @@ s32 enREDCanSeePlayer(EnLOCAL_DATA *arg0) {
     register f32 *p;
 
     e = arg0;
-    p = func_00145A10(arg0);
+    p = enemyGetTargetPos(arg0);
     n = D_0058B338;
     t = &e->scp->pos.x;
-    d = func_00149050(e, p, t);
+    d = enemyCheckSightLine(e, p, t);
     if (d >= 0.0f) {
-        if (n > 0 && func_00145580(e)) {
+        if (n > 0 && enemyIsLit(e)) {
             return 1;
         }
         return 0;
@@ -41,7 +41,7 @@ s32 enREDCanSeePlayer(EnLOCAL_DATA *arg0) {
     if (e->p_dist > enREDGetFeelRange()) {
         return 0;
     }
-    if (func_00146750(e) == 0) {
+    if (enemyIsOnScreen(e) == 0) {
         return 1;
     }
     if (e->anim == 1 && e->anim_n < 48000) {

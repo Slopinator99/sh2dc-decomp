@@ -6,12 +6,12 @@
 int enCheckDamage(EnLOCAL_DATA *e);        /* enCheckDamage */
 void enInitPath(float r, void *p);   /* enInitPath */
 int enARMCanSeePlayer(EnLOCAL_DATA *e);
-void func_00223AD0(EnLOCAL_DATA *e, int m);
+void enARMSetAnime(EnLOCAL_DATA *e, int m);
 void enAttackStart(EnLOCAL_DATA *e);       /* enAttackStart */
 void enAttackCheck(EnLOCAL_DATA *e, int n);    /* enAttackCheck */
 void enARMGetMoveSpeed(EnLOCAL_DATA *e);       /* enARMGetMoveSpeed */
 void enMoveAngle(float *ang, float s);    /* enMoveAngle */
-void func_00223690(EnLOCAL_DATA *e);
+void enARMCheckNearPlayer(EnLOCAL_DATA *e);
 
 void enARMCtrlTurn(EnLOCAL_DATA *e) {
     float d;
@@ -32,10 +32,10 @@ void enARMCtrlTurn(EnLOCAL_DATA *e) {
             }
         }
         if (enARMCanSeePlayer(e) == 2) {
-            func_00223AD0(e, 5 - e->u.arm.arm);
+            enARMSetAnime(e, 5 - e->u.arm.arm);
             enAttackStart(e);
         } else {
-            func_00223AD0(e, 3 - e->u.arm.arm);
+            enARMSetAnime(e, 3 - e->u.arm.arm);
         }
         e->slv++;
     }
@@ -53,14 +53,14 @@ void enARMCtrlTurn(EnLOCAL_DATA *e) {
     e->path.markangle = e->path.angle + d;
     enMoveAngle(&e->path.angle, 0.05235988f);
     e->scp->rot.y = e->path.angle;
-    func_00223690(e);
+    enARMCheckNearPlayer(e);
     if (e->anim_n == -1) {
         if (++e->slv < 4) {
             if (enARMCanSeePlayer(e) == 2) {
-                func_00223AD0(e, 5 - e->u.arm.arm);
+                enARMSetAnime(e, 5 - e->u.arm.arm);
                 enAttackStart(e);
             } else {
-                func_00223AD0(e, 3 - e->u.arm.arm);
+                enARMSetAnime(e, 3 - e->u.arm.arm);
             }
         } else {
             e->mlv = 0;

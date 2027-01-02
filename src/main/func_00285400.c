@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* bgCharaGetFreeSlot: a name of ours, the original name is not known */
 /* func_00285680 with its static helpers (it keeps a1 and a3 live across the calls). */
 #include "types.h"
 
 typedef struct { s32 a; s8 pad[12]; } E;
 extern E D_0123509C[]; extern s8 D_012246C0[]; extern s32 D_01234730[];
 #pragma opt_common_subs on
-static s8 *func_00285400(void) {
+static s8 *bgCharaGetFreeSlot(void) {
     s32 i;
 
     for (i = 0; i < 0x64; i++) {
@@ -73,7 +74,7 @@ void func_00285680(s32 a, s8 *b) {
     r = FcGetFileSize();
     e = func_00285550(b, r);
     e->on = 1;
-    e->blk = (s32 *)func_00285400();
+    e->blk = (s32 *)bgCharaGetFreeSlot();
     e->blk[0] = a;
     e->blk[2] = r;
     func_002855A0(e);

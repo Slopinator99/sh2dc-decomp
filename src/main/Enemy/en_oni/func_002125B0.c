@@ -5,18 +5,18 @@
 #include "sub_character.h"
 int enCheckDamage(EnLOCAL_DATA *e);        /* enCheckDamage */
 int enCheckSpray(EnLOCAL_DATA *e);        /* enCheckSpray */
-int func_00213170(EnLOCAL_DATA *e);
+int enONICheckDamageResult(EnLOCAL_DATA *e);
 void enReduceHP(EnLOCAL_DATA *e);       /* enReduceHP */
-void func_00213A60(EnLOCAL_DATA *e, int m);
+void enONISetAnime(EnLOCAL_DATA *e, int m);
 float enCalcDirection(float *a, float *b);    /* enCalcDirection */
 float enONIGetRotSpeed(void);          /* enONIGetRotSpeed */
 void enMoveAngle(float *ang, float s);    /* enMoveAngle */
 void enAttackCheck(EnLOCAL_DATA *e, int n);    /* enAttackCheck */
 void enAttackStart(EnLOCAL_DATA *e);       /* enAttackStart */
-void func_00213AB0(EnLOCAL_DATA *e, int m);
+void enONISetAnimeForce(EnLOCAL_DATA *e, int m);
 int enGetMode(void);            /* enGetMode */
 EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *e);     /* enGetNearOtherEnemy */
-int func_00145DC0(void);
+int enemyGetOneHitMode(void);
 void enInitPath(float r, void *p);   /* enInitPath */
 void enSetTimer(EnLOCAL_DATA *e, int t);    /* enSetTimer */
 int enReduceTimer(EnLOCAL_DATA *e);        /* enReduceTimer */
@@ -32,7 +32,7 @@ void enONICtrlConfuse(EnLOCAL_DATA *e) {
                 e->slv = 0;
             }
         } else {
-            if (func_00213170(e) == 0) {
+            if (enONICheckDamageResult(e) == 0) {
                 e->mlv = 0;
                 e->slv = 0;
             }
@@ -41,7 +41,7 @@ void enONICtrlConfuse(EnLOCAL_DATA *e) {
     }
     if (e->slv == 0) {
         enReduceHP(e);
-        func_00213A60(e, 2);
+        enONISetAnime(e, 2);
         e->slv++;
     }
     if (e->slv >= 4) {
@@ -81,7 +81,7 @@ void enONICtrlConfuse(EnLOCAL_DATA *e) {
                 }
                 if (d < 1250.0f) {
                     enAttackStart(e);
-                    func_00213AB0(e, 3);
+                    enONISetAnimeForce(e, 3);
                     goto done;
                 }
             }
@@ -94,7 +94,7 @@ void enONICtrlConfuse(EnLOCAL_DATA *e) {
     if (e->slv == 1 && (e->anim_n == -1 V2001(|| !(e->anim_loop < 7 - enGetMode()), ))) {
         {
             t = enGetNearOtherEnemy(e);
-            if (t != 0 && func_00145DC0() != 0) {
+            if (t != 0 && enemyGetOneHitMode() != 0) {
                 register float d;
 
                 asm {
@@ -129,7 +129,7 @@ void enONICtrlConfuse(EnLOCAL_DATA *e) {
                     if (d < 1250.0f) {
                         e->u.oni.tp = t;
                         enAttackStart(e);
-                        func_00213A60(e, 3);
+                        enONISetAnime(e, 3);
                         enInitPath(e->scp->rot.y, &e->path.angle);
                         e->slv = 4;
                         goto end;

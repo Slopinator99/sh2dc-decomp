@@ -1,7 +1,8 @@
+/* timeSetFrameCountF: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
-s32 func_002C1C60();
+s32 fptosi();
 extern f32 D_011C18D0;
 extern f32 D_011C18D8;
 extern f32 D_011C18E0;
@@ -9,10 +10,10 @@ extern f32 D_011C18E8;
 extern s32 D_011C18F0;
 extern s32 D_011C18F8;
 
-void func_002068E0(f32 fparg0) {
+void timeSetFrameCountF(f32 fparg0) {
     s32 temp_v0;
 
-    temp_v0 = func_002C1C60();
+    temp_v0 = fptosi();
     D_011C18F8 = temp_v0;
     D_011C18F0 = temp_v0;
     D_011C18E8 = fparg0;

@@ -9,8 +9,8 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4;
 typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
 typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x14]; f32 x60; s8 p64[0x38]; f32 dist; s8 pA0[0x30]; f32 xD0[4]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
-s32 enCheckDamage(En *); s32 func_001515F0(En *); s32 enGetMode(void); void enSetTimer(En *, s32); s32 enReduceTimer(En *); void enAttackStart(En *); void enInitPath(f32 *, f32); f32 *func_00145A10(En *); f32 enGetPlayerDirection(En *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(En *); s32 enCheckPlayerCondition(En *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(En *, f32); void enAttackCheck(En *, u8); void enSetNewSize(En *, f32, f32, f32, f32); void enFlagSetCritical(En *); void enFlagResetCritical(En *); s32 enSetPath(En *, f32 *, f32 *);
-void func_00151C90(En *, s32); void func_00151CE0(En *, s32); s32 enEDBGetNearMeat(En *); s32 enEDBCheckArriveCorner(En *); s32 enEDBCheckMark(En *, s32); void enEDBSetMark(En *, s32); s32 func_00151A60(En *, f32); void enEDBGetSpeed(En *); void enEDBGetHoldSpeed(En *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(En *); void enEDBAddAfford(En *); f32 enCheckPath(En *, f32 *, f32 *); void enEDBAutoRecovery(En *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 func_00151C50(En *);
+s32 enCheckDamage(En *); s32 enEDBCheckDamage(En *); s32 enGetMode(void); void enSetTimer(En *, s32); s32 enReduceTimer(En *); void enAttackStart(En *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(En *); f32 enGetPlayerDirection(En *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(En *); s32 enCheckPlayerCondition(En *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(En *, f32); void enAttackCheck(En *, u8); void enSetNewSize(En *, f32, f32, f32, f32); void enFlagSetCritical(En *); void enFlagResetCritical(En *); s32 enSetPath(En *, f32 *, f32 *);
+void enEDBSetAnime(En *, s32); void enEDBSetAnimeForce(En *, s32); s32 enEDBGetNearMeat(En *); s32 enEDBCheckArriveCorner(En *); s32 enEDBCheckMark(En *, s32); void enEDBSetMark(En *, s32); s32 enEDBCheckAttackStart(En *, f32); void enEDBGetSpeed(En *); void enEDBGetHoldSpeed(En *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(En *); void enEDBAddAfford(En *); f32 enCheckPath(En *, f32 *, f32 *); void enEDBAutoRecovery(En *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(En *);
 #define SPOS ((f32 *)((s32)dp->scp + 0x20))
 #define ST(a, s) dp->act = a; dp->sub = s;
 #define XDC (dp->pA0[0x3C])
@@ -23,7 +23,7 @@ void func_00151C90(En *, s32); void func_00151CE0(En *, s32); s32 enEDBGetNearMe
 #define X40 ((f32 *)&dp->p2C[0x14])
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
 #define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->ry)
-void enFlagSetRotFloor(En *); void enResetDamage(En *); s32 enCheckSpray(En *); void enFlagSetLieDown(En *); s32 enCheckDeath(En *); void enSetBlur(); void enFlagResetMoved(En *); s32 enCheckAimedByHuman(En *); s32 enCheckInstantDeath(En *); void func_001459D0(En *); void enAnimePause(En *); void enReduceHP(En *); void enSetHitBack(En *); s32 enCheckFinishedByHuman(En *); void enFlagResetRotFloor(En *); void enFlagResetLieDown(En *); void enFlagSetNoDamage(En *); void enFlagResetNoDamage(En *); void enAddHP(En *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
+void enFlagSetRotFloor(En *); void enResetDamage(En *); s32 enCheckSpray(En *); void enFlagSetLieDown(En *); s32 enCheckDeath(En *); void enSetBlur(); void enFlagResetMoved(En *); s32 enCheckAimedByHuman(En *); s32 enCheckInstantDeath(En *); void enemyCountKill(En *); void enAnimePause(En *); void enReduceHP(En *); void enSetHitBack(En *); s32 enCheckFinishedByHuman(En *); void enFlagResetRotFloor(En *); void enFlagResetLieDown(En *); void enFlagSetNoDamage(En *); void enFlagResetNoDamage(En *); void enAddHP(En *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
 #define X60 dp->x60
 #ifdef VERSION_2001
@@ -108,7 +108,7 @@ static inline f32 dist3(register f32 *a, register f32 *b) {
     return r;
 }
 #endif
-f32 shGetDT(void); void func_001697E0(En *, s32); s32 func_001693A0(En *); f32 shSway1f(f32, f32); void enSCUSoundCrawlInit(En *); void enSCUSoundCrawl(En *); s32 func_001695A0(En *); s32 func_00144B00(En *); s32 func_00146750(En *); s32 func_001693F0(En *); f32 enSCUGetRotSpeed(); f32 func_00169E20(En *); void enSCUAutoRecovery(En *); extern s32 D_0058B2DC;
+f32 shGetDT(void); void enSCUSetAnime(En *, s32); s32 enSCUUpdateSight(En *); f32 shSway1f(f32, f32); void enSCUSoundCrawlInit(En *); void enSCUSoundCrawl(En *); s32 enSCUCheckCeiling(En *); s32 enemyGetFloorLimit(En *); s32 enemyIsOnScreen(En *); s32 enSCUCheckAmbushBox(En *); f32 enSCUGetRotSpeed(); f32 enSCUGetCrawlSpeed(En *); void enSCUAutoRecovery(En *); extern s32 D_0058B2DC;
 static inline void vadd(register f32 *b, register f32 *d, register f32 *a) {
     asm {
         .set noreorder
@@ -133,7 +133,7 @@ static inline s32 ftoi(register f32 x) {
 #define E8 (*(f32 *)&dp->pE4[4])
 #define SA (*(s8 *)&dp->uA)
 #define TM(v) { f32 r = rr(-0.5f, 0.5f); f32 q = 1.0f + r; enSetTimer(dp, ftoi(v * q)); }
-#define DEAD XF(0x16C) = 0.0f; XF(0x164) = 0.0f; func_001459D0(dp); ST(11, 0)
+#define DEAD XF(0x16C) = 0.0f; XF(0x164) = 0.0f; enemyCountKill(dp); ST(11, 0)
 #define TMU(v) { f32 y_ = 0.5f; f32 r = shSway1f(-0.5f, y_); f32 q = 1.0f + r; enSetTimer(dp, ftoi(v * q)); }
 #define AIM { f32 r = rr(-1.5707964f, 0.5f); f32 t = dp->scp->ry + r; f32 k = 1000.0f; shSinCosV_Scale(vec, t, k); } { f32 *q = SPOS; f32 *w = XD0; f32 *e = vec; vadd(e, w, q); }
 #define HURT if (enGetMode() == 0 && !(dp->u4 & 8)) { E8 -= shGetDT(); }
@@ -151,16 +151,16 @@ void enSCUCtrlCrawl(En *dp) {
             enResetDamage(dp);
         } else if (enCheckSpray(dp)) {
             enReduceHP(dp);
-            func_001697E0(dp, 0x18);
+            enSCUSetAnime(dp, 0x18);
             enSetTimer(dp, 180);
             dp->sub = 6;
         } else {
             dp->u4 &= ~8;
             enReduceHP(dp);
-            func_001697E0(dp, 0x1A);
+            enSCUSetAnime(dp, 0x1A);
             enSetHitBack(dp);
             if (enCheckInstantDeath(dp)) {
-                func_001459D0(dp);
+                enemyCountKill(dp);
                 ST(11, 0)
                 return;
             }
@@ -168,11 +168,11 @@ void enSCUCtrlCrawl(En *dp) {
             enSetTimer(dp, 10);
         }
     }
-    t = func_001693A0(dp);
+    t = enSCUUpdateSight(dp);
     switch (dp->sub) {
     case -1:
         enFlagSetNoDamage(dp);
-        func_001697E0(dp, 0x1D);
+        enSCUSetAnime(dp, 0x1D);
 #if (defined(VERSION_2001)) && !defined(VERSION_SAIGO)
         { f32 a = 225.0f; f32 b = 200.0f; f32 c = 100.0f; enSetNewSize(dp, a, b, c, 200.0f); }
 #else
@@ -190,7 +190,7 @@ void enSCUCtrlCrawl(En *dp) {
         }
         break;
     case 0:
-        func_001697E0(dp, 0x1C);
+        enSCUSetAnime(dp, 0x1C);
         if (!(dp->u4 & 0x10) && *(f32 *)((s32)dp + 0x50) < *(f32 *)((s32)dp + 0x54)) {
             enFlagSetLieDown(dp);
         } else {
@@ -230,12 +230,12 @@ void enSCUCtrlCrawl(En *dp) {
             break;
         }
         if (enReduceTimer(dp) <= 0) {
-            if ((dp->u4 & 0x10) V2001N(&& !(dp->u4 & 0x20), ) && dp->dist < 2000.0f && !func_001695A0(dp) && (!func_00144B00(dp) || func_00146750(dp))) {
-                if (func_00144B00(dp)) {
+            if ((dp->u4 & 0x10) V2001N(&& !(dp->u4 & 0x20), ) && dp->dist < 2000.0f && !enSCUCheckCeiling(dp) && (!enemyGetFloorLimit(dp) || enemyIsOnScreen(dp))) {
+                if (enemyGetFloorLimit(dp)) {
                     *(s32 *)&dp->pE4[0] = 0;
                     enSCUSoundCrawl(dp);
                 }
-                func_001697E0(dp, 0x16);
+                enSCUSetAnime(dp, 0x16);
                 dp->u4 &= ~0x18;
                 enFlagResetRotFloor(dp);
                 enFlagResetLieDown(dp);
@@ -244,13 +244,13 @@ void enSCUCtrlCrawl(En *dp) {
                 dp->sub = 2;
                 break;
             }
-            if ((t == 3 || shRandF() < 0.02f || func_001693F0(dp)) && !(dp->u4 & 0x10) V2001N(&& !(dp->u4 & 0x20), ) && dp->u4 != -1 && !func_001695A0(dp)) {
+            if ((t == 3 || shRandF() < 0.02f || enSCUCheckAmbushBox(dp)) && !(dp->u4 & 0x10) V2001N(&& !(dp->u4 & 0x20), ) && dp->u4 != -1 && !enSCUCheckCeiling(dp)) {
                 if (E8 <= 0.0f) {
-                    func_001697E0(dp, 0x1A);
+                    enSCUSetAnime(dp, 0x1A);
                     DEAD
                     break;
                 }
-                func_001697E0(dp, 0x16);
+                enSCUSetAnime(dp, 0x16);
                 enFlagResetRotFloor(dp);
                 enFlagResetLieDown(dp);
                 enFlagSetNoDamage(dp);
@@ -260,13 +260,13 @@ void enSCUCtrlCrawl(En *dp) {
                 break;
             }
             if (shRandF() < 0.1f) {
-                func_001697E0(dp, 0x18);
+                enSCUSetAnime(dp, 0x18);
                 SAIGO(TM, TMU)(180.0f)
                 dp->sub = 4;
                 break;
             }
             if (E8 <= 0.0f) {
-                func_001697E0(dp, 0x1A);
+                enSCUSetAnime(dp, 0x1A);
                 DEAD
                 break;
             }
@@ -277,7 +277,7 @@ void enSCUCtrlCrawl(En *dp) {
             enAddHP(dp, 10.0f);
             break;
         }
-        if (!(dp->flags & 0x200) && dist3(V2001(dp->scp->pos, dp->scp), func_00145A10(dp)) < 600.0f) {
+        if (!(dp->flags & 0x200) && dist3(V2001(dp->scp->pos, dp->scp), enemyGetTargetPos(dp)) < 600.0f) {
             dp->u28 = enGetPlayerDirection(dp);
         } else if (enSetPath(dp, XD0, SPOS)) {
             shSinCosV_Scale(vec, dp->u28, 1000.0f);
@@ -285,13 +285,13 @@ void enSCUCtrlCrawl(En *dp) {
             *(s16 *)&dp->p2C[6] = 0;
         }
         enMoveAngle(&dp->ang, enSCUGetRotSpeed());
-        { f32 v = func_00169E20(dp); f32 q = dp->scp->ry = dp->ang; shSinCosV_Scale(X40, q, v); }
+        { f32 v = enSCUGetCrawlSpeed(dp); f32 q = dp->scp->ry = dp->ang; shSinCosV_Scale(X40, q, v); }
         break;
     case 2:
         if (dp->time == -1) {
             enResetDamage(dp);
             enFlagResetNoDamage(dp);
-            if (func_001693A0(dp) <= 0) {
+            if (enSCUUpdateSight(dp) <= 0) {
                 ST(1, 0)
             } else {
                 ST(2, 0)
@@ -305,17 +305,17 @@ void enSCUCtrlCrawl(En *dp) {
     case 3:
         HURT
         if (enReduceTimer(dp) <= 0 && !enCheckFinishedByHuman(dp)) {
-            if ((t >= 2 || XF(0x164) == XF(0x168)) && dp->u4 != -1 && !(dp->u4 & 0x10) V2001N(&& !(dp->u4 & 0x20), ) && !func_001695A0(dp)) {
+            if ((t >= 2 || XF(0x164) == XF(0x168)) && dp->u4 != -1 && !(dp->u4 & 0x10) V2001N(&& !(dp->u4 & 0x20), ) && !enSCUCheckCeiling(dp)) {
                 dp->u4 &= ~8;
                 if (enCheckFinishedByHuman(dp)) {
                     break;
                 }
                 if (enGetMode() == 0) {
-                    func_001697E0(dp, 0x1A);
+                    enSCUSetAnime(dp, 0x1A);
                     DEAD
                     break;
                 }
-                func_001697E0(dp, 0x16);
+                enSCUSetAnime(dp, 0x16);
                 enFlagResetRotFloor(dp);
                 enFlagSetNoDamage(dp);
                 enFlagResetLieDown(dp);
@@ -331,7 +331,7 @@ void enSCUCtrlCrawl(En *dp) {
                 break;
             }
             if (shRandF() < 0.1f) {
-                func_001697E0(dp, 0x18);
+                enSCUSetAnime(dp, 0x18);
                 TM(120.0f)
                 dp->sub = 4;
                 break;
@@ -347,7 +347,7 @@ void enSCUCtrlCrawl(En *dp) {
                 dp->sub = 0;
                 break;
             }
-            func_001697E0(dp, 0x1A);
+            enSCUSetAnime(dp, 0x1A);
             if (E8 <= 0.0f) {
                 DEAD
                 break;
@@ -368,7 +368,7 @@ void enSCUCtrlCrawl(En *dp) {
         break;
     case 6:
         if (enReduceTimer(dp) <= 0) {
-            func_001697E0(dp, 0x1A);
+            enSCUSetAnime(dp, 0x1A);
             TM(180.0f)
             dp->sub = 3;
         }

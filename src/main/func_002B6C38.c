@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegNextStartCode: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -14,6 +15,6 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
-void func_002B6620(MPEG_T);
-void func_002B6C38(MPEG_P) { u32 n; func_002B6620(MPEG_A); n = -(V(0x10002020) & 7) & 7; if (n) func_002B69F8(MPEG_A_ n); while (func_002B68F0(MPEG_A_ 24) != 1) func_002B69F8(MPEG_A_ 8); }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(MPEG_H); n = 0; } }
+void mpegIpuWait(MPEG_T);
+void mpegNextStartCode(MPEG_P) { u32 n; mpegIpuWait(MPEG_A); n = -(V(0x10002020) & 7) & 7; if (n) mpegSkipBits(MPEG_A_ n); while (mpegPeekBits(MPEG_A_ 24) != 1) mpegSkipBits(MPEG_A_ 8); }

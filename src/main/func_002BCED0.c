@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceVif1PkAddGsAD (libpkt): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-void func_002BCED0(s32 **pp, s32 a1, s64 x) {
+void sceVif1PkAddGsAD(s32 **pp, s32 a1, s64 x) {
     s32 *p = *pp;
 
     *p++ = (s32)x;

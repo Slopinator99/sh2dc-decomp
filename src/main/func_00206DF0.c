@@ -1,3 +1,4 @@
+/* mariaSetHpByLevel: a name of ours, the original name is not known */
 #include "types.h"
 
 extern s8 D_011C1BD0;
@@ -15,7 +16,7 @@ extern s32 D_011C1C80;
 extern s32 D_011C1C88;
 extern u8 D_01236254;
 
-void func_00206DF0(void) {
+void mariaSetHpByLevel(void) {
     switch (D_01236254) {
     case 0:
     case 1:

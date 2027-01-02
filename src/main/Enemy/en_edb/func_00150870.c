@@ -7,14 +7,14 @@ s32 enReduceHP();
 s32 enCheckDamage();
 s32 enCheckSpray();
 s32 enCheckDeath();
-s32 func_001459D0();
+s32 enemyCountKill();
 s32 enGetPlayerWeapon();
-s32 func_00145DC0();
+s32 enemyGetOneHitMode();
 s32 enFlagResetCritical();
 void enSoundCall(int, void *, f32);
 s32 enSoundStop();
 s32 enEDBGetDamageMotion();
-s32 func_00151CE0();
+s32 enEDBSetAnimeForce();
 
 void enEDBCtrlDamage(EnLOCAL_DATA *dp, s32 state) {
     s32 r;
@@ -22,11 +22,11 @@ void enEDBCtrlDamage(EnLOCAL_DATA *dp, s32 state) {
 
     switch (state = dp->slv) {
     case 0:
-        if ((dp->sslv == 0) && (enCheckSpray() != 0) && (func_00145DC0() != 0)) {
+        if ((dp->sslv == 0) && (enCheckSpray() != 0) && (enemyGetOneHitMode() != 0)) {
             { dp->mlv = 8; dp->slv = 0; };
             return;
         }
-        func_00151CE0(dp, enEDBGetDamageMotion(dp));
+        enEDBSetAnimeForce(dp, enEDBGetDamageMotion(dp));
         if (dp->endurance <= 0.0f) {
             dp->endurance = dp->endurance_max;
         }
@@ -45,7 +45,7 @@ void enEDBCtrlDamage(EnLOCAL_DATA *dp, s32 state) {
             enSoundStop(0x471E);
             one = 1.0f;
             enSoundCall(0x471F, (s8 *)dp->scp + 0x20, one);
-            func_001459D0(dp);
+            enemyCountKill(dp);
             { dp->mlv = 9; dp->slv = 0; };
             return;
         }

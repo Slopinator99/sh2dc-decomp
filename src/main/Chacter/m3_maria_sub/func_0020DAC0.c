@@ -1,6 +1,6 @@
 /* GetMariaPartsWorldMatrix (src/Chacter/m3_maria_sub.c, beta debug symbols, exact) */
 extern char *pmaria_sub_status_flag;
-void func_002BDBB8();
+void sceVu0MulMatrix();
 
 void GetMariaPartsWorldMatrix(int a0, unsigned a1) {
     unsigned i;
@@ -13,5 +13,5 @@ void GetMariaPartsWorldMatrix(int a0, unsigned a1) {
         q = (int *)*q;
         i++;
     }
-    func_002BDBB8(a0, p + 0x60, (char *)q + 0x10);
+    sceVu0MulMatrix(a0, p + 0x60, (char *)q + 0x10);
 }

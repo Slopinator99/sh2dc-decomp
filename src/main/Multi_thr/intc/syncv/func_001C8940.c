@@ -4,7 +4,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 
-s32 func_001E9FC0(s32);
+s32 shSemaWakeAllI(s32);
 static inline void exitHandler(void) {
     asm {
         sync
@@ -13,7 +13,7 @@ static inline void exitHandler(void) {
 }
 
 s32 shSyncVHandler2(s32 a, s32 b) {
-    func_001E9FC0(b);
+    shSemaWakeAllI(b);
     exitHandler();
     return 1;
 }

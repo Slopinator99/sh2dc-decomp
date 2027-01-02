@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowIsRoomOff: a name of ours, the original name is not known */
 #include "version.h"
 #include "sub_character.h"
 /* Shadow-enable check per stage/room (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
@@ -6,7 +7,7 @@ void vwGetViewPosition(float *v);       /* vwGetViewPosition */
 void shCharacterGetGroundInfoForShadow(float *n, float *g, float *h, int a, int b);   /* shCharacterGetGroundInfoForShadow */
 int shBattleHuggedHuman(void);            /* shBattleHuggedHuman */
 
-int func_00275D70(SubCharacter *c, int stage, int room) {
+int shadowIsRoomOff(SubCharacter *c, int stage, int room) {
     float v[4];
     float n[4];
     float g[4];

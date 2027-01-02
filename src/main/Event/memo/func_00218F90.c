@@ -22,8 +22,8 @@ extern int D_011F1EB0;
 extern int D_011F1EA8;
 extern int data_pic_etc_p_memo_tex;
 extern char D_011C1E80[];
-int func_001D1100(int port, unsigned long long mask);
-int func_001D1160(int port, int mask);
+int shPadGetTrigger(int port, unsigned long long mask);
+int shPadGetRepeat(int port, int mask);
 void MemoPictureBaseDraw(int a);                  /* MemoPictureBaseDraw */
 void fontClear(void);                   /* fontClear */
 void fontPrintStrNum(char *f, unsigned short n, int x, int y);   /* fontPrintStrNum */
@@ -48,19 +48,19 @@ void MemoSelect(void) {
             n++;
         }
     }
-    if (func_001D1100(0, 0x10000000000000LL) != 0) {
+    if (shPadGetTrigger(0, 0x10000000000000LL) != 0) {
         D_01101B8C = 2;
         D_01101B90 = 0;
         D_01101B94 = 0;
         D_01101B98 = 0;
         D_01101B9C = 0;
-    } else if (func_001D1100(0, 0x20000000000000LL) != 0) {
+    } else if (shPadGetTrigger(0, 0x20000000000000LL) != 0) {
         D_01101B8C = 3;
         D_01101B90 = 0;
         D_01101B94 = 0;
         D_01101B98 = 0;
         D_01101B9C = 0;
-    } else if (func_001D1160(0, 0x4400400) != 0) {
+    } else if (shPadGetRepeat(0, 0x4400400) != 0) {
         D_011F1EB0--;
         if (D_011F1EB0 < 0) {
             D_011F1EB0 = n - 1;
@@ -69,7 +69,7 @@ void MemoSelect(void) {
         if (D_011F1EA8 > 3) {
             D_011F1EA8 = 3;
         }
-    } else if (func_001D1160(0, 0x8800800) != 0) {
+    } else if (shPadGetRepeat(0, 0x8800800) != 0) {
         D_011F1EB0++;
         if (D_011F1EB0 >= n) {
             D_011F1EB0 = 0;

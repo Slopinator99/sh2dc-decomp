@@ -1,10 +1,11 @@
+/* gameStartFadeIn: a name of ours, the original name is not known */
 
 
 void ScreenEffectFadeStart(int type, float time);
 extern int D_011C1520;
 extern int D_011C1524;
 
-void func_001EDAB0(void) {
+void gameStartFadeIn(void) {
     switch (D_011C1524) {
     case 2:
     case 3:

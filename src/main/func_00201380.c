@@ -1,3 +1,4 @@
+/* optionKeySave: a name of ours, the original name is not known */
 
 typedef struct B96
 {
@@ -5,7 +6,7 @@ typedef struct B96
 } B96;
 extern B96 D_011C1830;
 extern B96 D_01180070;
-void func_00201380(void)
+void optionKeySave(void)
 {
   B96 *new_var;
   B96 *new_var2;

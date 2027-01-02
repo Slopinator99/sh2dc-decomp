@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceScfGetDateNotation (libscf): named after the public Sony SDK function that does the same */
 #include "types.h"
 #include "version.h"
 #include "scf_2001.h"
@@ -10,6 +11,6 @@ struct Sd { s32 x0; void *(*func)(s32, s32, s32); s32 buf; s32 size; void *(*cfu
 struct Qd { s32 id, act; Sd *x8, *start, *end; };
 typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
 typedef struct { s32 src, dest, size, attr; } Dma;
-Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
+Pkt *sifRpcGetNextPacket(void *); Pkt *sifRpcGetPacket(void *); Pkt *sifRpcGetPacketByIndex(void *, s32); Sd *sifRpcFindServer(s32, void *);
 extern s32 D_01F1FB80[];
-typedef u8 C2; int func_002BCFA0(void); void GetOsdConfigParam(void *); int func_002A9330(void *, int, int); extern u8 D_003B22DB; int func_002BD130(void) { struct { u32 a; u8 b; } s; int r; if (func_002BCFA0()) r = D_003B22DB; else { GetOsdConfigParam(&s.a); if (((s.a >> 13) & 7) == 0) r = 0; else { func_002A9330(&s.b, 1, 1); r = (s.b >> 6) & 3; SCF_PRINT(scf_print_format, r) } } return r; }
+typedef u8 C2; int scfIsTestTool(void); void GetOsdConfigParam(void *); int GetOsdConfigParam2(void *, int, int); extern u8 D_003B22DB; int sceScfGetDateNotation(void) { struct { u32 a; u8 b; } s; int r; if (scfIsTestTool()) r = D_003B22DB; else { GetOsdConfigParam(&s.a); if (((s.a >> 13) & 7) == 0) r = 0; else { GetOsdConfigParam2(&s.b, 1, 1); r = (s.b >> 6) & 3; SCF_PRINT(scf_print_format, r) } } return r; }

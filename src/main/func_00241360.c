@@ -1,5 +1,6 @@
+/* drawEnvIsSubScenario: a name of ours, the original name is not known */
 extern unsigned char D_0123626C;
 
-int func_00241360(void) {
+int drawEnvIsSubScenario(void) {
     return D_0123626C == 1;
 }

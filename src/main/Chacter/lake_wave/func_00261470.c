@@ -4,7 +4,7 @@
 #include "sh2_types.h"
 
 extern _shLakeWaveInfo D_0120D750[]; extern s32 D_0120D740, D_0120D8E0; extern f32 D_003C9260[4];
-f32 shGetDT(void); f32 sinf(f32); f32 sqrtf(f32); f32 fabsf(f32); f32 func_002A4190(f32); f32 atan2f(f32, f32);
+f32 shGetDT(void); f32 sinf(f32); f32 sqrtf(f32); f32 fabsf(f32); f32 cosf(f32); f32 atan2f(f32, f32);
 static inline void chk(s32 i) {
     i >= 0 && i < 20;
 }
@@ -42,7 +42,7 @@ _shLakeWaveInfo *mizTestLakeWaveMain(SubCharacter *scp) {
         if (D_0120D750[i].distance[0] - D_0120D750[i].distance[1] < dist && dist <= D_0120D750[i].distance[0] + D_0120D750[i].distance[1]) {
             ang = 3.1415927f * (fabsf(D_0120D750[i].distance[0] - dist) / D_0120D750[i].distance[1]);
             a = D_0120D750[i].energy;
-            D_0120D750[i].distance[0] = a + a * func_002A4190(ang);
+            D_0120D750[i].distance[0] = a + a * cosf(ang);
             D_0120D750[i].distance[1] = atan2f(px, pz);
             D_0120D8E0++;
             chk(D_0120D740);

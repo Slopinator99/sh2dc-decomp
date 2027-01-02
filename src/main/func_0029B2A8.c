@@ -1,9 +1,10 @@
+/* strchr (newlib): named after the public library source */
 /* strchr: hand-written assembly in the original library (newlib, libc/machine/r5900/strchr.S, by Jeff Johnston).
    No compiler produces it, so it is kept as assembly.
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.
    Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is
    preserved. */
-asm void func_0029B2A8(void) {
+asm void strchr(void) {
     .set noreorder
     andi v0, a0, 0x7
     bnez v0, L0029B418

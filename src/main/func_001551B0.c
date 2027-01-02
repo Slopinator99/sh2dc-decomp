@@ -1,10 +1,11 @@
 /* CFLAGS: -O0 */
+/* insectDrawPolygon: a name of ours, the original name is not known */
 #include "saigo_as_2001.h"
 #include "version.h"
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_010F6D50[];
-void func_00153F50(void);
-void func_00155680(void);
+void insectPackXYZ(void);
+void insectPackColor(void);
 void shRotMatrixX(void);
 void shRotMatrixY(void);
 void shRotMatrixZ(void);
@@ -12,8 +13,8 @@ void spkOpenDGiftag(void);
 void spkCloseGiftag(void);
 void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(void);
 void HH_ClassWrapper_SpotLight_ColorRatio_Calculator(void);
-void func_002BDDF0(void);
-asm void func_001551B0(void) {
+void sceVu0ScaleVector(void);
+asm void insectDrawPolygon(void) {
     addiu $sp, $sp, V2001(-416, -400)
 #ifndef VERSION_2001
     sq $ra, 0x50($sp)
@@ -291,7 +292,7 @@ asm void func_001551B0(void) {
     addiu $a0, $sp, V2001(0x150, 0x140)
     .word 0x3C02002D /* lui $v0, %hi(D_002D6C30) */
     .word 0x24456C30 /* addiu $a1, $v0, %lo(D_002D6C30) */
-    jal func_002BDDF0
+    jal sceVu0ScaleVector
     nop
     addiu $a0, $sp, V2001(0x160, 0x150)
     addiu $a1, $sp, V2001(0x170, 0x160)
@@ -472,7 +473,7 @@ asm void func_001551B0(void) {
     paddub $a2, $s3, $zero
     addiu $a3, $zero, 0x80
     lwc1 $f12, 0x140($t0)
-    jal func_00155680
+    jal insectPackColor
 #else
     sd $a2, 0x0($a0)
     lw $t6, 0x130($a1)
@@ -511,7 +512,7 @@ asm void func_001551B0(void) {
     addu $v0, $v0, $sp
 #ifndef VERSION_2001
     addiu $a0, $v0, 0x60
-    jal func_00153F50
+    jal insectPackXYZ
     nop
 #else
     addiu $v0, $v0, 0x50

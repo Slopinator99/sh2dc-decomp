@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* cameraUpdateDeadTimers: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 
 SubCharacter *shCameraGetNearTarget(s32, s32);
 f32 shGetDT(void);
-void func_0019D2D0(void)
+void cameraUpdateDeadTimers(void)
 {
   SubCharacter *e;
   s32 i;

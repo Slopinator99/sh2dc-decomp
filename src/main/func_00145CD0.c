@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* enemyIsPlayerSwinging: a name of ours, the original name is not known */
 #include "types.h"
 
 extern s32 D_003FF800;
 extern u8 D_003FFCAC;
 extern u16 D_003FFCC2;
 
-s32 func_00145CD0(void) {
+s32 enemyIsPlayerSwinging(void) {
     s32 a = D_003FFCAC;
     s32 m = D_003FFCC2;
 

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* playerSetLowerAnime: a name of ours, the original name is not known */
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
@@ -6,13 +7,13 @@ typedef float f32; typedef double f64;
 typedef struct { u8 p[12]; } An; typedef struct { u8 p0[0x130]; u16 x130; u8 p1[0xE]; s32 x140; u8 p2[0x154]; s32 x298; u8 p3[0x15]; s8 x2B1; u8 p4[2]; u16 *x2B4; } Sc;
 extern Sc *D_003FF780; extern u32 D_003FF80C, dt, D_003FFC1C; extern s32 D_002D1E50, D_003FF8C0, D_003FF900, D_003FFC94, D_003FFC98;
 extern u8 D_003FF7F1, D_003FFCAC, D_003FF7F9, D_003FFCA7, D_003FFCAB, D_003FFC51, D_003FFC53, D_003FFCB2, D_003FFC55, D_003FFC56, D_003FFCB9, D_003FFCAA, D_003FFCBA, D_003FFCBB, D_003FFCB7, D_003FF7FC, D_003FF7FA, D_003FF7FB; extern s8 D_003FFCB6; extern u16 D_003FFCAE, D_003FFCB0, D_003FFCC0;
-void james_anim_set(An *, s32, s32); An *func_0010B990(s32); u16 *shCharacterAnimeGetInfo_(Sc *, s32); void player_flg_on(u32 *, u32); void player_flg_off(u32 *, u32); s32 l_anime_flg_on(s32); s32 shRandI(void);
+void james_anim_set(An *, s32, s32); An *playerFindAnimeInfo(s32); u16 *shCharacterAnimeGetInfo_(Sc *, s32); void player_flg_on(u32 *, u32); void player_flg_off(u32 *, u32); s32 l_anime_flg_on(s32); s32 shRandI(void);
 extern An D_003BFCE0[], D_003BFE80[], D_003BFF10[], D_003BFFE0[], D_003C0020[], D_003C00F0[], D_003C0280[], D_003C0410[], D_003C04E0[], D_003C0600[], D_003C0690[];
 static inline An *an_64(s32 n) { return &D_003BFCE0[n - 0x64]; }
 static inline An *an_1F4(s32 n) { return &D_003C0020[n - 0x1F4]; }
 static inline s32 rn(void) { return shRandI() % 3 + 0x73; }
 static inline s32 ix(s32 n) { return n - 0x64; }
-void func_0010E870(void) {
+void playerSetLowerAnime(void) {
     Sc *sc; s32 no; An *anim; u16 *p; s32 pr; s32 ok;
     sc = D_003FF780; p = shCharacterAnimeGetInfo_(sc, 2);
     if (!l_anime_flg_on(2) && (D_003FF7F1 != D_002D1E50 || l_anime_flg_on(0x40))) {
@@ -60,8 +61,8 @@ void func_0010E870(void) {
     case 29: {  if (D_003FFCB2 == 7) no = 0x85; else if (D_003FFCAC == 8) no = 0x85; else no = 0x84; player_flg_on(&D_003FF80C, 2); anim = &D_003BFCE0[no - 0x64]; james_anim_set(anim, 2, 4); } break;
     case 17: {  switch (D_003FF7F9) { case 12: case 13: case 14: no = 0x80; break; case 16: no = 0x81; break; case 15: no = 0x82; break; } player_flg_on(&D_003FF80C, 2); anim = &D_003BFCE0[no - 0x64]; james_anim_set(anim, 2, 4); } break;
     case 24: {  anim = &D_003BFCE0[D_003FFCAA + 11]; james_anim_set(anim, 2, 4); player_flg_on(&D_003FF80C, 2); } break;
-    case 25: {  switch (D_003FFCBA) { case 0: case 1: no = D_003FFCC0; break; case 2: switch (D_003FF780->x130) { case V2001(53, 47): case V2001(54, 48): no = 0x4E3E; break; case V2001(60, 54): case V2001(61, 55): no = 0x4E47; break; case V2001(63, 57): case V2001(64, 58): if (D_003FFCBB) no = 0x4E4F; else no = 0x4E4B; break; case V2001(65, 59): case V2001(66, 60): no = 0x4E56; break; case V2001(68, 62): case V2001(69, 63): no = (s16)(shRandI() & 1 ? 0x4E54 : 0x4E55); break; } break; case 3: case 4: switch (D_003FF780->x130) { case V2001(54, 48): case V2001(53, 47): no = (s16)(D_003FFCB7 ? 0x4E3F : 0x4E40); break; case V2001(61, 55): case V2001(60, 54): no = (s16)(D_003FFCB7 ? 0x4E48 : 0x4E49); break; case V2001(64, 58): case V2001(63, 57): if (D_003FFCB7) { if (D_003FFCBB) no = 0x4E51; else no = 0x4E4D; } else { if (D_003FFCBB) no = 0x4E50; else no = 0x4E4C; } break; case V2001(66, 60): case V2001(65, 59): no = (s16)(D_003FFCB7 ? 0x4E57 : 0x4E59); break; case V2001(68, 62): case V2001(69, 63): no = (s16)(D_003FFCB7 ? 0x4E27 : 0x4E53); break; } break; } anim = func_0010B990(no); james_anim_set(anim, 2, 2); } break;
-    case 31: { s32 t; { s32 k; if (D_003FF7FC) { switch (D_003FF7FA) { case 0: t = 0x65; k = 4; break; case 1: t = 0x68; k = (s8)(D_003FF7FB == 2 ? 10 : 4); break; case 2: t = 0x6B; k = (s8)(D_003FF7FB == 1 ? 10 : 4); break; } if (k == 4) player_flg_on(&D_003FF80C, 2); else player_flg_on(&D_003FF80C, 4); anim = &D_003BFCE0[t - 0x64]; D_003FFC1C = t; } else { t = D_003FFC1C & 0x7FFFFFFF; if (D_003FFC1C & 0x80000000) k = 2; else { k = 4; player_flg_on(&D_003FF80C, 2); } if (t == 0x65) anim = &D_003BFCE0[t - 0x64]; else anim = func_0010B990(t); } james_anim_set(anim, 2, k); } } break;
+    case 25: {  switch (D_003FFCBA) { case 0: case 1: no = D_003FFCC0; break; case 2: switch (D_003FF780->x130) { case V2001(53, 47): case V2001(54, 48): no = 0x4E3E; break; case V2001(60, 54): case V2001(61, 55): no = 0x4E47; break; case V2001(63, 57): case V2001(64, 58): if (D_003FFCBB) no = 0x4E4F; else no = 0x4E4B; break; case V2001(65, 59): case V2001(66, 60): no = 0x4E56; break; case V2001(68, 62): case V2001(69, 63): no = (s16)(shRandI() & 1 ? 0x4E54 : 0x4E55); break; } break; case 3: case 4: switch (D_003FF780->x130) { case V2001(54, 48): case V2001(53, 47): no = (s16)(D_003FFCB7 ? 0x4E3F : 0x4E40); break; case V2001(61, 55): case V2001(60, 54): no = (s16)(D_003FFCB7 ? 0x4E48 : 0x4E49); break; case V2001(64, 58): case V2001(63, 57): if (D_003FFCB7) { if (D_003FFCBB) no = 0x4E51; else no = 0x4E4D; } else { if (D_003FFCBB) no = 0x4E50; else no = 0x4E4C; } break; case V2001(66, 60): case V2001(65, 59): no = (s16)(D_003FFCB7 ? 0x4E57 : 0x4E59); break; case V2001(68, 62): case V2001(69, 63): no = (s16)(D_003FFCB7 ? 0x4E27 : 0x4E53); break; } break; } anim = playerFindAnimeInfo(no); james_anim_set(anim, 2, 2); } break;
+    case 31: { s32 t; { s32 k; if (D_003FF7FC) { switch (D_003FF7FA) { case 0: t = 0x65; k = 4; break; case 1: t = 0x68; k = (s8)(D_003FF7FB == 2 ? 10 : 4); break; case 2: t = 0x6B; k = (s8)(D_003FF7FB == 1 ? 10 : 4); break; } if (k == 4) player_flg_on(&D_003FF80C, 2); else player_flg_on(&D_003FF80C, 4); anim = &D_003BFCE0[t - 0x64]; D_003FFC1C = t; } else { t = D_003FFC1C & 0x7FFFFFFF; if (D_003FFC1C & 0x80000000) k = 2; else { k = 4; player_flg_on(&D_003FF80C, 2); } if (t == 0x65) anim = &D_003BFCE0[t - 0x64]; else anim = playerFindAnimeInfo(t); } james_anim_set(anim, 2, k); } } break;
     }
     D_002D1E50 = D_003FF7F1; player_flg_off(&D_003FF80C, 0x40);
     }

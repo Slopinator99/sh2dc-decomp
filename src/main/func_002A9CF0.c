@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* iDisableDmac (kernel): named after the public Sony SDK function that does the same */
 
 void _iDisableDmac();
-void func_002A9CF0(void) {
+void iDisableDmac(void) {
     _iDisableDmac();
     __asm__ volatile ("sync");
 }

@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
-void func_002B1540();
-void func_002B1E00(void)
+/* TerminateLibrary (kernel): named after the public Sony SDK function that does the same */
+void InitTLB();
+void TerminateLibrary(void)
 {
-    func_002B1540();
+    InitTLB();
 }

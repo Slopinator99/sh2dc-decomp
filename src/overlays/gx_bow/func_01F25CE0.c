@@ -6,7 +6,7 @@ typedef struct { __int128 v; } Q16;
 typedef union { Q16 q; f32 f[4]; } V4;
 s32 RoomNameJms(void);
 void CharaDataLoadDemo();
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
 s32 shCharacterGetSubCharacter();
 s32 CharaWorkCreate();
@@ -27,8 +27,8 @@ void func_01F25CE0(void) {
     v = RoomNameJms();
     if (v == 0xB && ((*(volatile u32 *)0x011377C0 >> 31) & 1) && !((*(volatile u32 *)0x011377CC >> 27) & 1)) {
         CharaDataLoadDemo(&D_01F26620, 0);
-        *(s32 *)0x01F26700 = func_2215F0(&D_3D2EC0, 0x200);
-        *(s32 *)0x01F26708 = func_2215F0(&D_3D2EC8, 0x200);
+        *(s32 *)0x01F26700 = charaDataRead(&D_3D2EC0, 0x200);
+        *(s32 *)0x01F26708 = charaDataRead(&D_3D2EC8, 0x200);
         fsSync(0, -1);
         r = shCharacterGetSubCharacter(0x108, 0);
         pv = &v4;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* Blood02_Initialize: a name of ours, the original name is not known */
 /* blood_02 object initialisation; unnamed, placed by address among the src/Effect2/hh_class_blood_02.c functions */
 typedef struct {
     char pad00[0x12];
@@ -17,7 +18,7 @@ typedef struct {
 unsigned int rand(void);   /* rand */
 float fmodf(float a, float b);  /* fmodf */
 
-int func_00245C70(HH_Object *o, HH_Element *el) {
+int Blood02_Initialize(HH_Object *o, HH_Element *el) {
     float rad_omega;
     float rad;
 

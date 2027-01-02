@@ -2,13 +2,13 @@
 extern char D_01223400[];
 extern void SignalSemaPss();
 extern void switchThread();
-extern void func_0027E610();
+extern void pssLock();
 extern void viBufAddDMA(void *);
 
 int mpegNodata(void) {
     SignalSemaPss();
     switchThread();
-    func_0027E610();
+    pssLock();
     viBufAddDMA((void *)D_01223400);
     return 0x1;
 }

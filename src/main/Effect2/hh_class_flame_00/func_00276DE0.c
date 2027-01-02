@@ -1,18 +1,19 @@
 /* CFLAGS: -O2,p */
+/* Flame00_Particle_Motion: the original name is static and used in several files, so the file stands in front of it */
 /* Particle_Motion (src/Effect2/hh_class_flame_00.c, beta debug symbols, exact) */
 #include "Effect2/hh_class_flame_00.h"
 #include "sh2_types.h"
-void func_00276B40(HH_Object_Flame_00_Particle *p, Flame_Initialize_Parameter *c, void *o);
-void func_00276F40(HH_Object_Flame_00_Particle *p, void *o);
+void Flame00_InitParticle(HH_Object_Flame_00_Particle *p, Flame_Initialize_Parameter *c, void *o);
+void Flame00_CalcLocation(HH_Object_Flame_00_Particle *p, void *o);
 
-void func_00276DE0(HH_Object_Flame_00_Particle *p, Flame_Initialize_Parameter *c, void *o) {
+void Flame00_Particle_Motion(HH_Object_Flame_00_Particle *p, Flame_Initialize_Parameter *c, void *o) {
     float rise;
     float b;
     float a;
     float inv;
 
     if (p->Time > p->Life_Time) {
-        func_00276B40(p, c, o);
+        Flame00_InitParticle(p, c, o);
     }
     rise = 0.25f * p->Life_Time;
     inv = 1.0f / p->Life_Time;
@@ -22,7 +23,7 @@ void func_00276DE0(HH_Object_Flame_00_Particle *p, Flame_Initialize_Parameter *c
     } else {
         a = 1.0f - 1.3333334f * (inv * (p->Time - rise));
     }
-    func_00276F40(p, o);
+    Flame00_CalcLocation(p, o);
     if (p->Convergence_Coff > 0.0f) {
         p->Convergence_Coff = p->Convergence_Coff + c->Convergence_Coff_Sub;
     }

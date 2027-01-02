@@ -16,7 +16,7 @@ extern s32 D_01F2BA60, D_01F2C640, D_01F2C730, D_01F2C550, D_01F2C0A0, D_01F2C28
 s32 shGetDF(void);
 s32 shSdStat(void);
 void shSdCall(s32, s32, s32, s32);
-void func_243010(void);
+void mapSetOption2On(void);
 void clAddDynamicWall(void *);
 void EvDispControlModelEntry(SL *, s32, s32);
 void EvDispControlModelExec(SL *);
@@ -57,7 +57,7 @@ void func_01F28D00(void) {
         }
     }
     if (((D_11377C4 >> 2) & 1) && !((D_1137800 >> 18) & 1)) {
-        func_243010();
+        mapSetOption2On();
         if ((shSdStat() & 0xFF) == 0) {
             shSdCall(0x3F4, 0, 0, 0);
             shSdCall(V2001(V2001(V2001(0xEA69, 0xEA66), 0xEA66), 0xEA66), 0, 0, 0);

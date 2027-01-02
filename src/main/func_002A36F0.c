@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* ceil (libm): named after the public library source */
 /* RODATA: 0x3CB2F0 */
 #include "types.h"
 

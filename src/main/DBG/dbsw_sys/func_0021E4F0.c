@@ -5,7 +5,7 @@ typedef struct {
 typedef struct {
     unsigned char d[8];
 } KeyData;
-void func_00192710(int port, int slot, void *pad);
+void padGetRawData(int port, int slot, void *pad);
 void shSysKeyNormalize(PadData *pad);
 void shSysKeyAdjust(PadData *pad);
 void printR_padstep(int port, int slot);
@@ -18,7 +18,7 @@ void printR_padport(int port, int slot, int normalize, int adjust, int step, int
     KeyData kd;
 
     if (data || key) {
-        func_00192710(port, slot, &pad);
+        padGetRawData(port, slot, &pad);
         if (normalize) {
             shSysKeyNormalize(&pad);
         }

@@ -9,10 +9,10 @@ typedef struct {
     float v[4];
 } Vec4;
 
-void func_00257FA0(void);
-void func_00258030(float t, HH_Object_Water_20 *p, ImpactQueue_Element *a, Vec4 *out);
-void func_002580B0(HH_Object_Water_20 *p, ImpactQueue_Element *a);
-void func_002582B0(HH_Object_Water_20 *p, ImpactQueue_Element *a, Vec4 *v);
+void Water20_Object_Initialize(void);
+void Water20_CalcLocation(float t, HH_Object_Water_20 *p, ImpactQueue_Element *a, Vec4 *out);
+void Water20_Object_Motion_00(HH_Object_Water_20 *p, ImpactQueue_Element *a);
+void Water20_Object_Draw(HH_Object_Water_20 *p, ImpactQueue_Element *a, Vec4 *v);
 
 unsigned int HH_Class_Water_20(void *pBlock, ImpactQueue_Element *a) {
     unsigned int result = 1;
@@ -21,12 +21,12 @@ unsigned int HH_Class_Water_20(void *pBlock, ImpactQueue_Element *a) {
 
     switch ((*(int *)&pThis->Timer)) {
     case 0:
-        func_00257FA0();
+        Water20_Object_Initialize();
         (*(int *)&pThis->Timer)++;
         break;
     case 1:
-        func_00258030((*(f32 *)&pThis->x14[1]), pThis, a, &v);
-        func_002580B0(pThis, a);
+        Water20_CalcLocation((*(f32 *)&pThis->x14[1]), pThis, a, &v);
+        Water20_Object_Motion_00(pThis, a);
         if (pThis->Alpha <= 0.0f) {
             pThis->Alpha = 0.0f;
             (*(int *)&pThis->Timer) = 3;
@@ -34,7 +34,7 @@ unsigned int HH_Class_Water_20(void *pBlock, ImpactQueue_Element *a) {
         if (v.v[1] + a->Option.Vector[0][1] > a->Option.Float_Value[0]) {
             (*(int *)&pThis->Timer) = 3;
         }
-        func_002582B0(pThis, a, &v);
+        Water20_Object_Draw(pThis, a, &v);
         (*(f32 *)&pThis->x14[1]) += 0.016666668f;
         break;
     case 3:

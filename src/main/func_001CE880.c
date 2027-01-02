@@ -1,4 +1,5 @@
-void func_001CE880(short *a0, short *a1, int a2) {
+/* titleGetLevelPosRight: a name of ours, the original name is not known */
+void titleGetLevelPosRight(short *a0, short *a1, int a2) {
     switch (a2) {
     case 1:
         *a0 = 0x3E;

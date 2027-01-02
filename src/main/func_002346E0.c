@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcPrintMessageWide: a name of ours, the original name is not known */
 extern unsigned int D_011F3310;
 extern char D_01148FC0[];
 extern char D_011C1E80[];
@@ -6,7 +7,7 @@ extern int oddeven;
 char *fontGetMesAdr(char *tbl, unsigned short mes);
 void fontPrintStrWide(char *s, int x, short y, int w, int h);
 
-void func_002346E0(int mes, int y) {
+void mcPrintMessageWide(int mes, int y) {
     int save;
     int o;
 

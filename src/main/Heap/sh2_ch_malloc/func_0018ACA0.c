@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 utilHeapMalloc();
-s32 func_001EA410();
+s32 wrapPrintf();
 s32 memset();
 extern s32 D_00FC7908;
 
@@ -24,18 +24,18 @@ s32 shCh_ASC_Malloc(s32 size) {
     case 0x30:
         break;
     default:
-        func_001EA410("sh2_ch_malloc.c:90> halted!\n");
+        wrapPrintf("sh2_ch_malloc.c:90> halted!\n");
         while (1) {
         }
     }
     p = utilHeapMalloc(D_00FC7908, size);
     if (p & 0x3F) {
-        func_001EA410("allocate buffer align error.\n");
+        wrapPrintf("allocate buffer align error.\n");
         while (1) {
         }
     }
     if (p == 0) {
-        func_001EA410("ASC-can't allocated.\n");
+        wrapPrintf("ASC-can't allocated.\n");
         while (1) {
         }
     }

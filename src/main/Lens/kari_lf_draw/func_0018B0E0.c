@@ -4,9 +4,9 @@ extern int D_0104CA58;
 extern int D_0104CA5C;
 extern __int128 D_0104CA60;
 void sh2gfw_Thr_d2TextureSend();
-__int128 *func_001857B0();
+__int128 *texPacketGetGiftagAddr();
 
 void kari_Thr_LFD2TextureSend(void) {
     sh2gfw_Thr_d2TextureSend(screen_info, 0, &D_0104CA58, &D_0104CA5C);
-    D_0104CA60 = *func_001857B0(screen_info, 0, 1);
+    D_0104CA60 = *texPacketGetGiftagAddr(screen_info, 0, 1);
 }

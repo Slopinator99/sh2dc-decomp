@@ -17,9 +17,9 @@ extern volatile s32 D_1144FB8;
 extern f32 D_1144FB0, D_1144FA8;
 extern volatile s32 D_01F27188;
 extern volatile u32 D_1137808;
-void func_242FD0(s32);
-void func_242FF0(s32);
-void func_1ED6B0();
+void mapSetOption0(s32);
+void mapSetOption1(s32);
+void gameWaitLoadAll();
 extern volatile u8 D_1236267;
 extern Span D_01F270E0[];
 extern volatile s32 D_1101B88, D_1101B8C, D_1101B90, D_1101B94, D_1101B98, D_1101B9C;
@@ -30,12 +30,12 @@ void CharaDataLoadDemo();
 void DataLoadMessage();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void ScreenEffectFadeStart(s32, f32);
 s32 DramaDemoMain();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void EvSubPictureStart();
-void func_1B69D0();
+void evDrawCursorFade();
 void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);
 f32 shGetDT(void);
@@ -45,33 +45,33 @@ void EvSubMovieReady();
 s32 EvSubMovieStart();
 s32 movieGetLastExitStatus();
 void EvSubMovieEnd();
-void func_26EB60();
+void subtitleInit();
 void shSdCall(s32, s32, s32, s32);
 s32 shSdStat(void);
-void func_26EBD0(s32);
+void subtitleDraw(s32);
 s32 ScreenEffectFadeCheck();
 void CharaDataDeleteOne();
-void func_1B5400();
-void func_19AFA0();
+void evSetEndingFlags();
+void shSdBgmRequest();
 
 s32 func_01F25500(void) {
     s32 r;
     PicDraw_Data m;
 
-    func_242FD0(0x3000B);
-    func_242FF0(0x30009);
+    mapSetOption0(0x3000B);
+    mapSetOption1(0x30009);
     switch (D_1137720) {
     case 0:
-        func_1ED6B0(1, 0);
+        gameWaitLoadAll(1, 0);
         fsSync(0, -1);
         CharaDataLoadDemo(&D_01F27060, 0);
         { u8 *b = D_127AA80; FcRead(&D_3D3F18, b); }
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         D_1137700.i = 0;
         D_01F27188 = 0;
-        func_19AFA0(0);
+        shSdBgmRequest(0);
         ST(0x16);
         break;
     case 0x16:
@@ -82,7 +82,7 @@ s32 func_01F25500(void) {
         if (r != 0 && ScreenEffectFadeCheck() != 0) {
             ST(0xA);
         }
-        if (func_1D1100(0, 0x40000000000000ULL) == 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) == 0) {
             break;
         }
         ST(0x28);
@@ -96,7 +96,7 @@ s32 func_01F25500(void) {
         m.b = 0;
         m.status |= 0x10;
         PictureDraw(&m);
-        func_1B69D0();
+        evDrawCursorFade();
         D_1137700.f = D_1137700.f + 30.0f * shGetDT();
         if (D_1236267 == 1) {
             s32 v;
@@ -118,7 +118,7 @@ s32 func_01F25500(void) {
                 }
             }
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0 || !(D_1137700.f <= 675.0f)) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0 || !(D_1137700.f <= 675.0f)) {
             ScreenEffectFadeStart(3, 0.0f);
             ST(0x28);
         }
@@ -137,8 +137,8 @@ s32 func_01F25500(void) {
         break;
     case 0xD:
         ScreenEffectFadeStart(3, 0.0f);
-        func_1B5400(0x40);
-        func_19AFA0(0x2B);
+        evSetEndingFlags(0x40);
+        shSdBgmRequest(0x2B);
         D_1137808 |= 0x1000000;
         D_1101B88 = 0xB;
         D_1101B8C = 0;

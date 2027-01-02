@@ -9,8 +9,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 typedef struct { __int128 v; } Q16;
 extern s32 D_01F29D08;
 extern s32 D_01F29AB4;
@@ -22,7 +22,7 @@ extern s32 D_01F29960;
 extern s32 D_01F29970;
 void CharaAdminPlayableDisplay();
 void shCharacterPlayerModelToDrama(void);
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain(s32 *);
 void shCharacter_Manage_Delete(s32, s32, s32);
 void CharaDataDeleteOne();
@@ -45,7 +45,7 @@ s32 func_01F27EA0(void) {
         D_01F29AB4 = D_01F29D08;
         CharaAdminPlayableDisplay(0);
         shCharacterPlayerModelToDrama();
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F29AB0) != 0) {
@@ -55,7 +55,7 @@ s32 func_01F27EA0(void) {
     case 0xD:
         shCharacter_Manage_Delete(0, 0x106, 0);
         CharaDataDeleteOne(0x43F);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         src = &D_01F29AE0;
         pq = &q;

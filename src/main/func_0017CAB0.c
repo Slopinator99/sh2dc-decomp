@@ -1,7 +1,8 @@
-int *func_002413B0(void);
+/* drawIsLightRoom: a name of ours, the original name is not known */
+int *drawEnvGetCurrent(void);
 
-int func_0017CAB0(void) {
-    switch (*func_002413B0()) {
+int drawIsLightRoom(void) {
+    switch (*drawEnvGetCurrent()) {
     case 0x100045:
     case 0x100011:
         return 0;

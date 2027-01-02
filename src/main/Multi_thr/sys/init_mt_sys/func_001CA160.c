@@ -33,10 +33,10 @@ void utilExclInit(void);
 void shSyncVEndInit(void);
 void shSyncVStartInit(void);
 void shCdInitR(s32, s32);
-void func_001CA020(s32);
+void systemRebootIop(s32);
 void shSifInit(void);
 void shIopReplaceMod(void *);
-void func_001EA380(void);
+void wrapPrintFlush(void);
 void fsInit(s32, void *, s32, void *, s32);
 void lisInit(s32, void *, s32, void *, s32);
 void fcSifInit(void);
@@ -51,12 +51,12 @@ void fsSync(s32, s32);
 void shPathMakeIop(void *, void *);
 void shCdSearchFile();
 void shCdSync(s32);
-void func_001987E0(s32, s32, void *);
+void shSdTransferToSpu(s32, s32, void *);
 void shSdSifInit(void);
-void func_002912E0(void *, s32, s32, s32, s32);
+void threadVbeLoopStart(void *, s32, s32, s32, s32);
 void fcCdInitW(s32, void *, s32);
 void fcCdCheckDisk(s32);
-s32 func_001C9F20(void);
+s32 dbReadTestFiles(void);
 void ThreadVbeStart(void *, s32, s32, s32, s32);
 void ThreadVbsStart(void *, s32, s32, s32, s32);
 s32 init_sh2_filesys(void)
@@ -75,7 +75,7 @@ s32 init_sh2_filesys(void)
   if (execEnv_cdvd_media_type)
     mmode = 1;
   shCdInitR(0, mmode);
-  func_001CA020(mmode);
+  systemRebootIop(mmode);
   if (D_0058B4E8 == 0)
   {
     shSifInit();
@@ -83,7 +83,7 @@ s32 init_sh2_filesys(void)
     D_0058B4E8 = 1;
     shCdInitR(0, mmode);
   }
-  func_001EA380();
+  wrapPrintFlush();
   fsInit(0x1C, D_0117D640, 0x2000, D_0116F640, 0x2000);
   lisInit(0x1E, D_01179640, 0x2000, D_0116EE40, 0x800);
   fcSifInit();
@@ -127,14 +127,14 @@ s32 init_sh2_filesys(void)
       path = &buf;
     }
     shCdSync(0);
-    func_001987E0(sect, mmode, path);
+    shSdTransferToSpu(sect, mmode, path);
     shSdSifInit();
     shCdSync(0);
-    func_002912E0(D_01173640, 0x1000, 0xA, 0, -1);
+    threadVbeLoopStart(D_01173640, 0x1000, 0xA, 0, -1);
   }
   fcCdInitW(8, D_0117B640, 0x2000);
   fcCdCheckDisk(1);
-  fid = func_001C9F20();
+  fid = dbReadTestFiles();
   ThreadVbeStart(D_01176640, 0x2000, 4, 0, -1);
   ThreadVbsStart(D_01178640, 0x1000, 2, 0, -1);
   return fid;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* itemUseMedicineAuto: a name of ours, the original name is not known */
 #pragma global_optimizer off
 #include "types.h"
 #include "sub_character.h"
@@ -6,7 +7,7 @@
 typedef int u128 __attribute__((mode(TI)));
 extern SubCharacter *D_003FF780;
 s32 ItemMedicineUse();
-void func_001E9830(void) {
+void itemUseMedicineAuto(void) {
     f32 b;
     s32 low;
     f32 a;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* drawEnvChangeRoom: a name of ours, the original name is not known */
 #include "version.h"
 /* Stage light setup: picks the light table entry for the current map block. */
 typedef struct {
@@ -23,15 +24,15 @@ extern float UniModelDW_Man;
 extern float D_002D6CC0;
 void BlockNumber(int *blk, int a, float x, float z);  /* BlockNumber */
 void SetLightMode(int mode);                           /* SetLightMode */
-void func_00241B20(int stage);
-int func_00241200(void);
-void func_0017C780(int stage, int a, char *p);
+void drawEnvApply(int stage);
+int drawEnvGetShadowLight(void);
+void drawSetBlendRegs(int stage, int a, char *p);
 void sh2gfw_Init_DemoLight_Work(void);                               /* sh2gfw_Init_DemoLight_Work */
 void sh2gfw_Set_MicroCode(int n);                              /* sh2gfw_Set_MicroCode */
 int sh2gfw_Get_NightOrDay(void);                                /* sh2gfw_Get_NightOrDay */
-float func_00241820(float x);
+float drawEnvScaleFogDistance(float x);
 
-void func_002414A0(int unused, int stage) {
+void drawEnvChangeRoom(int unused, int stage) {
     int blk[4];
     LightTbl t = D_00399680;
     int id;
@@ -88,9 +89,9 @@ void func_002414A0(int unused, int stage) {
         SetLightMode(e->mode);
     }
     NowDrawEnvData = e;
-    func_00241B20(stage);
-    D_002D6E8C = func_00241200();
-    func_0017C780(stage, 0, D_002D6E80);
+    drawEnvApply(stage);
+    D_002D6E8C = drawEnvGetShadowLight();
+    drawSetBlendRegs(stage, 0, D_002D6E80);
     sh2gfw_Init_DemoLight_Work();
     sh2gfw_Set_MicroCode(stage + 1);
     if (area < 5) {
@@ -102,5 +103,5 @@ void func_002414A0(int unused, int stage) {
     } else {
         UniModelDW_Man = 1.05f;
     }
-    D_002D6CC0 = func_00241820(D_002D6CC0);
+    D_002D6CC0 = drawEnvScaleFogDistance(D_002D6CC0);
 }

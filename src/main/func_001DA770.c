@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* dbCheckThread: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 s32 ReferThreadStatus();
 void UtilStrCpyL();
-s32 func_001DA770(s32 id) {
+s32 dbCheckThread(s32 id) {
     s8 buf[256] __attribute__((aligned(16)));
     s32 st[12] __attribute__((aligned(16)));
     s32 r;

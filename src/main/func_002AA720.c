@@ -1,11 +1,12 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceTtyRead (libdeci2): named after the public Sony SDK function that does the same */
 struct Rb { int a, b; unsigned char *p; };
 struct St { int pad[6]; struct Rb *rb; };
 struct Fl { int a; volatile int n; };
 extern struct St D_01F1DDD0;
 extern struct Fl *D_01F1DDE8;
-void func_002AA3F8(struct Rb *);
-int func_002AA720(char *buf, int n)
+void ttyQueueGet(struct Rb *);
+int sceTtyRead(char *buf, int n)
 {
     int i;
 
@@ -13,7 +14,7 @@ int func_002AA720(char *buf, int n)
         while (D_01F1DDE8->n == 0)
             ;
         buf[i] = *D_01F1DDD0.rb->p;
-        func_002AA3F8(D_01F1DDD0.rb);
+        ttyQueueGet(D_01F1DDD0.rb);
         if (buf[i] == '\n' || buf[i] == '\r')
             return i + 1;
     }

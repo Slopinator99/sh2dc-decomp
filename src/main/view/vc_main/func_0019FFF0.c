@@ -8,7 +8,7 @@
 typedef struct { s8 p0[0x14]; f32 x14; } CharaWork;
 
 extern CharaWork D_01101980;
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 f32 shAngleRegulate(f32);
 f32 shAtan2(f32, f32);
 f32 shAtanV(f32 *);
@@ -109,7 +109,7 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, _VC_WORK *w
         break;
     case 7:
     case 6:
-        step = (func_002C1C60(D_01101980.x14) >> 7) & 0xF;
+        step = (fptosi(D_01101980.x14) >> 7) & 0xF;
         switch (step) {
         case 0:
         case 5:

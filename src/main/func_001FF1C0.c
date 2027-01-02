@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* optionDrawButton: a name of ours, the original name is not known */
 /* DATA: 0x00373FA0 */
 #include "types.h"
 #include "sh2_types.h"
@@ -6,7 +7,7 @@
 typedef int u128 __attribute__((mode(TI)));
 extern PicDraw_Data D_011C1720;
 void PictureDraw(PicDraw_Data *);
-void func_001FF1C0(s32 n, s32 x, s32 y) {
+void optionDrawButton(s32 n, s32 x, s32 y) {
     u8 t[15][2] = {
         { 1, 2 },
         { 67, 2 },

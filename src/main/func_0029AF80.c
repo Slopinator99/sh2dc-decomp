@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sscanf (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib reent.h / stdio.h (layout as used by this executable) */
@@ -40,17 +41,17 @@ typedef struct __sFILE {
 
 extern struct _reent *D_003AE98C; /* _impure_ptr */
 #define _REENT D_003AE98C
-void func_002968A0(struct _reent *); /* __sinit */
+void __sinit(struct _reent *); /* __sinit */
 #define CHECK_INIT(fp) \
   do { \
     if ((fp)->_data == 0) \
       (fp)->_data = _REENT; \
     if (!(fp)->_data->__sdidinit) \
-      func_002968A0 ((fp)->_data); \
+      __sinit ((fp)->_data); \
   } while (0)
 typedef char *va_list;
 u32 strlen(const char *);                     /* strlen */
-s32 func_0029AF78(void *, char *, s32);              /* eofread */
+s32 libcMatherrStub(void *, char *, s32);              /* eofread */
 s32 __svfscanf(FILE *, const char *, va_list);    /* __svfscanf */
 /* gcc EE varargs: unnamed arg registers are spilled below __builtin_next_arg; args_info(1) = named int arg regs */
 #define va_start(ap, last) ((ap) = (va_list)__builtin_next_arg(last) - (8 - __builtin_args_info(1)) * 8)
@@ -66,7 +67,7 @@ s32 sscanf(const char *str, const char *fmt, ...)
   f._flags = __SRD;
   f._bf._base = f._p = (u8 *) str;
   f._bf._size = f._r = strlen (str);
-  f._read = func_0029AF78;
+  f._read = libcMatherrStub;
   f._ub._base = NULL;
   f._lb._base = NULL;
   f._data = _REENT;

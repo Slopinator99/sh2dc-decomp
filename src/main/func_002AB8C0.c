@@ -1,4 +1,5 @@
-asm void func_002AB8C0(void) {
+/* sceSifWriteBackDCache (libsifcmd): named after the public Sony SDK function that does the same */
+asm void sceSifWriteBackDCache(void) {
     lui $t9, (0xFFFFFFC0 >> 16)
     ori $t9, $t9, (0xFFFFFFC0 & 0xFFFF)
     .word 0x18A00026 /* blez $a1, .L002AB964 */

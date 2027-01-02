@@ -1,9 +1,4 @@
-#include "types.h"
-
-s32 SeCallPos(f32, s32, s32, s32);
-
-void func_01F264C0(void) {
-    if (!((*(volatile u32 *)0x011377EC >> 0x19) & 1)) {
-        SeCallPos(1.0f, 0x4DB8, 0, 8);
-    }
-}
+/* body: include/overlay_shared/sound_4db8.h */
+#define SHARED_FUNC func_01F264C0
+#define SHARED_ADDR1 0x011377EC
+#include "overlay_shared/sound_4db8.h"

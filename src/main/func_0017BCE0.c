@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* drawSetBrightness: a name of ours, the original name is not known */
 #include "types.h"
 
 extern u8 D_002D6EA2;
@@ -7,7 +8,7 @@ extern u8 D_002D6EB0;
 extern u8 D_002D6EB1;
 extern u8 D_002D6EB2;
 
-void func_0017BCE0(u32 arg0) {
+void drawSetBrightness(u32 arg0) {
     s32 temp_v1;
     s32 var_a0;
     s32 temp_a0;

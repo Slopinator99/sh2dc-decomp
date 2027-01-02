@@ -1,8 +1,9 @@
+/* mapGetDebugHelp: a name of ours, the original name is not known */
 #include "types.h"
 
 #define NULL ((void *)0)
 
-s32 *func_00243090(u32 arg0) {
+s32 *mapGetDebugHelp(u32 arg0) {
     s32 *var_v0;
 
     var_v0 = NULL;

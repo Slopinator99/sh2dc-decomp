@@ -6,10 +6,10 @@
 
 typedef struct { f32 v[5]; } F5;
 s32 enGetMode();
-void func_00144D60(EnLOCAL_DATA *, s32);
+void enemySetTargetHuman(EnLOCAL_DATA *, s32);
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
-void func_00144DA0(EnLOCAL_DATA *, f32, f32);
-void func_00157EF0(EnLOCAL_DATA *, s32);
+void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32);
+void enIKESetAnime(EnLOCAL_DATA *, s32);
 extern F5 D_002D35D0;
 extern s32 D_0058B334;
 
@@ -25,7 +25,7 @@ void enIKEInitData(EnLOCAL_DATA *dp) {
     dp->kind2 = k;
     dp->mlv = k;
     dp->slv = 0;
-    func_00144D60((EnLOCAL_DATA *)dp, k);
+    enemySetTargetHuman((EnLOCAL_DATA *)dp, k);
     if (dp->scp->pos.y < -2140.0f) {
         dp->mlv = 0;
         dp->slv = 0;
@@ -37,8 +37,8 @@ void enIKEInitData(EnLOCAL_DATA *dp) {
     enSetSize(dp, a, b, c, d);
     dp->type = 3;
     r = t.v[n];
-    func_00144DA0((EnLOCAL_DATA *)dp, r, r);
+    enemySetMoveTarget((EnLOCAL_DATA *)dp, r, r);
     dp->flag |= 0x42;
-    func_00157EF0((EnLOCAL_DATA *)dp, 1);
+    enIKESetAnime((EnLOCAL_DATA *)dp, 1);
     D_0058B334++;
 }

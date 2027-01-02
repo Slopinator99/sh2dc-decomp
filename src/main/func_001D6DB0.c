@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mapEventFade: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -11,7 +12,7 @@ void spkResetOT(void);
 s32 spkDmaKick(void);
 void d1cSend(s32);
 f32 shGetDT(void);
-s32 func_001EC130(void);
+s32 gameGetReadBuffer(void);
 extern f32 chz_mrk_dat_hotel_gbb;
 extern s32 D_01180160;
 extern f32 D_01180168;
@@ -19,8 +20,8 @@ extern f32 D_01180170;
 extern f32 D_01180100;
 extern f32 D_01180108;
 extern f32 D_01180110;
-void func_001D70E0(void);
-void func_001D6DB0(void) {
+void mapEventDrawPicture(void);
+void mapEventFade(void) {
     Picture pic;
     f32 x0;
     f32 y0;
@@ -65,9 +66,9 @@ void func_001D6DB0(void) {
         y1 = 1023.0f;
     }
     spkResetOT();
-    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero(&pic, 0x44);
-    pic.tex = func_001EC130();
+    pic.tex = gameGetReadBuffer();
     pic.x4 = -1;
     pic.x8 = -1;
     pic.flags |= 1;
@@ -78,6 +79,6 @@ void func_001D6DB0(void) {
     pic.v1 = vuFtoi4(y1);
     pic.flags |= 4;
     PictureDraw(&pic);
-    func_001D70E0();
+    mapEventDrawPicture();
     d1cSend(spkDmaKick());
 }

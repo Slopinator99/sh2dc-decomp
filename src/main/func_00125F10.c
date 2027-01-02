@@ -1,6 +1,7 @@
+/* targetCountFlagged: a name of ours, the original name is not known */
 extern char *D_00406594;
 
-int func_00125F10(void) {
+int targetCountFlagged(void) {
     char *p = D_00406594;
 
     while (p != 0) {

@@ -4,7 +4,7 @@
 
 s32 WaitCmd();
 s32 SignalCmd();
-s32 func_002A67B8();
+s32 sceCdReadClock();
 s32 _SetAlarm();
 extern s32 D_003663BC;
 extern s32 D_0116A5E8;
@@ -31,7 +31,7 @@ s32 shCdReadClock(s8 *arg0) {
     WaitCmd();
     if (D_003663BC != 0) {
         D_003663BC = 0;
-        var_s0 = func_002A67B8(var_s1);
+        var_s0 = sceCdReadClock(var_s1);
         var_a1 = (s8 *)&D_0116A5E8;
         var_a0 = 4;
         do {

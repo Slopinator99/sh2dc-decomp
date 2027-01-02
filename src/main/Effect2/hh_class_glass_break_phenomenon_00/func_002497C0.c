@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* GlassBreakPhenomenon00_Object_Initialize: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Initialize (src/Effect2/hh_class_glass_break_phenomenon_00.c, beta debug symbols) */
 typedef struct {
     char pad00[0x14];
@@ -17,15 +18,15 @@ typedef struct {
     char pad00[0x20];
     float dir[4];     /* 0x20 */
 } GlassElem;
-float func_002BDC20(float *a, float *b);    /* inner product */
+float sceVu0InnerProduct(float *a, float *b);    /* inner product */
 float HH_MathWrapper_Sqrtf(float x);               /* sqrt */
 float asinf(float x);               /* asin */
-void func_002BDE38(float *dst, float *src); /* copy vector */
-void func_002BDC48(float *dst, float *src); /* normalize */
+void sceVu0CopyVector(float *dst, float *src); /* copy vector */
+void sceVu0Normalize(float *dst, float *src); /* normalize */
 extern float D_0039AC60[4];
 extern float D_0039AC70[4];
 
-int func_002497C0(GlassObj *o, GlassElem *e) {
+int GlassBreakPhenomenon00_Object_Initialize(GlassObj *o, GlassElem *e) {
     float *dir;
     float v[4];
     float d;
@@ -36,7 +37,7 @@ int func_002497C0(GlassObj *o, GlassElem *e) {
     o->x38 = 0;
     o->x3C = 0;
     dir = e->dir;
-    len = HH_MathWrapper_Sqrtf(func_002BDC20(dir, dir));
+    len = HH_MathWrapper_Sqrtf(sceVu0InnerProduct(dir, dir));
     o->len = len;
     o->pitch = asinf(dir[1] / len);
     {
@@ -49,11 +50,11 @@ int func_002497C0(GlassObj *o, GlassElem *e) {
     }
     o->x20 = 0.95f * o->pitch;
     o->x24 = 0.39269909f;
-    func_002BDE38(v, dir);
+    sceVu0CopyVector(v, dir);
     v[1] = 0.0f;
-    func_002BDC48(v, v);
-    d = func_002BDC20(v, D_0039AC70);
-    d2 = func_002BDC20(v, D_0039AC60);
+    sceVu0Normalize(v, v);
+    d = sceVu0InnerProduct(v, D_0039AC70);
+    d2 = sceVu0InnerProduct(v, D_0039AC60);
     o->x30 = d;
     if (d2 < 1.5707964f) {
         o->x30 = -o->x30;

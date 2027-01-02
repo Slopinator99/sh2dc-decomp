@@ -1,8 +1,9 @@
+/* shadowLightAddRoom: a name of ours, the original name is not known */
 extern int D_004C1070;
 extern char D_004C107C[];
 extern char D_004C1078[];
 
-void func_00131D90(int a0, int a1) {
+void shadowLightAddRoom(int a0, int a1) {
     int a3;
     int t1;
     int t2;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* drawEnvGetShadowLight: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     int id;      /* 0x00 */
@@ -11,11 +12,11 @@ typedef struct {
 } Inf;
 extern Hdr *NowDrawEnvData;
 extern unsigned char D_0123626C;
-Inf *func_002413B0(void);
+Inf *drawEnvGetCurrent(void);
 
-int func_00241200(void) {
+int drawEnvGetShadowLight(void) {
     if (NowDrawEnvData->id == -1) {
-        switch (func_002413B0()->x) {
+        switch (drawEnvGetCurrent()->x) {
         case 0xA00E6:
             return 50;
         }

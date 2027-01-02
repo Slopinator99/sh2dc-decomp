@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcPrintFreeSize: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     char pad0[V2001(0x2B388, 0x1F9E8)];
@@ -12,11 +13,11 @@ extern char D_PAL_003B96C8[];
 extern char D_003C8B48[];
 int sprintf(char *buf, const char *fmt, ...); /* sprintf */
 unsigned short *dicSetStr(char *s);            /* dicSetStr */
-void func_001C1830(int a);
+void fontSetColorTable(int a);
 void fontSetMes(int a, unsigned short *s);       /* fontSetMes */
-void func_002343F0(int x, int y, short z);
+void mcPrintMessage(int x, int y, short z);
 
-void func_002345C0(signed char slot) {
+void mcPrintFreeSize(signed char slot) {
     char buf[8];
     int n;
 
@@ -27,8 +28,8 @@ void func_002345C0(signed char slot) {
     if (n < 0) {
         n = 0;
     }
-    func_001C1830(0);
+    fontSetColorTable(0);
     sprintf(buf, V2001S("%s%d", "%s%d", D_PAL_003B96C8), D_01236266 ? "\\h" : D_003C8B48, n);
     fontSetMes(0, dicSetStr(buf));
-    func_002343F0(0x48, 0x100, V2001S((D_01236266 ? 8 : 0) + 0x1B8, (D_01236266 ? 8 : 0) + 0x1B8, 0x1B8));
+    mcPrintMessage(0x48, 0x100, V2001S((D_01236266 ? 8 : 0) + 0x1B8, (D_01236266 ? 8 : 0) + 0x1B8, 0x1B8));
 }

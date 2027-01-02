@@ -3,9 +3,9 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 /* */
-typedef union { u64 d; f64 f; } Un; extern u64 *D_0064D810; extern u8 D_01180A86, D_01180A87; void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, u64); void spkCloseGiftag(void); s32 func_00201360(s32); s32 func_00201370(s32);
-#define XYZG(x, y, z) { u64 v_ = (s64)func_00201360(x) | ((s64)func_00201370(y) << 16) | ((s64)func_00201360(z) << 32); u64 c_ = 0x0100000000000000; PK(v_ | c_); }
-#define XYZF(x, y, z) PK((s64)func_00201360(x) | ((s64)func_00201370(y) << 16) | ((s64)func_00201360(z) << 32) | 0x0100000000000000);
+typedef union { u64 d; f64 f; } Un; extern u64 *D_0064D810; extern u8 D_01180A86, D_01180A87; void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, u64); void spkCloseGiftag(void); s32 menuToGsX(s32); s32 menuToGsY(s32);
+#define XYZG(x, y, z) { u64 v_ = (s64)menuToGsX(x) | ((s64)menuToGsY(y) << 16) | ((s64)menuToGsX(z) << 32); u64 c_ = 0x0100000000000000; PK(v_ | c_); }
+#define XYZF(x, y, z) PK((s64)menuToGsX(x) | ((s64)menuToGsY(y) << 16) | ((s64)menuToGsX(z) << 32) | 0x0100000000000000);
 static inline f32 md(f32 a, f32 b) { return a - (a - b) / 2.0f; }
 static inline f32 ad(f32 a, f32 b) { return a + b; }
 static inline f32 sb(f32 a, f32 b) { return a - b; }

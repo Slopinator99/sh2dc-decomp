@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 -Wa,-mips4 */
+/* cosf (newlib): named after the public library source */
 #include "types.h"
 
 typedef union { f64 value; struct { u32 lsw; u32 msw; } parts; } ieee_double_shape_type;
@@ -27,7 +28,7 @@ f32 scalbnf(f32, s32);  /* scalbnf */
 #define __kernel_sinf __kernel_sinf
 
 /* newlib cosf (sf_cos.c) */
-float func_002A4190(float x)
+float cosf(float x)
 {
 	float y[2],z=0.0;
 	__int32_t n,ix;

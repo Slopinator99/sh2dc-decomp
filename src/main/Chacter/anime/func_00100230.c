@@ -1,13 +1,13 @@
 /* shCharacterStayModelExecNthParts (src/Chacter/anime.c, beta debug symbols, exact) */
 #include "sub_character.h"
 typedef struct { float x, y, z, w; } V4;
-void func_002BE148(void *, void *, void *);
+void sceVu0RotMatrix(void *, void *, void *);
 
 void shCharacterStayModelExecNthParts(shSkelton *stp, float *pos, void *rot) {
     V4 save = (*(V4 *)&stp->src_m.d[3]);
 
     stp->src_m.d[3][0] = stp->src_m.d[3][1] = stp->src_m.d[3][2] = 0.0f;
-    func_002BE148(&stp->src_m.d[0][0], &stp->des_m.d[0][0], rot);
+    sceVu0RotMatrix(&stp->src_m.d[0][0], &stp->des_m.d[0][0], rot);
     stp->src_m.d[3][0] = pos[0];
     stp->src_m.d[3][1] = pos[1];
     stp->src_m.d[3][2] = pos[2];

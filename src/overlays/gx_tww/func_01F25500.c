@@ -11,8 +11,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 typedef union { f32 f; s32 i; } FI;
 typedef struct { u16 a; u16 b; } Pair;
 extern FI D_1137700;
@@ -25,7 +25,7 @@ extern Pair D_01F2DF80[];
 extern s32 D_01F2DF90;
 extern f32 D_01F2DFA0;
 extern s32 D_11C1E80;
-void func_279530();
+void playerRequestEventAnimeHold();
 void DramaDemoFade(void);
 void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
 void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -33,7 +33,7 @@ void shCharacterSetPosAfterDemo(s32, s32 *, f32);
 f32 shGetDT(void);
 void fontClear(void);
 void fontMessageNum(s32 *, u16);
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void vcReturnPreAutoCamWork(s32);
 
 s32 func_01F25500(void) {
@@ -45,8 +45,8 @@ s32 func_01F25500(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
-        func_279530(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnimeHold(0x65);
         vcSetEventCamParamRefView(&D_01F2DF40, 0, &D_01F2DF50, 0, D_01F2DF70, 1);
         vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
         shCharacterSetPosAfterDemo(PL, &D_01F2DF90, D_01F2DFA0);
@@ -75,14 +75,14 @@ s32 func_01F25500(void) {
             fontMessageNum(&D_11C1E80, i + 0x6F);
             D_1144FB8 |= 8;
         }
-        if (!(D_1137700.f <= 270.0f) || func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (!(D_1137700.f <= 270.0f) || shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             fontClear();
             ST(0xD);
         }
         break;
     case 0xD:
         vcReturnPreAutoCamWork(1);
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

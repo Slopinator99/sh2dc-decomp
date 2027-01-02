@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_002B9EF8(int **p)
+/* sceMpegIsEnd (libmpeg): named after the public Sony SDK function that does the same */
+int sceMpegIsEnd(int **p)
 {
     return p[16][0];
 }

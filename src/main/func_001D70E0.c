@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mapEventDrawPicture: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -35,7 +36,7 @@ static inline f32 itof(s32 n_) {
     return r;
 }
 typedef struct { s32 w; } W1;
-void func_001D70E0(void) {
+void mapEventDrawPicture(void) {
     Picture pic;
     Mark *list[2];
     Mark *m;

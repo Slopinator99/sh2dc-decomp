@@ -8,14 +8,14 @@ extern f32 D_11376F0;
 extern f32 D_11376E8;
 extern volatile u32 D_11377B0;
 extern XZ D_01F26B10[];
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void SeCall(s32, f32, s32);
 
 s32 func_01F25ED0(void) {
     s32 i;
     f32 dx, dz, r;
 
-    if (func_1D1100(0, 0x10000000000000ULL) == 0) {
+    if (shPadGetTrigger(0, 0x10000000000000ULL) == 0) {
         return 0;
     }
     i = 0;

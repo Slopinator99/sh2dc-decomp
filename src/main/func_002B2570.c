@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mcReadCopyUnaligned: a name of ours, the original name is not known */
 typedef struct { int n0, n1; char *d0, *d1; char b0[0x40]; char b1[0x40]; } T;
-void func_002B2570(T *p)
+void mcReadCopyUnaligned(T *p)
 {
     int i;
     char *d;

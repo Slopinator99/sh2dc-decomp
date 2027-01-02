@@ -9,14 +9,14 @@
 s32 PlayerNowItemName(s32);
 s32 shCharacterAnimeFrameGet_(SubCharacter *, s32);
 s32 shGetJamesWeaponEndPos();
-s32 func_00122850();
+s32 battleSetSprayEffect();
 f32 shGetHumanAttackSprayPos(s32, float *, float *, float *);
 void clBattleAddQue(_CL_BATTLE_QUE *);
 void SeCallPos(s32, f32, f32 *, s32);
 s32 ItemWeaponShoot(s32, s32);
 f32 shGetDT(void);
 void GameJamesDamagedCountUp(s32);
-s32 func_002C1DF0(f32);
+s32 fptodp(f32);
 extern SubCharacter *D_003FF780;
 extern int D_003FF8B4;
 extern f32 D_003FFC14;
@@ -112,7 +112,7 @@ void shBattleAttackByHumanFog(SubCharacter *arg0, u16 arg1) {
             var_s1 = -0xBF00C0;
             break;
         }
-        func_00122850(arg0, sp80, sp90, var_s1);
+        battleSetSprayEffect(arg0, sp80, sp90, var_s1);
     }
     if (arg0->battle.se == 0) {
         if (!D_003FFC14) {
@@ -124,7 +124,7 @@ void shBattleAttackByHumanFog(SubCharacter *arg0, u16 arg1) {
     D_003FFC90 -= shGetDT();
     if (D_01236254 >= 2) {
         D_003FF780->battle.hp = D_003FF780->battle.hp - shGetDT();
-        GameJamesDamagedCountUp(func_002C1DF0(shGetDT()));
+        GameJamesDamagedCountUp(fptodp(shGetDT()));
         D_003FF780->battle.hp = CLAMP(D_003FF780->battle.hp, 0.0f, D_003FF780->battle.hp_max);
     }
     if (D_003FFC90 <= 0.0f) {

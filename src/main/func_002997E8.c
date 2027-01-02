@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
+/* puts (newlib): named after the public library source */
 #include "types.h"
 
 s32 _puts_r(s32, s32);
 extern s32 D_003AE98C;
-void func_002997E8(s32 arg0)
+void puts(s32 arg0)
 {
   s32 *new_var2;
   s32 new_var;

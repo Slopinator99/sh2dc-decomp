@@ -29,12 +29,12 @@ typedef struct {
     SplashSrc *src;         /* 0x38 */
     int single;             /* 0x3C */
 } SplashElem;
-int func_00247A70(SplashObj *o, SplashElem *e);    /* Object_Initialize */
-void func_002BDDC0(Vec4 *dst, void *a, void *b);
-void func_002BDDA8(Vec4 *dst, Vec4 *a, Vec4 *b);
-unsigned int func_002C1CF0(float f);
-void func_002BDE38(Vec4 *dst, Vec4 *src);
-void func_00247C10(SplashObj *o, Vec4 *pos, Vec4 *dir, unsigned int i);  /* Impact_Parameter_Calculator */
+int BloodSplashPhenomenon00_Object_Initialize(SplashObj *o, SplashElem *e);    /* Object_Initialize */
+void sceVu0SubVector(Vec4 *dst, void *a, void *b);
+void sceVu0AddVector(Vec4 *dst, Vec4 *a, Vec4 *b);
+unsigned int fptoui(float f);
+void sceVu0CopyVector(Vec4 *dst, Vec4 *src);
+void BloodSplashPhenomenon00_CalcDirection(SplashObj *o, Vec4 *pos, Vec4 *dir, unsigned int i);  /* Impact_Parameter_Calculator */
 extern float D_0039AA18[];
 extern float D_0039AA10[];
 
@@ -62,7 +62,7 @@ unsigned int HH_Class_Blood_Splash_Phenomenon_00(void *pBlock, SplashElem *pE) {
     }
     switch (o->step) {
     case 0:
-        func_00247A70(o, pE);
+        BloodSplashPhenomenon00_Object_Initialize(o, pE);
         o->step++;
         break;
     case 1:
@@ -71,8 +71,8 @@ unsigned int HH_Class_Blood_Splash_Phenomenon_00(void *pBlock, SplashElem *pE) {
         if (s != pE->x30) {
             s = src->xA8 / pE->x30;
         }
-        func_002BDDC0(&d, &src->pos, &src->opos);
-        func_002BDDA8(&pE->pos, &pE->pos, &d);
+        sceVu0SubVector(&d, &src->pos, &src->opos);
+        sceVu0AddVector(&pE->pos, &pE->pos, &d);
         pE->pos.v[1] *= s;
         pE->x30 = src->xA8;
         i = 0;
@@ -80,12 +80,12 @@ unsigned int HH_Class_Blood_Splash_Phenomenon_00(void *pBlock, SplashElem *pE) {
             off = i * 4;
             st = ((SplashObj *)(off + (int)o))->start[0];
             if (!((tm = o->timer) <= st)) {
-                k = func_002C1CF0((tm - st) / *(float *)((char *)D_0039AA18 + off));
+                k = fptoui((tm - st) / *(float *)((char *)D_0039AA18 + off));
                 cnt = 1;
                 m = o->done[i];
-                m = func_002C1CF0(*(float *)((char *)D_0039AA10 + off)) - m;
-                func_002BDE38(&pos, &pE->pos);
-                func_002BDE38(&dir, &pE->dir);
+                m = fptoui(*(float *)((char *)D_0039AA10 + off)) - m;
+                sceVu0CopyVector(&pos, &pE->pos);
+                sceVu0CopyVector(&dir, &pE->dir);
                 if (i == 1) {
                     dir.v[0] = 0.0f;
                     dir.v[1] = -500.0f;
@@ -98,7 +98,7 @@ unsigned int HH_Class_Blood_Splash_Phenomenon_00(void *pBlock, SplashElem *pE) {
                         cnt *= k;
                     }
                     for (j = 0; j < cnt; j++) {
-                        func_00247C10(o, &pos, &dir, i);
+                        BloodSplashPhenomenon00_CalcDirection(o, &pos, &dir, i);
                     }
                 }
             }

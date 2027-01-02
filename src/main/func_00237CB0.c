@@ -1,9 +1,10 @@
+/* mcUnpackGameData: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
 void func_002984B8(void *, void *, s32);
 void shCharacterExtGameData(void *);
-void func_002381B0(void);
+void optionApplyAll(void);
 extern s32 D_011C1460[4];
 extern s32 D_011F3340[4];
 extern s8 D_011F3320;
@@ -20,7 +21,7 @@ extern s8 D_01180070[];
 extern s8 D_011F4D00[];
 extern s8 D_011F38C0[];
 
-void func_00237CB0(void) {
+void mcUnpackGameData(void) {
     register s32 *d;
     register s32 *s;
 
@@ -45,5 +46,5 @@ void func_00237CB0(void) {
     }
     D_011F3320 = 1;
     shCharacterExtGameData(D_011F38C0);
-    func_002381B0();
+    optionApplyAll();
 }

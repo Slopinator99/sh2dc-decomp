@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mcStoreInfo: a name of ours, the original name is not known */
 #include "types.h"
 
 #define NULL ((void *)0)
@@ -13,7 +14,7 @@ typedef struct {
     s8 p08[0x88];
     /* 0x90 */ s32 x90;
 } Unk2B29F0;
-void func_002B29F0(s32 arg0) {
+void mcStoreInfo(s32 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0 | 0x20000000;

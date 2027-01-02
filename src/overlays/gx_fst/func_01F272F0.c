@@ -17,7 +17,7 @@ s32 DramaDemoNumber(void);
 s32 EventProgressCheck(void);
 void sh2gfw_Set_Fogfar(f32);
 void sh2gfw_Set_FogNear(f32);
-void func_2BDE38(f32 *, f32 *);
+void sceVu0CopyVector(f32 *, f32 *);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 void kari_sh2setGS_fogcolor(u8, u8, u8);
 void kari_sh2setGS_clearcolor(u8, u8, u8, u8);
@@ -39,7 +39,7 @@ void func_01F272F0(void) {
         sh2gfw_Set_Fogfar(D_01F28050);
         sh2gfw_Set_FogNear(D_01F28058);
         D_2D6B38 = D_01F28060;
-        func_2BDE38(D_2D6C30, D_01F28080);
+        sceVu0CopyVector(D_2D6C30, D_01F28080);
         r = D_01F28068[0];
         D_2D6E00[0] = r;
         g = D_01F28068[1];

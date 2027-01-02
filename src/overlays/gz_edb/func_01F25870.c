@@ -9,10 +9,10 @@ void CharaDataLoadDemo();
 s32 FcGetFileSize();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void CharaDataDeleteOne();
-s32 func_221290();
+s32 charaDataCopyNew();
 void shCharacterPlayerModelToPlayable();
 void shCharacter_Manage_Delete();
 void CharaWorkCreate();
@@ -48,7 +48,7 @@ s32 func_01F25870(void) {
         FcRead(&D_3D3298, b);
         fsSync(0, -1);
         CharaAdminPlayableDisplay(2);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F26920) != 0) {
@@ -58,9 +58,9 @@ s32 func_01F25870(void) {
     case 0xD:
         CharaDataDeleteOne(0x102);
         b = *(u8 **)0x01F26B80;
-        *(s32 *)0x01F26B80 = func_221290(&D_3D3298, b);
+        *(s32 *)0x01F26B80 = charaDataCopyNew(&D_3D3298, b);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         shCharacter_Manage_Delete(0, 0x108, 0);
         shCharacter_Manage_Delete(0, 0x42A, 0);

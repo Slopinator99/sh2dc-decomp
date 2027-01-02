@@ -7,7 +7,7 @@ extern f32 D_002D6CC0, D_002D6CC4, D_002D6CC8, D_002D6CCC;
 s32 sh2gfw_Check_DemoSpotLight(void);
 void sh2gfw_Get_DemoSpotPosDirCol(V4 *, V4 *, V4 *);
 void shGetJamesLightPosOriginal(V4 *, V4 *);
-void func_002BDE38(V4 *, V4 *);
+void sceVu0CopyVector(V4 *, V4 *);
 void sh2gde_get_spotposdir(V4 *, V4 *);
 void sh2gfw_Get_DemoSpotParm(V4 *);
 void sh2gde_getspotKTParams(V4 *a, V4 *b, V4 *c, f32 *d, s32 e) {
@@ -20,16 +20,16 @@ void sh2gde_getspotKTParams(V4 *a, V4 *b, V4 *c, f32 *d, s32 e) {
             sh2gfw_Get_DemoSpotPosDirCol(&p, &q, c);
         } else {
             shGetJamesLightPosOriginal(&p, &q);
-            func_002BDE38(c, (V4 *)D_002D6C90);
+            sceVu0CopyVector(c, (V4 *)D_002D6C90);
         }
-        func_002BDE38(a, &p);
-        func_002BDE38(b, &q);
+        sceVu0CopyVector(a, &p);
+        sceVu0CopyVector(b, &q);
     } else {
         if (sh2gfw_Check_DemoSpotLight()) {
             sh2gfw_Get_DemoSpotPosDirCol(a, b, c);
         } else {
             sh2gde_get_spotposdir(a, b);
-            func_002BDE38(c, (V4 *)D_002D6C90);
+            sceVu0CopyVector(c, (V4 *)D_002D6C90);
         }
     }
     if (sh2gfw_Check_DemoSpotLight()) {
@@ -43,6 +43,6 @@ void sh2gde_getspotKTParams(V4 *a, V4 *b, V4 *c, f32 *d, s32 e) {
         t.y = D_002D6CCC;
         t.z = D_002D6CC0;
         t.w = D_002D6CC8;
-        func_002BDE38((V4 *)d, &t);
+        sceVu0CopyVector((V4 *)d, &t);
     }
 }

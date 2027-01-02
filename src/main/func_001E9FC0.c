@@ -1,6 +1,7 @@
 /* CFLAGS: -O4,p */
-void func_001E9FD0(void);
-void func_001E9FC0(void)
+/* shSemaWakeAllI: a name of ours, the original name is not known */
+void shSemaWakeAllMainI(void);
+void shSemaWakeAllI(void)
 {
-    func_001E9FD0();
+    shSemaWakeAllMainI();
 }

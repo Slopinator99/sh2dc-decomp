@@ -1,11 +1,12 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_002B1AE0(void);
-void func_002B1B28(void);
-void func_002A8948(unsigned int v)
+/* ipuInitSetD4Chcr: a name of ours, the original name is not known */
+int DIntr(void);
+void EIntr(void);
+void ipuInitSetD4Chcr(unsigned int v)
 {
-    func_002B1AE0();
+    DIntr();
     *(volatile unsigned int *)0x1000F590 = *(volatile unsigned int *)0x1000F520 | 0x10000;
     *(volatile unsigned int *)0x1000B400 = v;
     *(volatile unsigned int *)0x1000F590 = *(volatile unsigned int *)0x1000F520 & ~0x10000;
-    func_002B1B28();
+    EIntr();
 }

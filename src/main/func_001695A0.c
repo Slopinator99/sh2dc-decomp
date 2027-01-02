@@ -1,22 +1,23 @@
+/* enSCUCheckCeiling: a name of ours, the original name is not known */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
 
-s32 func_00169700(EnLOCAL_DATA *, f32 *);
+s32 enSCUCheckCeilingAt(EnLOCAL_DATA *, f32 *);
 
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-s32 func_001695A0(EnLOCAL_DATA *arg0) {
+s32 enSCUCheckCeiling(EnLOCAL_DATA *arg0) {
     EnLOCAL_DATA *e;
     f32 p[4] __attribute__((aligned(16)));
     register f32 *s;
     register f32 *d;
 
     e = arg0;
-    if (func_00169700(arg0, &arg0->scp->pos.x)) {
+    if (enSCUCheckCeilingAt(arg0, &arg0->scp->pos.x)) {
         return 1;
     }
     s = &e->scp->pos.x;
@@ -26,20 +27,20 @@ s32 func_001695A0(EnLOCAL_DATA *arg0) {
         sq t7, 0(d)
     }
     p[0] -= 150.0f;
-    if (func_00169700(e, d)) {
+    if (enSCUCheckCeilingAt(e, d)) {
         return 1;
     }
     p[0] = 150.0f + e->scp->pos.x;
-    if (func_00169700(e, p)) {
+    if (enSCUCheckCeilingAt(e, p)) {
         return 1;
     }
     p[0] = e->scp->pos.x;
     p[2] -= 150.0f;
-    if (func_00169700(e, p)) {
+    if (enSCUCheckCeilingAt(e, p)) {
         return 1;
     }
     p[2] = 150.0f + e->scp->pos.z;
-    if (func_00169700(e, p)) {
+    if (enSCUCheckCeilingAt(e, p)) {
         return 1;
     }
     return 0;

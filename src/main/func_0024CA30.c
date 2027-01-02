@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* effectSetStep: a name of ours, the original name is not known */
 /* Ground impact post placed by address before HH_Effect_Object_Ground_Impact_Post_forEnemy (src/Effect2/hh_class_object_execute.c) */
 #include "sub_character.h"
 typedef struct {
@@ -16,17 +17,17 @@ typedef struct {
     int x38;      /* 0x38 */
     int x3C;      /* 0x3C */
 } Desc;
-void func_002BDE38(float *dst, float *src);
+void sceVu0CopyVector(float *dst, float *src);
 void *HH_Effect_Object_Infomeation_Get(void);
 void ImpactDescriptor_Post(void *mgr, Desc *desc);
 int RoomNameJms(void);
 void memset(void *p, int c, int n);              /* memset */
-void func_002BDDA8(Vec4 *d, Vec4 *a, float *b);         /* add */
+void sceVu0AddVector(Vec4 *d, Vec4 *a, float *b);         /* add */
 void clCheckHitEyesOnlyFloor(_CL_VHIT_RESULT *h, int a, float *from, Vec4 *to);
 extern unsigned int D_011377EC;
 extern Vec4 D_0039B110;
 
-void func_0024CA30(float *p0, float *p1, int x, int y) {
+void effectSetStep(float *p0, float *p1, int x, int y) {
     int room;
     int post;
     int ground;
@@ -41,8 +42,8 @@ void func_0024CA30(float *p0, float *p1, int x, int y) {
     other = 0;
     d.a = 0;
     d.b = 0;
-    func_002BDE38(d.v0, p0);
-    func_002BDE38(d.v1, p1);
+    sceVu0CopyVector(d.v0, p0);
+    sceVu0CopyVector(d.v1, p1);
     switch (room) {
     case 0xAB:
         if (!(p0[1] <= -10.0f) || !(p1[1] <= -10.0f)) {
@@ -85,7 +86,7 @@ void func_0024CA30(float *p0, float *p1, int x, int y) {
         to = D_0039B110;
         memset(&hit, 0, sizeof(hit));
         post = 1;
-        func_002BDDA8(&to, &to, d.v0);
+        sceVu0AddVector(&to, &to, d.v0);
         clCheckHitEyesOnlyFloor(&hit, 0, d.v0, &to);
         if (hit.kind == 1) {
             d.v0[1] = d.v1[1] = hit.hobj.wall.cp[1];

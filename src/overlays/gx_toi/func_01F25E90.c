@@ -50,21 +50,21 @@ extern Pkt D_1F26700;
 extern MT D_E829A0;
 extern f32 D_01F26690[];
 extern Q16 D_2D6A60;
-void func_2BDE48(MT *, MT *);
-void func_2BE688(IV *, MT *, f32 *, s32);
+void sceVu0CopyMatrix(MT *, MT *);
+void sceVu0RotTransPers(IV *, MT *, f32 *, s32);
 void d1cSend(void *);
 #define W(o) (*(u32 *)(D_1F26700 + (o)))
 #define DW(o) (*(u64 *)(D_1F26700 + (o)))
 #define QW(o) (*(Q16 *)(D_1F26700 + (o)))
 #define QI(o) (*(__int128 *)(D_1F26700 + (o)))
 
-/* Builds a GS packet in a global struct (fields by offset); v is the transformed position (func_2BE688 output). */
+/* Builds a GS packet in a global struct (fields by offset); v is the transformed position (sceVu0RotTransPers output). */
 s32 func_01F25E90(s32 a) {
     IV v;
     MT m;
 
-    func_2BDE48(&m, &D_E829A0);
-    func_2BE688(&v, &m, D_01F26690, 1);
+    sceVu0CopyMatrix(&m, &D_E829A0);
+    sceVu0RotTransPers(&v, &m, D_01F26690, 1);
     D_1F26700.w00 = 0x10000007;
     D_1F26700.w04 = 0;
     D_1F26700.w08 = 0;

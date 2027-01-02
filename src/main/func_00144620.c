@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enemyInitWork: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -17,7 +18,7 @@ EnLOCAL_DATA;
 typedef struct { void (*f[15])(EnLOCAL_DATA *); } T;
 extern T D_002D2ED0; extern EnLOCAL_DATA *D_0058B2E0;
 void shQzero(void *, s32); void enMoveExec(EnLOCAL_DATA *); u32 shRandI(void);
-void func_00144620(EnLOCAL_DATA *e, SubCharacter *s) {
+void enemyInitWork(EnLOCAL_DATA *e, SubCharacter *s) {
     T t;
     s32 k;
     s32 n;

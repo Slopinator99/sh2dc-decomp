@@ -1,3 +1,4 @@
+/* enTY2CtrlWaitNearWall: a name of ours, the original name is not known */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -24,7 +25,7 @@ void enResetDamage(Enemy *);
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void func_0016D9C0(Enemy *arg0) {
+void enTY2CtrlWaitNearWall(Enemy *arg0) {
     Enemy *e;
     register f32 *s;
     register f32 *d;

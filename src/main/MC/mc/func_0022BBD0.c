@@ -16,7 +16,7 @@ typedef struct {
 } MCWork;
 extern MCWork *D_011F3300;
 extern s32 D_011F3310;
-void func_00225270(s32, s32, s32);
+void mcPushJob(s32, s32, s32);
 
 /* mcLoadData (src/MC/mc.c) */
 void mcLoadData(s32 port, s32 dir, s32 file) {
@@ -41,5 +41,5 @@ void mcLoadData(s32 port, s32 dir, s32 file) {
         D_011F3310 |= 2;
         return;
     }
-    func_00225270(10, port, (s16)((s8)dir * 15 + (s8)file));
+    mcPushJob(10, port, (s16)((s8)dir * 15 + (s8)file));
 }

@@ -75,9 +75,9 @@ extern Wave_Element _wave_element_list[3];
 extern f32 D_003AA260, D_003AA268, D_003AA270, D_003AA278, D_003AA280;
 extern s32 D_01101BA4;
 extern u32 D_011377DC, D_011377FC;
-void func_0025B8F0(f32 *);
+void effectGetPlayerPos(f32 *);
 void HH_ClassWrapper_ViewDirection_Get(f32 *);
-void func_002BDE38(f32 *, f32 *);
+void sceVu0CopyVector(f32 *, f32 *);
 
 void HH_Class_WaterCommon_WaveArea_Calculator(WaveArea_Infomeation *, Wave_Element *, u32, u32);
 s32 HH_Class_WaterCommon_WaveArea_CurrentArea_Search(f32 *, WaveArea_Infomeation *, u32);
@@ -87,10 +87,10 @@ void HH_Class_WaterCommon_Area_Enable_Table_Clear(u32 *, u32);
 void HH_Class_WaterCommon_Area_Enable_Manager(u32 *, WaveArea_Infomeation *, u32, s32);
 f32 HH_MathWrapper_Sinf(f32);
 f32 HH_MathWrapper_Cosf(f32);
-void func_002BDDA8(f32 *, f32 *, f32 *);
-void func_0028D220(HH_Object_Water_80 *);
-u32 func_0028D250(HH_Object_Water_80 *);
-u32 func_0028D2E0(HH_Object_Water_80 *, f32 *, f32 *, u32, u32);
+void sceVu0AddVector(f32 *, f32 *, f32 *);
+void Water80_Grid_Work_Initialize(HH_Object_Water_80 *);
+u32 Water80_Initialize(HH_Object_Water_80 *);
+u32 Water80_Draw(HH_Object_Water_80 *, f32 *, f32 *, u32, u32);
 u32 rand(void);
 f32 fmodf(f32, f32);
 
@@ -104,7 +104,7 @@ u32 HH_Class_Water_80(void *pBlock, ImpactQueue_Element *pElement) {
 
     switch (pThis->Step) {
     case 0:
-        func_0028D250(pThis);
+        Water80_Initialize(pThis);
         if ((D_011377FC >> 13) & 1) {
             pThis->Step = 2;
         } else {
@@ -112,9 +112,9 @@ u32 HH_Class_Water_80(void *pBlock, ImpactQueue_Element *pElement) {
             pThis->Timer = 8.0f;
         }
     case 1:
-        func_0028D220(pThis);
+        Water80_Grid_Work_Initialize(pThis);
         area = HH_Class_WaterCommon_WaveArea_CurrentArea_Search(pElement->Option.Vector[0], D_003AA020, 1);
-        func_0025B8F0(pos);
+        effectGetPlayerPos(pos);
         HH_ClassWrapper_ViewDirection_Get(temp);
         HH_Class_WaterCommon_Area_Enable_Table_Clear(pThis->Area_Enable_Table, 1);
         if (area != -1) {
@@ -161,7 +161,7 @@ u32 HH_Class_Water_80(void *pBlock, ImpactQueue_Element *pElement) {
         {
             f32 temp[4];
             if ((D_01101BA4 >> 6) & 1) {
-                func_0025B8F0(temp);
+                effectGetPlayerPos(temp);
                 if ((D_011377DC >> 27) & 1) {
                     temp[1] = 3500.0f + D_003AA268;
                     temp[0] = D_003AA278;
@@ -170,20 +170,20 @@ u32 HH_Class_Water_80(void *pBlock, ImpactQueue_Element *pElement) {
                     temp[1] = 3500.0f + D_003AA268;
                 }
             } else {
-                func_0025B8F0(temp);
+                effectGetPlayerPos(temp);
                 temp[1] = 3500.0f + D_003AA270;
             }
             temp[0] -= 6750.0f;
             temp[2] -= 6750.0f;
-            func_002BDE38(pThis->Location_Defference, temp);
+            sceVu0CopyVector(pThis->Location_Defference, temp);
         }
         for (i = 0; i < 1; i++) {
             if (pThis->Area_Enable_Table[i] != 0) {
                 WaveArea_Infomeation *pArea_Info = &D_003AA020[i];
                 f32 world_location[4];
-                func_002BDDA8(world_location, pArea_Info->World_Location, pThis->Location_Defference);
+                sceVu0AddVector(world_location, pArea_Info->World_Location, pThis->Location_Defference);
                 HH_Class_WaterCommon_WaveArea_Calculator(pArea_Info, pThis->Wave_Info, 20, i);
-                func_0028D2E0(pThis, pThis->pArea_Grid_Y_Value_Table[i], world_location, pArea_Info->Grid_Index[0],
+                Water80_Draw(pThis, pThis->pArea_Grid_Y_Value_Table[i], world_location, pArea_Info->Grid_Index[0],
                               pArea_Info->Grid_Index[1]);
             }
         }

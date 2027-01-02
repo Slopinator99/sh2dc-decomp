@@ -1,5 +1,6 @@
+/* cdAlarmSignalSema: a name of ours, the original name is not known */
 void iSignalSema(void);
-asm void func_002A5008(void) {
+asm void cdAlarmSignalSema(void) {
     addiu $sp, $sp, -0x10
     sd $ra, 0x0($sp)
     jal iSignalSema

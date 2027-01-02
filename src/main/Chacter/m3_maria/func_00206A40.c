@@ -3,7 +3,7 @@
 extern char D_011C1C95;
 int SCAnimeTypeSwitch();
 int SCLightOnNowSwitch();
-int func_0020EC60();
+int mariaStatusClear();
 
 int HumanMARInit(SubCharacter *a0) {
     int c1;
@@ -15,6 +15,6 @@ int HumanMARInit(SubCharacter *a0) {
     t1 = a0->battle.status;
     a0->battle.status = (t1 | 1024);
     D_011C1C95 = 3;
-    c3 = func_0020EC60();
+    c3 = mariaStatusClear();
     return 0;
 }

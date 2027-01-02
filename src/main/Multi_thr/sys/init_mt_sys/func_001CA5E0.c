@@ -2,9 +2,9 @@
 extern char D_01174640[];
 int fsSync();
 int ThreadPadStart();
-int func_001E9DF0();
-int func_001E9E20();
-int func_001EA040();
+int shSemaSignal();
+int shSemaCreate();
+int shSemaWakeAll();
 int WaitSema();
 
 int init_sh2_devsys(void) {
@@ -12,11 +12,11 @@ int init_sh2_devsys(void) {
     int r3;
     int r5;
     
-    r1 = func_001E9E20(0, 0x100, 0);
+    r1 = shSemaCreate(0, 0x100, 0);
     fsSync(0, -1);
     r3 = ThreadPadStart(D_01174640, 0x2000, 6, 0, r1);
-    func_001EA040(r1);
+    shSemaWakeAll(r1);
     r5 = WaitSema(r3);
-    func_001E9DF0(r5);
+    shSemaSignal(r5);
     return r3;
 }

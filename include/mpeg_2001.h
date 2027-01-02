@@ -274,7 +274,7 @@
 #define mpeg_x1DC D_PAL_00363D1C
 #define mpeg_x1E0 D_PAL_00363F4C
 #define mpeg_x1E4 D_PAL_00363D20
-/* the compiler picks registers by the names of these three: an address alone gives others in func_002B69F8 */
+/* the compiler picks registers by the names of these three: an address alone gives others in mpegSkipBits */
 #define mpeg_x818 mpeg_x818_PAL_00363D24
 #define mpeg_x81C D_PAL_00363CB8
 #define mpeg_x820 D_PAL_00364580
@@ -289,7 +289,7 @@
 #define mpeg_x850 D_PAL_00363B64
 #define mpeg_x854 D_PAL_00363B68
 #endif
-unsigned int func_002B6AE8(int);
+unsigned int mpegGetBits(int);
 extern MPEG_HANDLE mpeg_cur MPEG_DATA;
 extern int mpeg_x11C MPEG_DATA;
 extern int mpeg_x12C MPEG_DATA;

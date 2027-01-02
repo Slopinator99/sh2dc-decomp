@@ -1,8 +1,9 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceSifFreeIopHeap (libsifiop): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002B00E0();
-void func_002B0158(void)
+s32 sceSifFreeSysMemory();
+void sceSifFreeIopHeap(void)
 {
- do { func_002B00E0(); } while (0);
+ do { sceSifFreeSysMemory(); } while (0);
 }

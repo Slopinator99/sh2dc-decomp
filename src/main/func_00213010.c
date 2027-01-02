@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enONIGetDamageAnime: a name of ours, the original name is not known */
 #include "enemy_work.h"
 #include "sub_character.h"
 float shAtanV(float *v);  /* shAtanV */
@@ -9,7 +10,7 @@ inline float fabsf(register float x) {
     return x;
 }
 
-int func_00213010(EnLOCAL_DATA *e) {
+int enONIGetDamageAnime(EnLOCAL_DATA *e) {
     float a;
     int front;
 

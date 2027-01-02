@@ -1,7 +1,7 @@
 /* shCdSeekW (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_001C71E0();
+s32 cdRequestStart();
 s32 SignalExec();
 s32 shCdSeek();
 s32 ___shCdDiskReady();
@@ -16,7 +16,7 @@ s32 shCdSeekW(s32 a) {
 
     t = *(volatile u16 *)0x10001800;
 
-    func_001C71E0();
+    cdRequestStart();
     do {
         r = shCdSeek(a);
         if (r != 0) {

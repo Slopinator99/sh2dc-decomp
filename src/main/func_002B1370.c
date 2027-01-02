@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* tlbPatchCopyWords: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_002B1370(s32 *arg0, s32 *arg1, u32 arg2) {
+s32 tlbPatchCopyWords(s32 *arg0, s32 *arg1, u32 arg2) {
     s32 *var_a0;
     s32 *var_a1;
     s32 temp_v1;

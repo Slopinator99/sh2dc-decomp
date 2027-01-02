@@ -2,16 +2,16 @@
 #include "types.h"
 #include "enemy_work.h"
 
-s32 func_00145850();
+s32 enemyCheckWakeUp();
 s32 enSleepOut();
 s32 enFlagSetLieDown();
-s32 func_00146110();
+s32 enemyClearCollisionFlag();
 extern s32 D_0058B334;
 
 void enTYUCtrlSleep(EnLOCAL_DATA *arg0) {
     s8 temp_a0;
 
-    if (func_00145850() != 0) {
+    if (enemyCheckWakeUp() != 0) {
         enSleepOut(arg0);
         D_0058B334 += 1;
         temp_a0 = arg0->sslv;
@@ -21,7 +21,7 @@ void enTYUCtrlSleep(EnLOCAL_DATA *arg0) {
             enFlagSetLieDown(arg0);
             return;
         case 6:
-            func_00146110(arg0);
+            enemyClearCollisionFlag(arg0);
             arg0->mlv = 9;
             arg0->slv = 0;
             break;

@@ -4,17 +4,17 @@
 
 #define NULL ((void *)0)
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void func_1B69D0();
+void evDrawCursorFade();
 void EvSubPictureFilter();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 #include "asm_mark.h"
 #include "sub_character.h"
@@ -48,7 +48,7 @@ s32 func_01F26ED0(void) {
 
     switch (D_1137720) {
     case 0:
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         ST(0x10);
         *(__int128 *)&pos = 0;
         *(__int128 *)&rot = 0;
@@ -87,7 +87,7 @@ s32 func_01F26ED0(void) {
         }
         ST(0xD);
         layer_adr &= ~0x10000;
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

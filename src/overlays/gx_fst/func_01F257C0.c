@@ -1,17 +1,17 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void func_1B69D0();
+void evDrawCursorFade();
 void EvSubPictureFilter();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -21,7 +21,7 @@ extern volatile u32 D_11377B8;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-s32 func_1EC130();
+s32 gameGetReadBuffer();
 void FcRead();
 void EvSubPictureInit();
 s32 fsSync();
@@ -36,8 +36,8 @@ extern s32 D_01F27DF4;
 extern Q16 D_01F27E20, D_01F27E30;
 extern s32 D_3D2B48, D_01F27D50, D_01F27DF0;
 extern Q16 D_01F27CF0;
-void func_19AFA0();
-s32 func_19B080();
+void shSdBgmRequest();
+s32 shSdBgmIsStopped();
 void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
 #define PLN (*(s32 *)0x3FF780)
 void EvSubMovieReady();
@@ -45,7 +45,7 @@ s32 EvSubMovieStart();
 s32 movieGetLastExitStatus();
 void EvSubMovieEnd();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void MemShareWaitRealloc();
 void func_01F272C0();
@@ -55,7 +55,7 @@ void vcReturnPreAutoCamWork();
 s32 shRandI();
 s32 shCharacterGetSubCharacter(s32, s32);
 void shCharacterHumanAGLAnimeSetP(s32, s32);
-void func_242FD0();
+void mapSetOption0();
 
 s32 func_01F257C0(void) {
     s32 f;
@@ -71,16 +71,16 @@ s32 func_01F257C0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         ScreenEffectFadeStart(7, 1.5f);
-        func_19AFA0(2);
+        shSdBgmRequest(2);
         ST(0x10);
     case 0x10:
         if (ScreenEffectFadeCheck() == 0) {
             break;
         }
-        if (func_19B080() == 0) {
+        if (shSdBgmIsStopped() == 0) {
             break;
         }
         f = 1;
@@ -109,7 +109,7 @@ s32 func_01F257C0(void) {
         EvSubMovieEnd();
         D_01F27DF4 = D_01F28100;
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, f);
+        playerSetEventFlag2000(PL, f);
         ScreenEffectFadeStart(5, 0.0f);
         ST(0x16);
     case 0x16:
@@ -127,8 +127,8 @@ s32 func_01F257C0(void) {
     case 0xD:
         ScreenEffectFadeStart(5, 0.0f);
         shCharacter_Manage_Delete(0, 0x103, 0);
-        func_11FEC0(PL, 0);
-        func_11FF20(PL, 0);
+        playerSetEventFlag2000(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
@@ -141,11 +141,11 @@ s32 func_01F257C0(void) {
         o = shCharacterGetSubCharacter(0x107, 0);
         shCharacterHumanAGLAnimeSetP(o, 0xF3E);
         shCharacterSetPosAfterDemo(3.1415927f, o, &D_01F27CF0);
-        func_19AFA0(3);
+        shSdBgmRequest(3);
         return 1;
     }
     if (f) {
-        func_242FD0(0x1000B);
+        mapSetOption0(0x1000B);
     }
     return 0;
 }

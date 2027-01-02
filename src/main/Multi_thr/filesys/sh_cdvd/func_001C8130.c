@@ -1,15 +1,15 @@
 /* shCdGetDiskType (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
-extern void func_001C71E0();
+extern void cdRequestStart();
 extern void WaitCmd();
-extern int func_002A65D0();
+extern int sceCdGetDiskType();
 extern void SignalCmd();
 extern void SignalExec();
 
 int shCdGetDiskType(void) {
     int t0;
-    func_001C71E0();
+    cdRequestStart();
     WaitCmd();
-    t0 = func_002A65D0();
+    t0 = sceCdGetDiskType();
     SignalCmd();
     SignalExec();
     return t0;

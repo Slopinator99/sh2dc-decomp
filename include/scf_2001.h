@@ -31,9 +31,9 @@
 extern char scf_file[], scf_bcd_max[], scf_bin_max[], scf_null[], scf_minutes[], scf_days[];
 extern char scf_print_zone[], scf_print_format[], scf_print_summer[], scf_print_clock[];
 void scf_assert(char *, int, char *);
-int func_001EA410();
+int wrapPrintf();
 #define SCF_ASSERT(test, line, message) if (!(test)) scf_assert(scf_file, line, message);
-#define SCF_PRINT(what, value) func_001EA410(what, value);
+#define SCF_PRINT(what, value) wrapPrintf(what, value);
 #else
 #define scf_days D_003CC268
 #define SCF_ASSERT(test, line, message)

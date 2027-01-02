@@ -6,7 +6,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 p0; u16 unk2; s32 p4[2]; f32 a, b; s8 p14[0xC]; u8 st, ed; s8 p22[2]; } T;
 extern T D_003C1360[];
-void shGetEnemyAttackStartPos(SubCharacter *, u16, f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void func_002BDE38(f32 *, f32 *);
+void shGetEnemyAttackStartPos(SubCharacter *, u16, f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void sceVu0CopyVector(f32 *, f32 *);
 void shBattleAttackByEnemyHug(SubCharacter *s, u16 atk) {
     f32 pos[4];
     f32 vec[4];
@@ -31,5 +31,5 @@ void shBattleAttackByEnemyHug(SubCharacter *s, u16 atk) {
     if (s->battle.prev_atk_pos[3]) {
         clBattleAddQue(&que);
     }
-    func_002BDE38((f32 *)&s->battle.prev_atk_pos, que.eve);
+    sceVu0CopyVector((f32 *)&s->battle.prev_atk_pos, que.eve);
 }

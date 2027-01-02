@@ -15,8 +15,8 @@ typedef struct
   u8 pAF0[0x1A0];
 } Bm;
 extern Bm D_00E82D80[5];
-void func_002BDDA8(f32 *, void *, f32 *);
-void func_002BDCD0(f32 *, f32 *);
+void sceVu0AddVector(f32 *, void *, f32 *);
+void sceVu0InversMatrix(f32 *, f32 *);
 s32 sh2gfw_Jump_BlockPos(s32 mapidno, f32 *jv)
 {
   Bm *pB;
@@ -26,8 +26,8 @@ s32 sh2gfw_Jump_BlockPos(s32 mapidno, f32 *jv)
     pB = &D_00E82D80[slot];
     if (pB->id && ((*pB->id) == mapidno))
     {
-      func_002BDDA8(pB->b, pB->q + 0x30, jv);
-      func_002BDCD0(pB->c, pB->a);
+      sceVu0AddVector(pB->b, pB->q + 0x30, jv);
+      sceVu0InversMatrix(pB->c, pB->a);
       return 1;
     }
   }

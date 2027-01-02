@@ -1,6 +1,7 @@
 /* CFLAGS: -O4,p */
-void func_001E9E90(void);
-void func_001E9DF0(void)
+/* shSemaSignal: a name of ours, the original name is not known */
+void shSemaSignalSafe(void);
+void shSemaSignal(void)
 {
-    func_001E9E90();
+    shSemaSignalSafe();
 }

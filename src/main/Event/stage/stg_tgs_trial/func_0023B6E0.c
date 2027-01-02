@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 #pragma fast_fptosi on
 /* EvProgTrialEnd (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int func_0011FF20();
-int func_002794A0();
-int func_001B69D0();
+int playerSetEventFlag4000();
+int playerRequestEventAnime();
+int evDrawCursorFade();
 float shGetDT(void);
 void shQzero(void *p, int n);
 void PictureDraw(void *p);
@@ -40,8 +40,8 @@ int EvProgTrialEnd(void) {
 
     switch (D_01137720) {
     case 0:
-        func_0011FF20(D_003FF780, 1);
-        func_002794A0(0x65);
+        playerSetEventFlag4000(D_003FF780, 1);
+        playerRequestEventAnime(0x65);
         D_01137700 = 0.0f;
         D_01137720 = 0x10;
         ev_s_step = 0;
@@ -66,7 +66,7 @@ int EvProgTrialEnd(void) {
         m.x34 = 0x80;
         m.h42 |= 0x20;
         PictureDraw((void *)&m);
-        func_001B69D0();
+        evDrawCursorFade();
         break;
     case 13:
         shQzero((void *)&m, 0x44);
@@ -88,7 +88,7 @@ int EvProgTrialEnd(void) {
         D_01101B94 = 0;
         D_01101B98 = 0;
         D_01101B9C = 0;
-        func_001B69D0();
+        evDrawCursorFade();
         return 1;
     }
     return 0;

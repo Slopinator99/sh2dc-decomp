@@ -2,7 +2,7 @@
 #include "types.h"
 #include "enemy_work.h"
 
-f32 *func_00145A10(s8 *);
+f32 *enemyGetTargetPos(s8 *);
 
 f32 enGetPlayerDistance(EnLOCAL_DATA *arg0) {
     register f32 *a;
@@ -10,7 +10,7 @@ f32 enGetPlayerDistance(EnLOCAL_DATA *arg0) {
     register f32 r;
 
     b = (f32 *)((s8 *)arg0->scp + 0x20);
-    a = func_00145A10((s8 *)arg0);
+    a = enemyGetTargetPos((s8 *)arg0);
     asm {
         lwc1 r, 0(a)
         lwc1 f8, 0(b)

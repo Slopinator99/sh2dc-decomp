@@ -40,16 +40,16 @@ void DdsPlayLight(s32);
 void DdsPlayCharacter(s32);
 void func_002984B8(void *, void *, u32);
 s32 strcmp(s8 *, s8 *);
-void func_0029B7D0(s8 *, s8 *, s32);
-void func_0029B988(s8 *, s8 *, s32);
-void func_00279C90(SubCharacter *);
+void strncmp(s8 *, s8 *, s32);
+void strncpy(s8 *, s8 *, s32);
+void charaDramaAnimeExec(SubCharacter *);
 
 static inline void copyName(s8 *a_, s8 *b_, s32 c_) {
     s8 *a = a_;
     s8 *b = b_;
     s32 c = c_;
 
-    func_0029B988(a, b, c);
+    strncpy(a, b, c);
 }
 s32 DramaDemoInit(DramaDemo_PlayInfo *demo) {
     VuVec pos;
@@ -65,7 +65,7 @@ s32 DramaDemoInit(DramaDemo_PlayInfo *demo) {
     pos[3] = 1.0f;
     vuUnitW(rot);
     D_01144548 = (s8 *)demo->adr_dds_top;
-    func_0029B7D0(D_01144548, D_003C3C50, 3);
+    strncmp(D_01144548, D_003C3C50, 3);
     D_01144548 += 0x10;
     D_01144FA8 = DdsReadShort();
     D_01144548 += 2;
@@ -123,7 +123,7 @@ s32 DramaDemoInit(DramaDemo_PlayInfo *demo) {
         for (i = 0; i < D_01144520; i++) {
             if (D_01144550[i]->kind == 0x100 || D_01144550[i]->kind == 0x101 || D_01144550[i]->kind == 0x102 || D_01144550[i]->kind == 0x103) {
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-                func_00279C90(D_01144550[i]);
+                charaDramaAnimeExec(D_01144550[i]);
 #else
                 D_011444D8 = D_01144550[i];
                 D_01144FB8 |= 0x400;

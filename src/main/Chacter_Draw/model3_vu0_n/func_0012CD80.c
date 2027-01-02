@@ -9,7 +9,7 @@ typedef struct { s8 p0[0x20]; u64 x20; s8 p28[0x8]; u64 x30; s8 p38[0x8]; u128 x
 typedef struct { s8 p0[0x18]; s32 x18, x1C; } Ph;
 typedef struct { s8 p0[0x38]; s32 x38, x3C; s8 p40[5]; u8 x45; s8 p46[0x3A]; f32 x80[3]; } Pt; typedef struct { s8 p0[0x80]; void *x80; } Dma;
 extern s8 *D_002D28F0; extern Ph *D_00451860; extern s32 D_0045186C, D_00452560;
-Dma *func_002A69D8(s32); f32 *LightReflectionColor(void); void *func_00130310(s32); s32 func_002A7278(Dma *, s32, s32); void ktVif1Ot2AppendFake(void *, s32, void *, Tn *); void func_002A6E00(Dma *, void *, s32);
+Dma *sceDmaGetChan(s32); f32 *LightReflectionColor(void); void *charaDrawModelByKind(s32); s32 sceDmaSync(Dma *, s32, s32); void ktVif1Ot2AppendFake(void *, s32, void *, Tn *); void sceDmaSendN(Dma *, void *, s32);
 static inline u128 pminw(register u128 a, register u128 b) {
     asm { pminw a, a, b }
     return a;
@@ -44,7 +44,7 @@ void SortTriangleNormalEnviron(void *ot, Pt *part) {
     Dma *spr;
     u32 n;
 
-    spr = func_002A69D8(8);
+    spr = sceDmaGetChan(8);
     base = (Tn *)(D_002D28F0 + 0x1A0);
     page = 0;
     text_pos_indices = (u16 *)((s8 *)part + part->x38);
@@ -67,7 +67,7 @@ void SortTriangleNormalEnviron(void *ot, Pt *part) {
         n_ = n & 0x3FF;
         n2 = (Nd *)&((u128 *)D_00451860)[n_];
         if (!(n & 0x8000)) {
-            pp = func_00130310(0x17);
+            pp = charaDrawModelByKind(0x17);
             if (pp == 0) {
                 break;
             }
@@ -109,16 +109,16 @@ void SortTriangleNormalEnviron(void *ot, Pt *part) {
             if (z < 0 || z > 0xFFF) {
                 D_00452560++;
             } else {
-                while (func_002A7278(spr, 0, 0)) {
+                while (sceDmaSync(spr, 0, 0)) {
                 }
                 ktVif1Ot2AppendFake(ot, z, pp, pk);
                 spr->x80 = pk;
-                func_002A6E00(spr, pp, 0x17);
+                sceDmaSendN(spr, pp, 0x17);
             }
         }
         n0 = n1;
         n1 = n2;
     }
-    while (func_002A7278(spr, 0, 0)) {
+    while (sceDmaSync(spr, 0, 0)) {
     }
 }

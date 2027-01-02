@@ -13,7 +13,7 @@ static inline void copy(register void *s, register void *d) {
     }
 }
 extern s8 D_003C692C[]; extern s32 D_011C1C84; extern u8 D_011C1A37;
-void HumanMARInit(); void SCAnimeTypeSwitch(SubCharacter *, s32); s32 shCharacterGetAnimeAdrForPlay(SubCharacter *); void shCharacterAnimeSet(SubCharacter *, s32, s32, s8 *, s32); void func_001200C0(SubCharacter *, s32); void MariaCheckSetParameterPhase2(SubCharacter *); void MariaCheckDamage(SubCharacter *); void func_0020DEB0(SubCharacter *); void MariaCheckControl(SubCharacter *); void MariaCheckAnime(SubCharacter *); void MariaUpdatePosition(SubCharacter *); void MariaCheckSound(void);
+void HumanMARInit(); void SCAnimeTypeSwitch(SubCharacter *, s32); s32 shCharacterGetAnimeAdrForPlay(SubCharacter *); void shCharacterAnimeSet(SubCharacter *, s32, s32, s8 *, s32); void charaSetNoAnimeFlag(SubCharacter *, s32); void MariaCheckSetParameterPhase2(SubCharacter *); void MariaCheckDamage(SubCharacter *); void mariaMain(SubCharacter *); void MariaCheckControl(SubCharacter *); void MariaCheckAnime(SubCharacter *); void MariaUpdatePosition(SubCharacter *); void MariaCheckSound(void);
 void HumanMARFunction(SubCharacter *s) {
     f32 rot[4];
     f32 pos[4];
@@ -31,7 +31,7 @@ void HumanMARFunction(SubCharacter *s) {
         copy(pos, (f32 *)(ShVec4 *)&s->rot);
         copy(rot, (f32 *)(ShVec4 *)&s->b_pos);
         copy(pos, (f32 *)(ShVec4 *)&s->b_rot);
-        func_001200C0(s, 1);
+        charaSetNoAnimeFlag(s, 1);
         MariaCheckSetParameterPhase2(s);
         s->step++;
         break;
@@ -41,7 +41,7 @@ void HumanMARFunction(SubCharacter *s) {
                 D_011C1C84 = 0;
             } else {
                 MariaCheckDamage(s);
-                func_0020DEB0(s);
+                mariaMain(s);
                 MariaCheckControl(s);
                 MariaCheckAnime(s);
                 if (D_011C1A37) {

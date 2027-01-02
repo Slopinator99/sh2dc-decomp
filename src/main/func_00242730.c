@@ -1,7 +1,8 @@
+/* noiseInit: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_002425B0();
-s32 func_002425C0();
+s32 dispClearFlag();
+s32 noiseClearPacket();
 extern s32 D_002D48F0;
 extern s32 D_002D48F4;
 extern s32 D_002D48F8;
@@ -19,7 +20,7 @@ extern s32 D_002D4924;
 extern s32 D_002D4928;
 extern s32 D_002D492C;
 
-void func_00242730(void) {
+void noiseInit(void) {
     D_002D48F0 = 0x10181818;
     D_002D48F4 = 0x10000000;
     D_002D48F8 = 0x10181818;
@@ -36,6 +37,6 @@ void func_00242730(void) {
     D_002D4924 = 0x10000000;
     D_002D4928 = 0x10000000;
     D_002D492C = 0x10181818;
-    func_002425C0();
-    func_002425B0();
+    noiseClearPacket();
+    dispClearFlag();
 }

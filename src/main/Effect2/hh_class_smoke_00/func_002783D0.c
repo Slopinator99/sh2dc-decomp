@@ -1,15 +1,16 @@
 /* CFLAGS: -O2,p */
+/* Smoke00_CalcLocation: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_smoke_00.h"
 
-s32 func_002BDB88();
-s32 func_002BDEB0();
+s32 sceVu0ApplyMatrix();
+s32 sceVu0UnitMatrix();
 
-void func_002783D0(HH_Object_Smoke_00_Particle *arg0, s32 arg1) {
+void Smoke00_CalcLocation(HH_Object_Smoke_00_Particle *arg0, s32 arg1) {
     f32 m[16] __attribute__((aligned(16)));
     f32 temp_f0;
     f32 temp_f0_2;
-    func_002BDEB0(m);
+    sceVu0UnitMatrix(m);
     temp_f0 = arg0->Time * arg0->Convergence_Coff;
     m[10] = temp_f0;
     m[0] = temp_f0;
@@ -17,5 +18,5 @@ void func_002783D0(HH_Object_Smoke_00_Particle *arg0, s32 arg1) {
     temp_f0_2 = arg0->Time;
     m[13] = temp_f0_2 * temp_f0_2;
     m[15] = 0.0f;
-    func_002BDB88(arg1, m, (s8 *)arg0 + 0x10);
+    sceVu0ApplyMatrix(arg1, m, (s8 *)arg0 + 0x10);
 }

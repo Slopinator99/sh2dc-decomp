@@ -3,7 +3,7 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-s32 func_001EA410();
+s32 wrapPrintf();
 
 typedef struct Blk {
     s32 size;
@@ -25,13 +25,13 @@ void utilHeapFree(Blk *n) {
 
     if (n != NULL) {
         if ((s32)n & 0xF) {
-            func_001EA410("utilheap.c:191> illegal address error in utilHeapFree().\n");
+            wrapPrintf("utilheap.c:191> illegal address error in utilHeapFree().\n");
             return;
         }
         b = n - 1;
         h = (Heap *)b->heap;
         if ((u32)h < 0x100000) {
-            func_001EA410("utilheap.c:201> illegal address error in utilHeapFree().\n", b, h);
+            wrapPrintf("utilheap.c:201> illegal address error in utilHeapFree().\n", b, h);
             return;
         }
         b->heap = 0;

@@ -1,13 +1,14 @@
 /* CFLAGS: -O2,p */
+/* enTY3CtrlAppear: a name of ours, the original name is not known */
 #include "types.h"
 #include "enemy_work.h"
 #include "sub_character.h"
 
 void enInitPath(EnPATH_DATA *, f32);
 s32 enCheckDamage(EnLOCAL_DATA *);
-void func_0016E290(EnLOCAL_DATA *);
+void enTY3CreateCharacter(EnLOCAL_DATA *);
 void enResetDamage(EnLOCAL_DATA *);
-void func_0016E000(s8 *dp) {
+void enTY3CtrlAppear(s8 *dp) {
     s8 *sc;
 
     if (dp[3] == 0) {
@@ -21,7 +22,7 @@ void func_0016E000(s8 *dp) {
         dp[3]++;
     }
     if (enCheckDamage((EnLOCAL_DATA *)dp)) {
-        func_0016E290((EnLOCAL_DATA *)dp);
+        enTY3CreateCharacter((EnLOCAL_DATA *)dp);
         enResetDamage((EnLOCAL_DATA *)dp);
     } else {
         dp[8] = 0;

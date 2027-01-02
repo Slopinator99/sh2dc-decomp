@@ -5,7 +5,7 @@
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[8]; u16 f8; s8 pA[0x42]; f32 x4C[4]; s8 p5C[0x14]; f32 x70[4]; s8 p80[0x28]; f32 xA8[4]; s8 pB8[8]; f32 xC0[4]; s8 pD0[0x84]; f32 x154; s8 p158[0x78]; f32 x1D0; s8 p1D4[0xA85C]; f32 *xAA30; } W;
-f32 shAtan2(f32, f32); f32 shAtanV(f32 *); f32 shAngleRegulate(f32); f32 shGetDT(void); s32 func_002C1C60(f32); s32 vwOresenHokan(void *, s32, s32, s32, s32); extern s8 D_002E2AB0[];
+f32 shAtan2(f32, f32); f32 shAtanV(f32 *); f32 shAngleRegulate(f32); f32 shGetDT(void); s32 fptosi(f32); s32 vwOresenHokan(void *, s32, s32, s32, s32); extern s8 D_002E2AB0[];
 #ifdef VERSION_2001
 static inline void vsub(register f32 *b, register f32 *a, register f32 *d) {
     asm {
@@ -136,7 +136,7 @@ void vcMakeNewBaseCamAng(f32 *ang, u8 type, W *w) {
             ay = w->x154;
         }
     }
-    nx = vwOresenHokan(D_002E2AB0, 5, func_002C1C60(4096.0f * absf(ax)), 0, 0x1921) / 4096.0f;
+    nx = vwOresenHokan(D_002E2AB0, 5, fptosi(4096.0f * absf(ax)), 0, 0x1921) / 4096.0f;
     nx = clampf(nx, 0.0f, 1.5707964f);
     if (ax < 0.0f) {
         nx *= -1.0f;

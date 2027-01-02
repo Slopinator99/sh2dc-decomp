@@ -9,7 +9,7 @@ extern char D_002D3C40[];
 
 void enAnimeExec(EnLOCAL_DATA *, void *, s32);
 void enSetTransWalk(EnLOCAL_DATA *);
-s32 func_00144B00(EnLOCAL_DATA *);
+s32 enemyGetFloorLimit(EnLOCAL_DATA *);
 void enSoundCall(f32, s32, void *);
 void enSoundCall3D(s32, f32, void *);
 f32 shRandF(void);
@@ -38,7 +38,7 @@ void enREDAnimeExec(EnLOCAL_DATA *dp) {
         if ((dp->anim_s > 0 && prev <= 0x12C0 - 1 && dp->anim_n >= 0x12C0) || (dp->anim_s < 0 && prev >= 0x12C0 && dp->anim_n < 0x12C0)) {
             if (dp->sslv == 2 && !(dp->scp->pos.z <= -1600.0f)) {
                 enSoundCall(1.0f, 0x3E94, &dp->scp->pos.x);
-            } else if (func_00144B00(dp)) {
+            } else if (enemyGetFloorLimit(dp)) {
                 enSoundCall(1.0f, 0x4978, &dp->scp->pos.x);
             }
             if (!(dp->p_dist <= 5000.0f)) {

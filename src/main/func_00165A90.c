@@ -1,7 +1,8 @@
+/* enSCUCheckWakeUp: a name of ours, the original name is not known */
 #include "types.h"
 #include "enemy_work.h"
 
-s32 func_00145850();
+s32 enemyCheckWakeUp();
 s32 enSleepOut();
 s32 enFlagResetMoved();
 s32 enFlagResetLieDown();
@@ -12,8 +13,8 @@ typedef struct {
     s8 p00[0xE8];
     /* 0xE8 */ f32 xE8;
 } Unk165A90;
-void func_00165A90(EnLOCAL_DATA *arg0) {
-    if (func_00145850() != 0) {
+void enSCUCheckWakeUp(EnLOCAL_DATA *arg0) {
+    if (enemyCheckWakeUp() != 0) {
         enSleepOut(arg0);
         enFlagResetLieDown(arg0);
         ((Unk165A90 *)arg0)->xE8 = 3.0f + (10.0f * shRandF());

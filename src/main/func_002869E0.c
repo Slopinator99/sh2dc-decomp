@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* rankPointsDifficulty: a name of ours, the original name is not known */
 #include "types.h"
 
 extern u8 D_01236254;
 
-s32 func_002869E0(void) {
+s32 rankPointsDifficulty(void) {
     s32 r;
 
     switch (D_01236254) {

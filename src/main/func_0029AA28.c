@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* isinf (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib isinf */

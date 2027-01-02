@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* fontMeasureText: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct { u16 w, h; } Fs; typedef struct { u8 h[0x10]; u8 w[1]; } Ft; extern char D_01148FC0[]; extern s32 oddeven; extern u16 D_01169074, D_01169076; extern s32 D_01169048; extern Fs D_002E45A0[]; extern Ft *D_002E45A8[];
@@ -6,7 +7,7 @@ typedef struct { u16 w, h; } Fs; typedef struct { u8 h[0x10]; u8 w[1]; } Ft; ext
 #define PUSH { str_stack = str; str_stack_c = str_c; str = (u16 *)(D_01148FC0 + 0x20A52 + (ck - 0x8000 - 0x7FE0) * 128); str_c = 0; }
 #define POP if (c == 0xFFFF && str_stack) { str = str_stack; str_c = str_stack_c; str_stack = 0; NEXT }
 static inline u16 gw(void) { if (oddeven & 0x800) return D_01169074; return D_002E45A0[D_01169048].w; } static inline s32 gw2(void) { if (oddeven & 0x800) return D_01169074; else return D_002E45A0[D_01169048].w; }
-s32 func_001C1410(s32 *lw, u16 *str) { s32 o1; u16 w; u16 c; u16 ck; u16 ln; u32 sx; u16 def_w; u16 *str_stack; u8 *str_c; u8 *str_stack_c; if (str == 0) return 0; w = 0; str_c = 0; str_stack = 0; str_stack_c = 0; ln = 0;
+s32 fontMeasureText(s32 *lw, u16 *str) { s32 o1; u16 w; u16 c; u16 ck; u16 ln; u32 sx; u16 def_w; u16 *str_stack; u8 *str_c; u8 *str_stack_c; if (str == 0) return 0; w = 0; str_c = 0; str_stack = 0; str_stack_c = 0; ln = 0;
 if (oddeven & 0x800) sx = D_01169074; else sx = D_002E45A0[D_01169048].w;
 def_w = D_002E45A0[*(s32 *)(D_01148FC0 + (o1 = 0x20088))].w; c = *str++;
 while (ck = c, ck != 0xFFFF) {

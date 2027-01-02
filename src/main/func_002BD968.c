@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sdCallbackInit: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct { s32 v[7]; } M7; typedef struct { u32 x0, x4, src[4], dst[4]; void (*f1[4])(M7 *); void (*f2[4])(M7 *); M7 m1[4], m2[4]; s32 x128; s32 n; s32 x130, x134, x138; s32 x13C; } B;
@@ -10,8 +11,8 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
-extern s32 D_003B2308, D_003B230C, D_003B2310, D_003B2314, D_003B2318, D_003B231C, D_003B2320, D_003B2324, D_003B2328; extern u8 D_01F242C0[], D_004074F0[]; void func_002BDA40(void); typedef struct { s32 x0; void *x4, *x8; s32 xC; void *x10; s32 x14; s32 p[2]; } Th;
-s32 func_002BD968(s32 pr) {  struct { Th t; s32 id, p[3]; } z;  D_003B2308 = 0; D_003B230C = 0; D_003B2310 = 0; D_003B2314 = 0; D_003B2318 = 0; D_003B231C = 0; D_003B2320 = 0; D_003B2324 = 0; D_003B2328 = 0; func_002BD760(1, 0xE620); z.t.x4 = (void *)func_002BDA40; z.t.x8 = D_01F242C0; z.t.xC = 0x1000; z.t.x14 = pr; z.t.x10 = D_004074F0; z.id = CreateThread(&z.t); if (StartThread(z.id, 0) < 0) { func_001EA410("Can't start thread for streaming.\n"); return -1; } return z.id; }
+extern s32 D_003B2308, D_003B230C, D_003B2310, D_003B2314, D_003B2318, D_003B231C, D_003B2320, D_003B2324, D_003B2328; extern u8 D_01F242C0[], D_004074F0[]; void sdCallbackThread(void); typedef struct { s32 x0; void *x4, *x8; s32 xC; void *x10; s32 x14; s32 p[2]; } Th;
+s32 sdCallbackInit(s32 pr) {  struct { Th t; s32 id, p[3]; } z;  D_003B2308 = 0; D_003B230C = 0; D_003B2310 = 0; D_003B2314 = 0; D_003B2318 = 0; D_003B231C = 0; D_003B2320 = 0; D_003B2324 = 0; D_003B2328 = 0; sceSdRemote(1, 0xE620); z.t.x4 = (void *)sdCallbackThread; z.t.x8 = D_01F242C0; z.t.xC = 0x1000; z.t.x14 = pr; z.t.x10 = D_004074F0; z.id = CreateThread(&z.t); if (StartThread(z.id, 0) < 0) { wrapPrintf("Can't start thread for streaming.\n"); return -1; } return z.id; }

@@ -4,19 +4,19 @@
 /* examine_main (src/Item/otn_itemmain.c, beta debug symbols, gap) */
 
 s32 shQzero();
-s32 func_001B57F0();
+s32 evMessageStep();
 s32 PictureDraw();
 s32 PictureLoadImage();
 s32 fontClear();
-s32 func_001D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 s32 item_main_setup();
 s32 look_blackscr();
-s32 func_001EA6A0();
-s32 func_001EC130();
+s32 itemReadPictures();
+s32 gameGetReadBuffer();
 void ScreenEffectFadeStart(int type, float time);
 s32 ScreenEffectFadeCheck();
 f32 shGetDT();
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 extern s32 D_01180360;
 extern s32 D_01180364;
 extern s32 D_01180368;
@@ -44,9 +44,9 @@ void examine_main(void) {
 #endif
         fontClear();
         D_011803A8 = 0x80;
-        PictureLoadImage(func_001EC130(), 0, -1, -1);
+        PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
         shQzero(&D_01180360, 0x44);
-        D_01180360 = func_001EC130();
+        D_01180360 = gameGetReadBuffer();
         D_01180364 = -1;
         D_01180368 = -1;
         D_011803A2 |= 1;
@@ -64,17 +64,17 @@ void examine_main(void) {
         D_011803A0 = 1;
         PictureDraw(&D_01180360);
         look_blackscr(1);
-        if ((func_001D1100(0, 0x100000ULL << 32) != 0) || (func_001D1100(0, 0x200000ULL << 32) != 0)) {
+        if ((shPadGetTrigger(0, 0x100000ULL << 32) != 0) || (shPadGetTrigger(0, 0x200000ULL << 32) != 0)) {
             D_01180A72 = 1;
         }
         break;
     case 1:
         if (D_011803A8 > 0x45) {
-            D_011803A8 = func_002C1C60(D_011803A8 - (300.0f * shGetDT()));
+            D_011803A8 = fptosi(D_011803A8 - (300.0f * shGetDT()));
         }
-        PictureLoadImage(func_001EC130(), 0, -1, -1);
+        PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
         shQzero(&D_01180360, 0x44);
-        D_01180360 = func_001EC130();
+        D_01180360 = gameGetReadBuffer();
         D_01180364 = -1;
         D_01180368 = -1;
         D_011803A2 |= 1;
@@ -92,11 +92,11 @@ void examine_main(void) {
         D_011803A0 = 1;
         PictureDraw(&D_01180360);
         look_blackscr(1);
-        if (func_001B57F0(D_01180D10) != 0) {
+        if (evMessageStep(D_01180D10) != 0) {
             D_01180A72 = 2;
             ScreenEffectFadeStart(1, 0.0f);
             item_main_setup();
-            func_001EA6A0();
+            itemReadPictures();
             return;
         }
         break;

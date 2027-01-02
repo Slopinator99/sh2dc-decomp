@@ -1,9 +1,10 @@
+/* enONISetAnime: a name of ours, the original name is not known */
 #include "enemy_work.h"
 extern char D_00374490[];
 int enAnimeSet();
 int enAnimeRestart();
 
-void func_00213A60(EnLOCAL_DATA *a0, int a1) {
+void enONISetAnime(EnLOCAL_DATA *a0, int a1) {
     int t1;
     int c1;
     int t2;

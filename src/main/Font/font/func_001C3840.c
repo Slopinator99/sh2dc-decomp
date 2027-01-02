@@ -10,9 +10,9 @@ void fontPushButton2();
 void fontSelectUp();
 void fontSelectDown();
 void fontNextMessage();
-s32 func_001D10A0(s32, u64);
-s32 func_001D1100(s32, u64);
-s32 func_001D1160(s32, u64);
+s32 shPadGetPress(s32, u64);
+s32 shPadGetTrigger(s32, u64);
+s32 shPadGetRepeat(s32, u64);
 s32 shGetDF(void);
 extern char D_01148FC0[];
 extern s64 D_01169040;
@@ -48,24 +48,24 @@ void fontEachTurn(void) {
             oddeven &= ~2;
         } else if (!(f & 0x20)) {
             if (*(s16 *)(D_01148FC0 + (o2 = 0x20A4C)) == -1) {
-                if (func_001D1100(0, 0x02200200) != 0) {
+                if (shPadGetTrigger(0, 0x02200200) != 0) {
                     fontSelectUp();
                 }
-                if (func_001D1100(0, 0x01100100) != 0) {
+                if (shPadGetTrigger(0, 0x01100100) != 0) {
                     fontSelectDown();
                 }
             } else {
-                if (func_001D1160(0, 0x04400400) != 0) {
+                if (shPadGetRepeat(0, 0x04400400) != 0) {
                     fontSelectUp();
                 }
-                if (func_001D1160(0, 0x08800800) != 0) {
+                if (shPadGetRepeat(0, 0x08800800) != 0) {
                     fontSelectDown();
                 }
             }
-            if ((func_001D1100(0, 0x100000ULL << 32) != 0) && ((D_01169A0C != -1) || (func_001D10A0(0, 0x0FF00F00) == 0))) {
+            if ((shPadGetTrigger(0, 0x100000ULL << 32) != 0) && ((D_01169A0C != -1) || (shPadGetPress(0, 0x0FF00F00) == 0))) {
                 fontPushButton();
             }
-            if (func_001D1100(0, 0x200000ULL << 32) != 0) {
+            if (shPadGetTrigger(0, 0x200000ULL << 32) != 0) {
                 fontPushButton2();
             }
         }

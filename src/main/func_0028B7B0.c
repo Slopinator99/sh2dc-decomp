@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* roomFlagCheckStage9: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 extern SubCharacter *D_003FF780; extern u32 D_011377B4, D_011377B8, D_011377C0; s32 RoomNameJms(void);
-s32 func_0028B7B0(void) {
+s32 roomFlagCheckStage9(void) {
     s32 r = 0;
     switch (RoomNameJms()) {
     case 0x17:

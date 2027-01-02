@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enemyUpdatePlaceMode: a name of ours, the original name is not known */
 
 #include "types.h"
 #include "version.h"
@@ -8,7 +9,7 @@ extern Stage_Data *stage;
 
 #ifdef VERSION_JP
 /* Japan 2001: the result of the check is not used */
-void func_00144CB0(void) {
+void enemyUpdatePlaceMode(void) {
     s32 var_s0 = 0;
 
     switch (stage->glb_crd) {
@@ -46,7 +47,7 @@ void func_00144CB0(void) {
     }
 }
 #else
-s32 func_00144CB0(void) {
+s32 enemyUpdatePlaceMode(void) {
     s32 temp_v0;
     s32 var_s0;
     u32 temp_a0;

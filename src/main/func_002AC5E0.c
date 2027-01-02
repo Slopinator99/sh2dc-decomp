@@ -1,17 +1,18 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceSifRemoveRpcQueue (libsifrpc): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002B1AE0();
-s32 func_002B1B28();
+s32 DIntr();
+s32 EIntr();
 extern s32 D_01F1FB80;
-s8 *func_002AC5E0(s8 *arg0)
+s8 *sceSifRemoveRpcQueue(s8 *arg0)
 {
   s8 *temp_v0;
   int new_var;
   s8 *var_s0;
   s32 *new_var2;
   s8 *var_v1;
-  func_002B1AE0();
+  DIntr();
   new_var = 0x14;
   new_var2 = &D_01F1FB80;
   var_s0 = *((s8 **) (((s8 *) (&D_01F1FB80)) + 0x28));
@@ -34,6 +35,6 @@ s8 *func_002AC5E0(s8 *arg0)
 
     }
   }
-  func_002B1B28();
+  EIntr();
   return var_s0;
 }

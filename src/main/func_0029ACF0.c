@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 -Wa,-mips4 */
+/* finitef (newlib): named after the public library source */
 #include "types.h"
 
 typedef union { f64 value; struct { u32 lsw; u32 msw; } parts; } ieee_double_shape_type;
@@ -9,7 +10,7 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define SET_FLOAT_WORD(d,i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 
 /* newlib finitef (sf_finite.c) */
-s32 func_0029ACF0(f32 x)
+s32 finitef(f32 x)
 {
   s32 ix;
 

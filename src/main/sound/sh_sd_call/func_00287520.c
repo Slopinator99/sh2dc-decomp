@@ -2,7 +2,7 @@
 int sd_3d_stop();
 int shSdWaitExcl();
 int shSdSignalExcl();
-int func_002871F0();
+int sdIsEnabled();
 
 void shSd3dStop(int a0) {
     int s0;
@@ -10,7 +10,7 @@ void shSd3dStop(int a0) {
     int c2;
     int c3;
     int c4;
-    c1 = func_002871F0(0);
+    c1 = sdIsEnabled(0);
     s0 = a0;
     if (c1 == 0) goto L00287560;
     c2 = shSdWaitExcl();

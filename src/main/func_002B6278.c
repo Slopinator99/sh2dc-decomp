@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-void func_002B6278(int *p, int sh, int n, int add, int dbl)
+/* mpegDecodeMotionVector: a name of ours, the original name is not known */
+void mpegDecodeMotionVector(int *p, int sh, int n, int add, int dbl)
 {
     int lim = 0x10 << sh;
     int v = *p;

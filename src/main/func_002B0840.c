@@ -1,17 +1,18 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceSifUnloadModule (libsifiop): named after the public Sony SDK function that does the same */
 extern int D_01F21140;
 extern char D_01F21340[];
-int func_002B0268(void);
-int func_002B0368(void);
-int func_002AC1B0(void *, int, int, void *, int, void *, int, void *, void *);
-int func_002B0840(int x)
+int loadFileBind(void);
+int loadFileCheckVersion(void);
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
+int sceSifUnloadModule(int x)
 {
-    if (func_002B0268() < 0)
+    if (loadFileBind() < 0)
         return 0xFFFF0000;
-    if (func_002B0368() != 0)
+    if (loadFileCheckVersion() != 0)
         return 0xFFFEFFFC;
     D_01F21140 = x;
-    if (func_002AC1B0(D_01F21340, 8, 0, &D_01F21140, 4, &D_01F21140, 4, 0, 0) < 0)
+    if (sceSifCallRpc(D_01F21340, 8, 0, &D_01F21140, 4, &D_01F21140, 4, 0, 0) < 0)
         return 0xFFFEFFFF;
     return D_01F21140;
 }

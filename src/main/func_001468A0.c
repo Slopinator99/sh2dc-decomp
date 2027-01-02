@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* enemyIsSeenByCamera: a name of ours, the original name is not known */
 #include "types.h"
 #include "sh_vu_inline.h"
 
 f32 clCheckHitEyes(void *, s32, f32 *, f32 *, s32);
-int func_00146750(void *);
+int enemyIsOnScreen(void *);
 f32 vwGetViewPosition(void *);
 extern int D_003FF780;
 
@@ -12,13 +13,13 @@ extern Hit D_0058B2F0;
 
 typedef struct { s8 p0[0x20]; s8 x20[0x8]; f32 x28; } S1;
 typedef struct { s8 p0[0x20]; S1 *x20; s8 p24[0x60]; f32 x84; s8 p88[0x4]; f32 x8C; } Arg0;
-s32 func_001468A0(Arg0 *arg0) {
+s32 enemyIsSeenByCamera(Arg0 *arg0) {
     VuVec sp40;
     VuVec sp50;
     Hit *hit = &D_0058B2F0;
     s32 temp_s1 = D_003FF780;
 
-    if (func_00146750(arg0) == 0) {
+    if (enemyIsOnScreen(arg0) == 0) {
         return 0;
     }
     vwGetViewPosition(sp40);

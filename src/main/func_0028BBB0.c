@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* roomFlagCheckStage8: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 RoomNameJms();
 extern u32 D_01137800;
 
-s32 func_0028BBB0(void) {
+s32 roomFlagCheckStage8(void) {
     s32 var_s0;
 
     var_s0 = 0;

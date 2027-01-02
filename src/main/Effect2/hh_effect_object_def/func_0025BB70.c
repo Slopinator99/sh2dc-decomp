@@ -15,9 +15,9 @@ typedef struct {
     int pad28[2];
 } MemoryPoolDesc;
 char *HH_MemoryManager_AllocateMemoryBlock_Get(int a);
-char *func_002887D0(char *p, int size, int align);
+char *memAlign16End(char *p, int size, int align);
 int RoomNameJms(void);        /* RoomNameJms */
-void func_001EA410(const char *fmt, ...);
+void wrapPrintf(const char *fmt, ...);
 
 int MemoryPool_Inspect_and_Allocate(MemoryPool *pools, MemoryPoolDesc *desc, unsigned int n) {
     unsigned int i;
@@ -41,7 +41,7 @@ int MemoryPool_Inspect_and_Allocate(MemoryPool *pools, MemoryPoolDesc *desc, uns
             *o = d->pool;
             if (o->addr == 0) {
                 o->addr = p;
-                p = func_002887D0(p, o->size, o->align);
+                p = memAlign16End(p, o->size, o->align);
             }
             r = 1;
             break;
@@ -52,7 +52,7 @@ int MemoryPool_Inspect_and_Allocate(MemoryPool *pools, MemoryPoolDesc *desc, uns
                 if (room == d->rooms[j]) {
                     *o = d->pool;
                     o->addr = p;
-                    p = func_002887D0(p, o->size, o->align);
+                    p = memAlign16End(p, o->size, o->align);
                     r = 1;
                     break;
                 }
@@ -64,6 +64,6 @@ int MemoryPool_Inspect_and_Allocate(MemoryPool *pools, MemoryPoolDesc *desc, uns
         i++;
         asm { nop }
     }
-    func_001EA410("Object Work Allocate Size = %d kB\n", (unsigned int)(p - start) >> 10);
+    wrapPrintf("Object Work Allocate Size = %d kB\n", (unsigned int)(p - start) >> 10);
     return r;
 }

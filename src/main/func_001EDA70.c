@@ -1,9 +1,10 @@
+/* gameSetPause: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_001ED970();
+s32 gameCheckDisc();
 s32 PauseSetType();
 
-s32 func_001EDA70(void) {
+s32 gameSetPause(void) {
     PauseSetType(2);
-    return !func_001ED970();
+    return !gameCheckDisc();
 }

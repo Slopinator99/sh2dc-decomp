@@ -6,7 +6,7 @@ typedef int u128 __attribute__((mode(TI)));
 extern Q D_011C1610[], D_011C1590[];
 extern s32 D_002CBF00[], D_002CB590[], D_00E824C0[], D_00E82730[];
 s32 sh2gfw_Get_NightOrDay(void);
-s32 func_002A9918(void *, void *);
+s32 SyncDCache(void *, void *);
 /* static: Init_Vu04SemiTrans keeps a value in a register Vu0Kick does not touch, which mwcc only does for a
    static callee defined earlier in the same file. */
 static void Vu0Kick(u32 a0) {
@@ -41,7 +41,7 @@ void Init_Vu04SemiTrans(void) {
     p[2].u32[3] = 0x6C0A0038;
     p[3].u128 = 0;
     p[3].u32[0] = 0x70000000;
-    func_002A9918(D_011C1610, p + 4);
+    SyncDCache(D_011C1610, p + 4);
     Vu0Kick((u32)D_011C1610);
 }
 
@@ -68,6 +68,6 @@ void SetDrawParmsToVu0(s8 *pB) {
     p[3].u128 = 0;
     p[3].u32[0] = 0x70000000;
     p[3].u32[2] = 0x1000202;
-    func_002A9918(D_011C1590, p + 4);
+    SyncDCache(D_011C1590, p + 4);
     Vu0Kick((u32)D_011C1590);
 }

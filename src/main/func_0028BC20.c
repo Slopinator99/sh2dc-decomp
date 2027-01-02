@@ -1,10 +1,11 @@
+/* roomFlagCheckStage16: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 RoomNameJms();
 extern u32 D_01137804;
 extern u32 D_01137808;
 
-s32 func_0028BC20(void) {
+s32 roomFlagCheckStage16(void) {
     s32 temp_v0;
     s32 var_s0;
 

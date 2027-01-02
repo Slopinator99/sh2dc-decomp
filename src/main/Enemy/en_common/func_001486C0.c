@@ -11,7 +11,7 @@ f32 shAtanV(void *);
 f32 shSinCosV_Scale(void *, f32, f32);
 f32 shSway1f(f32, f32);
 int shGetDF(void);
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 
 typedef struct { s8 v[12]; } Tb;
 extern Tb D_002D2F28;
@@ -107,14 +107,14 @@ s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
             temp_f20_3 = (f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f;
             {
                 f32 k0 = 0.5f;
-                temp_s0->xE = func_002C1C60(temp_f20_3 * (1.0f + shSway1f(-0.5f, k0)));
+                temp_s0->xE = fptosi(temp_f20_3 * (1.0f + shSway1f(-0.5f, k0)));
             }
         } else {
             shSinCosV_Scale(sp70, var_f21, temp_f20);
             vuAdd(sp70, arg2, sp70);
             temp_f0_2 = enCheckPath(arg0, sp70, (f32 *)(arg2));
             if (temp_f0_2 < 0.0f) {
-                temp_s0->xE = func_002C1C60((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
+                temp_s0->xE = fptosi((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
             } else {
                 if (var_f23 < temp_f0_2) {
                     var_f22 = var_f21;
@@ -131,10 +131,10 @@ s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
                 vuAdd(sp70, arg2, sp70);
                 if (enCheckPath(arg0, sp70, (f32 *)(arg2)) < 0.0f) {
                     var_f21 = temp_f24;
-                    temp_s0->xE = func_002C1C60((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
+                    temp_s0->xE = fptosi((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
                 } else if (var_f23 < 0.0f) {
                     var_f21 = var_f22;
-                    temp_s0->xE = func_002C1C60((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
+                    temp_s0->xE = fptosi((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
                 } else {
                     var_f21 = var_f22;
                     temp_s0->xC = 2;

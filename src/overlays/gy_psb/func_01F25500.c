@@ -7,8 +7,8 @@
 void FcRead();
 s32 FcGetFileSize();
 void fsSync();
-s32 func_221570();
-void func_11FEC0();
+s32 charaDataGetJamesAnime();
+void playerSetEventFlag2000();
 void shCharacterPlayerModelToDrama();
 s32 DramaDemoMain();
 void shCharacterPlayerModelToPlayable();
@@ -33,8 +33,8 @@ s32 func_01F25500(void) {
         b = *(u8 **)0x01F26920;
         FcRead(&D_3D2E18, b);
         fsSync(0, -1);
-        *(s32 *)0x01F26920 = func_221570(PL, *(s32 *)0x01F26920);
-        func_11FEC0(PL, 1);
+        *(s32 *)0x01F26920 = charaDataGetJamesAnime(PL, *(s32 *)0x01F26920);
+        playerSetEventFlag2000(PL, 1);
         shCharacterPlayerModelToDrama();
         ST(0x16);
     case 0x16:
@@ -43,8 +43,8 @@ s32 func_01F25500(void) {
         }
         break;
     case 0xD:
-        *(s32 *)0x01F26920 = func_221570(PL, *(s32 *)0x01F26920);
-        func_11FEC0(PL, 0);
+        *(s32 *)0x01F26920 = charaDataGetJamesAnime(PL, *(s32 *)0x01F26920);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         PP[8] = -100714.5f;
         PP[9] = 0.0f;

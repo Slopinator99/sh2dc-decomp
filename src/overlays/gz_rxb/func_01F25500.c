@@ -7,14 +7,14 @@
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 void FcRead();
 void CharaDataLoadDemo();
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable();
-void func_221320();
+void charaDataRegister();
 void CharaAdminReCreate();
 void vcReturnPreAutoCamWork();
 void ItemUse();
@@ -44,12 +44,12 @@ s32 func_01F25500(void) {
         b = &D_127AA80;
         FcRead(&D_3D1818, b);
         CharaDataLoadDemo(&D_01F27DC0, 0);
-        *(s32 *)0x01F28180 = func_2215F0(&D_3D11B8, 0x400);
-        *(s32 *)0x01F28188 = func_2215F0(&D_3D3250, 0x400);
-        *(s32 *)0x01F28190 = func_2215F0(&D_3D3258, 0x200);
+        *(s32 *)0x01F28180 = charaDataRead(&D_3D11B8, 0x400);
+        *(s32 *)0x01F28188 = charaDataRead(&D_3D3250, 0x400);
+        *(s32 *)0x01F28190 = charaDataRead(&D_3D3258, 0x200);
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F27D90) != 0) {
@@ -59,9 +59,9 @@ s32 func_01F25500(void) {
     case 0xD:
         CharaDataDeleteOne(0x103);
         CharaDataDeleteOne(0x425);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
-        func_221320(0x209, &D_3D11B8, *(s32 *)0x01F28180, 0);
+        charaDataRegister(0x209, &D_3D11B8, *(s32 *)0x01F28180, 0);
         PP[8] = D_01F27E10;
         PP[9] = D_01F27E14;
         PP[10] = D_01F27E18;

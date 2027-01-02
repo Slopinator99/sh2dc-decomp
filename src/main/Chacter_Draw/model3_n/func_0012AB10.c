@@ -5,7 +5,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 m[4][4]; } Mtx;
 typedef struct { u32 id; s32 p4; Mtx *mtx; s32 *tex; u128 unk10; s32 unk20, unk24; s32 p28[2]; Mtx m[1]; } Work;
 typedef struct { s32 p0[2]; u32 mofs, n; s32 p10[15]; u32 ntex; } Model;
-void func_002BDE48(Mtx *, Mtx *);
+void sceVu0CopyMatrix(Mtx *, Mtx *);
 void Model3InitWork(void *model_, void *work_) {
     Model *model;
     Work *work;
@@ -21,7 +21,7 @@ void Model3InitWork(void *model_, void *work_) {
         u32 i;
         top = (Mtx *)((u8 *)model + model->mofs);
         for (i = 0; i < model->n; i++) {
-            func_002BDE48(&work->mtx[i], top++);
+            sceVu0CopyMatrix(&work->mtx[i], top++);
         }
     }
     size += model->n * 64;

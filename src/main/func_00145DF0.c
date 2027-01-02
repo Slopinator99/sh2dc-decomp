@@ -1,3 +1,4 @@
+/* enemyIsPlayerOutOfBullets: a name of ours, the original name is not known */
 extern unsigned short D_01137C74;
 extern unsigned short D_01137C76;
 extern unsigned short D_01137C78;
@@ -6,7 +7,7 @@ extern int D_01137C60;
 extern unsigned short D_01137C7C;
 extern unsigned short D_01137C7E;
 
-int func_00145DF0(void) {
+int enemyIsPlayerOutOfBullets(void) {
     int v0;
     int t1;
     int t2;

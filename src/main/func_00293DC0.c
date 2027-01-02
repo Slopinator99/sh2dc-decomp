@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* playerAttackSeLight: a name of ours, the original name is not known */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 /* RODATA: 0x3C9F20 */
 /* DATA: 0x3AE3B0 */
 typedef struct { f32 f; s8 a, b; } Tb; typedef struct { s32 x0, x4, x8; } Nd;
 extern s8 *D_003FF780; extern u8 D_003FF7F1, D_003FF7F9; extern s32 D_003FFA00, obj_outdoor_skelton; extern Nd *D_003FFA30, *D_003FF9F0; extern u8 D_003FFC10[4]; extern s8 D_003FFCBC;
-void shCharacterAnimeGetInfo_(s8 *, s32); s32 shCharacterAnimeFrameGet_(s8 *, s32); void func_00293D80(s8 *, f32, u16, s32); void func_00293CF0(s32);
+void shCharacterAnimeGetInfo_(s8 *, s32); s32 shCharacterAnimeFrameGet_(s8 *, s32); void playerSePos(s8 *, f32, u16, s32); void playerChainsawEffect(s32);
 static inline u16 snd(s32 k) {
     switch (k) {
     case 0:
@@ -29,8 +30,8 @@ static inline u16 snd(s32 k) {
         return 0x4A57;
     }
 }
-#define PL(n, v) func_00293D80(D_003FF780,v,n,0)
-void func_00293DC0(void) {
+#define PL(n, v) playerSePos(D_003FF780,v,n,0)
+void playerAttackSeLight(void) {
     Tb tb[4] = {{0.0f, -1, -1}, {0.0f, -1, -1}, {0.0f, -1, -1}, {0.0f, -1, -1}};
     s32 i;
     s32 k;
@@ -167,14 +168,14 @@ void func_00293DC0(void) {
                     switch (tb[i].b) {
                     case 1:
                         PL(s2, tb[i].f);
-                        func_00293CF0(1);
+                        playerChainsawEffect(1);
                         if (tb[i].f >= 0.6f) {
                             D_003FFCBC = 1;
                         }
                         break;
                     case 2:
                         PL(s3, tb[i].f);
-                        func_00293CF0(0);
+                        playerChainsawEffect(0);
                         if (tb[i].f >= 0.6f) {
                             D_003FFCBC = 1;
                         }

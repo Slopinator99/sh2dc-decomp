@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcRemoveSlot: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     signed char kind; /* 0x0 */
@@ -21,9 +22,9 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 extern int D_011F3310;
-void func_00225270(int kind, signed char id, int arg);
+void mcPushJob(int kind, signed char id, int arg);
 
-void func_0022A660(signed char id) {
+void mcRemoveSlot(signed char id) {
     int i;
 
     D_011F3300->x2B4E6 = 0;
@@ -37,5 +38,5 @@ void func_0022A660(signed char id) {
     if ((D_011F3300->x2B37A == 1 || D_011F3300->x2B37A == 2) && D_011F3300->slot == id) {
         D_011F3300->x2B37A = 0;
     }
-    func_00225270(16, id, 0);
+    mcPushJob(16, id, 0);
 }

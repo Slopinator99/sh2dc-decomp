@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sd3dCheckPointer: a name of ours, the original name is not known */
 
-int func_0023F4B0(int a0)
+int sd3dCheckPointer(int a0)
 {
   int r = -1;
   if (a0 != 0)

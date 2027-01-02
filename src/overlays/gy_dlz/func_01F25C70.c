@@ -44,7 +44,7 @@ void PictureLoadImage(s32, s32, s32, s32);
 void shQzero(Msg *, s32);
 void PictureDraw(Msg *);
 void SeCall(s32, f32, s32);
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 s32 shGetDF(void);
 #define DEC(D) D = D - shGetDF() * 10; if (D < 0) D = 0
 #define INC(D) D = D + shGetDF() * 10; if (D > 0x80) D = 0x80
@@ -145,7 +145,7 @@ void func_01F25C70(void) {
             PictureDraw(&m);
         }
     }
-    if (func_1D1100(0, 0x10000000000000ULL) != 0 && (n = D_01F28790) < 3 && ((layer_adr >> 13) & 1) &&
+    if (shPadGetTrigger(0, 0x10000000000000ULL) != 0 && (n = D_01F28790) < 3 && ((layer_adr >> 13) & 1) &&
         D_1137720 == 8) {
         s32 v = (s32)(D_11376E8);
         if (IN(-6, 0x1B, v)) {

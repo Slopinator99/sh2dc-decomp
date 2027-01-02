@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+/* sceMpegInit (libmpeg): named after the public Sony SDK function that does the same */
 #include "types.h"
 
 typedef struct { u32 x0, x4, src[4], dst[4]; u8 p[0x12C - 0x28]; s32 n; s32 q[3]; s32 x13C; } B;
@@ -10,5 +11,5 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
-void func_002B9B08(void) { func_002B1AE0(); V(0x1000F590) = V(0x1000F520) | 0x10000; V(0x1000B000) &= ~0x100; V(0x1000B400) &= ~0x100; V(0x1000F590) = V(0x1000F520) & ~0x10000; func_002B1B28(); V(0x1000B020) = 0; V(0x1000B420) = 0; func_002A89B0(); }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
+void sceMpegInit(void) { DIntr(); V(0x1000F590) = V(0x1000F520) | 0x10000; V(0x1000B000) &= ~0x100; V(0x1000B400) &= ~0x100; V(0x1000F590) = V(0x1000F520) & ~0x10000; EIntr(); V(0x1000B020) = 0; V(0x1000B420) = 0; sceIpuInit(); }

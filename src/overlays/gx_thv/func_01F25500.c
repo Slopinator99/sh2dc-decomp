@@ -9,8 +9,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 extern s32 D_01F26620;
 extern volatile s32 D_1137800;
 extern s32 D_01F26384;
@@ -18,7 +18,7 @@ extern s32 D_01F26380;
 extern f32 D_01F263B0, D_01F263B4, D_01F263B8, D_01F263C0;
 extern f32 D_01F263D0, D_01F263D4, D_01F263D8, D_01F263E0;
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain(s32 *);
 void shCharacter_Manage_Delete(s32, s32, s32);
 f32 *shCharacterGetSubCharacter(s32, s32);
@@ -36,7 +36,7 @@ s32 func_01F25500(void) {
         D_01F26384 = D_01F26620;
         D_1137800 |= 0x20000;
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F26380) != 0) {
@@ -60,7 +60,7 @@ s32 func_01F25500(void) {
         o[13] = D_01F263E0;
         ((s32 *)o)[14] = 0;
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         shCharacterMariaModelToPlayable();
         vcReturnPreAutoCamWork(1);

@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 extern s32 ev_s_step;
 extern s32 D_011444C0;
-s32 func_001EC130(void);
+s32 gameGetReadBuffer(void);
 void FcRead(s32, s32);
 s32 FcGetFileSize(s32);
 void ScreenEffectFadeStart(s32, f32);
@@ -14,8 +14,8 @@ s32 EvSubFileLoadAndFadeOut(s32 a, s32 b, s32 c) {
     b == 0 && !c;
     if (ev_s_step == 0) {
         if (b != 0) {
-            FcRead(b, func_001EC130());
-            D_011444C0 = func_001EC130() + ((FcGetFileSize(b) + 0x7FF) & ~0x7FF);
+            FcRead(b, gameGetReadBuffer());
+            D_011444C0 = gameGetReadBuffer() + ((FcGetFileSize(b) + 0x7FF) & ~0x7FF);
         }
         if (c != 0) {
             {

@@ -3,7 +3,7 @@
 
 #define NULL ((void *)0)
 s32 loadBg2x2_GetCacheWork();
-s32 func_00265B80();
+s32 loadPoolInitC();
 extern s32 D_0120D9C0;
 extern s32 *D_0120D9C4;
 extern s32 D_012356E0;
@@ -19,7 +19,7 @@ void loadBg2x2_CheckCacheWork(void) {
             if (r != 0) {
                 if (D_0120D9C4 == NULL) {
                     D_0120D9C4 = &D_012356E0;
-                    func_00265B80(&D_012356E0, 0x18000, 6, &D_01235720, r);
+                    loadPoolInitC(&D_012356E0, 0x18000, 6, &D_01235720, r);
                 }
                 break;
             }

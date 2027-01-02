@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* enemyCheckSightLineTo: a name of ours, the original name is not known */
 #include "version.h"
 #include "sh_vu_inline.h"
 void enMakeRotVector(void *, void *);
 int enCheckHitEyes(void *, void *, void *);
-int func_00149200(void *o, void *p, void *r)
+int enemyCheckSightLineTo(void *o, void *p, void *r)
 {
     VuVec v;
     enMakeRotVector(v, r);

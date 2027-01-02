@@ -1,13 +1,13 @@
 #include "stage_data.h"
 extern Stage_Data *stage;
 extern unsigned short D_010F6DD8;
-int func_0028B5A0(int);
+int roomFlagCheckStage(int);
 int vcRetRoadUsePriority(int a0) {
     switch ((unsigned char)a0) {
     case 2:
-        return func_0028B5A0(stage->glb_crd) ? 0 : 6;
+        return roomFlagCheckStage(stage->glb_crd) ? 0 : 6;
     case 1:
-        return func_0028B5A0(stage->glb_crd) ? 0 : 5;
+        return roomFlagCheckStage(stage->glb_crd) ? 0 : 5;
     case 4:
         return 3;
     case 0:

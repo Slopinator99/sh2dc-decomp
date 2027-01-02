@@ -1,14 +1,15 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_002AC670(int);
-void func_002AC6C8(int);
+/* sceSifRpcLoop (libsifrpc): named after the public Sony SDK function that does the same */
+int sceSifGetNextRequest(int);
+void sceSifExecRequest(int);
 void SleepThread(void);
-void func_002AC890(int x)
+void sceSifRpcLoop(int x)
 {
     int r;
 
     for (;;) {
-        while ((r = func_002AC670(x)) != 0)
-            func_002AC6C8(r);
+        while ((r = sceSifGetNextRequest(x)) != 0)
+            sceSifExecRequest(r);
         SleepThread();
     }
 }

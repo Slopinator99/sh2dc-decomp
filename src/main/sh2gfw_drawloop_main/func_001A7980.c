@@ -2,10 +2,10 @@
 #include "types.h"
 #include "version.h"
 
-s32 *func_002413B0();
+s32 *drawEnvGetCurrent();
 
 s32 FOG_ROOM(void) {
-    switch (*func_002413B0()) {
+    switch (*drawEnvGetCurrent()) {
     case 0x50001:
     case 0x90048:
     case 0xB00B9:

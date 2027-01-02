@@ -1,6 +1,7 @@
+/* mariaUpdateHeight: a name of ours, the original name is not known */
 extern int pmaria_sub_status_flag;
 extern void MariaSetHeight(int);
 
-void func_0020EE20(void) {
+void mariaUpdateHeight(void) {
     MariaSetHeight(pmaria_sub_status_flag);
 }

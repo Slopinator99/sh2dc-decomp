@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceMpegGetDecodeMode (libmpeg): named after the public Sony SDK function that does the same */
 
 
-void func_002B9ED8(int a0, int a1, int a2, int a3) {
+void sceMpegGetDecodeMode(int a0, int a1, int a2, int a3) {
     int t1;
     int t2;
     int t3;

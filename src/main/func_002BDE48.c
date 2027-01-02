@@ -1,4 +1,5 @@
-asm void func_002BDE48(void) {
+/* sceVu0CopyMatrix (libvu0): named after the public Sony SDK function that does the same */
+asm void sceVu0CopyMatrix(void) {
     .set noreorder
     lq a2, 0x0(a1)
     lq a3, 0x10(a1)

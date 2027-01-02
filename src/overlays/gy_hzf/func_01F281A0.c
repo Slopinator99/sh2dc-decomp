@@ -12,8 +12,8 @@ void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);
 void EvSubPictureStart(void);
 void EvSubPictureDisplayOnly(void);
-void func_1B6D00(s32);
-void func_1B69D0(void);
+void evMoveCursor(s32);
+void evDrawCursorFade(void);
 extern volatile s32 D_1137720;
 
 void func_01F281A0(void) {
@@ -63,7 +63,7 @@ void func_01F281A0(void) {
         }
     }
     if (D_1137720 == 8) {
-        func_1B6D00(4);
+        evMoveCursor(4);
     }
-    func_1B69D0();
+    evDrawCursorFade();
 }

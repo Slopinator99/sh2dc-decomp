@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* mcPrintPlayTime: a name of ours, the original name is not known */
 int sprintf(char *buf, const char *fmt, ...); /* sprintf */
 unsigned short *dicSetStr(char *s);            /* dicSetStr */
 void fontPrintStr(unsigned short *s, short x, short y); /* fontPrintStr */
 
-void func_00234490(int t, int x, int y) {
+void mcPrintPlayTime(int t, int x, int y) {
     unsigned short str[24];
     char buf[16];
     unsigned short *s;

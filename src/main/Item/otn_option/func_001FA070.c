@@ -3,10 +3,10 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 extern s16 D_011C17B2; extern u8 D_011C189F, D_0123625C; extern u64 *D_0064D810;
-s32 func_00201360(s32); s32 func_00201370(s32); void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, u64);
+s32 menuToGsX(s32); s32 menuToGsY(s32); void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, u64);
 typedef union { u64 d; f64 f; } PkU;
 #define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
-#define VT(x, y) PK((u64)func_00201360(x) | ((u64)func_00201370(y) << 16) | ((u64)func_00201360(0) << 32) | 0xFF00000000000000LL)
+#define VT(x, y) PK((u64)menuToGsX(x) | ((u64)menuToGsY(y) << 16) | ((u64)menuToGsX(0) << 32) | 0xFF00000000000000LL)
 #define GR(n) spkOpenDGiftag(0x1000000000008000LL, 0xE, n, 0); PK(0x30000) PK(0x47)
 #define AB if (abe) PK(4) else PK(0x44)
 #define SM (D_011C189F == D_0123625C)

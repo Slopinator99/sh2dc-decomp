@@ -1,12 +1,12 @@
 /* enARMCtrlSleep (src/Enemy/en_arm.c, beta debug symbols, exact) */
-int func_00145850();
+int enemyCheckWakeUp();
 int enSleepOut();
 
 void enARMCtrlSleep(int a0) {
     int s0;
     int c1;
     int c2;
-    c1 = func_00145850();
+    c1 = enemyCheckWakeUp();
     s0 = a0;
     if (c1 == 0) goto L00222E1C;
     c2 = enSleepOut(s0);

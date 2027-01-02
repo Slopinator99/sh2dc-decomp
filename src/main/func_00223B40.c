@@ -1,7 +1,8 @@
+/* enARMSetAnimeForce: a name of ours, the original name is not known */
 extern char EnARMAnime[];
 int enAnimeSet();
 
-void func_00223B40(int a0, int a1) {
+void enARMSetAnimeForce(int a0, int a1) {
     int t1;
     int c1;
     t1 = *(unsigned short *)((EnARMAnime + (a1 << 2)));

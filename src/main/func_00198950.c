@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* shSdClearWork: a name of ours, the original name is not known */
 #include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
@@ -19,7 +20,7 @@ extern S1A70 D_010F1A70[];
 extern s32 D_010F6B80;
 extern s32 D_010F6BD0;
 
-void func_00198950(void) {
+void shSdClearWork(void) {
     s32 var_a0;
     s32 var_a0_2;
 

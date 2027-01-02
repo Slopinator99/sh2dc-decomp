@@ -7,7 +7,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 u0, kind; s8 p4[8]; f32 len, len2; s8 p14[0xC]; u8 st, ed; s8 p22[2]; } T;
 extern T D_003C1360[];
-u16 shCharacterAnimeFrameGet(SubCharacter *); void shGetEnemyAttackStartPos(SubCharacter *, u16, f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void func_002BDE38(f32 *, f32 *); s32 BgIsOut(s32); void SeCallPos(s32, f32 *, f32, s32);
+u16 shCharacterAnimeFrameGet(SubCharacter *); void shGetEnemyAttackStartPos(SubCharacter *, u16, f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void sceVu0CopyVector(f32 *, f32 *); s32 BgIsOut(s32); void SeCallPos(s32, f32 *, f32, s32);
 void shBattleAttackByEnemySlash(SubCharacter *p, u16 atk) {
     f32 s_pos[4];
     u16 cur;
@@ -52,5 +52,5 @@ void shBattleAttackByEnemySlash(SubCharacter *p, u16 atk) {
             p->battle.se = 1;
         }
     }
-    func_002BDE38((f32 *)&p->battle.prev_atk_pos, que.eve);
+    sceVu0CopyVector((f32 *)&p->battle.prev_atk_pos, que.eve);
 }

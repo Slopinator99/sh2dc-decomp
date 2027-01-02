@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
-void func_002A86A8();
-void func_002BB140(int **p)
+/* mpegStopIpuDma: a name of ours, the original name is not known */
+void sceIpuStopDMA();
+void mpegStopIpuDma(int **p)
 {
-    func_002A86A8(p[16] + 0x13);
+    sceIpuStopDMA(p[16] + 0x13);
 }

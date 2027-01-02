@@ -1,3 +1,4 @@
+/* enTY3CtrlWaitNearWall: a name of ours, the original name is not known */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -18,13 +19,13 @@ typedef struct {
 } Enemy;
 s32 enTYUCheckNearWall(Enemy *);
 s32 enCheckDamage(Enemy *);
-void func_0016E290(Enemy *);
+void enTY3CreateCharacter(Enemy *);
 void enResetDamage(Enemy *);
 
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void func_0016DF60(Enemy *arg0) {
+void enTY3CtrlWaitNearWall(Enemy *arg0) {
     Enemy *e;
     register f32 *s;
     register f32 *d;
@@ -43,7 +44,7 @@ void func_0016DF60(Enemy *arg0) {
         e->state++;
     }
     if (enCheckDamage(e)) {
-        func_0016E290(e);
+        enTY3CreateCharacter(e);
         enResetDamage(e);
         return;
     }

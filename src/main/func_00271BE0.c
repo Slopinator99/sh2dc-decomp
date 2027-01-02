@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowGetParamRoomA: a name of ours, the original name is not known */
 /* Per-room shadow parameters (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
     float a;
@@ -16,7 +17,7 @@ extern ShadowParam D_003A2650;
 extern float D_01144FB0;
 float get_demo_frame(void);          /* get_demo_frame */
 
-void func_00271BE0(ShadowParam *out, ShadowLight *l, int room) {
+void shadowGetParamRoomA(ShadowParam *out, ShadowLight *l, int room) {
     float t;
 
     *out = D_003A2650;

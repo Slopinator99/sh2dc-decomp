@@ -9,9 +9,9 @@ extern f32 D_01F279A0;
 extern f32 D_01F27998;
 extern s8 D_1137C34[4];
 extern u8 msg_station[4];
-f32 func_1B6B60(s32);
-f32 func_1B6C30(s32);
-s32 func_1D1160(s32, s32);
+f32 evStickX(s32);
+f32 evStickY(s32);
+s32 shPadGetRepeat(s32, s32);
 void SeCall(s32, f32, s32);
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
@@ -33,8 +33,8 @@ void func_01F26820(void) {
             n += 1 << i;
         }
     }
-    D_01F279A0 = func_1B6B60(1);
-    D_01F27998 = func_1B6C30(1);
+    D_01F279A0 = evStickX(1);
+    D_01F27998 = evStickY(1);
     {
         f32 t;
         ABS(t, D_01F279A0);
@@ -68,10 +68,10 @@ void func_01F26820(void) {
             }
         }
     }
-    if (up == 0 && func_1D1160(0, 0x5500500) != 0) {
+    if (up == 0 && shPadGetRepeat(0, 0x5500500) != 0) {
         up = 1;
     }
-    if (dn == 0 && func_1D1160(0, 0xAA00A00) != 0) {
+    if (dn == 0 && shPadGetRepeat(0, 0xAA00A00) != 0) {
         dn = 1;
     }
     if (up != 0) {

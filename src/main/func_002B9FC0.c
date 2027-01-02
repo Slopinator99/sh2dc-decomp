@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceMpegAddCallback (libmpeg): named after the public Sony SDK function that does the same */
 
-int func_002B9FC0(int a0, int a1, int a2, int a3)
+int sceMpegAddCallback(int a0, int a1, int a2, int a3)
 {
   int new_var;
   int t1;

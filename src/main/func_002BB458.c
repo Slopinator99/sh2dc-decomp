@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* scePadEnd (libpad): named after the public Sony SDK function that does the same */
 typedef struct {
     unsigned char data[0x30];
     unsigned char act[4][4];
@@ -18,14 +19,14 @@ extern Q D_01F23F80[2][4];
 extern Buf D_01F24080;
 extern int D_01F23E40[];
 extern int D_003B2290, D_003B2294;
-int func_002AC1B0(void *, int, int, void *, int, void *, int, void *, void *);
-void func_001EA410(char *, ...);
-int func_002BB458(void)
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
+void wrapPrintf(char *, ...);
+int scePadEnd(void)
 {
     int r;
 
     D_01F24080.cmd = 0xF;
-    if (func_002AC1B0(D_01F23E40, 1, 0, &D_01F24080, 0x80, &D_01F24080, 0x80, 0, 0) < 0)
+    if (sceSifCallRpc(D_01F23E40, 1, 0, &D_01F24080, 0x80, &D_01F24080, 0x80, 0, 0) < 0)
         return 0;
     r = D_01F24080.a;
     if (r == 1)

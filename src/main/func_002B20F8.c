@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceMcChangeThreadPriority (libmc): named after the public Sony SDK function that does the same */
 struct Cli { int pad[9]; int server; };
 extern struct Cli D_01F22640;
 extern int D_01F226C0[];
@@ -6,8 +7,8 @@ extern char D_01F23C00[];
 extern int D_003B2094, D_003B2090;
 int PollSema(int);
 void SignalSema(int);
-int func_002AC1B0(void *, int, int, void *, int, void *, int, void *, void *);
-int func_002B20F8(int x)
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
+int sceMcChangeThreadPriority(int x)
 {
     int r;
 
@@ -18,7 +19,7 @@ int func_002B20F8(int x)
         return -100;
     }
     D_01F226C0[5] = x;
-    r = func_002AC1B0(&D_01F22640, 0x14, 1, D_01F226C0, 0x30, D_01F23C00, 4, 0, 0);
+    r = sceSifCallRpc(&D_01F22640, 0x14, 1, D_01F226C0, 0x30, D_01F23C00, 4, 0, 0);
     if (r == 0)
         D_003B2090 = 0x14;
     else

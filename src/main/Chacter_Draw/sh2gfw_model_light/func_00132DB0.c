@@ -5,7 +5,7 @@
 /* DATA: 0x2D2A80 */
 
 typedef int u128 __attribute__((mode(TI)));
-extern SubCharacter *D_0064FD94; extern u16 D_002D6DD0; extern s32 D_004C1058; extern u32 D_01137C60; s32 sh2gfw_Check_DemoSpotLight(void); void sh2gde_getspotKTParams(f32 *, f32 *, f32 *, f32 *, s32); void sh_Kari_LightSetSpot(s32, f32 *, f32 *, f32 *, f32 *); void sh_Set_DrawEnvLightData(s32, void *); void LightUpdateInfoByScene(void); void sh2gfw_Check_DemoRefrectionHightLight(void); void LightDelete(s32); void LightSetParallel(s32, f32 *, f32 *); s32 func_0017BB80(void); f32 sh2gfw_Get_JmsGunLight(void); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDDA8(f32 *, f32 *, f32 *); f32 *func_0017BBB0(void); f32 *func_0017BBE0(void); void func_002BDE38(f32 *, f32 *); s32 sh2gfw_Check_JmsSpotOnOff(void); s32 Check_NowSpotFakeOrJms(void);
+extern SubCharacter *D_0064FD94; extern u16 D_002D6DD0; extern s32 D_004C1058; extern u32 D_01137C60; s32 sh2gfw_Check_DemoSpotLight(void); void sh2gde_getspotKTParams(f32 *, f32 *, f32 *, f32 *, s32); void sh_Kari_LightSetSpot(s32, f32 *, f32 *, f32 *, f32 *); void sh_Set_DrawEnvLightData(s32, void *); void LightUpdateInfoByScene(void); void sh2gfw_Check_DemoRefrectionHightLight(void); void LightDelete(s32); void LightSetParallel(s32, f32 *, f32 *); s32 drawEnvGetFlashlightState(void); f32 sh2gfw_Get_JmsGunLight(void); void sceVu0ScaleVector(f32 *, f32 *, f32); void sceVu0AddVector(f32 *, f32 *, f32 *); f32 *drawEnvGetParamD0(void); f32 *drawEnvGetParamE0(void); void sceVu0CopyVector(f32 *, f32 *); s32 sh2gfw_Check_JmsSpotOnOff(void); s32 Check_NowSpotFakeOrJms(void);
 void sh2gfw_set_OtherOtherLIGHT(void) {
     SubCharacter *scp;
     void *lp;
@@ -45,18 +45,18 @@ void sh2gfw_set_OtherOtherLIGHT(void) {
             f32 decay2[4];
             flg = 0;
             sh2gde_getspotKTParams(pos2, dir2, col2, decay2, 0);
-            if (func_0017BB80()) {
+            if (drawEnvGetFlashlightState()) {
                 if (sh2gfw_Get_JmsGunLight() - 0.075f > 0.001f) {
                     f32 ct[4] = { 7.0f, 7.0f, 7.0f, 1.0f };
-                    func_002BDDF0(ct, ct, sh2gfw_Get_JmsGunLight() - 0.075f);
-                    func_002BDDA8(col2, ct, col2);
+                    sceVu0ScaleVector(ct, ct, sh2gfw_Get_JmsGunLight() - 0.075f);
+                    sceVu0AddVector(col2, ct, col2);
                     col2[3] = 1.0f;
                     flg = 1;
                 }
                 lp = 0;
             } else {
-                func_002BDE38(pos2, func_0017BBB0());
-                func_002BDE38(dir2, func_0017BBE0());
+                sceVu0CopyVector(pos2, drawEnvGetParamD0());
+                sceVu0CopyVector(dir2, drawEnvGetParamE0());
                 lp = 0;
             }
             if (flg || (sh2gfw_Check_JmsSpotOnOff() && Check_NowSpotFakeOrJms() >= 0)) {

@@ -5,9 +5,9 @@
 
 #define NULL ((void *)0)
 int * shCharacterGetSubCharacter(int, int);
-unsigned char func_00279C70(void);
-f32 func_002BDB88(float *, void *, float *);
-f32 func_002BDE38(f32 *, f32 *);
+unsigned char playerStub279C70(void);
+f32 sceVu0ApplyMatrix(float *, void *, float *);
+f32 sceVu0CopyVector(f32 *, f32 *);
 extern u8 D_003FFCAC;
 
 typedef struct { float v[V2001(11, 9)][4]; } V11 __attribute__((aligned(16)));
@@ -24,7 +24,7 @@ void shGetJamesWeaponPos(s8 *arg0, s8 *arg1, s32 arg2) {
     S1 *temp_v0;
     s8 **temp_s0;
 
-    temp_v0 = (void *)(shCharacterGetSubCharacter(((func_00279C70() & 0xFF) + 0x800) & 0xFFFF, -1));
+    temp_v0 = (void *)(shCharacterGetSubCharacter(((playerStub279C70() & 0xFF) + 0x800) & 0xFFFF, -1));
     if (temp_v0 != NULL) {
         mtxCopy(sp80, (s8 *)temp_v0 + 0x60);
         temp_s0 = temp_v0->xA0;
@@ -42,7 +42,7 @@ void shGetJamesWeaponPos(s8 *arg0, s8 *arg1, s32 arg2) {
         spC0[13] = 0.0f;
         spC0[12] = 0.0f;
         spC0[15] = 1.0f;
-        func_002BDB88(sp50, sp80, sp50);
+        sceVu0ApplyMatrix(sp50, sp80, sp50);
         vuCopy(arg0, sp50);
         switch (arg2) {
         case 0:
@@ -54,15 +54,15 @@ void shGetJamesWeaponPos(s8 *arg0, s8 *arg1, s32 arg2) {
             spC0[15] = 1.0f;
             break;
         case 1:
-            func_002BDE38(sp60, sp100.v[D_003FFCAC]);
-            func_002BDB88(sp60, spC0, sp60);
+            sceVu0CopyVector(sp60, sp100.v[D_003FFCAC]);
+            sceVu0ApplyMatrix(sp60, spC0, sp60);
             sp60[0] += *(f32 *)((s8 *)(*temp_s0) + 0x40);
             sp60[1] += *(f32 *)((s8 *)(*temp_s0) + 0x44);
             sp60[2] += *(f32 *)((s8 *)(*temp_s0) + 0x48);
             sp60[3] = *(f32 *)((s8 *)(*temp_s0) + 0x4C);
             break;
         }
-        func_002BDB88(sp60, sp80, sp60);
+        sceVu0ApplyMatrix(sp60, sp80, sp60);
         vuSub(sp70, sp60, sp50);
         vuNormalize(arg1, sp70);
     }

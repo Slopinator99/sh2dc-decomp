@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceRmdir (libfileio): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002AE268();
+s32 fsCallWithPath();
 
-void func_002AE5E0(s32 a0) {
+void sceRmdir(s32 a0) {
     s32 *p = &a0;
-    func_002AE268(a0, 8);
+    fsCallWithPath(a0, 8);
 }

@@ -9,14 +9,14 @@ typedef struct {
 } TextSize;
 extern char D_011C1E80[];
 char *fontGetMesAdr(char *tbl, unsigned short id);
-void func_001C1410(TextSize *size, char *str);
+void fontMeasureText(TextSize *size, char *str);
 
 void MemoSelectBarDraw(int id, int y) {
     PicDraw_Data s;
     TextSize size;
     int w;
 
-    func_001C1410(&size, fontGetMesAdr(D_011C1E80, id));
+    fontMeasureText(&size, fontGetMesAdr(D_011C1E80, id));
     w = (size.w >> 1) + 4;
     shQzero(&s, sizeof(s));
     s.otp = 8;

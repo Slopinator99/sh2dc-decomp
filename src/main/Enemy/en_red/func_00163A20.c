@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enREDSetDamage(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enREDAnimeSet(EnLOCAL_DATA *, s32); f32 enCalcDirection(f32 *, f32 *); f32 enREDGetRotSpeed(void); void enMoveAngle(f32 *, f32); void enAttackCheck(EnLOCAL_DATA *, s32); void enAttackStart(EnLOCAL_DATA *); void enREDAnimeReset(EnLOCAL_DATA *, s32); EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *); s32 func_00145DC0(void); void enInitPath(f32 *, f32); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enREDSoundLife(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enREDSetDamage(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enREDAnimeSet(EnLOCAL_DATA *, s32); f32 enCalcDirection(f32 *, f32 *); f32 enREDGetRotSpeed(void); void enMoveAngle(f32 *, f32); void enAttackCheck(EnLOCAL_DATA *, s32); void enAttackStart(EnLOCAL_DATA *); void enREDAnimeReset(EnLOCAL_DATA *, s32); EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); void enInitPath(f32 *, f32); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enREDSoundLife(EnLOCAL_DATA *);
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
@@ -72,7 +72,7 @@ void enREDCtrlConfuse(EnLOCAL_DATA *dp) {
     }
     if (dp->slv == 1 && dp->anim_n == -1) {
         tp = enGetNearOtherEnemy(dp);
-        if (tp != 0 && func_00145DC0() && dyf(tp->scp->pos.y, dp->scp->pos.y) < 250.0f && dxz(&tp->scp->pos.x, &dp->scp->pos.x) < 900.0f) {
+        if (tp != 0 && enemyGetOneHitMode() && dyf(tp->scp->pos.y, dp->scp->pos.y) < 250.0f && dxz(&tp->scp->pos.x, &dp->scp->pos.x) < 900.0f) {
             dp->u.red.tp = tp;
             enAttackStart(dp);
             enREDAnimeSet(dp, 3);

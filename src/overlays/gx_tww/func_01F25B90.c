@@ -18,15 +18,15 @@ extern Span D_01F2DFF0[];
 extern Span D_01F2E010[];
 extern f32 D_01F2DFE0;
 extern s32 D_01F2DFB0, D_01F2DFC0, D_11C1E80;
-void func_11FF20();
-void func_2794A0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
 void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
 void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
 void DramaDemoFade();
 f32 shGetDT(void);
 void fontClear();
 void fontMessageNum(s32 *, u16);
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void vcReturnPreAutoCamWork(s32);
 
 /* Subtitle timing. The second conversion in each state is inline asm with a leading nop (the original's load
@@ -37,8 +37,8 @@ s32 func_01F25B90(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         vcSetEventCamParamRefView(&D_01F2DFB0, 0, &D_01F2DFC0, 0, D_01F2DFE0, 1);
         vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
         D_01F2E9F0 = 0;
@@ -74,7 +74,7 @@ cvt.w.s f, f; mfc1 t, f }
             asm { nop }
 #endif
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             vcReturnPreAutoCamWork(1);
             ST(0xD);
         }
@@ -107,13 +107,13 @@ cvt.w.s f, f; mfc1 t, f }
                 D_1144FB8 |= 8;
             }
         }
-        if (!(D_1137700 <= 150.0f) || func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (!(D_1137700 <= 150.0f) || shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
         fontClear();
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

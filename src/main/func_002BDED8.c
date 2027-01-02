@@ -1,6 +1,7 @@
+/* _sceVu0ecossin (libvu0): named after the public Sony SDK function that does the same */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
 extern char D_003B2330[];
-asm void func_002BDED8(void) {
+asm void _sceVu0ecossin(void) {
     la $t0, D_003B2330
     lqc2 $vf5, 0x0($t0)
     vmr32.w $vf6, $vf6

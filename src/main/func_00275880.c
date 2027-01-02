@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowSetRoomOff: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 
@@ -10,7 +11,7 @@ s32 sh2shd_off_char_all_parts();
 s32 sh2shd_bg_shadow_off();
 extern SubCharacter *D_003FF780;
 
-void func_00275880(s32 arg0, s32 arg1) {
+void shadowSetRoomOff(s32 arg0, s32 arg1) {
     struct { f32 f10; f32 f14; f32 f18; } sp10_s;
     f32 temp_f1;
     f32 temp_f1_2;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcMakeSaveImage: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -10,10 +11,10 @@ extern S *D_011F3300;
 extern u32 D_011F3310;
 extern s8 D_01180070[];
 void func_002984B8(void *, void *, s32);
-u64 func_0022E7B0();
+u64 mcGetClock();
 void shCdReadClock(s8 *);
 void mcMakeDirDataSub(void);
-void func_0022EE60(void) {
+void mcMakeSaveImage(void) {
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
     s8 stamp[8];
 #endif
@@ -28,7 +29,7 @@ void func_0022EE60(void) {
     stamp[0] = 0;
     func_002984B8(&D_011F3300->unk258, stamp, 8);
 #else
-    D_011F3300->unk258 = func_0022E7B0();
+    D_011F3300->unk258 = mcGetClock();
 #endif
     D_011F3310 &= ~0x4000;
     if (D_011F3300->unk1C != V2001(0x7B93CE88, 0x60125A01)) {

@@ -10,7 +10,7 @@ extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, dt, D_003FFC94, D_003
 void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); _AnimeInfo *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
 typedef struct { f32 vol; s8 frame, foot; } Si; typedef struct { Si v[4]; } Si4 __attribute__((aligned(16))); typedef struct { s32 x0, x4; u32 x8; } Hit;
 extern Si4 D_00374290; extern SubCharacter *pmaria_sub_status_flag; extern s32 D_011C1B50, D_011C1B90; extern Hit *D_011C1B80, *D_011C1BC0; extern u8 D_011C1A3A, D_011C1C3C[4];
-_AnimeInfo *shCharacterAnimeGetInfo(SubCharacter *); s32 shCharacterAnimeFrameGet(SubCharacter *); void func_0020A660(SubCharacter *, u16, f32, s32); void func_0020A5D0(s32);
+_AnimeInfo *shCharacterAnimeGetInfo(SubCharacter *); s32 shCharacterAnimeFrameGet(SubCharacter *); void mariaSeCall(SubCharacter *, u16, f32, s32); void mariaSetFootMark(s32);
 void MariaCheckSoundLower(void) {
     s32 i;
     u32 material;
@@ -225,12 +225,12 @@ void MariaCheckSoundLower(void) {
                 if (D_011C1C3C[i] == 0) {
                     switch (info.v[i].foot) {
                     case 1:
-                        func_0020A660(pmaria_sub_status_flag, se_l, info.v[i].vol, 0);
-                        func_0020A5D0(1);
+                        mariaSeCall(pmaria_sub_status_flag, se_l, info.v[i].vol, 0);
+                        mariaSetFootMark(1);
                         break;
                     case 2:
-                        func_0020A660(pmaria_sub_status_flag, se_r, info.v[i].vol, 0);
-                        func_0020A5D0(0);
+                        mariaSeCall(pmaria_sub_status_flag, se_r, info.v[i].vol, 0);
+                        mariaSetFootMark(0);
                         break;
                     }
                 }

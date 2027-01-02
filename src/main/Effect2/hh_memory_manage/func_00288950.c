@@ -2,9 +2,9 @@
 #include "types.h"
 
 s32 HH_Class_Object_Initialize();
-s32 func_0025CE60();
+s32 effectTextureEntry();
 s32 MemoryBlock_Allocate();
-s32 func_00288810();
+s32 memAlign64End();
 s32 MemShareGetEffect2WorkAddr();
 
 s32 HH_MemoryManager_MemoryBlock_Allocate_Packet_and_ObjectWork(void) {
@@ -26,10 +26,10 @@ s32 HH_MemoryManager_MemoryBlock_Allocate_Packet_and_ObjectWork(void) {
         }
     }
     if (var_s0 != 0) {
-        func_0025CE60(2);
-        func_0025CE60(3);
+        effectTextureEntry(2);
+        effectTextureEntry(3);
         MemoryBlock_Allocate(0, var_s1);
-        var_s1 = func_00288810(var_s1, 0x60000, 1);
+        var_s1 = memAlign64End(var_s1, 0x60000, 1);
         MemoryBlock_Allocate(1, var_s1);
         HH_Class_Object_Initialize();
     }

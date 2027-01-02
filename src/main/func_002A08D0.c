@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --orig-nops -Wa,-mips4 */
+/* __ieee754_atan2f (libm): named after the public library source */
 /* RODATA: 0x3CACF8 */
 #include "types.h"
 
@@ -44,7 +45,7 @@ f32 func_0029AD40(f32, s32);  /* scalbnf */
 #define pi 3.1415925026e+00f
 #define pi_lo 1.5099578832e-07f
 /* newlib __ieee754_atan2f (ef_atan2.c) */
-float func_002A08D0(float y, float x)
+float __ieee754_atan2f(float y, float x)
 {
 	float z;
 	__int32_t k,m,hx,hy,ix,iy;

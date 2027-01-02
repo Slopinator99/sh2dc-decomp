@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowGetParamByStage: a name of ours, the original name is not known */
 /* Per-stage/room shadow parameters (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 #include "version.h"
 typedef struct {
@@ -25,9 +26,9 @@ typedef struct {
 } Vec4f;
 int sh2gfw_Check_JmsSpotOnOff(void);            /* sh2gfw_Check_JmsSpotOnOff */
 void vwGetViewPosition(Vec4f *v);       /* vwGetViewPosition */
-int func_001AF010(float a, float b, float tol);
+int isNear(float a, float b, float tol);
 
-void func_00271550(ShadowParam *out, ShadowLight *l, int stage, int room) {
+void shadowGetParamByStage(ShadowParam *out, ShadowLight *l, int stage, int room) {
     float x;
     float z;
     Vec4f v;
@@ -151,11 +152,11 @@ void func_00271550(ShadowParam *out, ShadowLight *l, int stage, int room) {
             if (l->model->pos[1] < -1900.0f && !(l->pos[1] <= -1900.0f)) {
                 out->level = 666;
             } else if (l->model->pos[2] < 60000.0f) {
-                if (func_001AF010(l->pos[0], 18839.0f, 10.0f) && func_001AF010(l->pos[2], 61001.0f, 10.0f)) {
+                if (isNear(l->pos[0], 18839.0f, 10.0f) && isNear(l->pos[2], 61001.0f, 10.0f)) {
                     out->level = 666;
                 }
             } else {
-                if (func_001AF010(l->pos[0], 18200.0f, 10.0f) && func_001AF010(l->pos[2], 58040.0f, 10.0f)) {
+                if (isNear(l->pos[0], 18200.0f, 10.0f) && isNear(l->pos[2], 58040.0f, 10.0f)) {
                     out->level = 666;
                 }
             }

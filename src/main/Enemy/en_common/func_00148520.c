@@ -4,8 +4,8 @@
 #include "sub_character.h"
 
 s32 BgIsOut(s32);
-void func_0024C1F0(s32);
-void func_00144620(s8 *, SubCharacter *);
+void effectDetachInstance(s32);
+void enemyInitWork(s8 *, SubCharacter *);
 void enWaitRegenerate(EnLOCAL_DATA *dp) {
     s32 h;
 
@@ -20,14 +20,14 @@ void enWaitRegenerate(EnLOCAL_DATA *dp) {
             }
         }
         if ((h = dp->x1C) != 0) {
-            func_0024C1F0(h);
+            effectDetachInstance(h);
         }
         ((s8 *)dp)[3]++;
         break;
     case 1:
         if (dp->scp->battle.status & 0x400) {
             if (BgIsOut(0) == 0 || dp->p_dist < 15000.0f) {
-                func_00144620((s8 *)dp, dp->scp);
+                enemyInitWork((s8 *)dp, dp->scp);
             }
         }
         break;

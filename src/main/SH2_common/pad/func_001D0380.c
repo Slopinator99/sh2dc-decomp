@@ -10,14 +10,14 @@ extern u8 D_0117FE30[2][64];
 extern f32 D_0117FDA0[2];
 extern s32 D_0117FD98;
 f32 shGetDT(void);
-void func_00192710(u32, s32, u8 *);
+void padGetRawData(u32, s32, u8 *);
 void shSysKeyNormalize(u8 *);
-void func_001D07B0(u8 *, u8 *);
-s32 func_001D09A0(s32);
-s32 func_001D0FC0(u8 *, s32);
-void func_001D0C20(u8 *);
-s32 func_001D1100(s32, s32);
-void func_001EA410(char *, ...);
+void shPadCalcPressure(u8 *, u8 *);
+s32 shPadConvertKey(s32);
+s32 shPadGetMaxPressure(u8 *, s32);
+void shPadUpdateSticks(u8 *);
+s32 shPadGetTrigger(s32, s32);
+void wrapPrintf(char *, ...);
 
 void shPadSet(void) {
     u32 on;
@@ -41,11 +41,11 @@ void shPadSet(void) {
     pad = 0;
     for (; pad < 2; ) {
         raw = D_01180030[pad];
-        func_00192710(pad, 0, raw);
+        padGetRawData(pad, 0, raw);
         shSysKeyNormalize(raw);
         off = 64 * pad;
         key = D_0117FFB0[0] + off;
-        func_001D07B0(key, raw);
+        shPadCalcPressure(key, raw);
         rp = &D_0117FDA0[pad];
         r = *rp;
         chg = 0;
@@ -54,7 +54,7 @@ void shPadSet(void) {
         while (i < 64) {
             bit = (u64)1 << i;
             if (bit & 0x3FFF03CF0FFFFF0FULL) {
-                on = func_001D0FC0(key, func_001D09A0(i));
+                on = shPadGetMaxPressure(key, shPadConvertKey(i));
                 if (bit & 0x3FFF03CF00000000ULL) {
                     key[i] = on;
                 } else {
@@ -89,17 +89,17 @@ void shPadSet(void) {
             r += rate;
         }
         *rp = r;
-        func_001D0C20(D_0117FF30[0] + off);
-        func_001D0C20(D_0117FEB0[0] + off);
-        func_001D0C20(off + D_0117FDB0[0]);
-        func_001D0C20(off + D_0117FE30[0]);
+        shPadUpdateSticks(D_0117FF30[0] + off);
+        shPadUpdateSticks(D_0117FEB0[0] + off);
+        shPadUpdateSticks(off + D_0117FDB0[0]);
+        shPadUpdateSticks(off + D_0117FE30[0]);
         pad++;
     }
-    if (func_001D1100(D_0117FD98, 8) != 0) {
+    if (shPadGetTrigger(D_0117FD98, 8) != 0) {
         D_0117FD98++;
         if (D_0117FD98 > 12) {
             D_0117FD98 = 1;
         }
-        func_001EA410("Contoroler 2 port change : %d\n", D_0117FD98);
+        wrapPrintf("Contoroler 2 port change : %d\n", D_0117FD98);
     }
 }

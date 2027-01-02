@@ -1,7 +1,7 @@
 /* LightSetFakePoint (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 #include "types.h"
 
-char * func_001281A0();
+char * lightGetWork();
 void LightSetFakePoint(s32 n, f32 *, f32 *, f32 f_start, f32 f_end);
 void LightSetPos(int n, float* pos);
 void LightSetDir(int n, float* dir);
@@ -19,7 +19,7 @@ typedef struct {
 void LightSetFakePoint(s32 n, f32 *pos, f32 *color, f32 f_start, f32 f_end) {
     Unk128490 *temp_v0;
 
-    temp_v0 = (Unk128490 *)((signed char *)(func_001281A0(n)));
+    temp_v0 = (Unk128490 *)((signed char *)(lightGetWork(n)));
     memset(temp_v0, 0, 0xA0);
     temp_v0->x00 = 1;
     temp_v0->x16 = 1;

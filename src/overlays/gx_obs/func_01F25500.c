@@ -9,9 +9,9 @@ typedef struct { __int128 v; } Q16;
 void FcRead();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 s32 shSdStat();
 void CharaDataDeleteOne();
 void vcReturnPreAutoCamWork();
@@ -38,14 +38,14 @@ s32 func_01F25500(void) {
         FcRead(&D_3D3100, b);
         CharaDataLoadDemo(&D_01F26820, 0);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         r = DramaDemoMain(&D_01F267F0);
         if (!(*(volatile f32 *)0x01144FB0 <= 1400.0f)) {
             *(volatile u32 *)0x011377F0 |= 0x20;
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0 || (r != 0 && (shSdStat() & 0xF0) == 0)) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0 || (r != 0 && (shSdStat() & 0xF0) == 0)) {
             ST(0xD);
         }
         break;
@@ -53,7 +53,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x103);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         src = &D_01F26850;
         pq = &q;

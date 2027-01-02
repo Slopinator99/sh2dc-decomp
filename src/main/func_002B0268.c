@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* loadFileBind: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct { s32 v[7]; } M7; typedef struct { u32 x0, x4, src[4], dst[4]; void (*f1[4])(M7 *); void (*f2[4])(M7 *); M7 m1[4], m2[4]; s32 x128; s32 n; s32 x130, x134, x138; s32 x13C; } B;
@@ -10,8 +11,8 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
 typedef struct { u8 b[4]; } A4; extern Cd D_01F21340; extern s32 D_003B1260; extern A4 D_01F21140, D_01F21368;
-s32 func_002B0268(void) { s32 n; if (D_003B1260 < 0) { for (;;) { if (func_002ABFE0(&D_01F21340, 0x80000006, 0) < 0) return -1; if (D_01F21340.x24) { D_003B1260 = 0; if (func_002AC1B0(&D_01F21340, 0xFF, 0, 0, 0, &D_01F21140, 4, 0, 0) < 0) return 0xFFFEFFFF; D_01F21368 = D_01F21140; return 0; } n = 0x100000; do ; while (--n != -1); } } return 0; }
+s32 loadFileBind(void) { s32 n; if (D_003B1260 < 0) { for (;;) { if (sceSifBindRpc(&D_01F21340, 0x80000006, 0) < 0) return -1; if (D_01F21340.x24) { D_003B1260 = 0; if (sceSifCallRpc(&D_01F21340, 0xFF, 0, 0, 0, &D_01F21140, 4, 0, 0) < 0) return 0xFFFEFFFF; D_01F21368 = D_01F21140; return 0; } n = 0x100000; do ; while (--n != -1); } } return 0; }

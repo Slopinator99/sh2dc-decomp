@@ -1,9 +1,10 @@
+/* strncpy (newlib): named after the public library source */
 /* strncpy: hand-written assembly in the original library (newlib, libc/machine/r5900/strncpy.S, by Jeff Johnston).
    No compiler produces it, so it is kept as assembly.
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.
    Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is
    preserved. */
-asm void func_0029B988(void) {
+asm void strncpy(void) {
     .set noreorder
     daddu t0, a0, zero
     or a3, a1, a0

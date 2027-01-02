@@ -1,3 +1,4 @@
+/* memchr (newlib): named after the public library source */
 /* memchr: hand-written assembly in the original library (newlib, libc/machine/r5900/memchr.S, by Jeff Johnston).
    No compiler produces it, so it is kept as assembly.
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.

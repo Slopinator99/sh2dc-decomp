@@ -9,7 +9,7 @@ typedef struct Node {
     s8 pad4[0x3C];
     f32 pos[4];
 } Node;
-void func_002BDB88(f32 *, f32 *, f32 *);
+void sceVu0ApplyMatrix(f32 *, f32 *, f32 *);
 extern f32 D_0120D4E0[4];
 extern f32 D_0120D4F0[4];
 extern f32 D_0120D6D0[];
@@ -65,9 +65,9 @@ void BoatCheckOarStatus(SubCharacter *o) {
     }
 #endif
     t = D_0120D6D0;
-    func_002BDB88(D_0120D4F0, t, D_0120D4F0);
+    sceVu0ApplyMatrix(D_0120D4F0, t, D_0120D4F0);
     t = D_0120D6D0;
-    func_002BDB88(D_0120D4E0, t, D_0120D4E0);
+    sceVu0ApplyMatrix(D_0120D4E0, t, D_0120D4E0);
     D_0120D594 = D_0120D590;
     D_0120D58C = D_0120D588;
     if (D_0120D4F0[1] > 3500.0f) {

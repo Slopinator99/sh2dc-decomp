@@ -1,8 +1,9 @@
+/* playerAddRunTime: a name of ours, the original name is not known */
 extern int D_003FF8B4;
 extern float D_003FFC70;
 extern float D_011C18B0;
 
-void func_002016B0(void) {
+void playerAddRunTime(void) {
     int a0;
     int t1;
     float t2;

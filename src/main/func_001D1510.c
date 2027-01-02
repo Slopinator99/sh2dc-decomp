@@ -1,5 +1,6 @@
+/* dbFontPrintStub: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_001D1510(char *fmt, ...) {
+s32 dbFontPrintStub(char *fmt, ...) {
     return 0;
 }

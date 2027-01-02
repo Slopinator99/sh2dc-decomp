@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --orig-nops -Wa,-mips4 */
+/* fmodf (libm): named after the public library source */
 #include "types.h"
 
 typedef u32 Q __attribute__((mode(TI)));

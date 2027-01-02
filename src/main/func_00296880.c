@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
-void func_00297350(void *, void (*)(void));
+/* _cleanup_r (newlib): named after the public library source */
+void _fwalk(void *, void (*)(void));
 void fflush(void);
 void _cleanup_r(void *p)
 {
-    func_00297350(p, fflush);
+    _fwalk(p, fflush);
 }

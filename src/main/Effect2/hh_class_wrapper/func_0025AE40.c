@@ -3,8 +3,8 @@
 typedef float MATRIX[4][4];
 extern char *_pWork;
 void HH_ClassWrapper_WorldViewMatrix_Get(MATRIX m);
-void func_002BDC88(MATRIX d, MATRIX s);
-void func_002BDE48(void *d, MATRIX s);
+void sceVu0TransposeMatrix(MATRIX d, MATRIX s);
+void sceVu0CopyMatrix(void *d, MATRIX s);
 
 void AlwaysFront_WorldView_Matrix_Create(void) {
     MATRIX wv;
@@ -14,6 +14,6 @@ void AlwaysFront_WorldView_Matrix_Create(void) {
     wv[3][0] = 0;
     wv[3][1] = 0;
     wv[3][2] = 0;
-    func_002BDC88(t, wv);
-    func_002BDE48(_pWork + 0xC0, t);
+    sceVu0TransposeMatrix(t, wv);
+    sceVu0CopyMatrix(_pWork + 0xC0, t);
 }

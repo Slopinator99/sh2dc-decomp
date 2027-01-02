@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* Blood00_Main: a name of ours, the original name is not known */
 typedef struct {
     int active;            /* 0x00 */
     char pad4[0xC];
@@ -8,29 +9,29 @@ typedef struct {
     char pad1C[0x10];
     float alpha;           /* 0x2C */
 } ObjWork;
-void func_00244950();   /* Object_Initialize */
-void func_00244AB0();   /* Object_Motion_00 */
-void func_00244CD0(ObjWork *w, void *d);
+void Blood00_Object_Initialize();   /* Object_Initialize */
+void Blood00_Motion();   /* Object_Motion_00 */
+void Blood00_Object_Draw(ObjWork *w, void *d);
 
-unsigned int func_00245150(void *pBlock, void *d) {
+unsigned int Blood00_Main(void *pBlock, void *d) {
     unsigned int r = 1;
     ObjWork *w = pBlock;
 
     switch (w->step) {
     case 0:
-        func_00244950();
+        Blood00_Object_Initialize();
         w->step = r;
         break;
     case 1:
-        func_00244AB0();
-        func_00244CD0(w, d);
+        Blood00_Motion();
+        Blood00_Object_Draw(w, d);
         w->time += 0.033333335f;
         if (!(w->time <= 30.0f)) {
             w->step = 2;
         }
         break;
     case 2:
-        func_00244CD0(w, d);
+        Blood00_Object_Draw(w, d);
         w->alpha -= 1.0f;
         if (w->alpha <= 0.0f) {
             w->alpha = 0.0f;

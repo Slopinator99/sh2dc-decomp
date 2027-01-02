@@ -19,9 +19,9 @@ typedef struct {
     char pad00[0x10];
     Vec4 pos;           /* 0x10 */
 } BloodElem;
-void func_002BDDD8(Vec4 *dst, Vec4 *a, Vec4 *b);
-void func_002BDDC0(Vec4 *dst, Vec4 *a, Vec4 *b);
-float func_002BDC20(Vec4 *a, Vec4 *b);
+void sceVu0MulVector(Vec4 *dst, Vec4 *a, Vec4 *b);
+void sceVu0SubVector(Vec4 *dst, Vec4 *a, Vec4 *b);
+float sceVu0InnerProduct(Vec4 *a, Vec4 *b);
 extern Shape D_0039A2F0[];
 
 int HH_Class_Blood_02_DesignateLocation_CollisionCheck(void *pBlock, BloodElem *el, Vec4 *p) {
@@ -45,8 +45,8 @@ int HH_Class_Blood_02_DesignateLocation_CollisionCheck(void *pBlock, BloodElem *
 
     i = 1;
     while (i < num) {
-        func_002BDDD8(&t, &o->pos, &vtx[i]);
-        d = func_002BDC20(&t, &t);
+        sceVu0MulVector(&t, &o->pos, &vtx[i]);
+        d = sceVu0InnerProduct(&t, &t);
         if (i == 1) {
             min = d;
             max = d;
@@ -62,8 +62,8 @@ int HH_Class_Blood_02_DesignateLocation_CollisionCheck(void *pBlock, BloodElem *
         i++;
         asm { nop }
     }
-    func_002BDDC0(&u, p, &el->pos);
-    d = func_002BDC20(&u, &u);
+    sceVu0SubVector(&u, p, &el->pos);
+    d = sceVu0InnerProduct(&u, &u);
     min *= 0.95f;
     if (d < min) {
         r = 1;

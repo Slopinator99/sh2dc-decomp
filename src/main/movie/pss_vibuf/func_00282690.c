@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 b[2048]; } El; typedef struct { El *data; s8 *tag; s32 n; s32 st; s32 dn; s32 rb; s8 p18[0x28]; s32 sema; s32 act; } Vb;
- void WaitSema(s32); void func_00281A90(char *); void setD4_CHCR(s32); s32 getFIFOindex(Vb *, s32); void scTag2(s8 *, s8 *, s32, s32); void func_001E9DF0(s32);
+ void WaitSema(s32); void pssStub281A90(char *); void setD4_CHCR(s32); s32 getFIFOindex(Vb *, s32); void scTag2(s8 *, s8 *, s32, s32); void shSemaSignal(s32);
 s32 viBufAddDMA(Vb *f) {
     s32 i;
     s32 idx;
@@ -17,7 +17,7 @@ s32 viBufAddDMA(Vb *f) {
     nw = 0;
     WaitSema(f->sema);
     if (f->act == 0) {
-        func_00281A90("DMA ADD not active\n");
+        pssStub281A90("DMA ADD not active\n");
         return 0;
     }
     setD4_CHCR(5);
@@ -46,6 +46,6 @@ s32 viBufAddDMA(Vb *f) {
         }
         setD4_CHCR(ch | 0x100);
     }
-    func_001E9DF0(f->sema);
+    shSemaSignal(f->sema);
     return 1;
 }

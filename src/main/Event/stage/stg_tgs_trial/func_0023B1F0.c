@@ -5,7 +5,7 @@ typedef struct {
     short x;
     short z;
 } BtnPos;
-int func_001D1100();
+int shPadGetTrigger();
 void SeCall(int a, int b, float c);
 extern volatile BtnPos D_0037E8F0[];
 extern float D_011376F0;
@@ -21,7 +21,7 @@ int EvProgElevatorButtonCheck(void) {
     float dx;
     float dz;
 
-    if (func_001D1100(0, 0x10000000000000LL) == 0) {
+    if (shPadGetTrigger(0, 0x10000000000000LL) == 0) {
         return 0;
     }
     i = 0;

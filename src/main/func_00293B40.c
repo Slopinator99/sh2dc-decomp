@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* playerStartGrabMotion: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -11,7 +12,7 @@ extern u8 D_003FFCBB;
 f32 shAtan2(f32, f32);
 #define WRAP(x) ((x) > 3.1415927f ? (x) - 6.2831855f : ((x) < -3.1415927f ? 6.2831855f + (x) : (x)))
 
-s32 func_00293B40(SubCharacter *p) {
+s32 playerStartGrabMotion(SubCharacter *p) {
     Tbl tbl = D_003AE2C0;
     VuVec v;
     s32 n;

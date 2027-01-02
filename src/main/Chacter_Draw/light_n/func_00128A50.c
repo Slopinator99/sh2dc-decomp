@@ -6,8 +6,8 @@
 #include "sh2_types.h"
 
 extern void *D_0064FD94;
-void func_002BDDC0(f32 *, f32 *, f32 *);
-f32 func_002BDC20(f32 *, f32 *);
+void sceVu0SubVector(f32 *, f32 *, f32 *);
+f32 sceVu0InnerProduct(f32 *, f32 *);
 f32 sqrtf(f32);
 f32 ktClampFloat(f32, f32, f32);
 s32 sh2gfw_Get_ChrClip_FLG(void);
@@ -43,8 +43,8 @@ void CalcInfluence(Light *p, f32 *pos, f32 r) {
         break;
     case 2:
     case 3:
-        func_002BDDC0(v, pos, p->pos);
-        d = sqrtf(func_002BDC20(v, v)) - r;
+        sceVu0SubVector(v, pos, p->pos);
+        d = sqrtf(sceVu0InnerProduct(v, v)) - r;
         k = ktClampFloat(p->f_b + p->f_a * d, 0.0f, 1.0f);
         p->inf_fac = k;
         if (sh2gfw_Get_ChrClip_FLG() == 0 || sh2gfw_Check_ClipOKChar(D_0064FD94) == 0) {

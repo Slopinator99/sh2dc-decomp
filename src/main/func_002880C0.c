@@ -1,6 +1,7 @@
+/* bloodSetColor: a name of ours, the original name is not known */
 extern char D_003A84C0[];
 extern char *D_003A8500;
-void func_002880C0(int a0) {
+void bloodSetColor(int a0) {
     switch (a0) {
     case 1:
     case 2:

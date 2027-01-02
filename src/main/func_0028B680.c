@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* roomFlagCheckStage2: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 extern SubCharacter *D_003FF780; extern u32 D_011377B4, D_011377C0, D_011377BC, D_011377CC;
 void BlockNumber(u16 *, s32, f32, f32);
-s32 func_0028B680(void) {
+s32 roomFlagCheckStage2(void) {
     u16 id[8];
     BlockNumber(id, 0, D_003FF780->pos.x, D_003FF780->pos.z);
     switch (id[0]) {

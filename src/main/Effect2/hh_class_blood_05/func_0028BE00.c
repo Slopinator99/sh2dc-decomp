@@ -1,3 +1,4 @@
+/* Blood05_Object_Motion_00: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Motion_00 (src/Effect2/hh_class_blood_05.c, beta debug symbols, exact) */
 #include "types.h"
 #include "Effect2/hh_class_blood_05.h"
@@ -15,7 +16,7 @@ extern f32 D_003A9F80[];
 extern Key *D_003A9FC8[];
 
 #pragma usefloatacc on
-u32 func_0028BE00(HH_Object_Blood_05 *a, ImpactQueue_Element *def) {
+u32 Blood05_Object_Motion_00(HH_Object_Blood_05 *a, ImpactQueue_Element *def) {
     f32 a0;
     f32 b1;
     f32 a1;

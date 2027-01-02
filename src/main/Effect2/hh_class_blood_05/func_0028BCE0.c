@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* Blood05_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_blood_05.h"
 #include "sh2_types.h"
@@ -6,7 +7,7 @@
 s32 rand();
 extern f32 D_003A9C10;
 
-s32 func_0028BCE0(HH_Object_Blood_05 *arg0, ImpactQueue_Element *arg1) {
+s32 Blood05_Initialize(HH_Object_Blood_05 *arg0, ImpactQueue_Element *arg1) {
     f32 k1 = 0.5494505f;
     f32 k2 = 1.098901f;
 

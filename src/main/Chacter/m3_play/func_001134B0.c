@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-f32 func_002BDB88(float *, void *, float *);
+f32 sceVu0ApplyMatrix(float *, void *, float *);
 extern int D_003FF780;
 
 typedef int u128 __attribute__((mode(TI)));
@@ -59,15 +59,15 @@ void shGetJamesFootPos(s8 *arg0, s8 *arg1, s32 arg2, s32 arg3) {
     spC0[13] = 0.0f;
     spC0[12] = 0.0f;
     spC0[15] = 1.0f;
-    func_002BDB88(sp50, sp80, sp50);
+    sceVu0ApplyMatrix(sp50, sp80, sp50);
     vuCopy(arg0, sp50);
     vuCopy(sp60, sp100.v[arg2]);
-    func_002BDB88(sp60, spC0, sp60);
+    sceVu0ApplyMatrix(sp60, spC0, sp60);
     sp60[0] += var_s0->x130;
     sp60[1] += var_s0->x134;
     sp60[2] += var_s0->x138;
     sp60[3] = var_s0->x13C;
-    func_002BDB88(sp60, sp80, sp60);
+    sceVu0ApplyMatrix(sp60, sp80, sp60);
     vuSub(sp70, sp60, sp50);
     vuNormalize(arg1, sp70);
 }

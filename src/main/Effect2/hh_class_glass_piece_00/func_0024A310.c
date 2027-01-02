@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* GlassPiece00_Object_Draw: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Draw (src/Effect2/hh_class_glass_piece_00.c, beta debug symbols) */
 #include "types.h"
 
@@ -32,17 +33,17 @@ typedef struct {
 } GlassShape;
 void *HH_Vif1Packet_Current_Get(void);                          /* HH_Vif1Packet_Current_Get */
 void HH_ClassWrapper_WorldScreenMatrix_Get(Mat4 *m);                        /* HH_ClassWrapper_WorldScreenMatrix_Get */
-void func_002BDEB0(Mat4 *m);                        /* unit matrix */
+void sceVu0UnitMatrix(Mat4 *m);                        /* unit matrix */
 float fmodf(float a, float b);              /* fmodf */
-void func_002BE0A0(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
-void func_002BDFF8(Mat4 *d, Mat4 *s, float a);      /* rotate X */
-void func_002BDE08(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
-void func_002BDBB8(Mat4 *d, Mat4 *a, Mat4 *b);      /* mul */
-void func_0025B150(Mat4 *m);                        /* clip matrix */
+void sceVu0RotMatrixY(Mat4 *d, Mat4 *s, float a);      /* rotate Y */
+void sceVu0RotMatrixX(Mat4 *d, Mat4 *s, float a);      /* rotate X */
+void sceVu0TransMatrix(Mat4 *d, Mat4 *s, Vec4 *t);      /* translate */
+void sceVu0MulMatrix(Mat4 *d, Mat4 *a, Mat4 *b);      /* mul */
+void effectGetWorldScreenMatrixA(Mat4 *m);                        /* clip matrix */
 void HH_Vif1PacketBuffer_GifTag_Open(void);                           /* HH_Vif1PacketBuffer_GifTag_Open */
-void func_002BCED0(void *pk, int reg, u64 v);
-void func_002BDB88(Vec4 *d, Mat4 *m, Vec4 *v);      /* apply */
-void func_0024A8E0(int *rgba, Vec4 *a, Vec4 *b, Vec4 *n);  /* SpecularRGBA_Calculator */
+void sceVif1PkAddGsAD(void *pk, int reg, u64 v);
+void sceVu0ApplyMatrix(Vec4 *d, Mat4 *m, Vec4 *v);      /* apply */
+void GlassPiece00_SpecularRGBA_Calculator(int *rgba, Vec4 *a, Vec4 *b, Vec4 *n);  /* SpecularRGBA_Calculator */
 int HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(int *xyzf, float *stq, Mat4 *ws, Mat4 *clip, Vec4 *v);
 void HH_Vif1PacketBuffer_GifTag_Close(void);                           /* HH_Vif1PacketBuffer_GifTag_Close */
 extern GlassShape _friction_vec[];
@@ -67,7 +68,7 @@ static inline float Wrap(float rad_omega) {
     return rad;
 }
 
-unsigned int func_0024A310(GlassObj *pThis, GlassElem *pElement, Vec4 *Current_Position) {
+unsigned int GlassPiece00_Object_Draw(GlassObj *pThis, GlassElem *pElement, Vec4 *Current_Position) {
     void *pPk;
     GlassShape *shape;
     Vec4 *pVertex;
@@ -100,23 +101,23 @@ unsigned int func_0024A310(GlassObj *pThis, GlassElem *pElement, Vec4 *Current_P
     prim = shape->prim;
     pUv = _square_02_normal[pThis->uv];
     HH_ClassWrapper_WorldScreenMatrix_Get(&lsm);
-    func_002BDEB0(&lwm);
+    sceVu0UnitMatrix(&lwm);
     t = pThis->time + pElement->x30;
     rx = Wrap(pThis->rx * t);
-    func_002BE0A0(&lwm, &lwm, Wrap(pThis->ry * t));
-    func_002BDFF8(&lwm, &lwm, rx);
-    func_002BDE08(&lwm, &lwm, &pElement->pos);
-    func_002BDE08(&lwm, &lwm, Current_Position);
-    func_002BDBB8(&lsm, &lsm, &lwm);
-    func_0025B150(&clip_mat);
-    func_002BDBB8(&clip_mat, &clip_mat, &lwm);
+    sceVu0RotMatrixY(&lwm, &lwm, Wrap(pThis->ry * t));
+    sceVu0RotMatrixX(&lwm, &lwm, rx);
+    sceVu0TransMatrix(&lwm, &lwm, &pElement->pos);
+    sceVu0TransMatrix(&lwm, &lwm, Current_Position);
+    sceVu0MulMatrix(&lsm, &lsm, &lwm);
+    effectGetWorldScreenMatrixA(&clip_mat);
+    sceVu0MulMatrix(&clip_mat, &clip_mat, &lwm);
     HH_Vif1PacketBuffer_GifTag_Open();
-    func_002BCED0(pPk, 0, (u64)prim | 0x58);
+    sceVif1PkAddGsAD(pPk, 0, (u64)prim | 0x58);
     lwm.m[3][0] = 0.0f;
     lwm.m[3][1] = 0.0f;
     lwm.m[3][2] = 0.0f;
-    func_002BDB88(&normal, &lwm, pNormal);
-    func_0024A8E0(rgba, &D_0039B040, &D_0039B030, &normal);
+    sceVu0ApplyMatrix(&normal, &lwm, pNormal);
+    GlassPiece00_SpecularRGBA_Calculator(rgba, &D_0039B040, &D_0039B030, &normal);
     for (i = 0; i < n; i++) {
         reg = 4;
         if (HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(xyzf, &q, &lsm, &clip_mat, &pVertex[i]) != 0) {
@@ -125,12 +126,12 @@ unsigned int func_0024A310(GlassObj *pThis, GlassElem *pElement, Vec4 *Current_P
         rq = q;
         hi = *(unsigned int *)&rq;
         col = (s64)rgba[0] | ((s64)rgba[1] << 8) | ((s64)rgba[2] << 16) | ((s64)rgba[3] << 24);
-        func_002BCED0(pPk, 1, col | (hi << 32));
+        sceVif1PkAddGsAD(pPk, 1, col | (hi << 32));
         tt = q * pUv[i].v[1];
         hi = *(unsigned int *)&tt;
         ss = q * pUv[i].v[0];
-        func_002BCED0(pPk, 2, (u64)*(unsigned int *)&ss | (hi << 32));
-        func_002BCED0(pPk, reg, ((s64)(xyzf[2] + 10) << 32) | ((s64)xyzf[0] | ((s64)xyzf[1] << 16)) | ((s64)xyzf[3] << 56));
+        sceVif1PkAddGsAD(pPk, 2, (u64)*(unsigned int *)&ss | (hi << 32));
+        sceVif1PkAddGsAD(pPk, reg, ((s64)(xyzf[2] + 10) << 32) | ((s64)xyzf[0] | ((s64)xyzf[1] << 16)) | ((s64)xyzf[3] << 56));
     }
     HH_Vif1PacketBuffer_GifTag_Close();
     return 0;

@@ -3,13 +3,13 @@
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_11FF20();
+void playerSetEventFlag4000();
 void shSdCall();
 s32 shSdStat();
 void SubtitlesExec(f32, void *, s32, s32);
 void SubtitlesManager();
 f32 shGetDT(void);
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 extern s32 D_01F271E8;
 
 s32 func_01F26070(void) {
@@ -19,7 +19,7 @@ s32 func_01F26070(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         shSdCall(0x3F4, 0, 0, 0);
         ST(0x10);
     case 0x10:
@@ -32,7 +32,7 @@ s32 func_01F26070(void) {
     case 0xA:
         SubtitlesManager();
         f = (*(volatile f32 *)0x01137700 += shGetDT());
-        if (!(f <= 3.0f) || func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (!(f <= 3.0f) || shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             shSdCall(0x3F4, 0, 0, 0);
             ST(0xD);
         }

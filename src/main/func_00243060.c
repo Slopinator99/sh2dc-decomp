@@ -1,6 +1,7 @@
+/* mapSetOption3On: a name of ours, the original name is not known */
 extern int D_003997B8;
 
-int func_00243060(void) {
+int mapSetOption3On(void) {
     int old = D_003997B8;
 
     D_003997B8 = 1;

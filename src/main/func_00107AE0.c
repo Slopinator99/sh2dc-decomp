@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* playerIsStickPushed: a name of ours, the original name is not known */
 typedef struct S {
     char pad[9];
     unsigned char b9;
@@ -8,7 +9,7 @@ typedef struct S {
 
 extern S D_003FFAAC;
 
-int func_00107AE0(void) {
+int playerIsStickPushed(void) {
     S *p = &D_003FFAAC;
     int a = p->b9 & 0xF;
 

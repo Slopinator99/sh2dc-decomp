@@ -17,7 +17,7 @@ typedef int u128 __attribute__((mode(TI)));
 s32 vbTransposeMatrixWithoutTr();
 s32 vcRenewalBaseCamAngAndAdjustOfsCamAng();
 s32 vcAdjCamOfsAngByOfsAngSpd();
-s32 func_001A4540();
+s32 cameraMakeMatrix();
 typedef struct { s8 p0[0x58]; f32 x58; } S1;
 typedef struct { s8 p0[0x8]; u16 x8; s8 pA[0x126]; f32 x130; f32 x134; f32 x138; s8 p13C[0x4]; u128 x140; f32 x150; f32 x154; f32 x158; s8 p15C[0x54]; f32 x1B0; f32 x1B4; s8 p1B8[0xA878]; S1 *xAA30; } Arg0;
 void vcRenewalCamMatAng(Arg0 *arg0, s32 arg1, u8 arg2, s32 arg3) {
@@ -48,7 +48,7 @@ void vcRenewalCamMatAng(Arg0 *arg0, s32 arg1, u8 arg2, s32 arg3) {
     if (!(D_010F6DD8 & 3)) {
         vcCorrectCamMatAngForcibly((void *)((s8 *)arg0 + 0x130), arg0->xAA30);
     }
-    func_001A4540((s8 *)arg0 + 0xE0, (s8 *)arg0 + 0xF0, sp50, (s8 *)arg0 + 0x130, (s8 *)arg0 + 0x70);
+    cameraMakeMatrix((s8 *)arg0 + 0xE0, (s8 *)arg0 + 0xF0, sp50, (s8 *)arg0 + 0x130, (s8 *)arg0 + 0x70);
     arg0->x130 = shAngleRegulate(arg0->x130);
     arg0->x134 = shAngleRegulate(arg0->x134);
     arg0->x138 = shAngleRegulate(arg0->x138);

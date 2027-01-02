@@ -2,12 +2,12 @@
 #include "version.h"
 #include "sub_character.h"
 /* MariaCheckDamage (src/Chacter/m3_maria_sub.c, beta debug symbols) */
-void func_0020A4A0(void);
+void mariaCheckStuck(void);
 void shBattleGetResult(SubCharacter *o);
 int MariaTouchJamesCheck(void);
 void mar_main_st_set(int a, void *w);
 void mar_flg_on(int *p, int n);
-int func_002C1DF0(float f);
+int fptodp(float f);
 void GameMariaDamagedCountUp(int a, int b);
 short MariaDamageMotionNo(SubCharacter *o);
 extern unsigned char D_011C1C97;
@@ -25,7 +25,7 @@ void MariaCheckDamage(SubCharacter *o) {
     register float *s;
     register float *d;
 
-    func_0020A4A0();
+    mariaCheckStuck();
     D_011C1C97 = 0;
     d = &o->b_pos.x;
     s = &o->pos.x;
@@ -62,7 +62,7 @@ void MariaCheckDamage(SubCharacter *o) {
                         o->battle.damage *= 0.1f;
                     }
                     o->battle.hp -= o->battle.damage;
-                    GameMariaDamagedCountUp(o->battle.id, func_002C1DF0(o->battle.damage));
+                    GameMariaDamagedCountUp(o->battle.id, fptodp(o->battle.damage));
                     switch (o->battle.id) {
                     case 1:
                     case 2:

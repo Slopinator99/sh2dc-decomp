@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegStreamKey: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct { u64 a, m; } E; extern E D_003B2140[];
@@ -6,4 +7,4 @@ static inline u64 in(s32 i, void * x) { u32 s; u64 r; u64 k; u64 y; s64 z; u64 z
 case 0xFFFFFFFFFFUL: s = 0; break;
 case 0xFFFF000000UL: s = 24; break;
 case 0xFF00000000UL: s = 32; break; } y = D_003B2140[i].a; y |= ((u64)x << s); r = y; } return r; }
-u64 func_002B8D00(u32 i, void * x) { return in(i, x); }
+u64 mpegStreamKey(u32 i, void * x) { return in(i, x); }

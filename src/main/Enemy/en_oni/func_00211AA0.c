@@ -5,14 +5,14 @@
 #include "sub_character.h"
 /* enONICtrlWait (src/Enemy/en_oni.c, beta debug symbols) */
 int enCheckDamage(EnLOCAL_DATA *e);        /* enCheckDamage */
-int func_00213170(EnLOCAL_DATA *e);
+int enONICheckDamageResult(EnLOCAL_DATA *e);
 int enCheckSpray(EnLOCAL_DATA *e);
 void enONIGetWalkSpeed(EnLOCAL_DATA *e);
-int func_00213520(EnLOCAL_DATA *e);
+int enONICheckPlayer(EnLOCAL_DATA *e);
 float enGetPlayerDirection(EnLOCAL_DATA *e);
 float enCalcAngleDifference(float a, float b);
-int func_00213980(EnLOCAL_DATA *e);
-void func_00213A60(EnLOCAL_DATA *e, int m);
+int enONIIsPlayerInArea(EnLOCAL_DATA *e);
+void enONISetAnime(EnLOCAL_DATA *e, int m);
 void enInitPath(float r, void *p);
 float enONIGetRotSpeed(void);
 void enMoveAngleToPlayer(EnLOCAL_DATA *e, float s);
@@ -23,7 +23,7 @@ void enONICtrlWait(EnLOCAL_DATA *e) {
     int k;
 
     if (enCheckDamage(e) != 0) {
-        if (func_00213170(e) != 0) {
+        if (enONICheckDamageResult(e) != 0) {
             return;
         }
         if (enCheckSpray(e) != 0) {
@@ -33,7 +33,7 @@ void enONICtrlWait(EnLOCAL_DATA *e) {
         }
     }
     enONIGetWalkSpeed(e);
-    k = func_00213520(e);
+    k = enONICheckPlayer(e);
     if (k == 2) {
         asm {
 #ifdef VERSION_2001
@@ -83,7 +83,7 @@ void enONICtrlWait(EnLOCAL_DATA *e) {
     }
     a = enGetPlayerDirection(e);
     if (enCalcAngleDifference(a, enGetPlayerDirection(e->u.oni.other)) < 1.7453293f) {
-        if (func_00213980(e) != 0) {
+        if (enONIIsPlayerInArea(e) != 0) {
             e->mlv = 3;
             e->slv = 0;
         } else {
@@ -93,7 +93,7 @@ void enONICtrlWait(EnLOCAL_DATA *e) {
         return;
     }
     if (e->slv == 0) {
-        func_00213A60(e, 2);
+        enONISetAnime(e, 2);
         enInitPath(e->scp->rot.y, (char *)&e->path);
         e->slv++;
     }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* playerAnimeSpeed24: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 
@@ -8,7 +9,7 @@ extern F24 D_002D1F70;
 extern S24 D_002D1FD0;
 s16 shCharacterAnimeFrameGet_(SubCharacter *, s32);
 void shCharacterAnimeSpeedAdd_(SubCharacter *, s32, s16);
-void func_00114010(SubCharacter *dp) {
+void playerAnimeSpeed24(SubCharacter *dp) {
     F24 sp = D_002D1F70;
     S24 fr = D_002D1FD0;
     s16 i;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enONICtrlWait20FFB0: a name of ours, the original name is not known */
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
@@ -9,24 +10,24 @@ typedef struct {
 extern float D_003744D0[][4];       /* check_point */
 extern signed char D_003745B0[];
 int enCheckDamage(EnLOCAL_DATA *e);        /* enCheckDamage */
-int func_00213170(EnLOCAL_DATA *e);
+int enONICheckDamageResult(EnLOCAL_DATA *e);
 void enONISetSlowTime(EnLOCAL_DATA *e);       /* enONISetSlowTime */
 int enCalcTimer(int t);         /* enCalcTimer */
 void enResetDamage(EnLOCAL_DATA *e);       /* enResetDamage */
-float *func_00145A50(void);
-void func_00213A60(EnLOCAL_DATA *e, int m);
+float *enemyGetPlayerPos(void);
+void enONISetAnime(EnLOCAL_DATA *e, int m);
 void enInitPath(float *p, float r);  /* enInitPath */
 void enONIGetWalkSpeed(EnLOCAL_DATA *e);       /* enONIGetWalkSpeed */
 float enCalcDirection(float *a, float *b);    /* enCalcDirection */
 float enONIGetRotSpeed(void);          /* enONIGetRotSpeed */
 void enMoveAngle(float *p, float s);  /* enMoveAngle */
-float *func_00145A10(EnLOCAL_DATA *e);
-int func_00146750(EnLOCAL_DATA *e);
-float *func_00145A70(void);
-int func_001468A0(EnLOCAL_DATA *e);
+float *enemyGetTargetPos(EnLOCAL_DATA *e);
+int enemyIsOnScreen(EnLOCAL_DATA *e);
+float *enemyGetMariaPos(void);
+int enemyIsSeenByCamera(EnLOCAL_DATA *e);
 void shSinCosV_Scale(float a, float s, void *p);  /* shSinCosV_Scale */
 int shGetDF(void);            /* shGetDF */
-int func_00145DF0(void);
+int enemyIsPlayerOutOfBullets(void);
 float enCheckPath(EnLOCAL_DATA *e, float *a, float *b);  /* enCheckPath */
 void enAttackStart(EnLOCAL_DATA *e);       /* enAttackStart */
 void enONIGetAttackSpeed(EnLOCAL_DATA *e);       /* enONIGetAttackSpeed */
@@ -34,7 +35,7 @@ int enGetMode(void);            /* enGetMode */
 void enAttackCheck(EnLOCAL_DATA *e, int n);    /* enAttackCheck */
 void enMoveAngleToPlayer(EnLOCAL_DATA *e, float s);  /* enMoveAngleToPlayer */
 
-void func_0020FFB0(EnLOCAL_DATA *dp) {
+void enONICtrlWait20FFB0(EnLOCAL_DATA *dp) {
     float d2;
     float d1;
     register float q2;
@@ -47,7 +48,7 @@ void func_0020FFB0(EnLOCAL_DATA *dp) {
     SubCharacter *m;
 
     if (enCheckDamage(dp) != 0) {
-        func_00213170(dp);
+        enONICheckDamageResult(dp);
         enONISetSlowTime(dp);
         if (dp->last_atk == 14 || dp->last_atk == 17) {
             dp->u.oni.timer2 = enCalcTimer(600);
@@ -60,19 +61,19 @@ void func_0020FFB0(EnLOCAL_DATA *dp) {
         if (dp->u.oni.timer2 > enCalcTimer(600)) {
             dp->u.oni.timer2 = enCalcTimer(600);
         }
-        tpos = func_00145A50();
+        tpos = enemyGetPlayerPos();
         if (dp->slv != 3) {
             m = dp->scp;
             if (m->pos.x >= 16400.0f && m->pos.x <= 18400.0f && m->pos.z >= -256000.0f && m->pos.z <= -255200.0f
                 && tpos[0] >= 16400.0f && tpos[2] >= -254800.0f) {
-                func_00213A60(dp, 2);
+                enONISetAnime(dp, 2);
                 dp->slv = 3;
             }
         }
     }
     switch (dp->slv) {
     case 0:
-        func_00213A60(dp, 1);
+        enONISetAnime(dp, 1);
         enInitPath(&dp->path.angle, dp->scp->rot.y);
         dp->slv++;
     case 1:
@@ -81,7 +82,7 @@ void func_0020FFB0(EnLOCAL_DATA *dp) {
         dp->path.markangle = enCalcDirection(cp, (float *)(V4 *)&dp->scp->pos);
         enMoveAngle(&dp->path.angle, enONIGetRotSpeed());
         dp->scp->rot.y = dp->path.angle;
-        tpos = func_00145A10(dp);
+        tpos = enemyGetTargetPos(dp);
         mp1 = (float *)(V4 *)&dp->scp->pos;
         asm {
             ASM_NOREORDER
@@ -115,23 +116,23 @@ void func_0020FFB0(EnLOCAL_DATA *dp) {
                 dp->u.oni.warp = -1;
             }
         }
-        if (dp->u.oni.warp != -1 || (!(d2 <= 2500.0f) && func_00146750(dp) == 0)) {
-            if (func_00145A70()[2] < -258400.0f) {
-                func_00145A70();
-                if (func_001468A0(dp) == 0) {
+        if (dp->u.oni.warp != -1 || (!(d2 <= 2500.0f) && enemyIsOnScreen(dp) == 0)) {
+            if (enemyGetMariaPos()[2] < -258400.0f) {
+                enemyGetMariaPos();
+                if (enemyIsSeenByCamera(dp) == 0) {
                     shSinCosV_Scale(dp->scp->rot.y, 1500.0f, (char *)&dp->vec);
                 }
             } else {
                 shSinCosV_Scale(dp->scp->rot.y, 4000.0f, (char *)&dp->vec);
             }
-        } else if (dp->u.oni.check > 2 && func_001468A0(dp) == 0) {
+        } else if (dp->u.oni.check > 2 && enemyIsSeenByCamera(dp) == 0) {
             { float k = 1500.0f; shSinCosV_Scale(dp->scp->rot.y, k, (char *)&dp->vec); }
         }
         if ((dp->u.oni.timer2 -= (short)shGetDF()) < 0) {
             dp->u.oni.timer2 = 0;
         }
-        if (dp->u.oni.timer2 == 0 && d2 < 750.0f && func_00145DF0() == 0 && enCheckPath(dp, tpos, (float *)(V4 *)&dp->scp->pos) < 0.0f) {
-            func_00213A60(dp, 3);
+        if (dp->u.oni.timer2 == 0 && d2 < 750.0f && enemyIsPlayerOutOfBullets() == 0 && enCheckPath(dp, tpos, (float *)(V4 *)&dp->scp->pos) < 0.0f) {
+            enONISetAnime(dp, 3);
             enAttackStart(dp);
             dp->slv++;
         }
@@ -142,14 +143,14 @@ void func_0020FFB0(EnLOCAL_DATA *dp) {
         case 3:
             dp->anim_s = dp->anim_s * 3 / 2;
         case 2:
-            if (func_001468A0(dp) == 0) {
+            if (enemyIsSeenByCamera(dp) == 0) {
                 dp->anim_s *= 2;
             }
             break;
         }
         enAttackCheck(dp, V2001(0x37, 0x31));
         enMoveAngleToPlayer(dp, enONIGetRotSpeed());
-        if (func_001468A0(dp) == 0) {
+        if (enemyIsSeenByCamera(dp) == 0) {
             shSinCosV_Scale(dp->scp->rot.y, 1500.0f, (char *)&dp->vec);
             mp = (float *)(V4 *)&dp->scp->pos;
             cp2 = D_003744D0[dp->u.oni.check];

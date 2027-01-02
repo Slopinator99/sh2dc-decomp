@@ -4,7 +4,7 @@
 
 #define NULL ((void *)0)
 s8 *shCharacterGetSubCharacter(s32, s64);
-s32 func_002BDBB8(s32, void *, void *);
+s32 sceVu0MulMatrix(s32, void *, void *);
 
 typedef struct LNode {
     struct LNode *next;
@@ -23,6 +23,6 @@ void shCharacterGetPartsMatrixForShadow(s32 arg0, s32 arg1, s16 arg2, u32 arg3) 
         for (i = 0; i < arg3; i++) {
             n = n->next;
         }
-        func_002BDBB8(arg0, (s8 *)c + 0x60, n->m);
+        sceVu0MulMatrix(arg0, (s8 *)c + 0x60, n->m);
     }
 }

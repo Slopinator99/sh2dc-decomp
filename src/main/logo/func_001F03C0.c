@@ -5,7 +5,7 @@
 typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
 typedef struct { s8 p0[V2001(0x2B50C, 0x1FB6C)]; s8 sel; s8 p2B50D[7]; f32 t; } Mc; extern Mc *D_011F3300; extern u64 *D_0064D810;
-f32 shGetDT(void); void func_001C1830(s32); void fontSetYesNo(s32); s32 func_001D1100(s32, u64); void SeCall(s32, f32, void *); void spkOpenDGiftag(u64, s32, s32, s32); void spkCloseGiftag(void); s32 spkDmaKick(void); void d1cSend(s32);
+f32 shGetDT(void); void fontSetColorTable(s32); void fontSetYesNo(s32); s32 shPadGetTrigger(s32, u64); void SeCall(s32, f32, void *); void spkOpenDGiftag(u64, s32, s32, s32); void spkCloseGiftag(void); s32 spkDmaKick(void); void d1cSend(s32);
 static inline void pp(register u64 v) {
     register u64 *p = D_0064D810;
     D_0064D810 = p + 1;
@@ -26,14 +26,14 @@ s32 logoTellYesNo(void) {
         n = 32.0f * (D_011F3300->t / 0.5f);
     }
     y = 0x182;
-    func_001C1830(0);
+    fontSetColorTable(0);
     fontSetYesNo(y);
     a = 0;
-    if (func_001D1100(0, 0x2200200)) {
+    if (shPadGetTrigger(0, 0x2200200)) {
         SeCall(0x2710, 1.0f, 0);
         a = 1;
         D_011F3300->sel = 1;
-    } else if (func_001D1100(0, 0x1100100)) {
+    } else if (shPadGetTrigger(0, 0x1100100)) {
         SeCall(0x2710, 1.0f, 0);
         a = 1;
         D_011F3300->sel = 2;
@@ -53,13 +53,13 @@ s32 logoTellYesNo(void) {
     if (a) {
         return 0;
     }
-    if (func_001D1100(0, 0x0010000000000000)) {
+    if (shPadGetTrigger(0, 0x0010000000000000)) {
         x = D_011F3300->sel;
         SeCall(0x2712, 1.0f, 0);
         D_011F3300->sel = 0;
         return x;
     }
-    if (func_001D1100(0, 0x0020000000000000)) {
+    if (shPadGetTrigger(0, 0x0020000000000000)) {
         SeCall(0x2713, 1.0f, 0);
         D_011F3300->sel = 0;
         return 2;

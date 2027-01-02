@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+/* Piece_Draw: a name of ours, the original name is not known */
 /* tu_context: stand-in for the function that preceded this one in its original source file (see tools/mwcc_post.py); not original code */
 #include "types.h"
 extern int ctx_i[]; void ctx_f(void);
@@ -51,27 +52,27 @@ extern f32 D_003ACA80;
 Pk *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(M *);
 void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(M *);
-void func_002BDDF0(V *, V *, f32);
-void func_002BDE08(M *, M *, V *);
-void func_002BDBB8(M *, M *, M *);
-void func_0025B150(M *);
-void func_002BDE38(V *, V *);
-void func_0025B290(V *);
+void sceVu0ScaleVector(V *, V *, f32);
+void sceVu0TransMatrix(M *, M *, V *);
+void sceVu0MulMatrix(M *, M *, M *);
+void effectGetWorldScreenMatrixA(M *);
+void sceVu0CopyVector(V *, V *);
+void effectGetCameraDir(V *);
 void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(V *, V *, V *, V *);
-s32 func_0025B930(void);
-s32 func_0025B420(void);
+s32 effectIsNight(void);
+s32 effectIsFlashlightOn(void);
 f32 HH_ClassWrapper_SpotLight_ColorRatio_Calculator(V *, V *, V *, f32, f32);
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
-void func_002BE198(V *, V *, f32, f32);
-void func_002BDE80(Iv *, V *);
+void sceVu0ClampVector(V *, V *, f32, f32);
+void sceVu0FTOI0Vector(Iv *, V *);
 void HH_Vif1PacketBuffer_GifTag_Open(void);
 void HH_Vif1Packet_GeneralGifTag_Sprite_Open(void);
 void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(Iv *, V *, M *, M *, u8 *, s32);
 f32 HH_ClassWrapper_FogParameter_A_Get(void);
 f32 HH_ClassWrapper_FogParameter_B_Get(void);
-void func_002BCCD0(Pk *);
+void sceVif1PkCloseGifTag(Pk *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
-s32 func_00291F60(A *a, B *b, V *v)
+s32 Piece_Draw(A *a, B *b, V *v)
 {
   u32 k;
   Pk *p = HH_Vif1Packet_Current_Get();
@@ -93,22 +94,22 @@ s32 func_00291F60(A *a, B *b, V *v)
   f32 f;
   HH_ClassWrapper_WorldScreenMatrix_Get(&m2);
   HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(&m);
-  func_002BDDF0(&m.r[0], &m.r[0], a->x30);
-  func_002BDDF0(&m.r[1], &m.r[1], a->x30);
-  func_002BDDF0(&m.r[2], &m.r[2], a->x30);
-  func_002BDE08(&m, &m, &b->x10);
-  func_002BDE08(&m, &m, v);
-  func_002BDBB8(&m2, &m2, &m);
-  func_0025B150(&m3);
-  func_002BDBB8(&m3, &m3, &m);
+  sceVu0ScaleVector(&m.r[0], &m.r[0], a->x30);
+  sceVu0ScaleVector(&m.r[1], &m.r[1], a->x30);
+  sceVu0ScaleVector(&m.r[2], &m.r[2], a->x30);
+  sceVu0TransMatrix(&m, &m, &b->x10);
+  sceVu0TransMatrix(&m, &m, v);
+  sceVu0MulMatrix(&m2, &m2, &m);
+  effectGetWorldScreenMatrixA(&m3);
+  sceVu0MulMatrix(&m3, &m3, &m);
   f = 0.0f;
-  func_002BDE38(&c, &D_003ACA50[b->x38]);
+  sceVu0CopyVector(&c, &D_003ACA50[b->x38]);
   c.w = a->x34;
-  func_0025B290(&e);
+  effectGetCameraDir(&e);
   HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(&l0, &l1, &l2, &l3);
-  if (func_0025B930())
+  if (effectIsNight())
   {
-    if (func_0025B420())
+    if (effectIsFlashlightOn())
     {
       f = HH_ClassWrapper_SpotLight_ColorRatio_Calculator(&l0, &l1, &m.r[3], l3.x, l3.z);
       f = HH_ClassWrapper_Float_Clamp(f, 0.0f, 1.0f);
@@ -116,11 +117,11 @@ s32 func_00291F60(A *a, B *b, V *v)
   }
   else
     f = 1.0f;
-  func_002BDE38(&c2, &c);
+  sceVu0CopyVector(&c2, &c);
   c2.w *= f * D_003ACA78;
   c2.w += D_003ACA70;
-  func_002BE198(&c2, &c2, 0.0f, 255.0f);
-  func_002BDE80(&col, &c2);
+  sceVu0ClampVector(&c2, &c2, 0.0f, 255.0f);
+  sceVu0FTOI0Vector(&col, &c2);
   HH_Vif1PacketBuffer_GifTag_Open();
   HH_Vif1Packet_GeneralGifTag_Sprite_Open();
   *((u128 *) p->p) = *((u128 *) (&col));
@@ -143,7 +144,7 @@ s32 func_00291F60(A *a, B *b, V *v)
   iv.w |= k;
   *((u128 *) (p->p + 0x40)) = *((u128 *) (&iv));
   p->p += 0x50;
-  func_002BCCD0(p);
+  sceVif1PkCloseGifTag(p);
   HH_Vif1PacketBuffer_GifTag_Close();
   return 0;
 }

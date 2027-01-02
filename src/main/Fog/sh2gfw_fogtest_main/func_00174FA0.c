@@ -13,7 +13,7 @@ static inline void cpv(register void *s, register void *d) {
 }
 typedef struct { f32 f[4]; } V4;
 extern s8 D_005BA3F4; extern f32 D_00E82A20[], D_010F6CD0[], D_010F6C10;
-void *GetPlayerInfoForCameraCtrl(void); void func_00113E20(void *, void *); void vwGetViewPosition(void *); void fogSetCameraPosV(void *); void vcGetNowWatchPos(void *); void fogSetWorldPosV(void *); void func_002BDE48(void *, void *);
+void *GetPlayerInfoForCameraCtrl(void); void playerGetPosForEvent(void *, void *); void vwGetViewPosition(void *); void fogSetCameraPosV(void *); void vcGetNowWatchPos(void *); void fogSetWorldPosV(void *); void sceVu0CopyMatrix(void *, void *);
 void fogSetWorldScreenM(void *); void fogSetWorldViewM(void *); void fogSetProjection(f32); s32 fogGetObj(s32); void fogSetObj2(s32, void *, f32); void fogSetObj(s32, void *, f32); void fogMoveObj(s32, void *); void fogMoveParticle(void); void fogMakePacket(void);
 void sh2gfw_fogtest_calcmain(void) {
     f32 pos[4];
@@ -25,7 +25,7 @@ void sh2gfw_fogtest_calcmain(void) {
     p = GetPlayerInfoForCameraCtrl();
     cpv(p, pos);
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
-    func_00113E20(pos, &pos[2]);
+    playerGetPosForEvent(pos, &pos[2]);
 #endif
     vwGetViewPosition(&v0);
     fogSetCameraPosV(&v0);
@@ -36,9 +36,9 @@ void sh2gfw_fogtest_calcmain(void) {
     } else {
         fogSetWorldPosV(pos);
     }
-    func_002BDE48(m0, D_00E82A20);
+    sceVu0CopyMatrix(m0, D_00E82A20);
     fogSetWorldScreenM(m0);
-    func_002BDE48(m0, D_010F6CD0);
+    sceVu0CopyMatrix(m0, D_010F6CD0);
     fogSetWorldViewM(m0);
     fogSetProjection(D_010F6C10);
     cpv(pos, &v0);

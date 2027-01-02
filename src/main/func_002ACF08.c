@@ -1,4 +1,5 @@
-asm void func_002ACF08(void) {
+/* fsCallCallback: a name of ours, the original name is not known */
+asm void fsCallCallback(void) {
     addiu $sp, $sp, -0x10
     lw $v0, 0x0($a1)
     .word 0x10400003 /* beqz $v0, .L002ACF20 */

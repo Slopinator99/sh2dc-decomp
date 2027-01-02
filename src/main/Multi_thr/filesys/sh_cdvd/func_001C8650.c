@@ -1,8 +1,8 @@
 /* ___shHdGetFileSize (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, gap) */
 #include "types.h"
 
-s32 func_001C8310();
-s32 func_001C8360();
+s32 cdWaitIdle();
+s32 cdSignalDone();
 s32 shHdOpen();
 s32 shHdClose();
 s32 shHdLseek();
@@ -15,7 +15,7 @@ s32 ___shHdGetFileSize(s32 arg0)
 {
   s32 temp_v0;
   s32 var_s0;
-  func_001C8310();
+  cdWaitIdle();
   temp_v0 = inline_fn(arg0);
   if (temp_v0 >= 0)
   {
@@ -30,6 +30,6 @@ s32 ___shHdGetFileSize(s32 arg0)
   {
     var_s0 = -1;
   }
-  func_001C8360();
+  cdSignalDone();
   return var_s0;
 }

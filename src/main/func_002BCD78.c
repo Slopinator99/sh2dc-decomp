@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-unsigned int *func_002BCD78(unsigned int **pp, unsigned int count) {
+/* sceVif1PkReserve (libpkt): named after the public Sony SDK function that does the same */
+unsigned int *sceVif1PkReserve(unsigned int **pp, unsigned int count) {
     unsigned int *p = *pp;
 
     *pp += count;

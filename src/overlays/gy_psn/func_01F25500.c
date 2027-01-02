@@ -5,14 +5,14 @@
 #define PS (*(s32 * volatile *)0x003FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 typedef struct { __int128 v; } Q16;
-void func_1B3C40();
+void evForceFlashlightOn();
 void FcRead();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void CharaDataLoadDemo();
 s32 DramaDemoMain();
 void ScreenEffectFadeStart(s32, f32);
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void EvSubMovieReady();
 s32 EvSubMovieStart();
 s32 movieGetLastExitStatus();
@@ -52,7 +52,7 @@ s32 func_01F25500(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        func_1B3C40();
+        evForceFlashlightOn();
         b = &D_127AA80;
         FcRead(&D_3D2F28, b);
         b = &D_127DA80;
@@ -60,7 +60,7 @@ s32 func_01F25500(void) {
         b = &D_128BA80;
         FcRead(&D_3D2F38, b);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         PS[1] |= 0x8000;
         CharaDataLoadDemo(&D_01F27CD0, 0);
         ST(0x17);
@@ -69,7 +69,7 @@ s32 func_01F25500(void) {
         if (!(*(volatile f32 *)0x01144FB0 <= *(volatile f32 *)0x01144FA8 - 15.0f)) {
             ScreenEffectFadeStart(2, 0.5f);
         }
-        if (!((*(volatile s32 *)0x01144FB8 >> 9) & 1) && func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (!((*(volatile s32 *)0x01144FB8 >> 9) & 1) && shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0xD);
             break;
         }
@@ -91,7 +91,7 @@ s32 func_01F25500(void) {
     case 0x18:
         PS[1] &= ~0x8000;
         r = DramaDemoMain(&D_01F27C70);
-        if (!((*(volatile s32 *)0x01144FB8 >> 9) & 1) && func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (!((*(volatile s32 *)0x01144FB8 >> 9) & 1) && shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0xD);
         }
         EvSubMovieReady(&D_3D2B68, &D_01F27BF0, 0x19);
@@ -122,7 +122,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x108);
         CharaDataDeleteOne(0x42A);
         CharaDataDeleteOne(0x418);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         PS[1] &= ~0x8000;
         CharaAdminReCreate(0x42C, 0, 0, &D_01F27D50, &D_01F27D60, 0);

@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* RoomEffect07_Draw: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef f32 Mat[4][4]; void func_002BDE38(f32 *, f32 *); void HH_ClassWrapper_WorldScreenMatrix_Get(Mat); void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(Mat); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDE08(Mat, Mat, f32 *); void func_002BDBB8(Mat, Mat, Mat); void func_0025B150(Mat); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void); void func_002BDE80(s32 *, f32 *); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, f32 *, Mat, Mat, f32 *, s32); void HH_Vif1PacketBuffer_GifTag_Close(void); typedef struct { u128 *cur; } Pk; void func_002BCCD0(Pk *); Pk *HH_Vif1Packet_Current_Get(void); void func_002BE198(f32 *, f32 *, f32, f32);
+typedef f32 Mat[4][4]; void sceVu0CopyVector(f32 *, f32 *); void HH_ClassWrapper_WorldScreenMatrix_Get(Mat); void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(Mat); void sceVu0ScaleVector(f32 *, f32 *, f32); void sceVu0TransMatrix(Mat, Mat, f32 *); void sceVu0MulMatrix(Mat, Mat, Mat); void effectGetWorldScreenMatrixA(Mat); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void); void sceVu0FTOI0Vector(s32 *, f32 *); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, f32 *, Mat, Mat, f32 *, s32); void HH_Vif1PacketBuffer_GifTag_Close(void); typedef struct { u128 *cur; } Pk; void sceVif1PkCloseGifTag(Pk *); Pk *HH_Vif1Packet_Current_Get(void); void sceVu0ClampVector(f32 *, f32 *, f32, f32);
 typedef struct { s8 p[0x14]; f32 sc; s32 uv; s32 p1C; f32 al; } O; extern u128 *D_003ADFA0[]; extern f32 D_003AE0B0[4], D_003ACF60[][4]; extern s32 D_003AE0A8;
-u32 func_00292780(O *o, void *el, f32 *cp) {
+u32 RoomEffect07_Draw(O *o, void *el, f32 *cp) {
     Pk *pk;
     u128 *st;
     Mat lwm;
@@ -20,20 +21,20 @@ u32 func_00292780(O *o, void *el, f32 *cp) {
     st = D_003ADFA0[o->uv];
     HH_ClassWrapper_WorldScreenMatrix_Get(lsm);
     HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(lwm);
-    func_002BDDF0(lwm[0], lwm[0], o->sc);
-    func_002BDDF0(lwm[1], lwm[1], o->sc);
-    func_002BDDF0(lwm[2], lwm[2], o->sc);
-    func_002BDE08(lwm, lwm, cp);
-    func_002BDBB8(lsm, lsm, lwm);
-    func_0025B150(clip);
-    func_002BDBB8(clip, clip, lwm);
+    sceVu0ScaleVector(lwm[0], lwm[0], o->sc);
+    sceVu0ScaleVector(lwm[1], lwm[1], o->sc);
+    sceVu0ScaleVector(lwm[2], lwm[2], o->sc);
+    sceVu0TransMatrix(lwm, lwm, cp);
+    sceVu0MulMatrix(lsm, lsm, lwm);
+    effectGetWorldScreenMatrixA(clip);
+    sceVu0MulMatrix(clip, clip, lwm);
     D_003AE0B0[3] = o->al;
-    func_002BDE38(base, D_003AE0B0);
+    sceVu0CopyVector(base, D_003AE0B0);
     k = 1.0f;
     base[3] *= k;
     base[3] += 12.0f;
-    func_002BE198(base, base, 0.0f, 255.0f);
-    func_002BDE80(rgba, base);
+    sceVu0ClampVector(base, base, 0.0f, 255.0f);
+    sceVu0FTOI0Vector(rgba, base);
     HH_Vif1PacketBuffer_GifTag_Open();
     HH_Vif1Packet_GeneralGifTag_GS_AD_Open();
     pk->cur[0] = *(u128 *)rgba;
@@ -48,7 +49,7 @@ u32 func_00292780(O *o, void *el, f32 *cp) {
     xyzf[2] += n;
     pk->cur[4] = *(u128 *)xyzf;
     pk->cur += 5;
-    func_002BCCD0(pk);
+    sceVif1PkCloseGifTag(pk);
     HH_Vif1PacketBuffer_GifTag_Close();
     return 0;
 }

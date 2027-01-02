@@ -10,7 +10,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 SubCharacter *shCharacterGetSubCharacter();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void shCharacterPlayerModelToPlayable();
 void shCharacterSetPosAfterDemo(s32, s32 *, f32);
 void vcReturnPreAutoCamWork();
@@ -35,7 +35,7 @@ s32 func_01F263E0(void) {
     case 0:
         D_01F2C544 = D_01F2C358;
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         o = shCharacterGetSubCharacter(0x200, 4);
         if (o != NULL) {
             o->status &= ~0x10;
@@ -55,7 +55,7 @@ s32 func_01F263E0(void) {
         CharaDataDeleteOne(0x103);
         CharaDataDeleteOne(0x403);
         shCharacterSetPosAfterDemo(PL, D_01F2C5B0, D_01F2C5C0);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

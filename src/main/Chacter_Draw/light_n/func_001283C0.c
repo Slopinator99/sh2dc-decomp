@@ -1,7 +1,7 @@
 /* LightSetPoint (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 #include "types.h"
 
-char * func_001281A0();
+char * lightGetWork();
 void LightSetPoint(int n, float* pos, float* color, float f_start, float f_end);
 void LightSetPos(int n, float* pos);
 void LightSetDir(int n, float* dir);
@@ -13,7 +13,7 @@ extern f32 D_002D25B0;
 void LightSetPoint(s32 n, f32 *pos, f32 *color, f32 f_start, f32 f_end) {
     s8 *temp_v0;
 
-    temp_v0 = (signed char *)(func_001281A0(n));
+    temp_v0 = (signed char *)(lightGetWork(n));
     memset(temp_v0, 0, 0xA0);
     *(s32 *)temp_v0 = 2;
     LightSetPos(n, pos);

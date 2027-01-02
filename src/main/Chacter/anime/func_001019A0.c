@@ -6,7 +6,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 x, y, z, w; } V4; typedef struct { f32 m[4][4]; } M4;
 typedef struct { u16 x0, x2; s16 x4; u16 x6, x8; u8 xA; } Inf;
-extern s32 D_01144FB8; s32 shGetDF(void); void func_00100B20(shAnime3d *, s32, s32, s32); void *shExec(void *, shSkelton *, s32, s32 *); void shCharacterAnimeCalcComplement(shAnime3d *);
+extern s32 D_01144FB8; s32 shGetDF(void); void animeBlendStart(shAnime3d *, s32, s32, s32); void *shExec(void *, shSkelton *, s32, s32 *); void shCharacterAnimeCalcComplement(shAnime3d *);
 s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
     s32 result;
     s32 dt;
@@ -23,7 +23,7 @@ s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
     case -1:
         inter = ap->cur_frame.y - ap->cur_frame.x;
         inter = inter ? inter : 1;
-        func_00100B20(ap, 1, 0, inter);
+        animeBlendStart(ap, 1, 0, inter);
         break;
     case 0:
         adr = ap->frame_top;
@@ -115,7 +115,7 @@ s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
             ap->frame_top = adr;
             shCharacterAnimeCalcComplement(ap);
         }
-        func_00100B20(ap, 1, 0, inter);
+        animeBlendStart(ap, 1, 0, inter);
         break;
     case 2:
         adr = ap->frame_top;
@@ -132,7 +132,7 @@ s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
         ap->cur_frame.y += (u16)inter;
         ap->comp_type = 1;
         shCharacterAnimeCalcComplement(ap);
-        func_00100B20(ap, 1, 0, inter);
+        animeBlendStart(ap, 1, 0, inter);
         if ((D_01144FB8 >> 6) & 1) {
             shCharacterDramaAnimeExecMain(ap);
         }

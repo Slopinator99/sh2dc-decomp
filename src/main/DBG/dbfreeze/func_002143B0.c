@@ -9,9 +9,9 @@ typedef struct {
     unsigned char b16;  /* 0x16 */
     char pad17[9];
 } PadWork;
-int func_001D0710(void);
+int padAlwaysZero1D0710(void);
 void ___dbFlowSetCheckPoint(const char *name);   /* ___dbFlowSetCheckPoint */
-void func_00192710(int port, int a, void *p);
+void padGetRawData(int port, int a, void *p);
 void shSysKeyNormalize(PadWork *p);         /* shSysKeyNormalize */
 extern unsigned int D_011C1DA0;
 
@@ -19,10 +19,10 @@ void dbFreeze(void) {
     PadWork pad;
     int cont;
 
-    if (func_001D0710() == 1) {
+    if (padAlwaysZero1D0710() == 1) {
         do {
             ___dbFlowSetCheckPoint("`dbfreeze loop'(dbfreeze.c:14)");
-            func_00192710(1, 0, (PadWork *)&pad);
+            padGetRawData(1, 0, (PadWork *)&pad);
             shSysKeyNormalize(&pad);
             cont = 1;
             switch (D_011C1DA0) {

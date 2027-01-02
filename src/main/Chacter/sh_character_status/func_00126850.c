@@ -4,7 +4,7 @@
 typedef struct { s32 chara; s32 a; s32 b; } Tgt;
 extern s32 D_00406690;
 extern Tgt D_00406790[];
-void func_00125A90(s32 *, s32, s32, s32);
+void targetCheckWall(s32 *, s32, s32, s32);
 s32 shBattleGetTargetChara(s32 chara, s32 mode) {
     s32 buf[16];
     s32 i;
@@ -15,7 +15,7 @@ s32 shBattleGetTargetChara(s32 chara, s32 mode) {
             return 0;
         }
         for (i = 0; i < 20 - D_00406690; i++) {
-            func_00125A90(buf, chara, i, 1);
+            targetCheckWall(buf, chara, i, 1);
             if (buf[0] != 1 && buf[0] != 2) {
                 return D_00406790[i].chara;
             }

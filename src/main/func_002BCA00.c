@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-void func_002BCA00(int *p, int n)
+/* sceVif1PkInit (libpkt): named after the public Sony SDK function that does the same */
+void sceVif1PkInit(int *p, int n)
 {
     p[1] = n;
     p[0] = n;

@@ -14,7 +14,7 @@ typedef struct S {
 
 int Model3NSkeletons(int);
 int Model3SkeletonStructure(int);
-int func_001271D0(int, int);
+int clusterAllocList(int, int);
 void shCharacterAnimeSetSkelton(void *, int);
 int Model3WorkSize(int);
 int shCh_ASC_Malloc(int);
@@ -27,7 +27,7 @@ void SCSetModel(S *a0, int a1) {
             int s0 = Model3NSkeletons(a1);
             int v = Model3SkeletonStructure(a1);
 
-            shCharacterAnimeSetSkelton(&a0->f280, func_001271D0(s0, v));
+            shCharacterAnimeSetSkelton(&a0->f280, clusterAllocList(s0, v));
             a0->fA0 = a0->f280;
         }
         a0->f320 = shCh_ASC_Malloc(Model3WorkSize(a1));

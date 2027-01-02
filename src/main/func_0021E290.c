@@ -1,1 +1,2 @@
-void func_0021E290(void) {}
+/* dbSwitchStub21E290: a name of ours, the original name is not known */
+void dbSwitchStub21E290(void) {}

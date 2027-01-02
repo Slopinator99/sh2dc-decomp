@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __muldi3 (libgcc): named after the public library source */
 
 /* gcc 2.9 libgcc2.c with 32-bit words (W_TYPE_SIZE 32): DImode in two SImode halves */
 typedef int SItype __attribute__ ((mode (SI)));
@@ -27,7 +28,7 @@ typedef union
     __w.ll; })
 
 /* libgcc2.c __muldi3 */
-DItype func_002BF9E8(DItype u, DItype v)
+DItype __muldi3(DItype u, DItype v)
 {
   DIunion w;
   DIunion uu, vv;

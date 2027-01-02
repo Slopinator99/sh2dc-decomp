@@ -1,14 +1,15 @@
 /* CFLAGS: -O2,p */
+/* shSdWatchPointUpdate: a name of ours, the original name is not known */
 /* RODATA: 0x3C3470 */
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
 /* */
-extern u32 D_011377B4, D_011377FC, D_011377B8, D_011377BC, D_011377C0, D_011377D8, D_011377DC, D_011377E8, D_011377F0, D_011377EC; extern s32 db_watch_point, D_010F6B8C, D_010F6B90; extern u8 D_012361E0; extern u8 D_010F1B80[]; extern s32 D_002E1C70[]; s32 dbFlag(s32); void shQzero(void *, s32); void FcRead(s32, void *); void fsSync(s32, s32); s32 RoomNameJms(void); void func_0019AFA0(s32);
+extern u32 D_011377B4, D_011377FC, D_011377B8, D_011377BC, D_011377C0, D_011377D8, D_011377DC, D_011377E8, D_011377F0, D_011377EC; extern s32 db_watch_point, D_010F6B8C, D_010F6B90; extern u8 D_012361E0; extern u8 D_010F1B80[]; extern s32 D_002E1C70[]; s32 dbFlag(s32); void shQzero(void *, s32); void FcRead(s32, void *); void fsSync(s32, s32); s32 RoomNameJms(void); void shSdBgmRequest(s32);
 #define F(w, n) ((w >> n) & 1)
-#define G(n) func_0019AFA0(n)
-void func_0019A7E0(void) { s32 k; if (dbFlag(1)) return; if (db_watch_point == 2) { shQzero(D_010F1B80, 0x5000); FcRead(D_002E1C70[0], D_010F1B80); fsSync(0, -1); D_010F6B8C = 0; } else { s32 r = D_012361E0; if (D_010F6B8C != r) { shQzero(D_010F1B80, 0x5000); FcRead(D_002E1C70[r], D_010F1B80); D_010F6B8C = r; } }
+#define G(n) shSdBgmRequest(n)
+void shSdWatchPointUpdate(void) { s32 k; if (dbFlag(1)) return; if (db_watch_point == 2) { shQzero(D_010F1B80, 0x5000); FcRead(D_002E1C70[0], D_010F1B80); fsSync(0, -1); D_010F6B8C = 0; } else { s32 r = D_012361E0; if (D_010F6B8C != r) { shQzero(D_010F1B80, 0x5000); FcRead(D_002E1C70[r], D_010F1B80); D_010F6B8C = r; } }
 k = RoomNameJms(); switch (D_012361E0) {
 case 2: case 3: case 4: if (F(D_011377B4, 7) || F(D_011377FC, 10) || F(D_011377FC, 11)) G(0); else if (F(D_011377B4, 4)) G(3); else G(1); break;
 case 5: G(3); break;

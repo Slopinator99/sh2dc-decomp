@@ -4,7 +4,7 @@
 s32 sh2gfw_Set_GB_Tex();
 s32 sh2gfw_Delete_GB_Tex();
 s32 verbose();
-s32 func_001EA410();
+s32 wrapPrintf();
 extern s32 D_0039F560;
 extern s32 D_0039F57C;
 extern s32 D_0039F598;
@@ -23,10 +23,10 @@ s32 loadBgTEX_AreaInit(s32 arg0) {
                 sh2gfw_Set_GB_Tex(addr, size);
                 verbose(1, "loadbg_map.c:165> GB tex: registed\n");
             } else {
-                func_001EA410("loadbg_map.c:167> GB tex: probably, illegal size(%d)!!\n", size);
+                wrapPrintf("loadbg_map.c:167> GB tex: probably, illegal size(%d)!!\n", size);
             }
         } else {
-            func_001EA410("loadbg_map.c:170> GB tex: not exist!!\n", size);
+            wrapPrintf("loadbg_map.c:170> GB tex: not exist!!\n", size);
         }
     } else {
         sh2gfw_Delete_GB_Tex();

@@ -9,8 +9,8 @@ void MemoPictureLayerDrawGuruguru(void);
 void MemoPictureLayerDrawAngelRing(void);
 void MemoPictureLayerDrawHair(void);
 void MemoPictureLayerDrawTablet(void);
-void func_0021A9B0(void);
-void func_0021B000(void);
+void memoDrawCode(void);
+void memoDrawCodePicture(void);
 
 void MemoPictureLayerDraw(void) {
     switch (data_pic_etc_p_memo_tex) {
@@ -36,11 +36,11 @@ void MemoPictureLayerDraw(void) {
         MemoPictureLayerDrawTablet();
         break;
     case 0x35:
-        func_0021A9B0();
+        memoDrawCode();
         break;
 #ifndef VERSION_2001
     case 0x36:
-        func_0021B000();
+        memoDrawCodePicture();
 #endif
         break;
     }

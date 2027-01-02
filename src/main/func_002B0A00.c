@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceSifLoadModuleBuffer (libsifiop): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002B0430();
+s32 loadModuleBufferCommon();
 
-void func_002B0A00(s32 a0, s32 a1, s32 a2) {
+void sceSifLoadModuleBuffer(s32 a0, s32 a1, s32 a2) {
     s8 sp[16];
-    func_002B0430(a0, a1, a2, sp);
+    loadModuleBufferCommon(a0, a1, a2, sp);
 }

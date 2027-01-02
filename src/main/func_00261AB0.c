@@ -1,3 +1,4 @@
+/* cameraGetPlayerPos: a name of ours, the original name is not known */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -33,7 +34,7 @@ void shMulMatrix(s32 *, s32 *, s32 *);
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void func_00261AB0(void) {
+void cameraGetPlayerPos(void) {
     SubCharacter *o;
     register f32 *v;
     register f32 l;

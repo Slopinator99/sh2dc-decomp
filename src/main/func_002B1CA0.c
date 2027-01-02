@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* osdPatchCopyWords: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_002B1CA0(s32 *arg0, s32 *arg1, u32 arg2)
+s32 osdPatchCopyWords(s32 *arg0, s32 *arg1, u32 arg2)
 {
   s32 *var_a0;
   int new_var;

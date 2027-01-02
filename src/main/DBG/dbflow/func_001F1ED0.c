@@ -2,7 +2,7 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-s32 func_001EA410();
+s32 wrapPrintf();
 extern s32 *D_011C16D0;
 extern s64 D_011C16D8;
 extern s64 D_011C16E0;
@@ -25,7 +25,7 @@ s32 dbFlowCheck(void) {
                     if (var_a1 == NULL) {
                         var_a1 = (s32 *)"(unknown)";
                     }
-                    func_001EA410((s32 *)"dbflow.c:54> warning!! flow stopped after `%s'\n", var_a1);
+                    wrapPrintf((s32 *)"dbflow.c:54> warning!! flow stopped after `%s'\n", var_a1);
                     D_011C16E8 = D_011C16D8;
                 }
             }
@@ -35,7 +35,7 @@ s32 dbFlowCheck(void) {
                 if (var_a1 == NULL) {
                     var_a1 = (s32 *)"(unknown)";
                 }
-                func_001EA410((s32 *)"dbflow.c:76> reach at `%s'\n", var_a1);
+                wrapPrintf((s32 *)"dbflow.c:76> reach at `%s'\n", var_a1);
             }
             D_011C16F0 = 0;
         }

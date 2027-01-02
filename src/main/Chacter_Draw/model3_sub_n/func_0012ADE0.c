@@ -7,7 +7,7 @@ extern Big *D_0046FE80;
 extern s8 D_0064FD90[];
 u64 sh2_SpecularMappingTEX0(void);
 void sh2gfw_Thr_d2TextureSend(s32, s32, s8 *, s8 *);
-u128 *func_001857B0(s32, s32, s32);
+u128 *texPacketGetGiftagAddr(s32, s32, s32);
 typedef struct { s8 pad[0x70]; s32 obj[1]; } Mo;
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -49,6 +49,6 @@ void sh2_Model3UpdateTextures(Mo *m) {
         u64 *dst;
         s32 *e = l2 + j * 2;
         dst = &t[j];
-        *dst = *func_001857B0(m->obj[e[0]], e[1], 1);
+        *dst = *texPacketGetGiftagAddr(m->obj[e[0]], e[1], 1);
     }
 }

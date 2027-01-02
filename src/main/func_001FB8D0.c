@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+/* optionApproachF: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_001FB8D0(f32 d, f32 m, f32 a, f32 b)
+s32 optionApproachF(f32 d, f32 m, f32 a, f32 b)
 {
   if (a < b)
   {

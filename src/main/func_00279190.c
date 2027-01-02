@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* playerGetKeyState: a name of ours, the original name is not known */
 typedef struct {
     unsigned char lo : 4;
     unsigned char hi : 4;
 } Nib;
-void func_00117CB0(int a);
+void playerResetMoveAngle(int a);
 extern unsigned char D_003FFCB7;
 extern unsigned char D_011C1C90;
 extern unsigned char D_003FFAAC;
@@ -16,7 +17,7 @@ extern unsigned char D_01236254;
 extern int D_003FF780;
 extern unsigned char D_003FF7E5;
 
-int func_00279190(int kind) {
+int playerGetKeyState(int kind) {
     int ok = 0;
     unsigned int v;
 
@@ -70,7 +71,7 @@ int func_00279190(int kind) {
     case 0:
     case 1:
     case 3:
-        func_00117CB0(D_003FF780);
+        playerResetMoveAngle(D_003FF780);
         D_003FF7E5 = 1;
         break;
     }

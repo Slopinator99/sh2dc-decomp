@@ -1,6 +1,7 @@
+/* mpegAddResidual: a name of ours, the original name is not known */
 #include "version.h"
 extern char D_002B5400[];
-asm void func_002B5358(void) {
+asm void mpegAddResidual(void) {
     addiu $t4, $zero, 0x18
     la $t2, D_002B5400
     lq $t3, 0x0($t2)

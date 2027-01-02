@@ -1,3 +1,4 @@
+/* Piece_Main: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct {
@@ -26,7 +27,7 @@ extern Key *D_003ACA48[];
 #pragma usefloatacc on
 /* static: func_00292440 keeps its first argument in a0 across the call, which mwcc only does for a static callee
    defined earlier in the same file. */
-static u32 func_00291D70(Anim *a, Def *def) {
+static u32 Piece_Main(Anim *a, Def *def) {
     f32 a0;
     f32 b1;
     f32 a1;
@@ -94,13 +95,13 @@ static u32 func_00291D70(Anim *a, Def *def) {
 typedef struct { s32 u0; s32 p4[3]; s32 st; s32 x14; f32 t; s8 p1C[0x14]; f32 o30, o34; u32 n; f32 h3C; } An;
 typedef struct { f32 a[4]; f32 pos[4]; f32 c[4]; s32 p30[2]; s32 idx; } Df;
 typedef struct { s32 hit; s32 p4[4]; f32 y; s32 p18[10]; } Hit;
-s32 func_00291C50(An *, Df *); void func_00291CF0(An *, Df *, f32, f32 *); void func_00291F60(An *, Df *, f32 *); void memset(void *, s32, s32); void func_002BDDA8(f32 *, f32 *, f32 *); void func_002BDE38(f32 *, f32 *); void clCheckHitEyesOnlyFloor(void *, s32, f32 *, f32 *);
+s32 Piece_Initialize(An *, Df *); void Piece_CalcLocation(An *, Df *, f32, f32 *); void Piece_Draw(An *, Df *, f32 *); void memset(void *, s32, s32); void sceVu0AddVector(f32 *, f32 *, f32 *); void sceVu0CopyVector(f32 *, f32 *); void clCheckHitEyesOnlyFloor(void *, s32, f32 *, f32 *);
 s32 func_00292440(void *pa, Df *d) {
     s32 r = 1;
     An *a = pa;
     switch (a->st) {
     case 0:
-        func_00291C50(a, d);
+        Piece_Initialize(a, d);
         a->st++;
         break;
     case 1: {
@@ -108,11 +109,11 @@ s32 func_00292440(void *pa, Df *d) {
         Hit hit;
         f32 from[4];
         f32 to[4];
-        func_00291CF0(a, d, a->t, v);
-        func_00291D70((Anim *)a, (Def *)d);
+        Piece_CalcLocation(a, d, a->t, v);
+        Piece_Main((Anim *)a, (Def *)d);
         memset(&hit, 0, 0x40);
-        func_002BDDA8(to, d->pos, v);
-        func_002BDE38(from, to);
+        sceVu0AddVector(to, d->pos, v);
+        sceVu0CopyVector(from, to);
         from[1] = a->h3C;
         clCheckHitEyesOnlyFloor(&hit, 0, from, to);
         if (hit.hit == 1) {
@@ -120,15 +121,15 @@ s32 func_00292440(void *pa, Df *d) {
             v[1] = 0.0f;
             a->st = 2;
         }
-        func_00291F60(a, d, v);
+        Piece_Draw(a, d, v);
         break;
     }
     case 2: {
         f32 v[4];
-        func_00291CF0(a, d, a->t, v);
-        func_00291D70((Anim *)a, (Def *)d);
+        Piece_CalcLocation(a, d, a->t, v);
+        Piece_Main((Anim *)a, (Def *)d);
         v[1] = 0.0f;
-        func_00291F60(a, d, v);
+        Piece_Draw(a, d, v);
         if (a->n >= 2 && a->o34 <= 0.0f) {
             a->o34 = 0.0f;
             a->st = 3;

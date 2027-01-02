@@ -1,10 +1,11 @@
 /* CC: ee-gcc -O2 -G8 */
+/* mpegCallNoData: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_002B9FE8();
+s32 mpegCallCallback();
 
-void func_002BA038(s32 a0) {
+void mpegCallNoData(s32 a0) {
     s32 sp[8];
     sp[0] = 1;
-    func_002B9FE8(a0, sp);
+    mpegCallCallback(a0, sp);
 }

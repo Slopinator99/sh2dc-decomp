@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* drawSetBlendRegs: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct { u64 a, b; } Tag;
@@ -7,7 +8,7 @@ extern Tag D_0064DDF0;
 extern Tag D_0064DE00;
 extern Q D_0064DE10;
 extern f32 D_0064DDEC;
-void func_0017C780(s32 on, s32 unused, Q *q) {
+void drawSetBlendRegs(s32 on, s32 unused, Q *q) {
     Tag *t;
     Tag *u;
 

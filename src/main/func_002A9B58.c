@@ -1,7 +1,8 @@
+/* EnableIntc (kernel): named after the public Sony SDK function that does the same */
 void _EnableIntc(void);
-void func_002B1AE0(void);
-void func_002B1B28(void);
-asm void func_002A9B58(void) {
+void DIntr(void);
+void EIntr(void);
+asm void EnableIntc(void) {
     addiu $sp, $sp, -0x30
     sd $s1, 0x10($sp)
     sd $ra, 0x20($sp)
@@ -12,7 +13,7 @@ asm void func_002A9B58(void) {
     and $s0, $s0, $v0
     .word 0x12000003 /* beqz $s0, .L002A9B88 */
     nop
-    jal func_002B1AE0
+    jal DIntr
     nop
     jal _EnableIntc
     daddu $a0, $s1, $zero
@@ -20,7 +21,7 @@ asm void func_002A9B58(void) {
     sync
     .word 0x12000004 /* beqz $s0, .L002A9BAC */
     daddu $v0, $s1, $zero
-    jal func_002B1B28
+    jal EIntr
     nop
     daddu $v0, $s1, $zero
     ld $ra, 0x20($sp)

@@ -1,4 +1,5 @@
-asm void func_002B5240(void) {
+/* mpegAverageChromaHalfXY: a name of ours, the original name is not known */
+asm void mpegAverageChromaHalfXY(void) {
     .set noreorder
     pnor       t9, zero, zero
     psrlh      t9, t9, 15

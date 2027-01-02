@@ -26,8 +26,8 @@ extern s32 D_3D2FD8, D_3D2FD0, D_01F26900, D_3D2D50, D_3D2D58;
 void FcRead(s32 *, u8 *);
 s32 FcGetFileSize(s32 *);
 void fsSync();
-s32 func_221570();
-void func_11FEC0();
+s32 charaDataGetJamesAnime();
+void playerSetEventFlag2000();
 void shCharacterPlayerModelToDrama();
 void CharaAdminPlayableDisplay();
 s32 DramaDemoMain();
@@ -37,10 +37,10 @@ void ScreenEffectFadeStart(s32, f32);
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
 void EvSubPictureFilter();
-void func_1B69D0();
+void evDrawCursorFade();
 s32 ScreenEffectFadeCheck();
-s32 func_1D1100(s32, u64);
-s32 func_1B57F0();
+s32 shPadGetTrigger(s32, u64);
+s32 evMessageStep();
 void EvSubPictureLayer(s32, s32, s32, s32, s32);
 s32 EvSubItemGet();
 void shCharacterPlayerModelToPlayable();
@@ -64,8 +64,8 @@ s32 func_01F255A0(void) {
         D_01F26A08 = (s32)(D_127AA80 + ((FcGetFileSize(&D_3D2FD8) + 0x7FF) & ~0x7FF));
         FcRead(&D_3D2FD0, (u8 *)D_01F26A08);
         fsSync(0, -1);
-        D_01F26A08 = func_221570(PL, D_01F26A08);
-        func_11FEC0(PL, 1);
+        D_01F26A08 = charaDataGetJamesAnime(PL, D_01F26A08);
+        playerSetEventFlag2000(PL, 1);
         shCharacterPlayerModelToDrama();
         D_1137700.i = 0;
         play = 1;
@@ -128,7 +128,7 @@ s32 func_01F255A0(void) {
         }
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_1B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() == 0) {
             break;
         }
@@ -138,8 +138,8 @@ s32 func_01F255A0(void) {
     case 8:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_1B69D0();
-        if (func_1D1100(0, 0x30000000000000ULL) == 0) {
+        evDrawCursorFade();
+        if (shPadGetTrigger(0, 0x30000000000000ULL) == 0) {
             break;
         }
         D_1137700.i = 0;
@@ -149,8 +149,8 @@ s32 func_01F255A0(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
-        func_1B69D0();
-        if (func_1B57F0(3) == 0) {
+        evDrawCursorFade();
+        if (evMessageStep(3) == 0) {
             break;
         }
         ST(9);
@@ -172,7 +172,7 @@ s32 func_01F255A0(void) {
             s32 y = D_01F26930;
             EvSubPictureLayer(x, y, x4, y + 0x800, c);
         }
-        func_1B69D0();
+        evDrawCursorFade();
         break;
     }
     case 0x12:
@@ -185,7 +185,7 @@ s32 func_01F255A0(void) {
             EvSubPictureLayer(x, y, x4, y + 0x800, 0x80);
         }
         EvSubPictureFilter();
-        func_1B69D0();
+        evDrawCursorFade();
         if (EvSubItemGet(V2001(0x47, 0x44), 9) == 0) {
             break;
         }
@@ -199,9 +199,9 @@ s32 func_01F255A0(void) {
         ST(0xD);
         break;
     case 0xD:
-        D_01F26A08 = func_221570(PL, D_01F26A08);
+        D_01F26A08 = charaDataGetJamesAnime(PL, D_01F26A08);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         PLP->x = -60256.0f;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mapIsBlockLoaded: a name of ours, the original name is not known */
 typedef struct {
     char pad00[0x14];
     int bx;          /* 0x14 */
@@ -20,7 +21,7 @@ int BgIsOut(int map);
 int BPOSfromFPOS(float f);     /* BPOSfromFPOS */
 extern MapWork D_003996E0;
 
-int func_00242B10(int map, int x, int z) {
+int mapIsBlockLoaded(int map, int x, int z) {
     int r;
     MapWork *w = &D_003996E0;
     MapBlk blk;

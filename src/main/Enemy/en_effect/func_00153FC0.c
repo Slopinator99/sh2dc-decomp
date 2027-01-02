@@ -4,7 +4,7 @@
 #include "saigo_as_2001.h"
 #include "version.h"
 extern char D_010F6D50[];
-void func_00153F50(void);
+void insectPackXYZ(void);
 void shRotMatrixX(void);
 void shRotMatrixY(void);
 void shRotMatrixZ(void);
@@ -222,7 +222,7 @@ asm void enEfctDrawInsect(void) {
     sub.s $f0, $f0, $f21
     swc1 $f0, 0x64($sp)
 #ifndef VERSION_2001
-    jal func_00153F50
+    jal insectPackXYZ
     nop
 #else
     lqc2 $vf5, 0x0($t0)
@@ -286,7 +286,7 @@ asm void enEfctDrawInsect(void) {
     swc1 $f0, 0x64($sp)
 #ifndef VERSION_2001
     addiu $a0, $sp, 0x60
-    jal func_00153F50
+    jal insectPackXYZ
     nop
 #else
     lqc2 $vf5, 0x0($t0)
@@ -513,7 +513,7 @@ asm void enEfctDrawInsect(void) {
     sub.s $f0, $f0, $f21
     swc1 $f0, 0x64($sp)
 #ifndef VERSION_2001
-    jal func_00153F50
+    jal insectPackXYZ
     nop
 #else
     lqc2 $vf5, 0x0($v0)
@@ -583,7 +583,7 @@ asm void enEfctDrawInsect(void) {
     swc1 $f0, 0x64($sp)
 #ifndef VERSION_2001
     addiu $a0, $sp, 0x60
-    jal func_00153F50
+    jal insectPackXYZ
     nop
 #else
     lqc2 $vf5, 0x0($v0)

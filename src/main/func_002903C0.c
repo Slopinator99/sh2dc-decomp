@@ -1,12 +1,13 @@
+/* nowLoadingUpdate: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 sh2gfw_InclimentLoopCounter();
 s32 sh2gfw_DeclimentLoopCounter();
-s32 func_00290FB0();
+s32 nowLoadingSend();
 extern volatile unsigned char D_002D4AA0;
 extern s32 D_01F1CCA8;
 extern s32 D_01F1CCB8;
-void func_002903C0(void)
+void nowLoadingUpdate(void)
 {
   s32 var_v1;
   if (D_01F1CCA8)
@@ -23,7 +24,7 @@ void func_002903C0(void)
       if (var_v1 == 0)
       {
         sh2gfw_InclimentLoopCounter(&D_002D4AA0);
-        func_00290FB0();
+        nowLoadingSend();
         sh2gfw_DeclimentLoopCounter(&D_002D4AA0);
       }
     }

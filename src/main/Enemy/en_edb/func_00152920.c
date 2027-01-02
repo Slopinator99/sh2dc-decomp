@@ -7,7 +7,7 @@
 s32 enCheckDamage(void *);
 f32 enResetDamage(void *);
 void enFlagSetDisplay(void *);
-void func_00146110(void *);
+void enemyClearCollisionFlag(void *);
 void enMoveExec(void *);
 f32 shAtan2(f32, f32);
 f32 shRotVectorY(f32, void *, void *);
@@ -45,7 +45,7 @@ void enNIKCtrlMain(Arg0 *arg0) {
     enMoveExec(arg0);
     vwGetViewPosition(sp20);
     if (vuDistXZ(sp20, (s8 *)arg0->x20->x20) < 300.0f) {
-        func_00146110(arg0);
+        enemyClearCollisionFlag(arg0);
         return;
     }
     enFlagSetDisplay(arg0);

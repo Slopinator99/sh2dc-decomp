@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegSequenceExtension: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -14,6 +15,6 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
-u32 func_002B6AE8(MPEG_T_ s32);
-void func_002BAF40(MPEG_P) { u32 v, w, lv, a, b, d; MPG(x848) = 1; func_002B5418(0); v = func_002B6AE8(MPEG_A_ 28); a = (v >> 1) & 0xFFF; b = (v >> 13) & 3; d = (v >> 15) & 3; MPG(x140) = (v >> 17) & 3; if (MPG(x140) != 1) func_002BA850(MPEG_A_ "_chroma_format needs to be 1: 420"); V2001(c->x13C = (v >> 19) & 1;, mpeg_x13C = (v >> 19) & 1; mpeg_profile = v >> 20;) V2001(lv = v >> 20; w = func_002B6AE8(c, 16) >> 8;, v = func_002B6AE8(16); mpeg_ext_d = v & 0x1F; mpeg_ext_n = (v >> 5) & 3; mpeg_low = (v >> 7) & 1; w = v >> 8;) if (V2001(lv, mpeg_profile) != 0x48 && V2001(lv, mpeg_profile) != 0x58 V2001(&& lv != 0x44, )) func_002BA850(MPEG_A_ "Unsupported profile/level"); MPG(x124) = (d << 12) | (MPG(x124) & 0xFFF); MPG(x128) = (b << 12) | (MPG(x128) & 0xFFF); MPG(x134) += a << 18; MPG(x138) += w << 10; }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(MPEG_H); n = 0; } }
+u32 mpegGetBits(MPEG_T_ s32);
+void mpegSequenceExtension(MPEG_P) { u32 v, w, lv, a, b, d; MPG(x848) = 1; mpegIpuSetMpeg1(0); v = mpegGetBits(MPEG_A_ 28); a = (v >> 1) & 0xFFF; b = (v >> 13) & 3; d = (v >> 15) & 3; MPG(x140) = (v >> 17) & 3; if (MPG(x140) != 1) mpegError(MPEG_A_ "_chroma_format needs to be 1: 420"); V2001(c->x13C = (v >> 19) & 1;, mpeg_x13C = (v >> 19) & 1; mpeg_profile = v >> 20;) V2001(lv = v >> 20; w = mpegGetBits(c, 16) >> 8;, v = mpegGetBits(16); mpeg_ext_d = v & 0x1F; mpeg_ext_n = (v >> 5) & 3; mpeg_low = (v >> 7) & 1; w = v >> 8;) if (V2001(lv, mpeg_profile) != 0x48 && V2001(lv, mpeg_profile) != 0x58 V2001(&& lv != 0x44, )) mpegError(MPEG_A_ "Unsupported profile/level"); MPG(x124) = (d << 12) | (MPG(x124) & 0xFFF); MPG(x128) = (b << 12) | (MPG(x128) & 0xFFF); MPG(x134) += a << 18; MPG(x138) += w << 10; }

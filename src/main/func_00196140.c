@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* dispSetPosition: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #pragma global_optimizer off
@@ -6,7 +7,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u64 disp; s8 p[32]; } D;
 extern struct { s8 p[0xD8]; D d[3]; } D_002D4AA0;
-void func_00196140(s32 x, s32 y) {
+void dispSetPosition(s32 x, s32 y) {
     s32 i;
     s32 w = 0x200;
     for (i = 0; i < 3; i++) {

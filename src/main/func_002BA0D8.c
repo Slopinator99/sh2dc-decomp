@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_002BA0D8(int **p, int n)
+/* mpegSetWork232: a name of ours, the original name is not known */
+int mpegSetWork232(int **p, int n)
 {
     int *c = p[16];
     int old = c[0x3A];

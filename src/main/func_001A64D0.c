@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mainInitArgs: a name of ours, the original name is not known */
 #include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
@@ -7,7 +8,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 a, b, c, d, e, f, g, h; } Sq; extern Sq db_watch_point; extern s32 D_01101BAC;
-void func_001A6410(void); s32 dbFlag(s32); s32 dbFlagSet(s32); void dbSwitchAllInit(s32); void systemColdInit(void); void dbFlowStartCheck(s32); void ___dbFlowSetCheckPoint(char *); s32 systemHotInit(void); void func_00208850(s32); void DrawLopp_Pre(void); void dbFreeze(void); void func_001EC140(void); void func_0021DC60(void); void DrawLopp_Post(void); void GameKeyCheck(void);
+void mainParseDebugArgs(void); s32 dbFlag(s32); s32 dbFlagSet(s32); void dbSwitchAllInit(s32); void systemColdInit(void); void dbFlowStartCheck(s32); void ___dbFlowSetCheckPoint(char *); s32 systemHotInit(void); void fsSetRetryCount(s32); void DrawLopp_Pre(void); void dbFreeze(void); void gameMain(void); void dbSwitchUpdate(void); void DrawLopp_Post(void); void GameKeyCheck(void);
 static inline void set1(s32 n) {
     db_watch_point.b = n;
     db_watch_point.c = 0;
@@ -21,25 +22,25 @@ static inline void set0(s32 n) {
     db_watch_point.a = n;
     set1(0);
 }
-V2001S(, , void func_001EA2E0(s32); void wrap_printf_init(void); void BootOptGet(s32, s8 **); extern s32 D_01101B70;)
-void func_001A64D0(V2001S(void, void, ARGS)) {
+V2001S(, , void wrapPrintSetOff(s32); void wrap_printf_init(void); void BootOptGet(s32, s8 **); extern s32 D_01101B70;)
+void mainInitArgs(V2001S(void, void, ARGS)) {
     s32 a;
     s32 m;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
     if (argc < 2) {
-        func_001EA2E0(1);
+        wrapPrintSetOff(1);
     } else if (argv[1][0] != '-') {
         argv[1] = argv[0];
         argc--;
         argv++;
-        func_001EA2E0(1);
+        wrapPrintSetOff(1);
     } else {
         wrap_printf_init();
     }
     BootOptGet(argc, argv);
     D_01101B70 = 0x2000000;
 #else
-    func_001A6410();
+    mainParseDebugArgs();
 #endif
     a = dbFlag(0x10) != 0;
     dbSwitchAllInit(dbFlagSet(0x10) != 0);
@@ -55,7 +56,7 @@ void func_001A64D0(V2001S(void, void, ARGS)) {
         case 2:
             ___dbFlowSetCheckPoint("`before hot init'(main.c:" EACH("229", "229", "229", "229", "229", "154", "229") ")");
             if (systemHotInit()) {
-                func_00208850(a);
+                fsSetRetryCount(a);
                 set0(3);
                 switch (m) {
                 case 0:
@@ -73,9 +74,9 @@ void func_001A64D0(V2001S(void, void, ARGS)) {
             DrawLopp_Pre();
             dbFreeze();
             ___dbFlowSetCheckPoint("`before game main'(main.c:" EACH("271", "271", "271", "271", "271", "180", "271") ")");
-            func_001EC140();
+            gameMain();
             ___dbFlowSetCheckPoint("`after game main'(main.c:" EACH("273", "273", "273", "273", "273", "182", "273") ")");
-            func_0021DC60();
+            dbSwitchUpdate();
             DrawLopp_Post();
             GameKeyCheck();
             break;

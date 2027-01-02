@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* GlassPiece00_SpecularRGBA_Calculator: the original name is static and used in several files, so the file stands in front of it */
 /* SpecularRGBA_Calculator (src/Effect2/hh_class_glass_piece_00.c, beta debug symbols, exact) */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
 
-f32 func_0024A790(f32 *n);
+f32 GlassPiece00_Specular_Calculator(f32 *n);
 /* rgba = base + spec * ratio, only the alpha of spec is scaled */
 static inline void addSpecular(s32 *out_, f32 *base_, f32 *spec_, f32 ratio_) {
     register s32 *out = out_;
@@ -26,6 +27,6 @@ static inline void addSpecular(s32 *out_, f32 *base_, f32 *spec_, f32 ratio_) {
     }
 }
 
-void func_0024A8E0(s32 *out, f32 *base, f32 *spec, f32 *n) {
-    addSpecular(out, base, spec, func_0024A790(n));
+void GlassPiece00_SpecularRGBA_Calculator(s32 *out, f32 *base, f32 *spec, f32 *n) {
+    addSpecular(out, base, spec, GlassPiece00_Specular_Calculator(n));
 }

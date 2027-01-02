@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* rainTask: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -21,9 +22,9 @@ void SeCallPos(s32, f32 *, s32, f32);
 void vcGetNowCamPos(f32 *);
 void vwGetViewAngle(f32 *);
 void HH_ClassWrapper_AmbientColor_Get(f32 *);
-s32 func_0025B420(void);
+s32 effectIsFlashlightOn(void);
 void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(f32 *, f32 *, f32 *, f32 *);
-void func_002BDE48(void *, void *);
+void sceVu0CopyMatrix(void *, void *);
 void shMulMatrix(void *, void *, void *);
 void shRotMatrixY(void *, void *, f32);
 void spkOpenDGiftag(u64, u64, s32, s32);
@@ -32,7 +33,7 @@ f32 shRandF(void);
 f32 shGetFPS(void);
 void efRainDropDrawLINE(f32 *);
 s32 efRainDropDrawSpray(Drops *);
-void func_00215180(Drops *, f32 *);
+void rainSetPos(Drops *, f32 *);
 void clCheckHitEyesOnlyFloorCeil(ClHit *, f32 *, f32 *);
 static inline void gsPush(u64 v) {
     register u64 a = v;
@@ -42,7 +43,7 @@ static inline void gsPush(u64 v) {
     *p = a;
 }
 
-void func_00214C20(Rain *p) {
+void rainTask(Rain *p) {
     VuVec a;
     VuVec b;
     u8 col[4] __attribute__((aligned(16)));
@@ -69,11 +70,11 @@ void func_00214C20(Rain *p) {
     } else {
         HH_ClassWrapper_AmbientColor_Get(D_011C1DC0);
     }
-    D_011C1DB0 = func_0025B420();
+    D_011C1DB0 = effectIsFlashlightOn();
     if (D_011C1DB0 != 0) {
         HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(D_011C1DD0, D_011C1DE0, D_011C1DF0, D_011C1E00);
     }
-    func_002BDE48(D_011C1E10, D_00E829E0);
+    sceVu0CopyMatrix(D_011C1E10, D_00E829E0);
     shMulMatrix(D_011C1E10, D_011C1E10, D_010F6CD0);
     spkOpenDGiftag(0x1000000000008000, 0xE, 0x80000000, 0);
     gsPush(0x8000000044);
@@ -115,7 +116,7 @@ void func_00214C20(Rain *p) {
         a[1] -= 250.0f;
         clCheckHitEyesOnlyFloorCeil(&hit, a, b);
         if (hit.x0 == 1) {
-            func_00215180(q, hit.x10);
+            rainSetPos(q, hit.x10);
             p->xC++;
         } else if (b[1] >= 2500.0f + cam[1]) {
             p->xC = 0;

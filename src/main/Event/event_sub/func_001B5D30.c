@@ -51,8 +51,8 @@ extern SubCharacter *D_003FF780;
 extern int D_01137710;
 extern int ev_s_step;
 extern char D_011C1E80[];
-s32 func_0011FF20();
-s32 func_002794A0();
+s32 playerSetEventFlag4000();
+s32 playerRequestEventAnime();
 extern u16 D_002E30D0[];
 extern s32 D_01137708;
 extern f32 D_01137C58;
@@ -62,14 +62,14 @@ s32 EvSubItemGetAndAnim(s32 kind, s32 message) {
 
     switch (ev_s_step) {
     case 0:
-        func_0011FF20(D_003FF780, 1);
+        playerSetEventFlag4000(D_003FF780, 1);
         D_01137C58 = D_003FF780->pos.y;
         c = shCharacterGetSubCharacter(D_002E30D0[kind], 0);
         if ((c != NULL) && ((D_01137C58 - c->pos.y) < 100.0f)) {
-            func_002794A0(0x4E21);
+            playerRequestEventAnime(0x4E21);
             ev_s_step = 9;
         } else {
-            func_002794A0(0x65);
+            playerRequestEventAnime(0x65);
             ev_s_step = 0xA;
         }
         break;
@@ -109,7 +109,7 @@ s32 EvSubItemGetAndAnim(s32 kind, s32 message) {
         }
         break;
     case 11:
-        func_0011FF20(D_003FF780, 0);
+        playerSetEventFlag4000(D_003FF780, 0);
         return 1;
     }
     return 0;

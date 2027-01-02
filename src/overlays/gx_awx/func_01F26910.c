@@ -11,7 +11,7 @@ extern s32 D_3FF780[];
 #define ST(n) D_1137720[0] = (n); ev_s_step[0] = 0
 typedef struct { __int128 v; } Q16;
 s32 shCharacterGetSubCharacter();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void shCharacterPlayerModelToPlayable();
 void shCharacterSetPosAfterDemo(s32, s32 *, f32);
 void vcReturnPreAutoCamWork();
@@ -47,7 +47,7 @@ s32 func_01F26910(void) {
     case 0:
         FcRead(D_3D15E0, (s32 *)D_127AA80);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(D_3FF780[0], 1);
+        playerSetEventFlag2000(D_3FF780[0], 1);
         CharaDataLoadDemo(D_01F28030, 0);
         fsSync(0, -1);
         ScreenEffectFadeStart(3, 0.0f);
@@ -104,7 +104,7 @@ s32 func_01F26910(void) {
         CharaDataDeleteOne(0x443);
         CharaDataDeleteOne(0x424);
         CharaDataDeleteOne(0x444);
-        func_11FEC0(D_3FF780[0], 0);
+        playerSetEventFlag2000(D_3FF780[0], 0);
         shCharacterPlayerModelToPlayable();
         shCharacterSetPosAfterDemo(D_3FF780[0], D_01F280F0, D_01F28100[0]);
         CharaAdminPlayableDisplay(0xF);

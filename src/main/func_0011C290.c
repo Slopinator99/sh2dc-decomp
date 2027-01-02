@@ -1,7 +1,8 @@
-extern void func_0011DF00();
+/* playerUpperAttack3D: a name of ours, the original name is not known */
+extern void playerTargetButtons3D();
 extern void upper_attack(int);
 
-void func_0011C290(int p0) {
-    func_0011DF00();
+void playerUpperAttack3D(int p0) {
+    playerTargetButtons3D();
     upper_attack(p0);
 }

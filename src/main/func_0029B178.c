@@ -1,10 +1,11 @@
+/* strcat (newlib): named after the public library source */
 /* strcat: hand-written assembly in the original library (newlib, libc/machine/r5900/strcat.S, by Jeff Johnston).
    The game's copy is a slightly different revision of the public file.
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.
    Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is
    preserved. */
-void func_0029B580(void);
-asm void func_0029B178(void) {
+void strcpy(void);
+asm void strcat(void) {
     .set noreorder
     addiu sp, sp, -32
     sq s0, 0x0(sp)
@@ -78,7 +79,7 @@ L0029B26C:
     nop
     bnel v0, zero, L0029B26C
     addiu a0, a0, 0x1
-    jal func_0029B580
+    jal strcpy
     nop
     daddu v0, s0, zero
     lq ra, 0x10(sp)

@@ -1,23 +1,24 @@
 /* CC: ee-gcc -O2 -G0 */
+/* osdPatchInstall: a name of ours, the original name is not known */
 struct Pair { int a, b; };
 extern struct Pair D_003B2068[];
 extern char D_003B18C0[];
-int func_002B1CE8(void);
-void func_002B1C80(int, int);
-void func_002B1C90(unsigned int, void *, int);
+int osdPatchIsNeeded(void);
+void osdPatchSetSyscall(int, int);
+void osdPatchCopy(unsigned int, void *, int);
 void FlushCache(int);
-int func_002B1CD8(int);
-void func_002B1D50(void)
+int osdPatchGetEntryAddress(int);
+void osdPatchInstall(void)
 {
     unsigned int i;
 
-    if (func_002B1CE8() == 0)
+    if (osdPatchIsNeeded() == 0)
         return;
-    func_002B1C80(D_003B2068[0].a, D_003B2068[0].b);
-    func_002B1C90(0x80074000, D_003B18C0, 0x7A8);
+    osdPatchSetSyscall(D_003B2068[0].a, D_003B2068[0].b);
+    osdPatchCopy(0x80074000, D_003B18C0, 0x7A8);
     FlushCache(0);
     FlushCache(2);
-    func_002B1C80(D_003B2068[1].a, D_003B2068[1].b);
+    osdPatchSetSyscall(D_003B2068[1].a, D_003B2068[1].b);
     for (i = 2; i < 3; i++)
-        func_002B1C80(D_003B2068[i].a, func_002B1CD8(D_003B2068[i].a));
+        osdPatchSetSyscall(D_003B2068[i].a, osdPatchGetEntryAddress(D_003B2068[i].a));
 }

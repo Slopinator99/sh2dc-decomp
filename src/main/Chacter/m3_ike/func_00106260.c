@@ -9,9 +9,9 @@ void EnemyIKEInit(SubCharacter *);
 s32 PlayerNowDemoEventMode(void);
 void SCAnimeTypeSwitch(SubCharacter *, s32);
 void shCharacterEnemyIKEAnimeSetP(SubCharacter *, s32, s32);
-s32 func_001445C0(s32);
-void func_00144620(s32, SubCharacter *);
-void func_001200C0(SubCharacter *, s32);
+s32 enemyGetFreeWork(s32);
+void enemyInitWork(s32, SubCharacter *);
+void charaSetNoAnimeFlag(SubCharacter *, s32);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -44,16 +44,16 @@ void EnemyIKEFunction(SubCharacter *arg0) {
             SCAnimeTypeSwitch(h, 1);
             shCharacterEnemyIKEAnimeSetP(h, 0x15E1, 1);
             if (h->status & 4) {
-                r = func_001445C0(7);
+                r = enemyGetFreeWork(7);
                 if (r != 0) {
                     h->enemy_p = (void *)r;
-                    func_00144620(r, h);
+                    enemyInitWork(r, h);
                 } else {
                     h->enemy_p = (void *)0;
                 }
             }
         }
-        func_001200C0(h, 1);
+        charaSetNoAnimeFlag(h, 1);
         d = &h->pos.x;
         s = pos;
         asm {

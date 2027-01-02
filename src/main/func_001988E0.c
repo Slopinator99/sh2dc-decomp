@@ -1,9 +1,10 @@
+/* shSdResetAll: a name of ours, the original name is not known */
 int dbFlag();
 void shSdCall();
 void shSd3dAllStop();
 void SeWait();
 
-void func_001988E0(void) {
+void shSdResetAll(void) {
     if (dbFlag(1) == 0) {
         shSdCall(0, 0, 0, 0);
         SeWait(3);

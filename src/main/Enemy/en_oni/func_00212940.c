@@ -11,8 +11,8 @@ extern Place D_003745C0[];
 extern s32 D_011377EC;
 s32 enCheckDamage(EnLOCAL_DATA *);
 void enResetDamage(EnLOCAL_DATA *);
-void func_00213A60(EnLOCAL_DATA *, s32);
-void func_00213AB0(EnLOCAL_DATA *, s32);
+void enONISetAnime(EnLOCAL_DATA *, s32);
+void enONISetAnimeForce(EnLOCAL_DATA *, s32);
 void enInitPath(f32 *, f32);
 void enAttackCheck(EnLOCAL_DATA *, s32);
 void enAttackStart(EnLOCAL_DATA *);
@@ -37,7 +37,7 @@ void enONICtrlSuicide(EnLOCAL_DATA *p) {
     }
     switch (p->slv) {
     case 0:
-        func_00213A60(p, 1);
+        enONISetAnime(p, 1);
         p->type = 4;
         enInitPath(&p->path.angle, p->scp->rot.y);
         p->slv++;
@@ -67,7 +67,7 @@ void enONICtrlSuicide(EnLOCAL_DATA *p) {
     }
     d = vuDistXZ(D_003745C0[p->u.oni.id].x0, &p->scp->pos.x);
     if (d < 100.0f) {
-        func_00213A60(p, 2);
+        enONISetAnime(p, 2);
         p->slv = 3;
         return;
     }
@@ -91,7 +91,7 @@ void enONICtrlSuicide(EnLOCAL_DATA *p) {
     enMoveAngle(&p->path.angle, enONIGetRotSpeed());
     p->scp->rot.y = p->path.angle;
     if (enCalcAngleDifference(ang, enGetPlayerDirection(p)) < 0.17453292f && p->p_dist < 1250.0f) {
-        func_00213AB0(p, 3);
+        enONISetAnimeForce(p, 3);
         enAttackStart(p);
         p->slv = 2;
     }

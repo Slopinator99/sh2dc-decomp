@@ -1,3 +1,4 @@
+/* noiseSetColor: a name of ours, the original name is not known */
 extern int D_002D48F0;
 extern int D_003996C8;
 extern int D_002D48F4;
@@ -16,9 +17,9 @@ extern int D_002D4920;
 extern int D_002D4924;
 extern int D_002D4928;
 extern int D_002D492C;
-int func_002425C0();
+int noiseClearPacket();
 
-void func_002427F0(void) {
+void noiseSetColor(void) {
     D_002D48F0 = D_003996C8;
     D_002D48F4 = D_003996D0;
     D_002D48F8 = D_003996C8;
@@ -35,5 +36,5 @@ void func_002427F0(void) {
     D_002D4924 = D_003996D0;
     D_002D4928 = D_003996D0;
     D_002D492C = D_003996C8;
-    func_002425C0();
+    noiseClearPacket();
 }

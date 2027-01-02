@@ -3,8 +3,8 @@
 
 s32 InitAllDataOne();
 s32 InitSprData();
-void *func_002A69D8(s32);
-s32 func_002A6E00();
+void *sceDmaGetChan(s32);
+s32 sceDmaSendN();
 extern s32 D_002D2940;
 extern s32 D_00452578;
 extern s32 spr_data_mem;
@@ -26,10 +26,10 @@ void InitData1(void)
   {
   }
   while ((*((volatile s32 *) 0x1000D400)) & 0x100);
-  temp_v0 = func_002A69D8(9);
+  temp_v0 = sceDmaGetChan(9);
   new_var = (volatile s32 *) 0x1000D400;
   *((s32 *) (((s8 *) temp_v0) + 0x80)) = D_002D2940 & 0x3FFF;
-  func_002A6E00(temp_v0, new_var2 = &spr_data_mem, 0x20);
+  sceDmaSendN(temp_v0, new_var2 = &spr_data_mem, 0x20);
   do
   {
   }

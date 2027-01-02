@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
+/* sceVu0ClipAll (libvu0): named after the public Sony SDK function that does the same */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_002BE7E0(void) {
+asm void sceVu0ClipAll(void) {
     lqc2 $vf8, 0x0($a3)
     lqc2 $vf4, 0x0($a2)
     lqc2 $vf5, 0x10($a2)

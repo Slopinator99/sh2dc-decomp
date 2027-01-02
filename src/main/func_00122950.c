@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* battleSetGunEffect: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -6,8 +7,8 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u16 p0, h2; s8 p4[8]; f32 fC, f10; s8 p14[0xC]; u8 lo, hi; u16 p22; } Wp; 
-extern Wp D_003C1360[]; extern s32 D_003FF8B4; extern u8 D_003FFCAC, D_003FFCBC, D_003FFC19; u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void shGetJamesWeaponEndPos(f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void func_00122820(SubCharacter *, f32 *, f32 *); void func_00122880(); void SeCallPos(s32, f32, f32 *, s32); s32 PlayerNowItemName(u8); void ItemWeaponShoot(s32, s32);
-void func_00122950(SubCharacter *o, u16 kind) {
+extern Wp D_003C1360[]; extern s32 D_003FF8B4; extern u8 D_003FFCAC, D_003FFCBC, D_003FFC19; u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void shGetJamesWeaponEndPos(f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void battleSetGunFireEffect(SubCharacter *, f32 *, f32 *); void battleCalcShellEjectPos(); void SeCallPos(s32, f32, f32 *, s32); s32 PlayerNowItemName(u8); void ItemWeaponShoot(s32, s32);
+void battleSetGunEffect(SubCharacter *o, u16 kind) {
     f32 p[4];
     f32 d[4];
     _CL_BATTLE_QUE hi;
@@ -36,14 +37,14 @@ void func_00122950(SubCharacter *o, u16 kind) {
         hi.sc = o;
         clBattleAddQue(&hi);
         o->battle.atk_result = 1;
-        func_00122820(o, p, d);
+        battleSetGunFireEffect(o, p, d);
 #ifdef VERSION_2001
         if (D_003FF8B4 == 0x24) {
-            func_00122880(o, p, d);
+            battleCalcShellEjectPos(o, p, d);
         }
         se = kind == 6 ? 0x2B28 : 0x2B14;
 #else
-        func_00122880(o, p, d, D_003FF8B4);
+        battleCalcShellEjectPos(o, p, d, D_003FF8B4);
         switch (kind) {
         case 6:
             se = 0x2B28;

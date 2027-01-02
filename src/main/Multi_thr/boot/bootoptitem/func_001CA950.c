@@ -5,7 +5,7 @@
 #include "each.h"
 
 int UtilStrCpyL();
-s32 func_001EA410();
+s32 wrapPrintf();
 
 s8 *getopt_str2(s8 *arg, s8 *buf) {
     s32 n;
@@ -18,7 +18,7 @@ s8 *getopt_str2(s8 *arg, s8 *buf) {
         n--;
         n += UtilStrCpyL(buf + n, EACH("master.xu", "master.xe", "master.xu", "master.xj", "master.eu", "daily.sun", "daily.sun") "/", 0xFF - n);
         buf[n] = 0;
-        func_001EA410("bootoptitem.c:158> set default data path: %s\n", buf);
+        wrapPrintf("bootoptitem.c:158> set default data path: %s\n", buf);
     } else {
         *p = 0;
     }

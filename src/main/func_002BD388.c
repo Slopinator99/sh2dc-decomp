@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 -fno-gcse */
+/* scfNextDay: a name of ours, the original name is not known */
 #include "version.h"
 #include "scf_2001.h"
 typedef struct { unsigned char stat, second, minute, hour, pad, day, month, year; } T;
 extern char scf_days[];
-void func_002BD388(T *c)
+void scfNextDay(T *c)
 {
     char days[12];
 

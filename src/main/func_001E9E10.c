@@ -1,6 +1,7 @@
 /* CFLAGS: -O4,p */
-void func_001E9F50(void);
-void func_001E9E10(void)
+/* shThreadCreate: a name of ours, the original name is not known */
+void shThreadCreateMain(void);
+void shThreadCreate(void)
 {
-    func_001E9F50();
+    shThreadCreateMain();
 }

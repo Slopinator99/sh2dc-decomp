@@ -1,5 +1,6 @@
+/* mapAlwaysZero: a name of ours, the original name is not known */
 extern int D_003997B4;
 
-int func_00243080(void) {
+int mapAlwaysZero(void) {
     return D_003997B4;
 }

@@ -1,8 +1,9 @@
+/* Dust00_Object_Initialize: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Initialize (src/Effect2/hh_class_dust_00.c, beta debug symbols, exact) */
 #include "types.h"
 
 s32 rand();
-s32 func_00248F70(s8 *arg0, s8 *arg1)
+s32 Dust00_Object_Initialize(s8 *arg0, s8 *arg1)
 {
   float new_var;
   float new_var2;

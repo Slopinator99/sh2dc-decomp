@@ -2,7 +2,7 @@
 extern char D_00E754B0[];
 extern char D_002D4AA0[];
 extern char D_002D60B0[];
-int func_0013D370();
+int emptyStub13D4();
 int sh2gfw_init_GSPACKMAN();
 int sh2gfw_setREF_gsctl();
 int sh2gfw_setEND_gsctl();
@@ -28,5 +28,5 @@ void all_Frame_Buffer_Clear(void) {
     d1cSend(r10);
     d1sSync(0, -1);
     shDBG_font_init();
-    func_0013D370();
+    emptyStub13D4();
 }

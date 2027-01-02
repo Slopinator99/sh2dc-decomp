@@ -1,10 +1,11 @@
+/* enemyCheckSightLine: a name of ours, the original name is not known */
 #include "types.h"
 #include "enemy_work.h"
 
 
 void enCheckHitEyes2(EnLOCAL_DATA *, f32 *, f32 *);
 
-void func_00149050(EnLOCAL_DATA *arg0, register f32 *arg1, register f32 *arg2) {
+void enemyCheckSightLine(EnLOCAL_DATA *arg0, register f32 *arg1, register f32 *arg2) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     register f32 *p;

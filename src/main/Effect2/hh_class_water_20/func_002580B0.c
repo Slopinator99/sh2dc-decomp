@@ -1,3 +1,4 @@
+/* Water20_Object_Motion_00: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Motion_00 (src/Effect2/hh_class_water_20.c, beta debug symbols, exact) */
 #include "types.h"
 #include "Effect2/hh_class_water_20.h"
@@ -15,7 +16,7 @@ extern f32 D_0039C748[];
 extern Key D_0039C750[];
 
 #pragma usefloatacc on
-u32 func_002580B0(HH_Object_Water_20 *a, ImpactQueue_Element *def) {
+u32 Water20_Object_Motion_00(HH_Object_Water_20 *a, ImpactQueue_Element *def) {
     f32 a0;
     f32 b1;
     f32 a1;

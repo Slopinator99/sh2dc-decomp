@@ -1,6 +1,7 @@
+/* memAlign64End: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_00288810(s32 arg0, s32 arg1, s32 arg2)
+s32 memAlign64End(s32 arg0, s32 arg1, s32 arg2)
 {
   s32 temp_v0;
   s32 var_a0;

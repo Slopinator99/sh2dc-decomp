@@ -4,7 +4,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef union Q { u8 b[16]; u16 h[8]; s32 w[4]; u32 u[4]; u128 q; } Q; typedef struct { s8 p[0x20]; Q *x20[0x148]; u8 x540[4]; u8 x544[0x44C]; s32 x990; s8 p994[0x7C]; Q *xA10, *xA14; s16 xA18, xA1A; s32 pA1C; Q *xA20[4]; } Bm;
-s32 TransFormTileNo(u16); void sh2gfw_SemiTrans_GeomPacket(Q *, s32, Q *, Q **); void func_001EA410(s8 *);
+s32 TransFormTileNo(u16); void sh2gfw_SemiTrans_GeomPacket(Q *, s32, Q *, Q **); void wrapPrintf(s8 *);
 s32 sh2gfw_packet_Poly_SemiTrans(Bm *pB, Q *bp) {
     s32 i;
     s32 j;
@@ -78,7 +78,7 @@ s32 sh2gfw_packet_Poly_SemiTrans(Bm *pB, Q *bp) {
         pB->xA14 = b2;
     }
     if ((s32)hd.p - (s32)bp >= 0x200000) {
-        func_001EA410((s8 *)"Hantoumei_Over!\n");
+        wrapPrintf((s8 *)"Hantoumei_Over!\n");
     }
     return hd.p - bp;
 }

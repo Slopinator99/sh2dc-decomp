@@ -3,17 +3,17 @@
 #include "version.h"
 /* Port of gz_ryf 01F26700. */
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void func_1B69D0();
+void evDrawCursorFade();
 void EvSubPictureFilter();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -23,7 +23,7 @@ extern volatile u32 D_11377B8;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-s32 func_1EC130();
+s32 gameGetReadBuffer();
 void FcRead();
 void EvSubPictureInit();
 s32 fsSync();
@@ -51,8 +51,8 @@ s32 func_01F27850(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x4E21);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x4E21);
         ST(0x1B);
     case 0x1B:
         if (PlayerEventAnimeSuccessFrame() == 0) {
@@ -60,9 +60,9 @@ s32 func_01F27850(void) {
         }
         shCharacterAnimePause(PL);
         ScreenEffectFadeStart(1, 0.0f);
-        FcRead(&D_3D2DF8, func_1EC130());
+        FcRead(&D_3D2DF8, gameGetReadBuffer());
         s = (FcGetFileSize(&D_3D2DF8) + 0x7FF) & ~0x7FF;
-        { s32 b = func_1EC130(); D_11444C0 = b + s; }
+        { s32 b = gameGetReadBuffer(); D_11444C0 = b + s; }
         FcRead(&D_3D2E00, D_11444C0);
         D_01F2E9D8 = D_11444C0 + ((FcGetFileSize(&D_3D2E00) + 0x7FF) & ~0x7FF);
         FcRead(&D_3D2E08, D_01F2E9D8);
@@ -128,7 +128,7 @@ s32 func_01F27850(void) {
         break;
     case 0xD:
         layer_adr |= 4;
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }

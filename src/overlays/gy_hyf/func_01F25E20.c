@@ -6,8 +6,8 @@ extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 int EvSubItemGet(int, int);
-s32 func_11FF20();
-s32 func_1B57F0();
+s32 playerSetEventFlag4000();
+s32 evMessageStep();
 
 s32 func_01F25E20(void) {
     s32 temp_v1;
@@ -15,12 +15,12 @@ s32 func_01F25E20(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(D_3FF780, 1);
+        playerSetEventFlag4000(D_3FF780, 1);
         D_1137720 = 0xA;
         ev_s_step = 0;
         
     case 10:
-        if (func_1B57F0(0xC) != 0) {
+        if (evMessageStep(0xC) != 0) {
             D_1137720 = 9;
             ev_s_step = 0;
         }
@@ -32,7 +32,7 @@ s32 func_01F25E20(void) {
         }
         break;
     case 13:
-        func_11FF20(D_3FF780, 0);
+        playerSetEventFlag4000(D_3FF780, 0);
         return 1;
     }
     return 0;

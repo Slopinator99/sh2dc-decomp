@@ -22,9 +22,9 @@ extern volatile s32 D_01F2EA28, D_01F2EA18, D_01F2E1C4, D_01F2E1F4;
 extern f32 D_12361F4, D_1137BAC;
 extern Q16 D_01F2E220, D_01F2E230, D_01F2E240;
 extern s32 D_3D2B08, D_01F2E100, D_3D2B38, D_01F2E1C0, D_01F2E1F0;
-void func_1ED6B0();
-void func_11FF20();
-void func_2794A0();
+void gameWaitLoadAll();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
 void EvSubMovieReady();
 s32 EvSubMovieStart();
 s32 movieGetLastExitStatus();
@@ -32,16 +32,16 @@ void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
 void EvSubMovieEnd();
 void ScreenEffectFadeStart(s32, f32);
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable();
 void vcReturnPreAutoCamWork();
 s32 CharaWorkCreate();
-void func_19AFA0();
-void func_242FD0();
-void func_242FF0();
+void shSdBgmRequest();
+void mapSetOption0();
+void mapSetOption1();
 
 s32 func_01F26530(void) {
     s32 show;
@@ -58,13 +58,13 @@ s32 func_01F26530(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        func_1ED6B0(1, 0);
+        gameWaitLoadAll(1, 0);
         D_10F6B90 = 0;
         D_11377F0 |= 0x2000;
         D_01F2E1C4 = D_01F2EA28;
         D_01F2E1F4 = D_01F2EA18;
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         ST(0x28);
         break;
     case 0x28:
@@ -89,13 +89,13 @@ s32 func_01F26530(void) {
         EvSubMovieEnd();
         ScreenEffectFadeStart(9, 0.5f);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x17);
     case 0x17:
         show = 1;
         r = DramaDemoMain(&D_01F2E1C0);
         EvSubMovieReady(&D_3D2B38, 0, 0);
-        if (!((D_1144FB8 >> 9) & 1) && func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (!((D_1144FB8 >> 9) & 1) && shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             show = 0;
             ST(0xD);
         }
@@ -134,8 +134,8 @@ s32 func_01F26530(void) {
         CharaDataDeleteOne(0x103);
         CharaDataDeleteOne(0x106);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
-        func_11FF20(PL, 0);
+        playerSetEventFlag2000(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         D_11377B0 |= 0x8000;
@@ -145,7 +145,7 @@ s32 func_01F26530(void) {
         s = &D_01F2E230;
         *(p30 = &q30) = *s;
         CharaWorkCreate(0x105, 0, p30, p40, 0);
-        func_19AFA0(0xB);
+        shSdBgmRequest(0xB);
         D_1137870 |= V2001(0x40000, 0x20000000);
         V2001(D_113786C |= 2, D_113785C |= 4096);
         D_1137870 |= V2001(0x80000, 0x40000000);
@@ -155,8 +155,8 @@ s32 func_01F26530(void) {
         return 1;
     }
     if (show != 0) {
-        func_242FD0(0x30002);
-        func_242FF0(0x30012);
+        mapSetOption0(0x30002);
+        mapSetOption1(0x30012);
     }
     return 0;
 }

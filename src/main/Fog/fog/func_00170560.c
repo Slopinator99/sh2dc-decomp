@@ -26,11 +26,11 @@ void fogSetAreaEnvironment(void);
 void spkDmaWaittoSPR(void);
 void spkDmaWaitfromSPR(void);
 void spkDmatoSPR(void);
-void func_00177370(void);
+void spkDmaStartToSPR(void);
 void shGetDT(void);
 void fogMoveParticle2(void);
-void func_002A9918(void);
-void func_002A9A58(void);
+void SyncDCache(void);
+void InvalidDCache(void);
 asm void fogMoveParticle(void) {
     addiu $sp, $sp, -96
     sq $ra, 0x50($sp)
@@ -109,7 +109,7 @@ asm void fogMoveParticle(void) {
     .word 0x24444C10 /* addiu $a0, $v0, %lo(D_005B4C10) */
     la $v0, D_005B4C10
     addiu $a1, $v0, 0x800
-    jal func_002A9918
+    jal SyncDCache
     nop
     .word 0x3C02005B /* lui $v0, %hi(D_005B4C10) */
     .word 0x24464C10 /* addiu $a2, $v0, %lo(D_005B4C10) */
@@ -146,7 +146,7 @@ asm void fogMoveParticle(void) {
     sll $v1, $v1, 6
     la $v0, D_005B5410
     addu $a1, $v0, $v1
-    jal func_002A9918
+    jal SyncDCache
     nop
     .word 0x3C01005C /* lui $at, %hi(D_005BA3E6) */
     .word 0x8422A3E6 /* lh $v0, %lo(D_005BA3E6)($at) */
@@ -313,13 +313,13 @@ asm void fogMoveParticle(void) {
     .word 0x24444C10 /* addiu $a0, $v0, %lo(D_005B4C10) */
     la $v0, D_005B4C10
     addiu $a1, $v0, 0x800
-    jal func_002A9A58
+    jal InvalidDCache
     nop
     .word 0x3C02005B /* lui $v0, %hi(D_005B4C10) */
     .word 0x24464C10 /* addiu $a2, $v0, %lo(D_005B4C10) */
     addiu $a0, $zero, 0x80
     addiu $a1, $zero, 0x800
-    jal func_00177370
+    jal spkDmaStartToSPR
     nop
     lui $v0, (0x70000800 >> 16)
     ori $a1, $v0, (0x70003FF0 & 0xFFFF)

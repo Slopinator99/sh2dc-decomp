@@ -66,13 +66,13 @@ void shCharacterSetEnemyARMLow();
 void shCharacterSetHumanMRYLow();
 void shCharacterSetHumanMXXLow();
 void shCharacterSetHumanRPJMSLow();
-void func_0023C6C0();
+void charaSetDummyMain();
 void shCharacterSetHumanBOTLow();
 void shCharacterSetHumanINULow();
 void shCharacterSetEnemyTY23Low();
 extern char d[];
 extern unsigned char pad[32][2];
-s32 func_00279BA0();
+s32 playerSetWeapon();
 
 void shCharacterSetHandler(SubCharacter *scp) {
     s16 temp_v1;
@@ -182,11 +182,11 @@ void shCharacterSetHandler(SubCharacter *scp) {
         switch (temp_a1) {
         case 8:
             if (temp_v1 & 0x20) {
-                func_0023C6C0(scp);
+                charaSetDummyMain(scp);
                 return;
             }
             shCharacterSetWeaponLow(scp);
-            func_00279BA0(scp->kind & 0xF);
+            playerSetWeapon(scp->kind & 0xF);
             return;
         case 4:
             switch (temp_v1) {

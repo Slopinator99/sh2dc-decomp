@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __pack_d: a name of ours, the original name is not known */
 #include "types.h"
 
 #define NO_DENORMALS
@@ -36,14 +37,14 @@ typedef union
 INLINE static int isnan (fp_number_type * x) { return x->class == CLASS_SNAN || x->class == CLASS_QNAN; }
 INLINE static int isinf (fp_number_type * x) { return x->class == CLASS_INFINITY; }
 INLINE static int iszero (fp_number_type * x) { return x->class == CLASS_ZERO; }
-void func_002C0688(FLO_union_type *src, fp_number_type *dst);           /* __unpack_d */
-FLO_type func_002C0558(fp_number_type *src);                            /* __pack_d */
-fp_number_type *func_002C0728(fp_number_type *, fp_number_type *, fp_number_type *); /* _fpadd_parts */
-CMPtype func_002C0E38(fp_number_type *a, fp_number_type *b);            /* __fpcmp_parts */
-#define unpack_d func_002C0688
-#define pack_d func_002C0558
-#define _fpadd_parts func_002C0728
-#define __fpcmp_parts func_002C0E38
+void __unpack_d(FLO_union_type *src, fp_number_type *dst);           /* __unpack_d */
+FLO_type __pack_d(fp_number_type *src);                            /* __pack_d */
+fp_number_type *_fpadd_parts_d(fp_number_type *, fp_number_type *, fp_number_type *); /* _fpadd_parts */
+CMPtype __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);            /* __fpcmp_parts */
+#define unpack_d __unpack_d
+#define pack_d __pack_d
+#define _fpadd_parts _fpadd_parts_d
+#define __fpcmp_parts __fpcmp_parts_d
 
 #define FRAC_NBITS 64
 #define GARDMASK 0xff
@@ -59,7 +60,7 @@ extern const fp_number_type D_01F25400; /* __thenan_df */
 INLINE static fp_number_type * nan (void) { return (fp_number_type *) (& D_01F25400); }
 
 /* fp-bit.c pack_d */
-FLO_type func_002C0558(fp_number_type *  src)
+FLO_type __pack_d(fp_number_type *  src)
 {
   FLO_union_bits dst;
   fractype fraction = src->fraction.ll;	/* wasn't unsigned before? */

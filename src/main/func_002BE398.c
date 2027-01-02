@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --orig-nops --orig-fdiv -Wa,-mips4 */
+/* sceVu0ViewScreenMatrix (libvu0): named after the public Sony SDK function that does the same */
 #include "types.h"
 
 typedef union { f64 value; struct { u32 lsw; u32 msw; } parts; } ieee_double_shape_type;
@@ -23,5 +24,5 @@ f32 fabsf(f32);  /* fabsf */
 f32 floorf(f32);  /* floorf */
 f32 scalbnf(f32, s32);  /* scalbnf */
 #define FDIV(a,b) ((a)/(b))
-typedef float FM[4][4]; void func_002BDEB0(FM); void func_002BDBB8(FM, FM, FM);
-void func_002BE398(FM m, float scrz, float ax, float ay, float cx, float cy, float zmin, float zmax, float nearz, float farz) { FM mt; float az, cz; cz = FDIV(-zmax * nearz + zmin * farz, -nearz + farz); az = FDIV(farz * nearz * (-zmin + zmax), -nearz + farz); func_002BDEB0(m); m[0][0] = scrz; m[1][1] = scrz; m[2][2] = 0.0f; m[3][3] = 0.0f; m[3][2] = 1.0f; m[2][3] = 1.0f; func_002BDEB0(mt); mt[0][0] = ax; mt[1][1] = ay; mt[2][2] = az; mt[3][0] = cx; mt[3][1] = cy; mt[3][2] = cz; func_002BDBB8(m, mt, m); }
+typedef float FM[4][4]; void sceVu0UnitMatrix(FM); void sceVu0MulMatrix(FM, FM, FM);
+void sceVu0ViewScreenMatrix(FM m, float scrz, float ax, float ay, float cx, float cy, float zmin, float zmax, float nearz, float farz) { FM mt; float az, cz; cz = FDIV(-zmax * nearz + zmin * farz, -nearz + farz); az = FDIV(farz * nearz * (-zmin + zmax), -nearz + farz); sceVu0UnitMatrix(m); m[0][0] = scrz; m[1][1] = scrz; m[2][2] = 0.0f; m[3][3] = 0.0f; m[3][2] = 1.0f; m[2][3] = 1.0f; sceVu0UnitMatrix(mt); mt[0][0] = ax; mt[1][1] = ay; mt[2][2] = az; mt[3][0] = cx; mt[3][1] = cy; mt[3][2] = cz; sceVu0MulMatrix(m, mt, m); }

@@ -1,4 +1,5 @@
-asm void func_0023C820(void) {
+/* sd3dMixStereo: a name of ours, the original name is not known */
+asm void sd3dMixStereo(void) {
     addiu $sp, $sp, -0x10
     daddu $t4, $a0, $zero
     sd $s7, 0x0($sp)

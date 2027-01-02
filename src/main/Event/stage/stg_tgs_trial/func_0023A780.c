@@ -2,15 +2,15 @@
 #include "version.h"
 #pragma fast_fptosi on
 /* EvProgDoctorMemo1st (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int func_0011FF20();
-int func_002794A0();
+int playerSetEventFlag4000();
+int playerRequestEventAnime();
 int EvSubFileLoadAndFadeOut();
 int EvSubPictureStart();
 int EvSubPictureDisplayOnly();
 int EvSubPictureFilter();
-int func_001B69D0();
-int func_001D1100();
-int func_001B57F0();
+int evDrawCursorFade();
+int shPadGetTrigger();
+int evMessageStep();
 int EvSubItemGet();
 int ScreenEffectFadeCheck();
 float shGetDT(void);
@@ -50,9 +50,9 @@ int EvProgDoctorMemo1st(void) {
 
     switch (D_01137720) {
     case 0:
-        func_0011FF20(D_003FF780, 1);
-        func_002794A0(0x65);
-        if (func_001B57F0(0) != 0) {
+        playerSetEventFlag4000(D_003FF780, 1);
+        playerRequestEventAnime(0x65);
+        if (evMessageStep(0) != 0) {
             if (D_01137710 != 0) {
                 D_01137708 = 0;
                 D_01137720 = 0xD;
@@ -108,14 +108,14 @@ int EvProgDoctorMemo1st(void) {
         if (D_01137720 == 7) {
             EvSubPictureFilter();
         }
-        func_001B69D0();
+        evDrawCursorFade();
         if (D_01137720 == 8) {
-            if (func_001D1100(0, 0x10000000000000LL) != 0) {
+            if (shPadGetTrigger(0, 0x10000000000000LL) != 0) {
                 D_01137720 = 7;
                 ev_s_step = 0;
             }
         } else if (D_01137720 == 7) {
-            if (func_001B57F0(1) != 0) {
+            if (evMessageStep(1) != 0) {
                 D_01137720 = 9;
                 ev_s_step = 0;
                 D_01137700 = 0.0f;
@@ -131,7 +131,7 @@ int EvProgDoctorMemo1st(void) {
     case 10:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_001B69D0();
+        evDrawCursorFade();
         if (EvSubItemGet(V2001(0x23, 0x20), 0x16) != 0) {
             D_01137720 = 4;
             ev_s_step = 0;
@@ -140,14 +140,14 @@ int EvProgDoctorMemo1st(void) {
     case 4:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_001B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() != 0) {
             D_01137720 = 0xD;
             ev_s_step = 0;
         }
         break;
     case 13:
-        func_0011FF20(D_003FF780, 0);
+        playerSetEventFlag4000(D_003FF780, 0);
         return 1;
     }
     return 0;

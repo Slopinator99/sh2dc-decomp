@@ -1,9 +1,10 @@
+/* enARMSetAnime: a name of ours, the original name is not known */
 #include "enemy_work.h"
 extern char EnARMAnime[];
 int enAnimeSet();
 int enAnimeRestart();
 
-void func_00223AD0(int a0, int a1) {
+void enARMSetAnime(int a0, int a1) {
     int s0;
     int t1;
     int c1;

@@ -1,3 +1,4 @@
+/* enONICtrlMain20FE40: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct {
@@ -10,21 +11,21 @@ typedef struct {
     s8 c2;
 } EnLocal;
 extern s8 D_003745B0[];
-void func_00144D60(EnLocal *, s32);
-void func_0020FFB0(EnLocal *);
+void enemySetTargetHuman(EnLocal *, s32);
+void enONICtrlWait20FFB0(EnLocal *);
 s32 enReduceTimer(EnLocal *);
 s32 enGetMode(void);
 f32 shGetDT(void);
-void func_00213AF0(EnLocal *);
+void enONIExecAnime(EnLocal *);
 void enMoveExec(EnLocal *);
 
-void func_0020FE40(EnLocal *dp) {
+void enONICtrlMain20FE40(EnLocal *dp) {
     s8 i;
 
-    func_00144D60(dp, 0);
+    enemySetTargetHuman(dp, 0);
     switch (dp->st) {
     case 0:
-        func_0020FFB0(dp);
+        enONICtrlWait20FFB0(dp);
         break;
     case 4:
         i = dp->sub;
@@ -45,6 +46,6 @@ void func_0020FE40(EnLocal *dp) {
             dp->f50 = dp->f54;
         }
     }
-    func_00213AF0(dp);
+    enONIExecAnime(dp);
     enMoveExec(dp);
 }

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+/* mapDebugAlwaysZero: a name of ours, the original name is not known */
 /* src/DBG/dbsw_map.c (beta debug symbols): the whole file.
    The helpers are static: the last function keeps $a1 live across the calls to them. */
-static int func_002431D0(int n) { return 0; }
+static int mapDebugAlwaysZero(int n) { return 0; }
 
 /* printR_mapblock */
 static void printR_mapblock(void) {}
@@ -24,7 +25,7 @@ static void init_map(int n) {
     default:
         return;
     }
-    func_002431D0(n);
+    mapDebugAlwaysZero(n);
 }
 
 void dbSwitchMapPrint(void) {
@@ -32,27 +33,27 @@ void dbSwitchMapPrint(void) {
     for (i = 0; i < 32; i++) {
         switch (i) {
         case 0:
-            if (func_002431D0(i)) {
+            if (mapDebugAlwaysZero(i)) {
                 printR_mapblock();
             }
             break;
         case 10:
-            if (func_002431D0(i)) {
+            if (mapDebugAlwaysZero(i)) {
                 init_map(0);
             }
             break;
         case 12:
-            if (func_002431D0(i)) {
+            if (mapDebugAlwaysZero(i)) {
                 init_map(1);
             }
             break;
         case 14:
-            if (func_002431D0(i)) {
+            if (mapDebugAlwaysZero(i)) {
                 init_map(2);
             }
             break;
         case 16:
-            if (func_002431D0(i)) {
+            if (mapDebugAlwaysZero(i)) {
                 init_map(3);
             }
             break;

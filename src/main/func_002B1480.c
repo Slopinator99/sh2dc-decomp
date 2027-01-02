@@ -1,4 +1,5 @@
-asm void func_002B1480(void) {
+/* PutTLBEntry (kernel): named after the public Sony SDK function that does the same */
+asm void PutTLBEntry(void) {
     addiu $v1, $zero, 0x55
     syscall 0
     jr $ra

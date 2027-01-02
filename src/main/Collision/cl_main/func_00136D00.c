@@ -19,8 +19,8 @@ typedef struct {
 extern WallHit D_004C5EC0[];
 void clAddWallCollectVector(f32 *, f32 *, s32 *);
 void clCalcPlaneEquation(s32, f32 *);
-s32 func_002C1058(s32);
-s32 func_002C1DF0(f32);
+s32 dptoli(s32);
+s32 fptodp(f32);
 f32 shAngleRegulate(f32);
 f32 shAtan2(f32, f32);
 f32 shGetFPS(void);
@@ -85,7 +85,7 @@ s32 clMakeWallHitCollectVector(SubCharacter *o, f32 *out, f32 angle, s32 *flag, 
             }
         }
         if (o->status & 0x10000) {
-            o->colis_fall_timer = func_002C1058(func_002C1DF0(shGetFPS()));
+            o->colis_fall_timer = dptoli(fptodp(shGetFPS()));
         }
         if (o->colis_fall_timer != 0) {
             for (i = 0; i < n; i++) {

@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceDmaRestart (libdma): named after the public Sony SDK function that does the same */
 #include "version.h"
-int func_002A7458(unsigned *a0, int a1) {
+int sceDmaRestart(unsigned *a0, int a1) {
     unsigned v = *a0;
 
     *a0 = V2001(a1, (int)v & -257);

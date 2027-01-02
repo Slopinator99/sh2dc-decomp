@@ -1,11 +1,12 @@
 /* CFLAGS: -O1,p */
+/* playerTurnToTarget: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 
 float shAngleRegulate(float);
 extern float D_003FFD10;
 
-void func_00113EC0(SubCharacter *p) {
+void playerTurnToTarget(SubCharacter *p) {
     f32 a;
     f32 r;
     f32 z;

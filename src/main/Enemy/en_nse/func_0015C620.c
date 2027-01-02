@@ -5,26 +5,26 @@
 typedef void (*FN)(s8 *);
 typedef struct { FN f[8]; } TB;
 extern TB D_002D3990;
-void func_00144D60(EnLOCAL_DATA *, s32);
+void enemySetTargetHuman(EnLOCAL_DATA *, s32);
 void enNSEAnimeExec(EnLOCAL_DATA *);
 void enMoveExec(EnLOCAL_DATA *);
 s32 enCheckSleepIn(EnLOCAL_DATA *);
 s32 enGetMode(void);
-void func_0015E120(EnLOCAL_DATA *, s32);
+void enNSESetAnime(EnLOCAL_DATA *, s32);
 void enSleepIn(EnLOCAL_DATA *);
 void enNSESoundSigns(EnLOCAL_DATA *);
 
 void enNSECtrlAutomatic(s8 *dp) {
     TB t = D_002D3990;
 
-    func_00144D60((EnLOCAL_DATA *)dp, 0);
+    enemySetTargetHuman((EnLOCAL_DATA *)dp, 0);
     t.f[dp[2]](dp);
     enNSEAnimeExec((EnLOCAL_DATA *)dp);
     enMoveExec((EnLOCAL_DATA *)dp);
     if (dp[2] < 7) {
         if (enCheckSleepIn((EnLOCAL_DATA *)dp) != 0) {
             if (dp[2] == 6 && enGetMode() == 0) {
-                func_0015E120((EnLOCAL_DATA *)dp, dp[6] + 0x1A);
+                enNSESetAnime((EnLOCAL_DATA *)dp, dp[6] + 0x1A);
                 *(s32 *)((s8 *)((EnLOCAL_DATA *)dp)->scp + 0x16C) = 0;
                 *(s32 *)((s8 *)((EnLOCAL_DATA *)dp)->scp + 0x164) = 0;
                 dp[2] = 7;

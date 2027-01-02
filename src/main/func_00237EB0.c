@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcCheckGameData: a name of ours, the original name is not known */
 /* Save data range check (1 = invalid); placed by address in src/MC/mc_menu.c */
 #include "version.h"
 typedef struct {
@@ -51,7 +52,7 @@ extern int D_011F3330;
 extern SaveA D_011F3350;
 extern SaveB D_011F3890;
 
-int func_00237EB0(void) {
+int mcCheckGameData(void) {
     SaveA *a = &D_011F3350;
     SaveB *b = &D_011F3890;
 

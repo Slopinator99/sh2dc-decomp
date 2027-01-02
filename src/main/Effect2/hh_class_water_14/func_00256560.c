@@ -86,9 +86,9 @@ void HH_Class_WaterCommon_Area_Enable_Table_Clear(u32 *, u32);
 void HH_Class_WaterCommon_Area_Enable_Manager(u32 *, WaveArea_Infomeation *, u32, s32);
 f32 HH_MathWrapper_Sinf(f32);
 f32 HH_MathWrapper_Cosf(f32);
-void func_002BDDA8(f32 *, f32 *, f32 *);
-void func_002BDDC0(f32 *, f32 *, f32 *);
-void func_00255910(HH_Object_Water_14 *);
+void sceVu0AddVector(f32 *, f32 *, f32 *);
+void sceVu0SubVector(f32 *, f32 *, f32 *);
+void Water14_ClearWaves(HH_Object_Water_14 *);
 u32 func_00255940(HH_Object_Water_14 *);
 void func_002559D0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
 u32 func_00255BE0(HH_Object_Water_14 *, f32 *, f32 *, u32, u32);
@@ -117,7 +117,7 @@ u32 HH_Class_Water_14(void *pBlock, ImpactQueue_Element *pElement) {
             break;
         }
     case 1:
-        func_00255910(pThis);
+        Water14_ClearWaves(pThis);
         rad_omega = 0.017453292f * D_0039C168 * pThis->Timer;
         if (rad_omega > 0.0f) {
             rad = fmodf(rad_omega, 6.2831855f);
@@ -199,7 +199,7 @@ u32 HH_Class_Water_14(void *pBlock, ImpactQueue_Element *pElement) {
             if (pThis->Area_Enable_Table[i] != 0) {
                 WaveArea_Infomeation *pArea_Info = &D_0039C010[i];
                 f32 world_location[4];
-                func_002BDDA8(world_location, pArea_Info->World_Location, pThis->Location_Defference);
+                sceVu0AddVector(world_location, pArea_Info->World_Location, pThis->Location_Defference);
                 HH_Class_WaterCommon_WaveArea_Calculator(pArea_Info, pThis->Wave_Info, 20, i);
                 func_00255BE0(pThis, pThis->pArea_Grid_Y_Value_Table[i], world_location,
                               pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
@@ -211,7 +211,7 @@ u32 HH_Class_Water_14(void *pBlock, ImpactQueue_Element *pElement) {
             V4 add_vec;
             add_vec = D_011F6720;
             add_vec.v[1] = 10.666667f / D_0039C1D8;
-            func_002BDDC0(pThis->Location_Defference, pThis->Location_Defference, add_vec.v);
+            sceVu0SubVector(pThis->Location_Defference, pThis->Location_Defference, add_vec.v);
             if (pThis->Location_Defference[1] <= 0.0f) {
                 D_011377EC |= 0x400000;
             }

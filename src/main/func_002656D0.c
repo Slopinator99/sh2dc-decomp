@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* listAddTail: a name of ours, the original name is not known */
 typedef struct Node {
     char pad0[8];
     struct Node *prev;  /* 0x08 */
@@ -10,7 +11,7 @@ typedef struct {
     Node *tail;         /* 0x14 */
 } List;
 
-void func_002656D0(List *l, Node *n) {
+void listAddTail(List *l, Node *n) {
     register Node *t;
 
     if (l != 0 && n != 0) {

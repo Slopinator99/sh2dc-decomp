@@ -1,1 +1,2 @@
-int func_0011DF90(void) { return 0; }
+/* enemyAlwaysZero: a name of ours, the original name is not known */
+int enemyAlwaysZero(void) { return 0; }

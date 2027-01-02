@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __umoddi3 (libgcc): named after the public library source */
 
 /* gcc 2.9 libgcc2.c with 32-bit words (W_TYPE_SIZE 32): DImode in two SImode halves */
 typedef int SItype __attribute__ ((mode (SI)));
@@ -266,7 +267,7 @@ __udivmoddi4 (UDItype n, UDItype d, UDItype *rp)
 }
 
 /* libgcc2.c __umoddi3 */
-UDItype func_002C0018(UDItype u, UDItype v)
+UDItype __umoddi3(UDItype u, UDItype v)
 {
   UDItype w;
 

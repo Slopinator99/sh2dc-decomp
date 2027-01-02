@@ -29,24 +29,24 @@ void fontClear();
 void fontMessageNum();
 int fontGetStatus();
 int fsSync();
-int func_001D1100(int, u64);
-char * func_001EC130();
+int shPadGetTrigger(int, u64);
+char * gameGetReadBuffer();
 void ScreenEffectFadeStart(int type, float time);
 int ScreenEffectFadeCheck();
 int FcRead();
 extern int D_003FF780;
 extern int ev_s_step;
 extern char D_011C1E80[];
-s32 func_0011FF20();
-s32 func_001B69D0();
+s32 playerSetEventFlag4000();
+s32 evDrawCursorFade();
 
 s32 EvSubPictureDisplay(fsFileIndex *file, s32 msg) {
     switch (ev_s_step) {
     case 0:
-        FcRead(file, func_001EC130());
+        FcRead(file, gameGetReadBuffer());
         ScreenEffectFadeStart(1, 0.0f);
         EvSubPictureInit();
-        func_0011FF20(D_003FF780, 1);
+        playerSetEventFlag4000(D_003FF780, 1);
         ev_s_step = 4;
         break;
     case 4:
@@ -58,7 +58,7 @@ s32 EvSubPictureDisplay(fsFileIndex *file, s32 msg) {
     case 7:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_001B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() != 0) {
             ev_s_step = 2;
         }
@@ -66,8 +66,8 @@ s32 EvSubPictureDisplay(fsFileIndex *file, s32 msg) {
     case 2:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_001B69D0();
-        if ((func_001D1100(0, 0x100000ULL << 32) != 0) || (func_001D1100(0, 0x200000ULL << 32) != 0)) {
+        evDrawCursorFade();
+        if ((shPadGetTrigger(0, 0x100000ULL << 32) != 0) || (shPadGetTrigger(0, 0x200000ULL << 32) != 0)) {
             fontMessageNum(D_011C1E80, msg & 0xFFFF);
             ev_s_step = 3;
         }
@@ -76,7 +76,7 @@ s32 EvSubPictureDisplay(fsFileIndex *file, s32 msg) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
-        func_001B69D0();
+        evDrawCursorFade();
         if (fontGetStatus() == -2) {
             fontClear();
             ScreenEffectFadeStart(2, 0.0f);
@@ -86,13 +86,13 @@ s32 EvSubPictureDisplay(fsFileIndex *file, s32 msg) {
     case 6:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_001B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() != 0) {
             ev_s_step = 0xB;
         }
         break;
     case 11:
-        func_0011FF20(D_003FF780, 0);
+        playerSetEventFlag4000(D_003FF780, 0);
         ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }

@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* shadowDrawModels: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
 #define NULL ((void *)0)
-s32 func_00192960();
+s32 shadowMakeRefTags();
 s32 sh2shd_make_reftag_pool_char_p_maria();
 s32 sh2shd_add_char_to_kick_packet();
 s32 check_self_spot();
@@ -25,7 +26,7 @@ extern ShdObj *D_011367FC[];
 extern s32 D_0113684C;
 extern s32 D_01136854;
 
-void func_001ABDB0(void) {
+void shadowDrawModels(void) {
     s32 i;
     ShdObj **pp;
     ShdObj *o;
@@ -58,7 +59,7 @@ void func_001ABDB0(void) {
                         sh2shd_del_jms_head(o2->id, o2->arg);
                         break;
                     }
-                    func_00192960(*pp, &D_0113684C, (*pp)->f80);
+                    shadowMakeRefTags(*pp, &D_0113684C, (*pp)->f80);
                     sh2shd_add_char_to_kick_packet(*pp, &D_01136854);
                 }
             } else if ((id >= 0x800) && (id < V2001(0x80B, 0x809)) && (D_01136620 == 1)) {
@@ -66,7 +67,7 @@ void func_001ABDB0(void) {
                     o3 = *pp;
                     type = o3->type;
                     if (type == 6 || type == 8) {
-                        func_00192960(o3, &D_0113684C, o3->f80);
+                        shadowMakeRefTags(o3, &D_0113684C, o3->f80);
                         sh2shd_add_char_to_kick_packet(*pp, &D_01136854);
                     }
                 }
@@ -74,7 +75,7 @@ void func_001ABDB0(void) {
                 if (V2001(id == 0x105 || id == 0x10E, id == 0x105)) {
                     sh2shd_make_reftag_pool_char_p_maria(o, &D_0113684C, o->f80);
                 } else {
-                    func_00192960(o, &D_0113684C, o->f80);
+                    shadowMakeRefTags(o, &D_0113684C, o->f80);
                 }
                 sh2shd_add_char_to_kick_packet(*pp, &D_01136854);
             }

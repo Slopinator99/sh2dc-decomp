@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
+/* animeMatrixToAxis: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-void func_00101410();
+void animeNormalizeXYZ();
 static inline void outer(register f32 *b, register f32 *a, register f32 *d) {
     asm {
         .set noreorder
@@ -15,7 +16,7 @@ static inline void outer(register f32 *b, register f32 *a, register f32 *d) {
         .set reorder
     }
 }
-void func_00101120(f32 (*a)[4], f32 *r) {
+void animeMatrixToAxis(f32 (*a)[4], f32 *r) {
     f32 m[4][4];
     s32 k;
     f32 c[9];
@@ -94,5 +95,5 @@ void func_00101120(f32 (*a)[4], f32 *r) {
         break;
     }
     outer(v, u, w);
-    func_00101410(r, w);
+    animeNormalizeXYZ(r, w);
 }

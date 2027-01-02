@@ -26,8 +26,8 @@ int _loadBgMem_ClearRequest();
 int loadBgMem_SetRequest();
 int _loadBgMem_SyncLoadUnits();
 int loadBgMem_LoadRequest();
-s32 func_00285970(f32);
-void func_00285AE0();
+s32 bgBlocksAround(f32);
+void bgCharaGetWorkAddr();
 void setslot();
 void LoadBgCharaLoadSync();
 extern int D_003A8240;
@@ -35,8 +35,8 @@ extern int D_003A82A0;
 extern _loadBgMem_CacheCtrl D_003A81A8;
 
 void LoadBgCharaLoadSync(void) {
-    func_00285AE0();
-    setslot(func_00285970(250.0f));
+    bgCharaGetWorkAddr();
+    setslot(bgBlocksAround(250.0f));
     _loadBgMem_ClearRequest(D_003A82A0);
     loadBgMem_SetRequest(D_003A82A0, &D_003A8240);
     _loadBgMem_SyncLoadUnits(D_003A82A0);

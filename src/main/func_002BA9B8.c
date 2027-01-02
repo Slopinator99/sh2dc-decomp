@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegSequenceHeader: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -14,6 +15,6 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
-extern u8 D_003B2200[], D_003B2240[]; void func_002B6620(MPEG_T);
-void func_002BA9B8(MPEG_P) { MPEG_LOCAL u32 v; c->xD4 = 0; v = func_002B6AE8(MPEG_A_ 32); V2001(c->x124 = v >> 20; c->x128 = (v >> 8) & 0xFFF;, mpeg_rate = v & 0xF; mpeg_aspect = (v >> 4) & 0xF; mpeg_x128 = (v >> 8) & 0xFFF; mpeg_x124 = v >> 20;) if (MPG(x128) > 0xAF0) func_002BA850(MPEG_A_ "vertical size > 2800"); v = func_002B6AE8(MPEG_A_ 30); V2001(c->x134 = v >> 12; c->x138 = (v >> 1) & 0x3FF;, mpeg_constrained = v & 1; mpeg_x138 = (v >> 1) & 0x3FF; mpeg_x134 = v >> 12;) if ((MPG(x840) = func_002B6AE8(MPEG_A_ 1))) { func_002B6620(MPEG_A); func_002B65F0(MPEG_A_ 0x50000000); func_002B6620(MPEG_A); } else func_002BAE68(MPEG_A_ 0x50000000, D_003B2200); if ((MPG(x844) = func_002B6AE8(MPEG_A_ 1))) { func_002B6620(MPEG_A); func_002B65F0(MPEG_A_ 0x58000000); func_002B6620(MPEG_A); } else func_002BAE68(MPEG_A_ 0x58000000, D_003B2240); func_002B6EF8(MPEG_A); func_002BAAE0(MPEG_H); }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(MPEG_H); n = 0; } }
+extern u8 D_003B2200[], D_003B2240[]; void mpegIpuWait(MPEG_T);
+void mpegSequenceHeader(MPEG_P) { MPEG_LOCAL u32 v; c->xD4 = 0; v = mpegGetBits(MPEG_A_ 32); V2001(c->x124 = v >> 20; c->x128 = (v >> 8) & 0xFFF;, mpeg_rate = v & 0xF; mpeg_aspect = (v >> 4) & 0xF; mpeg_x128 = (v >> 8) & 0xFFF; mpeg_x124 = v >> 20;) if (MPG(x128) > 0xAF0) mpegError(MPEG_A_ "vertical size > 2800"); v = mpegGetBits(MPEG_A_ 30); V2001(c->x134 = v >> 12; c->x138 = (v >> 1) & 0x3FF;, mpeg_constrained = v & 1; mpeg_x138 = (v >> 1) & 0x3FF; mpeg_x134 = v >> 12;) if ((MPG(x840) = mpegGetBits(MPEG_A_ 1))) { mpegIpuWait(MPEG_A); mpegIpuCommand(MPEG_A_ 0x50000000); mpegIpuWait(MPEG_A); } else mpegLoadQuantMatrix(MPEG_A_ 0x50000000, D_003B2200); if ((MPG(x844) = mpegGetBits(MPEG_A_ 1))) { mpegIpuWait(MPEG_A); mpegIpuCommand(MPEG_A_ 0x58000000); mpegIpuWait(MPEG_A); } else mpegLoadQuantMatrix(MPEG_A_ 0x58000000, D_003B2240); mpegExtensions(MPEG_A); mpegAllocFrames(MPEG_H); }

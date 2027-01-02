@@ -6,8 +6,8 @@
 
 f32 shMulMatrix(void *, void *, void *);
 s32 HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(void *, f32 *, f32 *, f32 *, f32 *);
-void func_002BDCD0(void *, void *);
-f32 func_002BDE48(void *, void *);
+void sceVu0InversMatrix(void *, void *);
+f32 sceVu0CopyMatrix(void *, void *);
 extern f32 D_00E829E0[4][4];
 extern s32 D_00E82A20;
 extern s32 D_010F6CD0;
@@ -26,7 +26,7 @@ void EFCTTinyThreeDWorkFlame(u32 arg0, Arg1 *arg1) {
     s32 var_s1;
     s16 var_s2;
 
-    func_002BDE48(spE0, (s8 *)(&D_010F6CD0));
+    sceVu0CopyMatrix(spE0, (s8 *)(&D_010F6CD0));
     spE0[14] = 0.0f;
     spE0[13] = 0.0f;
     spE0[12] = 0.0f;
@@ -36,12 +36,12 @@ void EFCTTinyThreeDWorkFlame(u32 arg0, Arg1 *arg1) {
     spE0[5] = 1.0f;
     spE0[9] = 0.0f;
     spE0[6] = 0.0f;
-    func_002BDCD0(sp60, spE0);
+    sceVu0InversMatrix(sp60, spE0);
     vuTransMatrix(sp60, sp60, (s8 *)arg1 + 0x40);
     vuTransMatrix(sp60, sp60, (s8 *)arg1 + 0x20);
-    func_002BDE48(sp120, (s8 *)(&D_00E82A20));
+    sceVu0CopyMatrix(sp120, (s8 *)(&D_00E82A20));
     shMulMatrix(spA0, sp120, sp60);
-    func_002BDE48(sp1A0, D_00E829E0);
+    sceVu0CopyMatrix(sp1A0, D_00E829E0);
     shMulMatrix(sp1E0, (s8 *)(&D_010F6CD0), sp60);
     shMulMatrix(sp160, sp1A0, sp1E0);
     for (var_s0 = 0; var_s0 < arg0; var_s0 += 1) {

@@ -6,7 +6,7 @@
 #include "sh2_types.h"
 
 void shCharacterGetPartsMatrixForShadow(float *, unsigned short, unsigned short, unsigned int);
-void func_002BDB88(void *, void *, void *);
+void sceVu0ApplyMatrix(void *, void *, void *);
 extern s32 D_002DF850;
 void sh2shd_calc_light_position_for_self(s8 *arg0, u16 arg1, s32 arg2, JMS_SHADOW_ENV *arg3, f32 fparg0) {
     VuVec sp50;
@@ -30,7 +30,7 @@ void sh2shd_calc_light_position_for_self(s8 *arg0, u16 arg1, s32 arg2, JMS_SHADO
     sp70[5] = 0.0f;
     sp70[4] = 0.0f;
     sp70[1] = 0.0f;
-    func_002BDB88(sp60, sp70, sp60);
+    sceVu0ApplyMatrix(sp60, sp70, sp60);
     shCharacterGetPartsMatrixForShadow(sp70, arg1, arg2 & 0xFFFF, 3);
     sp70[13] = sp70[13] - fparg0;
     vuCopy(sp50, sp60);

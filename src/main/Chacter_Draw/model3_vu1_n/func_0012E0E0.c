@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 d1cSend();
-s32 func_001EA410();
+s32 wrapPrintf();
 extern s32 D_003B7CC0;
 extern s32 D_003B9E30;
 extern s32 D_00452570;
@@ -27,7 +27,7 @@ void Model3LoadMpg1(void) {
         ((Unk12E0E0 *)temp_s0)->x04 = &D_003B7CC0;
         ((Unk12E0E0 *)temp_s0)->x08 = 0x11000000;
         ((Unk12E0E0 *)temp_s0)->x0C = 0;
-        func_001EA410("Model3:MPG1: %x\n", D_003B9E30);
+        wrapPrintf("Model3:MPG1: %x\n", D_003B9E30);
         ((Unk12E0E0 *)temp_s0)->x10 = 0x70000000;
         ((Unk12E0E0 *)temp_s0)->x14 = 0;
         ((Unk12E0E0 *)temp_s0)->x18 = 0;

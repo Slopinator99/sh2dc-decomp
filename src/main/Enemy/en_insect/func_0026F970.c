@@ -7,8 +7,8 @@
 #include "sub_character.h"
 #include "enemy_work.h"
 
-EnLOCAL_DATA *func_001445C0(s32);
-void func_00144DA0(EnLOCAL_DATA *, f32, f32);
+EnLOCAL_DATA *enemyGetFreeWork(s32);
+void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32);
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
 s32 shRandI(void);
 void shRandV_Scale(f32 *, f32);
@@ -27,7 +27,7 @@ void enSetInsect(f32 *pos, s32 n) {
     vuCopy(D_0120E340, pos);
     D_0120E338 = 0;
     for (i = 0; i < n; i++) {
-        if ((p = func_001445C0(0xF)) == 0) {
+        if ((p = enemyGetFreeWork(0xF)) == 0) {
             return;
         }
         sub = enINSGetSubCharacter(p);
@@ -37,7 +37,7 @@ void enSetInsect(f32 *pos, s32 n) {
         p->scp = sub;
         sub->battle.status = 0;
         p->sslv = 0;
-        func_00144DA0(p, 1.0f, 1.0f);
+        enemySetMoveTarget(p, 1.0f, 1.0f);
         p->kind2 = 1;
         p->mlv = 4;
         p->slv = 0;

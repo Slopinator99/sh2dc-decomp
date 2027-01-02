@@ -1,12 +1,13 @@
 /* CFLAGS: -O2,p */
+/* WaterPool00_Motion: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 x, y, z; } Key; typedef struct { u8 p0[0x13]; u8 k; u8 k2; u8 n; u8 p16[2]; f32 t; s8 p1C[4]; f32 v20[4]; f32 v30[4]; } A;
 extern f32 D_003A6770[][4], D_003A6780[][4];
-extern f32 D_003A6790[][4]; extern f32 D_003A67C0[][4]; extern Key D_003A6800[]; void func_002BE6F0(f32 *, f32 *, f32 *, f32); void func_002BDD80(f32 *, f32 *, f32 *, f32);
+extern f32 D_003A6790[][4]; extern f32 D_003A67C0[][4]; extern Key D_003A6800[]; void sceVu0InterVectorXYZ(f32 *, f32 *, f32 *, f32); void sceVu0InterVector(f32 *, f32 *, f32 *, f32);
 #pragma usefloatacc on
-u32 func_00278A50(A *a) {
+u32 WaterPool00_Motion(A *a) {
     f32 *ss;
     f32 *se;
     f32 nx;
@@ -67,7 +68,7 @@ u32 func_00278A50(A *a) {
     }
     fa = s1 + nx * (ny - s1);
     fb = s2 + nx * (nz - s2);
-    func_002BE6F0(a->v30, re, rs, fa);
-    func_002BDD80(a->v20, se, ss, fb);
+    sceVu0InterVectorXYZ(a->v30, re, rs, fa);
+    sceVu0InterVector(a->v20, se, ss, fb);
     return 0;
 }

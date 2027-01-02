@@ -7,10 +7,10 @@ void FcRead();
 void fsSync();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
-s32 func_1D1100(s32, u64);
-s32 func_1B57F0();
+s32 shPadGetTrigger(s32, u64);
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 void CharaDataDeleteOne();
 void vcReturnPreAutoCamWork();
@@ -38,7 +38,7 @@ s32 func_01F259E0(void) {
         fsSync(0, -1);
         CharaDataLoadDemo(&D_01F263C0, 0);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         if ((*(volatile u32 *)0x011377BC >> 1) & 1) {
             ST(0x18);
         } else {
@@ -49,14 +49,14 @@ s32 func_01F259E0(void) {
         if (DramaDemoMain(&D_01F26360) == 0) {
             break;
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0xD);
         } else {
             ST(0xA);
         }
         break;
     case 0xA:
-        if (func_1B57F0(4) != 0) {
+        if (evMessageStep(4) != 0) {
             ST(0x18);
         }
         break;
@@ -74,7 +74,7 @@ s32 func_01F259E0(void) {
         CharaDataDeleteOne(0x103);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         return 1;
     }

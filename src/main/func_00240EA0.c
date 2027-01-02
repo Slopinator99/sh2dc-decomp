@@ -1,4 +1,5 @@
-asm void func_00240EA0(void) {
+/* sd3dCopyStereo: a name of ours, the original name is not known */
+asm void sd3dCopyStereo(void) {
     addiu $sp, $sp, -0x50
     daddu $v1, $a0, $zero
     sd $s7, 0x40($sp)

@@ -4,19 +4,19 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f; s8 p[0x2C]; } Mn; extern Mn D_00366B24[]; extern s32 D_0117FD08, D_0117FD10, D_0117FD28, D_0117FCF8; extern f32 D_00366D34, D_0117FD0C, D_0117FD14; extern u8 D_01236255, D_01236254;
-typedef struct { s32 a, b, c, d, e, f, g, h; } Sq; extern Sq db_watch_point; void titleDrawTitle(void); void func_001CE150(s32); f32 shGetDT(void); s32 func_001CC230(void); void shSdCall(s32, s32, s32, s32); s16 func_001CE920(s32); u8 titleGetRiddleLevelFromCursor(s32); s32 func_001CC6F0(u8); void titleBacktoMainMenuFromLevelMenu(void); f32 shCosF(f32); void SeCall(f32, s32, s32);
+typedef struct { s32 a, b, c, d, e, f, g, h; } Sq; extern Sq db_watch_point; void titleDrawTitle(void); void titleDrawLevelMenu(s32); f32 shGetDT(void); s32 titleMenuInput(void); void shSdCall(s32, s32, s32, s32); s16 titleGetCursorSprite(s32); u8 titleGetRiddleLevelFromCursor(s32); s32 titleLevelToSprite(u8); void titleBacktoMainMenuFromLevelMenu(void); f32 shCosF(f32); void SeCall(f32, s32, s32);
 static inline f32 gt(void) { return D_0117FD0C; }
 void titleRiddleSelect(void) {
     titleDrawTitle();
-    func_001CE150(1);
+    titleDrawLevelMenu(1);
     D_0117FD0C -= shGetDT();
-    switch (func_001CC230()) {
+    switch (titleMenuInput()) {
     case 0:
         break;
     case 1:
         D_0117FD0C = 60.0f;
         shSdCall(0x2710, 0, 0, 0);
-        D_00366B24[func_001CE920(D_0117FD08)].f = 0.0f;
+        D_00366B24[titleGetCursorSprite(D_0117FD08)].f = 0.0f;
         D_00366D34 = 0.0f;
         break;
     case 2:
@@ -36,7 +36,7 @@ void titleRiddleSelect(void) {
         D_00366D34 = 0.0f;
         D_0117FD28 = 4;
         D_01236255 = titleGetRiddleLevelFromCursor(D_0117FD08);
-        D_0117FD08 = func_001CC6F0(D_01236254);
+        D_0117FD08 = titleLevelToSprite(D_01236254);
         D_0117FD14 = 0.0f;
         D_0117FD0C = 60.0f;
         shSdCall(0x2713, 0, 0, 0);

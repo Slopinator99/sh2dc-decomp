@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 enCheckSpray(EnLOCAL_DATA *); s32 func_00145DC0(void); s32 enCheckCritical(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enAnimePause(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void enFlagResetCritical(EnLOCAL_DATA *); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); s32 enGetDamageMotion(EnLOCAL_DATA *); void func_00161570(EnLOCAL_DATA *, s32); void enSetBlur(void); void enFlagSetNoDamage(EnLOCAL_DATA *); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); s32 enGetMode(void); s32 enCheckDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *); s32 enReduceTimer(EnLOCAL_DATA *);
+s32 enCheckSpray(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); s32 enCheckCritical(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enAnimePause(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void enFlagResetCritical(EnLOCAL_DATA *); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); s32 enGetDamageMotion(EnLOCAL_DATA *); void enPAPSetAnime(EnLOCAL_DATA *, s32); void enSetBlur(void); void enFlagSetNoDamage(EnLOCAL_DATA *); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); s32 enGetMode(void); s32 enCheckDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *); s32 enReduceTimer(EnLOCAL_DATA *);
 #if defined(VERSION_2001) && (defined(VERSION_PAL) || defined(VERSION_JP))
 /* n0_ is filler, not game code: mwcc orders the constant arguments of a call below by a byte it never initialises,
    so the order depends on what was compiled earlier in the file, which is not in this unit. Unused inline functions emit no
@@ -19,7 +19,7 @@ void enPAPCtrlDamage(EnLOCAL_DATA *dp) {
     switch (dp->slv) {
     case 0:
 #ifndef VERSION_2001
-        if (enCheckSpray(dp) && func_00145DC0() == 2) {
+        if (enCheckSpray(dp) && enemyGetOneHitMode() == 2) {
             dp->scp->battle.hp_rate = 0.0f;
             dp->scp->battle.hp = 0.0f;
             dp->endurance = 0.0f;
@@ -37,7 +37,7 @@ void enPAPCtrlDamage(EnLOCAL_DATA *dp) {
         enFlagResetCritical(dp);
         d = enReduceHP(dp);
         if (d <= 0.0f || (d < 100.0f && shRandF() > 0.8f + 0.002f * d)) {
-            func_00161570(dp, enGetDownMotion(dp));
+            enPAPSetAnime(dp, enGetDownMotion(dp));
             if (dp->sslv == 1 && dp->scp->battle.hp <= 0.0f) {
                 enSetBlur();
                 dp->flag |= 8;
@@ -47,7 +47,7 @@ void enPAPCtrlDamage(EnLOCAL_DATA *dp) {
                 dp->slv = 0;
             }
         } else {
-            func_00161570(dp, enGetDamageMotion(dp));
+            enPAPSetAnime(dp, enGetDamageMotion(dp));
         }
         if (dp->anim >= 14 && dp->anim < 22) {
             enFlagSetNoDamage(dp);

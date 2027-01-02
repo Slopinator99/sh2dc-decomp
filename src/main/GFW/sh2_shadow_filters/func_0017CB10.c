@@ -6,7 +6,7 @@ typedef int u128 __attribute__((mode(TI)));
 extern s8 D_002D4AA0[];
 extern Q D_0064DE00, D_0064DDF0;
 s32 sh2gfw_GetFilterFBP(s8 *, s32);
-u128 *func_0017C880(void);
+u128 *drawGetScaledColor(void);
 u64 *shdw_Composite_Shadow(u64 *p) {
     s32 *w = (s32 *)p;
     f32 *f = (f32 *)p;
@@ -30,7 +30,7 @@ u64 *shdw_Composite_Shadow(u64 *p) {
     f[0x21] = 1.0f;
     f[0x22] = 1.0f;
     w[0x23] = 0;
-    *(u128 *)(p + 0x12) = *func_0017C880();
+    *(u128 *)(p + 0x12) = *drawGetScaledColor();
     w[0x28] = 0x7000;
     w[0x29] = 0x7000;
     w[0x2A] = 0x10;
@@ -39,7 +39,7 @@ u64 *shdw_Composite_Shadow(u64 *p) {
     w[0x2D] = 0;
     f[0x2E] = 1.0f;
     w[0x2F] = 0;
-    *(u128 *)(p + 0x18) = *func_0017C880();
+    *(u128 *)(p + 0x18) = *drawGetScaledColor();
     w[0x34] = 0x9000;
     w[0x35] = 0x9000;
     w[0x36] = 0x10;

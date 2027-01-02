@@ -327,7 +327,7 @@ extern unsigned char D_011F3334;
 extern signed char D_011F4D00[];
 void func_002984B8(void *, void *, int);
 void shQzero(void *, int);
-unsigned long long func_0022E7B0(void);
+unsigned long long mcGetClock(void);
 void shCdReadClock(void *);
 
 #define MC ((McAll *)D_011F3300)
@@ -377,7 +377,7 @@ void func_0022E800(signed char file, signed char no, signed char slot) {
     e->x4 = w->x75;
     e->x5 = w->x4 & V2001(0x7F, 0x1F);
 #ifndef VERSION_2001
-    t = func_0022E7B0();
+    t = mcGetClock();
     e->x8 = (t & 0xFFFFFFFF) | w->x7A;
     e->xC = t >> 32;
 #endif
@@ -403,7 +403,7 @@ void func_0022E800(signed char file, signed char no, signed char slot) {
         func_002984B8(MC->p1C4, w, 0x8C);
         MC->x1CB = 0xFE;
 #ifdef VERSION_PAL
-        MC->x258 = func_0022E7B0();
+        MC->x258 = mcGetClock();
 #else
         shCdReadClock(clock);
         clock[4] = 0;
@@ -415,7 +415,7 @@ void func_0022E800(signed char file, signed char no, signed char slot) {
     if (*(unsigned char *)&w->x4 != 0) {
         func_002984B8(MC->p1C4, w, V2001(0x94, 0x8C));
         MC->x1CB = 0xFE;
-        MC->x258 = func_0022E7B0();
+        MC->x258 = mcGetClock();
     } else if (kind >= 0xFE) {
         func_002984B8(MC->p1C4, MC->old, V2001(0x94, 0x8C));
         MC->x1CB = 0xFE;
@@ -465,7 +465,7 @@ typedef struct {
 extern signed char D_011F3330[];
 extern signed char D_0139C280[];
 int mcExtSaveData(void);
-int func_00237EB0(void);
+int mcCheckGameData(void);
 #define BUF ((McCodecBuf *)D_011F3300)
 
 static inline unsigned char codecKey(McCodecBuf *b, int i) {
@@ -672,7 +672,7 @@ void func_0022E0E0(void) {
             }
             count--;
             if (count <= 0) {
-                if (mcExtSaveData() != 0 || func_00237EB0() != 0) {
+                if (mcExtSaveData() != 0 || mcCheckGameData() != 0) {
                     func_002984B8(D_011F3330, D_0139C280, V2001S(0x1A30, 0x1A30, 0x1A20));
                     cd->step = -2;
                 } else {

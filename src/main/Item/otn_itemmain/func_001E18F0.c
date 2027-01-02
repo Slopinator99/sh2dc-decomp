@@ -6,14 +6,14 @@ typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned lo
 typedef float f32; typedef double f64;
 typedef struct { f32 x, y, z, w; } V4;
 extern PicDraw_Data D_01180310; extern s32 D_01180308; extern u8 D_01180A72, D_01236255; typedef struct { s16 x0; u8 p[0x2C]; u8 x2E; } EX; extern EX D_01180C92; extern u32 D_011377B8; extern s32 D_01137868; extern void *D_011444C0; extern s32 D_0036B818; extern V4 D_01180A90[4]; extern u64 *D_0064D810;
-s32 fsSync(s32, s32); void PictureLoadImage(void *, s32, s32, s32); void shQzero(void *, s32);  void PictureDraw(PicDraw_Data *); s32 func_00201360(s32); s32 func_00201370(s32); void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, u64);
+s32 fsSync(s32, s32); void PictureLoadImage(void *, s32, s32, s32); void shQzero(void *, s32);  void PictureDraw(PicDraw_Data *); s32 menuToGsX(s32); s32 menuToGsY(s32); void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, u64);
 typedef union { u64 d; f64 f; } PkU;
 #define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #define i D_01180308
 #define pic D_01180310
 #define P(n) D_01180A90[n]
 #define RGB { s32 c_ = D_0036B818 * (3 - i) + 0x1E; PK(((u64)c_ << 16) | ((u64)c_ | ((u64)c_ << 8)) | 0x20000000) }
-#define VT(x, y) PK((u64)func_00201360((s32)(x)) | ((u64)func_00201370((s32)(y)) << 16) | ((u64)func_00201360(-0xA) << 32) | 0xFF00000000000000LL)
+#define VT(x, y) PK((u64)menuToGsX((s32)(x)) | ((u64)menuToGsY((s32)(y)) << 16) | ((u64)menuToGsX(-0xA) << 32) | 0xFF00000000000000LL)
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
 void examine2_main(void) {  switch (D_01180A72) { case 0: if (fsSync(1, -1) >= 0) D_01180A72++; if (D_01180C92.x0 == V2001(0x20, 0x1D) || D_01180C92.x0 == V2001(0x1C, 0x19) || D_01180C92.x0 == V2001(0x29, 0x26) || D_01180C92.x0 == V2001(0x32, 0x2F) || D_01180C92.x0 == V2001(0x33, 0x30) || D_01180C92.x0 == V2001(0x34, 0x31)) D_01180C92.x2E = 7; if (D_01180C92.x0 == V2001(0x1C, 0x19) && !((D_011377B8 >> 13) & 1)) D_01180C92.x2E = 0; if (D_01180C92.x0 == V2001(0x32, 0x2F) && D_01236255 != 3) D_01180C92.x2E = 0; if (D_01180C92.x0 == V2001(0x1A, 0x17)) V2001(D_01137868 |= 0x4000000, (&D_011377B8)[41] |= 0x20); break;

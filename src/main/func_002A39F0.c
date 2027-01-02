@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* floor (libm): named after the public library source */
 /* RODATA: 0x3CB300 */
 #include "types.h"
 

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* effectSetBloodPool: a name of ours, the original name is not known */
 typedef struct {
     float v[4];
 } Vec4;
@@ -13,13 +14,13 @@ typedef struct {
     int x3C;            /* 0x3C */
 } ImpactDesc;
 int RoomNameJms(void);                        /* RoomNameJms */
-int func_00292720(float *pos);
-void func_002BDE38(float *dst, float *src);
+int effectPoolPosStore(float *pos);
+void sceVu0CopyVector(float *dst, float *src);
 void *HH_Effect_Object_Infomeation_Get(void);                      /* HH_Effect_Object_Infomeation_Get */
 void ImpactDescriptor_Post(void *info, ImpactDesc *d);  /* ImpactDescriptor_Post */
 extern Vec4 D_0039B060;
 
-void func_0024BEB0(float *pos) {
+void effectSetBloodPool(float *pos) {
     int room = RoomNameJms();
     int ok = 1;
     ImpactDesc d;
@@ -42,14 +43,14 @@ void func_0024BEB0(float *pos) {
     case 0xB9:
         v = D_0039B060;
         d.type = 4;
-        func_002BDE38(d.dir, v.v);
+        sceVu0CopyVector(d.dir, v.v);
         break;
     case 0x07:
     case 0x21:
         ok = 0;
         break;
     case 0x08:
-        if (func_00292720(pos) != 0) {
+        if (effectPoolPosStore(pos) != 0) {
             ok = 0;
         }
     default:
@@ -60,7 +61,7 @@ void func_0024BEB0(float *pos) {
         d.x04 = 0;
         d.arg = 0;
         d.x3C = 0;
-        func_002BDE38(d.pos, pos);
+        sceVu0CopyVector(d.pos, pos);
         ImpactDescriptor_Post(HH_Effect_Object_Infomeation_Get(), &d);
     }
 }

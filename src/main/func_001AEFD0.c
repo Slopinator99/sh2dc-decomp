@@ -1,4 +1,5 @@
-int func_001AEFD0(float x, float lo, float hi) {
+/* isInRange: a name of ours, the original name is not known */
+int isInRange(float x, float lo, float hi) {
     if (x < lo) {
         return 0;
     }

@@ -3,8 +3,8 @@
 #include "version.h"
 /* ChizuControl (src/Event/chizu.c, beta debug symbols, align) */
 
-s32 func_001D10A0();
-s32 func_001D1100(s32, u64);
+s32 shPadGetPress();
+s32 shPadGetTrigger(s32, u64);
 s32 func_001D4230();
 f32 shGetDT();
 extern s32 D_011800E0;
@@ -21,15 +21,15 @@ void ChizuControl(void) {
     s32 temp_v1_2;
 
     if (D_01180160 == 0) {
-        if (func_001D1100(0, 0x100000ULL << 32) != 0) {
+        if (shPadGetTrigger(0, 0x100000ULL << 32) != 0) {
             D_01180160 = 1;
-        } else if (func_001D1100(0, 0x04400400) != 0) {
+        } else if (shPadGetTrigger(0, 0x04400400) != 0) {
             D_011800E8 = func_001D4230(D_011800E0, 0);
-        } else if (func_001D1100(0, 0x08800800) != 0) {
+        } else if (shPadGetTrigger(0, 0x08800800) != 0) {
             D_011800E8 = func_001D4230(D_011800E0, 1);
-        } else if (func_001D1100(0, 0x01100100) != 0) {
+        } else if (shPadGetTrigger(0, 0x01100100) != 0) {
             D_011800E8 = func_001D4230(D_011800E0, 2);
-        } else if (func_001D1100(0, 0x02200200) != 0) {
+        } else if (shPadGetTrigger(0, 0x02200200) != 0) {
             D_011800E8 = func_001D4230(D_011800E0, 3);
         }
 #ifndef VERSION_2001
@@ -37,14 +37,14 @@ void ChizuControl(void) {
             D_011800E8 = 3;
         }
 #endif
-    } else if (func_001D1100(0, 0x100000ULL << 32) != 0) {
+    } else if (shPadGetTrigger(0, 0x100000ULL << 32) != 0) {
         if (D_01180160 == 3) {
             D_01180160 = 1;
         } else {
             D_01180160 = 3;
         }
     } else {
-        temp_v1 = func_001D10A0(0, 0x50) & 0xFF;
+        temp_v1 = shPadGetPress(0, 0x50) & 0xFF;
         if (temp_v1 >= 0x9B) {
             var_f20 = (temp_v1 - 0x9B) / 100.0f;
         } else if (temp_v1 < 0x65) {
@@ -52,7 +52,7 @@ void ChizuControl(void) {
         } else {
             var_f20 = 0.0f;
         }
-        temp_v1_2 = func_001D10A0(0, 0xA0) & 0xFF;
+        temp_v1_2 = shPadGetPress(0, 0xA0) & 0xFF;
         if (temp_v1_2 >= 0x9B) {
             var_f21 = (temp_v1_2 - 0x9B) / 100.0f;
         } else if (temp_v1_2 < 0x65) {
@@ -64,14 +64,14 @@ void ChizuControl(void) {
             D_01180170 += 307.2f * var_f20 * shGetDT();
             D_01180168 += 384.0f * var_f21 * shGetDT();
         } else {
-            if (func_001D10A0(0, 0x01100100) != 0) {
+            if (shPadGetPress(0, 0x01100100) != 0) {
                 D_01180170 += 307.2f * shGetDT();
-            } else if (func_001D10A0(0, 0x02200200) != 0) {
+            } else if (shPadGetPress(0, 0x02200200) != 0) {
                 D_01180170 -= 307.2f * shGetDT();
             }
-            if (func_001D10A0(0, 0x04400400) != 0) {
+            if (shPadGetPress(0, 0x04400400) != 0) {
                 D_01180168 -= 384.0f * shGetDT();
-            } else if (func_001D10A0(0, 0x08800800) != 0) {
+            } else if (shPadGetPress(0, 0x08800800) != 0) {
                 D_01180168 += 384.0f * shGetDT();
             }
         }
@@ -88,7 +88,7 @@ void ChizuControl(void) {
             D_01180168 = -256.0f;
         }
     }
-    if ((func_001D1100(0, 0x200000ULL << 32) != 0) || (func_001D1100(0, 0x80000ULL << 32) != 0)) {
+    if ((shPadGetTrigger(0, 0x200000ULL << 32) != 0) || (shPadGetTrigger(0, 0x80000ULL << 32) != 0)) {
         D_011800E8 = -1;
     }
 }

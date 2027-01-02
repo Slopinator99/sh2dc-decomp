@@ -1,10 +1,11 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+/* cdNcmdEndHandler: a name of ours, the original name is not known */
 extern volatile int ev_p_step;
 extern volatile int D_003AEE58;
 extern volatile int D_003AEE30;
 extern volatile int D_003AEE28, D_003AEE14, D_01F1D1C0, D_003AEE20;
 int iSignalSema(int);
-void func_002A50F0(int *arg)
+void cdNcmdEndHandler(int *arg)
 {
     ev_p_step = *arg;
     D_003AEE58 = ev_p_step;

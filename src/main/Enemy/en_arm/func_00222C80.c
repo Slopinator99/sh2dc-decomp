@@ -6,7 +6,7 @@
 typedef struct {
     void (*f[4])(EnLOCAL_DATA *);
 } CtrlTbl;
-void func_00144D60(EnLOCAL_DATA *e, int a);
+void enemySetTargetHuman(EnLOCAL_DATA *e, int a);
 void enARMSetHandPos(EnLOCAL_DATA *e, int a);
 void enARMAnimeExec(EnLOCAL_DATA *e);
 void enMoveExec(EnLOCAL_DATA *e); /* enMoveExec */
@@ -20,7 +20,7 @@ void enARMCtrlAutomatic(EnLOCAL_DATA *e) {
     register float *d;
     register float *s;
 
-    func_00144D60(e, 0);
+    enemySetTargetHuman(e, 0);
     switch (e->anim) {
     case 2:
     case 4:

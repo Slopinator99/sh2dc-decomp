@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
+/* malloc (newlib): named after the public library source */
 #include "types.h"
 
 s32 _malloc_r(s32, s32);
 extern s32 D_003AE98C;
-void func_002978F8(s32 arg0)
+void malloc(s32 arg0)
 {
   s32 *new_var2;
   s32 new_var;

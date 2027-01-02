@@ -78,7 +78,7 @@ void HH_Class_WaterCommon_Area_Enable_Table_Clear(u32 *, u32);
 void HH_Class_WaterCommon_Area_Enable_Manager(u32 *, WaveArea_Infomeation *, u32, s32);
 f32 HH_MathWrapper_Sinf(f32);
 f32 HH_MathWrapper_Cosf(f32);
-void func_00253420(HH_Object_Water_12 *);
+void Water12_ClearWaves(HH_Object_Water_12 *);
 u32 func_00253450(HH_Object_Water_12 *, ImpactQueue_Element *);
 void func_002534C0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
 u32 func_002536D0(HH_Object_Water_12 *, f32 *, f32 *, u32, u32);
@@ -101,7 +101,7 @@ u32 HH_Class_Water_12(void *pBlock, ImpactQueue_Element *pElement) {
         pThis->Step = 1;
         break;
     case 1:
-        func_00253420(pThis);
+        Water12_ClearWaves(pThis);
         rad_omega = 0.017453292f * D_0039BDD0 * pThis->Timer;
         if (rad_omega > 0.0f) {
             rad = fmodf(rad_omega, 6.2831855f);

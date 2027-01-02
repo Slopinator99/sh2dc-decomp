@@ -3,8 +3,8 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-f32 *func_00145A10(EnLOCAL_DATA *);
-f32 func_00149050(EnLOCAL_DATA *, f32 *, f32 *);
+f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, f32 *);
 f32 enCalcDirection(f32 *, f32 *);
 f32 enCalcAngleDifference(f32, f32);
 f32 enGetPlayerAngle(EnLOCAL_DATA *);
@@ -26,7 +26,7 @@ s32 enMKNCanSeePlayer2(EnLOCAL_DATA *arg0) {
     f32 b;
 
     e = arg0;
-    p = func_00145A10(arg0);
+    p = enemyGetTargetPos(arg0);
     n = D_0058B338;
     m = e->scp;
     y = m->pos.y;
@@ -38,7 +38,7 @@ s32 enMKNCanSeePlayer2(EnLOCAL_DATA *arg0) {
         return 0;
     }
     t = &m->pos.x;
-    d = func_00149050(e, p, t);
+    d = enemyCheckSightLine(e, p, t);
     if (d >= 0.0f) {
         return 0;
     }

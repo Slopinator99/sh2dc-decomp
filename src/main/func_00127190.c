@@ -1,7 +1,8 @@
+/* clusterSubCount: a name of ours, the original name is not known */
 #include "common.h"
 
 extern int D_0041DF84;
 
-void func_00127190(int v) {
+void clusterSubCount(int v) {
     D_0041DF84 -= v;
 }

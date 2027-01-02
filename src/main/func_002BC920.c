@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
-void func_002BC920(int **a0, int a1) {
+/* sceVif0PkAddData (libpkt): named after the public Sony SDK function that does the same */
+void sceVif0PkAddData(int **a0, int a1) {
     *(*a0)++ = a1;
 }

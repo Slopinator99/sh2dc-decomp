@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* resultScreenMain: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
 extern volatile s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 db_watch_point, D_01101B84, D_01101B88, D_01101BA8;
 extern u32 D_011377B0[]; extern s32 D_0116A56C; extern u8 MemShare_gp_data_buf, D_0123626C; extern u16 D_012361EA; extern f32 D_01236250, D_012361F4; typedef struct { s8 p[V2001(0x2B514, 0x1FB74)]; f32 t; } Wk; extern Wk *D_011F3300;
-void clear_screen(void); void fontClear(void); void GameSavePreviousTotalRank(void); void func_00286F60(void); void ScreenEffectInit(void); void sh2gfw_Reset_FilterCommand(void); void DataLoadMessage(s32); s32 fsSync(s32, s32); void func_0019AFA0(s32); void func_00199710(s32); void ScreenEffectFadeStart(s32, f32); void func_0028A660(void); s32 ScreenEffectFadeCheck(void); void shSdCall(s32, s32, s32, s32); void func_001C1830(s32); void func_00289E30(s32, s32, s32, s32); f32 shGetDT(void); s32 func_001D10A0(s32, u32); void SeCall(s32, s32, f32); void SetSavePointName(s32); s32 spkDmaKick(void); void d1cSend(s32);
-void func_0028A090(void) {
+void clear_screen(void); void fontClear(void); void GameSavePreviousTotalRank(void); void rankSetLevel(void); void ScreenEffectInit(void); void sh2gfw_Reset_FilterCommand(void); void DataLoadMessage(s32); s32 fsSync(s32, s32); void shSdBgmRequest(s32); void shSdRoomBankCall(s32); void ScreenEffectFadeStart(s32, f32); void resultScreenDraw(void); s32 ScreenEffectFadeCheck(void); void shSdCall(s32, s32, s32, s32); void fontSetColorTable(s32); void result_font_print(s32, s32, s32, s32); f32 shGetDT(void); s32 shPadGetPress(s32, u32); void SeCall(s32, s32, f32); void SetSavePointName(s32); s32 spkDmaKick(void); void d1cSend(s32);
+void resultScreenMain(void) {
     Wk *w;
     f32 dt;
     f32 t;
@@ -21,7 +22,7 @@ void func_0028A090(void) {
         }
         V2001(if (D_0123626C != 1), ) {
             GameSavePreviousTotalRank();
-            func_00286F60();
+            rankSetLevel();
         }
         if (((D_011377B0[19] >> 10) & 1) || ((D_011377B0[19] >> 11) & 1) || ((D_011377B0[19] >> 12) & 1) || ((D_011377B0[19] >> 13) & 1) V2001(|| ((D_011377B0[22] >> 23) & 1) || ((D_011377B0[22] >> 24) & 1), ) || ((D_011377B0[19] >> 14) & 1)) {
             if (MemShare_gp_data_buf != 0xFF) {
@@ -39,10 +40,10 @@ void func_0028A090(void) {
         break;
     case 1:
         if (fsSync(1, -1) >= 0) {
-            func_0019AFA0(0x2B);
+            shSdBgmRequest(0x2B);
 #ifndef VERSION_2001
             if (MemShare_gp_data_buf != 0xFF) {
-                func_00199710(0x138F);
+                shSdRoomBankCall(0x138F);
             }
 #endif
             ScreenEffectFadeStart(3, 0.0f);
@@ -55,7 +56,7 @@ void func_0028A090(void) {
         }
         break;
     case 2:
-        func_0028A660();
+        resultScreenDraw();
         break;
     case 3:
         if (ScreenEffectFadeCheck()) {
@@ -98,10 +99,10 @@ void func_0028A090(void) {
         }
         break;
     case 4:
-        func_001C1830(4);
-        func_00289E30(0x1A, 0x100, 0xF0, 1);
+        fontSetColorTable(4);
+        result_font_print(0x1A, 0x100, 0xF0, 1);
         
-        if ((D_011F3300->t -= shGetDT()) <= 0.0f || func_001D10A0(0, 0xFF0EF00)) {
+        if ((D_011F3300->t -= shGetDT()) <= 0.0f || shPadGetPress(0, 0xFF0EF00)) {
             SeCall(0x2743, 0, 1.0f);
             ScreenEffectFadeStart(0xB, 1.0f);
             D_01101B8C = D_01101B8C + 1;

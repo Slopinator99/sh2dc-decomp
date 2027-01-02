@@ -1,3 +1,4 @@
+/* timeSetFrameCount: a name of ours, the original name is not known */
 #include "version.h"
 extern int D_011C18F8;
 extern int D_011C18F0;
@@ -6,7 +7,7 @@ extern float D_011C18E0;
 extern float D_011C18D8;
 extern float D_011C18D0;
 
-void func_00206880(int a0) {
+void timeSetFrameCount(int a0) {
     float f;
 
     D_011C18F8 = a0;

@@ -3,7 +3,7 @@
 
 s32 shQzero();
 s32 PictureLoadImage();
-s32 func_001EC130();
+s32 gameGetReadBuffer();
 extern s32 D_011C1720;
 extern s32 D_011C1724;
 extern s32 D_011C1728;
@@ -16,9 +16,9 @@ extern u8 D_011C1754;
 extern s16 D_011C1762;
 
 void KeyConfigPitureStart(void) {
-    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero(&D_011C1720, 0x44);
-    D_011C1720 = func_001EC130();
+    D_011C1720 = gameGetReadBuffer();
     D_011C1724 = -1;
     D_011C1728 = -1;
     D_011C1762 |= 1;

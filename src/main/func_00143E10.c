@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
+/* enBOSBreath: a name of ours, the original name is not known */
 #include "types.h"
 
 #pragma fast_fptosi on
@@ -7,7 +8,7 @@ s32 shGetDF(En *);
 s32 enCalcTimer(s32);
 f32 shSway1f(f32, f32);
 void enSoundCall(s32, f32, void *);
-void func_00143E10(En *dp) {
+void enBOSBreath(En *dp) {
     s32 t;
     s32 k;
 

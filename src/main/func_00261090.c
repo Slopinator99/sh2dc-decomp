@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* charaSetDramaAnime10B: a name of ours, the original name is not known */
 #include "types.h"
 #include "sh2_types.h"
 #include "sub_character.h"
@@ -10,7 +11,7 @@ void shCharacterAnimeSet(SubCharacter *, s32, s32, _AnimeInfo *, s32);
 extern _AnimeInfo D_003C9230[];
 extern s32 D_0039E504[];
 
-s32 func_00261090(SubCharacter *arg0, s32 arg1) {
+s32 charaSetDramaAnime10B(SubCharacter *arg0, s32 arg1) {
     s32 i;
     _AnimeInfo *e;
 

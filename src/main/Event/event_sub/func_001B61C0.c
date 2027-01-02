@@ -4,7 +4,7 @@
 s32 shQzero();
 s32 PictureDraw();
 s32 PictureLoadImage();
-s32 func_001EC130();
+s32 gameGetReadBuffer();
 
 s32 EvSubPictureDisplayOnly(void) {
     struct {
@@ -16,9 +16,9 @@ s32 EvSubPictureDisplayOnly(void) {
         s16 h42;
     } sp10;
 
-    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero(&sp10, 0x44);
-    sp10.a = func_001EC130();
+    sp10.a = gameGetReadBuffer();
     sp10.b = -1;
     sp10.c = -1;
     sp10.h42 |= 1;

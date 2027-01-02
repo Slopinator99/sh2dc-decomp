@@ -22,7 +22,7 @@ extern char *D_01F25430;
 extern int D_003AE694;
 
 int UtilStrCpyL(char *dst, char *src, int n);
-int func_002973E8(int argc, char **argv, char *opts);
+int getopt(int argc, char **argv, char *opts);
 
 static int key_index(int a0) {
     if (a0 >= 0x61 && a0 < 0x7B) {
@@ -62,7 +62,7 @@ void BootOptGet(int argc, char **argv) {
         }
         o++;
     }
-    for (c = func_002973E8(argc, argv, opts); c != -1; c = func_002973E8(argc, argv, opts)) {
+    for (c = getopt(argc, argv, opts); c != -1; c = getopt(argc, argv, opts)) {
         arg = D_01F25430;
         i = key_index(c);
         if (i >= 0 && (o = idx.opt[i]) != 0) {

@@ -15,8 +15,8 @@ void shCharacter_Manage_Delete(SubCharacter *, s16, s32);
 SubCharacter *CharaWorkCreate(s16, s32, f32 *, f32 *, s32);
 void CharaDataLoadWeapon(void);
 void CharaDataDeleteOne(s32);
-void func_00279BA0(s32);
-s32 func_00279C70(void);
+void playerSetWeapon(s32);
+s32 playerStub279C70(void);
 
 void ConnectCharaWorkWeapon(void) {
     VuVec v;
@@ -29,7 +29,7 @@ void ConnectCharaWorkWeapon(void) {
             break;
         }
     }
-    id = func_00279C70();
+    id = playerStub279C70();
     if (id != 0 && id != D_00369230[i].b) {
         shCharacter_Manage_Delete(0, id + 0x800, 0);
         CharaDataDeleteOne(id + 0x820);
@@ -53,5 +53,5 @@ void ConnectCharaWorkWeapon(void) {
             shCharacter_Manage_Delete(p, 0, 0);
         }
     }
-    func_00279BA0(D_00369230[i].b);
+    playerSetWeapon(D_00369230[i].b);
 }

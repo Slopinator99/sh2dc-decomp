@@ -35,19 +35,19 @@ extern char D_0037703B;
 extern char D_0037703D;
 extern IconSys D_00376F50;
 void mcSetDirName(int port);             /* mcSetDirName */
-void func_0029B178(char *d, char *s);
-void func_0022AAE0(char *path);
+void strcat(char *d, char *s);
+void mcOpenCreate(char *path);
 void func_002241B0(void);
-void func_002B2720(int fd, void *buf, int size);
-void func_0022AC30(void);
-void func_00224070(void);
+void sceMcWrite(int fd, void *buf, int size);
+void mcCloseFile(void);
+void mcFinishJob(void);
 
 void mcJobSaveIconSys(void) {
     switch (D_011F3300->step++) {
     case 0:
         mcSetDirName(D_011F3300->x2B380.port);
-        func_0029B178(D_011F3300->path, D_00377718);
-        func_0022AAE0(D_011F3300->path);
+        strcat(D_011F3300->path, D_00377718);
+        mcOpenCreate(D_011F3300->path);
         break;
     case 1:
         if (D_011F3300->result < 0) {
@@ -59,11 +59,11 @@ void mcJobSaveIconSys(void) {
             if (D_011F3310.flag & 0x4000) {
                 D_0037740B = (D_011F3300->x2B380.num + 1) / 10 + 0x4F;
                 D_0037740D = (D_011F3300->x2B380.num + 1) % 10 + 0x4F;
-                func_002B2720(D_011F3310.fd, &D_00377320, 0x3C4);
+                sceMcWrite(D_011F3310.fd, &D_00377320, 0x3C4);
             } else {
                 D_0037703B = (D_011F3300->x2B380.num + 1) / 10 + 0x4F;
                 D_0037703D = (D_011F3300->x2B380.num + 1) % 10 + 0x4F;
-                func_002B2720(D_011F3310.fd, &D_00376F50, 0x3C4);
+                sceMcWrite(D_011F3310.fd, &D_00376F50, 0x3C4);
             }
         }
         break;
@@ -71,7 +71,7 @@ void mcJobSaveIconSys(void) {
         if (D_011F3300->result < 0) {
             func_002241B0();
         } else {
-            func_0022AC30();
+            mcCloseFile();
         }
         break;
     case 3:
@@ -81,7 +81,7 @@ void mcJobSaveIconSys(void) {
             D_011F3300->job = 8;
             D_011F3300->step = 0;
         } else {
-            func_00224070();
+            mcFinishJob();
         }
         break;
     }

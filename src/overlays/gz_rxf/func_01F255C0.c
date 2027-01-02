@@ -28,11 +28,11 @@ extern s32 D_3D3500, D_3D3508, D_127AA80;
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 #define B(n) ((D_11377E8 >> (n)) & 1)
 #define PI 3.1415927f
-void func_11FF20();
-void func_11FEC0();
-void func_2794A0();
+void playerSetEventFlag4000();
+void playerSetEventFlag2000();
+void playerRequestEventAnime();
 s32 EvSubItemUse0();
-s32 func_1B57F0();
+s32 evMessageStep();
 s32 EvSubQuestion();
 s32 fontGetStatus();
 void CharaWorkCreate();
@@ -42,18 +42,18 @@ void ItemGet();
 void FcRead();
 void DramaDemoFade();
 s32 fsSync();
-void func_19AFA0();
+void shSdBgmRequest();
 void CharaAdminPlayableDisplay();
 void vcReturnPreAutoCamWork();
 s32 DramaDemoMain();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 f32 shGetDT(void);
 void func_01F27130(s32, f32);
 s32 shCharacterGetSubCharacter();
 void shCharacterStayObjectNthPartsGet1st();
 void shCharacterStayObjectNthPartsSet();
 f32 shAngleRegulate(f32);
-s32 func_2C1C60(f32);
+s32 fptosi(f32);
 
 #define OK() { u8 lv_ = D_1236255; switch (lv_) { case 0: if (B(12) && B(16) && B(20)) { ok = 1; } else { ok = 0; } break; case 1: if (B(14) && B(17) && B(23)) { ok = 1; } else { ok = 0; } break; default: if (B(13) && B(18) && B(23)) { ok = 1; } else { ok = 0; }} }
 
@@ -85,8 +85,8 @@ s32 func_01F255C0(void) {
     case 0:
         D_01F2A598.i = 0;
         D_11378B4 |= V2001(0x20000000, 0x100);
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         if (B(3) || B(6) || B(9)) {
             ST(0x21);
         } else if (B(4) || B(7) || B(10)) {
@@ -198,7 +198,7 @@ s32 func_01F255C0(void) {
         }
         break;
     case 0x1E:
-        if (func_1B57F0(6) == 0) {
+        if (evMessageStep(6) == 0) {
             break;
         }
         ST(0x1F);
@@ -225,7 +225,7 @@ s32 func_01F255C0(void) {
                 n = 0xA;
             }
         }
-        if (func_1B57F0(n) == 0) {
+        if (evMessageStep(n) == 0) {
             break;
         }
         ST(6);
@@ -257,7 +257,7 @@ s32 func_01F255C0(void) {
         }
         OK()
         if (ok) {
-            func_19AFA0(0x22);
+            shSdBgmRequest(0x22);
         }
         ST(0x10);
         asm { nop }
@@ -286,7 +286,7 @@ s32 func_01F255C0(void) {
             D_1137700.i = 0x40C00000;
             func_01F27130(0, 6.0f);
         }
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         CharaAdminPlayableDisplay(0);
         D_1137720 = s = 0x18;
         ev_s_step = 0;
@@ -311,16 +311,16 @@ s32 func_01F255C0(void) {
         if (DramaDemoMain(&D_01F2A380) == 0) {
             break;
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             D_1137700.i = 0;
         }
         ST(0xB);
         break;
     case 0xB:
         OK()
-        func_11FEC0(PL, 0);
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag2000(PL, 0);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
         if (ok) {
@@ -342,7 +342,7 @@ s32 func_01F255C0(void) {
                 D_1137700.i = 0;
             }
         }
-        if (func_1B57F0(5) == 0) {
+        if (evMessageStep(5) == 0) {
             break;
         }
         {
@@ -356,7 +356,7 @@ s32 func_01F255C0(void) {
         break;
     case 0xD:
         D_01F2A590 = 0;
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         D_11377E8 &= ~1;
         D_11377E8 &= ~2;
         D_11377E8 &= ~4;
@@ -386,7 +386,7 @@ skip:
         shCharacterStayObjectNthPartsGet1st(o, 2, &a, &b);
         b.f[1] = PI;
         shCharacterStayObjectNthPartsSet(o, 2, &a, &b);
-        D_01F2A5A0 = func_2C1C60(D_01F2A5A8.f);
+        D_01F2A5A0 = fptosi(D_01F2A5A8.f);
         D_01F2A5A8.i = 0x41700000;
         if (ok) {
             func_01F27130(1, 15.0f);

@@ -1,3 +1,4 @@
+/* playerAnimeStateClear: a name of ours, the original name is not known */
 extern int D_003FF7EC;
 extern unsigned char D_003FF7F0;
 extern unsigned char D_003FF7F1;
@@ -13,7 +14,7 @@ extern int D_003FF804;
 extern int D_003FF800;
 void player_flg_on();
 
-void func_00113A90(void) {
+void playerAnimeStateClear(void) {
     D_003FF7EC = 0;
     D_003FF7F0 = 0xFF;
     D_003FF7F1 = 0xFF;

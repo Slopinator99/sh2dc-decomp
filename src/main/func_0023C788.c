@@ -1,4 +1,5 @@
-asm void func_0023C788(void) {
+/* sd3dInterpolateGain: a name of ours, the original name is not known */
+asm void sd3dInterpolateGain(void) {
     daddu $t1, $a0, $zero
     lw $v0, 0xA8($t1)
     lw $a2, 0xAC($t1)

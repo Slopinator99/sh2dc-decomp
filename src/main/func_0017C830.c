@@ -1,7 +1,8 @@
+/* drawSetTestReg: a name of ours, the original name is not known */
 #include "types.h"
 
 extern s32 D_0064DE00;
-void func_0017C830(s64 arg0, s64 arg1)
+void drawSetTestReg(s64 arg0, s64 arg1)
 {
   s8 *new_var;
   new_var = (s8 *) (&D_0064DE00);

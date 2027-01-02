@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --asm-mark */
+/* radioNoiseUpdate: a name of ours, the original name is not known */
 #include "version.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
@@ -19,7 +20,7 @@ static inline f32 fmax_(f32 a, f32 b) { f32 r; asm { max.s r, a, b } return r; }
 #define TARGET() if (D_01101B88 == 6 || D_01101B88 == 5) t = 0.5f; else if (D_01101B88 == 8) t = 0.25f; else t = 1.0f
 #define PAN(I_) ((s32)(64.0f + -32.0f * D_01137768[I_]))
 #define STEPV(V_, T_, D_) if ((T_) > (V_)) { T_ = fmin_(T_, (V_) + shGetDT() / (D_)); V_ = T_; } else if ((T_) < (V_)) { T_ = fmax_(T_, (V_) - shGetDT() / (D_)); V_ = T_; }
-void func_001B41F0(void) {
+void radioNoiseUpdate(void) {
     f32 t; f32 fv; EnLOCAL_DATA *e; Tb *tb; s32 n; s32 cnt; s32 i; s32 j; s32 k; s32 a; EnLOCAL_DATA *list[32]; V4 pos; f32 vol[32][4]; f32 ang[32][4];
     if (D_01101B84 != 0xF || D_01101B88 == 7 || D_01101B88 == 9 || D_01101B88 == 0xB || D_01101B88 == 0xC || (!D_01137C87 && D_01137744 != 3) || (D_01137744 == 0 && !((D_01137C60 >> V2001(19, 16)) & 1))) {
         if (D_01137740) {

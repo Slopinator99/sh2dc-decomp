@@ -2,7 +2,7 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u8 p0[0x23]; u8 psm; u8 p24[0x1C]; u16 w, h42, h; } Im; typedef struct { u8 b[16]; } B16; typedef struct { u128 q; } V16; extern V16 D_002DF760;
-void d1sSync(s32, s32); void d2sSync(s32, s32); u64 func_002A85B8(void); u64 func_002A84F0(u64);
+void d1sSync(s32, s32); void d2sSync(s32, s32); u64 sceGsGetIMR(void); u64 sceGsPutIMR(u64);
 void sh2gfw_GsExecStoreImage(Im *im, u128 *dst) {
     s32 qw;
     s32 n;
@@ -103,7 +103,7 @@ void sh2gfw_GsExecStoreImage(Im *im, u128 *dst) {
     }
     d1sSync(0, -1);
     d2sSync(0, -1);
-    old = func_002A84F0(func_002A85B8() | 0x200);
+    old = sceGsPutIMR(sceGsGetIMR() | 0x200);
     *(volatile u64 *)0x12001000 = 2;
     *(volatile u32 *)0x10009020 = 7;
     if (((u32)im & 0x70000000) == 0x70000000) {
@@ -141,7 +141,7 @@ void sh2gfw_GsExecStoreImage(Im *im, u128 *dst) {
     }
     *(volatile u32 *)0x10003C00 = 0;
     *(volatile u64 *)0x12001040 = 0;
-    func_002A84F0(old);
+    sceGsPutIMR(old);
     *(volatile u64 *)0x12001000 = 2;
     *(volatile u128 *)0x10005000 = *(u128 *)&D_002DF760;
     *(volatile u32 *)0x10009000 = 0x45;

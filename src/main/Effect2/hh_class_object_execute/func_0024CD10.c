@@ -11,7 +11,7 @@ typedef struct {
     int flag;     /* 0x38 */
     int pad3C;
 } Desc;
-void func_002BDE38(float *dst, float *src);
+void sceVu0CopyVector(float *dst, float *src);
 void *HH_Effect_Object_Infomeation_Get(void);
 void ImpactDescriptor_Post(void *mgr, Desc *desc);
 int RoomNameJms(void);
@@ -36,8 +36,8 @@ void HH_Effect_Object_Ground_Impact_Post_forEnemy(float *pos, int flag) {
     case 0x26:
         d.a = 0;
         d.b = 0;
-        func_002BDE38(d.v0, pos);
-        func_002BDE38(d.v1, pos);
+        sceVu0CopyVector(d.v0, pos);
+        sceVu0CopyVector(d.v1, pos);
         d.kind = 2;
         d.v0[1] -= 50.0f;
         d.v1[1] -= 50.0f;

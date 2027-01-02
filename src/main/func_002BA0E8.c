@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O1 -G8 */
+/* mpegSetWork240: a name of ours, the original name is not known */
 
 
-void func_002BA0E8(int a0, int a1) {
+void mpegSetWork240(int a0, int a1) {
     int t1;
     t1 = *(int *)(a0 + 64);
     *(int *)(t1 + 248) = 1;

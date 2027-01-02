@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* roomFlagCheckStage3: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -8,7 +9,7 @@ extern SubCharacter *D_003FF780;
 extern u32 D_011377C4;
 extern u32 D_01137800;
 
-s32 func_0028B980(void) {
+s32 roomFlagCheckStage3(void) {
     u16 sp20[8];
     s32 var_s0;
 

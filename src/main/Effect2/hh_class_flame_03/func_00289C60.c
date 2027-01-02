@@ -5,7 +5,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 unk0; s32 p4[3]; u8 unk10; s8 p11[3]; f32 unk14; s32 p18; f32 unk1C; f32 unk20[4]; } S;
 typedef struct { s8 p[0x20]; f32 pos[4]; s8 p30[0x78]; f32 unkA8; s8 pAC[0x34]; f32 unkE0[4]; } C;
-void func_002892F0(); void func_0025B150(void *); s32 HH_ClassWrapper_Point_Clip_Judge(void *, f32 *, s32); void func_002898C0(); void func_002BDE38(f32 *, f32 *); void func_002BDDC0(f32 *, f32 *, f32 *); void func_002BDDF0(f32 *, f32 *, f32);
+void Flame03_Initialize(); void effectGetWorldScreenMatrixA(void *); s32 HH_ClassWrapper_Point_Clip_Judge(void *, f32 *, s32); void Flame03_Draw(); void sceVu0CopyVector(f32 *, f32 *); void sceVu0SubVector(f32 *, f32 *, f32 *); void sceVu0ScaleVector(f32 *, f32 *, f32);
 u32 HH_Class_Flame_03(void *b, ImpactQueue_Element *e) {
     C *c;
     f32 m[4][4];
@@ -16,7 +16,7 @@ u32 HH_Class_Flame_03(void *b, ImpactQueue_Element *e) {
     s = b;
     switch (s->unk10) {
     case 0:
-        func_002892F0(s, e);
+        Flame03_Initialize(s, e);
         if (e->Option.Float_Value[0] == 0.0f) {
             s->unk10 = 2;
         } else {
@@ -33,7 +33,7 @@ u32 HH_Class_Flame_03(void *b, ImpactQueue_Element *e) {
         } else {
             s->unk1C = s->unk14 / e->Option.Float_Value[1];
         }
-        func_0025B150(m);
+        effectGetWorldScreenMatrixA(m);
         {
             f32 *q = (f32 *)((s32)e + 0x10);
 
@@ -41,11 +41,11 @@ u32 HH_Class_Flame_03(void *b, ImpactQueue_Element *e) {
         }
         if (r2 == 0) {
             c = (*(C * *)&e->Option.Int_Value[1]);
-            func_002BDE38(&e->Option.Vector[0][0], (f32 *)((s32)c->pos));
+            sceVu0CopyVector(&e->Option.Vector[0][0], (f32 *)((s32)c->pos));
             e->Option.Vector[0][1] = c->unkA8;
-            func_002BDDC0(s->unk20, (f32 *)((s32)c + 0xE0), (f32 *)((s32)c + 0x20));
-            func_002BDDF0(s->unk20, s->unk20, 0.8f);
-            func_002898C0(s, e);
+            sceVu0SubVector(s->unk20, (f32 *)((s32)c + 0xE0), (f32 *)((s32)c + 0x20));
+            sceVu0ScaleVector(s->unk20, s->unk20, 0.8f);
+            Flame03_Draw(s, e);
         }
         s->unk14 += 1.0f / 30.0f;
         break;

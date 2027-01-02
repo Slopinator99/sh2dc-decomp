@@ -3,8 +3,8 @@
 
 void MakeScissorPacket();
 void d1cSend();
-__int128 *func_195750();
-__int128 *func_195760();
+__int128 *loopEnvGetA();
+__int128 *loopEnvGetB();
 extern s8 D_01F269D0[];
 extern s8 D_1F27350[];
 extern s8 D_1F26D10[];
@@ -48,7 +48,7 @@ void func_01F25C60(void) {
     W(0x01F26C20) = 0x8003;
     D(0x01F26C38) = 0x42;
     D(0x01F26C30) = 0x6000000001ULL;
-    Q(0x01F26C40) = *func_195750();
+    Q(0x01F26C40) = *loopEnvGetA();
     D(0x01F26C58) = 0x4A;
     D(0x01F26C50) = 1;
     W(0x01F26C60) = 0x70000000;
@@ -63,7 +63,7 @@ void func_01F25C60(void) {
     W(0x01F26CA8) = 0xE;
     W(0x01F26CA4) = hi;
     W(0x01F26CA0) = 0x8002;
-    Q(0x01F26CB0) = *func_195760();
+    Q(0x01F26CB0) = *loopEnvGetB();
     D(0x01F26CC8) = 0x4A;
     D(0x01F26CC0) = 0;
     W(0x01F26CD0) = 0x70000000;

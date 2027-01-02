@@ -1,4 +1,5 @@
-asm void func_003B1410(void) {
+/* tlbKernelExpandScratchPad: a name of ours, the original name is not known */
+asm void tlbKernelExpandScratchPad(void) {
     .set noreorder
     addiu      sp, sp, -0x30
     sd         s0, 0x10(sp)

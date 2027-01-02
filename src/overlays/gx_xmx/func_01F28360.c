@@ -11,7 +11,7 @@ extern volatile s32 D_01F29D08;
 extern volatile s32 D_01F29D00;
 s32 RoomNameJms(void);
 void CharaDataLoadDemo();
-s32 func_2215F0();
+s32 charaDataRead();
 SubCharacter *shCharacterGetSubCharacter(s32, s32);
 void fsSync();
 
@@ -26,13 +26,13 @@ void func_01F28360(void) {
     if (n == 0xC6) {
         if ((D_1137808 >> 16) & 1) {
             CharaDataLoadDemo(&D_01F29C70, 0);
-            D_01F29D08 = func_2215F0(&D_3D3F40, 0x200);
+            D_01F29D08 = charaDataRead(&D_3D3F40, 0x200);
         } else {
             CharaDataLoadDemo(&D_01F29C20, 0);
             if (!((D_1137808 >> 14) & 1)) {
-                D_01F29D08 = func_2215F0(&D_3D3E80, 0x200);
+                D_01F29D08 = charaDataRead(&D_3D3E80, 0x200);
             }
-            D_01F29D00 = func_2215F0(&D_3D3E88, 0x200);
+            D_01F29D00 = charaDataRead(&D_3D3E88, 0x200);
         }
         o = shCharacterGetSubCharacter(0x572, 0);
         o->status &= ~0x10;

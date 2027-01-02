@@ -1,13 +1,14 @@
 /* CFLAGS: -O2,p */
+/* gameCheckDisc: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_001C9F10(void);
+s32 padAlwaysZero(void);
 void PauseSetType(s32);
 s32 fsGetTrayStat(void);
-s32 func_001ED970(void)
+s32 gameCheckDisc(void)
 {
   s32 r = 1;
-  if (func_001C9F10() == 0)
+  if (padAlwaysZero() == 0)
   {
     PauseSetType(9);
   }

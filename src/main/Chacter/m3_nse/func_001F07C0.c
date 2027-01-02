@@ -10,9 +10,9 @@ void EnemyNSEInit(SubCharacter *);
 s32 PlayerNowDemoEventMode(void);
 void SCAnimeTypeSwitch(SubCharacter *, s32);
 void shCharacterEnemyNSEAnimeSetP(SubCharacter *, s32, s32);
-void *func_001445C0(s32);
-void func_00144620(void *, SubCharacter *);
-void func_001200C0(SubCharacter *, s32);
+void *enemyGetFreeWork(s32);
+void enemyInitWork(void *, SubCharacter *);
+void charaSetNoAnimeFlag(SubCharacter *, s32);
 
 #ifndef VERSION_2001
 #pragma peephole off
@@ -60,16 +60,16 @@ void EnemyNSEFunction(SubCharacter *arg0) {
                 sq t7, 0(d)
             }
             if (e->status & 4) {
-                fx = func_001445C0(6);
+                fx = enemyGetFreeWork(6);
                 if (fx != NULL) {
                     e->enemy_p = fx;
-                    func_00144620(fx, e);
+                    enemyInitWork(fx, e);
                 } else {
                     e->enemy_p = NULL;
                 }
             }
         }
-        func_001200C0(e, 1);
+        charaSetNoAnimeFlag(e, 1);
         e->step++;
         break;
     case 1:

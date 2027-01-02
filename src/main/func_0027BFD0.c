@@ -1,7 +1,8 @@
 /* CFLAGS: -O1,p */
+/* playerIsInRect: a name of ours, the original name is not known */
 extern int D_003FF780;
 
-int func_0027BFD0(int a0, int a1) {
+int playerIsInRect(int a0, int a1) {
     float f1;
     int v0;
     int t1;

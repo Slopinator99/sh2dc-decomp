@@ -7,7 +7,7 @@ s32 sh2gfw_Check_DemoSpotLight(void);
 void sh2gde_get_spotposdir(s32, s32);
 void sh2gfw_Get_DemoSpotParm(V4 *);
 void shGetJamesLightPosOriginal(s32, s32);
-void func_002BDE38(V4 *, V4 *);
+void sceVu0CopyVector(V4 *, V4 *);
 void kari_sh2gde_getspotParams(s32 a, s32 b, V4 *out) {
     V4 t;
 
@@ -25,5 +25,5 @@ void kari_sh2gde_getspotParams(s32 a, s32 b, V4 *out) {
         t.z = D_002D6CC8;
         t.w = D_002D6CC0;
     }
-    func_002BDE38(out, &t);
+    sceVu0CopyVector(out, &t);
 }

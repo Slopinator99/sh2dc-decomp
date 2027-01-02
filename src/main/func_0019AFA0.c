@@ -1,7 +1,8 @@
+/* shSdBgmRequest: a name of ours, the original name is not known */
 extern char D_002E1D60[], D_002E1D64[];
 extern int D_010F6B80, D_010F6B84, D_010F6B88;
 extern unsigned char D_010F6B98[];
-void func_0019AFA0(int a0) {
+void shSdBgmRequest(int a0) {
     int i;
     int k;
     unsigned char *e;

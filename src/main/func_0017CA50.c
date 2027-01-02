@@ -1,7 +1,8 @@
+/* drawMulColorScale: a name of ours, the original name is not known */
 extern float D_002D49B8;
 extern float D_0064DDEC;
 
-void func_0017CA50(float a0) {
+void drawMulColorScale(float a0) {
     float lo = D_002D49B8;
 
     if (!(a0 < lo)) {

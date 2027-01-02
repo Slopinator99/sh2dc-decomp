@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+/* mpegIpuOutHandler: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -11,14 +12,14 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
-typedef struct { u32 n, a; } Cq; void func_002B1B28(void);
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
+typedef struct { u32 n, a; } Cq; void EIntr(void);
 #ifdef VERSION_2001
 /* 2001 */
 #define MPEG_HANDLE struct Q *
 #define MPEG_CTX void
 #include "mpeg_2001.h"
-s32 func_002B8770(s32 ch)
+s32 mpegIpuOutHandler(s32 ch)
 {
     V(0x1000E010) = 16;
     mpeg_out_no++;
@@ -38,5 +39,5 @@ s32 func_002B8770(s32 ch)
     return 0;
 }
 #else
-s32 func_002B8770(s32 ch, Cq *p) { V(0x1000E010) = 16; if (p->n == 0) return 1; if (p->n > 0xFFFF) { V2001(func_002B1AE0();, ) V(0x1000B410) = p->a; V(0x1000B420) = 0xFFFF; V(0x1000B400) = 0x101; V2001(func_002B1B28();, ) p->a = (p->a + 0xFFFF0) & 0xFFFFFFF; p->n -= 0xFFFF; } else { V2001(func_002B1AE0();, ) V(0x1000B410) = p->a; V(0x1000B420) = p->n; V(0x1000B400) = 0x101; V2001(func_002B1B28();, ) p->n = 0; } return 0; }
+s32 mpegIpuOutHandler(s32 ch, Cq *p) { V(0x1000E010) = 16; if (p->n == 0) return 1; if (p->n > 0xFFFF) { V2001(DIntr();, ) V(0x1000B410) = p->a; V(0x1000B420) = 0xFFFF; V(0x1000B400) = 0x101; V2001(EIntr();, ) p->a = (p->a + 0xFFFF0) & 0xFFFFFFF; p->n -= 0xFFFF; } else { V2001(DIntr();, ) V(0x1000B410) = p->a; V(0x1000B420) = p->n; V(0x1000B400) = 0x101; V2001(EIntr();, ) p->n = 0; } return 0; }
 #endif

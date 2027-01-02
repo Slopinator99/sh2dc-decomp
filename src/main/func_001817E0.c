@@ -1,7 +1,8 @@
+/* filterIsActive: a name of ours, the original name is not known */
 extern int D_0064F9B0;
 extern int D_0064F9BC;
 
-int func_001817E0(void) {
+int filterIsActive(void) {
     int x = D_0064F9B0;
 
     if (x >= 5 && x < 11) {

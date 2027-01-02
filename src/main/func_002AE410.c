@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceRemove (libfileio): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002AE268();
+s32 fsCallWithPath();
 
-void func_002AE410(s32 a0) {
+void sceRemove(s32 a0) {
     s32 *p = &a0;
-    func_002AE268(a0, 6);
+    fsCallWithPath(a0, 6);
 }

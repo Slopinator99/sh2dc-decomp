@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcGetBlinkRate: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     char pad0[V2001(0x2B377, 0x1F9D7)];
@@ -11,7 +12,7 @@ typedef struct {
 extern McWork *D_011F3300;
 float shGetDT(void); /* shGetDT */
 
-float func_00226EA0(void) {
+float mcGetBlinkRate(void) {
     float t;
 
     if (D_011F3300->x2B37A != 3 && D_011F3300->x2B37A == 4 && D_011F3300->x2B37A == 5) {

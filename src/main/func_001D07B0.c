@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* shPadCalcPressure: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 dbfntlocate(u8, u64);
-s32 func_001D0E50(u8);
-s32 func_001D0EA0(u8);
+s32 shPadStickPlus(u8);
+s32 shPadStickMinus(u8);
 
-void func_001D07B0(u8 *out, u8 *in) {
+void shPadCalcPressure(u8 *out, u8 *in) {
     u32 i;
     s32 idx;
     u64 bit;
@@ -57,13 +58,13 @@ void func_001D07B0(u8 *out, u8 *in) {
                 case 23:
                 case 24:
                 case 27:
-                    r = func_001D0E50(in[idx]);
+                    r = shPadStickPlus(in[idx]);
                     break;
                 case 21:
                 case 22:
                 case 25:
                 case 26:
-                    r = func_001D0EA0(in[idx]);
+                    r = shPadStickMinus(in[idx]);
                     break;
                 default:
                     r = 0;

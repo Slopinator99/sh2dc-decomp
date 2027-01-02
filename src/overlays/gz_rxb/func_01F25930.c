@@ -2,9 +2,9 @@
 #include "types.h"
 #include "version.h"
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 s32 EvSubItemGet();
 
 s32 func_01F25930(void) {
@@ -13,12 +13,12 @@ s32 func_01F25930(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(*(volatile s32 *)0x3FF780, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(*(volatile s32 *)0x3FF780, 1);
+        playerRequestEventAnime(0x65);
         *(volatile s32 *)0x01137720 = 0xA;
         *(volatile s32 *)0x01137718 = 0;
     case 0xA:
-        if (func_1B57F0(0x2B) != 0) {
+        if (evMessageStep(0x2B) != 0) {
             *(volatile s32 *)0x01137720 = 9;
             *(volatile s32 *)0x01137718 = 0;
         }
@@ -30,7 +30,7 @@ s32 func_01F25930(void) {
         }
         break;
     case 0xD:
-        func_11FF20(*(volatile s32 *)0x3FF780, 0);
+        playerSetEventFlag4000(*(volatile s32 *)0x3FF780, 0);
         return 1;
     }
     return 0;

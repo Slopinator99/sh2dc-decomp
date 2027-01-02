@@ -46,7 +46,7 @@ extern EventMessage D_011F1EC0;
 extern EventMessage _EventQueue[];
 
 void memset(void *, int, int);
-int func_002C1CF0(float);
+int fptoui(float);
 float DSS_Wrapper_AllVibrationRatio_Get(void);
 int DSS_Wrapper_ActuaterData_Send(unsigned int, unsigned int, int);
 void utilExclLockOtherThread(void);
@@ -566,7 +566,7 @@ void TotalActuaterLV_Send(unsigned int ControllerID, unsigned int ActuaterType) 
         break;
     }
     lv *= ratio;
-    DSS_Wrapper_ActuaterData_Send(ControllerID, ActuaterType, func_002C1CF0(lv));
+    DSS_Wrapper_ActuaterData_Send(ControllerID, ActuaterType, fptoui(lv));
     TotalActuaterLV_Initialize(ControllerID, ActuaterType);
 }
 

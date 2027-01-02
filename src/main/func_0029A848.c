@@ -1,8 +1,9 @@
 /* CC: ee-gcc -O2 -G8 */
+/* libcLineFlush: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 fflush();
-short func_0029A848(void)
+short libcLineFlush(void)
 {
  do { fflush(); } while (0);
 }

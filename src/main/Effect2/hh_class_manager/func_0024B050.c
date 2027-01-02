@@ -1,8 +1,9 @@
 /* CFLAGS: -O1,p */
+/* impactRingPush: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
-/* func_0024B050 (the descriptor ring push), QueueObject_deQueue (func_0024B0E0) and ImpactDescriptor_Post (src/Effect2/hh_class_manager.c). One file
-   because func_0024B050 is static: ImpactDescriptor_Post keeps its result in t1 across the call, which mwcc only
+/* impactRingPush (the descriptor ring push), QueueObject_deQueue (func_0024B0E0) and ImpactDescriptor_Post (src/Effect2/hh_class_manager.c). One file
+   because impactRingPush is static: ImpactDescriptor_Post keeps its result in t1 across the call, which mwcc only
    does for a static callee defined earlier in the same file. */
 
 typedef struct { __int128 v[4]; } Q64;
@@ -14,7 +15,7 @@ typedef struct {
     Q64 *buf;
 } Ring;
 
-static s32 func_0024B050(Ring *r, Q64 *e) {
+static s32 impactRingPush(Ring *r, Q64 *e) {
     u32 i;
     s32 ret = 0;
 
@@ -44,17 +45,17 @@ s32 func_0024B0E0(Ring *r, Q64 *e) {
     return ret;
 }
 
-void func_001EA410();
+void wrapPrintf();
 
 s32 ImpactDescriptor_Post(s8 *mgr, Q64 *e) {
     s32 ret = 0;
 
     if (*(u32 *)e >= V2001(0x39, 0x38)) {
-        func_001EA410("--------------------Class_Descriptor Over!!");
+        wrapPrintf("--------------------Class_Descriptor Over!!");
         for (;;) {
         }
     }
-    if (func_0024B050((Ring *)(mgr + 0x30), e)) {
+    if (impactRingPush((Ring *)(mgr + 0x30), e)) {
         ret = 1;
     }
     return ret;

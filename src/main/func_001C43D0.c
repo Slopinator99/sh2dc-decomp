@@ -1,5 +1,6 @@
+/* fontFlag400Off: a name of ours, the original name is not known */
 extern unsigned int oddeven;
 
-void func_001C43D0(void) {
+void fontFlag400Off(void) {
     oddeven &= ~0x400;
 }

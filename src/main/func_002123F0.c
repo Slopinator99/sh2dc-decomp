@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enONICtrlDamage2123F0: a name of ours, the original name is not known */
 typedef struct Enemy {
     char pad0[2];
     signed char x2;     /* 0x02 */
@@ -12,25 +13,25 @@ typedef struct Enemy {
     char pad58[0x70];
     struct Enemy *xC8;  /* 0xC8 */
 } Enemy;
-void func_00144DA0(float a, float b);
-int func_00213010(Enemy *e);
+void enemySetMoveTarget(float a, float b);
+int enONIGetDamageAnime(Enemy *e);
 int enCheckDeath(Enemy *e);        /* enCheckDeath */
 void enResetDamage(Enemy *e);       /* enResetDamage */
-void func_00213A60(Enemy *e, int m);
+void enONISetAnime(Enemy *e, int m);
 void enFlagResetCritical(Enemy *e);       /* enFlagResetCritical */
 int enCheckDamage(Enemy *e);        /* enCheckDamage */
-int func_00213170(Enemy *e);
-void func_00212D50(Enemy *e);
+int enONICheckDamageResult(Enemy *e);
+void enONIStartDeath(Enemy *e);
 
-void func_002123F0(Enemy *e) {
+void enONICtrlDamage2123F0(Enemy *e) {
     int m;
 
     switch (e->x3) {
     case 0:
         if (e->x4 != 2) {
-            func_00144DA0(1000000.0f, 1000000.0f);
+            enemySetMoveTarget(1000000.0f, 1000000.0f);
         }
-        m = func_00213010(e);
+        m = enONIGetDamageAnime(e);
         if (m == 0) {
             if (e->x4 == 2 && enCheckDeath(e) && enCheckDeath(e->xC8)) {
                 m = 7;
@@ -41,17 +42,17 @@ void func_002123F0(Enemy *e) {
                 break;
             }
         }
-        func_00213A60(e, m);
+        enONISetAnime(e, m);
         enFlagResetCritical(e);
         e->x3++;
         break;
     case 1:
-        if (enCheckDamage(e) && func_00213170(e)) {
+        if (enCheckDamage(e) && enONICheckDamageResult(e)) {
             break;
         }
         if (e->x14 == -1) {
             if (e->x4 == 2 && enCheckDeath(e) && enCheckDeath(e->xC8)) {
-                func_00212D50(e);
+                enONIStartDeath(e);
             } else {
                 if (e->x4 == 2) {
                     e->x50 = e->x54;

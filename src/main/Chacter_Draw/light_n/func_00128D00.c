@@ -2,10 +2,10 @@
 #pragma opt_common_subs on
 #include "types.h"
 
-u32 *func_001281A0(s32);
+u32 *lightGetWork(s32);
 s32 ktVu0ApplyMatrixXYZ1();
 s32 ktVu0ApplyMatrixXYZ0();
-s32 func_002BDE48();
+s32 sceVu0CopyMatrix();
 extern s32 D_010F6CD0;
 
 void UpdateViewParams(void) {
@@ -14,10 +14,10 @@ void UpdateViewParams(void) {
     u32 *temp_v0;
     u32 temp_a1;
 
-    func_002BDE48(sp30, &D_010F6CD0);
+    sceVu0CopyMatrix(sp30, &D_010F6CD0);
     var_s0 = 0;
     while (var_s0 < 0xC) {
-        temp_v0 = func_001281A0(var_s0);
+        temp_v0 = lightGetWork(var_s0);
         temp_a1 = *temp_v0;
         switch (temp_a1) {
         case 1:

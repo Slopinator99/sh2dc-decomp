@@ -1,7 +1,7 @@
 /* TiniEnv (src/Chacter_Draw/model3_vu1_n.c, beta debug symbols, align) */
 extern char D_002D2A00[];
-extern void func_002BCAD0(int, char *, int, int, int, int);
+extern void sceVif1PkRef(int, char *, int, int, int, int);
 
 void TiniEnv(int a) {
-    func_002BCAD0(a, D_002D2A00, 4, 0, 0x50000004, 0);
+    sceVif1PkRef(a, D_002D2A00, 4, 0, 0x50000004, 0);
 }

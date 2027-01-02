@@ -1,3 +1,4 @@
+/* Blood00_SetRoomColor: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 RoomNameJms();
@@ -14,7 +15,7 @@ extern s8 D_00399AC0[];
 extern s8 *D_00399B00;
 extern s8 *D_00399B08;
 
-void func_00244F20(s32 arg0) {
+void Blood00_SetRoomColor(s32 arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;

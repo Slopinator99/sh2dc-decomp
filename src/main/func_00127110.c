@@ -1,11 +1,12 @@
 /* CFLAGS: -O1,p */
+/* clusterFreeList: a name of ours, the original name is not known */
 #include "types.h"
 
 #define NULL ((void *)0)
 extern s8 D_00406880[];
 extern s32 *D_0041DF80;
 extern s32 D_0041DF84;
-void func_00127110(s32 *node) {
+void clusterFreeList(s32 *node) {
     s32 save;
     s32 o;
 

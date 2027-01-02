@@ -1,6 +1,6 @@
-/* type (src/shGs/sh2gfw_GS_NewLoopEnv.c, beta debug symbols, exact) */
+/* loopEnvGetA: a name of ours, the original name is not known */
 extern char D_002D6A60[];
 
-char *func_00195750(void) {
+char *loopEnvGetA(void) {
     return D_002D6A60;
 }

@@ -13,8 +13,8 @@ extern f32 D_01F25CD0[4];
 extern f32 D_01F25CE0[4];
 extern f32 D_01F25CF0[4];
 extern f32 D_01F25D00[4];
-void func_2BDE38(f32 *, f32 *);
-void func_2BDC48(f32 *, f32 *);
+void sceVu0CopyVector(f32 *, f32 *);
+void sceVu0Normalize(f32 *, f32 *);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 
 void func_01F256E0(void) {
@@ -32,12 +32,12 @@ void func_01F256E0(void) {
         g = D_01F25CA0[i];
         b[i] = 2.0f * g - D_01F25CC0[i] - k * D_01F25CE0[i] * (g - D_01F25C80[i]);
     }
-    func_2BDE38(D_01F25CB0, D_01F25C90);
-    func_2BDE38(D_01F25C90, a);
-    func_2BDC48(a, a);
-    func_2BDE38(D_01F25CC0, D_01F25CA0);
-    func_2BDE38(D_01F25CA0, b);
-    func_2BDC48(b, b);
+    sceVu0CopyVector(D_01F25CB0, D_01F25C90);
+    sceVu0CopyVector(D_01F25C90, a);
+    sceVu0Normalize(a, a);
+    sceVu0CopyVector(D_01F25CC0, D_01F25CA0);
+    sceVu0CopyVector(D_01F25CA0, b);
+    sceVu0Normalize(b, b);
     sh2gfw_Set_PallarelLight(a, D_01F25CF0, 1);
     sh2gfw_Set_PallarelLight(b, D_01F25D00, 2);
 }

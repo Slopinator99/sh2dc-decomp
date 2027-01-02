@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegOutputFramePicture: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -14,5 +15,5 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
-void func_002B7EA0(MPEG_P_ Pt *p) { MPEG_LOCAL struct Q *q = MPEG_H; func_002B7D10(MPEG_A_ p, &q->x10, &q->x18, &q->x20); c->x80 = MPEG_H->x10; c->x88 = D_003B2100[(s32)(MPEG_H->x20 >> 5) & 15]; c->xCC = p->x5C; c->xD0 = p->x60; c->xB4 = p->x44; c->xB8 = p->x48; c->xBC = p->x4C; c->xC0 = p->x50; c->xC4 = p->x54; c->xC8 = p->x58; if (func_002B79D8(MPEG_A_ p) && p->x28 == 1) { if (c->xB0) func_002B8878(MPEG_A_ p); else func_002B7A78(MPEG_A_ p); func_002B7CE8(MPEG_A); } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(MPEG_H); n = 0; } }
+void mpegOutputFramePicture(MPEG_P_ Pt *p) { MPEG_LOCAL struct Q *q = MPEG_H; mpegCalcTimeStamps(MPEG_A_ p, &q->x10, &q->x18, &q->x20); c->x80 = MPEG_H->x10; c->x88 = D_003B2100[(s32)(MPEG_H->x20 >> 5) & 15]; c->xCC = p->x5C; c->xD0 = p->x60; c->xB4 = p->x44; c->xB8 = p->x48; c->xBC = p->x4C; c->xC0 = p->x50; c->xC4 = p->x54; c->xC8 = p->x58; if (mpegCheckImageSize(MPEG_A_ p) && p->x28 == 1) { if (c->xB0) mpegConvertFrame(MPEG_A_ p); else mpegCopyFrameRaw(MPEG_A_ p); mpegMarkEnd(MPEG_A); } }

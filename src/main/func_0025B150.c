@@ -1,6 +1,7 @@
+/* effectGetWorldScreenMatrixA: a name of ours, the original name is not known */
 extern int _pWork;
-extern void func_002BDE48(int, int);
+extern void sceVu0CopyMatrix(int, int);
 
-void func_0025B150(int p0) {
-    func_002BDE48(p0, _pWork + 0x40);
+void effectGetWorldScreenMatrixA(int p0) {
+    sceVu0CopyMatrix(p0, _pWork + 0x40);
 }

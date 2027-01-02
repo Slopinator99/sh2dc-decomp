@@ -2,11 +2,11 @@
 /* CmdServInit (src/Multi_thr/util/cmd_serv.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_001E9E10();
-s32 func_001E9E20();
+s32 shThreadCreate();
+s32 shSemaCreate();
 s32 StartThread();
 s32 DeleteSema();
-extern s32 func_00190120;
+extern s32 cmdServThread;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -41,22 +41,22 @@ s32 CmdServInit(Unk190590 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
     s->x14 = (s8 *)s + 0x80;
     sem1 = -1;
     sem2 = sem1;
-    sem0 = func_001E9E20(0, 1, 0);
+    sem0 = shSemaCreate(0, 1, 0);
     if (sem0 == -1) {
         goto fail;
     }
-    sem1 = func_001E9E20(0, 1, 0);
+    sem1 = shSemaCreate(0, 1, 0);
     if (sem1 == -1) {
         goto fail;
     }
-    sem2 = func_001E9E20(0, 0x100, 0);
+    sem2 = shSemaCreate(0, 0x100, 0);
     if (sem2 == -1) {
         goto fail;
     }
     s->x00 = sem0;
     s->x04 = sem1;
     s->x08 = sem2;
-    th = func_001E9E10(&func_00190120, prio, stack, stacksize, 0);
+    th = shThreadCreate(&cmdServThread, prio, stack, stacksize, 0);
     if (th == -1) {
         goto fail;
     }

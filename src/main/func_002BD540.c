@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* scfAddMinutes: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "scf_2001.h"
@@ -12,8 +13,8 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
-void func_002BD2B8(u8 *); void func_002BD518(u8 *); void func_002BD4E8(u8 *);
-void func_002BD540(u8 *t, s32 n) { SCF_ASSERT(t, 416, scf_null) SCF_ASSERT(n >= -1440 && n <= 1440, 417, scf_minutes) func_002BD2B8(t); { s32 m = t[2]; m += n; n = m; } if (n >= 0) { while (n > 60) { n -= 60; func_002BD4E8(t); } } else { while (n < 0) { n += 60; func_002BD518(t); } } t[2] = n; func_002BD320(t); }
+void scfClockBcdToBin(u8 *); void scfPreviousHour(u8 *); void scfNextHour(u8 *);
+void scfAddMinutes(u8 *t, s32 n) { SCF_ASSERT(t, 416, scf_null) SCF_ASSERT(n >= -1440 && n <= 1440, 417, scf_minutes) scfClockBcdToBin(t); { s32 m = t[2]; m += n; n = m; } if (n >= 0) { while (n > 60) { n -= 60; scfNextHour(t); } } else { while (n < 0) { n += 60; scfPreviousHour(t); } } t[2] = n; scfClockBinToBcd(t); }

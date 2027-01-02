@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* playerWeaponEffects: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern s32 D_003FF780; extern u8 D_003FF7F0, D_003FFCAC, D_003FFAA9; u16 *shCharacterAnimeGetInfo_(s32, s32); s16 shCharacterAnimeFrameGet_(s32, s32); void func_00208880(s32);
-void func_00279DF0(void) {
+extern s32 D_003FF780; extern u8 D_003FF7F0, D_003FFCAC, D_003FFAA9; u16 *shCharacterAnimeGetInfo_(s32, s32); s16 shCharacterAnimeFrameGet_(s32, s32); void cartridgeSetTask(s32);
+void playerWeaponEffects(void) {
     V2001(u16 *an;, s16 k;)
     s16 fr;
     V2001(s16 k;, u16 *an;)
@@ -73,7 +74,7 @@ void func_00279DF0(void) {
                 }
 #endif
                 for (; n > 0; n--) {
-                    func_00208880(D_003FFCAC);
+                    cartridgeSetTask(D_003FFCAC);
                 }
             }
             D_003FFAA9 = 1;

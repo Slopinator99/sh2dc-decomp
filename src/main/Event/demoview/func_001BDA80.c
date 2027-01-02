@@ -19,7 +19,7 @@ extern u8 D_011C1E80[];
 s32 shSdStat(void);
 void shSdCall(s32, s32, s32, s32);
 f32 shGetDT(void);
-void func_001EA410(void *, ...);
+void wrapPrintf(void *, ...);
 void fontClear(void);
 void fontMessageNum(void *, u16);
 static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
@@ -50,7 +50,7 @@ f32 SubtitlesManager(void)
     D_011444E8 += shGetDT();
     if (((shSdStat() & 0xF0) != 0x40) && ((shSdStat() & 0xF0) != 0x50))
       return 0.0f;
-    func_001EA410("%f\n", D_011444E8);
+    wrapPrintf("%f\n", D_011444E8);
     shSdCall(0x3F7, 0, 0, 0);
   }
   D_011444C8 += 30.0f * shGetDT();

@@ -1,5 +1,6 @@
-void func_001ED7A0(void);
+/* gameWaitLoadAll: a name of ours, the original name is not known */
+void gameWaitLoad(void);
 
-void func_001ED6B0(void) {
-    func_001ED7A0();
+void gameWaitLoadAll(void) {
+    gameWaitLoad();
 }

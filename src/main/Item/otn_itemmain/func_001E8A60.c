@@ -3,10 +3,10 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810;
-void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, s32); void spkCloseGiftag(void); s32 func_00201360(s32); s32 func_00201370(s32); u64 func_002BF110(f32); f32 shGetDT(void);
-#define XYZ(x, y, z) ((u64)func_00201360(x) | ((u64)func_00201370(y) << 16) | ((u64)func_00201360(z) << 32) | 0xFF00000000000000)
-#define PA(x, y, z) { u64 v; u64 c; v = (u64)func_00201360(x) | ((u64)func_00201370(y) << 16) | ((u64)func_00201360(z) << 32); c = 0xFF00000000000000; PK(v | c); }
-extern s16 D_01180CEC[4]; extern f32 D_01180CF4[3]; void func_001EA7E0(f32, s16, s32, s32, s32, s32);
+void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, s32); void spkCloseGiftag(void); s32 menuToGsX(s32); s32 menuToGsY(s32); u64 __fixunssfdi(f32); f32 shGetDT(void);
+#define XYZ(x, y, z) ((u64)menuToGsX(x) | ((u64)menuToGsY(y) << 16) | ((u64)menuToGsX(z) << 32) | 0xFF00000000000000)
+#define PA(x, y, z) { u64 v; u64 c; v = (u64)menuToGsX(x) | ((u64)menuToGsY(y) << 16) | ((u64)menuToGsX(z) << 32); c = 0xFF00000000000000; PK(v | c); }
+extern s16 D_01180CEC[4]; extern f32 D_01180CF4[3]; void itemDrawSmallChar(f32, s16, s32, s32, s32, s32);
 typedef union { u64 d; f64 f; } PkU;
 #define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
@@ -18,13 +18,13 @@ void look_combine(void) {
     f32 *a;
 
     if (D_01180CEC[0] != 0) {
- func_001EA7E0(0.4f, (s16)(s32)D_01180CEC[0], 0x780, 0x430, 0x80, 2);
+ itemDrawSmallChar(0.4f, (s16)(s32)D_01180CEC[0], 0x780, 0x430, 0x80, 2);
     }
     if (D_01180CEC[1] != 0) {
- func_001EA7E0(0.4f, (s16)(s32)D_01180CEC[1], 0xAA0, 0x430, 0x80, 2);
+ itemDrawSmallChar(0.4f, (s16)(s32)D_01180CEC[1], 0xAA0, 0x430, 0x80, 2);
     }
     if (D_01180CEC[2] != 0) {
- func_001EA7E0(0.4f, (s16)(s32)D_01180CEC[2], 0xDC0, 0x430, 0x80, 2);
+ itemDrawSmallChar(0.4f, (s16)(s32)D_01180CEC[2], 0xDC0, 0x430, 0x80, 2);
     }
     for (i = 0; i < 3; i++) {
         if (D_01180CEC[i] != 0) {

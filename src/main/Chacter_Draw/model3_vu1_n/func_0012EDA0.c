@@ -1,16 +1,17 @@
 /* CFLAGS: -O1,p */
+/* modelSendVu1Lights: a name of ours, the original name is not known */
 #include "types.h"
 #include "sh2_types.h"
 
 s32 LightNValidParallelMatrices();
 f32 LightReflectionBrightness();
 s32 LightNValidExtras();
-s32 *func_001299B0(s32);
-s32 func_002BCA78();
-void func_002BCAD0(s32, s32, s32, s32, s32, s32);
-s8 *func_002BCD78(s32, s32);
-s32 func_002BCE10();
-s32 func_002BDE38();
+s32 *lightGetActive(s32);
+s32 sceVif1PkCnt();
+void sceVif1PkRef(s32, s32, s32, s32, s32, s32);
+s8 *sceVif1PkReserve(s32, s32);
+s32 sceVif1PkAddCode();
+s32 sceVu0CopyVector();
 extern s32 D_004527C0;
 extern s32 D_00453808;
 
@@ -24,7 +25,7 @@ typedef struct {
     /* 0x28 */ f32 x28;
     /* 0x2C */ f32 x2C;
 } Unk12EDA0;
-void func_0012EDA0(Part *arg0, s32 arg1) {
+void modelSendVu1Lights(Part *arg0, s32 arg1) {
     f32 scale;
     s32 *kind;
     s32 n;
@@ -37,23 +38,23 @@ void func_0012EDA0(Part *arg0, s32 arg1) {
     n = LightNValidParallelMatrices();
     m = LightNValidExtras();
     for (i = 1; i < n; i++) {
-        func_002BCAD0(arg1, D_004527C0 + (i << 7) + 0xC0, 8, 0x01000101, D_00453808 | 0x6C080000, 0);
-        func_002BCA78(arg1, 0);
-        func_002BCE10(arg1, D_00453808 | 0x04000000);
-        func_002BCE10(arg1, 0x14000008);
+        sceVif1PkRef(arg1, D_004527C0 + (i << 7) + 0xC0, 8, 0x01000101, D_00453808 | 0x6C080000, 0);
+        sceVif1PkCnt(arg1, 0);
+        sceVif1PkAddCode(arg1, D_00453808 | 0x04000000);
+        sceVif1PkAddCode(arg1, 0x14000008);
         D_00453808 ^= 0x200;
     }
     for (i = 0; i < m; i++) {
-        kind = func_001299B0(i);
-        func_002BCAD0(arg1, D_004527C0 + (i << 6) + 0x2C0, 4, 0x01000101, D_00453808 | 0x6C040000, 0);
-        func_002BCA78(arg1, 0);
-        func_002BCE10(arg1, D_00453808 | 0x04000000);
+        kind = lightGetActive(i);
+        sceVif1PkRef(arg1, D_004527C0 + (i << 6) + 0x2C0, 4, 0x01000101, D_00453808 | 0x6C040000, 0);
+        sceVif1PkCnt(arg1, 0);
+        sceVif1PkAddCode(arg1, D_00453808 | 0x04000000);
         switch (*kind) {
         case 2:
-            func_002BCE10(arg1, 0x1400000A);
+            sceVif1PkAddCode(arg1, 0x1400000A);
             break;
         case 3:
-            func_002BCE10(arg1, 0x1400000C);
+            sceVif1PkAddCode(arg1, 0x1400000C);
             break;
         }
         D_00453808 ^= 0x200;
@@ -61,18 +62,18 @@ void func_0012EDA0(Part *arg0, s32 arg1) {
     scale = LightReflectionBrightness();
     a = D_004527C0;
     c = 0x01000101;
-    func_002BCAD0(arg1, a, 0xA, c, D_00453808 | 0x6C0A0000, 0);
-    func_002BCA78(arg1, 0);
-    func_002BCE10(arg1, 0x01000101);
-    func_002BCE10(arg1, (D_00453808 + 0xA) | 0x6C030000);
-    q = (Unk12EDA0 *)func_002BCD78(arg1, 0xC);
-    func_002BDE38(q, (s8 *)arg0 + 0x60);
+    sceVif1PkRef(arg1, a, 0xA, c, D_00453808 | 0x6C0A0000, 0);
+    sceVif1PkCnt(arg1, 0);
+    sceVif1PkAddCode(arg1, 0x01000101);
+    sceVif1PkAddCode(arg1, (D_00453808 + 0xA) | 0x6C030000);
+    q = (Unk12EDA0 *)sceVif1PkReserve(arg1, 0xC);
+    sceVu0CopyVector(q, (s8 *)arg0 + 0x60);
     q->x0C = 0x3F800000;
-    func_002BDE38((s8 *)q + 0x10, (s8 *)arg0 + 0x70);
+    sceVu0CopyVector((s8 *)q + 0x10, (s8 *)arg0 + 0x70);
     q->x1C = 0x3F800000;
     q->x28 = arg0->phong_param_a * scale;
     q->x2C = arg0->phong_param_b * scale;
-    func_002BCE10(arg1, D_00453808 | 0x04000000);
-    func_002BCE10(arg1, 0x1400000E);
+    sceVif1PkAddCode(arg1, D_00453808 | 0x04000000);
+    sceVif1PkAddCode(arg1, 0x1400000E);
     D_00453808 ^= 0x200;
 }

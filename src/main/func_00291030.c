@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* ShadowLight10B_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 
 /* What the code shows of this data; names of the fields are ours. */
@@ -6,7 +7,7 @@ typedef struct {
     s8 p00[0x14];
     /* 0x14 */ s32 x14;
 } Unk291030;
-s32 func_00291030(Unk291030 *arg0) {
+s32 ShadowLight10B_Initialize(Unk291030 *arg0) {
     u32 var_v1;
 
     arg0->x14 = 0;

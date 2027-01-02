@@ -4,13 +4,13 @@
 #include "sub_character.h"
 /* enINSCtrlApproach (src/Enemy/en_insect.c, beta debug symbols) */
 void enInitPath(void *p, float a);
-void func_00270C90(EnLOCAL_DATA *e);
+void enINSSetTimer(EnLOCAL_DATA *e);
 int enCalcTimer(int n);
 void enSoundCall3D(int id, float *pos, float vol);
-float *func_00145A10(EnLOCAL_DATA *e);
+float *enemyGetTargetPos(EnLOCAL_DATA *e);
 float shGetDT(void);
 int shGetDF(void);
-float func_00270CF0(void);
+float enINSGetAttackRate(void);
 void enINSMove(EnLOCAL_DATA *e, float *pos, float a, float b, float c);
 int enReduceTimer(EnLOCAL_DATA *e);
 int enCheckPlayerSprayNow(void);
@@ -33,7 +33,7 @@ void enINSCtrlApproach(EnLOCAL_DATA *e) {
             enInitPath((char *)&e->path, s->rot.y);
         }
         e->u.ins.def_speed = e->u.ins.move_speed = 500.0f;
-        func_00270C90(e);
+        enINSSetTimer(e);
         e->x100[0] = enCalcTimer(0xF);
         e->slv++;
         {
@@ -42,7 +42,7 @@ void enINSCtrlApproach(EnLOCAL_DATA *e) {
             enSoundCall3D(0x49B2, p, v);
         }
     }
-    src = func_00145A10(e);
+    src = enemyGetTargetPos(e);
     dst = tmp;
     asm {
         ASM_NOREORDER
@@ -74,7 +74,7 @@ void enINSCtrlApproach(EnLOCAL_DATA *e) {
     tmp[1] = -16800.0f;
     k1 = 0.8f;
     k2 = 0.08726646f;
-    enINSMove(e, tmp, k1, k2, spd * func_00270CF0());
+    enINSMove(e, tmp, k1, k2, spd * enINSGetAttackRate());
     if (enReduceTimer(e) <= 0) {
         e->mlv = 2;
         e->slv = 0;

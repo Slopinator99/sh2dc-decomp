@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegExtensions: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -11,10 +12,10 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(MPEG_H); n = 0; } }
 typedef s32 Fn(C *); typedef struct { Fn *f[11]; } T; extern T D_003CBD88;
 #define MPEG_CTX C
 #define MPEG_HANDLE struct Q *
 #include "mpeg_2001.h"
-void func_002B69F8(MPEG_T_ s32);
-void func_002B6EF8(MPEG_P) { V2001(T t = D_003CBD88;, ) u32 k; func_002B6C38(MPEG_A); while ((k = func_002B68F0(MPEG_A_ 32)) == 0x1B5 || k == 0x1B2) { if (k == 0x1B5) { func_002B69F8(MPEG_A_ 32); { u32 i = func_002B6AE8(MPEG_A_ 4); i = i > 10 ? 0 : i; V2001(t.f[i](c), mpeg_table[i]()); } func_002B6C38(MPEG_A); } else { func_002B69F8(MPEG_A_ 32); func_002B6C38(MPEG_A); } } }
+void mpegSkipBits(MPEG_T_ s32);
+void mpegExtensions(MPEG_P) { V2001(T t = D_003CBD88;, ) u32 k; mpegNextStartCode(MPEG_A); while ((k = mpegPeekBits(MPEG_A_ 32)) == 0x1B5 || k == 0x1B2) { if (k == 0x1B5) { mpegSkipBits(MPEG_A_ 32); { u32 i = mpegGetBits(MPEG_A_ 4); i = i > 10 ? 0 : i; V2001(t.f[i](c), mpeg_table[i]()); } mpegNextStartCode(MPEG_A); } else { mpegSkipBits(MPEG_A_ 32); mpegNextStartCode(MPEG_A); } } }

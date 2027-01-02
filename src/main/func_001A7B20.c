@@ -1,8 +1,9 @@
+/* shadowIsSkipRoom: a name of ours, the original name is not known */
 #include "version.h"
-int *func_002413B0(void);
+int *drawEnvGetCurrent(void);
 
-int func_001A7B20(void) {
-    switch (*func_002413B0()) {
+int shadowIsSkipRoom(void) {
+    switch (*drawEnvGetCurrent()) {
     case 0x90016:
     case 0xA0079:
     case 0xA007D:

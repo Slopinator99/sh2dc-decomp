@@ -35,9 +35,9 @@ typedef struct {
     int x38;            /* 0x38 */
     int x3C;            /* 0x3C */
 } ImpactDesc;
-void func_00276630(FireObj *o, void *pE);   /* Object_Initialize; reads only o, but the caller passes pE (keeps a1 live) */
-void func_002BDE38(Vec4 *dst, Vec4 *src);
-void func_002BDDA8(Vec4 *dst, Vec4 *a, Vec4 *b);
+void FirePhenomenon00_Object_Initialize(FireObj *o, void *pE);   /* Object_Initialize; reads only o, but the caller passes pE (keeps a1 live) */
+void sceVu0CopyVector(Vec4 *dst, Vec4 *src);
+void sceVu0AddVector(Vec4 *dst, Vec4 *a, Vec4 *b);
 void HH_Effect_Object_Impact_Post(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
 void HH_Effect_Object_DesignateHandleInstance_Clear(int handle);                     /* HH_Effect_Object_DesignateHandleInstance_Clear */
 void HH_Effect_Object_DesignateClassInstance_Clear(int cls);                        /* HH_Effect_Object_DesignateClassInstance_Clear */
@@ -49,12 +49,12 @@ extern FireSrc D_003A2EA0[16];
 static inline void FirePost(ImpactDesc *d, FireSrc *e) {
     d->x30 = e->x30;
     d->x34 = e->x34;
-    func_002BDE38(&d->pos, &e->pos);
+    sceVu0CopyVector(&d->pos, &e->pos);
     d->type = e->type[0];
     d->handle = &e->handle[0];
     d->x38 = e->x38[0];
     HH_Effect_Object_Impact_Post(d);
-    func_002BDDA8(&d->pos, &e->pos, &e->off);
+    sceVu0AddVector(&d->pos, &e->pos, &e->off);
     d->type = e->type[1];
     d->handle = &e->handle[1];
     d->x38 = e->x38[1];
@@ -71,7 +71,7 @@ unsigned int HH_Class_Fire_Phenomenon_00(void *pBlock, void *pE) {
 
     switch (o->step) {
     case 0:
-        func_00276630(o, pE);
+        FirePhenomenon00_Object_Initialize(o, pE);
         o->step = 1;
         break;
     case 1:

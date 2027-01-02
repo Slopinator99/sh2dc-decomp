@@ -15,21 +15,21 @@ extern s32 D_3D3FD8, D_3D3FE0, D_3D3FE8, D_3D3FF0;
 void FcRead(void *, s32);
 s32 FcGetFileSize(void *);
 void fsSync();
-void func_11FF20();
+void playerSetEventFlag4000();
 void shSdCall(s32, s32, s32, s32);
 s32 shSdStat(void);
 void EvSubPictureStart();
-void func_1B69D0();
+void evDrawCursorFade();
 void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);
-void func_242590();
-void func_242730();
+void dispSetFlag();
+void noiseInit();
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck(void);
 s32 func_01F26220(f32);
 void func_01F262C0(void);
 void func_01F26610(void);
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 s32 func_01F25B40(void) {
     PicDraw_Data m;
@@ -45,7 +45,7 @@ s32 func_01F25B40(void) {
         D_01F27538 = D_01F27540 + ((FcGetFileSize(&D_3D3FE8) + 0x7FF) & ~0x7FF);
         { s32 p = D_01F27538; FcRead(&D_3D3FF0, p); }
         fsSync(0, -1);
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         D_1137700 = 0.24f;
         shSdCall(0x3F4, 0, 0, 0);
         shSdCall(0xEAD2, 0, 0, 0);
@@ -55,11 +55,11 @@ s32 func_01F25B40(void) {
         shQzero(&m, 0x44);
         m.otp = 0;
         PictureDraw(&m);
-        func_1B69D0();
+        evDrawCursorFade();
         if ((shSdStat() & 0xF0) != 0x40 && (shSdStat() & 0xF0) != 0x50) {
             ScreenEffectFadeStart(3, 0.0f);
         } else {
-            func_242590();
+            dispSetFlag();
             shSdCall(0x3F7, 0, 0, 0);
             ScreenEffectFadeStart(4, 1.0f);
             D_1137720 = D_1137720 + 1;
@@ -164,11 +164,11 @@ s32 func_01F25B40(void) {
         func_01F262C0();
         break;
     default:
-        func_11FF20(PL, 0);
-        func_242730();
+        playerSetEventFlag4000(PL, 0);
+        noiseInit();
         return 1;
     }
-    if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+    if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
         D_1137720 = -1;
         shSdCall(0x3F4, 0, 0, 0);
     }

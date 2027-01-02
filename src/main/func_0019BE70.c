@@ -1,4 +1,5 @@
-float func_0019BE70(int a0) {
+/* shSd3dGetRangeOffset: a name of ours, the original name is not known */
+float shSd3dGetRangeOffset(int a0) {
     switch (a0) {
     case 0x9C8A:
     case 0x9C73:

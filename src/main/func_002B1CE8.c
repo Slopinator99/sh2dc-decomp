@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
+/* osdPatchIsNeeded: a name of ours, the original name is not known */
 void GetOsdConfigParam(unsigned int *);
 void SetOsdConfigParam(unsigned int *);
-int func_002B1CE8(void)
+int osdPatchIsNeeded(void)
 {
     unsigned int a, b;
 

@@ -1,5 +1,6 @@
+/* Blood00_SetColorKind: a name of ours, the original name is not known */
 extern int D_011F6580;
 
-void func_00245290(int v) {
+void Blood00_SetColorKind(int v) {
     D_011F6580 = v;
 }

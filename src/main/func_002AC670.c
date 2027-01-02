@@ -1,12 +1,13 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceSifGetNextRequest (libsifrpc): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002B1AE0();
-s32 func_002B1B28();
-void *func_002AC670(void *arg0)
+s32 DIntr();
+s32 EIntr();
+void *sceSifGetNextRequest(void *arg0)
 {
   void *temp_s1;
-  func_002B1AE0();
+  DIntr();
   temp_s1 = *((void **) (((s8 *) arg0) + 0xC));
   if (!(temp_s1 != ((void *) 0)))
   {
@@ -17,6 +18,6 @@ void *func_002AC670(void *arg0)
     *((s32 *) (((s8 *) arg0) + 4)) = 1;
     *((void **) (((s8 *) arg0) + 0xC)) = *((void **) (((s8 *) temp_s1) + 0x3C));
   }
-  func_002B1B28();
+  EIntr();
   return temp_s1;
 }

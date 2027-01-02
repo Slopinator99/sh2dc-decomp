@@ -24,21 +24,21 @@ typedef struct {
 extern McWork *D_011F3300;
 extern McCtl D_011F3310;
 void mcSetFileName(signed char dir, signed char file);
-void func_002B2FC8(int port, int slot, char *path);
+void sceMcDelete(int port, int slot, char *path);
 void func_002241B0(void);
 void mcSetDirName(signed char port);     /* mcSetDirName */
 void mcJoinDirName(signed char port);
-void func_0022ABC0(char *path);
-void func_002B2600(int fd, void *buf, int size);
+void mcOpenReadWrite(char *path);
+void sceMcRead(int fd, void *buf, int size);
 int func_0022F200(void);
 void mcBreakJob(void);
-void func_0022AC30(void);
-void func_002B2498(int fd, int off, int whence);
-void func_0022EC00(signed char slot, signed char dir, signed char file);
-void func_002B2720(int fd, void *buf, int size);
-void func_00225480(int slot);
-void func_00226FF0(int slot);
-void func_00224070(void);
+void mcCloseFile(void);
+void sceMcSeek(int fd, int off, int whence);
+void mcFindLatest(signed char slot, signed char dir, signed char file);
+void sceMcWrite(int fd, void *buf, int size);
+void mcCancelCheckJobs(int slot);
+void mcRequestReadInfo(int slot);
+void mcFinishJob(void);
 
 void mcJobDeleteData(void) {
     int r;
@@ -46,7 +46,7 @@ void mcJobDeleteData(void) {
     switch (D_011F3300->step++) {
     case 0:
         mcSetFileName(D_011F3300->num / 15, D_011F3300->num % 15);
-        func_002B2FC8(D_011F3300->slot, 0, D_011F3300->path);
+        sceMcDelete(D_011F3300->slot, 0, D_011F3300->path);
         break;
     case 1:
         r = D_011F3300->result;
@@ -55,7 +55,7 @@ void mcJobDeleteData(void) {
         } else {
             mcSetDirName(D_011F3300->num / 15);
             mcJoinDirName(D_011F3300->num / 15);
-            func_0022ABC0(D_011F3300->path);
+            mcOpenReadWrite(D_011F3300->path);
         }
         break;
     case 2:
@@ -63,7 +63,7 @@ void mcJobDeleteData(void) {
             func_002241B0();
         } else {
             D_011F3310.fd = D_011F3300->result;
-            func_002B2600(D_011F3310.fd, D_011F3300, 0x400);
+            sceMcRead(D_011F3310.fd, D_011F3300, 0x400);
         }
         break;
     case 3:
@@ -71,24 +71,24 @@ void mcJobDeleteData(void) {
             func_002241B0();
         } else if (func_0022F200() != 0) {
             mcBreakJob();
-            func_0022AC30();
+            mcCloseFile();
         } else {
-            func_002B2498(D_011F3310.fd, 0, 0);
+            sceMcSeek(D_011F3310.fd, 0, 0);
         }
         break;
     case 4:
         if (D_011F3300->result < 0) {
             func_002241B0();
         } else {
-            func_0022EC00(D_011F3300->slot, D_011F3300->num / 15, D_011F3300->num % 15);
-            func_002B2720(D_011F3310.fd, D_011F3300, 0x400);
+            mcFindLatest(D_011F3300->slot, D_011F3300->num / 15, D_011F3300->num % 15);
+            sceMcWrite(D_011F3310.fd, D_011F3300, 0x400);
         }
         break;
     case 5:
         if (D_011F3300->result < 0) {
             func_002241B0();
         } else {
-            func_0022AC30();
+            mcCloseFile();
         }
         break;
     case 6:
@@ -97,9 +97,9 @@ void mcJobDeleteData(void) {
         } else {
             D_011F3310.flag |= 1;
             D_011F3310.slot = -1;
-            func_00225480(D_011F3300->slot);
-            func_00226FF0(D_011F3300->slot);
-            func_00224070();
+            mcCancelCheckJobs(D_011F3300->slot);
+            mcRequestReadInfo(D_011F3300->slot);
+            mcFinishJob();
         }
         break;
     }

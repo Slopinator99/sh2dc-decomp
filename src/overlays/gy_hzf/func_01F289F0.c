@@ -21,7 +21,7 @@ void CharaDataDeleteOne();
 void CharaDataLoadDemo(s32 *, s32);
 s32 CharaWorkCreate(s32, s32, s32 *, V4 *, s32);
 void shCharacterHumanDMARAnimeSetP(s32, s32);
-s32 func_2215F0(s32 *, s32);
+s32 charaDataRead(s32 *, s32);
 
 void func_01F289F0(void) {
     V4 v;
@@ -41,9 +41,9 @@ void func_01F289F0(void) {
     pv->q.v = 0;
     v.f[1] += 3.14159274f;
     shCharacterHumanDMARAnimeSetP(CharaWorkCreate(0x106, 0, &D_01F29530, pv, 0), 0xD49);
-    D_01F29C18 = func_2215F0(&D_3D1728, 0x200);
-    D_01F29C00 = func_2215F0(&D_3D16F8, 0x200);
-    D_01F29C08 = func_2215F0(&D_3D1700, 0x200);
+    D_01F29C18 = charaDataRead(&D_3D1728, 0x200);
+    D_01F29C00 = charaDataRead(&D_3D16F8, 0x200);
+    D_01F29C08 = charaDataRead(&D_3D1700, 0x200);
     D_11377C4 |= 0x10000000;
     if ((D_11377C4 >> 26) & 1) {
         D_11377FC |= 0x200000;

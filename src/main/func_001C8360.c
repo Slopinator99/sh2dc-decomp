@@ -1,7 +1,8 @@
+/* cdSignalDone: a name of ours, the original name is not known */
 void SignalCmd(void);
 void SignalExec(void);
 
-void func_001C8360(void) {
+void cdSignalDone(void) {
     SignalCmd();
     SignalExec();
 }

@@ -1,5 +1,6 @@
+/* sceVu0InversMatrix (libvu0): named after the public Sony SDK function that does the same */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_002BDCD0(void) {
+asm void sceVu0InversMatrix(void) {
     lq $t0, 0x0($a1)
     lq $t1, 0x10($a1)
     lq $t2, 0x20($a1)

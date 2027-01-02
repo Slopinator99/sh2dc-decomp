@@ -10,15 +10,15 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 extern volatile s32 layer_adr;
-void func_2794A0();
+void playerRequestEventAnime();
 s32 PlayerEventAnimeSuccessFrame(void);
 void shCharacterAnimePause();
 s32 EvSubItemGet();
 void shCharacterAnimeRestart();
-s32 func_285310(void);
+s32 mapDimSpotLight(void);
 s32 shCharacterAnimeIsEnd();
 
 s32 func_01F257F0(void) {
@@ -27,8 +27,8 @@ s32 func_01F257F0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x4E21);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x4E21);
         ST(0x10);
     case 0x10:
         if (PlayerEventAnimeSuccessFrame() == 0) {
@@ -43,18 +43,18 @@ s32 func_01F257F0(void) {
         shCharacterAnimeRestart(PL);
         ST(1);
     case 1:
-        func_285310();
+        mapDimSpotLight();
         if (shCharacterAnimeIsEnd(PL) == 0) {
             break;
         }
         ST(0x11);
     case 0x11:
-        if (func_285310() != 0) {
+        if (mapDimSpotLight() != 0) {
             ST(0xD);
         }
         break;
     case 0xD:
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         layer_adr |= 0x2000;
         layer_adr |= 0x10000;
         return 1;

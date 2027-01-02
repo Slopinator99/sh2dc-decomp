@@ -158,7 +158,10 @@ def main():
     a_n = len(asm_blocks & {f[0] for f in funcs})
     a_b = sum(f[2] for f in funcs if f[0] in asm_blocks)
     names = apply_names.code_names()
-    named = sum(1 for f in funcs if f[1] in names)
+    ours = {int(l.split()[0], 16) for f in ("library_names.txt", "own_names.txt")
+            for l in (ROOT / "config/ntsc-u" / f).read_text(encoding="utf-8").splitlines() if l[:2] == "0x" and l.split()[3] == "ours"}
+    named = sum(1 for f in funcs if f[1] in names and f[1] not in ours)
+    own_named = sum(1 for f in funcs if f[1] in names and f[1] in ours)
     gauges = []
 
     # One line per version for the README, which opens to show the exact numbers. The rough percentage is the share of the
@@ -211,7 +214,8 @@ def main():
                 ("Data in source, bytes", [share_of(s, d) for (_, _, d), s in zip((*parts, both), (in_main, in_overlays, src))]),
                 ("Data extracted from your files, bytes", [share_of(s, d) for (_, _, d), s in zip((*parts, both), (extracted, 0, extracted))]),
                 ("Variables without a start value, bytes", [variables("pal-dc" if prefix else "ntsc-u"), variables("pal-dc" if prefix else "ntsc-u", "overlay_variables"), "-"]),
-                ("Functions with their original name", [share_of(named, tot_n), "not counted", "-"])]
+                ("Functions with their original name", [share_of(named, tot_n), "not counted", "-"]),
+                ("Functions with a name of ours", [share_of(own_named, tot_n), "not counted", "-"])]
         n, a, d = both
         own = [(f"{prefix or 'us-'}{key}", what, done, total) for key, what, done, total in (
             ("matched-functions", "Code matched: functions", n[0], n[1]), ("matched-code", "Code matched: bytes", n[2], n[3]),
@@ -299,7 +303,8 @@ def main():
             lines.append(f"| {name} | {part} | {n[0]} / {n[1]} ({pct(n[0], n[1]).strip()}) | "
                          f"{n[2]:,} / {n[3]:,} ({pct(n[2], n[3]).strip()}) |")
     lines += ["", "All versions are built from the same source. All code is proven. Of the data (tables, text, variables) only the part in source is proven (`tools/check_data.py`); the rest still comes from the original files.",
-              f"{named} of the {tot_n} main functions have an original name from the beta's debug symbols; those mapped by position are likely, not certain.",
+              f"{named} of the {tot_n} main functions have an original name (beta debug symbols, or the public name of a library function); those mapped by position are likely, not certain. "
+              f"{own_named} have a name of ours, which only says what the code seems to do.",
               "The rest of this page is about the USA version (NTSC-U).", ""]
     lines.append(f"Main executable (SLUS_202.28): **{m_n} / {tot_n} functions ({pct(m_n, tot_n).strip()})**, "
                  f"{m_b:#x} / {tot_b:#x} bytes of code ({pct(m_b, tot_b).strip()}).")

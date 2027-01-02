@@ -4,12 +4,12 @@
 
 s32 shHdOpenC();
 s32 shHdCloseC();
-s32 func_001C8310();
-s32 func_001C8360();
+s32 cdWaitIdle();
+s32 cdSignalDone();
 s32 shHdRead();
 s32 shHdLseek();
-s32 func_002A9918();
-s32 func_002A9A58();
+s32 SyncDCache();
+s32 InvalidDCache();
 extern s32 D_00366230;
 
 s32 fsSubCmdHdRead0(s32 name, s32 sector, s32 size, s32 buf) {
@@ -25,10 +25,10 @@ s32 fsSubCmdHdRead0(s32 name, s32 sector, s32 size, s32 buf) {
         D_00366230 = 1;
         if (buf != 0) {
             s32 end = buf + size;
-            func_002A9918(buf, end);
-            func_002A9A58(buf, end);
+            SyncDCache(buf, end);
+            InvalidDCache(buf, end);
         }
-        func_001C8310();
+        cdWaitIdle();
         fd = shHdOpenC(name, 1);
         if (fd >= 0) {
             remain = size;
@@ -60,7 +60,7 @@ s32 fsSubCmdHdRead0(s32 name, s32 sector, s32 size, s32 buf) {
         } else {
             ok = 0;
         }
-        func_001C8360();
+        cdSignalDone();
         if (ok != 0) {
             return 1;
         }

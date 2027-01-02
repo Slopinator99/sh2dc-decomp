@@ -4,7 +4,7 @@
 
 #pragma opt_common_subs on
 
-s32 func_00143ED0();
+s32 enemyWorkClear();
 s32 shCharacter_Manage_Delete();
 s8 *shCharacter_Manage_GetCharacterList();
 extern s32 D_01137BB0[];
@@ -15,7 +15,7 @@ void ConnectCharaWorkReset(void)
   s32 *temp_v1;
   s8 *temp_s0;
   s8 *var_a0;
-  func_00143ED0();
+  enemyWorkClear();
   var_a0 = shCharacter_Manage_GetCharacterList();
   while (var_a0 != ((void *) 0))
   {

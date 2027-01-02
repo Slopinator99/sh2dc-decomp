@@ -1,5 +1,6 @@
+/* mpegAverageLumaHalfXY: a name of ours, the original name is not known */
 #include "version.h"
-asm void func_002B5120(void) {
+asm void mpegAverageLumaHalfXY(void) {
     pnor $t9, $zero, $zero
     psrlh $t9, $t9, 15
     psllh $t9, $t9, 1

@@ -1,3 +1,4 @@
+/* enemySetTargetHuman: a name of ours, the original name is not known */
 typedef struct B {
     char pad[0x20];
     struct C *c;
@@ -8,7 +9,7 @@ typedef struct C {
 } C;
 extern int shBattleGetTargetHuman(void *);
 
-void func_00144D60(B *p) {
+void enemySetTargetHuman(B *p) {
     int r = shBattleGetTargetHuman(p->c);
     p->c->r = r;
 }

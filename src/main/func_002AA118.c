@@ -1,6 +1,7 @@
+/* iSuspendThread (kernel): named after the public Sony SDK function that does the same */
 void _iSuspendThread(void);
 void iSignalSema(void);
-asm void func_002AA118(void) {
+asm void iSuspendThread(void) {
     addiu $sp, $sp, -0x20
     sd $ra, 0x10($sp)
     sd $s0, 0x0($sp)

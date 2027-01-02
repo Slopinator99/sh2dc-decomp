@@ -19,13 +19,13 @@ extern s16 D_01F27200[][4];
 extern FI D_1F272A0[];
 extern s32 D_3D2D08, D_3D2D10;
 extern s32 D_01F27190, D_01F271A0, D_01F271B0, D_01F271C0, D_01F271D0, D_01F271E0, D_01F27170, D_01F27180;
-void func_11FF20();
+void playerSetEventFlag4000();
 s32 EvSubFileLoadAndFadeOut(s32, s32 *, s32 *);
 void ScreenEffectFadeStart(s32, f32);
 void func_01F25F30(void);
 s32 ScreenEffectFadeCheck();
-s32 func_1D1100(s32, u64);
-s32 func_1B57F0(s32);
+s32 shPadGetTrigger(s32, u64);
+s32 evMessageStep(s32);
 s32 EvSubItemUse0(s32, s32, s32, s32, s32, s32);
 f32 shGetDT(void);
 void CharaWorkCreate(s32, s32, s32 *, s32 *, s32);
@@ -39,7 +39,7 @@ s32 func_01F255C0(void) {
     switch (D_1137720) {
     case 0:
         V2001(D_11378AC |= 0x100000, D_11378A8 |= 0x80000000);
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         for (i = 0; i < 3; i++) {
             s16 g = D_01F271F0[i];
             if ((D_11377B0[g >> 5] >> (g & 0x1F)) & 1) {
@@ -85,7 +85,7 @@ s32 func_01F255C0(void) {
         break;
     case 8:
         func_01F25F30();
-        if (func_1D1100(0, 0x10000000000000ULL) != 0 || func_1D1100(0, 0x20000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x10000000000000ULL) != 0 || shPadGetTrigger(0, 0x20000000000000ULL) != 0) {
             ST(0xA);
         }
         break;
@@ -93,10 +93,10 @@ s32 func_01F255C0(void) {
         func_01F25F30();
         f = D_11377D4;
         if (((f >> 13) & 1) || ((f >> 14) & 1) || ((f >> 15) & 1)) {
-            if (func_1B57F0(1) == 0) {
+            if (evMessageStep(1) == 0) {
                 break;
             }
-        } else if (func_1B57F0(0) == 0) {
+        } else if (evMessageStep(0) == 0) {
             break;
         }
         ScreenEffectFadeStart(1, 0.0f);
@@ -184,7 +184,7 @@ s32 func_01F255C0(void) {
         break;
     case 7:
         func_01F25F30();
-        if (func_1D1100(0, 0x10000000000000ULL) != 0 || func_1D1100(0, 0x20000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x10000000000000ULL) != 0 || shPadGetTrigger(0, 0x20000000000000ULL) != 0) {
             f = D_11377D4;
             if (((f >> 13) & 1) && ((f >> 14) & 1) && ((f >> 15) & 1)) {
                 D_11377D4 = f | 0x10000;
@@ -201,7 +201,7 @@ s32 func_01F255C0(void) {
         }
         break;
     case 0xD:
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }

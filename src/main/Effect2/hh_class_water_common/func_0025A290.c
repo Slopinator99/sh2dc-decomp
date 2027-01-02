@@ -1,3 +1,4 @@
+/* waveElementStore: a name of ours, the original name is not known */
 /* WaveElement_Addition with its static helpers (src/Effect2/hh_class_water_common.c) */
 static char *WaveElement_Free_Search(char *a0, unsigned a1) {
     char *r = 0;
@@ -32,7 +33,7 @@ static char *WaveElement_Oldest_Search(char *a0, unsigned a1) {
     return r;
 }
 
-int func_0025A290(char *a0, unsigned a1, int *src) {
+int waveElementStore(char *a0, unsigned a1, int *src) {
     int *dst;
     int t;
     int n;

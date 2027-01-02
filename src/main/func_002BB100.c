@@ -1,8 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegSequenceScalableExtension: a name of ours, the original name is not known */
 #include "version.h"
 #define COMMA ,
-void func_002BA850(V2001(void * COMMA, ) char *);
-void func_002BB100(V2001(void *c, void))
+void mpegError(V2001(void * COMMA, ) char *);
+void mpegSequenceScalableExtension(V2001(void *c, void))
 {
-    func_002BA850(V2001(c COMMA, ) "_sequenceScalableExtension() is not implemented");
+    mpegError(V2001(c COMMA, ) "_sequenceScalableExtension() is not implemented");
 }

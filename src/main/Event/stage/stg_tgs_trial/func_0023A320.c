@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 /* EvProgInShowerDrain (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int func_0011FF20();
-int func_002794A0();
+int playerSetEventFlag4000();
+int playerRequestEventAnime();
 int PlayerEventAnimeSuccessFrame();
 int shCharacterAnimePause();
 int EvSubFileLoadAndFadeOut();
 int EvSubPictureStart();
 int EvSubPictureDisplayOnly();
-int func_001B69D0();
-int func_001B57F0();
+int evDrawCursorFade();
+int evMessageStep();
 int shCharacterAnimeRestart();
 int shCharacterAnimeIsEnd();
 void shQzero(void *p, int n);
@@ -46,8 +46,8 @@ int EvProgInShowerDrain(void) {
 
     switch (D_01137720) {
     case 0:
-        func_0011FF20(D_003FF780, 1);
-        func_002794A0(0x4E21);
+        playerSetEventFlag4000(D_003FF780, 1);
+        playerRequestEventAnime(0x4E21);
         D_01137720 = 0x10;
         ev_s_step = 0;
         break;
@@ -92,8 +92,8 @@ int EvProgInShowerDrain(void) {
         } else {
             n = 0xC;
         }
-        func_001B69D0();
-        if (func_001B57F0(n) != 0) {
+        evDrawCursorFade();
+        if (evMessageStep(n) != 0) {
             shCharacterAnimeRestart(D_003FF780);
             D_01137720 = 1;
             ev_s_step = 0;
@@ -106,7 +106,7 @@ int EvProgInShowerDrain(void) {
         }
         break;
     case 13:
-        func_0011FF20(D_003FF780, 0);
+        playerSetEventFlag4000(D_003FF780, 0);
         return 1;
     }
     return 0;

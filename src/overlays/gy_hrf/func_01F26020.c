@@ -16,8 +16,8 @@ extern f32 D_1144FB0;
 extern volatile u32 D_11377C8;
 extern s32 D_3D1578, D_375CB0, D_375CF0, D_375D30;
 void CharaAdminPlayableDisplay();
-void func_221320();
-void func_11FEC0();
+void charaDataRegister();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void DSR_Entry0(s32 *, s32, f64);
 void CharaDataDeleteOne();
@@ -33,8 +33,8 @@ s32 func_01F26020(void) {
     switch (st) {
     case 0:
         CharaAdminPlayableDisplay(2);
-        func_221320(0x208, &D_3D1578, D_01F27500, 1);
-        func_11FEC0(PL, 1);
+        charaDataRegister(0x208, &D_3D1578, D_01F27500, 1);
+        playerSetEventFlag2000(PL, 1);
         D_01F27420[1] = D_01F27508;
         ST(0x16);
     case 0x16:
@@ -68,7 +68,7 @@ s32 func_01F26020(void) {
         CharaDataDeleteOne(0x208);
         CharaDataDeleteOne(0x414);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         D_11377C8 &= ~0x100;

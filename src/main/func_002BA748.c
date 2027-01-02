@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+/* mpegResetIpu: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -11,7 +12,7 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
 #define MPEG_CTX C
 #include "mpeg_2001.h"
-void func_002BA748(MPEG_P) { V2001(c->x818 = 1; c->x1B0 = 0;, mpeg_x1B0 = 0; mpeg_x818 = 1;) func_002B1AE0(); V(0x1000F590) = V(0x1000F520) | 0x10000; V(0x1000B000) = 0; V(0x1000B400) = 0; V(0x1000D400) = 0; V(0x1000F590) = V(0x1000F520) & ~0x10000; func_002B1B28(); V(0x1000B020) = 0; V(0x1000B420) = 0; V(0x1000D420) = 0; V(0x10002010) = 0x40000000; func_002A88E0(0, 0); }
+void mpegResetIpu(MPEG_P) { V2001(c->x818 = 1; c->x1B0 = 0;, mpeg_x1B0 = 0; mpeg_x818 = 1;) DIntr(); V(0x1000F590) = V(0x1000F520) | 0x10000; V(0x1000B000) = 0; V(0x1000B400) = 0; V(0x1000D400) = 0; V(0x1000F590) = V(0x1000F520) & ~0x10000; EIntr(); V(0x1000B020) = 0; V(0x1000B420) = 0; V(0x1000D420) = 0; V(0x10002010) = 0x40000000; sceIpuSync(0, 0); }

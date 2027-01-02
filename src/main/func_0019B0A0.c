@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shSdBgmUpdate: a name of ours, the original name is not known */
 #include "types.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
@@ -52,7 +53,7 @@ void sndGetSoundAryByCharaPos(Sound *);
 /* an assertion that does nothing in the released game, its test is still compiled */
 #define ASSERT(c) ((c) ? (void)0 : (void)0)
 
-void func_0019B0A0(void) {
+void shSdBgmUpdate(void) {
     s32 i;
     s32 in;
     s32 out;

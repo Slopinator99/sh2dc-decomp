@@ -4,7 +4,7 @@
 s32 UpdateParallels();
 s32 Get_FakeLightNum();
 s32 Get_FakeLightId();
-s32 func_001319A0();
+s32 lightUpdateFlatMatrix();
 s32 sh2gfw_set_JmsLIGHT();
 s32 sh2gfw_set_OtherOtherLIGHT();
 s32 sh2gfw_set_OtherLIGHT();
@@ -25,7 +25,7 @@ s32 sh2gfw_change_lights(Unk133690 *arg0) {
     if ((Get_NowFakePointNum() != 0) || (Get_NowFakeSpotNum() != 0)) {
         var_s1 = 0;
         while (var_s1 < Get_FakeLightNum()) {
-            func_001319A0(Get_FakeLightId(var_s1));
+            lightUpdateFlatMatrix(Get_FakeLightId(var_s1));
             var_s1 += 1;
         }
         UpdateParallels();

@@ -18,10 +18,10 @@ typedef struct {
     f32 Timer;          /* 0x14 */
 } Object;
 
-void func_0027C210(Object *p, ImpactQueue_Element *a);
-void func_0025B150(Mat4 *m);
+void Flame02_Initialize(Object *p, ImpactQueue_Element *a);
+void effectGetWorldScreenMatrixA(Mat4 *m);
 int HH_ClassWrapper_Point_Clip_Judge(Mat4 *m, Vec4 *v, int n);
-void func_0027C7B0(Object *p, ImpactQueue_Element *a);
+void Flame02_Draw(Object *p, ImpactQueue_Element *a);
 
 unsigned int HH_Class_Flame_02(void *pBlock, ImpactQueue_Element *a) {
     unsigned int result = 1;
@@ -30,7 +30,7 @@ unsigned int HH_Class_Flame_02(void *pBlock, ImpactQueue_Element *a) {
 
     switch (pThis->Step) {
     case 0:
-        func_0027C210(pThis, a);
+        Flame02_Initialize(pThis, a);
         if (a->Option.Float_Value[0] == 0.0f) {
             pThis->Step = 2;
         } else {
@@ -42,9 +42,9 @@ unsigned int HH_Class_Flame_02(void *pBlock, ImpactQueue_Element *a) {
             pThis->Step = 3;
         }
     case 2:
-        func_0025B150(&m);
+        effectGetWorldScreenMatrixA(&m);
         if (HH_ClassWrapper_Point_Clip_Judge(&m, (Vec4 *)((char *)a + 0x10), 1) == 0) {
-            func_0027C7B0(pThis, a);
+            Flame02_Draw(pThis, a);
         }
         pThis->Timer += 0.033333335f;
         break;

@@ -3,7 +3,7 @@
 #include "version.h"
 /* examine_file_load (src/Item/otn_itemmain.c, beta debug symbols, gap) */
 
-char *func_001EC130(void);
+char *gameGetReadBuffer(void);
 s32 FcGetFileSize();
 s32 FcRead();
 extern s32 D_003D26E0;
@@ -28,7 +28,7 @@ void examine_file_load(void) {
     s32 temp_s0;
 
     temp_s0 = (FcGetFileSize(&D_003D26E0) + 0x7FF) & ~0x7FF;
-    D_011444C0 = (s32)(func_001EC130() + temp_s0);
+    D_011444C0 = (s32)(gameGetReadBuffer() + temp_s0);
     switch (D_01180C92) {
     case V2001(0x32, 0x2F):
         { s32 b = D_011444C0; FcRead(&D_003D3650, b); }

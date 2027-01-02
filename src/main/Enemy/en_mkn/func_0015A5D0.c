@@ -6,7 +6,7 @@
 #pragma global_optimizer off
 
 typedef int u128 __attribute__((mode(TI)));
-extern s32 D_0058B2DC; void enSetCommunication(s32, s32, s32, s32, f32); f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 func_00145DC0(void); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); s32 enGetDamageMotion(EnLOCAL_DATA *); void enMKNAnimeReset(EnLOCAL_DATA *, s32); s32 enGetLieDirection(s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *);
+extern s32 D_0058B2DC; void enSetCommunication(s32, s32, s32, s32, f32); f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); void enMKNAnimeSet(EnLOCAL_DATA *, s32); s32 enGetDamageMotion(EnLOCAL_DATA *); void enMKNAnimeReset(EnLOCAL_DATA *, s32); s32 enGetLieDirection(s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *);
 void enMKNCtrlDamage(EnLOCAL_DATA *dp) {
     f32 d;
     s32 v;
@@ -15,7 +15,7 @@ void enMKNCtrlDamage(EnLOCAL_DATA *dp) {
         enSetCommunication(2, 1, (s32)dp->scp + 0x20, 2, 1000.0f);
         d = enReduceHP(dp);
         if (enCheckSpray(dp)) {
-            if (func_00145DC0() == 2) {
+            if (enemyGetOneHitMode() == 2) {
                 dp->scp->battle.hp_rate = 0.0f;
                 dp->scp->battle.hp = 0.0f;
                 d = 0.0f;

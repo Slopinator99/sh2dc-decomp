@@ -2,17 +2,17 @@
 #include "types.h"
 #include "version.h"
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void func_1B69D0();
+void evDrawCursorFade();
 void EvSubPictureFilter();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -34,20 +34,20 @@ extern s32 D_01F2A580, D_01F2A588;
 extern s32 D_01F2A4C0, D_01F2A4C4, D_01F2A4F0, D_01F2A4F4;
 extern s32 D_3D2D78;
 extern Q16 D_01F2A520;
-void func_11FEC0();
+void playerSetEventFlag2000();
 void shCharacterPlayerModelToPlayable();
 void shCharacterSetPosAfterDemo(s32, Q16 *, f32);
-void func_19AFA0();
+void shSdBgmRequest();
 void vcReturnPreAutoCamWork();
-void func_1B3C40();
+void evForceFlashlightOn();
 void ItemGet();
 s32 DramaDemoMain();
 void SubtitlesExec(s32, s32, s32, f32);
 f32 SubtitlesManager(void);
-void func_1BD0F0();
+void demoMainLoop();
 void CharaAdminPlayableDisplay();
 void CharaDataDeleteOne();
-void func_279530();
+void playerRequestEventAnimeHold();
 s32 shSdStat();
 
 s32 func_01F28660(void) {
@@ -62,14 +62,14 @@ s32 func_01F28660(void) {
     switch (temp_v1) {
     case 0:
         D_11377FC |= 0x10000000;
-        func_11FF20(PL, 1);
-        func_19AFA0(0x21);
+        playerSetEventFlag4000(PL, 1);
+        shSdBgmRequest(0x21);
         SubtitlesExec(0, -1, V2001(0xEABD, 0xEAB5), 0.0f);
         ST(0x10);
     case 0x10:
         SubtitlesManager();
         if ((shSdStat() & 0xF0) == 0x10) {
-            func_279530(0x4E23);
+            playerRequestEventAnimeHold(0x4E23);
             ST(0x1B);
         }
         break;
@@ -78,10 +78,10 @@ s32 func_01F28660(void) {
             break;
         }
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         D_01F2A4C4 = D_01F2A580;
         D_01F2A4F4 = D_01F2A588;
-        func_1B3C40();
+        evForceFlashlightOn();
         ST(0x17);
     case 0x17:
         r = DramaDemoMain(&D_01F2A4C0);
@@ -89,7 +89,7 @@ s32 func_01F28660(void) {
             D_11377F0 |= 0x10000;
         }
         if (r != 0) {
-            if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+            if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
                 ST(0xD);
             } else {
                 ST(2);
@@ -97,7 +97,7 @@ s32 func_01F28660(void) {
         }
         break;
     case 2:
-        func_1BD0F0(&D_01F2A4C0);
+        demoMainLoop(&D_01F2A4C0);
         if (EvSubFileLoadAndFadeOut(0, &D_3D2D78, 0) == 0) {
             break;
         }
@@ -107,7 +107,7 @@ s32 func_01F28660(void) {
     case 3:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_1B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() == 0) {
             break;
         }
@@ -116,8 +116,8 @@ s32 func_01F28660(void) {
     case 7:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_1B69D0();
-        if (func_1D1100(0, 0x30000000000000ULL) == 0) {
+        evDrawCursorFade();
+        if (shPadGetTrigger(0, 0x30000000000000ULL) == 0) {
             break;
         }
         ST(0xA);
@@ -126,8 +126,8 @@ s32 func_01F28660(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
-        func_1B69D0();
-        if (func_1B57F0(0x2E) == 0) {
+        evDrawCursorFade();
+        if (evMessageStep(0x2E) == 0) {
             break;
         }
         ScreenEffectFadeStart(1, 0.0f);
@@ -136,7 +136,7 @@ s32 func_01F28660(void) {
     case 4:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_1B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() == 0) {
             break;
         }
@@ -158,13 +158,13 @@ s32 func_01F28660(void) {
         CharaDataDeleteOne(0x408);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        func_11FEC0(PL, 0);
-        func_11FF20(PL, 0);
+        playerSetEventFlag2000(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         s = &D_01F2A520;
         *(p = &q) = *s;
         shCharacterSetPosAfterDemo(PLN, p, 0.0f);
         shCharacterPlayerModelToPlayable();
-        func_19AFA0(0x23);
+        shSdBgmRequest(0x23);
         return 1;
     }
     return 0;

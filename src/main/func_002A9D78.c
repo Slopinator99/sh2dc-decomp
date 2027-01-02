@@ -1,25 +1,26 @@
 /* CC: ee-gcc -O2 -G0 */
+/* InitAlarm (kernel): named after the public Sony SDK function that does the same */
 #include "version.h"
 struct Pair { int a, b; };
 extern struct Pair D_003B1160[];
-extern char func_003B09F8[];
+extern char alarmPatchFindEntry[];
 extern char D_003B1138[];
-void func_002A9D10(int, int);
-void func_002A9D20(unsigned int, void *, int);
+void alarmPatchSetSyscall(int, int);
+void alarmPatchCopy(unsigned int, void *, int);
 void FlushCache(int);
-int func_002A9D68(int);
-void func_002A9D78(void)
+int alarmPatchGetEntryAddress(int);
+void InitAlarm(void)
 {
     unsigned int i;
 
     if (*(volatile int *)0x10001810 & 0x100)
         return;
-    func_002A9D10(D_003B1160[0].a, D_003B1160[0].b);
-    func_002A9D20(0x80076000, func_003B09F8, 0x740);
-    func_002A9D20(0x82000, D_003B1138, V2001(0x28, 0x20));
+    alarmPatchSetSyscall(D_003B1160[0].a, D_003B1160[0].b);
+    alarmPatchCopy(0x80076000, alarmPatchFindEntry, 0x740);
+    alarmPatchCopy(0x82000, D_003B1138, V2001(0x28, 0x20));
     FlushCache(0);
     FlushCache(2);
-    func_002A9D10(D_003B1160[1].a, D_003B1160[1].b);
+    alarmPatchSetSyscall(D_003B1160[1].a, D_003B1160[1].b);
     for (i = 2; i < 8; i++)
-        func_002A9D10(D_003B1160[i].a, func_002A9D68(D_003B1160[i].a));
+        alarmPatchSetSyscall(D_003B1160[i].a, alarmPatchGetEntryAddress(D_003B1160[i].a));
 }

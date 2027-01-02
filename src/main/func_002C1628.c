@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __addsf3: a name of ours, the original name is not known */
 #include "types.h"
 
 #define NO_DENORMALS
@@ -62,17 +63,17 @@ INLINE static int isinf (fp_number_type * x) { return x->class == CLASS_INFINITY
 INLINE static int iszero (fp_number_type * x) { return x->class == CLASS_ZERO; }
 extern const fp_number_type D_01F25418; /* __thenan_sf */
 INLINE static fp_number_type * nan (void) { return (fp_number_type *) (& D_01F25418); }
-void func_002C1360(FLO_union_type *src, fp_number_type *dst);           /* __unpack_f */
-FLO_type func_002C1250(fp_number_type *src);                            /* __pack_f */
-fp_number_type *func_002C13F0(fp_number_type *, fp_number_type *, fp_number_type *); /* _fpadd_parts */
-CMPtype func_002C1A40(fp_number_type *a, fp_number_type *b);            /* __fpcmp_parts_f */
-DFtype func_002C11C8(fp_class_type class, unsigned int sign, int exp, UDItype frac); /* __make_dp */
-#define unpack_d func_002C1360
-#define pack_d func_002C1250
-#define _fpadd_parts func_002C13F0
-#define __fpcmp_parts func_002C1A40
+void __unpack_f(FLO_union_type *src, fp_number_type *dst);           /* __unpack_f */
+FLO_type __pack_f(fp_number_type *src);                            /* __pack_f */
+fp_number_type *_fpadd_parts_f(fp_number_type *, fp_number_type *, fp_number_type *); /* _fpadd_parts */
+CMPtype __fpcmp_parts_f(fp_number_type *a, fp_number_type *b);            /* __fpcmp_parts_f */
+DFtype __make_dp(fp_class_type class, unsigned int sign, int exp, UDItype frac); /* __make_dp */
+#define unpack_d __unpack_f
+#define pack_d __pack_f
+#define _fpadd_parts _fpadd_parts_f
+#define __fpcmp_parts __fpcmp_parts_f
 /* fp-bit.c add */
-FLO_type func_002C1628(FLO_type arg_a, FLO_type arg_b)
+FLO_type __addsf3(FLO_type arg_a, FLO_type arg_b)
 {
   fp_number_type a;
   fp_number_type b;

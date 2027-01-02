@@ -8,7 +8,7 @@ s32 DramaDemoNumber(void);
 u8 *sh2gfw_Get_FilterCommandParams(void);
 void sh2gfw_Reset_FilterCommand(void);
 f32 func_01F260E0(f32, f32, f32, f32, f32);
-u8 func_2C1CF0(f32);
+u8 fptoui(f32);
 s32 func_01F25E90(s32);
 
 void func_01F26110(void) {
@@ -33,11 +33,11 @@ void func_01F26110(void) {
             r = c;
         }
         o[0x26] = 3;
-        o[0x27] = func_2C1CF0(r);
+        o[0x27] = fptoui(r);
         o[0x28] = 8;
         o[0x29] = 0;
         o[0x2A] = 3;
-        o[0x2B] = func_2C1CF0((97.0f - r) / 2.0f);
+        o[0x2B] = fptoui((97.0f - r) / 2.0f);
         e = 8;
         o[0x2C] = e;
         o[0x2D] = 0;

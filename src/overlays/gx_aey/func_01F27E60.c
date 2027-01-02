@@ -7,7 +7,7 @@ typedef struct { __int128 v; } Q16;
 void FcRead();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
 void SeCallPos(s32, Q16 *, s32, f32);
 void CharaDataDeleteOne();
@@ -34,7 +34,7 @@ s32 func_01F27E60(void) {
         FcRead(&D_3D2F00, b);
         CharaDataLoadDemo(&D_01F2B210, 0);
         CharaAdminPlayableDisplay(2);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         *(s32 *)0x01F2B390 = 0;
         ST(0x16);
     case 0x16:
@@ -55,7 +55,7 @@ s32 func_01F27E60(void) {
         CharaDataDeleteOne(0x42D);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         return 1;
     }

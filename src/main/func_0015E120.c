@@ -1,3 +1,4 @@
+/* enNSESetAnime: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
@@ -7,7 +8,7 @@ s32 enAnimeRestart();
 s32 enNSESetMoveCount();
 extern s32 D_002D3890;
 
-void func_0015E120(EnLOCAL_DATA *arg0, s32 arg1) {
+void enNSESetAnime(EnLOCAL_DATA *arg0, s32 arg1) {
     if (V2001S((arg1 < 0) ||, (arg1 < 0) ||, )  (arg1 == arg0->anim)) {
         enAnimeRestart(arg0);
         if (arg1 == 2) {

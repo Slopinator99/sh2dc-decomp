@@ -1,10 +1,11 @@
+/* roomConnectStep: a name of ours, the original name is not known */
 extern void ConnectCharaWorkWeapon();
-extern void func_001B3BD0();
+extern void evUpdateFlashlight();
 extern void DataLoadMessage(int);
 
-int func_001EDE60(void) {
+int roomConnectStep(void) {
     ConnectCharaWorkWeapon();
-    func_001B3BD0();
+    evUpdateFlashlight();
     DataLoadMessage(0);
     DataLoadMessage(0x6);
     return 0x1;

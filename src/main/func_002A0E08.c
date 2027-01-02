@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --orig-nops --orig-fdiv -Wa,-mips4 */
+/* __ieee754_powf (libm): named after the public library source */
 /* RODATA: 0x3CAD10 */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
@@ -63,7 +64,7 @@ ivln2 = 1.4426950216e+00,
 ivln2_h = 1.4426879883e+00,
 ivln2_l = 7.0526075433e-06;
 /* newlib __ieee754_powf (ef_pow.c) */
-float func_002A0E08(float x, float y)
+float __ieee754_powf(float x, float y)
 {
 	float z,ax,z_h,z_l,p_h,p_l;
 	float y1,t1,t2,r,s,t,u,v,w;

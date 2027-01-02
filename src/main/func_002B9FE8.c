@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegCallCallback: a name of ours, the original name is not known */
 typedef struct S S;
 typedef struct { int (*fn)(S *, int *, int); int arg; } E;
 typedef struct { char pad[0xC]; E e[1]; } Tbl;
 struct S { char pad[0x40]; Tbl *tbl; };
-int func_002B9FE8(S *s, int *req)
+int mpegCallCallback(S *s, int *req)
 {
     int r = 0;
     Tbl *t;

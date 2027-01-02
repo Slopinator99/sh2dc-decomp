@@ -1,5 +1,5 @@
-/* type (src/GFW/sh2gfw_Texpacket.c, beta debug symbols, exact) */
-char *func_001857B0(char *a0, int a1, int a2) {
+/* texPacketGetGiftagAddr: a name of ours, the original name is not known */
+char *texPacketGetGiftagAddr(char *a0, int a1, int a2) {
     if (a2 == 0) {
         return a0 + a1 * 48 + 0xC0;
     }

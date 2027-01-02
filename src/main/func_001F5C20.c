@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
-/* One file: func_001F5C20 is static, and func_001F5C70 keeps its arguments in registers across the calls to it. */
+/* optionKeySwapBits: a name of ours, the original name is not known */
+/* One file: optionKeySwapBits is static, and func_001F5C70 keeps its arguments in registers across the calls to it. */
 #include "types.h"
 
-static void func_001F5C20(u32 *a, volatile u32 *b, s32 c) {
+static void optionKeySwapBits(u32 *a, volatile u32 *b, s32 c) {
     u32 aa;
     u32 m;
     u32 k;
@@ -21,36 +22,36 @@ static void func_001F5C20(u32 *a, volatile u32 *b, s32 c) {
 extern u32 D_011C1810, D_011C17EC, D_011C17F0, D_011C17F4, D_011C17FC, D_011C1808, D_011C1804, D_011C1800, D_011C180C, D_011C1814, D_011C1818;
 void func_001F5C70(s32 n, u32 *p) {
     if (n != 3) {
-        func_001F5C20(p, &D_011C1810, 1);
+        optionKeySwapBits(p, &D_011C1810, 1);
     }
     if (n != 4) {
-        func_001F5C20(p, &D_011C17EC, 1);
+        optionKeySwapBits(p, &D_011C17EC, 1);
     }
     if (n != 5) {
-        func_001F5C20(p, &D_011C17F0, 1);
+        optionKeySwapBits(p, &D_011C17F0, 1);
     }
     if (n != 6) {
-        func_001F5C20(p, &D_011C17F4, 1);
+        optionKeySwapBits(p, &D_011C17F4, 1);
     }
     if (n != 7) {
-        func_001F5C20(p, &D_011C17FC, 0);
+        optionKeySwapBits(p, &D_011C17FC, 0);
     }
     if (n != 8) {
-        func_001F5C20(p, &D_011C1808, 0);
+        optionKeySwapBits(p, &D_011C1808, 0);
     }
     if (n != 9) {
-        func_001F5C20(p, &D_011C1804, 1);
+        optionKeySwapBits(p, &D_011C1804, 1);
     }
     if (n != 10) {
-        func_001F5C20(p, &D_011C1800, 0);
+        optionKeySwapBits(p, &D_011C1800, 0);
     }
     if (n != 11) {
-        func_001F5C20(p, &D_011C180C, 1);
+        optionKeySwapBits(p, &D_011C180C, 1);
     }
     if (n != 12) {
-        func_001F5C20(p, &D_011C1814, 0);
+        optionKeySwapBits(p, &D_011C1814, 0);
     }
     if (n != 13) {
-        func_001F5C20(p, &D_011C1818, 0);
+        optionKeySwapBits(p, &D_011C1818, 0);
     }
 }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* gameOverStep: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh2_types.h"
@@ -23,7 +24,7 @@ struct _anon_data_bg_1
 };
 void fontClear();
 int fsSync();
-char * func_001EC130();
+char * gameGetReadBuffer();
 void ScreenEffectFadeStart(int type, float time);
 int ScreenEffectFadeCheck();
 int FcRead();
@@ -33,13 +34,13 @@ extern int D_01101B90;
 extern int D_01101B94;
 extern int D_01101B98;
 extern int D_01101B9C;
-void func_001CF670();
-s32 func_001CFAC0();
+void gameOverInit();
+s32 gameOverDraw();
 extern fsFileIndex D_003D26D8;
 extern s32 D_0117FB50;
 extern s32 D_0117FB58;
 
-s32 func_001CF870(void) {
+s32 gameOverStep(void) {
     s32 step = D_01101B90;
     switch (step) {
     case 0:
@@ -50,7 +51,7 @@ s32 func_001CF870(void) {
         D_01101B9C = 0;
     case 1:
         fontClear();
-        D_0117FB50 = FcRead(&D_003D26D8, func_001EC130());
+        D_0117FB50 = FcRead(&D_003D26D8, gameGetReadBuffer());
         D_0117FB58 = 0;
         if (D_0117FB50 != -1) {
             fsSync(0, D_0117FB50);
@@ -75,14 +76,14 @@ s32 func_001CF870(void) {
             break;
         }
         shSdCall(0x3F7, 0, 0, 0);
-        func_001CF670();
+        gameOverInit();
         ScreenEffectFadeStart(4, 0.0f);
         D_01101B90 += 1;
         D_01101B94 = 0;
         D_01101B98 = 0;
         D_01101B9C = 0;
     case 4:
-        if (func_001CFAC0() != 0) {
+        if (gameOverDraw() != 0) {
             D_01101B90 += 1;
             D_01101B94 = 0;
             D_01101B98 = 0;

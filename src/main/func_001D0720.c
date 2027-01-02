@@ -1,7 +1,8 @@
+/* shPadPortToIndex: a name of ours, the original name is not known */
 extern int D_0117FD98;
 int dbSwitchSysPadPort();
 
-int func_001D0720(int a0) {
+int shPadPortToIndex(int a0) {
     int s0;
     int v0;
     int c1;

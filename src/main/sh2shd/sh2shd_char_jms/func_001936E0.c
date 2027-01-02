@@ -6,7 +6,7 @@
 #include "sh2_types.h"
 
 void shCharacterGetPartsMatrixForShadow(float *, unsigned short, unsigned short, unsigned int);
-void func_002BDB88(void *, void *, void *);
+void sceVu0ApplyMatrix(void *, void *, void *);
 extern s32 D_002DF860;
 typedef struct { f32 x0; s8 p4[0x4]; f32 x8; } Arg4;
 void sh2shd_calc_light_position_for_self_spot(s8 *arg0, u16 arg1, s32 arg2, JMS_SHADOW_ENV *arg3, Arg4 *arg4, f32 fparg0) {
@@ -30,7 +30,7 @@ void sh2shd_calc_light_position_for_self_spot(s8 *arg0, u16 arg1, s32 arg2, JMS_
     sp80[5] = 0.0f;
     sp80[4] = 0.0f;
     sp80[1] = 0.0f;
-    func_002BDB88(sp70, sp80, sp70);
+    sceVu0ApplyMatrix(sp70, sp80, sp70);
     shCharacterGetPartsMatrixForShadow(sp80, arg1, arg2 & 0xFFFF, 3);
     sp80[13] = sp80[13] - fparg0;
     vuCopy(sp60, sp70);

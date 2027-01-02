@@ -1,4 +1,5 @@
-asm void func_003B13C0(void) {
+/* tlbKernelProbe: a name of ours, the original name is not known */
+asm void tlbKernelProbe(void) {
     .set noreorder
     .word 0x40845000 /* mtc0 $a0, $10 */
     .word 0x0000040F /* sync.p */

@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G8 */
+/* mpegInitFrame: a name of ours, the original name is not known */
 
-int func_002BA998(int a0, int a1, int a2)
+int mpegInitFrame(int a0, int a1, int a2)
 {
   int new_var2;
   int *new_var;

@@ -8,10 +8,10 @@ s32 enCheckPlayerSound(void *);
 f32 enMoveAngle(f32 *, f32);
 f32 enInitPath(f32 *, f32);
 s32 enSetPath(void *, f32 *, f32 *);
-s32 func_0015E0F0(void *);
-void func_0015E120(void *, s32);
+s32 enNSEUpdateSight(void *);
+void enNSESetAnime(void *, s32);
 void enNSEAutoRecovery(void *);
-f32 func_0015E4F0(void *);
+f32 enNSEGetMoveSpeed(void *);
 float enNSEGetRotSpeed(void);
 void enNSESoundVoice(void *);
 f32 shSinCosV_Scale(void *, f32, f32);
@@ -32,7 +32,7 @@ void enNSECtrlWander(Arg0 *arg0) {
         arg0->x3 = 0;
         return;
     }
-    temp_v0 = func_0015E0F0(arg0);
+    temp_v0 = enNSEUpdateSight(arg0);
     if (temp_v0 >= 3) {
         arg0->x2 = 3;
         arg0->x3 = 0;
@@ -52,7 +52,7 @@ void enNSECtrlWander(Arg0 *arg0) {
     temp_v1 = arg0->x3;
     switch (temp_v1) {
     case 0:
-        func_0015E120(arg0, 1);
+        enNSESetAnime(arg0, 1);
         enInitPath((f32 *)&arg0->x24, var_f20);
         temp_f0 = 1.0f + (0.5f * shRandF());
         arg0->xC4 = temp_f0;
@@ -62,7 +62,7 @@ void enNSECtrlWander(Arg0 *arg0) {
     case 1:
         temp_f0_2 = shRandF();
         if (temp_f0_2 < 0.002f) {
-            func_0015E120(arg0, 2);
+            enNSESetAnime(arg0, 2);
             enNSESoundVoice(arg0);
             arg0->x3 = 2;
         } else if ((arg0->x30 == 0) && (temp_f0_2 < 0.02f)) {
@@ -72,7 +72,7 @@ void enNSECtrlWander(Arg0 *arg0) {
         break;
     case 2:
         if (arg0->x14 == -1) {
-            func_0015E120(arg0, 1);
+            enNSESetAnime(arg0, 1);
             arg0->xC4 = 1.0f + (0.5f * shRandF());
             arg0->x3 = 1;
         }
@@ -87,7 +87,7 @@ void enNSECtrlWander(Arg0 *arg0) {
             temp_f0_2 = 0.01f;
         }
         arg0->xC0 += temp_f0_2;
-        arg0->xC = fpToInt(4096.0f * arg0->xC0 * func_0015E4F0(arg0));
+        arg0->xC = fpToInt(4096.0f * arg0->xC0 * enNSEGetMoveSpeed(arg0));
     }
     shSinCosV_Scale(sp30, var_f20, 1000.0f);
     vuAdd(sp30, (s8 *)arg0->x20 + 0x20, sp30);

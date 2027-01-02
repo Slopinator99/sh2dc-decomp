@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+/* mcFindLatest: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "mc_2001.h"
@@ -6,7 +7,7 @@
 typedef int u128 __attribute__((mode(TI))); typedef struct { u8 p0[2]; u8 t; u8 p3[2]; u8 fl; u16 n; u32 lo; u32 hi; s32 p10[MC_ENTRY_PAD / 4]; } En; typedef struct { s8 p0[0x20]; En e[15]; s8 p1[0x116]; u8 u2DA; s8 p2[MC_BEST - 0x2DB + 15 * (0x1C - MC_ENTRY)]; s32 best; s8 p3[MC_AT(0x2B52C) - MC_BEST - 4]; s32 tab[4][99]; } M; extern M *D_011F3300; extern s8 D_011F3315; extern s8 D_011F3316; extern s8 D_011F3317; extern s32 D_011F3318; void mcMakeDirDataSub(void);
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-void func_0022EC00(s8 a, s8 b, s8 c) { s32 r; s32 i; u64 mx; s32 b_; En *e; u32 k; M *m; s32 *p; u64 v;  p = (s32 *) (&D_011F3300->e[c]); for (i = 0; (u32) i < MC_ENTRY / 4; i++) { *(p++) = 0; }  
+void mcFindLatest(s8 a, s8 b, s8 c) { s32 r; s32 i; u64 mx; s32 b_; En *e; u32 k; M *m; s32 *p; u64 v;  p = (s32 *) (&D_011F3300->e[c]); for (i = 0; (u32) i < MC_ENTRY / 4; i++) { *(p++) = 0; }  
 #ifdef VERSION_2001
  if (D_011F3300->best == c) { D_011F3300->best = -1; }
 #else

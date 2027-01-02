@@ -6,7 +6,7 @@ typedef struct { s32 p0; s32 u4; s32 p8; u32 uC; s32 a[3]; s32 b[3]; u16 u28; s8
 typedef struct { s32 p0; H *h; s8 p8[0x518]; s32 u520; s32 a[3]; s32 u530; s32 b[3]; s8 p540[0x444]; s16 n; s16 p986[3]; f32 (*u98C)[4]; s32 p990; s32 r[3]; s8 p9A0[0x100]; f32 mAA0[4][4]; f32 mAE0[4][4]; s8 pB20[0x30]; s32 uB50, uB54, uB58; f32 uB5C; } B;
 typedef struct { s8 p[0x40]; s32 a, b; } AM;
 extern s32 D_00E878E0, D_00E878E8;
-void verbose(s32, char *, ...); s32 sh2gfw_set_TexToTrasMan(void *, s32, s32, B *, u16); void func_002BDE48(f32 (*)[4], f32 (*)[4]); void func_002BDCD0(f32 (*)[4], f32 (*)[4]);
+void verbose(s32, char *, ...); s32 sh2gfw_set_TexToTrasMan(void *, s32, s32, B *, u16); void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]); void sceVu0InversMatrix(f32 (*)[4], f32 (*)[4]);
 s32 sh2gfw_parse_HEAD(H *h, B *b, AM *am, void *ats) {
     f32 *q;
     s32 i;
@@ -32,8 +32,8 @@ s32 sh2gfw_parse_HEAD(H *h, B *b, AM *am, void *ats) {
     b->u98C = (f32 (*)[4])((s8 *)h + (b->h->uC >> 4) * 16);
     q = b->u98C[0];
     verbose(1, "MapOrigin = x=%f z=%f\n", q[12], q[14]);
-    func_002BDE48(b->mAA0, (f32 (*)[4])(s8 *)b->u98C);
-    func_002BDCD0(b->mAE0, b->mAA0);
+    sceVu0CopyMatrix(b->mAA0, (f32 (*)[4])(s8 *)b->u98C);
+    sceVu0InversMatrix(b->mAE0, b->mAA0);
     b->uB50 = 0x3F;
     b->uB54 = 0xFFC0;
     b->uB58 = 0x8000;

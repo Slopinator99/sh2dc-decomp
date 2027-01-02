@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* Water20_Object_Draw: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Draw (src/Effect2/hh_class_water_20.c, beta debug symbols, exact) */
 /* DATA: 0x0039C780 */
 #include "types.h"
@@ -14,28 +15,28 @@ typedef struct {
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
 void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(void *);
-void func_002BDDF0(void *, void *, f32);
-void func_002BDE08(void *, void *, void *);
-void func_002BDBB8(void *, void *, void *);
-void func_0025B150(void *);
-void func_0025B290(void *);
+void sceVu0ScaleVector(void *, void *, f32);
+void sceVu0TransMatrix(void *, void *, void *);
+void sceVu0MulMatrix(void *, void *, void *);
+void effectGetWorldScreenMatrixA(void *);
+void effectGetCameraDir(void *);
 void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(void *, void *, void *, void *);
-s32 func_0025B420(void);
+s32 effectIsFlashlightOn(void);
 f32 HH_ClassWrapper_SpotLight_ColorRatio_Calculator(void *, void *, void *, f32, f32);
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
-void func_002BDE38(void *, void *);
-void func_002BE198(f32 *, f32 *, f32, f32);
-void func_002BDE80(void *, void *);
+void sceVu0CopyVector(void *, void *);
+void sceVu0ClampVector(f32 *, f32 *, f32, f32);
+void sceVu0FTOI0Vector(void *, void *);
 void HH_Vif1PacketBuffer_GifTag_Open(void);
 void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void);
 void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(void *, void *, void *, void *, void *, s32);
-void func_002BCCD0(_anon0 *);
+void sceVif1PkCloseGifTag(_anon0 *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
 extern f32 *D_0039C720;
 extern u128 *D_0039C710[];
 extern f32 D_0039C790;
 
-u32 func_002582B0(HH_Object_Water_20 *pThis, u8 *pElement, f32 *Current_Position) {
+u32 Water20_Object_Draw(HH_Object_Water_20 *pThis, u8 *pElement, f32 *Current_Position) {
     _anon0 *pPk;
     f32 *pVertex;
     u128 *pStq;
@@ -51,14 +52,14 @@ u32 func_002582B0(HH_Object_Water_20 *pThis, u8 *pElement, f32 *Current_Position
     pStq = D_0039C710[pThis->x14[0]];
     HH_ClassWrapper_WorldScreenMatrix_Get(lsm);
     HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(lwm);
-    func_002BDDF0(lwm[0], lwm[0], pThis->Scale);
-    func_002BDDF0(lwm[1], lwm[1], pThis->Scale);
-    func_002BDDF0(lwm[2], lwm[2], pThis->Scale);
-    func_002BDE08(lwm, lwm, pElement + 0x10);
-    func_002BDE08(lwm, lwm, Current_Position);
-    func_002BDBB8(lsm, lsm, lwm);
-    func_0025B150(clip_mat);
-    func_002BDBB8(clip_mat, clip_mat, lwm);
+    sceVu0ScaleVector(lwm[0], lwm[0], pThis->Scale);
+    sceVu0ScaleVector(lwm[1], lwm[1], pThis->Scale);
+    sceVu0ScaleVector(lwm[2], lwm[2], pThis->Scale);
+    sceVu0TransMatrix(lwm, lwm, pElement + 0x10);
+    sceVu0TransMatrix(lwm, lwm, Current_Position);
+    sceVu0MulMatrix(lsm, lsm, lwm);
+    effectGetWorldScreenMatrixA(clip_mat);
+    sceVu0MulMatrix(clip_mat, clip_mat, lwm);
     {
     f32 Base_Rgba[4] = { 240.0f, 255.0f, 230.0f, pThis->Alpha };
     f32 Rgba[4];
@@ -68,17 +69,17 @@ u32 func_002582B0(HH_Object_Water_20 *pThis, u8 *pElement, f32 *Current_Position
     f32 light_color[4];
     f32 parameter[4];
     f32 color_scale = 0.0f;
-    func_0025B290(view_dir);
+    effectGetCameraDir(view_dir);
     HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(pos, dir, light_color, parameter);
-    if (func_0025B420()) {
+    if (effectIsFlashlightOn()) {
         color_scale = HH_ClassWrapper_SpotLight_ColorRatio_Calculator(pos, dir, lwm[3], parameter[0], parameter[2]);
         color_scale = HH_ClassWrapper_Float_Clamp(color_scale, 0.0f, 1.0f);
     }
-    func_002BDE38(Rgba, Base_Rgba);
+    sceVu0CopyVector(Rgba, Base_Rgba);
     Rgba[3] *= color_scale;
     Rgba[3] += D_0039C790;
-    func_002BE198(Rgba, Rgba, 0.0f, 255.0f);
-    func_002BDE80(rgba, Rgba);
+    sceVu0ClampVector(Rgba, Rgba, 0.0f, 255.0f);
+    sceVu0FTOI0Vector(rgba, Rgba);
     HH_Vif1PacketBuffer_GifTag_Open();
     HH_Vif1Packet_GeneralGifTag_GS_AD_Open();
     pPk->pCurrent[0] = *(u128 *)rgba;
@@ -91,7 +92,7 @@ u32 func_002582B0(HH_Object_Water_20 *pThis, u8 *pElement, f32 *Current_Position
     xyzf[2] += 0xA0;
     pPk->pCurrent[4] = *(u128 *)xyzf;
     pPk->pCurrent += 5;
-    func_002BCCD0(pPk);
+    sceVif1PkCloseGifTag(pPk);
     HH_Vif1PacketBuffer_GifTag_Close();
     }
     return 0;

@@ -11,12 +11,12 @@ extern f32 D_011444D0;
 void DramaDemoInit(void);
 s32 shSdStat(void);
 void shSdCall(s32, s32, s32, s32);
-void func_001EA410(void *, ...);
+void wrapPrintf(void *, ...);
 f32 shResetDF(void);
 f32 shGetDTreal(void);
 void shSetDFZero(void);
 s32 DdsPlay(DramaDemo_PlayInfo *);
-s32 func_001D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void fontClear(void);
 s32 DramaDemoMain(DramaDemo_PlayInfo *info)
 {
@@ -35,13 +35,13 @@ s32 DramaDemoMain(DramaDemo_PlayInfo *info)
     {
       if (((shSdStat() & 0xF0) != 0x20) && ((shSdStat() & 0xF0) != 0x40))
       {
-        func_001EA410("stream\n");
+        wrapPrintf("stream\n");
         shSdCall(0x3F4, 0, 0, 0);
         shSdCall(info->stream_no, 0, 0, 0);
       }
       else
       {
-        func_001EA410("stat %d\n", shSdStat());
+        wrapPrintf("stat %d\n", shSdStat());
       }
       shResetDF();
       D_01144FB8 |= 0x80;
@@ -74,7 +74,7 @@ s32 DramaDemoMain(DramaDemo_PlayInfo *info)
   ret = DdsPlay(info);
   if (!((D_01144FB8 >> 9) & 1))
   {
-    if (func_001D1100(0, 0x40000000000000LL))
+    if (shPadGetTrigger(0, 0x40000000000000LL))
     {
       ret = 1;
       fontClear();

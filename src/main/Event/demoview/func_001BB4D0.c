@@ -54,13 +54,13 @@ void DramaDemoAnimationStart(s16 *adr) {
                 shCharacterHumanMRYAnimeSet(D_01144550[k], anim);
                 break;
             case 0x10A:
-                func_002229D0(D_01144550[k], anim);
+                charaSetDramaAnime10A(D_01144550[k], anim);
                 break;
             case 0x10D:
                 shCharacterHumanINUAnimeSet(D_01144550[k], anim);
                 break;
             case 0x10B:
-                func_00261090(D_01144550[k], anim);
+                charaSetDramaAnime10B(D_01144550[k], anim);
                 break;
             case 0x200:
                 shCharacterEnemySCUAnimeSet(D_01144550[k], anim);

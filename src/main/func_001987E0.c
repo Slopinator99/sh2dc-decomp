@@ -1,3 +1,4 @@
+/* shSdTransferToSpu: a name of ours, the original name is not known */
 #include "version.h"
 extern int D_010F1680;
 int sd_setpath();
@@ -8,7 +9,7 @@ int shSdInit();
 int shSdCall();
 int shSdStat();
 
-void func_001987E0(int a0, int a1, int a2) {
+void shSdTransferToSpu(int a0, int a1, int a2) {
     int s0;
     int s1;
     int s2;

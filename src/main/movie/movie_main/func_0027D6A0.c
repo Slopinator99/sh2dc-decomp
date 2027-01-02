@@ -1,15 +1,15 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_0019B0A0();
+s32 shSdBgmUpdate();
 void ScreenEffectFadeStart(s32, f32);
-s32 func_00206880();
+s32 timeSetFrameCount();
 s32 pssInit();
 s32 pssSetControlData();
 s32 pssMain();
 s32 pssGetPssAbortFlag();
 s32 pssSetMaskSwitch();
-s32 func_002819F0();
+s32 pssCheckSkipButton();
 extern s32 D_003D2B40;
 extern s32 D_0120E360;
 extern s32 D_01221E70;
@@ -24,10 +24,10 @@ s32 MovieMain(void) {
         pssInit();
         pssSetMaskSwitch(0);
         do {
-            func_002819F0();
+            pssCheckSkipButton();
             pssSetControlData(2, 0, 0);
             if ((s32)D_0120E360 != (s32)&D_003D2B40) {
-                func_0019B0A0();
+                shSdBgmUpdate();
             }
         } while (pssMain() != 0);
         if (pssGetPssAbortFlag() == 1) {
@@ -38,6 +38,6 @@ s32 MovieMain(void) {
         }
         D_01221E78 = var_s0;
     }
-    func_00206880(2);
+    timeSetFrameCount(2);
     return var_s0;
 }

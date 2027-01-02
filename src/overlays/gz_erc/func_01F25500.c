@@ -20,7 +20,7 @@ extern s8 D_01F27850[], D_01F27860[], D_3D0730[];
 extern s8 D_01F27870[], D_01F278B0[];
 extern f32 D_01F278C0, D_01F278C8, D_01F278D0;
 SubCharacter *shCharacterGetSubCharacter();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void shCharacterPlayerModelToPlayable();
 void sh2gfw_Set_FilterBlur();
 void sh2gfw_Reset_FilterCommand();
@@ -29,7 +29,7 @@ s32 DramaDemoMain();
 void shCharacter_Manage_Delete();
 void CharaAdminPlayableDisplay();
 void CharaAdminReCreate();
-s32 func_221320();
+s32 charaDataRegister();
 void CharaDataDeleteOne();
 
 s32 func_01F25500(void) {
@@ -46,7 +46,7 @@ s32 func_01F25500(void) {
     case 0:
         D_01F27824 = D_01F27D08;
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(D_3FF780, 1);
+        playerSetEventFlag2000(D_3FF780, 1);
         D_1144FB0 = 0.0f;
         D_10F6B90 = 0;
         D_11377F0 |= 0x80000;
@@ -98,11 +98,11 @@ s32 func_01F25500(void) {
         sh2gfw_Reset_FilterCommand();
         shCharacter_Manage_Delete(0, 0x103, 0);
         CharaDataDeleteOne(0x109);
-        func_11FEC0(D_3FF780, 0);
+        playerSetEventFlag2000(D_3FF780, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        D_01F27D00 = func_221320(0x206, D_3D0730, D_01F27D00, 0);
+        D_01F27D00 = charaDataRegister(0x206, D_3D0730, D_01F27D00, 0);
         CharaAdminReCreate(0x206, 0x11, 0, D_01F27850, D_01F27860, 0);
         return 1;
     }

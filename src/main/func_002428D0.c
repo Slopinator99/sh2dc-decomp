@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
-int func_002428A0(char *buf, int a);
+/* bgCameraLoad: a name of ours, the original name is not known */
+int bgCameraRead(char *buf, int a);
 void loadBgCAM_ReplaceG(int a, char *buf, int n);
 extern int D_011F5D00[];
 extern char D_011F5D40[];
 
-void func_002428D0(int no, int a, int b) {
+void bgCameraLoad(int no, int a, int b) {
     char *p;
     int *q;
     int r;
@@ -19,7 +20,7 @@ void func_002428D0(int no, int a, int b) {
     }
     loadBgCAM_ReplaceG(0, 0, 0);
     p = D_011F5D40 + (no << 11);
-    r = func_002428A0(p, a);
+    r = bgCameraRead(p, a);
     q = &D_011F5D00[no];
     *q = r;
     loadBgCAM_ReplaceG(b, p, *q);

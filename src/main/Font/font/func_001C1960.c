@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* fontMakeWidePacket: a name of ours, the original name is not known */
 #include "sh2_types.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
@@ -6,15 +7,15 @@ typedef float f32; typedef double f64;
 typedef struct { u16 x, y, w, h, u, v; u32 c0, c1; } Chr;
 extern char D_01148FC0[]; extern s32 oddeven, D_01169068, D_0116A570, D_0116A568, D_0116A56C; extern s16 D_011699EE, D_011699EC, D_01169080;
 extern u64 *D_0064D80C, *D_0116A564; extern u64 D_01169040; extern Chr *D_01169F20; extern WFONT_STREAM_DATA *D_01169F24; extern u32 D_01169054[];
-s32 func_002A9918(u32 a, char *b); s32 func_002A9A58(u32 a, char *b); void fontPut(WFONT_STREAM_DATA *c, s32 z);
+s32 SyncDCache(u32 a, char *b); s32 InvalidDCache(u32 a, char *b); void fontPut(WFONT_STREAM_DATA *c, s32 z);
 #define XYZ(X_, Y_) (((s64)(z) << 32) | ((s64)(X_) | ((s64)(Y_) << 16)))
 extern char *D_0064D818; extern s16 D_01169084, D_01169A0C;
-void spkDmaWaittoSPR(s32 a); void spkDmaWaitfromSPR(s32 a); void func_00177370(s32 n, s32 src, s32 dst); void fontPutYesNoSelectBar(void); void fontPutSelectBar(void);
-#define SEND() func_00177370(k, buf, dst); dst += k * 16
+void spkDmaWaittoSPR(s32 a); void spkDmaWaitfromSPR(s32 a); void spkDmaStartToSPR(s32 n, s32 src, s32 dst); void fontPutYesNoSelectBar(void); void fontPutSelectBar(void);
+#define SEND() spkDmaStartToSPR(k, buf, dst); dst += k * 16
 #define FLIP() buf ^= 0x2000; p = (u64 *)((buf & 0x3FFF) + 0x70000000)
 #define CHECK() if ((u32)p > buf + 0x70001F00) { k = ((u32)p & 0x1FFF) >> 4; SEND(); FLIP(); }
 #define REST() k = ((u32)p & 0x1FFF) >> 4; if (k > 0) { SEND(); FLIP(); }
-u32 func_001C1960(void) {
+u32 fontMakeWidePacket(void) {
     s32 z; s32 cnt; s32 cnt2; u64 *tag; u64 *tag2; u32 ret; s32 top; u64 *p; s32 n; s32 nb; s32 k; u32 al; s32 ng; WFONT_STREAM_DATA *c2; s32 buf; s32 dst; Chr *c; s32 mul; Chr *la[16]; Chr *lb[16]; WFONT_STREAM_DATA t; s32 x0; s32 y0; u64 *tg; s32 i; u32 pc; char *end; s32 o1, o2, o3, o4, o5, o6;
     nb = 0; ng = 0;
     if (*(u64 *)(D_01148FC0 + (o1 = 0x20080)) == 0 || (oddeven & 8) || (*(s16 *)(D_01148FC0 + (o2 = 0x20A2C)) == 0 && D_011699EE == 0)) {
@@ -26,8 +27,8 @@ u32 func_001C1960(void) {
     mul = D_01169068; buf = 0; p = (u64 *)0x70000000; c = D_01169F20; z = D_0116A570;
     spkDmaWaittoSPR(0); spkDmaWaitfromSPR(0);
     ret = (u32)dst & 0xFFFFFFF;
-    end = D_0064D818 + 0x80000; func_002A9918(ret, end);
-    end = D_0064D818 + 0x80000; func_002A9A58(ret, end);
+    end = D_0064D818 + 0x80000; SyncDCache(ret, end);
+    end = D_0064D818 + 0x80000; InvalidDCache(ret, end);
     *p++ = 0; *p++ = 0;
     if (D_01169084 == 4) {
         *(u64 **)(D_01148FC0 + (o6 = 0x215A4)) = p;

@@ -1,3 +1,4 @@
+/* stageWaitSound: a name of ours, the original name is not known */
 extern int D_01101B90;
 extern int D_01101B94;
 extern int D_01101B98;
@@ -5,7 +6,7 @@ extern int D_01101B9C;
 int shSdCall();
 int shSdStat();
 
-int func_001EDEB0(void) {
+int stageWaitSound(void) {
     int v0;
     int t1;
     int c1;

@@ -1,4 +1,5 @@
-asm void func_00240DC0(void) {
+/* sd3dMixStereoSum: a name of ours, the original name is not known */
+asm void sd3dMixStereoSum(void) {
     addiu $sp, $sp, -0x10
     daddu $t4, $a0, $zero
     sd $s7, 0x0($sp)

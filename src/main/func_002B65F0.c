@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G8 */
+/* mpegIpuCommand: a name of ours, the original name is not known */
 #include "version.h"
 
 #ifdef VERSION_2001
@@ -6,14 +7,14 @@
 #define MPEG_CTX void
 #include "mpeg_2001.h"
 extern int D_003B20D8[];
-void func_002B65F0(unsigned int cmd)
+void mpegIpuCommand(unsigned int cmd)
 {
     *(volatile unsigned int *)0x10002000 = cmd;
     mpeg_x818 = D_003B20D8[cmd >> 28];
 }
 #else
 extern volatile char D_003B20D8[] __attribute__((section(".data")));
-void func_002B65F0(int a0, int a1)
+void mpegIpuCommand(int a0, int a1)
 {
   int t1;
   volatile char *new_var2;

@@ -9,10 +9,10 @@ typedef struct {
     float v[4];
 } Vec4;
 
-void func_00248F70(void);
-void func_00249000(float t, HH_Object_Dust_00 *p, ImpactQueue_Element *a, Vec4 *out);
-void func_00249080(HH_Object_Dust_00 *p, ImpactQueue_Element *a);
-void func_00249260(HH_Object_Dust_00 *p, ImpactQueue_Element *a, Vec4 *v);
+void Dust00_Object_Initialize(void);
+void Dust00_CalcLocation(float t, HH_Object_Dust_00 *p, ImpactQueue_Element *a, Vec4 *out);
+void Dust00_Object_Motion_00(HH_Object_Dust_00 *p, ImpactQueue_Element *a);
+void Dust00_Object_Draw(HH_Object_Dust_00 *p, ImpactQueue_Element *a, Vec4 *v);
 
 unsigned int HH_Class_Dust_00(void *pBlock, ImpactQueue_Element *a) {
     unsigned int result = 1;
@@ -22,23 +22,23 @@ unsigned int HH_Class_Dust_00(void *pBlock, ImpactQueue_Element *a) {
 
     switch ((*(int *)&pThis->Timer)) {
     case 0:
-        func_00248F70();
+        Dust00_Object_Initialize();
         (*(int *)&pThis->Timer)++;
         break;
     case 1:
-        func_00249000((*(f32 *)&pThis->x14[1]), pThis, a, &v);
-        func_00249080(pThis, a);
+        Dust00_CalcLocation((*(f32 *)&pThis->x14[1]), pThis, a, &v);
+        Dust00_Object_Motion_00(pThis, a);
         if (v.v[1] + a->Option.Vector[0][1] > 0.0f) {
             (*(int *)&pThis->Timer) = 2;
             (*(int *)&pThis->Timer) = 3;
         }
-        func_00249260(pThis, a, &v);
+        Dust00_Object_Draw(pThis, a, &v);
         (*(f32 *)&pThis->x14[1]) += 0.016666668f;
         break;
     case 2:
-        func_00249000((*(f32 *)&pThis->x14[1]), pThis, a, &w);
+        Dust00_CalcLocation((*(f32 *)&pThis->x14[1]), pThis, a, &w);
         w.v[1] = -a->Option.Vector[0][1];
-        func_00249260(pThis, a, &w);
+        Dust00_Object_Draw(pThis, a, &w);
         break;
     case 3:
     default:

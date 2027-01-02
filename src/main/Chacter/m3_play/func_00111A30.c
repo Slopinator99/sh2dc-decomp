@@ -49,8 +49,8 @@ void shRotMatrixX(void *, void *, f32);
 void shRotMatrixY(void *, void *, f32);
 void shRotMatrixZ(void *, void *, f32);
 f32 shSinF(f32);
-void func_002BDB88(f32 *, f32 (*)[4], f32 *);
-void func_002BDC48(f32 *, f32 *);
+void sceVu0ApplyMatrix(f32 *, f32 (*)[4], f32 *);
+void sceVu0Normalize(f32 *, f32 *);
 
 void shGetJamesLightPos_Calc_Chest(void) {
     Mtx world;
@@ -91,17 +91,17 @@ void shGetJamesLightPos_Calc_Chest(void) {
     pos[1] = -78.37f;
     pos[2] = 94.97f;
     pos[3] = 0.0f;
-    func_002BDB88(pos, chest.m, pos);
+    sceVu0ApplyMatrix(pos, chest.m, pos);
     pos[0] += part->x10.m[3][0];
     pos[1] += part->x10.m[3][1];
     pos[2] += part->x10.m[3][2];
     pos[3] = part->x10.m[3][3];
-    func_002BDB88(D_003FF840, (void *)&world, (void *)pos);
+    sceVu0ApplyMatrix(D_003FF840, (void *)&world, (void *)pos);
     target[0] = -9.0f;
     target[1] = -34.0f;
     target[2] = 1117.0f;
     target[3] = 0.0f;
-    func_002BDB88(target, chest.m, target);
+    sceVu0ApplyMatrix(target, chest.m, target);
     target[0] += part->x10.m[3][0];
     target[1] += part->x10.m[3][1];
     target[2] += part->x10.m[3][2];
@@ -146,11 +146,11 @@ void shGetJamesLightPos_Calc_Chest(void) {
         shRotMatrixX(rot, rot, ang.x);
         shRotMatrixY(rot, rot, ang.y);
         vuApplyMatrix(D_003FF850, rot, D_003FF850);
-        func_002BDB88(D_003FF850, (void *)&world, D_003FF850);
+        sceVu0ApplyMatrix(D_003FF850, (void *)&world, D_003FF850);
         D_003FF850[0] -= D_003FF840[0];
         D_003FF850[1] -= D_003FF840[1];
         D_003FF850[2] -= D_003FF840[2];
-        func_002BDC48(D_003FF850, D_003FF850);
+        sceVu0Normalize(D_003FF850, D_003FF850);
         GetPlayerPartsWorldMatrix(parts, 8);
         if (D_003FF780->status & 0x2000) {
             px = chara->pos.x;

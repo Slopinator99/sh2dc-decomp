@@ -5,7 +5,7 @@
 #include "sh_vu_inline.h"
 #include "sub_character.h"
 
-f32 func_002BDB88(void *, void *, void *);
+f32 sceVu0ApplyMatrix(void *, void *, void *);
 
 extern s32 D_00376D70;
 
@@ -13,7 +13,7 @@ static inline void applyMatrix(void *d_, void *m_, void *v_) {
     void *m = m_;
     void *d = d_;
 
-    func_002BDB88(d, m, v_);
+    sceVu0ApplyMatrix(d, m, v_);
 }
 void shGetEnemyARMAttackPos(SubCharacter *arg0, void *pos, void *dir, s32 kind) {
     VuVec sp40;

@@ -1,3 +1,4 @@
+/* playerGetPosForEvent: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
 
@@ -5,7 +6,7 @@
 void *shCharacterGetSubCharacter(s32, s32);
 extern void *D_003FF780;
 
-void func_00113E20(f32 *arg0, f32 *arg1) {
+void playerGetPosForEvent(f32 *arg0, f32 *arg1) {
     SubCharacter *var_a0;
 
     var_a0 = D_003FF780;

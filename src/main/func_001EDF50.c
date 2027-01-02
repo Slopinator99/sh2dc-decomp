@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* stageChangeStep: a name of ours, the original name is not known */
 #include "types.h"
 
 void shCharacterSetPosAfterDemo(s32, void *, f32);
 s32 fsSync(s32, s32);
-s32 func_001EDEB0(void);
+s32 stageWaitSound(void);
 s32 lisSync(s32, s32);
 void lisPutCmd0(s32 (*)(void));
 void StgOverlay(void);
@@ -15,9 +16,9 @@ extern s32 D_01101B98;
 extern s32 D_01101B9C;
 extern f32 D_011C1460[];
 extern f32 D_011C146C;
-s32 func_001EDB20(void);
-s32 func_001EDC20(void);
-s32 func_001EDE60(void);
+s32 stageLoadStep(void);
+s32 roomLoadStep(void);
+s32 roomConnectStep(void);
 
 #define NEXT() \
     D_01101B8C += 1; \
@@ -26,10 +27,10 @@ s32 func_001EDE60(void);
     D_01101B98 = 0; \
     D_01101B9C = 0
 
-s32 func_001EDF50(void) {
+s32 stageChangeStep(void) {
     switch (D_01101B8C) {
     case 0:
-        if (func_001EDEB0() != 0) {
+        if (stageWaitSound() != 0) {
             NEXT();
         }
         break;
@@ -38,7 +39,7 @@ s32 func_001EDF50(void) {
         NEXT();
         break;
     case 2:
-        ((void (*)(s32 (*)(void)))lisPutCmd0)(func_001EDB20);
+        ((void (*)(s32 (*)(void)))lisPutCmd0)(stageLoadStep);
         NEXT();
         break;
     case 3:
@@ -47,7 +48,7 @@ s32 func_001EDF50(void) {
         }
         break;
     case 4:
-        if (func_001EDEB0() != 0) {
+        if (stageWaitSound() != 0) {
             NEXT();
         }
         break;
@@ -59,7 +60,7 @@ s32 func_001EDF50(void) {
         NEXT();
         break;
     case 6:
-        ((void (*)(s32 (*)(void)))lisPutCmd0)(func_001EDC20);
+        ((void (*)(s32 (*)(void)))lisPutCmd0)(roomLoadStep);
         NEXT();
         break;
     case 7:
@@ -68,12 +69,12 @@ s32 func_001EDF50(void) {
         }
         break;
     case 8:
-        if (func_001EDEB0() != 0) {
+        if (stageWaitSound() != 0) {
             NEXT();
         }
         break;
     case 9:
-        ((void (*)(s32 (*)(void)))lisPutCmd0)(func_001EDE60);
+        ((void (*)(s32 (*)(void)))lisPutCmd0)(roomConnectStep);
         NEXT();
         break;
     case 10:

@@ -1,6 +1,7 @@
+/* efctDeleteTasks6And8: a name of ours, the original name is not known */
 extern void EFCTDeleteTask(int);
 
-void func_001403C0(void) {
+void efctDeleteTasks6And8(void) {
     EFCTDeleteTask(0x6);
     EFCTDeleteTask(0x8);
 }

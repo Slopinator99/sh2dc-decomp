@@ -23,9 +23,9 @@ typedef struct {
     int pad0C;
     Vec4x3 pos;         /* 0x10 */
 } ImpactDesc;
-void func_0024D020(PluralObj *o);                   /* Object_Initialize */
-void func_002BDDA8(Vec4 *dst, Vec4 *a, Vec4 *b);
-void func_002BE720(Vec4 *dst, Vec4 *src, float f);
+void PluralPhenomenon00_Object_Initialize(PluralObj *o);                   /* Object_Initialize */
+void sceVu0AddVector(Vec4 *dst, Vec4 *a, Vec4 *b);
+void sceVu0ScaleVectorXYZ(Vec4 *dst, Vec4 *src, float f);
 void *HH_Effect_Object_Infomeation_Get(void);                          /* HH_Effect_Object_Infomeation_Get */
 unsigned int ObjectInstance_DesignateClassDescriptorAttach_Count(void *mgr, int type);    /* ObjectInstance_DesignateClassDescriptorAttach_Count */
 void *ObjectInstanceHandle_Get_from_ClassDescriptor_and_AttachCount(void *mgr, int type, unsigned int i);
@@ -33,7 +33,7 @@ void *ObjectInstance_Element_Get(void *mgr, void *inst);         /* ObjectInstan
 void *ObjectInstance_DataBlock_Get(void *mgr, void *inst);         /* ObjectInstance_DataBlock_Get */
 int HH_Class_Blood_02_DesignateLocation_CollisionCheck(void *pBlock, void *el, Vec4 *p);
 int ObjectInstance_BLOOD_STICK_00_Search_and_Post(PluralElem *e, unsigned int n, float f);  /* ObjectInstance_BLOOD_STICK_00_Search_and_Post */
-void func_002BDE38(Vec4 *dst, Vec4 *src);
+void sceVu0CopyVector(Vec4 *dst, Vec4 *src);
 void HH_Effect_Object_Impact_Post(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
 extern Vec4 D_0039B150;
 
@@ -56,13 +56,13 @@ unsigned int HH_Class_Plural_Phenomenon_00(void *pBlock, PluralElem *pE) {
 
     switch (o->step) {
     case 0:
-        func_0024D020(o);
+        PluralPhenomenon00_Object_Initialize(o);
         o->step = 1;
         break;
     case 1:
         pos = &pE->pos.v[0];
-        func_002BDDA8(&mid, pos, &pE->pos.v[1]);
-        func_002BE720(&mid, &mid, 0.5f);
+        sceVu0AddVector(&mid, pos, &pE->pos.v[1]);
+        sceVu0ScaleVectorXYZ(&mid, &mid, 0.5f);
         info = HH_Effect_Object_Infomeation_Get();
         nstick = ObjectInstance_DesignateClassDescriptorAttach_Count(info, 8);
         n = ObjectInstance_DesignateClassDescriptorAttach_Count(info, 12);
@@ -89,8 +89,8 @@ unsigned int HH_Class_Plural_Phenomenon_00(void *pBlock, PluralElem *pE) {
             d2.x04 = 0;
             d2.x08 = 0;
             d2.type = 6;
-            func_002BDE38(p0, pos);
-            func_002BDE38(dir, &D_0039B150);
+            sceVu0CopyVector(p0, pos);
+            sceVu0CopyVector(dir, &D_0039B150);
             HH_Effect_Object_Impact_Post(&d2);
         } else {
             ObjectInstance_BLOOD_STICK_00_Search_and_Post(pE, nstick, -1.0f);

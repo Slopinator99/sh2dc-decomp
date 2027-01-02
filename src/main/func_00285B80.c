@@ -1,7 +1,8 @@
+/* bgCharaResetDataByKind: a name of ours, the original name is not known */
 int shCharacter_Manage_GetCharacterList();
 int shCharacter_Manage_SetDataAdresss();
 
-void func_00285B80(int a0) {
+void bgCharaResetDataByKind(int a0) {
     int s0;
     int s1;
     int c1;

@@ -4,7 +4,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef void (*Fn)(SubCharacter *); extern Fn D_002D2000[], D_002D2080[]; extern u8 D_003FF7F1, D_003FF7F0; extern f32 D_003FFD10; typedef struct { f32 x, y, z; } V3; extern V3 D_003FF9E0, D_003FF7B0; s32 PlayerWaterRoadIsOn(void); void func_00113EC0(SubCharacter *); extern u8 D_003FFCA7; f32 shSinF(f32); f32 shCosF(f32);
+typedef void (*Fn)(SubCharacter *); extern Fn D_002D2000[], D_002D2080[]; extern u8 D_003FF7F1, D_003FF7F0; extern f32 D_003FFD10; typedef struct { f32 x, y, z; } V3; extern V3 D_003FF9E0, D_003FF7B0; s32 PlayerWaterRoadIsOn(void); void playerTurnToTarget(SubCharacter *); extern u8 D_003FFCA7; f32 shSinF(f32); f32 shCosF(f32);
 static inline f32 norm(f32 x) {
     x = ((x > 3.1415927f) != 0) ? x - 6.2831855f : (x < -3.1415927f ? 6.2831855f + x : x);
     return x;
@@ -48,7 +48,7 @@ void PlayerUpdatePosition2D(SubCharacter *p) {
             p->pos_spd.x = p->spd_org * D_003FFD10 * (shSinF(norm(p->spd_roty)));
             p->pos_spd.z = p->spd_org * D_003FFD10 * (shCosF(norm(p->spd_roty)));
         } else {
-            func_00113EC0(p);
+            playerTurnToTarget(p);
             p->pos_spd.x = p->spd_org * D_003FFD10 * (shSinF(norm(p->rot.y)));
             p->pos_spd.z = p->spd_org * D_003FFD10 * (shCosF(norm(p->rot.y)));
         }

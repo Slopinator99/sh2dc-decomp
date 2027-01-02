@@ -3,13 +3,13 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern u64 *D_0064D810;
-void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, s32); void spkCloseGiftag(void); s32 func_00201360(s32); s32 func_00201370(s32); u64 func_002BF110(f32); f32 shGetDT(void);
-#define XYZ(x, y, z) ((u64)func_00201360(x) | ((u64)func_00201370(y) << 16) | ((u64)func_00201360(z) << 32) | 0xFF00000000000000)
-#define PA(x, y, z) { u64 v; u64 c; v = (u64)func_00201360(x) | ((u64)func_00201370(y) << 16) | ((u64)func_00201360(z) << 32); c = 0xFF00000000000000; PK(v | c); }
-extern s32 D_0036B820; extern u8 D_01180A71; extern f32 D_01180CBC; s32 func_002C1C60(f32);
+void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseOpenDGiftag(u64, s32); void spkCloseGiftag(void); s32 menuToGsX(s32); s32 menuToGsY(s32); u64 __fixunssfdi(f32); f32 shGetDT(void);
+#define XYZ(x, y, z) ((u64)menuToGsX(x) | ((u64)menuToGsY(y) << 16) | ((u64)menuToGsX(z) << 32) | 0xFF00000000000000)
+#define PA(x, y, z) { u64 v; u64 c; v = (u64)menuToGsX(x) | ((u64)menuToGsY(y) << 16) | ((u64)menuToGsX(z) << 32); c = 0xFF00000000000000; PK(v | c); }
+extern s32 D_0036B820; extern u8 D_01180A71; extern f32 D_01180CBC; s32 fptosi(f32);
 #define ON(a, b, c) (D_01180A71 == a && i == b && j == c)
-#define RGB(t) { u64 q_; u64 c_; s32 r3 = rgb * 3; { q_ = func_002BF110(t * (f32)(rgb * 4)) | (func_002BF110((f32)rgb + t * (f32)r3) << 8); c_ = (func_002BF110((f32)r3 + (f32)rgb * t) << 16); PK(q_ | c_ | 0x20000000); }; }
-#define RG2(t) { u64 q_; u64 c_; s32 r3 = rgb * 3; t = 2.0f - t; { q_ = func_002BF110(t * (f32)(rgb * 4)) | (func_002BF110((f32)rgb + t * (f32)r3) << 8); c_ = (func_002BF110((f32)r3 + (f32)rgb * t) << 16); PK(q_ | c_ | 0x20000000); }; }
+#define RGB(t) { u64 q_; u64 c_; s32 r3 = rgb * 3; { q_ = __fixunssfdi(t * (f32)(rgb * 4)) | (__fixunssfdi((f32)rgb + t * (f32)r3) << 8); c_ = (__fixunssfdi((f32)r3 + (f32)rgb * t) << 16); PK(q_ | c_ | 0x20000000); }; }
+#define RG2(t) { u64 q_; u64 c_; s32 r3 = rgb * 3; t = 2.0f - t; { q_ = __fixunssfdi(t * (f32)(rgb * 4)) | (__fixunssfdi((f32)rgb + t * (f32)r3) << 8); c_ = (__fixunssfdi((f32)r3 + (f32)rgb * t) << 16); PK(q_ | c_ | 0x20000000); }; }
 typedef union { u64 d; f64 f; } PkU;
 #define PK(x) { u64 v_; PkU *p_; u64 w_ = (v_ = (x)); p_ = (PkU *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 static inline u64 orr(u64 a, u64 b) { return a | b; }

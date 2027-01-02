@@ -1,7 +1,8 @@
 /* CFLAGS: -O3,p */
+/* sd3dClearHistory: a name of ours, the original name is not known */
 #include "types.h"
 
-void func_0023C710(s8 *arg0) {
+void sd3dClearHistory(s8 *arg0) {
     ((__int128 *)arg0)[0] = 0;
     ((__int128 *)arg0)[1] = 0;
     ((__int128 *)arg0)[2] = 0;

@@ -1,3 +1,4 @@
+/* memset (newlib): named after the public library source */
 /* memset: hand-written assembly in the original library (newlib, libc/machine/r5900/memset.S, by Jeff Johnston).
    No compiler produces it, so it is kept as assembly.
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+/* filterDrawGrid: a name of ours, the original name is not known */
 /* KR CFLAGS: -O2,p */
 /* E01 CFLAGS: -O2,p */
 #include "version.h"
@@ -18,7 +19,7 @@ St *sh2gfw_Get_FilterCommandParams(void); f64 floor(f64); f64 ceil(f64); s32 sh2
 static f64 tu_context(f64 a, f64 b) { return a + b; }
 #endif
 #pragma global_optimizer off
-void func_0017FC50(Q **pp, s32 mode) {
+void filterDrawGrid(Q **pp, s32 mode) {
     s32 k; s32 n; s32 base; Q *p; St *st; Q **q_; s32 a; s32 c1; s64 xy1; s32 c0; s64 xy0; s32 d0; s32 d1; s32 d2;
     n = 0;
     st = sh2gfw_Get_FilterCommandParams();

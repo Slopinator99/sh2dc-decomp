@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enINSInit: a name of ours, the original name is not known */
 typedef struct {
     char pad000[0x170];
     int x170;          /* 0x170 */
@@ -23,19 +24,19 @@ typedef struct Enemy {
     float xF8;         /* 0xF8 */
     char padFC[0x14];
 } Enemy;
-void func_00144DA0(Enemy *e, float a, float b);
+void enemySetMoveTarget(Enemy *e, float a, float b);
 void enSetSize(Enemy *e, float a, float b, float c, float d);  /* enSetSize */
 int shRandI(void);
 void shRandV_Scale(float *v, float a);
 extern Enemy D_00588F10[];
 extern signed char D_0120E338;
 
-void func_0026F800(Enemy *e) {
+void enINSInit(Enemy *e) {
     Enemy *p;
     int i;
 
     p = D_00588F10;
-    func_00144DA0(e, 1.0f, 1.0f);
+    enemySetMoveTarget(e, 1.0f, 1.0f);
     i = 0;
     while (i < 32) {
         if (p != e && p->type == 15) {

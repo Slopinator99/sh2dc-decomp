@@ -1,5 +1,6 @@
+/* drawEnvGetCurrent: a name of ours, the original name is not known */
 extern char D_011F5CF0[];
 
-char *func_002413B0(void) {
+char *drawEnvGetCurrent(void) {
     return D_011F5CF0;
 }

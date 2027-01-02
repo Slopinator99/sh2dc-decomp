@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* scePadSetVrefParam (libpad): named after the public Sony SDK function that does the same */
 #include "types.h"
 
 typedef struct { s32 v[7]; } M7; typedef struct { u32 x0, x4, src[4], dst[4]; void (*f1[4])(M7 *); void (*f2[4])(M7 *); M7 m1[4], m2[4]; s32 x128; s32 n; s32 x130, x134, x138; s32 x13C; } B;
@@ -10,8 +11,8 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
 typedef struct { u8 b[12]; } A12; typedef struct { s32 x0, x4, x8; A12 xC; s32 x18, x1C; s32 p[24]; } Ps; extern Ps D_01F24080; extern Cd D_01F23E40;
-s32 func_002BC288(s32 port, s32 slot, A12 *a) { D_01F24080.x0 = 11; D_01F24080.x4 = port; D_01F24080.x8 = slot; D_01F24080.xC = *a; if (func_002AC1B0(&D_01F23E40, 1, 0, &D_01F24080, 0x80, &D_01F24080, 0x80, 0, 0) < 0) return 0; if (D_01F24080.x1C == 1) func_002BB958(port, slot, 2); return D_01F24080.x1C; }
+s32 scePadSetVrefParam(s32 port, s32 slot, A12 *a) { D_01F24080.x0 = 11; D_01F24080.x4 = port; D_01F24080.x8 = slot; D_01F24080.xC = *a; if (sceSifCallRpc(&D_01F23E40, 1, 0, &D_01F24080, 0x80, &D_01F24080, 0x80, 0, 0) < 0) return 0; if (D_01F24080.x1C == 1) scePadSetReqState(port, slot, 2); return D_01F24080.x1C; }

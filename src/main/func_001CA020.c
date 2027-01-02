@@ -1,3 +1,4 @@
+/* systemRebootIop: a name of ours, the original name is not known */
 #include "version.h"
 extern char D_003C4168[];
 extern int D_0058B4E8;
@@ -8,7 +9,7 @@ int shSifRebootIopR();
 int dbFlagReserve();
 int dbFlag();
 
-void func_001CA020(int a0) {
+void systemRebootIop(int a0) {
     int s0;
     int c1;
     int c2;

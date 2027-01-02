@@ -1,10 +1,11 @@
+/* stageCallPreDraw: a name of ours, the original name is not known */
 #include "types.h"
 #include "stage_data.h"
 
 #define NULL ((void *)0)
 extern Stage_Data *stage;
 
-void func_001A6FD0(void) {
+void stageCallPreDraw(void) {
     s32 (*temp_v1_2)();
     Stage_Draw *temp_v1;
 

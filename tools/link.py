@@ -436,7 +436,8 @@ def main():
             if addr in static_helpers:
                 continue  # a static helper inside a caller's file has no global symbol to alias
             src = src_of.get(old) or multi_src.get(addr)
-            if old.startswith("func_") and src and old not in src.read_text():
+            # text2 is assembled whole, with its func_XXXXXXXX labels
+            if old.startswith("func_") and src and addr < 0x3B09F8 and old not in src.read_text():
                 aliases.append(f"{old} = {new};")
             else:
                 aliases.append(f"{new} = {old};")
@@ -449,8 +450,9 @@ def main():
         if addr in real_name:
             aliases.append("%s = 0x%08X;" % (real_name[addr], addr))
     # libgcc helpers the compiler calls implicitly, at the game's own copies (identified by their code)
-    aliases.append("__muldi3 = func_002BF9E8;")
-    aliases.append("__floatdisf = func_002BF2A0;")
+    for name, addr in (("__muldi3", 0x2BF9E8), ("__floatdisf", 0x2BF2A0)):
+        if real_name.get(addr) != name:
+            aliases.append("%s = func_%08X;" % (name, addr))
     (OUT / "aliases.ld").write_text("\n".join(aliases) + "\n")
     script = script.replace("SECTIONS", "INCLUDE " + (OUT / "aliases.ld").as_posix() + "\nSECTIONS", 1)
     (OUT / "link.ld").write_text(script)

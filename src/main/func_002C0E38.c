@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __fpcmp_parts_d: a name of ours, the original name is not known */
 #include "types.h"
 
 /* gcc 2.9 libgcc fp-bit.c, double precision, NO_DENORMALS (EE soft double) */
@@ -34,17 +35,17 @@ typedef union
 INLINE static int isnan (fp_number_type * x) { return x->class == CLASS_SNAN || x->class == CLASS_QNAN; }
 INLINE static int isinf (fp_number_type * x) { return x->class == CLASS_INFINITY; }
 INLINE static int iszero (fp_number_type * x) { return x->class == CLASS_ZERO; }
-void func_002C0688(FLO_union_type *src, fp_number_type *dst);           /* __unpack_d */
-FLO_type func_002C0558(fp_number_type *src);                            /* __pack_d */
-fp_number_type *func_002C0728(fp_number_type *, fp_number_type *, fp_number_type *); /* _fpadd_parts */
-CMPtype func_002C0E38(fp_number_type *a, fp_number_type *b);            /* __fpcmp_parts */
-#define unpack_d func_002C0688
-#define pack_d func_002C0558
-#define _fpadd_parts func_002C0728
-#define __fpcmp_parts func_002C0E38
+void __unpack_d(FLO_union_type *src, fp_number_type *dst);           /* __unpack_d */
+FLO_type __pack_d(fp_number_type *src);                            /* __pack_d */
+fp_number_type *_fpadd_parts_d(fp_number_type *, fp_number_type *, fp_number_type *); /* _fpadd_parts */
+CMPtype __fpcmp_parts_d(fp_number_type *a, fp_number_type *b);            /* __fpcmp_parts */
+#define unpack_d __unpack_d
+#define pack_d __pack_d
+#define _fpadd_parts _fpadd_parts_d
+#define __fpcmp_parts __fpcmp_parts_d
 
 /* fp-bit.c __fpcmp_parts */
-CMPtype func_002C0E38(fp_number_type * a, fp_number_type * b)
+CMPtype __fpcmp_parts_d(fp_number_type * a, fp_number_type * b)
 {
   if (isnan (a) || isnan (b))
     {

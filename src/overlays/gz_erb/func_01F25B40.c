@@ -56,7 +56,7 @@ int fsSync(int mode, int fid);
 SubCharacter *CharaWorkCreate(short kind, short id, float *pos, float *rot, unsigned int status);
 int EFCTSetRainDrop(int lev);
 void CharaDataLoadDemo(CharaData_DemoList *dlp, int status);
-s32 func_2215F0();
+s32 charaDataRead();
 s32 shCharacterHumanMRYAnimeSetP();
 extern CharaData_DemoList D_01F27870;
 extern f32 D_01F278E0;
@@ -79,12 +79,12 @@ void func_01F25B40(void)
   if (!((((*((volatile s32 *) 0x011377EC)) & 0xFFFFFFFFu) >> 0x19) & 1))
   {
     CharaDataLoadDemo(&D_01F27870, 0);
-    *((volatile s32 *) 0x01F27B80) = func_2215F0(&D_3D0730, 0x400);
+    *((volatile s32 *) 0x01F27B80) = charaDataRead(&D_3D0730, 0x400);
     if (((!temp_v0) && (!temp_v0)) && (!temp_v0))
     {
     }
-    *((volatile s32 *) 0x01F27B88) = func_2215F0(&D_3D3388, 0x200);
-    *((volatile s32 *) 0x01F27B90) = func_2215F0(&D_3D34F8, 0x200);
+    *((volatile s32 *) 0x01F27B88) = charaDataRead(&D_3D3388, 0x200);
+    *((volatile s32 *) 0x01F27B90) = charaDataRead(&D_3D34F8, 0x200);
     fsSync(0, -1);
     temp_v0 = inline_fn(&D_01F278E0);
     temp_v0->status |= 0x10;

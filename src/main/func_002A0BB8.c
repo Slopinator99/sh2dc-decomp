@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 -Wa,-mips4 --orig-nops */
+/* __ieee754_fmodf (libm): named after the public library source */
 /* RODATA: 0x3CAD00 */
 #include "types.h"
 

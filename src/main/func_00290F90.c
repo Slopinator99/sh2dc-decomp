@@ -1,5 +1,6 @@
-void func_00290480(void);
+/* nowLoadingInit: a name of ours, the original name is not known */
+void nowLoadingLoadTexture(void);
 
-void func_00290F90(void) {
-    func_00290480();
+void nowLoadingInit(void) {
+    nowLoadingLoadTexture();
 }

@@ -7,10 +7,10 @@ extern char D_00E55DA0[];
 extern char D_00E55D90[];
 int shGetJamesLightPos();
 int shGetJamesLightPosOriginal();
-int func_0017BB80();
-int func_0017BBB0();
-int func_0017BBE0();
-int func_002BDE38();
+int drawEnvGetFlashlightState();
+int drawEnvGetParamD0();
+int drawEnvGetParamE0();
+int sceVu0CopyVector();
 
 void sh2gfw_Store_SpotLight(void) {
     int c1;
@@ -24,7 +24,7 @@ void sh2gfw_Store_SpotLight(void) {
     int t2;
     int c8;
     int c9;
-    c1 = func_0017BB80();
+    c1 = drawEnvGetFlashlightState();
     if (c1 == 0) goto L00184480;
     t1 = D_01101BA4;
     if (((t1 >> 6) & 1) == 0) goto L00184460;
@@ -34,15 +34,15 @@ L00184460:
     c3 = shGetJamesLightPos(D_002D6CB0, D_002D6CA0);
     goto L001844B8;
 L00184480:
-    c4 = func_0017BBB0();
-    c5 = func_002BDE38(D_002D6CB0, c4);
-    c6 = func_0017BBE0();
-    c7 = func_002BDE38(D_002D6CA0, c6);
+    c4 = drawEnvGetParamD0();
+    c5 = sceVu0CopyVector(D_002D6CB0, c4);
+    c6 = drawEnvGetParamE0();
+    c7 = sceVu0CopyVector(D_002D6CA0, c6);
 L001844B8:
     t2 = D_00E55CD8;
     if (t2 == 0) goto L001844F8;
-    c8 = func_002BDE38(D_002D6CB0, D_00E55DA0);
-    c9 = func_002BDE38(D_002D6CA0, D_00E55D90);
+    c8 = sceVu0CopyVector(D_002D6CB0, D_00E55DA0);
+    c9 = sceVu0CopyVector(D_002D6CA0, D_00E55D90);
 L001844F8:
     return;
 }

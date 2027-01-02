@@ -22,7 +22,7 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 extern int D_011F3310;
-void func_00225270(signed char kind, signed char id, short arg);
+void mcPushJob(signed char kind, signed char id, short arg);
 
 void mcDeleteData(signed char slot, signed char file, signed char x) {
     McWork *w;
@@ -36,10 +36,10 @@ void mcDeleteData(signed char slot, signed char file, signed char x) {
     if (w->x2B3B1[slot][file] != 7) {
         for (i = 0; i < w->nent[slot]; i++) {
             if (w->dir[slot].ent[i].file == file && w->dir[slot].ent[i].x1 != x && w->dir[slot].ent[i].x6 != 0) {
-                func_00225270(14, slot, file * 15 + x);
+                mcPushJob(14, slot, file * 15 + x);
                 return;
             }
         }
     }
-    func_00225270(15, slot, file);
+    mcPushJob(15, slot, file);
 }

@@ -1,6 +1,7 @@
 /* CFLAGS: -O4,p */
-void func_001E9F90(void);
-void func_001E9E20(void)
+/* shSemaCreate: a name of ours, the original name is not known */
+void shSemaCreateMain(void);
+void shSemaCreate(void)
 {
-    func_001E9F90();
+    shSemaCreateMain();
 }

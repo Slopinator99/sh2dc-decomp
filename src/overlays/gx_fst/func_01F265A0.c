@@ -21,7 +21,7 @@ extern f32 D_01F28140;
 extern f32 D_01F28148;
 extern f32 D_01F28150;
 void CharaDataLoadDemo(s32 *, s32);
-s32 func_2215F0(s32 *, s32);
+s32 charaDataRead(s32 *, s32);
 void fsSync(s32, s32);
 s32 CharaWorkCreate(s32, s32, s32 *, V4 *, s32);
 void shCharacterHumanAGLAnimeSetP(s32, s32);
@@ -35,9 +35,9 @@ void func_01F265A0(void) {
         return;
     }
     CharaDataLoadDemo(&D_01F27FC0, 0);
-    D_01F28100 = func_2215F0(&D_3D1450, 0x200);
-    D_01F28108 = func_2215F0(&D_3D1458, 0x200);
-    D_01F28110 = func_2215F0(&D_3D1460, 0x200);
+    D_01F28100 = charaDataRead(&D_3D1450, 0x200);
+    D_01F28108 = charaDataRead(&D_3D1458, 0x200);
+    D_01F28110 = charaDataRead(&D_3D1460, 0x200);
     fsSync(0, -1);
     pv = &v;
     pv->q.v = 0;

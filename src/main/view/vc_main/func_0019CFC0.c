@@ -13,7 +13,7 @@ static inline void cpv(register f32 *d, register f32 *s) {
     }
 }
 typedef struct { s32 x0, x4; u16 x8; s8 pA[0x66]; f32 v70[4]; s8 p80[0x20]; f32 fA0; s8 pA4[0x1C]; f32 vC0[4]; s8 pD0[0x10]; f32 vE0[4]; } W; extern W D_010F6DD0; typedef struct { s8 p[0x44]; u32 x44; u8 x48; s8 p49[0x23]; s32 x6C; } Rd; extern Rd *D_01101800; typedef struct { s8 p[0x24]; s32 x24; } Gl; extern Gl *stage;
-void func_0019D2D0(void); void vcPreSetDataInVC_WORK(W *, s32); s32 vcSetCurNearRoadInVC_WORK(W *); Ty vcRetCurCamMvType(W *); f32 vcRetFarWatchRate(s32, Ty, W *); f32 vcRetSelfViewEffectRate(Ty, f32, W *); void vcSetFlagsByCamMvType(Ty, f32, s32); void func_00261C30(W *, s32); void vcGetUseWatchAndCamMvParam(s32 *, s32 *, f32, f32, W *); void vcAutoRenewalCamTgtPos(W *, Ty, s32, u16, u8, f32); void vcRenewalCamData(W *, s32); void vcChangeProjectionValue(W *); void vcAutoRenewalWatchTgtPosAndAngZ(W *, Ty, u8, f32, f32); void vcAdjustWatchYLimitHighWhenFarView(f32 *, f32 *); void vcRenewalCamMatAng(W *, s32, Ty, s32); void vcSetDataToVwSystem(W *, Ty); void vcEndProcessingVC_WORK(void); s32 vcRetSmoothCamMvF(f32 *, f32 *, f32 *, f32 *);
+void cameraUpdateDeadTimers(void); void vcPreSetDataInVC_WORK(W *, s32); s32 vcSetCurNearRoadInVC_WORK(W *); Ty vcRetCurCamMvType(W *); f32 vcRetFarWatchRate(s32, Ty, W *); f32 vcRetSelfViewEffectRate(Ty, f32, W *); void vcSetFlagsByCamMvType(Ty, f32, s32); void cameraRoomSpecial(W *, s32); void vcGetUseWatchAndCamMvParam(s32 *, s32 *, f32, f32, W *); void vcAutoRenewalCamTgtPos(W *, Ty, s32, u16, u8, f32); void vcRenewalCamData(W *, s32); void vcChangeProjectionValue(W *); void vcAutoRenewalWatchTgtPosAndAngZ(W *, Ty, u8, f32, f32); void vcAdjustWatchYLimitHighWhenFarView(f32 *, f32 *); void vcRenewalCamMatAng(W *, s32, Ty, s32); void vcSetDataToVwSystem(W *, Ty); void vcEndProcessingVC_WORK(void); s32 vcRetSmoothCamMvF(f32 *, f32 *, f32 *, f32 *);
 s32 vcExecCamera(void) {
     f32 pos[4];
     f32 ang[4];
@@ -37,7 +37,7 @@ s32 vcExecCamera(void) {
     if (!D_010F6DD0.x0) {
         return 0;
     }
-    func_0019D2D0();
+    cameraUpdateDeadTimers();
     vcPreSetDataInVC_WORK(&D_010F6DD0, D_010F6DD0.x4);
     warp = vcSetCurNearRoadInVC_WORK(&D_010F6DD0);
     fl = D_01101800->x44;
@@ -52,7 +52,7 @@ s32 vcExecCamera(void) {
         D_010F6DD0.fA0 = -1.0f;
     }
     if (!(D_010F6DD0.x8 & 3)) {
-        func_00261C30(&D_010F6DD0, stage->x24);
+        cameraRoomSpecial(&D_010F6DD0, stage->x24);
     }
     vcGetUseWatchAndCamMvParam(&wp, &cp, self, far, &D_010F6DD0);
     if (!(D_010F6DD0.x8 & 1)) {

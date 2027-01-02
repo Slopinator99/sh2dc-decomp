@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sifRpcFreePacket: a name of ours, the original name is not known */
 
-void func_002ABBE0(int a0)
+void sifRpcFreePacket(int a0)
 {
   unsigned int new_var2;
   int *new_var;

@@ -1,11 +1,12 @@
 /* CC: ee-gcc -O2 -G0 */
+/* vblankWaitGetCsr: a name of ours, the original name is not known */
 #include "version.h"
 typedef unsigned long u_long;
 void SetVSyncFlag(volatile int *, volatile u_long *);
-int func_002B1AE0(void);
-void func_002B1B28(void);
+int DIntr(void);
+void EIntr(void);
 #ifdef VERSION_2001
-u_long func_002A9540(void)
+u_long vblankWaitGetCsr(void)
 {
     volatile int done;
     volatile u_long result;
@@ -20,7 +21,7 @@ u_long func_002A9540(void)
     return result;
 }
 #else
-u_long func_002A9540(void)
+u_long vblankWaitGetCsr(void)
 {
     volatile int done;
     volatile u_long result;
@@ -28,18 +29,18 @@ u_long func_002A9540(void)
 
     done = 0;
     SetVSyncFlag(&done, &result);
-    s = func_002B1AE0();
+    s = DIntr();
     *(volatile unsigned int *)0x1000F000 = 4;
     __asm__ volatile("sync.l");
     if (s)
-        func_002B1B28();
+        EIntr();
     while (!(*(volatile unsigned int *)0x1000F000 & 4) && done == 0)
         ;
-    s = func_002B1AE0();
+    s = DIntr();
     *(unsigned int *)0x1000F000 = 4;
     __asm__ volatile("sync.l");
     if (s)
-        func_002B1B28();
+        EIntr();
     return result;
 }
 #endif

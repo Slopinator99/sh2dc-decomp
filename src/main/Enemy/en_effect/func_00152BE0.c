@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern u8 D_0058B350[], D_0058B3B0[], D_0058B410[], D_0058B470[]; extern u64 *D_0064D810;
-void func_002A9918(void *, void *); void func_002A9A58(void *, void *); void spkStartPacketS(void *); void spkOpenDGiftagS(u64, s32); void func_001763B0(void); void func_00176490(void); void func_001764D0(void *, s32);
+void SyncDCache(void *, void *); void InvalidDCache(void *, void *); void spkStartPacketS(void *); void spkOpenDGiftagS(u64, s32); void packetCloseGifTag(void); void packetCloseDmaTag(void); void packetLinkTag(void *, s32);
 static inline void pp(register u64 v) {
     register u64 *p = D_0064D810;
     D_0064D810 = p + 1;
@@ -26,8 +26,8 @@ static inline void env(void) {
     pp(0x14);
     pp(0x13A0001C0);
     pp(0x4E);
-    func_001763B0();
-    func_00176490();
+    packetCloseGifTag();
+    packetCloseDmaTag();
 }
 static inline u8 *off(u8 *p) {
     return p + 0x190;
@@ -40,18 +40,18 @@ static inline u8 *off2(register u8 *p) {
 void enEfctInit(void) {
     u8 *e;
 
-    func_002A9918(D_0058B350, e = (u8 *)((s32)D_0058B350 + 0x190));
-    func_002A9A58(D_0058B350, e);
+    SyncDCache(D_0058B350, e = (u8 *)((s32)D_0058B350 + 0x190));
+    InvalidDCache(D_0058B350, e);
     spkStartPacketS(D_0058B350);
     env();
-    func_001764D0(D_0058B350, 2);
+    packetLinkTag(D_0058B350, 2);
     spkStartPacketS(D_0058B3B0);
     env();
-    func_001764D0(D_0058B3B0, 6);
+    packetLinkTag(D_0058B3B0, 6);
     spkStartPacketS(D_0058B410);
     env();
-    func_001764D0(D_0058B410, 7);
+    packetLinkTag(D_0058B410, 7);
     spkStartPacketS(D_0058B470);
     env();
-    func_001764D0(D_0058B470, 8);
+    packetLinkTag(D_0058B470, 8);
 }

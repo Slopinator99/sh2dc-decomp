@@ -1,18 +1,19 @@
 /* CFLAGS: -O2,p */
+/* charaDrawAll: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 kind; s8 p4[0x18]; s32 u1C; s8 p20[0x74]; } T;
-extern SubCharacter *D_00406594; extern T D_0064FE30[]; s32 Check_Draw_Chara(SubCharacter *); void func_00130C10(s32, s32, SubCharacter *); void Draw_Jms_Shadow(s32, T *, SubCharacter *);
+extern SubCharacter *D_00406594; extern T D_0064FE30[]; s32 Check_Draw_Chara(SubCharacter *); void charaDrawOneShadow(s32, s32, SubCharacter *); void Draw_Jms_Shadow(s32, T *, SubCharacter *);
 static inline s32 r1(s32 k) { if (k >= 0x104 && k <= 0x1FF) return 1; return 0; }
 static inline s32 r2(s32 k) { if (k >= 0x200 && k <= 0x2FF) return 1; return 0; }
 static inline s32 r3(s32 k) { if (k >= 0x400 && k <= 0x5FF) return 1; V2001(if ((u32)(k - 0x809) <= 1 || (u32)(k - 0x829) <= 1) return 1;, ) return 0; }
 static inline s32 r5(s32 k) { if (k >= 0x800 && k <= 0x808) return 1; if (k >= 0x820 && k <= 0x828) return 1; return 0; }
-void sh2gfw_Character_DrawOne(SubCharacter *, T *, s32); void sh2gfw_Draw_Character_Pre(void); void ModelDrawPost(void); void func_0013D380(s32, s32);
-V2001(, s32 func_001324B0(); void sh2shd_Draw_ShadowChar(); s32 DramaDemoNumber();)
-void func_00130D10(s32 a, s32 b) {
+void sh2gfw_Character_DrawOne(SubCharacter *, T *, s32); void sh2gfw_Draw_Character_Pre(void); void ModelDrawPost(void); void emptyStub13D5(s32, s32);
+V2001(, s32 shadowLightFindForChara(); void sh2shd_Draw_ShadowChar(); s32 DramaDemoNumber();)
+void charaDrawAll(s32 a, s32 b) {
     s32 i;
     SubCharacter *s;
     V2001(, s32 n;)
@@ -30,12 +31,12 @@ void func_00130D10(s32 a, s32 b) {
                         if (D_0064FE30[i].u1C) {
 #ifdef VERSION_2001
                             f32 u[4], v[4], w[4];
-                            n = func_001324B0(0, u, v, w, s);
+                            n = shadowLightFindForChara(0, u, v, w, s);
                             if (n >= 0 || DramaDemoNumber() == 0x12) {
                                 sh2shd_Draw_ShadowChar(s, D_0064FE30[i].u1C, (u16)s->kind, *(u16 *)(s8 *)&s->id, (s16)n, u, v, w);
                             }
 #else
-                            func_00130C10(i, 0, s);
+                            charaDrawOneShadow(i, 0, s);
 #endif
                         }
                     } else if (b) {
@@ -61,5 +62,5 @@ void func_00130D10(s32 a, s32 b) {
         }
     }
     ModelDrawPost();
-    func_0013D380(*(s32 *)0x10000000, 3);
+    emptyStub13D5(*(s32 *)0x10000000, 3);
 }

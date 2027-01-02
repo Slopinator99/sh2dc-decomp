@@ -28,13 +28,13 @@ typedef struct {
     int x3C;                /* 0x3C */
 } ImpactDesc;
 int Object_Monitor(HH_Object_Blood_Stick_00 *pThis, StickElem *pE);  /* Object_Monitor */
-void func_002BDDA8(Vec4 *d, Vec4 *a, Vec4 *b);      /* add */
-void func_002BE720(Vec4 *d, Vec4 *s, float k);      /* scale */
-void func_002BDDC0(Vec4 *d, Vec4 *a, Vec4 *b);      /* sub */
-void func_002BDC48(Vec4 *d, Vec4 *s);               /* normalize */
-float func_002BDC20(Vec4 *a, Vec4 *b);              /* dot */
+void sceVu0AddVector(Vec4 *d, Vec4 *a, Vec4 *b);      /* add */
+void sceVu0ScaleVectorXYZ(Vec4 *d, Vec4 *s, float k);      /* scale */
+void sceVu0SubVector(Vec4 *d, Vec4 *a, Vec4 *b);      /* sub */
+void sceVu0Normalize(Vec4 *d, Vec4 *s);               /* normalize */
+float sceVu0InnerProduct(Vec4 *a, Vec4 *b);              /* dot */
 float acosf(float x);                       /* acosf */
-void func_002BDE38(Vec4 *d, Vec4 *s);               /* copy */
+void sceVu0CopyVector(Vec4 *d, Vec4 *s);               /* copy */
 float fmodf(float a, float b);              /* fmodf */
 void HH_Effect_Object_Impact_Post(ImpactDesc *d);                  /* HH_Effect_Object_Impact_Post */
 extern Vec4 D_0039AA50;
@@ -76,13 +76,13 @@ unsigned int Object_Manager(HH_Object_Blood_Stick_00 *pThis, StickElem *pE) {
     case 1:
         p0 = &pE->p0;
         p1 = &pE->p1;
-        func_002BDDA8(&mid, p0, p1);
-        func_002BE720(&mid, &mid, 0.5f);
+        sceVu0AddVector(&mid, p0, p1);
+        sceVu0ScaleVectorXYZ(&mid, &mid, 0.5f);
         mid.v[3] = 1.0f;
-        func_002BDDC0(&dir, p0, p1);
-        func_002BDC48(&dir, &dir);
-        ang = func_002BDC20(&dir, &D_0039AA50);
-        side = func_002BDC20(&dir, &D_0039AA40);
+        sceVu0SubVector(&dir, p0, p1);
+        sceVu0Normalize(&dir, &dir);
+        ang = sceVu0InnerProduct(&dir, &D_0039AA50);
+        side = sceVu0InnerProduct(&dir, &D_0039AA40);
         ang = acosf(ang);
         if (side < 0.0f) {
             ang = -ang;
@@ -90,7 +90,7 @@ unsigned int Object_Manager(HH_Object_Blood_Stick_00 *pThis, StickElem *pE) {
         d.x04 = 0;
         d.x08 = 0;
         d.type = 9;
-        func_002BDE38(&d.pos, &mid);
+        sceVu0CopyVector(&d.pos, &mid);
         d.rot = Wrap(ang);
         d.scale = 1.0f;
         d.x38 = pThis->x1B;

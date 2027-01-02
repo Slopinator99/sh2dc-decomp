@@ -10,49 +10,49 @@ void PictureLoadImage(s32, s32, s32, s32);
 void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);
 void EvSubPictureStart();
-void func_1B69D0();
-s32 func_1EC130();
+void evDrawCursorFade();
+s32 gameGetReadBuffer();
 extern volatile s32 D_01F2E9D8;
 typedef union { s32 i; s16 h; } WH;
 extern WH D_01F2E4B0;
 extern WH D_01F2E4B8;
-s32 func_1D10A0(s32, s32);
+s32 shPadGetPress(s32, s32);
 
 void func_01F27CE0(f32 a, f32 b) {
     volatile PicDraw_Data m;
 
-    if (func_1D10A0(4, 0x20000) != 0) {
-        if (func_1D10A0(4, 0x4400400) != 0) {
+    if (shPadGetPress(4, 0x20000) != 0) {
+        if (shPadGetPress(4, 0x4400400) != 0) {
             D_01F2E4B8.i -= 0x10;
         }
-        if (func_1D10A0(4, 0x1100100) != 0) {
+        if (shPadGetPress(4, 0x1100100) != 0) {
             D_01F2E4B0.i += 0x10;
         }
-        if (func_1D10A0(4, 0x2200200) != 0) {
+        if (shPadGetPress(4, 0x2200200) != 0) {
             D_01F2E4B0.i -= 0x10;
         }
-        if (func_1D10A0(4, 0x8800800) != 0) {
+        if (shPadGetPress(4, 0x8800800) != 0) {
             D_01F2E4B8.i += 0x10;
         }
-    } else if (func_1D10A0(4, 0x10000) != 0) {
-        if (func_1D10A0(4, 0x4400400) != 0) {
+    } else if (shPadGetPress(4, 0x10000) != 0) {
+        if (shPadGetPress(4, 0x4400400) != 0) {
             D_01F2E4B8.i -= 2;
         }
-        if (func_1D10A0(4, 0x1100100) != 0) {
+        if (shPadGetPress(4, 0x1100100) != 0) {
             D_01F2E4B0.i += 2;
         }
-        if (func_1D10A0(4, 0x2200200) != 0) {
+        if (shPadGetPress(4, 0x2200200) != 0) {
             D_01F2E4B0.i -= 2;
         }
-        if (func_1D10A0(4, 0x8800800) != 0) {
+        if (shPadGetPress(4, 0x8800800) != 0) {
             D_01F2E4B8.i += 2;
         }
     }
 
     EvSubPictureStart();
-    PictureLoadImage(func_1EC130(), 0, -1, -1);
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero((PicDraw_Data *)&m, 0x44);
-    m.ap = (struct sh2gfw_AREA_HEAD *)func_1EC130();
+    m.ap = (struct sh2gfw_AREA_HEAD *)gameGetReadBuffer();
     m.tex = -1;
     m.clut = -1;
     m.status |= 1;
@@ -102,5 +102,5 @@ void func_01F27CE0(f32 a, f32 b) {
     m.status |= 2;
     m.otp = 5;
     PictureDraw((PicDraw_Data *)&m);
-    func_1B69D0();
+    evDrawCursorFade();
 }

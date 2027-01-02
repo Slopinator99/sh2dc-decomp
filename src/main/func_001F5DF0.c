@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* optionPrintNumGray: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 fontPrintStrNum();
@@ -6,7 +7,7 @@ s32 fontSetColorDirect();
 extern s8 D_011C1788;
 extern s8 D_011C1798;
 
-void func_001F5DF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void optionPrintNumGray(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_s0;
 
     temp_s0 = arg4;

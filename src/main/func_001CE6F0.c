@@ -1,23 +1,24 @@
 /* CFLAGS: -O2,p */
+/* titleDrawScenarioMenu: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
 s32 titleDrawSprite(s32, s16, s32);
-s32 func_001CE990();
+s32 titleDrawLevelItems();
 s32 titleChangeSpriteColor2();
-s32 func_001CEFB0();
+s32 titleSetScenarioColors();
 extern s16 D_003669C8;
 extern s16 D_003669CA;
 extern s32 D_0117FD08;
 
 #if defined(VERSION_PAL) || defined(VERSION_KR)
-void func_001CE6F0(s32 mode) {
+void titleDrawScenarioMenu(s32 mode) {
 #else
-void func_001CE6F0(void) {
+void titleDrawScenarioMenu(void) {
 #endif
     s32 var_a0;
 
-    func_001CEFB0(D_0117FD08);
+    titleSetScenarioColors(D_0117FD08);
     D_003669CA -= 7;
     titleChangeSpriteColor2(0xB);
     if (D_0117FD08 == 1) {
@@ -40,5 +41,5 @@ void func_001CE6F0(void) {
     titleDrawSprite(-0xB4, 0x3B, 0x13);
     titleDrawSprite(-0x94, 0x5B, 0x14);
 #endif
-    func_001CE990(0);
+    titleDrawLevelItems(0);
 }

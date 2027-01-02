@@ -1,5 +1,6 @@
+/* insectPackXYZ: a name of ours, the original name is not known */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_00153F50(void) {
+asm void insectPackXYZ(void) {
     lqc2 $vf5, 0x0($a0)
     vftoi4.xy $vf4, $vf5
     vftoi0.z $vf4, $vf5

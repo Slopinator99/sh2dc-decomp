@@ -1,18 +1,19 @@
+/* stageLoadStep: a name of ours, the original name is not known */
 #include "types.h"
 #include "stage_data.h"
 
 #define NULL ((void *)0)
 s32 step_init_STAGE();
-s32 func_001D74D0();
+s32 charaCreatePlayer();
 s32 ConnectCharaWorkReset();
 s32 CharaDataLoadStage();
 s32 loadBgCLD_Replace();
-s32 func_00285600();
+s32 bgCharaLoadInit();
 s32 LoadBgCharaInit();
 extern s32 D_01101BA4;
 extern Stage_Data *stage;
 
-s32 func_001EDB20(void) {
+s32 stageLoadStep(void) {
     s32 (*temp_v0)();
 
     step_init_STAGE();
@@ -25,12 +26,12 @@ s32 func_001EDB20(void) {
         ConnectCharaWorkReset();
         D_01101BA4 &= ~8;
     }
-    func_001D74D0();
+    charaCreatePlayer();
     temp_v0 = stage->stage_init;
     if (temp_v0 != NULL) {
         temp_v0();
     }
     LoadBgCharaInit();
-    func_00285600(0, 0);
+    bgCharaLoadInit(0, 0);
     return 0;
 }

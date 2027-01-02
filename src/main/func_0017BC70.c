@@ -1,13 +1,14 @@
+/* stageIsFogDark: a name of ours, the original name is not known */
 extern int D_011377CC;
-int func_002413B0();
+int drawEnvGetCurrent();
 
-int func_0017BC70(void) {
+int stageIsFogDark(void) {
     int v0;
     int v1;
     int c1;
     int t1;
     int t2;
-    c1 = func_002413B0();
+    c1 = drawEnvGetCurrent();
     t1 = *(int *)(c1);
     v1 = (t1 >> 16);
     if ((t1 >> 16) == 2) goto L0017BCA0;

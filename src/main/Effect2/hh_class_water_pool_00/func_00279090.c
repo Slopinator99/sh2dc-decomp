@@ -15,9 +15,9 @@ typedef struct {
     int x2C;              /* 0x2C */
 } HH_Object_Water_Pool_00;
 
-void func_002788F0(void);
-void func_00278A50(void);
-void func_00278C80(HH_Object_Water_Pool_00 *p, void *a);
+void WaterPool00_Object_Initialize(void);
+void WaterPool00_Motion(void);
+void WaterPool00_Object_Draw(HH_Object_Water_Pool_00 *p, void *a);
 
 unsigned int HH_Class_Water_Pool_00(void *pBlock, void *pArg) {
     unsigned int result = 1;
@@ -25,16 +25,16 @@ unsigned int HH_Class_Water_Pool_00(void *pBlock, void *pArg) {
 
     switch (pThis->Step) {
     case 0:
-        func_002788F0();
+        WaterPool00_Object_Initialize();
         pThis->Step = 1;
         break;
     case 1:
-        func_00278A50();
+        WaterPool00_Motion();
         if (pThis->Count > 2) {
             pThis->x2C = 0;
             pThis->Step = 2;
         }
-        func_00278C80(pThis, pArg);
+        WaterPool00_Object_Draw(pThis, pArg);
         pThis->Timer += 0.033333335f;
         break;
     case 2:

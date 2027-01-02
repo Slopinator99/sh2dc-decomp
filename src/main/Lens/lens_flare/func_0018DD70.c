@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 f32 shLensFlareOresenHokan(f32 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
 {
   f32 new_var;
@@ -18,7 +18,7 @@ f32 shLensFlareOresenHokan(f32 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fpar
   }
   step = (fparg2 - fparg1) / (arg1 - 1);
   d = fparg0 - fparg1;
-  i = func_002C1C60(d / step);
+  i = fptosi(d / step);
   if (i >= (arg1 - 1))
   {
     return arg0[arg1 - 1];

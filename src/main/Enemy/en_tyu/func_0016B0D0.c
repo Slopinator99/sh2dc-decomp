@@ -5,7 +5,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4;
 typedef struct { s8 p[0x20]; V4 pos; s8 p30[4]; f32 ry; } Sc;
 typedef struct { s8 p0[2]; s8 act; s8 sub; s8 p4[0x1C]; Sc *scp; f32 ang; s8 p28[0x18]; union { u128 q; f32 f[4]; } v40; s8 p50[0x4C]; f32 unk9C; s8 pA0[0x40]; s32 comm; } En;
-s32 enCheckDamage(En *); s32 enCommunicateTribe(s32, void *); void func_0016D3C0(En *, s32); void enFlagSetRotFloor(En *); void enSetPath(En *, s32, void *); void enMoveAngle(f32 *, f32); f32 enCalcSpeedRate(V4 *, f32, s32); f32 enTYUGetSpeed(void); void shSinCosV_Scale(u128 *, f32, f32); s32 enTYUCanSeePlayer(En *); s32 enCheckFinishedByHuman(En *); void enTYUCheckNearPlayer(En *); void enTYUSoundMove(En *); void enTYUCheckWall(En *);
+s32 enCheckDamage(En *); s32 enCommunicateTribe(s32, void *); void enTYUSetAnime(En *, s32); void enFlagSetRotFloor(En *); void enSetPath(En *, s32, void *); void enMoveAngle(f32 *, f32); f32 enCalcSpeedRate(V4 *, f32, s32); f32 enTYUGetSpeed(void); void shSinCosV_Scale(u128 *, f32, f32); s32 enTYUCanSeePlayer(En *); s32 enCheckFinishedByHuman(En *); void enTYUCheckNearPlayer(En *); void enTYUSoundMove(En *); void enTYUCheckWall(En *);
 void enTYUCtrlGathering(En *dp) {
     s32 comm;
     s32 t;
@@ -24,7 +24,7 @@ void enTYUCtrlGathering(En *dp) {
         }
     }
     if (dp->sub == 0) {
-        func_0016D3C0(dp, 1);
+        enTYUSetAnime(dp, 1);
         enFlagSetRotFloor(dp);
         dp->sub++;
     }

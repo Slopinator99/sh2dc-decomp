@@ -3,8 +3,8 @@
 
 s32 Vcallback_test();
 s32 shSyncVStart();
-s32 func_001E9DF0();
-s32 func_001EA040();
+s32 shSemaSignal();
+s32 shSemaWakeAll();
 s32 shMtIncVStartCount();
 s32 dbFlowCheck();
 s32 dbFlowCheckSleepTime();
@@ -15,9 +15,9 @@ extern s64 D_011812D8;
 
 void ThreadVbs(s32 arg0) {
     if (arg0 != -1) {
-        func_001E9DF0(WaitSema());
+        shSemaSignal(WaitSema());
     }
-    func_001EA040(D_0036EBF0);
+    shSemaWakeAll(D_0036EBF0);
     D_011812D8 = 0;
 loop_3:
     shSyncVStart(0);

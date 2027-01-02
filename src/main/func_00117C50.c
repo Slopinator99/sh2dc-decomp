@@ -1,13 +1,14 @@
+/* playerStatus2D: a name of ours, the original name is not known */
 extern void PlayerUpdateStatus2D();
 extern void PlayerUpdateStatusLower2D(int);
-extern void func_00117600(int);
+extern void playerUpperStatus2D(int);
 extern void PlayerCheckAttack2D(int);
-extern void func_00117620(int);
+extern void playerLowerStatus2D(int);
 
-void func_00117C50(int p0) {
+void playerStatus2D(int p0) {
     PlayerUpdateStatus2D();
     PlayerUpdateStatusLower2D(p0);
-    func_00117600(p0);
+    playerUpperStatus2D(p0);
     PlayerCheckAttack2D(p0);
-    func_00117620(p0);
+    playerLowerStatus2D(p0);
 }

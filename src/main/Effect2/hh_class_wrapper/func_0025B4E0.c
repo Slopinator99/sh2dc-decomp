@@ -4,9 +4,9 @@
 
 typedef int u128 __attribute__((mode(TI)));
 
-void func_002BDDC0(f32 *, f32 *, f32 *);
-f32 func_002BDC20(f32 *, f32 *);
-void func_002BDC48(f32 *, f32 *);
+void sceVu0SubVector(f32 *, f32 *, f32 *);
+f32 sceVu0InnerProduct(f32 *, f32 *);
+void sceVu0Normalize(f32 *, f32 *);
 f32 HH_MathWrapper_Sqrtf(f32);
 
 f32 HH_ClassWrapper_SpotLight_ColorRatio_Calculator(f32 *pos, f32 *dir, f32 *light_pos, f32 cos_limit, f32 range) {
@@ -15,11 +15,11 @@ f32 HH_ClassWrapper_SpotLight_ColorRatio_Calculator(f32 *pos, f32 *dir, f32 *lig
     f32 dist;
     f32 c;
 
-    func_002BDDC0(v, light_pos, pos);
-    dist = HH_MathWrapper_Sqrtf(func_002BDC20(v, v));
+    sceVu0SubVector(v, light_pos, pos);
+    dist = HH_MathWrapper_Sqrtf(sceVu0InnerProduct(v, v));
     if (dist <= range) {
-        func_002BDC48(v, v);
-        c = func_002BDC20(v, dir);
+        sceVu0Normalize(v, v);
+        c = sceVu0InnerProduct(v, dir);
         if (!(c <= cos_limit)) {
             f32 t = 1.0f - dist / range;
             ratio = t * ((c - cos_limit) / (1.0f - cos_limit));

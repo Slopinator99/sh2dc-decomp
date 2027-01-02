@@ -1,4 +1,5 @@
-asm void func_0023CA60(void) {
+/* sd3dFilterStart: a name of ours, the original name is not known */
+asm void sd3dFilterStart(void) {
     .set noreorder
     addiu      sp, sp, -0xA0
     sd         fp, 0x80(sp)
@@ -113,7 +114,7 @@ L0023CBF8:
     pcpyld     s7, t7, s7
     pcpyld     t8, s0, t8
 L0023CC14:
-    .word 0x0411008F /* bal func_0023CE54 */
+    .word 0x0411008F /* bal sd3dFilterLoop */
     pref      0x00, 0x0(t9)
     addiu      s5, s3, 0x30
     lq         fp, 0x0(t9)
@@ -171,7 +172,7 @@ L0023CCE8:
     pref       0x00, 0x0(s3)
     pref       0x00, 0x0(s4)
     pref       0x00, 0x0(s1)
-    .word 0x04110057 /* bal func_0023CE54 */
+    .word 0x04110057 /* bal sd3dFilterLoop */
     pref      0x00, 0x0(t9)
     pextuw     s2, zero, t9
     pextuw     s2, zero, s2
@@ -236,7 +237,7 @@ L0023CDCC:
 L0023CDE4:
     pref       0x00, 0x0(s4)
     pref       0x00, 0x0(s3)
-    .word 0x04110019 /* bal func_0023CE54 */
+    .word 0x04110019 /* bal sd3dFilterLoop */
     pref      0x00, 0x0(t9)
     blez       fp, L0023CE04
     lq        fp, 0x0(t9)

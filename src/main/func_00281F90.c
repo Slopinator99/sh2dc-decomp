@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* videoDecRingGet: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct 
@@ -8,7 +9,7 @@ typedef struct
   s32 count;
   s32 size;
 } Rb;
-s32 func_00281F90(Rb *rb, u8 **get)
+s32 videoDecRingGet(Rb *rb, u8 **get)
 {
   s32 n = rb->count;
   s32 put = rb->put;

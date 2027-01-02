@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* shPadGetMaxPressure: a name of ours, the original name is not known */
 #pragma global_optimizer off
 #include "types.h"
 
 s32 dbfntlocate(u8);
-s32 func_001D0FC0(u8 *p, u64 m)
+s32 shPadGetMaxPressure(u8 *p, u64 m)
 {
   s32 r;
   s32 i;

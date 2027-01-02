@@ -6,7 +6,7 @@ typedef struct { s32 unk0, unk4; } Bg;
 extern s32 D_011F6570;
 extern s32 D_011F6550[], D_011F6560[];
 extern Bg *D_011F6558[], *D_011F6568[], *D_011F6578[];
-void LoadBgGetUraCharaSlot(Bg **, Bg **); void func_002446A0(Bg *, s32); void func_001EA410(s8 *, ...);
+void LoadBgGetUraCharaSlot(Bg **, Bg **); void func_002446A0(Bg *, s32); void wrapPrintf(s8 *, ...);
 void BgCharaMan(s32 cnt) {
     s32 i;
     Bg *p;
@@ -22,9 +22,9 @@ void BgCharaMan(s32 cnt) {
             if (D_011F6560[i] != D_011F6550[i]) {
                 if (D_011F6550[i] != 0) {
                     func_002446A0(D_011F6558[i], D_011F6550[i]);
-                    func_001EA410((s8 *)"slot%d(%d)init ok %p\n", i, D_011F6550[i], D_011F6558[i]);
+                    wrapPrintf((s8 *)"slot%d(%d)init ok %p\n", i, D_011F6550[i], D_011F6558[i]);
                 } else if (D_011F6560[i] != 0) {
-                    func_001EA410((s8 *)"slot%d(%d)del ok %p\n", i, D_011F6560[i], D_011F6568[i]);
+                    wrapPrintf((s8 *)"slot%d(%d)del ok %p\n", i, D_011F6560[i], D_011F6568[i]);
                 }
             }
         }

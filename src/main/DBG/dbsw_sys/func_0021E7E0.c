@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_001D1510();
+s32 dbFontPrintStub();
 s32 sh2ScfGetDefaultLanguage();
 
 void printR_lang(void) {
@@ -30,5 +30,5 @@ void printR_lang(void) {
         var_s0 = (s32 *)"SPN";
         break;
     }
-    func_001D1510((s32 *)"lang:%s\n", var_s0);
+    dbFontPrintStub((s32 *)"lang:%s\n", var_s0);
 }

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mapEventDrawLine: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 /* RODATA: 0x3C4FF0 */
@@ -17,7 +18,7 @@ static inline f32 i4f(register s32 i) {
     }
     return r;
 }
-s32 func_001D6A70(void) {
+s32 mapEventDrawLine(void) {
     s32 no = D_01180120;
     Pt *p = D_00369210[no];
     s32 v;

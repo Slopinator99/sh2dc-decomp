@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceSifInitIopHeap (libsifiop): named after the public Sony SDK function that does the same */
 #include "types.h"
 
 typedef struct Pkt Pkt; typedef struct Cd Cd; typedef struct Sd Sd; typedef struct Qd Qd;
@@ -8,7 +9,7 @@ struct Sd { s32 x0; void *(*func)(s32, s32, s32); s32 buf; s32 size; void *(*cfu
 struct Qd { s32 id, act; Sd *x8, *start, *end; };
 typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
 typedef struct { s32 src, dest, size, attr; } Dma;
-Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
+Pkt *sifRpcGetNextPacket(void *); Pkt *sifRpcGetPacket(void *); Pkt *sifRpcGetPacketByIndex(void *, s32); Sd *sifRpcFindServer(s32, void *);
 extern s32 D_01F1FB80[];
 extern int D_003B1258; extern int D_01F20F80[];
-int func_002AFF68(void) { int i; for (;;) { if (func_002ABFE0(D_01F20F80, 0x80000003, 0) < 0) return -1; if (D_01F20F80[9] != 0) { D_003B1258 = 0; break; } i = 0x100000; while (i-- != 0) ; } return 0; }
+int sceSifInitIopHeap(void) { int i; for (;;) { if (sceSifBindRpc(D_01F20F80, 0x80000003, 0) < 0) return -1; if (D_01F20F80[9] != 0) { D_003B1258 = 0; break; } i = 0x100000; while (i-- != 0) ; } return 0; }

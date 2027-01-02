@@ -2,12 +2,12 @@
 /* LoadBgCharaInit (src/LoadBg/loadbg_chara.c, beta debug symbols, fill) */
 #include "types.h"
 
-extern void func_001EA410();
+extern void wrapPrintf();
 extern char *MemShareGetBgCharaWorkAddr();
 extern void init_clean();
 extern void initwork();
-extern void func_00265AF0();
-extern void func_00265B80();
+extern void loadPoolInit();
+extern void loadPoolInitC();
 extern void BgCharaManInit();
 extern char D_003A7F90[];
 extern char D_003A7FA8[];
@@ -26,15 +26,15 @@ void LoadBgCharaInit(void) {
     char *buf2;
     s32 size;
 
-    func_001EA410("init bg chara\n");
+    wrapPrintf("init bg chara\n");
     MemShareGetBgCharaWorkAddr();
     buf = MemShareGetBgCharaWorkAddr();
     buf2 = buf + 0x80000;
     init_clean();
     initwork();
     /* the assignment inside the argument list is what makes the size load before the address, as in the original */
-    func_00265AF0(D_003A7F90, size = 0x8000, 16, D_003A7FA8, D_003A80A8, buf);
-    func_00265B80(D_003A81A8, 0x8000, 8, D_003A81C0, buf2);
+    loadPoolInit(D_003A7F90, size = 0x8000, 16, D_003A7FA8, D_003A80A8, buf);
+    loadPoolInitC(D_003A81A8, 0x8000, 8, D_003A81C0, buf2);
     D_003A8240 = D_003A824C;
     D_003A8244 = D_003A8260;
     D_003A8248 = 0;

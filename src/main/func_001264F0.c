@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* targetFindInFront: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -6,7 +7,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x10]; s16 kind; s8 p12[0xE]; f32 x, y, z, w; f32 rx, ry; s8 p38[0x6C]; f32 unkA4; } S;
 typedef struct { S *p; s32 p4[2]; } E;
 extern s32 D_00406690; extern E D_00406790[];
-f32 shSinF(f32); f32 shCosF(f32); void func_00125A90(s32 *, S *, s32, s32);
+f32 shSinF(f32); f32 shCosF(f32); void targetCheckWall(s32 *, S *, s32, s32);
 static inline f32 dist3(register f32 *a, register f32 *b) {
     register f32 d;
     asm {
@@ -28,7 +29,7 @@ static inline f32 dist3(register f32 *a, register f32 *b) {
     }
     return d;
 }
-S *func_001264F0(S *p) {
+S *targetFindInFront(S *p) {
     f32 pos[4];
     s32 res[16];
     s32 i;
@@ -41,7 +42,7 @@ S *func_001264F0(S *p) {
     }
     for (i = 0; i < 20 - D_00406690; i++) {
         if (D_00406790[i].p->kind >> 8 == 2) {
-            func_00125A90(res, p, i, 1);
+            targetCheckWall(res, p, i, 1);
             if (res[0] != 1 && res[0] != 2) {
                 if (dist3(pos, &D_00406790[i].p->x) <= 2500.0f) {
                     return D_00406790[i].p;

@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+/* titleLevelToSprite: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_001CC6F0(s32 arg0) {
+s32 titleLevelToSprite(s32 arg0) {
     s32 r = 2;
 
     switch (arg0 & 0xFF) {

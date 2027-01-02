@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enBOSVoice: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef struct { s8 pad[0x20]; s8 *sc; s8 pad24[0xF4 - 0x24]; s8 last; s8 pad5; s16 tm; } En;
@@ -7,7 +8,7 @@ s32 enCalcTimer(s32);
 s32 shRandI(void);
 void enSoundCall(s32, f32, void *);
 void enSoundCall3D(s32, f32, void *);
-void func_00143D30(En *dp) {
+void enBOSVoice(En *dp) {
     s32 t;
     s32 r;
 

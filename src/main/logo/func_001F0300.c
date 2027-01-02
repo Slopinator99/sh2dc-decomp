@@ -7,7 +7,7 @@ s32 spkDmaKick();
 s32 d1cSend();
 s32 PictureDraw();
 s32 PictureLoadImage();
-s32 func_001EC130();
+s32 gameGetReadBuffer();
 extern s32 D_011C14D0;
 extern s32 D_011C14D4;
 extern s32 D_011C14D8;
@@ -16,9 +16,9 @@ extern s16 D_011C1512;
 
 void logoDrawTexture(void) {
     spkResetOT();
-    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero(&D_011C14D0, 0x44);
-    D_011C14D0 = func_001EC130();
+    D_011C14D0 = gameGetReadBuffer();
     D_011C14D4 = -1;
     D_011C14D8 = -1;
     D_011C1512 |= 1;

@@ -1,3 +1,4 @@
+/* enPAPSetAnime: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
@@ -41,7 +42,7 @@ void enAnimeRestart();
 void enPAPSetMoveCount();
 extern EnANIME_DATA EnPAPAnime[33];
 
-void func_00161570(EnLOCAL_DATA *arg0, s32 arg1) {
+void enPAPSetAnime(EnLOCAL_DATA *arg0, s32 arg1) {
     if (V2001S((arg1 < 0) ||, (arg1 < 0) ||, )  (arg1 == arg0->anim)) {
         enAnimeRestart(arg0);
         if (arg1 == 2) {

@@ -5,7 +5,7 @@
 #include "sh_vu_inline.h"
 
 int _dpfne(void);
-s32 func_002C1DF0(f32);
+s32 fptodp(f32);
 typedef struct { f32 x0; f32 x4; f32 x8; } Arg1;
 void sh2shd_make_drop_shadow_plane(Arg1 *arg0, Arg1 *arg1, s8 *arg2) {
     VuVec sp30;

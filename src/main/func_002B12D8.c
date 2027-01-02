@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
+/* SetDebugHandler (kernel): named after the public Sony SDK function that does the same */
 extern int D_003B1598[];
 void D_002B19C0(void);
 void SetVTLBRefillHandler(int, void (*)(void));
 void SetVCommonHandler(int, void (*)(void));
-unsigned int func_002B12D8(int n, int h)
+unsigned int SetDebugHandler(int n, int h)
 {
     int old;
 

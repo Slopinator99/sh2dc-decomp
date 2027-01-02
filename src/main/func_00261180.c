@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* charaSetPlayAnime10B: a name of ours, the original name is not known */
 #include "types.h"
 #include "sh2_types.h"
 
@@ -8,7 +9,7 @@ void SCAnimeTypeSwitch(s32, s32);
 void shCharacterAnimeSet(s32, s32, s32, _AnimeInfo *, s32);
 extern _AnimeInfo D_003C91F0[];
 
-s32 func_00261180(s32 arg0, s32 arg1) {
+s32 charaSetPlayAnime10B(s32 arg0, s32 arg1) {
     _AnimeInfo *e;
 
     SCAnimeTypeSwitch(arg0, 1);

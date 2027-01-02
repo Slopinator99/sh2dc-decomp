@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern u64 *D_0064D810; void spkOpenDGiftag(u64, s32, s32, s32); void spkCloseOpenDGiftag(u64, u64); s32 func_00201360(s32); s32 func_00201370(s32); void spkCloseGiftag(void);
+extern u64 *D_0064D810; void spkOpenDGiftag(u64, s32, s32, s32); void spkCloseOpenDGiftag(u64, u64); s32 menuToGsX(s32); s32 menuToGsY(s32); void spkCloseGiftag(void);
 static inline void pp(register u64 v) {
     register u64 *p = D_0064D810;
     D_0064D810 = p + 1;
@@ -10,9 +10,9 @@ static inline void pp(register u64 v) {
 }
 static inline u64 xyz(s32 x, s32 y, s32 z) {
     s64 w;
-    s64 r = func_00201360(x);
-    r |= (s64)func_00201370(y) << 16;
-    w = (s64)func_00201360(z) << 32;
+    s64 r = menuToGsX(x);
+    r |= (s64)menuToGsY(y) << 16;
+    w = (s64)menuToGsX(z) << 32;
     return (w | r) | 0xFF00000000000000;
 }
 void stock_line(s32 leftx, s32 hoge) {

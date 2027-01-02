@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* Blood01_Main: a name of ours, the original name is not known */
 /* blood_01 object motion; unnamed, placed by address among the src/Effect2/hh_class_blood_01.c functions */
 #include "sh2_types.h"
 typedef struct {
@@ -16,14 +17,14 @@ typedef struct {
     char pad20[0x18];
     int kind;           /* 0x38 */
 } BloodDef;
-void func_002452A0(BloodObj *o, BloodDef *d);                     /* Object_Initialize */
-void func_00245340(BloodObj *o, float t, BloodDef *d, float *v);  /* ParabolaMotion_Calculator */
-unsigned int func_002453C0(BloodObj *o, BloodDef *d);             /* Object_Motion_00 */
-void func_002455A0(BloodObj *o, BloodDef *d, float *v);
-void func_002BDDA8(float *dst, float *a, float *b);
+void Blood01_Initialize(BloodObj *o, BloodDef *d);                     /* Object_Initialize */
+void Blood01_CalcLocation(BloodObj *o, float t, BloodDef *d, float *v);  /* ParabolaMotion_Calculator */
+unsigned int Blood01_Object_Motion_00(BloodObj *o, BloodDef *d);             /* Object_Motion_00 */
+void Blood01_Object_Draw(BloodObj *o, BloodDef *d, float *v);
+void sceVu0AddVector(float *dst, float *a, float *b);
 void HH_Effect_Object_Impact_Post(ImpactQueue_Element *d);                                /* HH_Effect_Object_Impact_Post */
 
-unsigned int func_00245A50(void *pBlock, BloodDef *d) {
+unsigned int Blood01_Main(void *pBlock, BloodDef *d) {
     unsigned int r = 1;
     BloodObj *o = pBlock;
     float v1[4];
@@ -32,7 +33,7 @@ unsigned int func_00245A50(void *pBlock, BloodDef *d) {
 
     switch (o->state) {
     case 0:
-        func_002452A0(o, d);
+        Blood01_Initialize(o, d);
         switch (d->kind) {
         case 0:
             o->state = 1;
@@ -46,27 +47,27 @@ unsigned int func_00245A50(void *pBlock, BloodDef *d) {
         }
         break;
     case 1:
-        func_00245340(o, o->t, d, v1);
-        func_002453C0(o, d);
+        Blood01_CalcLocation(o, o->t, d, v1);
+        Blood01_Object_Motion_00(o, d);
         if (o->x30 <= 0.0f) {
             o->state = 3;
         }
-        func_002455A0(o, d, v1);
+        Blood01_Object_Draw(o, d, v1);
         o->t += 0.016666668f;
         break;
     case 2:
-        func_00245340(o, o->t, d, v2);
-        func_002453C0(o, d);
+        Blood01_CalcLocation(o, o->t, d, v2);
+        Blood01_Object_Motion_00(o, d);
         if (!(v2[1] + d->pos[1] <= 0.0f)) {
             imp.hInstance = 0;
             imp.pResultHandle_Address = (unsigned int *)0;
-            func_002BDDA8(&imp.Option.Vector[0][0], d->pos, v2);
+            sceVu0AddVector(&imp.Option.Vector[0][0], d->pos, v2);
             imp.Option.Vector[0][1] = 0.0f;
             imp.Class_Descriptor = 10;
             HH_Effect_Object_Impact_Post(&imp);
             o->state = 3;
         }
-        func_002455A0(o, d, v2);
+        Blood01_Object_Draw(o, d, v2);
         o->t += 0.016666668f;
         break;
     case 3:

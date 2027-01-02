@@ -1,3 +1,4 @@
+/* enMKNUpdateSight: a name of ours, the original name is not known */
 typedef struct T {
     char pad[0x34];
     float f;
@@ -10,8 +11,8 @@ typedef struct S {
 
 extern char D_002D36E0[];
 
-void func_00146350(S *, char *, float);
+void enemyUpdateSight(S *, char *, float);
 
-void func_0015B6E0(S *a0) {
-    func_00146350(a0, D_002D36E0, a0->t->f);
+void enMKNUpdateSight(S *a0) {
+    enemyUpdateSight(a0, D_002D36E0, a0->t->f);
 }

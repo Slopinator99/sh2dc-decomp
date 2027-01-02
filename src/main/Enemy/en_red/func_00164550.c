@@ -4,7 +4,7 @@
 s32 enReduceHP();
 s32 enCheckSpray();
 int enCheckDeath();
-s32 func_00145DC0();
+s32 enemyGetOneHitMode();
 s32 enREDSetSlowTime();
 s32 enREDSetDamage(void *arg0)
 {
@@ -23,7 +23,7 @@ s32 enREDSetDamage(void *arg0)
     *((f32 *) (((s8 *) (*((void **) (new_var + 0x20)))) + 0x138)) = 0.0f;
     goto block_11;
   }
-  if ((enCheckSpray(arg0) != 0) && (func_00145DC0() == 2))
+  if ((enCheckSpray(arg0) != 0) && (enemyGetOneHitMode() == 2))
   {
     *((s32 *) (((s8 *) (*((void **) (((s8 *) arg0) + 0x20)))) + 0x16C)) = 0;
     *((s32 *) (((s8 *) (*((void **) (((s8 *) arg0) + 0x20)))) + 0x164)) = 0;

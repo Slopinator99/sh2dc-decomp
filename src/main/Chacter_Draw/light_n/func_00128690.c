@@ -2,7 +2,7 @@
 #pragma opt_common_subs on
 #include "types.h"
 
-char * func_001281A0();
+char * lightGetWork();
 void sh_Kari_LightSetSpot(s32 n, f32 *, f32 *, f32 *, f32 *);
 void LightSetPos(int n, float* pos);
 void LightSetDir(int n, float* dir);
@@ -39,7 +39,7 @@ void sh_Kari_LightSetSpot(s32 n, f32 *pos, f32 *dir, f32 *color, f32 *sv) {
     Unk128690_2 *temp_s1;
 
     temp_s1 = (Unk128690_2 *)sv;
-    temp_v0 = (Unk128690 *)((signed char *)(func_001281A0(n)));
+    temp_v0 = (Unk128690 *)((signed char *)(lightGetWork(n)));
     memset(temp_v0, 0, 0xA0);
     temp_v0->x00 = 3;
     LightSetPos(n, pos);

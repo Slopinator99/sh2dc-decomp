@@ -1,3 +1,4 @@
+/* fsReadFile: a name of ours, the original name is not known */
 #include "jp_as_eu.h"
 #include "version.h"
 extern int D_003CC700;
@@ -10,7 +11,7 @@ int ___fsCmdRead(int, int, int);
 #endif
 
 
-int func_001C5F30(int a0, int a1) {
+int fsReadFile(int a0, int a1) {
     if (a0 == D_003CC700) {
         return 0;
     }

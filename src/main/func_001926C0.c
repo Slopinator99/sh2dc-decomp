@@ -1,13 +1,14 @@
 /* CFLAGS: -O3,p */
-int func_00192670(int);
+/* padUpdateAll: a name of ours, the original name is not known */
+int padUpdatePort(int);
 
-int func_001926C0(void) {
+int padUpdateAll(void) {
     int r;
     int i = 0;
     int sh = 0;
 
     do {
-        r = func_00192670(i) << sh;
+        r = padUpdatePort(i) << sh;
         i++;
         sh += 4;
     } while (i < 2);

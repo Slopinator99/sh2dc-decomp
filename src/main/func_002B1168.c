@@ -1,8 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceSifRebootIop (libsifiop): named after the public Sony SDK function that does the same */
 #include "types.h"
 #include "version.h"
 #ifdef VERSION_2001
-#define func_002AB1C8 func_001EA410 /* the 2001 release uses another one here */
+#define kprintf wrapPrintf /* the 2001 release uses another one here */
 #endif
 
 typedef struct { s32 v[7]; } M7; typedef struct { u32 x0, x4, src[4], dst[4]; void (*f1[4])(M7 *); void (*f2[4])(M7 *); M7 m1[4], m2[4]; s32 x128; s32 n; s32 x130, x134, x138; s32 x13C; } B;
@@ -14,11 +15,11 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(c->x858); n = 0; } }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
 
 typedef struct { s32 p[9]; s32 x24; } Cd; typedef struct { s32 x0; s32 x4; s64 x8, x10; } Cb;
 
-s32 func_002AB970();
-void func_002ABB10();
-s32 func_002B0FC8();
-s32 func_002B1168(char *s) { char buf[0x50], *d, *p; u32 n, m; char *t = "rom0:UDNL "; for (p = s; *p; p++) ;  if ((u32)(p + 11 - s) > 0x50) { func_002AB1C8("too long parameter '%s'\n", s); return 0; } func_002AB970(0); func_002ABB10(); d = buf; while (*t) *d++ = *t++; while (*s) *d++ = *s++; *d = 0; return func_002B0FC8(buf, 0); }
+s32 sceSifInitRpc();
+void sceSifExitRpc();
+s32 sceSifResetIop();
+s32 sceSifRebootIop(char *s) { char buf[0x50], *d, *p; u32 n, m; char *t = "rom0:UDNL "; for (p = s; *p; p++) ;  if ((u32)(p + 11 - s) > 0x50) { kprintf("too long parameter '%s'\n", s); return 0; } sceSifInitRpc(0); sceSifExitRpc(); d = buf; while (*t) *d++ = *t++; while (*s) *d++ = *s++; *d = 0; return sceSifResetIop(buf, 0); }

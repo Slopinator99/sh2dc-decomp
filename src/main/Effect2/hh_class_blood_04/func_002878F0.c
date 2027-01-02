@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* Blood04_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_blood_04.h"
 #include "sh2_types.h"
@@ -11,7 +12,7 @@ extern f32 D_003A82F0;
 extern f32 D_003A82F8;
 extern f32 D_003A8300;
 
-s32 func_002878F0(HH_Object_Blood_04 *arg0, ImpactQueue_Element *arg1) {
+s32 Blood04_Initialize(HH_Object_Blood_04 *arg0, ImpactQueue_Element *arg1) {
     f32 temp_f2;
     f32 temp_f3;
     f32 temp_f1;

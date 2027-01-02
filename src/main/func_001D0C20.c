@@ -1,6 +1,7 @@
+/* shPadUpdateSticks: a name of ours, the original name is not known */
 extern void func_001D0D30(int, int, int, int);
 
-void func_001D0C20(int p0) {
+void shPadUpdateSticks(int p0) {
     func_001D0D30(p0, 0x1C, 0x8, 0x9);
     func_001D0D30(p0, 0x1D, 0xB, 0xA);
     func_001D0D30(p0, 0x4, 0x14, 0x15);

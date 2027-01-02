@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __sccl (newlib): named after the public library source */
 
 /* newlib vfscanf.c __sccl (4.4BSD): fill the %[...] scanset table */
 char *__sccl(register char *tab, register char *fmt)

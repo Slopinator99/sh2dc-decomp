@@ -9,8 +9,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 typedef struct { __int128 v; } Q16;
 extern volatile u32 D_11377B4;
 extern s32 D_01F28108;
@@ -19,7 +19,7 @@ extern s32 D_01F27E60;
 extern Q16 D_01F27E90;
 extern Q16 D_01F27CF0;
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain(s32 *);
 void shCharacter_Manage_Delete(s32, s32, s32);
 void shCharacterPlayerModelToPlayable(void);
@@ -41,7 +41,7 @@ s32 func_01F25BD0(void) {
     case 0:
         D_01F27E64 = D_01F28108;
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F27E60) != 0) {
@@ -50,7 +50,7 @@ s32 func_01F25BD0(void) {
         break;
     case 0xD:
         shCharacter_Manage_Delete(0, 0x103, 0);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

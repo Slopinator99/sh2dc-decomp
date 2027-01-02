@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowGetParamRoomB: a name of ours, the original name is not known */
 #include "version.h"
 /* Per-room shadow parameters, second table (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
@@ -25,7 +26,7 @@ extern int D_01137720;
 float get_demo_frame(void);          /* get_demo_frame */
 void vwGetViewPosition(Vec4f *v);       /* vwGetViewPosition */
 
-void func_00271EC0(ShadowParam *out, ShadowLight *l, int room) {
+void shadowGetParamRoomB(ShadowParam *out, ShadowLight *l, int room) {
     float f;
     Vec4f v;
 

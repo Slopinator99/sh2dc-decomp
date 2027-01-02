@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceSifRegisterRpc (libsifrpc): named after the public Sony SDK function that does the same */
 #include "types.h"
 
 typedef struct Pkt Pkt; typedef struct Cd Cd; typedef struct Sd Sd; typedef struct Qd Qd;
@@ -8,9 +9,9 @@ struct Sd { s32 x0; void *(*func)(s32, void *, s32); void *buf; s32 size; void *
 struct Qd { s32 id, act; Sd *x8, *start, *end; };
 typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
 typedef struct { void *src, *dest; s32 size, attr; } Dma;
-Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
+Pkt *sifRpcGetNextPacket(void *); Pkt *sifRpcGetPacket(void *); Pkt *sifRpcGetPacketByIndex(void *, s32); Sd *sifRpcFindServer(s32, void *);
 extern s32 D_01F1FB80[];
 struct Q; struct T { int x0, x4, x8, pad0C, x10, x14; int pad[8]; struct T *next; struct T *x3C; struct Q *q; }; struct Q { int pad[2]; struct T *head; };
-void func_002AC478(struct T *t, int a, int b, int c, int d, int e, struct Q *q) { struct T *p; func_002B1AE0();
+void sceSifRegisterRpc(struct T *t, int a, int b, int c, int d, int e, struct Q *q) { struct T *p; DIntr();
  t->x3C = 0; t->next = 0; t->x0 = a; t->x4 = b; t->x8 = c; t->x10 = d; t->x14 = e; t->q = q;
- if (q->head == 0) q->head = t; else { p = q->head; while (p->next) p = p->next; p->next = t; } func_002B1B28(); }
+ if (q->head == 0) q->head = t; else { p = q->head; while (p->next) p = p->next; p->next = t; } EIntr(); }

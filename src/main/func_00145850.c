@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* enemyCheckWakeUp: a name of ours, the original name is not known */
 #include "types.h"
 #include "enemy_work.h"
 #include "sub_character.h"
@@ -6,7 +7,7 @@
 f32 enGetPlayerDistance();
 s32 BgIsOut();
 
-s32 func_00145850(EnLOCAL_DATA *arg0) {
+s32 enemyCheckWakeUp(EnLOCAL_DATA *arg0) {
     s32 temp_v1;
     SubCharacter *temp_a0;
     SubCharacter *temp_a0_2;

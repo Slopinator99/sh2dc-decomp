@@ -15,7 +15,7 @@ void PictureDraw(PicDraw_Data *);
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
 void EvSubPictureFilter();
-void func_1B69D0();
+void evDrawCursorFade();
 
 void func_01F25F30(void) {
     PicDraw_Data m;
@@ -95,5 +95,5 @@ void func_01F25F30(void) {
     m.vt1 = 0xC80;
     m.status |= 4;
     PictureDraw(&m);
-    func_1B69D0();
+    evDrawCursorFade();
 }

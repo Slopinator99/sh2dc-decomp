@@ -2,11 +2,11 @@
 extern int dt;
 extern int D_003FF800;
 void player_flg_on();
-void func_00113B40();
+void playerStateClear();
 
 void upper_wall_f(void) {
     if (dt & 2) {
         player_flg_on(&D_003FF800, 1);
-        func_00113B40();
+        playerStateClear();
     }
 }

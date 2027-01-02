@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
+/* shadowIsSpecialRoom: a name of ours, the original name is not known */
 #include "version.h"
 void get_map_id(int *glb_coord, int *map_id);
 
-int func_002764C0(void) {
+int shadowIsSpecialRoom(void) {
     int glb_coord;
     int map_id;
 

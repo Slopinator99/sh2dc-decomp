@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+/* shadowSetPartLight: a name of ours, the original name is not known */
 /* KR CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
@@ -20,4 +21,4 @@ ASM_REORDER
 #ifndef VERSION_KR
 static double tu_context(double a, double b) { return a + b; }
 #endif
-void func_00192870(S *s, void *a, Hd *h, s16 c, s16 d, s16 e, f32 *f, f32 *g, f32 *k) { Hd t; s->x0 = a; s->x80 = h; t = *h; s->x4 = c; s->x6 = d; s->x8 = t.b4; s->xA = 1; s->xC = e; cpv(s->q10, f); cpv(s->q20, g); cpw(k, s->q30); s->q30[1] = sqrt(1.0f - s->q30[0] * s->q30[0]); s->f38 = 5000.0f; }
+void shadowSetPartLight(S *s, void *a, Hd *h, s16 c, s16 d, s16 e, f32 *f, f32 *g, f32 *k) { Hd t; s->x0 = a; s->x80 = h; t = *h; s->x4 = c; s->x6 = d; s->x8 = t.b4; s->xA = 1; s->xC = e; cpv(s->q10, f); cpv(s->q20, g); cpw(k, s->q30); s->q30[1] = sqrt(1.0f - s->q30[0] * s->q30[0]); s->f38 = 5000.0f; }

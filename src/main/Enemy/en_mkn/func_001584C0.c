@@ -5,7 +5,7 @@
 typedef void (*FN)(s8 *);
 typedef struct { FN f[13]; } TB;
 extern TB D_002D3780;
-void func_00144D60(EnLOCAL_DATA *, s32);
+void enemySetTargetHuman(EnLOCAL_DATA *, s32);
 void enMKNAnimeExec(EnLOCAL_DATA *);
 void enMoveExec(EnLOCAL_DATA *);
 s32 enCheckSleepIn(EnLOCAL_DATA *);
@@ -16,7 +16,7 @@ void enSleepIn(EnLOCAL_DATA *);
 void enMKNCtrlAutomatic(s8 *dp) {
     TB t = D_002D3780;
 
-    func_00144D60((EnLOCAL_DATA *)dp, 0);
+    enemySetTargetHuman((EnLOCAL_DATA *)dp, 0);
     t.f[dp[2]](dp);
     enMKNAnimeExec((EnLOCAL_DATA *)dp);
     enMoveExec((EnLOCAL_DATA *)dp);

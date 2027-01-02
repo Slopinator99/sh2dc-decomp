@@ -1,13 +1,14 @@
+/* optionApplyAll: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_0017BCE0();
-s32 func_0017C6F0();
-s32 func_0017C710();
-s32 func_00196110();
-s32 func_00196130();
+s32 drawSetBrightness();
+s32 noiseSetOn();
+s32 noiseSetOff();
+s32 dispSetCenter();
+s32 dispStub196130();
 s32 SeMasterVolumeChange();
-s32 func_001D1380();
-s32 func_0024CF40();
+s32 shPadApplyAssign();
+s32 effectSetBloodColor();
 s32 shSdCall();
 extern u8 D_012361E4;
 extern u8 D_01236256;
@@ -18,7 +19,7 @@ extern u8 D_0123625F;
 extern s8 D_01236265;
 extern u8 D_0123626B;
 
-void func_002381B0(void) {
+void optionApplyAll(void) {
     if (D_012361E4 == 0) {
         D_01236265 = 1;
         D_0123626B = 1;
@@ -38,14 +39,14 @@ void func_002381B0(void) {
         break;
     }
     SeMasterVolumeChange();
-    func_0017BCE0(D_01236256);
-    func_0024CF40(D_0123625F);
+    drawSetBrightness(D_01236256);
+    effectSetBloodColor(D_0123625F);
     if (D_0123626B == 1) {
-        func_0017C6F0();
+        noiseSetOn();
     } else {
-        func_0017C710();
+        noiseSetOff();
     }
-    func_00196130();
-    func_00196110(D_01236257, D_01236258);
-    func_001D1380();
+    dispStub196130();
+    dispSetCenter(D_01236257, D_01236258);
+    shPadApplyAssign();
 }

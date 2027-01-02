@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* filterExec: a name of ours, the original name is not known */
 /* RODATA: 0x003C2A10 */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
@@ -6,8 +7,8 @@ typedef struct { u128 q; } V;
 typedef union { u32 w[4]; u128 q; } Qw __attribute__((aligned(16)));
 typedef struct { s16 h0, h2; s8 p4[7]; u8 xB; s8 pC, xD, xE, pF; u8 x10, x11, x12, p13; s8 x14, x15; s8 p16[14]; u8 x24, p25, x26, x27; s8 x28, p29; u8 x2A, x2B; s8 x2C; } St;
 extern s32 D_0064F9B0, D_0064F9BC; extern V D_002D4A40, D_002D4A50;
-St *sh2gfw_Get_FilterCommandParams(void); void d2sSync(s32, s32); void d1sSync(s32, s32); void sh2gfw_Copy_FrameToWork(Qw **); void sh2gfw_Filter_JustCopy2(Qw **); void sh2gfw_Swap_Soft(Qw **, s32, s32, s32, s32, s32, s32); void func_0017F170(Qw **, s32, s32, s32, s32); void sh2gfw_Filter_Blur(Qw **, s32); void func_0017F9D0(Qw **, s32, s32, s32); void sh2gfw_Fade2(Qw **, s32, s32, s32); void func_0017FC50(Qw **, s32); void func_00180940(Qw **, s32, V *); void sh2gfw_Filter_Retain(Qw **); void sh2gfw_Reset_FilterCommand(void);
-void func_00181B40(Qw *p) {
+St *sh2gfw_Get_FilterCommandParams(void); void d2sSync(s32, s32); void d1sSync(s32, s32); void sh2gfw_Copy_FrameToWork(Qw **); void sh2gfw_Filter_JustCopy2(Qw **); void sh2gfw_Swap_Soft(Qw **, s32, s32, s32, s32, s32, s32); void filterDrawBlur(Qw **, s32, s32, s32, s32); void sh2gfw_Filter_Blur(Qw **, s32); void filterDrawFade(Qw **, s32, s32, s32); void sh2gfw_Fade2(Qw **, s32, s32, s32); void filterDrawGrid(Qw **, s32); void filterDrawColorAdjust(Qw **, s32, V *); void sh2gfw_Filter_Retain(Qw **); void sh2gfw_Reset_FilterCommand(void);
+void filterExec(Qw *p) {
     St *s = sh2gfw_Get_FilterCommandParams();
 
     if (s->xE) {
@@ -26,7 +27,7 @@ void func_00181B40(Qw *p) {
     case 7:
         sh2gfw_Filter_JustCopy2(&p);
         p--;
-        func_0017F170(&p, s->x10, s->x11, s->x12, s->x14);
+        filterDrawBlur(&p, s->x10, s->x11, s->x12, s->x14);
         break;
     case 0:
     case 1:
@@ -45,22 +46,22 @@ void func_00181B40(Qw *p) {
     case 4:
         sh2gfw_Filter_JustCopy2(&p);
         p--;
-        func_0017F9D0(&p, 0, s->xB, s->xD);
+        filterDrawFade(&p, 0, s->xB, s->xD);
         break;
     case 14:
         sh2gfw_Fade2(&p, 0, 1, 0);
         break;
     case 17:
-        func_0017FC50(&p, 1);
+        filterDrawGrid(&p, 1);
         break;
     case 15:
         sh2gfw_Fade2(&p, 0, 0, 0);
         break;
     case 18:
-        func_0017FC50(&p, 0);
+        filterDrawGrid(&p, 0);
         break;
     case 16:
-        func_0017FC50(&p, 2);
+        filterDrawGrid(&p, 2);
         break;
     case 19:
         s->h0 = 0;
@@ -79,7 +80,7 @@ void func_00181B40(Qw *p) {
             s->h0 = 0;
             s->h2 = 0;
             c = D_002D4A40;
-            func_00180940(&p, 1, &c);
+            filterDrawColorAdjust(&p, 1, &c);
         }
         break;
     case 23:
@@ -111,7 +112,7 @@ void func_00181B40(Qw *p) {
             V c;
 
             c = D_002D4A50;
-            func_00180940(&p, 1, &c);
+            filterDrawColorAdjust(&p, 1, &c);
             break;
         }
         }

@@ -19,7 +19,7 @@ typedef struct
   s32 kick;
 } Wk;
 void WaitSema(s32);
-void func_001E9DF0(s32);
+void shSemaSignal(s32);
 s32 CmdQueuePut0(void *work, void *func)
 {
   Wk *serv;
@@ -58,8 +58,8 @@ s32 CmdQueuePut0(void *work, void *func)
     kick_req = serv->kick;
     serv->kick = 0;
   }
-  func_001E9DF0(serv->sem);
+  shSemaSignal(serv->sem);
   if (kick_req)
-    func_001E9DF0(serv->sem2);
+    shSemaSignal(serv->sem2);
   return id;
 }

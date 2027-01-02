@@ -9,8 +9,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 extern volatile s32 D_1137744;
 extern volatile s32 D_11377F0;
 extern volatile s32 D_11377B4;
@@ -23,8 +23,8 @@ extern s32 D_3D18C8;
 extern s32 D_3D1200;
 extern s32 D_01F2C4F0;
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
-s32 func_221320(s32, s32 *, s32, s32);
+void playerSetEventFlag2000();
+s32 charaDataRegister(s32, s32 *, s32, s32);
 s32 *shCharacterGetSubCharacter(s32, s32);
 s32 DramaDemoMain(s32 *);
 void CharaDataDeleteOne();
@@ -42,8 +42,8 @@ s32 func_01F261C0(void) {
         D_1137744 = 0;
         D_01F2C4C4 = D_01F2C354;
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
-        D_01F2C800 = func_221320(0x200, &D_3D18C8, D_01F2C800, 0);
+        playerSetEventFlag2000(PL, 1);
+        D_01F2C800 = charaDataRegister(0x200, &D_3D18C8, D_01F2C800, 0);
         shCharacterGetSubCharacter(0x200, 4)[1] &= ~0x10;
         D_11377F0 &= ~0x40;
         D_11377B4 |= 0x200;
@@ -58,9 +58,9 @@ s32 func_01F261C0(void) {
         shCharacter_Manage_Delete(0, 0x103, 0);
         shCharacter_Manage_Delete(0, 0x200, 0);
         shCharacterGetSubCharacter(0x200, 4)[1] |= 0x10;
-        D_01F2C800 = func_221320(0x200, &D_3D1200, D_01F2C800, 1);
+        D_01F2C800 = charaDataRegister(0x200, &D_3D1200, D_01F2C800, 1);
         shCharacterSetPosAfterDemo(PL, &D_01F2C4F0, D_01F2C840);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

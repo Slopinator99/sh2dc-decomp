@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
+/* iRotateThreadReadyQueue (kernel): named after the public Sony SDK function that does the same */
 struct Q { int pad; unsigned int idx; struct { unsigned char a, b; } buf[512]; };
 extern int D_003B11A0, D_01F1D860;
 extern struct Q D_01F1D868;
 void iSignalSema(int);
-int func_002AA098(unsigned int c)
+int iRotateThreadReadyQueue(unsigned int c)
 {
     unsigned int i;
 

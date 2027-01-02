@@ -9,18 +9,18 @@ typedef struct {
 
 extern SifClient D_010F13E0;
 
-void func_002AB970(s32);
-s32 func_002ABFE0(SifClient *, s32, s32);
-void func_001EA410(char *);
+void sceSifInitRpc(s32);
+s32 sceSifBindRpc(SifClient *, s32, s32);
+void wrapPrintf(char *);
 void FlushCache(s32);
 
 s32 SdSifInit(void) {
     s32 i;
 
-    func_002AB970(0);
+    sceSifInitRpc(0);
     for (;;) {
-        if (func_002ABFE0(&D_010F13E0, 0x15, 0) < 0) {
-            func_001EA410("SoundDrv. bind error\n");
+        if (sceSifBindRpc(&D_010F13E0, 0x15, 0) < 0) {
+            wrapPrintf("SoundDrv. bind error\n");
             for (;;) {
             }
         }

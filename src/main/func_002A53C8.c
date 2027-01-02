@@ -1,8 +1,9 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+/* cdCreateSemas: a name of ours, the original name is not known */
 struct SemaParam { int count, max_count, init_count, wait_threads; unsigned int attr, option; };
 extern volatile int D_003AEE28, D_003AEE2C, D_003AEE20, D_003AEE30;
 int CreateSema(struct SemaParam *);
-void func_002A53C8(void)
+void cdCreateSemas(void)
 {
     struct SemaParam p;
 

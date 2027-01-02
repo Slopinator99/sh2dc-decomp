@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceMpegClearRefBuff (libmpeg): named after the public Sony SDK function that does the same */
 #include "version.h"
 
 
@@ -7,7 +8,7 @@
 #define MPEG_PIC int *
 #define MPEG_CTX void
 #include "mpeg_2001.h"
-int func_002B9F68(int *p)
+int sceMpegClearRefBuff(int *p)
 {
     if (mpeg_x1B8) mpeg_x1B8[10] = 0;
     if (mpeg_x1C8) mpeg_x1C8[10] = 0;
@@ -18,7 +19,7 @@ int func_002B9F68(int *p)
     return 1;
 }
 #else
-int func_002B9F68(int a0) {
+int sceMpegClearRefBuff(int a0) {
     int v0;
     int v1;
     int t1;

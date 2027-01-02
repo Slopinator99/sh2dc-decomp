@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* Blood00_Object_Initialize: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Initialize (src/Effect2/hh_class_blood_00.c, beta debug symbols) */
 typedef struct {
     char pad00[0x12];
@@ -13,7 +14,7 @@ typedef struct {
 unsigned int rand(void);   /* rand */
 float fmodf(float a, float b);  /* fmodf */
 
-int func_00244950(HH_Object *o) {
+int Blood00_Object_Initialize(HH_Object *o) {
     float rad_omega;
     float rad;
 

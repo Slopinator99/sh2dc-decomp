@@ -4,7 +4,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x60]; u32 r; s32 p64; void *u68; s16 id; s16 p6E; } E; typedef struct { s16 p0; s16 u2; u8 n; s8 p5[0x3F]; E *e; } M;
 typedef struct { s32 p0; u32 *cur; } K; typedef struct { s16 a; s16 t[32]; } T;
-extern T D_01136670[4]; void func_001AEA30(s32, M *);
+extern T D_01136670[4]; void shadowAddPacketCountB(s32, M *);
 void sh2shd_add_outdoor_to_kick_packet(M *m, K *kp) {
     s32 i;
     u32 *top;
@@ -21,7 +21,7 @@ void sh2shd_add_outdoor_to_kick_packet(M *m, K *kp) {
     cur[3] = 0x6C03000C;
     cur += 4;
     top = cur;
-    func_001AEA30(0x10, m);
+    shadowAddPacketCountB(0x10, m);
     for (i = 0; i < m->n; i++) {
         r = m->e[i].r;
         m->e[i].u68 = cur;
@@ -31,7 +31,7 @@ void sh2shd_add_outdoor_to_kick_packet(M *m, K *kp) {
         cur[3] = 0x11000000;
         cur += 4;
         cnt++;
-        func_001AEA30(0x10, m);
+        shadowAddPacketCountB(0x10, m);
     }
     cur[0] = 0x70000000;
     cur[1] = 0;

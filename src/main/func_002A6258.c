@@ -1,21 +1,22 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceCdMmode (libcdvd): named after the public Sony SDK function that does the same */
 extern char D_003B0848[];
 extern int D_003B0000, D_003B0440;
 extern int D_003AEE2C;
-int func_002A5C10(int);
-void func_002AB8C0(void *, int);
-int func_002AC1B0(void *, int, int, void *, int, void *, int, void *, void *);
+int cdScmdCheck(int);
+void sceSifWriteBackDCache(void *, int);
+int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 void SignalSema(int);
-int func_002A6258(int x)
+int sceCdMmode(int x)
 {
     int *p = &D_003B0440;
     int r;
 
-    if (func_002A5C10(0x22) == 0)
+    if (cdScmdCheck(0x22) == 0)
         return 0;
     D_003B0440 = x;
-    func_002AB8C0(p, 4);
-    if (func_002AC1B0(D_003B0848, 0x22, 0, p, 4, &D_003B0000, 4, 0, 0) < 0) {
+    sceSifWriteBackDCache(p, 4);
+    if (sceSifCallRpc(D_003B0848, 0x22, 0, p, 4, &D_003B0000, 4, 0, 0) < 0) {
         SignalSema(D_003AEE2C);
         return 0;
     }

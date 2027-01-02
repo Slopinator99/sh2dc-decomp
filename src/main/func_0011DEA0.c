@@ -1,13 +1,14 @@
+/* playerStatus3D: a name of ours, the original name is not known */
 extern void PlayerUpdateStatus3D();
 extern void PlayerUpdateStatusLower3D(int);
-extern void func_0011DB30(int);
+extern void playerUpperStatus3D(int);
 extern void PlayerCheckAttack3D(int);
-extern void func_0011DE60(int);
+extern void playerLowerStatus3D(int);
 
-void func_0011DEA0(int p0) {
+void playerStatus3D(int p0) {
     PlayerUpdateStatus3D();
     PlayerUpdateStatusLower3D(p0);
-    func_0011DB30(p0);
+    playerUpperStatus3D(p0);
     PlayerCheckAttack3D(p0);
-    func_0011DE60(p0);
+    playerLowerStatus3D(p0);
 }

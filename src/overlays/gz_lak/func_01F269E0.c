@@ -4,10 +4,10 @@
 typedef struct { __int128 v; } Q16;
 typedef union { Q16 q; f32 f[4]; } V4;
 void CharaDataLoadDemo();
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
 s32 CharaWorkCreate();
-void func_261180();
+void charaSetPlayAnime10B();
 extern s32 D_01F273D0;
 extern s32 D_3D3360;
 extern s32 D_3D3378;
@@ -22,8 +22,8 @@ void func_01F269E0(void) {
 
     if (!((*(volatile u32 *)0x011377DC >> 27) & 1)) {
         CharaDataLoadDemo(&D_01F273D0, 0);
-        *(s32 *)0x01F27500 = func_2215F0(&D_3D3360, 0x200);
-        *(s32 *)0x01F27508 = func_2215F0(&D_3D3378, 0x200);
+        *(s32 *)0x01F27500 = charaDataRead(&D_3D3360, 0x200);
+        *(s32 *)0x01F27508 = charaDataRead(&D_3D3378, 0x200);
         fsSync(0, -1);
         pv = &v;
         pv->q.v = 0;
@@ -31,6 +31,6 @@ void func_01F269E0(void) {
         src = &D_01F27410;
         pq = &q;
         *pq = *src;
-        func_261180(CharaWorkCreate(0x10B, 0, pq, pv, 0), 0x36);
+        charaSetPlayAnime10B(CharaWorkCreate(0x10B, 0, pq, pv, 0), 0x36);
     }
 }

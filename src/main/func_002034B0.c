@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* playerLowerStatusCommon: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x71]; u8 st; s8 p72[7]; u8 st2; s8 p7A[0xA]; s32 f84; s32 p88; s32 f8C; s8 p90[0x498]; s8 b528; } Pl; extern Pl D_003FF780; extern u8 D_003FF7F0;
 s32 lower_flg_on(s32); void lower_st_set(s32, Pl *); void lower_flg_set(s32, Pl *); void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32);
-void func_002034B0(void) {
+void playerLowerStatusCommon(void) {
     Pl *p = &D_003FF780;
     switch (D_003FF7F0) {
     case 26:

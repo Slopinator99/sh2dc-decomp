@@ -1,9 +1,10 @@
+/* enSCUSetAnimeForce: a name of ours, the original name is not known */
 #include "version.h"
 extern char D_002D3E50[];
 int enAnimeSet();
 int enSCUSetMoveCount();
 
-void func_001698E0(int a0, int a1) {
+void enSCUSetAnimeForce(int a0, int a1) {
     int s0;
     int s1;
     int t1;

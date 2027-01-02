@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* Blood03_SetColorKind: a name of ours, the original name is not known */
 typedef struct {
     int w[4];
 } Ent;
 extern Ent D_0039A6D0[4];
 extern Ent *D_0039A710;
 
-void func_00246EF0(int n) {
+void Blood03_SetColorKind(int n) {
     switch (n) {
     case 1:
     case 2:

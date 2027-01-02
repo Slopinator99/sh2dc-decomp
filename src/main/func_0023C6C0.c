@@ -1,6 +1,7 @@
-extern void func_0023C680();
+/* charaSetDummyMain: a name of ours, the original name is not known */
+extern void charaDummyMain();
 extern void shCharacterSetFunction(int, void *);
 
-void func_0023C6C0(int p0) {
-    shCharacterSetFunction(p0, (void *)func_0023C680);
+void charaSetDummyMain(int p0) {
+    shCharacterSetFunction(p0, (void *)charaDummyMain);
 }

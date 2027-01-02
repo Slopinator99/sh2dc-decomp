@@ -4,14 +4,14 @@
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 typedef struct { __int128 v; } Q16;
-void func_11FEC0();
-s32 func_1EC130();
+void playerSetEventFlag2000();
+s32 gameGetReadBuffer();
 void FcRead();
 void fsSync();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
 void EvSubPictureFilter();
-void func_1B69D0();
+void evDrawCursorFade();
 s32 EvSubQuestion();
 s32 fontGetStatus();
 void ScreenEffectFadeStart(s32, f32);
@@ -49,15 +49,15 @@ s32 func_01F25500(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        func_11FEC0(PL, 1);
-        FcRead(&D_3D3EE0, func_1EC130());
+        playerSetEventFlag2000(PL, 1);
+        FcRead(&D_3D3EE0, gameGetReadBuffer());
         fsSync(0, -1);
         ST(0x11);
     case 0x11:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
-        func_1B69D0();
+        evDrawCursorFade();
         if (EvSubQuestion(0xE) == 0) {
             break;
         }
@@ -87,7 +87,7 @@ s32 func_01F25500(void) {
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
         shCharacterPlayerModelToDrama();
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ScreenEffectFadeStart(4, 0.0f);
         ST(0x16);
     case 0x16:
@@ -108,7 +108,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x126);
         CharaDataDeleteOne(0x440);
         CharaDataDeleteOne(0x460);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         src = &D_01F25D70;
         pq = &c;

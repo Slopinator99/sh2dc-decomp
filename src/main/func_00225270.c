@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcPushJob: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     signed char kind; /* 0x0 */
@@ -18,7 +19,7 @@ static inline int McJobFull(void) {
     return (D_011F3300->tail + 1) % 16 == D_011F3300->head;
 }
 
-void func_00225270(signed char kind, signed char id, short arg) {
+void mcPushJob(signed char kind, signed char id, short arg) {
     if (McJobFull()) {
         return;
     }

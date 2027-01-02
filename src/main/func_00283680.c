@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* videoDecLoop: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 w, h, cnt, pC; s64 p10[2]; u64 fl; } Mp; typedef struct { s8 p[4]; s32 a; s8 p8[0x38]; } Tg; typedef struct { s32 data; Tg *tag; } Vo;
 extern Mp csct; extern Vo D_01223360; extern s32 D_01223340;
-s32 videoDecGetState(void *); void switchThread(void); void *voBufGetData(Vo *); s32 viBufAddDMA(void *); void func_0027E610(void); s32 func_002B9E28(Mp *, s32, s32); void SignalSemaPss(void); void func_00281A90(char *); void cscVu1SetTag(s32, s32, s32, s32, s32); void voBufIncCount(Vo *); s32 func_002B9EF8(Mp *); void func_002B9F18(Mp *);
-s32 func_00283680(void *vd) {
+s32 videoDecGetState(void *); void switchThread(void); void *voBufGetData(Vo *); s32 viBufAddDMA(void *); void pssLock(void); s32 sceMpegGetPictureRAW8(Mp *, s32, s32); void SignalSemaPss(void); void pssStub281A90(char *); void cscVu1SetTag(s32, s32, s32, s32, s32); void voBufIncCount(Vo *); s32 sceMpegIsEnd(Mp *); void sceMpegReset(Mp *);
+s32 videoDecLoop(void *vd) {
     s32 r;
     s32 i;
     s32 img;
@@ -15,7 +16,7 @@ s32 func_00283680(void *vd) {
 
     ret = 1;
     mp = &csct;
-    while (!func_002B9EF8(&csct)) {
+    while (!sceMpegIsEnd(&csct)) {
         if (videoDecGetState(vd) == 1) {
             ret = -1;
             break;
@@ -28,8 +29,8 @@ s32 func_00283680(void *vd) {
             ret = -1;
             break;
         }
-        func_0027E610();
-        r = func_002B9E28(mp, img, 0x400);
+        pssLock();
+        r = sceMpegGetPictureRAW8(mp, img, 0x400);
         SignalSemaPss();
         if (r < 0) {
             ret = -1;
@@ -39,7 +40,7 @@ s32 func_00283680(void *vd) {
             D_01223340 = (mp->fl & 0x180) ? 2 : 0;
         }
         if (r < 0) {
-            func_00281A90("sceMpegGetPicture() decode error");
+            pssStub281A90("sceMpegGetPicture() decode error");
         }
         if (mp->cnt == 0) {
             for (i = 0; i < 5; i++) {
@@ -49,6 +50,6 @@ s32 func_00283680(void *vd) {
         voBufIncCount(&D_01223360);
         switchThread();
     }
-    func_002B9F18(mp);
+    sceMpegReset(mp);
     return ret;
 }

@@ -1,8 +1,9 @@
-void func_002AA000(void);
-asm void func_002B28A0(void) {
+/* mcAlarmWakeup: a name of ours, the original name is not known */
+void iWakeupThread(void);
+asm void mcAlarmWakeup(void) {
     addiu $sp, $sp, -0x10
     sd $ra, 0x0($sp)
-    jal func_002AA000
+    jal iWakeupThread
     daddu $a0, $a2, $zero
     sync
     ei

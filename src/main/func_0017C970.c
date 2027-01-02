@@ -1,7 +1,8 @@
+/* drawSetColorScale: a name of ours, the original name is not known */
 extern unsigned D_0064DE1C;
 extern float D_0064DDEC;
 
-void func_0017C970(float x) {
+void drawSetColorScale(float x) {
     if (x < 0.0f) {
         x = 0.0f;
     } else {

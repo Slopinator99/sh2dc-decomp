@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* enONICheckDamageResult: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x138]; f32 x138, x13C; s8 p140[0x24]; f32 x164, x168, x16C; } P;
 typedef struct E_ { s8 b0, b1, b2, b3, b4, b5, b6, b7, b8, p9[0x17]; P *x20; s8 p24[0x2C]; f32 x50; s8 p54[0x74]; struct E_ *xC8; } E;
-void enResetDamage(E *); void enONISetSlowTime(E *); s32 enCheckSpray(E *); s32 func_00145DC0(void); s32 enCheckCritical(E *); s32 enCheckDeath(E *); void func_00212D50(E *);
-s32 func_00213170(E *e) {
+void enResetDamage(E *); void enONISetSlowTime(E *); s32 enCheckSpray(E *); s32 enemyGetOneHitMode(void); s32 enCheckCritical(E *); s32 enCheckDeath(E *); void enONIStartDeath(E *);
+s32 enONICheckDamageResult(E *e) {
     s32 k = e->b8;
 
     if ((u32)(k - V2001(0x37, 0x31)) < 2) {
@@ -23,7 +24,7 @@ s32 func_00213170(E *e) {
         }
         enResetDamage(e);
     } else {
-        if (enCheckSpray(e) && func_00145DC0() == 2) {
+        if (enCheckSpray(e) && enemyGetOneHitMode() == 2) {
             e->x20->x164 = 0.0f;
         }
         if (enCheckCritical(e)) {
@@ -61,7 +62,7 @@ s32 func_00213170(E *e) {
             return 1;
         }
         if (enCheckDeath(e) && enCheckDeath(e->xC8) && e->b2 < 8 && e->xC8->b2 < 8) {
-            func_00212D50(e);
+            enONIStartDeath(e);
             return 1;
         }
     }

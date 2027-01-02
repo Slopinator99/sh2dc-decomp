@@ -24,7 +24,7 @@ typedef struct {
 } MCWork;
 extern MCWork *D_011F3300;
 extern s32 D_011F3310;
-void func_00225270(s32, s32, s32);
+void mcPushJob(s32, s32, s32);
 void mcSaveIconSys(s32, s32);
 void mcSaveIcon(s32, s32);
 void mcMakeSaveData(void);
@@ -36,9 +36,9 @@ void mcSaveData(s32 port, s32 dir, s32 file) {
     }
     D_011F3310 &= ~3;
     if (D_011F3300->kind[(s8)port][(s8)dir] == 2) {
-        func_00225270(6, port, (s16)(s8)dir);
+        mcPushJob(6, port, (s16)(s8)dir);
         mcSaveIconSys(port, dir);
         mcSaveIcon(port, dir);
     }
-    func_00225270(9, port, (s16)((s8)dir * 15 + (s8)file));
+    mcPushJob(9, port, (s16)((s8)dir * 15 + (s8)file));
 }

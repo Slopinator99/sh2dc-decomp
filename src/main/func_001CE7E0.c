@@ -1,4 +1,5 @@
-void func_001CE7E0(short *a0, short *a1, int a2) {
+/* titleGetLevelPosLeft: a name of ours, the original name is not known */
+void titleGetLevelPosLeft(short *a0, short *a1, int a2) {
     switch (a2) {
     case 1:
         *a0 = -0x91;

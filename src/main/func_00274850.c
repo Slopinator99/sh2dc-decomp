@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* shadowSetDemoOff: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -11,11 +12,11 @@ int sh2shd_add_char_to_shadow_off_work();
 int sh2shd_off_char_obj();
 int sh2shd_off_char_all_parts();
 void sh2shd_del_jms_upper_body();
-int func_001AEFD0(float x, float lo, float hi);
+int isInRange(float x, float lo, float hi);
 float get_demo_frame(void);
 extern SubCharacter *D_003FF780;
 
-void func_00274850(s32 arg0) {
+void shadowSetDemoOff(s32 arg0) {
     f32 sp30[4];
     struct { f32 f40; u8 p44[52]; f32 f78; u8 p7c[4]; } sp40_s;
     f32 temp_f20;
@@ -222,7 +223,7 @@ void func_00274850(s32 arg0) {
         sh2shd_off_char_obj(0x106, 0, 9);
         return;
     case 0x66:
-        if (func_001AEFD0(temp_f20, 4041.0f, 4226.0f) != 0) {
+        if (isInRange(temp_f20, 4041.0f, 4226.0f) != 0) {
             sh2shd_add_char_to_shadow_off_work(0x106, 0);
             sh2shd_off_char_obj(0x106, 0, 1);
             sh2shd_off_char_obj(0x106, 0, 4);

@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G0 --as296 */
+/* sceDmaReset (libdma): named after the public Sony SDK function that does the same */
 extern volatile unsigned int *D_003B0870[];
 extern int D_003B08B0[];
-int func_002A69A0(void *, int);
-int func_002A6AF0(void *);
-int func_002A6A00(int mode)
+int dmaClearBytes(void *, int);
+int sceDmaPutEnv(void *);
+int sceDmaReset(int mode)
 {
     int old;
     int i;
@@ -23,8 +24,8 @@ int func_002A6A00(int mode)
     }
     *(volatile int *)0x1000E010 = 0xFF1F;
     *(int *)0x1000E010 = *(volatile int *)0x1000E010 & 0xFF1F0000;
-    func_002A69A0(env, 0x14);
-    func_002A6AF0(env);
+    dmaClearBytes(env, 0x14);
+    sceDmaPutEnv(env);
     if (mode == 1)
         *(volatile int *)0x1000E000 |= 1;
     return old;

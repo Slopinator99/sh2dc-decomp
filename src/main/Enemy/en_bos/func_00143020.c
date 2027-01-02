@@ -4,12 +4,12 @@
 
 int enCheckDamage();
 int enBOSCheckDamage(EnLOCAL_DATA *);
-void func_00143BA0(EnLOCAL_DATA *, int);
+void enBOSSetAnime(EnLOCAL_DATA *, int);
 void enAttackStart(EnLOCAL_DATA *);
 void enFlagSetCritical(EnLOCAL_DATA *);
 void enAttackCheck(EnLOCAL_DATA *, int);
 void enFlagResetCritical(EnLOCAL_DATA *);
-void func_001437C0(EnLOCAL_DATA *);
+void enBOSCheckGrab(EnLOCAL_DATA *);
 
 void enBOSCtrlAttack2(EnLOCAL_DATA *a0) {
     if (enCheckDamage() != 0) {
@@ -36,7 +36,7 @@ void enBOSCtrlAttack2(EnLOCAL_DATA *a0) {
 #endif
     switch (a0->slv) {
     case 0:
-        func_00143BA0(a0, 7);
+        enBOSSetAnime(a0, 7);
         enAttackStart(a0);
         enFlagSetCritical(a0);
         a0->slv++;
@@ -48,5 +48,5 @@ void enBOSCtrlAttack2(EnLOCAL_DATA *a0) {
             enFlagResetCritical(a0);
         }
     }
-    func_001437C0(a0);
+    enBOSCheckGrab(a0);
 }

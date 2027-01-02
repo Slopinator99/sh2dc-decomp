@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* _calloc_r (newlib): named after the public library source */
 #include "types.h"
 
 void *_malloc_r(void *ptr, u32 bytes); /* _malloc_r */

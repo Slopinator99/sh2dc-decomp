@@ -8,10 +8,10 @@ void *ktVif0PkBufNext(void);
 void MakeApplyClusterPacket(void *, s8 *, s32, f32);
 void ktVif0Send(void *, s32);
 void ktVif0Wait2(void);
-s8 *func_002A69D8(s32);
-void func_002A6E00(void *, s32, s32);
-s32 func_002A7278(void *, s32, s32);
-void func_002BDDA8(s8 *, s8 *, s32 *);
+s8 *sceDmaGetChan(s32);
+void sceDmaSendN(void *, s32, s32);
+s32 sceDmaSync(void *, s32, s32);
+void sceVu0AddVector(s8 *, s8 *, s32 *);
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x80];
@@ -39,10 +39,10 @@ void ApplyCluster(s8 *m, s32 *h, f32 w) {
         MakeApplyClusterPacket(d, src + i * 8, c, w);
         ktVif0Send(d, 1);
         ktVif0Wait2();
-        d = (Unk129E20 *)func_002A69D8(9);
+        d = (Unk129E20 *)sceDmaGetChan(9);
         d->x80 = 0x3000;
-        func_002A6E00(d, 0x11004000, c);
-        while (func_002A7278(d, 0, 0) != 0) {
+        sceDmaSendN(d, 0x11004000, c);
+        while (sceDmaSync(d, 0, 0) != 0) {
         }
         e = (c << 4) + (q = 0x70003000);
         while (q < e) {
@@ -51,7 +51,7 @@ void ApplyCluster(s8 *m, s32 *h, f32 w) {
             } else {
                 a = buf + ((s32 *)q)[3] * 16;
             }
-            func_002BDDA8(a, a, (s32 *)q);
+            sceVu0AddVector(a, a, (s32 *)q);
             q += 16;
         }
         i += c;

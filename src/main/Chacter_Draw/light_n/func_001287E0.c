@@ -1,5 +1,5 @@
 /* LightSetReflection (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
-int func_001281A0();
+int lightGetWork();
 int LightSetDir();
 int LightSetColor();
 int memset();
@@ -7,7 +7,7 @@ int memset();
 void LightSetReflection(int a0, int a1, int a2) {
     int r1;
     
-    r1 = func_001281A0();
+    r1 = lightGetWork();
     memset(r1, 0, 160);
     *(int *)(r1 + 0) = 4;
     LightSetDir(a0, a1);

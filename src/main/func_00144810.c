@@ -1,6 +1,7 @@
+/* enemyGetKindIndex: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 func_00144810(s32 arg0) {
+s32 enemyGetKindIndex(s32 arg0) {
     switch (arg0) {
     case 0x200:
         return 1;

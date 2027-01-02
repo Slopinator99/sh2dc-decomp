@@ -1,6 +1,6 @@
-/* type (src/Effect2/hh_class_wrapper.c, beta debug symbols, exact) */
-void func_00195750(void);
+/* effectGetLoopEnvA: a name of ours, the original name is not known */
+void loopEnvGetA(void);
 
-void func_0025B7D0(void) {
-    func_00195750();
+void effectGetLoopEnvA(void) {
+    loopEnvGetA();
 }

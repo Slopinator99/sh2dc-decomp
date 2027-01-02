@@ -1,8 +1,9 @@
+/* enSCUCheckCeilingAt: a name of ours, the original name is not known */
 #include "types.h"
 
 f32 enCheckHitEyes(s8 *, f32 *, f32 *);
 
-s32 func_00169700(s8 *arg0, register f32 *pos) {
+s32 enSCUCheckCeilingAt(s8 *arg0, register f32 *pos) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     register f32 *pa;

@@ -4,22 +4,22 @@
 #include "version.h"
 
 s32 vwGetViewPosition();
-s32 func_001AA600();
-s32 func_001AB960();
-s32 func_001ABB00();
-s32 func_001ABDB0();
+s32 shadowDrawStencilMain();
+s32 shadowCountPackets();
+s32 shadowSelectModels();
+s32 shadowDrawModels();
 void make_bg_reftag_pool_and_kick_packet_for_spot(f32);
 s32 make_chara_reftag_pool_and_kick_packet_for_point();
 s32 make_chara_reftag_pool_and_kick_packet_for_self();
 s32 make_chara_reftag_pool_and_kick_packet_for_parallel();
 s32 make_bg_reftag_pool_and_kick_packet_for_parallel();
 f32 get_spot_camera_angle(void *, void *, void *, void *);
-s32 func_001AE1E0();
+s32 shadowMakeGsPacket();
 s32 shadow_add_micro2kick_packet();
 s32 sh2shd_reset_packet_buf();
 s32 DramaDemoNumber();
-s32 func_00274850();
-s32 func_00275880();
+s32 shadowSetDemoOff();
+s32 shadowSetRoomOff();
 s32 get_map_id();
 extern s32 D_002C5EB0;
 extern s32 D_002C8AF0;
@@ -85,9 +85,9 @@ s32 sh2shd_exe_shadow(s32 arg0) {
 block_14:
     get_map_id(&sp5C, &sp58);
     if (temp_s0 != 0) {
-        func_00274850(temp_s0);
+        shadowSetDemoOff(temp_s0);
     } else {
-        func_00275880(sp5C, sp58);
+        shadowSetRoomOff(sp5C, sp58);
     }
     vwGetViewPosition(&sp40);
     if (jms_added_flag == 1) {
@@ -101,40 +101,40 @@ block_14:
             }
             temp_v0 = D_0113683C[var_a0];
             temp_f20 = get_spot_camera_angle(&sp40, temp_v0 + 0x10, temp_v0 + 0x20, temp_v0 + 0x30);
-            func_001AE1E0(&D_01137470, &D_002D4AA0);
+            shadowMakeGsPacket(&D_01137470, &D_002D4AA0);
             shadow_add_micro2kick_packet(&D_01137470, &D_01136854, &D_002C5EB0);
             make_bg_reftag_pool_and_kick_packet_for_spot(temp_f20);
         }
-        if (func_001AB960() != 0) {
-            func_001ABB00();
+        if (shadowCountPackets() != 0) {
+            shadowSelectModels();
         }
         if (D_011367E4 > 0) {
-            func_001AE1E0(&shadow_micro_frame_point, &D_002D4AA0);
+            shadowMakeGsPacket(&shadow_micro_frame_point, &D_002D4AA0);
             shadow_add_micro2kick_packet(&shadow_micro_frame_point, &D_01136854, &D_002C5EB0);
-            func_001ABDB0();
+            shadowDrawModels();
         }
         if (D_011367E8 > 0) {
-            func_001AE1E0(&D_01136BF0, &D_002D4AA0);
+            shadowMakeGsPacket(&D_01136BF0, &D_002D4AA0);
             shadow_add_micro2kick_packet(&D_01136BF0, &D_01136854, &D_002C8AF0);
             make_chara_reftag_pool_and_kick_packet_for_self();
         }
         if (D_011367EE > 0) {
-            func_001AE1E0(&D_011369D0, &D_002D4AA0);
+            shadowMakeGsPacket(&D_011369D0, &D_002D4AA0);
             shadow_add_micro2kick_packet(&D_011369D0, &D_01136854, &D_002C5EB0);
             make_chara_reftag_pool_and_kick_packet_for_point();
         }
         if (D_011367EA > 0) {
-            func_001AE1E0(&D_01136E10, &D_002D4AA0);
+            shadowMakeGsPacket(&D_01136E10, &D_002D4AA0);
             shadow_add_micro2kick_packet(&D_01136E10, &D_01136854, &D_002C8AF0);
             make_chara_reftag_pool_and_kick_packet_for_parallel();
         }
         if (D_011367EC > 0) {
-            func_001AE1E0(&D_01137030, &D_002D4AA0);
+            shadowMakeGsPacket(&D_01137030, &D_002D4AA0);
             shadow_add_micro2kick_packet(&D_01137030, &D_01136854, &D_002C8AF0);
             make_bg_reftag_pool_and_kick_packet_for_parallel();
         }
         jms_added_flag = 0;
     }
-    func_001AA600(arg0, sp5C, sp58);
+    shadowDrawStencilMain(arg0, sp5C, sp58);
     return D_01136854;
 }

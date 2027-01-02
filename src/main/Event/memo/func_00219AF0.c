@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
 /* MemoPictureLoad (src/Event/memo.c, beta debug symbols) */
-void *func_001EC130(void);
+void *gameGetReadBuffer(void);
 void FcRead(char *name, void *dst);
 int FcGetFileSize(char *name);
 extern int data_pic_etc_p_memo_tex;
@@ -45,9 +45,9 @@ void MemoPictureLoad(char *pic, char *pic2) {
         break;
     }
     if (pic != 0) {
-        FcRead(pic, func_001EC130());
+        FcRead(pic, gameGetReadBuffer());
         size = (FcGetFileSize(pic) + 0x7FF) & ~0x7FF;
-        D_011444C0 = (char *)func_001EC130() + size;
+        D_011444C0 = (char *)gameGetReadBuffer() + size;
     }
     if (pic2 != 0) {
         FcRead(pic2, D_011444C0);

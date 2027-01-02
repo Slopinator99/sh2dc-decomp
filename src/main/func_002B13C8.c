@@ -1,21 +1,22 @@
 /* CC: ee-gcc -O2 -G0 */
+/* InitTLBFunctions (kernel): named after the public Sony SDK function that does the same */
 struct Pair { int a, b; };
 extern struct Pair D_003B15D8[];
 extern char D_003B1268[];
-void func_002B13B8(int, int);
-void func_002B1360(unsigned int, void *, int);
+void tlbPatchSetSyscall(int, int);
+void tlbPatchCopy(unsigned int, void *, int);
 void FlushCache(int);
-int func_002B13A8(int);
-void func_002B13C8(void)
+int tlbPatchGetEntryAddress(int);
+void InitTLBFunctions(void)
 {
     unsigned int i;
 
-    func_002B13B8(D_003B15D8[0].a, D_003B15D8[0].b);
-    func_002B1360(0x80075000, D_003B1268, 0x328);
+    tlbPatchSetSyscall(D_003B15D8[0].a, D_003B15D8[0].b);
+    tlbPatchCopy(0x80075000, D_003B1268, 0x328);
     FlushCache(0);
     FlushCache(2);
-    func_002B13B8(D_003B15D8[1].a, D_003B15D8[1].b);
-    func_002B13B8(D_003B15D8[2].a, D_003B15D8[2].b);
+    tlbPatchSetSyscall(D_003B15D8[1].a, D_003B15D8[1].b);
+    tlbPatchSetSyscall(D_003B15D8[2].a, D_003B15D8[2].b);
     for (i = 3; i < 8; i++)
-        func_002B13B8(D_003B15D8[i].a, func_002B13A8(D_003B15D8[i].a));
+        tlbPatchSetSyscall(D_003B15D8[i].a, tlbPatchGetEntryAddress(D_003B15D8[i].a));
 }

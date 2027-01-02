@@ -20,18 +20,18 @@ void FcRead();
 void CharaDataLoadDemo();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void ScreenEffectFadeStart(s32, f32);
 s32 DramaDemoMain();
 s32 ScreenEffectFadeCheck();
 void EvSubMovieReady();
 s32 EvSubMovieStart();
 void SeStop();
-void func_19AFA0();
+void shSdBgmRequest();
 void shCharacterPlayerModelToPlayable();
 void vcReturnPreAutoCamWork();
 void CharaDataDeleteOne();
-void func_1B5400();
+void evSetEndingFlags();
 extern s32 D_127AA80;
 extern s32 D_3D33B8;
 extern s32 D_01F27350;
@@ -55,7 +55,7 @@ s32 func_01F258A0(void) {
         CharaDataLoadDemo(&D_01F27350, 0);
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ScreenEffectFadeStart(3, 0.0f);
         ScreenEffectFadeStart(4, 4.5f);
         ST(0x16);
@@ -75,7 +75,7 @@ s32 func_01F258A0(void) {
         EvSubMovieReady(&D_3D2B20, 0, 0);
         if (EvSubMovieStart(1) != 0) {
             SeStop(0x3CF0);
-            func_19AFA0(0);
+            shSdBgmRequest(0);
             ST(0x2B);
         }
         break;
@@ -88,8 +88,8 @@ s32 func_01F258A0(void) {
         CharaDataDeleteOne(0x439);
         CharaDataDeleteOne(0x10B);
         CharaAdminPlayableDisplay(0xF);
-        func_1B5400(8);
-        func_19AFA0(0x2B);
+        evSetEndingFlags(8);
+        shSdBgmRequest(0x2B);
         D_1101B88 = 0xB;
         D_1101B8C = 0;
         D_1101B90 = 0;

@@ -1,10 +1,11 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __mdiff (newlib): named after the public library source */
 #include "types.h"
 
 typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;
 struct _reent { u8 pad0[0x48]; struct _Bigint *_p5s; struct _Bigint **_freelist; };
 _Bigint *_Balloc(struct _reent *ptr, s32 k);            /* _Balloc */
-void func_002987E8(struct _reent *ptr, _Bigint *v);           /* _Bfree */
+void _Bfree(struct _reent *ptr, _Bigint *v);           /* _Bfree */
 _Bigint *__multadd(struct _reent *, _Bigint *, s32, s32); /* __multadd */
 _Bigint *__i2b(struct _reent *, s32);                 /* __i2b */
 _Bigint *__multiply(struct _reent *, _Bigint *, _Bigint *); /* __multiply */
@@ -13,7 +14,7 @@ s32 __hi0bits(u32);                                       /* __hi0bits */
 s32 __lo0bits(u32 *);                                     /* __lo0bits */
 void *func_002984B8(void *, const void *, u32);               /* memcpy */
 #define Balloc _Balloc
-#define Bfree func_002987E8
+#define Bfree _Bfree
 #define multadd __multadd
 #define i2b __i2b
 #define mult __multiply

@@ -20,16 +20,16 @@ void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);
 void SeCall(s32, f32, s32);
 void ScreenEffectFadeStart(s32, f32);
-s32 func_1D1100(s32, u64);
-s32 func_2C1C60(f32);
+s32 shPadGetTrigger(s32, u64);
+s32 fptosi(f32);
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 #define B(n) ((D_11377CC >> (n)) & 1)
 #define IN(lo, hi, v) ((v) >= (lo) && (v) < (hi))
 #define SPOT(x0, x1, z0, z1, cond, set)                                                                \
     {                                                                                                  \
-        s32 v = func_2C1C60(D_11376F0);                                                                \
+        s32 v = fptosi(D_11376F0);                                                                \
         if (IN(x0, x1, v)) {                                                                           \
-            v = func_2C1C60(D_11376E8);                                                                \
+            v = fptosi(D_11376E8);                                                                \
             if (IN(z0, z1, v)) {                                                                       \
                 if (cond) {                                                                            \
                     SeCall(0x426F, 1.0f, 0);                                                      \
@@ -74,7 +74,7 @@ void func_01F26180(void) {
         ST(4);
         ScreenEffectFadeStart(1, 0.0f);
     }
-    if (func_1D1100(0, 0x10000000000000ULL) != 0 && D_1137720 == 8) {
+    if (shPadGetTrigger(0, 0x10000000000000ULL) != 0 && D_1137720 == 8) {
         SPOT(-5, 0xF, -0x76, -0x62, !B(10) || B(11), (D_11377CC |= 0x400, D_11377CC &= ~0x800))
         SPOT(0xF, 0x23, -0x70, -0x5C, !B(11) || B(10), (D_11377CC |= 0x800, D_11377CC &= ~0x400))
         SPOT(0x23, 0x37, -0x6A, -0x56, !B(10) || !B(11), (D_11377CC |= 0x400, D_11377CC |= 0x800))

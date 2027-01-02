@@ -6,7 +6,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { SubCharacter *scp; s8 p4[0x5C]; f32 x60[4]; f32 root[12][4]; s8 p130[6]; u8 x136, x137; s8 p138[0x224]; f32 x35C; s8 p360[0x18]; f32 x378; s8 p37C[0x17]; u8 x393; s8 p394[0xEC]; f32 x480; } Maria;
 extern Maria pmaria_sub_status_flag; extern SubCharacter *D_003FF780; extern s32 D_003FF8B4;
-s32 MariaCheckJamesLook(f32 *, f32 *); s32 func_0020C1A0(f32 *, f32 *); s32 func_0020C210(f32 *, f32 *); s32 MariaCheckLook2(f32 *, f32 *);
+s32 MariaCheckJamesLook(f32 *, f32 *); s32 mariaIsSeenByPlayer(f32 *, f32 *); s32 mariaSeesPlayer(f32 *, f32 *); s32 MariaCheckLook2(f32 *, f32 *);
 static inline f32 dist3(register f32 *b, register f32 *a) {
     register f32 r;
     asm {
@@ -85,7 +85,7 @@ void MariaSetStraightRoot(SubCharacter *p) {
     case 0x29:
     case 0x47:
     case 0x48:
-        pmaria_sub_status_flag.x393 = MariaCheckJamesLook(sp0, sp1) && func_0020C1A0(sp1, sp0);
+        pmaria_sub_status_flag.x393 = MariaCheckJamesLook(sp0, sp1) && mariaIsSeenByPlayer(sp1, sp0);
         break;
     default:
         pmaria_sub_status_flag.x393 = MariaCheckJamesLook(sp0, sp1);
@@ -106,7 +106,7 @@ void MariaSetStraightRoot(SubCharacter *p) {
         case 0x48:
             for (i = 0; i < 12; i++) {
                 cpv(pmaria_sub_status_flag.root[i], ep0);
-                if (func_0020C210(sp0, ep0) && MariaCheckLook2(ep0, sp0)) {
+                if (mariaSeesPlayer(sp0, ep0) && MariaCheckLook2(ep0, sp0)) {
                     break;
                 }
             }
@@ -114,7 +114,7 @@ void MariaSetStraightRoot(SubCharacter *p) {
         default:
             for (i = 0; i < 12; i++) {
                 cpv(pmaria_sub_status_flag.root[i], ep0);
-                if (func_0020C210(sp0, ep0)) {
+                if (mariaSeesPlayer(sp0, ep0)) {
                     break;
                 }
             }

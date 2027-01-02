@@ -8,7 +8,7 @@ typedef struct { SubCharacter *x0; u8 p0[0x10]; f32 x14; s32 x18; f32 x1C; u8 p1
 typedef struct { u8 x0, x1; u8 p[10]; s8 xC, xD; u8 pp[2]; u8 x10, x11, x12, x13; } Pi; typedef struct { u8 x0, x1, x2, x3; } P3;
 extern Wk D_003FF780_; extern Pi D_003FFAAC; extern P3 D_003FFAC4; extern SubCharacter *D_003FF780;
 extern u8 D_003FFCAC, D_003FFC1B, D_003FF7E4, D_01236254, D_003FFCA9, D_003FF7F9, D_003FFCB8; extern s32 D_003FF80C; extern f32 D_003FF7D4, D_003FFC78, D_003FFC7C;
-s32 lower_flg_on(u32); void lower_st_set(s32, Wk *); void lower_flg_set(s32, Wk *); void player_flg_on(s32 *, s32); s32 actwithwep_flg_on(s32); s32 u_anime_flg_on(s32); s32 l_anime_flg_on(s32); s32 PlayerCheckTurn180(void); void PlayerCheckStraightLine(SubCharacter *, f32); s32 func_001D10A0(s32, u64); s32 PlayerSearchVIewButtonCheck(void); void func_002016B0(void);
+s32 lower_flg_on(u32); void lower_st_set(s32, Wk *); void lower_flg_set(s32, Wk *); void player_flg_on(s32 *, s32); s32 actwithwep_flg_on(s32); s32 u_anime_flg_on(s32); s32 l_anime_flg_on(s32); s32 PlayerCheckTurn180(void); void PlayerCheckStraightLine(SubCharacter *, f32); s32 shPadGetPress(s32, u64); s32 PlayerSearchVIewButtonCheck(void); void playerAddRunTime(void);
 typedef struct { u8 x0, x1; f32 x4; } P2; typedef struct { f32 x, y, z, w; } V4; extern P2 D_003FFAC4_; extern u8 D_003FFC09, D_003FFC08, D_003FF7E5, D_003FF7F0, D_003FFCA7; extern f32 D_003FFCF8, D_003FFBFC, D_003FFC00[], D_003FFD08, D_003FFD00;
 void vcGetNowCamPos(V4 *); void vcGetNowWatchPos(V4 *); s32 vcRetCamMvSmoothF(void); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
 static inline f32 absf(register f32 x) { asm { abs.s x, x } return x; }
@@ -77,10 +77,10 @@ void PlayerUpdateStatusLower2D(SubCharacter *sc) {
         if (p->x1 && D_003FFCA9 == 0 && lower_flg_on(0x10000) && (w->x536 == -1 || ((w->x70 != 0x1C && actwithwep_flg_on(8)) || (w->x70 == 0x1C && actwithwep_flg_on(0x80))))) { if (D_003FF80C == 0 || l_anime_flg_on(0x40)) { if (w->x71 != 0x10) { lower_st_set(0x10, w); lower_flg_set(0x10, w); sc->spd = 2.0f; } } return; }
         if ((p->x1 == 0 || w->x536 != -1 || D_003FFCA9) && lower_flg_on(0x800) && ((w->x70 != 0x1C && actwithwep_flg_on(4)) || (w->x70 == 0x1C && actwithwep_flg_on(0x40)))) { if (D_003FF80C == 0 || l_anime_flg_on(0x40)) { if (w->x71 != 0xB) { lower_st_set(0xB, w); lower_flg_set(0xB, w); if (sc->spd < 0.6f) sc->spd = 0.6f; } } return; }
     }
-    if (w->x8C == 0 && func_001D10A0(0, 0x200000000000000ULL) && D_003FFCAC != 8 && lower_flg_on(0x10) && !PlayerSearchVIewButtonCheck()) { if (w->x71 != 4) { lower_st_set(4, w); lower_flg_set(4, w);  } return; }
+    if (w->x8C == 0 && shPadGetPress(0, 0x200000000000000ULL) && D_003FFCAC != 8 && lower_flg_on(0x10) && !PlayerSearchVIewButtonCheck()) { if (w->x71 != 4) { lower_st_set(4, w); lower_flg_set(4, w);  } return; }
     if (lower_flg_on(0x20) && !PlayerSearchVIewButtonCheck()) { if (w->x71 != 5) { lower_st_set(5, w); lower_flg_set(5, w);  } return; }
     if (lower_flg_on(8) && !PlayerSearchVIewButtonCheck()) { if (w->x71 != 3) { lower_st_set(3, w); lower_flg_set(3, w);  } return; }
     if (lower_flg_on(1)) { if (w->x71 != 0) { lower_st_set(0, w); lower_flg_set(0, w); D_003FFCB8 = 0; D_003FF780->battle.id = 0; if (D_003FF7F9 == 0x19) D_003FFC7C = 2.0f; } return; }
-    if (!func_001D10A0(0, 0x1000000000000000ULL)) func_002016B0();
+    if (!shPadGetPress(0, 0x1000000000000000ULL)) playerAddRunTime();
     if (w->x4F0 >= 10.0f && !PlayerSearchVIewButtonCheck()) { if (w->x524) { if (lower_flg_on(4)) { if (w->x71 != 2) { lower_st_set(2, w); lower_flg_set(2, w);  } return; } } else { if (lower_flg_on(2)) { if (w->x71 != 1) { lower_st_set(1, w); lower_flg_set(1, w);  } } } }
 }

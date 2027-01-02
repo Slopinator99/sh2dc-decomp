@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* exponent (newlib): named after the public library source */
 #include "types.h"
 
 #define MAXEXP 308

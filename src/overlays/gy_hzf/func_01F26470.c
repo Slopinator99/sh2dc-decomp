@@ -7,9 +7,9 @@
 void FcRead();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 DramaDemoMain();
-void func_1BD0F0();
+void demoMainLoop();
 s32 EvSubItemGet();
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable();
@@ -30,7 +30,7 @@ s32 func_01F26470(void) {
         FcRead(&D_3D1940, b);
         CharaDataLoadDemo(&D_01F298D0, 0);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F298A0) != 0) {
@@ -38,7 +38,7 @@ s32 func_01F26470(void) {
         }
         break;
     case 9:
-        func_1BD0F0(&D_01F298A0);
+        demoMainLoop(&D_01F298A0);
         if (EvSubItemGet(V2001(0x25, 0x22), 0xF) != 0) {
             ST(0xD);
         }
@@ -48,7 +48,7 @@ s32 func_01F26470(void) {
         CharaDataDeleteOne(0x41D);
         CharaDataDeleteOne(0x41E);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         return 1;

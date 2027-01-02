@@ -1,13 +1,14 @@
 /* CFLAGS: -O1,p */
+/* Flame03_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_flame_03.h"
 #include "sh2_types.h"
 
-s32 func_00289410();
+s32 Flame03_InitParticle();
 s32 rand();
 extern s32 D_003A9750;
 
-s32 func_002892F0(HH_Object_Flame_03 *arg0, ImpactQueue_Element *arg1) {
+s32 Flame03_Initialize(HH_Object_Flame_03 *arg0, ImpactQueue_Element *arg1) {
     s32 var_v0;
     s32 temp_v1;
     u32 var_s0;
@@ -25,7 +26,7 @@ s32 func_002892F0(HH_Object_Flame_03 *arg0, ImpactQueue_Element *arg1) {
     var_s0 = 0;
     while (var_s0 < *temp_s1) {
         temp_s3 = (HH_Object_Flame_03_Particle *)((s8 *)arg0 + (var_s0 * 0x50) + 0x30);
-        func_00289410(temp_s3, temp_s1);
+        Flame03_InitParticle(temp_s3, temp_s1);
         temp_s3->Time = temp_s3->Life_Time * (0.01f * (rand() % 100));
         var_s0 += 1;
     }

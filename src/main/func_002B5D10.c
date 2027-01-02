@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegSkippedMacroblock: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -15,5 +16,5 @@ typedef struct { u32 a:8, STR:1, b:23; } Ch;
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
 extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
-#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { func_002BA038(MPEG_H); n = 0; } }
-s32 func_002B5D10(MPEG_P_ s32 pmv[2][2][2], s32 *mt, s32 *fs, s32 *ty) { s32 r = 1; MPG(b)[MPG(x810)].x13C = 1; MPG(x1B0) = 1; if (MPG(x150) == 2) pmv[0][0][0] = pmv[0][0][1] = pmv[1][0][0] = pmv[1][0][1] = 0; if (MPG(x174) == 3) *mt = 2; else { *mt = 1; fs[0] = fs[1] = MPG(x174) == 2; } if (MPG(x150) == 1) { func_002BA850(MPEG_A_ "skiped macroblock in I picure is not allowed"); r = 0; } *ty &= ~1; return r; }
+#define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(MPEG_H); n = 0; } }
+s32 mpegSkippedMacroblock(MPEG_P_ s32 pmv[2][2][2], s32 *mt, s32 *fs, s32 *ty) { s32 r = 1; MPG(b)[MPG(x810)].x13C = 1; MPG(x1B0) = 1; if (MPG(x150) == 2) pmv[0][0][0] = pmv[0][0][1] = pmv[1][0][0] = pmv[1][0][1] = 0; if (MPG(x174) == 3) *mt = 2; else { *mt = 1; fs[0] = fs[1] = MPG(x174) == 2; } if (MPG(x150) == 1) { mpegError(MPEG_A_ "skiped macroblock in I picure is not allowed"); r = 0; } *ty &= ~1; return r; }

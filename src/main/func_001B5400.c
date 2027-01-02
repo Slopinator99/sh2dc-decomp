@@ -1,3 +1,4 @@
+/* evSetEndingFlags: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -6,7 +7,7 @@ extern u8 D_012361E4;
 extern u8 D_012361E5;
 extern u8 D_01236254;
 extern u8 D_01236255;
-void func_001B5400(s32 arg0)
+void evSetEndingFlags(s32 arg0)
 {
   D_012361E4 |= arg0 & 0xFF;
 #ifndef VERSION_2001

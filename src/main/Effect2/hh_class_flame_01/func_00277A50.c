@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* Flame01_Object_Draw: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Draw (src/Effect2/hh_class_flame_01.c, beta debug symbols, exact) */
 #include "types.h"
 #include "Effect2/hh_class_flame_01.h"
@@ -38,22 +39,22 @@ typedef struct {
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
 void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(void *);
-void func_002BDDF0(void *, void *, f32);
-void func_002BDE08(f32 (*d)[4], f32 (*s)[4], u8 *t);
-void func_002BDBB8(void *, void *, void *);
-void func_0025B150(void *);
-void func_002BDE80(void *, void *);
+void sceVu0ScaleVector(void *, void *, f32);
+void sceVu0TransMatrix(f32 (*d)[4], f32 (*s)[4], u8 *t);
+void sceVu0MulMatrix(void *, void *, void *);
+void effectGetWorldScreenMatrixA(void *);
+void sceVu0FTOI0Vector(void *, void *);
 void HH_Vif1PacketBuffer_GifTag_Open(void);
 void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void);
 void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(void *, void *, void *, void *, void *, s32);
-void func_002BCCD0(_anon0 *);
+void sceVif1PkCloseGifTag(_anon0 *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
-void func_00277840(HH_Object_Flame_01_Particle *p, Flame_Initialize_Parameter *c, void *o, f32 scale);
+void Flame01_Particle_Motion(HH_Object_Flame_01_Particle *p, Flame_Initialize_Parameter *c, void *o, f32 scale);
 extern ParticleCfg D_003A5920[];
 extern f32 D_003A47E0[];
 extern u128 *D_003A5820[];
 
-u32 func_00277A50(HH_Object_Flame *pThis, ImpactQueue_Element *pElement) {
+u32 Flame01_Object_Draw(HH_Object_Flame *pThis, ImpactQueue_Element *pElement) {
     _anon0 *pPk;
     f32 *pVertex;
     u128 *pStq;
@@ -74,22 +75,22 @@ u32 func_00277A50(HH_Object_Flame *pThis, ImpactQueue_Element *pElement) {
     pPk = HH_Vif1Packet_Current_Get();
     pVertex = D_003A47E0;
     HH_ClassWrapper_WorldScreenMatrix_Get(lsm);
-    func_0025B150(clip_mat);
+    effectGetWorldScreenMatrixA(clip_mat);
     HH_Vif1PacketBuffer_GifTag_Open();
     for (i = 0; i < pCfg->Count; i++) {
         p = &pThis->Particles[i];
-        func_00277840((HH_Object_Flame_01_Particle *)p, (Flame_Initialize_Parameter *)pCfg, offset, pThis->Scale);
+        Flame01_Particle_Motion((HH_Object_Flame_01_Particle *)p, (Flame_Initialize_Parameter *)pCfg, offset, pThis->Scale);
         HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(lwm);
-        func_002BDDF0(lwm[0], lwm[0], p->Scale);
-        func_002BDDF0(lwm[1], lwm[1], p->Scale);
-        func_002BDDF0(lwm[2], lwm[2], p->Scale);
-        func_002BDE08(lwm, lwm, (u8 *)pElement + 0x10);
-        func_002BDE08(lwm, lwm, (u8 *)p);
-        func_002BDE08(lwm, lwm, (u8 *)offset);
-        func_002BDBB8(lsm_p, lsm, lwm);
-        func_002BDBB8(clip_p, clip_mat, lwm);
+        sceVu0ScaleVector(lwm[0], lwm[0], p->Scale);
+        sceVu0ScaleVector(lwm[1], lwm[1], p->Scale);
+        sceVu0ScaleVector(lwm[2], lwm[2], p->Scale);
+        sceVu0TransMatrix(lwm, lwm, (u8 *)pElement + 0x10);
+        sceVu0TransMatrix(lwm, lwm, (u8 *)p);
+        sceVu0TransMatrix(lwm, lwm, (u8 *)offset);
+        sceVu0MulMatrix(lsm_p, lsm, lwm);
+        sceVu0MulMatrix(clip_p, clip_mat, lwm);
         pStq = D_003A5820[p->Texture];
-        func_002BDE80(rgba, p->Color);
+        sceVu0FTOI0Vector(rgba, p->Color);
         HH_Vif1Packet_GeneralGifTag_GS_AD_Open();
         pPk->pCurrent[0] = *(u128 *)rgba;
         HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(xyzf, stq_dummy, lsm_p, clip_p, pVertex, 0x3F);
@@ -101,7 +102,7 @@ u32 func_00277A50(HH_Object_Flame *pThis, ImpactQueue_Element *pElement) {
         xyzf[2] += 0x320;
         pPk->pCurrent[4] = *(u128 *)xyzf;
         pPk->pCurrent += 5;
-        func_002BCCD0(pPk);
+        sceVif1PkCloseGifTag(pPk);
     }
     HH_Vif1PacketBuffer_GifTag_Close();
     return 0;

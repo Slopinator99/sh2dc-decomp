@@ -1,10 +1,11 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sdCallbackServer: a name of ours, the original name is not known */
 typedef void (*F0)(void);
 typedef void (*F2)(int, int);
 extern F0 D_003B2308, D_003B230C, D_003B2310;
 extern F2 D_003B2314, D_003B2318, D_003B231C;
 extern int D_003B2320, D_003B2324, D_003B2328;
-int func_002BDAA8(int a0, int *a1) {
+int sdCallbackServer(int a0, int *a1) {
     F0 fn;
     switch (a1[0]) {
     case 1:

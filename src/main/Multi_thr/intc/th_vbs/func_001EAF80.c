@@ -1,8 +1,8 @@
 /* ThreadVbsStart (src/Multi_thr/intc/th_vbs.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 func_001E9E10();
-s32 func_001E9E20();
+s32 shThreadCreate();
+s32 shSemaCreate();
 s32 StartThread();
 extern s32 D_0036EBF0;
 extern s32 D_0036EBF8;
@@ -12,10 +12,10 @@ s32 ThreadVbsStart(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 var_v0;
 
     if (D_0036EBF0 == -1) {
-        D_0036EBF0 = func_001E9E20(0, 0x100, 0);
+        D_0036EBF0 = shSemaCreate(0, 0x100, 0);
     }
     if ((D_0036EBF0 != -1) && (D_0036EBF8 == -1)) {
-        D_0036EBF8 = func_001E9E10(&ThreadVbs, arg0, arg1, arg2, arg3);
+        D_0036EBF8 = shThreadCreate(&ThreadVbs, arg0, arg1, arg2, arg3);
         if (D_0036EBF8 != -1) {
             StartThread(D_0036EBF8, arg4);
         }

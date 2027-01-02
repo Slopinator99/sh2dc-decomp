@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceDopen (libfileio): named after the public Sony SDK function that does the same */
 #include "types.h"
 #include "version.h"
 
@@ -9,13 +10,13 @@ struct Sd { s32 x0; void *(*func)(s32, s32, s32); s32 buf; s32 size; void *(*cfu
 struct Qd { s32 id, act; Sd *x8, *start, *end; };
 typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
 typedef struct { s32 src, dest, size, attr; } Dma;
-Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
+Pkt *sifRpcGetNextPacket(void *); Pkt *sifRpcGetPacket(void *); Pkt *sifRpcGetPacketByIndex(void *, s32); Sd *sifRpcFindServer(s32, void *);
 extern s32 D_01F1FB80[];
-struct Ent { int a, b, c, d; }; extern struct Ent D_01F20CC0[]; extern int D_003B1240, D_003B1248; struct Ent *func_002AC930(void);
-int func_002AE9B0(int x) { struct Ent *e; int r; 
+struct Ent { int a, b, c, d; }; extern struct Ent D_01F20CC0[]; extern int D_003B1240, D_003B1248; struct Ent *fsAllocIob(void);
+int sceDopen(int x) { struct Ent *e; int r; 
 #ifndef VERSION_2001
-func_002ACE38(9);
-if (D_003B1240 == 0) func_002ACF38();
-func_002ACE68();
+fsLock(9);
+if (D_003B1240 == 0) sceFsInit();
+fsUnlock();
 #endif
-e = func_002AC930(); if (e == 0) return -19; r = func_002AE268(x, 9); if (r < 0) { WaitSema(D_003B1248); e->b = 0; SignalSema(D_003B1248); return r; } { WaitSema(D_003B1248); e->a = r; r = e - D_01F20CC0; SignalSema(D_003B1248); return r; } return r; }
+e = fsAllocIob(); if (e == 0) return -19; r = fsCallWithPath(x, 9); if (r < 0) { WaitSema(D_003B1248); e->b = 0; SignalSema(D_003B1248); return r; } { WaitSema(D_003B1248); e->a = r; r = e - D_01F20CC0; SignalSema(D_003B1248); return r; } return r; }

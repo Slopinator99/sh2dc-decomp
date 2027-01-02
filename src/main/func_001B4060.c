@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* evCheckItemRoute: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 extern u8 D_01236254; extern u32 D_011377CC, D_011377BC;
-s32 func_001B4060(s32 a, s32 b, s32 c) {
+s32 evCheckItemRoute(s32 a, s32 b, s32 c) {
     switch (D_01236254) {
     case 1:
         if (a == 2 || a == 3 || a == 6) {

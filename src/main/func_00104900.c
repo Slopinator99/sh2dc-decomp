@@ -1,5 +1,6 @@
+/* clusterHideGroupD: a name of ours, the original name is not known */
 #include "version.h"
-void func_00104900(char *a0) {
+void clusterHideGroupD(char *a0) {
     *(int *)(a0 + 0x2664) = 1;
     *(int *)(a0 + 0x2574) = 1;
     *(int *)(a0 + 0x2484) = 1;

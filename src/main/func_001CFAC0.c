@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* gameOverDraw: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -9,14 +10,14 @@ void PictureDraw(void *);
 void PictureLoadImage(int, int, int, int);
 s32 spkDmaKick(void);
 void d1cSend(s32);
-s32 func_001EC130(void);
+s32 gameGetReadBuffer(void);
 s32 rand(void);
-void func_001D0040(void);
+void gameOverDrawNoise(void);
 typedef struct { f32 u0; f32 u1; f32 v0; f32 v1; f32 x0; f32 y0; f32 x1; f32 y1; s8 p20[0x14]; } Strip;
 extern Strip D_0117FB60;
 extern u8 D_0117FB90[3];
 extern Strip D_0117FBA0[6];
-s32 func_001CFAC0(void) {
+s32 gameOverDraw(void) {
     Picture pic;
     s32 i;
     s32 dy;
@@ -51,10 +52,10 @@ s32 func_001CFAC0(void) {
     case 4:
         return 1;
     }
-    func_001D0040();
-    PictureLoadImage(func_001EC130(), 0, -1, -1);
+    gameOverDrawNoise();
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero(&pic, 0x44);
-    pic.tex = func_001EC130();
+    pic.tex = gameGetReadBuffer();
     pic.x4 = -1;
     pic.x8 = -1;
     pic.flags |= 1;

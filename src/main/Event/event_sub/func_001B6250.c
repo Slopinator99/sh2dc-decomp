@@ -4,7 +4,7 @@ extern int ev_s_step;
 void ScreenEffectFadeStart(int);
 void EvSubPictureStart(void);
 void EvSubPictureDisplayOnly(void);
-void func_001B69D0(void);
+void evDrawCursorFade(void);
 void ScreenEffectFadeCheck(void);
 
 void EvSubPictureDisplayAndFadeOut(void) {
@@ -14,6 +14,6 @@ void EvSubPictureDisplayAndFadeOut(void) {
     }
     EvSubPictureStart();
     EvSubPictureDisplayOnly();
-    func_001B69D0();
+    evDrawCursorFade();
     ScreenEffectFadeCheck();
 }

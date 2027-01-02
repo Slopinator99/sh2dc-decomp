@@ -2,7 +2,7 @@
 #include "types.h"
 #include "version.h"
 
-s32 func_0027E660();
+s32 pssUnlock();
 s32 SignalSemaPss();
 s32 startDisplay();
 s32 endDisplay();
@@ -100,7 +100,7 @@ block_6:
         break;
     case 6:
 #ifndef VERSION_2001
-        if (func_0027E660(temp_a0) == 0) {
+        if (pssUnlock(temp_a0) == 0) {
             readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04);
         } else
 #endif

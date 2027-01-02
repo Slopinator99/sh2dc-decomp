@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
+/* cmdServThread: a name of ours, the original name is not known */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w; u128 q; } Qw; typedef s32 (*Fn)();
 typedef struct { s32 s0, x4, s8, xC, size; Qw *buf; s32 x18, x1C, x20, x24, x28, x2C, x30; Fn x34; s32 x38, p3C[2], st, p48[5], x5C; } T;
- void func_001E9DF0(s32); void WaitSema(s32); void func_001EA410(void *, ...);
-void func_00190120(T *t) {
+ void shSemaSignal(s32); void WaitSema(s32); void wrapPrintf(void *, ...);
+void cmdServThread(T *t) {
     s32 size = t->size;
     s32 sem;
     Qw *buf;
@@ -19,9 +20,9 @@ void func_00190120(T *t) {
     buf = t->buf;
     sem = t->x4;
     t->st = 1;
-    func_001E9DF0(t->s0);
+    shSemaSignal(t->s0);
     t->st = 2;
-    func_001E9DF0(t->s8);
+    shSemaSignal(t->s8);
     for (;;) {
         t->st = 3;
         WaitSema(t->s0);
@@ -30,7 +31,7 @@ void func_00190120(T *t) {
         if (n <= 0) {
             t->x38 = 1;
             t->st = 5;
-            func_001E9DF0(t->s0);
+            shSemaSignal(t->s0);
             t->st = 6;
             WaitSema(sem);
             t->st = 7;
@@ -48,7 +49,7 @@ void func_00190120(T *t) {
             p -= size;
         }
         t->st = 8;
-        func_001E9DF0(t->s0);
+        shSemaSignal(t->s0);
         t->st = 9;
         WaitSema(t->s8);
         if (cnt <= 0) {
@@ -115,7 +116,7 @@ void func_00190120(T *t) {
         p = t->x20;
         n -= cnt + 2;
         if (n < 0) {
-            func_001EA410("cmd_serv.c:240> CmdServ qlen(%d) error\n", n);
+            wrapPrintf("cmd_serv.c:240> CmdServ qlen(%d) error\n", n);
         }
         p += cnt + 2;
         while (p >= size) {
@@ -132,9 +133,9 @@ void func_00190120(T *t) {
         v = (v + 1) & 0x7FFFFFFF;
         t->x28 = v;
         t->x18 = v;
-        func_001E9DF0(t->s8);
+        shSemaSignal(t->s8);
         t->st = 12;
-        func_001E9DF0(t->s0);
+        shSemaSignal(t->s0);
         t->st = 13;
     }
 }

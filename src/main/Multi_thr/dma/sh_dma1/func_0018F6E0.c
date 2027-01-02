@@ -5,7 +5,7 @@
 #include "sh_vu_inline.h"
 
 extern s32 D_002DF778;
-s32 func_001E9E00(s32);
+s32 shSemaSignalI(s32);
 static inline void exitHandler(void) {
     asm {
         sync
@@ -14,7 +14,7 @@ static inline void exitHandler(void) {
 }
 
 s32 shDmaVif1Handler(s32 a) {
-    func_001E9E00(D_002DF778);
+    shSemaSignalI(D_002DF778);
     exitHandler();
     return 1;
 }

@@ -3,7 +3,7 @@
 #include "types.h"
 
 s32 fsSync();
-s32 func_001EC130();
+s32 gameGetReadBuffer();
 s32 ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck();
 s32 DataLoadMessage();
@@ -42,7 +42,7 @@ void MemoInit(void) {
         }
         D_011F1EA8 = 0;
         DataLoadMessage(3, var_a1, data_pic_etc_p_memo_tex);
-        FcRead(&D_003D2708, func_001EC130());
+        FcRead(&D_003D2708, gameGetReadBuffer());
         D_01101B90 += 1;
         D_01101B94 = 0;
         D_01101B98 = 0;

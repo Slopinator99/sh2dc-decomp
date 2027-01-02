@@ -35,7 +35,7 @@ extern u8 D_012361E0;
 extern f32 D_0120D8F0[4][4];
 extern f32 pjames_rg_anim[4][4];
 extern f32 D_0120D970[4][4];
-void func_00261AB0(void);
+void cameraGetPlayerPos(void);
 s32 vcExecCamera(void);
 void vcMakeHeroHeadPos(f32 *);
 void vcSetFirstCamWork(f32 *, f32, s32);
@@ -55,7 +55,7 @@ void vcMoveAndSetCamera(s32 demo, s32 unused, s32 a, s32 b, s32 c, s32 d, s32 e,
     f32 low;
     f32 high;
 
-    func_00261AB0();
+    cameraGetPlayerPos();
     switch (D_011019D0) {
     default:
         D_011019D0 = 0;

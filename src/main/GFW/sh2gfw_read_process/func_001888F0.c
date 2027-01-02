@@ -16,13 +16,13 @@ typedef struct
   u8 p48[8];
   s32 x50;
 } Am;
-s32 *func_002413B0(void);
+s32 *drawEnvGetCurrent(void);
 s32 sh2gfw_set_TexToTrasMan(void *, u8 *, u8 *, Am *, u16);
 s32 sh2gfw_Process_AREAtoMAN(void *d_h, Am *pAMAN, void *pATSM)
 {
   s32 tmp;
   s32 *mp;
-  mp = func_002413B0();
+  mp = drawEnvGetCurrent();
   tmp = (((*mp) & 0xFF0000) >> 12) | ((*mp) & 0xFF);
   pAMAN->h = d_h;
   pAMAN->a = ((u8 *) d_h) + pAMAN->h->x4;

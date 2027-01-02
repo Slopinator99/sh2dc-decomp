@@ -1,7 +1,8 @@
+/* bgCharaSetSlotPointer: a name of ours, the original name is not known */
 extern int D_003A8274;
 extern int D_003A8284;
 
-int func_00286270(int a0, int a1) {
+int bgCharaSetSlotPointer(int a0, int a1) {
     int v0;
     int t1;
     int t2;

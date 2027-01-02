@@ -1,1 +1,2 @@
-int func_00206EF0(void) { return 0; }
+/* enemyGetTyuCount: a name of ours, the original name is not known */
+int enemyGetTyuCount(void) { return 0; }

@@ -8,7 +8,7 @@
 s32 PlayerNowItemName(s32);
 u16 shCharacterAnimeFrameGet(void *);
 s32 shGetJamesWeaponEndPos();
-s32 func_00122820();
+s32 battleSetGunFireEffect();
 void clBattleAddQue(void *);
 f32 shAtan2(f32, f32);
 f32 shSinF(f32);
@@ -19,7 +19,7 @@ void shRotMatrixZ(void *, void *, f32);
 f32 shRandF(void);
 void SeCallPos(s32, f32 *, s32, f32);
 s32 ItemWeaponShoot(s32, s32);
-f32 func_002BDB88(void *, void *, void *);
+f32 sceVu0ApplyMatrix(void *, void *, void *);
 extern u8 D_003FFC19;
 extern u8 D_003FFCAC;
 extern u8 D_003FFCBC;
@@ -73,7 +73,7 @@ void shBattleAttackByHumanGunshotTypeB(SubCharacter *arg0, u16 arg1) {
                 sp70[0] = temp_f20 * shSinF(temp_f22);
                 temp_f20_2 = -shSinF(temp_f21);
                 sp70[1] = temp_f20_2 * shCosF(temp_f22);
-                func_002BDB88(sp70, spF0, sp70);
+                sceVu0ApplyMatrix(sp70, spF0, sp70);
                 temp_v0 = (arg1 & 0xFFFF) * 0x24;
                 sp130.x10[0] = sp90[0] + (sp70[0] * *(f32 *)((s8 *)&D_003C136C + temp_v0));
                 sp130.x10[1] = sp90[1] + (sp70[1] * *(f32 *)((s8 *)&D_003C136C + temp_v0));
@@ -89,7 +89,7 @@ void shBattleAttackByHumanGunshotTypeB(SubCharacter *arg0, u16 arg1) {
                 clBattleAddQue(&sp130);
             }
             arg0->battle.atk_result = 1;
-            func_00122820(arg0, sp90, spA0);
+            battleSetGunFireEffect(arg0, sp90, spA0);
             SeCallPos(0x2B2B, sp90, 0, 1.0f);
             ItemWeaponShoot(PlayerNowItemName(D_003FFCAC), 1);
             D_003FFCBC = 1;

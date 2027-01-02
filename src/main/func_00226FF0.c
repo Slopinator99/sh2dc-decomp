@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcRequestReadInfo: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     signed char kind; /* 0x0 */
@@ -19,9 +20,9 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 extern int D_011F3310;
-void func_00225270(int kind, signed char id, int arg);
+void mcPushJob(int kind, signed char id, int arg);
 
-void func_00226FF0(signed char id) {
+void mcRequestReadInfo(signed char id) {
     McWork *w = D_011F3300;
     int i = w->head;
     int j;
@@ -37,6 +38,6 @@ void func_00226FF0(signed char id) {
     for (j = 0; j < 99; j++) {
         D_011F3300->x2B3B1[id][j] = 1;
     }
-    func_00225270(3, id, 0);
+    mcPushJob(3, id, 0);
     D_011F3310 &= ~2;
 }

@@ -1,21 +1,22 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceMcSync (libmc): named after the public Sony SDK function that does the same */
 struct Cl { int pad[9]; int server; int pad2[10]; };
 extern struct Cl D_01F22640;
 extern int D_01F23C00[];
 extern int D_003B2090, D_003B2094;
-int func_002AC3A0(struct Cl *);
-void func_002B28C8(int);
+int sceSifCheckStatRpc(struct Cl *);
+void mcWaitHsync(int);
 void SignalSema(int);
-int func_002B2910(int mode, int *cmd, int *result)
+int sceMcSync(int mode, int *cmd, int *result)
 {
     int r;
 
     if (D_003B2090 == 0)
         return -1;
-    r = func_002AC3A0(&D_01F22640);
+    r = sceSifCheckStatRpc(&D_01F22640);
     if (mode == 0 && r != 0) {
-        while (func_002AC3A0(&D_01F22640) != 0)
-            func_002B28C8(0x3C);
+        while (sceSifCheckStatRpc(&D_01F22640) != 0)
+            mcWaitHsync(0x3C);
         r = 0;
     }
     r = (r == 0);

@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-void func_002BA118(int *p)
+/* mpegHeapSave: a name of ours, the original name is not known */
+void mpegHeapSave(int *p)
 {
     p[3] = p[2];
 }

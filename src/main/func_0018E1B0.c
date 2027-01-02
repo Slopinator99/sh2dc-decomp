@@ -1,5 +1,6 @@
-void func_0018E1D0(void);
+/* lensFlareNormalize: a name of ours, the original name is not known */
+void lensFlareNormalizeXYZ(void);
 
-void func_0018E1B0(void) {
-    func_0018E1D0();
+void lensFlareNormalize(void) {
+    lensFlareNormalizeXYZ();
 }

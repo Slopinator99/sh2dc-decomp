@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* memoSetCodeMessages: a name of ours, the original name is not known */
 /* Draws the four rank digits (dicSetStr + fontSetMes), per D_01236255 mode */
 #include "version.h"
 extern unsigned char D_01236255;
@@ -6,7 +7,7 @@ extern unsigned char msg_station[];
 int dicSetStr(char *s);
 void fontSetMes(int i, int v);
 
-void func_0021AD40(void) {
+void memoSetCodeMessages(void) {
     char buf[4];
     int i;
     int n;

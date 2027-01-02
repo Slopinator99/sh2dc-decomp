@@ -19,15 +19,15 @@ typedef struct {
     int pad34;
     int x38;            /* 0x38 */
 } GlassElem;
-int func_0024A140(GlassObj *o, GlassElem *e);       /* Object_Initialize */
-void func_0024A290(GlassObj *o, float t, GlassElem *e, Vec4 *out);
-void func_0024A310(GlassObj *o, GlassElem *e, Vec4 *p);    /* Object_Draw */
-void func_002BDDC0(Vec4 *d, Vec4 *a, Vec4 *b);     /* sub */
-void func_002BDDA8(Vec4 *d, Vec4 *a, Vec4 *b);     /* add */
-void func_002BDDD8(Vec4 *d, Vec4 *a, Vec4 *b);     /* mul */
-float func_002BDC20(Vec4 *a, Vec4 *b);             /* dot */
-void func_002BDC48(Vec4 *d, Vec4 *s);
-void func_002BDE38(Vec4 *d, Vec4 *s);              /* copy */
+int GlassPiece00_Initialize(GlassObj *o, GlassElem *e);       /* Object_Initialize */
+void GlassPiece00_CalcLocation(GlassObj *o, float t, GlassElem *e, Vec4 *out);
+void GlassPiece00_Object_Draw(GlassObj *o, GlassElem *e, Vec4 *p);    /* Object_Draw */
+void sceVu0SubVector(Vec4 *d, Vec4 *a, Vec4 *b);     /* sub */
+void sceVu0AddVector(Vec4 *d, Vec4 *a, Vec4 *b);     /* add */
+void sceVu0MulVector(Vec4 *d, Vec4 *a, Vec4 *b);     /* mul */
+float sceVu0InnerProduct(Vec4 *a, Vec4 *b);             /* dot */
+void sceVu0Normalize(Vec4 *d, Vec4 *s);
+void sceVu0CopyVector(Vec4 *d, Vec4 *s);              /* copy */
 float HH_MathWrapper_Sqrtf(float f);                      /* HH_MathWrapper_Sqrtf */
 extern Vec4 D_0039AC80;
 extern Vec4 D_0039AC90;
@@ -51,33 +51,33 @@ unsigned int HH_Class_GlassPiece_00(void *pBlock, GlassElem *pE) {
 
     switch (o->step) {
     case 0:
-        func_0024A140(o, pE);
+        GlassPiece00_Initialize(o, pE);
         o->step++;
         break;
     case 1:
         pv = &pE->pos;
         pd = &pE->vel;
-        func_0024A290(o, o->time, pE, &p);
+        GlassPiece00_CalcLocation(o, o->time, pE, &p);
         py = &p.v[1];
         if (!(*py + pv->v[1] <= 0.0f)) {
-            func_0024A290(o, o->time - 0.033333335f, pE, &q);
-            func_002BDDC0(&q, &p, &q);
-            if (!(func_002BDC20(&q, &q) <= 625.0f)) {
-                func_002BDDA8(pv, pv, &p);
+            GlassPiece00_CalcLocation(o, o->time - 0.033333335f, pE, &q);
+            sceVu0SubVector(&q, &p, &q);
+            if (!(sceVu0InnerProduct(&q, &q) <= 625.0f)) {
+                sceVu0AddVector(pv, pv, &p);
                 pv->v[1] = 0.0f;
-                func_002BDDD8(&a, &q, &D_0039AC80);
-                func_002BDC48(&b, &a);
+                sceVu0MulVector(&a, &q, &D_0039AC80);
+                sceVu0Normalize(&b, &a);
                 by = &b.v[1];
                 k = *by;
                 *by = 0.0f;
-                k /= HH_MathWrapper_Sqrtf(func_002BDC20(&b, &b));
-                func_002BDE38(&c, &o->x20);
+                k /= HH_MathWrapper_Sqrtf(sceVu0InnerProduct(&b, &b));
+                sceVu0CopyVector(&c, &o->x20);
                 c.v[1] = 0.0f;
                 c.v[3] = 0.0f;
-                pd->v[1] = k * HH_MathWrapper_Sqrtf(func_002BDC20(&c, &c));
-                func_002BDDD8(pd, pd, &D_0039AC90);
+                pd->v[1] = k * HH_MathWrapper_Sqrtf(sceVu0InnerProduct(&c, &c));
+                sceVu0MulVector(pd, pd, &D_0039AC90);
                 e = D_011F65B0;
-                func_002BDE38(&p, &e);
+                sceVu0CopyVector(&p, &e);
                 pE->x38 = 1;
                 pE->x30 += o->time;
                 o->step = 0;
@@ -86,13 +86,13 @@ unsigned int HH_Class_GlassPiece_00(void *pBlock, GlassElem *pE) {
                 o->step = 2;
             }
         }
-        func_0024A310(o, pE, &p);
+        GlassPiece00_Object_Draw(o, pE, &p);
         o->time += 0.033333335f;
         break;
     case 2:
-        func_0024A290(o, o->time, pE, &s);
+        GlassPiece00_CalcLocation(o, o->time, pE, &s);
         s.v[1] = -pE->pos.v[1];
-        func_0024A310(o, pE, &s);
+        GlassPiece00_Object_Draw(o, pE, &s);
         break;
     case 3:
     default:

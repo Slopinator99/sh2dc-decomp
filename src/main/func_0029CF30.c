@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* strtoul (newlib): named after the public library source */
 #include "types.h"
 
 s32 _strtoul_r(s32, s32, s32, s32);

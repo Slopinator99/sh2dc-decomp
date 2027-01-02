@@ -2,17 +2,17 @@
 #include "types.h"
 #include "version.h"
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void func_1B69D0();
+void evDrawCursorFade();
 void EvSubPictureFilter();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -22,7 +22,7 @@ extern volatile u32 D_11377B8;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-s32 func_1EC130();
+s32 gameGetReadBuffer();
 void FcRead();
 void EvSubPictureInit();
 s32 fsSync();
@@ -55,10 +55,10 @@ s32 func_01F25E10(void) {
     switch (temp_v1) {
     case 0:
         V2001(D_11378AC |= 0x400000, D_11378AC |= 0x2);
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         ScreenEffectFadeStart(3, 0.0f);
-        func_2794A0(0x4E21);
-        FcRead(&D_3D2CF0, func_1EC130());
+        playerRequestEventAnime(0x4E21);
+        FcRead(&D_3D2CF0, gameGetReadBuffer());
         ST(0x1B);
     case 0x1B:
 #ifndef VERSION_2001
@@ -86,7 +86,7 @@ s32 func_01F25E10(void) {
         if (any) {
             EvSubPictureFilter();
         }
-        func_1B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() == 0) {
             break;
         }
@@ -99,8 +99,8 @@ s32 func_01F25E10(void) {
     case 0x10:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_1B69D0();
-        if (func_1D1100(0, 0x30000000000000ULL) == 0) {
+        evDrawCursorFade();
+        if (shPadGetTrigger(0, 0x30000000000000ULL) == 0) {
             break;
         }
         ST(0xA);
@@ -118,8 +118,8 @@ s32 func_01F25E10(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
-        func_1B69D0();
-        if (func_1B57F0(n) == 0) {
+        evDrawCursorFade();
+        if (evMessageStep(n) == 0) {
             break;
         }
         ScreenEffectFadeStart(1, 0.0f);
@@ -143,7 +143,7 @@ s32 func_01F25E10(void) {
         layer_adr &= ~0x1000000;
         layer_adr &= ~0x2000000;
         layer_adr &= ~0x4000000;
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         return 1;
     }
     return 0;

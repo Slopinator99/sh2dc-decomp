@@ -9,8 +9,8 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void func_11FF20();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+s32 evMessageStep();
 typedef struct { __int128 v; } Q16;
 extern volatile s32 D_11377B0;
 extern s32 D_01F27F00;
@@ -24,12 +24,12 @@ extern s32 D_01F27C60;
 extern s32 D_01F27C70;
 extern s32 D_01F27B80;
 extern s32 D_01F27B90;
-void func_2794A0();
+void playerRequestEventAnime();
 void EvSubMovieReady(s32 *, s32 *, s32);
 s32 EvSubMovieStart(s32);
 s32 movieGetLastExitStatus(void);
 void EvSubMovieEnd(void);
-void func_11FEC0();
+void playerSetEventFlag2000();
 void CharaAdminPlayableDisplay();
 s32 DramaDemoMain(s32 *);
 void CharaDataDeleteOne();
@@ -52,8 +52,8 @@ s32 func_01F25500(void) {
     switch (temp_v1) {
     case 0:
         D_01F27C34 = D_01F27F00;
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         src = &D_01F27C80;
         pq = &q1;
         *pq = *src;
@@ -74,7 +74,7 @@ s32 func_01F25500(void) {
         break;
     case 0x2C:
         EvSubMovieEnd();
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         CharaAdminPlayableDisplay(0);
         ST(0x16);
     case 0x16:
@@ -89,8 +89,8 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x103);
         CharaDataDeleteOne(0x102);
         CharaDataDeleteOne(0x106);
-        func_11FEC0(PL, 0);
-        func_11FF20(PL, 0);
+        playerSetEventFlag2000(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         shCharacterPlayerModelToPlayable();
         src = &D_01F27C90;
         pq2 = &q2;

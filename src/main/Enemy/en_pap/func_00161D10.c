@@ -12,7 +12,7 @@ void spkCloseGiftag(void);
 
 extern s32 D_0058B2DC;
 extern s32 D_00E82A20;
-void func_002BDE48(void *, void *);
+void sceVu0CopyMatrix(void *, void *);
 void shSinCosV_Scale(f32 *, f32, f32);
 s8 shScreenClipI(s32 *);
 static inline void gsPush(u64 v) {
@@ -70,7 +70,7 @@ void enPAPDrawBoad(EnLOCAL_DATA *p) {
     if (!(p->scp->status & 0x10) || (D_0058B2DC & 2)) {
         return;
     }
-    func_002BDE48(m, &D_00E82A20);
+    sceVu0CopyMatrix(m, &D_00E82A20);
     r = 495.0f;
     shSinCosV_Scale(va, p->scp->rot.y, r);
     ang = 1.5707964f + p->scp->rot.y;

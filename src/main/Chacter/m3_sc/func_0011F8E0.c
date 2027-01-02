@@ -5,8 +5,8 @@ int AddFreeList();
 int shCharacterCutList();
 int shCharacterSetPlayer();
 int shCharacterGetSkeltonNum();
-int func_00127110();
-int func_001271B0();
+int clusterFreeList();
+int clusterAddCount();
 int ClusterAnimeDelete();
 int shCh_ASC_Free();
 
@@ -38,11 +38,11 @@ L0011F914:
     if (t2 != 0) goto L0011F940;
     t3 = *(short *)(s0 + 16);
     c2 = shCharacterGetSkeltonNum(t3);
-    c3 = func_001271B0(c2);
+    c3 = clusterAddCount(c2);
     goto L0011F94C;
 L0011F940:
     t4 = *(int *)(s0 + 160);
-    c4 = func_00127110(t4);
+    c4 = clusterFreeList(t4);
 L0011F94C:
     *(int *)(s0 + 640) = 0;
     t5 = *(int *)(s0 + 800);

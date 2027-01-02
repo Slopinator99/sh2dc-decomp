@@ -9,7 +9,7 @@ void sh2gfw_set_LoopDrawEnv(char *);
 void spkResetOT(void);
 void sh2gfw_Init_spkTexManage(void);
 void shDBG_font_init(void);
-void func_0013D370(void);
+void emptyStub13D4(void);
 void mfontClear(void);
 void sh2shd_reset_shadow(void);
 
@@ -23,7 +23,7 @@ void DrawLopp_Pre(void) {
     spkResetOT();
     sh2gfw_Init_spkTexManage();
     shDBG_font_init();
-    func_0013D370();
+    emptyStub13D4();
     mfontClear();
     sh2shd_reset_shadow();
 }

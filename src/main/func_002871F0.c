@@ -1,5 +1,6 @@
+/* sdIsEnabled: a name of ours, the original name is not known */
 int dbFlag();
 
-int func_002871F0(void) {
+int sdIsEnabled(void) {
     return !(dbFlag(1) != 0);
 }

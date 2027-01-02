@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __mcmp (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib __mcmp (mprec.c) */

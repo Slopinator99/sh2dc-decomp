@@ -5,8 +5,8 @@ s32 shQzero();
 s32 PictureDraw();
 s32 PictureLoadImage();
 s32 titleDrawSprite();
-void func_001CEBA0(float *, float, int);
-s32 func_001CEC40(f32, f32, f32, void *, void *, void *);
+void titleTimerStep(float *, float, int);
+s32 titleLerpColor(f32, f32, f32, void *, void *, void *);
 extern s32 D_00366870;
 extern s32 D_00366B00;
 extern s32 D_00366B10;
@@ -48,7 +48,7 @@ void titleDrawTitle(void) {
     D_0117FD82 |= 4;
     PictureDraw(&D_0117FD40);
     PictureLoadImage(D_0117FD88, 2, -1, -1);
-    func_001CEBA0(&D_00366B24, analog_data, 1);
-    func_001CEC40(D_00366B24, analog_data, 1.0f, &D_00366870, &D_00366B00, &D_00366B10);
+    titleTimerStep(&D_00366B24, analog_data, 1);
+    titleLerpColor(D_00366B24, analog_data, 1.0f, &D_00366870, &D_00366B00, &D_00366B10);
     titleDrawSprite(-0x101, -0x67, 0);
 }

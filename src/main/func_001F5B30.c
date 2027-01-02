@@ -1,3 +1,4 @@
+/* optionKeyTypeE: a name of ours, the original name is not known */
 #include "types.h"
 
 extern s32 D_011C17D0;
@@ -15,7 +16,7 @@ extern s32 D_011C1810;
 extern s32 D_011C1814;
 extern s32 D_011C1818;
 
-void func_001F5B30(void) {
+void optionKeyTypeE(void) {
     D_011C17D0 = 0x20000;
     D_011C17D4 = 0x4000;
     D_011C17D8 = 0x20004;

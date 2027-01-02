@@ -5,7 +5,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 v[8]; } V8; typedef struct { s8 p0[0xE040]; V8 xE040, xE060, xE080; u64 tex[72]; } Sb; extern Sb *D_0046FE80;
 typedef struct { f32 m[16]; } M;
 extern M D_00451750, D_00451760, dbg_font_y, D_004517E0, D_00451820, D_010F6CD0, D_00E829A0, D_00E82A20; extern f32 D_002D6B2C, D_002D6B38, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C; extern s32 D_0045186C;
-void vwGetViewPosition(M *); void func_002BDE48(M *, M *); void func_002BDCD0(M *, M *); s32 func_0012A250(void); void ModelCommonWorkFlip(void);
+void vwGetViewPosition(M *); void sceVu0CopyMatrix(M *, M *); void sceVu0InversMatrix(M *, M *); s32 modelGetFogColor(void); void ModelCommonWorkFlip(void);
 static inline f32 fa(f32 d, f32 c, f32 b, f32 a) {
     return a * b * (d - c) / (a - b);
 }
@@ -23,11 +23,11 @@ void sh2_Model_MakeMatrixParams(void) {
     Sb *old;
 
     vwGetViewPosition(&D_00451750);
-    func_002BDE48(&D_00451760, &D_010F6CD0);
-    func_002BDE48(&dbg_font_y, &D_00E829A0);
-    func_002BDE48(&D_004517E0, &D_00E82A20);
-    func_002BDCD0(&D_00451820, &D_00451760);
-    D_0045186C = func_0012A250();
+    sceVu0CopyMatrix(&D_00451760, &D_010F6CD0);
+    sceVu0CopyMatrix(&dbg_font_y, &D_00E829A0);
+    sceVu0CopyMatrix(&D_004517E0, &D_00E82A20);
+    sceVu0InversMatrix(&D_00451820, &D_00451760);
+    D_0045186C = modelGetFogColor();
     ftmp[0] = 1.0f / (farz - nearz);
     {
         f32 *p = D_0046FE80->xE040.v;

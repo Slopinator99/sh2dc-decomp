@@ -4,15 +4,15 @@
 
 s32 fontClear();
 s32 fsSync();
-s32 func_001D10A0();
+s32 shPadGetPress();
 s32 itemmainmain();
 s32 item_main_setup();
 s32 examine_main();
-s32 func_001EA6A0();
-s32 func_001EA710();
+s32 itemReadPictures();
+s32 itemLoadFontPicture();
 void ScreenEffectFadeStart(int type, float time);
 s32 DataLoadMessage();
-s32 func_00225780();
+s32 mcClearActiveFlag();
 s32 SetSavePointName();
 typedef struct { s32 f0; s32 f4; s32 mode; s32 step; s32 s0; s32 s1; s32 s2; s32 s3; } EvStep;
 extern EvStep db_watch_point;
@@ -31,8 +31,8 @@ s32 itemmain(void) {
         db_watch_point.s2 = 0;
         db_watch_point.s3 = 0;
     }
-    if ((func_001D10A0(0, 0x02200200) != 0) && (func_001D10A0(0, 0x10) < 0x60) && (func_001D10A0(0, 0x40) < 0x60) && (func_001D10A0(0, 0x20000) != 0) && (func_001D10A0(0, 0x80000) != 0) && (func_001D10A0(0, 2) != 0) && (func_001D10A0(0, 0x8000) != 0)) {
-        func_00225780();
+    if ((shPadGetPress(0, 0x02200200) != 0) && (shPadGetPress(0, 0x10) < 0x60) && (shPadGetPress(0, 0x40) < 0x60) && (shPadGetPress(0, 0x20000) != 0) && (shPadGetPress(0, 0x80000) != 0) && (shPadGetPress(0, 2) != 0) && (shPadGetPress(0, 0x8000) != 0)) {
+        mcClearActiveFlag();
         SetSavePointName(0);
         db_watch_point.mode = 9;
         db_watch_point.step = 0;
@@ -45,7 +45,7 @@ s32 itemmain(void) {
     switch (D_01180A70) {
     case 0:
         item_main_setup(1);
-        func_001EA6A0();
+        itemReadPictures();
         DataLoadMessage(1);
         DataLoadMessage(0);
         D_01180A70 += 1;
@@ -58,7 +58,7 @@ s32 itemmain(void) {
         }
         break;
     case 2:
-        func_001EA710();
+        itemLoadFontPicture();
         fontClear();
         itemmainmain();
         break;

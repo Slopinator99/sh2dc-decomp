@@ -1,3 +1,4 @@
+/* enNSESetAnimeForce: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct E {
     unsigned short h;
@@ -9,7 +10,7 @@ extern E D_002D3890[];
 void enAnimeSet(int, int, int);
 void enNSESetMoveCount(int);
 
-void func_0015E1D0(int a0, int a1) {
+void enNSESetAnimeForce(int a0, int a1) {
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
     if (a1 >= 0)
 #endif

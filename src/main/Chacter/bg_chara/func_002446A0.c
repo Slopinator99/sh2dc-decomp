@@ -3,7 +3,7 @@ extern char d[];
 int sh2gfw_ModelDrawInit_for_BackgroundLoad();
 int shCharacter_Manage_GetCharacterList();
 int shCharacter_Manage_SetDataAdresss();
-int func_002997E8();
+int puts();
 
 void init(int a0, int a1) {
     int s0;
@@ -24,7 +24,7 @@ L002446E8:
     if (t1 != s1) goto L00244718;
     c3 = shCharacter_Manage_SetDataAdresss(s0);
     if (c3 != 0) goto L00244718;
-    c4 = func_002997E8(d);
+    c4 = puts(d);
 L00244718:
     t2 = *(int *)(s0 + 476);
     s0 = t2;

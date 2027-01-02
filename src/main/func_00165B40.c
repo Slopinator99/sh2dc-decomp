@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* enSCUStartMove: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-extern s32 D_0058B2DC; void func_001697E0(EnLOCAL_DATA *, s32); void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagResetRotFloorJust(EnLOCAL_DATA *); 
+extern s32 D_0058B2DC; void enSCUSetAnime(EnLOCAL_DATA *, s32); void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagResetRotFloorJust(EnLOCAL_DATA *); 
 #pragma global_optimizer off
-void func_00165B40(EnLOCAL_DATA *e) { e->kind2 = 1; if (e->sslv != -1) { if (e->sslv & 8) { func_001697E0(e, 0x1A); e->mlv = 5; e->slv = 0; } else if (e->sslv & 0x10) { 
+void enSCUStartMove(EnLOCAL_DATA *e) { e->kind2 = 1; if (e->sslv != -1) { if (e->sslv & 8) { enSCUSetAnime(e, 0x1A); e->mlv = 5; e->slv = 0; } else if (e->sslv & 0x10) { 
 #ifdef VERSION_2001
  { f32 fa = 225.0f; f32 fc = 100.0f; f32 fb = 200.0f; f32 fd = 200.0f; enSetSize(e, fa, fb, fc, fd); }
 #else

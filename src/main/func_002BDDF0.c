@@ -1,5 +1,6 @@
+/* sceVu0ScaleVector (libvu0): named after the public Sony SDK function that does the same */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_002BDDF0(void) {
+asm void sceVu0ScaleVector(void) {
     lqc2 $vf4, 0x0($a1)
     mfc1 $t0, $f12
     qmtc2.ni $t0, $vf5

@@ -8,7 +8,7 @@
 #define SET_ALPHA(p, n) (p).a = (n); (p).x30 = 0; (p).x31 = 1; (p).x32 = 0; (p).x33 = 1; (p).x34 = 0x80; (p).flags |= 0x20
 void shQzero(void *, s32);
 void EvSubPictureStart(void);
-void func_1B69D0(void);
+void evDrawCursorFade(void);
 void PictureDraw(Picture *);
 void PictureLoadImage(s32, s32, s32, s32);
 f32 shSinF(f32);
@@ -49,5 +49,5 @@ void func_01F262C0(void) {
     p.pos[1][1] = vuFtoi4(D_01F27528 + 33.0f * D_01F27520);
     p.flags |= 2;
     PictureDraw(&p);
-    func_1B69D0();
+    evDrawCursorFade();
 }

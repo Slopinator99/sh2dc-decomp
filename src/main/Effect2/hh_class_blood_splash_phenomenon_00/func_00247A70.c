@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* BloodSplashPhenomenon00_Object_Initialize: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Initialize (src/Effect2/hh_class_blood_splash_phenomenon_00.c, beta debug symbols) */
 typedef struct {
     char pad00[0x14];
@@ -26,15 +27,15 @@ typedef struct {
     int pad34;
     SplashSrc *src;     /* 0x38 */
 } SplashDesc;
-float func_002BDC20(float *a, float *b);
+float sceVu0InnerProduct(float *a, float *b);
 float HH_MathWrapper_Sqrtf(float x);           /* HH_MathWrapper_Sqrtf */
 float asinf(float x);
-void func_002BDE38(float *dst, float *src);
-void func_002BDC48(float *dst, float *src);
+void sceVu0CopyVector(float *dst, float *src);
+void sceVu0Normalize(float *dst, float *src);
 extern float D_0039AA00[];
 extern float D_0039A9F0[];
 
-int func_00247A70(SplashWork *w, SplashDesc *d) {
+int BloodSplashPhenomenon00_Object_Initialize(SplashWork *w, SplashDesc *d) {
     float *dir;
     float a;
     float len;
@@ -48,7 +49,7 @@ int func_00247A70(SplashWork *w, SplashDesc *d) {
     w->x40 = 0;
     w->x42 = 0;
     dir = d->dir;
-    len = HH_MathWrapper_Sqrtf(func_002BDC20(dir, dir));
+    len = HH_MathWrapper_Sqrtf(sceVu0InnerProduct(dir, dir));
     w->x34 = len;
     w->x18 = asinf(dir[1] / len);
     t = 4.0f * w->x18;
@@ -59,11 +60,11 @@ int func_00247A70(SplashWork *w, SplashDesc *d) {
     }
     w->x20 = 0.95f * w->x18;
     w->x24 = 0.39269909f;
-    func_002BDE38(tmp, dir);
+    sceVu0CopyVector(tmp, dir);
     tmp[1] = 0.0f;
-    func_002BDC48(tmp, tmp);
-    a = func_002BDC20(tmp, D_0039AA00);
-    c = func_002BDC20(tmp, D_0039A9F0);
+    sceVu0Normalize(tmp, tmp);
+    a = sceVu0InnerProduct(tmp, D_0039AA00);
+    c = sceVu0InnerProduct(tmp, D_0039A9F0);
     w->x30 = a;
     if (c < 1.5707964f) {
         w->x30 = -w->x30;

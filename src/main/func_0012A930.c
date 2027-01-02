@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* modelDrawCharacter: a name of ours, the original name is not known */
 /* */
 /* CFLAGS: -O2,p */
 #include "types.h"
@@ -7,17 +8,17 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p[0x18]; void *unk18; s8 p1C[0x2F4]; void *unk310; } A; typedef struct { s8 p[0x4C]; s32 unk4C; } B;
 extern SubCharacter *D_0064FD94; extern s32 D_0045186C; extern volatile u32 D_10000000;
-void ModelCommonWorkFlip(void); s32 func_0012A250(void); void Model3UpdateMatrices(B *, void *, void *, void *); void sh2_Model3UpdateTextures(B *); void Model3UpdateEnvelopeMatrices(B *, void *); void Model3UpdateLightEnv(B *, void *); void Model3UpdateGlobalAmbient(void);
-void *Model3WorkClusterWeights(void *); void func_00128100(void *, void *); void Model3UpdateClusters(B *, void *); void Exec_ModelDraw_OVFunc(A *); void Model3DrawVu1Parts(B *, void *); void sh2gfw_Init_CharacterOT(void); void Model3DrawVu0Parts(B *, void *);
-s32 CharacterOt_IsEmpty(void); void sh2_Model_DummySyncOT(void); void sh2gfw_set_d1cid(void); void func_0012A730(void); void CharacterOt_ExecPre(void); void CharacterOt_ExecPost(void);
-void func_0012A930(A *a_, B *b_, void *c_, void *d_) { A *a; void *d; B *b; void *c; b = b_; d = d_; c = c_; a = a_; {
+void ModelCommonWorkFlip(void); s32 modelGetFogColor(void); void Model3UpdateMatrices(B *, void *, void *, void *); void sh2_Model3UpdateTextures(B *); void Model3UpdateEnvelopeMatrices(B *, void *); void Model3UpdateLightEnv(B *, void *); void Model3UpdateGlobalAmbient(void);
+void *Model3WorkClusterWeights(void *); void modelSetLightParam(void *, void *); void Model3UpdateClusters(B *, void *); void Exec_ModelDraw_OVFunc(A *); void Model3DrawVu1Parts(B *, void *); void sh2gfw_Init_CharacterOT(void); void Model3DrawVu0Parts(B *, void *);
+s32 CharacterOt_IsEmpty(void); void sh2_Model_DummySyncOT(void); void sh2gfw_set_d1cid(void); void modelSetLightTableForNight(void); void CharacterOt_ExecPre(void); void CharacterOt_ExecPost(void);
+void modelDrawCharacter(A *a_, B *b_, void *c_, void *d_) { A *a; void *d; B *b; void *c; b = b_; d = d_; c = c_; a = a_; {
     void *t;
     D_10000000;
     ModelCommonWorkFlip();
     if (D_0064FD94->kind == 0x517) {
         D_0045186C = 0;
     } else {
-        D_0045186C = func_0012A250();
+        D_0045186C = modelGetFogColor();
     }
     t = a->unk18;
     Model3UpdateMatrices(b, c, d, t);
@@ -26,7 +27,7 @@ void func_0012A930(A *a_, B *b_, void *c_, void *d_) { A *a; void *d; B *b; void
     Model3UpdateLightEnv(b, c);
     Model3UpdateGlobalAmbient();
     if (b->unk4C) {
-        func_00128100(a->unk310, Model3WorkClusterWeights(c));
+        modelSetLightParam(a->unk310, Model3WorkClusterWeights(c));
     }
     Model3UpdateClusters(b, c);
     Exec_ModelDraw_OVFunc(a);
@@ -37,7 +38,7 @@ void func_0012A930(A *a_, B *b_, void *c_, void *d_) { A *a; void *d; B *b; void
         sh2_Model_DummySyncOT();
         sh2gfw_set_d1cid();
     } else {
-        func_0012A730();
+        modelSetLightTableForNight();
         CharacterOt_ExecPre();
         CharacterOt_ExecPost();
         sh2gfw_set_d1cid();

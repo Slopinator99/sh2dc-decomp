@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* enemyGetFloorLimit: a name of ours, the original name is not known */
 /* NON_MATCHING: masked score 4 (was 24); switch labels reversed; li v0,1 scheduled after c.lt.s in the original */
 #include "types.h"
 #include "enemy_work.h"
@@ -6,7 +7,7 @@
 
 s32 RoomName(s32, f32, f32);
 
-s32 func_00144B00(EnLOCAL_DATA *arg0) {
+s32 enemyGetFloorLimit(EnLOCAL_DATA *arg0) {
     f32 var_f20;
     s32 temp_v0_2;
     s32 var_v0;

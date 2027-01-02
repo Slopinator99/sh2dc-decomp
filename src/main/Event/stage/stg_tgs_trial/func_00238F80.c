@@ -2,15 +2,15 @@
 #include "version.h"
 #pragma fast_fptosi on
 /* EvProgBoxWithKey (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int func_0011FF20();
+int playerSetEventFlag4000();
 int EvSubFileLoadAndFadeOut();
 int EvSubPictureStart();
 int EvSubPictureDisplayOnly();
 int EvSubPictureFilter();
-int func_001B69D0();
-int func_001B6D00();
-int func_001D1100();
-int func_001B57F0();
+int evDrawCursorFade();
+int evMoveCursor();
+int shPadGetTrigger();
+int evMessageStep();
 int EvSubItemUse0();
 int EvSubItemGet();
 int ScreenEffectFadeCheck();
@@ -45,7 +45,7 @@ int EvProgBoxWithKey(void) {
         } else {
             D_011F52F0 = 1.0f;
         }
-        func_0011FF20(D_003FF780, 1);
+        playerSetEventFlag4000(D_003FF780, 1);
         D_011376E8 = 0.0f;
         D_011376F0 = 0.0f;
         ST(2);
@@ -65,7 +65,7 @@ int EvProgBoxWithKey(void) {
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
         EvProgBoxWithKeyLayer();
-        func_001B69D0();
+        evDrawCursorFade();
         if (EvSubItemUse0(V2001(0x23, 0x20), 0x17, 0, 0, 0, 0) != 0) {
             D_011377C8 |= 2;
             if ((D_011377C8 >> 5) & 1) {
@@ -80,8 +80,8 @@ int EvProgBoxWithKey(void) {
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
         EvProgBoxWithKeyLayer();
-        func_001B69D0();
-        if (func_001B57F0(10) != 0) {
+        evDrawCursorFade();
+        if (evMessageStep(10) != 0) {
             D_011376F0 = 0.0f;
             D_011376E8 = 0.0f;
             ST(7);
@@ -92,14 +92,14 @@ int EvProgBoxWithKey(void) {
         EvSubPictureDisplayOnly();
         EvProgBoxWithKeyLayer();
         EvProgBoxWithKeyCursor();
-        func_001B6D00(0);
-        func_001B69D0();
+        evMoveCursor(0);
+        evDrawCursorFade();
         if (D_01137C38[0] == D_01137C3C[0] && D_01137C38[1] == D_01137C3C[1] &&
             D_01137C38[2] == D_01137C3C[2] && D_01137C38[3] == D_01137C3C[3]) {
             D_011377C8 |= 0x20;
             SeCall(0x4A46, 0, 1.0f);
             ST(14);
-        } else if (func_001D1100(0, 0x20000000000000LL) != 0) {
+        } else if (shPadGetTrigger(0, 0x20000000000000LL) != 0) {
             ST(4);
         }
         break;
@@ -107,8 +107,8 @@ int EvProgBoxWithKey(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvProgBoxWithKeyLayer();
-        func_001B6D00(0);
-        func_001B69D0();
+        evMoveCursor(0);
+        evDrawCursorFade();
         D_011F52F0 -= 0.5f * shGetDT();
         if (D_011F52F0 <= 0.0f) {
             if ((D_011377C8 >> 1) & 1) {
@@ -121,8 +121,8 @@ int EvProgBoxWithKey(void) {
     case 16:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        func_001B69D0();
-        if (func_001D1100(0, 0x10000000000000LL) != 0 || func_001D1100(0, 0x20000000000000LL) != 0) {
+        evDrawCursorFade();
+        if (shPadGetTrigger(0, 0x10000000000000LL) != 0 || shPadGetTrigger(0, 0x20000000000000LL) != 0) {
             ST(4);
         }
         break;
@@ -136,8 +136,8 @@ int EvProgBoxWithKey(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvProgBoxWithKeyOpen(0x80);
-        func_001B69D0();
-        if (func_001D1100(0, 0x10000000000000LL) != 0 || func_001D1100(0, 0x20000000000000LL) != 0) {
+        evDrawCursorFade();
+        if (shPadGetTrigger(0, 0x10000000000000LL) != 0 || shPadGetTrigger(0, 0x20000000000000LL) != 0) {
             ST(17);
         }
         break;
@@ -146,8 +146,8 @@ int EvProgBoxWithKey(void) {
         EvSubPictureDisplayOnly();
         EvProgBoxWithKeyOpen(0x80);
         EvSubPictureFilter();
-        func_001B69D0();
-        if (func_001B57F0(7) != 0) {
+        evDrawCursorFade();
+        if (evMessageStep(7) != 0) {
             ST(8);
         }
         break;
@@ -165,13 +165,13 @@ int EvProgBoxWithKey(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvProgBoxWithKeyOpen(0x80 - (int)(128.0f * D_01137700 / 2.0f));
-        func_001B69D0();
+        evDrawCursorFade();
         break;
     case 18:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
-        func_001B69D0();
+        evDrawCursorFade();
         if (EvSubItemGet(V2001(0x35, 0x32), 0x18) != 0) {
             ST(4);
             D_011377C4 |= 0x800;
@@ -183,13 +183,13 @@ int EvProgBoxWithKey(void) {
         if (!((D_011377C4 >> 11) & 1) && !((D_011377C8 >> 5) & 1)) {
             EvProgBoxWithKeyLayer();
         }
-        func_001B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() != 0) {
             ST(13);
         }
         break;
     case 13:
-        func_0011FF20(D_003FF780, 0);
+        playerSetEventFlag4000(D_003FF780, 0);
         D_011377C8 &= ~4;
         return 1;
     }

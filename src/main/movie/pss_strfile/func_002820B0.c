@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 fsSync();
-s32 func_0025DA40();
+s32 fcReadPartMerged();
 extern s32 isStrFileInit;
 extern s32 D_003A7E8C;
 extern s32 D_003A7E90;
@@ -18,7 +18,7 @@ s32 strFileRead(s32 arg0, s32 arg1) {
         }
         var_s0 = arg1;
         do {
-            temp_v0 = func_0025DA40(isStrFileInit, arg0, D_003A7E90, arg1);
+            temp_v0 = fcReadPartMerged(isStrFileInit, arg0, D_003A7E90, arg1);
         } while (temp_v0 == -1);
         fsSync(0, temp_v0);
         D_003A7E90 += arg1;

@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* mapGetLightFade: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern f32 D_003A7EF0, D_003A7EF4, D_003A7EF8, D_003A7EFC; extern u32 D_011377FC, D_01137C60; s32 *func_002413B0(void);
-f32 func_00283FD0(void) {
-    switch (*func_002413B0()) {
+extern f32 D_003A7EF0, D_003A7EF4, D_003A7EF8, D_003A7EFC; extern u32 D_011377FC, D_01137C60; s32 *drawEnvGetCurrent(void);
+f32 mapGetLightFade(void) {
+    switch (*drawEnvGetCurrent()) {
     case 0xA003D: case 0xA007D: case 0xA0091: case 0xA00E6: case 0x60005: case 0xC005B: case 0xD0015: case 0xD0049:
         return 0.0f;
     case 0xA0001: case 0xA0045: case 0xA0085: case 0xA00CA: case 0xA00D6: case 0xD0019:

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+/* itemDrawSmallChar: a name of ours, the original name is not known */
 /* KR CFLAGS: -O2,p */
 /* E01 CFLAGS: -O2,p */
 #include "types.h"
@@ -17,7 +18,7 @@ extern Picture D_01181290;
 /* an earlier double user of the original file; dropped after compiling (mwcc_post.py) */
 static double tu_context(double a, double b) { return a + b; }
 #endif
-void func_001EA7E0(s32 id, s32 x, s32 y, s32 col, s32 arg4, f32 scale) {
+void itemDrawSmallChar(s32 id, s32 x, s32 y, s32 col, s32 arg4, f32 scale) {
     s32 i;
     s32 h;
 

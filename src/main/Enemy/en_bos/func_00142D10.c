@@ -8,13 +8,13 @@
 
 void enBOSResetSpeed(void *);
 s32 enBOSCheckDamage(void *);
-void func_00143BA0(void *, s32);
+void enBOSSetAnime(void *, s32);
 void enResetDamage(void *);
 void enAttackStart(void *);
 void enAttackCheck(void *, u8);
 void enAttackCheckHug(void *, s32);
 s32 enCheckHuggedPlayer(void);
-f32 * func_00145A10(void *);
+f32 * enemyGetTargetPos(void *);
 float enGetPlayerAngle(void *);
 s32 enCheckDeadPlayer(void);
 void enFlagSetCritical(void *);
@@ -45,7 +45,7 @@ void enBOSCtrlAttack(EnLOCAL_DATA *arg0) {
     temp_a0 = arg0->slv;
     switch (temp_a0) {
     case 0:
-        func_00143BA0(arg0, 2);
+        enBOSSetAnime(arg0, 2);
         enAttackStart(arg0);
         arg0->flag |= 0x8000;
         enFlagSetCritical(arg0);
@@ -54,18 +54,18 @@ void enBOSCtrlAttack(EnLOCAL_DATA *arg0) {
         return;
     case 1:
         shSinCosV_Scale(sp20, enGetPlayerAngle(arg0), 550.0f);
-        vuAdd(sp20, (s8 *)(func_00145A10(arg0)), sp20);
+        vuAdd(sp20, (s8 *)(enemyGetTargetPos(arg0)), sp20);
         vuSub((s8 *)(s8 *)&arg0->vec, sp20, (s8 *)(s8 *)&arg0->scp->pos);
         (*(s32 *)&arg0->vec[3]) = 0;
         (*(s32 *)&arg0->vec[1]) = 0;
         enAttackCheck(arg0, V2001(0x41, 0x3B));
         if (arg0->anim_n == -1) {
             if (arg0->flag & 4) {
-                func_00143BA0(arg0, 6);
+                enBOSSetAnime(arg0, 6);
                 arg0->slv = 4;
                 return;
             }
-            func_00143BA0(arg0, 3);
+            enBOSSetAnime(arg0, 3);
             enAttackStart(arg0);
             arg0->slv += 1;
             return;
@@ -73,7 +73,7 @@ void enBOSCtrlAttack(EnLOCAL_DATA *arg0) {
         break;
     case 2:
         if (arg0->anim_n == -1) {
-            func_00143BA0(arg0, 4);
+            enBOSSetAnime(arg0, 4);
             arg0->flag &= 0xFFFF7FFF;
             arg0->slv += 1;
             return;
@@ -82,7 +82,7 @@ void enBOSCtrlAttack(EnLOCAL_DATA *arg0) {
     case 3:
         enAttackCheckHug(arg0, V2001(0x42, 0x3C));
         if ((enCheckHuggedPlayer() == 0) || (enCheckDeadPlayer() != 0)) {
-            func_00143BA0(arg0, 5);
+            enBOSSetAnime(arg0, 5);
             arg0->slv += 1;
             return;
         }

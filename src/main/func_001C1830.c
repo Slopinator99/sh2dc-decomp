@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* fontSetColorTable: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -8,7 +9,7 @@ extern Tab D_002E4790;
 extern s32 D_0116904C;
 extern s32 D_01169050;
 
-void func_001C1830(s32 arg0) {
+void fontSetColorTable(s32 arg0) {
     Tab t = D_002E4790;
 
     D_0116904C = t.p[arg0].a;

@@ -44,7 +44,7 @@ void enFlagSetCritical();
 void enFlagResetCritical();
 void enMoveAngleToPlayer(EnLOCAL_DATA* dp, float delta);
 void enSCUCtrlAttack();
-void func_001698E0();
+void enSCUSetAnimeForce();
 void enSCUAutoRecovery();
 float enSCUGetRepertAttackProbability(void);
 float enSCUGetAttackSpeed(EnLOCAL_DATA* dp);
@@ -54,8 +54,8 @@ void enSCUSoundLife();
 float shRandF(void);
 extern char d[];
 extern unsigned char pad[32][2];
-s32 func_001693A0();
-f32 func_00169FA0();
+s32 enSCUUpdateSight();
+f32 enSCUGetAttackRate();
 
 void enSCUCtrlAttack(EnLOCAL_DATA *dp) {
     f32 temp_f20;
@@ -71,8 +71,8 @@ void enSCUCtrlAttack(EnLOCAL_DATA *dp) {
     switch (temp_v1) {
     case 0:
         temp_f20 = shRandF();
-        if (temp_f20 < func_00169FA0(dp)) {
-            func_001698E0(dp, 3);
+        if (temp_f20 < enSCUGetAttackRate(dp)) {
+            enSCUSetAnimeForce(dp, 3);
             enSCUGetAttackSpeed(dp);
             enFlagSetCritical(dp);
             enAttackStart(dp);
@@ -82,7 +82,7 @@ void enSCUCtrlAttack(EnLOCAL_DATA *dp) {
                 enSCUSetMoveCount(dp);
                 dp->anim_n = 0;
             } else {
-                func_001698E0(dp, 2);
+                enSCUSetAnimeForce(dp, 2);
             }
             dp->slv = 2;
         }
@@ -93,7 +93,7 @@ void enSCUCtrlAttack(EnLOCAL_DATA *dp) {
         if (dp->anim_n == -1) {
             enFlagResetCritical(dp);
             temp_f20_2 = shRandF();
-            if ((temp_f20_2 < enSCUGetRepertAttackProbability()) && (func_001693A0(dp) == 3)) {
+            if ((temp_f20_2 < enSCUGetRepertAttackProbability()) && (enSCUUpdateSight(dp) == 3)) {
                 dp->slv = 0;
             } else if (dp->sslv & 2) {
                 if ((enGetPlayerDistance(dp) < 750.0f) && (enGetMode() > 0)) {

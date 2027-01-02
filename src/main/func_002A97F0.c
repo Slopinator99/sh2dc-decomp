@@ -1,5 +1,6 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_002A97F0(void)
+/* getpid (libc-glue): named after the public library source */
+int getpid(void)
 {
     return 1;
 }

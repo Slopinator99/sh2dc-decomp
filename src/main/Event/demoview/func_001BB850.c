@@ -80,10 +80,10 @@ f32 DramaDemoFade(void);
 s32 DramaDemoNumber(void);
 void fontClear(void);
 void fontMessageNum(s32 *, u16);
-void func_00183D20(s32, f32 *, f32 *, f32, f32);
-void func_00279C90(SubCharacter *);
+void drawSetLightPos(s32, f32 *, f32 *, f32, f32);
+void charaDramaAnimeExec(SubCharacter *);
 void *func_002984B8(void *, void *, u32);
-s32 func_002C1C60(f32);
+s32 fptosi(f32);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 void sh2gfw_Set_SpotLight(f32 *, f32 *, f32 *, f32, f32, f32, s32);
 f32 shGetDT(void);
@@ -133,8 +133,8 @@ s32 DdsPlay(Demo *o) {
     f32 z;
 
     DramaDemoFade();
-    prev = func_002C1C60(PREV.time);
-    if (func_002C1C60(D_01144FB0) > prev) {
+    prev = fptosi(PREV.time);
+    if (fptosi(D_01144FB0) > prev) {
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
         s32 step;
         s32 done;
@@ -198,7 +198,7 @@ s32 DdsPlay(Demo *o) {
         if (D_01144FB8 & 1) {
             for (i = 0; i < D_01144520; i++) {
                 if (D_01144550[i]->kind == 0x100 || D_01144550[i]->kind == 0x101 || D_01144550[i]->kind == 0x102 || D_01144550[i]->kind == 0x103) {
-                    func_00279C90(D_01144550[i]);
+                    charaDramaAnimeExec(D_01144550[i]);
                 }
             }
             D_01144FB8 &= ~1;
@@ -296,7 +296,7 @@ s32 DdsPlay(Demo *o) {
             }
             x = MIX(light[i].x40);
             y = MIX(light[i].x44);
-            func_00183D20(n, a, color, x, y);
+            drawSetLightPos(n, a, color, x, y);
         }
         i++;
     }
@@ -340,7 +340,7 @@ s32 DdsPlay(Demo *o) {
     }
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
     if ((D_01144FB8 >> 10) & 1) {
-        func_00279C90(D_011444D8);
+        charaDramaAnimeExec(D_011444D8);
         D_01144FB8 &= ~0x400;
     }
 #endif

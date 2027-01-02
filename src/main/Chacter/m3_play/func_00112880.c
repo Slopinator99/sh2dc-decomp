@@ -2,9 +2,9 @@
 #include "types.h"
 
 #define NULL ((void *)0)
-s8 func_00125F10();
+s8 targetCountFlagged();
 s8 shBattleCheckTargetChara();
-s32 func_001264F0();
+s32 targetFindInFront();
 s32 shBattleGetTargetChara();
 s32 shBattleGetNearDeadlyTargetEnemy();
 extern s32 D_003FF780;
@@ -23,10 +23,10 @@ typedef struct {
 } Unk112880;
 void PlayerGetTargetInfo(void) {
     D_003FFCA5 = shBattleCheckTargetChara(D_003FF780);
-    D_003FFCA4 = func_00125F10();
+    D_003FFCA4 = targetCountFlagged();
     D_003FFC68 = shBattleGetTargetChara(D_003FF780, 0);
     if (D_01236254 < 2) {
-        D_003FFC6C = func_001264F0(D_003FF780);
+        D_003FFC6C = targetFindInFront(D_003FF780);
     }
     if ((D_003FFC64 != NULL) && ((D_003FFC68 == 0) || (((Unk112880 *)D_003FFC64)->x170 & 2))) {
         D_003FFC64 = NULL;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* drawSetLightPos: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -13,7 +14,7 @@ static inline void copy(register void *d, register void *s) {
 }
 typedef struct { s32 a[3]; s32 unkC; s32 b[4]; f32 unk20, unk24; s32 p28[2]; } T;
 extern T Sh2sys[]; extern s16 D_00E55CCC[];
-void func_00183D20(s32 i, void *a, void *b, f32 x, f32 y) {
+void drawSetLightPos(s32 i, void *a, void *b, f32 x, f32 y) {
     T *t = Sh2sys;
     t += i;
     D_00E55CCC[i] = 1;

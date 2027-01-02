@@ -20,35 +20,35 @@ extern u8 D_127AA80[];
 extern u8 D_855C80[];
 extern volatile u32 D_1137808;
 extern volatile s32 D_1101B88, D_1101B8C, D_1101B90, D_1101B94, D_1101B98, D_1101B9C;
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void CharaDataDeleteAll();
 s32 FcGetFileSize(char *);
 void FcRead(char *, u8 *);
 void fsSync();
-void func_11FF20();
+void playerSetEventFlag4000();
 void shSdCall(s32, s32, s32, s32);
 s32 shSdStat(void);
 void EvSubPictureStart();
-void func_1B69D0();
+void evDrawCursorFade();
 void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);
-void func_242590();
-void func_242730();
+void dispSetFlag();
+void noiseInit();
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck();
 f32 shGetDT(void);
 void func_01F26280(void);
 void func_01F264E0(void);
-void func_1B5400();
-void func_19AFA0();
+void evSetEndingFlags();
+void shSdBgmRequest();
 
-/* Loads 26 files into consecutive 2 KB-aligned buffers, then the opening states. func_242730 takes the 1 the
+/* Loads 26 files into consecutive 2 KB-aligned buffers, then the opening states. noiseInit takes the 1 the
    switch compare left in a0. */
 s32 func_01F25D70(void) {
     PicDraw_Data m;
     s32 i;
 
-    if (D_1137720 != 0 && func_1D1100(0, 0x40000000000000ULL) != 0) {
+    if (D_1137720 != 0 && shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
         D_1137720 = -1;
     }
     switch (D_1137720) {
@@ -73,7 +73,7 @@ s32 func_01F25D70(void) {
             FcRead(D_01F278D0[i], D_1F281E0[i]);
         }
         fsSync(0, -1);
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         shSdCall(0x3F4, 0, 0, 0);
         shSdCall(0xEAD4, 0, 0, 0);
         D_1137720 = D_1137720 + 1;
@@ -84,11 +84,11 @@ s32 func_01F25D70(void) {
         shQzero(&m, 0x44);
         m.otp = 0;
         PictureDraw(&m);
-        func_1B69D0();
+        evDrawCursorFade();
         if ((shSdStat() & 0xF0) != 0x40 && (shSdStat() & 0xF0) != 0x50) {
             ScreenEffectFadeStart(3, 0.0f);
         } else {
-            func_242590();
+            dispSetFlag();
             shSdCall(0x3F7, 0, 0, 0);
             ScreenEffectFadeStart(3, 0.0f);
             ScreenEffectFadeStart(4, 1.0f);
@@ -125,10 +125,10 @@ s32 func_01F25D70(void) {
         func_01F264E0();
         break;
     default:
-        func_242730(1);
+        noiseInit(1);
         ScreenEffectFadeStart(3, 0.0f);
-        func_1B5400(0x20);
-        func_19AFA0(0x2B);
+        evSetEndingFlags(0x20);
+        shSdBgmRequest(0x2B);
         D_1137808 |= 0x800000;
         D_1101B88 = 0xB;
         D_1101B8C = 0;

@@ -6,11 +6,11 @@
 typedef struct {
     void (*f[5])(EnLOCAL_DATA *);
 } CtrlTbl;
-void func_00144D60(EnLOCAL_DATA *e, int a);
+void enemySetTargetHuman(EnLOCAL_DATA *e, int a);
 SubCharacter *enINSGetSubCharacter(EnLOCAL_DATA *e); /* enINSGetSubCharacter */
-void func_00144DA0(EnLOCAL_DATA *e, float a, float b);
+void enemySetMoveTarget(EnLOCAL_DATA *e, float a, float b);
 void enSoundCall3D(int id, float *pos, float vol); /* enSoundCall3D */
-void func_00270BF0(EnLOCAL_DATA *e);
+void enINSUpdateClock(EnLOCAL_DATA *e);
 void enMoveExec(EnLOCAL_DATA *e); /* enMoveExec */
 void enEfctDrawInsect(EnLOCAL_DATA *e); /* enEfctDrawInsect */
 extern CtrlTbl D_003A25E0;
@@ -23,7 +23,7 @@ void enINSCtrlMain(EnLOCAL_DATA *e) {
     register float *d;
     register float *s;
 
-    func_00144D60(e, 1);
+    enemySetTargetHuman(e, 1);
     if (e->sslv == -1) {
         n = enINSGetSubCharacter(e);
         d = &n->pos.x;
@@ -46,7 +46,7 @@ void enINSCtrlMain(EnLOCAL_DATA *e) {
         e->scp = n;
         n->battle.status = 0;
         e->sslv = 0;
-        func_00144DA0(e, 1.0f, 1.0f);
+        enemySetMoveTarget(e, 1.0f, 1.0f);
         e->slv = 0;
         if (e->mlv < 3) {
             float v = 0.7f;
@@ -56,7 +56,7 @@ void enINSCtrlMain(EnLOCAL_DATA *e) {
         D_0120E338 = 0;
     }
     tbl.f[e->mlv](e);
-    func_00270BF0(e);
+    enINSUpdateClock(e);
     enMoveExec(e);
     enEfctDrawInsect(e);
 }

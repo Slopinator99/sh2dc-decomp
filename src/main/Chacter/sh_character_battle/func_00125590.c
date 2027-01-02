@@ -5,7 +5,7 @@ extern int sh2_battle_attack_check, D_004065A8;
 extern char D_003C1362[];
 void shBattleAttackByEnemySlash(void *, int); void shBattleAttackByEnemyStrike(void *, int); void shBattleAttackByEnemyFog(void *, int);
 void shBattleAttackByEnemyBite(void *, int); void shBattleAttackByEnemyHug(void *, int); void shBattleAttackByEnemyShot(void *, int);
-void shBattleAttackByEnemyNeedle(void *, int); void shBattleAttackByHumanFinish(void *, int); void func_00122950(void *, int);
+void shBattleAttackByEnemyNeedle(void *, int); void shBattleAttackByHumanFinish(void *, int); void battleSetGunEffect(void *, int);
 void shBattleAttackByHumanGunshotTypeB(void *, int); void shBattleAttackByHumanFightType(void *, int); void shBattleAttackByHumanFog(void *, int);
 void shBattleExecAttackQueue(void) {
     int i = 0;
@@ -34,7 +34,7 @@ void shBattleExecAttackQueue(void) {
             shBattleAttackByHumanFinish(p, id);
         } else {
             switch (D_004065E4[i].t) {
-            case 1: case 3: V2001(case 9:, ) func_00122950(p, id); break;
+            case 1: case 3: V2001(case 9:, ) battleSetGunEffect(p, id); break;
             case 2: shBattleAttackByHumanGunshotTypeB(p, id); break;
             case 5: case 6: case 7: case 8: V2001(case 10:, ) shBattleAttackByHumanFightType(p, id); break;
             case 4: shBattleAttackByHumanFog(p, id); break;

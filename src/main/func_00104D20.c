@@ -1,6 +1,7 @@
+/* clusterShowAllShort: a name of ours, the original name is not known */
 #include "common.h"
 
-void func_00104D20(void *p) {
+void clusterShowAllShort(void *p) {
     S32(p, 0x21B4) = 0;
     S32(p, 0x20C4) = 0;
     S32(p, 0x1FD4) = 0;

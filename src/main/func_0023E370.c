@@ -1,14 +1,15 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sd3dMixUpdate: a name of ours, the original name is not known */
 extern int D_003FF5D4;
-int func_0023EEA0(void);
-int func_00240450(void);
+int sd3dMixPortFirst(void);
+int sd3dMixPort(void);
 
-int func_0023E370(void) {
+int sd3dMixUpdate(void) {
     switch (D_003FF5D4) {
     case 0:
-        return func_0023EEA0();
+        return sd3dMixPortFirst();
     case 1:
-        return func_00240450();
+        return sd3dMixPort();
     }
     return -1;
 }

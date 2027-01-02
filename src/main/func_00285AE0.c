@@ -1,10 +1,11 @@
+/* bgCharaGetWorkAddr: a name of ours, the original name is not known */
 extern int D_003A82A0;
 int verbose();
-int func_001EA410();
+int wrapPrintf();
 int LoadBgCharaInit();
 int MemShareGetBgCharaWorkAddr();
 
-void func_00285AE0(void) {
+void bgCharaGetWorkAddr(void) {
     int v0;
     int c1;
     int c2;
@@ -28,7 +29,7 @@ L00285B1C:
 L00285B48:
     t1 = D_003A82A0;
     if (t1 != 0) goto L00285B70;
-    c5 = func_001EA410("init adr NULL\n");
+    c5 = wrapPrintf("init adr NULL\n");
     c6 = LoadBgCharaInit();
 L00285B70:
     return;

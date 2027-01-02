@@ -1,5 +1,6 @@
+/* sceVu0ClampVector (libvu0): named after the public Sony SDK function that does the same */
 /* Vector/MMI/128-bit code: written as an asm block (the original uses inline asm for these). */
-asm void func_002BE198(void) {
+asm void sceVu0ClampVector(void) {
     mfc1 $t0, $f12
     mfc1 $t1, $f13
     lqc2 $vf6, 0x0($a1)

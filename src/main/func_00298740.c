@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* _Balloc (newlib): named after the public library source */
 #include "types.h"
 
 typedef struct _Bigint { struct _Bigint *_next; s32 _k, _maxwds, _sign, _wds; u32 _x[1]; } _Bigint;

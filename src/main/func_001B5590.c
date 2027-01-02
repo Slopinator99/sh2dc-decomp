@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
+/* evIsSameItemGroup: a name of ours, the original name is not known */
 #include "version.h"
-int func_001B5590(int item, int target)
+int evIsSameItemGroup(int item, int target)
 {
     switch (item) {
     case 6:

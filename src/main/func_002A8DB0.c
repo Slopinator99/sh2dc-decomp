@@ -1,3 +1,4 @@
+/* _ReleaseAlarm (kernel): named after the system call it makes */
 asm void _ReleaseAlarm(void) {
     addiu $v1, $zero, 0xFD
     syscall 0

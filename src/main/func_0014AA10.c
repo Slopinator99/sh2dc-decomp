@@ -1,12 +1,13 @@
 /* CFLAGS: -O2,p */
+/* enemySetBloodPool: a name of ours, the original name is not known */
 #include "version.h"
 #include "sh_vu_inline.h"
 typedef struct { char p0[0x20]; char *x20; } Obj;
-void func_0024BEB0(void *, void *);
-void func_0014AA10(Obj *o)
+void effectSetBloodPool(void *, void *);
+void enemySetBloodPool(Obj *o)
 {
     VuVec v;
     vuCopyPoint(v, o->x20 + 0x20);
     v[1] -= 3.0f;
-    func_0024BEB0(v, o->x20);
+    effectSetBloodPool(v, o->x20);
 }

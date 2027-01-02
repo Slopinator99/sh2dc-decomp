@@ -19,7 +19,7 @@ void vcSetCameraUseWarp(float* chr_pos, float chr_ang_y);
 extern unsigned short D_010F6DD8;
 extern int D_011019D4;
 s32 vwInitViewInfo();
-s32 func_00261AB0();
+s32 cameraGetPlayerPos();
 extern s32 D_01101974;
 extern s32 D_01101978;
 extern s32 D_0110197C;
@@ -32,7 +32,7 @@ void vcInitCamera(_VC_ROAD_DATA **roadarray_list) {
     D_011019D0 = 0;
     D_011019D4 = 0;
     D_011019D8 = 0;
-    func_00261AB0();
+    cameraGetPlayerPos();
     vcSetCameraUseWarp(&D_01101980, D_01101994);
     vwInitViewInfo();
     vcInitVCSystem(roadarray_list);

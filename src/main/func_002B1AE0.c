@@ -1,4 +1,5 @@
-asm void func_002B1AE0(void) {
+/* DIntr (kernel): named after the public Sony SDK function that does the same */
+asm void DIntr(void) {
     mfc0 $v1, $12
     lui $v0, (0x10000 >> 16)
     and $v1, $v1, $v0

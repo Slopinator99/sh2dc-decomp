@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* Water90_Initialize: a name of ours, the original name is not known */
 #include "types.h"
 #include "Effect2/hh_class_water_90.h"
 #include "sh2_types.h"
 
-s32 func_002BDE38(void *, WaveArea_Infomeation *);
+s32 sceVu0CopyVector(void *, void *);
 extern s8 *D_003AA2C0;
 
 typedef struct { f32 x, y, z, w; } V __attribute__((aligned(16)));
@@ -18,16 +19,16 @@ typedef struct {
     /* 0x2270 */ s8 *x2270;
     /* 0x2274 */ s32 x2274;
 } Unk28E110;
-s32 func_0028E110(HH_Object_Water_90 *arg0) {
+s32 Water90_Initialize(HH_Object_Water_90 *arg0) {
     V a;
     V b;
 
     *(s32 *)&arg0->ST_Defference[1] = 0;
     ((Unk28E110 *)arg0)->x11 = 0;
     a = D_01F1CAC0;
-    func_002BDE38((s8 *)arg0 + 0x20, (WaveArea_Infomeation *)&a);
+    sceVu0CopyVector((s8 *)arg0 + 0x20, (WaveArea_Infomeation *)&a);
     b = D_01F1CAD0;
-    func_002BDE38((s8 *)arg0 + 0x30, (WaveArea_Infomeation *)&b);
+    sceVu0CopyVector((s8 *)arg0 + 0x30, (WaveArea_Infomeation *)&b);
     ((Unk28E110 *)arg0)->x2274 = 0;
     ((Unk28E110 *)arg0)->x2270 = (s8 *)arg0 + 0x6D0;
     D_003AA2C0 = (s8 *)arg0 + 0x6D0;

@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
 /* shCh_ASC_InitHead (src/Heap/sh2_ch_malloc.c, beta debug symbols, exact) */
 int utilHeapInit(int, int);
-void func_001EA410(char *);
+void wrapPrintf(char *);
  /* "sh2_ch_malloc.c:52> heap init error" */
  /* "ASC-address mismatch." */
 extern int D_00FC7908;
@@ -23,13 +23,13 @@ float shCh_ASC_InitHead(int addr, int size) {
         addr += 0x20;
         break;
     default:
-        func_001EA410("sh2_ch_malloc.c:52> heap init error\n");
+        wrapPrintf("sh2_ch_malloc.c:52> heap init error\n");
         while (1) {
         }
     }
     D_00FC7908 = utilHeapInit(addr, size);
     if (addr != D_00FC7908) {
-        func_001EA410("ASC-address mismatch.\n");
+        wrapPrintf("ASC-address mismatch.\n");
         while (1) {
         }
     }

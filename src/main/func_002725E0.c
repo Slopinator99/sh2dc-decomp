@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowGetModeByStage: a name of ours, the original name is not known */
 /* Per-stage/room shadow light setup (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 #include "sub_character.h"
 typedef struct {
@@ -19,7 +20,7 @@ int sh2gfw_Check_JmsSpotOnOff(void);                    /* sh2gfw_Check_JmsSpotO
 void vwGetViewPosition(Vec4 *v);                /* vwGetViewPosition */
 void sh2shd_del_jms_head(unsigned short id, int a);   /* sh2shd_del_jms_head */
 
-void func_002725E0(ShadowMode *out, int id, int n, float *pos, float *dir) {
+void shadowGetModeByStage(ShadowMode *out, int id, int n, float *pos, float *dir) {
     Vec4 v1;
     Vec4 a;
     Vec4 b;

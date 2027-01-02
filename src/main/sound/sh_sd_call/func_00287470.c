@@ -4,13 +4,13 @@
 int sd_3d_move(int no, int arg1, int arg2, float arg3, float arg4);
 int shSdWaitExcl();
 int shSdSignalExcl();
-int func_002871F0();
+int sdIsEnabled();
 int shSd3dMove(int i0, int i1, int i2, float f0, float f1);
 
 s32 shSd3dMove(s32 i0, s32 i1, s32 i2, f32 f0, f32 f1) {
     s32 temp_s0;
 
-    if (func_002871F0(0) == 0) {
+    if (sdIsEnabled(0) == 0) {
         return 0;
     }
     shSdWaitExcl();

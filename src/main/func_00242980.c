@@ -1,10 +1,11 @@
+/* fileReadWait: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 fsSync();
 s32 FcGetFileSize();
 s32 FcRead();
 
-s32 func_00242980(s32 arg0, s32 arg1) {
+s32 fileReadWait(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s0;
 

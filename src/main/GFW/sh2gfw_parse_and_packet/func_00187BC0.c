@@ -7,7 +7,7 @@ typedef struct { u8 p[0xC0]; Qw m[1][3]; } Mx; typedef struct { u8 p0[0x20]; sh2
  typedef struct { u8 p[0x50]; Mx *x50; u8 p54[12]; } Am __attribute__((aligned(16)));
 extern s32 D_00E878E0, D_00E878E8;
 void PacketGIF_Pre(Mx *, sh2gfw_GIFTAG_HEAD *, Qw **); s32 sh2gfw_set_VuSend(Mx *, sh2gfw_GIFTAG_HEAD *, sh2gfw_VU_HEAD *, s32 *, Qw **); s32 TransFormTileNo(u16); void sh2gfw_Geom_MakePacket(sh2gfw_VU_HEAD *, sh2gfw_GEOM_HEAD *, s32, s32, s32, Qw **); void PacketGIF_Post(sh2gfw_GIFTAG_HEAD *, Qw **);
-void func_00186FE0(s32, s32);
+void drawStub186FE0(s32, s32);
 s32 sh2gfw_packet_Poly_LocalTexUsing(Bm *man, s32 a1, Qw *b_p, Qw *g_p) {
     s32 itex;
     Mx *tm;
@@ -94,6 +94,6 @@ s32 sh2gfw_packet_Poly_LocalTexUsing(Bm *man, s32 a1, Qw *b_p, Qw *g_p) {
     }
     D_00E878E0 += b_pack - b_p;
     D_00E878E8 += g_pack - g_p;
-    func_00186FE0(D_00E878E0, D_00E878E8);
+    drawStub186FE0(D_00E878E0, D_00E878E8);
     return (s32)b_pack;
 }

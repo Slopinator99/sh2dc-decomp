@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p --tu-callee */
+/* mcOpenCreate: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
-s32 func_002B2270();
+s32 sceMcOpen();
 #ifndef VERSION_2001
 extern s8 *D_011F3300;
 #endif
@@ -26,7 +27,7 @@ typedef struct {
     s32 x2B390[2];            /* 0x2B390 */
 } McWork;
 extern McWork *D_011F3300;
-/* from the same original file (func_00224070.c); dropped after compiling (tools/mwcc_post.py) */
+/* from the same original file (mcFinishJob.c); dropped after compiling (tools/mwcc_post.py) */
 static int callee_func_00224020(s8 *a0, s8 *a1) {
     while (*a0 == *a1) {
         if (*a0 == 0) {
@@ -71,22 +72,22 @@ static McFile *callee_func_0022A570(s8 *path) {
     return 0;
 }
 
-void func_0022AAE0(s8 *path)
+void mcOpenCreate(s8 *path)
 {
     if (callee_func_0022A570(path) == 0 && D_011F3300->x2B390[D_011F3300->slot] <= 0) {
         callee_func_002240D0();
         return;
     }
-    func_002B2270(D_011F3300->slot, 0, path, 0x202);
+    sceMcOpen(D_011F3300->slot, 0, path, 0x202);
     D_011F331C = -1;
     D_011F3310 |= 0x10000;
 }
 #else
-void func_0022AAE0(s32 arg0)
+void mcOpenCreate(s32 arg0)
 {
   int new_var;
   new_var = 0x10000;
-  func_002B2270(*(((s8 *) D_011F3300) - -0x2B37B), 0, arg0, 0x202);
+  sceMcOpen(*(((s8 *) D_011F3300) - -0x2B37B), 0, arg0, 0x202);
   D_011F331C = -1;
   D_011F3310 |= new_var;
 }

@@ -25,7 +25,7 @@ extern s8 D_1137C3C[4];
 extern f32 D_11376E8;
 extern f32 D_11376F0;
 extern u32 D_11377C8;
-s32 func_1D1100(s32, long long);
+s32 shPadGetTrigger(s32, long long);
 void SeCall(s32, s32, f32);
 #define SIDE(p, q) ((D_11376F0 - (p).x) * ((q).y - (p).y) - (D_11376E8 - (p).y) * ((q).x - (p).x) <= 0.0f)
 static inline f32 distSq(f32 x, f32 y) {
@@ -41,7 +41,7 @@ void func_01F278F0(void) {
     s32 i;
     s32 j;
 
-    if (func_1D1100(0, 1LL << 52)) {
+    if (shPadGetTrigger(0, 1LL << 52)) {
         for (i = 0; i < 5; i++) {
             row[i].a.x = fpFromInt(-D_01F29A70[i].x0);
             row[i].b.x = fpFromInt(-(D_01F29A70[i].x0 + D_01F29A70[i].x1) >> 1);

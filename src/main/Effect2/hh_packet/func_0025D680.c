@@ -5,8 +5,8 @@
 typedef unsigned int u128 __attribute__((mode(TI)));
 extern struct { unsigned int w[4]; } D_0039DED0;
 extern char pQueue;
-void func_002BCCB8();
+void sceVif1PkOpenGifTag();
 
 void HH_Vif1Packet_GeneralGifTag_Sprite_Open(void) {
-    func_002BCCB8(&pQueue, *(u128 *)&D_0039DED0);
+    sceVif1PkOpenGifTag(&pQueue, *(u128 *)&D_0039DED0);
 }

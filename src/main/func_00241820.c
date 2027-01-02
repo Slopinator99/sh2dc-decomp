@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* drawEnvScaleFogDistance: a name of ours, the original name is not known */
 /* Speed scale for the difficulty level (placed by address after shCharacterSetSaveData) */
 extern unsigned char D_01236256;
 int BgIsOut(int a);   /* BgIsOut */
 
-float func_00241820(float f) {
+float drawEnvScaleFogDistance(float f) {
     if (BgIsOut(0) != 0) {
         switch (D_01236256) {
         case 0:

@@ -7,8 +7,8 @@ extern s32 FjFontTexMan[];
 void fontClear(void); void enEfctInit(void); void enEfctTexInit(void); void fjInitFontTexture(void);
 void spkStartPacketS(void *);
 void spkOpenDGiftagS(u64, u64);
-void func_001763B0(void); void func_00176490(void);
-void func_001764D0(void *, s32);
+void packetCloseGifTag(void); void packetCloseDmaTag(void);
+void packetLinkTag(void *, s32);
 static inline void put(register u64 x) {
     register u64 *p;
     p = D_0064D810;
@@ -28,7 +28,7 @@ void fjInitAll(void) {
     put(0x14);
     put(0x00013A0001C0ULL);
     put(0x4E);
-    func_001763B0();
-    func_00176490();
-    func_001764D0(FjFontTexMan, 4);
+    packetCloseGifTag();
+    packetCloseDmaTag();
+    packetLinkTag(FjFontTexMan, 4);
 }

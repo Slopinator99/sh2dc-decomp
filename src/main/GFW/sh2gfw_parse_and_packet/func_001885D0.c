@@ -2,7 +2,7 @@
 #include "types.h"
 #include "sh2_types.h"
 
-s32 func_00195750();
+s32 loopEnvGetA();
 
 void PacketGIF_Post(sh2gfw_GIFTAG_HEAD *arg0, s32 *arg1) {
     s32 temp_s0;
@@ -17,7 +17,7 @@ void PacketGIF_Post(sh2gfw_GIFTAG_HEAD *arg0, s32 *arg1) {
         break;
     case 1:
     case 6:
-        func_00195750(temp_a0);
+        loopEnvGetA(temp_a0);
         break;
     }
     *arg1 = temp_s0;

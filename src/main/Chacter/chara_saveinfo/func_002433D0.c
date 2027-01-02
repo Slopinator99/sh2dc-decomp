@@ -67,7 +67,7 @@ extern float D_003FFC84;
 extern float D_011C1C7C;
 extern float D_011C1C80;
 extern SubCharacter *D_00406594;
-void func_0011FF20(SubCharacter *c, int a);
+void playerSetEventFlag4000(SubCharacter *c, int a);
 
 void shCharacterSetSaveData(SaveInfo *s) {
     SubCharacter *c;
@@ -91,7 +91,7 @@ void shCharacterSetSaveData(SaveInfo *s) {
         switch (c->kind >> 8) {
         case 1:
         case 2:
-            func_0011FF20(c, 0);
+            playerSetEventFlag4000(c, 0);
             s->chara[n].x04 = c->status;
             s->chara[n].x08 = c->sub_status;
             s->chara[n].x0C = c->sub_st;

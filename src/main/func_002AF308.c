@@ -1,9 +1,10 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceChdir (libfileio): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002AE268();
+s32 fsCallWithPath();
 
-void func_002AF308(s32 a0) {
+void sceChdir(s32 a0) {
     s32 *p = &a0;
-    func_002AE268(a0, 0x12);
+    fsCallWithPath(a0, 0x12);
 }

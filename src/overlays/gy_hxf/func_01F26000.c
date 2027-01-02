@@ -3,10 +3,10 @@
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void func_1B3C40();
+void evForceFlashlightOn();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
-void func_19AFA0();
+void playerSetEventFlag2000();
+void shSdBgmRequest();
 s32 DramaDemoMain();
 void shCharacter_Manage_Delete();
 void CharaDataDeleteOne();
@@ -20,10 +20,10 @@ s32 func_01F26000(void) {
     switch (temp_v1) {
     case 0:
         D_01F27094 = *(s32 *)0x01F271A0;
-        func_1B3C40();
+        evForceFlashlightOn();
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
-        func_19AFA0(0x12);
+        playerSetEventFlag2000(PL, 1);
+        shSdBgmRequest(0x12);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F27090) != 0) {

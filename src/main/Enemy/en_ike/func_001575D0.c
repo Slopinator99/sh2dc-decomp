@@ -11,7 +11,7 @@ s32 enSetTimer();
 s32 enReduceTimer();
 void enInitPath(EnPATH_DATA *, f32);
 s32 enSetBlur();
-s32 func_00157EF0();
+s32 enIKESetAnime();
 f32 enIKEGetMoveSpeed();
 void shSinCosV_Scale(void *, f32, f32);
 extern s32 D_0058B334;
@@ -27,7 +27,7 @@ void enIKECtrlDead(EnLOCAL_DATA *dp) {
         enResetDamage(dp);
     }
     if (dp->slv == 0) {
-        func_00157EF0(dp, 1);
+        enIKESetAnime(dp, 1);
         enFlagSetDead(dp);
         enFlagSetNoDamage(dp);
         enInitPath((EnPATH_DATA *)((s8 *)dp + 0x24), dp->scp->rot.y + ((3.1415927f * dp->u.ike.direc) / 2.0f));
@@ -43,7 +43,7 @@ void enIKECtrlDead(EnLOCAL_DATA *dp) {
         p = (f32 *)((s8 *)dp->scp + 0x20);
         x = p[0];
         if ((x < -140500.0f) || !(x <= -139300.0f) || ((z = p[2]) < -20500.0f) || !(z <= -19300.0f)) {
-            func_00157EF0(dp, 0x14);
+            enIKESetAnime(dp, 0x14);
             dp->slv += 2;
             return;
         }

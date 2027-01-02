@@ -4,8 +4,8 @@
 #define NULL ((void *)0)
 typedef struct { s32 *owner; } Hd;
 extern s8 D_00E82D80[];
-void func_002BDE48(void *, s32);
-void func_002BDCD0(void *, void *);
+void sceVu0CopyMatrix(void *, s32);
+void sceVu0InversMatrix(void *, void *);
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x4];
@@ -22,8 +22,8 @@ s32 sh2gfw_Reset_BlockPos(s32 id) {
         b = D_00E82D80 + i * 0xC90;
         if (((Unk17C2B0 *)b)->x04 != NULL && *((Unk17C2B0 *)b)->x04 == id) {
             x = ((Unk17C2B0 *)b)->x98C;
-            func_002BDE48(b + 0xAA0, x);
-            func_002BDCD0(b + 0xAE0, b + 0xAA0);
+            sceVu0CopyMatrix(b + 0xAA0, x);
+            sceVu0InversMatrix(b + 0xAE0, b + 0xAA0);
             return 1;
         }
     }

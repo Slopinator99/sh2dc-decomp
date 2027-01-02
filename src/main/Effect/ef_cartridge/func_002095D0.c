@@ -33,8 +33,8 @@ extern u8 D_0123626C;
 void HH_ClassWrapper_AmbientColor_Get(f32 *);
 void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(f32 *, f32 *, f32 *, f32 *);
 void efCartridgeDischargeDrawPolyF4(Poly *);
-s32 func_0025B420(void);
-void func_002BDE48(void *, void *);
+s32 effectIsFlashlightOn(void);
+void sceVu0CopyMatrix(void *, void *);
 s32 sh2gfw_Get_NightOrDay(void);
 void shMulMatrix(void *, void *, void *);
 void shRotMatrixX(void *, void *, f32);
@@ -80,7 +80,7 @@ void efCartridgeDrawCart(Cartridge *o) {
     f32 length;
 
     HH_ClassWrapper_AmbientColor_Get(D_011C1CC0);
-    D_011C1CB0 = func_0025B420();
+    D_011C1CB0 = effectIsFlashlightOn();
     if (sh2gfw_Get_NightOrDay() != 0 && D_011C1CB0 != 0) {
         HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(D_011C1CD0, D_011C1CE0, D_011C1CF0, D_011C1D00);
 #ifndef VERSION_2001
@@ -94,7 +94,7 @@ void efCartridgeDrawCart(Cartridge *o) {
         }
 #endif
     }
-    func_002BDE48(D_011C1D10, D_00E829E0);
+    sceVu0CopyMatrix(D_011C1D10, D_00E829E0);
     shMulMatrix(D_011C1D10, D_011C1D10, D_010F6CD0);
     spkOpenDGiftag(0x1000000000008000, 0xE, 0x80000000, 0);
     addPacket(0x8000000044);

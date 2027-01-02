@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
+/* enSCUGetCrawlSpeed: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -20,7 +21,7 @@ typedef struct {
     s8 p00[0x16C];
     /* 0x16C */ f32 x16C;
 } Unk169E20_2;
-f32 func_00169E20(s8 *arg0) {
+f32 enSCUGetCrawlSpeed(s8 *arg0) {
     F5 t __attribute__((aligned(16))) = D_002D4420;
     f32 s;
 

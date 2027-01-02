@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* insectDrawSprite: a name of ours, the original name is not known */
 #include "types.h"
 #include "saigo_as_e01.h"
 #include "version.h"
@@ -25,9 +26,9 @@ void spkCloseGiftag(void);
 void spkOpenDGiftag(u64, s32, s32, s32);
 
 #ifndef VERSION_2001
-u64 func_00153F50(f32 *);
+u64 insectPackXYZ(f32 *);
 #else
-static inline u64 func_00153F50(void *v_) {
+static inline u64 insectPackXYZ(void *v_) {
     register void *v = v_;
     register unsigned long long r;
     asm {
@@ -51,7 +52,7 @@ static inline void addPacket(u64 data_) {
     *p = data;
 }
 
-void func_00153B10(Spray *o) {
+void insectDrawSprite(Spray *o) {
     VuVec c;
     VuVec p;
     f32 rx;
@@ -77,7 +78,7 @@ void func_00153B10(Spray *o) {
     addPacket(reg);
     addPacket(vuPack2(o->x50, o->x54));
     addPacket(2);
-    addPacket(func_00153F50(c));
+    addPacket(insectPackXYZ(c));
     addPacket(13);
     vuCopy(p, c);
     addPacket(o->x40 | 0x3F80000000000000);
@@ -88,7 +89,7 @@ void func_00153B10(Spray *o) {
         p[1] = c[1] + ry * sintable[i & 15];
         addPacket(vuPack2(o->x50 + uv * sintable[(i + 4) & 15], o->x54 + uv * sintable[i & 15]));
         addPacket(2);
-        addPacket(func_00153F50(p));
+        addPacket(insectPackXYZ(p));
         addPacket(5);
     }
     spkCloseGiftag();

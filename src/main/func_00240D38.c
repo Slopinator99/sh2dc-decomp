@@ -1,10 +1,11 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sd3dSetWorkArea: a name of ours, the original name is not known */
 extern int D_003FF5E8[2];
 extern int D_003FF5F0[2];
 extern int D_003FF5F8[2];
-void func_0023C758(int n, int addr);
+void sd3dClearSamples(int n, int addr);
 
-int func_00240D38(unsigned int port, int addr, int size) {
+int sd3dSetWorkArea(unsigned int port, int addr, int size) {
     int r = -1;
     int base;
     int end;
@@ -15,7 +16,7 @@ int func_00240D38(unsigned int port, int addr, int size) {
         D_003FF5F0[port] = base;
         D_003FF5E8[port] = base;
         D_003FF5F8[port] = end;
-        func_0023C758(0x400, end - 0x800);
+        sd3dClearSamples(0x400, end - 0x800);
         if (D_003FF5F0[port] != 0) {
             r = 0;
         }

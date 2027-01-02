@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* cameraSetHeightNearPoint: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -26,7 +27,7 @@ static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;
 }
-void func_00261D00(W *w) {
+void cameraSetHeightNearPoint(W *w) {
     f32 a;
     f32 d;
     w->uA4 = D_0120D8E8 = 625.0f + w->y;

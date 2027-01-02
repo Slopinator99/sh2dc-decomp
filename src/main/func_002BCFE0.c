@@ -1,15 +1,16 @@
 /* CC: ee-gcc -O2 -G0 -fno-schedule-insns2 */
+/* sceScfGetLanguage (libscf): named after the public Sony SDK function that does the same */
 typedef struct { unsigned int w0; unsigned char b4; unsigned char pad[11]; } B;
 void GetOsdConfigParam(B *);
-unsigned char func_002BCFA0(void);
-void func_002A9330(void *, int, int);
+unsigned char scfIsTestTool(void);
+void GetOsdConfigParam2(void *, int, int);
 extern unsigned char D_003B22DC;
-unsigned char func_002BCFE0(void)
+unsigned char sceScfGetLanguage(void)
 {
     B b;
 
     GetOsdConfigParam(&b);
-    if (func_002BCFA0())
+    if (scfIsTestTool())
         return D_003B22DC;
     GetOsdConfigParam(&b);
     if (((b.w0 >> 13) & 7) == 0)

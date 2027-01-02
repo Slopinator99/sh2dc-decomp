@@ -3,7 +3,7 @@
 
 #define NULL ((void *)0)
 
-void func_00125A90(s32 *, s8 *, s32, s32);
+void targetCheckWall(s32 *, s8 *, s32, s32);
 extern s32 D_00406690;
 typedef struct { s8 *chr; f32 dist; u8 fl; } Ent;
 extern Ent D_00406790[];
@@ -40,7 +40,7 @@ s8 *shBattleGetNearDeadlyTargetEnemy(s8 *self) {
         if (!(((Unk1269F0 *)e->chr)->x170 & 4)) {
             continue;
         }
-        func_00125A90(res, self, i, 0);
+        targetCheckWall(res, self, i, 0);
         if (res[0] == 3 && (s8 *)res[4] == e->chr && *(f32 *)(D_00406794 + o) <= 600.0f) {
             return e->chr;
         }

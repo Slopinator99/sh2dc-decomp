@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+/* gameOverDrawNoise: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
@@ -6,7 +7,7 @@ extern u64 *D_0064D810;
 void spkOpenDGiftag(u64, s32, s32, s32);
 void spkCloseOpenDGiftag(u64, u64);
 void spkCloseGiftag(void);
-static int func_001D0030(int a)
+static int gameOverToGsX(int a)
 {
   return (a + 0x800) << 4;
 }
@@ -21,9 +22,9 @@ inline static u64 xyz(s32 x, s32 y, s32 z)
   s64 w;
   s64 r2;
   s64 w2;
-  s64 r = func_001D0030(x);
-  r |= ((s64) func_001D0030(y)) << 16;
-  w = ((s64) func_001D0030(z)) << 32;
+  s64 r = gameOverToGsX(x);
+  r |= ((s64) gameOverToGsX(y)) << 16;
+  w = ((s64) gameOverToGsX(z)) << 32;
   return (w | r) | 0xFF00000000000000;
 }
 
@@ -34,7 +35,7 @@ typedef union
 } PkU;
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-void func_001D0040(void)
+void gameOverDrawNoise(void)
 {
   s32 i;
   s32 j;
@@ -81,7 +82,7 @@ void func_001D0040(void)
       {
         u64 a_;
         u64 c_;
-        a_ = (((s64) func_001D0030((i * 64) - 0x100)) | (((s64) func_001D0030((j * 64) - 0x100)) << 16)) | (((s64) func_001D0030(0)) << 32);
+        a_ = (((s64) gameOverToGsX((i * 64) - 0x100)) | (((s64) gameOverToGsX((j * 64) - 0x100)) << 16)) | (((s64) gameOverToGsX(0)) << 32);
         {
           u64 v_;
           PkU *p_;
@@ -94,7 +95,7 @@ void func_001D0040(void)
       {
         u64 a_;
         u64 c_;
-        a_ = (((s64) func_001D0030((i * 64) - 0xC0)) | (((s64) func_001D0030((j * 64) - 0xC0)) << 16)) | (((s64) func_001D0030(0)) << 32);
+        a_ = (((s64) gameOverToGsX((i * 64) - 0xC0)) | (((s64) gameOverToGsX((j * 64) - 0xC0)) << 16)) | (((s64) gameOverToGsX(0)) << 32);
         c_ = 0xFF00000000000000LL;
         {
           u64 v_;

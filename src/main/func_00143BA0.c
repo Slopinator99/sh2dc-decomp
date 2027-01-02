@@ -1,3 +1,4 @@
+/* enBOSSetAnime: a name of ours, the original name is not known */
 
 #include "enemy_work.h"
 typedef struct E {
@@ -10,7 +11,7 @@ extern E EnBOSAnime[];
 void enAnimeRestart(EnLOCAL_DATA *, int);
 void enAnimeSet(EnLOCAL_DATA *, int, int);
 
-void func_00143BA0(EnLOCAL_DATA *a0, int a1) {
+void enBOSSetAnime(EnLOCAL_DATA *a0, int a1) {
     if (a1 == a0->anim) {
         enAnimeRestart(a0, a1);
     } else {

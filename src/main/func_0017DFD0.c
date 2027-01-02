@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
+/* noiseMakeTexture: a name of ours, the original name is not known */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern u32 D_002D6E40; extern s8 Env_ctl[];
 #define RND (sd = sd * m + c)
-void func_0017DFD0(void) {
+void noiseMakeTexture(void) {
     u32 sd;
     u32 r;
     s32 i;

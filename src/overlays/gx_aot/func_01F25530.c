@@ -2,17 +2,17 @@
 #include "types.h"
 #include "version.h"
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void func_1B69D0();
+void evDrawCursorFade();
 void EvSubPictureFilter();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 #include "asm_mark.h"
 #pragma opt_common_subs on
@@ -23,7 +23,7 @@ extern volatile u32 D_11377B8;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-s32 func_1EC130();
+s32 gameGetReadBuffer();
 void FcRead();
 void EvSubPictureInit();
 s32 fsSync();
@@ -38,7 +38,7 @@ extern s32 D_01F26338;
 extern s32 D_01F26340;
 void EvSubPictureLayer();
 f32 shGetDT();
-s32 func_2C1C60(f32);
+s32 fptosi(f32);
 #define AREA(x) { s32 ax, bx, ay, by; ax = D_01F26338; bx = ax + 0x800; ay = D_01F26340; by = ay + 0x800; EvSubPictureLayer(ax, ay, bx, by, x); }
 #define AREAV(x) { s32 av = (x); s32 ax, bx, ay, by; ax = D_01F26338; bx = ax + 0x800; ay = D_01F26340; by = ay + 0x800; EvSubPictureLayer(ax, ay, bx, by, av); }
 s32 func_01F25530(void) {
@@ -47,7 +47,7 @@ s32 func_01F25530(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         ST(2);
     case 2:
         if (EvSubFileLoadAndFadeOut(0, &D_3D2680, &D_3D2688) == 0) {
@@ -61,7 +61,7 @@ s32 func_01F25530(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         AREA(0x80);
-        func_1B69D0();
+        evDrawCursorFade();
         if (ScreenEffectFadeCheck() == 0) {
             break;
         }
@@ -71,8 +71,8 @@ s32 func_01F25530(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         AREA(0x80);
-        func_1B69D0();
-        if (func_1D1100(0, 0x30000000000000ULL) == 0) {
+        evDrawCursorFade();
+        if (shPadGetTrigger(0, 0x30000000000000ULL) == 0) {
             break;
         }
         ST(0xA);
@@ -82,8 +82,8 @@ s32 func_01F25530(void) {
         EvSubPictureDisplayOnly();
         AREA(0x80);
         EvSubPictureFilter();
-        func_1B69D0();
-        if (func_1B57F0(6) == 0) {
+        evDrawCursorFade();
+        if (evMessageStep(6) == 0) {
             break;
         }
         ST(0x1E);
@@ -93,7 +93,7 @@ s32 func_01F25530(void) {
         EvSubPictureDisplayOnly();
         AREA(0x80);
         EvSubPictureFilter();
-        func_1B69D0();
+        evDrawCursorFade();
         if (EvSubItemGet(V2001(0x33, 0x30), 7) == 0) {
             break;
         }
@@ -110,15 +110,15 @@ s32 func_01F25530(void) {
         }
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        { s32 r = func_2C1C60(128.0f * D_1137700); f32 fr; ITOF(r, fr); AREAV(func_2C1C60(fr)); }
-        func_1B69D0();
+        { s32 r = fptosi(128.0f * D_1137700); f32 fr; ITOF(r, fr); AREAV(fptosi(fr)); }
+        evDrawCursorFade();
         break;
     case 0x20:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
-        func_1B69D0();
-        if (func_1B57F0(0) == 0) {
+        evDrawCursorFade();
+        if (evMessageStep(0) == 0) {
             break;
         }
         ScreenEffectFadeStart(1, 0.0f);
@@ -131,7 +131,7 @@ s32 func_01F25530(void) {
         ST(0xD);
         break;
     case 0xD:
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         D_11377BC |= 1;
         return 1;

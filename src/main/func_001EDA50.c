@@ -1,5 +1,6 @@
-void func_001ED970(void);
+/* gameCheckDiscAndPause: a name of ours, the original name is not known */
+void gameCheckDisc(void);
 
-void func_001EDA50(void) {
-    func_001ED970();
+void gameCheckDiscAndPause(void) {
+    gameCheckDisc();
 }

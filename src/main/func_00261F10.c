@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
-/* func_00261F10 (clear a buffer of 16-byte blocks) and loadBg2x2_ResetSectionAll (src/LoadBg/loadbg_2x2.c, beta
-   debug symbols). One file because func_00261F10 is static: loadBg2x2_ResetSectionAll keeps the work pointer and its
+/* loadBg2x2ClearBuffer: a name of ours, the original name is not known */
+/* loadBg2x2ClearBuffer (clear a buffer of 16-byte blocks) and loadBg2x2_ResetSectionAll (src/LoadBg/loadbg_2x2.c, beta
+   debug symbols). One file because loadBg2x2ClearBuffer is static: loadBg2x2_ResetSectionAll keeps the work pointer and its
    counters in a3/t0-t3 across the calls, which mwcc only does for a static callee defined earlier in the same file. */
 #include "types.h"
 
@@ -27,7 +28,7 @@ typedef struct {
 
 extern Bg2x2Work D_0120D9C0;
 
-static void func_00261F10(int *a0, int a1) {
+static void loadBg2x2ClearBuffer(int *a0, int a1) {
     int i;
 
     for (i = 0; i < a1; i++) {
@@ -54,7 +55,7 @@ void loadBg2x2_ResetSectionAll(void) {
         w->outer[i].state = 0;
         w->outer[i].flag = 0;
         w->outer[i].free = 1;
-        func_00261F10(w->outer[i].buf, 0x14);
+        loadBg2x2ClearBuffer(w->outer[i].buf, 0x14);
         for (k = 0; k < 4; k++) {
             w->inner[i + k * 2].start = k * 0x1E0000;
             w->inner[i + k * 2].end = k * 0x1E0000 + 0x1E0000;
@@ -64,7 +65,7 @@ void loadBg2x2_ResetSectionAll(void) {
             w->outer[i].state = 0;
             w->inner[i + k * 2].flag = 0;
             w->inner[i + k * 2].free = 1;
-            func_00261F10(w->inner[i + k * 2].buf, 4);
+            loadBg2x2ClearBuffer(w->inner[i + k * 2].buf, 4);
         }
     }
     w->count = 0;

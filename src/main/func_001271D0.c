@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* clusterAllocList: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -6,8 +7,8 @@ typedef int u128 __attribute__((mode(TI)));
 #define F(e, t, o) (*(t *)((s8 *)(e) + (o)))
 typedef struct Node { struct Node *next; struct Node *parent; s8 pad[0xB8]; s32 unkC0; } Node;
 extern struct { u8 pad[0x17700]; Node *list; s32 n; } D_00406880;
-void func_001EA410(void *, s32, s32);
-Node *func_001271D0(s32 n, u8 *types) {
+void wrapPrintf(void *, s32, s32);
+Node *clusterAllocList(s32 n, u8 *types) {
     Node *head, *cur, *prev, *p;
     s32 i, t;
     if (D_00406880.n < n || n == 0) {
@@ -34,7 +35,7 @@ Node *func_001271D0(s32 n, u8 *types) {
             cur->parent = p;
         }
     }
-    func_001EA410("skeltons get %d rest %d\n", n, D_00406880.n);
+    wrapPrintf("skeltons get %d rest %d\n", n, D_00406880.n);
     D_00406880.list = prev->next;
     prev->next = 0;
     return head;

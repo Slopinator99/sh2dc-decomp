@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcPackGameData: a name of ours, the original name is not known */
 #include "version.h"
 #include "sub_character.h"
 /* Memory-card save: builds the save image (header, player position, option/game/item data). */
@@ -19,7 +20,7 @@ extern char D_01137C60[];
 extern char D_01180070[];
 extern SubCharacter *D_003FF780;
 
-void func_00237BB0(void) {
+void mcPackGameData(void) {
     unsigned short n = D_011F3334;
     register float *s;
     register float *d;

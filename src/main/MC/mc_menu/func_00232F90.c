@@ -2,7 +2,7 @@
 extern int D_011F3310;
 int fontClear();
 int ScreenEffectFadeCheck();
-int func_00225780();
+int mcClearActiveFlag();
 
 int mcAfterLoadMenu(int a0) {
     int v0;
@@ -20,7 +20,7 @@ L00232FB8:
     if (c1 == 0) goto L00232FFC;
     t2 = D_011F3310;
     D_011F3310 = (t2 & -0x801);
-    c2 = func_00225780();
+    c2 = mcClearActiveFlag();
     c3 = fontClear();
     v0 = 1;
     goto L00233000;

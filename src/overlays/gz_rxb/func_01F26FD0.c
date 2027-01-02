@@ -13,8 +13,8 @@ extern f32 D_01F27FF0[4];
 extern f32 D_01F28030[4];
 extern s32 D_01F27FA0;
 extern f32 D_01F27FB0, D_01F27FB4, D_01F27FB8;
-void func_2BDE38(f32 *, f32 *);
-void func_2BDC48(f32 *, f32 *);
+void sceVu0CopyVector(f32 *, f32 *);
+void sceVu0Normalize(f32 *, f32 *);
 s8 *Get_NowDrawEnvData(void);
 void sh2gfw_Set_SpotLight(f32 *, s32 *, f32 *, f32, f32, f32, s32);
 
@@ -35,11 +35,11 @@ void func_01F26FD0(void) {
         g = D_01F28010[i];
         b[i] = 2.0f * g - D_01F28020[i] - k * D_01F28030[i] * (g - D_01F28000[i]);
     }
-    func_2BDE38(D_01F27FE0, D_01F27FD0);
-    func_2BDE38(D_01F27FD0, a);
-    func_2BDC48(a, a);
-    func_2BDE38(D_01F28020, D_01F28010);
-    func_2BDE38(D_01F28010, b);
+    sceVu0CopyVector(D_01F27FE0, D_01F27FD0);
+    sceVu0CopyVector(D_01F27FD0, a);
+    sceVu0Normalize(a, a);
+    sceVu0CopyVector(D_01F28020, D_01F28010);
+    sceVu0CopyVector(D_01F28010, b);
     o[7] = 0;
     sh2gfw_Set_SpotLight(D_01F27FC0, &D_01F27FA0, D_01F28000, D_01F27FB0, D_01F27FB4, D_01F27FB8, 0);
 }

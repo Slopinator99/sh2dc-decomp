@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G8 */
+/* fprintf (newlib): named after the public library source */
 #include "types.h"
 
 s32 vfprintf();
@@ -8,7 +9,7 @@ typedef char *va_list;
 #define va_start(ap, last) ((ap) = (va_list)__builtin_next_arg(last) - (8 - __builtin_args_info(1)) * 8)
 #define va_end(ap) ((void)0)
 
-void func_00296930(s32 a, s32 b, ...) {
+void fprintf(s32 a, s32 b, ...) {
     va_list ap;
 
     va_start(ap, b);

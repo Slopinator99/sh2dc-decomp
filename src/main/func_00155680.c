@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* insectPackColor: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -22,6 +23,6 @@ static inline __int128 packBytes(__int128 r_, __int128 g_, __int128 b_, __int128
     return r;
 }
 
-__int128 func_00155680(__int128 r, __int128 g, __int128 b, __int128 a, f32 q) {
+__int128 insectPackColor(__int128 r, __int128 g, __int128 b, __int128 a, f32 q) {
     return packBytes(r, g, b, a, q);
 }

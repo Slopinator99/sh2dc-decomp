@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __moddi3 (libgcc): named after the public library source */
 
 /* gcc 2.9 libgcc2.c with 32-bit words (W_TYPE_SIZE 32): DImode in two SImode halves */
 typedef int SItype __attribute__ ((mode (SI)));
@@ -281,7 +282,7 @@ __udivmoddi4 (UDItype n, UDItype d, UDItype *rp)
 }
 
 /* libgcc2.c __moddi3 */
-DItype func_002BF380(DItype u, DItype v)
+DItype __moddi3(DItype u, DItype v)
 {
   word_type c = 0;
   DIunion uu, vv;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* packetCloseDmaTag: a name of ours, the original name is not known */
 #include "version.h"
 #include "sh2_types.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
@@ -8,4 +9,4 @@ typedef unsigned short u16; typedef unsigned int u32; typedef int s32; typedef s
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-Q *func_00176490(void) { T *t = D_0064D81C; Q *p = D_0064D810; u16 n; n = ((u32)p - (u32)t) >> 4; t->qwc = ((u32)p - (u32)t) >> 4; return p; }
+Q *packetCloseDmaTag(void) { T *t = D_0064D81C; Q *p = D_0064D810; u16 n; n = ((u32)p - (u32)t) >> 4; t->qwc = ((u32)p - (u32)t) >> 4; return p; }

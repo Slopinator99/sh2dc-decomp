@@ -15,7 +15,7 @@ typedef struct {
 } PathV;
 
 f32 enCalcAngleDifference(f32, f32);
-f32 func_00149200(EnLOCAL_DATA *, f32 *, f32 *, f32);
+f32 enemyCheckSightLineTo(EnLOCAL_DATA *, f32 *, f32 *, f32);
 f32 shAngleRegulate(f32);
 void shRotMatrixX(void *, void *, f32);
 void shRotMatrixY(void *, void *, f32);
@@ -57,7 +57,7 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
     vuApplyMatrix(rot, m, rot);
     vuSub(from, &en->scp->pos.x, rot);
     vuCopy(rot, &en->scp->rot.x);
-    dist = func_00149200(en, from, rot, 500.0f);
+    dist = enemyCheckSightLineTo(en, from, rot, 500.0f);
     dir = path->x4;
     if (dist < 0.0f) {
         path->x8 = -dist;
@@ -73,10 +73,10 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
         path->xC = 1;
         a = 0.2617994f + dir;
         rot[1] = a;
-        distA = func_00149200(en, from, rot, dist);
+        distA = enemyCheckSightLineTo(en, from, rot, dist);
         b = dir - 0.2617994f;
         rot[1] = b;
-        distB = func_00149200(en, from, rot, dist);
+        distB = enemyCheckSightLineTo(en, from, rot, dist);
         if (distA < 0.0f && distB >= 0.0f) {
             dir = a;
         } else if (distA >= 0.0f && distB < 0.0f) {
@@ -104,13 +104,13 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
             a = path->x0 + 0.2617994f * getSign(b);
         }
         rot[1] = a;
-        distA = func_00149200(en, from, rot, dist);
+        distA = enemyCheckSightLineTo(en, from, rot, dist);
         if (distA < 0.0f) {
             dir = a;
             break;
         }
         rot[1] = dir;
-        distB = func_00149200(en, from, rot, dist);
+        distB = enemyCheckSightLineTo(en, from, rot, dist);
         if (distB < 0.0f) {
             break;
         }
@@ -120,7 +120,7 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
         }
         b = path->x0 - 0.2617994f * getSign(b);
         rot[1] = b;
-        distB = func_00149200(en, from, rot, dist);
+        distB = enemyCheckSightLineTo(en, from, rot, dist);
         if (distB < 0.0f) {
             dir = b;
             break;
@@ -142,10 +142,10 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
     default:
         a = dir + 0.2617994f * n;
         rot[1] = a;
-        distA = func_00149200(en, from, rot, dist);
+        distA = enemyCheckSightLineTo(en, from, rot, dist);
         b = dir - 0.2617994f * n;
         rot[1] = b;
-        distB = func_00149200(en, from, rot, dist);
+        distB = enemyCheckSightLineTo(en, from, rot, dist);
         if (distA < 0.0f) {
             if (distB < 0.0f) {
                 n++;

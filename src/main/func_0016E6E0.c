@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --asm-mark */
+/* enTY3AddEndurance: a name of ours, the original name is not known */
 
 #include "types.h"
 #include "asm_mark.h"
@@ -7,7 +8,7 @@ s32 enGetMode(S16x5 *);
 void enAddEnduranceDT(s32, f32);
 extern S16x5 D_002D46A8;
 
-void func_0016E6E0(s32 arg0) {
+void enTY3AddEndurance(s32 arg0) {
     S16x5 t = D_002D46A8;
     s32 n;
     f32 x;

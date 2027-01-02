@@ -18,21 +18,21 @@ extern s32 D_01F2C35C, D_01F2C3A4;
 extern Q16 D_01F2C3D0, D_01F2C3F0;
 extern s32 D_01F2C360, D_01F2C370, D_01F2C3E0, D_01F2C3A0, D_01F2C400, D_11C1E80;
 void ConnectCharaWorkAdminOut(s32);
-void func_11FF20();
-void func_2794A0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
 void shCharacterSetPosAfterDemo(f32, s32, Q16 *);
 void DramaDemoFade();
 void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
 void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
 void PlayerEventMove();
 s32 PlayerEventMoveIsEnd();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 f32 shGetDT(void);
 void fontClear();
 void fontMessageNum();
 s32 CharaWorkCreate();
 s32 DramaDemoMain();
-void func_1BD0F0();
+void demoMainLoop();
 void vcReturnPreAutoCamWork();
 void shCharacter_Manage_Delete();
 void PlayerEventMoveCancel();
@@ -47,8 +47,8 @@ s32 func_01F25840(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        func_11FF20(PL, 1);
-        func_2794A0(0x65);
+        playerSetEventFlag4000(PL, 1);
+        playerRequestEventAnime(0x65);
         shCharacterSetPosAfterDemo(-1.5707964f, PL, &D_01F2C3D0);
         D_1144FB8 = 0;
         D_1137700.i = 0;
@@ -62,7 +62,7 @@ s32 func_01F25840(void) {
             ST(0x1E);
             asm { nop }
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0xD);
         }
         break;
@@ -88,7 +88,7 @@ s32 func_01F25840(void) {
         if (DramaDemoMain(&D_01F2C3A0) == 0) {
             break;
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0xD);
         } else {
             ST(0x10);
@@ -100,10 +100,10 @@ s32 func_01F25840(void) {
             ST(0x1F);
             asm { nop }
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0xD);
         }
-        func_1BD0F0(&D_01F2C3A0);
+        demoMainLoop(&D_01F2C3A0);
         break;
     case 0x1F:
         shCharacterSetPosAfterDemo(0.0f, PL, &D_01F2C3F0);
@@ -129,7 +129,7 @@ s32 func_01F25840(void) {
         shCharacter_Manage_Delete(0, 0x200, 0);
         shCharacterSetPosAfterDemo(0.0f, PL, &D_01F2C3F0);
         vcReturnPreAutoCamWork(1);
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         PlayerEventMoveCancel();
         return 1;
     }

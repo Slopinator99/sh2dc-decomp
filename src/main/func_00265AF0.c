@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* loadPoolInit: a name of ours, the original name is not known */
 typedef struct {
     int id;              /* 0x00 */
     unsigned short sub;  /* 0x04 */
@@ -14,7 +15,7 @@ typedef struct {
     Unit *units2; /* 0x10 */
 } Pool;
 
-int func_00265AF0(Pool *p, int size, int count, Unit *u, Unit *u2, char *buf) {
+int loadPoolInit(Pool *p, int size, int count, Unit *u, Unit *u2, char *buf) {
     int i;
 
     if (p != 0) {

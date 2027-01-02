@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
+/* itemDrawLargeChar: a name of ours, the original name is not known */
 /* KR CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
@@ -35,7 +36,7 @@ static inline int vuFtoi4L(float x_) {
 /* an earlier double user of the original file; dropped after compiling (mwcc_post.py) */
 static double tu_context(double a, double b) { return a + b; }
 #endif
-void func_001EAB40(s32 id, s32 x, s32 y, s32 col, s32 arg4, f32 scale) {
+void itemDrawLargeChar(s32 id, s32 x, s32 y, s32 col, s32 arg4, f32 scale) {
     s32 i;
     s32 h;
 

@@ -1,8 +1,9 @@
 /* CFLAGS: -O0 */
+/* sd3dReadSamples: a name of ours, the original name is not known */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
-asm void func_0023C900(void) {
+asm void sd3dReadSamples(void) {
     .set noreorder
     addiu      sp, sp, -0x30
     daddu      t1, a2, zero

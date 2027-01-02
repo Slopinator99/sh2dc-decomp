@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
+/* mpegBsSkip: a name of ours, the original name is not known */
 typedef unsigned long u_long;
 struct BS { u_long buf; int pad8; unsigned char *ptr; unsigned int bits; int pad14; u_long total; unsigned char *start; unsigned char *end; };
-void func_002B8B48(struct BS *s, int n)
+void mpegBsSkip(struct BS *s, int n)
 {
     s->buf <<= n;
     s->bits -= n;

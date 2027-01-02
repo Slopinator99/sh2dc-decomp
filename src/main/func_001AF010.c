@@ -1,4 +1,5 @@
-int func_001AF010(float x, float c, float r) {
+/* isNear: a name of ours, the original name is not known */
+int isNear(float x, float c, float r) {
     if (x < c - r) {
         return 0;
     }

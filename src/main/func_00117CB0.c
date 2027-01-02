@@ -1,3 +1,4 @@
+/* playerResetMoveAngle: a name of ours, the original name is not known */
 #include "version.h"
 #include "sub_character.h"
 
@@ -6,7 +7,7 @@ extern float D_003FFCF8;
 extern float D_003FFD00;
 extern float D_003FFD08;
 
-void func_00117CB0(SubCharacter *a0) {
+void playerResetMoveAngle(SubCharacter *a0) {
 #ifndef VERSION_2001
     if (D_01236268 == 1)
 #endif

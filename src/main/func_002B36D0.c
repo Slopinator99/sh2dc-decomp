@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 --cc01 */
+/* mpegPredictMacroblock: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -14,9 +15,9 @@ typedef struct { u32 x0, x4, src[4], dst[4]; u8 _28[0x100]; char *pic; s32 n, x8
 #include "mpeg_2001.h"
 #ifdef VERSION_2001
 /* 2001 */
- void func_002BA818(char *, s32); void func_002B3920(s32, s32, s32, s32);
+ void mpegErrorf(char *, s32); void mpegPredictBlocks(s32, s32, s32, s32);
 #define V(a) (*(volatile u32 *)(a))
-s32 func_002B36D0(s32 adr, s32 dt, s32 flag, s32 inc)
+s32 mpegPredictMacroblock(s32 adr, s32 dt, s32 flag, s32 inc)
 {
     s32 intra = flag & 1;
     s32 mx = adr % mpeg_x12C;
@@ -28,11 +29,11 @@ s32 func_002B36D0(s32 adr, s32 dt, s32 flag, s32 inc)
         mpeg_b[mpeg_x810].pending = 0;
     } else {
         if ((u32)(inc - 1) >= 3) {
-            func_002BA818("Invalid modion type -- ignored(%d)", inc);
+            mpegErrorf("Invalid modion type -- ignored(%d)", inc);
             mpeg_x11C = 1;
             return 0;
         }
-        func_002B3920(px, py, flag, inc);
+        mpegPredictBlocks(px, py, flag, inc);
         while ((V(0x1000D400) >> 8) & 1) ;
         {
             u64 *t = (u64 *)((mpeg_chain & 0xFFFFFFF) | 0x20000000);
@@ -63,11 +64,11 @@ s32 func_002B36D0(s32 adr, s32 dt, s32 flag, s32 inc)
     return 1;
 }
 #else
- void func_002BA818(Mp *, char *, s32); void func_002B3920(Mp *, s32, s32, s32, s32); void func_002B8168(Mp *);
-s32 func_002B36D0(Mp *p, s32 adr, s32 dt, s32 flag, s32 inc) { s32 intra = flag & 1; s32 mx = adr % p->x12C; s32 my = adr / p->x12C; s32 px = mx << 4, py = my << 4;
+ void mpegErrorf(Mp *, char *, s32); void mpegPredictBlocks(Mp *, s32, s32, s32, s32); void mpegSendMotionDma(Mp *);
+s32 mpegPredictMacroblock(Mp *p, s32 adr, s32 dt, s32 flag, s32 inc) { s32 intra = flag & 1; s32 mx = adr % p->x12C; s32 my = adr / p->x12C; s32 px = mx << 4, py = my << 4;
 if (intra) { while ((*(volatile u32 *)0x1000D400 >> 8) & 1) ; p->e[p->x810].x10 = 0; }
-else { if ((u32)(inc - 1) >= 3) { func_002BA818(p, "Invalid modion type -- ignored(%d)", inc); p->x11C = 1; return 0; }
-func_002B3920(p, px, py, flag, inc); while ((*(volatile u32 *)0x1000D400 >> 8) & 1) ; func_002B8168(p); p->e[p->x810].x10 = 1; }
+else { if ((u32)(inc - 1) >= 3) { mpegErrorf(p, "Invalid modion type -- ignored(%d)", inc); p->x11C = 1; return 0; }
+mpegPredictBlocks(p, px, py, flag, inc); while ((*(volatile u32 *)0x1000D400 >> 8) & 1) ; mpegSendMotionDma(p); p->e[p->x810].x10 = 1; }
 if (dt == 1 && (flag & 2)) p->e[p->x810].xC = 1; else p->e[p->x810].xC = 0;
 p->e[p->x810].x8 = intra;
 if (p->x174 == 3) { p->e[p->x810].x0 = p->x1C0->x0 + (mx * p->x1C0->x10 + my) * 0x180; } else { Pic *q = p->x174 == 2 ? p->x1E0 : p->x1D0; p->e[p->x810].x0 = q->x0 + (mx * q->x10 + my) * 0x180; }

@@ -21,8 +21,8 @@ void sh2gfw_Set_Fogfar(f32);
 void sh2gfw_Set_FogNear(f32);
 void sh2gfw_Set_FogMax(f32);
 void sh2gfw_Set_FogMin();
-void func_2BDE38(f32 *, f32 *);
-void func_2BDC48(f32 *, f32 *);
+void sceVu0CopyVector(f32 *, f32 *);
+void sceVu0Normalize(f32 *, f32 *);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 void fogSetColor(s32, s32, s32, s32);
 void kari_sh2setGS_clearcolor(s32, s32, s32, s32);
@@ -50,7 +50,7 @@ void func_01F29FD0(f32 t) {
         { f32 q3 = 1.0f; f32 q2 = 0.0f; v[i] = func_01F29FA0(D_01F2E8E0[i], 0.65f, q2, q3, t); }
     }
     v[3] = 16.0f;
-    func_2BDE38(D_2D6C30, v);
+    sceVu0CopyVector(D_2D6C30, v);
     for (i = 0; i < 3; i++) {
         v[i] = func_01F29FA0(D_01F2E840[i], D_01F2E860[i], 1.0f, 0.0f, t);
     }
@@ -58,7 +58,7 @@ void func_01F29FD0(f32 t) {
     for (i = 0; i < 4; i++) {
         { f32 q3 = 0.0f; f32 q2 = 1.0f; w[i] = func_01F29FA0(D_01F2E830[i], D_01F2E850[i], q2, q3, t); }
     }
-    func_2BDC48(w, w);
+    sceVu0Normalize(w, w);
     sh2gfw_Set_PallarelLight(w, v, 1);
     for (i = 0; i < 4; i++) {
         { f32 q1 = 128.0f; f32 q3 = 0.0f; v[i] = func_01F29FA0(D_01F2E8C0[i], q1, 1.0f, q3, t); }

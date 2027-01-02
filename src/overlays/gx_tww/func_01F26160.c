@@ -1,17 +1,17 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void func_1B69D0();
+void evDrawCursorFade();
 void EvSubPictureFilter();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
@@ -21,7 +21,7 @@ extern volatile u32 D_11377B8;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-s32 func_1EC130();
+s32 gameGetReadBuffer();
 void FcRead();
 void EvSubPictureInit();
 s32 fsSync();
@@ -38,7 +38,7 @@ extern s32 D_01F2E060, D_01F2E030, D_01F2E090, D_01F2E0C0;
 extern f32 D_01F2E0D0;
 extern s32 D_3D2B50;
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 void fogSetStayPos();
 void fogResetStayPos();
 s32 DramaDemoMain();
@@ -63,7 +63,7 @@ s32 func_01F26160(void) {
     case 0:
         D_1137800 |= 0x80000;
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         D_01F2E064 = D_01F2EA28;
         D_01F2E094 = D_01F2EA20;
         q = D_01F2E0E0;
@@ -72,7 +72,7 @@ s32 func_01F26160(void) {
     case 0x17:
         r = DramaDemoMain(&D_01F2E060);
         EvSubMovieReady(&D_3D2B50, &D_01F2E030, 0xD);
-        if (!((D_1144FB8 >> 9) & 1) && func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (!((D_1144FB8 >> 9) & 1) && shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ST(0xD);
             asm { nop }
         }
@@ -105,7 +105,7 @@ s32 func_01F26160(void) {
         CharaDataDeleteOne(0x408);
         func_221CE0(1);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterSetPosAfterDemo(PL, &D_01F2E0C0, D_01F2E0D0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);

@@ -14,7 +14,7 @@ extern volatile u8 D_01F28220;
 extern volatile u32 D_11377BC;
 extern u32 D_11377B0[];
 extern s32 D_1F28228[];
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 void SeCall(s32, f32, s32);
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
@@ -24,7 +24,7 @@ s32 func_01F265F0(void) {
     s32 i;
     s32 n;
 
-    if (func_1D1100(0, 0x10000000000000ULL) == 0) {
+    if (shPadGetTrigger(0, 0x10000000000000ULL) == 0) {
         return 0;
     }
     for (i = 0; i < 5; i++) {

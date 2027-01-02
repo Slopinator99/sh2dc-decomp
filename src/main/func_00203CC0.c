@@ -1,10 +1,11 @@
+/* playerLowerReadyOff: a name of ours, the original name is not known */
 #include "version.h"
 extern int dt;
 extern char D_003FF804[];
 extern char D_003FF800[];
 int player_flg_on();
 
-void func_00203CC0(void) {
+void playerLowerReadyOff(void) {
     int t1;
     int c1;
     int c2;

@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcIsWaitMode: a name of ours, the original name is not known */
 #include "version.h"
 typedef struct {
     char pad0[V2001(0x2B378, 0x1F9D8)];
@@ -8,7 +9,7 @@ typedef struct {
 } MCWork;
 extern MCWork *D_011F3300;
 
-int func_00226DF0(void) {
+int mcIsWaitMode(void) {
     MCWork *w = D_011F3300;
     signed char m = w->mode;
 

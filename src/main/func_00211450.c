@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* enONICtrlNear211450: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -9,7 +10,7 @@ s32 enCheckSpray(void *);
 s32 enCheckNoDamageHuman(void *);
 void enAttackStart(void *);
 void enAttackCheck(void *, u8);
-f32 * func_00145A10(void *);
+f32 * enemyGetTargetPos(void *);
 f32 enGetPlayerDirection(void *);
 void enFlagSetCritical(void *);
 void enFlagResetCritical(void *);
@@ -21,10 +22,10 @@ f32 enInitPath(f32, f32 *);
 f32 shAngleRegulate(f32);
 f32 shSinCosV_Scale(void *, f32, f32);
 int shGetDF(void);
-int func_00213170(void *);
-s32 func_00213980(void *);
-s32 func_00213A60(void *, s32);
-s32 func_00213AB0(void *, s32);
+int enONICheckDamageResult(void *);
+s32 enONIIsPlayerInArea(void *);
+s32 enONISetAnime(void *, s32);
+s32 enONISetAnimeForce(void *, s32);
 void enONIGetWalkSpeed(void *);
 void enONIGetAttackSpeed(void *);
 float enONIGetRotSpeed(void);
@@ -40,7 +41,7 @@ static inline f32 sign(f32 x) {
     }
     return 0.0f;
 }
-void func_00211450(Arg0 *arg0) {
+void enONICtrlNear211450(Arg0 *arg0) {
     VuVec sp40;
     VuVec sp50;
     S3 *temp_v0;
@@ -51,7 +52,7 @@ void func_00211450(Arg0 *arg0) {
     s8 temp_a0;
 
     if (enCheckDamage(arg0) != 0) {
-        if (func_00213170(arg0) == 0) {
+        if (enONICheckDamageResult(arg0) == 0) {
             if (enCheckSpray(arg0) != 0) {
                 arg0->x2 = 9;
                 arg0->x3 = 0;
@@ -81,14 +82,14 @@ block_4:
         }
 block_13:
         if ((arg0->x9C < 1250.0f) && (enGetMode() >= 2) && (enCheckNoDamageHuman(arg0) == 0)) {
-            func_00213AB0(arg0, 3);
+            enONISetAnimeForce(arg0, 3);
             enInitPath(arg0->x20->x34, (f32 *)&arg0->x24);
             enFlagSetCritical(arg0);
             enAttackStart(arg0);
             arg0->x3 = 4;
             return;
         }
-        if ((func_00213980(arg0) == 0) && !(arg0->x9C <= 1250.0f)) {
+        if ((enONIIsPlayerInArea(arg0) == 0) && !(arg0->x9C <= 1250.0f)) {
             arg0->x2 = 1;
             arg0->x3 = 0;
             return;
@@ -97,13 +98,13 @@ block_13:
         switch (temp_a0) {
         case 0:
             enInitPath(arg0->x20->x34, (f32 *)&arg0->x24);
-            func_00213A60(arg0, 1);
+            enONISetAnime(arg0, 1);
             enONIGetWalkSpeed(arg0);
             arg0->xC4 = 0;
             arg0->x3 += 1;
             
         case 1:
-            temp_v0 = (void *)(func_00145A10(arg0));
+            temp_v0 = (void *)(enemyGetTargetPos(arg0));
             vuZero(sp50);
             var_s0 = 0;
             if (temp_v0->x8 < 22000.0f) {
@@ -145,7 +146,7 @@ block_13:
         case 2:
             enMoveAngleToPlayer(arg0, enONIGetRotSpeed());
             if (arg0->x9C < 500.0f) {
-                func_00213A60(arg0, 2);
+                enONISetAnime(arg0, 2);
                 arg0->x3 = 3;
                 return;
             }
@@ -153,7 +154,7 @@ block_13:
         case 3:
             enMoveAngleToPlayer(arg0, enONIGetRotSpeed());
             if (!(arg0->x9C <= 500.0f) && (arg0->xA > 1)) {
-                func_00213A60(arg0, 1);
+                enONISetAnime(arg0, 1);
                 arg0->x3 = 2;
             }
             break;

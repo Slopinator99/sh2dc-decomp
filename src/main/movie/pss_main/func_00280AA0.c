@@ -7,8 +7,8 @@ extern int D_01222EC4;
 extern char D_011C1E80[];
 int fontClear();
 int dbFlag();
-int func_00206880();
-int func_0026EB60();
+int timeSetFrameCount();
+int subtitleInit();
 int pssInitDisplay();
 
 void pssInit(void) {
@@ -29,11 +29,11 @@ L00280AD0:
 L00280AD8:
     D_01222EB8 = 0;
     c2 = pssInitDisplay();
-    c3 = func_00206880(1);
+    c3 = timeSetFrameCount(1);
     c4 = fontClear();
     t1 = D_01222EC4;
     if (t1 == 0) goto L00280B1C;
-    c5 = func_0026EB60(D_011C1E80);
+    c5 = subtitleInit(D_011C1E80);
 L00280B1C:
     return;
 }

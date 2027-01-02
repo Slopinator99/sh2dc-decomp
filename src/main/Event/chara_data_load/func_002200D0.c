@@ -35,7 +35,7 @@ typedef struct {
 extern MemAdmin D_011F2B40[];
 extern unsigned char D_0123626C;
 int SeekMemAdminCtgry(int ctgry);           /* SeekMemAdminCtgry */
-char *func_00221750(int size);
+char *charaDataAlloc(int size);
 
 extern int D_011F2730;
 extern unsigned char D_012361E0;
@@ -66,7 +66,7 @@ void CharaDataLoadExecJames(WeaponLoad *w) {
             size = 0x10C000;
         }
 #endif
-        w->addr0 = func_00221750(size);
+        w->addr0 = charaDataAlloc(size);
         w->load0 = 1;
         D_011F2B40[k].file0 = w->file0;
         D_011F2B40[k].addr0 = w->addr0;
@@ -77,7 +77,7 @@ void CharaDataLoadExecJames(WeaponLoad *w) {
             size = 0x8E000;
         }
 #endif
-        w->addr1 = func_00221750(size);
+        w->addr1 = charaDataAlloc(size);
         w->load1 = 1;
         D_011F2B40[k].file1 = w->file1;
         D_011F2B40[k].addr1 = w->addr1;
@@ -88,7 +88,7 @@ void CharaDataLoadExecJames(WeaponLoad *w) {
             size = 0x4000;
         }
 #endif
-        w->addr2 = func_00221750(size);
+        w->addr2 = charaDataAlloc(size);
         w->load2 = 1;
         D_011F2B40[k].file2 = w->file2;
         D_011F2B40[k].addr2 = w->addr2;

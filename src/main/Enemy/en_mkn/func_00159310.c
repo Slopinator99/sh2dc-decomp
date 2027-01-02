@@ -8,7 +8,7 @@ typedef struct { f32 f[4]; } V4;
 typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
 typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x50]; f32 dist; s8 pA0[0x40]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
 typedef struct { f32 x0, x4; } Hs; extern Hs D_0058B300;
-s32 enCheckDamage(En *); f32 enReduceHP(En *); void enSetHitBack(En *); f32 enGetPlayerDistance(En *); void enMKNAnimeReset(En *, s32); void enSetNewSize(En *, f32, f32, f32, f32); f32 *func_00145A10(En *); void shSinCosV_Scale(f32 *, f32, f32); f32 shGetDT(void); s32 enCheckFloor(f32 *); s32 enGetStage(void); void enSoundCall3D(s32, f32 *, f32); void enMKNAnimeSet(En *, s32); void enFlagSetRotFloor(En *); void enSetTimer(En *, s32); s32 enReduceTimer(En *); void enFlagResetRotFloor(En *); void enFlagSetMoved(En *); void enAddHP(En *, f32); void enFlagSetNoDamage(En *); void enFlagResetNoDamage(En *);
+s32 enCheckDamage(En *); f32 enReduceHP(En *); void enSetHitBack(En *); f32 enGetPlayerDistance(En *); void enMKNAnimeReset(En *, s32); void enSetNewSize(En *, f32, f32, f32, f32); f32 *enemyGetTargetPos(En *); void shSinCosV_Scale(f32 *, f32, f32); f32 shGetDT(void); s32 enCheckFloor(f32 *); s32 enGetStage(void); void enSoundCall3D(s32, f32 *, f32); void enMKNAnimeSet(En *, s32); void enFlagSetRotFloor(En *); void enSetTimer(En *, s32); s32 enReduceTimer(En *); void enFlagResetRotFloor(En *); void enFlagSetMoved(En *); void enAddHP(En *, f32); void enFlagSetNoDamage(En *); void enFlagResetNoDamage(En *);
 static inline f32 sq(register f32 x) {
     asm { sqrt.s x, x }
     return x;
@@ -62,14 +62,14 @@ void enMKNCtrlWaitJump(En *dp) {
         }
         break;
     case 1:
-        ppos = func_00145A10(dp);
+        ppos = enemyGetTargetPos(dp);
         { Sc *c = dp->scp; f32 v = 2000.0f; f32 *q = X40; shSinCosV_Scale(q, c->ry, v); }
         d = VY;
         VY += 9800.0f * shGetDT();
         if (d < 0.0f) {
             dp->uC = 0;
             if (VY >= 0.0f) {
-                d = func_00145A10(dp)[1] - dp->scp->pos[1];
+                d = enemyGetTargetPos(dp)[1] - dp->scp->pos[1];
                 d = sq(0.25f + 2.0f * (30.0f * (30.0f * d)) / 9800.0f) - 1.0f;
                 dp->uC = ftoi(30720.0f / d);
             }

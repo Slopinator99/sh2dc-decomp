@@ -4,7 +4,7 @@
 #include "sh_vu_inline.h"
 
 f32 shMulMatrix(void *, void *, void *);
-f32 func_002BDE48(void *, void *);
+f32 sceVu0CopyMatrix(void *, void *);
 
 extern s32 D_00E82A20;
 
@@ -22,7 +22,7 @@ void EFCTThreeDWork(Arg0 *arg0) {
     vuUnitMatrix(sp30);
     vuTransMatrix(sp30, sp30, (s8 *)arg0->x40);
     vuTransMatrix(sp30, sp30, (s8 *)arg0->x20);
-    func_002BDE48(spB0, (s8 *)(&D_00E82A20));
+    sceVu0CopyMatrix(spB0, (s8 *)(&D_00E82A20));
     shMulMatrix(sp70, spB0, sp30);
     for (var_s0 = 0; var_s0 < arg0->x10; var_s0 += 1) {
         arg0->x54[var_s0].x48 = vuProject(spF0, sp70, arg0->x54[var_s0].x0);

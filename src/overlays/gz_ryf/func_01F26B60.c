@@ -11,17 +11,17 @@ void PictureLoadImage(s32, s32, s32, s32);
 void shQzero(PicDraw_Data *, s32);
 void PictureDraw(PicDraw_Data *);
 void EvSubPictureStart();
-void func_1B69D0();
-s32 func_1EC130();
+void evDrawCursorFade();
+s32 gameGetReadBuffer();
 extern volatile s32 D_01F29DA8;
 
 void func_01F26B60(f32 a, f32 b) {
     volatile PicDraw_Data m;
 
     EvSubPictureStart();
-    PictureLoadImage(func_1EC130(), 0, -1, -1);
+    PictureLoadImage(gameGetReadBuffer(), 0, -1, -1);
     shQzero((PicDraw_Data *)&m, 0x44);
-    m.ap = (struct sh2gfw_AREA_HEAD *)func_1EC130();
+    m.ap = (struct sh2gfw_AREA_HEAD *)gameGetReadBuffer();
     m.tex = -1;
     m.clut = -1;
     m.status |= 1;
@@ -68,5 +68,5 @@ void func_01F26B60(f32 a, f32 b) {
     m.status |= 2;
     m.otp = 5;
     PictureDraw((PicDraw_Data *)&m);
-    func_1B69D0();
+    evDrawCursorFade();
 }

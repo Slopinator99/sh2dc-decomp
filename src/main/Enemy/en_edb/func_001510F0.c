@@ -36,7 +36,7 @@ struct _anon_anime_0
 };
 void enSetTimer();
 int enReduceTimer();
-void func_0014AAD0();
+void enemyClearBloodPools();
 void enSetBlur();
 void enResetFilter();
 void enEDBCtrlDead();
@@ -52,7 +52,7 @@ void enEDBCtrlDead(EnLOCAL_DATA *dp) {
     }
     if (enReduceTimer(dp) <= 0) {
         enResetFilter();
-        func_0014AAD0();
+        enemyClearBloodPools();
         D_011377DC |= 0x400000;
     }
 }

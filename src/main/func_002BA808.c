@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
-int func_001EA410();
-void func_002BA808(char *s)
+/* mpegPrintError: a name of ours, the original name is not known */
+int wrapPrintf();
+void mpegPrintError(char *s)
 {
-    func_001EA410("[MPEG ERROR]%s\n", s);
+    wrapPrintf("[MPEG ERROR]%s\n", s);
 }

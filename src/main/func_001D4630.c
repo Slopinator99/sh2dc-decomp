@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mapDrawPlayerMark: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -12,7 +13,7 @@ void PictureLoadImage(sh2gfw_AREA_HEAD *, int, int, int);
 f32 shSinF(f32);
 f32 shCosF(f32);
 s32 RoomNameJms(void);
-void func_001D4C80(f32 *, f32 *);
+void mapGetPlayerPos(f32 *, f32 *);
 typedef struct { s16 u0; s16 v0; s16 u1; s16 v1; } MarkRect;
 extern SubCharacter *D_003FF780;
 extern s32 D_01137CC0;
@@ -22,7 +23,7 @@ extern f32 chz_mrk_dat_hotel_gbb;
 extern f32 D_01180168;
 extern f32 D_01180170;
 extern MarkRect D_00369190[2];
-void func_001D4630(void) {
+void mapDrawPlayerMark(void) {
     Picture pic;
     f32 q[2][4][2];
     f32 x;
@@ -58,7 +59,7 @@ void func_001D4630(void) {
             return;
         }
     }
-    func_001D4C80(&x, &y);
+    mapGetPlayerPos(&x, &y);
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
     if ((D_011800E0 == 16) || (D_011800E0 == 17)) {
 #else

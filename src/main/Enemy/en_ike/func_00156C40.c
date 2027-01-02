@@ -7,7 +7,7 @@
 #pragma global_optimizer off
 
 typedef int u128 __attribute__((mode(TI)));
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enCheckHuggedPlayer(void); void enResetDamage(EnLOCAL_DATA *); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enIKECheckNearPlayer(EnLOCAL_DATA *); void func_00157EF0(EnLOCAL_DATA *, s32); void enAttackStart(EnLOCAL_DATA *); void enFlagSetCritical(EnLOCAL_DATA *); void enAttackCheck(EnLOCAL_DATA *, s32); void enSetTimer(EnLOCAL_DATA *, s32); s32 enCheckDeadPlayer(void); void enAttackCheckHug(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); s32 shRandI(void); void enSoundCall(s32, f32 *, f32); void enFlagResetCritical(EnLOCAL_DATA *); void enIKESoundSigns(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enCheckHuggedPlayer(void); void enResetDamage(EnLOCAL_DATA *); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enIKECheckNearPlayer(EnLOCAL_DATA *); void enIKESetAnime(EnLOCAL_DATA *, s32); void enAttackStart(EnLOCAL_DATA *); void enFlagSetCritical(EnLOCAL_DATA *); void enAttackCheck(EnLOCAL_DATA *, s32); void enSetTimer(EnLOCAL_DATA *, s32); s32 enCheckDeadPlayer(void); void enAttackCheckHug(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); s32 shRandI(void); void enSoundCall(s32, f32 *, f32); void enFlagResetCritical(EnLOCAL_DATA *); void enIKESoundSigns(EnLOCAL_DATA *);
 void enIKECtrlAttack(EnLOCAL_DATA *dp) {
     if (enCheckDamage(dp)) {
         if (enCheckHuggedPlayer()) {
@@ -23,7 +23,7 @@ void enIKECtrlAttack(EnLOCAL_DATA *dp) {
     switch (dp->slv) {
     case 0:
         enIKECheckNearPlayer(dp);
-        func_00157EF0(dp, 2);
+        enIKESetAnime(dp, 2);
         enSetNewSize(dp, 150.0f, V2001S(625.0f, 625.0f, 600.0f), 400.0f, 600.0f);
         enAttackStart(dp);
         dp->flag |= 0x8000;
@@ -36,17 +36,17 @@ void enIKECtrlAttack(EnLOCAL_DATA *dp) {
         if (dp->anim_n == -1) {
             dp->u.ike.pipe_count = 0;
             if (dp->flag & 4) {
-                func_00157EF0(dp, 6);
+                enIKESetAnime(dp, 6);
                 dp->slv = 4;
             } else {
-                func_00157EF0(dp, 3);
+                enIKESetAnime(dp, 3);
                 dp->slv++;
             }
         }
         break;
     case 2:
         if (dp->anim_n == -1) {
-            func_00157EF0(dp, 4);
+            enIKESetAnime(dp, 4);
             enAttackStart(dp);
             enSetTimer(dp, 0x78);
             dp->flag &= ~0x8000;
@@ -66,7 +66,7 @@ void enIKECtrlAttack(EnLOCAL_DATA *dp) {
             enSetTimer(dp, 0x78);
         }
         if (!enCheckHuggedPlayer()) {
-            func_00157EF0(dp, 5);
+            enIKESetAnime(dp, 5);
             dp->slv++;
         }
         break;

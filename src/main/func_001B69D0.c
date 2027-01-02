@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
+/* evDrawCursorFade: a name of ours, the original name is not known */
 #pragma global_optimizer off
 #include "types.h"
 #include "sh2_types.h"
@@ -11,7 +12,7 @@ void shQzero(void *, s32);
 void PictureDraw(PicDraw_Data *);
 s32 spkDmaKick(void);
 void d1cSend(s32);
-void func_001B69D0(void)
+void evDrawCursorFade(void)
 {
   PicDraw_Data s;
   if (D_01137C50)

@@ -1,3 +1,4 @@
+/* mapDimSpotLight: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -7,7 +8,7 @@ extern f32 D_002D6C94;
 extern f32 D_002D6C98;
 extern f32 D_003A7EC4;
 
-s32 func_00285310(void) {
+s32 mapDimSpotLight(void) {
     f32 temp_f1;
 
     temp_f1 = D_003A7EC4 - PAL(0.15555556f, 0.18666667f);

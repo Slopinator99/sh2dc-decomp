@@ -18,8 +18,8 @@ typedef struct {
     f32 Time1;
 } HH_Flame_01_Param;
 
-unsigned int func_00277480(HH_Object_Flame_01 *, HH_Flame_01_Param *);
-void func_00277A50(HH_Object_Flame_01 *, HH_Flame_01_Param *);
+unsigned int Flame01_Initialize(HH_Object_Flame_01 *, HH_Flame_01_Param *);
+void Flame01_Object_Draw(HH_Object_Flame_01 *, HH_Flame_01_Param *);
 
 unsigned int HH_Class_Flame_01(void *pBlock, HH_Flame_01_Param *pParam) {
     unsigned int result = 1;
@@ -27,7 +27,7 @@ unsigned int HH_Class_Flame_01(void *pBlock, HH_Flame_01_Param *pParam) {
 
     switch (pThis->Step) {
     case 0:
-        func_00277480(pThis, pParam);
+        Flame01_Initialize(pThis, pParam);
         if (pParam->Time0 == 0.0f) {
             pThis->Step = 2;
         } else {
@@ -44,7 +44,7 @@ unsigned int HH_Class_Flame_01(void *pBlock, HH_Flame_01_Param *pParam) {
         } else {
             pThis->Rate = pThis->Timer / pParam->Time1;
         }
-        func_00277A50(pThis, pParam);
+        Flame01_Object_Draw(pThis, pParam);
         pThis->Timer += 0.033333335f;
         break;
     case 3:

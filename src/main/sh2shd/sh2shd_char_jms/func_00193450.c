@@ -38,8 +38,8 @@ struct _anon_anime_0
 };
 void shCharacterGetPartsMatrixForShadow(float mat[4], unsigned short kind, unsigned short id, unsigned int parts_name);
 void sh2shd_renew_char_man_parallel(SHADOW_CHAR_MAN *, f32 *);
-s32 func_002BDB88();
-s32 func_002BDCD0();
+s32 sceVu0ApplyMatrix();
+s32 sceVu0InversMatrix();
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -57,8 +57,8 @@ void sh2shd_renew_char_man_parallel(SHADOW_CHAR_MAN *man, f32 *virtual_light_pos
         temp_s1 = var_s0 * 0x70;
         temp_a0 = (Unk193450 *)((float *)((s8 *)(*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + temp_s1));
         shCharacterGetPartsMatrixForShadow((float *)temp_a0, man->kind, man->id, temp_a0->x6C);
-        func_002BDCD0(sp50, (s8 *)(*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + temp_s1);
-        func_002BDB88((s8 *)(*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + temp_s1 + 0x40, sp50, virtual_light_position);
+        sceVu0InversMatrix(sp50, (s8 *)(*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + temp_s1);
+        sceVu0ApplyMatrix((s8 *)(*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + temp_s1 + 0x40, sp50, virtual_light_position);
         *(s32 *)(temp_s1 + (s32)(*(Q_WORDDATA * *)&man->drop_shadow_matrix[3][1]) + 0x50) = 0x461C4000;
         var_s0 += 1;
     }

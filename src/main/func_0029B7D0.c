@@ -1,9 +1,10 @@
+/* strncmp (newlib): named after the public library source */
 /* strncmp: hand-written assembly in the original library (newlib, libc/machine/r5900/strncmp.S, by Jeff Johnston).
    No compiler produces it, so it is kept as assembly.
    Copyright (C) 1999 by Cygnus Solutions. All rights reserved.
    Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is
    preserved. */
-asm void func_0029B7D0(void) {
+asm void strncmp(void) {
     .set noreorder
     bnez a2, L0029B7E0
     or v1, a0, a1

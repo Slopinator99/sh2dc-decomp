@@ -1,10 +1,11 @@
 /* CFLAGS: -O3,p */
+/* shSemaWakeAllMain: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 SignalSema();
 s32 ReferSemaStatus(s32, void *);
 
-void func_001EA050(s32 arg0) {
+void shSemaWakeAllMain(s32 arg0) {
     struct { s32 f30; s32 f34; u8 padZ0[0x10]; } sp30_s;
     s32 n;
 

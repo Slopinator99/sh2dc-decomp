@@ -1,12 +1,12 @@
 #pragma opt_common_subs on
 #include "types.h"
 
-s32 func_0017BB80();
+s32 drawEnvGetFlashlightState();
 s32 kari_sh2gfw_vu_change();
 s32 sh2gfw_Get_NightOrDay();
 s32 SetLightMode();
-s32 func_0018E4C0();
-s32 func_002414A0();
+s32 lensFlareSetOff();
+s32 drawEnvChangeRoom();
 s32 sh2gfw_Set_MicroCode();
 extern s16 D_003A7EA2;
 extern s16 D_003A7EAA;
@@ -19,7 +19,7 @@ void sh2gfw_On_JmsSPOT(void) {
     s32 temp_v1;
     s32 var_s0;
 
-    if ((sh2gfw_Get_NightOrDay() == 0) || (func_0017BB80() == 0) || ((D_011377FC >> 0x11) & 1)) {
+    if ((sh2gfw_Get_NightOrDay() == 0) || (drawEnvGetFlashlightState() == 0) || ((D_011377FC >> 0x11) & 1)) {
         return;
     }
     var_s0 = 0;
@@ -32,10 +32,10 @@ void sh2gfw_On_JmsSPOT(void) {
     }
     sh2gfw_Set_MicroCode(2);
     SetLightMode(2);
-    func_002414A0(0, 1);
+    drawEnvChangeRoom(0, 1);
     D_003A7EA2 = 1;
-    func_0018E4C0(0);
-    func_0018E4C0(1);
+    lensFlareSetOff(0);
+    lensFlareSetOff(1);
     D_003A7EAE = 2;
     D_003A7EAA = 0x3C;
 }

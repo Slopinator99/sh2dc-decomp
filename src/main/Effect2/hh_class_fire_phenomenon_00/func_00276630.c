@@ -1,3 +1,4 @@
+/* FirePhenomenon00_Object_Initialize: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Initialize (src/Effect2/hh_class_fire_phenomenon_00.c, beta debug symbols, exact) */
 #include "types.h"
 
@@ -13,7 +14,7 @@ typedef struct {
     s8 p00[0x40];
     /* 0x40 */ s32 x40;
 } Unk276630_2;
-s32 func_00276630(Unk276630 *arg0) {
+s32 FirePhenomenon00_Object_Initialize(Unk276630 *arg0) {
     u32 var_a0;
     u32 var_a0_2;
 

@@ -4,7 +4,7 @@
 
 s32 Sort2();
 s32 Link();
-s32 func_002A9918();
+s32 SyncDCache();
 
 void Make2ndOT(ktVif1Ot2 *arg0) {
     _sceDmaTag *temp_s0;
@@ -21,5 +21,5 @@ void Make2ndOT(ktVif1Ot2 *arg0) {
             Sort2(temp_s0, var_s3);
         }
     }
-    func_002A9918(temp_s0, (s32)temp_s0 + (arg0->length_2 * 0x10));
+    SyncDCache(temp_s0, (s32)temp_s0 + (arg0->length_2 * 0x10));
 }

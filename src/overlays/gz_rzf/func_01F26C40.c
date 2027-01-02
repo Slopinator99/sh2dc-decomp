@@ -13,8 +13,8 @@ typedef struct {
     s8 c14;
 } P;
 void vwGetViewPosition();
-s32 *func_2413B0(void);
-s32 func_17B600(void);
+s32 *drawEnvGetCurrent(void);
+s32 drawAlwaysZero17B600(void);
 P *sh2gfw_Get_FilterCommandParams(void);
 void sh2gfw_Reset_FilterCommand();
 
@@ -27,8 +27,8 @@ void func_01F26C40(void) {
     s32 k;
 
     vwGetViewPosition(&v);
-    p = func_2413B0();
-    if (func_17B600() == 0) {
+    p = drawEnvGetCurrent();
+    if (drawAlwaysZero17B600() == 0) {
         switch (*p) {
         case 0xC005B:
             m = *(volatile s32 *)0x0064F9B0;

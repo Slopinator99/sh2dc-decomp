@@ -1,4 +1,5 @@
-asm void func_002BDC88(void) {
+/* sceVu0TransposeMatrix (libvu0): named after the public Sony SDK function that does the same */
+asm void sceVu0TransposeMatrix(void) {
     .set noreorder
     lq t0, 0x0(a1)
     lq t1, 0x10(a1)

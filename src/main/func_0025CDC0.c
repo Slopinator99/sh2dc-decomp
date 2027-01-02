@@ -1,3 +1,4 @@
+/* effectTextureLoadUnder: a name of ours, the original name is not known */
 #include "types.h"
 
 s32 TextureBinary_DesignateEntryLevel_Load();
@@ -5,7 +6,7 @@ s32 TextureContext_DesignateEntryLevelUnder_AllClear();
 s32 HH_MemoryManager_AllocateMemoryBlock_Check();
 s32 HH_MemoryManager_MemoryBlock_All_Allocate();
 
-s32 func_0025CDC0(s32 arg0) {
+s32 effectTextureLoadUnder(s32 arg0) {
     s32 var_s0;
 
     var_s0 = 0;

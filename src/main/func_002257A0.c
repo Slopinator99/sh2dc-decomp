@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcBootCheckStep: a name of ours, the original name is not known */
 /* RODATA: 0x3C88A0 */
 #include "types.h"
 #include "version.h"
@@ -90,21 +91,21 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 typedef struct { s32 flag; s8 p4, slot, slot2, p7; s32 id; s32 fd; } Mj; extern Mj D_011F3310;
-void func_00225480(s8); void func_002246B0(void); void func_00224760(void); void func_00225780(void); void func_002286D0(s8); void mcLoadData2(s8, s16);
+void mcCancelCheckJobs(s8); void mcWorkInit(void); void func_00224760(void); void mcClearActiveFlag(void); void mcRequestLoad(s8); void mcLoadData2(s8, s16);
 
-s32 func_002257A0(void) {
+s32 mcBootCheckStep(void) {
     s32 i;
 
     if (!(D_011F3310.flag & 4)) {
         D_011F3310.p4 = -1;
-        func_002246B0();
+        mcWorkInit();
         D_011F3310.flag |= 4;
     }
     func_00224760();
     switch (D_011F3300->x2B507) {
     case 0:
         for (i = 0; i < 2; i++) {
-            func_00225480(i);
+            mcCancelCheckJobs(i);
             D_011F3300->x2B3AE[i] = 1;
         }
         D_011F3300->x2B4F4 = -1;
@@ -118,7 +119,7 @@ s32 func_002257A0(void) {
         if (D_011F3300->head == D_011F3300->tail) {
             for (i = 0; i < 2; i++) {
                 if (D_011F3300->x2B3AE[i] < 2) {
-                    func_00225780();
+                    mcClearActiveFlag();
                     break;
                 }
             }
@@ -155,11 +156,11 @@ s32 func_002257A0(void) {
             return -2;
         }
         if ((a == 2 || a == 3) && !(D_011F3300->x2B509 & 1)) {
-            func_002286D0(0);
+            mcRequestLoad(0);
             D_011F3300->x2B507 = V2001(5, 2);
         }
         if ((b == 2 || b == 3) && !(D_011F3300->x2B509 & 2)) {
-            func_002286D0(1);
+            mcRequestLoad(1);
             D_011F3300->x2B507 = V2001(5, 2);
         }
         break;
@@ -167,7 +168,7 @@ s32 func_002257A0(void) {
 #ifndef VERSION_2001
     case 5:
         if (D_011F3300->x2B3AE[D_011F3300->x2B375] != 2 && D_011F3300->x2B3AE[D_011F3300->x2B375] != 3) {
-            func_00225780();
+            mcClearActiveFlag();
         } else if (D_011F3300->x2B37A == 4) {
             D_011F3300->x2B507 = 2;
         }
@@ -175,7 +176,7 @@ s32 func_002257A0(void) {
 #endif
     case 2:
         if (D_011F3300->x2B3AE[D_011F3300->x2B375] != 2 && D_011F3300->x2B3AE[D_011F3300->x2B375] != 3) {
-            func_00225780();
+            mcClearActiveFlag();
         } else if (D_011F3300->x2B376 == -1) {
             s32 n;
             if (D_011F3300->x2B4FC[0] != -1) {
@@ -225,7 +226,7 @@ s32 func_002257A0(void) {
             || ((D_011F3300->x2B3AE[0] == 2 || D_011F3300->x2B3AE[0] == 3) && D_011F3300->x2B3B1[0][0] == 0) || ((D_011F3300->x2B3AE[1] == 2 || D_011F3300->x2B3AE[1] == 3) && D_011F3300->x2B3B1[1][0] == 0)
 #endif
             ) {
-            func_00225780();
+            mcClearActiveFlag();
         }
         break;
     }

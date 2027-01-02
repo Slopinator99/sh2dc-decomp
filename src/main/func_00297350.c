@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* _fwalk (newlib): named after the public library source */
 #include "types.h"
 
-s32 func_00297350(s32 arg0, s32 (*arg1)(void *))
+s32 _fwalk(s32 arg0, s32 (*arg1)(void *))
 {
   s32 var_s0;
   s32 var_s3;

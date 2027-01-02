@@ -4,7 +4,7 @@
 s32 RoomNameJms(void);
 f32 shRandF(void);
 f32 shAngleRegulate(f32);
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
 extern f32 D_1F27F20[];
 extern s32 D_3D31F0;
@@ -20,8 +20,8 @@ void func_01F261B0(void) {
             D_1F27F20[i] = shAngleRegulate(3.1415927f * (2.0f * shRandF()));
         }
     } else if (v == 0x79 && !((*(volatile u32 *)0x011377D8 >> 12) & 1)) {
-        *(s32 *)0x01F27F00 = func_2215F0(&D_3D31F0, 0x200);
-        *(s32 *)0x01F27F08 = func_2215F0(&D_3D31E8, 0x200);
+        *(s32 *)0x01F27F00 = charaDataRead(&D_3D31F0, 0x200);
+        *(s32 *)0x01F27F08 = charaDataRead(&D_3D31E8, 0x200);
         *(volatile u32 *)0x011377FC &= ~0x02000000;
         fsSync(0, -1);
     }

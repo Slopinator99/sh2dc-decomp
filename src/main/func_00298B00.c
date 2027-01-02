@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __lo0bits (newlib): named after the public library source */
 #include "types.h"
 
 /* newlib __lo0bits (mprec.c) */

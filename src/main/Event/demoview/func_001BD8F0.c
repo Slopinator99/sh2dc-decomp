@@ -5,10 +5,10 @@
 typedef int u128 __attribute__((mode(TI)));
 void shQzero(void *, s32);
 void PictureDraw(PicDraw_Data *);
-s32 func_001817E0(void);
+s32 filterIsActive(void);
 void DramaDemoFade(void) {
     PicDraw_Data s __attribute__((aligned(16)));
-    if (func_001817E0() == 0) {
+    if (filterIsActive() == 0) {
         shQzero(&s, 0x44);
         s.r = 0;
         s.g = 0;

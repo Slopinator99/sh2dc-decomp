@@ -3,13 +3,13 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern u8 D_003FFC0A, D_003FF7F9, D_003FFAAD, D_003FFCAC, D_003FFCA7; extern f32 D_003FFD10, D_003FFBFC; void shCharacterAnimeSpeedAdd_(SubCharacter *, s32, s32); void PlayerSetAttackWithWalkIsOk(void); void func_00114010(SubCharacter *);
+extern u8 D_003FFC0A, D_003FF7F9, D_003FFAAD, D_003FFCAC, D_003FFCA7; extern f32 D_003FFD10, D_003FFBFC; void shCharacterAnimeSpeedAdd_(SubCharacter *, s32, s32); void PlayerSetAttackWithWalkIsOk(void); void playerAnimeSpeed24(SubCharacter *);
 void lower_walk_2d(SubCharacter *p) {
     s32 shr0;
     s16 ana;
     f32 z = 0.0f;
     if (D_003FFCAC == (shr0 = 8)) {
-        func_00114010(p);
+        playerAnimeSpeed24(p);
     } else {
         switch (D_003FFC0A) {
         case 0:

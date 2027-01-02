@@ -1,4 +1,5 @@
-asm void func_0023D678(void) {
+/* sd3dFilterMixStart: a name of ours, the original name is not known */
+asm void sd3dFilterMixStart(void) {
     .set noreorder
     addiu      sp, sp, -0xA0
     sd         fp, 0x80(sp)
@@ -113,7 +114,7 @@ L0023D810:
     pcpyld     s7, t7, s7
     pcpyld     t8, s0, t8
 L0023D82C:
-    .word 0x041100C7 /* bal func_0023DB4C */
+    .word 0x041100C7 /* bal sd3dFilterMixLoop */
     pref      0x00, 0x0(t9)
     addiu      s5, s3, 0x30
     lq         fp, 0x0(t9)
@@ -201,7 +202,7 @@ L0023D970:
     sw         s2, 0xE4(s6)
     sq         s0, 0x0(s3)
     pref       0x00, 0x0(s2)
-    .word 0x04110073 /* bal func_0023DB4C */
+    .word 0x04110073 /* bal sd3dFilterMixLoop */
     pref      0x00, 0x0(t9)
     pextuw     s2, zero, t9
     pextuw     s2, zero, s2
@@ -296,7 +297,7 @@ L0023DAD8:
     sw         s2, 0xE4(s6)
     sq         s0, 0x0(s3)
     pref       0x00, 0x0(s2)
-    .word 0x04110019 /* bal func_0023DB4C */
+    .word 0x04110019 /* bal sd3dFilterMixLoop */
     pref      0x00, 0x0(t9)
     blez       fp, L0023DAFC
     lq        fp, 0x0(t9)

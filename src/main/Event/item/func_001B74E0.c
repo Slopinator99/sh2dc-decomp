@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_01137C60[]; extern u16 D_01137C6C[]; extern u8 D_01236265;
-void func_00286FE0(s32); void GameItemGetCountUp(void);
+void rankAddItemFlag(s32); void GameItemGetCountUp(void);
 static inline s32 lim(s32 v) {
     s32 hi = 999;
     asm {
@@ -22,29 +22,29 @@ void ItemGet(s32 kind) {
     case V2001(0x15, 0x12):
         break;
     case V2001(0x10, 0xE):
-        func_00286FE0(1);
+        rankAddItemFlag(1);
         break;
     case V2001(0xC, 0xA):
-        func_00286FE0(2);
+        rankAddItemFlag(2);
         break;
     case V2001(0x19, 0x16):
-        func_00286FE0(4);
+        rankAddItemFlag(4);
         break;
     case V2001(0x4A, 0x47):
-        func_00286FE0(8);
+        rankAddItemFlag(8);
         break;
     case V2001(0x4B, 0x48):
-        func_00286FE0(0x10);
+        rankAddItemFlag(0x10);
         break;
     case V2001(0x4C, 0x49):
-        func_00286FE0(0x20);
+        rankAddItemFlag(0x20);
         break;
     case V2001(0x4D, 0x4A):
-        func_00286FE0(0x40);
+        rankAddItemFlag(0x40);
         break;
 #ifndef VERSION_2001
     case 0x4E:
-        func_00286FE0(0x80);
+        rankAddItemFlag(0x80);
         break;
 #endif
     default:

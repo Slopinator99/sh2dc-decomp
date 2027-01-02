@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* playerSetRoomLimit: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 
@@ -8,7 +9,7 @@ extern s8 D_003FFAAB;
 extern s32 D_011F5318;
 extern s32 D_011F5320;
 
-void func_0023C430(void) {
+void playerSetRoomLimit(void) {
     s32 temp_v0;
     s8 var_v1;
 

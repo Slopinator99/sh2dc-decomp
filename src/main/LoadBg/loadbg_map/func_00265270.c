@@ -5,7 +5,7 @@ extern char D_0039F5A0[];
 int sh2gfw_Set_BlockLocal();
 int sh2gfw_Delete_BlockLocal();
 int verbose();
-int func_001EA410();
+int wrapPrintf();
 
 int loadBgMAP_BlockInit(int a0, int a1) {
     int a2;
@@ -37,7 +37,7 @@ int loadBgMAP_BlockInit(int a0, int a1) {
     c2 = verbose(1, "loadbg_map.c:228> Block(0x%08x): registed\n", s0);
     goto L0026531C;
 L00265308:
-    c3 = func_001EA410("loadbg_map.c:230> Block(0x%08x): not exist!!\n", s0);
+    c3 = wrapPrintf("loadbg_map.c:230> Block(0x%08x): not exist!!\n", s0);
 L0026531C:
     v0 = 1;
     goto L00265350;

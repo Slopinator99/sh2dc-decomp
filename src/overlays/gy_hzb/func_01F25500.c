@@ -18,9 +18,9 @@ extern s32 D_11D1E80, D_01F27B10, D_3D2770, D_3D2778;
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
 void EvSubPictureFilter();
-void func_1B69D0();
+void evDrawCursorFade();
 void func_01F25C40(void);
-void func_11FF20();
+void playerSetEventFlag4000();
 void fontMessageNum();
 int SeCallPos(int sd_no, float volume, s32 *pos, int status);
 s32 fontGetStatus();
@@ -31,8 +31,8 @@ s32 ScreenEffectFadeCheck();
 s32 EvSubItemUse0();
 f32 shGetDT(void);
 void SeCall(s32, f32, s32);
-s32 func_1D1100(s32, u64);
-s32 func_1B57F0();
+s32 shPadGetTrigger(s32, u64);
+s32 evMessageStep();
 
 s32 func_01F25500(void) {
     s32 st;
@@ -47,7 +47,7 @@ s32 func_01F25500(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         func_01F25C40();
-        func_1B69D0();
+        evDrawCursorFade();
         break;
     case 0x1F:
     case 0x21:
@@ -56,13 +56,13 @@ s32 func_01F25500(void) {
         EvSubPictureDisplayOnly();
         EvSubPictureFilter();
         func_01F25C40();
-        func_1B69D0();
+        evDrawCursorFade();
         break;
     }
     st = D_1137720;
     switch (st) {
     case 0:
-        func_11FF20(PL, 1);
+        playerSetEventFlag4000(PL, 1);
         f = D_11377CC;
         if ((f >> 3) & 1) {
             D_01F27C08.f = 1.0f;
@@ -163,7 +163,7 @@ s32 func_01F25500(void) {
         break;
     }
     case 0x10:
-        if (func_1D1100(0, 0x10000000000000ULL) != 0 || func_1D1100(0, 0x20000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x10000000000000ULL) != 0 || shPadGetTrigger(0, 0x20000000000000ULL) != 0) {
             f = D_11377CC;
             if (((f >> 5) & 1) || ((f >> 6) & 1)) {
                 ScreenEffectFadeStart(1, 0.0f);
@@ -174,7 +174,7 @@ s32 func_01F25500(void) {
         }
         break;
     case 0x1F:
-        if (func_1B57F0(5) == 0) {
+        if (evMessageStep(5) == 0) {
             break;
         }
         ScreenEffectFadeStart(1, 0.0f);
@@ -187,7 +187,7 @@ s32 func_01F25500(void) {
         ST(0xD);
         break;
     case 0xD:
-        func_11FF20(PL, 0);
+        playerSetEventFlag4000(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         D_11377CC &= ~0x20;
         D_11377CC &= ~0x40;

@@ -1,14 +1,15 @@
 /* CC: ee-gcc -O2 -G8 */
+/* sceSifRemoveRpc (libsifrpc): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-s32 func_002B1AE0();
-s32 func_002B1B28();
-void *func_002AC548(void *arg0, void *arg1)
+s32 DIntr();
+s32 EIntr();
+void *sceSifRemoveRpc(void *arg0, void *arg1)
 {
   void *temp_v0;
   void *var_s0;
   void *var_v1;
-  func_002B1AE0();
+  DIntr();
   var_s0 = *((void **) (((s8 *) arg1) + 8));
   if (var_s0 == arg0)
   {
@@ -42,6 +43,6 @@ void *func_002AC548(void *arg0, void *arg1)
 
     }
   }
-  func_002B1B28();
+  EIntr();
   return var_s0;
 }

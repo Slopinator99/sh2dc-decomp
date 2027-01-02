@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* playerCopyBoatPos: a name of ours, the original name is not known */
 #include "sub_character.h"
 #include "sh2_types.h"
 typedef struct {
@@ -11,7 +12,7 @@ extern SubCharacter *D_003FF780;
 extern SubCharacter *D_0120D710;
 shCharaInfo *GetPlayerInfoForCameraCtrl(void); /* GetPlayerInfoForCameraCtrl */
 
-void func_00261230(void) {
+void playerCopyBoatPos(void) {
     shCharaInfo *d;
 
     if (D_003FF780->status & 0x20000) {

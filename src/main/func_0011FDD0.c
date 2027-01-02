@@ -1,4 +1,5 @@
 /* CFLAGS: -O1,p */
+/* charaCopyAnimeFromPartner: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh2_types.h"
@@ -6,7 +7,7 @@
 
 #define NULL ((void *)0)
 s8 *shCharacterGetSubCharacter(u16, s16);
-s32 func_00279C70(void);
+s32 playerStub279C70(void);
 void shUpdateWeaponMatrixAfterAnime(s8 *, s16);
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
@@ -15,7 +16,7 @@ typedef struct {
     s8 p284[0x8C];
     /* 0x310 */ s32 x310;
 } Unk11FDD0;
-void func_0011FDD0(SubCharacter *dp) {
+void charaCopyAnimeFromPartner(SubCharacter *dp) {
     Unk11FDD0 *p;
 
     p = (Unk11FDD0 *)shCharacterGetSubCharacter(dp->kind - 0x20, -1);
@@ -28,7 +29,7 @@ void func_0011FDD0(SubCharacter *dp) {
 #ifndef VERSION_2001
     case 0x12E:
 #endif
-        if ((p = (Unk11FDD0 *)(shCharacterGetSubCharacter((u8)func_00279C70() + 0x820, -1))) != NULL) {
+        if ((p = (Unk11FDD0 *)(shCharacterGetSubCharacter((u8)playerStub279C70() + 0x820, -1))) != NULL) {
             shUpdateWeaponMatrixAfterAnime((s8 *)p, dp->kind);
         }
         break;

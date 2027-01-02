@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowDrawStencilMain: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -60,15 +61,15 @@ extern s8 shadow_micro_frame_point[];
 extern s8 D_01137470[];
 s32 DramaDemoNumber(void);
 s32 check_self_para(u16);
-void func_0017C830(s32, s32);
-f32 func_001AC5B0(f32 *, f32 *, f32 *, f32 *);
-s32 func_001AC6C0(CharMan *);
-void func_00270D40(Env *, MapMan *);
-void func_00271550(Env *, CharMan *, s32, s32);
-void func_00271BE0(Env *, MapMan *, s32);
-void func_00271EC0(Env *, CharMan *, s32);
+void drawSetTestReg(s32, s32);
+f32 shadowCalcViewAngle(f32 *, f32 *, f32 *, f32 *);
+s32 shadowIsInSpotLight(CharMan *);
+void shadowGetParamByLight(Env *, MapMan *);
+void shadowGetParamByStage(Env *, CharMan *, s32, s32);
+void shadowGetParamRoomA(Env *, MapMan *, s32);
+void shadowGetParamRoomB(Env *, CharMan *, s32);
 f32 sqrtf(f32);
-void func_002BE4A0(f32 (*)[4], f32 *, f32, f32, f32, s32);
+void sceVu0DropShadowMatrix(f32 (*)[4], f32 *, f32, f32, f32, s32);
 void get_map_id(s32 *, s32 *);
 f32 get_spot_camera_angle(f32 *, f32 *, f32 *, f32 *);
 void sh2shd_calc_light_position_for_self(f32 *, u16, s16, s8 *, f32 *, f32);
@@ -85,7 +86,7 @@ void shadow_set_micro_params(void *, void *, f32 (*)[4], s32);
 void vwGetViewPosition(f32 *);
 
 /* renews all shadow lights of a frame */
-void func_001AA600(void *view, s32 stage, s32 area) {
+void shadowDrawStencilMain(void *view, s32 stage, s32 area) {
     f32 mtx[4][4] __attribute__((aligned(16)));
     VuVec to;
     VuVec eye;
@@ -131,11 +132,11 @@ void func_001AA600(void *view, s32 stage, s32 area) {
             for (i = 0; i < 16; i++) {
                 if (D_011367FC[i] != 0 && (D_011367FC[i]->kind == 0 || D_011367FC[i]->kind == 6 || D_011367FC[i]->kind == 7 || D_011367FC[i]->kind == 8)) {
                     angle = get_spot_camera_angle(eye, D_011367FC[i]->pos, D_011367FC[i]->dir, &D_011367FC[i]->x30);
-                    func_001AC5B0(eye, D_011367FC[i]->pos, D_011367FC[i]->dir, &D_011367FC[i]->x30);
+                    shadowCalcViewAngle(eye, D_011367FC[i]->pos, D_011367FC[i]->dir, &D_011367FC[i]->x30);
                     vuSub(to, D_011367FC[i]->pos, eye);
                     to[3] = vuLength(to);
                     if (D_011367FC[i]->id != 0x203) {
-                        flag = func_001AC6C0(D_011367FC[i]);
+                        flag = shadowIsInSpotLight(D_011367FC[i]);
                         if (D_01136610 == 1) {
                             D_011367FC[i]->pos[1] -= 400.0f;
                         } else if (flag == 1 && (demo == 0 || demo == 0x27) && angle > 0.0f) {
@@ -143,14 +144,14 @@ void func_001AA600(void *view, s32 stage, s32 area) {
                         }
                     }
                     if (demo == 0) {
-                        func_00271550(&env, D_011367FC[i], stage, area);
+                        shadowGetParamByStage(&env, D_011367FC[i], stage, area);
                         if (flag == 1) {
                             if (env.len > 1.5f * to[3]) {
                                 env.len = 1.5f * to[3];
                             }
                         }
                     } else {
-                        func_00271EC0(&env, D_011367FC[i], demo);
+                        shadowGetParamRoomB(&env, D_011367FC[i], demo);
                     }
                     if (D_011367FC[i]->kind >= 6 && D_011367FC[i]->kind < 9) {
                         shCharacterGetGroundInfoForShadow(ground, normal, &height, D_011367FC[i]->id, D_011367FC[i]->no);
@@ -185,9 +186,9 @@ void func_001AA600(void *view, s32 stage, s32 area) {
                     flag = 0;
                 }
                 if (demo == 0) {
-                    func_00270D40(&env, D_0113683C[i]);
+                    shadowGetParamByLight(&env, D_0113683C[i]);
                 } else {
-                    func_00271BE0(&env, D_0113683C[i], demo);
+                    shadowGetParamRoomA(&env, D_0113683C[i], demo);
                 }
                 shadow_set_micro_params(D_01137470, view, mtx, flag);
                 if (D_01136618 == 0x807 || D_01136618 == 0x805 || D_01136618 == 0x806 || D_01136618 == 0x808) {
@@ -205,10 +206,10 @@ void func_001AA600(void *view, s32 stage, s32 area) {
             for (i = 0; i < 16; i++) {
                 if (D_011367FC[i] != 0 && D_011367FC[i]->kind == 5) {
                     if (demo != 0) {
-                        func_00271EC0(&env, D_011367FC[i], demo);
+                        shadowGetParamRoomB(&env, D_011367FC[i], demo);
                     } else {
                         env.x2 = 999;
-                        func_00271550(&env, D_011367FC[i], stage, area);
+                        shadowGetParamByStage(&env, D_011367FC[i], stage, area);
                         env.len = D_011367FC[i]->x38;
                         target[0] = D_011367FC[i]->chara->x20[0];
                         target[1] = D_011367FC[i]->chara->x20[1];
@@ -250,7 +251,7 @@ void func_001AA600(void *view, s32 stage, s32 area) {
                 if (below[1] > 0.0f) {
                     below[1] *= -1.0f;
                 }
-                func_002BE4A0(mtx, below, plane[0], plane[1], plane[2], 0);
+                sceVu0DropShadowMatrix(mtx, below, plane[0], plane[1], plane[2], 0);
                 shadow_set_micro_params(D_01136BF0, view, mtx, 0);
                 vuAdd(light, light, ground2);
                 sh2shd_renew_char_man_parallel(D_011367FC[i], light);
@@ -280,12 +281,12 @@ void func_001AA600(void *view, s32 stage, s32 area) {
                         /* same values, other order */
                         x = z = 0.0f;
                         y = 0.1f;
-                        func_002BE4A0(mtx, dir, x, y, z, 0);
+                        sceVu0DropShadowMatrix(mtx, dir, x, y, z, 0);
 #else
-                        func_002BE4A0(mtx, dir, 0.0f, 0.1f, 0.0f, 0);
+                        sceVu0DropShadowMatrix(mtx, dir, 0.0f, 0.1f, 0.0f, 0);
 #endif
                     } else {
-                        func_002BE4A0(mtx, dir, 0.0f, 100.0f, 0.0f, 0);
+                        sceVu0DropShadowMatrix(mtx, dir, 0.0f, 100.0f, 0.0f, 0);
                     }
                     shCharacterGetPartsMatrixForShadow(parts, D_011367FC[i]->id, D_011367FC[i]->no, 0);
                     vuScale(sun, dir, 10000.0f);
@@ -313,13 +314,13 @@ void func_001AA600(void *view, s32 stage, s32 area) {
                     /* same values, other order */
                     z = x = 0.0f;
                     y = 0.01f;
-                    func_002BE4A0(mtx, dir2, x, y, z, 0);
+                    sceVu0DropShadowMatrix(mtx, dir2, x, y, z, 0);
 #else
-                    func_002BE4A0(mtx, dir2, 0.0f, 0.01f, 0.0f, 0);
+                    sceVu0DropShadowMatrix(mtx, dir2, 0.0f, 0.01f, 0.0f, 0);
 #endif
                     shadow_set_micro_params(D_01137030, view, mtx, 0);
                 }
-                func_00270D40(&env, D_0113683C[i]);
+                shadowGetParamByLight(&env, D_0113683C[i]);
                 if (D_0113683C[i]->kind == 4) {
                     sh2shd_renew_outdoor_man_for_parallel(D_0113683C[i], D_0113683C[i]->pos, &env);
                 }
@@ -327,8 +328,8 @@ void func_001AA600(void *view, s32 stage, s32 area) {
         }
     }
     if (D_011367E2 == 1) {
-        func_0017C830(0, 0);
+        drawSetTestReg(0, 0);
     } else if (D_011367E2 == 2) {
-        func_0017C830(1, 0);
+        drawSetTestReg(1, 0);
     }
 }

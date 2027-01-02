@@ -7,7 +7,7 @@
 typedef int u128 __attribute__((mode(TI)));
 s32 enCheckDamage(void *);
 s32 enCheckFinishedByHuman(void *);
-f32 * func_00145A10(void *);
+f32 * enemyGetTargetPos(void *);
 void enFlagSetRotFloor(void *);
 f32 enCalcDirection(f32 *, f32 *);
 f32 enMoveAngle(f32, f32 *);
@@ -17,7 +17,7 @@ s32 enCommunicateTribe(s32, f32 *);
 void enTYUCheckWall(void *);
 s32 enTYUCanSeePlayer(void *);
 s32 enTYUCheckNearPlayer(void *);
-void func_0016D3C0(void *, s32);
+void enTYUSetAnime(void *, s32);
 float enTYUGetSpeed(void);
 void enTYUSoundMove(void *);
 f32 shAngleRegulate(f32);
@@ -48,7 +48,7 @@ void enTYUCtrlStraight(Arg0 *arg0) {
         return;
     }
     if (arg0->x3 == 0) {
-        func_0016D3C0(arg0, 1);
+        enTYUSetAnime(arg0, 1);
         enFlagSetRotFloor(arg0);
         enInitPath(arg0->x20->x34, (f32 *)&arg0->v24[0]);
         arg0->x3 += 1;
@@ -89,7 +89,7 @@ void enTYUCtrlStraight(Arg0 *arg0) {
     }
 #ifndef VERSION_2001
     if (!(arg0->x9C <= 20000.0f) && (D_0058B2DC & 2)) {
-        temp_v0_2 = (void *)(func_00145A10(arg0));
+        temp_v0_2 = (void *)(enemyGetTargetPos(arg0));
         temp_f0 = temp_v0_2->x0;
         arg0->x20->xE0 = temp_f0;
         arg0->x20->v20[0] = temp_f0;

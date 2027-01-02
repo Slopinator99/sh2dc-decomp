@@ -1,20 +1,21 @@
+/* enemyTYUMain: a name of ours, the original name is not known */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sub_character.h"
 
-void func_00206EF0(SubCharacter *);
+void enemyGetTyuCount(SubCharacter *);
 s32 PlayerNowDemoEventMode(void);
 void SCAnimeTypeSwitch(SubCharacter *, s32);
 void shCharacterEnemyTYUAnimeSetP(SubCharacter *, s32, s32);
-s32 func_001445C0(s32);
-void func_00144620(s32, SubCharacter *);
-void func_001200C0(SubCharacter *, s32);
+s32 enemyGetFreeWork(s32);
+void enemyInitWork(s32, SubCharacter *);
+void charaSetNoAnimeFlag(SubCharacter *, s32);
 
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void func_00206F00(SubCharacter *arg0) {
+void enemyTYUMain(SubCharacter *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     f32 rot[4] __attribute__((aligned(16)));
     SubCharacter *h;
@@ -40,21 +41,21 @@ void func_00206F00(SubCharacter *arg0) {
             lq t7, 0(s)
             sq t7, 0(d)
         }
-        func_00206EF0(h);
+        enemyGetTyuCount(h);
         if (PlayerNowDemoEventMode() == 0) {
             SCAnimeTypeSwitch(h, 1);
             shCharacterEnemyTYUAnimeSetP(h, 0x1451, 1);
             if (h->status & 4) {
-                r = func_001445C0(3);
+                r = enemyGetFreeWork(3);
                 if (r != 0) {
                     h->enemy_p = (void *)r;
-                    func_00144620(r, h);
+                    enemyInitWork(r, h);
                 } else {
                     h->enemy_p = (void *)0;
                 }
             }
         }
-        func_001200C0(h, 1);
+        charaSetNoAnimeFlag(h, 1);
         d = &h->pos.x;
         s = pos;
         asm {

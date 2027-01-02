@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mariaMain: a name of ours, the original name is not known */
 #include "sub_character.h"
 extern int D_011C1D88;
 extern float D_011C1D80;
@@ -11,7 +12,7 @@ float shGetDT(void); /* shGetDT */
 void MariaSetStraightRoot(void *p); /* MariaSetStraightRoot */
 void MariaSetSearchArea(void *p); /* MariaSetSearchArea */
 
-void func_0020DEB0(void *p) {
+void mariaMain(void *p) {
     D_011C1D88 = shGetDF();
     D_011C1D80 = shGetDT();
     switch (D_011C1C95) {

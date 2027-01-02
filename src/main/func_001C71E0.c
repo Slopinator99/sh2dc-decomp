@@ -1,8 +1,9 @@
+/* cdRequestStart: a name of ours, the original name is not known */
 extern int D_0116A5D0;
-extern void func_001C7170(void);
+extern void cdRequestLock(void);
 
-void func_001C71E0(void) {
+void cdRequestStart(void) {
     D_0116A5D0 = 1;
-    func_001C7170();
+    cdRequestLock();
     D_0116A5D0 = 0;
 }

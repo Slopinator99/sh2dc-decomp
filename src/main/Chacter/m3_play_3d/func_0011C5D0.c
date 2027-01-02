@@ -4,12 +4,12 @@ extern float D_003FFD48;
 
 int shGetDF(void);
 float shGetDT(void);
-void func_00201670(void);
-void func_00201720(int);
+void playerUpdateDeltaTime(void);
+void playerUpdateAnimeMode(int);
 
 void PlayerUpdateStatus3D(int a0) {
     D_003FFD50 = shGetDF();
     D_003FFD48 = shGetDT();
-    func_00201670();
-    func_00201720(a0);
+    playerUpdateDeltaTime();
+    playerUpdateAnimeMode(a0);
 }

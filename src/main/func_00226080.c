@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* mcLoadLatestStep: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
 #include "mc_2001.h"
@@ -89,22 +90,22 @@ typedef struct {
 } McWork;
 extern McWork *D_011F3300;
 typedef struct { s32 flag; s8 p4, slot, slot2, p7; s32 id; s32 fd; } Mj; extern Mj D_011F3310;
-void func_00225480(s8); void func_002246B0(void); void func_00224760(void); void func_00229560(s8); void mcLoadData2(s8, s16); void func_00237EA0(void); void func_00237DE0(s8 *, s8 *); s32 func_0022F6E0(void); void *func_002984B8(void *, void *, s32);
+void mcCancelCheckJobs(s8); void mcWorkInit(void); void func_00224760(void); void mcRequestLoadSystem(s8); void mcLoadData2(s8, s16); void mcClearGameData(void); void mcSetSystemData(s8 *, s8 *); s32 mcAutoLoadStep(void); void *func_002984B8(void *, void *, s32);
 extern s32 D_011F3330; extern u8 D_012361E0[], D_012361E4, MemShare_gp_data_buf, D_01236256[];
 
-s32 func_00226080(void) {
+s32 mcLoadLatestStep(void) {
     s32 i;
     s32 n;
 
     if (!(D_011F3310.flag & 4)) {
-        func_002246B0();
+        mcWorkInit();
         D_011F3310.flag |= 4;
     }
     func_00224760();
     switch (D_011F3300->x2B507) {
     case 0:
         for (i = 0; i < 2; i++) {
-            func_00225480(i);
+            mcCancelCheckJobs(i);
             D_011F3300->x2B3AE[i] = 1;
             for (n = 0; n < 99; n++) {
                 D_011F3300->x2B3B1[i][n] = 1;
@@ -149,11 +150,11 @@ s32 func_00226080(void) {
             break;
         }
         if ((a == 2 || a == 3) && !(D_011F3300->x2B509 & 1)) {
-            func_00229560(0);
+            mcRequestLoadSystem(0);
             D_011F3300->x2B507 = 2;
         }
         if ((b == 2 || b == 3) && !(D_011F3300->x2B509 & 2)) {
-            func_00229560(1);
+            mcRequestLoadSystem(1);
             D_011F3300->x2B507 = 2;
         }
         break;
@@ -199,7 +200,7 @@ s32 func_00226080(void) {
         if (D_011F3300->x2B4DA[0] != D_011F3300->x2B3AE[0] || D_011F3300->x2B4DA[1] != D_011F3300->x2B3AE[1] || ((D_011F3300->x2B3AE[0] == 2 || D_011F3300->x2B3AE[0] == 3) && D_011F3300->x2B3B1[0][0] == 0) || ((D_011F3300->x2B3AE[1] == 2 || D_011F3300->x2B3AE[1] == 3) && D_011F3300->x2B3B1[1][0] == 0)) {
 #endif
             if (D_011F3300->x2B4F4 != -2) {
-                func_00237EA0();
+                mcClearGameData();
             }
             D_011F3300->x2B507 = 0;
         }
@@ -217,7 +218,7 @@ s32 func_00226080(void) {
             D_011F3300->x2B4F4 = -1;
             D_011F3300->x2B509 &= ~0xC;
             D_011F3300->x2B509 |= 0x10;
-            func_00237EA0();
+            mcClearGameData();
 #ifndef VERSION_2001
             D_011F3300->x2B507 = 4;
 #endif
@@ -233,7 +234,7 @@ s32 func_00226080(void) {
                             D_011F3310.flag |= 0x20;
                         }
                     }
-                    func_00237DE0(D_011F3300->x2BA88[n], D_011F3300->x2BC44[n]);
+                    mcSetSystemData(D_011F3300->x2BA88[n], D_011F3300->x2BC44[n]);
                     D_011F3300->x2B507++;
                 } else if (D_011F3300->x2B4F4 == -2) {
                     if (D_012361E4 == 0 && D_011F3300->x2BBB0[7] >= 0xFE) {
@@ -245,7 +246,7 @@ s32 func_00226080(void) {
                     }
 #ifndef VERSION_2001
                 } else if (D_011F3300->x2B4F4 == -1) {
-                    if (func_0022F6E0()) {
+                    if (mcAutoLoadStep()) {
                         D_011F3300->x2B509 |= 0x20;
                         D_011F3300->x2B507++;
                     }

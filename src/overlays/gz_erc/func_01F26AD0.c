@@ -7,7 +7,7 @@ s32 DramaDemoNumber();
 void sh2gfw_Set_DemoRefrectionHighLight();
 s8 *Get_NowDrawEnvData();
 void vwGetViewPosition();
-void func_2BDE38();
+void sceVu0CopyVector();
 void sh2gfw_Set_PallarelLight();
 extern s8 D_01F27C00[], D_01F27C10[], D_01F27C20[], D_01F27C30[], D_01F27C40[], D_01F27C50[];
 extern s8 D_01F27C60[], D_01F27C70[], D_01F27C80[], D_01F27C90[];
@@ -42,16 +42,16 @@ void func_01F26AD0(void) {
         vwGetViewPosition(v);
         if (v[1] <= -16000.0f) {
             o[7] = 1;
-            func_2BDE38(D_2D6C60, D_01F27CA0);
-            func_2BDE38(D_2D6C50, D_01F27CB0);
-            func_2BDE38(D_2D6C40, D_01F27CC0);
-            func_2BDE38(D_2D6C30, D_01F27CD0);
+            sceVu0CopyVector(D_2D6C60, D_01F27CA0);
+            sceVu0CopyVector(D_2D6C50, D_01F27CB0);
+            sceVu0CopyVector(D_2D6C40, D_01F27CC0);
+            sceVu0CopyVector(D_2D6C30, D_01F27CD0);
         } else {
             o[7] = 0;
-            func_2BDE38(D_2D6C60, D_01F27C60);
-            func_2BDE38(D_2D6C50, D_01F27C70);
-            func_2BDE38(D_2D6C40, D_01F27C80);
-            func_2BDE38(D_2D6C30, D_01F27C90);
+            sceVu0CopyVector(D_2D6C60, D_01F27C60);
+            sceVu0CopyVector(D_2D6C50, D_01F27C70);
+            sceVu0CopyVector(D_2D6C40, D_01F27C80);
+            sceVu0CopyVector(D_2D6C30, D_01F27C90);
             sh2gfw_Set_PallarelLight(D_01F27C30, D_01F27C20, 0);
             sh2gfw_Set_PallarelLight(D_01F27C30, D_01F27C20, 1);
             sh2gfw_Set_PallarelLight(D_01F27C40, D_01F27C50, 2);

@@ -4,7 +4,7 @@
 typedef struct { __int128 v; } Q16;
 s32 RoomNameJms(void);
 void CharaDataLoadDemo();
-s32 func_2215F0();
+s32 charaDataRead();
 void fsSync();
 s32 CharaWorkCreate();
 void shCharacterHumanLAUAnimeSetP();
@@ -23,14 +23,14 @@ void func_01F26190(void) {
     v = RoomNameJms();
     if (v == 0x33) {
         if ((*(volatile u32 *)0x011377B0 >> 15) & 1) {
-            *(s32 *)0x01F27180 = func_2215F0(&D_3D2F98, 0x200);
-            *(s32 *)0x01F27190 = func_2215F0(&D_3D2FA8, 0x200);
-            *(s32 *)0x01F271A0 = func_2215F0(&D_3D2FA0, 0x200);
+            *(s32 *)0x01F27180 = charaDataRead(&D_3D2F98, 0x200);
+            *(s32 *)0x01F27190 = charaDataRead(&D_3D2FA8, 0x200);
+            *(s32 *)0x01F271A0 = charaDataRead(&D_3D2FA0, 0x200);
             fsSync(0, -1);
         }
     } else if (v == 0x31) {
         CharaDataLoadDemo(&D_01F270C0, 0);
-        *(s32 *)0x01F271A0 = func_2215F0(&D_3D1640, 0x200);
+        *(s32 *)0x01F271A0 = charaDataRead(&D_3D1640, 0x200);
         fsSync(0, -1);
         pq = &q;
         pq->v = 0;

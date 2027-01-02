@@ -1,11 +1,12 @@
 /* CFLAGS: -O2,p */
+/* Flame02_Draw: a name of ours, the original name is not known */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef f32 Mat[4][4]; void func_002BDE38(f32 *, f32 *); void HH_ClassWrapper_WorldScreenMatrix_Get(Mat); void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(Mat); void func_002BDDF0(f32 *, f32 *, f32); void func_002BDE08(Mat, Mat, f32 *); void func_002BDBB8(Mat, Mat, Mat); void func_0025B150(Mat); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void); void func_002BDE80(s32 *, f32 *); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, f32 *, Mat, Mat, f32 *, s32); void HH_Vif1PacketBuffer_GifTag_Close(void); typedef struct { u128 *cur; } Pk; void func_002BCCD0(Pk *); Pk *HH_Vif1Packet_Current_Get(void);
+typedef f32 Mat[4][4]; void sceVu0CopyVector(f32 *, f32 *); void HH_ClassWrapper_WorldScreenMatrix_Get(Mat); void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(Mat); void sceVu0ScaleVector(f32 *, f32 *, f32); void sceVu0TransMatrix(Mat, Mat, f32 *); void sceVu0MulMatrix(Mat, Mat, Mat); void effectGetWorldScreenMatrixA(Mat); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void); void sceVu0FTOI0Vector(s32 *, f32 *); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, f32 *, Mat, Mat, f32 *, s32); void HH_Vif1PacketBuffer_GifTag_Close(void); typedef struct { u128 *cur; } Pk; void sceVif1PkCloseGifTag(Pk *); Pk *HH_Vif1Packet_Current_Get(void);
 typedef struct { f32 pos[4]; f32 v[4]; f32 col[4]; f32 f30, sc, f38, f3C; s32 uv; s32 p44[3]; } P; typedef struct { s8 p[0x30]; P p30[1]; } O; typedef struct { u32 n; s8 p[0x5C]; } I; typedef struct { s8 p[0x10]; f32 pos[4]; s8 p20[0x18]; s32 kind; } El;
-extern f32 D_003A6980[][4]; extern u128 *D_003A79C0[]; extern I D_003A7AC0[]; void func_0027C5D0(P *, I *, void *);
-u32 func_0027C7B0(O *o, El *el) {
+extern f32 D_003A6980[][4]; extern u128 *D_003A79C0[]; extern I D_003A7AC0[]; void Flame02_MoveParticle(P *, I *, void *);
+u32 Flame02_Draw(O *o, El *el) {
     Pk *pk;
     f32 (*vt)[4];
     Mat lwm;
@@ -26,25 +27,25 @@ u32 func_0027C7B0(O *o, El *el) {
     pk = HH_Vif1Packet_Current_Get();
     vt = D_003A6980;
     HH_ClassWrapper_WorldScreenMatrix_Get(_lsm);
-    func_0025B150(_clip);
+    effectGetWorldScreenMatrixA(_clip);
     HH_Vif1PacketBuffer_GifTag_Open();
     for (i = 0; i < q->n; i++) {
         p = &o->p30[i];
         {
             I * h1 = q;
-            func_0027C5D0(p, h1, pos);
+            Flame02_MoveParticle(p, h1, pos);
         }
         HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(lwm);
-        func_002BDDF0(lwm[0], lwm[0], p->sc);
-        func_002BDDF0(lwm[1], lwm[1], p->sc);
-        func_002BDDF0(lwm[2], lwm[2], p->sc);
-        func_002BDE08(lwm, lwm, el->pos);
-        func_002BDE08(lwm, lwm, p->pos);
-        { f32 * h22 = (f32 *)((s32)pos); func_002BDE08(lwm, lwm, h22); }
-        func_002BDBB8(lsm, _lsm, lwm);
-        func_002BDBB8(clip, _clip, lwm);
+        sceVu0ScaleVector(lwm[0], lwm[0], p->sc);
+        sceVu0ScaleVector(lwm[1], lwm[1], p->sc);
+        sceVu0ScaleVector(lwm[2], lwm[2], p->sc);
+        sceVu0TransMatrix(lwm, lwm, el->pos);
+        sceVu0TransMatrix(lwm, lwm, p->pos);
+        { f32 * h22 = (f32 *)((s32)pos); sceVu0TransMatrix(lwm, lwm, h22); }
+        sceVu0MulMatrix(lsm, _lsm, lwm);
+        sceVu0MulMatrix(clip, _clip, lwm);
         st = D_003A79C0[p->uv];
-        func_002BDE80(rgba, p->col);
+        sceVu0FTOI0Vector(rgba, p->col);
         HH_Vif1Packet_GeneralGifTag_GS_AD_Open();
         pk->cur[0] = *(u128 *)rgba;
         HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(xyzf, stq, lsm, clip, vt[0], 0x3F);
@@ -56,7 +57,7 @@ u32 func_0027C7B0(O *o, El *el) {
         xyzf[2] += 0x320;
         pk->cur[4] = *(u128 *)xyzf;
         pk->cur += 5;
-        func_002BCCD0(pk);
+        sceVif1PkCloseGifTag(pk);
     }
     HH_Vif1PacketBuffer_GifTag_Close();
     return 0;

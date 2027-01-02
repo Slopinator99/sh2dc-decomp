@@ -1,7 +1,8 @@
 /* CFLAGS: -O2,p */
+/* effectSetStripBreaks: a name of ours, the original name is not known */
 #include "types.h"
 
-void func_0025B870(s32 *p, s32 arg1, u32 arg2) {
+void effectSetStripBreaks(s32 *p, s32 arg1, u32 arg2) {
     u32 j;
     u32 i;
     u32 n;

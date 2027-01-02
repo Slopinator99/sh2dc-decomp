@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* sceSifGetOtherData (libsifrpc): named after the public Sony SDK function that does the same */
 #include "types.h"
 
 typedef struct Pkt Pkt; typedef struct Cd Cd; typedef struct Sd Sd; typedef struct Qd Qd;
@@ -8,11 +9,11 @@ struct Sd { s32 x0; void *(*func)(s32, s32, s32); s32 buf; s32 size; void *(*cfu
 struct Qd { s32 id, act; Sd *x8, *start, *end; };
 typedef struct { s32 count, max, init, wait; u32 attr, opt; } Sema;
 typedef struct { s32 src, dest, size, attr; } Dma;
-Pkt *func_002ABC00(void *); Pkt *func_002ABB38(void *); Pkt *func_002ABC30(void *, s32); Sd *func_002ABEE0(s32, void *);
+Pkt *sifRpcGetNextPacket(void *); Pkt *sifRpcGetPacket(void *); Pkt *sifRpcGetPacketByIndex(void *, s32); Sd *sifRpcFindServer(s32, void *);
 extern s32 D_01F1FB80[];
-s32 func_002ABD88(Cd *c, s32 src, s32 dst, s32 size, s32 mode) { Sema s; Pkt *p = func_002ABB38(D_01F1FB80); if (p == 0) return -1;
+s32 sceSifGetOtherData(Cd *c, s32 src, s32 dst, s32 size, s32 mode) { Sema s; Pkt *p = sifRpcGetPacket(D_01F1FB80); if (p == 0) return -1;
  c->x0 = p; c->x4 = p->rpcid; p->x20 = src; p->x24 = dst; p->x28 = size; p->pkt = (s32)p; p->cd = c;
- if (!(mode & 1)) {  s.max = 1; s.init = 0; c->sema = CreateSema(&s); if (c->sema < 0) { func_002ABBE0(p); return -3; }
- if (func_002AB718(0x8000000C, p, 64, 0, 0, 0) == 0) { func_002ABBE0(p); DeleteSema(c->sema); return -2; }
+ if (!(mode & 1)) {  s.max = 1; s.init = 0; c->sema = CreateSema(&s); if (c->sema < 0) { sifRpcFreePacket(p); return -3; }
+ if (sceSifSendCmd(0x8000000C, p, 64, 0, 0, 0) == 0) { sifRpcFreePacket(p); DeleteSema(c->sema); return -2; }
  WaitSema(c->sema); DeleteSema(c->sema); return 0; }
- c->sema = -1; if (func_002AB718(0x8000000C, p, 64, 0, 0, 0) == 0) { func_002ABBE0(p); return -2; } return 0; }
+ c->sema = -1; if (sceSifSendCmd(0x8000000C, p, 64, 0, 0, 0) == 0) { sifRpcFreePacket(p); return -2; } return 0; }

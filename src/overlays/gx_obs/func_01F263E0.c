@@ -2,11 +2,11 @@
 #include "types.h"
 
 s32 DramaDemoNumber(void);
-void func_17C730();
+void drawFlag49B0Clear();
 void fogSetColor();
 void kari_sh2setGS_fogcolor();
 void kari_sh2setGS_clearcolor();
-s32 func_2C1DF0(f32);
+s32 fptodp(f32);
 void sh2gfw_Set_FogMin();
 void sh2gfw_Set_FogMax(f32);
 void sh2gfw_Set_Fogfar(f32);
@@ -31,12 +31,12 @@ void func_01F263E0(void) {
 
     if (DramaDemoNumber() == 0x5D) {
         if (D_01F26943 == 0xFF) {
-            func_17C730();
+            drawFlag49B0Clear();
         }
         fogSetColor(D_01F26948, D_01F26949, D_01F2694A, D_01F2694B);
         kari_sh2setGS_fogcolor(D_01F26940, D_01F26941, D_01F26942);
         kari_sh2setGS_clearcolor(D_01F26940, D_01F26941, D_01F26942, D_01F26943);
-        sh2gfw_Set_FogMin(func_2C1DF0(D_01F26950));
+        sh2gfw_Set_FogMin(fptodp(D_01F26950));
         sh2gfw_Set_FogMax(D_01F26958);
         f = D_01F26930;
         *(volatile f32 *)0x002D6B38 = f;

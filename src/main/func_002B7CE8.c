@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G8 */
+/* mpegMarkEnd: a name of ours, the original name is not known */
 #include "version.h"
 
 
@@ -6,7 +7,7 @@
 /* 2001 */
 #define MPEG_CTX void
 #include "mpeg_2001.h"
-void func_002B7CE8(void)
+void mpegMarkEnd(void)
 {
     int *c = *(int **)((char *)mpeg_cur + 0x40);
     if (c[2] != 2) {
@@ -17,7 +18,7 @@ void func_002B7CE8(void)
     mpeg_x820 = 1;
 }
 #else
-void func_002B7CE8(int a0) {
+void mpegMarkEnd(int a0) {
     int v0;
     int v1;
     int t1;

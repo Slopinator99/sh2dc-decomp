@@ -1,4 +1,5 @@
 /* CC: ee-gcc -O2 -G0 */
+/* __fixunssfdi (libgcc): named after the public library source */
 
 /* gcc 2.9 libgcc2.c with 32-bit words (W_TYPE_SIZE 32): DImode in two SImode halves */
 typedef int SItype __attribute__ ((mode (SI)));
@@ -38,7 +39,7 @@ UDItype __fixunsdfdi (DFtype a);
 UDItype __fixunssfdi (SFtype a);
 
 /* libgcc2.c __fixunssfdi */
-UDItype func_002BF110(SFtype original_a)
+UDItype __fixunssfdi(SFtype original_a)
 {
   /* Convert the SFtype to a DFtype, because that is surely not going
      to lose any bits.  Some day someone else can write a faster version

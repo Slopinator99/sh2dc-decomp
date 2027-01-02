@@ -1,4 +1,5 @@
-asm void func_003B12A0(void) {
+/* tlbKernelPut: a name of ours, the original name is not known */
+asm void tlbKernelPut(void) {
     .set noreorder
     srl        v0, a1, 24
     andi       v1, v0, 0xF0

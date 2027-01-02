@@ -78,13 +78,13 @@ void HH_Class_WaterCommon_Area_Enable_Table_Clear(u32 *, u32);
 void HH_Class_WaterCommon_Area_Enable_Manager(u32 *, WaveArea_Infomeation *, u32, s32);
 f32 HH_MathWrapper_Sinf(f32);
 f32 HH_MathWrapper_Cosf(f32);
-void func_002510E0(HH_Object_Water_10 *);
-u32 func_00251110(HH_Object_Water_10 *, ImpactQueue_Element *);
-void func_00267590(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
-u32 func_00251190(HH_Object_Water_10 *, f32 *, f32 *, u32, u32);
+void Water10_Grid_Work_Initialize(HH_Object_Water_10 *);
+u32 Water10_Initialize(HH_Object_Water_10 *, ImpactQueue_Element *);
+void Water03_CurrentPosition_AreaIndex_Calculator(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
+u32 Water10_Object_Draw(HH_Object_Water_10 *, f32 *, f32 *, u32, u32);
 s32 rand(void);
 extern u32 D_011377EC;
-void func_0025B8F0(f32 *);
+void effectGetPlayerPos(f32 *);
 u32 HH_DBG_Wrapper_T0_COUNT_Get(void);
 u32 HH_DBG_Wrapper_T0_COUNT_Delta(void);
 f32 fmodf(f32, f32);
@@ -100,11 +100,11 @@ u32 HH_Class_Water_10(void *pBlock, ImpactQueue_Element *pElement) {
 
     switch (pThis->Step) {
     case 0:
-        func_00251110(pThis, pElement);
+        Water10_Initialize(pThis, pElement);
         pThis->Step = 1;
         break;
     case 1:
-        func_002510E0(pThis);
+        Water10_Grid_Work_Initialize(pThis);
         rad_omega = 0.017453292f * D_0039BA70 * pThis->Timer;
         if (rad_omega > 0.0f) {
             rad = fmodf(rad_omega, 6.2831855f);
@@ -126,7 +126,7 @@ u32 HH_Class_Water_10(void *pBlock, ImpactQueue_Element *pElement) {
         } else {
             pThis->Area_Enable_Table[0] = 1;
         }
-        func_0025B8F0(pos);
+        effectGetPlayerPos(pos);
         if (pos[1] < -6000.0f) {
             pThis->Area_Enable_Table[0] = 0;
         }
@@ -170,7 +170,7 @@ u32 HH_Class_Water_10(void *pBlock, ImpactQueue_Element *pElement) {
             if (pThis->Area_Enable_Table[i] != 0) {
                 WaveArea_Infomeation *pArea_Info = &D_0039B910[i];
                 HH_Class_WaterCommon_WaveArea_Calculator(pArea_Info, pThis->Wave_Info, 20, i);
-                func_00251190(pThis, pThis->pArea_Grid_Y_Value_Table[i], pArea_Info->World_Location,
+                Water10_Object_Draw(pThis, pThis->pArea_Grid_Y_Value_Table[i], pArea_Info->World_Location,
                               pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
             }
         }

@@ -1,7 +1,8 @@
 /* CC: ee-gcc -O2 -G8 */
+/* _Bfree (newlib): named after the public library source */
 
 
-void func_002987E8(int a0, int a1) {
+void _Bfree(int a0, int a1) {
     int t1;
     int t2;
     int t3;

@@ -1,7 +1,7 @@
 /* WaitCmd (src/Multi_thr/filesys/sh_cdvd.c, beta debug symbols, exact) */
 extern int D_003663B8;
 extern int D_0116A5F0;
-int func_001E9E20();
+int shSemaCreate();
 int WaitSema();
 
 void WaitCmd(void) {
@@ -16,7 +16,7 @@ void WaitCmd(void) {
     c1 = WaitSema(a0);
     goto L001C72A8;
 L001C728C:
-    c2 = func_001E9E20(0, 1, 0);
+    c2 = shSemaCreate(0, 1, 0);
     D_003663B8 = c2;
 L001C72A8:
     t2 = D_0116A5F0;

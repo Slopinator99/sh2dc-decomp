@@ -1,4 +1,5 @@
-void func_00104C80(char *a0) {
+/* clusterHideAllShort: a name of ours, the original name is not known */
+void clusterHideAllShort(char *a0) {
     *(int *)(a0 + 0x21B4) = 1;
     *(int *)(a0 + 0x20C4) = 1;
     *(int *)(a0 + 0x1FD4) = 1;

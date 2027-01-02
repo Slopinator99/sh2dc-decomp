@@ -1,4 +1,5 @@
 /* CFLAGS: -O2,p */
+/* shadowGetModeByDemo: a name of ours, the original name is not known */
 /* Per-room shadow mode parameters (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
     short mode;         /* 0x00 */
@@ -9,9 +10,9 @@ typedef struct {
 float get_demo_frame(void);          /* get_demo_frame */
 void sh2shd_bg_shadow_off(void);           /* sh2shd_bg_shadow_off */
 void shCharacterGetPartsMatrixForShadow(float mat[4][4], unsigned short kind, unsigned short id, unsigned int parts_name);
-void func_002765F0(void);
+void shadowSetMode1(void);
 
-void func_00272BF0(ShadowMode *out, int room) {
+void shadowGetModeByDemo(ShadowMode *out, int room) {
     float f;
     float m[4][4];
 
@@ -99,7 +100,7 @@ void func_00272BF0(ShadowMode *out, int room) {
         break;
     case 0x54:
         if (!(f < 1670.0f)) {
-            func_002765F0();
+            shadowSetMode1();
         }
         break;
     default:

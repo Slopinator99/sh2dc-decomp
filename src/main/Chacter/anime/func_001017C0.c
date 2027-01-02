@@ -6,8 +6,8 @@
 
 typedef struct Bone { struct Bone *x0; s8 p4[0xC]; f32 x10[4][4]; s8 p50[0x10]; f32 x60[4][4]; s8 pA0[0x10]; f32 xB0[4]; f32 xC0; f32 xC4; f32 xC8; f32 xCC; f32 xD0; f32 xD4; f32 xD8; s8 pDC[8]; s32 xE4; } Bone;
 void shMulMatrix(void *, void *, void *);
-void func_00101120(f32 (*)[4], f32 *);
-void func_00101440(f32 *, f32 (*)[4]);
+void animeMatrixToAxis(f32 (*)[4], f32 *);
+void animeNormalizeGetLength(f32 *, f32 (*)[4]);
 f32 atan2f(f32, f32);
 static inline void mtxTranspose(void *d_, void *s_) {
     register void *d = d_;
@@ -72,8 +72,8 @@ void shCharacterAnimeCalcComplement(Bone **list) {
         if (b->xE4 == 0) {
             mtxTranspose(m, b->x60);
             shMulMatrix(m, m, b->x10);
-            func_00101120(m, q);
-            func_00101440(q, n);
+            animeMatrixToAxis(m, q);
+            animeNormalizeGetLength(q, n);
             mtxTranspose(t, n);
             shMulMatrix(m, t, m);
             shMulMatrix(m, m, n);

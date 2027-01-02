@@ -1,17 +1,17 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void func_11FF20();
-void func_2794A0();
-s32 func_1B57F0();
+void playerSetEventFlag4000();
+void playerRequestEventAnime();
+s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
 s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void func_1B69D0();
+void evDrawCursorFade();
 void EvSubPictureFilter();
-s32 func_1D1100(s32, u64);
+s32 shPadGetTrigger(s32, u64);
 
 #pragma opt_common_subs off
 extern volatile s32 ev_s_step;
@@ -21,7 +21,7 @@ extern volatile u32 D_11377B8;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 
-s32 func_1EC130();
+s32 gameGetReadBuffer();
 void FcRead();
 void EvSubPictureInit();
 s32 fsSync();
@@ -36,17 +36,17 @@ extern volatile s32 D_01F27990;
 extern volatile f32 D_1144FB0;
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void func_11FEC0();
+void playerSetEventFlag2000();
 s32 CharaWorkCreate();
 s32 shCharacterGetSubCharacter();
 void shCharacterSetWeaponRED();
 s32 DramaDemoMain();
-void func_125890();
+void battleSetHandMatrix40D();
 int SeCallPos(int sd_no, float volume, void *pos, int status);
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable();
-s32 func_2215F0();
-void func_221320();
+s32 charaDataRead();
+void charaDataRegister();
 void CharaAdminReCreate();
 void vcReturnPreAutoCamWork();
 #define PF ((f32 *)D_3FF780)
@@ -68,7 +68,7 @@ s32 func_01F25500(void) {
         FcRead(&D_3D1908, (s32 *)&D_127AA80);
         CharaDataLoadDemo(&D_01F26860, 0);
         CharaAdminPlayableDisplay(0);
-        func_11FEC0(PL, 1);
+        playerSetEventFlag2000(PL, 1);
         s = &D_01F26970;
         *(p30 = &q30) = *s;
         s = &D_01F26960;
@@ -80,13 +80,13 @@ s32 func_01F25500(void) {
     case 0x16:
         r = DramaDemoMain(&D_01F26830);
         if (!(D_1144FB0 <= D_01F26930[D_01F27990])) {
-            func_125890(0);
+            battleSetHandMatrix40D(0);
             D_01F27990 = D_01F27990 + 1;
         }
         if (r == 0) {
             break;
         }
-        if (func_1D1100(0, 0x40000000000000ULL) != 0) {
+        if (shPadGetTrigger(0, 0x40000000000000ULL) != 0) {
             ScreenEffectFadeStart(3, 0.0f);
         } else {
             ScreenEffectFadeStart(1, 0.0f);
@@ -109,11 +109,11 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x40D);
         CharaDataDeleteOne(0x40E);
         CharaAdminPlayableDisplay(0xF);
-        func_11FEC0(PL, 0);
+        playerSetEventFlag2000(PL, 0);
         shCharacterPlayerModelToPlayable();
-        r = func_2215F0(&D_3D1168, 0x400);
+        r = charaDataRead(&D_3D1168, 0x400);
         fsSync(0, -1);
-        func_221320(0x201, &D_3D1168, r, 1);
+        charaDataRegister(0x201, &D_3D1168, r, 1);
         CharaAdminReCreate(0x201, 6, 0, &D_01F268F0, &D_01F26900, 0xD);
         CharaAdminReCreate(0x201, 7, 1, &D_01F26910, &D_01F26920, 0xE);
         PF[8] = -21300.0f;
