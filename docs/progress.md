@@ -3912,3 +3912,11 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 
 - Ubuntu 24.04.5, the minimal image, in its own folder: with only the packages from the README, steps 1 to 4 run through, and `make tracker` reports
   every version as byte-identical. Nothing was missing from the list.
+
+## Four game functions from the same list are C (2027-01-02)
+
+- `fogMoveParticle` (almost all C, 499 instructions), `fogMakePacket`, `EventCheckLookLine` and `sh2_ClipHitCheckSquare` (C around one assembler block)
+  match in all seven versions.
+- What mwcc does around such blocks: a label inside an `asm` block switches instruction scheduling off for the whole function, so its delay slots stay
+  empty; a block that calls a function with `jal` makes the compiler use `t0` and `f20` and up for its own temporary values; `or s0, p, zero` at the
+  start of a block costs no instruction and puts `p` into that register.
