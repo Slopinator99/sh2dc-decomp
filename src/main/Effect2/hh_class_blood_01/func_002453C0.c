@@ -4,6 +4,7 @@
 #include "Effect2/hh_class_blood_01.h"
 #include "sh2_types.h"
 
+
 typedef struct {
     f32 x;
     f32 y;
@@ -58,17 +59,17 @@ u32 Blood01_Object_Motion_00(HH_Object_Blood_01 *a, ImpactQueue_Element *def) {
     nz = s2 + k[i].z;
     switch (n) {
     case 0:
-        if ((*(f32 *)&a->x14[1]) > nx) {
+        if ((*(f32 *)(int *)&a->Timer) > nx) {
             a->Motion_Step++;
         }
         break;
     case 1:
-        if ((*(f32 *)&a->x14[1]) > nx) {
+        if ((*(f32 *)(int *)&a->Timer) > nx) {
             a->Motion_Step++;
         }
         break;
     }
-    {f32 d = (*(f32 *)&a->x14[1]) - s0; nx = d / (nx - s0);}
+    {f32 d = (*(f32 *)(int *)&a->Timer) - s0; nx = d / (nx - s0);}
     if (nx > 1.0f) {
         nx = 1.0f;
     }

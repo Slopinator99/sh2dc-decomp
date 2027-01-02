@@ -31,7 +31,7 @@ typedef struct {
     /* 0x08 */ s32 x08;
     s8 p0C[0x34];
     /* 0x40 */ void *x40;
-} Unk2B9F18;
+} MpegHandle;
 typedef struct {
     /* 0x00 */ s32 x00;
     /* 0x04 */ s32 x04;
@@ -42,9 +42,9 @@ typedef struct {
     /* 0xAC */ s32 xAC;
     s8 pB0[0x68];
     /* 0x118 */ s32 x118;
-} Unk2B9F18_2;
-void sceMpegReset(Unk2B9F18 *arg0) {
-    Unk2B9F18_2 *temp_s0;
+} MpegWork;
+void sceMpegReset(MpegHandle *arg0) {
+    MpegWork *temp_s0;
 
     temp_s0 = arg0->x40;
     temp_s0->x00 = 0;

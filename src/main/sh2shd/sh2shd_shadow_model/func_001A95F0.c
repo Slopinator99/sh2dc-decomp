@@ -33,28 +33,28 @@ extern s16 D_011367F6;
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x84];
-    /* 0x84 */ s8 *x84;
-} Unk1A95F0;
+    /* 0x84 */ s8 *buffer;
+} ShadowCharSlot;
 typedef struct {
     s8 p00[0x44];
-    /* 0x44 */ s8 *x44;
-} Unk1A95F0_2;
+    /* 0x44 */ s8 *shape;
+} ShadowOutdoorSlot;
 void sh2shd_reset_shadow(void) {
     s32 var_s0;
     s32 var_s0_2;
     s8 **temp_s1;
     s8 **temp_s1_2;
-    Unk1A95F0 *temp_v0;
-    Unk1A95F0_2 *temp_v0_2;
+    ShadowCharSlot *temp_v0;
+    ShadowOutdoorSlot *temp_v0_2;
 
     D_011367E2 = 0;
     var_s0 = 0;
     while (var_s0 < 0x10) {
         temp_s1 = (signed char **)(D_011367FC + (var_s0 * 4));
-        temp_v0 = (Unk1A95F0 *)*temp_s1;
+        temp_v0 = (ShadowCharSlot *)*temp_s1;
         if (temp_v0 != NULL) {
-            utilHeapFree(temp_v0->x84);
-            ((Unk1A95F0 *)*temp_s1)->x84 = NULL;
+            utilHeapFree(temp_v0->buffer);
+            ((ShadowCharSlot *)*temp_s1)->buffer = NULL;
             utilHeapFree(*temp_s1);
             *temp_s1 = NULL;
         }
@@ -63,10 +63,10 @@ void sh2shd_reset_shadow(void) {
     var_s0_2 = 0;
     while (var_s0_2 < 4) {
         temp_s1_2 = (signed char **)(D_0113683C + (var_s0_2 * 4));
-        temp_v0_2 = (Unk1A95F0_2 *)*temp_s1_2;
+        temp_v0_2 = (ShadowOutdoorSlot *)*temp_s1_2;
         if (temp_v0_2 != NULL) {
-            utilHeapFree(temp_v0_2->x44);
-            ((Unk1A95F0_2 *)*temp_s1_2)->x44 = NULL;
+            utilHeapFree(temp_v0_2->shape);
+            ((ShadowOutdoorSlot *)*temp_s1_2)->shape = NULL;
             utilHeapFree(*temp_s1_2);
             *temp_s1_2 = NULL;
         }

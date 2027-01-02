@@ -10,18 +10,19 @@ typedef struct HH_Object_Water_09 HH_Object_Water_09;
 
 struct HH_Object_Water_09 {
     /* 0x00 */ Object_DataBlock_Header Header;
-    /* 0x08 */ unsigned char Step;
-    /* 0x09 */ unsigned char Motion_Step;
-    /* 0x0C */ float Timer;
-    /* 0x10 */ float ST_Defference[4];
-    /* 0x20 */ Wave_Element Wave_Info[20];
-    /* 0x6B0 */ float Area00_Grid_Y_Value[200];
-    /* 0x9D0 */ float Area01_Grid_Y_Value[160];
-    /* 0xC50 */ float Area02_Grid_Y_Value[120];
-    /* 0xE30 */ float *pArea_Grid_Y_Value_Table[3];
-    /* 0xE3C */ float Area_WavePostTime[3];
-    /* 0xE48 */ unsigned int Area_Enable_Table[3];
-    int xE54[3];
-}; /* 0xE60 */
+    /* 0x10 */ unsigned char Step;
+    /* 0x11 */ unsigned char Motion_Step;
+    /* 0x14 */ float Timer;
+    int x18[2];
+    /* 0x20 */ float ST_Defference[4];
+    /* 0x30 */ Wave_Element Wave_Info[20];
+    /* 0x6C0 */ float Area00_Grid_Y_Value[200];
+    /* 0x9E0 */ float Area01_Grid_Y_Value[160];
+    /* 0xC60 */ float Area02_Grid_Y_Value[120];
+    /* 0xE40 */ float *pArea_Grid_Y_Value_Table[3];
+    /* 0xE4C */ float Area_WavePostTime[3];
+    /* 0xE58 */ unsigned int Area_Enable_Table[3];
+    int xE64[3];
+}; /* 0xE70 */
 
 #endif

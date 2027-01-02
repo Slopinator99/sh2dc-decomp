@@ -15,8 +15,8 @@ f32 *enemyGetTargetPos(EnLOCAL_DATA *);
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0xE0];
-    /* 0xE0 */ Box *xE0;
-} Unk1693F0;
+    /* 0xE0 */ Box *ambush;
+} EnScuLocal;
 s32 enSCUCheckAmbushBox(EnLOCAL_DATA *dp) {
     Box *b = D_002D4320[enGetPlace()];
     s32 n = D_002D4340[enGetPlace()];
@@ -76,7 +76,7 @@ s32 enSCUCheckAmbushBox(EnLOCAL_DATA *dp) {
             .word 0x460300C4 /* sqrt.s f3, f3 */
         }
         if (d <= 1250.0f) {
-            ((Unk1693F0 *)dp)->xE0 = b;
+            ((EnScuLocal *)dp)->ambush = b;
             return 1;
         }
     }

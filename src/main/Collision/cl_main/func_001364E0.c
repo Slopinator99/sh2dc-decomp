@@ -5,12 +5,12 @@
 #include "sh_vu_inline.h"
 
 #include "sh_collision.h"
-typedef struct { s8 p0[0x20]; f32 x20[4]; s8 p30[0xB0]; f32 xE0[4]; } Obj;
+#include "sub_character.h"
 typedef struct {
     s8 p0[0x10];
     f32 x10[4];
     s8 p20[0x40];
-    Obj *x60;
+    SubCharacter *x60;
     s8 p64[0xC];
     f32 x70[4];
     s8 p80[0x20];
@@ -25,7 +25,7 @@ void clCheckColumn2ColumnHit(ClChara *, s32 *, void *, s32 *);
 void clCheckHitDynamicWallCollision(ClChara *, s32 *);
 void clCheckHitWallCollision(ClChara *, s32 *, void *, s32 *);
 ClSect *clGetHitSectListMOVE(f32 *);
-s32 clMakeWallHitCollectVector(Obj *, f32 *, f32, s32 *, s32);
+s32 clMakeWallHitCollectVector(SubCharacter *, f32 *, f32, s32 *, s32);
 f32 shAtan2(f32, f32);
 #define CHARA D_004C68C0[D_004CA0C8][n]
 /* round to 28.4 fixed point */
@@ -79,8 +79,8 @@ void clCheckBg2Chara(s32 n) {
         }
     }
     vuSub(move, CHARA.x10, CHARA.x70);
-    vuAdd(move, CHARA.x60->x20, move);
-    vuSub(move, move, CHARA.x60->xE0);
+    vuAdd(move, &CHARA.x60->pos.x, move);
+    vuSub(move, move, &CHARA.x60->b_pos.x);
     if (move[0] == 0.0f && move[2] == 0.0f) {
         angle = 3.4028235e38f;
     } else {
@@ -88,7 +88,7 @@ void clCheckBg2Chara(s32 n) {
     }
     if (!clMakeWallHitCollectVector(CHARA.x60, CHARA.xA0, angle, &CHARA.xB4, hits)) {
         vuAdd(CHARA.x10, CHARA.x10, CHARA.xA0);
-        vuSub(CHARA.xA0, CHARA.x60->xE0, CHARA.x10);
+        vuSub(CHARA.xA0, &CHARA.x60->b_pos.x, CHARA.x10);
     }
     roundFtoi4(CHARA.xA0, CHARA.xA0);
 }

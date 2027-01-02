@@ -6,6 +6,8 @@
  * "Object_Draw siblings"). */
 /* DATA: 0x0039C120 */
 #include "types.h"
+#include "Effect2/hh_class_water_01.h"
+#include "Effect2/hh_class_water_14.h"
 
 typedef int u128 __attribute__((mode(TI)));
 #define NULL ((void *)0)
@@ -28,14 +30,14 @@ s32 func_00255940(s8 *arg0) {
     V a;
     V b;
 
-    *(s32 *)(arg0 + 0x14) = 0;
-    *(s8 *)(arg0 + 0x11) = 0;
+    *(s32 *)&((HH_Object_Water_14 *)arg0)->Timer = 0;
+    ((HH_Object_Water_14 *)arg0)->Motion_Step = 0;
     a = D_011F66F0;
     sceVu0CopyVector(arg0 + 0x20, &a);
     b = D_011F6700;
     sceVu0CopyVector(arg0 + 0x30, &b);
-    *(s32 *)(arg0 + 0x10AC) = 0;
-    *(s8 **)(arg0 + 0x10A8) = arg0 + 0x6D0;
+    *(s32 *)&((HH_Object_Water_14 *)arg0)->Area_WavePostTime[0] = 0;
+    ((s8 *)((HH_Object_Water_14 *)arg0)->pArea_Grid_Y_Value_Table[0]) = arg0 + 0x6D0;
     D_0039C040 = arg0 + 0x6D0;
     return 1;
 }
@@ -115,13 +117,6 @@ typedef struct {
     u32 pad13;
 } _anon0;
 
-typedef struct {
-    u8 Header[0x10];
-    u8 Step;
-    u8 Motion_Step;
-    f32 Timer;
-    f32 ST_Defference[4] __attribute__((aligned(16)));
-} HH_Object_Water_01;
 
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void effectGetCameraDir();

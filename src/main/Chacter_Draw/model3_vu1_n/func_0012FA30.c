@@ -17,15 +17,15 @@ extern s32 D_00453808;
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0xC];
-    /* 0x0C */ f32 x0C;
-} Unk12FA30;
+    /* 0x0C */ f32 blinn_param;
+} BlinnPacket;
 void DrawPart1(Part *arg0, s32 arg1) {
     f32 v0;
     f32 v1;
     f32 v2;
     f32 v3;
     s32 n;
-    Unk12FA30 *q;
+    BlinnPacket *q;
     s32 t;
     s32 a;
     s32 c;
@@ -85,8 +85,8 @@ void DrawPart1(Part *arg0, s32 arg1) {
         sceVif1PkCnt(arg1, 0);
         sceVif1PkAddCode(arg1, 0x01000101);
         sceVif1PkAddCode(arg1, (D_00453808 + 4) | 0x6C010000);
-        q = (Unk12FA30 *)sceVif1PkReserve(arg1, 4);
-        q->x0C = arg0->blinn_param;
+        q = (BlinnPacket *)sceVif1PkReserve(arg1, 4);
+        q->blinn_param = arg0->blinn_param;
         sceVif1PkAddCode(arg1, D_00453808 | 0x04000000);
         sceVif1PkAddCode(arg1, 0x14000012);
         D_00453808 ^= 0x200;

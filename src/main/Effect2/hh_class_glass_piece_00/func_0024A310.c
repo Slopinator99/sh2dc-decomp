@@ -2,10 +2,8 @@
 /* GlassPiece00_Object_Draw: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Draw (src/Effect2/hh_class_glass_piece_00.c, beta debug symbols) */
 #include "types.h"
+#include "Effect2/hh_class_glass_piece_00_local.h"
 
-typedef struct {
-    float v[4];
-} __attribute__((aligned(16))) Vec4;
 typedef struct {
     float m[4][4];
 } __attribute__((aligned(16))) Mat4;

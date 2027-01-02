@@ -5,6 +5,7 @@
 #include "sh2_types.h"
 #include "Chacter_Draw/clani.h"
 
+
 typedef struct {
     float v[4];
 } Vec4;
@@ -19,23 +20,23 @@ unsigned int HH_Class_Water_20(void *pBlock, ImpactQueue_Element *a) {
     HH_Object_Water_20 *pThis = pBlock;
     Vec4 v;
 
-    switch ((*(int *)&pThis->Timer)) {
+    switch ((*(int *)(float *)&pThis->Step)) {
     case 0:
         Water20_Object_Initialize();
-        (*(int *)&pThis->Timer)++;
+        (*(int *)(float *)&pThis->Step)++;
         break;
     case 1:
-        Water20_CalcLocation((*(f32 *)&pThis->x14[1]), pThis, a, &v);
+        Water20_CalcLocation((*(f32 *)(int *)&pThis->Timer), pThis, a, &v);
         Water20_Object_Motion_00(pThis, a);
         if (pThis->Alpha <= 0.0f) {
             pThis->Alpha = 0.0f;
-            (*(int *)&pThis->Timer) = 3;
+            (*(int *)(float *)&pThis->Step) = 3;
         }
         if (v.v[1] + a->Option.Vector[0][1] > a->Option.Float_Value[0]) {
-            (*(int *)&pThis->Timer) = 3;
+            (*(int *)(float *)&pThis->Step) = 3;
         }
         Water20_Object_Draw(pThis, a, &v);
-        (*(f32 *)&pThis->x14[1]) += 0.016666668f;
+        (*(f32 *)(int *)&pThis->Timer) += 0.016666668f;
         break;
     case 3:
     default:

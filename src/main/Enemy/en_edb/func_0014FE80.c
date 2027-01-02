@@ -2,6 +2,7 @@
 /* RODATA: 0x3C2240 */
 #include "types.h"
 #include "version.h"
+#include "enemy_work.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4;
@@ -23,7 +24,7 @@ void enEDBSetAnime(En *, s32); void enEDBSetAnimeForce(En *, s32); s32 enEDBGetN
 #define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->ry)
 void enFlagSetRotFloor(En *); void enResetDamage(En *); s32 enCheckSpray(En *); void enFlagSetLieDown(En *); s32 enCheckDeath(En *); void enSetBlur(); void enFlagResetMoved(En *); s32 enCheckAimedByHuman(En *); s32 enCheckInstantDeath(En *); void enemyCountKill(En *); void enAnimePause(En *); void enReduceHP(En *); void enSetHitBack(En *); s32 enCheckFinishedByHuman(En *); void enFlagResetRotFloor(En *); void enFlagResetLieDown(En *); void enFlagSetNoDamage(En *); void enFlagResetNoDamage(En *); void enAddHP(En *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
-#define X60 (*(f32 *)((s32)dp + 0x60))
+#define X60 (((EnLOCAL_DATA *)dp)->hb_s)
 static inline void vadd(register f32 *a, register f32 *b, register f32 *d) {
     asm {
         .set noreorder

@@ -1,22 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "sh2_types.h"
 /* TextureBinary_DesignateEntryLevel_Load (src/Effect2/hh_effect_object_texture.c, beta debug symbols) */
-typedef struct { long long lo; long long hi; } Q128;
 typedef struct HH_Local_TextureInfomeation HH_Local_TextureInfomeation;
-typedef struct {
-    unsigned short effectid;
-    unsigned short vifmark;
-    unsigned short valid_id;
-    unsigned short pads;
-    int thr_cid;
-    int thr_sid;
-    Q128 Tex0Data;
-    Q128 Alpha;
-    void *pTexMAN;
-    void *pTexHead;
-    void *pTop;
-    void *pPad;
-} sh2gfw_Effect_Man;
 typedef struct {
     unsigned int Enable;
     int Buffer_Index;

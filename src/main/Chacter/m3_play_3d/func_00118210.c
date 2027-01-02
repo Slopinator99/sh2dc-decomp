@@ -1,9 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "sub_character.h"
+#include "Chacter/m3_play_3d_local.h"
 
-typedef struct { f32 v[24]; } __attribute__((aligned(16))) F24;
-typedef struct { s16 v[24]; } __attribute__((aligned(16))) S24;
 extern F24 D_002D2220;
 extern S24 D_002D2280;
 s16 shCharacterAnimeFrameGet_(SubCharacter *, s32);

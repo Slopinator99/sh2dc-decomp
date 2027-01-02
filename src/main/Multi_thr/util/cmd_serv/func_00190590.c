@@ -10,23 +10,23 @@ extern s32 cmdServThread;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
-    /* 0x00 */ s32 x00;
-    /* 0x04 */ s32 x04;
-    /* 0x08 */ s32 x08;
-    /* 0x0C */ s32 x0C;
-    /* 0x10 */ s32 x10;
-    /* 0x14 */ s8 *x14;
-    /* 0x18 */ s32 x18;
-    /* 0x1C */ s32 x1C;
-    /* 0x20 */ s32 x20;
-    /* 0x24 */ s32 x24;
-    /* 0x28 */ s32 x28;
-    /* 0x2C */ s32 x2C;
-    /* 0x30 */ s32 x30;
-    /* 0x34 */ s32 x34;
-    /* 0x38 */ s32 x38;
-} Unk190590;
-s32 CmdServInit(Unk190590 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
+    /* 0x00 */ s32 exclusive_sid;
+    /* 0x04 */ s32 kick_sid;
+    /* 0x08 */ s32 sync_sid;
+    /* 0x0C */ s32 cmdexec_tid;
+    /* 0x10 */ s32 qsize;
+    /* 0x14 */ s8 *queue;
+    /* 0x18 */ s32 next_id;
+    /* 0x1C */ s32 qlen;
+    /* 0x20 */ s32 qhead;
+    /* 0x24 */ s32 qnext;
+    /* 0x28 */ s32 oldest_id;
+    /* 0x2C */ s32 newest_id;
+    /* 0x30 */ s32 last_ret;
+    /* 0x34 */ s32 last_cmd;
+    /* 0x38 */ s32 kick_req;
+} CmdServHead;
+s32 CmdServInit(CmdServHead *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
     s32 n;
     s32 sem0;
     s32 sem1;
@@ -37,8 +37,8 @@ s32 CmdServInit(Unk190590 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
     if (n <= 0) {
         return 0;
     }
-    s->x10 = n;
-    s->x14 = (s8 *)s + 0x80;
+    s->qsize = n;
+    s->queue = (s8 *)s + 0x80;
     sem1 = -1;
     sem2 = sem1;
     sem0 = shSemaCreate(0, 1, 0);
@@ -53,23 +53,23 @@ s32 CmdServInit(Unk190590 *s, s32 size, s32 prio, s32 stack, s32 stacksize) {
     if (sem2 == -1) {
         goto fail;
     }
-    s->x00 = sem0;
-    s->x04 = sem1;
-    s->x08 = sem2;
+    s->exclusive_sid = sem0;
+    s->kick_sid = sem1;
+    s->sync_sid = sem2;
     th = shThreadCreate(&cmdServThread, prio, stack, stacksize, 0);
     if (th == -1) {
         goto fail;
     }
-    s->x0C = th;
-    s->x38 = 0;
-    s->x28 = 0;
-    s->x2C = -1;
-    s->x18 = 0;
-    s->x1C = 0;
-    s->x20 = 0;
-    s->x24 = 0;
-    s->x30 = 0;
-    s->x34 = 0;
+    s->cmdexec_tid = th;
+    s->kick_req = 0;
+    s->oldest_id = 0;
+    s->newest_id = -1;
+    s->next_id = 0;
+    s->qlen = 0;
+    s->qhead = 0;
+    s->qnext = 0;
+    s->last_ret = 0;
+    s->last_cmd = 0;
     if (StartThread(th, s) != -1) {
         return 1;
     }

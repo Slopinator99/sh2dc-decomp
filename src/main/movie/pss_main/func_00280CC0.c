@@ -28,8 +28,8 @@ extern s32 D_01223400;
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x4];
-    /* 0x04 */ s32 x04;
-} Unk280CC0;
+    /* 0x04 */ s32 size;
+} StreamFile;
 u32 pssMain(void) {
     u32 temp_a0;
 
@@ -61,7 +61,7 @@ block_6:
         break;
     case 1:
     case 2:
-        if (readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04) <= 0) {
+        if (readMpeg(&D_01223400, ((StreamFile *)D_01222F00)->size) <= 0) {
             D_01222E90 = 6;
         }
         break;
@@ -70,7 +70,7 @@ block_6:
             D_01222E90 = 4;
             pssMpegPlayStart(temp_a0);
         }
-        if (readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04) <= 0) {
+        if (readMpeg(&D_01223400, ((StreamFile *)D_01222F00)->size) <= 0) {
             D_01222E90 = 6;
         }
         break;
@@ -82,7 +82,7 @@ block_6:
             D_01222EA4 = 1;
             endDisplay(temp_a0);
         }
-        if (readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04) <= 0) {
+        if (readMpeg(&D_01223400, ((StreamFile *)D_01222F00)->size) <= 0) {
             D_01222E90 = 6;
         }
         break;
@@ -94,14 +94,14 @@ block_6:
         } else if (D_01222E94 == 6) {
             D_01222E90 = 6;
         }
-        if (readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04) <= 0) {
+        if (readMpeg(&D_01223400, ((StreamFile *)D_01222F00)->size) <= 0) {
             D_01222E90 = 6;
         }
         break;
     case 6:
 #ifndef VERSION_2001
         if (pssUnlock(temp_a0) == 0) {
-            readMpeg(&D_01223400, ((Unk280CC0 *)D_01222F00)->x04);
+            readMpeg(&D_01223400, ((StreamFile *)D_01222F00)->size);
         } else
 #endif
         {

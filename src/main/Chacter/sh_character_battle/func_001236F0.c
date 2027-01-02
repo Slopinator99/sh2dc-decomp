@@ -5,6 +5,7 @@
 #include "sh_vu_inline.h"
 #include "sub_character.h"
 #include "sh2_types.h"
+#include "Chacter/sh_character_battle_local.h"
 
 s32 PlayerNowItemName(s32);
 s32 shCharacterAnimeFrameGet_(SubCharacter *, s32);
@@ -29,7 +30,6 @@ extern s32 D_003C136C;
 extern s32 D_003C1370;
 extern f32 D_004065D0;
 extern f32 sh2_battle_wall_hit;
-typedef struct { s16 x0; s16 x2; void *x4; s8 p8[8]; f32 x10[4]; f32 x20[4]; s8 x30[0x20]; } Que __attribute__((aligned(16)));
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 void shBattleAttackByHumanFog(SubCharacter *arg0, u16 arg1) {
     VuVec sp50;

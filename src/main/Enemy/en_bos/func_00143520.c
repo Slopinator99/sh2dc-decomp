@@ -1,5 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sub_character.h"
+#include "enemy_work.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4;
@@ -17,13 +19,13 @@ s32 enBOSCheckDamage(En *dp) {
         dp->scp->bi.f28 *= 5.0f;
     }
     if ((dp->u8_ == 8 || dp->u8_ == 9) && enemyGetOneHitMode() == 2) {
-        *(f32 *)((s8 *)dp->scp + 0x164) = 0.0f;
+        ((SubCharacter *)dp->scp)->battle.hp = 0.0f;
     }
     enReduceHP(dp);
     enSetHitBack(dp);
     dp->flags &= ~0x8000;
     if (enCheckDeath(dp)) {
-        tp = *(En **)((s8 *)dp + 0xD0);
+        tp = ((En *)((EnLOCAL_DATA *)dp)->u.bos.insect_dp);
         if (tp && tp->u0 && tp->act < 2) {
             tp->act = 2;
         }

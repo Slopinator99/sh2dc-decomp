@@ -2,24 +2,8 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "Collision/cl_main_local.h"
 
-typedef struct {
-    s32 id;
-    s8 pad4[0xC];
-    f32 nrm[4];
-    s32 x20;
-    s8 pad24[0x2C];
-} HitRec;
-typedef struct {
-    s32 id;
-    s8 pad4[0x1C];
-    union {
-        f32 f[4];
-        s32 i[4];
-    } n;
-    s32 x30;
-    s8 pad34[0xC];
-} WallHit;
 typedef struct {
     s8 pad0[0x24];
     s32 ny;

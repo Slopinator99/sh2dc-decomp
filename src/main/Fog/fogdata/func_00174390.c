@@ -5,21 +5,16 @@
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "Fog/fogdata_local.h"
 
-typedef int u128 __attribute__((mode(TI)));
 
 typedef f32 Vec4[4];
 /* wall standing on a line from (x0, z0) to (x1, z1) */
 typedef struct { s16 x0, y0, z0, x1, y1, z1; } LineWall;
 /* wall with four free corners */
-typedef struct { struct { s16 x, y, z; } p[4]; } QuadWall;
 /* round obstacle */
 typedef struct { f32 x, y, z, r; } Pole;
 typedef struct { s8 x0[10]; } Extra;
-typedef struct { u16 lines, quads, poles, poles2, extras, xA; } FogDataHead;
-typedef struct { s8 x0[0xC]; s32 isQuad; s8 x10[0xC]; void *src; s8 x20[0x20]; } FogWall;
-typedef struct { u128 x0, x10; s64 x20; u64 id; } FogHit;
-typedef struct { s8 x0[0x10E80]; FogWall wall[188]; FogHit hit[1]; } FogWork;
 
 extern FogWork D_005A4590;
 extern Vec4 D_005BA330, D_005BA350;

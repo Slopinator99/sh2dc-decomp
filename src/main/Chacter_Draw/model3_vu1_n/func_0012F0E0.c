@@ -2,6 +2,8 @@
 /* MakeNormalPacket (src/Chacter_Draw/model3_vu1_n.c, beta debug symbols, align) */
 #include "types.h"
 #include "sh2_types.h"
+#include "sce_types.h"
+#include "Chacter_Draw/model3_vu1_n_local.h"
 
 extern s32 D_00453808;
 void sceVif1PkCnt(void *, s32);
@@ -12,29 +14,17 @@ s32 *sceVif1PkReserve(void *, s32);
 s8 *sceDmaGetChan(s32);
 void sceDmaSendN(void *, u64, s32);
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x30];
-    /* 0x30 */ u64 x30;
-    s8 p38[0x8];
-    /* 0x40 */ u64 x40;
-    s8 p48[0x8];
-    /* 0x50 */ u64 x50;
-} Unk12F0E0;
-typedef struct {
-    s8 p00[0x80];
-    /* 0x80 */ s32 x80;
-} Unk12F0E0_2;
 void MakeNormalPacket(Part *m, void *pk) {
     s32 n;
     u16 *ix;
     u64 *tex;
     u64 *src;
     s32 r;
-    Unk12F0E0_2 *d;
+    sceDmaChan *d;
     s32 i;
     u64 *t;
     u64 *s;
-    Unk12F0E0 *b;
+    TexRegPacket *b;
     s32 *v;
 
     n = m->n_textures;
@@ -42,20 +32,20 @@ void MakeNormalPacket(Part *m, void *pk) {
     tex = (u64 *)(D_0046FE80 + 0xE0A0);
     src = (u64 *)((u8 *)m + m->texture_params_offset);
     r = (u8)(((u8 *)m)[0x44] == 0 ? 0x16 : 0x18);
-    d = (Unk12F0E0_2 *)sceDmaGetChan(8);
+    d = (sceDmaChan *)sceDmaGetChan(8);
     i = 0;
     while (i < n) {
         t = &tex[ix[i]];
         s = &src[i * 2];
-        b = (Unk12F0E0 *)(D_002D2940 + (i % 2) * 0x80);
+        b = (TexRegPacket *)(D_002D2940 + (i % 2) * 0x80);
         sceVif1PkCnt(pk, 0);
         sceVif1PkAddCode(pk, 0x11000000);
         sceVif1PkAddCode(pk, D_00453808 | 0x6C080000);
         v = sceVif1PkReserve(pk, 0x20);
-        b->x30 = t[0];
-        b->x40 = s[1];
-        b->x50 = s[0];
-        d->x80 = (s32)b & 0x3FFF;
+        b->reg0 = t[0];
+        b->reg1 = s[1];
+        b->reg2 = s[0];
+        d->sadr = (void *)((s32)b & 0x3FFF);
         sceDmaSendN(d, (u64)v & 0x0FFFFFFF, 8);
         sceVif1PkAddCode(pk, D_00453808 | 0x04000000);
         sceVif1PkAddCode(pk, r | 0x14000000);

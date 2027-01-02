@@ -2,6 +2,7 @@
 /* Blood00_Object_Draw: the original name is static and used in several files, so the file stands in front of it */
 /* Object_Draw (src/Effect2/hh_class_blood_00.c, beta debug symbols) */
 #include "types.h"
+#include "Effect2/hh_class_blood_00.h"
 
 typedef int u128 __attribute__((mode(TI)));
 
@@ -9,15 +10,6 @@ typedef struct {
     u128 *pCurrent;
 } _anon0;
 
-typedef struct {
-    u8 Header[0x12];
-    u8 Vertex_Kind;         /* 0x12 */
-    u8 pad13[0xD];
-    f32 Color[4] __attribute__((aligned(16)));  /* 0x20 */
-    f32 ScaleX;             /* 0x30 */
-    f32 x34;
-    f32 ScaleZ;             /* 0x38 */
-} HH_Object_Blood_00;
 
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
@@ -59,8 +51,8 @@ u32 Blood00_Object_Draw(HH_Object_Blood_00 *pThis, u8 *pElement) {
     pStq = D_00399940;
     HH_ClassWrapper_WorldScreenMatrix_Get(lsm);
     sceVu0UnitMatrix(lwm);
-    lwm[0][0] *= pThis->ScaleX;
-    lwm[2][2] *= pThis->ScaleZ;
+    lwm[0][0] *= pThis->Scale[0];
+    lwm[2][2] *= pThis->Scale[2];
     sceVu0TransMatrix(lwm, lwm, pElement + 0x10);
     sceVu0MulMatrix(lsm, lsm, lwm);
     effectGetWorldScreenMatrixA(clip_mat);
@@ -74,7 +66,7 @@ u32 Blood00_Object_Draw(HH_Object_Blood_00 *pThis, u8 *pElement) {
             f32 x;
             x = fog + D_003997D0 * (stq[2] * HH_ClassWrapper_FogParameter_B_Get());
             x *= D_003997D8;
-            sceVu0ScaleVector(Rgba, pThis->Color, HH_ClassWrapper_Float_Clamp(x, 0.0f, 255.0f) / 255.0f);
+            sceVu0ScaleVector(Rgba, pThis->Rgba, HH_ClassWrapper_Float_Clamp(x, 0.0f, 255.0f) / 255.0f);
             sceVu0FTOI0Vector(rgba, Rgba);
         }
         xyzf[2] += 0xA0;

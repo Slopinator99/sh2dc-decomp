@@ -1,16 +1,8 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Blood_02 (src/Effect2/hh_class_blood_02.c, beta debug symbols, exact) */
 #include "types.h"
+#include "Effect2/hh_class_blood_02.h"
 
-typedef struct {
-    unsigned int Enable;
-    void *pNext;
-    unsigned int pad[2];
-    unsigned short Step;
-    unsigned short pad12;
-    unsigned int pad14;
-    f32 Timer;
-} HH_Object_Blood_02;
 
 void Blood02_Initialize(void);
 void Blood02_Motion(void);
@@ -32,7 +24,7 @@ unsigned int HH_Class_Blood_02(void *pBlock, void *pArg) {
         break;
     case 2:
     default:
-        pThis->Enable = 0;
+        pThis->Header.Enable = 0;
         result = 0;
         break;
     }

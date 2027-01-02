@@ -13,22 +13,22 @@ void sceVif1PkAddGsAD(void *, s32, s32);
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x4];
-    /* 0x04 */ s16 x04;
+    /* 0x04 */ s16 EffectKind;
     s8 p06[0xA];
-    /* 0x10 */ u16 x10;
+    /* 0x10 */ u16 VertexNum;
     s8 p12[0x42];
-    /* 0x54 */ s32 x54;
-} Unk13FD70;
-void EFCTMakePacket(Unk13FD70 *ef, void *pk) {
+    /* 0x54 */ s32 pVertex;
+} EFCTObjectHead;
+void EFCTMakePacket(EFCTObjectHead *ef, void *pk) {
     Q a, b, c;
 
     a = D_002D2C90;
-    EFCTGetGiftag(ef->x04, &b);
+    EFCTGetGiftag(ef->EffectKind, &b);
     sceVif1PkOpenGifTag(pk, *(u128 *)&a);
     sceVif1PkAddGsData(pk, 0x7C);
     sceVif1PkCloseGifTag(pk);
     sceVif1PkOpenGifTag(pk, *(u128 *)&b);
-    SetVertexPkData(pk, ef->x54, ef->x10);
+    SetVertexPkData(pk, ef->pVertex, ef->VertexNum);
     sceVif1PkCloseGifTag(pk);
     c = D_002D2CA0;
     sceVif1PkOpenGifTag(pk, *(u128 *)&c);

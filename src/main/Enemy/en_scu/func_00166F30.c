@@ -3,6 +3,8 @@
 #include "saigo_as_2001.h"
 #include "jp_as_eu.h"
 #include "version.h"
+#include "sub_character.h"
+#include "enemy_work.h"
 /* RODATA: 0x3C24B0 */
 
 typedef int u128 __attribute__((mode(TI)));
@@ -176,7 +178,7 @@ void enSCUCtrlCrawl(En *dp) {
 #if (defined(VERSION_2001)) && !defined(VERSION_SAIGO)
         { f32 a = 225.0f; f32 b = 200.0f; f32 c = 100.0f; enSetNewSize(dp, a, b, c, 200.0f); }
 #else
-        if (!(D_0058B2DC & 4) && *(s32 *)((s32)dp->scp + 0x100) != 6) {
+        if (!(D_0058B2DC & 4) && ((SubCharacter *)dp->scp)->en_first_status != 6) {
             { f32 a = 225.0f; f32 b = 200.0f; f32 c = 100.0f; enSetNewSize(dp, a, b, c, 200.0f); }
         } else {
             { f32 a = 150.0f; f32 c = 100.0f; f32 b = 200.0f; enSetNewSize(dp, a, b, c, 200.0f); }
@@ -191,7 +193,7 @@ void enSCUCtrlCrawl(En *dp) {
         break;
     case 0:
         enSCUSetAnime(dp, 0x1C);
-        if (!(dp->u4 & 0x10) && *(f32 *)((s32)dp + 0x50) < *(f32 *)((s32)dp + 0x54)) {
+        if (!(dp->u4 & 0x10) && ((EnLOCAL_DATA *)dp)->endurance < ((EnLOCAL_DATA *)dp)->endurance_max) {
             enFlagSetLieDown(dp);
         } else {
             enFlagResetLieDown(dp);

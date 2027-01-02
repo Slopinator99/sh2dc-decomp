@@ -1,11 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct 
-{
-  s32 w[4];
-} Q;
 typedef struct 
 {
   u16 n;
@@ -24,17 +21,17 @@ typedef struct
 typedef struct 
 {
   s8 p[0xA00];
-  Q *head;
+  Q_WORDDATA *head;
   s8 pA04[0x16];
   s16 num;
   s8 pA1C[4];
   SH *tr[32];
 } M;
-s32 sh2gfw_parse_SemiTransTex(Q *head, M *m)
+s32 sh2gfw_parse_SemiTransTex(Q_WORDDATA *head, M *m)
 {
   s32 i;
-  Q *top;
-  Q *d;
+  Q_WORDDATA *top;
+  Q_WORDDATA *d;
   VH *v;
   SH *st;
   top = head;

@@ -1,18 +1,9 @@
 /* sh2ScfMakeDateStrByLocalTimeFromJST (src/Multi_thr/scf/sh2_scf.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sce_types.h"
 
 s32 sh2ScfMakeTimeStrFromRTC();
 
-typedef struct {
-    u8 stat;
-    u8 second;
-    u8 minute;
-    u8 hour;
-    u8 pad;
-    u8 day;
-    u8 month;
-    u8 year;
-} sceCdCLOCK;
 
 void ps2ScfGetLocalTimefromRTC(sceCdCLOCK *);
 s32 UtilBCDToDecimal(u8);

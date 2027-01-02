@@ -6,9 +6,7 @@
 /* BSS: 0x011F6770 */
 #include "types.h"
 #include "sh_vu_inline2.h"
-
-typedef int u128 __attribute__((mode(TI)));
-#define NULL ((void *)0)
+#include "Effect2/hh_gcc_packet.h"
 
 /* Grid_Work_Initialize */
 extern void memset(int, int, int);
@@ -28,19 +26,19 @@ extern V D_011F6760;
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x11];
-    /* 0x11 */ s8 x11;
+    /* 0x11 */ s8 Motion_Step;
     s8 p12[0x2];
-    /* 0x14 */ s32 x14;
+    /* 0x14 */ s32 Timer;
     s8 p18[0xBB8];
     /* 0xBD0 */ s8 *xBD0;
     /* 0xBD4 */ s32 xBD4;
-} Unk258800;
-s32 func_00258830(Unk258800 *arg0) {
+} Water30Head;
+s32 func_00258830(Water30Head *arg0) {
     V a;
     V b;
 
-    arg0->x14 = 0;
-    arg0->x11 = 0;
+    arg0->Timer = 0;
+    arg0->Motion_Step = 0;
     a = D_011F6750;
     sceVu0CopyVector((s8 *)arg0 + 0x20, &a);
     b = D_011F6760;
@@ -100,16 +98,6 @@ static void func_00258A90(int *out, float *base, float *spec, float ratio) {
 }
 
 /* Object_Draw */
-typedef struct {
-    u32 *pCurrent;
-    void *pBase;
-    void *pDmaTag;
-    u32 *pVifCode;
-    u32 numlen;
-    u64 *pGifTag;
-    u32 pad12;
-    u32 pad13;
-} _anon0;
 
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void effectGetCameraDir();

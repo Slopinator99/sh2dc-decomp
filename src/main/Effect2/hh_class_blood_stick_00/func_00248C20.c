@@ -1,15 +1,9 @@
 /* CFLAGS: -O2,p */
 /* Object_Manager (src/Effect2/hh_class_blood_stick_00.c, beta debug symbols) */
+#include "Effect2/hh_class_blood_stick_00.h"
 typedef struct {
     float v[4];
 } __attribute__((aligned(16))) Vec4;
-typedef struct {
-    char pad00[0x13];
-    unsigned char Step;     /* 0x13 */
-    char pad14[6];
-    unsigned char x1A;      /* 0x1A */
-    unsigned char x1B;      /* 0x1B */
-} HH_Object_Blood_Stick_00;
 typedef struct {
     char pad00[0x10];
     Vec4 p0;                /* 0x10 */
@@ -67,12 +61,12 @@ unsigned int Object_Manager(HH_Object_Blood_Stick_00 *pThis, StickElem *pE) {
     Vec4 dir;
     ImpactDesc d;
 
-    switch (pThis->Step) {
+    switch (pThis->Monitor_Step) {
     case 0:
         if (!Object_Monitor(pThis, pE)) {
             break;
         }
-        pThis->Step = 1;
+        pThis->Monitor_Step = 1;
     case 1:
         p0 = &pE->p0;
         p1 = &pE->p1;
@@ -93,10 +87,10 @@ unsigned int Object_Manager(HH_Object_Blood_Stick_00 *pThis, StickElem *pE) {
         sceVu0CopyVector(&d.pos, &mid);
         d.rot = Wrap(ang);
         d.scale = 1.0f;
-        d.x38 = pThis->x1B;
-        d.x3C = pThis->x1A;
+        d.x38 = pThis->FootMark_Kind;
+        d.x3C = pThis->Character_ID;
         HH_Effect_Object_Impact_Post(&d);
-        pThis->Step = 0;
+        pThis->Monitor_Step = 0;
         break;
     default:
         r = 0;

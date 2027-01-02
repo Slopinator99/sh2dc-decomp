@@ -3,6 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "sh2_types.h"
 
 typedef struct {
     s8 p0[0x20];
@@ -33,11 +34,6 @@ typedef struct {
     s8 p34[0x10];
     f32 (*mtx)[4];
 } MapMan;
-typedef struct {
-    s16 x0;
-    s16 x2;
-    f32 len;
-} Env;
 
 extern f32 D_01136600[4];
 extern s16 D_01136610;
@@ -64,10 +60,10 @@ s32 check_self_para(u16);
 void drawSetTestReg(s32, s32);
 f32 shadowCalcViewAngle(f32 *, f32 *, f32 *, f32 *);
 s32 shadowIsInSpotLight(CharMan *);
-void shadowGetParamByLight(Env *, MapMan *);
-void shadowGetParamByStage(Env *, CharMan *, s32, s32);
-void shadowGetParamRoomA(Env *, MapMan *, s32);
-void shadowGetParamRoomB(Env *, CharMan *, s32);
+void shadowGetParamByLight(SHADOW_ENV *, MapMan *);
+void shadowGetParamByStage(SHADOW_ENV *, CharMan *, s32, s32);
+void shadowGetParamRoomA(SHADOW_ENV *, MapMan *, s32);
+void shadowGetParamRoomB(SHADOW_ENV *, CharMan *, s32);
 f32 sqrtf(f32);
 void sceVu0DropShadowMatrix(f32 (*)[4], f32 *, f32, f32, f32, s32);
 void get_map_id(s32 *, s32 *);
@@ -75,11 +71,11 @@ f32 get_spot_camera_angle(f32 *, f32 *, f32 *, f32 *);
 void sh2shd_calc_light_position_for_self(f32 *, u16, s16, s8 *, f32 *, f32);
 void sh2shd_calc_light_position_for_self_spot(f32 *, u16, s16, s8 *, f32 *, f32);
 void sh2shd_make_stencil_drop_shadow_plane(f32 *, f32 *, f32 *);
-void sh2shd_renew_char_man(CharMan *, f32 *, f32, Env *);
-void sh2shd_renew_char_man_for_spot(CharMan *, f32 *, f32, Env *);
+void sh2shd_renew_char_man(CharMan *, f32 *, f32, SHADOW_ENV *);
+void sh2shd_renew_char_man_for_spot(CharMan *, f32 *, f32, SHADOW_ENV *);
 void sh2shd_renew_char_man_parallel(CharMan *, f32 *);
-void sh2shd_renew_outdoor_man(MapMan *, f32 *, Env *);
-void sh2shd_renew_outdoor_man_for_parallel(MapMan *, f32 *, Env *);
+void sh2shd_renew_outdoor_man(MapMan *, f32 *, SHADOW_ENV *);
+void sh2shd_renew_outdoor_man_for_parallel(MapMan *, f32 *, SHADOW_ENV *);
 void shCharacterGetGroundInfoForShadow(f32 *, f32 *, f32 *, u16, u16);
 void shCharacterGetPartsMatrixForShadow(f32 (*)[4], u16, u16, s32);
 void shadow_set_micro_params(void *, void *, f32 (*)[4], s32);
@@ -104,7 +100,7 @@ void shadowDrawStencilMain(void *view, s32 stage, s32 area) {
     f32 parts[4][4] __attribute__((aligned(16)));
     VuVec dir2;
     s32 unused[2];
-    Env env;
+    SHADOW_ENV env;
     f32 height;
     f32 height2;
     s32 coord;
@@ -146,8 +142,8 @@ void shadowDrawStencilMain(void *view, s32 stage, s32 area) {
                     if (demo == 0) {
                         shadowGetParamByStage(&env, D_011367FC[i], stage, area);
                         if (flag == 1) {
-                            if (env.len > 1.5f * to[3]) {
-                                env.len = 1.5f * to[3];
+                            if (env.leng > 1.5f * to[3]) {
+                                env.leng = 1.5f * to[3];
                             }
                         }
                     } else {
@@ -161,8 +157,8 @@ void shadowDrawStencilMain(void *view, s32 stage, s32 area) {
                         } else if (D_011367FC[i]->id >= 0x800 && D_011367FC[i]->id < V2001(0x80B, 0x809)) {
                             vuCopy(D_011367FC[i]->pos, D_01136600);
                         }
-                        env.x2 = 999;
-                        env.len = 6000.0f;
+                        env.clip_kind = 999;
+                        env.leng = 6000.0f;
                     }
                     if (D_01136618 == 0x807 || D_01136618 == 0x805 || D_01136618 == 0x806 || D_01136618 == 0x808) {
                         if ((D_011367FC[i]->id >= 0x200 && D_011367FC[i]->id < 0x300) || (D_011367FC[i]->id >= 0x104 && D_011367FC[i]->id < 0x10A)) {
@@ -208,9 +204,9 @@ void shadowDrawStencilMain(void *view, s32 stage, s32 area) {
                     if (demo != 0) {
                         shadowGetParamRoomB(&env, D_011367FC[i], demo);
                     } else {
-                        env.x2 = 999;
+                        env.clip_kind = 999;
                         shadowGetParamByStage(&env, D_011367FC[i], stage, area);
-                        env.len = D_011367FC[i]->x38;
+                        env.leng = D_011367FC[i]->x38;
                         target[0] = D_011367FC[i]->chara->x20[0];
                         target[1] = D_011367FC[i]->chara->x20[1];
                         target[2] = D_011367FC[i]->chara->x20[2];
@@ -225,9 +221,9 @@ void shadowDrawStencilMain(void *view, s32 stage, s32 area) {
 #endif
                             D_011367FC[i]->pos[1] -= d;
                         }
-                        env.len *= 1.2f;
+                        env.leng *= 1.2f;
                     }
-                    sh2shd_renew_char_man(D_011367FC[i], D_011367FC[i]->pos, env.len, &env);
+                    sh2shd_renew_char_man(D_011367FC[i], D_011367FC[i]->pos, env.leng, &env);
                 }
             }
         }

@@ -6,10 +6,6 @@
 s32 _loadBgMem_CmpUnitLR();
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0xC];
-    /* 0x0C */ s32 x0C;
-} Unk266080;
 s32 loadBgMem_CheckRequest(_loadBgMem_LoadCtrl *arg0, s32 *arg1) {
     s32 temp_v0;
     s32 var_s0;
@@ -63,7 +59,7 @@ s32 loadBgMem_CheckRequest(_loadBgMem_LoadCtrl *arg0, s32 *arg1) {
         var_s1 += 0x10;
     }
     var_s2 = 0;
-    for (var_s1 = *(s32 *)&arg0->headR; var_s1 != 0; var_s1 = ((Unk266080 *)var_s1)->x0C) {
+    for (var_s1 = *(s32 *)&arg0->headR; var_s1 != 0; var_s1 = (s32)((_loadBgMem_UnitR *)var_s1)->nextR) {
         var_s2++;
     }
     if (arg1 != NULL) {

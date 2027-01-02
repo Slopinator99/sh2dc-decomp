@@ -1,21 +1,9 @@
 /* fogSetObj2 (src/Fog/fog.c, beta debug symbols, gap) */
 #include "types.h"
+#include "Fog/fog_local.h"
 
 #define NULL ((void *)0)
 
-typedef int u128 __attribute__((mode(TI)));
-typedef struct {
-    f32 pos[3];
-    f32 r;
-    u128 q;
-    s32 type;
-    f32 inv;
-    s64 id;
-} FogObj;
-typedef struct {
-    s8 pad[0x13D80];
-    FogObj obj[1];
-} FogWork;
 FogObj *fogGetObj(s64, s32 *, f32);
 extern s16 D_005BA3E8;
 extern FogWork D_005A4590;

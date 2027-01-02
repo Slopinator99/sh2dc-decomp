@@ -1,12 +1,7 @@
 /* CFLAGS: -O2,p */
 /* loadBg2x2_SetRequestOutdoor (src/LoadBg/loadbg_2x2.c, beta debug symbols) */
 #include "sh2_types.h"
-typedef struct {
-    int file;           /* 0x0 */
-    int x4;
-    int size;           /* 0x8 */
-    int xC;
-} BgFile;
+#include "LoadBg/loadbg_2x2_local.h"
 typedef struct {
     int x0;
     int x4;

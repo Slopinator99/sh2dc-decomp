@@ -4,6 +4,7 @@
 #include "Effect2/hh_class_flame_00.h"
 #include "sh2_types.h"
 
+
 s32 Flame00_InitParticle();
 s32 rand();
 extern s32 D_003A44E0;
@@ -15,7 +16,7 @@ s32 Flame00_Initialize(HH_Object_Flame_00 *arg0, ImpactQueue_Element *arg1) {
     u32 *temp_s1;
     HH_Object_Flame_00_Particle *temp_s3;
 
-    arg0->x14[0] = 0;
+    (*(int *)&arg0->Timer) = 0;
     temp_v1 = arg1->Option.Int_Value[0];
     var_v0 = temp_v1 & 7;
     if ((temp_v1 < 0) && (var_v0 != 0)) {
@@ -30,6 +31,6 @@ s32 Flame00_Initialize(HH_Object_Flame_00 *arg0, ImpactQueue_Element *arg1) {
         temp_s3->Time = temp_s3->Life_Time * (0.01f * (rand() % 100));
         var_s0 += 1;
     }
-    arg0->x14[1] = 0x64;
+    arg0->Particle_DrawNum = 0x64;
     return 1;
 }

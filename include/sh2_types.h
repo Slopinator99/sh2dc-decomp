@@ -1,18 +1,26 @@
 #ifndef SH2_TYPES_H
 #define SH2_TYPES_H
 
+#include "enemy_work.h"
 #include "sub_character.h"
 
 /* Types that several files of the original share. Names from the beta's debug information (credits in README.md), offsets of the
    retail versions. Fields xNN are fillers of ours. */
 
+typedef struct BootOptItem BootOptItem;
 typedef struct CharaData_DemoList CharaData_DemoList;
+typedef struct Chara_Bound Chara_Bound;
+typedef struct ClusterData ClusterData;
 typedef struct CmdServStat CmdServStat;
+typedef struct DROP_SHADOW_ENV DROP_SHADOW_ENV;
 typedef union Q_WORDDATA Q_WORDDATA;
 typedef struct DROP_SHADOW_MICRO_FRAME DROP_SHADOW_MICRO_FRAME;
+typedef struct Data_0 Data_0;
+typedef struct Data_1 Data_1;
 typedef struct DramaDemo_MessageTime DramaDemo_MessageTime;
 typedef struct DramaDemo_PlayInfo DramaDemo_PlayInfo;
 typedef struct DrawEnvData DrawEnvData;
+typedef struct DynamicLight DynamicLight;
 typedef struct EFCTAnimationData EFCTAnimationData;
 typedef struct EFCTObject EFCTObject;
 typedef struct EFCTSparksPlane EFCTSparksPlane;
@@ -21,20 +29,54 @@ typedef struct _shTskEXECUTE _shTskEXECUTE;
 typedef struct EFCTTask EFCTTask;
 typedef struct EFCTTexEnvInfo EFCTTexEnvInfo;
 typedef struct EFCTVertexData EFCTVertexData;
+typedef struct ELightData ELightData;
+typedef struct EMapData EMapData;
 typedef struct EnANIME_DATA EnANIME_DATA;
+typedef struct EnFORBIDDENAREA EnFORBIDDENAREA;
+typedef struct EnSOUND_QUEUE EnSOUND_QUEUE;
+typedef struct EnLOCAL_WORK EnLOCAL_WORK;
+typedef struct Event_CamSetData Event_CamSetData;
+typedef struct FOG_AREA_DATA FOG_AREA_DATA;
+typedef struct FOG_BLOW_POINT FOG_BLOW_POINT;
+typedef struct FOG_COLIS_HEAD FOG_COLIS_HEAD;
 typedef struct FOG_ENV_DATA FOG_ENV_DATA;
 typedef struct FOG_OBJ_DATA FOG_OBJ_DATA;
 typedef struct FOG_PART_DATA FOG_PART_DATA;
+typedef struct FOG_WALL_DATA FOG_WALL_DATA;
+typedef struct FOG_WORK FOG_WORK;
+typedef struct FOG_WORK2 FOG_WORK2;
 typedef struct FONT_DATA FONT_DATA;
+typedef struct FONT_STREAM_DATA FONT_STREAM_DATA;
 typedef struct FilesBgBlock FilesBgBlock;
+typedef struct FilterParams FilterParams;
+typedef struct FilterWork FilterWork;
 typedef struct Flame_Initialize_Parameter Flame_Initialize_Parameter;
 typedef struct ImpactQueue_ElementOption ImpactQueue_ElementOption;
 typedef struct ImpactQueue_Element ImpactQueue_Element;
 typedef struct ImpactQueue_Object ImpactQueue_Object;
+typedef struct Item Item;
 typedef struct JMS_SHADOW_ENV JMS_SHADOW_ENV;
 typedef struct Light Light;
+typedef struct LightWork LightWork;
+typedef struct MC_CODEC_DATA MC_CODEC_DATA;
+typedef struct MC_FILEINFO MC_FILEINFO;
+typedef struct Playing_Info Playing_Info;
+typedef struct MC_DIRDATA MC_DIRDATA;
+typedef struct MC_JOBS MC_JOBS;
+typedef struct MC_SAVEDATA MC_SAVEDATA;
+typedef struct MC_WORK MC_WORK;
+typedef struct MC_WORK2_dirtbl__Create MC_WORK2_dirtbl__Create;
+typedef struct MC_WORK2_dirtbl__Modify MC_WORK2_dirtbl__Modify;
+typedef struct MC_WORK2_dirtbl MC_WORK2_dirtbl;
+typedef struct MC_WORK2 MC_WORK2;
+typedef struct MFONT_STREAM_DATA MFONT_STREAM_DATA;
+typedef struct MariaAppearPoint MariaAppearPoint;
 typedef struct Model Model;
+typedef struct Model3Junk Model3Junk;
+typedef struct TextPosParam TextPosParam;
+typedef struct ModelCommonWork ModelCommonWork;
 typedef struct ModelWork ModelWork;
+typedef struct Motion_Table_Infomeation Motion_Table_Infomeation;
 typedef struct Object_Class Object_Class;
 typedef struct Object_Class_Association_Infomeation Object_Class_Association_Infomeation;
 typedef struct Object_DataBlock_Header Object_DataBlock_Header;
@@ -42,19 +84,52 @@ typedef struct Object_DataPool_Infomeation Object_DataPool_Infomeation;
 typedef struct Object_InstanceTable_Infomeation Object_InstanceTable_Infomeation;
 typedef struct Object_Group_Infomeation Object_Group_Infomeation;
 typedef struct Object_Instance Object_Instance;
+typedef struct PAD_2D PAD_2D;
+typedef struct PAD_3D PAD_3D;
+typedef struct PAD_INFO PAD_INFO;
+typedef struct PLightData PLightData;
+typedef struct Pad_KeyConfig Pad_KeyConfig;
 typedef struct Part Part;
 typedef struct PicDraw_Data PicDraw_Data;
+typedef struct PointLightData PointLightData;
 typedef union Q Q;
+typedef struct Radio_Data Radio_Data;
+typedef struct SAVE_DATA_game_flag SAVE_DATA_game_flag;
+typedef struct _CI_SubCharacter _CI_SubCharacter;
+typedef struct _Character_Info _Character_Info;
+typedef struct SAVE_DATA SAVE_DATA;
+typedef struct SAVE_DATA_ALL SAVE_DATA_ALL;
+typedef struct SHADOW_CHAR_HEAD SHADOW_CHAR_HEAD;
 typedef struct SHADOW_CHAR_MAN SHADOW_CHAR_MAN;
 typedef struct SHADOW_ENV SHADOW_ENV;
-typedef struct SHADOW_MICRO_FRAME SHADOW_MICRO_FRAME;
-typedef struct SHADOW_OUTDOOR_MAN SHADOW_OUTDOOR_MAN;
+typedef struct SHADOW_GEOM_HEAD SHADOW_GEOM_HEAD;
 typedef struct SHADOW_PACKET_BUF SHADOW_PACKET_BUF;
+typedef struct SHADOW_MAN SHADOW_MAN;
+typedef struct SHADOW_MICRO_FRAME SHADOW_MICRO_FRAME;
+typedef struct SHADOW_OFF_WORK_BG SHADOW_OFF_WORK_BG;
+typedef struct SHADOW_OFF_WORK_CHAR SHADOW_OFF_WORK_CHAR;
+typedef struct SHADOW_OUTDOOR_HEAD SHADOW_OUTDOOR_HEAD;
+typedef struct SHADOW_OUTDOOR_MAN SHADOW_OUTDOOR_MAN;
+typedef struct SHADOW_SHAPE_FRAME SHADOW_SHAPE_FRAME;
+typedef struct SMapData SMapData;
+typedef struct SPACK_DATA SPACK_DATA;
+typedef struct SPACK_ENV_DATA SPACK_ENV_DATA;
+typedef struct SPACK_OT_DATA SPACK_OT_DATA;
+typedef struct SPACK_STATIC_DATA SPACK_STATIC_DATA;
+typedef struct SPOT_LIGHT SPOT_LIGHT;
+typedef struct ScreenEffect_Parameter ScreenEffect_Parameter;
+typedef struct SemaParam SemaParam;
+typedef struct SpotLightData SpotLightData;
 typedef struct _IXY _IXY;
 typedef struct _SXY _SXY;
 typedef struct _USXY _USXY;
 typedef struct shAnime3d shAnime3d;
 typedef struct SubCharacterDisp SubCharacterDisp;
+typedef struct TextPos TextPos;
+typedef struct TextureParam TextureParam;
+typedef struct ThreadParam ThreadParam;
+typedef struct TimeStamp TimeStamp;
+typedef struct Vertex_Infomeation_List Vertex_Infomeation_List;
 typedef struct WFONT_STREAM_DATA WFONT_STREAM_DATA;
 typedef struct WaveArea_GridLink_Infomeation WaveArea_GridLink_Infomeation;
 typedef struct WaveArea_Infomeation WaveArea_Infomeation;
@@ -64,8 +139,61 @@ typedef struct _CL_BATTLE_QUE _CL_BATTLE_QUE;
 typedef union _CL_BATTLE_RESULT_obj _CL_BATTLE_RESULT_obj;
 typedef struct _CL_BATTLE_RESULT _CL_BATTLE_RESULT;
 typedef struct _CL_HITPOLY_COLUMN _CL_HITPOLY_COLUMN;
+typedef struct _CL_CHARA_LIST _CL_CHARA_LIST;
+typedef struct _CL_CLDHEADER _CL_CLDHEADER;
+typedef struct _CL_DYNAMICWALL_LIST _CL_DYNAMICWALL_LIST;
 typedef struct _CL_HITPOLY_PLANE _CL_HITPOLY_PLANE;
+typedef struct _CL_HITRESULT _CL_HITRESULT;
 typedef struct _KANRI _KANRI;
+typedef struct _NEAR_SOUND_DATA _NEAR_SOUND_DATA;
+typedef struct _PSS_MESSAGE_TIME _PSS_MESSAGE_TIME;
+typedef struct _PSS_SUBTITLE_CTRL _PSS_SUBTITLE_CTRL;
+typedef struct _PssCommonWork_db_disp_pmode _PssCommonWork_db_disp_pmode;
+typedef struct _PssCommonWork_db_disp_smode2 _PssCommonWork_db_disp_smode2;
+typedef struct _PssCommonWork_db_disp_dispfb _PssCommonWork_db_disp_dispfb;
+typedef struct _PssCommonWork_db_disp_display _PssCommonWork_db_disp_display;
+typedef struct _PssCommonWork_db_disp_bgcolor _PssCommonWork_db_disp_bgcolor;
+typedef struct _PssCommonWork_db_disp _PssCommonWork_db_disp;
+typedef struct _PssCommonWork_db_giftag0 _PssCommonWork_db_giftag0;
+typedef struct _PssCommonWork_db_draw0_frame1 _PssCommonWork_db_draw0_frame1;
+typedef struct _PssCommonWork_db_draw0_zbuf1 _PssCommonWork_db_draw0_zbuf1;
+typedef struct _PssCommonWork_db_draw0_xyoffset1 _PssCommonWork_db_draw0_xyoffset1;
+typedef struct _PssCommonWork_db_draw0_scissor1 _PssCommonWork_db_draw0_scissor1;
+typedef struct _PssCommonWork_db_draw0_prmodecont _PssCommonWork_db_draw0_prmodecont;
+typedef struct _PssCommonWork_db_draw0_colclamp _PssCommonWork_db_draw0_colclamp;
+typedef struct _PssCommonWork_db_draw0_dthe _PssCommonWork_db_draw0_dthe;
+typedef struct _PssCommonWork_db_draw0_test1 _PssCommonWork_db_draw0_test1;
+typedef struct _PssCommonWork_db_draw0 _PssCommonWork_db_draw0;
+typedef struct _PssCommonWork_db_clear0_testa _PssCommonWork_db_clear0_testa;
+typedef struct _PssCommonWork_db_clear0_prim _PssCommonWork_db_clear0_prim;
+typedef struct _PssCommonWork_db_clear0_rgbaq _PssCommonWork_db_clear0_rgbaq;
+typedef struct _PssCommonWork_db_clear0_xyz2a _PssCommonWork_db_clear0_xyz2a;
+typedef struct _PssCommonWork_db_clear0_xyz2b _PssCommonWork_db_clear0_xyz2b;
+typedef struct _PssCommonWork_db_clear0_testb _PssCommonWork_db_clear0_testb;
+typedef struct _PssCommonWork_db_clear0 _PssCommonWork_db_clear0;
+typedef struct _PssCommonWork_db_giftag1 _PssCommonWork_db_giftag1;
+typedef struct _PssCommonWork_db_draw1_frame1 _PssCommonWork_db_draw1_frame1;
+typedef struct _PssCommonWork_db_draw1_zbuf1 _PssCommonWork_db_draw1_zbuf1;
+typedef struct _PssCommonWork_db_draw1_xyoffset1 _PssCommonWork_db_draw1_xyoffset1;
+typedef struct _PssCommonWork_db_draw1_scissor1 _PssCommonWork_db_draw1_scissor1;
+typedef struct _PssCommonWork_db_draw1_prmodecont _PssCommonWork_db_draw1_prmodecont;
+typedef struct _PssCommonWork_db_draw1_colclamp _PssCommonWork_db_draw1_colclamp;
+typedef struct _PssCommonWork_db_draw1_dthe _PssCommonWork_db_draw1_dthe;
+typedef struct _PssCommonWork_db_draw1_test1 _PssCommonWork_db_draw1_test1;
+typedef struct _PssCommonWork_db_draw1 _PssCommonWork_db_draw1;
+typedef struct _PssCommonWork_db_clear1_testa _PssCommonWork_db_clear1_testa;
+typedef struct _PssCommonWork_db_clear1_prim _PssCommonWork_db_clear1_prim;
+typedef struct _PssCommonWork_db_clear1_rgbaq _PssCommonWork_db_clear1_rgbaq;
+typedef struct _PssCommonWork_db_clear1_xyz2a _PssCommonWork_db_clear1_xyz2a;
+typedef struct _PssCommonWork_db_clear1_xyz2b _PssCommonWork_db_clear1_xyz2b;
+typedef struct _PssCommonWork_db_clear1_testb _PssCommonWork_db_clear1_testb;
+typedef struct _PssCommonWork_db_clear1 _PssCommonWork_db_clear1;
+typedef struct _PssCommonWork_db _PssCommonWork_db;
+typedef struct _PssCommonWork _PssCommonWork;
+typedef struct _SH2_SYS _SH2_SYS;
+typedef struct _SND_ROAD_AREA _SND_ROAD_AREA;
+typedef struct _SOUND_DATA _SOUND_DATA;
+typedef struct _SOUND_WORK _SOUND_WORK;
 typedef struct _SYS_W _SYS_W;
 typedef struct _VC_CAM_MV_PARAM _VC_CAM_MV_PARAM;
 typedef struct _VC_CHASE_CAM_PARAM _VC_CHASE_CAM_PARAM;
@@ -75,6 +203,7 @@ typedef struct _VC_FIX_CAM_MANAGER _VC_FIX_CAM_MANAGER;
 typedef struct _VC_LIMIT_AREA _VC_LIMIT_AREA;
 typedef struct _VC_LOCUS_CIRCLE_CAM_PARAM _VC_LOCUS_CIRCLE_CAM_PARAM;
 typedef struct _VC_NEAR_ROAD_DATA _VC_NEAR_ROAD_DATA;
+typedef struct _VC_PRE_INFO _VC_PRE_INFO;
 typedef struct _VC_ROAD_AREA _VC_ROAD_AREA;
 typedef struct _VC_SETTLE_CAM_PARAM _VC_SETTLE_CAM_PARAM;
 typedef union _VC_ROAD_DATA_tmp _VC_ROAD_DATA_tmp;
@@ -85,6 +214,9 @@ typedef struct _VC_WORK _VC_WORK;
 typedef struct _VbCOORDINATE_r _VbCOORDINATE_r;
 typedef struct _VbCOORDINATE _VbCOORDINATE;
 typedef struct _VbRVIEW _VbRVIEW;
+typedef struct _VbSCREENINFO _VbSCREENINFO;
+typedef struct _VbWVSMATRIX _VbWVSMATRIX;
+typedef struct _loadBgCommon_Info_T _loadBgCommon_Info_T;
 typedef struct _loadBgMem_CacheCtrl _loadBgMem_CacheCtrl;
 typedef struct _loadBgMem_LoadCtrl _loadBgMem_LoadCtrl;
 typedef struct _loadBgMem_UnitC _loadBgMem_UnitC;
@@ -105,27 +237,126 @@ typedef struct fsFileIndex_index fsFileIndex_index;
 typedef union fsFileIndex fsFileIndex;
 typedef struct ktPkBuf ktPkBuf;
 typedef struct ktVif1Ot2 ktVif1Ot2;
+typedef struct loadBgMem_File loadBgMem_File;
+typedef struct loadBgMem_Sect loadBgMem_Sect;
+typedef struct sceCdlFILE sceCdlFILE;
+typedef struct sceIpuDmaEnv sceIpuDmaEnv;
 typedef struct sh2gfw_TexMAN sh2gfw_TexMAN;
 typedef struct sh2gfw_ALLTEXSYNC_MAN sh2gfw_ALLTEXSYNC_MAN;
 typedef struct sh2gfw_AREA_HEAD sh2gfw_AREA_HEAD;
+typedef struct sh2gfw_BLOCKGLOBAL_HEAD sh2gfw_BLOCKGLOBAL_HEAD;
+typedef struct sh2gfw_BLOCKLOCAL_HEAD sh2gfw_BLOCKLOCAL_HEAD;
+typedef struct sh2gfw_BLOCK_HEAD sh2gfw_BLOCK_HEAD;
 typedef struct sh2gfw_BLOCK_MAN_blk_LightData sh2gfw_BLOCK_MAN_blk_LightData;
 typedef struct sh2gfw_BLOCK_MAN sh2gfw_BLOCK_MAN;
 typedef struct sh2gfw_CLUTS_HEAD sh2gfw_CLUTS_HEAD;
 typedef struct sh2gfw_Effect_Man sh2gfw_Effect_Man;
+typedef struct sh2gfw_SPOTL_MATRIX sh2gfw_SPOTL_MATRIX;
+typedef struct sh2gfw_POINTL_MATRIX sh2gfw_POINTL_MATRIX;
+typedef struct sh2gfw_Env_ctl sh2gfw_Env_ctl;
 typedef struct sh2gfw_GEOM_HEAD sh2gfw_GEOM_HEAD;
 typedef struct sh2gfw_GIFTAG_HEAD sh2gfw_GIFTAG_HEAD;
+typedef struct sh2gfw_GSREGS_HEAD sh2gfw_GSREGS_HEAD;
 typedef struct sh2gfw_ModelDraw_MAN sh2gfw_ModelDraw_MAN;
+typedef struct sh2gfw_Model_Header sh2gfw_Model_Header;
 typedef struct sh2gfw_TEX_HEAD sh2gfw_TEX_HEAD;
+typedef struct sh2gfw_TRANSGEOM_HEAD sh2gfw_TRANSGEOM_HEAD;
+typedef struct sh2gfw_TRANS_MAN sh2gfw_TRANS_MAN;
 typedef struct sh2gfw_VU_HEAD sh2gfw_VU_HEAD;
 typedef struct sh2gfw_VU_PARMS sh2gfw_VU_PARMS;
+typedef struct sh2gfw_Vif1Pkbuf sh2gfw_Vif1Pkbuf;
+typedef struct shBattleFight shBattleFight;
+typedef struct shBattleShot shBattleShot;
+typedef union shAttackInfo_hit_check shAttackInfo_hit_check;
+typedef struct shAttackInfo shAttackInfo;
 typedef struct shBoatWork shBoatWork;
 typedef struct shCharaInfo shCharaInfo;
+typedef struct shCharacterAll shCharacterAll;
 typedef struct shClusterAnime shClusterAnime;
 typedef struct shGameKeyAssign shGameKeyAssign;
+typedef struct shGameKeyData_f shGameKeyData_f;
+typedef union shGameKeyData shGameKeyData;
+typedef struct shGsLoopEnv shGsLoopEnv;
+typedef struct shGsAllEnv_DispEnv_pmode shGsAllEnv_DispEnv_pmode;
+typedef struct shGsAllEnv_DispEnv_smode2 shGsAllEnv_DispEnv_smode2;
+typedef struct shGsAllEnv_DispEnv_dispfb shGsAllEnv_DispEnv_dispfb;
+typedef struct shGsAllEnv_DispEnv_display shGsAllEnv_DispEnv_display;
+typedef struct shGsAllEnv_DispEnv_bgcolor shGsAllEnv_DispEnv_bgcolor;
+typedef struct shGsAllEnv_DispEnv shGsAllEnv_DispEnv;
+typedef struct shGsDrawEnv_giftag shGsDrawEnv_giftag;
+typedef struct shGsDrawEnv_draw_frame1 shGsDrawEnv_draw_frame1;
+typedef struct shGsDrawEnv_draw_zbuf1 shGsDrawEnv_draw_zbuf1;
+typedef struct shGsDrawEnv_draw_xyoffset1 shGsDrawEnv_draw_xyoffset1;
+typedef struct shGsDrawEnv_draw_scissor1 shGsDrawEnv_draw_scissor1;
+typedef struct shGsDrawEnv_draw_prmodecont shGsDrawEnv_draw_prmodecont;
+typedef struct shGsDrawEnv_draw_colclamp shGsDrawEnv_draw_colclamp;
+typedef struct shGsDrawEnv_draw_dthe shGsDrawEnv_draw_dthe;
+typedef struct shGsDrawEnv_draw_test1 shGsDrawEnv_draw_test1;
+typedef struct shGsDrawEnv_draw shGsDrawEnv_draw;
+typedef struct shGsDrawEnv_clear_testa shGsDrawEnv_clear_testa;
+typedef struct shGsDrawEnv_clear_prim shGsDrawEnv_clear_prim;
+typedef struct shGsDrawEnv_clear_rgbaq shGsDrawEnv_clear_rgbaq;
+typedef struct shGsDrawEnv_clear_xyz2a shGsDrawEnv_clear_xyz2a;
+typedef struct shGsDrawEnv_clear_xyz2b shGsDrawEnv_clear_xyz2b;
+typedef struct shGsDrawEnv_clear_testb shGsDrawEnv_clear_testb;
+typedef struct shGsDrawEnv_clear shGsDrawEnv_clear;
+typedef struct shGsDrawEnv_giftag_nc shGsDrawEnv_giftag_nc;
+typedef struct shGsDrawEnv_draw_nc_frame1 shGsDrawEnv_draw_nc_frame1;
+typedef struct shGsDrawEnv_draw_nc_zbuf1 shGsDrawEnv_draw_nc_zbuf1;
+typedef struct shGsDrawEnv_draw_nc_xyoffset1 shGsDrawEnv_draw_nc_xyoffset1;
+typedef struct shGsDrawEnv_draw_nc_scissor1 shGsDrawEnv_draw_nc_scissor1;
+typedef struct shGsDrawEnv_draw_nc_prmodecont shGsDrawEnv_draw_nc_prmodecont;
+typedef struct shGsDrawEnv_draw_nc_colclamp shGsDrawEnv_draw_nc_colclamp;
+typedef struct shGsDrawEnv_draw_nc_dthe shGsDrawEnv_draw_nc_dthe;
+typedef struct shGsDrawEnv_draw_nc_test1 shGsDrawEnv_draw_nc_test1;
+typedef struct shGsDrawEnv_draw_nc shGsDrawEnv_draw_nc;
+typedef struct shGsDrawEnv shGsDrawEnv;
+typedef struct shGsStencilDrawEnv_giftag shGsStencilDrawEnv_giftag;
+typedef struct shGsStencilDrawEnv_draw_frame1 shGsStencilDrawEnv_draw_frame1;
+typedef struct shGsStencilDrawEnv_draw_zbuf1 shGsStencilDrawEnv_draw_zbuf1;
+typedef struct shGsStencilDrawEnv_draw_xyoffset1 shGsStencilDrawEnv_draw_xyoffset1;
+typedef struct shGsStencilDrawEnv_draw_scissor1 shGsStencilDrawEnv_draw_scissor1;
+typedef struct shGsStencilDrawEnv_draw_prmodecont shGsStencilDrawEnv_draw_prmodecont;
+typedef struct shGsStencilDrawEnv_draw_colclamp shGsStencilDrawEnv_draw_colclamp;
+typedef struct shGsStencilDrawEnv_draw_dthe shGsStencilDrawEnv_draw_dthe;
+typedef struct shGsStencilDrawEnv_draw_test1 shGsStencilDrawEnv_draw_test1;
+typedef struct shGsStencilDrawEnv_draw shGsStencilDrawEnv_draw;
+typedef struct shGsStencilDrawEnv_clear_testa shGsStencilDrawEnv_clear_testa;
+typedef struct shGsStencilDrawEnv_clear_prim shGsStencilDrawEnv_clear_prim;
+typedef struct shGsStencilDrawEnv_clear_rgbaq shGsStencilDrawEnv_clear_rgbaq;
+typedef struct shGsStencilDrawEnv_clear_xyz2a shGsStencilDrawEnv_clear_xyz2a;
+typedef struct shGsStencilDrawEnv_clear_xyz2b shGsStencilDrawEnv_clear_xyz2b;
+typedef struct shGsStencilDrawEnv_clear_testb shGsStencilDrawEnv_clear_testb;
+typedef struct shGsStencilDrawEnv_clear shGsStencilDrawEnv_clear;
+typedef struct shGsStencilDrawEnv_giftag_nc shGsStencilDrawEnv_giftag_nc;
+typedef struct shGsStencilDrawEnv_draw_nc_frame1 shGsStencilDrawEnv_draw_nc_frame1;
+typedef struct shGsStencilDrawEnv_draw_nc_zbuf1 shGsStencilDrawEnv_draw_nc_zbuf1;
+typedef struct shGsStencilDrawEnv_draw_nc_xyoffset1 shGsStencilDrawEnv_draw_nc_xyoffset1;
+typedef struct shGsStencilDrawEnv_draw_nc_scissor1 shGsStencilDrawEnv_draw_nc_scissor1;
+typedef struct shGsStencilDrawEnv_draw_nc_prmodecont shGsStencilDrawEnv_draw_nc_prmodecont;
+typedef struct shGsStencilDrawEnv_draw_nc_colclamp shGsStencilDrawEnv_draw_nc_colclamp;
+typedef struct shGsStencilDrawEnv_draw_nc_dthe shGsStencilDrawEnv_draw_nc_dthe;
+typedef struct shGsStencilDrawEnv_draw_nc_test1 shGsStencilDrawEnv_draw_nc_test1;
+typedef struct shGsStencilDrawEnv_draw_nc shGsStencilDrawEnv_draw_nc;
+typedef struct shGsStencilDrawEnv shGsStencilDrawEnv;
+typedef struct shGsTinyDrawEnv shGsTinyDrawEnv;
+typedef struct shGsAllEnv shGsAllEnv;
 typedef struct shItemScreenObjectSettingData shItemScreenObjectSettingData;
 typedef struct shMariaWork shMariaWork;
+typedef struct shPlayerWork shPlayerWork;
+typedef struct shSkeltonWork shSkeltonWork;
+typedef struct shStayObjectSettingData shStayObjectSettingData;
 typedef struct sh_Model sh_Model;
 typedef struct utilHeapCtrl utilHeapCtrl;
+
+struct BootOptItem {
+    /* 0x00 */ void *var;
+    /* 0x04 */ char key[4];
+    /* 0x08 */ int (*get)(char *);
+    /* 0x0C */ void (*put)(char *, int);
+    /* 0x10 */ char *help;
+    /* 0x14 */ int set;
+}; /* 0x18 */
 
 struct CharaData_DemoList {
     /* 0x00 */ int kind;
@@ -135,12 +366,31 @@ struct CharaData_DemoList {
     /* 0x10 */ union fsFileIndex *cluster;
 }; /* 0x14 */
 
+struct Chara_Bound {
+    /* 0x00 */ int chara_id;
+    /* 0x04 */ float r;
+}; /* 0x8 */
+
+struct ClusterData {
+    /* 0x00 */ unsigned short src;
+    /* 0x02 */ unsigned short dst;
+    /* 0x04 */ unsigned short n;
+}; /* 0x6 */
+
 struct CmdServStat {
     /* 0x00 */ int qsize;
     /* 0x04 */ int qlen;
     /* 0x08 */ int id;
     /* 0x0C */ int last_id;
     /* 0x10 */ int clen;
+}; /* 0x14 */
+
+struct DROP_SHADOW_ENV {
+    /* 0x00 */ short block;
+    /* 0x04 */ float alpha_min;
+    /* 0x08 */ float alpha_max;
+    /* 0x0C */ float height_revision;
+    /* 0x10 */ unsigned int color;
 }; /* 0x14 */
 
 union Q_WORDDATA {
@@ -171,6 +421,16 @@ struct DROP_SHADOW_MICRO_FRAME {
     /* 0x144 */ unsigned int *pRawData;
     int x148[2];
 }; /* 0x150 */
+
+struct Data_0 {
+    /* 0x00 */ float diffuse[4];
+    /* 0x10 */ float ambient[4];
+    /* 0x20 */ float param[4];
+}; /* 0x30 */
+
+struct Data_1 {
+    /* 0x00 */ float param[4];
+}; /* 0x10 */
 
 struct DramaDemo_MessageTime {
     /* 0x00 */ unsigned short start;
@@ -233,6 +493,13 @@ struct DrawEnvData {
     /* 0x1D0 */ float BaseColor[4];
     /* 0x1E0 */ float VertexAmbient[4];
 }; /* 0x1F0 */
+
+struct DynamicLight {
+    /* 0x00 */ float NowCamDir[4];
+    /* 0x10 */ float BeforeCamDir[4];
+    /* 0x20 */ float NowDir[4];
+    /* 0x30 */ float BeforeDir[4];
+}; /* 0x40 */
 
 struct EFCTAnimationData {
     /* 0x00 */ unsigned short TotalFrame;
@@ -316,10 +583,84 @@ struct EFCTVertexData {
     int x52[3];
 }; /* 0x60 */
 
+struct ELightData {
+    /* 0x00 */ float pos[4];
+    /* 0x10 */ float dir[4];
+    /* 0x20 */ float col[4];
+    /* 0x30 */ float param[4];
+}; /* 0x40 */
+
+struct EMapData {
+    /* 0x00 */ float vwm[4][4];
+    /* 0x40 */ float mag[4];
+    /* 0x50 */ float offset[4];
+}; /* 0x60 */
+
 struct EnANIME_DATA {
     /* 0x00 */ unsigned short Anime;
     /* 0x02 */ unsigned char Loop;
 }; /* 0x4 */
+
+struct EnFORBIDDENAREA {
+    /* 0x00 */ float x0;
+    /* 0x04 */ float z0;
+    /* 0x08 */ float x1;
+    /* 0x0C */ float z1;
+}; /* 0x10 */
+
+struct EnSOUND_QUEUE {
+    /* 0x00 */ SubCharacter *scp;
+    /* 0x04 */ int num;
+    /* 0x08 */ float vol;
+    /* 0x0C */ float time;
+}; /* 0x10 */
+
+struct EnLOCAL_WORK {
+    /* 0x00 */ EnLOCAL_DATA Data[32];
+    /* 0x2200 */ EnCOMMUNICATION Communication[8];
+    /* 0x2300 */ EnFORBIDDENAREA ForbiddenArea[2];
+    /* 0x2320 */ EnSOUND_QUEUE SoundQueue[8];
+    /* 0x23A0 */ int CommunicationNum;
+    /* 0x23A4 */ int ForbiddenNum;
+    /* 0x23A8 */ int SoundQueueNum;
+    /* 0x23AC */ unsigned int Status;
+    /* 0x23B0 */ EnLOCAL_DATA *This;
+    int x23B4[3];
+    /* 0x23C0 */ _CL_VHIT_RESULT HitResult;
+    /* 0x2400 */ int Max3DSounds;
+    /* 0x2404 */ int ActiveEnemy;
+    int x2408[2];
+}; /* 0x2410 */
+
+struct Event_CamSetData {
+    /* 0x00 */ float pos[4];
+    /* 0x10 */ float itr[4];
+    /* 0x20 */ float rot[4];
+    /* 0x30 */ float roll;
+    int x34[3];
+}; /* 0x40 */
+
+struct FOG_AREA_DATA {
+    /* 0x00 */ short x0;
+    /* 0x02 */ short z0;
+    /* 0x04 */ short x1;
+    /* 0x06 */ short z1;
+    /* 0x08 */ unsigned short env;
+}; /* 0xA */
+
+struct FOG_BLOW_POINT {
+    /* 0x00 */ float pos[4];
+    /* 0x10 */ float vec[4];
+}; /* 0x20 */
+
+struct FOG_COLIS_HEAD {
+    /* 0x00 */ unsigned short wall1;
+    /* 0x02 */ unsigned short wall2;
+    /* 0x04 */ unsigned short obj1;
+    /* 0x06 */ unsigned short obj2;
+    /* 0x08 */ unsigned short area;
+    /* 0x0A */ unsigned short env;
+}; /* 0xC */
 
 struct FOG_ENV_DATA {
     /* 0x00 */ short PartNum;
@@ -359,6 +700,77 @@ struct FOG_PART_DATA {
     /* 0x58 */ int bounce;
     /* 0x5C */ int erase;
 }; /* 0x60 */
+
+struct FOG_WALL_DATA {
+    /* 0x00 */ float normal[4];
+    /* 0x10 */ float v0[4];
+    /* 0x20 */ float min[4];
+    /* 0x30 */ float max[4];
+}; /* 0x40 */
+
+struct FOG_WORK {
+    /* 0x00 */ FOG_PART_DATA Part[700];
+    /* 0x10680 */ float GridDense[8][8][8];
+    /* 0x10E80 */ FOG_WALL_DATA Wall[188];
+    /* 0x13D80 */ FOG_OBJ_DATA Obj[168];
+    /* 0x15D00 */ float WorldScreenM[4][4];
+    /* 0x15D40 */ float WorldViewM[4][4];
+    /* 0x15D80 */ float CameraPosV[4];
+    /* 0x15D90 */ float OldCameraV[4];
+    /* 0x15DA0 */ float WorldPosV[4];
+    /* 0x15DB0 */ float LocalPosV[4];
+    /* 0x15DC0 */ float MapPosV[4];
+    /* 0x15DD0 */ float LightPosV[4];
+    /* 0x15DE0 */ float WindV[4];
+    /* 0x15DF0 */ float fewdense[4];
+    /* 0x15E00 */ float StayPoint[4];
+    /* 0x15E10 */ float LimitY;
+    /* 0x15E14 */ float LimitY2;
+    /* 0x15E18 */ float WaterY;
+    /* 0x15E1C */ float SpeedLevel;
+    /* 0x15E20 */ float sc_degree[4];
+    /* 0x15E30 */ float sc_tdx;
+    /* 0x15E34 */ float sc_tdy;
+    /* 0x15E38 */ float MaxPos;
+    /* 0x15E3C */ float FadePos;
+    /* 0x15E40 */ float PartSize;
+    /* 0x15E44 */ float Projection;
+    /* 0x15E48 */ float EscapeRange;
+    /* 0x15E4C */ float GridRate;
+    /* 0x15E50 */ float FloorY;
+    /* 0x15E54 */ short PartNum;
+    /* 0x15E56 */ short WallNum;
+    /* 0x15E58 */ short ObjMax;
+    /* 0x15E5A */ short ObjNum;
+    /* 0x15E5C */ short ObjNum2;
+    /* 0x15E5E */ short Alpha;
+    /* 0x15E60 */ short WindDef;
+    /* 0x15E62 */ char Double;
+    /* 0x15E63 */ char LoadStep;
+    /* 0x15E64 */ char Global;
+    /* 0x15E66 */ unsigned short AreaMax;
+    /* 0x15E68 */ unsigned short Flag;
+    /* 0x15E6C */ unsigned int Color;
+    /* 0x15E70 */ int SumW;
+    /* 0x15E74 */ int fid;
+    /* 0x15E78 */ int WindTimer;
+    /* 0x15E7C */ struct FOG_COLIS_HEAD *ColisHead;
+    /* 0x15E80 */ struct FOG_AREA_DATA *AreaTop;
+    /* 0x15E84 */ struct FOG_ENV_DATA *EnvTop;
+    /* 0x15E88 */ struct FOG_ENV_DATA *EnvNow;
+    int x15E8C;
+}; /* 0x15E90 */
+
+struct FOG_WORK2 {
+    /* 0x00 */ short PartNum;
+    /* 0x02 */ short BlowPointNum;
+    /* 0x04 */ int BlowPointID;
+    /* 0x08 */ struct FOG_BLOW_POINT *BlowPoint;
+    /* 0x0C */ int BlowTimer[16];
+    /* 0x4C */ int BlowInterval;
+    /* 0x50 */ float Gravity;
+    /* 0x54 */ float Expand;
+}; /* 0x58 */
 
 struct FONT_DATA {
     /* 0x00 */ unsigned int tex_head[12];
@@ -434,6 +846,17 @@ struct FONT_DATA {
     /* 0x215AC */ int base_z;
 }; /* 0x215B0 */
 
+struct FONT_STREAM_DATA {
+    /* 0x00 */ unsigned short x;
+    /* 0x02 */ unsigned short y;
+    /* 0x04 */ unsigned short w;
+    /* 0x06 */ unsigned short h;
+    /* 0x08 */ unsigned short u;
+    /* 0x0A */ unsigned short v;
+    /* 0x0C */ unsigned int rgb_u;
+    /* 0x10 */ unsigned int rgb_d;
+}; /* 0x14 */
+
 struct FilesBgBlock {
     /* 0x00 */ union fsFileIndex *map;
     /* 0x04 */ union fsFileIndex *cld;
@@ -444,6 +867,51 @@ struct FilesBgBlock {
     /* 0x18 */ union fsFileIndex *ex1;
     /* 0x1C */ union fsFileIndex *ex2;
 }; /* 0x20 */
+
+struct FilterParams {
+    /* 0x00 */ short base_Ix;
+    /* 0x02 */ short base_Iy;
+    /* 0x04 */ short FO_timer;
+    /* 0x06 */ short Max_Timer;
+    /* 0x08 */ char TargetSec;
+    /* 0x09 */ char FIO_ratio;
+    /* 0x0A */ char blurMode;
+    /* 0x0B */ char blurRatio;
+    /* 0x0C */ char LesserA;
+    /* 0x0D */ char GreaterA;
+    /* 0x0E */ char sw_flg;
+    /* 0x0F */ char dp_flg;
+    /* 0x10 */ unsigned char SoftIter;
+    /* 0x11 */ unsigned char SoftCit;
+    /* 0x12 */ unsigned char SoftAref;
+    /* 0x13 */ char SoftMode;
+    /* 0x14 */ char SoftShift;
+    /* 0x15 */ char TrimAlpha;
+    /* 0x16 */ short TexTrimEX;
+    /* 0x18 */ short TexTrimEY;
+    /* 0x1A */ short TexTrimSX;
+    /* 0x1C */ short TexTrimSY;
+    /* 0x20 */ int DOF_ZDepth;
+    /* 0x24 */ unsigned char KeyAlpha;
+    /* 0x25 */ unsigned char testkind;
+    /* 0x26 */ unsigned char S1_iter;
+    /* 0x27 */ unsigned char S1_alpha;
+    /* 0x28 */ char S1_shift;
+    /* 0x29 */ char S1_baseIX;
+    /* 0x2A */ unsigned char S2_iter;
+    /* 0x2B */ unsigned char S2_alpha;
+    /* 0x2C */ char S2_shift;
+    /* 0x2D */ char S2_baseIX;
+}; /* 0x30 */
+
+struct FilterWork {
+    /* 0x00 */ int GsFilterKind;
+    /* 0x04 */ int Flg;
+    /* 0x08 */ int Kind_History;
+    /* 0x0C */ int mode;
+    /* 0x10 */ Q_WORDDATA FilterData[8];
+    /* 0x90 */ Q_WORDDATA CopyFilterColor;
+}; /* 0xA0 */
 
 struct Flame_Initialize_Parameter {
     /* 0x00 */ unsigned int ParticleDraw_Num;
@@ -483,6 +951,19 @@ struct ImpactQueue_Object {
     /* 0x10 */ struct ImpactQueue_Element *pElement;
 }; /* 0x14 */
 
+struct Item {
+    /* 0x00 */ unsigned int flag[2];
+    /* 0x08 */ unsigned short number[11];
+    /* 0x1E */ unsigned char light_switch;
+    /* 0x1F */ unsigned char radio_switch;
+    /* 0x20 */ unsigned char radio_volume;
+    /* 0x21 */ unsigned char equip;
+    /* 0x24 */ float ampoule_efficacy;
+    /* 0x28 */ unsigned short event_use[3];
+    /* 0x2E */ unsigned short short_pad;
+    /* 0x30 */ unsigned char last_cursor;
+}; /* 0x34 */
+
 struct JMS_SHADOW_ENV {
     /* 0x00 */ short light_kind;
     /* 0x04 */ float bias;
@@ -517,6 +998,245 @@ struct Light {
     /* 0x94 */ float f_rb;
     int x98[2];
 }; /* 0xA0 */
+
+struct LightWork {
+    /* 0x00 */ Light lights[12];
+    /* 0x780 */ int n_valid_parallels;
+    /* 0x784 */ int n_valid_parallel_matrices;
+    /* 0x788 */ int n_valid_extras;
+    /* 0x78C */ int n_valid_shadows;
+    /* 0x790 */ float nlms[4][4][2];
+    /* 0x810 */ float vnlms[4][4][2];
+    /* 0x890 */ float lcms[4][4][2];
+    /* 0x910 */ struct Light *valid_extras[6];
+    /* 0x928 */ struct Light *valid_shadows[8];
+    /* 0x948 */ float reflection_brightness;
+    int x94C;
+    /* 0x950 */ float reflection_color[4];
+    /* 0x960 */ float nhm[4][4];
+    /* 0x9A0 */ float vnhm[4][4];
+}; /* 0x9E0 */
+
+struct MC_CODEC_DATA {
+    /* 0x00 */ unsigned char key1[24];
+    /* 0x18 */ unsigned char key2[16];
+    /* 0x28 */ int mode;
+    /* 0x2C */ int step;
+    /* 0x30 */ unsigned long long *pos;
+    /* 0x34 */ int count;
+    /* 0x38 */ int zcount;
+    /* 0x3C */ unsigned int csum1;
+    /* 0x40 */ unsigned int csum2;
+    int x44;
+    /* 0x48 */ unsigned long long csum4;
+}; /* 0x50 */
+
+struct MC_FILEINFO {
+    /* 0x00 */ unsigned char dirid;
+    /* 0x01 */ unsigned char fileid;
+    /* 0x02 */ unsigned char scene;
+    /* 0x03 */ unsigned char b_level;
+    /* 0x04 */ unsigned char r_level;
+    /* 0x05 */ unsigned char status;
+    /* 0x06 */ unsigned short savecount;
+    /* 0x08 */ float time;
+    /* 0x0C */ float total_time;
+    /* 0x10 */ unsigned int csum;
+}; /* 0x14 */
+
+struct Playing_Info {
+    /* 0x00 */ unsigned char stage;
+    /* 0x01 */ unsigned char enemy_off;
+    /* 0x02 */ unsigned char voice_off;
+    /* 0x03 */ unsigned char memo_select;
+    /* 0x04 */ unsigned char clear_end_kind;
+    /* 0x05 */ unsigned char clear_end_number;
+    /* 0x06 */ unsigned char rank;
+    /* 0x07 */ unsigned char game_stage;
+    /* 0x08 */ unsigned char hidden_item_get;
+    /* 0x09 */ char spray_pow;
+    /* 0x0A */ unsigned short savecount;
+    /* 0x0C */ unsigned short clearcount;
+    /* 0x0E */ unsigned short item_get;
+    /* 0x10 */ unsigned short kill_by_shot;
+    /* 0x12 */ unsigned short kill_by_fight;
+    /* 0x14 */ float time;
+    /* 0x18 */ float walk_distance;
+    /* 0x1C */ float run_distance;
+    /* 0x20 */ float boat_clear_time;
+    /* 0x24 */ float boat_max_speed;
+    /* 0x28 */ float jms_damage_total;
+    /* 0x2C */ float mar_damage_by_enemy;
+    /* 0x30 */ float mar_damage_by_jms;
+    /* 0x34 */ float stage_check_point[7];
+    /* 0x50 */ unsigned int stage_score[7];
+    /* 0x6C */ unsigned int total_score;
+    /* 0x70 */ float total_time;
+    /* 0x74 */ unsigned char battle_level;
+    /* 0x75 */ unsigned char riddle_level;
+    /* 0x76 */ unsigned char brightness_level;
+    /* 0x77 */ char screen_position_x;
+    /* 0x78 */ char screen_position_y;
+    /* 0x79 */ unsigned char vibration;
+    /* 0x7A */ unsigned char auto_load;
+    /* 0x7B */ unsigned char sound;
+    /* 0x7C */ unsigned char bgm_volume;
+    /* 0x7D */ unsigned char se_volume;
+    /* 0x7E */ unsigned char weapon_control;
+    /* 0x7F */ unsigned char blood_color;
+    /* 0x80 */ unsigned char view_control;
+    /* 0x81 */ unsigned char retreat_turn;
+    /* 0x82 */ unsigned char walk_run_control;
+    /* 0x83 */ unsigned char auto_aiming;
+    /* 0x84 */ unsigned char view_mode;
+    /* 0x85 */ unsigned char bullet_adjust;
+    /* 0x86 */ unsigned char language;
+    /* 0x87 */ unsigned char subtitles;
+    /* 0x88 */ unsigned char control_type;
+    /* 0x89 */ unsigned char radar;
+}; /* 0x8C */
+
+struct MC_DIRDATA {
+    /* 0x00 */ char message[28];
+    /* 0x1C */ unsigned int flag;
+    /* 0x20 */ MC_FILEINFO file[15];
+    /* 0x14C */ Playing_Info playing;
+    /* 0x1D8 */ int lastsave;
+    /* 0x1DC */ unsigned int id;
+    /* 0x1E0 */ unsigned int csum[4];
+    /* 0x1F0 */ unsigned int pad[130];
+    /* 0x3F8 */ unsigned long long csum_all;
+}; /* 0x400 */
+
+struct MC_JOBS {
+    /* 0x00 */ char job;
+    /* 0x01 */ char port;
+    /* 0x02 */ short data;
+}; /* 0x4 */
+
+struct MC_SAVEDATA {
+    /* 0x00 */ unsigned int csum1;
+    /* 0x04 */ unsigned int csum2;
+    /* 0x08 */ unsigned char data[8168];
+    /* 0x1FF0 */ unsigned int csum3;
+    /* 0x1FF4 */ unsigned int pad;
+    /* 0x1FF8 */ unsigned long long csum4;
+}; /* 0x2000 */
+
+struct MC_WORK {
+    /* 0x00 */ unsigned short status;
+    /* 0x02 */ char ls_port;
+    /* 0x03 */ char ls_dir;
+    /* 0x04 */ char ls_file;
+    /* 0x08 */ unsigned int ls_dir_id;
+}; /* 0xC */
+
+struct MC_WORK2_dirtbl__Create {
+    /* 0x00 */ unsigned char Resv2;
+    /* 0x01 */ unsigned char Sec;
+    /* 0x02 */ unsigned char Min;
+    /* 0x03 */ unsigned char Hour;
+    /* 0x04 */ unsigned char Day;
+    /* 0x05 */ unsigned char Month;
+    /* 0x06 */ unsigned short Year;
+}; /* 0x8 */
+
+struct MC_WORK2_dirtbl__Modify {
+    /* 0x00 */ unsigned char Resv2;
+    /* 0x01 */ unsigned char Sec;
+    /* 0x02 */ unsigned char Min;
+    /* 0x03 */ unsigned char Hour;
+    /* 0x04 */ unsigned char Day;
+    /* 0x05 */ unsigned char Month;
+    /* 0x06 */ unsigned short Year;
+}; /* 0x8 */
+
+struct MC_WORK2_dirtbl {
+    /* 0x00 */ MC_WORK2_dirtbl__Create _Create;
+    /* 0x08 */ MC_WORK2_dirtbl__Modify _Modify;
+    /* 0x10 */ unsigned int FileSizeByte;
+    /* 0x14 */ unsigned short AttrFile;
+    /* 0x16 */ unsigned short Reserve1;
+    /* 0x18 */ unsigned int Reserve2;
+    /* 0x1C */ unsigned int PdaAplNo;
+    /* 0x20 */ unsigned char EntryName[32];
+}; /* 0x40 */
+
+struct MC_WORK2 {
+    /* 0x00 */ MC_DIRDATA dirdata;
+    /* 0x400 */ MC_SAVEDATA savedata;
+    /* 0x2400 */ MC_WORK2_dirtbl dirtbl[20];
+    /* 0x2900 */ MC_FILEINFO tmpinfo[75];
+    /* 0x2EDC */ MC_FILEINFO fileinfo[75][3];
+    /* 0x4070 */ MC_JOBS jobs[16];
+    /* 0x40B0 */ char port;
+    /* 0x40B1 */ char dirnum;
+    /* 0x40B2 */ char files;
+    /* 0x40B3 */ char tbl_files;
+    /* 0x40B4 */ char job;
+    /* 0x40B5 */ char job_port;
+    /* 0x40B6 */ char job_data;
+    /* 0x40B7 */ char job_step;
+    /* 0x40B8 */ char job_num;
+    /* 0x40B9 */ char job_end;
+    /* 0x40BC */ int result;
+    /* 0x40C0 */ int type[2];
+    /* 0x40C8 */ int free[2];
+    /* 0x40D0 */ int format[2];
+    /* 0x40D8 */ int info[2];
+    /* 0x40E0 */ unsigned char d_ent[2];
+    /* 0x40E2 */ char portstatus[3];
+    /* 0x40E5 */ char dirstatus[5][3];
+    /* 0x40F4 */ char filemax[3];
+    /* 0x40F7 */ char tmp_status[3];
+    /* 0x40FC */ int type_old;
+    /* 0x4100 */ short retry;
+    /* 0x4102 */ short info_count;
+    /* 0x4104 */ int fd;
+    /* 0x4108 */ int fid[2];
+    /* 0x4110 */ short autoload;
+    /* 0x4112 */ char saveload;
+    /* 0x4113 */ char menu_step;
+    /* 0x4114 */ char menu_sstep;
+    /* 0x4115 */ char menu_base[3];
+    /* 0x4118 */ char menu_num[3];
+    /* 0x411B */ char tmp_num;
+    /* 0x411C */ char menu_info;
+    /* 0x411D */ char menu_infotype;
+    /* 0x411E */ char menu_timer;
+    /* 0x411F */ char menu_port;
+    /* 0x4120 */ char menu_yesno;
+    /* 0x4121 */ char menu_newdir;
+    /* 0x4122 */ char menu_bk;
+    /* 0x4124 */ float menu_scroll;
+    /* 0x4128 */ float menu_count;
+    /* 0x412C */ float menu_an_count;
+    /* 0x4130 */ char extra_name[8];
+    /* 0x4138 */ char *extra_adr;
+    /* 0x413C */ int extra_size;
+    /* 0x4140 */ unsigned int dirid[5][3];
+    /* 0x417C */ unsigned int dirid_new;
+    /* 0x4180 */ char fname[64];
+    /* 0x41C0 */ unsigned long long dtime[2];
+    /* 0x41D0 */ struct MC_FILEINFO *loaddata;
+    int x41D4;
+    /* 0x41D8 */ MC_CODEC_DATA cd;
+}; /* 0x4228 */
+
+struct MFONT_STREAM_DATA {
+    /* 0x00 */ unsigned short x;
+    /* 0x02 */ unsigned short y;
+    /* 0x04 */ unsigned short u;
+    /* 0x06 */ unsigned short v;
+}; /* 0x8 */
+
+struct MariaAppearPoint {
+    /* 0x00 */ short room_name_prev;
+    /* 0x02 */ short room_name_now;
+    /* 0x04 */ int active_type;
+    int x08[2];
+    /* 0x10 */ float pos[4];
+}; /* 0x20 */
 
 struct Model {
     /* 0x00 */ unsigned int id;
@@ -553,6 +1273,50 @@ struct Model {
     /* 0x7C */ unsigned int reserved_1f;
 }; /* 0x80 */
 
+struct Model3Junk {
+    /* 0x00 */ float xyz_min[4];
+    /* 0x10 */ float xyz_max[4];
+    /* 0x20 */ float xyz_min_wide[4];
+    /* 0x30 */ float xyz_max_wide[4];
+    /* 0x40 */ float rgba_max[4];
+    /* 0x50 */ float global_ambient[4];
+    /* 0x60 */ __int128 giftag_0;
+    /* 0x70 */ __int128 giftag_1;
+    /* 0x80 */ __int128 giftag_2;
+    /* 0x90 */ float camera[4];
+    /* 0xA0 */ float wvm[4][4];
+    /* 0xE0 */ float vsm[4][4];
+    /* 0x120 */ float wsm[4][4];
+    /* 0x160 */ float vwm[4][4];
+    /* 0x1A0 */ void *vi00;
+    /* 0x1A4 */ void *xtop;
+    int x1A8[2];
+    /* 0x1B0 */ float cluster_nodes[4];
+    /* 0x1C0 */ unsigned int fogcol;
+    /* 0x1C4 */ unsigned char view_clip_and;
+    /* 0x1C5 */ unsigned char view_clip_or;
+    /* 0x1C6 */ unsigned char gs_clip_and;
+    /* 0x1C7 */ unsigned char gs_clip_or;
+    int x1C8[2];
+}; /* 0x1D0 */
+
+struct TextPosParam {
+    /* 0x00 */ unsigned long long tex0;
+}; /* 0x8 */
+
+struct ModelCommonWork {
+    /* 0x00 */ float skeleton_matrices[4][4][128];
+    /* 0x2000 */ float envelope_matrices[4][4][256];
+    /* 0x6000 */ float cluster_nodes[4][2048];
+    /* 0xE000 */ float top_skeleton_matrix[4][4];
+    /* 0xE040 */ float vsp[4][2];
+    /* 0xE060 */ float vcp[4][2];
+    /* 0xE080 */ float vcp_gs[4][2];
+    /* 0xE0A0 */ TextPosParam text_pos_params[64];
+    /* 0xE2A0 */ unsigned long long specular_mapping_tex0;
+    /* 0xE2A8 */ unsigned long long latitude_mapping_tex0;
+}; /* 0xE2B0 */
+
 struct ModelWork {
     /* 0x00 */ unsigned int id;
     int x04[3];
@@ -565,6 +1329,12 @@ struct ModelWork {
     /* 0xB4 */ void *draw_hook_data;
     int xB8[2];
 }; /* 0xC0 */
+
+struct Motion_Table_Infomeation {
+    /* 0x00 */ float diff_time;
+    /* 0x04 */ float diff_scale_ratio;
+    /* 0x08 */ float diff_rgba_ratio;
+}; /* 0xC */
 
 struct Object_Class {
     /* 0x00 */ unsigned int (*pPrefix)(void *, unsigned int);
@@ -583,7 +1353,8 @@ struct Object_Class_Association_Infomeation {
 struct Object_DataBlock_Header {
     /* 0x00 */ unsigned int Enable;
     /* 0x04 */ struct Object_DataBlock_Header *pNext;
-}; /* 0x8 */
+    /* 0x08 */ unsigned int pad[2];
+}; /* 0x10 */
 
 struct Object_DataPool_Infomeation {
     /* 0x00 */ unsigned int Block_Size;
@@ -617,6 +1388,80 @@ struct Object_Instance {
     /* 0x50 */ struct Object_Instance *pPrev;
     /* 0x54 */ struct Object_Instance *pNext;
 }; /* 0x58 */
+
+struct PAD_2D {
+    /* 0x00 */ unsigned char pow;
+    /* 0x01 */ unsigned char lower_motion;
+    /* 0x04 */ float dir;
+}; /* 0x8 */
+
+struct PAD_3D {
+    /* 0x00 */ char round_way;
+    /* 0x01 */ unsigned char reserved1;
+    /* 0x02 */ unsigned char lslide;
+    /* 0x03 */ unsigned char rslide;
+    /* 0x04 */ unsigned char lturn180;
+    /* 0x05 */ unsigned char rturn180;
+}; /* 0x6 */
+
+struct PAD_INFO {
+    /* 0x00 */ unsigned char action;
+    /* 0x01 */ unsigned char dash;
+    /* 0x02 */ unsigned char attack0;
+    /* 0x03 */ unsigned char attack1;
+    /* 0x04 */ unsigned char attack2;
+    /* 0x05 */ unsigned char menu;
+    /* 0x06 */ unsigned char hold;
+    /* 0x07 */ unsigned char search;
+    /* 0x08 */ unsigned char map;
+    /* 0x09 */ struct {
+        unsigned char light_ : 4;
+        unsigned char light : 4;
+    } ;
+    /* 0x0A */ unsigned char l_button;
+    /* 0x0B */ unsigned char r_button;
+    /* 0x0C */ char lstickX;
+    /* 0x0D */ char lstickY;
+    /* 0x0E */ char rstickX;
+    /* 0x0F */ char rstickY;
+    /* 0x10 */ unsigned char forward;
+    /* 0x11 */ unsigned char backward;
+    /* 0x12 */ unsigned char lround;
+    /* 0x13 */ unsigned char rround;
+    /* 0x14 */ unsigned char skip;
+    /* 0x15 */ unsigned char pause;
+    /* 0x18 */ union {
+        PAD_3D pad3d;
+        PAD_2D pad2d;
+    } ;
+}; /* 0x20 */
+
+struct PLightData {
+    /* 0x00 */ float nlm[4][4];
+    /* 0x40 */ float lcm[4][4];
+}; /* 0x80 */
+
+struct Pad_KeyConfig {
+    /* 0x00 */ int enter;
+    /* 0x04 */ int cancel;
+    /* 0x08 */ int skip;
+    /* 0x0C */ int front_move;
+    /* 0x10 */ int back_move;
+    /* 0x14 */ int right_turn;
+    /* 0x18 */ int left_turn;
+    /* 0x1C */ int right_move;
+    /* 0x20 */ int left_move;
+    /* 0x24 */ int action;
+    /* 0x28 */ int attack;
+    /* 0x2C */ int dash;
+    /* 0x30 */ int light;
+    /* 0x34 */ int item;
+    /* 0x38 */ int search_view;
+    /* 0x3C */ int ready;
+    /* 0x40 */ int pause;
+    /* 0x44 */ int map;
+    /* 0x48 */ int padding[6];
+}; /* 0x60 */
 
 struct Part {
     /* 0x00 */ unsigned int size;
@@ -689,6 +1534,12 @@ struct PicDraw_Data {
     /* 0x42 */ short status;
 }; /* 0x44 */
 
+struct PointLightData {
+    /* 0x00 */ float Col[4];
+    /* 0x10 */ float DecayParm[4];
+    /* 0x20 */ float Pos[4];
+}; /* 0x30 */
+
 union Q {
     __int128 u128;
     unsigned long long u64[2];
@@ -702,6 +1553,101 @@ union Q {
     int q[4];
     float fv[4];
     int iv[4];
+}; /* 0x10 */
+
+struct Radio_Data {
+    /* 0x00 */ int se_call;
+    /* 0x04 */ int event;
+    int x08[2];
+    /* 0x10 */ float track[4];
+    /* 0x20 */ float pan[4];
+    /* 0x30 */ float volume;
+    int x34[3];
+    /* 0x40 */ float pos[4];
+}; /* 0x50 */
+
+struct SAVE_DATA_game_flag {
+    /* 0x00 */ unsigned int flag[255];
+    /* 0x3FC */ float time_deai;
+    /* 0x400 */ unsigned int enemy[32];
+    /* 0x480 */ unsigned char safe[4];
+    /* 0x484 */ char rotate[4];
+    /* 0x488 */ char guruguru[4];
+    /* 0x48C */ char cylinder[4];
+    /* 0x490 */ unsigned short clock;
+    /* 0x492 */ unsigned short carbon;
+    /* 0x494 */ char runaway[4];
+    /* 0x498 */ unsigned short hanging;
+    /* 0x49A */ short pad;
+    /* 0x49C */ char trunk[4];
+}; /* 0x4A0 */
+
+struct _CI_SubCharacter {
+    /* 0x00 */ unsigned int status;
+    /* 0x04 */ unsigned int sub_status;
+    /* 0x08 */ unsigned int sub_st;
+    /* 0x0C */ short kind;
+    /* 0x0E */ short id;
+    /* 0x10 */ ShVec4 pos;
+    /* 0x20 */ ShVec4 rot;
+    /* 0x30 */ ShVec4 pos_spd;
+    /* 0x40 */ ShVec4 rot_spd;
+    /* 0x50 */ ShVec4 b_pos;
+    /* 0x60 */ ShVec4 b_rot;
+    /* 0x70 */ int en_first_status;
+    /* 0x74 */ float eye_y;
+    /* 0x78 */ float center_y;
+    /* 0x7C */ float spd;
+    /* 0x80 */ float spd_org;
+    /* 0x84 */ float spd_y;
+    /* 0x88 */ float spd_roty;
+    /* 0x8C */ float battle_hp;
+    /* 0x90 */ float battle_hp_max;
+    /* 0x94 */ float battle_hp_rate;
+    /* 0x98 */ unsigned int battle_status;
+    int x9C;
+}; /* 0xA0 */
+
+struct _Character_Info {
+    /* 0x00 */ float spray_time;
+    /* 0x04 */ float running_time;
+    /* 0x08 */ int tired;
+    /* 0x0C */ int tired_max;
+    /* 0x10 */ int spirit;
+    /* 0x14 */ int weapon;
+    /* 0x18 */ unsigned char spray_set;
+    int x19[1];
+    /* 0x20 */ _CI_SubCharacter ci_sc[32];
+    /* 0x1420 */ char total;
+    int x1421[3];
+}; /* 0x1430 */
+
+struct SAVE_DATA {
+    /* 0x00 */ unsigned int version;
+    /* 0x04 */ unsigned short scene;
+    int x06[2];
+    /* 0x10 */ float jms_pos[4];
+    /* 0x20 */ Playing_Info playing;
+    /* 0xAC */ SAVE_DATA_game_flag game_flag;
+    /* 0x54C */ Item item;
+    /* 0x580 */ _Character_Info chara;
+    /* 0x19B0 */ Pad_KeyConfig key_config;
+}; /* 0x1A10 */
+
+struct SAVE_DATA_ALL {
+    /* 0x00 */ SAVE_DATA d;
+    /* 0x1A10 */ char pad[1456];
+}; /* 0x1FC0 */
+
+struct SHADOW_CHAR_HEAD {
+    /* 0x00 */ short char_id;
+    /* 0x02 */ unsigned short kind;
+    /* 0x04 */ short obj_num;
+    /* 0x06 */ short reserve1;
+    /* 0x08 */ short reserve2;
+    /* 0x0A */ short reserve3;
+    /* 0x0C */ short reserve4;
+    /* 0x0E */ short reserve5;
 }; /* 0x10 */
 
 struct SHADOW_CHAR_MAN {
@@ -726,6 +1672,41 @@ struct SHADOW_ENV {
     /* 0x02 */ short clip_kind;
     /* 0x04 */ float leng;
 }; /* 0x8 */
+
+struct SHADOW_GEOM_HEAD {
+    /* 0x00 */ short vertex_num;
+    /* 0x02 */ short prim;
+    /* 0x04 */ short send_data_num;
+    /* 0x06 */ short ee_memory_size;
+    /* 0x08 */ short boundary_x;
+    /* 0x0A */ short boundary_y;
+    /* 0x0C */ short boundary_z;
+    /* 0x0E */ short boundary_r;
+}; /* 0x10 */
+
+struct SHADOW_PACKET_BUF {
+    /* 0x00 */ union Q_WORDDATA *head;
+    /* 0x04 */ union Q_WORDDATA *curr;
+}; /* 0x8 */
+
+struct SHADOW_MAN {
+    /* 0x00 */ char change_flag;
+    /* 0x02 */ short spot_char_num;
+    /* 0x04 */ short spot_bg_num;
+    /* 0x06 */ short self_num;
+    /* 0x08 */ short parallel_char_num;
+    /* 0x0A */ short parallel_bg_num;
+    /* 0x0C */ short point_char_num;
+    /* 0x0E */ short char_man_num;
+    /* 0x10 */ short outdoor_man_num;
+    /* 0x12 */ short enemy_num;
+    /* 0x14 */ short chr_shadow_switch;
+    /* 0x16 */ short bg_shadow_switch;
+    /* 0x18 */ struct SHADOW_CHAR_MAN *char_man[16];
+    /* 0x58 */ struct SHADOW_OUTDOOR_MAN *outdoor_man[4];
+    /* 0x68 */ SHADOW_PACKET_BUF reftag_pool;
+    /* 0x70 */ SHADOW_PACKET_BUF kick_packet;
+}; /* 0x78 */
 
 struct SHADOW_MICRO_FRAME {
     /* 0x00 */ float drop_shadow[4][4];
@@ -755,6 +1736,28 @@ struct SHADOW_MICRO_FRAME {
     int x218[2];
 }; /* 0x220 */
 
+struct SHADOW_OFF_WORK_BG {
+    /* 0x00 */ short map_id;
+    /* 0x02 */ short obj_id[32];
+}; /* 0x42 */
+
+struct SHADOW_OFF_WORK_CHAR {
+    /* 0x00 */ unsigned short kind;
+    /* 0x02 */ short id;
+    /* 0x04 */ short obj_id[22];
+}; /* 0x30 */
+
+struct SHADOW_OUTDOOR_HEAD {
+    /* 0x00 */ unsigned short kind;
+    /* 0x02 */ short map_id;
+    /* 0x04 */ short obj_num;
+    /* 0x06 */ short reserve1;
+    /* 0x08 */ short reserve2;
+    /* 0x0A */ short reserve3;
+    /* 0x0C */ short reserve4;
+    /* 0x0E */ short reserve5;
+}; /* 0x10 */
+
 struct SHADOW_OUTDOOR_MAN {
     /* 0x00 */ unsigned short kind;
     /* 0x02 */ short map_id;
@@ -770,10 +1773,101 @@ struct SHADOW_OUTDOOR_MAN {
     int x48[2];
 }; /* 0x50 */
 
-struct SHADOW_PACKET_BUF {
-    /* 0x00 */ union Q_WORDDATA *head;
-    /* 0x04 */ union Q_WORDDATA *curr;
-}; /* 0x8 */
+struct SHADOW_SHAPE_FRAME {
+    /* 0x00 */ float local_world[4][4];
+    /* 0x40 */ float local_light_position[4];
+    /* 0x50 */ Q_WORDDATA length;
+    /* 0x60 */ unsigned int *pRefPacket;
+    /* 0x64 */ unsigned int *pRawData;
+    /* 0x68 */ unsigned int *pKickAddr;
+    /* 0x6C */ short obj_id;
+    int x6E;
+}; /* 0x70 */
+
+struct SMapData {
+    /* 0x00 */ float nhm[4][4];
+}; /* 0x40 */
+
+struct SPACK_DATA {
+    /* 0x00 */ struct SPACK_OT_DATA **ot_top;
+    /* 0x04 */ struct SPACK_OT_DATA **ot_last;
+    /* 0x08 */ unsigned int ot_size;
+    /* 0x0C */ unsigned int ot_width;
+    /* 0x10 */ unsigned int w_ofs;
+    /* 0x14 */ unsigned int w_mini;
+    /* 0x18 */ unsigned int w_max;
+    /* 0x1C */ unsigned int envid;
+    /* 0x20 */ struct SPACK_OT_DATA *dma_top;
+    /* 0x24 */ struct SPACK_OT_DATA *dmabuf_pos;
+    /* 0x28 */ struct SPACK_ENV_DATA *env_top;
+    /* 0x2C */ unsigned long long *pk_last;
+    /* 0x30 */ unsigned long long *pos;
+    /* 0x34 */ short *ot_max;
+    /* 0x38 */ __int128 *packet;
+    /* 0x3C */ struct SPACK_STATIC_DATA *ps_top;
+    /* 0x40 */ unsigned long long *pgiftag;
+    int x44;
+    /* 0x48 */ unsigned long long giftag_b;
+    /* 0x50 */ unsigned int flag;
+    /* 0x54 */ void *kick_top;
+    /* 0x58 */ void *old_lastpos;
+}; /* 0x60 */
+
+struct SPACK_ENV_DATA {
+    /* 0x00 */ unsigned short DmaQwc;
+    /* 0x02 */ unsigned short DmaId;
+    /* 0x04 */ void *Addr;
+    /* 0x08 */ unsigned int pad1;
+    /* 0x0C */ unsigned short VifQwc;
+    /* 0x0E */ unsigned char pad2;
+    /* 0x0F */ unsigned char VifDirect;
+}; /* 0x10 */
+
+struct SPACK_OT_DATA {
+    /* 0x00 */ unsigned short DmaQwc;
+    /* 0x02 */ unsigned short DmaId;
+    /* 0x04 */ void *Addr;
+    /* 0x08 */ unsigned int W;
+    /* 0x0C */ unsigned short VifQwc;
+    /* 0x0E */ unsigned char EnvID;
+    /* 0x0F */ unsigned char VifDirect;
+}; /* 0x10 */
+
+struct SPACK_STATIC_DATA {
+    /* 0x00 */ unsigned short GifNLOOP;
+    /* 0x02 */ unsigned short DmaQwc;
+    /* 0x04 */ unsigned int PRE_PRIM_FLG_NREG;
+    /* 0x08 */ unsigned long long REGS;
+}; /* 0x10 */
+
+struct SPOT_LIGHT {
+    /* 0x00 */ float c[4];
+    /* 0x10 */ float zdir[4];
+    /* 0x20 */ float range[4];
+}; /* 0x30 */
+
+struct ScreenEffect_Parameter {
+    /* 0x00 */ int fade_status;
+    /* 0x04 */ int fade_type;
+    /* 0x08 */ float fade_timer_now;
+    /* 0x0C */ float fade_timer_max;
+}; /* 0x10 */
+
+struct SemaParam {
+    /* 0x00 */ int currentCount;
+    /* 0x04 */ int maxCount;
+    /* 0x08 */ int initCount;
+    /* 0x0C */ int numWaitThreads;
+    /* 0x10 */ unsigned int attr;
+    /* 0x14 */ unsigned int option;
+}; /* 0x18 */
+
+struct SpotLightData {
+    /* 0x00 */ float Col[4];
+    /* 0x10 */ float DecayParm[4];
+    /* 0x20 */ float Pos[4];
+    /* 0x30 */ float Dir[4];
+}; /* 0x40 */
 
 struct _IXY {
     /* 0x00 */ int x;
@@ -830,6 +1924,46 @@ struct SubCharacterDisp {
     /* 0x338 */ void *clani_list;
     int x33C;
 }; /* 0x340 */
+
+struct TextPos {
+    /* 0x00 */ unsigned int block_index;
+    /* 0x04 */ unsigned int texture_no;
+}; /* 0x8 */
+
+struct TextureParam {
+    /* 0x00 */ unsigned long long clamp;
+    /* 0x08 */ unsigned long long tex1;
+}; /* 0x10 */
+
+struct ThreadParam {
+    /* 0x00 */ int status;
+    /* 0x04 */ void *entry;
+    /* 0x08 */ void *stack;
+    /* 0x0C */ int stackSize;
+    /* 0x10 */ void *gpReg;
+    /* 0x14 */ int initPriority;
+    /* 0x18 */ int currentPriority;
+    /* 0x1C */ unsigned int attr;
+    /* 0x20 */ unsigned int option;
+    /* 0x24 */ int waitType;
+    /* 0x28 */ int waitId;
+    /* 0x2C */ int wakeupCount;
+}; /* 0x30 */
+
+struct TimeStamp {
+    /* 0x00 */ long long pts;
+    /* 0x08 */ long long dts;
+    /* 0x10 */ int pos;
+    /* 0x14 */ int len;
+}; /* 0x18 */
+
+struct Vertex_Infomeation_List {
+    /* 0x00 */ float pVertex_List[4];
+    /* 0x10 */ float pNormal_List[4];
+    /* 0x20 */ unsigned int Vertex_Max;
+    /* 0x24 */ unsigned int Primitive_Type;
+    int x28[2];
+}; /* 0x30 */
 
 struct WFONT_STREAM_DATA {
     /* 0x00 */ unsigned short x;
@@ -935,6 +2069,51 @@ struct _CL_HITPOLY_COLUMN {
     /* 0x10 */ float p[4][2];
 }; /* 0x30 */
 
+struct _CL_CHARA_LIST {
+    /* 0x00 */ _CL_HITPOLY_COLUMN col;
+    /* 0x30 */ _CL_HITPOLY_COLUMN wcol;
+    /* 0x60 */ SubCharacter *sc;
+    int x64[3];
+    /* 0x70 */ float opos[4];
+    /* 0x80 */ float pos[4];
+    /* 0x90 */ float mvec[4];
+    /* 0xA0 */ float wallcv[4];
+    /* 0xB0 */ float mang;
+    /* 0xB4 */ int wflg;
+    int xB8[2];
+    /* 0xC0 */ float ccvec[4];
+    /* 0xD0 */ short movflg;
+    /* 0xD2 */ short batflg;
+    /* 0xD4 */ void (*heightfunc)(float *);
+    int xD8[2];
+}; /* 0xE0 */
+
+struct _CL_CLDHEADER {
+    /* 0x00 */ float sx;
+    /* 0x04 */ float sz;
+    /* 0x08 */ int b0size;
+    /* 0x0C */ int b1size;
+    /* 0x10 */ int b2size;
+    /* 0x14 */ int b3size;
+    /* 0x18 */ int csize;
+    /* 0x1C */ int disable;
+    /* 0x20 */ int b0ofs[16];
+    /* 0x60 */ int b1ofs[16];
+    /* 0xA0 */ int b2ofs[16];
+    /* 0xE0 */ int b3ofs[16];
+    /* 0x120 */ int clofs[16];
+    /* 0x160 */ unsigned int fldofs;
+    /* 0x164 */ unsigned int wldofs;
+    /* 0x168 */ unsigned int cedofs;
+    /* 0x16C */ unsigned int swdofs;
+    /* 0x170 */ unsigned int cldofs;
+}; /* 0x174 */
+
+struct _CL_DYNAMICWALL_LIST {
+    /* 0x00 */ int use;
+    /* 0x04 */ struct _CL_HITPOLY_PLANE *dw[32];
+}; /* 0x84 */
+
 struct _CL_HITPOLY_PLANE {
     /* 0x00 */ unsigned char kind;
     /* 0x01 */ unsigned char shape;
@@ -945,6 +2124,15 @@ struct _CL_HITPOLY_PLANE {
     /* 0x10 */ float p[4][4];
 }; /* 0x50 */
 
+struct _CL_HITRESULT {
+    /* 0x00 */ int chk;
+    int x04[3];
+    /* 0x10 */ float cp[4];
+    /* 0x20 */ float cv[4];
+    /* 0x30 */ _CL_HITPOLY_HEAD *pd;
+    int x34[3];
+}; /* 0x40 */
+
 struct _KANRI {
     /* 0x00 */ float pos[4];
     /* 0x10 */ float ang[4];
@@ -954,6 +2142,590 @@ struct _KANRI {
     /* 0x38 */ float velo_houi;
     int x3C;
 }; /* 0x40 */
+
+struct _NEAR_SOUND_DATA {
+    /* 0x00 */ char inVol[7];
+    /* 0x07 */ char outVol[7];
+    /* 0x10 */ int errCode;
+    /* 0x14 */ int absIndex;
+    /* 0x18 */ float len;
+}; /* 0x1C */
+
+struct _PSS_MESSAGE_TIME {
+    /* 0x00 */ unsigned short start;
+    /* 0x02 */ unsigned short end;
+}; /* 0x4 */
+
+struct _PSS_SUBTITLE_CTRL {
+    /* 0x00 */ int msg_start;
+    /* 0x04 */ int msg_no;
+    /* 0x08 */ unsigned short *msg_bufp;
+    /* 0x0C */ struct _PSS_MESSAGE_TIME *adr_msg_time;
+}; /* 0x10 */
+
+struct _PssCommonWork_db_disp_pmode {
+    /* 0x00 */ struct {
+        unsigned int EN1 : 1;
+        unsigned int EN2 : 1;
+        unsigned int CRTMD : 3;
+        unsigned int MMOD : 1;
+        unsigned int AMOD : 1;
+        unsigned int SLBG : 1;
+        unsigned int ALP : 8;
+        unsigned int p0 : 16;
+    } ;
+    /* 0x04 */ unsigned int p1;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_disp_smode2 {
+    /* 0x00 */ struct {
+        unsigned int INT : 1;
+        unsigned int FFMD : 1;
+        unsigned int DPMS : 2;
+        unsigned int p0 : 28;
+    } ;
+    /* 0x04 */ unsigned int p1;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_disp_dispfb {
+    /* 0x00 */ struct {
+        unsigned int FBP : 9;
+        unsigned int FBW : 6;
+        unsigned int PSM : 5;
+        unsigned int p0 : 12;
+    } ;
+    /* 0x04 */ struct {
+        unsigned int DBX : 11;
+        unsigned int DBY : 11;
+        unsigned int p1 : 10;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_disp_display {
+    /* 0x00 */ struct {
+        unsigned int DX : 12;
+        unsigned int DY : 11;
+        unsigned int MAGH : 4;
+        unsigned int MAGV : 2;
+        unsigned int p0 : 3;
+    } ;
+    /* 0x04 */ struct {
+        unsigned int DW : 12;
+        unsigned int DH : 11;
+        unsigned int p1 : 9;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_disp_bgcolor {
+    /* 0x00 */ struct {
+        unsigned int R : 8;
+        unsigned int G : 8;
+        unsigned int B : 8;
+        unsigned int p0 : 8;
+    } ;
+    /* 0x04 */ unsigned int p1;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_disp {
+    /* 0x00 */ _PssCommonWork_db_disp_pmode pmode;
+    /* 0x08 */ _PssCommonWork_db_disp_smode2 smode2;
+    /* 0x10 */ _PssCommonWork_db_disp_dispfb dispfb;
+    /* 0x18 */ _PssCommonWork_db_disp_display display;
+    /* 0x20 */ _PssCommonWork_db_disp_bgcolor bgcolor;
+}; /* 0x28 */
+
+struct _PssCommonWork_db_giftag0 {
+    /* 0x00 */ struct {
+        unsigned long long NLOOP : 15;
+        unsigned long long EOP : 1;
+        unsigned long long pad16 : 16;
+        unsigned long long id : 14;
+        unsigned long long PRE : 1;
+        unsigned long long PRIM : 11;
+        unsigned long long FLG : 2;
+        unsigned long long NREG : 4;
+    } ;
+    /* 0x08 */ struct {
+        unsigned long long REGS0 : 4;
+        unsigned long long REGS1 : 4;
+        unsigned long long REGS2 : 4;
+        unsigned long long REGS3 : 4;
+        unsigned long long REGS4 : 4;
+        unsigned long long REGS5 : 4;
+        unsigned long long REGS6 : 4;
+        unsigned long long REGS7 : 4;
+        unsigned long long REGS8 : 4;
+        unsigned long long REGS9 : 4;
+        unsigned long long REGS10 : 4;
+        unsigned long long REGS11 : 4;
+        unsigned long long REGS12 : 4;
+        unsigned long long REGS13 : 4;
+        unsigned long long REGS14 : 4;
+        unsigned long long REGS15 : 4;
+    } ;
+}; /* 0x10 */
+
+struct _PssCommonWork_db_draw0_frame1 {
+    /* 0x00 */ struct {
+        unsigned long long FBP : 9;
+        unsigned long long pad09 : 7;
+        unsigned long long FBW : 6;
+        unsigned long long pad22 : 2;
+        unsigned long long PSM : 6;
+        unsigned long long pad30 : 2;
+        unsigned long long FBMSK : 32;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw0_zbuf1 {
+    /* 0x00 */ struct {
+        unsigned long long ZBP : 9;
+        unsigned long long pad09 : 15;
+        unsigned long long PSM : 4;
+        unsigned long long pad28 : 4;
+        unsigned long long ZMSK : 1;
+        unsigned long long pad33 : 31;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw0_xyoffset1 {
+    /* 0x00 */ struct {
+        unsigned long long OFX : 16;
+        unsigned long long pad16 : 16;
+        unsigned long long OFY : 16;
+        unsigned long long pad48 : 16;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw0_scissor1 {
+    /* 0x00 */ struct {
+        unsigned long long SCAX0 : 11;
+        unsigned long long pad11 : 5;
+        unsigned long long SCAX1 : 11;
+        unsigned long long pad27 : 5;
+        unsigned long long SCAY0 : 11;
+        unsigned long long pad43 : 5;
+        unsigned long long SCAY1 : 11;
+        unsigned long long pad59 : 5;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw0_prmodecont {
+    /* 0x00 */ struct {
+        unsigned long long AC : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw0_colclamp {
+    /* 0x00 */ struct {
+        unsigned long long CLAMP : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw0_dthe {
+    /* 0x00 */ struct {
+        unsigned long long DTHE : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw0_test1 {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw0 {
+    /* 0x00 */ _PssCommonWork_db_draw0_frame1 frame1;
+    /* 0x08 */ unsigned long long frame1addr;
+    /* 0x10 */ _PssCommonWork_db_draw0_zbuf1 zbuf1;
+    /* 0x18 */ long long zbuf1addr;
+    /* 0x20 */ _PssCommonWork_db_draw0_xyoffset1 xyoffset1;
+    /* 0x28 */ long long xyoffset1addr;
+    /* 0x30 */ _PssCommonWork_db_draw0_scissor1 scissor1;
+    /* 0x38 */ long long scissor1addr;
+    /* 0x40 */ _PssCommonWork_db_draw0_prmodecont prmodecont;
+    /* 0x48 */ long long prmodecontaddr;
+    /* 0x50 */ _PssCommonWork_db_draw0_colclamp colclamp;
+    /* 0x58 */ long long colclampaddr;
+    /* 0x60 */ _PssCommonWork_db_draw0_dthe dthe;
+    /* 0x68 */ long long dtheaddr;
+    /* 0x70 */ _PssCommonWork_db_draw0_test1 test1;
+    /* 0x78 */ long long test1addr;
+}; /* 0x80 */
+
+struct _PssCommonWork_db_clear0_testa {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear0_prim {
+    /* 0x00 */ struct {
+        unsigned long long PRIM : 3;
+        unsigned long long IIP : 1;
+        unsigned long long TME : 1;
+        unsigned long long FGE : 1;
+        unsigned long long ABE : 1;
+        unsigned long long AA1 : 1;
+        unsigned long long FST : 1;
+        unsigned long long CTXT : 1;
+        unsigned long long FIX : 1;
+        unsigned long long pad11 : 53;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear0_rgbaq {
+    /* 0x00 */ struct {
+        unsigned int R : 8;
+        unsigned int G : 8;
+        unsigned int B : 8;
+        unsigned int A : 8;
+    } ;
+    /* 0x04 */ float Q;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear0_xyz2a {
+    /* 0x00 */ struct {
+        unsigned long long X : 16;
+        unsigned long long Y : 16;
+        unsigned long long Z : 32;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear0_xyz2b {
+    /* 0x00 */ struct {
+        unsigned long long X : 16;
+        unsigned long long Y : 16;
+        unsigned long long Z : 32;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear0_testb {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear0 {
+    /* 0x00 */ _PssCommonWork_db_clear0_testa testa;
+    /* 0x08 */ long long testaaddr;
+    /* 0x10 */ _PssCommonWork_db_clear0_prim prim;
+    /* 0x18 */ long long primaddr;
+    /* 0x20 */ _PssCommonWork_db_clear0_rgbaq rgbaq;
+    /* 0x28 */ long long rgbaqaddr;
+    /* 0x30 */ _PssCommonWork_db_clear0_xyz2a xyz2a;
+    /* 0x38 */ long long xyz2aaddr;
+    /* 0x40 */ _PssCommonWork_db_clear0_xyz2b xyz2b;
+    /* 0x48 */ long long xyz2baddr;
+    /* 0x50 */ _PssCommonWork_db_clear0_testb testb;
+    /* 0x58 */ long long testbaddr;
+}; /* 0x60 */
+
+struct _PssCommonWork_db_giftag1 {
+    /* 0x00 */ struct {
+        unsigned long long NLOOP : 15;
+        unsigned long long EOP : 1;
+        unsigned long long pad16 : 16;
+        unsigned long long id : 14;
+        unsigned long long PRE : 1;
+        unsigned long long PRIM : 11;
+        unsigned long long FLG : 2;
+        unsigned long long NREG : 4;
+    } ;
+    /* 0x08 */ struct {
+        unsigned long long REGS0 : 4;
+        unsigned long long REGS1 : 4;
+        unsigned long long REGS2 : 4;
+        unsigned long long REGS3 : 4;
+        unsigned long long REGS4 : 4;
+        unsigned long long REGS5 : 4;
+        unsigned long long REGS6 : 4;
+        unsigned long long REGS7 : 4;
+        unsigned long long REGS8 : 4;
+        unsigned long long REGS9 : 4;
+        unsigned long long REGS10 : 4;
+        unsigned long long REGS11 : 4;
+        unsigned long long REGS12 : 4;
+        unsigned long long REGS13 : 4;
+        unsigned long long REGS14 : 4;
+        unsigned long long REGS15 : 4;
+    } ;
+}; /* 0x10 */
+
+struct _PssCommonWork_db_draw1_frame1 {
+    /* 0x00 */ struct {
+        unsigned long long FBP : 9;
+        unsigned long long pad09 : 7;
+        unsigned long long FBW : 6;
+        unsigned long long pad22 : 2;
+        unsigned long long PSM : 6;
+        unsigned long long pad30 : 2;
+        unsigned long long FBMSK : 32;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw1_zbuf1 {
+    /* 0x00 */ struct {
+        unsigned long long ZBP : 9;
+        unsigned long long pad09 : 15;
+        unsigned long long PSM : 4;
+        unsigned long long pad28 : 4;
+        unsigned long long ZMSK : 1;
+        unsigned long long pad33 : 31;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw1_xyoffset1 {
+    /* 0x00 */ struct {
+        unsigned long long OFX : 16;
+        unsigned long long pad16 : 16;
+        unsigned long long OFY : 16;
+        unsigned long long pad48 : 16;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw1_scissor1 {
+    /* 0x00 */ struct {
+        unsigned long long SCAX0 : 11;
+        unsigned long long pad11 : 5;
+        unsigned long long SCAX1 : 11;
+        unsigned long long pad27 : 5;
+        unsigned long long SCAY0 : 11;
+        unsigned long long pad43 : 5;
+        unsigned long long SCAY1 : 11;
+        unsigned long long pad59 : 5;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw1_prmodecont {
+    /* 0x00 */ struct {
+        unsigned long long AC : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw1_colclamp {
+    /* 0x00 */ struct {
+        unsigned long long CLAMP : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw1_dthe {
+    /* 0x00 */ struct {
+        unsigned long long DTHE : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw1_test1 {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_draw1 {
+    /* 0x00 */ _PssCommonWork_db_draw1_frame1 frame1;
+    /* 0x08 */ unsigned long long frame1addr;
+    /* 0x10 */ _PssCommonWork_db_draw1_zbuf1 zbuf1;
+    /* 0x18 */ long long zbuf1addr;
+    /* 0x20 */ _PssCommonWork_db_draw1_xyoffset1 xyoffset1;
+    /* 0x28 */ long long xyoffset1addr;
+    /* 0x30 */ _PssCommonWork_db_draw1_scissor1 scissor1;
+    /* 0x38 */ long long scissor1addr;
+    /* 0x40 */ _PssCommonWork_db_draw1_prmodecont prmodecont;
+    /* 0x48 */ long long prmodecontaddr;
+    /* 0x50 */ _PssCommonWork_db_draw1_colclamp colclamp;
+    /* 0x58 */ long long colclampaddr;
+    /* 0x60 */ _PssCommonWork_db_draw1_dthe dthe;
+    /* 0x68 */ long long dtheaddr;
+    /* 0x70 */ _PssCommonWork_db_draw1_test1 test1;
+    /* 0x78 */ long long test1addr;
+}; /* 0x80 */
+
+struct _PssCommonWork_db_clear1_testa {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear1_prim {
+    /* 0x00 */ struct {
+        unsigned long long PRIM : 3;
+        unsigned long long IIP : 1;
+        unsigned long long TME : 1;
+        unsigned long long FGE : 1;
+        unsigned long long ABE : 1;
+        unsigned long long AA1 : 1;
+        unsigned long long FST : 1;
+        unsigned long long CTXT : 1;
+        unsigned long long FIX : 1;
+        unsigned long long pad11 : 53;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear1_rgbaq {
+    /* 0x00 */ struct {
+        unsigned int R : 8;
+        unsigned int G : 8;
+        unsigned int B : 8;
+        unsigned int A : 8;
+    } ;
+    /* 0x04 */ float Q;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear1_xyz2a {
+    /* 0x00 */ struct {
+        unsigned long long X : 16;
+        unsigned long long Y : 16;
+        unsigned long long Z : 32;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear1_xyz2b {
+    /* 0x00 */ struct {
+        unsigned long long X : 16;
+        unsigned long long Y : 16;
+        unsigned long long Z : 32;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear1_testb {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct _PssCommonWork_db_clear1 {
+    /* 0x00 */ _PssCommonWork_db_clear1_testa testa;
+    /* 0x08 */ long long testaaddr;
+    /* 0x10 */ _PssCommonWork_db_clear1_prim prim;
+    /* 0x18 */ long long primaddr;
+    /* 0x20 */ _PssCommonWork_db_clear1_rgbaq rgbaq;
+    /* 0x28 */ long long rgbaqaddr;
+    /* 0x30 */ _PssCommonWork_db_clear1_xyz2a xyz2a;
+    /* 0x38 */ long long xyz2aaddr;
+    /* 0x40 */ _PssCommonWork_db_clear1_xyz2b xyz2b;
+    /* 0x48 */ long long xyz2baddr;
+    /* 0x50 */ _PssCommonWork_db_clear1_testb testb;
+    /* 0x58 */ long long testbaddr;
+}; /* 0x60 */
+
+struct _PssCommonWork_db {
+    /* 0x00 */ _PssCommonWork_db_disp disp[2];
+    /* 0x50 */ _PssCommonWork_db_giftag0 giftag0;
+    /* 0x60 */ _PssCommonWork_db_draw0 draw0;
+    /* 0xE0 */ _PssCommonWork_db_clear0 clear0;
+    /* 0x140 */ _PssCommonWork_db_giftag1 giftag1;
+    /* 0x150 */ _PssCommonWork_db_draw1 draw1;
+    /* 0x1D0 */ _PssCommonWork_db_clear1 clear1;
+}; /* 0x230 */
+
+struct _PssCommonWork {
+    /* 0x00 */ unsigned char *mpegWorkp;
+    /* 0x04 */ struct ReadBuf *readBufp;
+    /* 0x08 */ __int128 *viBufDatap;
+    int x0C;
+    /* 0x10 */ TimeStamp timeStamp[512];
+    /* 0x3010 */ struct VoData *voBufDatap;
+    /* 0x3014 */ unsigned char audioBuff[49152];
+    /* 0xF014 */ unsigned int *tagInterDatap;
+    /* 0xF018 */ int videoDecTh;
+    /* 0xF01C */ int defaultTh;
+    /* 0xF020 */ char defStack[2048];
+    /* 0xF820 */ char videoDecStack[16384];
+    /* 0x13820 */ _PssCommonWork_db db;
+}; /* 0x13A50 */
+
+struct _SH2_SYS {
+    /* 0x00 */ unsigned int step[8];
+    /* 0x20 */ unsigned int pre_playable;
+    /* 0x24 */ int main_status;
+    /* 0x28 */ unsigned int soft_reset;
+    /* 0x2C */ unsigned int frame_cnt;
+}; /* 0x30 */
+
+struct _SND_ROAD_AREA {
+    /* 0x00 */ float x0;
+    /* 0x04 */ float z0;
+    /* 0x08 */ float x1;
+    /* 0x0C */ float z1;
+    /* 0x10 */ float x2;
+    /* 0x14 */ float z2;
+    /* 0x18 */ float min_hy;
+    /* 0x1C */ float max_hy;
+}; /* 0x20 */
+
+struct _SOUND_DATA {
+    /* 0x00 */ _SND_ROAD_AREA lim_sw;
+    /* 0x20 */ int flags;
+    /* 0x24 */ int chanstat[7];
+}; /* 0x40 */
+
+struct _SOUND_WORK {
+    /* 0x00 */ struct _SOUND_DATA *sound_ary;
+    int x04[3];
+    /* 0x10 */ float chara_pos[4];
+    /* 0x20 */ float half_w;
+    /* 0x24 */ int page;
+    /* 0x28 */ int near_sound_num;
+    /* 0x2C */ _NEAR_SOUND_DATA near_sound_ary[8];
+    /* 0x10C */ int on_num;
+    /* 0x110 */ char on_chan[7];
+    /* 0x118 */ int absNum;
+    /* 0x11C */ int nearindex;
+}; /* 0x120 */
 
 struct _SYS_W {
     /* 0x00 */ float cam_ang_y;
@@ -1027,6 +2799,16 @@ struct _VC_NEAR_ROAD_DATA {
     /* 0xD0 */ float sw_rzm[4][4];
     /* 0x110 */ float sw_rim[4][4];
 }; /* 0x150 */
+
+struct _VC_PRE_INFO {
+    /* 0x00 */ float hero_neck_wm[4][4];
+    /* 0x40 */ float hero_neck_lm[4][4];
+    /* 0x80 */ float hero_neck_lwm[4][4];
+    /* 0xC0 */ float hero_head_ang_x;
+    /* 0xC4 */ float hero_head_ang_y;
+    /* 0xC8 */ float hero_eye_y;
+    int xCC;
+}; /* 0xD0 */
 
 struct _VC_ROAD_AREA {
     /* 0x00 */ float x0;
@@ -1180,6 +2962,48 @@ struct _VbRVIEW {
     /* 0x24 */ struct _VbCOORDINATE *super;
     int x28[2];
 }; /* 0x30 */
+
+struct _VbSCREENINFO {
+    /* 0x00 */ float scr_z;
+    /* 0x04 */ float sx;
+    /* 0x08 */ float sy;
+    /* 0x0C */ float cx;
+    /* 0x10 */ float cy;
+    /* 0x14 */ float zmin;
+    /* 0x18 */ float zmax;
+    /* 0x1C */ float nearz;
+    /* 0x20 */ float farz;
+}; /* 0x24 */
+
+struct _VbWVSMATRIX {
+    /* 0x00 */ float wvm[4][4];
+    /* 0x40 */ float vsm[4][4];
+    /* 0x80 */ float wsm[4][4];
+}; /* 0xC0 */
+
+struct _loadBgCommon_Info_T {
+    /* 0x00 */ int glb_crd;
+    /* 0x04 */ float px;
+    /* 0x08 */ float pz;
+    /* 0x0C */ float fcx;
+    /* 0x10 */ float fcz;
+    /* 0x14 */ int icx;
+    /* 0x18 */ int icz;
+    /* 0x1C */ int minx;
+    /* 0x20 */ int minz;
+    /* 0x24 */ int outdoor;
+    /* 0x28 */ int RoomID;
+    int x2C;
+    /* 0x30 */ int BlockID[4];
+    /* 0x40 */ int AroundID[5][5];
+    /* 0xA4 */ int unit;
+    /* 0xA8 */ int load;
+    /* 0xAC */ int need;
+    /* 0xB0 */ int lock;
+    /* 0xB4 */ int miss;
+    /* 0xB8 */ int hide_map;
+    /* 0xBC */ int hide_map_request;
+}; /* 0xC0 */
 
 struct _loadBgMem_CacheCtrl {
     /* 0x00 */ int UnitSize;
@@ -1350,6 +3174,44 @@ struct ktVif1Ot2 {
     /* 0x1C */ unsigned int mask_2;
 }; /* 0x20 */
 
+struct loadBgMem_File {
+    /* 0x00 */ union fsFileIndex *file;
+    /* 0x04 */ int ofsS;
+    /* 0x08 */ int ofsE;
+    /* 0x0C */ void *addr;
+}; /* 0x10 */
+
+struct loadBgMem_Sect {
+    /* 0x00 */ int ofsS;
+    /* 0x04 */ int ofsE;
+    /* 0x08 */ int files;
+    /* 0x0C */ struct loadBgMem_File *filelist;
+    /* 0x10 */ char reduceRate8;
+    /* 0x11 */ char upper;
+    /* 0x12 */ char overwrite;
+    /* 0x13 */ char sectID;
+}; /* 0x14 */
+
+struct sceCdlFILE {
+    /* 0x00 */ unsigned int lsn;
+    /* 0x04 */ unsigned int size;
+    /* 0x08 */ char name[16];
+    /* 0x18 */ unsigned char date[8];
+    /* 0x20 */ unsigned int flag;
+}; /* 0x24 */
+
+struct sceIpuDmaEnv {
+    /* 0x00 */ unsigned int d4madr;
+    /* 0x04 */ unsigned int d4tadr;
+    /* 0x08 */ unsigned int d4qwc;
+    /* 0x0C */ unsigned int d4chcr;
+    /* 0x10 */ unsigned int d3madr;
+    /* 0x14 */ unsigned int d3qwc;
+    /* 0x18 */ unsigned int d3chcr;
+    /* 0x1C */ unsigned int ipubp;
+    /* 0x20 */ unsigned int ipuctrl;
+}; /* 0x24 */
+
 struct sh2gfw_TexMAN {
     /* 0x00 */ unsigned short check;
     /* 0x02 */ unsigned short mode;
@@ -1432,6 +3294,36 @@ struct sh2gfw_AREA_HEAD {
     /* 0x08 */ unsigned int toGlobalClutsHead;
     /* 0x0C */ unsigned int date;
 }; /* 0x10 */
+
+struct sh2gfw_BLOCKGLOBAL_HEAD {
+    /* 0x00 */ unsigned int gsregsamount;
+    /* 0x04 */ unsigned int transamount;
+    /* 0x08 */ unsigned char gtexnum;
+    /* 0x09 */ unsigned char gtransnum;
+    /* 0x0A */ unsigned short pads;
+    /* 0x0C */ unsigned int pad2;
+}; /* 0x10 */
+
+struct sh2gfw_BLOCKLOCAL_HEAD {
+    /* 0x00 */ unsigned short gsregsamount[3];
+    /* 0x06 */ unsigned short transamount[3];
+    /* 0x0C */ unsigned short ltexnum;
+    /* 0x0E */ unsigned short pads;
+}; /* 0x10 */
+
+struct sh2gfw_BLOCK_HEAD {
+    /* 0x00 */ unsigned int block_id;
+    /* 0x04 */ unsigned int toGlobaldef;
+    /* 0x08 */ unsigned int toLocaldef;
+    /* 0x0C */ unsigned int toRawblockdataParms;
+    /* 0x10 */ unsigned int toLocalTex[3];
+    /* 0x1C */ unsigned int toLocalcluts[3];
+    /* 0x28 */ unsigned int texnum;
+    /* 0x2C */ unsigned char globaltexnum;
+    /* 0x2D */ unsigned char transtexnum;
+    /* 0x2E */ unsigned char divflg;
+    /* 0x2F */ unsigned char padc;
+}; /* 0x30 */
 
 struct sh2gfw_BLOCK_MAN_blk_LightData {
     /* 0x00 */ float light_vect[4][4];
@@ -1521,6 +3413,72 @@ struct sh2gfw_Effect_Man {
     /* 0x3C */ void *pPad;
 }; /* 0x40 */
 
+struct sh2gfw_SPOTL_MATRIX {
+    /* 0x00 */ Q_WORDDATA color;
+    /* 0x10 */ Q_WORDDATA dirvec;
+    /* 0x20 */ Q_WORDDATA position;
+    /* 0x30 */ Q_WORDDATA decayparm;
+}; /* 0x40 */
+
+struct sh2gfw_POINTL_MATRIX {
+    /* 0x00 */ Q_WORDDATA color;
+    /* 0x10 */ Q_WORDDATA position;
+    /* 0x20 */ Q_WORDDATA decayparm;
+}; /* 0x30 */
+
+struct sh2gfw_Env_ctl {
+    /* 0x00 */ float camera_p[4];
+    /* 0x10 */ float camera_zd[4];
+    /* 0x20 */ float camera_yd[4];
+    /* 0x30 */ float camera_rot[4];
+    /* 0x40 */ float camera_ido[4];
+    /* 0x50 */ float camera_parms[4];
+    /* 0x60 */ float camera_parms2[4];
+    /* 0x70 */ float camera_mat[4][4];
+    /* 0xB0 */ float objclip_mat[4][4];
+    /* 0xF0 */ Q_WORDDATA block_index;
+    /* 0x100 */ float p_light0[4];
+    /* 0x110 */ float p_light1[4];
+    /* 0x120 */ float p_light2[4];
+    /* 0x130 */ float p_color0[4];
+    /* 0x140 */ float p_color1[4];
+    /* 0x150 */ float p_color2[4];
+    /* 0x160 */ float ambient[4];
+    /* 0x170 */ float VertexAmbient[4];
+    /* 0x180 */ float BaseAmbient[4];
+    /* 0x190 */ float BaseVertexColor[4];
+    /* 0x1A0 */ float spot0_Wpos[4];
+    /* 0x1B0 */ float spot0_Wdir[4];
+    /* 0x1C0 */ sh2gfw_SPOTL_MATRIX SpotL0;
+    /* 0x200 */ float spot1_Wpos[4];
+    /* 0x210 */ float spot1_Wdir[4];
+    /* 0x220 */ sh2gfw_SPOTL_MATRIX SpotL1;
+    /* 0x260 */ float CharacterLightFactor[4];
+    /* 0x270 */ float CharacterLightFactor_Other[4];
+    /* 0x280 */ sh2gfw_SPOTL_MATRIX SpotL2;
+    /* 0x2C0 */ float point0_localpos[4];
+    /* 0x2D0 */ sh2gfw_POINTL_MATRIX PointL0;
+    /* 0x300 */ unsigned short light_mode;
+    /* 0x302 */ unsigned short weather_mode;
+    /* 0x304 */ unsigned short time_mode;
+    /* 0x306 */ unsigned short now_block;
+    /* 0x308 */ unsigned short mode_buf[4];
+    /* 0x310 */ Q_WORDDATA stat_ctl_1;
+    /* 0x320 */ Q_WORDDATA stat_ctl_2;
+    /* 0x330 */ Q_WORDDATA fogcolor;
+    /* 0x340 */ Q_WORDDATA fogparm;
+    /* 0x350 */ Q_WORDDATA MoveFogColor;
+    /* 0x360 */ Q_WORDDATA clearcolor;
+    /* 0x370 */ Q_WORDDATA random_seeds;
+    /* 0x380 */ Q_WORDDATA compo_shadow_env;
+    /* 0x390 */ Q_WORDDATA compo_shadow_test;
+    /* 0x3A0 */ Q_WORDDATA compo_shadow_alp;
+    /* 0x3B0 */ Q_WORDDATA compo_shadow_col;
+    /* 0x3C0 */ Q_WORDDATA compo_Fill_col;
+    /* 0x3D0 */ Q_WORDDATA NoiseCondition;
+    /* 0x3E0 */ Q_WORDDATA CopyFilterColor;
+}; /* 0x3F0 */
+
 struct sh2gfw_GEOM_HEAD {
     /* 0x00 */ unsigned short tsleng;
     /* 0x02 */ unsigned short tileno;
@@ -1550,6 +3508,18 @@ struct sh2gfw_GIFTAG_HEAD {
     /* 0x0F */ unsigned char pad3;
 }; /* 0x10 */
 
+struct sh2gfw_GSREGS_HEAD {
+    /* 0x00 */ unsigned int clutssize;
+    /* 0x04 */ unsigned int toNextDATA;
+    /* 0x08 */ unsigned int toTexHead;
+    /* 0x0C */ unsigned char clutamount;
+    /* 0x0D */ unsigned char transamount;
+    /* 0x0E */ unsigned char eop_flg;
+    /* 0x0F */ unsigned char tr_flg;
+    /* 0x10 */ unsigned char fmt[16];
+    /* 0x20 */ unsigned char transparency[16];
+}; /* 0x30 */
+
 struct sh2gfw_ModelDraw_MAN {
     /* 0x00 */ unsigned int chara_id;
     /* 0x04 */ SubCharacter *testSubChar;
@@ -1576,6 +3546,19 @@ struct sh2gfw_ModelDraw_MAN {
     /* 0x7C */ void *pTexMAN[6];
 }; /* 0x94 */
 
+struct sh2gfw_Model_Header {
+    /* 0x00 */ unsigned char NoTextureID;
+    /* 0x01 */ unsigned char padc[3];
+    /* 0x04 */ unsigned int chara_id;
+    /* 0x08 */ unsigned int texnum;
+    /* 0x0C */ unsigned int toTexHead_offset;
+    /* 0x10 */ unsigned int toClutsHead_offset;
+    /* 0x14 */ unsigned int toModel_offset;
+    /* 0x18 */ int toKg1_offset;
+    /* 0x1C */ int padi;
+    /* 0x20 */ void *pTexMAN[8];
+}; /* 0x40 */
+
 struct sh2gfw_TEX_HEAD {
     /* 0x00 */ unsigned int texture_no;
     /* 0x04 */ unsigned short x;
@@ -1596,6 +3579,42 @@ struct sh2gfw_TEX_HEAD {
     /* 0x1E */ unsigned short check;
     /* 0x20 */ Q_WORDDATA giftag;
 }; /* 0x30 */
+
+struct sh2gfw_TRANSGEOM_HEAD {
+    /* 0x00 */ unsigned short vNum;
+    /* 0x02 */ unsigned short tileno;
+    /* 0x04 */ unsigned int datasize;
+    /* 0x08 */ unsigned int toNextTRANSGEOM;
+    /* 0x0C */ unsigned short unpack_format;
+    /* 0x0E */ unsigned short prim;
+    /* 0x10 */ Q_WORDDATA calcparms0;
+    /* 0x20 */ Q_WORDDATA calcparms1;
+    /* 0x30 */ Q_WORDDATA work1;
+    /* 0x40 */ Q_WORDDATA work2;
+    /* 0x50 */ Q_WORDDATA work3;
+    /* 0x60 */ Q_WORDDATA work4;
+}; /* 0x70 */
+
+struct sh2gfw_TRANS_MAN {
+    /* 0x00 */ unsigned int blockid;
+    /* 0x04 */ struct sh2gfw_TRANS_MAN_pA_M *pA_M;
+    /* 0x08 */ unsigned short objnum[4];
+    /* 0x10 */ unsigned int trans_clutnum;
+    /* 0x14 */ unsigned int pad2;
+    /* 0x18 */ unsigned int pad3;
+    /* 0x1C */ unsigned int pad4;
+    /* 0x20 */ unsigned char *trgehead[4];
+    /* 0x30 */ struct sh2gfw_GIFTAG_HEAD *pTR_global_GIF_H[16][4];
+    /* 0x130 */ struct sh2gfw_TEX_HEAD *p_GTexHead;
+    /* 0x134 */ struct sh2gfw_CLUTS_HEAD *p_GClutHead;
+    /* 0x138 */ struct sh2gfw_TexMAN *p_GTexMan;
+    /* 0x13C */ unsigned char used_Ggifnum[4];
+    /* 0x140 */ struct sh2gfw_GIFTAG_HEAD *pTR_trans_GIF_H[16][4];
+    /* 0x240 */ struct sh2gfw_TEX_HEAD *p_TRTexHead;
+    /* 0x244 */ struct sh2gfw_CLUTS_HEAD *p_TRClutHead;
+    /* 0x248 */ struct sh2gfw_TexMAN *p_TRTexMan;
+    /* 0x24C */ unsigned char used_TRgifnum[4];
+}; /* 0x250 */
 
 struct sh2gfw_VU_HEAD {
     /* 0x00 */ unsigned short vuparm[10];
@@ -1634,6 +3653,44 @@ struct sh2gfw_VU_PARMS {
     /* 0x300 */ Q_WORDDATA unmskZ;
 }; /* 0x310 */
 
+struct sh2gfw_Vif1Pkbuf {
+    /* 0x00 */ void *pkTop;
+    /* 0x04 */ union Q_WORDDATA *pTail;
+    /* 0x08 */ int initflg;
+    /* 0x0C */ int count;
+}; /* 0x10 */
+
+struct shBattleFight {
+    /* 0x00 */ float test_a;
+    /* 0x04 */ float test_b;
+    /* 0x08 */ float test_c;
+}; /* 0xC */
+
+struct shBattleShot {
+    /* 0x00 */ float test_a;
+    /* 0x04 */ float test_b;
+    /* 0x08 */ float test_c;
+}; /* 0xC */
+
+union shAttackInfo_hit_check {
+    shBattleFight fight;
+    shBattleShot shot;
+}; /* 0xC */
+
+struct shAttackInfo {
+    /* 0x00 */ unsigned short id;
+    /* 0x02 */ unsigned short kind;
+    /* 0x04 */ float ap;
+    /* 0x08 */ float sp;
+    /* 0x0C */ float min_range;
+    /* 0x10 */ float max_range;
+    /* 0x14 */ shAttackInfo_hit_check hit_check;
+    /* 0x20 */ unsigned char atk_start;
+    /* 0x21 */ unsigned char atk_end;
+    /* 0x22 */ unsigned char sd;
+    /* 0x23 */ unsigned char eff;
+}; /* 0x24 */
+
 struct shBoatWork {
     /* 0x00 */ SubCharacter *boat_p;
     /* 0x04 */ int status_now;
@@ -1657,6 +3714,15 @@ struct shCharaInfo {
     /* 0x80 */ shSkelton *sk_top;
     int x84[3];
 }; /* 0x90 */
+
+struct shCharacterAll {
+    /* 0x00 */ SubCharacterDisp work[32];
+    /* 0x6800 */ struct SubCharacterDisp *free;
+    /* 0x6804 */ SubCharacter *head;
+    /* 0x6808 */ SubCharacter *player;
+    /* 0x680C */ char total;
+    int x680D;
+}; /* 0x6810 */
 
 struct shClusterAnime {
     /* 0x00 */ void *data;
@@ -1692,6 +3758,908 @@ struct shGameKeyAssign {
     /* 0x22 */ unsigned short READY;
     /* 0x24 */ unsigned short VIEW;
 }; /* 0x26 */
+
+struct shGameKeyData_f {
+    /* 0x00 */ struct {
+        unsigned long long type : 1;
+        unsigned long long DRINK : 1;
+        unsigned long long RADIO : 1;
+        unsigned long long LIGHT : 1;
+        unsigned long long ITEM : 1;
+        unsigned long long MAP : 1;
+        unsigned long long DECIDE : 1;
+        unsigned long long CANCEL : 1;
+        unsigned long long SKIP : 1;
+        unsigned long long PAUSE : 1;
+        unsigned long long ACTION : 2;
+        unsigned long long DASH : 2;
+        unsigned long long LSLIDE : 2;
+        unsigned long long RSLIDE : 2;
+        unsigned long long READY : 2;
+        unsigned long long VIEW : 2;
+        unsigned long long frame_m1 : 2;
+        long long AX : 4;
+        long long AY : 4;
+        long long BX : 2;
+        long long BY : 2;
+        long long CX : 4;
+        long long CY : 4;
+        unsigned long long reserve : 2;
+        unsigned long long trg : 1;
+        unsigned long long rpt : 1;
+        unsigned long long len : 16;
+    } ;
+}; /* 0x8 */
+
+union shGameKeyData {
+    unsigned long long bit;
+    shGameKeyData_f f;
+}; /* 0x8 */
+
+struct shGsLoopEnv {
+    /* 0x00 */ unsigned int GsDrawFBPs[3];
+    /* 0x0C */ unsigned int GsNowDispFBPs[3];
+    /* 0x18 */ unsigned int GsNextDispFBPs[3];
+    /* 0x24 */ unsigned int GsTexTBPs[24];
+    /* 0x84 */ unsigned int GsShadowFBP[3];
+    /* 0x90 */ unsigned int GsShadowWorkFBP[3];
+    /* 0x9C */ unsigned short clutsize;
+    /* 0x9E */ unsigned short clutamount;
+    /* 0xA0 */ unsigned short GsClutPage[8];
+}; /* 0xB0 */
+
+struct shGsAllEnv_DispEnv_pmode {
+    /* 0x00 */ struct {
+        unsigned int EN1 : 1;
+        unsigned int EN2 : 1;
+        unsigned int CRTMD : 3;
+        unsigned int MMOD : 1;
+        unsigned int AMOD : 1;
+        unsigned int SLBG : 1;
+        unsigned int ALP : 8;
+        unsigned int p0 : 16;
+    } ;
+    /* 0x04 */ unsigned int p1;
+}; /* 0x8 */
+
+struct shGsAllEnv_DispEnv_smode2 {
+    /* 0x00 */ struct {
+        unsigned int INT : 1;
+        unsigned int FFMD : 1;
+        unsigned int DPMS : 2;
+        unsigned int p0 : 28;
+    } ;
+    /* 0x04 */ unsigned int p1;
+}; /* 0x8 */
+
+struct shGsAllEnv_DispEnv_dispfb {
+    /* 0x00 */ struct {
+        unsigned int FBP : 9;
+        unsigned int FBW : 6;
+        unsigned int PSM : 5;
+        unsigned int p0 : 12;
+    } ;
+    /* 0x04 */ struct {
+        unsigned int DBX : 11;
+        unsigned int DBY : 11;
+        unsigned int p1 : 10;
+    } ;
+}; /* 0x8 */
+
+struct shGsAllEnv_DispEnv_display {
+    /* 0x00 */ struct {
+        unsigned int DX : 12;
+        unsigned int DY : 11;
+        unsigned int MAGH : 4;
+        unsigned int MAGV : 2;
+        unsigned int p0 : 3;
+    } ;
+    /* 0x04 */ struct {
+        unsigned int DW : 12;
+        unsigned int DH : 11;
+        unsigned int p1 : 9;
+    } ;
+}; /* 0x8 */
+
+struct shGsAllEnv_DispEnv_bgcolor {
+    /* 0x00 */ struct {
+        unsigned int R : 8;
+        unsigned int G : 8;
+        unsigned int B : 8;
+        unsigned int p0 : 8;
+    } ;
+    /* 0x04 */ unsigned int p1;
+}; /* 0x8 */
+
+struct shGsAllEnv_DispEnv {
+    /* 0x00 */ shGsAllEnv_DispEnv_pmode pmode;
+    /* 0x08 */ shGsAllEnv_DispEnv_smode2 smode2;
+    /* 0x10 */ shGsAllEnv_DispEnv_dispfb dispfb;
+    /* 0x18 */ shGsAllEnv_DispEnv_display display;
+    /* 0x20 */ shGsAllEnv_DispEnv_bgcolor bgcolor;
+}; /* 0x28 */
+
+struct shGsDrawEnv_giftag {
+    /* 0x00 */ struct {
+        unsigned long long NLOOP : 15;
+        unsigned long long EOP : 1;
+        unsigned long long pad16 : 16;
+        unsigned long long id : 14;
+        unsigned long long PRE : 1;
+        unsigned long long PRIM : 11;
+        unsigned long long FLG : 2;
+        unsigned long long NREG : 4;
+    } ;
+    /* 0x08 */ struct {
+        unsigned long long REGS0 : 4;
+        unsigned long long REGS1 : 4;
+        unsigned long long REGS2 : 4;
+        unsigned long long REGS3 : 4;
+        unsigned long long REGS4 : 4;
+        unsigned long long REGS5 : 4;
+        unsigned long long REGS6 : 4;
+        unsigned long long REGS7 : 4;
+        unsigned long long REGS8 : 4;
+        unsigned long long REGS9 : 4;
+        unsigned long long REGS10 : 4;
+        unsigned long long REGS11 : 4;
+        unsigned long long REGS12 : 4;
+        unsigned long long REGS13 : 4;
+        unsigned long long REGS14 : 4;
+        unsigned long long REGS15 : 4;
+    } ;
+}; /* 0x10 */
+
+struct shGsDrawEnv_draw_frame1 {
+    /* 0x00 */ struct {
+        unsigned long long FBP : 9;
+        unsigned long long pad09 : 7;
+        unsigned long long FBW : 6;
+        unsigned long long pad22 : 2;
+        unsigned long long PSM : 6;
+        unsigned long long pad30 : 2;
+        unsigned long long FBMSK : 32;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_zbuf1 {
+    /* 0x00 */ struct {
+        unsigned long long ZBP : 9;
+        unsigned long long pad09 : 15;
+        unsigned long long PSM : 4;
+        unsigned long long pad28 : 4;
+        unsigned long long ZMSK : 1;
+        unsigned long long pad33 : 31;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_xyoffset1 {
+    /* 0x00 */ struct {
+        unsigned long long OFX : 16;
+        unsigned long long pad16 : 16;
+        unsigned long long OFY : 16;
+        unsigned long long pad48 : 16;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_scissor1 {
+    /* 0x00 */ struct {
+        unsigned long long SCAX0 : 11;
+        unsigned long long pad11 : 5;
+        unsigned long long SCAX1 : 11;
+        unsigned long long pad27 : 5;
+        unsigned long long SCAY0 : 11;
+        unsigned long long pad43 : 5;
+        unsigned long long SCAY1 : 11;
+        unsigned long long pad59 : 5;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_prmodecont {
+    /* 0x00 */ struct {
+        unsigned long long AC : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_colclamp {
+    /* 0x00 */ struct {
+        unsigned long long CLAMP : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_dthe {
+    /* 0x00 */ struct {
+        unsigned long long DTHE : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_test1 {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw {
+    /* 0x00 */ shGsDrawEnv_draw_frame1 frame1;
+    /* 0x08 */ unsigned long long frame1addr;
+    /* 0x10 */ shGsDrawEnv_draw_zbuf1 zbuf1;
+    /* 0x18 */ long long zbuf1addr;
+    /* 0x20 */ shGsDrawEnv_draw_xyoffset1 xyoffset1;
+    /* 0x28 */ long long xyoffset1addr;
+    /* 0x30 */ shGsDrawEnv_draw_scissor1 scissor1;
+    /* 0x38 */ long long scissor1addr;
+    /* 0x40 */ shGsDrawEnv_draw_prmodecont prmodecont;
+    /* 0x48 */ long long prmodecontaddr;
+    /* 0x50 */ shGsDrawEnv_draw_colclamp colclamp;
+    /* 0x58 */ long long colclampaddr;
+    /* 0x60 */ shGsDrawEnv_draw_dthe dthe;
+    /* 0x68 */ long long dtheaddr;
+    /* 0x70 */ shGsDrawEnv_draw_test1 test1;
+    /* 0x78 */ long long test1addr;
+}; /* 0x80 */
+
+struct shGsDrawEnv_clear_testa {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_clear_prim {
+    /* 0x00 */ struct {
+        unsigned long long PRIM : 3;
+        unsigned long long IIP : 1;
+        unsigned long long TME : 1;
+        unsigned long long FGE : 1;
+        unsigned long long ABE : 1;
+        unsigned long long AA1 : 1;
+        unsigned long long FST : 1;
+        unsigned long long CTXT : 1;
+        unsigned long long FIX : 1;
+        unsigned long long pad11 : 53;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_clear_rgbaq {
+    /* 0x00 */ struct {
+        unsigned int R : 8;
+        unsigned int G : 8;
+        unsigned int B : 8;
+        unsigned int A : 8;
+    } ;
+    /* 0x04 */ float Q;
+}; /* 0x8 */
+
+struct shGsDrawEnv_clear_xyz2a {
+    /* 0x00 */ struct {
+        unsigned long long X : 16;
+        unsigned long long Y : 16;
+        unsigned long long Z : 32;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_clear_xyz2b {
+    /* 0x00 */ struct {
+        unsigned long long X : 16;
+        unsigned long long Y : 16;
+        unsigned long long Z : 32;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_clear_testb {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_clear {
+    /* 0x00 */ shGsDrawEnv_clear_testa testa;
+    /* 0x08 */ long long testaaddr;
+    /* 0x10 */ shGsDrawEnv_clear_prim prim;
+    /* 0x18 */ long long primaddr;
+    /* 0x20 */ shGsDrawEnv_clear_rgbaq rgbaq;
+    /* 0x28 */ long long rgbaqaddr;
+    /* 0x30 */ shGsDrawEnv_clear_xyz2a xyz2a;
+    /* 0x38 */ long long xyz2aaddr;
+    /* 0x40 */ shGsDrawEnv_clear_xyz2b xyz2b;
+    /* 0x48 */ long long xyz2baddr;
+    /* 0x50 */ shGsDrawEnv_clear_testb testb;
+    /* 0x58 */ long long testbaddr;
+}; /* 0x60 */
+
+struct shGsDrawEnv_giftag_nc {
+    /* 0x00 */ struct {
+        unsigned long long NLOOP : 15;
+        unsigned long long EOP : 1;
+        unsigned long long pad16 : 16;
+        unsigned long long id : 14;
+        unsigned long long PRE : 1;
+        unsigned long long PRIM : 11;
+        unsigned long long FLG : 2;
+        unsigned long long NREG : 4;
+    } ;
+    /* 0x08 */ struct {
+        unsigned long long REGS0 : 4;
+        unsigned long long REGS1 : 4;
+        unsigned long long REGS2 : 4;
+        unsigned long long REGS3 : 4;
+        unsigned long long REGS4 : 4;
+        unsigned long long REGS5 : 4;
+        unsigned long long REGS6 : 4;
+        unsigned long long REGS7 : 4;
+        unsigned long long REGS8 : 4;
+        unsigned long long REGS9 : 4;
+        unsigned long long REGS10 : 4;
+        unsigned long long REGS11 : 4;
+        unsigned long long REGS12 : 4;
+        unsigned long long REGS13 : 4;
+        unsigned long long REGS14 : 4;
+        unsigned long long REGS15 : 4;
+    } ;
+}; /* 0x10 */
+
+struct shGsDrawEnv_draw_nc_frame1 {
+    /* 0x00 */ struct {
+        unsigned long long FBP : 9;
+        unsigned long long pad09 : 7;
+        unsigned long long FBW : 6;
+        unsigned long long pad22 : 2;
+        unsigned long long PSM : 6;
+        unsigned long long pad30 : 2;
+        unsigned long long FBMSK : 32;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_nc_zbuf1 {
+    /* 0x00 */ struct {
+        unsigned long long ZBP : 9;
+        unsigned long long pad09 : 15;
+        unsigned long long PSM : 4;
+        unsigned long long pad28 : 4;
+        unsigned long long ZMSK : 1;
+        unsigned long long pad33 : 31;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_nc_xyoffset1 {
+    /* 0x00 */ struct {
+        unsigned long long OFX : 16;
+        unsigned long long pad16 : 16;
+        unsigned long long OFY : 16;
+        unsigned long long pad48 : 16;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_nc_scissor1 {
+    /* 0x00 */ struct {
+        unsigned long long SCAX0 : 11;
+        unsigned long long pad11 : 5;
+        unsigned long long SCAX1 : 11;
+        unsigned long long pad27 : 5;
+        unsigned long long SCAY0 : 11;
+        unsigned long long pad43 : 5;
+        unsigned long long SCAY1 : 11;
+        unsigned long long pad59 : 5;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_nc_prmodecont {
+    /* 0x00 */ struct {
+        unsigned long long AC : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_nc_colclamp {
+    /* 0x00 */ struct {
+        unsigned long long CLAMP : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_nc_dthe {
+    /* 0x00 */ struct {
+        unsigned long long DTHE : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_nc_test1 {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct shGsDrawEnv_draw_nc {
+    /* 0x00 */ shGsDrawEnv_draw_nc_frame1 frame1;
+    /* 0x08 */ unsigned long long frame1addr;
+    /* 0x10 */ shGsDrawEnv_draw_nc_zbuf1 zbuf1;
+    /* 0x18 */ long long zbuf1addr;
+    /* 0x20 */ shGsDrawEnv_draw_nc_xyoffset1 xyoffset1;
+    /* 0x28 */ long long xyoffset1addr;
+    /* 0x30 */ shGsDrawEnv_draw_nc_scissor1 scissor1;
+    /* 0x38 */ long long scissor1addr;
+    /* 0x40 */ shGsDrawEnv_draw_nc_prmodecont prmodecont;
+    /* 0x48 */ long long prmodecontaddr;
+    /* 0x50 */ shGsDrawEnv_draw_nc_colclamp colclamp;
+    /* 0x58 */ long long colclampaddr;
+    /* 0x60 */ shGsDrawEnv_draw_nc_dthe dthe;
+    /* 0x68 */ long long dtheaddr;
+    /* 0x70 */ shGsDrawEnv_draw_nc_test1 test1;
+    /* 0x78 */ long long test1addr;
+}; /* 0x80 */
+
+struct shGsDrawEnv {
+    /* 0x00 */ shGsDrawEnv_giftag giftag;
+    /* 0x10 */ shGsDrawEnv_draw draw;
+    /* 0x90 */ Q_WORDDATA drawq2[5];
+    /* 0xE0 */ shGsDrawEnv_clear clear;
+    /* 0x140 */ shGsDrawEnv_giftag_nc giftag_nc;
+    /* 0x150 */ shGsDrawEnv_draw_nc draw_nc;
+    /* 0x1D0 */ Q_WORDDATA drawq2_nc[5];
+    /* 0x220 */ Q_WORDDATA gifad_frame_normal;
+    /* 0x230 */ Q_WORDDATA frame_normal;
+    /* 0x240 */ Q_WORDDATA gifad_frame_mskalpha;
+    /* 0x250 */ Q_WORDDATA frame_mskalpha;
+    /* 0x260 */ Q_WORDDATA gifad_frame_mskDalpha;
+    /* 0x270 */ Q_WORDDATA frame_mskDalpha;
+    /* 0x280 */ Q_WORDDATA gifad_frame_mskRGB;
+    /* 0x290 */ Q_WORDDATA frame_mskRGB;
+}; /* 0x2A0 */
+
+struct shGsStencilDrawEnv_giftag {
+    /* 0x00 */ struct {
+        unsigned long long NLOOP : 15;
+        unsigned long long EOP : 1;
+        unsigned long long pad16 : 16;
+        unsigned long long id : 14;
+        unsigned long long PRE : 1;
+        unsigned long long PRIM : 11;
+        unsigned long long FLG : 2;
+        unsigned long long NREG : 4;
+    } ;
+    /* 0x08 */ struct {
+        unsigned long long REGS0 : 4;
+        unsigned long long REGS1 : 4;
+        unsigned long long REGS2 : 4;
+        unsigned long long REGS3 : 4;
+        unsigned long long REGS4 : 4;
+        unsigned long long REGS5 : 4;
+        unsigned long long REGS6 : 4;
+        unsigned long long REGS7 : 4;
+        unsigned long long REGS8 : 4;
+        unsigned long long REGS9 : 4;
+        unsigned long long REGS10 : 4;
+        unsigned long long REGS11 : 4;
+        unsigned long long REGS12 : 4;
+        unsigned long long REGS13 : 4;
+        unsigned long long REGS14 : 4;
+        unsigned long long REGS15 : 4;
+    } ;
+}; /* 0x10 */
+
+struct shGsStencilDrawEnv_draw_frame1 {
+    /* 0x00 */ struct {
+        unsigned long long FBP : 9;
+        unsigned long long pad09 : 7;
+        unsigned long long FBW : 6;
+        unsigned long long pad22 : 2;
+        unsigned long long PSM : 6;
+        unsigned long long pad30 : 2;
+        unsigned long long FBMSK : 32;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_zbuf1 {
+    /* 0x00 */ struct {
+        unsigned long long ZBP : 9;
+        unsigned long long pad09 : 15;
+        unsigned long long PSM : 4;
+        unsigned long long pad28 : 4;
+        unsigned long long ZMSK : 1;
+        unsigned long long pad33 : 31;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_xyoffset1 {
+    /* 0x00 */ struct {
+        unsigned long long OFX : 16;
+        unsigned long long pad16 : 16;
+        unsigned long long OFY : 16;
+        unsigned long long pad48 : 16;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_scissor1 {
+    /* 0x00 */ struct {
+        unsigned long long SCAX0 : 11;
+        unsigned long long pad11 : 5;
+        unsigned long long SCAX1 : 11;
+        unsigned long long pad27 : 5;
+        unsigned long long SCAY0 : 11;
+        unsigned long long pad43 : 5;
+        unsigned long long SCAY1 : 11;
+        unsigned long long pad59 : 5;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_prmodecont {
+    /* 0x00 */ struct {
+        unsigned long long AC : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_colclamp {
+    /* 0x00 */ struct {
+        unsigned long long CLAMP : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_dthe {
+    /* 0x00 */ struct {
+        unsigned long long DTHE : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_test1 {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw {
+    /* 0x00 */ shGsStencilDrawEnv_draw_frame1 frame1;
+    /* 0x08 */ unsigned long long frame1addr;
+    /* 0x10 */ shGsStencilDrawEnv_draw_zbuf1 zbuf1;
+    /* 0x18 */ long long zbuf1addr;
+    /* 0x20 */ shGsStencilDrawEnv_draw_xyoffset1 xyoffset1;
+    /* 0x28 */ long long xyoffset1addr;
+    /* 0x30 */ shGsStencilDrawEnv_draw_scissor1 scissor1;
+    /* 0x38 */ long long scissor1addr;
+    /* 0x40 */ shGsStencilDrawEnv_draw_prmodecont prmodecont;
+    /* 0x48 */ long long prmodecontaddr;
+    /* 0x50 */ shGsStencilDrawEnv_draw_colclamp colclamp;
+    /* 0x58 */ long long colclampaddr;
+    /* 0x60 */ shGsStencilDrawEnv_draw_dthe dthe;
+    /* 0x68 */ long long dtheaddr;
+    /* 0x70 */ shGsStencilDrawEnv_draw_test1 test1;
+    /* 0x78 */ long long test1addr;
+}; /* 0x80 */
+
+struct shGsStencilDrawEnv_clear_testa {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_clear_prim {
+    /* 0x00 */ struct {
+        unsigned long long PRIM : 3;
+        unsigned long long IIP : 1;
+        unsigned long long TME : 1;
+        unsigned long long FGE : 1;
+        unsigned long long ABE : 1;
+        unsigned long long AA1 : 1;
+        unsigned long long FST : 1;
+        unsigned long long CTXT : 1;
+        unsigned long long FIX : 1;
+        unsigned long long pad11 : 53;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_clear_rgbaq {
+    /* 0x00 */ struct {
+        unsigned int R : 8;
+        unsigned int G : 8;
+        unsigned int B : 8;
+        unsigned int A : 8;
+    } ;
+    /* 0x04 */ float Q;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_clear_xyz2a {
+    /* 0x00 */ struct {
+        unsigned long long X : 16;
+        unsigned long long Y : 16;
+        unsigned long long Z : 32;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_clear_xyz2b {
+    /* 0x00 */ struct {
+        unsigned long long X : 16;
+        unsigned long long Y : 16;
+        unsigned long long Z : 32;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_clear_testb {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_clear {
+    /* 0x00 */ shGsStencilDrawEnv_clear_testa testa;
+    /* 0x08 */ long long testaaddr;
+    /* 0x10 */ shGsStencilDrawEnv_clear_prim prim;
+    /* 0x18 */ long long primaddr;
+    /* 0x20 */ shGsStencilDrawEnv_clear_rgbaq rgbaq;
+    /* 0x28 */ long long rgbaqaddr;
+    /* 0x30 */ shGsStencilDrawEnv_clear_xyz2a xyz2a;
+    /* 0x38 */ long long xyz2aaddr;
+    /* 0x40 */ shGsStencilDrawEnv_clear_xyz2b xyz2b;
+    /* 0x48 */ long long xyz2baddr;
+    /* 0x50 */ shGsStencilDrawEnv_clear_testb testb;
+    /* 0x58 */ long long testbaddr;
+}; /* 0x60 */
+
+struct shGsStencilDrawEnv_giftag_nc {
+    /* 0x00 */ struct {
+        unsigned long long NLOOP : 15;
+        unsigned long long EOP : 1;
+        unsigned long long pad16 : 16;
+        unsigned long long id : 14;
+        unsigned long long PRE : 1;
+        unsigned long long PRIM : 11;
+        unsigned long long FLG : 2;
+        unsigned long long NREG : 4;
+    } ;
+    /* 0x08 */ struct {
+        unsigned long long REGS0 : 4;
+        unsigned long long REGS1 : 4;
+        unsigned long long REGS2 : 4;
+        unsigned long long REGS3 : 4;
+        unsigned long long REGS4 : 4;
+        unsigned long long REGS5 : 4;
+        unsigned long long REGS6 : 4;
+        unsigned long long REGS7 : 4;
+        unsigned long long REGS8 : 4;
+        unsigned long long REGS9 : 4;
+        unsigned long long REGS10 : 4;
+        unsigned long long REGS11 : 4;
+        unsigned long long REGS12 : 4;
+        unsigned long long REGS13 : 4;
+        unsigned long long REGS14 : 4;
+        unsigned long long REGS15 : 4;
+    } ;
+}; /* 0x10 */
+
+struct shGsStencilDrawEnv_draw_nc_frame1 {
+    /* 0x00 */ struct {
+        unsigned long long FBP : 9;
+        unsigned long long pad09 : 7;
+        unsigned long long FBW : 6;
+        unsigned long long pad22 : 2;
+        unsigned long long PSM : 6;
+        unsigned long long pad30 : 2;
+        unsigned long long FBMSK : 32;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_nc_zbuf1 {
+    /* 0x00 */ struct {
+        unsigned long long ZBP : 9;
+        unsigned long long pad09 : 15;
+        unsigned long long PSM : 4;
+        unsigned long long pad28 : 4;
+        unsigned long long ZMSK : 1;
+        unsigned long long pad33 : 31;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_nc_xyoffset1 {
+    /* 0x00 */ struct {
+        unsigned long long OFX : 16;
+        unsigned long long pad16 : 16;
+        unsigned long long OFY : 16;
+        unsigned long long pad48 : 16;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_nc_scissor1 {
+    /* 0x00 */ struct {
+        unsigned long long SCAX0 : 11;
+        unsigned long long pad11 : 5;
+        unsigned long long SCAX1 : 11;
+        unsigned long long pad27 : 5;
+        unsigned long long SCAY0 : 11;
+        unsigned long long pad43 : 5;
+        unsigned long long SCAY1 : 11;
+        unsigned long long pad59 : 5;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_nc_prmodecont {
+    /* 0x00 */ struct {
+        unsigned long long AC : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_nc_colclamp {
+    /* 0x00 */ struct {
+        unsigned long long CLAMP : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_nc_dthe {
+    /* 0x00 */ struct {
+        unsigned long long DTHE : 1;
+        unsigned long long pad01 : 63;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_nc_test1 {
+    /* 0x00 */ struct {
+        unsigned long long ATE : 1;
+        unsigned long long ATST : 3;
+        unsigned long long AREF : 8;
+        unsigned long long AFAIL : 2;
+        unsigned long long DATE : 1;
+        unsigned long long DATM : 1;
+        unsigned long long ZTE : 1;
+        unsigned long long ZTST : 2;
+        unsigned long long pad19 : 45;
+    } ;
+}; /* 0x8 */
+
+struct shGsStencilDrawEnv_draw_nc {
+    /* 0x00 */ shGsStencilDrawEnv_draw_nc_frame1 frame1;
+    /* 0x08 */ unsigned long long frame1addr;
+    /* 0x10 */ shGsStencilDrawEnv_draw_nc_zbuf1 zbuf1;
+    /* 0x18 */ long long zbuf1addr;
+    /* 0x20 */ shGsStencilDrawEnv_draw_nc_xyoffset1 xyoffset1;
+    /* 0x28 */ long long xyoffset1addr;
+    /* 0x30 */ shGsStencilDrawEnv_draw_nc_scissor1 scissor1;
+    /* 0x38 */ long long scissor1addr;
+    /* 0x40 */ shGsStencilDrawEnv_draw_nc_prmodecont prmodecont;
+    /* 0x48 */ long long prmodecontaddr;
+    /* 0x50 */ shGsStencilDrawEnv_draw_nc_colclamp colclamp;
+    /* 0x58 */ long long colclampaddr;
+    /* 0x60 */ shGsStencilDrawEnv_draw_nc_dthe dthe;
+    /* 0x68 */ long long dtheaddr;
+    /* 0x70 */ shGsStencilDrawEnv_draw_nc_test1 test1;
+    /* 0x78 */ long long test1addr;
+}; /* 0x80 */
+
+struct shGsStencilDrawEnv {
+    /* 0x00 */ shGsStencilDrawEnv_giftag giftag;
+    /* 0x10 */ shGsStencilDrawEnv_draw draw;
+    /* 0x90 */ Q_WORDDATA alpha1;
+    /* 0xA0 */ Q_WORDDATA drawq2[6];
+    /* 0x100 */ shGsStencilDrawEnv_clear clear;
+    /* 0x160 */ Q_WORDDATA frame;
+    /* 0x170 */ shGsStencilDrawEnv_giftag_nc giftag_nc;
+    /* 0x180 */ shGsStencilDrawEnv_draw_nc draw_nc;
+    /* 0x200 */ Q_WORDDATA alpha1_nc;
+    /* 0x210 */ Q_WORDDATA drawq2_nc[6];
+    /* 0x270 */ Q_WORDDATA gifad_frame_normal;
+    /* 0x280 */ Q_WORDDATA frame_normal;
+    /* 0x290 */ Q_WORDDATA gifad_frame_mskalpha;
+    /* 0x2A0 */ Q_WORDDATA frame_mskalpha;
+    /* 0x2B0 */ Q_WORDDATA gifad_frame_mskDalpha;
+    /* 0x2C0 */ Q_WORDDATA frame_mskDalpha;
+}; /* 0x2D0 */
+
+struct shGsTinyDrawEnv {
+    /* 0x00 */ Q_WORDDATA giftag;
+    /* 0x10 */ Q_WORDDATA frame;
+    /* 0x20 */ Q_WORDDATA scissor;
+    /* 0x30 */ Q_WORDDATA xyoffset;
+    /* 0x40 */ Q_WORDDATA zbuf;
+    /* 0x50 */ Q_WORDDATA test;
+    /* 0x60 */ Q_WORDDATA gifad_normal;
+    /* 0x70 */ Q_WORDDATA frame_normal;
+    /* 0x80 */ Q_WORDDATA gifad_mskalpha;
+    /* 0x90 */ Q_WORDDATA frame_mskalpha;
+    /* 0xA0 */ Q_WORDDATA gifad_mskDalpha;
+    /* 0xB0 */ Q_WORDDATA frame_mskDalpha;
+}; /* 0xC0 */
+
+struct shGsAllEnv {
+    /* 0x00 */ unsigned long long loop_counter;
+    /* 0x08 */ unsigned int loop;
+    /* 0x0C */ unsigned int loop3;
+    /* 0x10 */ shGsLoopEnv LoopEnv;
+    /* 0xC0 */ shGsAllEnv_DispEnv DispEnv[3];
+    int x138[2];
+    /* 0x140 */ shGsDrawEnv DrawEnv[3];
+    /* 0x920 */ shGsStencilDrawEnv StencilBuf[3];
+    /* 0x1190 */ shGsTinyDrawEnv StencilWork[6];
+    /* 0x1610 */ Q_WORDDATA DefaultEnv[10];
+    /* 0x16B0 */ Q_WORDDATA StencilEnv[10];
+    /* 0x1750 */ Q_WORDDATA CompshadowEnv[10];
+    /* 0x17F0 */ Q_WORDDATA Filter_A[10];
+    /* 0x1890 */ Q_WORDDATA Filter_B[10];
+    /* 0x1930 */ Q_WORDDATA Filter_C[10];
+    /* 0x19D0 */ Q_WORDDATA Filter_D[10];
+    /* 0x1A70 */ Q_WORDDATA MoveGTex[8];
+    /* 0x1AF0 */ Q_WORDDATA GsReg_ALPHA_A[2];
+    /* 0x1B10 */ Q_WORDDATA GsReg_ALPHA_B[2];
+    /* 0x1B30 */ Q_WORDDATA GsReg_ALPHA_C[2];
+    /* 0x1B50 */ Q_WORDDATA GsReg_ALPHA_D[2];
+    /* 0x1B70 */ Q_WORDDATA GsReg_ALPHA_E[2];
+    /* 0x1B90 */ Q_WORDDATA GsReg_TEST_A[2];
+    /* 0x1BB0 */ Q_WORDDATA GsReg_TEST_B[2];
+    /* 0x1BD0 */ Q_WORDDATA GsReg_TEST_C[2];
+    /* 0x1BF0 */ Q_WORDDATA GsReg_TEST_D[2];
+    /* 0x1C10 */ Q_WORDDATA GsReg_TEXA_A[2];
+    /* 0x1C30 */ Q_WORDDATA GsReg_TEXA_B[2];
+    /* 0x1C50 */ Q_WORDDATA GsReg_ZBUF_A[2];
+    /* 0x1C70 */ Q_WORDDATA GsReg_ZBUF_B[2];
+    /* 0x1C90 */ Q_WORDDATA GsReg_PABE_A[2];
+    /* 0x1CB0 */ Q_WORDDATA GsReg_PABE_B[2];
+    /* 0x1CD0 */ Q_WORDDATA GsReg_FBA_A[2];
+    /* 0x1CF0 */ Q_WORDDATA GsReg_FBA_B[2];
+    /* 0x1D10 */ Q_WORDDATA GsReg_PRMODECONT_A[2];
+    /* 0x1D30 */ Q_WORDDATA GsReg_PRMODECONT_B[2];
+    /* 0x1D50 */ Q_WORDDATA GsSync_DummyLABEL[2];
+    /* 0x1D70 */ Q_WORDDATA GsSync_DummyTEXFLUSH[2];
+    /* 0x1D90 */ shGsDrawEnv Now_DrawEnv;
+}; /* 0x2030 */
 
 struct shItemScreenObjectSettingData {
     /* 0x00 */ int chara_id;
@@ -1756,6 +4724,159 @@ struct shMariaWork {
     /* 0x30E */ unsigned char active_type;
     int x30F;
 }; /* 0x310 */
+
+struct shPlayerWork {
+    /* 0x00 */ SubCharacter *player;
+    int x04[3];
+    /* 0x10 */ ShVec4 dist_rot;
+    /* 0x20 */ ShVec4 dist_pos;
+    /* 0x30 */ ShVec4 pos;
+    /* 0x40 */ ShVec4 rot;
+    /* 0x50 */ float rot_y;
+    /* 0x54 */ float inner_to_wall;
+    /* 0x58 */ float dist_to_wall;
+    /* 0x5C */ float dir_tgt_2d;
+    /* 0x60 */ float dir_now_2d;
+    /* 0x64 */ unsigned char map_mode;
+    /* 0x65 */ unsigned char reserve0;
+    /* 0x66 */ unsigned char step;
+    /* 0x67 */ unsigned char sub_step;
+    /* 0x68 */ unsigned short timer;
+    /* 0x6A */ unsigned short timer2;
+    /* 0x6C */ unsigned int allbody_now;
+    /* 0x70 */ int upper_now;
+    /* 0x74 */ int lower_now;
+    /* 0x78 */ unsigned int allbody_prev;
+    /* 0x7C */ int upper_prev;
+    /* 0x80 */ int lower_prev;
+    /* 0x84 */ unsigned char event_status_now;
+    /* 0x85 */ unsigned char event_status_prev;
+    /* 0x86 */ unsigned char event_move_mode;
+    /* 0x87 */ unsigned char reserve1;
+    /* 0x88 */ unsigned int upper_st_flg;
+    /* 0x8C */ unsigned int lower_st_flg;
+    /* 0x90 */ unsigned int u_anime_st_flg;
+    /* 0x94 */ unsigned int l_anime_st_flg;
+    /* 0x98 */ unsigned int anime_pause;
+    /* 0x9C */ unsigned int act_with_wep;
+    /* 0xA0 */ float light_vec_inner_rate;
+    int xA4[3];
+    /* 0xB0 */ float light_pos_revise[4];
+    /* 0xC0 */ float light_vec_revise[4];
+    /* 0xD0 */ float light_pos[4];
+    /* 0xE0 */ float light_vec[4];
+    /* 0xF0 */ float light_pos_revise_reverse[4];
+    /* 0x100 */ float light_vec_revise_reverse[4];
+    /* 0x110 */ float light_pos_reverse[4];
+    /* 0x120 */ float light_vec_reverse[4];
+    /* 0x130 */ float light_vec_neck[4];
+    /* 0x140 */ int room_name_prev;
+    /* 0x144 */ int room_name_now;
+    int x148[2];
+    /* 0x150 */ _CL_VHIT_RESULT r_side;
+    /* 0x190 */ _CL_VHIT_RESULT l_side;
+    /* 0x1D0 */ _CL_VHIT_RESULT foot;
+    /* 0x210 */ _CL_VHIT_RESULT ft_floor;
+    /* 0x250 */ _CL_VHIT_RESULT r_foot;
+    /* 0x290 */ _CL_VHIT_RESULT l_foot;
+    /* 0x2D0 */ _CL_HITPOLY_COLUMN column_mov;
+    /* 0x300 */ _CL_HITPOLY_COLUMN column_atk;
+    /* 0x330 */ float col_mov_z_hosei;
+    /* 0x334 */ float col_atk_z_hosei;
+    /* 0x338 */ unsigned char wep_no_hit_floor;
+    /* 0x339 */ unsigned char efct_upper;
+    /* 0x33A */ unsigned char light_reverse;
+    /* 0x33B */ unsigned char water_road;
+    /* 0x33C */ PAD_INFO pad[10];
+    /* 0x47C */ float rstick_x;
+    /* 0x480 */ float rstick_y;
+    /* 0x484 */ float lstick_x;
+    /* 0x488 */ float lstick_y;
+    /* 0x48C */ float lstick_p;
+    /* 0x490 */ float cam_rot_y[2];
+    /* 0x498 */ unsigned char now_cam_no;
+    /* 0x499 */ unsigned char cam_chg_flg;
+    /* 0x49A */ unsigned char ctrl_unit;
+    /* 0x49B */ unsigned char ctrl_inputing;
+    /* 0x49C */ unsigned char se_upper[4];
+    /* 0x4A0 */ unsigned char se_foot[4];
+    /* 0x4A4 */ float csaw_se_vol;
+    /* 0x4A8 */ unsigned char csaw_se_flg;
+    /* 0x4A9 */ unsigned char d_shock;
+    /* 0x4AA */ unsigned char reserve2;
+    /* 0x4AB */ unsigned char strike_splash_flg;
+    /* 0x4AC */ int event_anime;
+    /* 0x4B0 */ ShVec4 tgt_body_angle;
+    /* 0x4C0 */ ShVec4 tgt_neck_angle;
+    /* 0x4D0 */ ShVec4 tgt_arms_angle;
+    /* 0x4E0 */ unsigned char hold_chg[2];
+    /* 0x4E2 */ unsigned char hold_loop[2];
+    /* 0x4E4 */ unsigned char motion_no;
+    /* 0x4E5 */ unsigned char shotgun_dir;
+    /* 0x4E6 */ unsigned char shotgun_prev;
+    /* 0x4E7 */ unsigned char guard_check;
+    /* 0x4E8 */ int parts_light;
+    /* 0x4EC */ int parts_rhand;
+    /* 0x4F0 */ int parts_lhand;
+    /* 0x4F4 */ SubCharacter *target;
+    /* 0x4F8 */ SubCharacter *look_tgt;
+    /* 0x4FC */ float non_input;
+    /* 0x500 */ float hugging_gauge;
+    /* 0x504 */ float running_time;
+    /* 0x508 */ float muteki_time;
+    /* 0x50C */ float hp;
+    /* 0x510 */ float hp_max;
+    /* 0x514 */ float hp_recover;
+    /* 0x518 */ float shock;
+    /* 0x51C */ float spray_time;
+    /* 0x520 */ int tired;
+    /* 0x524 */ int tired_max;
+    /* 0x528 */ int spirit;
+    /* 0x52C */ SubCharacter *enemy_liedown;
+    /* 0x530 */ unsigned char enemy_around;
+    /* 0x531 */ unsigned char enemy_atk_area;
+    /* 0x532 */ unsigned char enemy_near;
+    /* 0x533 */ unsigned char lock_on;
+    /* 0x534 */ unsigned char running;
+    /* 0x535 */ unsigned char cannot_run;
+    /* 0x536 */ unsigned char fall_type;
+    /* 0x537 */ unsigned char reload;
+    /* 0x538 */ unsigned char weapon;
+    /* 0x539 */ unsigned char shoot_val;
+    /* 0x53A */ unsigned char reload_val;
+    /* 0x53B */ unsigned char atk_type;
+    /* 0x53C */ unsigned char atk_reserve[2];
+    /* 0x53E */ unsigned char attack_ok;
+    /* 0x53F */ char hold_type;
+    /* 0x540 */ unsigned char dead;
+    /* 0x541 */ unsigned char no_damage;
+    /* 0x542 */ unsigned char atk_count;
+    /* 0x543 */ unsigned char hug_status;
+    /* 0x544 */ unsigned char hug_dir;
+    /* 0x545 */ unsigned char se_on;
+    /* 0x546 */ unsigned char spray_set;
+    /* 0x547 */ char spray_pow;
+    /* 0x548 */ unsigned short damage_no;
+    /* 0x54A */ unsigned short attack_no;
+    int x54C;
+}; /* 0x550 */
+
+struct shSkeltonWork {
+    /* 0x00 */ shSkelton work[400];
+    /* 0x17700 */ shSkelton *free;
+    /* 0x17704 */ int last;
+    int x17708[2];
+}; /* 0x17710 */
+
+struct shStayObjectSettingData {
+    /* 0x00 */ int chara_id;
+    /* 0x04 */ int bg_name_id;
+    /* 0x08 */ int index;
+    int x0C;
+    /* 0x10 */ ShVec4 scale;
+    /* 0x20 */ ShVec4 rot;
+    /* 0x30 */ ShVec4 trans;
+}; /* 0x40 */
 
 struct sh_Model {
     /* 0x00 */ unsigned int id;

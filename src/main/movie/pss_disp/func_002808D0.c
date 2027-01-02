@@ -1,8 +1,7 @@
+#include "movie/pss_disp_local.h"
 /* CFLAGS: -O2,p */
 /* DATA: 0x003A7E70 */
-typedef int u_long128 __attribute__((mode(TI)));
 typedef unsigned long u_long;
-typedef struct { unsigned int *pCurrent; u_long128 *pBase; u_long128 *pDmaTag; unsigned int *pVifCode; } sceVif1Packet;
 #define DmaAddr(val) ((void *)((unsigned int)(val) & 0x0fffffff))
 #define UNCACHED(p) ((void *)((unsigned int)DmaAddr(p) | 0x20000000))
 extern u_long128 D_003A7E60, D_003A7E70;

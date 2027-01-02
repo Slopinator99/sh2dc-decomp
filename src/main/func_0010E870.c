@@ -1,20 +1,21 @@
 /* CFLAGS: -O2,p */
 /* playerSetLowerAnime: a name of ours, the original name is not known */
 #include "version.h"
+#include "sh2_types.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long s64; typedef unsigned long u64;
 typedef float f32; typedef double f64;
-typedef struct { u8 p[12]; } An; typedef struct { u8 p0[0x130]; u16 x130; u8 p1[0xE]; s32 x140; u8 p2[0x154]; s32 x298; u8 p3[0x15]; s8 x2B1; u8 p4[2]; u16 *x2B4; } Sc;
+typedef struct { u8 p0[0x130]; u16 x130; u8 p1[0xE]; s32 x140; u8 p2[0x154]; s32 x298; u8 p3[0x15]; s8 x2B1; u8 p4[2]; u16 *x2B4; } Sc;
 extern Sc *D_003FF780; extern u32 D_003FF80C, dt, D_003FFC1C; extern s32 D_002D1E50, D_003FF8C0, D_003FF900, D_003FFC94, D_003FFC98;
 extern u8 D_003FF7F1, D_003FFCAC, D_003FF7F9, D_003FFCA7, D_003FFCAB, D_003FFC51, D_003FFC53, D_003FFCB2, D_003FFC55, D_003FFC56, D_003FFCB9, D_003FFCAA, D_003FFCBA, D_003FFCBB, D_003FFCB7, D_003FF7FC, D_003FF7FA, D_003FF7FB; extern s8 D_003FFCB6; extern u16 D_003FFCAE, D_003FFCB0, D_003FFCC0;
-void james_anim_set(An *, s32, s32); An *playerFindAnimeInfo(s32); u16 *shCharacterAnimeGetInfo_(Sc *, s32); void player_flg_on(u32 *, u32); void player_flg_off(u32 *, u32); s32 l_anime_flg_on(s32); s32 shRandI(void);
-extern An D_003BFCE0[], D_003BFE80[], D_003BFF10[], D_003BFFE0[], D_003C0020[], D_003C00F0[], D_003C0280[], D_003C0410[], D_003C04E0[], D_003C0600[], D_003C0690[];
-static inline An *an_64(s32 n) { return &D_003BFCE0[n - 0x64]; }
-static inline An *an_1F4(s32 n) { return &D_003C0020[n - 0x1F4]; }
+void james_anim_set(_AnimeInfo *, s32, s32); _AnimeInfo *playerFindAnimeInfo(s32); u16 *shCharacterAnimeGetInfo_(Sc *, s32); void player_flg_on(u32 *, u32); void player_flg_off(u32 *, u32); s32 l_anime_flg_on(s32); s32 shRandI(void);
+extern _AnimeInfo D_003BFCE0[], D_003BFE80[], D_003BFF10[], D_003BFFE0[], D_003C0020[], D_003C00F0[], D_003C0280[], D_003C0410[], D_003C04E0[], D_003C0600[], D_003C0690[];
+static inline _AnimeInfo *an_64(s32 n) { return &D_003BFCE0[n - 0x64]; }
+static inline _AnimeInfo *an_1F4(s32 n) { return &D_003C0020[n - 0x1F4]; }
 static inline s32 rn(void) { return shRandI() % 3 + 0x73; }
 static inline s32 ix(s32 n) { return n - 0x64; }
 void playerSetLowerAnime(void) {
-    Sc *sc; s32 no; An *anim; u16 *p; s32 pr; s32 ok;
+    Sc *sc; s32 no; _AnimeInfo *anim; u16 *p; s32 pr; s32 ok;
     sc = D_003FF780; p = shCharacterAnimeGetInfo_(sc, 2);
     if (!l_anime_flg_on(2) && (D_003FF7F1 != D_002D1E50 || l_anime_flg_on(0x40))) {
     switch (D_003FF7F1) {

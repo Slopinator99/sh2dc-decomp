@@ -1,5 +1,6 @@
 /* LightSetFakePoint (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
 char * lightGetWork();
 void LightSetFakePoint(s32 n, f32 *, f32 *, f32 f_start, f32 f_end);
@@ -11,18 +12,13 @@ s32 memset();
 extern f32 D_002D25B0;
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    /* 0x00 */ s32 x00;
-    s8 p04[0x12];
-    /* 0x16 */ s16 x16;
-} Unk128490;
 void LightSetFakePoint(s32 n, f32 *pos, f32 *color, f32 f_start, f32 f_end) {
-    Unk128490 *temp_v0;
+    Light *temp_v0;
 
-    temp_v0 = (Unk128490 *)((signed char *)(lightGetWork(n)));
+    temp_v0 = (Light *)((signed char *)(lightGetWork(n)));
     memset(temp_v0, 0, 0xA0);
-    temp_v0->x00 = 1;
-    temp_v0->x16 = 1;
+    temp_v0->kind = 1;
+    temp_v0->fakekind = 1;
     LightSetPos(n, pos);
     LightSetDir(n, &D_002D25B0);
     LightSetColor(n, color);

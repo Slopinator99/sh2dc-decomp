@@ -1,56 +1,12 @@
 /* CFLAGS: -O2,p */
 /* HH_Class_Water_08 (src/Effect2/hh_class_water_08.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct Object_DataBlock_Header {
-    u32 Enable;
-    struct Object_DataBlock_Header *pNext;
-    u32 pad[2];
-} Object_DataBlock_Header;
 
-typedef struct Wave_Element {
-    u32 Enable;
-    u32 Area;
-    u32 Attribute;
-    u32 Wave_Origin;
-    u32 Post_History[2][4];
-    f32 Power;
-    u32 Impact_Grid_Index[2];
-    f32 Max_Distance0;
-    f32 Lost_Time;
-    f32 Timer;
-    f32 Arrival;
-    f32 Omega;
-    f32 Verocity;
-} Wave_Element;
 
-typedef struct WaveArea_Infomeation {
-    f32 World_Location[4];
-    f32 Grid_WH[4];
-    u32 Grid_Index[2];
-    u32 *pViewArea_List;
-    u32 ViewArea_List_Max;
-    f32 *pGrid_Y_Value;
-    f32 Specular_BaseRGBA[4] __attribute__((aligned(16)));
-    f32 Ambient0_BaseRGBA[4];
-    f32 Ambient1_BaseRGBA[4];
-    f32 Light_BaseRGBA[4];
-    f32 *pST_Defference;
-} WaveArea_Infomeation;
 
-typedef struct ImpactQueue_ElementOption {
-    f32 Vector[4][2];
-    f32 Float_Value[2];
-    s32 Int_Value[2];
-} ImpactQueue_ElementOption;
 
-typedef struct ImpactQueue_Element {
-    u32 Class_Descriptor;
-    u32 hInstance;
-    u32 *pResultHandle_Address;
-    u32 Reserved[1];
-    ImpactQueue_ElementOption Option;
-} ImpactQueue_Element;
 
 typedef struct HH_Object_Water_08 {
     Object_DataBlock_Header Header;

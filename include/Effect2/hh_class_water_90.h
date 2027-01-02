@@ -10,17 +10,18 @@ typedef struct HH_Object_Water_90 HH_Object_Water_90;
 
 struct HH_Object_Water_90 {
     /* 0x00 */ Object_DataBlock_Header Header;
-    /* 0x08 */ unsigned char Step;
-    /* 0x09 */ unsigned char Motion_Step;
-    /* 0x0C */ float Timer;
-    /* 0x10 */ float ST_Defference[4];
-    /* 0x20 */ float Location_Defference[4];
-    /* 0x30 */ Wave_Element Wave_Info[20];
-    /* 0x6C0 */ float Area00_Grid_Y_Value[1768];
-    /* 0x2260 */ float *pArea_Grid_Y_Value_Table[1];
-    /* 0x2264 */ float Area_WavePostTime[1];
-    /* 0x2268 */ unsigned int Area_Enable_Table[1];
-    int x226C;
-}; /* 0x2270 */
+    /* 0x10 */ unsigned char Step;
+    /* 0x11 */ unsigned char Motion_Step;
+    /* 0x14 */ float Timer;
+    int x18[2];
+    /* 0x20 */ float ST_Defference[4];
+    /* 0x30 */ float Location_Defference[4];
+    /* 0x40 */ Wave_Element Wave_Info[20];
+    /* 0x6D0 */ float Area00_Grid_Y_Value[1768];
+    /* 0x2270 */ float *pArea_Grid_Y_Value_Table[1];
+    /* 0x2274 */ float Area_WavePostTime[1];
+    /* 0x2278 */ unsigned int Area_Enable_Table[1];
+    int x227C;
+}; /* 0x2280 */
 
 #endif

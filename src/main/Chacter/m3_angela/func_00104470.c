@@ -29,6 +29,27 @@
 #include "sub_character.h"
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 float GetSF(unsigned short *a0);
 void shCharacterStayModelExecItem(shSkelton *a0, int a1);
 void shCharacterAnimeSetSkelton(shAnime3d *p, shSkelton *v);

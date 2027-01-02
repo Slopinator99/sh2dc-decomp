@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-typedef struct { int state; char p0[0x40]; int iopBuff; char p1[8]; int iopPausePos; int p2; int iopZero; } AudioDec;
+#include "movie/pss.h"
 void pssSetVolume(int);
 int sceSdRemote();
 void sd_call(int, int, int, int, int);

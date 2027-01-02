@@ -2,12 +2,12 @@
 #include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 name, n; s16 x4, x6, x8; s8 xA, xB; } Ai;
 typedef struct { s8 p0[0x20]; f32 pos[4]; s8 p30[0x78]; f32 xA8; s8 pAC[0x170]; u16 x21C; s8 p21E[0x22]; f32 x240; } Sc;
 extern u8 D_003FF7F0, D_003FFCAC, D_003FFC55; extern Sc *D_003FFC64; extern f32 D_003FFC40;
-Ai *shCharacterAnimeGetInfo_(Sc *, s32); s32 shCharacterAnimeFrameGet_(Sc *, s32); f32 shAtan2(f32, f32); void close_to_angle_target(f32 *, f32, f32, f32, f32);
+_AnimeInfo *shCharacterAnimeGetInfo_(Sc *, s32); s32 shCharacterAnimeFrameGet_(Sc *, s32); f32 shAtan2(f32, f32); void close_to_angle_target(f32 *, f32, f32, f32, f32);
 #define PI 3.1415927f
 #define WRAP(a) ((a) > PI ? (a) - 2.0f * PI : (a) < -PI ? 2.0f * PI + (a) : (a))
 static inline f32 lenxz(register f32 *a) {
@@ -25,7 +25,7 @@ static inline f32 lenxz(register f32 *a) {
     return r;
 }
 static inline s32 arm(Sc *p, s32 k) {
-    Ai *a = shCharacterAnimeGetInfo_(p, k);
+    _AnimeInfo *a = shCharacterAnimeGetInfo_(p, k);
     s16 f = shCharacterAnimeFrameGet_(p, k);
 
     switch (a->name) {
@@ -42,7 +42,7 @@ static inline s32 arm(Sc *p, s32 k) {
 /* the last double user before this function in the original file; dropped after compiling (mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
 void PlayerCheckBothArmsAngle(Sc *p) {
-    Ai *a_info;
+    _AnimeInfo *a_info;
     s16 frame;
     f32 pos[4];
     f32 tmp[4];

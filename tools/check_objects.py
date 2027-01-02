@@ -107,6 +107,8 @@ def build():
     r = subprocess.run(["make", "-k", f"-j{os.cpu_count()}", "build", *others], capture_output=True, text=True, errors="replace")
     if r.returncode:
         print("\n".join(l for l in (r.stdout + r.stderr).splitlines() if "rror" in l)[:3000])
+        for o in re.findall(r"\*\*\* \[[^\]]*?(build/\S+\.o)\] Error \d", r.stdout + r.stderr):
+            Path(o).unlink(missing_ok=True)  # else the object from before the change would pass as the new one
     files = [p.as_posix() for d in ("main", "main_2001", "data") for p in Path("src", d).rglob("*.c")]
     with ProcessPoolExecutor() as pool:
         out = dict(pool.map(main_file, files, chunksize=32))

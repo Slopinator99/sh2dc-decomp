@@ -6,7 +6,7 @@ int Instance_DesignateClassDescriptorAttach_Count(Object_InstanceTable_Infomeati
 
     while (p != 0) {
         n++;
-        p = *(int *)(p + 0x54);
+        p = ((int)((Object_Instance *)p)->pNext);
     }
     return n;
 }

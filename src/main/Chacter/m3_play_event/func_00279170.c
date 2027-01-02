@@ -5,6 +5,7 @@
  * "Whole-file matching: m3_play_event.c"). */
 #include "types.h"
 #include "common.h"
+#include "sub_character.h"
 
 typedef struct {
     char pad0[0x20];
@@ -32,13 +33,9 @@ f32 shAtan2(f32, f32);
 void close_to_angle_target(f32 *, f32, f32, f32, f32);
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x4];
-    /* 0x04 */ s32 x04;
-} Unk279170;
 /* PlayerNowDemoEventMode */
 s32 PlayerNowDemoEventMode(void) {
-    return !(((Unk279170 *)((int)D_003FF780))->x04 & 0x2000) ? 0 : 1;
+    return !(((SubCharacter *)((int)D_003FF780))->status & 0x2000) ? 0 : 1;
 }
 
 /* PlayerEventDeadAnimeFinish */

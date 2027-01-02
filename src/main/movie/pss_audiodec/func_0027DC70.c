@@ -1,17 +1,18 @@
 /* audioDecCreate (src/movie/pss_audiodec.c, beta debug symbols, gap) */
+#include "movie/pss.h"
 
 
 int audioDecCreate(int a0, int a1, int a2, int a3) {
-    *(int *)(a0 + 0) = 0;
-    *(int *)(a0 + 44) = 0;
-    *(int *)(a0 + 48) = a1;
-    *(int *)(a0 + 52) = 0;
-    *(int *)(a0 + 56) = 0;
-    *(int *)(a0 + 60) = a2;
-    *(int *)(a0 + 64) = 0;
-    *(int *)(a0 + 84) = 0;
-    *(int *)(a0 + 72) = a3;
-    *(int *)(a0 + 76) = 0;
-    *(int *)(a0 + 80) = 0;
+    ((AudioDec *)a0)->state = 0;
+    ((AudioDec *)a0)->hdrCount = 0;
+    *(int *)&((AudioDec *)a0)->data = a1;
+    ((AudioDec *)a0)->put = 0;
+    ((AudioDec *)a0)->count = 0;
+    ((AudioDec *)a0)->size = a2;
+    ((AudioDec *)a0)->totalBytes = 0;
+    ((AudioDec *)a0)->totalBytesSent = 0;
+    ((AudioDec *)a0)->iopBuffSize = a3;
+    ((AudioDec *)a0)->iopLastPos = 0;
+    ((AudioDec *)a0)->iopPausePos = 0;
     return 1;
 }

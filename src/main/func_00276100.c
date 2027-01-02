@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 /* shadowIsDemoOff: a name of ours, the original name is not known */
 #include "types.h"
+#include "sub_character.h"
 
 f32 get_demo_frame();
 
-#define ID(p) (*(s16 *)((s8 *)(p) + 0x10))
+#define ID(p) (((SubCharacter *)p)->kind)
 
 s32 shadowIsDemoOff(s8 *arg0, s32 arg1) {
     f32 t;

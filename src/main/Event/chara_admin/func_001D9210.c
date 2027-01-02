@@ -22,11 +22,11 @@ void DeleteEnemyWorkOut(void) {
     var_f20 = 16000.0f;
     var_v0 = shCharacter_Manage_GetCharacterList();
     for (; var_v0 != 0; ) {
-        if ((*(s16 *)((s8 *)var_v0 + 0x10) >> 8) == 2) {
-            sp30[0] = *(f32 *)((s8 *)var_v0 + 0x20) - D_003FF780->pos.x;
-            sp30[2] = *(f32 *)((s8 *)var_v0 + 0x28) - D_003FF780->pos.z;
+        if ((((SubCharacter *)var_v0)->kind >> 8) == 2) {
+            sp30[0] = ((SubCharacter *)var_v0)->pos.x - D_003FF780->pos.x;
+            sp30[2] = ((SubCharacter *)var_v0)->pos.z - D_003FF780->pos.z;
             var_f2 = vuLengthXZ(sp30);
-            if (*(f32 *)((s8 *)var_v0 + 0x164) <= 0.0f) {
+            if (((SubCharacter *)var_v0)->battle.hp <= 0.0f) {
                 var_f2 += 32000.0f;
             }
             if (!(var_f2 < var_f20)) {
@@ -34,7 +34,7 @@ void DeleteEnemyWorkOut(void) {
                 var_s0 = var_v0;
             }
         }
-        var_v0 = *(s32 *)((s8 *)var_v0 + 0x1DC);
+        var_v0 = ((s32)((SubCharacter *)var_v0)->next);
     }
     if (*(f32 *)((s8 *)var_s0 + 0x164) <= 0.0f) {
         temp_a1 = *(s16 *)((s8 *)var_s0 + 0x12);

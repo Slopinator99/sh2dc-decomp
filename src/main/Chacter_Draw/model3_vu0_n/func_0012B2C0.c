@@ -6,24 +6,24 @@
 typedef int u128 __attribute__((mode(TI)));
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
-    /* 0x00 */ s64 x00;
-    /* 0x08 */ s32 x08;
-    /* 0x0C */ s32 x0C;
-    /* 0x10 */ s64 x10;
-    /* 0x18 */ s64 x18;
+    /* 0x00 */ s64 dma_tag;
+    /* 0x08 */ s32 vif_code0;
+    /* 0x0C */ s32 vif_code1;
+    /* 0x10 */ s64 gif_tag;
+    /* 0x18 */ s64 gif_regs;
     s8 p20[0x8];
-    /* 0x28 */ s64 x28;
+    /* 0x28 */ s64 tex0_reg;
     s8 p30[0x8];
-    /* 0x38 */ s64 x38;
-} Unk12B2C0;
-static void InitTriangleNormal(Unk12B2C0 *arg0) {
-    arg0->x00 = 0x2000000C;
-    arg0->x08 = 0;
-    arg0->x0C = 0x5000000C;
-    arg0->x10 = 0xB03DC00000008001ULL;
-    arg0->x18 = 0x0412412412EEULL;
-    arg0->x28 = 6;
-    arg0->x38 = 8;
+    /* 0x38 */ s64 clamp_reg;
+} TriangleNormalTags;
+static void InitTriangleNormal(TriangleNormalTags *arg0) {
+    arg0->dma_tag = 0x2000000C;
+    arg0->vif_code0 = 0;
+    arg0->vif_code1 = 0x5000000C;
+    arg0->gif_tag = 0xB03DC00000008001ULL;
+    arg0->gif_regs = 0x0412412412EEULL;
+    arg0->tex0_reg = 6;
+    arg0->clamp_reg = 8;
 }
 
 static void InitTriangleNormalEnviron(u64 *p) {

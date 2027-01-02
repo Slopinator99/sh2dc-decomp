@@ -5,6 +5,7 @@
 #include "types.h"
 #include "Effect2/hh_class_water_20.h"
 
+
 typedef int u128 __attribute__((mode(TI)));
 
 typedef struct {
@@ -49,7 +50,7 @@ u32 Water20_Object_Draw(HH_Object_Water_20 *pThis, u8 *pElement, f32 *Current_Po
 
     pPk = HH_Vif1Packet_Current_Get();
     pVertex = D_0039C720;
-    pStq = D_0039C710[pThis->x14[0]];
+    pStq = D_0039C710[pThis->Vertex_Kind];
     HH_ClassWrapper_WorldScreenMatrix_Get(lsm);
     HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(lwm);
     sceVu0ScaleVector(lwm[0], lwm[0], pThis->Scale);

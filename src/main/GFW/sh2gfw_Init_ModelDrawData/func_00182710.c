@@ -16,14 +16,6 @@ extern s32 D_0064FC68[];
 extern s32 D_0064FCE8[];
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x14];
-    /* 0x14 */ s32 x14;
-} Unk182710;
-typedef struct {
-    s8 p00[0x4];
-    /* 0x04 */ s32 x04;
-} Unk182710_2;
 void sh2gfw_SyncInit_ChacterModelData(void) {
     s32 temp_a1;
     s32 temp_a1_2;
@@ -33,8 +25,8 @@ void sh2gfw_SyncInit_ChacterModelData(void) {
     s32 var_s0;
     s32 var_s1;
     sh2gfw_ModelDraw_MAN *temp_s2;
-    Unk182710 *temp_v1;
-    Unk182710 *temp_v1_2;
+    sh2gfw_Model_Header *temp_v1;
+    sh2gfw_Model_Header *temp_v1_2;
 
     var_s1 = 0;
     var_s0 = 0;
@@ -44,15 +36,15 @@ void sh2gfw_SyncInit_ChacterModelData(void) {
         temp_a1 = D_0064FB68[var_s0];
         if (temp_a1 != -1) {
             fsSync(0, temp_a1);
-            temp_v1 = (Unk182710 *)temp_s2->pModel_Header;
-            temp_s2->sh_Model = (s8 *)temp_v1 + temp_v1->x14;
-            temp_s2->chara_id = ((Unk182710_2 *)temp_s2->pModel_Header)->x04;
+            temp_v1 = (sh2gfw_Model_Header *)temp_s2->pModel_Header;
+            temp_s2->sh_Model = (s8 *)temp_v1 + temp_v1->toModel_offset;
+            temp_s2->chara_id = ((sh2gfw_Model_Header *)temp_s2->pModel_Header)->chara_id;
             sh2gfw_init_CharaModel_TextureData(temp_s2);
             var_s1 += 1;
         } else if (*(s32 *)&temp_s2->Model_Head != 0) {
-            temp_v1_2 = (Unk182710 *)temp_s2->pModel_Header;
-            temp_s2->sh_Model = (s8 *)temp_v1_2 + temp_v1_2->x14;
-            temp_s2->chara_id = ((Unk182710_2 *)temp_s2->pModel_Header)->x04;
+            temp_v1_2 = (sh2gfw_Model_Header *)temp_s2->pModel_Header;
+            temp_s2->sh_Model = (s8 *)temp_v1_2 + temp_v1_2->toModel_offset;
+            temp_s2->chara_id = ((sh2gfw_Model_Header *)temp_s2->pModel_Header)->chara_id;
             sh2gfw_init_CharaModel_TextureData(temp_s2, temp_a1);
         }
         temp_a1_2 = D_0064FBE8[var_s0];

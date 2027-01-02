@@ -10,12 +10,12 @@ typedef struct HH_Object_Water_00 HH_Object_Water_00;
 
 struct HH_Object_Water_00 {
     /* 0x00 */ Object_DataBlock_Header Header;
-    /* 0x08 */ unsigned char Step;
-    /* 0x09 */ unsigned char Motion_Step;
-    /* 0x0C */ float Timer;
-    /* 0x10 */ unsigned int CurrentBuffer;
-    /* 0x14 */ Wave_Element Wave_Info[4];
-    /* 0x164 */ float Grid_Y_Value[2304][2];
-}; /* 0x4964 */
+    /* 0x10 */ unsigned char Step;
+    /* 0x11 */ unsigned char Motion_Step;
+    /* 0x14 */ float Timer;
+    /* 0x18 */ unsigned int CurrentBuffer;
+    /* 0x1C */ Wave_Element Wave_Info[4];
+    /* 0x16C */ float Grid_Y_Value[2304][2];
+}; /* 0x496C */
 
 #endif

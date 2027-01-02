@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 pad[0xE0A0]; u64 tex[0x40]; u64 clut; } Big;
@@ -10,17 +11,6 @@ void sh2gfw_Thr_d2TextureSend(s32, s32, s8 *, s8 *);
 u128 *texPacketGetGiftagAddr(s32, s32, s32);
 typedef struct { s8 pad[0x70]; s32 obj[1]; } Mo;
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x4];
-    /* 0x04 */ u32 x04;
-    s8 p08[0x28];
-    /* 0x30 */ s32 x30;
-    /* 0x34 */ s32 x34;
-    /* 0x38 */ s32 x38;
-    /* 0x3C */ s32 x3C;
-    s8 p40[0x24];
-    /* 0x64 */ u32 x64;
-} Unk12ADE0;
 void sh2_Model3UpdateTextures(Mo *m) {
     s32 n1;
     s32 *l1;
@@ -32,11 +22,11 @@ void sh2_Model3UpdateTextures(Mo *m) {
     u64 *t;
     s32 j;
 
-    n1 = ((Unk12ADE0 *)m)->x30;
-    l1 = (s32 *)((s8 *)m + ((Unk12ADE0 *)m)->x34);
-    n2 = ((Unk12ADE0 *)m)->x38;
-    l2 = (s32 *)((s8 *)m + ((Unk12ADE0 *)m)->x3C);
-    c = ((Unk12ADE0 *)m)->x04 < 3 || (((Unk12ADE0 *)m)->x64 & 0x40000000) != 0;
+    n1 = ((sh_Model *)m)->n_texture_blocks;
+    l1 = (s32 *)((s8 *)m + ((sh_Model *)m)->texture_blocks_offset);
+    n2 = ((sh_Model *)m)->n_text_poses;
+    l2 = (s32 *)((s8 *)m + ((sh_Model *)m)->text_poses_offset);
+    c = ((sh_Model *)m)->revision < 3 || (((sh_Model *)m)->flag & 0x40000000) != 0;
     if (c) {
         D_0046FE80->clut = sh2_SpecularMappingTEX0();
     }

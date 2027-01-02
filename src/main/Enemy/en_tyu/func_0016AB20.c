@@ -3,6 +3,7 @@
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
+#include "Enemy/en_tyu_local.h"
 
 typedef int u128 __attribute__((mode(TI)));
 s32 enCheckDamage(void *);
@@ -25,7 +26,6 @@ f32 shSinCosV_Scale(f32, f32, void *);
 f32 shRandF(void);
 extern int D_0058B2DC;
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 x0; f32 x4; s8 p8[8]; f32 x10[4]; f32 x20[4]; s8 x30[0x10]; } Hit;
 extern Hit D_0058B2F0;
 typedef struct { s8 p0[0x20]; float v20[1]; s8 p24[0x4]; f32 x28; s8 p2C[0x8]; f32 x34; s8 p38[0xA8]; f32 xE0; s8 pE4[0x4]; f32 xE8; } S1;
 typedef struct { s8 p0[0x2]; s8 x2; s8 x3; s8 x4; s8 p5[0xB]; s32 x10; s8 p14[0xC]; S1 *x20; float v24[1]; s8 p28[0x18]; u128 x40; s8 p50[0x4C]; f32 x9C; s8 pA0[0x20]; float xC0[8]; s32 xE0; } Arg0;

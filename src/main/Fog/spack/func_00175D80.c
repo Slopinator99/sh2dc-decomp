@@ -23,8 +23,8 @@ typedef int u128 __attribute__((mode(TI)));
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x2];
-    /* 0x02 */ s16 x02;
-} Unk175D80;
+    /* 0x02 */ s16 id;
+} SpkTag;
 s32 **spkInit(void) {
     u128 sp10;
     u128 *var_v1_2;
@@ -48,7 +48,7 @@ s32 **spkInit(void) {
         var_a0 += 1;
     }
     D_0064D7EC = var_a0;
-    ((Unk175D80 *)(&sp10))->x02 = 0x1000;
+    ((SpkTag *)(&sp10))->id = 0x1000;
     var_v1_2 = (u128 *)D_0064D808;
     var_a0_2 = 0;
     while (var_a0_2 < 0x20) {

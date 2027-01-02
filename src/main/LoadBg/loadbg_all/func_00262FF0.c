@@ -1,13 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "LoadBg/loadbg_all_local.h"
 
-typedef struct {
-    s32 key;
-    s32 a3;
-    s32 a4;
-    s32 pad;
-    f32 f;
-} Bg2x2Req;
 extern Bg2x2Req D_0120DF70[];
 extern Bg2x2Req *D_0120E010[];
 

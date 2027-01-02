@@ -1,14 +1,15 @@
 /* audioDecReset (src/movie/pss_audiodec.c, beta debug symbols, exact) */
+#include "movie/pss.h"
 int audioDecPause();
 
 void audioDecReset(int a0) {
     audioDecPause();
-    *(int *)(a0 + 0) = 0;
-    *(int *)(a0 + 44) = 0;
-    *(int *)(a0 + 52) = 0;
-    *(int *)(a0 + 56) = 0;
-    *(int *)(a0 + 64) = 0;
-    *(int *)(a0 + 84) = 0;
-    *(int *)(a0 + 76) = 0;
-    *(int *)(a0 + 80) = 0;
+    ((AudioDec *)a0)->state = 0;
+    ((AudioDec *)a0)->hdrCount = 0;
+    ((AudioDec *)a0)->put = 0;
+    ((AudioDec *)a0)->count = 0;
+    ((AudioDec *)a0)->totalBytes = 0;
+    ((AudioDec *)a0)->totalBytesSent = 0;
+    ((AudioDec *)a0)->iopLastPos = 0;
+    ((AudioDec *)a0)->iopPausePos = 0;
 }

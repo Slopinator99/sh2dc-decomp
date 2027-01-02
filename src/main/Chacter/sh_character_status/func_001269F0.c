@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sub_character.h"
 
 #define NULL ((void *)0)
 
@@ -10,12 +11,6 @@ extern Ent D_00406790[];
 extern s8 D_00406794[];
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x10];
-    /* 0x10 */ s16 x10;
-    s8 p12[0x15E];
-    /* 0x170 */ s32 x170;
-} Unk1269F0;
 s8 *shBattleGetNearDeadlyTargetEnemy(s8 *self) {
     s32 res[16];
     s32 i;
@@ -28,16 +23,16 @@ s8 *shBattleGetNearDeadlyTargetEnemy(s8 *self) {
     for (i = 0; i < 0x14 - D_00406690; i++) {
         o = i * 12;
         e = (Ent *)((s8 *)D_00406790 + o);
-        if ((((Unk1269F0 *)e->chr)->x10 >> 8) != 2) {
+        if ((((SubCharacter *)e->chr)->kind >> 8) != 2) {
             continue;
         }
         if (!(e->fl & 3)) {
             continue;
         }
-        if (((Unk1269F0 *)e->chr)->x170 & 2) {
+        if (((SubCharacter *)e->chr)->battle.status & 2) {
             continue;
         }
-        if (!(((Unk1269F0 *)e->chr)->x170 & 4)) {
+        if (!(((SubCharacter *)e->chr)->battle.status & 4)) {
             continue;
         }
         targetCheckWall(res, self, i, 0);

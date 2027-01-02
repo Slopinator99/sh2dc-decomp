@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
 int sh2gfw_Check_ClipOKChar(void *sp) {
-    s16 id = *(s16 *)((s8 *)sp + 0x10);
+    s16 id = ((SubCharacter *)sp)->kind;
     int r;
 
     switch (id) {

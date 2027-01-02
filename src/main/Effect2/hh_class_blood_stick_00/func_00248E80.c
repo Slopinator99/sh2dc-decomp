@@ -1,16 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "Effect2/hh_class_blood_stick_00.h"
 
-typedef struct {
-    unsigned int Enable;
-    void *pNext;
-    unsigned int pad[2];
-    unsigned short Step;
-    unsigned short pad12;
-    f32 Timer;
-    signed char pad18;
-    signed char Count;
-} HH_Object_Blood_Stick_00;
 
 void BloodStick00_Object_Initialize(void);
 void Object_Manager(void);
@@ -27,7 +18,7 @@ unsigned int HH_Class_Blood_Stick_00(void *pBlock) {
     case 1:
         Object_Manager();
         pThis->Timer += 0.033333335f;
-        if (pThis->Count <= 0) {
+        if (pThis->Leftover <= 0) {
             pThis->Step = 2;
         }
         if (pThis->Timer > 120.0f) {
@@ -36,7 +27,7 @@ unsigned int HH_Class_Blood_Stick_00(void *pBlock) {
         break;
     case 2:
     default:
-        pThis->Enable = 0;
+        pThis->Header.Enable = 0;
         result = 0;
         break;
     }

@@ -5,6 +5,7 @@
    retail versions. Fields xNN are fillers of ours. */
 
 typedef struct loadBgAll_2x2Block loadBgAll_2x2Block;
+typedef struct loadBgAll_2x2Info loadBgAll_2x2Info;
 
 struct loadBgAll_2x2Block {
     /* 0x00 */ int mid;
@@ -13,5 +14,10 @@ struct loadBgAll_2x2Block {
     /* 0x0C */ int slot;
     /* 0x10 */ float dist2;
 }; /* 0x14 */
+
+struct loadBgAll_2x2Info {
+    /* 0x00 */ loadBgAll_2x2Block block[8];
+    /* 0xA0 */ struct loadBgAll_2x2Block *sort[8];
+}; /* 0xC0 */
 
 #endif

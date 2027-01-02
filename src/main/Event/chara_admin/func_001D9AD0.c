@@ -2,32 +2,25 @@
 /* CharaAdminPlayableDisplay (src/Event/chara_admin.c, beta debug symbols, fill) */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
 #define NULL ((void *)0)
 s8 *shCharacter_Manage_GetCharacterList();
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x4];
-    /* 0x04 */ s32 x04;
-    s8 p08[0x8];
-    /* 0x10 */ s16 x10;
-    s8 p12[0x1CA];
-    /* 0x1DC */ s8 *x1DC;
-} Unk1D9AD0;
 void CharaAdminPlayableDisplay(s32 arg0) {
-    Unk1D9AD0 *p;
+    SubCharacter *p;
 
-    for (p = (Unk1D9AD0 *)shCharacter_Manage_GetCharacterList(); p != NULL; p = (Unk1D9AD0 *)p->x1DC) {
-        switch (p->x10) {
+    for (p = (SubCharacter *)shCharacter_Manage_GetCharacterList(); p != NULL; p = (SubCharacter *)(s8 *)p->next) {
+        switch (p->kind) {
         case 0x100:
         case 0x120:
         case 0x101:
         case 0x121:
             if (arg0 & 1) {
-                p->x04 |= 0x10;
+                p->status |= 0x10;
             } else {
-                p->x04 &= ~0x10;
+                p->status &= ~0x10;
             }
             break;
         case 0x105:
@@ -37,9 +30,9 @@ void CharaAdminPlayableDisplay(s32 arg0) {
         case 0x12E:
 #endif
             if (arg0 & 4) {
-                p->x04 |= 0x10;
+                p->status |= 0x10;
             } else {
-                p->x04 &= ~0x10;
+                p->status &= ~0x10;
             }
             break;
         case 0x801:
@@ -63,17 +56,17 @@ void CharaAdminPlayableDisplay(s32 arg0) {
         case 0x82A:
 #endif
             if (arg0 & 2) {
-                p->x04 |= 0x10;
+                p->status |= 0x10;
             } else {
-                p->x04 &= ~0x10;
+                p->status &= ~0x10;
             }
             break;
         case 0x808:
         case 0x828:
             if (arg0 & 8) {
-                p->x04 |= 0x10;
+                p->status |= 0x10;
             } else {
-                p->x04 &= ~0x10;
+                p->status &= ~0x10;
             }
             break;
         }

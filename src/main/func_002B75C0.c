@@ -15,11 +15,11 @@ typedef struct {
     /* 0x1D0 */ void *x1D0;
     s8 p1D4[0xC];
     /* 0x1E0 */ void *x1E0;
-} Unk2B75C0;
+} MpegDecodeState;
 typedef struct {
     s8 p00[0x28];
     /* 0x28 */ s32 x28;
-} Unk2B75C0_2;
+} MpegFrame;
 #define MPEG_CTX void
 #include "mpeg_2001.h"
 s32 mpegDecodePictureData();
@@ -29,28 +29,28 @@ s32 mpegDecodePicture(V2001(s32 *arg0, int no)) {
     s32 temp_v0;
     void *var_s1;
 
-    if ((V2001(((Unk2B75C0 *)arg0)->x174, mpeg_x174) == 3) && (V2001(((Unk2B75C0 *)arg0)->x120, mpeg_x120) != 0)) {
+    if ((V2001(((MpegDecodeState *)arg0)->x174, mpeg_x174) == 3) && (V2001(((MpegDecodeState *)arg0)->x120, mpeg_x120) != 0)) {
         mpegError(V2001(arg0 MPEG_COMMA, ) "odd number of field pictures");
-        V2001(((Unk2B75C0 *)arg0)->x120, mpeg_x120) = 0;
+        V2001(((MpegDecodeState *)arg0)->x120, mpeg_x120) = 0;
     }
-    switch (V2001(((Unk2B75C0 *)arg0)->x174, mpeg_x174)) {
+    switch (V2001(((MpegDecodeState *)arg0)->x174, mpeg_x174)) {
     case 3:
-        var_s1 = V2001(((Unk2B75C0 *)arg0)->x1C0, (void *)mpeg_x1C0);
+        var_s1 = V2001(((MpegDecodeState *)arg0)->x1C0, (void *)mpeg_x1C0);
         break;
     case 1:
-        var_s1 = V2001(((Unk2B75C0 *)arg0)->x1D0, (void *)mpeg_x1D0);
+        var_s1 = V2001(((MpegDecodeState *)arg0)->x1D0, (void *)mpeg_x1D0);
         break;
     case 2:
-        var_s1 = V2001(((Unk2B75C0 *)arg0)->x1E0, (void *)mpeg_x1E0);
+        var_s1 = V2001(((MpegDecodeState *)arg0)->x1E0, (void *)mpeg_x1E0);
         break;
     default:
-        var_s1 = V2001(((Unk2B75C0 *)arg0)->x1C0, (void *)mpeg_x1C0);
+        var_s1 = V2001(((MpegDecodeState *)arg0)->x1C0, (void *)mpeg_x1C0);
         mpegError(V2001(arg0 MPEG_COMMA, ) "unknown picture sutructure");
         break;
     }
     temp_v0 = mpegDecodePictureData(V2001(arg0, no));
     if (temp_v0 != 0) {
-        ((Unk2B75C0_2 *)var_s1)->x28 = 1;
+        ((MpegFrame *)var_s1)->x28 = 1;
     }
     return temp_v0;
 }

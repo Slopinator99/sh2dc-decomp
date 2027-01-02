@@ -4,6 +4,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
+#include "Chacter/sh_character_battle_local.h"
 
 s32 PlayerNowItemName(s32);
 u16 shCharacterAnimeFrameGet(void *);
@@ -30,7 +31,6 @@ extern s32 D_003C1380;
 extern s32 D_003C1381;
 extern s32 D_004065B0;
 extern s32 D_004065C0;
-typedef struct { s16 x0; s16 x2; void *x4; s8 p8[8]; f32 x10[4]; f32 x20[4]; s8 x30[0x20]; } Que __attribute__((aligned(16)));
 void shBattleAttackByHumanGunshotTypeB(SubCharacter *arg0, u16 arg1) {
     VuVec sp70;
     VuVec sp80;

@@ -10,11 +10,10 @@ typedef struct HH_Object_GlassPiece_00 HH_Object_GlassPiece_00;
 
 struct HH_Object_GlassPiece_00 {
     /* 0x00 */ Object_DataBlock_Header Header;
-    /* 0x08 */ unsigned int Step;
-    /* 0x0C */ unsigned int Vertex_Kind;
-    /* 0x10 */ unsigned int Texture_Kind;
-    /* 0x14 */ float Timer;
-    int x18[2];
+    /* 0x10 */ unsigned int Step;
+    /* 0x14 */ unsigned int Vertex_Kind;
+    /* 0x18 */ unsigned int Texture_Kind;
+    /* 0x1C */ float Timer;
     /* 0x20 */ float Verocity_0[4];
     /* 0x30 */ float Rotate[4];
 }; /* 0x40 */

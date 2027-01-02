@@ -2,6 +2,7 @@
 #include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
+#include "sub_character.h"
 #pragma global_optimizer off
 
 typedef int u128 __attribute__((mode(TI)));
@@ -17,8 +18,8 @@ void enTYUCtrlDown(En *dp) {
     switch (dp->sub) {
     case 0:
         if (enCheckSpray(dp)) {
-            *(s32 *)((s32)dp->scp + 0x16C) = 0;
-            *(s32 *)((s32)dp->scp + 0x164) = 0;
+            *(s32 *)&((SubCharacter *)dp->scp)->battle.hp_rate = 0;
+            *(s32 *)&((SubCharacter *)dp->scp)->battle.hp = 0;
         }
         if (enReduceHP(dp) <= 0.0f) {
             enTYUSetDownTime(dp);

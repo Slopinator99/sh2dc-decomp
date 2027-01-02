@@ -4,6 +4,7 @@
 #include "Effect2/hh_class_blood_04.h"
 #include "sh2_types.h"
 
+
 typedef int u128 __attribute__((mode(TI)));
 typedef f32 Mat[4][4]; void sceVu0CopyVector(f32 *, f32 *); void HH_ClassWrapper_WorldScreenMatrix_Get(Mat); void HH_ClassWrapper_AlwaysFront_WorldView_Matrix_Get(Mat); void sceVu0ScaleVector(f32 *, f32 *, f32); void sceVu0TransMatrix(Mat, Mat, f32 *); void sceVu0MulMatrix(Mat, Mat, Mat); void effectGetWorldScreenMatrixA(Mat); void HH_Vif1PacketBuffer_GifTag_Open(void); void HH_Vif1Packet_GeneralGifTag_GS_AD_Open(void); void sceVu0FTOI0Vector(s32 *, f32 *); void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *, f32 *, Mat, Mat, f32 *, s32); void HH_Vif1PacketBuffer_GifTag_Close(void); typedef struct { u128 *cur; } Pk; void sceVif1PkCloseGifTag(Pk *); Pk *HH_Vif1Packet_Current_Get(void); void sceVu0ClampVector(f32 *, f32 *, f32, f32);
 extern f32 (*D_003A84A0)[4]; extern u128 *D_003A8490[]; extern f32 *D_003A8500;
@@ -20,7 +21,7 @@ u32 Blood04_Draw(HH_Object_Blood_04 *o, ImpactQueue_Element *el, f32 *cp) {
     f32 base[4];
     pk = HH_Vif1Packet_Current_Get();
     vt = D_003A84A0;
-    st = D_003A8490[o->x14[0]];
+    st = D_003A8490[o->Vertex_Kind];
     {
         f32 * h1 = D_003A8500;
         sceVu0CopyVector(base, h1);

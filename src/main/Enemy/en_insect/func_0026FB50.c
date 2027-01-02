@@ -6,10 +6,10 @@ extern s32 D_00588F10;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
-    /* 0x00 */ s8 x00;
+    /* 0x00 */ s8 kind;
     s8 p01[0x1];
-    /* 0x02 */ s8 x02;
-} Unk26FB50;
+    /* 0x02 */ s8 step;
+} EnemyHead;
 void enKillAllInsect(void) {
     s8 *var_a1;
     s32 var_a2;
@@ -19,9 +19,9 @@ void enKillAllInsect(void) {
     var_a3 = 0;
     var_a2 = 0;
     while (var_a2 < 0x20) {
-        if (((Unk26FB50 *)var_a1)->x00 == 0xF) {
-            ((Unk26FB50 *)var_a1)->x00 = 0;
-            if (((Unk26FB50 *)var_a1)->x02 != 4) {
+        if (((EnemyHead *)var_a1)->kind == 0xF) {
+            ((EnemyHead *)var_a1)->kind = 0;
+            if (((EnemyHead *)var_a1)->step != 4) {
                 var_a3 = 1;
             }
         }

@@ -2,6 +2,7 @@
 /* RODATA: 0x3C2220 */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4;
@@ -25,7 +26,7 @@ typedef struct { s8 p0[0x10]; s16 kind; } Ob; typedef struct { s32 type; s32 p4[
 #define SPE { f32 c = 750.0f; f32 d = 750.0f; f32 a = 200.0f; f32 b = 850.0f; enSetNewSize(dp, a, b, c, d); }
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
 static inline s32 full(Sc *s) {
-    s32 r = *(f32 *)((s32)s + 0x164) == *(f32 *)((s32)s + 0x168);
+    s32 r = ((SubCharacter *)s)->battle.hp == ((SubCharacter *)s)->battle.hp_max;
 
     return r;
 }

@@ -2,13 +2,13 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "sound/sh_sound_local.h"
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
 
 s32 dbFlag();
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 w[4]; } __attribute__((aligned(16))) V16;
 typedef struct { s32 id; s8 pad[0xC]; V16 v; f32 f; s8 pad3[0xC]; } S30;
 extern S30 D_010F18F0[];
 extern struct { f32 f; s8 pad[0x2C]; } D_010F1910[];

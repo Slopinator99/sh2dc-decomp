@@ -2,6 +2,7 @@
 #include "types.h"
 #include "jp_as_eu.h"
 #include "version.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4;
@@ -33,7 +34,7 @@ void enEDBInitData(En *dp) {
     mode = enGetMode();
     enemySetTargetHuman(dp, dp->u1 = 1);
     XDC = 6;
-    switch (*(s32 *)((s32)dp->scp + 0x100)) {
+    switch (((SubCharacter *)dp->scp)->en_first_status) {
     case 6:
         ST(4, 0)
         dp->u4 = 1;

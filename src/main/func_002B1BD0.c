@@ -9,10 +9,10 @@ extern s32 kernelFindWord;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
-    /* 0x00 */ s32 x00;
-    /* 0x04 */ s32 x04;
-} Unk2B1BD0;
+    /* 0x00 */ s32 word0;
+    /* 0x04 */ s32 word1;
+} SyscallWords;
 s32 kernelFindSyscallTable(void) {
-    findWordSetSyscall(((Unk2B1BD0 *)(&D_003B18A8))->x00, ((Unk2B1BD0 *)(&D_003B18A8))->x04);
+    findWordSetSyscall(((SyscallWords *)(&D_003B18A8))->word0, ((SyscallWords *)(&D_003B18A8))->word1);
     return kernelCallFindWord(&kernelFindWord) - 0x20C;
 }

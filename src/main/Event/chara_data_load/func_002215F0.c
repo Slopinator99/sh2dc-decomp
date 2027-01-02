@@ -1,11 +1,7 @@
+#include "Event/chara_data_load_local.h"
 /* CFLAGS: -O2,p */
 /* charaDataRead: a name of ours, the original name is not known */
 /* chara_data_load.c: load a file into the page area and register it */
-typedef struct {
-    char *addr;     /* 0x0 */
-    int size;       /* 0x4 */
-    int flag;       /* 0x8 */
-} LoadSlot;
 int FcGetFileSize(int file);            /* FcGetFileSize */
 char *charaDataAlloc(int size);
 void CharaDeleteNoUseOne(void);

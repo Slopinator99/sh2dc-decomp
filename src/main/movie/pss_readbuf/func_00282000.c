@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-typedef struct { unsigned char data[0x50000]; int put; int count; int size; } ReadBuf;
+#include "movie/pss.h"
 int readBufEndGet(ReadBuf *b, int size)
 {
     int size_ok = (size < b->count) ? size : b->count;

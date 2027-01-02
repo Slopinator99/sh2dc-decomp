@@ -1,19 +1,7 @@
 #include "types.h"
 #include "version.h"
+#include "MC/mc_local.h"
 
-typedef struct {
-    u8 b0;
-    u8 b1;
-    u8 pad2[3];
-    u8 flags;     /* 0x05 */
-    u8 pad6[V2001(0x16, 0xE)];
-} McEntry;        /* 0x1C */
-typedef struct {
-    u8 pad0[V2001(0x2B50B, 0x1FB6B)];
-    s8 port;      /* 0x2B50B */
-    u8 pad1[0x2BA30 - 0x2B50C];
-    McEntry *cur; /* 0x2BA30 */
-} MCWork;
 extern MCWork *D_011F3300;
 extern s32 D_011F3310;
 void mcPushJob(s32, s32, s32);

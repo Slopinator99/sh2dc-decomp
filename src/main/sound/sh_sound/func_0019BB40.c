@@ -27,20 +27,20 @@ s32 BgmPageSet(void) {
     if (r > 3) {
         return r;
     }
-    for (p = shCharacter_Manage_GetCharacterList(); p != NULL; p = *(s8 **)(p + 0x1DC)) {
-        if ((*(s16 *)(p + 0x10) >> 8) != 2) {
+    for (p = shCharacter_Manage_GetCharacterList(); p != NULL; p = ((s8 *)((SubCharacter *)p)->next)) {
+        if ((((SubCharacter *)p)->kind >> 8) != 2) {
             continue;
         }
-        f = *(u32 *)(p + 0x170);
+        f = ((SubCharacter *)p)->battle.status;
         if (((f >> 10) & 1) == 0) {
             continue;
         }
         if ((f >> 1) & 1) {
             continue;
         }
-        dx = *(f32 *)(p + 0x20) - D_003FF780->pos.x;
+        dx = ((SubCharacter *)p)->pos.x - D_003FF780->pos.x;
         dx = dx * dx;
-        dz = *(f32 *)(p + 0x28) - D_003FF780->pos.z;
+        dz = ((SubCharacter *)p)->pos.z - D_003FF780->pos.z;
         dz = dz * dz;
         if (dx + dz < 3.6e7f) {
             break;

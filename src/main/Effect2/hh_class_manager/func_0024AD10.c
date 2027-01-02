@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* ImpactManager (src/Effect2/hh_class_manager.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef struct { __int128 v[3]; } Opt;
 
@@ -12,9 +13,6 @@ typedef struct {
     Opt Option;
 } Elem;
 
-typedef struct {
-    Elem Element;
-} Inst;
 
 typedef struct {
     char pad0[0xC];
@@ -31,7 +29,7 @@ typedef struct {
 } Mgr;
 
 int func_0024B0E0(int *q, Elem *e);
-Inst *Instance_Search_from_InstanceHandle(Mgr *m, u32 h);
+Object_Instance *Instance_Search_from_InstanceHandle(Mgr *m, u32 h);
 int FreeInstance_Stack_FreeCheck(int *a0);
 int FreeDataBlock_Stack_FreeCheck(char *a0);
 int Exception_Handling_Instance_Create(Mgr *m, int one, u32 idx);
@@ -41,7 +39,7 @@ int ImpactManager(Mgr *m) {
     int r = 0;
     int *st = &m->stack;
     Elem e;
-    Inst *p;
+    Object_Instance *p;
     int a;
     int b;
 
@@ -51,7 +49,7 @@ int ImpactManager(Mgr *m) {
         }
         if (e.hInstance != 0) {
             if ((p = Instance_Search_from_InstanceHandle(m, e.hInstance)) != 0) {
-                p->Element.Option = e.Option;
+                (*(Opt *)&p->Element.Option) = e.Option;
                 r = 1;
             }
         } else {

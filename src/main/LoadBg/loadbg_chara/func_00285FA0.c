@@ -1,14 +1,11 @@
 /* CFLAGS: -O2,p */
 /* LoadBgCharaIsMapEdge (src/LoadBg/loadbg_chara.c, beta debug symbols, align) */
 #include "types.h"
+#include "sub_character.h"
 
-typedef struct {
-    char x0[0x20];
-    f32 x20, x24, x28;
-} Unk003FF780;
 
 extern f32 fabsf(f32); /* fabsf */
-extern Unk003FF780 *D_003FF780;
+extern SubCharacter *D_003FF780;
 
 /* truncation in the source register, which the compiler's own conversion does not do */
 static inline s32 ftoi(register f32 f) {
@@ -27,8 +24,8 @@ s32 LoadBgCharaIsMapEdge(void) {
     s32 ix;
     s32 iz;
 
-    x = D_003FF780->x20;
-    z = D_003FF780->x28;
+    x = D_003FF780->pos.x;
+    z = D_003FF780->pos.z;
     x = fabsf(x);
     z = fabsf(z);
     ix = ftoi(x);

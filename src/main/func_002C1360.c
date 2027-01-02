@@ -1,63 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
 /* __unpack_f: a name of ours, the original name is not known */
 #include "types.h"
+#include "libgcc/fp_bit_f.h"
 
-#define NO_DENORMALS
-#define V_QNAN1
 /* gcc 2.9 libgcc fp-bit.c, single precision (FLOAT), NO_DENORMALS */
-#define FLOAT
-typedef u32 USItype;
-typedef s32 SItype;
-typedef u64 UDItype;
-typedef s64 DItype;
-typedef USItype fractype;
-typedef u16 halffractype;
-typedef f32 FLO_type;
-typedef f32 SFtype;
-typedef f64 DFtype;
-typedef s32 CMPtype;
-#define NGARDS 7L
-#define FRACBITS 23
-#define EXPBITS 8
-#define EXPBIAS 127
-#define EXPMAX (0xff)
-#define IMPLICIT_1 ((fractype)1 << (FRACBITS + NGARDS))
-#define QUIET_NAN 0x100000L
-#define FRAC_NBITS 32
-#define GARDMASK 0x7f
-#define GARDMSB 0x40
-#define GARDROUND 0x3f
-#define IMPLICIT_2 ((fractype)1 << (FRACBITS + 1 + NGARDS))
-#define NORMAL_EXPMIN (-(EXPBIAS)+1)
-#define FRACHIGH 0x80000000L
-#define F_D_BITOFF (52+8-(23+7))
-#define MAX_SI_INT ((SItype) ((unsigned) (~0)>>1))
-#define MAX_USI_INT ((USItype) ~0)
-typedef SItype intfrac;
-#define LSHIFT(a) { a = (a & 1) | (a >> 1); }
-typedef enum { CLASS_SNAN, CLASS_QNAN, CLASS_ZERO, CLASS_NUMBER, CLASS_INFINITY } fp_class_type;
-typedef struct
-{
-  fp_class_type class;
-  unsigned int sign;
-  int normal_exp;
-  union
-    {
-      fractype ll;
-      halffractype l[2];
-    } fraction;
-} fp_number_type;
 /* older fp-bit.c: the union carries the bitfield view, used by pack/unpack */
-typedef union
-{
-  FLO_type value;
-#ifdef V_RAW
-  fractype value_raw;
-#endif
-  struct { fractype fraction:FRACBITS __attribute__ ((packed)); unsigned int exp:EXPBITS __attribute__ ((packed)); unsigned int sign:1 __attribute__ ((packed)); } bits;
-} FLO_union_type;
-typedef FLO_union_type FLO_union_bits;
-#define INLINE __inline__
 INLINE static int isnan (fp_number_type * x) { return x->class == CLASS_SNAN || x->class == CLASS_QNAN; }
 INLINE static int isinf (fp_number_type * x) { return x->class == CLASS_INFINITY; }
 INLINE static int iszero (fp_number_type * x) { return x->class == CLASS_ZERO; }
@@ -68,10 +15,6 @@ FLO_type __pack_f(fp_number_type *src);                            /* __pack_f *
 fp_number_type *_fpadd_parts_f(fp_number_type *, fp_number_type *, fp_number_type *); /* _fpadd_parts */
 CMPtype __fpcmp_parts_f(fp_number_type *a, fp_number_type *b);            /* __fpcmp_parts_f */
 DFtype __make_dp(fp_class_type class, unsigned int sign, int exp, UDItype frac); /* __make_dp */
-#define unpack_d __unpack_f
-#define pack_d __pack_f
-#define _fpadd_parts _fpadd_parts_f
-#define __fpcmp_parts __fpcmp_parts_f
 /* fp-bit.c unpack_d */
 void __unpack_f(FLO_union_type * src, fp_number_type * dst)
 {

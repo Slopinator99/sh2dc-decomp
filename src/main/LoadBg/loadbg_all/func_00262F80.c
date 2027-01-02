@@ -1,14 +1,8 @@
 /* CFLAGS: -O2,p */
 /* loadBgAll_Set2x2Block (src/LoadBg/loadbg_all.c, beta debug symbols, exact) */
 #include "types.h"
+#include "LoadBg/loadbg_all_local.h"
 
-typedef struct {
-    s32 key;
-    s32 a3;
-    s32 a4;
-    s32 pad;
-    f32 f;
-} Bg2x2Req;
 extern Bg2x2Req D_0120DF70[];
 
 static void loadBgAll_Set2x2Block(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0) {

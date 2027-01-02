@@ -1,8 +1,6 @@
+#include "Effect2/hh_class_glass_piece_00_local.h"
 /* CFLAGS: -O2,p */
 /* HH_Class_GlassPiece_00 (src/Effect2/hh_class_glass_piece_00.c, beta debug symbols) */
-typedef struct {
-    float v[4];
-} __attribute__((aligned(16))) Vec4;
 typedef struct {
     int enable;         /* 0x00 */
     char pad04[0xC];

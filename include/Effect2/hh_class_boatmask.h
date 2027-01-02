@@ -10,9 +10,9 @@ typedef struct HH_Object_Boat_Mask HH_Object_Boat_Mask;
 
 struct HH_Object_Boat_Mask {
     /* 0x00 */ Object_DataBlock_Header Header;
-    /* 0x08 */ float Timer;
-    /* 0x0C */ unsigned short Step;
-    /* 0x0E */ unsigned short Vertex_Kind;
-}; /* 0x10 */
+    /* 0x10 */ float Timer;
+    /* 0x14 */ unsigned short Step;
+    /* 0x16 */ unsigned short Vertex_Kind;
+}; /* 0x18 */
 
 #endif

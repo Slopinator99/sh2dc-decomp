@@ -3,6 +3,7 @@
 #include "types.h"
 #include "Effect2/hh_class_glass_piece_00.h"
 
+
 void sceVu0ApplyMatrix(s32, f32 *, f32 *);
 void sceVu0UnitMatrix(f32 *);
 

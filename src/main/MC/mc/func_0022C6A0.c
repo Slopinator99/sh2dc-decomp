@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "MC/mc_local.h"
 /* mcJobDeleteDir (src/MC/mc.c, beta debug symbols) */
 typedef struct {
     char pad00[0x20];
@@ -25,15 +26,6 @@ typedef struct {
     char pad2B504[0x2B9D4 - 0x2B504];
     char path[2];             /* 0x2B9D4 */
 } McWork;
-typedef struct {
-    int flag;                 /* 0x011F3310 */
-    signed char pad4;
-    signed char slot;         /* 0x011F3315 */
-    signed char dir;          /* 0x011F3316 */
-    signed char file;         /* 0x011F3317 */
-    int x8;                   /* 0x011F3318 */
-    int fd;                   /* 0x011F331C */
-} McCtl;
 extern McWork *D_011F3300;
 extern McCtl D_011F3310;
      /* "*" */

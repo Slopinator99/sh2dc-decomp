@@ -1,4 +1,5 @@
 /* shCharacterAnimeSpeedGet_ (src/Chacter/m3_sc.c, beta debug symbols, exact) */
+#include "sh2_types.h"
 short shCharacterAnimeSpeedGet_(char *a0, int a1) {
     char *p;
 
@@ -11,5 +12,5 @@ short shCharacterAnimeSpeedGet_(char *a0, int a1) {
         p = a0 + 0x1F0;
         break;
     }
-    return *(short *)(p + 0x28);
+    return ((shAnime3d *)p)->total_speed.x;
 }

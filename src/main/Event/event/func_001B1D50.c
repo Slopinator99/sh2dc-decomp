@@ -61,18 +61,18 @@ static s32 EventListElement(s8 *arg0, u32 arg1) {
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0xC];
-    /* 0x0C */ u32 x0C;
-} Unk1B1D50;
-static s32 ItemListElement(Unk1B1D50 *arg0, s32 arg1) {
+    /* 0x0C */ u32 st;
+} ItemListEntry;
+static s32 ItemListElement(ItemListEntry *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
-        return (arg0->x0C >> 0x1D) & 7;
+        return (arg0->st >> 0x1D) & 7;
     case 1:
-        return (arg0->x0C >> 0x1A) & 7;
+        return (arg0->st >> 0x1A) & 7;
     case 2:
-        return (arg0->x0C >> 0x14) & 0x1F;
+        return (arg0->st >> 0x14) & 0x1F;
     case 3:
-        return arg0->x0C & 0x3FFF;
+        return arg0->st & 0x3FFF;
     default:
         return 0;
     }
@@ -270,8 +270,8 @@ s32 EventExecItem(void) {
         break;
     case 1:
         e = stage[3] + ((D_011376E0 - 0x400) * 0x10);
-        a = ItemListElement((Unk1B1D50 *)e, 0);
-        D_011377B0[(ItemListElement((Unk1B1D50 *)e, 3) + 1) >> 5] |= 1 << ((ItemListElement((Unk1B1D50 *)e, 3) + 1) & 0x1F);
+        a = ItemListElement((ItemListEntry *)e, 0);
+        D_011377B0[(ItemListElement((ItemListEntry *)e, 3) + 1) >> 5] |= 1 << ((ItemListElement((ItemListEntry *)e, 3) + 1) & 0x1F);
         ItemGet(D_002E2E90[a].a);
         fontMessageNum(&D_011D1E80, D_002E2E90[a].b);
         SeCall(0x2B21, 1.0f, 0);
@@ -283,7 +283,7 @@ s32 EventExecItem(void) {
         e = stage[3] + ((D_011376E0 - 0x400) * 0x10);
         if ((fontGetStatus() == -2) || (D_01137710 != 0)) {
             fontClear();
-            shCharacter_Manage_Delete(0, D_002E2E90[ItemListElement((Unk1B1D50 *)e, 0)].c, ItemListElement((Unk1B1D50 *)e, 3));
+            shCharacter_Manage_Delete(0, D_002E2E90[ItemListElement((ItemListEntry *)e, 0)].c, ItemListElement((ItemListEntry *)e, 3));
             D_01137728 = 6;
             D_01137720 = 0;
             ev_s_step = 0;

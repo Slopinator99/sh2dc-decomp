@@ -1,4 +1,5 @@
 /* shCharacterDelete (src/Chacter/m3_sc.c, beta debug symbols, fill) */
+#include "sub_character.h"
 extern int D_00406598;
 extern char D_0040659C;
 int AddFreeList();
@@ -36,12 +37,12 @@ void shCharacterDelete(int a0) {
 L0011F914:
     t2 = *(int *)(s0 + 808);
     if (t2 != 0) goto L0011F940;
-    t3 = *(short *)(s0 + 16);
+    t3 = ((SubCharacter *)s0)->kind;
     c2 = shCharacterGetSkeltonNum(t3);
     c3 = clusterAddCount(c2);
     goto L0011F94C;
 L0011F940:
-    t4 = *(int *)(s0 + 160);
+    t4 = ((int)((SubCharacter *)s0)->sk_top);
     c4 = clusterFreeList(t4);
 L0011F94C:
     *(int *)(s0 + 640) = 0;
@@ -52,13 +53,13 @@ L0011F94C:
     t7 = *(int *)(s0);
     c6 = ClusterAnimeDelete(t6, t7);
     c7 = shCharacterCutList(s0);
-    *(short *)(s0 + 16) = 0;
-    *(short *)(s0 + 18) = 0;
-    *(int *)(s0 + 160) = 0;
-    *(int *)(s0 + 472) = 0;
-    *(int *)(s0 + 476) = 0;
-    *(int *)(s0 + 464) = 0;
-    *(int *)(s0 + 484) = 0;
+    ((SubCharacter *)s0)->kind = 0;
+    ((SubCharacter *)s0)->id = 0;
+    *(int *)&((SubCharacter *)s0)->sk_top = 0;
+    *(int *)&((SubCharacter *)s0)->pre = 0;
+    *(int *)&((SubCharacter *)s0)->next = 0;
+    *(int *)&((SubCharacter *)s0)->function = 0;
+    *(int *)&((SubCharacter *)s0)->enemy_p = 0;
     c8 = AddFreeList();
     t8 = D_0040659C;
     D_0040659C = (t8 + -1);

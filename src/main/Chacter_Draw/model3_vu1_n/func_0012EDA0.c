@@ -18,20 +18,20 @@ extern s32 D_00453808;
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0xC];
-    /* 0x0C */ s32 x0C;
+    /* 0x0C */ s32 one0;
     s8 p10[0xC];
-    /* 0x1C */ s32 x1C;
+    /* 0x1C */ s32 one1;
     s8 p20[0x8];
-    /* 0x28 */ f32 x28;
-    /* 0x2C */ f32 x2C;
-} Unk12EDA0;
+    /* 0x28 */ f32 phong_param_a;
+    /* 0x2C */ f32 phong_param_b;
+} Vu1LightPacket;
 void modelSendVu1Lights(Part *arg0, s32 arg1) {
     f32 scale;
     s32 *kind;
     s32 n;
     s32 m;
     s32 i;
-    Unk12EDA0 *q;
+    Vu1LightPacket *q;
     s32 a;
     s32 c;
 
@@ -66,13 +66,13 @@ void modelSendVu1Lights(Part *arg0, s32 arg1) {
     sceVif1PkCnt(arg1, 0);
     sceVif1PkAddCode(arg1, 0x01000101);
     sceVif1PkAddCode(arg1, (D_00453808 + 0xA) | 0x6C030000);
-    q = (Unk12EDA0 *)sceVif1PkReserve(arg1, 0xC);
+    q = (Vu1LightPacket *)sceVif1PkReserve(arg1, 0xC);
     sceVu0CopyVector(q, (s8 *)arg0 + 0x60);
-    q->x0C = 0x3F800000;
+    q->one0 = 0x3F800000;
     sceVu0CopyVector((s8 *)q + 0x10, (s8 *)arg0 + 0x70);
-    q->x1C = 0x3F800000;
-    q->x28 = arg0->phong_param_a * scale;
-    q->x2C = arg0->phong_param_b * scale;
+    q->one1 = 0x3F800000;
+    q->phong_param_a = arg0->phong_param_a * scale;
+    q->phong_param_b = arg0->phong_param_b * scale;
     sceVif1PkAddCode(arg1, D_00453808 | 0x04000000);
     sceVif1PkAddCode(arg1, 0x1400000E);
     D_00453808 ^= 0x200;

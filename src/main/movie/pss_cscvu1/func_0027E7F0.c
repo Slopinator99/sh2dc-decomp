@@ -1,8 +1,7 @@
+#include "movie/pss_cscvu1_local.h"
 /* CFLAGS: -O2,p */
 /* cscVu1SetTag_frfl (src/movie/pss_cscvu1.c, beta debug symbols, exact) */
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { unsigned char y[16][16]; unsigned char cb[8][8]; unsigned char cr[8][8]; } Img;
-typedef struct { int pad[8]; } Pkt __attribute__((aligned(16)));
 extern int D_002CCB00[];
 extern unsigned int vu1_base_adr[];
 void sceVif1PkInit(Pkt *, unsigned int *);

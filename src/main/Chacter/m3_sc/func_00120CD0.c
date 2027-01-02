@@ -1,4 +1,5 @@
 /* shCharacterAnimeCounterGet_ (src/Chacter/m3_sc.c, beta debug symbols, exact) */
+#include "sh2_types.h"
 int shCharacterAnimeCounterGet_(char *a0, int a1) {
     char *p;
 
@@ -11,5 +12,5 @@ int shCharacterAnimeCounterGet_(char *a0, int a1) {
         p = a0 + 0x1F0;
         break;
     }
-    return *(int *)(p + 0x18);
+    return ((shAnime3d *)p)->total_count;
 }

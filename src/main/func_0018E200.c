@@ -10,14 +10,14 @@ s32 sceVu0CopyVector();
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
-    /* 0x00 */ f32 x00;
+    /* 0x00 */ f32 brightness;
     s8 p04[0x10];
-    /* 0x14 */ f32 x14;
-    /* 0x18 */ f32 x18;
+    /* 0x14 */ f32 dir_x;
+    /* 0x18 */ f32 dir_y;
     s8 p1C[0x8];
-    /* 0x24 */ f32 x24;
-    /* 0x28 */ f32 x28;
-} Unk18E200;
+    /* 0x24 */ f32 pos_x;
+    /* 0x28 */ f32 pos_y;
+} LensLight;
 void lensFlareGetLight(s32 arg0, s8 *arg1, s32 arg2) {
     f32 var_f0;
 
@@ -30,13 +30,13 @@ void lensFlareGetLight(s32 arg0, s8 *arg1, s32 arg2) {
     } else {
         sceVu0CopyVector(arg1 + 0x20, drawEnvGetParamD0());
         sceVu0CopyVector(arg1 + 0x10, drawEnvGetParamE0());
-        ((Unk18E200 *)arg1)->x24 = ((Unk18E200 *)arg1)->x24 + ((50.0f * ((Unk18E200 *)arg1)->x14) - 3.0f);
-        ((Unk18E200 *)arg1)->x28 = ((Unk18E200 *)arg1)->x28 + ((50.0f * ((Unk18E200 *)arg1)->x18) - 20.0f);
+        ((LensLight *)arg1)->pos_x = ((LensLight *)arg1)->pos_x + ((50.0f * ((LensLight *)arg1)->dir_x) - 3.0f);
+        ((LensLight *)arg1)->pos_y = ((LensLight *)arg1)->pos_y + ((50.0f * ((LensLight *)arg1)->dir_y) - 20.0f);
     }
     if (arg2 != 0) {
         var_f0 = 0.6f;
     } else {
         var_f0 = 1.0f;
     }
-    ((Unk18E200 *)arg1)->x00 = var_f0;
+    ((LensLight *)arg1)->brightness = var_f0;
 }

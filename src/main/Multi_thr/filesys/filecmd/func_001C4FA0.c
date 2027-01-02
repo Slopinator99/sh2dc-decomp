@@ -1,14 +1,8 @@
 /* ___fsSubCmdCdCommonFixFile (src/Multi_thr/filesys/filecmd.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { long long lo; long long hi; } Q128;
 typedef struct _anon_data_bg_0 _anon_data_bg_0;
-typedef struct fsCdFile fsCdFile;
-typedef union fsFile fsFile;
-typedef struct fsHdFile fsHdFile;
-typedef struct fsMgcFile fsMgcFile;
-typedef struct fsMgfFile fsMgfFile;
-typedef struct fsMgpFile fsMgpFile;
 struct _anon_data_bg_0
 {
 	struct
@@ -20,79 +14,7 @@ struct _anon_data_bg_0
 	int pad1;
 	int pad2;
 };
-struct fsCdFile
-{
-	struct
-	{
-		int type : 8;
-		int number : 24;
-	};
-	char* name;
-	int lsn;
-	int size;
-};
-struct fsMgpFile
-{
-	struct
-	{
-		int type : 8;
-		int padding : 24;
-	};
-	fsFile* file;
-	fsMgcFile* start;
-	fsMgcFile* end;
-};
-struct fsHdFile
-{
-	struct
-	{
-		int type : 8;
-		int padding : 24;
-	};
-	char* name;
-	int offset;
-	int size;
-};
-struct fsMgfFile
-{
-	struct
-	{
-		int type : 8;
-		int padding : 24;
-	};
-	fsFile* parent;
-	int offset;
-	int size;
-};
-struct fsMgcFile
-{
-	struct
-	{
-		int type : 8;
-		int padding : 24;
-	};
-	fsFile* parent;
-	char* start;
-	char* end;
-};
-union fsFile
-{
-	_anon_data_bg_0 check;
-	Q128 pack;
-	fsCdFile cd;
-	fsHdFile hd;
-	fsMgcFile mgc;
-	fsMgfFile mgf;
-	fsMgpFile mgp;
-};
 
-typedef struct {
-    u32 lsn;
-    u32 size;
-    char name[16];
-    u8 date[8];
-    u8 pad[12];
-} sceCdlFILE;
 
 extern fsFile *D_003CC700;
 extern s32 D_00366220;

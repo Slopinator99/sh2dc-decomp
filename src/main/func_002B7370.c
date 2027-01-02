@@ -7,9 +7,9 @@
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x840];
-    /* 0x840 */ s32 x840;
-    /* 0x844 */ s32 x844;
-} Unk2B7370;
+    /* 0x840 */ s32 load_intra;
+    /* 0x844 */ s32 load_non_intra;
+} MpegQuantState;
 #endif
 #define MPEG_CTX void
 #include "mpeg_2001.h"
@@ -28,7 +28,7 @@ void mpegQuantMatrixExtension(V2001(void *arg0, void)) {
     if ((mpeg_x840 = mpegGetBits(1)))
 #else
     temp_v0 = mpegGetBits(arg0, 1);
-    ((Unk2B7370 *)arg0)->x840 = temp_v0;
+    ((MpegQuantState *)arg0)->load_intra = temp_v0;
     if (temp_v0 != 0)
 #endif
     {
@@ -40,7 +40,7 @@ void mpegQuantMatrixExtension(V2001(void *arg0, void)) {
     if ((mpeg_x844 = mpegGetBits(1)))
 #else
     temp_v0_2 = mpegGetBits(arg0, 1);
-    ((Unk2B7370 *)arg0)->x844 = temp_v0_2;
+    ((MpegQuantState *)arg0)->load_non_intra = temp_v0_2;
     if (temp_v0_2 != 0)
 #endif
     {

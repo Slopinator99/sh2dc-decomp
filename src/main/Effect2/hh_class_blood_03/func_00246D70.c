@@ -5,6 +5,7 @@
 #include "sh2_types.h"
 #include "Chacter_Draw/clani.h"
 
+
 typedef struct {
     float v[4];
 } Vec4;
@@ -20,26 +21,26 @@ unsigned int HH_Class_Blood_03(void *pBlock, ImpactQueue_Element *a) {
     Vec4 v;
     Vec4 w;
 
-    switch ((*(int *)&pThis->Timer)) {
+    switch ((*(int *)(float *)&pThis->Step)) {
     case 0:
         Blood03_Object_Initialize();
-        (*(int *)&pThis->Timer)++;
+        (*(int *)(float *)&pThis->Step)++;
         break;
     case 1:
-        Blood03_CalcLocation((*(f32 *)&pThis->x14[1]), pThis, a, &v);
+        Blood03_CalcLocation((*(f32 *)(int *)&pThis->Timer), pThis, a, &v);
         Blood03_Object_Motion_00(pThis, a);
         if (pThis->Alpha <= 0.0f) {
             pThis->Alpha = 0.0f;
-            (*(int *)&pThis->Timer) = 3;
+            (*(int *)(float *)&pThis->Step) = 3;
         }
         if (v.v[1] + a->Option.Vector[0][1] > 0.0f) {
-            (*(int *)&pThis->Timer) = 3;
+            (*(int *)(float *)&pThis->Step) = 3;
         }
         Blood03_Object_Draw(pThis, a, &v);
-        (*(f32 *)&pThis->x14[1]) += 0.016666668f;
+        (*(f32 *)(int *)&pThis->Timer) += 0.016666668f;
         break;
     case 2:
-        Blood03_CalcLocation((*(f32 *)&pThis->x14[1]), pThis, a, &w);
+        Blood03_CalcLocation((*(f32 *)(int *)&pThis->Timer), pThis, a, &w);
         w.v[1] = -a->Option.Vector[0][1];
         Blood03_Object_Draw(pThis, a, &w);
         break;

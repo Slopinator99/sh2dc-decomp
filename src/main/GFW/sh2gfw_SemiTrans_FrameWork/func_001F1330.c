@@ -16,9 +16,9 @@ void Transfer_Vu0toSpr();
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x13];
-    /* 0x13 */ u8 x13;
-    /* 0x14 */ s32 x14;
-} Unk1F1330;
+    /* 0x13 */ u8 irq_id;
+    /* 0x14 */ s32 addr;
+} Vu0CalcTag;
 static s32 Kick_Vu0TransCalcPacket(void) {
     s32 temp_a1;
 
@@ -32,13 +32,13 @@ static s32 Kick_Vu0TransCalcPacket(void) {
     *(volatile s32 *)0x10008020 = 0;
     *(volatile s32 *)0x10008030 = temp_a1;
     D_011C16B8 = temp_a1 + 0x20;
-    (&D_011C16C4)[D_011C1530] = ((Unk1F1330 *)temp_a1)->x14;
+    (&D_011C16C4)[D_011C1530] = ((Vu0CalcTag *)temp_a1)->addr;
     do {
 
     } while (*(volatile s32 *)0x1000D400 & 0x100);
     *(volatile s32 *)0x10008000 = 0x145;
     D_011C1530 ^= 1;
-    return ((Unk1F1330 *)temp_a1)->x13 & 1;
+    return ((Vu0CalcTag *)temp_a1)->irq_id & 1;
 }
 
 void Exec_Calc_Sort(void *p) {

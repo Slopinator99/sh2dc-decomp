@@ -16,8 +16,8 @@ typedef struct {
     /* 0x05 */ u8 x05;
     /* 0x06 */ u8 x06;
     /* 0x07 */ u8 x07;
-} Unk2BD320;
-void scfClockBinToBcd(Unk2BD320 *arg0) {
+} CdClock;
+void scfClockBinToBcd(CdClock *arg0) {
     SCF_ASSERT(arg0, 321, scf_null)
     arg0->x07 = scfBinToBcd(arg0->x07);
     arg0->x06 = scfBinToBcd(arg0->x06);

@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u32 w[4]; u64 d[2]; u16 h[8]; u8 b[16]; } Qw __attribute__((aligned(16)));
-typedef union { u32 w[4]; u16 h[8]; u8 b[16]; } Gm;
 typedef struct { u32 w[4]; } Vh;
 typedef struct { u32 w[4]; } Gf;
-typedef struct { u8 p0[0x20]; Gm *geom[64]; s16 ofs[66][8]; u8 num, p541[3]; u8 vn[0x44C]; s32 x990; s32 p994[3]; Qw *x9A0; s32 p9A4[3]; s32 x9B0; } Bm;
+typedef struct { u8 p0[0x20]; sh2gfw_GIFTAG_HEAD *geom[64]; s16 ofs[66][8]; u8 num, p541[3]; u8 vn[0x44C]; s32 x990; s32 p994[3]; Qw *x9A0; s32 p9A4[3]; s32 x9B0; } Bm;
 typedef struct { u8 p[0xC0]; Qw m[1][3]; } Mx; typedef struct { u8 p[0x50]; Mx *x50; u8 p54[12]; } Am __attribute__((aligned(16)));
 extern s32 D_00E878E0, D_00E878E8;
-void PacketGIF_Pre(Mx *, Gm *, Qw **); s32 sh2gfw_set_VuSend(s32, Gm *, Vh *, s32 *, Qw **); s32 TransFormTileNo(u16); void sh2gfw_Geom_MakePacket(Vh *, Gf *, s32, s32, s32, Qw **); void PacketGIF_Post(Gm *, Qw **);
+void PacketGIF_Pre(Mx *, sh2gfw_GIFTAG_HEAD *, Qw **); s32 sh2gfw_set_VuSend(s32, sh2gfw_GIFTAG_HEAD *, Vh *, s32 *, Qw **); s32 TransFormTileNo(u16); void sh2gfw_Geom_MakePacket(Vh *, Gf *, s32, s32, s32, Qw **); void PacketGIF_Post(sh2gfw_GIFTAG_HEAD *, Qw **);
 s32 sh2gfw_packet_Poly_GlobalTexUsing(Bm *man, Am *am, Qw *b_p, Qw *g_p, s32 *pb, s32 *pl) {
     Qw *b_pack;
     Qw *g_pack;
@@ -20,7 +20,7 @@ s32 sh2gfw_packet_Poly_GlobalTexUsing(Bm *man, Am *am, Qw *b_p, Qw *g_p, s32 *pb
     u32 j;
     s32 ex;
     s32 ivv;
-    Gm *geom;
+    sh2gfw_GIFTAG_HEAD *geom;
     Vh *vu;
     Gf *gif;
 
@@ -32,9 +32,9 @@ s32 sh2gfw_packet_Poly_GlobalTexUsing(Bm *man, Am *am, Qw *b_p, Qw *g_p, s32 *pb
         ivv = -1;
         geom = man->geom[i];
         d_pt = (Qw *)geom;
-        if (geom->b[2] == 0) {
+        if (geom->trans_flg == 0) {
             b_pack->w[0] = 0x30000002;
-            b_pack->w[1] = (u32)am->x50->m[geom->h[4]];
+            b_pack->w[1] = (u32)am->x50->m[geom->id];
             b_pack->w[2] = 0x11000000;
             b_pack->w[3] = 0x50000002;
             b_pack++;

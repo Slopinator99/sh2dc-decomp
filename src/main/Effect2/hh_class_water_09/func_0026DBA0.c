@@ -3,28 +3,8 @@
 /* Object_Draw (src/Effect2/hh_class_water_09.c, beta debug symbols, exact) */
 /* DATA: 0x003A2500 */
 #include "types.h"
-
-typedef int u128 __attribute__((mode(TI)));
-#define NULL ((void *)0)
-
-typedef struct {
-    u32 *pCurrent;
-    void *pBase;
-    void *pDmaTag;
-    u32 *pVifCode;
-    u32 numlen;
-    u64 *pGifTag;
-    u32 pad12;
-    u32 pad13;
-} _anon0;
-
-typedef struct {
-    u8 Header[0x10];
-    u8 Step;
-    u8 Motion_Step;
-    f32 Timer;
-    f32 ST_Defference[4] __attribute__((aligned(16)));
-} HH_Object_Water_01;
+#include "Effect2/hh_class_water_01.h"
+#include "Effect2/hh_gcc_packet.h"
 
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void effectGetCameraDir();

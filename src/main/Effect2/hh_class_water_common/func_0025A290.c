@@ -1,5 +1,6 @@
 /* waveElementStore: a name of ours, the original name is not known */
 /* WaveElement_Addition with its static helpers (src/Effect2/hh_class_water_common.c) */
+#include "sh2_types.h"
 static char *WaveElement_Free_Search(char *a0, unsigned a1) {
     char *r = 0;
     unsigned i;
@@ -23,7 +24,7 @@ static char *WaveElement_Oldest_Search(char *a0, unsigned a1) {
     i = 0;
     while (i < a1) {
         char *p = a0 + i * 84;
-        if (*(int *)p != 0 && m < (g = *(float *)(p + 0x44))) {
+        if (*(int *)p != 0 && m < (g = ((Wave_Element *)p)->Timer)) {
             m = g;
             r = p;
         }

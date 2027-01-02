@@ -3,6 +3,7 @@
 #include "types.h"
 #include "saigo_as_e01.h"
 #include "version.h"
+#include "enemy_work.h"
 
 typedef struct {
     s8 pad0[0x10];
@@ -26,21 +27,15 @@ typedef union {
 void clCheckHitEyes(EyeHit2 *, void *, f32 *, f32 *, s32);
 extern EyeHit2 D_0058B2F0;
 
-typedef struct {
-    s8 pad0[0x10];
-    s32 flags;
-    s8 pad14[0xC];
-    s8 *model;
-} En2;
 
-f32 enCheckHitEyes2(En2 *e, register f32 *pa, register f32 *b) {
+f32 enCheckHitEyes2(EnLOCAL_DATA *e, register f32 *pa, register f32 *b) {
     register f32 *q;
     Chara *c;
     EyeHit2 *h;
     register f32 d;
 
     h = &D_0058B2F0;
-    clCheckHitEyes(h, e->model, pa, b, 1);
+    clCheckHitEyes(h, (s8 *)e->scp, pa, b, 1);
     if (h->c.hit == 0) {
         q = b;
         asm {
@@ -66,7 +61,7 @@ nop
     }
     if (h->c.hit == 3) {
         c = h->c.chr;
-        if (c->type < V2001S(0x12F, 0x12F, 0x12E) && !(e->flags & 0x200)) {
+        if (c->type < V2001S(0x12F, 0x12F, 0x12E) && !(e->flag & 0x200)) {
 #ifndef VERSION_2001
             asm {
                 addiu v0, c, 0x20

@@ -1,5 +1,6 @@
 /* lightSelectShadow: a name of ours, the original name is not known */
 #include "types.h"
+#include "sh2_types.h"
 
 
 float GetSF(unsigned short *a0);
@@ -2752,10 +2753,6 @@ s32 drawEnvIsForceShadowLight();
 extern s32 D_00451594;
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x18];
-    /* 0x18 */ f32 x18;
-} Unk1294B0;
 void lightSelectShadow(void) {
     s32 temp_s0;
 
@@ -2763,7 +2760,7 @@ void lightSelectShadow(void) {
     if (D_00451408 >= 2) {
         func_00131E30(*D_00451590);
         if ((D_0064FD90 == 0x10E) && (drawIsLightRoom() != 0)) {
-            drawMulColorScale(((Unk1294B0 *)*D_00451590)->x18);
+            drawMulColorScale(((Light *)*D_00451590)->inf_fac);
         }
         if (temp_s0 <= 0) {
             func_00131E30(D_00451594);
@@ -2773,7 +2770,7 @@ void lightSelectShadow(void) {
     } else if (temp_s0 <= 0) {
         func_00131E30(*D_00451590);
         if ((D_0064FD90 == 0x10E) && (drawIsLightRoom() != 0)) {
-            drawMulColorScale(((Unk1294B0 *)*D_00451590)->x18);
+            drawMulColorScale(((Light *)*D_00451590)->inf_fac);
         }
     } else {
         func_00131E30(0);

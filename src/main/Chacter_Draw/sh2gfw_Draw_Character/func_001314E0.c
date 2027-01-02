@@ -9,17 +9,17 @@ extern char Env_ctl[];
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x8];
-    /* 0x08 */ u32 x08;
-} Unk1314E0;
+    /* 0x08 */ u32 texnum;
+} TexHeader;
 void sh2gfw_SetNoise_CharaTexture(void) {
     u32 i;
-    Unk1314E0 *q;
+    TexHeader *q;
     s32 *p;
 
     p = sh2gfw_Get_pMD();
     if (p != NULL) {
-        q = (Unk1314E0 *)p[3];
-        for (i = 0; i < q->x08; i++) {
+        q = (TexHeader *)p[3];
+        for (i = 0; i < q->texnum; i++) {
             sh2gfw_Change_TexBody(p[i + 0x1F], Env_ctl);
         }
     }

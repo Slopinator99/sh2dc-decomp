@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* ApplyCluster (src/Chacter_Draw/model3_cluster_n.c, beta debug symbols, exact) */
 #include "types.h"
+#include "sce_types.h"
 
 
 extern s8 *D_00451868;
@@ -13,17 +14,13 @@ void sceDmaSendN(void *, s32, s32);
 s32 sceDmaSync(void *, s32, s32);
 void sceVu0AddVector(s8 *, s8 *, s32 *);
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x80];
-    /* 0x80 */ s32 x80;
-} Unk129E20;
 void ApplyCluster(s8 *m, s32 *h, f32 w) {
     s8 *buf;
     s32 n;
     s8 *src;
     s32 i;
     s32 c;
-    Unk129E20 *d;
+    sceDmaChan *d;
     u32 e;
     u32 q;
     s8 *a;
@@ -39,8 +36,8 @@ void ApplyCluster(s8 *m, s32 *h, f32 w) {
         MakeApplyClusterPacket(d, src + i * 8, c, w);
         ktVif0Send(d, 1);
         ktVif0Wait2();
-        d = (Unk129E20 *)sceDmaGetChan(9);
-        d->x80 = 0x3000;
+        d = (sceDmaChan *)sceDmaGetChan(9);
+        d->sadr = (void *)0x3000;
         sceDmaSendN(d, 0x11004000, c);
         while (sceDmaSync(d, 0, 0) != 0) {
         }

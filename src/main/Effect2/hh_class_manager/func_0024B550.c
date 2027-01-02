@@ -20,7 +20,7 @@ int InstanceHierarchyTable_DesignateInstance_Initialize(int a0, int a1, int a2) 
     if (t1 == 0) goto L0024B578;
     *(int *)(v0) = 0;
 L0024B578:
-    t2 = *(int *)(s0 + 72);
+    t2 = ((int)((Object_Instance *)s0)->pBlock);
     c1 = FreeDataBlock_Stack_Push(a1, t2);
     c2 = InstanceHierarchyTable_Discard(s1, s0);
     c3 = FreeInstance_Stack_Push(s1);

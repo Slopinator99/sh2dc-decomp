@@ -14,7 +14,7 @@ typedef struct {
     s8 p108[0x58];
     /* 0x160 */ f32 x160;
     /* 0x164 */ f32 x164;
-} Unk141F00;
+} SmokeVertices;
 void SetGunSmokeSTValue(EFCTObject *dp) {
     s32 u, v;
     f32 b, a, c, d;
@@ -41,11 +41,11 @@ void SetGunSmokeSTValue(EFCTObject *dp) {
     b = k * v;
     dp->pVertex->stq[1] = b;
     c = k * (u + 1);
-    ((Unk141F00 *)dp->pVertex)->xA0 = c;
-    ((Unk141F00 *)dp->pVertex)->xA4 = b;
-    ((Unk141F00 *)dp->pVertex)->x100 = a;
+    ((SmokeVertices *)dp->pVertex)->xA0 = c;
+    ((SmokeVertices *)dp->pVertex)->xA4 = b;
+    ((SmokeVertices *)dp->pVertex)->x100 = a;
     d = k * (v + 1);
-    ((Unk141F00 *)dp->pVertex)->x104 = d;
-    ((Unk141F00 *)dp->pVertex)->x160 = c;
-    ((Unk141F00 *)dp->pVertex)->x164 = d;
+    ((SmokeVertices *)dp->pVertex)->x104 = d;
+    ((SmokeVertices *)dp->pVertex)->x160 = c;
+    ((SmokeVertices *)dp->pVertex)->x164 = d;
 }

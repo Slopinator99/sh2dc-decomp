@@ -3,34 +3,16 @@
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "Enemy/en_common_local.h"
 
 typedef struct _anon_anime_0 _anon_anime_0;
 typedef struct _anon_anime_1 _anon_anime_1;
 typedef union _anon_bg_chara_1 _anon_bg_chara_1;
 typedef struct _anon_bg_chara_2 _anon_bg_chara_2;
 typedef struct _anon_bg_chara_5 _anon_bg_chara_5;
-union _anon_bg_chara_1
-{
-	_CL_VHIT_WALL wall;
-	_CL_VHIT_CHARA chara;
-};
 struct _anon_bg_chara_5
 {
 	float d[4][4];
-};
-struct _anon_bg_chara_2
-{
-	float x;
-	float y;
-	float z;
-	float w;
-};
-struct _anon_anime_1
-{
-	float x;
-	float y;
-	float z;
-	float w;
 };
 struct _anon_anime_0
 {
@@ -46,17 +28,13 @@ inline float fabsf(register float x) {
 }
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x2C];
-    /* 0x2C */ s32 x2C;
-} Unk1499B0;
 s32 enGetDamageMotion(EnLOCAL_DATA *dp) {
-    Unk1499B0 *w;
+    shBattleInfo *w;
     f32 a;
     s32 front;
     s32 r;
 
-    w = (Unk1499B0 *)((s8 *)dp->scp + 0x110);
+    w = (shBattleInfo *)((s8 *)dp->scp + 0x110);
     a = shAngleRegulate(shAtanV((s8 *)w + 0x10) - dp->scp->rot.y);
     front = (fabsf(a) > 1.5707964f) ? 0 : 1;
     switch (dp->last_atk) {
@@ -82,7 +60,7 @@ s32 enGetDamageMotion(EnLOCAL_DATA *dp) {
     case 0x6:
         return front + 6;
     case 0x17:
-        w->x2C = 0;
+        (*(s32 *)&w->shock) = 0;
         dp->hb_s = 0.0f;
 #ifdef VERSION_2001
     case 0xC:
@@ -136,7 +114,7 @@ s32 enGetDamageMotion(EnLOCAL_DATA *dp) {
     case 0x37:
 #endif
         r = front + 0xB;
-        w->x2C = 0;
+        (*(s32 *)&w->shock) = 0;
         dp->hb_s = 0.0f;
         return r;
     case 0x13:
@@ -157,7 +135,7 @@ s32 enGetDamageMotion(EnLOCAL_DATA *dp) {
         return 0x13;
     case 0x18:
         r = 0xD;
-        w->x2C = 0;
+        (*(s32 *)&w->shock) = 0;
         dp->hb_s = 0.0f;
         return r;
     default:

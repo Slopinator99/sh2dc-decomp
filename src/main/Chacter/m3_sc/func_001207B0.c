@@ -1,18 +1,19 @@
 /* shCharacterAnimeSpeedAdd_ (src/Chacter/m3_sc.c, beta debug symbols, exact) */
+#include "sh2_types.h"
 void shCharacterAnimeSpeedAdd_(char *a0, int a1, short a2) {
     char *a = a0 + 0x280;
     char *b = a0 + 0x1F0;
 
     switch (a1) {
     case 0:
-        *(short *)(a + 0x24) = a2;
-        *(short *)(b + 0x24) = a2;
+        ((shAnime3d *)a)->c_speed.x = a2;
+        ((shAnime3d *)b)->c_speed.x = a2;
         break;
     case 2:
-        *(short *)(a + 0x24) = a2;
+        ((shAnime3d *)a)->c_speed.x = a2;
         break;
     case 1:
-        *(short *)(b + 0x24) = a2;
+        ((shAnime3d *)b)->c_speed.x = a2;
         break;
     }
 }

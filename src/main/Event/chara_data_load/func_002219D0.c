@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 #pragma opt_common_subs on
 
 #define NULL ((void *)0)
@@ -13,12 +14,6 @@ extern s32 D_011F2B40;
 extern s32 D_011F2B42;
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x10];
-    /* 0x10 */ s16 x10;
-    s8 p12[0x1CA];
-    /* 0x1DC */ s8 *x1DC;
-} Unk2219D0;
 void CharaDataDeleteOne(s32 arg0) {
     s16 temp_a1;
     s32 temp_a0;
@@ -26,8 +21,8 @@ void CharaDataDeleteOne(s32 arg0) {
 
     D_011F26C8 = shCharacter_Manage_GetCharacterList();
     while (D_011F26C8 != NULL) {
-        D_011F26C0 = ((Unk2219D0 *)D_011F26C8)->x1DC;
-        temp_a1 = ((Unk2219D0 *)D_011F26C8)->x10;
+        D_011F26C0 = (s8 *)((SubCharacter *)D_011F26C8)->next;
+        temp_a1 = ((SubCharacter *)D_011F26C8)->kind;
         if ((temp_a1 == arg0) && V2001((temp_a1 != 0x10E) &&, ) (temp_a1 != 0x100) && (temp_a1 != 0x101) && ((temp_a1 < 0x800) || (temp_a1 > V2001S(0x80B, 0x80B, 0x809)))) {
             shCharacter_Manage_Delete(D_011F26C8, 0, 0);
         }

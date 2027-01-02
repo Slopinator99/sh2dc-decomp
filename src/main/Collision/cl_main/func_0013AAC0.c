@@ -3,15 +3,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "sh_collision.h"
-typedef struct {
-    signed char p0[0x40];
-    VuVec x40;
-    signed char p50[0x10];
-    int x60; /* character */
-    signed char p64[0x6E];
-    short xD2;
-    signed char pD4[0xC];
-} ClChar;
+#include "Collision/cl_main_local.h"
 extern ClChar D_004C68C0[2][32];
 extern int D_004CA0C0[2];
 extern int D_004CA0C8;

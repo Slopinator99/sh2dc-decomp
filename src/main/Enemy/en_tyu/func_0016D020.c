@@ -4,13 +4,13 @@
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "Enemy/en_tyu_local.h"
 
 f32 clCheckHitEyesOnlyWall(void *, void *, void *);
 f32 * enemyGetTargetPos(void *);
 f32 shAngleRegulate(f32);
 f32 shSinCosV_Scale(f32, f32, void *);
 
-typedef struct { s32 x0; f32 x4; s8 p8[8]; f32 x10[4]; f32 x20[4]; s8 x30[0x10]; } Hit;
 extern Hit D_0058B2F0;
 void enTYUCheckUnderWall(EnLOCAL_DATA *arg0) {
     VuVec sp30;

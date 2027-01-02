@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sh2_types.h"
 /* clSetOneBattleResult (src/Collision/cl_main.c, beta debug symbols, align) */
 
 typedef int u128 __attribute__((mode(TI)));
@@ -8,13 +9,6 @@ typedef int u128 __attribute__((mode(TI)));
 typedef union { u128 q; f32 f[4]; } Vec;
 
 /* An entry of D_004C3500; clBattleCheckExec (clBattleCheckExec) passes one per call. */
-typedef struct {
-    u16 u0;
-    u16 u2;
-    s32 u4;
-    s32 p8[2];
-    Vec a, b, c, d;
-} Que;
 
 /* The hit clBattleCheckExec found for that entry. */
 typedef struct {
@@ -55,24 +49,24 @@ static inline void copyVec(register Vec *src, register Vec *dst) {
     }
 }
 
-void clSetOneBattleResult(Que *que, Hit *hit, Vec *dir) {
+void clSetOneBattleResult(_CL_BATTLE_QUE *que, Hit *hit, Vec *dir) {
     switch (hit->type) {
     case 1:
         D_004C14B0[D_004C34F0].x0 = 1;
-        D_004C14B0[D_004C34F0].x4 = que->u4;
+        D_004C14B0[D_004C34F0].x4 = (s32)que->sc;
         D_004C14B0[D_004C34F0].x8 = 2;
-        D_004C14B0[D_004C34F0].x30 = que->u0;
-        D_004C14B0[D_004C34F0].x32 = que->u2;
+        D_004C14B0[D_004C34F0].x30 = que->kind;
+        D_004C14B0[D_004C34F0].x32 = que->btlid;
         copyVec(&hit->u.pos, &D_004C14B0[D_004C34F0].x10);
         D_004C14B0[D_004C34F0].x34 = hit->x30;
         D_004C34F0++;
         break;
     case 2:
         D_004C14B0[D_004C34F0].x0 = 1;
-        D_004C14B0[D_004C34F0].x4 = que->u4;
+        D_004C14B0[D_004C34F0].x4 = (s32)que->sc;
         D_004C14B0[D_004C34F0].x8 = 3;
-        D_004C14B0[D_004C34F0].x30 = que->u0;
-        D_004C14B0[D_004C34F0].x32 = que->u2;
+        D_004C14B0[D_004C34F0].x30 = que->kind;
+        D_004C14B0[D_004C34F0].x32 = que->btlid;
         copyVec(&hit->u.pos, &D_004C14B0[D_004C34F0].x10);
         D_004C14B0[D_004C34F0].x34 = hit->x30;
         D_004C34F0++;
@@ -80,11 +74,11 @@ void clSetOneBattleResult(Que *que, Hit *hit, Vec *dir) {
     case 3:
         /* two entries: x4 and x34 hold que->u4 and the hit object, then the other way round */
         D_004C14B0[D_004C34F0].x0 = 1;
-        D_004C14B0[D_004C34F0].x4 = que->u4;
+        D_004C14B0[D_004C34F0].x4 = (s32)que->sc;
         D_004C14B0[D_004C34F0].x8 = 1;
         copyVec(&hit->x20, &D_004C14B0[D_004C34F0].x10);
-        D_004C14B0[D_004C34F0].x30 = que->u0;
-        D_004C14B0[D_004C34F0].x32 = que->u2;
+        D_004C14B0[D_004C34F0].x30 = que->kind;
+        D_004C14B0[D_004C34F0].x32 = que->btlid;
         D_004C14B0[D_004C34F0].x34 = hit->u.obj;
         D_004C34F0++;
         D_004C14B0[D_004C34F0].x0 = 1;
@@ -92,9 +86,9 @@ void clSetOneBattleResult(Que *que, Hit *hit, Vec *dir) {
         D_004C14B0[D_004C34F0].x8 = 4;
         copyVec(&hit->x20, &D_004C14B0[D_004C34F0].x10);
         copyVec(dir, &D_004C14B0[D_004C34F0].x20);
-        D_004C14B0[D_004C34F0].x30 = que->u0;
-        D_004C14B0[D_004C34F0].x32 = que->u2;
-        D_004C14B0[D_004C34F0].x34 = que->u4;
+        D_004C14B0[D_004C34F0].x30 = que->kind;
+        D_004C14B0[D_004C34F0].x32 = que->btlid;
+        D_004C14B0[D_004C34F0].x34 = (s32)que->sc;
         D_004C34F0++;
         break;
     }

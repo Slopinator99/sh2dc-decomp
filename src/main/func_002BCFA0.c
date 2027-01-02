@@ -7,13 +7,13 @@ extern s32 D_003B22E0;
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
-    /* 0x00 */ s8 x00;
+    /* 0x00 */ s8 first;
     s8 p01[0x3];
-    /* 0x04 */ s8 x04;
-} Unk2BCFA0;
+    /* 0x04 */ s8 tool_id;
+} BootString;
 s32 scfIsTestTool(void) {
-    if (((Unk2BCFA0 *)(&D_003B22E0))->x00 == 0) {
+    if (((BootString *)(&D_003B22E0))->first == 0) {
         scfReadRomVersion();
     }
-    return ((Unk2BCFA0 *)(&D_003B22E0))->x04 == 0x54;
+    return ((BootString *)(&D_003B22E0))->tool_id == 0x54;
 }

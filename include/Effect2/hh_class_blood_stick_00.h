@@ -10,14 +10,14 @@ typedef struct HH_Object_Blood_Stick_00 HH_Object_Blood_Stick_00;
 
 struct HH_Object_Blood_Stick_00 {
     /* 0x00 */ Object_DataBlock_Header Header;
-    /* 0x08 */ unsigned short Step;
-    /* 0x0A */ unsigned char Vertex_Kind;
-    /* 0x0B */ unsigned char Monitor_Step;
-    /* 0x0C */ float Timer;
-    /* 0x10 */ char Mark_Count;
-    /* 0x11 */ char Leftover;
-    /* 0x12 */ unsigned char Character_ID;
-    /* 0x13 */ unsigned char FootMark_Kind;
-}; /* 0x14 */
+    /* 0x10 */ unsigned short Step;
+    /* 0x12 */ unsigned char Vertex_Kind;
+    /* 0x13 */ unsigned char Monitor_Step;
+    /* 0x14 */ float Timer;
+    /* 0x18 */ char Mark_Count;
+    /* 0x19 */ char Leftover;
+    /* 0x1A */ unsigned char Character_ID;
+    /* 0x1B */ unsigned char FootMark_Kind;
+}; /* 0x1C */
 
 #endif

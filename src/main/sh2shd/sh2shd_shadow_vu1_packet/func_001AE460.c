@@ -7,11 +7,11 @@ s32 shadowAddPacketCountC();
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     /* 0x00 */ s32 x00;
-    /* 0x04 */ s32 x04;
+    /* 0x04 */ s32 raw_data_addr;
     /* 0x08 */ s32 x08;
     /* 0x0C */ s32 x0C;
     /* 0x10 */ s32 x10;
-    /* 0x14 */ s32 x14;
+    /* 0x14 */ s32 frame_addr;
     /* 0x18 */ s32 x18;
     /* 0x1C */ s32 x1C;
     /* 0x20 */ s32 x20;
@@ -21,19 +21,19 @@ typedef struct {
     /* 0x30 */ s32 x30;
     /* 0x34 */ s32 x34;
     /* 0x38 */ s64 x38;
-} Unk1AE460;
+} MicroKickPacket;
 void shadow_add_micro2kick_packet(SHADOW_MICRO_FRAME *arg0, SHADOW_PACKET_BUF *arg1, s32 arg2) {
-    Unk1AE460 *temp_s0;
+    MicroKickPacket *temp_s0;
 
-    temp_s0 = (Unk1AE460 *)arg1->curr;
+    temp_s0 = (MicroKickPacket *)arg1->curr;
     arg0->pKickAddr = (unsigned int *)arg1;
     *(s32 *)&arg0->pRawData = arg2;
     temp_s0->x00 = 0x50000000;
-    temp_s0->x04 = *(s32 *)&arg0->pRawData;
+    temp_s0->raw_data_addr = *(s32 *)&arg0->pRawData;
     temp_s0->x08 = 0;
     temp_s0->x0C = 0;
     temp_s0->x10 = 0x30000022;
-    temp_s0->x14 = (s32)((u64)arg0 & 0x7FFFFFFF);
+    temp_s0->frame_addr = (s32)((u64)arg0 & 0x7FFFFFFF);
     temp_s0->x18 = 0x01000101;
     temp_s0->x1C = 0x6C220010;
     temp_s0->x20 = 0x10000000;

@@ -57,17 +57,17 @@ typedef struct {
     /* 0x120 */ s64 x120;
     /* 0x128 */ s64 x128;
     /* 0x130 */ __int128 x130;
-} Unk17DD90;
+} BlurPacket;
 typedef struct {
     s8 p00[0x390];
     /* 0x390 */ __int128 x390;
-} Unk17DD90_2;
+} DrawEnvPart;
 void sh2gfw_Filter_Blur(s8 **arg0, s32 arg1) {
     Tbl3 tbl;
-    Unk17DD90 *p;
+    BlurPacket *p;
 
     tbl = D_002D49D0;
-    p = (Unk17DD90 *)*arg0;
+    p = (BlurPacket *)*arg0;
     p->x00 = 0x10000009;
     p->x04 = 0;
     p->x08 = 0;
@@ -90,7 +90,7 @@ void sh2gfw_Filter_Blur(s8 **arg0, s32 arg1) {
     p->x70 = 5;
     p->x88 = 0x42;
     p->x80 = 0x44;
-    p->x90 = ((Unk17DD90_2 *)(D_002D4AA0 + tbl.v[D_002D4AAC] * 0x2A0))->x390;
+    p->x90 = ((DrawEnvPart *)(D_002D4AA0 + tbl.v[D_002D4AAC] * 0x2A0))->x390;
     p->xA0 = 0x10000008;
     p->xA4 = 0;
     p->xA8 = 0;

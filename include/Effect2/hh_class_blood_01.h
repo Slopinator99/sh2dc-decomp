@@ -10,10 +10,10 @@ typedef struct HH_Object_Blood_01 HH_Object_Blood_01;
 
 struct HH_Object_Blood_01 {
     /* 0x00 */ Object_DataBlock_Header Header;
-    /* 0x08 */ unsigned int Step;
-    /* 0x0C */ unsigned int Vertex_Kind;
-    /* 0x10 */ float Timer;
-    int x14[3];
+    /* 0x10 */ unsigned int Step;
+    /* 0x14 */ unsigned int Vertex_Kind;
+    /* 0x18 */ float Timer;
+    int x1C;
     /* 0x20 */ float Verocity_0[4];
     /* 0x30 */ float Alpha;
     /* 0x34 */ float Scale;

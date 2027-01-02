@@ -5,11 +5,6 @@
 /* sh2gfw_init_CharaModel_TextureData (src/GFW/sh2gfw_Init_ModelDrawData.c, beta debug symbols, gap) */
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    /* 0x00 */ u8 x00;
-    s8 p01[0x3];
-    /* 0x04 */ s32 x04;
-} Unk182CC0;
 s32 Check_RevChara();
 s32 init_CharaTex();
 s32 init_ReverseCharaTex();
@@ -33,15 +28,15 @@ static int callee_Check_RevChara(int a0) {
 }
 
 void sh2gfw_init_CharaModel_TextureData(sh2gfw_ModelDraw_MAN *arg0) {
-    Unk182CC0 *temp_s1;
+    sh2gfw_Model_Header *temp_s1;
 
     temp_s1 = arg0->Model_Head;
-    if (temp_s1->x00 != 0) {
+    if (temp_s1->NoTextureID != 0) {
         wrapPrintf("NoTex Character" V2001(" %d", "") "\n");
         Init_WithoutCharaTex(&D_00E56400, arg0);
-    } else if (callee_Check_RevChara(temp_s1->x04) == 0) {
+    } else if (callee_Check_RevChara(temp_s1->chara_id) == 0) {
         init_CharaTex(&D_00E56400, arg0);
-    } else if (temp_s1->x04 & 0x20) {
+    } else if (temp_s1->chara_id & 0x20) {
         wrapPrintf("Mirror Character!" V2001(" %d ", "") "\n");
         init_ReverseCharaTex(&D_00E56400, arg0);
     } else {
@@ -51,20 +46,20 @@ void sh2gfw_init_CharaModel_TextureData(sh2gfw_ModelDraw_MAN *arg0) {
 #else
 void sh2gfw_init_CharaModel_TextureData(sh2gfw_ModelDraw_MAN *arg0) {
     s32 temp_a1;
-    Unk182CC0 *temp_s1;
+    sh2gfw_Model_Header *temp_s1;
 
     temp_s1 = arg0->Model_Head;
-    wrapPrintf("chara_id = %X\n", temp_s1->x04);
-    if (temp_s1->x00 != 0) {
-        wrapPrintf("NoTex Character" V2001(" %d", "") "\n", temp_s1->x04);
+    wrapPrintf("chara_id = %X\n", temp_s1->chara_id);
+    if (temp_s1->NoTextureID != 0) {
+        wrapPrintf("NoTex Character" V2001(" %d", "") "\n", temp_s1->chara_id);
         Init_WithoutCharaTex(&D_00E56400, arg0);
         return;
     }
-    if (Check_RevChara(temp_s1->x04) == 0) {
+    if (Check_RevChara(temp_s1->chara_id) == 0) {
         init_CharaTex(&D_00E56400, arg0);
         return;
     }
-    temp_a1 = temp_s1->x04;
+    temp_a1 = temp_s1->chara_id;
     if (temp_a1 & 0x20) {
         wrapPrintf("Mirror Character!" V2001(" %d ", "") "\n", temp_a1);
         init_ReverseCharaTex(&D_00E56400, arg0);

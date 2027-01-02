@@ -1,4 +1,5 @@
 #include "types.h"
+#include "LoadBg/loadbg_all_local.h"
 
 #define NULL ((void *)0)
 s32 loadBg2x2_ClearRequest();
@@ -6,13 +7,6 @@ s32 loadBg2x2_SetRequest();
 s32 loadBg2x2_ActivateRequestOutdoor();
 s32 loadBgAll_SetCheckActivateOutdoor2x2();
 
-typedef struct {
-    s32 key;
-    s32 a3;
-    s32 a4;
-    s32 pad;
-    f32 f;
-} Bg2x2Req;
 extern Bg2x2Req D_0120DF70[];
 
 /* loadBgAll_2x2ActivateRequestOutdoor (src/LoadBg/loadbg_all.c) */

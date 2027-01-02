@@ -1,19 +1,6 @@
 /* CFLAGS: -O2,p */
-typedef struct {
-    int state;
-    unsigned char hdr[40];
-    int hdrCount;
-    unsigned char *data;
-    int put;
-    int count;
-    int size;
-    int totalBytes;
-    int iopBuff;
-    int iopBuffSize;
-    int iopLastPos;
-    int iopPausePos;
-} AudioDec;
 
+#include "movie/pss.h"
 void iopGetArea(int *pd0, int *d0, int *pd1, int *d1, AudioDec *ad, int pos)
 {
     int diff;

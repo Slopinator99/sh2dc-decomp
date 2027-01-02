@@ -4,21 +4,11 @@
 /* tu_context: stand-in for the function that preceded this one in its original source file (see tools/mwcc_post.py); not original code */
 #include "types.h"
 #include "Effect2/hh_class_water_90.h"
+#include "Effect2/hh_gcc_packet.h"
+
 extern float ctx_x[];
 static void tu_context(void) { ctx_x[0] = ctx_x[1] * 3.0f; ctx_x[1] = ctx_x[2] * 3.0f; ctx_x[2] = ctx_x[3] * 3.0f; ctx_x[3] = ctx_x[4] * 3.0f; ctx_x[4] = ctx_x[5] * 3.0f; ctx_x[5] = ctx_x[6] * 3.0f; ctx_x[6] = ctx_x[7] * 3.0f; ctx_x[7] = ctx_x[8] * 3.0f; ctx_x[8] = ctx_x[9] * 3.0f; ctx_x[9] = ctx_x[10] * 3.0f; ctx_x[10] = ctx_x[11] * 3.0f; ctx_x[11] = ctx_x[12] * 3.0f; ctx_x[12] = ctx_x[13] * 3.0f; ctx_x[13] = ctx_x[14] * 3.0f; ctx_x[14] = ctx_x[15] * 3.0f; ctx_x[15] = ctx_x[16] * 3.0f; ctx_x[16] = ctx_x[17] * 3.0f; ctx_x[17] = ctx_x[18] * 3.0f; ctx_x[18] = ctx_x[19] * 3.0f; ctx_x[19] = ctx_x[20] * 3.0f; }
 
-typedef int u128 __attribute__((mode(TI)));
-typedef struct 
-{
-  u32 *pCurrent;
-  void *pBase;
-  void *pDmaTag;
-  u32 *pVifCode;
-  u32 numlen;
-  u64 *pGifTag;
-  u32 pad12;
-  u32 pad13;
-} _anon0;
 _anon0 *HH_Vif1Packet_Current_Get(void);
 void effectGetCameraDir();
 void HH_ClassWrapper_AmbientColor_Get();
@@ -139,8 +129,8 @@ u32 Water90_Draw(HH_Object_Water_90 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocati
       stq0[0] = (stq1[0] = 0.25f * (Grid_Vertex0[0] / (300.0f * D_003AA3D0)));
       stq0[1] = Grid_Vertex0[2] * base;
       stq1[1] = Grid_Vertex1[2] * base;
-      sceVu0AddVector(stq0, stq0, pThis->Location_Defference);
-      sceVu0AddVector(stq1, stq1, pThis->Location_Defference);
+      sceVu0AddVector(stq0, stq0, pThis->ST_Defference);
+      sceVu0AddVector(stq1, stq1, pThis->ST_Defference);
       sceVu0SubVector(vec0, Grid_Vertex2, Grid_Vertex0);
       sceVu0SubVector(vec1, Grid_Vertex1, Grid_Vertex0);
       sceVu0Normalize(vec0, vec0);

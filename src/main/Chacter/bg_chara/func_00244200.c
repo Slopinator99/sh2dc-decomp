@@ -4,7 +4,7 @@
 typedef struct {
     int x0;
     char *name;             /* 0x04 */
-} Item;
+} BgCharaName;
 void CharaDataFileSearch(unsigned int *out, int id);
 int get_block_num(unsigned int item);
 FilesBgBlock *FilesGetBgBlock(unsigned char a, int b);
@@ -52,9 +52,9 @@ int BgCharaRelocateItemSet(int kind, int no, int id) {
         }
         wrapPrintf("error ex1 and ex2 full slot!");
         wrapPrintf("map %d\n", no);
-        wrapPrintf("ex0 %s\n", ((Item *)(unsigned int)c->ex0)->name);
-        wrapPrintf("ex1 %s\n", ((Item *)(unsigned int)c->ex1)->name);
-        wrapPrintf("add %s\n", ((Item *)item)->name);
+        wrapPrintf("ex0 %s\n", ((BgCharaName *)(unsigned int)c->ex0)->name);
+        wrapPrintf("ex1 %s\n", ((BgCharaName *)(unsigned int)c->ex1)->name);
+        wrapPrintf("add %s\n", ((BgCharaName *)item)->name);
     } else if (n == 2) {
         if ((p0 == 0 || q0 == item) && (p1 == 0 || q1 == item)) {
             if (p0 == 0) {
@@ -64,15 +64,15 @@ int BgCharaRelocateItemSet(int kind, int no, int id) {
         }
         wrapPrintf("error bg chara over size");
         wrapPrintf("map %d\n", no);
-        wrapPrintf("ex0 %s\n", ((Item *)(unsigned int)c->ex0)->name);
-        wrapPrintf("ex1 %s\n", ((Item *)(unsigned int)c->ex1)->name);
-        wrapPrintf("add %s\n", ((Item *)item)->name);
+        wrapPrintf("ex0 %s\n", ((BgCharaName *)(unsigned int)c->ex0)->name);
+        wrapPrintf("ex1 %s\n", ((BgCharaName *)(unsigned int)c->ex1)->name);
+        wrapPrintf("add %s\n", ((BgCharaName *)item)->name);
     } else {
         wrapPrintf("error bg chara over size");
         wrapPrintf("map %d\n", no);
-        wrapPrintf("ex0 %s\n", (unsigned int)c->ex0 ? ((Item *)(unsigned int)c->ex0)->name : "nil");
-        wrapPrintf("ex1 %s\n", (unsigned int)c->ex1 ? ((Item *)(unsigned int)c->ex1)->name : "nil");
-        wrapPrintf("add %s\n", item ? ((Item *)item)->name : "nil");
+        wrapPrintf("ex0 %s\n", (unsigned int)c->ex0 ? ((BgCharaName *)(unsigned int)c->ex0)->name : "nil");
+        wrapPrintf("ex1 %s\n", (unsigned int)c->ex1 ? ((BgCharaName *)(unsigned int)c->ex1)->name : "nil");
+        wrapPrintf("add %s\n", item ? ((BgCharaName *)item)->name : "nil");
     }
     return 1;
 }

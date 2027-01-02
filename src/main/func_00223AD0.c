@@ -18,7 +18,7 @@ void enARMSetAnime(int a0, int a1) {
 L00223AFC:
     t2 = *(unsigned short *)((EnARMAnime + (a1 << 2)));
     c2 = enAnimeSet(a0, a1, t2);
-    *(char *)(s0 + 232) = -1;
+    ((EnLOCAL_DATA *)s0)->u.scu.dc = -1;
 L00223B20:
     return;
 }

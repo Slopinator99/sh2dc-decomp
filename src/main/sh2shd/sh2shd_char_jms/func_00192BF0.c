@@ -1,10 +1,12 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sh2_types.h"
+#include "sh2shd/sh2shd_char_jms_local.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 h[8]; } Oh; typedef struct { s32 w0; s16 no, n; s32 w8, wC; } Ob; typedef struct { s16 h0, type, h4, h6, h8[4]; } Gh;
-typedef struct { s8 p[0x60]; u32 *ref; s8 p64[8]; s16 no, p6E; } Ent; typedef struct { s8 p0[0x84]; Ent *ent; } Mn; typedef struct { s32 w0; u32 *ref; } Bf;
-void sh2shd_make_reftag_pool_char_p_maria(Mn *man, Bf *buf, s8 *raw) {
+typedef struct { s32 w0; u32 *ref; } Bf;
+void sh2shd_make_reftag_pool_char_p_maria(SHADOW_CHAR_MAN *man, Bf *buf, s8 *raw) {
     u32 *ref;
     s16 no;
     Oh od;
@@ -18,7 +20,7 @@ void sh2shd_make_reftag_pool_char_p_maria(Mn *man, Bf *buf, s8 *raw) {
     while (od.h[2]) {
         no++;
         ob = *(Ob *)raw;
-        man->ent[no].ref = ref;
+        (*(Ent * *)&man->drop_shadow_matrix[3][1])[no].ref = ref;
         switch (ob.no) {
         case 0x9:
             ob.no = 0x9;
@@ -72,14 +74,14 @@ void sh2shd_make_reftag_pool_char_p_maria(Mn *man, Bf *buf, s8 *raw) {
             ob.no = 0x16;
             break;
         }
-        man->ent[no].no = ob.no;
+        (*(Ent * *)&man->drop_shadow_matrix[3][1])[no].no = ob.no;
         ref[0] = 0x30000001;
         ref[1] = (u32)(raw + 0x10) & 0x7FFFFFFF;
         ref[2] = 0x1000101;
         ref[3] = 0x6D020000;
         raw += 0x60;
         ref[4] = 0x30000006;
-        ref[5] = (u32)&man->ent[no] & 0x7FFFFFFF;
+        ref[5] = (u32)&(*(Ent * *)&man->drop_shadow_matrix[3][1])[no] & 0x7FFFFFFF;
         ref[6] = 0x1000101;
         ref[7] = 0x6C060006;
         ref[8] = 0x10000000;

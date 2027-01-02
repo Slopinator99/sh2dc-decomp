@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* mirrorCalcViewMatrix: a name of ours, the original name is not known */
 #include "types.h"
+#include "sub_character.h"
 
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4;
 typedef struct { V4 m[4]; } M4;
@@ -18,10 +19,6 @@ void sceVu0SubVector(V4 *, void *, V4 *);
 void sceVu0UnitMatrix(M4 *);
 void sceVu0RotMatrixY(M4 *, M4 *, f32);
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x34];
-    /* 0x34 */ f32 x34;
-} Unk17B610;
 void mirrorCalcViewMatrix(void) {
     M4 m;
     M4 t = D_002D4950;
@@ -32,6 +29,6 @@ void mirrorCalcViewMatrix(void) {
     vwGetViewPosition(&D_0064DD50);
     sceVu0SubVector(&D_0064DD50, D_003FF780 + 0x20, &D_0064DD50);
     sceVu0UnitMatrix(&m);
-    sceVu0RotMatrixY(&m, &m, ((Unk17B610 *)D_003FF780)->x34);
+    sceVu0RotMatrixY(&m, &m, ((SubCharacter *)D_003FF780)->rot.y);
     sceVu0ApplyMatrix(&D_0064DD60, &m, &t);
 }

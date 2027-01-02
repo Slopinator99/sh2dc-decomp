@@ -1,35 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
 #include "sub_character.h"
+#include "Event/chara_data_load.h"
+#include "Event/chara_data_load_local.h"
 /* CharaDataLoadExec (src/Event/chara_data_load.c, beta debug symbols) */
-typedef struct {
-    int file;               /* 0x0 */
-    char *addr;             /* 0x4 */
-    int size;               /* 0x8 */
-} AdmSlot;
-typedef struct {
-    signed char ctgry;      /* 0x00 */
-    signed char state;      /* 0x01 */
-    short kind;             /* 0x02 */
-    AdmSlot s0;             /* 0x04 */
-    AdmSlot s1;             /* 0x10 */
-    AdmSlot s2;             /* 0x1C */
-    AdmSlot s3;             /* 0x28 */
-} MemAdmin;
-typedef struct {
-    int load;               /* 0x0 */
-    int file;               /* 0x4 */
-    char *addr;             /* 0x8 */
-} ReqSlot;
-typedef struct {
-    int type;               /* 0x00 */
-    short x04;              /* 0x04 */
-    short kind;             /* 0x06 */
-    ReqSlot s0;             /* 0x08 */
-    ReqSlot s1;             /* 0x14 */
-    ReqSlot s2;             /* 0x20 */
-    ReqSlot s3;             /* 0x2C */
-} LoadReq;
 typedef struct {
     int x00;                /* 0x00 */
     int x04;                /* 0x04 */
@@ -38,10 +12,10 @@ typedef struct {
     int x10;                /* 0x10 */
 } ModelParam;
 extern MemAdmin D_011F2B40[];
-void CharaDataLoadExecItem(LoadReq *r);
-void CharaDataLoadExecJames(LoadReq *r);             /* CharaDataLoadExecJames */
-void CharaDataLoadExecWeapon(LoadReq *r);             /* CharaDataLoadExecWeapon */
-void CharaDataLoadExecStandard(LoadReq *r, int *start, int *end, int mode);    /* CharaDataLoadExecStandard */
+void CharaDataLoadExecItem(CharaData_EntryList *r);
+void CharaDataLoadExecJames(CharaData_EntryList *r);             /* CharaDataLoadExecJames */
+void CharaDataLoadExecWeapon(CharaData_EntryList *r);             /* CharaDataLoadExecWeapon */
+void CharaDataLoadExecStandard(CharaData_EntryList *r, int *start, int *end, int mode);    /* CharaDataLoadExecStandard */
 void sh2gfw_Delete_Model_from_CharaID(int id);                 /* sh2gfw_Delete_Model_from_CharaID */
 void func_00285680(int file, char *addr);
 void shQzero(void *p, int n);         /* shQzero */
@@ -53,7 +27,7 @@ void sh2gfw_SyncInit_ChacterModelData(void);                   /* sh2gfw_SyncIni
 SubCharacter *shCharacter_Manage_GetCharacterList(void);
 void shCharacter_Manage_SetDataAdresss(SubCharacter *c);
 
-void CharaDataLoadExec(LoadReq *req, int n, int mode) {
+void CharaDataLoadExec(CharaData_EntryList *req, int n, int mode) {
     ModelParam param[32];
     int i;
     int k;
@@ -71,7 +45,7 @@ void CharaDataLoadExec(LoadReq *req, int n, int mode) {
         }
     }
     for (i = 0; i < n; i++) {
-        switch (req[i].type) {
+        switch (req[i].category) {
         case 1:
             CharaDataLoadExecItem(&req[i]);
             break;
@@ -87,21 +61,21 @@ void CharaDataLoadExec(LoadReq *req, int n, int mode) {
         }
     }
     if (mode & 4) {
-        if (req[i].kind != req[i].x04) {
-            sh2gfw_Delete_Model_from_CharaID(req[i].x04);
+        if (req[i].kind != req[i].delete) {
+            sh2gfw_Delete_Model_from_CharaID(req[i].delete);
         }
         for (i = 0; i < n; i++) {
-            if (req[i].s0.load != 0 && req[i].s0.file != 0) {
-                func_00285680(req[i].s0.file, req[i].s0.addr);
+            if (req[i].model.load != 0 && (int)req[i].model.file != 0) {
+                func_00285680((int)req[i].model.file, (char *)req[i].model.adress);
             }
-            if (req[i].s1.load != 0 && req[i].s1.file != 0) {
-                func_00285680(req[i].s1.file, req[i].s1.addr);
+            if (req[i].animation.load != 0 && (int)req[i].animation.file != 0) {
+                func_00285680((int)req[i].animation.file, (char *)req[i].animation.adress);
             }
-            if (req[i].s3.load != 0 && req[i].s3.file != 0) {
-                func_00285680(req[i].s3.file, req[i].s3.addr);
+            if (req[i].cluster.load != 0 && (int)req[i].cluster.file != 0) {
+                func_00285680((int)req[i].cluster.file, (char *)req[i].cluster.adress);
             }
-            if (req[i].s2.load != 0 && req[i].s2.file != 0) {
-                func_00285680(req[i].s2.file, req[i].s2.addr);
+            if (req[i].shadow.load != 0 && (int)req[i].shadow.file != 0) {
+                func_00285680((int)req[i].shadow.file, (char *)req[i].shadow.adress);
             }
         }
         return;
@@ -109,19 +83,19 @@ void CharaDataLoadExec(LoadReq *req, int n, int mode) {
     shQzero(param, 0x280);
     k = 0;
     for (i = 0; i < n; i++) {
-        if (req[i].type != 4 || req[i].s0.load != 0 || req[i].s1.load != 0 || req[i].s2.load != 0 ||
-            req[i].s3.load != 0) {
-            if (req[i].s0.load != 0) {
-                param[k].x00 = req[i].s0.file;
+        if (req[i].category != 4 || req[i].model.load != 0 || req[i].animation.load != 0 || req[i].shadow.load != 0 ||
+            req[i].cluster.load != 0) {
+            if (req[i].model.load != 0) {
+                param[k].x00 = (int)req[i].model.file;
             }
-            if (req[i].s1.load != 0) {
-                param[k].x04 = req[i].s1.file;
+            if (req[i].animation.load != 0) {
+                param[k].x04 = (int)req[i].animation.file;
             }
-            if (req[i].s2.load != 0) {
-                param[k].x0C = req[i].s2.file;
+            if (req[i].shadow.load != 0) {
+                param[k].x0C = (int)req[i].shadow.file;
             }
-            if (req[i].s3.load != 0) {
-                param[k].x08 = req[i].s3.file;
+            if (req[i].cluster.load != 0) {
+                param[k].x08 = (int)req[i].cluster.file;
             }
             param[k].x10 = req[i].kind;
             k++;
@@ -137,9 +111,9 @@ void CharaDataLoadExec(LoadReq *req, int n, int mode) {
     }
     m = 0;
     for (i = 0; i < n; i++) {
-        if (req[i].type != 4 || req[i].s0.load != 0 || req[i].s1.load != 0 || req[i].s2.load != 0 ||
-            req[i].s3.load != 0) {
-            sh2gfw_LoadMemorySet_CharaModelData(&param[m], &req[i].s0.addr, &req[i].s1.addr, &req[i].s3.addr, &req[i].s2.addr);
+        if (req[i].category != 4 || req[i].model.load != 0 || req[i].animation.load != 0 || req[i].shadow.load != 0 ||
+            req[i].cluster.load != 0) {
+            sh2gfw_LoadMemorySet_CharaModelData(&param[m], &(char *)req[i].model.adress, &(char *)req[i].animation.adress, &(char *)req[i].cluster.adress, &(char *)req[i].shadow.adress);
             m++;
         }
     }
@@ -149,8 +123,8 @@ void CharaDataLoadExec(LoadReq *req, int n, int mode) {
     if (!(mode & 1)) {
         fsSync(0, -1);
         for (i = 0; i < n; i++) {
-            if (req[i].x04 != 0) {
-                sh2gfw_Delete_Model_from_CharaID((short)req[i].x04);
+            if (req[i].delete != 0) {
+                sh2gfw_Delete_Model_from_CharaID((short)req[i].delete);
             }
         }
         sh2gfw_SyncInit_ChacterModelData();

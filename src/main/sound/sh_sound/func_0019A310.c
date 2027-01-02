@@ -3,10 +3,7 @@
 #pragma fast_fptosi on
 #pragma global_optimizer off
 #include "types.h"
-
-typedef struct {
-    s32 w[4];
-} __attribute__((aligned(16))) V16;
+#include "sound/sh_sound_local.h"
 
 typedef struct {
     s32 id;

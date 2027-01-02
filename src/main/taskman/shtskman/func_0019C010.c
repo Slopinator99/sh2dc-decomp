@@ -7,12 +7,8 @@ extern s32 D_010F6BE0;
 extern void *D_010F6BE8;
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x4];
-    /* 0x04 */ void *x04;
-} Unk19C010;
 void *shTSKSetTaskPrev(_shTskTASK *arg0, s32 arg1) {
-    Unk19C010 *temp_a3;
+    _shTskTASK *temp_a3;
     _shTskTASK *temp_v0;
 
     if (D_010F6BE0 != 0) {
@@ -26,7 +22,7 @@ void *shTSKSetTaskPrev(_shTskTASK *arg0, s32 arg1) {
         temp_v0->exe.mode = 0;
         temp_v0->exe.atr = 0;
         arg0->exe.prev = temp_v0;
-        temp_a3->x04 = temp_v0;
+        temp_a3->exe.next = temp_v0;
         return temp_v0;
     }
     return NULL;

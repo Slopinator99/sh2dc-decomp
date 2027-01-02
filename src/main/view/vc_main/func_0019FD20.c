@@ -72,7 +72,7 @@ void vcMakeNormalWatchTgtPos(Arg0 *arg0, s32 *arg1, _VC_WORK *arg2, s32 arg3, s3
         }
         break;
     }
-    temp_f20 = *(f32 *)((s8 *)D_01101800 + 0x54) + arg2->chara_bottom_y;
+    temp_f20 = ((_VC_WORK *)D_01101800)->user_cam_mv_prm.max_spd_y + arg2->chara_bottom_y;
     vcSetWatchTgtXzPos((float *)arg0, ((A2 *)arg2)->x1A0, ((A2 *)arg2)->x70, var_f12, var_f13, arg2->chara_eye_ang_y);
     vcSetWatchTgtYParam(arg0, arg2, arg3, temp_f20);
 }

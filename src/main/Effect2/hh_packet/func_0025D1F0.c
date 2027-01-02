@@ -1,7 +1,5 @@
+#include "Effect2/hh_packet_local.h"
 /* CFLAGS: -O2,p */
-typedef struct {
-    unsigned int *pCurrent;
-} Vif1Packet;
 typedef struct {
     void *p;
 } QueueItem;

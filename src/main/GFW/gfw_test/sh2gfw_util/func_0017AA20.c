@@ -1,6 +1,7 @@
 /* CFLAGS: -O1,p */
 /* PushTriangleNodeArray (src/GFW/gfw_test/sh2gfw_util.c, beta debug symbols, exact) */
 #include "types.h"
+#include "GFW/gfw_test/sh2gfw_util.h"
 
 
 float GetSF(unsigned short *a0);
@@ -2751,11 +2752,7 @@ extern s32 D_01F25434;
 s32 sceVu0CopyVector();
 
 /* What the code shows of this data; names of the fields are ours. */
-typedef struct {
-    s8 p00[0x998];
-    /* 0x998 */ s32 x998;
-} Unk17AA20;
-void PushTriangleNodeArray(Unk17AA20 *arg0, s8 *arg1, s32 arg2) {
+void PushTriangleNodeArray(ClipWork *arg0, s8 *arg1, s32 arg2) {
     s32 temp_v1;
 
     if (arg2 != 0) {
@@ -2766,8 +2763,8 @@ void PushTriangleNodeArray(Unk17AA20 *arg0, s8 *arg1, s32 arg2) {
         sceVu0CopyVector((s8 *)arg0 + 0x70, arg1 + 0x20);
         sceVu0CopyVector((s8 *)arg0 + 0xC0, arg1 + 0x20);
     }
-    temp_v1 = arg0->x998;
-    arg0->x998 = temp_v1 + 1;
+    temp_v1 = arg0->rotflag;
+    arg0->rotflag = temp_v1 + 1;
     CopyNode((s8 *)arg0 + (temp_v1 * 0x50), arg1);
-    arg0->x998 = arg0->x998 % 3;
+    arg0->rotflag = arg0->rotflag % 3;
 }

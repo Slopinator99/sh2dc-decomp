@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Effect2/hh_class_blood_03.h"
 
+
 typedef int u128 __attribute__((mode(TI)));
 typedef struct {
     u128 *pCurrent;
@@ -41,7 +42,7 @@ u32 Blood03_Object_Draw(HH_Object_Blood_03 *pThis, u8 *pElement, f32 *Current_Po
 
     pPk = HH_Vif1Packet_Current_Get();
     pVertex = D_0039A6B0;
-    pStq = D_0039A6A0[pThis->x14[0]];
+    pStq = D_0039A6A0[pThis->Vertex_Kind];
     {
         f32 *base = D_0039A710;
         sceVu0CopyVector(Rgba, base);

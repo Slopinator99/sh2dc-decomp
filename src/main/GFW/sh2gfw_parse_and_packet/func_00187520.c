@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
-typedef struct { u32 w[4]; } Q;
-typedef struct { s32 x0; s32 *x4; s32 x8; Q *xC; Q *x10[4]; Q *x20[4][16]; s8 p120[0x420]; u8 x540[4]; u8 x544[4][16]; u8 x584[4][16][16]; } B;
+typedef struct { s32 x0; s32 *x4; s32 x8; Q_WORDDATA *xC; Q_WORDDATA *x10[4]; Q_WORDDATA *x20[4][16]; s8 p120[0x420]; u8 x540[4]; u8 x544[4][16]; u8 x584[4][16][16]; } B;
 static inline s32 sz(u16 n) {
     return n + 1;
 }
@@ -12,16 +12,16 @@ static inline s32 s1(u16 n) {
 static inline s32 s2(s32 n) {
     return n + 1;
 }
-static inline Q *ad(Q *p, u16 n) {
+static inline Q_WORDDATA *ad(Q_WORDDATA *p, u16 n) {
     return p + 1 + n + 1;
 }
-s32 sh2gfw_parse_local(Q *d_h, B *pB) {
+s32 sh2gfw_parse_local(Q_WORDDATA *d_h, B *pB) {
     s32 itex;
-    Q *sge;
+    Q_WORDDATA *sge;
     s32 igg;
     s32 ivv;
-    Q *p;
-    Q *q;
+    Q_WORDDATA *p;
+    Q_WORDDATA *q;
     u16 n;
 
     p = d_h;
@@ -47,10 +47,10 @@ s32 sh2gfw_parse_local(Q *d_h, B *pB) {
                 do {
                     q = p;
                     pB->x584[ivv][igg][itex]++;
-                    p += q->w[1] >> 4;
-                } while (q->w[2] != 0);
+                    p += q->ui32[1] >> 4;
+                } while (q->ui32[2] != 0);
                 pB->x544[ivv][igg]++;
-            } while (sge[1].w[3] != 0);
+            } while (sge[1].ui32[3] != 0);
         } while (((u8 *)pB->x20[ivv][igg])[3] == 0);
         pB->x540[ivv] = igg + 1;
     }

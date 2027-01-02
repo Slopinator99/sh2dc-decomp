@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 p0; s16 st; u16 u6; u16 u8_; } I;
-typedef struct { s32 p0; s32 cur, nxt, ocur, onxt, size, u18, u1C, u20; u16 u24, u26; s16 p28; u16 u2A, u2C, u2E; s8 u30, u31; s16 p32; I *a, *b; s8 p3C[0x44]; f32 spd; s8 p84[0xC]; } A;
+typedef struct { s32 p0; s32 cur, nxt, ocur, onxt, size, u18, u1C, u20; u16 u24, u26; s16 p28; u16 u2A, u2C, u2E; s8 u30, u31; s16 p32; _AnimeInfo *a, *b; s8 p3C[0x44]; f32 spd; s8 p84[0xC]; } A;
 typedef struct { s8 p[0x10]; s16 kind; s8 p12[0x1DE]; A lo, up; } S;
 s32 shCharacterAnimeOneFrameSize(u16);
-void shCharacterAnimeSet(S *scp, s32 ctrl, s32 inter, I *info, s32 anime) {
+void shCharacterAnimeSet(S *scp, s32 ctrl, s32 inter, _AnimeInfo *info, s32 anime) {
     A *an;
     switch (ctrl) {
     case 0:
@@ -32,10 +32,10 @@ void shCharacterAnimeSet(S *scp, s32 ctrl, s32 inter, I *info, s32 anime) {
     case 0:
     case 2:
         an->u18 = 0;
-        if (info->st < 0) {
-            an->u2C = an->u2E = info->u8_;
+        if (info->speed < 0) {
+            an->u2C = an->u2E = info->end;
         } else {
-            an->u2C = an->u2E = info->u6;
+            an->u2C = an->u2E = info->start;
         }
         an->nxt = an->cur + an->size * an->u2E;
         an->u1C = an->u20 = 0;
@@ -48,10 +48,10 @@ void shCharacterAnimeSet(S *scp, s32 ctrl, s32 inter, I *info, s32 anime) {
     case 8:
         switch (inter) {
         case 4:
-            if (info->st < 0) {
-                an->u2E = info->u8_;
+            if (info->speed < 0) {
+                an->u2E = info->end;
             } else {
-                an->u2E = info->u6;
+                an->u2E = info->start;
             }
             break;
         case 8:

@@ -5,11 +5,19 @@
    retail versions. Fields xNN are fillers of ours. */
 
 typedef struct Cluster Cluster;
+typedef struct ClusterElement ClusterElement;
 typedef struct DefaultClusterNode DefaultClusterNode;
 
 struct Cluster {
     /* 0x00 */ unsigned int n_nodes;
     /* 0x04 */ unsigned int element_offset;
+}; /* 0x8 */
+
+struct ClusterElement {
+    /* 0x00 */ short x;
+    /* 0x02 */ short y;
+    /* 0x04 */ short z;
+    /* 0x06 */ short index;
 }; /* 0x8 */
 
 struct DefaultClusterNode {

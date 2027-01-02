@@ -28,7 +28,7 @@ void enTYUInitData(EnLOCAL_DATA *dp) {
 
     mode = enGetMode();
     dp->kind2 = 1;
-    switch (dp->sslv = *(s8 *)((s32)dp->scp + 0x100)) {
+    switch (dp->sslv = *(s8 *)&((SubCharacter *)dp->scp)->en_first_status) {
     case 1:
     case 3:
         ST(4, 0)

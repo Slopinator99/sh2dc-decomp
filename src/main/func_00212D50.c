@@ -36,7 +36,7 @@ void enONIStartDeath(EnLOCAL_DATA *dp) {
     f32 f;
     s32 r;
     s32 j;
-#define PT (*(EnLOCAL_DATA **)((s8 *)dp + 0xC8))
+#define PT (((EnLOCAL_DATA *)((EnLOCAL_DATA *)dp)->u.red.tp))
     dp->mlv = 10;
     dp->slv = 0;
     PT->mlv = 10;

@@ -23,10 +23,10 @@ struct HH_Object_Flame_00_Particle {
 
 struct HH_Object_Flame_00 {
     /* 0x00 */ Object_DataBlock_Header Header;
-    /* 0x08 */ unsigned char Step;
-    /* 0x0C */ float Timer;
-    /* 0x10 */ unsigned int Particle_DrawNum;
-    int x14[3];
+    /* 0x10 */ unsigned char Step;
+    /* 0x14 */ float Timer;
+    /* 0x18 */ unsigned int Particle_DrawNum;
+    int x1C;
     /* 0x20 */ float Wind[4];
     /* 0x30 */ HH_Object_Flame_00_Particle Particle[100];
 }; /* 0x1F70 */

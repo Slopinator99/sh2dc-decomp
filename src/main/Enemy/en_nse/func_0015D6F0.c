@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "sub_character.h"
 /* RODATA: 0x3C23D0 */
 
 typedef int u128 __attribute__((mode(TI)));
@@ -52,7 +53,7 @@ void enNSECtrlDown(En *dp) {
             FALL
         }
         enNSESetDownTime(dp);
-        if (*(s32 *)((s32)dp->scp + 0x100) == 3 || *(s32 *)((s32)dp->scp + 0x100) == 4) {
+        if (((SubCharacter *)dp->scp)->en_first_status == 3 || ((SubCharacter *)dp->scp)->en_first_status == 4) {
             XA8 += enCalcTimer(600);
         }
         dp->sub++;

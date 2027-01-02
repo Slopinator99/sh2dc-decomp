@@ -3,20 +3,8 @@
 #include "jp_as_eu.h"
 #include "version.h"
 #include "mc_2001.h"
+#include "MC/mc_menu_local.h"
 
-typedef struct 
-{
-  u8 p0;
-  u8 no;
-  u8 p2;
-  u8 p3;
-  u8 p4;
-  u8 flag;
-  u16 h6;
-  s32 x8;
-  s32 xC;
-  u8 p10[MC_ENTRY_PAD];
-} McSave;
 typedef struct 
 {
   u8 pad[MC_START];

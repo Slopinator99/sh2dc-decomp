@@ -91,8 +91,8 @@ Can run next to stage 2, because typing a table usually settles its struct.
 
 Done when no file needs `M2C_FIELD` and every function has an original name, or one of ours, or a note that its purpose is unknown.
 
-Reached on 2027-01-02. Not part of that goal and still open: about 40 files with hand-written offsets, 143 files with a struct
-of their own (`Unk...`), about 180 files where the beta's type does not fit, and the data without a type (see stage 2).
+Reached on 2027-01-02. Not part of that goal and still open: about 300 hand-written offsets (mostly Sony's libraries
+and packet code), about 180 files where the beta's type does not fit, and the data without a type (see stage 2).
 
 ## Stage 4: complete and verifiable (done)
 
@@ -107,7 +107,7 @@ of their own (`Unk...`), about 180 files where the beta's type does not fit, and
 
 Nothing of this is needed for a build; every version is byte-identical. Most useful first:
 
-1. **Structs:** 143 files have a struct of their own (`Unk<address>`), about 40 write offsets by hand, and about 180 keep a local type because the
+1. **Structs:** about 300 hand-written offsets, mostly in Sony's libraries and packet code, and about 180 files that keep a local type because the
    beta's does not fit.
 2. **Names:** 1,230 main functions have a name of ours that only says what the code seems to do. Check them, and replace them where an original turns up.
 3. **Data without a type:** 417 objects, 26 KB, 21 KB of it zeros; and the sizes of 436 open arrays.

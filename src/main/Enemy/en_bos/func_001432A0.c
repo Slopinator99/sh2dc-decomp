@@ -13,13 +13,13 @@ f32 shGetDT(void);
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
-    /* 0x00 */ s8 x00;
+    /* 0x00 */ s8 active;
     s8 p01[0x1];
-    /* 0x02 */ s8 x02;
-} Unk1432A0;
+    /* 0x02 */ s8 step;
+} BulletState;
 s32 enBOSCheckPlayerLastBullet(EnLOCAL_DATA *arg0) {
     s32 temp_v0;
-    Unk1432A0 *temp_v1;
+    BulletState *temp_v1;
 
     if (enemyIsPlayerOutOfBullets() == 0) {
         return 0;
@@ -34,8 +34,8 @@ s32 enBOSCheckPlayerLastBullet(EnLOCAL_DATA *arg0) {
         return 0;
     }
     temp_v1 = arg0->u.bos.insect_dp;
-    if ((temp_v1 != NULL) && (temp_v1->x00 != 0) && (temp_v1->x02 < 2)) {
-        temp_v1->x02 = 2;
+    if ((temp_v1 != NULL) && (temp_v1->active != 0) && (temp_v1->step < 2)) {
+        temp_v1->step = 2;
     }
     D_011377EC |= 0x04000000;
     return 1;

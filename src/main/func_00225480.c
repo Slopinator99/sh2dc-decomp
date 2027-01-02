@@ -1,20 +1,7 @@
 /* CFLAGS: -O2,p */
 /* mcCancelCheckJobs: a name of ours, the original name is not known */
 #include "version.h"
-typedef struct {
-    signed char kind; /* 0x0 */
-    signed char id;   /* 0x1 */
-    signed char pad[2];
-} McJob;
-typedef struct {
-    char pad0[V2001(0x2B2B0, 0x1F910)];
-    McJob job[16];     /* 0x2B2B0 */
-    char pad2B2F0[0x8D];
-    signed char head;  /* 0x2B37D */
-    signed char tail;  /* 0x2B37E */
-    char pad2B37F[0x167];
-    short x2B4E6;      /* 0x2B4E6 */
-} McWork;
+#include "MC/mc_work_local.h"
 extern McWork *D_011F3300;
 void mcPushJob(int a, signed char id, int b);
 

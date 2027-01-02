@@ -1,7 +1,5 @@
+#include "Effect2/hh_packet_local.h"
 /* CFLAGS: -O2,p */
-typedef struct {
-    unsigned int *pCurrent;
-} Vif1Packet;
 extern Vif1Packet pQueue;
 extern unsigned long long D_0039DEA0[2];
 void HH_Vif1PacketBuffer_GifTag_Close(void);

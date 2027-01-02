@@ -3,6 +3,7 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { f32 f[4]; } V4;
@@ -69,7 +70,7 @@ void enMKNCtrlDown(En *dp) {
             FALL
         }
         enMKNSetDownTime(dp);
-        if (*(s32 *)((s32)dp->scp + 0x100) == 3 || *(s32 *)((s32)dp->scp + 0x100) == 4) {
+        if (((SubCharacter *)dp->scp)->en_first_status == 3 || ((SubCharacter *)dp->scp)->en_first_status == 4) {
             XA8 += enCalcTimer(600);
         }
         dp->sub++;

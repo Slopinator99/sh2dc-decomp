@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "MC/mc_local.h"
 /* mcJobDeleteData (src/MC/mc.c, beta debug symbols) */
 typedef struct {
     char pad0[V2001(0x2B37B, 0x1F9DB)];
@@ -12,15 +13,6 @@ typedef struct {
     char pad2B388[0x2B9D4 - 0x2B388];
     char path[1];             /* 0x2B9D4 */
 } McWork;
-typedef struct {
-    int flag;                 /* 0x011F3310 */
-    signed char pad4;
-    signed char slot;         /* 0x011F3315 */
-    signed char dir;          /* 0x011F3316 */
-    signed char file;         /* 0x011F3317 */
-    int x8;                   /* 0x011F3318 */
-    int fd;                   /* 0x011F331C */
-} McCtl;
 extern McWork *D_011F3300;
 extern McCtl D_011F3310;
 void mcSetFileName(signed char dir, signed char file);

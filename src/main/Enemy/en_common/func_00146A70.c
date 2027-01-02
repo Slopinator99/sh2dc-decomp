@@ -33,7 +33,7 @@ SubCharacter *enGetNearCharacter(EnLOCAL_DATA *dp) {
     scp = shBattleGetTargetHuman(dp->scp, 0);
     dist = dxz((f32 *)(ShVec4 *)&scp->pos, (f32 *)(ShVec4 *)&dp->scp->pos);
     for (i = 0; i < 32; i++, tp++) {
-        if (tp->kind != 0 && tp != dp && *(f32 *)((s8 *)tp->scp + 0x164) > 0.0f) {
+        if (tp->kind != 0 && tp != dp && ((SubCharacter *)tp->scp)->battle.hp > 0.0f) {
             d = dxz((f32 *)(ShVec4 *)&tp->scp->pos, (f32 *)(ShVec4 *)&dp->scp->pos);
             if (d < dist) {
                 dist = d;

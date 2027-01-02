@@ -24,19 +24,19 @@ void mpegSequenceDisplayExtension(void)
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0x144];
-    /* 0x144 */ s32 x144;
-    /* 0x148 */ s32 x148;
-    /* 0x14C */ s32 x14C;
-} Unk2BB070;
-void mpegSequenceDisplayExtension(Unk2BB070 *arg0) {
+    /* 0x144 */ s32 matrix_coefficients;
+    /* 0x148 */ s32 display_width;
+    /* 0x14C */ s32 display_height;
+} MpegSequence;
+void mpegSequenceDisplayExtension(MpegSequence *arg0) {
     mpegGetBits(arg0, 3);
     if (mpegGetBits(arg0, 1) != 0) {
         mpegGetBits(arg0, 8);
         mpegGetBits(arg0, 8);
-        arg0->x144 = mpegGetBits(arg0, 8);
+        arg0->matrix_coefficients = mpegGetBits(arg0, 8);
     }
-    arg0->x148 = mpegGetBits(arg0, 0xE);
+    arg0->display_width = mpegGetBits(arg0, 0xE);
     mpegGetBits(arg0, 1);
-    arg0->x14C = mpegGetBits(arg0, 0xE);
+    arg0->display_height = mpegGetBits(arg0, 0xE);
 }
 #endif

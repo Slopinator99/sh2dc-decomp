@@ -3853,3 +3853,17 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - The files in `rom/ntsc-u` and `rom/pal-dc` are the same as the ones on the discs (compared with a new extraction).
 - New in `tools/`: `check_objects.py`, `check_headers.py`, `declperm.py`, `install_match.py`. The four open near-matches are in
   `src/nonmatching/`; 30 old drafts of functions that are C by now are gone.
+
+## 2027-01-02: no more nameless structs, shared headers, fewer hand-written offsets
+
+- All 144 files that had a struct called `Unk<address>` are done. About half use the beta's type now. In the others the struct
+  stays local, because the compiler orders loads differently with the beta's type, or because the beta has none; the struct and its
+  fields carry names there (the beta's where the offset fits, names of ours otherwise).
+- **The header of the effect objects grew.** `Object_DataBlock_Header` takes 16 bytes in every retail version, 8 in the beta. All
+  `HH_Object_*` types were shifted by 8 in our headers; code had worked around it with offsets. 40 files use the real fields now.
+- Repeated definitions moved to headers: `libgcc/fp_bit_f.h` and `fp_bit_d.h` (soft float), `newlib/stdio_local.h` (`FILE`),
+  `Effect2/hh_gcc_packet.h`, and `<Dir>/<file>_local.h` for definitions that several functions of one original file share.
+- Hand-written offsets (`*(int *)(p + 0x10)`): 743 before, 304 now. An earlier count of 166 was too low, its search pattern missed
+  most of them. What is left is mostly Sony's libraries (mpeg, pad, sif) and packet code.
+- `tools/check_objects.py` had a hole: after a failed compile it compared the object from before the change and called the file
+  unchanged. It removes such objects now. 116 files of this batch had slipped through and were put back or repaired.
