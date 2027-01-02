@@ -60,8 +60,8 @@ State on 2027-01-01: **every data byte is accounted for, in all seven versions**
 differ). Main executable of NTSC-U v2.01: 336 KB of the 1,295 KB come from source and 959 KB are extracted (files of the
 disc, fonts, textures, VU programs). Overlays: all 179 KB come from source. Steps 1 to 4 and 6 are done.
 
-That is a statement about bytes, not about meaning. `src/data/untyped` holds what has no real type: 353 objects with 25 KB in the
-main executable (20 KB of them zeros) and 64 with 1.6 KB in the overlays. No code names most of them, or the code shows only
+That is a statement about bytes, not about meaning. `src/data/untyped` holds what has no real type: 141 objects with 18 KB in the
+main executable (14 KB of them zeros) and 64 with 1.6 KB in the overlays. No code names most of them, or the code shows only
 a part of their layout, so the source gives no more to go by. Everything the code does name with a clear type was moved out on 2027-01-02.
 
 Step 5: `src/data/bss` defines 2,117 variables (NTSC-U) that describe 99.6% of the 28 MB of memory without start values, and

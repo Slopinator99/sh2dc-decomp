@@ -3889,3 +3889,12 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
   - 001551B0: 5 registers (address of `q[i]` in v0 instead of t0, the new packet pointer in a1 instead of v0).
   - `enEfctDrawInsect` (00153FC0): identical in USA v2.01, the Director's Cut and Korea. The 2001 releases and Saigo have `func_00153F50` inlined, and
     there 33 words have other registers in every form tried. The `asm` block stays, because one source has to fit all seven.
+
+## Data without a type: 205 objects left of 417 (2027-01-02)
+
+- **Math constants of the C library.** What looked like pairs of an integer and a float are doubles: the pieces of pi/2, the sine and cosine
+  coefficients, the tables of `atanf` and `atan2f`, the limits of `float`. `src/data/newlib_constants.c` has them with their fdlibm names.
+- **File lists.** 150 objects of 32 zero bytes are empty file lists of the room table; with the tables that point to them they are typed now
+  (`src/data/unknown_file.c`, `src/data/FilesList/room_lists.c`).
+- Left in `src/data/untyped`: 141 objects with 18 KB in the main executable, 14 KB of them zeros, and 64 with 1.6 KB in the overlays. Code uses 70 of
+  them in part. The rest has no reader, so its layout cannot be told from the source.

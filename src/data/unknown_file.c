@@ -2339,162 +2339,71 @@ extern FileEntry F_data_chr_item_ura0_mdl;
 extern FileEntry F_data_chr_item_ura1_mdl;
 extern FileEntry F_data_chr_item_ura2_mdl;
 extern FileEntry F_data_chr_item_ura3_mdl;
+extern FileEntry *D_0036B3E0[8];
+extern FileEntry *D_0036B400[8];
+extern FileEntry *D_0036B420[8];
+extern FileEntry *D_00370030[8];
+extern FileEntry *D_00370050[8];
+extern FileEntry *D_003709C0[8];
+extern FileEntry *D_003709E0[8];
+extern FileEntry *D_00370A00[8];
+extern FileEntry *D_00370A20[8];
+extern FileEntry *D_00370A40[8];
+extern FileEntry *D_00370A60[8];
+extern FileEntry *D_00370A80[8];
+extern FileEntry *D_00370AA0[8];
+extern FileEntry *D_00370AC0[8];
+extern FileEntry *D_00370AE0[8];
+extern FileEntry *D_00370B00[8];
+extern FileEntry *D_00371640[8];
+extern FileEntry *D_00371660[8];
+extern FileEntry *D_00371680[8];
+extern FileEntry *D_00371980[8];
+extern FileEntry *D_003719A0[8];
+extern FileEntry *D_003719C0[8];
+extern FileEntry *D_003719E0[8];
+extern FileEntry *D_00371A00[8];
+extern FileEntry *D_00371A20[8];
+extern FileEntry *D_00371A40[8];
+extern FileEntry *D_00371A60[8];
+extern FileEntry *D_00371A80[8];
+extern FileEntry *D_0036C780[8];
+extern FileEntry *D_0036C7A0[8];
+extern FileEntry *D_0036C7C0[8];
+extern FileEntry *D_0036C7E0[8];
+extern FileEntry *D_0036C800[8];
+extern FileEntry *D_0036C820[8];
+extern FileEntry *D_0036C840[8];
+extern FileEntry *D_0036C860[8];
+extern FileEntry *D_0036C880[8];
+extern FileEntry *D_00371D30[8];
+extern FileEntry *D_00371D50[8];
+extern FileEntry *D_00371D70[8];
+extern FileEntry *D_00371D90[8];
+extern FileEntry *D_00372BC0[8];
+extern FileEntry *D_00372BE0[8];
+extern FileEntry *D_00372C00[8];
+extern FileEntry *D_00372C20[8];
+extern FileEntry *D_00373E10[8];
+extern FileEntry *D_00373E30[8];
+extern FileEntry *D_00373E50[8];
+extern FileEntry *D_00373E70[8];
+extern FileEntry *D_00373E90[8];
+extern FileEntry *D_00373EB0[8];
+extern FileEntry *D_00373ED0[8];
+extern FileEntry *D_00373EF0[8];
 extern u8 D_003699A0[];
-extern u8 D_00369A40[];
-extern u8 D_00369A80[];
-extern u8 D_00369AA0[];
-extern u8 D_00369D40[];
-extern u8 D_00369D60[];
-extern u8 D_00369D80[];
-extern u8 D_00369DA0[];
-extern u8 D_0036A040[];
-extern u8 D_0036A060[];
-extern u8 D_0036A080[];
-extern u8 D_0036A0A0[];
-extern u8 D_0036A1C0[];
-extern u8 D_0036A1E0[];
-extern u8 D_0036A200[];
-extern u8 D_0036A220[];
-extern u8 D_0036A280[];
-extern u8 D_0036A2A0[];
-extern u8 D_0036A4C0[];
-extern u8 D_0036A4E0[];
-extern u8 D_0036A500[];
-extern u8 D_0036A520[];
-extern u8 D_0036A640[];
-extern u8 D_0036A660[];
-extern u8 D_0036A680[];
-extern u8 D_0036A6A0[];
-extern u8 D_0036A7C0[];
-extern u8 D_0036A7E0[];
-extern u8 D_0036A800[];
-extern u8 D_0036A820[];
-extern u8 D_0036A8C0[];
-extern u8 D_0036AA40[];
-extern u8 D_0036AB40[];
-extern u8 D_0036AC40[];
-extern u8 D_0036AD40[];
-extern u8 D_0036B040[];
-extern u8 D_0036B3E0[];
-extern u8 D_0036B400[];
-extern u8 D_0036B420[];
 extern u8 D_0036BA20[];
-extern u8 D_0036C140[];
-extern u8 D_0036C200[];
-extern u8 D_0036C220[];
-extern u8 D_0036C240[];
-extern u8 D_0036C260[];
-extern u8 D_0036C780[];
-extern u8 D_0036C7A0[];
-extern u8 D_0036C7C0[];
-extern u8 D_0036C7E0[];
-extern u8 D_0036C800[];
-extern u8 D_0036C820[];
-extern u8 D_0036C840[];
-extern u8 D_0036C860[];
-extern u8 D_0036C880[];
-extern u8 D_0036D420[];
-extern u8 D_0036D440[];
-extern u8 D_0036D460[];
-extern u8 D_0036D480[];
-extern u8 D_0036D4A0[];
-extern u8 D_0036D4C0[];
-extern u8 D_0036D4E0[];
-extern u8 D_0036D500[];
-extern u8 D_0036D520[];
 extern u8 D_0036D7A0[];
-extern u8 D_0036D940[];
-extern u8 D_0036D960[];
-extern u8 D_0036D980[];
-extern u8 D_0036D9A0[];
-extern u8 D_0036DAC0[];
-extern u8 D_0036DAE0[];
-extern u8 D_0036DB00[];
-extern u8 D_0036DB20[];
-extern u8 D_0036DB40[];
-extern u8 D_0036DB60[];
-extern u8 D_0036DB80[];
-extern u8 D_0036DBA0[];
-extern u8 D_0036DF40[];
-extern u8 D_0036DF60[];
-extern u8 D_0036DF80[];
-extern u8 D_0036DFA0[];
-extern u8 D_0036E340[];
-extern u8 D_0036E360[];
-extern u8 D_0036E380[];
-extern u8 D_0036FCD0[];
-extern u8 D_0036FD30[];
-extern u8 D_0036FD50[];
-extern u8 D_0036FD70[];
-extern u8 D_00370030[];
-extern u8 D_00370050[];
-extern u8 D_003701C0[];
-extern u8 D_00370200[];
-extern u8 D_00370220[];
-extern u8 D_003702E0[];
-extern u8 D_00370300[];
-extern u8 D_003703E0[];
-extern u8 D_00370400[];
-extern u8 D_00370500[];
-extern u8 D_00370600[];
 extern u8 D_00370660[];
-extern u8 D_00370700[];
-extern u8 D_00370800[];
-extern u8 D_003709C0[];
-extern u8 D_003709E0[];
-extern u8 D_00370A00[];
-extern u8 D_00370A20[];
-extern u8 D_00370A40[];
-extern u8 D_00370A60[];
-extern u8 D_00370A80[];
-extern u8 D_00370AA0[];
-extern u8 D_00370AC0[];
-extern u8 D_00370AE0[];
-extern u8 D_00370B00[];
 extern u8 D_003713C0[];
 extern u8 D_003713E0[];
-extern u8 D_00371640[];
-extern u8 D_00371660[];
-extern u8 D_00371680[];
 extern u8 D_00371860[];
-extern u8 D_003718E0[];
-extern u8 D_00371900[];
-extern u8 D_00371920[];
-extern u8 D_00371980[];
-extern u8 D_003719A0[];
-extern u8 D_003719C0[];
-extern u8 D_003719E0[];
-extern u8 D_00371A00[];
-extern u8 D_00371A20[];
-extern u8 D_00371A40[];
-extern u8 D_00371A60[];
-extern u8 D_00371A80[];
-extern u8 D_00371B10[];
-extern u8 D_00371BF0[];
-extern u8 D_00371C10[];
-extern u8 D_00371D30[];
-extern u8 D_00371D50[];
-extern u8 D_00371D70[];
-extern u8 D_00371D90[];
 extern u8 D_00371E20[];
 extern u8 D_00371F20[];
 extern u8 D_00371F40[];
 extern u8 D_00371F60[];
-extern u8 D_00372240[];
-extern u8 D_00372840[];
-extern u8 D_00372BC0[];
-extern u8 D_00372BE0[];
-extern u8 D_00372C00[];
-extern u8 D_00372C20[];
 extern u8 D_00373810[];
-extern u8 D_00373E10[];
-extern u8 D_00373E30[];
-extern u8 D_00373E50[];
-extern u8 D_00373E70[];
-extern u8 D_00373E90[];
-extern u8 D_00373EB0[];
-extern u8 D_00373ED0[];
-extern u8 D_00373EF0[];
 extern u8 D_00375710[];
 extern u8 D_0038A070[];
 extern u8 D_0038A450[];
@@ -2513,10 +2422,6 @@ extern u8 D_00396800[];
 extern u8 D_00396BE0[];
 extern u8 D_0039BE38[];
 extern u8 D_0039E780[];
-extern u8 D_003A9A50[];
-extern u8 D_003A9B50[];
-extern u8 D_003A9B70[];
-extern u8 D_003A9B90[];
 extern u8 D_003ACE90[];
 extern u8 D_003AE6A0[];
 extern u8 D_003AE9A8[];
@@ -3224,8 +3129,11 @@ FileEntry *D_003699C0[8] = {
 FileEntry *D_003699E0[8] = { &F_data_bg_hp_hp30_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00369A00[8] = { &F_data_bg_hp_hp31_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00369A20[8] = { &F_data_bg_hp_hp32_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_00369A40[8] = { 0 };
 FileEntry *D_00369A60[8] = { 0, 0, 0, 0, &F_data_bg_hp_hp34TR_tex, 0, 0, 0 };
 
+FileEntry *D_00369A80[8] = { 0 };
+FileEntry *D_00369AA0[8] = { 0 };
 FileEntry *D_00369AC0[8] = {
     &F_data_bg_hp_hp37_map, &F_data_bg_hp_hp37_cld, &F_data_bg_hp_hp37_cam, &F_data_bg_hp_hp37_kg2, 0, 0, 0, 0,
 };
@@ -3261,6 +3169,10 @@ FileEntry *D_00369CE0[8] = { &F_data_bg_hp_hp54_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00369D00[8] = { &F_data_bg_hp_hp55_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00369D20[8] = { &F_data_bg_hp_hp56_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_00369D40[8] = { 0 };
+FileEntry *D_00369D60[8] = { 0 };
+FileEntry *D_00369D80[8] = { 0 };
+FileEntry *D_00369DA0[8] = { 0 };
 FileEntry *D_00369DC0[8] = {
     &F_data_bg_hp_hp61_map, &F_data_bg_hp_hp61_cld, &F_data_bg_hp_hp61_cam, &F_data_bg_hp_hp61_kg2, 0, 0, 0, 0,
 };
@@ -3298,6 +3210,10 @@ FileEntry *D_00369FE0[8] = { &F_data_bg_hp_hp78_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A000[8] = { &F_data_bg_hp_hp79_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A020[8] = { &F_data_bg_hp_hp80_map, 0, 0, 0, &F_data_bg_hp_hp80TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036A040[8] = { 0 };
+FileEntry *D_0036A060[8] = { 0 };
+FileEntry *D_0036A080[8] = { 0 };
+FileEntry *D_0036A0A0[8] = { 0 };
 FileEntry *D_0036A0C0[8] = {
     &F_data_bg_hp_hp85_map, &F_data_bg_hp_hp85_cld, &F_data_bg_hp_hp85_cam, &F_data_bg_hp_hp85_kg2, 0, 0, 0, 0,
 };
@@ -3312,11 +3228,17 @@ FileEntry *D_0036A160[8] = { &F_data_bg_hp_hp90_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A180[8] = { &F_data_bg_hp_hp91_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A1A0[8] = { &F_data_bg_hp_hp92_map, 0, 0, 0, &F_data_bg_hp_hp92TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036A1C0[8] = { 0 };
+FileEntry *D_0036A1E0[8] = { 0 };
+FileEntry *D_0036A200[8] = { 0 };
+FileEntry *D_0036A220[8] = { 0 };
 FileEntry *D_0036A240[8] = {
     &F_data_bg_hp_hp97_map, &F_data_bg_hp_hp97_cld, &F_data_bg_hp_hp97_cam, 0, 0, 0, 0, 0,
 };
 FileEntry *D_0036A260[8] = { &F_data_bg_hp_hp98_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_0036A280[8] = { 0 };
+FileEntry *D_0036A2A0[8] = { 0 };
 FileEntry *D_0036A2C0[8] = {
     &F_data_bg_hp_hp101_map, &F_data_bg_hp_hp101_cld, &F_data_bg_hp_hp101_cam, &F_data_bg_hp_hp101_kg2, 0, 0, 0, 0,
 };
@@ -3347,6 +3269,10 @@ FileEntry *D_0036A460[8] = { &F_data_bg_hp_hp114_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A480[8] = { &F_data_bg_hp_hp115_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A4A0[8] = { &F_data_bg_hp_hp116_map, 0, 0, 0, &F_data_bg_hp_hp116TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036A4C0[8] = { 0 };
+FileEntry *D_0036A4E0[8] = { 0 };
+FileEntry *D_0036A500[8] = { 0 };
+FileEntry *D_0036A520[8] = { 0 };
 FileEntry *D_0036A540[8] = {
     &F_data_bg_hp_hp121_map, &F_data_bg_hp_hp121_cld, &F_data_bg_hp_hp121_cam, &F_data_bg_hp_hp121_kg2, 0, 0, 0, 0,
 };
@@ -3361,6 +3287,10 @@ FileEntry *D_0036A5E0[8] = { &F_data_bg_hp_hp126_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A600[8] = { &F_data_bg_hp_hp127_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A620[8] = { &F_data_bg_hp_hp128_map, 0, 0, 0, &F_data_bg_hp_hp128TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036A640[8] = { 0 };
+FileEntry *D_0036A660[8] = { 0 };
+FileEntry *D_0036A680[8] = { 0 };
+FileEntry *D_0036A6A0[8] = { 0 };
 FileEntry *D_0036A6C0[8] = {
     &F_data_bg_hp_hp133_map, &F_data_bg_hp_hp133_cld, &F_data_bg_hp_hp133_cam, &F_data_bg_hp_hp133_kg2,
     &F_data_bg_hp_hp133TR_tex, 0, 0, 0,
@@ -3376,6 +3306,10 @@ FileEntry *D_0036A760[8] = { &F_data_bg_hp_hp138_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A780[8] = { &F_data_bg_hp_hp139_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A7A0[8] = { &F_data_bg_hp_hp140_map, 0, 0, 0, &F_data_bg_hp_hp140TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036A7C0[8] = { 0 };
+FileEntry *D_0036A7E0[8] = { 0 };
+FileEntry *D_0036A800[8] = { 0 };
+FileEntry *D_0036A820[8] = { 0 };
 FileEntry *D_0036A840[8] = {
     &F_data_bg_hp_hp145_map, &F_data_bg_hp_hp145_cld, &F_data_bg_hp_hp145_cam, &F_data_bg_hp_hp145_kg2, 0, 0, 0, 0,
 };
@@ -3383,6 +3317,7 @@ FileEntry *D_0036A860[8] = { &F_data_bg_hp_hp146_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A880[8] = { &F_data_bg_hp_hp147_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036A8A0[8] = { &F_data_bg_hp_hp148_map, 0, 0, 0, &F_data_bg_hp_hp148TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036A8C0[8] = { 0 };
 FileEntry *D_0036A8E0[8] = {
     &F_data_bg_hp_hp150_map, &F_data_bg_hp_hp150_cld, &F_data_bg_hp_hp150_cam, &F_data_bg_hp_hp150_kg2, 0, 0, 0, 0,
 };
@@ -3404,6 +3339,7 @@ FileEntry *D_0036A9E0[8] = {
 FileEntry *D_0036AA00[8] = { &F_data_bg_hp_hp159_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036AA20[8] = { &F_data_bg_hp_hp160_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_0036AA40[8] = { 0 };
 FileEntry *D_0036AA60[8] = {
     &F_data_bg_hp_hp162_map, &F_data_bg_hp_hp162_cld, &F_data_bg_hp_hp162_cam, &F_data_bg_hp_hp162_kg2,
     &F_data_bg_hp_hp162TR_tex, 0, 0, 0,
@@ -3415,6 +3351,7 @@ FileEntry *D_0036AAE0[8] = { &F_data_bg_hp_hp166_map, 0, &F_data_bg_hp_hp166_cam
 FileEntry *D_0036AB00[8] = { &F_data_bg_hp_hp167_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036AB20[8] = { &F_data_bg_hp_hp168_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_0036AB40[8] = { 0 };
 FileEntry *D_0036AB60[8] = {
     &F_data_bg_hp_hp170_map, &F_data_bg_hp_hp170_cld, &F_data_bg_hp_hp170_cam, &F_data_bg_hp_hp170_kg2,
     &F_data_bg_hp_hp170TR_tex, 0, 0, 0,
@@ -3430,6 +3367,7 @@ FileEntry *D_0036ABE0[8] = {
 FileEntry *D_0036AC00[8] = { &F_data_bg_hp_hp175_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036AC20[8] = { &F_data_bg_hp_hp176_map, 0, 0, 0, &F_data_bg_hp_hp176TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036AC40[8] = { 0 };
 FileEntry *D_0036AC60[8] = {
     &F_data_bg_hp_hp178_map, &F_data_bg_hp_hp178_cld, &F_data_bg_hp_hp178_cam, &F_data_bg_hp_hp178_kg2,
     &F_data_bg_hp_hp178TR_tex, 0, 0, 0,
@@ -3445,6 +3383,7 @@ FileEntry *D_0036ACE0[8] = {
 FileEntry *D_0036AD00[8] = { &F_data_bg_hp_hp183_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036AD20[8] = { &F_data_bg_hp_hp184_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_0036AD40[8] = { 0 };
 FileEntry *D_0036AD60[8] = {
     &F_data_bg_hp_hp186_map, &F_data_bg_hp_hp186_cld, &F_data_bg_hp_hp186_cam, &F_data_bg_hp_hp186_kg2, 0, 0, 0, 0,
 };
@@ -3488,6 +3427,7 @@ FileEntry *D_0036AFE0[8] = {
 FileEntry *D_0036B000[8] = { &F_data_bg_hp_hp207_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036B020[8] = { &F_data_bg_hp_hp208_map, 0, 0, 0, &F_data_bg_hp_hp208TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036B040[8] = { 0 };
 FileEntry *D_0036B060[8] = {
     &F_data_bg_hp_hp210_map, &F_data_bg_hp_hp210_cld, &F_data_bg_hp_hp210_cam, &F_data_bg_hp_hp210_kg2,
     &F_data_bg_hp_hp210TR_tex, 0, 0, 0,
@@ -3595,6 +3535,9 @@ void *D_0036B450[242] = {
 
 /* ---- lies between the data of FilesList/fileslist_bg and Chacter/m3_bos ---- */
 
+FileEntry *D_0036B3E0[8] = { 0 };
+FileEntry *D_0036B400[8] = { 0 };
+FileEntry *D_0036B420[8] = { 0 };
 FileEntry *D_0036B980[8] = { &F_data_bg_ap_apGB_tex, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_0036B9A0[8] = {
@@ -3701,6 +3644,7 @@ FileEntry *D_0036C0C0[8] = {
 FileEntry *D_0036C0E0[8] = { &F_data_bg_ap_ap59_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036C100[8] = { &F_data_bg_ap_ap60_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036C120[8] = { &F_data_bg_ap_ap61_map, 0, 0, 0, &F_data_bg_ap_ap61TR_tex, 0, 0, 0 };
+FileEntry *D_0036C140[8] = { 0 };
 FileEntry *D_0036C160[8] = { &F_data_bg_ap_ap63_map, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_0036C180[8] = {
@@ -3710,6 +3654,10 @@ FileEntry *D_0036C1A0[8] = { &F_data_bg_ap_ap65_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036C1C0[8] = { &F_data_bg_ap_ap66_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036C1E0[8] = { &F_data_bg_ap_ap67_map, 0, 0, 0, &F_data_bg_ap_ap67TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036C200[8] = { 0 };
+FileEntry *D_0036C220[8] = { 0 };
+FileEntry *D_0036C240[8] = { 0 };
+FileEntry *D_0036C260[8] = { 0 };
 FileEntry *D_0036C280[8] = {
     &F_data_bg_ap_ap72_map, &F_data_bg_ap_ap72_cld, &F_data_bg_ap_ap72_cam, &F_data_bg_ap_ap72_kg2, 0, 0, 0, 0,
 };
@@ -3857,9 +3805,13 @@ void *D_0036B840[4] = { (void *)D_00373F20, (void *)D_00373F10, 0, 0 };
 
 /* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
 
+FileEntry *D_0036E340[8] = { 0 };
+FileEntry *D_0036E360[8] = { 0 };
+FileEntry *D_0036E380[8] = { 0 };
 FileEntry *D_0036FC90[8] = { &F_data_bg_ca_caGB_tex, 0, &F_data_bg_ca_caGB_cam, 0, 0, 0, 0, 0 };
 FileEntry *D_0036FCB0[8] = { 0, 0, 0, 0, &F_data_bg_ca_ca01TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036FCD0[8] = { 0 };
 FileEntry *D_0036FCF0[8] = {
     &F_data_bg_ca_ca03_map, &F_data_bg_ca_ca03_cld, &F_data_bg_ca_ca03_cam, 0, 0, 0, 0, 0,
 };
@@ -3868,6 +3820,9 @@ FileEntry *D_0036FD10[8] = {
     &F_data_bg_ca_ca04_map, &F_data_bg_ca_ca04_cld, &F_data_bg_ca_ca04_cam, 0, 0, 0, 0, 0,
 };
 
+FileEntry *D_0036FD30[8] = { 0 };
+FileEntry *D_0036FD50[8] = { 0 };
+FileEntry *D_0036FD70[8] = { 0 };
 FileEntry *D_0036FD90[8] = {
     &F_data_bg_ca_ca08_map, &F_data_bg_ca_ca08_cld, &F_data_bg_ca_ca08_cam, 0, 0, 0, 0, 0,
 };
@@ -3954,6 +3909,8 @@ void *D_0036B850[4] = { (void *)D_00370080, (void *)D_00370070, 0, 0 };
 
 /* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
 
+FileEntry *D_00370030[8] = { 0 };
+FileEntry *D_00370050[8] = { 0 };
 FileEntry *D_00370100[8] = { &F_data_bg_cb_cbGB_tex, 0, &F_data_bg_cb_cbGB_cam, 0, 0, 0, 0, 0 };
 FileEntry *D_00370120[8] = { 0, 0, 0, 0, &F_data_bg_cb_cb01TR_tex, 0, 0, 0 };
 
@@ -3977,11 +3934,14 @@ FileEntry *D_003701A0[8] = {
     &F_data_chr_item_c4b_mdl, &F_data_chr_item_cab_mdl, 0,
 };
 
+FileEntry *D_003701C0[8] = { 0 };
 FileEntry *D_003701E0[8] = {
     &F_data_bg_cb_cb07_map, &F_data_bg_cb_cb07_cld, &F_data_bg_cb_cb07_cam, &F_data_bg_cb_cb07_kg2, 0,
     &F_data_chr_item_ura2_mdl, &F_data_chr_item_ura2_mdl, 0,
 };
 
+FileEntry *D_00370200[8] = { 0 };
+FileEntry *D_00370220[8] = { 0 };
 FileEntry *D_00370240[8] = {
     &F_data_bg_cb_cb10_map, &F_data_bg_cb_cb10_cld, &F_data_bg_cb_cb10_cam, &F_data_bg_cb_cb10_kg2, 0,
     &F_data_chr_item_c9b_mdl, 0, 0,
@@ -4006,6 +3966,8 @@ FileEntry *D_003702C0[8] = {
     &F_data_bg_cb_cb14_map, &F_data_bg_cb_cb14_cld, &F_data_bg_cb_cb14_cam, &F_data_bg_cb_cb14_kg2, 0,
     &F_data_chr_item_ura2_mdl, &F_data_chr_item_ura2_mdl, 0,
 };
+FileEntry *D_003702E0[8] = { 0 };
+FileEntry *D_00370300[8] = { 0 };
 FileEntry *D_00370320[8] = { 0, 0, 0, 0, 0, &F_data_chr_item_c1b_mdl, &F_data_chr_item_dhv_mdl, 0 };
 
 FileEntry *D_00370340[8] = {
@@ -4033,6 +3995,8 @@ FileEntry *D_003703C0[8] = {
     &F_data_chr_item_c3b_mdl, &F_data_chr_item_cbb_mdl, 0,
 };
 
+FileEntry *D_003703E0[8] = { 0 };
+FileEntry *D_00370400[8] = { 0 };
 FileEntry *D_00370420[8] = {
     &F_data_bg_cb_cb25_map, &F_data_bg_cb_cb25_cld, &F_data_bg_cb_cb25_cam, &F_data_bg_cb_cb25_kg2, 0,
     &F_data_chr_item_dhb_mdl, &F_data_chr_item_c7b_mdl, 0,
@@ -4066,6 +4030,7 @@ FileEntry *D_003704E0[8] = {
     &F_data_bg_cb_cb31_map, &F_data_bg_cb_cb31_cld, &F_data_bg_cb_cb31_cam, &F_data_bg_cb_cb31_kg2, 0, 0, 0, 0,
 };
 
+FileEntry *D_00370500[8] = { 0 };
 FileEntry *D_00370520[8] = {
     &F_data_bg_cb_cb33_map, &F_data_bg_cb_cb33_cld, &F_data_bg_cb_cb33_cam, &F_data_bg_cb_cb33_kg2, 0,
     &F_data_chr_item_dhb_mdl, &F_data_chr_item_c7b_mdl, 0,
@@ -4099,6 +4064,7 @@ FileEntry *D_003705E0[8] = {
     &F_data_bg_cb_cb39_map, &F_data_bg_cb_cb39_cld, &F_data_bg_cb_cb39_cam, &F_data_bg_cb_cb39_kg2, 0, 0, 0, 0,
 };
 
+FileEntry *D_00370600[8] = { 0 };
 FileEntry *D_00370620[8] = {
     &F_data_bg_cb_cb41_map, &F_data_bg_cb_cb41_cld, &F_data_bg_cb_cb41_cam, &F_data_bg_cb_cb41_kg2, 0,
     &F_data_chr_item_c6b_mdl, &F_data_chr_item_c5b_mdl, 0,
@@ -4129,6 +4095,7 @@ FileEntry *D_003706E0[8] = {
     &F_data_chr_item_c5b_mdl, &F_data_chr_item_ccb_mdl, 0,
 };
 
+FileEntry *D_00370700[8] = { 0 };
 FileEntry *D_00370720[8] = {
     &F_data_bg_cb_cb49_map, &F_data_bg_cb_cb49_cld, &F_data_bg_cb_cb49_cam, &F_data_bg_cb_cb49_kg2, 0,
     &F_data_chr_item_c2b_mdl, 0, 0,
@@ -4163,6 +4130,7 @@ FileEntry *D_003707E0[8] = {
     &F_data_chr_item_c2b_mdl, 0, 0,
 };
 
+FileEntry *D_00370800[8] = { 0 };
 FileEntry *D_00370820[8] = {
     &F_data_bg_cb_cb57_map, &F_data_bg_cb_cb57_cld, &F_data_bg_cb_cb57_cam, &F_data_bg_cb_cb57_kg2, 0, 0, 0, 0,
 };
@@ -4236,6 +4204,17 @@ void *D_0036B860[4] = { (void *)D_00370B30, (void *)D_00370B20, 0, 0 };
 
 /* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
 
+FileEntry *D_003709C0[8] = { 0 };
+FileEntry *D_003709E0[8] = { 0 };
+FileEntry *D_00370A00[8] = { 0 };
+FileEntry *D_00370A20[8] = { 0 };
+FileEntry *D_00370A40[8] = { 0 };
+FileEntry *D_00370A60[8] = { 0 };
+FileEntry *D_00370A80[8] = { 0 };
+FileEntry *D_00370AA0[8] = { 0 };
+FileEntry *D_00370AC0[8] = { 0 };
+FileEntry *D_00370AE0[8] = { 0 };
+FileEntry *D_00370B00[8] = { 0 };
 FileEntry *D_00370C80[8] = {
     &F_data_bg_cc_ccGB_tex, 0, &F_data_bg_cc_ccGB_cam, 0, &F_data_bg_cc_ccTR_tex, 0, 0, 0,
 };
@@ -4617,6 +4596,9 @@ void *D_0036B870[4] = { (void *)D_003716B0, (void *)D_003716A0, 0, 0 };
 
 /* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
 
+FileEntry *D_00371640[8] = { 0 };
+FileEntry *D_00371660[8] = { 0 };
+FileEntry *D_00371680[8] = { 0 };
 FileEntry *D_00371800[8] = { &F_data_bg_cd_cdGB_tex, 0, &F_data_bg_cd_cdGB_cam, 0, 0, 0, 0, 0 };
 
 FileEntry *D_00371820[8] = {
@@ -4635,6 +4617,9 @@ FileEntry *D_003718A0[8] = {
 FileEntry *D_003718C0[8] = {
     &F_data_bg_cd_cd06_map, &F_data_bg_cd_cd06_cld, &F_data_bg_cd_cd06_cam, 0, 0, 0, 0, 0,
 };
+FileEntry *D_003718E0[8] = { 0 };
+FileEntry *D_00371900[8] = { 0 };
+FileEntry *D_00371920[8] = { 0 };
 FileEntry *D_00371940[8] = { &F_data_bg_cd_cd10_map, 0, &F_data_bg_cd_cd10_cam, 0, 0, 0, 0, 0 };
 FileEntry *D_00371960[8] = { &F_data_bg_cd_cd11_map, 0, &F_data_bg_cd_cd11_cam, 0, 0, 0, 0, 0 };
 
@@ -4653,6 +4638,16 @@ void *D_0036B880[4] = { (void *)D_00371AB0, (void *)D_00371AA0, 0, 0 };
 
 /* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
 
+FileEntry *D_00371980[8] = { 0 };
+FileEntry *D_003719A0[8] = { 0 };
+FileEntry *D_003719C0[8] = { 0 };
+FileEntry *D_003719E0[8] = { 0 };
+FileEntry *D_00371A00[8] = { 0 };
+FileEntry *D_00371A20[8] = { 0 };
+FileEntry *D_00371A40[8] = { 0 };
+FileEntry *D_00371A60[8] = { 0 };
+FileEntry *D_00371A80[8] = { 0 };
+FileEntry *D_00371B10[8] = { 0 };
 FileEntry *D_00371B30[8] = {
     &F_data_bg_er_er01_map, &F_data_bg_er_er01_cld, &F_data_bg_er_er01_cam, 0, &F_data_bg_er_er01TR_tex, 0, 0, 0,
 };
@@ -4665,6 +4660,8 @@ FileEntry *D_00371BB0[8] = {
 };
 FileEntry *D_00371BD0[8] = { &F_data_bg_er_er06_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_00371BF0[8] = { 0 };
+FileEntry *D_00371C10[8] = { 0 };
 FileEntry *D_00371C30[8] = {
     &F_data_bg_er_er09_map, &F_data_bg_er_er09_cld, &F_data_bg_er_er09_cam, &F_data_bg_er_er09_kg2,
     &F_data_bg_er_er09TR_tex, 0, 0, 0,
@@ -4697,6 +4694,15 @@ void *D_0036B8A0[4] = { (void *)D_0036B450, (void *)D_0036B440, 0, 0 };
 
 /* ---- lies between the data of FilesList/fileslist_bg and Chacter/m3_bos ---- */
 
+FileEntry *D_0036C780[8] = { 0 };
+FileEntry *D_0036C7A0[8] = { 0 };
+FileEntry *D_0036C7C0[8] = { 0 };
+FileEntry *D_0036C7E0[8] = { 0 };
+FileEntry *D_0036C800[8] = { 0 };
+FileEntry *D_0036C820[8] = { 0 };
+FileEntry *D_0036C840[8] = { 0 };
+FileEntry *D_0036C860[8] = { 0 };
+FileEntry *D_0036C880[8] = { 0 };
 FileEntry *D_0036CAA0[8] = { &F_data_bg_ps_psGB_tex, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_0036CAC0[8] = {
@@ -4888,6 +4894,15 @@ FileEntry *D_0036D3C0[8] = { &F_data_bg_ps_ps73_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036D3E0[8] = { &F_data_bg_ps_ps74_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036D400[8] = { &F_data_bg_ps_ps75_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_0036D420[8] = { 0 };
+FileEntry *D_0036D440[8] = { 0 };
+FileEntry *D_0036D460[8] = { 0 };
+FileEntry *D_0036D480[8] = { 0 };
+FileEntry *D_0036D4A0[8] = { 0 };
+FileEntry *D_0036D4C0[8] = { 0 };
+FileEntry *D_0036D4E0[8] = { 0 };
+FileEntry *D_0036D500[8] = { 0 };
+FileEntry *D_0036D520[8] = { 0 };
 FileEntry *D_0036D540[8] = {
     &F_data_bg_ps_ps85_map, &F_data_bg_ps_ps85_cld, &F_data_bg_ps_ps85_cam, &F_data_bg_ps_ps85_kg2,
     &F_data_bg_ps_ps85TR_tex, 0, 0, 0,
@@ -4949,6 +4964,10 @@ FileEntry *D_0036D8E0[8] = { &F_data_bg_ps_ps114_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036D900[8] = { &F_data_bg_ps_ps115_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036D920[8] = { &F_data_bg_ps_ps116_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_0036D940[8] = { 0 };
+FileEntry *D_0036D960[8] = { 0 };
+FileEntry *D_0036D980[8] = { 0 };
+FileEntry *D_0036D9A0[8] = { 0 };
 FileEntry *D_0036D9C0[8] = {
     &F_data_bg_ps_ps121_map, &F_data_bg_ps_ps121_cld, &F_data_bg_ps_ps121_cam, &F_data_bg_ps_ps121_kg2, 0, 0, 0, 0,
 };
@@ -4964,6 +4983,14 @@ FileEntry *D_0036DA60[8] = { &F_data_bg_ps_ps126_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036DA80[8] = { &F_data_bg_ps_ps127_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036DAA0[8] = { &F_data_bg_ps_ps128_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_0036DAC0[8] = { 0 };
+FileEntry *D_0036DAE0[8] = { 0 };
+FileEntry *D_0036DB00[8] = { 0 };
+FileEntry *D_0036DB20[8] = { 0 };
+FileEntry *D_0036DB40[8] = { 0 };
+FileEntry *D_0036DB60[8] = { 0 };
+FileEntry *D_0036DB80[8] = { 0 };
+FileEntry *D_0036DBA0[8] = { 0 };
 FileEntry *D_0036DBC0[8] = {
     &F_data_bg_ps_ps137_map, &F_data_bg_ps_ps137_cld, &F_data_bg_ps_ps137_cam, &F_data_bg_ps_ps137_kg2,
     &F_data_bg_ps_ps137TR_tex, 0, 0, 0,
@@ -5020,6 +5047,10 @@ FileEntry *D_0036DEE0[8] = { &F_data_bg_ps_ps162_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036DF00[8] = { &F_data_bg_ps_ps163_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036DF20[8] = { &F_data_bg_ps_ps164_map, 0, 0, 0, &F_data_bg_ps_ps164TR_tex, 0, 0, 0 };
 
+FileEntry *D_0036DF40[8] = { 0 };
+FileEntry *D_0036DF60[8] = { 0 };
+FileEntry *D_0036DF80[8] = { 0 };
+FileEntry *D_0036DFA0[8] = { 0 };
 FileEntry *D_0036DFC0[8] = {
     &F_data_bg_ps_ps169_map, &F_data_bg_ps_ps169_cld, &F_data_bg_ps_ps169_cam, 0, 0, 0, 0, 0,
 };
@@ -5122,6 +5153,10 @@ void *D_0036B8B0[4] = { (void *)D_0036E3B0, (void *)D_0036E3A0, 0, 0 };
 
 /* ---- lies between the data of GFW/sh2gfw_SemiTrans_FrameWork and Chacter/m3_mary ---- */
 
+FileEntry *D_00371D30[8] = { 0 };
+FileEntry *D_00371D50[8] = { 0 };
+FileEntry *D_00371D70[8] = { 0 };
+FileEntry *D_00371D90[8] = { 0 };
 FileEntry *D_00371E40[8] = {
     &F_data_bg_qp_qp01_map, 0, &F_data_bg_qp_qp01_cam, 0, &F_data_bg_qp_qp01TR_tex, 0, 0, 0,
 };
@@ -5145,6 +5180,7 @@ void *D_0036B8C0[4] = { (void *)D_00371F90, (void *)D_00371F80, 0, 0 };
 
 /* ---- lies between the data of Effect2/hh_class_flame_03 and Effect2/hh_class_blood_05 ---- */
 
+FileEntry *D_003A9A50[8] = { 0 };
 FileEntry *D_003A9A70[8] = {
     &F_data_bg_qt_qt01_map, 0, &F_data_bg_qt_qt01_cam, 0, &F_data_bg_qt_qt01TR_tex, 0, 0, 0,
 };
@@ -5154,6 +5190,9 @@ FileEntry *D_003A9AD0[8] = { &F_data_bg_qt_qt04_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_003A9AF0[8] = { &F_data_bg_qt_qt05_map, 0, &F_data_bg_qt_qt05_cam, 0, 0, 0, 0, 0 };
 FileEntry *D_003A9B10[8] = { &F_data_bg_qt_qt06_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_003A9B30[8] = { &F_data_bg_qt_qt07_map, 0, 0, 0, 0, 0, 0, 0 };
+FileEntry *D_003A9B50[8] = { 0 };
+FileEntry *D_003A9B70[8] = { 0 };
+FileEntry *D_003A9B90[8] = { 0 };
 
 void *D_003A9BC0[12] = {
     (void *)D_003A9A50, (void *)D_003A9A70, (void *)D_003A9A90, (void *)D_003A9AB0, (void *)D_003A9AD0,
@@ -5204,6 +5243,7 @@ FileEntry *D_003721E0[8] = {
 FileEntry *D_00372200[8] = { &F_data_bg_rr_rr18_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00372220[8] = { &F_data_bg_rr_rr19_map, 0, 0, 0, 0, 0, 0, 0 };
 
+FileEntry *D_00372240[8] = { 0 };
 FileEntry *D_00372260[8] = {
     &F_data_bg_rr_rr21_map, &F_data_bg_rr_rr21_cld, &F_data_bg_rr_rr21_cam, &F_data_bg_rr_rr21_kg2, 0, 0, 0, 0,
 };
@@ -5289,6 +5329,7 @@ FileEntry *D_00372800[8] = { &F_data_bg_rr_rr66_map, 0, 0, 0, &F_data_bg_rr_rr66
 FileEntry *D_00372820[8] = {
     &F_data_bg_rr_rr67_map, &F_data_bg_rr_rr67_cld, &F_data_bg_rr_rr67_cam, &F_data_bg_rr_rr67_kg2, 0, 0, 0, 0,
 };
+FileEntry *D_00372840[8] = { 0 };
 FileEntry *D_00372860[8] = { &F_data_bg_rr_rr69_map, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_00372880[8] = { &F_data_bg_rr_rr70_map, 0, 0, 0, 0, 0, 0, 0 };
 
@@ -5714,6 +5755,10 @@ char D_0036FC70[16] = { 0, 0, -6, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 FileEntry *D_0036FE34[7] = { &F_data_bg_ca_ca13_cld, &F_data_bg_ca_ca13_cam, 0, 0, 0, 0, 0 };
 FileEntry *D_0036FF18[6] = { &F_data_bg_ca_ca20_cam, 0, 0, &F_data_chr_item_c1b_mdl, 0, 0 };
 FileEntry *D_00370014[7] = { &F_data_bg_ca_ca28_cld, &F_data_bg_ca_ca28_cam, 0, 0, 0, 0, 0 };
+FileEntry *D_00372BC0[8] = { 0 };
+FileEntry *D_00372BE0[8] = { 0 };
+FileEntry *D_00372C00[8] = { 0 };
+FileEntry *D_00372C20[8] = { 0 };
 FileEntry *D_00372DE0[8] = { &F_data_bg_ru_ruGB_tex, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_00372E00[8] = {
@@ -5936,6 +5981,14 @@ s32 D_00374720 = -1;
 
 s8 D_00375500[] = "opendamnhelltowndarkmamadownlovelockmistlucklosedoseoverdusttimehelpkillnull";
 s8 D_00375550[] = "acdehiklmnoprstuvwx";
+FileEntry *D_00373E10[8] = { 0 };
+FileEntry *D_00373E30[8] = { 0 };
+FileEntry *D_00373E50[8] = { 0 };
+FileEntry *D_00373E70[8] = { 0 };
+FileEntry *D_00373E90[8] = { 0 };
+FileEntry *D_00373EB0[8] = { 0 };
+FileEntry *D_00373ED0[8] = { 0 };
+FileEntry *D_00373EF0[8] = { 0 };
 FileEntry *D_003755A0[8] = { &F_data_bg_ob_obGB_tex, 0, 0, 0, 0, 0, 0, 0 };
 
 FileEntry *D_003755C0[8] = {

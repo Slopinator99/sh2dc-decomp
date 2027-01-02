@@ -4,16 +4,8 @@
 #include "each.h"
 #include "file_entry.h"
 #include "file_entry.h"
+extern u8 D_003ACE80[];
 
-extern u8 D_00373C00[];
-extern void *D_00373C10[];
-extern unsigned char D_00375660[];
-extern unsigned char D_00375680[];
-extern unsigned char D_003756A0[];
-extern u8 D_0039F020[];
-extern u8 D_0039F0A0[];
-extern u8 D_003ACE20[];
-extern u8 D_003ACE50[];
 extern char D_003C2510[];
 extern u8 D_003D37E8[];
 extern u8 D_003D4120[];
@@ -21,129 +13,13 @@ extern u8 D_003D69C0[];
 extern u8 D_0123626B[];
 extern u8 D_01236280[];
 extern u8 D_DC_003C2F10[];
-extern u8 D_E01_0036B900[];
-extern u8 D_E01_00393CF0[];
-extern u8 D_E01_00393D70[];
 extern u8 D_E01_003B2BA0[];
-extern u8 D_EU01_0036D2C0[];
 extern u8 D_KR_003C2610[];
 extern u8 D_SA_003C2190[];
-extern FileEntry F_data_bg2_ma_ma12_map;
-extern FileEntry F_data_bg_ma_ma12TR_tex;
-extern FileEntry F_data_bg_ma_ma12_map;
-extern FileEntry F_data_bg_rr_rr81_map;
-extern FileEntry F_data_bg_rr_rr84_map;
-extern FileEntry F_data_bg_ru_ru04_map;
 void func_002ACA28();
 void func_002BA1C0();
 
-extern FileEntry F_data_pic_add_mapmark_tex;
 extern u8 D_002CCD00[];
-extern u8 D_00372DE0[];
-extern u8 D_00372E00[];
-extern u8 D_00372E20[];
-extern u8 D_00372E40[];
-extern u8 D_00372E80[];
-extern u8 D_00372EA0[];
-extern u8 D_00372EC0[];
-extern u8 D_00372EE0[];
-extern u8 D_00372F00[];
-extern u8 D_00372F20[];
-extern u8 D_00372F40[];
-extern u8 D_00372F60[];
-extern u8 D_00372F80[];
-extern u8 D_00372FA0[];
-extern u8 D_00372FC0[];
-extern u8 D_00372FE0[];
-extern u8 D_00373000[];
-extern u8 D_00373020[];
-extern u8 D_00373040[];
-extern u8 D_00373060[];
-extern u8 D_00373080[];
-extern u8 D_003730A0[];
-extern u8 D_003730C0[];
-extern u8 D_003730E0[];
-extern u8 D_00373100[];
-extern u8 D_00373120[];
-extern u8 D_00373140[];
-extern u8 D_00373160[];
-extern u8 D_00373180[];
-extern u8 D_003731A0[];
-extern u8 D_003731C0[];
-extern u8 D_003731E0[];
-extern u8 D_00373200[];
-extern u8 D_00373220[];
-extern u8 D_00373240[];
-extern u8 D_00373260[];
-extern u8 D_00373280[];
-extern u8 D_003732A0[];
-extern u8 D_003732C0[];
-extern u8 D_003732E0[];
-extern u8 D_00373300[];
-extern u8 D_00373320[];
-extern u8 D_00373340[];
-extern u8 D_00373360[];
-extern u8 D_00373380[];
-extern u8 D_003733A0[];
-extern u8 D_003733C0[];
-extern u8 D_003733E0[];
-extern u8 D_00373400[];
-extern u8 D_00373420[];
-extern u8 D_00373440[];
-extern u8 D_00373460[];
-extern u8 D_00373480[];
-extern u8 D_003734A0[];
-extern u8 D_003734C0[];
-extern u8 D_003734E0[];
-extern u8 D_00373500[];
-extern u8 D_00373520[];
-extern u8 D_00373540[];
-extern u8 D_00373560[];
-extern u8 D_00373580[];
-extern u8 D_003735A0[];
-extern u8 D_003735C0[];
-extern u8 D_003735E0[];
-extern u8 D_00373600[];
-extern u8 D_00373620[];
-extern u8 D_00373640[];
-extern u8 D_00373660[];
-extern u8 D_00373680[];
-extern u8 D_003736A0[];
-extern u8 D_003736C0[];
-extern u8 D_003736E0[];
-extern u8 D_00373700[];
-extern u8 D_00373720[];
-extern u8 D_00373740[];
-extern u8 D_00373760[];
-extern u8 D_00373980[];
-extern u8 D_003739A0[];
-extern u8 D_003739C0[];
-extern u8 D_003739E0[];
-extern u8 D_00373A00[];
-extern u8 D_00373A20[];
-extern u8 D_00373A40[];
-extern u8 D_00373A60[];
-extern u8 D_00373A80[];
-extern u8 D_00373AA0[];
-extern u8 D_00373AC0[];
-extern u8 D_00373AE0[];
-extern u8 D_00373B00[];
-extern u8 D_00373B20[];
-extern u8 D_00373B40[];
-extern u8 D_00373B60[];
-extern u8 D_003755A0[];
-extern u8 D_003755C0[];
-extern u8 D_003755E0[];
-extern u8 D_00375600[];
-extern u8 D_00375620[];
-extern u8 D_00375640[];
-extern u8 D_0039F040[];
-extern u8 D_0039F060[];
-extern u8 D_0039F080[];
-extern u8 D_0039F0C0[];
-extern u8 D_0039F0E0[];
-extern u8 D_0039F100[];
-extern u8 D_003ACDF0[];
 extern u8 D_003ACF20[];
 extern u8 D_003CA188[];
 extern u8 D_003CA1C0[];
@@ -311,12 +187,6 @@ Mix_3678F8 D_003678F8 = {
 };
 #endif
 
-#ifndef VERSION_2001
-void *D_00369150[] = {
-    &F_data_pic_add_mapmark_tex, 0, 0, 0
-};
-#endif
-
 typedef struct { float x00; int x04[2]; } Mix_369164; /* layout taken from the values only */
 Mix_369164 D_00369164 = {
     1.7422066f,
@@ -345,91 +215,7 @@ int D_003691F0[] = {
 
 unsigned char D_00369530[16] = { 0 }; /* zeros behind the object before, type not known */
 
-unsigned char D_00369A40[32] = { 0 }; /* zeros, type not known */
 
-FileEntry *D_00369A80[8] = { 0 };
-FileEntry *D_00369AA0[8] = { 0 };
-FileEntry *D_00369D40[8] = { 0 };
-FileEntry *D_00369D60[8] = { 0 };
-FileEntry *D_00369D80[8] = { 0 };
-FileEntry *D_00369DA0[8] = { 0 };
-FileEntry *D_0036A040[8] = { 0 };
-FileEntry *D_0036A060[8] = { 0 };
-FileEntry *D_0036A080[8] = { 0 };
-FileEntry *D_0036A0A0[8] = { 0 };
-FileEntry *D_0036A1C0[8] = { 0 };
-FileEntry *D_0036A1E0[8] = { 0 };
-FileEntry *D_0036A200[8] = { 0 };
-FileEntry *D_0036A220[8] = { 0 };
-FileEntry *D_0036A280[8] = { 0 };
-FileEntry *D_0036A2A0[8] = { 0 };
-FileEntry *D_0036A4C0[8] = { 0 };
-FileEntry *D_0036A4E0[8] = { 0 };
-FileEntry *D_0036A500[8] = { 0 };
-FileEntry *D_0036A520[8] = { 0 };
-FileEntry *D_0036A640[8] = { 0 };
-FileEntry *D_0036A660[8] = { 0 };
-FileEntry *D_0036A680[8] = { 0 };
-FileEntry *D_0036A6A0[8] = { 0 };
-FileEntry *D_0036A7C0[8] = { 0 };
-FileEntry *D_0036A7E0[8] = { 0 };
-FileEntry *D_0036A800[8] = { 0 };
-FileEntry *D_0036A820[8] = { 0 };
-FileEntry *D_0036A8C0[8] = { 0 };
-FileEntry *D_0036AA40[8] = { 0 };
-FileEntry *D_0036AB40[8] = { 0 };
-FileEntry *D_0036AC40[8] = { 0 };
-FileEntry *D_0036AD40[8] = { 0 };
-FileEntry *D_0036B040[8] = { 0 };
-FileEntry *D_0036B3E0[8] = { 0 };
-FileEntry *D_0036B400[8] = { 0 };
-FileEntry *D_0036B420[8] = { 0 };
-
-void *D_0036B900[] = {
-    EACH(D_00373C10, D_00373C10, D_00373C10, D_00373C10, (char *)D_E01_0036B900 + 0x30, (char *)D_E01_0036B900 + 0x30, (char *)D_E01_0036B900 + 0x30), EACH(D_00373C00, D_00373C00, D_00373C00, D_00373C00, (char *)D_E01_0036B900 + 0x20, (char *)D_E01_0036B900 + 0x20, (char *)D_E01_0036B900 + 0x20), 0, 0
-};
-FileEntry *D_0036C140[8] = { 0 };
-FileEntry *D_0036C200[8] = { 0 };
-FileEntry *D_0036C220[8] = { 0 };
-FileEntry *D_0036C240[8] = { 0 };
-FileEntry *D_0036C260[8] = { 0 };
-FileEntry *D_0036C780[8] = { 0 };
-FileEntry *D_0036C7A0[8] = { 0 };
-FileEntry *D_0036C7C0[8] = { 0 };
-FileEntry *D_0036C7E0[8] = { 0 };
-FileEntry *D_0036C800[8] = { 0 };
-FileEntry *D_0036C820[8] = { 0 };
-FileEntry *D_0036C840[8] = { 0 };
-FileEntry *D_0036C860[8] = { 0 };
-FileEntry *D_0036C880[8] = { 0 };
-FileEntry *D_0036D420[8] = { 0 };
-FileEntry *D_0036D440[8] = { 0 };
-FileEntry *D_0036D460[8] = { 0 };
-FileEntry *D_0036D480[8] = { 0 };
-FileEntry *D_0036D4A0[8] = { 0 };
-FileEntry *D_0036D4C0[8] = { 0 };
-FileEntry *D_0036D4E0[8] = { 0 };
-FileEntry *D_0036D500[8] = { 0 };
-FileEntry *D_0036D520[8] = { 0 };
-FileEntry *D_0036D940[8] = { 0 };
-FileEntry *D_0036D960[8] = { 0 };
-FileEntry *D_0036D980[8] = { 0 };
-FileEntry *D_0036D9A0[8] = { 0 };
-FileEntry *D_0036DAC0[8] = { 0 };
-FileEntry *D_0036DAE0[8] = { 0 };
-FileEntry *D_0036DB00[8] = { 0 };
-FileEntry *D_0036DB20[8] = { 0 };
-FileEntry *D_0036DB40[8] = { 0 };
-FileEntry *D_0036DB60[8] = { 0 };
-FileEntry *D_0036DB80[8] = { 0 };
-FileEntry *D_0036DBA0[8] = { 0 };
-FileEntry *D_0036DF40[8] = { 0 };
-FileEntry *D_0036DF60[8] = { 0 };
-FileEntry *D_0036DF80[8] = { 0 };
-FileEntry *D_0036DFA0[8] = { 0 };
-FileEntry *D_0036E340[8] = { 0 };
-FileEntry *D_0036E360[8] = { 0 };
-FileEntry *D_0036E380[8] = { 0 };
 
 typedef struct { short x00[4]; int x08; short x0C[4]; int x14; short x18[4]; int x20; short x24[4]; int x2C; short x30[10]; int x44[2]; } Mix_36EB74; /* layout taken from the values only */
 Mix_36EB74 D_0036EB74 = {
@@ -445,127 +231,11 @@ Mix_36EB74 D_0036EB74 = {
         V2001(81, 100), V2001(138, 120), V2001(256, 128), V2001(171, 214) },
     { V2001(0, 0x8000D6), V2001(0, 0x14A0137) }
 };
-FileEntry *D_0036FCD0[8] = { 0 };
-FileEntry *D_0036FD30[8] = { 0 };
-FileEntry *D_0036FD50[8] = { 0 };
-FileEntry *D_0036FD70[8] = { 0 };
 
 unsigned char D_00370000[16] = { 0 }; /* zeros, type not known */
 
-FileEntry *D_00370030[8] = { 0 };
-FileEntry *D_00370050[8] = { 0 };
-FileEntry *D_003701C0[8] = { 0 };
-FileEntry *D_00370200[8] = { 0 };
-FileEntry *D_00370220[8] = { 0 };
-FileEntry *D_003702E0[8] = { 0 };
-FileEntry *D_00370300[8] = { 0 };
-FileEntry *D_003703E0[8] = { 0 };
-FileEntry *D_00370400[8] = { 0 };
-FileEntry *D_00370500[8] = { 0 };
-FileEntry *D_00370600[8] = { 0 };
-FileEntry *D_00370700[8] = { 0 };
-FileEntry *D_00370800[8] = { 0 };
-FileEntry *D_003709C0[8] = { 0 };
-FileEntry *D_003709E0[8] = { 0 };
-FileEntry *D_00370A00[8] = { 0 };
-FileEntry *D_00370A20[8] = { 0 };
-FileEntry *D_00370A40[8] = { 0 };
-FileEntry *D_00370A60[8] = { 0 };
-FileEntry *D_00370A80[8] = { 0 };
-FileEntry *D_00370AA0[8] = { 0 };
-FileEntry *D_00370AC0[8] = { 0 };
-FileEntry *D_00370AE0[8] = { 0 };
-FileEntry *D_00370B00[8] = { 0 };
-FileEntry *D_00371640[8] = { 0 };
-FileEntry *D_00371660[8] = { 0 };
-FileEntry *D_00371680[8] = { 0 };
-FileEntry *D_003718E0[8] = { 0 };
-FileEntry *D_00371900[8] = { 0 };
-FileEntry *D_00371920[8] = { 0 };
-FileEntry *D_00371980[8] = { 0 };
-FileEntry *D_003719A0[8] = { 0 };
-FileEntry *D_003719C0[8] = { 0 };
-FileEntry *D_003719E0[8] = { 0 };
-FileEntry *D_00371A00[8] = { 0 };
-FileEntry *D_00371A20[8] = { 0 };
-FileEntry *D_00371A40[8] = { 0 };
-FileEntry *D_00371A60[8] = { 0 };
-FileEntry *D_00371A80[8] = { 0 };
-FileEntry *D_00371B10[8] = { 0 };
-FileEntry *D_00371BF0[8] = { 0 };
-FileEntry *D_00371C10[8] = { 0 };
-FileEntry *D_00371D30[8] = { 0 };
-FileEntry *D_00371D50[8] = { 0 };
-FileEntry *D_00371D70[8] = { 0 };
-FileEntry *D_00371D90[8] = { 0 };
-FileEntry *D_00372240[8] = { 0 };
-FileEntry *D_00372840[8] = { 0 };
-FileEntry *D_00372BC0[8] = { 0 };
-FileEntry *D_00372BE0[8] = { 0 };
-FileEntry *D_00372C00[8] = { 0 };
-FileEntry *D_00372C20[8] = { 0 };
 
-void *D_00372E60[] = {
-    EACH(&F_data_bg_ru_ru04_map, &F_data_bg_ru_ru04_map, &F_data_bg_ru_ru04_map, &F_data_bg_ru_ru04_map, &F_data_bg_rr_rr84_map, 0, 0), 0, 0,
-    0, EACH(0, 0, 0, 0, 0, &F_data_bg_rr_rr81_map, &F_data_bg_rr_rr81_map), 0, 0, 0
-};
-FileEntry *D_00373780[8] = { 0 };
-FileEntry *D_003737A0[8] = { 0 };
-FileEntry *D_003737C0[8] = { 0 };
-FileEntry *D_003737E0[8] = { 0 };
 
-#ifndef VERSION_2001
-void *D_00373810[] = {
-    D_00372DE0, D_00372E00, D_00372E20, D_00372E40, D_00372E60, D_00372E80, D_00372EA0, D_00372EC0,
-    D_00372EE0, D_00372F00, D_00372F20, D_00372F40, D_00372F60, D_00372F80, D_00372FA0, D_00372FC0,
-    D_00372FE0, D_00373000, D_00373020, D_00373040, D_00373060, D_00373080, D_003730A0, D_003730C0,
-    D_003730E0, D_00373100, D_00373120, D_00373140, D_00373160, D_00373180, D_003731A0, D_003731C0,
-    D_003731E0, D_00373200, D_00373220, D_00373240, D_00373260, D_00373280, D_003732A0, D_003732C0,
-    D_003732E0, D_00373300, D_00373320, D_00373340, D_00373360, D_00373380, D_003733A0, D_003733C0,
-    D_003733E0, D_00373400, D_00373420, D_00373440, D_00373460, D_00373480, D_003734A0, D_003734C0,
-    D_003734E0, D_00373500, D_00373520, D_00373540, D_00373560, D_00373580, D_003735A0, D_003735C0,
-    D_003735E0, D_00373600, D_00373620, D_00373640, D_00373660, D_00373680, D_003736A0, D_003736C0,
-    D_003736E0, D_00373700, D_00373720, D_00373740, D_00373760, D_00373780, D_003737A0, D_003737C0,
-    D_003737E0, 0, 0, 0
-};
-#endif
-
-#ifndef VERSION_2001
-FileEntry *D_00373960[8] = { 0 };
-#endif
-
-#ifndef VERSION_2001
-FileEntry *D_00373B80[8] = { 0 };
-#endif
-
-#ifndef VERSION_2001
-FileEntry *D_00373BA0[8] = { 0 };
-#endif
-
-#ifndef VERSION_2001
-FileEntry *D_00373BC0[8] = { 0 };
-#endif
-
-#ifndef VERSION_2001
-FileEntry *D_00373BE0[8] = { 0 };
-#endif
-
-#ifndef VERSION_2001
-void *D_00373C10[] = {
-    D_00373960, D_00373980, D_003739A0, D_003739C0, D_003739E0, D_00373A00, D_00373A20, D_00373A40,
-    D_00373A60, D_00373A80, D_00373AA0, D_00373AC0, D_00373AE0, D_00373B00, D_00373B20, D_00373B40,
-    D_00373B60, D_00373B80, D_00373BA0, D_00373BC0, D_00373BE0, 0, 0, 0
-};
-#endif
-
-FileEntry *D_00373E10[8] = { 0 };
-FileEntry *D_00373E30[8] = { 0 };
-FileEntry *D_00373E50[8] = { 0 };
-FileEntry *D_00373E70[8] = { 0 };
-FileEntry *D_00373E90[8] = { 0 };
-FileEntry *D_00373EB0[8] = { 0 };
-FileEntry *D_00373ED0[8] = { 0 };
-FileEntry *D_00373EF0[8] = { 0 };
 
 int D_00374718[] = {
     540, JPS(257, 256)
@@ -575,22 +245,9 @@ int D_00375578[] = {
     0, V2001(0xCF009F0, 0), V2001(0xCF00000, 0), V2001(0x19F009F0, 0)
 };
 
-unsigned char D_00375660[32] = { 0 }; /* zeros, type not known */
 
-unsigned char D_00375680[32] = { 0 }; /* zeros, type not known */
 
-#ifndef VERSION_2001
-unsigned char D_003756A0[32] = { 0 }; /* zeros, type not known */
-#endif
 
-unsigned char D_003756C0[32] = { 0 }; /* zeros, type not known */
-
-unsigned char D_003756E0[32] = { 0 }; /* zeros, type not known */
-
-void *D_00375710[] = {
-    D_003755A0, D_003755C0, D_003755E0, D_00375600, D_00375620, D_00375640, EACH(D_00375660, D_00375660, D_00375660, D_00375660, D_EU01_0036D2C0, (char *)D_00375640 + 0x20, (char *)D_00375640 + 0x20),
-    EACH(D_00375680, D_00375680, D_00375680, D_00375680, (char *)D_EU01_0036D2C0 + 0x20, (char *)D_00375640 + 0x40, (char *)D_00375640 + 0x40), EACH(D_003756A0, D_003756A0, D_003756A0, D_003756A0, (char *)D_00375660 + 0x10, (char *)D_00375660 + 0x10, (char *)D_00375660 + 0x10), D_003756C0, D_003756E0, 0
-};
 
 #ifndef VERSION_2001
 unsigned char D_003778D0[16] = { 0 }; /* zeros behind the object before, type not known */
@@ -610,18 +267,7 @@ unsigned char D_0039B900[16] = { 0 }; /* zeros, type not known */
 
 unsigned char D_0039C000[16] = { 0 }; /* zeros, type not known */
 
-void *D_0039E780[] = {
-    EACH(&F_data_bg2_ma_ma12_map, &F_data_bg2_ma_ma12_map, &F_data_bg2_ma_ma12_map, &F_data_bg2_ma_ma12_map, &F_data_bg_ma_ma12_map, &F_data_bg_ma_ma12_map, &F_data_bg_ma_ma12_map), 0, 0, 0, EACH(0, 0, 0, 0, &F_data_bg_ma_ma12TR_tex, &F_data_bg_ma_ma12TR_tex, &F_data_bg_ma_ma12TR_tex), 0, 0, 0
-};
 
-unsigned char D_0039F120[32] = { 0 }; /* zeros, type not known */
-
-unsigned char D_0039F140[32] = { 0 }; /* zeros, type not known */
-
-void *D_0039F2B4[] = {
-    EACH(D_0039F020, D_0039F020, D_0039F020, D_0039F020, D_E01_00393CF0, D_E01_00393CF0, D_E01_00393CF0), D_0039F040, D_0039F060, D_0039F080, EACH(D_0039F0A0, D_0039F0A0, D_0039F0A0, D_0039F0A0, D_E01_00393D70, D_E01_00393D70, D_E01_00393D70),
-    D_0039F0C0, D_0039F0E0, D_0039F100, D_0039F120, D_0039F140, 0
-};
 
 typedef struct { int x00[2]; float x08; int x0C; } Mix_3A2640; /* layout taken from the values only */
 Mix_3A2640 D_003A2640 = {
@@ -644,19 +290,11 @@ Mix_3A8570 _pMemroyBlock_Table = {
 
 unsigned char D_003A85F4[28] = { 0 }; /* zeros, type not known */
 
-unsigned char D_003A9A50[32] = { 0 }; /* zeros, type not known */
 
-unsigned char D_003A9B50[32] = { 0 }; /* zeros, type not known */
 
-unsigned char D_003A9B70[32] = { 0 }; /* zeros, type not known */
 
-unsigned char D_003A9B90[32] = { 0 }; /* zeros, type not known */
 
 unsigned char D_003AA010[16] = { 0 }; /* zeros, type not known */
-
-void *D_003ACE80[] = {
-    D_003ACDF0, D_003ACE20, D_003ACE50, 0
-};
 
 typedef struct { float x00[8]; void *x20[4]; } Mix_3ACE90; /* layout taken from the values only */
 Mix_3ACE90 D_003ACE90 = {
@@ -792,24 +430,6 @@ Mix_3C9FDC D_003C9FDC = {
     { 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
 };
 
-typedef struct { int x00; float x04; } Mix_3CA100; /* layout taken from the values only */
-Mix_3CA100 D_003CA100 = {
-    0x636F4361,
-    1.6447648f
-};
-
-typedef struct { int x00; float x04; } Mix_3CA108; /* layout taken from the values only */
-Mix_3CA108 D_003CA108 = {
-    0x8B60C8B3,
-    1.5510912f
-};
-
-typedef struct { int x00; float x04[3]; } Mix_3CA110; /* layout taken from the values only */
-Mix_3CA110 D_003CA110 = {
-    0x509F79FB,
-    { 1.650515f, 0, 0 }
-};
-
 typedef struct { void *x00[10]; short x28[4]; } Mix_3CA190; /* layout taken from the values only */
 Mix_3CA190 D_003CA190 = {
     { D_003CA1C8, D_003CA1C0, D_003CA1C0, D_003CA1C0, D_003CA1C0, D_003CA1C0, D_003CA1C0, D_003CA1C0,
@@ -817,243 +437,12 @@ Mix_3CA190 D_003CA190 = {
     { 32639, 32639, 32639, 32639 }
 };
 
-int D_003CA2D0[] = {
-    0x7F73BF3C, 0x75154FDD
-};
-
-typedef struct { int x00[2]; float x08; int x0C; } Mix_3CA320; /* layout taken from the values only */
-Mix_3CA320 D_003CA320 = {
-    { 0x8800759C, 0x7E37E43C },
-    -124.47529f,
-    0x1A56E1F
-};
-
-typedef struct { int x00; float x04; } Mix_3CA3F8; /* layout taken from the values only */
-Mix_3CA3F8 D_003CA3F8 = {
-    0x94A03595,
-    1.7499999f
-};
-
-typedef struct { int x00; float x04; } Mix_3CA400; /* layout taken from the values only */
-Mix_3CA400 D_003CA400 = {
-    0x35AFE535,
-    1.75f
-};
-
-typedef struct { int x00; float x04; } Mix_3CA408; /* layout taken from the values only */
-Mix_3CA408 D_003CA408 = {
-    0x94A03595,
-    1.6249999f
-};
-
-typedef struct { int x00; float x04; } Mix_3CAC68; /* layout taken from the values only */
-Mix_3CAC68 D_003CAC68 = {
-    0x54400000,
-    1.9463495f
-};
-
-typedef struct { int x00; float x04; } Mix_3CAC70; /* layout taken from the values only */
-Mix_3CAC70 D_003CAC70 = {
-    0x1A626331,
-    0.101906545f
-};
-
-typedef struct { int x00; float x04; } Mix_3CAC78; /* layout taken from the values only */
-Mix_3CAC78 D_003CAC78 = {
-    0x1A600000,
-    0.101906545f
-};
-
-typedef struct { int x00; float x04; } Mix_3CAC80; /* layout taken from the values only */
-Mix_3CAC80 D_003CAC80 = {
-    0x2E037073,
-    0.0049774097f
-};
-
-typedef struct { int x00; float x04; } Mix_3CAC88; /* layout taken from the values only */
-Mix_3CAC88 D_003CAC88 = {
-    0x54400000,
-    1.9463495f
-};
-
-typedef struct { int x00; float x04; } Mix_3CAC90; /* layout taken from the values only */
-Mix_3CAC90 D_003CAC90 = {
-    0x1A626331,
-    0.101906545f
-};
-
-typedef struct { int x00; float x04; } Mix_3CAC98; /* layout taken from the values only */
-Mix_3CAC98 D_003CAC98 = {
-    0x1A600000,
-    0.101906545f
-};
-
-typedef struct { int x00; float x04; } Mix_3CACA0; /* layout taken from the values only */
-Mix_3CACA0 D_003CACA0 = {
-    0x2E037073,
-    0.0049774097f
-};
-
-typedef struct { int x00; float x04; } Mix_3CACA8; /* layout taken from the values only */
-Mix_3CACA8 D_003CACA8 = {
-    0x6DC9C883,
-    1.7841549f
-};
-
-typedef struct { int x00; float x04; } Mix_3CACB0; /* layout taken from the values only */
-Mix_3CACB0 D_003CACB0 = {
-    0x54400000,
-    1.9463495f
-};
-
-typedef struct { int x00; float x04; } Mix_3CACB8; /* layout taken from the values only */
-Mix_3CACB8 D_003CACB8 = {
-    0x1A626331,
-    0.101906545f
-};
-
-typedef struct { int x00; float x04; } Mix_3CACC0; /* layout taken from the values only */
-Mix_3CACC0 D_003CACC0 = {
-    0x1A600000,
-    0.101906545f
-};
-
-typedef struct { int x00; float x04; } Mix_3CACC8; /* layout taken from the values only */
-Mix_3CACC8 D_003CACC8 = {
-    0x2E037073,
-    0.0049774097f
-};
-
-typedef struct { int x00; float x04; } Mix_3CACD0; /* layout taken from the values only */
-Mix_3CACD0 D_003CACD0 = {
-    0x2E000000,
-    0.0049774097f
-};
-
-typedef struct { int x00; float x04; int x08[2]; float x10[3]; int x1C; } Mix_3CACD8; /* layout taken from the values only */
-Mix_3CACD8 D_003CACD8 = {
-    0x252049C1,
-    0.00023986251f,
-    { 0xDA24260, 0 },
-    { 0.7853982f, 1.5707964f, 3.1415925f },
-    0x34222168
-};
-
-int D_003CAD94[] = {
+int D_003CAD94[] = { /* infinity as a float */
     0x7F800000
 };
 
-typedef struct { int x00; float x04; } Mix_3CB1A0; /* layout taken from the values only */
-Mix_3CB1A0 D_003CB1A0 = {
-    0x809C52AD,
-    -0.2861199f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB1A8; /* layout taken from the values only */
-Mix_3CB1A8 D_003CB1A8 = {
-    0x19CB1590,
-    0.48829365f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB1B0; /* layout taken from the values only */
-Mix_3CB1B0 D_003CB1B0 = {
-    0x16C15177,
-    -0.8388889f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB1B8; /* layout taken from the values only */
-Mix_3CB1B8 D_003CB1B8 = {
-    0x5555554C,
-    1.2916666f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB268; /* layout taken from the values only */
-Mix_3CB268 D_003CB268 = {
-    0x5ACFD57C,
-    0.11223073f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB270; /* layout taken from the values only */
-Mix_3CB270 D_003CB270 = {
-    0x8A2B9CEB,
-    -0.21376762f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB278; /* layout taken from the values only */
-Mix_3CB278 D_003CB278 = {
-    0x57B1FE7D,
-    0.3888999f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB280; /* layout taken from the values only */
-Mix_3CB280 D_003CB280 = {
-    0x19C161D5,
-    -0.6640873f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB288; /* layout taken from the values only */
-Mix_3CB288 D_003CB288 = {
-    0x1110F8A6,
-    1.0083333f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB290; /* layout taken from the values only */
-Mix_3CB290 D_003CB290 = {
-    0x55555549,
-    -1.5416666f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB298; /* layout taken from the values only */
-Mix_3CB298 D_003CB298 = {
-    0x55555549,
-    -1.5416666f
-};
-
-int D_003CB2F8[] = {
-    0x8800759C, 0x7E37E43C
-};
-
-int D_003CB308[] = {
-    0x8800759C, 0x7E37E43C
-};
-
-int D_003CB344[] = {
-    0x33A22168
-};
-
-typedef struct { float x00[12]; int x30[2]; } Mix_3CB348; /* layout taken from the values only */
-Mix_3CB348 D_003CB348 = {
-    { 0.33333334f, -0.2f, 0.14285715f, -0.111111104f, 0.09090887f, -0.07691876f, 0.06661073f, -0.058335703f,
-        0.04976878f, -0.03653157f, 0.01628582f, 1.0f },
-    { 0x7149F2CA, 0 }
-};
-
-int D_003CB3C0[] = {
+int D_003CB3C0[] = { /* not-a-number as a double */
     0, 0x7FF80000
-};
-
-typedef struct { int x00; float x04; } Mix_3CB3C8; /* layout taken from the values only */
-Mix_3CB3C8 D_003CB3C8 = {
-    0xE0000000,
-    122879.99f
-};
-
-typedef struct { int x00; float x04; } Mix_3CB3D0; /* layout taken from the values only */
-Mix_3CB3D0 D_003CB3D0 = {
-    0xE0000000,
-    -122879.99f
-};
-
-typedef struct { short x00[2]; float x04; } Mix_3CB8D8; /* layout taken from the values only */
-Mix_3CB8D8 D_003CB8D8 = {
-    { -26214, -26215 },
-    1.4499999f
-};
-
-typedef struct { short x00[2]; float x04; } Mix_3CB8E0; /* layout taken from the values only */
-Mix_3CB8E0 D_003CB8E0 = {
-    { -26214, -26215 },
-    1.4499999f
 };
 
 void *D_003CBA20[] = {
