@@ -13,6 +13,39 @@ u32 fontGetData(FontReader *r) {
     return v;
 }
 
+/* how many empty dots follow the first one after a 7: 3 bits, longer rows use more */
+static s32 emptyDots(FontReader *r) {
+    s32 i, n;
+    for (i = 0; i < 3; i++) {
+        n = (s32)fontGetData(r);
+        if (n) return n + 7 * i;
+    }
+    n = (s32)fontGetData(r);
+    n |= (s32)fontGetData(r) << 3;
+    if (n) return n + 21;
+    n = (s32)fontGetData(r);
+    n |= (s32)fontGetData(r) << 3;
+    n |= (s32)fontGetData(r) << 6;
+    return n + 84;
+}
+void fontUnpack(u8 *d, const u32 *src, s32 w, s32 h) { /* the second half of fontLoad */
+    FontReader r = {0, 32, 0};
+    s32 x, y, empty = 0;
+    r.src = src;
+    for (y = 0; y < h; y++, d += 256) {
+        for (x = 0; x < w; x++) {
+            u32 dot = 0;
+            if (empty) empty--;
+            else if ((dot = fontGetData(&r)) == 7) {
+                dot = 0;
+                empty = emptyDots(&r);
+            }
+            if (x & 1) d[x / 2] = (u8)(d[x / 2] | dot << 4);
+            else d[x / 2] = (u8)dot;
+        }
+    }
+}
+
 static u64 pair(s32 a, s32 b) { return (u64)(a & 0xFFFF) | (u64)(b & 0xFFFF) << 16; }
 static u64 corner(s32 x, s32 y, s32 z) { return pair(x, y) | (u64)(u32)z << 32; }
 

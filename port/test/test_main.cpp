@@ -7,6 +7,8 @@
 #include "../src/sh_vu0.c"
 #include "../src/small_math.c"
 #include "../src/fog.c"
+#include "../src/fog_draw.c"
+#include "../src/viewclip.c"
 #include "../src/spack.c"
 #include "../src/font.c"
 #include "../src/sd3d.c"
@@ -172,6 +174,7 @@ static void clipTests() {
 #include "test_sd3d.h"
 #include "test_collision.h"
 #include "test_vu.h"
+#include "test_blocks.h"
 
 int main(int argc, char **argv) {
     FILE *f = fopen(argc > 1 ? argv[1] : "rom/ntsc-u/SLUS_202.28", "rb");
@@ -190,6 +193,7 @@ int main(int argc, char **argv) {
     soundTests();
     collisionSubTests();
     helperTests();
+    blockTests();
 #ifdef PORT_EXACT
     printf("PS2 arithmetic, compared bit by bit: %d functions the same, %d different\n", nPass, nFail);
 #else

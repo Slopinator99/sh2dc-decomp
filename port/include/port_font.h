@@ -9,6 +9,8 @@ typedef struct {
     u64 bits;
 } FontReader;
 u32 fontGetData(FontReader *r);
+/* Unpacks a picture of w x h dots to 4 bits for each dot; the lines are 256 bytes apart. 0 to 6 is a dot, 7 starts a row of empty dots. */
+void fontUnpack(u8 *d, const u32 *src, s32 w, s32 h);
 
 typedef struct {
     u16 x, y, w, h;      /* on the screen, 1/16 dots */

@@ -30,6 +30,7 @@ static inline f32 portAbs(f32 x) { return fabsf(x); }
 static inline f32 portMax(f32 a, f32 b) { return a >= b ? a : b; }
 static inline f32 portMin(f32 a, f32 b) { return a <= b ? a : b; }
 /* cut to an integer; too large numbers give the largest integer, as on the PS2 */
+static inline int portIsNegative(f32 x) { return signbit(x) != 0; } /* also -0 */
 static inline s32 portToInt(f32 x) {
     if (x >= 2147483648.0f) return INT32_MAX;
     if (x <= -2147483648.0f) return INT32_MIN;

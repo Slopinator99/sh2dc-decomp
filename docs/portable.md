@@ -25,25 +25,35 @@ last bit of a real PS2 multiplication can differ. The random inputs cannot prove
 |---|---|---|
 | `libvu0.c` | Sony's vector library, and the clip test | 34 |
 | `sh_vu0.c` | the game's own maths: sine, angles, rotations, random numbers | 20 |
-| `small_math.c` | collision, polygon clipping, camera, character and effect maths | 26 |
+| `small_math.c` | collision, polygon clipping, camera, character and effect maths, event lines | 27 |
 | `fog.c` | fog particles: walls, characters, crowding, fading, borders | 10 |
+| `fog_draw.c` | making the fog sprites (`fogMakePacket`, `fogMakePacket2`) | 2 |
+| `viewclip.c` | which parts of the map are visible | 1 |
 | `spack.c` | the drawing list, sorted by depth | 6 |
-| `font.c` | reading the font, one letter | 2 |
+| `font.c` | reading and unpacking the font, one letter | 3 |
 | `sd3d.c` | the sound mixer: reading, mixing, 3D filters, echo | 11 |
 | `cl_calc2.c` | collision: a line or a column against faces, walls and columns | 6 |
-| `port_vu.h` | the shared vector helpers of `include/sh_vu_inline.h` and `sh_vu_inline2.h`, and one from `clCheckBg2Chara` | 42 |
+| `port_vu.h` | the shared vector helpers of `include/sh_vu_inline.h` and `sh_vu_inline2.h`, and 18 that are in single files | 60 |
 
-These are 115 original functions and 42 helpers in 155 tests: the two filter starts are tested together with the loops they call. Five water
-effects in `small_math.c` share one C function.
+These are 120 original functions, 60 helpers and the cell of a fog particle, in 181 tests: the two filter starts are tested together with the loops
+they call, and some functions have a second test with round numbers, where lines meet exactly. Five water effects in `small_math.c` share one C function.
 
 The helpers are not functions of their own in the original, so the test builds them from our matching headers with the original compiler
-(`port/test/vu_wrappers.c`) and runs that; for this `make port-test` needs the toolchain of the README. 214 C files use these helpers and have no other
-assembler, so with `port_vu.h` they have nothing left to translate. They are not ported by that: they still keep pointers in 32 bits and so on.
+(`port/test/vu_wrappers.c`) and runs that; for this `make port-test` needs the toolchain of the README. 
+
+The blocks inside of C files are done. 771 C files have any: 214 only use the shared helpers, and the 557 others have 961 blocks of their own, of only
+245 kinds. Besides the tested ones these are:
+
+- distances, copies and one to three plain instructions (a square root, the larger of two numbers, a conversion): the same as a helper or as one line
+  of C. They were sorted by pattern and read, not tested one by one;
+- markers without instructions that keep the compiler's order;
+- hardware control (interrupts, cache, waiting) in 19 files, which a port leaves out.
+
+With `port_vu.h` such a file has nothing left to translate, but it is not ported by that: it still keeps pointers in 32 bits and so on.
 
 Left:
 
-- the three near-matches, and the block in `fogMoveParticle` that finds the cell of a particle;
-- the assembler blocks of 557 other C files, many of them copies of the same helpers: fog packets, clipping, enemies and Sony's libraries;
+- the three near-matches;
 - video decoding (19 functions), which a library can replace;
 - not to translate: system calls, newlib and the start of the program. A port has its own.
 
@@ -60,3 +70,7 @@ Left:
 - `sd3dCopyStereo` with fewer than 256 samples leaves through the wrong exit in the original; the C version returns.
 - Two collision functions push one unit further than needed: `clCheckSubColumnToColumn` on purpose, and `clCheckColumn2WallHit` at the end of a wall
   because the register it adds the radius to holds 1.
+- Fog with blinking (`fogMakePacket`): when the light is almost off, the original most likely means to multiply by its brightness, but multiplies by the
+  result of a comparison, which is always 1. Kept.
+- `sh2_ClipHitCheckSquare` runs a program of 31 instructions on the vector unit (0x002C1E90). The test's interpreter runs it, too. A side that ends
+  exactly on another one is decided by the sign of a zero; the C version does the same, but a real PS2 was not checked.

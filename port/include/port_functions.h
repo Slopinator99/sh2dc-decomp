@@ -84,4 +84,9 @@ void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(s32 *d, f32 *st, f32
 void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_forTriangleStrip(s32 *d, f32 *st, f32 (*screen)[4], f32 (*clip)[4], f32 *v);
 s32 HH_ClassWrapper_Point_Clip_Judge(f32 (*m)[4], f32 (*v)[4], s32 n);
 void HH_ClassWrapper_MemoryCopy128Align_DesignateCycle(u32 *d, u32 *s, s32 count, s32 size, s32 skip);
+/* GFW/sh2gfw_viewclip.c */
+s32 segmentsCrossXZ(const f32 *a, const f32 *b, const f32 *c, const f32 *d);
+s32 sh2_ClipHitCheckSquare(f32 (*m)[4], f32 (*q)[4], f32 (*view)[4]);
+/* Event/event.c: does the way from (x0, z0) to (x1, z1) cross the line, from its front? line: x, -, z, -, and its other end from there (x, z) */
+s32 EventCheckLookLine(const f32 *line, f32 x0, f32 z0, f32 x1, f32 z1);
 #endif

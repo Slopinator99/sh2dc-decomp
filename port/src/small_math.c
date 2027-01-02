@@ -158,3 +158,16 @@ void HH_ClassWrapper_MemoryCopy128Align_DesignateCycle(u32 *d, u32 *s, s32 count
         s += skip * 4;
     } while (--count > 0);
 }
+
+/* Event/event.c */
+s32 EventCheckLookLine(const f32 *line, f32 x0, f32 z0, f32 x1, f32 z1) {
+    f32 dx = line[4], dz = line[5], ex, ez;
+    x0 = x0 - line[0];
+    z0 = z0 - line[2];
+    x1 = x1 - line[0];
+    z1 = z1 - line[2];
+    ex = x1 - x0;
+    ez = z1 - z0;
+    if (x0 * dz - z0 * dx <= 0.0f || x1 * dz - z1 * dx >= 0.0f) return 0; /* both on one side */
+    return x0 * ez - z0 * ex > 0.0f && (dx - x0) * ez - (dz - z0) * ex > 0.0f;
+}

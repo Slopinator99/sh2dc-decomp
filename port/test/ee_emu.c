@@ -1,5 +1,6 @@
 /* Runs original PS2 code (main processor, its FPU, MMI and VU0 in macro mode) for the tests in this folder.
    Not a full emulator: no interrupts, hardware registers, TLB or VU micro programs. An instruction it does not know stops the run. */
+#include <string.h>
 #include "ee_emu.h"
 
 u8 emu_ram[EMU_RAM_SIZE] __attribute__((aligned(16)));
@@ -92,6 +93,7 @@ static void divflag(int invalid, int zero) {
 static void setv(int r, int c, u32 x) {
     if (r) ee.vf[r].w[c] = x;
 }
+static void micro(u32 at);
 static void cop2(u32 op) {
     u32 dest = (op >> 21) & 15, ft = (op >> 16) & 31, fs = (op >> 11) & 31, fd = (op >> 6) & 31, f = op & 63;
     Q s = ee.vf[fs], t = ee.vf[ft], r;
@@ -152,6 +154,7 @@ static void cop2(u32 op) {
             case 0x31: if (fd & 15) ee.vi[fd & 15] = (ee.vi[fs & 15] - ee.vi[ft & 15]) & 0xFFFF; return;
             case 0x34: if (fd & 15) ee.vi[fd & 15] = ee.vi[fs & 15] & ee.vi[ft & 15]; return;
             case 0x35: if (fd & 15) ee.vi[fd & 15] = ee.vi[fs & 15] | ee.vi[ft & 15]; return;
+            case 0x38: micro((op >> 6) & 0x7FFF); return;
             case 0x2E: /* opmsub */
                 r.w[0] = fsub(ee.acc.w[0], fmul(s.w[1], t.w[2])); r.w[1] = fsub(ee.acc.w[1], fmul(s.w[2], t.w[0]));
                 r.w[2] = fsub(ee.acc.w[2], fmul(s.w[0], t.w[1]));
@@ -509,6 +512,33 @@ static int step(u32 pc, u32 *to) {
 }
 
 /* runs from `pc` until the function returns; 0 if all went well */
+/* A program of the vector unit: two instructions at a time. Only the few lower instructions that the game's own program uses.
+ * The result flags of an upper instruction can be read 4 steps later. */
+u32 emu_micro;
+static void micro(u32 at) {
+    u32 hist[4], up, lo, i, end = 0;
+    for (i = 0; i < 4; i++) hist[i] = mac;
+    for (i = 0; i < 1000 && end < 2; i++) {
+        memcpy(&lo, emu_ram + emu_micro + 8 * (at + i), 4);
+        memcpy(&up, emu_ram + emu_micro + 8 * (at + i) + 4, 4);
+        if (up >> 31 || (up >> 27 & 7)) break;
+        if (up >> 30 & 1) end = 1;
+        else if (end) end = 2;
+        if (lo != 0x8000033C) {
+            u32 t = lo >> 16 & 15, s = lo >> 11 & 15, d = lo >> 6 & 15, v;
+            if (lo >> 25 == 0x08) v = ee.vi[s] + ((lo & 0x7FF) | (lo >> 10 & 0x7800));
+            else if (lo >> 25 == 0x1A) v = hist[i & 3] & ee.vi[s];
+            else if (lo >> 25 == 0x40 && (lo & 63) == 0x34) { v = ee.vi[s] & ee.vi[t]; t = d; }
+            else break;
+            if (t) ee.vi[t] = v & 0xFFFF;
+        }
+        cop2(0x4A000000 | (up & 0x1FFFFFF));
+        hist[i & 3] = mac;
+        if (ee.fault) return;
+    }
+    if (end < 2) { ee.fault = 1; ee.fault_info = up; }
+}
+
 int emu_run(u32 pc, u32 limit) {
     u32 to, t2;
     ee.fault = 0;

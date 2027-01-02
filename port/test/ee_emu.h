@@ -29,6 +29,7 @@ extern Ee ee;
 extern u8 emu_ram[EMU_RAM_SIZE];
 extern u8 emu_spr[0x4000];
 int emu_run(u32 pc, u32 limit);
+extern u32 emu_micro; /* where the program of vector unit 0 is in emu_ram (vcallms) */
 /* the arithmetic on its own, on the bits of the numbers */
 u32 ps2_add(u32 a, u32 b);
 u32 ps2_sub(u32 a, u32 b);

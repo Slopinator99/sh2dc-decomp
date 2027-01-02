@@ -3958,3 +3958,11 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
   All give the same bits as the originals, also for inputs on round numbers, where lines go exactly through edges.
 - With ordinary floats, a column that stands exactly on a wall may be pushed to the other side than on the PS2. The test leaves such inputs out.
 - 214 C files have no assembler left besides these helpers; 557 have blocks of their own.
+
+## Portable C: the blocks inside C files (2027-01-02)
+
+- The 557 C files with assembler blocks of their own have 961 blocks, but only 245 kinds. New in `port/`: the fog sprites, the visibility test of the map,
+  the event lines, unpacking the font, and 18 helpers. All the same bit by bit as the originals, 181 tests.
+- `kari_set_vu0cal` loads a program into vector unit 0 (0x002C1E90, 31 instructions): do two lines cross, seen from above? It is the only one that the
+  C code calls (`vcallms`).
+- The fog's blinking multiplies by a comparison result instead of the brightness when it is almost dark, most likely a mistake of the original.
