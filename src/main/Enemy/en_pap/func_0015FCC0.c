@@ -75,9 +75,9 @@ block_4:
         case 1:
             enAttackCheck(arg0, V2001(0x3F, 0x39));
             arg0->path_markangle = enGetPlayerDirection(arg0);
-            arg0->path_angle = arg0->scp->x34;
+            arg0->path_angle = arg0->scp->rot_y;
             enMoveAngle(0.02617994f, (f32 *)&arg0->path_angle);
-            arg0->scp->x34 = arg0->path_angle;
+            arg0->scp->rot_y = arg0->path_angle;
             if (enCheckHuggedPlayer() != 0) {
                 arg0->flag |= 8;
                 shSinCosV_Scale(enGetPlayerDirection(arg0), 150.0f, sp30);
@@ -85,7 +85,7 @@ block_4:
                 {
                     EnCharaRot *p = arg0->scp;
 
-                    vuSub(sp30, sp30, (s8 *)p->x20);
+                    vuSub(sp30, sp30, (s8 *)p->pos);
                 }
                 sp30[3] = 0.0f;
                 sp30[1] = 0.0f;
@@ -132,10 +132,10 @@ block_4:
             {
                 EnCharaRot *p = arg0->scp;
 
-                shSinCosV_Scale(p->x34, -500.0f, &arg0->vec);
+                shSinCosV_Scale(p->rot_y, -500.0f, &arg0->vec);
             }
 #else
-            shSinCosV_Scale(arg0->scp->x34, -500.0f, &arg0->vec);
+            shSinCosV_Scale(arg0->scp->rot_y, -500.0f, &arg0->vec);
 #endif
             
         case 4:

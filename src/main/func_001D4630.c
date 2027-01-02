@@ -103,34 +103,34 @@ void ChizuCurrentPositionDraw(void) {
     }
     PictureLoadImage((sh2gfw_AREA_HEAD *)&D_01137CC0, 6, -1, -1);
     shQzero((PicDraw_Data *)&pic, 0x44);
-    pic.tex = (s32)&D_01137CC0;
-    pic.x4 = -1;
-    pic.x8 = -1;
-    pic.flags |= 1;
+    pic.ap = (s32)&D_01137CC0;
+    pic.tex = -1;
+    pic.clut = -1;
+    pic.status |= 1;
     pic.a = 0x80;
-    pic.x30 = 0;
-    pic.x31 = 1;
-    pic.x32 = 0;
-    pic.x33 = 1;
-    pic.x34 = 0x80;
-    pic.flags |= 0x20;
+    pic.alpha_a = 0;
+    pic.alpha_b = 1;
+    pic.alpha_c = 0;
+    pic.alpha_d = 1;
+    pic.alpha_fix = 0x80;
+    pic.status |= 0x20;
     for (i = 0; i < 2; i++) {
-        pic.x40 = 8 - i;
+        pic.otp = 8 - i;
         pic.pos[0][0] = vuFtoi4(q[i][0][0]);
         pic.pos[0][1] = vuFtoi4(q[i][0][1]);
         pic.pos[1][0] = vuFtoi4(q[i][1][0]);
         pic.pos[1][1] = vuFtoi4(q[i][1][1]);
-        pic.flags |= 2;
+        pic.status |= 2;
         pic.pos[2][0] = vuFtoi4(q[i][2][0]);
         pic.pos[2][1] = vuFtoi4(q[i][2][1]);
         pic.pos[3][0] = vuFtoi4(q[i][3][0]);
         pic.pos[3][1] = vuFtoi4(q[i][3][1]);
-        pic.flags |= 0x80;
-        pic.u0 = D_00369190[i].u0;
-        pic.v0 = D_00369190[i].v0;
-        pic.u1 = D_00369190[i].u1;
-        pic.v1 = D_00369190[i].v1;
-        pic.flags |= 4;
+        pic.status |= 0x80;
+        pic.us0 = D_00369190[i].u0;
+        pic.vt0 = D_00369190[i].v0;
+        pic.us1 = D_00369190[i].u1;
+        pic.vt1 = D_00369190[i].v1;
+        pic.status |= 4;
         PictureDraw((PicDraw_Data *)&pic);
     }
 }

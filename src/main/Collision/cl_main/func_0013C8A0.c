@@ -11,13 +11,13 @@ void clCheckHitEyeVectorBGColumn(ClHit *out, float *a, float *b, float *best, _C
 
     for (; *list != -1; list++) {
         if (clCheckSubLineToColumnPlus(&work, a, b, (VuVec *)&cols[*list].p) != 0) {
-            vuDistSq(&dist, a, work.x10);
+            vuDistSq(&dist, a, work.cp);
             if (dist < *best) {
                 *best = dist;
-                out->x0 = 2;
-                vuCopy(out->x10, work.x10);
-                vuZero(out->x20);
-                *(_CL_HITPOLY_COLUMN **)&out->x30 = &cols[*list];
+                out->kind = 2;
+                vuCopy(out->cp, work.cp);
+                vuZero(out->nl);
+                *(_CL_HITPOLY_COLUMN **)&out->pd = &cols[*list];
             }
         }
     }

@@ -18,12 +18,12 @@ typedef struct {
 
 /* an open file: number on the IOP and mode (0: free) */
 typedef struct {
-    s32 x0, x4, x8, xC;
+    s32 fd, flags, x8, xC;
 } FileIoFile;
 
 /* what CreateSema takes */
 typedef struct {
-    s32 x0, x4, x8, xC, x10, x14;
+    s32 count, max_count, init_count, wait_threads, attr, option;
 } FileIoSema;
 
 typedef struct {

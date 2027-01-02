@@ -35,24 +35,24 @@ s32 shGetDF(void);
             SeCall(0x2710, 1.0f, 0);                                                   \
         }                                                                                   \
     }
-#define LAMP(D, a, b, c, d, u0, v0, u1, v1)                                                 \
-    m.x2F = D;                                                                              \
-    m.x30 = 0;                                                                              \
-    m.x31 = 1;                                                                              \
-    m.x32 = 0;                                                                              \
-    m.x33 = 1;                                                                              \
-    m.x34 = 0x80;                                                                           \
-    m.s42 |= 0x20;                                                                          \
-    m.r0 = (a);                                                                             \
+#define LAMP(D, left, b, c, d, u0, v0, u1, v1)                                                 \
+    m.a = D;                                                                              \
+    m.alpha_a = 0;                                                                              \
+    m.alpha_b = 1;                                                                              \
+    m.alpha_c = 0;                                                                              \
+    m.alpha_d = 1;                                                                              \
+    m.alpha_fix = 0x80;                                                                           \
+    m.status |= 0x20;                                                                          \
+    m.r0 = (left);                                                                             \
     m.r1 = (b);                                                                             \
     m.r2 = (c);                                                                             \
     m.r3 = (d);                                                                             \
-    m.s42 |= 2;                                                                             \
-    m.w1C = (u0);                                                                           \
-    m.w20 = (v0);                                                                           \
-    m.w24 = (u1);                                                                           \
-    m.w28 = (v1);                                                                           \
-    m.s42 |= 4;                                                                             \
+    m.status |= 2;                                                                             \
+    m.us0 = (u0);                                                                           \
+    m.vt0 = (v0);                                                                           \
+    m.us1 = (u1);                                                                           \
+    m.vt1 = (v1);                                                                           \
+    m.status |= 4;                                                                             \
     PictureDraw(&m)
 
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
@@ -67,18 +67,18 @@ void func_01F25C70(void) {
     t = D_01F28610;
     PictureLoadImage(D_11444C0, 2, -1, -1);
     shQzero(&m, 0x44);
-    m.a = D_11444C0;
-    m.b = -1;
-    m.c = -1;
-    m.s42 |= 1;
-    m.x2F = 0x80;
-    m.x30 = 0;
-    m.x31 = 1;
-    m.x32 = 0;
-    m.x33 = 1;
-    m.x34 = 0x80;
-    m.s42 |= 0x20;
-    m.s40 = 3;
+    m.ap = D_11444C0;
+    m.tex = -1;
+    m.clut = -1;
+    m.status |= 1;
+    m.a = 0x80;
+    m.alpha_a = 0;
+    m.alpha_b = 1;
+    m.alpha_c = 0;
+    m.alpha_d = 1;
+    m.alpha_fix = 0x80;
+    m.status |= 0x20;
+    m.otp = 3;
     if (D_01F28790 == 0) {
         DEC(D_01F28600);
         DEC(D_01F28604);
@@ -99,25 +99,25 @@ void func_01F25C70(void) {
         INC(D_01F28608);
     }
     LAMP(D_01F28608, -0x2BA, -0x604, 0x386, -0x1A4, 0x640, 0xAA0, 0xC80, 0xF00);
-    m.x2F = 0x80;
-    m.x30 = 0;
-    m.x31 = 1;
-    m.x32 = 0;
-    m.x33 = 1;
-    m.x34 = 0x80;
-    m.s42 |= 0x20;
+    m.a = 0x80;
+    m.alpha_a = 0;
+    m.alpha_b = 1;
+    m.alpha_c = 0;
+    m.alpha_d = 1;
+    m.alpha_fix = 0x80;
+    m.status |= 0x20;
     for (i = 0; i < 9; i++) {
         if (D_1137C44 == i || D_1137C45 == i || D_1137C46 == i) {
             m.r0 = t.e[i].x;
             m.r1 = t.e[i].y;
             m.r2 = t.e[i].x + 0x200;
             m.r3 = t.e[i].y + 0x280;
-            m.s42 |= 2;
-            m.w1C = t.e[i].u;
-            m.w20 = t.e[i].v;
-            m.w24 = t.e[i].u + 0x1F0;
-            m.w28 = t.e[i].v + 0x270;
-            m.s42 |= 4;
+            m.status |= 2;
+            m.us0 = t.e[i].u;
+            m.vt0 = t.e[i].v;
+            m.us1 = t.e[i].u + 0x1F0;
+            m.vt1 = t.e[i].v + 0x270;
+            m.status |= 4;
             PictureDraw(&m);
         }
     }

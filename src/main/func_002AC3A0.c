@@ -2,9 +2,9 @@
 /* sceSifCheckStatRpc (libsifrpc): named after the public Sony SDK function that does the same */
 
 typedef struct {
-    int x0[4];
+    int head[4];
     unsigned int mode; /* 0x10: bit 0 = in use */
-    int x14;
+    int pkt;
     int id;            /* 0x18 */
 } SifRpcPacket; /* partial; names of ours */
 

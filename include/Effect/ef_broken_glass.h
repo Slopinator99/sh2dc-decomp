@@ -19,7 +19,7 @@ struct EfctBrokenGlassParticle {
     /* 0xA8 */ float falling_param;
     /* 0xAC */ float top_time;
     /* 0xB0 */ short status;
-    int xB2[3];
+    int pad_B2[3];
 }; /* 0xC0 */
 
 #endif

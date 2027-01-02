@@ -412,7 +412,7 @@ struct DROP_SHADOW_MICRO_FRAME {
     /* 0x130 */ Q_WORDDATA alpha_switch;
     /* 0x140 */ unsigned int *pKickAddr;
     /* 0x144 */ unsigned int *pRawData;
-    int x148[2];
+    int pad_148[2];
 }; /* 0x150 */
 
 struct Data_0 {
@@ -515,7 +515,7 @@ struct EFCTObject {
     /* 0x0C */ float height;
     /* 0x10 */ unsigned short VertexNum;
     /* 0x12 */ unsigned short LayerNum;
-    int x14[3];
+    int pad_14[3];
     /* 0x20 */ float trans[4];
     /* 0x30 */ float rot[4];
     /* 0x40 */ float Pos[4];
@@ -523,19 +523,19 @@ struct EFCTObject {
     /* 0x52 */ short chara_id;
     /* 0x54 */ struct EFCTVertexData *pVertex;
     /* 0x58 */ struct EFCTAnimationData *pAnimData;
-    int x5C;
+    int pad_5C;
 }; /* 0x60 */
 
 struct EFCTSparksPlane {
     /* 0x00 */ float width;
     /* 0x04 */ float height;
     /* 0x08 */ int kind;
-    int x0C;
+    int pad_0C;
     /* 0x10 */ float trans[4];
     /* 0x20 */ float speed[4];
     /* 0x30 */ float timer;
     /* 0x34 */ float life_span;
-    int x38[2];
+    int pad_38[2];
     /* 0x40 */ float pos[4];
     /* 0x50 */ int rgba[4];
 }; /* 0x60 */
@@ -570,10 +570,10 @@ struct EFCTVertexData {
     /* 0x10 */ float WorldPos[4];
     /* 0x20 */ int ScreenPos[4];
     /* 0x30 */ unsigned char rgba[4];
-    int x34[3];
+    int pad_34[3];
     /* 0x40 */ float stq[4];
     /* 0x50 */ short is_valid;
-    int x52[3];
+    int pad_52[3];
 }; /* 0x60 */
 
 struct ELightData {
@@ -618,11 +618,11 @@ struct EnLOCAL_WORK {
     /* 0x23A8 */ int SoundQueueNum;
     /* 0x23AC */ unsigned int Status;
     /* 0x23B0 */ EnLOCAL_DATA *This;
-    int x23B4[3];
+    int pad_23B4[3];
     /* 0x23C0 */ _CL_VHIT_RESULT HitResult;
     /* 0x2400 */ int Max3DSounds;
     /* 0x2404 */ int ActiveEnemy;
-    int x2408[2];
+    int pad_2408[2];
 }; /* 0x2410 */
 
 struct Event_CamSetData {
@@ -630,7 +630,7 @@ struct Event_CamSetData {
     /* 0x10 */ float itr[4];
     /* 0x20 */ float rot[4];
     /* 0x30 */ float roll;
-    int x34[3];
+    int pad_34[3];
 }; /* 0x40 */
 
 struct FOG_AREA_DATA {
@@ -751,7 +751,7 @@ struct FOG_WORK {
     /* 0x15E80 */ struct FOG_AREA_DATA *AreaTop;
     /* 0x15E84 */ struct FOG_ENV_DATA *EnvTop;
     /* 0x15E88 */ struct FOG_ENV_DATA *EnvNow;
-    int x15E8C;
+    int pad_15E8C;
 }; /* 0x15E90 */
 
 struct FOG_WORK2 {
@@ -916,7 +916,7 @@ struct Flame_Initialize_Parameter {
     /* 0x20 */ float Base_Scale;
     /* 0x24 */ float Base_Time;
     /* 0x28 */ float Rand_Time_Width;
-    int x2C;
+    int pad_2C;
     /* 0x30 */ int Verocity_0[4];
     /* 0x40 */ int Length_Max[4];
     /* 0x50 */ float RGBA[4];
@@ -942,7 +942,7 @@ struct ImpactQueue_Object {
     /* 0x08 */ unsigned int Length_Current;
     /* 0x0C */ unsigned int Length_Max;
     /* 0x10 */ struct ImpactQueue_Element *pElement;
-    int x14[3];
+    int pad_14[3];
 }; /* 0x20 */
 
 struct Item {
@@ -990,7 +990,7 @@ struct Light {
     /* 0x8C */ float s_b;
     /* 0x90 */ float f_ra;
     /* 0x94 */ float f_rb;
-    int x98[2];
+    int pad_98[2];
 }; /* 0xA0 */
 
 struct LightWork {
@@ -1005,7 +1005,7 @@ struct LightWork {
     /* 0x910 */ struct Light *valid_extras[6];
     /* 0x928 */ struct Light *valid_shadows[8];
     /* 0x948 */ float reflection_brightness;
-    int x94C;
+    int pad_94C;
     /* 0x950 */ float reflection_color[4];
     /* 0x960 */ float nhm[4][4];
     /* 0x9A0 */ float vnhm[4][4];
@@ -1053,7 +1053,7 @@ struct MariaAppearPoint {
     /* 0x00 */ short room_name_prev;
     /* 0x02 */ short room_name_now;
     /* 0x04 */ int active_type;
-    int x08[2];
+    int pad_08[2];
     /* 0x10 */ float pos[4];
 }; /* 0x20 */
 
@@ -1109,14 +1109,14 @@ struct Model3Junk {
     /* 0x160 */ float vwm[4][4];
     /* 0x1A0 */ void *vi00;
     /* 0x1A4 */ void *xtop;
-    int x1A8[2];
+    int pad_1A8[2];
     /* 0x1B0 */ float cluster_nodes[4];
     /* 0x1C0 */ unsigned int fogcol;
     /* 0x1C4 */ unsigned char view_clip_and;
     /* 0x1C5 */ unsigned char view_clip_or;
     /* 0x1C6 */ unsigned char gs_clip_and;
     /* 0x1C7 */ unsigned char gs_clip_or;
-    int x1C8[2];
+    int pad_1C8[2];
 }; /* 0x1D0 */
 
 struct TextPosParam {
@@ -1142,11 +1142,11 @@ struct ModelWork {
     /* 0x10 */ float relatives[4][4];
     /* 0x50 */ float matrices[4][4];
     /* 0x90 */ float *cluster_weights;
-    int x94[3];
+    int pad_94[3];
     /* 0xA0 */ __int128 equipment_flag;
     /* 0xB0 */ int (*draw_hook)(void *, void *, void *);
     /* 0xB4 */ void *draw_hook_data;
-    int xB8[2];
+    int pad_B8[2];
 }; /* 0xC0 */
 
 struct Motion_Table_Infomeation {
@@ -1188,7 +1188,7 @@ struct Object_InstanceTable_Infomeation {
     /* 0x08 */ unsigned int hInstance_History;
     /* 0x0C */ struct Object_Instance **pHierarchyTable;
     /* 0x10 */ struct Object_Instance *pFreeTable;
-    int x14[3];
+    int pad_14[3];
 }; /* 0x20 */
 
 struct Object_Group_Infomeation {
@@ -1207,7 +1207,7 @@ struct Object_Instance {
     /* 0x4C */ float Timer;
     /* 0x50 */ struct Object_Instance *pPrev;
     /* 0x54 */ struct Object_Instance *pNext;
-    int x58[2];
+    int pad_58[2];
 }; /* 0x60 */
 
 struct PAD_2D {
@@ -1379,11 +1379,11 @@ union Q {
 struct Radio_Data {
     /* 0x00 */ int se_call;
     /* 0x04 */ int event;
-    int x08[2];
+    int pad_08[2];
     /* 0x10 */ float track[4];
     /* 0x20 */ float pan[4];
     /* 0x30 */ float volume;
-    int x34[3];
+    int pad_34[3];
     /* 0x40 */ float pos[4];
 }; /* 0x50 */
 
@@ -1426,7 +1426,7 @@ struct _CI_SubCharacter {
     /* 0x90 */ float battle_hp_max;
     /* 0x94 */ float battle_hp_rate;
     /* 0x98 */ unsigned int battle_status;
-    int x9C;
+    int pad_9C;
 }; /* 0xA0 */
 
 struct _Character_Info {
@@ -1437,10 +1437,10 @@ struct _Character_Info {
     /* 0x10 */ int spirit;
     /* 0x14 */ int weapon;
     /* 0x18 */ unsigned char spray_set;
-    int x19[1];
+    int pad_19[1];
     /* 0x20 */ _CI_SubCharacter ci_sc[32];
     /* 0x1420 */ char total;
-    int x1421[3];
+    int pad_1421[3];
 }; /* 0x1430 */
 
 struct SAVE_DATA {
@@ -1478,14 +1478,14 @@ struct SHADOW_CHAR_MAN {
     /* 0x08 */ unsigned char obj_num;
     /* 0x0C */ float spot_cam_angle;
     /* 0x10 */ short light_kind;
-    int x12[3];
+    int pad_12[3];
     /* 0x20 */ float light_pos[4];
     /* 0x30 */ float light_dir[4];
     /* 0x40 */ float light_param[4];
     /* 0x50 */ float drop_shadow_matrix[4][4];
     /* 0x90 */ union Q_WORDDATA *raw_data;
     /* 0x94 */ struct SHADOW_SHAPE_FRAME *shape;
-    int x98[2];
+    int pad_98[2];
 }; /* 0xA0 */
 
 struct SHADOW_ENV {
@@ -1554,7 +1554,7 @@ struct SHADOW_MICRO_FRAME {
     /* 0x200 */ float spot_cam_dir[4];
     /* 0x210 */ unsigned int *pKickAddr;
     /* 0x214 */ unsigned int *pRawData;
-    int x218[2];
+    int pad_218[2];
 }; /* 0x220 */
 
 struct SHADOW_OFF_WORK_BG {
@@ -1585,13 +1585,13 @@ struct SHADOW_OUTDOOR_MAN {
     /* 0x04 */ unsigned char lighting_mode;
     /* 0x05 */ unsigned char obj_num;
     /* 0x06 */ short light_kind;
-    int x08[2];
+    int pad_08[2];
     /* 0x10 */ float light_pos[4];
     /* 0x20 */ float light_dir[4];
     /* 0x30 */ float light_param[4];
     /* 0x40 */ union Q_WORDDATA *raw_data;
     /* 0x44 */ struct SHADOW_SHAPE_FRAME *shape;
-    int x48[2];
+    int pad_48[2];
 }; /* 0x50 */
 
 struct SHADOW_SHAPE_FRAME {
@@ -1602,7 +1602,7 @@ struct SHADOW_SHAPE_FRAME {
     /* 0x64 */ unsigned int *pRawData;
     /* 0x68 */ unsigned int *pKickAddr;
     /* 0x6C */ short obj_id;
-    int x6E;
+    int pad_6E;
 }; /* 0x70 */
 
 struct SMapData {
@@ -1627,7 +1627,7 @@ struct SPACK_DATA {
     /* 0x38 */ __int128 *packet;
     /* 0x3C */ struct SPACK_STATIC_DATA *ps_top;
     /* 0x40 */ unsigned long long *pgiftag;
-    int x44;
+    int pad_44;
     /* 0x48 */ unsigned long long giftag_b;
     /* 0x50 */ unsigned int flag;
     /* 0x54 */ void *kick_top;
@@ -1721,13 +1721,13 @@ struct shAnime3d {
     /* 0x31 */ char comp_type;
     /* 0x34 */ struct _AnimeInfo *anim_a;
     /* 0x38 */ struct _AnimeInfo *anim_b;
-    int x3C;
+    int pad_3C;
     /* 0x40 */ ShVec4 rot_neck;
     /* 0x50 */ ShVec4 rot_arms;
     /* 0x60 */ ShVec4 rot_body_neck;
     /* 0x70 */ ShVec4 rot_body;
     /* 0x80 */ float scale;
-    int x84[3];
+    int pad_84[3];
 }; /* 0x90 */
 
 struct SubCharacterDisp {
@@ -1743,7 +1743,7 @@ struct SubCharacterDisp {
     /* 0x330 */ unsigned int clani_adr;
     /* 0x334 */ void *anime_list;
     /* 0x338 */ void *clani_list;
-    int x33C;
+    int pad_33C;
 }; /* 0x340 */
 
 struct TextPos {
@@ -1783,7 +1783,7 @@ struct Vertex_Infomeation_List {
     /* 0x10 */ float pNormal_List[4];
     /* 0x20 */ unsigned int Vertex_Max;
     /* 0x24 */ unsigned int Primitive_Type;
-    int x28[2];
+    int pad_28[2];
 }; /* 0x30 */
 
 struct WFONT_STREAM_DATA {
@@ -1815,13 +1815,13 @@ struct WaveArea_Infomeation {
     /* 0x28 */ unsigned int *pViewArea_List;
     /* 0x2C */ unsigned int ViewArea_List_Max;
     /* 0x30 */ float *pGrid_Y_Value;
-    int x34[3];
+    int pad_34[3];
     /* 0x40 */ float Specular_BaseRGBA[4];
     /* 0x50 */ float Ambient0_BaseRGBA[4];
     /* 0x60 */ float Ambient1_BaseRGBA[4];
     /* 0x70 */ float Light_BaseRGBA[4];
     /* 0x80 */ float *pST_Defference;
-    int x84[3];
+    int pad_84[3];
 }; /* 0x90 */
 
 struct Wave_Element {
@@ -1854,7 +1854,7 @@ struct _CL_BATTLE_QUE {
     /* 0x00 */ unsigned short kind;
     /* 0x02 */ unsigned short btlid;
     /* 0x04 */ SubCharacter *sc;
-    int x08[2];
+    int pad_08[2];
     /* 0x10 */ float svs[4];
     /* 0x20 */ float sve[4];
     /* 0x30 */ float evs[4];
@@ -1871,13 +1871,13 @@ struct _CL_BATTLE_RESULT {
     /* 0x00 */ int enable;
     /* 0x04 */ unsigned int id;
     /* 0x08 */ int atr;
-    int x0C;
+    int pad_0C;
     /* 0x10 */ float pos[4];
     /* 0x20 */ float vec[4];
     /* 0x30 */ unsigned short kind;
     /* 0x32 */ unsigned short btlid;
     /* 0x34 */ _CL_BATTLE_RESULT_obj obj;
-    int x38[2];
+    int pad_38[2];
 }; /* 0x40 */
 
 struct _CL_HITPOLY_COLUMN {
@@ -1894,19 +1894,19 @@ struct _CL_CHARA_LIST {
     /* 0x00 */ _CL_HITPOLY_COLUMN col;
     /* 0x30 */ _CL_HITPOLY_COLUMN wcol;
     /* 0x60 */ SubCharacter *sc;
-    int x64[3];
+    int pad_64[3];
     /* 0x70 */ float opos[4];
     /* 0x80 */ float pos[4];
     /* 0x90 */ float mvec[4];
     /* 0xA0 */ float wallcv[4];
     /* 0xB0 */ float mang;
     /* 0xB4 */ int wflg;
-    int xB8[2];
+    int pad_B8[2];
     /* 0xC0 */ float ccvec[4];
     /* 0xD0 */ short movflg;
     /* 0xD2 */ short batflg;
     /* 0xD4 */ void (*heightfunc)(float *);
-    int xD8[2];
+    int pad_D8[2];
 }; /* 0xE0 */
 
 struct _CL_CLDHEADER {
@@ -1947,11 +1947,11 @@ struct _CL_HITPOLY_PLANE {
 
 struct _CL_HITRESULT {
     /* 0x00 */ int chk;
-    int x04[3];
+    int pad_04[3];
     /* 0x10 */ float cp[4];
     /* 0x20 */ float cv[4];
     /* 0x30 */ _CL_HITPOLY_HEAD *pd;
-    int x34[3];
+    int pad_34[3];
 }; /* 0x40 */
 
 struct _KANRI {
@@ -1961,7 +1961,7 @@ struct _KANRI {
     /* 0x30 */ float velo_y;
     /* 0x34 */ float velo_xz;
     /* 0x38 */ float velo_houi;
-    int x3C;
+    int pad_3C;
 }; /* 0x40 */
 
 struct _NEAR_SOUND_DATA {
@@ -2536,7 +2536,7 @@ struct _SOUND_DATA {
 
 struct _SOUND_WORK {
     /* 0x00 */ struct _SOUND_DATA *sound_ary;
-    int x04[3];
+    int pad_04[3];
     /* 0x10 */ float chara_pos[4];
     /* 0x20 */ float half_w;
     /* 0x24 */ int page;
@@ -2614,7 +2614,7 @@ struct _VC_NEAR_ROAD_DATA {
     /* 0x14 */ float chara2road_vec_z;
     /* 0x18 */ _VC_LIMIT_AREA rd;
     /* 0x30 */ _VC_LIMIT_AREA sw;
-    int x48[2];
+    int pad_48[2];
     /* 0x50 */ float rd_rzm[4][4];
     /* 0x90 */ float rd_rim[4][4];
     /* 0xD0 */ float sw_rzm[4][4];
@@ -2628,7 +2628,7 @@ struct _VC_PRE_INFO {
     /* 0xC0 */ float hero_head_ang_x;
     /* 0xC4 */ float hero_head_ang_y;
     /* 0xC8 */ float hero_eye_y;
-    int xCC;
+    int pad_CC;
 }; /* 0xD0 */
 
 struct _VC_ROAD_AREA {
@@ -2679,10 +2679,10 @@ struct _VC_THROUGH_DOOR_CAM_PARAM {
     /* 0x00 */ int active_f;
     /* 0x04 */ float timer;
     /* 0x08 */ float rail_ang_y;
-    int x0C;
+    int pad_0C;
     /* 0x10 */ float rail_sta_pos[4];
     /* 0x20 */ float rail_sta_to_chara_dist;
-    int x24[3];
+    int pad_24[3];
 }; /* 0x30 */
 
 struct _VC_WATCH_MV_PARAM {
@@ -2701,20 +2701,20 @@ struct _VC_WORK {
     /* 0x40 */ float scr_half_ang_wy;
     /* 0x44 */ float scr_half_ang_wx;
     /* 0x48 */ _VC_CAM_MV_PARAM user_cam_mv_prm;
-    int x58[2];
+    int pad_58[2];
     /* 0x60 */ float cam_tgt_pos[4];
     /* 0x70 */ float cam_pos[4];
     /* 0x80 */ float cam_mv_ang_y;
-    int x84[3];
+    int pad_84[3];
     /* 0x90 */ float cam_velo[4];
     /* 0xA0 */ float old_cam_excl_area_r;
     /* 0xA4 */ float ideal_cam_pos_h;
     /* 0xA8 */ _VC_WATCH_MV_PARAM user_watch_mv_prm;
-    int xB8[2];
+    int pad_B8[2];
     /* 0xC0 */ float watch_tgt_pos[4];
     /* 0xD0 */ float watch_tgt_max_y;
     /* 0xD4 */ float watch_tgt_ang_z;
-    int xD8[2];
+    int pad_D8[2];
     /* 0xE0 */ float cam_mat_ang[4];
     /* 0xF0 */ float cam_mat[4][4];
     /* 0x130 */ float ofs_cam_ang[4];
@@ -2722,11 +2722,11 @@ struct _VC_WORK {
     /* 0x150 */ float base_cam_ang[4];
     /* 0x160 */ float old_base_cam_ang[4];
     /* 0x170 */ float cam_chara2ideal_ang_y;
-    int x174[3];
+    int pad_174[3];
     /* 0x180 */ float cam_tgt_velo[4];
     /* 0x190 */ float cam_tgt_mv_ang_y;
     /* 0x194 */ float cam_tgt_spd;
-    int x198[2];
+    int pad_198[2];
     /* 0x1A0 */ float chara_pos[4];
     /* 0x1B0 */ float chara_bottom_y;
     /* 0x1B4 */ float chara_top_y;
@@ -2740,18 +2740,18 @@ struct _VC_WORK {
     /* 0x1E0 */ float chara_eye_ang_wy;
     /* 0x1E4 */ float chara_watch_xz_r;
     /* 0x1E8 */ _VC_FIX_CAM_MANAGER fix_man;
-    int x1F8[2];
+    int pad_1F8[2];
     /* 0x200 */ _VC_CIR_CAM_MANAGER cir_man;
     /* 0x220 */ _VC_NEAR_ROAD_DATA near_road_ary[128];
     /* 0xAA20 */ int near_road_suu;
-    int xAA24[3];
+    int pad_AA24[3];
     /* 0xAA30 */ _VC_NEAR_ROAD_DATA cur_near_road;
     /* 0xAB80 */ SubCharacter *nearest_enemy_p;
     /* 0xAB84 */ float nearest_enemy_xz_dist;
     /* 0xAB88 */ float enemy_input_watch_y;
     /* 0xAB8C */ SubCharacter *nearest_item_p;
     /* 0xAB90 */ float nearest_item_xz_dist;
-    int xAB94[3];
+    int pad_AB94[3];
 }; /* 0xABA0 */
 
 struct _VbCOORDINATE_r {
@@ -2763,14 +2763,14 @@ struct _VbCOORDINATE_r {
 
 struct _VbCOORDINATE {
     /* 0x00 */ unsigned int flg;
-    int x04[3];
+    int pad_04[3];
     /* 0x10 */ float coord[4][4];
     /* 0x50 */ float workm[4][4];
     /* 0x90 */ unsigned int *param;
     /* 0x94 */ struct _VbCOORDINATE *super;
     /* 0x98 */ struct _VbCOORDINATE *sub;
     /* 0x9C */ _VbCOORDINATE_r r;
-    int xA4[3];
+    int pad_A4[3];
     /* 0xB0 */ float lw[4][4];
     /* 0xF0 */ float ls[4][4];
     /* 0x130 */ float rot[4];
@@ -2781,7 +2781,7 @@ struct _VbRVIEW {
     /* 0x10 */ float vr[4];
     /* 0x20 */ float rz;
     /* 0x24 */ struct _VbCOORDINATE *super;
-    int x28[2];
+    int pad_28[2];
 }; /* 0x30 */
 
 struct _VbSCREENINFO {
@@ -2814,7 +2814,7 @@ struct _loadBgCommon_Info_T {
     /* 0x20 */ int minz;
     /* 0x24 */ int outdoor;
     /* 0x28 */ int RoomID;
-    int x2C;
+    int pad_2C;
     /* 0x30 */ int BlockID[4];
     /* 0x40 */ int AroundID[5][5];
     /* 0xA4 */ int unit;
@@ -3533,7 +3533,7 @@ struct shCharaInfo {
     /* 0x30 */ ShVec4 rot_spd;
     /* 0x40 */ ShMtx4 mat;
     /* 0x80 */ shSkelton *sk_top;
-    int x84[3];
+    int pad_84[3];
 }; /* 0x90 */
 
 struct shCharacterAll {
@@ -4485,13 +4485,13 @@ struct shGsAllEnv {
 struct shItemScreenObjectSettingData {
     /* 0x00 */ int chara_id;
     /* 0x04 */ float scale;
-    int x08[2];
+    int pad_08[2];
     /* 0x10 */ ShVec4 rot;
 }; /* 0x20 */
 
 struct shMariaWork {
     /* 0x00 */ SubCharacter *mar_p;
-    int x04[3];
+    int pad_04[3];
     /* 0x10 */ ShVec4 dist_rot;
     /* 0x20 */ ShVec4 dist_pos;
     /* 0x30 */ ShVec4 pos;
@@ -4507,7 +4507,7 @@ struct shMariaWork {
     /* 0xBC */ unsigned int sub_st_flg;
     /* 0xC0 */ unsigned int anime_st_flg;
     /* 0xC4 */ unsigned int anime_pause;
-    int xC8[2];
+    int pad_C8[2];
     /* 0xD0 */ _CL_VHIT_RESULT r_forward;
     /* 0x110 */ _CL_VHIT_RESULT l_forward;
     /* 0x150 */ _CL_VHIT_RESULT forward;
@@ -4686,14 +4686,14 @@ struct shSkeltonWork {
     /* 0x00 */ shSkelton work[400];
     /* 0x17700 */ shSkelton *free;
     /* 0x17704 */ int last;
-    int x17708[2];
+    int pad_17708[2];
 }; /* 0x17710 */
 
 struct shStayObjectSettingData {
     /* 0x00 */ int chara_id;
     /* 0x04 */ int bg_name_id;
     /* 0x08 */ int index;
-    int x0C;
+    int pad_0C;
     /* 0x10 */ ShVec4 scale;
     /* 0x20 */ ShVec4 rot;
     /* 0x30 */ ShVec4 trans;

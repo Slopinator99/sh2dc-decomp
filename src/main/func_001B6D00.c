@@ -47,48 +47,48 @@ void EvSubPictureCursor(s32 arg0) {
     D_011376E8 = fpMax(-192.0f, fpMin(192.0f, D_011376E8));
     PictureLoadImage(&D_01137CC0, 8, -1, -1);
     shQzero(&pic, 0x44);
-    pic.tex = (s32)&D_01137CC0;
-    pic.x4 = -1;
-    pic.x8 = -1;
-    pic.flags |= 1;
-    pic.x40 = 9;
+    pic.ap = (s32)&D_01137CC0;
+    pic.tex = -1;
+    pic.clut = -1;
+    pic.status |= 1;
+    pic.otp = 9;
     pic.a = 0x80;
-    pic.x30 = 0;
-    pic.x31 = 1;
-    pic.x32 = 0;
-    pic.x33 = 1;
-    pic.x34 = 0x80;
-    pic.flags |= 0x20;
+    pic.alpha_a = 0;
+    pic.alpha_b = 1;
+    pic.alpha_c = 0;
+    pic.alpha_d = 1;
+    pic.alpha_fix = 0x80;
+    pic.status |= 0x20;
     temp_a1 = vuFtoi4(D_011376F0 - 5.0f);
     temp_a2 = vuFtoi4(D_011376E8 - 6.0f);
     pic.pos[0][0] = temp_a1;
     pic.pos[0][1] = temp_a2;
     pic.pos[1][0] = temp_a1 + 0x180;
     pic.pos[1][1] = temp_a2 + 0x200;
-    pic.flags |= 2;
-    pic.u0 = 0x600;
-    pic.v0 = 0x400;
-    pic.u1 = 0x8F0;
-    pic.v1 = 0x7F0;
-    pic.flags |= 4;
+    pic.status |= 2;
+    pic.us0 = 0x600;
+    pic.vt0 = 0x400;
+    pic.us1 = 0x8F0;
+    pic.vt1 = 0x7F0;
+    pic.status |= 4;
     switch (arg0) {
     case 1:
         pic.r = 0x60;
         pic.g = 0x60;
         pic.b = 0x80;
-        pic.flags |= 0x10;
+        pic.status |= 0x10;
         break;
     case 2:
         pic.r = 0x80;
         pic.g = 0x60;
         pic.b = 0x60;
-        pic.flags |= 0x10;
+        pic.status |= 0x10;
         break;
     case 4:
         pic.r = 0x60;
         pic.g = 0x80;
         pic.b = 0x60;
-        pic.flags |= 0x10;
+        pic.status |= 0x10;
         asm { nop }
         break;
     }

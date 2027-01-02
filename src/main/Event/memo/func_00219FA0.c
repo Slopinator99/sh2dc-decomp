@@ -26,17 +26,17 @@ void MemoPictureLayerDrawSafeLock(void) {
 
     PictureLoadImage(D_011444C0, 2, -1, -1);
     shQzero(&pic, 0x44);
-    pic.tex = D_011444C0;
-    pic.x4 = -1;
-    pic.x8 = -1;
-    pic.flags |= 1;
+    pic.ap = D_011444C0;
+    pic.tex = -1;
+    pic.clut = -1;
+    pic.status |= 1;
     pic.a = 0x80;
-    pic.x30 = 0;
-    pic.x31 = 1;
-    pic.x32 = 0;
-    pic.x33 = 1;
-    pic.x34 = 0x80;
-    pic.flags = pic.flags | 0x20;
+    pic.alpha_a = 0;
+    pic.alpha_b = 1;
+    pic.alpha_c = 0;
+    pic.alpha_d = 1;
+    pic.alpha_fix = 0x80;
+    pic.status = pic.status | 0x20;
     var_a2 = 0;
     for (var_a3 = 0; var_a3 < 5; var_a3++) {
         if ((D_011377B0[(var_a3 + 0x67) >> 5] >> ((var_a3 + 0x67) & 0x1F)) & 1) {
@@ -58,17 +58,17 @@ void MemoPictureLayerDrawSafeLock(void) {
     pic.pos[0][1] = vuFtoi4(q[0][1] - 4.75f);
     pic.pos[1][0] = vuFtoi4(q[1][0] - 14.5f);
     pic.pos[1][1] = vuFtoi4(q[1][1] - 4.75f);
-    pic.flags |= 2;
+    pic.status |= 2;
     pic.pos[2][0] = vuFtoi4(q[2][0] - 14.5f);
     pic.pos[2][1] = vuFtoi4(q[2][1] - 4.75f);
     pic.pos[3][0] = vuFtoi4(q[3][0] - 14.5f);
     pic.pos[3][1] = vuFtoi4(q[3][1] - 4.75f);
-    pic.flags |= 0x80;
-    pic.u0 = 0;
-    pic.v0 = 0;
-    pic.u1 = 0x7F0;
-    pic.v1 = 0x7F0;
-    pic.flags = pic.flags | 4;
-    pic.x40 = 3;
+    pic.status |= 0x80;
+    pic.us0 = 0;
+    pic.vt0 = 0;
+    pic.us1 = 0x7F0;
+    pic.vt1 = 0x7F0;
+    pic.status = pic.status | 4;
+    pic.otp = 3;
     PictureDraw(&pic);
 }

@@ -83,7 +83,7 @@ block_4:
 block_13:
         if ((arg0->p_dist < 1250.0f) && (enGetMode() >= 2) && (enCheckNoDamageHuman(arg0) == 0)) {
             enONIAnimeReset(arg0, 3);
-            enInitPath(arg0->scp->x34, (f32 *)&arg0->path_angle);
+            enInitPath(arg0->scp->rot_y, (f32 *)&arg0->path_angle);
             enFlagSetCritical(arg0);
             enAttackStart(arg0);
             arg0->slv = 4;
@@ -97,7 +97,7 @@ block_13:
         temp_a0 = arg0->slv;
         switch (temp_a0) {
         case 0:
-            enInitPath(arg0->scp->x34, (f32 *)&arg0->path_angle);
+            enInitPath(arg0->scp->rot_y, (f32 *)&arg0->path_angle);
             enONIAnimeSet(arg0, 1);
             enONIGetWalkSpeed(arg0);
             arg0->oni_timer2 = 0;
@@ -135,9 +135,9 @@ block_13:
             temp_f21 = vuDistXZ((s8 *)arg0->scp + 0x20, sp50);
             shSinCosV_Scale(sp40, temp_f20, 500.0f + (0.5f * temp_f21));
             vuAdd(sp40, sp50, sp40);
-            arg0->path_markangle = enCalcDirection(sp40, (f32 *)arg0->scp->x20);
+            arg0->path_markangle = enCalcDirection(sp40, (f32 *)arg0->scp->pos);
             enMoveAngle((f32 *)&arg0->path_angle, enONIGetRotSpeed());
-            arg0->scp->x34 = arg0->path_angle;
+            arg0->scp->rot_y = arg0->path_angle;
             if (temp_f21 < 750.0f) {
                 arg0->slv = 2;
                 return;

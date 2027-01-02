@@ -3,10 +3,10 @@
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w; u128 q; } Qw; typedef s32 (*Fn)();
-typedef struct { s32 s0, x4, s8, xC, size; Qw *buf; s32 x18, x1C, x20, x24, x28, x2C, x30; Fn x34; s32 x38, p3C[2], st, p48[5], x5C; } T;
+typedef struct { s32 exclusive_sid, kick_sid, sync_sid, cmdexec_tid, qsize; Qw *queue; s32 next_id, qlen, qhead, qnext, oldest_id, newest_id, last_ret; Fn last_cmd; s32 kick_req, sync_req[2], debug, p48[5], x5C; } T;
  void shSemaSignal(s32); void WaitSema(s32); void wrapPrintf(void *, ...);
 void cmdServThread(T *t) {
-    s32 size = t->size;
+    s32 size = t->qsize;
     s32 sem;
     Qw *buf;
     Fn fn;
@@ -17,27 +17,27 @@ void cmdServThread(T *t) {
     s32 n;
     u128 a0, a1, a2, a3, a4, a5;
 
-    buf = t->buf;
-    sem = t->x4;
-    t->st = 1;
-    shSemaSignal(t->s0);
-    t->st = 2;
-    shSemaSignal(t->s8);
+    buf = t->queue;
+    sem = t->kick_sid;
+    t->debug = 1;
+    shSemaSignal(t->exclusive_sid);
+    t->debug = 2;
+    shSemaSignal(t->sync_sid);
     for (;;) {
-        t->st = 3;
-        WaitSema(t->s0);
-        t->st = 4;
-        n = t->x1C;
+        t->debug = 3;
+        WaitSema(t->exclusive_sid);
+        t->debug = 4;
+        n = t->qlen;
         if (n <= 0) {
-            t->x38 = 1;
-            t->st = 5;
-            shSemaSignal(t->s0);
-            t->st = 6;
+            t->kick_req = 1;
+            t->debug = 5;
+            shSemaSignal(t->exclusive_sid);
+            t->debug = 6;
             WaitSema(sem);
-            t->st = 7;
+            t->debug = 7;
             continue;
         }
-        p = t->x20;
+        p = t->qhead;
         fn = (Fn)buf[p].w;
         p++;
         while (p >= size) {
@@ -48,10 +48,10 @@ void cmdServThread(T *t) {
         while (p >= size) {
             p -= size;
         }
-        t->st = 8;
-        shSemaSignal(t->s0);
-        t->st = 9;
-        WaitSema(t->s8);
+        t->debug = 8;
+        shSemaSignal(t->exclusive_sid);
+        t->debug = 9;
+        WaitSema(t->sync_sid);
         if (cnt <= 0) {
             ret = fn();
         } else {
@@ -107,13 +107,13 @@ void cmdServThread(T *t) {
                 }
             }
         }
-        t->st = 10;
-        WaitSema(t->s0);
-        t->st = 11;
-        t->x30 = ret;
-        t->x34 = fn;
-        n = t->x1C;
-        p = t->x20;
+        t->debug = 10;
+        WaitSema(t->exclusive_sid);
+        t->debug = 11;
+        t->last_ret = ret;
+        t->last_cmd = fn;
+        n = t->qlen;
+        p = t->qhead;
         n -= cnt + 2;
         if (n < 0) {
             wrapPrintf("cmd_serv.c:240> CmdServ qlen(%d) error\n", n);
@@ -122,20 +122,20 @@ void cmdServThread(T *t) {
         while (p >= size) {
             p -= size;
         }
-        t->x1C = n;
-        t->x20 = p;
+        t->qlen = n;
+        t->qhead = p;
         if (n == 0) {
-            v = t->x18;
+            v = t->next_id;
         } else {
-            v = t->x28;
+            v = t->oldest_id;
         }
-        t->x5C = t->x28;
+        t->x5C = t->oldest_id;
         v = (v + 1) & 0x7FFFFFFF;
-        t->x28 = v;
-        t->x18 = v;
-        shSemaSignal(t->s8);
-        t->st = 12;
-        shSemaSignal(t->s0);
-        t->st = 13;
+        t->oldest_id = v;
+        t->next_id = v;
+        shSemaSignal(t->sync_sid);
+        t->debug = 12;
+        shSemaSignal(t->exclusive_sid);
+        t->debug = 13;
     }
 }

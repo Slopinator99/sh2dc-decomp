@@ -25,15 +25,15 @@ void enINSCheckWall(EnLOCAL_DATA *p) {
     vuSub(a, &p->scp->pos.x, v);
     vuAdd(b, &p->scp->pos.x, v);
     clCheckHitEyesOnlyWall(hit, a, b);
-    if (hit->x0 == 1) {
-        d = vuDistXZ(a, hit->x10) - 50.0f;
+    if (hit->kind == 1) {
+        d = vuDistXZ(a, hit->cp) - 50.0f;
         if (d < 500.0f) {
-            vuNormalize(v, hit->x20);
+            vuNormalize(v, hit->nl);
             vuScale(v, v, 50.0f);
-            vuAdd(w, hit->x10, v);
+            vuAdd(w, hit->cp, v);
             q = &p->scp->pos.x;
             clCheckHitEyesOnlyWall(hit, q, w);
-            if (hit->x0 != 1) {
+            if (hit->kind != 1) {
                 vuCopyXYZN(&p->scp->pos.x, w);
                 vuZero((f32 *)&p->vec);
             }

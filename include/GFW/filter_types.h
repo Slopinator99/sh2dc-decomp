@@ -15,7 +15,7 @@ typedef struct {
     /* 0xC */ s8 xC;
     /* 0xD */ s8 xD;
     /* 0xE */ s8 retain;
-    /* 0xF */ s8 xF;
+    /* 0xF */ s8 pad_F;
 } FilterParams;
 
 #endif

@@ -9,5 +9,5 @@ extern s32 D_003B11C0[];
 #define CALL2(fn, size) (sceSifCallRpc(&trunk_drum, fn, 0, p, size, D_01F20840, 4, 0, 0) < 0)
 #define CHK if (!D_003B1240) { fsUnlock(); return -1; }
 #define FCHK if (!f || !f->x4) { fsUnlock(); return -9; }
-typedef struct { FileIoHead h; s32 xC; void *x10; char nm[0x400]; } Pk; extern Pk D_01F1FC00;
-s32 sceReadlink(char *n, void *b, u32 len) { VARS s32 i; fsLock(17); INIT CP(p->nm, n) if (i == 0x400) p->nm[0x3FF] = 0; p->x10 = b; if (len >= 0x400) len = 0x3FF; p->xC = len; sceSifWriteBackDCache(b, len); SEMA SET if CALL(25, 0x80C) FAIL(DeleteSema, -11) END(-11) return ret; }
+typedef struct { FileIoHead h; s32 size; void *buf; char nm[0x400]; } Pk; extern Pk D_01F1FC00;
+s32 sceReadlink(char *n, void *b, u32 len) { VARS s32 i; fsLock(17); INIT CP(p->nm, n) if (i == 0x400) p->nm[0x3FF] = 0; p->buf = b; if (len >= 0x400) len = 0x3FF; p->size = len; sceSifWriteBackDCache(b, len); SEMA SET if CALL(25, 0x80C) FAIL(DeleteSema, -11) END(-11) return ret; }

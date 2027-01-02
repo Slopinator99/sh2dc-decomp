@@ -18,7 +18,7 @@ struct HH_Object_Flame_00_Particle {
     /* 0x38 */ float Convergence_Coff;
     /* 0x3C */ float Life_Time;
     /* 0x40 */ unsigned int Texture_Kind;
-    int x44[3];
+    int pad_44[3];
 }; /* 0x50 */
 
 struct HH_Object_Flame_00 {
@@ -26,7 +26,7 @@ struct HH_Object_Flame_00 {
     /* 0x10 */ unsigned char Step;
     /* 0x14 */ float Timer;
     /* 0x18 */ unsigned int Particle_DrawNum;
-    int x1C;
+    int pad_1C;
     /* 0x20 */ float Wind[4];
     /* 0x30 */ HH_Object_Flame_00_Particle Particle[100];
 }; /* 0x1F70 */

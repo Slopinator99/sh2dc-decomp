@@ -118,14 +118,14 @@ void enTYUCtrlDown(EnLOCAL_DATA *dp) {
     case -2:
         if (enCheckFloor((f32 *)&dp->scp->pos)) {
             r = &D_0058B2F0;
-            if (r->x10[1] > dp->scp->pos.y - 150.0f) {
+            if (r->cp[1] > dp->scp->pos.y - 150.0f) {
                 dp->flag &= ~0x22;
                 enFlagSetRotFloor(dp);
                 dp->trx = 0.0f;
                 dp->scp->rot.x = 0.0f;
                 dp->trz = 0.0f;
                 dp->scp->rot.z = 0.0f;
-                dp->scp->pos.y = r->x10[1];
+                dp->scp->pos.y = r->cp[1];
                 if (dp->sslv == 3 || (D_0058B2DC & 2)) {
                     dp->sslv = 2;
                 } else {

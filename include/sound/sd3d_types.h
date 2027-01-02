@@ -6,52 +6,52 @@
 #include "vector_types.h"
 
 typedef struct {
-    s32 x0, x4, x8;
-    u32 xC;
+    s32 data, length, pos;
+    u32 flags;
 } Sd3dBuffer;
 
 typedef struct {
-    s32 x0;
-    f32 x4, x8;
+    s32 format;
+    f32 gain_l, gain_r;
 } Sd3dEffect;
 
 typedef struct {
-    s32 x0, x4, x8, xC;
-    u32 x10, x14;
-    s32 x18, x1C;
+    s32 src_l, src_r, dst_l, dst_r;
+    u32 gain_l, gain_r;
+    s32 count, mode;
 } Sd3dMix;
 
 typedef struct {
-    s32 x0;
-    s32 x4;
-    u32 x8;
-    u32 xC;
-    s32 x10, x14, x18;
+    s32 buf;
+    s32 length;
+    u32 pitch;
+    u32 pos;
+    s32 stopped, x14, x18;
 } Sd3dWork;
 
 typedef struct {
-    s32 x0;
-    s32 x4;
-    u32 x8;
-    s32 xC, x10, x14, x18;
+    s32 buf;
+    s32 length;
+    u32 pitch;
+    s32 pos, stopped, x14, x18;
 } Sd3dWorkS;
 
 typedef struct {
-    s32 x0, x4;
-    s32 x8;
-    f32 xC;
-    f32 x10;
-    f32 x14, x18;
-    Vec3Xyz *x1C;
+    s32 x0, angle;
+    s32 flags;
+    f32 gain;
+    f32 min_gain;
+    f32 pitch, x18;
+    Vec3Xyz *dir;
 } Sd3dParam;
 
 typedef struct {
-    s32 x0, x4;
-    s32 x8;
-    f32 xC;
-    s32 x10;
-    f32 x14, x18;
-    Vec3Xyz *x1C;
+    s32 x0, angle;
+    s32 flags;
+    f32 gain;
+    s32 min_gain;
+    f32 pitch, x18;
+    Vec3Xyz *dir;
 } Sd3dParamI;
 
 typedef struct {
@@ -60,8 +60,8 @@ typedef struct {
     void *x90, *x94;
     s32 x98, x9C;
     void *xA0, *xA4;
-    s32 xA8, xAC;
-    void *xB0;
+    s32 gain, count;
+    void *src;
     s32 pB4[3];
     void *xC0;
     s32 xC4, xC8, xCC;

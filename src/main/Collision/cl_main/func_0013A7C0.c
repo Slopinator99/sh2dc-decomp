@@ -17,42 +17,42 @@ void clCheckHitThrustGunVector(int chr, void *a, void *b) {
     ClSect *start;
 
     vuDistSq(&dist, a, b);
-    D_004C4910[D_004C5910].x0 = 0;
+    D_004C4910[D_004C5910].kind = 0;
     s = clGetHitSectListVECHIT(a, b);
     start = s;
     clCheckHitEyeVectorDynamicWall(&D_004C4910[D_004C5910], a, b, &dist);
     clCheckHitEyeVectorDynamicFloor(&D_004C4910[D_004C5910], a, b, &dist);
-    if (s->x0 != 0) {
-        for (; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
-            ClPlane *planes = CL_PLANES(p, x160);
-            int *list = CL_LIST(p, x20, s->x4);
+    if (s->base != 0) {
+        for (; s->base != 0; s++) {
+            ClBlock *p = s->base;
+            ClPlane *planes = CL_PLANES(p, fldofs);
+            int *list = CL_LIST(p, b0ofs, s->sect);
 
             clCheckHitEyeVectorWall(&D_004C4910[D_004C5910], a, b, &dist, planes, list);
         }
-        for (s = start; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
-            ClPlane *planes = CL_PLANES(p, x164);
-            int *list = CL_LIST(p, x60, s->x4);
+        for (s = start; s->base != 0; s++) {
+            ClBlock *p = s->base;
+            ClPlane *planes = CL_PLANES(p, wldofs);
+            int *list = CL_LIST(p, b1ofs, s->sect);
 
             clCheckHitEyeVectorWall(&D_004C4910[D_004C5910], a, b, &dist, planes, list);
         }
-        for (s = start; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
-            ClPlane *planes = CL_PLANES(p, x168);
-            int *list = CL_LIST(p, xA0, s->x4);
+        for (s = start; s->base != 0; s++) {
+            ClBlock *p = s->base;
+            ClPlane *planes = CL_PLANES(p, cedofs);
+            int *list = CL_LIST(p, b2ofs, s->sect);
 
             clCheckHitEyeVectorWall(&D_004C4910[D_004C5910], a, b, &dist, planes, list);
         }
-        for (s = start; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
-            ClPlane *planes = CL_PLANES(p, x170);
-            int *list = CL_LIST(p, x120, s->x4);
+        for (s = start; s->base != 0; s++) {
+            ClBlock *p = s->base;
+            ClPlane *planes = CL_PLANES(p, cldofs);
+            int *list = CL_LIST(p, clofs, s->sect);
 
             clCheckHitEyeVectorBGColumn(&D_004C4910[D_004C5910], a, b, &dist, planes, list);
         }
     }
-    if (D_004C4910[D_004C5910].x0 != 0) {
+    if (D_004C4910[D_004C5910].kind != 0) {
         D_004C5910++;
     }
     clCheckHitThrustGunVectorCharacter(a, b, dist, chr);

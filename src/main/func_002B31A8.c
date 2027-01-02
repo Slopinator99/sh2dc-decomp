@@ -2,9 +2,9 @@
 /* sceMcSetFileInfo (libmc): named after the public Sony SDK function that does the same */
 #include "types.h"
 
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 x0, x4, x8, xC, x10, x14; } Sm; typedef struct { s32 x0, x4, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
+typedef struct { s32 p[9]; s32 serve; } Cd; extern Cd trunk_drum; extern s32 D_003B1240, D_003B1248, D_01F20840[]; typedef struct { s32 count, max_count, init_count, wait_threads, attr, option; } Sm; typedef struct { s32 fd, flags, x8, xC; } Fl; Fl *fsGetIob(s32); extern Fl D_01F20CC0[32];
 #define INIT if (!D_003B1240) sceFsInit();
-#define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
+#define SEMA s.max_count = 1; s.init_count = 0; s.option = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;
 #define CALL(fn, size) (sceSifCallRpc(&trunk_drum, fn, 0, &D_01F1FC00, size, D_01F20840, 4, 0, 0) < 0)
 #define FAIL(D, e) { D(sem); fsUnlock(); return e; }
@@ -18,7 +18,7 @@ extern s32 D_003B124C, D_003B11C0_[], D_01F20880[], D_01F20890[]; s32 fsCheckVer
 #define ASYNC WaitSema(D_003B124C); for (i = 0; i < 32; i++) if (D_003B11C0[i] == -1) { D_003B11C0[i] = p->h.sem; p->h.sem = -p->h.sem; break; } SignalSema(D_003B124C);
 #define CALL2(fn, size) (sceSifCallRpc(&trunk_drum, fn, 0, p, size, D_01F20840, 4, 0, 0) < 0)
 #define CHK if (!D_003B1240) { fsUnlock(); return -1; }
-#define FCHK if (!f || !f->x4) { fsUnlock(); return -9; }
+#define FCHK if (!f || !f->flags) { fsUnlock(); return -9; }
 
 #define va_start(a, l) a = (char *)__builtin_next_arg(l) - (8 - __builtin_args_info(2)) * 8
 #define va_arg(a, t) (*(t *)((a += 8) - 8))
@@ -32,13 +32,13 @@ extern volatile s32 D_003B11C0[];
 #define Cn Cnq
 #define Fi Fiq
 #undef CALL
-typedef struct { s32 p[9]; s32 x24; } Cd; extern Cd D_01F22640; extern s32 D_01F23C00[3], D_003B2094, D_003B2090, D_01F22668, D_01F2266C, D_01F22670; extern u8 D_01F22B40[], D_01F22C00[]; extern char D_01F22680[];
-typedef struct { s32 x0, x4, x8, xC, x10, x14; void *x18, *x1C; u8 x20[16]; } Ca; typedef struct { s32 x0, x4, x8, xC; void *x10; char name[0x400]; } Cn; extern Ca D_01F226C0; extern Cn D_01F226F0;
-#define HEAD if (PollSema(D_003B2094) < 0) return -200; if (!D_01F22640.x24) { SignalSema(D_003B2094); return -100; }
+typedef struct { s32 p[9]; s32 serve; } Cd; extern Cd D_01F22640; extern s32 D_01F23C00[3], D_003B2094, D_003B2090, D_01F22668, D_01F2266C, D_01F22670; extern u8 D_01F22B40[], D_01F22C00[]; extern char D_01F22680[];
+typedef struct { s32 fd, port, slot, size, offset, origin; void *buffer, *param; u8 data[16]; } Ca; typedef struct { s32 port, slot, flags, maxent; void *param; char name[0x400]; } Cn; extern Ca D_01F226C0; extern Cn D_01F226F0;
+#define HEAD if (PollSema(D_003B2094) < 0) return -200; if (!D_01F22640.serve) { SignalSema(D_003B2094); return -100; }
 #define NAME(c) if (c) { SignalSema(D_003B2094); return -210; }
 #define CALL(fn, buf, sz, cb, arg, id) r = sceSifCallRpc(&D_01F22640, fn, 1, &buf, sz, D_01F23C00, 4, cb, arg); if (r == 0) D_003B2090 = id; else SignalSema(D_003B2094); return r;
 #define SN strncpy(D_01F226F0.name, name, 0x3FF);
 #define SZ D_01F226F0.name[0x3FF] = 0;
 typedef struct { u8 p[32]; char name[32]; } Fi;
 extern u8 D_01F226A0[];
-s32 sceMcSetFileInfo(s32 port, s32 slot, char *name, void *tab, s32 valid) { s32 r; HEAD NAME(!name || !*name) D_01F226F0.x0 = port; D_01F226F0.x4 = slot; valid &= 7; D_01F226F0.x8 = valid; *(A64 *)D_01F22680 = *(A64 *)tab;D_01F226F0.x10 = D_01F22680; SN SZ FlushCache(0); CALL(14, D_01F226F0, 0x414, 0, 0, 14) }
+s32 sceMcSetFileInfo(s32 port, s32 slot, char *name, void *tab, s32 valid) { s32 r; HEAD NAME(!name || !*name) D_01F226F0.port = port; D_01F226F0.slot = slot; valid &= 7; D_01F226F0.flags = valid; *(A64 *)D_01F22680 = *(A64 *)tab;D_01F226F0.param = D_01F22680; SN SZ FlushCache(0); CALL(14, D_01F226F0, 0x414, 0, 0, 14) }

@@ -34,26 +34,26 @@ s32 enTYUCheckNearWall(EnLOCAL_DATA *o) {
     vuSub(from, &o->scp->pos.x, d);
     vuAdd(to, &o->scp->pos.x, d);
     clCheckHitEyesOnlyWall(hit, from, to);
-    if (hit->x0 == 1) {
-        best = vuDistXZ(&o->scp->pos.x, hit->x10);
-        vuNormalize(d, hit->x20);
+    if (hit->kind == 1) {
+        best = vuDistXZ(&o->scp->pos.x, hit->cp);
+        vuNormalize(d, hit->nl);
         vuScale(d, d, 50.0f);
-        vuSub(pos, hit->x10, d);
-        ang = shAtanV(hit->x20);
+        vuSub(pos, hit->cp, d);
+        ang = shAtanV(hit->nl);
     }
     from[0] = o->scp->pos.x + d[2];
     from[2] = o->scp->pos.z - d[0];
     to[0] = o->scp->pos.x - d[2];
     to[2] = o->scp->pos.z + d[0];
     clCheckHitEyesOnlyWall(hit, from, to);
-    if (hit->x0 == 1) {
-        dist = vuDistXZ(&o->scp->pos.x, hit->x10);
+    if (hit->kind == 1) {
+        dist = vuDistXZ(&o->scp->pos.x, hit->cp);
         if (dist < best) {
             best = dist;
-            vuNormalize(d, hit->x20);
+            vuNormalize(d, hit->nl);
             vuScale(d, d, 50.0f);
-            vuSub(pos, hit->x10, d);
-            ang = shAtanV(hit->x20);
+            vuSub(pos, hit->cp, d);
+            ang = shAtanV(hit->nl);
         }
     }
     from[0] = o->scp->pos.x - d[2];
@@ -61,14 +61,14 @@ s32 enTYUCheckNearWall(EnLOCAL_DATA *o) {
     to[0] = o->scp->pos.x + d[2];
     to[2] = o->scp->pos.z - d[0];
     clCheckHitEyesOnlyWall(hit, from, to);
-    if (hit->x0 == 1) {
-        dist = vuDistXZ(&o->scp->pos.x, hit->x10);
+    if (hit->kind == 1) {
+        dist = vuDistXZ(&o->scp->pos.x, hit->cp);
         if (dist < best) {
             best = dist;
-            vuNormalize(d, hit->x20);
+            vuNormalize(d, hit->nl);
             vuScale(d, d, 50.0f);
-            vuSub(pos, hit->x10, d);
-            ang = shAtanV(hit->x20);
+            vuSub(pos, hit->cp, d);
+            ang = shAtanV(hit->nl);
         }
     }
     from[0] = o->scp->pos.x + d[0];
@@ -76,14 +76,14 @@ s32 enTYUCheckNearWall(EnLOCAL_DATA *o) {
     to[0] = o->scp->pos.x - d[0];
     to[2] = o->scp->pos.z - d[2];
     clCheckHitEyesOnlyWall(hit, from, to);
-    if (hit->x0 == 1) {
-        dist = vuDistXZ(&o->scp->pos.x, hit->x10);
+    if (hit->kind == 1) {
+        dist = vuDistXZ(&o->scp->pos.x, hit->cp);
         if (dist < best) {
             best = dist;
-            vuNormalize(d, hit->x20);
+            vuNormalize(d, hit->nl);
             vuScale(d, d, 50.0f);
-            vuSub(pos, hit->x10, d);
-            ang = shAtanV(hit->x20);
+            vuSub(pos, hit->cp, d);
+            ang = shAtanV(hit->nl);
         }
     }
     if (best == 3.4028235e38f) {

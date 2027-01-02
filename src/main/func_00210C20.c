@@ -129,7 +129,7 @@ block_4:
             }
             shSinCosV_Scale(sp30, temp_f0 - (0.6981317f * (f32) arg0->xC3), var_f23);
             vuAdd(sp30, (s8 *)(enGetPlayerPos(arg0)), sp30);
-            var_f23 = enCheckPath2(arg0, sp30, (f32 *)arg0->scp->x20);
+            var_f23 = enCheckPath2(arg0, sp30, (f32 *)arg0->scp->pos);
             if (!(var_f23 < 0.0f)) {
                 var_f23 -= 250.0f;
                 if (var_f23 < 0.0f) {
@@ -145,7 +145,7 @@ block_4:
                     vuAddXYZ(sp30, (s8 *)arg0->scp + 0x20, sp30);
                 }
             }
-            enSetPath(arg0, sp30, (f32 *)arg0->scp->x20);
+            enSetPath(arg0, sp30, (f32 *)arg0->scp->pos);
             temp_f0 = shAngleRegulate(temp_f20 - arg0->path_markangle);
             if (temp_f0 < -1.5707964f) {
                 arg0->path_markangle = shAngleRegulate(temp_f20 - 1.5707964f);
@@ -153,7 +153,7 @@ block_4:
                 arg0->path_markangle = shAngleRegulate(1.5707964f + temp_f20);
             }
             enMoveAngle((f32 *)&arg0->path_angle, enONIGetRotSpeed());
-            arg0->scp->x34 = arg0->path_angle;
+            arg0->scp->rot_y = arg0->path_angle;
             if (!(fpAbs(temp_f21) <= 1.7453293f)) {
                 arg0->slv = 2;
             }
@@ -165,7 +165,7 @@ block_4:
         case 2:
             shSinCosV_Scale(sp30, temp_f0, 500.0f);
             vuAdd(sp30, (s8 *)(enGetPlayerPos(arg0)), sp30);
-            if (enSetPath(arg0, sp30, (f32 *)arg0->scp->x20) != 0) {
+            if (enSetPath(arg0, sp30, (f32 *)arg0->scp->pos) != 0) {
                 arg0->xC4 = enCalcTimer(0x3C);
                 arg0->slv = 3;
             }
@@ -174,7 +174,7 @@ block_4:
                 arg0->slv = 4;
             }
             enMoveAngle((f32 *)&arg0->path_angle, enONIGetRotSpeed());
-            arg0->scp->x34 = arg0->path_angle;
+            arg0->scp->rot_y = arg0->path_angle;
             return;
         case 3:
             enMoveAngleToPlayer(arg0, enONIGetRotSpeed());

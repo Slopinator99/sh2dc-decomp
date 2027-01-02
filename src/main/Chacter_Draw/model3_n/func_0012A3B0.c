@@ -32,7 +32,7 @@ void sh2_Model_MakeMatrixParams(void) {
     D_0045186C = modelGetFogColor();
     ftmp[0] = 1.0f / (farz - nearz);
     {
-        f32 *p = D_0046FE80->xE040.v;
+        f32 *p = D_0046FE80->vsp.v;
 
         p[0] = m[0];
         p[1] = m[5];
@@ -44,7 +44,7 @@ void sh2_Model_MakeMatrixParams(void) {
         { f32 b = D_002D6E14; f32 a = D_002D6E10; f32 c = D_002D6E18; p[7] = (a * c - b * D_002D6E1C) / (a - b); }
     }
     {
-        f32 *p = D_0046FE80->xE060.v;
+        f32 *p = D_0046FE80->vcp.v;
 
         p[0] = 2.0f * m[0] / 512.0f;
         p[1] = 2.0f * m[5] / 448.0f;
@@ -56,7 +56,7 @@ void sh2_Model_MakeMatrixParams(void) {
         p[7] = 0.0f;
     }
     {
-        f32 *p = D_0046FE80->xE080.v;
+        f32 *p = D_0046FE80->vcp_gs.v;
 
         p[0] = 2.0f * m[0] / 4080.0f;
         p[1] = 2.0f * m[5] / 4080.0f;
@@ -69,7 +69,7 @@ void sh2_Model_MakeMatrixParams(void) {
     }
     old = D_0046FE80;
     ModelCommonWorkFlip();
-    D_0046FE80->xE040 = old->xE040;
-    D_0046FE80->xE060 = old->xE060;
-    D_0046FE80->xE080 = old->xE080;
+    D_0046FE80->vsp = old->vsp;
+    D_0046FE80->vcp = old->vcp;
+    D_0046FE80->vcp_gs = old->vcp_gs;
 }

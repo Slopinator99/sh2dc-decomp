@@ -13,51 +13,51 @@ void PlayerUpdateStatusLower2nd3D(void) {
     PlayerLower *p = &D_003FF780;
     switch (D_003FF7F0) {
     case 26:
-        if (lower_flg_on(0x4000000) && p->st != 26) {
+        if (lower_flg_on(0x4000000) && p->lower_now != 26) {
             lower_st_set(26, p);
             lower_flg_set(26, p);
         }
         break;
     case 27:
-        if (lower_flg_on(0x8000000) && p->st != 27) {
+        if (lower_flg_on(0x8000000) && p->lower_now != 27) {
             lower_st_set(27, p);
             lower_flg_set(27, p);
-            player_flg_on(&p->f8C, 0x40);
+            player_flg_on(&p->l_anime_st_flg, 0x40);
         }
         break;
     case 28:
         if (lower_flg_on(0x10000000)) {
-            if (p->st != 28 || p->st2 == 28) {
+            if (p->lower_now != 28 || p->lower_prev == 28) {
                 lower_st_set(28, p);
                 lower_flg_set(28, p);
             }
-        } else if (lower_flg_on(0x4000000) && p->st != 26) {
+        } else if (lower_flg_on(0x4000000) && p->lower_now != 26) {
             lower_st_set(26, p);
             lower_flg_set(26, p);
-            player_flg_off(&p->f84, 0x1000);
-            player_flg_off(&p->f84, 0x2000);
-            player_flg_off(&p->f84, 0x4000);
-            player_flg_off(&p->f84, 0x10000);
-            player_flg_off(&p->f84, 0x8000);
-            player_flg_off(&p->f84, 0x100);
-            player_flg_off(&p->f84, 0x200);
-            player_flg_off(&p->f84, 0x800);
-            player_flg_off(&p->f84, 0x400);
+            player_flg_off(&p->lower_st_flg, 0x1000);
+            player_flg_off(&p->lower_st_flg, 0x2000);
+            player_flg_off(&p->lower_st_flg, 0x4000);
+            player_flg_off(&p->lower_st_flg, 0x10000);
+            player_flg_off(&p->lower_st_flg, 0x8000);
+            player_flg_off(&p->lower_st_flg, 0x100);
+            player_flg_off(&p->lower_st_flg, 0x200);
+            player_flg_off(&p->lower_st_flg, 0x800);
+            player_flg_off(&p->lower_st_flg, 0x400);
         }
         break;
     case 29:
         break;
     }
-    switch (p->st) {
+    switch (p->lower_now) {
     case 12:
     case 13:
     case 14:
     case 16:
     case 15:
-        p->b528 = 1;
+        p->running = 1;
         break;
     default:
-        p->b528 = 0;
+        p->running = 0;
         break;
     }
 }

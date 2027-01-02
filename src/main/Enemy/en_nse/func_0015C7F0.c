@@ -48,7 +48,7 @@ void enNSECtrlWander(Arg0 *arg0) {
         arg0->slv = 0;
         return;
     }
-    var_f20 = arg0->scp->x34;
+    var_f20 = arg0->scp->rot_y;
     temp_v1 = arg0->slv;
     switch (temp_v1) {
     case 0:
@@ -91,10 +91,10 @@ void enNSECtrlWander(Arg0 *arg0) {
     }
     shSinCosV_Scale(sp30, var_f20, 1000.0f);
     vuAdd(sp30, (s8 *)arg0->scp + 0x20, sp30);
-    if (enSetPath(arg0, sp30, (f32 *)arg0->scp->x20) != 0) {
+    if (enSetPath(arg0, sp30, (f32 *)arg0->scp->pos) != 0) {
         arg0->path_timer = 0;
     }
     enMoveAngle((f32 *)&arg0->path_angle, enNSEGetRotSpeed());
-    arg0->scp->x34 = arg0->path_angle;
+    arg0->scp->rot_y = arg0->path_angle;
     enNSEAutoRecovery(arg0);
 }

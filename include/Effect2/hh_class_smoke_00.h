@@ -19,7 +19,7 @@ struct HH_Object_Smoke_00_Particle {
     /* 0x38 */ float Convergence_Coff;
     /* 0x3C */ float Life_Time;
     /* 0x40 */ unsigned int Texture_Kind;
-    int x44[3];
+    int pad_44[3];
 }; /* 0x50 */
 
 struct HH_Object_Smoke_00 {
@@ -27,7 +27,7 @@ struct HH_Object_Smoke_00 {
     /* 0x10 */ unsigned char Step;
     /* 0x14 */ float Timer;
     /* 0x18 */ unsigned int Particle_DrawNum;
-    int x1C;
+    int pad_1C;
     /* 0x20 */ HH_Object_Smoke_00_Particle Particle[20];
 }; /* 0x660 */
 
@@ -41,7 +41,7 @@ struct Smoke_Initialize_Parameter {
     /* 0x20 */ float Base_Scale;
     /* 0x24 */ float Base_Time;
     /* 0x28 */ float Rand_Time_Width;
-    int x2C;
+    int pad_2C;
     /* 0x30 */ int Verocity_0[4];
     /* 0x40 */ int Length_Max[4];
     /* 0x50 */ float RGBA[4];

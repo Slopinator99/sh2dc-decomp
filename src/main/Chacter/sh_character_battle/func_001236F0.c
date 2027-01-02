@@ -76,25 +76,25 @@ void shBattleAttackByHumanFog(SubCharacter *arg0, u16 arg1) {
     D_004065D0 = var_f0_2;
     for (var_s0 = 0; var_s0 < 5; var_s0 += 1) {
         shGetHumanAttackSprayPos(var_s0, sp50, sp60, sp70);
-        spA0.x10[0] = sp50[0] + (sp70[0] * D_004065D0);
-        spA0.x10[1] = sp50[1] + (sp70[1] * D_004065D0);
-        spA0.x10[2] = sp50[2] + (sp70[2] * D_004065D0);
-        spA0.x20[0] = sp50[0] + (sp70[0] * sh2_battle_wall_hit);
-        spA0.x20[1] = sp50[1] + (sp70[1] * sh2_battle_wall_hit);
-        spA0.x20[2] = sp50[2] + (sp70[2] * sh2_battle_wall_hit);
-        spA0.x20[3] = 1.0f;
-        spA0.x10[3] = 1.0f;
-        spA0.x2 = (s16)arg1 + 0x100;
-        spA0.x0 = *(u16 *)((s8 *)&D_003C1362 + ((arg1 & 0xFFFF) * 0x24));
-        spA0.x4 = arg0;
+        spA0.svs[0] = sp50[0] + (sp70[0] * D_004065D0);
+        spA0.svs[1] = sp50[1] + (sp70[1] * D_004065D0);
+        spA0.svs[2] = sp50[2] + (sp70[2] * D_004065D0);
+        spA0.sve[0] = sp50[0] + (sp70[0] * sh2_battle_wall_hit);
+        spA0.sve[1] = sp50[1] + (sp70[1] * sh2_battle_wall_hit);
+        spA0.sve[2] = sp50[2] + (sp70[2] * sh2_battle_wall_hit);
+        spA0.sve[3] = 1.0f;
+        spA0.svs[3] = 1.0f;
+        spA0.btlid = (s16)arg1 + 0x100;
+        spA0.kind = *(u16 *)((s8 *)&D_003C1362 + ((arg1 & 0xFFFF) * 0x24));
+        spA0.sc = arg0;
         clBattleAddQue((_CL_BATTLE_QUE *)&spA0);
         if (var_s0 == 0) {
             sh2_battle_wall_hit += 150.0f;
-            spA0.x20[0] = sp50[0] + (sp70[0] * sh2_battle_wall_hit);
-            spA0.x20[1] = sp50[1] + (sp70[1] * sh2_battle_wall_hit);
-            spA0.x20[2] = sp50[2] + (sp70[2] * sh2_battle_wall_hit);
-            vuCopy(sp80, spA0.x10);
-            vuSub(sp90, spA0.x20, spA0.x10);
+            spA0.sve[0] = sp50[0] + (sp70[0] * sh2_battle_wall_hit);
+            spA0.sve[1] = sp50[1] + (sp70[1] * sh2_battle_wall_hit);
+            spA0.sve[2] = sp50[2] + (sp70[2] * sh2_battle_wall_hit);
+            vuCopy(sp80, spA0.svs);
+            vuSub(sp90, spA0.sve, spA0.svs);
         }
     }
     if (D_003FF8B4 != 0x24) {

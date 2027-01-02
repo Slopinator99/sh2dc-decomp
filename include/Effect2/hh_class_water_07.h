@@ -13,7 +13,7 @@ struct HH_Object_Water_07 {
     /* 0x10 */ unsigned char Step;
     /* 0x11 */ unsigned char Motion_Step;
     /* 0x14 */ float Timer;
-    int x18[2];
+    int pad_18[2];
     /* 0x20 */ float ST_Defference[4];
     /* 0x30 */ Wave_Element Wave_Info[40];
     /* 0xD50 */ float Area00_Grid_Y_Value[400];
@@ -26,7 +26,7 @@ struct HH_Object_Water_07 {
     /* 0x22B8 */ float *pArea_Grid_Y_Value_Table[7];
     /* 0x22D4 */ float Area_WavePostTime[7];
     /* 0x22F0 */ unsigned int Area_Enable_Table[7];
-    int x230C;
+    int pad_230C;
 }; /* 0x2310 */
 
 #endif

@@ -17,7 +17,7 @@ typedef struct _CL_HITPOLY_HEAD _CL_HITPOLY_HEAD;
 struct shSkelton {
     /* 0x00 */ shSkelton *next;
     /* 0x04 */ shSkelton *parent;
-    int x08[2];
+    int pad_08[2];
     /* 0x10 */ ShMtx4 src_m;
     /* 0x50 */ ShVec4 src_t;
     /* 0x60 */ ShMtx4 des_m;
@@ -29,7 +29,7 @@ struct shSkelton {
     /* 0xDE */ unsigned short c_speed;
     /* 0xE0 */ char change, reserved, is_key, pad;
     /* 0xE4 */ void *untouchable;
-    int xE8[2];
+    int pad_E8[2];
 }; /* 0xF0 */
 
 typedef struct { float center; float radius; } shBattleArea;
@@ -43,7 +43,7 @@ typedef struct shBattleInfo {
     /* 0x28 */ float damage;
     /* 0x2C */ float shock;
     /* 0x30 */ int atk_result;
-    int x34[3];
+    int pad_34[3];
     /* 0x40 */ float prev_atk_pos[4];
     /* 0x50 */ SubCharacter *target;
     /* 0x54 */ float hp;
@@ -53,15 +53,15 @@ typedef struct shBattleInfo {
     /* 0x64 */ shBattleArea look;
     /* 0x6C */ shBattleArea feel;
     /* 0x74 */ unsigned char se;
-    int x78[2];
+    int pad_78[2];
 } shBattleInfo; /* 0x80 */
 
-typedef struct { float cp[4]; float nl[4]; _CL_HITPOLY_HEAD *pd; int x24[3]; } _CL_VHIT_WALL;
-typedef struct { SubCharacter *sc; int x04[3]; float cp[4]; } _CL_VHIT_CHARA;
+typedef struct { float cp[4]; float nl[4]; _CL_HITPOLY_HEAD *pd; int pad_24[3]; } _CL_VHIT_WALL;
+typedef struct { SubCharacter *sc; int pad_04[3]; float cp[4]; } _CL_VHIT_CHARA;
 
 typedef struct _CL_VHIT_RESULT {
     /* 0x00 */ int kind;
-    int x04[3];
+    int pad_04[3];
     /* 0x10 */ union { _CL_VHIT_WALL wall; _CL_VHIT_CHARA chara; } hobj;
 } _CL_VHIT_RESULT; /* 0x40 */
 
@@ -74,7 +74,7 @@ struct SubCharacter {
     /* 0x012 */ short id;
     /* 0x014 */ unsigned int step;
     /* 0x018 */ unsigned int model_type;
-    int x01C;
+    int pad_01C;
     /* 0x020 */ ShVec4 pos;
     /* 0x030 */ ShVec4 rot;
     /* 0x040 */ ShVec4 pos_spd;
@@ -87,15 +87,15 @@ struct SubCharacter {
     /* 0x0B0 */ float spd_org;
     /* 0x0B4 */ float spd_y;
     /* 0x0B8 */ float spd_roty;
-    int x0BC;
+    int pad_0BC;
     /* 0x0C0 */ float grnd_normal[4];
     /* 0x0D0 */ float grnd_height;
-    int x0D4[3];
+    int pad_0D4[3];
     /* 0x0E0 */ ShVec4 b_pos;
     /* 0x0F0 */ ShVec4 b_rot;
     /* 0x100 */ int en_first_status;
     /* 0x104 */ int colis_fall_timer;
-    int x108[2];
+    int pad_108[2];
     /* 0x110 */ shBattleInfo battle;
     /* 0x190 */ _CL_VHIT_RESULT eye;
     /* 0x1D0 */ void (*function)(SubCharacter *);
@@ -104,7 +104,7 @@ struct SubCharacter {
     /* 0x1DC */ SubCharacter *next;
     /* 0x1E0 */ unsigned char work[4];
     /* 0x1E4 */ void *enemy_p;
-    int x1E8[2];
+    int pad_1E8[2];
 }; /* 0x1F0 */
 
 #endif

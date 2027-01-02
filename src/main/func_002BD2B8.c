@@ -8,21 +8,21 @@ u8 scfBcdToBin(u8);
 
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
-    s8 p00[0x1];
-    /* 0x01 */ u8 x01;
-    /* 0x02 */ u8 x02;
-    /* 0x03 */ u8 x03;
-    s8 p04[0x1];
-    /* 0x05 */ u8 x05;
-    /* 0x06 */ u8 x06;
-    /* 0x07 */ u8 x07;
+    s8 stat[0x1];
+    /* 0x01 */ u8 second;
+    /* 0x02 */ u8 minute;
+    /* 0x03 */ u8 hour;
+    s8 pad[0x1];
+    /* 0x05 */ u8 day;
+    /* 0x06 */ u8 month;
+    /* 0x07 */ u8 year;
 } CdClock;
 void scfClockBcdToBin(CdClock *arg0) {
     SCF_ASSERT(arg0, 306, scf_null)
-    arg0->x07 = scfBcdToBin(arg0->x07);
-    arg0->x06 = scfBcdToBin(arg0->x06);
-    arg0->x05 = scfBcdToBin(arg0->x05);
-    arg0->x03 = scfBcdToBin(arg0->x03);
-    arg0->x02 = scfBcdToBin(arg0->x02);
-    arg0->x01 = scfBcdToBin(arg0->x01);
+    arg0->year = scfBcdToBin(arg0->year);
+    arg0->month = scfBcdToBin(arg0->month);
+    arg0->day = scfBcdToBin(arg0->day);
+    arg0->hour = scfBcdToBin(arg0->hour);
+    arg0->minute = scfBcdToBin(arg0->minute);
+    arg0->second = scfBcdToBin(arg0->second);
 }

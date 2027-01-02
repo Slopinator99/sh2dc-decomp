@@ -11,11 +11,11 @@
 
 typedef struct {
     signed char p0[0x40];
-    VuVec x40;
+    VuVec wcol_p0;
     signed char p50[0x10];
-    int x60; /* character */
+    int sc; /* character */
     signed char p64[0x6E];
-    short xD2;
+    short batflg;
     signed char pD4[0xC];
 } ClChar;
 typedef struct {

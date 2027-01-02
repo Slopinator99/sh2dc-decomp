@@ -5,14 +5,14 @@
 #include "types.h"
 
 typedef struct {
-    s32 x0, x4, x8, xC, x10, x14;
-    void *x18, *x1C;
-    u8 x20[16];
+    s32 fd, port, slot, size, offset, origin;
+    void *buffer, *param;
+    u8 data[16];
 } McCallArgs;
 
 typedef struct {
-    s32 x0, x4, x8, xC;
-    void *x10;
+    s32 port, slot, flags, maxent;
+    void *param;
     char name[0x400];
 } McNameArgs;
 

@@ -33,7 +33,7 @@ void enARMCtrlWander(Arg0 *arg0) {
         return;
     }
     if (arg0->slv == 0) {
-        enInitPath(arg0->scp->x34, (f32 *)&arg0->path_angle);
+        enInitPath(arg0->scp->rot_y, (f32 *)&arg0->path_angle);
         arg0->anim_n = -1;
     }
     enReduceTimer(arg0);
@@ -86,9 +86,9 @@ void enARMCtrlWander(Arg0 *arg0) {
     }
     enARMGetMoveSpeed(arg0);
     if (arg0->slv == 1) {
-        shSinCosV_Scale(arg0->scp->x34, 1000.0f, sp30);
+        shSinCosV_Scale(arg0->scp->rot_y, 1000.0f, sp30);
         vuAdd(sp30, (s8 *)arg0->scp + 0x20, sp30);
-        enSetPath(arg0, sp30, (f32 *)arg0->scp->x20);
+        enSetPath(arg0, sp30, (f32 *)arg0->scp->pos);
     } else {
         if (arg0->slv == 3) {
             if (arg0->anim == 4) {
@@ -98,9 +98,9 @@ void enARMCtrlWander(Arg0 *arg0) {
             }
             enAttackCheck(arg0, var_v0 & 0xFF);
         }
-        enSetPath(arg0, (f32 *)(enGetPlayerPos(arg0)), (f32 *)arg0->scp->x20);
+        enSetPath(arg0, (f32 *)(enGetPlayerPos(arg0)), (f32 *)arg0->scp->pos);
     }
     enMoveAngle((f32 *)&arg0->path_angle, 0.05235988f);
-    arg0->scp->x34 = arg0->path_angle;
+    arg0->scp->rot_y = arg0->path_angle;
     enARMCheckNearPlayer(arg0);
 }

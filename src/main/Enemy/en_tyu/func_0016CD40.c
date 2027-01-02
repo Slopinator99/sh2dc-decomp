@@ -41,13 +41,13 @@ void enTYUCheckWall(EnLOCAL_DATA *arg0) {
         sp50[1] -= 50.0f;
     }
     clCheckHitEyesOnlyWall(hit, sp40, sp50);
-    if (hit->x0 == 1) {
-        temp_f20 = vuDistXZ(sp40, hit->x10) - 100.0f;
+    if (hit->kind == 1) {
+        temp_f20 = vuDistXZ(sp40, hit->cp) - 100.0f;
         if (temp_f20 < 500.0f) {
-            vuNormalize(sp60, hit->x20);
+            vuNormalize(sp60, hit->nl);
             vuScale(sp60, sp60, 100.0f);
-            vuAdd(sp70, hit->x10, sp60);
-            temp_f21 = shAtanV(hit->x20);
+            vuAdd(sp70, hit->cp, sp60);
+            temp_f21 = shAtanV(hit->nl);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
             vuCopy(sp40, (s8 *)(s8 *)&arg0->scp->pos);
             if (arg0->flag & 0x40) {
@@ -56,7 +56,7 @@ void enTYUCheckWall(EnLOCAL_DATA *arg0) {
                 sp40[1] -= 50.0f;
             }
             clCheckHitEyesOnlyWall(hit, sp40, sp70);
-            if (hit->x0 != 1) {
+            if (hit->kind != 1) {
 #else
             vuCopy(sp50, (s8 *)(s8 *)&arg0->scp->pos);
             if (arg0->flag & 0x40) {
@@ -65,7 +65,7 @@ void enTYUCheckWall(EnLOCAL_DATA *arg0) {
                 sp50[1] -= 50.0f;
             }
             clCheckHitEyesOnlyWall(hit, sp50, sp40);
-            if ((hit->x0 != 1) || (vuDistXZ(sp40, hit->x10) < temp_f20)) {
+            if ((hit->kind != 1) || (vuDistXZ(sp40, hit->cp) < temp_f20)) {
 #endif
                 vuCopyXYZN((s8 *)(s8 *)&arg0->scp->pos, sp70);
                 temp_v0 = (void *)(arg0->scp);

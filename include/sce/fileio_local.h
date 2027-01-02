@@ -21,7 +21,7 @@ FileIoFile *fsAllocIob(void);
 /* the library starts itself */
 #define INIT if (!D_003B1240) sceFsInit();
 /* the semaphore the answer comes in on */
-#define SEMA s.x4 = 1; s.x8 = 0; s.x14 = 0; sem = CreateSema(&s);
+#define SEMA s.max_count = 1; s.init_count = 0; s.option = 0; sem = CreateSema(&s);
 #define SET p->h.sem = sem; p->h.res = &ret; p->h.n = 4;
 #define SETD D_01F1FC00.h.sem = sem; p->h.res = &ret; p->h.n = 4;
 #define CALL(fn, size) (sceSifCallRpc(&trunk_drum, fn, 0, &D_01F1FC00, size, D_01F20840, 4, 0, 0) < 0)

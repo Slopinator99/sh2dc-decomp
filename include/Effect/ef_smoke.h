@@ -16,7 +16,7 @@ struct EFCTSmokePlane {
     /* 0x2C */ float height_cycle_param;
     /* 0x30 */ float pos[4];
     /* 0x40 */ int valid;
-    int x44[3];
+    int pad_44[3];
 }; /* 0x50 */
 
 struct EFCTSmokeObject {
@@ -24,7 +24,7 @@ struct EFCTSmokeObject {
     /* 0x04 */ unsigned char use;
     /* 0x05 */ unsigned char kind;
     /* 0x08 */ struct EFCTObject *base_obj;
-    int x0C;
+    int pad_0C;
     /* 0x10 */ EFCTSmokePlane plane[16];
 }; /* 0x510 */
 

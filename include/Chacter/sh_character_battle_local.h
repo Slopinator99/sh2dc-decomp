@@ -4,6 +4,6 @@
 
 #include "types.h"
 
-typedef struct { s16 x0; s16 x2; void *x4; s8 p8[8]; f32 x10[4]; f32 x20[4]; s8 x30[0x20]; } Que __attribute__((aligned(16)));
+typedef struct { s16 kind; s16 btlid; void *sc; s8 p8[8]; f32 svs[4]; f32 sve[4]; f32 evs[4]; f32 eve[4]; } Que __attribute__((aligned(16)));
 
 #endif

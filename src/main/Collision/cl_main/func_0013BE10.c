@@ -14,20 +14,20 @@ void clCheckHitEyesOnlyFloorCeil(ClHit *out, void *a, void *b) {
     ClSect *start;
 
     vuDistSq(&dist, a, b);
-    out->x0 = 0;
+    out->kind = 0;
     clCheckHitEyeVectorDynamicFloor(out, a, b, &dist);
     s = clGetHitSectListVECHIT(a, b);
     start = s;
-    if (s->x0 != 0) {
-        for (; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
+    if (s->base != 0) {
+        for (; s->base != 0; s++) {
+            ClBlock *p = s->base;
 
-            clCheckHitEyeVectorWall(out, a, b, &dist, CL_PLANES(p, x160), CL_LIST(p, x20, s->x4));
+            clCheckHitEyeVectorWall(out, a, b, &dist, CL_PLANES(p, fldofs), CL_LIST(p, b0ofs, s->sect));
         }
-        for (s = start; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
+        for (s = start; s->base != 0; s++) {
+            ClBlock *p = s->base;
 
-            clCheckHitEyeVectorWall(out, a, b, &dist, CL_PLANES(p, x168), CL_LIST(p, xA0, s->x4));
+            clCheckHitEyeVectorWall(out, a, b, &dist, CL_PLANES(p, cedofs), CL_LIST(p, b2ofs, s->sect));
         }
     }
 }

@@ -25,28 +25,28 @@ typedef struct {
 } OverlayPacket;
 
 typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
+    s32 ap;
+    s32 tex;
+    s32 clut;
     s16 r0;
     s16 r1;
     s16 r2;
     s16 r3;
     u8 pad14[0x1C - 0x14];
-    s32 w1C;
-    s32 w20;
-    s32 w24;
-    s32 w28;
+    s32 us0;
+    s32 vt0;
+    s32 us1;
+    s32 vt1;
     u8 pad2C[0x2F - 0x2C];
-    u8 x2F;
-    u8 x30;
-    u8 x31;
-    u8 x32;
-    u8 x33;
-    u8 x34;
+    u8 a;
+    u8 alpha_a;
+    u8 alpha_b;
+    u8 alpha_c;
+    u8 alpha_d;
+    u8 alpha_fix;
     u8 pad35[0x40 - 0x35];
-    s16 s40;
-    s16 s42;
+    s16 otp;
+    s16 status;
     u8 pad44[4];
 } OverlayMessage;
 

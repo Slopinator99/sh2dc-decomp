@@ -2,7 +2,7 @@
 #include "types.h"
 #include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x0, x4, x8, xC, x10, x14, x18, x1C, x20, x24, x28, x2C; s32 x30, x34, x38, x3C; } Lf; typedef struct { f32 x0, x4, x8, xC; } Si;
+typedef struct { f32 x0, x4, x8, xC, screen_x, screen_y, x18, x1C, x20, x24, x28, x2C; s32 x30, x34, x38, x3C; } Lf; typedef struct { f32 center_x, center_y, half_w, half_h; } Si;
 typedef struct { u32 *x0, *x4; u8 p[0x18]; } Pk __attribute__((aligned(16))); typedef struct { Vec4XyzwA a[7][2]; } St; typedef struct { f32 a[7]; } A7 ; typedef struct { s32 a[7]; } B7; typedef struct { IntXyzwA a[7]; } C7; typedef struct { u64 a[2]; } G2 __attribute__((aligned(16)));
 extern St LF_Tex_Work; extern A7 D_002D7520, D_002D7540; extern B7 D_002D7560; extern C7 D_002D7580; extern f32 D_002D75F0[], D_002D7600[], D_0104C958, D_002D6C90, D_002D7430; extern G2 D_002D7630; extern u8 D_01047950[];
 s32 PlayerNowDemoEventMode(void); void sceVif1PkInit(); void sceVif1PkCnt(Pk *, s32); void sceVif1PkAddCode(Pk *, s32); void sceVif1PkOpenDirectCode(Pk *, s32); void kari_shLensFlareGetScreenInfo(void); s32 PlayerReverseLightCalcIsOn(void); void shLensFlareSetAlphaEnvironment(Pk *);
@@ -30,7 +30,7 @@ u32 *kari_shLensFlareEffect_Draw(s32 vis, Lf *lf, Si *sc) {
     if (PlayerReverseLightCalcIsOn()) rep = 2; else rep = 1;
     drawn = 0;
     for (i1 = 0; i1 < rep; i1++, lf++) {
-        if (lf->x10 >= sc->x0 - sc->x8 && lf->x10 <= sc->x0 + sc->x8 && lf->x14 >= sc->x4 - sc->xC && lf->x14 <= sc->x4 + sc->xC) {
+        if (lf->screen_x >= sc->center_x - sc->half_w && lf->screen_x <= sc->center_x + sc->half_w && lf->screen_y >= sc->center_y - sc->half_h && lf->screen_y <= sc->center_y + sc->half_h) {
             drawn = 1;
             r = 128.0f - sqf(1.5 * lf->x18);
             if (r < 0.0f) r = 0.0f;
@@ -57,8 +57,8 @@ u32 *kari_shLensFlareEffect_Draw(s32 vis, Lf *lf, Si *sc) {
                 pos[2].x = -(0.061 * r); pos[2].y = r - 0.03 * r;
                 pos[3].x = r - 0.061 * r; pos[3].y = r - 0.03 * r;
                 i2 = 0;
-                aa = 1.0471976f + (0.5f * -lf->x24 + 0.006136 * (lf->x10 + lf->x14));
-                ab = 0.006136 * lf->x18 + 0.024544 * (lf->x10 + lf->x14);
+                aa = 1.0471976f + (0.5f * -lf->x24 + 0.006136 * (lf->screen_x + lf->screen_y));
+                ab = 0.006136 * lf->x18 + 0.024544 * (lf->screen_x + lf->screen_y);
                 for (; i2 < 4; i2++) {
                     f32 ang; f32 cs; f32 sn;
                     ang = aa + D_002D75F0[i2]; cs = sinf(ang); sn = cosf(ang);
@@ -67,8 +67,8 @@ u32 *kari_shLensFlareEffect_Draw(s32 vis, Lf *lf, Si *sc) {
                     prim_p[0].x = lf->x30 + (s32)(16.0f * (pos[0].x * sn - pos[0].y * cs)); prim_p[0].y = lf->x34 + (s32)(512.0f * (16.0f * (pos[0].x * cs + pos[0].y * sn)) / 448.0f); prim_p[1].x = lf->x30 + (s32)(16.0f * (pos[1].x * sn - pos[1].y * cs)); prim_p[1].y = lf->x34 + (s32)(512.0f * (16.0f * (pos[1].x * cs + pos[1].y * sn)) / 448.0f); prim_p[2].x = lf->x30 + (s32)(16.0f * (pos[2].x * sn - pos[2].y * cs)); prim_p[2].y = lf->x34 + (s32)(512.0f * (16.0f * (pos[2].x * cs + pos[2].y * sn)) / 448.0f); prim_p[3].x = lf->x30 + (s32)(16.0f * (pos[3].x * sn - pos[3].y * cs)); prim_p[3].y = lf->x34 + (s32)(512.0f * (16.0f * (pos[3].x * cs + pos[3].y * sn)) / 448.0f);  shLensFlarePolyFT4AddPacketGif(pp, &color, &prim_p[0], &prim_p[1], &prim_p[2], &prim_p[3], &st.a[4][0], &st.a[4][1], &st.a[5][0], &st.a[5][1]); 
                 }
                 i2 = 0;
-                aa = 1.0471976f + (-lf->x24 / 2.0f + 0.006136 * (lf->x10 + lf->x14));
-                ab = 0.006136 * lf->x18 + 0.024544 * (lf->x10 + lf->x14);
+                aa = 1.0471976f + (-lf->x24 / 2.0f + 0.006136 * (lf->screen_x + lf->screen_y));
+                ab = 0.006136 * lf->x18 + 0.024544 * (lf->screen_x + lf->screen_y);
                 for (; i2 < 12; i2++) {
                     f32 ang; f32 cs; f32 sn; f32 rate;
                     ang = aa + D_002D7600[i2];

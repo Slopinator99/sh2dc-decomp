@@ -7,9 +7,9 @@ typedef struct {
     unsigned char comb[4][4];
     unsigned short mode[8];
     int size;
-    unsigned char x64, x65, x66, x67, nmode, curmode, nact, ncomb;
+    unsigned char x64, id, x66, x67, nmode, curmode, nact, ncomb;
     unsigned char x6c[4];
-    unsigned char x70, x71, x72;
+    unsigned char state, req_state, x72;
 } P;
 extern PadSlot D_01F23E90[][4];
 P *padGetLatestData(int, int);

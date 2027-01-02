@@ -31,7 +31,7 @@ struct ClipPlanes {
 struct ClipPolygon {
     /* 0x00 */ ClipNode node[10];
     /* 0x320 */ int nodeNum;
-    int x324[3];
+    int pad_324[3];
 }; /* 0x330 */
 
 struct ClipWork {

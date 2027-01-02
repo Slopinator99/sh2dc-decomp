@@ -14,36 +14,36 @@ typedef struct {
     char pad004[0x5C];
     float pos[4];           /* 0x060 */
     float hist[12][4];      /* 0x070 */
-    int x130;               /* 0x130 */
-    short x134;             /* 0x134 */
+    int tgt_pointer;               /* 0x130 */
+    short pushed_dir;             /* 0x134 */
     char pad136[2];
-    char x138;              /* 0x138 */
-    char x139;
-    char x13A;
-    char x13B;
-    int x13C;               /* 0x13C */
-    int x140;               /* 0x140 */
-    int x144;               /* 0x144 */
+    char main_status_now;              /* 0x138 */
+    char main_status_prev;
+    char sub_status_now;
+    char sub_status_prev;
+    int sub_st_flg;               /* 0x13C */
+    int anime_st_flg;               /* 0x140 */
+    int anime_pause;               /* 0x144 */
     char pad148[0x210];
-    int x358;               /* 0x358 */
+    int dist_to_jms;               /* 0x358 */
     int x35C;               /* 0x35C */
     char pad360[4];
-    int x364;               /* 0x364 */
-    int x368;               /* 0x368 */
-    int x36C;               /* 0x36C */
-    int x370;               /* 0x370 */
-    int x374;               /* 0x374 */
+    int stand_time;               /* 0x364 */
+    int move_time;               /* 0x368 */
+    int muteki_time;               /* 0x36C */
+    int relax_time;               /* 0x370 */
+    int afraid_time;               /* 0x374 */
     int x378;               /* 0x378 */
     char pad37C[8];
-    int x384;               /* 0x384 */
+    int tired;               /* 0x384 */
     char pad388[4];
-    short x38C;             /* 0x38C */
-    char x38E;              /* 0x38E */
-    unsigned char x38F;     /* 0x38F */
+    short damage_no;             /* 0x38C */
+    char relax_flag;              /* 0x38E */
+    unsigned char no_damage;     /* 0x38F */
     char pad390[3];
-    char x393;              /* 0x393 */
+    char look_jms;              /* 0x393 */
     char pad394[2];
-    char x396;              /* 0x396 */
+    char run;              /* 0x396 */
 } MariaWork;
 void mar_flg_on(int *p, int n);
 void mar_sub_st_set(int a, MariaWork *w);
@@ -59,32 +59,32 @@ void mariaStatusClear(void) {
 
     pmaria_sub_status_flag.obj->xB0 = 0;
     pmaria_sub_status_flag.obj->xAC = 0;
-    pmaria_sub_status_flag.x130 = 0;
-    pmaria_sub_status_flag.x374 = 0;
+    pmaria_sub_status_flag.tgt_pointer = 0;
+    pmaria_sub_status_flag.afraid_time = 0;
     pmaria_sub_status_flag.x378 = 0;
-    pmaria_sub_status_flag.x370 = 0;
-    pmaria_sub_status_flag.x36C = 0;
-    pmaria_sub_status_flag.x368 = 0;
-    pmaria_sub_status_flag.x364 = 0;
+    pmaria_sub_status_flag.relax_time = 0;
+    pmaria_sub_status_flag.muteki_time = 0;
+    pmaria_sub_status_flag.move_time = 0;
+    pmaria_sub_status_flag.stand_time = 0;
     pmaria_sub_status_flag.x35C = 0;
-    pmaria_sub_status_flag.x358 = 0;
-    pmaria_sub_status_flag.x384 = pmaria_sub_status_flag.x38F = 0;
-    pmaria_sub_status_flag.x396 = 0;
-    pmaria_sub_status_flag.x134 = 0;
-    pmaria_sub_status_flag.x38E = 0;
-    pmaria_sub_status_flag.x38C = 0;
-    pmaria_sub_status_flag.x138 = 0;
-    pmaria_sub_status_flag.x139 = 0;
-    pmaria_sub_status_flag.x13A = 0;
-    pmaria_sub_status_flag.x13B = 0;
-    pmaria_sub_status_flag.x13C = 0;
-    pmaria_sub_status_flag.x140 = 0;
-    pmaria_sub_status_flag.x144 = 0;
-    mar_flg_on(&pmaria_sub_status_flag.x13C, 1);
+    pmaria_sub_status_flag.dist_to_jms = 0;
+    pmaria_sub_status_flag.tired = pmaria_sub_status_flag.no_damage = 0;
+    pmaria_sub_status_flag.run = 0;
+    pmaria_sub_status_flag.pushed_dir = 0;
+    pmaria_sub_status_flag.relax_flag = 0;
+    pmaria_sub_status_flag.damage_no = 0;
+    pmaria_sub_status_flag.main_status_now = 0;
+    pmaria_sub_status_flag.main_status_prev = 0;
+    pmaria_sub_status_flag.sub_status_now = 0;
+    pmaria_sub_status_flag.sub_status_prev = 0;
+    pmaria_sub_status_flag.sub_st_flg = 0;
+    pmaria_sub_status_flag.anime_st_flg = 0;
+    pmaria_sub_status_flag.anime_pause = 0;
+    mar_flg_on(&pmaria_sub_status_flag.sub_st_flg, 1);
     mar_sub_st_set(0, &pmaria_sub_status_flag);
     mar_sub_flg_set(0, &pmaria_sub_status_flag);
-    mar_flg_on(&pmaria_sub_status_flag.x140, 0x40);
-    pmaria_sub_status_flag.x393 = 1;
+    mar_flg_on(&pmaria_sub_status_flag.anime_st_flg, 0x40);
+    pmaria_sub_status_flag.look_jms = 1;
     p = D_003FF780;
     pmaria_sub_status_flag.pos[0] = p->pos.x;
     pmaria_sub_status_flag.pos[1] = p->pos.y;

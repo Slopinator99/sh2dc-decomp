@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern ModelScratch *D_0046FE80;
-typedef struct { s8 p0[0x20]; u64 x20; s8 p28[0x8]; u64 x30; s8 p38[0x8]; u128 x40; u128 x50; QuadFloatInt x60; u128 x70; u128 x80; QuadFloatInt x90; u128 xA0; u128 xB0; QuadFloatInt xC0; s8 pD0[0x10]; u64 xE0; s8 pE8[0x18]; u64 x100; s8 p108[0x8]; f32 x110[4]; u128 x120; f32 x130[4]; u128 x140; f32 x150[4]; u128 x160; } Tn;
+typedef struct { s8 p0[0x20]; u64 tex0; s8 p28[0x8]; u64 clamp; s8 p38[0x8]; u128 st0; u128 rgba0; QuadFloatInt xyz0; u128 st1; u128 rgba1; QuadFloatInt xyz1; u128 st2; u128 rgba2; QuadFloatInt xyz2; s8 pD0[0x10]; u64 env_tex0; s8 pE8[0x18]; u64 env_rgbaq; s8 p108[0x8]; f32 env_st0[4]; u128 env_xyz0; f32 env_st1[4]; u128 env_xyz1; f32 env_st2[4]; u128 env_xyz2; } Tn;
 extern s8 *D_002D28F0; extern ModelHead *D_00451860; extern s32 D_0045186C, D_00452560;
 ModelDma *sceDmaGetChan(s32); f32 *LightReflectionColor(void); void *charaDrawModelByKind(s32); s32 sceDmaSync(ModelDma *, s32, s32); void ktVif1Ot2AppendFake(void *, s32, void *, Tn *); void sceDmaSendN(ModelDma *, void *, s32);
 static inline u128 pminw(register u128 a, register u128 b) {
@@ -45,21 +45,21 @@ void SortTriangleNormalEnviron(void *ot, ModelPart *part) {
     spr = sceDmaGetChan(8);
     base = (Tn *)(D_002D28F0 + 0x1A0);
     page = 0;
-    text_pos_indices = (u16 *)((s8 *)part + part->x38);
+    text_pos_indices = (u16 *)((s8 *)part + part->text_pos_indices_offset);
     text_pos_index = text_pos_indices[0];
     texture_params = D_0046FE80->tex;
     texture_param = &texture_params[text_pos_index];
-    text_pos_param = (u64 *)((s8 *)part + part->x3C);
+    text_pos_param = (u64 *)((s8 *)part + part->texture_params_offset);
     hdr = D_00451860;
-    strip = (u32 *)&((u128 *)hdr)[hdr->x18];
-    strip_end = (u32 *)&((u128 *)hdr)[hdr->x1C];
+    strip = (u32 *)&((u128 *)hdr)[hdr->strip_top_offset];
+    strip_end = (u32 *)&((u128 *)hdr)[hdr->strip_end_offset];
     strip_length = strip_end - strip;
     n0 = 0;
     n1 = 0;
-    base[0].x20 = base[1].x20 = *texture_param;
-    base[0].x30 = base[1].x30 = *text_pos_param;
-    base[0].xE0 = base[1].xE0 = D_0046FE80->tex[65];
-    base[0].x100 = base[1].x100 = rgbaq(0x80, 0x80, 0x80, part->x45, fi(1.0f));
+    base[0].tex0 = base[1].tex0 = *texture_param;
+    base[0].clamp = base[1].clamp = *text_pos_param;
+    base[0].env_tex0 = base[1].env_tex0 = D_0046FE80->tex[65];
+    base[0].env_rgbaq = base[1].env_rgbaq = rgbaq(0x80, 0x80, 0x80, part->envmap_param, fi(1.0f));
     for (i = 0; i < strip_length; i++) {
         n = strip[i];
         n_ = n & 0x3FF;
@@ -71,38 +71,38 @@ void SortTriangleNormalEnviron(void *ot, ModelPart *part) {
             }
             page ^= 1;
             pk = &base[page];
-            pk->x40 = n0->x30.q;
-            pk->x50 = n0->x20;
-            pk->x60.q = n0->x0;
-            pk->x110[0] = n0->x1C;
-            pk->x110[1] = n0->x30.f[3];
-            pk->x120 = n0->x0;
-            pk->x70 = n1->x30.q;
-            pk->x80 = n1->x20;
-            pk->x90.q = n1->x0;
-            pk->x130[0] = n1->x1C;
-            pk->x130[1] = n1->x30.f[3];
-            pk->x140 = n1->x0;
-            while (pk->x130[0] < pk->x110[0] - 0.5f) {
-                pk->x130[0] += 1.0f;
+            pk->st0 = n0->st.q;
+            pk->rgba0 = n0->rgba;
+            pk->xyz0.q = n0->xyz;
+            pk->env_st0[0] = n0->env_s;
+            pk->env_st0[1] = n0->st.f[3];
+            pk->env_xyz0 = n0->xyz;
+            pk->st1 = n1->st.q;
+            pk->rgba1 = n1->rgba;
+            pk->xyz1.q = n1->xyz;
+            pk->env_st1[0] = n1->env_s;
+            pk->env_st1[1] = n1->st.f[3];
+            pk->env_xyz1 = n1->xyz;
+            while (pk->env_st1[0] < pk->env_st0[0] - 0.5f) {
+                pk->env_st1[0] += 1.0f;
             }
-            while (pk->x130[0] > pk->x110[0] + 0.5f) {
-                pk->x130[0] -= 1.0f;
+            while (pk->env_st1[0] > pk->env_st0[0] + 0.5f) {
+                pk->env_st1[0] -= 1.0f;
             }
-            pk->xA0 = n2->x30.q;
-            pk->xB0 = n2->x20;
-            pk->xC0.q = n2->x0;
-            pk->x150[0] = n2->x1C;
-            pk->x150[1] = n2->x30.f[3];
-            pk->x160 = n2->x0;
-            while (pk->x150[0] < pk->x130[0] - 0.5f) {
-                pk->x150[0] += 1.0f;
+            pk->st2 = n2->st.q;
+            pk->rgba2 = n2->rgba;
+            pk->xyz2.q = n2->xyz;
+            pk->env_st2[0] = n2->env_s;
+            pk->env_st2[1] = n2->st.f[3];
+            pk->env_xyz2 = n2->xyz;
+            while (pk->env_st2[0] < pk->env_st1[0] - 0.5f) {
+                pk->env_st2[0] += 1.0f;
             }
-            while (pk->x150[0] > pk->x130[0] + 0.5f) {
-                pk->x150[0] -= 1.0f;
+            while (pk->env_st2[0] > pk->env_st1[0] + 0.5f) {
+                pk->env_st2[0] -= 1.0f;
             }
-            min.q = pminw(pk->x60.q, pk->x90.q);
-            min.q = pminw(min.q, pk->xC0.q);
+            min.q = pminw(pk->xyz0.q, pk->xyz1.q);
+            min.q = pminw(min.q, pk->xyz2.q);
             z = min.w[2] >> 8;
             if (z < 0 || z > 0xFFF) {
                 D_00452560++;
@@ -110,7 +110,7 @@ void SortTriangleNormalEnviron(void *ot, ModelPart *part) {
                 while (sceDmaSync(spr, 0, 0)) {
                 }
                 ktVif1Ot2AppendFake(ot, z, pp, pk);
-                spr->x80 = pk;
+                spr->sadr = pk;
                 sceDmaSendN(spr, pp, 0x17);
             }
         }

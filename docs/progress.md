@@ -4073,3 +4073,27 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
   `light_kind` at 0x0C, the light at 0x10 to 0x3F, the drop shadow matrix at 0x40, `raw_data` at 0x80 and `shape` at 0x84; the enemies' work area
   (`EnLOCAL_WORK`) is the same with two more forbidden areas, so everything after them is 0x20 later.
 - 2,589 unnamed fields are left in files, 441 in headers.
+
+## Names for struct fields: player, Maria, collision, libraries, packets (2027-01-02)
+
+Matching cannot prove a field name. Each group below says where its names come from.
+
+- Player work area (`D_003FF780`) and Maria's (`pmaria_sub_status_flag`): the released layouts are packed tighter than in the beta, but keep its
+  order. Anchors in the code: `ItemWeaponShoot`/`ItemWeaponReload` fill `shoot_val` (0x52E) and `reload_val` (0x530); `mar_sub_relax` and
+  `mar_sub_afraid` count `relax_time` (0x370) and `afraid_time` (0x374); the save code stores `spray_time`, `running_time`, `tired`, `spirit`, `weapon`.
+  New in the released game and named by us: the distance and timer of Maria's search for the way to James (`dist_to_root`, `look_check_time`,
+  `root_lost`), and HP of both in the character save (`jms_hp`, `mar_hp`).
+- Original types that fit whole: `_CL_CHARA_LIST` (characters in the collision checks), `_CL_CLDHEADER` (collision file), `CmdServWork`,
+  `PicDraw_Data` (pictures, main program and stages), `Part`, `PartHeader` and `ModelCommonWork` (character renderer), texture and palette heads.
+- Sony's libraries (remote calls, files, memory card, pads, debug terminal): the beta has no types for them. The functions are public, so their
+  arguments say what a field holds. The spelling of the remote call fields (`paddr`, `serve`, `rsize`...) follows Sony's public interface from general
+  knowledge, no file of it was used. In the 64-byte call packet, 0x20 to 0x2C mean something else per command: call = function, size sent,
+  receive address, size; bind = command, server, buffers; other data = source, destination, size. They keep offsets in the shared header.
+- Names of ours from what the code does: the 3D sound mixer, the option menu (`old_*`: settings before the change, in the order of
+  `Playing_Info`), subtitles, the sway in `enTY3UpdateSway`, vertices of the character renderer.
+- Graphics packets (character renderer, blur filter): every field is named after the register the GIF tag or the address next to it selects.
+- Gaps the compiler leaves for alignment, where the beta types have no field, are now `pad_NN` instead of `xNN` (152). Two such places in
+  `EnLOCAL_DATA` (0x0B) and `HH_Object_Water_15` (0x18BC) are used by the code, so they are new fields and keep their offsets.
+- `stage` was declared as a library type in two files; it is `Stage_Data`, the field read there is `glb_crd`.
+- Left with offsets: 1,881 in files, 131 in headers. Mostly work areas new or rearranged in the released game, filter and sound state whose meaning
+  the code does not show, and fields that are only set to a constant.

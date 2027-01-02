@@ -17,36 +17,36 @@ void clCheckHitEyeVectorAllNoThru(ClHit *out, int chr, void *a, void *b) {
     ClSect *start;
 
     vuDistSq(&dist, a, b);
-    out->x0 = 0;
+    out->kind = 0;
     s = clGetHitSectListVECHIT(a, b);
     start = s;
     clCheckHitSwordVectorDynamicWallNoThru(out, a, b, &dist);
     clCheckHitSwordVectorDynamicFloorNoThru(out, a, b, &dist);
-    if (s->x0 != 0) {
-        for (; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
+    if (s->base != 0) {
+        for (; s->base != 0; s++) {
+            ClBlock *p = s->base;
 
-            clCheckHitNoThruVectorWall(out, a, b, &dist, CL_PLANES(p, x160), CL_LIST(p, x20, s->x4));
+            clCheckHitNoThruVectorWall(out, a, b, &dist, CL_PLANES(p, fldofs), CL_LIST(p, b0ofs, s->sect));
         }
-        for (s = start; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
+        for (s = start; s->base != 0; s++) {
+            ClBlock *p = s->base;
 
-            clCheckHitNoThruVectorWall(out, a, b, &dist, CL_PLANES(p, x164), CL_LIST(p, x60, s->x4));
+            clCheckHitNoThruVectorWall(out, a, b, &dist, CL_PLANES(p, wldofs), CL_LIST(p, b1ofs, s->sect));
         }
-        for (s = start; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
+        for (s = start; s->base != 0; s++) {
+            ClBlock *p = s->base;
 
-            clCheckHitNoThruVectorWall(out, a, b, &dist, CL_PLANES(p, x16C), CL_LIST(p, xE0, s->x4));
+            clCheckHitNoThruVectorWall(out, a, b, &dist, CL_PLANES(p, swdofs), CL_LIST(p, b3ofs, s->sect));
         }
-        for (s = start; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
+        for (s = start; s->base != 0; s++) {
+            ClBlock *p = s->base;
 
-            clCheckHitNoThruVectorWall(out, a, b, &dist, CL_PLANES(p, x168), CL_LIST(p, xA0, s->x4));
+            clCheckHitNoThruVectorWall(out, a, b, &dist, CL_PLANES(p, cedofs), CL_LIST(p, b2ofs, s->sect));
         }
-        for (s = start; s->x0 != 0; s++) {
-            ClBlock *p = s->x0;
+        for (s = start; s->base != 0; s++) {
+            ClBlock *p = s->base;
 
-            clCheckHitEyeVectorBGColumn(out, a, b, &dist, CL_PLANES(p, x170), CL_LIST(p, x120, s->x4));
+            clCheckHitEyeVectorBGColumn(out, a, b, &dist, CL_PLANES(p, cldofs), CL_LIST(p, clofs, s->sect));
         }
     }
     clCheckHitEyeVectorCharacter(out, a, b, &dist, chr);

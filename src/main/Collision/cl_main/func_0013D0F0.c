@@ -16,13 +16,13 @@ void clCheckHitEyeVectorCharacter(ClHit *out, float *a, float *b, float *best, i
 
     t = D_004CA0C8 != 0 ? 0 : 1;
     for (i = 0; i < D_004CA0C0[t]; i++) {
-        if ((chr != D_004C68C0[t][i].x60) && (D_004C68C0[t][i].xD2 != 0) && (clCheckSubLineToColumnPlus(&work, a, b, D_004C68C0[t][i].x40) != 0)) {
-            vuDistSq(&dist, a, work.x10);
+        if ((chr != D_004C68C0[t][i].sc) && (D_004C68C0[t][i].batflg != 0) && (clCheckSubLineToColumnPlus(&work, a, b, D_004C68C0[t][i].wcol_p0) != 0)) {
+            vuDistSq(&dist, a, work.cp);
             if (dist < *best) {
                 *best = dist;
-                out->x0 = 3;
-                vuCopy(out->x20, work.x10);
-                *(int *)out->x10 = D_004C68C0[t][i].x60;
+                out->kind = 3;
+                vuCopy(out->nl, work.cp);
+                *(int *)out->cp = D_004C68C0[t][i].sc;
             }
         }
     }

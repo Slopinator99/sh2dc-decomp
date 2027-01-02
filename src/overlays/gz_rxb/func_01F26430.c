@@ -20,27 +20,27 @@ void func_01F26430(void) {
 
     { s32 d = D_11444C0, t = 2, n = -1; PictureLoadImage(d, t, n, n); }
     shQzero((OverlayMessage *)&m, 0x44);
-    m.a = D_11444C0;
-    { s32 o = -1; m.b = o; m.c = o; }
-    m.s42 |= 1;
-    m.s40 = 3;
+    m.ap = D_11444C0;
+    { s32 o = -1; m.tex = o; m.clut = o; }
+    m.status |= 1;
+    m.otp = 3;
     t = 128.0f * D_01F281A0;
-    m.x2F = t;
-    m.x30 = 0;
-    { s32 t = 1; m.x31 = t; m.x32 = 0; m.x33 = t; }
-    m.x34 = 0x80;
-    m.s42 |= 0x20;
+    m.a = t;
+    m.alpha_a = 0;
+    { s32 t = 1; m.alpha_b = t; m.alpha_c = 0; m.alpha_d = t; }
+    m.alpha_fix = 0x80;
+    m.status |= 0x20;
     if ((((f = D_11377EC) >> 5) & 1 && (f >> 11) & 1) || (((f = D_11377EC) >> 6) & 1 && (f >> 13) & 1) ||
         D_01F28198 == 1) {
         m.r0 = -0x12B;
         m.r1 = -0x9C;
         m.r2 = 0xB5;
         m.r3 = 0x324;
-        m.s42 |= 2;
-        m.w1C = 0x1E0;
-        m.w20 = 0;
-        { s32 t = 0x3C0; m.w24 = t; m.w28 = t; }
-        m.s42 |= 4;
+        m.status |= 2;
+        m.us0 = 0x1E0;
+        m.vt0 = 0;
+        { s32 t = 0x3C0; m.us1 = t; m.vt1 = t; }
+        m.status |= 4;
         PictureDraw((OverlayMessage *)&m);
     } else if ((((f = D_11377EC) >> 5) & 1 && (f >> 12) & 1) || (((f = D_11377EC) >> 6) & 1 && (f >> 14) & 1) ||
                D_01F28198 == 2) {
@@ -48,12 +48,12 @@ void func_01F26430(void) {
         m.r1 = -0xA0;
         m.r2 = 0xDF;
         m.r3 = 0x320;
-        m.s42 |= 2;
-        m.w1C = 0;
-        m.w20 = 0;
-        m.w24 = 0x1E0;
-        m.w28 = 0x3C0;
-        m.s42 |= 4;
+        m.status |= 2;
+        m.us0 = 0;
+        m.vt0 = 0;
+        m.us1 = 0x1E0;
+        m.vt1 = 0x3C0;
+        m.status |= 4;
         PictureDraw((OverlayMessage *)&m);
     }
 }

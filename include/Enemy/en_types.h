@@ -35,16 +35,16 @@ typedef struct {
 } EnModelPos;
 
 typedef struct {
-    s32 x0;
+    s32 kind;
     s8 p4[0xC];
-    float x10[4];
-    float x20[4];
+    float cp[4];
+    float nl[4];
 } EnLineHit;
 
 typedef struct {
     s8 p0[0x20];
-    s8 x20[0x14];
-    f32 x34;
+    s8 pos[0x14];
+    f32 rot_y;
 } EnCharaRot;
 
 #endif

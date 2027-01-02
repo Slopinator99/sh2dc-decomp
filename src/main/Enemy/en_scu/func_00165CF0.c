@@ -45,7 +45,7 @@ void enSCUCtrlWander(Arg0 *arg0) {
         } while (0);
         return;
     }
-    if ((enCommunicateTribe(1, (f32 *)arg0->scp->x20) != 0) || (enCheckPlayerSound(arg0) != 0)) {
+    if ((enCommunicateTribe(1, (f32 *)arg0->scp->pos) != 0) || (enCheckPlayerSound(arg0) != 0)) {
         do {
             arg0->mlv = 1;
             arg0->slv = 0;
@@ -59,8 +59,8 @@ void enSCUCtrlWander(Arg0 *arg0) {
         vuCopy((s8 *)arg0->scu_stpos, (s8 *)arg0->scp + 0x20);
         enSCUAnimeSet(arg0, 1);
         enSCUGetWalkSpeed(arg0);
-        enInitPath(arg0->scp->x34, (f32 *)&arg0->path_angle);
-        shSinCosV_Scale(arg0->scp->x34, 1000.0f, sp30);
+        enInitPath(arg0->scp->rot_y, (f32 *)&arg0->path_angle);
+        shSinCosV_Scale(arg0->scp->rot_y, 1000.0f, sp30);
         vuAdd((s8 *)arg0 + 0xD0, (s8 *)arg0->scp + 0x20, sp30);
         arg0->slv += 1;
         
@@ -71,7 +71,7 @@ void enSCUCtrlWander(Arg0 *arg0) {
             arg0->slv = 2;
             enSetTimer(arg0, 0x12C);
         } else if ((vuDistXZ((s8 *)arg0 + 0xD0, (s8 *)arg0->scp + 0x20) < 400.0f) || (shRandF() < 0.002f)) {
-            temp_f12 = arg0->scp->x34 + ((3.1415927f * (shRandF() - 0.5f)) / 2.0f);
+            temp_f12 = arg0->scp->rot_y + ((3.1415927f * (shRandF() - 0.5f)) / 2.0f);
             shSinCosV_Scale(temp_f12, 1000.0f, sp30);
             vuAdd((s8 *)arg0->scu_target, (s8 *)arg0->scp + 0x20, sp30);
             if ((arg0->sslv & 1) && !(vuDistXZ((s8 *)arg0->scu_target, (s8 *)arg0->scu_stpos) <= 3500.0f)) {
@@ -80,7 +80,7 @@ void enSCUCtrlWander(Arg0 *arg0) {
                 } else {
                     var_v1 = -1;
                 }
-                shSinCosV_Scale(arg0->scp->x34 + ((3.1415927f * (f32) var_v1) / 2.0f), 1000.0f, sp30);
+                shSinCosV_Scale(arg0->scp->rot_y + ((3.1415927f * (f32) var_v1) / 2.0f), 1000.0f, sp30);
                 vuAdd((s8 *)arg0 + 0xD0, (s8 *)arg0->scp + 0x20, sp30);
             }
         } else if (shRandF() < 0.0001f) {
@@ -110,7 +110,7 @@ void enSCUCtrlWander(Arg0 *arg0) {
         vuAdd((s8 *)arg0 + 0xD0, (s8 *)arg0->scp + 0x20, sp30);
     }
     enMoveAngle((f32 *)&arg0->path_angle, enSCUGetRotSpeed());
-    arg0->scp->x34 = arg0->path_angle;
+    arg0->scp->rot_y = arg0->path_angle;
     enSCUAutoRecovery(arg0);
     switch (temp_s0) {
     case 1:

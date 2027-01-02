@@ -8,11 +8,11 @@ typedef struct {
 typedef struct {
     MariaObj *obj;          /* 0x000 */
     char pad004[0x136];
-    unsigned char x13A;     /* 0x13A */
-    unsigned char x13B;     /* 0x13B */
+    unsigned char sub_status_now;     /* 0x13A */
+    unsigned char sub_status_prev;     /* 0x13B */
     char pad13C[4];
-    int x140;               /* 0x140 */
-    int x144;               /* 0x144 */
+    int anime_st_flg;               /* 0x140 */
+    int anime_pause;               /* 0x144 */
 } MariaWork;
 extern MariaWork pmaria_sub_status_flag;
 extern unsigned int D_011C1D70;
@@ -39,12 +39,12 @@ void MariaCheckAnime(void) {
     int p;                  /* one variable for the table index and the entry address (both in s2) */
     int n;
 
-    if (mar_anime_flg_on(2) == 0 && (w->x13A != D_011C1D70 || mar_anime_flg_on(0x40) != 0)) {
-        switch (w->x13A) {
+    if (mar_anime_flg_on(2) == 0 && (w->sub_status_now != D_011C1D70 || mar_anime_flg_on(0x40) != 0)) {
+        switch (w->sub_status_now) {
         case 0:
             p = (int)&D_003C6E9C;
             maria_anim_set_all((_AnimeInfo *)p, 4);
-            mar_flg_on(&w->x140, 2);
+            mar_flg_on(&w->anime_st_flg, 2);
             break;
         case 1:
             switch (D_011C1C8E) {
@@ -60,22 +60,22 @@ void MariaCheckAnime(void) {
             }
             p = (int)&D_003C6E90[p - 10];
             maria_anim_set_all((_AnimeInfo *)p, 4);
-            mar_flg_on(&w->x140, 2);
+            mar_flg_on(&w->anime_st_flg, 2);
             break;
         case 2:
             p = (int)&D_003C6EE4;
             maria_anim_set_all((_AnimeInfo *)p, 4);
-            mar_flg_on(&w->x140, 2);
+            mar_flg_on(&w->anime_st_flg, 2);
             break;
         case 3:
             p = (int)&D_003C6ECC;
             maria_anim_set_all((_AnimeInfo *)p, 4);
-            mar_flg_on(&w->x140, 2);
+            mar_flg_on(&w->anime_st_flg, 2);
             break;
         case 4:
             p = (int)&D_003C6EC0;
             maria_anim_set_all((_AnimeInfo *)p, 4);
-            mar_flg_on(&w->x140, 2);
+            mar_flg_on(&w->anime_st_flg, 2);
             break;
         case 5:
             switch (D_011C1A34) {
@@ -88,33 +88,33 @@ void MariaCheckAnime(void) {
             }
             if (D_011C1A34 != 0) {
                 maria_anim_set_all((_AnimeInfo *)p, 4);
-                mar_flg_on(&w->x140, 2);
+                mar_flg_on(&w->anime_st_flg, 2);
             }
             break;
         case 6:
-            switch (w->x13B) {
+            switch (w->sub_status_prev) {
             case 7:
                 n = 10;
-                mar_flg_on(&w->x140, 4);
+                mar_flg_on(&w->anime_st_flg, 4);
                 break;
             case 2:
                 n = 2;
                 break;
             default:
                 n = 4;
-                mar_flg_on(&w->x140, 2);
+                mar_flg_on(&w->anime_st_flg, 2);
                 break;
             }
             p = (int)&D_003C6EA8;
             maria_anim_set_all((_AnimeInfo *)p, n);
             break;
         case 7:
-            if (w->x13B == 6) {
+            if (w->sub_status_prev == 6) {
                 n = 10;
-                mar_flg_on(&w->x140, 4);
+                mar_flg_on(&w->anime_st_flg, 4);
             } else {
                 n = 4;
-                mar_flg_on(&w->x140, 2);
+                mar_flg_on(&w->anime_st_flg, 2);
             }
             p = (int)&D_003C6EB4;
             maria_anim_set_all((_AnimeInfo *)p, n);
@@ -122,21 +122,21 @@ void MariaCheckAnime(void) {
         case 8:
             p = (int)&D_003C6E90[D_011C1C8C - 10];
             maria_anim_set_all((_AnimeInfo *)p, 4);
-            mar_flg_on(&w->x140, 2);
+            mar_flg_on(&w->anime_st_flg, 2);
             break;
         }
-        D_011C1D70 = w->x13A;
-        mar_flg_off(&w->x140, 0x40);
+        D_011C1D70 = w->sub_status_now;
+        mar_flg_off(&w->anime_st_flg, 0x40);
     }
     if (o->anime_comp_type < 3) {
-        mar_flg_off(&w->x140, 2);
+        mar_flg_off(&w->anime_st_flg, 2);
     }
     if (o->anime_comp_type < 9) {
-        mar_flg_off(&w->x140, 4);
+        mar_flg_off(&w->anime_st_flg, 4);
     }
     if (o->anime_comp_type == -1) {
-        mar_flg_on(&w->x144, 1);
+        mar_flg_on(&w->anime_pause, 1);
     } else {
-        mar_flg_off(&w->x144, 1);
+        mar_flg_off(&w->anime_pause, 1);
     }
 }

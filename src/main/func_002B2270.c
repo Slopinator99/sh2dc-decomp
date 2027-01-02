@@ -11,9 +11,9 @@ extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define WT(n) while ((V(0x10002010) & 0x80004000) == 0x80000000) { if (n++ > 5000) { mpegCallNoData(c->x858); n = 0; } }
 extern SifRpcClient D_01F22640; extern s32 D_01F23C00[3], D_003B2094, D_003B2090, D_01F22668, D_01F2266C, D_01F22670; extern u8 D_01F22B40[], D_01F22C00[]; extern char D_01F22680[];
 extern McCallArgs D_01F226C0; extern McNameArgs D_01F226F0;
-#define HEAD if (PollSema(D_003B2094) < 0) return -200; if (!D_01F22640.x24) { SignalSema(D_003B2094); return -100; }
+#define HEAD if (PollSema(D_003B2094) < 0) return -200; if (!D_01F22640.serve) { SignalSema(D_003B2094); return -100; }
 #define NAME(c) if (c) { SignalSema(D_003B2094); return -210; }
 #define CALL(fn, buf, sz, cb, arg, id) r = sceSifCallRpc(&D_01F22640, fn, 1, &buf, sz, D_01F23C00, 4, cb, arg); if (r == 0) D_003B2090 = id; else SignalSema(D_003B2094); return r;
 #define SN strncpy(D_01F226F0.name, name, 0x3FF);
 #define SZ D_01F226F0.name[0x3FF] = 0;
-s32 sceMcOpen(s32 port, s32 slot, char *name, s32 mode) { s32 r; HEAD NAME(!name || !*name) SN D_01F226F0.x0 = port; D_01F226F0.x8 = mode; D_01F226F0.x4 = slot; SZ CALL(2, D_01F226F0, 0x414, 0, 0, 2) }
+s32 sceMcOpen(s32 port, s32 slot, char *name, s32 mode) { s32 r; HEAD NAME(!name || !*name) SN D_01F226F0.port = port; D_01F226F0.flags = mode; D_01F226F0.slot = slot; SZ CALL(2, D_01F226F0, 0x414, 0, 0, 2) }

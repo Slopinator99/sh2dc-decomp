@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef union { s32 w[4]; u128 q; } Q; typedef struct { u128 a, b, c, d; } Nd; typedef struct { s8 p0[0x18]; s32 cluster_data_offset, n_skeletons; s8 p20[0x18]; s32 text_pos_indices_offset, texture_params_offset; } Hd; typedef struct { s8 p[0x20]; u64 x20; u64 x28; u64 x30; u64 x38; u128 v[9]; } Pk; typedef struct { s8 p[0x80]; Pk *x80; } Ch; typedef struct { s8 p[0xE0A0]; u64 t[1]; } Tx;
+typedef union { s32 w[4]; u128 q; } Q; typedef struct { u128 a, b, c, d; } Nd; typedef struct { s8 p0[0x18]; s32 cluster_data_offset, n_skeletons; s8 p20[0x18]; s32 text_pos_indices_offset, texture_params_offset; } Hd; typedef struct { s8 p[0x20]; u64 tex0; u64 tex0_reg; u64 clamp; u64 clamp_reg; u128 v[9]; } Pk; typedef struct { s8 p[0x80]; Pk *sadr; } Ch; typedef struct { s8 p[0xE0A0]; u64 t[1]; } Tx;
 extern Pk *D_002D28F0; extern Tx *D_0046FE80; extern Hd *D_00451860; extern s32 D_00451890, D_00452560, D_00451888; Ch *sceDmaGetChan(s32); void *charaDrawModelByKind(s32); s32 sceDmaSync(Ch *, s32, s32); void ktVif1Ot2AppendFake(void *, s32, void *, Pk *); void sceDmaSendN(Ch *, void *, s32);
 static inline u128 pmin(register u128 a, register u128 b) {
     asm { pminw a, a, b }
@@ -41,8 +41,8 @@ void SortTriangleNormal(void *ot, Hd *part) {
     len = (u32 *)((s32)D_00451860 + D_00451860->n_skeletons * 16) - strip;
     n0 = 0;
     n1 = 0;
-    base[0].x20 = base[1].x20 = *tp;
-    base[0].x30 = base[1].x30 = *pp;
+    base[0].tex0 = base[1].tex0 = *tp;
+    base[0].clamp = base[1].clamp = *pp;
     for (i = 0; i < len; i++) {
         n = strip[i];
         k = n & 0x3FF;
@@ -74,7 +74,7 @@ void SortTriangleNormal(void *ot, Hd *part) {
                 while (sceDmaSync(ch, 0, 0)) {
                 }
                 ktVif1Ot2AppendFake(ot, z, pkt, pk);
-                ch->x80 = pk;
+                ch->sadr = pk;
                 sceDmaSendN(ch, pkt, 13);
                 D_00451888++;
             }

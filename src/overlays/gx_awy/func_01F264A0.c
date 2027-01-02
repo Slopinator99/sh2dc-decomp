@@ -4,8 +4,8 @@
 #include "sh_vu_inline.h"
 #include "sh_picture.h"
 
-#define SET_TEX(p, t) (p).tex = (t); (p).x4 = -1; (p).x8 = -1; (p).flags |= 1
-#define SET_ALPHA(p, n) (p).a = (n); (p).x30 = 0; (p).x31 = 1; (p).x32 = 0; (p).x33 = 1; (p).x34 = 0x80; (p).flags |= 0x20
+#define SET_TEX(p, t) (p).ap = (t); (p).tex = -1; (p).clut = -1; (p).status |= 1
+#define SET_ALPHA(p, n) (p).a = (n); (p).alpha_a = 0; (p).alpha_b = 1; (p).alpha_c = 0; (p).alpha_d = 1; (p).alpha_fix = 0x80; (p).status |= 0x20
 void shQzero(void *, s32);
 void EvSubPictureStart(void);
 void evDrawCursorFade(void);
@@ -53,17 +53,17 @@ void func_01F264A0(void) {
     p.pos[0][1] = vuFtoi4(v[0][1] - 4.75f);
     p.pos[1][0] = vuFtoi4(v[1][0] - 14.5f);
     p.pos[1][1] = vuFtoi4(v[1][1] - 4.75f);
-    p.flags |= 2;
+    p.status |= 2;
     p.pos[2][0] = vuFtoi4(v[2][0] - 14.5f);
     p.pos[2][1] = vuFtoi4(v[2][1] - 4.75f);
     p.pos[3][0] = vuFtoi4(v[3][0] - 14.5f);
     p.pos[3][1] = vuFtoi4(v[3][1] - 4.75f);
-    p.flags |= 0x80;
-    p.u0 = 0;
-    p.v0 = 0;
-    p.u1 = 0x7F0;
-    p.v1 = 0x7F0;
-    p.flags |= 4;
-    p.x40 = 3;
+    p.status |= 0x80;
+    p.us0 = 0;
+    p.vt0 = 0;
+    p.us1 = 0x7F0;
+    p.vt1 = 0x7F0;
+    p.status |= 4;
+    p.otp = 3;
     PictureDraw(&p);
 }

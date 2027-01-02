@@ -18,7 +18,7 @@ extern s32 cdPowerOffHandler;
 #define bind_failed D_PAL_003B46F8
 #define bind_x28 D_PAL_011684A0
 #endif
-typedef struct { s32 p[9]; s32 x24; s32 x28; } Cd;
+typedef struct { s32 p[9]; s32 serve; s32 x28; } Cd;
 extern Cd D_01F1D238;
 extern s32 D_003AEE10;
 extern char bind_failed[];
@@ -43,7 +43,7 @@ s32 cdBindPowerOff(void)
                 do ; while (--n != -1);
                 goto retry;
             }
-            if (D_01F1D238.x24) {
+            if (D_01F1D238.serve) {
                 D_003AEE3C = 0;
                 break;
             }

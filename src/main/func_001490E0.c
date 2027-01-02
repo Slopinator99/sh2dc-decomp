@@ -48,9 +48,9 @@ f32 enCheckPath2(Enemy *e, register f32 *p1, register f32 *p2) {
         a[1] = y;
     }
     clCheckHitEyesOnlyWall(h, a, b);
-    if (h->x0 == 1) {
+    if (h->kind == 1) {
         pa = a;
-        q = V2001(h->x10, (f32 *)h);
+        q = V2001(h->cp, (f32 *)h);
         asm {
             lwc1 d, 0(pa)
             lwc1 f8, V2001(0, 16)(q)

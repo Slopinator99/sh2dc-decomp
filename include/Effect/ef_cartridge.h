@@ -24,16 +24,16 @@ struct _EF_CARTDISCH_DATA {
 
 struct _EF_CARTDISCH_TASK {
     /* 0x00 */ _shTskEXECUTE exe;
-    int x14[3];
+    int pad_14[3];
     /* 0x20 */ _EF_CARTDISCH_DATA data;
     /* 0x80 */ unsigned char freemem[364];
-    int x1EC;
+    int pad_1EC;
 }; /* 0x1F0 */
 
 struct _EF_CD_F4 {
     /* 0x00 */ float v[4][4];
     /* 0x40 */ unsigned char rgba[4];
-    int x44[3];
+    int pad_44[3];
 }; /* 0x50 */
 
 #endif

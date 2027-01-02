@@ -46,7 +46,7 @@ struct sceMpeg {
     /* 0x00 */ int width;
     /* 0x04 */ int height;
     /* 0x08 */ int frameCount;
-    int x0C;
+    int pad_0C;
     /* 0x10 */ long long pts;
     /* 0x18 */ long long dts;
     /* 0x20 */ unsigned long long flags;
@@ -72,7 +72,7 @@ struct sceMpegCbDataStr {
 
 struct sceMpegCbDataTimeStamp {
     /* 0x00 */ int type;
-    int x04;
+    int pad_04;
     /* 0x08 */ long long pts;
     /* 0x10 */ long long dts;
 }; /* 0x18 */

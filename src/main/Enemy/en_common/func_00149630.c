@@ -39,7 +39,7 @@ f32 enCheckPlayerHitEyes(EnLOCAL_DATA *e, register f32 *target) {
     b[1] = y;
     hd = e->scp->battle.target;
     clCheckHitEyes(h, hd, pa, pb, 0);
-    if (h->x0 == 0) {
+    if (h->kind == 0) {
         pa = a;
         q = b;
         asm {
@@ -63,9 +63,9 @@ nop
         }
         return -d;
     }
-    if (h->x0 == 3) {
+    if (h->kind == 3) {
         pa = a;
-        q = V2001(h->x20, (f32 *)h);
+        q = V2001(h->nl, (f32 *)h);
         asm {
             lwc1 d, 0(pa)
             lwc1 f8, V2001(0, 32)(q)
@@ -89,7 +89,7 @@ nop
         return d;
     }
     pa = a;
-    q = V2001(h->x10, (f32 *)h);
+    q = V2001(h->cp, (f32 *)h);
     asm {
         lwc1 d, 0(pa)
         lwc1 f8, V2001(0, 16)(q)

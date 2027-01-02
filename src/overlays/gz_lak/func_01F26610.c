@@ -4,8 +4,8 @@
 #include "sh_vu_inline.h"
 #include "sh_picture.h"
 
-#define SET_TEX(p, t) (p).tex = (t); (p).x4 = -1; (p).x8 = -1; (p).flags |= 1
-#define SET_ALPHA(p, n) (p).a = (n); (p).x30 = 0; (p).x31 = 1; (p).x32 = 0; (p).x33 = 1; (p).x34 = 0x80; (p).flags |= 0x20
+#define SET_TEX(p, t) (p).ap = (t); (p).tex = -1; (p).clut = -1; (p).status |= 1
+#define SET_ALPHA(p, n) (p).a = (n); (p).alpha_a = 0; (p).alpha_b = 1; (p).alpha_c = 0; (p).alpha_d = 1; (p).alpha_fix = 0x80; (p).status |= 0x20
 void shQzero(void *, s32);
 void EvSubPictureStart(void);
 void evDrawCursorFade(void);
@@ -32,12 +32,12 @@ void func_01F26610(void) {
     shQzero(&p, sizeof(p));
     PictureLoadImage(D_01F27540, 0, -1, -1);
     SET_TEX(p, D_01F27540);
-    p.x40 = 1;
+    p.otp = 1;
     PictureDraw(&p);
     shQzero(&p, sizeof(p));
     PictureLoadImage(D_01F27538, 2, -1, -1);
     SET_TEX(p, D_01F27538);
-    p.x40 = 3;
+    p.otp = 3;
     SET_ALPHA(p, 0x80);
     s = shSinF(D_01F27518);
     c = shCosF(D_01F27518);
@@ -50,31 +50,31 @@ void func_01F26610(void) {
         p.pos[0][1] = vuFtoi4(D_01F27528 + s * x0 + c * y0);
         p.pos[1][0] = vuFtoi4(D_01F27530 + 0.8f * (c * x1 - s * y0));
         p.pos[1][1] = vuFtoi4(D_01F27528 + s * x1 + c * y0);
-        p.flags |= 2;
+        p.status |= 2;
         p.pos[2][0] = vuFtoi4(D_01F27530 + 0.8f * (c * x0 - s * y1));
         p.pos[2][1] = vuFtoi4(D_01F27528 + s * x0 + c * y1);
         p.pos[3][0] = vuFtoi4(D_01F27530 + 0.8f * (c * x1 - s * y1));
         p.pos[3][1] = vuFtoi4(D_01F27528 + s * x1 + c * y1);
-        p.flags |= 0x80;
+        p.status |= 0x80;
         PictureDraw(&p);
     }
     shQzero(&p, sizeof(p));
-    p.x40 = 4;
+    p.otp = 4;
     p.r = 0;
     p.g = 0;
     p.b = 0;
-    p.flags |= 0x10;
+    p.status |= 0x10;
     p.pos[0][0] = -0x1000;
     p.pos[0][1] = -0x1000;
     p.pos[1][0] = 0x1000;
     p.pos[1][1] = -0xC00;
-    p.flags |= 2;
+    p.status |= 2;
     PictureDraw(&p);
     p.pos[0][0] = -0x1000;
     p.pos[0][1] = 0xC00;
     p.pos[1][0] = 0x1000;
     p.pos[1][1] = 0x1000;
-    p.flags |= 2;
+    p.status |= 2;
     PictureDraw(&p);
     evDrawCursorFade();
 }

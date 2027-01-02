@@ -6,36 +6,36 @@
 #include "vector_types.h"
 
 typedef struct {
-    unsigned __int128 x0;
-    u64 x10;
+    unsigned __int128 xyz;
+    u64 spec_st;
     s32 x18;
-    f32 x1C;
-    unsigned __int128 x20;
-    QuadFloatInt x30;
+    f32 env_s;
+    unsigned __int128 rgba;
+    QuadFloatInt st;
 } ModelNode;
 
 typedef struct {
     s8 p0[0x18];
-    s32 x18, x1C;
+    s32 strip_top_offset, strip_end_offset;
 } ModelHead;
 
 typedef struct {
     s8 p0[0x38];
-    s32 x38, x3C;
+    s32 text_pos_indices_offset, texture_params_offset;
     s8 p40[5];
-    u8 x45;
+    u8 envmap_param;
     s8 p46[0x3A];
-    f32 x80[3];
+    f32 specular[3];
 } ModelPart;
 
 typedef struct {
     s8 p0[0x80];
-    void *x80;
+    void *sadr;
 } ModelDma;
 
 typedef struct {
     s8 p0[0xE040];
-    Float8 xE040, xE060, xE080;
+    Float8 vsp, vcp, vcp_gs;
     u64 tex[72];
 } ModelScratch;
 

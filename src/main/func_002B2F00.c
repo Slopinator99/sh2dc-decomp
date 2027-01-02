@@ -15,7 +15,7 @@ int sceMcFormat(int a, int b)
 
     if (PollSema(D_003B2094) < 0)
         return -200;
-    if (D_01F22640.x24 == 0) {
+    if (D_01F22640.serve == 0) {
         SignalSema(D_003B2094);
         return -100;
     }

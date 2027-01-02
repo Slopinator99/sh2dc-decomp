@@ -1,14 +1,14 @@
 /* CC: ee-gcc -O2 -G0 */
 /* mpegBsSkipBytes: a name of ours, the original name is not known */
-typedef struct { long x0; char *x8; char *xC; int x10, x14; long x18; char *x20; char *x24; int x28; } T;
+typedef struct { long buf; char *first; char *ptr; int bits, x14; long total; char *start; char *end; int size; } T;
 void mpegBsSkip(T *, int);
 void mpegBsSkipBytes(T *p, int n)
 {
-    p->x0 = 0;
-    p->x10 = 0;
-    p->x18 += n * 8;
-    p->xC = (int)(p->x18 >> 3) + p->x8;
-    if (p->xC >= p->x24)
-        p->xC -= p->x28;
+    p->buf = 0;
+    p->bits = 0;
+    p->total += n * 8;
+    p->ptr = (int)(p->total >> 3) + p->first;
+    if (p->ptr >= p->end)
+        p->ptr -= p->size;
     mpegBsSkip(p, 0);
 }

@@ -10,7 +10,7 @@ typedef struct SifRpcQueueData SifRpcQueueData;
 
 typedef struct {
     s32 p[9];
-    s32 x24;
+    s32 serve;
 } SifRpcClient;
 
 typedef struct {
@@ -40,37 +40,37 @@ typedef struct {
     s32 pkt;
     s32 rpcid;
     SifRpcClientData *cd;
-    s32 x20, x24, x28, x2C, x30;
-    SifRpcServeData *x34;
+    s32 x20, x24, x28, x2C, rmode;
+    SifRpcServeData *sd;
     s32 x38, x3C;
 } SifRpcPacket;
 
 struct SifRpcClientData {
-    SifRpcPacket *x0;
-    s32 x4, sema, xC, x10, x14, x18;
+    SifRpcPacket *paddr;
+    s32 pid, sema, mode, command, buff, cbuff;
     void (*end)(void *);
     void *arg;
-    s32 x24;
+    s32 serve;
 };
 
 struct SifRpcServeData {
-    s32 x0;
+    s32 command;
     void *(*func)(s32, s32, s32);
     s32 buf;
     s32 size;
     void *(*cfunc)();
     s32 cbuf;
-    s32 x18;
-    SifRpcClientData *x1C;
-    s32 x20;
-    s32 x24, x28, x2C, x30, x34;
-    struct SifRpcServeData *x38, *x3C;
-    SifRpcQueueData *x40;
+    s32 csize;
+    SifRpcClientData *client;
+    s32 paddr;
+    s32 fno, receive, rsize, rmode, rid;
+    struct SifRpcServeData *link, *next;
+    SifRpcQueueData *base;
 };
 
 struct SifRpcQueueData {
     s32 id, act;
-    SifRpcServeData *x8, *start, *end;
+    SifRpcServeData *link, *start, *end;
 };
 
 #endif

@@ -4,51 +4,51 @@
 #include "vector_types.h"
 /* shCharacterSetSaveData (src/Chacter/chara_saveinfo.c, beta debug symbols) */
 typedef struct {
-    int x04;                /* 0x00 */
-    int x08;                /* 0x04 */
-    int x0C;                /* 0x08 */
-    short x10;              /* 0x0C */
-    short x12;              /* 0x0E */
-    FloatVec4 m0;                  /* 0x10 */
-    FloatVec4 m1;                  /* 0x20 */
-    FloatVec4 m2;                  /* 0x30 */
-    FloatVec4 m3;                  /* 0x40 */
+    int status;                /* 0x00 */
+    int sub_status;                /* 0x04 */
+    int sub_st;                /* 0x08 */
+    short kind;              /* 0x0C */
+    short id;              /* 0x0E */
+    FloatVec4 pos;                  /* 0x10 */
+    FloatVec4 rot;                  /* 0x20 */
+    FloatVec4 pos_spd;                  /* 0x30 */
+    FloatVec4 rot_spd;                  /* 0x40 */
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    FloatVec4 vE0;                 /* 0x50 */
-    FloatVec4 vF0;                 /* 0x60 */
+    FloatVec4 b_pos;                 /* 0x50 */
+    FloatVec4 b_rot;                 /* 0x60 */
 #else
     char pad50[0xC];
-    float x5C;              /* 0x5C */
+    float mar_hp;              /* 0x5C */
     char pad60[0xC];
-    float x6C;              /* 0x6C */
+    float mar_hp_max;              /* 0x6C */
 #endif
-    int x70;                /* 0x70 */
-    float x74;              /* 0x74 */
-    float x78;              /* 0x78 */
-    float x7C;              /* 0x7C */
-    float x80;              /* 0x80 */
-    float x84;              /* 0x84 */
-    float x88;              /* 0x88 */
-    float x8C;              /* 0x8C */
-    float x90;              /* 0x90 */
-    float x94;              /* 0x94 */
-    int x98;                /* 0x98 */
+    int en_first_status;                /* 0x70 */
+    float eye_y;              /* 0x74 */
+    float center_y;              /* 0x78 */
+    float spd;              /* 0x7C */
+    float spd_org;              /* 0x80 */
+    float spd_y;              /* 0x84 */
+    float spd_roty;              /* 0x88 */
+    float battle_hp;              /* 0x8C */
+    float battle_hp_max;              /* 0x90 */
+    float battle_hp_rate;              /* 0x94 */
+    int battle_status;                /* 0x98 */
     char pad9C[4];
 } CharaSave;
 typedef struct {
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
-    float x00;              /* 0x00 */
-    float x04;              /* 0x04 */
-    float x08;              /* 0x08 */
-    float x0C;              /* 0x0C */
+    float jms_hp;              /* 0x00 */
+    float jms_hp_max;              /* 0x04 */
+    float mar_hp;              /* 0x08 */
+    float mar_hp_max;              /* 0x0C */
 #endif
-    float x10;              /* 0x10 */
-    float x14;              /* 0x14 */
-    int x18;                /* 0x18 */
-    int x1C;                /* 0x1C */
-    int x20;                /* 0x20 */
-    int x24;                /* 0x24 */
-    unsigned char x28;      /* 0x28 */
+    float spray_time;              /* 0x10 */
+    float running_time;              /* 0x14 */
+    int tired;                /* 0x18 */
+    int tired_max;                /* 0x1C */
+    int spirit;                /* 0x20 */
+    int weapon;                /* 0x24 */
+    unsigned char spray_set;      /* 0x28 */
     char pad29[7];
     CharaSave chara[32];    /* 0x30 */
     unsigned char num;      /* 0x1430 */
@@ -71,18 +71,18 @@ void shCharacterSetSaveData(SaveInfo *s) {
     SubCharacter *c;
     int n;
 
-    s->x10 = D_003FFC90;
-    s->x14 = D_003FFC78;
-    s->x18 = D_003FFC94;
-    s->x1C = D_003FFC98;
-    s->x20 = D_003FFC9C;
-    s->x24 = D_003FFCAC;
-    s->x28 = D_003FFCBD;
+    s->spray_time = D_003FFC90;
+    s->running_time = D_003FFC78;
+    s->tired = D_003FFC94;
+    s->tired_max = D_003FFC98;
+    s->spirit = D_003FFC9C;
+    s->weapon = D_003FFCAC;
+    s->spray_set = D_003FFCBD;
 #ifndef VERSION_2001
-    s->x00 = D_003FFC80;
-    s->x04 = D_003FFC84;
-    s->x08 = D_011C1C7C;
-    s->x0C = D_011C1C80;
+    s->jms_hp = D_003FFC80;
+    s->jms_hp_max = D_003FFC84;
+    s->mar_hp = D_011C1C7C;
+    s->mar_hp_max = D_011C1C80;
 #endif
     n = 0;
     for (c = D_00406594; c != 0; c = c->next) {
@@ -90,33 +90,33 @@ void shCharacterSetSaveData(SaveInfo *s) {
         case 1:
         case 2:
             SCNowPlayableEventSwitch(c, 0);
-            s->chara[n].x04 = c->status;
-            s->chara[n].x08 = c->sub_status;
-            s->chara[n].x0C = c->sub_st;
-            s->chara[n].x10 = c->kind;
-            s->chara[n].x12 = c->id;
-            s->chara[n].m0 = (*(FloatVec4 *)(ShVec4 *)&c->pos);
-            s->chara[n].m1 = (*(FloatVec4 *)(ShVec4 *)&c->rot);
-            s->chara[n].m2 = (*(FloatVec4 *)(ShVec4 *)&c->pos_spd);
-            s->chara[n].m3 = (*(FloatVec4 *)(ShVec4 *)&c->rot_spd);
+            s->chara[n].status = c->status;
+            s->chara[n].sub_status = c->sub_status;
+            s->chara[n].sub_st = c->sub_st;
+            s->chara[n].kind = c->kind;
+            s->chara[n].id = c->id;
+            s->chara[n].pos = (*(FloatVec4 *)(ShVec4 *)&c->pos);
+            s->chara[n].rot = (*(FloatVec4 *)(ShVec4 *)&c->rot);
+            s->chara[n].pos_spd = (*(FloatVec4 *)(ShVec4 *)&c->pos_spd);
+            s->chara[n].rot_spd = (*(FloatVec4 *)(ShVec4 *)&c->rot_spd);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-            s->chara[n].vE0 = (*(FloatVec4 *)(ShVec4 *)&c->b_pos);
-            s->chara[n].vF0 = (*(FloatVec4 *)(ShVec4 *)&c->b_rot);
+            s->chara[n].b_pos = (*(FloatVec4 *)(ShVec4 *)&c->b_pos);
+            s->chara[n].b_rot = (*(FloatVec4 *)(ShVec4 *)&c->b_rot);
 #else
-            s->chara[n].x5C = D_011C1C7C;
-            s->chara[n].x6C = D_011C1C80;
+            s->chara[n].mar_hp = D_011C1C7C;
+            s->chara[n].mar_hp_max = D_011C1C80;
 #endif
-            s->chara[n].x70 = c->en_first_status;
-            s->chara[n].x74 = c->eye_y;
-            s->chara[n].x78 = c->center_y;
-            s->chara[n].x7C = c->spd;
-            s->chara[n].x80 = c->spd_org;
-            s->chara[n].x84 = c->spd_y;
-            s->chara[n].x88 = c->spd_roty;
-            s->chara[n].x8C = c->battle.hp;
-            s->chara[n].x90 = c->battle.hp_max;
-            s->chara[n].x94 = c->battle.hp_rate;
-            s->chara[n].x98 = c->battle.status;
+            s->chara[n].en_first_status = c->en_first_status;
+            s->chara[n].eye_y = c->eye_y;
+            s->chara[n].center_y = c->center_y;
+            s->chara[n].spd = c->spd;
+            s->chara[n].spd_org = c->spd_org;
+            s->chara[n].spd_y = c->spd_y;
+            s->chara[n].spd_roty = c->spd_roty;
+            s->chara[n].battle_hp = c->battle.hp;
+            s->chara[n].battle_hp_max = c->battle.hp_max;
+            s->chara[n].battle_hp_rate = c->battle.hp_rate;
+            s->chara[n].battle_status = c->battle.status;
             n++;
             break;
         }

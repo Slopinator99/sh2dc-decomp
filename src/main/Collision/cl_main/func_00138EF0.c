@@ -21,10 +21,10 @@ void clCheckHitSwordWeapon(ClHit *out, int chr, void *a0, void *b0, void *a1, vo
         vuAdd(b, b, t);
         clCheckHitSwordVector(out, chr, a, b);
         if (D_01236254 >= 3) {
-            if (out->x0 == 3) {
+            if (out->kind == 3) {
                 break;
             }
-        } else if (out->x0 != 0) {
+        } else if (out->kind != 0) {
             break;
         }
     }

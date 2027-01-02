@@ -9,21 +9,21 @@
 typedef int u128 __attribute__((mode(TI)));
 /* a character in the collision checks: two columns, its movement and how it reacts */
 typedef struct {
-    _CL_HITPOLY_COLUMN x0;
-    _CL_HITPOLY_COLUMN x30;
-    SubCharacter *x60;
+    _CL_HITPOLY_COLUMN col;
+    _CL_HITPOLY_COLUMN wcol;
+    SubCharacter *sc;
     s8 p64[0xC];
-    f32 x70[4];
-    f32 x80[4];
-    f32 x90[4];
-    f32 xA0[4];
-    f32 xB0;
-    s32 xB4;
+    f32 opos[4];
+    f32 pos[4];
+    f32 mvec[4];
+    f32 wallcv[4];
+    f32 mang;
+    s32 wflg;
     s8 pB8[8];
-    f32 xC0[4];
-    s16 xD0;
-    s16 xD2;
-    void *xD4;
+    f32 ccvec[4];
+    s16 movflg;
+    s16 batflg;
+    void *heightfunc;
     s8 pD8[8];
 } Hit;
 
@@ -39,35 +39,35 @@ void clSetCharaHitColumn(_CL_HITPOLY_COLUMN *a, _CL_HITPOLY_COLUMN *b, SubCharac
     VuVec move;
 
     if (a->p[1][3] == 0.0f) {
-        HIT.xD0 = 0;
+        HIT.movflg = 0;
     } else {
-        HIT.xD0 = 1;
+        HIT.movflg = 1;
     }
     if (b->p[1][3] == 0.0f) {
-        HIT.xD2 = 0;
+        HIT.batflg = 0;
     } else {
-        HIT.xD2 = 1;
+        HIT.batflg = 1;
     }
-    func_002984B8(&HIT.x0, a, sizeof(_CL_HITPOLY_COLUMN));
-    func_002984B8(&HIT.x30, b, sizeof(_CL_HITPOLY_COLUMN));
+    func_002984B8(&HIT.col, a, sizeof(_CL_HITPOLY_COLUMN));
+    func_002984B8(&HIT.wcol, b, sizeof(_CL_HITPOLY_COLUMN));
     vuSub(move, &chara->pos.x, &chara->b_pos.x);
-    vuSub(HIT.x80, (f32 *)&a->p, move);
-    vuSub((f32 *)&HIT.x0.p, (f32 *)&a->p, move);
-    vuCopy(HIT.x70, (f32 *)&a->p);
-    HIT.x60 = chara;
-    vuSub(HIT.x90, &chara->pos.x, &chara->b_pos.x);
-    if (HIT.x90[0] == 0.0f && HIT.x90[2] == 0.0f) {
-        HIT.xB0 = 3.4028235e38f;
+    vuSub(HIT.pos, (f32 *)&a->p, move);
+    vuSub((f32 *)&HIT.col.p, (f32 *)&a->p, move);
+    vuCopy(HIT.opos, (f32 *)&a->p);
+    HIT.sc = chara;
+    vuSub(HIT.mvec, &chara->pos.x, &chara->b_pos.x);
+    if (HIT.mvec[0] == 0.0f && HIT.mvec[2] == 0.0f) {
+        HIT.mang = 3.4028235e38f;
     } else {
-        HIT.xB0 = shAtan2(HIT.x90[0], HIT.x90[2]);
+        HIT.mang = shAtan2(HIT.mvec[0], HIT.mvec[2]);
     }
-    *(u128 *)HIT.xC0 = 0;
+    *(u128 *)HIT.ccvec = 0;
     if (func == 0) {
-        HIT.xD4 = clCollectCharaHeightNormal;
+        HIT.heightfunc = clCollectCharaHeightNormal;
     } else {
-        HIT.xD4 = func;
+        HIT.heightfunc = func;
     }
-    *(u128 *)HIT.xA0 = 0;
-    HIT.xB4 = 0;
+    *(u128 *)HIT.wallcv = 0;
+    HIT.wflg = 0;
     D_004CA0C0[D_004CA0C8]++;
 }

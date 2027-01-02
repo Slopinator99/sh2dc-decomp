@@ -40,18 +40,18 @@ void ChizuConnectArrowDraw(void) {
 
     PictureLoadImage(&D_01137CC0, 4, -1, -1);
     shQzero(&pic, 0x44);
-    pic.tex = (s32)&D_01137CC0;
-    pic.x4 = -1;
-    pic.x8 = -1;
-    pic.flags |= 1;
-    pic.x40 = 5;
+    pic.ap = (s32)&D_01137CC0;
+    pic.tex = -1;
+    pic.clut = -1;
+    pic.status |= 1;
+    pic.otp = 5;
     pic.a = (chz_mrk_dat_hotel_gbb > 0.5f) ? 0 : (u8)(0x80 - fpToInt(256.0f * chz_mrk_dat_hotel_gbb));
-    pic.x30 = 0;
-    pic.x31 = 1;
-    pic.x32 = 0;
-    pic.x33 = 1;
-    pic.x34 = 0x80;
-    pic.flags |= 0x20;
+    pic.alpha_a = 0;
+    pic.alpha_b = 1;
+    pic.alpha_c = 0;
+    pic.alpha_d = 1;
+    pic.alpha_fix = 0x80;
+    pic.status |= 0x20;
     for (i = 0; i < 4; i++) {
         switch (i) {
         default:
@@ -93,12 +93,12 @@ void ChizuConnectArrowDraw(void) {
             pic.pos[0][1] = vuFtoi4(y);
             pic.pos[1][0] = vuFtoi4(x2);
             pic.pos[1][1] = vuFtoi4(y2);
-            pic.flags |= 2;
-            pic.u0 = D_00369160[i].u0 * 0x10;
-            pic.v0 = D_00369160[i].v0 * 0x10;
-            pic.u1 = D_00369160[i].u1 * 0x10;
-            pic.v1 = D_00369160[i].v1 * 0x10;
-            pic.flags |= 4;
+            pic.status |= 2;
+            pic.us0 = D_00369160[i].u0 * 0x10;
+            pic.vt0 = D_00369160[i].v0 * 0x10;
+            pic.us1 = D_00369160[i].u1 * 0x10;
+            pic.vt1 = D_00369160[i].v1 * 0x10;
+            pic.status |= 4;
             PictureDraw(&pic);
         }
     }

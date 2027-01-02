@@ -75,17 +75,17 @@ void shBattleAttackByHumanGunshotTypeB(SubCharacter *arg0, u16 arg1) {
                 sp70[1] = temp_f20_2 * shCosF(temp_f22);
                 sceVu0ApplyMatrix(sp70, spF0, sp70);
                 temp_v0 = (arg1 & 0xFFFF) * 0x24;
-                sp130.x10[0] = sp90[0] + (sp70[0] * *(f32 *)((s8 *)&D_003C136C + temp_v0));
-                sp130.x10[1] = sp90[1] + (sp70[1] * *(f32 *)((s8 *)&D_003C136C + temp_v0));
-                sp130.x10[2] = sp90[2] + (sp70[2] * *(f32 *)((s8 *)&D_003C136C + temp_v0));
-                sp130.x10[3] = 1.0f;
-                sp130.x20[0] = sp90[0] + (sp70[0] * *(f32 *)((s8 *)&D_003C1370 + temp_v0));
-                sp130.x20[1] = sp90[1] + (sp70[1] * *(f32 *)((s8 *)&D_003C1370 + temp_v0));
-                sp130.x20[2] = sp90[2] + (sp70[2] * *(f32 *)((s8 *)&D_003C1370 + temp_v0));
-                sp130.x20[3] = 1.0f;
-                sp130.x2 = (s16)arg1 + 0x100;
-                sp130.x0 = *(u16 *)((s8 *)&D_003C1362 + temp_v0);
-                sp130.x4 = arg0;
+                sp130.svs[0] = sp90[0] + (sp70[0] * *(f32 *)((s8 *)&D_003C136C + temp_v0));
+                sp130.svs[1] = sp90[1] + (sp70[1] * *(f32 *)((s8 *)&D_003C136C + temp_v0));
+                sp130.svs[2] = sp90[2] + (sp70[2] * *(f32 *)((s8 *)&D_003C136C + temp_v0));
+                sp130.svs[3] = 1.0f;
+                sp130.sve[0] = sp90[0] + (sp70[0] * *(f32 *)((s8 *)&D_003C1370 + temp_v0));
+                sp130.sve[1] = sp90[1] + (sp70[1] * *(f32 *)((s8 *)&D_003C1370 + temp_v0));
+                sp130.sve[2] = sp90[2] + (sp70[2] * *(f32 *)((s8 *)&D_003C1370 + temp_v0));
+                sp130.sve[3] = 1.0f;
+                sp130.btlid = (s16)arg1 + 0x100;
+                sp130.kind = *(u16 *)((s8 *)&D_003C1362 + temp_v0);
+                sp130.sc = arg0;
                 clBattleAddQue(&sp130);
             }
             arg0->battle.atk_result = 1;

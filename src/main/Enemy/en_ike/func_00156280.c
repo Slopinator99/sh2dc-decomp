@@ -73,7 +73,7 @@ void enIKECtrlChase(En *dp) {
     }
     if (enSetPath(dp, enGetPlayerPos(dp), SPOS)) {
         res = &D_0058B2F0;
-        if (enGetPlayerDistance(dp) < V2001(2000.0f, 1000.0f) && res->x0 == 3 && enTransID((*(Ob * *)&res->x10[0])->kind) == 7 && (*(Ob * *)&res->x10[0])->x164 <= 0.0f) {
+        if (enGetPlayerDistance(dp) < V2001(2000.0f, 1000.0f) && res->kind == 3 && enTransID((*(Ob * *)&res->cp[0])->kind) == 7 && (*(Ob * *)&res->cp[0])->x164 <= 0.0f) {
             ST(4, 0)
             V2001(return;, asm { nop })
         }

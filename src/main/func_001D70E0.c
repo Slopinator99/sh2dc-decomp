@@ -53,11 +53,11 @@ void mapEventDrawPicture(void) {
 
     PictureLoadImage(D_011444C0, 2, -1, -1);
     shQzero(&pic, 0x44);
-    pic.tex = D_011444C0;
-    pic.x4 = -1;
-    pic.x8 = -1;
-    pic.flags |= 1;
-    pic.x40 = 3;
+    pic.ap = D_011444C0;
+    pic.tex = -1;
+    pic.clut = -1;
+    pic.status |= 1;
+    pic.otp = 3;
     list[0] = &D_00368DD0[D_011800E0];
     list[1] = 0;
     al = D_00369210[D_01180120];
@@ -66,21 +66,21 @@ void mapEventDrawPicture(void) {
         if ((m != 0) && (m->first != 0)) {
             for (j = 1; j < (m->end - m->first); j++) {
                 pic.a = 0x80;
-                pic.x30 = 0;
-                pic.x31 = 1;
-                pic.x32 = 0;
-                pic.x33 = 1;
-                pic.x34 = 0x80;
-                pic.flags |= 0x20;
+                pic.alpha_a = 0;
+                pic.alpha_b = 1;
+                pic.alpha_c = 0;
+                pic.alpha_d = 1;
+                pic.alpha_fix = 0x80;
+                pic.status |= 0x20;
                 for (k = 0; k < D_003691A0[D_01180120]; k++) {
                     if ((j - 1) == al[k].no) {
                         pic.a = al[k].alpha;
-                        pic.x30 = 0;
-                        pic.x31 = 1;
-                        pic.x32 = 0;
-                        pic.x33 = 1;
-                        pic.x34 = 0x80;
-                        pic.flags |= 0x20;
+                        pic.alpha_a = 0;
+                        pic.alpha_b = 1;
+                        pic.alpha_c = 0;
+                        pic.alpha_d = 1;
+                        pic.alpha_fix = 0x80;
+                        pic.status |= 0x20;
                         k = -1;
                         break;
                     }
@@ -99,12 +99,12 @@ void mapEventDrawPicture(void) {
                     pic.pos[0][1] = vuFtoi4(y);
                     pic.pos[1][0] = vuFtoi4(x2);
                     pic.pos[1][1] = vuFtoi4(y2);
-                    pic.flags |= 2;
-                    pic.u0 = r->u0 * 0x10;
-                    pic.v0 = r->v0 * 0x10;
-                    pic.u1 = r->u1 * 0x10;
-                    pic.v1 = r->v1 * 0x10;
-                    pic.flags |= 4;
+                    pic.status |= 2;
+                    pic.us0 = r->u0 * 0x10;
+                    pic.vt0 = r->v0 * 0x10;
+                    pic.us1 = r->u1 * 0x10;
+                    pic.vt1 = r->v1 * 0x10;
+                    pic.status |= 4;
                     PictureDraw(&pic);
                 }
             }

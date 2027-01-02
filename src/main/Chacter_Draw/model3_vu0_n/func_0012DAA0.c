@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern ModelScratch *D_0046FE80;
-typedef struct { s8 p0[0x60]; s32 x60[4]; u64 x70; s8 p78[0x8]; u128 x80; u64 x90; s8 p98[0x8]; u128 xA0; u64 xB0; s8 pB8[0x8]; u128 xC0; s8 pD0[0x10]; s32 xE0; s8 pE4[0x1C]; u64 x100; s8 p108[0x8]; u64 x110; s8 p118[0x8]; u128 x120; u128 x130; QuadFloatInt x140; u128 x150; u128 x160; QuadFloatInt x170; u128 x180; u128 x190; QuadFloatInt x1A0; s8 p1B0[0x0]; } Tn;
+typedef struct { s8 p0[0x60]; s32 spec_rgba[4]; u64 spec_st0; s8 p78[0x8]; u128 spec_xyz0; u64 spec_st1; s8 p98[0x8]; u128 spec_xyz1; u64 spec_st2; s8 pB8[0x8]; u128 spec_xyz2; s8 pD0[0x10]; s32 fogcol; s8 pE4[0x1C]; u64 tex0; s8 p108[0x8]; u64 clamp; s8 p118[0x8]; u128 st0; u128 rgba0; QuadFloatInt xyz0; u128 st1; u128 rgba1; QuadFloatInt xyz1; u128 st2; u128 rgba2; QuadFloatInt xyz2; s8 p1B0[0x0]; } Tn;
 extern s8 *D_002D28F0; extern ModelHead *D_00451860; extern s32 D_0045186C, D_00452560;
 ModelDma *sceDmaGetChan(s32); f32 *LightReflectionColor(void); void *charaDrawModelByKind(s32); s32 sceDmaSync(ModelDma *, s32, s32); void ktVif1Ot2AppendFake(void *, s32, void *, Tn *); void sceDmaSendN(ModelDma *, void *, s32);
 static inline u128 pminw(register u128 a, register u128 b) {
@@ -40,25 +40,25 @@ void SortTriangleSpecularNormal(void *ot, ModelPart *part) {
     spr = sceDmaGetChan(8);
     base = (Tn *)(D_002D28F0 + 0xC80);
     page = 0;
-    text_pos_indices = (u16 *)((s8 *)part + part->x38);
+    text_pos_indices = (u16 *)((s8 *)part + part->text_pos_indices_offset);
     text_pos_index = text_pos_indices[0];
     texture_params = D_0046FE80->tex;
     texture_param = &texture_params[text_pos_index];
-    text_pos_param = (u64 *)((s8 *)part + part->x3C);
+    text_pos_param = (u64 *)((s8 *)part + part->texture_params_offset);
     col = LightReflectionColor();
     hdr = D_00451860;
-    strip = (u32 *)&((u128 *)hdr)[hdr->x18];
-    strip_end = (u32 *)&((u128 *)hdr)[hdr->x1C];
+    strip = (u32 *)&((u128 *)hdr)[hdr->strip_top_offset];
+    strip_end = (u32 *)&((u128 *)hdr)[hdr->strip_end_offset];
     strip_length = strip_end - strip;
     n0 = 0;
     n1 = 0;
-    base[0].x60[0] = base[1].x60[0] = part->x80[0] * col[0];
-    base[0].x60[1] = base[1].x60[1] = part->x80[1] * col[1];
-    base[0].x60[2] = base[1].x60[2] = part->x80[2] * col[2];
-    base[0].x60[3] = base[1].x60[3] = 0x80;
-    base[0].xE0 = base[1].xE0 = D_0045186C;
-    base[0].x100 = base[1].x100 = *texture_param;
-    base[0].x110 = base[1].x110 = *text_pos_param;
+    base[0].spec_rgba[0] = base[1].spec_rgba[0] = part->specular[0] * col[0];
+    base[0].spec_rgba[1] = base[1].spec_rgba[1] = part->specular[1] * col[1];
+    base[0].spec_rgba[2] = base[1].spec_rgba[2] = part->specular[2] * col[2];
+    base[0].spec_rgba[3] = base[1].spec_rgba[3] = 0x80;
+    base[0].fogcol = base[1].fogcol = D_0045186C;
+    base[0].tex0 = base[1].tex0 = *texture_param;
+    base[0].clamp = base[1].clamp = *text_pos_param;
     for (i = 0; i < strip_length; i++) {
         n = strip[i];
         n_ = n & 0x3FF;
@@ -70,23 +70,23 @@ void SortTriangleSpecularNormal(void *ot, ModelPart *part) {
             }
             page ^= 1;
             pk = &base[page];
-            pk->x70 = n0->x10;
-            pk->x80 = n0->x0;
-            pk->x120 = n0->x30.q;
-            pk->x130 = n0->x20;
-            pk->x140.q = n0->x0;
-            pk->x90 = n1->x10;
-            pk->xA0 = n1->x0;
-            pk->x150 = n1->x30.q;
-            pk->x160 = n1->x20;
-            pk->x170.q = n1->x0;
-            pk->xB0 = n2->x10;
-            pk->xC0 = n2->x0;
-            pk->x180 = n2->x30.q;
-            pk->x190 = n2->x20;
-            pk->x1A0.q = n2->x0;
-            min.q = pminw(pk->x140.q, pk->x170.q);
-            min.q = pminw(min.q, pk->x1A0.q);
+            pk->spec_st0 = n0->spec_st;
+            pk->spec_xyz0 = n0->xyz;
+            pk->st0 = n0->st.q;
+            pk->rgba0 = n0->rgba;
+            pk->xyz0.q = n0->xyz;
+            pk->spec_st1 = n1->spec_st;
+            pk->spec_xyz1 = n1->xyz;
+            pk->st1 = n1->st.q;
+            pk->rgba1 = n1->rgba;
+            pk->xyz1.q = n1->xyz;
+            pk->spec_st2 = n2->spec_st;
+            pk->spec_xyz2 = n2->xyz;
+            pk->st2 = n2->st.q;
+            pk->rgba2 = n2->rgba;
+            pk->xyz2.q = n2->xyz;
+            min.q = pminw(pk->xyz0.q, pk->xyz1.q);
+            min.q = pminw(min.q, pk->xyz2.q);
             z = min.w[2] >> 8;
             if (z < 0 || z > 0xFFF) {
                 D_00452560++;
@@ -94,7 +94,7 @@ void SortTriangleSpecularNormal(void *ot, ModelPart *part) {
                 while (sceDmaSync(spr, 0, 0)) {
                 }
                 ktVif1Ot2AppendFake(ot, z, pp, pk);
-                spr->x80 = pk;
+                spr->sadr = pk;
                 sceDmaSendN(spr, pp, 0x1B);
             }
         }

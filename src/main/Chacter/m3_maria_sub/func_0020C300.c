@@ -4,7 +4,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { SubCharacter *scp; s8 p4[0x5C]; f32 x60[4]; f32 root[12][4]; s8 p130[6]; u8 x136, x137; s8 p138[0x224]; f32 x35C; s8 p360[0x18]; f32 x378; s8 p37C[0x17]; u8 x393; s8 p394[0xEC]; f32 x480; } Maria;
+typedef struct { SubCharacter *scp; s8 p4[0x5C]; f32 tgt_pos[4]; f32 root[12][4]; s8 p130[6]; u8 root_lost, x137; s8 p138[0x224]; f32 dist_to_root; s8 p360[0x18]; f32 look_check_time; s8 p37C[0x17]; u8 look_jms; s8 p394[0xEC]; f32 x480; } Maria;
 extern Maria pmaria_sub_status_flag; extern SubCharacter *D_003FF780; extern s32 D_003FF8B4;
 s32 MariaCheckJamesLook(f32 *, f32 *); s32 mariaIsSeenByPlayer(f32 *, f32 *); s32 mariaSeesPlayer(f32 *, f32 *); s32 MariaCheckLook2(f32 *, f32 *);
 static inline f32 dist3(register f32 *b, register f32 *a) {
@@ -63,10 +63,10 @@ void MariaSetStraightRoot(SubCharacter *p) {
         break;
     }
     if (sp1[0] != ep0[0] || sp1[1] != ep0[1] || sp1[2] != ep0[2]) {
-        pmaria_sub_status_flag.x378 += pmaria_sub_status_flag.x480;
+        pmaria_sub_status_flag.look_check_time += pmaria_sub_status_flag.x480;
     }
     r = MariaCheckJamesLook(pmaria_sub_status_flag.root[0], sp1);
-    if (pmaria_sub_status_flag.x378 >= 0.5f || r == 0) {
+    if (pmaria_sub_status_flag.look_check_time >= 0.5f || r == 0) {
         for (i = 11; i > 0; i--) {
             cpv(pmaria_sub_status_flag.root[i - 1], pmaria_sub_status_flag.root[i]);
         }
@@ -75,30 +75,30 @@ void MariaSetStraightRoot(SubCharacter *p) {
         } else {
             cpv(sp1, pmaria_sub_status_flag.root[0]);
         }
-        if (pmaria_sub_status_flag.x378 >= 0.5f) {
-            pmaria_sub_status_flag.x378 -= 0.5f;
+        if (pmaria_sub_status_flag.look_check_time >= 0.5f) {
+            pmaria_sub_status_flag.look_check_time -= 0.5f;
         } else {
-            pmaria_sub_status_flag.x378 = 0.0f;
+            pmaria_sub_status_flag.look_check_time = 0.0f;
         }
     }
     switch (D_003FF8B4) {
     case 0x29:
     case 0x47:
     case 0x48:
-        pmaria_sub_status_flag.x393 = MariaCheckJamesLook(sp0, sp1) && mariaIsSeenByPlayer(sp1, sp0);
+        pmaria_sub_status_flag.look_jms = MariaCheckJamesLook(sp0, sp1) && mariaIsSeenByPlayer(sp1, sp0);
         break;
     default:
-        pmaria_sub_status_flag.x393 = MariaCheckJamesLook(sp0, sp1);
+        pmaria_sub_status_flag.look_jms = MariaCheckJamesLook(sp0, sp1);
         break;
     }
-    if (pmaria_sub_status_flag.x393) {
-        if (pmaria_sub_status_flag.x136) {
-            pmaria_sub_status_flag.x136 = 0;
+    if (pmaria_sub_status_flag.look_jms) {
+        if (pmaria_sub_status_flag.root_lost) {
+            pmaria_sub_status_flag.root_lost = 0;
             for (i = 0; i < 12; i++) {
                 cpv(sp1, pmaria_sub_status_flag.root[i]);
             }
         }
-        cpv(sp1, pmaria_sub_status_flag.x60);
+        cpv(sp1, pmaria_sub_status_flag.tgt_pos);
     } else {
         switch (D_003FF8B4) {
         case 0x29:
@@ -121,14 +121,14 @@ void MariaSetStraightRoot(SubCharacter *p) {
             break;
         }
         if (i == 12) {
-            pmaria_sub_status_flag.x136 = 1;
+            pmaria_sub_status_flag.root_lost = 1;
             i--;
         }
-        pmaria_sub_status_flag.x35C = dist3((f32 *)(ShVec4 *)&p->pos, pmaria_sub_status_flag.root[i]);
-        if (pmaria_sub_status_flag.x35C < 150.0f) {
+        pmaria_sub_status_flag.dist_to_root = dist3((f32 *)(ShVec4 *)&p->pos, pmaria_sub_status_flag.root[i]);
+        if (pmaria_sub_status_flag.dist_to_root < 150.0f) {
             cpv(pmaria_sub_status_flag.root[i], (f32 *)(ShVec4 *)&pmaria_sub_status_flag.scp->pos);
             pmaria_sub_status_flag.x137 = 1;
         }
-        cpv(pmaria_sub_status_flag.root[i], pmaria_sub_status_flag.x60);
+        cpv(pmaria_sub_status_flag.root[i], pmaria_sub_status_flag.tgt_pos);
     }
 }

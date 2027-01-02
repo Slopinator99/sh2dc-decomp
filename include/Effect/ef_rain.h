@@ -14,16 +14,16 @@ struct _EF_RAINDROP_DATA {
     /* 0x00 */ int life;
     /* 0x04 */ int pad[2];
     /* 0x0C */ float p[15][4];
-    int xFC;
+    int pad_FC;
     /* 0x100 */ float v[4][4];
 }; /* 0x140 */
 
 struct _EF_EF_RAINDROP_TASK {
     /* 0x00 */ _shTskEXECUTE exe;
-    int x14[3];
+    int pad_14[3];
     /* 0x20 */ _EF_RAINDROP_DATA data;
     /* 0x160 */ unsigned char freemem[108];
-    int x1CC;
+    int pad_1CC;
 }; /* 0x1D0 */
 
 struct _EF_RAIN_LINE {

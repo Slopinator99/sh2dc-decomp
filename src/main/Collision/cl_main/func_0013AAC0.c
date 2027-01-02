@@ -26,12 +26,12 @@ void clCheckHitThrustGunVectorCharacter(float *a, float *b, float best, int chr)
 
     t = D_004CA0C8 != 0 ? 0 : 1;
     for (i = 0; i < D_004CA0C0[t]; i++) {
-        if ((chr != D_004C68C0[t][i].x60) && (D_004C68C0[t][i].xD2 != 0) && (clCheckSubLineToColumnPlus(&work, a, b, D_004C68C0[t][i].x40) != 0)) {
-            vuDistSq(&dist, a, work.x10);
+        if ((chr != D_004C68C0[t][i].sc) && (D_004C68C0[t][i].batflg != 0) && (clCheckSubLineToColumnPlus(&work, a, b, D_004C68C0[t][i].wcol_p0) != 0)) {
+            vuDistSq(&dist, a, work.cp);
             if (dist < best) {
                 D_004C4910[D_004C5910].kind = 3;
-                vuCopy(D_004C4910[D_004C5910].hobj_chara_cp, work.x10);
-                D_004C4910[D_004C5910].hobj_chara_sc = D_004C68C0[t][i].x60;
+                vuCopy(D_004C4910[D_004C5910].hobj_chara_cp, work.cp);
+                D_004C4910[D_004C5910].hobj_chara_sc = D_004C68C0[t][i].sc;
                 D_004C5910++;
             }
         }

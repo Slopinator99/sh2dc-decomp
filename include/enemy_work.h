@@ -51,14 +51,14 @@ struct EnLOCAL_DATA {
     /* 0x0A */ unsigned char anim_loop;
     /* 0x0B */ char x0B;
     /* 0x0C */ short anim_s;
-    /* 0x0E */ short x0E;
+    /* 0x0E */ short pad_0E;
     /* 0x10 */ unsigned int flag;
     /* 0x14 */ int anim_n; /* -1: the animation has ended */
     /* 0x18 */ int anim_step;
     /* 0x1C */ int x1C;
     /* 0x20 */ SubCharacter *scp;
     /* 0x24 */ EnPATH_DATA path;
-    int x34[3];
+    int pad_34[3];
     /* 0x40 */ float vec[4];
     /* 0x50 */ float endurance;
     /* 0x54 */ float endurance_max;
@@ -85,7 +85,7 @@ struct EnLOCAL_DATA {
     /* 0xA8 */ int sound_wait;
     /* 0xAC */ int xAC;
     /* 0xB0 */ int randseed;
-    int xB4[3];
+    int pad_B4[3];
     /* 0xC0 */ union {
         EnSCU_DATA scu; EnMKN_DATA mkn; EnTYU_DATA tyu; EnRED_DATA red; EnONI_DATA oni; EnNSE_DATA nse; EnIKE_DATA ike;
         EnPAP_DATA pap; EnEDB_DATA edb; EnARM_DATA arm; EnBOS_DATA bos; EnNIK_DATA nik; EnINS_DATA ins;

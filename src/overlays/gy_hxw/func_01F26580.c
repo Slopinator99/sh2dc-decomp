@@ -4,8 +4,8 @@
 #include "sh_vu_inline.h"
 #include "sh_picture.h"
 
-#define SET_TEX(p, t) (p).tex = (t); (p).x4 = -1; (p).x8 = -1; (p).flags |= 1
-#define SET_ALPHA(p, n) (p).a = (n); (p).x30 = 0; (p).x31 = 1; (p).x32 = 0; (p).x33 = 1; (p).x34 = 0x80; (p).flags |= 0x20
+#define SET_TEX(p, t) (p).ap = (t); (p).tex = -1; (p).clut = -1; (p).status |= 1
+#define SET_ALPHA(p, n) (p).a = (n); (p).alpha_a = 0; (p).alpha_b = 1; (p).alpha_c = 0; (p).alpha_d = 1; (p).alpha_fix = 0x80; (p).status |= 0x20
 void shQzero(void *, s32);
 void EvSubPictureStart(void);
 void evDrawCursorFade(void);
@@ -33,16 +33,16 @@ void func_01F26580(void) {
 
     EvSubPictureStart();
     shQzero(&p, sizeof(p));
-    p.x40 = 0;
+    p.otp = 0;
     p.r = 0;
     p.g = 0;
     p.b = 0;
-    p.flags |= 0x10;
+    p.status |= 0x10;
     PictureDraw(&p);
     shQzero(&p, sizeof(p));
     PictureLoadImage(D_01F279B0, 0, -1, -1);
     SET_TEX(p, D_01F279B0);
-    p.x40 = 2;
+    p.otp = 2;
     SET_ALPHA(p, 0x60);
     for (i = 0; i < 4; i++) {
         if (i != 0) {
@@ -58,12 +58,12 @@ void func_01F26580(void) {
         p.pos[0][1] = vuFtoi4(y - size);
         p.pos[1][0] = vuFtoi4(x + size);
         p.pos[1][1] = vuFtoi4(y + size);
-        p.flags |= 2;
-        p.u0 = keep(D_01F27870[i].u0);
-        p.v0 = keep(D_01F27870[i].v0);
-        p.u1 = keep(D_01F27870[i].u1);
-        p.v1 = keep(D_01F27870[i].v1);
-        p.flags |= 8;
+        p.status |= 2;
+        p.us0 = keep(D_01F27870[i].u0);
+        p.vt0 = keep(D_01F27870[i].v0);
+        p.us1 = keep(D_01F27870[i].u1);
+        p.vt1 = keep(D_01F27870[i].v1);
+        p.status |= 8;
         PictureDraw(&p);
     }
     evDrawCursorFade();

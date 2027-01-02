@@ -19,7 +19,7 @@ struct Descriptor_Post_Infomeation {
     /* 0x38 */ unsigned int Int_Argument[2];
     /* 0x40 */ unsigned int Step;
     /* 0x44 */ unsigned int hInstance[2];
-    int x4C;
+    int pad_4C;
 }; /* 0x50 */
 
 struct HH_Object_Fire_Phenomenon_00 {

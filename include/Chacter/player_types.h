@@ -6,36 +6,36 @@
 
 typedef struct {
     s8 p[0x71];
-    u8 st;
+    u8 lower_now;
     s8 p72[7];
-    u8 st2;
+    u8 lower_prev;
     s8 p7A[0xA];
-    s32 f84;
-    s32 p88;
-    s32 f8C;
+    s32 lower_st_flg;
+    s32 u_anime_st_flg;
+    s32 l_anime_st_flg;
     s8 p90[0x498];
-    s8 b528;
+    s8 running;
 } PlayerLower;
 
 typedef struct {
     u8 p0[0x70];
-    u8 x70, x71;
+    u8 upper_now, lower_now;
     u8 p72[0xE];
-    u32 x80;
-    u32 x84;
-    u32 x88;
-    u32 x8C;
+    u32 upper_st_flg;
+    u32 lower_st_flg;
+    u32 u_anime_st_flg;
+    u32 l_anime_st_flg;
     u8 p90[0x4E4 - 0x90];
-    s32 x4E4;
+    s32 target;
     u8 p4E8[0x3F];
-    u8 x527;
+    u8 lock_on;
     u8 p528[4];
-    u8 x52C;
+    u8 weapon;
 } PlayerUpper;
 
 typedef struct {
     u8 p[6];
-    u8 x6;
+    u8 hold;
 } PlayerKeys;
 
 #endif

@@ -58,23 +58,23 @@ void clCheckBg2Chara(s32 n) {
     clCheckHitDynamicWallCollision(&CHARA, &hits);
     s = clGetHitSectListMOVE(CHARA.x10);
     list = s;
-    if (s->x0 != 0) {
-        for (; s->x0 != 0; s++) {
-            b = s->x0;
-            items = CL_PLANES(b, x164);
-            cells = CL_LIST(b, x60, s->x4);
+    if (s->base != 0) {
+        for (; s->base != 0; s++) {
+            b = s->base;
+            items = CL_PLANES(b, wldofs);
+            cells = CL_LIST(b, b1ofs, s->sect);
             clCheckHitWallCollision(&CHARA, &hits, items, cells);
         }
-        for (s = list; s->x0 != 0; s++) {
-            b = s->x0;
-            items = CL_PLANES(b, x16C);
-            cells = CL_LIST(b, xE0, s->x4);
+        for (s = list; s->base != 0; s++) {
+            b = s->base;
+            items = CL_PLANES(b, swdofs);
+            cells = CL_LIST(b, b3ofs, s->sect);
             clCheckHitWallCollision(&CHARA, &hits, items, cells);
         }
-        for (s = list; s->x0 != 0; s++) {
-            b = s->x0;
-            items = CL_PLANES(b, x170);
-            cells = CL_LIST(b, x120, s->x4);
+        for (s = list; s->base != 0; s++) {
+            b = s->base;
+            items = CL_PLANES(b, cldofs);
+            cells = CL_LIST(b, clofs, s->sect);
             clCheckColumn2ColumnHit(&CHARA, &hits, items, cells);
         }
     }
