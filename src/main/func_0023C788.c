@@ -1,41 +1,49 @@
+/* CC: ee-gcc -O2 -G0 */
 /* sd3dInterpolateGain: a name of ours, the original name is not known */
-asm void sd3dInterpolateGain(void) {
-    daddu $t1, $a0, $zero
-    lw $v0, 0xA8($t1)
-    lw $a2, 0xAC($t1)
-    lw $v1, 0xB0($t1)
-    lw $a0, 0xB4($t1)
-    lw $a1, 0xB8($t1)
-    lw $a3, 0xBC($t1)
-    pcpyld $v0, $v0, $v0
-    .word 0x1006001B /* beq $zero, $a2, .L0023C818 */
-    pcpyh $v0, $v0
-    pand $t0, $zero, $zero
-    .word 0x10E00002 /* beqz $a3, .L0023C7C0 */
-    srl $a2, $a2, 3
-    pnor $t0, $t0, $zero
-    lq $t2, 0x0($v1)
-    pmulth $t2, $t2, $v0
-    pmflo $t6
-    pmfhi $t7
-    psraw $t6, $t6, 14
-    psraw $t7, $t7, 14
-    pmtlo $t6
-    pmthi $t7
-    pmfhl.sh $t6
-    lq $t3, 0x0($a0)
-    lq $t4, 0x0($a1)
-    pand $t3, $t0, $t3
-    pand $t4, $t0, $t4
-    paddsh $t3, $t6, $t3
-    paddsh $t4, $t6, $t4
-    sq $t3, 0x0($a0)
-    sq $t4, 0x0($a1)
-    addi $a2, $a2, -0x1
-    addiu $a0, $a0, 0x10
-    addiu $a1, $a1, 0x10
-    .word 0x1406FFEB /* bne $zero, $a2, .L0023C7C0 */
-    addiu $v1, $v1, 0x10
-    jr $ra
-    nop
+void sd3dInterpolateGain(void *arg) {
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        ".set noat\n\t"
+        "lw $2, 0xA8(%0)\n\t"
+        "lw $6, 0xAC(%0)\n\t"
+        "lw $3, 0xB0(%0)\n\t"
+        "lw $4, 0xB4(%0)\n\t"
+        "lw $5, 0xB8(%0)\n\t"
+        "lw $7, 0xBC(%0)\n\t"
+        "pcpyld $2, $2, $2\n\t"
+        "beq $0, $6, L23C818\n\t"
+        "pcpyh $2, $2\n\t"
+        "pand $8, $0, $0\n\t"
+        "beqz $7, L23C7C0\n\t"
+        "srl $6, $6, 3\n\t"
+        "pnor $8, $8, $0\n\t"
+        "L23C7C0:\n\t"
+        "lq $10, 0x0($3)\n\t"
+        "pmulth $10, $10, $2\n\t"
+        "pmflo $14\n\t"
+        "pmfhi $15\n\t"
+        "psraw $14, $14, 14\n\t"
+        "psraw $15, $15, 14\n\t"
+        "pmtlo $14\n\t"
+        "pmthi $15\n\t"
+        "pmfhl.sh $14\n\t"
+        "lq $11, 0x0($4)\n\t"
+        "lq $12, 0x0($5)\n\t"
+        "pand $11, $8, $11\n\t"
+        "pand $12, $8, $12\n\t"
+        "paddsh $11, $14, $11\n\t"
+        "paddsh $12, $14, $12\n\t"
+        "sq $11, 0x0($4)\n\t"
+        "sq $12, 0x0($5)\n\t"
+        "addi $6, $6, -0x1\n\t"
+        "addiu $4, $4, 0x10\n\t"
+        "addiu $5, $5, 0x10\n\t"
+        "bne $0, $6, L23C7C0\n\t"
+        "addiu $3, $3, 0x10\n\t"
+        "L23C818:\n\t"
+        ".set at\n\t"
+        ".set reorder"
+        : 
+        : "r"(arg)
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$10", "$11", "$12", "$14", "$15");
 }

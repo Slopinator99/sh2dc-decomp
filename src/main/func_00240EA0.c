@@ -1,47 +1,47 @@
+/* CC: ee-gcc -O2 -G0 */
 /* sd3dCopyStereo: a name of ours, the original name is not known */
-asm void sd3dCopyStereo(void) {
-    addiu $sp, $sp, -0x50
-    daddu $v1, $a0, $zero
-    sd $s7, 0x40($sp)
-    daddu $v0, $a1, $zero
-    sd $s6, 0x30($sp)
-    sd $s3, 0x20($sp)
-    sd $s2, 0x10($sp)
-    sd $s1, 0x0($sp)
-    sra $v1, $v1, 8
-    lw $s1, 0x0($v0)
-    .word 0x10030095 /* beq $zero, $v1, .L00241120 */
-    lw $s2, 0x8($v0)
-    lw $s3, 0x4($v0)
-    sll $s2, $s2, 2
-    sll $s3, $s3, 2
-    add $t8, $s1, $s2
-    add $t9, $s1, $s3
-    addi $s7, $zero, 0x20
-    addi $s7, $s7, -0x1
-    lq $s6, 0x0($t8)
-    lq $s2, 0x200($t8)
-    psrah $s6, $s6, 1
-    psrah $s2, $s2, 1
-    sq $s6, 0x0($t8)
-    sq $s2, 0x200($t8)
-    .word 0x1417FFF8 /* bne $zero, $s7, .L00240EE8 */
-    addiu $t8, $t8, 0x10
-    subu $s1, $t8, $t9
-    addi $v1, $v1, -0x1
-    .word 0x06200005 /* bltz $s1, .L00240F2C */
-    lw $s2, 0xC($v0)
-    andi $s2, $s2, 0x1
-    .word 0x16400004 /* bnez $s2, .L00240F34 */
-    nop
-    lw $t8, 0x0($v0)
-    .word 0x1403FFED /* bne $zero, $v1, .L00240EE4 */
-    addiu $t8, $t8, 0x200
-    ld $s7, 0x40($sp)
-    ld $s6, 0x30($sp)
-    ld $s3, 0x20($sp)
-    ld $s2, 0x10($sp)
-    ld $s1, 0x0($sp)
-    jr $ra
-    addiu $sp, $sp, 0x50
+/* Bug of the original: with a size below 0x100 the first branch leaves through the end of the next function, sd3dSumStereo, whose stack frame is larger
+   (both blocks use the same label). The branch is written as a word, since it leaves the function. */
+void sd3dCopyStereo(int size, void *ring) {
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        ".set noat\n\t"
+        "sra %0, %0, 8\n\t"
+        "lw $17, 0x0(%1)\n\t"
+        ".word 0x10030095\n\t"
+        "lw $18, 0x8(%1)\n\t"
+        "lw $19, 0x4(%1)\n\t"
+        "sll $18, $18, 2\n\t"
+        "sll $19, $19, 2\n\t"
+        "add $24, $17, $18\n\t"
+        "add $25, $17, $19\n\t"
+        "L240EE4:\n\t"
+        "addi $23, $0, 0x20\n\t"
+        "L240EE8:\n\t"
+        "addi $23, $23, -0x1\n\t"
+        "lq $22, 0x0($24)\n\t"
+        "lq $18, 0x200($24)\n\t"
+        "psrah $22, $22, 1\n\t"
+        "psrah $18, $18, 1\n\t"
+        "sq $22, 0x0($24)\n\t"
+        "sq $18, 0x200($24)\n\t"
+        "bne $0, $23, L240EE8\n\t"
+        "addiu $24, $24, 0x10\n\t"
+        "subu $17, $24, $25\n\t"
+        "addi %0, %0, -0x1\n\t"
+        "bltz $17, L240F2C\n\t"
+        "lw $18, 0xC(%1)\n\t"
+        "andi $18, $18, 0x1\n\t"
+        "bnez $18, L240F34\n\t"
+        "nop\n\t"
+        "lw $24, 0x0(%1)\n\t"
+        "L240F2C:\n\t"
+        "bne $0, %0, L240EE4\n\t"
+        "addiu $24, $24, 0x200\n\t"
+        "L240F34:\n\t"
+        ".set at\n\t"
+        ".set reorder"
+        : 
+        : "r"(size), "r"(ring)
+        : "$4", "$5", "$17", "$18", "$19", "$22", "$23", "$24", "$25");
 }

@@ -3920,3 +3920,15 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - What mwcc does around such blocks: a label inside an `asm` block switches instruction scheduling off for the whole function, so its delay slots stay
   empty; a block that calls a function with `jal` makes the compiler use `t0` and `f20` and up for its own temporary values; `or s0, p, zero` at the
   start of a block costs no instruction and puts `p` into that register.
+
+## The rest of the list: 36 of the 343 functions were C (2027-01-02)
+
+- After the 14 kernel functions and the first four game functions, 21 more turned out to be C and match in all seven versions: `fog_init_part_sub`,
+  `fog_part_newpos`, `fog_part_alp`, `fog_part_grid`, `fogMakePacket2`, five collision tests (`clCheckSub...`), six sound mixers (`sd3d...`) and the
+  five memory map helpers `tlbKernel...` (the first of them even has a compiled `switch`; one of its case values cannot be known and is marked).
+- In most of them the work is done in one assembler block, as in the original. Only the 14 + 5 kernel functions and `fogMoveParticle` are mainly C.
+  A port has to rewrite the blocks either way; what is gained is the real signature and fewer wrong claims in our list.
+- 304 functions stay assembly: 165 system calls, 12 newlib files, 2 empty ones, and 125 blocks of vector and sound code without any trace of a compiler.
+- **Bug of the original game:** `sd3dCopyStereo` leaves through the exit of the next function when its size is below 0x100, because both blocks use the
+  same label. The stack would be off by 0x30 bytes. A port should return instead.
+- Our quick comparison hid branch targets, so two functions first looked equal and were not; the link check caught it. Scores of 2 or 16 are not zero.

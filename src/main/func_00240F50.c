@@ -1,129 +1,130 @@
+/* CC: ee-gcc -O2 -G0 */
 /* sd3dSumStereo: a name of ours, the original name is not known */
-asm void sd3dSumStereo(void) {
-    addiu $sp, $sp, -0x80
-    sd $s7, 0x70($sp)
-    sd $s6, 0x60($sp)
-    sd $s5, 0x50($sp)
-    sd $s4, 0x40($sp)
-    sd $s3, 0x30($sp)
-    sd $s2, 0x20($sp)
-    sd $s1, 0x10($sp)
-    sd $s0, 0x0($sp)
-    sra $a0, $a0, 8
-    lw $s1, 0x0($t0)
-    .word 0x10040068 /* beq $zero, $a0, .L00241120 */
-    lw $s2, 0x8($t0)
-    lw $s3, 0x4($t0)
-    sll $s2, $s2, 2
-    sll $s3, $s3, 2
-    add $t8, $s1, $s2
-    add $t9, $s1, $s3
-    addi $t3, $a1, -0x670
-    addiu $v0, $zero, 0x1D1F
-    subu $s1, $t3, $a2
-    addiu $v1, $zero, 0x3A3D
-    .word 0x06210002 /* bgez $s1, .L00240FB4 */
-    pcpyld $v0, $v0, $v0
-    addu $t3, $s1, $a3
-    pcpyld $v1, $v1, $v1
-    pcpyh $v0, $v0
-    pcpyh $v1, $v1
-    addiu $a1, $zero, 0x14CD
-    addiu $t1, $zero, 0x299A
-    pcpyld $a1, $a1, $a1
-    pcpyld $t1, $t1, $t1
-    pcpyh $a1, $a1
-    pcpyh $t1, $t1
-    addi $s7, $zero, 0x20
-    subu $s1, $t3, $a3
-    .word 0x06200002 /* bltz $s1, .L00240FEC */
-    addi $t4, $t3, 0x10
-    addu $t3, $s1, $a2
-    subu $s1, $t4, $a3
-    .word 0x06200002 /* bltz $s1, .L00240FFC */
-    addi $t5, $t3, 0x20
-    addu $t4, $s1, $a2
-    subu $s1, $t5, $a3
-    .word 0x06200002 /* bltz $s1, .L0024100C */
-    addi $t6, $t3, 0xB0
-    addu $t5, $s1, $a2
-    subu $s1, $t6, $a3
-    .word 0x06200002 /* bltz $s1, .L0024101C */
-    addi $t7, $t3, 0xC0
-    addu $t6, $s1, $a2
-    subu $s1, $t7, $a3
-    .word 0x06200002 /* bltz $s1, .L0024102C */
-    addi $s0, $t3, 0xD0
-    addu $t7, $s1, $a2
-    subu $s1, $s0, $a3
-    .word 0x06200002 /* bltz $s1, .L0024103C */
-    mtsab $zero, 0x2
-    addu $s0, $s1, $a2
-    lq $s1, 0x0($t3)
-    lq $s2, 0x0($t4)
-    qfsrv $s3, $s2, $s1
-    lq $s4, 0x0($t7)
-    lq $s5, 0x0($s0)
-    pmulth $zero, $v0, $s3
-    mtsab $zero, 0x4
-    qfsrv $s3, $s2, $s1
-    lq $s1, 0x0($t5)
-    addi $s7, $s7, -0x1
-    pmaddh $zero, $v0, $s3
-    mtsab $zero, 0x8
-    qfsrv $s3, $s5, $s4
-    addi $t3, $t3, 0x10
-    pmaddh $zero, $t1, $s3
-    pmflo $s5
-    pmfhi $s6
-    mtsab $zero, 0xA
-    qfsrv $s2, $s1, $s2
-    psraw $s5, $s5, 11
-    psraw $s6, $s6, 11
-    lq $s3, 0x0($t6)
-    pmtlo $s5
-    pmthi $s6
-    pmfhl.sh $s5
-    mtsab $zero, 0x2
-    qfsrv $s4, $s4, $s3
-    pmulth $zero, $v1, $s2
-    pmaddh $zero, $a1, $s3
-    pmaddh $zero, $a1, $s4
-    pmflo $s1
-    pmfhi $s2
-    psraw $s1, $s1, 11
-    psraw $s2, $s2, 11
-    pmtlo $s1
-    pmthi $s2
-    pmfhl.sh $s1
-    lq $s6, 0x0($t8)
-    lq $s2, 0x200($t8)
-    psrah $s6, $s6, 1
-    psrah $s2, $s2, 1
-    paddsh $s6, $s5, $s6
-    paddsh $s2, $s1, $s2
-    sq $s6, 0x0($t8)
-    sq $s2, 0x200($t8)
-    .word 0x1417FFBA /* bne $zero, $s7, .L00240FDC */
-    addiu $t8, $t8, 0x10
-    subu $s1, $t8, $t9
-    addi $a0, $a0, -0x1
-    .word 0x06200005 /* bltz $s1, .L00241118 */
-    lw $s2, 0xC($t0)
-    andi $s2, $s2, 0x1
-    .word 0x16400004 /* bnez $s2, .L00241120 */
-    nop
-    lw $t8, 0x0($t0)
-    .word 0x1404FFAF /* bne $zero, $a0, .L00240FD8 */
-    addiu $t8, $t8, 0x200
-    ld $s7, 0x70($sp)
-    ld $s6, 0x60($sp)
-    ld $s5, 0x50($sp)
-    ld $s4, 0x40($sp)
-    ld $s3, 0x30($sp)
-    ld $s2, 0x20($sp)
-    ld $s1, 0x10($sp)
-    ld $s0, 0x0($sp)
-    jr $ra
-    addiu $sp, $sp, 0x80
+void sd3dSumStereo(int size, int a, int b, int c, void *ring) {
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        ".set noat\n\t"
+        "sra $4, $4, 8\n\t"
+        "lw $17, 0x0($8)\n\t"
+        "beq $0, $4, L241120\n\t"
+        "lw $18, 0x8($8)\n\t"
+        "lw $19, 0x4($8)\n\t"
+        "sll $18, $18, 2\n\t"
+        "sll $19, $19, 2\n\t"
+        "add $24, $17, $18\n\t"
+        "add $25, $17, $19\n\t"
+        "addi $11, $5, -0x670\n\t"
+        "addiu $2, $0, 0x1D1F\n\t"
+        "subu $17, $11, $6\n\t"
+        "addiu $3, $0, 0x3A3D\n\t"
+        "bgez $17, L240FB4\n\t"
+        "pcpyld $2, $2, $2\n\t"
+        "addu $11, $17, $7\n\t"
+        "L240FB4:\n\t"
+        "pcpyld $3, $3, $3\n\t"
+        "pcpyh $2, $2\n\t"
+        "pcpyh $3, $3\n\t"
+        "addiu $5, $0, 0x14CD\n\t"
+        "addiu $9, $0, 0x299A\n\t"
+        "pcpyld $5, $5, $5\n\t"
+        "pcpyld $9, $9, $9\n\t"
+        "pcpyh $5, $5\n\t"
+        "pcpyh $9, $9\n\t"
+        "L240FD8:\n\t"
+        "addi $23, $0, 0x20\n\t"
+        "L240FDC:\n\t"
+        "subu $17, $11, $7\n\t"
+        "bltz $17, L240FEC\n\t"
+        "addi $12, $11, 0x10\n\t"
+        "addu $11, $17, $6\n\t"
+        "L240FEC:\n\t"
+        "subu $17, $12, $7\n\t"
+        "bltz $17, L240FFC\n\t"
+        "addi $13, $11, 0x20\n\t"
+        "addu $12, $17, $6\n\t"
+        "L240FFC:\n\t"
+        "subu $17, $13, $7\n\t"
+        "bltz $17, L24100C\n\t"
+        "addi $14, $11, 0xB0\n\t"
+        "addu $13, $17, $6\n\t"
+        "L24100C:\n\t"
+        "subu $17, $14, $7\n\t"
+        "bltz $17, L24101C\n\t"
+        "addi $15, $11, 0xC0\n\t"
+        "addu $14, $17, $6\n\t"
+        "L24101C:\n\t"
+        "subu $17, $15, $7\n\t"
+        "bltz $17, L24102C\n\t"
+        "addi $16, $11, 0xD0\n\t"
+        "addu $15, $17, $6\n\t"
+        "L24102C:\n\t"
+        "subu $17, $16, $7\n\t"
+        "bltz $17, L24103C\n\t"
+        "mtsab $0, 0x2\n\t"
+        "addu $16, $17, $6\n\t"
+        "L24103C:\n\t"
+        "lq $17, 0x0($11)\n\t"
+        "lq $18, 0x0($12)\n\t"
+        "qfsrv $19, $18, $17\n\t"
+        "lq $20, 0x0($15)\n\t"
+        "lq $21, 0x0($16)\n\t"
+        "pmulth $0, $2, $19\n\t"
+        "mtsab $0, 0x4\n\t"
+        "qfsrv $19, $18, $17\n\t"
+        "lq $17, 0x0($13)\n\t"
+        "addi $23, $23, -0x1\n\t"
+        "pmaddh $0, $2, $19\n\t"
+        "mtsab $0, 0x8\n\t"
+        "qfsrv $19, $21, $20\n\t"
+        "addi $11, $11, 0x10\n\t"
+        "pmaddh $0, $9, $19\n\t"
+        "pmflo $21\n\t"
+        "pmfhi $22\n\t"
+        "mtsab $0, 0xA\n\t"
+        "qfsrv $18, $17, $18\n\t"
+        "psraw $21, $21, 11\n\t"
+        "psraw $22, $22, 11\n\t"
+        "lq $19, 0x0($14)\n\t"
+        "pmtlo $21\n\t"
+        "pmthi $22\n\t"
+        "pmfhl.sh $21\n\t"
+        "mtsab $0, 0x2\n\t"
+        "qfsrv $20, $20, $19\n\t"
+        "pmulth $0, $3, $18\n\t"
+        "pmaddh $0, $5, $19\n\t"
+        "pmaddh $0, $5, $20\n\t"
+        "pmflo $17\n\t"
+        "pmfhi $18\n\t"
+        "psraw $17, $17, 11\n\t"
+        "psraw $18, $18, 11\n\t"
+        "pmtlo $17\n\t"
+        "pmthi $18\n\t"
+        "pmfhl.sh $17\n\t"
+        "lq $22, 0x0($24)\n\t"
+        "lq $18, 0x200($24)\n\t"
+        "psrah $22, $22, 1\n\t"
+        "psrah $18, $18, 1\n\t"
+        "paddsh $22, $21, $22\n\t"
+        "paddsh $18, $17, $18\n\t"
+        "sq $22, 0x0($24)\n\t"
+        "sq $18, 0x200($24)\n\t"
+        "bne $0, $23, L240FDC\n\t"
+        "addiu $24, $24, 0x10\n\t"
+        "subu $17, $24, $25\n\t"
+        "addi $4, $4, -0x1\n\t"
+        "bltz $17, L241118\n\t"
+        "lw $18, 0xC($8)\n\t"
+        "andi $18, $18, 0x1\n\t"
+        "bnez $18, L241120\n\t"
+        "nop\n\t"
+        "lw $24, 0x0($8)\n\t"
+        "L241118:\n\t"
+        "bne $0, $4, L240FD8\n\t"
+        "addiu $24, $24, 0x200\n\t"
+        "L241120:\n\t"
+        ".set at\n\t"
+        ".set reorder"
+        : 
+        : 
+        : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "$19", "$20", "$21", "$22", "$23", "$24", "$25");
 }
