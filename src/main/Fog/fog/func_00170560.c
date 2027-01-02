@@ -5,7 +5,7 @@
 #include "types.h"
 #include "sh_vu_inline.h"
 
-typedef struct { f32 x0[4]; f32 x10[4]; f32 x20[4]; f32 x30[4]; f32 x40[4]; f32 x50; f32 x54; s32 x58; s32 x5C; } FogPart;
+typedef struct { f32 pos[4]; f32 mv[4]; f32 dd[4]; f32 degree[4]; f32 x40[4]; f32 alp_now; f32 alp_add; s32 bounce; s32 erase; } FogPart;
 typedef struct { s8 p0[0x10]; s32 max_range; s32 x14; s32 x18; s8 p1C[0x14]; } Attack;
 extern FogPart D_005A4590[500];
 extern s8 D_005B4C10[0x800];
@@ -155,26 +155,26 @@ void fogMoveParticle(void) {
             spkDmaWaittoSPR(0);
             for (n = D_005BA3E4; n > 0; n--, p++) {
                 partCopy(p, w);
-                if (!IN(w->x0[0]) || !IN(w->x0[1]) || !IN(w->x0[2])) fog_part_newpos();
-                if (w->x5C != 0) {
-                    w->x50 *= 0.75f;
-                    if (w->x50 <= 1.0f) fog_part_newpos();
-                } else if (w->x58 > 0) {
-                    w->x5C = 1;
+                if (!IN(w->pos[0]) || !IN(w->pos[1]) || !IN(w->pos[2])) fog_part_newpos();
+                if (w->erase != 0) {
+                    w->alp_now *= 0.75f;
+                    if (w->alp_now <= 1.0f) fog_part_newpos();
+                } else if (w->bounce > 0) {
+                    w->erase = 1;
                 }
                 if (a != 0) {
                     fog_part_wall();
                 } else {
                     f32 *d = (f32 *)0x70003FF0;
 
-                    scaleTime(d, w->x10);
+                    scaleTime(d, w->mv);
                     vuAdd(w, w, d);
-                    w->x58 = 0;
+                    w->bounce = 0;
                 }
-                vuAddXYZ(w->x10, w->x10, D_005BA370);
+                vuAddXYZ(w->mv, w->mv, D_005BA370);
                 fog_part_grid();
                 fog_part_alp();
-                if (w->x10[1] < -2.0f) w->x5C = 1;
+                if (w->mv[1] < -2.0f) w->erase = 1;
                 partCopy(w, p);
             }
             InvalidDCache(D_005B4C10, (s8 *)((s32)D_005B4C10 + 0x800));

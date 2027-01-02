@@ -11,7 +11,7 @@ f32 sceVu0CopyMatrix(void *, void *);
 extern f32 D_00E829E0[4][4];
 extern s32 D_00E82A20;
 extern s32 D_010F6CD0;
-typedef struct { f32 x0[8]; f32 x20[10]; f32 x48; f32 x4C; s16 is_valid; s8 p52[0xE]; } Vtx;
+typedef struct { f32 x0[8]; f32 x20[10]; f32 stq_2; f32 stq_3; s16 is_valid; s8 p52[0xE]; } Vtx;
 typedef struct { s8 p0[0x54]; Vtx *pVertex; } Arg1;
 void EFCTTinyThreeDWorkFlame(u32 arg0, Arg1 *arg1) {
     float sp60[16] __attribute__((aligned(16)));
@@ -50,7 +50,7 @@ void EFCTTinyThreeDWorkFlame(u32 arg0, Arg1 *arg1) {
             if (HH_ClassWrapper_RotTrans_PerspectiveProjection_Clip(arg1->pVertex[(var_s0 * 4) + var_s1].x20, (f32 *)(&sp22C), spA0, sp160, arg1->pVertex[(var_s0 * 4) + var_s1].x0) != 0) {
                 var_s2 = 0;
             }
-            arg1->pVertex[(var_s0 * 4) + var_s1].x48 = sp22C;
+            arg1->pVertex[(var_s0 * 4) + var_s1].stq_2 = sp22C;
         }
         for (var_s1 = 0; var_s1 < 4; var_s1 += 1) {
             arg1->pVertex[(var_s0 * 4) + var_s1].is_valid = var_s2;

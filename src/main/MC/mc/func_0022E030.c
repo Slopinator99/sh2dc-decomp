@@ -183,13 +183,13 @@ typedef struct {
     long long x3F8;
 } McSys;
 typedef struct {
-    unsigned char x0;
-    unsigned char x1;
-    unsigned char x2;
-    unsigned char x3;
-    unsigned char x4;
-    unsigned char x5;
-    unsigned short x6;
+    unsigned char dirid;
+    unsigned char fileid;
+    unsigned char scene;
+    unsigned char b_level;
+    unsigned char r_level;
+    unsigned char status;
+    unsigned short savecount;
     unsigned int w[2];
     unsigned int sum;   /* 0x10 */
 } McEnt2;
@@ -250,11 +250,11 @@ int mcCheckSystemData(void) {
     }
     for (i = 0; i < 0xF; i++) {
         e = (McEnt2 *)&D_011F32D0->x20[i * 5];
-        if (e->x6 > 0) {
-            if (e->x5 & 0x80) {
+        if (e->savecount > 0) {
+            if (e->status & 0x80) {
                 continue;
             }
-            if (e->x1 != i || e->x3 > 4 || e->x4 > 3) {
+            if (e->fileid != i || e->b_level > 4 || e->r_level > 3) {
                 return 1;
             }
             sum = 0xB0B8AE8C;

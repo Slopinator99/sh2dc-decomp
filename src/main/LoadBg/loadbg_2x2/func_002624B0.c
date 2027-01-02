@@ -3,13 +3,13 @@
 #include "sh2_types.h"
 #include "LoadBg/loadbg_2x2_local.h"
 typedef struct {
-    int x0;
-    int x4;
+    int ofsS;
+    int ofsE;
     int num;            /* 0x08 */
     BgFile *files;      /* 0x0C */
-    unsigned char x10;  /* 0x10 */
+    unsigned char reduceRate8;  /* 0x10 */
     char pad11[2];
-    unsigned char x13;  /* 0x13 */
+    unsigned char sectID;  /* 0x13 */
 } BgSlot;
 typedef struct {
     int enable;             /* 0x000 */
@@ -77,8 +77,8 @@ int loadBg2x2_SetRequestOutdoor(int a0, int a1, int x, int z, int id) {
         }
     }
     slot->num = n;
-    slot->x13 = a0 + 1;
-    slot->x10 = a1;
+    slot->sectID = a0 + 1;
+    slot->reduceRate8 = a1;
     w->list[w->count++] = slot;
     i = 0;
     while (i < n) {

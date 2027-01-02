@@ -8,11 +8,11 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct {
-    s32 x0;
+    s32 chk;
     s32 x4; /* weight, 0 to 3 */
     s8 p8[8];
-    f32 x10[4];
-    f32 x20[4];
+    f32 cp[4];
+    f32 cv[4];
 } Column;
 /* see clSetCharaHitColumn */
 typedef struct {
@@ -61,32 +61,32 @@ void clCollectCharaALL(void) {
     for (n = 0; n < 3; n++) {
         for (i = 0; i < D_004CA0C0[D_004CA0C8]; i++) {
             hit = &HIT(i);
-            vuCopy(HIT(i).x80, hit->x0.x10);
+            vuCopy(HIT(i).x80, hit->x0.cp);
             if (HIT(i).xC0[0] == 0.0f) {
-                hit->x0.x10[0] += HIT(i).x90[0];
+                hit->x0.cp[0] += HIT(i).x90[0];
             } else if (HIT(i).xC0[0] * HIT(i).x90[0] < 0.0f) {
-                hit->x0.x10[0] += HIT(i).xC0[0];
+                hit->x0.cp[0] += HIT(i).xC0[0];
             } else if (fpAbs(HIT(i).xC0[0]) > fpAbs(HIT(i).x90[0])) {
-                hit->x0.x10[0] += HIT(i).xC0[0];
+                hit->x0.cp[0] += HIT(i).xC0[0];
             } else {
-                hit->x0.x10[0] += HIT(i).x90[0];
+                hit->x0.cp[0] += HIT(i).x90[0];
             }
             if (HIT(i).xC0[2] == 0.0f) {
-                hit->x0.x10[2] += HIT(i).x90[2];
+                hit->x0.cp[2] += HIT(i).x90[2];
             } else if (HIT(i).xC0[2] * HIT(i).x90[2] < 0.0f) {
-                hit->x0.x10[2] += HIT(i).xC0[2];
+                hit->x0.cp[2] += HIT(i).xC0[2];
             } else if (fpAbs(HIT(i).xC0[2]) > fpAbs(HIT(i).x90[2])) {
-                hit->x0.x10[2] += HIT(i).xC0[2];
+                hit->x0.cp[2] += HIT(i).xC0[2];
             } else {
-                hit->x0.x10[2] += HIT(i).x90[2];
+                hit->x0.cp[2] += HIT(i).x90[2];
             }
-            vuSub(HIT(i).x90, hit->x0.x10, HIT(i).x80);
+            vuSub(HIT(i).x90, hit->x0.cp, HIT(i).x80);
             if (HIT(i).xD0 != 0) {
                 len = vuLengthXZ(HIT(i).x90);
-                if (hit->x0.x20[3] < len) {
-                    len = hit->x0.x20[3] / len;
+                if (hit->x0.cv[3] < len) {
+                    len = hit->x0.cv[3] / len;
                     vuScale(HIT(i).x90, HIT(i).x90, len);
-                    vuAdd(hit->x0.x10, HIT(i).x90, HIT(i).x80);
+                    vuAdd(hit->x0.cp, HIT(i).x90, HIT(i).x80);
                 }
             }
             if (HIT(i).x90[0] == 0.0f && HIT(i).x90[2] == 0.0f) {
@@ -97,21 +97,21 @@ void clCollectCharaALL(void) {
             if (HIT(i).xD0 != 0) {
                 clCheckBg2Chara(i);
                 if (HIT(i).xB4 != 0) {
-                    vuAdd(hit->x0.x10, hit->x0.x10, HIT(i).xA0);
+                    vuAdd(hit->x0.cp, hit->x0.cp, HIT(i).xA0);
                 }
             }
             *(u128 *)HIT(i).xC0 = 0;
             for (j = 0; j < D_004CA0C0[D_004CA0C8]; j++) {
                 if (i != j && HIT(i).xD0 != 0 && HIT(j).xD0 != 0) {
                     other = &HIT(j);
-                    if (clCheckSubColumnToColumn(&res, other->x0.x10, hit->x0.x10) != 0) {
+                    if (clCheckSubColumnToColumn(&res, other->x0.cp, hit->x0.cp) != 0) {
                         res.x20[1] = 0.0f;
                         len = vuLengthXZ(res.x20);
-                        if (hit->x0.x20[3] < len) {
-                            len = hit->x0.x20[3] / len;
+                        if (hit->x0.cv[3] < len) {
+                            len = hit->x0.cv[3] / len;
                             vuScale(res.x20, res.x20, len);
                         }
-                        vuAdd(hit->x0.x10, hit->x0.x10, res.x20);
+                        vuAdd(hit->x0.cp, hit->x0.cp, res.x20);
                         {
                             Float5 rates __attribute__((aligned(16))) = D_002D2BC0;
 
@@ -121,8 +121,8 @@ void clCollectCharaALL(void) {
                         push[0] *= -1.0f;
                         push[2] *= -1.0f;
                         len = vuLengthXZ(push);
-                        if (other->x0.x20[3] < len) {
-                            len = other->x0.x20[3] / len;
+                        if (other->x0.cv[3] < len) {
+                            len = other->x0.cv[3] / len;
                             vuScale(push, push, len);
                         }
                         clAddCollectVector(HIT(j).xC0, push);
@@ -134,7 +134,7 @@ void clCollectCharaALL(void) {
             if (HIT(i).xD0 != 0) {
                 clCheckBg2Chara(i);
                 if (HIT(i).xB4 != 0) {
-                    vuAdd(hit->x0.x10, hit->x0.x10, HIT(i).xA0);
+                    vuAdd(hit->x0.cp, hit->x0.cp, HIT(i).xA0);
                 }
             }
         }

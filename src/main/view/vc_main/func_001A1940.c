@@ -9,16 +9,16 @@
 typedef int u128 __attribute__((mode(TI)));
 /* camera area, see vcSetNearRoadAryByCharaPos */
 typedef struct {
-    f32 x0;
-    f32 x4;
+    f32 lim_sw_x0;
+    f32 lim_sw_z0;
     s8 p8[8];
-    f32 x10;
-    f32 x14;
+    f32 lim_sw_x2;
+    f32 lim_sw_z2;
     s8 p18[0x58];
-    f32 x70;
-    f32 x74;
-    f32 x78;
-    f32 x7C;
+    f32 tmp_cir_origin_x;
+    f32 tmp_cir_origin_z;
+    f32 tmp_cir_ang_y;
+    f32 tmp_cir_radius;
 } Road;
 
 f32 shAngleRegulate(f32);
@@ -34,30 +34,30 @@ void vcMakeIdealCamPosForLocusCircleCam(Vec3Xyz *out, _VC_WORK *w) {
     f32 ang;
     f32 k;
 
-    ang = shAngleRegulate(((Road *)w->cur_near_road.road_p)->x78);
-    k = ((Road *)w->cur_near_road.road_p)->x7C;
+    ang = shAngleRegulate(((Road *)w->cur_near_road.road_p)->tmp_cir_ang_y);
+    k = ((Road *)w->cur_near_road.road_p)->tmp_cir_radius;
     if (D_010F6DD8 & 0x20) {
         *(u128 *)w->cir_man.sw_l = 0;
         vuUnitW(w->cir_man.origin);
         w->cir_man.sw_l[0] = fpAbs(w->cur_near_road.sw.max_hx - w->cur_near_road.sw.min_hx);
         w->cir_man.sw_l[2] = fpAbs(w->cur_near_road.sw.max_hz - w->cur_near_road.sw.min_hz);
         if ((-3.1415927f <= ang) && (ang < -1.5707964f)) {
-            w->cir_man.origin[0] = fpMax(((Road *)w->cur_near_road.road_p)->x0, ((Road *)w->cur_near_road.road_p)->x10);
-            w->cir_man.origin[2] = fpMax(((Road *)w->cur_near_road.road_p)->x4, ((Road *)w->cur_near_road.road_p)->x14);
+            w->cir_man.origin[0] = fpMax(((Road *)w->cur_near_road.road_p)->lim_sw_x0, ((Road *)w->cur_near_road.road_p)->lim_sw_x2);
+            w->cir_man.origin[2] = fpMax(((Road *)w->cur_near_road.road_p)->lim_sw_z0, ((Road *)w->cur_near_road.road_p)->lim_sw_z2);
         } else if ((-1.5707964f <= ang) && (ang < 0.0f)) {
-            w->cir_man.origin[0] = fpMax(((Road *)w->cur_near_road.road_p)->x0, ((Road *)w->cur_near_road.road_p)->x10);
-            w->cir_man.origin[2] = fpMin(((Road *)w->cur_near_road.road_p)->x4, ((Road *)w->cur_near_road.road_p)->x14);
+            w->cir_man.origin[0] = fpMax(((Road *)w->cur_near_road.road_p)->lim_sw_x0, ((Road *)w->cur_near_road.road_p)->lim_sw_x2);
+            w->cir_man.origin[2] = fpMin(((Road *)w->cur_near_road.road_p)->lim_sw_z0, ((Road *)w->cur_near_road.road_p)->lim_sw_z2);
         } else if ((0.0f <= ang) && (ang < 1.5707964f)) {
-            w->cir_man.origin[0] = fpMin(((Road *)w->cur_near_road.road_p)->x0, ((Road *)w->cur_near_road.road_p)->x10);
-            w->cir_man.origin[2] = fpMin(((Road *)w->cur_near_road.road_p)->x4, ((Road *)w->cur_near_road.road_p)->x14);
+            w->cir_man.origin[0] = fpMin(((Road *)w->cur_near_road.road_p)->lim_sw_x0, ((Road *)w->cur_near_road.road_p)->lim_sw_x2);
+            w->cir_man.origin[2] = fpMin(((Road *)w->cur_near_road.road_p)->lim_sw_z0, ((Road *)w->cur_near_road.road_p)->lim_sw_z2);
         } else {
-            w->cir_man.origin[0] = fpMin(((Road *)w->cur_near_road.road_p)->x0, ((Road *)w->cur_near_road.road_p)->x10);
-            w->cir_man.origin[2] = fpMax(((Road *)w->cur_near_road.road_p)->x4, ((Road *)w->cur_near_road.road_p)->x14);
+            w->cir_man.origin[0] = fpMin(((Road *)w->cur_near_road.road_p)->lim_sw_x0, ((Road *)w->cur_near_road.road_p)->lim_sw_x2);
+            w->cir_man.origin[2] = fpMax(((Road *)w->cur_near_road.road_p)->lim_sw_z0, ((Road *)w->cur_near_road.road_p)->lim_sw_z2);
         }
     }
-    if ((((Road *)w->cur_near_road.road_p)->x70 != 0.0f) && (((Road *)w->cur_near_road.road_p)->x74 != 0.0f)) {
-        center[0] = ((Road *)w->cur_near_road.road_p)->x70;
-        center[2] = ((Road *)w->cur_near_road.road_p)->x74;
+    if ((((Road *)w->cur_near_road.road_p)->tmp_cir_origin_x != 0.0f) && (((Road *)w->cur_near_road.road_p)->tmp_cir_origin_z != 0.0f)) {
+        center[0] = ((Road *)w->cur_near_road.road_p)->tmp_cir_origin_x;
+        center[2] = ((Road *)w->cur_near_road.road_p)->tmp_cir_origin_z;
     } else {
         vuCopy(center, w->cir_man.origin);
     }

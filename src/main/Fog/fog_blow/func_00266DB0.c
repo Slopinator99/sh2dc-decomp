@@ -5,7 +5,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 
-typedef struct { f32 x0[4]; f32 x10[4]; f32 x20; s8 p24[0x34]; s32 x58; } Part;
+typedef struct { f32 pos[4]; f32 mv[4]; f32 dd_0; s8 p24[0x34]; s32 bounce; } Part;
 extern f32 D_0120E090;
 extern f32 D_0120E094;
 extern f32 D_005BA3AC;
@@ -47,13 +47,13 @@ void fog_part_blow(void) {
     Part *p = (Part *)0x70003F00;
     f32 *v = (f32 *)0x70003FF0;
 
-    p->x10[1] += D_0120E090;
-    p->x20 += D_0120E094;
-    if (p->x20 > D_005BA3D0) {
-        p->x20 = D_005BA3D0;
+    p->mv[1] += D_0120E090;
+    p->dd_0 += D_0120E094;
+    if (p->dd_0 > D_005BA3D0) {
+        p->dd_0 = D_005BA3D0;
     }
-    scaleXYZ(p->x10, p->x10, 0.95f);
-    scaleTime(v, p->x10);
-    vuAdd(p->x0, p->x0, v);
-    p->x58 = 0;
+    scaleXYZ(p->mv, p->mv, 0.95f);
+    scaleTime(v, p->mv);
+    vuAdd(p->pos, p->pos, v);
+    p->bounce = 0;
 }

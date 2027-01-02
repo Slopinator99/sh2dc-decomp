@@ -4,7 +4,7 @@
 #include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_0; void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]); void sceVu0ApplyMatrix(f32 *, f32 (*)[4], f32 *); void sceVu0CopyVector(f32 *, f32 *); void sceVu0FTOI0Vector(s32 *, f32 *); void sceVu0ScaleVector(f32 *, f32 *, f32); void sceVu0AddVector(f32 *, f32 *, f32 *);
-typedef struct { f32 x0[4]; f32 p10[8]; f32 x30, x34, x38, x3C; } Lv; typedef struct { f32 m0[3][4]; f32 x30[4], x40[4], x50[4], x60[4], x70[4], x80[4], x90[4], xA0[8], xC0[4], xD0[4], xE0[4]; f32 xF0, xF4; s32 xF8, xFC; f32 x100[4], x110[4]; } Sp; typedef struct { s8 p[0xAE0]; f32 xAE0[4][4]; s8 pB20[0x40]; Sp xB60; } Bm; 
+typedef struct { f32 color[4]; f32 p10[8]; f32 decayparm_fl32_0, decayparm_fl32_1, decayparm_fl32_2, decayparm_fl32_3; } Lv; typedef struct { f32 m0[3][4]; f32 x30[4], x40[4], x50[4], x60[4], x70[4], x80[4], x90[4], xA0[8], xC0[4], xD0[4], xE0[4]; f32 xF0, xF4; s32 xF8, xFC; f32 x100[4], x110[4]; } Sp; typedef struct { s8 p[0xAE0]; f32 xAE0[4][4]; s8 pB20[0x40]; Sp xB60; } Bm; 
 extern s16 D_00E55CD8; extern Lv D_00E55D80, D_00E55C80; extern f32 D_00E55C90[], D_00E55CA0[], D_00E55CB0, D_00E55CB4, D_00E55CB8, D_002D4A60, D_002D6C50[], D_002D6C60[], D_002D6C40[]; extern QuadWordU D_002D4A80, D_00E82590;
 void sh2gde_get_spotposdir(f32 *, f32 *); s32 drawEnvIsSubScenario(void); f32 *sh2gde_Get_BGSpotPos(void); f32 *drawEnvGetParamE0(void); f32 *drawEnvGetParamD0(void); f32 *drawEnvGetParamC0(void); void sh2gde_getCameraDir(f32 *); void vwGetViewPosition(f32 *); void sh2gfw_Vu0NormalLightPhongMatrix(Sp *, f32 *, f32 *, f32 *, f32 *); void shGetJamesLightPosOriginal(f32 *, f32 *); f32 sh2gfw_Get_GunLight(void); f32 sh2gfw_Get_DarkTrimFactor(void); s32 sh2gfw_Check_JmsSpotOnOff(void);
 void sh2gfw_setsp1para2LGT_blk(void *bm_, Lv *slv, f32 *l0, f32 *c0, f32 *l1, f32 *c1, f32 *amb) {
@@ -29,7 +29,7 @@ void sh2gfw_setsp1para2LGT_blk(void *bm_, Lv *slv, f32 *l0, f32 *c0, f32 *l1, f3
         }
 #ifndef VERSION_2001
     } else if (drawEnvIsSubScenario()) {
-        sceVu0CopyVector(D_00E55C80.x0, sh2gde_Get_BGSpotPos());
+        sceVu0CopyVector(D_00E55C80.color, sh2gde_Get_BGSpotPos());
         sceVu0CopyVector(D_00E55C90, drawEnvGetParamE0());
         sceVu0CopyVector(D_00E55CA0, drawEnvGetParamD0());
         sceVu0CopyVector(v, drawEnvGetParamC0());
@@ -54,13 +54,13 @@ void sh2gfw_setsp1para2LGT_blk(void *bm_, Lv *slv, f32 *l0, f32 *c0, f32 *l1, f3
     sceVu0ApplyMatrix(sp->x100, bm->xAE0, work[0]);
     sceVu0ApplyMatrix(sp->x110, bm->xAE0, work[1]);
     g = D_002D4A80;
-    sp->x90[1] = -slv->x34;
-    d = 1.0f / (slv->x30 - slv->x38);
+    sp->x90[1] = -slv->decayparm_fl32_1;
+    d = 1.0f / (slv->decayparm_fl32_0 - slv->decayparm_fl32_2);
     sp->xA0[0] = d;
-    sp->x90[0] = -d * slv->x38;
+    sp->x90[0] = -d * slv->decayparm_fl32_2;
     D_00E82590 = g;
-    alpha = slv->x0[3];
-    sceVu0ScaleVector(sp->x40, slv->x0, 4.0f);
+    alpha = slv->color[3];
+    sceVu0ScaleVector(sp->x40, slv->color, 4.0f);
     sceVu0ScaleVector(sp->x50, c0, 4.0f);
     sceVu0ScaleVector(sp->x60, c1, 4.0f);
     sceVu0ScaleVector(iv, amb, 4.0f);

@@ -11,15 +11,15 @@ typedef struct {
 } StickElem;
 typedef struct {
     int type;               /* 0x00 */
-    int x04;
-    int x08;
+    int hInstance;
+    int pResultHandle_Address;
     int pad0C;
     Vec4 pos;               /* 0x10 */
     Vec4 dir;               /* 0x20 */
     float rot;              /* 0x30 */
     float scale;            /* 0x34 */
-    int x38;                /* 0x38 */
-    int x3C;                /* 0x3C */
+    int Option_Int_Value_0;                /* 0x38 */
+    int Option_Int_Value_1;                /* 0x3C */
 } ImpactDesc;
 int Object_Monitor(HH_Object_Blood_Stick_00 *pThis, StickElem *pE);  /* Object_Monitor */
 void sceVu0AddVector(Vec4 *d, Vec4 *a, Vec4 *b);      /* add */
@@ -81,14 +81,14 @@ unsigned int Object_Manager(HH_Object_Blood_Stick_00 *pThis, StickElem *pE) {
         if (side < 0.0f) {
             ang = -ang;
         }
-        d.x04 = 0;
-        d.x08 = 0;
+        d.hInstance = 0;
+        d.pResultHandle_Address = 0;
         d.type = 9;
         sceVu0CopyVector(&d.pos, &mid);
         d.rot = Wrap(ang);
         d.scale = 1.0f;
-        d.x38 = pThis->FootMark_Kind;
-        d.x3C = pThis->Character_ID;
+        d.Option_Int_Value_0 = pThis->FootMark_Kind;
+        d.Option_Int_Value_1 = pThis->Character_ID;
         HH_Effect_Object_Impact_Post(&d);
         pThis->Monitor_Step = 0;
         break;

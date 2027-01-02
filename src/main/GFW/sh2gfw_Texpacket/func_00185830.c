@@ -7,7 +7,7 @@ typedef struct
   s32 slot;
   s32 com;
   u8 p14[0x3AC];
-  s32 x3C0[1];
+  s32 DMACNT_ui32_0[1];
 } Tm;
 s32 sh2gfw_EnQue_TexSlot(void *);
 void sh2gfw_SetSlot2Tex(void *, s32, s32);
@@ -22,7 +22,7 @@ s32 sh2gfw_Thr_d2TextureSend(void *ptm, s32 mode, s32 *cid, s32 *slotid)
   slot = (0, sh2gfw_EnQue_TexSlot(pTM));
   sh2gfw_SetSlot2Tex(pTM, slot, mode);
   d2tscBeginToUseSlot(slot);
-  comid = d2tscSend(slot, pTM, pTM->x3C0);
+  comid = d2tscSend(slot, pTM, pTM->DMACNT_ui32_0);
   *cid = comid;
   *slotid = slot;
   pTM->slot = comid;

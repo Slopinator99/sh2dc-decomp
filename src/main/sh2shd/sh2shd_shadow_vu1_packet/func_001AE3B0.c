@@ -9,7 +9,7 @@ typedef struct {
     FloatMtx4 a;
     FloatMtx4 b;
     s8 padC0[0xE8];
-    s32 x1A8;
+    s32 flags_ui32_2;
     s8 pad1AC[0x44];
     f32 cam[4];
 } Shadow;
@@ -62,5 +62,5 @@ void shadow_set_micro_params(register Shadow *sh, ShadowSrc *src, register Float
         sq t7, 0x30(d)
     }
     vcGetNowCamPos(sh->cam);
-    sh->x1A8 = arg3;
+    sh->flags_ui32_2 = arg3;
 }

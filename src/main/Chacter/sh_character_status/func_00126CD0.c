@@ -4,7 +4,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 pos[4], dir[4], unk20, unk24, unk28, len; } L;
+typedef struct { f32 pos[4], dir[4], range_0, range_1, range_2, len; } L;
 extern u8 D_01137C86;
 void kari_sh2gde_getspotParams(f32 *, f32 *, f32 *);
 f32 shAtan2(f32, f32); f32 shSinF(f32);
@@ -41,7 +41,7 @@ s32 shBattleSeeHumanLight(SubCharacter *s) {
     if (D_01137C86 == 0) {
         return -1;
     }
-    kari_sh2gde_getspotParams(spot.pos, spot.dir, &spot.unk20);
+    kari_sh2gde_getspotParams(spot.pos, spot.dir, &spot.range_0);
     ang = shAtan2(spot.dir[2], spot.dir[0]);
     d = 0.5f * spot.len;
     x = d * spot.dir[0];
@@ -50,7 +50,7 @@ s32 shBattleSeeHumanLight(SubCharacter *s) {
     l[1] = spot.pos[1] + x;
     x = d * spot.dir[2];
     l[2] = spot.pos[2] + x;
-    rad = 0.5f * spot.len * shSinF(spot.unk24);
+    rad = 0.5f * spot.len * shSinF(spot.range_1);
     c[0] = s->pos.x;
     c[2] = s->pos.z;
     c[1] = s->center_y;

@@ -3,7 +3,7 @@
 #include "sh2_types.h"
 typedef struct {
     char pad000[0x2B1];
-    signed char x2B1;       /* 0x2B1 */
+    signed char anime_comp_type;       /* 0x2B1 */
 } MariaObj;
 typedef struct {
     MariaObj *obj;          /* 0x000 */
@@ -128,13 +128,13 @@ void MariaCheckAnime(void) {
         D_011C1D70 = w->x13A;
         mar_flg_off(&w->x140, 0x40);
     }
-    if (o->x2B1 < 3) {
+    if (o->anime_comp_type < 3) {
         mar_flg_off(&w->x140, 2);
     }
-    if (o->x2B1 < 9) {
+    if (o->anime_comp_type < 9) {
         mar_flg_off(&w->x140, 4);
     }
-    if (o->x2B1 == -1) {
+    if (o->anime_comp_type == -1) {
         mar_flg_on(&w->x144, 1);
     } else {
         mar_flg_off(&w->x144, 1);

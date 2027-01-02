@@ -10,7 +10,7 @@ f32 sceVu0ApplyMatrix(float *, void *, float *);
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_002D19B0;
 typedef struct { VuVec v[2]; } Two;
-typedef struct { s8 *x0; s8 p4[0x3C]; f32 x40; f32 x44; f32 x48; f32 x4C; } S2;
+typedef struct { s8 *next; s8 p4[0x3C]; f32 x40; f32 x44; f32 x48; f32 x4C; } S2;
 void shGetEnemyPAPAttackPos(SubCharacter *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
     VuVec sp50;
     VuVec sp60;
@@ -27,7 +27,7 @@ void shGetEnemyPAPAttackPos(SubCharacter *arg0, s8 *arg1, s8 *arg2, s32 arg3) {
     var_s0 = (void *)((s8 *)arg0->sk_top);
     n = 0xE;
     for (var_v1 = 0; var_v1 < n; var_v1 += 1) {
-        var_s0 = (void *)(var_s0->x0);
+        var_s0 = (void *)(var_s0->next);
     }
     mtxCopy(spC0, (s8 *)var_s0 + 0x10);
     sp50[0] = var_s0->x40;

@@ -25,8 +25,8 @@ s32 enONIAnimeSet(void *, s32);
 void enONIGetWalkSpeed(void *);
 float enONIGetRotSpeed(void);
 
-typedef struct { s8 p0[0x20]; s32 x20; s8 p24[0x78]; f32 x9C; } S1;
-typedef struct { s8 p0[0x2]; s8 mlv; s8 slv; s8 p4[0x5]; s8 anim; u8 anim_loop; s8 pB[0x1]; s16 anim_s; s8 pE[0x12]; EnCharaRot *scp; f32 x24; f32 x28; s8 p2C[0x70]; f32 p_dist; s8 pA0[0x23]; s8 xC3; s16 xC4; s8 pC6[0x2]; S1 *xC8; } Arg0;
+typedef struct { s8 p0[0x20]; s32 scp; s8 p24[0x78]; f32 p_dist; } S1;
+typedef struct { s8 p0[0x2]; s8 mlv; s8 slv; s8 p4[0x5]; s8 anim; u8 anim_loop; s8 pB[0x1]; s16 anim_s; s8 pE[0x12]; EnCharaRot *scp; f32 path_angle; f32 path_markangle; s8 p2C[0x70]; f32 p_dist; s8 pA0[0x23]; s8 xC3; s16 xC4; s8 pC6[0x2]; S1 *xC8; } Arg0;
 #if defined(VERSION_2001) || defined(VERSION_SAIGO)
 static inline f32 sign(f32 x) {
     if (x < 0.0f) {
@@ -72,7 +72,7 @@ block_4:
         }
         temp_v0 = enONICanSeePlayer(arg0);
         if (temp_v0 == 2) {
-            if (!(vuDistXZ((s8 *)arg0->scp + 0x20, (s8 *)(arg0->xC8->x20 + 0x20)) <= 750.0f)) {
+            if (!(vuDistXZ((s8 *)arg0->scp + 0x20, (s8 *)(arg0->xC8->scp + 0x20)) <= 750.0f)) {
                 arg0->mlv = 7;
                 arg0->slv = 0;
             } else {
@@ -94,7 +94,7 @@ block_4:
             arg0->slv = 0;
             return;
         }
-        if (arg0->p_dist < (arg0->xC8->x9C - 150.0f)) {
+        if (arg0->p_dist < (arg0->xC8->p_dist - 150.0f)) {
             arg0->mlv = 1;
             arg0->slv = 0;
             return;
@@ -146,14 +146,14 @@ block_4:
                 }
             }
             enSetPath(arg0, sp30, (f32 *)arg0->scp->x20);
-            temp_f0 = shAngleRegulate(temp_f20 - arg0->x28);
+            temp_f0 = shAngleRegulate(temp_f20 - arg0->path_markangle);
             if (temp_f0 < -1.5707964f) {
-                arg0->x28 = shAngleRegulate(temp_f20 - 1.5707964f);
+                arg0->path_markangle = shAngleRegulate(temp_f20 - 1.5707964f);
             } else if (!(temp_f0 <= 1.5707964f)) {
-                arg0->x28 = shAngleRegulate(1.5707964f + temp_f20);
+                arg0->path_markangle = shAngleRegulate(1.5707964f + temp_f20);
             }
-            enMoveAngle((f32 *)&arg0->x24, enONIGetRotSpeed());
-            arg0->scp->x34 = arg0->x24;
+            enMoveAngle((f32 *)&arg0->path_angle, enONIGetRotSpeed());
+            arg0->scp->x34 = arg0->path_angle;
             if (!(fpAbs(temp_f21) <= 1.7453293f)) {
                 arg0->slv = 2;
             }
@@ -173,8 +173,8 @@ block_4:
                 enONIAnimeSet(arg0, 2);
                 arg0->slv = 4;
             }
-            enMoveAngle((f32 *)&arg0->x24, enONIGetRotSpeed());
-            arg0->scp->x34 = arg0->x24;
+            enMoveAngle((f32 *)&arg0->path_angle, enONIGetRotSpeed());
+            arg0->scp->x34 = arg0->path_angle;
             return;
         case 3:
             enMoveAngleToPlayer(arg0, enONIGetRotSpeed());

@@ -16,9 +16,9 @@ typedef struct {
     int type[2];        /* 0x20 */
     float on;           /* 0x28 */
     float off_time;     /* 0x2C */
-    float x30;          /* 0x30 */
-    float x34;          /* 0x34 */
-    int x38[2];         /* 0x38 */
+    float Float_Argument_0;          /* 0x30 */
+    float Float_Argument_1;          /* 0x34 */
+    int Int_Argument[2];         /* 0x38 */
     int state;          /* 0x40 */
     int handle[2];      /* 0x44 */
     int pad4C;
@@ -30,10 +30,10 @@ typedef struct {
     int pad0C;
     Vec4 pos;           /* 0x10 */
     Vec4 dir;           /* 0x20 */
-    float x30;          /* 0x30 */
-    float x34;          /* 0x34 */
-    int x38;            /* 0x38 */
-    int x3C;            /* 0x3C */
+    float Option_Float_Value_0;          /* 0x30 */
+    float Option_Float_Value_1;          /* 0x34 */
+    int Option_Int_Value_0;            /* 0x38 */
+    int Option_Int_Value_1;            /* 0x3C */
 } ImpactDesc;
 void FirePhenomenon00_Object_Initialize(FireObj *o, void *pE);   /* Object_Initialize; reads only o, but the caller passes pE (keeps a1 live) */
 void sceVu0CopyVector(Vec4 *dst, Vec4 *src);
@@ -47,17 +47,17 @@ extern FireSrc D_003A2770[23];
 extern FireSrc D_003A2EA0[16];
 
 static inline void FirePost(ImpactDesc *d, FireSrc *e) {
-    d->x30 = e->x30;
-    d->x34 = e->x34;
+    d->Option_Float_Value_0 = e->Float_Argument_0;
+    d->Option_Float_Value_1 = e->Float_Argument_1;
     sceVu0CopyVector(&d->pos, &e->pos);
     d->type = e->type[0];
     d->handle = &e->handle[0];
-    d->x38 = e->x38[0];
+    d->Option_Int_Value_0 = e->Int_Argument[0];
     HH_Effect_Object_Impact_Post(d);
     sceVu0AddVector(&d->pos, &e->pos, &e->off);
     d->type = e->type[1];
     d->handle = &e->handle[1];
-    d->x38 = e->x38[1];
+    d->Option_Int_Value_0 = e->Int_Argument[1];
     HH_Effect_Object_Impact_Post(d);
 }
 
@@ -81,7 +81,7 @@ unsigned int HH_Class_Fire_Phenomenon_00(void *pBlock, void *pE) {
         o->step = 2;
     case 2:
         d.hInstance = 0;
-        d.x3C = 0;
+        d.Option_Int_Value_1 = 0;
         for (i = 0; i < 23; i++) {
             e = &D_003A2770[i];
             switch (e->state) {

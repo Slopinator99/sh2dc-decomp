@@ -4,7 +4,7 @@
 #include "saigo_as_2001.h"
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[8]; u16 f8; s8 pA[0x42]; f32 x4C[4]; s8 p5C[0x14]; f32 cam_pos[4]; s8 p80[0x28]; f32 user_watch_mv_prm[4]; s8 pB8[8]; f32 watch_tgt_pos[4]; s8 pD0[0x84]; f32 x154; s8 p158[0x78]; f32 chara_mv_spd; s8 p1D4[0xA85C]; f32 *cur_near_road_road_p; } W;
+typedef struct { s8 p0[8]; u16 f8; s8 pA[0x42]; f32 x4C[4]; s8 p5C[0x14]; f32 cam_pos[4]; s8 p80[0x28]; f32 user_watch_mv_prm[4]; s8 pB8[8]; f32 watch_tgt_pos[4]; s8 pD0[0x84]; f32 base_cam_ang_1; s8 p158[0x78]; f32 chara_mv_spd; s8 p1D4[0xA85C]; f32 *cur_near_road_road_p; } W;
 f32 shAtan2(f32, f32); f32 shAtanV(f32 *); f32 shAngleRegulate(f32); f32 shGetDT(void); s32 fptosi(f32); s32 vwOresenHokan(void *, s32, s32, s32, s32); extern s8 D_002E2AB0[];
 #ifdef VERSION_2001
 static inline void vsub(register f32 *b, register f32 *a, register f32 *d) {
@@ -128,12 +128,12 @@ void vcMakeNewBaseCamAng(f32 *ang, u8 type, W *w) {
         ay = ay;
     } else {
         if (fl(w->chara_mv_spd) && fabs_(ax) < 1.3089969f) {
-            ay = shAngleRegulate(ay - w->x154);
+            ay = shAngleRegulate(ay - w->base_cam_ang_1);
             spd = 2.0943952f * shGetDT();
             ay = clampf(ay, -spd, spd);
-            ay += w->x154;
+            ay += w->base_cam_ang_1;
         } else {
-            ay = w->x154;
+            ay = w->base_cam_ang_1;
         }
     }
     nx = vwOresenHokan(D_002E2AB0, 5, fptosi(4096.0f * absf(ax)), 0, 0x1921) / 4096.0f;

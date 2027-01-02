@@ -4,17 +4,17 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s64 pts, dts; s32 pos, len; } Ts; typedef struct { s8 b[2048]; } Blk;
-typedef struct { Blk *data; Q *tag; s32 n, unkC, unk10, unk14; s32 p18[11]; s32 unk44; s32 p48[2]; Ts *ts; s32 tsn, count, wt; } F;
+typedef struct { Blk *data; Q *tag; s32 n, dmaStart, dmaN, readBytes; s32 p18[11]; s32 isActive; s32 p48[2]; Ts *ts; s32 tsn, count, wt; } F;
 void scTag2(void *, u32, s32, s32); void setD4_CHCR(s32);
 static inline u32 ad(void *p) {
     return (u32)p & 0x0FFFFFFF;
 }
 s32 viBufReset(F *f) {
     s32 i;
-    f->unkC = 0;
-    f->unk10 = 0;
-    f->unk14 = 0;
-    f->unk44 = 1;
+    f->dmaStart = 0;
+    f->dmaN = 0;
+    f->readBytes = 0;
+    f->isActive = 1;
     f->count = 0;
     f->wt = 0;
     for (i = 0; i < f->tsn; i++) {

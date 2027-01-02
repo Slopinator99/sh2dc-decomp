@@ -5,7 +5,7 @@
 #include "sh_vu_inline.h"
 #include "sh2_types.h"
 
-typedef struct { s8 p0[0x14]; f32 x14; } CharaWork;
+typedef struct { s8 p0[0x14]; f32 ang_1; } CharaWork;
 
 extern CharaWork D_01101980;
 s32 fptosi(f32);
@@ -37,9 +37,9 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, _VC_WORK *w
     dist = vuLength(ofs);
     pitch = shAtan2(vuLengthXZ(ofs), -ofs[1]);
     pitch = limitRange(pitch, -1.2217305f, 1.2217305f);
-    yaw = shAngleRegulate(shAtanV(ofs) - D_01101980.x14);
+    yaw = shAngleRegulate(shAtanV(ofs) - D_01101980.ang_1);
     vwMatrixToAngleYXZ(ang, mtx);
-    adj = shAngleRegulate(ang[1] - D_01101980.x14);
+    adj = shAngleRegulate(ang[1] - D_01101980.ang_1);
     switch (kind) {
     case 12:
     case 13:
@@ -58,11 +58,11 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, _VC_WORK *w
     default:
     case 15:
     case 16:
-        ang[1] = D_01101980.x14;
+        ang[1] = D_01101980.ang_1;
         break;
     case 1:
         if ((s32)w->nearest_enemy_p != 0) {
-            ang[1] = D_01101980.x14;
+            ang[1] = D_01101980.ang_1;
         } else {
             ang[1] += 0.5235988f;
         }
@@ -78,7 +78,7 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, _VC_WORK *w
         } else {
             mag = adj;
         }
-        ang[1] = mag + D_01101980.x14;
+        ang[1] = mag + D_01101980.ang_1;
         break;
     case 9:
     case 12:
@@ -88,7 +88,7 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, _VC_WORK *w
     case 6:
         adj /= 8.0f;
         adj = limitRange(adj, -0.17453292f, 0.17453292f);
-        ang[1] = adj + D_01101980.x14;
+        ang[1] = adj + D_01101980.ang_1;
         break;
     }
     switch (kind) {
@@ -109,7 +109,7 @@ void vcMixSelfViewEffectToWatchTgtPos(f32 *tgt, f32 *roll, f32 rate, _VC_WORK *w
         break;
     case 7:
     case 6:
-        step = (fptosi(D_01101980.x14) >> 7) & 0xF;
+        step = (fptosi(D_01101980.ang_1) >> 7) & 0xF;
         switch (step) {
         case 0:
         case 5:

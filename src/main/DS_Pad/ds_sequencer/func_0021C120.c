@@ -28,9 +28,9 @@ typedef struct {
     float Different_Time;
     int Handle;
     int EntryCount;
-    unsigned int x0C;
-    unsigned int x10;
-    unsigned int x14;
+    unsigned int Condition;
+    unsigned int Time_Count;
+    unsigned int Time_Max;
 } SequencerWork;
 
 typedef struct {
@@ -691,10 +691,10 @@ int EventMessageQueue_enQueue(EventMessage *pMsg) {
     int r = 0;
     unsigned int len = EventMessageQueue_Length_Get();
 
-    if (D_00375DC8->x14 < len) {
-        _EventQueue[D_00375DC8->x0C++] = *pMsg;
-        D_00375DC8->x0C = D_00375DC8->x0C % len;
-        D_00375DC8->x14 = D_00375DC8->x14 + 1;
+    if (D_00375DC8->Time_Max < len) {
+        _EventQueue[D_00375DC8->Condition++] = *pMsg;
+        D_00375DC8->Condition = D_00375DC8->Condition % len;
+        D_00375DC8->Time_Max = D_00375DC8->Time_Max + 1;
         r = 1;
     }
     return r;
@@ -704,19 +704,19 @@ int EventMessageQueue_deQueue(EventMessage *pMsg) {
     int r = 0;
     unsigned int len = EventMessageQueue_Length_Get();
 
-    if (D_00375DC8->x14 != 0) {
-        *pMsg = _EventQueue[D_00375DC8->x10++];
-        D_00375DC8->x10 = D_00375DC8->x10 % len;
-        D_00375DC8->x14 = D_00375DC8->x14 - 1;
+    if (D_00375DC8->Time_Max != 0) {
+        *pMsg = _EventQueue[D_00375DC8->Time_Count++];
+        D_00375DC8->Time_Count = D_00375DC8->Time_Count % len;
+        D_00375DC8->Time_Max = D_00375DC8->Time_Max - 1;
         r = 1;
     }
     return r;
 }
 
 static void EventMessageQueue_Initialize(void) {
-    D_00375DC8->x10 = 0;
-    D_00375DC8->x0C = 0;
-    D_00375DC8->x14 = 0;
+    D_00375DC8->Time_Count = 0;
+    D_00375DC8->Condition = 0;
+    D_00375DC8->Time_Max = 0;
 }
 
 int EventMessageQueue_Length_Get(void) {

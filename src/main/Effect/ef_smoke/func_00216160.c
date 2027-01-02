@@ -4,7 +4,7 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { union { u128 q; f32 f[4]; } pos; s8 p10[0x10]; s32 unk20; s8 p24[0x1C]; s32 unk40; s8 p44[0xC]; } El;
+typedef struct { union { u128 q; f32 f[4]; } pos; s8 p10[0x10]; s32 ScreenPos_0; s8 p24[0x1C]; s32 stq_0; s8 p44[0xC]; } El;
 typedef struct { s32 id; u8 used; u8 kind; s8 p6[2]; void *obj; s32 pC; El el[16]; } Smoke;
 extern Smoke D_011D2E80[];
 void SetSmokeDiffusionParam(El *); f32 shSway1f(f32, f32); void SetSmokeSpeed(El *);
@@ -32,9 +32,9 @@ Smoke *CreateSmokeObject(void *obj, u8 kind) {
         s->id = i;
         s->kind = kind;
         for (i = 0; i < 16; i++) {
-            s->el[i].unk40 = 1;
+            s->el[i].stq_0 = 1;
             SetSmokeDiffusionParam(&s->el[i]);
-            s->el[i].unk20 = 0;
+            s->el[i].ScreenPos_0 = 0;
             clr(&s->el[i]);
             s->el[i].pos.f[0] = shSway1f(-300.0f, 300.0f);
 

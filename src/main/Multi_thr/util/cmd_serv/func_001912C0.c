@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "sh2_types.h"
-typedef struct { s32 sem; u8 p4[0xC]; s32 x10; u8 p14[8]; s32 x1C; u8 p20[8]; s32 id; s32 last; } Wk; void WaitSema(s32); void shSemaSignal(s32); s32 CmdQueueCmpCmdId(s32, s32);
-s32 CmdServGetStat(void *work, CmdServStat *stat) { s32 ret; Wk *serv = work; s32 qsize; s32 qlen; s32 id; s32 last_id; s32 clen; serv = work; if (stat) { serv = work; WaitSema(serv->sem); qsize = serv->x10; qlen = serv->x1C; id = serv->id; last_id = serv->last; shSemaSignal(serv->sem); clen = CmdQueueCmpCmdId(last_id, id) + 1; if (clen < 0) clen = 0; stat->qsize = qsize; stat->qlen = qlen; stat->id = id; stat->last_id = last_id + 1; stat->clen = clen; ret = 1; } else ret = 0; return ret; }
+typedef struct { s32 sem; u8 p4[0xC]; s32 qsize; u8 p14[8]; s32 qlen; u8 p20[8]; s32 id; s32 last; } Wk; void WaitSema(s32); void shSemaSignal(s32); s32 CmdQueueCmpCmdId(s32, s32);
+s32 CmdServGetStat(void *work, CmdServStat *stat) { s32 ret; Wk *serv = work; s32 qsize; s32 qlen; s32 id; s32 last_id; s32 clen; serv = work; if (stat) { serv = work; WaitSema(serv->sem); qsize = serv->qsize; qlen = serv->qlen; id = serv->id; last_id = serv->last; shSemaSignal(serv->sem); clen = CmdQueueCmpCmdId(last_id, id) + 1; if (clen < 0) clen = 0; stat->qsize = qsize; stat->qlen = qlen; stat->id = id; stat->last_id = last_id + 1; stat->clen = clen; ret = 1; } else ret = 0; return ret; }

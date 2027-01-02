@@ -4,7 +4,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 
-typedef struct Bone { struct Bone *top; s8 p4[0xC]; f32 x10[4][4]; s8 p50[0x10]; f32 x60[4][4]; s8 pA0[0x10]; f32 xB0[4]; f32 xC0; f32 xC4; f32 xC8; f32 xCC; f32 xD0; f32 xD4; f32 xD8; s8 pDC[8]; s32 xE4; } Bone;
+typedef struct Bone { struct Bone *top; s8 p4[0xC]; f32 src_m[4][4]; s8 p50[0x10]; f32 des_m[4][4]; s8 pA0[0x10]; f32 axis[4]; f32 theta; f32 xx; f32 yy; f32 zz; f32 xy; f32 yz; f32 zx; s8 pDC[8]; s32 untouchable; } Bone;
 void shMulMatrix(void *, void *, void *);
 void animeMatrixToAxis(f32 (*)[4], f32 *);
 void animeNormalizeGetLength(f32 *, f32 (*)[4]);
@@ -69,23 +69,23 @@ void shCharacterAnimeCalcComplement(Bone **list) {
     Bone *b;
 
     for (b = *list; b != 0; b = b->top) {
-        if (b->xE4 == 0) {
-            mtxTranspose(m, b->x60);
-            shMulMatrix(m, m, b->x10);
+        if (b->untouchable == 0) {
+            mtxTranspose(m, b->des_m);
+            shMulMatrix(m, m, b->src_m);
             animeMatrixToAxis(m, q);
             animeNormalizeGetLength(q, n);
             mtxTranspose(t, n);
             shMulMatrix(m, t, m);
             shMulMatrix(m, m, n);
-            b->xC0 = -atan2f(m[1][2], m[1][1]);
-            quatStore(b->xB0, q);
-            b->xD0 = q[0] * q[1];
-            b->xD4 = q[1] * q[2];
-            b->xD8 = q[2] * q[0];
+            b->theta = -atan2f(m[1][2], m[1][1]);
+            quatStore(b->axis, q);
+            b->xy = q[0] * q[1];
+            b->yz = q[1] * q[2];
+            b->zx = q[2] * q[0];
             vuSquare(q, q);
-            b->xC4 = q[0];
-            b->xC8 = q[1];
-            b->xCC = q[2];
+            b->xx = q[0];
+            b->yy = q[1];
+            b->zz = q[2];
         }
     }
 }

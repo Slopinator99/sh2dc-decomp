@@ -13,7 +13,7 @@ extern u8 D_003FFCAC;
 typedef struct { float v[V2001(11, 9)][4]; } V11 __attribute__((aligned(16)));
 extern V11 D_002D24C0;
 
-typedef struct { s8 p0[0xA0]; s8 **xA0; } S1;
+typedef struct { s8 p0[0xA0]; s8 **sk_top; } S1;
 void shGetJamesWeaponPos(s8 *arg0, s8 *arg1, s32 arg2) {
     VuVec sp50;
     VuVec sp60;
@@ -27,7 +27,7 @@ void shGetJamesWeaponPos(s8 *arg0, s8 *arg1, s32 arg2) {
     temp_v0 = (void *)(shCharacterGetSubCharacter(((playerGetWeapon() & 0xFF) + 0x800) & 0xFFFF, -1));
     if (temp_v0 != NULL) {
         mtxCopy(sp80, (s8 *)temp_v0 + 0x60);
-        temp_s0 = temp_v0->xA0;
+        temp_s0 = temp_v0->sk_top;
         switch (arg2) {
         case 0:
             mtxCopy(spC0, (s8 *)temp_s0 + 0x10);

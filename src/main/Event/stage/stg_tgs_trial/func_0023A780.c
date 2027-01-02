@@ -32,17 +32,17 @@ int EvProgDoctorMemo1st(void) {
         int a;
         int b;
         int c;
-        short x0C;
-        short x0E;
-        short x10;
-        short x12;
+        short x0;
+        short y0;
+        short x1;
+        short y1;
         char pad14[0x1B];
         unsigned char x2F;
-        char x30;
-        char x31;
-        char x32;
-        char x33;
-        unsigned char x34;
+        char alpha_a;
+        char alpha_b;
+        char alpha_c;
+        char alpha_d;
+        unsigned char alpha_fix;
         char pad35[0xB];
         short h40;
         short h42;
@@ -83,26 +83,26 @@ int EvProgDoctorMemo1st(void) {
         sp10.h40 = 3;
         if (D_01137720 == 9) {
             sp10.x2F = 0x80 - (int)(128.0f * D_01137700 / 2.0f);
-            sp10.x30 = 0;
-            sp10.x31 = 1;
-            sp10.x32 = 0;
-            sp10.x33 = 1;
-            sp10.x34 = 0x80;
+            sp10.alpha_a = 0;
+            sp10.alpha_b = 1;
+            sp10.alpha_c = 0;
+            sp10.alpha_d = 1;
+            sp10.alpha_fix = 0x80;
             sp10.h42 |= 0x20;
         } else {
             sp10.x2F = 0x80;
-            sp10.x30 = 0;
-            sp10.x31 = 1;
-            sp10.x32 = 0;
-            sp10.x33 = 1;
-            sp10.x34 = 0x80;
+            sp10.alpha_a = 0;
+            sp10.alpha_b = 1;
+            sp10.alpha_c = 0;
+            sp10.alpha_d = 1;
+            sp10.alpha_fix = 0x80;
             sp10.h42 |= 0x20;
             asm { nop }
         }
-        sp10.x0C = 0x6C0;
-        sp10.x0E = 0x500;
-        sp10.x10 = 0xEC0;
-        sp10.x12 = 0xD00;
+        sp10.x0 = 0x6C0;
+        sp10.y0 = 0x500;
+        sp10.x1 = 0xEC0;
+        sp10.y1 = 0xD00;
         sp10.h42 |= 2;
         PictureDraw((void *)&sp10);
         if (D_01137720 == 7) {

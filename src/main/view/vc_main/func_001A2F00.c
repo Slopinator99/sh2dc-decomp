@@ -14,10 +14,10 @@ float vcGetMinInRoadDist(void);
 
 extern s32 D_002E2BE0;
 
-typedef struct { s8 p0[0x60]; float v60[1]; s8 p64[0x4]; f32 x68; s8 p6C[0x34]; float xA0[79]; f32 chara_eye_ang_y; s8 p1E0[0xA850]; s8 *cur_near_road_road_p; } Arg1;
+typedef struct { s8 p0[0x60]; float v60[1]; s8 p64[0x4]; f32 cam_tgt_pos_2; s8 p6C[0x34]; float xA0[79]; f32 chara_eye_ang_y; s8 p1E0[0xA850]; s8 *cur_near_road_road_p; } Arg1;
 typedef struct { s8 p0[0x44]; s32 x44; s8 p48[0x4]; u8 x4C; } S2;
-typedef struct { s8 p0[0x18]; f32 x18; f32 x1C; f32 x20; f32 x24; s8 p28[0x28]; float v50[4]; s8 p60[0x30]; float v90[4]; } S3;
-typedef struct { f32 x0; s8 p4[0x4]; f32 x8; } Arg0;
+typedef struct { s8 p0[0x18]; f32 rd_min_hx; f32 rd_max_hx; f32 rd_min_hz; f32 rd_max_hz; s8 p28[0x28]; float v50[4]; s8 p60[0x30]; float v90[4]; } S3;
+typedef struct { f32 x; s8 p4[0x4]; f32 z; } Arg0;
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 void vcCamTgtMvVecIsFlipedFromCharaFront(Arg0 *arg0, Arg1 *arg1, f32 fparg0, u8 arg2) {
     VuVec sp50;
@@ -64,10 +64,10 @@ void vcCamTgtMvVecIsFlipedFromCharaFront(Arg0 *arg0, Arg1 *arg1, f32 fparg0, u8 
         vuScaleXYZ(sp70, sp80, var_f22);
         vuAddXYZ(sp70, sp50, sp70);
         temp_f0_3 = vcGetMinInRoadDist();
-        var_f21_2 = spAC->x18 + temp_f0_3;
-        var_f22 = spAC->x1C - temp_f0_3;
-        var_f23 = spAC->x20 + temp_f0_3;
-        var_f24 = spAC->x24 - temp_f0_3;
+        var_f21_2 = spAC->rd_min_hx + temp_f0_3;
+        var_f22 = spAC->rd_max_hx - temp_f0_3;
+        var_f23 = spAC->rd_min_hz + temp_f0_3;
+        var_f24 = spAC->rd_max_hz - temp_f0_3;
         if (!(var_f21_2 <= var_f22)) {
             var_f22 = (var_f21_2 + var_f22) / 2.0f;
             var_f21_2 = var_f22;
@@ -80,8 +80,8 @@ void vcCamTgtMvVecIsFlipedFromCharaFront(Arg0 *arg0, Arg1 *arg1, f32 fparg0, u8 
         sp90[0] = CLAMP(sp90[0], var_f21_2, var_f22);
         sp90[2] = CLAMP(sp90[2], var_f23, var_f24);
         vcRotTransRoadArea(sp70, spAC->v90, sp90);
-        arg0->x0 = sp70[0] - arg1->v60[0];
-        arg0->x8 = sp70[2] - arg1->x68;
+        arg0->x = sp70[0] - arg1->v60[0];
+        arg0->z = sp70[2] - arg1->cam_tgt_pos_2;
         if (!(vuLengthXZ(arg0) <= fparg0)) {
             shSinCosV(sp80, shAtanV(arg0));
             vuScaleXYZ(arg0, sp80, fparg0);

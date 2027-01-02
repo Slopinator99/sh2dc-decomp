@@ -9,7 +9,7 @@ f32 shAtanV(void *);
 f32 shSinCosV(void *, f32);
 f32 shGetDT(void);
 extern unsigned short D_010F6DD8;
-typedef struct { s8 p0[0x4]; f32 x4; } Arg0;
+typedef struct { s8 p0[0x4]; f32 y; } Arg0;
 void vcMakeBasicCamTgtMvVec(Arg0 *arg0, Arg0 *arg1, _VC_WORK *arg2, f32 fparg0) {
     VuVec sp50;
     VuVec sp60;
@@ -26,8 +26,8 @@ void vcMakeBasicCamTgtMvVec(Arg0 *arg0, Arg0 *arg1, _VC_WORK *arg2, f32 fparg0) 
         vuScaleXYZ(arg0, sp60, fparg0);
     }
     if ((shGetDT() == 0.0f) && !(D_010F6DD8 & 0x10)) {
-        arg0->x4 = 0.0f;
+        arg0->y = 0.0f;
         return;
     }
-    arg0->x4 = arg1->x4 - arg2->cam_tgt_pos[1];
+    arg0->y = arg1->y - arg2->cam_tgt_pos[1];
 }

@@ -3,7 +3,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s64 pts, dts; s32 pos, len; } Ts;
-typedef struct { u8 *data; s32 p4; s32 n; s32 pC[11]; u32 unk38; s32 p3C; s32 sema; s32 p44[3]; Ts *ts; s32 tsn, count, wt; } F;
+typedef struct { u8 *data; s32 p4; s32 n; s32 pC[11]; u32 env_ipubp; s32 p3C; s32 sema; s32 p44[3]; Ts *ts; s32 tsn, count, wt; } F;
 void WaitSema(s32); void shSemaSignal(s32);
 static inline s32 ck(s32 p, s32 l, s32 a, s32 n) {
     return (a + n - p) % n < l;
@@ -25,7 +25,7 @@ s32 viBufGetTs(F *f, Ts *ts) {
 
     d4madr = *(volatile u32 *)0x1000B410;
     ipubp = *(volatile u32 *)0x10002020;
-    bp = f->unk38 & 0x7F;
+    bp = f->env_ipubp & 0x7F;
     fp = (ipubp >> 16) & 3;
     ifc = (ipubp >> 8) & 0xF;
     d4madr_next = d4madr - ((fp + ifc) << 4);

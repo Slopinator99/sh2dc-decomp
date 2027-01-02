@@ -18,7 +18,7 @@ typedef struct {
         Vec pos;  /* types 1 and 2 */
         s32 obj;  /* type 3 */
     } u;
-    Vec x20;
+    Vec hobj_wall_nl;
     s32 hobj_wall_pd;
 } Hit;
 
@@ -64,7 +64,7 @@ void clSetOneBattleResult(_CL_BATTLE_QUE *que, Hit *hit, Vec *dir) {
         D_004C14B0[D_004C34F0].enable = 1;
         D_004C14B0[D_004C34F0].id = (s32)que->sc;
         D_004C14B0[D_004C34F0].atr = 1;
-        copyVec(&hit->x20, (Vec *)&D_004C14B0[D_004C34F0].pos);
+        copyVec(&hit->hobj_wall_nl, (Vec *)&D_004C14B0[D_004C34F0].pos);
         D_004C14B0[D_004C34F0].kind = que->kind;
         D_004C14B0[D_004C34F0].btlid = que->btlid;
         D_004C14B0[D_004C34F0].obj.en = (SubCharacter *)hit->u.obj;
@@ -72,7 +72,7 @@ void clSetOneBattleResult(_CL_BATTLE_QUE *que, Hit *hit, Vec *dir) {
         D_004C14B0[D_004C34F0].enable = 1;
         D_004C14B0[D_004C34F0].id = hit->u.obj;
         D_004C14B0[D_004C34F0].atr = 4;
-        copyVec(&hit->x20, (Vec *)&D_004C14B0[D_004C34F0].pos);
+        copyVec(&hit->hobj_wall_nl, (Vec *)&D_004C14B0[D_004C34F0].pos);
         copyVec(dir, (Vec *)&D_004C14B0[D_004C34F0].vec);
         D_004C14B0[D_004C34F0].kind = que->kind;
         D_004C14B0[D_004C34F0].btlid = que->btlid;

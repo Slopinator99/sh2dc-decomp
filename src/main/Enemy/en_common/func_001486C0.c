@@ -16,7 +16,7 @@ s32 fptosi(f32);
 typedef struct { s8 v[12]; } Tb;
 extern Tb D_002D2F28;
 
-typedef struct { f32 x0; f32 x4; f32 x8; s8 xC; s8 xD; s16 xE; } S1;
+typedef struct { f32 angle; f32 markangle; f32 dist; s8 step; s8 deadend; s16 timer; } S1;
 s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
     S1 *temp_s0;
     VuVec sp70;
@@ -46,23 +46,23 @@ s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
     vuSub(sp70, arg1, arg2);
     var_f21 = shAtanV(sp70);
     if (temp_f20 < 0.0f) {
-        temp_s0->x4 = var_f21;
-        temp_s0->x8 = -temp_f20;
-        temp_s0->xC = 0;
-        temp_s0->xE = 0;
-        temp_s0->xD = 0;
+        temp_s0->markangle = var_f21;
+        temp_s0->dist = -temp_f20;
+        temp_s0->step = 0;
+        temp_s0->timer = 0;
+        temp_s0->deadend = 0;
         return 0;
     }
-    if (temp_s0->xE > 0) {
-        temp_s0->xE -= shGetDF();
+    if (temp_s0->timer > 0) {
+        temp_s0->timer -= shGetDF();
         return 1;
     }
-    temp_s0->x8 = temp_f20;
+    temp_s0->dist = temp_f20;
     temp_f20 += 50.0f;
-    temp_s1 = temp_s0->xC;
+    temp_s1 = temp_s0->step;
     switch (temp_s1) {
     case 0:
-        temp_s0->xC = 1;
+        temp_s0->step = 1;
         temp_f22 = 0.2617994f + var_f21;
         shSinCosV_Scale(sp70, temp_f22, temp_f20);
         vuAdd(sp70, arg2, sp70);
@@ -75,16 +75,16 @@ s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
             var_f21 = temp_f22;
         } else if (!(temp_f23 < 0.0f) && (temp_f0 < 0.0f)) {
             var_f21 = temp_f24;
-        } else if (!(temp_f23 < 0.0f) && !(temp_f0 < 0.0f) && (++temp_s0->xD >= 3)) {
+        } else if (!(temp_f23 < 0.0f) && !(temp_f0 < 0.0f) && (++temp_s0->deadend >= 3)) {
             var_f21 = 3.1415927f + var_f21;
-            temp_s0->xC = -1;
+            temp_s0->step = -1;
         } else {
             var_f21 -= 0.0017453292f;
-            temp_s0->xC = 2;
+            temp_s0->step = 2;
         }
         break;
     case 1:
-        var_f24 = shAngleRegulate(var_f21 - temp_s0->x0);
+        var_f24 = shAngleRegulate(var_f21 - temp_s0->angle);
         if (var_f24 == 0.0f) {
             var_f24 = 0.017453292f;
         }
@@ -97,7 +97,7 @@ s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
             } else if (!(var_f24 <= 0.0f)) {
                 var_f2 = 1.0f;
             }
-            var_f22 = temp_s0->x0 + (0.2617994f * var_f2);
+            var_f22 = temp_s0->angle + (0.2617994f * var_f2);
         }
         shSinCosV_Scale(sp70, var_f22, temp_f20);
         vuAdd(sp70, arg2, sp70);
@@ -107,14 +107,14 @@ s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
             temp_f20_3 = (f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f;
             {
                 f32 k0 = 0.5f;
-                temp_s0->xE = fptosi(temp_f20_3 * (1.0f + shSway1f(-0.5f, k0)));
+                temp_s0->timer = fptosi(temp_f20_3 * (1.0f + shSway1f(-0.5f, k0)));
             }
         } else {
             shSinCosV_Scale(sp70, var_f21, temp_f20);
             vuAdd(sp70, arg2, sp70);
             temp_f0_2 = enCheckPath(arg0, sp70, (f32 *)(arg2));
             if (temp_f0_2 < 0.0f) {
-                temp_s0->xE = fptosi((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
+                temp_s0->timer = fptosi((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
             } else {
                 if (var_f23 < temp_f0_2) {
                     var_f22 = var_f21;
@@ -126,27 +126,27 @@ s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
                 } else if (!(var_f24 <= 0.0f)) {
                     var_f2_2 = 1.0f;
                 }
-                temp_f24 = temp_s0->x0 - (0.2617994f * var_f2_2);
+                temp_f24 = temp_s0->angle - (0.2617994f * var_f2_2);
                 shSinCosV_Scale(sp70, temp_f24, temp_f20);
                 vuAdd(sp70, arg2, sp70);
                 if (enCheckPath(arg0, sp70, (f32 *)(arg2)) < 0.0f) {
                     var_f21 = temp_f24;
-                    temp_s0->xE = fptosi((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
+                    temp_s0->timer = fptosi((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
                 } else if (var_f23 < 0.0f) {
                     var_f21 = var_f22;
-                    temp_s0->xE = fptosi((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
+                    temp_s0->timer = fptosi((f32) (sp80.v[arg0->kind] * PAL(60, 50)) / 60.0f);
                 } else {
                     var_f21 = var_f22;
-                    temp_s0->xC = 2;
+                    temp_s0->step = 2;
                 }
             }
         }
         break;
     case -1:
-        var_f21 = temp_s0->x4;
-        if (enCalcAngleDifference(var_f21, temp_s0->x0) < 0.2617994f) {
-            temp_s0->xD = 0;
-            temp_s0->xC = 1;
+        var_f21 = temp_s0->markangle;
+        if (enCalcAngleDifference(var_f21, temp_s0->angle) < 0.2617994f) {
+            temp_s0->deadend = 0;
+            temp_s0->step = 1;
         }
         break;
     default:
@@ -184,9 +184,9 @@ s32 enSetPath(EnLOCAL_DATA *arg0, f32 *arg1, f32 *arg2) {
                 temp_s1 = -1;
             }
         }
-        temp_s0->xC = temp_s1;
+        temp_s0->step = temp_s1;
         break;
     }
-    temp_s0->x4 = shAngleRegulate(var_f21);
+    temp_s0->markangle = shAngleRegulate(var_f21);
     return 1;
 }

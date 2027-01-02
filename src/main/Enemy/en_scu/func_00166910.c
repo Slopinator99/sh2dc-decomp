@@ -6,7 +6,7 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-typedef struct { f32 x0; f32 x4; f32 x8; f32 xC; f32 x10; f32 x14; f32 x18; } Area;
+typedef struct { f32 pl_x_min; f32 pl_z_min; f32 pl_x_max; f32 pl_z_max; f32 pos_x; f32 pos_z; f32 dir; } Area;
 s32 enCheckDamage(EnLOCAL_DATA *);
 void enSCUAnimeSet(EnLOCAL_DATA *, s32);
 void enSCUAnimeReset(EnLOCAL_DATA *, s32);
@@ -46,8 +46,8 @@ void enSCUCtrlAmbush(EnLOCAL_DATA *p) {
         break;
     case 1:
     case 2:
-        v[0] = w->x10;
-        v[2] = w->x14;
+        v[0] = w->pos_x;
+        v[2] = w->pos_z;
         v[1] = p->scp->pos.y;
         q = &p->scp->pos.x;
         enSetPath(p, v, q);
@@ -86,13 +86,13 @@ void enSCUCtrlAmbush(EnLOCAL_DATA *p) {
         }
         break;
     case 3:
-        p->path.markangle = shAngleRegulate(w->x18 + 0.5f * shAngleRegulate(enGetPlayerDirection(p) - w->x18));
+        p->path.markangle = shAngleRegulate(w->dir + 0.5f * shAngleRegulate(enGetPlayerDirection(p) - w->dir));
         enMoveAngle(&p->path.angle, enSCUGetRotSpeed());
         p->scp->rot.y = p->path.angle;
         vuScale(v, enGetPlayerPos(p), 0.02f);
         x = fpToInt(v[0]);
         z = fpToInt(v[2]);
-        if (x < w->x0 || z < w->x4 || x > w->x8 || z > w->xC) {
+        if (x < w->pl_x_min || z < w->pl_z_min || x > w->pl_x_max || z > w->pl_z_max) {
             p->mlv = 0;
             p->slv = 0;
             return;

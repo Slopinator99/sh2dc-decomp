@@ -21,9 +21,9 @@ extern f32 D_003C3630;
 extern f32 D_003C3640;
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-typedef struct { f32 x0; f32 x4; f32 x8; s32 xC; } Arg0;
-typedef struct { s8 p0[0x6C]; s32 x6C; f32 x70; } S3;
-typedef struct { s8 p0[0x38]; f32 x38; f32 x3C; } S4;
+typedef struct { f32 x; f32 y; f32 z; s32 w; } Arg0;
+typedef struct { s8 p0[0x6C]; s32 cam_mv_type; f32 x70; } S3;
+typedef struct { s8 p0[0x38]; f32 sw_min_hz; f32 sw_max_hz; } S4;
 void vcMakeIdealCamPosUseVC_ROAD_DATA(Arg0 *arg0, _VC_WORK *arg1, s32 arg2) {
     VuVec sp60;
     f32 sp78;
@@ -65,25 +65,25 @@ void vcMakeIdealCamPosUseVC_ROAD_DATA(Arg0 *arg0, _VC_WORK *arg1, s32 arg2) {
     } else {
         var_f20 = *(f32 *)((s8 *)&D_003C3620 + ((arg2 & 0xFF) * 4));
     }
-    arg0->x0 = arg1->chara_pos[0] + (var_f20 * shSinF(arg1->cam_chara2ideal_ang_y));
-    arg0->x8 = arg1->chara_pos[2] + (var_f20 * shCosF(arg1->cam_chara2ideal_ang_y));
+    arg0->x = arg1->chara_pos[0] + (var_f20 * shSinF(arg1->cam_chara2ideal_ang_y));
+    arg0->z = arg1->chara_pos[2] + (var_f20 * shCosF(arg1->cam_chara2ideal_ang_y));
     temp_a0 = (void *)((s8 *)arg1->cur_near_road.road_p);
-    temp_v1 = temp_a0->x6C;
+    temp_v1 = temp_a0->cam_mv_type;
     switch (temp_v1) {
     case 0:
-        arg0->x4 = arg1->ideal_cam_pos_h + ((S3 *)(s8 *)arg1->cur_near_road.road_p)->x70;
+        arg0->y = arg1->ideal_cam_pos_h + ((S3 *)(s8 *)arg1->cur_near_road.road_p)->x70;
         break;
     case 1:
-        arg0->x4 = arg1->ideal_cam_pos_h;
+        arg0->y = arg1->ideal_cam_pos_h;
         break;
     }
-    arg0->xC = 0x3F800000;
+    arg0->w = 0x3F800000;
     sp78 = 0.0f;
     sp7C = 0.0f;
     temp_s0 = (s8 *)arg1 + 0xAA30;
     temp_f21 = fpAbs(arg1->cam_pos[1] - arg1->chara_pos[1]);
     temp_f21 = fpMax(temp_f21 - 750.0f, 0.0f);
-    arg0->x4 = CLAMP(arg0->x4, (*(S4 **)temp_s0)->x3C, (*(S4 **)temp_s0)->x38);
+    arg0->y = CLAMP(arg0->y, (*(S4 **)temp_s0)->sw_max_hz, (*(S4 **)temp_s0)->sw_min_hz);
     vcTransRotRoadArea(sp60, (s8 *)(temp_s0 + 0x50), (s8 *)arg1 + 0x1A0);
     sp78 = sp60[0];
     sp7C = sp60[2];
@@ -115,11 +115,11 @@ void vcMakeIdealCamPosUseVC_ROAD_DATA(Arg0 *arg0, _VC_WORK *arg1, s32 arg2) {
         asm { nop }
         var_f20 += temp_f0_2;
     }
-    arg0->x0 = arg1->chara_pos[0] + (var_f20 * shSinF(arg1->cam_chara2ideal_ang_y));
-    arg0->x8 = arg1->chara_pos[2] + (var_f20 * shCosF(arg1->cam_chara2ideal_ang_y));
+    arg0->x = arg1->chara_pos[0] + (var_f20 * shSinF(arg1->cam_chara2ideal_ang_y));
+    arg0->z = arg1->chara_pos[2] + (var_f20 * shCosF(arg1->cam_chara2ideal_ang_y));
     vcTransRotRoadArea(sp60, (s8 *)(temp_s0 + 0x50), arg0);
     vcAdjustXzInLimAreaUsingMIN_IN_ROAD_DIST(sp60, (void *)(&sp60[2]), (_VC_LIMIT_AREA *)((s8 *)(temp_s0 + 0x18)));
     vcRotTransRoadArea(sp60, (s8 *)(temp_s0 + 0x90), sp60);
-    arg0->x0 = sp60[0];
-    arg0->x8 = sp60[2];
+    arg0->x = sp60[0];
+    arg0->z = sp60[2];
 }

@@ -2,8 +2,8 @@
 #include "types.h"
 #include "version.h"
 typedef struct { f32 f[16]; } Sld; typedef struct { f32 f[12]; } Pld; typedef struct { f32 f[4]; } Lp; typedef struct { char *s[3]; } Sbb;
-typedef struct { u8 p0[5]; s8 x5, x6, x7, x8; u8 p1[0xA7]; } Ded;
-typedef struct { s16 x0, x2, x4; u8 p0[5]; s8 xB, xC, xD; u8 p1[2]; u8 x10, x11, x12, p2; s8 x14, x15; s16 x16, x18, x1A, x1C, p3; s32 x20; u8 x24, p4, x26, x27; s8 x28, x29; u8 x2A, x2B; s8 x2C, x2D; } Pfp;
+typedef struct { u8 p0[5]; s8 FakeSpotNum, FakePointNum, pointLNum, spotLNum; u8 p1[0xA7]; } Ded;
+typedef struct { s16 base_Ix, base_Iy, FO_timer; u8 p0[5]; s8 blurRatio, LesserA, GreaterA; u8 p1[2]; u8 SoftIter, SoftCit, SoftAref, p2; s8 SoftShift, TrimAlpha; s16 TexTrimEX, TexTrimEY, TexTrimSX, TexTrimSY, p3; s32 DOF_ZDepth; u8 KeyAlpha, p4, S1_iter, S1_alpha; s8 S1_shift, S1_baseIX; u8 S2_iter, S2_alpha; s8 S2_shift, S2_baseIX; } Pfp;
 typedef struct { u8 b[8][8]; u8 p[0xC50]; } Pad;
 extern u8 D_002D6DF0, D_002D6DE0, D_002D6EB0, D_002D6EB1, D_002D6EB2, D_002D6EB3, D_002D6E00, D_002D6E30, D_002D6EA0, D_002D6EA1, D_002D6EA2, D_002D6EA3, D_002D6EA5, D_002D6DF6, D_002D6DF5; extern s8 D_002D6EB6, D_002D6EB7; extern s32 D_002D6EB4, D_002D6E20, D_002D6E24, D_002D6E28, D_002D6E2C;
 extern f32 D_002D6AD0, D_002D6AD4, D_002D6AD8, D_002D6B20, D_002D6B28, D_002D6B2C, D_002D6B30, D_002D6B34, D_002D6B38, D_002D6C30, D_002D6C34, D_002D6C38, D_002D6C3C, D_002D6C40, D_002D6C44, D_002D6C48, D_002D6C50, D_002D6C54, D_002D6C58, D_002D6C60, D_002D6C64, D_002D6C68, D_002D6C98, D_002D6C9C, D_002D6CC0, D_002D6CC8, D_002D6CCC, D_002D6E10, D_002D6E14, D_002D6E18, D_002D6E1C;
@@ -64,20 +64,20 @@ void kari_DBG_print_junbi(u64 *res) {
     case 7:
         ded = Get_NowDrawEnvData();
 #ifdef VERSION_2001
-        realsnum = ded->x5; snum = ded->x8;
+        realsnum = ded->FakeSpotNum; snum = ded->spotLNum;
         if (snum > 0) realsnum += snum; else snum = 0;
 #else
-        snum = ded->x8 + 1; realsnum = ded->x5 + snum;
+        snum = ded->spotLNum + 1; realsnum = ded->FakeSpotNum + snum;
 #endif
         if (realsnum <= 0) break;
         if (D_002D6DF6 > realsnum) D_002D6DF6 = 0;
         sld = (Sld *)(ded + 1);
 #ifdef VERSION_2001
-        sld = (Sld *)((Pld *)sld + ded->x7);
+        sld = (Sld *)((Pld *)sld + ded->pointLNum);
         no = D_002D6DF6;
-        if (!(no < ded->x8)) {
+        if (!(no < ded->spotLNum)) {
             sld += snum;
-            sld = (Sld *)((Pld *)sld + ded->x6);
+            sld = (Sld *)((Pld *)sld + ded->FakePointNum);
             sld += no - snum;
         } else {
             sld += (u8)no;
@@ -95,9 +95,9 @@ void kari_DBG_print_junbi(u64 *res) {
             sprintf(buf, "Pos = %f %f %f", sld->f[8], sld->f[9], sld->f[10]); E(8, iy + 0x20);
             sprintf(buf, "Dir = %f %f %f", sld->f[12], sld->f[13], sld->f[14]); E(8, iy + 0x28);
 #ifndef VERSION_2001
-        } else if (ded->x5 > 0) {
+        } else if (ded->FakeSpotNum > 0) {
             sld += snum;
-            sld = (Sld *)((Pld *)sld + (ded->x7 + ded->x6));
+            sld = (Sld *)((Pld *)sld + (ded->pointLNum + ded->FakePointNum));
             sld += no - snum;
             sprintf(buf, "ESE_SL%d %f %f %f", no, sld->f[0], sld->f[1], sld->f[2]); E(8, iy);
             sprintf(buf, "ESE_SL%d FallStart = %f %f ", D_002D6DF6, sld->f[6], 0.02f * sld->f[6]); E(8, iy + 8);
@@ -119,29 +119,29 @@ void kari_DBG_print_junbi(u64 *res) {
         sprintf(buf, "Filter %d", sh2gfw_Get_FilterCommand()); E(8, iy);
         pfp = sh2gfw_Get_FilterCommandParams();
         switch (sh2gfw_Get_FilterCommand()) {
-        case 5: sprintf(buf, "SF I=%d A=%d C=%d Shift=%d", pfp->x10, pfp->x12, pfp->x11, pfp->x14); E(0x58, iy); break;
+        case 5: sprintf(buf, "SF I=%d A=%d C=%d Shift=%d", pfp->SoftIter, pfp->SoftAref, pfp->SoftCit, pfp->SoftShift); E(0x58, iy); break;
         case 8: case 9: case 10:
-            sprintf(buf, "DF Z = %d  KeyA=%d  TAA=%d", pfp->x20, pfp->x24, pfp->x15); E(0x58, iy);
-            sprintf(buf, "S1IT=%d S1A=%d S1sh=%d S1ba=%d", pfp->x26, pfp->x27, pfp->x28, pfp->x29); E(0x58, iy + 0xA);
-            sprintf(buf, "S2IT=%d S2A=%d S2sh=%d S2ba=%d", pfp->x2A, pfp->x2B, pfp->x2C, pfp->x2D); E(0x58, iy + 0x14);
+            sprintf(buf, "DF Z = %d  KeyA=%d  TAA=%d", pfp->DOF_ZDepth, pfp->KeyAlpha, pfp->TrimAlpha); E(0x58, iy);
+            sprintf(buf, "S1IT=%d S1A=%d S1sh=%d S1ba=%d", pfp->S1_iter, pfp->S1_alpha, pfp->S1_shift, pfp->S1_baseIX); E(0x58, iy + 0xA);
+            sprintf(buf, "S2IT=%d S2A=%d S2sh=%d S2ba=%d", pfp->S2_iter, pfp->S2_alpha, pfp->S2_shift, pfp->S2_baseIX); E(0x58, iy + 0x14);
             break;
         case 6: case 7:
-            sprintf(buf, "SGD I=%d A=%d C=%d", pfp->x10, pfp->x12, pfp->x11); E(0x58, iy);
-            sprintf(buf, "SGD Ix=%d Iy=%d Shift=%d", pfp->x0, pfp->x0, pfp->x14); E(0x58, iy + 8);
+            sprintf(buf, "SGD I=%d A=%d C=%d", pfp->SoftIter, pfp->SoftAref, pfp->SoftCit); E(0x58, iy);
+            sprintf(buf, "SGD Ix=%d Iy=%d Shift=%d", pfp->base_Ix, pfp->base_Ix, pfp->SoftShift); E(0x58, iy + 8);
             break;
         case 0: case 1:
-            sprintf(buf, "%d %d", pfp->x0 - 4, pfp->x2 - 4); E(0x58, iy);
-            sprintf(buf, "%d %d %d %d", pfp->x1A, pfp->x1C, pfp->x16, pfp->x18); E(0x58, iy + 8);
+            sprintf(buf, "%d %d", pfp->base_Ix - 4, pfp->base_Iy - 4); E(0x58, iy);
+            sprintf(buf, "%d %d %d %d", pfp->TexTrimSX, pfp->TexTrimSY, pfp->TexTrimEX, pfp->TexTrimEY); E(0x58, iy + 8);
             break;
-        case 2: sprintf(buf, "%d %d BR=%d", pfp->x0 - 4, pfp->x2 - 4, pfp->xB); E(0x58, iy); break;
-        case 3: case 4: default: sprintf(buf, "%d %d BR=%d LA=%d GA=%d T=%d", pfp->x0 - 4, pfp->x2 - 4, pfp->xB, pfp->xC + 0x7F, pfp->xD + 0xE0, pfp->x4); E(0x58, iy); break;
+        case 2: sprintf(buf, "%d %d BR=%d", pfp->base_Ix - 4, pfp->base_Iy - 4, pfp->blurRatio); E(0x58, iy); break;
+        case 3: case 4: default: sprintf(buf, "%d %d BR=%d LA=%d GA=%d T=%d", pfp->base_Ix - 4, pfp->base_Iy - 4, pfp->blurRatio, pfp->LesserA + 0x7F, pfp->GreaterA + 0xE0, pfp->FO_timer); E(0x58, iy); break;
         }
         break;
     case 11:
         ded = Get_NowDrawEnvData();
-        if (ded->x7 == 0) break;
+        if (ded->pointLNum == 0) break;
         pld = (Pld *)(ded + 1);
-        if (V2001S(ded->x8 >= 0, ded->x8 >= 0, ded->x8 > 0)) pld = (Pld *)((Sld *)pld + V2001S((ded->x8 + 1), (ded->x8 + 1), ded->x8));
+        if (V2001S(ded->spotLNum >= 0, ded->spotLNum >= 0, ded->spotLNum > 0)) pld = (Pld *)((Sld *)pld + V2001S((ded->spotLNum + 1), (ded->spotLNum + 1), ded->spotLNum));
         no = D_002D6DF5; pld += no;
         sprintf(buf, "PL%d %f %f %f", (u8)no, pld->f[0], pld->f[1], pld->f[2]); E(8, iy);
         sprintf(buf, "PL%d FallStart = %f %f ", D_002D6DF5, pld->f[4], 0.02f * pld->f[4]); E(8, iy + 8);

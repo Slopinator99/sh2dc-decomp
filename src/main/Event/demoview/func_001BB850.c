@@ -11,9 +11,9 @@ typedef struct {
     f32 target[4];
     s8 p20[0x10];
     f32 color[4];
-    f32 x40;
-    f32 x44;
-    f32 x48;
+    f32 falloff_0;
+    f32 falloff_1;
+    f32 cone_0;
     s8 p4C[4];
     s32 on;
     s8 p54[0xC];
@@ -291,8 +291,8 @@ s32 DdsPlay(Demo *o) {
                 a[j] = MIX(light[i].pos[j]);
                 color[j] = MIX(light[i].color[j]);
             }
-            x = MIX(light[i].x40);
-            y = MIX(light[i].x44);
+            x = MIX(light[i].falloff_0);
+            y = MIX(light[i].falloff_1);
             sh2gfw_Set_DemoPointLight(n, a, color, x, y);
         }
         i++;
@@ -306,9 +306,9 @@ s32 DdsPlay(Demo *o) {
             }
             vuSub(dir, b, a);
             vuNormalize(dir, dir);
-            x = MIX(light[i].x40);
-            y = MIX(light[i].x44);
-            z = MIX(light[i].x48);
+            x = MIX(light[i].falloff_0);
+            y = MIX(light[i].falloff_1);
+            z = MIX(light[i].cone_0);
             a[3] = 1.0f;
             dir[3] = 0.0f;
             sh2gfw_Set_SpotLight(dir, a, color, x, y, z, 0);

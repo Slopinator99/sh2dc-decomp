@@ -38,13 +38,13 @@ typedef struct {
     } blk[4];               /* 0x2C */
     int grid[5][5];         /* 0x3C */
     int xA0;                /* 0xA0 */
-    int xA4;                /* 0xA4 */
-    int xA8;                /* 0xA8 */
-    int xAC;                /* 0xAC */
-    int xB0;                /* 0xB0 */
-    int xB4;                /* 0xB4 */
-    int xB8;                /* 0xB8 */
-    int xBC;                /* 0xBC */
+    int unit;                /* 0xA4 */
+    int load;                /* 0xA8 */
+    int need;                /* 0xAC */
+    int lock;                /* 0xB0 */
+    int miss;                /* 0xB4 */
+    int hide_map;                /* 0xB8 */
+    int hide_map_request;                /* 0xBC */
     int xC0;                /* 0xC0 */
     int xC4;                /* 0xC4 */
     int xC8;                /* 0xC8 */
@@ -133,9 +133,9 @@ int loadBgAll_PrepareAround(int *loading, int *require) {
         *require = reqUnits;
     }
     w->xA0 = reqUnits;
-    w->xA4 = lockUnits;
-    w->xA8 = prio;
-    w->xAC = ret;
-    w->xB0 = miss;
+    w->unit = lockUnits;
+    w->load = prio;
+    w->need = ret;
+    w->lock = miss;
     return ret;
 }

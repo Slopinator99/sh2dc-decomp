@@ -2,7 +2,7 @@
 /* BoatCheckAnime (src/Chacter/m3_boat.c, beta debug symbols, align) */
 typedef struct {
     char pad000[0x2B1];
-    signed char x2B1;       /* 0x2B1 */
+    signed char anime_comp_type;       /* 0x2B1 */
 } BoatChr;
 typedef struct {
     BoatChr *chr;           /* 0x00 */
@@ -50,15 +50,15 @@ void BoatCheckAnime(void *chr) {
             D_0120D724 = 1;
         }
     }
-    if (c->x2B1 < 3) {
+    if (c->anime_comp_type < 3) {
         bot_flg_off(&b->flg, 2);
     }
-    if (c->x2B1 < 9) {
+    if (c->anime_comp_type < 9) {
         bot_flg_off(&b->flg, 4);
     } else {
         shCharacterAnimeSpeedAddY(chr, 0x40);
     }
-    if (c->x2B1 == -1) {
+    if (c->anime_comp_type == -1) {
         bot_flg_on(&b->flg2, 1);
     } else {
         bot_flg_off(&b->flg2, 1);

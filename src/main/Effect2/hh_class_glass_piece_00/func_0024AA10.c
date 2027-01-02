@@ -7,7 +7,7 @@ typedef struct {
     int step;           /* 0x10 */
     char pad14[8];
     float time;         /* 0x1C */
-    Vec4 x20;           /* 0x20 */
+    Vec4 Verocity_0;           /* 0x20 */
 } GlassObj;
 typedef struct {
     char pad00[0x10];
@@ -69,7 +69,7 @@ unsigned int HH_Class_GlassPiece_00(void *pBlock, GlassElem *pE) {
                 k = *by;
                 *by = 0.0f;
                 k /= HH_MathWrapper_Sqrtf(sceVu0InnerProduct(&b, &b));
-                sceVu0CopyVector(&c, &o->x20);
+                sceVu0CopyVector(&c, &o->Verocity_0);
                 c.v[1] = 0.0f;
                 c.v[3] = 0.0f;
                 pd->v[1] = k * HH_MathWrapper_Sqrtf(sceVu0InnerProduct(&c, &c));

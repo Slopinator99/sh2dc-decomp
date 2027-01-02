@@ -94,7 +94,7 @@ void DdsPlayCamera(void) {
         }
     }
 }
-typedef struct { FloatVec4 pos, rot; f32 unk20[3], unk2C; f32 unk30, unk34, unk38, unk3C; f32 unk40, unk44, unk48, unk4C; s32 unk50; s32 p54[3]; } Light;
+typedef struct { FloatVec4 pos, rot; f32 unk20[3], unk2C; f32 color_0, color_1, color_2, color_3; f32 falloff_0, falloff_1, cone_0, cone_1; s32 visible; s32 p54[3]; } Light;
 extern Light D_011445B0[], D_01144910[];
 extern struct { s8 p[0x40]; Light l[1]; } D_011448D0;
 void DdsPlayLight(s32 n) {
@@ -132,23 +132,23 @@ void DdsPlayLight(s32 n) {
             RotationToInterest(&D_011448D0.l[n].pos, &d, &D_011448D0.l[n].rot, 0);
             break;
         case 8:
-            D_01144910[n].unk30 = DdsReadFloat2();
-            D_01144910[n].unk34 = DdsReadFloat2();
-            D_01144910[n].unk38 = DdsReadFloat2();
+            D_01144910[n].color_0 = DdsReadFloat2();
+            D_01144910[n].color_1 = DdsReadFloat2();
+            D_01144910[n].color_2 = DdsReadFloat2();
             break;
         case 9:
-            D_01144910[n].unk40 = DdsReadFloat2();
-            D_01144910[n].unk44 = DdsReadFloat2();
+            D_01144910[n].falloff_0 = DdsReadFloat2();
+            D_01144910[n].falloff_1 = DdsReadFloat2();
             break;
         case 10:
-            D_01144910[n].unk48 = DdsReadFloat2();
-            D_01144910[n].unk4C = DdsReadFloat2();
+            D_01144910[n].cone_0 = DdsReadFloat2();
+            D_01144910[n].cone_1 = DdsReadFloat2();
             break;
         case 1:
-            D_01144910[n].unk50 = 1;
+            D_01144910[n].visible = 1;
             break;
         case 2:
-            D_01144910[n].unk50 = 0;
+            D_01144910[n].visible = 0;
             break;
         case 0:
         case 11:

@@ -2,17 +2,17 @@
 /* EventCheckLookLine (src/Event/event.c) */
 #include "types.h"
 
-typedef struct { f32 x0, x4, x8, xC; f32 x10, x14, x18, x1C; f32 x20; } Line;
+typedef struct { f32 position_0, position_1, position_2, position_3; f32 interest_0, interest_1, interest_2, interest_3; f32 roll; } Line;
 s32 EventCheckLookLine(Line *line, f32 x0, f32 z0, f32 x1, f32 z1) {
     Line c = *line;
     register s32 r = 0;
 
     asm {
         .set noreorder
-        lwc1 f7, c.x10
-        lwc1 f8, c.x14
-        lwc1 f1, c.x0
-        lwc1 f2, c.x8
+        lwc1 f7, c.interest_0
+        lwc1 f8, c.interest_1
+        lwc1 f1, c.position_0
+        lwc1 f2, c.position_2
         nop
         sub.s f0, f0, f0
         sub.s f12, f12, f1

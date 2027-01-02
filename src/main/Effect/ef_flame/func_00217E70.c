@@ -5,18 +5,18 @@
 typedef struct {
     float time;         /* 0x00 */
     float cycle;        /* 0x04 */
-    float x08;          /* 0x08 */
-    float x0C;          /* 0x0C */
+    float width_cycle_param;          /* 0x08 */
+    float height_cycle_param;          /* 0x0C */
     char pad10[0x10];
     FloatVec4 rot;           /* 0x20 */
     FloatVec4 trans;         /* 0x30 */
     char pad40[0x10];
     FloatVec4 start;         /* 0x50 */
-    float x60;          /* 0x60 */
-    float x64;          /* 0x64 */
-    float x68;          /* 0x68 */
-    float x6C;          /* 0x6C */
-    float x70;          /* 0x70 */
+    float w_right_ratio;          /* 0x60 */
+    float w_enlarge_speed;          /* 0x64 */
+    float h_enlarge_speed;          /* 0x68 */
+    float w_enlarge_time;          /* 0x6C */
+    float h_enlarge_time;          /* 0x70 */
     char pad74[0xC];
 } Cycle;
 typedef struct {
@@ -72,8 +72,8 @@ void RenewFlameSize(EffObj *o, FlameObj *f) {
         s = shSinF(3.1415927f * r);
         x = o->x;
         z = o->z;
-        EnlargeFlameSize(f->kind == 3 ? GetBehindAngelaFlameLifeTimer(f->no) : f->time, f->cyc[i].x64, f->cyc[i].x68,
-                         f->cyc[i].x6C, f->cyc[i].x70, &x, &z);
+        EnlargeFlameSize(f->kind == 3 ? GetBehindAngelaFlameLifeTimer(f->no) : f->time, f->cyc[i].w_enlarge_speed, f->cyc[i].h_enlarge_speed,
+                         f->cyc[i].w_enlarge_time, f->cyc[i].h_enlarge_time, &x, &z);
         if (f->cyc[i].time == 0.0f) {
             SetFlameCycleData(f->kind, &f->cyc[i]);
             SetFlameStartPos(f->kind, x, z, &f->cyc[i].start);
@@ -93,11 +93,11 @@ void RenewFlameSize(EffObj *o, FlameObj *f) {
             v.v[2] = f->cyc[i].trans.v[2] *
                      fabsf(shSinF(3.1415927f * (4.0f * f->cyc[i].time / f->cyc[i].cycle)));
         }
-        dx = f->cyc[i].x08 * s;
-        dz = f->cyc[i].x0C * s;
+        dx = f->cyc[i].width_cycle_param * s;
+        dz = f->cyc[i].height_cycle_param * s;
         x += dx;
         z += dz;
-        SetFlameVertex(f->kind, x, z, &v, &f->cyc[i].start, r, f->cyc[i].x60, &o->quad[i]);
+        SetFlameVertex(f->kind, x, z, &v, &f->cyc[i].start, r, f->cyc[i].w_right_ratio, &o->quad[i]);
         FlameLocalRot(&o->quad[i], &f->cyc[i].rot);
         if (f->kind == 3) {
             RenewFlameRGBA(r, 0x80, &o->quad[i]);

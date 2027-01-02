@@ -4,7 +4,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 
-typedef struct { f32 x0[4]; f32 x10[4]; f32 x20[4]; f32 x30[4]; f32 x40[4]; f32 x50[4]; } FogPart;
+typedef struct { f32 pos[4]; f32 mv[4]; f32 dd[4]; f32 degree[4]; f32 x40[4]; f32 x50[4]; } FogPart;
 extern FogPart D_005A4590[];
 extern f32 D_005BA340[4];
 extern s16 D_0120E040;
@@ -22,17 +22,17 @@ void fogBlow(f32 *src) {
             return;
         }
         p = &D_005A4590[D_0120E040++ + 500];
-        vuCopyPoint(p->x0, src);
+        vuCopyPoint(p->pos, src);
         shRandV_Scale(v, 0.1f);
-        vuAdd(p->x10, src + 4, v);
-        p->x10[3] = 0.0f;
-        vuZero(p->x20);
-        vuZero(p->x30);
+        vuAdd(p->mv, src + 4, v);
+        p->mv[3] = 0.0f;
+        vuZero(p->dd);
+        vuZero(p->degree);
         vuZero(p->x40);
         p->x40[0] = shRandF();
         p->x40[1] = shRandF();
         vuZero(p->x50);
         p->x50[0] = D_005BA3EE / 4;
-        p->x20[0] = src[7];
+        p->dd[0] = src[7];
     }
 }

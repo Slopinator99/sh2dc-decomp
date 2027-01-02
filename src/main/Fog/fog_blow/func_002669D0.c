@@ -3,15 +3,15 @@
 #pragma fast_fptosi on
 #include "asm_mark.h"
 typedef struct {
-    float x00[4];
-    float x10[4];
-    float x20[4];
-    float x30[4];
+    float pos[4];
+    float mv[4];
+    float dd[4];
+    float degree[4];
     float x40[4];
     float Gravity;
     float Expand;
-    int x58;
-    int x5C;
+    int bounce;
+    int erase;
 } Part;
 typedef struct {
     int x[8];
@@ -84,9 +84,9 @@ void fogMoveParticle2(void) {
     p = fwork2;
     for (i = 0; i < D_0120E040; i++, p++) {
         CP96(spr, p);
-        if (spr->x5C != 0) {
+        if (spr->erase != 0) {
             spr->Gravity *= 0.75f;
-            if (spr->x5C == 100 || spr->Gravity <= 1.0f) {
+            if (spr->erase == 100 || spr->Gravity <= 1.0f) {
                 if (--D_0120E040 == 0) {
                     return;
                 }
@@ -95,8 +95,8 @@ void fogMoveParticle2(void) {
                     CP96(spr, q);
                 }
             }
-        } else if (spr->x58 > 0) {
-            spr->x5C = 1;
+        } else if (spr->bounce > 0) {
+            spr->erase = 1;
         }
         fog_part_blow();
         t = D_005BA3EE;

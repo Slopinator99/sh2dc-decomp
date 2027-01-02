@@ -9,7 +9,7 @@ f32 sceVu0ApplyMatrix(void *, void *, void *);
 
 extern s32 D_0036FC50;
 
-typedef struct { f32 x0; f32 x4; f32 x8; } Arg2;
+typedef struct { f32 x; f32 y; f32 z; } Arg2;
 void shGetEnemyEDBAttackPos(SubCharacter *arg0, Arg2 *arg1, Arg2 *arg2, s32 arg3) {
     VuVec sp40;
     VuVec sp50;
@@ -56,9 +56,9 @@ void shGetEnemyEDBAttackPos(SubCharacter *arg0, Arg2 *arg1, Arg2 *arg2, s32 arg3
         sp50[2] += var_s0->x48;
         sp50[3] = 1.0f;
         sceVu0ApplyMatrix(arg2, sp70, sp50);
-        arg2->x0 -= arg1->x0;
-        arg2->x4 -= arg1->x4;
-        arg2->x8 -= arg1->x8;
+        arg2->x -= arg1->x;
+        arg2->y -= arg1->y;
+        arg2->z -= arg1->z;
         vuNormalize(arg2, arg2);
         return;
     case V2001(0x3B, 0x35):

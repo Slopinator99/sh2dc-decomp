@@ -5,7 +5,7 @@
 #include "vector_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 x0, x2; s16 x4; u16 x6, x8; u8 xA; } Inf;
+typedef struct { u16 name, frame; s16 speed; u16 start, end; u8 loop; } Inf;
 extern s32 D_01144FB8; s32 shGetDF(void); void animeBlendStart(shAnime3d *, s32, s32, s32); void *shExec(void *, shSkelton *, s32, s32 *); void shCharacterAnimeCalcComplement(shAnime3d *);
 s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
     s32 result;
@@ -33,7 +33,7 @@ s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
         break;
     case 1:
 { u16 src = ap->cur_frame.x; u16 d = ap->cur_frame.y; des_frame = d; frame = src == d ? 1 : 0; }
-        ap->total_speed.x = dt * (((Inf *)ap->anim_b)->x4 + ap->c_speed.x);
+        ap->total_speed.x = dt * (((Inf *)ap->anim_b)->speed + ap->c_speed.x);
         ap->c_count.x += ap->total_speed.x;
         inter = ap->cur_frame.y - ap->cur_frame.x;
         inter = inter ? inter : 1;
@@ -43,27 +43,27 @@ s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
             frame = 1;
         }
         ap->total_count += ap->total_speed.x;
-        if (ap->cur_frame.x >= ((Inf *)ap->anim_b)->x8) {
-            ap->cur_frame.x = ((Inf *)ap->anim_b)->x8;
+        if (ap->cur_frame.x >= ((Inf *)ap->anim_b)->end) {
+            ap->cur_frame.x = ((Inf *)ap->anim_b)->end;
             ap->total_count = ap->cur_frame.x << 12;
             ap->c_count.x = 0;
             ap->comp_type = -1;
         }
         if ((D_01144FB8 >> 6) & 1) {
-            ap->cur_frame.x = ((Inf *)ap->anim_b)->x8;
+            ap->cur_frame.x = ((Inf *)ap->anim_b)->end;
             frame = 1;
         }
-        if (((Inf *)ap->anim_b)->xA == 1) {
-            ap->total_count %= ((Inf *)ap->anim_b)->x2 << 12;
+        if (((Inf *)ap->anim_b)->loop == 1) {
+            ap->total_count %= ((Inf *)ap->anim_b)->frame << 12;
         } else {
-            ap->total_count = ap->total_count > ((Inf *)ap->anim_b)->x8 << 12 ? ((Inf *)ap->anim_b)->x8 << 12 : ap->total_count;
-            if (ap->total_count == ((Inf *)ap->anim_b)->x8 << 12) {
+            ap->total_count = ap->total_count > ((Inf *)ap->anim_b)->end << 12 ? ((Inf *)ap->anim_b)->end << 12 : ap->total_count;
+            if (ap->total_count == ((Inf *)ap->anim_b)->end << 12) {
                 ap->c_count.x = 0;
-                ap->cur_frame.x = ((Inf *)ap->anim_b)->x8;
+                ap->cur_frame.x = ((Inf *)ap->anim_b)->end;
             }
         }
         if (frame) {
-            ap->cur_frame.x %= (u32)((Inf *)ap->anim_b)->x2;
+            ap->cur_frame.x %= (u32)((Inf *)ap->anim_b)->frame;
             if (des_frame != ap->cur_frame.x) {
                 for (stp = ap->top; stp != 0; stp = stp->next) {
                     if ((s32)stp->untouchable == 0) {
@@ -95,20 +95,20 @@ s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
             result = 0;
             inter = 0;
             while (result == 0) {
-                if (ap->cur_frame.y >= ((Inf *)ap->anim_b)->x8) {
+                if (ap->cur_frame.y >= ((Inf *)ap->anim_b)->end) {
                     break;
                 }
                 adr = shExec(adr, ap->top, 1, &result);
                 ap->cur_frame.y++;
                 inter++;
             }
-            if (((Inf *)ap->anim_b)->xA == 1) {
-                ap->cur_frame.y %= (u32)((Inf *)ap->anim_b)->x2;
+            if (((Inf *)ap->anim_b)->loop == 1) {
+                ap->cur_frame.y %= (u32)((Inf *)ap->anim_b)->frame;
             } else {
-                if (ap->cur_frame.x == ((Inf *)ap->anim_a)->x2 - 1) {
+                if (ap->cur_frame.x == ((Inf *)ap->anim_a)->frame - 1) {
                     ap->comp_type = -1;
                 }
-                if (ap->cur_frame.y == ((Inf *)ap->anim_b)->x2) {
+                if (ap->cur_frame.y == ((Inf *)ap->anim_b)->frame) {
                     ap->cur_frame.y--;
                 }
             }
@@ -124,7 +124,7 @@ s32 shCharacterDramaAnimeExecMain(shAnime3d *ap) {
         while (result == 0) {
             adr = shExec(adr, ap->top, 1, &result);
             inter++;
-            if (((Inf *)ap->anim_b)->x8 == inter) {
+            if (((Inf *)ap->anim_b)->end == inter) {
                 break;
             }
         }

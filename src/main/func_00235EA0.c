@@ -17,7 +17,7 @@ s32 sh2ScfMakeDateStrByLocalTimeFromJST(s8 *, void *);
 #endif
 #ifdef VERSION_2001
 /* 2001: a save holds the two times only, and there are five difficulty marks and no pages for date and time */
-typedef struct { u8 x0, x1, x2, x3, x4, x5, x6, x7; volatile f32 x8, xC; } A1;
+typedef struct { u8 dirid, fileid, scene, b_level, r_level, status, x6, x7; volatile f32 time, total_time; } A1;
 #ifdef VERSION_PAL
 #define MARKS D_PAL_0036F1B0
 #define MARKS_LARGE D_PAL_0036F1C0
@@ -30,18 +30,18 @@ void mcDrawAddInfo(A1 *a, s32 b)
     S7 ta;
     S7 tb;
     s32 k = D_011F3300->menu_infotype;
-    if (a->x5 == 0 && k <= 2)
+    if (a->status == 0 && k <= 2)
         k = 0;
     fontAllCenter2On();
     if (D_01236266 == 0) {
         switch (k) {
         case 0:
-            mcPrintPlayTime(to_int(a->x8) / 60, 0x1D4, (s16)b + 4);
+            mcPrintPlayTime(to_int(a->time) / 60, 0x1D4, (s16)b + 4);
             break;
         case 1: {
-            s32 q = to_int(a->xC) / 60;
-            if (a->x2 == 0x50)
-                q = to_int((a->xC - a->x8)) / 60;
+            s32 q = to_int(a->total_time) / 60;
+            if (a->scene == 0x50)
+                q = to_int((a->total_time - a->time)) / 60;
             fontSetColorDirect(0x60, 0x60, 0x20, 0x80);
             mcPrintPlayTime(q, 0x1D4, (s16)b + 4);
         } break;
@@ -50,7 +50,7 @@ void mcDrawAddInfo(A1 *a, s32 b)
             ta = MARKS;
             k = 0;
             for (i = 0; i < 5; i++)
-                if (a->x5 & (1 << i))
+                if (a->status & (1 << i))
                     bufa[k++] = ta.a[i];
             if (k) {
                 bufa[k] = 0xFFFF;
@@ -62,12 +62,12 @@ void mcDrawAddInfo(A1 *a, s32 b)
         fontCrushOn();
         switch (k) {
         case 0:
-            mcPrintPlayTime(to_int(a->x8) / 60, 0x1D4, (s16)b + 8);
+            mcPrintPlayTime(to_int(a->time) / 60, 0x1D4, (s16)b + 8);
             break;
         case 1: {
-            s32 q = to_int(a->xC) / 60;
-            if (a->x2 == 0x50)
-                q = to_int((a->xC - a->x8)) / 60;
+            s32 q = to_int(a->total_time) / 60;
+            if (a->scene == 0x50)
+                q = to_int((a->total_time - a->time)) / 60;
             fontSetColorDirect(0x60, 0x60, 0x20, 0x80);
             mcPrintPlayTime(q, 0x1D4, (s16)b + 8);
         } break;
@@ -76,7 +76,7 @@ void mcDrawAddInfo(A1 *a, s32 b)
             tb = MARKS_LARGE;
             k = 0;
             for (i = 0; i < 5; i++)
-                if (a->x5 & (1 << i))
+                if (a->status & (1 << i))
                     bufb[k++] = tb.a[i];
             if (k) {
                 bufb[k] = 0xFFFF;
@@ -104,19 +104,19 @@ void mcDrawAddInfo(A1 *a, s32 b)
     char textb[16];
     S5 t;
     s32 k = D_011F3300->menu_infotype;
-    if (a->x5 == 0)
+    if (a->status == 0)
         k = 0;
     switch (k) {
     case 0: {
-        s32 q = to_int(a->x8) / 60;
+        s32 q = to_int(a->time) / 60;
         if (q > 599999u) q = 599999u;
         sprintf(texta, TIME_FORMAT, (u32)q / 60, (u32)q % 60);
         fontPrintStr(dicSetStr(texta), 0x13C, (s16)b + 4);
     } break;
     case 1: {
-        s32 q = to_int(a->xC) / 60;
-        if (a->x2 == 0x50)
-            q = to_int((a->xC - a->x8)) / 60;
+        s32 q = to_int(a->total_time) / 60;
+        if (a->scene == 0x50)
+            q = to_int((a->total_time - a->time)) / 60;
         if (q > 599999u) q = 599999u;
         sprintf(textb, TIME_FORMAT, (u32)q / 60, (u32)q % 60);
         fontSetColorDirect(0x60, 0x60, 0x20, 0x80);
@@ -127,7 +127,7 @@ void mcDrawAddInfo(A1 *a, s32 b)
         t = MARKS;
         k = 0;
         for (i = 0; i < 5; i++)
-            if (a->x5 & (1 << i))
+            if (a->status & (1 << i))
                 buf[k++] = t.a[i];
         if (k) {
             buf[k] = 0xFFFF;

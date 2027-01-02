@@ -29,7 +29,7 @@ typedef int u128 __attribute__((mode(TI)));
 extern Hit D_0058B2F0;
 typedef struct { s8 p0[0x20]; float v20[1]; s8 p24[0x4]; f32 pos_z; s8 p2C[0x8]; f32 rot_y; s8 p38[0xA8]; f32 b_pos_x; s8 pE4[0x4]; f32 b_pos_z; } S1;
 typedef struct { s8 p0[0x2]; s8 mlv; s8 slv; s8 sslv; s8 p5[0xB]; s32 flag; s8 p14[0xC]; S1 *scp; float v24[1]; s8 p28[0x18]; u128 vec; s8 p50[0x4C]; f32 p_dist; s8 pA0[0x20]; float xC0[8]; s32 tyu_tcomm; } Arg0;
-typedef struct { s8 p0[0x20]; float x20[1]; f32 x24; } S3;
+typedef struct { s8 p0[0x20]; float scp[1]; f32 path_angle; } S3;
 typedef struct { f32 x0; s8 p4[0x4]; f32 x8; } S4;
 void enTYUCtrlStraight(Arg0 *arg0) {
     VuVec sp20;
@@ -57,8 +57,8 @@ void enTYUCtrlStraight(Arg0 *arg0) {
         arg0->scp->rot_y = enCalcDirection(arg0->xC0, (f32 *)&arg0->scp->v20[0]);
         shSinCosV_Scale(arg0->scp->rot_y, enTYUGetSpeed(), (s8 *)&arg0->vec);
         temp_a0 = (void *)(arg0->scp);
-        if (vuDistXZ(temp_a0->x20, arg0->xC0) <= 100.0f) {
-            temp_a0->x24 -= 100.0f;
+        if (vuDistXZ(temp_a0->scp, arg0->xC0) <= 100.0f) {
+            temp_a0->path_angle -= 100.0f;
             arg0->flag |= 2;
             arg0->sslv = 3;
             arg0->mlv = 4;

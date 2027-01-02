@@ -13,9 +13,9 @@ typedef struct {
     f32 w;
 } __attribute__((aligned(16))) Vec;
 typedef struct Part {
-    struct Part *x0;
+    struct Part *next;
     s8 p4[0xC];
-    FloatMtx4 x10;
+    FloatMtx4 src_m;
 } Part;
 
 extern Vec D_002D1E60;
@@ -80,9 +80,9 @@ void shGetJamesLightPos_Calc_Chest(void) {
     part = (Part *)chara->sk_top;
     world = (*(FloatMtx4 *)(ShMtx4 *)&chara->mat);
     for (i = 0; i < 3; i++) {
-        part = part->x0;
+        part = part->next;
     }
-    chest = part->x10;
+    chest = part->src_m;
     chest.m[3][0] = chest.m[3][1] = chest.m[3][2] = 0.0f;
     chest.m[3][3] = 1.0f;
     pos[0] = 60.98f;
@@ -90,19 +90,19 @@ void shGetJamesLightPos_Calc_Chest(void) {
     pos[2] = 94.97f;
     pos[3] = 0.0f;
     sceVu0ApplyMatrix(pos, chest.m, pos);
-    pos[0] += part->x10.m[3][0];
-    pos[1] += part->x10.m[3][1];
-    pos[2] += part->x10.m[3][2];
-    pos[3] = part->x10.m[3][3];
+    pos[0] += part->src_m.m[3][0];
+    pos[1] += part->src_m.m[3][1];
+    pos[2] += part->src_m.m[3][2];
+    pos[3] = part->src_m.m[3][3];
     sceVu0ApplyMatrix(D_003FF840, (void *)&world, (void *)pos);
     target[0] = -9.0f;
     target[1] = -34.0f;
     target[2] = 1117.0f;
     target[3] = 0.0f;
     sceVu0ApplyMatrix(target, chest.m, target);
-    target[0] += part->x10.m[3][0];
-    target[1] += part->x10.m[3][1];
-    target[2] += part->x10.m[3][2];
+    target[0] += part->src_m.m[3][0];
+    target[1] += part->src_m.m[3][1];
+    target[2] += part->src_m.m[3][2];
     target[3] = 1.0f;
     vuCopy(D_003FF850, target);
     if (PlayerSearchVIewButtonCheck() != 0) {

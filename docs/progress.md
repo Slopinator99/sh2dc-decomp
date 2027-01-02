@@ -4036,3 +4036,27 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
   combined (a single float in the beta), and two fields at the end are new. They have names of ours: `memo_blink`, `shelf_item`.
 - The item list (0x011803B0, `item_select`) uses the original names too: `kind`, `count`, `del`, `pos`, `rot`, `item_scale`.
 - Left: 3,946 unnamed fields in files, 602 in headers.
+
+## Names for struct fields: the movie decoder (2027-01-02)
+
+- `include/mpeg_types.h`: the decoder's context, a decoded picture and a waiting macroblock have field names now; `mpeg_2001.h` uses the same names for
+  the globals of the 2001 releases, and about 20 small functions use the shared types instead of raw offsets.
+- The evidence is the order in which the code reads the stream: it is the order of the MPEG-2 standard (ISO 13818-2), so those fields carry the
+  standard's names (`picture_coding_type`, `f_code`, `top_field_first`, `concealment_motion_vectors` ...). `matrix_coefficients` also gets 5 for MPEG-1.
+- Names in camelCase are ours and say what the code does with the field: `fwdFrame`/`bwdFrame`/`curFrame`/`auxFrame` with their top and bottom
+  fields, `bitsStale` (the IPU's next bits must be read again), `breakLink`, `userPts`. The callbacks are numbered as in Sony's `sceMpegAddCallback`.
+- Left on purpose: `x814` (only set to 0), `x14` and `x64` of a picture (never used).
+- `mpegCountRepeatFields` reads the picture display extension (three offsets for pan and scan); its name of ours is not good. `mpegGetWork204`/`208`
+  return the display width and height.
+- `mpegDecodeMacroblock` keeps a small struct of its own: with the shared type the compiler orders two loads differently.
+
+## Names for struct fields: types matched to the beta's (2027-01-02)
+
+- 731 fields in 128 files carry the name of the original type now. A script compared every local struct with the types that the same original
+  function uses in the beta's debug information (parameters, variables, globals), by offset, size and kind. The result was then read by hand.
+- The hand check mattered. The best fit by layout was wrong in about 30 cases, because four numbers in a row fit many types. The parameter list
+  of the original decides: `Arg0` of five camera functions, and of `shGetEnemyBOSAttackPos`, `enGetSkeletonVector` and `ConvertLocalToWorld`, is a
+  plain `float *` to a position or direction. Those fields are called `x`, `y`, `z`, `w` (ours).
+- Unions: only the member that the function works with was used (`pfog_` in the poison fog, `spray_` in the spray, `tmp_fix_` in the fixed camera,
+  `tmp_cir_` in the circle camera). Where the code does not show which member is meant, the offset name stayed.
+- 2,996 unnamed fields are left in files, 441 in headers.

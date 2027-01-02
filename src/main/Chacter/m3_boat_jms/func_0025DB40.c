@@ -7,9 +7,9 @@ typedef struct {
     char pad000[0x20];
     FloatVec4 m[4];          /* 0x020 */
     char pad060[0x1D0];
-    float x230;         /* 0x230 */
-    float x234;         /* 0x234 */
-    float x238;         /* 0x238 */
+    float anime2_rot_neck_x;         /* 0x230 */
+    float anime2_rot_neck_y;         /* 0x234 */
+    float anime2_rot_neck_z;         /* 0x238 */
 } PlChr;
 void BoatPlayerCheckSetParameterPhase1(PlChr *p);
 void BoatPlayerCheckAnime(void);
@@ -58,11 +58,11 @@ void BoatPlayerCheckControl(void) {
     d_boat_anim[3][1] = D_003FF780->m[0].v[1];
     d_boat_anim[3][2] = D_003FF780->m[0].v[2];
     d_boat_anim[3][3] = 1.0f;
-    pl->x230 = -D_003FF780->m[1].v[0];
-    pl->x238 = -D_003FF780->m[1].v[2];
+    pl->anime2_rot_neck_x = -D_003FF780->m[1].v[0];
+    pl->anime2_rot_neck_z = -D_003FF780->m[1].v[2];
 
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
-    pl->x234 = 0.0f;
+    pl->anime2_rot_neck_y = 0.0f;
 #endif
     shCharacterGetSubCharacter(0x10B, -1);
 }

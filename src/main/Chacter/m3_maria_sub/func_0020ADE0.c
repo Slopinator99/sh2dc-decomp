@@ -3,7 +3,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 vol; s8 fr; s8 x5; s8 p[2]; } SE; 
+typedef struct { f32 vol; s8 fr; s8 domain; s8 p[2]; } SE; 
 extern s32 pmaria_sub_status_flag; extern u8 D_011C1A3A, D_011C1C90, D_011C1C38[]; s32 shCharacterAnimeGetInfo(s32); s16 shCharacterAnimeFrameGet(s32); void mariaSeCall(s32, s32, f32, s32);
 void MariaCheckSoundUpper(void) {
     s32 i;

@@ -3,7 +3,7 @@
 #include "vector_types.h"
 #include "Effect2/hh_effect_types.h"
 
-typedef struct { s32 enable; s32 p4[3]; s32 step; f32 time, phai, phai_range, x20, theta_range, x28[3], v0, next; u16 count; } Glass;
+typedef struct { s32 enable; s32 p4[3]; s32 step; f32 time, phai, phai_range, Gamma, theta_range, x28[3], v0, next; u16 count; } Glass;
 typedef struct { s32 type, x04, x08, pad0C; f32 pos[4], dir[4], pad30[4]; } Desc;
 void GlassBreakPhenomenon00_Object_Initialize(Glass *, ImpactElement *); u32 rand(void); f32 fmodf(f32, f32); f32 sinf(f32); u32 fptoui(f32); f64 fptodp(f32);
 void sceVu0CopyVector(f32 *, f32 *); void sceVu0UnitMatrix(FloatMtx4 *); void sceVu0RotMatrixY(FloatMtx4 *, FloatMtx4 *, f32); void sceVu0RotMatrixX(FloatMtx4 *, FloatMtx4 *, f32); void sceVu0ApplyMatrix(f32 *, FloatMtx4 *, f32 *);

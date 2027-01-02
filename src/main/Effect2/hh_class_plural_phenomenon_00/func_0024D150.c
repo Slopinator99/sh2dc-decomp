@@ -18,8 +18,8 @@ typedef struct {
 } PluralElem;
 typedef struct {
     int type;           /* 0x00 */
-    int x04;
-    int x08;
+    int hInstance;
+    int pResultHandle_Address;
     int pad0C;
     Vec4x3 pos;         /* 0x10 */
 } ImpactDesc;
@@ -77,8 +77,8 @@ unsigned int HH_Class_Plural_Phenomenon_00(void *pBlock, PluralElem *pE) {
         }
         if (hit) {
             if (ObjectInstance_BLOOD_STICK_00_Search_and_Post(pE, nstick, 5.0f) == 0) {
-                d1.x04 = 0;
-                d1.x08 = 0;
+                d1.hInstance = 0;
+                d1.pResultHandle_Address = 0;
                 d1.type = 8;
                 d1.pos = pE->pos;
                 d1.pos.v[2].v[0] = 5.0f;
@@ -86,8 +86,8 @@ unsigned int HH_Class_Plural_Phenomenon_00(void *pBlock, PluralElem *pE) {
             }
             p0 = &d2.pos.v[0];
             dir = &d2.pos.v[1];
-            d2.x04 = 0;
-            d2.x08 = 0;
+            d2.hInstance = 0;
+            d2.pResultHandle_Address = 0;
             d2.type = 6;
             sceVu0CopyVector(p0, pos);
             sceVu0CopyVector(dir, &D_0039B150);

@@ -4,28 +4,28 @@
 #include "sh_vu_inline2.h"
 
 typedef struct {
-    f32 x0;
-    f32 x4;
-    f32 x8;
-    f32 xC;
-    f32 x10;
-    f32 x14;
-    f32 x18;
-    f32 x1C;
-    f32 x20;
-    f32 x24;
-    f32 x28;
-    f32 x2C;
-    f32 x30;
-    f32 x34;
-    f32 x38;
-    f32 x3C;
+    f32 lim_sw_x0;
+    f32 lim_sw_z0;
+    f32 lim_sw_x1;
+    f32 lim_sw_z1;
+    f32 lim_sw_x2;
+    f32 lim_sw_z2;
+    f32 lim_sw_min_hy;
+    f32 lim_sw_max_hy;
+    f32 lim_rd_x0;
+    f32 lim_rd_z0;
+    f32 lim_rd_x1;
+    f32 lim_rd_z1;
+    f32 lim_rd_x2;
+    f32 lim_rd_z2;
+    f32 lim_rd_min_hy;
+    f32 lim_rd_max_hy;
     s8 p40[4];
-    s32 x44;
+    s32 flags;
     s8 p48[4];
     u8 x4C;
     s8 p4D[0xF];
-    s32 x5C;
+    s32 rd_dir_type;
     s8 p60[0x20];
 } Road;
 typedef struct {
@@ -35,29 +35,29 @@ typedef struct {
     f32 maxZ;
 } LimArea;
 typedef struct {
-    Road *x0;
-    s32 x4;
-    s32 x8;
-    f32 xC;
-    f32 x10;
-    f32 x14;
+    Road *road_p;
+    s32 rd_dir_type;
+    s32 use_priority;
+    f32 chara2road_sum_dist;
+    f32 chara2road_vec_x;
+    f32 chara2road_vec_z;
     LimArea x18;
-    f32 x28;
-    f32 x2C;
+    f32 rd_min_hy;
+    f32 rd_max_hy;
     LimArea x30;
-    f32 x40;
-    f32 x44;
+    f32 sw_min_hy;
+    f32 sw_max_hy;
     s8 p48[8];
-    f32 x50[4][4];
-    f32 x90[4][4];
-    f32 xD0[4][4];
-    f32 x110[4][4];
+    f32 rd_rzm[4][4];
+    f32 rd_rim[4][4];
+    f32 sw_rzm[4][4];
+    f32 sw_rim[4][4];
 } NearRoad;
 typedef struct {
     s8 p0[0x1A0];
-    f32 x1A0;
-    f32 x1A4;
-    f32 x1A8;
+    f32 chara_pos_0;
+    f32 chara_pos_1;
+    f32 chara_pos_2;
     s8 p1AC[0x74];
     NearRoad near_road_ary[128];
     s32 near_road_suu;
@@ -111,28 +111,28 @@ void vcSetNearRoadAryByCharaPos(VcWork *w, Road **list, f32 range, s32 mode) {
     vuUnitW(pos);
     w->near_road_suu = 0;
     while ((area = *list++) != 0) {
-        for (road = area; !(road->x44 & 1); road++) {
+        for (road = area; !(road->flags & 1); road++) {
             if (mode != 0) {
-                if (road->x44 & 0x20) {
+                if (road->flags & 0x20) {
                     continue;
                 }
             } else {
-                if (road->x44 & 0x40) {
+                if (road->flags & 0x40) {
                     continue;
                 }
             }
-            dx = road->x20 - road->x28;
-            dz = road->x24 - road->x2C;
+            dx = road->lim_rd_x0 - road->lim_rd_x1;
+            dz = road->lim_rd_z0 - road->lim_rd_z1;
             swAng = shAtan2(dz, dx);
             vuUnitMatrix(swMtx);
             shRotMatrixY(swMtx, swMtx, shAngleRegulate(-swAng));
-            swMtx[3][0] = road->x28;
-            swMtx[3][2] = road->x2C;
-            pos[0] = road->x20;
-            pos[2] = road->x24;
+            swMtx[3][0] = road->lim_rd_x1;
+            swMtx[3][2] = road->lim_rd_z1;
+            pos[0] = road->lim_rd_x0;
+            pos[2] = road->lim_rd_z0;
             vcTransRotRoadArea(from, swMtx, pos);
-            pos[0] = road->x30;
-            pos[2] = road->x34;
+            pos[0] = road->lim_rd_x2;
+            pos[2] = road->lim_rd_z2;
             vcTransRotRoadArea(to, swMtx, pos);
             if (from[0] > to[0]) {
                 swArea.x0.minX = to[0];
@@ -148,18 +148,18 @@ void vcSetNearRoadAryByCharaPos(VcWork *w, Road **list, f32 range, s32 mode) {
                 swArea.x0.minZ = from[2];
                 swArea.x0.maxZ = to[2];
             }
-            dx = road->x0 - road->x8;
-            dz = road->x4 - road->xC;
+            dx = road->lim_sw_x0 - road->lim_sw_x1;
+            dz = road->lim_sw_z0 - road->lim_sw_z1;
             rdAng = shAtan2(dz, dx);
             vuUnitMatrix(rdMtx);
             shRotMatrixY(rdMtx, rdMtx, shAngleRegulate(-rdAng));
-            rdMtx[3][0] = road->x8;
-            rdMtx[3][2] = road->xC;
-            pos[0] = road->x0;
-            pos[2] = road->x4;
+            rdMtx[3][0] = road->lim_sw_x1;
+            rdMtx[3][2] = road->lim_sw_z1;
+            pos[0] = road->lim_sw_x0;
+            pos[2] = road->lim_sw_z0;
             vcTransRotRoadArea(from, rdMtx, pos);
-            pos[0] = road->x10;
-            pos[2] = road->x14;
+            pos[0] = road->lim_sw_x2;
+            pos[2] = road->lim_sw_z2;
             vcTransRotRoadArea(to, rdMtx, pos);
             if (from[0] > to[0]) {
                 rdArea.x0.minX = to[0];
@@ -175,8 +175,8 @@ void vcSetNearRoadAryByCharaPos(VcWork *w, Road **list, f32 range, s32 mode) {
                 rdArea.x0.minZ = from[2];
                 rdArea.x0.maxZ = to[2];
             }
-            pos[0] = w->x1A0;
-            pos[2] = w->x1A8;
+            pos[0] = w->chara_pos_0;
+            pos[2] = w->chara_pos_2;
             vcTransRotRoadArea(local, rdMtx, pos);
             x0 = local[0] - range;
             x1 = local[0] + range;
@@ -192,18 +192,18 @@ void vcSetNearRoadAryByCharaPos(VcWork *w, Road **list, f32 range, s32 mode) {
             rdMaxZ = rdArea.x0.maxZ;
             if ((rdMinX <= x1 && rdMaxX >= x0 && rdMinZ <= z1 && rdMaxZ >= z0) || (swMinX <= x1 && swMaxX >= x0 && swMinZ <= z1 && swMaxZ >= z0)) {
                 near = &w->near_road_ary[w->near_road_suu];
-                near->x0 = road;
-                near->xC = vcGetXZSumDistFromLimArea(&near->x10, &near->x14, local[0], local[2], rdMinX, rdMaxX, rdMinZ, rdMaxZ, near->x0->x44 & 0x80);
-                if (near->x40 < w->x1A4) {
-                    dy = fpAbs(w->x1A4 - near->x40);
-                } else if (near->x44 > w->x1A4) {
-                    dy = fpAbs(near->x40 - w->x1A4);
+                near->road_p = road;
+                near->chara2road_sum_dist = vcGetXZSumDistFromLimArea(&near->chara2road_vec_x, &near->chara2road_vec_z, local[0], local[2], rdMinX, rdMaxX, rdMinZ, rdMaxZ, near->road_p->flags & 0x80);
+                if (near->sw_min_hy < w->chara_pos_1) {
+                    dy = fpAbs(w->chara_pos_1 - near->sw_min_hy);
+                } else if (near->sw_max_hy > w->chara_pos_1) {
+                    dy = fpAbs(near->sw_min_hy - w->chara_pos_1);
                 } else {
                     dy = 0.0f;
                 }
-                near->xC += dy;
-                near->x4 = road->x5C;
-                near->x8 = vcRetRoadUsePriority(road->x4C);
+                near->chara2road_sum_dist += dy;
+                near->rd_dir_type = road->rd_dir_type;
+                near->use_priority = vcRetRoadUsePriority(road->x4C);
                 near->x18.minX = swMinX;
                 near->x18.maxX = swMaxX;
                 near->x18.minZ = swMinZ;
@@ -212,22 +212,22 @@ void vcSetNearRoadAryByCharaPos(VcWork *w, Road **list, f32 range, s32 mode) {
                 near->x30.maxX = rdMaxX;
                 near->x30.minZ = rdMinZ;
                 near->x30.maxZ = rdMaxZ;
-                near->x40 = road->x18;
-                near->x44 = road->x1C;
-                near->x28 = road->x38;
-                near->x2C = road->x3C;
-                vuCopyMatrixN(near->x50, swMtx);
+                near->sw_min_hy = road->lim_sw_min_hy;
+                near->sw_max_hy = road->lim_sw_max_hy;
+                near->rd_min_hy = road->lim_rd_min_hy;
+                near->rd_max_hy = road->lim_rd_max_hy;
+                vuCopyMatrixN(near->rd_rzm, swMtx);
                 vuUnitMatrix(swMtx);
                 shRotMatrixY(swMtx, swMtx, swAng);
-                swMtx[3][0] = -road->x28;
-                swMtx[3][2] = -road->x2C;
-                vuCopyMatrixN(near->x90, swMtx);
-                vuCopyMatrixN(near->xD0, rdMtx);
+                swMtx[3][0] = -road->lim_rd_x1;
+                swMtx[3][2] = -road->lim_rd_z1;
+                vuCopyMatrixN(near->rd_rim, swMtx);
+                vuCopyMatrixN(near->sw_rzm, rdMtx);
                 vuUnitMatrix(rdMtx);
                 shRotMatrixY(rdMtx, rdMtx, rdAng);
-                rdMtx[3][0] = -road->x8;
-                rdMtx[3][2] = -road->xC;
-                vuCopyMatrixN(near->x110, rdMtx);
+                rdMtx[3][0] = -road->lim_sw_x1;
+                rdMtx[3][2] = -road->lim_sw_z1;
+                vuCopyMatrixN(near->sw_rim, rdMtx);
                 w->near_road_suu++;
             }
         }

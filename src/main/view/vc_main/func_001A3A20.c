@@ -19,7 +19,7 @@ s32 vcRenewalBaseCamAngAndAdjustOfsCamAng();
 s32 vcAdjCamOfsAngByOfsAngSpd();
 s32 vcMakeCamMatAndCamAngByBaseAngAndOfsAng();
 typedef struct { s8 p0[0x58]; f32 trace_btm_hy; } S1;
-typedef struct { s8 p0[0x8]; u16 x8; s8 pA[0x126]; f32 x130; f32 x134; f32 x138; s8 p13C[0x4]; u128 ofs_cam_ang_spd; f32 x150; f32 x154; f32 x158; s8 p15C[0x54]; f32 chara_bottom_y; f32 chara_top_y; s8 p1B8[0xA878]; S1 *cur_near_road_road_p; } Arg0;
+typedef struct { s8 p0[0x8]; u16 x8; s8 pA[0x126]; f32 ofs_cam_ang_0; f32 ofs_cam_ang_1; f32 ofs_cam_ang_2; s8 p13C[0x4]; u128 ofs_cam_ang_spd; f32 base_cam_ang_0; f32 base_cam_ang_1; f32 base_cam_ang_2; s8 p15C[0x54]; f32 chara_bottom_y; f32 chara_top_y; s8 p1B8[0xA878]; S1 *cur_near_road_road_p; } Arg0;
 void vcRenewalCamMatAng(Arg0 *arg0, s32 arg1, u8 arg2, s32 arg3) {
     VuVec sp40;
     VuVec sp50;
@@ -28,7 +28,7 @@ void vcRenewalCamMatAng(Arg0 *arg0, s32 arg1, u8 arg2, s32 arg3) {
     VuVec spB0;
 
     vcMakeNewBaseCamAng(sp50, arg2, arg0);
-    if ((sp50[0] != arg0->x150) || (sp50[1] != arg0->x154) || (sp50[2] != arg0->x158)) {
+    if ((sp50[0] != arg0->base_cam_ang_0) || (sp50[1] != arg0->base_cam_ang_1) || (sp50[2] != arg0->base_cam_ang_2)) {
         vcRenewalBaseCamAngAndAdjustOfsCamAng(arg0, sp50);
     }
     vuUnitMatrix(sp60);
@@ -49,7 +49,7 @@ void vcRenewalCamMatAng(Arg0 *arg0, s32 arg1, u8 arg2, s32 arg3) {
         vcCorrectCamMatAngForcibly((void *)((s8 *)arg0 + 0x130), arg0->cur_near_road_road_p);
     }
     vcMakeCamMatAndCamAngByBaseAngAndOfsAng((s8 *)arg0 + 0xE0, (s8 *)arg0 + 0xF0, sp50, (s8 *)arg0 + 0x130, (s8 *)arg0 + 0x70);
-    arg0->x130 = shAngleRegulate(arg0->x130);
-    arg0->x134 = shAngleRegulate(arg0->x134);
-    arg0->x138 = shAngleRegulate(arg0->x138);
+    arg0->ofs_cam_ang_0 = shAngleRegulate(arg0->ofs_cam_ang_0);
+    arg0->ofs_cam_ang_1 = shAngleRegulate(arg0->ofs_cam_ang_1);
+    arg0->ofs_cam_ang_2 = shAngleRegulate(arg0->ofs_cam_ang_2);
 }

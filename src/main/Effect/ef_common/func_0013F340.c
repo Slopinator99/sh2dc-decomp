@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s16 total, frame; f32 wait; s32 unk8; s16 start, end; s8 unk10; s8 unk11; s8 p12[2]; s32 unk14; } A;
+typedef struct { s16 total, frame; f32 wait; s32 DrawingTime; s16 start, end; s8 DoLoop; s8 Status; s8 p12[2]; s32 SetAnimParam; } A;
 void EfctFree(A *); A *EfctMalloc(s32);
 s32 InitEffectAnimData(u16 total, f32 wait, s16 start, A **p) {
     A a;
@@ -14,7 +14,7 @@ s32 InitEffectAnimData(u16 total, f32 wait, s16 start, A **p) {
     if (*p == 0) {
         return 0;
     }
-    a.unk11 = 0;
+    a.Status = 0;
     a.start = start;
     if (start <= 0) {
         a.end = (s16)total - 1;
@@ -24,8 +24,8 @@ s32 InitEffectAnimData(u16 total, f32 wait, s16 start, A **p) {
     a.total = total;
     a.wait = wait;
     a.frame = a.start;
-    a.unk8 = 0;
-    a.unk14 = 0;
+    a.DrawingTime = 0;
+    a.SetAnimParam = 0;
     **p = a;
     return 1;
 }

@@ -8,9 +8,9 @@
 f32 sceVu0ApplyMatrix(float *, void *, float *);
 extern SubCharacter *D_003FF780;
 extern s32 D_003740B0;
-typedef struct { f32 x0; f32 x4; f32 x8; s32 xC; } Arg1;
-typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } Arg2;
-typedef struct { s8 *x0; s8 p4[0x3C]; f32 x40; f32 x44; f32 x48; f32 x4C; } S4;
+typedef struct { f32 x; f32 y; f32 z; s32 w; } Arg1;
+typedef struct { s32 x; s32 y; s32 z; s32 w; } Arg2;
+typedef struct { s8 *next; s8 p4[0x3C]; f32 x40; f32 x44; f32 x48; f32 x4C; } S4;
 void shGetEnemyBOSAttackPos(SubCharacter *arg0, Arg1 *arg1, Arg2 *arg2, s32 arg3) {
     VuVec sp40;
     VuVec sp50;
@@ -28,19 +28,19 @@ void shGetEnemyBOSAttackPos(SubCharacter *arg0, Arg1 *arg1, Arg2 *arg2, s32 arg3
     var_s0 = (void *)((s8 *)arg0->sk_top);
     temp_a0 = arg3 & 0xFFFF;
     if ((temp_a0 == V2001(0x44, 0x3E)) || (temp_a0 == V2001(0x45, 0x3F))) {
-        arg1->x0 = D_003FF780->pos.x;
-        arg1->x4 = D_003FF780->pos.y - 1000.0f;
-        arg1->x8 = D_003FF780->pos.z;
-        arg1->xC = 0x3F800000;
-        arg2->x0 = 0;
-        arg2->x4 = 0x3F800000;
-        arg2->x8 = 0;
-        arg2->xC = 0x3F800000;
+        arg1->x = D_003FF780->pos.x;
+        arg1->y = D_003FF780->pos.y - 1000.0f;
+        arg1->z = D_003FF780->pos.z;
+        arg1->w = 0x3F800000;
+        arg2->x = 0;
+        arg2->y = 0x3F800000;
+        arg2->z = 0;
+        arg2->w = 0x3F800000;
         return;
     }
     n = 0x2C;
     for (var_v1 = 0; var_v1 < n; var_v1 += 1) {
-        var_s0 = (void *)(var_s0->x0);
+        var_s0 = (void *)(var_s0->next);
     }
     mtxCopy(spB0, (s8 *)var_s0 + 0x10);
     sp40[0] = var_s0->x40;

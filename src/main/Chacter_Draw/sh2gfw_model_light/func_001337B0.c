@@ -3,7 +3,7 @@
 #include "version.h"
 #include "vector_types.h"
 /* */
-typedef struct { f32 p[4], x10, x14, x18, x1C; f32 q[4], d[4]; } SL; typedef struct { f32 p[4], x10, x14, x18, x1C; f32 q[4]; } PL; typedef struct { s32 x0; s8 x4, x5, x6, x7, x8; u8 pad[0xA7]; SL s[1]; } DE; typedef struct { s32 x0; } Lt; typedef struct { u8 p[0x40]; f32 a[8], b[8]; } Li;
+typedef struct { f32 p[4], DecayParm_0, DecayParm_1, DecayParm_2, DecayParm_3; f32 q[4], d[4]; } SL; typedef struct { f32 p[4], DecayParm_0, DecayParm_1, DecayParm_2, DecayParm_3; f32 q[4]; } PL; typedef struct { s32 map_id_name; s8 parallelLNum, FakeSpotNum, FakePointNum, pointLNum, spotLNum; u8 pad[0xA7]; SL s[1]; } DE; typedef struct { s32 x0; } Lt; typedef struct { u8 p[0x40]; f32 a[8], b[8]; } Li;
 typedef struct { FloatVec4 d[3], c[3]; } Ls; extern Ls D_002D6BD0; extern f32 D_002D6C10[4], D_002D6C20[4], D_002D6C00[4]; extern s32 D_004C1050, D_004C1058; extern s32 D_004C1060; extern u8 D_0123626C;
 Lt *drawEnvGetCurrent(void); void LightDeleteAll(void); void sh2gfw_clear_LightChr(void); void sh2gfw_Propagate_JmsGunLight(void); void sh2gfw_Init_ShadowLight(void); void Init_FakeLightWork(void); void kari_sh2gde_getspotParams(void *, f32 *, f32 *); s32 sh2gfw_Get_NightOrDay(void); s32 Get_NowParallelNum(void); void sceVu0ScaleVector(f32 *, f32 *, f32); void LightSetParallel(s32, f32 *, f32 *); void drawEnvCopyLightVector(f32 *, s32); s32 sh2gfw_Check_DemoRefrectionHightLight(void); void LightSetReflection(s32, f32 *, f32 *); void sh2gfw_Get_DemoRefrectionHightLight(f32 *, f32 *); s32 BgIsOut(s32); Li *LightPointer(s32); void sh2gfw_Get_ParallelDemoLight(s32, f32 *, f32 *); DE *Get_NowDrawEnvData(void); void sh_Kari_LightSetSpot(s32, f32 *, f32 *, f32 *, f32 *); void sh_Set_DrawEnvLightData(s32, void *); void sh2gfw_Set_SpotLight(f32 *, f32 *, f32 *, f32, f32, f32, s32); void LightSetPoint(s32, f32 *, f32 *, f32, f32); void LightSetFakePoint(s32, f32 *, f32 *, f32, f32); void LightSetFakeSpot(s32, f32 *, f32 *, f32 *, f32, f32, f32, f32); f32 shCosF(f32); s32 sh2gfw_Check_DemoPointLight(void); s32 sh2gfw_Get_DemoPointLight(s32, f32 *, f32 *, f32 *); void LightUpdateInfoByScene(void);
 #define SC(o, a, k) sceVu0ScaleVector(o, a, k)
@@ -38,14 +38,14 @@ pl = drawEnvGetCurrent();
 #ifndef VERSION_2001
 if (pl->x0 >> 16 != 0x10) {
 #endif
-  for (i = 0; i <= ded->x8; i++) { SC(coltmp, sld->p, 1.0f); coltmp[3] = 1.0f; sh_Kari_LightSetSpot(lno, sld->q, sld->d, coltmp, &sld->x10); sh_Set_DrawEnvLightData(lno++, sld++); } 
+  for (i = 0; i <= ded->spotLNum; i++) { SC(coltmp, sld->p, 1.0f); coltmp[3] = 1.0f; sh_Kari_LightSetSpot(lno, sld->q, sld->d, coltmp, &sld->DecayParm_0); sh_Set_DrawEnvLightData(lno++, sld++); } 
 #ifndef VERSION_2001
-} else if (ded->x8 == 0) { sh2gfw_Set_SpotLight(sld->d, sld->q, sld->p, sld->x18, sld->x1C, sld->x10, 0); sh_Set_DrawEnvLightData(lno++, sld++); }
+} else if (ded->spotLNum == 0) { sh2gfw_Set_SpotLight(sld->d, sld->q, sld->p, sld->DecayParm_2, sld->DecayParm_3, sld->DecayParm_0, 0); sh_Set_DrawEnvLightData(lno++, sld++); }
 #endif
  
- pld = (PL *)sld; for (i = 0; i < ded->x7; i++) { SC(coltmp, pld->p, 1.0f); LightSetPoint(lno, pld->q, coltmp, pld->x10, pld->x14); sh_Set_DrawEnvLightData(lno++, pld++); }
- lno = 2; for (i = 0; i < ded->x6; i++) { SC(coltmp, pld->p, 1.0f); LightSetFakePoint(lno, pld->q, coltmp, pld->x10, pld->x14); { s32 n = lno; Set_FakeLight(n); lno = n + 1; sh_Set_DrawEnvLightData(n, pld++); } }
- sld = (SL *)pld; for (i = 0; i < (nn = ded->x5); i++) { SC(coltmp, pld->p, 1.0f); if (D_0123626C == 1) { f32 k = 1.0f; f32 z = shCosF(sld->x10); LightSetFakeSpot(lno, sld->q, sld->d, sld->p, sld->x18, sld->x1C, k, z); k = z; } else LightSetFakeSpot(lno, sld->q, sld->d, sld->p, sld->x18, sld->x1C, 1.0f, sld->x10); { s32 n = lno; Set_FakeLight(n); lno = n + 1; sh_Set_DrawEnvLightData(n, sld++); } }
- if (nn == -1) { kari_sh2gde_getspotParams(sld->q, sld->d, &sld->x10); LightSetFakeSpot(lno, sld->q, sld->d, sld->p, sld->x18, sld->x1C, 1.0f, sld->x10); { s32 n = lno; Set_FakeLight(n); lno = n + 1; sh_Set_DrawEnvLightData(n, sld); } } }
+ pld = (PL *)sld; for (i = 0; i < ded->pointLNum; i++) { SC(coltmp, pld->p, 1.0f); LightSetPoint(lno, pld->q, coltmp, pld->DecayParm_0, pld->DecayParm_1); sh_Set_DrawEnvLightData(lno++, pld++); }
+ lno = 2; for (i = 0; i < ded->FakePointNum; i++) { SC(coltmp, pld->p, 1.0f); LightSetFakePoint(lno, pld->q, coltmp, pld->DecayParm_0, pld->DecayParm_1); { s32 n = lno; Set_FakeLight(n); lno = n + 1; sh_Set_DrawEnvLightData(n, pld++); } }
+ sld = (SL *)pld; for (i = 0; i < (nn = ded->FakeSpotNum); i++) { SC(coltmp, pld->p, 1.0f); if (D_0123626C == 1) { f32 k = 1.0f; f32 z = shCosF(sld->DecayParm_0); LightSetFakeSpot(lno, sld->q, sld->d, sld->p, sld->DecayParm_2, sld->DecayParm_3, k, z); k = z; } else LightSetFakeSpot(lno, sld->q, sld->d, sld->p, sld->DecayParm_2, sld->DecayParm_3, 1.0f, sld->DecayParm_0); { s32 n = lno; Set_FakeLight(n); lno = n + 1; sh_Set_DrawEnvLightData(n, sld++); } }
+ if (nn == -1) { kari_sh2gde_getspotParams(sld->q, sld->d, &sld->DecayParm_0); LightSetFakeSpot(lno, sld->q, sld->d, sld->p, sld->DecayParm_2, sld->DecayParm_3, 1.0f, sld->DecayParm_0); { s32 n = lno; Set_FakeLight(n); lno = n + 1; sh_Set_DrawEnvLightData(n, sld); } } }
  if (sh2gfw_Check_DemoPointLight()) { f32 ppos[4] __attribute__((aligned(16))), pcol[4] __attribute__((aligned(16))), pdecay[4] __attribute__((aligned(16))); for (i = 0; i < 3; i++) if (sh2gfw_Get_DemoPointLight(i, ppos, pcol, pdecay)) LightSetPoint(lno++, ppos, pcol, pdecay[0], pdecay[1]); }
  LightUpdateInfoByScene(); }

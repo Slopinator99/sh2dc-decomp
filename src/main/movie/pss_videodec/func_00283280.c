@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x60]; s32 unk60; s32 p64[3]; s32 unk70[4]; } Vd;
+typedef struct { s8 p[0x60]; s32 state; s32 p64[3]; s32 unk70[4]; } Vd;
 extern s32 csct[];
 void sceMpegCreate();
 void sceMpegAddCallback();
@@ -17,7 +17,7 @@ s32 videoDecCreate(Vd *vd, void *work, s32 worksize, void *data, void *tag, s32 
     sceMpegAddCallback(csct, 2, mpegStopDMA, 0);
     sceMpegAddCallback(csct, 3, mpegRestartDMA, 0);
     sceMpegAddCallback(csct, 5, (void *)mpegTS, 0);
-    vd->unk60 = 0;
+    vd->state = 0;
     viBufCreate(vd, data, tag, tagsize, pts, n);
     cscVu1Init(vd->unk70);
     return 1;

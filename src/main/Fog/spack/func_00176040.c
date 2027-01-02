@@ -5,7 +5,7 @@ typedef struct {
     s32 x0;
     s32 addr;
     s32 size;
-    u16 xC;
+    u16 VifQwc;
     s8 id;
     s8 cmd;
 } SpkTag; /* names of ours */

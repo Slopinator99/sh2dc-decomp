@@ -2,7 +2,7 @@
 #include "types.h"
 static inline f32 fab(register f32 x) { register f32 r; asm { abs.s r, x } return r; }
 static inline f32 fmx(register f32 a, register f32 b) { asm { max.s a, a, b } return a; }
-typedef struct { s32 x0; f32 x4, x8, xC, x10, x14, x18; } Dr; typedef struct { u8 p0[0xC]; s32 through_door_activate_init_f; Dr d; u8 p1[0x1DC - 0x2C]; f32 chara_eye_ang_y; } Vw;
+typedef struct { s32 active_f; f32 timer, rail_ang_y, xC, rail_sta_pos_0, rail_sta_pos_1, rail_sta_pos_2; } Dr; typedef struct { u8 p0[0xC]; s32 through_door_activate_init_f; Dr d; u8 p1[0x1DC - 0x2C]; f32 chara_eye_ang_y; } Vw;
 static inline f32 g1(register f32 x, register f32 c) { register f32 m; m = 0.0f; x = x - c; asm { max.s m, m, x } return m; }
 static inline f32 g2(register f32 x, register f32 c) { register f32 m = 0.0f; asm { sub.s x, x, c
  max.s m, m, x } return m; }
@@ -16,16 +16,16 @@ s32 ScreenEffectFadeCheck(void); f32 shAngleRegulate(f32); f32 shCosF(f32); f32 
 void vcMakeIdealCamPosForThroughDoorCam(f32 *ip, Vw *w) {
     Dr *d; f32 fw; f32 rt;
     d = &w->d;
-    if (w->d.x0 == 0) return;
-    if (w->through_door_activate_init_f != 0 || (d->x4 == 0.0f && ScreenEffectFadeCheck() == 0)) { fw = -300.0f; rt = 0.0f; } else {
+    if (w->d.active_f == 0) return;
+    if (w->through_door_activate_init_f != 0 || (d->timer == 0.0f && ScreenEffectFadeCheck() == 0)) { fw = -300.0f; rt = 0.0f; } else {
         f32 cut; f32 base; f32 mf; f32 mr; f32 ab;
         cut = 0.7853982f; base = 375.0f; mf = 475.0f; mr = 425.0f;
-        ab = g1(fab(shAngleRegulate(w->chara_eye_ang_y - d->x8)), cut);
+        ab = g1(fab(shAngleRegulate(w->chara_eye_ang_y - d->rail_ang_y)), cut);
         ab = 3.1415927f * ab / (3.1415927f - cut);
         fw = base + -mf * shCosF(ab);
-        rt = -mr * shSinF(w->chara_eye_ang_y - d->x8);
+        rt = -mr * shSinF(w->chara_eye_ang_y - d->rail_ang_y);
     }
-    ip[0] = d->x10 + fw * shSinF(d->x8) + rt * shCosF(d->x8);
-    ip[2] = d->x18 + fw * shCosF(d->x8) + rt * -shSinF(d->x8);
-    ip[1] = d->x14;
+    ip[0] = d->rail_sta_pos_0 + fw * shSinF(d->rail_ang_y) + rt * shCosF(d->rail_ang_y);
+    ip[2] = d->rail_sta_pos_2 + fw * shCosF(d->rail_ang_y) + rt * -shSinF(d->rail_ang_y);
+    ip[1] = d->rail_sta_pos_1;
 }

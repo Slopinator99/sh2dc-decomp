@@ -7,11 +7,11 @@
 #include "sub_character.h"
 
 typedef struct {
-    f32 x0;
-    f32 x4;
-    f32 x8;
-    s8 xC;
-    s8 xD;
+    f32 angle;
+    f32 markangle;
+    f32 dist;
+    s8 step;
+    s8 deadend;
 } PathV;
 
 f32 enCalcAngleDifference(f32, f32);
@@ -58,19 +58,19 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
     vuSub(from, &en->scp->pos.x, rot);
     vuCopy(rot, &en->scp->rot.x);
     dist = enemyCheckSightLineTo(en, from, rot, 500.0f);
-    dir = path->x4;
+    dir = path->markangle;
     if (dist < 0.0f) {
-        path->x8 = -dist;
-        path->xC = 0;
-        path->xD = 0;
+        path->dist = -dist;
+        path->step = 0;
+        path->deadend = 0;
         return 0;
     }
-    path->x8 = dist;
+    path->dist = dist;
     dist += 50.0f;
-    n = path->xC;
+    n = path->step;
     switch (n) {
     case 0:
-        path->xC = 1;
+        path->step = 1;
         a = 0.2617994f + dir;
         rot[1] = a;
         distA = enemyCheckSightLineTo(en, from, rot, dist);
@@ -83,25 +83,25 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
             dir = b;
         } else {
             if (distA >= 0.0f && distB >= 0.0f) {
-                if (++path->xD >= 3) {
+                if (++path->deadend >= 3) {
                     dir = 3.1415927f + dir;
-                    path->xC = -1;
+                    path->step = -1;
                     break;
                 }
             }
             dir -= 0.0017453292f;
-            path->xC = 2;
+            path->step = 2;
         }
         break;
     case 1:
-        b = shAngleRegulate(dir - path->x0);
+        b = shAngleRegulate(dir - path->angle);
         if (b == 0.0f) {
             b = 0.017453292f;
         }
         if (fpAbs(b) < 0.2617994f) {
             a = dir;
         } else {
-            a = path->x0 + 0.2617994f * getSign(b);
+            a = path->angle + 0.2617994f * getSign(b);
         }
         rot[1] = a;
         distA = enemyCheckSightLineTo(en, from, rot, dist);
@@ -118,7 +118,7 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
             a = dir;
             distA = distB;
         }
-        b = path->x0 - 0.2617994f * getSign(b);
+        b = path->angle - 0.2617994f * getSign(b);
         rot[1] = b;
         distB = enemyCheckSightLineTo(en, from, rot, dist);
         if (distB < 0.0f) {
@@ -130,13 +130,13 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
             break;
         }
         dir = a;
-        path->xC = 2;
+        path->step = 2;
         break;
     case -1:
-        dir = path->x4;
-        if (enCalcAngleDifference(dir, path->x0) < 0.2617994f) {
-            path->xD = 0;
-            path->xC = 1;
+        dir = path->markangle;
+        if (enCalcAngleDifference(dir, path->angle) < 0.2617994f) {
+            path->deadend = 0;
+            path->step = 1;
         }
         break;
     default:
@@ -172,9 +172,9 @@ s32 enTYUSetPathV(EnLOCAL_DATA *en) {
                 n = -1;
             }
         }
-        path->xC = n;
+        path->step = n;
         break;
     }
-    path->x4 = shAngleRegulate(dir);
+    path->markangle = shAngleRegulate(dir);
     return 1;
 }
