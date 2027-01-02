@@ -3,11 +3,11 @@
 #include "version.h"
 #include "sub_character.h"
 #include "vector_types.h"
+#include "stage_data.h"
 typedef struct { u8 p0[0x38]; f32 max_y, min_y; u8 p1[0x10]; s32 type; u8 p2[0x18]; s32 x6C; f32 x70; s32 x74; f32 x78; } Rd;
 typedef struct { Rd *rd; u8 p[0xEC]; } Near;
 typedef struct { u8 p0[0x60]; Vec4Xyzw cam; u8 p1[0x34]; f32 xA4; u8 p2[0xF8]; Vec4Xyzw chara; f32 x1B0, x1B4; u8 p3[0x48]; Vec4Xyzw cir; u8 p4[0xA820]; Near near; } W;
-typedef struct { u8 p0[0x24]; s32 x24; } Room; 
-extern Room *stage; extern SubCharacter *D_003FF780; extern u16 D_010F6DD8; extern f32 D_0120D8EC; extern u8 D_012361E0;
+extern Stage_Data *stage; extern SubCharacter *D_003FF780; extern u16 D_010F6DD8; extern f32 D_0120D8EC; extern u8 D_012361E0;
 f32 vcRetNearRatioSwitchAreaInXZPos(Near *, Vec4Xyzw *, Vec4Xyzw *); f32 vcRetNearRatioSwitchAreaForCircleCam(Near *, Vec4Xyzw *, Vec4Xyzw *); s32 BgIsOut(s32);
 #ifdef VERSION_2001
 #define DA 0x1A0
@@ -60,7 +60,7 @@ void vcAdjTgtMvVecYByCurNearRoad(Vec4Xyzw *tgt, W *w) {
         }
     } else {
         cy = dist;
-        if (stage->x24 != 5 && stage->x24 != 2) { hi = 3500.0f; lo = 600.0f; } else { hi = 15500.0f; lo = 500.0f; }
+        if (stage->glb_crd != 5 && stage->glb_crd != 2) { hi = 3500.0f; lo = 600.0f; } else { hi = 15500.0f; lo = 500.0f; }
         cy = clampf(cy, hi, lo);
         near = (hi - cy) * (1.0f / (hi - lo));
     }
@@ -70,7 +70,7 @@ void vcAdjTgtMvVecYByCurNearRoad(Vec4Xyzw *tgt, W *w) {
     case 0: {
         ofs = 0.0f;
         ofs = fmax1(ofs, (dist - 150.0f) / 4.0f);
-        if (stage->x24 == 1 && D_003FF780->pos.x >= -20000.0f) {
+        if (stage->glb_crd == 1 && D_003FF780->pos.x >= -20000.0f) {
             cy = w->x1B4;
             max_y = -750.0f + (ofs + cy); min_y = -750.0f + (-ofs + cy);
         } else {
@@ -82,13 +82,13 @@ void vcAdjTgtMvVecYByCurNearRoad(Vec4Xyzw *tgt, W *w) {
     case 2: max_y = min_y = rd->min_y * (1.0f - near) + rd->max_y * near; break;
     case 3: min_y = rd->min_y; max_y = rd->max_y; break;
     case 4: {
-        if (BgIsOut(0) || stage->x24 == 5) { V2001(if (D_012361E0 <= 0x34) a = -250.0f; else a = -125.0f, a = -250.0f); } else { V2001(if (D_012361E0 <= 0x34) a = 0.0f; else a = 125.0f, a = 0.0f); }
+        if (BgIsOut(0) || stage->glb_crd == 5) { V2001(if (D_012361E0 <= 0x34) a = -250.0f; else a = -125.0f, a = -250.0f); } else { V2001(if (D_012361E0 <= 0x34) a = 0.0f; else a = 125.0f, a = 0.0f); }
         b = w->xA4;
         if (w->near.rd->x6C == 0) { a += w->near.rd->x70; b += w->near.rd->x70; }
         min_y = max_y = (1.0f - near) * (a + (rd->max_y + w->chara.y)) + b * near;
         break; }
     case 5: {
-        if (BgIsOut(0) || stage->x24 == 5) { V2001(if (D_012361E0 <= 0x34) a = -250.0f; else a = -125.0f, a = -250.0f); } else { V2001(if (D_012361E0 <= 0x34) a = 0.0f; else a = 125.0f, a = 0.0f); }
+        if (BgIsOut(0) || stage->glb_crd == 5) { V2001(if (D_012361E0 <= 0x34) a = -250.0f; else a = -125.0f, a = -250.0f); } else { V2001(if (D_012361E0 <= 0x34) a = 0.0f; else a = 125.0f, a = 0.0f); }
         b = w->xA4;
         if (w->near.rd->x6C == 0) { a += w->near.rd->x70; b += w->near.rd->x70; }
         max_y = min_y = (1.0f - near) * (a + (rd->min_y + w->chara.y)) + b * near;

@@ -3,11 +3,12 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "stage_data.h"
 #pragma fast_fptosi on
 #pragma global_optimizer off
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x24]; s32 crd; } S; extern S *stage;
+extern Stage_Data *stage;
 s32 RoomNameTownEast(s32); s32 RoomNameExtra(s32); s32 RoomNameBowling(s32); s32 RoomNameHeaven(s32); s32 RoomNameApart(s32); s32 RoomNameHospital(s32); s32 RoomNameDelusion(s32); s32 RoomNameHotelFace(s32); s32 RoomNameHotelBack(s32); s32 RoomNameLastStage(s32); s32 RoomNameMansion(s32);
 s32 RoomName(s32 crd, f32 px, f32 pz) {
     s32 x;
@@ -22,7 +23,7 @@ s32 RoomName(s32 crd, f32 px, f32 pz) {
     z = 16.0f + pz / 20000.0f;
     a = z + x * 32;
     if (crd == 0) {
-        crd = stage->crd;
+        crd = stage->glb_crd;
     }
     switch (crd) {
     case 1:

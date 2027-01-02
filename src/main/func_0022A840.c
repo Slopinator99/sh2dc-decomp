@@ -1,24 +1,19 @@
 /* CFLAGS: -O2,p */
 /* mcIsSlotEmpty: a name of ours, the original name is not known */
 #include "version.h"
-typedef struct {
-    char pad0[V2001(0x2B3AE, 0x1FA0E)];
-    signed char x2B3AE[2];    /* 0x2B3AE */
-    char pad2B3B0;
-    signed char x2B3B1[2][99];/* 0x2B3B1 */
-} McWork;
-extern McWork *D_011F3300;
+#include "MC/mc_types.h"
+extern MC_WORK2 *D_011F3300;
 
 int mcIsSlotEmpty(signed char slot) {
     int i;
     int empty;
 
-    switch (D_011F3300->x2B3AE[slot]) {
+    switch (D_011F3300->portstatus[slot]) {
     case 3:
     case 2:
         empty = 0;
         for (i = 0; i < 99; i++) {
-            switch (D_011F3300->x2B3B1[slot][i]) {
+            switch (D_011F3300->dirstatus[slot][i]) {
             case 2:
                 return 0;
             case 0:

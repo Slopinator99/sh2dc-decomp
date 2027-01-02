@@ -1,15 +1,10 @@
 /* CFLAGS: -O2,p */
 /* drawEnvChangeRoom: a name of ours, the original name is not known */
 #include "version.h"
+#include "sh2_types.h"
 /* Stage light setup: picks the light table entry for the current map block. */
 typedef struct {
-    int id;                 /* 0x000 */
-    char pad004[5];
-    signed char mode;       /* 0x009 */
-    char pad00A[0x1E6];
-} LightEnt;                 /* 0x1F0 */
-typedef struct {
-    LightEnt *tbl[17];
+    DrawEnvData *tbl[17];
 } LightTbl;
 extern LightTbl D_00399680;
 extern int D_011F5CF0[4];
@@ -17,7 +12,7 @@ extern float D_011C1460;
 extern float D_011C1468;
 extern unsigned char D_0123626C;
 extern unsigned int D_011377CC;
-extern LightEnt *NowDrawEnvData;
+extern DrawEnvData *NowDrawEnvData;
 extern int D_002D6E8C;
 extern char D_002D6E80[];
 extern float UniModelDW_Man;
@@ -38,7 +33,7 @@ void drawEnvChangeRoom(int unused, int stage) {
     int id;
     int area;
     int i;
-    LightEnt *e;
+    DrawEnvData *e;
 
     BlockNumber(blk, 0, D_011C1460, D_011C1468);
     id = blk[0];
@@ -51,42 +46,42 @@ void drawEnvChangeRoom(int unused, int stage) {
 #ifndef VERSION_2001
         if (D_0123626C == 1) {
             SetLightMode(0);
-            while (e->id != -2) {
+            while (e->map_id_name != -2) {
                 e++;
             }
         } else
 #endif
         if ((D_011377CC >> 27) & 1) {
             SetLightMode(1);
-            while (e->id != -1) {
+            while (e->map_id_name != -1) {
                 e++;
             }
         } else {
             SetLightMode(0);
-            while (e->id != -2) {
+            while (e->map_id_name != -2) {
                 e++;
             }
         }
     } else if (area == 6) {
         if ((D_011377CC >> 27) & 1) {
             SetLightMode(1);
-            for (; e->id != -1; e++) {
-                if (e->id == id && e->mode == 1) {
+            for (; e->map_id_name != -1; e++) {
+                if (e->map_id_name == id && e->NightOrDay == 1) {
                     break;
                 }
             }
         } else {
             SetLightMode(0);
-            for (; e->id != -1; e++) {
-                if (e->id == id && e->mode == 0) {
+            for (; e->map_id_name != -1; e++) {
+                if (e->map_id_name == id && e->NightOrDay == 0) {
                     break;
                 }
             }
         }
     } else {
-        for (; e->id != -1 && e->id != id; e++) {
+        for (; e->map_id_name != -1 && e->map_id_name != id; e++) {
         }
-        SetLightMode(e->mode);
+        SetLightMode(e->NightOrDay);
     }
     NowDrawEnvData = e;
     drawEnvApply(stage);

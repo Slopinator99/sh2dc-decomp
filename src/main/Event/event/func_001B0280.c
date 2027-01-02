@@ -2,9 +2,9 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "stage_data.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x20]; void (*x20)(void); } Mp;
-extern f32 D_01137C8C, D_011C1528, D_011C152C, D_01137BA8, D_01137B9C, D_01137BA0; extern volatile s32 D_011C1520, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 D_01101B88, D_01101BA4, demo_number, D_01137730, D_01137728, D_01137720, ev_s_step, D_01137710; extern u32 D_01137C60; extern u8 D_0123626C, D_01137C86, D_01137C4B; extern SubCharacter *D_003FF780; extern Mp *stage;
+extern f32 D_01137C8C, D_011C1528, D_011C152C, D_01137BA8, D_01137B9C, D_01137BA0; extern volatile s32 D_011C1520, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 D_01101B88, D_01101BA4, demo_number, D_01137730, D_01137728, D_01137720, ev_s_step, D_01137710; extern u32 D_01137C60; extern u8 D_0123626C, D_01137C86, D_01137C4B; extern SubCharacter *D_003FF780; extern Stage_Data *stage;
 f32 shGetDT(void); s32 BgIsOut(s32); void ConnectCharaWorkAdminOut(s32); s32 PlayerEventJamesDeadly(void); s32 PlayerEventMariaDeadly(void); s32 playerGetKeyState(s32); void sh2gfw_Set_CaptureNowFB(void); void ScreenEffectFadeStart(s32, f32); s32 sh2gfw_Get_NightOrDay(void); s32 evCanUseFlashlight(void); s32 shadowLightIsNear(SubCharacter *); s32 RoomNameJms(void); void EventMainStandard(s32); void evUpdateFlashlight(void); void itemUseMedicineAuto(void); f32 shSinF(f32); f32 playerGetMariaDistance(void); s32 mariaGetFlag11C1C97(void); void sh2shd_reset_shadow_off_work(void); s32 PlayerEventDeadAnimeFinish(void); void fontClear(void); void shSdCall(s32, s32, s32, s32);
 static inline f32 maxf(register f32 a, register f32 b) {
     asm {
@@ -103,8 +103,8 @@ EventMainStandard(0);
     }
     D_01137710 = 0;
     sh2shd_reset_shadow_off_work();
-    if (stage->x20) {
-        stage->x20();
+    if (stage->alltime_func) {
+        stage->alltime_func();
     }
     if (PlayerEventDeadAnimeFinish()) {
         D_01101B88 = 0xD;

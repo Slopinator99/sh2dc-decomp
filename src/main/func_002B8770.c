@@ -2,8 +2,7 @@
 /* mpegIpuOutHandler: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
-
-struct Q { u8 p[16]; s32 x10; s32 x14; s64 x18, x20; s32 x28, x2C; s64 x30, x38; };
+#include "mpeg_types.h"
 
 #define V(a) (*(volatile u32 *)(a))
 #define VS(a) (*(volatile s32 *)(a))
@@ -12,7 +11,7 @@ extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 typedef struct { u32 n, a; } Cq; void EIntr(void);
 #ifdef VERSION_2001
 /* 2001 */
-#define MPEG_HANDLE struct Q *
+#define MPEG_HANDLE sceMpeg *
 #define MPEG_CTX void
 #include "mpeg_2001.h"
 s32 mpegIpuOutHandler(s32 ch)

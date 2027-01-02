@@ -1,10 +1,11 @@
 /* mcRequestLoad: a name of ours, the original name is not known */
 #include "version.h"
-extern char *D_011F3300;
+#include "MC/mc_types.h"
+extern MC_WORK2 *D_011F3300;
 void mcPushJob();
 
 void mcRequestLoad(int a0) {
-    (D_011F3300 + V2001(0x30000, 0x20000))[-V2001(0x4C8A, 0x62A)] = 0;
-    (D_011F3300 + V2001(0x30000, 0x20000))[-V2001(0x4C8B, 0x62B)] = a0;
+    D_011F3300->dirnum = 0;
+    D_011F3300->port = a0;
     mcPushJob(4, a0, 0);
 }

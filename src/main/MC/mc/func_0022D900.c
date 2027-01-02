@@ -1,10 +1,11 @@
 /* mcJoinDirName (src/MC/mc.c, beta debug symbols, fill) */
 #include "types.h"
 #include "version.h"
+#include "MC/mc_types.h"
 
 s32 sprintf();
 extern s8 D_003776F0;
-extern s8 *D_011F3300;
+extern MC_WORK2 *D_011F3300;
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 void mcJoinDirName(s64 arg0)
@@ -12,7 +13,7 @@ void mcJoinDirName(s64 arg0)
     s8 *d;
     s8 *s;
     s8 n;
-    d = D_011F3300 + 0x20034;
+    d = D_011F3300->fname;
     s = &D_003776F0;
     while (*d != 0)
         d++;
@@ -38,7 +39,7 @@ void mcJoinDirName(s64 arg0) {
     s8 *var_a1;
     s8 temp_v0;
 
-    var_v1 = &D_011F3300[V2001(0x2B9D4, 0x20034)];
+    var_v1 = D_011F3300->fname;
     var_a1 = &D_003776F0;
     while (*var_v1 != 0) {
         var_v1++;

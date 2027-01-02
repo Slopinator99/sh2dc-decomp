@@ -4,10 +4,10 @@
 #include "version.h"
 #include "sub_character.h"
 #include "sh2_types.h"
+#include "Chacter/battle_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 p0, h2; s8 p4[8]; f32 fC, f10; s8 p14[0xC]; u8 lo, hi; u16 p22; } Wp; 
-extern Wp D_003C1360[]; extern s32 D_003FF8B4; extern u8 D_003FFCAC, D_003FFCBC, D_003FFC19; u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void shGetJamesWeaponEndPos(f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void battleSetGunFireEffect(SubCharacter *, f32 *, f32 *); void battleCalcShellEjectPos(); void SeCallPos(s32, f32, f32 *, s32); s32 PlayerNowItemName(u8); void ItemWeaponShoot(s32, s32);
+extern AttackData D_003C1360[]; extern s32 D_003FF8B4; extern u8 D_003FFCAC, D_003FFCBC, D_003FFC19; u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void shGetJamesWeaponEndPos(f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void battleSetGunFireEffect(SubCharacter *, f32 *, f32 *); void battleCalcShellEjectPos(); void SeCallPos(s32, f32, f32 *, s32); s32 PlayerNowItemName(u8); void ItemWeaponShoot(s32, s32);
 void battleSetGunEffect(SubCharacter *o, u16 kind) {
     f32 p[4];
     f32 d[4];
@@ -20,20 +20,20 @@ void battleSetGunEffect(SubCharacter *o, u16 kind) {
         return;
     }
     t = shCharacterAnimeFrameGet_(o, 1);
-    lo = D_003C1360[kind].lo;
-    ed = D_003C1360[kind].hi;
+    lo = D_003C1360[kind].st;
+    ed = D_003C1360[kind].ed;
     if (t >= lo && t <= ed && o->battle.atk_result == 0) {
         shGetJamesWeaponEndPos(p, d);
-        hi.svs[0] = p[0] + d[0] * D_003C1360[kind].fC;
-        hi.svs[1] = p[1] + d[1] * D_003C1360[kind].fC;
-        hi.svs[2] = p[2] + d[2] * D_003C1360[kind].fC;
+        hi.svs[0] = p[0] + d[0] * D_003C1360[kind].len;
+        hi.svs[1] = p[1] + d[1] * D_003C1360[kind].len;
+        hi.svs[2] = p[2] + d[2] * D_003C1360[kind].len;
         hi.svs[3] = 1.0f;
-        hi.sve[0] = p[0] + d[0] * D_003C1360[kind].f10;
-        hi.sve[1] = p[1] + d[1] * D_003C1360[kind].f10;
-        hi.sve[2] = p[2] + d[2] * D_003C1360[kind].f10;
+        hi.sve[0] = p[0] + d[0] * D_003C1360[kind].len2;
+        hi.sve[1] = p[1] + d[1] * D_003C1360[kind].len2;
+        hi.sve[2] = p[2] + d[2] * D_003C1360[kind].len2;
         hi.sve[3] = 1.0f;
         hi.btlid = kind + 0x100;
-        hi.kind = D_003C1360[kind].h2;
+        hi.kind = D_003C1360[kind].kind;
         hi.sc = o;
         clBattleAddQue(&hi);
         o->battle.atk_result = 1;

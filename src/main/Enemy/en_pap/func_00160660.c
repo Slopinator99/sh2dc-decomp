@@ -23,10 +23,7 @@ void enEDBSetAnime(EnLOCAL_DATA *, s32); void enEDBSetAnimeForce(EnLOCAL_DATA *,
 #define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->ry)
 void enFlagSetRotFloor(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); void enFlagSetLieDown(EnLOCAL_DATA *); s32 enCheckDeath(EnLOCAL_DATA *); void enSetBlur(); void enFlagResetMoved(EnLOCAL_DATA *); s32 enCheckAimedByHuman(EnLOCAL_DATA *); s32 enCheckInstantDeath(EnLOCAL_DATA *); void enemyCountKill(EnLOCAL_DATA *); void enAnimePause(EnLOCAL_DATA *); void enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckFinishedByHuman(EnLOCAL_DATA *); void enFlagResetRotFloor(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagSetNoDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *); void enAddHP(EnLOCAL_DATA *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
-#define X60 dp->hb_s
 void enPAPSetAnime(EnLOCAL_DATA *, s32); void enPAPSetDc(EnLOCAL_DATA *); void enPAPSetDownTime(EnLOCAL_DATA *);
-#define N0 (dp->u.pap.dc)
-#define N1 (dp->u.pap.dcm)
 #define DIE enemyCountKill(dp); enPAPSetAnime(dp, 0x1B); ST(9, 0)
 #define UP enFlagResetRotFloor(dp); enFlagResetLieDown(dp); enFlagSetNoDamage(dp);
 static inline f32 itof(register s32 v) {
@@ -153,7 +150,7 @@ void enPAPCtrlDown(EnLOCAL_DATA *dp) {
             enSetTimer(dp, 60);
             break;
         }
-        if (0.0f == X60 && enReduceTimer(dp) <= 0) {
+        if (0.0f == dp->hb_s && enReduceTimer(dp) <= 0) {
             if (enGetMode() == 0 && dp->sslv != 1) {
                 XF(0x16C) = 0.0f;
                 XF(0x164) = 0.0f;
@@ -178,8 +175,8 @@ void enPAPCtrlDown(EnLOCAL_DATA *dp) {
             }
             enReduceHP(dp);
             enSetHitBack(dp);
-            X60 *= itof(N1 - N0) / (N1 + 1);
-            if (++N0 >= N1 || enCheckInstantDeath(dp)) {
+            dp->hb_s *= itof(dp->u.pap.dcm - dp->u.pap.dc) / (dp->u.pap.dcm + 1);
+            if (++dp->u.pap.dc >= dp->u.pap.dcm || enCheckInstantDeath(dp)) {
                 DIE
                 break;
             }

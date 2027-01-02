@@ -2,6 +2,7 @@
 /* One file: the helpers are static, and the last function(s) keep argument registers live across the calls to
    them. mwcc only does that for a static callee defined earlier in the same file. */
 #include "types.h"
+#include "Chacter_Draw/model3_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 /* What the code shows of this data; names of the fields are ours. */
@@ -49,8 +50,7 @@ static void InitTriangleNormalEnviron(u64 *p) {
     *(f32 *)((s8 *)p + 0x118) = 1.0f;
 }
 
-typedef struct { s8 pad[0xE2A0]; u64 tex; } Big;
-extern Big *D_0046FE80;
+extern ModelScratch *D_0046FE80;
 static void InitTriangleNormalSpecular(u64 *p) {
     p[0] = 0x2000001A;
     ((s32 *)p)[2] = 0;
@@ -61,7 +61,7 @@ static void InitTriangleNormalSpecular(u64 *p) {
     p[7] = 8;
     p[0x1A] = 0xD039C00000008001ULL;
     p[0x1B] = 0x000EE4242421EEEEULL;
-    p[0x1C] = D_0046FE80->tex;
+    p[0x1C] = D_0046FE80->tex[64];
     p[0x1D] = 6;
     p[0x1E] = 5;
     p[0x1F] = 8;
@@ -100,7 +100,7 @@ static void InitTriangleNormalEnvironSpecular(u64 *p) {
     *(f32 *)((s8 *)p + 0x118) = 1.0f;
     p[0x2E] = 0xD039C00000008001ULL;
     p[0x2F] = 0x000EE4242421EEEEULL;
-    p[0x30] = D_0046FE80->tex;
+    p[0x30] = D_0046FE80->tex[64];
     p[0x31] = 6;
     p[0x32] = 5;
     p[0x33] = 8;
@@ -122,7 +122,7 @@ static void InitTriangleSpecularNormal(u64 *p) {
     ((s32 *)p)[3] = 0x5000001A;
     p[2] = 0xD039C00000008001ULL;
     p[3] = 0x000EE4242421EEEEULL;
-    p[4] = D_0046FE80->tex;
+    p[4] = D_0046FE80->tex[64];
     p[5] = 6;
     p[6] = 5;
     p[7] = 8;

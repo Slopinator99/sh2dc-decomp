@@ -4,13 +4,10 @@
 #include "types.h"
 #include "Effect2/hh_class_blood_01.h"
 #include "vector_types.h"
+#include "vertex_table.h"
 
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct {
-    f32 *pVertex;
-    u32 pad[3];
-} VertexEntry;
 
 QuadPacket *HH_Vif1Packet_Current_Get(void);
 void HH_ClassWrapper_WorldScreenMatrix_Get(void *);
@@ -29,7 +26,7 @@ f32 HH_ClassWrapper_FogParameter_B_Get(void);
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 void sceVif1PkCloseGifTag(QuadPacket *);
 void HH_Vif1PacketBuffer_GifTag_Close(void);
-extern VertexEntry D_00399EB0[];
+extern VertexTable D_00399EB0[];
 extern u128 *D_00399EC0[];
 extern f32 *D_00399F70;
 extern f32 D_00399C18;
@@ -49,7 +46,7 @@ u32 Blood01_Object_Draw(HH_Object_Blood_01 *pThis, u8 *pElement, f32 *Current_Po
     f32 Rgba[4];
 
     pPk = HH_Vif1Packet_Current_Get();
-    pVertex = D_00399EB0[pThis->Vertex_Kind].pVertex;
+    pVertex = (f32 *)D_00399EB0[pThis->Vertex_Kind].vertex[0];
     pStq = D_00399EC0[*(u32 *)(pElement + 0x3C)];
     {
         f32 *base = D_00399F70;

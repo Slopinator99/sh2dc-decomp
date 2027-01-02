@@ -19,6 +19,7 @@ s32 shPadGetTrigger(s32, u64);
 #include "asm_mark.h"
 #include "sub_character.h"
 #include "vector_types.h"
+#include "stage_data.h"
 #pragma opt_common_subs on
 extern volatile s32 ev_s_step;
 extern volatile s32 D_1137720;
@@ -28,8 +29,7 @@ extern volatile u32 D_11377B8;
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 extern volatile u32 layer_adr;
 extern volatile u8 D_1137C86;
-typedef struct { s16 id; s16 sub; s32 x; s32 z; s16 y; s16 rot; s16 arg; s16 pad; } Spawn;
-extern Spawn D_01F283D0[];
+extern Enemy_List D_01F283D0[];
 SubCharacter *shCharacterGetSubCharacter();
 SubCharacter *CharaWorkCreate();
 void SeCallPos(s32, f32, s32, s32);
@@ -39,7 +39,7 @@ void sh2gfw_On_JmsSPOT();
 s32 func_01F26ED0(void) {
     Vec4XyzwA pos;
     Vec4XyzwA rot;
-    Spawn *p;
+    Enemy_List *p;
     SubCharacter *o;
     s32 n;
     s32 a;
@@ -52,24 +52,24 @@ s32 func_01F26ED0(void) {
         ST(0x10);
         *(__int128 *)&pos = 0;
         *(__int128 *)&rot = 0;
-        for (p = D_01F283D0; p->id != 0; p++) {
-            if (p->id == 0x202 || p->id == 0x20C || p->id == 0x20D) {
-                o = shCharacterGetSubCharacter((u16)p->id, p->sub);
+        for (p = D_01F283D0; p->kind != 0; p++) {
+            if (p->kind == 0x202 || p->kind == 0x20C || p->kind == 0x20D) {
+                o = shCharacterGetSubCharacter((u16)p->kind, p->id);
                 if (o == NULL) {
-                    n = p->x;
+                    n = p->pos_x;
                     ITOF_W(n, f);
                     pos.x = f;
-                    n = p->y;
+                    n = p->pos_y;
                     ITOF_N(n, f);
                     pos.y = f;
-                    n = p->z;
+                    n = p->pos_z;
                     ITOF_W(n, f);
                     pos.z = f;
-                    n = p->rot;
+                    n = p->rot_y;
                     ITOF_N(n, g);
                     rot.y = g / 4096.0f;
-                    a = p->arg;
-                    o = CharaWorkCreate(p->id, p->sub, &pos, &rot, a);
+                    a = p->status;
+                    o = CharaWorkCreate(p->kind, p->id, &pos, &rot, a);
                 }
                 if (o != NULL) {
                     o->battle.status |= 0x400;

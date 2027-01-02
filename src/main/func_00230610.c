@@ -1,5 +1,6 @@
 /* mcMakeSlotPath: a name of ours, the original name is not known */
 #include "types.h"
+#include "MC/mc_types.h"
 
 float GetSF(unsigned short *a0);
 void shCharacterStayModelExecItem(int a0, int a1);
@@ -2621,7 +2622,7 @@ extern s32 D_011F2730;
 extern char D_011F2B42[];
 extern int D_011F32C8;
 extern int D_011F32D0;
-extern char * D_011F3300;
+extern MC_WORK2 *D_011F3300;
 extern int D_011F3310;
 extern int D_011F331C;
 extern char D_011F3320;
@@ -2750,5 +2751,5 @@ s32 sprintf();
 extern s32 D_00377760;
 
 void mcMakeSlotPath(s32 arg0) {
-    sprintf(D_011F3300 + 0x2B9D4, "/%s%d/", &D_00377760, (s8)arg0 + 1);
+    sprintf(D_011F3300->fname, "/%s%d/", &D_00377760, (s8)arg0 + 1);
 }

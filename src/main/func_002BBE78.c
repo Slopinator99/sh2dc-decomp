@@ -1,9 +1,9 @@
 /* CC: ee-gcc -O2 -G0 */
 /* scePadSetActDirect (libpad): named after the public Sony SDK function that does the same */
 #include "version.h"
+#include "sce/libpad_types.h"
 typedef struct { int a, n, size; unsigned char data[6]; } Q;
-typedef struct { int a; Q *q; int b, c; int open; int d, e; } S;
-extern S D_01F23E90[][4];
+extern PadSlot D_01F23E90[][4];
 unsigned char *padGetLatestData(int, int);
 int padSendActData(int, int);
 int scePadSetActDirect(int port, int slot, unsigned char *data)

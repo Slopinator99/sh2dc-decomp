@@ -1,10 +1,11 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "MC/mc_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
-typedef struct { s8 p0[V2001(0x2B50C, 0x1FB6C)]; s8 sel; s8 p2B50D[7]; f32 t; } Mc; extern Mc *D_011F3300; extern u64 *D_0064D810;
+extern MC_WORK2 *D_011F3300; extern u64 *D_0064D810;
 f32 shGetDT(void); void fontSetColorTable(s32); void fontSetYesNo(s32); s32 shPadGetTrigger(s32, u64); void SeCall(s32, f32, void *); void spkOpenDGiftag(u64, s32, s32, s32); void spkCloseGiftag(void); s32 spkDmaKick(void); void d1cSend(s32);
 static inline void pp(register u64 v) {
     register u64 *p = D_0064D810;
@@ -17,13 +18,13 @@ s32 logoTellYesNo(void) {
     s32 a;
     s32 n;
 
-    if ((D_011F3300->t += shGetDT()) > 1.0f) {
-        D_011F3300->t -= 1.0f;
+    if ((D_011F3300->menu_count += shGetDT()) > 1.0f) {
+        D_011F3300->menu_count -= 1.0f;
     }
-    if (D_011F3300->t > 0.5f) {
-        n = 32.0f * ((1.0f - D_011F3300->t) / 0.5f);
+    if (D_011F3300->menu_count > 0.5f) {
+        n = 32.0f * ((1.0f - D_011F3300->menu_count) / 0.5f);
     } else {
-        n = 32.0f * (D_011F3300->t / 0.5f);
+        n = 32.0f * (D_011F3300->menu_count / 0.5f);
     }
     y = 0x182;
     fontSetColorTable(0);
@@ -32,13 +33,13 @@ s32 logoTellYesNo(void) {
     if (shPadGetTrigger(0, 0x2200200)) {
         SeCall(0x2710, 1.0f, 0);
         a = 1;
-        D_011F3300->sel = 1;
+        D_011F3300->menu_yesno = 1;
     } else if (shPadGetTrigger(0, 0x1100100)) {
         SeCall(0x2710, 1.0f, 0);
         a = 1;
-        D_011F3300->sel = 2;
+        D_011F3300->menu_yesno = 2;
     }
-    if (D_011F3300->sel == 1) {
+    if (D_011F3300->menu_yesno == 1) {
         x = 200;
     } else {
         x = 312;
@@ -54,14 +55,14 @@ s32 logoTellYesNo(void) {
         return 0;
     }
     if (shPadGetTrigger(0, 0x0010000000000000)) {
-        x = D_011F3300->sel;
+        x = D_011F3300->menu_yesno;
         SeCall(0x2712, 1.0f, 0);
-        D_011F3300->sel = 0;
+        D_011F3300->menu_yesno = 0;
         return x;
     }
     if (shPadGetTrigger(0, 0x0020000000000000)) {
         SeCall(0x2713, 1.0f, 0);
-        D_011F3300->sel = 0;
+        D_011F3300->menu_yesno = 0;
         return 2;
     }
     return 0;

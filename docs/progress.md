@@ -3966,3 +3966,20 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - `kari_set_vu0cal` loads a program into vector unit 0 (0x002C1E90, 31 instructions): do two lines cross, seen from above? It is the only one that the
   C code calls (`vcallms`).
 - The fog's blinking multiplies by a comparison result instead of the brightness when it is almost dark, most likely a mistake of the original.
+
+## Shared structs, first round (2027-01-02)
+
+- Before: 1,823 files with 3,535 structs of their own, far more than the 180 files the roadmap named. Now: 1,150 files with 1,874.
+  1,443 repeated typedefs of basic types and 871 types that nothing used are gone.
+- Types that many files repeated have one header each: `vector_types.h`, `list_types.h`, `sce/*_types.h`, `newlib/*_types.h`, `libgcc/di.h` and the
+  `*_types.h` files beside the code of each directory.
+- **Memory card** (`include/MC/mc_types.h`): 69 files use the work area's real type, `MC_WORK2` (the global `mcw` of the beta, 0x011F3300), with the
+  beta's field names. The retail work area grew: 1,485 saves per list (beta 75) and new fields. Each field was matched by order, type and use; the ones
+  without a counterpart are `xNN`. The offsets agree with what the code reads in v2.01 and in the 2001 releases, where a save is 20 bytes instead of 28.
+  0x011F32D0 points to another buffer (the system data); it has no shared type yet.
+- **Movies** (`include/mpeg_types.h`): 46 files described pieces of one decoder context. `sceMpeg` is Sony's public struct; the other names are ours.
+- **Files** (`include/sce/fileio_local.h`): 38 files carried the same 25 lines of libfileio, 10 of them without using any. One header now; one file (002B31A8) keeps its copy.
+- **Monsters:** 16 of 20 files with their own copy use `EnLOCAL_DATA` and `SubCharacter`, so `dp->pA0[0x3C]` is now `dp->u.edb.bullet`.
+- **Stage table:** the entries of `Stage_Data` that are functions have function types.
+- mwcc orders arguments differently for `&p->pos.x` and for an array; `(f32 *)&p->pos` compiles like the array.
+- The size of a variable from another file is only what its declared type says. It does not change code, so a comparison of objects must leave it out.

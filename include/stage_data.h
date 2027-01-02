@@ -64,20 +64,20 @@ typedef struct {
 typedef struct {
     Event_List *ev_list;
     unsigned char *ev_pos; /* places: x (float), y (upper half of a float), z (float), then sizes (upper halves) */
-    void **ev_prog;
+    int (**ev_prog)(void);
     Item_List *gi_list;
     Model_List *mdl_list;
     Enemy_List *en_list;
-    void *stage_init;
-    void *room_init;
-    void *alltime_func;
+    void (*stage_init)(void);
+    void (*room_init)(void);
+    void (*alltime_func)(void);
     int glb_crd;
     int pc_model;
     AnimeInfo *stg_anim_info;
     void *bgm_control;
     Stage_Draw *gfw_func;
-    void *chara_data_clear;
-    void *sound_call_after_load;
+    int (*chara_data_clear)(void);
+    void (*sound_call_after_load)(void);
     int reserve_11;
 } Stage_Data;
 

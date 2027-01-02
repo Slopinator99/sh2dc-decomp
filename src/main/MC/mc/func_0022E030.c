@@ -1,25 +1,13 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
 #include "mc_2001.h"
+#include "MC/mc_types.h"
 /* mcRot (static), mcMakeDirDataSub and func_0022F200 (src/MC/mc.c, beta debug symbols): mcMakeDirDataSub keeps the
- * McDir pointer in $a2 across mcRot, which mwcc only does when the callee is a static function defined earlier in the
+ * MC_WORK2 pointer in $a2 across mcRot, which mwcc only does when the callee is a static function defined earlier in the
  * same file. func_0022F200 is its check: it undoes the encoding and verifies the sums (it keeps $a2/$a3 across mcRot
  * too). func_00230700 is the same check for the system data at D_011F32D0. */
-typedef struct {
-    signed char header[0x1C];
-    unsigned int x1C;
-    unsigned int x20[V2001(0xCF, 0xAD)];
-    unsigned int x35C;
-    unsigned int x360;
-    unsigned int x364;
-    unsigned int x368;
-    unsigned int x36C[V2001(0x23, 0x45)];
-    long long x3F8;
-    char pad400[MC_AT(0x2B9D0) - 0x400];
-    unsigned int x2B9D0;
-} McDir;
 
-extern McDir *D_011F3300;
+extern MC_WORK2 *D_011F3300;
 
 unsigned int shRandI(void);
 void shPushRandSeed(int);
@@ -47,15 +35,15 @@ void mcMakeDirDataSub(void) {
 
     long long *q;
     long long s;
-    McDir *w;
+    MC_WORK2 *w;
 
     key = shRandI() ^ mcRot(shRandI(), 8);
-    D_011F3300->x20[V2001(0xCE, 0xAC)] = key;
-    p = D_011F3300->x20;
+    D_011F3300->dirdata.id = key;
+    p = (unsigned int *)D_011F3300->dirdata.file;
     sum = 0;
     x = DIR_KEY0;
     shPushRandSeed(0x23D);
-    for (i = 0; i < (unsigned int)((char *)&D_011F3300->x35C - (char *)D_011F3300->x20) >> 2; i++) {
+    for (i = 0; i < (unsigned int)((char *)&D_011F3300->dirdata.csum[0] - (char *)D_011F3300->dirdata.file) >> 2; i++) {
         v = *p;
         sum += v;
         v = mcRot(v + DIR_KEY2, i);
@@ -66,25 +54,25 @@ void mcMakeDirDataSub(void) {
         p++;
     }
     shPopRandSeed();
-    p = D_011F3300->x36C;
+    p = D_011F3300->dirdata.pad;
     for (i = 0; i < V2001(0x23, 0x45); i++) {
 
         *p = shRandI() ^ mcRot(shRandI(), 0x10);
         p++;
     }
-    D_011F3300->x35C = mcRot(sum - x, 0xF);
-    D_011F3300->x360 = D_011F3300->x1C + (sum * 0x23D + DIR_KEY0);
+    D_011F3300->dirdata.csum[0] = mcRot(sum - x, 0xF);
+    D_011F3300->dirdata.csum[1] = D_011F3300->dirdata.flag + (sum * 0x23D + DIR_KEY0);
     w = D_011F3300;
-    w->x364 = (w->x1C * x) ^ mcRot((sum + 1) * 0x573, 7);
-    D_011F3300->x368 = x + key;
+    w->dirdata.csum[2] = (w->dirdata.flag * x) ^ mcRot((sum + 1) * 0x573, 7);
+    D_011F3300->dirdata.csum[3] = x + key;
     s = 0;
     q = (long long *)D_011F3300;
     for (i = 0; i < 0x7F; i++) {
         s += *q;
         q++;
     }
-    D_011F3300->x3F8 = s;
-    D_011F3300->x2B9D0 = key;
+    D_011F3300->dirdata.csum_all = s;
+    D_011F3300->dirid_new = key;
 }
 
 typedef struct {
@@ -110,7 +98,7 @@ int func_0022F200(void) {
     unsigned int x;
     unsigned int key;
     unsigned int *p;
-    McDir *w;
+    MC_WORK2 *w;
     unsigned int j;
     McEnt *e;
 
@@ -121,18 +109,18 @@ int func_0022F200(void) {
         q++;
     }
     w = D_011F3300;
-    if (w->x3F8 != s) {
+    if (w->dirdata.csum_all != s) {
         return 1;
     }
-    key = w->x1C;
+    key = w->dirdata.flag;
     if (key != 0 && key != DIR_ID0 && key != DIR_ID1) {
         return 1;
     }
-    p = w->x20;
+    p = (unsigned int *)w->dirdata.file;
     sum = 0;
     x = DIR_KEY0;
     shPushRandSeed(0x23D);
-    for (i = 0; i < (unsigned int)((char *)&D_011F3300->x35C - (char *)D_011F3300->x20) >> 2; i++) {
+    for (i = 0; i < (unsigned int)((char *)&D_011F3300->dirdata.csum[0] - (char *)D_011F3300->dirdata.file) >> 2; i++) {
         v = *p;
         x ^= v;
         v ^= shRandI();
@@ -143,17 +131,17 @@ int func_0022F200(void) {
         p++;
     }
     shPopRandSeed();
-    if (D_011F3300->x35C != mcRot(sum - x, 0xF) || D_011F3300->x360 != key + (sum * 0x23D + DIR_KEY0) ||
-        D_011F3300->x364 != ((key * x) ^ mcRot((sum + 1) * 0x573, 7)) || D_011F3300->x368 != x + D_011F3300->x20[V2001(0xCE, 0xAC)]) {
+    if (D_011F3300->dirdata.csum[0] != mcRot(sum - x, 0xF) || D_011F3300->dirdata.csum[1] != key + (sum * 0x23D + DIR_KEY0) ||
+        D_011F3300->dirdata.csum[2] != ((key * x) ^ mcRot((sum + 1) * 0x573, 7)) || D_011F3300->dirdata.csum[3] != x + D_011F3300->dirdata.id) {
         return 1;
     }
     for (i = 0; i < 0x1C; i++) {
-        if (D_00377720[i] != D_011F3300->header[i]) {
+        if (D_00377720[i] != D_011F3300->dirdata.message[i]) {
             return 1;
         }
     }
     for (i = 0; i < 0xF; i++) {
-        e = (McEnt *)&D_011F3300->x20[i * V2001(7, 5)];
+        e = (McEnt *)&D_011F3300->dirdata.file[i];
         if (e->x6 > 0) {
             if (e->x5 & 0x80) {
                 continue;

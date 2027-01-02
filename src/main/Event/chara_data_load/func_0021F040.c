@@ -3,10 +3,11 @@
 #include "version.h"
 #include "Event/chara_data_load.h"
 #include "sh2_types.h"
+#include "stage_data.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s16 rm, id; void *mdl, *anm; s32 pC; void *tex; } ST;
-extern u8 D_0123626C, D_01137C89; extern ST D_00375F10[], D_00375E40[]; extern s8 D_003D3DF8[], D_003D3DF0[], D_003D3E28[], D_003D0F20[], D_003D1110[], D_003D0EF8[], D_003D1228[]; typedef struct { s8 p[0x28]; s32 u28; } GW; extern GW *stage;
+extern u8 D_0123626C, D_01137C89; extern ST D_00375F10[], D_00375E40[]; extern s8 D_003D3DF8[], D_003D3DF0[], D_003D3E28[], D_003D0F20[], D_003D1110[], D_003D0EF8[], D_003D1228[]; extern Stage_Data *stage;
 void shQzero(void *, s32); void CharaDataLoadExec(CharaData_EntryList *, s32, s32);
 void CharaDataLoadStage(void) {
     CharaData_EntryList e[2];
@@ -44,7 +45,7 @@ void CharaDataLoadStage(void) {
         shQzero(e, 0x70);
 #endif
         e[0].category = 2;
-        if (stage->u28 == 1) {
+        if (stage->pc_model == 1) {
             e[0].kind = 0x101;
             e[0].model.file = (union fsFileIndex *)D_003D0F20;
         } else {

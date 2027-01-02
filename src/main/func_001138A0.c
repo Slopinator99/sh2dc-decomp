@@ -2,30 +2,30 @@
 /* playerWorkInit: a name of ours, the original name is not known */
 #include "types.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 a, b; s32 c, d; s32 pC; f32 p0[4]; f32 p1[3]; f32 r; } Col;
-extern SubCharacter *volatile D_003FF780; extern Col D_003FFA40, D_003FFA70; extern f32 D_003FFAA0, D_003FFAA4;
+extern SubCharacter *volatile D_003FF780; extern _CL_HITPOLY_COLUMN D_003FFA40, D_003FFA70; extern f32 D_003FFAA0, D_003FFAA4;
 extern s32 D_003FF8B4, D_003FF8B0; extern f32 D_003FF7A4;
 void playerSetRoomLimit(void); s32 RoomNameJms(void); void playerAnimeStateClear(void); void playerResetMoveAngle(SubCharacter *);
 void playerWorkInit(void) {
 
-    D_003FFA70.a = 1;
-    D_003FFA40.a = 1;
-    D_003FFA70.c = 2;
-    D_003FFA40.c = 2;
-    D_003FFA40.d = 6;
-    D_003FFA70.d = 0;
-    D_003FFA70.b = 3;
-    D_003FFA40.b = 3;
-    D_003FFA40.p0[3] = D_003FFA70.p0[3] = 1.0f;
-    D_003FFA40.p1[0] = D_003FFA70.p0[0] = 0.0f;
-    D_003FFA40.p1[2] = D_003FFA70.p0[2] = 0.0f;
-    D_003FFA40.p0[0] = D_003FFA70.p0[0] = D_003FF780->pos.x;
-    D_003FFA40.p0[1] = D_003FFA70.p0[1] = -50.0f + D_003FF780->pos.y;
-    D_003FFA40.p0[2] = D_003FFA70.p0[2] = D_003FF780->pos.z;
-    D_003FFA40.p1[1] = D_003FFA70.p1[1] = -850.0f + D_003FF780->pos.y;
-    D_003FFA40.r = D_003FFA70.r = 200.0f;
+    D_003FFA70.kind = 1;
+    D_003FFA40.kind = 1;
+    D_003FFA70.weight = 2;
+    D_003FFA40.weight = 2;
+    D_003FFA40.material = 6;
+    D_003FFA70.material = 0;
+    D_003FFA70.shape = 3;
+    D_003FFA40.shape = 3;
+    D_003FFA40.p[1][1] = D_003FFA70.p[1][1] = 1.0f;
+    D_003FFA40.p[2][0] = D_003FFA70.p[0][0] = 0.0f;
+    D_003FFA40.p[3][0] = D_003FFA70.p[1][0] = 0.0f;
+    D_003FFA40.p[0][0] = D_003FFA70.p[0][0] = D_003FF780->pos.x;
+    D_003FFA40.p[0][1] = D_003FFA70.p[0][1] = -50.0f + D_003FF780->pos.y;
+    D_003FFA40.p[1][0] = D_003FFA70.p[1][0] = D_003FF780->pos.z;
+    D_003FFA40.p[2][1] = D_003FFA70.p[2][1] = -850.0f + D_003FF780->pos.y;
+    D_003FFA40.p[3][1] = D_003FFA70.p[3][1] = 200.0f;
     D_003FFAA0 = 0.0f;
     D_003FFAA4 = 0.0f;
     D_003FF780->spd_org = 0.0f;

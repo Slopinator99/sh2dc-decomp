@@ -2,8 +2,9 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
-typedef unsigned int u128 __attribute__((mode(TI))); typedef struct { u8 p[0x24]; s32 x24; } Mp; 
-extern Mp *stage; extern SubCharacter *D_003FF780; extern u32 D_011377EC;
+#include "stage_data.h"
+typedef unsigned int u128 __attribute__((mode(TI))); 
+extern Stage_Data *stage; extern SubCharacter *D_003FF780; extern u32 D_011377EC;
 extern f32 D_005BA330[4], D_005BA340[4], D_005BA350[4]; extern u128 D_005BA370[]; extern s16 D_005BA3F0; extern s8 D_005BA3F3, D_005BA3F4; extern s16 D_005BA3F6; extern u16 D_005BA3F8; extern s32 D_005BA404; extern void *D_005BA40C; extern s32 D_005BA410; extern u8 fog_colis_data[];
 extern u8 D_003CD270[], D_003CD920[], D_003CE280[], D_003CE348[], D_003D2AF0[], D_003CE2A0[], D_003CE298[], D_003CFC30[], D_003D01F8[], D_003D3CD0[], D_002D4820[];
 void fogInitWind(void); void fogSetPartNum(s32); s32 DramaDemoNumber(void); s32 RoomNameJms(void); s32 fsSync(s32, s32); void fogSetCollisionMain2(void); void fogSetCollisionMain(void); void fogResetWall(void); void fogResetObj(void); void fogSetEnvironment(void *); s32 FcRead(void *, void *); void fogSetColor(s32, s32, s32, s32); void shQzero(void *, s32); void fogSetWorldPosV(f32 *); void fogSetLocalPosV(void);
@@ -28,7 +29,7 @@ static inline void clr(register u128 *p) { register u128 *q = p; asm { sq zero, 
 void fogSetCollision(void) {
     s32 glb;
     if (stage == 0) return;
-    glb = stage->x24;
+    glb = stage->glb_crd;
     if (D_003FF780 == 0) return;
     if ((D_011377EC >> 28) & 1) {
         switch (DramaDemoNumber()) {

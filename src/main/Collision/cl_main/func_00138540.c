@@ -23,20 +23,8 @@ typedef struct {
 } Hit;
 
 /* An entry of D_004C14B0. */
-typedef struct {
-    s32 x0;
-    s32 x4;
-    s32 x8;
-    s32 xC;
-    Vec x10;
-    Vec x20;
-    u16 x30;
-    u16 x32;
-    s32 x34;
-    s32 x38[2];
-} Result;
 
-extern Result D_004C14B0[];
+extern _CL_BATTLE_RESULT D_004C14B0[];
 extern s32 D_004C34F0; /* entries used in D_004C14B0 */
 
 /* 16-byte copy through t7, as in clSetThrustBattleResult (clSetThrustBattleResult). */
@@ -52,43 +40,43 @@ static inline void copyVec(register Vec *src, register Vec *dst) {
 void clSetOneBattleResult(_CL_BATTLE_QUE *que, Hit *hit, Vec *dir) {
     switch (hit->type) {
     case 1:
-        D_004C14B0[D_004C34F0].x0 = 1;
-        D_004C14B0[D_004C34F0].x4 = (s32)que->sc;
-        D_004C14B0[D_004C34F0].x8 = 2;
-        D_004C14B0[D_004C34F0].x30 = que->kind;
-        D_004C14B0[D_004C34F0].x32 = que->btlid;
-        copyVec(&hit->u.pos, &D_004C14B0[D_004C34F0].x10);
-        D_004C14B0[D_004C34F0].x34 = hit->x30;
+        D_004C14B0[D_004C34F0].enable = 1;
+        D_004C14B0[D_004C34F0].id = (s32)que->sc;
+        D_004C14B0[D_004C34F0].atr = 2;
+        D_004C14B0[D_004C34F0].kind = que->kind;
+        D_004C14B0[D_004C34F0].btlid = que->btlid;
+        copyVec(&hit->u.pos, (Vec *)&D_004C14B0[D_004C34F0].pos);
+        D_004C14B0[D_004C34F0].obj.en = (SubCharacter *)hit->x30;
         D_004C34F0++;
         break;
     case 2:
-        D_004C14B0[D_004C34F0].x0 = 1;
-        D_004C14B0[D_004C34F0].x4 = (s32)que->sc;
-        D_004C14B0[D_004C34F0].x8 = 3;
-        D_004C14B0[D_004C34F0].x30 = que->kind;
-        D_004C14B0[D_004C34F0].x32 = que->btlid;
-        copyVec(&hit->u.pos, &D_004C14B0[D_004C34F0].x10);
-        D_004C14B0[D_004C34F0].x34 = hit->x30;
+        D_004C14B0[D_004C34F0].enable = 1;
+        D_004C14B0[D_004C34F0].id = (s32)que->sc;
+        D_004C14B0[D_004C34F0].atr = 3;
+        D_004C14B0[D_004C34F0].kind = que->kind;
+        D_004C14B0[D_004C34F0].btlid = que->btlid;
+        copyVec(&hit->u.pos, (Vec *)&D_004C14B0[D_004C34F0].pos);
+        D_004C14B0[D_004C34F0].obj.en = (SubCharacter *)hit->x30;
         D_004C34F0++;
         break;
     case 3:
         /* two entries: x4 and x34 hold que->u4 and the hit object, then the other way round */
-        D_004C14B0[D_004C34F0].x0 = 1;
-        D_004C14B0[D_004C34F0].x4 = (s32)que->sc;
-        D_004C14B0[D_004C34F0].x8 = 1;
-        copyVec(&hit->x20, &D_004C14B0[D_004C34F0].x10);
-        D_004C14B0[D_004C34F0].x30 = que->kind;
-        D_004C14B0[D_004C34F0].x32 = que->btlid;
-        D_004C14B0[D_004C34F0].x34 = hit->u.obj;
+        D_004C14B0[D_004C34F0].enable = 1;
+        D_004C14B0[D_004C34F0].id = (s32)que->sc;
+        D_004C14B0[D_004C34F0].atr = 1;
+        copyVec(&hit->x20, (Vec *)&D_004C14B0[D_004C34F0].pos);
+        D_004C14B0[D_004C34F0].kind = que->kind;
+        D_004C14B0[D_004C34F0].btlid = que->btlid;
+        D_004C14B0[D_004C34F0].obj.en = (SubCharacter *)hit->u.obj;
         D_004C34F0++;
-        D_004C14B0[D_004C34F0].x0 = 1;
-        D_004C14B0[D_004C34F0].x4 = hit->u.obj;
-        D_004C14B0[D_004C34F0].x8 = 4;
-        copyVec(&hit->x20, &D_004C14B0[D_004C34F0].x10);
-        copyVec(dir, &D_004C14B0[D_004C34F0].x20);
-        D_004C14B0[D_004C34F0].x30 = que->kind;
-        D_004C14B0[D_004C34F0].x32 = que->btlid;
-        D_004C14B0[D_004C34F0].x34 = (s32)que->sc;
+        D_004C14B0[D_004C34F0].enable = 1;
+        D_004C14B0[D_004C34F0].id = hit->u.obj;
+        D_004C14B0[D_004C34F0].atr = 4;
+        copyVec(&hit->x20, (Vec *)&D_004C14B0[D_004C34F0].pos);
+        copyVec(dir, (Vec *)&D_004C14B0[D_004C34F0].vec);
+        D_004C14B0[D_004C34F0].kind = que->kind;
+        D_004C14B0[D_004C34F0].btlid = que->btlid;
+        D_004C14B0[D_004C34F0].obj.en = (SubCharacter *)((s32)que->sc);
         D_004C34F0++;
         break;
     }

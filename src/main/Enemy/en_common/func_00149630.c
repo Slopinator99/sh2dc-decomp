@@ -4,21 +4,16 @@
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "Enemy/en_types.h"
 
-typedef struct {
-    s32 hit;
-    s8 pad4[0xC];
-    f32 p10[4];
-    f32 p20[4];
-} EyeHit;
-void clCheckHitEyes(EyeHit *, SubCharacter *, f32 *, f32 *, s32);
-extern EyeHit D_0058B2F0;
+void clCheckHitEyes(EnLineHit *, SubCharacter *, f32 *, f32 *, s32);
+extern EnLineHit D_0058B2F0;
 
 #pragma peephole off
 f32 enCheckPlayerHitEyes(EnLOCAL_DATA *e, register f32 *target) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    EyeHit *h;
+    EnLineHit *h;
     register f32 *s;
     register f32 *pa;
     register f32 *pb;
@@ -44,7 +39,7 @@ f32 enCheckPlayerHitEyes(EnLOCAL_DATA *e, register f32 *target) {
     b[1] = y;
     hd = e->scp->battle.target;
     clCheckHitEyes(h, hd, pa, pb, 0);
-    if (h->hit == 0) {
+    if (h->x0 == 0) {
         pa = a;
         q = b;
         asm {
@@ -68,9 +63,9 @@ nop
         }
         return -d;
     }
-    if (h->hit == 3) {
+    if (h->x0 == 3) {
         pa = a;
-        q = V2001(h->p20, (f32 *)h);
+        q = V2001(h->x20, (f32 *)h);
         asm {
             lwc1 d, 0(pa)
             lwc1 f8, V2001(0, 32)(q)
@@ -94,7 +89,7 @@ nop
         return d;
     }
     pa = a;
-    q = V2001(h->p10, (f32 *)h);
+    q = V2001(h->x10, (f32 *)h);
     asm {
         lwc1 d, 0(pa)
         lwc1 f8, V2001(0, 16)(q)

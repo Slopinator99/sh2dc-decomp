@@ -1,14 +1,8 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "MC/mc_types.h"
 /* mcMenuControl (src/MC/mc_menu.c) */
-typedef struct {
-    char pad0[V2001(0x2B507, 0x1FB67)];
-    signed char x2B507;     /* 0x2B507 */
-    char pad2B508[8];
-    float x2B510;           /* 0x2B510 */
-    float x2B514;           /* 0x2B514 */
-} McWork;
-extern McWork *D_011F3300;
+extern MC_WORK2 *D_011F3300;
 extern unsigned int D_011F3310;
 float shGetDT(void);                  /* shGetDT */
 int ScreenEffectFadeCheck(void);                    /* ScreenEffectFadeCheck */
@@ -18,21 +12,21 @@ int mcMenuControl(void) {
     signed char *p;
     float *q;
 
-    if (D_011F3300->x2B510 < 0.0f) {
-        if (!((D_011F3300->x2B510 += 5.0f * shGetDT()) <= 0.0f)) {
-            D_011F3300->x2B510 = 0.0f;
+    if (D_011F3300->menu_scroll < 0.0f) {
+        if (!((D_011F3300->menu_scroll += 5.0f * shGetDT()) <= 0.0f)) {
+            D_011F3300->menu_scroll = 0.0f;
         }
-    } else if (!(D_011F3300->x2B510 <= 0.0f)) {
-        if ((D_011F3300->x2B510 -= 5.0f * shGetDT()) < 0.0f) {
-            D_011F3300->x2B510 = 0.0f;
+    } else if (!(D_011F3300->menu_scroll <= 0.0f)) {
+        if ((D_011F3300->menu_scroll -= 5.0f * shGetDT()) < 0.0f) {
+            D_011F3300->menu_scroll = 0.0f;
         }
     }
     if (D_011F3310 & 0x400) {
-        D_011F3300->x2B514 += 2.0f * shGetDT();
+        D_011F3300->menu_count += 2.0f * shGetDT();
     } else {
-        D_011F3300->x2B514 += shGetDT();
+        D_011F3300->menu_count += shGetDT();
     }
-    q = &D_011F3300->x2B514;
+    q = &D_011F3300->menu_count;
     if (!(*q <= 1.0f)) {
         if (D_011F3310 & 0x200) {
             *q = 1.0f;
@@ -40,7 +34,7 @@ int mcMenuControl(void) {
             *q -= 1.0f;
         }
     }
-    p = &D_011F3300->x2B507;
+    p = &D_011F3300->menu_step;
     if (*p == -2) {
         if (ScreenEffectFadeCheck() != 0 && !(D_011F3310 & 0x10000)) {
             return 1;
@@ -51,8 +45,8 @@ int mcMenuControl(void) {
             ScreenEffectFadeStart(1, 3.0f);
         } else {
             ScreenEffectFadeStart(2, 2.0f);
-            if (D_011F3300->x2B507 == -1) {
-                D_011F3300->x2B507 = -2;
+            if (D_011F3300->menu_step == -1) {
+                D_011F3300->menu_step = -2;
             }
         }
     }

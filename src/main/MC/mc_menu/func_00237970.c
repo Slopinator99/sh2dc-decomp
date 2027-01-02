@@ -1,15 +1,9 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 #include "version.h"
+#include "MC/mc_types.h"
 
-typedef struct {
-    u8 pad0[V2001(0x2B4E8, 0x1FB48)];
-    s32 x2B4E8;
-    s32 x2B4EC;
-    u8 pad1[0x2B506 - 0x2B4F0];
-    s8 x2B506;
-} MCWork;
-extern MCWork *D_011F3300;
+extern MC_WORK2 *D_011F3300;
 extern s32 D_011F3310;
 extern u8 D_0123626C;
 extern s8 D_003D25F8[];
@@ -29,11 +23,11 @@ void mcLoadMenuData(void) {
         D_011F3310 |= 0x40;
     }
 #ifndef VERSION_2001
-    if (D_011F3300->x2B506 <= 1 && D_0123626C == 1) {
-        D_011F3300->x2B4EC = FcRead(D_003D2600, (s8 *)D_0127AA80);
+    if (D_011F3300->saveload <= 1 && D_0123626C == 1) {
+        D_011F3300->fid[0] = FcRead(D_003D2600, (s8 *)D_0127AA80);
     } else
 #endif
 {
-        D_011F3300->x2B4EC = FcRead(D_003D25F8, (s8 *)D_0127AA80);
+        D_011F3300->fid[0] = FcRead(D_003D25F8, (s8 *)D_0127AA80);
     }
 }

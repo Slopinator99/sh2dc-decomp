@@ -2,8 +2,9 @@
 /* titleMainMenuStep: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
+#include "Event/title_types.h"
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 x; s8 p[44]; } It; extern It D_00366B24[]; extern s32 D_00366D34, D_0117FCF8, D_0117FCF0, D_0117FB48, D_0117FD08, D_0117FD10, D_0117FD18[], D_01101B88, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern f32 D_0117FD0C, D_0117FD14; extern u8 D_01236254, D_01236255, D_0123626C;
+extern TitleMenuRow D_00366B24[]; extern s32 D_00366D34, D_0117FCF8, D_0117FCF0, D_0117FB48, D_0117FD08, D_0117FD10, D_0117FD18[], D_01101B88, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern f32 D_0117FD0C, D_0117FD14; extern u8 D_01236254, D_01236255, D_0123626C;
 void titleChangeMainMenu(void); void titleDrawTitle(void); void titleDrawMainMenu(s32); s32 titleMenuInput(void); void shSdCall(s32, s32, s32, s32); void SeCall(s32, s32, f32); f32 shGetDT(void); f32 shCosF(f32);
 void titleMainMenuStep(void) {
     s32 a;
@@ -19,7 +20,7 @@ void titleMainMenuStep(void) {
     case 1:
         D_0117FD0C = 60.0f;
         shSdCall(0x2710, 0, 0, 0);
-        D_00366B24[D_0117FD18[D_0117FD08]].x = 0;
+        (*(s32 *)&D_00366B24[D_0117FD18[D_0117FD08]].f) = 0;
         D_00366D34 = 0;
         break;
     case 2:

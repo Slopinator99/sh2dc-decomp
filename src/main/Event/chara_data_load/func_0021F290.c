@@ -6,8 +6,8 @@
 #include "sh2_types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 id; void *a, *b, *c; } Tb; typedef struct { s16 id, h2, h4, h6; s32 p8[2]; f32 x10, x14, x18; s8 p1C[0x14]; } El;
-typedef struct { s32 p0[4]; El *x10; Enemy_List *x14; s32 p18[3]; s32 x24, x28; s32 p2C[3]; s32 (*x38)(void); } Mp; typedef struct { s8 st; s8 p[0x33]; } Ch;
-extern Mp *stage; extern Ch D_011F2B41[0x25]; extern u32 D_011377B0[]; extern Tb D_00375F60[], D_00376050[]; extern s8 D_003D1160[], D_003D1158[], D_003D1140[], D_003D1120[], D_003D1128[], D_003D3E08[]; extern u8 D_0123626C; extern s32 D_01101BA4;
+typedef struct { s8 st; s8 p[0x33]; } Ch;
+extern Stage_Data *stage; extern Ch D_011F2B41[0x25]; extern u32 D_011377B0[]; extern Tb D_00375F60[], D_00376050[]; extern s8 D_003D1160[], D_003D1158[], D_003D1140[], D_003D1120[], D_003D1128[], D_003D3E08[]; extern u8 D_0123626C; extern s32 D_01101BA4;
 void CharaDataDeleteAll(s32); void func_00221CE0(s32); void shQzero(void *, s32); s32 CharaAdminEnemyEntryCheck(Enemy_List *, s32); void BgCharaRelocateSet(s32, f32, f32); s32 RoomName(s32, f32, f32); void CharaDataLoadExec(CharaData_EntryList *, s32, s32);
 static inline s32 flg(s16 n) {
     return (D_011377B0[n >> 5] >> (n & 31)) & 1;
@@ -20,7 +20,7 @@ void CharaDataLoadRoom(s32 room) {
     s32 i;
     CharaData_EntryList list[V2001(37, 35)];
 
-    if (stage->x38 && stage->x38()) {
+    if (stage->chara_data_clear && stage->chara_data_clear()) {
         CharaDataDeleteAll(0);
     }
     func_00221CE0(1);
@@ -46,7 +46,7 @@ void CharaDataLoadRoom(s32 room) {
     }
     {
 
-        for (mp = stage->x14; mp && mp->kind; mp++) {
+        for (mp = stage->en_list; mp && mp->kind; mp++) {
             if (CharaAdminEnemyEntryCheck(mp, room)) {
             for (i = 0; D_00375F60[i].id; i++) {
                 if (mp->kind == D_00375F60[i].id) {
@@ -73,9 +73,9 @@ void CharaDataLoadRoom(s32 room) {
     }
     {
 
-        for (ep = stage->x10; ep && (j = ep->id) != 0; ep++) {
+        for (ep = (El *)stage->mdl_list; ep && (j = ep->id) != 0; ep++) {
             if (V2001(D_0123626C == 0 &&, ) ((s32)ep->id >> 8) == 3) {
-                BgCharaRelocateSet(stage->x24, ep->x10, ep->x18);
+                BgCharaRelocateSet(stage->glb_crd, ep->x10, ep->x18);
             } else if ((ep->h4 == 0 || !flg(ep->h4)) && room == RoomName(0, ep->x10, ep->x18)) {
             for (i = 0; D_00376050[i].id; i++) {
                 if (ep->id == D_00376050[i].id) {
@@ -100,7 +100,7 @@ void CharaDataLoadRoom(s32 room) {
     }
     if (room == 1 || room == 0x24) {
         list[n].category = 4;
-        if (stage->x28 == 1) {
+        if (stage->pc_model == 1) {
             list[n].kind = 0x121;
             list[n].model.file = (union fsFileIndex *)D_003D1120;
         } else {

@@ -5,6 +5,7 @@
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
 #include "sub_character.h"
+#include "Enemy/en_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 s32 enCheckDamage(void *);
@@ -22,11 +23,10 @@ void enTYUSoundMove(void *);
 void shSinCosV_Scale(f32 *, f32, f32);
 typedef int u128 __attribute__((mode(TI)));
 void enTYUCheckNearPlayer(void *);
-typedef struct { s32 x0; s8 p4[0xC]; s8 x10[0x10]; } S9;
-extern S9 D_0058B2F0;
+extern EnLineHit D_0058B2F0;
 void enTYUCtrlEscape(EnLOCAL_DATA *arg0) {
     VuVec sp20;
-    S9 *p;
+    EnLineHit *p;
     f32 temp_f0;
     f32 temp_f12;
 
@@ -44,7 +44,7 @@ void enTYUCtrlEscape(EnLOCAL_DATA *arg0) {
     shSinCosV_Scale(sp20, 1.5707964f + enGetPlayerDirection(arg0), 500.0f);
     vuAdd(sp20, (s8 *)arg0->scp + 0x20, sp20);
     if ((enSetPath(arg0, sp20, (f32 *)((s8 *)arg0->scp + 0x20)) != 0) && (arg0->sslv == 2) && (p = &D_0058B2F0, p->x0 == 1)) {
-        vuCopy((s8 *)arg0 + 0xC0, p->x10);
+        vuCopy((s8 *)arg0 + 0xC0, (s8 *)&p->x10);
         arg0->mlv = 0;
         arg0->slv = 0;
         arg0->slv = 2;

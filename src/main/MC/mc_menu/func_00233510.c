@@ -3,35 +3,9 @@
 #include "jp_as_eu.h"
 #include "version.h"
 #include "mc_2001.h"
-#include "MC/mc_menu_local.h"
+#include "MC/mc_types.h"
 
-typedef struct 
-{
-  u8 pad[MC_START];
-  McSave save[3][1485];
-  u8 pad2[(MC_AT(0x2B3A8) - MC_START) - ((3 * 1485) * MC_ENTRY)];
-  s16 x2B3A8[2];
-  u8 p3[2];
-  s8 x2B3AE[2];
-  u8 p4;
-  s8 x2B3B1[2][99];
-  u8 p5[(MC_AT(0x2B4DD) - MC_AT(0x2B3B1)) - 198];
-  s8 x2B4DD[2];
-  u8 p5b[MC_AT(0x2B4F6) - MC_AT(0x2B4DF)];
-  s16 x2B4F6[2];
-  u8 p5c[2];
-  s16 x2B4FC[2];
-  u8 p6[6];
-  s8 x2B506;
-  u8 p7[2];
-  s8 x2B509;
-  s8 x2B50A;
-  s8 x2B50B;
-  s8 x2B50C;
-  u8 p8[3];
-  f32 x2B510;
-} McWork;
-extern McWork *D_011F3300;
+extern MC_WORK2 *D_011F3300;
 extern s32 D_011F3310;
 s32 shPadGetTrigger(s32, u64);
 s32 shPadGetRepeat(s32, u64);
@@ -46,12 +20,12 @@ s32 mcSelectData(void)
   s16 num;
   s16 base;
   s32 an;
-  port = D_011F3300->x2B50B;
-  fmax = (D_011F3300->x2B3A8[port] + ((D_011F3300->x2B506 <= 1) ? (1) : (0))) - 1;
-  num = D_011F3300->x2B4FC[port];
-  base = D_011F3300->x2B4F6[port];
+  port = D_011F3300->menu_port;
+  fmax = (D_011F3300->filemax[port] + ((D_011F3300->saveload <= 1) ? (1) : (0))) - 1;
+  num = D_011F3300->menu_num[port];
+  base = D_011F3300->menu_base[port];
   an = 0;
-  if (D_011F3300->x2B509 == 0x1B)
+  if (D_011F3300->menu_info == 0x1B)
   {
     if (shPadGetTrigger(0, ((u64) 0x200000) << 32))
     {
@@ -60,15 +34,15 @@ s32 mcSelectData(void)
     }
     if (shPadGetTrigger(0, ((u64) 0x4000000) << 32) && (port != 0))
     {
-      D_011F3300->x2B50B = 0;
-      D_011F3300->x2B510 = 0.0f;
+      D_011F3300->menu_port = 0;
+      D_011F3300->menu_scroll = 0.0f;
       mcSoundSelect();
       return 4;
     }
     if (shPadGetTrigger(0, ((u64) 0x8000000) << 32) && (port != 1))
     {
-      D_011F3300->x2B50B = 1;
-      D_011F3300->x2B510 = 0.0f;
+      D_011F3300->menu_port = 1;
+      D_011F3300->menu_scroll = 0.0f;
       mcSoundSelect();
       return 5;
     }
@@ -82,27 +56,27 @@ s32 mcSelectData(void)
   {
     mcSoundCursor();
     num = fmax;
-    D_011F3300->x2B510 = -1.0f;
+    D_011F3300->menu_scroll = -1.0f;
   }
   else
     if (((num > 0) && (an == 0)) && shPadGetRepeat(0, 0x4400400))
   {
     mcSoundCursor();
     num--;
-    D_011F3300->x2B510 = 1.0f;
+    D_011F3300->menu_scroll = 1.0f;
   }
   if ((((num == fmax) && (fmax > 0)) && (an == 0)) && shPadGetTrigger(0, 0x8800800))
   {
     mcSoundCursor();
     num = (base = 0);
-    D_011F3300->x2B510 = 1.0f;
+    D_011F3300->menu_scroll = 1.0f;
   }
   else
     if (((fmax > num) && (an == 0)) && shPadGetRepeat(0, 0x8800800))
   {
     mcSoundCursor();
     num++;
-    D_011F3300->x2B510 = -1.0f;
+    D_011F3300->menu_scroll = -1.0f;
   }
   if (((num > 0) && (an == 1)) && shPadGetRepeat(0, 0x4400400))
   {
@@ -133,7 +107,7 @@ s32 mcSelectData(void)
         if (base < 0)
         base = 0;
     }
-    D_011F3300->x2B510 = 1.0f;
+    D_011F3300->menu_scroll = 1.0f;
   }
   if (((fmax > num) && (an == 1)) && shPadGetRepeat(0, 0x8800800))
   {
@@ -161,11 +135,11 @@ s32 mcSelectData(void)
       else
         num += 5;
     }
-    D_011F3300->x2B510 = -1.0f;
+    D_011F3300->menu_scroll = -1.0f;
   }
   if ((fmax && (an >= 2)) && shPadGetRepeat(0, 0x4400400))
   {
-    if ((D_011F3300->x2B506 <= 1) && (num == fmax))
+    if ((D_011F3300->saveload <= 1) && (num == fmax))
     {
       s32 i;
       s32 o = D_011F3300->x2B4DD[port];
@@ -176,7 +150,7 @@ s32 mcSelectData(void)
         {
           if ((--i) < 0)
             i = 0x62;
-          if (D_011F3300->x2B3B1[port][i] == 2)
+          if (D_011F3300->dirstatus[port][i] == 2)
           {
             D_011F3300->x2B4DD[port] = i;
             mcSoundCursor();
@@ -190,28 +164,28 @@ s32 mcSelectData(void)
       if (num == 0)
     {
       num = fmax;
-      if (D_011F3300->x2B506 >= 2)
+      if (D_011F3300->saveload >= 2)
       {
-        while ((num > 0) && (D_011F3300->save[D_011F3300->x2B50B][num].p0 == D_011F3300->save[D_011F3300->x2B50B][num - 1].p0))
+        while ((num > 0) && (D_011F3300->fileinfo[D_011F3300->menu_port][num].dirid == D_011F3300->fileinfo[D_011F3300->menu_port][num - 1].dirid))
           num--;
 
       }
       mcSoundCursor();
-      D_011F3300->x2B510 = -1.0f;
+      D_011F3300->menu_scroll = -1.0f;
     }
     else
     {
       num--;
-      while ((num > 0) && (D_011F3300->save[D_011F3300->x2B50B][num].p0 == D_011F3300->save[D_011F3300->x2B50B][num - 1].p0))
+      while ((num > 0) && (D_011F3300->fileinfo[D_011F3300->menu_port][num].dirid == D_011F3300->fileinfo[D_011F3300->menu_port][num - 1].dirid))
         num--;
 
       mcSoundCursor();
-      D_011F3300->x2B510 = 1.0f;
+      D_011F3300->menu_scroll = 1.0f;
     }
   }
   if ((fmax && (an >= 2)) && shPadGetRepeat(0, 0x8800800))
   {
-    if ((D_011F3300->x2B506 <= 1) && (num == fmax))
+    if ((D_011F3300->saveload <= 1) && (num == fmax))
     {
       s32 i;
       s32 o = D_011F3300->x2B4DD[port];
@@ -222,7 +196,7 @@ s32 mcSelectData(void)
         {
           if ((++i) >= 0x63)
             i = 0;
-          if (D_011F3300->x2B3B1[port][i] == 2)
+          if (D_011F3300->dirstatus[port][i] == 2)
           {
             D_011F3300->x2B4DD[port] = i;
             mcSoundCursor();
@@ -237,16 +211,16 @@ s32 mcSelectData(void)
     {
       num = 0;
       mcSoundCursor();
-      D_011F3300->x2B510 = 1.0f;
+      D_011F3300->menu_scroll = 1.0f;
     }
     else
     {
       num++;
-      while ((fmax > num) && (D_011F3300->save[D_011F3300->x2B50B][num].p0 == D_011F3300->save[D_011F3300->x2B50B][num + 1].p0))
+      while ((fmax > num) && (D_011F3300->fileinfo[D_011F3300->menu_port][num].dirid == D_011F3300->fileinfo[D_011F3300->menu_port][num + 1].dirid))
         num++;
 
       mcSoundCursor();
-      D_011F3300->x2B510 = -1.0f;
+      D_011F3300->menu_scroll = -1.0f;
     }
   }
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
@@ -282,37 +256,37 @@ s32 mcSelectData(void)
     if (base > (fmax - 4))
       base = fmax - 4;
   }
-  D_011F3300->x2B4FC[port] = num;
-  D_011F3300->x2B4F6[port] = base;
+  D_011F3300->menu_num[port] = num;
+  D_011F3300->menu_base[port] = base;
   {
     f32 zf = 0.0f;
-    if (D_011F3300->x2B510 != zf)
+    if (D_011F3300->menu_scroll != zf)
       return 0;
   }
   if (shPadGetRepeat(0, 0x1100100))
   {
 #ifdef VERSION_2001 /* one page, or three; the later versions have four pages or five */
-    if (++D_011F3300->x2B50A >= ((D_011F3310 & 0x10) ? 3 : 1))
-      D_011F3300->x2B50A = 0;
+    if (++D_011F3300->menu_infotype >= ((D_011F3310 & 0x10) ? 3 : 1))
+      D_011F3300->menu_infotype = 0;
 #else
-    if ((++D_011F3300->x2B50A) >= 5)
-      D_011F3300->x2B50A = 0;
+    if ((++D_011F3300->menu_infotype) >= 5)
+      D_011F3300->menu_infotype = 0;
     else
-      if ((!(D_011F3310 & 0x10)) && (D_011F3300->x2B50A == 1))
-      D_011F3300->x2B50A = 3;
+      if ((!(D_011F3310 & 0x10)) && (D_011F3300->menu_infotype == 1))
+      D_011F3300->menu_infotype = 3;
 #endif
   }
   if (shPadGetRepeat(0, 0x2200200))
   {
 #ifdef VERSION_2001
-    if (--D_011F3300->x2B50A < 0)
-      D_011F3300->x2B50A = (D_011F3310 & 0x10) ? 2 : 0;
+    if (--D_011F3300->menu_infotype < 0)
+      D_011F3300->menu_infotype = (D_011F3310 & 0x10) ? 2 : 0;
 #else
-    if ((--D_011F3300->x2B50A) < 0)
-      D_011F3300->x2B50A = 4;
+    if ((--D_011F3300->menu_infotype) < 0)
+      D_011F3300->menu_infotype = 4;
     else
-      if ((!(D_011F3310 & 0x10)) && (D_011F3300->x2B50A == 2))
-      D_011F3300->x2B50A = 0;
+      if ((!(D_011F3310 & 0x10)) && (D_011F3300->menu_infotype == 2))
+      D_011F3300->menu_infotype = 0;
 #endif
   }
   if (shPadGetTrigger(0, ((u64) 0x100000) << 32))
@@ -326,13 +300,13 @@ s32 mcSelectData(void)
     return 3;
   if (shPadGetTrigger(0, ((u64) 0x4000000) << 32) && (port != 0))
   {
-    D_011F3300->x2B50B = 0;
+    D_011F3300->menu_port = 0;
     mcSoundSelect();
     return 4;
   }
   if (shPadGetTrigger(0, ((u64) 0x8000000) << 32) && (port != 1))
   {
-    D_011F3300->x2B50B = 1;
+    D_011F3300->menu_port = 1;
     mcSoundSelect();
     return 5;
   }

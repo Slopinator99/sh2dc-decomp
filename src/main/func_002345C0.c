@@ -1,13 +1,8 @@
 /* CFLAGS: -O2,p */
 /* mcPrintFreeSize: a name of ours, the original name is not known */
 #include "version.h"
-typedef struct {
-    char pad0[V2001(0x2B388, 0x1F9E8)];
-    int x2B388[2];            /* 0x2B388 */
-    int x2B390[2];            /* 0x2B390 */
-    int x2B398[2];            /* 0x2B398 */
-} McWork;
-extern McWork *D_011F3300;
+#include "MC/mc_types.h"
+extern MC_WORK2 *D_011F3300;
 extern unsigned char D_01236266;
 extern char D_PAL_003B96C8[];
 extern char D_003C8B48[];
@@ -21,10 +16,10 @@ void mcPrintFreeSize(signed char slot) {
     char buf[8];
     int n;
 
-    if (D_011F3300->x2B388[slot] != 2 || D_011F3300->x2B398[slot] == 0) {
+    if (D_011F3300->type[slot] != 2 || D_011F3300->format[slot] == 0) {
         return;
     }
-    n = D_011F3300->x2B390[slot] - PAL(2, V2001(0, 2));
+    n = D_011F3300->free[slot] - PAL(2, V2001(0, 2));
     if (n < 0) {
         n = 0;
     }

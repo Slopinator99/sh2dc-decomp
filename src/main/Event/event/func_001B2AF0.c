@@ -3,14 +3,13 @@
 #include "stage_data.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { Event_List *unk0; s32 unk4; s32 (**unk8)(void); } St;
-extern St *stage;
+extern Stage_Data *stage;
 extern s32 D_011376E0, D_01137708, ev_s_step, D_01137720, D_01137728;
 extern u32 D_011377B0[];
 void EventExecSubFlagSet(Event_List *);
 s32 EventListElement(Event_List *, s32);
 s32 EventExecProgram(void) {
-    Event_List *e = &stage->unk0[D_011376E0];
+    Event_List *e = &stage->ev_list[D_011376E0];
     s32 k;
     if (D_01137728 == 0) {
         EventExecSubFlagSet(e);
@@ -20,7 +19,7 @@ s32 EventExecProgram(void) {
         ev_s_step = 0;
     }
     k = EventListElement(e, 0x13);
-    if (stage->unk8[k]() != 0) {
+    if (stage->ev_prog[k]() != 0) {
         if (D_01137708 != 0) {
             s32 r = EventListElement(e, 0x16);
             if (r != 0) {

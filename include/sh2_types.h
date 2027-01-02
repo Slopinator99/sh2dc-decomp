@@ -2,6 +2,7 @@
 #define SH2_TYPES_H
 
 #include "enemy_work.h"
+#include "MC/mc_types.h"
 #include "sub_character.h"
 
 /* Types that several files of the original share. Names from the beta's debug information (credits in README.md), offsets of the
@@ -58,17 +59,9 @@ typedef struct Item Item;
 typedef struct JMS_SHADOW_ENV JMS_SHADOW_ENV;
 typedef struct Light Light;
 typedef struct LightWork LightWork;
-typedef struct MC_CODEC_DATA MC_CODEC_DATA;
-typedef struct MC_FILEINFO MC_FILEINFO;
-typedef struct Playing_Info Playing_Info;
-typedef struct MC_DIRDATA MC_DIRDATA;
-typedef struct MC_JOBS MC_JOBS;
-typedef struct MC_SAVEDATA MC_SAVEDATA;
-typedef struct MC_WORK MC_WORK;
 typedef struct MC_WORK2_dirtbl__Create MC_WORK2_dirtbl__Create;
 typedef struct MC_WORK2_dirtbl__Modify MC_WORK2_dirtbl__Modify;
 typedef struct MC_WORK2_dirtbl MC_WORK2_dirtbl;
-typedef struct MC_WORK2 MC_WORK2;
 typedef struct MFONT_STREAM_DATA MFONT_STREAM_DATA;
 typedef struct MariaAppearPoint MariaAppearPoint;
 typedef struct Model Model;
@@ -1017,120 +1010,6 @@ struct LightWork {
     /* 0x9A0 */ float vnhm[4][4];
 }; /* 0x9E0 */
 
-struct MC_CODEC_DATA {
-    /* 0x00 */ unsigned char key1[24];
-    /* 0x18 */ unsigned char key2[16];
-    /* 0x28 */ int mode;
-    /* 0x2C */ int step;
-    /* 0x30 */ unsigned long long *pos;
-    /* 0x34 */ int count;
-    /* 0x38 */ int zcount;
-    /* 0x3C */ unsigned int csum1;
-    /* 0x40 */ unsigned int csum2;
-    int x44;
-    /* 0x48 */ unsigned long long csum4;
-}; /* 0x50 */
-
-struct MC_FILEINFO {
-    /* 0x00 */ unsigned char dirid;
-    /* 0x01 */ unsigned char fileid;
-    /* 0x02 */ unsigned char scene;
-    /* 0x03 */ unsigned char b_level;
-    /* 0x04 */ unsigned char r_level;
-    /* 0x05 */ unsigned char status;
-    /* 0x06 */ unsigned short savecount;
-    /* 0x08 */ float time;
-    /* 0x0C */ float total_time;
-    /* 0x10 */ unsigned int csum;
-}; /* 0x14 */
-
-struct Playing_Info {
-    /* 0x00 */ unsigned char stage;
-    /* 0x01 */ unsigned char enemy_off;
-    /* 0x02 */ unsigned char voice_off;
-    /* 0x03 */ unsigned char memo_select;
-    /* 0x04 */ unsigned char clear_end_kind;
-    /* 0x05 */ unsigned char clear_end_number;
-    /* 0x06 */ unsigned char rank;
-    /* 0x07 */ unsigned char game_stage;
-    /* 0x08 */ unsigned char hidden_item_get;
-    /* 0x09 */ char spray_pow;
-    /* 0x0A */ unsigned short savecount;
-    /* 0x0C */ unsigned short clearcount;
-    /* 0x0E */ unsigned short item_get;
-    /* 0x10 */ unsigned short kill_by_shot;
-    /* 0x12 */ unsigned short kill_by_fight;
-    /* 0x14 */ float time;
-    /* 0x18 */ float walk_distance;
-    /* 0x1C */ float run_distance;
-    /* 0x20 */ float boat_clear_time;
-    /* 0x24 */ float boat_max_speed;
-    /* 0x28 */ float jms_damage_total;
-    /* 0x2C */ float mar_damage_by_enemy;
-    /* 0x30 */ float mar_damage_by_jms;
-    /* 0x34 */ float stage_check_point[7];
-    /* 0x50 */ unsigned int stage_score[7];
-    /* 0x6C */ unsigned int total_score;
-    /* 0x70 */ float total_time;
-    /* 0x74 */ unsigned char battle_level;
-    /* 0x75 */ unsigned char riddle_level;
-    /* 0x76 */ unsigned char brightness_level;
-    /* 0x77 */ char screen_position_x;
-    /* 0x78 */ char screen_position_y;
-    /* 0x79 */ unsigned char vibration;
-    /* 0x7A */ unsigned char auto_load;
-    /* 0x7B */ unsigned char sound;
-    /* 0x7C */ unsigned char bgm_volume;
-    /* 0x7D */ unsigned char se_volume;
-    /* 0x7E */ unsigned char weapon_control;
-    /* 0x7F */ unsigned char blood_color;
-    /* 0x80 */ unsigned char view_control;
-    /* 0x81 */ unsigned char retreat_turn;
-    /* 0x82 */ unsigned char walk_run_control;
-    /* 0x83 */ unsigned char auto_aiming;
-    /* 0x84 */ unsigned char view_mode;
-    /* 0x85 */ unsigned char bullet_adjust;
-    /* 0x86 */ unsigned char language;
-    /* 0x87 */ unsigned char subtitles;
-    /* 0x88 */ unsigned char control_type;
-    /* 0x89 */ unsigned char radar;
-}; /* 0x8C */
-
-struct MC_DIRDATA {
-    /* 0x00 */ char message[28];
-    /* 0x1C */ unsigned int flag;
-    /* 0x20 */ MC_FILEINFO file[15];
-    /* 0x14C */ Playing_Info playing;
-    /* 0x1D8 */ int lastsave;
-    /* 0x1DC */ unsigned int id;
-    /* 0x1E0 */ unsigned int csum[4];
-    /* 0x1F0 */ unsigned int pad[130];
-    /* 0x3F8 */ unsigned long long csum_all;
-}; /* 0x400 */
-
-struct MC_JOBS {
-    /* 0x00 */ char job;
-    /* 0x01 */ char port;
-    /* 0x02 */ short data;
-}; /* 0x4 */
-
-struct MC_SAVEDATA {
-    /* 0x00 */ unsigned int csum1;
-    /* 0x04 */ unsigned int csum2;
-    /* 0x08 */ unsigned char data[8168];
-    /* 0x1FF0 */ unsigned int csum3;
-    /* 0x1FF4 */ unsigned int pad;
-    /* 0x1FF8 */ unsigned long long csum4;
-}; /* 0x2000 */
-
-struct MC_WORK {
-    /* 0x00 */ unsigned short status;
-    /* 0x02 */ char ls_port;
-    /* 0x03 */ char ls_dir;
-    /* 0x04 */ char ls_file;
-    /* 0x08 */ unsigned int ls_dir_id;
-}; /* 0xC */
-
 struct MC_WORK2_dirtbl__Create {
     /* 0x00 */ unsigned char Resv2;
     /* 0x01 */ unsigned char Sec;
@@ -1161,67 +1040,6 @@ struct MC_WORK2_dirtbl {
     /* 0x1C */ unsigned int PdaAplNo;
     /* 0x20 */ unsigned char EntryName[32];
 }; /* 0x40 */
-
-struct MC_WORK2 {
-    /* 0x00 */ MC_DIRDATA dirdata;
-    /* 0x400 */ MC_SAVEDATA savedata;
-    /* 0x2400 */ MC_WORK2_dirtbl dirtbl[20];
-    /* 0x2900 */ MC_FILEINFO tmpinfo[75];
-    /* 0x2EDC */ MC_FILEINFO fileinfo[75][3];
-    /* 0x4070 */ MC_JOBS jobs[16];
-    /* 0x40B0 */ char port;
-    /* 0x40B1 */ char dirnum;
-    /* 0x40B2 */ char files;
-    /* 0x40B3 */ char tbl_files;
-    /* 0x40B4 */ char job;
-    /* 0x40B5 */ char job_port;
-    /* 0x40B6 */ char job_data;
-    /* 0x40B7 */ char job_step;
-    /* 0x40B8 */ char job_num;
-    /* 0x40B9 */ char job_end;
-    /* 0x40BC */ int result;
-    /* 0x40C0 */ int type[2];
-    /* 0x40C8 */ int free[2];
-    /* 0x40D0 */ int format[2];
-    /* 0x40D8 */ int info[2];
-    /* 0x40E0 */ unsigned char d_ent[2];
-    /* 0x40E2 */ char portstatus[3];
-    /* 0x40E5 */ char dirstatus[5][3];
-    /* 0x40F4 */ char filemax[3];
-    /* 0x40F7 */ char tmp_status[3];
-    /* 0x40FC */ int type_old;
-    /* 0x4100 */ short retry;
-    /* 0x4102 */ short info_count;
-    /* 0x4104 */ int fd;
-    /* 0x4108 */ int fid[2];
-    /* 0x4110 */ short autoload;
-    /* 0x4112 */ char saveload;
-    /* 0x4113 */ char menu_step;
-    /* 0x4114 */ char menu_sstep;
-    /* 0x4115 */ char menu_base[3];
-    /* 0x4118 */ char menu_num[3];
-    /* 0x411B */ char tmp_num;
-    /* 0x411C */ char menu_info;
-    /* 0x411D */ char menu_infotype;
-    /* 0x411E */ char menu_timer;
-    /* 0x411F */ char menu_port;
-    /* 0x4120 */ char menu_yesno;
-    /* 0x4121 */ char menu_newdir;
-    /* 0x4122 */ char menu_bk;
-    /* 0x4124 */ float menu_scroll;
-    /* 0x4128 */ float menu_count;
-    /* 0x412C */ float menu_an_count;
-    /* 0x4130 */ char extra_name[8];
-    /* 0x4138 */ char *extra_adr;
-    /* 0x413C */ int extra_size;
-    /* 0x4140 */ unsigned int dirid[5][3];
-    /* 0x417C */ unsigned int dirid_new;
-    /* 0x4180 */ char fname[64];
-    /* 0x41C0 */ unsigned long long dtime[2];
-    /* 0x41D0 */ struct MC_FILEINFO *loaddata;
-    int x41D4;
-    /* 0x41D8 */ MC_CODEC_DATA cd;
-}; /* 0x4228 */
 
 struct MFONT_STREAM_DATA {
     /* 0x00 */ unsigned short x;

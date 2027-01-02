@@ -4,27 +4,26 @@
 #include "version.h"
 #include "sub_character.h"
 #include "vector_types.h"
+#include "enemy_work.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
-typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x14]; f32 x60; s8 p64[0x38]; f32 dist; s8 pA0[0x40]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
-s32 enCheckDamage(En *); s32 enEDBCheckDamage(En *); s32 enGetMode(void); void enSetTimer(En *, s32); s32 enReduceTimer(En *); void enAttackStart(En *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(En *); f32 enGetPlayerDirection(En *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(En *); s32 enCheckPlayerCondition(En *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(En *, f32); void enAttackCheck(En *, u8); void enSetNewSize(En *, f32, f32, f32, f32); void enFlagSetCritical(En *); void enFlagResetCritical(En *); s32 enSetPath(En *, f32 *, f32 *);
-void enEDBSetAnime(En *, s32); void enEDBSetAnimeForce(En *, s32); s32 enEDBGetNearMeat(En *); s32 enEDBCheckArriveCorner(En *); s32 enEDBCheckMark(En *, s32); void enEDBSetMark(En *, s32); s32 enEDBCheckAttackStart(En *, f32); void enEDBGetSpeed(En *); void enEDBGetHoldSpeed(En *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(En *); void enEDBAddAfford(En *); f32 enCheckPath(En *, f32 *, f32 *); void enEDBAutoRecovery(En *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(En *);
-#define SPOS ((f32 *)((s32)dp->scp + 0x20))
-#define ST(a, s) dp->act = a; dp->sub = s;
-#define XDC (dp->pA0[0x3C])
-#define XE0 (*(s8 *)&dp->comm)
-#define XE1 (((s8 *)&dp->comm)[1])
-#define XE2 (((s8 *)&dp->comm)[2])
-#define XE3 (((s8 *)&dp->comm)[3])
-#define XE4 (dp->pE4[0])
-#define XA8 (*(s32 *)&dp->pA0[8])
-#define X40 ((f32 *)&dp->p2C[0x14])
+
+
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enEDBCheckDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(EnLOCAL_DATA *); s32 enCheckPlayerCondition(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagSetCritical(EnLOCAL_DATA *); void enFlagResetCritical(EnLOCAL_DATA *); s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
+void enEDBSetAnime(EnLOCAL_DATA *, s32); void enEDBSetAnimeForce(EnLOCAL_DATA *, s32); s32 enEDBGetNearMeat(EnLOCAL_DATA *); s32 enEDBCheckArriveCorner(EnLOCAL_DATA *); s32 enEDBCheckMark(EnLOCAL_DATA *, s32); void enEDBSetMark(EnLOCAL_DATA *, s32); s32 enEDBCheckAttackStart(EnLOCAL_DATA *, f32); void enEDBGetSpeed(EnLOCAL_DATA *); void enEDBGetHoldSpeed(EnLOCAL_DATA *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(EnLOCAL_DATA *); void enEDBAddAfford(EnLOCAL_DATA *); f32 enCheckPath(EnLOCAL_DATA *, f32 *, f32 *); void enEDBAutoRecovery(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(EnLOCAL_DATA *);
+#define SPOS (dp->scp->pos.x)
+#define ST(a, s) dp->mlv = a; dp->slv = s;
+#define XE0 (dp->u.edb.mark_n)
+#define XE1 (dp->u.edb.turn)
+#define XE3 (dp->u.edb.ccount)
+#define XE4 (dp->u.edb.pcount)
+#define XA8 (dp->sound_wait)
+#define X40 (dp->vec)
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
-#define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->ry)
-void enSetSize(En *, f32, f32, f32, f32); void enemySetTargetHuman(En *, s32); void enemySetMoveTarget(En *, f32, f32); void enEDBClearMark(En *);
+#define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y)
+void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enemySetTargetHuman(EnLOCAL_DATA *, s32); void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32); void enEDBClearMark(EnLOCAL_DATA *);
 extern Float5 D_002D32D0, D_002D32F0, D_002D3310;
-void enEDBInitData(En *dp) {
+void enEDBInitData(EnLOCAL_DATA *dp) {
     f32 hp;
     s32 mode;
     Float5 v1 = D_002D32D0;
@@ -32,19 +31,19 @@ void enEDBInitData(En *dp) {
     Float5 en = D_002D3310;
 
     mode = enGetMode();
-    enemySetTargetHuman(dp, dp->u1 = 1);
-    XDC = 6;
+    enemySetTargetHuman(dp, dp->kind2 = 1);
+    dp->u.edb.bullet = 6;
     switch (((SubCharacter *)dp->scp)->en_first_status) {
     case 6:
         ST(4, 0)
-        dp->u4 = 1;
+        dp->sslv = 1;
         hp = v2.v[mode];
-        dp->flags |= 0x100;
+        dp->flag |= 0x100;
         break;
     default:
         ST(0, 0)
-        dp->u4 = 0;
-        XDC--;
+        dp->sslv = 0;
+        dp->u.edb.bullet--;
         hp = v1.v[mode];
         asm { nop }
         asm { nop }
@@ -58,10 +57,10 @@ void enEDBInitData(En *dp) {
 #else
     { f32 b = 850.0f; f32 a = 200.0f; f32 c = 750.0f; f32 d = 750.0f; enSetSize(dp, a, b, c, d); }
 #endif
-    dp->u5 = 3;
+    dp->type = 3;
     enEDBClearMark(dp);
-    XE2 = enEDBGetDefAfford();
-    *(f32 *)&dp->pA0[0x38] = 1.0f;
+    dp->u.edb.afford = enEDBGetDefAfford();
+    dp->u.edb.speed = 1.0f;
     enEDBSetAnime(dp, 1);
-    dp->flags |= 0x400;
+    dp->flag |= 0x400;
 }

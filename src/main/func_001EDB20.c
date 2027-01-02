@@ -14,7 +14,7 @@ extern s32 D_01101BA4;
 extern Stage_Data *stage;
 
 s32 stageLoadStep(void) {
-    s32 (*temp_v0)();
+    void (*temp_v0)(void);
 
     step_init_STAGE();
     loadBgCLD_Replace(0, 0, 0, 0);

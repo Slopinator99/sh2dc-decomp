@@ -130,13 +130,12 @@ static inline s32 ftoi(register f32 x) {
     }
     return r;
 }
-#define XD0 dp->xD0
 #define E8 (*(f32 *)&dp->pE4[4])
 #define SA (*(s8 *)&dp->uA)
 #define TM(v) { f32 r = rr(-0.5f, 0.5f); f32 q = 1.0f + r; enSetTimer(dp, ftoi(v * q)); }
 #define DEAD XF(0x16C) = 0.0f; XF(0x164) = 0.0f; enemyCountKill(dp); ST(11, 0)
 #define TMU(v) { f32 y_ = 0.5f; f32 r = shSway1f(-0.5f, y_); f32 q = 1.0f + r; enSetTimer(dp, ftoi(v * q)); }
-#define AIM { f32 r = rr(-1.5707964f, 0.5f); f32 t = dp->scp->ry + r; f32 k = 1000.0f; shSinCosV_Scale(vec, t, k); } { f32 *q = SPOS; f32 *w = XD0; f32 *e = vec; vadd(e, w, q); }
+#define AIM { f32 r = rr(-1.5707964f, 0.5f); f32 t = dp->scp->ry + r; f32 k = 1000.0f; shSinCosV_Scale(vec, t, k); } { f32 *q = SPOS; f32 *w = dp->xD0; f32 *e = vec; vadd(e, w, q); }
 #define HURT if (enGetMode() == 0 && !(dp->u4 & 8)) { E8 -= shGetDT(); }
 static inline f32 rr(f32 a, f32 b) {
     f32 x = a;
@@ -220,7 +219,7 @@ void enSCUCtrlCrawl(En *dp) {
             E8 -= shGetDT();
         }
         enSCUSoundCrawl(dp);
-        if (dxz(V2001(XD0, dp), V2001(dp->scp->pos, dp->scp)) < 400.0f || shRandF() < 0.002f) {
+        if (dxz(V2001(dp->xD0, dp), V2001(dp->scp->pos, dp->scp)) < 400.0f || shRandF() < 0.002f) {
             AIM
         }
         if (enCheckFinishedByHuman(dp) && dp->dist < 1000.0f) {
@@ -280,9 +279,9 @@ void enSCUCtrlCrawl(En *dp) {
         }
         if (!(dp->flags & 0x200) && dist3(V2001(dp->scp->pos, dp->scp), enemyGetTargetPos(dp)) < 600.0f) {
             dp->u28 = enGetPlayerDirection(dp);
-        } else if (enSetPath(dp, XD0, SPOS)) {
+        } else if (enSetPath(dp, dp->xD0, SPOS)) {
             shSinCosV_Scale(vec, dp->u28, 1000.0f);
-            { f32 *q = SPOS; f32 *w = XD0; f32 *e = vec; vadd(e, w, q); }
+            { f32 *q = SPOS; f32 *w = dp->xD0; f32 *e = vec; vadd(e, w, q); }
             *(s16 *)&dp->p2C[6] = 0;
         }
         enMoveAngle(&dp->ang, enSCUGetRotSpeed());

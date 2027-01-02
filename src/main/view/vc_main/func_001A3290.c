@@ -2,6 +2,7 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "stage_data.h"
 
 typedef int u128 __attribute__((mode(TI)));
 static inline f32 dxz(register f32 *a, register f32 *b) {
@@ -21,8 +22,7 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
     }
     return r;
 }
-typedef struct { s8 p[0x24]; s32 u24; } R; 
-extern R *stage; extern SubCharacter *D_003FF780; extern f32 D_003C3660[]; extern s8 D_002E2A80[];
+extern Stage_Data *stage; extern SubCharacter *D_003FF780; extern f32 D_003C3660[]; extern s8 D_002E2A80[];
 f32 shAtan2(f32, f32); f32 shAngleRegulate(f32); s32 vwOresenHokan(void *, s32, s32, s32, s32); f32 shGetDT(void);
 f32 vcFlipFromCamExclusionArea(f32 *ang, f32 *old, f32 *in, f32 *ch, f32 eye, u8 area) {
     f32 cp;
@@ -37,7 +37,7 @@ f32 vcFlipFromCamExclusionArea(f32 *ang, f32 *old, f32 *in, f32 *ch, f32 eye, u8
     if (o < 0.0f) {
         o *= -1.0f;
     }
-    if (stage->u24 == 1 && !(D_003FF780->pos.x < -20000.0f)) {
+    if (stage->glb_crd == 1 && !(D_003FF780->pos.x < -20000.0f)) {
         rate = 1.25f * D_003C3660[area];
     } else {
         rate = D_003C3660[area];

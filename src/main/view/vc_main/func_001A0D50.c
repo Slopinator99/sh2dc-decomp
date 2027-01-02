@@ -1,11 +1,8 @@
 /* vcAdjustWatchYLimitHighWhenFarView (src/view/vc_main.c, beta debug symbols, exact) */
 #include "types.h"
+#include "stage_data.h"
 
-typedef struct {
-    s8 pad0[0x24];
-    s32 mode;
-} Ctx;
-extern Ctx *stage;
+extern Stage_Data *stage;
 extern f32 D_010F6C10;
 extern f32 D_010F6C18;
 f32 shAtan2(f32, f32);
@@ -35,7 +32,7 @@ void vcAdjustWatchYLimitHighWhenFarView(register f32 *p, register f32 *q) {
     if (c > b) {
         p[1] = q[1] - d * shSinF(b) / shCosF(b);
     }
-    switch (stage->mode) {
+    switch (stage->glb_crd) {
     case 9:
         if (c > -0.3926991f) {
             p[1] = q[1] - d * shSinF(-0.3926991f) / shCosF(-0.3926991f);

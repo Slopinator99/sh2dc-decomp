@@ -1,5 +1,6 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 #include "types.h"
+#include "stage_data.h"
 
 #pragma fast_fptosi on
 typedef struct 
@@ -7,12 +8,7 @@ typedef struct
   s16 xz;
   s16 no;
 } Bk;
-typedef struct 
-{
-  u8 p[0x24];
-  s32 x24;
-} Mp;
-extern Mp *stage;
+extern Stage_Data *stage;
 extern u8 D_002E3230[][4];
 extern Bk block_a[];
 extern Bk block_b[];
@@ -32,7 +28,7 @@ s32 BlockNumber(s32 *ret, s32 glb_crd, f32 pos_x, f32 pos_z)
   s32 xz;
   s32 i;
   if (glb_crd == 0)
-    glb_crd = stage->x24;
+    glb_crd = stage->glb_crd;
   for (i = 0; i < 4; i++)
     ret[i] = 0;
 

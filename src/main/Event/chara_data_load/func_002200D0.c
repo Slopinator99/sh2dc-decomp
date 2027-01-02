@@ -1,6 +1,7 @@
 /* CFLAGS: -O2,p */
 /* CharaDataLoadExecJames (src/Event/chara_data_load.c, beta debug symbols) */
 #include "version.h"
+#include "stage_data.h"
 typedef struct {
     unsigned char ctgry;    /* 0x00 */
     unsigned char x01;      /* 0x01 */
@@ -41,11 +42,7 @@ extern int D_011F2730;
 extern unsigned char D_012361E0;
 extern int D_00376C90[];
 extern int D_003FFCD0;
-typedef struct {
-    char pad00[0x2C];
-    int x2C;                /* 0x2C */
-} Player;
-extern Player *stage;
+extern Stage_Data *stage;
 void sh2gfw_Delete_Model_from_CharaID(int id);             /* sh2gfw_Delete_Model_from_CharaID */
 void FcRead(int file, char *addr);
 
@@ -123,7 +120,7 @@ void CharaDataLoadExecJames(WeaponLoad *w) {
         if (f != D_011F2730) {
             D_011F2730 = f;
             FcRead(f, w->addr1 + 0x84000);
-            D_003FFCD0 = stage->x2C;
+            D_003FFCD0 = (int)stage->stg_anim_info;
         }
     }
 }

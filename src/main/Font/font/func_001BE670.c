@@ -2,14 +2,14 @@
 #include "types.h"
 #include "version.h"
 #include "vector_types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s16 x, y, w, h, u, v; u32 c0, c1; s16 uw, uh; } G; typedef struct { s16 x, y, w, h, u, v; u32 c0, c1; } F; 
-extern char D_01148FC0[]; extern u16 D_01169F2E, D_01169F2C; extern s16 D_011699EE, D_011699EC, D_011699F6, D_01169074, D_01169076; extern G *D_01169F24; extern F *D_01169F20; extern s32 D_01169064, D_0116904C, D_01169050, D_01169048; extern u32 oddeven; extern ShortPair D_002E45A0[];
+extern char D_01148FC0[]; extern u16 D_01169F2E, D_01169F2C; extern s16 D_011699EE, D_011699EC, D_011699F6, D_01169074, D_01169076; extern WFONT_STREAM_DATA *D_01169F24; extern FONT_STREAM_DATA *D_01169F20; extern s32 D_01169064, D_0116904C, D_01169050, D_01169048; extern u32 oddeven; extern ShortPair D_002E45A0[];
 s32 fontLoad(u16);
 void fontSet(u16 code, u16 x, u16 y) {
-    G *g;
-    F *f;
+    WFONT_STREAM_DATA *g;
+    FONT_STREAM_DATA *f;
     s32 num;
     s32 o, o2, o3, o4;
 #ifdef VERSION_PAL
@@ -23,12 +23,12 @@ void fontSet(u16 code, u16 x, u16 y) {
             g->y = (s16)y * 16;
             g->u = num % 25 * 20;
             g->v = num / 25 * 30;
-            g->c0 = D_0116904C | (D_01169064 << 24);
-            g->c1 = D_01169050 | (D_011699F6 << 24);
-            g->uw = D_002E45A0[*(s32 *)(D_01148FC0 + (o2 = 0x20088))].a * 16;
-            g->uh = D_002E45A0[D_01169048].b * 16;
-            g->w = D_01169074 * 16;
-            g->h = D_01169076 * 16;
+            g->rgb_u = D_0116904C | (D_01169064 << 24);
+            g->rgb_d = D_01169050 | (D_011699F6 << 24);
+            g->w = D_002E45A0[*(s32 *)(D_01148FC0 + (o2 = 0x20088))].a * 16;
+            g->h = D_002E45A0[D_01169048].b * 16;
+            g->vw = D_01169074 * 16;
+            g->vh = D_01169076 * 16;
             D_011699EE++;
         }
     } else {
@@ -39,8 +39,8 @@ void fontSet(u16 code, u16 x, u16 y) {
             f->y = (s16)y * 16;
             f->u = num % 25 * 20;
             f->v = num / 25 * 30;
-            f->c0 = D_0116904C | (D_01169064 << 24);
-            f->c1 = D_01169050 | (D_011699F6 << 24);
+            f->rgb_u = D_0116904C | (D_01169064 << 24);
+            f->rgb_d = D_01169050 | (D_011699F6 << 24);
             f->w = D_002E45A0[*(s32 *)(D_01148FC0 + (o4 = 0x20088))].a * 16;
             f->h = D_002E45A0[D_01169048].b * 16;
             D_011699EC++;

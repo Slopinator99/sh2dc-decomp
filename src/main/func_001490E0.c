@@ -2,6 +2,7 @@
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
+#include "Enemy/en_types.h"
 
 typedef struct {
     s8 pad0[0x20];
@@ -13,19 +14,14 @@ typedef struct {
     s8 pad14[0xC];
     Model *model;
 } Enemy;
-typedef struct {
-    s32 hit;
-    s8 pad4[0xC];
-    f32 p10[4];
-} EyeHit;
-void clCheckHitEyesOnlyWall(EyeHit *, f32 *, f32 *);
-extern EyeHit D_0058B2F0;
+void clCheckHitEyesOnlyWall(EnLineHit *, f32 *, f32 *);
+extern EnLineHit D_0058B2F0;
 
 #pragma peephole off
 f32 enemySightLineDistance(Enemy *e, register f32 *p1, register f32 *p2) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    EyeHit *h;
+    EnLineHit *h;
     register f32 *pa;
     register f32 *q;
     register f32 d;
@@ -52,9 +48,9 @@ f32 enemySightLineDistance(Enemy *e, register f32 *p1, register f32 *p2) {
         a[1] = y;
     }
     clCheckHitEyesOnlyWall(h, a, b);
-    if (h->hit == 1) {
+    if (h->x0 == 1) {
         pa = a;
-        q = V2001(h->p10, (f32 *)h);
+        q = V2001(h->x10, (f32 *)h);
         asm {
             lwc1 d, 0(pa)
             lwc1 f8, V2001(0, 16)(q)

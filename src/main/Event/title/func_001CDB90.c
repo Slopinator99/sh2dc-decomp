@@ -1,13 +1,14 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 #include "types.h"
 #include "version.h"
+#include "Event/title_types.h"
 /* */
 #pragma global_optimizer off
 /* CFLAGS: -O2,p --orig-mfc1 */
 typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
 extern s32 D_0117FB48, D_0117FD00, D_0117FD04, D_0117FD08, D_0117FD10, D_0117FD84, D_0117FD88, D_0117FCE8, D_0117FCE0; extern f32 D_0117FD0C, D_0117FD14;
-typedef struct { s32 a[8]; } T8; typedef struct { s32 a[12]; } T12; extern volatile s32 D_0117FD18[], D_0117FD1C[]; extern T8 D_00366870[]; extern T12 D_00366B00[]; extern s32 D_0036689C, D_003668BC; extern s16 D_003669C8[]; typedef struct { s8 p[V2001(0x2B514, 0x1FB74)]; f32 t; } Wk; extern Wk *volatile D_011F3300;
+typedef struct { s32 a[8]; } T8; extern volatile s32 D_0117FD18[], D_0117FD1C[]; extern T8 D_00366870[]; extern TitleColorSet D_00366B00[]; extern s32 D_0036689C, D_003668BC; extern s16 D_003669C8[]; typedef struct { s8 p[V2001(0x2B514, 0x1FB74)]; f32 t; } Wk; extern Wk *volatile D_011F3300;
 void titleSetMenuColors(s32); void titleChangeSpriteColor2(s32); void titleGetItemPos(s32, s16 *, s16 *); void titleDrawSprite(s16, s16, s16); s32 mcIsWaitMode(void); f32 shGetDT(void);
 static inline f32 inc(f32 x) {
     return D_011F3300->t += x;
@@ -35,10 +36,10 @@ static inline s32 gt(s32 n, s32 k) {
 static inline void st(s32 n, s32 k, s32 v) {
     D_00366870[n].a[k] = v;
 }
-static inline void cpk(T8 *d, T12 *s, s32 k) {
+static inline void cpk(T8 *d, TitleColorSet *s, s32 k) {
     d->a[k] = s->a[k];
 }
-static inline void cpk2(T8 *d, T12 *s, s32 k) {
+static inline void cpk2(T8 *d, TitleColorSet *s, s32 k) {
     s32 v = s->a[k];
     d->a[k] = v;
 }

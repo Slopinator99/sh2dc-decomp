@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G8 */
 /* mpegUpdateTemporal: a name of ours, the original name is not known */
 #include "version.h"
+#include "mpeg_types.h"
 #ifdef VERSION_2001
 #define MPEG_CTX void
 #include "mpeg_2001.h"
@@ -22,8 +23,8 @@ void mpegUpdateTemporal(void)
     mpeg_x850 = mpeg_x850 < mpeg_x1AC ? mpeg_x1AC : mpeg_x850;
 }
 #else
-typedef struct { char _0[0x150]; int x150; char _1[0x58]; int x1AC; char _2[0x69C]; int x84C, x850, x854; } C;
-void mpegUpdateTemporal(C *c, int d)
+
+void mpegUpdateTemporal(MpegCtx *c, int d)
 {
     int wrap = 0;
     int last = 0;

@@ -3,18 +3,19 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
+#include "sh2_types.h"
 /* */
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 x0; u8 p0[0x18]; void *x1C; u8 p1[0x74]; } Tb; typedef struct { u8 p0[4]; u16 x4; u8 p1[4]; s16 xA; u8 p2[0x74]; void *x80; } Lt; 
+typedef struct { u8 p0[4]; u16 x4; u8 p1[4]; s16 xA; u8 p2[0x74]; void *x80; } Lt; 
 typedef union { s32 i[4]; u64 d[2]; u128 q; } Qw; extern Qw *D_01136858; extern u128 D_002D6710, D_002D6720, D_002D6590, D_002D65A0, D_002D6790, D_002D67A0, D_002D6630, D_002D66F0, D_002D6700, D_002D6770, D_002D6780;
-extern SubCharacter *D_00406594; extern Tb D_0064FE30[]; typedef struct { void *x1C; u8 p[0x90]; } Tc; extern Tc D_0064FE4C[]; extern V2001S(s16, s16, s8) jms_added_flag; extern s16 D_011367F0; extern SubCharacter *D_003FF780; extern Lt *D_011367FC[]; extern s32 D_0113684C, D_01136854; extern u8 D_01136880[], D_002D4AA0[], D_002CACE0[];
+extern SubCharacter *D_00406594; extern sh2gfw_ModelDraw_MAN D_0064FE30[]; typedef struct { void *x1C; u8 p[0x90]; } Tc; extern Tc D_0064FE4C[]; extern V2001S(s16, s16, s8) jms_added_flag; extern s16 D_011367F0; extern SubCharacter *D_003FF780; extern Lt *D_011367FC[]; extern s32 D_0113684C, D_01136854; extern u8 D_01136880[], D_002D4AA0[], D_002CACE0[];
 s32 DramaDemoNumber(void); void get_map_id(s32 *, s32 *); void sh2shd_add_char(SubCharacter *, void *, s32, f32 *, f32 *, f32 *); void dropShadowGetRectByDemo(f32 *, s32, f32 *, s32 *); void dropShadowGetRect(f32 *, s32, s32, f32, f32); void sh2shd_reset_packet_buf(s32 *); void drop_shadow_micro_init(void *, void *, f32 *); void drop_shadow_add_micro2kick_packet(); s32 shadowCountPackets(void); void shadowSelectModels(void); void sh2shd_make_reftag_pool_char_for_drop_with_order_p_maria(Lt *, s32 *, void *); void sh2shd_make_reftag_pool_char_for_drop_with_order(Lt *, s32 *, void *); void sh2shd_add_char_to_kick_packet(Lt *, s32 *); void dropShadowDrawModels(s32, s32, s32);
 static inline void cpq(register Qw *d, register Qw *s) { asm { lq $6, 0(s)
  sq $6, 0(d) } }
 #define Q(x) { register Qw *p_ = D_01136858; cpq(p_, (Qw *)&x); D_01136858++; }
 #define HD(n) { D_01136858->i[0] = 0x10000000 | n; D_01136858->i[1] = 0; D_01136858->i[2] = 0x11000000; D_01136858->i[3] = 0x50000000 | n; D_01136858++; }
 #define TS(x) { g.d[1] = 0x47; g.d[0] = x; Q(D_002D6630) Q(g.q) }
-#define LP(a, b, c) for (i = 0; i < 0x34; i++) if (e->kind == D_0064FE30[i].x0 && D_0064FE4C[i].x1C) sh2shd_add_char(e, (void *)(s32)D_0064FE4C[i].x1C, 0, a, b, c);
+#define LP(a, b, c) for (i = 0; i < 0x34; i++) if (e->kind == D_0064FE30[i].chara_id && D_0064FE4C[i].x1C) sh2shd_add_char(e, (void *)(s32)D_0064FE4C[i].x1C, 0, a, b, c);
 #pragma global_optimizer off
 s32 dropShadowDrawMain(s32 a0) { s32 j; s32 room; SubCharacter *e; s32 i;  Qw g; f32 pos[4] __attribute__((aligned(16))), n[4] __attribute__((aligned(16))), c1[4] __attribute__((aligned(16))), c2[4] __attribute__((aligned(16))), c3[4] __attribute__((aligned(16))), d1[4] __attribute__((aligned(16))), d2[4] __attribute__((aligned(16))), d3[4] __attribute__((aligned(16))); u64 t[2] __attribute__((aligned(16))); s32 a; s32 b; s32 fc;
  room = DramaDemoNumber(); get_map_id(&a, &b);

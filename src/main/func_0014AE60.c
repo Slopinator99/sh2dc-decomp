@@ -2,7 +2,8 @@
 /* enemySetNoEntryColumns: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
-typedef struct { u8 p[0x24]; s32 x24; } W; extern W *stage; extern u32 D_0058B2DC; extern s32 D_0058B334; s32 enemyAddNoEntryColumn(f32, f32, f32, f32); s32 RoomNameJms(void); s32 clPermitColumnExpansion(void); void enemySetNoEntryColumns(void) { u32 f; f = 0; switch (stage->x24) { case 3: 
+#include "stage_data.h"
+extern Stage_Data *stage; extern u32 D_0058B2DC; extern s32 D_0058B334; s32 enemyAddNoEntryColumn(f32, f32, f32, f32); s32 RoomNameJms(void); s32 clPermitColumnExpansion(void); void enemySetNoEntryColumns(void) { u32 f; f = 0; switch (stage->glb_crd) { case 3: 
 #ifndef VERSION_2001
 { f32 fd = 92500.0f; f32 fa = -20500.0f; f32 fb = 86000.0f; f32 fc = -15000.0f; enemyAddNoEntryColumn(fa, fb, fc, fd); }
 #endif

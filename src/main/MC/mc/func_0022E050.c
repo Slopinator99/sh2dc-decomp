@@ -1,24 +1,20 @@
 /* mcCodecAll (src/MC/mc.c, beta debug symbols, align) */
 #include "types.h"
 #include "version.h"
+#include "MC/mc_types.h"
 
 s32 func_0022E0E0();
-typedef struct {
-    s8 pad0[V2001(0x2BA60, 0x200C0)];
-    s32 x2BA60;
-    s32 x2BA64;
-} McWork;
-extern McWork *D_011F3300;
+extern MC_WORK2 *D_011F3300;
 extern s32 D_011F3310;
 
 void mcCodecAll(s32 arg0) {
     s32 var_a0;
 
     var_a0 = arg0;
-    if (D_011F3300->x2BA60 != 0) {
+    if (D_011F3300->cd.mode != 0) {
         do {
             func_0022E0E0(var_a0);
-            var_a0 = D_011F3300->x2BA64;
+            var_a0 = D_011F3300->cd.step;
             if (var_a0 == -2) {
                 D_011F3310 |= 2;
                 return;

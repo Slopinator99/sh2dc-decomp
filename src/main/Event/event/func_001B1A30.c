@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "stage_data.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 x[9]; } Jms; typedef struct { s8 p[4]; s32 x4; } Gl; extern Gl *stage; s32 EventListElement(void *, s32); f32 CharToFloat2(s8 *); f32 CharToFloat4(s8 *); f32 shOuterXZ(f32, f32, f32, f32, f32, f32);
+typedef struct { f32 x[9]; } Jms; extern Stage_Data *stage; s32 EventListElement(void *, s32); f32 CharToFloat2(s8 *); f32 CharToFloat4(s8 *); f32 shOuterXZ(f32, f32, f32, f32, f32, f32);
 s32 EventCheckIn(void *el, Jms jms) {
     f32 p[4][2];
     s8 *pp;
@@ -12,7 +13,7 @@ s32 EventCheckIn(void *el, Jms jms) {
     f32 w;
     f32 h;
 
-    pp = (s8 *)(stage->x4 + EventListElement(el, 8));
+    pp = (s8 *)((s32)stage->ev_pos + EventListElement(el, 8));
     h = CharToFloat2(pp + 4);
     if (h < 45000.0f && (h > 100.0f + jms.x[1] || h < -500.0f + jms.x[1])) {
         return 0;

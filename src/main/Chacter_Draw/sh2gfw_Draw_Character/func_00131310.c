@@ -1,14 +1,14 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 #define F(e, t, o) (*(t *)((s8 *)(e) + (o)))
-typedef struct { s8 p0[0x24]; u16 unk24; s8 p1[0x12]; u16 unk38; s8 p2[0xA]; s32 unk44[6]; s32 unk5C[6]; s32 unk74; } W;
-extern W D_0064FD90;
+extern sh2gfw_ModelDraw_MAN D_0064FD90;
 extern u32 dummy_OTFake_packet[];
 s32 sh2gfw_Thr_d1d2SyncKick(u32 *, s32, s32);
 s32 sh2_Model_DummySyncOT(void) {
-    W *w = &D_0064FD90;
+    sh2gfw_ModelDraw_MAN *w = &D_0064FD90;
     u32 *p = (u32 *)(((u32)dummy_OTFake_packet & 0x0FFFFFFF) | 0x20000000);
     s32 r, i;
     p[0] = 0x10000002;
@@ -24,13 +24,13 @@ s32 sh2_Model_DummySyncOT(void) {
     p[12] = 0x70000000;
     p[13] = 0;
     *(u64 *)&p[14] = 0;
-    if (w->unk38 != 0) {
-        for (i = -1; i < w->unk38 - 1; i++) {
-            s32 k = w->unk24 + (w->unk38 + i);
+    if (w->TB_change_VU0num != 0) {
+        for (i = -1; i < w->TB_change_VU0num - 1; i++) {
+            s32 k = w->TB_change_VU1num + (w->TB_change_VU0num + i);
             void *q = dummy_OTFake_packet;
-            r = sh2gfw_Thr_d1d2SyncKick(q, w->unk5C[k], w->unk44[k]);
+            r = sh2gfw_Thr_d1d2SyncKick(q, w->chr_cid[k], w->chr_slotid[k]);
         }
-        w->unk74 = r;
+        w->d1cid = r;
     }
-    return w->unk74;
+    return w->d1cid;
 }

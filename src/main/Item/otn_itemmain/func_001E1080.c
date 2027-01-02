@@ -1,10 +1,7 @@
 /* kind_no (src/Item/otn_itemmain.c, beta debug symbols, exact) */
-typedef struct E {
-    unsigned char b0;
-    char pad[0x13];
-} E;
 
-extern E D_011803B0[];
+#include "Item/item_types.h"
+extern ItemNameRow D_011803B0[];
 extern short D_01180C94;
 
 int kind_no(int a0) {

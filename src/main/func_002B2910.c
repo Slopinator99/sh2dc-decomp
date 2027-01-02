@@ -1,10 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
 /* sceMcSync (libmc): named after the public Sony SDK function that does the same */
-struct Cl { int pad[9]; int server; int pad2[10]; };
-extern struct Cl D_01F22640;
+#include "sce/sifrpc_types.h"
+extern SifRpcClient D_01F22640;
 extern int D_01F23C00[];
 extern int D_003B2090, D_003B2094;
-int sceSifCheckStatRpc(struct Cl *);
+int sceSifCheckStatRpc(SifRpcClient *);
 void mcWaitHsync(int);
 void SignalSema(int);
 int sceMcSync(int mode, int *cmd, int *result)

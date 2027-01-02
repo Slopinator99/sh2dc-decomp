@@ -1,6 +1,7 @@
 /* CC: ee-gcc -O2 -G0 */
 /* _realloc_r (newlib): named after the public library source */
 #include "types.h"
+#include "newlib/malloc_types.h"
 
 typedef unsigned int size_t;
 
@@ -43,7 +44,6 @@ extern mbinptr D_003AE9A8[]; /* __malloc_av_ */
 #define bin_at(i)      ((mbinptr)((char*)&(av_[2*(i) + 2]) - 2*SIZE_SZ))
 #define top            (bin_at(0)->fd)
 extern char *D_003AEDC0;           /* __malloc_sbrk_base */
-struct mallinfo { int arena, ordblks, smblks, hblks, hblkhd, usmblks, fsmblks, uordblks, fordblks, keepcost; };
 extern struct mallinfo D_003AEDD8; /* __malloc_current_mallinfo */
 #define sbrk_base D_003AEDC0
 #define current_mallinfo D_003AEDD8

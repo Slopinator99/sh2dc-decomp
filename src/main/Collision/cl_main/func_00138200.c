@@ -1,8 +1,9 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
+#include "sh2_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 st, f4, k; s8 pC[0x24]; u16 h30; s32 f34; s8 p38[8]; } Bd; extern Bd D_004C14B0[]; extern s32 D_004C34F0;
+extern _CL_BATTLE_RESULT D_004C14B0[]; extern s32 D_004C34F0;
 #define B D_004C14B0
 void clModifiedBattleData(void) {
     s32 i;
@@ -10,29 +11,29 @@ void clModifiedBattleData(void) {
     s32 k;
 
     for (i = 0; i < D_004C34F0; i++) {
-        if (B[i].st > 0) {
-            if (B[i].h30 == 6 && B[i].k == 1) {
+        if (B[i].enable > 0) {
+            if (B[i].kind == 6 && B[i].atr == 1) {
                 for (j = 0; j < D_004C34F0; j++) {
-                    if (B[j].st > 0 && i != j && B[j].k == 4 && B[i].f4 == B[j].f4) {
-                        B[i].st = -1;
+                    if (B[j].enable > 0 && i != j && B[j].atr == 4 && B[i].id == B[j].id) {
+                        B[i].enable = -1;
                         break;
                     }
                 }
-                if (B[i].st == -1) {
+                if (B[i].enable == -1) {
                     for (j = 0; j < D_004C34F0; j++) {
-                        if (B[j].st > 0 && i != j && B[j].k == 4 && B[i].f4 == B[j].f34) {
-                            B[j].st = -1;
+                        if (B[j].enable > 0 && i != j && B[j].atr == 4 && B[i].id == (s32)B[j].obj.en) {
+                            B[j].enable = -1;
                         }
                     }
                 }
             }
-            if (B[i].k == 4 && B[i].h30 == 6 && B[i].st > 0) {
+            if (B[i].atr == 4 && B[i].kind == 6 && B[i].enable > 0) {
                 for (j = 0; j < D_004C34F0; j++) {
-                    if (B[j].st > 0 && i != j && B[j].k == 4 && B[i].f4 == B[j].f4) {
-                        B[i].st = -1;
+                    if (B[j].enable > 0 && i != j && B[j].atr == 4 && B[i].id == B[j].id) {
+                        B[i].enable = -1;
                         for (k = 0; k < D_004C34F0; k++) {
-                            if (B[k].st > 0 && i != k && B[k].h30 == 6 && B[k].k == 1 && B[k].f34 == B[i].f4) {
-                                B[k].st = -1;
+                            if (B[k].enable > 0 && i != k && B[k].kind == 6 && B[k].atr == 1 && (s32)B[k].obj.en == B[i].id) {
+                                B[k].enable = -1;
                             }
                         }
                     }

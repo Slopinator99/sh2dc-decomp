@@ -5,17 +5,16 @@
 #include "sound/sd3d_types.h"
 
 /* */
-typedef struct { u8 p[0x80]; u8 x80[0x10]; void *x90, *x94; s32 x98, x9C; s16 *xA0, *xA4; s32 xA8, xAC; s32 xB0; s32 xB4, xB8, xBC; void *xC0; f32 xC4, xC8; s32 xCC; u8 xD0[0x10]; f32 xE0; s16 *xE4, *xE8, *xEC; s32 pF0[4]; Sd3dWork w; } Vc;
 extern s32 D_003FF5D0, D_003FF5D4, D_003FF5D8[2], D_003FF5E0, D_003FF5E0;
 extern s16 *D_003FF5E8[2], *D_003FF5F0[2], *D_003FF5F8[2]; extern Sd3dBuffer *D_003FF600[2]; extern Sd3dMix D_011F5C30;
-extern Vc *D_011F5830[2][32]; extern Sd3dWork *D_011F5730[2][32]; extern Sd3dBuffer *D_011F5930[2][32]; extern Sd3dParam *D_011F5A30[2][32]; extern Sd3dEffect *D_011F5B30[2][32]; extern s32 D_00389F70[2][32]; extern u8 D_011F5330[], D_011F5530[], D_00387170[]; extern s16 D_0037E970[][91][2][64], D_00384470[][91][2][64];
-void sd3dClearSamples(s32, s32); void sd3dClear128(Vc *); void bzero(void *, s32); void sd3dMixStereo(Sd3dMix *); void sd3dMixStereoSum(Sd3dMix *); s32 sd3dAdvanceBuffer(Sd3dBuffer *, s32); s32 malloc(s32);
+extern Sd3dVoice *D_011F5830[2][32]; extern Sd3dWork *D_011F5730[2][32]; extern Sd3dBuffer *D_011F5930[2][32]; extern Sd3dParam *D_011F5A30[2][32]; extern Sd3dEffect *D_011F5B30[2][32]; extern s32 D_00389F70[2][32]; extern u8 D_011F5330[], D_011F5530[], D_00387170[]; extern s16 D_0037E970[][91][2][64], D_00384470[][91][2][64];
+void sd3dClearSamples(s32, s32); void sd3dClear128(Sd3dVoice *); void bzero(void *, s32); void sd3dMixStereo(Sd3dMix *); void sd3dMixStereoSum(Sd3dMix *); s32 sd3dAdvanceBuffer(Sd3dBuffer *, s32); s32 malloc(s32);
 
-void sd3dInterpolateGain(Vc *); void sd3dFilterMixStart(Vc *); void sd3dReadSamples(s32, Sd3dBuffer *, Sd3dWork *); s32 sd3dCheckSourceStop(s32 *, Sd3dBuffer *, Sd3dParam *, Sd3dWork *, Vc *, s32);
-void sd3dClearHistory(s32); void sd3dFilterStart(Vc *);
-void sd3dClearHistory(s32); void sd3dFilterStart(Vc *);
+void sd3dInterpolateGain(Sd3dVoice *); void sd3dFilterMixStart(Sd3dVoice *); void sd3dReadSamples(s32, Sd3dBuffer *, Sd3dWork *); s32 sd3dCheckSourceStop(s32 *, Sd3dBuffer *, Sd3dParam *, Sd3dWork *, Sd3dVoice *, s32);
+void sd3dClearHistory(s32); void sd3dFilterStart(Sd3dVoice *);
+void sd3dClearHistory(s32); void sd3dFilterStart(Sd3dVoice *);
 extern const f32 D_003FF500, D_003FF504, D_003FF508, D_003FF50C, D_003FF510; extern u8 D_00381670[];
-f32 atan2f(f32, f32); f32 func_002A4EF0(f32); u32 fptoui(f32); s32 sd3dMix3dSource(s32 *, Sd3dBuffer *, Sd3dBuffer *, Sd3dParam *, Sd3dWork *, Vc *, s32, s32); s32 sd3dMix3dSourceSum(s32 *, Sd3dBuffer *, Sd3dBuffer *, Sd3dParam *, Sd3dWork *, Vc *, s32, s32);
+f32 atan2f(f32, f32); f32 func_002A4EF0(f32); u32 fptoui(f32); s32 sd3dMix3dSource(s32 *, Sd3dBuffer *, Sd3dBuffer *, Sd3dParam *, Sd3dWork *, Sd3dVoice *, s32, s32); s32 sd3dMix3dSourceSum(s32 *, Sd3dBuffer *, Sd3dBuffer *, Sd3dParam *, Sd3dWork *, Sd3dVoice *, s32, s32);
 s32 sd3dMixBuffer(Sd3dBuffer *, Sd3dBuffer *, Sd3dEffect *, s32, s32); s32 sd3dMixBufferSum(Sd3dBuffer *, Sd3dBuffer *, Sd3dEffect *, s32, s32); void sd3dSumStereo(s32, s16 *, s16 *, s16 *, Sd3dBuffer *); void sd3dCopyStereo(s32, Sd3dBuffer *);
 static __inline__ f32 sqrtf_(f32 x) { f32 r; __asm__("nop; nop; sqrt.s %0, %1" : "=f"(r) : "f"(x)); if (r != r) r = func_002A4EF0(x); return r; }
 s32 sd3dMixPort(s32 port, s32 n) { s32 i; s32 seen; s32 nm = 0; s16 *cur, *start, *end; s32 any = 0; Sd3dBuffer *out = D_003FF600[port]; s32 pos; u32 flags; if (!(out->xC & 3)) return 0;
@@ -25,9 +24,9 @@ s32 sd3dMixPort(s32 port, s32 n) { s32 i; s32 seen; s32 nm = 0; s16 *cur, *start
  for (seen = 0, i = 0; i < 32 && seen != D_003FF5D8[port]; i++) {
   Sd3dBuffer *b = D_011F5930[port][i]; if (b != 0) { Sd3dParam *p; Sd3dEffect *fx; seen++; p = D_011F5A30[port][i];
   if (p == 0) { fx = D_011F5B30[port][i]; if (fx != 0) goto effect; continue; }
-  { Vc *v = D_011F5830[port][i]; Sd3dWork *w = D_011F5730[port][i]; s32 *st = &D_00389F70[port][i];
-   v->xE4 = cur; if (b->x8 >= b->x4) b->x8 = 0;
-   if (!(b->xC & 3)) { if (*st == 0) { sd3dClear128(v); bzero(v->x80, 0x10); bzero(v->xD0, 0x10); v->x98 = 0; w->x14 = 0; w->x18 = 0; *st = 1; v->xC4 = 0.0f; v->xC8 = 0.0f; } continue; }
+  { Sd3dVoice *v = D_011F5830[port][i]; Sd3dWork *w = D_011F5730[port][i]; s32 *st = &D_00389F70[port][i];
+   (*(s16 * *)&v->xE4) = cur; if (b->x8 >= b->x4) b->x8 = 0;
+   if (!(b->xC & 3)) { if (*st == 0) { sd3dClear128(v); bzero(v->x80, 0x10); bzero(v->xD0, 0x10); v->x98 = 0; w->x14 = 0; w->x18 = 0; *st = 1; (*(f32 *)&v->xC4) = 0.0f; (*(f32 *)&v->xC8) = 0.0f; } continue; }
    { s32 az, el; *st = 0; out->x8 = pos; out->xC = flags; if (p->x8 & 4) any++; 
    if (p->x8 & 1) { if (p->x1C->x == 0.0f && p->x1C->y == 0.0f && p->x1C->z == 0.0f) { v->xA4 = v->xA0 = (s16 *)D_00387170; goto vol; }
     if (p->x1C->x == 0.0f) el = 0; else el = (s32)(atan2f(-p->x1C->y, __builtin_fabsf(p->x1C->x)) * 0.0f + 0.0f); if (p->x1C->z == 0.0f) az = 45; else az = (s32)(atan2f(sqrtf_(p->x1C->x * p->x1C->x + p->x1C->y * p->x1C->y), p->x1C->z) * D_003FF510 + 0.5f); if (p->x1C->x > 0.0f) az = -az; }

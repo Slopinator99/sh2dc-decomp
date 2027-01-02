@@ -1,6 +1,7 @@
 /* mcMakeFilePath: a name of ours, the original name is not known */
 #include "version.h"
-extern char *D_011F3300;
+#include "MC/mc_types.h"
+extern MC_WORK2 *D_011F3300;
 extern char D_00377708[];
 void sprintf();
 
@@ -9,7 +10,7 @@ void mcMakeFilePath(char *a)
 {
     char *d;
     char *s;
-    d = D_011F3300 + 0x20034;
+    d = (char *)D_011F3300->fname;
     s = D_00377708;
     *d = '/';
     d++;
@@ -42,6 +43,6 @@ void mcMakeFilePath(char *a)
 }
 #else
 void mcMakeFilePath(int a0) {
-    sprintf(D_011F3300 + V2001(0x2B9D4, 0x20034), "/%s%s/%s%s", D_00377708, a0, D_00377708, a0);
+    sprintf(D_011F3300->fname, "/%s%s/%s%s", D_00377708, a0, D_00377708, a0);
 }
 #endif

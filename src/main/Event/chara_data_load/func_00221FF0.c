@@ -1,19 +1,16 @@
 /* CFLAGS: -O2,p */
 #include "version.h"
+#include "Event/chara_data_load.h"
 /* SeekMemAdminCtgry (src/Event/chara_data_load.c, beta debug symbols) */
-typedef struct {
-    signed char ctgry;
-    char pad1[0x33];
-} MemAdmin;
 void CharaDeleteNoUseOne(void);
-extern MemAdmin D_011F2B40[];
+extern CharaData_MemAdmin D_011F2B40[];
 
 int SeekMemAdminCtgry(int ctgry) {
     int i;
 
     i = 0;
     while (i < V2001(37, 35)) {
-        if (ctgry == D_011F2B40[i].ctgry) {
+        if (ctgry == D_011F2B40[i].category) {
             break;
         }
         i++;
@@ -26,7 +23,7 @@ int SeekMemAdminCtgry(int ctgry) {
         CharaDeleteNoUseOne();
     }
     for (i = 0; i < V2001(37, 35); i++) {
-        if (ctgry == D_011F2B40[i].ctgry) {
+        if (ctgry == D_011F2B40[i].category) {
             break;
         }
     }

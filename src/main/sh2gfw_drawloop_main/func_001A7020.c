@@ -1,21 +1,18 @@
 /* Exec_PreDraw_OVfunc (src/sh2gfw_drawloop_main.c, beta debug symbols, align) */
+#include "stage_data.h"
 typedef struct B {
     char pad[0x10];
     void (*fn)(void);
 } B;
 
-typedef struct A {
-    char pad[0x34];
-    B *b;
-} A;
 
-extern A *stage;
+extern Stage_Data *stage;
 
 void Exec_PreDraw_OVfunc(void) {
     if (stage != 0) {
-        if (stage->b != 0) {
-            if (stage->b->fn != 0) {
-                stage->b->fn();
+        if ((B *)stage->gfw_func != 0) {
+            if (((B *)stage->gfw_func)->fn != 0) {
+                ((B *)stage->gfw_func)->fn();
             }
         }
     }

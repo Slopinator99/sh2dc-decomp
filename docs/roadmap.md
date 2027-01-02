@@ -81,7 +81,8 @@ Can run next to stage 2, because typing a table usually settles its struct.
 1. **Shared structs:** one header each for the types that many files define again (characters, enemies, collision, shadow
    lights, effects). Start with the ones used most.
    State 2027-01-01: characters done (`include/sub_character.h`) and monsters' work data (`include/enemy_work.h`),
-   about 300 files. State 2027-01-02: 184 more types from the beta (`include/sh2_types.h` and `include/<Dir>/`).
+   about 300 files. State 2027-01-02: 184 more types from the beta (`include/sh2_types.h` and `include/<Dir>/`); types that
+   many files repeated, the memory card, the movie decoder and the file library (see progress.md).
 2. **Raw offsets to fields** in the files that use `M2C_FIELD`.
    State 2027-01-02: done for `M2C_FIELD`. 143 files have a struct of their own with fields `xNN`.
 3. **Names:** 2,057 main functions have no original name. Use the beta symbols where they fit; any name of our own is marked as ours.
@@ -107,8 +108,8 @@ and packet code), about 180 files where the beta's type does not fit, and the da
 
 Nothing of this is needed for a build; every version is byte-identical. Most useful first:
 
-1. **Structs:** about 300 hand-written offsets, mostly in Sony's libraries and packet code, and about 180 files that keep a local type because the
-   beta's does not fit.
+1. **Structs:** 1,150 files still have 1,874 structs of their own (from 3,535), most of them used by one file only. About 190 hand-written
+   offsets are left in 84 game files and 50 in Sony's libraries. 81 short functions are still written with numbered gotos.
 2. **Names:** 1,230 main functions have a name of ours that only says what the code seems to do. All were read against the
    code once; replace them where an original turns up.
 3. **Data without a type:** 205 objects, 20 KB, 15 KB of it zeros; and the sizes of 436 open arrays.

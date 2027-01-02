@@ -1,9 +1,10 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 #include "version.h"
+#include "Enemy/en_types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; struct { s8 p0[0x20]; u16 k; s8 p22[6]; f32 f28, f2C; s8 p30[0x30]; s32 f60; } bi; } Sc;
+typedef struct { s8 p0[0x20]; f32 pos[4]; f32 rx, ry; s8 p38[0xC8]; s32 kind; s8 p104[0xC]; } Sc;
 typedef struct { s8 u0, u1, act, sub, u4, u5, u6, u7, u8_, u9; s16 uA, uC, uE; s32 flags; s32 time; s32 u18, u1C; Sc *scp; f32 ang; f32 u28; s8 p2C[0x18]; f32 u44, u48; s8 p4C[0x50]; f32 dist; s8 pA0[0x40]; s32 comm; s8 pE4[0xA]; s8 uEE; s8 pEF[0x21]; } En;
 s32 enCheckSpray(En *); void enResetDamage(En *); s32 enCheckDamage(En *); s32 enGetMode(void); void enSetTimer(En *, s32); s32 enReduceTimer(En *); void enAttackStart(En *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(En *); f32 enGetPlayerDistance(En *); f32 enGetPlayerDirection(En *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(En *, f32); void enAttackCheck(En *, u8); f32 shGetDT(void);
 #define SPOS ((f32 *)((s32)dp->scp + 0x20))
@@ -23,7 +24,7 @@ static inline s32 ftoi(register f32 x) {
     }
     return r;
 }
-typedef struct { s8 p0[0x10]; s16 kind; s8 p12[0x152]; f32 x164; } Ob; typedef struct { s32 type; s32 p4[3]; Ob *obj; } Hit; extern Hit D_0058B2F0;
+typedef struct { s8 p0[0x10]; s16 kind; s8 p12[0x152]; f32 x164; } Ob; extern EnLineHit D_0058B2F0;
 void enIKESetAnime(En *, s32); s32 enSetPath(En *, f32 *, f32 *); s32 enemyGetKindIndex(s16); f32 enIKEGetMoveSpeed(En *); s32 enIKECanSeePlayer2(En *); s32 enIKECheckOther(En *); s32 enIKECountActive(En *); void enIKECheckNearPlayer(En *); void enIKESoundSigns(En *);
 #define XDC (dp->pA0[0x3C])
 #define XE0 (*(f32 *)&dp->comm)
@@ -37,7 +38,7 @@ static inline f32 sgn(f32 x) {
     return r;
 }
 void enIKECtrlChase(En *dp) {
-    Hit *res;
+    EnLineHit *res;
     s32 t;
     f32 a2;
     f32 a1;
@@ -72,7 +73,7 @@ void enIKECtrlChase(En *dp) {
     }
     if (enSetPath(dp, enemyGetTargetPos(dp), SPOS)) {
         res = &D_0058B2F0;
-        if (enGetPlayerDistance(dp) < V2001(2000.0f, 1000.0f) && res->type == 3 && enemyGetKindIndex(res->obj->kind) == 7 && res->obj->x164 <= 0.0f) {
+        if (enGetPlayerDistance(dp) < V2001(2000.0f, 1000.0f) && res->x0 == 3 && enemyGetKindIndex((*(Ob * *)&res->x10[0])->kind) == 7 && (*(Ob * *)&res->x10[0])->x164 <= 0.0f) {
             ST(4, 0)
             V2001(return;, asm { nop })
         }

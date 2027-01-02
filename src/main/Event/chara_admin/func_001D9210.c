@@ -36,8 +36,8 @@ void DeleteEnemyWorkOut(void) {
         }
         var_v0 = ((s32)((SubCharacter *)var_v0)->next);
     }
-    if (*(f32 *)((s8 *)var_s0 + 0x164) <= 0.0f) {
-        temp_a1 = *(s16 *)((s8 *)var_s0 + 0x12);
+    if (((SubCharacter *)var_s0)->battle.hp <= 0.0f) {
+        temp_a1 = ((SubCharacter *)var_s0)->id;
         D_01137BB0[temp_a1 >> 5] |= 1 << (temp_a1 & 0x1F);
     }
     shCharacter_Manage_Delete((void *)var_s0, 0, 0);
