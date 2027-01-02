@@ -3932,3 +3932,13 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - **Bug of the original game:** `sd3dCopyStereo` leaves through the exit of the next function when its size is below 0x100, because both blocks use the
   same label. The stack would be off by 0x30 bytes. A port should return instead.
 - Our quick comparison hid branch targets, so two functions first looked equal and were not; the link check caught it. Scores of 2 or 16 are not zero.
+
+## Portable C and the PC version (2027-01-02)
+
+- `port/` has plain C for the first 80 assembly functions: Sony's vector library, the game's maths, collision, clipping. `make port-test` runs the
+  original instructions in an interpreter of our own and compares: all 80 are the same bit by bit with PS2 arithmetic, and the 79 that can be compared with ordinary floats are close.
+  The second build is not decoration: it showed a mistake in the interpreter's `max`/`min` that the first one cannot see, because both sides use the
+  same arithmetic there. See `docs/portable.md`.
+- The Windows release of the Director's Cut was unpacked for reference (`tools/pc_unpack.py`, `docs/pc-version.md`). It comes from the same source tree, and
+  the fog physics is compiled C in it: five functions were read side by side with our assembly and do the same.
+- `shSetMiniMaxN` ignores its last point (bug of the original, kept).

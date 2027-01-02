@@ -25,7 +25,9 @@ An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2
   source data has no real type yet (`src/data/untyped`).
 - **Standalone:** the upstream SH2/SH3 decomp (memory-of-alessa) has a no-LLM policy. Nothing from this project is submitted there.
 - **AI-assisted:** built with Claude Code. Keep the AI disclosure and the credits in `README.md`.
-- **Port:** a port to other platforms could be a separate layer on top. Nobody is working on one.
+- **Port:** a port to other platforms could be a separate layer on top. Nobody is working on one. What is being done: portable C for the PS2
+  assembly in `port/`, tested against the original instructions (`docs/portable.md`, `make port-test`). The PC version is used as a reference only
+  (`docs/pc-version.md`).
 
 ## Legal and data rules (do not break these)
 

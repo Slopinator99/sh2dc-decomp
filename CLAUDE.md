@@ -11,7 +11,8 @@ assumptions) and must never replace the matching build. Original assets stay use
 shipped.
 
 Scope (decided by the user on 2026-12-26): every PS2 release, from one shared source. Trial versions, Xbox, PC, HD Collection
-and the remake are out of scope, and there is no port work now. Order of work: matching code per version, then real C instead of
+and the remake are out of scope. Decided on 2027-01-02: the PS2 assembly that matters is translated to portable C in `port/` (`docs/portable.md`),
+and the PC version (`rom/pc/`, `docs/pc-version.md`) is a reference only, never a build target. No other port work now. Order of work: matching code per version, then real C instead of
 `asm` blocks, data in source, readable source (names, structs, types). Never report matching as the whole project's
 completion: matched `asm` blocks are not C, and data is not proven yet.
 
@@ -31,6 +32,7 @@ src/                   decompiled C
 asm/                   non-matching / not-yet-decompiled assembly
 include/               headers
 tools/                 helper scripts
+port/                  portable C for the PS2 assembly, and its test (not in the matching build)
 docs/progress.md       progress notes and findings
 build/                 outputs (git-ignored)
 ```

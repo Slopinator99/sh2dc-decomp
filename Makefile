@@ -233,3 +233,18 @@ data: build
 .PHONY: tracker
 tracker:
 	sh $(TOOLS)/update_tracker.sh
+
+# make port-test: run the original instructions and the portable C of port/ on the same inputs; see docs/portable.md
+.PHONY: port-test
+port-test: build/port/exact build/port/close
+	build/port/exact $(ROM)
+	build/port/close $(ROM)
+PORT_FILES := $(wildcard port/src/* port/include/* port/test/*)
+PORT_CXX := g++ -std=c++17 -O1 -Wall -Wextra -Iport/include -Iport/test
+build/port/ee_emu.o: port/test/ee_emu.c port/test/ee_emu.h
+	@mkdir -p $(@D)
+	gcc -O2 -Wall -c $< -o $@
+build/port/exact: $(PORT_FILES) build/port/ee_emu.o
+	$(PORT_CXX) -DPORT_EXACT port/test/test_main.cpp build/port/ee_emu.o -o $@
+build/port/close: $(PORT_FILES) build/port/ee_emu.o
+	$(PORT_CXX) port/test/test_main.cpp build/port/ee_emu.o -o $@
