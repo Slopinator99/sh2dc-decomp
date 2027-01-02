@@ -1,12 +1,12 @@
 /* CC: ee-gcc -O2 -G0 */
-/* mpegCountRepeatFields: a name of ours, the original name is not known */
+/* mpegPictureDisplayExtension: a name of ours, the original name is not known */
 #include "version.h"
 struct Ctx { char pad[0x13C]; int progressive_sequence; char p1[0x34]; int picture_structure; int top_field_first; char p2[8]; int repeat_first_field; char p3[4]; int frame_centre_horizontal_offset[3]; int frame_centre_vertical_offset[3]; };
 #ifdef VERSION_2001
 /* 2001 */
 #define MPEG_CTX void
 #include "mpeg_2001.h"
-void mpegCountRepeatFields(void)
+void mpegPictureDisplayExtension(void)
 {
     int i;
     int n;
@@ -30,7 +30,7 @@ void mpegCountRepeatFields(void)
 }
 #else
 int mpegGetBits(struct Ctx *, int);
-void mpegCountRepeatFields(struct Ctx *c)
+void mpegPictureDisplayExtension(struct Ctx *c)
 {
     int i;
     int n;

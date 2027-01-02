@@ -1633,7 +1633,7 @@ void sceMpegGetDecodeMode();
 void sceMpegReset();
 int sceMpegClearRefBuff();
 void sceMpegSetDefaultPtsGap();
-void mpegSetWork240();
+void mpegSetUserPts();
 void mpegHeapInit();
 s32 mpegFlushOutput();
 void mpegErrorf();

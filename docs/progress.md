@@ -4046,8 +4046,10 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - Names in camelCase are ours and say what the code does with the field: `fwdFrame`/`bwdFrame`/`curFrame`/`auxFrame` with their top and bottom
   fields, `bitsStale` (the IPU's next bits must be read again), `breakLink`, `userPts`. The callbacks are numbered as in Sony's `sceMpegAddCallback`.
 - Left on purpose: `x814` (only set to 0), `x14` and `x64` of a picture (never used).
-- `mpegCountRepeatFields` reads the picture display extension (three offsets for pan and scan); its name of ours is not good. `mpegGetWork204`/`208`
-  return the display width and height.
+- Eight functions had misleading names of ours; the new ones say what the code does, Sony's names are not confirmed: `mpegPictureDisplayExtension`
+  (was `mpegCountRepeatFields`: reads up to three centre offsets for pan and scan), `mpegGetDispWidth`, `mpegGetDispHeight` (`mpegGetWork204`, `208`),
+  `mpegGetDispCenter`, `mpegGetDispCenter2` (`mpegGetFrameRateInfo`, `Info2`), `mpegSetOutputAddr`, `mpegSetBreakLink`, `mpegSetUserPts`
+  (`mpegSetWork216`, `232`, `240`). `mpegGetDispCenter2` returns the same array (horizontal offsets) as the first; the original bytes do that too.
 - `mpegDecodeMacroblock` keeps a small struct of its own: with the shared type the compiler orders two loads differently.
 
 ## Names for struct fields: types matched to the beta's (2027-01-02)
