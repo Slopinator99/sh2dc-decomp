@@ -84,6 +84,11 @@ static void flags_done(u32 dest) {
     ee.vi[17] = mac;
     ee.vi[16] = (ee.vi[16] & ~0xF) | s | (s << 6);
 }
+/* division flags: 0 / 0 or root of a negative number, x / 0 */
+static void divflag(int invalid, int zero) {
+    u32 f = (invalid ? 0x10 : 0) | (zero ? 0x20 : 0);
+    ee.vi[16] = (ee.vi[16] & ~0x30) | f | f << 6;
+}
 static void setv(int r, int c, u32 x) {
     if (r) ee.vf[r].w[c] = x;
 }
@@ -125,8 +130,8 @@ static void cop2(u32 op) {
             case 0x2F: return;
             case 0x30: for (c = 0; c < 4; c++) if (dest & (8 >> c)) setv(ft, c, s.w[c]); return;
             case 0x31: for (c = 0; c < 4; c++) if (dest & (8 >> c)) setv(ft, c, s.w[(c + 1) & 3]); return;
-            case 0x38: ee.vi[22] = fdiv(s.w[(op >> 21) & 3], t.w[(op >> 23) & 3]); return;
-            case 0x39: ee.vi[22] = fsqrt(t.w[(op >> 23) & 3]); return;
+            case 0x38: x = t.w[(op >> 23) & 3] & 0x7F800000; c = (s.w[(op >> 21) & 3] & 0x7F800000) != 0; divflag(!x && !c, !x && c); ee.vi[22] = fdiv(s.w[(op >> 21) & 3], t.w[(op >> 23) & 3]); return;
+            case 0x39: divflag(t.w[(op >> 23) & 3] >> 31, 0); ee.vi[22] = fsqrt(t.w[(op >> 23) & 3]); return;
             case 0x3A: ee.vi[22] = fdiv(s.w[(op >> 21) & 3], fsqrt(t.w[(op >> 23) & 3])); return;
             case 0x3B: return;
             case 0x3C: if (ft & 15) ee.vi[ft & 15] = s.w[(op >> 21) & 3] & 0xFFFF; return;

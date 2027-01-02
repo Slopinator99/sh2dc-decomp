@@ -5,6 +5,10 @@
 #include "../src/libvu0.c"
 #include "../src/sh_vu0.c"
 #include "../src/small_math.c"
+#include "../src/fog.c"
+#include "../src/spack.c"
+#include "../src/font.c"
+#include "../src/sd3d.c"
 
 static const u32 SEED = 0x002D4898;
 static void wr32(u32 a, u32 v) { memcpy(emu_ram + a, &v, 4); }
@@ -159,6 +163,10 @@ static void clipTests() {
     check("SpecularRGBA_Calculator (water_13)", 0x00254920, HH_SpecularRGBA_Calculator, col);
     check("SpecularRGBA_Calculator (water_01)", 0x00255BA0, HH_SpecularRGBA_Calculator, col);
 }
+#include "test_fog.h"
+#include "test_spack.h"
+#include "test_font.h"
+#include "test_sd3d.h"
 
 int main(int argc, char **argv) {
     FILE *f = fopen(argc > 1 ? argv[1] : "rom/ntsc-u/SLUS_202.28", "rb");
@@ -171,6 +179,10 @@ int main(int argc, char **argv) {
     mathsTests();
     collisionTests();
     clipTests();
+    fogTests();
+    spackTests();
+    fontTests();
+    soundTests();
 #ifdef PORT_EXACT
     printf("PS2 arithmetic, compared bit by bit: %d functions the same, %d different\n", nPass, nFail);
 #else

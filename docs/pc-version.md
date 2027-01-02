@@ -1,5 +1,7 @@
 # The PC version, for reference
 
+**Parked on 2027-01-02** by the owner: no further work on it. The assembly is translated from the PS2 code alone.
+
 *Silent Hill 2: Director's Cut* for Windows, Europe, 3 CDs (files from November 2002). It is **not a build target** and nothing of it is in the repo.
 The PS2 versions stay the reference. It is here because it contains compiled C for functions that are assembly on the PS2.
 

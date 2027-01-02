@@ -45,6 +45,8 @@ struct Opt {
     std::function<bool(int, int)> ignore;       /* (argument, word): result is not defined in the original */
     std::function<void()> before;               /* set up globals on both sides */
     std::function<bool()> after;                /* compare globals */
+    std::function<void(Ctx &)> regs;            /* set up memory and registers for the original */
+    std::function<void(Ctx &)> collect;         /* copy its results to the buffers */
     const char *note = nullptr;
 };
 
@@ -157,12 +159,14 @@ static void checkSeq(const char *name, u32 addr, R (*fn)(A...), const Opt &o, st
         emuStart();
         [[maybe_unused]] Call k = {0, 0};
         (void)std::initializer_list<int>{(Arg<A>::pass(std::get<I>(a), k, c), 0)...};
+        if (o.regs) o.regs(c);
         if (emu_run(addr, 20000000)) {
             printf("FAIL %-60s original stopped: fault %d at %08X (%08X)\n", name, ee.fault, ee.fault_pc, ee.fault_info);
             nFail++;
             return;
         }
         u64 er = Ret<R>::emu(), nr = 0;
+        if (o.collect) o.collect(c);
         memcpy(ori, emu_ram + EMU_BUF, (size_t)(c.npar * BUF));
         Ret<R>::run([&] { return fn(std::get<I>(a)...); }, nr);
         if (Ret<R>::flt ? !sameFloat((u32)er, (u32)nr, o.tol) : er != nr) {

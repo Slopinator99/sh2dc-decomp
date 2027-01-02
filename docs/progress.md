@@ -3942,3 +3942,12 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - The Windows release of the Director's Cut was unpacked for reference (`tools/pc_unpack.py`, `docs/pc-version.md`). It comes from the same source tree, and
   the fog physics is compiled C in it: five functions were read side by side with our assembly and do the same.
 - `shSetMiniMaxN` ignores its last point (bug of the original, kept).
+
+## Portable C for fog, drawing list, font and sound (2027-01-02)
+
+- 29 more functions in `port/`, 109 in all. Every one gives the same bits as the original instructions in our interpreter, and close results with ordinary floats.
+- The sound filter (`sd3dFilterLoop`, over 400 instructions) is a filter with 64 factors for each ear, whose tables are stored in the order of the vector
+  registers, followed by a smoother that makes far sounds dull. `sd3dInterpolateGain` does not interpolate: it plays a sound equally loud on both sides.
+- Mistakes of the original that were found on the way are listed in `docs/portable.md`.
+- The interpreter now sets the flags of a division by zero, which `fog_part_wall` tests.
+- Work with the PC version is parked.
