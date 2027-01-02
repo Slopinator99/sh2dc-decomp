@@ -3951,3 +3951,10 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - Mistakes of the original that were found on the way are listed in `docs/portable.md`.
 - The interpreter now sets the flags of a division by zero, which `fog_part_wall` tests.
 - Work with the PC version is parked.
+
+## Portable C for collision and the shared vector helpers (2027-01-02)
+
+- The five `clCheckSub...` tests and `clCheckColumn2WallHit` are in `port/src/cl_calc2.c`, and all helpers of `sh_vu_inline.h` in `port/include/port_vu.h`.
+  All give the same bits as the originals, also for inputs on round numbers, where lines go exactly through edges.
+- With ordinary floats, a column that stands exactly on a wall may be pushed to the other side than on the PS2. The test leaves such inputs out.
+- 214 C files have no assembler left besides these helpers; 557 have blocks of their own.

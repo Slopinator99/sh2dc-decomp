@@ -236,7 +236,7 @@ tracker:
 
 # make port-test: run the original instructions and the portable C of port/ on the same inputs; see docs/portable.md
 .PHONY: port-test
-port-test: build/port/exact build/port/close
+port-test: build/port/exact build/port/close build/port/vu_wrappers.bin
 	build/port/exact $(ROM)
 	build/port/close $(ROM)
 PORT_FILES := $(wildcard port/src/* port/include/* port/test/*)
@@ -244,6 +244,12 @@ PORT_CXX := g++ -std=c++17 -O1 -Wall -Wextra -Iport/include -Iport/test
 build/port/ee_emu.o: port/test/ee_emu.c port/test/ee_emu.h
 	@mkdir -p $(@D)
 	gcc -O2 -Wall -c $< -o $@
+build/port/vu_wrappers.bin: port/test/vu_wrappers.c include/sh_vu_inline.h include/sh_vu_inline2.h include/version.h
+	@mkdir -p $(@D)
+	MWCIncludes=include $(WIBO) $(MWCC) -O2,p $(CC_FLAGS) -c $< -o build/port/vu_wrappers.o
+	$(BINUTILS)-ld -EL -e 0 -Ttext 0x01C00000 build/port/vu_wrappers.o -o build/port/vu_wrappers.elf
+	$(BINUTILS)-objcopy -O binary -j .text build/port/vu_wrappers.elf $@
+	$(BINUTILS)-nm build/port/vu_wrappers.elf > build/port/vu_wrappers.sym
 build/port/exact: $(PORT_FILES) build/port/ee_emu.o
 	$(PORT_CXX) -DPORT_EXACT port/test/test_main.cpp build/port/ee_emu.o -o $@
 build/port/close: $(PORT_FILES) build/port/ee_emu.o

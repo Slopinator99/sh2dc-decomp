@@ -112,7 +112,7 @@ Nothing of this is needed for a build; every version is byte-identical. Most use
 2. **Names:** 1,230 main functions have a name of ours that only says what the code seems to do. All were read against the
    code once; replace them where an original turns up.
 3. **Data without a type:** 205 objects, 20 KB, 15 KB of it zeros; and the sizes of 436 open arrays.
-4. **Portable C** for the assembly (`docs/portable.md`): 109 functions tested (maths, collision, fog, drawing list, font, sound); the blocks inside C files are left.
+4. **Portable C** for the assembly (`docs/portable.md`): 115 functions and the 42 shared vector helpers tested; 557 C files still have blocks of their own.
 5. **Three near-matches:** 001A06D0, 001551B0 and 00153FC0 (`src/nonmatching/`).
 
 Done since: the file formats (`docs/formats.md`, checked with `tools/check_formats.py`).

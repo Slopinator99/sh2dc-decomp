@@ -1,5 +1,6 @@
 /* The tests. `make port-test` builds this twice: with PS2 arithmetic (results must be the same bit by bit)
  * and with ordinary floats (results must be close). */
+#include <string>
 #include "harness.h"
 
 #include "../src/libvu0.c"
@@ -9,6 +10,8 @@
 #include "../src/spack.c"
 #include "../src/font.c"
 #include "../src/sd3d.c"
+#include "../src/cl_calc2.c"
+#include "port_vu.h"
 
 static const u32 SEED = 0x002D4898;
 static void wr32(u32 a, u32 v) { memcpy(emu_ram + a, &v, 4); }
@@ -167,6 +170,8 @@ static void clipTests() {
 #include "test_spack.h"
 #include "test_font.h"
 #include "test_sd3d.h"
+#include "test_collision.h"
+#include "test_vu.h"
 
 int main(int argc, char **argv) {
     FILE *f = fopen(argc > 1 ? argv[1] : "rom/ntsc-u/SLUS_202.28", "rb");
@@ -183,6 +188,8 @@ int main(int argc, char **argv) {
     spackTests();
     fontTests();
     soundTests();
+    collisionSubTests();
+    helperTests();
 #ifdef PORT_EXACT
     printf("PS2 arithmetic, compared bit by bit: %d functions the same, %d different\n", nPass, nFail);
 #else

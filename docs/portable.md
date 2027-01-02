@@ -13,7 +13,7 @@ assembly that matters is translated, nothing more**. It is not a port: there is 
 executable in a small interpreter, runs the C version, and compares every result and the whole memory around it. Two builds of the same C:
 
 1. With the PS2's arithmetic (cut off instead of rounded, no infinity): the results must be the same **bit by bit**.
-2. With ordinary floats, as a port would use them: the results must be close (2e-3 relative, 2e-2 for rotations and fog walls; sound samples may be a few steps off). One function packs
+2. With ordinary floats, as a port would use them: the results must be close (2e-3 relative, 2e-2 for collision, 2e-2 for rotations and fog walls; sound samples may be a few steps off). One function packs
    its result into bits and is only in the first build.
 
 Limits, to be honest about: the interpreter is ours and follows the documented behaviour of the processor; it was not compared with a real PS2. The
@@ -30,14 +30,20 @@ last bit of a real PS2 multiplication can differ. The random inputs cannot prove
 | `spack.c` | the drawing list, sorted by depth | 6 |
 | `font.c` | reading the font, one letter | 2 |
 | `sd3d.c` | the sound mixer: reading, mixing, 3D filters, echo | 11 |
+| `cl_calc2.c` | collision: a line or a column against faces, walls and columns | 6 |
+| `port_vu.h` | the shared vector helpers of `include/sh_vu_inline.h` and `sh_vu_inline2.h`, and one from `clCheckBg2Chara` | 42 |
 
-These are 109 original functions in 107 tests: the two filter starts are tested together with the loops they call. Five water effects in
-`small_math.c` share one C function.
+These are 115 original functions and 42 helpers in 155 tests: the two filter starts are tested together with the loops they call. Five water
+effects in `small_math.c` share one C function.
+
+The helpers are not functions of their own in the original, so the test builds them from our matching headers with the original compiler
+(`port/test/vu_wrappers.c`) and runs that; for this `make port-test` needs the toolchain of the README. 214 C files use these helpers and have no other
+assembler, so with `port_vu.h` they have nothing left to translate. They are not ported by that: they still keep pointers in 32 bits and so on.
 
 Left:
 
 - the three near-matches, and the block in `fogMoveParticle` that finds the cell of a particle;
-- the assembler blocks inside about 550 C files. The shared helpers in `include/sh_vu_inline.h` come first, then the packets of the fog and collision;
+- the assembler blocks of 557 other C files, many of them copies of the same helpers: fog packets, clipping, enemies and Sony's libraries;
 - video decoding (19 functions), which a library can replace;
 - not to translate: system calls, newlib and the start of the program. A port has its own.
 
@@ -52,3 +58,5 @@ Left:
 - Packets with the same depth come out in an order that depends on the sorting method, so `ot_qsort` copies the method, not only the result.
 - `fontPut`: the texture ends half a dot higher at the lower left corner than at the lower right one. Kept.
 - `sd3dCopyStereo` with fewer than 256 samples leaves through the wrong exit in the original; the C version returns.
+- Two collision functions push one unit further than needed: `clCheckSubColumnToColumn` on purpose, and `clCheckColumn2WallHit` at the end of a wall
+  because the register it adds the radius to holds 1.
