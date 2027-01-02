@@ -271,6 +271,8 @@ supply your own legally obtained discs. `rom/`, `asm/` and `build/` are git-igno
 Everything runs on Linux. On Windows, use WSL (Ubuntu 24.04 recommended: the downloaded binutils need glibc 2.38 or
 newer). x86_64 only.
 
+System packages: `sudo apt install git make wget xz-utils python3-venv libc6-i386` (the last one because EE gcc is a 32-bit program).
+
 1. **Add your discs.** You need the USA version 2.01, the reference. Every other version is optional. For each, the executable goes to
    `rom/<version>/` and the folders `GX`, `GY` and `GZ` of the disc to `rom/<version>/disc/`:
 
