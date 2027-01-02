@@ -122,7 +122,6 @@
 0x0029B698 newlib      func_0029B698
 0x0029B7D0 newlib      func_0029B7D0
 0x0029B988 newlib      func_0029B988
-0x002A5008 system      func_002A5008
 0x002A8C00 syscall     func_002A8C00
 0x002A8C10 syscall     func_002A8C10
 0x002A8C20 syscall     func_002A8C20
@@ -261,15 +260,6 @@
 0x002A9470 syscall     func_002A9470
 0x002A9480 syscall     func_002A9480
 0x002A9490 syscall     func_002A9490
-0x002A9720 system      func_002A9720
-0x002A9870 system      func_002A9870
-0x002A9918 system      func_002A9918
-0x002A99B0 system      func_002A99B0
-0x002A9A58 system      func_002A9A58
-0x002A9AF0 system      func_002A9AF0
-0x002A9B58 system      func_002A9B58
-0x002A9BC0 system      func_002A9BC0
-0x002A9C28 system      func_002A9C28
 0x002A9D10 syscall     func_002A9D10
 0x002A9D20 syscall     func_002A9D20
 0x002A9D68 syscall     func_002A9D68
@@ -277,7 +267,6 @@
 0x002AA118 syscall     func_002AA118
 0x002AB8C0 system      func_002AB8C0
 0x002AB96C empty       func_002AB96C
-0x002ACF08 system      func_002ACF08
 0x002B1360 syscall     func_002B1360
 0x002B13A8 syscall     func_002B13A8
 0x002B13B8 syscall     func_002B13B8
@@ -291,15 +280,12 @@
 0x002B1520 syscall     func_002B1520
 0x002B1530 syscall     func_002B1530
 0x002B1780 syscall     func_002B1780
-0x002B1AE0 system      func_002B1AE0
-0x002B1B28 system      func_002B1B28
 0x002B1BC0 syscall     func_002B1BC0
 0x002B1C10 syscall     func_002B1C10
 0x002B1C20 syscall     func_002B1C20
 0x002B1C80 syscall     func_002B1C80
 0x002B1C90 syscall     func_002B1C90
 0x002B1CD8 syscall     func_002B1CD8
-0x002B28A0 system      func_002B28A0
 0x002B4668 trapping    func_002B4668
 0x002B46E0 trapping    func_002B46E0
 0x002B4778 trapping    func_002B4778

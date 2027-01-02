@@ -1,13 +1,10 @@
+/* CC: ee-gcc -O2 -G0 --as296 */
 /* mcAlarmWakeup: a name of ours, the original name is not known */
-void iWakeupThread(void);
-asm void mcAlarmWakeup(void) {
-    addiu $sp, $sp, -0x10
-    sd $ra, 0x0($sp)
-    jal iWakeupThread
-    daddu $a0, $a2, $zero
-    sync
-    ei
-    ld $ra, 0x0($sp)
-    jr $ra
-    addiu $sp, $sp, 0x10
+#include "ee_kernel_inline.h"
+
+int iWakeupThread(int);
+void mcAlarmWakeup(int id, unsigned short time, int thread) {
+    iWakeupThread(thread);
+    SYNC();
+    EI();
 }

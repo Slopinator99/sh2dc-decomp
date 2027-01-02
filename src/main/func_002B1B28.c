@@ -1,9 +1,12 @@
+/* CC: ee-gcc -O2 -G0 --as296 */
 /* EIntr (kernel): named after the public Sony SDK function that does the same */
-asm void EIntr(void) {
-    mfc0 $v0, $12
-    lui $v1, (0x10000 >> 16)
-    and $v0, $v0, $v1
-    ei
-    jr $ra
-    sltu $v0, $zero, $v0
+#include "ee_kernel_inline.h"
+
+int EIntr(void) {
+    int enabled;
+
+    MFC0(enabled, 12);
+    enabled &= STATUS_EIE;
+    EI();
+    return enabled != 0;
 }

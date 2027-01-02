@@ -3898,3 +3898,17 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
   (`src/data/unknown_file.c`, `src/data/FilesList/room_lists.c`).
 - Left in `src/data/untyped`: 141 objects with 18 KB in the main executable, 14 KB of them zeros, and 64 with 1.6 KB in the overlays. Code uses 70 of
   them in part. The rest has no reader, so its layout cannot be told from the source.
+
+## The list of original assembly re-checked: 14 kernel functions are C (2027-01-02)
+
+- **Our rule was too strict.** `config/original_asm.txt` took a function out of the list of open work when it used instructions for the kernel side of the
+  CPU. Those can be single `asm` lines inside C. `EnableIntc`, `DisableIntc`, `EnableDmac`, `DisableDmac`, `SyncDCache`, `InvalidDCache`, `_SyncDCache`,
+  `_InvalidDCache`, `DIntr`, `EIntr`, `sbrk` and three callbacks have the stack frame, register moves and filled delay slots of EE gcc, and match as plain
+  C in all seven versions (`include/ee_kernel_inline.h` has the few instructions). They need the newer assembler (`--as296`) for the loops.
+- A better test than single instructions are the marks of the compiler: copies with `daddu`/`paddub` and zero, float constants through `lui`+`mtc1`,
+  globals through `$at`, saved registers.
+
+## Setup tried on a fresh Ubuntu (2027-01-02)
+
+- Ubuntu 24.04.5, the minimal image, in its own folder: with only the packages from the README, steps 1 to 4 run through, and `make tracker` reports
+  every version as byte-identical. Nothing was missing from the list.
