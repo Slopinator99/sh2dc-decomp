@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
 /* loadBg2x2_ActivateRequestOutdoor (beta debug symbols) */
 typedef struct {
-    int ofsS;
-    int ofsE;
+    int x0;
+    int x4;
     int a;          /* 0x08 */
     int b;          /* 0x0C */
 } BgReq;

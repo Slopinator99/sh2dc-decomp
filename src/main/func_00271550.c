@@ -18,9 +18,9 @@ typedef struct {
     char pad06[0xA];
     float pos[4];       /* 0x10 */
     float dir[4];       /* 0x20 */
-    float x30;          /* 0x30 */
-    float x34;          /* 0x34 */
-    float x38;          /* 0x38 */
+    float light_param_0;          /* 0x30 */
+    float light_param_1;          /* 0x34 */
+    float light_param_2;          /* 0x38 */
 } ShadowLight;
 int sh2gfw_Check_JmsSpotOnOff(void);            /* sh2gfw_Check_JmsSpotOnOff */
 void vwGetViewPosition(FloatVec4 *v);       /* vwGetViewPosition */
@@ -139,7 +139,7 @@ void shadowGetParamByStage(ShadowParam *out, ShadowLight *l, int stage, int room
         break;
     case 13:
         if (room == 0x19) {
-            l->x38 = 8000.0f;
+            l->light_param_2 = 8000.0f;
             out->level = 999;
         }
         break;

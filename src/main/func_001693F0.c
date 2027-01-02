@@ -6,7 +6,7 @@
 #include "enemy_work.h"
 
 #define NULL ((void *)0)
-typedef struct { f32 pl_x_min, z0, pl_x_max, z1, cx, cz; s32 pad; } Box;
+typedef struct { f32 pl_x_min, pl_z_min, pl_x_max, pl_z_max, pos_x, pos_z; s32 pad; } Box;
 extern Box *D_002D4320[];
 extern s32 D_002D4340[];
 s32 enGetPlace(void);
@@ -38,17 +38,17 @@ s32 enSCUCheckAmbush(EnLOCAL_DATA *dp) {
         if (x < b->pl_x_min) {
             continue;
         }
-        if (z < b->z0) {
+        if (z < b->pl_z_min) {
             continue;
         }
         if (!(x <= b->pl_x_max)) {
             continue;
         }
-        if (!(z <= b->z1)) {
+        if (!(z <= b->pl_z_max)) {
             continue;
         }
-        t[0] = b->cx;
-        t[2] = b->cz;
+        t[0] = b->pos_x;
+        t[2] = b->pos_z;
         wa = (s8 *)dp->scp;
         asm {
 #ifndef VERSION_2001

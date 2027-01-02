@@ -19,7 +19,7 @@ extern s32 D_003FF950;
 extern s32 D_003FF960;
 extern f32 D_003FFA50;
 extern f32 D_003FFA58;
-typedef struct { s8 p0[0x10]; s16 x10; s8 p12[0x12]; f32 x24; s8 p28[0xC]; f32 x34; s8 p38[0x6C]; f32 xA4; s8 pA8[0xE8]; s32 x190; } Arg0;
+typedef struct { s8 p0[0x10]; s16 kind; s8 p12[0x12]; f32 pos_y; s8 p28[0xC]; f32 rot_y; s8 p38[0x6C]; f32 eye_y; s8 pA8[0xE8]; s32 eye_kind; } Arg0;
 void PlayerCheckStraightLine(Arg0 *arg0, f32 fparg0) {
     VuVec sp30;
     VuVec sp40;
@@ -32,7 +32,7 @@ void PlayerCheckStraightLine(Arg0 *arg0, f32 fparg0) {
     f32 var_f21;
 
 #ifndef VERSION_2001
-    if (arg0->x10 == 0x10E) {
+    if (arg0->kind == 0x10E) {
         var_f20 = 750.0f;
     } else {
         var_f20 = 900.0f;
@@ -43,22 +43,22 @@ void PlayerCheckStraightLine(Arg0 *arg0, f32 fparg0) {
     sp30[0] = D_003FFA50;
     sp30[2] = D_003FFA58;
     if (D_01236268 == 0) {
-        var_f21 = arg0->x34 + fparg0;
+        var_f21 = arg0->rot_y + fparg0;
     } else {
         var_f21 = fparg0;
     }
     D_003FF7D0 = var_f21;
     sp40[0] = sp30[0] + (V2001S(var_f20, var_f20, 900.0f) * shSinF(var_f21));
     sp40[2] = sp30[2] + (V2001S(var_f20, var_f20, 900.0f) * shCosF(var_f21));
-    temp_f0 = arg0->xA4;
+    temp_f0 = arg0->eye_y;
     sp40[1] = temp_f0;
     sp30[1] = temp_f0;
-    clCheckHitEyes((s8 *)&arg0->x190, arg0, sp30, sp40, 0);
-    sp30[1] = -150.0f + arg0->x24;
+    clCheckHitEyes((s8 *)&arg0->eye_kind, arg0, sp30, sp40, 0);
+    sp30[1] = -150.0f + arg0->pos_y;
     temp_f20 = V2001S(var_f20, var_f20, 900.0f) * shSinF(-0.5235988f);
-    sp40[1] = -150.0f + arg0->x24 + (temp_f20 / shCosF(-0.5235988f));
+    sp40[1] = -150.0f + arg0->pos_y + (temp_f20 / shCosF(-0.5235988f));
     clCheckHitEyes((s8 *)(&D_003FF940), arg0, sp30, sp40, 0);
-    if ((arg0->x190 == 1) || (D_003FF940 == 1)) {
+    if ((arg0->eye_kind == 1) || (D_003FF940 == 1)) {
         sp50[0] = sp40[0] - sp30[0];
         sp50[1] = sp40[1] - sp30[1];
         sp50[2] = sp40[2] - sp30[2];

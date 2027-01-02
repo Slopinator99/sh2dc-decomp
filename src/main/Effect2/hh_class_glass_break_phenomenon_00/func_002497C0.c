@@ -3,16 +3,16 @@
 /* Object_Initialize (src/Effect2/hh_class_glass_break_phenomenon_00.c, beta debug symbols) */
 typedef struct {
     char pad00[0x14];
-    int x14;          /* 0x14 */
+    int Timer;          /* 0x14 */
     float pitch;      /* 0x18 */
-    float x1C;        /* 0x1C */
-    float x20;        /* 0x20 */
-    float x24;        /* 0x24 */
+    float Alpha;        /* 0x1C */
+    float Gamma;        /* 0x20 */
+    float Delta;        /* 0x24 */
     char pad28[8];
-    float x30;        /* 0x30 */
+    float Lambda;        /* 0x30 */
     float len;        /* 0x34 */
-    int x38;          /* 0x38 */
-    short x3C;        /* 0x3C */
+    int Next_Discharge_Time;          /* 0x38 */
+    short Post_Count;        /* 0x3C */
 } GlassObj;
 typedef struct {
     char pad00[0x20];
@@ -33,9 +33,9 @@ int GlassBreakPhenomenon00_Object_Initialize(GlassObj *o, GlassElem *e) {
     float d2;
     float len;
 
-    o->x14 = 0;
-    o->x38 = 0;
-    o->x3C = 0;
+    o->Timer = 0;
+    o->Next_Discharge_Time = 0;
+    o->Post_Count = 0;
     dir = e->dir;
     len = HH_MathWrapper_Sqrtf(sceVu0InnerProduct(dir, dir));
     o->len = len;
@@ -43,21 +43,21 @@ int GlassBreakPhenomenon00_Object_Initialize(GlassObj *o, GlassElem *e) {
     {
         float t = 4.0f;
         t *= o->pitch;
-        o->x1C = t;
-        if (o->x1C < 0.0f) {
-            o->x1C = -o->x1C;
+        o->Alpha = t;
+        if (o->Alpha < 0.0f) {
+            o->Alpha = -o->Alpha;
         }
     }
-    o->x20 = 0.95f * o->pitch;
-    o->x24 = 0.39269909f;
+    o->Gamma = 0.95f * o->pitch;
+    o->Delta = 0.39269909f;
     sceVu0CopyVector(v, dir);
     v[1] = 0.0f;
     sceVu0Normalize(v, v);
     d = sceVu0InnerProduct(v, D_0039AC70);
     d2 = sceVu0InnerProduct(v, D_0039AC60);
-    o->x30 = d;
+    o->Lambda = d;
     if (d2 < 1.5707964f) {
-        o->x30 = -o->x30;
+        o->Lambda = -o->Lambda;
     }
     return 1;
 }

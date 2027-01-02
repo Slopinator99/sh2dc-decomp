@@ -15,9 +15,9 @@ typedef struct
   f32 rot[4];
   s8 p40[0x240];
   s8 unk280[0x31];
-  s8 unk2B1;
+  s8 anime_comp_type;
   s8 p2B2[6];
-  u16 *unk2B8;
+  u16 *anime_anim_b;
 } S;
 extern S *D_003FF780;
 S *shCharacterGetSubCharacter(s32, s32);
@@ -30,18 +30,18 @@ void shGetJamesLightPos_Calc(void);
 #if defined(VERSION_2001) && !defined(VERSION_PAL) && !defined(VERSION_JP)
 void charaDramaAnimeExec(S *s)
 {
-  if (s->unk2B1 == 2)
+  if (s->anime_comp_type == 2)
   {
     shCharacterDramaAnimeExecMain(s->unk280);
     switch (s->kind)
     {
       case 0x102:
       case 0x103:
-        shCharacterHumanDJAMESAnimeSet(s, *s->unk2B8);
+        shCharacterHumanDJAMESAnimeSet(s, *s->anime_anim_b);
         break;
       case 0x100:
       case 0x101:
-        shCharacterHumanPJAMESAnimeSet(s, *s->unk2B8);
+        shCharacterHumanPJAMESAnimeSet(s, *s->anime_anim_b);
         break;
     }
   }
@@ -57,27 +57,27 @@ void charaDramaAnimeExec(S *s)
     {
       s = shCharacterGetSubCharacter(0x705, -1);
     }
-    if (s->unk2B1 == 2)
+    if (s->anime_comp_type == 2)
     {
       shCharacterDramaAnimeExecMain(s->unk280);
       {
-        u16 h1 = *s->unk2B8;
+        u16 h1 = *s->anime_anim_b;
         shCharacterObjectAnimeSet(s, h1);
       }
     }
   }
-  else if (s->unk2B1 == 2)
+  else if (s->anime_comp_type == 2)
   {
     shCharacterDramaAnimeExecMain(s->unk280);
     switch (s->kind)
     {
       case 0x102:
       case 0x103:
-        shCharacterHumanDJAMESAnimeSet(s, *s->unk2B8);
+        shCharacterHumanDJAMESAnimeSet(s, *s->anime_anim_b);
         break;
       case 0x100:
       case 0x101:
-        shCharacterHumanPJAMESAnimeSet(s, *s->unk2B8);
+        shCharacterHumanPJAMESAnimeSet(s, *s->anime_anim_b);
         break;
     }
   }
@@ -95,11 +95,11 @@ void charaDramaAnimeExec(S *s)
     {
       o = shCharacterGetSubCharacter(0x705, -1);
     }
-    if (o->unk2B1 == 2)
+    if (o->anime_comp_type == 2)
     {
       shCharacterDramaAnimeExecMain(o->unk280);
       {
-        u16 h1 = *o->unk2B8;
+        u16 h1 = *o->anime_anim_b;
         {
           shCharacterObjectAnimeSet(o, h1);
         }
@@ -107,7 +107,7 @@ void charaDramaAnimeExec(S *s)
     }
   }
   else
-    if (o->unk2B1 == 2)
+    if (o->anime_comp_type == 2)
   {
     shCharacterDramaAnimeExecMain(o->unk280);
     switch (s->kind)
@@ -118,7 +118,7 @@ void charaDramaAnimeExec(S *s)
       {
         {
           S *h0 = s;
-          shCharacterHumanDJAMESAnimeSet(s, *o->unk2B8);
+          shCharacterHumanDJAMESAnimeSet(s, *o->anime_anim_b);
         }
       }
         break;
@@ -126,7 +126,7 @@ void charaDramaAnimeExec(S *s)
       case 0x100:
 
       case 0x101:
-        shCharacterHumanPJAMESAnimeSet(s, *o->unk2B8);
+        shCharacterHumanPJAMESAnimeSet(s, *o->anime_anim_b);
         break;
 
     }

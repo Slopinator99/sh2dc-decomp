@@ -8,14 +8,14 @@
 void enARMGetHandPos(void *, void *, int);
 typedef struct { s8 p0[0x20]; f32 x20; s8 p24[0x4]; f32 pos_z; } S1;
 typedef struct { s8 p0[0xB]; s8 xB; s8 pC[0x14]; S1 *scp; s8 p24[0x9C]; s8 arm_hand_pos[0x10]; s8 xD0[0x18]; s8 arm_arm; } Arg0;
-typedef struct { s8 p0[0x20]; s8 x20[0xC0]; s8 xE0[0x90]; s32 x170; } S3;
+typedef struct { s8 p0[0x20]; s8 x20[0xC0]; s8 xE0[0x90]; s32 battle_status; } S3;
 void enemyUpdatePushVector(Arg0 *arg0) {
     VuVec sp20;
     s32 temp_a2;
     S3 *temp_a0;
     s8 *temp_v1;
 
-    if ((arg0 == NULL) || (temp_a0 = (void *)(arg0->scp), ((temp_a0->x170 & 2) != 0))) {
+    if ((arg0 == NULL) || (temp_a0 = (void *)(arg0->scp), ((temp_a0->battle_status & 2) != 0))) {
         return;
     }
     vuCopyTo((s8 *)temp_a0->x20, (s8 *)temp_a0->xE0);

@@ -7,9 +7,9 @@ typedef struct {
 } __attribute__((aligned(16))) Vec4;
 typedef struct {
     short mode;         /* 0x00 */
-    float x4;           /* 0x04 */
-    float x8;           /* 0x08 */
-    float xC;           /* 0x0C */
+    float bias;           /* 0x04 */
+    float height_revision;           /* 0x08 */
+    float scale;           /* 0x0C */
 } ShadowMode;
 extern SubCharacter *D_003FF780;
 extern Vec4 D_003A2750;

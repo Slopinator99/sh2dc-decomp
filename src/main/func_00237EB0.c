@@ -3,33 +3,33 @@
 /* Save data range check (1 = invalid); placed by address in src/MC/mc_menu.c */
 #include "version.h"
 typedef struct {
-    unsigned char x00;      /* 0x00 */
+    unsigned char stage;      /* 0x00 */
     char pad01[5];
-    unsigned char x06;      /* 0x06 */
+    unsigned char rank;      /* 0x06 */
     char pad07[2];
-    signed char x09;        /* 0x09 */
+    signed char spray_pow;        /* 0x09 */
     char pad0A[0xA];
     float f14[8];           /* 0x14 */
     float f34[15];
     float f70;              /* 0x70 */
-    unsigned char x74;      /* 0x74 */
-    unsigned char x75;      /* 0x75 */
+    unsigned char battle_level;      /* 0x74 */
+    unsigned char riddle_level;      /* 0x75 */
     char pad76[3];
-    unsigned char x79;      /* 0x79 */
-    unsigned char x7A;      /* 0x7A */
-    unsigned char x7B;      /* 0x7B */
+    unsigned char vibration;      /* 0x79 */
+    unsigned char auto_load;      /* 0x7A */
+    unsigned char sound;      /* 0x7B */
     char pad7C[2];
-    unsigned char x7E;      /* 0x7E */
-    unsigned char x7F;      /* 0x7F */
-    unsigned char x80;      /* 0x80 */
-    unsigned char x81;      /* 0x81 */
-    unsigned char x82;      /* 0x82 */
-    unsigned char x83;      /* 0x83 */
-    unsigned char x84;      /* 0x84 */
+    unsigned char weapon_control;      /* 0x7E */
+    unsigned char blood_color;      /* 0x7F */
+    unsigned char view_control;      /* 0x80 */
+    unsigned char retreat_turn;      /* 0x81 */
+    unsigned char walk_run_control;      /* 0x82 */
+    unsigned char auto_aiming;      /* 0x83 */
+    unsigned char view_mode;      /* 0x84 */
     char pad85;
-    unsigned char x86;      /* 0x86 */
-    unsigned char x87;      /* 0x87 */
-    unsigned char x88;      /* 0x88 */
+    unsigned char language;      /* 0x86 */
+    unsigned char subtitles;      /* 0x87 */
+    unsigned char control_type;      /* 0x88 */
 } SaveA;
 typedef struct {
     unsigned short x00;
@@ -59,19 +59,19 @@ int mcCheckGameData(void) {
     if (D_011F3330 != 5) {
         return 1;
     }
-    if (a->x00 >= V2001(59, 53)) {
+    if (a->stage >= V2001(59, 53)) {
         return 1;
     }
     if (a->f14[0] < 0.0f || a->f14[1] < 0.0f || a->f14[2] < 0.0f || a->f14[3] < 0.0f || a->f14[4] < 0.0f ||
-        a->x06 >= 101 || a->f70 < 0.0f || a->x09 < -1 || a->x09 >= 3 || a->f14[5] < 0.0f || a->f14[6] < 0.0f ||
+        a->rank >= 101 || a->f70 < 0.0f || a->spray_pow < -1 || a->spray_pow >= 3 || a->f14[5] < 0.0f || a->f14[6] < 0.0f ||
         a->f14[7] < 0.0f) {
         return 1;
     }
-    if (a->x74 >= 5 || a->x75 >= 4) {
+    if (a->battle_level >= 5 || a->riddle_level >= 4) {
         return 1;
     }
-    if (a->x79 >= 4 || a->x7A >= 2 || a->x7B >= 3 || a->x7E >= 2 || a->x7F >= 4 || a->x80 >= 2 || a->x81 >= 2 ||
-        a->x82 >= 2 || a->x83 >= 2 || a->x84 >= 2 || a->x86 >= 6 || a->x87 >= 2 || a->x88 >= 2) {
+    if (a->vibration >= 4 || a->auto_load >= 2 || a->sound >= 3 || a->weapon_control >= 2 || a->blood_color >= 4 || a->view_control >= 2 || a->retreat_turn >= 2 ||
+        a->walk_run_control >= 2 || a->auto_aiming >= 2 || a->view_mode >= 2 || a->language >= 6 || a->subtitles >= 2 || a->control_type >= 2) {
         return 1;
     }
     if (b->x02 >= 1000 || b->x04 >= 1000 || b->x06 >= 1000 || b->x08 >= 11 || b->x0A >= 1000 || b->x0C >= 7 ||

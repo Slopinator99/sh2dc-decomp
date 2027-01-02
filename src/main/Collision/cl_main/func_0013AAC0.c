@@ -9,11 +9,11 @@ extern int D_004CA0C0[2];
 extern int D_004CA0C8;
 int clCheckSubLineToColumnPlus(ClHit *, void *, void *, void *);
 typedef struct {
-    int x0;
+    int kind;
     int p4[3];
-    int x10; /* character */
+    int hobj_chara_sc; /* character */
     int p14[3];
-    VuVec x20;
+    VuVec hobj_chara_cp;
     int x30;
 } ClCharHit;
 extern int D_004C5910;
@@ -29,9 +29,9 @@ void clCheckHitThrustGunVectorCharacter(float *a, float *b, float best, int chr)
         if ((chr != D_004C68C0[t][i].x60) && (D_004C68C0[t][i].xD2 != 0) && (clCheckSubLineToColumnPlus(&work, a, b, D_004C68C0[t][i].x40) != 0)) {
             vuDistSq(&dist, a, work.x10);
             if (dist < best) {
-                D_004C4910[D_004C5910].x0 = 3;
-                vuCopy(D_004C4910[D_004C5910].x20, work.x10);
-                D_004C4910[D_004C5910].x10 = D_004C68C0[t][i].x60;
+                D_004C4910[D_004C5910].kind = 3;
+                vuCopy(D_004C4910[D_004C5910].hobj_chara_cp, work.x10);
+                D_004C4910[D_004C5910].hobj_chara_sc = D_004C68C0[t][i].x60;
                 D_004C5910++;
             }
         }

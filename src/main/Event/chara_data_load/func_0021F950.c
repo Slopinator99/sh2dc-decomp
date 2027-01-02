@@ -5,11 +5,11 @@
 #include "Event/chara_data_load_local.h"
 /* CharaDataLoadExec (src/Event/chara_data_load.c, beta debug symbols) */
 typedef struct {
-    int x00;                /* 0x00 */
-    int x04;                /* 0x04 */
-    int x08;                /* 0x08 */
-    int x0C;                /* 0x0C */
-    int x10;                /* 0x10 */
+    int model_fid;                /* 0x00 */
+    int anime_fid;                /* 0x04 */
+    int cluster_fid;                /* 0x08 */
+    int shadow_fid;                /* 0x0C */
+    int mid;                /* 0x10 */
 } ModelParam;
 extern MemAdmin D_011F2B40[];
 void CharaDataLoadExecItem(CharaData_EntryList *r);
@@ -86,27 +86,27 @@ void CharaDataLoadExec(CharaData_EntryList *req, int n, int mode) {
         if (req[i].category != 4 || req[i].model.load != 0 || req[i].animation.load != 0 || req[i].shadow.load != 0 ||
             req[i].cluster.load != 0) {
             if (req[i].model.load != 0) {
-                param[k].x00 = (int)req[i].model.file;
+                param[k].model_fid = (int)req[i].model.file;
             }
             if (req[i].animation.load != 0) {
-                param[k].x04 = (int)req[i].animation.file;
+                param[k].anime_fid = (int)req[i].animation.file;
             }
             if (req[i].shadow.load != 0) {
-                param[k].x0C = (int)req[i].shadow.file;
+                param[k].shadow_fid = (int)req[i].shadow.file;
             }
             if (req[i].cluster.load != 0) {
-                param[k].x08 = (int)req[i].cluster.file;
+                param[k].cluster_fid = (int)req[i].cluster.file;
             }
-            param[k].x10 = req[i].kind;
+            param[k].mid = req[i].kind;
             k++;
         }
     }
     if (k != 0) {
-        param[k].x08 = 0;
-        param[k].x0C = 0;
-        param[k].x04 = 0;
-        param[k].x00 = 0;
-        param[k].x10 = -1;
+        param[k].cluster_fid = 0;
+        param[k].shadow_fid = 0;
+        param[k].anime_fid = 0;
+        param[k].model_fid = 0;
+        param[k].mid = -1;
         sh2gfw_LoadInit_CharaModelData(param);
     }
     m = 0;

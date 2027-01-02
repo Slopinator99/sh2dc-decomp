@@ -14,7 +14,7 @@ typedef struct {
     f32 f0, f4, f8, fC;
 #endif
     f32 f10, f14; s32 x18, x1C, x20; s8 b24, p25[3]; u8 b28, p29[7]; Ch c[32]; s8 n; } Info;
-typedef struct { s32 p0, x4, x8, xC; s16 id, no; s8 p14[0xC]; Vec4Xyzw v[4]; s8 p60[0x44]; f32 fA4, fA8, fAC, fB0, fB4, fB8; V2001S(s8 pBC[0x44], s8 pBC[0x44], s8 pBC[0x24]; Vec4Xyzw vE0; Vec4Xyzw vF0); s32 kind; s8 p104[0x60]; f32 f164, f168, f16C; s32 fl; } Sub;
+typedef struct { s32 p0, status, sub_status, sub_st; s16 id, no; s8 p14[0xC]; Vec4Xyzw v[4]; s8 p60[0x44]; f32 fA4, fA8, fAC, fB0, fB4, fB8; V2001S(s8 pBC[0x44], s8 pBC[0x44], s8 pBC[0x24]; Vec4Xyzw vE0; Vec4Xyzw vF0); s32 kind; s8 p104[0x60]; f32 f164, f168, f16C; s32 fl; } Sub;
 extern f32 D_011C1C7C, D_011C1C80, D_003FFC90, D_003FFC78, D_003FFC80, D_003FFC84; extern s32 D_003FFC94, D_003FFC98, D_003FFC9C, D_003FF8B4; extern s8 D_003FFCAC; extern u8 D_003FFCBD;
 Sub *shCharacterCreate(s32, s32, s32, s32, s32); s32 shCharacterGetSkeltonNum(s32); void clusterSubCount(s32);
 s32 shCharacter_Manage_Create_After_MC_Load(Info *ch) {
@@ -23,9 +23,9 @@ s32 shCharacter_Manage_Create_After_MC_Load(Info *ch) {
     for (i = 0; i < ch->n; i++) {
         scp = shCharacterCreate(0, 0, 0, 0, ch->c[i].id);
         clusterSubCount(shCharacterGetSkeltonNum(scp->id));
-        scp->x4 = ch->c[i].status;
-        scp->x8 = ch->c[i].sub_status;
-        scp->xC = ch->c[i].sub_st;
+        scp->status = ch->c[i].status;
+        scp->sub_status = ch->c[i].sub_status;
+        scp->sub_st = ch->c[i].sub_st;
         scp->no = ch->c[i].no;
         scp->v[0] = ch->c[i].v[0];
         scp->v[1] = ch->c[i].v[1];

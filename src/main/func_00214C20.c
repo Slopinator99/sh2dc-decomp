@@ -4,7 +4,7 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 
-typedef struct { s32 x0; s8 p4[0xC]; f32 x10[4]; f32 x20[4]; void *x30; } __attribute__((aligned(16))) ClHit;
+typedef struct { s32 chk; s8 p4[0xC]; f32 cp[4]; f32 cv[4]; void *pd; } __attribute__((aligned(16))) ClHit;
 typedef struct { s32 x0; s32 x4; s32 x8; s8 pC[0x34]; f32 x40[3][4]; } Drops;
 typedef struct { s8 p0[0xC]; s32 xC; s8 p10[0x30]; Drops x40; } Rain;
 extern u64 *D_0064D810;
@@ -115,8 +115,8 @@ void rainTask(Rain *p) {
         }
         a[1] -= 250.0f;
         clCheckHitEyesOnlyFloorCeil(&hit, a, b);
-        if (hit.x0 == 1) {
-            efRainDropInitSpray(q, hit.x10);
+        if (hit.chk == 1) {
+            efRainDropInitSpray(q, hit.cp);
             p->xC++;
         } else if (b[1] >= 2500.0f + cam[1]) {
             p->xC = 0;

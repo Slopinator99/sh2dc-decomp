@@ -8,10 +8,10 @@
 typedef struct { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(16))) Vec;
 typedef struct {
     s8 p0[4];
-    u16 x4;
-    u16 x6;
+    u16 kind;
+    u16 id;
     s8 p8[0x38];
-    f32 x40[4][4];
+    f32 drop_shadow_matrix[4][4];
 } Shadow;
 typedef struct {
     Vec light;
@@ -55,10 +55,10 @@ void dropShadowDrawModels(void *params, s32 kind, s32 id) {
             if (D_011367FC[i] == 0) {
                 continue;
             }
-            if (D_011367FC[i]->x4 >= 0x800 && D_011367FC[i]->x4 <= V2001(0x80A, 0x808)) {
+            if (D_011367FC[i]->kind >= 0x800 && D_011367FC[i]->kind <= V2001(0x80A, 0x808)) {
                 continue;
             }
-            shCharacterGetGroundInfoForShadow(&pos, &dir, &height, D_011367FC[i]->x4, D_011367FC[i]->x6);
+            shCharacterGetGroundInfoForShadow(&pos, &dir, &height, D_011367FC[i]->kind, D_011367FC[i]->id);
             if (demo != 0) {
                 dropShadowAdjustLightByDemo(D_011367FC[i], demo, &light, &height);
             } else {
@@ -86,10 +86,10 @@ void dropShadowDrawModels(void *params, s32 kind, s32 id) {
             if (scale < 0.3f) {
                 scale = 0.3f;
             }
-            sceVu0DropShadowMatrix(D_011367FC[i]->x40, &light, plane.x, plane.y, plane.z, 0);
+            sceVu0DropShadowMatrix(D_011367FC[i]->drop_shadow_matrix, &light, plane.x, plane.y, plane.z, 0);
             sh2shd_renew_char_man_for_drop(D_011367FC[i], &light, scale);
-            if (D_011367FC[i]->x4 >= 0x100 && D_011367FC[i]->x4 < 0x104) {
-                vuCopyMatrixTo(D_011367FC[i]->x40, saved.mtx);
+            if (D_011367FC[i]->kind >= 0x100 && D_011367FC[i]->kind < 0x104) {
+                vuCopyMatrixTo(D_011367FC[i]->drop_shadow_matrix, saved.mtx);
                 vuCopy(&saved.light, &light);
                 vuCopy(&saved.plane, &plane);
             }
@@ -98,8 +98,8 @@ void dropShadowDrawModels(void *params, s32 kind, s32 id) {
             if (D_011367FC[i] == 0) {
                 continue;
             }
-            if (D_011367FC[i]->x4 >= 0x800 && D_011367FC[i]->x4 <= V2001(0x80A, 0x808)) {
-                vuCopyMatrixN(D_011367FC[i]->x40, saved.mtx);
+            if (D_011367FC[i]->kind >= 0x800 && D_011367FC[i]->kind <= V2001(0x80A, 0x808)) {
+                vuCopyMatrixN(D_011367FC[i]->drop_shadow_matrix, saved.mtx);
                 sh2shd_renew_char_man_for_drop(D_011367FC[i], &light, scale);
             }
         }

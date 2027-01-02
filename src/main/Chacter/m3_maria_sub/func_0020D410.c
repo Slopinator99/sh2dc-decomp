@@ -6,10 +6,10 @@ typedef struct {
     float pos[4];           /* 0x020 */
     float rot[4];           /* 0x030 */
     char pad040[0x64];
-    float xA4;              /* 0x0A4 */
+    float eye_y;              /* 0x0A4 */
     char pad0A8[0x218];
-    float x2C0;           /* 0x2C0 */
-    float x2C4;           /* 0x2C4 */
+    float anime_rot_neck_x;           /* 0x2C0 */
+    float anime_rot_neck_y;           /* 0x2C4 */
 } Obj;
 float shAtan2(float y, float x); /* shAtan2 */
 void close_to_angle_target(float *p, float tgt, float lo, float hi, float spd); /* close_to_angle_target */
@@ -45,9 +45,9 @@ void MariaCheckNeckAngle(Obj *o) {
                 sq t7, 0(d)
                 ASM_REORDER
             }
-            t[1] = D_011C1C50->xA4;
+            t[1] = D_011C1C50->eye_y;
             v[0] = t[0] - o->pos[0];
-            v[1] = t[1] - o->xA4;
+            v[1] = t[1] - o->eye_y;
             v[2] = t[2] - o->pos[2];
             D_011C1C44 = shAtan2(v[2], v[0]) - o->rot[1];
             p = v;
@@ -69,6 +69,6 @@ void MariaCheckNeckAngle(Obj *o) {
         }
         break;
     }
-    close_to_angle_target(&o->x2C0, D_011C1C40, -0.4f, 0.5f, 10.0f);
-    close_to_angle_target(&o->x2C4, D_011C1C44, -0.8f, 0.8f, 10.0f);
+    close_to_angle_target(&o->anime_rot_neck_x, D_011C1C40, -0.4f, 0.5f, 10.0f);
+    close_to_angle_target(&o->anime_rot_neck_y, D_011C1C44, -0.8f, 0.8f, 10.0f);
 }

@@ -4,7 +4,7 @@
 #include "Effect2/hh_effect_types.h"
 
 typedef struct { s32 enable; s32 p4[3]; s32 step; f32 time, phai, phai_range, Gamma, theta_range, x28[3], v0, next; u16 count; } Glass;
-typedef struct { s32 type, x04, x08, pad0C; f32 pos[4], dir[4], pad30[4]; } Desc;
+typedef struct { s32 type, hInstance, pResultHandle_Address, pad0C; f32 pos[4], dir[4], pad30[4]; } Desc;
 void GlassBreakPhenomenon00_Object_Initialize(Glass *, ImpactElement *); u32 rand(void); f32 fmodf(f32, f32); f32 sinf(f32); u32 fptoui(f32); f64 fptodp(f32);
 void sceVu0CopyVector(f32 *, f32 *); void sceVu0UnitMatrix(FloatMtx4 *); void sceVu0RotMatrixY(FloatMtx4 *, FloatMtx4 *, f32); void sceVu0RotMatrixX(FloatMtx4 *, FloatMtx4 *, f32); void sceVu0ApplyMatrix(f32 *, FloatMtx4 *, f32 *);
 void HH_Effect_Object_Impact_Post(Desc *); void wrapPrintf(s8 *, f64);
@@ -123,8 +123,8 @@ u32 HH_Class_Glass_Break_Phenomenon_00(void *pBlock, ImpactElement *pE) {
                 dst_direction[0] += vx0_plus;
                 dst_direction[2] += vz0_plus;
                 sceVu0ApplyMatrix(dst_direction, &mat, dst_direction);
-                d.x04 = 0;
-                d.x08 = 0;
+                d.hInstance = 0;
+                d.pResultHandle_Address = 0;
                 d.type = 21;
                 HH_Effect_Object_Impact_Post(&d);
                 o->count++;

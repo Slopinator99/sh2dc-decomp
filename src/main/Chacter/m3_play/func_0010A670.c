@@ -4,8 +4,8 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
-typedef struct Sc { u16 x0, x2; s32 x4; s8 p8[8]; s16 id; s8 p12[0xE]; f32 pos[4], rx, roty; s8 p38[0x6C]; f32 xA4; s8 pA8[0x68]; f32 x110[4], x120[4]; u16 x130, x132; s8 p134[4]; f32 x138, x13C; s32 x140; s8 p144[0x1C]; struct Sc *x160; s8 p164[0xCC]; f32 x230, x234; s8 p238[0x18]; f32 x250, x254; s8 p258[0x60]; Ai *x2B8; } Sc;
+typedef struct { u16 name, n; s16 speed, start, end; u8 uA; } Ai;
+typedef struct Sc { u16 x0, x2; s32 status; s8 p8[8]; s16 id; s8 p12[0xE]; f32 pos[4], rx, roty; s8 p38[0x6C]; f32 eye_y; s8 pA8[0x68]; f32 battle_pos[4], battle_vec[4]; u16 battle_id, battle_kind; s8 p134[4]; f32 battle_damage, battle_shock; s32 battle_atk_result; s8 p144[0x1C]; struct Sc *battle_target; s8 p164[0xCC]; f32 anime2_rot_neck_x, anime2_rot_neck_y; s8 p238[0x18]; f32 anime2_rot_body_neck_x, anime2_rot_body_neck_y; s8 p258[0x60]; Ai *anime_anim_b; } Sc;
 extern u8 D_003FF7F0, D_003FFCAC; extern s8 D_003FFCB6; extern Sc *D_003FFC64, *D_003FFC68; extern f32 D_003FFC30, D_003FFC34, D_003FFBF0; extern volatile f32 D_003FFBEC;
 s32 PlayerSearchVIewButtonCheck(void); f32 shAtan2(f32, f32); void close_to_angle_target(f32 *, f32, f32, f32, f32);
 #define PI 3.1415927f
@@ -53,7 +53,7 @@ void PlayerCheckNeckAngle(Sc *p) {
         on = 0;
         break;
     case 0x1F:
-        switch (p->x2B8->name) {
+        switch (p->anime_anim_b->name) {
         case 0x4E23: case 0x4E22:
             on = 0;
             break;
@@ -72,13 +72,13 @@ void PlayerCheckNeckAngle(Sc *p) {
 #ifdef VERSION_2001
                 if (D_003FFC64 != 0) {
                     get_pos(pos, D_003FFC64);
-                    pos[1] = D_003FFC64->xA4;
+                    pos[1] = D_003FFC64->eye_y;
                 } else {
 #else
                 if (D_003FFC64 != 0) {
                     if (D_003FFCAC != 4) {
                         V2001A(cpv(pos, D_003FFC64->pos), get_pos(pos, D_003FFC64));
-                        pos[1] = D_003FFC64->xA4;
+                        pos[1] = D_003FFC64->eye_y;
                     } else {
                         on = 0;
                         goto end;
@@ -87,14 +87,14 @@ void PlayerCheckNeckAngle(Sc *p) {
 #endif
                     if (D_003FFCB6 == -1) {
                         V2001A(cpv(pos, D_003FFC68->pos), get_pos(pos, D_003FFC68));
-                        pos[1] = D_003FFC68->xA4;
+                        pos[1] = D_003FFC68->eye_y;
                     } else {
                         on = 0;
                         goto end;
                     }
                 }
                 tmp[0] = pos[0] - p->pos[0];
-                tmp[1] = pos[1] - p->xA4;
+                tmp[1] = pos[1] - p->eye_y;
                 tmp[2] = pos[2] - p->pos[2];
                 D_003FFC34 = shAtan2(tmp[2], tmp[0]) - p->roty;
                 D_003FFC30 = -shAtan2(lenxz(tmp), tmp[1]);
@@ -125,39 +125,39 @@ end:
         D_003FFC30 = 0.0f;
     }
 #ifndef VERSION_2001
-    close_to_angle_target(&p->x230, D_003FFC30, -0.4f, 0.5f, 20.0f);
+    close_to_angle_target(&p->anime2_rot_neck_x, D_003FFC30, -0.4f, 0.5f, 20.0f);
 #elif defined(VERSION_PAL)
     {
         f32 b = 0.5f;
         f32 a = -0.4f;
         f32 c = 20.0f;
-        close_to_angle_target(&p->x230, D_003FFC30, a, b, c);
+        close_to_angle_target(&p->anime2_rot_neck_x, D_003FFC30, a, b, c);
     }
 #else
     {
         f32 b = 0.5f;
         f32 c = 20.0f;
         f32 a = -0.4f;
-        close_to_angle_target(&p->x230, D_003FFC30, a, b, c);
+        close_to_angle_target(&p->anime2_rot_neck_x, D_003FFC30, a, b, c);
     }
 #endif
 #ifndef VERSION_2001
-    close_to_angle_target(&p->x234, D_003FFC34, -0.8f, 0.8f, 20.0f);
+    close_to_angle_target(&p->anime2_rot_neck_y, D_003FFC34, -0.8f, 0.8f, 20.0f);
 #elif defined(VERSION_PAL)
     {
         f32 a = -0.8f;
         f32 b = 0.8f;
         f32 c = 20.0f;
-        close_to_angle_target(&p->x234, D_003FFC34, a, b, c);
+        close_to_angle_target(&p->anime2_rot_neck_y, D_003FFC34, a, b, c);
     }
 #else
     {
         f32 a = -0.8f;
         f32 b = 0.8f;
         f32 c = 20.0f;
-        close_to_angle_target(&p->x234, D_003FFC34, a, b, c);
+        close_to_angle_target(&p->anime2_rot_neck_y, D_003FFC34, a, b, c);
     }
 #endif
-    p->x250 = 0.2f * p->x230;
-    p->x254 = 0.2f * p->x234;
+    p->anime2_rot_body_neck_x = 0.2f * p->anime2_rot_neck_x;
+    p->anime2_rot_body_neck_y = 0.2f * p->anime2_rot_neck_y;
 }

@@ -6,7 +6,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s8 p[0x18]; void *sc_model_type; s8 p1C[0x2F4]; void *cluster_anime; } A; typedef struct { s8 p[0x4C]; s32 unk4C; } B;
+typedef struct { s8 p[0x18]; void *model_type; s8 p1C[0x2F4]; void *cluster_anime; } A; typedef struct { s8 p[0x4C]; s32 unk4C; } B;
 extern SubCharacter *D_0064FD94; extern s32 D_0045186C; extern volatile u32 D_10000000;
 void ModelCommonWorkFlip(void); s32 modelGetFogColor(void); void Model3UpdateMatrices(B *, void *, void *, void *); void sh2_Model3UpdateTextures(B *); void Model3UpdateEnvelopeMatrices(B *, void *); void Model3UpdateLightEnv(B *, void *); void Model3UpdateGlobalAmbient(void);
 void *Model3WorkClusterWeights(void *); void modelSetLightParam(void *, void *); void Model3UpdateClusters(B *, void *); void Exec_ModelDraw_OVFunc(A *); void Model3DrawVu1Parts(B *, void *); void sh2gfw_Init_CharacterOT(void); void Model3DrawVu0Parts(B *, void *);
@@ -20,7 +20,7 @@ void Model3Draw_n(A *a_, B *b_, void *c_, void *d_) { A *a; void *d; B *b; void 
     } else {
         D_0045186C = modelGetFogColor();
     }
-    t = a->sc_model_type;
+    t = a->model_type;
     Model3UpdateMatrices(b, c, d, t);
     sh2_Model3UpdateTextures(b);
     Model3UpdateEnvelopeMatrices(b, c);

@@ -5,7 +5,7 @@
 #include "sh_vu_inline.h"
 #include "sub_character.h"
 
-typedef struct { f32 x0[4]; f32 x10[4]; f32 x20[4]; f32 x30[4]; f32 x40; f32 x44; f32 x48; f32 x4C; s8 p50[0x10]; } Light;
+typedef struct { f32 position[4]; f32 interest[4]; f32 roll[4]; f32 color[4]; f32 falloff_0; f32 falloff_1; f32 cone_0; f32 cone_1; s8 p50[0x10]; } Light;
 typedef struct { s32 x0; s8 p4[0x5C]; } LightHead;
 typedef struct { f32 x; f32 y; f32 z; s8 pC[0x14]; } CharaPos;
 typedef struct { s8 p0[8]; void *x8; } Demo;
@@ -116,26 +116,26 @@ void demoMainLoop(Demo *demo) {
     for (n = 0; n < D_01144538; i++, n++) {
         if (D_01144960[i].x0 != 0) {
             for (j = 0; j < 3; j++) {
-                pos[j] = D_01144C70[i].x0[j];
-                color[j] = D_01144C70[i].x30[j];
+                pos[j] = D_01144C70[i].position[j];
+                color[j] = D_01144C70[i].color[j];
             }
-            inner = D_01144C70[i].x40;
-            outer = D_01144C70[i].x44;
+            inner = D_01144C70[i].falloff_0;
+            outer = D_01144C70[i].falloff_1;
             sh2gfw_Set_DemoPointLight(n, pos, color, inner, outer);
         }
     }
     for (n = 0; n < D_01144530; i++, n++) {
         if (D_01144960[i].x0 != 0) {
             for (j = 0; j < 3; j++) {
-                pos[j] = D_01144C70[i].x0[j];
-                target[j] = D_01144C70[i].x10[j];
-                color[j] = D_01144C70[i].x30[j];
+                pos[j] = D_01144C70[i].position[j];
+                target[j] = D_01144C70[i].interest[j];
+                color[j] = D_01144C70[i].color[j];
             }
             vuSub(dir, target, pos);
             vuNormalize(dir, dir);
-            inner = D_01144C70[i].x40;
-            outer = D_01144C70[i].x44;
-            range = D_01144C70[i].x48;
+            inner = D_01144C70[i].falloff_0;
+            outer = D_01144C70[i].falloff_1;
+            range = D_01144C70[i].cone_0;
             pos[3] = 1.0f;
             dir[3] = 0.0f;
             sh2gfw_Set_SpotLight(dir, pos, color, 0, inner, outer, range);
@@ -144,8 +144,8 @@ void demoMainLoop(Demo *demo) {
     for (n = 0; n < D_01144528; i++, n++) {
         if (D_01144960[i].x0 != 0) {
             for (j = 0; j < 3; j++) {
-                pos[j] = D_01144C70[i].x0[j];
-                color[j] = D_01144C70[i].x30[j];
+                pos[j] = D_01144C70[i].position[j];
+                color[j] = D_01144C70[i].color[j];
             }
             vuZero(dir);
             vuSub(dir, dir, pos);

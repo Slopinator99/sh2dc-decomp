@@ -3,7 +3,7 @@
 #include "version.h"
 #include "vector_types.h"
 /* */
-typedef struct { f32 p[4], DecayParm_0, DecayParm_1, DecayParm_2, DecayParm_3; f32 q[4], d[4]; } SL; typedef struct { f32 p[4], DecayParm_0, DecayParm_1, DecayParm_2, DecayParm_3; f32 q[4]; } PL; typedef struct { s32 map_id_name; s8 parallelLNum, FakeSpotNum, FakePointNum, pointLNum, spotLNum; u8 pad[0xA7]; SL s[1]; } DE; typedef struct { s32 x0; } Lt; typedef struct { u8 p[0x40]; f32 a[8], b[8]; } Li;
+typedef struct { f32 p[4], DecayParm_0, DecayParm_1, DecayParm_2, DecayParm_3; f32 q[4], d[4]; } SL; typedef struct { f32 p[4], DecayParm_0, DecayParm_1, DecayParm_2, DecayParm_3; f32 q[4]; } PL; typedef struct { s32 map_id_name; s8 parallelLNum, FakeSpotNum, FakePointNum, pointLNum, spotLNum; u8 pad[0xA7]; SL s[1]; } DE; typedef struct { s32 map_id_name; } Lt; typedef struct { u8 p[0x40]; f32 a[8], b[8]; } Li;
 typedef struct { FloatVec4 d[3], c[3]; } Ls; extern Ls D_002D6BD0; extern f32 D_002D6C10[4], D_002D6C20[4], D_002D6C00[4]; extern s32 D_004C1050, D_004C1058; extern s32 D_004C1060; extern u8 D_0123626C;
 Lt *drawEnvGetCurrent(void); void LightDeleteAll(void); void sh2gfw_clear_LightChr(void); void sh2gfw_Propagate_JmsGunLight(void); void sh2gfw_Init_ShadowLight(void); void Init_FakeLightWork(void); void kari_sh2gde_getspotParams(void *, f32 *, f32 *); s32 sh2gfw_Get_NightOrDay(void); s32 Get_NowParallelNum(void); void sceVu0ScaleVector(f32 *, f32 *, f32); void LightSetParallel(s32, f32 *, f32 *); void drawEnvCopyLightVector(f32 *, s32); s32 sh2gfw_Check_DemoRefrectionHightLight(void); void LightSetReflection(s32, f32 *, f32 *); void sh2gfw_Get_DemoRefrectionHightLight(f32 *, f32 *); s32 BgIsOut(s32); Li *LightPointer(s32); void sh2gfw_Get_ParallelDemoLight(s32, f32 *, f32 *); DE *Get_NowDrawEnvData(void); void sh_Kari_LightSetSpot(s32, f32 *, f32 *, f32 *, f32 *); void sh_Set_DrawEnvLightData(s32, void *); void sh2gfw_Set_SpotLight(f32 *, f32 *, f32 *, f32, f32, f32, s32); void LightSetPoint(s32, f32 *, f32 *, f32, f32); void LightSetFakePoint(s32, f32 *, f32 *, f32, f32); void LightSetFakeSpot(s32, f32 *, f32 *, f32 *, f32, f32, f32, f32); f32 shCosF(f32); s32 sh2gfw_Check_DemoPointLight(void); s32 sh2gfw_Get_DemoPointLight(s32, f32 *, f32 *, f32 *); void LightUpdateInfoByScene(void);
 #define SC(o, a, k) sceVu0ScaleVector(o, a, k)
@@ -36,7 +36,7 @@ pl = drawEnvGetCurrent();
  for (i = 2; i <= 3; i++) { Li *l = LightPointer(i); sh2gfw_Get_ParallelDemoLight(i - 1, l->a, l->b); }
  lno = 5; ded = Get_NowDrawEnvData(); sld = ded->s; { f32 coltmp[4] __attribute__((aligned(16))); 
 #ifndef VERSION_2001
-if (pl->x0 >> 16 != 0x10) {
+if (pl->map_id_name >> 16 != 0x10) {
 #endif
   for (i = 0; i <= ded->spotLNum; i++) { SC(coltmp, sld->p, 1.0f); coltmp[3] = 1.0f; sh_Kari_LightSetSpot(lno, sld->q, sld->d, coltmp, &sld->DecayParm_0); sh_Set_DrawEnvLightData(lno++, sld++); } 
 #ifndef VERSION_2001

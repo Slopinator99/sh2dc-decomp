@@ -7,10 +7,10 @@
 typedef struct {
     short id;       /* 0x00 */
     short kind;     /* 0x02 */
-    int x04;        /* 0x04 */
-    int x08;        /* 0x08 */
-    int x0C;        /* 0x0C */
-    int x10;        /* 0x10 */
+    int james_anim;        /* 0x04 */
+    int weapon_model;        /* 0x08 */
+    int weapon_model_r;        /* 0x0C */
+    int shadow_model;        /* 0x10 */
 } WeaponTbl;
 extern WeaponTbl D_00375F10[];
 extern WeaponTbl D_00375E40[];
@@ -37,15 +37,15 @@ void CharaDataLoadWeapon(void) {
         }
         req[0].category = 2;
         req[0].kind = 0x10E;
-        req[0].animation.file = (union fsFileIndex *)(D_00375F10[i].x04);
+        req[0].animation.file = (union fsFileIndex *)(D_00375F10[i].james_anim);
         req[1].category = 3;
         req[1].kind = D_00375F10[i].kind;
-        req[1].model.file = (union fsFileIndex *)(D_00375F10[i].x08);
-        req[1].shadow.file = (union fsFileIndex *)(D_00375F10[i].x10);
+        req[1].model.file = (union fsFileIndex *)(D_00375F10[i].weapon_model);
+        req[1].shadow.file = (union fsFileIndex *)(D_00375F10[i].shadow_model);
         if ((D_01101BA4 >> 4) & 1) {
             req[2].category = 4;
             req[2].kind = D_00375F10[i].kind + 0x20;
-            req[2].model.file = (union fsFileIndex *)(D_00375F10[i].x0C);
+            req[2].model.file = (union fsFileIndex *)(D_00375F10[i].weapon_model_r);
             CharaDataLoadExec(req, 3, 0);
         } else {
             CharaDataLoadExec(req, 2, 0);
@@ -68,23 +68,23 @@ void CharaDataLoadWeapon(void) {
         } else {
             req[0].kind = 0x100;
         }
-        req[0].animation.file = (union fsFileIndex *)(D_00375E40[i].x04);
+        req[0].animation.file = (union fsFileIndex *)(D_00375E40[i].james_anim);
         req[1].category = 3;
         req[1].kind = D_00375E40[i].kind;
-        req[1].model.file = (union fsFileIndex *)(D_00375E40[i].x08);
-        req[1].shadow.file = (union fsFileIndex *)(D_00375E40[i].x10);
+        req[1].model.file = (union fsFileIndex *)(D_00375E40[i].weapon_model);
+        req[1].shadow.file = (union fsFileIndex *)(D_00375E40[i].shadow_model);
         if ((D_01101BA4 >> 4) & 1) {
             req[2].category = 4;
 #ifdef VERSION_2001
             req[2].kind = D_00375E40[i].kind + 0x20;
-            req[2].model.file = (union fsFileIndex *)(D_00375E40[i].x0C);
+            req[2].model.file = (union fsFileIndex *)(D_00375E40[i].weapon_model_r);
 #else
             if (D_0123626C == 0) {
                 req[2].kind = D_00375E40[i].kind + 0x20;
-                req[2].model.file = (union fsFileIndex *)(D_00375E40[i].x0C);
+                req[2].model.file = (union fsFileIndex *)(D_00375E40[i].weapon_model_r);
             } else {
                 req[2].kind = D_00375F10[i].kind + 0x20;
-                req[2].model.file = (union fsFileIndex *)(D_00375F10[i].x0C);
+                req[2].model.file = (union fsFileIndex *)(D_00375F10[i].weapon_model_r);
             }
 #endif
             CharaDataLoadExec(req, 3, 0);

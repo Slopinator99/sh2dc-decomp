@@ -10,7 +10,7 @@
 
 
 /* wall standing on a line from (x0, z0) to (x1, z1) */
-typedef struct { s16 wall1, y0, z0, obj2, y1, z1; } LineWall;
+typedef struct { s16 x0, y0, z0, x1, y1, z1; } LineWall;
 /* wall with four free corners */
 /* round obstacle */
 typedef struct { f32 x, y, z, r; } Pole;
@@ -123,10 +123,10 @@ void fogSetCollisionMain2(void) {
         line = (LineWall *)(data + 1);
         range = 100;
         for (i = 0; i < n; i++, line++) {
-            if (NEAR(line->wall1, line->z0) || NEAR(line->obj2, line->z1)) {
-                quad[0][0] = quad[2][0] = itof(line->wall1 - SHIFT_GRID);
+            if (NEAR(line->x0, line->z0) || NEAR(line->x1, line->z1)) {
+                quad[0][0] = quad[2][0] = itof(line->x0 - SHIFT_GRID);
                 quad[0][2] = quad[2][2] = itof(line->z0 + SHIFT_GRID);
-                quad[1][0] = quad[3][0] = itof(line->obj2 - SHIFT_GRID);
+                quad[1][0] = quad[3][0] = itof(line->x1 - SHIFT_GRID);
                 quad[1][2] = quad[3][2] = itof(line->z1 + SHIFT_GRID);
                 quad[0][1] = quad[1][1] = itof(line->y0);
                 quad[2][1] = quad[3][1] = itof(line->y1);

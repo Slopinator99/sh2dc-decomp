@@ -5,7 +5,7 @@
 #include "sh_vu_inline.h"
 #include "sub_character.h"
 
-typedef struct { s32 x0; s8 p4[0x12]; s16 x16; s32 x18; SubCharacter *x1C; f32 x20[4]; s8 p30[0x10]; f32 x40[4]; f32 x50[4]; f32 x60[4]; s8 p70[0x10]; f32 x80; f32 x84; f32 x88; f32 x8C; } Lit;
+typedef struct { s32 kind; s8 p4[0x12]; s16 fakekind; s32 inf_fac; SubCharacter *DrawEnv_LightData; f32 pos[4]; s8 p30[0x10]; f32 dir[4]; f32 vdir[4]; f32 color[4]; s8 p70[0x10]; f32 f_a; f32 f_b; f32 s_a; f32 s_b; } Lit;
 extern SubCharacter *D_0064FD94;
 extern s32 D_010F6CD0;
 Lit *LightPointer(void);
@@ -67,9 +67,9 @@ void lightUpdateFlatMatrix(void) {
     p = LightPointer();
     flat = 0;
     o = D_0064FD94;
-    subVector(dir, &o->pos.x, p->x20);
-    sceVu0Normalize(p->x40, dir);
-    if (p->x16 == 2) {
+    subVector(dir, &o->pos.x, p->pos);
+    sceVu0Normalize(p->dir, dir);
+    if (p->fakekind == 2) {
         vuSquareXYZ(sq, dir);
         if (sq[0] >= sq[1] || sq[2] >= sq[1]) {
             dir[1] = 0.0f;
@@ -80,18 +80,18 @@ void lightUpdateFlatMatrix(void) {
             flat = 1;
         }
     }
-    d = vuDist(&o->pos.x, p->x20);
-    d = clampMM(p->x84 + p->x80 * d, 0.0f, 1.0f);
-    switch (p->x16) {
+    d = vuDist(&o->pos.x, p->pos);
+    d = clampMM(p->f_b + p->f_a * d, 0.0f, 1.0f);
+    switch (p->fakekind) {
     case 1:
         {
-            SubCharacter *q = p->x1C;
+            SubCharacter *q = p->DrawEnv_LightData;
 
             vuCopy(col, (f32 *)&q->index);
         }
         break;
     case 2:
-        o = p->x1C;
+        o = p->DrawEnv_LightData;
         sceVu0CopyVector(v, &o->rot.x);
         if (flat) {
             v[2] = 0.0f;
@@ -100,7 +100,7 @@ void lightUpdateFlatMatrix(void) {
         }
         sceVu0Normalize(v, v);
         e = sceVu0InnerProduct(dir, v);
-        e = p->x8C + p->x88 * e;
+        e = p->s_b + p->s_a * e;
         d *= clampMM(e, 0.0f, 1.0f);
         vuCopy(col, (f32 *)&o->index);
         break;
@@ -109,11 +109,11 @@ void lightUpdateFlatMatrix(void) {
         break;
     }
     if (d <= 1e-5f) {
-        p->x0 = 0;
+        p->kind = 0;
     } else {
-        p->x0 = 1;
-        vuScale(p->x60, col, d);
+        p->kind = 1;
+        vuScale(p->color, col, d);
         sceVu0CopyMatrix(m, &D_010F6CD0);
-        applyMatrix(p->x50, m, p->x40);
+        applyMatrix(p->vdir, m, p->dir);
     }
 }

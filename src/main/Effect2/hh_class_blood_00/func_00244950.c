@@ -3,10 +3,10 @@
 /* Object_Initialize (src/Effect2/hh_class_blood_00.c, beta debug symbols) */
 typedef struct {
     char pad00[0x12];
-    unsigned char x12;   /* 0x12 */
-    unsigned char x13;   /* 0x13 */
+    unsigned char Vertex_Kind;   /* 0x12 */
+    unsigned char Scale_Kind;   /* 0x13 */
     char pad14;
-    unsigned char x15;   /* 0x15 */
+    unsigned char Motion_Step;   /* 0x15 */
     char pad16[2];
     float time;          /* 0x18 */
     float rot;           /* 0x1C */
@@ -18,10 +18,10 @@ int Blood00_Object_Initialize(HH_Object *o) {
     float rad_omega;
     float rad;
 
-    o->x12 = rand() % 5;
-    o->x13 = rand() % 5;
+    o->Vertex_Kind = rand() % 5;
+    o->Scale_Kind = rand() % 5;
     o->time = 0.0f;
-    o->x15 = 0;
+    o->Motion_Step = 0;
     rad_omega = 0.017453292f * ((int)rand() % 360);
     if (!(rad_omega <= 0.0f)) {
         rad = fmodf(rad_omega, 6.2831855f);

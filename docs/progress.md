@@ -4060,3 +4060,16 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - Unions: only the member that the function works with was used (`pfog_` in the poison fog, `spray_` in the spray, `tmp_fix_` in the fixed camera,
   `tmp_cir_` in the circle camera). Where the code does not show which member is meant, the offset name stayed.
 - 2,996 unnamed fields are left in files, 441 in headers.
+
+## Names for struct fields: second pass, and corrections (2027-01-02)
+
+- The pass before this one put wrong names on six structs, found by an audit that lists every struct for which a second original type fits
+  nearly as well: `Fi` in `mcExtSaveData` (it is a `MC_FILEINFO`, not the play record), `LineWall` in the fog collision, `Rm` in `EventCheck`
+  (the start of `Stage_Data`), `Box` in the ambush check, and the slots in `setslot` and `func_00244770`. All are corrected, or back to offsets
+  where nothing supports a name. Matching cannot find this kind of error: names do not change the code.
+- `_EF_CARTDISCH_TASK` (the cartridge cases): the released game keeps the data 0x20 later than the beta, so earlier names taken by offset were
+  shifted. The code shows it: what was called `data_rot` is moved by the speed and tested against the floor, so it is `data_pos`.
+- Released layouts that differ from the beta and are settled by the code: `MC_FILEINFO` has two more words before `time`; `SHADOW_CHAR_MAN` has
+  `light_kind` at 0x0C, the light at 0x10 to 0x3F, the drop shadow matrix at 0x40, `raw_data` at 0x80 and `shape` at 0x84; the enemies' work area
+  (`EnLOCAL_WORK`) is the same with two more forbidden areas, so everything after them is 0x20 later.
+- 2,589 unnamed fields are left in files, 441 in headers.

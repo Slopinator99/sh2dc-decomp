@@ -3,9 +3,9 @@
 /* Per-room shadow mode parameters (placed by address before get_demo_frame, src/sh2shd/sh2shd_shadow_env.c) */
 typedef struct {
     short mode;         /* 0x00 */
-    float x4;           /* 0x04 */
-    float x8;           /* 0x08 */
-    float xC;           /* 0x0C */
+    float bias;           /* 0x04 */
+    float height_revision;           /* 0x08 */
+    float scale;           /* 0x0C */
 } ShadowMode;
 float get_demo_frame(void);          /* get_demo_frame */
 void sh2shd_bg_shadow_off(void);           /* sh2shd_bg_shadow_off */
@@ -17,9 +17,9 @@ void shadowGetModeByDemo(ShadowMode *out, int room) {
     float m[4][4];
 
     f = get_demo_frame();
-    out->x8 = 1500.0f;
-    out->x4 = 200.0f;
-    out->xC = 1.0f;
+    out->height_revision = 1500.0f;
+    out->bias = 200.0f;
+    out->scale = 1.0f;
     out->mode = -1;
     switch (room) {
     case 9:
@@ -30,15 +30,15 @@ void shadowGetModeByDemo(ShadowMode *out, int room) {
         break;
     case 0xB:
         out->mode = 2;
-        out->x8 = 1500.0f;
-        out->x4 = 1000.0f;
-        out->xC = 10.0f;
+        out->height_revision = 1500.0f;
+        out->bias = 1000.0f;
+        out->scale = 10.0f;
         break;
     case 0xE:
         out->mode = 3;
-        out->x8 = 1800.0f;
-        out->x4 = 500.0f;
-        out->xC = 10.0f;
+        out->height_revision = 1800.0f;
+        out->bias = 500.0f;
+        out->scale = 10.0f;
         break;
     case 0x10:
         out->mode = 9;
@@ -56,16 +56,16 @@ void shadowGetModeByDemo(ShadowMode *out, int room) {
     case 0x2F:
         if (!(f < 498.0f) && f <= 559.0f) {
             out->mode = 8;
-            out->x8 = 500.0f;
-            out->xC = 1.0f;
-            out->x4 = 700.0f;
+            out->height_revision = 500.0f;
+            out->scale = 1.0f;
+            out->bias = 700.0f;
         }
         break;
     case 0x31:
     case 0x32:
-        out->x8 = 1500.0f;
-        out->x4 = 200.0f;
-        out->xC = 1.0f;
+        out->height_revision = 1500.0f;
+        out->bias = 200.0f;
+        out->scale = 1.0f;
         out->mode = -1;
         break;
     case 0x3F:

@@ -20,9 +20,9 @@ typedef struct {
     /* 0x06 */ s16 id;
     s8 p08[0x2];
     /* 0x0A */ s16 x0A;
-    /* 0x0C */ s16 x0C;
+    /* 0x0C */ s16 light_kind;
     s8 p0E[0x72];
-    /* 0x80 */ s32 x80;
+    /* 0x80 */ s32 raw_data;
 } ShadowCharSlot;
 typedef struct {
     s8 p00[0x80];
@@ -45,7 +45,7 @@ void make_chara_reftag_pool_and_kick_packet_for_self(void) {
             if ((temp_a2 != NULL) && (temp_a2->x0A == 1)) {
                 temp_a0 = temp_a2->kind;
                 if ((temp_a0 >= 0x100) && (temp_a0 < 0x104)) {
-                    temp_v1 = temp_a2->x0C;
+                    temp_v1 = temp_a2->light_kind;
                     switch (temp_v1) {
                     case 1:
                         break;
@@ -59,8 +59,8 @@ void make_chara_reftag_pool_and_kick_packet_for_self(void) {
                     temp_a0_2 = (ShadowCharBuf *)*temp_s1;
                     shadowMakeRefTags(temp_a0_2, &D_0113684C, temp_a0_2->x80);
                     sh2shd_add_char_to_kick_packet(*temp_s1, &D_01136854);
-                } else if ((temp_a0 >= 0x800) && (temp_a0 < V2001(0x80B, 0x809)) && (D_01136620 == 1) && ((temp_a0_3 = temp_a2->x0C, (temp_a0_3 == 1)) || (temp_a0_3 == 3))) {
-                    shadowMakeRefTags(temp_a2, &D_0113684C, temp_a2->x80);
+                } else if ((temp_a0 >= 0x800) && (temp_a0 < V2001(0x80B, 0x809)) && (D_01136620 == 1) && ((temp_a0_3 = temp_a2->light_kind, (temp_a0_3 == 1)) || (temp_a0_3 == 3))) {
+                    shadowMakeRefTags(temp_a2, &D_0113684C, temp_a2->raw_data);
                     sh2shd_add_char_to_kick_packet(*temp_s1, &D_01136854);
                 }
             }

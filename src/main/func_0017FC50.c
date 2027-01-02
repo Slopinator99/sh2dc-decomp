@@ -6,7 +6,7 @@
 #include "version.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef union { u32 w[4]; u64 d[2]; u128 q; } Q;
-typedef struct { s32 x0; s16 x4; s16 x6; s8 x8; } St;
+typedef struct { s32 x0; s16 FO_timer; s16 Max_Timer; s8 TargetSec; } St;
 St *sh2gfw_Get_FilterCommandParams(void); f64 floor(f64); f64 ceil(f64); s32 sh2gfw_GetNowDispFBP(void *); extern u8 D_002D4AA0[]; extern u128 D_002D60D0;
 #define TAG(I_) p[I_].w[0] = 0x10000007; p[I_].w[1] = 0; p[I_].w[2] = 0; p[I_].w[3] = 0x50000007
 #define W4(I_, A_, B_, C_, D_) p[I_].w[0] = A_; p[I_].w[1] = B_; p[I_].w[2] = C_; p[I_].w[3] = D_
@@ -23,8 +23,8 @@ void filterDrawGrid(Q **pp, s32 mode) {
     st = sh2gfw_Get_FilterCommandParams();
     base = 0;
     p = *pp;
-    k = st->x8; if (k > 0) {
-        if (st->x4 % 2) a = (s32)floor(1280.0f / (30.0f * k));
+    k = st->TargetSec; if (k > 0) {
+        if (st->FO_timer % 2) a = (s32)floor(1280.0f / (30.0f * k));
         else a = (s32)ceil(1280.0f / (30.0f * k));
     } else a = 0x80;
     TAG(0);
@@ -55,5 +55,5 @@ void filterDrawGrid(Q **pp, s32 mode) {
     D2(n + 15, 0x60, 0x14);
     p[n + 16].q = 0; p[n + 16].w[0] = 0x60000000;
     *pp = &p[n + 17];
-    st->x4++;
+    st->FO_timer++;
 }

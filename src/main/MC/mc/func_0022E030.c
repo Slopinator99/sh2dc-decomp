@@ -76,13 +76,13 @@ void mcMakeDirDataSub(void) {
 }
 
 typedef struct {
-    unsigned char x0;
-    unsigned char x1;
-    unsigned char x2;
-    unsigned char x3;
-    unsigned char x4;
-    unsigned char x5;
-    unsigned short x6;
+    unsigned char dirid;
+    unsigned char fileid;
+    unsigned char scene;
+    unsigned char b_level;
+    unsigned char r_level;
+    unsigned char status;
+    unsigned short savecount;
     unsigned int w[V2001(4, 2)];
     unsigned int sum;   /* 0x18 */
 } McEnt;
@@ -142,11 +142,11 @@ int mcExtDirData(void) {
     }
     for (i = 0; i < 0xF; i++) {
         e = (McEnt *)&D_011F3300->dirdata.file[i];
-        if (e->x6 > 0) {
-            if (e->x5 & 0x80) {
+        if (e->savecount > 0) {
+            if (e->status & 0x80) {
                 continue;
             }
-            if (e->x1 != i || e->x3 > 4 || e->x4 > 3) {
+            if (e->fileid != i || e->b_level > 4 || e->r_level > 3) {
                 return 1;
             }
             sum = DIR_KEY0;
@@ -173,14 +173,14 @@ int mcExtDirData(void) {
 
 typedef struct {
     signed char header[0x1C];
-    unsigned int x1C;
+    unsigned int flag;
     unsigned int x20[0xAD];
-    unsigned int x2D4;
-    unsigned int x2D8;
-    unsigned int x2DC;
-    unsigned int x2E0;
+    unsigned int csum_0;
+    unsigned int csum_1;
+    unsigned int csum_2;
+    unsigned int csum_3;
     char pad2E4[0x3F8 - 0x2E4];
-    long long x3F8;
+    long long csum_all;
 } McSys;
 typedef struct {
     unsigned char dirid;
@@ -217,10 +217,10 @@ int mcCheckSystemData(void) {
         q++;
     }
     w = D_011F32D0;
-    if (w->x3F8 != s) {
+    if (w->csum_all != s) {
         return 1;
     }
-    key = w->x1C;
+    key = w->flag;
     if (key != 0 && key != 0x4E9C6817 && key != 0x60125A01) {
         return 1;
     }
@@ -228,7 +228,7 @@ int mcCheckSystemData(void) {
     sum = 0;
     x = 0xB0B8AE8C;
     shPushRandSeed(0x23D);
-    for (i = 0; i < (unsigned int)((char *)&D_011F32D0->x2D4 - (char *)D_011F32D0->x20) >> 2; i++) {
+    for (i = 0; i < (unsigned int)((char *)&D_011F32D0->csum_0 - (char *)D_011F32D0->x20) >> 2; i++) {
         v = *p;
         x ^= v;
         v ^= shRandI();
@@ -239,8 +239,8 @@ int mcCheckSystemData(void) {
         p++;
     }
     shPopRandSeed();
-    if (D_011F32D0->x2D4 != mcRot(sum - x, 0xF) || D_011F32D0->x2D8 != key + (sum * 0x23D + 0xB0B8AE8C) ||
-        D_011F32D0->x2DC != ((key * x) ^ mcRot((sum + 1) * 0x573, 7)) || D_011F32D0->x2E0 != x + D_011F32D0->x20[0xAC]) {
+    if (D_011F32D0->csum_0 != mcRot(sum - x, 0xF) || D_011F32D0->csum_1 != key + (sum * 0x23D + 0xB0B8AE8C) ||
+        D_011F32D0->csum_2 != ((key * x) ^ mcRot((sum + 1) * 0x573, 7)) || D_011F32D0->csum_3 != x + D_011F32D0->x20[0xAC]) {
         return 1;
     }
     for (i = 0; i < 0x1C; i++) {
@@ -280,20 +280,20 @@ int mcCheckSystemData(void) {
 }
 
 /* the directory seen as a list of save entries */
-typedef struct { signed char p0[4]; signed char x4; unsigned char x5; signed char p6[4]; unsigned short xA; signed char pC[8]; float x14; signed char p18[0x58]; float x70; unsigned char x74, x75; signed char p76[4]; unsigned char x7A; signed char p7B[V2001(0x19, 0x11)]; } McSave;
+typedef struct { signed char p0[4]; signed char clear_end_kind; unsigned char x5; signed char p6[4]; unsigned short savecount; signed char pC[8]; float time; signed char p18[0x58]; float total_time; unsigned char battle_level, riddle_level; signed char p76[4]; unsigned char auto_load; signed char p7B[V2001(0x19, 0x11)]; } McSave;
 typedef struct {
-    unsigned char x0, x1, x2, x3, x4, x5;
-    unsigned short x6;
+    unsigned char dirid, fileid, scene, b_level, r_level, status;
+    unsigned short savecount;
 #ifndef VERSION_2001
     unsigned int x8;
     int xC;
 #endif
-    float x10, x14;
-    unsigned int x18;
+    float time, total_time;
+    unsigned int csum;
 } McNew;
 typedef struct {
     signed char header[0x1C];
-    unsigned int x1C;
+    unsigned int flag;
     McNew dir[15];
     signed char p1C4[7];
     unsigned char x1CB;
@@ -340,7 +340,7 @@ void mcMakeDirData(signed char file, signed char no, signed char slot) {
     unsigned int v;
     unsigned long long t;
     w = &D_011F3350;
-    mark = MC->x1C;
+    mark = MC->flag;
     date = MC->x258;
     kind = MC->x1CB;
 
@@ -349,8 +349,8 @@ void mcMakeDirData(signed char file, signed char no, signed char slot) {
     func_002984B8(MC->header, D_00377720, 0x1C);
     e = MC->file[file];
     for (i = 0; i < num(MC, file); i++, e++) {
-        if (e->x0 == no && e->x6 > 0) {
-            p = (unsigned int *)&MC->dir[e->x1];
+        if (e->dirid == no && e->savecount > 0) {
+            p = (unsigned int *)&MC->dir[e->fileid];
             q = (unsigned int *)e;
             for (j = 0; j < V2001(7, 5); j++) {
                 *p++ = *q++;
@@ -358,20 +358,20 @@ void mcMakeDirData(signed char file, signed char no, signed char slot) {
         }
     }
     e = &MC->dir[slot];
-    e->x0 = no;
-    e->x1 = slot;
-    e->x2 = D_011F3334;
-    e->x3 = w->x74;
-    e->x4 = w->x75;
-    e->x5 = w->x4 & V2001(0x7F, 0x1F);
+    e->dirid = no;
+    e->fileid = slot;
+    e->scene = D_011F3334;
+    e->b_level = w->battle_level;
+    e->r_level = w->riddle_level;
+    e->status = w->clear_end_kind & V2001(0x7F, 0x1F);
 #ifndef VERSION_2001
     t = mcGetClock();
-    e->x8 = (t & 0xFFFFFFFF) | w->x7A;
+    e->x8 = (t & 0xFFFFFFFF) | w->auto_load;
     e->xC = t >> 32;
 #endif
-    e->x6 = w->xA;
-    e->x10 = w->x14;
-    e->x14 = w->x70 + w->x14;
+    e->savecount = w->savecount;
+    e->time = w->time;
+    e->total_time = w->total_time + w->time;
     p = (unsigned int *)e;
     sum = DIR_KEY0;
     for (j = 0; j < V2001(6, 4); j++) {
@@ -387,7 +387,7 @@ void mcMakeDirData(signed char file, signed char no, signed char slot) {
         func_002984B8(MC->p1C4, MC->old, 0x8C);
         MC->x1CB = 0xFE;
         MC->x258 = date;
-    } else if (*(unsigned char *)&w->x4 != 0) {
+    } else if (*(unsigned char *)&w->clear_end_kind != 0) {
         func_002984B8(MC->p1C4, w, 0x8C);
         MC->x1CB = 0xFE;
 #ifdef VERSION_PAL
@@ -400,7 +400,7 @@ void mcMakeDirData(signed char file, signed char no, signed char slot) {
 #endif
     }
 #else
-    if (*(unsigned char *)&w->x4 != 0) {
+    if (*(unsigned char *)&w->clear_end_kind != 0) {
         func_002984B8(MC->p1C4, w, V2001(0x94, 0x8C));
         MC->x1CB = 0xFE;
         MC->x258 = mcGetClock();
@@ -413,11 +413,11 @@ void mcMakeDirData(signed char file, signed char no, signed char slot) {
     MC->x354 = slot;
     D_011F3310 &= ~0x4000;
     if (mark != DIR_ID1) {
-        if (*(unsigned char *)&w->x4 & 0x10) {
-            MC->x1C = DIR_ID1;
+        if (*(unsigned char *)&w->clear_end_kind & 0x10) {
+            MC->flag = DIR_ID1;
             D_011F3310 |= 0x4000;
         } else if (w->x5 != 0) {
-            MC->x1C = DIR_ID0;
+            MC->flag = DIR_ID0;
         }
     }
     mcMakeDirDataSub();

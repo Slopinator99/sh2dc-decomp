@@ -4,8 +4,8 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
-typedef struct Sc { u16 x0, x2; s32 status; s8 p8[8]; s16 id; s8 p12[0xE]; f32 pos[4], rx, roty; s8 p38[0x6C]; f32 eye_y; s8 pA8[0x68]; f32 battle_pos[4], battle_vec[4]; u16 battle_id, battle_kind; s8 p134[4]; f32 battle_damage, battle_shock; s32 battle_atk_result; s8 p144[0x1C]; struct Sc *battle_target; s8 p164[0xCC]; f32 x230, x234; s8 p238[0x18]; f32 x250, x254; s8 p258[0x60]; Ai *x2B8; } Sc;
+typedef struct { u16 name, n; s16 speed, start, end; u8 uA; } Ai;
+typedef struct Sc { u16 x0, x2; s32 status; s8 p8[8]; s16 id; s8 p12[0xE]; f32 pos[4], rx, roty; s8 p38[0x6C]; f32 eye_y; s8 pA8[0x68]; f32 battle_pos[4], battle_vec[4]; u16 battle_id, battle_kind; s8 p134[4]; f32 battle_damage, battle_shock; s32 battle_atk_result; s8 p144[0x1C]; struct Sc *battle_target; s8 p164[0xCC]; f32 anime2_rot_neck_x, anime2_rot_neck_y; s8 p238[0x18]; f32 anime2_rot_body_neck_x, anime2_rot_body_neck_y; s8 p258[0x60]; Ai *anime_anim_b; } Sc;
 typedef struct { s32 enable, id, atr, xC; f32 pos[4], vec[4]; u16 kind, btlid; Sc *obj; } Res;
 typedef struct { s32 x0; f32 x4; s8 p8[0x1C]; } Wt; extern Wt D_003C1360[]; extern u16 D_003FFCC2; extern u8 D_003FFCAC, D_003FFC19, D_003FFAA8, D_003FFCB8; extern f32 D_004065A0;
 Res *clBattleGetResult(Sc *, Res *); void shBattleDamageRevise(f32 *, f32 *, Sc *, Res *); void sceVu0CopyVector(f32 *, f32 *); s32 PlayerChectGuardSuccess(void); void shBattleSetEffectDamage(Sc *, f32 *, f32 *, u8); void shBattleSetSoundDamage(Sc *, Res *);

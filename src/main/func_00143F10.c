@@ -7,9 +7,9 @@
 #include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
 /* DATA: 0x2D2E90 */
-typedef struct En_ { s8 b0; s8 p1[0xF]; s32 x10; s8 p14[0xC]; SubCharacter *x20; s8 p24[0x78]; f32 f9C; s8 pA0[0x10]; s32 xB0; s8 pB4[0x5C]; } En;
-typedef struct { s32 x0[4], x10, x14, x18, x1C; } P8; typedef struct { f32 x0, z0, x1, z1; } Rc; typedef struct { SubCharacter *x0; s32 x4; f32 f8, fC; } Sq;
-typedef struct { En e[32]; P8 p[8]; Rc r[4]; Sq q[8]; s32 x23C0, x23C4, x23C8, x23CC; En *x23D0; s8 p23D4[0x4C]; s32 x2420, x2424, x2428, x242C; } Wk; extern Wk D_00588F10; extern s8 *D_003FF780; extern u32 D_011377FC, D_01137C60; extern u8 D_01137C86;
+typedef struct En_ { s8 b0; s8 p1[0xF]; s32 flag; s8 p14[0xC]; SubCharacter *scp; s8 p24[0x78]; f32 f9C; s8 pA0[0x10]; s32 randseed; s8 pB4[0x5C]; } En;
+typedef struct { s32 pos[4], kind, type, time, dist; } P8; typedef struct { f32 x0, z0, x1, z1; } Rc; typedef struct { SubCharacter *scp; s32 num; f32 vol, time; } Sq;
+typedef struct { En e[32]; P8 p[8]; Rc r[4]; Sq q[8]; s32 CommunicationNum, ForbiddenNum, SoundQueueNum, Status; En *This; s8 p23D4[0x4C]; s32 Max3DSounds, ActiveEnemy, x2428, x242C; } Wk; extern Wk D_00588F10; extern s8 *D_003FF780; extern u32 D_011377FC, D_01137C60; extern u8 D_01137C86;
 void enSCUCtrlMain(En *); void enMKNCtrlMain(En *); void enTYUCtrlMain(En *); void enREDCtrlMain(En *); void enONICtrlMain(En *); void enNSECtrlMain(En *); void enIKECtrlMain(En *); void enPAPCtrlMain(En *); void enEDBCtrlMain(En *); void enARMCtrlMain222C20(En *); void enBOSCtrlMain(En *); void enNIKCtrlMain(En *); void enTY2CtrlMain(En *); void enTY3CtrlMain16DE10(En *); void enINSCtrlMain(En *);
 void enRoomForbiddenArea(void); s32 enCheckDarkOrBright(s8 *); s32 sh2gfw_Get_NightOrDay(void); s32 BgIsOut(s32); s32 enemyUpdatePlaceMode(void); void shPushRandSeed(s32); void shBattleGetResult(SubCharacter *); void enSetRadioVolume(En *); s32 shPopRandSeed(void); void enResetForbiddenArea(void); f32 shGetDT(void); void enSoundCall(s32, Vec4Xyzw *, f32);
 static inline f32 dist(register Vec4Xyzw *a, register Vec4Xyzw *b) {
@@ -82,17 +82,17 @@ void enemyMain(void) {
     n = 0;
     for (i = 0; i < 32; i++, e++) {
         if (e->b0 > 0 && e->b0 < 12) {
-            ds = dist((Vec4Xyzw *)(ShVec4 *)&e->x20->pos, pos);
+            ds = dist((Vec4Xyzw *)(ShVec4 *)&e->scp->pos, pos);
             e->f9C = ds;
             d[n] = ds;
             id[n] = i;
-            e->x10 &= ~0x1000;
+            e->flag &= ~0x1000;
             n++;
         }
     }
     m = n;
-    if (D_00588F10.x2420 < n) {
-        m = D_00588F10.x2420;
+    if (D_00588F10.Max3DSounds < n) {
+        m = D_00588F10.Max3DSounds;
     }
     for (i = 0; i < m; i++) {
         min = d[i];
@@ -103,24 +103,24 @@ void enemyMain(void) {
                 k = j;
             }
         }
-        D_00588F10.e[id[k]].x10 |= 0x1000;
+        D_00588F10.e[id[k]].flag |= 0x1000;
         d[k] = d[i];
         id[k] = i;
     }
     enRoomForbiddenArea();
     r = D_00588F10.r;
-    D_00588F10.x23CC &= ~1;
-    for (i = 0; i < D_00588F10.x23C4; i++, r++) {
+    D_00588F10.Status &= ~1;
+    for (i = 0; i < D_00588F10.ForbiddenNum; i++, r++) {
         if (pos->x >= r->x0 && pos->x <= r->x1 && pos->z >= r->z0 && pos->z <= r->z1) {
-            D_00588F10.x23CC |= 1;
+            D_00588F10.Status |= 1;
             break;
         }
     }
     D_00588F10.x242C = ((D_00588F10.x242C & 1) << 1) | isC();
     if (enCheckDarkOrBright(D_003FF780)) {
-        D_00588F10.x23CC |= 8;
+        D_00588F10.Status |= 8;
     } else {
-        D_00588F10.x23CC &= ~8;
+        D_00588F10.Status &= ~8;
     }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
     if (sh2gfw_Get_NightOrDay()) {
@@ -153,58 +153,58 @@ void enemyMain(void) {
         D_00588F10.x2428 = 0;
     }
     if (enemyUpdatePlaceMode()) {
-        D_00588F10.x23CC |= 8;
+        D_00588F10.Status |= 8;
         D_00588F10.x2428 = 2;
     }
 #endif
     e = D_00588F10.e;
     for (i = 0; i < 32; i++, e++) {
         if (e->b0 > 0 && e->b0 < 16) {
-            D_00588F10.x23D0 = e;
-            shPushRandSeed(e->xB0);
-            shBattleGetResult(e->x20);
+            D_00588F10.This = e;
+            shPushRandSeed(e->randseed);
+            shBattleGetResult(e->scp);
             tbl[e->b0 - 1](e);
             enSetRadioVolume(e);
-            e->x20->battle.id = 0;
-            e->xB0 = shPopRandSeed();
+            e->scp->battle.id = 0;
+            e->randseed = shPopRandSeed();
         }
     }
     enResetForbiddenArea();
-    if (D_00588F10.x23C0 != 0) {
+    if (D_00588F10.CommunicationNum != 0) {
         p = D_00588F10.p;
         for (i = 0; i < 8; i++, p++) {
-            if (p->x10 != 0 && p->x18 > 0) {
-                if (--p->x18 <= 0) {
-                    p->x10 = 0;
-                    D_00588F10.x23C0--;
+            if (p->kind != 0 && p->time > 0) {
+                if (--p->time <= 0) {
+                    p->kind = 0;
+                    D_00588F10.CommunicationNum--;
                 }
             }
         }
     }
-    if (D_00588F10.x23C8 != 0) {
-        for (i = 0; i < D_00588F10.x23C8; i++) {
+    if (D_00588F10.SoundQueueNum != 0) {
+        for (i = 0; i < D_00588F10.SoundQueueNum; i++) {
             q = &D_00588F10.q[i];
             fl = 0;
-            if (q->x0->kind == 0) {
+            if (q->scp->kind == 0) {
                 fl = 1;
             } else {
-                q->fC -= shGetDT();
-                if (q->fC <= 0.0f) {
-                    if (q->x4 == 0x4272 && q->x0->battle.hp <= 0.0f) {
-                        q->x4 = 0x4271;
+                q->time -= shGetDT();
+                if (q->time <= 0.0f) {
+                    if (q->num == 0x4272 && q->scp->battle.hp <= 0.0f) {
+                        q->num = 0x4271;
                     }
-                    { Vec4Xyzw *v = (Vec4Xyzw *)(ShVec4 *)&q->x0->pos; enSoundCall(q->x4, v, q->f8); }
+                    { Vec4Xyzw *v = (Vec4Xyzw *)(ShVec4 *)&q->scp->pos; enSoundCall(q->num, v, q->vol); }
                     fl = 1;
                 }
             }
             if (fl) {
-                if (i == --D_00588F10.x23C8) {
+                if (i == --D_00588F10.SoundQueueNum) {
                     break;
                 }
-                *q = D_00588F10.q[D_00588F10.x23C8];
+                *q = D_00588F10.q[D_00588F10.SoundQueueNum];
                 i--;
             }
         }
     }
-    D_00588F10.x23D0 = 0;
+    D_00588F10.This = 0;
 }

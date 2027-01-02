@@ -24,14 +24,14 @@ typedef struct {
 } BloodElem;
 typedef struct {
     int type;               /* 0x00 */
-    int x04;
-    int x08;
+    int hInstance;
+    int pResultHandle_Address;
     int pad0C;
     Vec4 pos;               /* 0x10 */
     Vec4 pad20;
     int pad30[2];
-    int x38;                /* 0x38 */
-    int x3C;                /* 0x3C */
+    int Option_Int_Value_0;                /* 0x38 */
+    int Option_Int_Value_1;                /* 0x3C */
 } ImpactDesc;
 void BloodPool00_Initialize(BloodObj *o, BloodElem *e);      /* Object_Initialize */
 unsigned int rand(void);                   /* rand */
@@ -91,11 +91,11 @@ unsigned int BloodPool00_Main(void *pBlock, BloodElem *pE) {
             sceVu0RotMatrixY(&m, &m, yaw);
             sceVu0TransMatrix(&m, &m, &pE->pos);
             sceVu0ApplyMatrix(&d.pos, &m, &v);
-            d.x04 = 0;
-            d.x08 = 0;
+            d.hInstance = 0;
+            d.pResultHandle_Address = 0;
             d.type = 12;
-            d.x38 = pE->x38;
-            d.x3C = 0;
+            d.Option_Int_Value_0 = pE->x38;
+            d.Option_Int_Value_1 = 0;
             HH_Effect_Object_Impact_Post(&d);
             o->count++;
             if (o->count >= 3) {
@@ -117,11 +117,11 @@ unsigned int BloodPool00_Main(void *pBlock, BloodElem *pE) {
             sceVu0RotMatrixY(&m, &m, yaw);
             sceVu0TransMatrix(&m, &m, &pE->pos);
             sceVu0ApplyMatrix(&d.pos, &m, &v);
-            d.x04 = 0;
-            d.x08 = 0;
+            d.hInstance = 0;
+            d.pResultHandle_Address = 0;
             d.type = 12;
-            d.x38 = pE->x38;
-            d.x3C = 1;
+            d.Option_Int_Value_0 = pE->x38;
+            d.Option_Int_Value_1 = 1;
             HH_Effect_Object_Impact_Post(&d);
             o->count++;
         }

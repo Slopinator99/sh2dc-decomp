@@ -111,7 +111,7 @@ Nothing of this is needed for a build; every version is byte-identical. Most use
 
 1. **Structs:** 1,155 files still have 1,883 structs of their own (from 3,535), most of them used by one file only. About 85 hand-written
    offsets are left in 39 game files and 29 in Sony's libraries. Code with numbered gotos is gone except for two functions.
-2. **Names:** About 3,437 struct fields are still called after their offset (`x50`): 2,996 in files, 441 in headers. 1,671 have a name since 2027-01-02, most of them the original one. 1,490 have a name since 2027-01-02, most of them the original one. 1,025 main functions have a name of ours that only says what the code seems to do. All were read against the
+2. **Names:** About 3,030 struct fields are still called after their offset (`x50`): 2,589 in files, 441 in headers. 2,078 have a name since 2027-01-02, most of them the original one. 1,671 have a name since 2027-01-02, most of them the original one. 1,490 have a name since 2027-01-02, most of them the original one. 1,025 main functions have a name of ours that only says what the code seems to do. All were read against the
    code once; replace them where an original turns up.
 3. **Data without a type:** 205 objects, 20 KB, 15 KB of it zeros; and the sizes of 436 open arrays.
 4. **Portable C** for the assembly (`docs/portable.md`): 120 functions and 60 vector helpers tested, and the blocks inside C files are done; left are the three near-matches and video decoding.

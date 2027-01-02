@@ -4,8 +4,8 @@
 #include "types.h"
 #include "sh2_types.h"
 
-typedef struct { s32 vifcode_0; s32 vifcode_1; } Chara;
-typedef struct { Chara *start_rgba_0; s32 start_rgba_1; s32 start_rgba_2; s32 start_rgba_3; } Slot;
+typedef struct { s32 x0; s32 x4; } Chara;
+typedef struct { Chara *x0; s32 x4; s32 x8; s32 xC; } Slot;
 
 extern s32 chkslot(s32 *found, Chara *chara);
 extern void olddel(Chara *chara, s32 slot);
@@ -32,23 +32,23 @@ void setslot(FilesBgBlock *req) {
         if (load[0] != 0) {
             slot = found[0] ? 1 : 0;
             olddel(chara[0], slot);
-            D_003A8274[slot].start_rgba_0 = chara[0];
-            D_003A8274[slot].start_rgba_2 = FcGetFileSize(chara[0]);
-            wrapPrintf("slot%d(%s) load start\n", slot, chara[0]->vifcode_1);
+            D_003A8274[slot].x0 = chara[0];
+            D_003A8274[slot].x8 = FcGetFileSize(chara[0]);
+            wrapPrintf("slot%d(%s) load start\n", slot, chara[0]->x4);
             if (BgCharaGetBlockSize(chara[0]) == 2) {
                 other = slot ? 0 : 1;
                 wrapPrintf("big block slot%d clear\n", other);
                 olddel(chara[0], other);
-                D_003A8274[other].start_rgba_0 = 0;
-                D_003A8274[other].start_rgba_2 = 0;
+                D_003A8274[other].x0 = 0;
+                D_003A8274[other].x8 = 0;
             }
         }
         if (load[1] != 0 && chara[0] != chara[1]) {
             slot = (found[0] != 0 || load[0] != 0) ? 1 : 0;
             olddel(chara[1], slot);
-            D_003A8274[slot].start_rgba_0 = chara[1];
-            D_003A8274[slot].start_rgba_2 = FcGetFileSize(chara[1]);
-            wrapPrintf("slot%d(%s) load start\n", slot, chara[1]->vifcode_1);
+            D_003A8274[slot].x0 = chara[1];
+            D_003A8274[slot].x8 = FcGetFileSize(chara[1]);
+            wrapPrintf("slot%d(%s) load start\n", slot, chara[1]->x4);
         }
     }
 }

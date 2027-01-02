@@ -4,7 +4,7 @@
 #include "vector_types.h"
 
 typedef struct { f32 m[4][4]; } M4 __attribute__((aligned(16)));
-typedef struct Sk { struct Sk *next; s32 type; s32 p8[2]; M4 m10; f32 pos[4]; M4 m60; f32 pos2[4]; FloatVec4A xB0; s8 pC0[0x20]; s8 xE0, xE1, xE2, xE3; s32 xE4; s8 pE8[8]; } Sk;
+typedef struct Sk { struct Sk *next; s32 type; s32 p8[2]; M4 m10; f32 pos[4]; M4 m60; f32 pos2[4]; FloatVec4A axis; s8 pC0[0x20]; s8 change, reserved, is_key, xE3; s32 untouchable; s8 pE8[8]; } Sk;
 f32 GetSF(u16 *); void sceVu0RotMatrix(M4 *, M4 *, FloatVec4A *); void sceVu0TransposeMatrix(M4 *, M4 *); extern M4 kt_unit_matrix;
 static inline f32 getf(u16 *p) {
     union { s32 i; f32 f; } u;
@@ -71,14 +71,14 @@ void *shExec(void *anime, Sk *stp, s32 inter, s32 *ret) {
         }
         type = flag & 0xF;
         flag >>= 4;
-        stp->xE2 = type & 8;
+        stp->is_key = type & 8;
         type &= ~8;
         if (type == 0) {
-            stp->xE0 = 0;
+            stp->change = 0;
         } else {
-            stp->xE0 = 1;
+            stp->change = 1;
             *ret = 1;
-            if (stp->xE4 != 0) {
+            if (stp->untouchable != 0) {
                 dummy.next = stp->next;
                 dummy.type = stp->type;
                 stp = &dummy;
@@ -171,10 +171,10 @@ void *shExec(void *anime, Sk *stp, s32 inter, s32 *ret) {
                 axis.v[2] = gets(sp + 2);
                 sp += 3;
                 itof15(&axis);
-                stp->xB0 = axis;
+                stp->axis = axis;
                 rot.v[0] = gets(sp);
                 itof12(&rot);
-                stp->xB0.v[3] = rot.v[0];
+                stp->axis.v[3] = rot.v[0];
                 sp += 2;
                 break;
             case 3:

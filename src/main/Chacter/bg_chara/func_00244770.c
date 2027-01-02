@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { s32 now_0, now_1; } Bg;
+typedef struct { s32 x0, x4; } Bg;
 extern s32 D_011F6570;
 extern s32 D_011F6550[], D_011F6560[];
 extern Bg *D_011F6558[], *D_011F6568[], *D_011F6578[];
@@ -18,7 +18,7 @@ void BgCharaMan(s32 cnt) {
             D_011F6560[i] = D_011F6550[i];
             p = D_011F6578[i];
             D_011F6558[i] = p;
-            D_011F6550[i] = p != 0 ? p->now_1 : 0;
+            D_011F6550[i] = p != 0 ? p->x4 : 0;
             if (D_011F6560[i] != D_011F6550[i]) {
                 if (D_011F6550[i] != 0) {
                     func_002446A0(D_011F6558[i], D_011F6550[i]);

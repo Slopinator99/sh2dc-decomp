@@ -5,7 +5,7 @@
 #pragma opt_propagation off
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { u16 unk0; s16 unk2; u32 unk4; s32 unk8; u16 unkC; } Dma;
+typedef struct { u16 DmaQwc; s16 DmaId; u32 Addr; s32 W; u16 VifQwc; } Dma;
 extern Dma *D_0064D804;
 extern u64 *D_0064D80C;
 extern u64 *D_0064D810;

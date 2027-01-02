@@ -3,18 +3,18 @@
 /* Object_Initialize (src/Effect2/hh_class_blood_splash_phenomenon_00.c, beta debug symbols) */
 typedef struct {
     char pad00[0x14];
-    int x14;            /* 0x14 */
-    float x18;          /* 0x18 */
-    float x1C;          /* 0x1C */
-    float x20;          /* 0x20 */
-    float x24;          /* 0x24 */
+    int Timer;            /* 0x14 */
+    float Beta;          /* 0x18 */
+    float Alpha;          /* 0x1C */
+    float Gamma;          /* 0x20 */
+    float Delta;          /* 0x24 */
     char pad28[8];
-    float x30;          /* 0x30 */
-    float x34;          /* 0x34 */
-    int x38;            /* 0x38 */
-    int x3C;            /* 0x3C */
-    short x40;          /* 0x40 */
-    short x42;          /* 0x42 */
+    float Lambda;          /* 0x30 */
+    float Verocity_0;          /* 0x34 */
+    int Next_Discharge_Time_0;            /* 0x38 */
+    int Next_Discharge_Time_1;            /* 0x3C */
+    short Post_Count_0;          /* 0x40 */
+    short Post_Count_1;          /* 0x42 */
 } SplashWork;
 typedef struct {
     char padA8[0xA8];
@@ -43,31 +43,31 @@ int BloodSplashPhenomenon00_Object_Initialize(SplashWork *w, SplashDesc *d) {
     float c;
     float tmp[4];
 
-    w->x14 = 0;
-    w->x38 = 0;
-    w->x3C = 0;
-    w->x40 = 0;
-    w->x42 = 0;
+    w->Timer = 0;
+    w->Next_Discharge_Time_0 = 0;
+    w->Next_Discharge_Time_1 = 0;
+    w->Post_Count_0 = 0;
+    w->Post_Count_1 = 0;
     dir = d->dir;
     len = HH_MathWrapper_Sqrtf(sceVu0InnerProduct(dir, dir));
-    w->x34 = len;
-    w->x18 = asinf(dir[1] / len);
-    t = 4.0f * w->x18;
+    w->Verocity_0 = len;
+    w->Beta = asinf(dir[1] / len);
+    t = 4.0f * w->Beta;
     t = 0.17453292f + t;
-    w->x1C = t;
+    w->Alpha = t;
     if (t < 0.0f) {
-        w->x1C = -t;
+        w->Alpha = -t;
     }
-    w->x20 = 0.95f * w->x18;
-    w->x24 = 0.39269909f;
+    w->Gamma = 0.95f * w->Beta;
+    w->Delta = 0.39269909f;
     sceVu0CopyVector(tmp, dir);
     tmp[1] = 0.0f;
     sceVu0Normalize(tmp, tmp);
     a = sceVu0InnerProduct(tmp, D_0039AA00);
     c = sceVu0InnerProduct(tmp, D_0039A9F0);
-    w->x30 = a;
+    w->Lambda = a;
     if (c < 1.5707964f) {
-        w->x30 = -w->x30;
+        w->Lambda = -w->Lambda;
     }
     d->x30 = d->src->xA8;
     return 1;

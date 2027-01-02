@@ -9,9 +9,9 @@ typedef struct {
     char pad00[0x10];
     float pos[4];       /* 0x10 */
     float dir[4];       /* 0x20 */
-    float x30;          /* 0x30 */
-    float x34;          /* 0x34 */
-    float x38;          /* 0x38 */
+    float light_param_0;          /* 0x30 */
+    float light_param_1;          /* 0x34 */
+    float light_param_2;          /* 0x38 */
 } ShadowLight;
 extern ShadowParam D_003A2650;
 extern float D_01144FB0;
@@ -51,9 +51,9 @@ void shadowGetParamRoomA(ShadowParam *out, ShadowLight *l, int room) {
         l->dir[2] = 0.0f;
         l->dir[0] = 0.0f;
         l->dir[1] = 1.0f;
-        l->x30 = 0.707f;
-        l->x34 = 0.707f;
-        l->x38 = 5000.0f;
+        l->light_param_0 = 0.707f;
+        l->light_param_1 = 0.707f;
+        l->light_param_2 = 5000.0f;
         break;
     case 0x27:
         out->range = 2500.0f;

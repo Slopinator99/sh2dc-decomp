@@ -15,7 +15,7 @@ float vcGetMinInRoadDist(void);
 extern s32 D_002E2BE0;
 
 typedef struct { s8 p0[0x60]; float v60[1]; s8 p64[0x4]; f32 cam_tgt_pos_2; s8 p6C[0x34]; float xA0[79]; f32 chara_eye_ang_y; s8 p1E0[0xA850]; s8 *cur_near_road_road_p; } Arg1;
-typedef struct { s8 p0[0x44]; s32 x44; s8 p48[0x4]; u8 x4C; } S2;
+typedef struct { s8 p0[0x44]; s32 flags; s8 p48[0x4]; u8 x4C; } S2;
 typedef struct { s8 p0[0x18]; f32 rd_min_hx; f32 rd_max_hx; f32 rd_min_hz; f32 rd_max_hz; s8 p28[0x28]; float v50[4]; s8 p60[0x30]; float v90[4]; } S3;
 typedef struct { f32 x; s8 p4[0x4]; f32 z; } Arg0;
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
@@ -47,7 +47,7 @@ void vcCamTgtMvVecIsFlipedFromCharaFront(Arg0 *arg0, Arg1 *arg1, f32 fparg0, u8 
         vuScaleXYZ(sp60, sp80, var_f21);
         vuAddXYZ(sp60, sp50, sp60);
         temp_v1 = (void *)(arg1->cur_near_road_road_p);
-        if (!(temp_v1->x44 & 0x80)) {
+        if (!(temp_v1->flags & 0x80)) {
             spAC = (void *)((int *)((s8 *)arg1 + 0xAA30));
         } else {
             {
