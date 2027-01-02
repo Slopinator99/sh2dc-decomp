@@ -1,23 +1,21 @@
 /* CFLAGS: -O1,p */
 /* shCharacterSetClusterAnimeWork (src/Chacter/m3_sc.c, beta debug symbols, exact) */
-#include "types.h"
 #include "sh2_types.h"
 
-s32 ClusterAnimeNew();
-s32 ClusterAnimeDelete();
-s32 Model3NClusters();
+shClusterAnime *ClusterAnimeNew(int, int);
+void ClusterAnimeDelete(shClusterAnime *);
+int Model3NClusters(void *);
 
-void shCharacterSetClusterAnimeWork(SubCharacterDisp *arg0, s32 arg1) {
-    shClusterAnime *temp_a0;
-    s32 temp_a0_2;
+void shCharacterSetClusterAnimeWork(SubCharacterDisp *scp, int arg1) {
+    shClusterAnime *cluster = scp->cluster_anime;
+    void *model;
 
-    temp_a0 = (shClusterAnime *)(*(s32 *)&arg0->cluster_anime);
-    if (temp_a0 != 0) {
-        ClusterAnimeDelete(temp_a0);
-        *(s32 *)&arg0->cluster_anime = 0;
+    if (cluster != 0) {
+        ClusterAnimeDelete(cluster);
+        scp->cluster_anime = 0;
     }
-    temp_a0_2 = *(s32 *)&arg0->models[0];
-    if (temp_a0_2 != 0) {
-        *(s32 *)&arg0->cluster_anime = ClusterAnimeNew(Model3NClusters(temp_a0_2), arg1);
+    model = scp->models[0];
+    if (model != 0) {
+        scp->cluster_anime = ClusterAnimeNew(Model3NClusters(model), arg1);
     }
 }

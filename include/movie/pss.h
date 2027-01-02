@@ -86,7 +86,7 @@ struct ViBuf {
 }; /* 0x60 */
 
 struct VideoDec_csc {
-    /* 0x00 */ unsigned int *micro[2][3];
+    /* 0x00 */ unsigned int *micro[3][2];
 }; /* 0x18 */
 
 struct VideoDec {

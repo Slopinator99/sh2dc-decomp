@@ -4,7 +4,7 @@
 void *memset(void *, int, unsigned int);
 
 unsigned int FreeInstance_Stack_Push(Object_InstanceTable_Infomeation *pInfo, Object_Instance *pInstance) {
-    memset(pInstance, 0, 0x60);
+    memset(pInstance, 0, sizeof(Object_Instance));
     if (pInfo->pFreeTable != 0) {
         pInstance->pNext = pInfo->pFreeTable;
         pInfo->pFreeTable->pPrev = pInstance;

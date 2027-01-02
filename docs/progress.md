@@ -3991,3 +3991,16 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - Left: `_Bfree` (002987E8) and `stageWaitSound` (001EDEB0). Each normal form tried gives other instructions.
 - `InstanceHierarchyTable_DesignateInstance_Initialize` calls `FreeInstance_Stack_Push` with one argument; the second is still in its register.
 - mwcc turns `x == 2 || x == 3` on a variable into a range check, but not when both sides are an expression such as `id >> 16`.
+
+## Hand-written offsets in game files (2027-01-02)
+
+- 152 offsets in 75 files went down to 86 in 39. Left are mostly packet code, integer zeros written into float fields, and single uses.
+- **Array sizes were swapped:** the beta's debug information lists the sizes of arrays with several dimensions in reverse, and the shared headers had copied
+  that. 25 fields corrected: `float skeleton_matrices[128][4][4]`, not `[4][4][128]`. The code that used `ImpactQueue_ElementOption.Vector` is adapted:
+  the flying blood and glass take their speed from `Vector[1][0..2]`.
+- **Effect manager:** the structs inside `Object_Group_Infomeation` are padded to 32 bytes in the retail versions (queue at 0x30, `Enable` at 0x50) and
+  `Object_Instance` has 0x60 bytes. The header had the unpadded sizes; the code of `hh_class_manager.c` shows the real ones.
+- Maria's and the boat's status fields are bytes in the retail versions and ints in the beta (`include/Chacter/m3_maria_types.h`).
+- `include/GFW/filter_types.h`: the state of the screen filters (fades, blur); names of ours.
+- hh_class_water_00/0024D9A0 keeps its offsets: with the real types one instruction in `Object_Draw` moves.
+

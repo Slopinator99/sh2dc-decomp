@@ -3,7 +3,7 @@
 #include "sub_character.h"
 
 void clCheckHitEyesOnlyFloor(_CL_VHIT_RESULT *, s32, f32 *, f32 *);
-extern s8 D_0058B2F0[];
+extern _CL_VHIT_RESULT D_0058B2F0;
 
 s32 enCheckFloor(register f32 *pos) {
     f32 a[4] __attribute__((aligned(16)));
@@ -13,7 +13,7 @@ s32 enCheckFloor(register f32 *pos) {
     register f32 *pb;
     s32 v;
 
-    w = (_CL_VHIT_RESULT *)D_0058B2F0;
+    w = &D_0058B2F0;
     pa = a;
     asm {
         lq t7, 0(pos)

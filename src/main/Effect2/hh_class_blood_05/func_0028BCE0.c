@@ -13,9 +13,9 @@ s32 Blood05_Initialize(HH_Object_Blood_05 *arg0, ImpactQueue_Element *arg1) {
     f32 k2 = 1.098901f;
 
     (*(int *)&arg0->Timer) = 0;
-    arg0->Verocity_0[0] = arg1->Option.Vector[2][0] * k1;
-    arg0->Verocity_0[1] = arg1->Option.Vector[2][1] * k2;
-    arg0->Verocity_0[2] = arg1->Option.Vector[3][0] * k1;
+    arg0->Verocity_0[0] = arg1->Option.Vector[1][0] * k1;
+    arg0->Verocity_0[1] = arg1->Option.Vector[1][1] * k2;
+    arg0->Verocity_0[2] = arg1->Option.Vector[1][2] * k1;
     arg0->Verocity_0[3] = 2450.0f * D_003A9C10 * k2;
     arg1->Option.Int_Value[1] = rand() & 7;
     return 0;

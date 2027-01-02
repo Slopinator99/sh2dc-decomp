@@ -1,7 +1,7 @@
 /* CFLAGS: -O1,p */
-#include "types.h"
+#include "GFW/filter_types.h"
 
-s8 *sh2gfw_Get_FilterCommandParams();
+FilterParams *sh2gfw_Get_FilterCommandParams(void);
 f32 shGetFPS();
 f64 fabs(f64);
 s32 fptosi(f32);
@@ -9,12 +9,12 @@ extern s32 D_0064F9B0;
 extern s32 D_0064F9BC;
 
 void sh2gfw_Set_FadeOutRetain_Red(f32 fparg0) {
-    s8 *p;
+    FilterParams *p;
 
     p = sh2gfw_Get_FilterCommandParams();
     D_0064F9B0 = 0x10;
     D_0064F9BC = D_0064F9B0;
-    p[9] = 4.27f * fabs(fparg0);
-    p[8] = fptosi(10.0f * fparg0);
-    *(s16 *)(p + 4) = 0;
+    p->x9 = 4.27f * fabs(fparg0);
+    p->x8 = fptosi(10.0f * fparg0);
+    p->count = 0;
 }

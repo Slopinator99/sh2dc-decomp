@@ -1,18 +1,20 @@
 /* sh2gfw_ChangeMask_ShadowFilter (src/shGs/sh2gfw_GS_NewLoopEnv.c, beta debug symbols, exact) */
-void sh2gfw_setREF_gsctl();
+#include "sh2_types.h"
 
-void sh2gfw_ChangeMask_ShadowFilter(char *a0, int a1, int a2) {
-    int v = *(int *)(a0 + 0xC) * 2;
+void sh2gfw_setREF_gsctl(void *);
 
-    switch (a1) {
+void sh2gfw_ChangeMask_ShadowFilter(shGsAllEnv *stdb, int mode, int pageno) {
+    int page = stdb->loop3 * 2;
+
+    switch (mode) {
     case 0:
-        sh2gfw_setREF_gsctl(a0 + (v + a2) * 192 + 0x11F0);
+        sh2gfw_setREF_gsctl(&stdb->StencilWork[page + pageno].gifad_normal);
         break;
     case 1:
-        sh2gfw_setREF_gsctl(a0 + (v + a2) * 192 + 0x1210);
+        sh2gfw_setREF_gsctl(&stdb->StencilWork[page + pageno].gifad_mskalpha);
         break;
     default:
-        sh2gfw_setREF_gsctl(a0 + (v + a2) * 192 + 0x1230);
+        sh2gfw_setREF_gsctl(&stdb->StencilWork[page + pageno].gifad_mskDalpha);
         break;
     }
 }

@@ -38,12 +38,12 @@ void *func_002984B8(void *, const void *, u32);
 void clSetCharaHitColumn(_CL_HITPOLY_COLUMN *a, _CL_HITPOLY_COLUMN *b, SubCharacter *chara, void *func) {
     VuVec move;
 
-    if (a->p[3][1] == 0.0f) {
+    if (a->p[1][3] == 0.0f) {
         HIT.xD0 = 0;
     } else {
         HIT.xD0 = 1;
     }
-    if (b->p[3][1] == 0.0f) {
+    if (b->p[1][3] == 0.0f) {
         HIT.xD2 = 0;
     } else {
         HIT.xD2 = 1;

@@ -806,7 +806,7 @@ struct FONT_DATA {
     /* 0x20A42 */ unsigned short sel_yd[4];
     /* 0x20A4A */ short sel_max;
     /* 0x20A4C */ short sel_now;
-    /* 0x20A4E */ unsigned short mes_v[64][10];
+    /* 0x20A4E */ unsigned short mes_v[10][64];
     /* 0x20F50 */ unsigned short *mes_str_now;
     /* 0x20F54 */ unsigned short *mes_str;
     /* 0x20F58 */ unsigned short *prl_str;
@@ -923,7 +923,7 @@ struct Flame_Initialize_Parameter {
 }; /* 0x60 */
 
 struct ImpactQueue_ElementOption {
-    /* 0x00 */ float Vector[4][2];
+    /* 0x00 */ float Vector[2][4];
     /* 0x20 */ float Float_Value[2];
     /* 0x28 */ int Int_Value[2];
 }; /* 0x30 */
@@ -942,7 +942,8 @@ struct ImpactQueue_Object {
     /* 0x08 */ unsigned int Length_Current;
     /* 0x0C */ unsigned int Length_Max;
     /* 0x10 */ struct ImpactQueue_Element *pElement;
-}; /* 0x14 */
+    int x14[3];
+}; /* 0x20 */
 
 struct Item {
     /* 0x00 */ unsigned int flag[2];
@@ -998,9 +999,9 @@ struct LightWork {
     /* 0x784 */ int n_valid_parallel_matrices;
     /* 0x788 */ int n_valid_extras;
     /* 0x78C */ int n_valid_shadows;
-    /* 0x790 */ float nlms[4][4][2];
-    /* 0x810 */ float vnlms[4][4][2];
-    /* 0x890 */ float lcms[4][4][2];
+    /* 0x790 */ float nlms[2][4][4];
+    /* 0x810 */ float vnlms[2][4][4];
+    /* 0x890 */ float lcms[2][4][4];
     /* 0x910 */ struct Light *valid_extras[6];
     /* 0x928 */ struct Light *valid_shadows[8];
     /* 0x948 */ float reflection_brightness;
@@ -1123,13 +1124,13 @@ struct TextPosParam {
 }; /* 0x8 */
 
 struct ModelCommonWork {
-    /* 0x00 */ float skeleton_matrices[4][4][128];
-    /* 0x2000 */ float envelope_matrices[4][4][256];
-    /* 0x6000 */ float cluster_nodes[4][2048];
+    /* 0x00 */ float skeleton_matrices[128][4][4];
+    /* 0x2000 */ float envelope_matrices[256][4][4];
+    /* 0x6000 */ float cluster_nodes[2048][4];
     /* 0xE000 */ float top_skeleton_matrix[4][4];
-    /* 0xE040 */ float vsp[4][2];
-    /* 0xE060 */ float vcp[4][2];
-    /* 0xE080 */ float vcp_gs[4][2];
+    /* 0xE040 */ float vsp[2][4];
+    /* 0xE060 */ float vcp[2][4];
+    /* 0xE080 */ float vcp_gs[2][4];
     /* 0xE0A0 */ TextPosParam text_pos_params[64];
     /* 0xE2A0 */ unsigned long long specular_mapping_tex0;
     /* 0xE2A8 */ unsigned long long latitude_mapping_tex0;
@@ -1187,15 +1188,16 @@ struct Object_InstanceTable_Infomeation {
     /* 0x08 */ unsigned int hInstance_History;
     /* 0x0C */ struct Object_Instance **pHierarchyTable;
     /* 0x10 */ struct Object_Instance *pFreeTable;
-}; /* 0x14 */
+    int x14[3];
+}; /* 0x20 */
 
 struct Object_Group_Infomeation {
     /* 0x00 */ Object_Class_Association_Infomeation Association_Info;
     /* 0x10 */ Object_InstanceTable_Infomeation InstanceTable_Info;
-    /* 0x24 */ ImpactQueue_Object Queue_Info;
-    /* 0x38 */ unsigned int Enable;
-    /* 0x3C */ unsigned int Step;
-}; /* 0x40 */
+    /* 0x30 */ ImpactQueue_Object Queue_Info;
+    /* 0x50 */ unsigned int Enable;
+    /* 0x54 */ unsigned int Step;
+}; /* 0x58 */
 
 struct Object_Instance {
     /* 0x00 */ ImpactQueue_Element Element;
@@ -1205,7 +1207,8 @@ struct Object_Instance {
     /* 0x4C */ float Timer;
     /* 0x50 */ struct Object_Instance *pPrev;
     /* 0x54 */ struct Object_Instance *pNext;
-}; /* 0x58 */
+    int x58[2];
+}; /* 0x60 */
 
 struct PAD_2D {
     /* 0x00 */ unsigned char pow;
@@ -1546,7 +1549,7 @@ struct SHADOW_MICRO_FRAME {
     /* 0x190 */ Q_WORDDATA alpha1;
     /* 0x1A0 */ Q_WORDDATA flags;
     /* 0x1B0 */ float y_unit[4];
-    /* 0x1C0 */ float dummy[4][3];
+    /* 0x1C0 */ float dummy[3][4];
     /* 0x1F0 */ float cam_pos[4];
     /* 0x200 */ float spot_cam_dir[4];
     /* 0x210 */ unsigned int *pKickAddr;
@@ -1826,7 +1829,7 @@ struct Wave_Element {
     /* 0x04 */ unsigned int Area;
     /* 0x08 */ unsigned int Attribute;
     /* 0x0C */ unsigned int Wave_Origin;
-    /* 0x10 */ unsigned int Post_History[2][4];
+    /* 0x10 */ unsigned int Post_History[4][2];
     /* 0x30 */ float Power;
     /* 0x34 */ unsigned int Impact_Grid_Index[2];
     /* 0x3C */ float Max_Distance0;
@@ -1884,7 +1887,7 @@ struct _CL_HITPOLY_COLUMN {
     /* 0x04 */ unsigned int weight;
     /* 0x08 */ unsigned int material;
     /* 0x0C */ int flg;
-    /* 0x10 */ float p[4][2];
+    /* 0x10 */ float p[2][4];
 }; /* 0x30 */
 
 struct _CL_CHARA_LIST {
@@ -3147,7 +3150,7 @@ struct sh2gfw_BLOCK_MAN_blk_LightData {
     /* 0x00 */ float light_vect[4][4];
     /* 0x40 */ float light_col[4][4];
     /* 0x80 */ float light_amb[4];
-    /* 0x90 */ float light_pam[4][2];
+    /* 0x90 */ float light_pam[2][4];
     /* 0xB0 */ Q_WORDDATA LightPos1;
     /* 0xC0 */ Q_WORDDATA VertexAmbient;
     /* 0xD0 */ Q_WORDDATA BaseVertexColor;
@@ -3167,13 +3170,13 @@ struct sh2gfw_BLOCK_MAN {
     /* 0x08 */ struct sh2gfw_BLOCKGLOBAL_HEAD *pBG_H;
     /* 0x0C */ struct sh2gfw_BLOCKLOCAL_HEAD *pBL_H;
     /* 0x10 */ struct sh2gfw_GSREGS_HEAD *pGSREGS_H[4];
-    /* 0x20 */ struct sh2gfw_GIFTAG_HEAD *pGIF_H[16][4];
-    /* 0x120 */ unsigned short idVU_tag[8][16][4];
+    /* 0x20 */ struct sh2gfw_GIFTAG_HEAD *pGIF_H[4][16];
+    /* 0x120 */ unsigned short idVU_tag[4][16][8];
     /* 0x520 */ struct sh2gfw_TEX_HEAD *pLTEX_H[4];
     /* 0x530 */ struct sh2gfw_CLUTS_HEAD *pLCLUT_H[4];
     /* 0x540 */ unsigned char gifnum[4];
-    /* 0x544 */ unsigned char vunum[16][4];
-    /* 0x584 */ unsigned char geom_amount[16][16][4];
+    /* 0x544 */ unsigned char vunum[4][16];
+    /* 0x584 */ unsigned char geom_amount[4][16][16];
     /* 0x984 */ short texnum;
     /* 0x986 */ short blockid;
     /* 0x988 */ int ObjCondition;
@@ -3422,12 +3425,12 @@ struct sh2gfw_TRANS_MAN {
     /* 0x18 */ unsigned int pad3;
     /* 0x1C */ unsigned int pad4;
     /* 0x20 */ unsigned char *trgehead[4];
-    /* 0x30 */ struct sh2gfw_GIFTAG_HEAD *pTR_global_GIF_H[16][4];
+    /* 0x30 */ struct sh2gfw_GIFTAG_HEAD *pTR_global_GIF_H[4][16];
     /* 0x130 */ struct sh2gfw_TEX_HEAD *p_GTexHead;
     /* 0x134 */ struct sh2gfw_CLUTS_HEAD *p_GClutHead;
     /* 0x138 */ struct sh2gfw_TexMAN *p_GTexMan;
     /* 0x13C */ unsigned char used_Ggifnum[4];
-    /* 0x140 */ struct sh2gfw_GIFTAG_HEAD *pTR_trans_GIF_H[16][4];
+    /* 0x140 */ struct sh2gfw_GIFTAG_HEAD *pTR_trans_GIF_H[4][16];
     /* 0x240 */ struct sh2gfw_TEX_HEAD *p_TRTexHead;
     /* 0x244 */ struct sh2gfw_CLUTS_HEAD *p_TRClutHead;
     /* 0x248 */ struct sh2gfw_TexMAN *p_TRTexMan;
@@ -4494,7 +4497,7 @@ struct shMariaWork {
     /* 0x30 */ ShVec4 pos;
     /* 0x40 */ ShVec4 rot;
     /* 0x50 */ float to_target;
-    /* 0x54 */ float tgt_pos[4][5];
+    /* 0x54 */ float tgt_pos[5][4];
     /* 0xA4 */ int tgt_pointer;
     /* 0xA8 */ int pushed_dir;
     /* 0xAC */ int main_status_now;

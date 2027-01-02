@@ -1,1 +1,6 @@
-unsigned short NFrames(char *a0) { return *(unsigned short *)(a0 + 0xC); }
+/* NFrames (src/Chacter_Draw/clani.c, beta debug symbols) */
+#include "Chacter_Draw/clani.h"
+
+unsigned int NFrames(Header *data) {
+    return data->n_frames;
+}

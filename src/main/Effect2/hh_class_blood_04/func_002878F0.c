@@ -23,9 +23,9 @@ s32 Blood04_Initialize(HH_Object_Blood_04 *arg0, ImpactQueue_Element *arg1) {
     temp_f3 = D_003A82E0 / (D_003A82D8 * D_003A82E8);
     temp_f2 = D_003A8300 * temp_f3;
     temp_f1 = D_003A82F0 * (3.0f * temp_f3);
-    arg0->Verocity_0[0] = arg1->Option.Vector[2][0] * temp_f2;
-    arg0->Verocity_0[1] = arg1->Option.Vector[2][1] * temp_f1;
-    arg0->Verocity_0[2] = arg1->Option.Vector[3][0] * temp_f2;
+    arg0->Verocity_0[0] = arg1->Option.Vector[1][0] * temp_f2;
+    arg0->Verocity_0[1] = arg1->Option.Vector[1][1] * temp_f1;
+    arg0->Verocity_0[2] = arg1->Option.Vector[1][2] * temp_f2;
     arg0->Verocity_0[3] = 2450.0f * D_003A82F8 * temp_f3;
     return 0;
 }

@@ -15,7 +15,7 @@ struct HH_Object_Water_00 {
     /* 0x14 */ float Timer;
     /* 0x18 */ unsigned int CurrentBuffer;
     /* 0x1C */ Wave_Element Wave_Info[4];
-    /* 0x16C */ float Grid_Y_Value[2304][2];
+    /* 0x16C */ float Grid_Y_Value[2][2304];
 }; /* 0x496C */
 
 #endif

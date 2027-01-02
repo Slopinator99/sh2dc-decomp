@@ -17,7 +17,7 @@ s32 rainSetTasks(s32 arg0, s32 arg1) {
         p = (_shTskTASK *)shTSKSetTask(&rainTask, 4);
         if (p != NULL) {
             p->exe.atr = 0xB;
-            (*(s32 *)&((_EF_EF_RAINDROP_TASK *)p)->data.p[0][7]) = arg1;
+            (*(s32 *)&((_EF_EF_RAINDROP_TASK *)p)->data.p[1][3]) = arg1;
             p->exe.mode = 0;
         } else {
             return 0;

@@ -13,7 +13,7 @@ typedef struct _EF_RAIN_LINE _EF_RAIN_LINE;
 struct _EF_RAINDROP_DATA {
     /* 0x00 */ int life;
     /* 0x04 */ int pad[2];
-    /* 0x0C */ float p[4][15];
+    /* 0x0C */ float p[15][4];
     int xFC;
     /* 0x100 */ float v[4][4];
 }; /* 0x140 */
@@ -27,7 +27,7 @@ struct _EF_EF_RAINDROP_TASK {
 }; /* 0x1D0 */
 
 struct _EF_RAIN_LINE {
-    /* 0x00 */ float v[4][2];
+    /* 0x00 */ float v[2][4];
     /* 0x20 */ unsigned char rgba[4];
 }; /* 0x24 */
 

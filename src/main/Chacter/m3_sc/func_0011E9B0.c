@@ -1,14 +1,16 @@
 /* shCharacterNeckAngleExec (src/Chacter/m3_sc.c, beta debug symbols, exact) */
-void shCharacterAnimePartsControl();
+#include "sh2_types.h"
 
-int shCharacterNeckAngleExec(char *a0) {
-    char *p = *(char **)a0;
+void shCharacterAnimePartsControl(shAnime3d *, shSkelton *, ShVec4 *);
 
-    while (p != 0) {
-        if (*(int *)(p + 0xE4) == 0) {
-            shCharacterAnimePartsControl(a0, p, a0 + 0x40);
+int shCharacterNeckAngleExec(shAnime3d *ap) {
+    shSkelton *sk = ap->top;
+
+    while (sk != 0) {
+        if (sk->untouchable == 0) {
+            shCharacterAnimePartsControl(ap, sk, &ap->rot_neck);
         }
-        p = *(char **)p;
+        sk = sk->next;
     }
     return 0;
 }

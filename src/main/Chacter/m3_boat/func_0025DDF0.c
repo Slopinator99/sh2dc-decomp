@@ -1,8 +1,12 @@
 /* bot_st_set (src/Chacter/m3_boat.c, beta debug symbols, exact) */
-#include "sub_character.h"
+/* In the retail versions the two states are bytes (ints in the beta's shBoatWork). */
+typedef struct {
+    int boat_p;
+    char status_now;
+    char status_prev;
+} BoatWork; /* partial */
 
-
-void bot_st_set(int a0, int a1) {
-    *(char *)(a1 + 5) = *(char *)&((shBattleInfo *)a1)->pos[1];
-    *(char *)&((shBattleInfo *)a1)->pos[1] = a0;
+void bot_st_set(int status, BoatWork *w) {
+    w->status_prev = w->status_now;
+    w->status_now = status;
 }

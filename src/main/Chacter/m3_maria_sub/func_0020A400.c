@@ -22,13 +22,7 @@ f32 shAtan2(f32 y, f32 x);
 
 extern s32 D_003FF8B4;
 extern s8 D_003FFCB7;
-typedef struct {
-    SubCharacter *p0;           /* 0x000 */
-    s8 pad0[0x354];
-    f32 dist;          /* 0x358 (D_011C1C58) */
-    s8 pad1[0x396 - 0x35C];
-    u8 run;            /* 0x396 (D_011C1C96) */
-} MariaWork;           /* partial: the fields this file reaches through the object */
+#include "Chacter/m3_maria_types.h"
 extern MariaWork pmaria_sub_status_flag;
 extern f32 D_011C1950;
 extern f32 D_011C1960;
@@ -125,11 +119,11 @@ void mar_main_close_to(void) {
         mar_sub_flg_check(2);
         return;
     }
-    if (mar_sub_flg_on(0x80) && !(w->dist < 2000.0f)) {
+    if (mar_sub_flg_on(0x80) && !(w->dist_to_jms < 2000.0f)) {
         mar_sub_flg_check(7);
         return;
     }
-    if (mar_sub_flg_on(0x40) && (!(w->dist < 1000.0f) || D_011C1C93 == 0)) {
+    if (mar_sub_flg_on(0x40) && (!(w->dist_to_jms < 1000.0f) || D_011C1C93 == 0)) {
         mar_sub_flg_check(6);
         return;
     }
@@ -252,7 +246,7 @@ void mar_sub_tired(SubCharacter *p) {
     p->battle.hp = (t < 0.0f) ? 0.0f : ((t > p->battle.hp_max) ? p->battle.hp_max : t);
     p->battle.hp_rate = (100.0f * p->battle.hp) / p->battle.hp_max;
     MariaSpeedDownToStand(p);
-    if ((D_011C1C84 < (D_011C1C88 >> 1) && !(pmaria_sub_status_flag.p0->battle.hp_rate < 50.0f)) || !(D_011C1C58 < 1000.0f)) {
+    if ((D_011C1C84 < (D_011C1C88 >> 1) && !(pmaria_sub_status_flag.mar_p->battle.hp_rate < 50.0f)) || !(D_011C1C58 < 1000.0f)) {
         mar_flg_off(&D_011C1A3C, 0x10);
         mar_flg_on(&D_011C1A3C, 1);
     }
@@ -318,10 +312,10 @@ void mar_sub_run(SubCharacter *p) {
 
     mar_timer_set(1, p);
     D_011C1C84 += D_011C1D88;
-    if (!(pmaria_sub_status_flag.dist < 7000.0f)) {
+    if (!(pmaria_sub_status_flag.dist_to_jms < 7000.0f)) {
         pmaria_sub_status_flag.run = 1;
     }
-    if (pmaria_sub_status_flag.dist < 6000.0f) {
+    if (pmaria_sub_status_flag.dist_to_jms < 6000.0f) {
         pmaria_sub_status_flag.run = 0;
     }
     if (pmaria_sub_status_flag.run != 0) {

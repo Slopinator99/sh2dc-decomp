@@ -16,7 +16,7 @@ s32 EFCTSetRainDrop(s32 arg0) {
         p = (_shTskTASK *)shTSKSetTask(&rainDrawStep, 4);
         if (p != NULL) {
             p->exe.atr = 0xA;
-            (*(s32 *)&((_EF_EF_RAINDROP_TASK *)p)->data.p[0][7]) = 0;
+            (*(s32 *)&((_EF_EF_RAINDROP_TASK *)p)->data.p[1][3]) = 0;
             p->exe.mode = 0;
         } else {
             return 0;

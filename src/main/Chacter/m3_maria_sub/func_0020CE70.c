@@ -24,34 +24,34 @@ void MariaSetColumn_SetTarget(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, 
     f32 temp_f0_6;
 
     temp_v0 = shCharacterAnimeGetInfo(*pmaria_sub_status_flag);
-    atk->p[1][1] = 1.0f;
-    mov->p[1][1] = 1.0f;
+    atk->p[0][3] = 1.0f;
+    mov->p[0][3] = 1.0f;
     atk->p[0][0] = 0.0f;
-    mov->p[2][0] = 0.0f;
-    atk->p[1][0] = 0.0f;
-    mov->p[3][0] = 0.0f;
-    mov->p[3][1] = D_011C1BFC;
-    atk->p[3][1] = D_011C1C2C;
+    mov->p[1][0] = 0.0f;
+    atk->p[0][2] = 0.0f;
+    mov->p[1][2] = 0.0f;
+    mov->p[1][3] = D_011C1BFC;
+    atk->p[1][3] = D_011C1C2C;
     temp_f0 = ((SubCharacter *)*pmaria_sub_status_flag)->pos.x;
     atk->p[0][0] = temp_f0;
     mov->p[0][0] = temp_f0;
     temp_f0_2 = ((SubCharacter *)*pmaria_sub_status_flag)->pos.z;
-    atk->p[1][0] = temp_f0_2;
-    mov->p[1][0] = temp_f0_2;
+    atk->p[0][2] = temp_f0_2;
+    mov->p[0][2] = temp_f0_2;
     if (D_011C1C90 != 0) {
         temp_f0_3 = -50.0f + ((SubCharacter *)*pmaria_sub_status_flag)->pos.y;
         atk->p[0][1] = temp_f0_3;
         mov->p[0][1] = temp_f0_3;
         temp_f0_4 = -150.0f + ((SubCharacter *)*pmaria_sub_status_flag)->pos.y;
-        atk->p[2][1] = temp_f0_4;
-        mov->p[2][1] = temp_f0_4;
+        atk->p[1][1] = temp_f0_4;
+        mov->p[1][1] = temp_f0_4;
     } else {
         temp_f0_5 = -50.0f + ((SubCharacter *)*pmaria_sub_status_flag)->pos.y;
         atk->p[0][1] = temp_f0_5;
         mov->p[0][1] = temp_f0_5;
         temp_f0_6 = -800.0f + ((SubCharacter *)*pmaria_sub_status_flag)->pos.y;
-        atk->p[2][1] = temp_f0_6;
-        mov->p[2][1] = temp_f0_6;
+        atk->p[1][1] = temp_f0_6;
+        mov->p[1][1] = temp_f0_6;
     }
     *mov_z = 0.0f;
     *atk_z = 0.0f;
@@ -68,11 +68,11 @@ void MariaSetColumn_SetTarget(_CL_HITPOLY_COLUMN *mov, _CL_HITPOLY_COLUMN *atk, 
     }
     if (clPermitColumnExpansion() == 0) {
         if (D_011C1C95 == 1) {
-            atk->p[3][1] = 50.0f;
-            mov->p[3][1] = 50.0f;
+            atk->p[1][3] = 50.0f;
+            mov->p[1][3] = 50.0f;
             return;
         }
-        atk->p[3][1] = 150.0f;
-        mov->p[3][1] = 150.0f;
+        atk->p[1][3] = 150.0f;
+        mov->p[1][3] = 150.0f;
     }
 }

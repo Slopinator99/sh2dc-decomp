@@ -1,13 +1,14 @@
 /* effectClearBloodPools: a name of ours, the original name is not known */
-int Object_Group_InstanceTable_DesignateClassDescriptorAttach_Initialize();
-int HH_Effect_Object_Infomeation_Get();
+#include "sh2_types.h"
+
+Object_Group_Infomeation *HH_Effect_Object_Infomeation_Get(void);
+int Object_Group_InstanceTable_DesignateClassDescriptorAttach_Initialize(Object_Group_Infomeation *, unsigned int);
 
 void effectClearBloodPools(void) {
-    int r1;
-    
-    r1 = HH_Effect_Object_Infomeation_Get();
-    *(int *)(*(int *)(r1) + 92) = 1;
-    *(int *)(*(int *)(r1) + 188) = 1;
-    Object_Group_InstanceTable_DesignateClassDescriptorAttach_Initialize(r1, 5);
-    Object_Group_InstanceTable_DesignateClassDescriptorAttach_Initialize(r1, 11);
+    Object_Group_Infomeation *pInfo = HH_Effect_Object_Infomeation_Get();
+
+    pInfo->Association_Info.pClass_List[5].Disable = 1;
+    pInfo->Association_Info.pClass_List[11].Disable = 1;
+    Object_Group_InstanceTable_DesignateClassDescriptorAttach_Initialize(pInfo, 5);
+    Object_Group_InstanceTable_DesignateClassDescriptorAttach_Initialize(pInfo, 11);
 }

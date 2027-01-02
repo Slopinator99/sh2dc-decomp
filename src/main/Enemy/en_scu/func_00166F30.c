@@ -14,19 +14,10 @@ s32 enCheckDamage(En *); s32 enEDBCheckDamage(En *); s32 enGetMode(void); void e
 void enEDBSetAnime(En *, s32); void enEDBSetAnimeForce(En *, s32); s32 enEDBGetNearMeat(En *); s32 enEDBCheckArriveCorner(En *); s32 enEDBCheckMark(En *, s32); void enEDBSetMark(En *, s32); s32 enEDBCheckAttackStart(En *, f32); void enEDBGetSpeed(En *); void enEDBGetHoldSpeed(En *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(En *); void enEDBAddAfford(En *); f32 enCheckPath(En *, f32 *, f32 *); void enEDBAutoRecovery(En *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(En *);
 #define SPOS ((f32 *)((s32)dp->scp + 0x20))
 #define ST(a, s) dp->act = a; dp->sub = s;
-#define XDC (dp->pA0[0x3C])
-#define XE0 (*(s8 *)&dp->comm)
-#define XE1 (((s8 *)&dp->comm)[1])
-#define XE2 (((s8 *)&dp->comm)[2])
-#define XE3 (((s8 *)&dp->comm)[3])
-#define XE4 (dp->pE4[0])
-#define XA8 (*(s32 *)&dp->pA0[8])
 #define X40 ((f32 *)&dp->p2C[0x14])
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
-#define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->ry)
 void enFlagSetRotFloor(En *); void enResetDamage(En *); s32 enCheckSpray(En *); void enFlagSetLieDown(En *); s32 enCheckDeath(En *); void enSetBlur(); void enFlagResetMoved(En *); s32 enCheckAimedByHuman(En *); s32 enCheckInstantDeath(En *); void enemyCountKill(En *); void enAnimePause(En *); void enReduceHP(En *); void enSetHitBack(En *); s32 enCheckFinishedByHuman(En *); void enFlagResetRotFloor(En *); void enFlagResetLieDown(En *); void enFlagSetNoDamage(En *); void enFlagResetNoDamage(En *); void enAddHP(En *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
-#define X60 dp->x60
 #ifdef VERSION_2001
 static inline f32 dxz(register En *a, register void *b) {
     register f32 r;

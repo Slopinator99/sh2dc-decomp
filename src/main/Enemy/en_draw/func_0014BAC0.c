@@ -10,16 +10,7 @@ s32 enCheckDamage(EnLOCAL_DATA *); s32 enEDBCheckDamage(EnLOCAL_DATA *); s32 enG
 void enEDBSetAnime(EnLOCAL_DATA *, s32); void enEDBSetAnimeForce(EnLOCAL_DATA *, s32); s32 enEDBGetNearMeat(EnLOCAL_DATA *); s32 enEDBCheckArriveCorner(EnLOCAL_DATA *); s32 enEDBCheckMark(EnLOCAL_DATA *, s32); void enEDBSetMark(EnLOCAL_DATA *, s32); s32 enEDBCheckAttackStart(EnLOCAL_DATA *, f32); void enEDBGetSpeed(EnLOCAL_DATA *); void enEDBGetHoldSpeed(EnLOCAL_DATA *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(EnLOCAL_DATA *); void enEDBAddAfford(EnLOCAL_DATA *); f32 enCheckPath(EnLOCAL_DATA *, f32 *, f32 *); void enEDBAutoRecovery(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(EnLOCAL_DATA *);
 #define SPOS ((f32 *)((s32)dp->scp + 0x20))
 #define ST(a, s) dp->act = a; dp->sub = s;
-#define XDC (dp->pA0[0x3C])
-#define XE0 (*(s8 *)&dp->comm)
-#define XE1 (((s8 *)&dp->comm)[1])
-#define XE2 (((s8 *)&dp->comm)[2])
-#define XE3 (((s8 *)&dp->comm)[3])
-#define XE4 (dp->pE4[0])
-#define XA8 (*(s32 *)&dp->pA0[8])
-#define X40 ((f32 *)&dp->p2C[0x14])
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
-#define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->ry)
 static inline f32 absf(register f32 x) {
     asm { abs.s x, x }
     return x;

@@ -9,9 +9,8 @@ unsigned int InstanceCreateSuppressEnvironment_Initialize();
 void HH_DBG_Wrapper_T0_COUNT_Get();
 void HH_DBG_Wrapper_T0_COUNT_Delta();
 
-typedef struct { char pad[0x50]; u32 Enable; u32 Step; } OGI;
 
-u32 Object_Group_Manager(OGI *pInfo) {
+u32 Object_Group_Manager(Object_Group_Infomeation *pInfo) {
     u32 result = 0;
 
     if (pInfo != NULL) {
