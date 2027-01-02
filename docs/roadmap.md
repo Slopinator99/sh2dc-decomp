@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2027-01-01. Scope: every PS2 release of Silent Hill 2 from one shared source. No port work now.
+Updated 2027-01-02. Scope: every PS2 release of Silent Hill 2 from one shared source. No port work now.
 
 **Provide your own:** the project never ships game data, only the means to use what you own. That holds for anything
 built on top as well: a tool may read or convert files from a user's own disc, and a fix is shipped as a patch, never
@@ -13,10 +13,12 @@ as a patched game file.
 | Code matches the original, all seven versions | done |
 | Code written in C | 5,759 of 6,166 functions (93.4%); 97.8% of the code bytes (USA v2.01) |
 | Assembly in the original too, reason recorded | 403 functions (343 main, 60 overlay padding) |
-| Still open | 4 functions |
-| Functions with their original name (main) | 3,391 of 5,448 (62.2%) |
-| Data in source | 0%, in every version |
-| Files that still use raw offsets (`M2C_FIELD`) | 1,811 of about 6,000 |
+| Still open | 4 functions, near-matches |
+| Data | every byte from source (35%) or extracted from the user's files (65%), all seven versions |
+| Functions with a name (main) | all: 4,141 original or library names, 1,229 of ours, the rest `func_<address>` in the code where the compiler needs it |
+| Files that still use raw offsets (`M2C_FIELD`) | 0 |
+
+The README and `progress-report.md` have the exact, current numbers.
 
 ## Stage 1: finish the C code (done, except four near-matches)
 
@@ -45,7 +47,7 @@ The share of C stays below 100%, because part of the original was never C.
 
 ## Stage 2: data in source (done; types of 33 KB and some sizes stay open)
 
-The biggest open piece. Code is proven byte by byte; strings, tables and variables still come from the original files.
+Strings, tables and variables come from the source and are compared with the original like the code.
 
 1. **Check first:** a build step that links data from source and compares it with the original, per section and per version.
 2. **Pilot:** one source file with a few strings and tables, proven in all seven versions. It shows what the rest costs.
@@ -72,7 +74,7 @@ are extracted from the user's own files at build time.
 
 Done when every data byte comes from source or from a listed extraction, in every version.
 
-## Stage 3: readable source
+## Stage 3: readable source (goal reached; leftovers below)
 
 Can run next to stage 2, because typing a table usually settles its struct.
 
@@ -92,149 +94,43 @@ Done when no file needs `M2C_FIELD` and every function has an original name, or 
 Reached on 2027-01-02. Not part of that goal and still open: about 40 files with hand-written offsets, 143 files with a struct
 of their own (`Unk...`), about 180 files where the beta's type does not fit, and the data without a type (see stage 2).
 
-## Stage 4: complete and verifiable
+## Stage 4: complete and verifiable (done)
 
-1. Build all versions from a clean checkout with only the discs, following the README word for word.
-2. Confirm in the files that *Born From a Wish* is in both owned versions. Best lead: six `GX/X*` overlays that the 2001 discs do not have.
-3. Bring the helper scripts that are still outside the repository under version control (see the warning in `HANDOFF.md`).
-4. Bring `HANDOFF.md`, the README and this page to the final state.
+1. All seven versions build from a clean clone with only the files of the discs, following the README word for word. Two missing steps
+   were found and fixed.
+2. *Born From a Wish* is confirmed in the files of both owned versions: the title picture names it, and its areas, text, demos and sounds
+   are there (end of `progress.md`).
+3. The helper scripts that are still useful are in `tools/`. The rest were for one use.
+4. `HANDOFF.md`, `START-HERE.md`, the README and this page describe the state of today.
+
+## What is left
+
+Nothing of this is needed for a build; every version is byte-identical. Most useful first:
+
+1. **Structs:** 143 files have a struct of their own (`Unk<address>`), about 40 write offsets by hand, and about 180 keep a local type because the
+   beta's does not fit.
+2. **Names:** 1,230 main functions have a name of ours that only says what the code seems to do. Check them, and replace them where an original turns up.
+3. **Data without a type:** 417 objects, 26 KB, 21 KB of it zeros; and the sizes of 436 open arrays.
+4. **Four near-matches:** 00101440, 001A06D0, 001551B0 and 00153FC0 (`src/nonmatching/`), only register numbers differ.
+5. **File formats** in `docs/`: archives, models, messages, as far as the code shows them.
 
 ## Rules for every step
 
 - All seven versions stay byte-identical; the full check runs before every commit.
 - Near-matches are reported as near-matches. C code, matching and data are three separate numbers.
 
-## Open decisions (for the user)
+## Open decision (for the user)
 
-- Is library code that is really assembly accepted as final, and counted separately? (Assumed above.)
-- Does data come before readable names, or the other way round? (Assumed: data first.)
-- Whether and when a port starts, after stage 4 or earlier.
+- Whether and when a port starts. Nothing is being done for one now.
 
 ---
 
-# Older plan: from matching decomp to PC port
+# If a port comes: the phases
 
-Kept for the port phases. Its status numbers and phase 1 are from November 2026 and out of date.
-
-Status at 2026-11-08:
-
-- **Main executable:** 2,855 of 5,448 functions match (52.4%). The large
-  functions are still open.
-- **Overlays:** 283 of 718 functions match (39.4%).
-- **Checks:** every match is verified by linking. The main segment and all 60 overlays rebuild byte-identical.
-
-The rule that governs everything: the matching build is the reference and never gets modified for the port.
-The port is a second build of the same C, with differences isolated behind `#ifdef` or a platform layer.
-
-## Phase 0: tooling to scale (done)
-
-- [x] Link step for the main segment (`make link`) and the overlays (`tools/link_overlay.py --all`), byte-identical.
-- [x] Switch jump tables: the object's rodata is placed at the original table (tools/link.py).
-- [x] Progress reports: `make report` (`docs/progress-report.md`) and `tools/areas.py` (by milestone, below).
-- [x] Near-miss pool (`src/nonmatching`) with triage (`tools/triage.py`) and automatic passes: decomp-permuter
-      (`perm_batch.py`), rewrites (`passthru`, `narrow`, `q128`, `caseorder`, `flag_sweep`), sibling copies (`dedupe.py`).
-- [x] Real names, original source files, types and globals from the beta debug symbols (`config/ntsc-u/symbol_names.txt`);
-      matched C is filed by original source file (`src/main/<dir>/<file>/`).
-- [ ] C-defined data: strings, `.data` and `.sdata` still come from asm. Needed before the port can drop the asm.
-- [ ] PAL Director's Cut splat config as a cross-reference.
-
-## Phase 1: decompile, in port order
-
-Matching is aimed at what the port needs first, not at the cheapest functions. Milestones follow the original source
-directories (from the beta symbols). Live numbers: `python tools/areas.py --md`.
-
-| Milestone | Functions | Code | Share of main | Matched (functions) | Matched (code) |
-|---|---:|---:|---:|---:|---:|
-| M1 boot and main loop | 386 | 54 KB | 3.1% | 90.9% | 70.4% |
-| M2 files, input, save, sound | 239 | 62 KB | 3.5% | 61.9% | 25.8% |
-| M3 graphics framework | 536 | 140 KB | 7.9% | 49.6% | 15.1% |
-| M4 gameplay | 1570 | 619 KB | 34.9% | 53.1% | 28.8% |
-| M5 effects and presentation | 873 | 287 KB | 16.2% | 41.0% | 14.9% |
-| M6 SDK and libraries (port replaces) | 1170 | 278 KB | 15.7% | 40.7% | 7.8% |
-| Unmapped (no source file known) | 660 | 331 KB | 18.7% | 52.4% | 19.6% |
-
-Directories per milestone (as in `tools/areas.py`):
-
-- **M1:** `main`, `sh2_init`, `sh2gfw_all_sysinit`, `sh2gfw_drawloop_main`, `taskman`, `Heap`, `SH2_common`,
-  `Multi_thr`, `lib`.
-- **M2:** `FilesList`, `LoadBg`, `MC`, `DS_Pad`, `sound`.
-- **M3:** `GFW`, `shGs`, `sh2shd`, `Chacter_Draw`.
-- **M4:** `Chacter`, `Enemy`, `Collision`, `view`, `Event`, `Item`, `pause`, `select`, `logo`, `DBG`.
-- **M5:** `Effect`, `Effect2`, `Fog`, `Lens`, `Font`, `movie`.
-
-The milestones say what the port needs. They no longer set the order of work: going directory by directory left
-each round paying for one-off investigation. The order is now by recipe (see "Work order" below), with the
-milestones as the tie-breaker:
-
-1. **M1 + M2 to 100%** (116 KB). They are the skeleton a port boots on: init, task manager, heap, threads, file
-   loading, pad, memory card, sound. What is left is mostly large functions; they are worked in parallel with the
-   recipe passes, not ahead of them.
-2. **M3 graphics framework.** It is what the renderer replacement plugs into, so its interfaces must be understood
-   even where the GS/VU code itself gets replaced.
-3. **M4 gameplay**, the largest block. It is portable logic and must be decompiled faithfully.
-4. **M5 effects** and the overlays (per-area code in `gx/gy/gz`). The overlays move earlier: they share the main
-   executable's compiler, conventions and many near-copy functions, so every recipe applies to them unchanged.
-5. **M6 SDK/libraries** last. The port replaces Sony's libraries with a platform layer, so they only matter for 100%
-   matching, not for the port.
-6. **Unmapped functions:** these have no known source file. Assign them as their callers get matched (neighbouring
-   addresses belong to the same file).
-
-### Work order (from 2026-11-07)
-
-Each step applies one recipe to every unmatched function it fits, in main and in the overlays, instead of finishing
-one directory at a time.
-
-1. **Faster link check (done 2026-11-07: ~80 s, was ~2 h).** A main link took 1.5–2 hours, which capped how often matches could be verified and committed.
-   The causes were a 1.5 s source scan repeated for every real name, two full scans of `asm/ntsc-u/text.s` per
-   matched function, and ld matching thousands of literal `file(.text)` lines against every input file. Batches can
-   now be link-checked and committed as they are found instead of a few times a day.
-2. **Bake the lessons into the automatic batch** (`tools/m2c_batch.py`), then rerun it over all near-misses and all
-   unmatched small and medium functions, main and overlays:
-   - goto loops rewritten as `while`/`for` (`build/_t/loopfix.py`);
-   - double-scaled array indexing on untyped externs;
-   - extra variants with `#pragma usefloatacc on`, `#pragma fast_fptosi on` and plain casts for `M2C_BITWISE`;
-   - missed 5th/6th integer arguments (t0/t1) and second float arguments (f13).
-3. **Pattern sweeps** that the batch cannot do alone, each with a classifier that lists the functions it fits:
-   - quadword copies through fixed `t7` (or `t6`/`t7`), written as asm blocks;
-   - the dot/length/distance macros (fixed `f8`–`f10`, raw `sqrt.s` word);
-   - `#pragma peephole off` with real struct fields, where an offset add feeds the asm.
-4. **Families by generator.** Groups of near-identical functions (the enemy update functions, the LoadBg cam/cld/kg2
-   helpers, the light getters/setters) are written once as a template and generated, like `build/_t/efam.py`.
-5. **Permuter** on the parked near-misses whose only difference is register order. It runs unattended between links.
-6. **Hand-matching** of the large functions, M1 and M2 first, alongside the steps above.
-
-Known blockers, parked until a fix is found:
-
-- ~~The original keeps argument registers live across a call to a function in the same file; a one-function file
-  cannot reproduce this.~~ Solved 2026-11-18: the callee is `static` in the caller's file; `tools/link.py` and
-  `tools/link_overlay.py` place multi-function objects. Still open where the original also keeps a CSE'd value
-  (not a variable) across the call (gx_thv 01F25D40, gx_tww 01F29FD0/01F2A380).
-- With `#pragma peephole off`, byte and short compares (other than zero tests) gain sign extensions and masks the
-  original does not have.
-- Float-to-int functions under `fast_fptosi` where the original has no hazard `nop` after `mfc1`.
-
-Alongside: put structs, enums and file formats in `docs/` as they are recovered. Tag functions by kind (`GAME`, `HW_GS`,
-`HW_VU`, `HW_DMA`, `HW_IOP`, `LIB`, `ASM`) so the port has a map.
-
-### How the matching is done
-
-- **Automatic passes:** the original passes were exhausted on small functions, but the compiler behaviours found
-  since (loop shapes, pragmas, asm macros) are not in them yet; adding them is step 2 of the work order.
-- **Recipes over directories:** most gains since 2026-11-06 came from finding one compiler behaviour and applying it
-  everywhere it fits (about 230 functions in a day). The full list of recipes is in the project notes and in the
-  commit messages.
-- **Big functions:** large functions (about 300 over 0x400 bytes) carry most of the remaining bytes. They are worth
-  it inside M1–M3 even when slow.
-
-## Decision: pure decomp or hybrid port
-
-Who decides: the user, before Phase 3.
-
-- **Pure decomp:** the port starts only once all code it runs is C (M1–M5 plus overlays). It is clean, but it is the
-  long road.
-- **Hybrid:** the port starts once M1–M3 are done. Still-unmatched game functions get machine-translated from MIPS to C
-  (static recompilation) and are replaced by real C as matching continues. Playable sooner. The translated parts are
-  not readable or easily changeable.
+Notes from November 2026, for after the matching work. The rule that governs everything: the matching build is the reference and never
+gets modified for the port. The port is a second build of the same C, with differences isolated behind `#ifdef` or a platform layer.
+Phases 0 and 1 (tooling, matching) are done; the page's history in git has their old plans. The 347 `asm` functions of the main executable
+have to be rewritten for a port.
 
 ## Phase 2: make the code portable (while still matching)
 
@@ -291,20 +187,8 @@ own discs. No game data is ever part of it.
 
 ## Risks and constraints
 
-- **Legal:** the C is derived from Konami's code. The repo stays local; users supply their own disc. Never commit or
+- **Legal:** the C is derived from Konami's code. Users supply their own disc. Never commit or
   ship game data (CLAUDE.md ground rules). Publishing a port binary or the source is a legal question to settle
   before it happens, not after.
-- **Scale:** 2,593 main and 435 overlay functions remain, most of the code bytes in large functions. Effort is
-  months for the decomp alone, and the port is a comparable effort on top.
 - **Hardware layer** (VU microcode, GS, SPU) is a separate large project, not just more decompilation.
-- **Born From a Wish** is claimed present in both versions but not yet verified in the files (see CLAUDE.md).
 - **Upstream** has a no-LLM policy: this project stays standalone and submits nothing there.
-
-## Next concrete steps
-
-1. ~~Speed up `tools/link.py`~~ (done: ~80 s).
-2. ~~Add the new rewrites to `tools/m2c_batch.py`~~ (done: 76 matches in main, 16 in the overlays via `tools/rewrite_parked.py`).
-3. Run the pattern sweeps and the permuter between links; hand-match M1/M2's large functions alongside.
-4. Settle the pure-vs-hybrid decision.
-5. Start C-defined data for M1/M2 files, so those files no longer depend on asm.
-6. Longer term: open-source the engine for SH2 and SH3 (Phase 6), once the legal question is settled.

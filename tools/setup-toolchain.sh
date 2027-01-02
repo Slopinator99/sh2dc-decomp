@@ -15,6 +15,7 @@ MWCC233_TAR=mwcps2-2.3.3-000906.tar.gz  # older build, needed by two varargs fun
 BINUTILS_FLAVOR=mips-ps2-decompals
 EEGCC_TAR=ee-gcc2.9-991111.tar.xz   # Linux build; the Windows .tar.gz gives different output
 EEGCC01_TAR=ee-gcc2.9-991111-01.tar.xz  # the build Sony's libraries need for float division (tools/eegcc.py --cc01)
+EEGCC296_TAR=ee-gcc2.96.tar.xz  # only its assembler is used (tools/eegcc.py --as296)
 
 ARCH=$(uname -m)
 [ "$ARCH" = x86_64 ] || { echo "only x86_64 Linux is handled here (got $ARCH)"; exit 1; }
@@ -51,6 +52,11 @@ fi
 if [ ! -x tools/ee-gcc/ee-gcc2.9-991111-01/bin/ee-gcc ]; then
 	mkdir -p tools/ee-gcc/ee-gcc2.9-991111-01
 	wget -O- "$COMPILERS_HOST/$EEGCC01_TAR" | tar xJv -C tools/ee-gcc/ee-gcc2.9-991111-01
+fi
+
+if [ ! -x tools/ee-gcc/ee-gcc2.96/bin/ee-as ]; then
+	mkdir -p tools/ee-gcc/ee-gcc2.96
+	wget -O- "$COMPILERS_HOST/$EEGCC296_TAR" | tar xJv -C tools/ee-gcc/ee-gcc2.96
 fi
 
 [ -e /lib/ld-linux.so.2 ] || echo "warning: ee-gcc is a 32-bit binary and /lib/ld-linux.so.2 is missing; install it with: sudo apt install libc6-i386"

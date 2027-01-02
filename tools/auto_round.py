@@ -3,8 +3,8 @@
 
   auto_round.py [--hours H] [--secs S] [--workers W] [--decl N] [--limit K]
 
-1. Parked hand drafts (build/_hm/park_*.c): random declaration orders (build/_t/declperm.py, N tries each);
-   a zero-diff result is installed with build/_t/inst.py, which re-verifies it.
+1. Parked hand drafts (build/_hm/park_*.c): random declaration orders (tools/declperm.py, N tries each);
+   a zero-diff result is installed with tools/install_match.py, which re-verifies it.
 2. Near-misses in src/nonmatching (smallest first): tools/perm_batch.py, S seconds each with W workers,
    until the time budget runs out. perm_batch installs only verified matches.
 3. If anything was installed: `make link`. On "OK: linked segment is byte-identical" the new files are committed
@@ -62,13 +62,13 @@ def main():
             break
         c = work / park.name.replace("park_", "func_")
         shutil.copy(park, c)
-        r = run([sys.executable, "build/_t/declperm.py", str(c), str(a.decl)], timeout=3600)
+        r = run([sys.executable, "tools/declperm.py", str(c), str(a.decl)], timeout=3600)
         if re.search(r"^best 0$", r.stdout, re.M):
             best = Path(str(c)[:-2] + ".best.c")
             c.write_text(best.read_text())
             pend.append(c)
     if pend:
-        r = run([sys.executable, "build/_t/inst.py", *map(str, pend)])
+        r = run([sys.executable, "tools/install_match.py", *map(str, pend)])
         for line in r.stdout.splitlines():
             if line.endswith("installed"):
                 report.append("draft " + line)

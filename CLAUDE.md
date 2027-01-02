@@ -57,6 +57,6 @@ Versions: `ntsc-u` (main target), `pal-dc` (second build), `ntsc-k` (all code ma
 ## Open questions
 
 - ~~PAL DC serial and executable name.~~ Resolved: `SLES_511.56`.
-- ~~Whether the NTSC-U disc contains *Born From a Wish*.~~ Per the user: both owned versions (NTSC-U v2.01 and PAL DC) contain it. Not independently verified from the files yet; the scenario data is not identifiable by file name.
+- ~~Whether the NTSC-U disc contains *Born From a Wish*.~~ Yes, confirmed in the files of both owned versions on 2027-01-02 (see docs/progress.md): the title picture names it, and its areas, text, demos and sounds are there.
 - ~~Whether either ELF loads overlays.~~ Yes: `GX/GY/GZ` BIN files (see docs/progress.md).
 - ~~Upstream vs standalone~~ Standalone; upstream has a no-LLM policy, so nothing is submitted there.

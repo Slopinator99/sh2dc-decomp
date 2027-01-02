@@ -9,6 +9,11 @@
 #
 #   make build    compile every src/main/*.c with the project flags
 #   make link     link matched C and the remaining asm into the full segment, compare with the original
+#   make overlays-link   the same for the overlays (after make overlays)
+#   make pal | ntsc-k | ntsc-j-saigo | pal-2001 | ntsc-u-2001 | ntsc-j-2001   the other versions, compared with rom/<version>
+#   make all-versions    all of these whose files are in rom/, and the data
+#   make data     compare the data that is defined in the source with the original, in every version that is built
+#   make tracker  all checks, then update the progress numbers in the README and docs/
 #   make report   write docs/progress-report.md (matched vs total functions and bytes)
 #   make diff     compare each compiled function with the original bytes (address is in
 #                 the function name: func_00109020 -> vram 0x109020)
@@ -35,7 +40,7 @@ AS_FLAGS  := -EL -march=r5900 -mabi=eabi -G=0
 all: split
 
 $(ROM):
-	@echo "Missing $(ROM): put your own NTSC-U executable there (see START-HERE.md)"; exit 1
+	@echo "Missing $(ROM): put your own NTSC-U executable there (see "Building" in README.md)"; exit 1
 
 setup:
 	sh $(TOOLS)/setup-toolchain.sh
@@ -114,12 +119,11 @@ build/pal-dc/src/%.o: src/%.c include/version.h
 # for the overlays, rom/pal-dc/disc).
 .PHONY: pal pal-objs
 pal-objs: $(PAL_OBJS)
-pal: link pal-objs
+pal: overlays-link pal-objs
 	python3 $(TOOLS)/link_pal.py
-	python3 $(TOOLS)/link_overlay.py --all | grep -v '^OK' || true
 	python3 $(TOOLS)/link_overlay_pal.py --all
 
-# The 2001 releases, Europe (SLES_503.82) and USA (SLUS_202.28, VER 1.20): not finished; they report how many functions match
+# The 2001 releases, Europe (SLES_503.82) and USA (SLUS_202.28, VER 1.20)
 # (needs rom/pal-2001 or rom/ntsc-u-2001: the executable, and disc/ for the overlays). The 2001 code
 # has the hazard nops our compiler emits, so --orig-mfc1 does not apply to it.
 E01_SRCS := $(sort $(PAL_SRCS) $(shell grep -rl -e '^/\* CFLAGS:.* --orig-mfc1' -e 'asm_mark\.h' src/main --include='*.c'))
@@ -164,31 +168,31 @@ build/ntsc-k/src/%.o: src/%.c include/version.h
 
 .PHONY: ntsc-k ntsc-k-objs
 ntsc-k-objs: $(K_OBJS)
-ntsc-k: link ntsc-k-objs
+ntsc-k: overlays-link ntsc-k-objs
 	python3 $(TOOLS)/link_pal.py ntsc-k
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-k --all
 
 .PHONY: ntsc-u-2001 ntsc-u-2001-objs
 ntsc-u-2001-objs: $(O01_SRCS:src/%.c=build/ntsc-u-2001/src/%.o) $(U01_OBJS)
-ntsc-u-2001: link ntsc-u-2001-objs
+ntsc-u-2001: overlays-link ntsc-u-2001-objs
 	python3 $(TOOLS)/link_pal.py ntsc-u-2001
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-u-2001 --all
 
 .PHONY: ntsc-j-saigo ntsc-j-saigo-objs
 ntsc-j-saigo-objs: $(S_OBJS)
-ntsc-j-saigo: link ntsc-j-saigo-objs
+ntsc-j-saigo: overlays-link ntsc-j-saigo-objs
 	python3 $(TOOLS)/link_pal.py ntsc-j-saigo
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-j-saigo --all
 
 .PHONY: ntsc-j-2001 ntsc-j-2001-objs
 ntsc-j-2001-objs: $(O01_SRCS:src/%.c=build/ntsc-j-2001/src/%.o) $(J01_OBJS)
-ntsc-j-2001: link ntsc-j-2001-objs
+ntsc-j-2001: overlays-link ntsc-j-2001-objs
 	python3 $(TOOLS)/link_pal.py ntsc-j-2001
 	python3 $(TOOLS)/link_overlay_pal.py ntsc-j-2001 --all
 
 .PHONY: pal-2001 pal-2001-objs
 pal-2001-objs: $(O01_SRCS:src/%.c=build/pal-2001/src/%.o) $(E01_OBJS)
-pal-2001: link pal-2001-objs
+pal-2001: overlays-link pal-2001-objs
 	python3 $(TOOLS)/link_pal.py pal-2001
 	python3 $(TOOLS)/link_overlay_pal.py pal-2001 --all
 
@@ -201,6 +205,17 @@ diff: build
 # Link the whole main executable (matched C + remaining asm) and compare it with the original.
 link: build
 	python3 $(TOOLS)/link.py
+
+# The same for the overlays. The other versions start from the layouts both of these write.
+.PHONY: overlays-link
+overlays-link: link
+	python3 $(TOOLS)/link_overlay.py --all > build/overlays-link.log || { grep -v '^OK' build/overlays-link.log; exit 1; }
+	@echo "OK: $$(grep -c '^OK' build/overlays-link.log) overlays are byte-identical to the original"
+
+# Every version whose files are in rom/, one after the other, and the data of all of them.
+.PHONY: all-versions
+ROMS := $(filter-out ntsc-u,$(notdir $(patsubst %/disc,%,$(wildcard rom/*/disc))))
+all-versions: overlays-link $(subst pal-dc,pal,$(ROMS)) data
 
 # Progress numbers from the splat asm and src/main (run `make link` first: it proves the matched set is correct).
 report:

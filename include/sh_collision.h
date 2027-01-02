@@ -2,6 +2,8 @@
 #ifndef SH_COLLISION_H
 #define SH_COLLISION_H
 
+#include "sh_vu_inline.h"
+
 /* four corners */
 typedef struct {
     unsigned char x0; /* 0 ends a list */

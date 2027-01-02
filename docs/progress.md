@@ -9,7 +9,7 @@ Target: NTSC-U (`SLUS_202.28`). Second build: PAL Director's Cut (`SLES_511.56`,
 - [x] Extract PAL DC executable, record serial and SHA1
 - [x] Generate splat config and asm (second pass: code/data split; 5434 function labels in `asm/ntsc-u/text.s`)
 - [ ] First matched function
-- [x] (user confirms both versions contain it; not yet verified in the data) Check whether NTSC-U contains the *Born From a Wish* scenario
+- [x] (confirmed in the files on 2027-01-02, see the end of this page) Check whether NTSC-U contains the *Born From a Wish* scenario
 
 ## Version differences
 
@@ -70,7 +70,7 @@ Target: NTSC-U (`SLUS_202.28`). Second build: PAL Director's Cut (`SLES_511.56`,
 
 ## Born From a Wish
 
-- 2026-10-25: user states that both versions (NTSC-U v2.01 and PAL Director's Cut) contain Born From a Wish. Taken as given; I have not verified it from the files.
+- 2026-10-25: user states that both versions (NTSC-U v2.01 and PAL Director's Cut) contain Born From a Wish. Taken as given then; confirmed in the files on 2027-01-02 (end of this page).
 
 ## Code/data split (2026-10-25)
 
@@ -3829,3 +3829,27 @@ the tracker. Zero bytes that only align the next proven object are counted with 
 - Some tables seem to start before their first entry in the code (`D_00372F00[arg1]` is used as an offset, but the
   first words are pointers into the file table). Probably the index never is 0 there; not checked. These keep the type of their bytes.
 - `D_00377720` is UTF-16 text in the memory card save: the Japanese title and a line after it.
+
+## Born From a Wish: confirmed in the files of both discs (2027-01-02)
+
+Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
+
+- **It is named on the title screen.** The texture `data/pic/etc/scenario01.tex` (in `data/pic.mgf`, 512 x 512, 8 bit) holds the lines "Main
+  Scenario: LETTER FROM SILENT HEAVEN" and "Sub Scenario: BORN FROM A WISH". The file is the same on both discs. The pixels are stored swizzled.
+- **Its text is there.** `data/etc/message/stage_x_*_msg_*.mes` (apartment, town, mansion 1F, 2F and basement) speak of Ernest and Amy Baldwin.
+  A character in these files is its ASCII code minus 0x20.
+- **Its areas are there:** the overlays `GX/XAP`, `XHV`, `XMB`, `XMX`, `XMY` and `XTW`, which the build also reproduces.
+- **340 files** of the file table exist in all four later versions and in none of the 2001 releases: 175 in `data/bg2/ma`, 33 items, 18 texts
+  for items, memos and save places (`*_x_msg_*`), the demos `geki`, `henjee`, `inai`, `nageru` and `what_amy`, six sound banks `x_*`, and more of
+  Maria (`data/chr2/mar`). Some of the 340 belong to something else, such as 34 pictures in `data/pic/ufo`.
+- **Europe 2001 is in between:** its file table already lists the `stage_x_*` texts, but none of the overlays, demos or the title picture. USA
+  and Japan 2001 list none of it.
+
+## A build from a clean clone (2027-01-02)
+
+- A fresh clone, the files from the discs and the README's steps give all seven versions byte-identical, overlays and data included.
+- Two things had been missing and are fixed: `make setup` did not download EE gcc 2.96, whose assembler 38 library files need; and the targets of
+  the other versions needed the layouts that `tools/link_overlay.py` writes (now `make overlays-link`, which they depend on).
+- The files in `rom/ntsc-u` and `rom/pal-dc` are the same as the ones on the discs (compared with a new extraction).
+- New in `tools/`: `check_objects.py`, `check_headers.py`, `declperm.py`, `install_match.py`. The four open near-matches are in
+  `src/nonmatching/`; 30 old drafts of functions that are C by now are gone.

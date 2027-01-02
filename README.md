@@ -25,8 +25,8 @@ first; it is the reference the others are compared with. The [Progress](#progres
    can produce the same bytes.
 3. **Data:** define tables, text and variables in the source and prove them too, instead of taking them from the disc.
 4. **Readable source:** original names, shared structs and proper types.
-5. A record of what differs between the versions, especially code tied to *Born From a Wish*
-   (see [`docs/progress.md`](docs/progress.md)).
+5. A record of what differs between the versions, especially code tied to *Born From a Wish*, the scenario that the later versions
+   add (see [`docs/progress.md`](docs/progress.md)).
 
 A port to other platforms, including a modern PC port, could be built on top later. It is not being worked on now. The
 matching builds always stay as the verified reference; game data always stays user-supplied.
@@ -271,16 +271,32 @@ supply your own legally obtained discs. `rom/`, `asm/` and `build/` are git-igno
 Everything runs on Linux. On Windows, use WSL (Ubuntu 24.04 recommended: the downloaded binutils need glibc 2.38 or
 newer). x86_64 only.
 
-1. **Add your discs.** Put the NTSC-U executable at `rom/ntsc-u/SLUS_202.28`. For the overlays, extract the disc files
-   into `rom/ntsc-u/disc/` (see `tools/extract_disc_files.py`). The PAL Director's Cut executable goes in `rom/pal-dc/`;
-   its disc files go in `rom/pal-dc/disc/`. They are only needed for `make pal`.
+1. **Add your discs.** You need the USA version 2.01, the reference. Every other version is optional. For each, the executable goes to
+   `rom/<version>/` and the folders `GX`, `GY` and `GZ` of the disc to `rom/<version>/disc/`:
+
+   | `rom/` folder | Release | Executable | Command in step 4 |
+   |---|---|---|---|
+   | `ntsc-u` | USA, disc version 2.01 | `SLUS_202.28` | `make link`, `make overlays-link` |
+   | `pal-dc` | Europe, Director's Cut | `SLES_511.56` | `make pal` |
+   | `ntsc-k` | Korea | `SLKA_250.01` | `make ntsc-k` |
+   | `ntsc-j-saigo` | Japan, Saigo no Uta | `SLPM_650.98` | `make ntsc-j-saigo` |
+   | `pal-2001` | Europe 2001 | `SLES_503.82` | `make pal-2001` |
+   | `ntsc-u-2001` | USA 2001, disc version 1.20 | `SLUS_202.28` | `make ntsc-u-2001` |
+   | `ntsc-j-2001` | Japan 2001 | `SLPM_650.51` | `make ntsc-j-2001` |
+
+   This takes them straight from a disc image (`.iso`, or a `.zip` with one inside):
+   ```sh
+   python3 tools/extract_disc_files.py DISC.iso rom/ntsc-u SLUS_202.28
+   python3 tools/extract_disc_files.py DISC.iso rom/ntsc-u/disc GX GY GZ
+   ```
+   `config/versions.yaml` has the SHA1 of each executable (`sha1sum` shows yours).
 2. **Download the toolchain** (no root needed; everything goes into `tools/`):
    ```sh
    make setup
    ```
    This fetches [wibo](https://github.com/decompals/wibo), Metrowerks `mwccps2` 2.4 (build 001213), the
    [decompals PS2 binutils](https://github.com/decompals/binutils-mips-ps2-decompals) and, for the Sony library
-   region, EE gcc 2.9. Compiler versions and flags are the ones the existing PS2 Silent Hill 2 decomp builds with.
+   region, EE gcc 2.9 and the assembler of 2.96. Compiler versions and flags are the ones the existing PS2 Silent Hill 2 decomp builds with.
    Optional, for matching work: `make setup-helpers` clones [m2c](https://github.com/matt-kempster/m2c) and
    [decomp-permuter](https://github.com/simonlindholm/decomp-permuter) into `build/`, where `tools/m2c_batch.py`,
    `tools/perm_setup.py` and `tools/perm_batch.py` expect them. Building and linking do not need them.
@@ -292,10 +308,12 @@ newer). x86_64 only.
    ```
 4. **Build and check:**
    ```sh
-   make test-cc   # proves the compiler runs
-   make link      # builds src/main and relinks the whole executable; reports a match or the first difference
-   make pal       # optional: builds the Director's Cut and compares it
-   make report    # updates the progress numbers
+   make test-cc              # proves the compiler runs
+   make -j$(nproc) link      # builds and links the USA main executable: byte-identical, or the first difference
+   make overlays-link        # the same for its 60 overlays
+   make -j$(nproc) pal       # one of the other versions, see the table in step 1
+   make -j$(nproc) all-versions   # or all versions you have files of, and the data
+   make tracker              # every check at once, then updates the progress numbers
    ```
 
 Each C file states its own compiler and flags in its first line (`/* CFLAGS: -O2,p */` for mwcc, or
@@ -309,8 +327,9 @@ Read `#rules` first. No game data of any kind (ISOs, executables, extracted asse
 
 ## Working on it
 
-- Read [`CLAUDE.md`](CLAUDE.md) for the working rules and [`START-HERE.md`](START-HERE.md) for a first session.
-- One function per commit, and only when `make link` reports a byte-identical match.
+- Read [`CLAUDE.md`](CLAUDE.md) for the working rules and [`docs/HANDOFF.md`](docs/HANDOFF.md) for the layout, the tools and the workflow.
+  What is left to do is in [`docs/roadmap.md`](docs/roadmap.md).
+- Small commits, and only when `make tracker` passes: every version stays byte-identical.
 - Unknown names stay `func_<address>`. Non-matching attempts go under `src/nonmatching/` or `#ifdef NON_MATCHING`.
 - Findings (structs, enums, file formats, version differences) go in `docs/`.
 
