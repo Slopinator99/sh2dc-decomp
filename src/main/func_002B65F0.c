@@ -10,7 +10,7 @@ extern int D_003B20D8[];
 void mpegIpuCommand(unsigned int cmd)
 {
     *(volatile unsigned int *)0x10002000 = cmd;
-    mpeg_x818 = D_003B20D8[cmd >> 28];
+    mpeg_bitsStale = D_003B20D8[cmd >> 28];
 }
 #else
 extern volatile char D_003B20D8[] __attribute__((section(".data")));

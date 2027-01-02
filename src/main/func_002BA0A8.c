@@ -1,6 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
 /* mpegGetWork208: a name of ours, the original name is not known */
-int mpegGetWork208(int **p)
+#include "mpeg_types.h"
+
+int mpegGetWork208(sceMpeg *mp)
 {
-    return p[16][0x34];
+    return mp->sys->dispHeight;
 }

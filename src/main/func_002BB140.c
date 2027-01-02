@@ -1,7 +1,10 @@
 /* CC: ee-gcc -O2 -G0 */
 /* mpegStopIpuDma: a name of ours, the original name is not known */
+#include "mpeg_types.h"
+
 void sceIpuStopDMA();
-void mpegStopIpuDma(int **p)
+
+void mpegStopIpuDma(sceMpeg *mp)
 {
-    sceIpuStopDMA(p[16] + 0x13);
+    sceIpuStopDMA(mp->sys->dmaEnv);
 }

@@ -13,7 +13,7 @@
 #define MPEG_T MPEG_CTX *
 #define MPEG_T_ MPEG_CTX *,
 #define MPEG_LOCAL
-#define MPEG_H c->x858
+#define MPEG_H c->mpeg
 #define MPG(f) c->f
 #else
 #define MPEG_P void
@@ -102,64 +102,64 @@
 #define mpeg_temporal D_PAL_00365DB8
 #define mpeg_video_fmt D_PAL_00365D9C
 #define mpeg_wrap D_PAL_00365ADC
-#define mpeg_x118 D_PAL_00365D44
-#define mpeg_x11C D_PAL_00365D48
-#define mpeg_x120 D_PAL_00365D5C
-#define mpeg_x124 D_PAL_00365D60
-#define mpeg_x128 D_PAL_00365D64
-#define mpeg_x12C D_PAL_00365D68
-#define mpeg_x130 D_PAL_00365D6C
-#define mpeg_x134 D_PAL_00365D78
-#define mpeg_x138 D_PAL_00365D7C
-#define mpeg_x13C D_PAL_00365D88
-#define mpeg_x140 D_PAL_00365D8C
-#define mpeg_x144 D_PAL_00365DAC
-#define mpeg_x148 D_PAL_00365DB0
-#define mpeg_x14C D_PAL_00365DB4
-#define mpeg_x150 D_PAL_00365DBC
-#define mpeg_x154 D_PAL_00365DC4
-#define mpeg_x158 D_PAL_00365DC8
-#define mpeg_x15C D_PAL_00365DCC
-#define mpeg_x160 D_PAL_00365DD0
-#define mpeg_x164 D_PAL_00365DD8
-#define mpeg_x174 D_PAL_00365DEC
-#define mpeg_x178 D_PAL_00365DF0
-#define mpeg_x17C D_PAL_00365DF4
-#define mpeg_x180 D_PAL_00365DF8
-#define mpeg_x184 D_PAL_00365E00
-#define mpeg_x188 D_PAL_00365E08
-#define mpeg_x18C D_PAL_00365E28
-#define mpeg_x198 D_PAL_00365E38
-#define mpeg_x1A4 D_PAL_00365E70
-#define mpeg_x1A8 D_PAL_00365E74
-#define mpeg_x1AC D_PAL_00365E78
-#define mpeg_x1B0 D_PAL_00365E7C
-#define mpeg_x1B4 D_PAL_00365E80
-#define mpeg_x1B8 D_PAL_00365C40
-#define mpeg_x1BC D_PAL_00365C44
-#define mpeg_x1C0 D_PAL_00365E84
-#define mpeg_x1C4 D_PAL_00365C48
-#define mpeg_x1C8 D_PAL_00365C4C
-#define mpeg_x1CC D_PAL_00365C50
-#define mpeg_x1D0 D_PAL_00365E88
-#define mpeg_x1D4 D_PAL_00365C54
-#define mpeg_x1D8 D_PAL_00365C58
-#define mpeg_x1DC D_PAL_00365C5C
-#define mpeg_x1E0 D_PAL_00365E8C
-#define mpeg_x1E4 D_PAL_00365C60
-#define mpeg_x818 D_PAL_00365C64
-#define mpeg_x81C D_PAL_00365BF8
-#define mpeg_x820 D_PAL_003664C0
-#define mpeg_x828 D_PAL_003664C8
-#define mpeg_x830 D_PAL_003664D0
-#define mpeg_x838 D_PAL_003664D8
-#define mpeg_x83C D_PAL_003664DC
-#define mpeg_x840 D_PAL_003664E0
-#define mpeg_x844 D_PAL_003664E4
-#define mpeg_x848 D_PAL_003664F0
-#define mpeg_x84C D_PAL_00365AA0
-#define mpeg_x850 D_PAL_00365AA4
-#define mpeg_x854 D_PAL_00365AA8
+#define mpeg_pictureNo D_PAL_00365D44
+#define mpeg_error D_PAL_00365D48
+#define mpeg_secondField D_PAL_00365D5C
+#define mpeg_horizontal_size D_PAL_00365D60
+#define mpeg_vertical_size D_PAL_00365D64
+#define mpeg_mbWidth D_PAL_00365D68
+#define mpeg_mbHeight D_PAL_00365D6C
+#define mpeg_bit_rate D_PAL_00365D78
+#define mpeg_vbv_buffer_size D_PAL_00365D7C
+#define mpeg_progressive_sequence D_PAL_00365D88
+#define mpeg_chroma_format D_PAL_00365D8C
+#define mpeg_matrix_coefficients D_PAL_00365DAC
+#define mpeg_display_horizontal_size D_PAL_00365DB0
+#define mpeg_display_vertical_size D_PAL_00365DB4
+#define mpeg_picture_coding_type D_PAL_00365DBC
+#define mpeg_full_pel_forward_vector D_PAL_00365DC4
+#define mpeg_forward_f_code D_PAL_00365DC8
+#define mpeg_full_pel_backward_vector D_PAL_00365DCC
+#define mpeg_backward_f_code D_PAL_00365DD0
+#define mpeg_f_code D_PAL_00365DD8
+#define mpeg_picture_structure D_PAL_00365DEC
+#define mpeg_top_field_first D_PAL_00365DF0
+#define mpeg_frame_pred_frame_dct D_PAL_00365DF4
+#define mpeg_concealment_motion_vectors D_PAL_00365DF8
+#define mpeg_repeat_first_field D_PAL_00365E00
+#define mpeg_progressive_frame D_PAL_00365E08
+#define mpeg_frame_centre_horizontal_offset D_PAL_00365E28
+#define mpeg_frame_centre_vertical_offset D_PAL_00365E38
+#define mpeg_closed_gop D_PAL_00365E70
+#define mpeg_broken_link D_PAL_00365E74
+#define mpeg_displayNo D_PAL_00365E78
+#define mpeg_dcReset D_PAL_00365E7C
+#define mpeg_quantiser_scale_code D_PAL_00365E80
+#define mpeg_fwdFrame D_PAL_00365C40
+#define mpeg_bwdFrame D_PAL_00365C44
+#define mpeg_curFrame D_PAL_00365E84
+#define mpeg_auxFrame D_PAL_00365C48
+#define mpeg_fwdTop D_PAL_00365C4C
+#define mpeg_bwdTop D_PAL_00365C50
+#define mpeg_curTop D_PAL_00365E88
+#define mpeg_auxTop D_PAL_00365C54
+#define mpeg_fwdBottom D_PAL_00365C58
+#define mpeg_bwdBottom D_PAL_00365C5C
+#define mpeg_curBottom D_PAL_00365E8C
+#define mpeg_auxBottom D_PAL_00365C60
+#define mpeg_bitsStale D_PAL_00365C64
+#define mpeg_mbWork D_PAL_00365BF8
+#define mpeg_outputDone D_PAL_003664C0
+#define mpeg_pts D_PAL_003664C8
+#define mpeg_dts D_PAL_003664D0
+#define mpeg_bits D_PAL_003664D8
+#define mpeg_bitsLeft D_PAL_003664DC
+#define mpeg_load_intra_quantiser_matrix D_PAL_003664E0
+#define mpeg_load_non_intra_quantiser_matrix D_PAL_003664E4
+#define mpeg_isMpeg2 D_PAL_003664F0
+#define mpeg_displayBase D_PAL_00365AA0
+#define mpeg_displayNoMax D_PAL_00365AA4
+#define mpeg_gopStart D_PAL_00365AA8
 #else
 #define mpeg_tab D_PAL_00363CA0
 #define mpeg_tags D_PAL_0116DEC0
@@ -229,137 +229,130 @@
 #define mpeg_temporal D_PAL_00363E78
 #define mpeg_video_fmt D_PAL_00363E5C
 #define mpeg_wrap D_PAL_00363B9C
-#define mpeg_x118 D_PAL_00363E04
-#define mpeg_x11C D_PAL_00363E08
-#define mpeg_x120 D_PAL_00363E1C
-#define mpeg_x124 D_PAL_00363E20
-#define mpeg_x128 D_PAL_00363E24
-#define mpeg_x12C D_PAL_00363E28
-#define mpeg_x130 D_PAL_00363E2C
-#define mpeg_x134 D_PAL_00363E38
-#define mpeg_x138 D_PAL_00363E3C
-#define mpeg_x13C D_PAL_00363E48
-#define mpeg_x140 D_PAL_00363E4C
-#define mpeg_x144 D_PAL_00363E6C
-#define mpeg_x148 D_PAL_00363E70
-#define mpeg_x14C D_PAL_00363E74
-#define mpeg_x150 D_PAL_00363E7C
-#define mpeg_x154 D_PAL_00363E84
-#define mpeg_x158 D_PAL_00363E88
-#define mpeg_x15C D_PAL_00363E8C
-#define mpeg_x160 D_PAL_00363E90
-#define mpeg_x164 D_PAL_00363E98
-#define mpeg_x174 D_PAL_00363EAC
-#define mpeg_x178 D_PAL_00363EB0
-#define mpeg_x17C D_PAL_00363EB4
-#define mpeg_x180 D_PAL_00363EB8
-#define mpeg_x184 D_PAL_00363EC0
-#define mpeg_x188 D_PAL_00363EC8
-#define mpeg_x18C D_PAL_00363EE8
-#define mpeg_x198 D_PAL_00363EF8
-#define mpeg_x1A4 D_PAL_00363F30
-#define mpeg_x1A8 D_PAL_00363F34
-#define mpeg_x1AC D_PAL_00363F38
-#define mpeg_x1B0 D_PAL_00363F3C
-#define mpeg_x1B4 D_PAL_00363F40
-#define mpeg_x1B8 D_PAL_00363D00
-#define mpeg_x1BC D_PAL_00363D04
-#define mpeg_x1C0 D_PAL_00363F44
-#define mpeg_x1C4 D_PAL_00363D08
-#define mpeg_x1C8 D_PAL_00363D0C
-#define mpeg_x1CC D_PAL_00363D10
-#define mpeg_x1D0 D_PAL_00363F48
-#define mpeg_x1D4 D_PAL_00363D14
-#define mpeg_x1D8 D_PAL_00363D18
-#define mpeg_x1DC D_PAL_00363D1C
-#define mpeg_x1E0 D_PAL_00363F4C
-#define mpeg_x1E4 D_PAL_00363D20
+#define mpeg_pictureNo D_PAL_00363E04
+#define mpeg_error D_PAL_00363E08
+#define mpeg_secondField D_PAL_00363E1C
+#define mpeg_horizontal_size D_PAL_00363E20
+#define mpeg_vertical_size D_PAL_00363E24
+#define mpeg_mbWidth D_PAL_00363E28
+#define mpeg_mbHeight D_PAL_00363E2C
+#define mpeg_bit_rate D_PAL_00363E38
+#define mpeg_vbv_buffer_size D_PAL_00363E3C
+#define mpeg_progressive_sequence D_PAL_00363E48
+#define mpeg_chroma_format D_PAL_00363E4C
+#define mpeg_matrix_coefficients D_PAL_00363E6C
+#define mpeg_display_horizontal_size D_PAL_00363E70
+#define mpeg_display_vertical_size D_PAL_00363E74
+#define mpeg_picture_coding_type D_PAL_00363E7C
+#define mpeg_full_pel_forward_vector D_PAL_00363E84
+#define mpeg_forward_f_code D_PAL_00363E88
+#define mpeg_full_pel_backward_vector D_PAL_00363E8C
+#define mpeg_backward_f_code D_PAL_00363E90
+#define mpeg_f_code D_PAL_00363E98
+#define mpeg_picture_structure D_PAL_00363EAC
+#define mpeg_top_field_first D_PAL_00363EB0
+#define mpeg_frame_pred_frame_dct D_PAL_00363EB4
+#define mpeg_concealment_motion_vectors D_PAL_00363EB8
+#define mpeg_repeat_first_field D_PAL_00363EC0
+#define mpeg_progressive_frame D_PAL_00363EC8
+#define mpeg_frame_centre_horizontal_offset D_PAL_00363EE8
+#define mpeg_frame_centre_vertical_offset D_PAL_00363EF8
+#define mpeg_closed_gop D_PAL_00363F30
+#define mpeg_broken_link D_PAL_00363F34
+#define mpeg_displayNo D_PAL_00363F38
+#define mpeg_dcReset D_PAL_00363F3C
+#define mpeg_quantiser_scale_code D_PAL_00363F40
+#define mpeg_fwdFrame D_PAL_00363D00
+#define mpeg_bwdFrame D_PAL_00363D04
+#define mpeg_curFrame D_PAL_00363F44
+#define mpeg_auxFrame D_PAL_00363D08
+#define mpeg_fwdTop D_PAL_00363D0C
+#define mpeg_bwdTop D_PAL_00363D10
+#define mpeg_curTop D_PAL_00363F48
+#define mpeg_auxTop D_PAL_00363D14
+#define mpeg_fwdBottom D_PAL_00363D18
+#define mpeg_bwdBottom D_PAL_00363D1C
+#define mpeg_curBottom D_PAL_00363F4C
+#define mpeg_auxBottom D_PAL_00363D20
 /* the compiler picks registers by the names of these three: an address alone gives others in mpegSkipBits */
-#define mpeg_x818 mpeg_x818_PAL_00363D24
-#define mpeg_x81C D_PAL_00363CB8
-#define mpeg_x820 D_PAL_00364580
-#define mpeg_x828 D_PAL_00364588
-#define mpeg_x830 D_PAL_00364590
-#define mpeg_x838 mpeg_x838_PAL_00364598
-#define mpeg_x83C mpeg_x83C_PAL_0036459C
-#define mpeg_x840 D_PAL_003645A0
-#define mpeg_x844 D_PAL_003645A4
-#define mpeg_x848 D_PAL_003645B0
-#define mpeg_x84C D_PAL_00363B60
-#define mpeg_x850 D_PAL_00363B64
-#define mpeg_x854 D_PAL_00363B68
+#define mpeg_bitsStale mpeg_x818_PAL_00363D24
+#define mpeg_mbWork D_PAL_00363CB8
+#define mpeg_outputDone D_PAL_00364580
+#define mpeg_pts D_PAL_00364588
+#define mpeg_dts D_PAL_00364590
+#define mpeg_bits mpeg_x838_PAL_00364598
+#define mpeg_bitsLeft mpeg_x83C_PAL_0036459C
+#define mpeg_load_intra_quantiser_matrix D_PAL_003645A0
+#define mpeg_load_non_intra_quantiser_matrix D_PAL_003645A4
+#define mpeg_isMpeg2 D_PAL_003645B0
+#define mpeg_displayBase D_PAL_00363B60
+#define mpeg_displayNoMax D_PAL_00363B64
+#define mpeg_gopStart D_PAL_00363B68
 #endif
 unsigned int mpegGetBits(int);
 extern MPEG_HANDLE mpeg_cur MPEG_DATA;
-extern int mpeg_x11C MPEG_DATA;
-extern int mpeg_x12C MPEG_DATA;
-extern int mpeg_x130 MPEG_DATA;
-extern int mpeg_x150 MPEG_DATA;
-extern int mpeg_x158 MPEG_DATA;
-extern int mpeg_x15C MPEG_DATA;
-extern int mpeg_x160 MPEG_DATA;
-extern int mpeg_x174 MPEG_DATA;
-extern int mpeg_x178 MPEG_DATA;
-extern int mpeg_x17C MPEG_DATA;
-extern int mpeg_x180 MPEG_DATA;
-extern int mpeg_x184 MPEG_DATA;
-extern int mpeg_x188 MPEG_DATA;
-extern int mpeg_x18C[3] MPEG_DATA;
-#define mpeg_x190 mpeg_x18C[1]
-#define mpeg_x194 mpeg_x18C[2]
-extern int mpeg_x198[3] MPEG_DATA;
-#define mpeg_x19C mpeg_x198[1]
-#define mpeg_x1A0 mpeg_x198[2]
-extern int mpeg_x1B0 MPEG_DATA;
-extern MPEG_PIC mpeg_x1B8 MPEG_DATA;
-extern MPEG_PIC mpeg_x1BC MPEG_DATA;
-extern MPEG_PIC mpeg_x1C0 MPEG_DATA;
-extern MPEG_PIC mpeg_x1C4 MPEG_DATA;
-extern MPEG_PIC mpeg_x1C8 MPEG_DATA;
-extern MPEG_PIC mpeg_x1CC MPEG_DATA;
-extern MPEG_PIC mpeg_x1D0 MPEG_DATA;
-extern MPEG_PIC mpeg_x1D4 MPEG_DATA;
-extern MPEG_PIC mpeg_x1D8 MPEG_DATA;
-extern MPEG_PIC mpeg_x1DC MPEG_DATA;
-extern MPEG_PIC mpeg_x1E0 MPEG_DATA;
-extern MPEG_PIC mpeg_x1E4 MPEG_DATA;
-extern int mpeg_x818 MPEG_DATA;
-extern int mpeg_x81C MPEG_DATA;
-extern long mpeg_x828 MPEG_DATA;
-extern long mpeg_x830 MPEG_DATA;
-extern int mpeg_x838 MPEG_DATA;
-extern int mpeg_x83C MPEG_DATA;
-extern int mpeg_x84C MPEG_DATA;
-extern int mpeg_x850 MPEG_DATA;
-extern int mpeg_x854 MPEG_DATA;
-extern int mpeg_x118 MPEG_DATA;
-extern int mpeg_x120 MPEG_DATA;
-extern int mpeg_x124 MPEG_DATA;
-extern int mpeg_x128 MPEG_DATA;
-extern int mpeg_x134 MPEG_DATA;
-extern int mpeg_x138 MPEG_DATA;
-extern int mpeg_x13C MPEG_DATA;
-extern int mpeg_x140 MPEG_DATA;
-extern int mpeg_x148 MPEG_DATA;
-extern int mpeg_x14C MPEG_DATA;
-extern int mpeg_x154 MPEG_DATA;
-extern int mpeg_x1A4 MPEG_DATA;
-extern int mpeg_x1A8 MPEG_DATA;
-extern int mpeg_x1B4 MPEG_DATA;
-extern int mpeg_x820 MPEG_DATA;
-extern int mpeg_x840 MPEG_DATA;
-extern int mpeg_x844 MPEG_DATA;
-extern int mpeg_x848 MPEG_DATA;
+extern int mpeg_error MPEG_DATA;
+extern int mpeg_mbWidth MPEG_DATA;
+extern int mpeg_mbHeight MPEG_DATA;
+extern int mpeg_picture_coding_type MPEG_DATA;
+extern int mpeg_forward_f_code MPEG_DATA;
+extern int mpeg_full_pel_backward_vector MPEG_DATA;
+extern int mpeg_backward_f_code MPEG_DATA;
+extern int mpeg_picture_structure MPEG_DATA;
+extern int mpeg_top_field_first MPEG_DATA;
+extern int mpeg_frame_pred_frame_dct MPEG_DATA;
+extern int mpeg_concealment_motion_vectors MPEG_DATA;
+extern int mpeg_repeat_first_field MPEG_DATA;
+extern int mpeg_progressive_frame MPEG_DATA;
+extern int mpeg_frame_centre_horizontal_offset[3] MPEG_DATA;
+extern int mpeg_frame_centre_vertical_offset[3] MPEG_DATA;
+extern int mpeg_dcReset MPEG_DATA;
+extern MPEG_PIC mpeg_fwdFrame MPEG_DATA;
+extern MPEG_PIC mpeg_bwdFrame MPEG_DATA;
+extern MPEG_PIC mpeg_curFrame MPEG_DATA;
+extern MPEG_PIC mpeg_auxFrame MPEG_DATA;
+extern MPEG_PIC mpeg_fwdTop MPEG_DATA;
+extern MPEG_PIC mpeg_bwdTop MPEG_DATA;
+extern MPEG_PIC mpeg_curTop MPEG_DATA;
+extern MPEG_PIC mpeg_auxTop MPEG_DATA;
+extern MPEG_PIC mpeg_fwdBottom MPEG_DATA;
+extern MPEG_PIC mpeg_bwdBottom MPEG_DATA;
+extern MPEG_PIC mpeg_curBottom MPEG_DATA;
+extern MPEG_PIC mpeg_auxBottom MPEG_DATA;
+extern int mpeg_bitsStale MPEG_DATA;
+extern int mpeg_mbWork MPEG_DATA;
+extern long mpeg_pts MPEG_DATA;
+extern long mpeg_dts MPEG_DATA;
+extern int mpeg_bits MPEG_DATA;
+extern int mpeg_bitsLeft MPEG_DATA;
+extern int mpeg_displayBase MPEG_DATA;
+extern int mpeg_displayNoMax MPEG_DATA;
+extern int mpeg_gopStart MPEG_DATA;
+extern int mpeg_pictureNo MPEG_DATA;
+extern int mpeg_secondField MPEG_DATA;
+extern int mpeg_horizontal_size MPEG_DATA;
+extern int mpeg_vertical_size MPEG_DATA;
+extern int mpeg_bit_rate MPEG_DATA;
+extern int mpeg_vbv_buffer_size MPEG_DATA;
+extern int mpeg_progressive_sequence MPEG_DATA;
+extern int mpeg_chroma_format MPEG_DATA;
+extern int mpeg_display_horizontal_size MPEG_DATA;
+extern int mpeg_display_vertical_size MPEG_DATA;
+extern int mpeg_full_pel_forward_vector MPEG_DATA;
+extern int mpeg_closed_gop MPEG_DATA;
+extern int mpeg_broken_link MPEG_DATA;
+extern int mpeg_quantiser_scale_code MPEG_DATA;
+extern int mpeg_outputDone MPEG_DATA;
+extern int mpeg_load_intra_quantiser_matrix MPEG_DATA;
+extern int mpeg_load_non_intra_quantiser_matrix MPEG_DATA;
+extern int mpeg_isMpeg2 MPEG_DATA;
 /* stored but never read by the 2001 releases: temporal reference, delay, and the extra bit after the coefficients */
 extern int mpeg_temporal MPEG_DATA, mpeg_delay MPEG_DATA, mpeg_bit MPEG_DATA, mpeg_aspect MPEG_DATA, mpeg_rate MPEG_DATA,
     mpeg_constrained MPEG_DATA, mpeg_profile MPEG_DATA, mpeg_ext_n MPEG_DATA, mpeg_ext_d MPEG_DATA, mpeg_low MPEG_DATA;
 /* values of the stream that the 2001 releases also keep */
-extern int mpeg_x164[2][2] MPEG_DATA;
-#define mpeg_x168 mpeg_x164[0][1]
-#define mpeg_x16C mpeg_x164[1][0]
-#define mpeg_x170 mpeg_x164[1][1]
-extern int mpeg_x144 MPEG_DATA;
-extern int mpeg_x1AC MPEG_DATA;
+extern int mpeg_f_code[2][2] MPEG_DATA;
+extern int mpeg_matrix_coefficients MPEG_DATA;
+extern int mpeg_displayNo MPEG_DATA;
 extern int mpeg_dc_prec MPEG_DATA;
 extern int mpeg_qscale MPEG_DATA;
 extern int mpeg_ivlc MPEG_DATA;
@@ -410,11 +403,11 @@ extern MpegPic mpeg_pic6 MPEG_DATA;
 extern MpegPic mpeg_pic7 MPEG_DATA;
 extern MpegPic mpeg_pic8 MPEG_DATA;
 #ifdef MPEG_B
-typedef struct { MPEG_B b[2]; int x810, x814; } MpegBufs;
+typedef struct { MPEG_B b[2]; int mbIndex, x814; } MpegBufs;
 extern MpegBufs mpeg_bufs MPEG_DATA;
 #define mpeg_b mpeg_bufs.b
 #define mpeg_x590 mpeg_bufs.b
-#define mpeg_x810 mpeg_bufs.x810
+#define mpeg_mbIndex mpeg_bufs.mbIndex
 #define mpeg_x814 mpeg_bufs.x814
 #endif
 #endif

@@ -1,17 +1,17 @@
 /* CC: ee-gcc -O2 -G0 */
 /* sceMpegGetPicture (libmpeg): named after the public Sony SDK function that does the same */
-typedef struct { char pad[0xB0]; int xB0; char pad2[0x24]; unsigned int xD8; int xDC, xE0, xE4; } T;
-typedef struct { char pad[0x40]; T *t; } S;
-int mpegGetPictureCommon(S *);
-int sceMpegGetPicture(S *s, unsigned int addr, int n)
-{
-    T *t = s->t;
+#include "mpeg_types.h"
 
+int mpegGetPictureCommon(sceMpeg *);
+
+int sceMpegGetPicture(sceMpeg *mp, unsigned int addr, int n)
+{
+    MpegCtx *c = mp->sys;
     addr = (addr & 0x0FFFFFFF) | 0x20000000;
-    t->xE0 = 0;
-    t->xB0 = 1;
-    t->xD8 = addr;
-    t->xE4 = n;
-    t->xDC = 0;
-    return mpegGetPictureCommon(s);
+    c->outHeight = 0;
+    c->convert = 1;
+    c->outAddr = addr;
+    c->outBlocks = n;
+    c->outWidth = 0;
+    return mpegGetPictureCommon(mp);
 }

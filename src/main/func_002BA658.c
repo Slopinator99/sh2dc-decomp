@@ -8,6 +8,6 @@
 void mpegIpuSetMpeg1(int);
 void mpegSetMpeg1(MPEG_P)
 {
-    MPG(x848) = 0;
+    MPG(isMpeg2) = 0;
     mpegIpuSetMpeg1(1);
 }

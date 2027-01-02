@@ -18,4 +18,4 @@ extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 u32 mpegGetBits(MPEG_T_ s32);
 s32 mpegCallCallback(void *, void *);
 void mpegPictureHeader();
-s32 mpegNextHeader(MPEG_P) { struct { s32 x0; s64 x8; volatile s64 x10; } b; for (;;) { mpegNextStartCode(MPEG_A); switch (mpegGetBits(MPEG_A_ 32)) { case 0x1B3: mpegSequenceHeader(MPEG_A); break; case 0x1B8: mpegGroupHeader(MPEG_A); break; case 0x100: mpegPictureHeader(MPEG_A); b.x0 = 5; b.x8 = -1; b.x10 = -1; mpegCallCallback(MPEG_H, &b); MPG(x828) = b.x8; MPG(x830) = b.x10; return MPG(x150); case 0x1B7: return 0; } } }
+s32 mpegNextHeader(MPEG_P) { struct { s32 type; s64 pts; volatile s64 dts; } b; for (;;) { mpegNextStartCode(MPEG_A); switch (mpegGetBits(MPEG_A_ 32)) { case 0x1B3: mpegSequenceHeader(MPEG_A); break; case 0x1B8: mpegGroupHeader(MPEG_A); break; case 0x100: mpegPictureHeader(MPEG_A); b.type = 5; b.pts = -1; b.dts = -1; mpegCallCallback(MPEG_H, &b); MPG(pts) = b.pts; MPG(dts) = b.dts; return MPG(picture_coding_type); case 0x1B7: return 0; } } }

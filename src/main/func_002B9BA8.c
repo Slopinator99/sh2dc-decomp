@@ -35,21 +35,21 @@ s32 sceMpegCreate(sceMpeg *q, u8 *p, s32 n)
     q->sys = c;
     mpegHeapInit((char *)c + 0x108, (char *)c + 0x118, m - 0x118);
     q->width = 0; q->height = 0; q->pts = -1; q->dts = -1; q->flags = 0; q->frameCount = 0;
-    c->xB4 = 0; q->pts2nd = -1; c->xB8 = 0; q->dts2nd = -1; q->flags2nd = 0;
-    c->xBC = 0; c->xC0 = 0; c->xC4 = 0; c->xC8 = 0; c->xCC = 0; c->xD0 = 0; c->xD4 = 0; c->xD8 = 0; c->xDC = 0; c->xE0 = 0;
-    c->xF0 = -1; c->xE4 = 0; c->xE8 = 0; c->xF8 = 0;
-    c->xC = 0; c->x14 = 0; c->x2C = 0; c->x1C = (s32)mpegStopIpuDma; c->x34 = 0; c->x3C = 0; c->x24 = (s32)mpegRestartIpuDma;
-    c->x44 = mpegHeapAlloc((char *)c + 0x108, 0x600, 8);
-    c->x48 = 0; c->xFC = 0; c->x100 = 0; c->x104 = 0; c->x70 = 0; c->x78 = 0; c->x80 = -1; c->x88 = 0; c->x90 = 0; c->xAC = 0;
-    c->x94 = -1; c->x98 = -1; c->xB0 = 1; c->x9C = -1;
+    c->dispCenterX[0] = 0; q->pts2nd = -1; c->dispCenterX[1] = 0; q->dts2nd = -1; q->flags2nd = 0;
+    c->dispCenterX[2] = 0; c->dispCenterY[0] = 0; c->dispCenterY[1] = 0; c->dispCenterY[2] = 0; c->dispWidth = 0; c->dispHeight = 0; c->firstStructure = 0; c->outAddr = 0; c->outWidth = 0; c->outHeight = 0;
+    c->userPts = -1; c->outBlocks = 0; c->breakLink = 0; c->userPtsState = 0;
+    c->cb[0].func = 0; c->cb[1].func = 0; c->cb[4].func = 0; c->cb[2].func = (s32)mpegStopIpuDma; c->cb[5].func = 0; c->cb[6].func = 0; c->cb[3].func = (s32)mpegRestartIpuDma;
+    c->strCallbacks = mpegHeapAlloc((char *)c + 0x108, 0x600, 8);
+    c->strCallbackCount = 0; c->frameBuf[0] = 0; c->frameBuf[1] = 0; c->frameBuf[2] = 0; c->usePtsGap = 0; c->ptsGap = 0; c->lastPts = -1; c->lastFields = 0; c->halfTicks = 0; c->firstPictureNo = 0;
+    c->decodeModeI = -1; c->decodeModeP = -1; c->convert = 1; c->decodeModeB = -1;
     mpeg_cur = q;
     mpegInitWork();
     sceMpegReset(q);
     sceMpegClearRefBuff(q);
-    mpeg_x1B8 = &mpeg_pic0; mpeg_x1BC = &mpeg_pic1; mpeg_x1C4 = &mpeg_pic2; mpeg_x1C8 = &mpeg_pic3; mpeg_x1CC = &mpeg_pic4;
-    mpeg_x1D4 = &mpeg_pic5; mpeg_x1D8 = &mpeg_pic6; mpeg_x1DC = &mpeg_pic7; mpeg_x1E4 = &mpeg_pic8;
+    mpeg_fwdFrame = &mpeg_pic0; mpeg_bwdFrame = &mpeg_pic1; mpeg_auxFrame = &mpeg_pic2; mpeg_fwdTop = &mpeg_pic3; mpeg_bwdTop = &mpeg_pic4;
+    mpeg_auxTop = &mpeg_pic5; mpeg_fwdBottom = &mpeg_pic6; mpeg_bwdBottom = &mpeg_pic7; mpeg_auxBottom = &mpeg_pic8;
     mpegHeapSave((char *)c + 0x108);
 }
 #else
-s32 sceMpegCreate(sceMpeg *q, u8 *p, s32 n) { s32 m; MpegCtx *c; memset(p, 0, n); c = (MpegCtx *)(((u32)(p + 3) >> 2) << 2); m = n - ((u8 *)c - p); if ((u32)m < 0x10C0) { mpegError(c, "The size of work area is too small"); return 0; } q->sys = c; mpegHeapInit((char *)c + 0x108, (char *)c + 0x10C0, m - 0x10C0); q->width = 0; q->height = 0; q->pts = -1; q->dts = -1; q->flags = 0; q->frameCount = 0; c->xB4 = 0; q->pts2nd = -1; c->xB8 = 0; q->dts2nd = -1; q->flags2nd = 0; c->xBC = 0; c->xC0 = 0; c->xC4 = 0; c->xC8 = 0; c->xCC = 0; c->xD0 = 0; c->xD4 = 0; c->xD8 = 0; c->xDC = 0; c->xE0 = 0; c->xF0 = -1; c->xE4 = 0; c->xE8 = 0; c->xF8 = 0; c->xC = 0; c->x14 = 0; c->x2C = 0; c->x1C = (s32)mpegStopIpuDma; c->x34 = 0; c->x3C = 0; c->x24 = (s32)mpegRestartIpuDma; c->x44 = mpegHeapAlloc(c, (char *)c + 0x108, 0x600, 8); c->x48 = 0; c->xFC = 0; c->x100 = 0; c->x104 = 0; c->x70 = 0; c->x78 = 0; c->x80 = -1; c->x88 = 0; c->x90 = 0; c->xAC = 0; c->x94 = -1; c->x98 = -1; c->xB0 = 1; c->x9C = -1; c->x858 = q; mpegInitWork(c); sceMpegReset(q); sceMpegClearRefBuff(q); c->x1B8 = (char *)c + 0x1E8; c->x1BC = (char *)c + 0x250; c->x1C4 = (char *)c + 0x2B8; c->x1C8 = (char *)c + 0x320; c->x1CC = (char *)c + 0x388; c->x1D4 = (char *)c + 0x3F0; c->x1D8 = (char *)c + 0x458; c->x1DC = (char *)c + 0x4C0; c->x1E4 = (char *)c + 0x528; mpegHeapSave((char *)c + 0x108); c->x81C = 0x70003600; c->x850 = -1; c->x84C = 0; c->x854 = 0; }
+s32 sceMpegCreate(sceMpeg *q, u8 *p, s32 n) { s32 m; MpegCtx *c; memset(p, 0, n); c = (MpegCtx *)(((u32)(p + 3) >> 2) << 2); m = n - ((u8 *)c - p); if ((u32)m < 0x10C0) { mpegError(c, "The size of work area is too small"); return 0; } q->sys = c; mpegHeapInit((char *)c + 0x108, (char *)c + 0x10C0, m - 0x10C0); q->width = 0; q->height = 0; q->pts = -1; q->dts = -1; q->flags = 0; q->frameCount = 0; c->dispCenterX[0] = 0; q->pts2nd = -1; c->dispCenterX[1] = 0; q->dts2nd = -1; q->flags2nd = 0; c->dispCenterX[2] = 0; c->dispCenterY[0] = 0; c->dispCenterY[1] = 0; c->dispCenterY[2] = 0; c->dispWidth = 0; c->dispHeight = 0; c->firstStructure = 0; c->outAddr = 0; c->outWidth = 0; c->outHeight = 0; c->userPts = -1; c->outBlocks = 0; c->breakLink = 0; c->userPtsState = 0; c->cb[0].func = 0; c->cb[1].func = 0; c->cb[4].func = 0; c->cb[2].func = (s32)mpegStopIpuDma; c->cb[5].func = 0; c->cb[6].func = 0; c->cb[3].func = (s32)mpegRestartIpuDma; c->strCallbacks = mpegHeapAlloc(c, (char *)c + 0x108, 0x600, 8); c->strCallbackCount = 0; c->frameBuf[0] = 0; c->frameBuf[1] = 0; c->frameBuf[2] = 0; c->usePtsGap = 0; c->ptsGap = 0; c->lastPts = -1; c->lastFields = 0; c->halfTicks = 0; c->firstPictureNo = 0; c->decodeModeI = -1; c->decodeModeP = -1; c->convert = 1; c->decodeModeB = -1; c->mpeg = q; mpegInitWork(c); sceMpegReset(q); sceMpegClearRefBuff(q); c->fwdFrame = (char *)c + 0x1E8; c->bwdFrame = (char *)c + 0x250; c->auxFrame = (char *)c + 0x2B8; c->fwdTop = (char *)c + 0x320; c->bwdTop = (char *)c + 0x388; c->auxTop = (char *)c + 0x3F0; c->fwdBottom = (char *)c + 0x458; c->bwdBottom = (char *)c + 0x4C0; c->auxBottom = (char *)c + 0x528; mpegHeapSave((char *)c + 0x108); c->mbWork = 0x70003600; c->displayNoMax = -1; c->displayBase = 0; c->gopStart = 0; }
 #endif

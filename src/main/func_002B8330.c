@@ -17,17 +17,17 @@ extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 void mpegIpuCommand();
 void mpegIpuConvert(u32 a, s32 n)
 {
-    struct { s32 x0; s32 x4; s64 x8, x10; } b;
+    struct { s32 type; s32 pad4; s64 pts, dts; } b;
     while (VS(0x10002010) < 0) ;
     V(0x1000B010) = a & 0xFFFFFFF;
     V(0x1000B020) = n << 6;
     V(0x1000B000) = 0x100;
     mpegIpuCommand(n | 0x70000000);
-    b.x0 = 4;
+    b.type = 4;
     mpegCallCallback(mpeg_cur, &b);
     while ((({ Ch t = *(volatile Ch *)0x1000B000; t.STR; }))) ;
     while (VS(0x10002010) < 0) ;
 }
 #else
-void mpegIpuConvert(MPEG_P_ u32 a, s32 n) { struct { s32 x0; s32 x4; s64 x8, x10; } b; while (VS(0x10002010) < 0) ; V2001(DIntr();, ) V(0x1000B010) = a & 0xFFFFFFF; V(0x1000B020) = n << 6; V(0x1000B000) = 0x100; V2001(EIntr();, ) mpegIpuCommand(MPEG_A_ n | 0x70000000); b.x0 = 4; mpegCallCallback(MPEG_H, &b); while ((({ Ch t = *(volatile Ch *)0x1000B000; t.STR; }))) ; while (VS(0x10002010) < 0) ; }
+void mpegIpuConvert(MPEG_P_ u32 a, s32 n) { struct { s32 type; s32 pad4; s64 pts, dts; } b; while (VS(0x10002010) < 0) ; V2001(DIntr();, ) V(0x1000B010) = a & 0xFFFFFFF; V(0x1000B020) = n << 6; V(0x1000B000) = 0x100; V2001(EIntr();, ) mpegIpuCommand(MPEG_A_ n | 0x70000000); b.type = 4; mpegCallCallback(MPEG_H, &b); while ((({ Ch t = *(volatile Ch *)0x1000B000; t.STR; }))) ; while (VS(0x10002010) < 0) ; }
 #endif

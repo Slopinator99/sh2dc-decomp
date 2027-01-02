@@ -25,7 +25,7 @@ void mpegQuantMatrixExtension(V2001(void *arg0, void)) {
     s32 temp_v0_2;
 
 #ifdef VERSION_2001
-    if ((mpeg_x840 = mpegGetBits(1)))
+    if ((mpeg_load_intra_quantiser_matrix = mpegGetBits(1)))
 #else
     temp_v0 = mpegGetBits(arg0, 1);
     ((MpegQuantState *)arg0)->load_intra = temp_v0;
@@ -37,7 +37,7 @@ void mpegQuantMatrixExtension(V2001(void *arg0, void)) {
         mpegIpuWait(V2001(arg0, ));
     }
 #ifdef VERSION_2001
-    if ((mpeg_x844 = mpegGetBits(1)))
+    if ((mpeg_load_non_intra_quantiser_matrix = mpegGetBits(1)))
 #else
     temp_v0_2 = mpegGetBits(arg0, 1);
     ((MpegQuantState *)arg0)->load_non_intra = temp_v0_2;

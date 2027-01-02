@@ -15,4 +15,4 @@ extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define MPEG_CTX MpegCtx
 #define MPEG_HANDLE sceMpeg *
 #include "mpeg_2001.h"
-void mpegRunMotionComp(MPEG_P_ s32 i) { s32 k; if (MPG(b)[i].x138) { for (k = 0; k < MPG(b)[i].n; k++) { MPG(b)[i].f1[k](&MPG(b)[i].m1[k]); MPG(b)[i].f2[k](&MPG(b)[i].m2[k]); } } if (MPG(b)[i].x130 && MPG(b)[i].x13C) mpegError(MPEG_A_ "intra && skip MB"); if (MPG(b)[i].x130) func_002B53B8(MPG(b)[i].x128, MPG(b)[i].x4); else if (MPG(b)[i].x13C) func_002B53B8(MPG(b)[i].x128, MPG(x81C)); else mpegAddResidual(MPG(b)[i].x128, MPG(x81C), MPG(b)[i].x4); }
+void mpegRunMotionComp(MPEG_P_ s32 i) { s32 k; if (MPG(b)[i].pending) { for (k = 0; k < MPG(b)[i].n; k++) { MPG(b)[i].f1[k](&MPG(b)[i].m1[k]); MPG(b)[i].f2[k](&MPG(b)[i].m2[k]); } } if (MPG(b)[i].intra && MPG(b)[i].skipped) mpegError(MPEG_A_ "intra && skip MB"); if (MPG(b)[i].intra) func_002B53B8(MPG(b)[i].out, MPG(b)[i].coef); else if (MPG(b)[i].skipped) func_002B53B8(MPG(b)[i].out, MPG(mbWork)); else mpegAddResidual(MPG(b)[i].out, MPG(mbWork), MPG(b)[i].coef); }

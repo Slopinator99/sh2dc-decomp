@@ -1,15 +1,14 @@
 /* CC: ee-gcc -O2 -G0 */
 /* mpegDecodeOnePicture: a name of ours, the original name is not known */
 #include "version.h"
-typedef struct { char pad[0x174]; int state; } T;
-typedef struct { char pad[0x40]; T *t; } S;
 #define MPEG_CTX void
+#include "mpeg_types.h"
 #include "mpeg_2001.h"
-int mpegDecodeFieldOrFrame(S *, int, int);
-int mpegDecodeFields(S *, int, int);
-int mpegDecodeOnePicture(S *s, int a, int b)
+int mpegDecodeFieldOrFrame(sceMpeg *, int, int);
+int mpegDecodeFields(sceMpeg *, int, int);
+int mpegDecodeOnePicture(sceMpeg *s, int a, int b)
 {
-    if (V2001(s->t->state, mpeg_x174) != 3)
+    if (V2001(s->sys->picture_structure, mpeg_picture_structure) != 3)
         return mpegDecodeFields(s, a, b);
     return mpegDecodeFieldOrFrame(s, a, b);
 }

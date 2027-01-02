@@ -1,6 +1,8 @@
 /* CC: ee-gcc -O2 -G0 */
 /* mpegGetWork204: a name of ours, the original name is not known */
-int mpegGetWork204(int **p)
+#include "mpeg_types.h"
+
+int mpegGetWork204(sceMpeg *mp)
 {
-    return p[16][0x33];
+    return mp->sys->dispWidth;
 }

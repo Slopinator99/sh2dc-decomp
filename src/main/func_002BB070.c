@@ -14,11 +14,11 @@ void mpegSequenceDisplayExtension(void)
     if ((mpeg_colour = mpegGetBits(1))) {
         mpeg_colour_p = mpegGetBits(8);
         mpeg_colour_t = mpegGetBits(8);
-        mpeg_x144 = mpegGetBits(8);
+        mpeg_matrix_coefficients = mpegGetBits(8);
     }
-    mpeg_x148 = mpegGetBits(0xE);
+    mpeg_display_horizontal_size = mpegGetBits(0xE);
     mpegGetBits(1);
-    mpeg_x14C = mpegGetBits(0xE);
+    mpeg_display_vertical_size = mpegGetBits(0xE);
 }
 #else
 /* What the code shows of this data; names of the fields are ours. */

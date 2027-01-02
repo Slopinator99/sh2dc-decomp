@@ -14,4 +14,4 @@ extern s32 D_003B20D8[]; extern u32 D_003B2100[]; extern u32 D_01F23C40[];
 #define MPEG_CTX MpegCtx
 #define MPEG_HANDLE sceMpeg *
 #include "mpeg_2001.h"
-s32 mpegIpuVdec(MPEG_P_ s32 t) { s32 n = 0, k = 0; s32 cmd; s64 r, top; u32 bp; WT(k) cmd = (t << 26) | 0x30000000; V(0x10002000) = cmd; MPG(x818) = D_003B20D8[cmd >> 28]; while ((r = *(volatile s64 *)0x10002000) < 0) { if (n++ > 5000) { mpegCallNoData(MPEG_H); n = 0; } } bp = V(0x10002020); top = *(s64 *)0x10002030; MPG(x838) = top; if (top < 0) MPG(x83C) = -(bp & 31) & 31; else MPG(x83C) = 32; MPG(x11C) = (s32)r == 0; return (s16)r; }
+s32 mpegIpuVdec(MPEG_P_ s32 t) { s32 n = 0, k = 0; s32 cmd; s64 r, top; u32 bp; WT(k) cmd = (t << 26) | 0x30000000; V(0x10002000) = cmd; MPG(bitsStale) = D_003B20D8[cmd >> 28]; while ((r = *(volatile s64 *)0x10002000) < 0) { if (n++ > 5000) { mpegCallNoData(MPEG_H); n = 0; } } bp = V(0x10002020); top = *(s64 *)0x10002030; MPG(bits) = top; if (top < 0) MPG(bitsLeft) = -(bp & 31) & 31; else MPG(bitsLeft) = 32; MPG(error) = (s32)r == 0; return (s16)r; }

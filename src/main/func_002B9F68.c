@@ -10,12 +10,12 @@
 #include "mpeg_2001.h"
 int sceMpegClearRefBuff(int *p)
 {
-    if (mpeg_x1B8) mpeg_x1B8[10] = 0;
-    if (mpeg_x1C8) mpeg_x1C8[10] = 0;
-    if (mpeg_x1D8) mpeg_x1D8[10] = 0;
-    if (mpeg_x1BC) mpeg_x1BC[10] = 0;
-    if (mpeg_x1CC) mpeg_x1CC[10] = 0;
-    if (mpeg_x1DC) mpeg_x1DC[10] = 0;
+    if (mpeg_fwdFrame) mpeg_fwdFrame[10] = 0;
+    if (mpeg_fwdTop) mpeg_fwdTop[10] = 0;
+    if (mpeg_fwdBottom) mpeg_fwdBottom[10] = 0;
+    if (mpeg_bwdFrame) mpeg_bwdFrame[10] = 0;
+    if (mpeg_bwdTop) mpeg_bwdTop[10] = 0;
+    if (mpeg_bwdBottom) mpeg_bwdBottom[10] = 0;
     return 1;
 }
 #else
@@ -24,23 +24,23 @@ int sceMpegClearRefBuff(int *p)
 int sceMpegClearRefBuff(sceMpeg *mp) {
     MpegCtx *c = mp->sys;
 
-    if (c->x1B8) {
-        c->x1B8->x28 = 0;
+    if (c->fwdFrame) {
+        c->fwdFrame->decoded = 0;
     }
-    if (c->x1C8) {
-        c->x1C8->x28 = 0;
+    if (c->fwdTop) {
+        c->fwdTop->decoded = 0;
     }
-    if (c->x1D8) {
-        c->x1D8->x28 = 0;
+    if (c->fwdBottom) {
+        c->fwdBottom->decoded = 0;
     }
-    if (c->x1BC) {
-        c->x1BC->x28 = 0;
+    if (c->bwdFrame) {
+        c->bwdFrame->decoded = 0;
     }
-    if (c->x1CC) {
-        c->x1CC->x28 = 0;
+    if (c->bwdTop) {
+        c->bwdTop->decoded = 0;
     }
-    if (c->x1DC) {
-        c->x1DC->x28 = 0;
+    if (c->bwdBottom) {
+        c->bwdBottom->decoded = 0;
     }
     return 1;
 }

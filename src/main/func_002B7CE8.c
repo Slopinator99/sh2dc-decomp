@@ -11,20 +11,20 @@ void mpegMarkEnd(void)
 {
     int *c = *(int **)((char *)mpeg_cur + 0x40);
     if (c[2] != 2) {
-        int no = mpeg_x118;
+        int no = mpeg_pictureNo;
         c[2] = 2;
         c[0x2B] = no;
     }
-    mpeg_x820 = 1;
+    mpeg_outputDone = 1;
 }
 #else
 #include "mpeg_types.h"
 
 void mpegMarkEnd(MpegCtx *c) {
-    if (c->x8 != 2) {
-        c->x8 = 2;
-        c->xAC = c->x118;
+    if (c->outputState != 2) {
+        c->outputState = 2;
+        c->firstPictureNo = c->pictureNo;
     }
-    c->x820 = 1;
+    c->outputDone = 1;
 }
 #endif

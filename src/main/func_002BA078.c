@@ -2,8 +2,8 @@
 #include "mpeg_types.h"
 /* sceMpegResetDefaultPtsGap (libmpeg): named after the public Sony SDK function that does the same */
 
-void sceMpegResetDefaultPtsGap(MpegCtx **p)
+void sceMpegResetDefaultPtsGap(sceMpeg *mp)
 {
-    p[16]->x70 = 0;
-    p[16]->x78 = 0;
+    mp->sys->usePtsGap = 0;
+    mp->sys->ptsGap = 0;
 }
